@@ -1,87 +1,87 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A88F5606A31A
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 22:18:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A3503606A31A
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 22:24:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EN1ohors
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QcQGmMZD
 Received: by kanga.kvack.org (Postfix)
-	id C94CA6B09A4; Thu, 10 Dec 2026 17:18:53 -0500 (EST)
+	id A588D6B09A5; Thu, 10 Dec 2026 17:24:44 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id C6D6D6B09A5; Thu, 10 Dec 2026 17:18:53 -0500 (EST)
+	id A2FDE6B09A7; Thu, 10 Dec 2026 17:24:44 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id B82706B09A6; Thu, 10 Dec 2026 17:18:53 -0500 (EST)
+	id 96CF76B09A8; Thu, 10 Dec 2026 17:24:44 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 572CF6B09A4
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 17:18:53 -0500 (EST)
-Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id E11B5A83E8
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 22:18:52 +0000 (UTC)
-X-FDA: 85529489304.05.202D002
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 76EBC6B09A5
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 17:24:44 -0500 (EST)
+Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 16AF44086F
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 22:24:44 +0000 (UTC)
+X-FDA: 85529504088.09.5F0175F
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf21.hostedemail.com (Postfix) with ESMTP id E3C471C0013
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 22:18:50 +0000 (UTC)
-Authentication-Results: imf21.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=EN1ohors;
-	spf=pass (imf21.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org;
+	by imf28.hostedemail.com (Postfix) with ESMTP id 2606AC000B
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 22:24:41 +0000 (UTC)
+Authentication-Results: imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=QcQGmMZD;
+	spf=pass (imf28.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796941131;
-	b=ECsdbi2d5CAPqVHMPFiBIQ/FDlqVLoCnFQKaYTUzZcjqEg+pHAE6X5kRWGj1HqL6XGzDVU
-	IhURN2xW4r4piaJWuaVSe9dxTDyhwJgYt0V6B4DWRZG7qL0RrfqQpfwlgJfFC33ZhV8y1Q
-	4lrWFXX9hQcsJMP15nEr9ka2s3FPeyM=
+	t=1796941482;
+	b=dRH+icu/fOziF0VkryNb9wCFECBbvCVLY91lXct7Cr1o36xRkNE4kvcqwQ11jTCr6lVv1Z
+	dBYo3UZZoGQF9SmFkEXaPxyJ2k2FLLpnXHp2kRBkbLJnvNwmpsQ0GzQ/y9lNB5GQFvb+A7
+	i5VufhSj+PDKJLgLqYsxvd761BrHsy8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796941131;
+	s=arc-20220608; t=1796941482;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=vu0zVai8y0xQvF2rT5se76ZoIE5DGZVnUYOcet5nIP0=;
-	b=pYsbYESNzWsLc/sWHBrAv9F0+JSBb+YVi0UGZ1XcYH8aoCz5dkT4CZqyf0qt/2djG4Kbc/
-	AI8nL1JMcH6WXp7z8p9+B3fQaVWbd86U+dqpWLzojMBgBtSUN4t3upM2KicjK0fW+caLSB
-	zgGf9/Lk0zgwqPn75ec7xHdFn01+I94=
+	bh=p5pZWo5/XfhF5U1Kmxbt8dRK7mkNE6iCyBRbFFDmyrQ=;
+	b=dDN4s6ZyUHhtZ7puNhoMnT5Hhlw0Fp70s00XX7vDynVXHuF+dv5skxQYYyWDUJqZroBTt5
+	xnwdDR4ThBRfFcxRx1HF6aYe3P/o6LtDlX7VLAyK91tNJoXraQp9s/lVhxCM+oixWwAjSQ
+	PfMQAD4ikoQZau+pkF0UGTgpJcmtMbY=
 ARC-Authentication-Results: i=1;
-	imf21.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=EN1ohors;
-	spf=pass (imf21.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org;
+	imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=QcQGmMZD;
+	spf=pass (imf28.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 1FCEE45905
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 22:18:50 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9CCB1F00A15
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 22:18:49 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 45EF943881
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 22:24:41 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 276F71F00A1A
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 22:24:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796941129;
-	bh=vu0zVai8y0xQvF2rT5se76ZoIE5DGZVnUYOcet5nIP0=;
+	s=k20260515; t=1796941481;
+	bh=p5pZWo5/XfhF5U1Kmxbt8dRK7mkNE6iCyBRbFFDmyrQ=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=EN1ohors0i8Z5hcu150RF2Ecuc67DfI4h+zn6nQ/NQVfsgeUvsXx4zitdctxQ+MN2
-	 rU65QS6OArcRR7H2tqmasTuNDD9qt/IE4R/OpXubLBRTKoV9soRqAQfQFnp0DOQRnZ
-	 Ujr8hhT/XB9TsuG773vjJkCINOhpWI1pUs6LqKA/X/DU665wnzcg4u5VEkL3dARIXj
-	 IdoNLf7EH+ykcgaZqqmDUDRfGJZ4BO1wpuj6WvBgXKd3sb932FwwvW61TmTdnS+co3
-	 zkBwZG4AoeAOzYp2oh39jzKKI+fnWY0XhZoqurAp178DckmIlxIMMJGzXAKD9QTdmQ
-	 J3I1688DV+fSQ==
-Received: by mail-qk1-f177.google.com with SMTP id af79cd13be357-93f22a8515eso23454885a.2
-        for <linux-mm@kvack.org>; Thu, 10 Dec 2026 14:18:49 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGJkMBza9MIsV5ixK4knFYGPsZ69UVlrogResWuWcrHTmAc03hXFmEi2LmSFiV2XbwW7Bf56rtaCQ==@kvack.org
-X-Gm-Message-State: APuU4Z+RmKJR7ItAqprGc3UwjQLcJT4+pZo7dUNLSYqna/McdDhfRGJk
-	0d5QnDDgTETZx/W5fuhWmkYbblexhk1KzoknqsLbymtBYvp7MMowasxUbmFogDzhLs8Xvnl4dq5
-	mzipn8Etf3zYjbauqcYdENGmAqkmdX3g=
-X-Received: by 2002:a05:620a:199a:b0:949:a71b:ec68 with SMTP id
- af79cd13be357-94ae6b35746mr79677385a.3.1796941129070; Thu, 10 Dec 2026
- 14:18:49 -0800 (PST)
+	b=QcQGmMZD6/3O+1O4TQCfY1+om3C0P+3i0UoHvvzsYaFeImNVXfSCLALYEUWYWrpUq
+	 M7jwuCA3ZzcMW1f0kBv/J1wZuNdp82nFAIAeFLDzfrUM7ap8EWQY4aJbQCTZZ8QBxU
+	 0IUHZwOihDdUCePEqx1AliCRJpmXzMyrCDXnsf1TbCMnrQQGJHChOVepYxmRV1KX/P
+	 jgYEcYQwm4efdw9Ci2yGdFiUM1zWIcdgk/XF2UI9VStEclTRzPiVkjYfiHtiXwIB2r
+	 JRWi816POuCPokkyrpRofDE4eZA9WMKQZCvHabSod/ijBhGUsn4izvpmS9t8R8h40d
+	 F361QNv+OsaVQ==
+Received: by mail-qv1-f48.google.com with SMTP id 6a1803df08f44-921d556c05dso346166d6.0
+        for <linux-mm@kvack.org>; Thu, 10 Dec 2026 14:24:41 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGsuAurPvjLyZkNvngTGym7lrNXSZyTBLvzyESQaShGlHnUdkhW4rNd8rvytB4ldWBz6HEljbt6CA==@kvack.org
+X-Gm-Message-State: AB4q+uE5rPWzKiw1kYWzp6bMvaAmjg7TPwt4k2HZZWn4FtMjjd17Q6+D
+	vDa5nA5zr4S43EA5HP9f10TtWvZYUeeNLXtFXLUFhRcnFDyoa14tKE97vC7KAGHxPiNXcz1yKdC
+	cWooVOSJBquWBzeAtCdmxNAtwm8ryA18=
+X-Received: by 2002:a05:6214:d0f:b0:920:fbdf:616d with SMTP id
+ 6a1803df08f44-923e7513b34mr3696626d6.1.1796941480431; Thu, 10 Dec 2026
+ 14:24:40 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 References: <20261209-mthp_orders_below_swapfile_cluster-v1-0-09af9127b2fd@igalia.com>
- <20261209-mthp_orders_below_swapfile_cluster-v1-1-09af9127b2fd@igalia.com>
- <CAGsJ_4xv1aWG9ziafkzq3GonvjCPrydnVJei-L00C7wAL6tuag@mail.gmail.com> <axsV3Gb2Hg2V26Gn@quatroqueijos.cascardo.eti.br>
-In-Reply-To: <axsV3Gb2Hg2V26Gn@quatroqueijos.cascardo.eti.br>
+ <20261209-mthp_orders_below_swapfile_cluster-v1-2-09af9127b2fd@igalia.com>
+ <CAGsJ_4zZhqgy8wWsGaXRmVKiMEO+SZJDvSo5uNVdvgsN8ZUfSw@mail.gmail.com> <axsWrJLJPF-GBnLZ@quatroqueijos.cascardo.eti.br>
+In-Reply-To: <axsWrJLJPF-GBnLZ@quatroqueijos.cascardo.eti.br>
 From: Barry Song <baohua@kernel.org>
-Date: Fri, 11 Dec 2026 06:18:37 +0800
-X-Gmail-Original-Message-ID: <CAGsJ_4wFjvV08oWfDr_7gdjRMafHWCcRHr0R5=4QPOjWmvL22Q@mail.gmail.com>
-X-Gm-Features: Aa3M54oDvgCX3xr8OGEFieE7xsl8lKx-RgtwA8ZmpDrO0dALGElsNVXyujyizLY
-Message-ID: <CAGsJ_4wFjvV08oWfDr_7gdjRMafHWCcRHr0R5=4QPOjWmvL22Q@mail.gmail.com>
-Subject: Re: [PATCH 1/2] mm: swap: do not try to swapin folios larger than SWAPFILE_CLUSTER
+Date: Fri, 11 Dec 2026 06:24:28 +0800
+X-Gmail-Original-Message-ID: <CAGsJ_4zFdC6GTHY7YbTadH4fMX7GimNO1-SOUwL2zPfqvvKrxg@mail.gmail.com>
+X-Gm-Features: Aa3M54oO08b41evOmyPKJdB2sP1dywLlAeUNhXCgb1OpalYTvgF5zST-4v12n0E
+Message-ID: <CAGsJ_4zFdC6GTHY7YbTadH4fMX7GimNO1-SOUwL2zPfqvvKrxg@mail.gmail.com>
+Subject: Re: [PATCH 2/2] mm: swap: try lower orders at __swap_cache_alloc_folio
 To: Thadeu Lima de Souza Cascardo <cascardo@igalia.com>
 Cc: Andrew Morton <akpm@linux-foundation.org>, Chris Li <chrisl@kernel.org>, 
 	Kairui Song <kasong@tencent.com>, Kemeng Shi <shikemeng@huaweicloud.com>, 
@@ -92,18 +92,18 @@ Cc: Andrew Morton <akpm@linux-foundation.org>, Chris Li <chrisl@kernel.org>,
 	kernel-dev@igalia.com
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-X-Stat-Signature: qr4ru8t7xfbfygm8zf5ub1anifghqwjd
 X-Rspam-User:
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Queue-Id: 2606AC000B
+X-Rspamd-Server: rspam03
+X-Stat-Signature: j5ip8toss6jhptxa9tawmc1ytf7wjfai
+X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: E3C471C0013
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1796941130-395862
-X-HE-Meta: U2FsdGVkX1+pSXWId3//nIuggFhhFSEr4mvet08rwrM1+G18DoNz3lDhVnjQ1HgaBVetL+gKPGJdJIesn1cbSvhbRS0INoIqdnPnJkc2h1OVBOTxcK6d3391s/2oEN25d/t5Zkgl+O5B1so47fgumeeiRnASY1aJq+/dhQkumtPRir5REn4eyddNNiIAQivSiX3/5Cp3ZTtor/EAg/MN8OoYzguz3inHe+smm6Gm9k9RVlXglw30RYQOyngV9tHhf3u5/KT77sWEhyUxhMyof5m0srnmpyDkQ5RbMdCLFq+kK/nK9wp0VOy/znn41vLaYCfJQgVLCrLmAJ0+HijTtRdl/FcvKst+2z0ovagixdTJwQ5x9g4dW3z2L/GD4GxT9EIrq17y0vc+fPgoznCfAgS8TAHDf1OiwsDHxb0h8cI4cjWgbElGgvA4BSSflkor6kf/NhiREsvw8CowvIX0Z/f9AY1SYTDQ1r98qLruCOJFGZNiNHmYHGAmKzxT8njoEV7spO4CIYVABadQZ4CBJTgLgNNpD1GEE+9efuB8xsUr60Gy/791D0Rf8jnUYCVmP+h1N6bfvydxpfVr/aRywyMZO1BfNoXq68znAt9GSq728gvyAx3VvnfbJ5vya2NF/nqhkBx9lYXvKJMvvmbTA3w/zcc9pq246InLiBOL4CtvhmvvwhQFRiqaOxKDmtvcRvPgw6JE0lLT/iHBPqc0wfEQhZm94MWkYnHPYwkdnYpnUhysVguHF/vcu8wzwCz9mLukh4Sy0nND2O4rfUIp590+8GQ4g6eBEqbK1qvw4izkfkARczUXQPg8eAF+TENJeuDJtphVIIy8IWw4tbr4Dw4/kvuX9x62Yjps+4znu922aHUBgi6KG7/bdOvpsBxZI11Ur4CnN86D6CNdV4YBr5ZOdQEO87lWdq/GH1SdrftHLQyCRr88oIi8uoZKqSDQYXsUOlY/eJtM/w+DgqU
- +lndsiAL
- iSL34C9xf5lZzBUegM6z9oUwIqEwpDD5I8hl8/ZkNNEpB+hY0ha36h33joW1su0W0eOisl4RqqiZm1ZPd7Xssd9U6kJzfJS2F/SybnP7dZ+SFrwXTcQPS9OKVGNVq9RQbuqMwDBEYlRmzbUmBNlz0YPu82JAEY1fiTQFtyOdOxUC4SpeOaxzgGFuEufQ16KvUvyUz7C6NTbFdbTTV6Ue1Y0zbEZLrA0Hl5FifmUOKAAio0HgdqoDlyrLl+DvqdC8V9Lrhn48y3wXw5rix6OGQ6Bto/QB6AHbMBgnmhOPKZyVCDBvKsekCPLkLSu1gAMShY575WXbtHrYMI2hA/HYAodKb6mjF3GbxR/4M7pToVbREf3fQLo1m7hsehiCS/lSVRTWzl+e3zcLz7+WssdJibBkVBPiisPYxkozxPUnIcxYUxX29FyHc8ubmwYOpzemzze9Z0V/TMsqP+MTD081nFIq6ula5VZl1V4wGabAmUbgpTT5vXGYpdRkJ45z8yogKKJsPR0sfASDwPveNtzIKosHM3BLV+05Wrku3317RNiy5gz7czOaANvcH0cxeI5z2SSkf1NknZxj0CwPar5m/8YY0as6V9UMowMdQa/8AgfNoTJ5WIgTXMxEcCNH6776WdDAs6R5jbBdgzwA=
+X-HE-Tag: 1796941481-814166
+X-HE-Meta: U2FsdGVkX185sP/aejoeYEzrkWJwHGczCKfNZbJ9VQgXyclTE4ZSwwqLCe8eZlPxZhED0vujkQHgtgOA2UO/nepuO0oQGVmeU14hAC1fjmfCCptgtPEAxokYTBsUfsryJEmLNeuqeLe1MZW03sieKje/BMbOaE6Ya8ze9le5ehcyLUo5sc3tXuu1BrfjlaIbVqg9lUdVZfB09so19rWSu5KxTMseE4fqvouvLfGIrWK8gtAxV6jsLHWH+2g8bOBMcLKa5MVsr1YqBtjo5yuPWlgrwDFsNp1ehPzYlgvarj6OyAytku20dRJTnJ5omm81yYdrk98hLzXnoCfQpDv/4kr5EtWDk4y7993U/1bJh32MlPA3h/PXwZM+WY4ol2JjAN1rKA04JK7IMhCBwvnkCR4Enr8flFIdu+krd63jXNEwTxQ5fnENu3ntDeFx639w6HaBVB/hdeV8qklVGhi6hzLAm+25duyFu3RQTRKGWtBBZ+Uth+qYPQ4GrmDK8Ta6/awoe1jpMsI7I5YVusJGteO6OdQ0bkz8PkgO2PRShAu8uPBLOfEKqPwwWr2DsaaWEtrqTCagj0NtsSxShk2rw+peGlUKh6izKcexXHfclXb+WF3KE0H/TUqB5zDq+wsaUvLNidt8VY9/qszDZjgxi1LISYDYLDTMtq9oSCwSDNiqUf63UB3NncC3zUzqkh2GvEEawmx89JuLNkTfd3YCPZWmQRVtrMUdSiruyAaWSp38pvAA+KTLYkmBKPTV1D2Nj7+ueB7XCc5BkiOewJhe2gjZG96RZEnLIK2YfA/utH48Duf8tfXqR3ZS3lLw/WZpSUm1K7gg9rS6JghkrO8KcoVC+ITVpJAoK1zdveJi5ORSt9n9Euza0NCAEp7SGNN2y1yQKBHa2OEl/k102Fm+AbFcdzMmSR6u29QkSjUOd4L3ZetJjCQfDQ5wdtBBQQ9/sm3dorKYHKlhdKkzUR+
+ NhtFd2P7
+ qdl61a5yykzo52ydyi9tmSgfslIspLHBd8J/zZs5BE5vpjcFLTt/obxDAO4RvC/Qh1iaKj+4e6pFVxbVxBtOvtxL2PgA8FAgGEtnjDNM5C816dwVZAsVACWLNT5WV19ZKA8bRTG4rvR71P++CjpGvaPD7qPgxH61vQqxfd+JNGPUGq1WHXfTFKTstNjfc0xgWDrkLnNF3nRKOKtPEy+AYg7htDPdsvUvhIxszLKt6FxKu9R6FOFrR1t9NgaEXxxYJ58B5VeRB3BfqRLOzSxJUgquZ4belb3Q50Vi3QgKpZfdkQgl5dT/YqfjiDnKpjXafWqV9fe7Go9RerxPKOxQ9pA7LlwctyW71d9+/r4MPgrCaoadMuV+K2BYaOuNciw743j7baJZOjRfZlab+peAMG7ns7naJNTdgoQHDlvK501t8UMdwENOU6BEpYGM/pNUI9x1a8FlJf43ij1/8AVRPyM5PKJI17u/PpeoQ0QJe8N92gMoa6WLY9wu0usnyb9y9XmJK5WNffCWx1bzaeE148XmRcFdydKwkmFfRCm+NH1Oici3YnXEyBjvASmBdIjHWwtrtpmpAesRYecx7hIh5G1QNJ/61UXlw7CqgYEszDk9xAd4=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -112,73 +112,46 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 11, 2026 at 5:13=E2=80=AFAM Thadeu Lima de Souza Cascardo
+On Fri, Dec 11, 2026 at 5:16=E2=80=AFAM Thadeu Lima de Souza Cascardo
 <cascardo@igalia.com> wrote:
+
 [...]
+
+> > >
+> > >         /* orders must be non-zero, and must not exceed cluster size.=
+ */
+> > > -       if (WARN_ON_ONCE(!orders || (1UL << order) > SWAPFILE_CLUSTER=
+))
+> > > -               return ERR_PTR(-EINVAL);
+> > > +       if (WARN_ON_ONCE(!orders || (1UL << order) > SWAPFILE_CLUSTER=
+)) {
+> > > +               orders =3D orders & SWAPFILE_CLUSTER_ORDERS_MASK;
 > >
-> > However, does this bug also occur with THP_SWAP enabled?
+> > No, we should prevent the warning from being triggered in the first
+> > place. I mean, we should never call __swap_cache_alloc_folio() with
+> > an order greater than SWAPFILE_CLUSTER_ORDERS.
+> >
+> > Is THP_SWAP enabled or disabled in this case?
 > >
 >
-> I could not reproduce it with THP_SWAP enabled. thp_swapin_suitable_order=
-s
-> calls thp_vma_allowable_orders with BIT(PMD_ORDER) - 1, and
-> SWAPFILE_CLUSTER is HPAGE_PMD_NR, so everything works out fine.
+> THP_SWAP was disabled in this case. The first patch does prevent the
+> warning from being hit, so the root cause is fixed.
+>
+> However, since this might happen due to some other bug (hence the warning=
+),
+> I think we should fall back to lower order folios if those are in the mas=
+k,
+> instead of returning a failure that might cause userspace to livelock or
+> crash.
 >
 
-I see. I guess we should get rid of this ugly "ifdef":
+Nope. We treat a WARN_ON() as an indication of a kernel bug.
 
-#ifdef CONFIG_THP_SWAP
-#define SWAPFILE_CLUSTER        HPAGE_PMD_NR
-#define swap_entry_order(order) (order)
-#else
-#define SWAPFILE_CLUSTER        256
-#define swap_entry_order(order) 0
-#endif
+If patch 1 fixes the root cause, we don't need patch 2.
+If we ever hit the WARN_ON() again, we'll fix the underlying
+bug rather than work around it.
 
-and make SWAPFILE_CLUSTER has consistent value for both
-THP_SWAP and !THP_SWAP.
-
-But I guess we don't need to address that as part of the hotfix.
-
-> I wonder if we decide for some reason to make SWAPFILE_CLUSTER smaller th=
-an
-> PMD size in certain configurations that we would need to mask orders like
-> that.
->
-> Even though swap out on non-THP_SWAP is done on individual pages, those m=
-ay
-> be split large folios and may end up picking adjacent slots, which would
-> the allow for large folios swapin. I can't tell how likely fragmentation =
-is
-> such that it would be unlikely to get adjacent slots, but on a freshly
-> booted machine, I was able to reproduce such large folios swap in, hence
-> how I could reproduce the issue here.
-
-OK, thanks for the clarification.
-
-Yep, there's certainly a chance of swapping in a large folio,
-but I suspect such attempts would rarely succeed, as this relies
-on a contiguous set of pages happening to be swapped out in
-sequence and getting contiguous swap slots. Meanwhile, we would
-still pay the CPU overhead of trying.
-
-So let's just go with the change below as a hotfix.
-
-diff --git a/mm/memory.c b/mm/memory.c
-index 124b816b066c..312d488d8214 100644
---- a/mm/memory.c
-+++ b/mm/memory.c
-@@ -4903,6 +4903,9 @@ static unsigned long
-thp_swapin_suitable_orders(struct swap_info_struct *si,
-        pte_t *pte;
-        int order;
-
-+       if (!IS_ENABLED(CONFIG_THP_SWAP))
-+               return 0;
-+
-        /*
-         * If uffd is active for the vma we need per-page fault fidelity to
-         * maintain the uffd semantics.
+And for patch 1, I guess you could CC stable when you send v2?
 
 Thanks,
 Barry
