@@ -1,86 +1,78 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id F34BB606A32E
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 11:35:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 23881606A335
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 11:37:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E0x8WPv1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cxBadpgl
 Received: by kanga.kvack.org (Postfix)
-	id 8B94C6B0795; Thu, 10 Dec 2026 06:35:51 -0500 (EST)
+	id 4C4A36B0798; Thu, 10 Dec 2026 06:37:10 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 842EC6B0797; Thu, 10 Dec 2026 06:35:51 -0500 (EST)
+	id 474AE6B0799; Thu, 10 Dec 2026 06:37:10 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 709916B0798; Thu, 10 Dec 2026 06:35:51 -0500 (EST)
+	id 3638F6B079A; Thu, 10 Dec 2026 06:37:10 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 4748C6B0795
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 06:35:51 -0500 (EST)
-Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id D45D814068E
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 11:35:50 +0000 (UTC)
-X-FDA: 85527868860.04.D0615DA
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf07.hostedemail.com (Postfix) with ESMTP id 0D5BB40012
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 11:35:48 +0000 (UTC)
-Authentication-Results: imf07.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=E0x8WPv1;
+	by kanga.kvack.org (Postfix) with ESMTP id 0FCB06B0798
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 06:37:10 -0500 (EST)
+Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 4F37EA82A7
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 11:37:09 +0000 (UTC)
+X-FDA: 85527872178.06.CEDF6B1
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf16.hostedemail.com (Postfix) with ESMTP id 8B6A1180014
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 11:37:07 +0000 (UTC)
+Authentication-Results: imf16.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=cxBadpgl;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf07.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf16.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796902549;
-	b=ou/qezKKu05IN8Mnaf9HAkXN9eg3Md88WCKbwoEQdOuqk1FiPLnl+x5/H7A1wXa1hars0S
-	QsXUldCqOzDWNQju4dVip6fQD/+B5dv9ZdjWCBlRrRuKzUbiT16YPj7KkuCY0R5VdVAIZY
-	iqtJq9PJYlJQrYdclQbDRohoY7xVwWk=
+	t=1796902627;
+	b=xLybPEHZOcFC1RE3f3eRWwRnNzXyKVov7/qws3OVVlkq+zk/stQheWVWLmPrxub1fc9pga
+	2gT+EoQEEY8NriBpTibzpkRZbsLpSSpHsgr/KS6zRDCvpmMBgzFtqBj6eOuNHflPvOWw9Q
+	gusNE6xPlCO/CuH36mGfe9RtUN5RY9c=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796902549;
+	s=arc-20220608; t=1796902627;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=1t/9WIonwFSfhx/kdCw1ZGWqW1GFlxB8FxffuvGvY7U=;
-	b=ykHmLBdLHD5GWNNigWGGZm2/QAyW6br8q0sQ0eszcqPUdgcXn3Cd2aYjsGhvQn/6Pwb8q4
-	ofThA5L0LzaAmMgnCDwqeLzKco6lKG7yISWYXfMi/u11qK9Z2CpIkT1VATzWXPKAQeCw4o
-	pvZgwTRTYhnDWTAZ4oR8VB1OudQ75gM=
+	bh=3imEYTjyiwZSfpJSS3sSvxja4t3wAAhh5WDOwGaHDYc=;
+	b=Qd1hmaR3bg7Fjw7XAZsVwvhFSrrR2OAT6ccUvcmc/LRpGszghstaJggmJDyAit4hupKRp3
+	YsdYPJJpGEYBqv10WCOXI9eUwIBc4d+2xCg43FTtc44eotYYO6T/7CzCVhBcfkCzJU4Yeu
+	LMmEiswrVQID/Dfj8WpYoKg4qr77PCg=
 ARC-Authentication-Results: i=1;
-	imf07.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=E0x8WPv1;
+	imf16.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=cxBadpgl;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf07.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf16.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 345F743DA6;
-	Thu, 10 Dec 2026 11:35:48 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B39A1F0092B;
-	Thu, 10 Dec 2026 11:35:42 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id E7A1360A65;
+	Thu, 10 Dec 2026 11:37:06 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5D041F00936;
+	Thu, 10 Dec 2026 11:37:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796902548;
-	bh=1t/9WIonwFSfhx/kdCw1ZGWqW1GFlxB8FxffuvGvY7U=;
+	s=k20260515; t=1796902626;
+	bh=3imEYTjyiwZSfpJSS3sSvxja4t3wAAhh5WDOwGaHDYc=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=E0x8WPv1sAbOqeReh0kuqAUX74Ww1hGUQCUm1H7q9mdcAEe0JgserruX8khUrb261
-	 +UuebEIsPiDkXwWPwnRkM7lK7gU907B0HlyL5sSgDIPMQgYxXjVwPqB1ABrD8upZ6z
-	 dy5BPXkFZ6dx/nNZb0Dp8FanIyrfHQAtc7U7ZFC9XoTgSSSM4c3iAuVst6f2Hxg401
-	 gLQJ0s7ULEiwwiVIBFjo2lyxgg7cmJrEOB3ZHI47nrjxw4nS1TO7e47CqrM0+X1tPK
-	 AQSOoOBO8xTKUr+wP4N1vepnZp7ATRX86maXNPZbd6WD9RFdDWCoobD7b1q+4INz+X
-	 iYbRz7zKi7BLg==
-Message-ID: <157a85c7-0742-4ac8-94aa-4d2ce64f4db1@kernel.org>
-Date: Thu, 10 Dec 2026 12:35:40 +0100
+	b=cxBadpgllQg4eL6IIIvjwuGisLjkgpogrlSQyO+Ne374fmua1W9i3gRED1/EuWqbq
+	 lD0yybrm5G5lNjAOrb8pXWYoDVmF6TkWkda4lJk7bFoy97Uxv3rSTqPnXQliSQAP37
+	 4a4F3z3YZz+xIxEBoAEpNvejvQIFYULfmic0+Jr619rrmqw1hDbJbHlx+htQlzLbuR
+	 4irncsE4OlwtHrRlZMPuo1pT0zgHwRMxfCyp5HvcXRH2rXIv1xZRf/gazQm5JMESCx
+	 n58wG0S9undCZZ9ebtnNEdYxwYgPDAALM5pCPU8jxAYgPyN1rYhFti37/FScLWeyEy
+	 tKH/o65v2zTIQ==
+Message-ID: <7ea683d8-7286-4c68-9184-34cff78dc0ed@kernel.org>
+Date: Thu, 10 Dec 2026 12:37:01 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 0/2] kho: allow disabling at runtime
-To: Avi Kivity <avi@lists.scylladb.com>, linux-mm@kvack.org,
- kexec@lists.infradead.org, Alexander Graf <graf@amazon.com>,
- Pratyush Yadav <pratyush@kernel.org>,
- Pasha Tatashin <pasha.tatashin@soleen.com>, Mike Rapoport <rppt@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>,
- Vlastimil Babka <vbabka@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
- Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, Pasha Tatashin <tatashin@kernel.org>
-Cc: Oscar Salvador <osalvador@suse.de>, linux-cxl@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
- Avi Kivity <avi@scylladb.com>
-References: <20261210-kho-runtime-disable-v3-0-8ea70b1b94a6@scylladb.com>
+Subject: Re: [RFC PATCH] mm/ksm: use checksum to speed up page comparison
+To: Vladimir Vdovin <deliran@verdict.gg>
+Cc: akpm@linux-foundation.org, chengming.zhou@linux.dev,
+ linux-kernel@vger.kernel.org, linux-mm@kvack.org, pedrodemargomes@gmail.com,
+ xu.xin16@zte.com.cn
+References: <89e64c5d-f317-413e-9fa3-9b7e0a7f0f5f@kernel.org>
+ <20261210101704.54507-1-deliran@verdict.gg>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -127,21 +119,21 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261210-kho-runtime-disable-v3-0-8ea70b1b94a6@scylladb.com>
+In-Reply-To: <20261210101704.54507-1-deliran@verdict.gg>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Stat-Signature: wggykbi5huf67ytht5phkxjtni31gxt7
+X-Rspamd-Queue-Id: 8B6A1180014
+X-Stat-Signature: oyap5m83rx14u3tj9aat5zq7qm7sf8i1
+X-Rspam-User:
 X-Spam-Status: No, score=-8.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=unavailable autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 0D5BB40012
-X-HE-Tag: 1796902548-162358
-X-HE-Meta: U2FsdGVkX1+6o4fogN4AFmX5bMuBSe0MdcrDCE9ik55BjZ+On25+pf7uhzRKnqTuahHF9ZPB/I8qikWNjJnBePjJ8fKK7U2Y5239qDH3ZvE1uL3R2Lg5NNE92hXyelw5ikyiPCvbhKs+3L7dNOiZV/Tg6S+6RUPw476yaZGy28wW0qiMKYmauvtPrB/wrD3whL+GLEKgmHGsfrGxmtBLZCWjOrankQ59Zbifmf42Ndqwt/CAi3g+Pdb/Z+PI3fzS9ndoIlqK/0ihQt5lL9+Ma2bjBZrsG7LOE9Z7oC3H6z3ciNapFIkX5F5mHP7uxHDcZOI0+wywt/PNnV52dizeAoSowLTys/xprme1p4VdylH8hPduKdLzLcdWrG2XvCuFyT47nzuzkQsmbR2gOxYlutfDHhH5Eo1+Y+JmLeUZFHnos8m7czVPHDocK+cnIBLHfMMteyAXjKECduf9nlHwH4xZYXpn/hrNbQeGBDZXg8E8g9PsO3yk3bsevNEA3SGXiBba06eX8etJj2UTt2Ccsxj+4ayJ122h6d2GC7wRNta9nCCnaoXmb8EVgdKo9MwhKNHW/LeHyhXnjpAYUjlZEJ5UUo5Czoczl6R5/ArbBjt2nqsPxZ5P6AlMLu1d46yyt7GrkKr4gC0sL/07q3BtMU0GIcAIk7W+DzasZn9TX7zaCyo2ufdeKxyvbNAoDRHcn6U7ccfa61scG3XnPJf2NRAnxvPU604n6oLRTk40v8KhZHV9P46VmnrBAIqwoehO0TB2BkutBJXoimxYKLIdT+JgsA5xoLyIKzJQLE+0oM5T6OA8mbJhO7kX6XdgouhBJyt0Vcq3C00ZmbLXe513/CKh/r6AOr+MivbODdMv2AtKUnWKLAif227l/R5Pgz+lwzVWt0G+nT3PbxRNTk5tKvH1N44uXXwiYDYQAvfsDLhN3BcopHlmD6CBo8pHls0qJiRNlN2djgwnmLNUd6y
- KN6gvO/G
- Jem7/KgOGpDRtzsj8/6P7C/qVKshVD11XxRBXBe7HdZtpW771rIi8/ojFi0I+iyl2j78LWJwq69+aJMva5wi02tFWrDyqTilyihHQ3Jd9LHmBlNu/O3cYmGSaETXzVDKRWGD7jbGzlvqA6QpPbGYF479h/hIBwHu8VbMwzvlFQUCBedFEw65AymGeJanKTs9B2W7CLqhNoEsKd1vJ5E0kIx/dn0FwxVg+TMuKqTb5jslTJ0valxgZsjCbDWh+rH+hGOzW7MAkG3DmVgFCjNcqhYmF3ykZoiTCtC+3YVuOOeFXPcOXEW1LBk8i5+DHMB9emAZGkKZWVzOKxMTAw3s8Ubkue3RIDaydlrZvpKsJ8HA2QADf0P2cH7RVzNbk8Zz1K3V7Ox6k0c6c+ElWcXGCPY45rUOFFZzlv4qKwbmKuNo+mLRRXkV12enrRs9MHFRqVX+/fLJxQWytQJP/ei8fTFKNLJITGspkgCR2eCarn10cv8M=
+	autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1796902627-891738
+X-HE-Meta: U2FsdGVkX19Q+yICZxjPY0Ro/wC+HnvPs0Ao+m5ojeHmnUzfSMuLi+U468o/1DeOYuaojancj+RLt0dIsB1u5K9oxerXSNQxO6KKP502Aeehwbtm6/tbuI+TRe0PbzTttK1M7YmyBSRCZaLlFYR7UsNZWAl5lT/rmRmwTmb8QZY4R2i2+VV33Vif3HxVE6SkO+dZsrzD8RToboUEnUeJxHJZHiZCtFdu+k1TzMotumsXP/7xR/q42L3G+4bgZyieE1jasCTx+C/NyYP9Uh4wN4UHl7bQw0eDa2X4svSz8QPRKBP6P/0RdAAXEEJfAes1xesFekR4kZDzdj1Fa3SPySs25ncaLwFXSEB7ddYxXRMGbhbFoajuz9kdsQbfi52GQhfE06RhGlSYylgTK5jNWn9nnRCJewniL2Fu5fMi1mk2LSizakaM6yfDVMjjMdx6Z1GzLkXycHYYA5e9bAmJJuwRPAnh4+gtpX006mqsXlP86Pe7fIIGMKMkphbk/iJw7opabu9wUM7P9e6aFbfP43ufESZG38+JDHOYSnVOW8QsM9Ul6/gkxVIYp8nUmZWQWERplQPPsHx9qZ4ayNHpuR7+LmTW4opZBIilqp/qWZPgleJofmCB6zZmyFWGXyxuirBrChtJ/3lbdaatAwzRApxk0kYeWqA7NBb5ak8OPWpTq4PQ2hHxb0sZm/9PXgYzTKOyOtrUtyYEIK2QNsJjK1W6bJjyLcUkOldmhTVGOPxyeSb41YNEkg6BExXJKuw10GF6kdeGdF20EKGX3IED2ubx9srKsDffZ7as6iCk935kgdS/OUA7trkjrNuE+bL9vcJvJnsIqv6RHttWcjECuQlYzZehmqH9sMzxa3znUVvJ+8lvBJdBZ6zkqfFb5EJnOLv4Eb0+F6kg18nev6cqgI1z0ulww6GYPaU2vlBXn0Uu2Vz7RGgrtIgtrfdVXzQBV26b2m1rICbNv6ymKFC
+ fFjpcaai
+ LNBf4V0tv4V3zYUcRomJTMdJcnUcDl/bNCgHqWSas5obSg/wGeTjikuQHt4RgUBDrpVSKaOfHQ7kyNZT9pszbt2QKVx8fgiD/vaHTw1eynXz4zxVoPdmbSf42u/obeebQBZTi29ijYWfhBpIfXkIhMvO75moPJhCKaJ7rBd6ilO/32RZL1iV+e4suBm5Pr+tj4klXW+YrbT7LMss7nCZqRgblNVhjojeoly2HLA3xre3g9b9/c24++++1CTTD1SpVLTWI+ZM9Pb2Z8+n5zKrPA1Trn86XYROEzAsChICwOG7PM++QLq7a+3Ykt9fH/gWeQSmblkSM2QKYqvkzKSikO8JV26Rfw/4yB+dNyc5ny+o/5DirKLb25B4z0AK6YaIrargKd/WydY8Th+9yx79NixBM4NOVzy6JuFNHuUGWLZfAiR+lQMPAMJg/iTfBW2wdmxPMWID2r5/pYvQjkj2mCV4w6BSp/LYiVkHq7PO2vBjlLXI=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -150,21 +142,14 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/10/26 11:33, Avi Kivity wrote:
-> KHO requires a bunch of memory to be migrateable. This conflicts with
-> applications that preallocate and mlock the majority of system memory;
-> they may start, but any reserve they leave for the kernel will be
-> shared with this reserved movable memory, and OOM will not be far away.
+On 12/10/26 11:17, Vladimir Vdovin wrote:
+> Hi Pedro, David,
 > 
-> Since distributions are moving to default KHO to enabled, add a way
-> to back off without resorting to a lengthy system restart.
+> David asked whether the lookup cost matters with realistic scan settings.
+> I'm not really sure how representative my setup is, but here are my
+> results.
 
-Find a simple way that does not require any core-mm changes.
-
-Like using a cmdline parameter. I know it's nasty, but so is having kho as
-default in distributions.
-
-We won't hack around kho problems in core-mm.
+That's my fear: "ksmd CPU seconds per million pages"
 
 -- 
 Cheers,
