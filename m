@@ -1,78 +1,80 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0AE83606A329
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 11:29:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 98728606A31D
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 11:31:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g/Rj7Dz/
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ipx4ce/d
 Received: by kanga.kvack.org (Postfix)
-	id C54686B078E; Thu, 10 Dec 2026 06:29:20 -0500 (EST)
+	id B94F06B078F; Thu, 10 Dec 2026 06:31:13 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id C05476B078F; Thu, 10 Dec 2026 06:29:20 -0500 (EST)
+	id B45F66B0791; Thu, 10 Dec 2026 06:31:13 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id AF5356B0790; Thu, 10 Dec 2026 06:29:20 -0500 (EST)
+	id A343B6B0792; Thu, 10 Dec 2026 06:31:13 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 3D0F66B078E
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 06:29:20 -0500 (EST)
-Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 981061206AB
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 11:29:19 +0000 (UTC)
-X-FDA: 85527852438.11.1CDAB0A
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 80C1F6B078F
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 06:31:13 -0500 (EST)
+Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 1310F1606B5
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 11:31:13 +0000 (UTC)
+X-FDA: 85527857226.13.4CDD926
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf01.hostedemail.com (Postfix) with ESMTP id B884940003
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 11:29:17 +0000 (UTC)
-Authentication-Results: imf01.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="g/Rj7Dz/";
-	spf=pass (imf01.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by imf21.hostedemail.com (Postfix) with ESMTP id 4C51C1C0013
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 11:31:11 +0000 (UTC)
+Authentication-Results: imf21.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="Ipx4ce/d";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf21.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796902158;
-	b=n0ln1Nys/n67F/5nnRta/beOQnrit9OOjYqaL0l/BtAoo589Ng4C6B854ynXzFGcudLAkD
-	47PfJiFrWnYwInu88RvFlW+1rt3kUPaWW19u+1Rj632KsxTHa+E4L67SFN2OHch6sHVnJ9
-	PewkG5fWMh4XKdDntRsk4+NkqbMBriU=
+	t=1796902271;
+	b=ZV7atrYyxJlyNka5VsGe302ZS3FbCyZ2I4aM7RrtyZ4zCGGnJUVZwclc7f5V21j4Seeslb
+	t+rRghhGob3OTiapNytcVOY+cjeREnTNYQvW2ydxfg7KP0hd2xpc+QdQU00I5RKGwsbLKN
+	MbArTucJcCgJBx+0jCZLy8S7FPh0jMw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796902158;
+	s=arc-20220608; t=1796902271;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=q5k1cZiLeXTJUcPmUa/RmpRnAlV5OaqmcRJgKRlcW4U=;
-	b=6iSm6TMAXoWlnL05BxLyzW3/jZm2YV3pS1A4MqauYYhxBcd8UCmHsafvsbxJ4Q+U34XteP
-	jk6pPGimp0jp+/IYjpxAbVPxaadnpQRsedBUGGlNaVptSam1MZcakJ6uoEr/+w4rU9ZXHg
-	a2P/iGVRqE1636QCtrGjUiqbQASeUb0=
+	bh=9M7q/EZo8EN5iNp80e3ytJyscAdrSdsFhXfkVz5ZDY0=;
+	b=ti8B1966CuAE5xtu5DbMg97xk3B0ZJMbgUGsgsmxFIVCO8bK1kDl9HoBuWmCmjsnfttTTs
+	Zog9bWMD4AW8s1zVRBjpbsVtqOG2k3SGuf5d9YdhBzqJZfRaaqYeh1LzAXBXg5eqmX0Sdk
+	dTJAMkzxkdUzlnUf6T6mJWhOuTslO7g=
 ARC-Authentication-Results: i=1;
-	imf01.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="g/Rj7Dz/";
-	spf=pass (imf01.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf21.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="Ipx4ce/d";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf21.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 8540342D67;
-	Thu, 10 Dec 2026 11:29:16 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F4371F0092B;
-	Thu, 10 Dec 2026 11:29:13 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 5EF7044E1C;
+	Thu, 10 Dec 2026 11:31:10 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31A4C1F00A04;
+	Thu, 10 Dec 2026 11:31:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796902156;
-	bh=q5k1cZiLeXTJUcPmUa/RmpRnAlV5OaqmcRJgKRlcW4U=;
+	s=k20260515; t=1796902270;
+	bh=9M7q/EZo8EN5iNp80e3ytJyscAdrSdsFhXfkVz5ZDY0=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=g/Rj7Dz/ulQGgs0Q3I2aCSci6niosy1AkT6llUsAH8ZUyBWowZdq9iSDZCrm2xaNe
-	 dJQNyG1dFfrTTbo29nibV7Bpgi/NIR4ZwhrUvnnhzDE3wbykX+ZS5ZrMoztPmQSNXR
-	 4BcZLrfZef2rB1lGLRzccRToNacu+opl3xgMmpz17b4BkOCfqczqBGjmUsquiGKhRW
-	 haOMjfvuU2yMOK4OFpRgOkQrT0wePfJe2H8xcooGomFbWdSp1wRViCnlMSGirfXYpH
-	 PeDanglUplKZxn+Kyg86bz5RC0TFMfbtyUOX7Bi1iIOqI3G1jJrACzvvdlaa6/G1l9
-	 GCRhAToKD0wfg==
-Message-ID: <1c4a3331-05f7-4540-8017-d9e57f58c2d4@kernel.org>
-Date: Thu, 10 Dec 2026 12:29:10 +0100
+	b=Ipx4ce/dRnnns/piLKEi8BpLleciKpAjETIH4zWHHDqAzzp4AXLEYZCNtb+W9hhTi
+	 yVdsNu2OVBFPuTBJa15FYIBY7Xu5t4CiIVefBtjV3h6rEVYJqV+RCDYsJ/ZSzx8XFE
+	 huteO8Opbk/TfP4j+OgIrGZapXqDMOmPOtJPbxDcRtaM/fQJFtAIqneNVUkIbcKlTk
+	 gPbSRMWea7z/4RhCM5FKwBb+E3VGUOEGFP/UhnVaivn+y4dKEqD64LEjb2KJs++XRV
+	 0CmpjkPrGjshpgUE4qRJkBW4mtqgAyUB7tUg9PQ9/QrW6G9zIzgUhLHXJp4N0yWTmq
+	 icHtAuhovcd7w==
+Message-ID: <744a9f75-bbe9-4daf-92a6-354e910f9ea4@kernel.org>
+Date: Thu, 10 Dec 2026 12:31:05 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RESEND] riscv: mm: make pud_leaf() only care about the
- leaf bits
-To: Jingyi Sun <1045704958@qq.com>, Paul Walmsley <pjw@kernel.org>,
- Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>
-Cc: Alexandre Ghiti <alex@ghiti.fr>, linux-riscv@lists.infradead.org,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <tencent_7367D11A5AF64E6FDC8F74BD2A6884C6E009@qq.com>
+Subject: Re: [PATCH] hugetlbfs: fix stale i_mode in hugetlbfs_destroy_inode
+ tracepoint
+To: Jin Huang <studyjinhuang@gmail.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@kernel.org>
+Cc: Hongbo Li <lihongbo22@huawei.com>, Christian Brauner
+ <brauner@kernel.org>, linux-mm@kvack.org, Sashiko <sashiko-bot@kernel.org>,
+ stable@vger.kernel.org
+References: <20261210111950.852198-1-studyjinhuang@gmail.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -119,21 +121,21 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <tencent_7367D11A5AF64E6FDC8F74BD2A6884C6E009@qq.com>
+In-Reply-To: <20261210111950.852198-1-studyjinhuang@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Stat-Signature: 7ydi8g64tpjz3bby53ucr3ix1kqx4zsm
-X-Rspam-User:
-X-Rspamd-Queue-Id: B884940003
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-13.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: xu5rnhribsc88qmigpp5q1jhrgk3pijc
+X-Spam-Status: No, score=-8.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796902157-399000
-X-HE-Meta: U2FsdGVkX1/HIJnhHMJIW5i4h6cgDY05EtX3yURLb8DOSDNdqhzuNE7ocl1zmTnRSY8qCgcGjp+Uz/1MPUR9MK56F9n049MA80LqlDiJ8zoLCLmkmtFaGnsxBDP95ilekwngeiRWSw1OyLngOqL0P6a8PkW39PPRQ9mAcFP5ylUauuBg1tqRruxIAvkOe4r+YQ7tFHB3erlKpbM4fNw/5PfOiUn2BY55JfwqC73OHshbzOMXTPsbFFDYZJO8VvCabp7E7f5EKKyjbhEp2OnbjhaAszlBabhAUHamxW5BYlXUbd5uMbjMc5s3U7jbkaHMcw5nLrk50YL2R8B9FTsUOpAsbzyXtFC+Ja+r4xqGZSpn6WbZXq6eFX0b/uSxrvEFJk2806auTydQhVAQUF3x5btsUECWLWEXH3r+QbqSEjtk3ZPPKfFvybP7ift8jz2SPI1eIN89HUbuFNShv5EQgtu888rxKe6pT50MkzNTt59Onns2PkfDvEJJKocxY6FmJ0hn4Qj1HhbsO6gsZ7vEzGqQMr3PvvCt/Ba0OCqikyNRBN9U8vl7fWAFhsPk+VF6fa+m/08hc+qKEckOPLa9rzS2Bw9ioQ9nc/FnT6n0ikbcOXDKXFyTg1siGW6/njJDrwUSHG4Hf7hT6qiE0kW+eCEpISgIr1z+2d7Fa/etdwU7XZUeFmow6lCEkY+gZl6OUFoSvzDUDr8D0hKGybmpxZBbHhy+K3g474lO2P6XzgrTYW4x+A0jmA7WdiGmJ5vPTx7t1wx1IQJMIKpixXYZD5wjl9bT9kV5rE0qhVqtMqgrMLa8zyiLQZ24I7JEohxURsNBB9wxJ29QKLf2m9kiivuvczKaw+QYE0ZdpNDZHS6mMaEP5QOv1NyNKS/m5iFjq8r38j8NmNyGu2b1PbIhZYSlS8WuXtcgpdpTIgRhFlLp/dU3PmFizlfzzp6dLHaftq2jN3IfkOh2uATsDtB
- lKjPxe74
- LFz6QetGBw+yrLNIM4/Ly06Lv8jucE6Dn0iTEHHer4XfabifwEzSt3hRafB8/CqyBRtZWBlRnHDJ3BTgAOwdCMPKOv0Z4lX3jzuqJGAt9dy+UOGLDU7XHxMN9GjQKJPadJlefobU1HIHR9+puZq/mHXlsoGAKKCleUFs+IAAVgUJSyfm8Mq8tnuLMwxnMaaIQI6/dCEiGSHLJIDonZLDNuuYRPP6FJbHB5g1DE18I77CiGiCiSV/dkIQvq96EYzVEpKSXH7hPg7zzT0Aixz68JfE6uZB7MkUxO/vZVEjat0o5JV0FDlqP8OJIG8Tg1kaxVrpFPf88SEbVDBhUi5y4yoPwZoRO/WryC8VEGU1f9D4sW8RZHkh4aH1MdRHCZkRmEsDliRUxtMLUjhoDzZkg1xWJ4057gQY8iJkGfoSx4JG/qZr5corGdb2/ny1r7XVcdBS9417nctxN0Kw12XTAtmk6mBN/SXcTqjuidZ9yA0J+oS1ZRoZ70H1ecOh8XanTnfFeRFhjB/+FspRjnnA0iv/h2XC4pUFv2h5aJY+j9ePv+zVeODbEWRwkaxrmK5IQBynN5aNsVPuxrds=
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
+X-Rspam-User:
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 4C51C1C0013
+X-HE-Tag: 1796902271-464170
+X-HE-Meta: U2FsdGVkX18ydiWDgJZoJeERxq/v9IVJyjejdwzA9UbtS+iF8Nv8u3AvJEmsyslTciXVJbGJWn/xWEquKI4i7RwSIYVY5sEQ6fsr9K9zo0eCmYfHDwORds1b7DqNUNtE5Oz0V4ai9PjbULMycEaK/tZLSJUPNimZExi1pnMQQfIE8O1WgPH1LmWMwA2a6fyO2mV/y3P0bk43lABgXayCGYAIXzwB7UP7p7oPAv2V3ruXU9pJPx0Q+eEpz+i4e/IRQtyaXNf2a9G3JyQKPtLy95jFCsmEUa5PwchJ42g5E5poP0UTqMxfTm3YF+tuuDsYjm1rzQJPZNxl0uVCbdoaxVwSTxcdbsL205WfeNn1NBC5SZJp9BjCXa+VRMXNCv9q2J6mxncvdFH12xmeCfvGHAvpn1yAlOYLyCP2M86yUV+Wan+z9+iZjnMVBPhc9Mcf6KBHczBPY8HFzXvr5jDBDF/kJTt7hbNQHgdT2O6Dw5AGZJezz+rPyfCqeEHnQELWn+l5UH9O7sj5nW6BR/t0vPEkrtdJvZyBmOTVKqsHcsVZjvD5/z6VZC0jCrDxzjr1YWXP+cGSyTz5Ne87Cl2Lm/1LwnO8yQgbFxLFXUbl5bIuPWVf7JpgZ7z5XJgD4nmkd6VsCobFjyHeB44BxwaCz0xfH39j9ldz2lHyjvjt1QV0KphORJzcu3QOpznuS3y78wVOB1VCV3KYThZUKRQx/g9Sivnx0UV2SATR7j3mZGU1+c/KrCxXUIwIm6+HF5+bQwC7ZCT+j13V9L9zEjsz8LkqygBB1hHSmIB01kgtMwJ60H1b9YNt5rJEO4ScEjkoMcS1650e5sxY8ZSC1hW56F5F85AA0mNeE5g2Z6nHL49BxpKjC426bi7cQftGSw/e0qynhI8ESGgJ3mP8baOMTO/y1uWaTkPMY0MULkls8cqJiJ8a7Al0gm2gXijkiPc66HkOGKGwTN1fDIugIii
+ e5tJ9saH
+ q2BWGzS03lZvimhippugspHqDXiXCAl0DEDuovawnvRUeK6nN5d9HoyBwXb0h2NVum7UaeKNtG6McYDJ3p64Fn8e0J7bjDhz2yBK6eWUKFHFBGbA7Gwn0rcMPH+j4usvN+PlWxWdUBXhDQ6m4dn4R0vGxA9/XOJ2NhNcwsX5AuS2FmyfTSQ2WpLaj5GDWHUcCu1+6sH04FgQoq3YanWXy4ouiIh+12ITFSKYRwULz+KbMl4lSXvfkXPNVZi7SXIaWUNudJ4jElKA6EjHqZ4l9KKQCb8Ts2tA/dvCNLTfFO1Y8JNjEdr/6tXTwNL1xDIe9pA3YSvBi9tBcLnP7p4btUL5sXhGBRo9Q1CiDxRSDRcELV4Wo6X0LyV40PNjvU3pCx0zanCmxKltKwtzoTV4pxc136+a57mmT1/trJcCZhG+VdjG32amgVvuGEjJS6Q8OIM8TaxQhFxKKfb3UjRppZL2I+Q3C8tjpi1TtrDdvDb6kjqWDhnBqu+fjI9MuO4EuBnbEa3Qk12qriG/BdsfzcWl79Y7XFksM+CSHm//NO29rRzTans4Gnypil/fOisHTNUvFNuttj2s70TPJsbb1EaDMwnpJAzfKBC5SaqdBY006u+Y=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -142,69 +144,26 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/10/26 12:23, Jingyi Sun wrote:
-> Since commit c3cc2a4a3a23 ("riscv: Add support for PUD THP"), riscv can
-> map huge PUDs, e.g. 1G pfnmaps of VFIO BARs. mprotect(PROT_NONE) on such
-> a mapping goes through change_huge_pud(), which writes back
-> pud_modify(pud, PAGE_NONE). PAGE_NONE does not have _PAGE_PRESENT, and
-> pud_leaf() requires pud_present(), so afterwards pud_leaf() and
-> pud_trans_huge() return false for an entry that still maps 1G.
+On 12/10/26 12:19, Jin Huang wrote:
+> If security_inode_alloc() fails in inode_init_always(), e.g. because
+> the LSM inode blob cannot be allocated, alloc_inode() passes the inode
+> straight to ->destroy_inode().  hugetlbfs_destroy_inode() then emits
+> the hugetlbfs_destroy_inode event, which records i_mode, but nothing
+> has set i_mode yet: hugetlbfs_get_inode() sets it only after
+> new_inode() returns, and inode_init_always() does not reset it.  The
+> event thus reports the mode of the hugetlbfs inode that last used the
+> slab object, next to ino 0:
 > 
-> Core mm then treats the leaf entry as a pointer to a PMD table:
+>   hugetlbfs_destroy_inode: dev 0,62 ino 0 mode 0100751 size 0 nlink 1 ...
 > 
-> - munmap(): zap_pud_range() skips zap_huge_pud(), and
->   pud_none_or_clear_bad() reports "bad pud 00000001000001e2." and clears
->   the entry.
+> Zero i_mode in hugetlbfs_alloc_inode(), as xfs_inode_alloc() does.
 > 
-> - mprotect() back to PROT_READ|PROT_WRITE: change_pud_range() calls
->   change_pmd_range(), which uses the physical address of the 1G mapping
->   as a PMD table. For a BAR that address is not in the linear map, so
->   the kernel takes a paging fault at 0xff60000380000000 (the linear map
->   alias of the BAR) and oopses:
-> 
->     epc : change_protection+0x498/0xf74
->      ra : change_protection+0x2e4/0xf74
->     [<ffffffff80263f4e>] change_protection+0x498/0xf74
->     [<ffffffff80264c18>] mprotect_fixup+0x1ee/0x32c
->     [<ffffffff80264f96>] __riscv_sys_mprotect+0x240/0x344
-> 
-> pmd_present() already treats _PAGE_PROT_NONE as present, so PMD-sized
-> mappings are fine. x86 had the same problem with PUDs and fixed it in
-> commit 144bb0aee33a ("mm/x86: make pud_leaf() only care about PSE bit"):
-> PROT_NONE entries must still be reported as leaves. Do the same for
-> riscv and only check _PAGE_LEAF in pud_leaf(). pud_present() is left
-> alone, so pud_access_permitted() and GUP-fast still reject PROT_NONE
-> PUDs.
-> 
-> Reproduced in QEMU (riscv64 virt, Sv57) on v7.3-rc2 and on mainline as
-> of 2026-11-19 (v7.4-rc3+), with an ivshmem-plain device (2G BAR) bound
-> to vfio-pci in no-IOMMU mode. The reproducer mmaps the first 1G of BAR2
-> at a 1G-aligned address and touches it; vfio-pci dynamic debug shows
-> vfio_pci_mmap_huge_fault() with order 18 returning VM_FAULT_NOPAGE.
-> Then:
-> 
-> - mprotect(PROT_NONE) + munmap(): "bad pud" in 3/3 runs, 0/3 with this
->   patch;
-> - mprotect(PROT_NONE) + mprotect(PROT_READ|PROT_WRITE) + access: oops in
->   3/3 runs, 0/3 with this patch (the data is read back and written
->   normally);
-> - mprotect(PROT_READ) + munmap(): no "bad pud" (control).
-> 
-> x86_64 with the same reproducer shows neither problem.
-> 
-> The issue was found with a research static analyzer for
-> cross-architecture inconsistencies and confirmed with the QEMU
-> reproducer described above.
-> 
-> Fixes: c3cc2a4a3a23 ("riscv: Add support for PUD THP")
+> Fixes: 014ad7c42a69 ("hugetlbfs: use tracepoints in hugetlbfs functions.")
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://sashiko.dev/#/bug/linux-e475efcf-eddb-4811-8c0f-aa346aae02fc
 > Cc: stable@vger.kernel.org
-> Signed-off-by: Jingyi Sun <1045704958@qq.com>
-> ---
-> Resending after two weeks with no feedback; no changes from the original
-> posting, and pud_leaf() in arch/riscv/include/asm/pgtable-64.h is still
-> unchanged on v7.4-rc6 / riscv fixes / linux-next.
 
-I'm afraid risc-v maintainers are not responsive these days.
+Why is this stable material?
 
 -- 
 Cheers,
