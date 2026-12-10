@@ -1,93 +1,92 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 17425606A336
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 03:25:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9240B606A32D
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 03:25:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OPQhmIFW
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=U74Zb6Dh
 Received: by kanga.kvack.org (Postfix)
-	id C2C3F6B0696; Wed,  9 Dec 2026 22:24:51 -0500 (EST)
+	id 771696B0697; Wed,  9 Dec 2026 22:24:53 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id BDD766B0697; Wed,  9 Dec 2026 22:24:51 -0500 (EST)
+	id 7219D6B0699; Wed,  9 Dec 2026 22:24:53 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id A08366B0698; Wed,  9 Dec 2026 22:24:51 -0500 (EST)
+	id 6109C6B069A; Wed,  9 Dec 2026 22:24:53 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 6CA6C6B0696
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 22:24:51 -0500 (EST)
-Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 993898060E
+	by kanga.kvack.org (Postfix) with ESMTP id 392FB6B0697
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 22:24:53 -0500 (EST)
+Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id C3886A81EE
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 03:24:52 +0000 (UTC)
+X-FDA: 85526631624.03.4A08AF1
+Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
+	by imf07.hostedemail.com (Postfix) with ESMTP id 0280C40010
 	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 03:24:50 +0000 (UTC)
-X-FDA: 85526631540.26.3389E43
-Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
-	by imf26.hostedemail.com (Postfix) with ESMTP id D668A140004
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 03:24:48 +0000 (UTC)
-Authentication-Results: imf26.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=OPQhmIFW;
-	spf=pass (imf26.hostedemail.com: domain of 3fxsaawoKCH4lvjqwijvqpiqqing.eqonkpwz-oomxcem.qti@flex--jthoughton.bounces.google.com designates 209.85.214.200 as permitted sender) smtp.mailfrom=3fxsaawoKCH4lvjqwijvqpiqqing.eqonkpwz-oomxcem.qti@flex--jthoughton.bounces.google.com;
-	dmarc=pass (policy=reject) header.from=google.com
+Authentication-Results: imf07.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=U74Zb6Dh;
+	dmarc=pass (policy=reject) header.from=google.com;
+	spf=pass (imf07.hostedemail.com: domain of 3gRsaawoKCIAnxlsyklxsrksskpi.gsqpmry1-qqozego.svk@flex--jthoughton.bounces.google.com designates 209.85.216.72 as permitted sender) smtp.mailfrom=3gRsaawoKCIAnxlsyklxsrksskpi.gsqpmry1-qqozego.svk@flex--jthoughton.bounces.google.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796873089;
-	b=1iLciKmm6sAb3IqN48nFm+oqL9K4+iLRrFlP9OC4PE0j/0CAiZyHt2AkkOyiZ7WncK4ZtY
-	xKrOKqWibggYz8iM77X96ZSYGv24NlGLMXCsu97+KKyihzxaSD/y31BM7zLX0TOyj2xL2C
-	Gl1aylLT0x3qr895PcRmwwrqTfkPrFI=
+	t=1796873091;
+	b=63FnqZmy5iJiIuhHfTgCTtf5xxtyDfdUf9OZj2RRw504Wavffkj4sCDv47VucXaqMwGCnY
+	XdxnV3VdOLTDQvrHDAjrWSOvoBn1QIf+u2xLJ6kLknw20LnsBdVZblxZPP91EYlgk5htPb
+	bMLPxGcu+yWUW/cc+1NWIdaozpLASnQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796873089;
+	s=arc-20220608; t=1796873091;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=PexpeQB2V8g9OV6YHfqiLjJ4+n5B6Ud9NzFCwRWWZXA=;
-	b=TGjeThr/MQOqfcCf1gtBuK9hi0CwMD6ajZ1fVeGPLNtuo8MmwTEI+8MYkkwWiJXZT3kpgD
-	YdvRrEIbef4koY4rSgVQ1ADfgBMU6Bovk8+p5/y8hp69vRaLg+jROoqf0m6QGb8THTeswL
-	LCgEw1QY9Xw6nUG3g4KGPAdSGXoiCyQ=
+	bh=hRnSmsd9oZRXS9Jusa6EgXx9fj/gnScLGrAIlSCCzjE=;
+	b=76cZH5YgAJR7T+XmbpjTyimDNs3+wVfFznPG4/0Z7YYZAKl72oEh3rbaMcoUIjiPmF/0ww
+	JJdrHPkYO11onffmzcLr1J8+mNrP0G2t/2ZESRjJbJfMZ56XvId46OYXUbzNgSulnFmBTp
+	cYNdOyekW2BUWoawtGSoo/ImVieB3EA=
 ARC-Authentication-Results: i=1;
-	imf26.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=OPQhmIFW;
-	spf=pass (imf26.hostedemail.com: domain of 3fxsaawoKCH4lvjqwijvqpiqqing.eqonkpwz-oomxcem.qti@flex--jthoughton.bounces.google.com designates 209.85.214.200 as permitted sender) smtp.mailfrom=3fxsaawoKCH4lvjqwijvqpiqqing.eqonkpwz-oomxcem.qti@flex--jthoughton.bounces.google.com;
-	dmarc=pass (policy=reject) header.from=google.com
-Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f1426c0ee8so20489595ad.2
-        for <linux-mm@kvack.org>; Wed, 09 Dec 2026 19:24:48 -0800 (PST)
+	imf07.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=U74Zb6Dh;
+	dmarc=pass (policy=reject) header.from=google.com;
+	spf=pass (imf07.hostedemail.com: domain of 3gRsaawoKCIAnxlsyklxsrksskpi.gsqpmry1-qqozego.svk@flex--jthoughton.bounces.google.com designates 209.85.216.72 as permitted sender) smtp.mailfrom=3gRsaawoKCIAnxlsyklxsrksskpi.gsqpmry1-qqozego.svk@flex--jthoughton.bounces.google.com
+Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b40e7f4fa2so1841110a91.2
+        for <linux-mm@kvack.org>; Wed, 09 Dec 2026 19:24:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796873088; x=1797477888; darn=kvack.org;
+        d=google.com; s=20260707; t=1796873090; x=1797477890; darn=kvack.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=PexpeQB2V8g9OV6YHfqiLjJ4+n5B6Ud9NzFCwRWWZXA=;
-        b=OPQhmIFWaGWaLL3AygUb6DsdkYc3BfzkcC8VfUY4k4iYEAT/DgaWLksqYGm82xbDOP
-         zC9z3o/YTg2iIvN42+HXi4gzeX6PXQCCotC7Q2PDbbpemAV5+vJn7kFCAFxIB1LFg5EA
-         D76cPIrHgMBzkehUGfs6t6iibSLoxnpuWfs/kv+Ro2pQPpmBaMt0XANVcroiLbYr3bM8
-         F6kNElz3QLrY6usbhcDOsPeXjUSZ9wbdrPgf15xobT6fBbchwwDQy0+/9t5REmO0j6hE
-         7x6+TKmXDUKJz1s1CtVe5X792JkFIOl4CUE8+uqL9j228m3Lv6SVgvsbnwuGd6qVbLRp
-         xEMw==
+        bh=hRnSmsd9oZRXS9Jusa6EgXx9fj/gnScLGrAIlSCCzjE=;
+        b=U74Zb6DhIr+x17nLJBE4MFH5cIHoUY4STnqnU7MfrobnY9LTZlHNDIjm5vtnL/3YCZ
+         ypC0cMtKcxr7bayXqcBD4NEaKUyDh9j8uPsWsMZHo4mq03sjf6JvJwuzNnm9izzFe0Sf
+         0TM+ehJ29H2/x6VUCRAqiuAeQ1zBBQrdts4X84qK4gbei3KXSJrRl1kY6NSgbm4cpgiX
+         6OeN1Pg98CHERNDNgK46grG8B+ZxOdM0IRnFHjYkXPo6rNEMf7muqYnhgUfCGUs5Xgbd
+         5TwPWb0HuZpt1NXEaTdh5A1p/f7zTyDUW93nDVrllNf5f3AoDrqX3JqxGrNFccjT0D7m
+         Ne1w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796873088; x=1797477888;
+        d=1e100.net; s=20260707; t=1796873090; x=1797477890;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=PexpeQB2V8g9OV6YHfqiLjJ4+n5B6Ud9NzFCwRWWZXA=;
-        b=SKPMR6pscuUjBIu+GscymRdt6wBp1gJVLkpk18k3230/0UFOwv/TMQOb/SE303AEjU
-         7emh6a3dRWd4ft4V9lT6GWc0wKMO8x30mmNNGAM5h8qHtIl3C2MoKQ6OzY1z0h9xCDTm
-         CsYCCQKa5Ij1fgOU4bGfmlQADEeLmkCzaFho+317uUMcT3F1tUjxcsclca1f+dIFuuXC
-         OoQOXevO0Fn44t7CUL7jAWmlEmTh2KgNy56lqbZ/SPMZAhRyTKlSxy2hvkP2VZU6Tt5H
-         5eMDrorE/24W15RHm+xugXZFun+YGoqinAqfoZKBu+po9+1NCIS/M89i9BSnxy8rz9PP
-         es9g==
-X-Forwarded-Encrypted: i=1; AL+hErEI7fCkrrNGEa3hV922/9lgyi0fRT/7jqJSVb9lSJZCeVTrPtnmRJqeTxWs+0ByORDvYM/xgGgcKQ==@kvack.org
-X-Gm-Message-State: AB4q+uHFzZT9Z3JbVd5VbvDbsE5V7htXLyyzRc+aPZHafFxr5NBwZa+J
-	Ni1DmCiF56wAWqwkwxZGxCRHVDVyd1roBSzVIy2FREPKIAoTCusNByXeXkZ4lhDXzyhWr40hRyE
-	kzjKfFGa+KFxzdDKFnIVTQw==
-X-Received: from plev16.prod.google.com ([2002:a17:903:31d0:b0:2ea:7f9c:2ce])
+        bh=hRnSmsd9oZRXS9Jusa6EgXx9fj/gnScLGrAIlSCCzjE=;
+        b=HN2uQSCD6jvyDyCLTHAnjuERzgqqwV/kmk9aVoCIymrVS9qRn93YZ+yUNCSYQf+0GJ
+         9zpMPnZheOJz2306MFevZ3BH2f09PKgdDUuRTidzmL9tGjj5w4avfxovaWau1d/T7vLF
+         WgBZat9457O438H/YwFH8Os6hp1xy1+CIRJYd3+6XUVLxeRMP+cz5rPv+xvZl33LLBWj
+         1bbyXZFSK/btXCLbnWRnu0TGlHA5fwgSzFx9zCjRrRFLIVNgX9eHtIoH/GN70RChT+UA
+         hFwNKuZa2CH8rLSi6OQHK2ExEC3//bmY038Rk8aqMf9lrkCPa49UxQe8INY290UqMDgD
+         V+Tw==
+X-Forwarded-Encrypted: i=1; AL+hErGjNkf4OUlbhAnGfkCaxfTFFWptYh7bXR2CH5/1GezHDIo+rY6PQmgyWxa/uBXnxaeA0K+CKM9bpQ==@kvack.org
+X-Gm-Message-State: AB4q+uFy3R+qG2k/JFMFP2CaTKhTh1joUJamlz2JVTcRf8jhBlLi79yE
+	R244s3CBn8AedILOY4kyrpPx++F2UcEJJ4WZqt+lNO2QG+3sCGxFrkubkSW4MMBBcBqcCXiqkbM
+	afgnDUo8alPlQWvPZxRnHiQ==
+X-Received: from pjbnu10.prod.google.com ([2002:a17:90b:1b0a:b0:3b5:ec72:8a6c])
  (user=jthoughton job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:903:1b6f:b0:2f0:6576:280f with SMTP id d9443c01a7336-2f42c3ebbafmr51321685ad.19.1796873087562;
- Wed, 09 Dec 2026 19:24:47 -0800 (PST)
-Date: Thu, 10 Dec 2026 03:24:15 +0000
+ 2002:a17:90b:3a05:b0:3b3:b632:7f1b with SMTP id 98e67ed59e1d1-3b86f35a6f1mr5161512a91.12.1796873089582;
+ Wed, 09 Dec 2026 19:24:49 -0800 (PST)
+Date: Thu, 10 Dec 2026 03:24:16 +0000
 In-Reply-To: <20261210032427.1373164-1-jthoughton@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261210032427.1373164-1-jthoughton@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261210032427.1373164-8-jthoughton@google.com>
-Subject: [PATCH v5 07/18] hugetlb_vmemmap: Allow architectures to make HVO
- enablement boot-time only
+Message-ID: <20261210032427.1373164-9-jthoughton@google.com>
+Subject: [PATCH v5 08/18] arm64: Add bbm_through_af capability
 From: James Houghton <jthoughton@google.com>
 To: Will Deacon <will@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
 	Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
@@ -100,19 +99,19 @@ Cc: Kefeng Wang <wangkefeng.wang@huawei.com>, Nikos Nikoleris <nikos.nikoleris@a
 	James Houghton <jthoughton@google.com>, linux-kernel@vger.kernel.org, 
 	linux-arm-kernel@lists.infradead.org, linux-mm@kvack.org
 Content-Type: text/plain; charset="UTF-8"
-X-Stat-Signature: 4a6qwmbp3wrx94ct4smoi67g8wtis59x
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Rspamd-Queue-Id: D668A140004
-X-Rspamd-Server: rspam09
+X-Rspamd-Queue-Id: 0280C40010
+X-Stat-Signature: h848xd7tiw5yheb4ukwfnq74to87eqqy
 X-Spam-Status: No, score=-26.7 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=unavailable
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796873088-860204
-X-HE-Meta: U2FsdGVkX18t/3qO7ZCxjqyRnk5RAjMwIZQnwbevxV6WzzXsM4slEKOJl942KMopOKJs7kZokRSoNCV8aJSyaJ2Z8ttTH7axIM1kYRTxz7PrPgSdbVABRKhBVRmKA/O7Z64SA4Fup7P+HUpiBPPHNnqHDyiiuV+Vvax/XOzaxUHsWOfQe6lUfslP5je2mH8x0IRYmLu8YxiaDP/e1zQ3M1c0IPkHYMl2CSoOWBNXaZ9IM0tZKOjfxarjBuhonFk2+xWAgsKqwyxiUd9e1pS6MeDgpLOb5y/dXDBwctSulZSy53Hur8RxSS/9NsHlhH5B8NuUYEinl7uodRuOermUI3txMM689u+Bru6jQdjRYsbtxCY1fsSsdKdTji/LpabYuP5r8RK1VPjEicU0p5FlBTu0Fwv55cJks13gqtdvy8FE+ctMDC/PVPBDedJaR/qS6tnSCZY5ncBSriewUcL6GP42waR9mIQVgKcFIHQ89kie06zf4yLV7DrvYhID2UBAQ++okNK3bsmmvOCMOm5Qdd3c0iv4db5in9ekcCF5KYsurvR2SuK1q3NPWrYm3FSOzIK7E2WZ7bBzIbc1l3TPJih9UFkPiODHfjGRYCAq2iV9uv8QPfEknmKZJj6LuxqCJcCs7vSFIbT+15NZu6CTazZvuEA1i41BpYB3jSFW5j0Xt9eTYawUvJv6rfB95NT82by/wkHICPnLHdEAvTUw6CBJ/q9ZhOAgSMhkgN1SahSfUmLt/i4ZEJB6Vzei9ro7weFxI6QLkMbKNfbkG1/QU5UaITtIRpXlvc6JKFqvKR6Abra0F790V9DNynFYVOFGqGW9ND0v4/iBkXBD9JNgu/S6VqlIltaRejS/coYzIUbBwuxX/hTXCY+nveVyvS87JNdV7gpZ0TBaR09NbBomC4vnoNWaKbXi41GONVNBYKDMAlg37bvU2L9PSmA5LRXeJB6LVxYhsQHk0lbhq/A
- 8RXnKSDl
- LnfV479sDtNVGJWFbp/Ti4a2B8uJtdFyUqnW8TI1S4i3EwrPgAi9UtdYrUlGwoBSqeHPtHAzStPvnxW8RPEk8y0BQpfV7w093qBwsj06aq+mcl97iyb5TnZSyiVqZFQ5gursBDGNgKSEU8lzIAOTA9KlWvzigcAdpPxpU/SdrH6Lo3bIHf5xV8TPO89beiFlA52ld6QEdjhMw5SJFfLXkoUJBObjGb5pojzeubZ63vInKTYnc0tjiPwsBylQHpRCnbhTef1+l7nJ+PlZ2jnYty04rO8791FW0CL/u7dkqLCLXSgLsSgskYSMx/6SP0tj2XffbiWQ8HKSZa/9aNOGvWS8s8XahVf/RmE/TZa4An8jfpllZ2wUTPEN6s84VgfATiCXrB17NUGgjLwRHQA8a/NR5XjZtY0psAb8kbrtw+OnHshjNhZYM+swsAUBLY4cjz0JRwtRUC8uU1sb770IrC4Ak6eooKp62tbv4EWyhVpug2nwklH/4cDtO+j7NQvJ4fdHej9qUpfoQ5/PEMeCmupX0atCLLQ8gMBYjJ3zYXq2ljS6mFJtz4BHhAviv/MRmIXk53xrTJiLdgjKfuWWjZrZnWY3x9U3925h6j583BnjQ6AZGKPNo/J1IZRbPt/NSlFjqnqvRB+YS0PP2ox+BUAlyiQVz5dvfAGFkl4Mc1l0AggHwSH7Io5GoakSBFQBAz/vU7wFAMyNUQ2Ik6JtAL9nEjuYXP8HS549ZY9qyiNAPMMBWzy+aBcUKLJHcP01wYs8lc/HsarnVMBeuPnW6fRDN3K/btH/iAFzSZndRDJKMDOoDtzkiGC0w0iaOCJKcVvVaKuI/hvDSZSZJYJ+9JLgTbIC+go+Gv7Y/
+X-HE-Tag: 1796873090-412625
+X-HE-Meta: U2FsdGVkX19VPnaYXYIj9ZtmmzAN520EapZiK/h2UMFjG7Iddq8YlbksJQE66DCHzqL6Vd+DbEwbC3khXhawZFLF73a98QCs/8WXq/yRKT4/3TybTejoAjxc0Y+r6BdB5oDRKYYUmfXGViB3vSOAqLd11fJYgAqD7PchcekHj8/F6EXdlHPz+lujgzKI0DEjPnjesVRe00EiurMOsoyOgqP3EVkIO8bpsaqRTiC7S6evqH0ds2KujDqV59K+zlBMz64/L2XFRZnIL5sEGS/A8tw3j/T17P+/Ss0zBN9DQ8fbBQNfIvDdHqg+55LIw0fIWnSGqBkt0lLMEtFsShhhOO0iGWZY5bJDahgYIh58/zb1h/qv/quZ8cYXFg5ZQE/yz5ArqUdpUrJpW/r/9BkcEaFZD4IsKQwphfrdL/YxoUhWKRcCuLpomAXr/+APo16hhu8JWzTCAyO3VloB38Qq8eXUroG8k8wrm2MGrtKq+WKCR1tLVJs+vw5YJkpGY2NtuYLfwpCUj04GNJSIgolf9fg7fJfLvmWobBXS0QOQ3W4mdBm1U26IkORu8ttqP14uImvRMCUBSx7Kutg8ZTX0lXQhUvoopY3wAF+l2OO3LT4hTmI61jdOsxWfDIRrMWAYczkSdVt/asgebaSerxTf4CGo1asPd36hPR04elkJmPLXN81yfeqkdY1yQyf/CgQFZnaQa1vsuIrXSxR8ZAB8IJfPvbMd4Taqxo2TmW+skh6JGeTQ6RLBF2RZuigqQTztD9cavpMn+vx8+JWD/1FrSzflIapZzyoi/4rPN4AksJNbJlHD9Bq/DUeE9l4Yq2shRR6GcKUKSZiGNqIFdBGK7BpNGAYmeTZ4fieT/v6daoBB2/3qnzl6EhwQZR+Mn3Q3bD8PqY7H9KlP+DEVyHXOqFDN62HTUJFzijHcD/xMnf5lXeCwC+pJW0gK31SXL0eU2wIOF8kyA8gDC6NLndG
+ U4fyMpSf
+ kZyvSl4opbOaL3IIpaOOmF9RZpzBB62vVXbu8m28k6N9MVtgmLVvuzsjP8XCOHt+72UiLyX7WKnABXScRDKqJ9R0pevIwnYq6vacR2TghkcwoZ8gZ1FUxZRUgP2PFJDeVzgvqnhccEWDr1XEsMeLILFKMfVlP4pcfRBioN9jc7aYXL+wItopisBPxgaxEGfpgxEQujj/H/60XznFOZdGeT4SWkfGjajrr9Hi0inizt5/PfT45C78bb86lvhudIMG/2jqxAshWxdjFiyHifOL/Uw6ClOb5iw7aOrgywvDNtykH/p4xhgA9eINbhBnoLWSQJtQRdBaQ1kHuXxHErZnTmg/3/u/gD3Yuiys1J5vjjck0SsKP0Lh3vGtDzNOAeikhTn2NY8j7/2ATZ6zb9fDXXF4hG4W8cZpUpBIn+D1GXbhha2xrsDafUklxG5utPmAvmA2kcGm84SMiCsnflI3M38eh2h4zLiqXbWiHYekWqGj2/fLFvtF199esg8+dr6lzmPEkKyOzWo45PbQ6PEs50FZ0ljWlkHYSin5a+BzzWWw9XPdLwISgPEy01GTitdAy0bCqrk83a2IxwZ0EGysx0iN6qirL8bFmrAjQdsSuoJqb8rz/Pw4Ye+2+WmjvBIud60kbExwczEU31wazmXVXjs5uaudDnRbB2f3TRAQylcqF9G9oJZTn6tvqxhwg81BLoEt+BWjcle4W5QCjP3dhQd3K1lEFTrK3Rn7fPtEIZkXtp3JsVPHpnkfBon2lLx1JdCHdZl7iaclkdCuQyCseLs/DUXFYfkLCeZwiR03BHLhUSPOUsgkN32E0E6J2iUj2cCNsJ7EFZBULZfcURygpgcs32g==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -121,89 +120,147 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Architectures may need to configure the system at boot depending on
-whether HVO is enabled. For example, arm64 needs all CPUs to support
-hardware updates of the access flag to safely update the vmemmap in
-place, and may want to refuse to online CPUs that lack it, but only if
-HVO may be used.
+HVO requires BBM Level 3 for the block -> table transitions when
+optimizing the vmemmap, and it requires hardware AF management to avoid
+taking page faults on the !AF translation that is installed as part of
+the RW table -> RO + new OA table transitions.
 
-Such configuration is only valid if HVO cannot be enabled later at
-runtime through the vm.hugetlb_optimize_vmemmap sysctl.
+Call this requirement "BBM through AF"; i.e., all CPUs support BBM-less,
+in-place TTD updates. All CPUs must support it for the kernel to use it,
+and BBML3 support may only be known from a CPU's MIDR, so model this as
+an early local CPU feature: it is checked on every early CPU, and if it
+is enabled, late CPUs that lack it are rejected.
 
-Add CONFIG_ARCH_HUGETLB_VMEMMAP_OPTIMIZATION_SYSCTL_RO for architectures
-to select. When selected, the vm.hugetlb_optimize_vmemmap sysctl is
-read-only, so HVO can only be enabled or disabled with the
-hugetlb_free_vmemmap= kernel command line parameter.
+It may seem odd to check for HVO support directly in bbm_through_af().
+If this weren't done, any system with mismatched HW AF will no longer be
+able to start late CPUs that are missing HW AF if all early CPUs have HW
+AF (and BBML3).
+
+This depends on HVO enablement not changing after boot, so select
+ARCH_HUGETLB_VMEMMAP_OPTIMIZATION_SYSCTL_RO.
+
+To know whether HVO has been requested, parse hugetlb_free_vmemmap= here
+as well. Early parameters are parsed in setup_arch(), before the boot
+CPU's features are detected, and all early parameter handlers with a
+matching name are called, so this does not interfere with HugeTLB's own
+handling of the parameter.
 
 Signed-off-by: James Houghton <jthoughton@google.com>
-Reviewed-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
 ---
- Documentation/admin-guide/sysctl/vm.rst | 3 +++
- fs/Kconfig                              | 3 ++-
- mm/Kconfig                              | 7 +++++++
- mm/hugetlb_vmemmap.c                    | 3 ++-
- 4 files changed, 14 insertions(+), 2 deletions(-)
+ arch/arm64/Kconfig                  |  1 +
+ arch/arm64/include/asm/cpufeature.h |  5 +++
+ arch/arm64/kernel/cpufeature.c      | 50 +++++++++++++++++++++++++++++
+ arch/arm64/tools/cpucaps            |  1 +
+ 4 files changed, 57 insertions(+)
 
-diff --git a/Documentation/admin-guide/sysctl/vm.rst b/Documentation/admin-guide/sysctl/vm.rst
-index 3cb0138e850c..f29da7a35289 100644
---- a/Documentation/admin-guide/sysctl/vm.rst
-+++ b/Documentation/admin-guide/sysctl/vm.rst
-@@ -699,6 +699,9 @@ pages.  So, those surplus pages are still optimized until they are no longer
- in use.  You would need to wait for those surplus pages to be released before
- there are no optimized pages in the system.
+diff --git a/arch/arm64/Kconfig b/arch/arm64/Kconfig
+index 9b08b2457a55..4cce60c2de66 100644
+--- a/arch/arm64/Kconfig
++++ b/arch/arm64/Kconfig
+@@ -61,6 +61,7 @@ config ARM64
+ 	select ARCH_HAVE_ELF_PROT
+ 	select ARCH_HAVE_NMI_SAFE_CMPXCHG
+ 	select ARCH_HAVE_TRACE_MMIO_ACCESS
++	select ARCH_HUGETLB_VMEMMAP_OPTIMIZATION_SYSCTL_RO
+ 	select ARCH_KEEP_MEMBLOCK
+ 	select ARCH_MHP_MEMMAP_ON_MEMORY_ENABLE
+ 	select ARCH_USE_CMPXCHG_LOCKREF
+diff --git a/arch/arm64/include/asm/cpufeature.h b/arch/arm64/include/asm/cpufeature.h
+index 7d7b8eb7f72f..4434bec2cbd5 100644
+--- a/arch/arm64/include/asm/cpufeature.h
++++ b/arch/arm64/include/asm/cpufeature.h
+@@ -914,6 +914,11 @@ static inline bool system_supports_bbml3(void)
+ 	return alternative_has_cap_unlikely(ARM64_HAS_BBML3);
+ }
  
-+On some architectures, this knob is read-only, and HVO can only be enabled or
-+disabled with the hugetlb_free_vmemmap= kernel command line parameter.
++static inline bool system_supports_bbm_through_af(void)
++{
++	return alternative_has_cap_unlikely(ARM64_HAS_BBM_THROUGH_AF);
++}
 +
+ int do_emulate_mrs(struct pt_regs *regs, u32 sys_reg, u32 rt);
+ bool try_emulate_mrs(struct pt_regs *regs, u32 isn);
  
- nr_hugepages_mempolicy
- ======================
-diff --git a/fs/Kconfig b/fs/Kconfig
-index 70a1d0760d28..0c1a436280f8 100644
---- a/fs/Kconfig
-+++ b/fs/Kconfig
-@@ -267,7 +267,8 @@ config HUGETLB_PAGE_OPTIMIZE_VMEMMAP_DEFAULT_ON
- 	help
- 	  The HugeTLB Vmemmap Optimization (HVO) defaults to off. Say Y here to
- 	  enable HVO by default. It can be disabled via hugetlb_free_vmemmap=off
--	  (boot command line) or hugetlb_optimize_vmemmap (sysctl).
-+	  (boot command line) or hugetlb_optimize_vmemmap (sysctl, if the
-+	  architecture allows changing it at runtime).
- endif # HUGETLBFS
+diff --git a/arch/arm64/kernel/cpufeature.c b/arch/arm64/kernel/cpufeature.c
+index 866385b490eb..5259c620c0ac 100644
+--- a/arch/arm64/kernel/cpufeature.c
++++ b/arch/arm64/kernel/cpufeature.c
+@@ -2041,6 +2041,49 @@ static bool has_bbml3(const struct arm64_cpu_capabilities *caps, int scope)
+ 	return cpu_supports_bbml3();
+ }
  
- config HUGETLB_PAGE
-diff --git a/mm/Kconfig b/mm/Kconfig
-index 18925ccb4adc..eeab97e84ed9 100644
---- a/mm/Kconfig
-+++ b/mm/Kconfig
-@@ -466,6 +466,13 @@ config ARCH_WANT_OPTIMIZE_DAX_VMEMMAP
- config ARCH_WANT_OPTIMIZE_HUGETLB_VMEMMAP
- 	bool
- 
-+#
-+# Select this from the architecture Kconfig if the hugetlb_optimize_vmemmap
-+# sysctl must be read-only.
-+#
-+config ARCH_HUGETLB_VMEMMAP_OPTIMIZATION_SYSCTL_RO
-+	bool
++/*
++ * Whether HVO has been requested with hugetlb_free_vmemmap=. This duplicates
++ * the parsing in mm/hugetlb_vmemmap.c, and the two must be kept in sync.
++ * Early parameters are parsed before the boot CPU's features are detected,
++ * and the HVO sysctl is read-only on arm64, so this reflects whether HVO is
++ * enabled for the lifetime of the system.
++ */
++static bool hvo_requested __ro_after_init =
++	IS_ENABLED(CONFIG_HUGETLB_PAGE_OPTIMIZE_VMEMMAP_DEFAULT_ON);
 +
- config HAVE_MEMBLOCK_PHYS_MAP
- 	bool
- 
-diff --git a/mm/hugetlb_vmemmap.c b/mm/hugetlb_vmemmap.c
-index 0119c530dcf9..7c43af7d1ec5 100644
---- a/mm/hugetlb_vmemmap.c
-+++ b/mm/hugetlb_vmemmap.c
-@@ -673,7 +673,8 @@ static const struct ctl_table hugetlb_vmemmap_sysctls[] = {
- 		.procname	= "hugetlb_optimize_vmemmap",
- 		.data		= &vmemmap_optimize_enabled,
- 		.maxlen		= sizeof(vmemmap_optimize_enabled),
--		.mode		= 0644,
-+		.mode		= IS_ENABLED(CONFIG_ARCH_HUGETLB_VMEMMAP_OPTIMIZATION_SYSCTL_RO) ?
-+				  0444 : 0644,
- 		.proc_handler	= proc_dobool,
++#ifdef CONFIG_HUGETLB_PAGE_OPTIMIZE_VMEMMAP
++static int __init hvo_requested_param(char *buf)
++{
++	return kstrtobool(buf, &hvo_requested);
++}
++early_param("hugetlb_free_vmemmap", hvo_requested_param);
++#endif
++
++static bool has_bbm_through_af(const struct arm64_cpu_capabilities *caps, int scope)
++{
++	/* The kernel only enables HW AF updates with CONFIG_ARM64_HW_AFDBM. */
++	if (!IS_ENABLED(CONFIG_ARM64_HW_AFDBM))
++		return false;
++
++	/*
++	 * BBM-through-AF is only needed for HVO. If HVO is not in use, don't
++	 * penalize systems with mismatched support.
++	 */
++	if (!hvo_requested) {
++		/* Only valid if HVO cannot be enabled later via the sysctl. */
++		BUILD_BUG_ON(!IS_ENABLED(CONFIG_ARCH_HUGETLB_VMEMMAP_OPTIMIZATION_SYSCTL_RO));
++		return false;
++	}
++
++	/*
++	 * We need BBML3 to support Block -> Table transitions without taking
++	 * faults, and we need HW AF support to support changing the OA without
++	 * taking faults. Both are properties of the local CPU (BBML3 support
++	 * may only be known from its MIDR), so this is checked on every CPU.
++	 */
++	return cpu_supports_bbml3() && has_cpuid_feature(caps, scope);
++}
++
+ static void cpu_enable_pan(const struct arm64_cpu_capabilities *__unused)
+ {
+ 	/*
+@@ -2962,6 +3005,13 @@ static const struct arm64_cpu_capabilities arm64_features[] = {
+ 		.type = ARM64_CPUCAP_EARLY_LOCAL_CPU_FEATURE,
+ 		.matches = has_bbml3,
  	},
- };
++	{
++		.desc = "BBM-less TTD updates via Access Flag",
++		.capability = ARM64_HAS_BBM_THROUGH_AF,
++		.type = ARM64_CPUCAP_EARLY_LOCAL_CPU_FEATURE,
++		.matches = has_bbm_through_af,
++		ARM64_CPUID_FIELDS(ID_AA64MMFR1_EL1, HAFDBS, AF)
++	},
+ 	{
+ 		.desc = "52-bit Virtual-Physical Addressing for S1 and S2 (LPA2)",
+ 		.capability = ARM64_HAS_LPA2,
+diff --git a/arch/arm64/tools/cpucaps b/arch/arm64/tools/cpucaps
+index a0a0ee33fd09..d7d4ab9d07dd 100644
+--- a/arch/arm64/tools/cpucaps
++++ b/arch/arm64/tools/cpucaps
+@@ -15,6 +15,7 @@ HAS_ADDRESS_AUTH_IMP_DEF
+ HAS_AMU_EXTN
+ HAS_ARMv8_4_TTL
+ HAS_BBML3
++HAS_BBM_THROUGH_AF
+ HAS_CACHE_DIC
+ HAS_CACHE_IDC
+ HAS_CNP
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
