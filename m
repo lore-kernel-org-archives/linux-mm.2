@@ -1,130 +1,98 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C8D64606A31A
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 04:31:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C2C62606A31A
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 04:35:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hy2Jq3kZ
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rovGf/ji
 Received: by kanga.kvack.org (Postfix)
-	id A05A96B06C0; Wed,  9 Dec 2026 23:31:43 -0500 (EST)
+	id A0EC26B06C1; Wed,  9 Dec 2026 23:35:53 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 98FE66B06C1; Wed,  9 Dec 2026 23:31:43 -0500 (EST)
+	id 9C07E6B06C3; Wed,  9 Dec 2026 23:35:53 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 830966B06C2; Wed,  9 Dec 2026 23:31:43 -0500 (EST)
+	id 8D5076B06C4; Wed,  9 Dec 2026 23:35:53 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id F0A0A6B06C0
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 23:31:42 -0500 (EST)
-Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 71E591201F2
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 04:31:42 +0000 (UTC)
-X-FDA: 85526800044.30.E298552
-Received: from mail-pj2-f11.google.com (mail-pj2-f11.google.com [74.125.227.139])
-	by imf24.hostedemail.com (Postfix) with ESMTP id 9E463180005
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 04:31:40 +0000 (UTC)
-Authentication-Results: imf24.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=hy2Jq3kZ;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf24.hostedemail.com: domain of jm5905938@gmail.com designates 74.125.227.139 as permitted sender) smtp.mailfrom=jm5905938@gmail.com
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 6AACB6B06C1
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 23:35:53 -0500 (EST)
+Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id E3316C065C
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 04:35:52 +0000 (UTC)
+X-FDA: 85526810544.10.CA13D17
+Received: from mta1.migadu.com (out-119.mta1.migadu.com [95.215.58.119])
+	by imf17.hostedemail.com (Postfix) with ESMTP id CD64E40007
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 04:35:50 +0000 (UTC)
+Authentication-Results: imf17.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b="rovGf/ji";
+	spf=pass (imf17.hostedemail.com: domain of hongfu.li@linux.dev designates 95.215.58.119 as permitted sender) smtp.mailfrom=hongfu.li@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796877100;
-	b=zSLI0To5H/bU5mPKvkLXFrrFxTMLd4ah9RubGXK3guKGn4O2R4Tnc9Hjfq0O7r2NedUwCh
-	Vn5EoRd2uZGKpj7r8R5vuuPsCRrKZ2SDw3mn8SYTrV128cVW2zJ2O4XeRT0/+uIQRlXFUC
-	dUrAoCD7+TVhGWPwZEm/7IzKE/Wzkh8=
+	t=1796877351;
+	b=AGWah4jmm3rZrluPgQXNn3pgeulZSJTZbEzgbP3l25+CfIQqohwLz+oTOnWQC2LHpoaO11
+	R0jl/ft7Y3COR/Oop0lPQjb5VsswifLycajAUkptvMSIhVp3dY+MmVGUk8uzJkUm88+nAW
+	PvUtC2dEb1o9yPoQ9mb4N/IfhJpPA0I=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796877100;
+	s=arc-20220608; t=1796877351;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=AB9iu/Sp6o5O+pQ7VG+tC1W7f70M82tt1FIMQFtQrVY=;
-	b=MNJqNDNLKPaAyACIcCNYN+E2lC67zy9L4Hq1TeGedNnCgfdE9NGHktinjrkxy2h2K/q79m
-	fiTYC/BZmHWric1HtkjjpqaUrH6ttBbEr1ZC3iM6EJHTxyjKViR+sM+4zT7WAPZztl3hdF
-	cjLm5cmQvTChDFdMKxbgc9c0Ccn8TlQ=
+	bh=yaC+1BXTS6U3K3o4AvGKrh6j9icHGmRNMDWFhk0zDU4=;
+	b=OgJ6vYg6xM95m1SRVxfKGTPPtdylD73n9YyhAgYgUscCiscZw1R+k4e5CONWcKu9n93m7z
+	b4q423RaW6vid6sn5UNkf8phQtrcJbXRsS//KIUSmL8lv9IrvCg7dJJRNw24HyAj1lX3AS
+	1AREnRnQWL9lkTel/GdQRmHBYYOMPUo=
 ARC-Authentication-Results: i=1;
-	imf24.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=hy2Jq3kZ;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf24.hostedemail.com: domain of jm5905938@gmail.com designates 74.125.227.139 as permitted sender) smtp.mailfrom=jm5905938@gmail.com
-Received: by mail-pj2-f11.google.com with SMTP id d9443c01a7336-2f19728fa01so9199035ad.0
-        for <linux-mm@kvack.org>; Wed, 09 Dec 2026 20:31:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796877099; x=1797481899; darn=kvack.org;
-        h=references:in-reply-to:cc:to:message-id:date:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=AB9iu/Sp6o5O+pQ7VG+tC1W7f70M82tt1FIMQFtQrVY=;
-        b=hy2Jq3kZnVzHqJ2l9APRVQkvPzB7tcAwb1tkurhy8FTj0LpVrH8/bGwUp+GGM7YDVm
-         WONTuZQeVmoqWu9SntaRoR4buQPX8tVSQn0XvHnc5VNmoTJSAW5v1V/RMqDTa7ku4KV1
-         LjBNe3/dxWxtiSiex5tZjff8lu3I19lEejbK01Rfa8bTRVNDNwzmUp1WYnJClGkgQE9h
-         BjtLP/Es9mDuFq3Rt5WGhKTNYaaeiTXmCU6cQtzinwqeUcWZSfgAFlO99GMyK30wE9Ix
-         kS5vDOWXF8ojjHCEQ1LdFS4UdhS2F6MgH9Yi1QC15Thzm5GLSFckDp6tcUuBRCJ87PSf
-         9VwA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796877099; x=1797481899;
-        h=references:in-reply-to:cc:to:message-id:date:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=AB9iu/Sp6o5O+pQ7VG+tC1W7f70M82tt1FIMQFtQrVY=;
-        b=SMvzG3tH9u4/jzwX3z8nG+UYFkKWKvgHgMLmVXEIJk/jtL94u/Y90YvnOO4VAmLFyD
-         6GM8/wSCA2UhxcHRZOIyOLHyU3RcZRA3/LHBoodXdg+HbMm6U7DxO8I1x0S2mGhxn26w
-         Ll8uHdHr2Koh/K21u4SqBtqr2by8M5W0J3lVEO8kf22oodMn3sYaqOPHKF/NHQpDW34E
-         ELb7iyNqAjSxHAYS5CeKLqIIoQLzPQgZbnfie6rKAtBsyEnynpkwE2E9b0us8ZzdAkE3
-         COsJOvObhDDhRppkqH0rm6MLtY0VU16SiH2a0t9fM6dMdVvDeRbOeXMlOIWU+coG4+NI
-         uvAA==
-X-Forwarded-Encrypted: i=1; AL+hErHouOhi/qSD7PzT+3d6ZbwZxAmqGBCeTAVX9oK7CvrhGv2OdX+EmxgFc3KLuXyJ+QFbXeMJVWQV2Q==@kvack.org
-X-Gm-Message-State: APuU4Z9MTZhh5CrT5vljJrtEgYYpwQWfl+osZvKt4FsV/ZagZVihZYxK
-	AFBxJp50jYSTRUc/i36ELHNVIkmdPA2qTXvOuT4n0E4M6ntahdMMyvXZ
-X-Gm-Gg: AZFdTZcxIwy3uxBsxCi18PW02ugPhYLWIG3KkCt/Soo7KP3TXvUs0epjRT3jCPfxBrs
-	fo2+PSeY6cNI5sd7pJOS7K1h/EB0cxdAU3POnN+9hpDXrzMHMkhUahBmbwRguyugbYQw9G6wzjE
-	nmCvN44KtYPuMREkx0Uo97YCme2VcbT/wFZr7u6zwzo59RDC50e24O69WOIc5BFlYJNw9UYBoGu
-	WU0AbPElFXGOuV1SJX/z1K8+igVqFrtKhoBv1RTZ20cqVcCgYiVxr/of3bpQUnoz6ER8w6EroQ0
-	aY3fpiRk0fsF9o9KrSvae3vdOvVJG8Fi0BPJYP2f9XLYwOOEXeYUtqAFsFJKQHmzrLtaiMWit2T
-	KOuys0P21zCl4h8pNzJ7xQr6hTAmiswMawgx8tD94xx/EphoLQC3sYDvYwain+mlCsLV7ib5nO8
-	Rk+JEwBqNjvSyDasx2RikgMergDihlGYy5v+tQJ0Rf2DAuBJysbDbdIOxmf1pw5NK2oUbhb17JU
-	JA0TtKihINJZ7kSCn2k3TvEgJES3Ul5TXAT56vbAcQo62UC7ZjoWUsWbAqi/uCvdS8VNfxMSY3a
-	vupUxKPevRmFZB3Y18Z8q2PxARyEVPQf3TnLMP1Ce4lp3E03HseysbiLlqOEBNLCx6zWDu5ze/a
-	5fv6ckvcGdoI0u+mcE3XdC71wislstAxpiHA+8OhxQYFO+9+vW4nWOjKicpU5sN0=
-X-Received: by 2002:a05:6a21:3511:b0:3fa:5900:6e44 with SMTP id adf61e73a8af0-41c5bfcd6c6mr5855674637.52.1796877099321;
-        Wed, 09 Dec 2026 20:31:39 -0800 (PST)
-Received: from localhost (n106-71-19-159.sun21.vic.optusnet.com.au. [106.71.19.159])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce174704b96sm2614645a12.13.2026.12.09.20.31.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 20:31:39 -0800 (PST)
+	imf17.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b="rovGf/ji";
+	spf=pass (imf17.hostedemail.com: domain of hongfu.li@linux.dev designates 95.215.58.119 as permitted sender) smtp.mailfrom=hongfu.li@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=exwazMb7oOt8N0RcpVvMhl6RLHlMB84p0treZySw+s4=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796877348; v=1; x=1797482148;
+ b=rovGf/jiMvWYCbjPuyMkWpnfxMSvDrbr2WoibHfVN1cD5G/3a/91iRDDI5a/T9LbJsWEbT8a
+ 3rMeV0jgGmuMdv5QO+5QvhPz8qeZmRO9izSPokIhRkHoL9jdFxcwKfnYhjizkhuqfpwjDzc1Dma
+ R/6KhPFdiTB3BUijJ/GFB57g=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id df8a9d946552f8eb;
+	Thu, 10 Dec 2026 04:35:48 +0000
+X-Mizu-Trace-ID: df8a9d946552f8eb
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <c89f4908-c7d5-4007-a4a2-946ad8c32474@linux.dev>
+Date: Thu, 10 Dec 2026 12:35:40 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] mm/damon/ops-common: make active filters follow MGLRU
- accounting
-From: Aveline Noir <jm5905938@gmail.com>
-Date: Thu, 10 Dec 2026 15:18:18 +1100
-Message-Id: <179687629864.60754.6217964265399275104.b4-reply@b4>
-To: SJ Park <sj@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
- Jonathan Corbet <corbet@lwn.net>, damon@lists.linux.dev, 
- Kairui Song <kasong@tencent.com>, Enze Li <lienze@kylinos.cn>, 
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
- Randy Dunlap <rdunlap@infradead.org>, sashiko-bot@kernel.org, 
- sashiko-reviews@lists.linux.dev, Shuah Khan <skhan@linuxfoundation.org>, 
- Yu Zhao <yuzhao@google.com>
-In-Reply-To: <20261210023410.94530-1-sj@kernel.org>
-References: <20261210-mm-damon-active-filter-mglru-v1-1-b58d16ab3f76@gmail.com>
- <20261210023410.94530-1-sj@kernel.org>
-X-Mailer: b4 0.16.0
-X-Stat-Signature: f981kp8rwtztgge8r3cxw6sbjr3i1iyd
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
+User-Agent: Mozilla Thunderbird
+Cc: hongfu.li@linux.dev, linux-mm@kvack.org, Hongfu Li <lihongfu@kylinos.cn>
+Subject: Re: [PATCH 2/4] selftests: cgroup: stop sending uninitialized stack
+ memory in tcp_server()
+To: sashiko-reviews@lists.linux.dev, Johannes Weiner <hannes@cmpxchg.org>,
+ Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Muchun Song <muchun.song@linux.dev>,
+ Tejun Heo <tj@kernel.org>, =?UTF-8?Q?Michal_Koutn=C3=BD?=
+ <mkoutny@suse.com>, Shuah Khan <shuah@kernel.org>,
+ Mike Rapoport <rppt@linux.vnet.ibm.com>,
+ Andrew Morton <akpm@linux-foundation.org>, Haifeng Xu <haifeng.xu@shopee.com>
+References: <20261210-for-selftests-cgroup-v1-0-b433dc24dcbe@kylinos.cn>
+ <20261210-for-selftests-cgroup-v1-2-b433dc24dcbe@kylinos.cn>
+ <sashiko-outbox-260003@kernel.org>
+From: Hongfu Li <hongfu.li@linux.dev>
+In-Reply-To: <sashiko-outbox-260003@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Stat-Signature: aw4c5ggtni66dj8dqiwng71z43yicgdt
 X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 9E463180005
-X-HE-Tag: 1796877100-671510
-X-HE-Meta: U2FsdGVkX1/Wob9hWDc135oCI2MEO5lS2REd5hpR0im+/SrgrvEGeRm3xo2OfiWa2sgc8Bt5dZiegHBxDgjT4OYWL3eAda2yiopr4kZfsLl28u9ENzEmvzSPlvPKuvxRVnInNkLvi3CkXymcDkJDRrODEU7Z/zWG1bBZ4UBF4tARf4vXuOsZsLPY8XvPOcjm0GUJjdWKnOSx5sH2nlPrRn4+Rl2Ts8+2aJezOQXjd3sfK10YlW7YOuA3x6Zv3yipgwiFT3gCLKDbZsE4omC50Z3KKhctU9FPsuLE9r1eBviKrssjaYtalXSJryUocSeMaYlfxlUAFYMGSji3h/1Yrxx87rfLg/1ImARBrgbqFL7Df6QSlaJIOglkBVS5htDmnF6OkHP1IcZ3hZQxEueg/LfmuW52D3bENpWypWypB916RF2L2aF6BhGlN2kDLvxgw6VUpWAYhl4j/fwfJ6Bb7tJuwume4lCw5/gE+rEyEv50G6pHopxRPhIVeTndZecDchtLPoCkKHGyTBlo3pcRXK9RtPlhsZHzLcsMEINGPqGCohk3nIZtRBLPS9jm7v/EUxc3TvlYAKuIhxbARcP7JAO7OL9CDF26CWTD8RmTRX50Vv1QNBOWpPjaYI5kvCIydPi66MefFKt02MjTAciY6Qd3eHWncgW4KaZ4Qhtoe3dV3rvbTBlIY0B79+Q/Q96y3iSs7YREsLjMWU3Vxh0WIC1cX/C97xVD/eEfI4nt0W/TX+WpxOU8F9qMWQMqqw2DyoJXhSXgZ6fIokR2Dl2PLu5EM88Ewvukma9ryNRewU8GtvgenL6h7PXSBMjGnUr9K8M+9ZkWruJ5uNpDejArNZUcMMeaEt8mBjK0UvI3JqamR4S7H1/JjKtguP6c/nzmtAANh3MpihaXm38gaBo5PAOvVhMzZXiDB09a+unN7ByMVZnCKYjS3XD+BIgFomwlKGFuPjCPanF3TdfCvby
- wkmd5gO0
- 4upCEZwkQZS9UhZdbFgmK1coHQh2s6FoOT2DjmfHQgFuMmU+pNntxWjRTEEcKSiUiLRy/sMH2i3smgSHI86sN7S1DGJzs/gkT0GMCqrrK+5uzVWV+H6QmtbfoTOnnrrEP1QL5iZ5y49mGvULIcbF+rvyqUFggNAP2y9JX+o3VtRB9OdwufHpcEOoDdWGoMKSLG7R84PbaGaxOesiZPT2HbxoiTSzf5q5cplvQYuVb3A9JrVddCAY4lw4C9bhsj4NRM2EYoY8G24nhEZF+7Mle1wFsKJlEtwJ29QgUsn8fd24L2yHjEJMYFpVOngwn46T5NAdvX9PU4noMD6OdUNoPdfg8oBayHWhNQTB6Chca5VUIh2X1GqhajkGEWsyikEsDK+KyrW3oC0ziw/O6nwPuFVKXG2998VRb4Oo+yHGj1dAHRFKwhJkxK7Cm9TLD1WnHXRSQGIBiCQqg6etpBycTtmejUinlwTUzLIvISlUbuG2Q2hc7qazRzgbym0XJ9KGC49+tLpQM1ElsSHoGO13pGfBguuUTOXYAsNMw6Fvt4FZpQpATW10x+zym2CyPo0GwpjA2Jy2rs7L2oXfHmz5zFJnzG6sCJM0BG1+RoFr/65Cepo2jcIsXxWIKxQSAxbqGcyzfZerqWw4YsaDzMvI8hYNFDBMxtc5UfOhz
+X-Rspamd-Queue-Id: CD64E40007
+X-Rspamd-Server: rspam09
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796877350-227173
+X-HE-Meta: U2FsdGVkX193z8CYlGo1ttMXEWtVj5w3Lsru3b57rm59lMdeputBIUZ8kJWjnWXrmkQQ4+o02Bekh94g8sb5smhoF3DFrGrM7MK8un7Ei7JrBHrF2Wc7t07O29BApcKlanH2uGFz8wbjGU2xkIpLw3sc1IaUQMlfdv1rzlsygItssIJaSjo5002cTNlMbZi6BYq04kYD+4lAAY1JlmzeL/74pU0dTobq1h6Y95G44ST1Cpwe57QxsIt/8fj0rz6oVwrCEXFtKDfeacH2QEW/tXkIvl0xWVzuOABx1w7N+d7MNMh16kTyMIwr8Y0mx8REw/39KZMw85kYfcdE1ZE43Ex2Du1FpuDwLrhHrLCybYt94mPKvp72oEAkcSDGc+h3T0cGjaYp0MpRg42qIS39/KwYg8yLyYLR/ohhBiVrS+f1hjimhlD95u/HOE7pOx+sb4eMDE81dnLpk48DpmB5sPsLA/0xnq7XgXPzvcDWEHkufD+QrpW/O+QGRYtKmzDbTdGQsbRPSaFyZwunIRtqkRv1c7oVkO2uCZ4o4NxOCfsC3jiBtjDf9OE2LopQJVYnSQ1R9L/U1ZQfXiRW4ZkdcR0Tlv021MHWSJRbjQ7tgPqf3d5Jd7n9nIVKW/JMdfIPUbngbO12YpYH2w46VVE7vyPC4kQTl2GlnLe58OG0ED6W3oB4Xbgo4t01uVcFb+znErxPh+rrN/io0H32hSUlXsuK9E2C6779poqlp38sCvPfDv/Wv2mKXNsKliaPVS1dK6894eFl+52SgFrvls75yRKv57LnS8csj0JWagyNcaumuKyGwQ+vvqgjuCFWrc87ZQBw/nI0+woyDG30Uf+jEhF3ZLJM49qxS6X6WYniWHQsaYFF088+fTTfnBoCjbh4qr3lzMipz774sTUOnUPtQ16x9hy4NNe6LMeGhN5pGmXgflH/d6LWbQZaeVf0y2io89m205WnFmJsGKYx9zP
+ 3sLFTiza
+ kWh1jg0//XQfmnPgx1Izpk/f34mxeXH4qkJeJjET5rOueZAGYRPKaexoALRXbkFdvmiznl2kwDp35UR3CJqXEmZwHVBLYpqnQTcUl3K1BjykomoK2LEY1kzXDkvuPxPrPSxDM7Wlze8GmOpwN3wIOj3nzGgIb+vn94ihsV9Nh0nc5D/A116wOxWFNkZL8JB6v9dilhyyXA7NFxLlB1DBhJrtjqDzdzxMwiVHaVh2gNeggQQ4cZCY2OYB+SN4VD7P4cqcJxu+aIIrdF+fzCXbu4hU8oH64hfKMFG2WZFpB+M/mpL7PzhB2qwPqbJxxw2q+eYkMPOQNjgI0DWQbb6xo5yv0mAzo/UhbUGlWK8S/tdBVSGjzHpmjUG5bB0b9gk+6aOXwveUyq0qphMX9X+ER5UTiJ4lnR9BBALgNYwOgkKeCt0LZMnVLD+HeP+N5Q8HAxz4s9jCQv1UW39BaWZWitvyNMMkMsAKlCMPqxKXGyQJJdm3zGcN2Z7X4MO5BVHxB270ltdjA9t1kzMdjEy4l+3uKiN84b14JN4xRjQFdpH81IGALxvUF5JYRcsVmZILmNe8/eHZO0s9yU6U=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -133,28 +101,70 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi SJ,
 
-On Wed, 09 Dec 2026 18:34:09 -0800 SJ Park wrote:
+在 12/10/26 10:45, sashiko-bot@kernel.org 写道:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] selftests/cgroup: static const buffer in tcp_server() placed
+>    in .rodata
+> --
+>
+> commit 947d4b696be551995d327501f3256f685f9a1fd0
+> Author: Hongfu Li <lihongfu@kylinos.cn>
+>
+> selftests: cgroup: stop sending uninitialized stack memory in tcp_server()
+>
+> This commit changes the 1 MiB write buffer in tcp_server() from an
+> uninitialized stack array to a zero-initialized static const array.
+>
+>> diff --git a/tools/testing/selftests/cgroup/test_memcontrol.c b/tools/testing/selftests/cgroup/test_memcontrol.c
+>> index e91bd6f452a1d..d1619b25c1165 100644
+>> --- a/tools/testing/selftests/cgroup/test_memcontrol.c
+>> +++ b/tools/testing/selftests/cgroup/test_memcontrol.c
+>> @@ -1315,7 +1315,7 @@ static int tcp_server(const char *cgroup, void *arg)
+>>   
+>>   	ret = -1;
+>>   	for (;;) {
+>> -		uint8_t buf[0x100000];
+>> +		static const uint8_t buf[0x100000];
+>>   
+>>   		if (write(client_sk, buf, sizeof(buf)) <= 0) {
+>>   			if (errno == ECONNRESET)
+> [Severity: Medium]
+> Does declaring buf as static const put the 1 MiB array in file-backed .rodata
+> and break test_memcg_sock() on a cold page cache?
+>
+> tcp_client() snapshots allocated before calling connect(), and tcp_server()
+> only touches buf afterward in write().  When those .rodata pages are not
+> already cached, faulting them in charges up to 1 MiB of file page cache to the
+> memcg without increasing the sock counter.
+>
+> Passing values_close(current - allocated, sock, 10) with a 1 MiB discrepancy
+> requires sock to reach at least 4.5 MiB, above the 4 MiB default
+> sysctl_tcp_wmem[2] limit, causing test_memcg_sock() to fail.
+>
+> This also bloats the test_memcontrol binary on disk by 1 MiB of zeros.
+> Dropping const puts buf in .bss instead, avoiding the binary bloat and letting
+> read faults map the shared zero page without charging the memcg.
 
-> I feel like this is bit too much open-code of MGLRU internal.  I'm not
-> sure if this is the best and recommended way, because I'm not familiar
-> to MGLRU.  I'd like to hear what MGLRU maintainers think.
+Yes, the analysis is correct. "static const" puts the 1 MiB buffer in
+the file-backed .rodata section, so faulting it in from tcp_server()
+charges 1 MiB of page cache to the test memcg, which makes
+memory.current grow. As a result, "current - allocated" is larger
+than the socket memory actually used, and test_memcg_sock() fails on
+a cold page cache.
 
-Makes sense. Sashiko also suggested moving the check into mm_inline.h
-as a common helper, so I'll wait for Kairui and Yu before sending v2.
+My earlier test runs did not hit this because the test binary is
+normally already in page cache when it runs (just built or copied, or
+unpacked from an initramfs). Those pages are already accounted to
+another cgroup, and a page cache page is charged only once, so the test
+cgroup does not see a new charge. The problem only shows up when the
+.rodata pages are cold.
 
-> Any reason to not using the simple and useful folio_test_active()
-> helper for non-MGLRU case?  If there is no reason, can we check if
-> MGLRU is not being used first, and just return folio_test_anon()
-> output in the case?
+I'll fix this in v2.
 
-Not a strong one. Reading flags once keeps LRU membership, generation
-and refs in one snapshot, so a runtime LRU switch can't mix the two
-representations (and isolated folios get skipped). Probably overkill
-for a filter though, so happy to just return folio_test_active() when
-MGLRU isn't in use :)
+-- 
+Best regards,
+Hongfu
 
-Thanks,
-Aveline Noir
 
