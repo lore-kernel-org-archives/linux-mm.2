@@ -1,172 +1,131 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EC88A606A325
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 19:53:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B4CB8606A31A
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 19:57:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QceM+ryE
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hatEkoK/
 Received: by kanga.kvack.org (Postfix)
-	id 975DF6B0943; Thu, 10 Dec 2026 14:53:16 -0500 (EST)
+	id 97F576B0945; Thu, 10 Dec 2026 14:57:20 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 94CF46B0945; Thu, 10 Dec 2026 14:53:16 -0500 (EST)
+	id 92FEC6B0947; Thu, 10 Dec 2026 14:57:20 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 83BBB6B0946; Thu, 10 Dec 2026 14:53:16 -0500 (EST)
+	id 845706B0948; Thu, 10 Dec 2026 14:57:20 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 1518C6B0943
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 14:53:16 -0500 (EST)
-Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 8C28980847
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 19:53:15 +0000 (UTC)
-X-FDA: 85529122350.26.55BC2A7
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 5D0926B0945
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 14:57:20 -0500 (EST)
+Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id D86CD1A0473
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 19:57:19 +0000 (UTC)
+X-FDA: 85529132598.08.4107A39
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf16.hostedemail.com (Postfix) with ESMTP id BC5F3180010
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 19:53:13 +0000 (UTC)
+	by imf16.hostedemail.com (Postfix) with ESMTP id D8606180017
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 19:57:17 +0000 (UTC)
 Authentication-Results: imf16.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=QceM+ryE;
-	spf=pass (imf16.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="hatEkoK/";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf16.hostedemail.com: domain of yosry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=yosry@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796932393;
-	b=FKSbC2DlLsTbjwB74OgJyRhe8C7FwMlZ3kdsDwdfgja/UxnhZBwyFtbuBA55nFAM4nYMJm
-	Fo6DGbim7LPJnjyv9ena5T45fJ5ot0vyB8btZrxhX8hGSzcFlC/BCm+K0FbWZRx3y39UEB
-	2luZRv4UZfb7Qh2WyZDI3jRkClhmKus=
+	t=1796932638;
+	b=PUuDy0UMDKwgKY1/n0DHsohIC4/ZN+cL6qpKSH/AlsVf/pG5Fn9WKKTt82rCTzEYWLC0QC
+	LqZru1rkKNj33dx2VNSExevcX8/XekiD0jvUrFvcO54n5rIZdyNYqwR/+T5zfpepFvSj6d
+	fTzlfbPgZYhyZH9zUSON6Q9fhlWyeeM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796932393;
+	s=arc-20220608; t=1796932638;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=jBUtjO4zXRJtmtz78TNfsuIG3/fkCBjbpg7tCh41Efg=;
-	b=iL4owjJoEkohSDbnc6TsnGLyqKrPysCRsL3U4fkWHnMGtxfc/uuVjQGzw85koSQVftX64i
-	RiziaPaLefAIREGu+DiMI8e0gMkGWjUdKS2txib9EZ0sW6BTBOyvCChfC5m9jhk4a3CuUK
-	bHFQRVXUa8X9cWc/WeTfqMfAL9Ya+h8=
+	bh=bVmB7WdMqgywhQLRr+p6tvomVyrAkpgYO94TXVYPx/U=;
+	b=8WWlbvBUJFNpmxwURLC2ymDSViHgx0HFZl55Xtg0TRG+FRFJmM42NOacaoVzGPmhg+Gx51
+	L2z+ookfVai4SfIUpgMsPtu75cNz05bncc7DAwKZA1ZwCzKtmAPB+ypmZsLV/f/up/T/NJ
+	xyh7ExC4RD1oMgZbyUm8fDQbqehpQYc=
 ARC-Authentication-Results: i=1;
 	imf16.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=QceM+ryE;
-	spf=pass (imf16.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="hatEkoK/";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf16.hostedemail.com: domain of yosry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=yosry@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id DABF6445DE;
-	Thu, 10 Dec 2026 19:53:12 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 076841F00936;
-	Thu, 10 Dec 2026 19:52:54 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id F139545DBB
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 19:57:16 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B94C41F00A1C
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 19:57:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796932392;
-	bh=jBUtjO4zXRJtmtz78TNfsuIG3/fkCBjbpg7tCh41Efg=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=QceM+ryExdh4ME8pZwqvREF51BKF/fQBPVN/bdyAsyfU90HI0hym5qStnzfN3ffmS
-	 7nhHP7lCMYej5xCohqgp3x/dkldfJnMBjPyA76I4awsd+ctzxBNqVI+X+iNhM2G0gF
-	 QibAe8yua5BftJP/kPouK2f8i2dFe3ee0Y/Z+7Xqgkr7BFLyamCGak2+3etjZlv4lG
-	 iDtP75TysGOlrno/o4VN9GWJSeObN92MsqMzgb/x94mvgnaf13popyzCTJAhKR1jO4
-	 wrCWNdP8UKFejqMFAxPe1JtN2u0lyaD14aGgbw1MeOH2YM9IDGprm+YBAgq3hbxa+M
-	 UXQqe/nXNYN8Q==
-Message-ID: <5c62f243-2381-4e4e-9237-2a4722c2001f@kernel.org>
-Date: Thu, 10 Dec 2026 20:52:51 +0100
+	s=k20260515; t=1796932636;
+	bh=bVmB7WdMqgywhQLRr+p6tvomVyrAkpgYO94TXVYPx/U=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=hatEkoK/4yIbOI5pFMSoLTIzH0tEEFc/28dKxLoQBbQ3pcnR2wHCF1Rwrbb6B7bJk
+	 VEC4tBTy+VnSGLE0hfYzlexOrUyMJkN5Kgv4tCcHOxafc/3shaTuVaZ8dgqpQCXzH9
+	 YNfq4++EyD3EZxFUVwONMq28JAtBzxHQYIF/p95ewYIOYW71VR5yEyJbLq29vHVlc2
+	 AG8XVxf0Uy2lmmfs8X+CW0TF6qNwMM4kVSGmi8VwTQonToPN1aW7ZXGiwH7+urI+Tc
+	 bZ5KQ/xFBwnD+5v0nFNulZSehauqlQuo4dc0OtPdsdi/yxl07A/3Wab8Xh7humF35f
+	 KNCCELV0aDKlg==
+Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c525b413cceso37294366b.1
+        for <linux-mm@kvack.org>; Thu, 10 Dec 2026 11:57:16 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHEL8qO7oxoOIIhLVMxNG9qpO2ZW6sEc9O6savFxhVDC39SjfUKNBl0RFOo18B2pbfhjRDUGiPk6A==@kvack.org
+X-Gm-Message-State: AB4q+uHlUJtoW+RvYlATTerz8eYoW5EdqKAvWST238cJx1a5nbFUJZkE
+	RBXmOKrplovxmofx4hZ/WdzhKGLAmGJjtDN6mkGGxEVBKShtUct7leqimBcdznmDT7M1GGmqFMA
+	/fpNUT7jKAKIgqF4Qcb67eLnZOMURl5U=
+X-Received: by 2002:a17:907:930a:b0:c55:6b54:5ed8 with SMTP id
+ a640c23a62f3a-c55d10e6c05mr22451566b.12.1796932635625; Thu, 10 Dec 2026
+ 11:57:15 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 02/17] MAINTAINERS: remove inactive memcg maintainer
-To: Roman Gushchin <roman@kernel.org>, "Lorenzo Stoakes (ARM)"
- <ljs@kernel.org>
-Cc: Michal Hocko <mhocko@suse.com>, Shakeel Butt <shakeel.butt@linux.dev>,
- Andrew Morton <akpm@linux-foundation.org>, Miaohe Lin
- <linmiaohe@huawei.com>, Naoya Horiguchi <nao.horiguchi@gmail.com>,
- Mike Rapoport <rppt@kernel.org>, Pasha Tatashin <pasha.tatashin@soleen.com>,
- Pratyush Yadav <pratyush@kernel.org>, Alexander Graf <graf@amazon.com>,
- John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>,
- Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
- Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>,
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
- Baoquan He <baoquan.he@linux.dev>,
- Baolin Wang <baolin.wang@linux.alibaba.com>, Zi Yan <ziy@nvidia.com>,
- Matthew Brost <matthew.brost@intel.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
- Gregory Price <gourry@gourry.net>, Ying Huang
- <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
- David Rientjes <rientjes@google.com>, Vlastimil Babka <vbabka@kernel.org>,
- Harry Yoo <harry@kernel.org>, Hao Li <hao.li@linux.dev>,
- Christoph Lameter <cl@gentwo.org>, Roman Gushchin
- <roman.gushchin@linux.dev>, Chris Li <chrisl@kernel.org>,
- Kemeng Shi <shikemeng@huaweicloud.com>, Nhat Pham <nphamcs@gmail.com>,
- Youngjun Park <youngjun.park@lge.com>, "Liam R. Howlett"
- <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>,
- Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
- Kiryl Shutsemau <kas@kernel.org>, Dennis Zhou <dennis@kernel.org>,
- Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
- Yosry Ahmed <yosry@kernel.org>, Muchun Song <muchun.song@linux.dev>,
- Suren Baghdasaryan <surenb@google.com>, Pedro Falcato <pfalcato@suse.de>,
- Jann Horn <jannh@google.com>, Rik van Riel <riel@surriel.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org
 References: <20261201-cleanup-inactive-mm-maintainers-v1-0-a20c7610600e@kernel.org>
  <20261201-cleanup-inactive-mm-maintainers-v1-2-a20c7610600e@kernel.org>
- <axHNXbFRzigP0e5I@linux.dev> <axcDUOjhaLGK3-0c@gremlin>
- <7ia4cxrcizu4.fsf@castle.c.googlers.com> <axrj5JJbBDtYRdjU@tiehlicka>
- <axrlo3Bt1EnMX7gN@gremlin> <7ia4wlph6iu8.fsf@castle.c.googlers.com>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <7ia4wlph6iu8.fsf@castle.c.googlers.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: wjwsnfhjctm34tsy84fcm7qcf6qodqbw
+ <axHNXbFRzigP0e5I@linux.dev> <axcDUOjhaLGK3-0c@gremlin> <7ia4cxrcizu4.fsf@castle.c.googlers.com>
+ <axrj5JJbBDtYRdjU@tiehlicka> <axrlo3Bt1EnMX7gN@gremlin> <CAO9r8zPvLNp46K-6sgeBSLKcJctUOw_+UqSyA1HxWhQeGs1t9Q@mail.gmail.com>
+ <axr09x_uHPbyGMqF@gremlin> <CAO9r8zOadgaVHkbtp58dOYzvCA=ALyRzTBaGOHh_NXhfdod_GQ@mail.gmail.com>
+ <6b61a4e0-40eb-49b7-9473-2e067111adb3@kernel.org>
+In-Reply-To: <6b61a4e0-40eb-49b7-9473-2e067111adb3@kernel.org>
+From: Yosry Ahmed <yosry@kernel.org>
+Date: Thu, 10 Dec 2026 11:57:03 -0800
+X-Gmail-Original-Message-ID: <CAO9r8zMUDJxtSR08ZmXS1QFnP_NPhkoORXnTaRsx0nWwfHGb1w@mail.gmail.com>
+X-Gm-Features: Aa3M54rIAHqLRnzOU4dBgiFKpPRngjr8F0FLhwH0vPdenL9CqtQi4nDG1YN-Onw
+Message-ID: <CAO9r8zMUDJxtSR08ZmXS1QFnP_NPhkoORXnTaRsx0nWwfHGb1w@mail.gmail.com>
+Subject: Re: [PATCH 02/17] MAINTAINERS: remove inactive memcg maintainer
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, Michal Hocko <mhocko@suse.com>, Roman Gushchin <roman@kernel.org>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Andrew Morton <akpm@linux-foundation.org>, 
+	Miaohe Lin <linmiaohe@huawei.com>, Naoya Horiguchi <nao.horiguchi@gmail.com>, 
+	Mike Rapoport <rppt@kernel.org>, Pasha Tatashin <pasha.tatashin@soleen.com>, 
+	Pratyush Yadav <pratyush@kernel.org>, Alexander Graf <graf@amazon.com>, 
+	John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>, Xu Xin <xu.xin@linux.dev>, 
+	Chengming Zhou <chengming.zhou@linux.dev>, Kairui Song <kasong@tencent.com>, 
+	Barry Song <baohua@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
+	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
+	Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Zi Yan <ziy@nvidia.com>, 
+	Matthew Brost <matthew.brost@intel.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
+	Byungchul Park <byungchul@sk.com>, Gregory Price <gourry@gourry.net>, 
+	Ying Huang <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>, 
+	David Rientjes <rientjes@google.com>, Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
+	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
+	Roman Gushchin <roman.gushchin@linux.dev>, Chris Li <chrisl@kernel.org>, 
+	Kemeng Shi <shikemeng@huaweicloud.com>, Nhat Pham <nphamcs@gmail.com>, 
+	Youngjun Park <youngjun.park@lge.com>, "Liam R. Howlett" <liam@infradead.org>, 
+	Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
+	Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
+	Kiryl Shutsemau <kas@kernel.org>, Dennis Zhou <dennis@kernel.org>, Tejun Heo <tj@kernel.org>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Muchun Song <muchun.song@linux.dev>, 
+	Suren Baghdasaryan <surenb@google.com>, Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
+	Rik van Riel <riel@surriel.com>, Jason Gunthorpe <jgg@ziepe.ca>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Rspamd-Queue-Id: BC5F3180010
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-8.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: 4ohoqaekowkpr414qpzb8t1nzac74543
+X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796932393-802059
-X-HE-Meta: U2FsdGVkX1+xYe85gipuZWY44pfht0AsDJcRgVcJOgfhxhlEYk3cXeVO3O6cHn/BuAI7Q5/E+AygAjrTtN71lM2lH/OYWqfP2DQg6mnPg4S4KM+Y6loVTIh2FHM82QCYXpRtwRVq+m2Jz+k2uJHw1ne77gtHYYl8EFWXkFF3btwDkzig9V02CkcwJohqXivNWsR2zf50SeV5UMkXzmNqoDINgIfddkHHeDMFrtS9Zn5fLviaZ+tYIX2dmPoA+F3KCMIYPI4VmRms9+Vev8KOI86NL2SU3MOQqALuSrWomzkxLS/uxkVfNImc9vRiYCawHMdYxiQzQa8R6/xKwWf0iu8ry3O7mdG5NV+WO5CKixi0awFt9j7kjluocMRpqPjPrNk/3NSjEO3wFx9WLo64hVRubqBwY5HBwuAjqiYmrRp5GER6npCuHtmDnZPn44J2RSNK5IT7mWwWFTKH3DXjpp/to01yOBy4e4Q9HK675tvortPO826yID2zoxoQSCPIvA0I0FY3pV+agUeEkeZ80F89qh8yy53autTx6Dghiei9yw3MqEzYHcBtiMt7n4oQEYezS/oizx7M8j70vylt+gsfpnI5hPQKDk3CsnKOIRwifshBdmzoir6NCyrs73kbI6rpW3+L//E9k5vLRvfbn6J11LwQPHk+UrfC32drEdYf5Dwnjqhq7Gogg4yGCra7TGDrmwXX2Iwgu4Sii56811UhGcAdTQoG4MlWLcqVt5VXl6L2TWC6b0pm5Uug0aAo/ASZz4StIjnTH5toHhwmOG8EpdKD37fda/EY1lQcYUaHzv7ShjybyUIfjGZSoQzyrLHa3vpb6ZWAtqreGtz1R3udtIoqyhRvm5mMPmtwN2GAwLCDd2XcqkGL27a9p6tm/1mdy4wpOOQajg61ZmZjE5rCpx7Wy3Qu7f8QYxpG2zT6OTck/bThQhOgYY/u2rOUZhL6K1eoJnS+1uleaaG
- vB82TPu+
- eR9FJfmQthq8qEApJqL3nDEfNqyETryEW8fS3nXa+5YBEfyctnDe6zT3jG3OK9rbxoNT8mKXbAIKCBc1jmVyaj3RgXTirQSwIPPvT5+2bbA/r9z9vzGeAcQ3xzY1UBmyV/uLXd3t5Ix2i8hOaHraOQgphzOqGNxZ8X2Sbbh1YwfJjLM01zPsgPD97bQk3D6iWE1N5hgq2Z19WXKfEE/MwWEdT6rvCPbcdm2LG7SFcx0WWldWI+XGJI7DMDQ2MgBQ0zjp8CYCKTyYT/ARCyjjsxhA1OhhEBz548o5wPVV79jiyQUWbZkp0u6CNbLk8ZrHni2UfQWP0Ht3BZSdMStBdudYr61o99kVXPAxWqLYRouLx963XUO+Sfx23SI2yW3vB0XfnvK3gX0aimkxgiIET8HsZ9I4mv9odzli8sNNLjlJ/nEq4Yq7MMNNPx9U/0fXlKq/V9MbuT/CienqGoTnQ98U4o2geGBBcuVc/3hCchBW4C2CkoER4cgPC1OieTBE+hsCjVhDdPzz1c04efCtQdybuiwYFatob4ZD9rJMEcXu8ZmvRQf0Cd3ldlG+bWFCOsZ9fmjZ5zNrXb3s=
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: D8606180017
+X-HE-Tag: 1796932637-427042
+X-HE-Meta: U2FsdGVkX19I4dZr7WaJ7WNCPzMasCEWiVXpn5H03P/iN99iAIbxVGZosu2m1XQ19ZvptnECec48ETIlDKOXJnzOlXIkGD/aJsPfsp3iWZgeL9f7xYSzXpWntGRNT4Y0IWhrq6juHlF3SM5r7YQ8rGJA7+AFwJ1s7E1EXybJ5H32YoKKgcusvqQacco7J7FTUYYWJoPvvatDkCS/o9wsj8qDbOmAduuPoWrKulLDRpEIevApzLGLGRapqEkCY54iA9YVS/Ba2Jq678DVxEakMX3yb6rhl0xNS6a8sI9lSRK2Exn6SSBGjtOZtiMSyLPSoty9CvouvaykuNuCzLpnKJoIfEWbMMVaf4f9E78p+Hv259i20yVwyUgBSDGe45WNfU/ePW24HlssNRSzlxP4mAhO1xOUiY0RruLVE9e/3D9DxGMG1PwyhbIIuTkI4ShRjMkfQtGaWM0YfZYPXZrEiFLHs+gL42XRZeKzY4SXzsf4JrtimQ978YkFPgaTtuC8p4r/crjQP6C7HcwDW+Q3g7Xb5kiJMfkmuMQyeiGybJn84VAcln9HnIqP4T9qlCSuHFXb+K/y6miFkLT1mVNC77Cq0HsX/C9qdV+2Wnd0RH+TYoYH1Dnf85Ku2hC6/fDlWJGzO1Bk43kpdewn2jx5/y2qEMg+l5Eoe6Tq5MYi7LhrxCyYTgljec61muJvBsLW6c5dIQ42RBxbWG0jHcZe1+6nSBDRyOe6BSniclk2rmR+1nSeU+891x5PSm1Ezz5ByICAk4+Zog+sCc/04erWaPZjzBN3IUfPT45zdK3Yk8QGogVAEsQr9juJ8b+zFpRjj9TDd2O/dWQ9TKLXFrQ0RN9Xg2YrBWByypSKrv+9Doz6qDoEHD7IGW22LRxD6LkA3RGgXqZOY+y0X6LbVhWNLBZ3XhRlupQPfxMsxr7tVTo87WvYg2BHlP4I52IwKkB3e2aK+3/MXMNLWH9duO/
+ peORttYM
+ fMOowT1t6juc5Gw3neup2DJI+m1qVARycl573rKKDyRoiTrxcdL0j1BaQ3l0bX8ze2vhrF9nvN+nNokNnT2sUdZRgby0kUB8bxKqof9iSDTHbQBwxGdrQW/0TwmGZt6RcbFd4MQYdNWqsoZAchi5WYg5IP44hVxWpl8bW5UUSVK84DU8l1Rx0nOVlte9wjgB2PhPtdOV6xcQvitYk11PFaCuC3HzXsUjBhpTDdg9oPwRdimc2E2hICpWdsFbGasHphqC1Bn7Q7qMXPATdYSC2Z8LMEXqhLYPYWEVWIp4aGsgbTOd08MHWQvD0vMyfrJ6G0EiuUzzEc0ayPbc3WLwDdEt0xstxtURJIAYchuvuQcbfO0mTY+tkT2ulf3Jl1heFTdab/MbMlspreloL2PXsb089YaYaqGvrSXG9rxRwuc66djIM97pSkxKffFrU6Wbf+SEyx5euA/N+sZNQyHnu6eCjkehdKFVpPkMXPKCLYjA2VdGqeW6zHfiowiKRh95v6B52ma/9GhYOGOWrgnhTRCiz7pyqk5sdWCOwEAWhmeQS+y8eCis9Y3Xr63nh9IUNFD0lBif6l2Zfav/OTM0zDx302DW8G0UIInZRkTgsKw6DIaeNOP9hf69zlsFPH2AOkDH8gEop/yMgKX0=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -175,77 +134,88 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/10/26 20:23, Roman Gushchin wrote:
-> "Lorenzo Stoakes (ARM)" <ljs@kernel.org> writes:
-> 
->> On Thu, Dec 10, 2026 at 06:39:48PM +0100, Michal Hocko wrote:
->>> I do agree it is hard to predict anything at this stage. I can say just
->>> one thing. It is better to have a committed (even if not active
->>> recently) maintainer than not having one.
->>>
->>> Now that memcg is moving to a dedicated git tree we will see how things
->>> work out. If we are not keeping up we might need to reconsider our M
->>> entries on our own.
->>
->> As David said, this is about expectations both within mm and outside of mm
->> as to what maintainership means.
->>
->> It's a serious commitment, and the purpose of the stats was to assess
->> whether somebody really has any bandwidth at all to do the job, a.k.a. "Am
->> I likely to get a response from this person if I send a series or ask a
->> question".
->>
->> To be clear, this is not a comment on Roman's suitability for the role,
->> and I have the utmost respect for him. It is purely about bandwidth.
->>
->>>
->>> That being said, I do back up Roman as a co-maintainer and I am not a
->>> huge fan of stats based nominations and more imporatantly
->>> de-nominations. Stats might be good to start discussion but it should be
->>> a personal decision of anybody involved.
->>
->> The problem is, if it comes down to personal decision only, that's the same
->> as saying an M: entry is for life, and at that point it stops being
->> meaningful.
->>
->> I think establishing that maintainers are at least minimally active during
->> a year is a sensible minimum, and stats are the fairest way of doing that.
-> 
-> I feel a bit uncomfortable to comment here, but 2c from me:
-> 1) I agree in theory with the statement above; but the way it was
-> handled wasn't great. You very publicly kicking out a lot of very respectable
-> developers who literally authored corresponding subsystems (I don't mean
-> myself). Without any prior private communication, without touching
-> CREDITS. And it's based on expectations, which were never explicitly
-> stated or communicated before. This *feels* disrespectful no matter if
-> it's "just bookkeeping".
-> 
-> 2) Entries in the text file are free, so are cc in emails. I guess there
-> are no doubts that we need more people reviewing patches, not less. So
-> setting certain expectations upfront makes sense - it creates a pressure
-> to people to review more. Kicking out people retroactively has an
-> opposite effect.
+On Thu, Dec 10, 2026 at 11:52=E2=80=AFAM David Hildenbrand (Arm)
+<david@kernel.org> wrote:
+>
+> On 12/10/26 20:33, Yosry Ahmed wrote:
+> > On Thu, Dec 10, 2026 at 11:26=E2=80=AFAM Lorenzo Stoakes (ARM) <ljs@ker=
+nel.org> wrote:
+> >>
+> >> On Thu, Dec 10, 2026 at 10:24:30AM -0800, Yosry Ahmed wrote:
+> >>>
+> >>> FWIW, I agree with Michal here. We can certainly use stats to start a
+> >>> discussion, but I don't think it should be the ultimate decider. It
+> >>> should be the people maintaining/working in the area, who probably
+> >>> have a lot more context about why certain people could be inactive.
+> >>>
+> >>> Yes, maintainers can be reinstated, but it might feel like an uphill
+> >>> battle that isn't worth it for a lot of people. If someone has to ste=
+p
+> >>> away for a while and then have capacity again, it might be
+> >>> discouraging (or just not worth it) to have to fight their way back.
+> >>> It's easy to lose people this way.
+> >>>
+> >>> Not saying maintainers should be for life, but that people should tal=
+k
+> >>> about it and decide, not solely based on the stats.
+> >>>
+> >>> Just my 2c.
+> >>
+> >> My feeling was that over a year you'd even out the totally understanda=
+ble
+> >> situations in which a maintainer might temporarily not be able to enga=
+ge.
+> >>
+> >> However, thinking about it more, I think I was wrong to front-loaded t=
+hings
+> >> here for 6 months (I was hoping to get a sort of rough trend that way)=
+.
+> >>
+> >> So I will send a v2 which considers only a year without the 6 month
+> >> front-loading.
+> >>
+> >> I think in light of this in particular, that will leave Roman excluded=
+ from
+> >> the series in any case, as it's clear that such an agreement does inde=
+ed
+> >> exist between him and his co-maintainers.
+> >>
+> >> Again, to highlight, this is purely a statistical thing + not intended=
+ to
+> >> be a negative reflection on anybody whatsoever :)
+> >
+> > Thanks for reconsidering, but please see Roman's other response (which
+> > I also whole-heartedly agree with). It's not just about the time
+> > window.
+>
+> Well, to a big degree it is.
+>
+> As I wrote in my other reply:
+>
+> "
+> Maintainers that are permanently inactive are not maintainers anymore, I =
+think
+> that's clear. I'd consider 6 months already borderline ... but life is fu=
+ll of
+> surprises so there can be valid cases where that's not the case.
+> "
+>
+> So sure, if we expect people to actually maintain again soon, there are
+> certainly cases where we should have exactly this discussion.
+>
+> If this whole discussion encourages people to actually maintain again or =
+review
+> more, that is *great success*. Lorenzo's push then actually helped remind=
+ people
+> what they signed up for.
+>
+> You say "that people should talk about it and decide, not solely based on=
+ the
+> stats." -- and that's precisely what we are doing here I would say?
+>
+> I mean, this is patch review. This stuff is not committed upstream yet.
 
-As a side note: I don't understand where the "kicking out" terminology here
-comes from.
-
-Nobody is kicking anybody out of anything.
-
-Lorenzo is proposing to bring MAINTAINERS up to date, raising the valid question
-if there are stale entries.
-
-And as we learned there are even dead email addresses in there.
-
-> 
-> 3) I really appreciate support from Shakeel, Harry and Michal. But as I
-> said previously, if David and you feel strongly about this new policy,
-> I'm totally fine with this personally - I'll have less work to do.
-
-I don't know about you, but having my entry in the MAINTAINERS file was never
-any motivation to do MM work. :)
-
--- 
-Cheers,
-
-David
+Some comments on the series made it seem like this was a data-driven
+decision that was kinda already made, not a discussion. Maybe I
+misread the room :)
 
