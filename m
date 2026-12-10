@@ -1,108 +1,159 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1BDF0606A330
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 02:27:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id ED214606A68E
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 02:28:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PACTUzwe
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=I2NcxR7n
 Received: by kanga.kvack.org (Postfix)
-	id 016F26B0624; Wed,  9 Dec 2026 21:27:47 -0500 (EST)
+	id 0D9836B0625; Wed,  9 Dec 2026 21:28:15 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id F30656B0625; Wed,  9 Dec 2026 21:27:46 -0500 (EST)
+	id 063866B0627; Wed,  9 Dec 2026 21:28:15 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E45AE6B0626; Wed,  9 Dec 2026 21:27:46 -0500 (EST)
+	id E94BF6B0628; Wed,  9 Dec 2026 21:28:14 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id AF6356B0624
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 21:27:46 -0500 (EST)
-Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 2FEC480582
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 02:27:46 +0000 (UTC)
-X-FDA: 85526487732.20.EFA66F0
-Received: from mta1.migadu.com (out-165.mta1.migadu.com [95.215.58.165])
-	by imf08.hostedemail.com (Postfix) with ESMTP id 05A5E160009
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 02:27:43 +0000 (UTC)
-Authentication-Results: imf08.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=PACTUzwe;
-	spf=pass (imf08.hostedemail.com: domain of muchun.song@linux.dev designates 95.215.58.165 as permitted sender) smtp.mailfrom=muchun.song@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id B41176B0625
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 21:28:14 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 479111C3F25
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 02:28:14 +0000 (UTC)
+X-FDA: 85526488908.12.BF9EC46
+Received: from mail-qt1-f171.google.com (mail-qt1-f171.google.com [209.85.160.171])
+	by imf28.hostedemail.com (Postfix) with ESMTP id 8ACD3C0005
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 02:28:12 +0000 (UTC)
+Authentication-Results: imf28.hostedemail.com;
+	dkim=pass header.d=gourry.net header.s=google header.b=I2NcxR7n;
+	spf=pass (imf28.hostedemail.com: domain of gourry@gourry.net designates 209.85.160.171 as permitted sender) smtp.mailfrom=gourry@gourry.net;
+	dmarc=none
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796869664;
-	b=0EuyTdQCluOdxfCEENdhnQQfV0M0TaiDCHoDyfL0/70lHTl9YsQNuJOp9eBjd7nZzNnfyB
-	bYm5VfNm/KezWjaHrQ9J+4wYaTQc5MR1X8sIOYWA9TE0YWQrFal1a85b245aSiQZ7BosB3
-	MVI19kf0i7N8V0cf5WRjBQKNJeGgV8Y=
+	t=1796869692;
+	b=2lgyyA98PDkcaQD/4vlg3Ba3MVWpBTKVbwhfgAi2hizrq/27DBKsuAXwC+jsr+XNa+a/8O
+	mwcZY72ufp4fE84TqVDgE53Py9du8SC335BbxMOaSWtQ88jERLAkKkKNqd1lEwakUOhWGH
+	qUC3OiK8zPoo2X1RMiD/wFi6iiKr6Fo=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796869664;
+	s=arc-20220608; t=1796869692;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=8EIozJe5V7kOFgMxpquKlPC889Lok9oVwUEDTbcvhHg=;
-	b=RmT7bUXOkl5Iz/C1Oq/M9BaMh94TvloiHPgpYEjMZCXf/9Opx8ytlAfgkP0mN+yjG0keD5
-	ZaXRgINisyv7rNwp97OKyWCSCxsFi1F6TCuqfBb+NQTm7CfKmavkIAsEC9W1hMcAR4zhr+
-	uNpihYantA3KzB4/tLd/tYMUATgGakw=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=55KJwxFrFSD4aK4B2NA97CLrlpD9LxSxxiQR1SwFTqc=;
+	b=g195EH5J5PrKkO0rHs2MboAxzLO5BKDdC5LODFU3tIbrwVFSQlvgV1fRDnzgJJNUDyDGFi
+	ZYMOs4ORIlqaQ16Vi63ymEy9Vfn4nP0ZhFrQoQhJ6qq2HXLaGYBRdXQVWbC3xX2lxzz3VG
+	Vo5WlNPy3sZXAGq3rZPHrgSNteptVK4=
 ARC-Authentication-Results: i=1;
-	imf08.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=PACTUzwe;
-	spf=pass (imf08.hostedemail.com: domain of muchun.song@linux.dev designates 95.215.58.165 as permitted sender) smtp.mailfrom=muchun.song@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=hYk6HuGJg/f9gqLPBUA2u+vV3KDvTmxEQxmFh4ewGYk=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796869662; v=1; x=1797474462;
- b=PACTUzwewtSMpyDYOw33cRzW0pD26VkWQrDwPsvEQn3dB5ZlDhzX7bHfiH3j3n3RFChdPTum
- Vzw3153kh+kLH/V/3TOfCWMeD98GZ2IEjQrOwdkf3ki/RUOFMlfBYWleFtLd8JEOG2rEQrSBgjM
- UvIi1wes9S9gFPVY+rADVJRU=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 7afd7421f3873ba0;
-	Thu, 10 Dec 2026 02:27:41 +0000
-X-Mizu-Trace-ID: 7afd7421f3873ba0
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=us-ascii
+	imf28.hostedemail.com;
+	dkim=pass header.d=gourry.net header.s=google header.b=I2NcxR7n;
+	spf=pass (imf28.hostedemail.com: domain of gourry@gourry.net designates 209.85.160.171 as permitted sender) smtp.mailfrom=gourry@gourry.net;
+	dmarc=none
+Received: by mail-qt1-f171.google.com with SMTP id d75a77b69052e-55e717f7c9fso13954621cf.1
+        for <linux-mm@kvack.org>; Wed, 09 Dec 2026 18:28:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gourry.net; s=google; t=1796869691; x=1797474491; darn=kvack.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=55KJwxFrFSD4aK4B2NA97CLrlpD9LxSxxiQR1SwFTqc=;
+        b=I2NcxR7nT04ZxT0SOGIJvd02D5f/EHb59Vd1icPt/SE9QcraM7ZKLdhd5WvAs2EHCP
+         02qbz6ckaNWLTXAOi2/fQYGI/4MuiWT4BNgbtCwtpC9KkO5B4q36Xopu5ggB66gXl1FF
+         +aK2nsdR/1FXBqufI/3qhtD/0uJ4IBTlZAH3/Q74FkAaffYAFjhObj7SrSo42NETX0lr
+         BE1IKORpJ17lcETzKaX+8SePEnxMyAtYaDfe1sX3mJTgUxklsdpz8u9/jc3UnHgfXHR9
+         E2kEtVbNPHiFNXlja1CFizq9Lv5envuPOev4IFJo8Q/ENwOzejYr/C3NeB8lOzhI4PwJ
+         OTfQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796869691; x=1797474491;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=55KJwxFrFSD4aK4B2NA97CLrlpD9LxSxxiQR1SwFTqc=;
+        b=Q6UgV//Yue+2scCgu3eFEjFLvLQQ9iSa/7bXJioDh2YpYKJLwq16UnkfdppWk5+rSg
+         GJcCggB4AmFGY9gFGP5e6x/aIbYIoG+nwAcZ4EolhHTm6L8aYRc5bMWNoEQP4Cm6rWdo
+         4AacypRnwJLRA2YTgMDL3bR5f6SsRt/ZIN8RcNz9O+G7tc7Rc9OKTWfnJSN99+xpgUbM
+         pfy1kgUEd6+eolPAxGQ9qik25EWpZT+jXgVV6aLOMZRkHxBz6baxQid+UmVDQidAq3MI
+         tU0vNdT4puasQHYZjMCcqCfNP6jEJ6523yd7HoJKqJCWwmwVzCa6LvWqcL2tvo7LvuFz
+         1ijQ==
+X-Gm-Message-State: APuU4Z8lXxAAk+kkbNkKUprK8Vx8KDu4xgz8BBX64FwVMfFbh3rPfI+o
+	hNmIlImzGk56/PyWfwCcWvW8YbaSQoMDD2LfVg4g10di0dmsyEs3f8WY43H3m1T77m2cYrmN8dz
+	4e9uX
+X-Gm-Gg: AZFdTZfZs+fhBFsdrquQsM7Y8XMEi5mIDjo0qsFXpPDgR0tmIVCyAyUFZCksNxhNetl
+	HwX31Czo8CFv66+EPII0ei/lWRFCIvQ4CTIxD6QxnRVMhUWI9LbfLaywLmV7bPufrM14em+Y3Bl
+	Zl2CI9B7s3Rcn8QoCt04r1VlZrZDZkbhjS/AHdskwz152mmDB2Ang6gEnyxqVxLAoRhGRCYxuDn
+	rErN/OV8X8cot/Q3CsZdz/1oUE/WglZvRmhn1kMCAVib68Qm0rjvhtRtzje9YTLl9AC0Q22kM2r
+	6aadqDoegJ1SfWOPfLFzSQuC9esm00Tu/gCs61Qyoumf8yNmnUsFquP9SkruUtr00hm0ZyH9uR+
+	+j20nDcQBpnE19bTlJlUlnWsQuK/R5Tm/LdK5zOCXt9C7lwUf0vfluIhVZFK/+bHfhN+z1XNyuu
+	qx3oeW8PmwIon3Yb8k5ojvPDUfzIF1t79U818sXCIeRF2dzR6Rc7FPmozo1GjFffUB9ACtRgiyb
+	uFWiRFMGv7aMc8T+CpuAs7Kd8vWJucxdUu1I4ns3osSdDk5pP1c1J+OlN71LXnZBY4fNsjKQ5T1
+	ftcnvDgfR9OLTOwhAOzSIIkGqULmeuEc/rL355EJF1YoaOBgHHmFUBKYh4atHXsFgt/rG3cE1kZ
+	gpF8tdsfUBlQSMLXD0GQUzTu/UbvVuA==
+X-Received: by 2002:a05:622a:4812:b0:55d:17e:f7e with SMTP id d75a77b69052e-55e7da7f58dmr65927361cf.75.1796869691451;
+        Wed, 09 Dec 2026 18:28:11 -0800 (PST)
+Received: from gourry-fedora-PF4VCD3F.home.arpa (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923c3126023sm31384066d6.12.2026.12.09.18.28.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 18:28:11 -0800 (PST)
+From: "Gregory Price (Meta)" <gourry@gourry.net>
+To: linux-mm@kvack.org
+Cc: linux-kernel@vger.kernel.org,
+	kernel-team@meta.com,
+	david@kernel.org,
+	liam@infradead.org,
+	vbabka@kernel.org,
+	rppt@kernel.org,
+	mhocko@suse.com,
+	mingo@redhat.com,
+	peterz@infradead.org,
+	juri.lelli@redhat.com,
+	vincent.guittot@linaro.org,
+	dietmar.eggemann@arm.com,
+	rostedt@goodmis.org,
+	bsegall@google.com,
+	mgorman@suse.de,
+	vschneid@redhat.com,
+	kprateek.nayak@amd.com,
+	ziy@nvidia.com,
+	baolin.wang@linux.alibaba.com,
+	nico.pache@linux.dev,
+	ryan.roberts@arm.com,
+	dev.jain@arm.com,
+	baohua@kernel.org,
+	lance.yang@linux.dev,
+	usama.arif@linux.dev,
+	kas@kernel.org,
+	akpm@linux-foundation.org,
+	gourry@gourry.net,
+	joshua.hahnjy@gmail.com,
+	rakie.kim@sk.com,
+	ying.huang@linux.alibaba.com,
+	matthew.brost@intel.com,
+	byungchul@sk.com,
+	apopple@nvidia.com,
+	ljs@kernel.org,
+	surenb@google.com,
+	shakeel.butt@linux.dev,
+	pfalcato@suse.de,
+	jannh@google.com,
+	shy828301@gmail.com,
+	hannes@cmpxchg.org,
+	yu.c.chen@intel.com,
+	yujie.liu@intel.com,
+	raghavendra.kt@amd.com
+Subject: [PATCH v6 0/8] sched/numa: stop VMA scan filters from gating promotion
+Date: Wed,  9 Dec 2026 21:27:57 -0500
+Message-ID: <20261210022805.3519876-1-gourry@gourry.net>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH 0/3] mm/hugetlb_vmemmap: page table replacement hooks /
- re-enable HVO on s390
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <0dcbc890-80d7-4bc0-9755-97edb0b5d0f4@linux.dev>
-Date: Thu, 10 Dec 2026 10:27:22 +0800
-Cc: Muchun Song <muchun.song@linux.dev>,
- Heiko Carstens <hca@linux.ibm.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- Oscar Salvador <osalvador@suse.de>,
- David Hildenbrand <david@kernel.org>,
- Vasily Gorbik <gor@linux.ibm.com>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>,
- Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
- "Liam R . Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>,
- linux-mm@kvack.org,
- linux-s390@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <0A19EE45-36B9-49B4-9040-70049C7286C5@linux.dev>
-References: <20261208133219.1559914-1-hca@linux.ibm.com>
- <0dcbc890-80d7-4bc0-9755-97edb0b5d0f4@linux.dev>
-To: "Luiz Capitulino (Red Hat)" <luiz.capitulino@linux.dev>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-Stat-Signature: 15x3oqwg1hcfrs3nhfeik95rsgxzdad6
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 8ACD3C0005
 X-Rspam-User:
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 05A5E160009
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1796869663-159445
-X-HE-Meta: U2FsdGVkX18YC4+agWVY/Q123uH1Px3kltDvBdRZqLAXrISE89D2SnBdK53fJZDe/iOaRMqH3IrbXi5catztvi6BLVuq125c1sJzYqwM+vDo2oCN4jmhrJWwWwchV+Q3Ai5rVc8YfwHOrr5jrPLxjzS+ss8bK+/qce0VoH+5eDbznJmFhCxX6lSMy613MgjH7mxGKEQvyX33WmWqkSBZ6GzD5Mt+50DlqrE0BrSte32hwqG19xu6WA1UkEhXSm5knsqqVqt/PqflXQhBHd68mSDayQ+qtiM3nGntJT+1Zpg5f7AGJIEr56EZc3k7F4UmZNVs4fLBq7y7k64SO+dC5+ijNnCC+61ceViUD9arNZNbVNSUtx2TzV59/wwp0F5x5kUEW44b8yyMrmXDqhUrR9kz+kjBKuC9d29BccruUkfqxSlKTl3iGfnmSuOlIV9AgJWDA4v3sgcYSZBJinStfhMEtN+tpKI/ffLT+LSoY0z5YXOo87IS0SonDIsQ53PaRbL90o6OWMkK9LRDpY58orX1olFHKFOEi0kl4wUQzdEleZ0xQogFnRaIeKN4ya6PB7cwC/yji8z6ojHRAkmu8fctJt08NVuvvVHqdlq/iHDsRq/6bu97pzPR1FIa1fv17q/sDZCQEOxCulFY4mM26YoYXil4gJsKKGtwmQO3VvMQLBSzN4xIb/sIKs2qM1R2WAPSRJ8FGbOkbEzg/DQoDvSbp6ly9eg/PPQ1v3cm+JvBeIZDWV484etk7OOnBt6ZQnkcx/MMeL7+T0rYsjcqy+N4OsXASZkbgJf7Aa4FYFiSvSDE1exzuc8CsaQ/RwDNVQyuW0LiEgFAlybcmuACkcEQ6OtXyssJOZk385PQ59iD27MrU4odWvadjFlKcyv8mj5iiy5pyPGNO6wrNxtpKEuqY+xu9F2O9NrBefxCI46aYJOF+Udb2Di+zXRjAUQtHnnONLYVdtFbJ/A9H6N
- 6dIYpoy6
- mYb5pDmOrYJEt1U4ii2rLyH7fjMYOywfV69tCPie38bgob6WL/VT/Sk3aClBnfPt4p2O1N+tZAvCMrt2ex1EpLZmqXlKNXK7zdoru0CpZTws+8TZcpCv2XV1ZDyHdhE5hAqcs4SbFqyn9Eq1BWDQVF3VyWnPuuvVprgwTueeOo2gj2PNsvB3xgoQ6pQktn93yWTl9ndQnnVXEFyo4Vjx4FvGsaSGqHZztg0sAgX/btp5u+mjcOdtBSj2byqFeUonXOx1A5hfA/+L/mcKh/lfWCn54HCKnSFyGj6lD70ypExrwsf9G5vTrxc09ymzm883lGb7wpTKzI4KeXWH9PQ6berN0rZeryMjxSCYfDiFoEDXy8qcajo9NIslSyD3shFlaadDzxu/JW3qJ3/bBzobb40pN7LfWBH2XGwJA/YmB3+4kSuGmh54JpkBT3uYwv8Z9p/N2/Bjf/jB4kER/LZ1eWBp63PTZDDfkVK67SWkielRAaxT9BHo7kQvLp15dLarL5mrXcv2x+UY0qeQ=
+X-Stat-Signature: mwsqmy1f5qx5z7yxsradrhwq56hseezq
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796869692-650204
+X-HE-Meta: U2FsdGVkX1+NcksWSu/FK0BzQKRMccY1dY8fj8LCc0V0frZelVBo4DVud8G2XDvCMT0kUjxYfwnAY4Row4Ps5FLuWQ7/eYw8Y47kE1Zzc6xnKSciPBTmp5DvNRxC509fmECm8cNhlkWCW9fmDkHwL1tgwCijMd6s4Rv6raMaiZpj7YueO8eeKruIw6F8dtBXJ8R1FwZWfETVsfhpJYLbglwf2pRUqHnxPfkWdfRgZq5jgCKEc8TLx/kzYeAT6F6PcR/OwdXMmmi3Zm9TSY8eyZ6MFlDQHjbqW9dax10IA6AWY/68ID+KN75hpbQKXtIqa33vpoJMTai49JzhEoBgfTaYo9m1n8T+HlkIOVdJSYuMtpZCxiHjpyCk8uazJio9ZcOAqJBeGwmocJe/FVmZQkEzB+Av7jZaIgsMUPMQZIe0wPDnDfCPgFM8ZHWz+K4f3h8e57w2AYBEimHVX8i1vpkRTPt2dFCkLADj73HSflmSFQigipyVfm+dQk5T9jUztkPuZLSSLJN78+OVfs//K4QF/EZt5rbGmMaGaH/zuKykVE614CG0LV1g6ETHh3hYGiXCV/3h9OMdLIBCaqNR6fu5K8VsQgXGI4J+JHVTsmwGSmbhZryzMgUuEvbrJdfByMmwiPJve6PMWPmtTJ7Lf34v46rPST8h27VlXYfT6oD4lm05wqiOrb0yZmNEdARga86cwvbj5ceioYUZ5hCfxdQYUYPFcqwJZwL8G/BaFjwaUqStfeD9YCjmKLHpd4EMWLScaI9joIX0sDHpJABTx6ZlfrmWNAUVGGRbS19/km6nWcPFGNxTcV7b6eLH88GT9DtZhWgozxEz1zB/Yg82PVU+d66CZWZhOdo9fRJ4bUjL3lCxJBSbU8XoOeSkssgmE59jKc6Qnzzi8wXQzsQz5g0TxqTekdO4QYR4gdJ3rX3Zph//eThBrKHYiRn5yIAw+JLQAq/zzV+4zJjf3VN
+ w0w/QYif
+ KrkW+ghkOT6MoJOcApm+9JAkQqxtEZQrKpT6LvSXmpfzTZDV4HJi/gBS4YnVL6R3SAK6L/2Gp984H8UAUobNdc0k3olbvFrGXBHy7gJmvYqCfaip7lTNSzs28qiiyTf+IcbatPXLrqedbRwapTT8GWISgCMcgonEwgpxeqUYuOobYU4v6rIoesrdyZU1cJG7moSCs49nlDy8rzsNAfn6gCOuoA1MfNxqQNUtr4Thyr46OcivbCKFlJzMKl8J2LKR23/ex0sza2jVr1GpJtX5MhUiAY1dkwK5dQtE8021nHuqgluu4fSIE8qLX96jwbnA7w7JpeKnj9cTCe4kUMjtZkofWGp5uDgAF2VLCX7tTsymEDJ5BVHb3N7hDb8twE4cx3lyPWwbOLHTTPooYOao03lMZ66kAPjc31CqEYHgWy6zm4+Wnof0U8/eWuWEbyJBoEmn/cSYQyNBMd5vNljVwHdakGwVNjJXYGKs57qS05cZn2ufh60lOtZgBk0fiyoRmPT51v5L18oz5WTTKBDzPGJfcP/u/W6cNsKL9/mfQG50Nyer/FSAqrdFyefbN89FpCbgIoKu+vXaDKViQ9VikSNgSdnvKhYMM8LH6f5C/UX895QrRc1xu7Hp/sp643wln4i7u//T9m+6d1N0G23EUAMSEmZfBnI1SpaeN
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -111,243 +162,118 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+NUMA balancing uses hinting faults for both task placement and
+memory-tier promotion. Several filters designed to avoid unproductive
+socket-placement faults also prevent promotion.
 
+When testing fairness controls [1] we observed unexpected
+bandwidth utilization between tiers. We found that numa balancing
+was completely broken - starting with a recent shmem fix [2].
 
-> On Dec 10, 2026, at 09:54, Luiz Capitulino (Red Hat) =
-<luiz.capitulino@linux.dev> wrote:
->=20
->=20
->=20
-> On 12/8/26 8:32 AM, Heiko Carstens wrote:
->> Commit 64e2f60f355e ("s390: Disable =
-ARCH_WANT_OPTIMIZE_HUGETLB_VMEMMAP")
->> disabled HugeTLB Vmemmap Optimization (HVO) on s390 because the =
-generic
->> HVO code performs live valid-to-valid kernel page table entry =
-replacements
->> using plain stores via pmd_populate_kernel() and set_pte_at().
->> On s390, modifying a live valid translation entry directly into =
-another
->> valid entry via plain stores violates architecture rules and leads to
->> stale TLB entries, translation errors, and crashes.
->> This series introduces overridable architecture hooks for live page =
-table
->> replacements in the generic HVO code, reuses the existing =
-set_memory()
->> primitives for s390 kernel page table updates, and re-enables HVO.
->> Side note: the second patch is identical (except for context diff) to
->> [1], since it is also required for other page table updates in kernel
->> address space.
->=20
-> It seems you might need to do changes according to Muchun's review, =
-but
-> I went ahead and did some testing given the work we did for
-> 64e2f60f355e.
->=20
-> I tested the following on a small s390 KVM guest:
->=20
-> - MM selftests with HVO disabled
-> - MM selftests with HVO enabled
-> - Ran hugetlb-mmap against a single 2 GiB and HVO enabled
->=20
-> The original reproducer for 64e2f60f355e was running the hugetlb
-> selftests with HVO enabled in a similar guest so that's covered.
->=20
-> All tests passed. I'm getting the WARNINGs below while running =
-selftests but
-> this is also reproducible without your patches so:
->=20
-> Tested-by: Luiz Capitulino (Red Hat) <luiz.capitulino@linux.dev>
+No other numa controls are used on these workloads.
+  - no numactl / mbind / mempolicy
+  - no cpuset.mems
 
-I guess you only test HVO at runtime, right? What if you configure
+These fixes impact the fault-injecting side (spraying PROT_NONE),
+not the fault-handling side. So mempolicy and cpuset doesn't really
+come into the picture.
 
-	hugetlb_free_vmemmap=3Don hugepagesz=3D2G hugepages=3D1
+The core issue is that the global balancing mode says which mechanisms
+are enabled, but it does not describe the intent of an individual
+VMA/PTE walk (placement vs promotion).
 
-in the cmdline? Did you test this scenario?
+This series plumbs the scan reasoning into the prot_none injection
+while retaining the placement-scan filtering.
 
-Thanks,
-Muchun
+Testing
+===
+We tested on an AMD Zen5 platform with 768GB of DRAM and 256GB of CXL.
 
->=20
->=20
-> [  158.209363] WARNING: arch/s390/mm/vmem.c:448 at =
-vmemmap_populate+0xda/0x100, CPU#0: modprobe/24242
-> [  158.209374] Modules linked in: test_hmm(E+) xfs(E) virtio_blk(E) =
-virtio_net(E) net_failover(E) failover(E) prng(E) aes_s390(E) =
-dm_mirror(E) dm_region_hash(E) dm_log(E) dm_mod(E) paes_s390(E) =
-crypto_engine(E) pkey_cca(E) pkey_ep11(E) zcrypt(E) pkey_pckmo(E) =
-pkey(E)
-> [  158.209391] Unloaded tainted modules: test_vmalloc(E):1
-> [  158.209398] CPU: 0 UID: 0 PID: 24242 Comm: modprobe Kdump: loaded =
-Tainted: G            E       7.4.0-rc6+ #1 PREEMPT(full)
-> [  158.209402] Tainted: [E]=3DUNSIGNED_MODULE
-> [  158.209404] Hardware name: IBM 8561 LT1 400 (KVM/Linux)
-> [  158.209406] Krnl PSW : 0704e00180000000 000002bcf7d3e2fe =
-(vmemmap_populate+0xde/0x100)
-> [  158.209411]            R:0 T:1 IO:1 EX:1 Key:0 M:1 W:0 P:0 AS:3 =
-CC:2 PM:0 RI:0 EA:3
-> [  158.209414] Krnl GPRS: ffffffffffffffff 00000333ffe00000 =
-000002bcf943e6a8 0000000083a2c200
-> [  158.209416]            0000000000000000 0000000000000000 =
-0000000000000000 0000000000000000
-> [  158.209418]            000002bcf91b2020 0000000000000fff =
-00000333ffc00000 00000333ffe00000
-> [  158.209420]            0000000000000000 00000003ffff0000 =
-000002bcf7d3e254 0000023cf9183720
-> [  158.209426] Krnl Code:
-> [  158.209430]            000002bcf7d3e2f2: a798ffea     lhi    =
-%r9,-22
-> [  158.209433]            000002bcf7d3e2f6: a7f4ffcc     brc    =
-15,000002bcf7d3e28e
-> [  158.209435]       PGM >000002bcf7d3e2fa: af000000     mc     0,0
-> [  158.209437]       PSW >000002bcf7d3e2fe: a798ffea     lhi    =
-%r9,-22
-> [  158.209439]            000002bcf7d3e302: af000000     mc     0,0
-> [  158.209441]            000002bcf7d3e306: a7f4ffc4     brc    =
-15,000002bcf7d3e28e
-> [  158.209443]            000002bcf7d3e30a: a798fff4     lhi    =
-%r9,-12
-> [  158.209445]            000002bcf7d3e30e: a7f4fffa     brc    =
-15,000002bcf7d3e302
-> [  158.209446] Call Trace:
-> [  158.209448]  [<000002bcf7d3e2fe>] vmemmap_populate+0xde/0x100
-> [  158.209453]  [<000002bcf8147132>] =
-__populate_section_memmap+0x52/0x90
-> [  158.209459]  [<000002bcf81473a2>] sparse_add_section+0x152/0x3d0
-> [  158.209463]  [<000002bcf810d2f8>] __add_pages+0xc8/0x160
-> [  158.209467]  [<000002bcf81b1d3a>] pagemap_range+0x30a/0x460
-> [  158.209471]  [<000002bcf81b1f82>] memremap_pages+0xf2/0x240
-> [  158.209474]  [<000002bc781eac26>] dmirror_allocate_chunk+0xd6/0x3d0 =
-[test_hmm]
-> [  158.209478]  [<000002bc781f514a>] hmm_dmirror_init+0x14a/0x1000 =
-[test_hmm]
-> [  158.209481]  [<000002bcf7d09bcc>] do_one_initcall+0x4c/0x2b0
-> [  158.209486]  [<000002bcf7e40618>] do_init_module+0x78/0x270
-> [  158.209492]  [<000002bcf7e42290>] init_module_from_file+0xe0/0x150
-> [  158.209495]  [<000002bcf7e4252a>] =
-__s390x_sys_finit_module+0x1ea/0x430
-> [  158.209497]  [<000002bcf89b02f2>] __do_syscall+0x1c2/0x4c0
-> [  158.209501]  [<000002bcf89bf60a>] system_call+0x72/0x90
-> [  158.209504] Last Breaking-Event-Address:
-> [  158.209505]  [<000002bcf7d3e26c>] vmemmap_populate+0x4c/0x100
->=20
-> [  158.209511] WARNING: arch/s390/mm/vmem.c:448 at =
-vmemmap_populate+0xe2/0x100, CPU#0: modprobe/24242
-> [  158.209516] Modules linked in: test_hmm(E+) xfs(E) virtio_blk(E) =
-virtio_net(E) net_failover(E) failover(E) prng(E) aes_s390(E) =
-dm_mirror(E) dm_region_hash(E) dm_log(E) dm_mod(E) paes_s390(E) =
-crypto_engine(E) pkey_cca(E) pkey_ep11(E) zcrypt(E) pkey_pckmo(E) =
-pkey(E)
-> [  158.209527] Unloaded tainted modules: test_vmalloc(E):1
-> [  158.209531] CPU: 0 UID: 0 PID: 24242 Comm: modprobe Kdump: loaded =
-Tainted: G        W   E       7.4.0-rc6+ #1 PREEMPT(full)
-> [  158.209535] Tainted: [W]=3DWARN, [E]=3DUNSIGNED_MODULE
-> [  158.209536] Hardware name: IBM 8561 LT1 400 (KVM/Linux)
-> [  158.209537] Krnl PSW : 0704e00180000000 000002bcf7d3e306 =
-(vmemmap_populate+0xe6/0x100)
-> [  158.209542]            R:0 T:1 IO:1 EX:1 Key:0 M:1 W:0 P:0 AS:3 =
-CC:2 PM:0 RI:0 EA:3
-> [  158.209545] Krnl GPRS: ffffffffffffffff 00000333ffe00000 =
-000002bcf943e6a8 0000000083a2c200
-> [  158.209590]            0000000000000000 0000000000000000 =
-0000000000000000 0000000000000000
-> [  158.209592]            000002bcf91b2020 00000000ffffffea =
-00000333ffc00000 00000333ffe00000
-> [  158.209594]            0000000000000000 00000003ffff0000 =
-000002bcf7d3e254 0000023cf9183720
-> [  158.209598] Krnl Code:
-> [  158.209600]            000002bcf7d3e2fa: af000000     mc     0,0
-> [  158.209602]            000002bcf7d3e2fe: a798ffea     lhi    =
-%r9,-22
-> [  158.209604]       PGM >000002bcf7d3e302: af000000     mc     0,0
-> [  158.209606]       PSW >000002bcf7d3e306: a7f4ffc4     brc    =
-15,000002bcf7d3e28e
-> [  158.209608]            000002bcf7d3e30a: a798fff4     lhi    =
-%r9,-12
-> [  158.209610]            000002bcf7d3e30e: a7f4fffa     brc    =
-15,000002bcf7d3e302
-> [  158.209611]            000002bcf7d3e312: 0707         bcr    0,%r7
-> [  158.209613]            000002bcf7d3e314: 0707         bcr    0,%r7
-> [  158.209614] Call Trace:
-> [  158.209616]  [<000002bcf7d3e306>] vmemmap_populate+0xe6/0x100
-> [  158.209619]  [<000002bcf8147132>] =
-__populate_section_memmap+0x52/0x90
-> [  158.209622]  [<000002bcf81473a2>] sparse_add_section+0x152/0x3d0
-> [  158.209625]  [<000002bcf810d2f8>] __add_pages+0xc8/0x160
-> [  158.209628]  [<000002bcf81b1d3a>] pagemap_range+0x30a/0x460
-> [  158.209630]  [<000002bcf81b1f82>] memremap_pages+0xf2/0x240
-> [  158.209633]  [<000002bc781eac26>] dmirror_allocate_chunk+0xd6/0x3d0 =
-[test_hmm]
-> [  158.209637]  [<000002bc781f514a>] hmm_dmirror_init+0x14a/0x1000 =
-[test_hmm]
-> [  158.209641]  [<000002bcf7d09bcc>] do_one_initcall+0x4c/0x2b0
-> [  158.209644]  [<000002bcf7e40618>] do_init_module+0x78/0x270
-> [  158.209648]  [<000002bcf7e42290>] init_module_from_file+0xe0/0x150
-> [  158.209651]  [<000002bcf7e4252a>] =
-__s390x_sys_finit_module+0x1ea/0x430
-> [  158.209653]  [<000002bcf89b02f2>] __do_syscall+0x1c2/0x4c0
-> [  158.209656]  [<000002bcf89bf60a>] system_call+0x72/0x90
-> [  158.209659] Last Breaking-Event-Address:
-> [  158.209660]  [<0000000000000400>] 0x400
-> [  158.209663] ---[ end trace 0000000000000000 ]---
->=20
-> [  158.209668] WARNING: arch/s390/mm/vmem.c:448 at =
-vmemmap_free+0x80/0x90, CPU#0: modprobe/24242
-> [  158.209672] Modules linked in: test_hmm(E+) xfs(E) virtio_blk(E) =
-virtio_net(E) net_failover(E) failover(E) prng(E) aes_s390(E) =
-dm_mirror(E) dm_region_hash(E) dm_log(E) dm_mod(E) paes_s390(E) =
-crypto_engine(E) pkey_cca(E) pkey_ep11(E) zcrypt(E) pkey_pckmo(E) =
-pkey(E)
-> [  158.209685] Unloaded tainted modules: test_vmalloc(E):1
-> [  158.209689] CPU: 0 UID: 0 PID: 24242 Comm: modprobe Kdump: loaded =
-Tainted: G        W   E       7.4.0-rc6+ #1 PREEMPT(full)
-> [  158.209693] Tainted: [W]=3DWARN, [E]=3DUNSIGNED_MODULE
-> [  158.209695] Hardware name: IBM 8561 LT1 400 (KVM/Linux)
-> [  158.209696] Krnl PSW : 0704e00180000000 000002bcf7d3e3a4 =
-(vmemmap_free+0x84/0x90)
-> [  158.209701]            R:0 T:1 IO:1 EX:1 Key:0 M:1 W:0 P:0 AS:3 =
-CC:2 PM:0 RI:0 EA:3
-> [  158.209705] Krnl GPRS: 00000000fffffe00 00000333ffe00000 =
-000002bcf91b2020 0000000083a2c200
-> [  158.209707]            0000000000000000 00000001fe62c660 =
-0000000000000000 0000000000200000
-> [  158.209710]            00000333ffc00000 000000ffffc00000 =
-00000333ffc00000 00000333ffe00000
-> [  158.209712]            0000000000000000 00000003ffff0000 =
-000002bcf7d3e354 0000023cf91836f0
-> [  158.209717] Krnl Code:
-> [  158.209719]            000002bcf7d3e396: c417af000000 sthrl  =
-%r1,000002bd55d3e396
-> [  158.209722]            000002bcf7d3e39c: a7f4fff5     brc    =
-15,000002bcf7d3e386
-> [  158.209724]       PGM >000002bcf7d3e3a0: af000000     mc     0,0
-> [  158.209726]       PSW >000002bcf7d3e3a4: a7f4fff1     brc    =
-15,000002bcf7d3e386
-> [  158.209729]            000002bcf7d3e3a8: 0707         bcr    0,%r7
-> [  158.209731]            000002bcf7d3e3aa: 0707         bcr    0,%r7
-> [  158.209733]            000002bcf7d3e3ac: 0707         bcr    0,%r7
-> [  158.209735]            000002bcf7d3e3ae: 0707         bcr    0,%r7
-> [  158.209747] Call Trace:
-> [  158.209748]  [<000002bcf7d3e3a4>] vmemmap_free+0x84/0x90
-> [  158.209752]  [<000002bcf8146b86>] =
-section_deactivate.isra.0+0x2a6/0x2b0
-> [  158.209756]  [<000002bcf81475da>] sparse_add_section+0x38a/0x3d0
-> [  158.209759]  [<000002bcf810d2f8>] __add_pages+0xc8/0x160
-> [  158.209763]  [<000002bcf81b1d3a>] pagemap_range+0x30a/0x460
-> [  158.209766]  [<000002bcf81b1f82>] memremap_pages+0xf2/0x240
-> [  158.209769]  [<000002bc781eac26>] dmirror_allocate_chunk+0xd6/0x3d0 =
-[test_hmm]
-> [  158.209773]  [<000002bc781f514a>] hmm_dmirror_init+0x14a/0x1000 =
-[test_hmm]
-> [  158.209777]  [<000002bcf7d09bcc>] do_one_initcall+0x4c/0x2b0
-> [  158.209781]  [<000002bcf7e40618>] do_init_module+0x78/0x270
-> [  158.209784]  [<000002bcf7e42290>] init_module_from_file+0xe0/0x150
-> [  158.209787]  [<000002bcf7e4252a>] =
-__s390x_sys_finit_module+0x1ea/0x430
-> [  158.209790]  [<000002bcf89b02f2>] __do_syscall+0x1c2/0x4c0
-> [  158.209793]  [<000002bcf89bf60a>] system_call+0x72/0x90
-> [  158.209796] Last Breaking-Event-Address:
-> [  158.209797]  [<000002bcf7d3e36c>] vmemmap_free+0x4c/0x90
+We use kernel.numa_balancing=2 in production, but there are subtle
+interactions with numa_balancing=3 that are also handled by this set.
 
+Workload: two ~430 GB databases with large (separate) shmem VMAs.
+
+Before patch series:
+  - 150-200 GB/s DRAM bandwidth
+  - 40-45 GB/s CXL bandwidth, saturating the device
+  - request latency above 5 ms with longer tails
+  - Large portions of hot memory permanently stuck on CXL tier.
+
+After patch series:
+  - 250+ GB/s sustained DRAM bandwidth
+  - approximately 5-10 GB/s sustained CXL bandwidth
+  - request latency between 800 us and 2 ms
+  - Hot memory now gets correctly migrated to the local node.
+
+Stable Backporting
+===
+Patches 1-6 form the backportable fix set:
+
+  1. Add promotion-only NUMA protection walks and derive private VMA
+     state in the folio eligibility check.
+  2. Permit eligible shared folios to be promoted to a fast tier and
+     rename the promotion predicate to folio_numab_promotable().
+  3. Scan mappings covered by the legacy file placement filter using
+     promotion-only scans.
+  4. Record a VMA scan as complete when the scan budget runs out on
+     the VMA's last chunk.
+  5. Separate VMA placement eligibility from partial-scan continuation.
+  6. Scan PID-inactive VMAs for promotion and account for placement scans
+     separately.
+
+Patches 5 and 6 are technically part of the same fix, but are separated
+to make it easier to review - they must be backported together.
+
+Patch 4 fixes a pre-existing bug and applies on its own: the scan
+budget check jumps past the completion update when it fires on a VMA's
+last chunk, so prev_scan_seq goes stale and the starvation check in
+vma_is_accessed() keeps the PID filter from skipping the VMA.
+
+Patch 6 records prev_placement_scan_seq at the same point, so without
+patch 4 such a VMA is always due a placement scan and does not get
+the promotion-only scans patch 6 adds in mode 3. Patch 6 needs patch 4
+when backported.
+
+Patches 7-8 are independently requested cleanups.
+
+  7. Use BIT() for the change_protection() flags.
+  8. Use the VMA flag API in the touched NUMA-balancing code.
+
+Changes in v6:
+- New patch 4: record VMA scan completion when the scan budget runs
+out on the VMA's last chunk (Sashiko [3])
+
+v5: https://lore.kernel.org/linux-mm/20261110150446.2452975-1-gourry@gourry.net/
+
+[1] https://lore.kernel.org/all/20260807202059.2620949-1-joshua.hahnjy@gmail.com/
+[2] https://lore.kernel.org/all/20260629163337.1264881-1-hannes@cmpxchg.org/
+[3] https://lore.kernel.org/all/sashiko-outbox-207664@kernel.org/
+
+Gregory Price (Meta) (8):
+  mm: support promotion-only NUMA hinting scans
+  mm: allow shared folios to be promoted to a fast tier
+  sched/numa: scan read-only file mappings in tiering mode
+  sched/numa: record VMA scan completion when the budget ends with the
+    VMA
+  sched/numa: separate VMA placement from scan continuation
+  sched/numa: scan PID-inactive VMAs for promotion
+  mm: use BIT() for change_protection() flags
+  mm: use VMA flag helpers in NUMA balancing
+
+ include/linux/mm.h       |  23 ++++----
+ include/linux/mm_types.h |  13 +++++
+ kernel/sched/fair.c      | 110 +++++++++++++++++++++++++++++----------
+ mm/huge_memory.c         |   3 +-
+ mm/internal.h            |   4 +-
+ mm/memory-tiers.c        |   9 ++--
+ mm/memory.c              |   2 +-
+ mm/mempolicy.c           |  37 +++++++------
+ mm/migrate.c             |  13 +++--
+ mm/mprotect.c            |   7 +--
+ 10 files changed, 148 insertions(+), 73 deletions(-)
+
+-- 
+2.56.1
 
 
