@@ -1,113 +1,138 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7A307606A684
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 10:19:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 73C3E606A327
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 10:22:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SOVprIz4
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QstlXALo
 Received: by kanga.kvack.org (Postfix)
-	id 996C06B077C; Thu, 10 Dec 2026 05:19:04 -0500 (EST)
+	id 951726B077D; Thu, 10 Dec 2026 05:22:52 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 96E1E6B077D; Thu, 10 Dec 2026 05:19:04 -0500 (EST)
+	id 9283D6B077F; Thu, 10 Dec 2026 05:22:52 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 85D546B077E; Thu, 10 Dec 2026 05:19:04 -0500 (EST)
+	id 83E276B0780; Thu, 10 Dec 2026 05:22:52 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 596AF6B077C
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 05:19:04 -0500 (EST)
-Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id EEB57A8256
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 10:19:03 +0000 (UTC)
-X-FDA: 85527675366.13.B4CB64B
-Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
-	by imf20.hostedemail.com (Postfix) with ESMTP id 45EFD1C0003
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 10:19:02 +0000 (UTC)
-Authentication-Results: imf20.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=SOVprIz4;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf20.hostedemail.com: domain of ritesh.list@gmail.com designates 74.125.82.49 as permitted sender) smtp.mailfrom=ritesh.list@gmail.com
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 5CBC66B077D
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 05:22:52 -0500 (EST)
+Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id E77041A0571
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 10:22:51 +0000 (UTC)
+X-FDA: 85527684942.08.7E58868
+Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
+	by imf19.hostedemail.com (Postfix) with ESMTP id 1BBD31A0012
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 10:22:49 +0000 (UTC)
+Authentication-Results: imf19.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=QstlXALo;
+	spf=pass (imf19.hostedemail.com: domain of urezki@gmail.com designates 209.85.218.54 as permitted sender) smtp.mailfrom=urezki@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796897942;
-	b=kU9PBbL1daOWOVI/tO8guxM1yXIqnYXh2gI5fohhfR9s8zwjXlwqC4z3J5g9lnxQQPb9ah
-	HexUJFEEXLRCyA8kteZwLskGtye70Mtq0l3O/WR/Sie1YJzKw6HPCbFzyLqgnooTCooRd9
-	oMe68qa0UNgJ0JdHIlmkQ6G+CKfuX/o=
+	t=1796898170;
+	b=q+o1HbWD/I1UFBBJb2Detcew/veumXjlBIZjOHT1bjh42rAy1YiIVLt6UzERxTbD/6TQCH
+	pcFL+pLySjNIJxPWlHjt0btnPcMnCf/4+ruS8ZFuacH8NIRWk2P9Bno9x75Sop5prK1UV8
+	9VH+FzqqAlS/po8PnLXtajmbi3XpOXU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796897942;
+	s=arc-20220608; t=1796898170;
 	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:in-reply-to:
-	 references:references:dkim-signature;
-	bh=zbEnt0uMZYxq+AAzdFT0bnZFr4WVtVNn/FlK9HNIQYw=;
-	b=swxt8fNKFrjkMnZ8n7eAesOeHp69zoe6wlw6pDt63NlwAYIK7caDEdMN4FaGoJkKXk7Ywf
-	tWFwFuqUNmgdhGoLrI9/3fO9RyBLX4edp6RazdfgV/AqWfTXNlhtdW4Mtn33/05+bS73c9
-	QC57B7K5iCTu7T9r1vf7JHVmk2Fe90E=
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=lUllgRNNFVkKRhgZEoLq9hKbqqbJtEUrYANSFtovbDA=;
+	b=jjlA0v/h15Xx5KTaYXQY1B47Nkv+3ul+4zLV58ZwEXk7OltPY9zkjbQ9lvI+xPfVFCqoCE
+	3a/bk6pNXxf2jWWZ6WUs5ryl4AJ9rtNS5wXfJVeMw0ezAMKX1XN9sW8/pYTCc2Av57WUHs
+	loexgXjCmeDBuLmGTk64wfxlsotoqW4=
 ARC-Authentication-Results: i=1;
-	imf20.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=SOVprIz4;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf20.hostedemail.com: domain of ritesh.list@gmail.com designates 74.125.82.49 as permitted sender) smtp.mailfrom=ritesh.list@gmail.com
-Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1a2af4c8d00so885696c88.0
-        for <linux-mm@kvack.org>; Thu, 10 Dec 2026 02:19:02 -0800 (PST)
+	imf19.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=QstlXALo;
+	spf=pass (imf19.hostedemail.com: domain of urezki@gmail.com designates 209.85.218.54 as permitted sender) smtp.mailfrom=urezki@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c55ca0025c1so7657766b.0
+        for <linux-mm@kvack.org>; Thu, 10 Dec 2026 02:22:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796897941; x=1797502741; darn=kvack.org;
-        h=references:message-id:date:in-reply-to:subject:cc:to:from:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=zbEnt0uMZYxq+AAzdFT0bnZFr4WVtVNn/FlK9HNIQYw=;
-        b=SOVprIz4QTnV3ZrZTiWSu5taQHXXbfwj0/7JbTLzhaoUxxY5erIaM8G1x/f0iDg1/1
-         xm9d9vla2pIiFLXQzvVWKXe6Nr99zZ/d/bI4wS6g0Ci5e0D8nprfTvREboXW4T1iKKHW
-         ASopKCNwgfzNCM5o+IODEVR51KV0FJxuCATlBQYCQ0A8CjQ5wXXSQHqqOi7rEB4u7r73
-         V+D4arxapnVXIBR7BBp+BjFZ6Gz8a6ECowsrXyDDsl4tYoGrCiyg5O6K695m0GZNpCgM
-         r0oiwhL26jzs0TfAlDbE3MCkKDXlbnNlVInUmqy+BXhiq1D7RYWIA/fw0cvnKVXbdi56
-         0LuQ==
+        d=gmail.com; s=20260707; t=1796898169; x=1797502969; darn=kvack.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=lUllgRNNFVkKRhgZEoLq9hKbqqbJtEUrYANSFtovbDA=;
+        b=QstlXALonz64e19z4TD4oY8UQFR4YxeGEOe1BMTsTq9oFoOZJ4IxiXAmg7BCgayk/G
+         DWx3sD+DQbhM4jKb50bj3OuMcisBqzjajXwrSlTP9MObQp9X25qiAmb/xoHxlBvpeP5j
+         UfLKw65OPlegMRoFISCaTlYIe8tDy9ghksaUdg+cMEGnAPuSWMEb8wi6a/w4GAomVZm7
+         9jga27GILNXDK93rAgEzfUK1nfEEtMMQ+oE/4csHd4agZjZjnUH54w2ZCZMgGg4P4XMB
+         YyOYUWfFO2pH47ie5jbzMHJQJmP1if8kb0IMfuCBs6/OIGDMVwBEsfg7B/TvAoDbIveu
+         xBEA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796897941; x=1797502741;
-        h=references:message-id:date:in-reply-to:subject:cc:to:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1796898169; x=1797502969;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=zbEnt0uMZYxq+AAzdFT0bnZFr4WVtVNn/FlK9HNIQYw=;
-        b=d75WZhr0ngPhdDDtpBEBWInrf1uG7Jh9c4iPgDR87ZrIvh72G6IUl9ibvdOLAz4O6K
-         iba/3lBA/x4oPtw+rX85M/DVGKZ6rCQ+qdofJS1qqQ6dLiyG3Fu06UgnOEjSa6DbxL+W
-         qiXo5txotvMhlZt3uWmIQiezfkZx8WhICgy5+fwfk73VQ5Bs5BOm9uRMVrCNkEUDurDL
-         Nw0HsJXqn4+wvMrVusOS8t5bZjlj67uvKksLIygKeenjy4K6xBfO6fyXscbEugkE88L4
-         2yBu9qMInH+ol/o34cjk1dxAYiP6pOXrzYdjSfOzjyW9mqIh9xzPTBUkHXvmec8W7NYu
-         ymSg==
-X-Forwarded-Encrypted: i=1; AL+hErG1yi/Metl231RPWr8f07XEG6hQsvoDuHOZdWCD0HRXPDNjTPHi+rNkJnGx0yvivIYzrM1bPSOkHg==@kvack.org
-X-Gm-Message-State: APuU4Z+yCMbeLy1REfWlVYS3L+lcOTAIPVHjN5YmGJdAGKBlc4yqJIuG
-	xQVdqdPGxLUrzGkSnqNkX7+oVpkD7mTl132Z+Ia46AT5XbxjDjbv21b0
-X-Gm-Gg: AZFdTZcGWc9X6yC0H7fkphQhWs/oQ7pOA+o4Qibf06uJh1e6xO087gWzSEeGdFWZrOl
-	wnltoujKblDWwwIRS5OiZAg/oyHd/d1qPlxYjaPNbF4Q2moF2wDZTVUA21lgyhDARQllMmr2s1r
-	gg7z0h0KVvPf/2+3Y27AC5bHu4urRJJp6v0sBC8czbsohswQWzVJXsL8Ak3+PN9xRxnU/cOtGID
-	6uj+s1QuJw5+9slhG40gBINTX+bGjVK800wcx2gUrc7hWSfaSYj7wV7Wy2DUZ1m2ISz+3Lr08qq
-	g7fgFnGjNPUEBMWUcdIshP01EdnGkhkPZg/mnyXPH2yg6SMGGUNbzm0dRHFlhFA2MZ3SUcu7cr9
-	4YUIOms/iT0r8BhMm5Msqqod45DzXef1GDvp44anug1dQTIsHEEUq36ZJpneP7wClm+GCD7tVPe
-	oZTdGsdnwkXW2qk7ZN/2Jn5HMIAyKSCgM9ofnAyKbpxFFn7stqK4NcfzMzuQZ7/A/4C4VbZk4ay
-	Shs/nl3cg8QrjEUglBeh3CUJX62Z52+O74X2fuSIKkPglwbukqUEsylWSy7Vx6/H1lstPfcZjcl
-	vD6Ow4Wf6cEYqsHlXP6ciat+aHE=
-X-Received: by 2002:a05:701b:4343:b0:1b5:58d:fd9b with SMTP id a92af1059eb24-1b5fe86585bmr5319950c88.31.1796897940850;
-        Thu, 10 Dec 2026 02:19:00 -0800 (PST)
-Received: from pve-server ([49.205.216.49])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5fe6ab090sm15107619c88.13.2026.12.10.02.18.54
+        bh=lUllgRNNFVkKRhgZEoLq9hKbqqbJtEUrYANSFtovbDA=;
+        b=U6kdptkHnQ8bNOIotP0P34pfRcC5w6KDQLmXJgKaTH0Mg/w2jRDhYtLM7PlJV98rZ6
+         QfA5Egm3Uovn9AbKLH2U4bcVEAeN5PuIZzxEfZWwiojWICSSD/Fb9w3+1XLgRkvZTw38
+         /YOmuBExkj5Z+kzmtj5VxYlwDY1XwC9CoooeNV4SS8T6LNZ7S69nr6d5qGzIMCZIy627
+         BFJDkyV61jv4EtULKUdD/JXJqSGKUjF49nYLmfPue1+p3f0J4hV3vXWRtoD9K21egNJY
+         5feVMbUv/7HQUYNWhk9bOeZGfpirFt93iu9T1KWbiKZG38qxJBRpYYm/0ZHmLQeQNx76
+         sv1g==
+X-Forwarded-Encrypted: i=1; AL+hErHV5axVgvPzpx59KjSqvAss1NjTqeKVx9qMUHxMWMc2f+HTHS+uwQgw4fM415fBSogxj5b292p7DQ==@kvack.org
+X-Gm-Message-State: AB4q+uEh4UGDKn9UHbmyDSLacff39PBTCy5rGwngiAhOJi74msrq46hi
+	DyL/PCXKrdmywBZpMWl/BwXcov5g03PH7bsPIUnLy8UjFRSem6bqkg23
+X-Gm-Gg: AZFdTZetJSnFS43u2p4rUAkhVrrXnEHrEMTC0uZZdQ7T6OR8LAJHQfTiaIevgkMGSrW
+	fTOoKCrewsLP6rRJzEQIj/Il8ucfA7qg2VNBz9+9o99ya7miZdC8xAP/xMNSk9mGIGgfd7UnRlP
+	hYjoW8bVrqyRMGOG/NUpNtEktHFnAduNfJCn1wa/u3Fsc7sxN5s/JLGylwO04R1mL8oEdDFrbUA
+	qGB0CqhJwDYyn2fBScfSeBsegecz6rL7+/pttyZoEHybK+k0cJwHIMscjLtyDWdJZFnm+DwM4lB
+	64UdWjC8XU/6JSMW5C/r6y6cRMfuOMinZYgK94kq1M4YwlWS6uYgMEYLeQvEr5afrpL55P8suxR
+	A/PhHyfHIz1ktEpfuNbyWy9Sk3rS4G06uOyvCule+Gbw1aSNuE6Zid2OQBE3MWN0s/MvFnwfg9W
+	o3eDprevESEsAJvdSLAKe1UduxT0F9YQrJoes6wKm7cprmpjVcoKEZ58eAP27F6x6m3fjYxwM0U
+	ZbtnIP9Tz+3ZWrByKQSckcU35ITqoEZowDDHBe0cmDyNivNrU6GnAoT9KSAJk/90SveXQ==
+X-Received: by 2002:a17:906:5184:10b0:c3f:c878:7c1d with SMTP id a640c23a62f3a-c55960f5a57mr387525366b.9.1796898168380;
+        Thu, 10 Dec 2026 02:22:48 -0800 (PST)
+Received: from milan ([2001:9b1:d5a0:a500::24b])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597c9863bsm172654766b.82.2026.12.10.02.22.47
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 02:19:00 -0800 (PST)
-From: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
-To: Andrew Morton <akpm@linux-foundation.org>, Muchun Song <songmuchun@bytedance.com>
-Cc: Mike Rapoport <rppt@kernel.org>, Madhavan Srinivasan <maddy@linux.ibm.com>, Muchun Song <muchun.song@linux.dev>, David Hildenbrand <david@kernel.org>, Michael Ellerman <mpe@ellerman.id.au>, "Aneesh Kumar K . V" <aneesh.kumar@linux.ibm.com>, Pavithra Prakash <pavrampu@linux.ibm.com>, Lance Yang <lance.yang@linux.dev>, Qi Zheng <qi.zheng@linux.dev>, linux-mm@kvack.org, linuxppc-dev@lists.ozlabs.org, Chris Down <chris@chrisdown.name>, Alison Schofield <alison.schofield@intel.com>, Michael Ellerman <mpe@ellerman.id.au>
-Subject: Re: [PATCH v2 0/7] mm: Generalize HVO vmemmap population
-In-Reply-To: <20261209215512.dab363645ef8b957c52b845f@linux-foundation.org>
-Date: Thu, 10 Dec 2026 13:47:56 +0530
-Message-ID: <5wx1v9aj.ritesh.list@gmail.com>
-References: <20261205032627.4745-1-songmuchun@bytedance.com> <20261209215512.dab363645ef8b957c52b845f@linux-foundation.org>
-X-Rspamd-Server: rspam11
+        Thu, 10 Dec 2026 02:22:47 -0800 (PST)
+From: Uladzislau Rezki <urezki@gmail.com>
+X-Google-Original-From: Uladzislau Rezki <urezki@milan>
+Date: Thu, 10 Dec 2026 11:22:45 +0100
+To: Hao Ge <hao.ge@linux.dev>
+Cc: Uladzislau Rezki <urezki@gmail.com>,
+	Suren Baghdasaryan <surenb@google.com>, Dev Jain <dev.jain@arm.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"David Hildenbrand (Arm)" <david@kernel.org>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,
+	Alexander Potapenko <glider@google.com>,
+	Marco Elver <elver@google.com>, Dmitry Vyukov <dvyukov@google.com>,
+	Dennis Zhou <dennis@kernel.org>, Tejun Heo <tj@kernel.org>,
+	Christoph Lameter <cl@gentwo.org>, linuxppc-dev@lists.ozlabs.org,
+	kasan-dev@googlegroups.com, linux-mm@kvack.org,
+	Sashiko <sashiko-bot@kernel.org>
+Subject: Re: [PATCH v6 07/10] mm/vmalloc: undo what a failed
+ vmap_page_range() installed
+Message-ID: <axp9dfB6gVAGu0UH@milan>
+References: <20261203092728.157806-1-hao.ge@linux.dev>
+ <20261203092728.157806-8-hao.ge@linux.dev>
+ <axmSYSASzxsGQLou@milan>
+ <2f703c03-fe7e-4eb3-b39d-2c80f79d0cfd@linux.dev>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <2f703c03-fe7e-4eb3-b39d-2c80f79d0cfd@linux.dev>
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 1BBD31A0012
 X-Rspam-User:
-X-Stat-Signature: wuxqsx36ym68oion7pn4k9u1538hsohn
-X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Stat-Signature: m4pbzehmcy9cos6usg1kiwap79p8f357
+X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 45EFD1C0003
-X-HE-Tag: 1796897942-641250
-X-HE-Meta: U2FsdGVkX199+7D7xh3/Ak6zzJvCkv95S5l7BI0onOVaYJFOxsOsNZ4uL3lrErTsStCZQkY5Xc0seAUe7Ueo80dVIWb2j2nrU1zKdWUSISVEJuljle/6KlZDa+VF7WG/IVG81Y4T3kGbQhbjmDIKpUbTrpd45/uoj0eV0ju/o7WoLPg2TekREfrjVLvRR7fty7RSQdMe6ErpF6Sh/mm+k98p3B32vkTpVqjCYBxwM3tvqmeQ+MVCnEG1PZA1JBJSJ5nQYvFoL4Mwq1aZAxhOOatrcmYVHyY+jblTOdeIJ58PrrrTH4vhQECTa02kjlDHdatrrSM1/ujASN7k2ck2S6umirAWwp3PL3n5Cqm8Dzc5UoBJOW4MI47wYCrOHSiojjA1zDotOcNnzPCmB54aacspShuSBfCvr+5ijjuhazgigHibn9uCQd7BDyES78vGIYmtc4nrLaPykIpCjDzBCVZVjf6EbO+v9NlGIWM30fi1LSUH57aL1gaE4kS5vUzI81/I3xDWYXTYQ9Pd6byVd0bC3MqE1Oj1g8ra4xpQefmRoWzG4MGiW/AsiScOW0Dae72AVuFMuhJRhqCJa1cmGXLPclsyMhocXCw8zh2rIthLFlbEKgpwn19VsiZEqzsKr2QURfaRXmRd9X7s5INDFFexWvD+t8nmfYm2zrW1xTynnPse/gcKLASGCzJ5DkaYJcalvJwL6kQeUzhVwUnwjI9iG+jVuQUDoJH3jzrR7lewUR6Z85oWUoiibXmV6tRnbUBk73SAFu+eNB6rLQ0D7tAJGYOgNNUGrYZlzwsitrcS/3/KAN+Gzp1RDG2rTAcZlSpQaxpnC3qQ+XVcVDp7Td6hIH5G2o2kjw56oUaYeYrOZ7+3daUS1vuAhD3ihJKWn1hCFwFUnTRcRwicIyFOk6e4hnRqMNckM/TXUIt7itrqK6YeuVHDRPAXBlTa3HZxXAI8W5z0o/f4RZMI/pZ
- TQQpB82K
- SiYwYcgKXpUQ0bFkwZXLKAefjV/Fxg41z2hR3xQ0ma6uPtZr0joy4CLbrtFymk3pzP7sC/HoZrzB2wWb1RpGQJ5gcRrk5jvZERzQ108EjRytIblll03DkMQpG5OYk7mM3eoNcSekeIFpbolL1FFuhPR2t+P9lKxXnklNiWkpJJk814VXldLyiZ0+AErGSS9UDuDtpcONKBlOXbcXV0A2wf+xuGeqh/9Vy37bgi5+phHBU9lj0YadSgojuLu07BIa2/faSze+Zal7Zewc3n1nnr3kNWQvDnQUAf0j3bdW8RYUBEC/nsFrLIzidVW7SP109aj7W5GZ3AXyL9puBztFgb4Pa5VflKDNOP3a719qMzYXJsVJQ1XcfPmN7A0LsDW8yZr+AFdJcyTu8oSTX5s0r0OZvrW4QGVTwedpJbCI1cqxw0edfIuEAE3aufXUwvZ4VkNyQ+VKRqGzR/+KgOENZCEhNS5DkudXUp8KsekX75rT0v35Z7AT/qpwIqBAQwj/z3nHRg4RpfQ370T/DSyH0AZjysXuA2wwNwUbyFyXbyTDhzLWAzq0KrSZ7QMsaj/WuCBEo/lSNLoUJsHV0u1QA6FjGt+++7Ng290HGtXRteI+8NVkYWfJr3VH5U6Q12xJc+1YiMB1G2LzvOF6NpH5V0+lceMqB08woUaFuPFs2T+6D/DjOxXbfApJf9nYiYAPV2BNmx7H8YY1NZ9eDVloH9kjImtysoWfKcd8cxapPfSZ7PV0hkNXD+Vq4YGpb2X+HDXv1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1796898169-114090
+X-HE-Meta: U2FsdGVkX19uNtdRRHr038IrE4dq3Cws4gDwqcudt5Nb59ThHc11/Nn09bF6f+HrYQGBlhCOdRgtZahhN5sT+HxE83YvR01haZ8pDt74tbmGOB6Ni3ndPxFp7VhAa82gEif8RpTx+Y2QdcDzme6gS92/uqU0vBxIfd4eU5k7Rs544ecIkhlMpRqMnRN3HY9nUsfG4QnAZTsBr2LmOx+jB34uRS5VYLS79bXLSGZjasqyVATxVQ4gqljqbxQdrY7v52+A1BBU140DKrXOVkjQugV3c6cciiQHgdIB3bhNaiNMzxwfb4ltjZFvV2KCmAjvS/wgsR4Lf2Ko7vbT9EcsnhxDXs7ufhsT9PeUmcuDyNwv+VohgxtAXsrHuladBKiQbghlGzi1LCh/F9HjsqbWQo0MyBoluNGJnipAulvuhmfy+QnFLgdLLavyn58FJr2j/VKUK0nXElKoeo+e8m994pFhmFX2Xs0G4h8QKH/QKsr+4zuUeqVFG8Vec7uI1nOzTlRwcibWpnMiV1HIQcCqfd5ekXWiQn5dUKsi/jia/D7xqgRVAEFJOxHW6B5hIScZaXevEu7D79nw/6JkyC4RGP17uHtY6+2e9rm7JTr8hL1JsxGTPUQmxgKd/rFqOL1i6tvy3Ab5v4m1y0nZOzy2/irXrTbp080JJYPqW5AIWVITKqqM+O3blDwYuHT2vHPQoAyS7oV1pVNx/KshEXYGkdl4rRTtbTWgmumiVY6fEVqWXagi9qju/XhzEgWlohUeWjYLfUrUJ/vjuSuQ7LccucYBQL9xqWUn0HdEihAqlVcbQQdQMvIkxyutVrxCEnKIm970vCjAjcXYmpXoT9xX1bQ67MM0wljA8kiOYuE4ndk/OkNRRpFaXypVP1/reNFLDqofUJPxmbq+yWRnF2SOtgdCjA8EJ6pA1TKdPUSKXiQMkrZmh8Pw3wpKKH6WqromeXnpYfBo1JaK5E/elmx
+ vd9VAsj0
+ DjmROrnfiUxR9Nfbal31dcmHZHMRCmkd8obdl9VWlA1/o1ulM4jhC5u8IbKquQPx5vAAGDhDIbuICK1TWQO7E7ReQfn7oRGGcokstpg1p+stB8+NkDFVRvf32B2HvAGxS54dro817VOgF/PvNI5p1jOSTk3skdgvmwXRhbLoOE7SAmM2MmmC7+RL2wSwJZZ13l/g9GYVsI2JyckT6e5R65fXWlCDRRpUAClIJMGKFg80P075vSObh1hSFAj0QFICUKz868D7CbxDh52ipqkkOYAW8d2kFHV10xz4CGeR4ZzhkpQ9hpNa65eaotGo/cevU6A3PP2lesWbWEYzDk1AI8+mx8cBHvZ6Nzx2FLWHfjUuA21puERFeyTGoy37HiwJzv68HrPgFSLQKnJ3fOU6HJDCmPPaFKJJQEMd62biSSRQh7pDZt9IalIlMGRay9HeDWWTLxPG7CGkA8Z6SfeaJApRIDKLCH0eskyRanVplqQ1iW8JNmvH0Ele7xMKgKVvExJJos2jRa+TdOlH9VKPSklHlUTgJ9NNNNDMLhxInaYd5E/p0sIB4J3rXrg0lV0KeBnSDv6ScJiddsZKaTRTsuSYK/Ds/BSgTufqUtflX80+QvQVEkvx9HijDA7DNqxqJw0rp3Z/26jIP9A6jywAiZqR8ZJr+ZgIofuLfs95PoW404/rVLnV52m6EkCkp8SVPNvgLb+vB5012HnfTGnTo68mT7npewj5rCpD4p156djXVOM3uGjo9ZPb9pnhY78iwd/k+XCvyFg+yn1kpTKjhdgpZ5GSGNZryMMfiIk8r3BMD2LLYH0+5mOachqaSV775oGHc
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -115,61 +140,49 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Andrew Morton <akpm@linux-foundation.org> writes:
+Hello, Hao.
 
-> On Sat,  5 Dec 2026 11:26:20 +0800 Muchun Song <songmuchun@bytedance.com> wrote:
->
->> PowerPC radix currently uses a private HVO vmemmap population path because
->> the generic path lacks several properties it requires. This duplicates the
->> generic sparse-vmemmap page-table walk even though the HVO layout itself
->> does not require architecture-specific handling.
->> 
->> First, PowerPC uses the regular page-table allocators for runtime vmemmap
->> tables, while the generic path uses vmemmap_alloc_block() for intermediate
->> tables, bypassing the normal page-table constructor and destructor
->> lifecycle.
->> 
->> Second, with 64 KiB base pages, multiple sparsemem sections can share one
->> vmemmap PTE. The generic HVO path rejects an existing PTE even when it maps
->> the expected shared tail page.
->> 
->> Third, a PMD-sized vmemmap mapping can also span multiple sections. An
->> HVO-capable section can therefore encounter an ordinary mapping created
->> for a neighboring section. The generic path rejects it instead of reusing
->> it and disabling HVO for the current section.
->> 
->> Fourth, the HVO path maps the vmemmap with PTEs, and PowerPC needs a
->> ptesync once they are set. Its radix__vmemmap_pte_populate() issued one
->> for every PTE, while the generic vmemmap_pte_populate() did not. The
->> generic path now calls flush_cache_vmap() after population, which is a
->> ptesync on PowerPC, so the per-PTE ptesync can be removed.
->> 
->> This series removes these restrictions. Patches 1 and 2 address the first
->> issue, patch 3 the second, patch 4 the third, and patch 5 the fourth.
->
-> Tested, thanks.  tl;dr: I tried hard but couldn't break it.
->
+> >>  int vmap_page_range(unsigned long addr, unsigned long end,
+> >>  		    phys_addr_t phys_addr, pgprot_t prot)
+> >>  {
+> >> +	unsigned long mapped_end = addr;
+> >>  	int err;
+> >>  
+> >>  	if (WARN_ON_ONCE(!PAGE_ALIGNED(addr)))
+> >> @@ -372,11 +384,26 @@ int vmap_page_range(unsigned long addr, unsigned long end,
+> >>  		return -EINVAL;
+> >>  
+> >>  	err = vmap_range_noflush(addr, end, phys_addr, pgprot_nx(prot),
+> >> -				 ioremap_max_page_shift);
+> >> -	flush_cache_vmap(addr, end);
+> >> -	if (!err)
+> >> +				 ioremap_max_page_shift, &mapped_end);
+> >> +	if (err) {
+> >> +		/* Undo the part the walk installed before it failed. */
+> >> +		if (mapped_end > addr)
+> >> +			vunmap_range_nokmsan(addr, mapped_end, true);
+> >>
+> > Why do we use vunmap_range_nokmsan() here? Shall we just remove PTEs
+> > without flushing? Since the mapping failed and should not have been
+> > used.
+> > 
+> > Just __vunmap_range_noflush()? Why do we need to flush the caches and TLB?
+> 
+> Yes, the mapping failed and should not have been used. But we
+> cannot guarantee that nobody maps the same address with different
+> pages later and then accesses it. We do not flush the TLB when
+> mapping, so the stale entries stay wrong until somebody flushes
+> them.
+> 
+> This is based on my limited understanding; I may well be wrong.
+> 
+No problem, i also may be wrong.
 
-Hi Andrew,
+We have a reserved vmap address space, i.e. via allocator. If we
+fail to setup PTEs. Do you have a real example how, when and whom
+it can be reused?
 
-Last week I was on a week-long work trip and and have only now caught up
-on my review backlog. As you may know - I have worked with Muchun in the
-past on reviewing & testing the powerpc MM side of these changes.
-
-Please note that I do intend to go through this series to review and
-test it on our internal PowerPC systems.
-I hope we still have time for this?
-
-Just a small request - for such large changes affecting powerpc MM,
-please feel free to nudge us (/me), in case if I have missed it. Although
-IIUC, a series landing in mm-unstable itself is a signal. But feel free
-to correct me about how the patches move through various MM trees, if I
-am mistaken here.
-
-Thanks a lot for your help!
-
--ritesh
-
+--
+Uladzislau Rezki
 
