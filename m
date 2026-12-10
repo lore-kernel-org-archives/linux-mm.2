@@ -1,78 +1,78 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4B054606B6AA
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 21:05:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3A11560A2617
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 21:05:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=knb2Cdr2
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=ORkDRQie
 Received: by kanga.kvack.org (Postfix)
-	id 834A46B0976; Thu, 10 Dec 2026 16:04:55 -0500 (EST)
+	id 647786B0979; Thu, 10 Dec 2026 16:04:58 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7CC406B0979; Thu, 10 Dec 2026 16:04:55 -0500 (EST)
+	id 5F75C6B097A; Thu, 10 Dec 2026 16:04:58 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 6457F6B097A; Thu, 10 Dec 2026 16:04:55 -0500 (EST)
+	id 4C0266B097C; Thu, 10 Dec 2026 16:04:58 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id BC4C16B0976
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 16:04:54 -0500 (EST)
-Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 2D628140824
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 21:04:49 +0000 (UTC)
-X-FDA: 85529302698.23.82526B2
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id D8EE86B0979
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 16:04:57 -0500 (EST)
+Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 4DDBB1A07D5
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 21:04:57 +0000 (UTC)
+X-FDA: 85529303034.29.EEA362B
 Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com [210.118.77.11])
-	by imf05.hostedemail.com (Postfix) with ESMTP id EB176100009
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 21:04:46 +0000 (UTC)
-Authentication-Results: imf05.hostedemail.com;
-	dkim=pass header.d=samsung.com header.s=mail20170921 header.b=knb2Cdr2;
-	spf=pass (imf05.hostedemail.com: domain of m.wilczynski@samsung.com designates 210.118.77.11 as permitted sender) smtp.mailfrom=m.wilczynski@samsung.com;
-	dmarc=pass (policy=none) header.from=samsung.com
+	by imf07.hostedemail.com (Postfix) with ESMTP id 0DD444001A
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 21:04:54 +0000 (UTC)
+Authentication-Results: imf07.hostedemail.com;
+	dkim=pass header.d=samsung.com header.s=mail20170921 header.b=ORkDRQie;
+	dmarc=pass (policy=none) header.from=samsung.com;
+	spf=pass (imf07.hostedemail.com: domain of m.wilczynski@samsung.com designates 210.118.77.11 as permitted sender) smtp.mailfrom=m.wilczynski@samsung.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796936687;
-	b=YJVw00Op4UEd9CRx4xKsVjRiCtalHG03k6IQn+jxOwNzEOOKDOYVs2747rXiE1FRAX9lYr
-	Id1pj5sgQ2J/IHdGdrPKGOD3UkbmzhI2zgn+EnxJGCvFl+DuxHyQrX4vpoPg+P2AEKOF7Z
-	cq6gDs5Wc3JS/dsNJGe+tGO1RuAc0Ic=
+	t=1796936695;
+	b=El9q1ctCHh0E2Lv9AoHg+PHxXc7QFeA5rpLPeoG39E0zcCMOgKU2EwE7jVixFyPR4gZTtR
+	uRAkfCe/dIMf5H/y+VnHRTnsnnrHEJNZWezhHF4Elyo53BJpqSwzyniWdalyq3npittksK
+	HEFb1cYQEpGHp6yG+zQmiRU1j6eaOHU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796936687;
+	s=arc-20220608; t=1796936695;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=SYDLz4i0yrrMY+m1Cr3os9h/p8TEbbAgLa9Dfye3acA=;
-	b=wyt/aeo0DozNUHVkGmbGNdT7MnVy1g78QbMKllIFVSbXFlB63mzmYPimMUXOAYyFsx5lvL
-	39GJe0+4IehdxUDBwnLvkjslNagU1GbgRJqiNR6VE5Hm0RRTcDxXHtAB0DPNMtYMda9QBx
-	sRsdC11eBKYtgEdTsutVc5SC00xvJk4=
+	bh=OvbwtH45qc1XVjHOaq4EjlWXAoabrtBWG7rNfRyGSiA=;
+	b=ymfRGoV+Qa4dIJbtStL1SFk5BKseIyD1EH9AK4EZhz5fma0aHCap4Px1ezC5SP24Psev72
+	AbK3dWKtUZgGpHF9I/6hD6N8zNnnklADiZ1XjBGPqOZYmgV7R649pDRBOvyvMvFKmWxNhu
+	kBecK/KsGYCJefc/10bR1YOWrh8bbc4=
 ARC-Authentication-Results: i=1;
-	imf05.hostedemail.com;
-	dkim=pass header.d=samsung.com header.s=mail20170921 header.b=knb2Cdr2;
-	spf=pass (imf05.hostedemail.com: domain of m.wilczynski@samsung.com designates 210.118.77.11 as permitted sender) smtp.mailfrom=m.wilczynski@samsung.com;
-	dmarc=pass (policy=none) header.from=samsung.com
-Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
-	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261210210445euoutp01ac42484f807855175221e31d69276396~wAGUttG162393123931euoutp018;
-	Thu, 10 Dec 2026 21:04:45 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261210210445euoutp01ac42484f807855175221e31d69276396~wAGUttG162393123931euoutp018
+	imf07.hostedemail.com;
+	dkim=pass header.d=samsung.com header.s=mail20170921 header.b=ORkDRQie;
+	dmarc=pass (policy=none) header.from=samsung.com;
+	spf=pass (imf07.hostedemail.com: domain of m.wilczynski@samsung.com designates 210.118.77.11 as permitted sender) smtp.mailfrom=m.wilczynski@samsung.com
+Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
+	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261210210453euoutp012bee9014dcdeda7ec8779e6eac8d9fed~wAGcNc-pv0172801728euoutp01Y;
+	Thu, 10 Dec 2026 21:04:53 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261210210453euoutp012bee9014dcdeda7ec8779e6eac8d9fed~wAGcNc-pv0172801728euoutp01Y
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796936685;
-	bh=SYDLz4i0yrrMY+m1Cr3os9h/p8TEbbAgLa9Dfye3acA=;
+	s=mail20170921; t=1796936693;
+	bh=OvbwtH45qc1XVjHOaq4EjlWXAoabrtBWG7rNfRyGSiA=;
 	h=From:Date:Subject:In-Reply-To:To:Cc:References:From;
-	b=knb2Cdr2UFvvVRZlXpl2bTRTGkA7lxz9lrTMFYorwxYJ/dhS8jxWThGVMDYzKe/D4
-	 IJsTcLh+iQbC2aRKvrI6sLIWB/ubOu0HbIsudI+3gUeCuXJw03WHSXMALM2waV4YUg
-	 M6h8ya7gLuRf3wVcvKdEJNCMt0+nAPSWowo4ZMYE=
+	b=ORkDRQieGHRnPV6g5SWGN5lIypEIzW56ZmWls+fYKDntcpuWGGrf/5OOqoLhmVzws
+	 20jxn2IZpZ2Obn6g2zrsGyKpPJ2gTljUgaLQ7TvH5r+aOYRRRYPSR77TwpDoCAoUbx
+	 DjDL54g+BkasEPmfMIUGguR3jkPTp6om83lTCWik=
 Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
 	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
-	20261210210444eucas1p28bdc376b09cb8c7a1014675cd2db6745~wAGT2RWvy1769317693eucas1p2P;
-	Thu, 10 Dec 2026 21:04:44 +0000 (GMT)
+	20261210210453eucas1p250347dcb5f1bb8533c3c52943251537d~wAGb8gu-b1766817668eucas1p2V;
+	Thu, 10 Dec 2026 21:04:53 +0000 (GMT)
 Received: from AMDC4942.eu.corp.samsungelectronics.net (unknown
 	[106.210.136.40]) by eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
-	20261210210442eusmtip274842d4aef3a6b1e823f4a5a738c47a9~wAGR88DfR0680006800eusmtip2E;
-	Thu, 10 Dec 2026 21:04:42 +0000 (GMT)
+	20261210210451eusmtip28c93b64e9386c3b603033709474972ba~wAGaEg9a-2762327623eusmtip2V;
+	Thu, 10 Dec 2026 21:04:51 +0000 (GMT)
 From: Michal Wilczynski <m.wilczynski@samsung.com>
-Date: Thu, 10 Dec 2026 22:04:29 +0100
-Subject: [PATCH v4 05/18] f2fs: size the lz4hc context by the compression
- level
+Date: Thu, 10 Dec 2026 22:04:33 +0100
+Subject: [PATCH v4 09/18] lib/lz4: take upstream's lz4hc pattern analysis
+ rework
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-lz4-vendor-upstream-v4-5-3e06db958eee@samsung.com>
+Message-Id: <20261210-lz4-vendor-upstream-v4-9-3e06db958eee@samsung.com>
 In-Reply-To: <20261210-lz4-vendor-upstream-v4-0-3e06db958eee@samsung.com>
 To: Michal Wilczynski <m.wilczynski@samsung.com>,  Nathan Chancellor
 	<nathan@kernel.org>,  Nick Desaulniers <ndesaulniers@google.com>,  Bill
@@ -104,36 +104,36 @@ Cc: linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
 	linux-mm@kvack.org, linux-doc@vger.kernel.org,  Jonathan Corbet
 	<corbet@lwn.net>, "S. Biplab Raut" <Biplab.Raut@amd.com>
 X-Mailer: b4 0.15-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1198;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=11910;
 	i=m.wilczynski@samsung.com; h=from:subject:message-id;
-	bh=IFuAmEp6Ta/LEQ7fbeqUqTmrVP+ZbJbsbQXAX1fJbSY=;
-	b=owGbwMvMwCGWumv6zndzRCIZT6slMWRLC9+/63Vl0Y69+qv3GPXrGO/YNGvOpbI03Ylza010A
-	9Ya8J1V6yhlYRDjYJAVU2Q5uzHaSPIfw9Py449/wcxhZQIZwsDFKQATyV/LyHDhh+PCVXf8hSpT
-	fjm8XjLjYZyQ6Xq7vz/PF29nELsqtLiekWH2HmOd4k9sL4MvxZY/eCgjlfV6zjeLTZL/7KdMnrQ
-	ybiYfAA==
+	bh=e3rHxThLCJGxcqwnV/9hn/c7/fd27Hrgq+03nh4UCU0=;
+	b=owGbwMvMwCGWumv6zndzRCIZT6slMWRLC99X/vD739G/i1I8p4nFGIfWTvJnMjCcIVayPfRFY
+	V7wzsPuHaUsDGIcDLJiiixnN0YbSf5jeFp+/PEvmDmsTCBDGLg4BWAi2r8YGaZcXmqRNlXnRS5/
+	gszbo9tq4/4Ful3asUzBvmiagOTEl8GMDM0CX4xaNafrHGd+2evPp6RoZ385sCDRl/PfqoNHq1d
+	85AYA
 X-Developer-Key: i=m.wilczynski@samsung.com; a=openpgp;
 	fpr=CDB15B3219FE00E577C7E3FA65BA97B9EE9C1459
-X-CMS-MailID: 20261210210444eucas1p28bdc376b09cb8c7a1014675cd2db6745
+X-CMS-MailID: 20261210210453eucas1p250347dcb5f1bb8533c3c52943251537d
 X-Msg-Generator: CA
 Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261210210444eucas1p28bdc376b09cb8c7a1014675cd2db6745
+X-RootMTR: 20261210210453eucas1p250347dcb5f1bb8533c3c52943251537d
 X-EPHeader: CA
-X-CMS-RootMailID: 20261210210444eucas1p28bdc376b09cb8c7a1014675cd2db6745
+X-CMS-RootMailID: 20261210210453eucas1p250347dcb5f1bb8533c3c52943251537d
 References: <20261210-lz4-vendor-upstream-v4-0-3e06db958eee@samsung.com>
-	<CGME20261210210444eucas1p28bdc376b09cb8c7a1014675cd2db6745@eucas1p2.samsung.com>
-X-Stat-Signature: zjijdy9cthzsr44hitjno81a95mq3kmx
+	<CGME20261210210453eucas1p250347dcb5f1bb8533c3c52943251537d@eucas1p2.samsung.com>
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: ns7aewuuhbzzzo5o66knjgmnwuqb5og3
+X-Spam-Status: No, score=-24.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
-X-Rspamd-Queue-Id: EB176100009
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1796936686-783952
-X-HE-Meta: U2FsdGVkX19c8ymObFmQJU5ullMrxpu1dZ7l9OXAec8rF35KirjRUPQyiV40hDGBCTN5qpjfDkuPNSQ428XZM7yPi4Wrd39ILqfJHXzjO7/2xwhYwX1mx+LzXgGGBGa/CTUwXPqdnBUbQKTb9gSOP/Semag+FS1xLdseUUcAnF4vdLFOO2W1KbZS/MFNXKEZdg7DAgGpxHnvopcy6xuyiSTvQSaj1/gPWWuYAK4m7wKY+HpgFpfJ6FYGRThCVSih4DLWQOvtPsCgMzqZzIWbqa/K95PIlY0kD3XJCmlP6tHlqBqYuEyY3njs+kCJiqb7+M1VR8/PTN6L2hFJ8F2Y/oArWIgsnBTj76EIKxzXJ8rQyGYzYijBf3+YWznHB5mxvZ6l46qkaRq/Y7co6/UFK1lGbBKxr2cLrzrZjsXZrSl05/W7KjgkvnOsnexTfHRhB3lDL6fk9chCS3HJ71y51wO2Wb5H0LKS5mDSBcPCWbGo+wprdJY3uqe+dlqkCag16kE+aADeibx/gQRxuK/Iv23Va8UQyUqQSRXRLuyLqXG7n8MczLSoP1Qhzuch9wLLoDZeLRigUN931wPDXGoY1fjbjjzMD8qaVaZKqvFWATPCYa0SfQozbbh9WBB7RYonJViwXx2pMM27cl8alXeJkH/Pw7jT3oeEn/scG13e09E8D/FZgr8zrrbt/URj4NuOWKcGf862icMcHIMn8ckkDs7vR/LGOE+HejLM1O/4SO5AQN6GluRtZ42z6Kd1IoaaYR/zt+xMk0tEZxtiBdnu7eWOP1kyLc1S5COvlHwdmp8+IpArS0w56ggCnrCQoT2G5kzvy4lhPpSjplbfA2xOlPrRdeTVDIIlS7WApGo0KMdWwULUdFV3bC23gwhP6RR6jX8pVWOUTEhRBWqKDVdNaVnbepEkRfyKPP3ZeOVt/9LVaTPQWHLZAIrXy5xnaSb/MoVGNqs6RDLzf4rgsw0
- fBktAjft
- h6I7Y2XD4HVF3VHnUICQt6mhLydShHAertHnXDEUvpeZc03i8EjQPO6t6NCfdOi3CTEnkKFirNYuwlCRiM5hdwETqauOUK2YVkwulOWVd1bLVH/6SJDtOMnKwrgXGBKatOT81BMGxemQ2CpW/65zqR/qm+8HOz6LEBxHpJN+x+S2UnzR/MB9tttwcgW9du1czqAvd8iop4rqotcAOl/FPiP3iemeRUjI7n/yIYb205zo/vaMUmr7j3I2lrft3OfiO7pCWUT2vXQW13EfVng5yyA6mjzzjZms4yY6LbGQpbXT36LTDECHEmNql845qd934Q1rn3LbX/hWhRn4dhVUAwLUdSUzl1hiwVCMg+GwcwEJO0M4urzLzFabSljhz2YxENIDMw1ayqt6izijHTkz1WRjK3E2jh9Z/HHzcntHgVcefJ/2G8HKEx4PrCPrrZriLN9AcL27sgVzT/XYQGmOLOQDenopB+WJJPTEA8Yh77pXZtz0=
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 0DD444001A
+X-HE-Tag: 1796936694-756878
+X-HE-Meta: U2FsdGVkX184qs+AUaaxxR/+Bj9bKQVxKAWfkiCWKKhzeGCdhWE18uNQLx1yq4Ovy+Mh/lr3hBrDmiA/QV00C8Svf8NfFsZmxNk6mFGX8SPdJuhyE8Ws5y9K/OMRvMRqDf+t6OHINGT5pEWyaizyRlfNMWRchekt0IgL4R1VmFUFXEMRhBhDdydbHqBXSUI/KysHEwudqOEE8ifemDeC7rZIH2KqI7FcAw05g23Wrtzcw0FZXRpnWADSfBUd6ocTHKFecvgXdMfj8Q4dq5sKGzGisPD/7k0xUNNAa2ariEC29kOV4d89URBK5RHJPQMq1+ZhQi2qmypTJHj2V+wIJnLcZnVddn8FRGOSWO+Eg5+lSIHEEDsjFU3OmNgbQLloe/Yrth3oaVU86lEGhqyccmHS1E81Os4XVAbw2UC3kneaYPkaSk/xnvrXQlGPea4jGZlKoJg+0JPwmLFUSJLVv/UikaZiJgCe0jhflmRFLPR7VjKST2cjlRAiGyP+1rNbOh8ZndrYBTsdRIoQILUbJk4xGNhvzNrcemC3qqpXlF6/3dUZKoe8aVhDHeO85yuU3z/M2tC/mO65ughiAa1gtaB2WyFPBDMoGePTPlYVfJ5PQn83rhb9TgaS8mwRZ1bFdRdnmVwFHY0olgzNL4qRaJAl5y3B3Nh5Y3/bNKPjaqTE6xqRQMrnpkDq+ES/qCvDNYk7A+TE3o8lA8vRGDeMMqYaWTe6S7nkdeE1qTkcVLH6v3cp6JzSqevsY61GiMfd6U9C0/YUCwJMTOZUEXSF4flDlVLz0C4f7W1nwggXu08MtIIdR8Eiy+1Ng7INuTgL+kw/bBDvbGLAiitOvVkmYoWPOOyUnEpzV+wJmozEkGXxszJuthjDBXaW3NuW+geYmxSfCoD/x5uT+U7vreBFtb66EANVMxl68l2WI2CGvdLlqt5Nt6MeWq9HkE3RsRQw8Gk6m0UWxmrIno9xC/Z
+ dzfNs0eH
+ O1NJSMq6iSkN3/omb0ZYR0qaxYWCd0N7UCfVJLRlbKm0DY0BZMO3UGLLoC4Ma8+q1GLuo5P7xq9f/R7rSeQ7UwJuUrvVGUg4J9fWI0a7pkqen683YgXqWE3EomV62f6ClM9DtToDtVjy5QJLryTcdkZJlNoJ6Z6TXLwVVQY7fzwRhGFSsaCqE0HlR1TpZnpcRTSbzqoKA29cRZyebm1NEz21fUlEYcg7wBLWkHVmSklTrlRkGZCWFf1ZWaW+qSXQRDVt9gEaQkAifJleMSRi1TdBeKbFXGeMSi8+QXzjWWKidiHvKNSpmOX37T6gl6Y2mIjuB
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -142,34 +142,214 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-lz4_init_compress_ctx() allocates LZ4HC_MEM_COMPRESS bytes for any
-non-zero lz4hc level. With the vendored LZ4 library that follows in this
-series, levels 10 and up need a ~64K workspace after the state, so
-allocate lz4hc_mem_compress(level) instead. It is LZ4HC_MEM_COMPRESS at
-every level until then.
+lz4hc levels 3 to 9 spend most of their time in the hash chain search
+of LZ4HC_InsertAndGetWiderMatch(). In v1.11.1, levels 3-8 carry the
+code of the level 9+ pattern analysis in that loop, selected at run
+time, and at level 9 pattern analysis runs on every short run of a
+repeated byte, such as the zero high bytes of integers in program
+memory. On the 4K pages zram compresses, v1.11.1's lz4hc is 2-7%
+slower than the fork at levels 3 and 6, and with a dictionary about a
+third slower at level 9.
 
-The context is sized by the level as it is already sized by lz4 vs
-lz4hc: F2FS_IOC_SET_COMPRESS_OPTION, the only thing that changes an
-inode's level, refuses an inode with dirty pages or blocks.
+Take upstream commit e04b4e2a86fa ("lz4hc: pattern analysis compiled
+out of levels 3-8, and only for long runs at levels 9-10"), lz4 PR
+#2230 by Yann Collet, on upstream's dev branch after v1.11.1, applied
+to upstream/lz4hc.c unmodified; its NEWS entry is left out. Levels 3-8
+get a search without pattern analysis, and at levels 9 and 10 it
+starts only on runs of at least 24 bytes. Output is unchanged except at
+levels 9 and 10, where it grows by up to 0.2% on 4K pages. Nothing
+builds upstream/ yet. The next re-sync to a release that has the
+change replaces this patch.
 
+Link: https://github.com/lz4/lz4/pull/2230
 Signed-off-by: Michal Wilczynski <m.wilczynski@samsung.com>
 ---
- fs/f2fs/compress.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ lib/lz4/upstream/lz4hc.c | 57 +++++++++++++++++++++++++++++++++---------------
+ 1 file changed, 39 insertions(+), 18 deletions(-)
 
-diff --git a/fs/f2fs/compress.c b/fs/f2fs/compress.c
-index d0e989254ffe4b86bc20194d9e0f8137a3efb4b8..39c1bfb3619a0732306b6b30e3063121e8162b21 100644
---- a/fs/f2fs/compress.c
-+++ b/fs/f2fs/compress.c
-@@ -252,7 +252,7 @@ static int lz4_init_compress_ctx(struct compress_ctx *cc)
+diff --git a/lib/lz4/upstream/lz4hc.c b/lib/lz4/upstream/lz4hc.c
+index b394c3961d35d80a8e89a4b0838ff8eea42adfe6..647fa752cbf8ecf838c0808759f7c08e8bdf2b61 100644
+--- a/lib/lz4/upstream/lz4hc.c
++++ b/lib/lz4/upstream/lz4hc.c
+@@ -978,6 +978,15 @@ static int LZ4HC_protectDictEnd(U32 const dictLimit, U32 const matchIndex)
  
- #ifdef CONFIG_F2FS_FS_LZ4HC
- 	if (F2FS_I(cc->inode)->i_compress_level)
--		size = LZ4HC_MEM_COMPRESS;
-+		size = lz4hc_mem_compress(F2FS_I(cc->inode)->i_compress_level);
+ typedef enum { rep_untested, rep_not, rep_confirmed } repeat_state_e;
+ 
++/* Pattern analysis : a run of a repeated byte (or 2 alternating bytes) is measured,
++ * so the search jumps over it instead of following the chain through it, one position at a time.
++ * pa_longRuns : only when the run at ip is at least LZ4HC_PA_RUN_MIN bytes long :
++ * runs of a few bytes are common (ex: zero high bytes of integers), and on them,
++ * following the chain costs less than measuring segments.
++ * Levels without it compile it out : its code slows down the search loop. */
++typedef enum { pa_off, pa_longRuns, pa_all } patternAnalysis_e;
++#define LZ4HC_PA_RUN_MIN 24
++
+ /* LZ4HC_sparsestChain() :
+  * A longer match must also match at every position of the current one (at @matchIndex, @longest bytes).
+  * Finds, among these positions, the chain jumping farthest back (sampled, with acceleration).
+@@ -1053,7 +1062,7 @@ LZ4HC_InsertAndGetWiderMatch (
+         const BYTE* const iLowLimit, const BYTE* const iHighLimit,
+         int longest,
+         const int maxNbAttempts,
+-        const int patternAnalysis, const int chainSwap,
++        const patternAnalysis_e patternAnalysis, const int chainSwap,
+         const dictCtx_directive dict,
+         const HCfavor_e favorDecSpeed)
+ {
+@@ -1140,7 +1149,7 @@ LZ4HC_InsertAndGetWiderMatch (
+         }   }
+ 
+         {   U32 const distNextMatch = DELTANEXTU16(chainTable, matchIndex);
+-            if (patternAnalysis && distNextMatch==1 && matchChainPos==0) {
++            if ((patternAnalysis != pa_off) && distNextMatch==1 && matchChainPos==0) {
+                 U32 const matchCandidateIdx = matchIndex-1;
+                 size_t forwardPatternLength, backLength;
+                 /* may be a repeated pattern */
+@@ -1148,8 +1157,8 @@ LZ4HC_InsertAndGetWiderMatch (
+                     if ( ((pattern & 0xFFFF) == (pattern >> 16))
+                       &  ((pattern & 0xFF)   == (pattern >> 24)) ) {
+                         DEBUGLOG(7, "Repeat pattern detected, char %02X", pattern >> 24);
+-                        repeat = rep_confirmed;
+                         srcPatternLength = LZ4HC_countPattern(ip+sizeof(pattern), iHighLimit, pattern) + sizeof(pattern);
++                        repeat = ((patternAnalysis == pa_longRuns) && (srcPatternLength < LZ4HC_PA_RUN_MIN)) ? rep_not : rep_confirmed;
+                     } else {
+                         repeat = rep_not;
+                 }   }
+@@ -1242,7 +1251,7 @@ LZ4_FORCE_INLINE LZ4HC_match_t
+ LZ4HC_InsertAndFindBestMatch(LZ4HC_CCtx_internal* const hc4,   /* Index table will be updated */
+                        const BYTE* const ip, const BYTE* const iLimit,
+                        const int maxNbAttempts,
+-                       const int patternAnalysis,
++                       const patternAnalysis_e patternAnalysis,
+                        const dictCtx_directive dict)
+ {
+     DEBUGLOG(7, "LZ4HC_InsertAndFindBestMatch");
+@@ -1267,11 +1276,11 @@ LZ4_FORCE_INLINE int LZ4HC_compress_hashChain (
+     int const maxOutputSize,
+     int maxNbAttempts,
+     const limitedOutput_directive limit,
+-    const dictCtx_directive dict
++    const dictCtx_directive dict,
++    const patternAnalysis_e patternAnalysis
+     )
+ {
+     const int inputSize = *srcSizePtr;
+-    const int patternAnalysis = (maxNbAttempts > 128);   /* levels 9+ */
+ 
+     const BYTE* ip = (const BYTE*)src;
+     const BYTE* anchor = ip;
+@@ -1446,7 +1455,8 @@ static int LZ4HC_compress_optimal( LZ4HC_CCtx_internal* ctx,
+     int const nbSearches, int const nbSearchesSeq, int const targetLength,
+     const limitedOutput_directive limit,
+     const dictCtx_directive dict,
+-    const HCfavor_e favorDecSpeed);
++    const HCfavor_e favorDecSpeed,
++    const patternAnalysis_e patternAnalysis);
+ 
+ static int
+ LZ4HC_compress_generic_internal (
+@@ -1481,15 +1491,23 @@ LZ4HC_compress_generic_internal (
+                                 src, dst, srcSizePtr, dstCapacity,
+                                 limit, dict);
+         } else if (cParam.strat == lz4hc) {
+-            result = LZ4HC_compress_hashChain(ctx,
++            /* 2 instances : levels 3-8 without pattern analysis, level 9 with it */
++            if (cParam.nbSearches > 128)
++                result = LZ4HC_compress_hashChain(ctx,
++                                src, dst, srcSizePtr, dstCapacity,
++                                cParam.nbSearches, limit, dict, pa_longRuns);
++            else
++                result = LZ4HC_compress_hashChain(ctx,
+                                 src, dst, srcSizePtr, dstCapacity,
+-                                cParam.nbSearches, limit, dict);
++                                cParam.nbSearches, limit, dict, pa_off);
+         } else {
+             assert(cParam.strat == lz4opt);
++            /* level 10 : pattern analysis only for long runs, like level 9 ;
++             * levels 11-12 : their longer searches need it on short runs too */
+             result = LZ4HC_compress_optimal(ctx,
+                                 src, dst, srcSizePtr, dstCapacity,
+                                 cParam.nbSearches, cParam.nbSearchesSeq, (int)cParam.targetLength, limit,
+-                                dict, favor);
++                                dict, favor, (cLevel <= LZ4HC_CLEVEL_OPT_MIN) ? pa_longRuns : pa_all);
+         }
+         if ((limit == fillOutput) && (result > 0) && (*srcSizePtr < srcSize)) {
+             /* fillOutput : compression stopped before the end of input.
+@@ -1946,12 +1964,13 @@ LZ4HC_FindLongestMatch(LZ4HC_CCtx_internal* const ctx,
+                        const BYTE* ip, const BYTE* const iHighLimit,
+                        int nbSearches,
+                        const dictCtx_directive dict,
+-                       const HCfavor_e favorDecSpeed)
++                       const HCfavor_e favorDecSpeed,
++                       const patternAnalysis_e patternAnalysis)
+ {
+     LZ4HC_match_t const match0 = { 0 , 0, 0 };
+     /* note : LZ4HC_InsertAndGetWiderMatch() can extend a match backward (md.back < 0),
+      * but not here, since iLowLimit == ip */
+-    LZ4HC_match_t md = LZ4HC_InsertAndGetWiderMatch(ctx, ip, ip, iHighLimit, MINMATCH-1, nbSearches, 1 /*patternAnalysis*/, 1 /*chainSwap*/, dict, favorDecSpeed);
++    LZ4HC_match_t md = LZ4HC_InsertAndGetWiderMatch(ctx, ip, ip, iHighLimit, MINMATCH-1, nbSearches, patternAnalysis, 1 /*chainSwap*/, dict, favorDecSpeed);
+     assert(md.back == 0);
+     if (md.len < MINMATCH) return match0;
+     if (favorDecSpeed) {
+@@ -2041,6 +2060,7 @@ LZ4HC_compress_optimal_internal(LZ4HC_CCtx_internal* ctx,
+                                 const limitedOutput_directive limit,
+                                 const dictCtx_directive dict,
+                                 const HCfavor_e favorDecSpeed,
++                                const patternAnalysis_e patternAnalysis,
+                                 LZ4HC_optimal_t* const opt)
+ {
+     const BYTE* ip = (const BYTE*) source;
+@@ -2076,7 +2096,7 @@ LZ4HC_compress_optimal_internal(LZ4HC_CCtx_internal* ctx,
+         int lastSeqPos;         /* position of the last sequence to encode */
+         LZ4HC_match_t lastSeq;
+ 
+-        LZ4HC_match_t const firstMatch = LZ4HC_FindLongestMatch(ctx, ip, matchlimit, nbSearches, dict, favorDecSpeed);
++        LZ4HC_match_t const firstMatch = LZ4HC_FindLongestMatch(ctx, ip, matchlimit, nbSearches, dict, favorDecSpeed, patternAnalysis);
+         if (firstMatch.len==0) { ip++; continue; }
+ 
+         if (firstMatch.len > sufficientLen) {
+@@ -2111,7 +2131,7 @@ LZ4HC_compress_optimal_internal(LZ4HC_CCtx_internal* ctx,
+                 nbS = nbSearchesSeq;
+             }
+ 
+-            newMatch = LZ4HC_FindLongestMatch(ctx, curPtr, matchlimit, nbS, dict, favorDecSpeed);
++            newMatch = LZ4HC_FindLongestMatch(ctx, curPtr, matchlimit, nbS, dict, favorDecSpeed, patternAnalysis);
+             if (!newMatch.len) continue;
+ 
+             if ( (newMatch.len > sufficientLen)
+@@ -2188,13 +2208,14 @@ static int LZ4HC_compress_optimal ( LZ4HC_CCtx_internal* ctx,
+                                     int const targetLength,
+                                     const limitedOutput_directive limit,
+                                     const dictCtx_directive dict,
+-                                    const HCfavor_e favorDecSpeed)
++                                    const HCfavor_e favorDecSpeed,
++                                    const patternAnalysis_e patternAnalysis)
+ {
+     LZ4_STATIC_ASSERT(LZ4_STREAMHC_EXTSIZE == sizeof(LZ4_streamHC_t) + sizeof(LZ4HC_optimal_t) * (LZ4_OPT_NUM + TRAILING_LITERALS));
+     if (ctx->hasWorkspace) {   /* extended state : the buffer follows it */
+         LZ4HC_optimal_t* const opt = (LZ4HC_optimal_t*)(void*)((BYTE*)ctx + sizeof(LZ4_streamHC_t));
+         return LZ4HC_compress_optimal_internal(ctx, source, dst, srcSizePtr, dstCapacity,
+-                    nbSearches, nbSearchesSeq, targetLength, limit, dict, favorDecSpeed, opt);
++                    nbSearches, nbSearchesSeq, targetLength, limit, dict, favorDecSpeed, patternAnalysis, opt);
+     }
+   { /* plain state */
+ #if defined(LZ4HC_HEAPMODE) && LZ4HC_HEAPMODE==1
+@@ -2202,13 +2223,13 @@ static int LZ4HC_compress_optimal ( LZ4HC_CCtx_internal* ctx,
+     int result;
+     if (opt == NULL) return 0;
+     result = LZ4HC_compress_optimal_internal(ctx, source, dst, srcSizePtr, dstCapacity,
+-                    nbSearches, nbSearchesSeq, targetLength, limit, dict, favorDecSpeed, opt);
++                    nbSearches, nbSearchesSeq, targetLength, limit, dict, favorDecSpeed, patternAnalysis, opt);
+     FREEMEM(opt);
+     return result;
+ #else
+     LZ4HC_optimal_t opt[LZ4_OPT_NUM + TRAILING_LITERALS];   /* ~64 KB, which can be a bit large for some stacks... */
+     return LZ4HC_compress_optimal_internal(ctx, source, dst, srcSizePtr, dstCapacity,
+-                    nbSearches, nbSearchesSeq, targetLength, limit, dict, favorDecSpeed, opt);
++                    nbSearches, nbSearchesSeq, targetLength, limit, dict, favorDecSpeed, patternAnalysis, opt);
  #endif
- 
- 	cc->private = f2fs_vmalloc(F2FS_I_SB(cc->inode), size);
+   }
+ }
 
 -- 
 2.34.1
