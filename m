@@ -1,92 +1,92 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 08B3C606A6BA
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 17:52:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C7C35606A31A
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 17:52:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cVyh6KGN
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=W8dqkULV
 Received: by kanga.kvack.org (Postfix)
-	id C4A196B0862; Thu, 10 Dec 2026 12:52:29 -0500 (EST)
+	id 926456B0902; Thu, 10 Dec 2026 12:52:30 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id BBC5A6B0902; Thu, 10 Dec 2026 12:52:29 -0500 (EST)
+	id 8FE266B0903; Thu, 10 Dec 2026 12:52:30 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id A36516B0900; Thu, 10 Dec 2026 12:52:29 -0500 (EST)
+	id 813856B0904; Thu, 10 Dec 2026 12:52:30 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 74AD46B08F1
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 12:52:29 -0500 (EST)
-Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id D43801207B2
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 17:52:28 +0000 (UTC)
-X-FDA: 85528817976.04.59DA417
-Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com [209.85.221.72])
-	by imf13.hostedemail.com (Postfix) with ESMTP id 1F62E20008
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 17:52:26 +0000 (UTC)
-Authentication-Results: imf13.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=cVyh6KGN;
-	spf=pass (imf13.hostedemail.com: domain of 32eYaawoKCHIlTeddUVehjWeeWbU.SecbYdkn-ccalQSa.ehW@flex--vdonnefort.bounces.google.com designates 209.85.221.72 as permitted sender) smtp.mailfrom=32eYaawoKCHIlTeddUVehjWeeWbU.SecbYdkn-ccalQSa.ehW@flex--vdonnefort.bounces.google.com;
-	dmarc=pass (policy=reject) header.from=google.com
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 4C3426B0902
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 12:52:30 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id CBAF814060E
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 17:52:29 +0000 (UTC)
+X-FDA: 85528818018.12.0FA0C23
+Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com [209.85.128.72])
+	by imf18.hostedemail.com (Postfix) with ESMTP id 0878B1C0015
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 17:52:27 +0000 (UTC)
+Authentication-Results: imf18.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=W8dqkULV;
+	dmarc=pass (policy=reject) header.from=google.com;
+	spf=pass (imf18.hostedemail.com: domain of 32uYaawoKCHMmUfeeVWfikXffXcV.TfdcZelo-ddbmRTb.fiX@flex--vdonnefort.bounces.google.com designates 209.85.128.72 as permitted sender) smtp.mailfrom=32uYaawoKCHMmUfeeVWfikXffXcV.TfdcZelo-ddbmRTb.fiX@flex--vdonnefort.bounces.google.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796925147;
-	b=tyCQMb0HoX8kaXXb+lJYdeiTGadW+RYdAc2+V1Z0eAkY+OCbcABpCGdaN5QqDHMfJkF0Ni
-	4yJIvwR11YpV3NOtUrFa7cDeO1MAag/l8nPxRrKIGZt+KFydbh8x9LPBhCU7LnJUzA48G5
-	rRJz51jgPklm3CYCLx+EXC9EQG01Bpg=
+	t=1796925148;
+	b=jVl7zwg+yly8uDIyWyVl6bTfEHB3BOQAwv8pBi/ubhJFi/ZAVG+gDGCpWWUX5fasgQF+94
+	hFwm1TINR9+LgPATZ+BTHfyfgA128UPS5+ZYgV8Rolw7J1QSxyo29E2OkAnIxwfsP2CS/n
+	oNC3aN80NVBbkgwbh04wTYbArTgqh+I=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796925147;
+	s=arc-20220608; t=1796925148;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=cSpsiyLrWAD0ZkqaV3cN0JRFdtx3zD+VgX5t3HrZKBw=;
-	b=wWhPwxnNdaSBGZvdNPwsFFjpxpgRaRdpAWosw+284+FawjE6+4Jd68vXH2JVA9IazaxnoW
-	Z+1L0Su7wj/tpAs0oJ/BH29AkDzGDGzgp0pOg4VTrxrOwIsvFGa+pzV43uN1l8066jUAKO
-	H0pxtaPbb15q6SGEg7MdnFwWkW7CHuo=
+	bh=67hZ2DXa3XgPS+jAA+2lidRFIk+N7wdxWSZW7QN3qr0=;
+	b=KE+bNEXa/sOlsfB3qysJW2+pJipihK2/thKOJR/qhL50cUPA4pmB2cxEMLHV/eR4StNy56
+	3g7n5jZ7hl25BgdM7OhhOWxbvSWm/q4aGGJcGo7DEpWOMh9NGjas4mrjWYh/HFLt5K6CwT
+	2wHelulyIWdwTx8GOG5KFndNBKmfYP8=
 ARC-Authentication-Results: i=1;
-	imf13.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=cVyh6KGN;
-	spf=pass (imf13.hostedemail.com: domain of 32eYaawoKCHIlTeddUVehjWeeWbU.SecbYdkn-ccalQSa.ehW@flex--vdonnefort.bounces.google.com designates 209.85.221.72 as permitted sender) smtp.mailfrom=32eYaawoKCHIlTeddUVehjWeeWbU.SecbYdkn-ccalQSa.ehW@flex--vdonnefort.bounces.google.com;
-	dmarc=pass (policy=reject) header.from=google.com
-Received: by mail-wr1-f72.google.com with SMTP id ffacd0b85a97d-4915ba023d4so18968f8f.0
-        for <linux-mm@kvack.org>; Thu, 10 Dec 2026 09:52:26 -0800 (PST)
+	imf18.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=W8dqkULV;
+	dmarc=pass (policy=reject) header.from=google.com;
+	spf=pass (imf18.hostedemail.com: domain of 32uYaawoKCHMmUfeeVWfikXffXcV.TfdcZelo-ddbmRTb.fiX@flex--vdonnefort.bounces.google.com designates 209.85.128.72 as permitted sender) smtp.mailfrom=32uYaawoKCHMmUfeeVWfikXffXcV.TfdcZelo-ddbmRTb.fiX@flex--vdonnefort.bounces.google.com
+Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4bc1a133e70so8469675e9.1
+        for <linux-mm@kvack.org>; Thu, 10 Dec 2026 09:52:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=google.com; s=20260707; t=1796925146; x=1797529946; darn=kvack.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=cSpsiyLrWAD0ZkqaV3cN0JRFdtx3zD+VgX5t3HrZKBw=;
-        b=cVyh6KGN+IaBpGsXy0piLfyGbn/08c0XgmWQGwUWBXdWEMhe/iaNavhCy8qk5zxla2
-         OBgHV0F8Nm1ILEJSPlwkqZ26CwGlsc1Xm7CUHlO4+uo5f+YKRXUvILu/xk78hTdvR0vz
-         Lw3qfgtZ4tTgBXTPHqwNb9pxpbmEj32J+thgUU2FJMNip3xCtDVsA5bUmIe0F2SRlOTp
-         hZfbvRA8MSryJkth+RwA5Ph8ijiPLURLuk6zKqvRtOy9DbXrQKa5sIfLcpL6JuFmhXLE
-         eEEyCOr7D0SryzkuLebJNKCLlGMvlZj1kH00/WTqfNq1JquuReFVhTP+8fewXgW8hVqd
-         hHcw==
+        bh=67hZ2DXa3XgPS+jAA+2lidRFIk+N7wdxWSZW7QN3qr0=;
+        b=W8dqkULVQCm7aLYQ4LemAx+J3J0Mc0NzJbKKd/IK4DBhGXXiW80N8yl2B2ydYGXpPS
+         LpSAwnW8146Cspo/SQXuc7slvDrPjLLWOUXZxm3Bx/A1CFpxHu+Am74FHeeNib8zgZ2d
+         /RcQrXc/xDAXWAvusDvr4xVNDgY8Cn9IMJwfJmHIAPJ6SNya0S209pMGptELxtLzygA+
+         aBlAhML6gUtpI+w6PqFAezso5WwY9m7R3wUAUYeLnGn9+Pd7cuTXvaPbMVyi7WcYUZrW
+         Tlm6iODB5ThAT8uRQLrgoSm/HbrakHRy8LlcTwHxY9kgktBnAcLGDHi1Vv4iX+U5RywZ
+         FSNQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1796925146; x=1797529946;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=cSpsiyLrWAD0ZkqaV3cN0JRFdtx3zD+VgX5t3HrZKBw=;
-        b=NH/lLtrEw+93xMxPatmzqeRAVG7ZqqTXOuFi5zk8+YMkk+R1GiO0ImfLAUID++pUcs
-         HKqAFKm7ef0kXtCQB4/GXKTeFLqB2Y1Pyb4iWty1sP71zUJHsQLMPiSile9OC7UM4F3y
-         AJbuMdW0vlSj4wxnzainRo/X9XBl7X9Iv2E1Df5bZHy8cVPnAoZftcnxGElt4Vss+g0B
-         rs62o7SayMpDWLA/jXyyzaeJOlhPeTtvZQ8Mm8rd0Sz6ElFu6w0+pMGsqDC68EVIXswx
-         pEtigsgYGlF0PbD/i7EkgRibPJweq+eVgrPq+j3Kq5YlUvpDR4eCSfT6hE9pfhIFBBNT
-         COJg==
-X-Forwarded-Encrypted: i=1; AL+hErEvt+A5W5fqJrI0fFoHII9Hnlmk8NaxnDE0H00RycaAB6Mun5nk15Iho3PCda3iflr6ceBWQqgBeg==@kvack.org
-X-Gm-Message-State: AB4q+uHxD6YwDW9I+LSwvLnvUHVvb2JoROTMiBY2Ct0l+z+ayCPeCNd2
-	j8L/0r6t9InPAwq/vDA8ehny+PGzWYaiHhqzvU+dczh+Bg5iNlpZavg3SizM5oE5gORX7Xw9r+s
-	kQYWdFFi4Hw/XLLeGNTo3IQ==
-X-Received: from wrfa15.prod.google.com ([2002:a05:6000:50f:b0:4db:dde9:b914])
+        bh=67hZ2DXa3XgPS+jAA+2lidRFIk+N7wdxWSZW7QN3qr0=;
+        b=kO4wrnUVemvPZsXR8lY+mVsGTKHKqM/JDDiNaQTbZWHOj2g+lJC9aUHQUjSd+umbU7
+         xgyVFloXxi0VT0B7IdbyZkkXRkNy/e8SFdROAkc1D2pvBxdMdJmDVJKDD7pg7i74nBwz
+         s1E83rTptyZ5o5NVaR76yVH4XWN4Xt4jDR112NIieZIHGSq/2TByPRcPq9LXpRcl6+IT
+         pjZZnm7HlOSMiLBTqlzOC/nqPFQ72dKBc9RBv4DMMNGIA0vY1bvRe7mFPDIcafAmMz/m
+         RcG0Vz8smT5ijoI4VQX5VL/DSXTWU+di8X9vGBclIQmhuviCuhedyCizdHlAHbtlU1tf
+         8egA==
+X-Forwarded-Encrypted: i=1; AL+hErF/7rUjm8sPBCgqGyGgc/qAOQTC2Qru2P4eJ9NVHJHlEgvQEWL16Z4wLZv00H2KEz8UqKkcw99xVw==@kvack.org
+X-Gm-Message-State: APuU4Z+KSgguWTO+tratQoFTpRg1V922mdN7cUI1pBL9nyGE9PUgqMJl
+	R8Iks0vuV7+741dee1/VjXfOLGFM5UT6TlgG9gqJEh0AcKqyRnCinS7GDcN1aFRIs+vK8ikRhHt
+	pN0yA41N7NOIQZ1Dq5DdUyw==
+X-Received: from wmtf12.prod.google.com ([2002:a05:600c:8b4c:b0:4bc:1a56:a102])
  (user=vdonnefort job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6000:4504:b0:4b4:510c:51da with SMTP id ffacd0b85a97d-4e04879959dmr8821689f8f.11.1796925145356;
- Thu, 10 Dec 2026 09:52:25 -0800 (PST)
-Date: Thu, 10 Dec 2026 17:52:02 +0000
+ 2002:a05:600c:6c8f:b0:4bc:1aec:987d with SMTP id 5b1f17b1804b1-4bc27a2e318mr1394465e9.14.1796925146457;
+ Thu, 10 Dec 2026 09:52:26 -0800 (PST)
+Date: Thu, 10 Dec 2026 17:52:03 +0000
 In-Reply-To: <20261210175209.224169-1-vdonnefort@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261210175209.224169-1-vdonnefort@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261210175209.224169-3-vdonnefort@google.com>
-Subject: [PATCH v4 2/9] arm64: Add support for MEMBLOCK_PTEMAP
+Message-ID: <20261210175209.224169-4-vdonnefort@google.com>
+Subject: [PATCH v4 3/9] dma-contiguous: Expose rmem_cma_ops
 From: Vincent Donnefort <vdonnefort@google.com>
 To: catalin.marinas@arm.com, will@kernel.org, rppt@kernel.org, 
 	akpm@linux-foundation.org, m.szyprowski@samsung.com, jenswi@kernel.org, 
@@ -99,19 +99,19 @@ Cc: mark.rutland@arm.com, robin.murphy@arm.com, ryan.roberts@arm.com,
 	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
 	Vincent Donnefort <vdonnefort@google.com>
 Content-Type: text/plain; charset="UTF-8"
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 1F62E20008
-X-Stat-Signature: owynejo1dejdze4goz4ktrmfdj1tah5b
+X-Stat-Signature: tm3hmzejzi16pwwpuyxaxyxg9rgcssrk
 X-Spam-Status: No, score=-26.7 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796925146-964346
-X-HE-Meta: U2FsdGVkX1/01NtmBzG+hgo/Rd6Lvfi27k4GFy02M+jzDjuET8fyzFbVU/NcpjvAsnPwDRGETiDKOXfwYEa8LidhJ7XVyN4Z1z8yUAhK1obKeU/4FPvs/qCwjMIGup1zH5lp0Eiap6D8WqEeihxlVMLNTtR2vIAH+xeIuB52pEFwqbQ5Kx8BgsKbM4Dhg2teCVvArq5h3UKFM/Tmq620jLmtUjqOQN6onZ6SvnFWHoSIl1sJV0OMIav+Yu4PvnbQBqf+iCoQlQBECOATqotuFdX4wZaCxYjQQcm4M7ci0qCkGDVXY3J1/KzkkW+Qir3oxrbz08bm8WChvGhfge14cdeEg6AbF1OXKvCa8rBwBUuFVkj65NSEov9rxwnue3ZBJJkNFiLSFaRv7j6RXw0HBlp29xNhh/+CLjbSVcE+9O4z/2bx6JhQj1xTjvDMxFGzlF5Ii3t6TqLApXUCkMD0x/TmW6S1FPByz8tgtHSHim6qFKrZKuyO0VppTkka+YTej6hmGKzYqD05mccJYcsGeN9QSR9kz1M8zYixN/kNtrdb9FrqUdC3wTR0UyP8G2y24JklCrlx9h2PHQWQVcEFf3Ap9xz3BP2kvxQcWDfySLLQ1Wbfd7e1dC0pLdivdkiGFGay+iqdlUDMPGHX0ygd/t30DEeSShNM738aWAOIZVpMps189SG53ASud8wRX93uXQv8DdXHIfXVLiLmlv0CIE+tThHQ94SoW64cKUvWTQpo//elqfD3rfJ1LiqB4JFwd9lQYOESiKsXSPXi5hEBhrXRmGEsMP08eeUE58lg8J5jVt4ffSFWFvkWWqNhrRbeqkWUZ9Vk3FG6VVsd7YVz6/wITLiNc3JTNV1Q01G6f1Pw33hJXIM8i8qrBeIxUR7DgoO2eT5rtSrBuYSHAnVtQus10NrqPavs+xjUNuUWpD8Lud68T/TLwrC6TTtOjDZlNaIIKmPkc9nSx6w/U0b
- t/u8vYWD
- quYli86+ekk47nwdMKmQrYIotTfGC86Rjo2c+Rj7AeWjSJOutk3J8O/Itn+kj3K9+RbBjO9fIyzZFHgSAodIE+UwHFdecdLomJI7IV0TA7IhGzSZi1RTHMwe0FmLNiijsIcnEoNul00ivVYW1Z/KR+iZVOcm1nzsfCm+sFXutH0xbFiFLX4S7dlTKb2RBp7TDEgAinh7j4STApDmMvhXFGTTU8grSzxxHhB2/U2inVEn9OELQHK6KHzdXkYJx3bPOARKc70e3ZQZtgQQJOkmNMwwk07ossK12AJr44bUooBShVHjEyo/TxfPO9P2UAuW9o8qXN2Dw+PD6Ukr12FvqPuUsa/KBb5vghsjDGZq0bkKrMVBl1U50MlQ+sH9fTQMZuW0F9QgT8qsHRPG7tniqFtcreLg3JEWxDox3/dE9TWd8f6k2pV0Vlr5NsamoO+I8UMp4Ax+77zKwUE4QjLchb4RkI96yMN15ojUBCimcelMhuHhILigV+/ksMrXOs2ZZgEdWmUmzc8NANKiZxk0Tq2AsgbmBQ2QE0w6RaO63mzQBrP5yp0izP5tu32/U5MRXMT7CNtzuk381EbnF7CsQoWj/wlWnMWHNcTdqiXLFAHDMr4A36ze+oWr9rmaqwL/9T9etIu1s/XR+8XXuWmZBXH9muSGvYo0P4tzimJYTYjXBxiCP95kLgKwK99dvtvEUUXx6fQ5C3IzVqccVQa9KMpojUpl3Edw3YDwPbKXixOUHUegsB8NpSjDri56AflHCX2HXwhtG+UGzWi229B4J/HZbZYGCV05UZH7zyAmazM5ToNbum5iyIRir8BIERiuozGuix87uPfvG17izxqnCqupgEOqy/wNMswSFA+UtRISpzoTzy4h7FF2b8l1BJhK5FekkOTDw+482TsVYtRpRQemFZAQa0YzJuVo8j3iMTZ61LRnv/QgGx6rpWrTdj8UOxCmGhxvW89Mcaz8=
+X-Rspamd-Queue-Id: 0878B1C0015
+X-HE-Tag: 1796925147-968070
+X-HE-Meta: U2FsdGVkX1/vVJoubPdUbmzJ6fAQDBZ5t/oTljz5SN8PGxMGjIR9sYU6Z/86TN+bT3lhOvLB6jE1uneZo07TSimYNwI2fl/ZNR15VHNbAkc0bzRCVfF8JLO6fhdpHWGOFNX2X5GPI5mb/g28IfU3OBchNr0xlLDsdEYSPyLZI7vdT5rTY56mFg2/Tcqe6kNYo93dakisj2P10S+T2rZvV/R8WklEhVBoHBY3L/+tqVtCm1u2NEhR4cfmiEe2jVIvbPLstkotzmS1PDSC4THJ1Y3Am/I6KPNBfxDMmPldcsQnHCnD5yxwN/nSL8Pq0rnnnVQpO4lld6on6lXKA109ISC3WFhf5Sn53W2P8L7kJHO0I4ufI815MjRZsxaVurDgNQqdIpmyF3fBr0o8yfzsDVFkXhVYXohHfOic3Gc16gdkWgmTnsJAwE8XlN35gUBw3jibPefN5HyeR5+PS8HnJtrHh1SRg0IBKfThp31ZIxuUqQLlI++kPubcFvu4JtTUkFdlsCaM4oEcISGCQAH8p2UFJVG/6GSlEuoL3GgDpgp1RpT+ATptplbbt+pWYR5gwNuEf1TlK/QSvUVuWAZem2BcbGYoKGaKkQc63MDnVhioR4tpHEf5Kl8Dpi3gO7myuvJYEHp7btJtWoBXHHrry5YEwLcjyeA+kcTWPeL3V12RcXqdRgxAlmQyRQHINOgujm0LGfhuuyFr4TkMP3InNaSU4ef773fuwi7scbbx/kiVMHOhmDmoBo8GO3TpKecD4ND7PAT6F0tHrDFk8jswN2FW7oX1QuoxIIH2H9lbjUBMHNylI9LNz6STAT173fZWXq+5WRW/jXOTCNQss4yXS57TuwERYACuPHhHs4J9JAVMvS+n9OSUYuvkqIV55orRJ9LyzLRpYWt/NDaFWrOw4/3UM2xB+oLIz9/iLmNiEMdYdstpZT+NLwEDX5F88u5WKn/dL+eiky4HM5BxXg4
+ piu9cFmA
+ jnA5cO63ZVc9vPVh9Q5n9Y5YVSHhgl6hL4XkQYNGiRkzhqjLAYc7Mt9kQESXPMhhxzDiXKBNR1ThCxJdk/36sZuN6NVJsms85LWu0pbmuJiJJf3QMcJmn+YV4s3mmjws2d0vGfTYTJEXus81oMXw6o3GpsCSATJ1YacT3evHGqdDyqCtlDlBnYvpY/MK87MhiS+z+Yeto0OX5Y8Nzx52HWKe8N9Jsjw2wC5fPmnRXrwcEON52sZ15DOXw9n/Zrwqq86Tr4CI4tHzwizLsJM2HQeSN8fL47FsezolAlklJwguoHF2sYXFOMY329K+wu1tRm8R1ckuhl3dAEHPxRuqrvlMbea34PpXIOC0NoTI5cFAiVUkKUwMw7eh2VTMxvdOoFxJIRFDuTE3ETzlwpXeNAQcqgLLn1FKg4v+txtQPE/cWv4j7kac+0IgjEstxkg3T0hZ4o8gLt+pG/Xxekblfslwq5Q7Vy1eF7qHjTZQyxlmeo9xbHfz7//rSRBzMZhMLmIqHvUUNIRbIHZTf8GkjV1fvyBbEyeD2dnJnfJKJGGfWId5P1ztq8ZB44am2taXQWkMnOFo2K3aMH40zG82D1DRg0PC+oskpgvejVJk0SuKlNqg4T+WH2Qndzcgh4oSNFI6dq9EuMCyWqHjZxbxMnJ2tv3sJWaONU/WcjR0p2lFXGA+3y72XShSuag/RDwJl5yWe5uNTZ9j0gC7GtN30AQAQAG79Px17kxE+LMCLpHxod8gvvUpvflDjZqMZVr9oYsBvtqDsLXXzxQvSHZjTyIaQf2TPxtiJdePWrj1EWNRUn+JXFkNT9a/kJt3q9UerZH4/KdxhWuWB2XVOS6iRIe4hzinv0yeJ6VY8sfFmdAVVx5OxABY4GHS/Hmk5JLj8Mda9yDh8CnDtwcYrKYGAbPMklAy3VVRKTFGRb4No5gBuhKrBWPajYxvjKx9vFA5J9pWiGKk/mbar2JU=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -120,72 +120,55 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Force a PTE-level mapping for memblock regions with the MEMBLOCK_PTEMAP
-flag set. This also disables contiguous PTEs to make sure any page from
-the memblock region can be safely unmapped from the linear map.
+Expose rmem_cma_ops via a kernel/dma-private header so the upcoming
+lendable-dma-pool reserved-memory handler can wrap the CMA callbacks
+instead of duplicating them.
 
 Signed-off-by: Vincent Donnefort <vdonnefort@google.com>
 ---
- arch/arm64/mm/mmu.c | 22 +++++++++++++++-------
- 1 file changed, 15 insertions(+), 7 deletions(-)
+ kernel/dma/contiguous.c |  4 +++-
+ kernel/dma/contiguous.h | 10 ++++++++++
+ 2 files changed, 13 insertions(+), 1 deletion(-)
+ create mode 100644 kernel/dma/contiguous.h
 
-diff --git a/arch/arm64/mm/mmu.c b/arch/arm64/mm/mmu.c
-index 19459a4a870a..f90138dcfcc2 100644
---- a/arch/arm64/mm/mmu.c
-+++ b/arch/arm64/mm/mmu.c
-@@ -1184,9 +1184,8 @@ static void __init map_mem(void)
- 	phys_addr_t init_begin = __pa_symbol(__init_begin);
- 	phys_addr_t init_end = __pa_symbol(__init_end);
- 	phys_addr_t kernel_end = __pa_symbol(__bss_stop);
--	phys_addr_t start, end;
- 	int flags = NO_EXEC_MAPPINGS;
--	u64 i;
-+	struct memblock_region *r;
+diff --git a/kernel/dma/contiguous.c b/kernel/dma/contiguous.c
+index 90937dc7c627..22d6e54aea35 100644
+--- a/kernel/dma/contiguous.c
++++ b/kernel/dma/contiguous.c
+@@ -46,6 +46,8 @@
+ #include <linux/cma.h>
+ #include <linux/nospec.h>
  
- 	/*
- 	 * Setting hierarchical PXNTable attributes on table entries covering
-@@ -1226,9 +1225,14 @@ static void __init map_mem(void)
- 		       flags);
- 
- 	/* map all the memory banks */
--	for_each_mem_range(i, &start, &end) {
-+	for_each_mem_region(r) {
-+		phys_addr_t start, end;
-+		int rflags = flags;
++#include "contiguous.h"
 +
-+		if (memblock_is_nomap(r))
-+			continue;
- 		/*
--		 * for_each_mem_range may return sub-page-aligned boundaries
-+		 * for_each_mem_region may return sub-page-aligned boundaries
- 		 * after memblock_mark_nomap() splits regions at byte precision.
- 		 * __create_pgd_mapping_locked aligns phys down to PAGE_MASK,
- 		 * which could accidentally map no-map memory on the boundary.
-@@ -1237,17 +1241,21 @@ static void __init map_mem(void)
- 		 * regions. The cost is at most one page of unmapped gap at
- 		 * each boundary.
- 		 */
--		start = PAGE_ALIGN(start);
--		end = end & PAGE_MASK;
-+		start = PAGE_ALIGN(r->base);
-+		end = PAGE_ALIGN_DOWN(r->base + r->size);
- 		if (start >= end)
- 			continue;
-+
-+		if (memblock_is_ptemap(r))
-+			rflags |= NO_BLOCK_MAPPINGS | NO_CONT_MAPPINGS;
-+
- 		/*
- 		 * The linear map must allow allocation tags reading/writing
- 		 * if MTE is present. Otherwise, it has the same attributes as
- 		 * PAGE_KERNEL.
- 		 */
- 		__map_memblock(start, end, pgprot_tagged(PAGE_KERNEL),
--			       flags);
-+			       rflags);
- 	}
+ #ifdef CONFIG_CMA_SIZE_MBYTES
+ #define CMA_SIZE_MBYTES CONFIG_CMA_SIZE_MBYTES
+ #else
+@@ -578,7 +580,7 @@ static int __init rmem_cma_setup(unsigned long node, struct reserved_mem *rmem)
+ 	return 0;
  }
  
+-static const struct reserved_mem_ops rmem_cma_ops = {
++const struct reserved_mem_ops rmem_cma_ops = {
+ 	.node_validate  = rmem_cma_validate,
+ 	.node_fixup	= rmem_cma_fixup,
+ 	.node_init	= rmem_cma_setup,
+diff --git a/kernel/dma/contiguous.h b/kernel/dma/contiguous.h
+new file mode 100644
+index 000000000000..9b1fdbfc794f
+--- /dev/null
++++ b/kernel/dma/contiguous.h
+@@ -0,0 +1,10 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++#ifndef _KERNEL_DMA_CONTIGUOUS_H
++#define _KERNEL_DMA_CONTIGUOUS_H
++
++#ifdef CONFIG_OF_RESERVED_MEM
++struct reserved_mem_ops;
++extern const struct reserved_mem_ops rmem_cma_ops;
++#endif
++
++#endif /* _KERNEL_DMA_CONTIGUOUS_H */
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
