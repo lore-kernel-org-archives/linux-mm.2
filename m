@@ -1,75 +1,75 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5967F606A33C
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 14:31:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 586A0606A327
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 14:31:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Bd2cJ6QS;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=7vpwmfJH
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=zTiwez/I;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=OTjBXMrn
 Received: by kanga.kvack.org (Postfix)
-	id 146AD6B0858; Thu, 10 Dec 2026 09:31:15 -0500 (EST)
+	id 082C46B0855; Thu, 10 Dec 2026 09:31:17 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 123CE6B0855; Thu, 10 Dec 2026 09:31:15 -0500 (EST)
+	id 00D046B085B; Thu, 10 Dec 2026 09:31:16 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id EB1E06B0855; Thu, 10 Dec 2026 09:31:14 -0500 (EST)
+	id E64A66B085C; Thu, 10 Dec 2026 09:31:16 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id C440A6B0857
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 09:31:14 -0500 (EST)
-Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 4824BA810F
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 14:31:14 +0000 (UTC)
-X-FDA: 85528310868.04.27EC502
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id B54C96B0855
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 09:31:16 -0500 (EST)
+Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 3A84D1C4116
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 14:31:16 +0000 (UTC)
+X-FDA: 85528310952.09.DBA47AE
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
-	by imf12.hostedemail.com (Postfix) with ESMTP id 9BFBD40016
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 14:31:12 +0000 (UTC)
-Authentication-Results: imf12.hostedemail.com;
-	dkim=pass header.d=linutronix.de header.s=2020 header.b=Bd2cJ6QS;
-	dkim=pass header.d=linutronix.de header.s=2020e header.b=7vpwmfJH;
-	spf=pass (imf12.hostedemail.com: domain of namcao@linutronix.de designates 193.142.43.55 as permitted sender) smtp.mailfrom=namcao@linutronix.de;
+	by imf08.hostedemail.com (Postfix) with ESMTP id 81A33160012
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 14:31:14 +0000 (UTC)
+Authentication-Results: imf08.hostedemail.com;
+	dkim=pass header.d=linutronix.de header.s=2020 header.b="zTiwez/I";
+	dkim=pass header.d=linutronix.de header.s=2020e header.b=OTjBXMrn;
+	spf=pass (imf08.hostedemail.com: domain of namcao@linutronix.de designates 193.142.43.55 as permitted sender) smtp.mailfrom=namcao@linutronix.de;
 	dmarc=pass (policy=none) header.from=linutronix.de
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796913072;
-	b=ZiMED/niZeRVqxDWQ3Rrmy/XVfXAfGHOrPfKh+ZcughwQ1ijcOnWiwese/NqMv7HbcSJVd
-	hDgsbfy6kjvMvVQTWgKRmtLBz62MF5/K3g3j4iyN674pTaMVwH4AdMsfVjKKOiRNd/yGmR
-	LnOW2/31EJDp5sarhW0MUGi9LQw8AtI=
+	t=1796913074;
+	b=MZ2co9CNVmZvp8asbWTUPFL4ZLiYOWM51bKyN3ccY8bcRSuq+M4i75KyfPtoUDROus4a8y
+	8BOLMPU2ubh0xd+DHZj7msYNYfDPFI90ixVtoBHuUllW5tgu3QaEfjb4AMQ6EXQa0/h/Zo
+	xRGWiYR31lRCrls46cd0iI3RH8U61OQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796913072;
+	s=arc-20220608; t=1796913074;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=qsUZbX0OZtrwD89BbJalFVzQ5svigkvOzrwqdgbV8tw=;
-	b=sZ2BBAyM2aiGA9GjH9sdHpK198ByPN4kPsTUfMoa2119Ljr301kfnc89FKh4KDKsjIhtlr
-	+GW3du4hcnKH8shzw5vXeIDVlEy7j9Tkqh2fqrvWXt5W1H7RErb65cZNubdexmAIPTApPx
-	5LY4NLDJhT2JSo1fJhSniWohzeMVfv8=
+	bh=iVZVV5i7/rzPLfeRrUEOJEGifhm5XtF8Rrx6Otht7NM=;
+	b=fzfu6ID9WmWX5xQLodGdAuaRBogTYs8LCauHzdCp19WQd+OAq73TSugLZgMvQkFhoxFkaP
+	IZWEGrq2ljqgACejKZO/ZByWxWn/kOLzVkv9S9eUpjOHMo7pqHY7BG9T6f81ezE0pEgvW6
+	wNVh0YfH5AgjB5rv/FtqSdGDj2g3kEc=
 ARC-Authentication-Results: i=1;
-	imf12.hostedemail.com;
-	dkim=pass header.d=linutronix.de header.s=2020 header.b=Bd2cJ6QS;
-	dkim=pass header.d=linutronix.de header.s=2020e header.b=7vpwmfJH;
-	spf=pass (imf12.hostedemail.com: domain of namcao@linutronix.de designates 193.142.43.55 as permitted sender) smtp.mailfrom=namcao@linutronix.de;
+	imf08.hostedemail.com;
+	dkim=pass header.d=linutronix.de header.s=2020 header.b="zTiwez/I";
+	dkim=pass header.d=linutronix.de header.s=2020e header.b=OTjBXMrn;
+	spf=pass (imf08.hostedemail.com: domain of namcao@linutronix.de designates 193.142.43.55 as permitted sender) smtp.mailfrom=namcao@linutronix.de;
 	dmarc=pass (policy=none) header.from=linutronix.de
 From: Nam Cao <namcao@linutronix.de>
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796913071;
+	s=2020; t=1796913073;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=qsUZbX0OZtrwD89BbJalFVzQ5svigkvOzrwqdgbV8tw=;
-	b=Bd2cJ6QSpHnqirzg/sMCprMT7smUspn9NkdyTFq1n7ofRk6y/Ay9QN0dNbJE4exNiL9ggY
-	y5wSlOgxxjfWF/SupY2p36kElVraLcJExIXraWsDipQaeXu+dms+rz1twZPLZwUs3dcoEt
-	ci+MIxd356IW0h2dlTMjiDbDRsz0xjxCS0JhXYq6Ak29fhC+Ry2ehIvWei4NRlePrVFm+7
-	OLsKDSMcoxa5DrTbwbnK831S50gChq/GuagMYZ38yRv0tYF+kRtwW92jHx48q0LPtAdh4O
-	XGBHvAtrt6fdMvDrSCctbdcgsbLCdhjIuX8kfcyhrdYy7j4VEtm+jx+QbTTN5Q==
+	bh=iVZVV5i7/rzPLfeRrUEOJEGifhm5XtF8Rrx6Otht7NM=;
+	b=zTiwez/ILiLPKFg7XyoMp8IwQUH9Nf+XN8N8DYITJtEGlu5p5qqA4oV1Eq5O6moel7wx/H
+	i4yUuEOK1uoYh1rW2erK/Yn88wdem+oAZdmddAkYIee/Fd3y+ckKPhC3PkSM6QU8zkVFdP
+	sKEh9n1yTgMpi5SCOLA9JN/B2aPff9kVLY3alXdxmnqlTU/j+iAIijlRLYkySuEI7k0sp6
+	mJKhFX5Kixbq9+IL59JGgBORzAAo+gLzwlY71rE/MAaHKFFVcsZ07CWvQeucGbEvBkDaGF
+	uq18bxQxcRGWBEHEjYRo+UlDqQTbIykdBBDdm5Lr5ofnzPRzrIcazUYv8c5VcQ==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796913071;
+	s=2020e; t=1796913073;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=qsUZbX0OZtrwD89BbJalFVzQ5svigkvOzrwqdgbV8tw=;
-	b=7vpwmfJHSYJ5p0r6CvTHAYCGmIBBTQKSpAMHjcyoRXruGVc8ijxTA7QNWzwW+Qkj1Af30H
-	hLDsO3paLd2z8HAw==
+	bh=iVZVV5i7/rzPLfeRrUEOJEGifhm5XtF8Rrx6Otht7NM=;
+	b=OTjBXMrnSb4F8RVfhMuge5kVKGBYz+k0pCRtz8hIeMqxfKr6xjyR8EdaRy23b5T2FlpNSo
+	AEclq5tsU9ypjYAQ==
 To: Steven Rostedt <rostedt@goodmis.org>,
 	Masami Hiramatsu <mhiramat@kernel.org>,
 	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
@@ -94,12 +94,11 @@ Cc: Catalin Marinas <catalin.marinas@arm.com>,
 	Will Deacon <will@kernel.org>,
 	Justinien Bouron <jbouron@amazon.com>,
 	Nam Cao <namcao@linutronix.de>,
-	kernel test robot <lkp@intel.com>,
 	Russell King <linux@armlinux.org.uk>,
 	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH v2 1/4] ARM: Add missing linux/string_choices.h include
-Date: Thu, 10 Dec 2026 15:30:59 +0100
-Message-ID: <4094a42557c36b607aa78d4f4de613619c14db03.1796911662.git.namcao@linutronix.de>
+Subject: [PATCH v2 2/4] ARM: Pass unmasked fault address to handle_mm_fault()
+Date: Thu, 10 Dec 2026 15:31:00 +0100
+Message-ID: <4ce48b881d7730ba98140085dbd6cbae4b8ed5df.1796911662.git.namcao@linutronix.de>
 In-Reply-To: <cover.1796911662.git.namcao@linutronix.de>
 References: <cover.1796911662.git.namcao@linutronix.de>
 X-Archived-By: <archiver.kernel.org>
@@ -107,16 +106,16 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 X-Rspam-User:
 X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 9BFBD40016
-X-Stat-Signature: o65m7uohfpgoc4hw6si1xi58qbxw9bxs
+X-Rspamd-Queue-Id: 81A33160012
+X-Stat-Signature: ux1oxo6wxf6pf3ygb717dgo4j3nm84ra
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796913072-619320
-X-HE-Meta: U2FsdGVkX18hukKHSbvY6x7A9By72/MyFlDnw4YXe9kLFNgRMp+st8sjWVr3L0fmezvgcU+xPtLj9pFE4iHp/rDdQtlvxQ/NdXyRFkrZOacpDyvT32u9b7UQkvOMI+RxzCpPr8GXvdF6XEGcr8NtDFuUDCbdf3mb5MLI8SS/JIbOuUeIjWg11yyDd4u55HNppwMlUGLiTc75lsWdcV6CVpKas6MpjyDgfs+vtF476X/CkinBila6SaxHlzQWBbwV/Y/34UhMsLYeDCAZmaUNJpRKjfpVnNmSQisQwV1/pUdd1L9VFpKbykUBKnxnPYx8p875hzQfB7HOUwrdsNzUGPYChuPlurofgFD9u6RGQV0/nof2PA+OpBnxlh79SAn3OP1h/NrviyTudfAfz4AF/b4AERzpsjKFYk05zBHEqo5+qoVjE8r1nZQAufGcsDbV9zF3+hAZME+QCFcYSljqhIPBq20pGvWNzBBTKdztYH5qAITWHZJg8/HTj5IwVh0WnBA9Ob/BxC0dj0at3EXzyoXv7IuV/XL58K8afU1wjVEupbUh1xavO8Ajl57u8Vpv/uoZLRAgGTwf4cWfKRkfGbUnQiGsa5aVepMjcBX+mo1jAelmpp/S8atPPAr9vULGSS+GWbXXjOsrMHJn4dv7nDU547hdQjFmkWrKZNVLmfveLSWdqZ+3cMq5jNFLs5RvBaStnTCCwPaysNgO6EgViNK3jzxhkGQyquWVHuHe1Ghkv5ucbMnSgKPUzJwB/SwdptDpe2JXTauq1xwzCa6iiVjX3iaEo22KZHNHzIFbay5pSBkUyJmTix+R7qFgZJgBuBU8DKZuf+AKDAFlgm2cAvm+HzI5I9zXA13BTw4WegUdduXnOpBST8bCDeIiNVdNhy7kaH/5Tagp1xqNXBlusvihKrcGi0rSLW9hnART/u3s9+3+kAZl0AdfMJA1LnvrL1i4qPYveCPlzzrDM4b
- EKAHDQPr
- G2wZanlQi+x4srDDTumyNBZ+R/M8lflhbKym9JLJGS1OmuxZoBdcubv0LNhq+ejQFZbaG5o/HZ6FKZjqL7n8DVBm7MmdPuc2Dti6ijPQIaQITfCJVPGKIzJfr/YoLnL20dKe64VhJ+mvUZzx5C/j1AipLGg6ynRt247qTwXsklggEK9Jtmgs0SRqk1ez9pIuc/ROwlrJkRsK1rhNG5ZQ7BTptNO8VKqSci1f+p11eX3fPO8e97aylDXjcfIyucNMc70WRAZ2o3WkyvJZFEvepcx7qJBZxpYugTl0TjtgafsfcW4nbXYJJgdAv6Eqf+BO8lCw7EAQhm2YsK7krlN+Q1/i0WMj5JS4T+Zh/I19i22N+szDQKoHNVog4S/yrvcBHEgU+fXaR4Bk1KgH7vkF6N+3ujnZLejeG7ftUkwL9lB3QVvPb13tA80EzL078RDss/VXyFEp1Ct6n/WU1E+zBVI03kCPEv0L6RRfIBGElloMOVhVPogiahJjeSKOFLG49BADcie7hCK+FJkOQQu4Cvsfmos9232sW1zmBEXCox67fueOi3hOcRslcRp9MsbphEPE5v9k47/pM8s+1EG3U02KJGAt/b7Q4sqwsYSi9hLWT3XL0r0RsRMH9Ww==
+X-HE-Tag: 1796913074-319078
+X-HE-Meta: U2FsdGVkX1/rCja7Rs9j01OMvRHWpENr2q4MpVEXlOR9J3mMXDJd1VJpqsnNfpWpv43YpDdjI0i8MliMqF1DaSWjqxpzIyALE7oZXdhat1liN//EBju5FXKpDo39k9w8E/o6T6tAbPhWKh3NMGR4Gn2VwxKgL8cgKNSoZYfKYo9gW1D0h6AoT+O8nR1HJzKBwGdZt6MGiqXFsyihQZoyKu8HityBs6+ms6CX+cNkNBwpChmU2aMxAzA89PxwL1LWMO8Qc0bNmsPB3dESYx5bkJpeWsrqLMZjsYMB9buP7SQ5t4WnHJiRBY6qLQR4Ut8bRMfnz2yERqmoY77eeu3iPOAHcx5wBDtqjKSvNY/QNOamgWb03nFLhGetScjW/QWtLOBFrgJlVnB9ZXtznfgQi/eEK7cgwJB1R+nRBbXIXQ9GSnvzIuYc91bcVYi94xJ0RGGkl5rd1FaDs97LJlchHuLkyZHOXFFfY3YshCtza28Tbb1TK6mtMzAF+Wt07biTtAiksIxvgxUN39js82OlnTyxd5/ephful938ovB7UxjBQu4CF4UtV+JkHYjwHQcemU9vpV3k1xogygPwoZ+cxq+C0rKv9q4HFTFJYxCb1SuV6b2RUnIRZcvJBVqLZ6R3/kBLl5crs8BdjQwaKUoNqDYfmWzWGJIgg/pzZzIB6wluuRQZ8iDy/t8XWGx5VqFRCxJa4WokAZNVS+TyOUgaLNgZk4wjnEYhiH3k4ADN6P96eR2x3h5z8JaE0koyhdYzNhihtGPDwmwsnpOMeDgqmxhWVvdXkBirxmGAaLi3MjyfbBySsS9vZ01eBatS/G7Eekw/b8ia2iGXbvsi5pzxIoddnI2Qc2HHIc7TU10bUaxerHNygymIYothn0X3EL3w5G2cuVWxhfGZR7YS2WzV5GvPH81GFAkK7qQDEVDKP/alepxcEXPzHO/i4ommgt+rnNX+j4zh89A9/xKKELS
+ zj2BEjIz
+ HNZmpmIZnuR4RfUwxVA3+vanY+NSBppPOk/93IA5v4DuYzO55FSq0RNjN2aFhm2DiYzt9BV1YmkSoXR47+DP1Y3OOBTHAtPcgWKNGwqBbkCuHxqNLmovJuXp5b1fj99CpqIcDZYPV+16Zc6pb+d7GAzDay0CfjARNQeIr9H9/bSr33k5k9zZJYlg9/o5J/0Bcx4aAd4Nfat9318NMT3vbRIC/JcuPjyhbsIfBWiy5LNX2uSIoriyrSjenUgmi4wykSllCUq7PC7rlBFjDHdXR0thlTVyNLCOqdgZb7z6UYrdhAaxTYRyfMBg6Gq48LTcNi7Oc7eE49RY1qziBLOmzCpScNn+jhUx8K8eJvB8n9bpCxpDuIf501LuPHNVKmrH+TqRC2fxUWpYBX+4dOWY2H0QN3iB2LLYjlKSp49xLahLGo98zQ24zIikv+3UgrXnQDJMJJLZ0E+oYge+U5dQa2JlDh8nTpN1kBczUlZl3GJGq8JljzGJyDyqpeCJkWKkQ5T2ivSYV6DRwezUl9SjqDn8G8aD+w6TQPm0A1gKDoIFP2K1t1TWrp4OrtfmhTaW1wu4c
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -125,18 +124,15 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-str_write_read() is used, but the header where that function's declaration
-resides is not included.
+It is not necessary to pass the masked address to handle_mm_fault(). None
+of the other architectures do that.
 
-The code still compiles because the header is implicitly included by
-linux/perf_event.h.
+More importantly, this causes imprecise addresses to be passed to
+mm_account_fault(), causing PERF_COUNT_SW_PAGE_FAULTS_[MAJ|MIN] to report
+the wrong addresses.
 
-Explicitly include linux/string_choices.h, so that linux/perf_event.h
-inclusion can be removed by a follow-up commit.
+Pass the unmasked address to handle_mm_fault().
 
-Reported-by: kernel test robot <lkp@intel.com>
-Closes: https://lore.kernel.org/oe-kbuild-all/20261207232920.VE8AQ6qm-lkp@i=
-ntel.com/
 Signed-off-by: Nam Cao <namcao@linutronix.de>
 ---
 Cc: Russell King <linux@armlinux.org.uk>
@@ -144,21 +140,23 @@ Cc: linux-arm-kernel@lists.infradead.org
 ---
 v2: new patch
 ---
- arch/arm/mm/fault.c | 1 +
- 1 file changed, 1 insertion(+)
+ arch/arm/mm/fault.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/arch/arm/mm/fault.c b/arch/arm/mm/fault.c
-index 0a09d4ff7718..19575a1afa31 100644
+index 19575a1afa31..e5ded01033d5 100644
 --- a/arch/arm/mm/fault.c
 +++ b/arch/arm/mm/fault.c
-@@ -15,6 +15,7 @@
- #include <linux/page-flags.h>
- #include <linux/sched/signal.h>
- #include <linux/sched/debug.h>
-+#include <linux/string_choices.h>
- #include <linux/highmem.h>
- #include <linux/perf_event.h>
- #include <linux/kfence.h>
+@@ -446,7 +446,7 @@ do_page_fault(unsigned long addr, unsigned int fsr, str=
+uct pt_regs *regs)
+ 		goto bad_area;
+ 	}
+=20
+-	fault =3D handle_mm_fault(vma, addr & PAGE_MASK, flags, regs);
++	fault =3D handle_mm_fault(vma, addr, flags, regs);
+=20
+ 	/* If we need to retry but a fatal signal is pending, handle the
+ 	 * signal first. We do not need to release the mmap_lock because
 --=20
 2.47.3
 
