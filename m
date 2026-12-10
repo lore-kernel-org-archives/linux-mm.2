@@ -1,73 +1,74 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 89B10606A31A
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 08:24:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E821B606A32D
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 08:30:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PQLKcO8M
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KO6/DXQl
 Received: by kanga.kvack.org (Postfix)
-	id 9F7416B073C; Thu, 10 Dec 2026 03:24:34 -0500 (EST)
+	id 08E236B05D7; Thu, 10 Dec 2026 03:30:26 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 9A7E96B073D; Thu, 10 Dec 2026 03:24:34 -0500 (EST)
+	id 018276B073B; Thu, 10 Dec 2026 03:30:25 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 86F9D6B073E; Thu, 10 Dec 2026 03:24:34 -0500 (EST)
+	id E48F06B073D; Thu, 10 Dec 2026 03:30:25 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 556216B073C
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 03:24:34 -0500 (EST)
-Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id D3269C068F
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 08:24:33 +0000 (UTC)
-X-FDA: 85527386826.20.C42CF98
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf30.hostedemail.com (Postfix) with ESMTP id 1D5FA80002
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 08:24:31 +0000 (UTC)
-Authentication-Results: imf30.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=PQLKcO8M;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf30.hostedemail.com: domain of vbabka@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=vbabka@kernel.org
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 781326B073B
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 03:30:25 -0500 (EST)
+Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 13F2DA05BF
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 08:30:25 +0000 (UTC)
+X-FDA: 85527401610.11.5BDD7DB
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf12.hostedemail.com (Postfix) with ESMTP id 222D84000F
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 08:30:23 +0000 (UTC)
+Authentication-Results: imf12.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="KO6/DXQl";
+	spf=pass (imf12.hostedemail.com: domain of vbabka@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=vbabka@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796891072;
-	b=vC8uwzOZxcWTlTqPp0QQRs5HcCpKIUf9XkpOXXXVPGv0rhvw8TtwZGVwqLddVncWfgvwBJ
-	syEyqv9hwdF0i5+KufbQirWPJbdg7r4ayhV/CLiROVhJM+5VcvZMklylv6W4NI+VCS7Wdm
-	dMqoSV58d8aHZud6SX7MqRf40z8Q7GM=
+	t=1796891423;
+	b=fXRi456DNzrr3XqkwiO6QY9LOcF2XBnGpoYz1+mr4/SBLC9ZqubcUPn52oK7unj5Ihp7oq
+	WBnVkk4ZJ9OWpHTpgviW/7qw1csyo479BFrIxGQKsCTAbiRJNghysX5ZzGI/wNUIaxaZ0t
+	uNgwjYzmIZy54Th4I0tIry1WtO/MxEc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796891072;
+	s=arc-20220608; t=1796891423;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=sC2BFCSxmfGUVSwEs+q+sVJiVr94Yg01QAkePfhP9M8=;
-	b=nJoa3Zogvq46tq6oBPnkcX8j0Cw1ROSIH7hktxJAnbyQJ6raoIy1rqCdQujiQnmEqyBHKd
-	JM0516/4hyJmb6b9zAqSUiIMaz39Dy/MphP3l+hKT8Zn06SKHq9Fvs81y1RgA4TEsrmFgN
-	Cd4XivkPkExMkFSQTcVF3Eub4Wg5YUE=
+	bh=xlZ2k40wKOvHFh7HzyhunMALPe3kg5n6F4qscu6kTV4=;
+	b=lJG+WvaAdqeXxiaVwJsiPRvA9pH0eOxxDUSt3OhXyOLTJHjydkWLUBZRr229OjOgYlBeHD
+	qrNcr0AS28dChEbD+W/cMSJb/9jqC737OQxrDXh9IwXfFzSwqv+RbBhodpT2PFRdJ/nior
+	nma5aj0Wv6VrOhdH+SbLFTT7Jx2HGc8=
 ARC-Authentication-Results: i=1;
-	imf30.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=PQLKcO8M;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf30.hostedemail.com: domain of vbabka@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=vbabka@kernel.org
+	imf12.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="KO6/DXQl";
+	spf=pass (imf12.hostedemail.com: domain of vbabka@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=vbabka@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id B24B862225;
-	Thu, 10 Dec 2026 08:24:30 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 38CC01F00936;
-	Thu, 10 Dec 2026 08:24:28 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 7261C41FBF;
+	Thu, 10 Dec 2026 08:30:21 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31D301F00936;
+	Thu, 10 Dec 2026 08:30:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796891070;
-	bh=sC2BFCSxmfGUVSwEs+q+sVJiVr94Yg01QAkePfhP9M8=;
+	s=k20260515; t=1796891421;
+	bh=xlZ2k40wKOvHFh7HzyhunMALPe3kg5n6F4qscu6kTV4=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=PQLKcO8M5WIJvzZhF7TvaaW7Ig7mTJ3mdxjMRD1QqbTM8woJApsLInuM2HfUb0unZ
-	 AHmkXX5SQMYw/qQhAGvSaa1CmtV5jLsQwH1ffz+shKoWznTbXCUiOe/KOEAuK/ixc6
-	 gmRpenDWsOT/GYSD8WPGzLoVJl1DLP1rJQ+AP9BxtspmnjuyRQo/yWm6yrX5TKL2J7
-	 jnGHtU5eYFodPbNd1yrQiQgUuA3KWH0DJzgAGUNytlaALj0ptSy0Pdba9BHAhSjLYV
-	 Lq5xeSC2hrF3mxJ3vMa+NqJ6Qk9afiOb6YTh9f+q6LgH7LTtk/B/pq0m+Bc2nKI1q3
-	 03pzMa2Pf01xw==
-Message-ID: <89f7aebb-c017-4589-b5a0-683bb61bcf21@kernel.org>
-Date: Thu, 10 Dec 2026 09:24:26 +0100
+	b=KO6/DXQlYv381foiNNf7IRJ7pSpog/KdX2CXG9cLYMHULByO1HFoJeH0wxS66N7Ik
+	 LOwboJnwHL3MdrZhWWxk7Hfeg5ayYuWoR1pOaiLuStWiki+4OWUFB7Y/V2lUy3xnRx
+	 DuCGi4A/6kC7cAgMsAgbwXXB90QQd4mnbm36gycgKjNFq0F++vhzJdYvaAKRxh+J+h
+	 e7cNZ6z/ZreuqdR/hQ4kabXbrETgAacBmXCvQYsDgZJkrajZqzUr6oy1Wy2jLbBYm5
+	 JX4GcNNFmtu73bZ0gVBDr1QGrZ/Sq/mWy3200r8pffEpARRKWLR3HkYobUZDclk99U
+	 vRdk9kIaInlag==
+Message-ID: <d93d3bd5-187b-4872-be5c-8f36e2254ec4@kernel.org>
+Date: Thu, 10 Dec 2026 09:30:17 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 Subject: Re: [PATCH] mm/slab: do not check the cpuset if !allow_spin in
  get_from_any_partial()
+Content-Language: en-US
 To: "Harry Yoo (Meta)" <harry@kernel.org>, Hao Li <hao.li@linux.dev>,
  Christoph Lameter <cl@gentwo.org>, David Rientjes <rientjes@google.com>,
  Roman Gushchin <roman.gushchin@linux.dev>,
@@ -77,7 +78,6 @@ Cc: kernel-team@meta.com, linux-mm@kvack.org, linux-kernel@vger.kernel.org,
  Sashiko <sashiko-bot@kernel.org>
 References: <20261208-cpuset-nolock-fix-v1-1-673f4c4d1e2f@kernel.org>
 From: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
-Content-Language: en-US
 Autocrypt: addr=vbabka@kernel.org; keydata=
  xsFNBFZdmxYBEADsw/SiUSjB0dM+vSh95UkgcHjzEVBlby/Fg+g42O7LAEkCYXi/vvq31JTB
  KxRWDHX0R2tgpFDXHnzZcQywawu8eSq0LxzxFNYMvtB7sV1pxYwej2qx9B75qW2plBs+7+YB
@@ -120,19 +120,19 @@ Autocrypt: addr=vbabka@kernel.org; keydata=
 In-Reply-To: <20261208-cpuset-nolock-fix-v1-1-673f4c4d1e2f@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Stat-Signature: 6ejkw1e87uoxcjtt9nrfd5rsn4zg17d9
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 222D84000F
+X-Rspam-User:
+X-Stat-Signature: 1dh6sftgh3rwa8jjmnurjwh46y5gjy4m
 X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
 	version=4.0.1
-X-Rspam-User:
-X-Rspamd-Queue-Id: 1D5FA80002
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1796891071-256748
-X-HE-Meta: U2FsdGVkX1+IWEsKv7Aguxb1gbaQmqlZ6Inkx1Y+QcpUikk9PMHlFZSzlvzGHI79VwZ7TgN9qp57POzCxdYyWj5sRvN/TTjXjRL2FH/ATtHPg7hbV6roM+oWbkXP4NiSG5Whf2I1uDeUa860FwJTGFoEd43qRIXrIii3I9M3tjKijYJuVtzV+JVqPtKwl4RbNBS+V5c7dXynajSMl2kpSClcjiig+GNhWx7BGMjYQ/junZlrbP2t0qr1b28jdrByl2G8SH83m+YFkDxnNadCts0YrL6+cvIYr7fmQ+EsWpk+no/PfTAzjqOMDlqP21yIHlyIJ/MAkbhNkJB5l3Vqm++xwO2BZOVHfvu1mOVEpE6u/RD8lG0qBJenzAnfeaMb1tp39xwZ4LMod+INEWF9K2FvPW5b+3LWKipkaWEDISD88GtT+3XAFOoYSJJorzixhaYrmWCOZJW9jOzBcILxClmeIE0DXZENWTIIypcwqDz3+FlmWK7clSzKKXaIYWs9PHkl53+MpApvWZdCWYhyjxHTCOhIWXO4T9DdC7rFKalOy+9Rs4i+gRL7SKR6iqryK/Kah0ErgyDuywSm9NhlmKHWxsBE8TvdquwQ5ODgr/zLcYB+1KUt66SVQaDKij+dni1Uoo3G5tNjgtuVTeUyCuuB+89wvQVgat5wVYQvQwO5k7V0VvmfLYISpSRWDsDa2iPiUxHrPBtp+BFQA7TMJpniSqPuwQEBDbd/eYyVo79ER4AbGYPBGZ8S4LER8fZ0fS8oXa6K2dMP5YNtmzBnaUbA+EVPpNHet1+DaapVAHU0AlrtRYEeJ9RUKgXKA5rZiqi/dFympsyAM/razTUzXTv3hVtPG11/7+R67Ln89SgmeoClw/XQuFV1hUCzbyCwXTZhWdqaGJMa5sL0hWbNAZ6z4tHV44bIg8MQRXnP2L1imQK++NNGVltpdEogbQRui4a5WKMJIhOUFmjiG14
- qFCMG0XM
- F5+wKS+0IHzVdHE02bccEjHK+TVMk+PGhfdPkg2Ie5IKEfqcuY325bBzMRTSAOKITC7zLQzOLKkAAvwkFdvpHMqTWs9VQg4GVPu7+QPQnG93GqlhUXoB8wG17BeN5Y6kEfbPLB70JZbxnWXjqrRDxAbXespDVu+vI58RePbSVnK0x86rY4BjpGZr0qWOoSWmmzwxmhpQTVkMd+rDRQDsYqkC1bejvyP63Vcbru3iZz0dERCsk0kVYWfHAINWuxjvmrIkr5OBV85fptIXOON0YIpfK5yARHiW8PigOlnGBzBUeNmU72Rtqv1Ya0lvPgNA8Dg6FQYLCgj6OxSWSS0759mxE9ejPgHINsTPQ985E2Vhvh7xWVbz3K5LAvlVUXLvw60ehwfOaNFFSUpgFmuYrtYXR5WSlZ4rczb5W7+HRDLrjUI58UMehJ67eRFoevAl87/7amLjkoCcCqo/NkQ3q2vVwyPY08dRVC3P9R9Qoej52gnhc9Op8EEIME48v2vQk+62MJ5AlQ7MUU8VEjjNt/O0rNl85kWdak24n3FHHj1OLPdsggut9qL0ibRENYi2iOh9HYKxoM+yiwxr+Hv8oINZ6sctYCeP0Xj1TnS1p+K7wQlPeGaRgpRjdoAGsacWlredBjYSI2UNVENtgCZ4rBidxdw==
+X-HE-Tag: 1796891423-602996
+X-HE-Meta: U2FsdGVkX1+rv5PEt0S86CSj3U9BMishj3dQLpkajAk7psYo/UTtmtSLyzaYLCssD2A7gEnz4o9/osISMo9/GwrzqHvZLT2y9OeWi5pro+1ElmXHbnC3caOKkGCND+V3UagMD60YWTWMU8oA/MEjNdkPc3UG8LiFVJrw87O7CAZB8XlTjHqbZo603MOVmkPGdnw52A82BGBubo7/byV8X7oH9mqxzbJFXwK/MG/O2cCqcXdQZxFFWTnmTf0NK2n+WM5uwnjc9uewl+/MiZRMAdjUBAuffRemAu86IczuLb+s3IKd9tpx1dn4SkkvegMWtXbeaul2cNA45VjgEMxdqBCSKalHmlNHRKpphz9nFe7jwnwWpXSfshVLBNAiBZGAkhvHnkaBnkNFwsAOWe0dp9euyRjSMadgCyyxomH1Hcr10e3tF+uWzrPlwi7LK7edjaEne80mFnjB+5NXgJymPmsMbvp4fGPO0clVeTNEuMn6FpfFsNR7K2s9VW0epnfGixpZA+slinDYaupB+3+1Az6bOFZ9czBOHz+xnSF78wbumajAfJX7ALm/VolOUFYCO5X7Yb9hWnnesoDesJFcBUQPQfwH/6aktBY3+nUG1B3XpRs67zTY1OxQdisDxiAoDwzxn9jqnDP4yDD3I3TBO/WfxA5jiBoHYOIk7uF+fXgQpId4PvGQ2RrSyAahRfJeL6qI0xvh1QkxUjM2dEeC2K3Pow/FwZ8cP/PzoSz+mlTxtYwmfNOhCb8WRRbRUQuvq2J7EWY32xwrYgrtCZ4SaRE5S9yiSWIN8YOlbZgXliaLn3RFkwqoTuuNOcXbW9vBtrk4MOqzQnzGJcdCZ7vmT+HyE8T5hK+DWynC/sWAz1lVD+coutA0xbYm/iZINtonnb7lU83jGeIP4nU1m7nx63ejT6d1+473AI61afdgGRMqXRKHay0W2sS9OIt0sFn7k/GEex7yZiFyV0tVj+B
+ NsutF7Vd
+ 05mOFlW4FdFm2CLnfztcAabdfF92UMOWX+yk7woZKOpVHWg5DsN7o+ngfHDILhlVkyq1sGB9fVKw8cj5BgLlpQw3RleFg8XNjpOttnsW1cVIFhNAD5CLMa96lz4Oyb0WjBd1xfdYsCwTnnkhWN66WjKw8ieKRToJePI/hfO6F2rOwXqcz7xaCnt6kXprAAqavC6vVEMBpWyHy3WQF/GlJNdKeNQOKmnrn8pChKYIW9H1GvbjbslWMOmNS3jC7EMy8XbWx6WYAQ3w3saD+CN/OjGBeDiyRq1npzVPNVx+YMuAo1XUdZ8E09FG2nltYAhMd6HI0IfJAalYYP0TMtHvRHWjD/NgOcT5YX2dqwCbfXtU5PeMnIO59qFT92EeIh71I6/vMqwqgh6CK1ntCcTJFtnq79IrjRxxV8E6TnWXYnSigzo+NC2reLn2V4lxO+yzkieWcSWEo/skb8wdqrvdzpdci7It5uCg8l8dKhrYZr+0THU1T0e+df8SSjaa9IlGlQc+yHS/Q5TG7dvkKDMct8rvKA0s9LTxOjxu8aDzBIgNejitjnmEdZAgtyDgNTPFKuEtBPHiNY3sk+pFhnxyS2SdPLdq3ARXKfW6iwhgKQGgV8CdyC/zcfQCm668KsihKy+m1rwk8RvMHprOh0eLxq4fUCw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -183,7 +183,7 @@ On 12/8/26 23:36, Harry Yoo (Meta) wrote:
 > Fixes: af92793e52c3 ("slab: Introduce kmalloc_nolock() and kfree_nolock().")
 > Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
 
-Acked-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
+Applied to slab/for-7.5/kmalloc-nolock
 
 > ---
 >  mm/slub.c | 37 ++++++++++++++++++++-----------------
