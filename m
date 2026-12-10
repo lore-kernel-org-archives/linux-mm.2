@@ -1,116 +1,115 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7C6AF606A33F
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 14:23:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DB3AC606A685
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 14:31:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=fLI0k7RJ
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=MA7FqUBE;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=CFCEZRu8
 Received: by kanga.kvack.org (Postfix)
-	id A5C586B06B1; Thu, 10 Dec 2026 09:23:43 -0500 (EST)
+	id EB7536B0857; Thu, 10 Dec 2026 09:31:14 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A33CD6B0855; Thu, 10 Dec 2026 09:23:43 -0500 (EST)
+	id E65C06B0858; Thu, 10 Dec 2026 09:31:14 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 94A3A6B0856; Thu, 10 Dec 2026 09:23:43 -0500 (EST)
+	id D53606B0859; Thu, 10 Dec 2026 09:31:14 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 519276B06B1
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 09:23:43 -0500 (EST)
-Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id CE0ECA813D
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 14:23:42 +0000 (UTC)
-X-FDA: 85528291884.05.3BAF52F
-Received: from relay.hostedemail.com (unirelay02 [10.200.18.65])
-	by imf13.hostedemail.com (Postfix) with ESMTP id EC3312000D
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 14:23:40 +0000 (UTC)
-Authentication-Results: imf13.hostedemail.com;
-	none
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 5AC7F6B0855
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 09:31:14 -0500 (EST)
+Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id B7634C076C
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 14:31:13 +0000 (UTC)
+X-FDA: 85528310826.11.F791BCA
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	by imf16.hostedemail.com (Postfix) with ESMTP id 099EC180016
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 14:31:11 +0000 (UTC)
+Authentication-Results: imf16.hostedemail.com;
+	dkim=pass header.d=linutronix.de header.s=2020 header.b=MA7FqUBE;
+	dkim=pass header.d=linutronix.de header.s=2020e header.b=CFCEZRu8;
+	dmarc=pass (policy=none) header.from=linutronix.de;
+	spf=pass (imf16.hostedemail.com: domain of namcao@linutronix.de designates 193.142.43.55 as permitted sender) smtp.mailfrom=namcao@linutronix.de
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796912621;
-	b=RqLe65dXOD0A1k2FNgz8m6bi6kYxJ2Ym57JpJtQTMvozBedaY1b4TERRvCKHURlMXrg+fQ
-	g2pWeIUnccioqEJ+rxDf1hLL+qSflPRk5C1ATtRW6domOOrSN9UlM/3BBvgMJyaFdXwALW
-	akEF0kjkmC7mM1rq8dd5hq3BCmGY1lg=
+	t=1796913072;
+	b=TJg0xKK+P+lpbdXOYQYnX7Nu3qD8qm98PTPxCgxa8LrKrExBqcAwwK+YOWTxP638QltzWV
+	JnTJZL27X645WbiKIgTaYo8mir5Bb8TYoRXu8cJNbGgT6r2iGbqFxvY+ClhKbuuIB+ajNA
+	I5JYjWHCYptyx+FA1Sh3VpKOjK47NsQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796912621;
+	s=arc-20220608; t=1796913072;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=/fj/iu+jELi/xzuJ8E+37o7ArpZCwWGRvm9D0N4Deqk=;
-	b=P5OU0O2sDOct1r/UF/pmpoVBS+vQkixTO+8uX8BkUUpaB5TWKeu6uMHUeiV8yxIOYU271Q
-	gmaPrT2wLnsk+cjY4YnyKYvf8lsT8qLHK++w5KRbVjBlyTfbGev/GBnKmvjCtotlUsB/T8
-	cAiraOL1Fy5PG/2/Ew8ckeims4IzFPg=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=CR6jDR0RMBejGF+Q7CucTRtdbfT/FmYFhKam6TTwqHU=;
+	b=y9KTIRBgY7BIq9QLkRgC6/uUugRWS0UsHj0s0yUYIi8j4RbkzodTx2s/vswiYVIZ40pID0
+	hqm2rZ78ZKmwYs3iXsvQfkwxHdRmaLLjjclP9zHYhUZes0wYOZuJOh3RoP9mpWmMMHNP8f
+	Q0Ij6d6wjTgxs7N28vk7z1PPihmjNRw=
 ARC-Authentication-Results: i=1;
-	imf13.hostedemail.com;
-	none
-Received: from omf20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id CB712120703;
-	Thu, 10 Dec 2026 14:23:34 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf20.hostedemail.com (Postfix) with ESMTPA id 08F8820026;
-	Thu, 10 Dec 2026 14:23:14 +0000 (UTC)
-Date: Thu, 10 Dec 2026 09:23:13 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: Borislav Petkov <bp@alien8.de>
-Cc: Chris Down <chris@chrisdown.name>, Andrew Morton
- <akpm@linux-foundation.org>, "Liam R. Howlett" <liam@infradead.org>,
- Lorenzo Stoakes <ljs@kernel.org>, Jeff Xu <jeffxu@google.com>, David
- Hildenbrand <david@kernel.org>, Vlastimil Babka <vbabka@kernel.org>, Jann
- Horn <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>, Mike Rapoport
- <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, Michal Hocko
- <mhocko@suse.com>, Kees Cook <kees@kernel.org>, Andrey Vagin
- <avagin@gmail.com>, Alexander Mikhalitsyn <alexander@mihalicyn.com>, Shuah
- Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>, Masami Hiramatsu
- <mhiramat@kernel.org>, Peter Zijlstra <peterz@infradead.org>, Jiri Olsa
- <jolsa@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar
- <mingo@redhat.com>, Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter
- Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>, Catalin Marinas
- <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, Mark Rutland
- <mark.rutland@arm.com>, Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui
- <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt
- <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti
- <alex@ghiti.fr>, Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik
- <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, Christian
- Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle
- <svens@linux.ibm.com>, Vincenzo Frascino <vincenzo.frascino@arm.com>, Paul
- Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, "Serge E.
- Hallyn" <serge@hallyn.com>, Jonathan Corbet <corbet@lwn.net>, Randy Dunlap
- <rdunlap@infradead.org>, linux-mm@kvack.org,
- linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org, x86@kernel.org,
- linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
- linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
- linux-kernel@vger.kernel.org, kernel-team@meta.com, sashiko-bot@kernel.org,
- Jiri Olsa <olsajiri@gmail.com>
-Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
- boot
-Message-ID: <20261210092313.78d1a4a0@gandalf.local.home>
-In-Reply-To: <20261210015921.GGaxoHed-JVVbEFUVN@fat_crate.local>
-References: <cover.1796862702.git.chris@chrisdown.name>
-	<20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
-	<20261209203133.6942f991@robin>
-	<20261210015921.GGaxoHed-JVVbEFUVN@fat_crate.local>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	imf16.hostedemail.com;
+	dkim=pass header.d=linutronix.de header.s=2020 header.b=MA7FqUBE;
+	dkim=pass header.d=linutronix.de header.s=2020e header.b=CFCEZRu8;
+	dmarc=pass (policy=none) header.from=linutronix.de;
+	spf=pass (imf16.hostedemail.com: domain of namcao@linutronix.de designates 193.142.43.55 as permitted sender) smtp.mailfrom=namcao@linutronix.de
+From: Nam Cao <namcao@linutronix.de>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796913069;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=CR6jDR0RMBejGF+Q7CucTRtdbfT/FmYFhKam6TTwqHU=;
+	b=MA7FqUBEjNlzWsol4YQpc1EUuj1rtfY8n1vvh5rAAQtUAxbdUSDaiIB/QXnS89ralOhZCi
+	POfjf/TnNWIwM7AqU/E56pvVEXvY4zMJ9l8ljCumuL+jVwZFkKuaNRYKbxAgjPl8lF8DwQ
+	kOrENsbpWTMxeG85gjeYvCZlJhBgSG69GbbnR6vC1xa3kn0GB7285r8h9nbzHEFHv1IqXl
+	2r5du8SS5vEhXQdkV62JCUwfZTFGlQCGp+LLNNsVPnLi9hKRRMmWLjo3A0c/jsgKddaNjv
+	7ldiR1aI1dmHXGHAQy4yQh6DsrumgNYQM6T/TD9GGG0MTw+AqfdJUhjYHfJtVQ==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796913069;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=CR6jDR0RMBejGF+Q7CucTRtdbfT/FmYFhKam6TTwqHU=;
+	b=CFCEZRu8AU72wOzKBiFunsme4KRZYz/owPRDj3j7aPeo8jtJZNqMTZix5m7R4/bL/FavVH
+	z5MqnIJE/+BZp+CA==
+To: Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	linux-kernel@vger.kernel.org,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	linux-perf-users@vger.kernel.org,
+	David Hildenbrand <david@kernel.org>,
+	"Liam R . Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	linux-mm@kvack.org
+Cc: Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Justinien Bouron <jbouron@amazon.com>,
+	Nam Cao <namcao@linutronix.de>
+Subject: [PATCH v2 0/4] Clean up pagefault perf sw event & tracepoints
+Date: Thu, 10 Dec 2026 15:30:58 +0100
+Message-ID: <cover.1796911662.git.namcao@linutronix.de>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX19LjxoRi/kQwDFzjFi3fhR/xd4Anlxik7w=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=/fj/iu+jELi/xzuJ8E+37o7ArpZCwWGRvm9D0N4Deqk=; b=fLI0k7RJAcDueK5/d24Ybf9vp+dZGdyay5zoRa6cs0/bHchWTCXKHQoHdkb8vr2DbulkPkpmVOjUSTPc9Z64oxJ9KFV2T5l8ZRFgu9yK41/fxUP8/I4ifOejLaVGhHuepI9641L+tHSKiUUh0+lPKDmd7Ic2HkZJ1/o4Ax4zDnY=
-X-HE-Meta: U2FsdGVkX1/kvnAFk0ZbgnaJkZFHDaMQ+ajfMq+1K6joi4ryR28OJk17mlPm7k5PIzssBgDW67wU/V8bPaMnySMdeLJArtHcBqec70oHARggCrwyxVPhS27MM7H0cFxa4nk09ShHQ6yz7HdyX/XhkNa/xPa18bOES5W9S8nrn3SNFu2f7jACBMpvgqdYeODzHBRVwjHgRjRobvPfEXMItkT02bt0Gz33e0GicRFZmoNozhmtA9ck1MPPTGg82uXrZ5MND7z16cJ2xwQsXt1ddE6T4erjqmYgbQSw1MUavWnVgjFVbNMSEsGD5vBBVoBX
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_SANE_2 autolearn=no autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: EC3312000D
+Content-Transfer-Encoding: quoted-printable
+X-Rspamd-Queue-Id: 099EC180016
+X-Stat-Signature: 67hnru1mhu9x6uomtcm133cfyshof5np
 X-Rspam-User:
-X-Stat-Signature: heri5rax18de4b39hfjm3antmbuaxfo8
-X-HE-Tag-Orig: 1796912594-31325
-X-HE-Tag: 1796912620-488886
-X-HE-Meta: U2FsdGVkX1/6UKXBgGQcdY0JiddgGsKHRoQckNGrLw6D4VS0pNgNpj5hDcCt7sebV+NETFZXd72S9AOKrTgbDZW7wvxxy+MPWrwY2UozCg4YNHkZkclVpwT42pTykSpu/t4hAuGNfq4APQpSWnah4DyibmDydLEk4ChJwS9+gMscmknbVn87c11uegzOSUxD+14asf65SMyZcYWzIOZwINOF40DKvwIYPGX2kHa/83cOobEWnCh5dnm7fukptJG6Ab/5R7pr3nIr/wz4nw82zBcYtJRcb3YmSsIgdmvqzukGP1RLMvZlGo2SBfbRUPDESz8EQ6TIaQczVjx4W0bPcRj9wHhsB/SXS/CdaTb7lGh4rJfULXxRaINdwrqSLtlUBzxVfwunRMMEri1Z9PG0qsXXMH05Nzi76rL3Y2vfHKHKiCDLwzEq60SWbUJVw6BftWpRmsgYjdhJEJ0egDnCRODmvFkJjsHm5WNCH3yfHzakf6fxUfMDJYRwVGEoLrIX0jVzo0WOUv16dBc46Q8KaCG8ijfieqo21KGK2YbTh03H13EH61+EmKWUwoEXdshReLNrs20yY1kDUPeUZ7FbZxExl6jSuIgaoVr3doZ2w2MCMk737pE+bBcA3gl3v4Wy8U98CDkEoRqXQbKQgbi17hCSEiHDovX+4W0OvRUqtZj6/PPmMHwCObXMbfOGBikCv9i0xNnMcnC+f+BsAEkFqaYjaKxijeKJMakR1aDFMlKRTTYsO6tlkSQHORgKBTWKdAOdNR2fraUrLB04Ojmc3WSZX30wWleeEtvpeKm6QQKgiexzfyY9buLmlNmBj+Utf2Km29oqWx1B9YYVrD/33McWEIrTuXm1AqYNR4d8+ZIkdcWvz54JTSUNLgij+BcSrt9Ks88H/uJOjlDUvsRj6Pf/l7MuR88QfyKigx4qaTdRySr7k0btgjNi3bBKSa2VqUgggBJ2HFg9RZp7hy6
- ylTXJon0
- LznopSyZKeEGfjkeC81klXMWfiVezs980NfHWMo7bCubk3mfdwAGMQvChVe4a4hFZPFlZn+wDWXLvWes=
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1796913071-45043
+X-HE-Meta: U2FsdGVkX19aUfJOIZ8YvyJAQyxhoadKJR2aQQ55DdM/H9eQltGDmP9jdn4N1Qn+0gs1XqDh8QxBN+p9XET+FOipmMJCxYsEz0BTgB6wYymF9BQQbUcrRHpFNG5AKZh/23HBs09QyoQB3YWHrEbGTUUlWNfEX6sU2jc0dOqxJvXeKQgWAJRkCcWB+zFeE+Pu9DYr9ZizJZmW/MaOp12mCBSSNsd5zRV+QK0ipMjuhmie0Iu6irO0t0olgz1RM/Gatm1KJGtOQHO0vpPRDcKvGTTLSBDIdUBlrZMb/wLpRvp00tn51Lk54PdwTR8aCikRSXjqE6SSdJd9uP33XItC/YIRy6ybKdbzaC9sXxHEeOE2uauJyI2VRQxD4ZVZaFTWcN1Jt/5v+ISRAqPFh6x0rSQ9K1elLjG1O48EsC7BrsHt7A87TG09RcdqOp9YK9oyEdiKsQc3Mc59nGzU6ZJr1Ob9nUGzGUAqnkjbePsM/oU9hJ87FXTgD5jjCDgVJJKBfrEpgg71CU00oBFCMjAOQlp1d6a+C/n+pAzrNzkiTkmyZuh81eEm2SHM5a+E65pEuHoxS76B98q3HfXHhaVjhWwER/CQYjXvKASUNVB2qfs2uKs7u9NFtMZGlKM081C7e0UgvwnC1fTtVQjVO9PFzhqmmf7Sh3FXbKE5gEIOYFVUBE8WUze4fIxkiMgpH58Be0wpKsjnqYLRunNvXcK6vdVGnRTESI2Vla/7bnUknh46PJ0rLHG9JxYijsPi+Z/h0nPiyNmxuEBVPS/lxh23lz4frUkJ3Ye8Z2a98vOZc5WEX5sDhFsBKS9ALtI6FBXLRbS1zyeghPQENcbWTPXQCOOR5vlse23w1D6iYz1It2p1W32Fe3ozQtDsIFU1L3CbkDC1VHgQQdmiCBvzaiHKxrwcQNMJK2unOCfYXpUqgeH1HE2MFWcnTqhW4m9e0RHpYC9W+MbpmOCWwge1sS5
+ L/whIR4S
+ vGm9Z9kiOY/nfCCBuYzV8yml/3R3v3ByZ1Y/ydu08rD+G9ZnssKHJKoV8ACnd1ogOavukEO3DK3AYRdUi9F/Wh2Jejjt9I2MfDFsmhb7Dk+TygS0AeTMVj5kF18WYK9mCAexUFL5DbNJ8HPr5CAy9NcHJWNz4eRs4LW6RB1cSEDnnkMXFJSWdQyVq7/Qz7b7qe0GNV/nMBXpBNRIDxOqGVagrLHT6HVmODo1IwiKT5H6o9wVHVo2vBUYfRMpu9Vf/Zw2I+JvFTcNNEljaVYwOSlHZF49BSVmYwdAq08yqUGm2Y0137gzZ9ak3WOlkqncYNPV2qfAkUNrB8IQzpWjTAw0xKdLXCzYgUDiAso6RSYeSaX2PaiBI3RTCdLapNNVmeMtxgqw0cqMkI3Fw1ffrLTZqiRSB9uzWfO642LRh+dyewbOD5JtMhyGZFSNaoWbi+dXdy7cIlK5WB87E1WmALnq2Gv7Z3P5YxdS+
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -119,54 +118,56 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 9 Dec 2026 17:59:21 -0800
-Borislav Petkov <bp@alien8.de> wrote:
+Hi,
 
-> People have gone nuts with that LLM gunk and trust it almost blindly. Yeah,
-> yeah, it does find a lot of sh*t but sometimes it is just way off.
+This series is motivated by multiple rejected attempts in the past to
+add the page fault tracepoints for arm64, on the ground that each
+architectures should not have to call multiple different tracers (perf
+sw event, tracepoint) consistently with each other:
 
-Yep. But it does help in the review workload for me. When I see sashiko
-responses to new patches, I'll read them before reading the patch to make
-sure that sashiko's reviews are not bogus, and let the author know if they
-are. But if sashiko's reviews are fine, I just wait for another version
-before even looking at the patches. I'll read the change log to see if the
-work is useful or not, so the author doesn't do too much work fixing
-sashiko issues when I'll nak it anyway ;-)
+https://lore.kernel.org/lkml/554038c996662282df8a9d0482ef06f8d44fccc5.17459=
+99587.git.namcao@linutronix.de/
+https://lore.kernel.org/lkml/20260520045524.75670-1-jbouron@amazon.com/
+https://lore.kernel.org/lkml/20251013035532.1793181-1-balbirs@nvidia.com/
 
-> 
-> No matter what, the only thing that holds true is that a human needs to look
-> over. So yeah, it sure does help with review but at the end, one needs to
-> review the review. I am sorry but this is the experience I'm making in recent
-> months.
+A common helper was suggested which would call all the tracers. That
+common helper already exists: mm_account_fault().
 
-Agreed, but I've been of the mind set that the human looks at the code
-*after* AI has finished the review. A human should look at the AI comments
-to make sure they are not bogus, but when the AI has comments, that patch
-falls to the bottom of my priority list until those comments are addressed.
+This series move the perf pagefault sw event and pagefault tracepoint
+into that. This simplifies things, and also make the tracepoint
+available for arm64 and other architectures.
 
-> 
-> Because even if it says "all good", it still doesn't have the creative
-> thinking to actually even question a patch and say: why are you even doing
-> this?!? This is a totally stupid thing to do, you should do it this way
-> instead, or, no, don't bother doing this at all, this is not going to happen.
+Nam Cao (4):
+  ARM: Add missing linux/string_choices.h include
+  ARM: Pass unmasked fault address to handle_mm_fault()
+  mm: Generalize PERF_COUNT_SW_PAGE_FAULTS
+  mm: Generalize page fault trace points
 
-Agreed. But I have stopped having to tell people to fix the stupid things,
-which AI has been good at telling them about. But at the end, it is a human
-that makes the final decision.
+ arch/alpha/mm/fault.c      |  2 --
+ arch/arc/mm/fault.c        |  2 --
+ arch/arm/mm/fault.c        |  6 ++----
+ arch/arm64/mm/fault.c      |  3 ---
+ arch/csky/mm/fault.c       |  3 ---
+ arch/hexagon/mm/vm_fault.c |  2 --
+ arch/loongarch/mm/fault.c  |  3 ---
+ arch/m68k/mm/fault.c       |  2 --
+ arch/microblaze/mm/fault.c |  3 ---
+ arch/mips/mm/fault.c       |  2 --
+ arch/nios2/mm/fault.c      |  3 ---
+ arch/openrisc/mm/fault.c   |  3 ---
+ arch/parisc/mm/fault.c     |  2 --
+ arch/powerpc/mm/fault.c    |  3 ---
+ arch/riscv/mm/fault.c      | 11 -----------
+ arch/s390/mm/fault.c       |  2 --
+ arch/sh/mm/fault.c         |  3 ---
+ arch/sparc/mm/fault_32.c   |  3 ---
+ arch/sparc/mm/fault_64.c   |  3 ---
+ arch/x86/mm/fault.c        | 18 ------------------
+ arch/xtensa/mm/fault.c     |  3 ---
+ mm/memory.c                | 15 ++++++++++++---
+ 22 files changed, 14 insertions(+), 83 deletions(-)
 
-> 
-> Unless we decide to relinquish control and we all can go shopping and let AI
-> do everything. I pity the humans who would do that...
+--=20
+2.47.3
 
-One thing I've started noticing is the AI code tends to be harder to
-maintain. One specific thing it loves to do is to duplicate code all over
-the place. I guess it could be taught not to do that, but for AI, duplicate
-code is not an issue. But for us humans, if we make a change, we need to
-know where those duplicates are. Having helper functions is much better.
-
-That is just one example. I'm sure there's more where AI's code generation
-is great for the current environment, but it may not be best for adapting
-for later changes (unless a human tells it to).
-
--- Steve
 
