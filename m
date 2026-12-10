@@ -1,101 +1,99 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 27B27606A330
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 11:55:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1EDB6606A31D
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 11:55:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XTb+Cz0k
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=slEX4gDP
 Received: by kanga.kvack.org (Postfix)
-	id E88886B07B7; Thu, 10 Dec 2026 06:55:10 -0500 (EST)
+	id 169B46B07B9; Thu, 10 Dec 2026 06:55:41 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E5F996B07B9; Thu, 10 Dec 2026 06:55:10 -0500 (EST)
+	id 144C56B07BB; Thu, 10 Dec 2026 06:55:41 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D9C956B07BA; Thu, 10 Dec 2026 06:55:10 -0500 (EST)
+	id 057516B07BC; Thu, 10 Dec 2026 06:55:41 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id A18036B07B7
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 06:55:10 -0500 (EST)
-Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id D523A1C406A
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 11:55:09 +0000 (UTC)
-X-FDA: 85527917538.23.47E4A74
-Received: from mta0.migadu.com (out-38.mta0.migadu.com [91.218.175.38])
-	by imf07.hostedemail.com (Postfix) with ESMTP id C27E640007
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 11:55:05 +0000 (UTC)
-Authentication-Results: imf07.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=XTb+Cz0k;
-	spf=pass (imf07.hostedemail.com: domain of ridong.chen@linux.dev designates 91.218.175.38 as permitted sender) smtp.mailfrom=ridong.chen@linux.dev;
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id DECE66B07B9
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 06:55:40 -0500 (EST)
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 6C899A070C
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 11:55:40 +0000 (UTC)
+X-FDA: 85527918840.07.5C93F83
+Received: from mta0.migadu.com (out-52.mta0.migadu.com [91.218.175.52])
+	by imf06.hostedemail.com (Postfix) with ESMTP id 66019180005
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 11:55:38 +0000 (UTC)
+Authentication-Results: imf06.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=slEX4gDP;
+	spf=pass (imf06.hostedemail.com: domain of muchun.song@linux.dev designates 91.218.175.52 as permitted sender) smtp.mailfrom=muchun.song@linux.dev;
 	dmarc=pass (policy=none) header.from=linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796903708;
-	b=T0MZMsyVCL//GtxtqphG5uID5ceF+vlNJv2v4Wj3IG55mtkvRQhP8d9w0zHlOYITqOxUsO
-	ZnQRQUklbcMMrDEv9Wi4mUyp8VNcNzKSw6fBROK9/e1woHfHWRCVgpbP11Xk2UEhcXLUt7
-	kKdXbuflN3mH+WQJpZt5B5b8juTfmmY=
+	t=1796903738;
+	b=yuSQTzswow3Cdw0Y7j62dNcbOeHu+54L+cJnwpDzwxLIXGdvKxqnBP2cEyW1BNQOr9A955
+	RABRwm1rgKB76f3FW2ydlQxoZFTQlnoQk2HhCl+oZy39PaeGL3kWVRgceTESltowGpdcmw
+	cwfBzaYhLJIcQBWLDFpNJcRh9vQlpCg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796903708;
+	s=arc-20220608; t=1796903738;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=K5o4XUuwCP3wvHVRX48XxZ7ztMqAFo3QwPKwHE8+Xt0=;
-	b=K4r6YTvQAYvdMQwfNaUxNVhuIkUtZ9DESVDkuWsuotEG5RUNnciXtxLGL3sn+POx7cSwhg
-	ivCE2kmOdjSA2M98ULwdh/jS5iZ48eHclpw5j2mFy1xt1MOwgpfVqwt/O6neGzKNbKYQbk
-	fYQW4D9rCXyFqU44Vcgx7W+lATAUApM=
+	bh=D8a9mtSBPiEfSOGwhsk6qUXXC9HYnuo8Nci0KuP1ngU=;
+	b=lOACiIjyCftEbl6tVs8cUoMid48LQt8at/wCGzoylKhyJihlbGqe0TIgFOPRTRNI/f+lcn
+	4XiZ/VrZXITPG8LdhpMXKPqVcTtpHJyhJ6H74FQBoS5JZ0zLUnIGzmIspVfnrKFNOChCpu
+	HB/Z8fFGeiWc/gIFAiikWBYSnB2+/ac=
 ARC-Authentication-Results: i=1;
-	imf07.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=XTb+Cz0k;
-	spf=pass (imf07.hostedemail.com: domain of ridong.chen@linux.dev designates 91.218.175.38 as permitted sender) smtp.mailfrom=ridong.chen@linux.dev;
+	imf06.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=slEX4gDP;
+	spf=pass (imf06.hostedemail.com: domain of muchun.song@linux.dev designates 91.218.175.52 as permitted sender) smtp.mailfrom=muchun.song@linux.dev;
 	dmarc=pass (policy=none) header.from=linux.dev
 X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=YAcCqK5BTOp1+CDcTHpE6coeZBumd1ZOnFby9+M6rZY=;
+DKIM-Signature: a=rsa-sha256; bh=zYz3y9fozTnbJvdWSzePyLNuAmcJCVC0wFVTEIUjpjY=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796903702; v=1; x=1797508502;
- b=XTb+Cz0kk1mVNR3TIuHOnrJeH/f9s1Yfun2BW7Q94MwxwEzPRL7vzkbtl7aztcnBJbjzs73b
- EByRxNzIZj66GsXBhi14UuadVB/ktSC5OI4oieF+YEsiU5lmKHLb1FIJoLJdt93UNCkLE2kKsvd
- Ed9AkWrRIX1acPCrriubZnvM=
+ t=1796903737; v=1; x=1797508537;
+ b=slEX4gDPSe9aATxfzZt9gc9WnrR5odgUD+H9gV+CWgFzIfXnqAbgtzAz5Pgokz2UEZWEwMWV
+ L7F7GdAiWIvMuNZzdOmwGHY4YpeZgbb+A5jyKq/MPxKWEJEatRrxrXF/veHSGca/S7977v4pyHn
+ y5m9vGmLybVGHSbvj3Hthjpc=
 X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id c6ba1e03990fb2ed;
-	Thu, 10 Dec 2026 11:55:02 +0000
-X-Mizu-Trace-ID: c6ba1e03990fb2ed
+Received: by smtp.migadu.com with ESMTPS id 19fe10f27373307e;
+	Thu, 10 Dec 2026 11:55:32 +0000
+X-Mizu-Trace-ID: 19fe10f27373307e
 X-Migadu-Flow: FLOW_OUT
-From: Ridong Chen <ridong.chen@linux.dev>
-To: ridong.chen@linux.dev,
-	David Stevens <stevensd@google.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Kairui Song <kasong@tencent.com>,
-	Barry Song <baohua@kernel.org>,
-	linux-mm@kvack.org,
-	Qi Zheng <qi.zheng@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Yuanchu Xie <yuanchu@google.com>,
-	Wei Xu <weixugc@google.com>,
-	Baoquan He <baoquan.he@linux.dev>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Hocko <mhocko@kernel.org>,
-	"T.J. Mercier" <tjmercier@google.com>
-Subject: Re: [PATCH 0/3] mm/mglru: fix cases where the memcg LRU stalls
-Date: Thu, 10 Dec 2026 19:54:52 +0800
-Message-Id: <20261210115452.2307048-1-ridong.chen@linux.dev>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261208-mglru-aging-fixes-v1-0-7005cc8d3f9f@google.com>
-References: <20261208-mglru-aging-fixes-v1-0-7005cc8d3f9f@google.com>
+Content-Type: text/plain;
+	charset=us-ascii
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH] hugetlbfs: fix stale i_mode in hugetlbfs_destroy_inode
+ tracepoint
+From: Muchun Song <muchun.song@linux.dev>
+In-Reply-To: <20261210111950.852198-1-studyjinhuang@gmail.com>
+Date: Thu, 10 Dec 2026 19:55:16 +0800
+Cc: Muchun Song <muchun.song@linux.dev>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Oscar Salvador <osalvador@kernel.org>,
+ David Hildenbrand <david@kernel.org>,
+ Hongbo Li <lihongbo22@huawei.com>,
+ Christian Brauner <brauner@kernel.org>,
+ linux-mm@kvack.org,
+ Sashiko <sashiko-bot@kernel.org>,
+ stable@vger.kernel.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <EC7F5601-8F53-45C9-9F1E-7531EB0048F8@linux.dev>
+References: <20261210111950.852198-1-studyjinhuang@gmail.com>
+To: Jin Huang <studyjinhuang@gmail.com>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+X-Stat-Signature: x5xc498u9boiebh83i9kja7izbq3inqa
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: C27E640007
-X-Stat-Signature: rp1yzf3yy4su318jxo1zi8ywnu33kz1w
-X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796903705-617139
-X-HE-Meta: U2FsdGVkX18eUowbtSOjdm6OuOx5ZjwW7zLmF/4MTRvVgmkPLXqfYraQsb++I53TwrtaFsrovpmRiMEhzPdvGUkgceov93iRd8V5CMD29y3vf9fVIpKHum1dT8um6H2oUVl+ZVEYL+CZNVyzBOlvZ2/AY41IYWiMhJuHwG2uDJZmnNP0F5bxpQp1yMUFiPLR4zT170ONJ2OqAxes8fq5Zvue2aIAFyxYkvTs1OVWusF0ry9dSfkSMjRK6ewDqJoI9PINrSq5q6a9fqslpLCiusBdVFDUIKdQ025ruhkXYCuh9gzBljO4p6sLsDFvDsieN4nlJzjMp/6+rQQVQHGOeLu2B4QPaf+YzMgdB2v48+R0pZ1f6w8656kRS083ZeFGRSAaLYUYze7TGDzQl6GGvdIecjLJ1LYGfVfsVautdjUpPyTiE1qW4flRgEY9kjGQVm4qxDqI1Fl3GcTMnIuBQ5RQg1H2PZECzH3bYMWNUoD+ROq6lcDdvWOg9qe8s3HDPs1T6N/WKd3se1i50NTDnxal1qIw2m0PkTeC4DI6698FIEvZTjVwidiifPiOOhZjLUwe+ZCwy9Y4p284WLJj4J5SMfCQdXov/EW35n5DqWDk64j8kfZMwI2JnNi6c/CuEf34Ze4CLBLP+YiUGNq2EHTUsjwHiQ5Jws/iwh/mfPs521NXzGGjj623sEyGmPFAc8OjC684xKwB/DwaLH5v30hM12liSOUytcQauByI+Bb2Min2xQJrECVN5UfOli7bgIZ2CW/M5bZg4osovgGLdN9v+/zczBhQ9RSoJ7dKwKtbNxKrXF1/qhmA4ZKCyJuf4f6G/TAZPMV2dFQAYeGGQEdbiAWLT7e0zG5JUNA52XELmYWqCLy4egAqW/eFaGwKfh0WXrvHipFtXQN/u7bOK/SIupfiSmIT4eObCpcrnostosiUSe1SdrlcVlOjf3nsPwze2goF3EwUDXmECSZ
- RPG9R0ku
- 4duVR3V+ZVv4JljEPzOk/HWHZ0UsqtzIw5aSAeCQQZAJpKjLCFisc/4LkeMn+9whzSndAGuaMiqWvzU2Vx6ikkgIT9A1UzIR5Z7Y4cw7FsVqnKkcc2fsBlfx4Rzy6nCnHhZIgfxv9jACx3UyLqFA1UQE2p0ZlVOCvZVcA8Q0Gx+BeYQy1GLOQylZoauTWL6mff7rmfg2kakdGq5AJ2q+0cGPxIlojmXDLrxxYGm2M+tvhNGkfLFmwEwihJYz/BDV11RxGAQ6rw3kVCH5UvD5+6zxMDH2NFnlVrb0r6Ik8u1zqa0rTHJoIYzjvJY8qbyUTE31jZyp9n3ZDbVu10mbFnmQJ14txlhQQtef4Fer6J1Usra4DS4io1RtC84oCtPmqXjDEJIWSNeGxTEtEoBlkIOJEB210kmcA+vp2KnQVhInf7KDGipEsNGBuGCMf9KfH43ubqgtQUx623BpoM1eTQd0PnQ==
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 66019180005
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1796903738-490278
+X-HE-Meta: U2FsdGVkX1+Y3Dt4AhKMYDbmzwf2beOIXJzmfJL8wohjXX3vvOZpCKBgX0t6vbbrQoRz/CPPhsnSgZEZyHZnUpNFqGjkA/cvmNZtvPUEapOb7zwOviaDcFo2fK2utBUkuotBDBky0bVGozpQYL8KZvpWHuKgyERI2e2s7Oljp49ToLOkC1BdNiOiPHBNQ347bh2dxE+pOYJYlzIB9Tm8UMFcHQ5T63ia8a9xYGUOsIBfQmusMoK2AbFX17V/VowvOrI6+bJtqHz42nrbOaUOYcuhf6DXIfbGis/2qlN4NccufDpyrZO874AAzrA7E3XsldkiwS03Z4H8OEs2QZQgSsp9cd+Km2U7UETqm66lu4cJK89D7nrwb1eCECJgCwwxAZTuhyYVg3wfDFO8YCQqn4OGamX+K0r+mmFUMn24TF5D6KDQurmykoSFuAGyrg9lwCtJ5njzlyIk8sXlL5EaTuWGp8VBTx939+C0XmxuvS8/Ct7OzYSeabVa5Y1B7MTREP8OA0IqpPhskGNcJkYmdEtxc268IG14EbOR5hDSeJBA2XVYRA+LfLOSK/5ziVI9PuL4ftczq/1UOkdijtC6IrC+iwP3DP8dHRHvnMgYPQRfdmx7KMOBwczXvUaaAImHK7bLHFfSebSrBEEt7VtmDFdzaGiHz0tCEctAlkFjYID13EgmdWBZnvG6lZmkij2Eg/OtELLvSl+SxpM12eVq9apRtympi7c0246bgkYsCA+ArzWgujs49MhvcmSzd5yOAZfM5TfUDrq30HPk7YXoG86ouhdaKkWzeqURKVNukGnMBhwi97c93clnKH8z0Ujq9aCg4Wh4JLf7wojh2pkUf6EIRYS2GhxyUG3zZxPIEOAToERczh0POKaYvEzUThMSbZ4OlFWZf/HNP4KrMCsqMswSQB33WaW/y6sU0rhgMNo3zDz0S6ZCeXEx9eQGYlcQoSVNAPbjYmaqXh0SRRv
+ 7r9KS4UN
+ WWW1yz8QwlVhzdjCSEEKfT+exK4rh3z1Y9GcxCVFnwSfIErHZ5+znSR6xKTL/z46RW55crFkE9VBwCOdflaPX1DoFfBEl2CPjFHRdrvoOTL9NMn8xkDs9G2Fwzw9/rqrp0BtK/sK6J6itHL0YW/UacQoahdVF/f7Yuwt0v7UKpk/MksuMLC1w0kxKJw0MThl7IFn/YkOLpKIzMmAZT+IqRIEWkdwOu7Xie7VIcrm4kVvYjUx4kF23N7ELc3v8CpVcLdAngwa731h3KFAZ1R6xPihp+3b8br4oJA+N1wjOnf6l3jfi++gS3HW8DX81R6ztdrW8NVawZGErsM4QUnQQS+ZkRoXtLg8P0TxJDTJArHFR6L+xVeQAKgc21P2UhQ1VAk6+b/qJ0tRaRfTOO2b3X/vjeiNMZHSVXWlZwfT999QGGHcnF3AO97u6023s4APOI2s95X+kp+iuhOnB68L1hHQ8xVxwRfwHUee8zs1wYPIHnJsnsdiqTdoOpUpNxdCeWyHmURuZsyZaAhvL/wuQxKRYeZMMNkzwJ3lVJBXXcN0ZNgnk9vO5qct/2pSmn4Y7i24Zze4GAlY0mwuBRruJjY1Pp1KCS6Vc1xubC7iB86qmc+6r77tMx5XqTA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -104,61 +102,99 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 08, 2026 at 08:47:09PM -0800, David Stevens wrote:
-> Since MGLRU only scans memcgs in the old generation of the memcg LRU,
-> reclaim can stall if the memcgs left in the old generation cannot be
-> adequately scanned.
 
-Hi David,
 
-Thanks for the series, this is a nice improvement. I gave it a try on
-an x86 box (mm-new fb7215802075, 8 P-cores + 8 E-cores, 31G, zram
-swap).
+> On Dec 10, 2026, at 19:19, Jin Huang <studyjinhuang@gmail.com> wrote:
+>=20
+> If security_inode_alloc() fails in inode_init_always(), e.g. because
+> the LSM inode blob cannot be allocated, alloc_inode() passes the inode
+> straight to ->destroy_inode().  hugetlbfs_destroy_inode() then emits
+> the hugetlbfs_destroy_inode event, which records i_mode, but nothing
+> has set i_mode yet: hugetlbfs_get_inode() sets it only after
+> new_inode() returns, and inode_init_always() does not reset it.  The
+> event thus reports the mode of the hugetlbfs inode that last used the
+> slab object, next to ino 0:
+>=20
+>  hugetlbfs_destroy_inode: dev 0,62 ino 0 mode 0100751 size 0 nlink 1 =
+...
+>=20
+> Zero i_mode in hugetlbfs_alloc_inode(), as xfs_inode_alloc() does.
+>=20
+> Fixes: 014ad7c42a69 ("hugetlbfs: use tracepoints in hugetlbfs =
+functions.")
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: =
+https://sashiko.dev/#/bug/linux-e475efcf-eddb-4811-8c0f-aa346aae02fc
+> Cc: stable@vger.kernel.org
 
-The test creates 64 memcgs of 128MiB each, all hot, and runs 14
-threads that keep writing 128K to the root memory.reclaim, so every
-call goes through shrink_many(). Each run lasts 5 minutes, and the
-numbers below are summed over 3 runs. I count the calls that
-took >=5ms/10ms/20ms; avg is the mean of the 3 runs.
+When to Add Cc: stable?
 
-                   avg      >=5ms    >=10ms   >=20ms   activate_anon  steal/scan
-  base             457.5us  47791    1207     54       12.61M         91.2%
-  + this series    455.4us  41427    633      53       5.83M          92.5%
+Must fix a real and critical bug: For example, causing oops, hangs, data
+corruption, genuine security issues, build errors, or hardware quirks,
+among others.
 
-That is -13% for >=5ms, -48% for >=10ms and -54% for
-workingset_activate_anon, with throughput unchanged.
+This fix doesn't meet the requirements for CC Stable since it's just a =
+debug
+info.
 
-This is related to an RFC I posted last month [1]. When many
-reclaimers walk the same memcg generation and only a few of its bins
-are non-empty, they pile up on the same memcgs. The RFC counts the
-reclaimers in shrink_many(). When there are more reclaimers than
-non-empty old bins, it advances memcg_lru.seq and splices the old
-generation in front of the young one, so the reclaimers spread over
-more bins.
+> Signed-off-by: Jin Huang <studyjinhuang@gmail.com>
+> ---
+>=20
+> Reproduced on 07aa4b02beee without kernel changes (x86_64 virtme-ng
+> guest, Landlock enabled, slab_nomerge): after hugetlbfs inodes of mode
+> 0751 are freed, failslab fails the next lsm_inode_cache allocation of
+> the test task (cache-filter, task-filter, ignore-gfp-wait=3DN), so the
+> following file creation fails with ENOSPC.  The event reported
+> "ino 0 mode 0100751" without this patch and "ino 0 mode 00" with it.
+> The normal create/remove path still records the right modes, and the
+> hugetlb mm selftests and the memfd hugetlbfs tests pass.
+>=20
+> On this path the event also records stale seals.  "hugetlbfs: zero all
+> hugetlbfs-specific fields of new inodes" [1], now in mm-unstable, =
+fixes
+> those but leaves i_mode stale.  Both patches add a line at the same =
+spot
+> in hugetlbfs_alloc_inode(); with both lines kept, the same test on
+> mm-unstable reports "ino 0 mode 00 ... seals 0".
+>=20
+> [1] =
+https://lore.kernel.org/20261208-hugetlb_fixes_2-v3-22-c58829b0625c@kernel=
+.org
+>=20
+> Tool use: the analysis of the report, the fix, this changelog and the
+> tests above were done with an AI coding assistant (Claude Opus 5.5 in
+> Claude Code).
 
-I applied it on top of your series and ran A/B (knob off/on,
-alternating) in the same boot:
+Using AI tools is not a problem at all. Please make sure to check this =
+before
+sending it.
 
-                   avg      >=5ms    >=10ms   >=20ms   activate_anon  steal/scan
-  your series      456.3us  49910    750      45       7.09M          92.7%
-  + RFC [1]        456.1us  40183    562      55       4.79M          93.8%
+>=20
+> fs/hugetlbfs/inode.c | 1 +
+> 1 file changed, 1 insertion(+)
+>=20
+> diff --git a/fs/hugetlbfs/inode.c b/fs/hugetlbfs/inode.c
+> index f83c85caf874..7425aa662390 100644
+> --- a/fs/hugetlbfs/inode.c
+> +++ b/fs/hugetlbfs/inode.c
+> @@ -1194,6 +1194,7 @@ static struct inode =
+*hugetlbfs_alloc_inode(struct super_block *sb)
+> 		hugetlbfs_inc_free_inodes(sbinfo);
+> 		return NULL;
+> 	}
+> + 	p->vfs_inode.i_mode =3D 0;
 
-So it gives another -19% for >=5ms, -25% for >=10ms and -33% for
-activate_anon on top of yours. The two changes seem to address
-overlapping causes, since the extra gain is smaller than what the RFC
-gives on the base alone.
+LGTM.
 
-The RFC has a downside though. It advances the memcg generation too
-eagerly: once the reclaimers outnumber the non-empty old bins, the
-whole old generation is spliced forward, even if its memcgs have not
-been reclaimed yet. On Android devices this made reclaim spread more
-evenly across memcgs instead of staying on the colder ones, and we saw
-refault go up. In the x86 test above all memcgs are equally hot, so it
-does not show there. I am still looking at how to make the advance
-less aggressive, e.g. only doing it under higher reclaim pressure.
+Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
 
-[1] https://lore.kernel.org/all/20261119065043.398-1-ridong.chen@linux.dev/
+Thanks.
 
-Thanks,
-Ridong
+> 	return &p->vfs_inode;
+> }
+>=20
+> --=20
+> 2.43.0
+>=20
+
 
