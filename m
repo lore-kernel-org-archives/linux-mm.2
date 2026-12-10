@@ -1,95 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3EA56606A334
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 05:54:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C9766606A327
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 05:54:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=gVtMzw/L
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=Wumpqj8G
 Received: by kanga.kvack.org (Postfix)
-	id A4EFB6B06FD; Thu, 10 Dec 2026 00:54:29 -0500 (EST)
+	id 8A3106B06FF; Thu, 10 Dec 2026 00:54:33 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 9FFF26B06FF; Thu, 10 Dec 2026 00:54:29 -0500 (EST)
+	id 8547E6B0701; Thu, 10 Dec 2026 00:54:33 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 8F0196B0700; Thu, 10 Dec 2026 00:54:29 -0500 (EST)
+	id 6F43B6B0702; Thu, 10 Dec 2026 00:54:33 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 64DDD6B06FD
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 00:54:29 -0500 (EST)
-Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id CE40A1205EB
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 05:54:28 +0000 (UTC)
-X-FDA: 85527008616.07.3DC4934
-Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
-	by imf22.hostedemail.com (Postfix) with ESMTP id 6B92AC0004
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 05:54:26 +0000 (UTC)
-Authentication-Results: imf22.hostedemail.com;
-	dkim=pass header.d=bytedance.com header.s=google header.b="gVtMzw/L";
-	spf=pass (imf22.hostedemail.com: domain of songmuchun@bytedance.com designates 74.125.82.47 as permitted sender) smtp.mailfrom=songmuchun@bytedance.com;
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 41B1B6B06FF
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 00:54:33 -0500 (EST)
+Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id A7AE440626
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 05:54:32 +0000 (UTC)
+X-FDA: 85527008784.15.22DCD22
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	by imf06.hostedemail.com (Postfix) with ESMTP id D618A180006
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 05:54:30 +0000 (UTC)
+Authentication-Results: imf06.hostedemail.com;
+	dkim=pass header.d=bytedance.com header.s=google header.b=Wumpqj8G;
+	spf=pass (imf06.hostedemail.com: domain of songmuchun@bytedance.com designates 74.125.82.180 as permitted sender) smtp.mailfrom=songmuchun@bytedance.com;
 	dmarc=pass (policy=quarantine) header.from=bytedance.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796882067;
-	b=pCC+mbnSutQzsOupx/xLMOciiq8nD0UlIjiOmQH+I9Qk7uhv4uJNqzeF2KOQi6kwW0wyJC
-	4gBkJnpNsRO+6F1ZjLmqvjrC6Cy6WCN4ojuYpeZOzJzf4HIb+/yj2C9axLC9J76zKaKA2t
-	/QchtkCNLHsRoMyD7PjuJ1r9Z1Maavw=
+	t=1796882070;
+	b=k1XsmPIT7+9PtOWYlCjQ4nOouNLbjHdifLC4Tscfy3T7MvpJgVPi49jwZ8S/lF/ppUzVjn
+	Ur1nJ162ZOPYqW/QPC7BipNd/2Xakfr7PR9/uofHwqxZjFxCSdgYkcHPTrcztb3qwPQETB
+	vByhxa1tZd9kaS+YpIpY/NtHGJSo1Ew=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796882067;
+	s=arc-20220608; t=1796882070;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=PTpWEkcF68c+x/kZjGTgsBU4Ye2sEXOog/EzT0r5WP8=;
-	b=u1py1wYsV60Ez7C2/NTKyhwxeDEV+jUUjwiPstcNLc5b3B/JYakxGD6LAvAbbaXnJOxXUs
-	8FSa8iJ6VMazJtJCdN/lJN21qpEMBhTQw7MhMylQwqG9yJOK9cg8akbf1i7c0LxF46ByGB
-	wVlhZlPYS0FJZiXq0xX5CB3cp7Iy3cc=
+	bh=kbVMSSP5VGrr3O3PVINa+4Xdlht6HWUpTwnDoT7Ty7s=;
+	b=WmlPEf9uHJ4fID08UYrTCDjwZKzWnpiACceIjoMWoyHD8WJSiunwc/KivhXp3u25gvDwxs
+	jtOxK7R8u56+HIG43j405vc8UEdQ/4cqOZxPOU4AIrXzSLuweJU6+L7j6R6Y/A+hZ/0586
+	gG81tfq/S7dbqxr4F4f+Ac7VQtz2Sto=
 ARC-Authentication-Results: i=1;
-	imf22.hostedemail.com;
-	dkim=pass header.d=bytedance.com header.s=google header.b="gVtMzw/L";
-	spf=pass (imf22.hostedemail.com: domain of songmuchun@bytedance.com designates 74.125.82.47 as permitted sender) smtp.mailfrom=songmuchun@bytedance.com;
+	imf06.hostedemail.com;
+	dkim=pass header.d=bytedance.com header.s=google header.b=Wumpqj8G;
+	spf=pass (imf06.hostedemail.com: domain of songmuchun@bytedance.com designates 74.125.82.180 as permitted sender) smtp.mailfrom=songmuchun@bytedance.com;
 	dmarc=pass (policy=quarantine) header.from=bytedance.com
-Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1b5d60183f9so2494951c88.1
-        for <linux-mm@kvack.org>; Wed, 09 Dec 2026 21:54:26 -0800 (PST)
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38692f62b22so3521839eec.0
+        for <linux-mm@kvack.org>; Wed, 09 Dec 2026 21:54:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1796882065; x=1797486865; darn=kvack.org;
+        d=bytedance.com; s=google; t=1796882069; x=1797486869; darn=kvack.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=PTpWEkcF68c+x/kZjGTgsBU4Ye2sEXOog/EzT0r5WP8=;
-        b=gVtMzw/LERNncfbsXGojqwVTXycQlgLe+20TO79hhnwxMpXWi+qLSqmQ4ZqJEu3mE6
-         xULxMIeOPxrOb4K4ph25l7J9XhvE1ZRCsifFBd4PVdwV6bdSoC9N2GmB2TDok024F3FC
-         B4LxTqrEd1JgQwn0GNgh9VwWYI1Z941AQWv/TDBI2Pv1yhGwg8ICxU9Zt2RnL2nN16kH
-         4egDxkq9gUvI3YHds3u4F9x/M8yqGGRfkgtofNKyti+DatgKSGGd2MGgAzck/qDnUG/9
-         sgtmR2xi0AdUN8FpjpuKkBOzffC9DtSid4LVembzzP7O+c1SSB88d9ZDphMINd/w/hBB
-         6GQQ==
+        bh=kbVMSSP5VGrr3O3PVINa+4Xdlht6HWUpTwnDoT7Ty7s=;
+        b=Wumpqj8Glc1QCrF8ogJCLcXTSbwXr+jIUJvRkp11Ip5JWM/hpFXPIUQuWNgV++Om1N
+         CDVzwdr21plQzE0N4WnqMd1TBAYJhZfjXL2kylFDzSTbw3dvvzYRXG2Jdu0vkhJZYKrK
+         tnsddfIdInQhsneAI8REFP7tNmJaokeYqjvyW76075CdvA5yGp6L7vNpJJdU9hBaIZpi
+         MbzqM/jWsAl0s5wAAi6rCS+c18mCPNeZjsXt8jvGmbGdUclbJ0L7aC9rnpw6gZrXcIij
+         davHQWdSPMPgjVbbBO1wqWVUr6rSCoyKZK5+rBRwM6H5F8BDb9nuv4+JkxTF2qncpSBc
+         kyDw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796882065; x=1797486865;
+        d=1e100.net; s=20260707; t=1796882069; x=1797486869;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=PTpWEkcF68c+x/kZjGTgsBU4Ye2sEXOog/EzT0r5WP8=;
-        b=kIaBUOyyT248pghJDMvlxhZfjKUGCWlkqv/hgDC+W/MhTyXMUl2aBiijZ1jtnLyxcD
-         qOkS0bsjPElkp/yjtYicneHoNT4oce2A9T3uXPhlC7ZJ1MiAtAicGj8XfrTNcCqgLKdx
-         LgYLR0J67BEnWeMiUvSqcFiSu/VS05KNM5dRonanIV7nX0hV7fklTwrag6OodDluyJ6l
-         PnVFcmj3r3T0IQtxtSONx02nw4gbgaC/wvU4FsLCFfSu/5jHEONHX7NT54ux94afiX0o
-         YNqWEn2aPnfqYN7140i+EWDE1LhGTiNZDT6EM4qgPVEuBYMW75xvrojgGYR8ma7Nq+sQ
-         GmHg==
-X-Forwarded-Encrypted: i=1; AL+hErGJKhVRce/eyYhdreMwHGeQhKa54xEuaz6dsNjy9jFJy/2o9LtoxJL0znWI9dZKI90Wk2bn/Y26YQ==@kvack.org
-X-Gm-Message-State: AB4q+uG5fplF6BGC+MN2H8LLhINhBAwbSfxbdKXAd5csZ9xbBFY4drrm
-	PXmI7M0wrVaDNlHBJe+eRSK3fmfVe3C515mxiWMfSxMu/p2p54T8L4EjidX6xp08OIA=
-X-Gm-Gg: AZFdTZfqkDpNv4LPS9Ijp593Sd8CMyYUgQVtFCePC7BH7byYaiEoz7v0ouHL0trqVm2
-	kunuDDSHm8xwHXkMfrFYFcYinpwYJ/K6Xe/HkVcICYN92vvPbgGVQmN7QwW5LGvDPxS3bovufUH
-	NHGWAyZPYxwW5ko/E/GFWORlOPYFZ2cfSU/lNoSsBIn2z4toC/iQfEce2usWeLsULtTDveAzpRQ
-	vTTQSxvTX17N6DQNg0JP6uMnAjwoqd+B8fMIIJSAl+ElnUqQvGUBM+cE2N8x39lbT91S58Yo5Zd
-	6oVg/OiGFbh+8dcGTeMCWJWOkUpZmiW77eZMEXiIbMmIwy+Cc1sKtzq4bTcFNBRlH827D6C+PX7
-	9AEpoKPQCNfbLmq8bzs3X/33T5TXION168N+n6Uhyyq5cOO3kyxFcjTU9s3mfdQsCvIBCGzsuTD
-	x7Yr7TfcOh6CWMJa2Vf8S+7EQlylXsYr46X+DsiTJbxk1LRE6P5x0pFIXUMyIadE1O9A8FUlUW5
-	4at7DPbvSL0dLlBcnTA8Rtgv9oFnWW9x1i2ph3K5Z353dkOYXE8hSP1FsDTi1x2s+0ljxPMX0gs
-	xlHz5m6Gpqk0wl/L5sGaTRJ32iu5opeUhqPUU/HIEeW7vMCQsr117E6ZLFf+NaCMmC7CHdqXbIX
-	PV/Lg7VTJMcJK1g==
-X-Received: by 2002:a05:7300:2a9a:b0:382:f0d4:1e77 with SMTP id 5a478bee46e88-389bc3a3717mr4421957eec.36.1796882064883;
-        Wed, 09 Dec 2026 21:54:24 -0800 (PST)
+        bh=kbVMSSP5VGrr3O3PVINa+4Xdlht6HWUpTwnDoT7Ty7s=;
+        b=DMmvR0IBbBS7UzKlybmt1zmmPGjRUYL7+dKlpeKkh8JWQ8gD2SRzvc1WocCAmSwqNN
+         JzOsOQeFZ0socoVVSzUUHpcNkxZw2iEQSKZFxNWKzPlxv1JWd317gAAAdhbEgdme/CjZ
+         GrfwA765U5ThcMrpJxGkaW2sC9OhP6F/4GtHVQJdJiHym7AxCRDS+cpVlBEzZJei4NaI
+         rQZewjrKMBbavTrC5U9GAP0+I3KwRnNYT53tfARAzDFa6rjCerVLst9SU1tteDtHXxLI
+         L8bmimlNJSZs1Aan0/EmP0R6ZTnvHiG6eNXYs3wKVAJTejEbMHi4vsXeWmqE/NTAg1CY
+         9NPw==
+X-Forwarded-Encrypted: i=1; AL+hErFgBpt7HUkpERxJyYXsuh1XdTV0G2ux7Nqtsj4Lrk8wy+meYaqmn2ewkQoPbPJ262KYx/tjDcantw==@kvack.org
+X-Gm-Message-State: AB4q+uHvC0kCWtEW3e0oUYvRs6ooBt4Z2Kpld47VMKF8tNrmBtDhPEfx
+	XHHO7xNaoeCx9R/gdgiCWyoMSJL3C0eo+4HpQZC6WmUEMw34kbO6Xvrdf+RnHfq32Fs=
+X-Gm-Gg: AZFdTZe05u7fmmyTbQ+roMVkxvz/+dAGLGd6IBvT4IaU4GNMnirYO7M1/+LVEBZ6de/
+	GDnZAx1Bry68CUWw/9A6S/rNchmW96nA2ZqIGxIB+vDk43YNDDqzFCts96oWshajo7H5C//1Vh8
+	epNR0miLsemisDzvX+Mp1ZbkAmKipn76MH/E2cOQJv6fYqe45Eqao5TOMx0rtZaljDBLmOXPIaQ
+	NbbpV4IyHZJ2Q+VyqJQNBmI1LgOz/IxtKJxCP6TpXJ75fP1gKskqICb7ptTICtD0+rxFSBLp5PN
+	atpW07385T37hYLi6jSAQZmZo3lIU4DVXfaRsCZ+NnQaEgb0AhmZ/g4SfLneCqUnvXYijY5Hyzq
+	90MzYf9I7ZGZHWfDCLQNXTGdtjQhUgaCkvqkePLXEvdgx6T2Eiw4uuM4ShJ9KlsyMS7O6n1P4ms
+	fKQEcfVHVQkbkmd/cnKe5se1yMsgoeYDE6TuwCIuCWiu71fUM8PsTKhArd6OxOLpbMkUGvQBPan
+	TDUbzL3o099FJT0c86TZNJ4YXiSZEDqoHDCV83LGyT5DbMtd2ousFFBSSVXsdy5FC5wSaHKiv/c
+	ZBK3SGfAIzGFUir2UIcRGOSGSqQGvlbe/QlkfZE+/aa4ch2ffL82Ks6KXvNddabFG+/p6mvXRkD
+	l0QxWxfYz779N
+X-Received: by 2002:a05:7300:4f26:b0:384:b001:4350 with SMTP id 5a478bee46e88-389bc5418famr4692350eec.24.1796882069089;
+        Wed, 09 Dec 2026 21:54:29 -0800 (PST)
 Received: from G6L4RL2QG9.bytedance.net ([61.213.176.6])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389befc33a0sm13965136eec.23.2026.12.09.21.54.20
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389befc33a0sm13965136eec.23.2026.12.09.21.54.25
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 09 Dec 2026 21:54:24 -0800 (PST)
+        Wed, 09 Dec 2026 21:54:28 -0800 (PST)
 From: Muchun Song <songmuchun@bytedance.com>
 To: Andrew Morton <akpm@linux-foundation.org>,
 	Muchun Song <muchun.song@linux.dev>,
@@ -108,9 +108,9 @@ Cc: Luiz Capitulino <luizcap@redhat.com>,
 	linux-mm@kvack.org,
 	linux-s390@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/4] mm/sparse-vmemmap: honor page-table allocation orders
-Date: Thu, 10 Dec 2026 13:54:07 +0800
-Message-ID: <20261210055409.21985-3-songmuchun@bytedance.com>
+Subject: [PATCH 3/4] mm/kasan: honor page-table allocation orders
+Date: Thu, 10 Dec 2026 13:54:08 +0800
+Message-ID: <20261210055409.21985-4-songmuchun@bytedance.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261210055409.21985-1-songmuchun@bytedance.com>
 References: <20261208133219.1559914-1-hca@linux.ibm.com>
@@ -118,18 +118,18 @@ References: <20261208133219.1559914-1-hca@linux.ibm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: bn3pcdew6boqkfq1jffzcoamc1egss4a
+X-Stat-Signature: 5mimk4ekpdmsqorzpf64ok57f3hd61zy
 X-Rspam-User:
-X-Rspamd-Queue-Id: 6B92AC0004
-X-Rspamd-Server: rspam09
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796882066-786323
-X-HE-Meta: U2FsdGVkX1+5OI6aKg8zykFQKvQ35GCmLrfq+QxbmcunEIBbVMc38rq9jpQm7OHEJq21JxKl9vLdnZCiLNmlbvo/O1m52zYBRMcVh5Li6Tk4EPMtV1XsxeRHNcgHUrU5CBe0DjZ1o16JXRErC4pOMEMLVuC56hO/ZK5d6+n//caO0eUPr2nY6rEKyJTB4p5ZVLUTIknN5XV+RRRCZFTuud2FlQGLtDImPHOZXNSD4VtHGMcdnhMbHNMT2R7D2zTJfRjQZnLfvc5wAmwGWRbp7Pj6mOZN8Kdz2AX8R9St/L/bGWWQvEAYT64U2YvGysUPdezo/SpuiI0TYPUDgNoxEE3e20cYP1oOr5e/2IAz9iLIp1+ZgAoWojNTmSRlOmOzAZ36PIe0vwxznChLsFxhvAOuy7h4sZsyCkpjMgO7RQVGOTLg5nhsQ+N6qMF7svyZ3WAn1/faPmPH5NAWwXZwfDGD32gFEnRYczRJrh91KVxZmPdGXjkIhaIcTQDOy4JjzjKXQzZyXxZ9mwXshgv6BOSXBx03cYUblDsqJnGhFtrBYwi4Jy5OY8Hb9OoPttrkeX+axvh7QLNsU6dc9RzDB1NLT6DapI6EtZvDxlVBzWu8oTptMbVfMYTs7dXUDZdnezMAP2Wi687i2M+UlSHfSbK9doUu8A3LewbBdJ5RTao/bzFgzZ8uO3SH5tpddkEgyHrXmmzPAQEacVMkCYD5vFufFZZ5vn3wqifKPWvw5JKZECRBEVPeGK5tN07D/ml1c/TbpDCkKaqxJsc4NDOoxP/XfCwKtyz80N5Y0mBGxvaacap/4EZoPo3/m5aT8yNh68yftsCwDP04WGyZ1OnA4CDyPisFLc5ahQnwcuZNo1V0Xn3nOQxChaaUDhpfpbuZKnJCUFLGyG9CstdRG08vkZpKYUmCQNMOWjA9WK3Zag9Ho9ZgQsYvTsHVxHDNUrMSrm0HX4wRDvOy25guUwK
- bgyYD5+Y
- Vy29P+1Hc76FuCGnhcYNxSbi0kuokdm8AT0XeXuJP9kzlbvTwyL896SE3fenasCeIVY1We/5/Sr9oDMSWCLnUQKPmZcQtueDkgqTeDORbQgOaZeE5ccWNQ2jq/gT59TXfVk8GsBEeAV6+VQJi7z6zWg6NXv0OAoVeIAA0LyM1iaHbCMX/kd6VUuIwT47f1plTebwDH0Hn+4nfPbBRSpn1Pbm+0KxCoY0XWhIzZfCxnMSxktbEABald/oP13tc5UEQMeEJ5Hy67WWvfF3w8YZoXDDMMnT6sNrMKgEKZTrLip+tc0DEbUaFnNvlxbF2uaxwZjg5Kaig7Cyf964GW8+8+nesS5mCSriyfb3FEJP9Eu39nRC2H/iwoI59RGo3F51W3bIFcMMU7ZnW3iyAd2fN0lq+1Pe6G43POZmSmaPN2G+CFpKbNuEGSC6xVA7YTAbdXpOVYHHR/xV2wIVNywvX4+/8HYdkU+HHzV5UEGtyg7ZAu+X+Sf/ooZu0U61hNnaRNesbtUC7fL7wziljxCytlXmSFA==
+X-Rspamd-Queue-Id: D618A180006
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1796882070-520102
+X-HE-Meta: U2FsdGVkX1/tkyD80Dm7k1ldoo8fUbtKCMDkJ9MWsO312VsqcZz7XNuMHay77hC+JEUma+nlXxDK7+8JA79xyD09n7mp0eMETr7PDJfFlq/gKIa0C8CtILo/J5qAJcNrlJkgo8rKnFHSOiKo8pQ54wo6sNA/v05X7ZfQOaJobZCTjDOWGXhaD2kCfGqAVnUZVa7136/ffETcljLjRVBLC13cBQundhKBKSzEOaYO+Jf+8Obm/l3sQ5HVoi92kv6v8BRaJ9Nj+TxyGSx6LPcHYvcT3ixQrgkSVmAiVpIbO3CsKhTqDv2xbzl29Spx3HJq2RyssuMV8cfbt1kTuexGY9yPLKy/XVXWl52SQ/+bWk5cIAH9qsmyJzqrq/hzNM6OYV5wBJ+8dMGDMPAsW+96DR/oddpeii25eDZDmbcYWcwOSBxn4CaCCKxdtmyVAYm5m6XkXKtxTmO1ihdR8b7MNsXMH3gpajx/MjVPN72cpgO5CH7HfTY1bq3hsLdZzRKNhHfzbs97xUZdc9jgZUrANymFkfcU0/oWC/0DsmCszzmT+CEQiIsdsGSiJiAli+/UIU+ghPuwdtNGpuH7LRx0ll8irTVboiM48XDfC324+vgCAq2R9MGSZBnNlUEmpUXGgbd2OLa/hfm1t/D8+lBsX+GM3k2OX9ErZdza/pHZ2co9gTda9LR+OoRy3+nwZagVaTuSeroDDKV0v96QNg0JK/bcaAdeuxNA+YLrelmM6ACBzrSphvpY4AR4S6ylThV8GRRV9U0vKactQwF8lFhUniDzr/pdAlRYZC+9ZFZ1ADUQzui28kcVUXSGymeskzp14V/n22O+n69LFJ+GGttVGh5duCIPCS5XyhgXIvTv6WTGQsNNKrO4n7l7N9tn9D8mdlQLvWBFXA7VJdnG99KMZtDzsqv/efZUmEDgPObi6qg8u+Zki4WsgQ2b05Bpw1LVSMauUD/yQZ0ntxMBUVC
+ 5h//0qto
+ zkUbpa4se6z/VTuDjRMRPtJcBM0IvMoFxWcJXlkrfUZDDCuJuNw5+MxOEG7wkoiAJjzmG6XUcKKT4k9r6oh3giu7GCorIYm32xnCTuFegn1WL0YmyOiCPlmKp4QSoiJQzou99rSpU9AHeowcJiJOU0lsKfPNLWV33cMrjDpvG9Rg7eRTG0YfZate+6gRnyCKfKvAHzjPwR3m0l0MrZzbGHMrynF5kBgz8ID7+FxTQ2Q16Y5PvGGG7MD3UkReGQCeyDebb7Np7J6/ogA6Euk4VBv8KHbW1z9c2XkEuWZKSXkQ0ztpkZgFdUvsqaI4oLFJ89FZZaHYEZsvE4qvH7d+LOMxP5aX5PBZs/wKwvmBbJ2eqtdxPR7PPwFCHj/AcjCC8gFMxSInEuMYUHWbCrSUjkVYiPW4al+JqUr89D1jW3UtCfEhI4mYMcU342gIAruSPxwmh9jWg1sSI6K9n412PYG1d1iHXtKMLgluDZK7wcf9RAxYBuqer9BYpVCAizztAtPU6QU3sjpjiSBB1GOz37j+iPw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -138,79 +138,58 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The early sparse-vmemmap page-table path allocates one base page at
-every level. Architectures whose intermediate tables occupy a
-higher-order allocation cannot use this path even when they provide
-initialization hooks.
+The pre-slab KASAN shadow population path allocates one base page for
+every intermediate page table. This does not follow the generic
+page-table contract for architectures whose tables occupy a
+higher-order allocation.
 
-Pass the required order to vmemmap_pgtable_alloc(), use it for the
-allocation size and alignment, and initialize P4D tables like the lower
-levels. Runtime allocation continues to use the standard page-table
-allocators once slab is available.
+Allocate PMD, PUD and P4D tables using their respective orders and
+initialize new P4D tables like the lower levels. Architectures with
+order-zero tables retain the existing behavior.
 
 Signed-off-by: Muchun Song <songmuchun@bytedance.com>
 ---
- mm/sparse-vmemmap.c | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+ mm/kasan/init.c | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/mm/sparse-vmemmap.c b/mm/sparse-vmemmap.c
-index 7c41b751cc03..310951f4ff3e 100644
---- a/mm/sparse-vmemmap.c
-+++ b/mm/sparse-vmemmap.c
-@@ -317,12 +317,11 @@ static __meminit int vmemmap_pte_populate(pte_t *pte, unsigned long addr,
- 	return 0;
- }
- 
--static __ref void *vmemmap_pgtable_alloc(int node)
-+static __ref void *vmemmap_pgtable_alloc(unsigned int order, int node)
- {
--	void *pgtable = memblock_alloc_try_nid(PAGE_SIZE, PAGE_SIZE,
--					       __pa(MAX_DMA_ADDRESS),
--					       MEMBLOCK_ALLOC_NOLEAKTRACE,
--					       node);
-+	phys_addr_t size = PAGE_SIZE << order;
-+	void *pgtable = memblock_alloc_try_nid(size, size, __pa(MAX_DMA_ADDRESS),
-+					       MEMBLOCK_ALLOC_NOLEAKTRACE, node);
- 	if (!pgtable)
- 		panic("Failed to allocate page table for vmemmap\n");
- 
-@@ -335,7 +334,7 @@ static __meminit pte_t *vmemmap_pmd_populate(pmd_t *pmd, unsigned long addr, int
- 		return pte_alloc_kernel(pmd, addr);
- 
- 	if (pmd_none(*pmd)) {
--		pte_t *pte = vmemmap_pgtable_alloc(node);
-+		pte_t *pte = vmemmap_pgtable_alloc(0, node);
- 
- 		kernel_pte_init(pte);
- 		pmd_populate_kernel(&init_mm, pmd, pte);
-@@ -354,7 +353,7 @@ static __meminit pmd_t *vmemmap_pud_populate(pud_t *pud, unsigned long addr, int
- 			if (!pmd)
- 				return NULL;
- 		} else {
--			pmd = vmemmap_pgtable_alloc(node);
-+			pmd = vmemmap_pgtable_alloc(PMD_TABLE_ORDER, node);
- 			pmd_init(pmd);
+diff --git a/mm/kasan/init.c b/mm/kasan/init.c
+index 66a883887987..20eb8797455b 100644
+--- a/mm/kasan/init.c
++++ b/mm/kasan/init.c
+@@ -168,7 +168,8 @@ static int __ref zero_pud_populate(p4d_t *p4d, unsigned long addr,
+ 				if (!p)
+ 					return -ENOMEM;
+ 			} else {
+-				p = early_alloc(PAGE_SIZE, NUMA_NO_NODE);
++				p = early_alloc(PAGE_SIZE << PMD_TABLE_ORDER,
++						NUMA_NO_NODE);
+ 				pmd_init(p);
+ 				pud_populate(&init_mm, pud, p);
+ 			}
+@@ -210,7 +211,8 @@ static int __ref zero_p4d_populate(pgd_t *pgd, unsigned long addr,
+ 				if (!p)
+ 					return -ENOMEM;
+ 			} else {
+-				p = early_alloc(PAGE_SIZE, NUMA_NO_NODE);
++				p = early_alloc(PAGE_SIZE << PUD_TABLE_ORDER,
++						NUMA_NO_NODE);
+ 				pud_init(p);
+ 				p4d_populate_kernel(addr, p4d, p);
+ 			}
+@@ -271,8 +273,11 @@ int __ref kasan_populate_early_shadow(const void *shadow_start,
+ 				if (!p4d_alloc(&init_mm, pgd, addr))
+ 					return -ENOMEM;
+ 			} else {
+-				pgd_populate_kernel(addr, pgd,
+-					early_alloc(PAGE_SIZE, NUMA_NO_NODE));
++				p4d_t *p4d = early_alloc(PAGE_SIZE << P4D_TABLE_ORDER,
++							 NUMA_NO_NODE);
++
++				p4d_init(p4d);
++				pgd_populate_kernel(addr, pgd, p4d);
+ 			}
  		}
- 
-@@ -375,7 +374,7 @@ static __meminit pud_t *vmemmap_p4d_populate(p4d_t *p4d, unsigned long addr, int
- 			if (!pud)
- 				return NULL;
- 		} else {
--			pud = vmemmap_pgtable_alloc(node);
-+			pud = vmemmap_pgtable_alloc(PUD_TABLE_ORDER, node);
- 			pud_init(pud);
- 		}
- 
-@@ -396,7 +395,8 @@ static __meminit p4d_t *vmemmap_pgd_populate(pgd_t *pgd, unsigned long addr, int
- 			if (!p4d)
- 				return NULL;
- 		} else {
--			p4d = vmemmap_pgtable_alloc(node);
-+			p4d = vmemmap_pgtable_alloc(P4D_TABLE_ORDER, node);
-+			p4d_init(p4d);
- 		}
- 
- 		smp_wmb(); /* See comment in pmd_install(). */
+ 		zero_p4d_populate(pgd, addr, next);
 -- 
 2.54.0
 
