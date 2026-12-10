@@ -1,92 +1,125 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D3094606A31A
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 02:14:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8E55B606A323
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 02:15:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PhhD5v5c
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=S9Fia0vi
 Received: by kanga.kvack.org (Postfix)
-	id D648E6B061A; Wed,  9 Dec 2026 21:13:56 -0500 (EST)
+	id 1F78A6B061B; Wed,  9 Dec 2026 21:15:55 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D160B6B061B; Wed,  9 Dec 2026 21:13:56 -0500 (EST)
+	id 1A81A6B061D; Wed,  9 Dec 2026 21:15:55 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C52B66B061C; Wed,  9 Dec 2026 21:13:56 -0500 (EST)
+	id 0E51A6B061E; Wed,  9 Dec 2026 21:15:55 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id A32146B061A
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 21:13:56 -0500 (EST)
-Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 240831A05C9
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 02:13:56 +0000 (UTC)
-X-FDA: 85526452872.07.61C819A
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf08.hostedemail.com (Postfix) with ESMTP id 77AFA160008
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 02:13:54 +0000 (UTC)
-Authentication-Results: imf08.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=PhhD5v5c;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf08.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id DAD9E6B061B
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 21:15:54 -0500 (EST)
+Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 609991405CD
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 02:15:54 +0000 (UTC)
+X-FDA: 85526457828.23.37E8683
+Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
+	by imf21.hostedemail.com (Postfix) with ESMTP id 794BB1C0004
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 02:15:52 +0000 (UTC)
+Authentication-Results: imf21.hostedemail.com;
+	dkim=pass header.d=chromium.org header.s=google header.b=S9Fia0vi;
+	spf=pass (imf21.hostedemail.com: domain of senozhatsky@chromium.org designates 209.85.214.177 as permitted sender) smtp.mailfrom=senozhatsky@chromium.org;
+	dmarc=pass (policy=none) header.from=chromium.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796868834;
-	b=JIC4LgQUN2gb4+TPdCXakRy0liVAgH3PyoK7YwN1EEKZf/WXAe1ehanwX8LVEXgz6x1QlV
-	gAWppd4pM7LutfjuZqoyvl/YaV9Y8HCmIzKhA+YXuadCFLxYy4tEJX39dPU8+I8drzzCYE
-	SLAuq+24P32Jl8dlZYCT8sYRA6/2beo=
+	t=1796868952;
+	b=3IfzdC/Q1cXKrFN0j457oUGOSw+VNT1cjr5lhZ31XiDsKjQfR1kqDZad2b19lmlcsMRO1t
+	eNcIBOXIS/NQ74UytpDg8USHCNLy/sCJfcNeXfMD+mHQwBzAjaDnzYJs1M0tfH6lQytMY8
+	tzWvbxS/ZwZMjtIUyhu76f5tEhnoR3s=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796868834;
+	s=arc-20220608; t=1796868952;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=WLxznVP6tA3p6iRW8fs4dlCaKYjjQvTZ0679n9JZhmI=;
-	b=pm+FqEzGReFXIQ7g6jHd3o4K3qkauBbFqdUTqtH+vsUbAGAMce3i/y3maUKB3sBXa/EpUJ
-	2me4X+Uvc7M7FVdHEztziV4YQojF8WBmr3EBtfD49GrXdQT7a/fFS8po90EKJPrHijtt3m
-	Zr6/kdN42ywzLlNcu0Y5QVP+eTHeKsA=
+	bh=Hh4qHvqExYGPgeGJ/7atbt5a3FN6+emwTB9bgrT6AxY=;
+	b=jD+CB6jD/KpfJQR0ffA0GKh7rjw3QKHCqMcQcyu9lqMj2PKsb/cIIIZmyA80B3yZOa7C5t
+	lLJznHR6683Tms91lYZ7e2M3LlLipV39goGw3rQLyvxN/jRupLViLApnm+VJs8UCa1Ktnp
+	0L/FzTaWXTBMt3mRzGSDaXJcW/6K3gs=
 ARC-Authentication-Results: i=1;
-	imf08.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=PhhD5v5c;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf08.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id A818140E58;
-	Thu, 10 Dec 2026 02:13:53 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 617C61F00936;
-	Thu, 10 Dec 2026 02:13:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796868833;
-	bh=WLxznVP6tA3p6iRW8fs4dlCaKYjjQvTZ0679n9JZhmI=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PhhD5v5c/zD1KCmi1IITlP4v69bEP6JjBSbXUazMucQ2o5dHwWGJtdnm2J3TiSR3S
-	 q7qzm4lHQxmqih9tl7wBjnRU+iFipWjxRAKXZpfzIa/9nIW/ze6WZd1wAV8QmmGRTg
-	 GGjqYDaOW7enXOXaJRVF3+rUBKRW9EeZoG/+XWSjPp7SpNeg9YZz9v/fPTt6POxoN/
-	 LK8piMbHBtsTzfuC5ZkivsYalJUVZ1iHgPRp15QUyFsKqdXS+wSiGolAzrdFc41+iA
-	 mXsdx213DnUOUnsBt92itAvdRUOifbKs7PjD9/0fDQTmGUO4hKbqwcf3h+WhAb3sBu
-	 0Kjr2cN9HtBrA==
-From: SJ Park <sj@kernel.org>
-To: Guilherme Pinto Barros <bxrrosbusiness@gmail.com>
-Cc: SJ Park <sj@kernel.org>,
-	Krishna Iyer <kiyer@crusoe.ai>,
-	damon@lists.linux.dev,
-	linux-mm@kvack.org
-Subject: Re: mm/damon: CPU TLB hides THP accesses (damon-tests THP 'always' case)
-Date: Wed,  9 Dec 2026 18:13:40 -0800
-Message-ID: <20261210021341.94285-1-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261209192616.314864-1-bxrrosbusiness@gmail.com>
-References: 
+	imf21.hostedemail.com;
+	dkim=pass header.d=chromium.org header.s=google header.b=S9Fia0vi;
+	spf=pass (imf21.hostedemail.com: domain of senozhatsky@chromium.org designates 209.85.214.177 as permitted sender) smtp.mailfrom=senozhatsky@chromium.org;
+	dmarc=pass (policy=none) header.from=chromium.org
+Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f0481b35c9so11815275ad.0
+        for <linux-mm@kvack.org>; Wed, 09 Dec 2026 18:15:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chromium.org; s=google; t=1796868951; x=1797473751; darn=kvack.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Hh4qHvqExYGPgeGJ/7atbt5a3FN6+emwTB9bgrT6AxY=;
+        b=S9Fia0vij7R5xPEUW7hlmOvGppQce1Aaf2HXjfY1+8ZBCHN0ihrqX4SqhyQ0rQxotE
+         WJUQ+isrVhw6K+50fcLjElzr1fO5NjONLkYrtB2hvDKt9XbGuxqrKE3CXzG6fL5tvb6h
+         r4+Pqp994nZJALoZFa2cnt6YlEbezNZ/0HYw8=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796868951; x=1797473751;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Hh4qHvqExYGPgeGJ/7atbt5a3FN6+emwTB9bgrT6AxY=;
+        b=jKkj0BiiqD+1RTm3In3PKFat/F74qWFXlt6XhsIbt5+87/00L/lFPQ4EwYfNgwTryd
+         0sJq75e/RS1F/8VCWfSKtA7WGq7k9en8qQJZNW1Gt6E3nbCXuSzeTIRaiEaaAzS+OHBp
+         OpwwZOJv6ES6m8HxvVKDeWWGIr05iIjoJ1tBsl0qcrVbDTye2a+yuLIrQKnXeuuWnmws
+         izCvPGpccvs/8Zq3rYkbkwMRH+AL59y2devlNOWYrIyrWZl4l2wUjViWx1y0XBomyNyr
+         xfo3MTGlddtZlqDQhtpBRMC/nR3gE3xs3UgnkSCCNhc93zw67EvS8w2f822suc4tM9/x
+         5E9A==
+X-Forwarded-Encrypted: i=1; AL+hErEW47GA6D1rGkGdX+08d6VX8VXxYr4D9B/6FTjG+g1a27spTbN/Cj0Tw3wPi7UvdPAMwVSQh7uyFw==@kvack.org
+X-Gm-Message-State: AB4q+uG+R7bhThOlL8dKa9epymoevaAn/MEvgKeZLvyznEyJt2xxnd2A
+	j3Imu+uQn4Omk+hE726kxwJKWVPnbyX+8nrAdgv1yeZUv4YVQJZ6xlZTIKCU9768AA==
+X-Gm-Gg: AZFdTZeasjj+Id0d1y3X2z9+/iJ/zQ5yRnCM6mI7pja7XTFmcLihsjl1Fhos9fw9ANa
+	kYXAO+Hbu86zQcKNWlhuKoEuSdlV15wY/coJLGcd5+4T0RsXSjJrd6ldvHApUHm6OXifqnYNQpe
+	F04opQ6t4XeO1sCyG+n9OE1LlJMMou9du5s2dg58tRZX383QXWs9/Zt92WV3C+SO7QJw1oLE4Ua
+	hv/+3Mvl0AoC3T5UZnwto66+F8iAbMW58pnn3MzL83r2LRmrP7cMv5I7zUQdLJVRmYhLUV56o9l
+	FlHg2f5HDmr/nJbAQTFhztLyHIcntnkWWLms5VIn8ID5FhKQzKJk8pUTiEAVq4rzvS/doecjh49
+	iovFyYyi8mTMKoYiBmpYDMzjHmU/Oe/bF6yzu89bCKnv0M5h8gdZrx8ex2Xc5uizWpKRiiiWVD1
+	CklYZqfYcTWArKNuajJNPsOWjw90l0lW8GPuZAQtCV4TR0jG5HaznZkbFyT/Di4jwvxaeejfTH6
+	QuH1lmg8hY3V9hiX68kJYrelUNGfAWFUoZG6VJMLY0Moq6rxZnxc2P6vGGpLZh5OtwFt2dWxxwq
+	sP2kH5te8XrUNv81q6hYdUmlRHlA8aPoe7q7jIDdP/3Sfqdu8Dqi7S9Ptg7CCoHuKeNepQ==
+X-Received: by 2002:a17:903:388d:b0:2f0:3e5f:2a18 with SMTP id d9443c01a7336-2f42c549fa1mr41775025ad.39.1796868951327;
+        Wed, 09 Dec 2026 18:15:51 -0800 (PST)
+Received: from google.com ([2a00:79e0:2031:6:663e:40c4:ebf5:bc47])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3f0edasm27614435ad.55.2026.12.09.18.15.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 18:15:50 -0800 (PST)
+Date: Thu, 10 Dec 2026 11:15:45 +0900
+From: Sergey Senozhatsky <senozhatsky@chromium.org>
+To: Nanzhe Zhao <nzzhao.sigma@gmail.com>
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, Yosry Ahmed <yosry@kernel.org>, Nhat Pham <nphamcs@gmail.com>, 
+	Barry Song <baohua@kernel.org>, Brian Geffon <bgeffon@google.com>, 
+	Minchan Kim <minchan@kernel.org>, Richard Chang <richardycc@google.com>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Chengming Zhou <chengming.zhou@linux.dev>, 
+	Xueyuan Chen <xueyuan.chen21@gmail.com>, Xueyuan Chen <xueyuan.chen@vivo.com>, 
+	Chris Wiseman <chriswiseman@google.com>, linux-kernel@vger.kernel.org, linux-block@vger.kernel.org, 
+	linux-mm@kvack.org, Nanzhe Zhao <nzzhao@126.com>
+Subject: Re: [RFC PATCH v4 5/5] zsmalloc: back off deferred compaction on
+ no-op runs
+Message-ID: <axoJq9JDtTD0GraY@google.com>
+References: <20261209064551.1637354-6-senozhatsky@chromium.org>
+ <20261209132432.2367261-1-nzzhao.sigma@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Stat-Signature: wgr6pa7ao4cgzazgunm9ty9ddhesnuk5
-X-Spam-Status: No, score=-9.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209132432.2367261-1-nzzhao.sigma@gmail.com>
+X-Stat-Signature: kuq94yo6z3edpcn1n5z4axpdso6qewon
 X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 77AFA160008
-X-HE-Tag: 1796868834-239742
-X-HE-Meta: U2FsdGVkX1/Ox1ViJKTqmUNgE6xQ7EQRVJ5ZW5vVt9VBCbadbgqFyu8qaRDmDktGkOhNeXii3hJ/ZkzyFl/NsvQSy+l4YnnyKpcUIwMDiNeeLzWWL0SMh+Vzr4Vb+Q+TCtjw+jYlx43xlDo7ML4pFIry+TU4iKp7M+H3zbfZi5PRvLuVFCbXlH/A5H6JJZPU5DE7drT/bw0kdecEu2bGdHGsCbVyfHIGh0jZ97NkyJMW7ZBZuw2UTuClgPI8jU/7jBfLDmqPeMM4a6y0T2wS3uoLk6BwccQXrYRGWzYHw2eXK9qo1PPXnl5d6107frYmlRNeAC+vg7TQzHMgUgRvNjVTSh873pwUAttAK3E2K6Wxm4nXGwmWPUigj1Oj0TYvlcI4ZWgl8P5zsCJ2yrt9oIjRDJRtvM1vZS8KDZ+8Slp7nx3uibxDJs3NdHsSNJGjLd4sE3d9+a3UEu733SQKZClPgFt8jptszaoS5ktKjb1irr+pNf3867r/nzPYt6tsioJq5e9y1084HmRJV5S3jn7a5LcvdXTxXKVBDXDn/DNHcTkVacn7IFFnilyXp1dMVXRge2dth4oyBV7ESdIXyabno6na2nXQqnj2vp8LMIddCGCWZu+ZHLqYtvSjxKHtxJBasiufntwG3hGlwV53yDV9UFI/22TDFn+Mz2Z9ixVbj5Bgc5v1GUfQBs2+U6r3TxxFWwwB+QJnBRs/whNpKCm034BPIRbPz3fwJuvHkhqzyqwB4+R+H2HYNB839hujgI39wotAqM6RZDoo4WRf26fmWrs39re0wjUvDftSUo/XtZfXSgR0lfFUwRQGOgawiuhm5Hyibd0UWTjkjW62+NjRObiqdC+2JtypVyE1bMU2MLjt4PD2PDmMucbUYXZYz+5dwcRwS2nL0DbFiqv3XKVdxfukw0AqHb0zDzw+sKTZ9LdFPsyE8OzyuTR5EAE5/24xGhesY3kqcgWW7v6
- nAGdMVBp
- JYMTKnd7NCPTdKLooKxoOpx1s0JxL+FwPil4oMe5tgT/jNUY6R7t/FDQtz4ik54ILw+ATI6R7s8jFbn/zPM19Ow5XhmFdFAZmBKQktuvEGc5+bZv/twrlda5CSHyoCu/ZZGAC5cqW1FqMMuC9YbjxNd5IJGrc67/1pbuILbbkwPnmiXV2y3Lbupik3NxdD48EfNDQlVL1Sz8PZmnRurQcurlIcRTHOcRpmyq2OY8w/D8iwj2ZjyGQHVD2aSe68WfdYYs3IJyCTTWc+Kgm1brv8wXYAFH19RaluPvMI5ty+z4zogcSizehzKu89GyM1rBgA3Iit61LMjvYQ+/y45IeikGLEFT67XkGbBYUMYSjz3qD1Zvl0n1BAyz5vKu/FIyeegYsCsOgEJ1rrRoNqijWxMA3SyEP5iPhJuV851d0xSjJd50wZqMdpYHxD1kTKIf1xaC/04QqjYx/JPeDRUuE4i76SpMAMi79iBqXUEhlhR5y9S2LOULH/AG6OuCtT8ph4XUQFEME5rDQGjOuDSMXfH3+02Mh7Pe9buFeyKDBvbHoh6GLWBkp2oRoYg==
+X-Rspamd-Queue-Id: 794BB1C0004
+X-Rspamd-Server: rspam09
+X-Spam-Status: No, score=-3.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,FSL_HELO_FAKE,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1796868952-502585
+X-HE-Meta: U2FsdGVkX1+HQIP5zoRajJ0DgV5XpWODVkLWHG3cp1iJlzw1uhQGhlxNxeL00zf8NeAXJijF9fcpUo6AX6bPBYENwce/gXPvSv335fnN+/NEF55zkZfOWkDzBhc9kyti/brtZ/L/FfYA5/9BgpJz+hcPbBRbsKcB51XJoYiLdjnk5ub+qrZZaobC7tRPLyX/C6wjABPV/W8QNiad4bRSezEfpiI5ftpt4vmqDM5XeupVQzFg8dTwLErHEi6uhFao/nLe0gZdrV1TLbHc9nkPndgWuvsLQcVXtQE4DhhUgFJhq9S5/8YUMh6dpH3RBGVNe9nLaQUa/EI1xYwIRsv7fo+WjQbhOEuwHzB8HStcBdgSufeUYoXeNuP1yco1imeE+quJwd1G4zQ5FElcMM2/jhYVNMV7uvf/E3d3OyNdHie71VXWRyScDk+4GY4bgBDftaZ5UlHZypZbJyIFAvl8TpgvgLbhDBcW6nzoFUNQaOgfLmdQYQzwE4wMCAD2Pn/47ugx38odfU1IkqtI6+wFT/3iiY0cCyTcO7tSXdIqfis6KBTjK0Q3LjCeV0ZWwm/Vx4E6TZ07Eq5p85c/LqojZRKK5WYncbpBUCR8pYYI0REHzAjnXGdqhtmx8ujIYmX6scwIeTYnz6rxf9Ckqe4E/1jGniTmmVF8z6YqKRGrz+DUi1AOYoaDQzEKY9pTdd6DtfrxIHOclEh5u/uJv3Frz72pEm9Zybzh+35Q3rzHt/WfGaCdfPO37xRM34NYCmAMs/Pg1tfXxeL7HeVHHUuisBRgsjyC4m65Y+dYvDA8juwiRzMQZ2fI2G5JTE16ma+LevOxN+1eCLTHmpYUlEDpEZiKsKgC7fQqfkjiCoBa8eANwwsEjtsBKnSdrxo98w1AC7QiFsBkySOKz9cZUPKsXw+rTobhuiNQPvtmBQk8UYxIY9WLN2me/xfCeJy12S4UYfMkjCp6GS6GZpnFc0Q
+ LvNPeRVH
+ E3uS+qPwq7TPSlAGNDiE965ZSjPV8D8S8eh4QLCiMa/KzKzfBlQlnJA+M10izpGkA6p410wHJzWPLzT66tvtYcPjMzTMvvgbZY+B13IdnuFkjOHWKdft2AZ2h8he4fQ06YICQdvKSZ/j1dsP5gbs+DhbBOGCrJ133hBNbbb7eDgzyvsGf4AREhZmx2cF2arAs2l2L8bxNg/HbhsVk5v31gKvUfT5L7XWnP67+4Mx/OMB6xpH33OTHrJwZIanNO0SgV9kGGt20XODUsD2AMv0vbHDz3N/35Is9hBJF3TWG61P5dzcyu75CDn6j2JxWDRPZ05P2mQTuuNDSq0zk3Vd6h28XniS4Z5R0lfmfW9kn7js8O+vyOaHXNgM0S9mCtxaboop6WNb4VYWVTo/37ei8HnHZ+9r5HcY18un1c4F4uoKPZ1UFoBoSh0rePkiIToTBlyE2dXdOJh2AU7A915oAhCHBZW4WcSAC5d8EnLTwBCjxEd2K3bvYHHR2kAQP7sjCETk6ci+gFNxs9zU+ALb3xbOoKlN3U+5Rv8PKU5F/TTArNA9iLIjlorgaXURqrtapi4XlR2PJPjuIeaUZn3FMgHqwnlQWC2DPQEw7YvwXqPtYoyV28bFisGlpKoU+rBC/9QrxlaTyVPpB4uQq5/WZ4vK6YpghpaEyhA7yGJQffX9cYAU=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -95,85 +128,64 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Guilherme,
-
-On Wed,  9 Dec 2026 19:25:45 +0000 Guilherme Pinto Barros <bxrrosbusiness@gmail.com> wrote:
-
-> Hi SJ,
+On (26/12/09 21:24), Nanzhe Zhao wrote:
+> Hi Sergey,
 > 
-> On the hugetlb series you asked what the real impact of the TLB issue
-> is [1], and the 'aging_flush' half was deferred until there is more
-> data [2].  You also mentioned that similar reports mostly came from
-> small test workloads on large systems.  What I measured on an ordinary
-> laptop is such a case too, but with THP "small" means up to ~1 GiB
-> here.
+> > 	pages_to_free = zs_pool_can_compact(pool);
+> > 	if ((u64)pages_to_free * 100 < (u64)total_pages * threshold)
+> > 		goto out;
 > 
-> TL;DR: the THP 'always' case of damon-tests' masim-record.sh (disabled
-> in 93dd611) gets 0 MB where ~10 MB is expected, because the hot
-> translations stay in the CPU TLB and the accessed bit is not set
-> again.  A one-line change that flushes the CPU TLB for THP brings it
-> back to ~12.7 MB, inside the test's range.  On this machine up to
-> ~1 GiB of hot THP memory looks idle to DAMON this way (with 4 KiB
-> pages, somewhere between 4 and 16 MiB).  aging_flush only flushes
-> secondary MMU TLBs [3], so as far as I can read the code it would not
-> change this.
-[...]
-> How much hot memory can hide in the TLB
-> =======================================
+> I retested this on Pixel 6 with a shorter workload than our initial test
+> on Chris's standalone shrinker removal patch [2] (using the same workload
+> as in my previous v1 email [1]).
 > 
-> On bare metal, a test program keeps writing one byte in every 4 KiB
-> page of N MiB in a loop, pinned to a P-core (one pass over 1 GiB takes
-> ~4 ms).  DAMON vaddr monitors it via sysfs with sample 100 ms, aggr
-> 2 s and min 1000 regions, so the right answer is 20/20 everywhere.
-> Size-weighted average nr_accesses:
+> The delay here still quickly climbs to the 80s ceiling. I compared three
+> setups across 5 runs each (zram 8G, threshold 5%):
+> 1. Baseline without this series applied (shrinker intact)
+> 2. v4 without backoff when below threshold (forcing next_shift = 0, fixed 5s)
+> 3. v4 default (dynamic delay, 5s-80s)
 > 
->     size      4 KiB pages    THP
->     1 MiB     0/20
->     4 MiB     0/20
->     16 MiB    18/20
->     64 MiB    19/20
->     1 GiB     19/20          0/20
->     2 GiB                    18/20
->     4 GiB                    17/20
->     8 GiB                    18/20
-[...]
-
-Thank you for sharing these details!
-
+> Wasted memory (mem_used_total - compr_data_size) across 5 runs
+> (values are mean with min - max in parentheses):
 > 
+> Metric                                Baseline (shrinker)     v4 (fixed 5s)           v4 default (5s-80s)
+> ---------------------------------------------------------------------------------------------------------
+> Wasted mean (MiB)                     33.1 (28.6 - 39.5)      40.4 (35.9 - 45.7)      72.7 (61.0 - 80.7)
+> Wasted P90 (MiB)                      53.0 (44.7 - 59.3)      73.6 (65.1 - 84.1)      195.1 (138.0 - 268.5)
+> Wasted P99 (MiB)                      182.7 (104.4 - 259.6)   179.7 (169.6 - 200.6)   339.0 (272.5 - 382.8)
+> Time waste > 100 MiB (% of run time)  1.9% (0.1% - 3.7%)      2.9% (2.3% - 4.5%)      19.5% (15.9% - 21.3%)
+> Time waste > 100 MiB (seconds)        13.5s (1.1s - 25.7s)    20.7s (16.6s - 31.4s)   139.0s (114.4s - 155.2s)
 > 
-> Questions
-> =========
+> Once we stop increasing the shift when below the threshold, the tail memory
+> waste immediately drops back to the baseline range.
 > 
-> SJ, is this what 93dd611 means by "On some systems, enabling THP makes
-> the error rate of masim test too big"?
+> Here I ask the same [1]:
+> 
+> 1. Is increasing the delay every time the threshold is not met a bit too
+> aggressive?
 
-Yes, this is the reason why I disabled THP while running the test.
+Will tweak this in the next code drop.  I probably will just dump a big diff,
+as a reply, don't want it to become a v5 before we get some confirmation that
+we are on the right track.
 
-> I get 0 MB both on bare metal
-> and in the VM, so a wider range would not help.
+There are a few other things to consider.  The queuing happens based on
+current's class compaction status, while the compaction work attempts
+to compact all classes.  There are trade-offs, we cannot check the
+entire pool's compaction status on every free.  Need to find the right
+balance between the two.
 
-But DAMON show some access after the program access >=2GiB memory?
+> 2. Is it possible to keep a pool-wide atomic_long_t pages_wasted, which tracks
+> how many pages compaction could free across all size classes? It would be
+> updated in zs_malloc(), zs_free() and zspage free, and zs_free() could then
+> check the pool-wide threshold directly, instead of looking only at the class
+> being freed. One possible downside is the extra shared atomic access on the
+> zs_free() path, which might cause cache-line contention. Any thoughts on this
+> direction?
 
-> If the tlb_flush
-> preparation action you suggested in [1] happens, maybe the THP case
-> could come back as a test for it.
+I'd very much prefer to avoid a global atomic counter.  We just landed a
+ptach to zram that did exactly opposite - moved global atomics to pCPU
+[1].  As soon as we land pool global atomic Barry and Hongfeng will
+start knocking on our doors ;)
 
-Yes, I believe that [1] could be one of the ways to make the test more
-stabilized.
-
-Nonetheless, the user_report [2] might also be able to be used to make the test
-stable.  That is, we can modify the access generator program to submit
-user_report.  And setup testing DAMON to use report_made type probe filter.
-
-I'm planning to try both when I get some time later.
-
-[1] https://lore.kernel.org/20260830180411.103772-1-sj@kernel.org
-[2] https://patch.msgid.link/20261124153636.91854-21-sj@kernel.org
-
-
-Thanks,
-SJ
-
-[...]
+[1] https://lore.kernel.org/linux-kernel/20261206052927.2499698-1-senozhatsky@chromium.org
 
