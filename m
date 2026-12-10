@@ -1,127 +1,90 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 998A9606A31D
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 18:24:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 355E5606A31A
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 18:25:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d1y1eAHA
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a2yHP5JB
 Received: by kanga.kvack.org (Postfix)
-	id 501EF6B091F; Thu, 10 Dec 2026 13:24:48 -0500 (EST)
+	id B45426B0921; Thu, 10 Dec 2026 13:25:26 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 4B2D66B0921; Thu, 10 Dec 2026 13:24:48 -0500 (EST)
+	id AF6946B0923; Thu, 10 Dec 2026 13:25:26 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 3A2E16B0922; Thu, 10 Dec 2026 13:24:48 -0500 (EST)
+	id A341C6B0924; Thu, 10 Dec 2026 13:25:26 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id C26956B091F
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 13:24:47 -0500 (EST)
-Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 589C41A079B
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 18:24:47 +0000 (UTC)
-X-FDA: 85528899414.15.7A2F3C7
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 734826B0921
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 13:25:26 -0500 (EST)
+Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id C88CB1207D5
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 18:25:21 +0000 (UTC)
+X-FDA: 85528900842.17.992611C
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf22.hostedemail.com (Postfix) with ESMTP id 4BADDC000C
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 18:24:45 +0000 (UTC)
+	by imf22.hostedemail.com (Postfix) with ESMTP id 3BE1AC000C
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 18:25:20 +0000 (UTC)
 Authentication-Results: imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=d1y1eAHA;
-	spf=pass (imf22.hostedemail.com: domain of yosry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=yosry@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=a2yHP5JB;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf22.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796927085;
-	b=HJn2YvKMljY3DcaQbsCFs5V1fIQY771VQaHrYeA3SJ3mWHwshW9jL28GoXFqPcNRzjLfrO
-	hwDN9cbMQrIzNHnm5VhD213YOUMlslMatOam1c4qhoBypGjcYB4cAsH8wxuntwwpPSUbQo
-	5yqybwTjbXR9PyMvh1/ETO6Uve51RJI=
+	t=1796927120;
+	b=NFa2yIE5SaynmIIBuoM8vmqJl9qvF0l24Yo//jpPDMrRxzf4iF4DsPy5TuA2P43efDXVnh
+	G2MlKxJjpgy3MXOyfBHlSiyuSZF5Nza46HSS7Vs/kDGDZVmGjTkh9nCk5z4GDK008HAiS2
+	un6MWeBlwOyY3YjlH6JKnd3A28px5s0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796927085;
+	s=arc-20220608; t=1796927120;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=tTdadvfhFh6oLOc/rI7NLNpYm3OykIzsvztUm8ZG4lY=;
-	b=eTK2NAjXKQppFrewbT61tt9Uz0SZ9hTb4hkzoZtd9S+7CQJ+mW0jBQMbOR9Swq7/q3/UiP
-	DtJncvXcEdZ9kV5NdjDARSIWqyYM3ZXdcAAeAjWHGINTGOFyuFFDsgm+LL6CT6P4shA8at
-	3vMZSDfuyFO4LC/XuZH0T1msV3JjJC0=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=27CtgjU2CeTvfKolDcirs4ttHX33a+weIMYhZJjL+xw=;
+	b=nfRnfsewb68qVjPEEtnh1EG1mN6+XsAl8bptpu9V4guW0SH1LVPKpoekN7/mTmHUbee9mn
+	GMKdxYrtKdLGiOgpGHlsjM/SyV0aAw4gAm2VD60CRTr3xAgKv0rUU3p2Nai3PcZdK3e+M5
+	jX2SY6iSMxPSo3ks+/IPJXhVuVw0144=
 ARC-Authentication-Results: i=1;
 	imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=d1y1eAHA;
-	spf=pass (imf22.hostedemail.com: domain of yosry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=yosry@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=a2yHP5JB;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf22.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 71F414248D
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 18:24:44 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 585881F0092B
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 18:24:44 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 8F47640B2A;
+	Thu, 10 Dec 2026 18:25:19 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44A131F0092B;
+	Thu, 10 Dec 2026 18:25:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796927084;
-	bh=tTdadvfhFh6oLOc/rI7NLNpYm3OykIzsvztUm8ZG4lY=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=d1y1eAHA9t7G3CC/isQi9HTnilfj4URv8JVVI0ke9I8xGUmpZWoknewNVSkc2PHMT
-	 Y8nE0njsA6AR33gGTOvTfaQ4R7LZp21UdUxpOiP/RFm0wuPpc5xqGluQQwS3wsXGm7
-	 eo0/iNGf5DEC4EywqZNRox+a99aJ60x4Ul3zi729yr7c0wMzudvtRR4XclYsAEP6GX
-	 vFZXIgEE4ohz3nwkoFSfWTLLWKd7A5lTBbZXCkvJ17B9C0rqVBfg8vITjIzjfagSey
-	 +0QgRSJC29ZuMzsjZ0vYEROGLk7RevQM4KMuwAw7q4N83zpJTy5zlNY9sLZ8fjhRG/
-	 NLLBLNgY56ZFQ==
-Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c5545be03b2so19983166b.3
-        for <linux-mm@kvack.org>; Thu, 10 Dec 2026 10:24:44 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHK/s671QyLPGACToJhX88/hUd1OcDn2CUYUBDCbJW7VcgVYZuK8G0hpm87PR7s76P89E9Rh9zVcA==@kvack.org
-X-Gm-Message-State: APuU4Z8GkgVoXEU86Rm2vHYiIoHJ2s/hFwlseuLH3SYsGW0VJbr46wFV
-	NQALsNmEHGF5XFhzYAFK8vdfQ4fMercUJ7cebmPd06oJvGeE3EWH8X2FheoTORKtdRpbxuqi1lM
-	eK+kORQ4+mLXZGFWFXypLDuVPtXXE+Tk=
-X-Received: by 2002:a17:907:7b8c:b0:c4c:eb16:4014 with SMTP id
- a640c23a62f3a-c55d0cd3cc9mr8420466b.1.1796927082551; Thu, 10 Dec 2026
- 10:24:42 -0800 (PST)
+	s=k20260515; t=1796927119;
+	bh=27CtgjU2CeTvfKolDcirs4ttHX33a+weIMYhZJjL+xw=;
+	h=From:To:Cc:Subject:Date;
+	b=a2yHP5JByz/TI0d/jmO/fpblhfKyQmXAICJzV4kNGKJdn9Wt/F4kfuJQKjWV64OVH
+	 RSRGqeyc9kiYmD2SAmAdFxi/XgCjQFK5G35GDOXEoMs2JVy3vjOMAU8ajQQcetV3Dl
+	 BlBRM5aZdp7cods66+WuRnG7hU27TgdUjtUwAj87BAR51e+rva0aIpBcuoYQwPcUgu
+	 F8791PuRhvhByTyzfeoZXm5NAS5DepnVZ7TE47YWMfdauASEf0HKTH0BAlxJP4PqE0
+	 toWpmDR6JnRvXaVSWP0VGB2iLHAO3UJ7wkvHGOXf+HUZunPIJFg21Q/uF5EXyI0xoY
+	 01D+HsGzA4bEQ==
+From: Mike Rapoport <rppt@kernel.org>
+To: David Hildenbrand <david@kernel.org>
+Cc: Mike Rapoport <rppt@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	linux-mm@kvack.org
+Subject: [GIT PULL] memblock: updates for 7.5-rc1
+Date: Thu, 10 Dec 2026 20:25:14 +0200
+Message-ID: <20261210-memblock-v7.5-rc1-62e8f885b1b7@rppt>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261201-cleanup-inactive-mm-maintainers-v1-0-a20c7610600e@kernel.org>
- <20261201-cleanup-inactive-mm-maintainers-v1-2-a20c7610600e@kernel.org>
- <axHNXbFRzigP0e5I@linux.dev> <axcDUOjhaLGK3-0c@gremlin> <7ia4cxrcizu4.fsf@castle.c.googlers.com>
- <axrj5JJbBDtYRdjU@tiehlicka> <axrlo3Bt1EnMX7gN@gremlin>
-In-Reply-To: <axrlo3Bt1EnMX7gN@gremlin>
-From: Yosry Ahmed <yosry@kernel.org>
-Date: Thu, 10 Dec 2026 10:24:30 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zPvLNp46K-6sgeBSLKcJctUOw_+UqSyA1HxWhQeGs1t9Q@mail.gmail.com>
-X-Gm-Features: Aa3M54pUR5VUKJ9ZcODEvido1ftaFs3QlS1itqcPxowgeSQ92_jfOgqTLWUktR8
-Message-ID: <CAO9r8zPvLNp46K-6sgeBSLKcJctUOw_+UqSyA1HxWhQeGs1t9Q@mail.gmail.com>
-Subject: Re: [PATCH 02/17] MAINTAINERS: remove inactive memcg maintainer
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: Michal Hocko <mhocko@suse.com>, Roman Gushchin <roman@kernel.org>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Andrew Morton <akpm@linux-foundation.org>, 
-	Miaohe Lin <linmiaohe@huawei.com>, Naoya Horiguchi <nao.horiguchi@gmail.com>, 
-	Mike Rapoport <rppt@kernel.org>, Pasha Tatashin <pasha.tatashin@soleen.com>, 
-	Pratyush Yadav <pratyush@kernel.org>, Alexander Graf <graf@amazon.com>, 
-	David Hildenbrand <david@kernel.org>, John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>, 
-	Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>, 
-	Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
-	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
-	Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Zi Yan <ziy@nvidia.com>, 
-	Matthew Brost <matthew.brost@intel.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
-	Byungchul Park <byungchul@sk.com>, Gregory Price <gourry@gourry.net>, 
-	Ying Huang <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>, 
-	David Rientjes <rientjes@google.com>, Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
-	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Chris Li <chrisl@kernel.org>, 
-	Kemeng Shi <shikemeng@huaweicloud.com>, Nhat Pham <nphamcs@gmail.com>, 
-	Youngjun Park <youngjun.park@lge.com>, "Liam R. Howlett" <liam@infradead.org>, 
-	Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
-	Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
-	Kiryl Shutsemau <kas@kernel.org>, Dennis Zhou <dennis@kernel.org>, Tejun Heo <tj@kernel.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Muchun Song <muchun.song@linux.dev>, 
-	Suren Baghdasaryan <surenb@google.com>, Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
-	Rik van Riel <riel@surriel.com>, Jason Gunthorpe <jgg@ziepe.ca>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-X-Stat-Signature: m5s8u5jzts5ywyzu75ajs7d47o4ztw4n
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 3BE1AC000C
+X-Stat-Signature: mzqbybgojreqo5g58m14iuymnu9ify6u
 X-Rspam-User:
-X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-24.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 4BADDC000C
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1796927085-502330
-X-HE-Meta: U2FsdGVkX1+AYHZhAwZUP401cV4aGWBYV+bcrTiI61xXHbVtZ7d1XuQ2Da6cOBR4MpY60xwzhbXF3YR9qRwYLbvrZ0p1fCK3nd1+4Vf4dNcXrzEF306YIcrEt+cLGdYPAH/mCis/8cH00FiEHyd0kbMEnyYni7tQ+ofHzyTuS6XOmwEr6RnMZy0EqFPNkrYeJXuyMHDHzXIypacF9sURsQ336jEPtUQFRtqiYweEb7OyIAkHCTCDQKKhsXLcQG0w5GfJ+K9bRi7mTDtDGtJrBSDbF5vyCTm6eUqIft7H/PY4llokYWdfaxWH7Os05E5isAQdWyCXvqiZbgjaUfawv0pVN8Wo2Ka6dZqj0LjEGxhMMX2k+r4i6uMq+V7xqPb3PeOKP9YXDPF4yZ921M0B5gDP+aHs/H4/xbg/qKsHPjrYd2Wc2KRGLhFjYT/ZwANYPFUQ+P3QARJ9QgGW+jFHa+TTvEbDSfMhGSn/1emx1MLoLX7e4XyOtTNQ29f7tKYqvCV36Kre2I9k51rntwklzEI1tGWzmpJmp6ARW9IjYFcGnyOHJkoB4VK+Bl4HldTcm4V6ZOFouXoMXxCLrjR7pEzp098mHKxpPUJ1UALFn/+egiB5olV1WOhuaZi3HhtVoeWFDEzGU5fDEePDf8izcN5TeCnNJh7h9oEoYyIeR+E8hi0lsIaLmaDg+BtS9Zq0kC77MfM9lRHCdTgnBdZLwh4tNyMEhLzQIaVXAehf6lzhRdBZ863COzkIi20UvpD68f61iNcCyVxMVwjkSnOy1cLSQfymVxtiecsiglv4rQyXocZxeTFswX34FyLiCgbuNCag2zEYlFA7YWlENsjbExoPu1kzc+lOuN0EhUjFO7Y8wOjpMdn7Uf4zzRAIe+LlDenyQlYt5VP1LPWJpuRuKHj67b0350HEDzT7iKOdnUlmIlGQ9byrmN2mW2s9weQDvAWLfWDNLNhLvbI4wua
- ePSN9Vz+
- 6wwePnoNWi/zM+AeUhBrkH021ItNmTQF3cXrOAek3JW8DmPQe0hT40NbkCjscfyZtZzsmBeti5+FK1Tizzl86C4shQYId4fdipv2/tIfUgdj0i9ZXdfh1PP5QfWZIYpGNbWlvU9KqyF/jv5pTWDrPtHzmVaspLGBA6JW3BbCklvM630Izs7D9+M1rjGHsBWFNcuEliqJ8ies+gyMJ6Kiy+jfJ/bTneOmJmVKznYyplqotufkZseA9QacMKc7Lrmg8jMIkqa0N2x0jcRNSenUsoCvHyJ+/YWr10tOIp0/JXiKGmtmMKTNFLC3l/lCGa/rt3bgnPxbfZR9JB9jKGz7+1QFiZSRdCZaZY8ackMTVWu1C5Lok6cF1aNp1jJ7w3lDmPmGGOchVdzldIA8MfGwowzW30nECBAx58INGJbQSmUZ2PuQ1T+ttTe5S0oOBacOVfcUpBXDrme9kkZgAnZ7FlPnZuUs1eE83n08qT7ACpQmbqHjYCerEsEIT6NjXv8r7zA1NhiGtW7GMkEsbsr3+Sa+8+Vvh8L3+N/wVAAafgRMO37SWKxTEf3VElPNwX32VusWbiGTJGAKBarI=
+	INCLUDES_PATCH,INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1796927120-333574
+X-HE-Meta: U2FsdGVkX19vpFGxdHysuyltJ66G6XDzMzzBU2oiYWWaBrnPNPw2Efn1OEoji1WXRqJxYhpN0hPGTXKeL3JanliyFw/Ff7uvCCidIsjyzpJU9/CHcPLdWQgUJAfS1rZgZD6naKctvK4m+vN6Nwn16cyj1rwy5ZrmPdUhQVx8F0gLPwLmcFM6g9uQft6qdyY3GcZF7ZDgOGo+rNK5VccShM0RaSMa2P2YFtB5+i55lPL8pTUz8y/aW6StU1Zx581oHAHDqmvkh8G4OEEU4tF8rmQdWc8RE+4RvnI7ezCVbhBhXZIqzlbXhAfhFPlF6aX7AfOfdfBR8AyfRrN/osSTAcgYI0mtYUdMqMGVYy0tA17BAAVuONh8lUv+L9bg9yI/ax+EIiksqln75EDGJd9pWHV9+mlKLBg3+C10Y5JgV+YyXQcBlofcXgrqzMDT7Bb9aOILrYemni5viKjj5whfkhSc0vK4y/kn7XsUQ7Yid+0YDfxJZDXsDwSiCs+kHk7+5MMkyMFEmelcmBPK+8al8qLBcPVpAPXMEejWemyIaVyfQ9XRJA6nATtTvfhyRRYyQyZiAB/Ovwj/cQI65KbU/5PgfBJQ4LAqPrSlPItmJSiY0qXexH0wvTg7efygChtj8421zZes3ZlITb9lEy2x8xPo8SA7BLfP0ADgQ9SnW9ClSqXh3Psu5ZdbG68TqltHFK1irdLGgFWhReTFykYHYR9DUYdoj1HpE13qWm7SS8MrvkADwcijRfvoUKCBEwdDhQyxp3axC5A75hXISPHVostuBjo02wArnp9y2JeQgzTWS+d65yQrL4kieFFhnUfrWxQHc/xpVH/WjdlRjVTrUAPYmamatLz+Xs27eUkpXvQdfsUJhTL5kPHPgpZqPw6X3fDZceDKaMTRs8elLt5CHTP2vasJCKNAqRzRNuiQMlT2OsBRJHZzb84sBP17r0WQTu0F9Kd3Z51Bju69x53
+ RNnoiBm9
+ fc40ZOBJIGCeHptuzNeOoO/RiO0DvznAj3ypM2fLFmXZCf7su+MV8J8ltvXjAOrUwYW+sjMRp+tRmls/HwrXugy7PDca4AprKS42Ntch3K0tgOzrg+OWhQHL+PcLLW4LQg0tkZin9PpX2YI8SgJouORj09BZxI0d+AunaJvgdmhOsgksHB2dGNGI79sRarQsRq5OvNDjlgS2IEuVbh+MnzUqU3h3J0wNMkHYw24JCMthUTJIrnsMJ43eSrNHFh8Jc6f1mKF9DHEF50Icj0VvmenBmEe5KxaPVHeTHaJzPrnZ2Vg7I/zCHIVCxibgY1mm7IuR6qy6TNazoV7gQmj4cJTgemdG1lIEYGBZwZ8NGZashcZaP0/JCpAOXgNOAUajE8195HnRz1HJ7E6T91j+yJBI/guE0KN+gAaNOF4usi0GOfBTHZHSrUjAiUafQvki3V81lUcs9ssMmfhJ8WBtQrh0moVogtI9+vnpKvoUESl6I7peXJrPO79gSLP7pQaLMCPFW
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -130,34 +93,77 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> > That being said, I do back up Roman as a co-maintainer and I am not a
-> > huge fan of stats based nominations and more imporatantly
-> > de-nominations. Stats might be good to start discussion but it should be
-> > a personal decision of anybody involved.
->
-> The problem is, if it comes down to personal decision only, that's the same
-> as saying an M: entry is for life, and at that point it stops being
-> meaningful.
->
-> I think establishing that maintainers are at least minimally active during
-> a year is a sensible minimum, and stats are the fairest way of doing that.
->
-> And nothing prevents somebody who finds more bandwidth from being
-> reinstated as maintainer in any case.
+Hi David,
 
-FWIW, I agree with Michal here. We can certainly use stats to start a
-discussion, but I don't think it should be the ultimate decider. It
-should be the people maintaining/working in the area, who probably
-have a lot more context about why certain people could be inactive.
+The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 
-Yes, maintainers can be reinstated, but it might feel like an uphill
-battle that isn't worth it for a lot of people. If someone has to step
-away for a while and then have capacity again, it might be
-discouraging (or just not worth it) to have to fight their way back.
-It's easy to lose people this way.
+  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
 
-Not saying maintainers should be for life, but that people should talk
-about it and decide, not solely based on the stats.
+are available in the Git repository at:
 
-Just my 2c.
+  https://git.kernel.org/pub/scm/linux/kernel/git/mm/memblock.git tags/memblock-v7.5-rc1
+
+for you to fetch changes up to ac7c811188aff9c65e9ae64d876a5a7146e26fa2:
+
+  mm/mm_init: don't shrink large system hash tables below low_limit (2026-12-07 17:52:39 +0200)
+
+----------------------------------------------------------------
+memblock: updates for 7.5-rc1
+
+Non-urgent fixes:
+
+* Make alloc_large_system_hash() respect the caller's low_limit when it
+  retries a failed boot-time allocation with smaller tables. UDP and TCP
+  rely on that limit, and smaller tables lead to memory corruption. The
+  kernel now panics if it cannot allocate at least low_limit entries
+* On a KHO boot, fail reserve_mem for regions that cannot be restored
+  from the previous kernel instead of allocating new ones
+* Avoid overflow in kernelcore= and movablecore= percentage calculations
+  that resulted in wrong zone boundaries on 32-bit kernels
+* Fix the "reserved" value in the "Memory:" boot message with
+  hugetlb_cma_only
+* Fix a leak of the distance table copy on an error path in NUMA
+  emulation
+
+Cleanups:
+
+* Remove setup_node_data() from arch_numa, it initializes node data
+  fields that free_area_init_node() sets later anyway
+* Remove a redundant local copy of numa_nodes_parsed in
+  numa_alloc_distance()
+* Remove an always false nodes_empty() check in numa_init() in arch_numa
+* memblock tests: add a missing newline at the end of linux/mutex.h
+
+----------------------------------------------------------------
+Amir Hosseini (1):
+      mm/mm_init: don't shrink large system hash tables below low_limit
+
+Artem Novak (1):
+      memblock: add missing newline to mutex.h
+
+Avi Weiss (1):
+      mm/mm_init: avoid overflow in percentage-based core sizing
+
+Chris Mason (1):
+      mm/mm_init: don't subtract managed CMA pages twice
+
+Jose A. Perez de Azpillaga (1):
+      memblock: don't allocate new reserve_mem regions on a KHO boot
+
+Mike Rapoport (Microsoft) (1):
+      mm/fake-numa: fix leak of the distance table copy on errors
+
+Sang-Heon Jeon (3):
+      arch_numa: remove setup_node_data()
+      mm: numa_memblks: remove local copy of numa_nodes_parsed
+      arch_numa: remove redundant nodes_empty() check in numa_init()
+
+ mm/arch_numa.c                       | 26 +-------------------------
+ mm/memblock.c                        | 12 +++++++++++-
+ mm/mm_init.c                         | 21 ++++++++++++++-------
+ mm/numa_emulation.c                  |  1 +
+ mm/numa_memblks.c                    |  5 +----
+ tools/testing/memblock/internal.h    | 10 ++++++++++
+ tools/testing/memblock/linux/mutex.h |  2 +-
+ 7 files changed, 39 insertions(+), 38 deletions(-)
 
