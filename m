@@ -1,110 +1,99 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 772FF606A31A
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 09:09:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 37FD1606A325
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 09:22:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=YOiB4ZFX
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pruyjTIJ
 Received: by kanga.kvack.org (Postfix)
-	id 4DC4C6B075B; Thu, 10 Dec 2026 04:08:57 -0500 (EST)
+	id 129176B05D9; Thu, 10 Dec 2026 04:22:43 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 417D76B075D; Thu, 10 Dec 2026 04:08:57 -0500 (EST)
+	id 0B4316B075C; Thu, 10 Dec 2026 04:22:43 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 306AF6B075E; Thu, 10 Dec 2026 04:08:57 -0500 (EST)
+	id EE4876B075D; Thu, 10 Dec 2026 04:22:42 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id E64A66B075B
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 04:08:56 -0500 (EST)
-Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 5013A14064E
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 09:08:56 +0000 (UTC)
-X-FDA: 85527498672.26.7F33C94
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by imf25.hostedemail.com (Postfix) with ESMTP id 4F36FA0011
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 09:08:54 +0000 (UTC)
-Authentication-Results: imf25.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b=YOiB4ZFX;
-	spf=pass (imf25.hostedemail.com: domain of yeoreum.yun@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=yeoreum.yun@arm.com;
-	dmarc=pass (policy=none) header.from=arm.com
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id C57596B05D9
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 04:22:42 -0500 (EST)
+Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 4767E120677
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 09:22:42 +0000 (UTC)
+X-FDA: 85527533364.10.56303C9
+Received: from mta1.migadu.com (out-96.mta1.migadu.com [95.215.58.96])
+	by imf20.hostedemail.com (Postfix) with ESMTP id 2DEBF1C0002
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 09:22:39 +0000 (UTC)
+Authentication-Results: imf20.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=pruyjTIJ;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf20.hostedemail.com: domain of muchun.song@linux.dev designates 95.215.58.96 as permitted sender) smtp.mailfrom=muchun.song@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796893734;
-	b=xrY5QG+xb9jIREjdunrAEHDKeyy536dsxnZ/xNqSSMrPwa+F3Tiv3YaVpM78hzr3ZUG95H
-	0D1Pxae822ETir/3EqJeHZLGZyCFpwab+iXzRH+Wvqjb4wkc6cemGN/O1ZJPwZY2Qd0Xhu
-	6iPrv4hyqQdBmi4VswA6BdxF/qN4skQ=
+	t=1796894560;
+	b=DARrnDrQWoDHNPmKlnKJiV9VkBkqPWvcEkGPcSh6n9WRbOVyPIOjd/wdd5wkUJWGYeQ/DJ
+	LBz3AF4t66sDC3GHFKfvmLzva69256fcqCuFEOhElfZKaNUksUrT6AQVFoIK15N1gJgzhC
+	+Sb0fOFXCYAP5N+G8b60Q1gcoCHv9HI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796893734;
+	s=arc-20220608; t=1796894560;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=3WON8qczKSnPBdM5su7d4DrgAvfA0IVfXtZoWFKMZAw=;
-	b=Uok1jHsS0pj6zceyBLUyDAofaTFZ7d+nfkmQw4/8O3b6aO5wy1/DGQ1caWw32TiXuHwBcR
-	WWcHehJwoyyO4xWVGQIceS97TNIps7DMYso2p9dsZUwwI/US9dWrrifc9ikgFyE3Cz1kGv
-	nz0YgjgFaVx+D5JzelDsJURKqGlLQkg=
+	bh=P43ttih7miLuGqeq3yY8HifooxwXvmhgzleQB0bYgXk=;
+	b=1BLZ3BhcLlHv59WhwM/cozYgH+oqmrpmDY47R7HZOUB1dAF1y5po8BFq7jogsLezGpxWZW
+	p7bwSUTk9ReCuKvcOK0pigIQ9V55v54/inUF1ek8qUsMTPiUIvd7v5yQkCrl+cRTUpYlgh
+	vYAwYYd3Mj4e+QwUaA2n+Qe/rV1Z7po=
 ARC-Authentication-Results: i=1;
-	imf25.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b=YOiB4ZFX;
-	spf=pass (imf25.hostedemail.com: domain of yeoreum.yun@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=yeoreum.yun@arm.com;
-	dmarc=pass (policy=none) header.from=arm.com
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 9C8561713;
-	Thu, 10 Dec 2026 01:08:50 -0800 (PST)
-Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 0FAC83F86F;
-	Thu, 10 Dec 2026 01:08:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796893733; bh=hmtRmVEScmPttKVBldXFvkzHVJqPrQfC2XU1zoeLT8c=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=YOiB4ZFXkDTKYVtnO28vV6xD2E+OpgN5Pz5NcuK9MZG8BIQM7K1dZi3JQ63EB+WL+
-	 Ta/DputNB6yI8vZ8yPjg1A1yKSaek0tETf0l5AkXVmSzRDSn6sDLEDUgUS1wrOqXV6
-	 xqpZsMfGVq73lWK0WJu8CKgYLPp491VCyq3wNEhY=
-From: Yeoreum Yun <yeoreum.yun@arm.com>
-Date: Thu, 10 Dec 2026 09:08:29 +0000
-Subject: [PATCH v2 4/4] selftests/mm: add a test for populating a page that
- cannot be read
+	imf20.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=pruyjTIJ;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf20.hostedemail.com: domain of muchun.song@linux.dev designates 95.215.58.96 as permitted sender) smtp.mailfrom=muchun.song@linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=9vxSM2PUhqZhVgDHzJNr6j7laDgUFvQQ0GztiMd8SQM=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796894557; v=1; x=1797499357;
+ b=pruyjTIJdpn8h6jup9BFvba88FAjfC+Y6PPqW8n6QWegDjULzuEvyiTjpLBVffT/dAbI+A1T
+ 8g1agBzo982op3y9BZPQ3KwdJAgAQNLH0yPFsBtwzQ3KMc3X4NBrDMJBTof4v1jiPZxmt/Yk8Pw
+ 7YhRdjakGhMRHHZbrVJ+MGOE=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id 8020b8fee0531e1c;
+	Thu, 10 Dec 2026 09:22:37 +0000
+X-Mizu-Trace-ID: 8020b8fee0531e1c
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain;
+	charset=us-ascii
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-infinite_mm_populate-v2-4-e895230d07d5@arm.com>
-References: <20261210-infinite_mm_populate-v2-0-e895230d07d5@arm.com>
-In-Reply-To: <20261210-infinite_mm_populate-v2-0-e895230d07d5@arm.com>
-To: Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
- Peter Xu <peterx@redhat.com>, linux-mm@kvack.org, Jan Kara <jack@suse.cz>, 
- Josef Bacik <josef@toxicpanda.com>, Johannes Weiner <hannes@cmpxchg.org>, 
- Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
- Jann Horn <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>
-Cc: David Hildenbrand <david@kernel.org>, 
- Andrew Morton <akpm@linux-foundation.org>, 
- Harrison Crosse <harrison@crosse.dev>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=14881; i=yeoreum.yun@arm.com;
- h=from:subject:message-id; bh=Nq5G+KVVMNfhy6Yl5ysYXajHBCwCIgGgOHM57yl493Y=;
- b=kA0DAAoBbdXD0VrFMTMByyZiAGsabBigl373hRi7f3EU3AzBZgNHPtiuB2LHJP1bmgv+USh8b
- IkBswQAAQoAHRYhBC2D4JLdBTO4WHWknW3Vw9FaxTEzBQJrGmwYAAoJEG3Vw9FaxTEzY94L/jCw
- nJLaYqxSjlxRwwWUCiGCSBtU7d6O/lAlhISDXguzLRgfcCK73PLvz4PdRxH4gWBGfl/J4av+PZh
- T+wmqaBWGisqcm6DU/wm84rPYgzA5JKN+XVKp/6johHK7qTT9n78De8oGLGhYBZrm9v/NxE7uhi
- u+L2o96Dn2Q0qg2IM1lnh3rLtTGaJT9wV+8GiVfAPhMULjKTz5tdBONlSnCztDBdMKCRkaHfKFJ
- bmq6j6dZ8n1TtRUd8WQzFJxLAGrXifHnavjACyU7WriYUiHOuu92gkZ2C0707Ta8IRuYColfS9C
- tT/Ci+QYqJYS8PmF+OhyHkKkAM5rAdbJLKAGDa2ZWBhcPEY+ndQ9DMn6FtXt4XZwRYj+A9ntuix
- Ue57pqYlQK/paFmhUevXUCBmosXcXQdGRyI+lIrMsibZY21zl1vSsrQXjfCzc5DHZQWq6l9gv2J
- 9yB7/UbXAuV22rgutPK+BBlXk63YxkRxaXEsXwTcnS1rf4j7rOB0zcZOqePA==
-X-Developer-Key: i=yeoreum.yun@arm.com; a=openpgp;
- fpr=2D83E092DD0533B85875A49D6DD5C3D15AC53133
-X-Stat-Signature: j5yuomdkcm1q3fmbays6jnr8o5iqho3k
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH 1/7] mm/hugetlb_vmemmap: generalize the self-hosted
+ vmemmap comment
+From: Muchun Song <muchun.song@linux.dev>
+In-Reply-To: <20261210090015.7699-1-lance.yang@linux.dev>
+Date: Thu, 10 Dec 2026 17:22:19 +0800
+Cc: Muchun Song <muchun.song@linux.dev>,
+ Muchun Song <songmuchun@bytedance.com>,
+ Mike Rapoport <rppt@kernel.org>,
+ David Hildenbrand <david@kernel.org>,
+ akpm@linux-foundation.org,
+ osalvador@suse.de,
+ Qi Zheng <qi.zheng@linux.dev>,
+ linux-mm@kvack.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <B7C4EA8B-9235-471D-9FE8-28C933F44388@linux.dev>
+References: <20261209113010.86993-2-songmuchun@bytedance.com>
+ <20261210090015.7699-1-lance.yang@linux.dev>
+To: Lance Yang <lance.yang@linux.dev>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 4F36FA0011
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1796893734-478837
-X-HE-Meta: U2FsdGVkX1+NGKb5LR3wxJsUfsiGxfNt18gAjspBD+i6U6x3oexx9LcOjy055PG8HBHx6115ojUCa8RUrH5ZYMf/jV6FS0PUrduZBP1Qp9nX+ggu+F5hn9FfyAC5UKOpABxekUCpDJUqKZe3bQ//th2NPB8zTGsUixQhTcfU8RXp0VaLURD3AoNokbBBTkz58fSfvmUBvMXziNDjE9MtI3TfHYM6HY2S90M2A+0u1ec6f4f+dMgVPVR5Drd5NL220gXRX9h1S2094oVm5nUZcdOY0zQN+Wu89XyMWKAJ5wS4I7d7myN6+JhoYFO49xT6UphxmzpyOBcDC4dw4nYa7GDDYyDgOSaHEowgN9NsRuRTtzo64QyvEFO4U+tr+X5036qrC4ozDzSxO8L4O7AkzJAMbylyXKutS7DTQYw22salpXrU2tuW8sLoaXXLgQ7MfdI78wv7wjC4MRUpM9YV1tcPDAkdxSpfVMnK6qLe/QejCNjvZTMRVoOEBmlkgT0hz4Q5+eQIh8b50cUIVs9zXwOgmSeqOwwaVt1vTyYvTR6HSlr1R/yGQqglKQAPUDlqDvfIp8cR8oWhLkly39KNgqajOkuRr1rC5rOT2A871TJGxIqjFKpg+HW3ePJcweb5yS1QNlDeAhmwPPjY9r4RMxFabJvL/ENaYSkGoGzcgT1/uCSz4qlaGv+VG49aGeKfp/So3WY4K7obgtttJ3ungiiEa5gzpYTgETmWciE7GtNnShRweumKkbqOyhfCbRF7gdHxFAsSb8cpWf1sirzL/QWzdp8JzJ/irS95fhXy+SL0r4s5tY3XtMN8mwThHEmWcH+kH23qGnOVRMS2ARWV/+9D/gewr4WhaOReLo3sqHQg5Oybo0JF60UadlD9r3oXmCtnBy+q4QJkdemLrbcGJQi/zj6JiLImJkCPZ7906rnRd15ybErUOMEl4Q/Oz7SDzRbW1T29O5w3nT4V3Ox
- l4PSGVA+
- qcin6NjbF//baCCimaHFQJZ1y6DtEh7r1401u9Gac6WU9XY9NRZv9mCbSKdl3WCZ0jrDFA4mfqOB8tFtU/YDDUNmhncNVODdBF8cfw2dMK3lrtuSLe6aD2HGziM/uPJW4hCfeo/SCSw8IBcXNznLYamVnCaBhSIUvmgfUqnP/zGsxhFKcgvSdQMaWAi0A1gXBq/pfvhOoT09mO/0ExVjDewaPtnQ9XyStpqlqJeR+9prcZjgt4qJM829lUvMRgLJCCy9TyzHGbKEk2ew7vy/dnZWjByLy5T1vBw4lJyIPC+huKcihx0zRK6Ebqz2EsBrzVLjlKMzM3RNWjTlOC+b+yxVnxNLC8jBL3F9hUk+Ci93ArhZ/CqVrE0mdxKxbeUd+mS+1G0qzHZ1/WB25dQPan++XRF8jNM6C1MaJl5UlCVXujvgdQbLKBUiQDHqJiraC4iS3hiYU8+n6LAj755S03Zwrv3llw9iJyIZvzAS139f3QBUNC0A8/YrSu+MxJcAjED9a
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Stat-Signature: f9r4ukma8un9mankm68xpt19x8erz63d
+X-Rspamd-Queue-Id: 2DEBF1C0002
+X-HE-Tag: 1796894559-847485
+X-HE-Meta: U2FsdGVkX19g+eQdYaqYTiYa2vkbeAoYXMqIjoUe9d7W1p1x5EpoheTQQhgWDWFCMEs//CHUXqEQlY9IlLByQd3qXuqiYun+qybrLe6WHD+h/6uBozNkhDqUzL2KDWK8GowrYUbV4BfHDKUuBP+BCe+ZRhomC0IopYemCs5f+pCGa+84oKzs+UdLaqbPFOZ2eZ/HP2jC0TcD8Y39DIqjEW99OGOETWvFGVXwLouHczvic44EWf2sb9UCPh2uG27RrD+gcWWTJyvO9E5fSVG/sh3bBOYPrwvfFSlYnaqU35GiXoLpCCELDYifuuDcqaAUdanVYmLesWtjewqFTCGnlacYzMdNlqO7bStQKlB1MPQg0Mp3zoklA1iz0irGSqNFiqf3y6ROzsMhHA962cXUzXH3exIrGVE1HV5vJrmyWdCrDf1pzCfMXNhzprvDGqhrGTpaHbKqEOQUWnXnIAElVf1ybNYdBlY8bdivxnu5omjjHvnizRrqNVTf0Cm95OSSQ/AIdTK9nxO3bGIjyHY6ru1XwFT5PUFwi+fihebGUhF2iaauT6Qd4Ml1HRx1TRIxY5mwJl8ZZZLne4iJbjyrbeAUXt/wE7kElCnLM1qqEShUN4aYjH/PKBpC2rzCJLJ60mywM2pc6hWpthH67LZsp3BgRtkqrVIYW4677acnpj5zU3XQwOdHmrOZ7SBnOfC3JV5/m8Vul8aeLb8BJcP1HTz0NoalZj6d7u9YIyz+R/cYQzG0eyXocaXbTqVyQiIpXA7hxfAYRQKsMQMBYKzXSicVfzZ1UJu9VL/WV7NqbwDSeD5gtgT9n6g/Qu6g3aHjjCM/EIkcb9B70VSiq6GgovgUwvxaeBZNas0o9KCCjFRPOMTt0TtCaxF2rGeUivK+TVlXwFrqa75XmUN1dFlSNhPnc2KpijbcF4x7WtryisL4Sw+yIfwCfOuoVGtGHpsjZqGIvGOfmiJydPkBHvz
+ FHZ/Jabm
+ N1bttVZLUzDP/Guq8Hvc8wHdZIWXsNaOt51F+ObBuJX/SviNaMrEIfOjCo7BxXO9Mikq0jycb7LetBPgkXehFhmh+31MQnZSl9QVbUrQKCKn7w8CpQGh06iVRkO9jXpxJHHrSXdADgEekoWnFbJxZAFn9NfId9XqTbN423YvDJ1vAPeV/5MOvC9rE/PJ/JPe8Y8OqtguboL5brOWREvKgW7ZRQq5lC+m7Bt8agIDqFu/RUTqqZOivGmqjywdeeJGArHQZjLI13kbqg2QXHqygIJWo+J+xiRRAiqZO+yJO3UuRltcV57RhcLoSbdc1BwjMg3gDOqpQcZpeBTEQyZg8ptAMQgE1vOyS5lezeS0Wl4lAonPo0etFlBKxQNh35zvXixVbiANvQtlF5Bl9v8coDd7761TYQt7CtfPJSNS76tpL8tXNF32rLeeggjsuXCsj2RyZ8LcM6ssyEA2LT70RvHa7/Y86EJc1cnoqEkVp5mHkJL+oK4Rx7ufSub0InDALRcpkt3avchDtnzMoFwgTpGATonxpiyt5wYiy
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -113,493 +102,64 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Harrison Crosse <harrison@crosse.dev>
 
-Add populate_eio, which serves a FUSE file system from the test itself
-on /dev/fuse, without libfuse. Its one file has a page whose reads
-always fail with -EIO. FUSE handles faults on mapped files with
-filemap_fault(), so a fault on that page releases the mmap_lock for the
-read and, on a first attempt, returns VM_FAULT_RETRY whatever the
-result.
 
-The test checks that MADV_POPULATE_READ fails with EFAULT, that
-mmap(MAP_POPULATE) returns the mapping and that mlock() fails with
-ENOMEM. Each call runs in a child with a timeout, so a kernel that
-retries the read endlessly fails the test instead of hanging it.
-Without the previous patch, the mmap(MAP_POPULATE) and mlock() checks
-fail this way.
+> On Dec 10, 2026, at 17:00, Lance Yang <lance.yang@linux.dev> wrote:
+>=20
+>=20
+> On Wed, Dec 09, 2026 at 07:30:03PM +0800, Muchun Song wrote:
+>> The self-hosted vmemmap check is based on the natural alignment of a
+>> large folio and the placement of vmemmap pages at the start of a
+>> memmap-on-memory region. Neither property is specific to HugeTLB.
+>>=20
+>> Update the comment to describe the alignment requirement in terms of
+>> large folios.
+>>=20
+>> No functional change.
+>>=20
+>> Signed-off-by: Muchun Song <songmuchun@bytedance.com>
+>> ---
+>> mm/hugetlb_vmemmap.c | 10 +++++-----
+>> 1 file changed, 5 insertions(+), 5 deletions(-)
+>>=20
+>> diff --git a/mm/hugetlb_vmemmap.c b/mm/hugetlb_vmemmap.c
+>> index b3d0a5c0127a..9eda9d8f91af 100644
+>> --- a/mm/hugetlb_vmemmap.c
+>> +++ b/mm/hugetlb_vmemmap.c
+>> @@ -109,11 +109,11 @@ static int vmemmap_pmd_entry(pmd_t *pmd, =
+unsigned long addr,
+>> 	spin_lock(&init_mm.page_table_lock);
+>> 	head =3D pmd_leaf(*pmd) ? pmd_page(*pmd) : NULL;
+>> 	/*
+>> -	 * Due to HugeTLB alignment requirements and the vmemmap
+>> -	 * pages being at the start of the hotplugged memory
+>> -	 * region in memory_hotplug.memmap_on_memory case. Checking
+>> -	 * the vmemmap page associated with the first vmemmap page
+>> -	 * if it is self-hosted is sufficient.
+>> +	 * Due to the natural alignment requirements of large folios and =
+the
+>> +	 * vmemmap pages being at the start of the hotplugged memory =
+region
+>> +	 * in memory_hotplug.memmap_on_memory case. Checking the vmemmap =
+page
+>> +	 * associated with the first vmemmap page if it is self-hosted =
+is
+>> +	 * sufficient.
+>=20
+> Maybe this reads a bit better?
 
-The mlock() check is skipped if the test cannot lock an anonymous
-mapping of the same size, and the whole test is skipped if /dev/fuse
-cannot be opened or the file system cannot be created, for example
-without CAP_SYS_ADMIN. The file system is created with fsmount() and
-never attached to a mount point, so it goes away with the test's
-processes. If a child does not exit after SIGKILL because the server
-read its request and stopped, the test kills the server, which aborts
-the connection. CONFIG_FUSE_FS is added to the mm selftest config.
+I'm fine with this change.
 
-This test and its changelog were prepared with the help of an AI coding
-assistant (Claude).
+>=20
+> When using memmap_on_memory, vmemmap backing pages are at the start of
+> the hotplugged memory region. Due to the natural alignment of large
+> folios, it is sufficient to check whether the first vmemmap backing
+> page of the folio is self-hosted.
+>=20
+> Anyway, just a nit :P
+>=20
+> Reviewed-by: Lance Yang <lance.yang@linux.dev>
 
-Signed-off-by: Harrison Crosse <harrison@crosse.dev>
----
- tools/testing/selftests/mm/Makefile       |   1 +
- tools/testing/selftests/mm/config         |   1 +
- tools/testing/selftests/mm/populate_eio.c | 410 ++++++++++++++++++++++++++++++
- tools/testing/selftests/mm/run_vmtests.sh |   1 +
- 4 files changed, 413 insertions(+)
-
-diff --git a/tools/testing/selftests/mm/Makefile b/tools/testing/selftests/mm/Makefile
-index 0ea72e9979347..2efb61d51b3e6 100644
---- a/tools/testing/selftests/mm/Makefile
-+++ b/tools/testing/selftests/mm/Makefile
-@@ -71,6 +71,7 @@ TEST_GEN_FILES += khugepaged
- TEST_GEN_FILES += madv_populate
- TEST_GEN_FILES += map_fixed_noreplace
- TEST_GEN_FILES += map_populate
-+TEST_GEN_FILES += populate_eio
- ifneq (,$(filter $(ARCH),arm64 riscv riscv64 x86 x86_64 loongarch32 loongarch64))
- TEST_GEN_FILES += memfd_secret
- endif
-diff --git a/tools/testing/selftests/mm/config b/tools/testing/selftests/mm/config
-index ff85b358d04cc..a5adbf247dc09 100644
---- a/tools/testing/selftests/mm/config
-+++ b/tools/testing/selftests/mm/config
-@@ -15,3 +15,4 @@ CONFIG_UPROBES=y
- CONFIG_MEMORY_FAILURE=y
- CONFIG_HWPOISON_INJECT=m
- CONFIG_PROC_MEM_ALWAYS_FORCE=y
-+CONFIG_FUSE_FS=y
-diff --git a/tools/testing/selftests/mm/populate_eio.c b/tools/testing/selftests/mm/populate_eio.c
-new file mode 100644
-index 0000000000000..1099bd7eda9dd
---- /dev/null
-+++ b/tools/testing/selftests/mm/populate_eio.c
-@@ -0,0 +1,410 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Populate a file mapping with a page whose reads always fail.
-+ *
-+ * A minimal FUSE server on /dev/fuse serves one file and fails every
-+ * read of one of its pages with -EIO. MADV_POPULATE_READ must fail with
-+ * EFAULT, mmap(MAP_POPULATE) must return the mapping and mlock() must
-+ * fail with ENOMEM, rather than retry the read until the task is killed.
-+ *
-+ * The file system is created with fsopen() and fsmount() and never
-+ * attached to a mount point, so it goes away with the test's processes.
-+ */
-+#define _GNU_SOURCE
-+#include <errno.h>
-+#include <fcntl.h>
-+#include <linux/fuse.h>
-+#include <linux/mman.h>
-+#include <linux/mount.h>
-+#include <signal.h>
-+#include <stdint.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <sys/mman.h>
-+#include <sys/prctl.h>
-+#include <sys/resource.h>
-+#include <sys/stat.h>
-+#include <sys/syscall.h>
-+#include <sys/uio.h>
-+#include <sys/wait.h>
-+#include <unistd.h>
-+#include "kselftest.h"
-+
-+#define NR_PAGES	8
-+#define BAD_PAGE	3
-+#define FILE_INO	2
-+#define TIMEOUT_S	5
-+#define GRACE_S		2
-+
-+/*
-+ * Kernels before FUSE 7.47 accept only this size of open reply; 7.47
-+ * appended backing_id_64 and accepts the shorter reply as well.
-+ */
-+#define OPEN_OUT_SIZE	16
-+
-+/* child exit status: 0 if the call succeeded, its errno, or this */
-+#define EXIT_SETUP	200
-+
-+/* run_call() results other than an exit status */
-+#define RUN_TIMEOUT	-1
-+#define RUN_SIGNALED	-2
-+
-+enum call { CALL_MADV_POPULATE_READ, CALL_MAP_POPULATE, CALL_MLOCK };
-+
-+static size_t page_size;
-+static pid_t parent, server;
-+
-+static int sys_fsopen(const char *fsname, unsigned int flags)
-+{
-+	return syscall(__NR_fsopen, fsname, flags);
-+}
-+
-+static int sys_fsconfig(int fd, unsigned int cmd, const char *key,
-+			const char *value)
-+{
-+	return syscall(__NR_fsconfig, fd, cmd, key, value, 0);
-+}
-+
-+static int sys_fsmount(int fd, unsigned int flags, unsigned int attr_flags)
-+{
-+	return syscall(__NR_fsmount, fd, flags, attr_flags);
-+}
-+
-+/* Recheck getppid() in case parent exited before PR_SET_PDEATHSIG. */
-+static void die_with_parent(void)
-+{
-+	if (prctl(PR_SET_PDEATHSIG, SIGKILL) || getppid() != parent)
-+		_exit(EXIT_SETUP);
-+}
-+
-+static void fuse_reply(int fd, uint64_t unique, int error,
-+		       const void *arg, size_t len)
-+{
-+	struct fuse_out_header out = {
-+		.len = sizeof(out) + len,
-+		.error = error,
-+		.unique = unique,
-+	};
-+	struct iovec iov[] = {
-+		{ .iov_base = &out, .iov_len = sizeof(out) },
-+		{ .iov_base = (void *)arg, .iov_len = len },
-+	};
-+
-+	/* ENOENT: the request was interrupted or aborted */
-+	if (writev(fd, iov, len ? 2 : 1) < 0 && errno != ENOENT)
-+		ksft_print_msg("FUSE reply of %zu bytes rejected: %s\n",
-+			       len, strerror(errno));
-+}
-+
-+static void fill_attr(struct fuse_attr *attr, uint64_t ino)
-+{
-+	memset(attr, 0, sizeof(*attr));
-+	attr->ino = ino;
-+	attr->blksize = page_size;
-+	if (ino == FUSE_ROOT_ID) {
-+		attr->mode = S_IFDIR | 0755;
-+		attr->nlink = 2;
-+	} else {
-+		attr->mode = S_IFREG | 0444;
-+		attr->nlink = 1;
-+		attr->size = NR_PAGES * page_size;
-+		attr->blocks = attr->size / 512;
-+	}
-+}
-+
-+static void fuse_read(int fd, uint64_t unique, const struct fuse_read_in *read_in,
-+		      const char *data)
-+{
-+	uint64_t size = NR_PAGES * page_size;
-+	uint64_t bad = BAD_PAGE * page_size;
-+	uint64_t start = read_in->offset;
-+	uint64_t end = start + read_in->size;
-+
-+	if (start < bad + page_size && end > bad) {
-+		fuse_reply(fd, unique, -EIO, NULL, 0);
-+		return;
-+	}
-+	if (end > size)
-+		end = size;
-+	fuse_reply(fd, unique, 0, data, start < end ? end - start : 0);
-+}
-+
-+static __noreturn void fuse_serve(int fd)
-+{
-+	size_t bufsize = FUSE_MIN_READ_BUFFER + page_size;
-+	struct fuse_in_header *in;
-+	char *data;
-+	void *arg;
-+
-+	die_with_parent();
-+	in = malloc(bufsize);
-+	data = calloc(NR_PAGES, page_size);
-+	if (!in || !data)
-+		_exit(1);
-+	arg = in + 1;
-+
-+	for (;;) {
-+		ssize_t n = read(fd, in, bufsize);
-+
-+		if (n < 0 && (errno == EINTR || errno == ENOENT))
-+			continue;
-+		/* read() fails with ENODEV once the connection is gone */
-+		if (n < (ssize_t)sizeof(*in))
-+			_exit(0);
-+
-+		switch (in->opcode) {
-+		case FUSE_INIT: {
-+			const struct fuse_init_in *init_in = arg;
-+			struct fuse_init_out init_out = {
-+				.major = FUSE_KERNEL_VERSION,
-+				.minor = FUSE_KERNEL_MINOR_VERSION,
-+				.max_readahead = init_in->max_readahead,
-+				.max_write = page_size,
-+				.time_gran = 1,
-+			};
-+
-+			if (init_in->minor < init_out.minor)
-+				init_out.minor = init_in->minor;
-+			fuse_reply(fd, in->unique, 0, &init_out, sizeof(init_out));
-+			break;
-+		}
-+		case FUSE_LOOKUP: {
-+			struct fuse_entry_out entry = {
-+				.nodeid = FILE_INO,
-+				.generation = 1,
-+				.entry_valid = 3600,
-+				.attr_valid = 3600,
-+			};
-+
-+			if (in->nodeid != FUSE_ROOT_ID || strcmp(arg, "file")) {
-+				fuse_reply(fd, in->unique, -ENOENT, NULL, 0);
-+				break;
-+			}
-+			fill_attr(&entry.attr, FILE_INO);
-+			fuse_reply(fd, in->unique, 0, &entry, sizeof(entry));
-+			break;
-+		}
-+		case FUSE_GETATTR: {
-+			struct fuse_attr_out attr_out = { .attr_valid = 3600 };
-+
-+			fill_attr(&attr_out.attr, in->nodeid);
-+			fuse_reply(fd, in->unique, 0, &attr_out, sizeof(attr_out));
-+			break;
-+		}
-+		case FUSE_OPEN: {
-+			struct fuse_open_out open_out = { .fh = 1 };
-+
-+			fuse_reply(fd, in->unique, 0, &open_out, OPEN_OUT_SIZE);
-+			break;
-+		}
-+		case FUSE_READ:
-+			fuse_read(fd, in->unique, arg, data);
-+			break;
-+		case FUSE_FORGET:
-+		case FUSE_BATCH_FORGET:
-+			break;
-+		default:
-+			fuse_reply(fd, in->unique, -ENOSYS, NULL, 0);
-+		}
-+	}
-+}
-+
-+/*
-+ * do_mlock() can fail with ENOMEM from RLIMIT_MEMLOCK before reaching
-+ * __mm_populate(), which would falsely pass CALL_MLOCK without CAP_IPC_LOCK.
-+ */
-+static bool can_mlock(size_t size)
-+{
-+	struct rlimit rlim;
-+	bool locked;
-+	void *p;
-+
-+	if (!getrlimit(RLIMIT_MEMLOCK, &rlim) && rlim.rlim_cur < size) {
-+		rlim.rlim_cur = rlim.rlim_max;
-+		setrlimit(RLIMIT_MEMLOCK, &rlim);
-+	}
-+	p = mmap(NULL, size, PROT_READ | PROT_WRITE,
-+		 MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-+	if (p == MAP_FAILED)
-+		return false;
-+	locked = !mlock(p, size);
-+	munmap(p, size);
-+	return locked;
-+}
-+
-+static __noreturn void do_call(enum call call, int mnt_fd)
-+{
-+	size_t size = NR_PAGES * page_size;
-+	int flags = MAP_SHARED;
-+	char *p;
-+	int fd;
-+
-+	die_with_parent();
-+	fd = openat(mnt_fd, "file", O_RDONLY);
-+	if (fd < 0)
-+		_exit(EXIT_SETUP);
-+	if (call == CALL_MAP_POPULATE)
-+		flags |= MAP_POPULATE;
-+	p = mmap(NULL, size, PROT_READ, flags, fd, 0);
-+	if (p == MAP_FAILED)
-+		_exit(call == CALL_MAP_POPULATE ? errno : EXIT_SETUP);
-+	if (call == CALL_MADV_POPULATE_READ && madvise(p, size, MADV_POPULATE_READ))
-+		_exit(errno);
-+	if (call == CALL_MLOCK && mlock(p, size))
-+		_exit(errno);
-+	_exit(0);
-+}
-+
-+static bool reap(pid_t pid, int *status, int timeout_ms)
-+{
-+	int i;
-+
-+	for (i = 0; i < timeout_ms / 10; i++) {
-+		pid_t ret = waitpid(pid, status, WNOHANG);
-+
-+		if (ret == pid)
-+			return true;
-+		if (ret < 0 && errno != EINTR)
-+			ksft_exit_fail_perror("waitpid");
-+		usleep(10000);
-+	}
-+	return false;
-+}
-+
-+/*
-+ * A caller whose request the server read but did not answer waits for
-+ * the answer even after SIGKILL. Killing the server closes the last
-+ * /dev/fuse file descriptor, which aborts the connection and ends such
-+ * requests.
-+ */
-+static void stop_server(void)
-+{
-+	if (!server)
-+		return;
-+	kill(server, SIGKILL);
-+	while (waitpid(server, NULL, 0) < 0 && errno == EINTR)
-+		;
-+	server = 0;
-+}
-+
-+static int run_call(enum call call, int mnt_fd, int *sig)
-+{
-+	int status;
-+	pid_t pid;
-+
-+	pid = fork();
-+	if (pid < 0)
-+		ksft_exit_fail_perror("fork");
-+	if (!pid)
-+		do_call(call, mnt_fd);
-+
-+	if (!reap(pid, &status, TIMEOUT_S * 1000)) {
-+		kill(pid, SIGKILL);
-+		if (!reap(pid, &status, GRACE_S * 1000)) {
-+			ksft_print_msg("child alive %d s after SIGKILL, killing the server\n",
-+				       GRACE_S);
-+			stop_server();
-+			while (waitpid(pid, &status, 0) < 0 && errno == EINTR)
-+				;
-+		}
-+		return RUN_TIMEOUT;
-+	}
-+	if (WIFSIGNALED(status)) {
-+		*sig = WTERMSIG(status);
-+		return RUN_SIGNALED;
-+	}
-+	return WEXITSTATUS(status);
-+}
-+
-+static void check(const char *name, enum call call, int mnt_fd, int expected)
-+{
-+	int sig = 0, ret;
-+
-+	if (!server) {
-+		ksft_test_result_fail("%s: not run, the FUSE server was killed\n", name);
-+		return;
-+	}
-+	ret = run_call(call, mnt_fd, &sig);
-+	if (ret == RUN_TIMEOUT)
-+		ksft_print_msg("%s: no return within %d s\n", name, TIMEOUT_S);
-+	else if (ret == RUN_SIGNALED)
-+		ksft_print_msg("%s: killed by %s\n", name, strsignal(sig));
-+	else if (ret == EXIT_SETUP)
-+		ksft_print_msg("%s: openat() or mmap() failed\n", name);
-+	else if (ret >= 0 && ret != expected)
-+		ksft_print_msg("%s: %s\n", name, ret ? strerror(ret) : "the call succeeded");
-+	ksft_test_result(ret == expected, "%s\n", name);
-+}
-+
-+static bool unavailable(int err)
-+{
-+	return err == ENOENT || err == ENODEV || err == ENXIO ||
-+	       err == EPERM || err == EACCES || err == ENOSYS;
-+}
-+
-+int main(void)
-+{
-+	char fd_str[16], uid_str[16], gid_str[16];
-+	int fd, fs_fd, mnt_fd;
-+
-+	ksft_print_header();
-+	page_size = getpagesize();
-+	parent = getpid();
-+
-+	fd = open("/dev/fuse", O_RDWR | O_CLOEXEC);
-+	if (fd < 0 && unavailable(errno))
-+		ksft_exit_skip("cannot open /dev/fuse: %s\n", strerror(errno));
-+	if (fd < 0)
-+		ksft_exit_fail_perror("open /dev/fuse");
-+	fs_fd = sys_fsopen("fuse", FSOPEN_CLOEXEC);
-+	if (fs_fd < 0 && unavailable(errno))
-+		ksft_exit_skip("cannot create a FUSE file system: %s\n", strerror(errno));
-+	if (fs_fd < 0)
-+		ksft_exit_fail_perror("fsopen");
-+
-+	snprintf(fd_str, sizeof(fd_str), "%d", fd);
-+	snprintf(uid_str, sizeof(uid_str), "%u", getuid());
-+	snprintf(gid_str, sizeof(gid_str), "%u", getgid());
-+	if (sys_fsconfig(fs_fd, FSCONFIG_SET_STRING, "fd", fd_str) ||
-+	    sys_fsconfig(fs_fd, FSCONFIG_SET_STRING, "rootmode", "40000") ||
-+	    sys_fsconfig(fs_fd, FSCONFIG_SET_STRING, "user_id", uid_str) ||
-+	    sys_fsconfig(fs_fd, FSCONFIG_SET_STRING, "group_id", gid_str))
-+		ksft_exit_fail_perror("fsconfig");
-+	if (sys_fsconfig(fs_fd, FSCONFIG_CMD_CREATE, NULL, NULL)) {
-+		if (unavailable(errno))
-+			ksft_exit_skip("cannot mount FUSE: %s\n", strerror(errno));
-+		ksft_exit_fail_perror("fsconfig create");
-+	}
-+	mnt_fd = sys_fsmount(fs_fd, FSMOUNT_CLOEXEC,
-+			     MOUNT_ATTR_NOSUID | MOUNT_ATTR_NODEV);
-+	if (mnt_fd < 0 && unavailable(errno))
-+		ksft_exit_skip("cannot mount FUSE: %s\n", strerror(errno));
-+	if (mnt_fd < 0)
-+		ksft_exit_fail_perror("fsmount");
-+	close(fs_fd);
-+
-+	server = fork();
-+	if (server < 0)
-+		ksft_exit_fail_perror("fork");
-+	if (!server) {
-+		close(mnt_fd);
-+		fuse_serve(fd);
-+	}
-+	close(fd);
-+
-+	ksft_set_plan(3);
-+	check("MADV_POPULATE_READ fails with EFAULT", CALL_MADV_POPULATE_READ,
-+	      mnt_fd, EFAULT);
-+	check("mmap(MAP_POPULATE) returns the mapping", CALL_MAP_POPULATE,
-+	      mnt_fd, 0);
-+	if (can_mlock(NR_PAGES * page_size))
-+		check("mlock() fails with ENOMEM", CALL_MLOCK, mnt_fd, ENOMEM);
-+	else
-+		ksft_test_result_skip("mlock() fails with ENOMEM: cannot mlock() %zu bytes\n",
-+				      NR_PAGES * page_size);
-+
-+	close(mnt_fd);
-+	stop_server();
-+	ksft_finished();
-+}
-diff --git a/tools/testing/selftests/mm/run_vmtests.sh b/tools/testing/selftests/mm/run_vmtests.sh
-index a1b45a3dedaee..3ac9f93369b87 100755
---- a/tools/testing/selftests/mm/run_vmtests.sh
-+++ b/tools/testing/selftests/mm/run_vmtests.sh
-@@ -291,6 +291,7 @@ else
- fi
- 
- CATEGORY="mmap" run_test ./map_populate
-+CATEGORY="mmap" run_test ./populate_eio
- CATEGORY="mmap" run_test ./droppable
- 
- CATEGORY="mlock" run_test ./mlock-random-test
-
--- 
-2.43.0
+Thanks.
 
 
