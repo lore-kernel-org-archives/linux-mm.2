@@ -1,96 +1,143 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E34FB606A325
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 12:14:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3B3FE606A31A
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 12:15:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ns4rq7ps
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gOM3iOWK
 Received: by kanga.kvack.org (Postfix)
-	id 193EE6B07CC; Thu, 10 Dec 2026 07:14:59 -0500 (EST)
+	id 4F07D6B07EA; Thu, 10 Dec 2026 07:15:28 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 16BEF6B07D0; Thu, 10 Dec 2026 07:14:59 -0500 (EST)
+	id 4C7F56B07EB; Thu, 10 Dec 2026 07:15:28 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 05A856B07D7; Thu, 10 Dec 2026 07:14:58 -0500 (EST)
+	id 3DDDE6B07EC; Thu, 10 Dec 2026 07:15:28 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id D06826B07CC
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 07:14:58 -0500 (EST)
-Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 61C861206BF
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 12:14:58 +0000 (UTC)
-X-FDA: 85527967476.03.1F628FF
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf17.hostedemail.com (Postfix) with ESMTP id B55E740007
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 12:14:56 +0000 (UTC)
-Authentication-Results: imf17.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ns4rq7ps;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf17.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796904896;
-	b=z9uCoYc7wkW9Fjr8Yh35kDbF/syKQxL994/cZd9i4mwoGjV/D02qm0jyw0brizRRJH4ne8
-	IalvdpQR4hZ7YezHQcP6ap6xjptwr0p3BUTWBc+1qFS4BF77M8WuwO112ckGG9P+EqgEvS
-	qTyC1Eyl8RZ+jzi1EiuTn0CMqmA5g7U=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796904896;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id EF0CF6B07EA
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 07:15:27 -0500 (EST)
+Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 7E743C06FF
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 12:15:27 +0000 (UTC)
+X-FDA: 85527968694.15.4955F31
+Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
+	by imf03.hostedemail.com (Postfix) with ESMTP id 889C12000E
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 12:15:25 +0000 (UTC)
+Authentication-Results: imf03.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=gOM3iOWK;
+	spf=pass (imf03.hostedemail.com: domain of studyjinhuang@gmail.com designates 209.85.216.51 as permitted sender) smtp.mailfrom=studyjinhuang@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1796904925;
+	b=QIm1I4q+2Tj0uaPFTglFJyJkN34TswRt8cTeMCafR0erdIHJVxv+MT21VyHZoH90sQiIKe
+	dUJ7hN7KeSm83usxieMO7sVuZOV1wG2drEEWBnyY22YLCu5QTjekTmcpnhLWOTQIq8D9gc
+	9srS4mTP+edZKJ9/wv7ajO23bZM/E70=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796904925;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=RLjKb7aDj4Fj/q535TSWleRE+31HDg6PAY0vvdQt1+s=;
-	b=NOn0D1EgGa8dF2lGlwx3SCBxElVCdwzgYEHNKnJuT/KnC5OL6GKJ29kTLl5CVkOhgzrpGR
-	sFhnHuXZh8hBQu4T6lgng/tRae0rUs9WSnBDCorVFCWhNKnFverHo13LJzQbqzCxX7tm1F
-	xRYQdem8hO6u7zU0gsx351Kjzx67ZKk=
-ARC-Authentication-Results: i=1;
-	imf17.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ns4rq7ps;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf17.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 4805E61941;
-	Thu, 10 Dec 2026 12:14:56 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E65E1F00A12;
-	Thu, 10 Dec 2026 12:14:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796904896;
-	bh=RLjKb7aDj4Fj/q535TSWleRE+31HDg6PAY0vvdQt1+s=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ns4rq7psqCgCbIMQvVWhIPMT8LFMNjpPY2XzCTZJCgB7SWIlTjULe2RbLH0aESROj
-	 ZPaB2lwej/AbNb7V7n8JOIf4jGEiy5zdDv4Psw3vbJaHtkHreuyPrF2ajaHKmCFHhj
-	 xW4kzLLO8V+48juBK/y+MNT0uLPTRrbFjWUYGPxOWvDjK/RsXoTihRMDDvbqi4oDpP
-	 91/zn3ZwyFt5VhBBOk3cR+97xRACm3n6PS2CBJHodF8VzpUGJHPS0QmPfBvmEWOQ0P
-	 Hs19IZjOIQMR4pDiYNYPbvW6IzFZEwo9d8W0mikqBhgiELAVDTr9N/GcPUjGlY0mNQ
-	 9gxKHFump67Jg==
-Message-ID: <sashiko-outbox-261005@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] mm/page_alloc: keep IRQs disabled across pcp refills
- and flushes
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Joshua Hahn" <joshua.hahnjy@gmail.com>, "Vlastimil Babka" <vbabka@kernel.org>, "Harry
- Yoo" <harry@kernel.org>
-Cc: "Andrew Morton" <akpm@linux-foundation.org>, "Johannes Weiner" <hannes@cmpxchg.org>, "Suren
- Baghdasaryan" <surenb@google.com>, "Michal Hocko" <mhocko@suse.com>, "Brendan
- Jackman" <brendan.jackman@linux.dev>, "Zi Yan" <ziy@nvidia.com>, "Sebastian
- Andrzej Siewior" <bigeasy@linutronix.de>, linux-mm@kvack.org, kernel-team@meta.com
-In-Reply-To: <20261209121436.2496758-1-joshua.hahnjy@gmail.com>
-References: <20261209121436.2496758-1-joshua.hahnjy@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	bh=D7Cw5LjaiPk7vAO7JIBVJdv6iIvW/vI5hfmcjckT3Uk=;
+	b=tKHuLRmHU5mvjC3zNX2AQKl2uEW2+eoew1WCzLSW2ref7GwpCHwsR6dUNuAGNqXbu9cP8f
+	MRhrpRyYPEAC32S7C0q9PVyaCI+BXBdscI/o4NRw1Qc7FUawMWyk/bQFe2mpPkQc6BoDOz
+	Iwanda1zA4kcGLmdIuAv2zxcO9aKyHc=
+ARC-Authentication-Results: i=2;
+	imf03.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=gOM3iOWK;
+	spf=pass (imf03.hostedemail.com: domain of studyjinhuang@gmail.com designates 209.85.216.51 as permitted sender) smtp.mailfrom=studyjinhuang@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3b402824d07so1368682a91.1
+        for <linux-mm@kvack.org>; Thu, 10 Dec 2026 04:15:25 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796904924; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Z4vEqSVJ5qaGnABzVd/plhdX28H7S/OSlwTdwzmv8YgBdxmrWJYGeCf59dFoaWb06k
+         MEPp8Sm2eTZRidXKFjv8oArkiOEP0tBdVnBZie9CBH67lfxjGaiS+X3EI4alBcBvvDrp
+         7W+vD4WGPf2+4EHYdQj9a3/+6MaQc4M76mhiNJd4cwkB/p6mZCkFAvFe/tTwnzVivjzC
+         U12meKsHWbdD2MktXp4RyoHYeUfvioSBBpQNPOKKsuHNs9rvtSDvDyQIFEoTWm2pKMau
+         4LAUdDJxS7MsaMNWpEAt9C+o5bgymOv+A3mOGjhbwLW+NcoV8tcsLqY8stDyTENbdZ7R
+         DKHQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=D7Cw5LjaiPk7vAO7JIBVJdv6iIvW/vI5hfmcjckT3Uk=;
+        fh=Kadhb+qnm4bIXnudUhu3Xs1mZiohWe4LiN5oPL8iEuE=;
+        b=Msc3HikrKJzLoieo2qCpP6Sj6U1p3iPN4cwkPwYPGrEPNPQbEwBd1oDP92upKi831P
+         DJ8jRnIbReV+Q2dGNBBOc5UgBDYW/7GuBO3B+D9CfUcxiQZR5XASUxVN+tnImC+fqOQz
+         HSOfvi9mwc/cjRyPCJcVqeMdtprhHS/ZU0ivljFkxoBpcUuHlC0W5kwYWrQe9japDIce
+         tkjv8LZAFVFAbM/FaLfxhFbtBb1urn5jHzDK1Rz/+lC8PAQi7KgXl6E+MRrNKf8bbuAa
+         0rdd17E7kWiJWoM22exi4pyTI/mh06d+1aWrO7G0Hn9Uj+WUe+U7O3UyHYIN4m7mi4L+
+         GGJQ==;
+        darn=kvack.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796904924; x=1797509724; darn=kvack.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=D7Cw5LjaiPk7vAO7JIBVJdv6iIvW/vI5hfmcjckT3Uk=;
+        b=gOM3iOWKrHn0Qe34pnF7HEkjK5Y5kxDu1AAYkV09ViBM7eHFvfEd0ItpQ4+m56u1/M
+         ejL25F+y+UVruBVd/f7TB05+LIOOrFckFSwJB16bz4tdRDm4HmafWZqgvPK2X6bF7iPy
+         9+a1SDITU21A93e4kENRG0sUrTP7TAlLMs9GchuvhMPFFbLAvRywTVoOLYmCUx/wjjmH
+         bSKu+LfNmR7IDaHYTu+18szCILqI8OLwWvT8leH6ESTtsSXWHWCW8Qg08vEWpJAqtgsa
+         pFKgSrkvoOldyW/ilCwOrkNTfV+Ucoe+/VtY0WgnbsgHqR2/0n6n4IYOuNDdCiNKET4h
+         8yoA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796904924; x=1797509724;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=D7Cw5LjaiPk7vAO7JIBVJdv6iIvW/vI5hfmcjckT3Uk=;
+        b=xlTFl7WR/lPLZcIixAmqyOaN3xqpeXT6PsUpc9sXoBMttwftD0y3pNPW5qVgw1UL0W
+         RHFMMwj/79YARlG0sx0qP9w3JKdD4YNeAWhieXR68VOlHIfRZw1ZLMfHSITzQB1fHGf4
+         1Selc2usa7ABKvN0mEf+VBw8ehEZVub0Spigx2WB2HSIVIz/GIqCmDEYNn4YJ4ti/3H6
+         Wo421WFV2/xVvQGgXC+UYbOr4A9/PXQwR1eLEopNnhhoCP5K4K2SF5GuHjQuUAA8ObyI
+         3ziT6mU7uQ706KF4SqZQb40Rrub8sSBIU3rQtuMh58l3dHk6Q+/9JF/PaqSgVxtzj5A9
+         Ep6Q==
+X-Forwarded-Encrypted: i=1; AL+hErFrtnKJ4eEeieYEIcPPR/0MDlli3TxBznaE+luSzehqnVSiEcpP/T26ktWKShGO2Av7+b5YmG7yrA==@kvack.org
+X-Gm-Message-State: AB4q+uGPiYhemi16tfXZgG3TYyBLMaWTdt12nTInH2WNneLd0siJW/r5
+	yFPrXhR+CiKv9GBrWXD9LZhnUHqd1gRk0BOeeHsIl7uGlzhuH/j6MIwKV5/mJcQyRGU2AESyoXX
+	eBZSgjWQbtnH/ZMH0uREDbZ82Wl9Qb/k=
+X-Gm-Gg: AZFdTZeiiKYv1ebz0Jl0Lap4GsYtrPDhkk9NnhgDH1C6/lp62UZ6mGUyJcTJTD5VfNC
+	zLlO5aNYfq+f+UglSsOxp54QFg/K1Rzt74fUcvZDHQo6U0UqAKriSQJ9N9OCaBYi1/Hddj18pN7
+	WQRG6xu8WNptDYKSveWKgs8CnFip1FR9CSRWqjVba5I37nFRm/VIdBWUxiW+pAwZ3QAZq5xzEX9
+	bArD1oI4Lfn8m0a9kld6m+wABfTgjEEu5TIhtaMI0wdquINRsK0q3Fv0bXaUxXvDeN/Hvd0roe/
+	8/IJNEdr5qnaYH/6oQsA3etFADypQvNlz0Irlz1EfbJjGzcKuWv6snmtD1xpfS6pJnnH7UeCeEP
+	ESW/NsmnsWL+DlMUhXL5HI6/z48tpA02rag==
+X-Received: by 2002:a17:90a:fc44:b0:3b5:776f:b4e8 with SMTP id
+ 98e67ed59e1d1-3b86f5841e6mr5919445a91.65.1796904924163; Thu, 10 Dec 2026
+ 04:15:24 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 12:14:55 +0000
-X-Rspamd-Server: rspam04
+References: <20261210111950.852198-1-studyjinhuang@gmail.com> <EC7F5601-8F53-45C9-9F1E-7531EB0048F8@linux.dev>
+In-Reply-To: <EC7F5601-8F53-45C9-9F1E-7531EB0048F8@linux.dev>
+From: Jin Huang <studyjinhuang@gmail.com>
+Date: Thu, 10 Dec 2026 05:15:12 -0700
+X-Gm-Features: Aa3M54qCkGG-j9mgRsSuILy_kw2TWQuoO5vTBdyROvpcHkZYz-DnEMypcnC_7Mc
+Message-ID: <CABj7RUqjVwocgLRSTZ0qqaU8FjdyhyNnxsvPJm2ya5Pvy_VxJA@mail.gmail.com>
+Subject: Re: [PATCH] hugetlbfs: fix stale i_mode in hugetlbfs_destroy_inode tracepoint
+To: Muchun Song <muchun.song@linux.dev>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Oscar Salvador <osalvador@kernel.org>, 
+	David Hildenbrand <david@kernel.org>, Hongbo Li <lihongbo22@huawei.com>, 
+	Christian Brauner <brauner@kernel.org>, linux-mm@kvack.org, Sashiko <sashiko-bot@kernel.org>, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Stat-Signature: zsqyq3qaq64zsrysoirrm67oh33qehth
 X-Rspam-User:
-X-Rspamd-Queue-Id: B55E740007
-X-Stat-Signature: 89cifad3inxmcgf7dnbu6b86584ujg3q
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+X-Rspamd-Queue-Id: 889C12000E
+X-Rspamd-Server: rspam09
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796904896-20633
-X-HE-Meta: U2FsdGVkX18WT+6tmEXZDN9lDGh3cx1bmmY3dTGW0V355EBUilTDjIDFj8BqV04neT6QvwGYuE8Adxdq/rZsd1I1314sxQ9dmbIIrjoEgytNsHMeq0x/4Oo0gNG3m/+HJUdnW9voV3DWVne2p2j0MWYH2cwuUXPO7HJYsXRIzPSeIKnmpUe4UlQCtQPTnRCJmRy/n7ZiHjE6ICcbHkmQkq3VFe4tRmmOEC29BXocBlPQL0zK+LyzJ1vNFI9uYDC+rmrObvvoZ8wB1q3yh9CkaLmx9S1O4x5rfY+7kVDSLuSxLgDWmTT+zHscsHTvwuV3a0d615uN0U0Aku44e7UxTqqTfW6nmQ/Wz5hrQjL/7Q4IQVV52H5DUz3stgopEaHyZsOt8Jb09dw6PhgLkaMQNIpQEEMu/aK3Z5+GYWRXg8JVi76Nrwf+hx+lKLMLdJdN5YKvtcbmOgw9RZ9rS/QkuEy9QzAc/UgCPG2OkAjh55yBInEQga43OfkUCY/u/nGUUritcnc79yMiqZc0BwG/xhaEI8NKWbdehaITUJHyj90vVxnkH0AqZEH6iZ+fJoeKgIVDVl79wheZ3fd2jA48fSAVTl8jTH9705D89Z2uz6LAcTPVnh1HfvjFQBmAbYk6ejfAbAH0KNNOFEjsc7zdH2VRLH+pldNSTIt8fsW8WXykC5yCQ3MP62s5GCYipyTwMwkLY2SG3/TH+3yhZ8ylAecxs/e47fqeKuGYLM9sq/a5ZaJmpEaDavP2HsaJIWBYwONlDAnVtV0PKftTIo3eyX/Q//fuCljMECTZn0LRE/hun3PDIhihsH97nlyn4p6Uhr9CpNhdFdqzKsa+aZhGEO5r+/raWAsrcYC3x8ocWj4NscG05VBjH6VOPAsorw6ifkqSsEQ4KbW/B6nuP58aQfl6WsyP3exgCBDUZLQYvpS5F5N08UvSydyNbwn10nvSsdS1TmuH1Fbl6IGbHcX
- DR5i1mGT
- 5qOzROIFXr4g5wXt17xxdlBA5a+CK5KWjWBVhGa+9SIn755HwKxRjGmlql6P6aF7zl6tKRPCBAfEh5ZYv45iCToxyYkdZ3Ms+DzU79P+V4q6e2NgrEvXlAbvH3DQxJewKJ2nHqfKt/KW62r2iXvaRzAVBPa9LHbAhwqT6OezrbdKbUcGOqLfEiqKp1tx8AjhIJBHJnhWlhZSADm4HSLb1aHgWgO6GDvMpwm50kungmWSkq9eFHL0m5U1t7qEegdQ4NcnFjJ+h1UPrYc3RQKL1zpRiVJozn+Q6mTOe77L6SITujwYYYzVCXec+OTjVEM7HpFsoLVAHFoGalv+wlxc2crhnHGom5EBao5hlevpCM9dI6KXPtHrSC9zaxZWwte84fCVJtbfz6xSXrFuwVISgR//JXGo5t4G/uRQmEqfF54ZJd6Vlcu0wEF8XGhcMGxn4Yf8tEPJrYdzYVBfDESkzF2TtMXmtcLEd0+X9XhcNg51pz61V3jFQkr9fmDBPkmGpC5rWhNJiLpH1fho5roe4qTTrI1v9N/AxQUBRF5KkQwk0c1Q4sDZzIwQSY0n9aVcc8BbaNadFnuIKPceR98yY8EU+/QQeHmHdihbyvSa2nfgke0Y4nZDKxSR8oCcAaZKlTSj5l20+8W95t6vcRA21pxIaVkZKnwwm1Iwedxih87zX6YLNLsawYyudg2vtWpeMhmkZSbggMyKBvZ4ukL+1SujUsFKDoxy5kRChWzSA8YtRTld+0FAu94NWEXEgmGUiaNVicgvcIokHlZmwCeLoYAdpi9J+T89hY0MCQn92RRrxyyblw5z4adaKK1vVJjeaJAT3Lu409SRXIhTmISvoU5rzbQ9LgJD0hjUZzpx3OBdIv7itFCMHWSjqvG87feHpBWDXc9nfOIpccl0=
+X-HE-Tag: 1796904925-59726
+X-HE-Meta: U2FsdGVkX1+d5ljEWYnVeMOx5G2/4zxEuJgpoYaXXCTqQqDF/Y89cccER87TgQW6y3tGav6XBMdf87969Joq8AXSoz8xanqOB5EwVe/v49WvXfoZS197ImhLo+m8eLdSpDPjntWBljGBO55j47349WkEof2a9wROi+dMfOQRUqY2bOjRwqrCtL1Tw6XVtoila3biOeOsFIjliWJlZJEC24Eo0bgyogaePAWe0v2Wus2HTNlC1xf/vjBX+o3JkGOHQre7jtlAeb4Bg+f34ubafyTUwggMjt/1br4j9nfJiL/XjXByF2qNem8tL8GGjsmxZWNxgtGSqA5H58XtziCUkEsvZ8UekTsDSv6Xg72lC8YUPFAuuSDBKq/aV5gaMEkWL0UqfHlXSExDiSAuUf3TaMmVzFFJs/AjxTWxfv7MdQzENX7AhRZCpbM3HMexjElN39NJqmSZrbh8CoT8mQ0w7mNTiNBXWO3DeYYOq6Am2ytNs9TX0vSKw35+02TNBIHdbPtZ55nyXzAcavcsKcz3TGy58IFNrH+yN4alO9bYB4trExSHbhMPWrSgoc0I6QCyp4c1hVvjqxIhmRZFOGCMmNYptdsfU9JroSTEACVB5DL9ikY3THSkZGqlT4Y+VuPRGWGZtU1rwTk27oLzanOjc8TSBCM1hBM6AukSecviN4pv0BckJ2Irr+8mma74TNfFT7PcJYFr4tqNSI8BbteWMdTWu/1V11QYXaYmGdYZ8y2D5kXkhDEwJSBxYb7me2ef2Xpj4y5A+e3HKMTaEGYHTpzGREwIMEABEu1eSBIDzZIO/X/QdrEvZEDgI4U1ZMowUW7sfodC+2sJ2C8/cqW1X21okK+nAqA7nyZCL5tP/T3YnzJzbk+XXTBxPbMmKHZRi8epWmwawvDnIxXmOLE4mNgvVRr8ryuBSH24cw3u0OBR/Cp7NiTykrwXAKkHFBNpMQrXzVeAIN+mVZUNkSK
+ SiWaT5bt
+ iyDvG4jVXBDsZx3dO3/eP3BGKAd+LgUldwLVZiNJqzGpb3Qn+KvHf75No84xlrijAwgAYB66kYgfNNFU9XeMJK5HpXFUtofC6TqTXZ3QH+Mryh4BBQc8KMia+P1E7/mDJN1oD8l676/qGe5L3LUWAS/sZdNwT15nZB08aFuNOdnOQ6ahBBhJH8ZXWVZWd3E2KdnQr/3mlMqGqbfFkv8aC/tm3EEY6yhvMLQzaIoOkKPLqrb31AqBWDYycVTjkMMOy/9yS7n2cXjdQo2lSIcICGGezcoEv5Txvev4j3zzqaJeq0GHikT04BN55pzwTFB62fBtSFoV+zFnld7QYHQDPJ4GoEyaeRaQHT31zr94P2EHr82aoYjk8z0MKaNt1dhvxYJVVlDVWjWjgZ0NQyI9lQ3VyPZyKX0W8pgpKrcjuJwu8WBBtFWzj3iICg4d2WS2hz0eceM9f9emNfSrSZa0V4DvbRlPm6Q1jU2n/kxNJWGqeAE8DM0q/7FCDGi8fDX6fT9O3kOWkQVgseIdaxNQxOlQBLo4KSBOqA8Olo68vlN4h4gndUgdfBupt8o/mcG65+5w7ck5iaJDaFti8TXam8dSuRPlak70vLQcZ4UJ9+YUFIOaFV16VLvwzMxSV9YXbslt7k9atJ2bjd18RsvGNdaCd8ebEbZhD9X/3uxrRqVSsk0h8HOSb8Vei4Ffvq7LAEBOb0y0CKnW/CC2OebWubXcmujCDp/NJXT2WKK/BGjtAU68=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -99,99 +146,110 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] mm: free_frozen_page_commit() breaks high =3D=3D 0 invariants via
-  relock
-- [Low] mm: rmqueue_pcplist() relocks with IRQs off for ALLOC_HIGHATOMIC
---
+Understood. Thanks for the review and the ack.
 
-commit 26fae14f1e3f228032772bab36fb5c5d89d5e64c
-Author: Joshua Hahn <joshua.hahnjy@gmail.com>
 
-mm/page_alloc: keep IRQs disabled across pcp refills and flushes
 
-This commit drops and reacquires the per-CPU pageset lock with IRQs
-disabled before PCP refills and flushes, and disables IRQs across nopin
-PCP drains so that interrupts do not contend on a locked PCP and fall
-back to zone->lock.
+On Thu, Dec 10, 2026 at 4:55=E2=80=AFAM Muchun Song <muchun.song@linux.dev>=
+ wrote:
+>
+>
+>
+> > On Dec 10, 2026, at 19:19, Jin Huang <studyjinhuang@gmail.com> wrote:
+> >
+> > If security_inode_alloc() fails in inode_init_always(), e.g. because
+> > the LSM inode blob cannot be allocated, alloc_inode() passes the inode
+> > straight to ->destroy_inode().  hugetlbfs_destroy_inode() then emits
+> > the hugetlbfs_destroy_inode event, which records i_mode, but nothing
+> > has set i_mode yet: hugetlbfs_get_inode() sets it only after
+> > new_inode() returns, and inode_init_always() does not reset it.  The
+> > event thus reports the mode of the hugetlbfs inode that last used the
+> > slab object, next to ino 0:
+> >
+> >  hugetlbfs_destroy_inode: dev 0,62 ino 0 mode 0100751 size 0 nlink 1 ..=
+.
+> >
+> > Zero i_mode in hugetlbfs_alloc_inode(), as xfs_inode_alloc() does.
+> >
+> > Fixes: 014ad7c42a69 ("hugetlbfs: use tracepoints in hugetlbfs functions=
+.")
+> > Reported-by: Sashiko <sashiko-bot@kernel.org>
+> > Closes: https://sashiko.dev/#/bug/linux-e475efcf-eddb-4811-8c0f-aa346aa=
+e02fc
+> > Cc: stable@vger.kernel.org
+>
+> When to Add Cc: stable?
+>
+> Must fix a real and critical bug: For example, causing oops, hangs, data
+> corruption, genuine security issues, build errors, or hardware quirks,
+> among others.
+>
+> This fix doesn't meet the requirements for CC Stable since it's just a de=
+bug
+> info.
+>
+> > Signed-off-by: Jin Huang <studyjinhuang@gmail.com>
+> > ---
+> >
+> > Reproduced on 07aa4b02beee without kernel changes (x86_64 virtme-ng
+> > guest, Landlock enabled, slab_nomerge): after hugetlbfs inodes of mode
+> > 0751 are freed, failslab fails the next lsm_inode_cache allocation of
+> > the test task (cache-filter, task-filter, ignore-gfp-wait=3DN), so the
+> > following file creation fails with ENOSPC.  The event reported
+> > "ino 0 mode 0100751" without this patch and "ino 0 mode 00" with it.
+> > The normal create/remove path still records the right modes, and the
+> > hugetlb mm selftests and the memfd hugetlbfs tests pass.
+> >
+> > On this path the event also records stale seals.  "hugetlbfs: zero all
+> > hugetlbfs-specific fields of new inodes" [1], now in mm-unstable, fixes
+> > those but leaves i_mode stale.  Both patches add a line at the same spo=
+t
+> > in hugetlbfs_alloc_inode(); with both lines kept, the same test on
+> > mm-unstable reports "ino 0 mode 00 ... seals 0".
+> >
+> > [1] https://lore.kernel.org/20261208-hugetlb_fixes_2-v3-22-c58829b0625c=
+@kernel.org
+> >
+> > Tool use: the analysis of the report, the fix, this changelog and the
+> > tests above were done with an AI coding assistant (Claude Opus 5.5 in
+> > Claude Code).
+>
+> Using AI tools is not a problem at all. Please make sure to check this be=
+fore
+> sending it.
+>
+> >
+> > fs/hugetlbfs/inode.c | 1 +
+> > 1 file changed, 1 insertion(+)
+> >
+> > diff --git a/fs/hugetlbfs/inode.c b/fs/hugetlbfs/inode.c
+> > index f83c85caf874..7425aa662390 100644
+> > --- a/fs/hugetlbfs/inode.c
+> > +++ b/fs/hugetlbfs/inode.c
+> > @@ -1194,6 +1194,7 @@ static struct inode *hugetlbfs_alloc_inode(struct=
+ super_block *sb)
+> >               hugetlbfs_inc_free_inodes(sbinfo);
+> >               return NULL;
+> >       }
+> > +     p->vfs_inode.i_mode =3D 0;
+>
+> LGTM.
+>
+> Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+>
+> Thanks.
+>
+> >       return &p->vfs_inode;
+> > }
+> >
+> > --
+> > 2.43.0
+> >
+>
 
-> diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-> index aa1ed599c7c6b..b5a09f92be5ce 100644
-> --- a/mm/page_alloc.c
-> +++ b/mm/page_alloc.c
-
-[ ... ]
-
-> @@ -2903,6 +2943,8 @@ static bool free_frozen_page_commit(struct zone *zo=
-ne,
->  		return true;
-> =20
->  	to_free =3D nr_pcp_free(pcp, batch, high, free_high);
-> +	if (!pcp_spin_relock_irqsave(pcp, &flags))
-> +		goto out;
->  	while (to_free > 0 && pcp->count > 0) {
-
-[Severity: High]
-Can dropping pcp->lock in pcp_spin_relock_irqsave() break the high =3D=3D 0
-invariant that a disabled or boot PCP is never unlocked while non-empty?
-
-After local_irq_enable() in start_kernel() and before
-setup_per_cpu_pageset() runs, all zones share boot_pageset (high =3D=3D 0,
-batch =3D=3D 1).  Because page is already queued on pcp->lists[pindex],
-unlocking pcp->lock with IRQs enabled lets a local interrupt see it:
-
-free_frozen_page_commit(zone_A, &boot_pageset, page_A, ...)
-  list_add(&page_A->pcp_list, &boot_pageset.lists[pindex])
-  pcp_spin_relock_irqsave(&boot_pageset, &flags)
-    spin_unlock(&boot_pageset.lock)
-    <hardirq>
-      rmqueue_pcplist(..., zone_B, ...)
-        __rmqueue_pcplist(zone_B, ...)  <-- returns page_A for zone_B
-
-An interrupting free from zone_B hits the same window:
-free_pcppages_bulk(zone_B, 1, ...) pops list_last_entry() (page_A) and
-frees it into zone_B's buddy list.
-
-The same window affects zone_pcp_disable() (used by offline_pages() and
-__page_handle_poison()), which sets high =3D=3D 0 and batch =3D=3D 1 so fre=
-ed
-pages are never left on or allocated from the PCP.  A local interrupt
-can allocate an already-isolated page from the disabled PCP.
-
-If a remote CPU holds pcp->lock without draining (such as
-zone_pcp_update_cacheinfo() during CPU hotplug), spin_trylock_irqsave()
-fails and the flush is skipped.  Since nr_pcp_free() returns 1 when
-high < batch, the page stays stranded and livelocks offline_pages().
-
-[ ... ]
-
-> @@ -3398,8 +3436,14 @@ static struct page *rmqueue_pcplist(struct zone *p=
-referred_zone,
->  	 */
->  	pcp->free_count >>=3D 1;
->  	list =3D &pcp->lists[order_to_pindex(migratetype, order)];
-> +	refill =3D list_empty(list);
-> +	if (refill && !pcp_spin_relock_irqsave(pcp, &flags))
-> +		return NULL;
->  	page =3D __rmqueue_pcplist(zone, order, migratetype, alloc_flags, pcp, =
-list);
-> -	pcp_spin_unlock(pcp);
-> +	if (refill)
-> +		pcp_spin_unlock_irqrestore(pcp, flags);
-> +	else
-> +		pcp_spin_unlock(pcp);
-
-[Severity: Low]
-Does rmqueue_pcplist() need to relock with IRQs disabled when
-ALLOC_HIGHATOMIC is set?
-
-When list is empty and ALLOC_HIGHATOMIC is set (e.g. high-order
-GFP_ATOMIC allocations), __rmqueue_pcplist() returns NULL immediately
-without refilling or taking zone->lock.  Gating refill on
-!(alloc_flags & ALLOC_HIGHATOMIC) avoids this extra relock/IRQ toggle.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209121436.2496=
-758-1-joshua.hahnjy@gmail.com?part=3D1
+Thank You
+Best
+Jin Huang
 
