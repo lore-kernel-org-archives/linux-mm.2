@@ -1,95 +1,167 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6D82F606A33F
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 17:37:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 57523606A325
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 17:39:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=aktPnIio
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=VpPjc2P5
 Received: by kanga.kvack.org (Postfix)
-	id 730956B08EA; Thu, 10 Dec 2026 12:37:47 -0500 (EST)
+	id 6E7566B08EB; Thu, 10 Dec 2026 12:39:54 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7089F6B08EB; Thu, 10 Dec 2026 12:37:47 -0500 (EST)
+	id 6BE996B08ED; Thu, 10 Dec 2026 12:39:54 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 61DD76B08EC; Thu, 10 Dec 2026 12:37:47 -0500 (EST)
+	id 5ADE06B08EE; Thu, 10 Dec 2026 12:39:54 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 3DA816B08EA
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 12:37:47 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id C6B861607B3
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 17:37:46 +0000 (UTC)
-X-FDA: 85528780932.12.18E2A6D
-Received: from mta0.migadu.com (out-4.mta0.migadu.com [91.218.175.4])
-	by imf04.hostedemail.com (Postfix) with ESMTP id 8D77340004
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 17:37:44 +0000 (UTC)
-Authentication-Results: imf04.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=aktPnIio;
-	spf=pass (imf04.hostedemail.com: domain of shakeel.butt@linux.dev designates 91.218.175.4 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 28B656B08EB
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 12:39:54 -0500 (EST)
+Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id B6B1FA7C85
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 17:39:53 +0000 (UTC)
+X-FDA: 85528786266.14.5BFBE6E
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	by imf17.hostedemail.com (Postfix) with ESMTP id A80614000F
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 17:39:51 +0000 (UTC)
+Authentication-Results: imf17.hostedemail.com;
+	dkim=pass header.d=suse.com header.s=google header.b=VpPjc2P5;
+	dmarc=pass (policy=quarantine) header.from=suse.com;
+	spf=pass (imf17.hostedemail.com: domain of mhocko@suse.com designates 209.85.221.47 as permitted sender) smtp.mailfrom=mhocko@suse.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796924265;
-	b=29qTwxBPM++RJZ3epMyK1og52qJSwJb+76zgKOhFfo6OXLbAZarQjjo0C0HRoDldZVcG7d
-	bdF8x40GC7gJBJRmDSQJAP6VAJhPy8m9C2zpLwCceeVBMevGOSbu2QelXO3tObBuUt+cK7
-	M53wlh7oHa1LR3DkwYl+Tmr+Cl01QE4=
+	t=1796924392;
+	b=hvMRKbvL1Tk1JyXyj2qPMhWcB0a4U3QlAcHunmLBzXY1Cc9Wxc/c2wTviZvnNLFQKrOuwy
+	yMTmGng/7b4QHxS1HY+izFCHf/72ZhaWrS+mx2Pt4HrRyquU1I55X9QRnLZMtcDldHmS/M
+	1kKE4eZNJMSQi21ocd8CZdq4rQSud8c=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796924265;
+	s=arc-20220608; t=1796924392;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=+JQOYBxdSDHBd9qbuhiP5Eej4DBJ8hVf0dRxRlEwSJ8=;
-	b=DQKgvzY9unlarsJn1Q4gb5YlAC1MBUkIAXk5Ye6OiiATi9m7+BmpQbRDSkFLcwEAKwNz3j
-	ROHoZsB3/gttJyW/3aUgU578G5BRBb9zPsUzd5a/U5W6S4fvFMd/j5lz20/TwcWrKT/t1K
-	I1bWJI3lgk0eFSW5HBsMzWhZnWkso1Q=
+	bh=XNPFK1XJnO1DMCH4f2CtJR27vKa2I9oaTkq468cQp6I=;
+	b=niE92AmJ12ym4QeVmB1nmspgJf+qRIY0//sqvM6CBRsPbxQ1M4ZMlmxwUjwhMd1gD9PrLF
+	GvRdLVw2+RJY8BdkzyzFrOMWhSMcBFvKoxvTiHTzrDNAVCCEm44O4GQZ11jgc1hxJQ6cHG
+	Ezj7256DJcz3PM+SNdnTc1dy230yxb8=
 ARC-Authentication-Results: i=1;
-	imf04.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=aktPnIio;
-	spf=pass (imf04.hostedemail.com: domain of shakeel.butt@linux.dev designates 91.218.175.4 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=zYQKAEWArvZlE1Un88ZzPYF8XwKX1qn2TsbXAXpBMms=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796924262; v=1; x=1797529062;
- b=aktPnIio87yJbBQ64tRhTVROELeHKp9HTUpPVqmeDLUln88AVqLPCIhwlTVMBEXic2jvWTix
- L95stiA/B6RUsqUOUc2rQGKqZvhBTyVoFhXReXSt1M7bEWtIpv/EWgoL47sBxHlr5p/ejDrgiIe
- p0OP0J6OW9qe126B5i1nKtUE=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 19b5d703af50108b;
-	Thu, 10 Dec 2026 17:37:42 +0000
-X-Mizu-Trace-ID: 19b5d703af50108b
-X-Migadu-Flow: FLOW_OUT
-Date: Thu, 10 Dec 2026 09:37:40 -0800
-From: Shakeel Butt <shakeel.butt@linux.dev>
-To: Joshua Hahn <joshua.hahnjy@gmail.com>
-Cc: Johannes Weiner <hannes@cmpxchg.org>, 
-	Ying Huang <ying.huang@linux.alibaba.com>, Dave Hansen <dave.hansen@linux.intel.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, Michal Hocko <mhocko@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
-	David Hildenbrand <david@kernel.org>, Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>, 
-	Rakie Kim <rakie.kim@sk.com>, Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>, 
-	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Baoquan He <baoquan.he@linux.dev>, Baolin Wang <baolin.wang@linux.alibaba.com>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org, kernel-team@meta.com
-Subject: Re: [PATCH v3] mm/vmscan: don't demote in memcg limit reclaim while
- the node has room
-Message-ID: <axrhndQ0Jy7qB0qj@linux.dev>
-References: <20261208121446.2571154-1-joshua.hahnjy@gmail.com>
+	imf17.hostedemail.com;
+	dkim=pass header.d=suse.com header.s=google header.b=VpPjc2P5;
+	dmarc=pass (policy=quarantine) header.from=suse.com;
+	spf=pass (imf17.hostedemail.com: domain of mhocko@suse.com designates 209.85.221.47 as permitted sender) smtp.mailfrom=mhocko@suse.com
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4ac08f4a0b2so2264f8f.3
+        for <linux-mm@kvack.org>; Thu, 10 Dec 2026 09:39:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1796924390; x=1797529190; darn=kvack.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=XNPFK1XJnO1DMCH4f2CtJR27vKa2I9oaTkq468cQp6I=;
+        b=VpPjc2P5YkD5pfexrXAVB+LsywkzCVHa6UbSyX0jcJK5kn2eKGynxskSP6dHtlAYns
+         V/U5zoU75mjAJoa060QcADrC9eA3X7xwBmfJsDnKi12WYgWiK9G1nT6i8JDxBws+PGT7
+         u7PD89gwRWhKcx/AVUAflw/29JWOespHhU1/Pa3XhggYUxcMVfGafbddFBoz3Xwqcfpt
+         SSRSw8HWRLda2hrJZe9DDCn1xnbPVydVKfto+Bf0tpyJ6O+6Z7g8HYhAhiS3VguBkH/v
+         t12r7RUF17WOYBON+aifbFPKUTHsPHnj8fw59aMsCi5pS/KsMqVp2vE4DMlW6JcrAdjl
+         l+9Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796924390; x=1797529190;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=XNPFK1XJnO1DMCH4f2CtJR27vKa2I9oaTkq468cQp6I=;
+        b=IAdhV4eTCdlRIGAkjtMUKoeEGMATeCaMbtjoZTqsMCN18Tjag8nd4ZCQn76XVpWLjh
+         anBx3EhbJICdrH05Svv1nsgZTvE8w/TxDleIGnGrcE/kLcmaLTFL2SzN19FcDUyOXv8n
+         A4PgHbewL9VAwEirO1m48WyHjPNotzXlljYvWgCoktF/U6TVp656MBUUyqsGc4c5lXqH
+         ZwaP0y8j8CskYxN9dVOsMlGTmZ96V/xc/GhATMyFIZ3ozBHUVxRVR18XCJaeKlYlEzKm
+         xpwyOxneBLJZooTGp2PGDYmkSJMLaxJrEFm6j7ykawefg/B5gAXBUKLJcmi50+RmcRdB
+         noUw==
+X-Forwarded-Encrypted: i=1; AL+hErEmGQLoav9dd5xueNnDChYXMQH3aU33J6zaKU6udQki6DmStwmrARvWMbECyOmU9hTEYU4j5g+x1Q==@kvack.org
+X-Gm-Message-State: AB4q+uHOERNPxHMYeV49SlvRmcPoy/FBg3YS9Ald+Kj2JIqUzcsm41iL
+	e1tWVAqiiMZADrDUXK/Thj66vEXhnSxlIgnSk6TF8t99o+BiFMn3QdWJgfz2b/oIug4=
+X-Gm-Gg: AZFdTZfA3LcCuRSk4neg2i6PuWpvt7PRKKB0aiecK5rL9JCZSX8pudLFOKitGZAHk1V
+	aR+VoAV3hA0UII46ijq58O/Zb0nVU8/pbAyiTFMVz8VDDbtdjpiR5ZPrgpHDcplv5K32NMoQvZT
+	TmtViClAwKz1SU5mYJkIpNsJdC3aR6ZzLtIc6/XVxG5wf5kB3j7+jZqwEVmq7W0f7napkxYXnlY
+	U5CQG9tFYIGQc2L2Z/YLQk45G5vH/T9Yk5oUUcU2OoDJCXS/8WpUTszg3X+/JWE+xOPjktykSTV
+	38HHY3VFoHd8WUavTPv9ERS8PPJ1rxdqpyZ8Suz6UFtfEi7K3P5voyRFSsbS96QciyABd2qxvSc
+	rU/5WOom13w6YnpLIkYHcQCXZ+hsIvKp3GoezJgSTiHwwYUOU/VEJ0bremNLPYazr0lP69MlBr9
+	WXKNrpDnuC4R4Y0wYPQvTCLM1oIXmIrB3Qw6P2C7c0K6R99bLZye0kHDxlJspVO4XMCQw53/Qpm
+	qDNNoZaKGCs2lLGVtaBRyusYrE2BBtAco5RlJ3BNOsCiNq2C7zsNqJo7Irnl8PPa+rW0mdvhtb0
+	jL4d+loPBPxio8qnr2xPiW2jKZh0Ca1PkODIyA/dIhpSQ0Z9FVIELlyzIokFh8bO
+X-Received: by 2002:a05:6000:258a:b0:4a4:7328:21f1 with SMTP id ffacd0b85a97d-4e047fedd30mr11862827f8f.24.1796924389928;
+        Thu, 10 Dec 2026 09:39:49 -0800 (PST)
+Received: from localhost (109-81-27-207.rct.o2.cz. [109.81.27.207])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e192e12b29sm8059890f8f.8.2026.12.10.09.39.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 09:39:49 -0800 (PST)
+Date: Thu, 10 Dec 2026 18:39:48 +0100
+From: Michal Hocko <mhocko@suse.com>
+To: Roman Gushchin <roman@kernel.org>
+Cc: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Miaohe Lin <linmiaohe@huawei.com>,
+	Naoya Horiguchi <nao.horiguchi@gmail.com>,
+	Mike Rapoport <rppt@kernel.org>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Alexander Graf <graf@amazon.com>,
+	David Hildenbrand <david@kernel.org>,
+	John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>,
+	Xu Xin <xu.xin@linux.dev>,
+	Chengming Zhou <chengming.zhou@linux.dev>,
+	Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>,
+	Qi Zheng <qi.zheng@linux.dev>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+	Baoquan He <baoquan.he@linux.dev>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>,
+	Joshua Hahn <joshua.hahnjy@gmail.com>,
+	Byungchul Park <byungchul@sk.com>,
+	Gregory Price <gourry@gourry.net>,
+	Ying Huang <ying.huang@linux.alibaba.com>,
+	Alistair Popple <apopple@nvidia.com>,
+	David Rientjes <rientjes@google.com>,
+	Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
+	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Chris Li <chrisl@kernel.org>,
+	Kemeng Shi <shikemeng@huaweicloud.com>,
+	Nhat Pham <nphamcs@gmail.com>,
+	Youngjun Park <youngjun.park@lge.com>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Nico Pache <nico.pache@linux.dev>,
+	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
+	Lance Yang <lance.yang@linux.dev>,
+	Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
+	Dennis Zhou <dennis@kernel.org>, Tejun Heo <tj@kernel.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Yosry Ahmed <yosry@kernel.org>, Muchun Song <muchun.song@linux.dev>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>,
+	Rik van Riel <riel@surriel.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 02/17] MAINTAINERS: remove inactive memcg maintainer
+Message-ID: <axrj5JJbBDtYRdjU@tiehlicka>
+References: <20261201-cleanup-inactive-mm-maintainers-v1-0-a20c7610600e@kernel.org>
+ <20261201-cleanup-inactive-mm-maintainers-v1-2-a20c7610600e@kernel.org>
+ <axHNXbFRzigP0e5I@linux.dev>
+ <axcDUOjhaLGK3-0c@gremlin>
+ <7ia4cxrcizu4.fsf@castle.c.googlers.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261208121446.2571154-1-joshua.hahnjy@gmail.com>
-X-Stat-Signature: xzfjbk9corqdrej1ncuw7xw4amkppfns
-X-Rspam-User:
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+In-Reply-To: <7ia4cxrcizu4.fsf@castle.c.googlers.com>
+X-Stat-Signature: w7cn4p5eon9tto8jwb8f5fjzx8xjhqrx
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 8D77340004
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1796924264-772217
-X-HE-Meta: U2FsdGVkX1/hI+EFXOnRmK+t08uwPTFMPBFF+aLy2xLAmoNE2QtIQj8ifuiR/54tUDg6tdX4KgVr/Ml9ME1JFy/KQMOFHXGV2TcvkLBF0nwU7B0hAjkUm0ptxysX6KB8ja5W/0rcDT3iv71R40GFYfrzScmQToOr7nNPmSJkC5fyNRRZVwaU4PPgbMHA0Ec74HepIVdEQFkqvITdIekQ26Y+XmQP4RUIhePlE+tNAI3L8eKY3nfpbro27drrcgMYMqXW+WxeHf2gWRfhcyxbQjXQB1KHBmjcMDyOiNTW3OlNSEtyMs6QckoZ0F9dkEeg0wDArtWZpOYTNHyRB+uy03grZFAL4poZpkshNJwD5+cwWJw6tbc8UkXSUzND80joxpUZBWBiRP0+ff+L8FBweL8P/uykDeMY9v2/IlEyCXIF/afH/F//I2w6fY9jqswS8lNwHUS2HtemO98Mhcrb0x79EePIHoUXe2EubIETuz6R1ZLBbnJcde5rjgtmz8ECU//JKmbSjCzW7TD9ft57uCU9IsolUbv0J9y4InPXDjwUaaglncSiPg1lO6LI3DjSV8KIarfYnQHO0Tf1yZriz/e99LjVSb12GpxfmTMdGsmSHbe6LaY5obixAi50vfGf/YK4Y/4zRt0UxRvbZ3IORAPCGjC52lw4sjOXMjMCnKNLwoWVMftPnH++h8/ZImAERcrle3uasr0lHtlBVbJfJK8cXPlxPtFKnUbOZwNpc2mK0ijg90ouku8g8RAvx4hABIaY1dPpIl7OTGZPDrBMXS+PIZzK539XgDIz6BlQjU7j1IsrYYzfTUIg1OkljMgnU+h8kM6nY/PYz6ky1higLsnvYBGn8Uo9d4q1Pbn5lG2Ct7AVoX3dyziu9tNnEpLmR02MRbUgRLrSTeu3CU8FJMHVSvHAwysZswTq74avh6TUkHVH6aYljtgi2+1JtDsoAKNHwYjWZY3PLsAS8aO
- BBD2Nqg3
- JmENMa6HB+S9gjfuk7KWfJMKzEYxpie4RkA4lGKr0uV/5TnMfGBxMkwI3tXv+wYnXQXMhmWBPe+isM/cEU9IVmuQjiv98ika1xMA7h1orpWu7iLzcszq8rB4lF32DRoyKrUGjysHYqsgcywLe8WEUZ0shLTBD/KWZul4lnW+dahDRa1SNWjKkfJvoxTDxf4ZjMHC3m6UDspPan0jdeF5eeidsBQou1aDG/t+H72ZhvB4xZcfGcyBs7ISfsdCq3o1/UqJHKyh+6gi+NR5nPCaV8Ew+X9B0qoGYrkkWlGIVVs87LLRpVZaFn2DLzKDddpO89LGo5WnfcrEZWIBYpUcvas7GY/ua4ESrzZsF6RMgfJj+fXDSjxLQ2F2v2cLJYz/SBerFspfhw1i+vTAf3EKTngXN0wwvGr3pLHTSnLlWv+0YlJ5ieRlMOT5hhE1S7NrQ0ade4xMY90dFRcAAlqV3eiNGQvvmK2l1hY7/5UEPmxKKU8bx4+ob+//eWi9pl5LvwDMS8/58PGH8Y98duLD3sF6Bh1nY9XpWE1KOiZtIulKK4cddTWlD3xXF60yR0l/nS2UUSovEIEtsQog=
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-Rspam-User:
+X-Rspamd-Queue-Id: A80614000F
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1796924391-148912
+X-HE-Meta: U2FsdGVkX18+4qcwqNi63NVk33s0jb4SqEEudL0Bsk4mB+ADWm6DKHI3KlcY6ZHafUpf2LgRLG4BgIYv7z4l3ry6HJHBpVg8FYFyh/rT1y1NFXVayaufF2zqJB9WjGgmKWinBsV+IidgAdcUH6gIO0By/qvqCRyQNP+sbJ5E4kBvbrVMkTyZ4qOEBtDTTXWXXrL819l19mXhTESrKCiQ1FHamgei7yuo4f2jUh1mvjQVa57hKX8clnyFZ7BQqeModgjWA+AHckkCaT9qxJOEZ7tRBb0eTeIRE5lkQKV/6mGBCQpTMdwIPlBy8O5Qd20RM5xZMYdh0lBOI9I9s5JFGh4WmpeAlmAT9vrgtbrW7O6bJdCR3SPTsvSAN9gTJfR6uSydEXvhJ15so3KUbdYlJljY630FT9sX9UxDp0qEWTf73OxNORstvnOCfXJDY3/6AWID9S3YVsd016e4oAdtsPRFanc5VeF8oqJ4I8BUSWqQEK3PhIr2DYavqUhVcBYMfh0CUFToJccoVqaifEYRhrJprRI0k0C4/4z903YR2YM/EMlwlAU/DcYe6u2bW47jmDkrpW8ummbiE6FlyTaLFrJP4PqDSZA9a5au0PuTwaYOXVBqTLvT+LWp1HVNxnpMm8BYbDXodffBzJKe4PrmpAKR6GCrilxT4RAzfwv+oPpIXgmOEvYL0m4IHoSYWhidYGuFYw3vSB2JTG+iQmYeqIO5949vpMmk4RFEZLMd5fZqmrdphKCsU++4tQYEx6j1f8lEBht1rUNm+05HY1TLR5IBymBlLp+d0zlTaLigIJr/BzMgOOGumDWURTYjFGppfsNaMmwcijznTwEz9FqXkYgB8sOULvNW19hX3cQIsg2Aocq1DX/R9YqbE0NAkrUOz/M6HzI0I9p79JFwQSixrtFmORr2VS6qrktRtdADqUjVnAq2hOo2S/8MhnOzuc9HDCMqEUMQTDEHA7sB6cj
+ T+sSjLJU
+ 7zMfWEgiaNz+yJmI7sC9c69McsDAqsRkquwI8c1cfdh2uf4zYlVRqJXmAEY6xfeaTvewmvI7XY7p6lUnlhiUjUgV6T+izUSFii+MhvZ1Okd+9CBKyaVy7O0VCxogwM6fpttAhxqWg850I3tAANqMx+XWJpNttK5GQJoJgfLy/elSx7K81swxYNBOpvxGBkJ4R2CVugkP2X0vrbMe0SF2BQNOhX1U3laTqij2ta/54J/Qa+JdjdWVoIhMy3a6QtLr96ejL1XexV1kgXdCmd+6rvD5XngBbLcynkaNYkEufdR8mtI4PWfJsVFwSSNXSHPR23xOzYXZfJKp0BSAEuK7YQEmo/Skvpejf+D53Ja9qVkcNt1zYirxNRQXs+/vF5S9WsdWhQ0tURxVOXfg5fFACRTRJeSfnvgsG36Fu8ur5i4ywzYg8rPsyV8/ZA6gAeR6KXoym9EKPevc/7Os2YCT/Mu4zQvPKdtSdaZnU4T0Y1NtPotl+JnSCGi0sr8mVqjwEZhejQDl9wgNwmzgAgTjhoWk3u28H0UbIdjSDlht8Ts1Q7zGfqfr9px7d0q1a0h67K/Ts4PEOjuy2IH0dnetEV6m9ikhko6337+gOmO+o1w2YrfCwEh2UH5g17DdKu0gC62nIPGz1EEKOxmHfB8D9XT201Q+iXxQUODxHImikhjZRpQ4=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -98,78 +170,61 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 08, 2026 at 04:14:45AM -0800, Joshua Hahn wrote:
-> When a memcg hits a memory limit, reclaim demotes folios from toptier
-> nodes and only swaps out the ones it fails to demote. This is so that
-> limit reclaim participates in the cross-node LRU aging process.
+On Mon 07-12-26 20:46:11, Roman Gushchin wrote:
+> "Lorenzo Stoakes (ARM)" <ljs@kernel.org> writes:
 > 
-> But demoted folios still stay charged, so it does not bring the memcg
-> closer to the limit. It still counts towards reclaim progress though:
-> - try_to_free_mem_cgroup_pages(): if demotion can satisfy nr_pages,
->   the pages are not swapped out.
-> - try_charge_memcg(): Demoted pages count towards progress, so retries
->   are not used up.
+> > On Thu, Dec 03, 2026 at 12:14:12PM -0800, Shakeel Butt wrote:
+> >> Please drop this patch as Roman will continue to help in maintaining memcg.
+> >
+> > Hi Shakeel, sorry for taking so long to get back to you on this.
+> >
+> > As per other responses, this is really only about bandwidth.
+> >
+> > 16 responses over the year and 4 over the past 6 months, for a component
+> > this busy, suggests the bandwidth isn't there at the moment.
+> >
+> > As David said ([0]) there's no shame whatsoever in this, we're just trying
+> > to ensure MAINTAINERS reflects those with the time available to do the
+> > work:
+> >
+> > 	"A maintainer that is unable to keep up with the responsibilities, for whatever
+> > 	reason, is in fact no longer maintaining that code.
+> >
+> > 	...
+> >
+> > 	It happens to the best of us and there is nothing shameful about that.
+> >
+> > 	But that person will be listed in the file and contributors will have the
+> > 	expectation that people listed as M will actually take ownership of their entry
+> > 	for code submissions, reported fixes, high level guidance, conflict resolution,
+> > 	community work ...
+> >
+> > 	This gets even more important as we delegate more responsibility to MM component
+> > 	maintainers."
+> >
+> > So I think it's a question of whether this is likely to change - Roman, do
+> > you expect to have more bandwidth for memcg maintainership moving forwards?
+> > If not, would an R: entry be a better reflection of things?
 > 
-> When toptier nodes have room, this is the undercommit case that commit
-> 3f1509c57b1b ("Revert "mm/vmscan: never demote for memcg reclaim"")
-> describes at the end. A memcg at its limit keeps demoting its own memory
-> to the lower tier with no bound, as long as demotion target nodes have
-> capacity to take the demotions. This leads to memcg-limit bound
-> workloads on otherwise empty machines to run mostly out of the lower
-> tier. If NUMA balancing tiering mode is on, the demotions constantly
-> churn against promotion that then brings those pages back to DRAM.
-> 
-> This has been observed in Meta production workloads, where we see
-> pgdemote_direct taking up about 80% of pgsteal_direct, and CXL bandwidth
-> continuously being hammered while DRAM still has 60% of its memory free.
-> 
-> In can_demote(), for non-proactive cgroup reclaim, don't demote from a
-> node whose free pages are above WMARK_PROMO plus a watermark step, as
-> long as memcg can swap. WMARK_PROMO is where kswapd stops reclaiming in
-> tiering mode. The extra step keeps a node that kswapd has just balanced
-> from immediately counting as having room.
-> 
-> The tradeoff is that while the toptier node has room, cold pages that
-> the memcg already has on the lower tier (e.g. from proactive reclaim
-> or earlier pressure on the node) can stay resident while warmer toptier
-> pages get swapped out first.
-> 
-> This still leaves 3 participants in the cross-node aging process:
-> proactive reclaim, kswapd / global direct reclaim, and memcgs that
-> cannot swap out.
-> 
-> Signed-off-by: Joshua Hahn <joshua.hahnjy@gmail.com>
+> I hope so, but obviously it's hard to predict anything now. This year
+> was really busy with Sashiko. So if you/David feel strongly about it,
+> feel free to drop me. R makes not much sense to me.
 
-Hi Joshua,
+I do agree it is hard to predict anything at this stage. I can say just
+one thing. It is better to have a committed (even if not active
+recently) maintainer than not having one.
 
-I think this patch is just papering over the corner cases of the
-existing reclaim code, which is itself very confused about aging now
-that we have tiering and demotion.
+Now that memcg is moving to a dedicated git tree we will see how things
+work out. If we are not keeping up we might need to reconsider our M
+entries on our own.
 
-Before tiering, each NUMA node aged its memory independently (whether
-that makes sense or not is a separate discussion). Once we define NUMA
-nodes as tiers, aging spans nodes/tiers, and demotion is part of the
-aging process, similar to deactivation from the active to the inactive
-list. Johannes made the same point in 3f1509c57b1b. In that world,
-avoiding demotion messes up the aging, and the tradeoff paragraph above
-is exactly that. That said, activation and deactivation within a node
-are much cheaper than promotion and demotion across nodes.
+That being said, I do back up Roman as a co-maintainer and I am not a
+huge fan of stats based nominations and more imporatantly
+de-nominations. Stats might be good to start discussion but it should be
+a personal decision of anybody involved.
 
-However the reclaim code is still structured around aging within a
-node, and demotion is patched on top of it as a hack. For example,
-get_scan_count() computes the scan targets of a node only from that
-node's LRUs, and shrink_folio_list() treats demotion as one more way
-to evict a folio and counts it as reclaimed. That is why demotion
-counts as progress for a memcg at its limit even though nothing gets
-uncharged. This patch adds one more hack on top, which decides who
-takes part in the cross-node aging and who does not.
-
-We need to take a step back and restructure the reclaim code so that
-demotion is part of the aging process from the start, for example in
-how we compute the scan count. I think aging needs to be done across
-tiers/nodes, not within each node. I don't know yet what that will
-look like concretely, but I think we should invest in that instead of
-adding more hacks to reclaim.
-
-Shakeel
+Thanks!
+-- 
+Michal Hocko
+SUSE Labs
 
