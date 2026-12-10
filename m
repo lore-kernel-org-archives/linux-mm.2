@@ -1,78 +1,86 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 240DD606A323
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 08:52:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E261F606A33F
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 08:54:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZLMztX6N
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XfCzqBXk
 Received: by kanga.kvack.org (Postfix)
-	id AD3046B05CE; Thu, 10 Dec 2026 03:52:51 -0500 (EST)
+	id 09CDA6B0746; Thu, 10 Dec 2026 03:54:05 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A84436B0744; Thu, 10 Dec 2026 03:52:51 -0500 (EST)
+	id 04E7F6B0747; Thu, 10 Dec 2026 03:54:05 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 999A26B0745; Thu, 10 Dec 2026 03:52:51 -0500 (EST)
+	id E57A56B0748; Thu, 10 Dec 2026 03:54:04 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 33D8D6B05CE
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 03:52:51 -0500 (EST)
-Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id A02B416066D
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 08:52:49 +0000 (UTC)
-X-FDA: 85527458058.25.EF79135
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf08.hostedemail.com (Postfix) with ESMTP id D67C7160006
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 08:52:47 +0000 (UTC)
-Authentication-Results: imf08.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ZLMztX6N;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf08.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id C4B6A6B0746
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 03:54:04 -0500 (EST)
+Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 569901A0596
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 08:54:04 +0000 (UTC)
+X-FDA: 85527461208.05.C49E251
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf15.hostedemail.com (Postfix) with ESMTP id 8D402A000C
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 08:54:02 +0000 (UTC)
+Authentication-Results: imf15.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=XfCzqBXk;
+	spf=pass (imf15.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796892768;
-	b=Qihq0WgEqFxdDoRx+VtpcPnRcbmLOm2nApXTpQP7DEpLo5u+7xy3tDomQxulObz9rcyvSr
-	DSaqdTNOufO7eG6mKJm24r0xEspmGRAlCzUqQFKtcX8qhw375T3iUGNtqBGIl2y44wP45e
-	9t0/JJuvy44pLZavxICH2Z57m0r5RI8=
+	t=1796892842;
+	b=kJusskPOnThEZpUyJ/tAA9pxNIBTFbRNHb7UwLNknN+FWo3aCf+OJ+rUP7afVtCJgE5z+w
+	SGZegKnpn8Uixwr7cd+R5mbXOm//GAouCv7tQHRH5l8JJ9xZGZCIF0x62N6FITIRvqBhaK
+	cE8I7sv1+HGafFDmhJuxdwmXoWkNokI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796892768;
+	s=arc-20220608; t=1796892842;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=rtDnNzpvmw75m4iSoJr2ycgavzDPfK5vCaqwyPXjPYY=;
-	b=e6iCRgRpQi3PbY1yvdt9IDEmD5J1wwpuoEmX02/KiLHtppsLKeGi2RWHDKVI062f+54qdY
-	azHkskr+64/LomMOfxkjpeAcmFjZ9TvECTub+BC1S+VXAi7BHrfrf7UmWocp/4DhYyiCUy
-	sE4Roltf2m/Djt5eAtVdLXRkaxZ/mZ0=
+	bh=ZD8LwCqX7qBhqf/I2/qiGwy665+bGRticCk4cIaFiqA=;
+	b=2QTysjhq3p05ct/YCZB8Oa4iDrw+AK2oYYA76xf2vA8k7ygMlDMFVyFUAE+VdCgM+p3uXt
+	teIgyGVtk4XwslEWlprAMZDDyoX30DexIq6P7sh36V9JmJQHXh2dkaNU/9EuAiwhm06YSD
+	mNgGAyFg+Fn0uF3RnH3Vs3rK890DfLU=
 ARC-Authentication-Results: i=1;
-	imf08.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ZLMztX6N;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf08.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+	imf15.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=XfCzqBXk;
+	spf=pass (imf15.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 81AC361DB7;
-	Thu, 10 Dec 2026 08:52:47 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B60511F0092B;
-	Thu, 10 Dec 2026 08:52:45 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 762F245383;
+	Thu, 10 Dec 2026 08:54:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B4D51F00936;
+	Thu, 10 Dec 2026 08:53:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796892767;
-	bh=rtDnNzpvmw75m4iSoJr2ycgavzDPfK5vCaqwyPXjPYY=;
+	s=k20260515; t=1796892841;
+	bh=ZD8LwCqX7qBhqf/I2/qiGwy665+bGRticCk4cIaFiqA=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=ZLMztX6NNA+sEEJvmzKgpOFfL6XY51MOQG00b1DPB+7nVW/HBb/DyOWs+rEv01Syj
-	 4AfbGSiJ4hC1mjrYSKVY6hV90WeuDZxtxpnY+Fk5y4QLPXH1KqlaEosgl4YCE3liL/
-	 fnrIfmYxRwaS9oNV3hw1wj26xJ/8fKGO/25w5bMpRjVtsKh+aNZhzQ50wKrKhxiXN4
-	 b13yASPADk7uDlZ4s1qccpGwLm4ZkI+2TF9TItKu4MBlYCFLlJSgz7kJnQ39rMDt7X
-	 kBnd1hC5FEO6xcJ2P+H1n95HdJJCaOTwzWMG1jG3o3ZpOH24Yo26LMNCaWYTuW6bmY
-	 y+oZh0wbY/riQ==
-Message-ID: <b9af2969-574a-4a8a-a6cf-ac3b5bfe07f5@kernel.org>
-Date: Thu, 10 Dec 2026 09:52:41 +0100
+	b=XfCzqBXkcroyrsfTAamXEAJwHBTd7O7kb1HKpumDdayhpH7mUyNVN3XaIM/EoUkrw
+	 0WNbXfGNfj0br7vZpaDCPi6fC8vM20M0GYoCoIH2dIR92oZ7BKzzaqBlhpgMAMYaVn
+	 IsB0pTmFNGLu7oDKAkoxpthIqhTOpN2ARxVvwmGZuab7DkHqdMTEpVjrH+CxNpnFxw
+	 eDPwRnKkJX3q0m+Xh23k6bBk9C9xZz7ga+1CbklM8j5wvM/zCe4nEXLVnNr5L/o+5o
+	 VLE/DSUkngRFfzm2X0ZFWdJxhsHyrFC0K0Q9yMPFuWjshl23oew58Hjd+FrFXH5xzt
+	 CVI00DT8VS6zQ==
+Message-ID: <7b9129ff-cadd-4399-a3f3-031da4529599@kernel.org>
+Date: Thu, 10 Dec 2026 09:53:53 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH] mm/secretmem: avoid spurious SIGBUS on concurrent
- faults
-To: Qi Wu <shijing.wuqi@linux.alibaba.com>,
- Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>,
- linux-mm@kvack.org
-Cc: Lorenzo Stoakes <ljs@kernel.org>, linux-kernel@vger.kernel.org
-References: <20261210032522.27628-1-shijing.wuqi@linux.alibaba.com>
+Subject: Re: [PATCH 1/4] mm: use release semantics in set_page_refcounted()
+To: Zi Yan <ziy@nvidia.com>
+Cc: Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
+ Andrew Morton <akpm@linux-foundation.org>, Jan Kara <jack@suse.cz>,
+ Kiryl Shutsemau <kas@kernel.org>, John Hubbard <jhubbard@nvidia.com>,
+ Johannes Weiner <hannes@cmpxchg.org>,
+ Brendan Jackman <brendan.jackman@linux.dev>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Oscar Salvador <osalvador@suse.de>, linux-mm@kvack.org,
+ linux-cxl@vger.kernel.org, stable@vger.kernel.org
+References: <20261209-set_page_refcounted-v1-0-9608eebc4f7d@kernel.org>
+ <20261209-set_page_refcounted-v1-1-9608eebc4f7d@kernel.org>
+ <B7B70271-A517-4096-BDCD-285D8FA79989@nvidia.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -119,21 +127,21 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261210032522.27628-1-shijing.wuqi@linux.alibaba.com>
+In-Reply-To: <B7B70271-A517-4096-BDCD-285D8FA79989@nvidia.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Stat-Signature: ckaxk681c73t6uqafpin8874nigoc54b
+X-Stat-Signature: 9yq75fgdh1mzg9scj3drah3qfurikj71
+X-Rspam-User:
 X-Spam-Status: No, score=-8.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
 	autolearn=ham autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-Rspamd-Queue-Id: D67C7160006
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1796892767-200413
-X-HE-Meta: U2FsdGVkX1/0bHWNY0TKHmAMWZbWbM64XDnaaBO0OKoCezR/PyD8O52oVcsx9dPjKCXPsPqxDPb+J1a4nonpTr6MQlEyXthluez+hylberAH8mhGoFnJ/VQBfExncIzOHVVZLlraeo5iNimAVTMLBG26q/Y2KDsTP/bhE5W9v5aK8DfFvByETSL6Ugq8xW+Aq1PGuGRWQpKhxZcT+0CQ0WrJvA5KWXmgXoeq5DuTAEzshPV77gnsD1upGL1ncl/fx9CLo8u+6ICV/dKoUlTVwzkF2I2019lLUmjH6FpOiZHGi6y7GfBnX/6z4L95ALNemeQbj77nP/yUthSCSPktWeZ2WFT/75m7j+i6wmVP2Ae4qxYYKONXqNP3JIipypPlOIEbgppoqHMB/7KaR0LFYos3zum5/B3n2lPEo8+5JbZizsMk9nuAuEqlIBYmTVOIvePSUhVjyPNezUSJmPfpMcCkZ/c0Vsc25cQdHmCm3wdA8yKpFOxcfW99+f7v4CqxutSFAUHpfD8/CbTmw67Fu0q5fiEg+b3qOsPYNguFZxj+81gdiC2fQvRv2YK4/fmgWhsx3zQ3fMXRL/P8rx1ts5nKQZY/ION6F94v9T8xyrbgW6LHj2tlOtE62fVeuxNQ0F7AgS0PRHN7yCEWdCFqMFHTCyWwMHco/9GqHCjCRIaW5Mj2wGbNClSn+7fgXu6IVYUWvamKIX44ZXAMpnCwqOwic9a5ss32yuM3NWMtrPT9jLpLAY+uZe1rmTUla4MkvacB6kgimnsCoa0DHNwAHShhasucam0iSfV/NU2wgcmHG37L3mygL+GJZpdKHWyEAW7hK9Ta73ncMRhWmkgSmuRQrYCapiyq60LQvOG3LPGiRY7dVRJC3gy/CuATm8MwG/PaTAnpu2NlJBAlOeltXIbu//m4TKwv1safZ01TNlDW+WZyImujiSDb0pvuD6QQCw8EMgpJ2mxQT18X8q4
- 3AHrFWDX
- A6v6iPp9KPDrzVHY4xg1mDins0mRQQxHcWSRLvBm3SaJkdwi3h9vMOytZXnwpqHB6VFc0ZFrylAn7Jt8UUuFnb/QATDf0d6cgKIwEP1aUBqnidsG18cSnIMu6++XCUpU9ASf+fzzBOjwNkmNj+WcG6g28lGqIJFrDON9RX+XZEUEPooJSSu8hIkXTpbq4BOzYmlXnCfJfH/xuIiDKssIfOw1b+Uh475YAnVpswMQneDQ566W4MVDPb5R0XZk6HI7YDZrtUyMZ14dgwd5Qaq9KlLTKV4EHNd+sQrNpTfeAVieVNLFksGYy1+9l/PaUag3SGB4Ph7/P5Z1gFgKXYqvC5cjDi7We2jPIlLLvoz5m0+H46hy4bOXHTUE7x4N16t9y+FEk3fsJXK1pbzDQr3KghMhdgfem/5AW38oP92hygi1m2veKJTK7OUXCQmhWqYDj79u40heg7rbAhwiJI2Yvb1JTf0WkZ0VRyPqH
+X-Rspamd-Queue-Id: 8D402A000C
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1796892842-311597
+X-HE-Meta: U2FsdGVkX191a9aisKJbc4CpJsAiylq2bLj8bUc/nOU19PhtdUNgBrNUzLgLe+Vtzrjb51gJbHSRNeuIFU7R3A0cXvHyIlgvsLrv/sGe7cT1US0wR22hUPYUAZHG4fc+pO0xq9nsYYheFvtD6yhK6uM2iZTw0JTVgUGVhx8Oky1NDOAu4Y/2V+tpa4b2o6nXU+wRc6zWORvFhccQBjA7q9hN5Ow8FzHte7d8dMRUPpyiIs2WAqbc9u5Vwpj285K0LO8h+BUjE1yYkuA2BUHpLYVogf1uw/RT+Tnfih0kM6ZsMZPEeKSfXb3McqHs5W5zyWOK1WIWKoHTACuZRoTeMDF9kwKPCBSFE2nMaECbgX8o0E1mxFWr+vE+s+o2ct6LGi700rKTLz7NZl3o0V6pE6vue46BhJh+aU4jW7dARA6bCI1E1IoDn+8xgpaR3IElSUUwVMO+VBZRihjYoktHI3GxbOen+wDHldt9P8FLlxdBbhxZ+NRK/xgpXunl16hagME0gQFc5RbzFiywI0CmHlpfxNjdBOx+7YDhnGxgK1y0ZaNU7Yp5cCCQsGd55BZhNRZ54ktwqIcBsRy1ZzHn50eZ0yG/6gOWZa6v7I+brhjlLadxB7EorT0ybtU23a4rBs58cg/EPXbJ5dDnevwxm7U/6cSa0dCxoKr38MG+VEKd+P8X3FZdbg3XSxfOFKoJ/rsTkTo/x1kWUGH4sBviWwhEibqoN15edV3Z/0ZQNhcwqNTtLDdOzld9VPBruDlj5sAC1lSQzRl1f850dX0DIFayvQ3IjHH4FvNzHo+xGNCkpG8/O5gB78qQBKN6qub+fCgtUCvci50abPjKXleN969Dx4s6XaywvRBHB7AZPuUyWqB9X6V31loee9kM7WhfvrTgEifYUZYdaGwKdQN18M28kgILvQWolmQDRkVe4uqlmjT1BB9bsQsaEnv/XXTc9BE/ZK3fFKCvQIuW7XB
+ hlDMpJWK
+ fANaf/CMq2aYSfax2HOShoLJz/o+wAF3mSKb23Gv6COM5xN3PDpKX2p89zZVK0LkqlstFcdMJvDPCYwyJycoYi+IKcUPScvaX01iW0xMsTgpmteFq1Tq2fLTcvlW2asU+mOL1pdVOiQRpEUh1PqD72VWJip27PDoGjPmMviH+obS0sHY+gXcSQaITRbAHB41wk85umhdHvV9nE2DSgGS2w8otonDdzoQiY0MGaKVK+b6qFo0dr+D+VYY3fiWN1hJas6fYgz20rzrcd95KaPf4s4XS4PFe2bSVOrOZ8A8XfwtGKoeF7rToDwjtAFLmSvT/CnGriI6bw+ov4u22Qqo8YPsz2udtX4dJxCacUmwJRfabq9qCyWf3jGLDsaFNO/UlHLHuzV03B7iLgPsuM5ovPGT+D19C8x+EI+Vndh7MLQfZpXQns24RiopKJq37EmMqZniuGUjgOmuMTxRuNQnsapverUl5TYjP8UfJ3+25JFKYnQ2BBqvQr6Iak6yaegA1Jvk2+2ffXw+BKaNm45EqcEBvfjP1raQtr7UU
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -142,52 +150,31 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/10/26 04:25, Qi Wu wrote:
-> secretmem_fault() charges a folio against the user's RLIMIT_MEMLOCK
-> allowance before adding it to the page cache.  The page cache only
-> serialises the insertion itself, and filemap_invalidate_lock_shared() is
-> a shared lock, so two faults on the same pgoff of the same inode can
-> both find the offset empty and both try to charge.
+On 12/9/26 22:16, Zi Yan wrote:
+> On 9 Dec 2026, at 15:20, David Hildenbrand (Arm) wrote:
 > 
-> When the remaining allowance covers one page but not two, the second
-> fault fails at secretmem_account_folio() and returns VM_FAULT_SIGBUS
-> while the first fault goes on to insert its folio.  Both faults only
-> ever need a single page, so the second one is rejected spuriously; a
-> retry afterwards succeeds, because the folio is in the cache by then
-> and needs no further allowance.
+>> When we hand out a refcounted page from the page allocator, we can get
+>> speculative references as soon as we set the refcount to 1
+>> ("unfrozen").
+>>
+>> Users like GUP-fast expect the page to be fully initialized at that
+>> point. For example, they assume that a compound page is fully
+>> set up (especially _pincount initialized and can be modified).
+>>
+>> However, set_page_refcounted() uses a plain atomic_set(). Consequently,
+>> on weakly-ordered architectures, we can get a speculative reference on
+>> a page before initialization finished; for example, GUP-fast can then
+>> corrupt the _pincount, or leak references on large folios.
 > 
-> Add a per-inode mutex covering allocation, charging and insertion, and
-> re-check the page cache under it.  A fault that waited for the lock
-> then finds the winner's folio and reuses it instead of charging again.
-> Faults that find a folio already cached never take the lock, so
-> re-faulting an existing offset stays parallel.
-> 
-> Accounting is unchanged: the allowance is still charged once per folio
-> inserted and every error path still refunds.
-> 
-> A reproducer maps one memfd_secret fd MAP_SHARED into several
-> processes, leaves room for a single page of RLIMIT_MEMLOCK allowance
-> and faults on the same offset simultaneously.  A control run faults
-> distinct offsets, where no folio can be shared and a SIGBUS is a
-> genuine over-limit failure.  64 children over 50 rounds for the shared
-> case, 8 children over 5 rounds for the control:
-> 
->                               faults   SIGBUS  retry_ok  retry_fail
->   before, shared pgoff          3200      939       939           0
->   before, distinct pgoff          40       35         0          35
->   after,  shared pgoff          3200        0         0           0
->   after,  distinct pgoff          40       35         0          35
-> 
-> All 939 SIGBUS in the "before, shared pgoff" row succeeded on retry,
-> which shows the folio was available and no extra allowance was needed.
-> All 35 in the control rows failed on retry, which is what an over-limit
-> fault looks like.
-> 
-> Disclosure: an AI coding assistant helped analyse the race, write the
-> reproducer and draft this changelog.  The fix and all measurements were
-> reviewed and run by the author.
+> Good to know this. After discussing with LLMs, I will add one more
+> preparation patch to my PG_folio series to change folio allocation code
+> to allocate a frozen page, page_rmappable_folio(), then unfreeze the
+> folio to make the folio public. Otherwise, PG_folio, set in
+> page_rmappable_folio(), will change a refcounted page to a refcounted folio.
+> That is probably also good for moving folio field initialization from
+> prep_compound_page() to page_rmappable_folio() in the future.
 
-Who cares about this races?
+Yes, I think so.
 
 -- 
 Cheers,
