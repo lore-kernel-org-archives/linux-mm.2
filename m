@@ -1,130 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 74E0A606A31A
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 19:33:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 355A9606A31D
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 19:39:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HPh4WxjL
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=JK9YxIHv
 Received: by kanga.kvack.org (Postfix)
-	id 26C336B0939; Thu, 10 Dec 2026 14:33:37 -0500 (EST)
+	id 0095F6B093B; Thu, 10 Dec 2026 14:39:46 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 1F4826B093B; Thu, 10 Dec 2026 14:33:37 -0500 (EST)
+	id EFBFB6B093D; Thu, 10 Dec 2026 14:39:45 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 0BDBA6B093C; Thu, 10 Dec 2026 14:33:37 -0500 (EST)
+	id E12196B093E; Thu, 10 Dec 2026 14:39:45 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id C99076B0939
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 14:33:36 -0500 (EST)
-Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 3F582C0850
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 19:33:36 +0000 (UTC)
-X-FDA: 85529072832.03.71D6402
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf17.hostedemail.com (Postfix) with ESMTP id 415D14000B
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 19:33:34 +0000 (UTC)
-Authentication-Results: imf17.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=HPh4WxjL;
-	spf=pass (imf17.hostedemail.com: domain of yosry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=yosry@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id B9FE46B093B
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 14:39:45 -0500 (EST)
+Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 4428D407FC
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 19:39:45 +0000 (UTC)
+X-FDA: 85529088330.24.36947E6
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf04.hostedemail.com (Postfix) with ESMTP id 4ADF74000E
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 19:39:43 +0000 (UTC)
+Authentication-Results: imf04.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=korg header.b=JK9YxIHv;
+	dmarc=none;
+	spf=pass (imf04.hostedemail.com: domain of akpm@linux-foundation.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796931214;
-	b=pXv3i4yCLcJ1uyMM2OAI32JEH2DVhzjoVuPbVRkAiE0PK0eiQEfK6ENoVHf7Q6OosMdcwB
-	nh80H/Ab0Yrob1DvmmO9QjHPMIz2fINPJIbOdvMUzZHdiS0HYq4q7T5Ue55kkXMDfLDgf4
-	8JbUDjcr6I1JGu9E+Inb0Uc9azsuUaQ=
+	t=1796931583;
+	b=diDUUanvLdjKMwG5eReA1RfKfGQx7Ng97+h6IJih2pJOlhryGICXE6cvraE3XeCaHXcs7P
+	H7sz3OXtzm0Sjfxg849o+Rw+kWGkRXETTsZJ+zIjNllLn8ywhvOWN9qvbEKOANhCOCX2wf
+	ZSKRkJvPS8gIel1SuXmGhntD53ue3j8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796931214;
+	s=arc-20220608; t=1796931583;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=ZcUjpPCNYzBxhF8+Eqe5hv8QXYCID8ZaPrSfQ7uGakc=;
-	b=mZkAW0/SY1QnNRmTXh5lBxQ7T7bvr0eAm53oII6epGx0OECaptDlvailvec7ozg44iEtIr
-	PpbE5YWniaL/WpxdkJNjeeb/jR14UAwtXrUPRABd9xi7TVI9GNnM1/oSL14Xs5Br+ohMsV
-	l1PQmSPG9F4HSfOw8cfxTVPZXU5ngu4=
+	bh=A2mCr4RE7MJQ0PY1F1Lhk3zHsonA6oI44TllQgES0c8=;
+	b=ndbxHmNIqbHCl/C/U7OXCz1x8zfSHQvyFA2bXxuIqVk9uL9Jh6Glq0TRY0jK469gBF7aer
+	9G+Fe3rw9g+0W9gs6WaUhPmTRI/EEh5mD3a8GsQVORt8QO8TxIzBwlDVLkt2FW1A+fz2JS
+	ZpRehy1ZDNmdv9/GMgq5I5ywT0WkZhQ=
 ARC-Authentication-Results: i=1;
-	imf17.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=HPh4WxjL;
-	spf=pass (imf17.hostedemail.com: domain of yosry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=yosry@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf04.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=korg header.b=JK9YxIHv;
+	dmarc=none;
+	spf=pass (imf04.hostedemail.com: domain of akpm@linux-foundation.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 91C2146027
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 19:33:32 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 791A51F00A04
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 19:33:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796931212;
-	bh=ZcUjpPCNYzBxhF8+Eqe5hv8QXYCID8ZaPrSfQ7uGakc=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=HPh4WxjLDX8IbKapG5AS46E+vq6sprbqPPpVDeQi61ZYboxFAD1a6QcedokU90Wr8
-	 Kl9A/iJDP2HB3Q632tbY5lrEKasu1l3sdDyrydie0S7yMilYXuAFnvvNYFSP5kfb37
-	 DpNiFZ7zzu40feVJyUAmpzokbN8ar+UMk/8uFpid+XcwZFXX/3c18HI2jXPYFoHDJd
-	 YfgofNOqMKtN1JTWrNtmR8erR3dDUvT3T10lJ3I5mberLl3RyfFMBZkQkXw+ddLED7
-	 HHVsE372ijX51HVecv1DLwil///EipJQPvZAP6yijyzB93l/59pFyGBNATMu2LBR1e
-	 tlGhksXq/tJ4A==
-Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c52640e8b95so39538766b.1
-        for <linux-mm@kvack.org>; Thu, 10 Dec 2026 11:33:32 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFjNAHRpfZfvUFi3hRHjAkbp/No/IaU/W8zxaY6Mlew9InEFWKVcZ4BdnAMQoGasb3pEjwKVD9LVA==@kvack.org
-X-Gm-Message-State: APuU4Z+pofBEAKO9Xdrf6DYUw21TfuKOTr54gsfb6fAWKWqmYyFZq449
-	wdFfftxty8UByng+v1C6uyMvzmhuryKD0vigyseALJ4GkaykX+zSQdKRXOLxqOgU4brcONmtuaW
-	MFOh/EhaZMWzXzZHKPYSHysTvr+F9DSg=
-X-Received: by 2002:a17:907:7291:b0:c42:2d07:4c38 with SMTP id
- a640c23a62f3a-c55d1165e3bmr16059866b.26.1796931210783; Thu, 10 Dec 2026
- 11:33:30 -0800 (PST)
+	by tor.source.kernel.org (Postfix) with ESMTP id BA364605CB;
+	Thu, 10 Dec 2026 19:39:42 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 228E81F00A04;
+	Thu, 10 Dec 2026 19:39:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1796931582;
+	bh=A2mCr4RE7MJQ0PY1F1Lhk3zHsonA6oI44TllQgES0c8=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=JK9YxIHvAibANkPcqA3x8/OiGheboPzy96d0Q5HBFKzcfMercr6OU6XqrqKIOfT3Y
+	 BEIyC883Jwzvuq/JpRVDTNtPEyj5o4P+HeF+szv0mt07ePt+VcrdMZqy1/CdWpmvZw
+	 lXDECKjopAb+ZbkYEG1UFAMQ7LlRKQP0GtEZZ254=
+Date: Thu, 10 Dec 2026 11:39:41 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: Hui Zhu <hui.zhu@linux.dev>
+Cc: Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>,
+ Roman Gushchin <roman.gushchin@linux.dev>, Shakeel Butt
+ <shakeel.butt@linux.dev>, Muchun Song <muchun.song@linux.dev>,
+ cgroups@vger.kernel.org, linux-mm@kvack.org, Hui Zhu <zhuhui@kylinos.cn>,
+ stable@vger.kernel.org
+Subject: Re: [PATCH] Revert
+ "mm: memcg: skip the RCU lock when the memcg is not dying"
+Message-Id: <20261210113941.b2315ed4d0c5de07b380d50b@linux-foundation.org>
+In-Reply-To: <20261210083855.482119-1-hui.zhu@linux.dev>
+References: <20261210083855.482119-1-hui.zhu@linux.dev>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-References: <20261201-cleanup-inactive-mm-maintainers-v1-0-a20c7610600e@kernel.org>
- <20261201-cleanup-inactive-mm-maintainers-v1-2-a20c7610600e@kernel.org>
- <axHNXbFRzigP0e5I@linux.dev> <axcDUOjhaLGK3-0c@gremlin> <7ia4cxrcizu4.fsf@castle.c.googlers.com>
- <axrj5JJbBDtYRdjU@tiehlicka> <axrlo3Bt1EnMX7gN@gremlin> <CAO9r8zPvLNp46K-6sgeBSLKcJctUOw_+UqSyA1HxWhQeGs1t9Q@mail.gmail.com>
- <axr09x_uHPbyGMqF@gremlin>
-In-Reply-To: <axr09x_uHPbyGMqF@gremlin>
-From: Yosry Ahmed <yosry@kernel.org>
-Date: Thu, 10 Dec 2026 11:33:17 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zOadgaVHkbtp58dOYzvCA=ALyRzTBaGOHh_NXhfdod_GQ@mail.gmail.com>
-X-Gm-Features: Aa3M54qv1H_jaoqQPr-3qg8-CfztGuGK4jkWokI0cPig3UVWuB2mOLA29V-lt0c
-Message-ID: <CAO9r8zOadgaVHkbtp58dOYzvCA=ALyRzTBaGOHh_NXhfdod_GQ@mail.gmail.com>
-Subject: Re: [PATCH 02/17] MAINTAINERS: remove inactive memcg maintainer
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: Michal Hocko <mhocko@suse.com>, Roman Gushchin <roman@kernel.org>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Andrew Morton <akpm@linux-foundation.org>, 
-	Miaohe Lin <linmiaohe@huawei.com>, Naoya Horiguchi <nao.horiguchi@gmail.com>, 
-	Mike Rapoport <rppt@kernel.org>, Pasha Tatashin <pasha.tatashin@soleen.com>, 
-	Pratyush Yadav <pratyush@kernel.org>, Alexander Graf <graf@amazon.com>, 
-	David Hildenbrand <david@kernel.org>, John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>, 
-	Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>, 
-	Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
-	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
-	Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Zi Yan <ziy@nvidia.com>, 
-	Matthew Brost <matthew.brost@intel.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
-	Byungchul Park <byungchul@sk.com>, Gregory Price <gourry@gourry.net>, 
-	Ying Huang <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>, 
-	David Rientjes <rientjes@google.com>, Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
-	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Chris Li <chrisl@kernel.org>, 
-	Kemeng Shi <shikemeng@huaweicloud.com>, Nhat Pham <nphamcs@gmail.com>, 
-	Youngjun Park <youngjun.park@lge.com>, "Liam R. Howlett" <liam@infradead.org>, 
-	Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
-	Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
-	Kiryl Shutsemau <kas@kernel.org>, Dennis Zhou <dennis@kernel.org>, Tejun Heo <tj@kernel.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Muchun Song <muchun.song@linux.dev>, 
-	Suren Baghdasaryan <surenb@google.com>, Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
-	Rik van Riel <riel@surriel.com>, Jason Gunthorpe <jgg@ziepe.ca>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Stat-Signature: o1hodf9xiqcihw4nc64sz9u7hjak7fra
-X-Rspam-User:
-X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: fzm8ij755k3wb1m8s96s7qzp37jubf6q
+X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,NICE_REPLY_A,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 415D14000B
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1796931214-779973
-X-HE-Meta: U2FsdGVkX18TLck4atLqfDUQ3PXNxYZ0XInSPklxUFc258NSV1DUZpt1OlySPh//PIg3FoF76EYY+MA8cf+LRssuPg0cyQPLi96F0gZ40n5CWxUzGZQRNzdMc0E6ipz74j3EaWUzMj4HTAQVKzz6arQpOsFcoee+QXeoq0k+yOcxYKOJ2soArX6fX4jZUcXXfKO5oniNqLqiS9dwZQU4+npByqhGOOzEXJrhRhdhk/zJLT+NaQ3zclCRBGX51+bIAPao42JqetAr9FVmNuUT9FwHghauUOaWnR6BNYdM3Yh512+znVva6JdY5LFIX+i86CAYvvOITa0BAm4r6gsCtCLzQoAUIhQRmLHog/Moz5xPjDBO58e7DtRX0wfe/L8IzJr12V7olCvycKfWn26kuxOvzNJPNkkd2qe1HfoYQayrRGTB37OvvKh1ofkkMbZEHrsqzzZu4cnlFVHvqqNylIfrDwPAQ0hpZwpl47gDS3fAMTbwvMBDPHsFQ27D/V0lRoHKw3a+Z0gZ9iD5uiHaF3nKIQ7owC5fmhFAJOOUfZ5ZhFhbQ08eI9Kg+jfYjAq7FMuXgh2wOmhtU5Hv1j2XvLvg6wSkF4uMyDJZxQoPO8OH1Qxoo4duX1tRA6/xI7j2Fc3uvxGLe37iu8r31jDlpNFZWSqot6een6pewEqnMgWhhWB5HsySczju+hAhlBOjlFMM6UeZR0Qk9kKh5I+roo/oQDLK4k4VieuGsk3umaZZ0erdoEbt3iFKAW3+VvyGdL51q5LAent64tUl0TUJcQw12zYf9a3IRXRCbSxSwkNRcTK2//SWo19jVEWCMhCH9EeI9/H8b3TBr8WdWC9Gp+FM3TbWiCcplaaZy1Dtzs9Jt3csclIwvVXOWBZr7CzGjSYZPlifrHRG7Map6Y6WJ/JqMipG9p3ENBUK3Vjc3QnHRhtFs+SUtqGZf4inzL2UxIrmNNzfWEU8ynvM2MP
- rPUoM/qk
- e9k4Itu3dVCxbAOaI/AlCu4qFsxn/ctJD0Sys7OeICUj4FU+jNprZKqHOTd4Xvog3wHE4h/iL7H+hR/eLs61nHERXpKVoMyHsQeYjeGcrMuccmudhaGMNwYVVgwXrmaspJos/iSe6XrsujngTbdh1ZIihAGUgSYCoV8OcKuA/KBX2BylXkYHmj3LTht9SRhAjBX7dFjcTQTI/I94snPFF8SSef7CO+s/2BP1dzOKk3xA/z1LVDp4ZVmPmqAIEsYF2P0ywf06NgsJGRFwLeHH+SnT/Or6FGOnyFP1Yit1wU0qJMevqF8eE289kPlTDmkBSnPk+RmxFHuWWdGuSSJe6qilctTXle64DmRLBHpCiIrtoCNhKqUiEIBtSpHg89gchzF/VFgQqudPFqjKP6Vv24coo4aa5RAh4TuALrFwlLD7gpzfB8qSGJU7YxWYlWNK3CCZnuO4IjGV9YC8RBn03PClgKsvrxCIW8OW8/LOgHeA+4Dj3fTID9DbUbNB/UmfiN2kRBIxPqBhxdpFtsOyRrsYrSvPHkf6ybLBiQ/DaFnvAHJZfGxBkQAXL/DhbtxLLjzUjI5QV+ZjP0pNoQPcQRodFZjZUccK/1zxw1oHrPps9Zak=
+X-Rspam-User:
+X-Rspamd-Queue-Id: 4ADF74000E
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1796931583-387328
+X-HE-Meta: U2FsdGVkX19gqqoC6MKgdX/DJp2Zliu5hySVy4c0v+rtWvgKptrawJ6rJJcj6iGXaNd+R4fNU3cT37EUOHOQOoX8ypA2V0y3H/8cMG3EbLARgXwqwMzYix8Pc0y4it/ynhTdMPLj1/kzeKQ/+EtpxJMsLWcwx5zrjK4MD4L29WOBYhE04Or34oWa3SjZCv8nvzTLXMpuW3FCC/KiZjRQFe9W8VzCAdEuhUfeZ2czHh5d2gQ5lr3WhiWex1yOht7bjZaS38GaO2cLp+thaj/UgXghzo6GXFZGhSurA5F4Czgg8PYkZ81vywXM5ROr1QMsuud/luH667X4kzf+F3ZbWvCTd3vPDXab2wzqn31nsRAocvJYUtW5ComO4IWVy23gvhTMqa/jWm2u4bKGA15omSRW938Xtb3k5DcrAQMOXIplM7mTHVw01UNQ5N3882Xlq5iMpw3UcPYkl7+7XiFZTaCQZsrPpsE8q4klWXb7+qRHo4SV+4d7kznHAMmAutvXfTwxalF5zQAptYZ4niBj4ciergfGbxHvExj/8DxJ1olwWRUIa97/5JkhNKIOmEr1FYKxj/UWPmXH4Kyr15TKcxYd58Oug6Prxl4crmBbzYwM1K1r2BFKWpCHs4V3hZO3PARxZQF8Qgr9VT+04C2wsP5m9UsRIHOBJUP8jvD1mG+hiUKgQ2WK7xEw6JcYKw7JvD6gl1pTqB28CRtDPs7U0EOKIuNF5bu+kAVqJLY41IEdyenenCeB8r1KAbO7Mk9BbO8L960A2eMw5UABFUQihYpPUqnH8c+52aC5C/dJwI2SSQtFJB0TUityxI7xwE1aXjtJYVKMBgIt1oxhS+7IphfiZHo6CzbLO7FFq9L9/nnSUcj7TcI5Zh8K4G88c1br0HTQ/ZCKBiOexj0apkCkF/32eyen9rcJwf9mmDe1n2zAFBmz9n+HDY49Zz18/R7ofcjYgVeBttWFzDvj9oF
+ qEQHXJE7
+ HrCcDH/CLfDXA5N5qOK3W3R069GyC3p666JIw45IeJBdJQRPmGHLqXVZUOprpMsScLX6AZjjxQD9sWD3HRGrfBUPeNaP9yN09YWy5vwPrTfaMwwiFsxSV/GbAzqWwY0O8l9UlKmSsYkVupOD3HZWOR16ITW+3zxRzbpnVHbARU7x0j28ySDEVoIJKMwfPqvXxGH+4TtCURy2gvLTPancfwRh1r5vvxQwhdSXcIfy/A5/aKIm5xt6lYL0BKpdYJQzIQo1STfqWxSdNIQ0SihxOzUj8vFwdPLfd5a6P8eA5Gw7Trdlf/iLNDl24/0qHkpkyltkR+UMRW9jyOLE05QFMbCrg1eWfYxJj0gbxruPllbp3fDtc0AEGhvL9PsXo5UyKrJ7cxceXczugyFcOCNv5AbOrhGBkM6wUGR3iPDD++k+u3SslFLErXcyNCCFHsmBqjbmBfU0TZ0QI6uo=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -133,65 +96,46 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 10, 2026 at 11:26=E2=80=AFAM Lorenzo Stoakes (ARM) <ljs@kernel.=
-org> wrote:
->
-> On Thu, Dec 10, 2026 at 10:24:30AM -0800, Yosry Ahmed wrote:
-> > > > That being said, I do back up Roman as a co-maintainer and I am not=
- a
-> > > > huge fan of stats based nominations and more imporatantly
-> > > > de-nominations. Stats might be good to start discussion but it shou=
-ld be
-> > > > a personal decision of anybody involved.
-> > >
-> > > The problem is, if it comes down to personal decision only, that's th=
-e same
-> > > as saying an M: entry is for life, and at that point it stops being
-> > > meaningful.
-> > >
-> > > I think establishing that maintainers are at least minimally active d=
-uring
-> > > a year is a sensible minimum, and stats are the fairest way of doing =
-that.
-> > >
-> > > And nothing prevents somebody who finds more bandwidth from being
-> > > reinstated as maintainer in any case.
-> >
-> > FWIW, I agree with Michal here. We can certainly use stats to start a
-> > discussion, but I don't think it should be the ultimate decider. It
-> > should be the people maintaining/working in the area, who probably
-> > have a lot more context about why certain people could be inactive.
-> >
-> > Yes, maintainers can be reinstated, but it might feel like an uphill
-> > battle that isn't worth it for a lot of people. If someone has to step
-> > away for a while and then have capacity again, it might be
-> > discouraging (or just not worth it) to have to fight their way back.
-> > It's easy to lose people this way.
-> >
-> > Not saying maintainers should be for life, but that people should talk
-> > about it and decide, not solely based on the stats.
-> >
-> > Just my 2c.
->
-> My feeling was that over a year you'd even out the totally understandable
-> situations in which a maintainer might temporarily not be able to engage.
->
-> However, thinking about it more, I think I was wrong to front-loaded thin=
-gs
-> here for 6 months (I was hoping to get a sort of rough trend that way).
->
-> So I will send a v2 which considers only a year without the 6 month
-> front-loading.
->
-> I think in light of this in particular, that will leave Roman excluded fr=
-om
-> the series in any case, as it's clear that such an agreement does indeed
-> exist between him and his co-maintainers.
->
-> Again, to highlight, this is purely a statistical thing + not intended to
-> be a negative reflection on anybody whatsoever :)
+On Thu, 10 Dec 2026 16:38:55 +0800 Hui Zhu <hui.zhu@linux.dev> wrote:
 
-Thanks for reconsidering, but please see Roman's other response (which
-I also whole-heartedly agree with). It's not just about the time
-window.
+> From: Hui Zhu <zhuhui@kylinos.cn>
+> 
+> This reverts commit 7c0a645068deaf4c3a8c619ddbb8b84c477f9a9a.
+> 
+> [LLM-generated eye-glazing wall-of-words]
+>
+
+argh.
+
+Please have that empathy thing.  Understand that your recipients are
+humans who are buried in this llm-generated-etc.
+
+The first thing we humans ask is "why should I care".  So tell us! 
+Right there in the first paragraph in three lines or less!
+
+Fortunately we recipients have LLMs too.  With some prodding, mine
+produced this changelog:
+
+: A memcg stat update which races with removal of that memcg can be lost
+: on preemptible kernels, leaving the parent's cgroup v1 memory.stat and
+: workingset shadow-node counts slightly off for good.  Found by Sashiko.
+: 
+: This reverts commit 7c0a645068deaf4c3a8c619ddbb8b84c477f9a9a.
+: 
+: That commit stopped taking rcu_read_lock() when the memcg is not dying.
+: With CONFIG_PREEMPT_RCU the task can then be preempted between that
+: check and the stat update.  The grace period which the css kill path
+: waits for ends, reparent_state_local() moves the memcg's local stats to
+: the parent and the update lands in the dead memcg.
+: 
+: Disabling preemption across the check and the update also fixes this,
+: but it measured 0.5% slower than the revert.
+
+What do we think of that replacement?
+
+All the words you sent are potentially useful to reviewers so please put
+such material below the "---".  It is still accessible to interested
+people who follow the patch's Link:
+
+
 
