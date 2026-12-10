@@ -1,86 +1,127 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 02F3D606A31A
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 03:26:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7B17F606A323
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 03:43:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=XZEhknWv
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=lePA09VE
 Received: by kanga.kvack.org (Postfix)
-	id 21C5C6B06AD; Wed,  9 Dec 2026 22:25:49 -0500 (EST)
+	id 9BF9C6B05C5; Wed,  9 Dec 2026 22:43:25 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 1A54C6B06AF; Wed,  9 Dec 2026 22:25:49 -0500 (EST)
+	id 996866B05C8; Wed,  9 Dec 2026 22:43:25 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 091146B06B0; Wed,  9 Dec 2026 22:25:49 -0500 (EST)
+	id 886BE6B05CC; Wed,  9 Dec 2026 22:43:25 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id D198E6B06AD
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 22:25:48 -0500 (EST)
-Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 4EAEF16060C
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 03:25:48 +0000 (UTC)
-X-FDA: 85526633976.21.D839DAF
-Received: from out30-118.freemail.mail.aliyun.com (out30-118.freemail.mail.aliyun.com [115.124.30.118])
-	by imf08.hostedemail.com (Postfix) with ESMTP id 5DD7A160009
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 03:25:44 +0000 (UTC)
-Authentication-Results: imf08.hostedemail.com;
-	dkim=pass header.d=linux.alibaba.com header.s=default header.b=XZEhknWv;
-	dmarc=pass (policy=none) header.from=linux.alibaba.com;
-	spf=pass (imf08.hostedemail.com: domain of shijing.wuqi@linux.alibaba.com designates 115.124.30.118 as permitted sender) smtp.mailfrom=shijing.wuqi@linux.alibaba.com
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 6919A6B05C5
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 22:43:25 -0500 (EST)
+Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 00F2F12062C
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 03:43:24 +0000 (UTC)
+X-FDA: 85526678370.30.4BA9CE5
+Received: from mail-yw1-f177.google.com (mail-yw1-f177.google.com [209.85.128.177])
+	by imf29.hostedemail.com (Postfix) with ESMTP id 0527B12000E
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 03:43:22 +0000 (UTC)
+Authentication-Results: imf29.hostedemail.com;
+	dkim=pass header.d=chrisdown.name header.s=google header.b=lePA09VE;
+	dmarc=pass (policy=quarantine) header.from=chrisdown.name;
+	spf=pass (imf29.hostedemail.com: domain of chris@chrisdown.name designates 209.85.128.177 as permitted sender) smtp.mailfrom=chris@chrisdown.name
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796873146;
-	b=FmxPg1HxFZNsQ2WaQCoPyKzB47JbQYyy0MUmZ0u+tcPLyDAqIHE1WiZETx+brE903yhAgv
-	abdNjuv81LlGQBwZduXgbpyzrjkDUniuGdpDgJ1WA97zsaFVizBhS+GAQTV8uk57hiItMQ
-	mVezwE8LtWBNV80y2K1jLw2zS+hVZFE=
+	t=1796874203;
+	b=XyoyM4QfhETlE08wfdFc3/LpwASFPOruHSKdStEqPpt61Nbe9eCuK08sIhLT6mfVQsjxNL
+	Wk/dhvXiXDGSkUycg8x5T4cHHPtdqnu7lFl020HBf2y4i2aLcEPL5J35dvycy6GW94LfuV
+	UNyjUAeNSBQ2NjJ0pagXV2E1Yd14qvo=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796873146;
+	s=arc-20220608; t=1796874203;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=IUgnaWeQetmu4i/8xB/mm+ymSpc//qD4VKYm/bppRw0=;
-	b=icGBDxaLxp4dF7AXMEbx8D/uG4Pdg4TpxxXRJMaaU3kGPf6TU6AqBDhI+4ShFASQ/2fnTR
-	I3qGWZoXPg1QMaupTJMEADJ6A4kVAIZj079tafp1UoppHJiO5TPe3ZnfrkfJrHc+MEB4xy
-	lzKruSGuGfAezmy92lyekGDvfsYaZp0=
+	 content-type:content-type:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=GyfcbjGYW0rMYCexvAYAIQGIcd1e2FYXmo0g3MezSk4=;
+	b=gc9MsX1e1y1ORvgU3O/G7OLhB4Tkuyf5RLjQL3Gk4480/LYdXdigT9me+m39U1q4WRagb+
+	T1TG7q2Q8tUkUBbhTDVDLzomnSh7++Bq4N2MtKoMR92l+CtIjdH8I8wDrQtIj2Gn4lClzi
+	vLtlZYDV7sc51jR+J91NxdDiXheXc1A=
 ARC-Authentication-Results: i=1;
-	imf08.hostedemail.com;
-	dkim=pass header.d=linux.alibaba.com header.s=default header.b=XZEhknWv;
-	dmarc=pass (policy=none) header.from=linux.alibaba.com;
-	spf=pass (imf08.hostedemail.com: domain of shijing.wuqi@linux.alibaba.com designates 115.124.30.118 as permitted sender) smtp.mailfrom=shijing.wuqi@linux.alibaba.com
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796873142; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=IUgnaWeQetmu4i/8xB/mm+ymSpc//qD4VKYm/bppRw0=;
-	b=XZEhknWv+7Q2F6X1dx2w0n+56jg+C+9uuD/5iLHFOWLI7mTF6y6bS+TGO4N/lQ6pVicMWUcNRoR2VxMSERuZX6gdWvJnr3dlBUEv6M2wKmLwIRlZSBvaT9UHO0kN2it203hImyY2JD/MYR04hI15aH9jH6VvwhB5zx0mHGXi5nM=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R151e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037033178;MF=shijing.wuqi@linux.alibaba.com;NM=1;PH=DS;RN=6;SR=0;TI=SMTPD_---0XGvFT65_1796873125;
-Received: from localhost.localdomain(mailfrom:shijing.wuqi@linux.alibaba.com fp:SMTPD_---0XGvFT65_1796873125 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Thu, 10 Dec 2026 11:25:41 +0800
-From: Qi Wu <shijing.wuqi@linux.alibaba.com>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	linux-mm@kvack.org
-Cc: Lorenzo Stoakes <ljs@kernel.org>,
-	David Hildenbrand <david@kernel.org>,
-	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH] mm/secretmem: avoid spurious SIGBUS on concurrent faults
-Date: Thu, 10 Dec 2026 11:25:22 +0800
-Message-ID: <20261210032522.27628-1-shijing.wuqi@linux.alibaba.com>
-X-Mailer: git-send-email 2.47.3
+	imf29.hostedemail.com;
+	dkim=pass header.d=chrisdown.name header.s=google header.b=lePA09VE;
+	dmarc=pass (policy=quarantine) header.from=chrisdown.name;
+	spf=pass (imf29.hostedemail.com: domain of chris@chrisdown.name designates 209.85.128.177 as permitted sender) smtp.mailfrom=chris@chrisdown.name
+Received: by mail-yw1-f177.google.com with SMTP id 00721157ae682-8b6fc6923f7so22454557b3.3
+        for <linux-mm@kvack.org>; Wed, 09 Dec 2026 19:43:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chrisdown.name; s=google; t=1796874202; x=1797479002; darn=kvack.org;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=GyfcbjGYW0rMYCexvAYAIQGIcd1e2FYXmo0g3MezSk4=;
+        b=lePA09VEHUMH/9CplNpBLIyrL32DQo6r/sYEm9Ogd0EJH3tg96BaVr2Z+KsOXnv+qe
+         QfhuzFAw5bJj7Q01ta0AC2sZWUQG0Gc3tBMcF+5D4LPfbcNTfM0WONI6PCDwRuHZsPT6
+         2lZi6CaNez0rrcUNylN+yf07WJyv9jB6sXzlQ=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796874202; x=1797479002;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=GyfcbjGYW0rMYCexvAYAIQGIcd1e2FYXmo0g3MezSk4=;
+        b=xRvUFTvxnLSwYyeV2WKiPT0rQwqdwmtQNHao02qBRSaGtZmVUi90ngytHMgHnI7xQZ
+         Q153PXh+JoapUjeSbgruXNf/4aksov77O046k1fhJFGKyUE+JBYymLKET/IguciUAGkB
+         jPNiVjvUbtXCqcs5jW/IYn3qtUuWyVLsIsjSjlHmihBF9dGK+1i2R3tiaNtN7ptCe1mf
+         jP0/WNLTOsJytTDd7+rjNzkMGFRDX0WUXHNS8yWoQXFMm1QeKEQ26SAAGqOdp02Y0X9Z
+         TpIMTgZrCT92LDqvN+E1Grq3m5W6sF4Fh0lE7++09BkLi7b9xbhOSEH1GovhqMEm8c2b
+         5g3Q==
+X-Forwarded-Encrypted: i=1; AL+hErG1xvp4mqilqQLKmQwy0jBLJOft6FIexLTwp/TA+D4ty0vJXi9JSMgjCfwW4Y4vMXNWXh5A3RF+OQ==@kvack.org
+X-Gm-Message-State: APuU4Z/IDdA2qMSYn8jEOzORCE38DDDys9XBC09Zgn8DYXJQMyLHwEC4
+	bLjTrqyYKLZXuc4nRdVBMMwzIoqOL2FGiVoGDaqBHNQhyQNzRPZg2LyZrxyQnB1rEYU=
+X-Gm-Gg: AZFdTZed+zM44VfNKZ5HVcZw4+LDGNPD1xaMSjM+ToVNdz3B0irPU9D58exslIBfpkA
+	mTlPx2ZJrtYQxQdb38lUKqtU+Vdt2RFSob896+e2gXv0jE8G+UpxQZkljVxtGfYnKnKe5ZVMXuN
+	5Qp8HIyNIKwohPL3VeZ8T/cDx9xEYl1lqeFWugWXMQu7Jx96fSXodG6Y1fuBqlhd87n9yNOpaTT
+	clTfJeeS5saM/Kdlv4ufHADIwXWQTVg7OtA+Oa34Xlf22QadcySEoD4rg9lCMKlQWNPiQoJA0Br
+	hdlON9LlFaFAoxZffDr6lO/AdJ1p7c7MPcznABetQ82uMmgD5pe25ebdB2PQG8cwUGiJP1kD7Bn
+	VBa8VeE29j9yNblzd0aq1W+0Gple/NeD+uqV4GYe29BMX1Mj2quREB5V7rXIoR/RNDOZLfg7ijF
+	u+yZ2Acggug46hRZmJxlPy7vROrTo/L2mr5pyXR8Nlb3gpJx8Ju7DqEYq/RYY9g7I9+5JM8kggD
+	K6Put4iRbqXoP2itr8rOtVsgdN4jHWHSREDmAi2rBMrS36sZ6Y0VipPWpdrUBzWw81xJRp4jxfl
+	lmwykgcrXqlSaFCXWL/ygpV9BN4HZ7oFxDHzgh8tv29irr17YKscLdiABD1RpT/tnEv46gQrDZU
+	OiW4LkHLO4edNTA8B3ie/GXe9FRiwbZYr9QqG+3GSqc/DkPMDEKnb1rW0JzzdPiQeOv1sPytrxE
+	+39wVv9B19piikkxA94tWNz32vkLEVZzuy1L36PkSm0441t7VrouCLBA6IzQMSHEr7ZWNkGHfv6
+	TDj4qn1do6pHky1lRo=
+X-Received: by 2002:a05:690c:c623:b0:8b4:c615:62fa with SMTP id 00721157ae682-8b735b8dbcdmr17000527b3.61.1796874200973;
+        Wed, 09 Dec 2026 19:43:20 -0800 (PST)
+Received: from localhost (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b736674a9dsm18831007b3.17.2026.12.09.19.43.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 19:43:19 -0800 (PST)
+Date: Wed, 09 Dec 2026 22:43:16 -0500
+From: Chris Down <chris@chrisdown.name>
+To: "Harry Yoo (Meta)" <harry@kernel.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>, Hao Li <hao.li@linux.dev>,
+ Christoph Lameter <cl@gentwo.org>, David Rientjes <rientjes@google.com>,
+ Roman Gushchin <roman.gushchin@linux.dev>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Alexei Starovoitov <ast@kernel.org>, kernel-team@meta.com,
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+ Sashiko <sashiko-bot@kernel.org>
+Subject: Re: [PATCH] mm/slab: do not check the cpuset if !allow_spin in
+ get_from_any_partial()
+In-Reply-To: <20261208-cpuset-nolock-fix-v1-1-673f4c4d1e2f@kernel.org>
+References: <20261208-cpuset-nolock-fix-v1-1-673f4c4d1e2f@kernel.org>
+Message-ID: <axof1Lx_GvDBM5IK@chrisdown.name>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 5DD7A160009
-X-Stat-Signature: z8ngxmkc4ns6q8eibnmy56jii9ntqom4
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Stat-Signature: onbjd8e743pi4p94m43jsi6ggftr8iw1
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL
-	autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1796873144-328171
-X-HE-Meta: U2FsdGVkX19fDJH9WuDGnQSg1WZCn2QLjxML8KiL3pghfaPByfGFNKZdBVrz7eipnuRCXVM9gFMU7hGZl0qucDULq4zn//HMpPrmHMEtnOVwwpuIJcpk+BzLH3fbf0X2ZwNBZQSy/NS2P7SPp/TPAUF/S8xGXmMY/4tf5TDdOIlZOdbTXZnCy20nFJHnE4PHP/ecOIu/MRDZyRQ0bi3VsjLE0tGVhP4qIl+hanJi/6whdbmF0S0Fg10An/x/dAmJwjNpS7Wndw8gdbw4a8Dg6L6tBWhyl+OdfU8KJbJbmzk2S4S/toGYxnka4QDZd37WuF/86wNBtwwVqWZ7JJaRmaZV9V7ZLurR/N6rJV73Ck7fojH99TmNJOq/10nDFSaUI8anaX5uRcx/wN2RLw04k6Rkz5iQfjxm7lGllLNuFamiXqZ5y1deJQxoApPZ7mCNshA/dF0WIkVg2pd9ub86OmMrOFs2Ob65beEDc7JoYrsP5aPXLjF5Cp4sRMavgFJgBRhNNwWfBmLGK/ZYDVnnNgKyx26dhY3hPMtcLt0DB3O3iHgAu8i55to25PpGcz4m6i05fRw3aO5Odtr7nGfrRFZsbIH+kVRdsTqZ0W/cdHjVHEuL8DGje7JoYkM5AE3lTCUtfh0OFdW22j/fJCJNnbVZmI4dK1NrD1/nuC4Ljoq+C5FZb3F8mYETU2AfbuvmrraAuJR+OvRwJXGg4I6dvJ/nMdmrpi/bS6XB/m1X9K+ZAhqP9ATijUIJGqBO+LyHTj9mNQQGeD+CnA3GY6eqATb8Cy1xV0eK5Zwje8pZRwDPmuBNFnDPWDrtGyUBoP6N8ag1L+kQ8opaNo64V/6wOFzlu4AW/lRP+c8phFxOueL1TyZvkuT5k1Dt1InXwKlz7h6McvqzVbgnqg/SGnQZN4ua4zfy+7abjZ+QEcYCUhPauZ72Ox/T72SAKKfbgoNN2ViBkxQQMPvrmNGlGdM
- dITyU/CR
- V7CCFkvEI9Xt6ROsq30CDgKg97ks4VBcf5g5M1VO44hwB374G6ppDQGj8t62cO1dI0EJ1FGzaoHgCBMZdotvngjvnecWa6wcOm0uJv8JEjcNow1lkiiAf4FZXGbKkkOTcXarbxtF/MErWrGPSru57WLHYwgfUZVIbEzWc2OEP12hZ5zJCUm4K9g8Us8Ja4ZvrJfjntsHmfXqMfPkuQDZBa2RdK1vzpxAPpMFoKzoKSk/uwjsC9GCbd54x1Ysfetebj76pn+MIUSh+txwCyHNU58auc/DL35/0a/0zThg3zSF86/GaeXU2Nq32JqGcCy+Wl96Zb9kob3p3n0YYC57Z8K+Pkw6j6OWHAMtFysuvHNW+dW+kp2slPr9aPKDbMddQ9LANAjK9n5OPeEknCcecPUsrrr0nmWFxPzNlxALvRO31lg6h6vhwM7Ro2w==
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 0527B12000E
+X-HE-Tag: 1796874202-644483
+X-HE-Meta: U2FsdGVkX1/QhTFW9+nZ6N8Yc4vhvin33mtpEfli496u9SSioJCFTPEsAZ63iOnFk8ccOd01GlSVjjGgxw0gQpa7HJj+9fhx8QUtGV6T6KOjpdnXKPVeayWoD+uecKqr5f8ARri9lKti8/iKl7YffSF93ZHbz2sc3qsqCXpyOsu0nyG1uo2cXBFXNNROtxKf4Rwn5mbHyArJIeqbBeAs5ZXqw6aG6kW34fFk5MEpBn18C8Us2vWf8KNtPhm7dNuOM447IaJB0076HyCTRu1i6WzdKm40rfs1Oocb7Pmjjnf25r05NesZ9EK2Fxyc4xHrdKfW+H4nohaaxUmW2d+5xPfmBZWNBQ+/8lKJ59tVhqO4alUH8KKrDP3w+zlMnQ8yRvxpRv19a6V4zL+dbYaEl0iyRrvvVVbHB/xHOMeHA43xaU1FTJ+sGNm8YcxMCRSn8etZxY09eoXm+Z11nQkU8k/3RUeP5Qh7CJm2Cq+x3I05vax+lNFtrPuO6f6hNus/XspHRq0SnIEnCmlv8f7oPm/qRkhKg9+VB+1+hXvLMcILS5c8AEJcbcZCv6aasjJjuy4/iVMo60BOTzJ05T5Gv418R9WrjcLVgqhGw4C/u4Dcyz6A73O3xng6re7iI+kgerAkUCBNpNoycQ+JzI7zMoCmA61e1D3AzAF8yNYzEXDwaaDbuojOzyQeGoWP7laaWZCj6NCRPUqmRSYxTL3uqN5c5JH4xsBwffuY1r6XAc8ELTdHxOALAMpYeQ+xdyFBiD1SdrksRaKQGvq0jw23ddf0rXAv8ZHuapwhzvnMX69huMuAxo5zBg6oIln7YC+oi9DPH9WrjJ5F5cgdr/vhpyynq909Y/EC54kAlcXr/oP2eL+NH0z0hqF6PCBnhXN7FZ2k/1iI7WfnLZUKei159kzmFOi4dDOvKCEEnfQdyYca+9loKaVfeBAGMIyfJlBbrtYg8sxxOyZJKUTs7qz
+ Odvnj5vm
+ 0QVVVtGFrvss6G3XkcSMV+xR/9H289TNVgwsbVg5oifUNVkS1g2/Oo+NnQ3pos3dmb6fYO5/HcQiQRsKtKcybynS6SbbrriPsbif20/xV6nVMeY7DhsILk5Zo0gv0cXcHTlBjLJhcjHxcSmDqFP184iUlmtrnQ9dQOygUmu77xT4rIbdqP1tYhIWATMtz30KHNLOXRLSLESdOO92FbKNR/8AmXVDjv4SbnMFDFr9wYokYedDYxDqXQdFHCIe1eY+NlA4SNjKpjAsxGV/dMEys+Deh3gN3Ig6O2AHI4u2lh5Io4jcmBaGePbXE/QeW4hqF8QPDPIFXZ01mXz1PptonATnv5KgBkLcbowtShH1YmZTCVqh2l1ycVAk4bOGrncwtVEQlzPGUByggjzVTvVDBFbxGk4MS8C5nQFcNx9/RJTqRXA26ci8GejlVXNY4PWyVk8p++bAYgGBhS0csAT2SBnw37L4N5yEBdaI3nh/NsNbhDLwj8qABwQEaiITdsEFdtu1nqwvPtwTQwS540Ip3kMWXCT1CIB8EkZAhTNij0KP6VV6+PAdRumZ5fVSnlLpjKDlv0QXtuq84qC/IGf/VKWnbvSIhxPx+GUB8ZMTCeFSJOhudFSyX8wwCSWEaK4Iyr/mH0kblDILDKgowzCQbiSzWK3t6opgIOl5yLeyP2y2W9CqASl8nbxFnyuVjLOwH32kMbnA0LKBxjsKPllMhT3h2ee+BUOGA//4po5iUEduXyPRvy8g5BaUydj4feAbu5Tzm+8Bc4cZkg4N08WNiFjY6S8Z/Tq1OdiVqnGGlGMyKMlrQ9TZFVnVA6ZV1OKHyKnM3
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -89,163 +130,7 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-secretmem_fault() charges a folio against the user's RLIMIT_MEMLOCK
-allowance before adding it to the page cache.  The page cache only
-serialises the insertion itself, and filemap_invalidate_lock_shared() is
-a shared lock, so two faults on the same pgoff of the same inode can
-both find the offset empty and both try to charge.
+Thanks, this looks good.
 
-When the remaining allowance covers one page but not two, the second
-fault fails at secretmem_account_folio() and returns VM_FAULT_SIGBUS
-while the first fault goes on to insert its folio.  Both faults only
-ever need a single page, so the second one is rejected spuriously; a
-retry afterwards succeeds, because the folio is in the cache by then
-and needs no further allowance.
-
-Add a per-inode mutex covering allocation, charging and insertion, and
-re-check the page cache under it.  A fault that waited for the lock
-then finds the winner's folio and reuses it instead of charging again.
-Faults that find a folio already cached never take the lock, so
-re-faulting an existing offset stays parallel.
-
-Accounting is unchanged: the allowance is still charged once per folio
-inserted and every error path still refunds.
-
-A reproducer maps one memfd_secret fd MAP_SHARED into several
-processes, leaves room for a single page of RLIMIT_MEMLOCK allowance
-and faults on the same offset simultaneously.  A control run faults
-distinct offsets, where no folio can be shared and a SIGBUS is a
-genuine over-limit failure.  64 children over 50 rounds for the shared
-case, 8 children over 5 rounds for the control:
-
-                              faults   SIGBUS  retry_ok  retry_fail
-  before, shared pgoff          3200      939       939           0
-  before, distinct pgoff          40       35         0          35
-  after,  shared pgoff          3200        0         0           0
-  after,  distinct pgoff          40       35         0          35
-
-All 939 SIGBUS in the "before, shared pgoff" row succeeded on retry,
-which shows the folio was available and no extra allowance was needed.
-All 35 in the control rows failed on retry, which is what an over-limit
-fault looks like.
-
-Disclosure: an AI coding assistant helped analyse the race, write the
-reproducer and draft this changelog.  The fix and all measurements were
-reviewed and run by the author.
-
-Fixes: 97d34aa65c29 ("mm/secretmem: properly account locked pages")
-Signed-off-by: Qi Wu <shijing.wuqi@linux.alibaba.com>
----
-This is an RFC because the mutex serialises first-time allocation across
-all offsets of an inode rather than only the same offset.  A per-offset
-wait would be finer but needs more machinery, so feedback on whether the
-coarser scope is acceptable would be welcome.
-
-Note: the reproducer measurements above were run on 7.3.7 with the
-equivalent patch; this patch is compile-tested on mainline b83b037f934e.
-
- mm/secretmem.c | 35 +++++++++++++++++++++++++++++++++++
- 1 file changed, 35 insertions(+)
-
-diff --git a/mm/secretmem.c b/mm/secretmem.c
-index b3f79ad56790..d977db890ba7 100644
---- a/mm/secretmem.c
-+++ b/mm/secretmem.c
-@@ -11,6 +11,7 @@
- #include <linux/mount.h>
- #include <linux/memfd.h>
- #include <linux/bitops.h>
-+#include <linux/mutex.h>
- #include <linux/printk.h>
- #include <linux/pagemap.h>
- #include <linux/syscalls.h>
-@@ -52,6 +53,8 @@ bool secretmem_active(void)
- struct secretmem_inode_state {
- 	struct user_struct	*user;
- 	atomic_long_t		nr_pages_accounted;
-+	/* Serialises allocation, charging and insertion in secretmem_fault(). */
-+	struct mutex		alloc_lock;
- };
- 
- static bool __secretmem_account_pages(struct user_struct *user,
-@@ -127,14 +130,41 @@ static vm_fault_t secretmem_fault(struct vm_fault *vmf)
- retry:
- 	folio = filemap_lock_folio(mapping, offset);
- 	if (IS_ERR(folio)) {
-+		/*
-+		 * Serialise allocation, charging and insertion against other
-+		 * faults on this inode.  The page cache only serialises the
-+		 * insertion itself, so without this a fault that looks up the
-+		 * cache while another fault sits between charging the
-+		 * allowance and adding its folio finds nothing, charges a
-+		 * folio of its own, fails and reports SIGBUS, even though both
-+		 * faults only ever need a single page of allowance.
-+		 *
-+		 * Faults that find a folio already in the page cache never
-+		 * take this lock, so re-faulting an existing offset stays
-+		 * parallel.
-+		 */
-+		mutex_lock(&state->alloc_lock);
-+
-+		/*
-+		 * Another fault may have inserted a folio while we waited,
-+		 * in which case it charged the allowance already.
-+		 */
-+		folio = filemap_lock_folio(mapping, offset);
-+		if (!IS_ERR(folio)) {
-+			mutex_unlock(&state->alloc_lock);
-+			goto mapped;
-+		}
-+
- 		folio = folio_alloc(gfp | __GFP_ZERO, 0);
- 		if (!folio) {
-+			mutex_unlock(&state->alloc_lock);
- 			ret = VM_FAULT_OOM;
- 			goto out;
- 		}
- 
- 		if (!secretmem_account_folio(state, folio)) {
- 			folio_put(folio);
-+			mutex_unlock(&state->alloc_lock);
- 			ret = VM_FAULT_SIGBUS;
- 			goto out;
- 		}
-@@ -143,6 +173,7 @@ static vm_fault_t secretmem_fault(struct vm_fault *vmf)
- 		if (err) {
- 			secretmem_unaccount_folio(state, folio);
- 			folio_put(folio);
-+			mutex_unlock(&state->alloc_lock);
- 			ret = vmf_error(err);
- 			goto out;
- 		}
-@@ -158,6 +189,7 @@ static vm_fault_t secretmem_fault(struct vm_fault *vmf)
- 			 */
- 			set_direct_map_default_noflush(folio_page(folio, 0), 1);
- 			folio_put(folio);
-+			mutex_unlock(&state->alloc_lock);
- 			if (err == -EEXIST)
- 				goto retry;
- 
-@@ -167,8 +199,10 @@ static vm_fault_t secretmem_fault(struct vm_fault *vmf)
- 
- 		addr = (unsigned long)folio_address(folio);
- 		flush_tlb_kernel_range(addr, addr + PAGE_SIZE);
-+		mutex_unlock(&state->alloc_lock);
- 	}
- 
-+mapped:
- 	vmf->page = folio_file_page(folio, vmf->pgoff);
- 	ret = VM_FAULT_LOCKED;
- 
-@@ -273,6 +307,7 @@ static int secretmem_init_inode_priv(struct inode *inode)
- 		return -ENOMEM;
- 
- 	state->user = get_uid(current_user());
-+	mutex_init(&state->alloc_lock);
- 	inode->i_private = state;
- 	return 0;
- }
--- 
-2.47.3
-
+Reviewed-by: Chris Down <chris@chrisdown.name>
 
