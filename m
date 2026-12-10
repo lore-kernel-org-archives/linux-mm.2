@@ -1,107 +1,98 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8DA7B606A32D
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 02:45:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 27556606A69A
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 02:45:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=nzly20Xl
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GNB4NZu8
 Received: by kanga.kvack.org (Postfix)
-	id 4D0426B0644; Wed,  9 Dec 2026 21:45:20 -0500 (EST)
+	id E4A946B05B5; Wed,  9 Dec 2026 21:45:53 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 4800C6B0645; Wed,  9 Dec 2026 21:45:20 -0500 (EST)
+	id DFABB6B05B9; Wed,  9 Dec 2026 21:45:53 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 3701E6B0646; Wed,  9 Dec 2026 21:45:20 -0500 (EST)
+	id CE85A6B05C2; Wed,  9 Dec 2026 21:45:53 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 11AC36B0644
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 21:45:20 -0500 (EST)
-Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id AD9508060E
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 02:45:19 +0000 (UTC)
-X-FDA: 85526531958.30.ECC8BE1
-Received: from mta0.migadu.com (out-187.mta0.migadu.com [91.218.175.187])
-	by imf28.hostedemail.com (Postfix) with ESMTP id BA544C0005
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 02:45:17 +0000 (UTC)
-Authentication-Results: imf28.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=nzly20Xl;
-	spf=pass (imf28.hostedemail.com: domain of muchun.song@linux.dev designates 91.218.175.187 as permitted sender) smtp.mailfrom=muchun.song@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 65FF66B05B5
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 21:45:53 -0500 (EST)
+Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id E9522C05EC
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 02:45:52 +0000 (UTC)
+X-FDA: 85526533344.27.9D0D501
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf27.hostedemail.com (Postfix) with ESMTP id 5336440005
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 02:45:51 +0000 (UTC)
+Authentication-Results: imf27.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=GNB4NZu8;
+	spf=pass (imf27.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796870718;
-	b=JXSTmLnR+BtQOFs2y0hULcnn2utZRlBUOVLa/E3vr6TdD0EZeWZRvfk/IuIyj2A71d+Lh+
-	3swFbO8parU/j/eaPMTqZ9Br8aZO7WrWg+QclNs+o9mZbkDPZrjkp7WBoRWvGDWFvbIHqI
-	vyeeyPKFbuR3EumAlvzs/6M5fwckheI=
+	t=1796870751;
+	b=j3RH2OYhr8AgnKoSX5QoaF7gAjamTqeJFnoe9HGZphU6m3fZZtBbo93z7WNhJSUGSrHPPY
+	oSPLRS7wkPpuQu/gM/5epomVAa+/GebQckDXdGQ6AofrYKkEDFIEOuR2SaHmM0wTf2A96s
+	/zKUmTNoVE8pbAsclmHnUKpvA/fuMvE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796870718;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1796870751;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=WrdHzCFul+8nkqwq6P6ytvuIpfjNDFOsPN5zrLTYKpM=;
-	b=nX15vs5E10gbsUpEdXp2dye1Wx1LjnrZNSDEmZbAM1MCpiH/yqkXb+4JFhixxz8/rp5nYG
-	UoCRGLq2Z/8b2Lx6XpaUonfuIDvhHasxnMRMIzcLgtM+sFHfbXGmmdsqK3Q57mxoE4ZA5u
-	kNOoTXlu2c7u8auLY8N0F9JJ9KQnW/M=
+	bh=xQ8FstTeUk62PCxeGa/i2APCOUEWqdPUxUh1QfMhoOc=;
+	b=fL0VWa3A3vSeK9DVdtvyK16Zp8mWXX3ktWOra9XIFDldd2xrwA2+oikP27Nstjo4nps1/7
+	gX4JIc17aBPa8wEu0TMntEYqcIxnN1kJMpPTeJqSxoQXx2hGJ//sGkHFBjWyYCN6SYMItW
+	V5hFOcDFmvIfJ44fF8mvLu9+/e28LKg=
 ARC-Authentication-Results: i=1;
-	imf28.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=nzly20Xl;
-	spf=pass (imf28.hostedemail.com: domain of muchun.song@linux.dev designates 91.218.175.187 as permitted sender) smtp.mailfrom=muchun.song@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=WrdHzCFul+8nkqwq6P6ytvuIpfjNDFOsPN5zrLTYKpM=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796870716; v=1; x=1797475516;
- b=nzly20Xl55p5zjD2Fx1i2nYJ7tbTkUaY2Sk8l33WNTm6LS/+zIwWxzLOYPn8rab3eQvDuhXw
- csRkESBlndioa6g0yM6G04aXMHoPFDLdSD3AOELlPw1C/j+RBRL3Zz1HJ/HuXF5D5cpoR3H/R5V
- AzNR71G/i+YKBdnGZzVrTqWU=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id f69b036b15901f32;
-	Thu, 10 Dec 2026 02:45:15 +0000
-X-Mizu-Trace-ID: f69b036b15901f32
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=us-ascii
-X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH 3/4] selftests: cgroup: check the initial memory.current
- read in tcp_client()
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <20261210-for-selftests-cgroup-v1-3-b433dc24dcbe@kylinos.cn>
-Date: Thu, 10 Dec 2026 10:44:55 +0800
-Cc: Muchun Song <muchun.song@linux.dev>,
- Johannes Weiner <hannes@cmpxchg.org>,
- Michal Hocko <mhocko@kernel.org>,
- Roman Gushchin <roman.gushchin@linux.dev>,
- Shakeel Butt <shakeel.butt@linux.dev>,
- Tejun Heo <tj@kernel.org>,
- =?utf-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>,
- Shuah Khan <shuah@kernel.org>,
- Mike Rapoport <rppt@linux.vnet.ibm.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- Haifeng Xu <haifeng.xu@shopee.com>,
- cgroups@vger.kernel.org,
- linux-mm@kvack.org,
- linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org,
- Hongfu Li <lihongfu@kylinos.cn>
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <A280CF54-1B80-4947-AC56-43A1A63B9BC0@linux.dev>
+	imf27.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=GNB4NZu8;
+	spf=pass (imf27.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 92FEA6206B;
+	Thu, 10 Dec 2026 02:45:50 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B9A241F00A04;
+	Thu, 10 Dec 2026 02:45:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796870750;
+	bh=xQ8FstTeUk62PCxeGa/i2APCOUEWqdPUxUh1QfMhoOc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=GNB4NZu8zZ4y9Xbc7PQfRxjSXEsp8kA+sx+Tb532n6iQA4Jfi39AMgUzrKsnO8xqP
+	 iBc5W/isjVq2cQCGhEYx6yRX9LyXu+980kvd1A2GZrWMbbWXTvphYhDHJufA0SYYSq
+	 FOwESo4RhKTwCeu2GyDnswBZLapnpF+hEkI0SLCsXI7UPZq/MaPAcbhwZULXZFNBtK
+	 krYe4el2pvjHBVQDa15FPxsLiGBR7sWQLmoM+eQo5MrMU4k+nvuMoOxjvk2Gkn3/gk
+	 na1xNvUmNRA/zZFOL97W8562gb3VTT1QWfBCIKj9MnXjWBq4ee0zMqp2VaslfHkTFn
+	 wiIMZ1rl0jKJQ==
+Message-ID: <sashiko-outbox-260003@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/4] selftests: cgroup: stop sending uninitialized stack
+ memory in tcp_server()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Hongfu Li" <hongfu.li@linux.dev>, "Johannes Weiner" <hannes@cmpxchg.org>, "Michal
+ Hocko" <mhocko@kernel.org>, "Roman Gushchin" <roman.gushchin@linux.dev>, "Shakeel
+ Butt" <shakeel.butt@linux.dev>, "Muchun Song" <muchun.song@linux.dev>, "Tejun
+ Heo" <tj@kernel.org>, =?utf-8?b?TWljaGFsIEtvdXRuw70=?= <mkoutny@suse.com>, "Shuah
+ Khan" <shuah@kernel.org>, "Mike Rapoport" <rppt@linux.vnet.ibm.com>, "Andrew
+ Morton" <akpm@linux-foundation.org>, "Haifeng Xu" <haifeng.xu@shopee.com>
+Cc: linux-mm@kvack.org, "Hongfu Li" <lihongfu@kylinos.cn>
+In-Reply-To: <20261210-for-selftests-cgroup-v1-2-b433dc24dcbe@kylinos.cn>
 References: <20261210-for-selftests-cgroup-v1-0-b433dc24dcbe@kylinos.cn>
- <20261210-for-selftests-cgroup-v1-3-b433dc24dcbe@kylinos.cn>
-To: Hongfu Li <hongfu.li@linux.dev>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-Stat-Signature: 8ttupy1tdakmzhchzrmzt75djmsytaq8
+ <20261210-for-selftests-cgroup-v1-2-b433dc24dcbe@kylinos.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Date: Thu, 10 Dec 2026 02:45:49 +0000
 X-Rspam-User:
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: BA544C0005
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1796870717-73466
-X-HE-Meta: U2FsdGVkX19gDKYiqzUOa/c1zGgW+kakJTJNRXXXAYPp33HP03rdQVAwPxAyScGa4GdliLFIPqwF2APUUH86CF20cgcobca8l2tdLw7u5zdrm4aFeTowgS4bfpZ6RfHzAqEb7a6TiLbsFLXYcTRAyBdwbCIzHs5h0c4Ne52lcF6DtsBgXdFwK1NbmxLWrIq7h0m0gHh9c7xB22Qo3zNl3HC7Qp88nl6ELgvKpxiicw2DpeqdZVyyycLVDXdfG8DLOlcaQVImZrqEUVG8YlS3vWQjmeDJIw4Gc274+jx0991Qz9ssbLQDHg4N9jsQ8F37d/TGcRW3S6KYwSilE3W8eLGXYLtgzjeOXdu+MzQPxGu0bfkAM0PK2tgiaufLRyRsumTYWRO0QZPyzmAECZ2ywvVuCGp30glkSW9Yyjw1n7m1iKBXUpkyIEG4t7yUh1+Lwy7gKFkI2ZaYPqdmzfaCjDPZu8hfDTepNRK5uxXtQs3KlqE4dmLE+vPllWR25oxkW76UlBUvONdWZrQfhdFUttcwXACazSPhZK72hH0c8E66IFSVVpJYiGEqyUyn4F3N1tiT3UT4KZ2W/p8ctE3SsPMbBSrhVYfVs5J+kkxcLgmBqJrmamqMV6nJqZwRhqXZFPHfhh64t7ltBQAtus3DrdCer8SI8CTNrx5QouZV4Lzby/Qn8aR59g9lUYAspkKs1WF3tuv+ShtCjQsbpJpOENl3FewmieS3pdwEIE4K06Y0WmWBj456jGVXGzokLxexb4VIRm+JRMaE7QR1qlCLpzc/qNh0WvLY2hzzBNRMb3RJILJLtwDTvlfRY4MivTxkSCzKjmuzodz4VmnLtK/NPnU6wNKQhUulgK5IroRknXZy21fFxmOzQhJG4jKxG9cMtmcqLnsFr+f5hr3gWIM+cjFDieqhnqqNiXGEZKPi7m9g1oCqlgh0LX9LVUGsN6ZNi50+h503iM6jC1Kgqzq
- Nv75ke3C
- UVJSBlawKv/oeIgeLIJ6oHpVemCWbwEOkZir6KA9+iPIrqXE70dL6n+WTlzUSnfZQ5tppPGkA0c7Mq44+fXPWTR6cE5Q1rJ34c6c0CyFEeipaSdRnVbkyg6t3NkcJ+3sK5V5SeFK/ocAV0G6ou1Ju27rX4+S9DHVGtNw77KnUkjjEys7dZyd2q8Wrk7LbvjsG2xqb/b82oPRlxpS2cvSegk8RYD1qXarUINdK7TK3uBU9WgkAxkpdK7g+MQ2WZNfUvbsMiGTMW5LsMROTXFfDIFt98j5OJ32gZ9zW7ttT7+ZSIAPsZd+P0tvR0p9f/jFUCsfJi5FjUAwI5yHGZpLMckejunOCLwHgCjAH1CBSjTG80Ygaa4Pm3A/wAPjQajdq0rywVH2iEeG/uo7D53SRZkg6km7dr3ldu/T7dx/Rvf+m+ERvkSCaoKRadcyE49x0FGy1fE2V0UmiUfWyfzPCBZ75KQCjZyKhKsoWMtq+MHZYk+b6ljwMkMgk2lf7WlTEi/yK8zsdN0/tZovzBYGMDkLn7PEnyPi7VCMY6rP1Eg0d2hA=
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 5336440005
+X-Stat-Signature: fdgos58zin1mqphi96iog1new15jiy8c
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796870751-829453
+X-HE-Meta: U2FsdGVkX19Q9nEUpfgT/vDjX3ETNtx4WkytyGUcEvQUwBx4w7tBSVkHvinkQiwH+yjd3sA1oimSQiRbBpt/9rPjWX8cMXhot7lkrKJvr/1LDlfwC0MS2tcdNWCVsUL6Bn70KvDPRyD4dIvlAXrYzdbR0QI9CaxYGEl4vscB1pE3jSS1MrKfvg3zOD245Gdfm91w+jWzM6yQLVOJ2IXJRVYpZibTYWkTc+ug64jjXptbRI1s0OAmD1+yMb3J3clBW23ynqqjdZlMgWjWetodpIC5zWAWZmzgqJmp+ous9WDUSNzlzZzWnbN01FQws6zDYTNDqm59bwBCRkQireWtSM4e15v3Sx81ju0O5JHc3BEWSgabz9MmE27fCaHSSbHj2Gaw1B96z95UaPpb2LmdflDoSVxaeukI5Eqab4eooERVTe/Q9BB2unc/eJICbCCQrbB8SKKqtYKcmJgeHksaZmAhbos6TSDNL9AQpWS5F6m6AlYAbySVhYXp0u+6X96Wq6Mp6qn1WF/abSmdNJWaWeSLgYxomeKOlto9cyxyUHE1QD9YcokbvUbT1zlwRlx3E9+R3dVSZZG91HYzS+NU+PPUpH3yZog99rfyWDQWa8osZWxhAdBBfo71ce1SL2VFPc26D8CyDUOghIlI0Zpi6Jnl87DTABh+Y8fb5Vqp0DxS7eQMMCR/XVuWJoMS6JaY82YX1PfTv897waxAqaHAxAqdkITxc+BIFbuLGO/rGcFUEdqhuyjuz5Ba99NMc2pDG/8Ncu3edKSc7OKJWokBVD7gyJrsbVY5d/00twNgD2zR2NBm0ZUeQBtghPHc4o/uc9J2lPhqiAAEjQO3ldfxf62uTu8wQYGruEwsoJim7nMjQ+BwbkX3C2VUzlw53p3P1zLkv7/4U97K11IXa3uCFHcVJthTirf0MIU8zAuaZwS1RYITPmuR5q8fCYypGDz6/qAVcNdipgoRfILqebT
+ 1eB2Rb8Q
+ fA+kc5SGeGU/VYaA2sB65rGayWGBZpKD+12U9VYCyTfFoK5k5SZHbNXXGLAx66zLY1uZmeEOiOfjMgf9mQoAuNsFWlHqUbsODdNYFXoOmv6+4LlWndHGLPJkJmzZiMeFYusGqTiZ3LoR3YVeqTILN5Dwe5trWBkSxKNxsCZg0DqpTsKafNRQqLtcAy0A9UVABLVDW/x/S0o0GeTFBEtqPM4Kx4p4RkQYJ50WbLcTAUuW1OEY5EYP8FkDh8bsA4RmkYVxa53ATtFOn92PVjwTblLNNx44cEHamRBHtS61kdP5Saj8Qph5K0ETV15htKSEnA3jOfd2ZhX3GpMmOl00bfiQdozNTVvrpPI9JA6nKbm07dhq0Z1P1wJaGBQtakpe2DNjNWT3Yr1PN/vXEES+XvK0QT3ENkC9JhALKgDljuPpAKZL/KFm2peN81iL6913WWWVCr66PJxYHSPyiPeuHz3BLmpMU8Qa7c9iEd7XTaJkSmltOeFAV3xW+4y3hlo1BCRZt/n0TtGLMVMNdSZsH5NbYgW5ZR4/ChpVjhltt1HwJHpjSkZTWcZWtH7cVqdcSR3dRHYYDuIWnCgiyLSYz3CJUEkoE7kw+HmWcd0neuqJyWBBWr0H2BemX6PaZANGWXmo7B7ue7jg9xZE7nxBXDaXOmMsQ3/CJuAGNch388mpM83lGii294IVXeUaXy0cOlU+K8mCJoGY/dL4TxX71cEEF7uarrEEFhyoMwRCueYh26m+6Fk9PTNHdbfZRKKMa76ZIkO3aYREvXL16yfbJ6M81leBZFvhsR9ROguPnTwLDQ2Q=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -110,25 +101,56 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] selftests/cgroup: static const buffer in tcp_server() placed
+  in .rodata
+--
 
+commit 947d4b696be551995d327501f3256f685f9a1fd0
+Author: Hongfu Li <lihongfu@kylinos.cn>
 
-> On Dec 10, 2026, at 09:25, Hongfu Li <hongfu.li@linux.dev> wrote:
->=20
-> From: Hongfu Li <lihongfu@kylinos.cn>
->=20
-> tcp_client() stores the result of cg_read_long(cgroup,
-> "memory.current") in the local variable allocated without checking
-> it. cg_read_long() returns -1 on a failed read, and that value is
-> then used as the baseline in "current - allocated", which becomes
-> current + 1 and shifts the socket accounting comparison by one byte.
->=20
-> Bail out with KSFT_FAIL if the baseline could not be read.
->=20
-> Fixes: 3360cd30a4c5 ("selftests: cgroup: fix unexpected failure on =
-test_memcg_sock")
-> Signed-off-by: Hongfu Li <lihongfu@kylinos.cn>
+selftests: cgroup: stop sending uninitialized stack memory in tcp_server()
 
-Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+This commit changes the 1 MiB write buffer in tcp_server() from an
+uninitialized stack array to a zero-initialized static const array.
 
-Thanks.=
+> diff --git a/tools/testing/selftests/cgroup/test_memcontrol.c b/tools/tes=
+ting/selftests/cgroup/test_memcontrol.c
+> index e91bd6f452a1d..d1619b25c1165 100644
+> --- a/tools/testing/selftests/cgroup/test_memcontrol.c
+> +++ b/tools/testing/selftests/cgroup/test_memcontrol.c
+> @@ -1315,7 +1315,7 @@ static int tcp_server(const char *cgroup, void *arg)
+> =20
+>  	ret =3D -1;
+>  	for (;;) {
+> -		uint8_t buf[0x100000];
+> +		static const uint8_t buf[0x100000];
+> =20
+>  		if (write(client_sk, buf, sizeof(buf)) <=3D 0) {
+>  			if (errno =3D=3D ECONNRESET)
+
+[Severity: Medium]
+Does declaring buf as static const put the 1 MiB array in file-backed .roda=
+ta
+and break test_memcg_sock() on a cold page cache?
+
+tcp_client() snapshots allocated before calling connect(), and tcp_server()
+only touches buf afterward in write().  When those .rodata pages are not
+already cached, faulting them in charges up to 1 MiB of file page cache to =
+the
+memcg without increasing the sock counter.
+
+Passing values_close(current - allocated, sock, 10) with a 1 MiB discrepancy
+requires sock to reach at least 4.5 MiB, above the 4 MiB default
+sysctl_tcp_wmem[2] limit, causing test_memcg_sock() to fail.
+
+This also bloats the test_memcontrol binary on disk by 1 MiB of zeros.
+Dropping const puts buf in .bss instead, avoiding the binary bloat and lett=
+ing
+read faults map the shared zero page without charging the memcg.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-for-selfte=
+sts-cgroup-v1-0-b433dc24dcbe@kylinos.cn?part=3D2
 
