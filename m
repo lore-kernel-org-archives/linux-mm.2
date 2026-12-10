@@ -1,133 +1,103 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 28335606A31A
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 03:49:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 16A60606A323
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 04:00:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=hMQQqRph
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CO5g9Kvq
 Received: by kanga.kvack.org (Postfix)
-	id 364896B06B7; Wed,  9 Dec 2026 22:49:24 -0500 (EST)
+	id 32E356B06B9; Wed,  9 Dec 2026 23:00:13 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 33BBF6B06B9; Wed,  9 Dec 2026 22:49:24 -0500 (EST)
+	id 2DE846B06BB; Wed,  9 Dec 2026 23:00:13 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 1DC396B06BA; Wed,  9 Dec 2026 22:49:24 -0500 (EST)
+	id 1CE086B06BC; Wed,  9 Dec 2026 23:00:13 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id A19016B06B7
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 22:49:23 -0500 (EST)
-Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id AF9DA12062D
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 03:49:22 +0000 (UTC)
-X-FDA: 85526693364.28.BE4C192
-Received: from mail-yx1-f46.google.com (mail-yx1-f46.google.com [74.125.224.46])
-	by imf17.hostedemail.com (Postfix) with ESMTP id C9D2940007
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 03:49:20 +0000 (UTC)
-Authentication-Results: imf17.hostedemail.com;
-	dkim=pass header.d=chrisdown.name header.s=google header.b=hMQQqRph;
-	dmarc=pass (policy=quarantine) header.from=chrisdown.name;
-	spf=pass (imf17.hostedemail.com: domain of chris@chrisdown.name designates 74.125.224.46 as permitted sender) smtp.mailfrom=chris@chrisdown.name
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id E70C86B06B9
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 23:00:12 -0500 (EST)
+Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 831978061E
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 04:00:12 +0000 (UTC)
+X-FDA: 85526720664.29.E478F58
+Received: from mta0.migadu.com (out-242.mta0.migadu.com [91.218.175.242])
+	by imf13.hostedemail.com (Postfix) with ESMTP id 2FAC120008
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 04:00:09 +0000 (UTC)
+Authentication-Results: imf13.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=CO5g9Kvq;
+	spf=pass (imf13.hostedemail.com: domain of luiz.capitulino@linux.dev designates 91.218.175.242 as permitted sender) smtp.mailfrom=luiz.capitulino@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796874560;
-	b=6jmgQ19xsW6D6f1GDaL3xX8ciIqH/05+0/sPgpLZHnNYlS9dy2MC3z/mwHA3CdyO333xM8
-	enVrVcK3H4FLMfzyOBI+kmYKVtWKagGSzUmQSnhA40PjPcQxVhnEqKbAg9WvjOZnJAYieq
-	pQoxGLe0yYnEriHbrKth+E9BWqvFJEw=
+	t=1796875210;
+	b=hZWmrIiEgGu5pwrwwzthMsa3NKlnjrX6GuVABdeSm+JgDHHSYgHyelo2ir8Eb4RYEYIEE0
+	yPaSv00IVuYFM59DKR6Jfsc7kI2FG2vcR5VK18/AHmVrtlNfqPTUWpwLkHCi7YE1lI5cHe
+	3jJPtIpc6l5SF1o9gR10mqt4uTGMku0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796874560;
+	s=arc-20220608; t=1796875210;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=tAYaeGXJ8s0+bQmIwONKxmPa/7nQLEpDJ4xFfCvUvmQ=;
-	b=jNGmhj82M69ZVbjxIBmDjFtQe61+Xggie/ct3IST/cMGz0krU5Ol+spfWqT+WpZF+Pe86Z
-	2ucIq9SES9Nl9xsngQNFKX7xZMtI8Hr4Q+7TgdukRLR3G8PsCBTewgZpfZVTS8V6YYfV2h
-	Wndd3MBshm8l3nNHEjvaGK8Yf6Fn1jY=
+	bh=KSvmJ8q/sftrdXXbOJhr3hQvvy18w9a2vX2lIJHk1Xo=;
+	b=wPRfflLdSRRZ3Q0BDv6w6FuexfuPGftBuUvKEG6U0Frimd2wZoiA4gmuQkD7z4hrRSOjXx
+	xdjgonlGq7OL5rT+8+dkC4vfTWpYwYkokjItJyXXvl/aW2yURdBvwBtfZLYQoS4AthTQib
+	62SnzDgaODu5W0XCArR0WtLqXofoG78=
 ARC-Authentication-Results: i=1;
-	imf17.hostedemail.com;
-	dkim=pass header.d=chrisdown.name header.s=google header.b=hMQQqRph;
-	dmarc=pass (policy=quarantine) header.from=chrisdown.name;
-	spf=pass (imf17.hostedemail.com: domain of chris@chrisdown.name designates 74.125.224.46 as permitted sender) smtp.mailfrom=chris@chrisdown.name
-Received: by mail-yx1-f46.google.com with SMTP id 956f58d0204a3-67db6d4054eso1652503d50.1
-        for <linux-mm@kvack.org>; Wed, 09 Dec 2026 19:49:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796874560; x=1797479360; darn=kvack.org;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=tAYaeGXJ8s0+bQmIwONKxmPa/7nQLEpDJ4xFfCvUvmQ=;
-        b=hMQQqRph+fAuNXXFVc0TJTsECgTdW6qckYlQmXQ8ZivC3eYeL3yub4TxvVGgTQo/E9
-         sk5pMTYlR7SpIydbG8wlwkcm363nuYY5yeiKJ/MTUFhLD7x3AkVlu18I6zgOWHlPH0yO
-         IAToEf7uQ2QSQvrAYZpgC/yy/AQBsfkCV3guM=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796874560; x=1797479360;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=tAYaeGXJ8s0+bQmIwONKxmPa/7nQLEpDJ4xFfCvUvmQ=;
-        b=MCGNQRejJcl8osZ2vO8fax4FUtvgGnUbm1tyvgtpmr3ckiF1qLdjWju+KopSRGnK7g
-         YdE2Ruc7Z3QS+o3oqvB9s/Ge9inWaKtmjBN4MwfEof3NswWiXBr9iKSDU6FM+WNysq+T
-         YZNMb+9HZB3yZREmPXPF3TKwuQhmGeXO72x1QEl47zbVaJ5JFg/DPmY89Uy4ocz0FdXU
-         xv684D4oHFepPsiPg297E2IJ9KsyRoOY+aDu/TwdqjoyJzrEPHypJKPXvrNTJgx86xsB
-         O0wy+L3HG9HPLZS4rQodwJ5Ojzy5t4uW0MdfXcRAgB/VL0UnZVvHwJ+wIsndRMW5vUtl
-         siaA==
-X-Forwarded-Encrypted: i=1; AL+hErF61g7zvKIEZOGt1GEdkzQkSleSHwCRPs7Oe3hzCMqPvBll5mpoHWixJ57xDgwQkXrglbIXgsvu6Q==@kvack.org
-X-Gm-Message-State: APuU4Z/+D3BGd+ZgomHM7Ko2zaq/21BeHCGPYDUgFaTqokqaa4kf1JIT
-	etPiwpFJT5fUxHA11wU87A3sQ/BmYAdAz0fSkBWnvUBk0jqvQcPcR0E8QhJKIW9GWz0=
-X-Gm-Gg: AZFdTZdICSfndGrMAYy10tNZttMls21/EjMg+42vjm3Nqw3XMmU/qd1HVEYKnWhWcyb
-	0OmHNYSjGDWhQob5fwXUtWlX8LQj4Z5W/RyhEaGUA9OqbQAbW9fmtlHDnDL5iaW/xSIG6RG4vqD
-	07Y3y6bRt+QUGWcrycvRBNwzRoWMPkjO+HuOD7lKAj+1wSEJdP2kY5wp4v5k8bNi7UFLlLFqZpu
-	YppSH7hg7OQ0nkM2gimue4FdJlHy2ArNwI/3IReyGXBR9RErAWLDtFJ3l295WSRl0azGkDWDEn0
-	S7GntO4B4GrnJDe+pMvjUdf0b34TtYTBbc6iacaEIiWDoToT/DsPBhUYTkTsHjxBzTeoxIk8MH+
-	+n3MZXpkSwCisLInWS7IE6m0yQHLDmk5dG/XvLaXeiyTS8GP0D0hnQv7NesuX1VjDI2l6Jf/w01
-	r3aGBta4Jt3+qIjAQEZY8NmOAfutDEvxEHj8DJEwLaf0u43KpIBwIYJTtFkKSzOVAycNOyVPvuZ
-	rq7uNU2/UXDqzrnGYN4E3+5QF+up6Bct3xRRjgkCGFg87jlXqmbidubUEYighz2g1Gkhcx6ybN6
-	r0wDfsvMpMPq6yujH28Zlk5Z1nVzh0CStyt6bMG42lz1IvZukAmEZIV0nP2Up6UkMsnqk8y3uoV
-	L0RyX9u5zvF7MrGNA6Y/3HjutIWj/0HU1WYltk2cD4e67vrSOrMx28u6ISKMmRzBMaaYcrrON/q
-	1mfQ2du0PUmIr27ecacnjFGpnjF/E9Ajh3Ggf9darcxEB5BxCw+vt8j4P4NJL8GK5G3FDmVckjC
-	bl0IYjvCuKtQQ+Vy8F3ghmTcxJt3bO84mmodHhs
-X-Received: by 2002:a05:690e:144c:b0:67c:2488:b2e7 with SMTP id 956f58d0204a3-6802db178cfmr2773304d50.62.1796874559811;
-        Wed, 09 Dec 2026 19:49:19 -0800 (PST)
-Received: from localhost (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b73666793esm19379667b3.14.2026.12.09.19.49.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 19:49:18 -0800 (PST)
-Date: Wed, 09 Dec 2026 22:49:15 -0500
-From: Chris Down <chris@chrisdown.name>
-To: Usama Arif <usama.arif@linux.dev>
-Cc: Andrew Morton <akpm@linux-foundation.org>, willy@infradead.org,
- jack@suse.cz, david@kernel.org, axboe@kernel.dk,
- Christoph Hellwig <hch@lst.de>, hannes@cmpxchg.org, jlayton@kernel.org,
- brauner@kernel.org, tz2294@columbia.edu, ritesh.list@gmail.com,
- chentaotao@didiglobal.com, ziy@nvidia.com, bigeasy@linutronix.de,
- liam@infradead.org, vbabka@kernel.org, rppt@kernel.org, mhocko@suse.com,
- apopple@nvidia.com, byungchul@sk.com, gourry@gourry.net,
- joshua.hahnjy@gmail.com, matthew.brost@intel.com,
- ying.huang@linux.alibaba.com, clrkwllms@kernel.org, rostedt@goodmis.org,
- linux-mm@kvack.org, linux-fsdevel@vger.kernel.org,
- linux-rt-devel@lists.linux.dev, kas@kernel.org, riel@surriel.com,
- shakeel.butt@linux.dev, kernel-team@meta.com
-Subject: Re: [PATCH 4/4] mm/fadvise: drop folios under writeback on
- POSIX_FADV_DONTNEED
-In-Reply-To: <20261202142513.2951661-5-usama.arif@linux.dev>
-References: <20261202142513.2951661-1-usama.arif@linux.dev>
- <20261202142513.2951661-5-usama.arif@linux.dev>
-Message-ID: <axohO716m1gKfhXF@chrisdown.name>
+	imf13.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=CO5g9Kvq;
+	spf=pass (imf13.hostedemail.com: domain of luiz.capitulino@linux.dev designates 91.218.175.242 as permitted sender) smtp.mailfrom=luiz.capitulino@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=6edamfl5pefVPjSihSyv77FVo0AVzLcRFmecQF8ebUg=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796875208; v=1; x=1797480008;
+ b=CO5g9Kvq/3r3CFzIFvW2yMNP6fL0lgbI9lm5tT9jBRrgvw0m0T3G7LN+GfCYF7jVyUDIg3Z8
+ zaWFx89O0c2xXe2Qdd07N1QDLywRX0Vt6keEfUkOsIRjza3V6beTXTRYQEf92Ol7nQaCho16luu
+ wwGF+xyO94nAawn8M8lzBXcQ=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id efdadb4e38e348e5;
+	Thu, 10 Dec 2026 04:00:06 +0000
+X-Mizu-Trace-ID: efdadb4e38e348e5
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <deef034e-c3d7-4e61-8c06-61f1d0dae6a4@linux.dev>
+Date: Wed, 9 Dec 2026 23:00:01 -0500
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
-X-Stat-Signature: ib1yqimtho88erbf3d3zbpug5inirebe
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/3] mm/hugetlb_vmemmap: page table replacement hooks /
+ re-enable HVO on s390
+To: Muchun Song <muchun.song@linux.dev>
+Cc: Heiko Carstens <hca@linux.ibm.com>,
+ Andrew Morton <akpm@linux-foundation.org>, Oscar Salvador
+ <osalvador@suse.de>, David Hildenbrand <david@kernel.org>,
+ Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev
+ <agordeev@linux.ibm.com>, Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>,
+ Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+ "Liam R . Howlett" <liam@infradead.org>, Vlastimil Babka
+ <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Michal Hocko <mhocko@suse.com>, linux-mm@kvack.org,
+ linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261208133219.1559914-1-hca@linux.ibm.com>
+ <0dcbc890-80d7-4bc0-9755-97edb0b5d0f4@linux.dev>
+ <0A19EE45-36B9-49B4-9040-70049C7286C5@linux.dev>
+Content-Language: en-US
+From: "Luiz Capitulino (Red Hat)" <luiz.capitulino@linux.dev>
+In-Reply-To: <0A19EE45-36B9-49B4-9040-70049C7286C5@linux.dev>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: uh8ccdyuyntkgh46ej4tpyuin31u3jb5
 X-Rspam-User:
-X-Rspamd-Queue-Id: C9D2940007
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1796874560-635893
-X-HE-Meta: U2FsdGVkX19TnQYHRbBDeKmF2VHaJ/4F9xdf3Z99xhlllfozs30+qho67RNPCYmq2Ydobrc++ign9AZbQR0/C8lNNDdxgWboV8e0fyMZ4vqF9HWCahGd5ZhdolLqCrVgW7dpot5c/tw4+f6AQ2HvOIisLX30PVDQAzGMlvmvJHmgZKsOoYqGbAi63ayUXpdeUkdoxAbdzxzRaZ/VfR89hJU0c8G54VLmp8/yLYBuAzXZcacHglFDgZmh8+b6b1tUrgU/po0/oR3ov4YBJ/OnbzU0nqdFOVtuG5+0zwwKUNC8zeHipuTy3UGXflH/jP06wwtRfi6lCnKNH0OyJSO2tc27Vv3pnWT8HpJxvytLqndXiONnVHTH8+5y56QniIhN5YS+fmrdFyGadHJZDe04VMYrb2KEKJ9QggbKwcpbF57CokuYSwlYm3M50uUWkg12LpfLKnQzbxtlsg8eUy/JP8QHCLljht5haCQbd9jsa0ZNlEoJFkqgNljzwOooLOWBle8yVw4D1+0nSj4N2uieWDQCHThZ2ltoldvpFW9fREmEQz0ffluG7g33TePTMcwiPOdkO0hYfs/VFvraQ65MEv5/DycHcY+QN0LgR/b6jAWCBjxsig5L4N9BPWsvmV0qqgj/gx0IxGFAsvc+wqUYklBSvnWNh5QM4hY0/PIMrWRlmYG8gRP+557JFtYpPvBVMMlChTfzMlYjdWN2ryhMMSooo2E4XIkV52inEg8zQPmEfoLkG3VdkGwVKP59OkAELfJUaAyolgLCBJKBKAjj1h6EaOWNRWyJe8NOBvO4RZiUZiQYzi9NZihuMISdJLBQwf/LaIVt91ldkf9YyBZ9DF8ZpqEGajgOMWs40jvCQHa+t6522jhCy2K5WhOHxyyCaTJI672BW/vXAbhDQQTtY4Io9LJb4/L9EzHAqQ05I7gamVE7kpo7Lc+gogCf36uDEocfN74DbTEkMx3c8rH
- kgCuEKVm
- ZXvLeKG4J705BJRSq6lH9s/VuvQUMwbUhOaemOt2xp5f4xgBD6S8PMnhcfWhayQUNG5L9k2xkgiBDEsFSncIg85qDfxgPDDfwcXt3Jj0qcS8pakd75w3KANhXI83jhn+6GG/fYPUbwHSQYDUmcETzbPQvoLwVv1jqEqiUb0RV9KnpX+JKlZ6MXhxrZCg+r96fu+Hf6CsuYqAsZ1E67XVvy0j0eGAVqro2yZIg1cvK7aCX2UDC2BmXt95LSbJVDqI5V97bhDUHVDs526xW3WWMP11uDoJsK+QHfJgI74m+MiDxLhtHVaIDUixxRJ4tFsGCFIWbhth1AXciuD8+sG/hHPx2tmL/CeA7XQK00Y/ORp0NmJ0nfAIN2coCWJDhUZwXXfW/MquEmLP82oQgC/4W+ndfsD3tvrpp7AClODEIZfHKIJ8pitQsMiDmjLLI5NkFgqyoDHXSdrRWULPO67VtVZ/NET2N65kFHeW6oqMAlkTKI+CMQbckUhl2UuZqDAEzFmYg+67Hi56q/zE+zPIxKFxp4vCUD1CwH/zp9oWnk8UJmumwB1Hs/k+GRO35qihYfyy8geXJOa1wFUB4wfChq5oCna9+TkYabmU+De11HN2LrOC429SqxGHvqLtGmq0MDMOflI0Ju2PxExc89bJD3im+TfZNR3YNJb/BOlrnAAkbX54HTwDxr0aa6DCgOJhs3Zbg8kHjOjCm3XRGfq10uOUEx+Hc11cbg4CRSOyyeqEwrSlTjExckr3KiYuuK2A0B9DphxrJu78/vR27hlHtjrIRa7Badp39K6f3rGRQXIzyk85v46WQ9hwckDibIZXQ1XWfF5FPkpz9Ehk=
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 2FAC120008
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1796875209-212051
+X-HE-Meta: U2FsdGVkX1+BUx/o9MAIWnTluormnFuY8iLOKdNoQvOTrBLwtbs68KBvHnPiYXMtl+dgBM8ikOXt4iMIN2p1K3N669M+xPttNLa1rg7tu7uh3SQu+Udla56OwJHpZN7fFT8i2OSyKk6a8+kmRvMDbAAAg1LTF7wQ90US7+ktMYad/dk+PQ5u5GS8Bb1uDskSmyz4k3VGjxDEouG6B9JV+ICZoTIc2/AxUDfhF9ynsiBqE9/NP9l/vpBvP4BzN12GX64QBAR82xKXHlHay4donKleH8xfrXVPmfi6WC2lBkJpF6ZHL5RtZud4vkLAgw2o/65qy1qhSgh0I14GBuFyQe6HJmFaipmx9Zg3+BtHbcUWmNDSrt4RvYJCM+e72AbjxJvUmQrN74PONoapX3gcIwBiQIkwdhA2nTVQAKsK9g1NwhxA1Ny6ATWDCj0Qpeh9scpeN3wdo0cl3In+PiU43QWbkc96IIXOZgsha5qPaphHU/O8Zcfy0Jmpda6rycEG3P0DYASv1h2EiXIKpyVdlf7bSCtp+PinHy4HHQ+2cyq32XklLg/Hu55Sh2OVFwMhZPw/J0vfFlMEPYXNzVgbWEWzZHlN6qLGIhh8N6yLQUqdx+3n+KlrO3LLKrn5reRH4Fa4ObTHu7BkIa3Pdsy714Rr6NAg3NkHJ+uYzxB2OSrCdx1s/fsjCoQg4Ira+dPuPQUbkJO004QwHdRkhyynLCS4YEaNhaigD7WdgNCGFvKIGzWeB4xa3WFDY4LN9hj4TNWZkw1GqUa8uD5KzJM/XB7z0rsUEuoDI3vmAclRnVHqFPYPKdztMpXu6qZuLu0V+EWgNIImTsLxqcfyAdFPMNk0FTSCYZFnV5yR9cFxX0ASmdTRtq+p+VGPmwQRkvAd3YhBj4PjaRDyf0HLGDW29nbhEl2hUWmgr6ePJYL2+brEqyTQAQsH777KNc9h2YzZt4eYJiuH7loPCMbcTcT
+ 61B6nc57
+ PtZF8Eh2SRmdv76aOxGkXNqCLSzMgI8DI0PD4uFwgJ1bKJ3FBJqhQLd1eW9qpkc9UMwYrRDlgGGl0gOWrbt6xl4FUyyHmEcUhXuIwL8JdpUKtlcT54cRZo1+Q7AZnq5mqpcqApJnF3CZBO69U49J3K2XK1oqqwn+CPRY9IveGslX18vlTjnp1MUC4G6KtfgbKxJiMpsssUhF3LKr9vZRl88vhH5S3sxEgI+49D4DpCFo6sq4rPa1ZILQ4+u7exuk4ojAdt/aT7rZEWReoBMnGu3PQ75rKABxpLmzmRDs1a4pXNs7u//njl8CBt6//0clguI20yxOpC4UgpNRFtWWcuPnfNq5nqZd1Vkk5E97CLSiBE0buweINDHHM81bYz3UjCUJsGN0QV/zaU6o9/LjiRwlQbW5wnoCKKCK8Yju2JZ/IStZN25OT/6uHm89/YmaLt3g9Kl1cwjkfKDhRwpc3pXpgXoUYGk8RF64R1/gFvRS1VPzyfOqJ5ivlbz9aG57JYa0YzRrDFyqKi9Db8l2nccFJ3Df3MU7F34/a
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -136,50 +106,92 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Usama,
 
-Usama Arif writes:
->context, where they can be dropped. Folios that were already under
->writeback and complete in interrupt context stay cached.
 
-I might be off base, but can't the following happen?
+On 12/9/26 9:27 PM, Muchun Song wrote:
+> 
+> 
+>> On Dec 10, 2026, at 09:54, Luiz Capitulino (Red Hat) <luiz.capitulino@linux.dev> wrote:
+>>
+>>
+>>
+>> On 12/8/26 8:32 AM, Heiko Carstens wrote:
+>>> Commit 64e2f60f355e ("s390: Disable ARCH_WANT_OPTIMIZE_HUGETLB_VMEMMAP")
+>>> disabled HugeTLB Vmemmap Optimization (HVO) on s390 because the generic
+>>> HVO code performs live valid-to-valid kernel page table entry replacements
+>>> using plain stores via pmd_populate_kernel() and set_pte_at().
+>>> On s390, modifying a live valid translation entry directly into another
+>>> valid entry via plain stores violates architecture rules and leads to
+>>> stale TLB entries, translation errors, and crashes.
+>>> This series introduces overridable architecture hooks for live page table
+>>> replacements in the generic HVO code, reuses the existing set_memory()
+>>> primitives for s390 kernel page table updates, and re-enables HVO.
+>>> Side note: the second patch is identical (except for context diff) to
+>>> [1], since it is also required for other page table updates in kernel
+>>> address space.
+>>
+>> It seems you might need to do changes according to Muchun's review, but
+>> I went ahead and did some testing given the work we did for
+>> 64e2f60f355e.
+>>
+>> I tested the following on a small s390 KVM guest:
+>>
+>> - MM selftests with HVO disabled
+>> - MM selftests with HVO enabled
+>> - Ran hugetlb-mmap against a single 2 GiB and HVO enabled
+>>
+>> The original reproducer for 64e2f60f355e was running the hugetlb
+>> selftests with HVO enabled in a similar guest so that's covered.
+>>
+>> All tests passed. I'm getting the WARNINGs below while running selftests but
+>> this is also reproducible without your patches so:
+>>
+>> Tested-by: Luiz Capitulino (Red Hat) <luiz.capitulino@linux.dev>
+> 
+> I guess you only test HVO at runtime, right?
 
-1. Mark a folio under writeback as DONTNEED. Let's say its bio was
-   submitted before the mark.
-2. The bio completes in interrupt context, so folio_end_dropbehind() leaves
-   the folio cached with PG_dropbehind still set. The memory is not
-   released when DONTNEED asked for it.
-3. Any later read() of the file then drops the folio through
-   filemap_end_dropbehind_read(), which seems a bit silly.
+You're right.
 
-Tal's patch [0] seems relevant here. I think a folio that DONTNEED marked
-but writeback couldn't drop should end up the same as without the series
-(that is, cached and without the flag) perhaps?
+> What if you configure
+> 
+> 	hugetlb_free_vmemmap=on hugepagesz=2G hugepages=1
+> 
+> in the cmdline? Did you test this scenario?
 
->regular files on filesystems that support RWF_DONTCACHE: those are
->prepared to drop folios at writeback completion, and unlike block
->devices, regular files rarely dirty an unmapped folio without its lock,
->which would race with the WB_DONTCACHE_DIRTY accounting.
+I hadn't test it. I see the Sashiko review now. So, I tried this now and
+voila:
 
-I think possibly some negative interactions with NFS here.
-
-NFS sets FOP_DONTCACHE and it also redirties folios that are still under
-writeback from rpciod without taking the folio lock. So the
-PAGECACHE_TAG_WRITEBACK pass can end up like this I think:
-
-    fadvise                             rpciod
-    -------                             ------
-                                        filemap_dirty_folio()
-                                          folio_test_set_dirty()
-    folio_mark_dropbehind()
-      folio_set_dropbehind()
-      folio_test_dirty()
-        WB_DONTCACHE_DIRTY += nr
-                                          __folio_mark_dirty()
-                                            folio_account_dirtied()
-                                              WB_DONTCACHE_DIRTY += nr
-
-Chris
-
-[0]: https://lore.kernel.org/all/20261120-filemap-dropbehind-read-v1-1-a373ac3fd993@columbia.edu/
+[    0.272986] CPU: 0 UID: 0 PID: 1 Comm: swapper/0 Not tainted 7.4.0-rc6.hvo+ #4 PREEMPT(full)
+[    0.272989] Hardware name: IBM 3931 LA1 400 (KVM/Linux)
+[    0.272991] Krnl PSW : 0704c00180000000 00000308a2fad132 (__hugetlb_vmemmap_optimize_folios+0xd2/0x200)
+[    0.272997]            R:0 T:1 IO:1 EX:1 Key:0 M:1 W:0 P:0 AS:3 CC:0 PM:0 RI:0 EA:3
+[    0.273000] Krnl GPRS: 0000000000000001 0000000000000000 0000000000000000 00000308a3f4e920
+[    0.273002]            c010fff03e9be350 ffffffffffffff00 0000030800000040 0000000000000001
+[    0.273004]            0000027e00000002 00000288a2a03c20 00000308a42f4b08 c010fff03e9be348
+[    0.273005]            00000000802a9600 00000308a4022270 00000308a2fad114 00000288a2a03a78
+[    0.273010] Krnl Code:
+[    0.273014]            00000308a2fad120: e3b04ff8ff71 lay	%r11,-8(%r4)
+[    0.273016]            00000308a2fad126: ec9400298064 cgrj	%r9,%r4,8,00000308a2fad178
+[    0.273018]            00000308a2fad12c: ec78ffd2007c cgij	%r7,0,8,00000308a2fad0d0
+[    0.273020]   PGM+PSW >00000308a2fad132: 9110b02f     tm	47(%r11),16
+[    0.273022]            00000308a2fad136: a7e4ffcd     brc	14,00000308a2fad0d0
+[    0.273024]            00000308a2fad13a: 5810a020     l	%r1,32(%r10)
+[    0.273026]            00000308a2fad13e: e300b0000004 lg	%r0,0(%r11)
+[    0.273028]            00000308a2fad144: eb56100000df sllk	%r5,%r6,0(%r1)
+[    0.273029] Call Trace:
+[    0.273030]  [<00000308a2fad132>] __hugetlb_vmemmap_optimize_folios+0xd2/0x200
+[    0.273033] ([<00000308a2fad114>] __hugetlb_vmemmap_optimize_folios+0xb4/0x200)
+[    0.273036]  [<00000308a404ceea>] prep_and_add_bootmem_folios+0x2a/0x190
+[    0.273041]  [<00000308a404dc90>] gather_bootmem_prealloc_node+0x2a0/0x2c8
+[    0.273044]  [<00000308a404dcea>] gather_bootmem_prealloc_parallel+0x32/0x50
+[    0.273047]  [<00000308a4043da4>] padata_do_multithreaded+0xac/0x490
+[    0.273050]  [<00000308a404e904>] hugetlb_bootmem_struct_page_init+0xa4/0xc8
+[    0.273053]  [<00000308a40472ca>] page_alloc_init_late+0x22/0x328
+[    0.273055]  [<00000308a4024cbc>] kernel_init_freeable+0x194/0x228
+[    0.273059]  [<00000308a38208b4>] kernel_init+0x34/0x180
+[    0.273063]  [<00000308a2b784f8>] __ret_from_fork+0x48/0x1c0
+[    0.273068]  [<00000308a382dad2>] ret_from_fork+0xa/0x30
+[    0.273070] Last Breaking-Event-Address:
+[    0.273071]  [<00000308a2facc26>] vmemmap_remap_range+0x96/0x110
+[    0.273075] Kernel panic - not syncing: Fatal exception: panic_on_oops
 
