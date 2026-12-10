@@ -1,94 +1,94 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 302C8606A329
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 23:14:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 123BC606A32E
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 23:18:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JOXKqA4J
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lf82Z7ni
 Received: by kanga.kvack.org (Postfix)
-	id DFB976B05F0; Thu, 10 Dec 2026 18:14:57 -0500 (EST)
+	id 3A4796B09B8; Thu, 10 Dec 2026 18:18:25 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id DADA06B09B6; Thu, 10 Dec 2026 18:14:57 -0500 (EST)
+	id 354636B09B9; Thu, 10 Dec 2026 18:18:25 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id CC3176B09B7; Thu, 10 Dec 2026 18:14:57 -0500 (EST)
+	id 269D66B09BA; Thu, 10 Dec 2026 18:18:25 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 9E3C56B05F0
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 18:14:57 -0500 (EST)
-Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 12B7EA8538
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 23:14:57 +0000 (UTC)
-X-FDA: 85529630634.08.393D8F3
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf17.hostedemail.com (Postfix) with ESMTP id 70CB740013
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 23:14:55 +0000 (UTC)
-Authentication-Results: imf17.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=JOXKqA4J;
-	spf=pass (imf17.hostedemail.com: domain of harry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=harry@kernel.org;
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 06A006B09B8
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 18:18:24 -0500 (EST)
+Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id CF76B1C429D
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 23:18:22 +0000 (UTC)
+X-FDA: 85529639244.29.B78A8D9
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf27.hostedemail.com (Postfix) with ESMTP id 29C374000F
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 23:18:21 +0000 (UTC)
+Authentication-Results: imf27.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lf82Z7ni;
+	spf=pass (imf27.hostedemail.com: domain of harry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=harry@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796944495;
-	b=FsZ8ioHkw66eDTWtNdCUteIIrGHduSh1LLhy8ZF8q8PKhyBmJhlUe8BAsjGkB8QVAykNTF
-	L1rNa8heP7QBrhXbClp0ezWPuMwhdHVq29CABv77TwiBRtsQTFUhBgmd76x7dCzTWpKLgA
-	cgTmj47TxcZlu674mMvdGA0u6lEbXPA=
+	t=1796944701;
+	b=fPTRByJktjnhTJUURueixDRW/IEs/bnEzZQHIbv1iTRgf7TWq0krO0eGitCWv36eahj/76
+	dDydXnFkoi8+2Gu41mQ1QdEJB1U/tisa/UxSI/vb25hUiy+KHl+9vmHzjZtLi1Hc1szys/
+	pDBClxciBQq4cKWpxJbZDERp8zmPkUE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796944495;
+	s=arc-20220608; t=1796944701;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=I4Pp2gq1Hh+hjfo8rwJ3eJono7bz0eZEZR4SuTn0/IA=;
-	b=NmsJE1R2UABLQd1qX9a6OYikqDtofw5c4lY+6QuJZk6LX8zBNMg5o4Th5xrv6qWxvFP+LC
-	FAo8Ru0HD2AE8R836moaRU3bbV2f2E3LIHv1L0oVSiBTaydyCoMaHUeUUl9npkbkqqKQ4H
-	KwdMlJ6nAwLQbzQB1XfZJDy9GCDEviQ=
+	bh=DZuoAOXHi1CsDq62EFfXK3cJMUDw5J6FHXO9kvWQR2w=;
+	b=KVJFyTDjzbu4EZNv9Gol8+LdJ1r6QiZMxmJemiVvLK0bOdC3ynTbLZWn5UYogVjSU6mh98
+	Ou04bDk1iEUdbKlBuR9IfMjJAizjzRP8+LknlUASznrDapL9wZt7bIYhoZPzuDQGwzGNYJ
+	ba1qWh7qPkz+sVYfUsZPDllG1pQxYec=
 ARC-Authentication-Results: i=1;
-	imf17.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=JOXKqA4J;
-	spf=pass (imf17.hostedemail.com: domain of harry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=harry@kernel.org;
+	imf27.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lf82Z7ni;
+	spf=pass (imf27.hostedemail.com: domain of harry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=harry@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id E280A61F3E;
-	Thu, 10 Dec 2026 23:14:54 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D2301F00A11;
-	Thu, 10 Dec 2026 23:14:54 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 2901B457C1;
+	Thu, 10 Dec 2026 23:18:20 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 808301F0092B;
+	Thu, 10 Dec 2026 23:18:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796944494;
-	bh=I4Pp2gq1Hh+hjfo8rwJ3eJono7bz0eZEZR4SuTn0/IA=;
+	s=k20260515; t=1796944700;
+	bh=DZuoAOXHi1CsDq62EFfXK3cJMUDw5J6FHXO9kvWQR2w=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=JOXKqA4JA39jwWPKNs/Re78BAvOATnZJEvOMnqV55z7qrnXV0k8hA11HZEJU+Lkbg
-	 1k6uSEdPAfRs+pStW469ze+ncfxDdjIyj0Q9HKxX99A9qUFnYPHwTSe+IS7/0F5Mkq
-	 +abLKoysmpsHGkhyd9iNw9URAQVFuvu+Bsmh/9RgKPfFXrIRgjL7QkSDClWZCOwoSf
-	 Y7Yq6CP1zQPRR/y4knXMANeJ0KvGdqNlboKqL/a1NCqE/NLH9rAUwXf/4bF9Y3aL4z
-	 /RMfu0bkFIxjBBehqYrVs6Zmm7x93TMxLXfxazUcgBKie5lrC/ml4zWMT1h0SkRG14
-	 001GicYMRtgJw==
-Date: Thu, 10 Dec 2026 23:14:52 +0000
+	b=lf82Z7niGTqDoQQvZ+XWyOpSlbZoO/xLOEvMSRWVDsNkMGrGp/yIDNPv9DwNOnWdD
+	 SMj9EthQMsnuYV0e7Or4oTKR6CXkz9eYxg34YXT7jIJGU4JBNCQu6HsjANQy9A5UYN
+	 rJqVUBcHfOUV+i6k9hJMVQQDeQhbWTRxzII95qN2/EW5gExeHxu4G5m2tO15tBM9Ee
+	 la1BMTkrrV5Gc0sF2vL2rCRdtNXyK7KEARpEHJE4lLkxuR3z7mSGnRvuutPkJGALCY
+	 Wc3N/8FgpLsnNd2YnsmglvcV/2kzx5315uGEjQjswReRzvSvRel7uSRdT3kwcmZ8XJ
+	 4C8ZsDGWo3szA==
+Date: Thu, 10 Dec 2026 23:18:17 +0000
 From: Harry Yoo <harry@kernel.org>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Hui Zhu <hui.zhu@linux.dev>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Muchun Song <muchun.song@linux.dev>, cgroups@vger.kernel.org, 
-	linux-mm@kvack.org, Hui Zhu <zhuhui@kylinos.cn>, stable@vger.kernel.org
+To: Hui Zhu <hui.zhu@linux.dev>
+Cc: Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
+	Roman Gushchin <roman.gushchin@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
+	Muchun Song <muchun.song@linux.dev>, Andrew Morton <akpm@linux-foundation.org>, 
+	cgroups@vger.kernel.org, linux-mm@kvack.org, Hui Zhu <zhuhui@kylinos.cn>, 
+	stable@vger.kernel.org
 Subject: Re: [PATCH] Revert "mm: memcg: skip the RCU lock when the memcg is
  not dying"
-Message-ID: <axsZJTp9BJ0sccsi@minisforum>
+Message-ID: <axsytMmZ53HZ92J7@minisforum>
 References: <20261210083855.482119-1-hui.zhu@linux.dev>
- <20261210113941.b2315ed4d0c5de07b380d50b@linux-foundation.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261210113941.b2315ed4d0c5de07b380d50b@linux-foundation.org>
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 70CB740013
+In-Reply-To: <20261210083855.482119-1-hui.zhu@linux.dev>
+X-Stat-Signature: foe3qg6tn1pfo84bkpx4t33fyw1q617g
 X-Rspam-User:
-X-Stat-Signature: r1agpwzf1i1m3znjf7itrih8j36mfe9z
-X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Queue-Id: 29C374000F
+X-Rspamd-Server: rspam09
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796944495-592096
-X-HE-Meta: U2FsdGVkX1+bk7wYXXbuCV1lrTbbvkJXhlmY9e4XDIj22iZ//vowqtRyiIm5rEMHY8zsw7vJoEA1pUSdm027w1GvSBypb3yKsAObcIxMVgP3oDG/IXuVy8pAdg7M9gRbcgVoknBgKQMgw4/pPxJNQ0rqpWS3TCPNySMgRDLeuBWnpYMpJ+ez22iUea+2iP200D5BnGAHTVyZfKQZWEFys4mKmA9QC154WOlleeQMLY8QpZZCR24Ax0YfeKeH+HATbzXhikrkZl0RzUyW4OsvB8wv419mtj7CUlH4e8RI8wgxVVKHOV+rDMwmTfMTUYiG1Ki1EtJVKFuhgk3BJhNhlcA5OeHurUT5YApLtKKEe18EeTYZ+7VS+mHbBBRHo3tSp+jLk6FZxxd0TuQjhMm5Qi8pVYahjglscAjYijhq0xDn/g9v3w36QUmXuBY5A9LOSQ1BvZYxTPsVRk4QmmrDi84eq5RMmOhYAoNJOZq1LU27ewgkrBEagdZLJz4IZz+tj1wJBB6rksBne0CHJn/ReekYbcjO/u+8BpuQGEYQdyxH1FsfCBz7AET3ixBjjBRLlTgq20ebNCrgIs1rPsCX3LJwFw+1iRFVOZcwNYDG4vbbON5Rn31gp7fNiX1fe0jUufP9fYGTwsLQGe31RhoCD/PTTR7jocexamZS1LVU/ODfvnSzDuMHd7aGJWoVO3Ea0gJVX0EMP+USoLsvDclN6gQ3OTJE/hgDtwF98sL/ScdAasOS3d++FAhOSdyNX1QSC7EcdcB1+wgxaGCmp+eDMQKutqRWqli37o7eS+aMNBgyBQwp/VeFedXn+bxZQE3xcwGC8uqHv0OFPkdSmUo+9vSETGTOo/RsPYUxt95vzb0XDcjWVAuHrh5PPgrwZiTlZJZ5HNA9jfNjACXplcJVhpKeIVdBeK27DyAl1eSXfzeiHrWWLNfsjHFM46tJRBT764Fsoqy29hhzyaxaU4i
- Zhc3lbl8
- cBPBztH2bWT1GmcEPWIS7MnqtuYwtnViNYaBKJ+VjKrOeLenwL0K2ay5ZPfDp1Q/Ahb7xnfG15MibM14zeX4Gb/PYL+Rqek6MfWTe2Odjmjt1NCBUP1TrOA1Cz2QJOCSOzaFzhaxUYNm743VOW+i74cd9F+QLVj79zveDAtyadPjXqg+XDn2XgvAf62H8Xc+QF7oTYTZJ0GJw3ebz6NRHW4318SH+nFtKZkXesToxkIIOrmIGJWlTTzAgTgrPPpJshK3T2AzR3W2gxNAMbYpwZnSh11TjxiCrRLBkMBZe7j5b5tbecoW0kIP38hwsO2IkNz6oHp4bDdgkbnidGhzJp97FM+2J2gNuyfG4PqAaYJU1VXCkmu1jypba+qKzZPtd8s/NJneY9DbSqru3GQJmlURlnvcrkhTooDwM3z/h+oqEr0l8VK0cVL0wiWVjh+n/ZLaMmNAG1KVPty3bl9VoKBMidy1nW6RltouuQWua0Q6j9r9YFjaD52vgbBqi0Fw6eBMTiduEP9PhWcGLaV9cysWIRg==
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796944701-179200
+X-HE-Meta: U2FsdGVkX1+1pHdGo+26R3/8HEbOe/WsnB8mLA/47iJuV08ojOKK3gwp4NVjfBOzkPe2w0dVUYOhzxErDetvocAdmnjRbJruD6povhynm4IpU7f79XeIaYakjoNI6OPDXFQB6KZScoQOVi8hE64S5b8Od6blK5JpEBCshFS8X+eQ6irNzYacBPby4/wBueX93BZADuxFEYV9JqEQlYndYOaarBH0rqc+/4syEw/xEP1eeHaSvo3xpn5Y94zU0bgSLa2M013/0TeC1WGUSOjCcl0Le1arijNE1dEYHsjl0wv8bBu76Tur841HGr4etG9W+AtyzZIZrqYxEhksf2TugWYTpr1N2qqwBWn3rrqLZLb9yRKNpRvTF08H4Qnlhlku3Nzvw3OcZmcsBJlyNWZoeJ4qj2J5/4zQ7bwTuX+Mu7x7kqgang6Qb7BwdlbHTgyBKQdcbgi8nQ/bNeT0vML34+0ZNC5YZYUzI3jRaoCzPTWFboic9QFfMRs/Lsue0nF/VAgMcEgrLjrHjeOK4H7BprGFl2Uaojp3Db+MQ9MS7nHEmp1BvXlfvfCgL7Nm6C+gzOF2MJkq0PRRfN93gbmXxWjGJXDm+EZHEgtFdu7IJ6TuaHBVvDPqyxKe1fUIap+SNMDuUzbcxw1ebIyzbngk1FYBk+5NMLpD/5i+onG6q489mOzPKBOh8PNSMwpmV8EtXCU43QdYiewVDrlsTaaXG2gtz3tRDn7FgLJCefiY15Vhr/l/+9PhfhKedq4Nnel7Ly9HecKgC75QqGVpdpwSfPYG7VvbI1AQ7eGioYajrIs1UZtOr5TKfcaq4qMku9W7njVGlL/Y4QmBcOJ776ldO21jbdd56bPpNVL7SqRYzNVFL5+P5Dte1yLEVNggnhS7ot8islljNvaKzhz/9+5yv5QmRB5vp2hWlHbXIqq/1XWJd+ZwpOoytgCtOAv55dXpKciCd7UbTUldkJROxHy
+ 77bk9Zwe
+ M/PbrZDRTbbMzx7Wszu0X1wybs9Ldw5/JLT1yRyMA15T2MAFJw6ZhfBnKblKyJVCNHEYWZThDEn14MMD9HjfzqMLL2DWqxlZu+fFzuETQP9HjerAQQ3J5NbkosoZUPhnioJOqiyWmdGL4NSkGVyNwREcy5ec4iVTaX9Dl9BSi30nblCTTtTle4ko8xBbBsUQ34XU5ApIJKxhJptDVeujkOV4b1p+ayHwoaDpyrgUfSbw/kUPFyM56UOEr0Gpd+xK4th8jgNTbzHgJXh4CSQyZ7CuG86PkpHfm1XZTrBEi3hlSA78jQs6ld1v/e6vU2AJjrsN7kFkDpzUJ86jbPBj1bv0yzEGlU5ORHWzlM0AU98dhXpsEL9YuNroJp/dMoki25MkF/GFtqCnCNKLthepZ+MRodT2aFX8PnRaiU+FZ33X8VauD+kwjr4wvPlq0BkeIPdVHCradO3kL3mnu5brRqup5Iri48o2Bm0NAgiwHBxpkk4pJwVD3HFphSs+4jhyKySEc0iN3puSoFFWTE+aovIDRM+u2vuOIX/q351jeBDwl1SU1174d0wBI85Sm30D6QSDzToPiAIGIoVbIiicyupuKcQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -97,89 +97,66 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 10, 2026 at 11:39:41AM -0800, Andrew Morton wrote:
-> On Thu, 10 Dec 2026 16:38:55 +0800 Hui Zhu <hui.zhu@linux.dev> wrote:
+On Thu, Dec 10, 2026 at 04:38:55PM +0800, Hui Zhu wrote:
+> From: Hui Zhu <zhuhui@kylinos.cn>
 > 
-> > From: Hui Zhu <zhuhui@kylinos.cn>
-> > 
-> > This reverts commit 7c0a645068deaf4c3a8c619ddbb8b84c477f9a9a.
-> > 
-> > [LLM-generated eye-glazing wall-of-words]
->
-> argh.
+> This reverts commit 7c0a645068deaf4c3a8c619ddbb8b84c477f9a9a.
 > 
-> Please have that empathy thing.  Understand that your recipients are
-> humans who are buried in this llm-generated-etc.
+> The dying-memcg stat redirection relies on a synchronization
+> contract: an updater that observes !CSS_DYING must land its
+> per-cpu increment before reparent_state_local() moves the local
+> stats to the parent.  The original code held rcu_read_lock()
+> across the check and the update, and the css kill path keeps at
+> least two RCU grace periods between setting CSS_DYING and
+> reparenting (percpu_ref_kill_and_confirm() + queue_rcu_work()),
+> which drains any in-flight updater.
 > 
-> The first thing we humans ask is "why should I care".  So tell us! 
-> Right there in the first paragraph in three lines or less!
+> The reverted commit dropped the RCU lock from the fast path and
+> only disabled preemption later, at get_cpu() inside
+> __mod_memcg_state().  On PREEMPT_RCU the updater can be preempted
+> between the CSS_DYING check and the update; the context switch
+> reports a quiescent state, the grace period completes, and
+> reparenting runs before the increment lands.  The delta is then
+> stranded in the dying child and lost permanently.  This affects
+> local stats only (cgroup v1 memory.stat, lruvec state_local/
+> shadow), typically via workingset_refault(); v2 hierarchical
+> stats uploaded through the rstat tree are unaffected.
+> CONFIG_PREEMPT_NONE/VOLUNTARY are unaffected as there is no
+> schedule point in the window.
 > 
-> Fortunately we recipients have LLMs too.  With some prodding, mine
-> produced this changelog:
-
-Not one of the recipients but...
-I refined it a bit, please feel free to take some of it.
-
------------------------- >8 ------------------------
-This reverts commit 7c0a645068deaf4c3a8c619ddbb8b84c477f9a9a.
-
-Commit 7c0a645068de ("mm: memcg: skip the RCU lock when the memcg is
-not dying") assumed that the RCU read lock is only needed for the walk
-from a dying memcg up to a non-dying ancestor, and skipped the RCU read
-lock when the memcg is not dying.
-
-The commit overlooked that the RCU read lock is required to guarantee
-that non-hierarchical stats are reparented and do not get lost. As a
-result, it broke the ordering between stat updates and reparenting.
-
-The sequence of memcg offlining is as follows:
-
-  1. Set CSS_DYING
-  2. Wait for RCU grace period
-  3. Do reparenting via mem_cgroup_css_offline()
-
-Paired with rcu_read_lock()/rcu_read_unlock() in the stat update path,
-this guarantees that either:
-
-  1) the updater sees CSS_DYING flag and redirects it to the first
-     non-dying ancestor, or
-
-  2) the update is applied to a memcg that may be dying, but if the
-     memcg dies in the meantime, RCU guarantees that the update
-     completes before reparenting, so it is reparented correctly.
-
-Without RCU, reparenting can complete between the dying check and the
-stat update, and the update is then lost in the dying memcg because its
-stats have already been moved to the parent.
-
-Revert the commit to ensure non-hierarchical stats do not get lost.
------------------------- >8 ------------------------
-
-A pointer to the past discussion...
-https://lore.kernel.org/linux-mm/wvj4w7ifmrifnh5bvftdziudsj52fdnwlhbt2oifwmxmi4eore@ob3mrfahhnm5
-
-Yosry Ahmed wrote in that thread:
-> What prevents the code from obtaining a ref to a parent's memcg before
-> reparenting, and using it to update the stats after reparenting? A grace
-> period only works if the entire scope of using the memcg is within the
-> RCU critical section.
+> An alternative fix was attempted: move get_cpu()/put_cpu() into
+> the helper and preempt_disable() before the CSS_DYING check, so
+> no quiescent state can be reported between check and update.
+> This closes the race but regresses the fast path.
 > 
-> For example, __mem_cgroup_try_charge_swap() currently does this when
-> incrementing MEMCG_SWAP. While this specific example isn't problematic
-> because the reference won't be dropped until MEMCG_SWAP is decremented
-> again, the pattern of grabbing a ref to the memcg then updating a stat
-> could generally cause the problem.
+> Testing was done in QEMU (x86_64, 10 vCPU, 8G, KVM) with
+> PREEMPT_DYNAMIC + PREEMPT_RCU, CONFIG_MEMCG_V1=y, classic LRU
+> (lru_gen=0) and preempt=full.  Correctness used a deterministic
+> A/B race test: a debug patch widens the check->update window of
+> workingset_refault() updates and counts increments that land
+> after reparenting (debugfs "stranded").  The optimized kernel
+> stranded 50/50 rounds (positive control); the preempt_disable
+> fix stranded 0/50, confirming it fixes the race.  Performance
+> used an anon churn benchmark (madvise(MADV_DONTNEED) + refault
+> loop in a memcg, pages/s median of 7 runs), with an A/B/A boot
+> order to cancel drift.  The fix measured ~1.2% slower than the
+> optimized kernel and ~0.5% slower than this revert (1172714 vs
+> 1178173 pages/s).
 > 
-> Most stats are updated using lruvec_stat_mod_folio(), which updates the
-> stats in the same RCU critical section as obtaining the memcg pointer
-> from the folio, so it can be fixed with a grace period. However, I think
-> it can be easily missed in the future if other code paths update memcg
-> stats in a different way. We should try to enforce that stat updates
-> cannot only happen from the same RCU critical section where the memcg
-> pointer is acquired.
+> The unconditional rcu_read_lock() restored here is only a
+> nesting count under PREEMPT_RCU, so reverting fixes the race at
+> lower cost than the preempt_disable fix and avoids its
+> overhead.  Revert the optimization.
+> 
+> Fixes: 7c0a645068de ("mm: memcg: skip the RCU lock when the memcg is not dying")
+> Cc: stable@vger.kernel.org
+> Reported-by: Muchun Song <muchun.song@linux.dev>
+> Link: https://sashiko.dev/#/bug/linux-af13cf54-9e88-4cbe-98b0-9232cb232a7a
+> Signed-off-by: Hui Zhu <zhuhui@kylinos.cn>
+> ---
 
-I guess we need either a comment for sashiko to look at this or a debug
-check to enforce this. It's easy to break this by mistake :)
+FWIW,
+Reviewed-by: Harry Yoo (Meta) <harry@kernel.org>
 
 -- 
 Cheers,
