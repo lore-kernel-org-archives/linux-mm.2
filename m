@@ -1,104 +1,103 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 79F4A606A31D
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 03:10:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D5DD9606A330
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 03:11:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i2XYQsKd
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vj4Uha21
 Received: by kanga.kvack.org (Postfix)
-	id 30B536B0651; Wed,  9 Dec 2026 22:10:16 -0500 (EST)
+	id 2BF016B0662; Wed,  9 Dec 2026 22:11:17 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 2E2C86B0660; Wed,  9 Dec 2026 22:10:16 -0500 (EST)
+	id 29C376B0663; Wed,  9 Dec 2026 22:11:17 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 220086B0661; Wed,  9 Dec 2026 22:10:16 -0500 (EST)
+	id 1875A6B0664; Wed,  9 Dec 2026 22:11:17 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id B49D86B0651
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 22:10:15 -0500 (EST)
-Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 4C09FA0604
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 03:10:15 +0000 (UTC)
-X-FDA: 85526594790.09.978650B
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf13.hostedemail.com (Postfix) with ESMTP id A17562000A
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 03:10:13 +0000 (UTC)
-Authentication-Results: imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=i2XYQsKd;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf13.hostedemail.com: domain of patchwork-bot+netdevbpf@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=patchwork-bot+netdevbpf@kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id DFE026B0662
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 22:11:16 -0500 (EST)
+Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id C71DCA0657
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 03:11:15 +0000 (UTC)
+X-FDA: 85526597310.03.0DE22E6
+Received: from mta1.migadu.com (out-108.mta1.migadu.com [95.215.58.108])
+	by imf06.hostedemail.com (Postfix) with ESMTP id C3111180005
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 03:11:13 +0000 (UTC)
+Authentication-Results: imf06.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=vj4Uha21;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf06.hostedemail.com: domain of hui.zhu@linux.dev designates 95.215.58.108 as permitted sender) smtp.mailfrom=hui.zhu@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796872213;
-	b=n1A5aoEVIphOWNqO5+f76kn1Lg+wdVa7zl3HiU8CPgSsdC6yD/1YqUjwXbMHi4Ow3Las9E
-	gSwLAba0RecHG81CBB+GaOm4Cdt15q51WBeFwKww5ytZaoCPrtJVBh6aTMXZoVg3MU/RGe
-	DCXzk8+Acwd2/te3e/F1LWWZJjjFKp0=
+	t=1796872274;
+	b=vHasn7KKmiKhmAhOaFTE7mxzRKiL6kTIv3a5XL3s4kNNv605amWrLIiNZIMXgOFRWjIcVa
+	kRnhWdY5TCsiSUv+gLjfcCk+UKfwr4IMPpXR35ijt/aHnqSsSTW2nyoK5BjdeJ+Z/7SFBR
+	/ptC+sqBzl5Z5XqXvRC5kxgnjLf/RLI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796872213;
+	s=arc-20220608; t=1796872274;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=2yszxzVTRzQdVvTBfSQIb9YQPeMgGI2zkKSxeWUGhrk=;
-	b=Hn+QG+4V50aI8llSGK3x2n3hLxcRIK29Z/ffrPC5oQIyaOkMS5RGvAFBbT28M3wwaxXnV4
-	17v4KgKZDAa+IoQ/J9namGmI0Dz6XHuFduEhBPLvnGm6pLco7WbK3MlwSQk3q73HKd/kQY
-	TIoBYyXnhQLiOc/A5zOcppTGmzIkCC4=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=Pl/OueIM6I/mW8yYt40YbUgOVqgC3j04o/jH3H/Z2aA=;
+	b=X4xa7EzyZ5cAN5fm97TWe6rFMwGmPmYqLzM1Uzqr8I3eJxHh/VRjT5rQPBYOteLNCaYcEB
+	mR4qG7VEzLxzDo7fQA0hT2jo7yZERwpGzRKztsEqsTeVXbh34YRHn6qHOA0zDJLKQZFjG0
+	p6QVx5c5i9EsOTsnByft+ctIJZzmBBE=
 ARC-Authentication-Results: i=1;
-	imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=i2XYQsKd;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf13.hostedemail.com: domain of patchwork-bot+netdevbpf@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=patchwork-bot+netdevbpf@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id C97294351E;
-	Thu, 10 Dec 2026 03:10:12 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A34281F0092B;
-	Thu, 10 Dec 2026 03:10:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796872212;
-	bh=2yszxzVTRzQdVvTBfSQIb9YQPeMgGI2zkKSxeWUGhrk=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=i2XYQsKdIy4y5c861YBB6ng27N3TsGklXYjW4DgiRjpmP5W8gJvTqC9v4CnR6WjHP
-	 Vt3poOVAWopKm/e9EpCt1IFg91p2NBvDp8fmPNEK+jKH018mXTtEM0MD2WTboa3xgZ
-	 o4L0YCUG4lf1jTU9i0d0owB52M1rXh/jIYPcA/nUgwZ5KT0lRxWVtAjW+D3g9r/O9D
-	 vlt7omINnt+8nbDsHc/+iTGVMV2iEdfXT+lDT2R2Y5JpxCyWUW31OExqOl1FM21MUb
-	 Z8VI7Rz/xIaz1WjIcUCchLbLvmvU4HfUCJbuawL8wFRTtKrz4YD7c5cpNcb7ugxt6T
-	 VX0l0HBdENYXA==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96B34380AADC;
-	Thu, 10 Dec 2026 03:10:12 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	imf06.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=vj4Uha21;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf06.hostedemail.com: domain of hui.zhu@linux.dev designates 95.215.58.108 as permitted sender) smtp.mailfrom=hui.zhu@linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=RzEdUmFGhE3sDhnw7HCve1+DHhp34HtvIefqmPfpeEc=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796872272; v=1; x=1797477072;
+ b=vj4Uha21+H+8qi6dc77z2KQnaZ42bF9qs50zlXuCmKACSWdoQ0in240VfeO+qXM5f8M6ft/y
+ pItuXbfrmR77IrCAP6/SANr+a1XZK1lfs/VvuazcP9DnGop/Iu4o8lkSEYZO96zw4ONBnZhayHr
+ 3ruoa/1VbnUuCXnWBmGVY3Mo=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id 32be7f81a6c841fa;
+	Thu, 10 Dec 2026 03:11:12 +0000
+X-Mizu-Trace-ID: 32be7f81a6c841fa
+X-Migadu-Flow: FLOW_OUT
+From: "Hui Zhu" <hui.zhu@linux.dev>
+To: Andrew Morton <akpm@linux-foundation.org>,
+	Kairui Song <kasong@tencent.com>,
+	Barry Song <baohua@kernel.org>,
+	Qi Zheng <qi.zheng@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Yuanchu Xie <yuanchu@google.com>,
+	Wei Xu <weixugc@google.com>,
+	Baoquan He <baoquan.he@linux.dev>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Michal Hocko <mhocko@kernel.org>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Chris Down <chris@chrisdown.name>,
+	"Jan Alexander Steffens (heftig)" <heftig@archlinux.org>,
+	Steven Barrett <steven@liquorix.net>,
+	Oleksandr Natalenko <oleksandr@natalenko.name>,
+	Brian Geffon <bgeffon@google.com>,
+	linux-mm@kvack.org
+Cc: Hui Zhu <zhuhui@kylinos.cn>
+Subject: [PATCH 0/2] mm: vmscan: fix MGLRU reclaim scan accounting
+Date: Thu, 10 Dec 2026 11:11:16 +0800
+Message-ID: <cover.1796872040.git.zhuhui@kylinos.cn>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH bpf-next v4 0/7] bpf,
- fork: fix use-after-frees on task pointers
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179687221114.2793291.6741615734093784385.git-patchwork-notify@kernel.org>
-Date: Thu, 10 Dec 2026 03:10:11 +0000
-References: <20261208195337.14861-1-mason@kernel.org>
-In-Reply-To: <20261208195337.14861-1-mason@kernel.org>
-To: Chris Mason <mason@kernel.org>
-Cc: brauner@kernel.org, oleg@redhat.com, ast@kernel.org, daniel@iogearbox.net,
- andrii@kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org,
- Felix.Kuehling@amd.com, riel@surriel.com, amd-gfx@lists.freedesktop.org,
- akpm@linux-foundation.org, peterz@infradead.org, mingo@redhat.com,
- kees@kernel.org, tj@kernel.org, bsingharora@gmail.com, eddyz87@gmail.com,
- memxor@gmail.com, yonghong.song@linux.dev, martin.lau@linux.dev,
- song@kernel.org, jolsa@kernel.org, emil@etsalapatis.com,
- ihor.solodrai@linux.dev, jason.wessel@windriver.com, danielt@kernel.org,
- dianders@chromium.org, kgdb-bugreport@lists.sourceforge.net,
- sched-ext@lists.linux.dev, linux-mm@kvack.org
-X-Rspamd-Server: rspam04
+X-Stat-Signature: pf9kf8fqb6uo93siqjyixctwz1j9xmaj
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Rspamd-Queue-Id: A17562000A
-X-Stat-Signature: qpx9kdfuqanjmbfq8b8u1n97wzpjf4p3
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796872213-327831
-X-HE-Meta: U2FsdGVkX18e0CIV2w3+XDnwFmhp0OQnNc49jDGXgQWc3KRNdCeE4Uf8ofONDMIrRkqU9fmAll+lezdcMEEt+cohmkUbKzIEpLVGEydyZzLcRarnZkXEnfz826TW5d7TdFlsg3u/tbHt6OMtOiGzfY/fw28lGxQVt1PGuOg4of5om4hV2zf7XmpemhoM0Tn2ZSx/lOwTtI4k7Iua5DWVF0JWxbpBKZccJoGrY7fkNPSMFpptHBLLhykYOwRyFGu7rmAxxv7XDfkd2Oc4LQMdFJQViA9wIehC2qGqNuYYjESVxJ0TF1IX3PLYOJZz1HvlbO9FKdKC/TAHwDEJSmYnL641Lb+bIdX2H531Ua0H11t3TKyIVhKZSTrHk4fhAfLyGbrLsoIgHRfBeoU7+0JHKoL+cQz457FiuVoWd1Fw4a1r+UWjYhqmpl4WbMwcV+GauI/IAAy0unumBfv1NTEoh/r0somDwwZGsxcTtVv01y1SOIWUyZKWeY3fwrK6NJQPkvabxi/cQ53GiUZv7yYnLy7D3iGi0FtQMWOYzH+j93lc9t2SL+JpruqJ60CK2eaHjAzrV1ppvSQWL1OYl8oKVkovymbcQy/GU+pVcNdEHDGpbL4DgfeKgpiQQLFOXmMzAE+cfiwJYlUECRvDjq0Gc3Mtax3JSG+D/fyhES++x5lcxfIy/I9Cw2otPtHHmFqFXM20aTNoSfhPSloBxhWImhxoNXXgFhTLa+Ze5e/G12WHtutUYpsVCJVXyot+kiJceMfel3MdRT8PqHWalSY/rGOXwlxR0pJfsPXvtWytoKmaRY2/i/R6YGqkM6NoNvAaSX4AT3vwUc5adtNjOhfK3P3NXBeNi2Njna0P5jULf9Q+xXCamvNgIerB1WsbL9UaXywuLnjAefcKQ3uv682SfdKsBARAuqHOZS+NB8d/QPoG9ovXSxNQKJBYE+8kB5eB1SmS4tJ8G4XYkVE/6er
- 74vV5s2N
- Ho1q1UCXXnWmB3Zz0T0xW8XhJJoR1qgQhfSokWeYgc/gXRLptTCQlj/QxuM2umJf2G3DQ+hnVTX3rNNI971mby5pLBmEs5l+xCtTEctrWC/VGF+gBQ9VsOjV4sdPtOKO73q0wtr6Hd5PNydKB6eV391UqQ0KCF+sTCifgdaaPaDVjbwnldKEZShHBXlvnhuv5mcI4Z/rLCXS83Ec5XMPnaf2vOd2kDtOAPZxJrFaadr/lA0Vtvs79fA4u1l823y5EVrM5I8/zEAzxHrSUK0s2wL6TsD5Im1V9x5lXFW3TeMnarpWDWf+bBr7SXvV+U/KiviDxJobChvStFsAyDSJpso+CNHVDQnZkih/IEe+eXpy2Z4+YlrbH99AtJcMMLv3do32Tl7fx+mL/ZR4ntJswf/z0E8B7bC+pHfoYXHrkwbUvE/eqbgpoz5UU4m6hjpfxLzxahvv9Ixz4k1kc0Sfuv6bbEUv/fqwexxUXP0r5TijWRfIx0xcz0th3LwWJdy3bWmnGvYmEWn2bFv84m3UWk8zZbFEeRsGT9crBlpHO8YIm3GIgr29BKm0sBg2lrKW8Mxa3kj/41KtZJacXmKlAVdI95D2G/03KxHg4u9OaZ17nwg85jC8wpBqqkFwfgaY3/ZXP
+X-Rspamd-Queue-Id: C3111180005
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1796872273-642091
+X-HE-Meta: U2FsdGVkX1/tIjrEUSb/DwCucWWpMErlcKmw+EdcMqhETLA2QzMiJHLjmJ6KGh7oa4d38igLjxZMMHLJuc1NHxYOx1tH058mmarajVIC4+MidVE14UBrUl8zS9uVk6XsYonzv+elKppeFGZYnwLB00MqCitg/u3kBXbn+sQ8OZH7bNTpJAoSUKqAQmpkL32quvurt9IMi3PCqBrTF7XNHTaQAHxZPw3jBypTnPuPxylTYo2nxSpuZ4FdshlgmfjLcss794IfBlWRorDNsBpj27mPyeJAstGBKoCcChJ26F8135hzvT8MveHII/ER2tyrOjtQlMC7WWvgtY7wEg3TEOoQjx9AjNYn7haWWeQ9UpVpN5d4SPz4pYk9aN/iPwRJV0/hu4CUg6iR7+FMFTcPRlKPDiUZt2+V/K0NHI4A35NZfBaaLvdCeI2oxT1agYCtok/4AzZ+f1DqHkqdODi/HgHs1xuUrK1/Udz3IySrqUaZ2l+vjLPyHPMcB1c3GwM4aFDwiZHHUor7oTPdm4ZKRUddbSnmXhM5PJdmP+ky5nt8JJihvkuYnRbqxFWycB63ZeuOzM0PMXPr74qFGY3evKBchH2kDt/uCg8KsT3T/4gVadHeiS0dbEqiaf4cvPBZbPMSkkl6Z5GdYUSgPBYeVQYpL7GGM6ul0oDvDKPgDY6p9H7pGDTuzGc8Y5ULVVbPVWCbJ1wfc39+8lSOrxYvEYND4KzOoTeZ4meI4jw+OfUllIGbrNbOZs2udyQ77++vbh2kPHwTKf8qHL3IyytvdWujAIbSkqNMTAzVTCJwlQPghuVOTmROHxdZQjvbFVwgzyUAwJAwvfpEDN+nB3qI80scsvCpG20gqYvx9/I2zxciqlifY4RQPTNhza+8AgNPkd6hDo5/jK4YUzwm843pjWArzpgJwYIezujRGyILbShUrEgRgjuOQfSEW4TnLnCXwOsgB8JO4CM9ZJnNIYE
+ GYy21Y3a
+ HmV9GbZ8W4XJOIG/vLEvFPEqn/qIZYybsWDPJ42CvnDb20CZx/ac+Mh5K2xzsKcW3yoUcDWdnvL4WSyMNbek3tcGcqGt0SrcBV0n6gFNCjVoKSvDiIPjWH9RSCfcpMeDYl71o3Bqj7egoa+LEQ4CtISHhjtAESYCBLhyiVLOoJbN8xlh30uZwnNSxL4zaN3eGR1DEXG6m/L9viehHjitJ2HOC00HODY2Na75ebVokDEOe569BDdXkqKJ2/AlObSVV8Y1eMa0XOCB4XlBbtD2UdeXwGNND3tLJfy2TzAuKDKXZiWKPwqR00S4g+mlNxAEaEGENsclyce6wswFyqrZokLRn6F3gnj+pQx6aAUI8vTnvijAKa/QazZL1eyRvMyBLR9+mkCVao1m/tI0aVDM1/8Dusg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -107,43 +106,37 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello:
+From: Hui Zhu <zhuhui@kylinos.cn>
 
-This series was applied to bpf/bpf-next.git (master)
-by Alexei Starovoitov <ast@kernel.org>:
+Two independent fixes in mm/vmscan.c, with different Fixes tags; they
+can be applied separately.
 
-On Tue, 08 Dec 2026 16:27:49 -0500 you wrote:
-> Hi everyone,
-> 
-> This is v4 of the AI generated fixes for stale pointers in task_struct.
-> 
-> Once a task has been released, its pointers to other tasks can be stale, and so
-> can some of them while it's still being forked.  Patches 1-5 fix the kernel code
-> that trips over that, and patch 6 gives BPF programs a safe way to get a task's
-> parent.
-> 
-> [...]
+1/2 fixes an overflow in apply_proportional_protection(): scan *
+protection is computed in unsigned long and wraps on 32-bit kernels, so
+raising memory.low/min protection can increase the scan budget (with
+scan = usage = 131072 pages, protection 32767 -> 32768 jumps the budget
+from 98306 to 131072; correct value 98305).  Use mul_u64_u64_div_u64().
 
-Here is the summary with links:
-  - [bpf-next,v4,1/7] bpf: don't let the task iterator reach freed tasks
-    https://git.kernel.org/bpf/bpf-next/c/7a5b6f89ebd9
-  - [bpf-next,v4,2/7] fork: make init_task the parent of idle tasks
-    (no matching commit)
-  - [bpf-next,v4,3/7] tsacct: don't read the leader of a reaped thread
-    (no matching commit)
-  - [bpf-next,v4,4/7] drm/amdkfd: fix exit races in kfd_create_process()
-    (no matching commit)
-  - [bpf-next,v4,5/7] kdb: don't read the parent of a reaped task
-    (no matching commit)
-  - [bpf-next,v4,6/7] bpf: add bpf_task_real_parent()
-    https://git.kernel.org/bpf/bpf-next/c/fc489ba89a32
-  - [bpf-next,v4,7/7] selftests/bpf: test bpf_task_real_parent()
-    https://git.kernel.org/bpf/bpf-next/c/f3e0605bdef6
+2/2 fixes scan_folios() overshooting its page budget: remaining counts
+folios while isolated/scanned count pages, so a 4-page folio is fully
+reclaimed with only one page of budget left, exceeding the debugfs
+lru_gen nr_to_reclaim limit.  Count remaining in pages, skip folios that
+do not fit, and return 0 when the budget is spent without isolating
+anything.  Note batch sizing for large folios is now in pages, not
+folios.
 
-You are awesome, thank you!
+Verified: arm64 build and checkpatch --strict clean; 1/2 checked with an
+arithmetic reproducer and a monotonicity sweep; 2/2 checked by logic
+simulation, not yet run-tested on live reclaim paths.
+
+Hui Zhu (2):
+  mm: vmscan: fix overflow in proportional reclaim protection
+  mm: vmscan: honor the page budget in scan_folios()
+
+ mm/vmscan.c | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
+
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
+2.53.0
 
 
