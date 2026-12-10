@@ -1,69 +1,70 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1F0B1606A31A
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 16:56:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 01E94606A31A
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 16:56:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D3hR+N7v
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KGzmqDNi
 Received: by kanga.kvack.org (Postfix)
-	id 3A09F6B07DD; Thu, 10 Dec 2026 11:56:42 -0500 (EST)
+	id 0E1E66B08AC; Thu, 10 Dec 2026 11:56:50 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 351536B080F; Thu, 10 Dec 2026 11:56:42 -0500 (EST)
+	id 093276B08D1; Thu, 10 Dec 2026 11:56:50 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 21BEA6B0811; Thu, 10 Dec 2026 11:56:42 -0500 (EST)
+	id F112E6B08D2; Thu, 10 Dec 2026 11:56:49 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 20FFC6B07DD
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 11:56:41 -0500 (EST)
-Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 1587A140784
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 16:56:40 +0000 (UTC)
-X-FDA: 85528677360.08.8F64101
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id CF89A6B08AC
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 11:56:49 -0500 (EST)
+Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 53184405B8
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 16:56:49 +0000 (UTC)
+X-FDA: 85528677738.02.2708B33
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf31.hostedemail.com (Postfix) with ESMTP id 53F5820007
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 16:56:38 +0000 (UTC)
-Authentication-Results: imf31.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=D3hR+N7v;
+	by imf22.hostedemail.com (Postfix) with ESMTP id 9E8E8C000E
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 16:56:47 +0000 (UTC)
+Authentication-Results: imf22.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=KGzmqDNi;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf31.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf22.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796921798;
-	b=5D5B21XmhraiMPH/Jy3SHUtr9FgDrTjOfemPgzcLdX0+4W3/MHl9xxxwCFt69TP6chVcq0
-	31WaVU/670KVoia6Y1IQhG84M5rc6VIZgG5wDjJit9yaGNQb1T8cr2OCDv+brfMjuZhUJq
-	2EfgVIL6iP9xvmC19fv47qOGcQ9EfNU=
+	t=1796921807;
+	b=XjdwyABUt2LAXeD5F+ionoBJx1CXzMBE/GnnN7iZmbIRi08FMdLMPrtLvTQe/ugP8i9/oi
+	z1AlOD9473AKT9c0eN+Htxm0AjcwJnse/ed3c8rshi1YAre9GluWDCTWKN7pt18AJhxxbW
+	CSIF0umF8M9hmTZuILaogNsufA7wlmY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796921798;
+	s=arc-20220608; t=1796921807;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=nBUwlzausgi68d7fYd6K3DNPhSyQgCK+uqHOaHJIa6o=;
-	b=aGf92jHiJ5JWFf9TZVhwUz7L5Pen757AfFPMZyrzFsgNXacRV0s2ffsK396XFvABrlkRxs
-	j6Nr61GQ+PI5oM2Dzn7dV5jFJOK83adpmx0AT0rs4RMy3Dy+QWVdk1EOZ04OhtgfPi56z8
-	ejGBrDUx7Jg/Xt5Wfn2UqBHzxRgMloA=
+	bh=snBxAS7B/t2tSc6FPb9sWNI/rcQ7mN+2ztwJfFfZAUw=;
+	b=dFA74NGlcrtP3xCDUNXX89sPv7FIqrPuTXS1AvBPXaPsDs1tPmtHgGXkHVtX2Qf3EsJfHQ
+	nGLfvBxygfV+6C2Hmvs3hUeMPePAzXzlEpRG7NyknQwV/CKuznrYO9AnMG4kLbYbmImzHq
+	74vFTdD6G7EBRZJ18gBYji0/k0PlmJ0=
 ARC-Authentication-Results: i=1;
-	imf31.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=D3hR+N7v;
+	imf22.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=KGzmqDNi;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf31.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf22.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 81797439C5;
-	Thu, 10 Dec 2026 16:56:37 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 739701F0092B;
-	Thu, 10 Dec 2026 16:56:33 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id F044143888;
+	Thu, 10 Dec 2026 16:56:46 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B3691F0092B;
+	Thu, 10 Dec 2026 16:56:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796921797;
-	bh=nBUwlzausgi68d7fYd6K3DNPhSyQgCK+uqHOaHJIa6o=;
+	s=k20260515; t=1796921806;
+	bh=snBxAS7B/t2tSc6FPb9sWNI/rcQ7mN+2ztwJfFfZAUw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=D3hR+N7vRWFrgH0uDMgNuBIhfvgllFScFpZtNR3g2hfu66JAwCAR7zezxxOw1UGra
-	 EJYbDKGHGhQgwr0J9AD2ohNOiyzCIqlKjau4xIFE6gc2Y09WirFq8krdlwd9km8q1t
-	 w1wnn9WzB6mUq6SnIjLUj7S8U/vzQ+JbFP8RZLj1KkKOly31mZWHJ+a9qh6ecUrUQ4
-	 uNVpRBGvzm9vVQG/Gp/sYRZS0SxiZydxySRCW2dFQeRWDuo51XbmD9OrCYoEKvPzPV
-	 vXWlCRQKW2l04zLjDewyPWzePKfisGLC+Dl3u3W7qtIxbxApsBIMaSjIHiGDGmBnkC
-	 qc27h+ewKDK+A==
-Message-ID: <sashiko-outbox-261679@kernel.org>
+	b=KGzmqDNiZFlxHjAUx+ccS+y3Ke4TZZGyDVJuKHbkltwRvw1DHNUo4TMZDY4BtFIm5
+	 1A1BD3mexgIXXfMj5sGB1mD/6obVkuk9Srx6lmGUjInWWhvtB+NnylZzSeUzvtj7jl
+	 y83eip2DGS0rNuuxPgQpAw9St9AuOZWxGrKz9gzNi5J8esjvp5vn7qwkTHUHDpFXPN
+	 Uxtq7khJhf12bnfSYwMQMUPaQMJYodnpqKxehn49SuLaS54ZGIsC2w4Y/RbAHKcbdW
+	 SdGJJYpkHOZK9smmVdTCTZlXU+8ROvlvip5DMMthOYzn4nlScMWyl0OOJg/SOHPOr3
+	 p0I2uV1c640ng==
+Message-ID: <sashiko-outbox-261681@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 6/8] cgroup: don't hold cgroup_mutex for cgroup.kill
+Subject: Re: [PATCH v4 8/8] cgroup/freezer: keep the freezer state in
+ cgroup->freezer.flags
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Shakeel Butt" <shakeel.butt@linux.dev>, "Tejun Heo" <tj@kernel.org>
 Cc: "Andrew Morton" <akpm@linux-foundation.org>, "Johannes Weiner" <hannes@cmpxchg.org>, "Michal
@@ -72,26 +73,26 @@ Cc: "Andrew Morton" <akpm@linux-foundation.org>, "Johannes Weiner" <hannes@cmpxc
  Nesterov" <oleg@redhat.com>, "Sebastian Andrzej Siewior" <bigeasy@linutronix.de>, "Suren
  Baghdasaryan" <surenb@google.com>, "T . J . Mercier" <tjmercier@google.com>, "Usama
  Arif" <usama.arif@linux.dev>, "Meta kernel team" <kernel-team@meta.com>, linux-mm@kvack.org
-In-Reply-To: <20261209165525.3433580-7-shakeel.butt@linux.dev>
+In-Reply-To: <20261209165525.3433580-9-shakeel.butt@linux.dev>
 References: <20261209165525.3433580-1-shakeel.butt@linux.dev>
- <20261209165525.3433580-7-shakeel.butt@linux.dev>
+ <20261209165525.3433580-9-shakeel.butt@linux.dev>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 16:56:33 +0000
-X-Rspamd-Server: rspam04
+Date: Thu, 10 Dec 2026 16:56:45 +0000
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Rspamd-Queue-Id: 53F5820007
-X-Stat-Signature: egcsogpwqtxgmb66k7otd64sgn8tmcdq
+X-Stat-Signature: iny1tw5scnhu8kn3aubycqto3rke5ukz
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796921798-669496
-X-HE-Meta: U2FsdGVkX19eqpOHtALySZbt3n0MSFieRTntrU9w639DT+8cQOAViIX3NY5mPXt32g3SUriY/VYZ1JIC31ehPI+LizeLkPgjPxmPz+heM4PK8ER4aQ/BntCYjRvPNR+xOEoGSp5vdj4IpnE+53KEv1B1trm/EAEg8UaGSpXnppJfWJ0CWgb5JJaiQ+l5B3tZ5+D22n2HCi6Be/71kNePx8Xd0mCbHJysojEvbMvKYs+2UJv0f7UdA3pYVQ8GojVOnt/xRBbKyL2MM6dYiEk43fIRekVFZX2Si69aHaWDQY076M8ic91l57UyJ0rwx8X4e9jkWvwSMG3+/0sjyhdKsaPKdN9A9/UTb3w1hMCdLRUQfPl0U1Qj6WYJnDvpbqjObVFVNJkb2CKx4aTd0EjXOWXVQsw6A5KvxgahnUhTutsVhXlthXqYknlvWqQ1uSeRc2mDVYTPg4oM0i7tZ2fqwjvOAM5lP06UOgNltr0GR4GMmnb/xVa19zewCf7XWLg6+qYRMfOdbpkeuZfMJmVviChFppsi0sp9HPMACp+YHJDVHmxP/inmtR8eLheyG4KQDdpHiCOAa6x51k0J2Bw2uFULYdUHLm7wIq9lNXFLs1IS2wd3X9K+99XcgZR182cvwxk+HUc1znNqBvZ+RqwjNCHsyLKsssq/xZxFTNQBSl41Q+/l3svs3LPViXV7ugVBXGGa1pKIp26ZTIjNKmX+MUjIZL1+r5nxmk500ngID0sZC+n2ejAnq2sz8AM3qdRetLzv8lrVJ97V49xoOGRDF6HuNI8mjErbf4I/QzfmTPVsSJn5dqhSH6JfpXfpKs3+GTJhi7p1Tj/QVSMNl6lQRT4YnDMHz2b1JQ+pnd3Xaf3vb102McYYVfFg1SuxQnWxBeXQPPDmie3z1Vf9rXCNBHj1/peXgyayDcHqo5iWpNBb+40R6B0fHvo/gkRCbpn3lwFSQmxDY88sr3I6OM5
- VOLl3Elt
- sdMMoS6PMj4BZaA/f2PkggCaI1mQo8z6J5VELueXa77dQ4CMxmIvwZ+lV8FVj8SUYbie8zTFNw1SKbfiNIZbiUXPdUUr/pcZyVBZCDlW5N01q1Xmw0QMJ4lz5EIP23zMCsDG3mltkJ50eKQYZhl7yBJlMWUd2Me7jTqiP6BobIJsLsF25ydVHHEuHhDLdGGXET2+5CL/6q1inxF77L3l79tTc6SQ8UR42Vg0Bp3d9UL4JXPeAyuvcwoQnxla/+9UFKGcAxpAOw8SLUKOOCr0dxKzbh5FVAuc3Vn74iXSWijEc3vbkKucHUma17Kvgi546YuHzu3LPCQQCGGjnGM1D1v/E1OHZU9WCRg2GGvw0HbzNF/abBh4mWOVJLuNWcbOltfFnM6SjwaujJZBb+LFPWIK+eXof7qEqoEAkcxwYKWGrEg3Kj+v5+lCppch+Gl+9hy1Vei3vJYQZ+vgbkm/oEjuuW7BZN+SzkWBFs943gikw5fsZrabf4fwJ0Zjebm5n7KIlaHZzD2eTobBdPUvaQLv9W9PU4Jna41VZU7Is2t9apneUwy4QVxC9Pb2hxiLh5cwTbJrAVKvdK9xKRcbEG+G240LPfXHcLHU6NsAYk9x6/AKy0CLLcwtxnC/cc2qA7+gPMYZ+0QDu9f9L3EwnqS3GK41grcfUMl9EIld89wrbEj5SMzQaXKBMWwx0LgwjHtTgi7YuppSudaj5AJlovDZ/my7h5FyVksPylbQapVF0UOqXzP0Z1k0hzbZutCX/j4ThMKQEsruvrXI8cXW2OifNTyDcXLOOiA8Hb8ppp7fYd8A=
+X-Rspamd-Queue-Id: 9E8E8C000E
+X-HE-Tag: 1796921807-152744
+X-HE-Meta: U2FsdGVkX18o51bUBm6WtfcjU9zF82MpDjprDDyWzrJ9AAX/0+6ahgEyJr+fw4cQFohR9W3TKyjzta8MxxXkOC2yn0s2399aUfgXJdouWAfasFq5EMfiPChJnFcQexqUNh1PNtexPIm8M33udj2+lyiFFBu3REro4VxKuikfCKVSYiUv01SJaW7lNIjeizg7Y8RfAn0vwZnzImBetIiYjqv+/spsh201V2Psq/haCeUiMfk+6GNf0BcrWOb05uNmdjboB31T2JvdfbTqtMqfDQ7Ph2kLkcm1TYlun9sggMAHiP+dbad/tEaVsVAnG06bvJLD+HIJ/Te8XviCVe7NCbho0vcyD1XyfQNOrPPImCs/aYYJ3p+0YpY81/fTJuGJDr4LZoliA93uaOXlgDHorJV3PWSc2lYYj310ol9aegy25Noq4JMr4LU5/2SXLyQWh5ItevELbudBVqibA5ZjeMGbcl1wEOZ6Ee1MxVY030hqxS99OYHfOyYSvbZ6QpiUM4T+IzxzKgzQI7mB0w51FIRfruvRlJTRQhsEp99PFL62Rp7tFVWCNqORVw+ONTpU4jp5+vilwbziSKudEhEsKl6ZEp0YWSp7d7YKui4vvs2voK06h1ig99dRS+r/B54eVvaNsifQtX0CWwSZ8i+xFiEgmspXg9vLzPZZxz5Vu+ohq1AMTa7CPIIj15KSF6c6ppTPbBzz0lMHCY28mwZEM9ANdvY5pOsS2x5exBT68dA5xNZmLrHgrXeGhA+ieqFe56OiNK2tylL4asztqIUny5nIeVJOWvOdI+urBygZbM6ueq3Mg9nJcEjCHEfVlJkSd7NibkmHNaW/PcAZx1clAu9fnWcLKweudVxjhZY0Xo8UknodYkgQL9lY6lfR+n++vCy95bQZ89SGo/nKagdMcY78f1y8LEur9A8xwJBmIiB3uWcascue/+qw8bhQ7hIwCrh/txkEu7jhfDtJ7zW
+ DLbersj1
+ aVqmi8sLdtMLKNdonmOnvGIA3p3uXZDmWe93qWyjMnInsa5kpC+y8J1iXtgFMTrBLlNdC5t6qJAjMwfOCjdkk+sGjsush+A+x8fSUJK405eNlGPejqV8k9TImjpIw/qyIgSC+oZ3A/DmIv3TEuvpXsZPQoFzRPyRdTZMnYJj1PwY9cjJCeHXtb0JGNQ0C2aTNk2efDYALZ2c6RxXZ2u0HBWzxgeOC/Ws4AinANDphHXis/T8ZxxiKS7NF/KuGneWDkRNXyi0tfpZ/jcjA1New/luBH89t0XTY/RprvuJl/HLJg6YWUF/7YAe0n53711Hzt6t+9JSaw9l9S1SZPUQC/RU0wrCU7CJpUpxUzBny8urE7XeazSgJK0BzwMKam7x1dnjpoO2H1nwynXTsq7OIpSbSUTyt5swbgZxQVX9VSseA23RMm79kNV0tlz68aKx5z+ucl/kzv3Xzcm3pzkTaDzx9ufFgrgRgaL1xzkynZRGBEULKNhTlcnec7wjH1Fm6TJVspakQ5nQRzEspdmqR9ZD6Nh4tBe75eSWu7trjLIingGME49dvk/W5pTqr+cvKVtkBiGYW74GsAdch2A+xopJkvp732v/lzEb484H5hPqA5/HJt7NCTRvCuZFAFkbB9qBPid1E1fniQ3JxSxrza3wdG+fqzK8Cw2ed3RO6JQA5NKjFNPHrpbpBk2VYLSpVU8VxcV/ELnorBiSlZclMPbnjms0Nhu/+iO/xpdccrwE/63uRWWYD8U7Hkg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -100,196 +101,72 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] cgroup: unbounded uninterruptible retry loop in cgroup_kill()
-  causes livelock
-- [Medium] cgroup: cgroup_kill() locks css_set_lock on dying cgroups
-  without resched
-- [Medium] cgroup: subtree_migrate_seq shares cacheline with read-mostly
-  kn
-- [Low] cgroup: cgroup_subtree_migrated() splits
-  cgroup_migrate_execute() kernel-doc
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] cgroup/freezer: unmarked data race on cgrp->freezer.flags
 --
 
-commit cd04cecd9f8f85181e0cba5e08b8149c5d43085f
+commit 465a649a22a295f1b85227604ec291826ed1cbf9
 Author: Shakeel Butt <shakeel.butt@linux.dev>
 
-cgroup: don't hold cgroup_mutex for cgroup.kill
+cgroup/freezer: keep the freezer state in cgroup->freezer.flags
 
-This commit drops cgroup_mutex from cgroup.kill, walking the subtree under
-RCU with a per-cgroup kill_mutex for concurrent forks and a
-subtree_migrate_seq retry loop for concurrent migrations within the
-subtree.
-
-> diff --git a/include/linux/cgroup-defs.h b/include/linux/cgroup-defs.h
-> index d4cc4600cc5a5..e9a4a98221c04 100644
-> --- a/include/linux/cgroup-defs.h
-> +++ b/include/linux/cgroup-defs.h
-> @@ -533,10 +533,20 @@ struct cgroup {
-> =20
->  	/*
->  	 * Held for writing while cgroup.kill walks the cgroup's tasks, see
-> -	 * __cgroup_kill().  Writers hold cgroup_mutex.
-> +	 * __cgroup_kill().  Writers hold kill_mutex.
->  	 */
->  	seqcount_t kill_seq;
-> =20
-> +	/* serializes the cgroup.kill walks of this cgroup's tasks */
-> +	struct mutex kill_mutex;
-> +
-> +	/*
-> +	 * Changes whenever a task moves between two css_sets that are both in
-> +	 * this cgroup's subtree, see cgroup_kill().  Written with
-> +	 * css_set_lock held.
-> +	 */
-> +	seqcount_spinlock_t subtree_migrate_seq;
-> +
->  	struct kernfs_node *kn;		/* cgroup kernfs entry */
->  	struct cgroup_file procs_file;	/* handle for "cgroup.procs" */
->  	struct cgroup_file events_file;	/* handle for "cgroup.events" */
-
-[Severity: Medium]
-Does placing subtree_migrate_seq right before kn introduce false sharing
-with the read-mostly cgrp->kn pointer?
-
-cgroup_subtree_migrated() dirties subtree_migrate_seq on every shared
-non-root ancestor on each task migration and CLONE_INTO_CGROUP fork.
-Because subtree_migrate_seq and kn share a 64-byte cacheline, this
-invalidates hot readers like __bpf_sk_ancestor_cgroup_id() and cgroup_psi().
-
-Moving subtree_migrate_seq (and kill_mutex) into the mutable section
-after CACHELINE_PADDING(_pad_) would keep kn on a clean cacheline.
+This commit consolidates the cgroup v2 freezer state from
+cgroup->freezer.freeze, e_freeze, and cgroup->flags into a single
+cgroup->freezer.flags field protected by css_set_lock.
 
 > diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
-> index a8a8bd41924d3..d754baab0ec27 100644
+> index ef85b9cbcae94..14a5d7e83e037 100644
 > --- a/kernel/cgroup/cgroup.c
 > +++ b/kernel/cgroup/cgroup.c
 
 [ ... ]
 
-> @@ -2762,6 +2764,24 @@ static void cgroup_migrate_notify_canceled(struct =
-css_set *src_cset,
->   * notifications fails and guarantees that either all or none of the tas=
-ks in
->   * @mgctx are migrated. @mgctx is consumed regardless of success.
->   */
-> +/*
-> + * A task moves from a css_set of @src to one of @dst.  Bump subtree_mig=
-rate_seq
-> + * of every cgroup whose subtree holds both, so that a cgroup.kill of on=
-e of
-> + * them walks again, see cgroup_kill().  The root can't be killed.
-> + */
-> +static void cgroup_subtree_migrated(struct cgroup *src, struct cgroup *d=
-st)
-> +{
-> +	int i;
-> +
-> +	lockdep_assert_held(&css_set_lock);
-> +
-> +	for (i =3D 1; i <=3D min(src->level, dst->level); i++) {
-> +		if (src->ancestors[i] !=3D dst->ancestors[i])
-> +			break;
-> +		write_seqcount_invalidate(&src->ancestors[i]->subtree_migrate_seq);
-> +	}
-> +}
-> +
->  static int cgroup_migrate_execute(struct cgroup_mgctx *mgctx)
+> @@ -4038,7 +4042,7 @@ static int cgroup_core_local_stat_show(struct seq_f=
+ile *seq, void *v)
+>  		sequence =3D read_seqcount_begin(&cgrp->freezer.freeze_seq);
+>  		freeze_time =3D cgrp->freezer.frozen_nsec;
+>  		/* Add in current freezer interval if the cgroup is freezing. */
+> -		if (test_bit(CGRP_FREEZE, &cgrp->flags))
+> +		if (cgrp->freezer.flags & CGRP_FREEZING)
+>  			freeze_time +=3D (ktime_get_ns() -
+>  					cgrp->freezer.freeze_start_nsec);
+>  	} while (read_seqcount_retry(&cgrp->freezer.freeze_seq, sequence));
 
 [Severity: Low]
-Inserting cgroup_subtree_migrated() here detaches the kernel-doc block
-above from cgroup_migrate_execute() and attaches it to
-cgroup_subtree_migrated(), which will trigger W=3D1 kernel-doc warnings.
-Moving cgroup_subtree_migrated() above the kernel-doc comment avoids this.
+Does reading cgrp->freezer.flags here introduce an unmarked data race?
 
-[ ... ]
+cgroup_core_local_stat_show() reads cgrp->freezer.flags without css_set_loc=
+k,
+relying on freeze_seq.  However, freeze_seq only wraps updates that change
+the combined CGRP_FREEZING state.
 
-> @@ -4380,17 +4404,82 @@ static void __cgroup_kill(struct cgroup *cgrp)
+Two writers under css_set_lock modify cgrp->freezer.flags outside
+freeze_seq: cgroup_update_frozen_flag() toggles CGRP_FROZEN with |=3D and &=
+=3D,
+and cgroup_set_freezing() stores new flags when CGRP_FREEZING_SELF or
+CGRP_FREEZING_PARENT changes without changing CGRP_FREEZING.
 
-[ ... ]
+CPU0                                CPU1
+cgroup_core_local_stat_show()       cgroup_update_frozen_flag()
+  read_seqcount_begin(&freeze_seq)    /* holds css_set_lock, no freeze_seq =
+*/
+  cgrp->freezer.flags & ...           cgrp->freezer.flags |=3D CGRP_FROZEN;
+                                        <-- unmarked data race
+  read_seqcount_retry(&freeze_seq)
 
-> +	do {
-> +		seq =3D read_seqcount_begin(&cgrp->subtree_migrate_seq);
-> =20
-> -	cgroup_for_each_live_descendant_pre(dsct, css, cgrp)
-> -		__cgroup_kill(dsct);
-> +		rcu_read_lock();
-> +		css_for_each_descendant_pre(css, &cgrp->self) {
-> +			bool populated =3D cgroup_is_populated(css->cgroup);
-> +
-> +			/*
-> +			 * A task that enters an empty subtree moved, and the
-> +			 * walk goes again.  But a migration bumps
-> +			 * subtree_migrate_seq before it moves its tasks, so a
-> +			 * test without the lock can see a move half done, or
-> +			 * see the move but not the bump.  Confirm "empty" under
-> +			 * css_set_lock, which waits for a migration in progress
-> +			 * and makes its bump visible to read_seqcount_retry().
-> +			 */
-> +			if (!populated) {
-> +				spin_lock_irq(&css_set_lock);
-> +				populated =3D cgroup_is_populated(css->cgroup);
-> +				spin_unlock_irq(&css_set_lock);
-> +			}
-> +			if (!populated) {
-> +				css =3D css_rightmost_descendant(css);
-> +				continue;
-> +			}
-> +			if (!css_tryget_online(css))
-> +				continue;
-> +			rcu_read_unlock();
-> +
-> +			__cgroup_kill(css->cgroup);
-> +			cond_resched();
-> +
-> +			rcu_read_lock();
-> +			css_put(css);
+Because freeze_seq is untouched on those paths, read_seqcount_retry() does
+not detect the concurrent write.  Under CONFIG_KCSAN_STRICT=3Dy, the compou=
+nd
+write in cgroup_update_frozen_flag() triggers a KCSAN data-race report when
+cgroup.stat.local is read concurrently.
 
-[Severity: Medium]
-Can this loop hold rcu_read_lock() without rescheduling and contend on
-css_set_lock across large numbers of dying or empty descendants?
-
-Dying cgroups (such as lingering zombie memcgs) stay on
-parent->self.children while unpopulated with CSS_ONLINE cleared.  Because
-cgroup_is_populated() runs before checking online status, each one takes
-css_set_lock and calls css_rightmost_descendant(), stalling fork and exit.
-
-In addition, cond_resched() is only reached when a cgroup is both
-populated and online.  Walking a delegated subtree with thousands of
-empty or dying descendants holds rcu_read_lock() continuously, which can
-trigger RCU stalls or soft lockups on non-preemptible kernels.
-
-Skipping offline cgroups before taking css_set_lock and periodically
-dropping RCU on need_resched() would avoid both regressions.
-
-> +		}
-> +		rcu_read_unlock();
-> +	} while (read_seqcount_retry(&cgrp->subtree_migrate_seq, seq));
-
-[Severity: High]
-Can this unbounded retry loop livelock and leave the cgroup.kill writer
-unkillable?
-
-In a delegated cgroup subtree, an unprivileged user can place a PID
-namespace init (SIGNAL_UNKILLABLE) in a child cgroup and loop migrating
-it between two children while a same-namespace task writes 1 to
-cgroup.kill.
-
-__cgroup_kill() calls send_sig(SIGKILL, task, 0), which is dropped by
-sig_task_ignored() for a same-namespace PID 1.  Because PID 1 never sets
-PF_EXITING, each migration commits and invalidates subtree_migrate_seq
-via cgroup_subtree_migrated().
-
-A helper outside the subtree can also stall a privileged cgroup.kill by
-repeatedly migrating D-state tasks or toggling cgroup.subtree_control.
-With no retry limit or fatal_signal_pending(current) check, the writer
-spins forever holding of->mutex and ignores even SIGKILL from host root.
-
-Falling back to cgroup_mutex after a bounded number of retries (or
-checking fatal_signal_pending(current)) would avoid this regression.
+Using WRITE_ONCE() for cgrp->freezer.flags updates in
+cgroup_update_frozen_flag() and cgroup_set_freezing(), and READ_ONCE() in
+cgroup_core_local_stat_show() (and the other unlocked readers), would avoid
+the data race.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209165525.3433=
-580-1-shakeel.butt@linux.dev?part=3D6
+580-1-shakeel.butt@linux.dev?part=3D8
 
