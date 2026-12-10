@@ -1,93 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4000A606A31A
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 02:49:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id CBDFF606A31D
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 02:49:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=fdjS5aks
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=YPHjuyXB
 Received: by kanga.kvack.org (Postfix)
-	id D3E3A6B064D; Wed,  9 Dec 2026 21:49:50 -0500 (EST)
+	id 612176B064F; Wed,  9 Dec 2026 21:49:51 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id CE04F6B0650; Wed,  9 Dec 2026 21:49:50 -0500 (EST)
+	id 5C2876B0652; Wed,  9 Dec 2026 21:49:51 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id BB5DC6B0650; Wed,  9 Dec 2026 21:49:50 -0500 (EST)
+	id 5006A6B0653; Wed,  9 Dec 2026 21:49:51 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 9378D6B064D
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id C7BE66B064F
 	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 21:49:50 -0500 (EST)
-Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id E15CAA81D1
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 02:49:49 +0000 (UTC)
-X-FDA: 85526543298.14.9BFA897
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
-	by imf19.hostedemail.com (Postfix) with ESMTP id 68C9F1A000C
+Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 4EF7616060C
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 02:49:50 +0000 (UTC)
+X-FDA: 85526543340.28.0B23D79
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	by imf02.hostedemail.com (Postfix) with ESMTP id 7D93580007
 	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 02:49:46 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=163.com header.s=s110527 header.b=fdjS5aks;
+Authentication-Results: imf02.hostedemail.com;
+	dkim=pass header.d=163.com header.s=s110527 header.b=YPHjuyXB;
 	dmarc=pass (policy=none) header.from=163.com;
-	spf=pass (imf19.hostedemail.com: domain of liujinlong176@163.com designates 220.197.31.2 as permitted sender) smtp.mailfrom=liujinlong176@163.com
+	spf=pass (imf02.hostedemail.com: domain of liujinlong176@163.com designates 117.135.210.4 as permitted sender) smtp.mailfrom=liujinlong176@163.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
 	t=1796870988;
-	b=hYR8IIoeOlZzdkIveqf/aFUpuPYBwkTwImJNgKykk/OYrOfov9OhttUiJ3Ba5yVDEa72DM
-	53BmQFRViJb+aWGy5Nq62ObaiTx6TNVaDLAV/vGRLOVfI+pxKvAOlfaFRKo6s6d5keWefw
-	iZ+2GepiPi3xqxqr5j1Z7RhfHWj+98A=
+	b=hYfhBHJwlGBLxaKR7bdYUBo52Oqq1MHHJ3ZUIq+tCEADhJADE+8TtY6e2n6j3r3h1vvweH
+	tjB3F7Lu3R7yBeTNTxyjTl+xprfNFEyxEJ+u4y+RintccAmzhgzBaNbc7LoE28zzg2m7Fj
+	XZ02IKn29R+YdF3TipCq8d4+OrT4Asc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
 	s=arc-20220608; t=1796870988;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=xhy/ESGSfCMub9zUf9kVWynbxcVfruTgsSN2/zq5ibY=;
-	b=1SFlaLnEEJZfOWFtTvGp5Pof1xP8ScLNGvVVAVXJftkLw/8IeT6OfTn/kMB0UbR6WjxHoc
-	60V5jBJ+G/OF63BVtuB9eSy5xtWDsDvKIcwnVqUvbrzYXQZ0f9BgL2mJkZlRYe6vsgmmCz
-	4Wybs7Vgkj6CIZTbKPi1LYCQieKkfmU=
+	bh=KSDEcLAMviKNb0Q/ml+9Y+PAvX3lor7+37GXS9DoauQ=;
+	b=3tzHcSyMxdPE4nsP9Ag/wJF1SMljd6abEzqwSTANRO59PLCLBEQBBUHm5gJcBZjRptuGlX
+	Z5z4QxN7GelXU60xWn2tZ8T+x/7URIu4heoYm9SIEMMVWlyId7rpzciA6FnjcbRETVGMNV
+	2gVpfZUNhFJqr7KL6mjjXSIln/jr21U=
 ARC-Authentication-Results: i=1;
-	imf19.hostedemail.com;
-	dkim=pass header.d=163.com header.s=s110527 header.b=fdjS5aks;
+	imf02.hostedemail.com;
+	dkim=pass header.d=163.com header.s=s110527 header.b=YPHjuyXB;
 	dmarc=pass (policy=none) header.from=163.com;
-	spf=pass (imf19.hostedemail.com: domain of liujinlong176@163.com designates 220.197.31.2 as permitted sender) smtp.mailfrom=liujinlong176@163.com
+	spf=pass (imf02.hostedemail.com: domain of liujinlong176@163.com designates 117.135.210.4 as permitted sender) smtp.mailfrom=liujinlong176@163.com
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=xh
-	y/ESGSfCMub9zUf9kVWynbxcVfruTgsSN2/zq5ibY=; b=fdjS5aks/J7cxXmiE8
-	AXpONMMinSayxVZTF62A6bPeZ7uKR0wkFtcdHSO37IAZ0ujlSk67oHjMKQWjXtsR
-	Ee2jZxvOYQW3P4v4vwsiXCxw+5UpNoSmfTZj6/isYhPrW/k3EGBMdBfcWczI3ntD
-	7VbBiCtkw/EZ520bx540fOSDM=
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=KS
+	DEcLAMviKNb0Q/ml+9Y+PAvX3lor7+37GXS9DoauQ=; b=YPHjuyXBRTL4bLbNA0
+	x01vzKSg7H86QyK2u4yGyELmB8/SfRO8PJ05I3rH6/dUEUbu9YSgkerg+2RKjAtG
+	ezsgtdKQASxDS9EgmfweW4anEwoq77siMYlCrmYMOmcsGzFQj1Ki5Ke6CiaIsMML
+	xGr5tpoWcMrzfvwpBJbMZAvGM=
 Received: from localhost.localdomain (unknown [])
-	by gzsmtp5 (Coremail) with SMTP id QCgvCgAXoJ4+ExpraLOfKw--.59516S4;
-	Thu, 10 Dec 2026 10:49:36 +0800 (CST)
+	by gzsmtp5 (Coremail) with SMTP id QCgvCgAXoJ4+ExpraLOfKw--.59516S3;
+	Thu, 10 Dec 2026 10:49:35 +0800 (CST)
 From: liujinlong176@163.com
 To: sj@kernel.org
 Cc: akpm@linux-foundation.org,
 	damon@lists.linux.dev,
 	linux-mm@kvack.org,
 	liujinlong <liujinlong@kylinos.cn>
-Subject: [PATCH v2 2/2] damon/core: fix 32-bit overflow in region merge
-Date: Thu, 10 Dec 2026 10:49:34 +0800
-Message-Id: <20261210024934.1501204-3-liujinlong176@163.com>
+Subject: [PATCH v2 1/2] damon/core: fix 32-bit overflow in age and intervals score
+Date: Thu, 10 Dec 2026 10:49:33 +0800
+Message-Id: <20261210024934.1501204-2-liujinlong176@163.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261210024934.1501204-1-liujinlong176@163.com>
 References: <20261210024934.1501204-1-liujinlong176@163.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:QCgvCgAXoJ4+ExpraLOfKw--.59516S4
-X-Coremail-Antispam: 1Uf129KBjvJXoW7tFWrJw1kKFy8XFWDKr45Jrb_yoW8tFyrpa
-	n3t34YkrWagF13Z3y0ya4UZr1Yk3y7GF17uayFyw17AFn3Xr15KFWxJay7CFnrAr97Kw15
-	Zr9rGFykGF92vrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jBLvtUUUUU=
-X-CM-SenderInfo: xolxyxxqor0wqrxwqiywtou0bp/xtbC5wA2SWsaE0BS3gAA32
-X-Rspamd-Queue-Id: 68C9F1A000C
-X-Stat-Signature: dwiaztc5odoxhngpps8rf1mg1aa1wbj4
+X-CM-TRANSID:QCgvCgAXoJ4+ExpraLOfKw--.59516S3
+X-Coremail-Antispam: 1Uf129KBjvJXoWxuF1UKF1kGw48CrWxXw1xuFg_yoW5WFWDpF
+	4rKw15Kr40y343Za1Fyay2q3W5Cry8GFnxCas3tw1xAF4Y93WSgFW8Jw1YyF13Cr9rXF1j
+	g39FkFy2yayqqaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jx-B_UUUUU=
+X-CM-SenderInfo: xolxyxxqor0wqrxwqiywtou0bp/xtbC5wA2SWsaE0BS0QAA35
+X-Rspamd-Server: rspam04
 X-Rspam-User:
+X-Rspamd-Queue-Id: 7D93580007
+X-Stat-Signature: x63dzfy9dnqkqw1po84gmp6nmmn3cdtn
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
 	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1796870985-318689
-X-HE-Meta: U2FsdGVkX18Q8eeyDD+aTi2wFJlXXZdOSeHTlxPKViAU6kLTsafv3wZGRYuWQevVlWbWhg4XQqQIYsXR9TLjWGeoIuhuEe0mDtLviOhSFeKqzLM7XcVgWCmqlLLu13e0injWpWQbI8/rFHwSafjKwEN1rnT1q9QmArv4u0AkFqXrvEPcS+s5hftsBvWf3lNM2ca/0UqZheN8ZQkA8hRTM/LRAbs369fiBqXCNaYcdLQ/flx0ktx7dud6m6YiD9BzbYUMNCVpauwPBucmcCkVF8NDxY9kh6cTpflkUCrqrI1HbyFdfrxRZRYYx06t3N8d/2+K1kOr/Lsnt4pD3kuyDkGpytWlv3GZpmnjUlmglc4X8QxxALN8ZDBI4eMGAbXCF3mBT5Y+pkuWdYtNt5I5uY2yWFaIbQxXgK6SNXpoyxTs/+6WiNEwiPbBQJ2ci1Cb5W/oqLZf2uVb5au9an69dHtttE0EZh7z9kwR2FGe8i9X2UJUrSHpg504Y+QmBZGo3Lo/k5cn2GXIYK+/2JM/T9CrNvmyl82WRN25vV+CmgadBjIl85wpNu95C7eOfnSz2n77CcJ9CdT6mlzMoM3zdfHoYksJqxxDK9Xub/dmTxf5D68sN3AsUx437QBYmX7pmQROoREV9PkLNJlCiZ5iY7kxprhCzgV0HTXsuD4KzvcdX1RDD8XkSXITf6gbUaryBNKlZaVUqdfgwzK2DUc6XE+UIKVdEtrByjvO5cyCi7tqDLCZWaWg4eXNgy0e1WkIjuRp65U83hWgEMD7XsQ0ZvIlkBaSkE939PYcmHYWXB0PaZppVO1qxNpWKSrN+G1HNQP6Rx1TWmbedLkysZXtDRyvNrspAJs2kdHptQqyXVT7dem+WXp3oeIfJAZjkBloHxERM/PJBqpf7mEoXNWHHzswPxr+Z5ED8wZMmATRbRKq4rrydYSs5I83h1V3as52FBPRzX7ua315b0FSGZT
- yH2c4ESc
- sS4AydAHydnbanGyfcljkcX4E49puHVzxtl5zXrnQ6zYsdYFZXViA0KzLp8DYIYZpIQ6zwkvBjX+NfZNLnCvfT1ROvM3CuHuUMbbpDHNd/c+TkR5WOjf1z3dU2lT+BJZG5fvcyMUWN4uaUjqz29Sd/3IivlycDtRfneK3t9Lek4an6mv0M0YYavd1QFnFfabkHyoipvJk/Fm9OyJPhew6zzuHSQctpE1wwp+WEd1pVAJP0jeffyL2PsPH6MFobrnY4P4gC3Vw3a7mo9x7KPNGTO7qpr3Z7CijQqO9RkA/C9tdbkdNoG5DivpM2sfaD2NL8tma3Kx1/Q961kyN/x0DHlhaj/hmPFNSK17lG7ZFNF6EJfpgYAAcXISTVjVQPI1Y1C8lXm3wnkOMU6o1u7DgwFexN3KHLn0cduE6w/oazvyE2ZAGEfKNuHFJSFRDQuJNgtbBlJbBiVHmlU8=
+X-HE-Tag: 1796870986-246547
+X-HE-Meta: U2FsdGVkX19QOTb+hK9TE9GxWe1tAQS7jXMpzfAZAmaVccUjJEzTzM6bTLkfRYHNDD38xodQkwRm5Tgh3brkBy96gLRTZY1UUfonVP+u5s8u4grlWTIreWM+QRJ7x6Jc7RSk5MAyU/FxQ4ial4zZ2Tj5oYksUE10J3OdoGnL+2ERi4UvsAwXElFyNmGaeD/5DM9+jAh9g7pL2LFuEjE1ozYREzb2JEFy8bdqb+jEnqosj5q728245VMTw0eKj4MwQ1m+vt27IFp5ycRHKSRRG9CLYkrir8sBB9VivyfNxSayzE/tQfMjVX5xeNe8HCMtn9ZuMIFzarzzqccuPtCSzk/CqKhOKjhfuvgErRkAxFrNdyFk23yOh/53/JIECsdu3K+Rln0qocL4VWh7Wv1Gb2SEjZ67MqJdspjJCvCF/Zj4XCUzpMwVfjJWsufMh2OM/jl8UMjW6E4nJ1V1fn0qWd8YGxOckhs7ZNfz5gknM/NBLOxqTrC/5zWGP3+rkBaOLYDr7BhdEINWMbwtLuqS2FQCAGRD6UBRzL7CCVYuxB3g3ZnkXlZeVHoSI0wceSinRacHqPN2GjET+pqDMC5f06mUJgKUamQfkrTHoSB1W6PBqFXIAhPRJbtw43BSp+5Hxq0y7/DVF9/taN0tBFGNbn8wcWo9ZdSs6n+ppnJGgRnjjaixmIT8UZ21WuYudPDgeIwLd3igMt6YugIfUO7dEexVzNT8KSgOE1t/W1Dwly/SQ9Qs/DxanAlWMbJdK5gDLYVPdvdWFvxhCBR4m+AfyVtLas505rWIypHn4SyxfLbMwatAYkTif7CDp/y/SteTIHaXR2fyas3NHG/INoGvETCdJrMx5MaT8hljP9TN87GMGelLlCZMlj63YNI87J3XxXyo6vBuOJfcdefYbyc640KqWB/hK0cPjk+n17oFUBk5r6n0fmJqLhNNw1zpl10uc8DtXVJcio/jHMaEtsD
+ kuM6Bpca
+ rhdQv3ZnVjozIRiFsDNg8jwrF9cU7Qw1nQX1uEHTUjDb1WMbi0PFcmInvbkY11nvbeftFFsNB6v8XTjQQU3mNbkLrLzlcNddF/lpIX7FFbd/ggsk8QUU33p1PXj2JJoExcLAWsNCy8aPcGWMvilHGH3VgmejB210Qj3rtz6/PDstZ0X3CXlALJRYohe0blOpYUgUEJqdPpoNzidB2LexDJPt4AavXCZLkg/0kEyjv7XzVIiQQRNrdKgL578qHjhtuXSr/WVmFmviUTSBcqgA1BPVJnlJ/O/GXawspG3kMD22LixD1v2daruDOIz2N0sGtMxIP4AFWz/h5wKeSty9EliGHf80ArCdEkkfr+Slzp1ZDkwOsXMZMJFqmYneeFLnqs1MYvoksmDQrZbH91/QDtEXMhZDSmztfZksaDeLSz1BK/gl1RHvg8jJeY038ic5JAeFhbGZGErDU7gg=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -98,54 +98,68 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: liujinlong <liujinlong@kylinos.cn>
 
-damon_merge_two_regions() computes size-weighted averages of
-nr_accesses, age, and probe_hits when merging two adjacent regions.
-The multiplications are done in unsigned long, which is 32 bits on
-32-bit architectures.  With default monitoring parameters and 2 GB of
-monitored memory, the age multiplication overflows after about 2
-seconds of monitoring, since each region can be up to ~200 MB and age
-increments every 100 ms.  The probe_hits multiplication overflows with
-regions as small as 17 MB when probe_hits is at its maximum of 255.
+On 32-bit, damon_age_for_new_attrs() multiplies age by aggr_interval
+in unsigned long, which overflows after about 72 minutes of monitoring
+with default intervals, producing incorrect age values when monitoring
+attributes change.  damon_get_intervals_score() multiplies sz_region
+by aggr_samples in the same way, overflowing with regions larger than
+about 200 MB under default intervals, producing incorrect scores for
+interval auto-tuning.
 
-The overflow produces incorrect weighted averages, corrupting the
-access frequency and age information that DAMOS schemes rely on for
-deciding which memory regions to target.
+Use div64_u64 for the age conversion and u64 intermediates with
+div_u64 and mul_u64_u64_div_u64 for the intervals score calculation
+to avoid both the overflow and 32-bit linking errors from raw 64-bit
+division.
 
-Use div64_u64 with u64 intermediates for all three calculations.
-
-Fixes: b9a6ac4e4ede ("mm/damon: adaptively adjust regions")
-Fixes: fda504fade7f ("mm/damon/core: account age of target regions")
-Fixes: 57c6332f2548 ("mm/damon/core: introduce damon_region->probe_hits")
+Fixes: 2f5bef5a590b ("mm/damon/core: update monitoring results for new monitoring attributes")
+Fixes: f04b0fedbe71 ("mm/damon/core: implement intervals auto-tuning")
 Signed-off-by: liujinlong <liujinlong@kylinos.cn>
 ---
- mm/damon/core.c | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ mm/damon/core.c | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
 
 diff --git a/mm/damon/core.c b/mm/damon/core.c
-index 046f9acb1362..7c4b0e0d78ef 100644
+index a1ac9cd65c33..046f9acb1362 100644
 --- a/mm/damon/core.c
 +++ b/mm/damon/core.c
-@@ -3578,14 +3578,15 @@ static void damon_merge_two_regions(struct damon_target *t,
- 	unsigned long sz_l = damon_sz_region(l), sz_r = damon_sz_region(r);
- 	int i;
- 
--	l->nr_accesses = (l->nr_accesses * sz_l + r->nr_accesses * sz_r) /
--			(sz_l + sz_r);
--	l->age = (l->age * sz_l + r->age * sz_r) / (sz_l + sz_r);
-+	l->nr_accesses = div64_u64((u64)l->nr_accesses * sz_l +
-+			(u64)r->nr_accesses * sz_r, sz_l + sz_r);
-+	l->age = div64_u64((u64)l->age * sz_l + (u64)r->age * sz_r,
-+			sz_l + sz_r);
- 	l->ar.end = r->ar.end;
- 	/* todo: do this for only installed probes */
- 	for (i = 0; i < DAMON_MAX_PROBES; i++)
--		l->probe_hits[i] = (l->probe_hits[i] * sz_l + r->probe_hits[i]
--				* sz_r) / (sz_l + sz_r);
-+		l->probe_hits[i] = div64_u64((u64)l->probe_hits[i] * sz_l +
-+				(u64)r->probe_hits[i] * sz_r, sz_l + sz_r);
- 	damon_verify_merge_two_regions(l, r);
- 	damon_destroy_region(r, t);
+@@ -991,7 +991,8 @@ static bool damon_attrs_equals(const struct damon_attrs *attrs1,
+ static unsigned int damon_age_for_new_attrs(unsigned int age,
+ 		struct damon_attrs *old_attrs, struct damon_attrs *new_attrs)
+ {
+-	return age * old_attrs->aggr_interval / new_attrs->aggr_interval;
++	return div64_u64((u64)age * old_attrs->aggr_interval,
++			new_attrs->aggr_interval);
  }
+ 
+ /* convert sample ratio in bp (per 10,000) to count */
+@@ -2379,20 +2380,21 @@ static unsigned long damon_get_intervals_score(struct damon_ctx *c)
+ {
+ 	struct damon_target *t;
+ 	struct damon_region *r;
+-	unsigned long sz_region, max_access_events = 0, access_events = 0;
+-	unsigned long target_access_events;
++	unsigned long sz_region;
++	u64 max_access_events = 0, access_events = 0;
++	u64 target_access_events;
+ 	unsigned long goal_bp = c->attrs.intervals_goal.access_bp;
+ 
+ 	damon_for_each_target(t, c) {
+ 		damon_for_each_region(r, t) {
+ 			sz_region = damon_sz_region(r);
+-			max_access_events += sz_region * c->attrs.aggr_samples;
+-			access_events += sz_region * r->nr_accesses;
++			max_access_events += (u64)sz_region * c->attrs.aggr_samples;
++			access_events += (u64)sz_region * r->nr_accesses;
+ 		}
+ 	}
+-	target_access_events = max_access_events * goal_bp / 10000;
++	target_access_events = div_u64(max_access_events * goal_bp, 10000);
+ 	target_access_events = target_access_events ? : 1;
+-	return mult_frac(access_events, 10000, target_access_events);
++	return mul_u64_u64_div_u64(access_events, 10000, target_access_events);
+ }
+ 
+ static unsigned long damon_feed_loop_next_input(unsigned long last_input,
 -- 
 2.25.1
 
