@@ -1,93 +1,92 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9D317606A31A
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 03:26:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2D436606A31D
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 03:26:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RGC8JwVw
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Avo9kYQK
 Received: by kanga.kvack.org (Postfix)
-	id 500536B06A7; Wed,  9 Dec 2026 22:25:07 -0500 (EST)
+	id A7EA76B06AA; Wed,  9 Dec 2026 22:25:09 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 4D8456B06AA; Wed,  9 Dec 2026 22:25:07 -0500 (EST)
+	id A561E6B06AD; Wed,  9 Dec 2026 22:25:09 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 3C6AD6B06AC; Wed,  9 Dec 2026 22:25:07 -0500 (EST)
+	id 993E06B06AE; Wed,  9 Dec 2026 22:25:09 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id A08D26B06A7
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 22:25:06 -0500 (EST)
-Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 24881A0659
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 524186B06AA
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 22:25:09 -0500 (EST)
+Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id C93EB40605
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 03:25:08 +0000 (UTC)
+X-FDA: 85526632296.01.6312DB7
+Received: from mail-pg1-f198.google.com (mail-pg1-f198.google.com [209.85.215.198])
+	by imf25.hostedemail.com (Postfix) with ESMTP id 133F4A0010
 	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 03:25:06 +0000 (UTC)
-X-FDA: 85526632212.16.2439422
-Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
-	by imf29.hostedemail.com (Postfix) with ESMTP id 5344E120006
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 03:25:04 +0000 (UTC)
-Authentication-Results: imf29.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=RGC8JwVw;
-	spf=pass (imf29.hostedemail.com: domain of 3jhsaawoKCI00Ay5BxyA54x55x2v.t532z4BE-331Crt1.58x@flex--jthoughton.bounces.google.com designates 209.85.216.70 as permitted sender) smtp.mailfrom=3jhsaawoKCI00Ay5BxyA54x55x2v.t532z4BE-331Crt1.58x@flex--jthoughton.bounces.google.com;
+Authentication-Results: imf25.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=Avo9kYQK;
+	spf=pass (imf25.hostedemail.com: domain of 3kRsaawoKCJA3D18E01D8708805y.w86527EH-664Fuw4.8B0@flex--jthoughton.bounces.google.com designates 209.85.215.198 as permitted sender) smtp.mailfrom=3kRsaawoKCJA3D18E01D8708805y.w86527EH-664Fuw4.8B0@flex--jthoughton.bounces.google.com;
 	dmarc=pass (policy=reject) header.from=google.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796873104;
-	b=d4eW0t8a0DVNBwzBedJJvVEC2MMsntDY25WQARhrKerfKpQAwPne0G+boBbOOJv4Sloqdt
-	ir9YLKpUKkNMtPC4ugYKm5Z0OvmeMgBoE/nrIbCT1A1itklWm6kctiypUHVZdEuXGJHqbj
-	+eaHYV1lQzBSx8u+ZmTROSl5DyKY+CY=
+	t=1796873107;
+	b=J5tL+6tYOsP1VXONGAvDR2MOLwAcJGp1UWdpEab0zZhW1JPqqeeSiuMgocfxp0fUIT20JW
+	HTkNwrRIswKSqF8bORHQxROEMXej7KpSiLdyoMQ7ACPqp3yXUJiLVvOtrHmoa4gPwyekus
+	qkvv/Xppy5z8dSVDjEoiUiutaxQD/DA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796873104;
+	s=arc-20220608; t=1796873107;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=5CFBTJXzw3y+WJZU+bt29L5w8zdhsWvsnqh2ravpcxY=;
-	b=r0hjCN3RschtsZ3PYJ4LOagsEWHZsdqQwppThKqV6irGRJYBxnYJfD+Smqjl693J3jpnsN
-	KXqx+E4BsR3HjqR1CwhQIpE00CtJWh82oRqgCo12QLvITPn+5y9CUhuD+A3P3qGULq1pFG
-	Ar9rCXpSC0IIXYEE+YWETjA0l1Zi6Vw=
+	bh=V/uEXyDSMep35hmsXrga6glcV2kUgElLGG39lXRBtRM=;
+	b=CCELoJEQcinBdbWIBNPG/FVJ6mFkXkrg0LRLBPBVQ0xvSJBzdVo+iEy60z5aOm21evMkmX
+	8vZCMV1CWXMlc4camaSSrFV0RoKJN9Q+kYNk/uZUIg4JdKrTwBRvgqtskzICx9OJAUIt/g
+	qQIwFF45qA2An4UwWtMotQ53xf/gLZ4=
 ARC-Authentication-Results: i=1;
-	imf29.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=RGC8JwVw;
-	spf=pass (imf29.hostedemail.com: domain of 3jhsaawoKCI00Ay5BxyA54x55x2v.t532z4BE-331Crt1.58x@flex--jthoughton.bounces.google.com designates 209.85.216.70 as permitted sender) smtp.mailfrom=3jhsaawoKCI00Ay5BxyA54x55x2v.t532z4BE-331Crt1.58x@flex--jthoughton.bounces.google.com;
+	imf25.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=Avo9kYQK;
+	spf=pass (imf25.hostedemail.com: domain of 3kRsaawoKCJA3D18E01D8708805y.w86527EH-664Fuw4.8B0@flex--jthoughton.bounces.google.com designates 209.85.215.198 as permitted sender) smtp.mailfrom=3kRsaawoKCJA3D18E01D8708805y.w86527EH-664Fuw4.8B0@flex--jthoughton.bounces.google.com;
 	dmarc=pass (policy=reject) header.from=google.com
-Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b41aa2b9a8so1122262a91.3
-        for <linux-mm@kvack.org>; Wed, 09 Dec 2026 19:25:04 -0800 (PST)
+Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-cc73895c7d5so268695a12.1
+        for <linux-mm@kvack.org>; Wed, 09 Dec 2026 19:25:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796873103; x=1797477903; darn=kvack.org;
+        d=google.com; s=20260707; t=1796873106; x=1797477906; darn=kvack.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=5CFBTJXzw3y+WJZU+bt29L5w8zdhsWvsnqh2ravpcxY=;
-        b=RGC8JwVw6M588JHCcg3i0n1yGTK3GLM9+KGbHF7yY+4rG4vvrK5nt00AlfM9LzSaTd
-         V9zdhiiBCXynfrSrnS48fEIhosq1ZXHoV31tiaR6rHiXBzPmlZteMwj1OYzQOCD6HTq4
-         8BBPTI69D+hiubeoTpqLPmZXGthnHuHIrwggb0EsGY05AjzqSSYtqpl4j/3WmbX0zGwe
-         PxjBPCCJYly7L6RIXqXRFQh3Rd/mSdie4UONPkxSsTIVjpherYQfIYhsn+lP+ilyndmP
-         5RvK0ruNg/mhlT95PnhShhf9vyPb9Pcgy3dw36t3qe7/xKWtKMmWngknMGloGoh07dwh
-         Ji0Q==
+        bh=V/uEXyDSMep35hmsXrga6glcV2kUgElLGG39lXRBtRM=;
+        b=Avo9kYQK87E55ef0WVGat6VVdiNjNJ90AXlv1jpqs3ygE2oIAe0FKJUnLjCxWshkrP
+         qV+Gg6C64QLTDLnsuGtUihbPpQntc1xhw+CI7Z16J4JLl8/ShaTP4eitcDoZpGKuLFKH
+         BQhYm68j7fq1Yxv4+d2P4O5p9lfClPmvgUvhl+ySh0EmgmvFqVT6caoBU8CaE5ow6xoe
+         uXOVl4gZX+KsV2sBXPAss8ZM+e6LaLfirzUC8DYbocMdP1Gl1DaVN0armY3trNo6zi20
+         C8iNT0abcldZwQ0ybFHsPi0bAhJSSWk929/cppJ24CX/PJIzsqw3PCF5XaadVbe8zEv1
+         LOPw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796873103; x=1797477903;
+        d=1e100.net; s=20260707; t=1796873106; x=1797477906;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=5CFBTJXzw3y+WJZU+bt29L5w8zdhsWvsnqh2ravpcxY=;
-        b=YBMTxqezMBqS43q5TRi5fRVlCIk0S2xyLwODk8kVUgcvQyrBURkE/YFos82c7m2R4Q
-         pzd8gfaFeb/Nixp2nUKhKmbXa0Ug16/cAuJYOVtEGN7jzhcAWC0dImgeRxZ8osbMlgwQ
-         Zuu+MGyjMIYTQkuVdFcif12QlczZ1yEi/JoTK3R0kFzDzm0srdnzPlmr/7yYcfIZYUK8
-         5bnws/1Z9NsoD8b0WUGQt+z9UQfCKRO/g31sSLXauXERLUrCmTdYYvaxOezZ/4TiaEbv
-         p8i8HgslpOSktbB61V1oO5PAbG8C+u35++cycn250gffZCK2hMO23i2An675EX8hV3Vm
-         CTpg==
-X-Forwarded-Encrypted: i=1; AL+hErGF9fNz57lVuYyq9mN/WL113bLhAtr6dYk72GwLh7nX1L6KOjxLIZt6nIvskhkY/c1R7F2ZlBB3pA==@kvack.org
-X-Gm-Message-State: AB4q+uFeCIx/BwefBmHfJZB6FSPzX0OWRWn3Fuc3HoOgc9T4KoGVI5Ia
-	AZ7NBW5gh+As5d5IpFMIGrzF53XZHt3sEW1sLdb0LNOKgSe1Gl5eYXI1cosNUpSoZUdVL2QmnmZ
-	NlevliTdBGX2KnODTDjg96A==
-X-Received: from pjnz11.prod.google.com ([2002:a17:90a:8b8b:b0:3b6:321a:2d1c])
+        bh=V/uEXyDSMep35hmsXrga6glcV2kUgElLGG39lXRBtRM=;
+        b=UZ8CEelRibmFL6VzsRzix+3FgejhEBTLBOnxgtF1hmjBqstAhjYEbF7UqeS9K20lht
+         LjhSuGg4YCCKux6iBFz7pVmLPz3pJGZmI2de/qAX4z5ltZn9ZQ17fHp31ku7cGs02DoC
+         pTkikf+Vc7AK0GmGZS9rStq+OHFmvd7sbvD+kNCwpfvwZsV+92TvWibeER/kp8zqFV/i
+         QXv8B4tGIyms+btsBNDYyCQzgvyvNwKEWtlCGM6tffzQ0yOQMCcRwwo9SMWifk+48LEd
+         hgtvJCjrXEeTCQbJE857QHjXb8DN8KqPYZaBqZkPHurYVMc7nFxQAtqzIaesMn6Ggoms
+         IegQ==
+X-Forwarded-Encrypted: i=1; AL+hErFd7mKaGipuP6dG6AIUWybN8EodldhHfpZiKbv6bREn6FeK1atzi9nd6QlK55ZHa2lVpv3UjcpuKQ==@kvack.org
+X-Gm-Message-State: APuU4Z/L/8/R28TIyYFBv+/0XhRopSn1brFN90RUQia7BRziEFYDbGVP
+	mvAw8K5wJKd7iPP2tKsyiiKDcxUKAnAf71jMuj2xBATS+Hy6CqPgPpzd1Vfk1J6g5fHYXzUrzua
+	zchtPmIi8ahnzfQUmmNL5aQ==
+X-Received: from pgfv13-n1.prod.google.com ([2002:a05:6a02:874d:10b0:ce1:4743:5edc])
  (user=jthoughton job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:90b:51c3:b0:3b7:e613:3408 with SMTP id 98e67ed59e1d1-3b86f386a52mr4234624a91.4.1796873102806;
- Wed, 09 Dec 2026 19:25:02 -0800 (PST)
-Date: Thu, 10 Dec 2026 03:24:25 +0000
+ 2002:a05:6a21:4910:b0:41c:26d7:d693 with SMTP id adf61e73a8af0-41c5a610b8emr5064756637.21.1796873105746;
+ Wed, 09 Dec 2026 19:25:05 -0800 (PST)
+Date: Thu, 10 Dec 2026 03:24:26 +0000
 In-Reply-To: <20261210032427.1373164-1-jthoughton@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261210032427.1373164-1-jthoughton@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261210032427.1373164-18-jthoughton@google.com>
-Subject: [RFC PATCH v5 17/18] hugetlb_vmemmap: Add fault injection for
- in-place vmemmap PMD splits
+Message-ID: <20261210032427.1373164-19-jthoughton@google.com>
+Subject: [RFC PATCH v5 18/18] selftests/mm: Add HVO pmd-split fault injection tests
 From: James Houghton <jthoughton@google.com>
 To: Will Deacon <will@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
 	Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
@@ -100,19 +99,19 @@ Cc: Kefeng Wang <wangkefeng.wang@huawei.com>, Nikos Nikoleris <nikos.nikoleris@a
 	James Houghton <jthoughton@google.com>, linux-kernel@vger.kernel.org, 
 	linux-arm-kernel@lists.infradead.org, linux-mm@kvack.org
 Content-Type: text/plain; charset="UTF-8"
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 5344E120006
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 133F4A0010
 X-Rspam-User:
-X-Stat-Signature: mwfgutsch1aeam4uramkj4get4qf8qxd
+X-Stat-Signature: fdsj5etsyiuikawssnd7uq3prwe95ur6
 X-Spam-Status: No, score=-26.7 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=unavailable
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796873104-791120
-X-HE-Meta: U2FsdGVkX1/UDxtvpcl0oaxtmT8H8s0IpTKXnUt8Og57pAFBEuDnARbwMU1zHrC8kdzCBkijvrU/JBLI+7KyTpxcjirLshAVEJw7XXv9qxiNk+7+5ETmVJ2yp9eOxZ6jZ/xPzB9Zjiz/00JTWPs6F3YyyYpvEtATdBvii2mIs+IWpllugcAPB8Wvn4K1MDxHzWbW/YPoFh5iL09cxr98hPMR4kXZzkhAx70wN+oblEmH9AP7XYatAsF7BdJeTodaqjw9hbm5EuupGAtCTmPelOkPd7IT4ht88dm5SeeWZ3LQFrVJowyfElXCPc8Lf1C0pxCQayeTfdRjq1gT63qvBUW6UwUkcNbhzJxqxsCvVkRNi4VIjeqZYTDnhLVRDkL2DrzIiTh6YM3gJE8qLyKNVIO9CMYYX4Ijvat1TpwiMjoURY+1bG/PdOnaifFBXh6e0c1jhcKlnrJAWe+MNpPGIsXJXvqaQVOI6VMGV4yoTLRCyEV8uOgIwwBbC9DIbIgPk/Jxh/QZB+qbMUZb0u6YRSGqijNrd2TPIKov7VmK9V1zh7AZ0LwMl03q/sKs/iki2V/TkNyxX04HSjEKMWOVUHZGTowkmjereFpMbqrYpZQFK4o0/x80gSv2belw/X+/L3rthZM8uTEAqNLPrm0fHiVn30gAuphAXyisLZeVoZFrIgD2XohBBcGF+/8pdAX6X1uzD3/gtmFGG24L3V1HnBwCHnq+DyRV1M/blmp6syZO1IXIP/692Zd9YDb1fi1OtA6GWRpJXHgTn4OEP6xrG8C/Nb8tfVjERHs+6cyP2UkrfLy2b2DUVuhQU7UqdPPHoRuALhsCHrSp2bd7SbTeIKhl5TWkDLHNMmsBZ+c/xQyaEBj5b4zs45pDtMOLFzoVQiq9hX7q1sPjyC0ALIB4T0Q/ak84knfcs/3Fknrd1IuC/YSc2UPkHtCx6V8pSQQ8gtRgK43Ox9wE37ILBxg
- nCoY84bP
- S3RDxl7YMPJG28J0mtH9EuVb6YO/slw4CBTbkcoaLqIgrYc8GhXFzDCOELIgv/7ScH1cG12H2L+UZi5Jfc57LqrIGhGbToIjnWC0FgaFRFfDGi6De44YbAjrn6+gkyOcnLNlRKW1qRHFoDV7hbnVGXe8wLycCO73CmLXwjFUOpibwuObH4ZYvxa2oWx5nkL9ieTXJBdTJTdS/87XGOJ3dX2dI7D98u0wuQkWSe2Q11JVhESNEhqq4UC4zBUsRRhdPJ6n5aKSqQbcCIfVsyPgUu9jYEfb5XNTKZi512HBqfnLgjXMgnHIU8YpH5O/mZnP2azgynrMkOKhaRSjdhzEKXDuJw+bzKt8DN7RotmkyDdvAlX1N+5qFl/s+vNcYyr78YI+kYl++OjZ3bG8BpiTdQZimML5aoz75vK+ZYMdbz1cdpsJpXvNoHFR4N4Vl2jORZ88uEL5OIeAKKzvog7ctrT5LDhybcglZoBKn9DART2PEr1zwdWTDX/MqxVuHnFRvxbHH37CfKvGKqggth5q7Wj8WrnBSsMIFuFVZNNT31cZWfauHdHYEFjjnXHTixvvllOIXUMHK3jgq5GYmgnS0ESuYUq73vMvuQSEpgTcIpkG7lraiaq1SRvy8/tvyD3giFgW6Vd5kSawDS8HbEB3VX0AQbCwH16egXfu6/yC0top2Db4B7FLTU53GPJLmvZWN68T7Vo9291bYQG3akIsFUcUnEdyl3OKpHEfZA7LdjpiEthu8eaf/u7YxV7zm2FF6Z5FZqdro2R89/TLdDk8bIBaC0TJI81BOh+1F0IXoZLNWZ6gD6n3qk3ez06fVSDeRwWnNDejiKi9kxr/oHewfaufH7/6ywtv/4xrz
+X-HE-Tag: 1796873106-474037
+X-HE-Meta: U2FsdGVkX1+/1hdZ80pK14Xd0pdwBTUcmyd7osPwnfxLk+ho6Y307I/f3JycWOL8G9C3EfUv2RdB7f67cDOpbm8xp67coXMNUCEc/BgYywQebv1edhcOK0ItSWoJFmgwz+dvWP19GmQPhH9kW5yolJsUeq54dJCl2xIaDAqBawMwcVFJg26iVPdHCFx28LkBh00t62AB77UmUtRhI1JWmODjDACY4JjQ0Zn6BL5BNU8vdAWn6ZZlcJiIVlHuSo9xoeZDuIOS8iNzDn5RZL7cOeVQeR9FATFAti0wJEAVkDWc0Ms8IBP7wKtRNrx6xND0UdxTVxz9cQMCGw9iubyZ2cPCSVahrd1GZss7jF133LexNznmYmHuWJd9N+Rcw6QSQb6tFIlai7xlEbKx/OxfXsNMqeTQZhnft45IUfiEiFZC07MnwTbhdTkZhZTtr18BPROxawPKh41KBzJoWRrcAEZDgFXoFpZ/zKwmErG6dOLcblUJmleYWRasynNuXoRkqs/MmTzT6bKqk3aZxwrtwlsTmt9noVQQetSzM8O0/BRp5F9Y8chqXZzalbLnKXbwos90FKghIzcwt/uRuFgidJYbMisRTFisBkEdIJxiEsLhcvoFgohCYHiicj9KayoD9cSn6fYkfaZMjRJNGEH4m9wYDsR6T/U7WJcXi45XTzEOCqbUGh1Mx/Cxp2zqOFWuapWHaI9ux3AD/FR7gmy46YTdCmdz3NPlYnG6C/nj9owxpLIc8eKs3l59XPC7gGUxk7XsZpRT0VCwrg/oMNuBhsCg4sFaKW7Vd2Ygi+k11XAXzSvZTg62W/ti1WG3W/hBm7oPUpLPpYmAQKeepFX9EG4JKd2zI1722NoIrvH+noaaLSpRGbLCObnVDteXuG0SkMwe2OwXRLjwAyFU1xoO/Z07Kbu+Vx63T7uRt2SuYwhWxuyOUmTAqkS2obisIDjhX73Th243De01TZ5sw2I
+ pS7NXWlN
+ 3rD88u0uqKESYJ9uTh4BnDe3p4o5LN8Nw3BU1LOtWs99BrN786gDqpWOb7m+JeVPBhXgdobIZ2GP3Vc4mc4ypN83sPP41eNFgGhmaMpQ9t9ey7bFMH656qROqBXLWassmHLdn0lzcwiZtefQstqu3R0knOAkxpTITYdZEmBUHWm6gzNvj+M+wiVAhT0RbGXvOgSlD8y5XZTvGfdqY1BDlrZdPeDnI/2Z+8Km4NjTbUJyD66b0qfx10/roG5ADoHUmu6D1UypyuIeukBf31Tmtvfk9Mn2FrND3U7RGJFBPjlYxfmO+9i46wUOyHElXPtGfNIX/HYBgMaLdBySI6YT2dSdOqRTceHPG5K3M9YAX6JQl2t7BeeFlcKm1YEf7kiE6wk3BX8RN6cm1WYW+E3sV7wXls8vLwv39/dJk4mcnL/2LDKhZlbq25s6TfCRWGcZRhD/yDL5RBf8DBRISFS7Xps3Ty1RT4SPR10ANDYFqRwYC6wSsttXlNybMhA7Z9X3ZCMxsQRhQN1R7L1yvuaw+TmaqNKJjs6XqaBsDo+AiePe30vHN6VFlB/ZV3AQtyYKpcK5y/DQpOankmCX+9mNDr7TmO9t9VmWpJpW4Zg4kdLOIkdpETBl29C4MG5o8OwIaSBWvdgXio3gLiQS6mzypLUSrf8jjnETGiA/LDMY5G+1AQyyTjl9YJoDX65kn7nbcx1hyk0xSUxezxOJq2KjN699juNZSWHQwS3uA1w+HJWwZKBWTXn+ZyPIOr+VQ1OCiJu2YeorbEcjYvQQt7IypZds0qfwUW9f+Uz3KX3lUsSXX91A=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -121,140 +120,57 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Like vmemmap_update_pte(), vmemmap_update_pmd() may fail,
-e.g. on arm64 when replacing the block mapping keeps racing with
-hardware access flag updates. HVO handles such failures by not
-optimizing the folio.
-
-Add a fault-injection capability, fail_hugetlb_vmemmap_pmd, alongside
-fail_hugetlb_vmemmap_pte. When a fault is injected, the PMD split fails
-with -EAGAIN without touching the page tables.
-
-It can be configured through debugfs or through the
-fail_hugetlb_vmemmap_pmd= boot option. Since vmemmap PMDs are only split
-once, the boot option is the most effective way to exercise this path.
+Run the stress test with PMD splitting failure injection enabled (if
+supported). Keep in mind that vmemmap PMDs are only ever split, never
+collapsed back to PMDs, so run this step first, before the main stress
+test.
 
 Signed-off-by: James Houghton <jthoughton@google.com>
 ---
- .../admin-guide/kernel-parameters.txt         |  1 +
- .../fault-injection/fault-injection.rst       |  8 +++++---
- lib/Kconfig.debug                             |  4 ++--
- mm/hugetlb_vmemmap.c                          | 20 ++++++++++++++++++-
- 4 files changed, 27 insertions(+), 6 deletions(-)
+ tools/testing/selftests/mm/hugetlb_vmemmap_stress.sh | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index 6f9e572d1a22..1136baa8cb78 100644
---- a/Documentation/admin-guide/kernel-parameters.txt
-+++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -1698,6 +1698,7 @@ Kernel parameters
- 	fail_page_alloc=
- 	fail_skb_realloc=
- 	fail_hugetlb_vmemmap_pte=
-+	fail_hugetlb_vmemmap_pmd=
- 	fail_make_request=[KNL]
- 			General fault injection mechanism.
- 			Format: <interval>,<probability>,<space>,<times>
-diff --git a/Documentation/fault-injection/fault-injection.rst b/Documentation/fault-injection/fault-injection.rst
-index 57bf3604153b..a0764354248e 100644
---- a/Documentation/fault-injection/fault-injection.rst
-+++ b/Documentation/fault-injection/fault-injection.rst
-@@ -16,10 +16,11 @@ Available fault injection capabilities
+diff --git a/tools/testing/selftests/mm/hugetlb_vmemmap_stress.sh b/tools/testing/selftests/mm/hugetlb_vmemmap_stress.sh
+index 8d373b5bea29..0c4c965e0e46 100755
+--- a/tools/testing/selftests/mm/hugetlb_vmemmap_stress.sh
++++ b/tools/testing/selftests/mm/hugetlb_vmemmap_stress.sh
+@@ -4,13 +4,16 @@
+ # Stress test for HugeTLB vmemmap optimization (HVO).
+ #
+ # Phases:
+-#   1. accounting: allocate N hugepages, check that nr_memmap_pages +
++#   1. pmd-inject: churn the pool with fail_hugetlb_vmemmap_pmd enabled.
++#      Runs first because vmemmap PMDs are only split once, so later phases
++#      would leave few PMD splits to fail.
++#   2. accounting: allocate N hugepages, check that nr_memmap_pages +
+ #      nr_memmap_boot_pages drops by exactly N * (vmemmap pages per folio - 1),
+ #      then free them and check it returns to the baseline.
+-#   2. stress: churn the pool (optimize/restore) while concurrently reading
++#   3. stress: churn the pool (optimize/restore) while concurrently reading
+ #      struct pages (/proc/kpageflags, /proc/kpagecount), compacting memory,
+ #      and optionally reading page_owner and offlining/onlining memory.
+-#   3. pte-inject: like 2, with fail_hugetlb_vmemmap_pte enabled; this hits
++#   4. pte-inject: like 3, with fail_hugetlb_vmemmap_pte enabled; this hits
+ #      both the optimize rollback and the restore (partial HVO) paths.
+ #
+ # After each phase the pool is drained back to its original size, memmap
+@@ -313,7 +316,7 @@ cleanup() {
+ 	local t
  
-   injects page allocation failures. (alloc_pages(), get_free_pages(), ...)
+ 	stop_workers
+-	for t in fail_hugetlb_vmemmap_pte; do
++	for t in fail_hugetlb_vmemmap_pte fail_hugetlb_vmemmap_pmd; do
+ 		[ -d "$(fa_dir $t)" ] && fa_disable $t > /dev/null
+ 	done
+ 	reonline_blocks
+@@ -394,6 +397,7 @@ accounting_phase() {
  
--- fail_hugetlb_vmemmap_pte
-+- fail_hugetlb_vmemmap_pte, fail_hugetlb_vmemmap_pmd
+ echo "$marker" > /dev/kmsg
  
--  injects failures of the in-place vmemmap PTE remaps done by HugeTLB vmemmap
--  optimization. (vmemmap_update_pte())
-+  injects failures of the in-place vmemmap PTE remaps and PMD splits done by
-+  HugeTLB vmemmap optimization. (vmemmap_update_pte(),
-+  vmemmap_update_pmd())
- 
- - fail_usercopy
- 
-@@ -269,6 +270,7 @@ use the boot option::
- 	failslab=
- 	fail_page_alloc=
- 	fail_hugetlb_vmemmap_pte=
-+	fail_hugetlb_vmemmap_pmd=
- 	fail_usercopy=
- 	fail_make_request=
- 	fail_futex=
-diff --git a/lib/Kconfig.debug b/lib/Kconfig.debug
-index 6205508f1261..23a6ff0f5767 100644
---- a/lib/Kconfig.debug
-+++ b/lib/Kconfig.debug
-@@ -2104,8 +2104,8 @@ config FAIL_HUGETLB_VMEMMAP
- 	help
- 	  Provide fault-injection capability for the in-place vmemmap page
- 	  table updates done by HugeTLB vmemmap optimization (HVO), i.e.
--	  vmemmap_update_pte(). This exercises the rollback and
--	  partially-optimized folio paths.
-+	  vmemmap_update_pte() and vmemmap_update_pmd(). This
-+	  exercises the rollback and partially-optimized folio paths.
- 
- config FAULT_INJECTION_USERCOPY
- 	bool "Fault injection capability for usercopy functions"
-diff --git a/mm/hugetlb_vmemmap.c b/mm/hugetlb_vmemmap.c
-index 9d91d1717a87..358605dd8b92 100644
---- a/mm/hugetlb_vmemmap.c
-+++ b/mm/hugetlb_vmemmap.c
-@@ -47,6 +47,7 @@ DECLARE_RWSEM(vmemmap_remap_rwsem);
- 
- #ifdef CONFIG_FAIL_HUGETLB_VMEMMAP
- static DECLARE_FAULT_ATTR(fail_hugetlb_vmemmap_pte);
-+static DECLARE_FAULT_ATTR(fail_hugetlb_vmemmap_pmd);
- 
- static int __init setup_fail_hugetlb_vmemmap_pte(char *str)
- {
-@@ -54,11 +55,19 @@ static int __init setup_fail_hugetlb_vmemmap_pte(char *str)
- }
- __setup("fail_hugetlb_vmemmap_pte=", setup_fail_hugetlb_vmemmap_pte);
- 
-+static int __init setup_fail_hugetlb_vmemmap_pmd(char *str)
-+{
-+	return setup_fault_attr(&fail_hugetlb_vmemmap_pmd, str);
-+}
-+__setup("fail_hugetlb_vmemmap_pmd=", setup_fail_hugetlb_vmemmap_pmd);
-+
- #ifdef CONFIG_FAULT_INJECTION_DEBUG_FS
- static int __init fail_hugetlb_vmemmap_debugfs(void)
- {
- 	fault_create_debugfs_attr("fail_hugetlb_vmemmap_pte", NULL,
- 				  &fail_hugetlb_vmemmap_pte);
-+	fault_create_debugfs_attr("fail_hugetlb_vmemmap_pmd", NULL,
-+				  &fail_hugetlb_vmemmap_pmd);
- 	return 0;
- }
- late_initcall(fail_hugetlb_vmemmap_debugfs);
-@@ -74,8 +83,17 @@ static int hvo_update_vmemmap_pte(unsigned long addr, pte_t *ptep, pte_t pte)
- 		return -EAGAIN;
- 	return vmemmap_update_pte(addr, ptep, pte);
- }
-+
-+static int hvo_populate_vmemmap_pmd(unsigned long addr, pmd_t *pmdp,
-+				    pte_t *pgtable)
-+{
-+	if (should_fail(&fail_hugetlb_vmemmap_pmd, PMD_SIZE))
-+		return -EAGAIN;
-+	return vmemmap_update_pmd(addr, pmdp, pgtable);
-+}
- #else
- #define hvo_update_vmemmap_pte		vmemmap_update_pte
-+#define hvo_populate_vmemmap_pmd	vmemmap_update_pmd
- #endif /* CONFIG_FAIL_HUGETLB_VMEMMAP */
- 
- static int vmemmap_split_pmd(pmd_t *pmd, struct page *head, unsigned long start,
-@@ -107,7 +125,7 @@ static int vmemmap_split_pmd(pmd_t *pmd, struct page *head, unsigned long start,
- 	if (likely(pmd_leaf(*pmd))) {
- 		/* Make pte visible before pmd. See comment in pmd_install(). */
- 		smp_wmb();
--		ret = vmemmap_update_pmd(start, pmd, pgtable);
-+		ret = hvo_populate_vmemmap_pmd(start, pmd, pgtable);
- 		if (ret)
- 			goto free;
- 
++stress_phase pmd-inject fail_hugetlb_vmemmap_pmd
+ accounting_phase
+ stress_phase stress ""
+ stress_phase pte-inject fail_hugetlb_vmemmap_pte
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
