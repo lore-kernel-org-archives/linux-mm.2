@@ -1,109 +1,92 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 10C39606A31A
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 02:13:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D3094606A31A
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 02:14:02 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PhhD5v5c
 Received: by kanga.kvack.org (Postfix)
-	id 350DC6B0616; Wed,  9 Dec 2026 21:13:20 -0500 (EST)
+	id D648E6B061A; Wed,  9 Dec 2026 21:13:56 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 3024B6B0617; Wed,  9 Dec 2026 21:13:20 -0500 (EST)
+	id D160B6B061B; Wed,  9 Dec 2026 21:13:56 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 218156B0618; Wed,  9 Dec 2026 21:13:20 -0500 (EST)
+	id C52B66B061C; Wed,  9 Dec 2026 21:13:56 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 926276B0616
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 21:13:19 -0500 (EST)
-Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id F0F7BA063E
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 02:13:18 +0000 (UTC)
-X-FDA: 85526451276.16.EFABE21
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
-	by imf14.hostedemail.com (Postfix) with ESMTP id 42251100011
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 02:13:14 +0000 (UTC)
-Authentication-Results: imf14.hostedemail.com;
-	dkim=none;
-	spf=pass (imf14.hostedemail.com: domain of lienze@kylinos.cn designates 124.126.103.232 as permitted sender) smtp.mailfrom=lienze@kylinos.cn;
-	dmarc=none
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id A32146B061A
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 21:13:56 -0500 (EST)
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 240831A05C9
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 02:13:56 +0000 (UTC)
+X-FDA: 85526452872.07.61C819A
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf08.hostedemail.com (Postfix) with ESMTP id 77AFA160008
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 02:13:54 +0000 (UTC)
+Authentication-Results: imf08.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=PhhD5v5c;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf08.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796868796;
-	b=B9UcNIMNHvXsnnpQnPTEf8JksTE+7ASeuPaRTs1gYUC7eWq9qW+6FACQbM+PhzXGQIQ6Yw
-	zUixVKBSMMk/U9glinkOJvOPY8lHChBr0RUB1KzcDO95RtVnXp9Xyiqn50YNmJ8A95ikLJ
-	xTIQd+B6W2bgWoZ2Hpbsq9GW/7a14Io=
+	t=1796868834;
+	b=JIC4LgQUN2gb4+TPdCXakRy0liVAgH3PyoK7YwN1EEKZf/WXAe1ehanwX8LVEXgz6x1QlV
+	gAWppd4pM7LutfjuZqoyvl/YaV9Y8HCmIzKhA+YXuadCFLxYy4tEJX39dPU8+I8drzzCYE
+	SLAuq+24P32Jl8dlZYCT8sYRA6/2beo=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796868796;
+	s=arc-20220608; t=1796868834;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=PM0WNchiiRRil5oluc+jwqoQFQzUZFawgXHIs6wh/N0=;
-	b=hoRjjD45vII+tT/AiLO5qsOfWh+lzmo082bdmSL+vxbwm+YjOMBzc4zBywxzJt1FHdCm6C
-	UxYhsVQQy7NjjuUOvzgSxzNzXrCDJkqsJTnp1RDNmQSFdWXoH4vzT3Q8lGC+ynVN8DAgad
-	8gyia5YBWL0Y1ijzHpYVd8Qvd0yxeGo=
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=WLxznVP6tA3p6iRW8fs4dlCaKYjjQvTZ0679n9JZhmI=;
+	b=pm+FqEzGReFXIQ7g6jHd3o4K3qkauBbFqdUTqtH+vsUbAGAMce3i/y3maUKB3sBXa/EpUJ
+	2me4X+Uvc7M7FVdHEztziV4YQojF8WBmr3EBtfD49GrXdQT7a/fFS8po90EKJPrHijtt3m
+	Zr6/kdN42ywzLlNcu0Y5QVP+eTHeKsA=
 ARC-Authentication-Results: i=1;
-	imf14.hostedemail.com;
-	dkim=none;
-	spf=pass (imf14.hostedemail.com: domain of lienze@kylinos.cn designates 124.126.103.232 as permitted sender) smtp.mailfrom=lienze@kylinos.cn;
-	dmarc=none
-X-UUID: 3b5066b4f43f11f19a56ed5b684f684d-20261210
-X-CTIC-Tags:
-	HR_CC_COUNT, HR_CC_DOMAIN_COUNT, HR_CC_NAME, HR_CC_NO_NAME, HR_CTE_8B
-	HR_CTT_MISS, HR_DATE_H, HR_DATE_WKD, HR_DATE_ZONE, HR_FROM_NAME
-	HR_SJ_DIGIT_LEN, HR_SJ_LANG, HR_SJ_LEN, HR_SJ_LETTER, HR_SJ_NOR_SYM
-	HR_SJ_PHRASE, HR_SJ_PHRASE_LEN, HR_SJ_WS, HR_TO_COUNT, HR_TO_DOMAIN_COUNT
-	HR_TO_NO_NAME, IP_TRUSTED, SRC_TRUSTED, SA_TRUSTED, SA_EXISTED
-	SN_TRUSTED, SN_EXISTED, SPF_NOPASS, DKIM_NOPASS, DMARC_NOPASS
-	CIE_BAD, CIE_GOOD_SPF, GTI_FG_BS, GTI_RG_INFO, GTI_C_BU
-	AMN_GOOD, ABX_MISS_RDNS
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:ce87fee6-48d0-4381-8aae-ce9201f74372,IP:10,
-	URL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
-	:release,TS:10
-X-CID-INFO: VERSION:1.3.19,REQID:ce87fee6-48d0-4381-8aae-ce9201f74372,IP:10,UR
-	L:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:r
-	elease,TS:10
-X-CID-META: VersionHash:7db8b62,CLOUDID:9b7c7bc853b5f50ce9f6684d1f02fc80,BulkI
-	D:2612101013064PN7Z1GU,BulkQuantity:0,SF:17|19|66|78|81|82|102|127|153|850
-	|865|898,TC:nil,Content:0|15|50|99,EDM:-3,IP:-2,URL:0,File:nil,RT:nil,Bulk
-	:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,
-	BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_FAS,TF_CID_SPAM_FSD
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 3b5066b4f43f11f19a56ed5b684f684d-20261210
-X-User: lienze@kylinos.cn
-Received: from localhost.localdomain [(39.156.73.11)] by mailgw.kylinos.cn
-	(envelope-from <lienze@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 913848260; Thu, 10 Dec 2026 10:13:04 +0800
-From: Enze Li <lienze@kylinos.cn>
-To: sj@kernel.org,
-	shuah@kernel.org
-Cc: damon@lists.linux.dev,
-	linux-mm@kvack.org,
-	linux-kselftest@vger.kernel.org,
-	Enze Li <lienze@kylinos.cn>,
-	stable@vger.kernel.org
-Subject: [PATCH v3 2/2] selftests/damon/damos_apply_interval: handle early access_memory exit
-Date: Thu, 10 Dec 2026 10:12:06 +0800
-Message-Id: <20261210021206.112209-3-lienze@kylinos.cn>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261210021206.112209-1-lienze@kylinos.cn>
-References: <20261210021206.112209-1-lienze@kylinos.cn>
+	imf08.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=PhhD5v5c;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf08.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id A818140E58;
+	Thu, 10 Dec 2026 02:13:53 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 617C61F00936;
+	Thu, 10 Dec 2026 02:13:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796868833;
+	bh=WLxznVP6tA3p6iRW8fs4dlCaKYjjQvTZ0679n9JZhmI=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=PhhD5v5c/zD1KCmi1IITlP4v69bEP6JjBSbXUazMucQ2o5dHwWGJtdnm2J3TiSR3S
+	 q7qzm4lHQxmqih9tl7wBjnRU+iFipWjxRAKXZpfzIa/9nIW/ze6WZd1wAV8QmmGRTg
+	 GGjqYDaOW7enXOXaJRVF3+rUBKRW9EeZoG/+XWSjPp7SpNeg9YZz9v/fPTt6POxoN/
+	 LK8piMbHBtsTzfuC5ZkivsYalJUVZ1iHgPRp15QUyFsKqdXS+wSiGolAzrdFc41+iA
+	 mXsdx213DnUOUnsBt92itAvdRUOifbKs7PjD9/0fDQTmGUO4hKbqwcf3h+WhAb3sBu
+	 0Kjr2cN9HtBrA==
+From: SJ Park <sj@kernel.org>
+To: Guilherme Pinto Barros <bxrrosbusiness@gmail.com>
+Cc: SJ Park <sj@kernel.org>,
+	Krishna Iyer <kiyer@crusoe.ai>,
+	damon@lists.linux.dev,
+	linux-mm@kvack.org
+Subject: Re: mm/damon: CPU TLB hides THP accesses (damon-tests THP 'always' case)
+Date: Wed,  9 Dec 2026 18:13:40 -0800
+Message-ID: <20261210021341.94285-1-sj@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261209192616.314864-1-bxrrosbusiness@gmail.com>
+References: 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 42251100011
-X-Stat-Signature: aw43pnspcssqbbcw8kqzen1cei5tqf7k
+X-Stat-Signature: wgr6pa7ao4cgzazgunm9ty9ddhesnuk5
+X-Spam-Status: No, score=-9.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1796868794-221499
-X-HE-Meta: U2FsdGVkX18SJ/V2QQ39Pmsy6a+yRn5Vv1454D/V0Ulgdm/nfZisKdmhznOvJZnVYP12B4jSF5TFseelHvO/lu58xkNzLkPIFjW+tr0g6Lh95clsEsM2VnHvuu2F1npUNl+WQZSqTcmpBoKDMGAJwEjQk8AThUVv7NENA2DIRm2ZSVrtZCnDyGaWXgDNLFfuIkU7ezp+IXWdz0IpA4w3iw6QpZCmx5W2vf5gMraM2RkbTulghB2aidY0drDcLCpKs04ZzOLAki6iLoiYse9tWdAZtEYrnjrqohjwewe5CN8CGveMqoMtMIpRjV9PP34ekElzcCPSFmqefdtFjcsBLewhZNY6e87DBcKDrBTYz9TSTlzdRRczPpexbYHZW0p6oYsDLDIymdb5YtQYuzx7c7iw9+C9piGyLjzQZiSYCO6ZSMOl8dt2ofXyCqIN9l4Psc7sHydZ1vyo2o/j7AXMihzGZ18IXw5sksQQJ8hMEIRxz4zzg/3HVW+iHqepJw/CwpMnnONQA1qEQNubMHxqK+APp2C46djEGy0Ru5VHdziodXhgNAk+4fkzBHbPSzatfBPvo8l1yRrNTk1IDPKdHhS2Cu60T+HIA9CEvs4ws2MoOi41wM9AywBxQu40xTw5oU/ziDmr75WN5k+jt4qXeCl9I6jXCe2VuYkjNaUlWU8ALSxcEFSl5dDFEFezHh2Nsr7aWWEhmCjJ268/5Icom+KKVDF31i+N3V5Be0Xrw1vHYJTmbK8jsPulhsjfPpKZY6Xay75Muh70aUkwkYaMFYHLTVH1NpGwCEzfEK4dFcRUFB4c1DYIE/BEZ6TgUTo3D4ZulLQxxgyGPKDehRF9eN/kaAhNXzy1l0tYnr30bMj3gx+vOm1ufdR+IZpIaDHYi7jTqEL2T3K22XU3jaHhS9xewNvcUWHAlqHROvGWVTM7z3BML++UWQit9qq2ptDoy9VsVdU2B/jiNva98Tn
- thq+dVdG
- A6McG2Cq3uFHexWzs2xX5Wl3ex8AqVa60W7ILzfUmvgmUeqx+cvg9b0IB5I0pNHFoyzpHE7NEriH3NAKqvldSpbnFg5/r5boilrHl5TFBPtI0dzw/F6kzkJi7DkHwO17XhApJ
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 77AFA160008
+X-HE-Tag: 1796868834-239742
+X-HE-Meta: U2FsdGVkX1/Ox1ViJKTqmUNgE6xQ7EQRVJ5ZW5vVt9VBCbadbgqFyu8qaRDmDktGkOhNeXii3hJ/ZkzyFl/NsvQSy+l4YnnyKpcUIwMDiNeeLzWWL0SMh+Vzr4Vb+Q+TCtjw+jYlx43xlDo7ML4pFIry+TU4iKp7M+H3zbfZi5PRvLuVFCbXlH/A5H6JJZPU5DE7drT/bw0kdecEu2bGdHGsCbVyfHIGh0jZ97NkyJMW7ZBZuw2UTuClgPI8jU/7jBfLDmqPeMM4a6y0T2wS3uoLk6BwccQXrYRGWzYHw2eXK9qo1PPXnl5d6107frYmlRNeAC+vg7TQzHMgUgRvNjVTSh873pwUAttAK3E2K6Wxm4nXGwmWPUigj1Oj0TYvlcI4ZWgl8P5zsCJ2yrt9oIjRDJRtvM1vZS8KDZ+8Slp7nx3uibxDJs3NdHsSNJGjLd4sE3d9+a3UEu733SQKZClPgFt8jptszaoS5ktKjb1irr+pNf3867r/nzPYt6tsioJq5e9y1084HmRJV5S3jn7a5LcvdXTxXKVBDXDn/DNHcTkVacn7IFFnilyXp1dMVXRge2dth4oyBV7ESdIXyabno6na2nXQqnj2vp8LMIddCGCWZu+ZHLqYtvSjxKHtxJBasiufntwG3hGlwV53yDV9UFI/22TDFn+Mz2Z9ixVbj5Bgc5v1GUfQBs2+U6r3TxxFWwwB+QJnBRs/whNpKCm034BPIRbPz3fwJuvHkhqzyqwB4+R+H2HYNB839hujgI39wotAqM6RZDoo4WRf26fmWrs39re0wjUvDftSUo/XtZfXSgR0lfFUwRQGOgawiuhm5Hyibd0UWTjkjW62+NjRObiqdC+2JtypVyE1bMU2MLjt4PD2PDmMucbUYXZYz+5dwcRwS2nL0DbFiqv3XKVdxfukw0AqHb0zDzw+sKTZ9LdFPsyE8OzyuTR5EAE5/24xGhesY3kqcgWW7v6
+ nAGdMVBp
+ JYMTKnd7NCPTdKLooKxoOpx1s0JxL+FwPil4oMe5tgT/jNUY6R7t/FDQtz4ik54ILw+ATI6R7s8jFbn/zPM19Ow5XhmFdFAZmBKQktuvEGc5+bZv/twrlda5CSHyoCu/ZZGAC5cqW1FqMMuC9YbjxNd5IJGrc67/1pbuILbbkwPnmiXV2y3Lbupik3NxdD48EfNDQlVL1Sz8PZmnRurQcurlIcRTHOcRpmyq2OY8w/D8iwj2ZjyGQHVD2aSe68WfdYYs3IJyCTTWc+Kgm1brv8wXYAFH19RaluPvMI5ty+z4zogcSizehzKu89GyM1rBgA3Iit61LMjvYQ+/y45IeikGLEFT67XkGbBYUMYSjz3qD1Zvl0n1BAyz5vKu/FIyeegYsCsOgEJ1rrRoNqijWxMA3SyEP5iPhJuV851d0xSjJd50wZqMdpYHxD1kTKIf1xaC/04QqjYx/JPeDRUuE4i76SpMAMi79iBqXUEhlhR5y9S2LOULH/AG6OuCtT8ph4XUQFEME5rDQGjOuDSMXfH3+02Mh7Pe9buFeyKDBvbHoh6GLWBkp2oRoYg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -112,37 +95,85 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-If access_memory exits before the first update_schemes_stats(), the
-schemes' stats stay None and reading nr_tried at the end crashes with:
+Hi Guilherme,
 
-    AttributeError: 'NoneType' object has no attribute 'nr_tried'
+On Wed,  9 Dec 2026 19:25:45 +0000 Guilherme Pinto Barros <bxrrosbusiness@gmail.com> wrote:
 
-Skip instead of fail when any scheme has no stats collected.  An early
-exit of the target does not mean DAMON is broken.
+> Hi SJ,
+> 
+> On the hugetlb series you asked what the real impact of the TLB issue
+> is [1], and the 'aging_flush' half was deferred until there is more
+> data [2].  You also mentioned that similar reports mostly came from
+> small test workloads on large systems.  What I measured on an ordinary
+> laptop is such a case too, but with THP "small" means up to ~1 GiB
+> here.
+> 
+> TL;DR: the THP 'always' case of damon-tests' masim-record.sh (disabled
+> in 93dd611) gets 0 MB where ~10 MB is expected, because the hot
+> translations stay in the CPU TLB and the accessed bit is not set
+> again.  A one-line change that flushes the CPU TLB for THP brings it
+> back to ~12.7 MB, inside the test's range.  On this machine up to
+> ~1 GiB of hot THP memory looks idle to DAMON this way (with 4 KiB
+> pages, somewhere between 4 and 16 MiB).  aging_flush only flushes
+> secondary MMU TLBs [3], so as far as I can read the code it would not
+> change this.
+[...]
+> How much hot memory can hide in the TLB
+> =======================================
+> 
+> On bare metal, a test program keeps writing one byte in every 4 KiB
+> page of N MiB in a loop, pinned to a P-core (one pass over 1 GiB takes
+> ~4 ms).  DAMON vaddr monitors it via sysfs with sample 100 ms, aggr
+> 2 s and min 1000 regions, so the right answer is 20/20 everywhere.
+> Size-weighted average nr_accesses:
+> 
+>     size      4 KiB pages    THP
+>     1 MiB     0/20
+>     4 MiB     0/20
+>     16 MiB    18/20
+>     64 MiB    19/20
+>     1 GiB     19/20          0/20
+>     2 GiB                    18/20
+>     4 GiB                    17/20
+>     8 GiB                    18/20
+[...]
 
-Fixes: ce7a2834659f ("selftests/damon: add a test for DAMOS apply intervals")
-Cc: stable@vger.kernel.org
-Signed-off-by: Enze Li <lienze@kylinos.cn>
----
- tools/testing/selftests/damon/damos_apply_interval.py | 4 ++++
- 1 file changed, 4 insertions(+)
+Thank you for sharing these details!
 
-diff --git a/tools/testing/selftests/damon/damos_apply_interval.py b/tools/testing/selftests/damon/damos_apply_interval.py
-index 0ad110be0fb9..80ee9496a981 100755
---- a/tools/testing/selftests/damon/damos_apply_interval.py
-+++ b/tools/testing/selftests/damon/damos_apply_interval.py
-@@ -49,6 +49,10 @@ def main():
-             print('stats update failed: %s' % err)
-             exit(1)
-     schemes = kdamonds.kdamonds[0].contexts[0].schemes
-+    for s in schemes:
-+        if s.stats is None:
-+            print('scheme stats are not collected; skipping')
-+            exit(_damon_sysfs.ksft_skip)
-     nr_tried_stats = [s.stats.nr_tried for s in schemes]
-     if nr_tried_stats[0] == 0 or nr_tried_stats[1] == 0:
-         print('scheme(s) are not tried')
--- 
-2.25.1
+> 
+> 
+> Questions
+> =========
+> 
+> SJ, is this what 93dd611 means by "On some systems, enabling THP makes
+> the error rate of masim test too big"?
 
+Yes, this is the reason why I disabled THP while running the test.
+
+> I get 0 MB both on bare metal
+> and in the VM, so a wider range would not help.
+
+But DAMON show some access after the program access >=2GiB memory?
+
+> If the tlb_flush
+> preparation action you suggested in [1] happens, maybe the THP case
+> could come back as a test for it.
+
+Yes, I believe that [1] could be one of the ways to make the test more
+stabilized.
+
+Nonetheless, the user_report [2] might also be able to be used to make the test
+stable.  That is, we can modify the access generator program to submit
+user_report.  And setup testing DAMON to use report_made type probe filter.
+
+I'm planning to try both when I get some time later.
+
+[1] https://lore.kernel.org/20260830180411.103772-1-sj@kernel.org
+[2] https://patch.msgid.link/20261124153636.91854-21-sj@kernel.org
+
+
+Thanks,
+SJ
+
+[...]
 
