@@ -1,92 +1,120 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 02FA5606A325
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 19:47:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 15F87606A32D
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 19:47:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FJtQ0DTG
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XZB0PQia
 Received: by kanga.kvack.org (Postfix)
-	id E73966B093D; Thu, 10 Dec 2026 14:47:46 -0500 (EST)
+	id 068C46B093F; Thu, 10 Dec 2026 14:47:57 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E4A406B093F; Thu, 10 Dec 2026 14:47:46 -0500 (EST)
+	id 040816B0941; Thu, 10 Dec 2026 14:47:56 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D61766B0940; Thu, 10 Dec 2026 14:47:46 -0500 (EST)
+	id EBF4A6B0942; Thu, 10 Dec 2026 14:47:56 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id B93246B093D
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 14:47:46 -0500 (EST)
-Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 4C7B01A0764
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 19:47:46 +0000 (UTC)
-X-FDA: 85529108532.19.6F2C83D
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id C32F26B093F
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 14:47:56 -0500 (EST)
+Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 3CE46A088B
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 19:47:56 +0000 (UTC)
+X-FDA: 85529108952.10.A65C929
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf07.hostedemail.com (Postfix) with ESMTP id 9A3CC40007
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 19:47:44 +0000 (UTC)
-Authentication-Results: imf07.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FJtQ0DTG;
-	spf=pass (imf07.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	by imf04.hostedemail.com (Postfix) with ESMTP id 94D3B40004
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 19:47:54 +0000 (UTC)
+Authentication-Results: imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=XZB0PQia;
+	spf=pass (imf04.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796932064;
-	b=W8SNi/CvcL7jAPdrsJHDURI0LLF03h50Mfzg1sLEJJZKV4tbWLBprOgxsnAReYsVIu0bx+
-	llv8wdNM+dI5PjFA0yJFw28TLBc6po3Vo1nElVkkxr+WwrzMVVAgpv9OopzwHXwQybGe9l
-	MiEVUCVmymR+a3zlCEs1g0s75toG/Fs=
+	t=1796932074;
+	b=CeQ7ejgT3293WzfntwGtuo0givdWX+dtYalcgRuzctdeAYE41stIEJVGYmXAjcL2PpqI7q
+	pZtvTA7Dda/lpbQxV+7TvXuxDF2Jb3PwCoNxT3eGdLtdox9fBX3pl9eaCzU+jfhvfK2HVw
+	Vybk474go0ZI55jlezF3+dO4Kk2TGvA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796932064;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1796932074;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=+hZcwdHS5ViRJTncCU+zlky2Tm+OV63gPGNWlx4c11I=;
-	b=AchKMKDdfTMgmf+8i97HDsyACDnfZBpazwPnrRVv70eoBAi+ritIF0Dc7at015RpbtYjAZ
-	tVI5yfSdD87VbPUa5d6fXS4846CFuuTFm8bhTDm/74vTjpezHfsGAhoMB6LLCuKdSjhjfL
-	LrVeNiEKMqFZ2+HWukPJWmw6nOY/4Qc=
+	bh=GNygTkXHpTgCxhD9fAYPPiXPTyO2ac3VCODuVdDbjsc=;
+	b=C7r+Z2+KWVgHTBM25vKneKcqR93sX4Mf3mi3KdUDWUzHh08szdkJjoj8/Co/dSJPkm0ruJ
+	pHulSfAi9Vn1ozricU/EoIMEv/9SVkn4tRpiahIS6I+gURd/OOx3/yum9aR0V+mj+LazbP
+	FT6d4k3LxVlCklRkgGjlYh8BZ4eYSQ0=
 ARC-Authentication-Results: i=1;
-	imf07.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FJtQ0DTG;
-	spf=pass (imf07.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=XZB0PQia;
+	spf=pass (imf04.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id C372A459BA;
-	Thu, 10 Dec 2026 19:47:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64A5F1F00A04;
-	Thu, 10 Dec 2026 19:47:43 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id DB24B4441F;
+	Thu, 10 Dec 2026 19:47:53 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C1AB1F00936;
+	Thu, 10 Dec 2026 19:47:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796932063;
-	bh=+hZcwdHS5ViRJTncCU+zlky2Tm+OV63gPGNWlx4c11I=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=FJtQ0DTGeVI+yuxGKj5ZKEGmCqQM1qLoV8sbzDpQ2NspOKI18ZjrNf3Ef9t4dwuJG
-	 8WTMHO8qxbCR7F0kWK9mm95l0MMxLcLX04DKLxhqf3hioU+eZT7scV6H1BgbMlL+S5
-	 e2Q4SgHIhu+ihD79f+GIqFXPRxHcInr518icjVO3sTJUd6aYgJL8xKQf9Ijs7OInPr
-	 RX9zQv3SfTvsH/cO1gCf0prR+65mpAzHaupzbwM5RS/ZYSBrxKACrJGB/4NaqwaDrv
-	 1iIFj62P0xOCLD7/dlBmLtGFTk1LWeZCXYtaudFnL232F9ti1p6gA1Oi03btGDUe1Z
-	 BSOW1oxvoxFPA==
-Message-ID: <sashiko-outbox-261954@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] mm: zswap: avoid OOM kills during zswap writeback
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yosry Ahmed" <yosry@kernel.org>, "Andrew Morton" <akpm@linux-foundation.org>
-Cc: "Johannes Weiner" <hannes@cmpxchg.org>, "Nhat Pham" <nphamcs@gmail.com>, "David
- Hildenbrand" <david@kernel.org>, linux-mm@kvack.org, "Chris Mason" <mason@kernel.org>
-In-Reply-To: <20261209194716.661271-1-yosry@kernel.org>
-References: <20261209194716.661271-1-yosry@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796932073;
+	bh=GNygTkXHpTgCxhD9fAYPPiXPTyO2ac3VCODuVdDbjsc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=XZB0PQia3+YO5dFb43aS93WOh7N+zn73NnYiF7IygweJ+CCI06Vzv0AVIVVRrjmvi
+	 RRgInw1ng6dMET6LxSxY4qnYqOj0M5zX6MGwsDePTknlxHfa6cGdLhoJJoa86r3y5F
+	 ZBe5TbkJQvpB3s/ufit0+FQIdfL2qypFV9DhBqdeDiksCLqevrbAhFBcIEZQQL8Jaf
+	 /JRIxr4zQbAjzH9lr0CqmuExfbHZIX2nftflEZl21Q26vDXHCYwtS+Fp9MgRSWT16N
+	 lII07EmJvcJIHO72CQJy2dVxCSpmoJ39wh3Ai4Qh97hW9ZSotNDZSPeFiE2HVVplxZ
+	 KvrlQ8Kbcc46A==
+Date: Thu, 10 Dec 2026 19:47:33 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Roman Gushchin <roman@kernel.org>
+Cc: Michal Hocko <mhocko@suse.com>, Shakeel Butt <shakeel.butt@linux.dev>, 
+	Andrew Morton <akpm@linux-foundation.org>, Miaohe Lin <linmiaohe@huawei.com>, 
+	Naoya Horiguchi <nao.horiguchi@gmail.com>, Mike Rapoport <rppt@kernel.org>, 
+	Pasha Tatashin <pasha.tatashin@soleen.com>, Pratyush Yadav <pratyush@kernel.org>, 
+	Alexander Graf <graf@amazon.com>, David Hildenbrand <david@kernel.org>, 
+	John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>, Xu Xin <xu.xin@linux.dev>, 
+	Chengming Zhou <chengming.zhou@linux.dev>, Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>, 
+	Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
+	Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
+	Gregory Price <gourry@gourry.net>, Ying Huang <ying.huang@linux.alibaba.com>, 
+	Alistair Popple <apopple@nvidia.com>, David Rientjes <rientjes@google.com>, 
+	Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, Hao Li <hao.li@linux.dev>, 
+	Christoph Lameter <cl@gentwo.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Chris Li <chrisl@kernel.org>, Kemeng Shi <shikemeng@huaweicloud.com>, 
+	Nhat Pham <nphamcs@gmail.com>, Youngjun Park <youngjun.park@lge.com>, 
+	"Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, 
+	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, Lance Yang <lance.yang@linux.dev>, 
+	Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
+	Dennis Zhou <dennis@kernel.org>, Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Yosry Ahmed <yosry@kernel.org>, Muchun Song <muchun.song@linux.dev>, 
+	Suren Baghdasaryan <surenb@google.com>, Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
+	Rik van Riel <riel@surriel.com>, Jason Gunthorpe <jgg@ziepe.ca>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 02/17] MAINTAINERS: remove inactive memcg maintainer
+Message-ID: <axr9LN5GvcCUEzPq@gremlin>
+References: <20261201-cleanup-inactive-mm-maintainers-v1-0-a20c7610600e@kernel.org>
+ <20261201-cleanup-inactive-mm-maintainers-v1-2-a20c7610600e@kernel.org>
+ <axHNXbFRzigP0e5I@linux.dev>
+ <axcDUOjhaLGK3-0c@gremlin>
+ <7ia4cxrcizu4.fsf@castle.c.googlers.com>
+ <axrj5JJbBDtYRdjU@tiehlicka>
+ <axrlo3Bt1EnMX7gN@gremlin>
+ <7ia4wlph6iu8.fsf@castle.c.googlers.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 19:47:43 +0000
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 9A3CC40007
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <7ia4wlph6iu8.fsf@castle.c.googlers.com>
 X-Rspam-User:
-X-Stat-Signature: 4dupwmkeehqimci9qm1dch4jp5iyzi7f
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Queue-Id: 94D3B40004
+X-Rspamd-Server: rspam03
+X-Stat-Signature: xu4ihhc89z1xyq65czqhyjts1pjc5om9
+X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796932064-295407
-X-HE-Meta: U2FsdGVkX1+6nIk9cKfU9V30Oo6KHvkBa3JoQJCkTx0oN2ONUvcHIjO42EflT3R3Bo9mGwOM91BU+V/i4nB8zLG64047FYhRvovQEd6zMSIc894JeccKTOYbn/8KIc4RlZnjqyMAoyXkLzStSf97Fc7qtRcl4JXYgK3XhGvb/PD/e7K081I344yYWT062ofyYOqlEKI3bGSx07zjGiI4pKWUJf38YmRqQn1JCSJqAKe/+aW+roaZ38fv0kQHyqNN4Dlsf0qI63yH/h/R4EprjPBcfvcap8QWiIcgL8xfLPfkI2BDmQDDO/hEx8dGlzAqqvgcx9Y6RGgxLDQoA3teITYingtqek5RnRYrJZ0VUEkHwpRYjOmpUSVBqNpyF/HykS2lVfSsKhWUGSjFzQdffqz/g8xSN1zGoA07UdoN01pTb8KdFKS5KqA5ZMT0DTf9AwvJG9Ns+KkpTn37o0wIdWnBujSpFXym49ggoy3t5pMKvtsrC+Jy8i43YPnqiQiLmREFW4F6KLx82sOkbE5n4o5ykF5W0HKpT3Bga+PcWq7SV1JIBSr0cVReQsdF9oPEKdhb82r1RtkHW7rWyVNF7IBGX9vY8nSJ7/IGf99ocnzOOAc/TaQO88ey+To0QxG2Kw0/BHhaCMzo0jDVZFBZ0t4m5YUqxGdcKiCmCNiUscfRmRnzmvn6UU5UglO/Nhd/u1Rm/AcCwldb8KdfSqr/cGu6xwcVutTC+1XY/BPpRrmJl8aO2DRbpfzaCQosXQtM0IDDHa8un3+PjunoJYuNOkv89P9gfermcCLY1zXzOZBDVPCPWOSsvZ1C0Rx/APwviEjFhdcssEEW/P7yOVlzIN5dwmvO7CfKtr+wyOnihyCzWc07hIW+pXJBqBwnC+qGJCcxMcI1wdO+2txg46am1BpQO/EbyGj0cGlwT3FPPnpeTIb3g5RM1cAvFTEFA0dCmGg4kLH5BLFBjVgJdPP
- 6Y1Jx3cd
- kjrgobMHyRMsUdHajmTpe9r+mriMRO7WmAWghM15eVbB5O9mg6xwu87hiPfwHJ/mqYtE8j0z8Irkul8xxuESaB62HB+rN9XKjHWm6dns2P5OD3k8uN+59Vlsbx4qsa/Eb2unl/4aAzsB2sc8z2i6b+qi/jBFMI7jQJZ3CfxRB9o9Z4J2JvEe0qD7LaeNJefMTj+rA3J+VV4kJYPNnLPUBsYJwN9SDxevpoA7Km+p63IK9PTAZ8ELNA71Vz0Vo5y0/nNDa144OpaWJ8MwOfmp/Jm62CFIpr9jBSHwqAInlL3wXHLuv+H5KW/I3T8krWs/BWQ2UkKHSD1knp5b9J+0t8xaqCp69acLZ4DCV4svtOciyLQnfPk3oZ16b6GkPyieqcr6LmDLz9QDUoGLZEPTzA6ePnkOCpvxSsJ0zrR1K+tbMkrPNZck9jFPK4jfNr1tvC1OGaW2zemoFwZP6NtDzcGxh5ISXMX2I2C/YbiopeKU+zwLGRf03reI9miVAjtfLqxulOIB076uYRUjpixj2mBtamTBUR4/Hz9oswzNeC5P++CVNTAhn3jm2A3liVWqO+XqIftOoj+DOw/LFAL+gjh+MTDLodJJu2pVzXmt01DACQcfRBNIzg0CbduxnGwaTUR56JtWmY5CU0HvCa66/2VoEaIolx1lkEEOXgROg54iOnLj/J/8Q6wbQh+7TaPj7PE/KVP8x/KG/RpoyatvUCGUvFyu9owXBwdGRduGYoMGT4xlM2HXquSwYHohJdD6HJXtqvZitfcI/xhQ=
+X-HE-Tag: 1796932074-867241
+X-HE-Meta: U2FsdGVkX19VV6JqwoxfQraxL4nqNq+nMWjIqTI1homdqXjZcr0nWd0UYL4Ry+8QPAeQk3YPh+N94LbCZy6q6rndCqgBUtDyZ3Ki1lSz2UwMq5VStN3dVk5SRFPmdcNSVYc1jf8zCH0OcOu7Z9LlCPA3IkRhXRobziALe36IsE6WqtdrSa13UXzt/+/4i0xQMwxKLYugcgvwC/E9LmkCSF7WI+rKKkK+Y+I1uw2f+XMotecIBU6QyCrbbnrSLBqi/YBSPuPTlFQCOKFW0rvNI2e7jCKCD8augKIKuMD8kiN0lgpw/F742cnrXpaF7QsA+e9Lzn4Rpjbaydai8pfBx+x9NXFQzdH6wsunrZeKBNGKd8DhZqq7hNTNdprrs5eNzCvaZzXUXDMAoQww55Nbn59sMUB26dr4IG8KOZ1LZ8H/9z9jFbfQmWoFRd6qIwRfad7cmQfmpaptJIQEhmKvmKOpbdizkMIp+xTU9/BUOGF2gmrknluzorzGvjgtZwALk/r5DRl+NRQLcgGRS9G2z6NXRDR3lozaLCJAStUAQ9YNlnOqTeFEbW/SOfCzwaYqEzqO/DZyPRjtuuKFHDmUVQxTyK33pNBcf1ZnAGcM/dRpzqqIP1efAxy8bjhahhhK7nrFaZbgiPY9Rs9XKbkSrEBr5DRqz0UIbFx8GEOzT2Ua9VkYfVCjvuW4NLP+LwcXO7ah3p6JJX1RSpNixSxsZl4e0AdN+2p8JdjgIDvDSZbUb6yA1jEhLXwD265w/snmXj1atE6vS9yCMZtDSG6STH1HxtAqkqZpZMaULBUOu7sJzInHIp6+YoAr6j+4CfGS6J7c1rv+TtJgYahfTfcsQeBp6ljuj/UxjnFUE7tytSc6DjNQjjcSe71R1LIb8/RULX3X5fdcYQqL1bzS5TnELtGMcs/kM3bg5P+XulCz3BAneL9ADef5w866BQIh152FCiyn+elSYDftpVXh7mu
+ 3x2Zah60
+ XJfhByPwLb0vmJQq/VuvFQbCndzqBbKX7ISE+5N4t31vjH62qWrG+2stSVCt80hM8IlLnL4FzW4rLTZ9+0KLuNowoMrAyTKgcW7OHuscznouZ4r4I2an6/6TWoNdc38nFcnzdIkkfEkXy2CUNNfd0rAU8y7PHmDMtPZAh5C9xjYDVgDTHfl4Yy/oLknZgz/Qa5KaBJ4QELXxlhfcUlC2zhZ4zJVaeW7KW2lkAbVtI/RUKogpnGBU2mDFS3dWySAEJtSzTM/KuO3fJcjFvF/8sHzCgCUNuSMldDgdAYBiT3ZQRtUwIS/AkMYv4aYpTp3B150pfTYW5gdqFUAJlceCIXz9hypBIgJfNgc//CR4SbjB3o61l4DiFQmIQVe65QL4KegYCfNCgBunpcWQ6rUGMtc2uidwsQYvDpPCx27MK47iam/6Vqst4jNB6h6putKdDHHwnxb65Urw0udArMfnKD/TleIumizTQiPpnW5zm73JXi7EIGsTMHl8ofFMHMga+bYUpA4dsJI5Zi6Y24dB6Q7Z+s5u9TTEUOXW1Px22lhjt2pU=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -95,70 +123,63 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] mm: zswap: shrink_memcg_cb() does not propagate -ENOMEM stop
-  to callers
+On Thu, Dec 10, 2026 at 07:23:11PM +0000, Roman Gushchin wrote:
+> I feel a bit uncomfortable to comment here, but 2c from me:
+> 1) I agree in theory with the statement above; but the way it was
+> handled wasn't great. You very publicly kicking out a lot of very respectable
+> developers who literally authored corresponding subsystems (I don't mean
+> myself). Without any prior private communication, without touching
+> CREDITS. And it's based on expectations, which were never explicitly
+> stated or communicated before. This *feels* disrespectful no matter if
+> it's "just bookkeeping".
+
+In collaboration with David, we were trying to establish a baseline which
+amounted to 'has any bandwidth whatsoever to do the work', as fairly as
+possible.
+
+Prior private discussion would defeat this - inevitably people would argue
+the case in one direction or another and then any sensible baseline would
+likely be overridden.
+
+Doing something like this unfortunately risks causing upset no matter how
+it is done, but not doing it means the M and R roles lose meaning.
+
+So the intent was to serve the community, by establishing that in mm,
+maintainers and reviewers are responsive, and that the entries in
+MAINTAINERS reflect current bandwidth.
+
+It was a conundrum basically, and this was the chosen resolution.
+
+It was not intended to be disrespectful. It was an attempt to solve a
+difficult problem in mm governance, at a time of peak review load.
+
+The CREDITS thing was intended to follow discussions as to the series. I
+will look to doing that in the follow-up.
+
+>
+> 2) Entries in the text file are free, so are cc in emails. I guess there
+> are no doubts that we need more people reviewing patches, not less. So
+> setting certain expectations upfront makes sense - it creates a pressure
+> to people to review more. Kicking out people retroactively has an
+> opposite effect.
+
+I think it was already fairly clear that M: and R: entries imply at least
+minimal contribution, so I'm not sure stating that up front would have
+changed much.
+
+And if you never remove entries, then the roles essentially don't mean
+anything.
+
+>
+> 3) I really appreciate support from Shakeel, Harry and Michal. But as I
+> said previously, if David and you feel strongly about this new policy,
+> I'm totally fine with this personally - I'll have less work to do.
+
+As I said in reply to Yosry, I think front-loading the past 6 months was
+an error here. For v2 I'll assess at the same level over the course of a
+full year with no front-loading, and on that basis you meet the bar, so
+this patch will be dropped, in any case.
+
 --
-
-commit 142d2aca96a5ae0208a82d278bf53fadeec49d8d
-Author: Yosry Ahmed <yosry@kernel.org>
-
-mm: zswap: avoid OOM kills during zswap writeback
-
-This commit adds __GFP_NORETRY | __GFP_NOWARN to swap cache folio
-allocations during zswap writeback and returns LRU_STOP from
-shrink_memcg_cb() on -ENOMEM to avoid OOM kills and hammering memory
-cgroups at their limits.
-
-> diff --git a/mm/zswap.c b/mm/zswap.c
-> index 7e580cd9c812d..cbaf928f869af 100644
-> --- a/mm/zswap.c
-> +++ b/mm/zswap.c
-[ ... ]
-> @@ -1259,10 +1265,15 @@ static enum lru_status shrink_memcg_cb(struct lis=
-t_head *item, struct list_lru_o
->  		 * Encountering a page already in swap cache is a sign that we are shr=
-inking
->  		 * into the warmer region. We should terminate shrinking (if we're in =
-the dynamic
->  		 * shrinker context).
-> +		 *
-> +		 * Also stop hammering if the allocation is failing (e.g. hit
-> +		 * memcg limit).
->  		 */
->  		if (writeback_result =3D=3D -EEXIST && ctl->encountered_page_in_swapca=
-che) {
->  			ret =3D LRU_STOP;
->  			*ctl->encountered_page_in_swapcache =3D true;
-> +		} else if (writeback_result =3D=3D -ENOMEM) {
-> +			ret =3D LRU_STOP;
->  		}
->  	} else {
->  		zswap_written_back_pages++;
-
-[Severity: Medium]
-Does returning LRU_STOP here stop shrink_memcg() and zswap_shrinker_scan()
-from continuing to hammer an at-limit memcg?
-
-LRU_STOP only ends the current single-node list_lru walk, and unlike
--EEXIST nothing is recorded in struct zswap_shrink_ctl.  In shrink_memcg(),
-the for_each_node_state(nid, N_NORMAL_MEMORY) loop keeps walking every
-remaining NUMA node of the same memcg before swap_write_submit() runs.
-
-Because memory.max is cgroup-wide, each subsequent node with unreferenced
-entries immediately hits the same -ENOMEM in try_charge_memcg(), repeating
-two direct-reclaim passes and a drain_all_stock() scan per node.
-
-In zswap_shrinker_scan(), if -ENOMEM occurs mid-batch after at least one
-entry succeeded, shrink_ret is returned instead of SHRINK_STOP, so
-do_shrink_slab() immediately invokes another batch on the same full memcg.
-
-Recording an enomem flag in struct zswap_shrink_ctl would let
-shrink_memcg() break out of its node loop and zswap_shrinker_scan() return
-SHRINK_STOP consistently with encountered_page_in_swapcache.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209194716.6612=
-71-1-yosry@kernel.org?part=3D1
+Cheers, Lorenzo
 
