@@ -1,78 +1,78 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C2417606A69E
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 21:06:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A1556606A336
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 21:06:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=ZgPyGJfA
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=qCMQbAQg
 Received: by kanga.kvack.org (Postfix)
-	id DE9816B0986; Thu, 10 Dec 2026 16:05:11 -0500 (EST)
+	id 2516F6B0989; Thu, 10 Dec 2026 16:05:13 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id DC08D6B0989; Thu, 10 Dec 2026 16:05:11 -0500 (EST)
+	id 228126B098B; Thu, 10 Dec 2026 16:05:13 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C3A6E6B098A; Thu, 10 Dec 2026 16:05:11 -0500 (EST)
+	id 0F02B6B098C; Thu, 10 Dec 2026 16:05:13 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 2954D6B0986
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 16:05:11 -0500 (EST)
-Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 96930160823
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 21:05:10 +0000 (UTC)
-X-FDA: 85529303580.23.D554D48
+	by kanga.kvack.org (Postfix) with ESMTP id C37426B0989
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 16:05:12 -0500 (EST)
+Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 087A116081D
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 21:05:12 +0000 (UTC)
+X-FDA: 85529303664.08.BCEA5AB
 Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
-	by imf23.hostedemail.com (Postfix) with ESMTP id 1E151140011
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 21:05:07 +0000 (UTC)
-Authentication-Results: imf23.hostedemail.com;
-	dkim=pass header.d=samsung.com header.s=mail20170921 header.b=ZgPyGJfA;
+	by imf05.hostedemail.com (Postfix) with ESMTP id B9B9A10000F
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 21:05:09 +0000 (UTC)
+Authentication-Results: imf05.hostedemail.com;
+	dkim=pass header.d=samsung.com header.s=mail20170921 header.b=qCMQbAQg;
 	dmarc=pass (policy=none) header.from=samsung.com;
-	spf=pass (imf23.hostedemail.com: domain of m.wilczynski@samsung.com designates 210.118.77.12 as permitted sender) smtp.mailfrom=m.wilczynski@samsung.com
+	spf=pass (imf05.hostedemail.com: domain of m.wilczynski@samsung.com designates 210.118.77.12 as permitted sender) smtp.mailfrom=m.wilczynski@samsung.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796936708;
-	b=rojyruGZpf6sowxnIPxDHJ1pQhfDByhv1nOEYo9cT1LuxtRT7OlKpKoVty076OV7sewqt0
-	vJ3GVSewdAOawKxnRFxYZ5G5vM/Agg/1i5sKSMfMgYPeqkN1Bh+JUkQvqvkbRFzCZHOcu1
-	afCNwZ502ZVrVm8ZAhwgV26l/3ACbGs=
+	t=1796936710;
+	b=Ass2eUALp715UwXAhMhM3yz1r9Km96VB+8RbqZh7gXL3rPl2HWC2RhgLFNrDX+GUPwOYBg
+	7xjSGe2NKxrO//Ov7WfY0x4IBI/zLXFWJXzGSGy19fPZ0qqPeWfcOvRcM+/6YNPWt0MgAb
+	tes/ChL5CoZJ/oTv/gFfXnHblceHfvM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796936708;
+	s=arc-20220608; t=1796936710;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=VkNKsJG+8/bbH5kl1nb4HMQOQZL64FFBjLcepKr8618=;
-	b=6D7qf66Bmz7wGs4lbFTN+bRYbHg+e7ue+447tbT3dTemIHui26NhRgtOhVPzAiGwIPqSlT
-	Pt8YRmU7w8dTyWDDUaJrZmuY3nLpUU+u8NmT776DSuDyMDKLyEnFAuCb684aAsUiM2hy/O
-	5TXjH8e1L98aS7wTZHaZAaARiNSWVtk=
+	bh=hhBlIghkbFBiOEDQRDIoQEuAD2jGCLl+NbN1pXY72Ng=;
+	b=5T6GKzpMOicVwO/a4ITqLQiiRUgiuxZjYNcZGIEO1J4GpFwDxlTVoENwIgil0cmpRzoW2o
+	OKFpkuytyjihf8ip7hol4zCcO9NiX3MZYLLhfxfV+tf42w9B/scsITgJd8xne4iKE5nQuN
+	2tY56pLY9+hnqZFzIl4Szb9bTywjglA=
 ARC-Authentication-Results: i=1;
-	imf23.hostedemail.com;
-	dkim=pass header.d=samsung.com header.s=mail20170921 header.b=ZgPyGJfA;
+	imf05.hostedemail.com;
+	dkim=pass header.d=samsung.com header.s=mail20170921 header.b=qCMQbAQg;
 	dmarc=pass (policy=none) header.from=samsung.com;
-	spf=pass (imf23.hostedemail.com: domain of m.wilczynski@samsung.com designates 210.118.77.12 as permitted sender) smtp.mailfrom=m.wilczynski@samsung.com
-Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
-	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261210210507euoutp0262783aeadc23bca0d6f141bdb5463b21~wAGobncp12429824298euoutp02U;
-	Thu, 10 Dec 2026 21:05:07 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261210210507euoutp0262783aeadc23bca0d6f141bdb5463b21~wAGobncp12429824298euoutp02U
+	spf=pass (imf05.hostedemail.com: domain of m.wilczynski@samsung.com designates 210.118.77.12 as permitted sender) smtp.mailfrom=m.wilczynski@samsung.com
+Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
+	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261210210508euoutp024a09f6e5715a6b3889ffd5b9893f4e97~wAGp-TOnM2426224262euoutp02W;
+	Thu, 10 Dec 2026 21:05:08 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261210210508euoutp024a09f6e5715a6b3889ffd5b9893f4e97~wAGp-TOnM2426224262euoutp02W
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796936707;
-	bh=VkNKsJG+8/bbH5kl1nb4HMQOQZL64FFBjLcepKr8618=;
+	s=mail20170921; t=1796936708;
+	bh=hhBlIghkbFBiOEDQRDIoQEuAD2jGCLl+NbN1pXY72Ng=;
 	h=From:Date:Subject:In-Reply-To:To:Cc:References:From;
-	b=ZgPyGJfASe/Pg7Eh8tmb67ISjGv6bK5GJJLmmgkJEof0OWk6L6jOMXt2e54u4kFlR
-	 N9PoZZ1LhxlzsBV/fOqMNJAAejxj09vts5TLrstki6v3t27igcde2WGcNeSK2Uv8jV
-	 ome1iRWuac51EmRg339sJ9d33JWDYLqsvVMmp7bc=
+	b=qCMQbAQgXpH+KSOxxFpLGJsd/eNnETFbZssPMN2BoqRmQlK+VMe+VSlXWu1hxCiwO
+	 14o+qui42l29UGfch5otpOj3bZAiH0ach4aL6gp2g6yYvLzqcU+EB3qTbhWxiLlvnl
+	 OT+FS2cc1CavDF7dHSp9WAdN3ebwHLot6koNsiC8=
 Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
 	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
-	20261210210506eucas1p14624a7b001c16a6252b13326f3ade3dc~wAGnq_PdY2378023780eucas1p1s;
-	Thu, 10 Dec 2026 21:05:06 +0000 (GMT)
+	20261210210508eucas1p15c55b08891ca8f257cdc3e6512b87243~wAGpmtwAs2378023780eucas1p1t;
+	Thu, 10 Dec 2026 21:05:08 +0000 (GMT)
 Received: from AMDC4942.eu.corp.samsungelectronics.net (unknown
 	[106.210.136.40]) by eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
-	20261210210504eusmtip2f8f535a7f244e5bd51377402cd2f9bbe~wAGlw7AYh2762327623eusmtip2Y;
-	Thu, 10 Dec 2026 21:05:04 +0000 (GMT)
+	20261210210506eusmtip21ac816a2d2967c678e541ae72571a0fc~wAGnu5OPi0680006800eusmtip2K;
+	Thu, 10 Dec 2026 21:05:06 +0000 (GMT)
 From: Michal Wilczynski <m.wilczynski@samsung.com>
-Date: Thu, 10 Dec 2026 22:04:39 +0100
-Subject: [PATCH v4 15/18] lib/lz4: switch the decompressor to the vendored
- sources
+Date: Thu, 10 Dec 2026 22:04:40 +0100
+Subject: [PATCH v4 16/18] lib/lz4: replace lz4_kernel_api.h's prototypes
+ with <linux/lz4.h>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-lz4-vendor-upstream-v4-15-3e06db958eee@samsung.com>
+Message-Id: <20261210-lz4-vendor-upstream-v4-16-3e06db958eee@samsung.com>
 In-Reply-To: <20261210-lz4-vendor-upstream-v4-0-3e06db958eee@samsung.com>
 To: Michal Wilczynski <m.wilczynski@samsung.com>,  Nathan Chancellor
 	<nathan@kernel.org>,  Nick Desaulniers <ndesaulniers@google.com>,  Bill
@@ -104,36 +104,36 @@ Cc: linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
 	linux-mm@kvack.org, linux-doc@vger.kernel.org,  Jonathan Corbet
 	<corbet@lwn.net>, "S. Biplab Raut" <Biplab.Raut@amd.com>
 X-Mailer: b4 0.15-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=39773;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=8790;
 	i=m.wilczynski@samsung.com; h=from:subject:message-id;
-	bh=J+eYg7SmTFCz176UpskLrW9ya5viQ4PbBdJwtvme31k=;
-	b=owGbwMvMwCGWumv6zndzRCIZT6slMWRLCz/IM7NPKUhhlDln6rz2XE+k7N1LOve8LGPOPYz7f
-	8Xyr/bmjlIWBjEOBlkxRZazG6ONJP8xPC0//vgXzBxWJpAhDFycAjCRyecYGfaItHZO1D+beODB
-	nkvrzzxYIaSoxj1D33d3s2jMhkd3eaUZGW5I7rONSr3i9b/sjKDTFxXTB1PO/NloGaK/NyzUoe/
-	zRz4A
+	bh=zz4ENpxuUU4DDvR5cFFd6G0A5EpiOoSAHwffMIOClU4=;
+	b=owGbwMvMwCGWumv6zndzRCIZT6slMWRLCz94XLZYr3+ZXGCXnvkLUTa1Gby72HMuchRVJDnuz
+	J05J+RTRykLgxgHg6yYIsvZjdFGkv8YnpYff/wLZg4rE8gQBi5OAZgI/2xGhidrFov4vjT8k7SN
+	70L3wklzvJTCL7+IeRPBkfaoIuHWJiWG/86b81knXRRlbSq4MKeEbXYWt/U/v0KJS392v2awu7V
+	mFy8A
 X-Developer-Key: i=m.wilczynski@samsung.com; a=openpgp;
 	fpr=CDB15B3219FE00E577C7E3FA65BA97B9EE9C1459
-X-CMS-MailID: 20261210210506eucas1p14624a7b001c16a6252b13326f3ade3dc
+X-CMS-MailID: 20261210210508eucas1p15c55b08891ca8f257cdc3e6512b87243
 X-Msg-Generator: CA
 Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261210210506eucas1p14624a7b001c16a6252b13326f3ade3dc
+X-RootMTR: 20261210210508eucas1p15c55b08891ca8f257cdc3e6512b87243
 X-EPHeader: CA
-X-CMS-RootMailID: 20261210210506eucas1p14624a7b001c16a6252b13326f3ade3dc
+X-CMS-RootMailID: 20261210210508eucas1p15c55b08891ca8f257cdc3e6512b87243
 References: <20261210-lz4-vendor-upstream-v4-0-3e06db958eee@samsung.com>
-	<CGME20261210210506eucas1p14624a7b001c16a6252b13326f3ade3dc@eucas1p1.samsung.com>
-X-Stat-Signature: hsyj56phhcyohhdtekzo99hm786qw73e
-X-Spam-Status: No, score=-24.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	<CGME20261210210508eucas1p15c55b08891ca8f257cdc3e6512b87243@eucas1p1.samsung.com>
+X-Rspamd-Queue-Id: B9B9A10000F
+X-Stat-Signature: m3h9scxo68y9qwqmbzgugswtua5yfdr4
 X-Rspam-User:
-X-Rspamd-Queue-Id: 1E151140011
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1796936707-528464
-X-HE-Meta: U2FsdGVkX1+W2rmWza/SqC+ACqpKej9F0RNFP3TiUvJrxCSbO5bu/KJrnUX/Clk63vGvirR9kyIS9X/DKTZuVjw7ZfzPVg0s6IyCZ2HIc+4g3/GUTi0d6RfVHowg+ZMLGmYlpYyFNXFAjMT88StW4WdRrDKqCI3ArJypjgV/00HpC1ysqwg4iaVrNPg1bhlz/Eiu21rMZ7DNmKob6enytNeHkKoCQQ233Q/xMsHiZWuWoNzVdWL0ZcFGkbo9maA8S++EhfwZNLdQXyf+a7Epxxz8jtvKSkJO5x+lE6W+2Xu2rDeOrISfemLIuKw22cXVObTLu6dteIb6aweTKQxzRRlaft8AwQljo98doqE2nekBHwfpvPlm5TwqKRbAobUBx9EcQnLpWLvW+5XJrcfBfsxi0Bx6CIAFSwAiwNQXQ6g27Q58ZW5GJtmJOf1hRniWOjf3EdFUWFfXuJGQukzcPOAbq+H4AX2+arMBxBaorLWconLuIkX3dNO0zP7pPUQ0p4xr7PZi5LHxutSevofZ9mSbH2GjnnIany5jSTrBkbJ13f8OsfRzy0f+Ak2mxQ3Tsw/q4DgYmDZ7wujmWEVns4Cg1GkSEap1qpoD5Jm/M48OVtl4pXa3/CtfdjnlNxwzKrirTszPLCl0i1Q+hIxqUWeoAXvEPa9m0uQVYwcpKZeA4sSpAZb6AeAkvA7mWFcJn4n1z57aVaLx+pTROi5ITDFe507oW13Si6ar5FSejFGm/9JVwXxTbZV2K55jXLhAP1UW2VCtMQGCT2Flv7z3hSVixJTXjr42ML+wpIp+o6slYEt9oqEb2gGVhN4Cws0CAa15HMrSRBuhv+JK4Y3AalTL8cgnW1O5KVKxE2hb2/HfwOj4vEeg7LWEyuhTpaYT3sytRCrO6AXfnoG6GVTEjOmHXYdu+2AFQMjazRNZaPbWdrlhBgGrHzL6Td5PVVQUBAtXWkAjikifndebw0t
- EZj+V7vG
- Bh3UspObFI0VXKotNfgdfTfJLaWC0w+uEfPtxbpv2SM/7+o+JiVLfCClTIdCvMKPIbDkqua9QUmUyCmyIZBlq0ZjIVShhc1DIXNcYdxszTdHj+qdR3gYc7eCWcDRttbI+7Pdh9fMDODkfQyVdKdciG77Yg9agGLxgyAlX2WuFdm0Y8XF8FdJcePqTvOZ+YLlyFlxTkUm7VbMLrxVdVWIcbQDxWqquqD5SeLrGJoClDEtwJ0ENt9tqLtvSPLsVrVnInWsV+aadn/22gxSWaVDZZuBgVoDNXxBGCKFdxjIZOl/RYjJUUZDkFRiw+Fh/ef4SK2xxgCXT0I9VhlxxSirquOgPB/i2POkuvvGxpk5EZfcwO0zaaDy12QT9qg==
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1796936709-353022
+X-HE-Meta: U2FsdGVkX19gcMAnYoTlwNyI30bjEdvrndm1Id7FLhZHsp1tClYM8YTGN0PYTSGJOAvTOnS/FzuiDDgcxxBvPB0//jo1FJtKCRSmjol6DeO5nmYKZY+6jCuQiNmsggX7JuvGF2gtyCSSGrvHZYnfUiNnF/g36FuPneh+jlwZnsh5Ec5MCyHIww6V5KWITmBr/0HfAvqVgcue2eogHU0hthp8FB1hmtcKqiROlxm0GrYpf0tiR+CC9Y6Qvioi+bJtQ54bMrsNfeoMu+1yppzzPYf+cigcKtuYwD7DRP+nn+yzUJGYwe4eGua3ACcTQ5tJdkVLoQdeYiBekyvqLf+mo/1oDSx1zhO1ufe9Ui7rZhqlRzs8Qy1tT2GHNB+s6LhfyzMr3xlrOjnhnxPEH48LcEBAk8G6dM/qQatyaR1sgVoMwH6l2s1I5LWoKReRTD0R2YAHtlOOg/ZLEGJMdVDV4LCiMu/yesZBYhE087Z+3cxGiCXV9aewOKrRQK3qItTvBVMTycs6np/JF2GAZ5TktGA1Ci4tIFJzvoU5vDL2ez3d/6mqoARb+NZ+Ws12gDJgf/OcNDSRNZ1lA0QW4SWvEMFN+Y5JexLbEdvkgR41ranPU3mZTanLIRBFW4UdDdwSe8JdpRukv/jVMejvgSQHzr7vT6nwUsVLgMPFdUqanuvCmQ90mSbR36B2f+FlHxWXgr5JX+XnetufdAghh3v0GF1kQkXvAIJ5oC6WuemWXrXDX9VAdibUti06mslogRz2mHdeIjLscCJQSj+fQlpv5zVaP3hHK0kNpxOug1O+otkQUKYzpFyPIPsI1BUD80Wk6rA44luhD3giwZQClc8KL6aqJqJgUr+K2GFmifJ7DMzBgyQ58MWvdcWDfnSdCWz9Z4hCXvU4p4Q+b3lkE8+AkCvKJRIiLif/woImgig07sEferGPio4tY20+5MOtvMkrv8W4OI5DCtbgoWKL2Tl
+ RjwuU6VQ
+ XetUjgGg101sZDOHkYr9MAg1BsgBF0i8BJCc35NLvOT8juxW/RwfTJEutwLUTQ4BH0EjVw/VBfMMuRht1S+dA0zqLypI+MIkqigMy6kLtKE5yRRhi4FpSM+fr5tQtwM71HOkANm4LPRa98gkG5KwtrUrZkB7nVV9YGXgAObLi/z4zSV/ADtuYR8pFXbFqJcEoRWNvSMyUB3NRf06YESqeBFUEiGaE3taLig7/WOT2Gnvq/oN9pR9QSlF5CnnWLuW6teBeB98mpcN27qneevOvfZDFkyIkfq5EAKmQEzVe1i1Tcy9glbGWggdukzv/2mm7uXx0/dITeAHR6opO5ggoX+7N53H8Bzo2/8OQ6PXVHgn0NqlVThVAEa8mRA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -142,1167 +142,193 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Replace the forked decompressor with thin entry points over the vendored
-lz4.c; the API is signature-compatible, so every export is a plain
-forwarder. lz4defs.h has no users left and goes.
+lz4_kernel_api.h carried its own copy of the seventeen public prototypes
+because it could not include <linux/lz4.h>, which defined the stream
+types that upstream's headers also define.
 
-lib/decompress_unlz4.c includes this file before boot, together with
-<linux/lz4.h>, so LZ4_streamDecode_t becomes incomplete as upstream
-declares it, and LZ4_MEM_DECOMPRESS (32) replaces the
-LZ4_STREAMDECODESIZE macros. LZ4_COMPRESSBOUND is defined by both
-headers and gets a guard; the LZ4_compressBound() wrapper goes, as
-lib/decompress_unlz4.c now uses the macro.
+The types are incomplete now, so it can. Two prototype lists for one
+ABI is a drift hazard: the entry points were built against one and their
+callers against the other, so no compiler ever saw both, and MODVERSIONS
+would not catch a mismatch either, since it hashes the exporter's view
+only. Now there is one list.
 
-LZ4_decompress_safe_partial() on a truncated block can now return the
-bytes decoded so far rather than an error, depending on where the cut
-falls; the kernel-doc says so.
-
-erofs decompresses a pcluster in place when the slack after the output
-is at least LZ4_DECOMPRESS_INPLACE_MARGIN(compressed size). The fork
-overshoots its output by at most 8 bytes, but the vendored decoder
-copies matches in 64-byte steps and needs upstream's margin of
-(compressedSize >> 8) + 65, which upstream/lz4.h has since the margin
-patch earlier in this series. <linux/lz4.h> still says + 32 for erofs;
-give it upstream's definition, which also keeps the two headers
-compatible where lib/lz4's objects see both.
-
-This retires six local patches:
-
-commit 8cb5d7482810 ("lib/lz4: make arrays static const, reduces object code size")
-  upstream 75fb878a9019 ("decompress_generic: Add fastpath for small offsets"), v1.9.0
-commit b1a3e75e466d ("lz4: fix kernel decompression speed")
-  upstream fe2a1b3707d5 ("Call LZ4_memcpy() instead of memcpy()"), v1.9.3
-commit 89b158635ad7 ("lib/lz4: explicitly support in-place decompression")
-  upstream 33cb8518ac38 ("decompress: changed final memcpy() into memmove()"), v1.9.2
-commit 7fde9d6e839d ("lz4_decompress: declare LZ4_decompress_safe_withPrefix64k static")
-  LZ4LIB_VISIBILITY in lz4_deps.h, which makes every upstream entry point static
-commit eafc0a02391b ("lz4: fix LZ4_decompress_safe_partial read out of bound")
-  upstream c5d6f8a8be39 ("fix #783"), v1.9.3
-commit 2d8867f3e083 ("lib: make LZ4_decompress_safe_forceExtDict() static")
-  the static forward declaration in lz4_deps.h
+It also puts the public constants in scope of the entry points, so the
+size assertions can name them, and the HC entry points can size states
+by lz4hc_mem_compress(), the helper their callers allocate by, with
+LZ4HC_MEM_COMPRESS_OPT and LZ4HC_OPT_MIN_CLEVEL static_asserted against
+upstream's LZ4_STREAMHC_EXTSIZE and LZ4HC_CLEVEL_OPT_MIN.
 
 Signed-off-by: Michal Wilczynski <m.wilczynski@samsung.com>
 ---
- include/linux/lz4.h      |  69 +++--
- lib/decompress_unlz4.c   |   4 +-
- lib/lz4/lz4_decompress.c | 640 ++++-------------------------------------------
- lib/lz4/lz4defs.h        | 247 ------------------
- 4 files changed, 77 insertions(+), 883 deletions(-)
+ lib/lz4/lz4_compress.c   |  2 +-
+ lib/lz4/lz4_decompress.c |  2 +-
+ lib/lz4/lz4_kernel_api.h | 64 +++---------------------------------------------
+ lib/lz4/lz4hc_compress.c | 18 +++++---------
+ 4 files changed, 12 insertions(+), 74 deletions(-)
 
-diff --git a/include/linux/lz4.h b/include/linux/lz4.h
-index 8de477840342ed15572c8374eaf4520eccc27412..a883de256204fa72f6765a1388261f1d7f37e9dc 100644
---- a/include/linux/lz4.h
-+++ b/include/linux/lz4.h
-@@ -48,10 +48,16 @@
-  *	CONSTANTS
-  **************************************************************************/
- #define LZ4_MAX_INPUT_SIZE	0x7E000000 /* 2 113 929 216 bytes */
-+
-+/* Upstream's lz4.h defines the same macro, and lib/lz4's entry points and
-+ * the pre-boot lib/decompress_unlz4.c see both headers.
-+ */
-+#ifndef LZ4_COMPRESSBOUND
- #define LZ4_COMPRESSBOUND(isize)	(\
- 	(unsigned int)(isize) > (unsigned int)LZ4_MAX_INPUT_SIZE \
- 	? 0 \
- 	: (isize) + ((isize)/255) + 16)
-+#endif
+diff --git a/lib/lz4/lz4_compress.c b/lib/lz4/lz4_compress.c
+index 941e32a19ac972aef543c9a03b447a8a98bf5215..3e272584ea0c905b48b6bf0b7e77acfbad131bd1 100644
+--- a/lib/lz4/lz4_compress.c
++++ b/lib/lz4/lz4_compress.c
+@@ -30,7 +30,7 @@
  
- #define LZ4_ACCELERATION_DEFAULT 1
+ /* Catch any divergence from upstream's layout at build time. */
+ static_assert(sizeof(LZ4_stream_t) == LZ4_STREAM_MINSIZE);
+-static_assert(LZ4_STREAM_MINSIZE == 16416); /* LZ4_MEM_COMPRESS */
++static_assert(LZ4_STREAM_MINSIZE == LZ4_MEM_COMPRESS);
  
-@@ -65,12 +71,8 @@
- #define LZ4HC_OPT_MIN_CLEVEL			10
- 
- /*-************************************************************************
-- *	STREAMING CONSTANTS AND STRUCTURES
-+ *	STREAMING STRUCTURES
-  **************************************************************************/
--#define LZ4_STREAMDECODESIZE_U64	4
--#define LZ4_STREAMDECODESIZE		 (LZ4_STREAMDECODESIZE_U64 * \
--	sizeof(unsigned long long))
--
- /*
-  * LZ4_stream_t - an LZ4 stream.  Incomplete: lib/lz4 owns the layout.
-  * Allocate LZ4_MEM_COMPRESS bytes and cast, do not sizeof().
-@@ -84,21 +86,11 @@ typedef union LZ4_stream_u LZ4_stream_t;
- typedef union LZ4_streamHC_u LZ4_streamHC_t;
- 
- /*
-- * LZ4_streamDecode_t - information structure to track an
-- *	LZ4 stream during decompression.
-- *
-- * init this structure using LZ4_setStreamDecode (or memset()) before first use
-+ * LZ4_streamDecode_t - an LZ4 stream during decompression.  Incomplete:
-+ * lib/lz4 owns the layout.  Allocate LZ4_MEM_DECOMPRESS bytes and cast, do
-+ * not sizeof().  Init with LZ4_setStreamDecode() (or zero it) before use.
-  */
--typedef struct {
--	const uint8_t *externalDict;
--	size_t extDictSize;
--	const uint8_t *prefixEnd;
--	size_t prefixSize;
--} LZ4_streamDecode_t_internal;
--typedef union {
--	unsigned long long table[LZ4_STREAMDECODESIZE_U64];
--	LZ4_streamDecode_t_internal internal_donotuse;
--} LZ4_streamDecode_t;
-+typedef union LZ4_streamDecode_u LZ4_streamDecode_t;
- 
- /*-************************************************************************
-  *	SIZE OF STATE
-@@ -111,6 +103,7 @@ typedef union {
- #define LZ4_MEM_COMPRESS	16416
- #define LZ4HC_MEM_COMPRESS	262200
- #define LZ4HC_MEM_COMPRESS_OPT	327784	/* with the optimal parser's workspace */
-+#define LZ4_MEM_DECOMPRESS	32
- 
- /**
-  * lz4hc_mem_compress() - size of an LZ4HC state for a compression level
-@@ -133,18 +126,6 @@ static inline size_t lz4hc_mem_compress(int compressionLevel)
-  *	Compression Functions
-  **************************************************************************/
- 
--/**
-- * LZ4_compressBound() - Max. output size in worst case szenarios
-- * @isize: Size of the input data
-- *
-- * Return: Max. size LZ4 may output in a "worst case" szenario
-- * (data not compressible)
-- */
--static inline int LZ4_compressBound(size_t isize)
--{
--	return LZ4_COMPRESSBOUND(isize);
--}
--
- /**
-  * LZ4_compress_default() - Compress data from source to dest
-  * @source: source address of the original data
-@@ -158,7 +139,7 @@ static inline int LZ4_compressBound(size_t isize)
-  * Compresses 'sourceSize' bytes from buffer 'source'
-  * into already allocated 'dest' buffer of size 'maxOutputSize'.
-  * Compression is guaranteed to succeed if
-- * 'maxOutputSize' >= LZ4_compressBound(inputSize).
-+ * 'maxOutputSize' >= LZ4_COMPRESSBOUND(inputSize).
-  * It also runs faster, so it's a recommended setting.
-  * If the function cannot compress 'source' into a more limited 'dest' budget,
-  * compression stops *immediately*, and the function result is zero.
-@@ -250,7 +231,7 @@ int LZ4_decompress_safe(const char *source, char *dest, int compressedSize,
-  * @source: source address of the compressed data
-  * @dest: output buffer address of the decompressed data which must be
-  *	already allocated
-- * @compressedSize: is the precise full size of the compressed block.
-+ * @compressedSize: size of the compressed data at 'source'
-  * @targetOutputSize: the decompression operation will try
-  *	to stop as soon as 'targetOutputSize' has been reached
-  * @maxDecompressedSize: is the size of destination buffer
-@@ -265,8 +246,11 @@ int LZ4_decompress_safe(const char *source, char *dest, int compressedSize,
-  * It is therefore protected against malicious data packets.
-  *
-  * Return: the number of bytes decoded in the destination buffer
-- *	(necessarily <= maxDecompressedSize)
-- *	or a negative result in case of error
-+ *	(necessarily <= targetOutputSize and maxDecompressedSize)
-+ *	or a negative result in case of error.  For a block cut short the
-+ *	result is either the bytes decoded so far, below targetOutputSize,
-+ *	or an error, depending on where the cut falls; check it against the
-+ *	size you expect.
-  *
-  */
- int LZ4_decompress_safe_partial(const char *source, char *dest,
-@@ -292,7 +276,7 @@ int LZ4_decompress_safe_partial(const char *source, char *dest,
-  *
-  * Compress data from 'src' into 'dst', using the more powerful
-  * but slower "HC" algorithm. Compression is guaranteed to succeed if
-- * `dstCapacity >= LZ4_compressBound(srcSize)
-+ * 'dstCapacity' >= LZ4_COMPRESSBOUND(srcSize).
-  *
-  * Return : the number of bytes written into 'dst' or 0 if compression fails.
-  */
-@@ -357,7 +341,7 @@ int	LZ4_loadDictHC(LZ4_streamHC_t *streamHCPtr, const char *dictionary,
-  * (including initial dictionary when present) must remain accessible
-  * and unmodified during compression.
-  * 'dst' buffer should be sized to handle worst case scenarios, using
-- *  LZ4_compressBound(), to ensure operation success.
-+ *  LZ4_COMPRESSBOUND(), to ensure operation success.
-  *  If, for any reason, previous data blocks can't be preserved unmodified
-  *  in memory during next compression block,
-  *  you must save it to a safer memory space, using LZ4_saveDictHC().
-@@ -453,7 +437,7 @@ int LZ4_saveDict(LZ4_stream_t *streamPtr, char *safeBuffer, int dictSize);
-  * as dictionary to improve compression ratio.
-  * Important : Previous data blocks are assumed to still
-  * be present and unmodified !
-- * If maxDstSize >= LZ4_compressBound(srcSize),
-+ * If maxDstSize >= LZ4_COMPRESSBOUND(srcSize),
-  * compression is guaranteed to succeed, and runs faster.
-  *
-  * Return: Number of bytes written into buffer 'dst'  or 0 if compression fails
-@@ -539,7 +523,14 @@ int LZ4_decompress_safe_usingDict(const char *source, char *dest,
- 	int compressedSize, int maxDecompressedSize, const char *dictStart,
- 	int dictSize);
- 
--#define LZ4_DECOMPRESS_INPLACE_MARGIN(compressedSize)          (((compressedSize) >> 8) + 32)
-+/*
-+ * Slack needed after the decompressed data for LZ4_decompress_safe() to
-+ * decode in place, with the compressed data at the end of the buffer: the
-+ * fast decode loop copies matches in 64-byte steps.  Upstream's lz4.h,
-+ * which lib/lz4's objects also see, has the same definition.
-+ */
-+#define LZ4_DECOMPRESS_INPLACE_MARGIN(compressedSize)	\
-+	(((compressedSize) >> 8) + 65)
- 
- #ifndef LZ4_DISTANCE_MAX	/* history window size; can be user-defined at compile time */
- #define LZ4_DISTANCE_MAX 65535	/* set to maximum value by default */
-diff --git a/lib/decompress_unlz4.c b/lib/decompress_unlz4.c
-index fa8d0615dd290b1a93ceb1f4325f38400e5c9adc..f1e367f01d57eabb96e6156952423f25bef4bf00 100644
---- a/lib/decompress_unlz4.c
-+++ b/lib/decompress_unlz4.c
-@@ -69,7 +69,7 @@ STATIC inline int INIT unlz4(u8 *input, long in_len,
- 		error("NULL input pointer and missing fill function");
- 		goto exit_1;
- 	} else {
--		inp = large_malloc(LZ4_compressBound(uncomp_chunksize));
-+		inp = large_malloc(LZ4_COMPRESSBOUND(uncomp_chunksize));
- 		if (!inp) {
- 			error("Could not allocate input buffer");
- 			goto exit_1;
-@@ -144,7 +144,7 @@ STATIC inline int INIT unlz4(u8 *input, long in_len,
- 				goto exit_2;
- 			}
- 		} else {
--			if (chunksize > LZ4_compressBound(uncomp_chunksize)) {
-+			if (chunksize > LZ4_COMPRESSBOUND(uncomp_chunksize)) {
- 				error("chunk length is longer than allocated");
- 				goto exit_2;
- 			}
+ /* LZ4_initStream() returns NULL for a misaligned state, which
+  * LZ4_compress_fast_extState() dereferences and
 diff --git a/lib/lz4/lz4_decompress.c b/lib/lz4/lz4_decompress.c
-index f89b0e547f2156990c16770f69f89e0d8b46156d..60b57862a2e387aa89fa26f6f8e2b5485b5d9995 100644
+index 60b57862a2e387aa89fa26f6f8e2b5485b5d9995..5d68a6f59a62ddb3701dd3531cf606c05ef4e607 100644
 --- a/lib/lz4/lz4_decompress.c
 +++ b/lib/lz4/lz4_decompress.c
-@@ -1,626 +1,76 @@
-+// SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
- /*
-- * LZ4 - Fast LZ compression algorithm
-  * Copyright (C) 2011 - 2016, Yann Collet.
-- * BSD 2 - Clause License (http://www.opensource.org/licenses/bsd - license.php)
-- * Redistribution and use in source and binary forms, with or without
-- * modification, are permitted provided that the following conditions are
-- * met:
-- *	* Redistributions of source code must retain the above copyright
-- *	  notice, this list of conditions and the following disclaimer.
-- *	* Redistributions in binary form must reproduce the above
-- * copyright notice, this list of conditions and the following disclaimer
-- * in the documentation and/or other materials provided with the
-- * distribution.
-- * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
-- * "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
-- * LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
-- * A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
-- * OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
-- * SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
-- * LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
-- * DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
-- * THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
-- * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
-- * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-- * You can contact the author at :
-- *	- LZ4 homepage : http://www.lz4.org
-- *	- LZ4 source repository : https://github.com/lz4/lz4
-+ * Copyright (C) 2016, Sven Schmidt <4sschmid@informatik.uni-hamburg.de>
-+ * Copyright (c) 2026 Samsung Electronics Co., Ltd.
-+ * Author: Michal Wilczynski <m.wilczynski@samsung.com>
-  *
-- *	Changed for kernel usage by:
-- *	Sven Schmidt <4sschmid@informatik.uni-hamburg.de>
-+ * LZ4 decompressor -- kernel entry points
-+ *
-+ * The decompressor is upstream's, in the verbatim lz4.c included below.  The
-+ * API is signature-compatible, so every export is a plain forwarder.  This
-+ * file is also included by lib/decompress_unlz4.c for the pre-boot
-+ * decompressor, which defines STATIC.
-  */
- 
--/*-************************************
-- *	Dependencies
-- **************************************/
--#include "lz4defs.h"
--#include <linux/init.h>
--#include <linux/module.h>
--#include <linux/kernel.h>
--#include <linux/unaligned.h>
-+#include "lz4_deps.h"
-+#include "upstream/lz4.c"
- 
--/*-*****************************
-- *	Decompression functions
-- *******************************/
-+/* Upstream's short helper macros; MIN and MAX clash with <linux/minmax.h>. */
-+#undef MIN
-+#undef MAX
-+#undef KB
-+#undef MB
-+#undef GB
- 
--#define DEBUGLOG(l, ...) {}	/* disabled */
-+#include "lz4_kernel_api.h"
- 
--#ifndef assert
--#define assert(condition) ((void)0)
-+#ifndef STATIC
-+#include <linux/export.h>
-+#include <linux/module.h>
+@@ -31,7 +31,7 @@
  #endif
  
--/*
-- * LZ4_decompress_generic() :
-- * This generic decompression function covers all use cases.
-- * It shall be instantiated several times, using different sets of directives.
-- * Note that it is important for performance that this function really get inlined,
-- * in order to remove useless branches during compilation optimization.
-- */
--static FORCE_INLINE int LZ4_decompress_generic(
--	 const char * const src,
--	 char * const dst,
--	 int srcSize,
--		/*
--		 * If endOnInput == endOnInputSize,
--		 * this value is `dstCapacity`
--		 */
--	 int outputSize,
--	 /* endOnOutputSize, endOnInputSize */
--	 endCondition_directive endOnInput,
--	 /* full, partial */
--	 earlyEnd_directive partialDecoding,
--	 /* noDict, withPrefix64k, usingExtDict */
--	 dict_directive dict,
--	 /* always <= dst, == dst when no prefix */
--	 const BYTE * const lowPrefix,
--	 /* only if dict == usingExtDict */
--	 const BYTE * const dictStart,
--	 /* note : = 0 if noDict */
--	 const size_t dictSize
--	 )
--{
--	const BYTE *ip = (const BYTE *) src;
--	const BYTE * const iend = ip + srcSize;
--
--	BYTE *op = (BYTE *) dst;
--	BYTE * const oend = op + outputSize;
--	BYTE *cpy;
--
--	const BYTE * const dictEnd = (const BYTE *)dictStart + dictSize;
--	static const unsigned int inc32table[8] = {0, 1, 2, 1, 0, 4, 4, 4};
--	static const int dec64table[8] = {0, 0, 0, -1, -4, 1, 2, 3};
--
--	const int safeDecode = (endOnInput == endOnInputSize);
--	const int checkOffset = ((safeDecode) && (dictSize < (int)(64 * KB)));
--
--	/* Set up the "end" pointers for the shortcut. */
--	const BYTE *const shortiend = iend -
--		(endOnInput ? 14 : 8) /*maxLL*/ - 2 /*offset*/;
--	const BYTE *const shortoend = oend -
--		(endOnInput ? 14 : 8) /*maxLL*/ - 18 /*maxML*/;
--
--	DEBUGLOG(5, "%s (srcSize:%i, dstSize:%i)", __func__,
--		 srcSize, outputSize);
--
--	/* Special cases */
--	assert(lowPrefix <= op);
--	assert(src != NULL);
--
--	/* Empty output buffer */
--	if ((endOnInput) && (unlikely(outputSize == 0)))
--		return ((srcSize == 1) && (*ip == 0)) ? 0 : -1;
--
--	if ((!endOnInput) && (unlikely(outputSize == 0)))
--		return (*ip == 0 ? 1 : -1);
--
--	if ((endOnInput) && unlikely(srcSize == 0))
--		return -1;
--
--	/* Main Loop : decode sequences */
--	while (1) {
--		size_t length;
--		const BYTE *match;
--		size_t offset;
--
--		/* get literal length */
--		unsigned int const token = *ip++;
--		length = token>>ML_BITS;
--
--		/* ip < iend before the increment */
--		assert(!endOnInput || ip <= iend);
--
--		/*
--		 * A two-stage shortcut for the most common case:
--		 * 1) If the literal length is 0..14, and there is enough
--		 * space, enter the shortcut and copy 16 bytes on behalf
--		 * of the literals (in the fast mode, only 8 bytes can be
--		 * safely copied this way).
--		 * 2) Further if the match length is 4..18, copy 18 bytes
--		 * in a similar manner; but we ensure that there's enough
--		 * space in the output for those 18 bytes earlier, upon
--		 * entering the shortcut (in other words, there is a
--		 * combined check for both stages).
--		 *
--		 * The & in the likely() below is intentionally not && so that
--		 * some compilers can produce better parallelized runtime code
--		 */
--		if ((endOnInput ? length != RUN_MASK : length <= 8)
--		   /*
--		    * strictly "less than" on input, to re-enter
--		    * the loop with at least one byte
--		    */
--		   && likely((endOnInput ? ip < shortiend : 1) &
--			     (op <= shortoend))) {
--			/* Copy the literals */
--			LZ4_memcpy(op, ip, endOnInput ? 16 : 8);
--			op += length; ip += length;
--
--			/*
--			 * The second stage:
--			 * prepare for match copying, decode full info.
--			 * If it doesn't work out, the info won't be wasted.
--			 */
--			length = token & ML_MASK; /* match length */
--			offset = LZ4_readLE16(ip);
--			ip += 2;
--			match = op - offset;
--			assert(match <= op); /* check overflow */
--
--			/* Do not deal with overlapping matches. */
--			if ((length != ML_MASK) &&
--			    (offset >= 8) &&
--			    (dict == withPrefix64k || match >= lowPrefix)) {
--				/* Copy the match. */
--				LZ4_memcpy(op + 0, match + 0, 8);
--				LZ4_memcpy(op + 8, match + 8, 8);
--				LZ4_memcpy(op + 16, match + 16, 2);
--				op += length + MINMATCH;
--				/* Both stages worked, load the next token. */
--				continue;
--			}
--
--			/*
--			 * The second stage didn't work out, but the info
--			 * is ready. Propel it right to the point of match
--			 * copying.
--			 */
--			goto _copy_match;
--		}
--
--		/* decode literal length */
--		if (length == RUN_MASK) {
--			unsigned int s;
--
--			if (unlikely(endOnInput ? ip >= iend - RUN_MASK : 0)) {
--				/* overflow detection */
--				goto _output_error;
--			}
--			do {
--				s = *ip++;
--				length += s;
--			} while (likely(endOnInput
--				? ip < iend - RUN_MASK
--				: 1) & (s == 255));
--
--			if ((safeDecode)
--			    && unlikely((uptrval)(op) +
--					length < (uptrval)(op))) {
--				/* overflow detection */
--				goto _output_error;
--			}
--			if ((safeDecode)
--			    && unlikely((uptrval)(ip) +
--					length < (uptrval)(ip))) {
--				/* overflow detection */
--				goto _output_error;
--			}
--		}
--
--		/* copy literals */
--		cpy = op + length;
--		LZ4_STATIC_ASSERT(MFLIMIT >= WILDCOPYLENGTH);
--
--		if (((endOnInput) && ((cpy > oend - MFLIMIT)
--			|| (ip + length > iend - (2 + 1 + LASTLITERALS))))
--			|| ((!endOnInput) && (cpy > oend - WILDCOPYLENGTH))) {
--			if (partialDecoding) {
--				if (cpy > oend) {
--					/*
--					 * Partial decoding :
--					 * stop in the middle of literal segment
--					 */
--					cpy = oend;
--					length = oend - op;
--				}
--				if ((endOnInput)
--					&& (ip + length > iend)) {
--					/*
--					 * Error :
--					 * read attempt beyond
--					 * end of input buffer
--					 */
--					goto _output_error;
--				}
--			} else {
--				if ((!endOnInput)
--					&& (cpy != oend)) {
--					/*
--					 * Error :
--					 * block decoding must
--					 * stop exactly there
--					 */
--					goto _output_error;
--				}
--				if ((endOnInput)
--					&& ((ip + length != iend)
--					|| (cpy > oend))) {
--					/*
--					 * Error :
--					 * input must be consumed
--					 */
--					goto _output_error;
--				}
--			}
--
--			/*
--			 * supports overlapping memory regions; only matters
--			 * for in-place decompression scenarios
--			 */
--			LZ4_memmove(op, ip, length);
--			ip += length;
--			op += length;
--
--			/* Necessarily EOF when !partialDecoding.
--			 * When partialDecoding, it is EOF if we've either
--			 * filled the output buffer or
--			 * can't proceed with reading an offset for following match.
--			 */
--			if (!partialDecoding || (cpy == oend) || (ip >= (iend - 2)))
--				break;
--		} else {
--			/* may overwrite up to WILDCOPYLENGTH beyond cpy */
--			LZ4_wildCopy(op, ip, cpy);
--			ip += length;
--			op = cpy;
--		}
--
--		/* get offset */
--		offset = LZ4_readLE16(ip);
--		ip += 2;
--		match = op - offset;
--
--		/* get matchlength */
--		length = token & ML_MASK;
--
--_copy_match:
--		if ((checkOffset) && (unlikely(match + dictSize < lowPrefix))) {
--			/* Error : offset outside buffers */
--			goto _output_error;
--		}
--
--		/* costs ~1%; silence an msan warning when offset == 0 */
--		/*
--		 * note : when partialDecoding, there is no guarantee that
--		 * at least 4 bytes remain available in output buffer
--		 */
--		if (!partialDecoding) {
--			assert(oend > op);
--			assert(oend - op >= 4);
--
--			LZ4_write32(op, (U32)offset);
--		}
--
--		if (length == ML_MASK) {
--			unsigned int s;
--
--			do {
--				s = *ip++;
--
--				if ((endOnInput) && (ip > iend - LASTLITERALS))
--					goto _output_error;
--
--				length += s;
--			} while (s == 255);
-+static_assert(sizeof(LZ4_streamDecode_t) == LZ4_STREAMDECODE_MINSIZE);
-+static_assert(LZ4_STREAMDECODE_MINSIZE == 32); /* LZ4_MEM_DECOMPRESS */
+ static_assert(sizeof(LZ4_streamDecode_t) == LZ4_STREAMDECODE_MINSIZE);
+-static_assert(LZ4_STREAMDECODE_MINSIZE == 32); /* LZ4_MEM_DECOMPRESS */
++static_assert(LZ4_STREAMDECODE_MINSIZE == LZ4_MEM_DECOMPRESS);
  
--			if ((safeDecode)
--				&& unlikely(
--					(uptrval)(op) + length < (uptrval)op)) {
--				/* overflow detection */
--				goto _output_error;
--			}
--		}
--
--		length += MINMATCH;
--
--		/* match starting within external dictionary */
--		if ((dict == usingExtDict) && (match < lowPrefix)) {
--			if (unlikely(op + length > oend - LASTLITERALS)) {
--				/* doesn't respect parsing restriction */
--				if (!partialDecoding)
--					goto _output_error;
--				length = min(length, (size_t)(oend - op));
--			}
--
--			if (length <= (size_t)(lowPrefix - match)) {
--				/*
--				 * match fits entirely within external
--				 * dictionary : just copy
--				 */
--				memmove(op, dictEnd - (lowPrefix - match),
--					length);
--				op += length;
--			} else {
--				/*
--				 * match stretches into both external
--				 * dictionary and current block
--				 */
--				size_t const copySize = (size_t)(lowPrefix - match);
--				size_t const restSize = length - copySize;
--
--				LZ4_memcpy(op, dictEnd - copySize, copySize);
--				op += copySize;
--				if (restSize > (size_t)(op - lowPrefix)) {
--					/* overlap copy */
--					BYTE * const endOfMatch = op + restSize;
--					const BYTE *copyFrom = lowPrefix;
--
--					while (op < endOfMatch)
--						*op++ = *copyFrom++;
--				} else {
--					LZ4_memcpy(op, lowPrefix, restSize);
--					op += restSize;
--				}
--			}
--			continue;
--		}
--
--		/* copy match within block */
--		cpy = op + length;
--
--		/*
--		 * partialDecoding :
--		 * may not respect endBlock parsing restrictions
--		 */
--		assert(op <= oend);
--		if (partialDecoding &&
--		    (cpy > oend - MATCH_SAFEGUARD_DISTANCE)) {
--			size_t const mlen = min(length, (size_t)(oend - op));
--			const BYTE * const matchEnd = match + mlen;
--			BYTE * const copyEnd = op + mlen;
--
--			if (matchEnd > op) {
--				/* overlap copy */
--				while (op < copyEnd)
--					*op++ = *match++;
--			} else {
--				LZ4_memcpy(op, match, mlen);
--			}
--			op = copyEnd;
--			if (op == oend)
--				break;
--			continue;
--		}
--
--		if (unlikely(offset < 8)) {
--			op[0] = match[0];
--			op[1] = match[1];
--			op[2] = match[2];
--			op[3] = match[3];
--			match += inc32table[offset];
--			LZ4_memcpy(op + 4, match, 4);
--			match -= dec64table[offset];
--		} else {
--			LZ4_copy8(op, match);
--			match += 8;
--		}
--
--		op += 8;
--
--		if (unlikely(cpy > oend - MATCH_SAFEGUARD_DISTANCE)) {
--			BYTE * const oCopyLimit = oend - (WILDCOPYLENGTH - 1);
--
--			if (cpy > oend - LASTLITERALS) {
--				/*
--				 * Error : last LASTLITERALS bytes
--				 * must be literals (uncompressed)
--				 */
--				goto _output_error;
--			}
--
--			if (op < oCopyLimit) {
--				LZ4_wildCopy(op, match, oCopyLimit);
--				match += oCopyLimit - op;
--				op = oCopyLimit;
--			}
--			while (op < cpy)
--				*op++ = *match++;
--		} else {
--			LZ4_copy8(op, match);
--			if (length > 16)
--				LZ4_wildCopy(op + 8, match + 8, cpy);
--		}
--		op = cpy; /* wildcopy correction */
--	}
--
--	/* end of decoding */
--	if (endOnInput) {
--		/* Nb of output bytes decoded */
--		return (int) (((char *)op) - dst);
--	} else {
--		/* Nb of input bytes read */
--		return (int) (((const char *)ip) - src);
--	}
--
--	/* Overflow error detected */
--_output_error:
--	return (int) (-(((const char *)ip) - src)) - 1;
--}
--
--int LZ4_decompress_safe(const char *source, char *dest,
--	int compressedSize, int maxDecompressedSize)
--{
--	return LZ4_decompress_generic(source, dest,
--				      compressedSize, maxDecompressedSize,
--				      endOnInputSize, decode_full_block,
--				      noDict, (BYTE *)dest, NULL, 0);
--}
--
--int LZ4_decompress_safe_partial(const char *src, char *dst,
--	int compressedSize, int targetOutputSize, int dstCapacity)
--{
--	dstCapacity = min(targetOutputSize, dstCapacity);
--	return LZ4_decompress_generic(src, dst, compressedSize, dstCapacity,
--				      endOnInputSize, partial_decode,
--				      noDict, (BYTE *)dst, NULL, 0);
--}
--
--/* ===== Instantiate a few more decoding cases, used more than once. ===== */
--
--static int LZ4_decompress_safe_withPrefix64k(const char *source, char *dest,
--				      int compressedSize, int maxOutputSize)
-+int LZ4_decompress_safe(const char *source, char *dest, int compressedSize,
-+			int maxDecompressedSize)
- {
--	return LZ4_decompress_generic(source, dest,
--				      compressedSize, maxOutputSize,
--				      endOnInputSize, decode_full_block,
--				      withPrefix64k,
--				      (BYTE *)dest - 64 * KB, NULL, 0);
-+	return __lz4_decompress_safe(source, dest, compressedSize,
-+				     maxDecompressedSize);
- }
- 
--static int LZ4_decompress_safe_withSmallPrefix(const char *source, char *dest,
--					       int compressedSize,
--					       int maxOutputSize,
--					       size_t prefixSize)
-+int LZ4_decompress_safe_partial(const char *source, char *dest,
-+				int compressedSize, int targetOutputSize,
-+				int maxDecompressedSize)
- {
--	return LZ4_decompress_generic(source, dest,
--				      compressedSize, maxOutputSize,
--				      endOnInputSize, decode_full_block,
--				      noDict,
--				      (BYTE *)dest - prefixSize, NULL, 0);
-+	return __lz4_decompress_safe_partial(source, dest, compressedSize,
-+					     targetOutputSize,
-+					     maxDecompressedSize);
- }
- 
--static int LZ4_decompress_safe_forceExtDict(const char *source, char *dest,
--					    int compressedSize, int maxOutputSize,
--					    const void *dictStart, size_t dictSize)
--{
--	return LZ4_decompress_generic(source, dest,
--				      compressedSize, maxOutputSize,
--				      endOnInputSize, decode_full_block,
--				      usingExtDict, (BYTE *)dest,
--				      (const BYTE *)dictStart, dictSize);
--}
--
--/*
-- * The "double dictionary" mode, for use with e.g. ring buffers: the first part
-- * of the dictionary is passed as prefix, and the second via dictStart + dictSize.
-- * These routines are used only once, in LZ4_decompress_*_continue().
-- */
--static FORCE_INLINE
--int LZ4_decompress_safe_doubleDict(const char *source, char *dest,
--				   int compressedSize, int maxOutputSize,
--				   size_t prefixSize,
--				   const void *dictStart, size_t dictSize)
--{
--	return LZ4_decompress_generic(source, dest,
--				      compressedSize, maxOutputSize,
--				      endOnInputSize, decode_full_block,
--				      usingExtDict, (BYTE *)dest - prefixSize,
--				      (const BYTE *)dictStart, dictSize);
--}
--
--/* ===== streaming decompression functions ===== */
--
- int LZ4_setStreamDecode(LZ4_streamDecode_t *LZ4_streamDecode,
--	const char *dictionary, int dictSize)
-+			const char *dictionary, int dictSize)
- {
--	LZ4_streamDecode_t_internal *lz4sd =
--		&LZ4_streamDecode->internal_donotuse;
--
--	lz4sd->prefixSize = (size_t) dictSize;
--	lz4sd->prefixEnd = (const BYTE *) dictionary + dictSize;
--	lz4sd->externalDict = NULL;
--	lz4sd->extDictSize	= 0;
--	return 1;
-+	return __lz4_setStreamDecode(LZ4_streamDecode, dictionary, dictSize);
- }
- 
--/*
-- * *_continue() :
-- * These decoding functions allow decompression of multiple blocks
-- * in "streaming" mode.
-- * Previously decoded blocks must still be available at the memory
-- * position where they were decoded.
-- * If it's not possible, save the relevant part of
-- * decoded data into a safe buffer,
-- * and indicate where it stands using LZ4_setStreamDecode()
-- */
- int LZ4_decompress_safe_continue(LZ4_streamDecode_t *LZ4_streamDecode,
--	const char *source, char *dest, int compressedSize, int maxOutputSize)
-+				 const char *source, char *dest,
-+				 int compressedSize, int maxDecompressedSize)
- {
--	LZ4_streamDecode_t_internal *lz4sd =
--		&LZ4_streamDecode->internal_donotuse;
--	int result;
--
--	if (lz4sd->prefixSize == 0) {
--		/* The first call, no dictionary yet. */
--		assert(lz4sd->extDictSize == 0);
--		result = LZ4_decompress_safe(source, dest,
--			compressedSize, maxOutputSize);
--		if (result <= 0)
--			return result;
--		lz4sd->prefixSize = result;
--		lz4sd->prefixEnd = (BYTE *)dest + result;
--	} else if (lz4sd->prefixEnd == (BYTE *)dest) {
--		/* They're rolling the current segment. */
--		if (lz4sd->prefixSize >= 64 * KB - 1)
--			result = LZ4_decompress_safe_withPrefix64k(source, dest,
--				compressedSize, maxOutputSize);
--		else if (lz4sd->extDictSize == 0)
--			result = LZ4_decompress_safe_withSmallPrefix(source,
--				dest, compressedSize, maxOutputSize,
--				lz4sd->prefixSize);
--		else
--			result = LZ4_decompress_safe_doubleDict(source, dest,
--				compressedSize, maxOutputSize,
--				lz4sd->prefixSize,
--				lz4sd->externalDict, lz4sd->extDictSize);
--		if (result <= 0)
--			return result;
--		lz4sd->prefixSize += result;
--		lz4sd->prefixEnd  += result;
--	} else {
--		/*
--		 * The buffer wraps around, or they're
--		 * switching to another buffer.
--		 */
--		lz4sd->extDictSize = lz4sd->prefixSize;
--		lz4sd->externalDict = lz4sd->prefixEnd - lz4sd->extDictSize;
--		result = LZ4_decompress_safe_forceExtDict(source, dest,
--			compressedSize, maxOutputSize,
--			lz4sd->externalDict, lz4sd->extDictSize);
--		if (result <= 0)
--			return result;
--		lz4sd->prefixSize = result;
--		lz4sd->prefixEnd  = (BYTE *)dest + result;
--	}
--
--	return result;
-+	return __lz4_decompress_safe_continue(LZ4_streamDecode, source, dest,
-+					      compressedSize,
-+					      maxDecompressedSize);
- }
- 
- int LZ4_decompress_safe_usingDict(const char *source, char *dest,
--				  int compressedSize, int maxOutputSize,
-+				  int compressedSize, int maxDecompressedSize,
- 				  const char *dictStart, int dictSize)
- {
--	if (dictSize == 0)
--		return LZ4_decompress_safe(source, dest,
--					   compressedSize, maxOutputSize);
--	if (dictStart+dictSize == dest) {
--		if (dictSize >= 64 * KB - 1)
--			return LZ4_decompress_safe_withPrefix64k(source, dest,
--				compressedSize, maxOutputSize);
--		return LZ4_decompress_safe_withSmallPrefix(source, dest,
--			compressedSize, maxOutputSize, dictSize);
--	}
--	return LZ4_decompress_safe_forceExtDict(source, dest,
--		compressedSize, maxOutputSize, dictStart, dictSize);
-+	return __lz4_decompress_safe_usingDict(source, dest, compressedSize,
-+					       maxDecompressedSize, dictStart,
-+					       dictSize);
- }
- 
- #ifndef STATIC
-diff --git a/lib/lz4/lz4defs.h b/lib/lz4/lz4defs.h
-deleted file mode 100644
-index 17277ec16919f3a554afc7d91ad515c493d745ca..0000000000000000000000000000000000000000
---- a/lib/lz4/lz4defs.h
-+++ /dev/null
-@@ -1,247 +0,0 @@
--#ifndef __LZ4DEFS_H__
--#define __LZ4DEFS_H__
--
--/*
-- * lz4defs.h -- common and architecture specific defines for the kernel usage
--
-- * LZ4 - Fast LZ compression algorithm
-- * Copyright (C) 2011-2016, Yann Collet.
-- * BSD 2-Clause License (http://www.opensource.org/licenses/bsd-license.php)
-- * Redistribution and use in source and binary forms, with or without
-- * modification, are permitted provided that the following conditions are
-- * met:
-- *	* Redistributions of source code must retain the above copyright
-- *	  notice, this list of conditions and the following disclaimer.
-- *	* Redistributions in binary form must reproduce the above
-- * copyright notice, this list of conditions and the following disclaimer
-- * in the documentation and/or other materials provided with the
-- * distribution.
-- * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
-- * "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
-- * LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
-- * A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
-- * OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
-- * SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
-- * LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
-- * DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
-- * THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
-- * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
-- * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-- * You can contact the author at :
-- *	- LZ4 homepage : http://www.lz4.org
-- *	- LZ4 source repository : https://github.com/lz4/lz4
+ int LZ4_decompress_safe(const char *source, char *dest, int compressedSize,
+ 			int maxDecompressedSize)
+diff --git a/lib/lz4/lz4_kernel_api.h b/lib/lz4/lz4_kernel_api.h
+index de75e5d976eb9dd318da5318a26b91d7aed81042..43605a0e4d7f543662af83251184968f0d1b70dd 100644
+--- a/lib/lz4/lz4_kernel_api.h
++++ b/lib/lz4/lz4_kernel_api.h
+@@ -3,19 +3,10 @@
+  * Copyright (c) 2026 Samsung Electronics Co., Ltd.
+  * Author: Michal Wilczynski <m.wilczynski@samsung.com>
+  *
+- * lz4_kernel_api.h -- the LZ4 API this directory exports
++ * lz4_kernel_api.h -- hand the LZ4 names back to the kernel
+  *
+- * lz4_deps.h renames upstream's entry points to __lz4_* so that the kernel's
+- * own definitions can use the real names; this header undoes that renaming
+- * and the optimize() override, and declares what lib/lz4 exports.
 - *
-- *	Changed for kernel usage by:
-- *	Sven Schmidt <4sschmid@informatik.uni-hamburg.de>
-- */
--
--#include <linux/unaligned.h>
--
--#include <linux/bitops.h>
--#include <linux/string.h>	 /* memset, memcpy */
--#include <linux/lz4.h>
--
--#define FORCE_INLINE __always_inline
--
--/*-************************************
-- *	Basic Types
-- **************************************/
--#include <linux/types.h>
--
--typedef	uint8_t BYTE;
--typedef uint16_t U16;
--typedef uint32_t U32;
--typedef	int32_t S32;
--typedef uint64_t U64;
--typedef uintptr_t uptrval;
--
--/*-************************************
-- *	Architecture specifics
-- **************************************/
--#if defined(CONFIG_64BIT)
--#define LZ4_ARCH64 1
--#else
--#define LZ4_ARCH64 0
--#endif
--
--#if defined(__LITTLE_ENDIAN)
--#define LZ4_LITTLE_ENDIAN 1
--#else
--#define LZ4_LITTLE_ENDIAN 0
--#endif
--
--/*-************************************
-- *	Constants
-- **************************************/
--#define MINMATCH 4
--
--#define WILDCOPYLENGTH 8
--#define LASTLITERALS 5
--#define MFLIMIT (WILDCOPYLENGTH + MINMATCH)
+- * The same functions are declared to callers in <linux/lz4.h>, in terms of
+- * opaque stream types.  We cannot include that header here -- it and
+- * upstream's lz4.h describe the same library and collide -- so the
+- * declarations are repeated, expressed in upstream's own types.  Keep the two
+- * in step; <linux/lz4.h> is the one callers compile against.
+- *
+- * Include after upstream/lz4.c or upstream/lz4hc.c.
++ * Undo lz4_deps.h's renaming and its optimize() override, and pull in
++ * <linux/lz4.h>.  Include after upstream/lz4.c or upstream/lz4hc.c.
+  */
+ 
+ #undef LZ4_compress_fast
+@@ -40,51 +31,4 @@
+ 
+ #undef optimize
+ 
 -/*
-- * ensure it's possible to write 2 x wildcopyLength
-- * without overflowing output buffer
+- * The objects that do not build lz4hc.c never see this type, and it is only
+- * ever used through a pointer here.  Upstream declares it the same way.
 - */
--#define MATCH_SAFEGUARD_DISTANCE  ((2 * WILDCOPYLENGTH) - MINMATCH)
+-typedef union LZ4_streamHC_u LZ4_streamHC_t;
 -
--/* Increase this value ==> compression run slower on incompressible data */
--#define LZ4_SKIPTRIGGER 6
+-/* Compression.  wrkmem is LZ4_MEM_COMPRESS bytes, supplied by the caller. */
+-int LZ4_compress_default(const char *source, char *dest, int inputSize,
+-			 int maxOutputSize, void *wrkmem);
+-int LZ4_compress_fast(const char *source, char *dest, int inputSize,
+-		      int maxOutputSize, int acceleration, void *wrkmem);
+-int LZ4_compress_destSize(const char *source, char *dest, int *sourceSizePtr,
+-			  int targetDestSize, void *wrkmem);
 -
--#define HASH_UNIT sizeof(size_t)
+-/* Streaming compression. */
+-void LZ4_resetStream(LZ4_stream_t *LZ4_stream);
+-int LZ4_loadDict(LZ4_stream_t *streamPtr, const char *dictionary,
+-		 int dictSize);
+-int LZ4_saveDict(LZ4_stream_t *streamPtr, char *safeBuffer, int dictSize);
+-int LZ4_compress_fast_continue(LZ4_stream_t *streamPtr, const char *src,
+-			       char *dst, int srcSize, int maxDstSize,
+-			       int acceleration);
 -
--#define KB (1 << 10)
--#define MB (1 << 20)
--#define GB (1U << 30)
+-/* Decompression. */
+-int LZ4_decompress_safe(const char *source, char *dest, int compressedSize,
+-			int maxDecompressedSize);
+-int LZ4_decompress_safe_partial(const char *source, char *dest,
+-				int compressedSize, int targetOutputSize,
+-				int maxDecompressedSize);
+-int LZ4_setStreamDecode(LZ4_streamDecode_t *LZ4_streamDecode,
+-			const char *dictionary, int dictSize);
+-int LZ4_decompress_safe_continue(LZ4_streamDecode_t *LZ4_streamDecode,
+-				 const char *source, char *dest,
+-				 int compressedSize, int maxDecompressedSize);
+-int LZ4_decompress_safe_usingDict(const char *source, char *dest,
+-				  int compressedSize, int maxDecompressedSize,
+-				  const char *dictStart, int dictSize);
 -
--#define MAX_DISTANCE LZ4_DISTANCE_MAX
--#define STEPSIZE sizeof(size_t)
--
--#define ML_BITS	4
--#define ML_MASK	((1U << ML_BITS) - 1)
--#define RUN_BITS (8 - ML_BITS)
--#define RUN_MASK ((1U << RUN_BITS) - 1)
--
--/*-************************************
-- *	Reading and writing into memory
-- **************************************/
--static FORCE_INLINE U16 LZ4_read16(const void *ptr)
+-/* HC compression.  wrkmem is LZ4HC_MEM_COMPRESS bytes. */
+-int LZ4_compress_HC(const char *src, char *dst, int srcSize, int dstCapacity,
+-		    int compressionLevel, void *wrkmem);
+-void LZ4_resetStreamHC(LZ4_streamHC_t *streamHCPtr, int compressionLevel);
+-int LZ4_loadDictHC(LZ4_streamHC_t *streamHCPtr, const char *dictionary,
+-		   int dictSize);
+-int LZ4_compress_HC_continue(LZ4_streamHC_t *streamHCPtr, const char *src,
+-			     char *dst, int srcSize, int maxDstSize);
+-int LZ4_saveDictHC(LZ4_streamHC_t *streamHCPtr, char *safeBuffer,
+-		   int maxDictSize);
++#include <linux/lz4.h>
+diff --git a/lib/lz4/lz4hc_compress.c b/lib/lz4/lz4hc_compress.c
+index d16b937b2129f0b4d8e1917f6f7ded4af663b44f..9165f0d7b5a745566b18072e3615274053e2ad24 100644
+--- a/lib/lz4/lz4hc_compress.c
++++ b/lib/lz4/lz4hc_compress.c
+@@ -10,7 +10,7 @@
+  * The compressor is upstream's, in the verbatim lz4hc.c included below.
+  * LZ4_compress_HC() takes the kernel's trailing wrkmem argument and forwards
+  * to LZ4_compress_HC_extStateHC_fastReset(); the level-taking entry points
+- * initialise the state at the size its level needs (see lz4hc_state_size()).
++ * initialise the state at the size its level needs, lz4hc_mem_compress().
+  */
+ 
+ #include "lz4_deps.h"
+@@ -39,8 +39,8 @@ static int LZ4_compressBound(int isize)
+ 
+ /* Catch any divergence from upstream's layout at build time. */
+ static_assert(sizeof(LZ4_streamHC_t) == LZ4_STREAMHC_MINSIZE);
+-static_assert(LZ4_STREAMHC_MINSIZE == 262200); /* LZ4HC_MEM_COMPRESS */
+-static_assert(LZ4_STREAMHC_EXTSIZE == 327784); /* LZ4HC_MEM_COMPRESS_OPT */
++static_assert(LZ4_STREAMHC_MINSIZE == LZ4HC_MEM_COMPRESS);
++static_assert(LZ4_STREAMHC_EXTSIZE == LZ4HC_MEM_COMPRESS_OPT);
+ 
+ /* Levels >= LZ4HC_CLEVEL_OPT_MIN (10) use the optimal parser, which needs
+  * a ~64K workspace: too big for a kernel stack, and the heap mode lz4_deps.h
+@@ -51,13 +51,7 @@ static_assert(LZ4_STREAMHC_EXTSIZE == 327784); /* LZ4HC_MEM_COMPRESS_OPT */
+  * weaker than the shallow hash chain the fork used for them, and levels
+  * above 12 compress as 12.
+  */
+-static size_t lz4hc_state_size(int compressionLevel)
 -{
--	return get_unaligned((const U16 *)ptr);
+-	if (compressionLevel >= LZ4HC_CLEVEL_OPT_MIN)
+-		return LZ4_STREAMHC_EXTSIZE;
+-
+-	return sizeof(LZ4_streamHC_t);
 -}
--
--static FORCE_INLINE U32 LZ4_read32(const void *ptr)
--{
--	return get_unaligned((const U32 *)ptr);
--}
--
--static FORCE_INLINE size_t LZ4_read_ARCH(const void *ptr)
--{
--	return get_unaligned((const size_t *)ptr);
--}
--
--static FORCE_INLINE void LZ4_write16(void *memPtr, U16 value)
--{
--	put_unaligned(value, (U16 *)memPtr);
--}
--
--static FORCE_INLINE void LZ4_write32(void *memPtr, U32 value)
--{
--	put_unaligned(value, (U32 *)memPtr);
--}
--
--static FORCE_INLINE U16 LZ4_readLE16(const void *memPtr)
--{
--	return get_unaligned_le16(memPtr);
--}
--
--static FORCE_INLINE void LZ4_writeLE16(void *memPtr, U16 value)
--{
--	return put_unaligned_le16(value, memPtr);
--}
--
--/*
-- * LZ4 relies on memcpy with a constant size being inlined. In freestanding
-- * environments, the compiler can't assume the implementation of memcpy() is
-- * standard compliant, so apply its specialized memcpy() inlining logic. When
-- * possible, use __builtin_memcpy() to tell the compiler to analyze memcpy()
-- * as-if it were standard compliant, so it can inline it in freestanding
-- * environments. This is needed when decompressing the Linux Kernel, for example.
-- */
--#define LZ4_memcpy(dst, src, size) __builtin_memcpy(dst, src, size)
--#define LZ4_memmove(dst, src, size) __builtin_memmove(dst, src, size)
--
--static FORCE_INLINE void LZ4_copy8(void *dst, const void *src)
--{
--#if LZ4_ARCH64
--	U64 a = get_unaligned((const U64 *)src);
--
--	put_unaligned(a, (U64 *)dst);
--#else
--	U32 a = get_unaligned((const U32 *)src);
--	U32 b = get_unaligned((const U32 *)src + 1);
--
--	put_unaligned(a, (U32 *)dst);
--	put_unaligned(b, (U32 *)dst + 1);
--#endif
--}
--
--/*
-- * customized variant of memcpy,
-- * which can overwrite up to 7 bytes beyond dstEnd
-- */
--static FORCE_INLINE void LZ4_wildCopy(void *dstPtr,
--	const void *srcPtr, void *dstEnd)
--{
--	BYTE *d = (BYTE *)dstPtr;
--	const BYTE *s = (const BYTE *)srcPtr;
--	BYTE *const e = (BYTE *)dstEnd;
--
--	do {
--		LZ4_copy8(d, s);
--		d += 8;
--		s += 8;
--	} while (d < e);
--}
--
--static FORCE_INLINE unsigned int LZ4_NbCommonBytes(register size_t val)
--{
--#if LZ4_LITTLE_ENDIAN
--	return __ffs(val) >> 3;
--#else
--	return (BITS_PER_LONG - 1 - __fls(val)) >> 3;
--#endif
--}
--
--static FORCE_INLINE unsigned int LZ4_count(
--	const BYTE *pIn,
--	const BYTE *pMatch,
--	const BYTE *pInLimit)
--{
--	const BYTE *const pStart = pIn;
--
--	while (likely(pIn < pInLimit - (STEPSIZE - 1))) {
--		size_t const diff = LZ4_read_ARCH(pMatch) ^ LZ4_read_ARCH(pIn);
--
--		if (!diff) {
--			pIn += STEPSIZE;
--			pMatch += STEPSIZE;
--			continue;
--		}
--
--		pIn += LZ4_NbCommonBytes(diff);
--
--		return (unsigned int)(pIn - pStart);
--	}
--
--#if LZ4_ARCH64
--	if ((pIn < (pInLimit - 3))
--		&& (LZ4_read32(pMatch) == LZ4_read32(pIn))) {
--		pIn += 4;
--		pMatch += 4;
--	}
--#endif
--
--	if ((pIn < (pInLimit - 1))
--		&& (LZ4_read16(pMatch) == LZ4_read16(pIn))) {
--		pIn += 2;
--		pMatch += 2;
--	}
--
--	if ((pIn < pInLimit) && (*pMatch == *pIn))
--		pIn++;
--
--	return (unsigned int)(pIn - pStart);
--}
--
--typedef enum { noLimit = 0, limitedOutput = 1 } limitedOutput_directive;
--typedef enum { byPtr, byU32, byU16 } tableType_t;
--
--typedef enum { noDict = 0, withPrefix64k, usingExtDict } dict_directive;
--typedef enum { noDictIssue = 0, dictSmall } dictIssue_directive;
--
--typedef enum { endOnOutputSize = 0, endOnInputSize = 1 } endCondition_directive;
--typedef enum { decode_full_block = 0, partial_decode = 1 } earlyEnd_directive;
--
--#define LZ4_STATIC_ASSERT(c)	BUILD_BUG_ON(!(c))
--
--#endif
++static_assert(LZ4HC_OPT_MIN_CLEVEL == LZ4HC_CLEVEL_OPT_MIN);
+ 
+ /* LZ4_initStreamHC() returns NULL for a misaligned state, and leaves it
+  * uninitialised.  Warn, and fail the call or skip the reset.
+@@ -75,7 +69,7 @@ int LZ4_compress_HC(const char *src, char *dst, int srcSize, int dstCapacity,
+ 	if (lz4hc_state_misaligned(wrkmem))
+ 		return 0;
+ 
+-	state = LZ4_initStreamHC(wrkmem, lz4hc_state_size(compressionLevel));
++	state = LZ4_initStreamHC(wrkmem, lz4hc_mem_compress(compressionLevel));
+ 	if (!state)
+ 		return 0;
+ 
+@@ -90,7 +84,7 @@ void LZ4_resetStreamHC(LZ4_streamHC_t *streamHCPtr, int compressionLevel)
+ 	if (lz4hc_state_misaligned(streamHCPtr))
+ 		return;
+ 
+-	if (LZ4_initStreamHC(streamHCPtr, lz4hc_state_size(compressionLevel)))
++	if (LZ4_initStreamHC(streamHCPtr, lz4hc_mem_compress(compressionLevel)))
+ 		LZ4_setCompressionLevel(streamHCPtr, compressionLevel);
+ }
+ EXPORT_SYMBOL(LZ4_resetStreamHC);
 
 -- 
 2.34.1
