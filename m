@@ -1,109 +1,182 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5CF86606A31D
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 22:02:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4D720606A32E
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 22:02:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P097bY7O
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=R69ZAuB1
 Received: by kanga.kvack.org (Postfix)
-	id 6F27A6B099F; Thu, 10 Dec 2026 17:02:41 -0500 (EST)
+	id 5B9266B09A1; Thu, 10 Dec 2026 17:02:54 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 6A27C6B09A1; Thu, 10 Dec 2026 17:02:41 -0500 (EST)
+	id 56A1C6B09A3; Thu, 10 Dec 2026 17:02:54 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 5B8976B09A2; Thu, 10 Dec 2026 17:02:41 -0500 (EST)
+	id 458486B09A4; Thu, 10 Dec 2026 17:02:54 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 304886B099F
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 17:02:41 -0500 (EST)
-Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id ADD6912085F
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 22:02:40 +0000 (UTC)
-X-FDA: 85529448480.10.894A937
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf23.hostedemail.com (Postfix) with ESMTP id A0B9614000F
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 22:02:38 +0000 (UTC)
-Authentication-Results: imf23.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=P097bY7O;
-	spf=pass (imf23.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796940158;
-	b=k7LZPFS6Utgec2NjbntheKRO9AmQOwykii7s4etGtDuj3RQkJNT+F/eTTqFwDTZwE/KKiU
-	5in18TNvsbDjfXeg9DQw6FFyBjmmZCTWcWlt0RkYwBxCIGBVew275rzxkIockdjoCy1jpy
-	5PpaDRM1H+af/dmWPw5sQ5Tkr3SZWLM=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796940158;
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 19F586B09A1
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 17:02:54 -0500 (EST)
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id B504C40563
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 22:02:53 +0000 (UTC)
+X-FDA: 85529449026.07.77495F3
+Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazon11010047.outbound.protection.outlook.com [52.101.85.47])
+	by imf04.hostedemail.com (Postfix) with ESMTP id BAAFC40006
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 22:02:50 +0000 (UTC)
+Authentication-Results: imf04.hostedemail.com;
+	dkim=pass header.d=nvidia.com header.s=selector2 header.b=R69ZAuB1;
+	dmarc=pass (policy=reject) header.from=nvidia.com;
+	spf=pass (imf04.hostedemail.com: domain of fenghuay@nvidia.com designates 52.101.85.47 as permitted sender) smtp.mailfrom=fenghuay@nvidia.com;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1")
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1796940171;
+	b=i0FkZ49/zPfiWHOIQQGIsX4rR6aNn3MolE1uybrTE0qFocuLuuZAEHs/5EZ/1tbFo8PQaC
+	gFrtnC/SeSNVCABkBKy8c1SpMVbUjq9oWwE7CZEKJQBQMFWK8BghQSiKche6xB5V7RVHz0
+	7jEJ968uHp6DcmZkEyFIfZyUinhgCHw=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796940171;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=pq3ac6hQPt5MV4uWGpnz2eA3iV8gi/wj8TBnHKSZat4=;
-	b=X2yiAh3++Px9eYVvLm+NUO/OKxPxMWR7YwR8HehLiwm3ExNUrvyp+/7V4syEG+3ZrFMH39
-	mdmXoWeoDTYjI3q8YP3rfmi3g+FbV1Fjq/4BAJzJJIjexyPJO4EJjbIfqnEBk1po0sLuCM
-	IKAaDrCPs7sWsbEhryFX1q3XGbaR7oo=
-ARC-Authentication-Results: i=1;
-	imf23.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=P097bY7O;
-	spf=pass (imf23.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 85E97457BB
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 22:02:37 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57F081F00A1B
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 22:02:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796940157;
-	bh=pq3ac6hQPt5MV4uWGpnz2eA3iV8gi/wj8TBnHKSZat4=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=P097bY7O7eQOkEzxCHX8UXG0KueKm27LD8ebhn/Jd4bT2LLwUMP+mL3Soj82YpaE0
-	 cayteB4UKPUo8MM14lOd0XhxDNNMWjlFliv0OtnqN+UonAUBlDYptsf5PF62JUqXWS
-	 A9MmGlP/Y4rB/aCuflbrBpgIBKQr5kJEun7wX8jtChMz4KjIKziOh4A11GrMS5Vbxf
-	 Q5Yj+H9QwK+OIAvyaBa7CoDGCqBBhtb7ZHa8B8429K461JUH2wwFY9xmNBGQx7kRnZ
-	 U8EDmH7VJd4AiD4K0FwYe70itGemYFp2f7Vuop0kX4nHcouSgh0vyxkmW+HNGMMOk4
-	 uFdxBqBMYAIFA==
-Received: by mail-qk1-f169.google.com with SMTP id af79cd13be357-94999a08973so28230385a.0
-        for <linux-mm@kvack.org>; Thu, 10 Dec 2026 14:02:37 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGPBtuaUxIBeGueEatDZn4D0rjsyZCGgTdn8t3QuQoLdwOD24rtRoPReFDOxKGaeeV6ePf8+63P+A==@kvack.org
-X-Gm-Message-State: APuU4Z9mh21SGaUI7I44QG0qd5S09ZcisPNLxC51hdlWC5bDMtqDc42N
-	CJzVgZuxxd05foXOslY+jNpGtp6amC4bw/Af95tBfcfeVqAfipgax/6k57+UZeHtc+KRYNRyZzN
-	FGtBslKhSPc4FgjcTOC/JLzMjhmjqqG8=
-X-Received: by 2002:a05:620a:170e:b0:939:6dea:4f1b with SMTP id
- af79cd13be357-94ae6dad8damr64507885a.49.1796940156589; Thu, 10 Dec 2026
- 14:02:36 -0800 (PST)
+	bh=v/fjUq8lMGsLwTfxGgPfKJdIIdysb4+wa/QJt0WpOlQ=;
+	b=Z3jdtUkBmEeMLTCw5vDajWk5VEl/RZUm0J3tVONkKyHT+5JFwpOavgR5sJtW+eCNrPgfSg
+	2UJZ6WSk4tfE8NvL810XBhnQvfVK63pXSGRoJpq4+WpLjLngo5De6lLKrU744eAx6Nppa4
+	j+IMhE1tTr9aOVdYdrj7LBC7Odq5GUc=
+ARC-Authentication-Results: i=2;
+	imf04.hostedemail.com;
+	dkim=pass header.d=nvidia.com header.s=selector2 header.b=R69ZAuB1;
+	dmarc=pass (policy=reject) header.from=nvidia.com;
+	spf=pass (imf04.hostedemail.com: domain of fenghuay@nvidia.com designates 52.101.85.47 as permitted sender) smtp.mailfrom=fenghuay@nvidia.com;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1")
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=rvCuX8OpyJSdtcAwW3EDHUhNYhyn/SkGZaURj8sTm9JLfmO4rNf9aNOanasXV/uA+tHI3598hV9OY0qq0VFyRNEKS+nX8FZkas9jcwwR4H2Ev8FDmd8+ZNhHwQh7HoAH/dItLu2cHMy10VFzb2zI+em2rCg8frBCkGR1aLwdu4Y/qicsQ2G9ri7qak9zIHkOwjy8ix7TSJqA7WbTJER6tKRAiyN/4ETs3BR5Y4WuFFjupUUtL+0ekMdisePmxSAeYpn9z47g1lqmKGlYpMrHZIEjyi3EunPGcjwHJmHOAQEN5dNMfKqs4TcqFEB7Y7n20AX3LRAOUcqmNcbQDGG26Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=v/fjUq8lMGsLwTfxGgPfKJdIIdysb4+wa/QJt0WpOlQ=;
+ b=RmGHRz7lKww/YauN/nbO4hbd2Enje4kYTGEkKpNaRCztjlYMh7zb2cBemkCSnt5uo8u9XuzVjU8eiIa2BHBsxYgCQPxDTA8um2h5s9kUb5xkqPpjegRZ5trof70cB5ODmCbhf6X7pbTvteIp+SaHb57Gy2PAV4TPsHul2CTvBvW2fxLF0RaWPRQvPByNJ+bz9PxEFIq5EOKGdDfpSX6w1DD7Zi9/X3eGqIpPBh1MSta2dQeLJPUhayLVXP0vQFXGZoNxOeha4d/geRyhwl6UUmrQ+Q0eVPdYCcLAPUT2VL0GN5C0K4F7qOrEsctClG4TNhwshzKG0wp/BO5Te5UCNw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=v/fjUq8lMGsLwTfxGgPfKJdIIdysb4+wa/QJt0WpOlQ=;
+ b=R69ZAuB1qrV6PTQu5x+QD58vrTCTgxdIwZvk//QDYgqN1qB3Rhs6dYk2UO0388jpaL/UT3IJA9VWlLcoNggHb3M+aQwtjNPCxWreSDci99w2MN8aRk5+26cIgyCI5M28ZuF9xcsOdFtJG2TD1ZIApJ2jbhmd3gJnOw9i9Gz1Xt5qSZUh/9VqAfLoIyXNji3ykLVZikRM6PZ4jFwiJ+om3okbbV8dJ+JwW7kAsCdzDePnF8fXlu+ZEUxreyQYd5VMxxpVgWr74O0yQ6AEpYdWEb97JV0GrlVIfl+YzquPkOt3XgrcJROi3mUKgSD/gt7DG3Gy/Z+MHJeNjjuvJ8w9Pg==
+Received: from DS4PR12MB033229.namprd12.prod.outlook.com (2603:10b6:8:50c::24)
+ by MW4PR12MB7440.namprd12.prod.outlook.com (2603:10b6:303:223::22) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Thu, 10 Dec
+ 2026 22:02:35 +0000
+Received: from DS4PR12MB033229.namprd12.prod.outlook.com
+ ([fe80::d666:2f16:7d21:b7f0]) by DS4PR12MB033229.namprd12.prod.outlook.com
+ ([fe80::d666:2f16:7d21:b7f0%4]) with mapi id 15.21.0709.005; Thu, 10 Dec 2026
+ 22:02:35 +0000
+Message-ID: <b1977c94-73b6-4e8a-9d95-9a3cee8f0f1a@nvidia.com>
+Date: Thu, 10 Dec 2026 14:02:32 -0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/4] arm64: mpam: Remove unneeded include of
+ linux/arm_mpam.h
+To: Reinette Chatre <reinette.chatre@intel.com>, kees@kernel.org,
+ mingo@redhat.com, peterz@infradead.org, juri.lelli@redhat.com,
+ vincent.guittot@linaro.org, dietmar.eggemann@arm.com, rostedt@goodmis.org,
+ bsegall@google.com, mgorman@suse.de, vschneid@redhat.com,
+ kprateek.nayak@amd.com, david@kernel.org, ljs@kernel.org,
+ liam@infradead.org, vbabka@kernel.org, rppt@kernel.org, surenb@google.com,
+ mhocko@suse.com, tony.luck@intel.com, ben.horgan@arm.com, bp@alien8.de,
+ tglx@linutronix.de, dave.hansen@linux.intel.com, Dave.Martin@arm.com,
+ james.morse@arm.com, babu.moger@amd.com, fustini@kernel.org,
+ jedrzej.wasiukiewicz@intel.com
+Cc: peternewman@google.com, yu.c.chen@intel.com, x86@kernel.org,
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org, patches@lists.linux.dev
+References: <cover.1796411500.git.reinette.chatre@intel.com>
+ <682cac9ba0f6fc9d0639f84498cbce4e5a256b28.1796411500.git.reinette.chatre@intel.com>
+Content-Language: en-US
+From: Fenghua Yu <fenghuay@nvidia.com>
+In-Reply-To: <682cac9ba0f6fc9d0639f84498cbce4e5a256b28.1796411500.git.reinette.chatre@intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: BYAPR05CA0003.namprd05.prod.outlook.com
+ (2603:10b6:a03:74::17) To DS4PR12MB033229.namprd12.prod.outlook.com
+ (2603:10b6:8:50c::24)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261209143133.4163015-1-liuxiang.277@bytedance.com>
- <20261209143133.4163015-3-liuxiang.277@bytedance.com> <sashiko-outbox-261306@kernel.org>
-In-Reply-To: <sashiko-outbox-261306@kernel.org>
-From: Barry Song <baohua@kernel.org>
-Date: Fri, 11 Dec 2026 06:02:25 +0800
-X-Gmail-Original-Message-ID: <CAGsJ_4wO6MeMSabn83jbZb25Wbc2jiCNo8Qo25AfvUfMTsBh1Q@mail.gmail.com>
-X-Gm-Features: Aa3M54r4M7F4DFaeqpuyFZ-g90MCOj5xHqhtfiULF1cfmoFKLOE4ejbaJLvmwT4
-Message-ID: <CAGsJ_4wO6MeMSabn83jbZb25Wbc2jiCNo8Qo25AfvUfMTsBh1Q@mail.gmail.com>
-Subject: Re: [PATCH 2/3] mm/mglru: decouple min_ttl OOM check from per-memcg
- size threshold
-To: sashiko-reviews@lists.linux.dev
-Cc: Xiang Liu <liuxiang.277@bytedance.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	Kairui Song <kasong@tencent.com>, Bo Zhang <zhangbo56@xiaomi.com>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Baoquan He <baoquan.he@linux.dev>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
-	Yu Zhao <yuzhao@google.com>, linux-mm@kvack.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: A0B9614000F
-X-Stat-Signature: 175dr64hd1uf5ipe7hg1gtfnwod13exc
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS4PR12MB033229:EE_|MW4PR12MB7440:EE_
+X-MS-Office365-Filtering-Correlation-Id: c12078e4-596a-43ae-fa1c-08df57094c14
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|1800799024|366016|376014|7416014|4143699003|5023799004|11063799006|22082099003|18002099003|921020|56012099006|261021121427099003|261021123027099003|261102123227099003|10067099003|261009223027099003;
+X-Microsoft-Antispam-Message-Info:
+	Q2OfC9HoW3c6CdxfP2pUcnEiRAwQkzAqmOc7b5c6KU7fMbm1/L/+aXMKMwltcP4wcjAtuxrVVOj5w6dY/byTs4RxrGHJo9YPM6JzZqj84z1Mnr3Ve0ZyDhF8BdXeLLshyANCjWlGIMhqdxulI4Af01O+Wgrn5MWku3EC1Inre7nEgofanHUmjRielHGyzvTML+VcHCVSn5/dZP6zT8cjK0ZOeauCq26ewTtoFpex6wv6ri9Tv6zEAguCKcbf8GERrSihtUxCRs3BCt5rjwhCrw2F62Oiz/jYTkHkWZeAYXGcNde4++LXHI/TJZp5RK3jPZXpHcMozlhnMj3cFNzGSK1XVXpZ5ABZd8LbAmVMwLC6OtmQJGitQjW5ts9cENVvC5o1e/r0UWjg7U6IK3vvVJjLbm7wSFF9y6kfC4/DSLLRKjSPSA6xN3N9rzoyKMf3QsDlw6gyCpsQlvUHpNJNw2xRq8iRhAEH4zFsrg43RGYRP20VGjCVJ6UuJs2a4hi3Zd60evsus/dX2Q6IlG6lRJqvi4NLPbTs5Z3JsPBDX3JM13dYJPLKYhY85JaPI1T2YXOaCzTV0NuuNOfkEdfJQDvqLed8tp+s3Z77vHLm3EjcdK5slsyTAR3cFBCQdBxB5sOXJfuYsmsDhgyqxGRQeqlDgwGQ3xJeXuhAO9tRhbRYHGQEGsvldN4YHr6AX4LvxRmugRtVC46dwKbwUUdQBw==
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS4PR12MB033229.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(7416014)(4143699003)(5023799004)(11063799006)(22082099003)(18002099003)(921020)(56012099006)(261021121427099003)(261021123027099003)(261102123227099003)(10067099003)(261009223027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?TEg2NzNGVkQwZlNBYXMrK1g3U29GN3NZb3Jwc0RTY0Uxa09aZXVhMExkMzcz?=
+ =?utf-8?B?VHplUEMwOUthUzYyTmpHK25PalQwZHJZOEVtNVNneEw5TE1wNTFmUVNWaC9K?=
+ =?utf-8?B?VktzU3FESUo1OVVIMjk5WlFRckpseGJmOHo4bEpPenc4dFFVQVU2SUMzbmRv?=
+ =?utf-8?B?K0krYmRaNDZHWVprNkxYRU1IVk9tQTFKTGpxeFJYZ1hBZ1lweUdsTlZiRWZZ?=
+ =?utf-8?B?bjBLQkZhQXhjSVRRMlJzWjFBOGYrK2g1M25sQUpXK0ZIQ1pQYkpZZnBRQzJm?=
+ =?utf-8?B?aTYwVVh6cVdSb3c0aUZlbTBXbmovTUhmQjBBRFQ4d3lULy91WW9WL3lzRTQ3?=
+ =?utf-8?B?dHZoeTErc2E5bEtpTTNXdnFybnlDWjBsQlN4N1FHeWVUMjZrYzNwSHZaRmFh?=
+ =?utf-8?B?Y3VXaWNSRTRrcndadFJNYktOYXMvY0h5TGY0dWN5V1h3MFFLeXBUWGpZOTdh?=
+ =?utf-8?B?bEE3cHdhUHFYeUZva05seVJIV05TUlpsUEN3TCtHQno5cllmR1FzY3VlN3pD?=
+ =?utf-8?B?WnZSMUdUaWYwd3Z4NzFzL2U2bit6eDJIUU9zU3VnY2w1U1B6dFYxMm9waVNn?=
+ =?utf-8?B?MGRvQWlwOUYwN3VsMzFhVVRUbzNMRkVieThLOEJoU3FyNTRsc3NZSWowNE9h?=
+ =?utf-8?B?ZTRFUERWcHpURm1MTnBBaTRSY3FYVzBPaFZ1NlltenE2ZUJVYTcwSnZQUGJN?=
+ =?utf-8?B?VU10a0FPMkFDaVRIaDk2UngyUUxCb0lTZ0ZMRUxVTWlQTExGMmVqU1hFRU9M?=
+ =?utf-8?B?SU5UQlQ0dk8yaUU3YVdGU290RDR1QWJFMEM1K3BYUEozNFNobTIxclh0aS8y?=
+ =?utf-8?B?MExNRDJMVHBFVktOdXF0a3ZjQmhNNEpFdXprdHk4ckdndDVqakUzSTJlZml5?=
+ =?utf-8?B?OFFGQlcxVnpqc2xTa2RwTHE4dVlwV1JhcWpIRHFRMGlGdit1cE5lbmpkRGNK?=
+ =?utf-8?B?eGg1UXc1OWN4c0N5bThXUVdJUFFocGxxQjBBaWVXSkl1TnFmLzc1emlCdW5m?=
+ =?utf-8?B?YWJBQ0V3N1VLeTNqQXJVZHV1d2E5cnlFbG8rOC9PdTltOUhCdjkvR0J0UFpW?=
+ =?utf-8?B?T3M0RU9yKytLY0ZtUk1RT2JtbHMvRXVITGlFMm96YmVVMnlEc3JEVFlVckV1?=
+ =?utf-8?B?RDluc2pVNyticE91VU52aEJBZ3ZhZXdRdzdrM2IrRGlITDIrblJONHhrdTJv?=
+ =?utf-8?B?SG9aSEM4SjJhOG1vQWkzVmdwY05HNEFzMVZZbzFxRlVmL011MlRxS0htZE1B?=
+ =?utf-8?B?VUZOMG9TZ2VrWnF5aERCRXArdVgvbXNqNy9nNmRockZFNCtzbkJmV1hSdjcr?=
+ =?utf-8?B?Tzk5aXZDcUZidmltLytQRmtwNU9NOHdyUk5NUWhMOGVOYTVXRXVXNVFzME5W?=
+ =?utf-8?B?U3FCQXBqUVllWXFlRUVCUUdoQlQ3MnRpMVJKQ21OaWV2VVc4Unk2ZUZoV0tT?=
+ =?utf-8?B?UHBVZDhma3hkYy8yRmJnRk9lcDFqL0VtZWovR0o1Z3A0Y0JibkZTRE5BS2FP?=
+ =?utf-8?B?MHB0cjJLb2VXTm9pNlptRXZyTmtEdk1FY29QWEtTUVdXUVErOWpoSG43UGYy?=
+ =?utf-8?B?THhmVlBNOVEyRnBlYkJoZ1hnaDVzdzNIbVpGYjE2eURoS3NCWmt0cHhyZkhs?=
+ =?utf-8?B?R2J1VTJmYUhXblN6aTIvMnkrTWxuVEozVGMzVGN0S2FTblVKdERENk9UaW9H?=
+ =?utf-8?B?Q1BPa3FQeDlHUXdhVzlLR3JmMnFvTHB4WUkwMll5OFhhU0pzUGM1QUtyVDJM?=
+ =?utf-8?B?WjBqaUNGcGZ3K1hUclV6cWhMSTYyU2crbm5acTMwUjBoMGROZEkzSVBwYmEy?=
+ =?utf-8?B?Tmd5L2VkT2czTkpreTFlWVp3RmxyaE5TMER6Ri9WNk1wYjc4b3hRY2lORVcx?=
+ =?utf-8?B?WCtCQmNLZGNhbFM0UzhnQWxiU0NmK2hYN1EyOGdCcUZtRlhkN2dTUzZISlNv?=
+ =?utf-8?B?cjdBR1VNUlhHTGlwd1g2UmlDUmh3OWlTRmppa2FGT2wvVThHendqTTJXeWRM?=
+ =?utf-8?B?dS9HU2QvZFFSYmJVSTVEbGpocFdLVi9vb1NiTXAvMmV6K0VHUEN2TzlKVFhJ?=
+ =?utf-8?B?Wk5URzNmbzBwTHJ0c3c0YUZJb0NuTW1vN2E3TWxNZXZhekdsNlFYS1h4bThq?=
+ =?utf-8?B?TVZiSnlSa3hIR0Fub2xjRCtlSkFGcHdTSU9jNnpwQ2FkRlVLUm9mQ01jTFEv?=
+ =?utf-8?B?NnVidFBlL25scE1QaElIbDQyZ1Fqck9SYVo0R2tudFNhalpXQjVVYkxxU0JW?=
+ =?utf-8?B?bE1PN3hXNmVnakJiTE0wT0I1OXkzcFZLaGZyYys3ZFV6eVU2alo2UW0wNTVB?=
+ =?utf-8?B?UzJ1SlVSNWJiTmkxOWVEVUI4Q25WV1FzZlF4UWtBcmJFUnVWUDlUUT09?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: c12078e4-596a-43ae-fa1c-08df57094c14
+X-MS-Exchange-CrossTenant-AuthSource: DS4PR12MB033229.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 22:02:35.3888
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 5SXm5k2bXyY9lUCx18efj/wi+i/4uUWccB/44PQuV/gcTmhGOZk3UUwzuc9XlV51ciQ1s0Udj0Ucu7iqzWn6SQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW4PR12MB7440
+X-Stat-Signature: b5sarcjyxoye73g1ibbr3s6uwstwox13
+X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796940158-57762
-X-HE-Meta: U2FsdGVkX1/vdQ9FE/WgWnwfVZ815/kuL6pN21/ezIB/Sigj65aEjjUE2bwKRpYfnc0jcBzyuQjJHiQrG0Yz1ejUfkYiJgMztKmV8LH823wAweFz8pP1mssGQkCyZDCqD8yFRJRyFTrKWuGpbV4M+l5RESfA5NGljaciUd7GtSCGwF9inWcPc24BClO6Rwn82CjcMVOVwDtcol/mHaf1KU0+dO5IT+zERtbNnLXvF/9u/1HPKJ8SDfMWwXShCMYs0lI519SZQvHE3YTP/Rsq+oOsWsf0f4wRx6dF/3sRQKYK0x8bSaOmAJFNTxysJ/J68xrCou98u0H0/6n7i6m3Y7PVJhlYQrkZ8cIUhi/bbosvzuoWEAlxmDTZtWADSWGhBLZkbCkTKbAKqT+BIeWBLKdJwR0s8UV0buGPg9lfa9B9jiH22sx2mdvQy3iEOvEDH2VJSPchuZAOL/Ru3wrFwDd4/QyYiZ6CxS78dhbho6dxwBdLOvn0NYJc6BksO5LAuCJlsP9Yl5hwEe3Wm7ODMNcrZ9NUqqKfZC5hhPU8XF9hw/R3enVHlxb/UOY9pTdhcvVu8g14RvRwtNOuMAOJ2PxkQjg4NO8OfPI+PFj9RYHXjocIgS6o6g4wKk6jpjgf3dCps70uPUVyhlowSnBYM3gVQONNSDNzRryxckg/DYjlvMFGPgKq4FxM5U7vR+D5REjsnF7IKh4XKlgcwoQAQIj+h4niY/Enz3FdmVYJuk9+RzJrOx7SThW78cgjJ267EwwuS/3X3Sbtso7fhpkfmPESZbKA9qysahQv8DcPqxsnTB1ANZh3VHuPHwidtLbBeeHTTcYrztZBRVLTP98yYta07QrkZfu+kk0KbZkvbRUASD9Bs1t16M679Y+dK00rmRfqbDr0cwlQCOanGpbPO/PZBDycAaJp1m1dFYN++Sb2yqWDLlMkf9SR7vwj5zoWL1v9v0apkJcGVt+pVw9
- CBh1h6SF
- YvFJAnJDPZYZd46pCeEXoGXpyxKRGtiKNImDapFQalh1qc12UzNJxoxAcTg8eDmJ2Fxt/be+46EEOTi8xke+pMpeXW7m9ALtDSmZr9D54VYh91eCkiI4SiTBoVqenmhTYwlsjN795UxHhP8Uws/9W6siXhy3bbE7ju1YT0z2KtGM2qR7ceGt5KJTAnw7LekV2R+uNyqUA08z0oztz3si8mz9TU/djSADtOcZRbUSkRDyS7Nq8Y8j0VE1U/fB3rCxK30hhJ2smi/ATI5Eek2GcZG78A+kU6LdyJRGS56ZRYUdxtJnQCoaNol2SeHSc+vz/3PtijdpmHBBIUbNJtgqIzxHd9krkyaoqT3L07J99RDqJLvvfNxOEs6RQWDEps1D6F9XrnTqaq1vxXOXF3aVdKdLnLp3WGKt4zCjXnxsrexCMT7TGcKT+ite1FaH5nV+Z/LbkMKBrLUDxzGwKUvkejroP3WY7hxi1/3qLcPg08aHqCYHMpNXuDopiGDctn/WJZpG294FTsVHQz0jIBvTb7/5trmfx6mV7HSOwNMkwbIWqwOGLf0GiW1Cv6ANkCET5JhG3EkwmQBhC9aD62Q1o06qRabeETlmjPqmmhxf2/Yh0pxdsb2pA9wUEKM7MzvpRZaZYl5Y08fsAsgbv2N3H7Dez8VAUVH/bHRI5
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
+X-Rspam-User:
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: BAAFC40006
+X-HE-Tag: 1796940170-203637
+X-HE-Meta: U2FsdGVkX1+3cRWfkq5fiWdtIvTohwWaXQKvwbyGx3L8kc3ruLBvQD8IyArBuwLh3E6kenDs1aO7r09F/4a/44flSKqXkKumCjENoEqygAYL2lOHcwIMrWewW9qSp1sKoJiEFqk81o4fmuQM6lGEVWdf9Q5GtjHZOgwLuRtIY5lCz0PxjOWF8d1qihVcuZArh+Jr1zIgTN1zJxtA4YzRSlaV08cdEgEHAZE7C8MMSOUru5PMSmtwINgDxH2rcZ8HFTubeZj0plaV2qrD37KrfCMXiA6ZRp8XSduCAFjLpxu6bpE7U4UXb1kWYkC37aUBn0iHmd9pFyeD25g8IkfrnwKC97Z8En/AupVeiEtlHz/+brShB0qUYrF8MEHDbkotqmS9a2BcWP2hWMI3/65+at82AQA8yZSSpWJe1QxGdjNWMv5Qu3E2sBNdHkAqUk+ERhkkNflXFiCp5ouCsKe8GvICmtmFz53ckTmfxR+u04eJCApjvpHFry2oMwxwQnDNSshYsWVU+72zQ61Wtd8Hn4qAUKlfkiLy3P87ZTB/2x9WdnbJfmCqmxNMW2dPkm9KQvHhQFHUebIjdKsxQ9WPv6XVAJiebLQa2R6KeNiERwFVh5fx9lhEeSCQrz3g6cY3oCUD+OEL+jOnscUvsTE9AEGOVsrazMpzx93d81UcPmLcKFpw9J7zFpcBfsBg7fS2Lzlu/OQqj4GwmkGX1MA9wHbMungCEwGWOFEZrZA/8hGi3tvhC1+oZiBbFNoqEO5v/z8/TdNfFJJFHvMSi4G/t1t5XcNruD03uQeSJGVEFMQNTIIuvrqEFEOV32UDUbLERjGKcT542/S9WaCiJnS4dD9JgAl5EOgBsjY7CaH08vUiCszKqyHLOExprQVhYRnSpx6oMV7zYNU3prLffgFLZNhINQdw6O9FJxeiJHgEdD1if2Ueogm2HRZv8alQL5qRe0phChWJa2CkjvPzVxk
+ +0prm7U5
+ IGurVn/b0cFXoT/6SOYCFIsBnBuMpUryLSDjhZKSa1ZJnlo56GNyD9LMvoAeNwC8Aew0Euc4CaPqeZu64MVMeIjhYSEbyA40DWaAW/98Qx0m3KyycOaF/Tn8tbwKNexcRN8hQNav2Tlg0LhiCn1o9dRtwZjH8PftRcNG7re5ewAor9YDrBv18juEjZWHoEGYjGloTsHseStkU5dH+riVwEXdB2Uz+mGqJugZcyLsyubR40Xipw1353RvcZW48progdedgBRh5B6Mm0YusO+7qnCfxM/FUyJya4y3v38V/1o7HaEU6AyW5li8seIWejPpWgN7x8hl55JDZc0nw9kuxMr4WgubM5FRCr5jqoGkuIEtk4GWFbJM/sG26Lz4pQaRIh6pv66g70WcDKi0HCHmbrWAjd4iCv10iZAkFZWpvSYcxaRDHYxueChSRpAvj5l28scOUUmNussrAGp/CmwaeqU5bcXRuPAh1kUSP9UhLIUNP8WswthAHvBP/hh0sko2bH2PJP84cDfq+201m2T4twJ49r5+OHIvGRrtDKukeYwSuCIdb4VhOjkTnw1l/NycPXs1bOMjsB8RFhssDadi5YIa2MwSu2dwqNbX0MURAtF+WdAZpsWPMEnGABZA97d3oj/j1+puSsnfRRQjtH8ckz/hujudRLpoLyH3V6nEFr8lAevOCr5rm6QpYAgPqjGAYwWMiZLwM3FeLRSpE0VUudJPI1FhNyOLZByD6dwcgBrdulIQlHc7361FLeN5VYsAp4gLPr+W0UnFWnLrdW+I4RQdBCZHtzKb9P9Z/M24nviBir+sCVhBmGRlIFfqIOWZsnKi33Ep1xqcMqnHd8cv9E3v+X33aSD15b2cvdmGHQ4QkFYI7sZkW7IuvKJD+/VG2kEax
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -112,240 +185,42 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 10, 2026 at 10:34=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
->
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [High] mm/mglru: small expired memcgs defeat min_ttl while kswapd
->   evicts young sets
-> - [Medium] mm/mglru: 1-page expired memcgs permanently suppress min_ttl
->   OOM
-> --
->
-> commit 93547413185daff74cd346cdb51e5d99d8f110e9
-> Author: Xiang Liu <liuxiang.277@bytedance.com>
->
-> mm/mglru: decouple min_ttl OOM check from per-memcg size threshold
->
-> This commit replaces lruvec_is_reclaimable() with lruvec_reclaimable_size=
-()
-> so lru_gen_age_node() sums evictable pages across all expired, unprotecte=
-d
-> memcgs and compares the node-wide total against MIN_LRU_BATCH instead of
-> requiring each memcg to pass lruvec_is_sizable().
->
-> Link: https://lore.kernel.org/linux-mm/20261203160122.1562883-1-liuxiang.=
-277@bytedance.com/
->
-> > diff --git a/mm/vmscan.c b/mm/vmscan.c
-> > index fc8153cadeec1..35fc2d5e05938 100644
-> > --- a/mm/vmscan.c
-> > +++ b/mm/vmscan.c
-> > @@ -4524,26 +4524,28 @@ static bool lruvec_is_sizable(struct lruvec *lr=
-uvec, struct scan_control *sc,
-> >       return total >> sc->priority;
-> >  }
-> >
-> > -static bool lruvec_is_reclaimable(struct lruvec *lruvec, struct scan_c=
-ontrol *sc,
-> > -                               unsigned long min_ttl)
-> > +static unsigned long lruvec_reclaimable_size(struct lruvec *lruvec,
-> > +                                          struct scan_control *sc,
-> > +                                          unsigned long min_ttl)
-> >  {
-> >       int gen;
-> >       unsigned long birth;
-> > +     unsigned long sizes[ANON_AND_FILE];
-> >       int swappiness =3D get_swappiness(lruvec, sc);
-> >       struct mem_cgroup *memcg =3D lruvec_memcg(lruvec);
-> >       DEFINE_MIN_SEQ(lruvec);
-> >
-> >       if (mem_cgroup_below_min(NULL, memcg))
-> > -             return false;
-> > -
-> > -     /* counting all zones to avoid premature OOM */
-> > -     if (!lruvec_is_sizable(lruvec, sc, MAX_NR_ZONES))
-> > -             return false;
-> > +             return 0;
-> >
-> >       gen =3D lru_gen_from_seq(evictable_min_seq(min_seq, swappiness));
-> >       birth =3D READ_ONCE(lruvec->lrugen.timestamps[gen]);
-> > +     if (!time_is_before_jiffies(birth + min_ttl))
-> > +             return 0;
-> >
-> > -     return time_is_before_jiffies(birth + min_ttl);
-> > +     /* counting all zones to avoid premature OOM */
-> > +     lruvec_evictable_size(lruvec, sc, swappiness, sizes, MAX_NR_ZONES=
-);
-> > +     return sizes[LRU_GEN_ANON] + sizes[LRU_GEN_FILE];
-> >  }
->
-> [Severity: Medium]
-> Can 1-page expired memcgs permanently suppress the min_ttl OOM check even
-> though kswapd can never scan them?
->
-> balance_pgdat() only loops while sc.priority >=3D 1, and in
-> lru_gen_prepare_scan() a 1-page memcg has total >>=3D sc->priority evalua=
-te
-> to 0 at every kswapd priority.  try_to_shrink_lruvec() then skips its loo=
-p
-> without evicting the page or aging the lruvec.
->
-> Draining small order-0 memcgs at sc.priority =3D=3D 1 leaves 1 residual p=
-age
-> each because scan_folios() stops after 1 folio.  Once MIN_LRU_BATCH
-> expired memcgs hold 1 page each, reclaimable reaches MIN_LRU_BATCH and
-> suppresses out_of_memory() indefinitely while kswapd scans zero pages.
->
-> [ ... ]
->
-> > @@ -4572,16 +4574,16 @@ static void lru_gen_age_node(struct pglist_data=
- *pgdat, struct scan_control *sc)
-> >
-> >               mem_cgroup_calculate_protection(NULL, memcg);
-> >
-> > -             if (!reclaimable)
-> > -                     reclaimable =3D lruvec_is_reclaimable(lruvec, sc,=
- min_ttl);
-> > +             if (min_ttl && reclaimable < MIN_LRU_BATCH)
-> > +                     reclaimable +=3D lruvec_reclaimable_size(lruvec, =
-sc, min_ttl);
-> >       } while ((memcg =3D mem_cgroup_iter(NULL, memcg, NULL)));
-> >
-> >       /*
-> >        * The main goal is to OOM kill if every generation from all memc=
-gs is
-> >        * younger than min_ttl. However, another possibility is all memc=
-gs are
-> > -      * either too small or below min.
-> > +      * either below min or too small in total.
-> >        */
-> > -     if (!reclaimable && mutex_trylock(&oom_lock)) {
-> > +     if (min_ttl && reclaimable < MIN_LRU_BATCH && mutex_trylock(&oom_=
-lock)) {
->
-> [Severity: High]
-> Does decoupling the OOM check from sc->priority allow small expired memcg=
-s
-> to defeat min_ttl while kswapd keeps evicting a young working set?
->
-> If idle memcgs together hold at least MIN_LRU_BATCH expired pages in
-> per-memcg chunks smaller than 1UL << sc->priority (with initial priority
-> clamped to [DEF_PRIORITY / 2, DEF_PRIORITY] by set_initial_priority()),
-> lru_gen_age_node() suppresses OOM.
->
-> In shrink_one() -> try_to_shrink_lruvec(), lru_gen_prepare_scan() still
-> shifts each memcg's size by sc->priority, giving those small expired
-> memcgs a zero scan budget so they are neither evicted nor aged.  Instead,
-> shrink_one() evicts pages from a large active young memcg.
->
-> Reclaiming from the young memcg satisfies kswapd_shrink_node() and
-> restores watermarks, so balance_pgdat() exits without lowering
-> sc.priority.  On the next refault, the same untouched expired memcgs
-> suppress OOM again, causing perpetual thrashing of the young working set.
-
-This seems to be a pre-existing issue. We don't check min_ttl
-for the memcg being reclaimed. It sounds like you're suggesting
-something along these lines:
-
-@@ -5660,6 +5660,12 @@ static int shrink_one(struct lruvec *lruvec,
-struct scan_control *sc)
-        if (mem_cgroup_below_min(NULL, memcg))
-                return MEMCG_LRU_YOUNG;
-
-+       gen =3D lru_gen_from_seq(evictable_min_seq(min_seq, swappiness));
-+       birth =3D READ_ONCE(lruvec->lrugen.timestamps[gen]);
-+
-+       if (time_is_after_jiffies(birth + min_ttl))
-+               return MEMCG_LRU_YOUNG;
-+
-        if (mem_cgroup_below_low(NULL, memcg)) {
-                /* see the comment on MEMCG_NR_GENS */
-                if (READ_ONCE(lruvec->lrugen.seg) !=3D MEMCG_LRU_TAIL)
-
-I'm really not sure we want to give it these semantics. The current
-min_ttl protection has rather weak semantics: it provides a coarse
-heuristic for triggering OOM killing rather than strictly enforcing
-TTL protection for each individual memcg.
-Strengthening these semantics could have far-reaching implications.
-
-So I'd really suggest keeping the existing loose semantics while
-addressing our problem (many memcgs have reclaimable pages, yet
-size >> sc->priority (12) evaluates to 0, leading to premature OOM).
-
-diff --git a/mm/vmscan.c b/mm/vmscan.c
-index 5f95176f7969..dcfc88934876 100644
---- a/mm/vmscan.c
-+++ b/mm/vmscan.c
-@@ -4517,7 +4517,7 @@ static void lruvec_evictable_size(struct lruvec
-*lruvec, struct scan_control *sc
- }
-
- static bool lruvec_is_sizable(struct lruvec *lruvec, struct scan_control *=
-sc,
--               int max_zone)
-+               int max_zone, int priority)
- {
-        unsigned long total, sizes[ANON_AND_FILE];
-        int swappiness =3D get_swappiness(lruvec, sc);
-@@ -4526,13 +4526,13 @@ static bool lruvec_is_sizable(struct lruvec
-*lruvec, struct scan_control *sc,
-        total =3D sizes[LRU_GEN_ANON] + sizes[LRU_GEN_FILE];
-
-        /* whether the size is big enough to be helpful */
--       return total >> sc->priority;
-+       return total >> priority;
- }
-
- static bool lruvec_is_reclaimable(struct lruvec *lruvec, struct
-scan_control *sc,
-                                  unsigned long min_ttl)
- {
--       int gen;
-+       int gen, priority;
-        unsigned long birth;
-        int swappiness =3D get_swappiness(lruvec, sc);
-        struct mem_cgroup *memcg =3D lruvec_memcg(lruvec);
-@@ -4541,8 +4541,12 @@ static bool lruvec_is_reclaimable(struct lruvec
-*lruvec, struct scan_control *sc
-        if (mem_cgroup_below_min(NULL, memcg))
-                return false;
-
--       /* counting all zones to avoid premature OOM */
--       if (!lruvec_is_sizable(lruvec, sc, MAX_NR_ZONES))
-+       /*
-+        * Count all zones and cap the priority to avoid premature OOM
-+        * when small memcgs have a zero scan budget at high priorities.
-+        */
-+       priority =3D min(sc->priority, DEF_PRIORITY / 2);
-+       if (!lruvec_is_sizable(lruvec, sc, MAX_NR_ZONES, priority))
-                return false;
-
-        gen =3D lru_gen_from_seq(evictable_min_seq(min_seq, swappiness));
-@@ -5681,7 +5685,7 @@ static int shrink_one(struct lruvec *lruvec,
-struct scan_control *sc)
-        if (need_rotate)
-                return MEMCG_LRU_YOUNG;
-
--       if (lruvec_is_sizable(lruvec, sc, sc->reclaim_idx + 1))
-+       if (lruvec_is_sizable(lruvec, sc, sc->reclaim_idx + 1, sc->priority=
-))
-                return 0;
-
-        /* one retry if too small */
 
 
-DEF_PRIORITY / 2 is also the lower bound for sc->priority in
-set_initial_priority(),
-assuming the following clamping is intended to work as expected:
+On 12/4/26 11:15, Reinette Chatre wrote:
+> asm/mpam.h includes linux/arm_mpam.h but uses nothing it declares.
+> Every file that relies on linux/arm_mpam.h includes it directly.
+> 
+> Remove the include so that linux/arm_mpam.h can include asm/mpam.h, in
+> preparation for using the task MPAM accessors from linux/arm_mpam.h.
+> 
+> Suggested-by: Ben Horgan <ben.horgan@arm.com>
+> Signed-off-by: Reinette Chatre <reinette.chatre@intel.com>
 
-sc->priority =3D clamp(priority, DEF_PRIORITY / 2, DEF_PRIORITY);
+Reviewed-by: Fenghua Yu <fenghuay@nvidia.com>
 
->
-> --
-> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209143133.41=
-63015-1-liuxiang.277@bytedance.com?part=3D2
+Thanks.
 
-Thanks,
-Barry
+-Fenghua
+
+> ---
+> Changes since RFC:
+> - New patch.
+> ---
+>   arch/arm64/include/asm/mpam.h | 1 -
+>   1 file changed, 1 deletion(-)
+> 
+> diff --git a/arch/arm64/include/asm/mpam.h b/arch/arm64/include/asm/mpam.h
+> index 70d396e7b6da..05aa71200f61 100644
+> --- a/arch/arm64/include/asm/mpam.h
+> +++ b/arch/arm64/include/asm/mpam.h
+> @@ -4,7 +4,6 @@
+>   #ifndef __ASM__MPAM_H
+>   #define __ASM__MPAM_H
+>   
+> -#include <linux/arm_mpam.h>
+>   #include <linux/bitfield.h>
+>   #include <linux/jump_label.h>
+>   #include <linux/percpu.h>
+
 
