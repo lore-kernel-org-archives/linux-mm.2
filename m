@@ -1,117 +1,91 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id F14DD606A31A
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 17:53:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 22CEA606A329
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 17:57:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=W3sGB6FU
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=iiKEOw5U
 Received: by kanga.kvack.org (Postfix)
-	id E08066B090B; Thu, 10 Dec 2026 12:52:35 -0500 (EST)
+	id 401966B090D; Thu, 10 Dec 2026 12:57:07 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id DE0CA6B090D; Thu, 10 Dec 2026 12:52:35 -0500 (EST)
+	id 3D8926B090F; Thu, 10 Dec 2026 12:57:07 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id CF59E6B090E; Thu, 10 Dec 2026 12:52:35 -0500 (EST)
+	id 2EDA26B0910; Thu, 10 Dec 2026 12:57:07 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id A82F96B090B
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 12:52:35 -0500 (EST)
-Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 3E347A083D
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 17:52:35 +0000 (UTC)
-X-FDA: 85528818270.20.A73E177
-Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com [209.85.221.70])
-	by imf11.hostedemail.com (Postfix) with ESMTP id 73BCC40013
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 17:52:33 +0000 (UTC)
-Authentication-Results: imf11.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=W3sGB6FU;
-	spf=pass (imf11.hostedemail.com: domain of 34OYaawoKCHksalkkbcloqdlldib.Zljifkru-jjhsXZh.lod@flex--vdonnefort.bounces.google.com designates 209.85.221.70 as permitted sender) smtp.mailfrom=34OYaawoKCHksalkkbcloqdlldib.Zljifkru-jjhsXZh.lod@flex--vdonnefort.bounces.google.com;
-	dmarc=pass (policy=reject) header.from=google.com
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 0FAD56B090D
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 12:57:07 -0500 (EST)
+Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 85AEEC07FB
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 17:57:06 +0000 (UTC)
+X-FDA: 85528829652.02.CD575DF
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf25.hostedemail.com (Postfix) with ESMTP id AC8FBA0018
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 17:57:04 +0000 (UTC)
+Authentication-Results: imf25.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=korg header.b=iiKEOw5U;
+	dmarc=none;
+	spf=pass (imf25.hostedemail.com: domain of akpm@linux-foundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796925153;
-	b=CurcNbiycYBckFleDMGJu/pDi0exTMoRDJU2I1Bf/ggLt3dfNW5Zy/vdt6w/PpRtMXbzyx
-	isnSFoPpsHWTl2FBS6AAplyvisrG+bf4r9xPPeF4+/CZSEbNrLiyNk/wet+78fGi0/ctJX
-	4hLlnl0ZIm0XfDcLSGWtlAa5FaQUQd0=
+	t=1796925425;
+	b=AGZPVPXCYiV7JwcwLdE0MkGBUtKeaIWCg4YH8B0s8joY2h32kUyg66+8YKCtlFInodNNvB
+	SG/BOsYpKKXzBJ7EzwUB1+FY/cjnG1ErBgdEaKDEhkm21D1suLpxU743t+q/s4Nt1zY/gx
+	fmcLPy8fHIykx0FahhXK6zhkjDU+E2w=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796925153;
+	s=arc-20220608; t=1796925425;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=xjYepXU+v40CFKAepEdHt90wF9M/ghCtPUlWN1EpcEQ=;
-	b=rzfCvQkZ8I0rE0n1IqwtnkVfJnJop1m2pxDJ80wm4IAfoqi5623IrqKHKmScP1PPTLR6gJ
-	F+rgMQJAtF+I1NVRg7Lh+9t4HRc11uSd6dEvK4DU1lDDulbNS17gbQgHC2ww7bJaosKUBy
-	9zEhZn5g7sewGhlPHCexTKtXR8ro484=
+	bh=L4vGMixSTX/WECAH41MbDo9yEwavA149wQnqFCgt57s=;
+	b=TTzIxhlZXfqOC9Cdf7/fonV8SBOIDCzmqayyFlIwy9FLaRwIxGEkwUOJjZSiyaxTV6SpHo
+	yVhnrzAy6ZjqliCjPb5ZPGFy30OIPAC21NbRo921TKi1gtSi2AVxQgKfVLVBATFdPo/AF3
+	EVO5VX4tpWwRfEv23trkQKsnaKhdyK8=
 ARC-Authentication-Results: i=1;
-	imf11.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=W3sGB6FU;
-	spf=pass (imf11.hostedemail.com: domain of 34OYaawoKCHksalkkbcloqdlldib.Zljifkru-jjhsXZh.lod@flex--vdonnefort.bounces.google.com designates 209.85.221.70 as permitted sender) smtp.mailfrom=34OYaawoKCHksalkkbcloqdlldib.Zljifkru-jjhsXZh.lod@flex--vdonnefort.bounces.google.com;
-	dmarc=pass (policy=reject) header.from=google.com
-Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-4e1fecfe012so11919f8f.3
-        for <linux-mm@kvack.org>; Thu, 10 Dec 2026 09:52:33 -0800 (PST)
+	imf25.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=korg header.b=iiKEOw5U;
+	dmarc=none;
+	spf=pass (imf25.hostedemail.com: domain of akpm@linux-foundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id D1DA843C1D;
+	Thu, 10 Dec 2026 17:57:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63DFB1F0092B;
+	Thu, 10 Dec 2026 17:57:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796925152; x=1797529952; darn=kvack.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=xjYepXU+v40CFKAepEdHt90wF9M/ghCtPUlWN1EpcEQ=;
-        b=W3sGB6FUIcBtSnT3NQkyXyKTlbq1bfHySBh16VmEMsohy6wVJITUl8ijse5xfECRVA
-         ypgR4ORndtASX1i6lkAsaHra0RpJnd/zhpyIfb9GvY3EbpUaoTyRQa4fgXKb3mPzKWSB
-         iO30mA1crf8Y/XzjGtSorSgrBNjltDgLYl6StPU0YYGpfgXPKDXZ3f0zpBHz8qoMaWHI
-         G3gGrNCrwxJpXM9rZmQ/XPVHuRgHpwCME5SZdOPjpMvryleJNdDPyp5Olceo7CNXKEm0
-         kT+4o5/bwpXcRXJI5RjYsO9RBrjlbw7ePDXGbPZ5vCqwKPsyrkzBlILHbxLMTeRerEFy
-         2DLA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796925152; x=1797529952;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=xjYepXU+v40CFKAepEdHt90wF9M/ghCtPUlWN1EpcEQ=;
-        b=MH+w40662OYdsyF/FqZbXq5xdo3rNwmClpnNTDI7ygce0TAVnD7+AErMDdsJFHUX0M
-         8oPbVZwka87cWaLUwABEDp6TCryoHDek+8vnG9pmNTT1eUIyv5aeqrcqw1unIL9fJt3d
-         9CYX4LkvPoEVDGjuCT0lUtRLnicN5xinsKDjDhxUi3fWch1M8t7Jjrv6aujCXHJDNBd1
-         MwjtBDu37NYI2jHvK/AkEUqctZtZs5l/hMvEkLSI86o0xIMjGn2khCnFOC30TtfI4eNc
-         TS8XeEtpbjpX0jUhxJT97wS7bCoirmH0bUWnFeYX+1V4wVsHX3KaOPk5fKBtzN3a1bbh
-         Rb4w==
-X-Forwarded-Encrypted: i=1; AL+hErGHrdO3Ex05s9RzDnC7b6wrAG0u2esHgGk0EAT8aWRP/EWQRKWddRhFFrqajzDE6fjuAuMXKGAHYw==@kvack.org
-X-Gm-Message-State: APuU4Z9BZ0nY70ss4oF4sObGGaMqZQbAPzzv0TA+Nz6SMCa96VnLAFNl
-	lGLvVW+lSR9jNjA7gSSez5K9tZ6bRY6i/u3V3gzSRYGFB8Wm8S45eTi2RTCIHxgGXotD8n2Zgjs
-	w+Oj9D2gcUTOFywZvNPNPPg==
-X-Received: from wrop11.prod.google.com ([2002:adf:f20b:0:b0:4b7:c81b:b8e8])
- (user=vdonnefort job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:600c:474e:b0:4bb:6687:5386 with SMTP id 5b1f17b1804b1-4bc27a1ffb6mr1907255e9.19.1796925152026;
- Thu, 10 Dec 2026 09:52:32 -0800 (PST)
-Date: Thu, 10 Dec 2026 17:52:09 +0000
-In-Reply-To: <20261210175209.224169-1-vdonnefort@google.com>
+	d=linux-foundation.org; s=korg; t=1796925423;
+	bh=L4vGMixSTX/WECAH41MbDo9yEwavA149wQnqFCgt57s=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=iiKEOw5Ug23DRlTbnsJDtDB2YA9drotDy8aoPoOVJYd9W/yymt8S2nMNYVOxng15E
+	 HmnZI41Qcg6uWPKgBBkFRnkpx0zsHuS1DVMp7q6seVF4nu5Oqalw+70lJVDLqgihPX
+	 1Lbk2CfYb/KW3NJSE77jPiSTBfxSLllXIl+zEyAM=
+Date: Thu, 10 Dec 2026 09:57:02 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: Vernon Yang <vernon2gm@gmail.com>
+Cc: david@kernel.org, muchun.song@linux.dev, osalvador@suse.de,
+ manfred@colorfullife.com, dave@stgolabs.net, nao.horiguchi@gmail.com,
+ hannes@cmpxchg.org, linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+ Vernon Yang <yanglincheng@kylinos.cn>, stable@vger.kernel.org
+Subject: Re: [PATCH v2] ipc/shm: fix SHM_HUGETLB size overflow in newseg()
+Message-Id: <20261210095702.786fee8469b00edb451c45e6@linux-foundation.org>
+In-Reply-To: <20261210150743.613959-1-vernon2gm@gmail.com>
+References: <20261210150743.613959-1-vernon2gm@gmail.com>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
-References: <20261210175209.224169-1-vdonnefort@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261210175209.224169-10-vdonnefort@google.com>
-Subject: [PATCH v4 9/9] optee: Unmap dynamic protected memory from direct map
-From: Vincent Donnefort <vdonnefort@google.com>
-To: catalin.marinas@arm.com, will@kernel.org, rppt@kernel.org, 
-	akpm@linux-foundation.org, m.szyprowski@samsung.com, jenswi@kernel.org, 
-	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org
-Cc: mark.rutland@arm.com, robin.murphy@arm.com, ryan.roberts@arm.com, 
-	sumit.garg@kernel.org, sudeep.holla@kernel.org, ardb@kernel.org, 
-	thierry.reding@kernel.org, david@kernel.org, danielmentz@google.com, 
-	linux-arm-kernel@lists.infradead.org, linux-mm@kvack.org, 
-	iommu@lists.linux.dev, op-tee@lists.trustedfirmware.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Vincent Donnefort <vdonnefort@google.com>
-Content-Type: text/plain; charset="UTF-8"
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 73BCC40013
-X-Rspam-User:
-X-Stat-Signature: 5zg9e4eam5bbgw6hf37qss9h7k9mu8ye
-X-Spam-Status: No, score=-26.7 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=unavailable
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: 87zaarz9ji8prjk946pi5e4axhc5ia3y
+X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,NICE_REPLY_A,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796925153-972323
-X-HE-Meta: U2FsdGVkX1+ZXfis5J4WVr4Ut0C1F2OtoPvEHc5DAG1R70/vKSGC/Af5jMTIeZqX7vUxqeSrqiHAmIBDsYNgxFouLWXpcQ1tgGpopJHVuTtBfgeduZWlhzoa3qobszcvyJKEej/ZOZQDJ+UrHKglMv1KdfyWTfVTDJYZwNREFHySeG7TlX94rFyE904rabkjO8tV0UiRZjdyWQ6q0uNjqZvottUi7b+d0G0uaF8KxAQ4fkBE5vTPfT3x2265kZQsP6NTT+oQtVtgQfq7E0scrnpIoz/oWJznsBx6w1ueRr9axOZcs5o2ZKAMDOvpWoQnLtFGaG82YPBdQqwUOtXdONsHnuuY3rXuyffDngoDpPvf8g9Y/bomYGxh8uL0axKDRc7q+wQ3vkYn5Ybp05GBRzGvP0Gp3PXwjwMRQv/qQnCMW5MLF2eepA2gS7Nsp9ALFdi2+GqPdzfFHdR+LKllqi9IWLVZWpjNwd8HD2FRdxQ8lsNiwxnXgqrwJczyuCBYKHX1etL8gpwhaXkey6FaDMFPimeq71dh7C4gmGvf8oMo5DXlbwiTKHCmacoRB88DvO5DfsqqBJcAYTsNYkZi/t6QOrYEsRTJgKxEQOvDLXhWTy1XLWtJKkYAo2IXtttA8eYyKpTUL8HPB9V4tB/9FA7EuKNeIZ4/pIjd3ddCwHKZVETlsiPIhj3gC2r9HJQIpxe8mQild4XZrKQE42OiUttN4tXEpArRi4sArxUKi/puOxAcRu7kB1T0YUuVFQ2IgAq56N4jNvzVExi1FDgAqBNCSnQn2rYFDW4x0oNgtBh5jV5qZJ3p3LiMbZZm0ZXMyWBDmdPSeji1a0nHqjfmqCDg0LJBC2KRaapWAlspxT/SdoC44HB42+LE1jvqBbzLWUb0/SdL6ofJlhfW20LcO1pzOIlueJHs22DmpWwVkV0HrnPYV2o9iIQ4IooWa7kTIQW0pnXlFmzYZaA3qMr
- uAlBY7od
- UcygRTQUOVbPthuyu4Oa2F8Wr9hs1IYjkL7xjC1mNtdbS1xQJ/DBclwnlUUyHDVvoaz6kzMPumnFGeX8cRKeugsFdlU0pTW2KhoV627LMQDxXd9BUzDDi0iDIpbR18oJ0mJ++Zw/s2HUtzv+1G6pt6a/tamXQUkeP1ey/NEPquyYFBQu0LTtZZuQTSFMEJu2Ld7V7lNPerAxEeeYebVEkVieFdPfnzauZfUKAaKaMgV7b9XHVKA11hm8KO0/AjzxzslsvOIiLAi8cdPRvEyqeFBuccln3qyeYU/+hpHvuG2qHzaLzLzUjCrpAklbG5+r9/P8l+7zh1JtMyca9NGiNVN3wo73bKosB+Hs9yapbacczn13JwyCtHSIhbBzNHU5wR4Hn5HXA6EB9XCysPrDV/uOen40GFnCSLT7XdgOwdyli7Bo9LlWJKa9sZE1+imqy98UAhNdV/4tZFSLY5kuRMHQw7HE6E+coFK2vnCdJntjUolFo+ATFIpDE3ERw9JxjxN4svGYnLfc/UvuS2wyfFYbt535nZj+3m4fvHGTe4hh/98PCcBdFs6ZozWsXAGlUVT5bFUzaZdOmmb1/YZc6dBIC8UYg3uzAvI4fAn0E0OAE24Mf+/99BqG3yA+tJUDV+nPqHg/4hW1QrORTIpAxHrpoHh8i9rLHyMK5wj0EbEUrkVeWO34J6vmJOcWB93V3tl+G7mAjYrRLRH58e413dBg3kfxRLiPSooJh2nOKbx62Jduvddht7eLFQ2iEd/9krG9g08+Jlsi3O2IkfjlELlUrpuWJsNxh6tdPrFP6r3DTS/ocH3VNT9rdM7h7wlTNyWCzsqfoYYiBX3VEB8dROvhARv2Jsc8rQV2kG1/SWZ1DYM4lfuKmR3r6wK9NAtzTISyPTq8i1dkGwWLRnthF7c7j6nlPNZPvRDtYcFemyAXyMMDE2Bg8vyuXtg==
+X-Rspam-User:
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: AC8FBA0018
+X-HE-Tag: 1796925424-858400
+X-HE-Meta: U2FsdGVkX1+mlGAgk1tb0YEBAiApppAGDV9jptPpp+jcaiIU+ollIFkHtDbVasNO9eXSYfotSNPbs0HJqEFMnu32CkbFypOZKAHp8z+/CPB3Xqm9sY0zDttTMAZREJFFx8mJ2i3+uVluwV7Rmj49gKKZHPNBnycrMAYJYxpsmJpWZmKMqVDxN+zoM33HHs3OKKjattG0dM01tkev2VKhUrWNUbS3XF6odkXI05s87lAedDMl/r7JI7qH9D+p6szFl/5wPq3FVfLyBxxknh8nSxfGJtKZMrMYX27KxPzWIqfDCiStLUCN3j4duVM33C/TyURKMXkuTxzuKEHxkkCphIXjBi44RXjrEP49E2haVLFYk3XE4LvTkJrtUek1VXPBU5i+GJkd7i0RHGnoYvkHzzVZHOjangjblHmtOCz/8SYayMdZcVpgDO8tKd1Pf7AGPklKnXwthbruEOe8eBXtTxZ/QbbIT2XKt1d2fuYtU+h3FEMTUV5L8fRK5NPV7ORRWB250KEFoy8oql3IPtm4R+AsSUeswEBcz97oYfSyZAAwArdzA/K52GBFLw94ppaYVIyHhHj/YL5Jg/0vyoFTFGA/jOGYOZGh0we3JMM1asRN5lYgzw9jrpDu3kiAohICpb7S5FG6DGGjMUyhknyOPvzY9scX0T4qQfQw1L7ObgBmUlG7vwXCuf5hs6B3bJstgn+uisMSBUv0Gyz3rjvHUQVfSQVP2eBi3rpyatoiGsM3ch60K7lamQYJ9UMY507EGIR6KUlR+wrjxQoq2cqcarOJEdyfNkxF//MfTBsPR5mqo+5ulgwZEef+mjIOcruEVIhrk/uzezSVAl26IP7QG4IpE4NqsIU6baSDIayaOTqa4FvipyEsH1+xBR7gTiKuhUal1Ar97mRcEvU8hYD5nEJAuboNbu95F2juq4D+UinOu2fMgpwx3mAI3yyN7aGkiU5JqQ0EIMoC3hU5dKQ
+ tKxv4RZA
+ wnVRH+Yq7S0YCDqfdWxA5Unr6rw33fcjcaOhUkMvuqRynzkqwmCTSuejc8JV+f5YC9FT4xcAjWqXjb8PB+cZqujLI/oieGu8veP9Lw4jT0PtfkkzxtTRzdxL2vru5bANJKrkMLbrRoDqy2675s9CRLOEpF9jIjAPqcBkaIyWHn4hgOCpBCQWk9khoqvNgHHYJwHS31MKuYhN77xMlSBVfs2GszWA5EvraUF5rBxi3G/Cs/PmABYLYDomHPJ6tzhRhZwDsUQHGaL7QLo8cHckhatuND96Xxa7hUTnxKX/0jlS/wr8UfeHKmP4eEfItd9BkSRpdI7HGNV4109KdtR+X9h/pzJpSlQMy72w/HMP86bInioNTNztQ9lpKgEbpk329ejHLEAw+sv8/pz+Npsa+cCM6/A4+AQA2wijN5jY2k3aT0Ejk25jLmTBliSXBSYMc3JEH2m7VQj8vgCEzRmjU4oFZexQYPTCLr7syynF3PwHc6VJ2sj+38LrXaxk8NeLdHnMzB0iLL4XYtL2C0YU5kkU15ZnD9KdKOo6UI8x01r+KhGSHGaBQNl6QACLdwBG2HGTEJOlECEBv0vQ=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -120,126 +94,34 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When memory is lent to secure world, fatal CPU speculative reads can
-still occur while it retains a cacheable mapping. Use zap_direct_map()
-and restore_direct_map() to unmap pages before lending and restore them
-upon reclaim.
+On Thu, 10 Dec 2026 23:07:43 +0800 Vernon Yang <vernon2gm@gmail.com> wrote:
 
-If the architecture cannot modify the direct map globally, a
-lendable-dma-pool reserved-memory node can be used to back those
-allocations.
+> From: Vernon Yang <yanglincheng@kylinos.cn>
+> 
+> Two missing size overflow checks on the SHM_HUGETLB path in newseg()
+> allow shmget() to create invalid shared memory segments:
+> 
+> 1. hugesize = ALIGN(size, huge_page_size(hs)) can wrap to 0 when
+>    huge_page_size(hs) > 16 MiB (e.g. 1 GiB) and size is near SHMMAX.
+>    This creates an unattachable segment backed by a 0-byte inode with
+>    no reserved hugepages while charging ns->shm_tot.
+> 
+> 2. hugesize is passed to hugetlb_file_setup() and assigned to signed
+>    loff_t inode->i_size without checking MAX_LFS_FILESIZE. With
+>    SHM_NORESERVE and hugesize > LLONG_MAX, hugetlb_reserve_pages()
+>    succeeds and leaves an inode with a negative i_size.
+> 
+> So check for ALIGN() wraparound and (u64)hugesize > MAX_LFS_FILESIZE in
+> newseg(), returning -EINVAL for both.
 
-Signed-off-by: Vincent Donnefort <vdonnefort@google.com>
----
- drivers/tee/optee/protmem.c | 55 +++++++++++++++++++++++++++++--------
- 1 file changed, 44 insertions(+), 11 deletions(-)
+lgtm, thanks.  afaict these segments simply can't be attached because
+do_mmap() rejects both sizes and creating one needs CAP_IPC_LOCK or
+vm.hugetlb_shm_group.  If that's the worst effect then I don't think
+this needs -stable.  If there's some worse impact, please tell us and
+we'll add that info to the changelog.
 
-diff --git a/drivers/tee/optee/protmem.c b/drivers/tee/optee/protmem.c
-index bf2c678108df..b6f698e25421 100644
---- a/drivers/tee/optee/protmem.c
-+++ b/drivers/tee/optee/protmem.c
-@@ -6,6 +6,7 @@
- 
- #include <linux/errno.h>
- #include <linux/genalloc.h>
-+#include <linux/set_memory.h>
- #include <linux/slab.h>
- #include <linux/string.h>
- #include <linux/tee_core.h>
-@@ -21,6 +22,7 @@ struct optee_protmem_dyn_pool {
- 	u_int mem_attr_count;
- 	refcount_t refcount;
- 	u32 use_case;
-+	bool unmapped;
- 	struct tee_shm *protmem;
- 	/* Protects when initializing and tearing down this struct */
- 	struct mutex mutex;
-@@ -32,6 +34,33 @@ to_protmem_dyn_pool(struct tee_protmem_pool *pool)
- 	return container_of(pool, struct optee_protmem_dyn_pool, pool);
- }
- 
-+static int zap_direct_map_dyn_protmem(struct optee_protmem_dyn_pool *rp)
-+{
-+	int ret;
-+
-+	ret = zap_direct_map(phys_to_page(rp->protmem->paddr),
-+			     rp->protmem->size >> PAGE_SHIFT);
-+	if (ret && ret != -ENODEV)
-+		return ret;
-+
-+	rp->unmapped = !ret;
-+
-+	return 0;
-+}
-+
-+static void restore_direct_map_dyn_protmem(struct optee_protmem_dyn_pool *rp)
-+{
-+	if (WARN_ON(!rp->protmem))
-+		return;
-+
-+	if (!rp->unmapped)
-+		return;
-+
-+	restore_direct_map(phys_to_page(rp->protmem->paddr),
-+			   rp->protmem->size >> PAGE_SHIFT);
-+	rp->unmapped = false;
-+}
-+
- static int init_dyn_protmem(struct optee_protmem_dyn_pool *rp)
- {
- 	int rc;
-@@ -42,19 +71,15 @@ static int init_dyn_protmem(struct optee_protmem_dyn_pool *rp)
- 		goto err_null_protmem;
- 	}
- 
--	/*
--	 * TODO unmap the memory range since the physical memory will
--	 * become inaccesible after the lend_protmem() call.
--	 *
--	 * If the platform supports a hypervisor at EL2, it will unmap the
--	 * intermediate physical memory for us and stop cache pre-fetch of
--	 * the memory.
--	 */
-+	rc = zap_direct_map_dyn_protmem(rp);
-+	if (rc)
-+		goto err_put_shm;
-+
- 	rc = rp->optee->ops->lend_protmem(rp->optee, rp->protmem,
- 					  rp->mem_attrs,
- 					  rp->mem_attr_count, rp->use_case);
- 	if (rc)
--		goto err_put_shm;
-+		goto err_restore_direct_map;
- 	rp->protmem->flags |= TEE_SHM_DYNAMIC;
- 
- 	rp->gen_pool = gen_pool_create(PAGE_SHIFT, -1);
-@@ -75,7 +100,12 @@ static int init_dyn_protmem(struct optee_protmem_dyn_pool *rp)
- 	gen_pool_destroy(rp->gen_pool);
- 	rp->gen_pool = NULL;
- err_reclaim:
--	rp->optee->ops->reclaim_protmem(rp->optee, rp->protmem);
-+	if (rp->optee->ops->reclaim_protmem(rp->optee, rp->protmem)) {
-+		rp->unmapped = false;
-+		goto err_put_shm;
-+	}
-+err_restore_direct_map:
-+	restore_direct_map_dyn_protmem(rp);
- err_put_shm:
- 	tee_shm_put(rp->protmem);
- err_null_protmem:
-@@ -111,7 +141,10 @@ static void release_dyn_protmem(struct optee_protmem_dyn_pool *rp)
- 	gen_pool_destroy(rp->gen_pool);
- 	rp->gen_pool = NULL;
- 
--	rp->optee->ops->reclaim_protmem(rp->optee, rp->protmem);
-+	if (!rp->optee->ops->reclaim_protmem(rp->optee, rp->protmem))
-+		restore_direct_map_dyn_protmem(rp);
-+	else
-+		rp->unmapped = false;
- 	rp->protmem->flags &= ~TEE_SHM_DYNAMIC;
- 
- 	WARN(refcount_read(&rp->protmem->refcount) != 1, "Unexpected refcount");
--- 
-2.56.1.987.g2ec0ab4260-goog
+Also, a request above LLONG_MAX without SHM_NORESERVE used to fail with
+-ENOMEM and now fails with -EINVAL.  I think that's fine - it's what
+shmget() without SHM_HUGETLB returns for the same size.
 
 
