@@ -1,92 +1,92 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C19CC606A325
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 03:25:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 85413606A31D
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 03:25:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WucmQxfE
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UtS+0ETR
 Received: by kanga.kvack.org (Postfix)
-	id 9BB8C6B069B; Wed,  9 Dec 2026 22:24:56 -0500 (EST)
+	id D8BB36B069D; Wed,  9 Dec 2026 22:24:58 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 992136B069D; Wed,  9 Dec 2026 22:24:56 -0500 (EST)
+	id D63416B069F; Wed,  9 Dec 2026 22:24:58 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 859BC6B069E; Wed,  9 Dec 2026 22:24:56 -0500 (EST)
+	id C030F6B06A0; Wed,  9 Dec 2026 22:24:58 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 571A56B069B
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 22:24:56 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id D89FA1C360A
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 4FDD86B069D
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 22:24:58 -0500 (EST)
+Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id CBFC0A05DE
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 03:24:57 +0000 (UTC)
+X-FDA: 85526631834.20.5785053
+Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
+	by imf23.hostedemail.com (Postfix) with ESMTP id 0DCFF140006
 	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 03:24:55 +0000 (UTC)
-X-FDA: 85526631750.12.255E312
-Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
-	by imf23.hostedemail.com (Postfix) with ESMTP id 26B14140006
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 03:24:54 +0000 (UTC)
 Authentication-Results: imf23.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=WucmQxfE;
-	spf=pass (imf23.hostedemail.com: domain of 3hBsaawoKCIMq0ov1no0vunvvnsl.jvtspu14-ttr2hjr.vyn@flex--jthoughton.bounces.google.com designates 209.85.215.199 as permitted sender) smtp.mailfrom=3hBsaawoKCIMq0ov1no0vunvvnsl.jvtspu14-ttr2hjr.vyn@flex--jthoughton.bounces.google.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=UtS+0ETR;
+	spf=pass (imf23.hostedemail.com: domain of 3hhsaawoKCIUs2qx3pq2xwpxxpun.lxvurw36-vvt4jlt.x0p@flex--jthoughton.bounces.google.com designates 209.85.216.70 as permitted sender) smtp.mailfrom=3hhsaawoKCIUs2qx3pq2xwpxxpun.lxvurw36-vvt4jlt.x0p@flex--jthoughton.bounces.google.com;
 	dmarc=pass (policy=reject) header.from=google.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796873094;
-	b=iPeKDIMvgWqmGMdz7y3zvWwuMdbGjct/V24QbM37VmMwRPQNigR+tQYyD4x+fOvzbBejCV
-	okBkZIlWrrxhi3X57jlzhDhyYJ+gGUb+RLPX+LRNS4zC6rrNdparRUuA5hRhLWKqZEapQF
-	Vw7cK0YhIwLxLt9F1UvACZIRcZWs8d0=
+	t=1796873096;
+	b=aNFysjidhyDME5EcrW8M+4l7u4zo4okC2tpI3kvrrJyM1xJocVERCwWt1Q66BQJ+K8X3zg
+	5Ze03LBF2N9pu2lo+IuiWK8uaPIeNKjfpF5FvT/S6PWigakMXB/zngWIxe2GrszbuG9B+K
+	oMab/baA5W/QuUJXu2/3uBuUSn2OkqY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796873094;
+	s=arc-20220608; t=1796873096;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=iSSOefpSbD8sVpjkpWw//cDN0aKgvGwKNBHFdIn6L2A=;
-	b=WqzPy2BhARx4M1uo84vEPHHPu6p6fMsUIMWphWZbS39GRsUKPJbJoP8Le+3cU14o4MODle
-	OSZC/5c3BJjpAT3npGOPENev63wDnvuGOvPYyVAuDRIh1PcGYJHUkUe7eT3rjRLtkRei0Z
-	mQNM2+HPg30RdDUFkfqUbSAk6ZqBkuY=
+	bh=3FRZKsIpjQH+llFupzbY5fOXT+WuGwiTN9SfhxPcXmw=;
+	b=tLookx3Dzv76Kvbbv05VDA4EoxRuG6W9prNjn/6cUIx+xjVwng8+bd/glYONNNSWs1An0F
+	G7tRsXgMjx6iwd1k6ypugkMvB4SpK1xTiYuPQsgS07+Rva7HRU0dPgcsZ+XTIBB0xa4O73
+	PsiGLpWR+G4XC3BifuMYAv8+SaoXJ2I=
 ARC-Authentication-Results: i=1;
 	imf23.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=WucmQxfE;
-	spf=pass (imf23.hostedemail.com: domain of 3hBsaawoKCIMq0ov1no0vunvvnsl.jvtspu14-ttr2hjr.vyn@flex--jthoughton.bounces.google.com designates 209.85.215.199 as permitted sender) smtp.mailfrom=3hBsaawoKCIMq0ov1no0vunvvnsl.jvtspu14-ttr2hjr.vyn@flex--jthoughton.bounces.google.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=UtS+0ETR;
+	spf=pass (imf23.hostedemail.com: domain of 3hhsaawoKCIUs2qx3pq2xwpxxpun.lxvurw36-vvt4jlt.x0p@flex--jthoughton.bounces.google.com designates 209.85.216.70 as permitted sender) smtp.mailfrom=3hhsaawoKCIUs2qx3pq2xwpxxpun.lxvurw36-vvt4jlt.x0p@flex--jthoughton.bounces.google.com;
 	dmarc=pass (policy=reject) header.from=google.com
-Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-ce131c6d29dso1576289a12.1
-        for <linux-mm@kvack.org>; Wed, 09 Dec 2026 19:24:53 -0800 (PST)
+Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b7f8421792so1144215a91.2
+        for <linux-mm@kvack.org>; Wed, 09 Dec 2026 19:24:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796873093; x=1797477893; darn=kvack.org;
+        d=google.com; s=20260707; t=1796873095; x=1797477895; darn=kvack.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=iSSOefpSbD8sVpjkpWw//cDN0aKgvGwKNBHFdIn6L2A=;
-        b=WucmQxfECSr9PWlvaba4lzm+bU92MpFqDB/nKhtyPjQ6jHuypj9+oS6OHB6QPm6rEP
-         1iWUiXWynHhUW+RwiLoFbQ3QDLhdpAMvq3sC6zUBUXZ7OHfDdJIWRwueN0t0L7KZxkWd
-         5h6K21UaBNxVynuifkA271ygKI6BGG4n8B5Tiw9cfKsxiYdlXMwvng9Y/+lQz7K06aTF
-         /piluGZTK07F4i0CResDT0cQ7qqqOZG5DhoQaBYmZHhIG05LEsaA7dAbcfUumZnbG+Bh
-         56JLRiiSl2lb1YnvQ0BbaW0RTrovsj8tbcB91cwtNvG7C4CDD7jvo8EjHN0i2cFkHNMA
-         TQLg==
+        bh=3FRZKsIpjQH+llFupzbY5fOXT+WuGwiTN9SfhxPcXmw=;
+        b=UtS+0ETRCZ8YYmiGzEj4yaQVzGTWkg/mCCILkAldUJXsEeBl/nv3riQSyt674d5x+D
+         JyrMzAA2h2WY514DsQ9jEHkDX/4n5/bM3nyCz/LaWgCC4sPKhA8opmlw8Zav6IL8iMwz
+         /+GoirK63aFJyVcaAN5kYfq/OwGXRmHB/r4ybruzYREC589vnv0VylmehRVVKnXDLG0E
+         r/DttQ+uj4KsubVlWysCHpvXppgbwrlpY/FVsRuPyqUQESpi4nhmtqLpjy2b7RMnStM0
+         Hoe1HVGlmDBR1wwMtbZMrwB82qseUyHPKv6I/DhyycBiNPRZouxrJB2D1Rd1/qXuGNl0
+         wy/g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796873093; x=1797477893;
+        d=1e100.net; s=20260707; t=1796873095; x=1797477895;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=iSSOefpSbD8sVpjkpWw//cDN0aKgvGwKNBHFdIn6L2A=;
-        b=JBO+kvHmty6ChyAxJ6qOmKmjU4exz3+frY4ObYcvRr3cv82zPvuBfgLNmjsW11w6hI
-         0C0qr6ArF+TJ9lZ3P9Zmv1tQ5UDB/itzuiyLbu+P+1JG4XFAWRLSBL1kehnjqbxUxm0o
-         abm5yHBUZrYj7sJ7ZeL3vy5/5EqwG5Dbia5DmHp4vFzLSo84bDnN+dquqzmh9vJqJpOG
-         ZZqLY0VIElgLWGjYSWWceqs+5t2QFQcoyxfi6qI3RdnzvovJlv2idOZstmShiYwasih9
-         vHKWZnKs5S5E7AmJtkC61BNegQRdwuTj76yrJzg1n5QOgyMVbK5oiH6QW+aXHEaehym3
-         r+9w==
-X-Forwarded-Encrypted: i=1; AL+hErE1fI1QIFXLo8cbmrPQ94ZUiRpt+LgsZdAvjUC8kz73ybLM5lKypmalHKKru2WM3PFgriJQcPu3og==@kvack.org
-X-Gm-Message-State: APuU4Z9U30vmQeBkIA2b9n7Zj7iqwnN5h4ciuUwWMTxGRmcVLtbRJjKF
-	fET0ArplTgx/y4Mj8Qc+Roop+1KRN107oZHeyJMzNHaKL/t8unEPasdJL4a8mIfzOLBP169SkGK
-	hbm8fRhTGwS7t2PY8xc8QYg==
-X-Received: from pgbdp14.prod.google.com ([2002:a05:6a02:f0e:b0:ce1:7808:f30c])
+        bh=3FRZKsIpjQH+llFupzbY5fOXT+WuGwiTN9SfhxPcXmw=;
+        b=xy0qNVLVXU8Wshz7nSAIGZGvHP7jPNeLA8FNQsHXejKCC6vnO4dM+QTqssnhQT1shx
+         OTZjMoHaHUQ/HmpaPcp4ud03113diQbs2u3AGiIRUt5b5bCKNLQRxkMKV2/XlKm3JAFD
+         /Ww3yyVzRQoT7iPiCFcpTzwC5MxhbojjNBDrCqQkrtP0zerhNhCLu3r4knC2/oTFAK1x
+         b0IBFP35dB2nxvybn9hzh6ofYbqrt3m+jAP9gQ/v6G4flXSQDED0bsA6D5jECgXfVGSf
+         2PMbQV/uhALPSrI6+cfyNTcteg6pty0jb4wNSO0dSYWJH9irdphzGSpfET1KrfTPNT35
+         RfZg==
+X-Forwarded-Encrypted: i=1; AL+hErE3yOYVVYhXFNnVntTwuIrYxwIvulQAOu2LrIR0gJ3QNbIT/04NBVzExgUUH0NUqOrou7ECLZCR6A==@kvack.org
+X-Gm-Message-State: AB4q+uEuLdt1FdfIqdtLwTfOOtAiWjS4GEDvaYLPjeQ+fKZUedlo3YCx
+	hVPgwfsot4qGuP5pq5nRUhubB335Q9d4H6zBvO+PTVivNSBTeantyZHIEu+S2Yq92yut7q6gAil
+	+KI9NL3BcKSGPb1HEaQ7Tzg==
+X-Received: from pjbpv2.prod.google.com ([2002:a17:90b:3c82:b0:3b3:e838:829d])
  (user=jthoughton job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a21:400f:b0:40d:5157:feeb with SMTP id adf61e73a8af0-41c565bd0femr5267891637.10.1796873092835;
- Wed, 09 Dec 2026 19:24:52 -0800 (PST)
-Date: Thu, 10 Dec 2026 03:24:18 +0000
+ 2002:a17:90b:2644:b0:3ab:413:49b6 with SMTP id 98e67ed59e1d1-3b86f7084d2mr4513714a91.41.1796873094747;
+ Wed, 09 Dec 2026 19:24:54 -0800 (PST)
+Date: Thu, 10 Dec 2026 03:24:19 +0000
 In-Reply-To: <20261210032427.1373164-1-jthoughton@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261210032427.1373164-1-jthoughton@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261210032427.1373164-11-jthoughton@google.com>
-Subject: [PATCH v5 10/18] arm64/mm: Align vmemmap to maximal folio size
+Message-ID: <20261210032427.1373164-12-jthoughton@google.com>
+Subject: [PATCH v5 11/18] arm64: Support hugetlb vmemmap optimization
 From: James Houghton <jthoughton@google.com>
 To: Will Deacon <will@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
 	Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
@@ -99,19 +99,19 @@ Cc: Kefeng Wang <wangkefeng.wang@huawei.com>, Nikos Nikoleris <nikos.nikoleris@a
 	James Houghton <jthoughton@google.com>, linux-kernel@vger.kernel.org, 
 	linux-arm-kernel@lists.infradead.org, linux-mm@kvack.org
 Content-Type: text/plain; charset="UTF-8"
-X-Stat-Signature: oyagdwxjy47hifqabkjt359hd7yk35kb
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 0DCFF140006
 X-Rspam-User:
-X-Rspamd-Queue-Id: 26B14140006
-X-Rspamd-Server: rspam09
+X-Stat-Signature: yud1d1qwg36d5oxfxprnpy417zzdifhs
 X-Spam-Status: No, score=-26.7 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=unavailable
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796873094-608259
-X-HE-Meta: U2FsdGVkX196pQ6FIUTlheEIftogyYet3QnlgzIWTenIVAdlEErZBRmb2rfddbLiiH4DiYn59fDAcHpPyepXP2+OTPEORZZjYa1Y3amvTezvMzvCmvkR8qrnv+FjIQX0AHgTjOoxwwkgLv0xEHWZqEBvla+JRo4tecKVqGzCwi0RH0juh/qg9MaMRBpefrArQ3gB1IXww1ZcA4d0wwyUHZfkvrWsNvyTj59nZsPy6BzRB5FWFMor3+drU00Co1g6Rmo7NF3rCwlDF0sHM++bGiEyaif7IwdgGYXuGThR8iMHGw/WAVgb/+Ulp8wcI9Jtd7o+Bg8okqB/4qYHIbN3jSW7dsb+cZb7FYJq9Pvr1V8vg/1mIl6gsfq0c610a42qgpr539WK/lO8OxtLiDWJtf+0WvSsIPcflO+lRw8zF4TkQQk4ujap5icq+eOxL9msxLFdWccvs0ILwX42PPqpbaUpK8jo7fbWgCE1Iaiwl7PLUrAA05haj/yeThtHbP+L2gqbw1gSBuik7z0cSoYXbEYxJXGMBxaYp+nxiPjviXkpKkcwsQtdC38VXNXmrrZ6SBL82QoAPdP7YVa+xIqWzHsFEsVFxIuuD1tpdlhjeSodibBKGjhuM1P5tQ9nqX+LAuArx+LWUl4dsVmLpPG4FjwfLFGb0hMzbt4LG9GsS8RLboNrgTwSXc5KrNGNwShozjmr/vAeO7RHEu5u2Y0tH4AfE0yIs4xgHnEQfMMsJuhrkyXjrEvBFdki2a9mWt4J+FITB+tRasIbCt5dmRjhVfnVk7YxAAQLz+8ufyrphuPBY8HqFenYt77OhJZfOgVKzdrYFmVPtrjawvmQ047oL0eQIFmbox2/MI4Lpce/tYzVG1l5IN6ZBQquyYlHHPB/rZfEnPz/CIg0dSIV3lnjWYA1Vu68CRId9IVrWtrJ/BVqrP42fkyWkJ28F/IjxXMFiUTZpVWDVm1CzPVcaN/
- OiUCZjPp
- agZJeqdC10OLhkyEZAhAxU8y9k0KFSUQ7lxehqAPScsHFTcxwm4zQNI6EIU9Hqg8c2WAVE+6ufqDlhuPu4Nkh8yl5QTXMaeeaZekGmgesl9eWwdjpT2wbc3W5BQUZL60BixZYDdLEy1/6sUcgT+WXUIOvtzkcdxGjFh2ADeAdLBWBGWJsBfqJwrbJQgKLEkIj0BkHr9dG1yw6/TFyur91ALAc20/0SMbb2nh8TVUu1JfbvA36/dJgjtcFaDiMDTT3tmdrbQ/tsW1s1M5ehuWgEP8MdOmJmDM7LAfPkohapbmH8TpsoupfqKSd/uVaGw1/TcsJV8l0MqxOLpJyJ6pPQDt4J0gTNN1jv8rIqwn6xxkbIEZ6i2NFvQWBoCWKf+mHuRh1BY3dr+NDkqCKr3IhHtEgPf55BIIFtGML6eLDI8AQEv0k4UjU1YDn8aoJrvLSI1vrf5Xgv1oFF7GNThmbZHyKzFEzl2sFcyPSg1R2yEoEMT1XTEeVlKXrvKkJKmQJzqigLMhu+N3ktvPxWl2hbWnCiJPcR/U30GhWJaX6by34fHUQhX6WoNawBUzmSbyDq+hexYnM1G6/yrtl4cYO7GiOpOCatXyzFeCicqN77HEuzUd2yG0mjVCniKFdP7aG3k180bgVqDlFUrZFBLZqIDYpomBkfQNV7Lyy4wfTeUxFH/0mLf15a20byn9ef+2tsmiUUA+cepV4onjAzgWIEd6RGDSPBCAo3PnyCvm86N6vQp4SdySDqPrhPuwbG13klrxGpdkLwQEwoJIdhkXsZE2SYEM/z/9gEAulhtkJLUwD63w=
+X-HE-Tag: 1796873095-618154
+X-HE-Meta: U2FsdGVkX1+8L9UI8+EO7Rish0M/GBXrnm/FJqnLLSVLfmqKdDHBnKOII4opSlvX9XEmsOZZZLwkF+ed0Y+a7vPeyYspvKH0olVyhOFp5h7laI+6V36v6u9cjzTqQPOLJghzZifGIGFQMQQIGaSedbUdeYDazxYU9T/RNhxQ1fBVq9sd9fSpfYiIEPUsYp3NaYWlrYSgzOd3RBov2WQre9YVn85oG9Z5WSukG3452oFYTiCT+xIJiJo+fqVG2W+OJL6yriaQgbfi2KE0QOqjzOUS8u7GEb6tEH1gdB2SEQLmaiCaIpct7PxUGWZNhjFBs3nZqbl3bpwNGV8FpvoaN7n6Cg2T/sr6Eniy3HBNIX0tD7RUPoF3mN9W2zNeJEuyqTK2tpyIIEt37L+chaLcEx37W7psp7ABfwwLAofPudL/A5sUxEbHlPYbUwz6K+wTwr7Ps6xM/gJslov1mxrxe/QLuOHiTrMuCdr5PZcd0CHvnD27TvsJ+mEGDUISGpcR77uiP6OuiYCwsMATExOXW7+C4pRFuy/9EFwHo+mV4y/LJAGW7+22duSOfFBbWtXaOsKuW/v1yAuE64HbCYZ9TwB6JWRqR4xiurHOL4OybIJ0uiEhCNHH0hRpxslXMm+Xtr0CNtPvL/xy/veEgskPW9zSDKNUDVYGbjxcF90y2BknjTfPjZYFeWnYxSTcpxqFyvWw1oE6qnxcPNmpm87yrP85lqHQqYKaIdY/VuT4JvgrcgvdAf8jU5Gkv/Tgy9NVIX1ayYOXjsQyotkjg0xbNBBEf56VqQbX9R9FsYHdfXYiEagid/DwBpv6v2qjJaVbXCY2c7M+irA36bW5Tn80v5f+Xasj3Q9Q8ll0/XrjdwbFEHHiBVn4BKYgl+/wbPdSTT7PDBmmJoFeWUM2t9v3RdhXriQtptnJm9ISF1I7zUI1mU6nSWmZp4E410/atQaFoBH8ENpbypSBBsZsQrE
+ H/CGkvBw
+ WY7nDXORjdbXtyOiiZNeVafWJhFMXFTm8jdxyzAom2pkcwwM960dH1tG031/cPCn3DLH5n0uznpKw56aBOldRHXorMQYzi2ZbKYiFFwfkUUg0KtSaOtcFCbGTupxMpAryd1NQFV8+W3CZDJV9iOF4ihoyJQ6lzF8FmO+bRwBrMqkrdwGmX1UlcVIho/w4A99RWkFesNI4fxuW/w5Ci9mEq15qQNFr1F4EK4l77MaGwl4A6up/bMTA3N7uXV4LGdaphuS4JpKZV6sKTznnePJo9CqY3PAJvuKA+8OERHZsVK0sHVUZlCz/DcXwE5pK2pX7uEep2xskqnbMx3DVs5OdgukQfE/vFfU/6PiSOtdVXT11/vraJJgRtq1ASyzhF2W2JekYNKPBu4znOc/tm6/Tyh6j+mIO/OlnKlGQrlGelyFuP8t9TD19jWeXV/9ewpcxJLcBbw/3LYGhM7SqjdLtmJCmE+w2bxE3VBzX19+PLO69OPKRvrGyDHcBIQXJ3TkFKdx3g6qdR2Ngn+CcApjbg8M+GC7G6YQ19b6Gt6HIVqPYga5L3e5fljPyl+g0zV3BGaw8Yx+rWBe9vhcGdSDKKRzdwEtKHLk8njD2mYmjlYKMHDhQGItrcrG5eLXHTdnGAbddipw/m46C641UYU2d8n5Mep9kOyW9PBzSmi3E3w3NY2XYoS+xclMpz7EImc1vTqqaz+mMoQAvjieHxdAaDx+LC1kE+GvOd+3Nedu3KIa+kVpIerJhhZJbb2M63fACeLvdSRjtqwXrZ4xX/T1+a0+ntg1hF+cBqQSA5TO8YbVZefY=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -120,71 +120,92 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-With CONFIG_VMEMMAP_OPTIMIZATION, compound_head() derives a tail page's
-head by masking its address. This requires the head struct page of every
-folio to be naturally aligned to the folio's vmemmap size, up to
-MAX_FOLIO_VMEMMAP_ALIGN.
+Support HVO if HW AF and BBML3 are supported. These are the required
+features for the vmemmap to be modified in place: HW AF is needed to
+remap in-use vmemmap PTEs with the AF trick in vmemmap_update_pte(), and
+BBML3 is needed because HVO shatters in-use vmemmap PMD block mappings
+into PTE tables (see vmemmap_split_pmd()). BBML3 allows this block ->
+table transition without break-before-make.
 
-On arm64, the vmemmap is offset by memstart_addr, which is only aligned
-to ARM64_MEMSTART_ALIGN: as little as 512M with 64K pages, where 16G
-CONT_PMD hugetlb folios exist. VMEMMAP_START itself is sufficiently
-aligned for all supported page sizes and VA sizes.
+On arm64 systems that do not have the required hardware features to
+support HVO, the HVO sysctl will not appear, and any attempts to enable
+HVO (either via the command line or via
+CONFIG_HUGETLB_PAGE_OPTIMIZE_VMEMMAP_DEFAULT_ON=y) will have no effect.
+As HVO cannot be enabled after boot on arm64, the sysctl also does not
+appear if HVO was not enabled at boot.
 
-Raise ARM64_MEMSTART_ALIGN to cover MAX_FOLIO_VMEMMAP_ALIGN, and assert
-at build time that VMEMMAP_START is suitably aligned. This is a no-op
-until arm64 enables HVO, which selects CONFIG_VMEMMAP_OPTIMIZATION.
+Because HVO support is only known after the vmemmap has been populated,
+disable the section-based vmemmap optimization in vmemmap_populate(), as
+LoongArch and powerpc do. Boot-time HugeTLB folios are then optimized
+when they are gathered.
+
+Don't support HVO with 36-bit VAs: VMEMMAP_OPTIMIZATION raises
+ARM64_MEMSTART_ALIGN to the maximal folio size (16G), which is half of
+the 32G linear region in that configuration.
 
 Signed-off-by: James Houghton <jthoughton@google.com>
 ---
- arch/arm64/mm/init.c | 18 ++++++++++++++++--
- 1 file changed, 16 insertions(+), 2 deletions(-)
+ arch/arm64/Kconfig               | 1 +
+ arch/arm64/include/asm/pgtable.h | 6 ++++++
+ arch/arm64/mm/mmu.c              | 9 +++++++++
+ 3 files changed, 16 insertions(+)
 
-diff --git a/arch/arm64/mm/init.c b/arch/arm64/mm/init.c
-index 4e7682dfe366..c3e937b842aa 100644
---- a/arch/arm64/mm/init.c
-+++ b/arch/arm64/mm/init.c
-@@ -35,6 +35,7 @@
- #include <linux/kmemleak.h>
- #include <linux/execmem.h>
- #include <linux/arm-rsi-cmds.h>
+diff --git a/arch/arm64/Kconfig b/arch/arm64/Kconfig
+index 4cce60c2de66..4ec36379d705 100644
+--- a/arch/arm64/Kconfig
++++ b/arch/arm64/Kconfig
+@@ -95,6 +95,7 @@ config ARM64
+ 	select ARCH_WANT_FRAME_POINTERS
+ 	select ARCH_WANT_HUGE_PMD_SHARE if ARM64_4K_PAGES || (ARM64_16K_PAGES && !ARM64_VA_BITS_36)
+ 	select ARCH_WANT_LD_ORPHAN_WARN
++	select ARCH_WANT_OPTIMIZE_HUGETLB_VMEMMAP if ARM64_HW_AFDBM && !ARM64_VA_BITS_36
+ 	select ARCH_WANTS_EXECMEM_LATE
+ 	select ARCH_WANTS_NO_INSTR
+ 	select ARCH_WANTS_THP_SWAP if ARM64_4K_PAGES
+diff --git a/arch/arm64/include/asm/pgtable.h b/arch/arm64/include/asm/pgtable.h
+index 199ca086b430..b7bf3d5c0855 100644
+--- a/arch/arm64/include/asm/pgtable.h
++++ b/arch/arm64/include/asm/pgtable.h
+@@ -1931,6 +1931,12 @@ static inline void clear_young_dirty_ptes(struct vm_area_struct *vma,
+ 
+ #endif /* CONFIG_ARM64_CONTPTE */
+ 
++#define arch_supports_vmemmap_remap arch_supports_vmemmap_remap
++static inline bool arch_supports_vmemmap_remap(void)
++{
++	return system_supports_bbm_through_af();
++}
++
+ #define vmemmap_update_pte vmemmap_update_pte
+ static inline int vmemmap_update_pte(unsigned long addr, pte_t *ptep,
+ 				     const pte_t pte)
+diff --git a/arch/arm64/mm/mmu.c b/arch/arm64/mm/mmu.c
+index a61464cf7367..ac89c8438df7 100644
+--- a/arch/arm64/mm/mmu.c
++++ b/arch/arm64/mm/mmu.c
+@@ -30,6 +30,7 @@
+ #include <linux/mm_inline.h>
+ #include <linux/pagewalk.h>
+ #include <linux/stop_machine.h>
 +#include <linux/vmemmap-optimization.h>
  
+ #include <asm/barrier.h>
+ #include <asm/cputype.h>
+@@ -1843,6 +1844,14 @@ int __meminit vmemmap_populate(unsigned long start, unsigned long end, int node,
+ 	/* [start, end] should be within one section */
+ 	WARN_ON_ONCE(end - start > PAGES_PER_SECTION * sizeof(struct page));
  
- #include <asm/boot.h>
-@@ -92,11 +93,22 @@ phys_addr_t __ro_after_init arm64_dma_phys_limit;
-  * in the virtual address space.
-  */
- #if ARM64_MEMSTART_SHIFT < SECTION_SIZE_BITS
--#define ARM64_MEMSTART_ALIGN	(1UL << SECTION_SIZE_BITS)
-+#define ARM64_MEMSTART_BASE_ALIGN	(1UL << SECTION_SIZE_BITS)
- #else
--#define ARM64_MEMSTART_ALIGN	(1UL << ARM64_MEMSTART_SHIFT)
-+#define ARM64_MEMSTART_BASE_ALIGN	(1UL << ARM64_MEMSTART_SHIFT)
- #endif
- 
-+/*
-+ * With CONFIG_VMEMMAP_OPTIMIZATION, compound_head() masks the address of a
-+ * tail page to find its head, so the head struct page of every folio must be
-+ * naturally aligned to the folio's vmemmap size. The vmemmap is offset by
-+ * memstart_addr, so memstart_addr must be aligned to the largest folio size.
-+ */
-+#define ARM64_VMEMMAP_OPT_ALIGN						\
-+	PFN_PHYS(MAX_FOLIO_VMEMMAP_ALIGN / sizeof(struct page))
-+#define ARM64_MEMSTART_ALIGN						\
-+	max_t(phys_addr_t, ARM64_MEMSTART_BASE_ALIGN, ARM64_VMEMMAP_OPT_ALIGN)
++	/*
++	 * Whether HVO is supported is only known once the system-wide CPU
++	 * features have been finalized, which is after the vmemmap has been
++	 * populated, so the section-based vmemmap optimization is not
++	 * supported. Boot-time HugeTLB folios are optimized later instead.
++	 */
++	section_vmemmap_optimization_disable(start, end);
 +
- static void __init arch_reserve_crashkernel(void)
- {
- 	unsigned long long crash_base, crash_size, cma_size = 0;
-@@ -218,6 +230,8 @@ void __init arm64_memblock_init(void)
- 	/*
- 	 * Select a suitable value for the base of physical memory.
- 	 */
-+	BUILD_BUG_ON(compound_info_has_mask() &&
-+		     !IS_ALIGNED(VMEMMAP_START, MAX_FOLIO_VMEMMAP_ALIGN));
- 	memstart_addr = round_down(memblock_start_of_DRAM(),
- 				   ARM64_MEMSTART_ALIGN);
- 
+ 	if (!IS_ENABLED(CONFIG_ARM64_4K_PAGES) ||
+ 	    (end - start < PAGES_PER_SECTION * sizeof(struct page)))
+ 		return vmemmap_populate_basepages(start, end, node, altmap);
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
