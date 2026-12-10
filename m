@@ -1,140 +1,97 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 744FE606A31A
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 14:55:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D759360A3820
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 15:01:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=YQQQru0C
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NtJiAmEz
 Received: by kanga.kvack.org (Postfix)
-	id 946446B087D; Thu, 10 Dec 2026 09:55:00 -0500 (EST)
+	id 0C9CB6B0880; Thu, 10 Dec 2026 10:00:56 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 91D946B087F; Thu, 10 Dec 2026 09:55:00 -0500 (EST)
+	id 0A0866B0881; Thu, 10 Dec 2026 10:00:56 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 833186B0880; Thu, 10 Dec 2026 09:55:00 -0500 (EST)
+	id F1F6C6B0882; Thu, 10 Dec 2026 10:00:55 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 5C8A46B087D
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 09:55:00 -0500 (EST)
-Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 3AB2F1405DA
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 14:54:59 +0000 (UTC)
-X-FDA: 85528370718.24.B369D37
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
-	by imf18.hostedemail.com (Postfix) with ESMTP id 330C61C0004
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 14:54:57 +0000 (UTC)
-Authentication-Results: imf18.hostedemail.com;
-	dkim=pass header.d=suse.com header.s=google header.b=YQQQru0C;
-	dmarc=pass (policy=quarantine) header.from=suse.com;
-	spf=pass (imf18.hostedemail.com: domain of mhocko@suse.com designates 209.85.221.44 as permitted sender) smtp.mailfrom=mhocko@suse.com
+	by kanga.kvack.org (Postfix) with ESMTP id D6E406B0880
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 10:00:55 -0500 (EST)
+Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 5A28B8077D
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 15:00:55 +0000 (UTC)
+X-FDA: 85528385670.21.02F9E8F
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf11.hostedemail.com (Postfix) with ESMTP id E6A5440016
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 15:00:50 +0000 (UTC)
+Authentication-Results: imf11.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=NtJiAmEz;
+	spf=pass (imf11.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796914497;
-	b=Aayuxrb5M8NOmg6VPCoBKf1RO7NVIO3//i6jhCbi9630pcc69UaklmHLHbxnN3khpNWHdD
-	rxg/vfHjLGyI7blRnxjEnLlyVk2YNPoJ9VMbunlnCMyhD1sNYDnY1NFmDXHRETjbnwA/bT
-	LNhIpd5mUE3MmW2BA42WRppGSiabMqc=
+	t=1796914851;
+	b=sJ0k9NzxQn/F5qkncrtxzIzmcaI8y1YZsRTRXffb7IUs6H18dM85uDgkQtXV1NDq+5zsaX
+	bVmfj8N/axDFkpxi141EU/Nmg5nbfNCjNwLr+1yyqvK0meZWbddAIQIiTuyrTADaJODhmu
+	vX6UMx9476p0KBPN3CNu59yfm3m9ux0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796914497;
+	s=arc-20220608; t=1796914851;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Cr0a3FE1KqUbflXv624wlO19MqPgNUsF/+zkZUP9z78=;
-	b=EOzyG+/iJ7t4c/+eKml1ecUue4eYnb5sLB5c5BdGyqbJhStIr+gKxNF7uZDWFcfeJONriA
-	4KufB8UpQUdKW/Ty8PkaXxyAKf3p9Iuhfy0Qgw0WZSsm6b7AJjC5UzDoiO/rkcs3qfgbyd
-	JWXmAjdkXol247cr+DSMHmQFY4EDbaE=
+	bh=4M57WpNRfJfDBErB5rIV/73ZUO59DbVdzKrwcxTTMHk=;
+	b=p5iy/VDWC5WAZsCcWlStZx9A6ouzdLlancnuED2AoxovtLtlX83n4DpsRf45Vy2MReWRLP
+	eKomItR0tFa4SIlfTGPgc/AkMr5YVEKGs0i4kdEkzZCe26NVhxWlCzuk8/rXszadvGSpwK
+	p3+CfQDOCDiQyhm8CnPinbWOdyVzEq4=
 ARC-Authentication-Results: i=1;
-	imf18.hostedemail.com;
-	dkim=pass header.d=suse.com header.s=google header.b=YQQQru0C;
-	dmarc=pass (policy=quarantine) header.from=suse.com;
-	spf=pass (imf18.hostedemail.com: domain of mhocko@suse.com designates 209.85.221.44 as permitted sender) smtp.mailfrom=mhocko@suse.com
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-48e47347279so1383220f8f.1
-        for <linux-mm@kvack.org>; Thu, 10 Dec 2026 06:54:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796914496; x=1797519296; darn=kvack.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Cr0a3FE1KqUbflXv624wlO19MqPgNUsF/+zkZUP9z78=;
-        b=YQQQru0Cq97p8IhyDHtXEY9XuY6N79ZwxkDB+Rlu5V2cLZkkeVuY6sRRFZkAderCQk
-         uIr/bgOlvuMMOrpEGwvH753EL5fVeAiY7zu7WpJgSlT2e7NrGUXMZ2mSe2KlK/rkkJhM
-         bjUg9vfyPDnUTFjMZq3FF+glremRy5tDUdR1eUt5RKOkIL4IgpLUZTX21nATKdHVLfYb
-         lslVojwjZbQsQOY0lybt4aTctxmK4G4Kl0+5lJl6zWmI0viW7YSbockxCjo8w8OhLiR2
-         Da4Ssf3kmiXUggSPatAzH+VjI28+DuQ8Lu8ODYpR7XynwxldFsqy+Lyh5YLwsshM/meA
-         vpig==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796914496; x=1797519296;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Cr0a3FE1KqUbflXv624wlO19MqPgNUsF/+zkZUP9z78=;
-        b=JX2pb22V616VTnNjbKjuD25YyfPdmd1N7yWUwInMZ69zTp3bqPJ3gzeBLqBkOF37/F
-         C57hG8eXcLgQQe+tqJzKBcqxh641Jq+PlgPFTp20wFiTy5p5itLYuSMCvBJOas8UgkFh
-         5kjHTCuCC7HLhw9WhKECFf2IlmgF/K6LshVRlXC8shfu/+vAYwjsePxVCBIMSyg3spyz
-         +Xsd/xdIgkZT66H8apaf/59BNxl2z5rfsZV6mg57MUgINnWVAVz9NJKcrHuvzLdfX20c
-         y5RQNiOWovXqMPtgnNfL24fOWnyJPGt92cMeekvbmLx4ZMtkZsxZhdAo2d2KWVlcVyzn
-         1tGQ==
-X-Gm-Message-State: APuU4Z9oJGWdPW+cEcVf9hx+k3H0BWddCPUCVZeC6uwjzFdtsepqGkHB
-	m488+htAfznXL0PhVdmtfmICBNLd2S3exnnh/IkLurQ5vNiIvbs+V2/G0f1eWsjlhV8=
-X-Gm-Gg: AZFdTZfU4CJntgsLF3LQSwsbVUJQ0ZkkLw2+SHI1j6j21aItmrzDceFS0WC946Ijwp3
-	3BCT6hKQeJKG2bgoMWZ5SoyiSC67pSdnOth+gGqfwAKMeNBg+B351O8afH9GWzZthcfCpeMoK4c
-	CJe0fqGJ1wSMW+bARfziBo/u7fzpUtwO1cb8xxZ+cipxFTkiTlsI3V/aYr3FrQMcV7fW7eWp4KX
-	9I43YXEtDTcvrDboUe8hUacQQu9g4x/XlLEJlE2BOnKM/J00Kkg0Kr/S0AcYOJ1msnCsyJZWUhP
-	YHYlVR09QZzeeNxRIx5FaLc/vkyJWNrPnYIxztCY63v3520nzBOBPiq6tjRJiEmEcICtAgJi99i
-	lp0BVMOMQFvKPcWB5ARo9LR6olWaHPbvmOqiplP1PKdJrZlssRmD5gZxAGbjIWxbsIluKi5wUiG
-	0RtdtTEDQTcW7FkFn3Vrnk3VCLawSA/MhEEUclVcJCXbuwmJZPm+7batj9VZ3nZz9Wv2758YD+y
-	fBjJC6qyRnT2sV0dmk52VhGShy1y3uOx3cohhtmST0xzqB91ba3YfURd5HWfc5p5H/gF/ucJUIk
-	awi93VHBCOcQxpDDt154LGRExm6Ibk7LtUbdcB4gC84=
-X-Received: by 2002:a05:600c:3b89:b0:4bb:e287:f4ca with SMTP id 5b1f17b1804b1-4bc19d9d88cmr50312775e9.19.1796914495791;
-        Thu, 10 Dec 2026 06:54:55 -0800 (PST)
-Received: from localhost (109-81-27-207.rct.o2.cz. [109.81.27.207])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e023ca6bedsm14568174f8f.1.2026.12.10.06.54.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 06:54:55 -0800 (PST)
-Date: Thu, 10 Dec 2026 15:54:54 +0100
-From: Michal Hocko <mhocko@suse.com>
-To: tarunsahu@google.com
-Cc: linux-mm@kvack.org, Andrew Morton <akpm@linux-foundation.org>,
+	imf11.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=NtJiAmEz;
+	spf=pass (imf11.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id EE84843FDD;
+	Thu, 10 Dec 2026 15:00:49 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8AF431F00A12;
+	Thu, 10 Dec 2026 15:00:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796914849;
+	bh=4M57WpNRfJfDBErB5rIV/73ZUO59DbVdzKrwcxTTMHk=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=NtJiAmEzS81Nn2KdVmA1NiNHzPxwnTkZ+abznwG7RdQXCKYnDH9CV0BFfNackTANM
+	 zaOvhQha53mB/UzGbw+1Pgks7NxkipQx0uHbnqvZ8uLiYtg/SlE268iT8+StM75gO8
+	 FkSr2dHj5xuIG0hBE0pR721kvZAoj0jtdqvjeS7biO9+nGVfA7DDPylWVXAx6rfd3u
+	 +uvE5AaoQ3RgPKrk4pGy+KM8paaH+Fq0sr4obkmb0yyGaK8OMznS9t3AGbpu2ZAiOw
+	 FWuwNvNRzTZ/6b2IP1tJxAPMN6kwQB+pNUj8dGfzRKUpQVz3nP9tHGyXv7/EWTg7HN
+	 l5Tz+uDWibTYQ==
+From: SJ Park <sj@kernel.org>
+To: Michal Hocko <mhocko@suse.com>
+Cc: SJ Park <sj@kernel.org>,
 	David Hildenbrand <david@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
 	Johannes Weiner <hannes@cmpxchg.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>,
-	Mike Rapoport <rppt@kernel.org>,
-	Pratyush Yadav <pratyush@kernel.org>, dmatlack@google.com,
-	Chris Down <chris@chrisdown.name>, linux-kernel@vger.kernel.org,
-	Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Brendan Jackman <brendan.jackman@linux.dev>,
 	Shakeel Butt <shakeel.butt@linux.dev>,
-	David Rientjes <rientjes@google.com>,
-	Barry Song <baohua@kernel.org>, Qi Zheng <qi.zheng@linux.dev>,
-	Kairui Song <kasong@tencent.com>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Wei Xu <weixugc@google.com>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Yuanchu Xie <yuanchu@google.com>, Baoquan He <baoquan.he@linux.dev>,
-	kexec@lists.infradead.org
-Subject: Re: [RFC] OOM on unmovable kernel allocations with large free CMA
- (no non-CMA -> CMA migration)
-Message-ID: <axq9PthA3hlN6G3V@tiehlicka>
-References: <9huzfqwent4i.fsf@tarunix.c.googlers.com>
- <axG0Aq0mUmK82OuC@tiehlicka>
- <9huz1p7uatzr.fsf@tarunix.c.googlers.com>
+	Roman Gushchin <guroan@gmail.com>,
+	linux-mm@kvack.org,
+	LKML <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH] mm, memcg: memcg is tracking changes through a dedictated git tree
+Date: Thu, 10 Dec 2026 07:00:31 -0800
+Message-ID: <20261210150032.98656-1-sj@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <axqmiapQMdRk-zYn@tiehlicka>
+References: 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <9huz1p7uatzr.fsf@tarunix.c.googlers.com>
-X-Rspamd-Server: rspam04
+Content-Transfer-Encoding: 8bit
+X-Stat-Signature: t7w88jxrhgg1zznyy9urrkghypd1o81y
 X-Rspam-User:
-X-Rspamd-Queue-Id: 330C61C0004
-X-Stat-Signature: 1y1zka5zdw77sng68m1ey9pifiyojgmz
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796914497-239981
-X-HE-Meta: U2FsdGVkX1/cUx525uxAZjFGqmIWhQ34L5beN7KjsiOrsVITuYUvRmZVWQOSMP1GMmPMPRCtgP18faJUPXJdIJnsFd6QuxUET8beBZymQaKED2TA286OQCh9N6M2jV4f7OyYhTqhzF5gxyQ9pW0jxkWbGiRVdj9qoZFqRfb73ElA+INOktY/EJmCKNRImrmBjxcJiG9kHk7ttSyYXJSU+MVJRk6VDkVAoObkyKROvBWDYuPPR9h9n3U7i4vhGQJ7vm5M5NJPPa76m8WQgPVjfUMk3+AiPx4+pbuWSd9vl2lR5EtfM1LjMgNUHXDDtMz0YE8IkkCueSfB5ukPWADaHrmFcmzmq6i5TCSi1Y5rtbG15lYLxBJHvtv2nDn9KOgHgxITpU1jXRx0/JVH62n9OB7EE3iGx4GQuS8BtAUqSPTQ70hppmqNDDtVm1j73sZpufkTVZwlKKUUySRvhy3kjWjWfq0AktKY+ikbH5Y0/6dUq+MXclrW0XSWKTm2qnOKFBo1QkXyewHCCovsdOn5f00QTRXjXTC88FQOO/0KKTdWsEyb1gHigOvuo8n5LJIRxfr7D7+OgRR0CsfPp547B4cRHvN2ESi11i+Q7n9J/IQamkASNfrvfw4huKupLyvvagMULtzJDnrNXUsZTys80zfLd5uT0eLCSTyIl8It2PMDgYl0OOJG5eoz2JV31mPjnRqq6jL6CNgYqgPu0f3J/xuhEpI3ClR+PP8hMkKk9Sd3gYxtpywHi3JpayvQb1ngC5HRsznTOv9QmauG9k2tlpqs3G4MyymR7WiZq+HbNoTHu7XVbkB9XBYmCXCoxp4g5Br6vikUpRIfJST4YEUcGrt0gr3YVh+PH29rbTurFvwo/KswmNezZvA1czokRiFfta4UoVXlFoen3kPd3Ftfn8eG/wk7dnVGOHs4uF63yDT9aX71wzjBtQQVyE+zEUcJA+hAk/AyAWQ2/2rreyV
- /dEm+TOx
- znZADc+EKb7cLo/mhD9/ckFmmohJVM5yOk2joSaJbzhYtCzFHUmHIaPV9C9yrmk7Ypb1EeNZpQY1TSg4bYIoK3PthXJXymRgz44Ic6KZMbpwEvPuzlFLFzhBINi8iUCf3gLzRFkIsGQv2F8YpBFAn3QqGllABO/gUWN3GB0fCgHVYYA3w+QSgedQTB6DLzq43EZMxTQiUUwPpO5R5RacfjgW3dw4FScji381m3g86OXhP6v+OfwwoT2r/fviX2G/l4jcrfDDsmd67+VSxPeLgJ/YGYQ1rZnHLJrAfKoPnHEmOwn3NFWwOLIbaxpolO9AEiMQGssN8KcQ/oYQQVwF5DSRCS2Ogtp64QaZA9qPrHVuS3XkYWa6CHSUmylgMpNET1Qz36y1D3AnlM/mJ64jfZ8C2bChMijT9Or7/0bThH3oe1eeBOYqDdkfmsE76jCgeHgrj+A4517joIPZuFzehd9JbwR+IL6WIaDqMdNzas4EpiYKPFXlsFsjUzkDvV/MngQ6wGYFiJKiEu7QEyoVtKGDlCZDcMFZoq0QGa9hHsVOQop2UTXzMx7HhCBklCn8el/tog7dJstwvirGHZVX6QIRSMvBOSCKa16IWCqsZ/Q2p2DoaTBXQ9iB/M92Vn7BYcujLQLrilS8mUd+KRCDcHMHfAXTirdrND+hu
+X-Spam-Status: No, score=-24.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: E6A5440016
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1796914850-899549
+X-HE-Meta: U2FsdGVkX1+qK8e4/0VcBEGz6j1ytuQef0gijJzjna8bMIsnCbWX9Kri7+krmSQVrkfcTQ+/oisF3vfBoSuRpJI1lx+qV5Hz9HcfMCNJa4naraoYCApDze6jXiBwcgrZd7bC4P+pFqTcm55j43dPjgMO8kvcauw7p4HVuuvK28rLa2J3xl68EnGe6FPiZp4kqzKusj9q5iMKQJ/R9eQzr/4w1SIB8PBVKAP91ke8CZh2WarWmXTodrlY/67cst+Uaa7gyBV8A1S4/x4yjGdFh9tTEUHM01mGninmhnURuG2lbMRhN0DWegLY63nM03vfr+XR/vxuKplmdmmRkjN0VoxAp7cEV2npr/bTJ60qrXXHeu8RM5yC/Phd7f0cgwxMU4o3JONx+BxH2zovl7OOru2BIC+JwaPyadPoWe9BbWyiWe0kkz+0D3QfrwyniSROFM05fpn3PN6lUeEwmsJO9YxNBckmpb9WOkx7gdLLg6NtRgkKo23QTs7HQ/2U+nrUVCyxuqFBUT/+wOzbrqAv2bFyddr3dHwwIHhyzK7HO9tq2r9I5EbQ7va5BFKKoLch47+lcQ2MMrS/K8DEJGkgrqzrn5L5OCjZV4YqBxtZMLxIi7/kGMlXtOM8iNFCyNx2hm4HvmvkxDDMGmP1GsqH5xon9+0zhp9IbW8jXzMGNZ5RgL6e7nKxGvnknwkljPh5PAPmCkkfvTtJyT5yufnNaIbQMN84BfNQk1whZmk1CCGL1GRTI5bDJmSH1IkAq1ms8vOTVSmait3t/zn5VRrUr1/CKCaOHkVrXub4RkBP2fcwzqgz/xOGJzYqAupMWQ9kfFxU6H29dLsNLIc/QfTTE7eYxiJXwZVaiVBdCbn1lfVFgz2FmsNpOEX73awMeSYUIlxAlNT9rHEA3Vr91CZSEwueKHSRzrH84iJvgDcwnRbo1WOLjIWUFuCF16Jg7ExluNoumEEdrOBq3bLWzle
+ qbmJnkP+
+ 4FsWiSjhBUo0PO4yvhXF2NfAWORWgIHyQdKOa6krIJh5D0okEVG69XIHOOb8tabrvirHXJhY1Wa+apyDNoHYMD3JO/8Kobqp/Psd8E7kn9/V1BAnAjsqAp4y3O7/znkeznzMAIa/ya1Mgpfq4NHHwpOLKybhVRANgC7lf4yF/hPfgdvffyovXTl10QE5BhcOL7vZY8pByNMfMTmPmhWyOMmeMq+3HUXY7geUsxEf2etTbRvwyBqerfXv9NN2jpev76CETPMdxsZsG6hX9uPlG4t+lLKCfvctEr4SqA0xUXKN5xfM653GmAtpF7UiMLxsD1vujYmpAghuFr9R/QP137QQU3pAu0K5x3ZrFaRQ/+rAJEhxAXltX5H0Zovk2l56OcF6RJU2xuey6u1/dMMJiGctEF+sguIqstdZD+Opcx0V34Xy4jEAuymgj0Q7yG9N/vcsUSPHNWZQrJuP78ZUNThdig5AaopznUb9SkjfL2f2/xGt9RYrsH1useJ7KFA/tnKX6fm2T33gr2cEbJFlmMWe2Z6vUbYqo0gKy6NKd/YlrRc5Mav6DR5y7J0GTb5I1dj3SknihhkjbjqU=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -143,61 +100,48 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun 06-12-26 23:07:20, tarunsahu@google.com wrote:
-> Michal Hocko <mhocko@suse.com> writes:
-> 
-> Hi Michal,
-> 
-> I have tried responding to your both comments in one big comment below.
-> Please take a look.
-> 
-> > Sorry for cutting your message somehow aggressively but I suspect that
-> > with the current CMA semantics there is not really much you can do about
-> > your problem. You have reservations and expect you size them to your
-> > known users. From that POV you are effectively creating a restricted
-> > resource (similar to 32b low/high mem situation). You can (ab)use CMA
-> > ranges for movable allocations as an optimization but at the end of the
-> > day those need to be migrateable away to preserve the original intention
-> > for the CMA.
-> >
-> > On Thu 03-12-26 17:58:37, tarunsahu@google.com wrote:
-> >> 3. Reclaim (shrink_folio_list() / kswapd / direct reclaim) has no path
-> >>    to migrate ordinary movable pages from non-CMA ZONE_NORMAL into free
-> >>    CMA pageblocks when non-CMA is exhausted. Without swap (or before
-> >>    swap-out makes progress), the zone is declared all_unreclaimable and
-> >>    the OOM killer fires despite large free_cma.
-> >
-> > So what happens when you have your real CMA user to request the reserved
-> > CMA and it is occupied by movable allocation that simply cannot be moved
-> > because there is no target to move it.
-> >
-> > In other words isn't this just moving the problem around?
-> 
-> Not necessarily.
-> 
-> Ther is a CMA user that does not need CMA till the end of kernel
-> life. They use it only just before kernel performs kexec. This is KHO.
-> and KHO reserve CMA at the beginning of the boot and this CMA memory
-> remains till the end of the kernel life.
+On Thu, 10 Dec 2026 14:18:01 +0100 Michal Hocko <mhocko@suse.com> wrote:
 
-OK, this is similar to crashdump kernel cma reservation.
+> On Mon 07-12-26 17:39:52, SJ Park wrote:
+> > On Mon,  7 Dec 2026 15:07:55 +0100 Michal Hocko <mhocko@kernel.org> wrote:
+> > 
+> > > From: Michal Hocko <mhocko@suse.com>
+> > > 
+> > > memcg related changes (those that are covered by "CONTROL GROUP - MEMORY
+> > > RESOURCE CONTROLLER (MEMCG)" MAINTAINERS entries) are maintained through
+> > > a dedicated git (git://git.kernel.org/pub/scm/linux/kernel/git/mm/memcg.git)
+> > > tree. PRs will then be routed through David's mm tree.
+> > > 
+> > > This is effective since 7.4 release cycle concludes.
+> > > 
+> > > Signed-off-by: Michal Hocko <mhocko@suse.com>
+> > > ---
+> > >  MAINTAINERS | 1 +
+> > >  1 file changed, 1 insertion(+)
+> > > 
+> > > diff --git a/MAINTAINERS b/MAINTAINERS
+> > > index 9b112419e48b..87fd8c40cad4 100644
+> > > --- a/MAINTAINERS
+> > > +++ b/MAINTAINERS
+> > > @@ -6870,6 +6870,7 @@ R:	Muchun Song <muchun.song@linux.dev>
+> > >  R:	Harry Yoo <harry@kernel.org>
+> > >  L:	cgroups@vger.kernel.org
+> > >  L:	linux-mm@kvack.org
+> > > +T:	git git://git.kernel.org/pub/scm/linux/kernel/git/mm/memcg.git
+> > 
+> > FWIW, I found most other mm component sections have branch names, too.  Would
+> > it makes sense to add the suggested patch baseline branch here?
+> 
+> Thos are mostly auto-generated branches for linux next. They can be
+> rebased so I do not see a particular need to mention them. Most of the
+> development should be either based on the last upstream release or
+> on top of other changes if there are dependencies.
 
-> CMA area currently anyway are used for movable pages. It is just
-> allocated based on some conditional rules. What I am proposing is to
-> conditionally enable (which will also be configurable) [0] the migration of
-> movable pages to CMA area. This will utilize the memory properly and
-> avoid unnecessary OOM caused by non-movable pages when certain CMA area
-> never going to be used till the end of the kernel lifetime.
+Ack, thank you for clarifying.
 
-So essentially you would like to consider (some) CMAs as a memory tier
-and allow demotion to them, right?
 
-Whether that is a viable plan I cannot tell. It seems that kho and kdump
-are mostly piggy backing on CMA just because it is an existing mechanims
-to have a reusable memory with some constrains. Anyway I would look into
-how/whether memory tiering approach could be leveraged for this purpose
-first rather than inventing a copletely new approach.
--- 
-Michal Hocko
-SUSE Labs
+Thanks,
+SJ
+
+[...]
 
