@@ -1,95 +1,129 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7CEEF606A32F
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 16:43:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id AE247606A31A
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 16:46:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cZw8EII3
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xXuJp4Nv
 Received: by kanga.kvack.org (Postfix)
-	id 8B3D46B08C5; Thu, 10 Dec 2026 11:43:35 -0500 (EST)
+	id C8A686B08C7; Thu, 10 Dec 2026 11:46:37 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 864896B08C7; Thu, 10 Dec 2026 11:43:35 -0500 (EST)
+	id C3BD76B08C9; Thu, 10 Dec 2026 11:46:37 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 77DAC6B08C8; Thu, 10 Dec 2026 11:43:35 -0500 (EST)
+	id B519F6B08CA; Thu, 10 Dec 2026 11:46:37 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 57C506B08C5
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 11:43:35 -0500 (EST)
-Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id DA59012078E
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 16:43:34 +0000 (UTC)
-X-FDA: 85528644348.07.F93A862
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf19.hostedemail.com (Postfix) with ESMTP id 1972A1A001B
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 16:43:32 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=cZw8EII3;
-	spf=pass (imf19.hostedemail.com: domain of pr-tracker-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=pr-tracker-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 85ECA6B08C7
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 11:46:37 -0500 (EST)
+Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id EE834A0809
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 16:46:36 +0000 (UTC)
+X-FDA: 85528651992.25.77590D8
+Received: from mail-oo1-f42.google.com (mail-oo1-f42.google.com [209.85.161.42])
+	by imf24.hostedemail.com (Postfix) with ESMTP id 0E70018001A
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 16:46:34 +0000 (UTC)
+Authentication-Results: imf24.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=xXuJp4Nv;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf24.hostedemail.com: domain of joshua.hahnjy@gmail.com designates 209.85.161.42 as permitted sender) smtp.mailfrom=joshua.hahnjy@gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796921013;
-	b=BSgEaXLS9z7VSvCq8+glmJYOBLtchqOX87JRKFsZuklHXp/sNrJTkDrUFQgLrOcetGdIv0
-	cks88VljSdT802OWKPDZrMHWZr7VintUzbch1ksiiGN0sG6qpyRGIc7/fs/sJWuBJQRDUa
-	6nwZ/ezXlL1AkvTqi1/UPnVHYGNVC2A=
+	t=1796921195;
+	b=XiTGA3o/2S0+zDyFuijgobdTNPfiL6F72/cTon/pL1mCMpMHnk3r7MZHFrWwvpruueKPPP
+	f+ExNFCkTIiOPhNzW6wS4dDv5qcA3qg+FVbYCxQ7rmfAlBzXbPGJIvnBj+wMq9BKiTwU5Y
+	67sfON8iVJcn4R6z1+xc6zMk0NkpB2I=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796921013;
+	s=arc-20220608; t=1796921195;
 	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:in-reply-to:
-	 references:references:dkim-signature;
-	bh=QBKHfedhJhpUkGZ5Y9rICRMkvo3EjYQveLBAbHxPQDw=;
-	b=CBLZMT+LKimRDYKs1n/vTDWxUGmQdpLmGl8BppR92BYMyYGKBe5TtoI30aCrjVQtJrKknj
-	+gtQyLVtlMtCI/mFckIv0RXJIrUqLN34n+f43ZQIMivVvVfUcOFS0P/Uj8BUThqfmgSffL
-	Y17fhYMAmDC8ifFrMqUWilDAQ68ErTA=
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=GInzpIRRZbIrVCueEGKje5zFWWBKg79xeXiekIhOcFw=;
+	b=TJm+2s8fzd4wx1FJkmwMx7PlHiLclrrGqB+rcrKL14lRZMDVfJ9S1Gk1k7s2sr9RUj0Bjg
+	Rfdo3eLUCww/vmr4eXibZTee9vGa6gJg28nHjazdcX/yXwAmbqi6/2ErN9k1p5qhzgmgHj
+	vU0LRyakwwAzI3D+H3R02e9Mi7c/I0M=
 ARC-Authentication-Results: i=1;
-	imf19.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=cZw8EII3;
-	spf=pass (imf19.hostedemail.com: domain of pr-tracker-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=pr-tracker-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 83690442D2;
-	Thu, 10 Dec 2026 16:43:31 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64F8D1F00936;
-	Thu, 10 Dec 2026 16:43:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796921011;
-	bh=QBKHfedhJhpUkGZ5Y9rICRMkvo3EjYQveLBAbHxPQDw=;
-	h=Subject:From:In-Reply-To:References:Date:To:Cc;
-	b=cZw8EII3ViDXMdJCYbCLCcQYRL39tfBfrxWqXOzFHcyrCgx5jMcrKOeEPWXZnCphg
-	 91HSnwGTqaso/MjIlK24vZdLlmwheyo8wh5Bxi0y0PcJOxwHQ2Jc8G014ha5Cu6U2b
-	 WnAkAKtSWvmWPmhPX+DSyjXKdJTM3aZFV0QerWa942gKoJqgNA4GuAXO0DVY9/i5QL
-	 ySAPOroeqRxHZSiKOjm3uz9jUEaZRLh7Y/fduJISpfnFKDQldAJBX2vHSK91gONoCe
-	 dfiNXAjmuTCBfF4ayRnglSQ1lruI+k6l9Fy4TcCIrqtOlSkegZIZmABeP6nT9u/jfE
-	 Hft6QVzh0vEVQ==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59B6438068C5;
-	Thu, 10 Dec 2026 16:43:31 +0000 (UTC)
-Subject: Re: [GIT PULL] Core MM fixes for 7.4-rc7
-From: pr-tracker-bot@kernel.org
-In-Reply-To: <20261210160022.498085-1-david@kernel.org>
-References: <20261210160022.498085-1-david@kernel.org>
-X-PR-Tracked-List-Id: <linux-kernel.vger.kernel.org>
-X-PR-Tracked-Message-Id: <20261210160022.498085-1-david@kernel.org>
-X-PR-Tracked-Remote: git://git.kernel.org/pub/scm/linux/kernel/git/mm/core.git tags/mm-core-7.4-rc7
-X-PR-Tracked-Commit-Id: 40e0fcedf9c39c3a4a0100323c101506b4206394
-X-PR-Merge-Tree: torvalds/linux.git
-X-PR-Merge-Refname: refs/heads/master
-X-PR-Merge-Commit-Id: ecdd76e78d56d51bf195362dadf8860d861b0a35
-Message-Id: <179692100987.3254094.1510811929174687105.pr-tracker-bot@kernel.org>
-Date: Thu, 10 Dec 2026 16:43:29 +0000
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>, Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, Vlastimil Babka <vbabka@kernel.org>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, "David Hildenbrand (Arm)" <david@kernel.org>
-X-Stat-Signature: is7iu96ueat7qms1q8gqjk5f4hap8q63
+	imf24.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=xXuJp4Nv;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf24.hostedemail.com: domain of joshua.hahnjy@gmail.com designates 209.85.161.42 as permitted sender) smtp.mailfrom=joshua.hahnjy@gmail.com
+Received: by mail-oo1-f42.google.com with SMTP id 006d021491bc7-71b0d330acfso7654eaf.1
+        for <linux-mm@kvack.org>; Thu, 10 Dec 2026 08:46:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796921194; x=1797525994; darn=kvack.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=GInzpIRRZbIrVCueEGKje5zFWWBKg79xeXiekIhOcFw=;
+        b=xXuJp4NvX/Z7WzDnexTYU3kFYYckyZAu9DGzzhx1GJrkhbTSKIvcmy+++eBiX91yfh
+         m1Qsiba45EMVZkC8dGNWGp/SAWIt1x0vC5uCxuciKuPTgRCaDAn7DdtI0XOjewHTpt9k
+         QGdM2EkpUyw2AiUNLD/5whyaWy30X79raqkldiDyDlBppMlQ+EWIUloqsMh9RHYUo5dz
+         NPGGk/9VKbdyJU+JeqmJw1mGPFLH1eA3FMdT/nRivq0QBnc2RcdDClhhbZQHrDknavRq
+         eYS7KbWkS/m9qcx3Z82r9KXgkRRkDmzoEmqMElrK4zWbRjRUwf4dSMbXZcf8yUBzQMbe
+         i/5g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796921194; x=1797525994;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=GInzpIRRZbIrVCueEGKje5zFWWBKg79xeXiekIhOcFw=;
+        b=wbiE8rwGaVxf9uI7ss+/FSGhi5K8SJvfSp6qFv6CMIhKPQnwI8QrYi8aMgQbWVFEsQ
+         /oTb7PFybFfeaoxPC8tvl2XgkOZYhuDNCtgyJG9OcM1yZnTslTYIdqFJF/M5zGqzDyCE
+         VI1iubEoRwqS4rK5BIueG5H5OKc5CL7IVxLwchr5kAKrsT/twra6C1tc9XS9Gctu90Yt
+         maY2QffCOyOWQnLT4UXH73BU2pj4h96ZJcDx80Fpofe0P/dcyD569/JnilBS6wxe4vYd
+         wKw9w7T4yXG8GTABMsd+HSQAXChzV74G2Joc2Bcs3RuRZUf8qu6X4Wyo9I4e5M4IrBtI
+         DkTg==
+X-Forwarded-Encrypted: i=1; AL+hErF1PBPpbtIXWyXP8BsyJmf6sYFbcCWkbbYg1A85PH+1fs+PJ3xyYscIHp4kh96TOGVE0Y3IE3nrkA==@kvack.org
+X-Gm-Message-State: APuU4Z/3Zkfh19cfVjlUfBMbnX6TMXLGsScLAd+F6HLWdPfMjwsTa9Jf
+	N/Uin5m41Rax9nqAczLThHO2fQWgcFgno4KPkcR5wfB+8W6/3TkHJinJ
+X-Gm-Gg: AZFdTZeNCZJ3qoGBzAXdczfDre+WtjlVOouQUJovx4SE3umngPOSWhb5bmNmoyUUhCT
+	W1HZcJHZzlZsPtvTvDJ9+yow62j/Lmc/qK8P4Kcg51HYazHpT+MdFDdhis7v0WnrdlAXrn9pc1G
+	r1NxM4IKwgiWf89MhuBU93PQMwHEX4SnkReVROHUnwbSjeNMuLLgmgmNv95oycFOhxDXz8UfuEk
+	NSZBQM0d9H8kqoILzllZsy1ceLZr/S7zyucKLOCAYXsyBnf28gpAB+LrHJ0/NVNMp1xm2QWZkoS
+	puNQ5lEHwLfyIsU5LMyTADMUd+J/z3mQyM1TJ0As4oOdji+9wYoaQU0GVvNJqiegjmA3vDe0tum
+	z7hdSAju2/dWS88uTh1oJ8n7Y8HJRGE7IHZ15zQ+4fZtkCi2D42gdhtzEgI5Qu7hPqxOJBPO0QT
+	X43KoxcLJGEn66sagRUTuX5bwjbzVobla5BgCVf07NTh0t2H52bRmoCImWu0I6EDEkZHo5Q/k+n
+	Ksatk2Zfdls7QqQvi8SP68GFf/fpr+AHXsoZC9843nxn0hpzzWEEfPIS3aQ3PRZimrEin5IAmzR
+	3Sk0GnjZ6aYPYA41s+uuFj7ONuBDLDHjkEp906pbdrkrKjm4yOoXFe66
+X-Received: by 2002:a05:6820:3510:10b0:6cd:3fdc:2668 with SMTP id 006d021491bc7-71c37cbc3e7mr1522989eaf.41.1796921194011;
+        Thu, 10 Dec 2026 08:46:34 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff::])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71c4b0a311asm46774eaf.9.2026.12.10.08.46.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 08:46:33 -0800 (PST)
+Date: Thu, 10 Dec 2026 08:46:33 -0800
+From: Joshua Hahn <joshua.hahnjy@gmail.com>
+To: Zi Yan <ziy@nvidia.com>
+Cc: Johannes Weiner <hannes@cmpxchg.org>, 
+	Ying Huang <ying.huang@linux.alibaba.com>, Dave Hansen <dave.hansen@linux.intel.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, Michal Hocko <mhocko@kernel.org>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Qi Zheng <qi.zheng@linux.dev>, 
+	David Hildenbrand <david@kernel.org>, Gregory Price <gourry@gourry.net>, Rakie Kim <rakie.kim@sk.com>, 
+	Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>, 
+	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+	Baoquan He <baoquan.he@linux.dev>, Baolin Wang <baolin.wang@linux.alibaba.com>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org, kernel-team@meta.com
+Subject: Re: [PATCH v3] mm/vmscan: don't demote in memcg limit reclaim while
+ the node has room
+Message-ID: <20261210163132.3155944-18-joshua.hahnjy@gmail.com>
+References: <20261208121446.2571154-1-joshua.hahnjy@gmail.com>
+ <065F777D-EA6E-4583-A673-00F562584988@nvidia.com>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <065F777D-EA6E-4583-A673-00F562584988@nvidia.com>
+X-Stat-Signature: i86kocgmiaie4jnki4dzkdsb9ifm6k8d
+X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Rspamd-Queue-Id: 1972A1A001B
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796921012-758626
-X-HE-Meta: U2FsdGVkX19IdMVdCk4YQF6wN5GkucgNEBvZd/jdno5VyrboY4az9GUd0jsL7BBFJF8IJcFp18mtKRN3ILVcWFwWhSOT8sLEUHeUQQykk7JkPYQCFyAp1igCUPr6532Hy98zCIKVfM6BQwpbK5OrzfE5U1uEiEB9WaudTpxO3kS86kaHpA4DSmRW1XypebhiidFjK19f0fj+e4zTwMpsRRZzy/DIn9PzvGLuaWGviWjeKwsHSCSebf27DeTUKnPWzKnRVwWKIMK4ARz7JWkNg++SEm6j0qPnglQYd0gAaJsIfhtDf6YONGmraPxIxA2DgZeFzp7EkcZusePpEA2vDquQCnTnLOTH7jnpEutYYc/OB1OPt36fno72yqk2glgnau1EErErVxrrF6fHoXPOK0npi9Uag7c+8w/bUE2sDi/ciTU4AWB4lsARKihhBVoWk1bn9ES3INYwVjAzrt2ZnDyZzBu61IfuzEOej4y+y4ROERxZIGOPFMZbnSD8WoNUSUq1W7K5kmkBodLM+SQWMYDmUG5vqSjeRtpZZcxY2y7LWtXEZaXwmJP4i2eGl3H5nVCdtVbfL7h0rXSDmzBzDcpDkl1EABhPgEXooUh1SQlNFX4jE1GXJ5HdJM/OqASP96QEUNRrPw73/qQWBs0mjYE35WGVoglROG7LFhN5fqA09ydtuV1avV/5NK/yGhxqbCDWDwEYCso9at8/xuYfh2x3Vkid0KyCu4+scN7VklfLSyrKkQTlNnWRZrSR9V79xyrApKrO6US9buF3SdwWQ8Qazmkdup3T3O4QC4lehtXaFwFQACb6jkqcEDRP2TqzA3Gx5xrqECPucrvTIyLeOJVaPkbrJiUMA43Ta2rgrblfdXlECfaLGu38voHBb5bXfYpwxLbFgCGHpwqyB7v1IdlmU3uoQucMvuqxF3bXN6uWXa4xHFvwi1NQcH9Xy6VvRm8Y5p0HzZvwdSeeiVp
- r+Ro9EF3
- dGlO6GyrsR9+dQhQXoeSjyRAoc8H/l2FejgRwC5ZgGb2PWReazBJA/bXdeRVFrsLM30E/HtctieYXbtwWOnxuFWM9CUzZ7yidLKDQ0wh1mgLxHJRkOHpE2zz9OVMg0yG7RWWlAqKfwlKhdD+qgjxk7CS1Zibe4f1WL81DCYhVQwSN29B0h3ez9v5FTmSI82FdgZ9U9TmYK7iKTqyCmZe07ncb6njxJxIZfdtdi2i/6DjWPo2jf11sjhFnlTKuX9BnJL+clqPSPkhnlXmbQXvN4S77l1jxJwQwBsojRTebDh+KtOqKguh+diPqmoBKNSMIuiiDnqb/yMClqCUmJQ30bVzOFLbiYxbjbI276pxXgxGxYfqLe4CtzPrSR6kkUMV4fPXCu2q5Z6g/5XZUXWIJHOHrYnAfwIIndun9ptKt/yWb9mWHRoTfDio18im/1/a22rskSOGuu0diDYfnV49eey4gEatB4I30arF18U+LoaG9iTmSAzOX5AvmkfVz2FmIy/qqDb7UDuOUifrORsTdzQbAElc6fHfKJFf4ThcGuLpnyCfrVKvecqnyRgQqsbDdkd3o1/wi1RZJTV5GPKPkRMhy6qFcwUnj5iewoP8V5eTLE2cWzoGBffvqNEfjzcj9QKDvqNwV7d97+hy3uQcTWlvV6NaMihUbE8XcSeGH5S5r6wzHNNYKvPxmGDqblCXoVLNDrSY0IpCdmB8=
+X-Rspamd-Queue-Id: 0E70018001A
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1796921194-122355
+X-HE-Meta: U2FsdGVkX1/F7IhovfMsHVzgqxnVP6eP7S8TaYuske6s6a8m58uCJ+Y9KYiGlrbhUjPimlbHbsTGd+JfMUJ7fjRWllAT5jhDXOboMUtbK2zw+kPCkvqHLvx46KzgEmQIy4eUA0ChpZeCPClSPluDnGM4y6AD7/uec1YQmE+rTHNXS5DhcDeG1rBxky19NtvK7SDNQmh0T3O5m8Aa+kTAkiqvfFE/3OGTd3c8fqaJtiCkqvzBJNCf1lE7bdNV3nTYkiAG01teM03padDn7VuYfcgHqpekL5ETVV9Tm3dZJV5d2UHAiId3ivvCL083qycra7dDhST6YXgxv5QePxp9vN29GBtR42VWnAR8K1KOVFtOZ1RJ3uo5V5HL06xLywEKF88oGcJ6kRvTj522pjMgSHhoXBNt7iIIQn9LzALmCR7K1TLPuat+xGWtq4TAOrADj5sQUJp3aSdoyoSaPpSOFs3ChQiss6jYQDaa9y5YtnKuV9wzas7kEkXWvFRNvu0ujFkqZubu226KRAkNymHiIsk3qGhGxdO0OHdVtON3W9WowsCY1yPbhX7a4J2dBwCmew1TkHo+e2TfawDNbiJe+/iyIfcp1HN3lcfZ7aEalVlGlSu5wAlHVfo9r3zTv0hW4A2+WqCzjFFUPq5g1X9NkHzJ/oCmzW6z62qXNAs8hwcCxDXEMXHejKjyiPmkB1cusQNZzEKuxYnx1f2IaPBQJNgszf3ZBIfxNNbQd3qp0leqWgmXdph0F2Chx6u85oRfKh/BbkgPKQRrGKQbpALf0u96dUJavpbamGHFh30/T3kxYChZVExEfTKiZWF6pCS74uPHsLKKIw2lRerz6yvmxwg2oSi7JpqnmwI7sgeViljPRxzLTHzjF1XimOAaNxhsWo7jsGLFfQ3uLtccynHwHqE4YoH9shg1P5wikkig6ffO72U+qpvJcTyjTVzXK2nwvD8GHqo1aLNvQa8xvVI
+ nJ9CpKRQ
+ K01HkhjDiHys0LLYEgyHKkUerwc6SFhMSaxymWdyCwVq0Lwl2hj5SbnOHBIr9iFmfed4HUnvofM8MJCqfhjANS0bdjgxLMzcARolUr4j4pG/C3BO4Q48TqWYd7rwFqCkORt1JtLfj6aZFWvG0jbwawwv/RoeRbK8MdFdFbIte7/1B6vYBp2ev7Pvhenv6Q3RzUgk+BDycZoqCp8BjLtxfFunaeWyhWwjaDQIEqqYT6EjWFPOg669Hvk+m6HgwovCJXFIDLibNdPTqmAVVJt4pkOyVqzNuIyNFdKOTQo7JTpDALAFkN4DXSgqc4r3aFaOpqXU5Tygl2VDipBoJZ1GxYw2rPtbFC8cdTMnW+DowivKGzSYZj2tIz/G7meUDPZaUaR1zmrf+SJZs+GhZfXZbp6dRuz83WvfE9Y/hReVA3o7Dxg2BiN2dW7bPQ79Ub1bql7bGL7yCiEn3WPjnBV2EBSnMn8oFMuWvOk9/dOAUUelnKX2CoB0z6LXUKCAdTiGL/JuvZd9wlm0xz/aBgrjMIA8E2IoozB2kAV8bjEqr4KMi+K0NPis54moYJbF/Hq8dGN7aT0IZNwQyefr7KlP+XzwmQ9FdQ+nYGZoqKqwvKNc9Lbn9tCvLfP4Ww+l6xyuoPaXyPUNmMXg7e6mBu/8CaXFRBM7C6dOtqqGcFDoWZIHF0MAK3hnt/ApXh9krshtZMM6Beand6T381OVIwfG3TD0uwhATw2N+cWvnUPH++S4xeKRaWA8aO8u1w4W+srLZ8P6N
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -97,18 +131,72 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-The pull request you sent on Thu, 10 Dec 2026 17:00:20 +0100:
+On Thu, Dec 10, 2026 at 11:11:16AM -0500, Zi Yan wrote:
+> On 8 Dec 2026, at 7:14, Joshua Hahn wrote:
+> 
+> > When a memcg hits a memory limit, reclaim demotes folios from toptier
+> > nodes and only swaps out the ones it fails to demote. This is so that
+> > limit reclaim participates in the cross-node LRU aging process.
+> >
+> > But demoted folios still stay charged, so it does not bring the memcg
+> > closer to the limit. It still counts towards reclaim progress though:
+> > - try_to_free_mem_cgroup_pages(): if demotion can satisfy nr_pages,
+> >   the pages are not swapped out.
+> > - try_charge_memcg(): Demoted pages count towards progress, so retries
+> >   are not used up.
+> >
+> > When toptier nodes have room, this is the undercommit case that commit
+> > 3f1509c57b1b ("Revert "mm/vmscan: never demote for memcg reclaim"")
+> > describes at the end. A memcg at its limit keeps demoting its own memory
+> > to the lower tier with no bound, as long as demotion target nodes have
+> > capacity to take the demotions. This leads to memcg-limit bound
+> > workloads on otherwise empty machines to run mostly out of the lower
+> > tier. If NUMA balancing tiering mode is on, the demotions constantly
+> > churn against promotion that then brings those pages back to DRAM.
+> >
+> > This has been observed in Meta production workloads, where we see
+> > pgdemote_direct taking up about 80% of pgsteal_direct, and CXL bandwidth
+> > continuously being hammered while DRAM still has 60% of its memory free.
+> >
+> > In can_demote(), for non-proactive cgroup reclaim, don't demote from a
+> > node whose free pages are above WMARK_PROMO plus a watermark step, as
+> > long as memcg can swap. WMARK_PROMO is where kswapd stops reclaiming in
+> > tiering mode. The extra step keeps a node that kswapd has just balanced
+> > from immediately counting as having room.
+> >
+> > The tradeoff is that while the toptier node has room, cold pages that
+> > the memcg already has on the lower tier (e.g. from proactive reclaim
+> > or earlier pressure on the node) can stay resident while warmer toptier
+> > pages get swapped out first.
+> 
+> This approach looks like a hack to me. A proper solution should make
+> memcg memory tiering aware and use a proper policy, e.g., counting
+> lower tier memory usage as N% of the actual memory size. With that,
+> demoting actually reducing the memory usage below the memory limit.
 
-> git://git.kernel.org/pub/scm/linux/kernel/git/mm/core.git tags/mm-core-7.4-rc7
+Hi Zi, thanks for your feedback!
 
-has been merged into torvalds/linux.git:
-https://git.kernel.org/torvalds/c/ecdd76e78d56d51bf195362dadf8860d861b0a35
+Hmm, are you suggesting that we have a weighted charging system where
+a gigabyte of real memory footprint usage in a lower tier is only
+charged a fraction of the memory footprint?
 
-Thank you!
+This to me seems like a pretty big change to a lot of things, most
+importantly interpretability for users in terms of their workload's
+total memory footprint, among other things.
 
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/prtracker.html
+> Otherwise, someone in the future will come up with a patch trying to
+> work around this tradeoff and the code is going to be a mess.
+
+Obviously I am biased ; -) but I think the tradeoff here is bounded,
+since cold pages that are already in CXL get the same reclaim pressure
+as before (see my reply to Ying [2]) and what this patch does instead is
+just stops adding to them.
+
+What do you think? Thanks again for your review, I hope you have a great
+day Zi!
+Joshua
+
+[1] https://lore.kernel.org/all/20260807202059.2620949-1-joshua.hahnjy@gmail.com/
+[2] https://lore.kernel.org/all/20261210133942.3155944-14-joshua.hahnjy@gmail.com/
 
