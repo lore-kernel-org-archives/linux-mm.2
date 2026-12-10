@@ -1,66 +1,66 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3A212606A331
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 16:49:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6B480606A68D
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 16:52:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hzRRWFi+
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E5AfCQk6
 Received: by kanga.kvack.org (Postfix)
-	id 194926B08C9; Thu, 10 Dec 2026 11:49:14 -0500 (EST)
+	id 546496B08CB; Thu, 10 Dec 2026 11:52:48 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 145446B08CB; Thu, 10 Dec 2026 11:49:14 -0500 (EST)
+	id 4D04E6B08CD; Thu, 10 Dec 2026 11:52:48 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 05AB16B08CC; Thu, 10 Dec 2026 11:49:14 -0500 (EST)
+	id 3BDDF6B08CE; Thu, 10 Dec 2026 11:52:48 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id D5D956B08C9
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 11:49:13 -0500 (EST)
-Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 51110807CD
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 16:49:13 +0000 (UTC)
-X-FDA: 85528658586.17.5A5F0E6
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 138026B08CB
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 11:52:48 -0500 (EST)
+Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 9B5A01607B2
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 16:52:47 +0000 (UTC)
+X-FDA: 85528667574.29.B0F19BC
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf16.hostedemail.com (Postfix) with ESMTP id 82410180014
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 16:49:11 +0000 (UTC)
-Authentication-Results: imf16.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=hzRRWFi+;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf16.hostedemail.com: domain of harry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=harry@kernel.org
+	by imf14.hostedemail.com (Postfix) with ESMTP id E0B76100016
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 16:52:45 +0000 (UTC)
+Authentication-Results: imf14.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=E5AfCQk6;
+	spf=pass (imf14.hostedemail.com: domain of harry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=harry@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796921351;
-	b=LhhD6dejDgN1cuRb2CtuZTR4/4Mz7yH7FvUkzODMWYvT8duI9jeyPiRqw6vMqZDXSC/viv
-	GnLnTvN5IRWm+0tvOY4suyF2KdzLuZi3GYNdPZtHPxSbpIXq+utQXyFAZOUi72vyIP19oN
-	qqdCFRzpEC4WqjFPqpIXNwCk9i4ZlIE=
+	t=1796921566;
+	b=N5lvzEJt9Hz1+daSiwtKnvOmxUmNiGqhEaUqdpbjLNSknzIzikQHWHZCzYu9I6dCagfZKT
+	YcdXm9RfcbW4Id5c/1k3hZPFRqK2N64IyZnwWLpk9bysw7ThTWQVdSyXpiI4+H5ggArUuC
+	dEJbPmsk24ms+I5gRITskhPvOnwl+6U=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796921351;
+	s=arc-20220608; t=1796921566;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=LS7FYOQrB8cw6LnvLPdsBShNDd2NPCPfk0bMWZWq28w=;
-	b=sM73kQB0rsKw+ZLUJprU+K/nL6dW/PIA6aXGbzWgVnmuJkGM3Dx1qC5NDu/W5LA9gnKXlP
-	jkuPCQ6my0Tt3i9QxIIewgAHB/CjTHC4sfEE91LAujjB99HPRjMhmsmdeae3u+OM1kymgH
-	tcluil2IxwiPO7RaymumDnqx0sefXkI=
+	bh=Ej5yoTko6lTxrfL83rX/iOV5fMPb0hR4VbwAtgBvlek=;
+	b=ePfxyaE0HGdNuhf5L66X+kHUTm565mYRR54R9BM4kmbazMAnANVpLxz+OcfNUSeVZg/Lqw
+	oHNdJe+nChpBuREWjCM1Oa9vRvdDiiSd80F4Uxep5jKv41+FMmRMCYC1JbDj/MyjRDZCZ+
+	sTkM4P5LuOq/in+qDoeN6hediyjHVmE=
 ARC-Authentication-Results: i=1;
-	imf16.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=hzRRWFi+;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf16.hostedemail.com: domain of harry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=harry@kernel.org
+	imf14.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=E5AfCQk6;
+	spf=pass (imf14.hostedemail.com: domain of harry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=harry@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id B46FD45AE7;
-	Thu, 10 Dec 2026 16:49:10 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 313121F0092B;
-	Thu, 10 Dec 2026 16:49:10 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 19C8D45C0D;
+	Thu, 10 Dec 2026 16:52:45 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 877A01F00A04;
+	Thu, 10 Dec 2026 16:52:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796921350;
-	bh=LS7FYOQrB8cw6LnvLPdsBShNDd2NPCPfk0bMWZWq28w=;
+	s=k20260515; t=1796921565;
+	bh=Ej5yoTko6lTxrfL83rX/iOV5fMPb0hR4VbwAtgBvlek=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=hzRRWFi+do/oZOXFH9BrqWKZFNxbwt/sg1NS0HQPW6RONAIYdgcGIWP1hgiZV9xJn
-	 mfagSEO+sAxI2P05c7DNlrH6eMCm/6U+mY7A12ug6XdsJb4OlGYwxVhfZ+0gRVBlA1
-	 1iZWFo0/U/yRls2Qg4Yr42m/jcjGVMFDsjG5eABf0VDDPvqyczlaNHyj/nr8HrDB5x
-	 8JoSIioctMRutm1NhCIhIILKtXHSvaJXyum9oDRfUKqHEjMGx4bDMKBLTWKIB5iTuQ
-	 4A0RYo+rj5v92D9m8+Cwm9DGw+bMoo3K03Wm4k3cDioy1TFT6QgNmoXMyn9cogMWIF
-	 WWzp30D7uKySg==
-Date: Thu, 10 Dec 2026 16:49:08 +0000
+	b=E5AfCQk6LZB0F1+pZkDcjGp+TSk9R7XspdbesUMFDwjNkYnopTCetsgy+VzZgLvRD
+	 eveFdHUp9S/zkryYXG6UEL9ybidxZShN1UmPO05fNmPlw6oN9z4ctCs9VWuHpFXovV
+	 Z1SYAZp83I6xNZnm1/hbKrJCAK1G86Gd1t7eWfwthUPlp3pD8reWqWE76LfQGtcy4q
+	 5ZI4o8wptoNj7jpkVM4ox2/wwt//nHLU/V8v+km7i4w6vYOmCakCHQId1wGY1C73cb
+	 AV/nJeRDMNUVi7Y4lsPENdaJG4X4qeMV7CXZAOaI/ZslgN7urXG3dUOTv82vGTH/ih
+	 pw/sngSeqcP2w==
+Date: Thu, 10 Dec 2026 16:52:42 +0000
 From: Harry Yoo <harry@kernel.org>
 To: Chris Mason <mason@kernel.org>
 Cc: Vlastimil Babka <vbabka@kernel.org>, hao.li@linux.dev, cl@gentwo.org, 
@@ -68,25 +68,26 @@ Cc: Vlastimil Babka <vbabka@kernel.org>, hao.li@linux.dev, cl@gentwo.org,
 	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, linux-kernel@vger.kernel.org
 Subject: Re: [PATCH slab/for-next] mm/slab: fix a hang in sheaf refills for
  __GFP_NOFAIL
-Message-ID: <axrS0AMVFvnqse3B@minisforum>
+Message-ID: <axrYqZkF05HrOKM0@minisforum>
 References: <20261209050705.18210-1-mason@kernel.org>
+ <axrS0AMVFvnqse3B@minisforum>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261209050705.18210-1-mason@kernel.org>
-X-Rspamd-Server: rspam11
+In-Reply-To: <axrS0AMVFvnqse3B@minisforum>
 X-Rspam-User:
-X-Stat-Signature: 1escqdm8o9fgqb8zk4jbdaf3mwypkfhw
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: E0B76100016
+X-Stat-Signature: ujky3sny993k6ypwi91eim5uhcsom7pm
 X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 82410180014
-X-HE-Tag: 1796921351-520018
-X-HE-Meta: U2FsdGVkX1+Gvptus8QH+n6MJvHNL3Tg18OKAVry3cNrSqFgsNUGSb9M82rI3hoFybOEaV/xDFG1SUekqjl2Cj7NqCtfKTq2Mvw8TgtnVuVbeRD+oA19vKvM+uMfpIMvnSyPrGSoh8K0enbG0Q2aGJkALqFM17ztb0SrdO+JDmDJrkx179PVUgMp3miQSwwO3TJ/CQ/8xcypMrEZ4nRB3OQ/BUE5PxOyawxOVG/7tMtKbQtTxUJ3QhHSwBarDFjEhby+crdRkI77rCLZd5P5mvEiP2vQ9P7kycAHxj9zCGCEM96/tl8EpWkT0jPtxZJyV+88G4DTTYmDCIu2xfEl22NvXsRO3wdYuTNAkYWfDenJvdqUyInwlBu5XYIYQXH8Of3zIXFIF0D3882OUSg8R2ryjngycSm9ldip37AJvnpDeyxMGu+aMXbdLJ8/Mmi3DnMlimeZQm/kLR/KfBZezj6w8wQuTOCY5g0qjtc4KXNPw7TtSnztfz6nJR5FjYSTzzkweSFA9RZ2duDefkzcXyZl/o9nQ+IMM1XBv6q3TsooB+Hlv0BodqxD6N5BiX+gW0BmUiyXfTJGyAKJUzj2RSkt+IUWZqkCv6thYYUJO6QLUfSjxSJMlxnHS+FRfH/TblLKjOxihpLY6zz80F5z+bhw0iyHu5RNyxHsNJ+n1TQmwNMzW2paTzlXWXol0nRtgGyNF6rsWiHffbUC3DUtqKo95ghg9PGrzm/rxNCieqRISAxEVwV3CiU7ZvuLF8CHsitkP0MhRYIl7e4mH9HZtDnWrzKDod8kRHL7rWF481pO7dEU0nnoBWZUwPOgLnk/wJo9vTlznZiqPlvzFGZ1MLKuOqielWMsdWjfx/N4u4EI7zLuMFY4wSgu8ldToyE9iCxnBLBYVkywiV/8xRRVbE+eD6qwgqyJ0B/tq4JL2spqQBqkpsMBxprYU6MCd9zAB8SjHKhStbeb/V0+H0H
- OYl+l0Zm
- x9ANfjkUyTvjRNZg8Gb0V2iYpaPig3LYpzHSTVG3cP86KB6/1FSrLoZucK6R2he9IRlCwhprFpS5UYvprDYRKcytTSBQY5n1BhT5AUCxD5tNglK8dqzIiW2tzte1J/BwQBFU8QzTLpY3wuXB8fQEOmwgHfS2DSXNQAI4VrHIWDSOId0Nee9HkFQn/K1Qlq4FlZcM7EiVZow1uag9OuP5sWckWdNY+H4ciwmGDPIeWSbjzX+a8c29PpdVyHWKPx6FXlYltKyyKjutczMr6YEUK9OKvdTQ2tOxl+f5novZ1gvKR2tOYR+nkDDlVzkF8clu6P4MJ63hRX3gt2XcRupwpoRZcu6BWI/aQVZVOwPcCQq28tYjfYCWZvoACFxVii0dcv/nq3bt1vwQcWhCBTbTFdtHOLdSBbd2HKqrhvwbBECmc2AuN6+IVU/2Xb9IyU0Cr4W9dYeM+h0Pse5MT2Bt3eu0vUXt1ZZZivWgiPg1WnPD39tshQ0AvUy5kFfeZZJe3NjvxQ6bvKu8md93CdYOMPrRP1j9yPsvACH2cO/SIFnSroO/1m9kMmAs0Z+w7cJEzFff9v96tq0SVle2Qxp906uQQ4ka9aRytIbsE8qjuH4BAncQvyqNGp6ho75C4EJ9ueclhOKsyGXbpuXAlNG04u6/byYL4W+2QGIWeUKeDO5JNC50u8THLB+ybVitMpCp3BRT7
+X-HE-Tag: 1796921565-624206
+X-HE-Meta: U2FsdGVkX1+SYYHDtYmyas/4F3LpD/MBc2M81WhO23jDewWvozHzQ7wA8YB8R/VFDLo6+G2t7DuKRuthnsQg/5A4Ba3921UTLfVTIoFU3hJ2/0MsGkQiR+Rn5bcSiIUqUcnsxH1PFJrcHLFpYDO9kMsyn1ln+PoQZKqq55zVw6vyO+n4sH3GZNtnN4gGZGfZ8IQWdURdUoILZuMBtWw4bTUVR+aPTUd2PnG0W27tAIUGX3/aUAvlGGe+MYzb8HcPLNvz55607EQQta53nnpFbYYNApAG71BpqRi7tXFL1MLYiW2a1ihsfluXcmMkynoH6qQVTyjQlVZ7cKY5UoGN/sGNLyVYNMz7EYSDddiIp6EjmOuClJGbpNpUbw1gdBm7V7aSCugYPfGThxGn75MgCwEdhDCRKO6GiETgQ4AuJFKFH/58uOflM5RHwUiPcCaOAQGiTUv7T5fkTGxXl2reeOoHwJMFOXsXZCXtIPCK1ZUn8a1bSFzqIcGpC9BYkO8SAoWDVoZUSxahu1hfCDe+CsT9Xk3WL4/dyXDO0xynR2fAdLSheY3EVRHKiBRa9H9tE37Q/jvLXds/jDd5SPUtOz1J0HLq4PvDMDCxytzWoTMOTwU6md321kEMTEAdpcT7iPrRmgYoiPypIwHOpTS0es4bHrUfFnd0ZGyLnn2zLw7H1lAE4STy+iiQKo3UsR8gH0o6bpUpn3KDvFjGB2dEF9I6SGg38xUNPotR736/xkWzA74gGAGqrgIGnENOsABhXFrBI8O4CgtO0b60ohvsuUcf4aAF6kJNIW4rDSK6t3y071ok2hXnHANnN8bskrxyfMqAYJP+JRzpkPAMlwJmPoh4mms3vEx29KP8pFQ51Qjc9z67DDtEqhZRgqkyBBZXzmSvD2f5pHSoBoPW9GxgfV1DYvhWp04CC/eZlTU8ihZeefQ+5vRiGT+I/kKXBUjWUrJ8wETDz+Zl4r51DeL
+ KBu1i8kT
+ m57o/S8OpfhnBs9nUvNyaoaLk3puGjOlctq/QHYvB9iWsf9Hl9gdDdnx7/qWTfuZ0jcLKNtNT7skPyV9pagHIcQiSWpC1JQ3cvMz95SQGFEMs6QivVSh4fXpCyyc9Tns58vhVkEPiIdP/dszfLujZYoYGu8o/bqMoCynA1Wc3DInNFeHW/E1OPlL8vGlHENhN7GrcmY/4MvoipbnjBw68/04zVk83GXWaeo0KQDxcm92GtSZ7uMP2jNmj8wxsxnIsgbluX3gz9VzYrIKzhKpSeZzdkszPVLLqkrSSfeoGcTHr31V54qVe9WPwVJqEdO7M6ldOqGeOYrz0oWlB0KxRSRisfQe2m74G8yIC4gVmIqjaBbe8FuKyZMgRaib1otBSUF7D++plBOqXEECQrjmEhL04T+WUg7txu3muBzUYoe4Gwb07Gr5iHV/FJTgxenIyHGassdTSz0uv1o8Px50Gis6xLkEcjy+DOEiYBnOKWDorSD7O3td50E8O9pDyP+Tz783rxg+BJXJizc4itqeJAc2g2dNuFgFnCUx8Vy7AearouYyAEYbkHimtCzs0UaDZj4Jy3WWOL37IwA6/PKHhgoWTyANUelUvXWlXaHipWl9lbKrkkkiypcS+S3fccpnxIN8OOG2A1da88/9GwnpL925yJF76aqwgzX9iTsDocLtxuPjnjHga9rvhLixmgAQ3N1h6
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -95,54 +96,57 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 09, 2026 at 02:44:52PM -0500, Chris Mason wrote:
-> If memory runs out, a slab allocation with __GFP_NOFAIL hangs until
-> another task frees memory, instead of using the reserves.
+On Thu, Dec 10, 2026 at 04:49:10PM +0000, Harry Yoo wrote:
+> On Wed, Dec 09, 2026 at 02:44:52PM -0500, Chris Mason wrote:
+> > If memory runs out, a slab allocation with __GFP_NOFAIL hangs until
+> > another task frees memory, instead of using the reserves.
+> > 
+> > A sheaf refill drops __GFP_NOFAIL, so that it can fail if memory is
+> > short. Then the fallback can use the reserves. But the page allocator
+> > keeps retrying small allocations even without __GFP_NOFAIL. So the
+> > refill doesn't fail, and the fallback isn't reached.
+> > 
+> > alloc_empty_sheaf() also drops __GFP_NOFAIL, so it can hang as well.
+> > For an OOM victim, it can even fail, because the page allocator stops
+> > retrying. But kmem_cache_prefill_sheaf() has no fallback, and returns
+> > NULL despite __GFP_NOFAIL. The error path of mmap() doesn't expect
+> > that, and frees VMAs that are still in the maple tree.
+> > 
+> > The fix used here is to let the refill fail early with __GFP_NORETRY,
+> > and to keep __GFP_NOFAIL where there is no fallback.
+> > 
+> > Fixes: 7226265425e7 ("mm/slab: drop __GFP_NOFAIL when refilling sheaves")
+> > Fixes: 73eccf8075ca ("mm/slab: handle __GFP_NOFAIL better with prefilled sheaves")
+> > Fixes: 4c0a17e28340 ("slab: prevent recursive kmalloc() in alloc_empty_sheaf()")
+> > Signed-off-by: Chris Mason <mason@kernel.org>
+> > ---
+> > This is an AI generated fix, on top of slab/for-next.
+> > 
+> >  mm/slub.c | 10 ++++++++--
+> >  1 file changed, 8 insertions(+), 2 deletions(-)
+> > 
+> > diff --git a/mm/slub.c b/mm/slub.c
+> > index c0068a7e47398..e68057b6a9d8a 100644
+> > --- a/mm/slub.c
+> > +++ b/mm/slub.c
+> > @@ -2911,7 +2911,8 @@ static inline struct slab_sheaf *alloc_empty_sheaf(struct kmem_cache *s,
+> >  	if (alloc_flags & SLAB_ALLOC_NO_RECURSE)
+> >  		return NULL;
+> >  
+> > -	gfp &= ~OBJCGS_CLEAR_MASK;
+> > +	/* Keep __GFP_NOFAIL: kmem_cache_prefill_sheaf() has no fallback */
+> > +	gfp &= ~OBJCGS_CLEAR_MASK | __GFP_NOFAIL;
+> >  
+> >  	return __alloc_empty_sheaf(s, gfp, alloc_flags, s->sheaf_capacity);
+> >  }
 > 
-> A sheaf refill drops __GFP_NOFAIL, so that it can fail if memory is
-> short. Then the fallback can use the reserves. But the page allocator
-> keeps retrying small allocations even without __GFP_NOFAIL. So the
-> refill doesn't fail, and the fallback isn't reached.
-> 
-> alloc_empty_sheaf() also drops __GFP_NOFAIL, so it can hang as well.
-> For an OOM victim, it can even fail, because the page allocator stops
-> retrying. But kmem_cache_prefill_sheaf() has no fallback, and returns
-> NULL despite __GFP_NOFAIL. The error path of mmap() doesn't expect
-> that, and frees VMAs that are still in the maple tree.
-> 
-> The fix used here is to let the refill fail early with __GFP_NORETRY,
-> and to keep __GFP_NOFAIL where there is no fallback.
-> 
-> Fixes: 7226265425e7 ("mm/slab: drop __GFP_NOFAIL when refilling sheaves")
-> Fixes: 73eccf8075ca ("mm/slab: handle __GFP_NOFAIL better with prefilled sheaves")
-> Fixes: 4c0a17e28340 ("slab: prevent recursive kmalloc() in alloc_empty_sheaf()")
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> ---
-> This is an AI generated fix, on top of slab/for-next.
-> 
->  mm/slub.c | 10 ++++++++--
->  1 file changed, 8 insertions(+), 2 deletions(-)
-> 
-> diff --git a/mm/slub.c b/mm/slub.c
-> index c0068a7e47398..e68057b6a9d8a 100644
-> --- a/mm/slub.c
-> +++ b/mm/slub.c
-> @@ -2911,7 +2911,8 @@ static inline struct slab_sheaf *alloc_empty_sheaf(struct kmem_cache *s,
->  	if (alloc_flags & SLAB_ALLOC_NO_RECURSE)
->  		return NULL;
->  
-> -	gfp &= ~OBJCGS_CLEAR_MASK;
-> +	/* Keep __GFP_NOFAIL: kmem_cache_prefill_sheaf() has no fallback */
-> +	gfp &= ~OBJCGS_CLEAR_MASK | __GFP_NOFAIL;
->  
->  	return __alloc_empty_sheaf(s, gfp, alloc_flags, s->sheaf_capacity);
->  }
+> I split this part into a standalone patch as it fixes a bug in 6.19.
+> I'll queue it to slab/for-7.5/misc and include it in the pull request
+> for the next merge window.
 
-I split this part into a standalone patch as it fixes a bug in 6.19.
-I'll queue it to slab/for-7.5/misc and include it in the pull request
-for the next merge window.
+Ouch I pasted the old revision (not that diffrent though)
 
-From ae19ad3000dc93d588d71641a600b89805e62f0a Mon Sep 17 00:00:00 2001
+From 4eee01b1742414277e0b4ff1049f2402bdddfd54 Mon Sep 17 00:00:00 2001
 From: Chris Mason <mason@kernel.org>
 Date: Wed, 9 Dec 2026 14:44:52 -0500
 Subject: [PATCH] mm/slab: keep __GFP_NOFAIL in alloc_empty_sheaf()
@@ -156,8 +160,7 @@ allocation can fail. But kmem_cache_prefill_sheaf() has no fallback, and
 returns NULL despite __GFP_NOFAIL. The error path of mmap() doesn't
 expect that, and frees VMAs that are still in the maple tree.
 
-Keep __GFP_NOFAIL in alloc_empty_sheaf(). The other callers either pass
-a gfp without __GFP_NOFAIL or drop it before calling it.
+Keep __GFP_NOFAIL in alloc_empty_sheaf().
 
 Fixes: 4c0a17e28340 ("slab: prevent recursive kmalloc() in alloc_empty_sheaf()")
 Cc: stable@vger.kernel.org
@@ -166,7 +169,7 @@ Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
 Tested-by: Gregory Price (Meta) <gourry@gourry.net>
 Reviewed-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
 Link: https://patch.msgid.link/20261209050705.18210-1-mason@kernel.org
-[harry: split out of the original patch]
+[ harry: split out of the original patch and adjust changelog ]
 Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
 ---
  mm/slub.c | 3 ++-
@@ -188,100 +191,6 @@ index 52b24a15f051..d4a5985e8356 100644
  }
 -- 
 2.54.0
-
-> @@ -4849,7 +4850,12 @@ __pcs_replace_empty_main(struct kmem_cache *s, struct slub_percpu_sheaves *pcs,
->  	/*
->  	 * We don't want refills to rely on __GFP_NOFAIL or memalloc reserves to
->  	 * succeed, nor to warn on failure. Leave that to the fallback.
-> +	 *
-> +	 * Dropping __GFP_NOFAIL isn't enough to get there: without
-> +	 * __GFP_NORETRY, the page allocator keeps retrying small allocations.
->  	 */
-> +	if (gfp & __GFP_NOFAIL)
-> +		gfp |= __GFP_NORETRY;
->  	gfp &= ~__GFP_NOFAIL;
->  	gfp |= __GFP_NOMEMALLOC | __GFP_NOWARN;
->  
-> @@ -5247,7 +5253,7 @@ static int __prefill_sheaf_pfmemalloc(struct kmem_cache *s,
->  	if (gfp_pfmemalloc_allowed(gfp) || gfp & __GFP_NOFAIL) {
->  		memalloc_allowed = true;
->  		gfp_nomemalloc &= ~__GFP_NOFAIL;
-> -		gfp_nomemalloc |= __GFP_NOWARN;
-> +		gfp_nomemalloc |= __GFP_NORETRY | __GFP_NOWARN;
->  	}
->  
->  	ret = refill_sheaf(s, sheaf, gfp_nomemalloc);
-> 
-
-These two hunks are fixes for patches that did not land mainline,
-so I squashed them (with my suggestion adjusted). 
-
-1:  7226265425e7 ! 1:  a117967f17f0 mm/slab: drop __GFP_NOFAIL when refilling sheaves
-    @@ Commit message
-         Improve or prevent all of the above by dropping __GFP_NOFAIL for the
-         sheaf refill. Also perform all adjustments before potentially calling
-         alloc_empty_sheaf(). While that one already clears __GFP_NOFAIL, it
-    -    should also get the __GFP_NOMEMALLOC | __GFP_NOWARN flags, since a
-    -    fallback exists.
-    +    should also get the __GFP_NOMEMALLOC | __GFP_NOWARN | __GFP_NORETRY
-    +    flags, since a fallback exists.
-     
-         One consequence is that the WARN_ON_ONCE(nofail && PF_MEMALLOC) in the
-         page allocator will now only be reachable from the fallback and thus in
-    @@ Commit message
-         Reviewed-by: Harry Yoo (Meta) <harry@kernel.org>
-         Signed-off-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
-         Link: https://patch.msgid.link/20261201-slab-ai-fixes-v2-1-7419dfbd3bac@kernel.org
-    +    [ harry: set __GFP_NORETRY as well, squashing Chris's follow-up fix ]
-         Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
-     
-      ## mm/slub.c ##
-    @@ mm/slub.c: __pcs_replace_empty_main(struct kmem_cache *s, struct slub_percpu_she
-     +	/*
-     +	 * We don't want refills to rely on __GFP_NOFAIL or memalloc reserves to
-     +	 * succeed, nor to warn on failure. Leave that to the fallback.
-    ++	 *
-    ++	 * Dropping __GFP_NOFAIL isn't enough to get there: without
-    ++	 * __GFP_NORETRY, the page allocator keeps retrying small allocations.
-     +	 */
-     +	gfp &= ~__GFP_NOFAIL;
-    -+	gfp |= __GFP_NOMEMALLOC | __GFP_NOWARN;
-    ++	gfp |= __GFP_NOMEMALLOC | __GFP_NOWARN | __GFP_NORETRY;
-     +
-      	if (!empty) {
-      		empty = alloc_empty_sheaf(s, gfp, alloc_flags);
-2:  73eccf8075ca ! 2:  b738e1b022e1 mm/slab: handle __GFP_NOFAIL better with prefilled sheaves
-    @@ Commit message
-     
-         Additionally, remove the __GFP_NOFAIL from the initial nomemalloc
-         attempt so it really cannot end up with a pfmemalloc slab, as intended.
-    +    Also set __GFP_NORETRY to prevent the page allocator from repeatedly
-    +    retrying small allocations.
-     
-         For consistency, also adjust kmem_cache_return_sheaf() in case somebody
-         would hypothetically call it with __GFP_NOFAIL. Just drop it
-    @@ Commit message
-         Signed-off-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
-         Reviewed-by: Harry Yoo (Meta) <harry@kernel.org>
-         Link: https://patch.msgid.link/20261201-slab-ai-fixes-v2-2-7419dfbd3bac@kernel.org
-    +    [ harry: set __GFP_NORETRY in __prefill_sheaf_pfmemalloc(), squashing
-    +      Chris's follow-up fix ]
-         Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
-     
-      ## mm/slub.c ##
-    @@ mm/slub.c: static int __prefill_sheaf_pfmemalloc(struct kmem_cache *s,
-      
-      	gfp_nomemalloc = gfp | __GFP_NOMEMALLOC;
-     -	if (gfp_pfmemalloc_allowed(gfp))
-    +-		gfp_nomemalloc |= __GFP_NOWARN;
-     +	if (gfp_pfmemalloc_allowed(gfp) || gfp & __GFP_NOFAIL) {
-     +		memalloc_allowed = true;
-     +		gfp_nomemalloc &= ~__GFP_NOFAIL;
-    - 		gfp_nomemalloc |= __GFP_NOWARN;
-    ++		gfp_nomemalloc |= __GFP_NORETRY | __GFP_NOWARN;
-     +	}
-      
-      	ret = refill_sheaf(s, sheaf, gfp_nomemalloc);
 
 -- 
 Cheers,
