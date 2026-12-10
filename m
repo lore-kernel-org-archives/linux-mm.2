@@ -1,118 +1,92 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 80EEF606A31D
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 02:17:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D7039606A31A
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 02:18:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=e3GKCDfG
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gye00eBn
 Received: by kanga.kvack.org (Postfix)
-	id 6DDC46B061E; Wed,  9 Dec 2026 21:17:51 -0500 (EST)
+	id 0297D6B061F; Wed,  9 Dec 2026 21:18:44 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 68E196B061F; Wed,  9 Dec 2026 21:17:51 -0500 (EST)
+	id ECDD86B0621; Wed,  9 Dec 2026 21:18:43 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 5A3D96B0620; Wed,  9 Dec 2026 21:17:51 -0500 (EST)
+	id DBD5E6B0622; Wed,  9 Dec 2026 21:18:43 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 2C40D6B061E
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 21:17:51 -0500 (EST)
-Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 7BC62C0634
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 02:17:50 +0000 (UTC)
-X-FDA: 85526462700.05.DF2681C
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
-	by imf29.hostedemail.com (Postfix) with ESMTP id 99A97120006
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 02:17:47 +0000 (UTC)
-Authentication-Results: imf29.hostedemail.com;
-	dkim=pass header.d=intel.com header.s=Intel header.b=e3GKCDfG;
-	spf=pass (imf29.hostedemail.com: domain of lkp@intel.com designates 198.175.65.18 as permitted sender) smtp.mailfrom=lkp@intel.com;
-	dmarc=pass (policy=none) header.from=intel.com
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id B4E8D6B061F
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 21:18:43 -0500 (EST)
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 697F71405D6
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 02:18:42 +0000 (UTC)
+X-FDA: 85526464884.07.D25455F
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf17.hostedemail.com (Postfix) with ESMTP id C7D664000B
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 02:18:40 +0000 (UTC)
+Authentication-Results: imf17.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Gye00eBn;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf17.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796869068;
-	b=W+PWUqL8FeyXE8jV6fvz0NOUD8z2dlVpSTbkcCloz84OgYSWPzC/K8J1tvMgFMO/Gz3RDK
-	J/sqe2jXvoWYuqrQ9qCiXS1QPIJNd5hLcyhRwQJ81ylnPXVapYM3zYBKnxcGUtEjdf7bbT
-	n8yZ4jdX1hrTE2SbA102FxwFgZsi7oM=
+	t=1796869120;
+	b=VUTE5kDHIs2+JyxCXRJKiKSk/XBnGWzz7u3d4K1cRJ3HqShAB1Qh1AQ27bFP/QWr86ZjHa
+	urDCW1/c3JGueYLQBt20oF0EhVHgE3r/yRWRh2OpR2CU4hYXLHlZVuta12edAcuaMSnIbF
+	cHwhnEaNRKyO4gJXw49y9TE5tAfDO+M=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796869068;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1796869120;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=iH36DIALvnuHIffonvF7UwNZzsNWA/7FmCIxVaTPyVw=;
-	b=ICvEwI+u16iyv/XT1373f/K37mHtCNDvi9tHVJS1ygVSmOYfw3fncI9SOkxHEseXvMQ+Hi
-	fENYoxFsVLtWmOeaPA5XOtcm4rMdJiNUPcYmPdqDvKE9PEroyu1DdrcOJLZb9as00AtCzh
-	vZjd95NelJEx5vfuQMw04go/7YwgfCs=
+	bh=bWz3KEdVw5y16X9ExeNGoGarYJoWXifadYfeNnQpKEw=;
+	b=LH7x4kNduSX3tfD3Lc+tKoLUpLMbbhdRq3A5u21JR+dtkDc+grtkDnwQjB/+LqOi5Npi40
+	MFohI5NguG1os37mNKyN39t78MLgL0uStiRRkZF8RHBg36srJOmz/SeprQpPVrKtViH9Gs
+	DWbL1gJIUHTDcRkjGSw9mDD+b0IjSuw=
 ARC-Authentication-Results: i=1;
-	imf29.hostedemail.com;
-	dkim=pass header.d=intel.com header.s=Intel header.b=e3GKCDfG;
-	spf=pass (imf29.hostedemail.com: domain of lkp@intel.com designates 198.175.65.18 as permitted sender) smtp.mailfrom=lkp@intel.com;
-	dmarc=pass (policy=none) header.from=intel.com
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796869068; x=1828405068;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=iH36DIALvnuHIffonvF7UwNZzsNWA/7FmCIxVaTPyVw=;
-  b=e3GKCDfGHKXbcdSKhfzSlzvazDOjWXT71zJlfBPvSfHHO9JYhjuIWAvN
-   6k4HOrsDk6ZJIfTZIXWyN9bClDYIyy/V2dWj/et6jPEFEhOoXkhvCnRax
-   +1a3wg6wUHrquhDF45emGYp2ZqKa0s2KQ2BbtSsUR8CB6llL3hFjJ3Ibq
-   MbcQZrm8CvB1o58nabKEYxoZ+ryVGIdLxmfX+iL2dF58w/gGxExhkqHwf
-   AczNjhpPDM8mN2p0raKZB4/SwDOX2ohsoCKSuMYzLPvsyYVFv1JswO6Gd
-   o/GVV2yZ2gKN75Ls8Kp7mUUnHq49rlIMSkuziOhxAFoL2K7VT3ZJc925R
-   A==;
-X-CSE-ConnectionGUID: VjotiZ1WSL+SIEpLUjIFlA==
-X-CSE-MsgGUID: EVrUp0+ARWmy+eB81wVnDA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5875715"
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5875715"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 18:17:47 -0800
-X-CSE-ConnectionGUID: JwNwz11ZSRGLtU9M10cPWg==
-X-CSE-MsgGUID: jhJag02hSxC3MtONrrWj8Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15668875"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by orviesa001.jf.intel.com with ESMTP; 09 Dec 2026 18:17:43 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xbTj1-000000004VH-2LpG;
-	Thu, 10 Dec 2026 02:17:39 +0000
-Date: Thu, 10 Dec 2026 10:17:06 +0800
-From: kernel test robot <lkp@intel.com>
-To: Shakeel Butt <shakeel.butt@linux.dev>, Tejun Heo <tj@kernel.org>
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Linux Memory Management List <linux-mm@kvack.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Koutny <mkoutny@suse.com>, Michal Hocko <mhocko@kernel.org>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Christian Brauner <brauner@kernel.org>,
-	Oleg Nesterov <oleg@redhat.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Suren Baghdasaryan <surenb@google.com>,
-	"T . J . Mercier" <tjmercier@google.com>,
-	Usama Arif <usama.arif@linux.dev>,
-	Meta kernel team <kernel-team@meta.com>, cgroups@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 6/8] cgroup: don't hold cgroup_mutex for cgroup.kill
-Message-ID: <20261210100239.wTsbEqh2-lkp@intel.com>
-References: <20261209165525.3433580-7-shakeel.butt@linux.dev>
+	imf17.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Gye00eBn;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf17.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id E124142380;
+	Thu, 10 Dec 2026 02:18:39 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B7EC1F0092B;
+	Thu, 10 Dec 2026 02:18:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796869119;
+	bh=bWz3KEdVw5y16X9ExeNGoGarYJoWXifadYfeNnQpKEw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Gye00eBnoVo+xq6vKJuv+Zo0raxV170LdoyKrVxB3YA+A4HocYvWpF1vOBsuvf55s
+	 HpkiXkWrYgzYk8BEYt8O49gCOmwsELvhE/sa4Yv7YtHBXj4K1C9LdBq91oFS02KyzY
+	 69U8KClsEInvQXlIVb0RAd5qxA1EVf09MRizIIXovu0DaRmyl6tFm2mRvvVISER6d+
+	 OJ3AgTFeaFOenv7bVSruSHnP7uSuC28yFoUPO+UhSCVYLRAgegfRbLew1+xATUDEzx
+	 bdl6nFg6TTyHkh3qI70CjBhMeZ4EsWW1CKUBfjRRgisisZvaQnhck1NiMw+IrP7f6F
+	 iSHZ4yuqHu/kQ==
+Message-ID: <sashiko-outbox-259983@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/2] damon/core: fix 32-bit overflow in region merge
+Reply-To: sashiko-reviews@lists.linux.dev
+To: liujinlong176@163.com, sj@kernel.org
+Cc: akpm@linux-foundation.org, damon@lists.linux.dev, linux-mm@kvack.org, liujinlong <liujinlong@kylinos.cn>
+In-Reply-To: <20261210015604.1486685-3-liujinlong176@163.com>
+References: <20261210015604.1486685-1-liujinlong176@163.com>
+ <20261210015604.1486685-3-liujinlong176@163.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209165525.3433580-7-shakeel.butt@linux.dev>
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 99A97120006
+Date: Thu, 10 Dec 2026 02:18:39 +0000
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Stat-Signature: dfpdg661g6p5csmiid6ioyyh8r1mngkr
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
 	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796869067-699988
-X-HE-Meta: U2FsdGVkX18Fb40TcYBT+/dyKxh+mA+7metA3+5iDqinu4LGtWh1sK/0e1YTRy9XveqWPZDcB+FI69sTgqxKGgBquxTFr3qx5In3q+PVFQBYUXD0G4D8jx4U5ef2HLN+Ih7RUOYgw5KSpbkj//JZiI1swo7q1mZZWzldGkfZJooHqjE48JlNMcdMeSQJ9OHIxgu8RAMCd4SLByCpGbeLcswgWN6zrKGWz3P/bXasjY9L3qOQ77vcOlT2IqL7Ywx6WSHbmHNdysECmEVKLwZis5951JcRZu/hOYiL+YnbvYej/vYjRmCUx9jh+eLFQomCfgtpWQ9oXL8egtZ8xZWWaFquYfnr55l5GkANJKCoq5FrUcdnNMfdrPk2YIceKnxDLG7smrI6gQe21e7NjzUO7dXbEeRU3RYvd3aUMaZDMaaU2+24JEbkeW4LjFiDo5QF2SubZXc8mlZlp7Iz/3Rt8T6vKdT0RuBn8tIgJPEf/8aqJs27RJM3QoJLm6vTem69gf62Bi138S0pR7cYrNKrToClLLXA+Boik2i38jnPbjzwrr9zyyfu9F/JLUjxYPdELBCmyzMI1qUQYIedjyZLF1uYOJX8zypApJEHg+rw7JJeQhSgSohaW3AZhkHuv1Vrclahm8+lUi8RunXqP00ZL58o52RHOpGpD9t5pHhqEQfuDrMmeqjv8CtEpwEHKx1AnbAXDL7lW6t82dizQEWW7htUYJ8z//18WCd82ThcvLO7C4KBpg5n5Jeb/Kqo4pvro6vbsfrnnN1oSiS18URwdZ2pQDSeaKS2WUABc4p1+z+zGBON1Vvs794LXIqRrBtW251FFkxBMPXyj2f/lTRNj57JIMPnqitY6msncjNCFdXgeIZNh35IKpqpnilvP8ZgJ2MHQL4LwbOGoWpcyZvZ0f/CakeoLLsdiGLsiNyf4awfa6z93BBqp/lZemGzkn7yngInQTwaluGHUbqTzOh
- MZhVWUl/
- 568hIigDs8rMptF2PvBcnCC3HrBjJAkdYjU4S79Pbf5TJve/Bi9iMXoJ9E/xqyeIgxehH7fXLdQ+PTP1YhoeUmDYSuD0MAjur92myOiFQJEsavIaaqdWS+2pqUdoeXpxoUeaYlRPJECjBX7KqebpwljVkvZdcOssIT2vkTJilbkOq7bDQqvj34iiTpYVCwgHMFkbYRgA5SeuQRwbFKS0KdZFEkcqHNi6tczs7t5xkxAzvpbtbn3pMLKlrogBQBiWpV0XEWlRxtRhDcbBmRfgT70Np2NWCznpGaEjTOyBFjbfZdZiYZkO+6ji3rah0PrXQ+WYnJz0uhsdzeg/idBLRpUIokcGMLg3oqrm9QoPFl+QSyWNSJPH0aknKrdxn3/iAMd/53n8YeEkr5eSW/JDk6SFKuyHoI1169sEqN5oteu0OAShqqK5wCQO10NOA4gaIk3E/16dH/MlDI/mif4hVtu9d4gzThZ70+/bQsoxFp3T+RiVVAYwAxv3KiKKIsgZ36XaYx8pmtC27hG8hBOq07d9D701HJHMiaX8eqbQFuiQWhUK+cAhUTTakioJZKR0Q/HXiPJUbqq6le49XF9nDB4KopIPrtLLoZO2BKzPrtq1QJYbX/v5UV3Mq0A==
+X-Stat-Signature: i7to19nwwtkkxj5a5hdwy31o68bw4mbq
+X-Rspamd-Queue-Id: C7D664000B
+X-HE-Tag: 1796869120-75943
+X-HE-Meta: U2FsdGVkX1+pOVnKqhF+W+jFZOkQxkwcFVmOGna6fz604CFjkln44bX+E1IlsNcXtjrJnoVW2sXzZ7159U9mxbqT4yWpXd1c0uBLpxP7eQ0z7ECsI/cvJk0xqIhfpVjBsQBT6ihKwbRSpb+eggxcLjaOluuS2Q/52/AhC9ELjQir1IbBBrbeNAsUuUDsiYNDfwMZwNyiz5O5FePUvaZs1p4BnAzNqC81k8WfUtelJzkApDCOAUW30ZRZro1VLTEy3sl0/IVUVJkI9eANPBYzvKAYLKUw3njokRJZAQuRy0Qdew1Y3LDRrGUZEHhyLy3Z+yFyEJ4lq3/NaN0nmN2Y2V7bVWASSL4oXIZ+wr15p4XtQ3GDz0cfe89s4dPmCOIkNR5crX/NoHT1tL2USsHR8jKZFk0fQ84k6JnbB0/GipFts1rNf5DrbVjN2C+1mpRDktNG8SiVKJHU1wJKEqEy1ZGBNN772pXLNdGlp7RsFtdJwdTvvmOtIjwhI+42vwM0rtOaKnKIO34pbVJzKhraEY7xXrii9Cxzzk9Hpqae/EoHRXERbg4bX1DEHqIkKMNY5EWj0qgFNRvOFjXW4bRsRno7XjykbgE7pgI7kj9+w7FY0xXMRdxvL/oUU7GujeWE3y/bfyBIkFMmvCmtnPeoeVAm4eqF6mvo7cT49x7RBWDPnhHSV2HXafjPn/h/b7yp3RvOw0DJkdALVgCw72J8+6LozqkVCzR62X4S8HNmsy9AQKtnxEieu031bAnDOpAk97ASSdRaVwfs+SRuTGJ8Mo86d/wxX6RndVhiLpWD/9iLnuRM70cN6mbzkTKuft460RXYyS3fe3veIpC/u20SgBjXrxKaLeSsY+3IJMfjoiW2NJomtNZPDemxH4vxAZnT/tq44tpfhTisq6z/g3Wns/vxBY1CgHb+DP42nNfMRSro+cxhVJmBdjXudB/TarKlEVzGEgu4sglfydpP9Tt
+ 3neFxPmP
+ qsZtkjMLzWtPCSYVpG0N9S2p/7tw/F2HhhY9D1QRojKMgVi9U9WZINYRVV+GwMbcRsNp4cgOyygY5ClUd4NZLmLvm6q3303UAWaxRKmPiOLCrbGiYMR58Ndoy8LbPJ3TZapTiXhrCCZlkzLd02nYlBTKOLldPGLW2bUC56nJmVp8kRiSn4kJRBCRPcpL3EmoWRErcnQoi1gxRmpnfP8TC/cK6YRX7VH7QG9ikxSeclYqAgRZF6mmQIAHipYvqjhsKaC8RRPwtwdoAMqMIotP/L9jFwV4sJAzRIbN6yedAUo8jyn8S2+CiLLw5F/2j8UdY+Hw7/bhKuGnAZ2xS/Vm+I1A1IpmLzGjEMV5j7BrKmo1rSowoS8yA2BAl5MUOMPZzeDQGoqfNnxwdB3NWQ+ZrptiKw5BYnGd/wJTOlccqzUWF8cbN/Uj5mO/KTguXizgznCvi9Dclz1NT7SE09LlF85OkIVOIjIJqV52gBTi57SI1jaDDkqFpp2fWDtHZECt9otpl7A4W9tHaCA7WDHDHGpsEE36RTyg+99iw8xTkZN5cp7XDu30NtLIF3K4l4uq2W/vnPbZEBV7hkijvrTNpMhlCU07aSS1QrLds3eYTzGwqQegEmxXDmkZuYix76/n7t+ga3wHVlw8J79HtX8R93axJp72j5UejipS4nhomCgjuSrH0RKLYhdT2p38HojL88asE16m1AtxsyajgUGxckQWjwmTFAQI+GHG4Hv0ICibhrxXZO8NAojbRSKNhNcuAR38O06M129VBi20=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -121,32 +95,44 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Shakeel,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] mm/damon: missing Fixes trailer for fda504fade7f in region merge
+  fix
+--
 
-kernel test robot noticed the following build warnings:
+commit 386601487404ac46addc81b0dd4a5bb34fda5865
+Author: liujinlong <liujinlong@kylinos.cn>
 
-[auto build test WARNING on 84e7509ec95215c0b1de8318a69a3800e7f91581]
+> damon/core: fix 32-bit overflow in region merge
+>
+> damon_merge_two_regions() computes size-weighted averages of
+> nr_accesses, age, and probe_hits when merging two adjacent regions.
+> The multiplications are done in unsigned long, which is 32 bits on
+> 32-bit architectures.  With default monitoring parameters and 2 GB of
+> monitored memory, the age multiplication overflows after about 2
+> seconds of monitoring, since each region can be up to ~200 MB and age
+> increments every 100 ms.  The probe_hits multiplication overflows with
+> regions as small as 17 MB when probe_hits is at its maximum of 255.
+>
+> The overflow produces incorrect weighted averages, corrupting the
+> access frequency and age information that DAMOS schemes rely on for
+> deciding which memory regions to target.
+>
+> Use div64_u64 with u64 intermediates for all three calculations.
+>
+> Fixes: b9a6ac4e4ede ("mm/damon: adaptively adjust regions")
+> Fixes: 57c6332f2548 ("mm/damon/core: introduce damon_region->probe_hits")
+> Signed-off-by: liujinlong <liujinlong@kylinos.cn>
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Shakeel-Butt/cgroup-kill-a-child-forked-while-cgroup-kill-runs/20261209-085518
-base:   84e7509ec95215c0b1de8318a69a3800e7f91581
-patch link:    https://lore.kernel.org/r/20261209165525.3433580-7-shakeel.butt%40linux.dev
-patch subject: [PATCH v4 6/8] cgroup: don't hold cgroup_mutex for cgroup.kill
-config: x86_64-kexec (https://download.01.org/0day-ci/archive/20261210/20261210100239.wTsbEqh2-lkp@intel.com/config)
-compiler: clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261210/20261210100239.wTsbEqh2-lkp@intel.com/reproduce)
+[Severity: Low]
+The l->age weighted-average calculation in damon_merge_two_regions() was
+introduced separately from the two cited commits.  Should this also
+include:
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261210100239.wTsbEqh2-lkp@intel.com/
+  Fixes: fda504fade7f ("mm/damon/core: account age of target regions")
 
-All warnings (new ones prefixed by >>):
-
->> Warning: kernel/cgroup/cgroup.c:2772 function parameter 'src' not described in 'cgroup_subtree_migrated'
->> Warning: kernel/cgroup/cgroup.c:2772 function parameter 'dst' not described in 'cgroup_subtree_migrated'
->> Warning: kernel/cgroup/cgroup.c:2772 expecting prototype for cgroup_migrate_execute(). Prototype was for cgroup_subtree_migrated() instead
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210015604.1486=
+685-1-liujinlong176@163.com?part=3D2
 
