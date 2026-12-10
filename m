@@ -1,102 +1,102 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BA9CC606A31A
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 05:14:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 12023606A31A
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 05:19:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=WGmvtt6G
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=nBbczspt
 Received: by kanga.kvack.org (Postfix)
-	id C17426B06EB; Thu, 10 Dec 2026 00:14:56 -0500 (EST)
+	id 25D516B06ED; Thu, 10 Dec 2026 00:19:30 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id BC76F6B06ED; Thu, 10 Dec 2026 00:14:56 -0500 (EST)
+	id 2347F6B06EF; Thu, 10 Dec 2026 00:19:30 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id AB65C6B06EE; Thu, 10 Dec 2026 00:14:56 -0500 (EST)
+	id 171F26B06F0; Thu, 10 Dec 2026 00:19:30 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 86ED46B06EB
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 00:14:56 -0500 (EST)
-Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id B24AE1C3E7C
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 05:14:55 +0000 (UTC)
-X-FDA: 85526908950.29.5805F40
-Received: from mail-qv1-f44.google.com (mail-qv1-f44.google.com [209.85.219.44])
-	by imf17.hostedemail.com (Postfix) with ESMTP id CC8994000A
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 05:14:53 +0000 (UTC)
-Authentication-Results: imf17.hostedemail.com;
-	dkim=pass header.d=gourry.net header.s=google header.b=WGmvtt6G;
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id E334B6B06ED
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 00:19:29 -0500 (EST)
+Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 79B63A067B
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 05:19:29 +0000 (UTC)
+X-FDA: 85526920458.26.2DE4629
+Received: from mail-qk1-f169.google.com (mail-qk1-f169.google.com [209.85.222.169])
+	by imf09.hostedemail.com (Postfix) with ESMTP id 8F1C4140003
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 05:19:27 +0000 (UTC)
+Authentication-Results: imf09.hostedemail.com;
+	dkim=pass header.d=gourry.net header.s=google header.b=nBbczspt;
 	dmarc=none;
-	spf=pass (imf17.hostedemail.com: domain of gourry@gourry.net designates 209.85.219.44 as permitted sender) smtp.mailfrom=gourry@gourry.net
+	spf=pass (imf09.hostedemail.com: domain of gourry@gourry.net designates 209.85.222.169 as permitted sender) smtp.mailfrom=gourry@gourry.net
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796879693;
-	b=Nk1O5DTCQHwETSx2ZzoCKvSkuqffjtNHoXtNoJbF3vlTBeesfykWo3hRuJyIX9spsfVS/V
-	HsTSBHFH32v3R5Q994Y5kOX5/2LiSvKAIK1yQd/3imhkELH0H59H9osBVP+tUjaqhiNiBf
-	Ks1s1yLBfTrFrH7ZSa0oFPqDFNb7AHs=
+	t=1796879967;
+	b=kibOic+k/zZ/acvgE00XyG9MFA/ONoITlHnZyPjGEKAPcLXkh0fJ600laSQpdB0frJYMqo
+	FVtcR6qUUWsHNmPBEiAu0bn78Jz6olwVYATXXZ1VmE2Y04toZ+kYklfA4vNdaNGrIzImYh
+	OKihOgArpxgSYhiDspgImIcg7yWnIJg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796879693;
+	s=arc-20220608; t=1796879967;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=r8vAg+rS0VdmXf3+VJElMzReWg1QCpvykQFk/txSY6M=;
-	b=rtIIE7pFIkVgiAiXw2uk9G8nAytSSzHvJLHoEleTUf75e73LwSRSHuivcn2gWlxt8+UDj/
-	eQOdEIrW7FyapLCBgYrqfkX9yuG7TQLZiT70GW7gXsz12Pd1B6ct/sl8wzo3Dya7QUs+Zd
-	5gBupFvkkfVdppn3L9umqFVWpW8rswU=
+	bh=8xTy9sKWFESs4AfalozFa4rB/cMqZM4h39h2p9NDd/g=;
+	b=PyQVx0S5Qhr3NwKFfWBEziaTUHHmIhgSDJa1j4ENdS9+rqr0tISHyVuLSp6OHC/85qIY7U
+	94C5DsWc6HjzNFdwilyj0cKgl/lKMR1rmOxVYqXjIFzOjsz15wU6uyLUU4XDUMZNL8/nbx
+	a73KajnbZtbq/UAxVDHxbA390itmTrM=
 ARC-Authentication-Results: i=1;
-	imf17.hostedemail.com;
-	dkim=pass header.d=gourry.net header.s=google header.b=WGmvtt6G;
+	imf09.hostedemail.com;
+	dkim=pass header.d=gourry.net header.s=google header.b=nBbczspt;
 	dmarc=none;
-	spf=pass (imf17.hostedemail.com: domain of gourry@gourry.net designates 209.85.219.44 as permitted sender) smtp.mailfrom=gourry@gourry.net
-Received: by mail-qv1-f44.google.com with SMTP id 6a1803df08f44-921d4d38913so2231786d6.1
-        for <linux-mm@kvack.org>; Wed, 09 Dec 2026 21:14:53 -0800 (PST)
+	spf=pass (imf09.hostedemail.com: domain of gourry@gourry.net designates 209.85.222.169 as permitted sender) smtp.mailfrom=gourry@gourry.net
+Received: by mail-qk1-f169.google.com with SMTP id af79cd13be357-93f22a8515eso144373585a.2
+        for <linux-mm@kvack.org>; Wed, 09 Dec 2026 21:19:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1796879693; x=1797484493; darn=kvack.org;
+        d=gourry.net; s=google; t=1796879967; x=1797484767; darn=kvack.org;
         h=message-id:date:references:in-reply-to:cc:to:from:subject
          :content-transfer-encoding:content-type:mime-version:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=r8vAg+rS0VdmXf3+VJElMzReWg1QCpvykQFk/txSY6M=;
-        b=WGmvtt6Gcmcuk+/dcMFciuMzJd2GhkoGWei3zqI0pxpjA5mSy8gBtxRWIDISIMDL5j
-         MtKUwKH47fuO/tuwq4P4c/kpKYPVkXwnY7lSPxGJLNyToGeBdCZ1IDZ/6jHp0Aci1Irc
-         X5ID6lapL+GYVoQEfFH3UrRFFIQoZcZHUW1VvhfZqOalAYdUx4DSZsoW2G3JI/JfNTDc
-         yKCtj6XAHkk5R4AFWHf2CZD1+5mwzVVQTcY5dH5/KcSHDy8Zv+bXCxKSKgexdlGnqz0d
-         wHTrQJflTuj/wY/QwQ9VEa82DU9H0WUm55FN1L3yyuHggkFD7EZ0mr12eabCQvsuNrOy
-         FMIQ==
+        bh=8xTy9sKWFESs4AfalozFa4rB/cMqZM4h39h2p9NDd/g=;
+        b=nBbczsptv0zit0ijxeYJ5vbRfDjTRzvset6084gSVBLSlsrI6nZW5OC+cVL6tnPPw2
+         VAESYLmaP+4GAwxmEnpgYd0gmmqeqa0FyCFVF6RHy1RwvMoF7OcPEg9yDnp3LZtapcph
+         Ya4XzX3VcCDMsImSJ+Cu+Iiht7SRvryP4heoqTHuxANPYB8eGvuVL7Ms6Q/afS50Chp/
+         hq2x1CUEHv3MIlr0I+kNgrm3iQXHBSQ0ukr1wYkWAOn7MRcRq++XyRGHj7WMkVxYyG+a
+         tRJI0whutTLQRLXZtQ+5b9CCkpqFu9vmhjDuyGkTAHJyq9p3bYsii9VL9GDTW2IDr9PN
+         HDpw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796879693; x=1797484493;
+        d=1e100.net; s=20260707; t=1796879967; x=1797484767;
         h=message-id:date:references:in-reply-to:cc:to:from:subject
          :content-transfer-encoding:content-type:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=r8vAg+rS0VdmXf3+VJElMzReWg1QCpvykQFk/txSY6M=;
-        b=LF8/eyTOR8O7VyjBvLE64ETNOcKI4Zp9tELwq0PVYcJd83vRkNpS7gGfvuwFBkFKN+
-         ZHpy9BN1SHEYefLY94aw5ADUuEVk3TiYBqCfzshjd4yrPIllJ/MhqVGRwV7H25V9Tz76
-         U2RAy5fbmC+W/XKpVcrD7eeGWLReXNh34A1bdhr94j0jfx47aE4GcKhl6Pxz2AnN6NrU
-         EpSBBZaeH0nNLEJ6Y2EWK2b2gW5rFGTRfJN77qia4FI4UAIaRl0Tz0xXqyepuHaekljj
-         XiPujtnBpgesr/JbmcMwOjaAftoZO07iUPDU9bUFzH1kPObPPEf70L6Q48FseDqTvrNc
-         P5Qw==
-X-Forwarded-Encrypted: i=1; AL+hErHrLuBS3LM49CdZlhSJGoE6Lo8VC/gehfL5jRUleOWqYVsp6R6Yn1RCtLevkQGWQJ3M4JThN4AUqQ==@kvack.org
-X-Gm-Message-State: AB4q+uEAEK02BNTsJglnmhpQdJpd/BORlawQmjkrTQr6hNdCCKbaDcqn
-	Mj4fGLyZ7D7//TCbAYlkcOEPA+MCsbnG9K+IIYCARkUWHn4RmDy3RRh6yNOFRaxFOiQ=
-X-Gm-Gg: AZFdTZdqO42wAKenloegkg4MaOPl2wqLD3rfeN4P5+CY5CuEB6IeJZp93ouH2emo6E2
-	1Toqty4O/URx0qx5bUIQgynJKNWG+V0ogwz04Wj53x/vkx+rwE2w0br9RVc+yHmHyB5mETIT9fY
-	k2pSsSqXdG2Hcnoshd63Tdpw31tQpcGV5S3Oxa/tAY8E7nfi1r+isEoovIPwZgj3yTzdrEDeCuP
-	HuD0GqKWHUBuZ++olsyd560mZpJD+p3zoIRDUg5LAQ+TvoL+wCNnUelb7kQ+nMxKQy+N2OIZcX7
-	rOIckwHkj4ps1aWZLnhDCEsNSPaoR2bmZwAsiEHMf98beH2JH5OK8erT8TCPt5bjbMzWbwp9oU7
-	wIaBXgsOmAC5JWJmjAOO6+1FET3zLrqWw1nEHBZeHwuNf89bPVQuTNiL6owot497DaSMHnUwesx
-	XYPY0C0FhSDQCjubMaQnfd1l4mltxGrYqs+PqSo0RndxQXqXFRuh1jzCDhK/Ni5hdWdK6ZjEFu4
-	ALIkPnwC7bnVUej1cd9br7BiGJzajXcFOw4x2NP5S8l9Z8XzAL4t92FiBNPckfiYVRtlK+W5Q+F
-	bvdSTkfveeVZW4Q2B5UqPpzylmI0E4fgrCdiFX/pfVVslWRngCIZFOljntgWtWE2tmmMeTEF5vY
-	fu4SDPIyKEfxvtpTCSUdE77xw9w48
-X-Received: by 2002:a05:6214:428d:b0:921:7815:2632 with SMTP id 6a1803df08f44-923c372c128mr77075936d6.57.1796879692925;
-        Wed, 09 Dec 2026 21:14:52 -0800 (PST)
+        bh=8xTy9sKWFESs4AfalozFa4rB/cMqZM4h39h2p9NDd/g=;
+        b=KOdVdqunlf08/SJ/4pI3lDrBJ2it8iQvHboVgPdMPnHbFOEZV3k0VVI6Ob8g6A4DSd
+         6w8bhDyWfC86F8nY4eHeSXySOyIbm4txVYDHUBj7lJep80TLlisJ8b05v8QTkWMmZo1G
+         I0GcaEjX9ECuQl63tETwV0W490zFIpjQNIDvo2YJSo0XfUMTQS7b9v4+vJq2Rvx/2cwv
+         0AnpVtGbMdIEOqGWKF0NtIPsC04A/r83up9Z/r8sYpyQlq5CcQ1ksmR1U6bpdW6HYHzU
+         QT858Hqxjr0tKGniyuS3JpkF6ZtXq5UYuPGriKX3KNWvReWVeJxWv5YKKE9w0DvKAj3K
+         +CNQ==
+X-Forwarded-Encrypted: i=1; AL+hErGMJ1+KD6bkVSVEzvDf22Ly7oGn4bl35TVmeVZPrRZdWU/7lZgNh8b/tTTdb6cAE2L9TPqDSnsh1g==@kvack.org
+X-Gm-Message-State: APuU4Z9FGjbd5F5YiCvHS+AAKpfGzBfPbxGZp2Hs1fjcKW8Vs4IWtr+w
+	IaS9wwvq1lNUfYXKlDYy3M/sjHgMhmnO1vp25W5+J2Bwab7wMORSPWdVYiHuvbDqYsk=
+X-Gm-Gg: AZFdTZcsLLXC/8RgD8nxA14DvuIIRLYV4E4DsI0/o+0+Qof4DwxYkjBWk7gFjX/ExmB
+	9Eht06kKMZZtTjdrbOphbkr2nVy6/KQlGsjKgVqKRPj22NeItDrHQg+YZ+KoZYPC8s0mSPshZGp
+	/OkGP5cvqFU4402xqsAfl7DkSKxhWJSIitlIa4V4lL5ugkxGh+RdY4VaRV+r7A2K3hi6amY6sEB
+	WK2ZDHzb8w4DcRGIaQvEczTzncXyhkdbU/XmPLelb+LlFD352396ErhsysDIwgKDcBZT2hhBoVo
+	4cQNs/uqjuHiIP4+pfM1A9ohmdNw+LoJPc5a4tAA3WsH0lIwlzfnzGksIIT09GquBIIesuSHeBO
+	3xKwixTpzygSbt1PRTQi0FOZ16O8JCdHmPOP+lMTdq7G9ClUaqm+8jHTEpiGe0rCuwtnlHcNzt2
+	k8JSAwjDp5FXWsDYI7gozvZNjhjDXb78QKpJhXHmqluiWngbhEQ2vMsvjWyviWzR2M9tWVQFtE3
+	H52lP7/zd/X0QraxAZibIoCZ9ktn2s/j4kuP1PwWXCZFfB18rHOPQSNeqbOcoS8RPLwFv2lKT3i
+	7AclJ2cIdey5O9GB5hxedAKNV6kZgvJqyfG76SYJ6+286a5ate1VLZqbYrCge4OIf74sa0zjSMB
+	gj1E0OAty
+X-Received: by 2002:a05:620a:45a5:b0:949:696f:c997 with SMTP id af79cd13be357-94ac2f7eb54mr937881285a.80.1796879966627;
+        Wed, 09 Dec 2026 21:19:26 -0800 (PST)
 Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923c3157656sm34051556d6.24.2026.12.09.21.14.50
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ac43f90b8sm351456685a.8.2026.12.09.21.19.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 21:14:52 -0800 (PST)
+        Wed, 09 Dec 2026 21:19:26 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 3/3] mm: always clear kswapd hopeless when above wmark
+Subject: Re: [PATCH 2/3] mm/vmscan: reset kswapd hopeless in root reclaim
 From: "Gregory Price (Meta)" <gourry@gourry.net>
 To: David Stevens <stevensd@google.com>
 Cc: Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, 
@@ -111,24 +111,24 @@ Cc: Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
  Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, 
  Michal Hocko <mhocko@kernel.org>, Harry Yoo <harry@kernel.org>, 
  Gregory Price <gourry@gourry.net>, Jiayuan Chen <jiayuan.chen@linux.dev>
-In-Reply-To: <20261208-fix-kswapd-v1-3-21028518d649@google.com>
+In-Reply-To: <20261208-fix-kswapd-v1-2-21028518d649@google.com>
 References: <20261208-fix-kswapd-v1-0-21028518d649@google.com>
- <20261208-fix-kswapd-v1-3-21028518d649@google.com>
-Date: Thu, 10 Dec 2026 00:14:48 -0500
-Message-Id: <179687968876.3270528.4449009915210036182.b4-reply@b4>
+ <20261208-fix-kswapd-v1-2-21028518d649@google.com>
+Date: Thu, 10 Dec 2026 00:19:25 -0500
+Message-Id: <179687996541.3270528.1077325900897376131.b4-reply@b4>
 X-Mailer: b4 0.17-dev
 X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: kaugy31tywhjdh1m1md94iuqanymdsji
-X-Rspamd-Queue-Id: CC8994000A
-X-HE-Tag: 1796879693-373085
-X-HE-Meta: U2FsdGVkX18lcOhdQS6OOBY+6BzX8QGZhpCdfwuQnJBTAfe87DZnJndKeuQpDQVcTq7SSK7//SdofIsvSmmQleJhQ8p6gn9xGiBsf45OMqs6QfP1d5wh+xXq/r+2iQQFA2UVPsdgEdx0o6c7z4e1wbmUrzX3rjxBgUgvUbYntpkEjVZYnoaUzBuzACmtwvqClWB1hZ3JIAsVfZm4bC0dE3fjW1LMjbVHAsiTKhqUSC86fpPL13rZFFkZwx3+Hg/95ckdwXYav5Pc/Of+0FSiGeISaJXsK6w7kg8pWROAUQjtTfzUko4z053HmE15XA/jub7Uw08aN+f3lnV86kUq3pLoT+xp7IJR7niztAfYSInnLggSPe9MgDDsye2pBVmhr2dpHCXRfvGu9rYlk5c376wfpnZXIykS+cXyKSnf/IQHAak8GIZ/Bnc43QmWbJOm6iAesxqMsAjK4+YqDFtZfqW8vd/AODHCkZv2H3oIhvg5dSSt0oNlK4fwzNeR84vIcz+dVvHQ81vDqXoHG7kRkhYsCHmEpeWqUGrzJ+CdJMfV1bC+8FEvIzlFHx+WswV9kX8/6m8BuzdBEU1l9rZhquRhooej5+xGpx4LO8MGanGXARSLoTeAUJ39ysTlVdh2hKcLXMrCKYiZC0BjvFk+1dhdkgUsEyI0M7dGCknGGcjKyXPF1N3Ahqun/rdBYkyWuSp2anVKJ5bpQTbtQJ5QoGyL/Q9JJZTdRqUwk+koj5mvNPJhggvWwSDCk21X9CPpCo0Hi1TOCWpkQxFqX/Id4BAV3TlXWSPsYZXCK8iV7RdwQWoM2RjsKCW3GeNzYIRUBJ+A6BgSF7JrtpkDL8QxeSOR8JSyT06mSgcfqkQDAlQ0G21JLUVrmPNwBXKIZRoqONcuOhxZ4XU44+PaDs3yEV4fHRAh5juqnYrr7NVFiGUXx2A4Vf/V6ijjvyPGgr2FpqZ8n4YMcpvAYwh/G6L
- p9us8hLv
- WOhyXJKh4+k01gIUBy8qTto1+PVVQ/5lg33aSzZO7WcwTI7NqkYIlMuhBq59riLvcOnC9NJnxaDgLkydUM0+026gyb/4pFJBGMpwa9xpUWzR++5H6q7+nEyRDbdmVT6CgyadGS2Gil9tWXIvvTIVfVDrjO3HqO7GW5tT6G+qjD5C3bfN6uet+mNtdo1eUC56S4XM1NJPmxjP2kYlumSEcQSgzYgB5UogY4nb4FYr4ZrqoGVGoRwX2m5UyZAS0fIMW2nztl3fyyBWjgpBvOEQ6023ZpL7tDo2sqUaYoOHG0Bxx1WYb/YGyQ7G/aai9uAB8rbeoIW5pkbFmU/xBhiSC5tbXATBbmgxA3EEGYmKba1WJxjCV9PtckSU6e249SLceUJ7TEOBntxG5r1K/tMOt8dSdU5txr1V86gfNYfiHPolRejKcDVvFqaLtc9ktsXDfUbFzkwUtbGEPpWkr84XanvRNbejFZdoa6hYT/JngD/9sxvMzwEIhetHpA6JKg/lOvejcbLfjb+pGYnbcVzzWGjuniJkXj15QwJFDeGPwaoEccfmGnK4qrbvqZA==
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Stat-Signature: rikykikjjc674jmyeizewsderckgzqdx
+X-Rspamd-Queue-Id: 8F1C4140003
+X-HE-Tag: 1796879967-967550
+X-HE-Meta: U2FsdGVkX19pAhlkeORW7oupTXbrwExeO9uGbvIE4Mn+LNzyfSMDullyaiCQ4tg4s5GC9m5xxDJ9wv1gPlVG8IU+FDjz9DsTMQMo2HpLFJn91DpuFpKB4BjCQK7O7puLv+5hz4SGkzQD16u1sz73g8+Vc4xLBbF9rwf76cAco+AK7Zeoni0q+0TAaHD697eXCBZ2BGCwxjujbYf/tyVmsZxZ9mBgY9QCh4ihurHS6ISSs2x7/QSh3EVl1dkkeN7ZXQLiQloTnSWzwqebRVo2H9QyLhgtx2fEjTZ3Kk4XwUcoBLR1BECHTXGldAOnQ8esS1Gvf9Q2pKeynqty920qUgF+HTZ2s4EGHm9QlvJEwQJRvzZwHOXl/wlZ3eFZVulza3TBM/rCd9Yk7Ld/c3jA5UUz9Nps8zIZzvZBg0tVpAHXHozCkvvUxwOSyAISc+TCp6gdafeAhpoDcXmdX7sjKHezKUMz0/X4XqxmOGps1PFaFRD31yNTmCwA+bAu6cn6xSzI5/WUEVcM5VXNiUQgRbgnye93ieqojeXLtgk48GJBIiQfeNhEeKYUHIhpituQ2Z+60O5GIXQtx9dK3nbHobUNbu8vbEq8vMUMDG8885QPVHGJOHJo9qRVzzT7VSpWVUldGRxZhcp7laQ1pKF/bRJ4cuU85uVVKUJfkpovnNRoBaD+zMMPXiiEJJ66pUfzShaX9uiK63SV9EoF0hi6wGCmx3OqQGajVR3OhKRDcrlIxmc6afrLTW3DycfjSGtTgiKK+3NOJpRWBaFVafyLyH+W51nagDPqhcBCnSAFPWPtgUhoGnIXwu8o4n1w1XNSJAPhfVMsZ47o60lwEROdno8F16MVHaimc3BDtWaR7JrOKUsCs/9sfBRd5vI0X0M2AmnvSp+92G9+XihhNVKrvpuauzJg3PUvCn1IqEDPeRIm+QjYiWZ2gdWC4F5wrnRVRSsXqFIaLubyE5eZWKM
+ BNVPCO4J
+ GMftZUBJcSkFbD7fPNWfDqHf1ks/DeHo3bnbb2J714oT5XEUhSQQyNz1Td2Q/olZTt+9GKTBY0zOB+tTX0nEdqE2TPL8fQ13EjMW5D/l+9FgCzVT3V+DajVJjtp/HP94c0f9wUDPKxt7nu2cgUlYEBewMrRes8V6jCPdNZntENZZyRuq5kQdVXzbvx4KqKQ/cA4IJ8wMT3yB+dzVPh0J68uQbcRqg8yLkpNEj6lgzpNVfmRSZKGh3RH9R2DP0ULTlGoVJwg0NOEm4RchL0F9J5bTHHsCUcMt6MKatQWgkuGEuMBb7R7u6/yeya2Yi/tsI5DYZXwPtZs7kb7IP+hj6QR4SqbFAHIBLODl90Z9t+fZOKXMEp5Oarp0jGIaBYtQ5HMfFJXsKjnPV5ETjAQMpKO8/5WHCbBIOVqqST208ohIhWX4eQKvFZyvBfII0PaEERxN67c5huypTptHmzusRctv9m38mILbO6hIIj4ovcLFQjJs=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -138,55 +138,32 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 2026-12-08 20:45 -0800, David Stevens wrote:
-> When freeing memory pushes a zone above the high watermark, always
-> clear kswapd hopeless state (instead of only doing the clear on
-> multi-node systems). This allows kswapd to wake up immediately the next
-> time the low wmark is breached, instead of needing to wait until the min
-> wmark is hit.
+> Commit dc9fe9b7056a ("mm/vmscan: mitigate spurious kswapd_failures reset
+> from direct reclaim") made it so that reclaim does not reset kswapd
+> failures unless the node is balanced. For a workload where the working
+> set exceeds available memory, this may not happen while the workload is
+> active. Sporadic reclaim failures can accumulate over time until kswapd
+> stops, after which system performance will suffer due to needing to fall
+> back to higher overhead direct reclaim.
 > 
+> Reset the kswapd failure count on successful reclaim in the root
+> context. This preserves the fix of preventing memcg driven direct
+> reclaim from waking up kswapd.
+> 
+> Fixes: dc9fe9b7056a ("mm/vmscan: mitigate spurious kswapd_failures reset from direct reclaim")
+> Cc: <stable@vger.kernel.org>
 > Signed-off-by: David Stevens <stevensd@google.com>
 > ---
->  mm/page_alloc.c | 11 ++++-------
->  1 file changed, 4 insertions(+), 7 deletions(-)
-> 
-> diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-> index aa1ed599c7c6..f4f6658d4e67 100644
-> --- a/mm/page_alloc.c
-> +++ b/mm/page_alloc.c
-> @@ -2938,14 +2938,11 @@ static bool free_frozen_page_commit(struct zone *zone,
->  		clear_bit(ZONE_BELOW_HIGH, &zone->flags);
->  
->  		/*
-> -		 * Assume that memory pressure on this node is gone and may be
-> -		 * in a reclaimable state. If a memory fallback node exists,
-> -		 * direct reclaim may not have been triggered, causing a
-> -		 * 'hopeless node' to stay in that state for a while.  Let
-> -		 * kswapd work again by resetting kswapd_failures.
-> +		 * Assume that memory pressure is gone and this node may be in
-> +		 * a reclaimable state. Let kswapd start the next time we fall
-> +		 * below the low wmark by resetting kswapd_failures.
->  		 */
-> -		if (kswapd_test_hopeless(pgdat) &&
-> -		    num_node_state(N_MEMORY) > 1)
-> +		if (kswapd_test_hopeless(pgdat))
->  			kswapd_clear_hopeless(pgdat, KSWAPD_CLEAR_HOPELESS_PCP);
+... snip ...
+> -void kswapd_try_clear_hopeless(struct pglist_data *pgdat,
+> -			       unsigned int order, int highest_zoneidx)
+> +static void kswapd_try_clear_hopeless(struct pglist_data *pgdat,
+> +				      struct scan_control *sc)
 
-
-This exact change was being discussed here:
-
-https://lore.kernel.org/linux-mm/DM92ROTIF1U8.26CQNH7ZPEBG@nvidia.com/
-https://lore.kernel.org/linux-mm/20261019201321.GJ371161@cmpxchg.org/
-
-Interesting to see Sashiko triggering on this now.
-
-I agree with both Zi and Johannes from prior discussions that this
-check should probably be dropped regardless.
-
-Sashiko seems to be simply reporting a behavioral changes as a
-regression, which it can't possibly know from static analysis.
-
-May be worth trying to collect a little data on this, but it's probably
-fine if we reignite kswapd here
+please split out the refactor work (dropping highest_zoneidx in factor
+of collecting it from sc->reclaim_idx) as a separate patch so that it's
+a little clearer the only relevant change here is the addition of
+root_reclaim(sc) below)
 
 -- 
 ~Gregory
