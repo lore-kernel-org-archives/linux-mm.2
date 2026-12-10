@@ -1,108 +1,94 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4AA2F606A31A
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 23:03:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 302C8606A329
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 23:14:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SXg/LKv3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JOXKqA4J
 Received: by kanga.kvack.org (Postfix)
-	id 272BF6B09B3; Thu, 10 Dec 2026 18:03:34 -0500 (EST)
+	id DFB976B05F0; Thu, 10 Dec 2026 18:14:57 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 222AE6B09B5; Thu, 10 Dec 2026 18:03:34 -0500 (EST)
+	id DADA06B09B6; Thu, 10 Dec 2026 18:14:57 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 114A16B09B6; Thu, 10 Dec 2026 18:03:34 -0500 (EST)
+	id CC3176B09B7; Thu, 10 Dec 2026 18:14:57 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 9A65C6B09B3
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 18:03:33 -0500 (EST)
+	by kanga.kvack.org (Postfix) with ESMTP id 9E3C56B05F0
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 18:14:57 -0500 (EST)
 Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 235F2140879
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 23:03:33 +0000 (UTC)
-X-FDA: 85529601906.08.0447F04
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 12B7EA8538
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 23:14:57 +0000 (UTC)
+X-FDA: 85529630634.08.393D8F3
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf02.hostedemail.com (Postfix) with ESMTP id 80DEE80019
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 23:03:31 +0000 (UTC)
-Authentication-Results: imf02.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="SXg/LKv3";
-	spf=pass (imf02.hostedemail.com: domain of dakr@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=dakr@kernel.org;
+	by imf17.hostedemail.com (Postfix) with ESMTP id 70CB740013
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 23:14:55 +0000 (UTC)
+Authentication-Results: imf17.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=JOXKqA4J;
+	spf=pass (imf17.hostedemail.com: domain of harry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=harry@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796943811;
-	b=7/ktG8ND5y14pn7ncr1BA/cI+wyqbyKL303W++HnfIy/vWhnEJJkkuCn6jI+i8lcJXekZn
-	Av6w4zxhVi3uW9XAIDZlldNA15x2pgapKLJbyvhWPvN9E8AyZ/3FXYncc5RtMsoq3Vqb7X
-	PX3xANsE1Kafzgbq+KVjSNRZRipmwA8=
+	t=1796944495;
+	b=FsZ8ioHkw66eDTWtNdCUteIIrGHduSh1LLhy8ZF8q8PKhyBmJhlUe8BAsjGkB8QVAykNTF
+	L1rNa8heP7QBrhXbClp0ezWPuMwhdHVq29CABv77TwiBRtsQTFUhBgmd76x7dCzTWpKLgA
+	cgTmj47TxcZlu674mMvdGA0u6lEbXPA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796943811;
+	s=arc-20220608; t=1796944495;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=vo3JZJSvfW5a84jgo20jrtHrDLWkmrdEo9TOP1O7w1A=;
-	b=0LErPaYiwazodIBtrE/hKZwFRmThlgooQX0f/qWKkBdDqKS8bet3ryY9HbjQsX1azQpzSV
-	mbIpP4G9N/+FiSUSUqsIX2BJts3Cty2wojNnX6jI+ayyRv1XMUApuqg2+wkA/Ss7veLi+M
-	YY9+AK4mklqKTH9F0b4dOd8i8mxHLzA=
+	bh=I4Pp2gq1Hh+hjfo8rwJ3eJono7bz0eZEZR4SuTn0/IA=;
+	b=NmsJE1R2UABLQd1qX9a6OYikqDtofw5c4lY+6QuJZk6LX8zBNMg5o4Th5xrv6qWxvFP+LC
+	FAo8Ru0HD2AE8R836moaRU3bbV2f2E3LIHv1L0oVSiBTaydyCoMaHUeUUl9npkbkqqKQ4H
+	KwdMlJ6nAwLQbzQB1XfZJDy9GCDEviQ=
 ARC-Authentication-Results: i=1;
-	imf02.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="SXg/LKv3";
-	spf=pass (imf02.hostedemail.com: domain of dakr@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=dakr@kernel.org;
+	imf17.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=JOXKqA4J;
+	spf=pass (imf17.hostedemail.com: domain of harry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=harry@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 486D760CC9;
-	Thu, 10 Dec 2026 23:03:30 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0D571F00A04;
-	Thu, 10 Dec 2026 23:03:21 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id E280A61F3E;
+	Thu, 10 Dec 2026 23:14:54 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D2301F00A11;
+	Thu, 10 Dec 2026 23:14:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796943810;
-	bh=vo3JZJSvfW5a84jgo20jrtHrDLWkmrdEo9TOP1O7w1A=;
-	h=Date:Cc:To:From:Subject:References:In-Reply-To;
-	b=SXg/LKv3AtW5vLwFVfe5fkiH2B3UavLtFhclnVeq4XOOnD3HfRpYf1+ripiQvjGbX
-	 oCLb7lbrpVtWdp1aoz0vzpZv6ethFIPcoLIgwxrM8rTVscl75TxZND17TC4rw4lqwa
-	 mOrJkB+W+lmY6NDS3uKaJFZdF/lo1Jv9YaXvQy6GFjOX80cN8l5I93z3hwBFiH8810
-	 9bGMwm1uL/Wtvny/kqh5XKbOKVJj3bhKncPPwzs09mPgSToV8e4hDkz9Nnn1P90SUi
-	 FWBs0ZbBwcoYh8IPsXqHhLjdecTxbq+hVM68fJ7nMCGBMZvGc5g33FMcahFFmsCuCP
-	 CG9NBBLvBjJbA==
+	s=k20260515; t=1796944494;
+	bh=I4Pp2gq1Hh+hjfo8rwJ3eJono7bz0eZEZR4SuTn0/IA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=JOXKqA4JA39jwWPKNs/Re78BAvOATnZJEvOMnqV55z7qrnXV0k8hA11HZEJU+Lkbg
+	 1k6uSEdPAfRs+pStW469ze+ncfxDdjIyj0Q9HKxX99A9qUFnYPHwTSe+IS7/0F5Mkq
+	 +abLKoysmpsHGkhyd9iNw9URAQVFuvu+Bsmh/9RgKPfFXrIRgjL7QkSDClWZCOwoSf
+	 Y7Yq6CP1zQPRR/y4knXMANeJ0KvGdqNlboKqL/a1NCqE/NLH9rAUwXf/4bF9Y3aL4z
+	 /RMfu0bkFIxjBBehqYrVs6Zmm7x93TMxLXfxazUcgBKie5lrC/ml4zWMT1h0SkRG14
+	 001GicYMRtgJw==
+Date: Thu, 10 Dec 2026 23:14:52 +0000
+From: Harry Yoo <harry@kernel.org>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: Hui Zhu <hui.zhu@linux.dev>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Muchun Song <muchun.song@linux.dev>, cgroups@vger.kernel.org, 
+	linux-mm@kvack.org, Hui Zhu <zhuhui@kylinos.cn>, stable@vger.kernel.org
+Subject: Re: [PATCH] Revert "mm: memcg: skip the RCU lock when the memcg is
+ not dying"
+Message-ID: <axsZJTp9BJ0sccsi@minisforum>
+References: <20261210083855.482119-1-hui.zhu@linux.dev>
+ <20261210113941.b2315ed4d0c5de07b380d50b@linux-foundation.org>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 11 Dec 2026 00:03:20 +0100
-Message-Id: <DNHFEXQRDFEZ.2SSQB383PJ3VY@kernel.org>
-Cc: <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
- <rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
- <linux-pci@vger.kernel.org>, <alex@shazbot.org>, <jgg@nvidia.com>,
- <yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
- <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
- <alex.gaynor@gmail.com>, <boqun.feng@gmail.com>, <gary@garyguo.net>,
- <bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
- <aliceryhl@google.com>, <tmgross@umich.edu>, <jhubbard@nvidia.com>,
- <ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
- <kjaju@nvidia.com>, <alkumar@nvidia.com>, <ankita@nvidia.com>,
- <aniketa@nvidia.com>, <kwankhede@nvidia.com>, <targupta@nvidia.com>,
- <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
- <boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
- <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
- <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
- <peter@colberg.org>, "Liam R. Howlett" <liam@infradead.org>,
- <linux-mm@kvack.org>, "Lorenzo Stoakes" <ljs@kernel.org>
-To: "Simon Song" <xinmengs@nvidia.com>
-From: "Danilo Krummrich" <dakr@kernel.org>
-Subject: Re: [PATCH v6 5/7] rust: pci: add checks on the driver bound to a
- device
-References: <20261210154611.2648364-1-xinmengs@nvidia.com>
- <20261210154611.2648364-6-xinmengs@nvidia.com>
-In-Reply-To: <20261210154611.2648364-6-xinmengs@nvidia.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210113941.b2315ed4d0c5de07b380d50b@linux-foundation.org>
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 70CB740013
 X-Rspam-User:
-X-Rspamd-Queue-Id: 80DEE80019
-X-Rspamd-Server: rspam03
-X-Stat-Signature: j5sycj6q84g7m8kt5nxge9qtox9kqq1w
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: r1agpwzf1i1m3znjf7itrih8j36mfe9z
+X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796943811-225624
-X-HE-Meta: U2FsdGVkX1+eIDfm6PAW89yZzIimRfOoKLGtqqc3+A7tgIt3k96k9z3Bi4el3lWsn3TN8rin2d4jsxGUYP4CPZlyz1yoNlMcn+PDFBWtFeXLobh5rTw6W2cLPiAGeTj3mKp3g08ERbgfo4hb7nGQUAMi4Bbk76Ojt3Dnr0sEIPMFtEPnhJjDieHoC/w6LhZIjFhhSe+cGJ2vJu6KpE/ZSwZ3ism22TKhWH5OpxcEzQAt0cRO6UD8Cxbxz5b3WgHutlrK7zjVx+E2SI1JNtS72e4/hJznoQSerTT1hLn/x3JUDIsCDXXmeZS/M2/DlV3QacnUJvMI1qfeIxjGQy03lEXXvY2qQAWF+QW1P3kfTa9Ls0LJ8j/+PlUPmNR6GeVVBjx0H2thBK5BpBGlfISwsjrggsMMda6ZJWa5oBVP4RBJnh02s7AzfpTU9imAgFT/WH6UVRgaELNkZ+8omCfzUK8W+Xj3wx1OuiwfuFHsdfAqJlfhlw5YMND5GFKnR7mUTN3sXYrUaSEynHqC/LSFdddc0bzhHyAMRrZxvtBpTjgg2woXqBiHh5wy2nasb3PuxVmw9Oedt4Vd3XUxUtuAIVyFxU8uR7WV0kXFUKjC/wbcIpKwO7o08PJU2cJzWoFnWMHb7KdZa7yd8jiDeJBqYQMvdF2e2csNOSQg7lRTPzcxwjIJu/p386VxzZtnSYpSI+67UCVANGzJ8gsOGD2KDF3KgETpEP4WcnuPFNEtjaEHCQUxERQVKy/eiSi8x1v+ts4AktFm3o2qOwdjDXihzRa1neK8h058z3WcSWsZq8Latety24ghYzVftq0LN0YF6HPcIpG2cvMs02A12YJ4i/BpM8qNv+3y7voFIcIljGHEjHhxl/0I2dAgKEX4aoQ909vXsYam8pC/fEu3TPfXTM8CbQ3XEGbPph2uwrpMakiFLWCQBlSE7diMtqfPt/8fk5fpBPvODQWLZbIg1xD
- Nq0s+7F1
- W+aRszkaCS5Ylb6J4Umgoj7BsoWwnzy7a9X9OkpdfNJGMhNBSj/gq/ROdTL/MpsmLgnaqtN86I9S8p0jJPbgKnN6PMDALyZFjnFgz7TZf15DHkLZErKQRqglrR4qwUnPrn/phBHc2n7MxgDBiT2S6J7hOkgBuVuYvzZSl7HObCM01FvjmgeLKnVbdaAH3aLYTfbSS02NHYf4K5igrWgvGKUB8XQxJZhnOfwDoXzG818icn5iMlyf3878iAT+uZo8ob0UXYs1q+IF02OKWjARqMH4CiX7ya0hhCO31xg5Uw+T3OCagDS7es0jGjJ1VcKdltEducsgnlQNELeES8k4raIw1+E9ZEGtKMxfVVM78qtnAPjVMVwQx816s+zOcvVTDWvJ4YgQCEnC8YSzLho/hQJhNFpHg9Eevq9y1nlP4g445Hapl2l/OVmWt/+uqAlFFHaXLYgEnUng+tCiSxQl548osGNdUSLhOz4nb8129knTDJYXR6HUAsuhugs5noi2vE/cJt6RtmDgXfbTm2mpEwNz3RKxdR9so6zFt7rla4H90iv0tWjB+hGmsdLznPGQp4BjMou9HordIqXFBvhAC2+qYrXQZ6wux7TByGWQbrO0B9mWGKr9JMjSRTA==
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796944495-592096
+X-HE-Meta: U2FsdGVkX1+bk7wYXXbuCV1lrTbbvkJXhlmY9e4XDIj22iZ//vowqtRyiIm5rEMHY8zsw7vJoEA1pUSdm027w1GvSBypb3yKsAObcIxMVgP3oDG/IXuVy8pAdg7M9gRbcgVoknBgKQMgw4/pPxJNQ0rqpWS3TCPNySMgRDLeuBWnpYMpJ+ez22iUea+2iP200D5BnGAHTVyZfKQZWEFys4mKmA9QC154WOlleeQMLY8QpZZCR24Ax0YfeKeH+HATbzXhikrkZl0RzUyW4OsvB8wv419mtj7CUlH4e8RI8wgxVVKHOV+rDMwmTfMTUYiG1Ki1EtJVKFuhgk3BJhNhlcA5OeHurUT5YApLtKKEe18EeTYZ+7VS+mHbBBRHo3tSp+jLk6FZxxd0TuQjhMm5Qi8pVYahjglscAjYijhq0xDn/g9v3w36QUmXuBY5A9LOSQ1BvZYxTPsVRk4QmmrDi84eq5RMmOhYAoNJOZq1LU27ewgkrBEagdZLJz4IZz+tj1wJBB6rksBne0CHJn/ReekYbcjO/u+8BpuQGEYQdyxH1FsfCBz7AET3ixBjjBRLlTgq20ebNCrgIs1rPsCX3LJwFw+1iRFVOZcwNYDG4vbbON5Rn31gp7fNiX1fe0jUufP9fYGTwsLQGe31RhoCD/PTTR7jocexamZS1LVU/ODfvnSzDuMHd7aGJWoVO3Ea0gJVX0EMP+USoLsvDclN6gQ3OTJE/hgDtwF98sL/ScdAasOS3d++FAhOSdyNX1QSC7EcdcB1+wgxaGCmp+eDMQKutqRWqli37o7eS+aMNBgyBQwp/VeFedXn+bxZQE3xcwGC8uqHv0OFPkdSmUo+9vSETGTOo/RsPYUxt95vzb0XDcjWVAuHrh5PPgrwZiTlZJZ5HNA9jfNjACXplcJVhpKeIVdBeK27DyAl1eSXfzeiHrWWLNfsjHFM46tJRBT764Fsoqy29hhzyaxaU4i
+ Zhc3lbl8
+ cBPBztH2bWT1GmcEPWIS7MnqtuYwtnViNYaBKJ+VjKrOeLenwL0K2ay5ZPfDp1Q/Ahb7xnfG15MibM14zeX4Gb/PYL+Rqek6MfWTe2Odjmjt1NCBUP1TrOA1Cz2QJOCSOzaFzhaxUYNm743VOW+i74cd9F+QLVj79zveDAtyadPjXqg+XDn2XgvAf62H8Xc+QF7oTYTZJ0GJw3ebz6NRHW4318SH+nFtKZkXesToxkIIOrmIGJWlTTzAgTgrPPpJshK3T2AzR3W2gxNAMbYpwZnSh11TjxiCrRLBkMBZe7j5b5tbecoW0kIP38hwsO2IkNz6oHp4bDdgkbnidGhzJp97FM+2J2gNuyfG4PqAaYJU1VXCkmu1jypba+qKzZPtd8s/NJneY9DbSqru3GQJmlURlnvcrkhTooDwM3z/h+oqEr0l8VK0cVL0wiWVjh+n/ZLaMmNAG1KVPty3bl9VoKBMidy1nW6RltouuQWua0Q6j9r9YFjaD52vgbBqi0Fw6eBMTiduEP9PhWcGLaV9cysWIRg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -111,16 +97,91 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu Dec 10, 2026 at 4:46 PM CET, Simon Song wrote:
-> The Rust VFIO PCI abstraction has to refuse a device whose bound PCI
-> driver does not manage DMA ownership by itself, or provides an SR-IOV
-> configuration callback, which the abstraction does not support.
+On Thu, Dec 10, 2026 at 11:39:41AM -0800, Andrew Morton wrote:
+> On Thu, 10 Dec 2026 16:38:55 +0800 Hui Zhu <hui.zhu@linux.dev> wrote:
+> 
+> > From: Hui Zhu <zhuhui@kylinos.cn>
+> > 
+> > This reverts commit 7c0a645068deaf4c3a8c619ddbb8b84c477f9a9a.
+> > 
+> > [LLM-generated eye-glazing wall-of-words]
 >
-> Add Device::driver_has_managed_dma() and
-> Device::driver_has_sriov_configure() for a bound PCI device.
->
-> Suggested-by: Danilo Krummrich <dakr@kernel.org>
-> Signed-off-by: Simon Song <xinmengs@nvidia.com>
+> argh.
+> 
+> Please have that empathy thing.  Understand that your recipients are
+> humans who are buried in this llm-generated-etc.
+> 
+> The first thing we humans ask is "why should I care".  So tell us! 
+> Right there in the first paragraph in three lines or less!
+> 
+> Fortunately we recipients have LLMs too.  With some prodding, mine
+> produced this changelog:
 
-Acked-by: Danilo Krummrich <dakr@kernel.org>
+Not one of the recipients but...
+I refined it a bit, please feel free to take some of it.
+
+------------------------ >8 ------------------------
+This reverts commit 7c0a645068deaf4c3a8c619ddbb8b84c477f9a9a.
+
+Commit 7c0a645068de ("mm: memcg: skip the RCU lock when the memcg is
+not dying") assumed that the RCU read lock is only needed for the walk
+from a dying memcg up to a non-dying ancestor, and skipped the RCU read
+lock when the memcg is not dying.
+
+The commit overlooked that the RCU read lock is required to guarantee
+that non-hierarchical stats are reparented and do not get lost. As a
+result, it broke the ordering between stat updates and reparenting.
+
+The sequence of memcg offlining is as follows:
+
+  1. Set CSS_DYING
+  2. Wait for RCU grace period
+  3. Do reparenting via mem_cgroup_css_offline()
+
+Paired with rcu_read_lock()/rcu_read_unlock() in the stat update path,
+this guarantees that either:
+
+  1) the updater sees CSS_DYING flag and redirects it to the first
+     non-dying ancestor, or
+
+  2) the update is applied to a memcg that may be dying, but if the
+     memcg dies in the meantime, RCU guarantees that the update
+     completes before reparenting, so it is reparented correctly.
+
+Without RCU, reparenting can complete between the dying check and the
+stat update, and the update is then lost in the dying memcg because its
+stats have already been moved to the parent.
+
+Revert the commit to ensure non-hierarchical stats do not get lost.
+------------------------ >8 ------------------------
+
+A pointer to the past discussion...
+https://lore.kernel.org/linux-mm/wvj4w7ifmrifnh5bvftdziudsj52fdnwlhbt2oifwmxmi4eore@ob3mrfahhnm5
+
+Yosry Ahmed wrote in that thread:
+> What prevents the code from obtaining a ref to a parent's memcg before
+> reparenting, and using it to update the stats after reparenting? A grace
+> period only works if the entire scope of using the memcg is within the
+> RCU critical section.
+> 
+> For example, __mem_cgroup_try_charge_swap() currently does this when
+> incrementing MEMCG_SWAP. While this specific example isn't problematic
+> because the reference won't be dropped until MEMCG_SWAP is decremented
+> again, the pattern of grabbing a ref to the memcg then updating a stat
+> could generally cause the problem.
+> 
+> Most stats are updated using lruvec_stat_mod_folio(), which updates the
+> stats in the same RCU critical section as obtaining the memcg pointer
+> from the folio, so it can be fixed with a grace period. However, I think
+> it can be easily missed in the future if other code paths update memcg
+> stats in a different way. We should try to enforce that stat updates
+> cannot only happen from the same RCU critical section where the memcg
+> pointer is acquired.
+
+I guess we need either a comment for sashiko to look at this or a debug
+check to enforce this. It's easy to break this by mistake :)
+
+-- 
+Cheers,
+Harry / Hyeonggon
 
