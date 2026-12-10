@@ -1,143 +1,100 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A6724606A329
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 02:00:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 75B73606A31A
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 02:03:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=Omj/fguL
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UJqwUVbo
 Received: by kanga.kvack.org (Postfix)
-	id C5CD56B060E; Wed,  9 Dec 2026 21:00:34 -0500 (EST)
+	id 843C06B0606; Wed,  9 Dec 2026 21:02:59 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id C34C26B060F; Wed,  9 Dec 2026 21:00:34 -0500 (EST)
+	id 81B1A6B060F; Wed,  9 Dec 2026 21:02:59 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id B23026B0610; Wed,  9 Dec 2026 21:00:34 -0500 (EST)
+	id 7589F6B0611; Wed,  9 Dec 2026 21:02:59 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 90EC16B060E
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 21:00:34 -0500 (EST)
-Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 303351C3F19
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 02:00:34 +0000 (UTC)
-X-FDA: 85526419188.16.3C8566B
-Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
-	by imf06.hostedemail.com (Postfix) with ESMTP id 100E6180005
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 02:00:31 +0000 (UTC)
-Authentication-Results: imf06.hostedemail.com;
-	dkim=pass header.d=alien8.de header.s=alien8 header.b="Omj/fguL";
-	dmarc=pass (policy=none) header.from=alien8.de;
-	spf=pass (imf06.hostedemail.com: domain of bp@alien8.de designates 65.109.113.108 as permitted sender) smtp.mailfrom=bp@alien8.de
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 52B1E6B0606
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 21:02:59 -0500 (EST)
+Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id E575AC0632
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 02:02:58 +0000 (UTC)
+X-FDA: 85526425236.14.45B043B
+Received: from mta1.migadu.com (out-187.mta1.migadu.com [95.215.58.187])
+	by imf15.hostedemail.com (Postfix) with ESMTP id CF5EFA0007
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 02:02:56 +0000 (UTC)
+Authentication-Results: imf15.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=UJqwUVbo;
+	spf=pass (imf15.hostedemail.com: domain of baoquan.he@linux.dev designates 95.215.58.187 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796868032;
-	b=TiHgNRSitQUHsExjYUMSdC68nd4vRDTv9lO7y5VoirQihMZ6zULk/M49ldqU1XhCIi1WrY
-	bRO2/NnUjQpFvCU+Hz+txTu/UaoiXonHf6BcHhXQfemwQYxwgv2Q/TD0tV2nk2tRyKYBAh
-	dLqsyuGYCXw/iarwDA/GhLe4iHw3rhY=
+	t=1796868177;
+	b=sJPLRHsXTgvRPHvgvvbWKDANdDTcBHUd2d2rv4h0HuRG91NwtW8ZvEgVPaWAUvVNdVtEFX
+	Fu0vDKaFUmYVSNVdjDghSVbS97yscQfC98AvwdP93adbf4jiEQzZNEatRaLiaEOLX06I8/
+	n/badgyAnHu0ug4r/FGm6tod/Xs06oY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796868032;
+	s=arc-20220608; t=1796868177;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=fzvx4obztd4Mk+pHHLISwhuLNOZ4XxKZAbNWx4dJKA4=;
-	b=dL+Y8Us36xGx2dZkEdz+R8mqsDhyf3vnwHzU77Nb4wfI80d/l/fAz596vzrDoXP5Et1W/s
-	5AjyEJKHlrq29Y/BdKJ+bDvOwTasLKJ8cTj9Vk5umQ2dQf1kh5Rj62+WF80jFXAc9yHh+h
-	/XlXZnCSXIJwKb3pJ7UH7xugmAxnyfM=
+	bh=tgWO76pQ/lZcr6oG1rSivJxn6VyqO8DccniTaN2A0gg=;
+	b=rxcOvrKX0OrOvR3frJxEoVAdV4gSEVx/2501DTd0YtouqozLR6nlDrvILNRaXWF7VIFwgC
+	P7mZm78rGTP2JAy5YSKtmI7qRdFZlY4j+ikgblQqrrPc0I9623Khipj1+szFsvd+qCuLWG
+	QarK4b1cRGkpWqi8wolg3VUMpegmkNY=
 ARC-Authentication-Results: i=1;
-	imf06.hostedemail.com;
-	dkim=pass header.d=alien8.de header.s=alien8 header.b="Omj/fguL";
-	dmarc=pass (policy=none) header.from=alien8.de;
-	spf=pass (imf06.hostedemail.com: domain of bp@alien8.de designates 65.109.113.108 as permitted sender) smtp.mailfrom=bp@alien8.de
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 2B50240E0290;
-	Thu, 10 Dec 2026 02:00:29 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id jlzfFwHBYTG5; Thu, 10 Dec 2026 02:00:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1796868025; bh=fzvx4obztd4Mk+pHHLISwhuLNOZ4XxKZAbNWx4dJKA4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=Omj/fguL4g3HB7rfkEjLZ500yaH9oHhjMY7aEOinLdBFzxVa9wFYs5edWzztVZ37G
-	 75z2IbTLzCsw9jly2OZLAnLnah1P5lXGOnD4RnANrXI6Gz44dtRNSC7miijG/J8ZOz
-	 FAi4rUGmawIDK+J2SdjTKhAuTx1UKYZwQk7G+AFPKI9qMw/fKdzBw8Z1eLiQkrn/u5
-	 +15sH9CaMamP92Jl8AQG+WWJHErH1pSo8BlgzxQRIhkCzWDDSpmO0uyPxUrNBqwRtt
-	 r0mDIfi4OBwHxyc39xNWs+hcx9F6+pEyAONsyLggS+4uKUvh6DTwcIWt1UeZvdiicY
-	 TTIZWpUX2ANfp7PDtaghpRYEP+tSPGADZD0ifLMVeIJ3XXeL2BDPTIz0UhEF+wrM6a
-	 ANFf4chWGI6T4Yk2xD1dYhAe7qDPfjh+JZb+1vhPsIGGQUNwczUT1SBp0tTWmscf7h
-	 7TlYtPHy7uIAQiyVj+YEKfATuBUMqlU/O4VZyGN1+NYaksKx/XMHeGb3gS8xH+WF1Q
-	 4oGRR8Uvu9x5oQ/0VfPf1RPEGrouCV6iK2IqlAzN8F4i6UpJEiWUlySNSq4y6pwk1o
-	 ShzpsTzX66kshJqImIoTqhOowKGr4nwXuUJbXT+cesf4McjlRxS5k2aNnNCgeHtECr
-	 MzMRDA8x6OrRXdVqBZgcVlmI=
-Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
-	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id AB51B40E026E;
-	Thu, 10 Dec 2026 01:59:23 +0000 (UTC)
-Date: Wed, 9 Dec 2026 17:59:21 -0800
-From: Borislav Petkov <bp@alien8.de>
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: Chris Down <chris@chrisdown.name>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Lorenzo Stoakes <ljs@kernel.org>, Jeff Xu <jeffxu@google.com>,
-	David Hildenbrand <david@kernel.org>,
-	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>,
-	Pedro Falcato <pfalcato@suse.de>, Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
-	Andrey Vagin <avagin@gmail.com>,
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
-	Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>, Jiri Olsa <jolsa@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Vincenzo Frascino <vincenzo.frascino@arm.com>,
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org,
-	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org, x86@kernel.org,
-	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
-	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
-	linux-kernel@vger.kernel.org, kernel-team@meta.com,
-	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
-Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
- boot
-Message-ID: <20261210015921.GGaxoHed-JVVbEFUVN@fat_crate.local>
-References: <cover.1796862702.git.chris@chrisdown.name>
- <20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
- <20261209203133.6942f991@robin>
+	imf15.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=UJqwUVbo;
+	spf=pass (imf15.hostedemail.com: domain of baoquan.he@linux.dev designates 95.215.58.187 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=7D65g1wET5N7o5HHhm6tn6RHni0XaPrj0FjnrE3suLk=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796868175; v=1; x=1797472975;
+ b=UJqwUVbo47UN04ZY28E+UcTVvTkGWjjPal6jrBMewnKxyGG7KeUZVYNzYm0jUnqrWTCGsxqe
+ s1b1y13VVq3K/Cjmqk7/0n9Tju19lE+ulo2AuCLc0Jq9t0U1xuyAZt0hblwr1rhU+xZeMDaUm5s
+ xgnEFOJlaV6dG+dlsTeY0Wn8=
+X-Envelope-To: linux-mm@kvack.org
+Received: by mta11.migadu.com with ESMTPS id 25ce809378228f59;
+	Thu, 10 Dec 2026 02:02:55 +0000
+X-Mizu-Trace-ID: 25ce809378228f59
+X-Migadu-Flow: FLOW_OUT
+Date: Thu, 10 Dec 2026 10:02:47 +0800
+From: Baoquan He <baoquan.he@linux.dev>
+To: Barry Song <baohua@kernel.org>
+Cc: linux-mm@kvack.org, akpm@linux-foundation.org, david@kernel.org,
+	kasong@tencent.com, ljs@kernel.org, qi.zheng@linux.dev,
+	shakeel.butt@linux.dev, axelrasmussen@google.com,
+	yuanchu@google.com, weixugc@google.com,
+	baolin.wang@linux.alibaba.com, liam@infradead.org,
+	vbabka@kernel.org, rppt@kernel.org, mhocko@suse.com,
+	riel@surriel.com, harry@kernel.org, jannh@google.com,
+	lance.yang@linux.dev, hannes@cmpxchg.org,
+	Baoquan He <hebaoquan@kylinos.cn>
+Subject: Re: [PATCH v6 2/4] mm/mglru: add PUD-level Bloom filter state and
+ generic helpers
+Message-ID: <axoIR6qmK_2id9J1@fedora>
+References: <20261127061630.11290-1-baoquan.he@linux.dev>
+ <20261127061630.11290-3-baoquan.he@linux.dev>
+ <CAGsJ_4y1QkHph7MqgDLbfrrdkZkNiC79_U0hc8W8qMZABuCLTw@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261209203133.6942f991@robin>
-X-Stat-Signature: uo7pq7jrmqbz8btrkrhfzkqa61ybhota
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAGsJ_4y1QkHph7MqgDLbfrrdkZkNiC79_U0hc8W8qMZABuCLTw@mail.gmail.com>
+X-Stat-Signature: fch9wdt7muzz1pjepzc3rnc9b6p66hu3
 X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 100E6180005
-X-HE-Tag: 1796868031-802423
-X-HE-Meta: U2FsdGVkX1+rPSFwA0JR92vZj6USrJfs7qnx+bM3q4qOl/c8e7cWIs9Pyu1jXxZFujYpSvJh2DSpsabtskyIEJ3FWqhYnQX4dboRFTGOy+1lOZ6yRJAHsS2pMyxNf5v4wB9irsHGb283Te199VDXJApB9O+Dc48gUBEft0cEqKAP+hViaeCUzb+mvLlvTW2o4CuRrjW3YKb4UuPfmKosKJ4TH0KOq8pcUNjC4h5klcVyc8HtB/IKU4dl3xuB4pL5FV1D4vfZvZ3ab4J0eFqZ6la+o118Wz2uxZRR4emtLdw9LF1myhUckIru8G5+eNO5GSbwLyQ8Ck9Y4NTOq2mlHjvR5UVowFFPZiftDgKTjIQ6X4HbPRNPOseXbhP95V7hmH2MHcHL0wTfZXw4TyOqakgF49+cK5WKeqAvdrijlJBS+R5HKym3eSffBWzUtlsa3QgRfPxiFWpo5vS9V7TVmSpE7vmPw+UEDrxZcnpId3SS+MRmjUFBQ29BXFnzKtW1bCew/jJ6TBYRTRlhiPshXIfyZHFKevRH9+Yhzst5/ptph8am3G/AJnOtnxM1vGPDMnvtlkEcy3xR+h7mqy0VtOWpojJEi0M6VUXHY3gzsoRFS6WkG+8d/fAolzPx79acxWahehdjX5J64Wt4qqsiyXP2VdJBPGm7ACUvz1viusG+i/wAdGpf7ykDVcnJRBbWCHiY9cjpJUKcdlG8G3Pvsl6ThMH1C3JPHEcvQlsT0SMUIdRajPKmnB/9qlBmYwPQYJjDBFidVyJ1H+AtBoY3cfxgX3JUKU0KA+5QK4B851UKknMpHdihQrhEO74p8IU0gCDpZpFaowPSPEjKP1yQBEcflNI2MGFsNACtCai3YdAzhRgbqsvt+WqpsCf68gZEeXzChRv0par1QzAHpn9gNe2XVCxJ7OUS7s6sfUx2WwRscV9t/71c8MzaIoFxN1XDX3LPUOh0w1Vwg+kIewT
- sN0v9GR5
- rFYJZ6366EKdkn32kmMsOFSyXl8o9zrhk5XFljE2FPYLe6QsLgBd3xj980LSU5GCgStkB59RPJJwz2JDRXT/w+Qxih15K9g0MBJ7w0Avg0X0q26HVnYNSuuAcIW71mDpKoBfS5+vnQJsl2zP3ikZm3eTo7THHiDzrfB761hM1cklKYqjJe4NN7iLN4lm5nJR7if2EOMCsPA87nAwYCz0BocY+/oHtjeU6kDyq/QS8S7zoEhPbuDZ80lMmELdYnPbCP4QaH9GDaoY59LsVwli7kd1CBPUTFa2DI4MB/nldcAwPnFIfGUO3pQGj7zqmmUy7qDbgVAsrwxSKOXVf3cLRPQifOK7phefadtEL582pq3vHAdE47JzB011+R4D2L91uq/hcOyjrWO8fZkCCdqyurZJxJQm56fC+RkIMpTaVJmiXEhx46WFiV7LzP641h5sJPRxy
+X-Rspamd-Queue-Id: CF5EFA0007
+X-Rspamd-Server: rspam09
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796868176-735618
+X-HE-Meta: U2FsdGVkX18ktf7majx5DnHNm9L0n5JO4rYIrbwsDoLabvuEq3a+pC+6lVRlwWCRxWK0H7BCPZhItjHraZ+KXripjaHFQLS1/fcp+2lPOqIx+Lk1+mY9Z0/g6OjoDMVFt3/ASEUljeFGtGGG49t2MEb/P1QBdzD6zqHGHXoR5C67VxPJjL7P83TjH5SALGX3g08yqGn4oIjJEkdSE4uvOMdl97u+2Vprxnz8WBwmv8zknQRlqSUtAwYy1ar1rswIqaAGy2SWC8OjfsY769FjwYv6wBSsCwq9W9UEOKlVzlp6pOGIXWhn7278mA+cmSrU89mWx1CZLexsnDdfwSE66JMsRhtZMCm5/k4GDRxt+DWZhtYQBOW8YrMrgFAVs9BN2PDMo0po7QAztF3qMF5CtFYXEmM6aaDkBPnWZ3HC+Zo6JE64t73b69VFsioddvW8ZGJl3VYXlzmAoi6+U7LjlcZxyE5CkPF/GP4lgQE3E5rANavFXYTAdcjpdkMnb/0BrnnOaY9a3ABKhoUukXyepQLkdUo3z3ejA2lH2ZRlHGG0mxMxXclKKC8GwlL6OXt64QS6PK+6OtHZmPOHA/5yWAg1jkkb6503aZDVHYSIDWg+2F7MTBZQ3DY1aEaSdKLJcflGkbicwauTc3HwxV49hCcVnpjQhSxLAI/FJxMkl4zHXAJbWxowEHjss7SBhN2bmIAjR/RfYsmlK+FUBA3+IHRdIaq8w9pe6+1hOn3IGbXwPHBXdfiAcWUEbWCuMyuPq9L0dlG9Z7IZRqbV7IA7ctwVPYwbpTO/hx0UIC6pnW31LHgbaztyri7xU8lVM8RUQZq4pRFhai5Rrm6xKZbTkPlJdRwnCaCUkYOMXXBov9PPSO8pQ2LTTZujT7mXnUKx6zlba6MTvwtS5HuV6Z6Gyovd1MocLkaYEeXtUTHDXRiAxb7K6RN4MOeU3JVWlQcQaaN0USaEil/rYubyL9p
+ CsUGUaZe
+ u86iMIoXmtQwShohjSyi06IwTg5yoBZ0SwG2QLEFDXzHQ5L79A0nmXdzIQhjjCt35nGMf5rlORjf9Lvo87825U6gtP9IqHkmpXtMxsarmNdbPx/K3ysDilWhUoAbqVCyUpATmvqr01o0d2Te4ijwVTgKPMWk3y4NT4Z62FrzC4NGilFsIgq0f0hp455f0necuNSbS1JrltQSOg3nDR0lH5zN21nyYBPibDVyVt/B2XaGxbv/vU3sFY0Fg8c9iBs3tMCACQt0mQHDdQEqTJQt4XZWpDDHY+7LFqmKyl1pkMSG7HhhW5+kJGkuTvjje+hBBRY3BudN8SCY3sVekOrLypjcANENA5AY3IMTHFSATe1tI1AZnMbInTJoyhnnUhHGF3sdAxJEffI52o9cZZ20/kyAW1ZdUqj+roJYTsJKg7UaSfPBTo7NeoANPxZlEaJfDB3xerIph5o28zdzvEeDOJCBVdXlJE+VQ7mM/nqkhFdwpKvV5+ZoVmgWf/hg2GBLmhvzH
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -146,47 +103,82 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 09, 2026 at 08:31:33PM -0500, Steven Rostedt wrote:
-> I swear with the age of AI and Sashiko reviews, the new policy is wait
-> for a minimum of one hour before resubmitting. But there's no more
-> "pinging reviewers" as you just need to wait a few minutes for the next
-> Sashiko review! After it comes in, you just submit the next series to
-> get the next update from Sashiko. :-p
+On 12/10/26 at 07:22am, Barry Song wrote:
+> On Fri, Nov 27, 2026 at 2:17 PM Baoquan He <baoquan.he@linux.dev> wrote:
+> >
+> > From: Baoquan He <hebaoquan@kylinos.cn>
 > 
-> When I was training for nationals in karate competition for doing kata,
-> my Sensei would make it a point to only correct 3 things in my
-> performance. After I fixed them, he would give me another 3 things to
-> fix.
+> [...]
+> 
+> >
+> > -static void reset_bloom_filter(struct lru_gen_mm_state *mm_state, unsigned long seq)
+> > +static void reset_bloom_filter(struct lru_gen_mm_state *mm_state, int level,
+> > +                              unsigned long seq)
+> >  {
+> >         unsigned long *filter;
+> >         int gen = filter_gen_from_seq(seq);
+> >
+> > -       filter = mm_state->filters[gen];
+> > +       filter = mm_state->filters[level][gen];
+> >         if (filter) {
+> >                 bitmap_clear(filter, 0, BIT(BLOOM_FILTER_SHIFT));
+> >                 return;
+> > @@ -3116,7 +3117,7 @@ static void reset_bloom_filter(struct lru_gen_mm_state *mm_state, unsigned long
+> >
+> >         filter = bitmap_zalloc(BIT(BLOOM_FILTER_SHIFT),
+> >                                __GFP_HIGH | __GFP_NOMEMALLOC | __GFP_NOWARN);
+> 
+> Hi Baoquan,
+> 
+> Would it be possible to use different Bloom filter shifts for PUD
+> and PMD?
+> 
+> Memory is quite expensive these days, and Android is moving towards
+> per-PID memcgs. This means we could easily have 1,000 memcgs on a
+> phone with only 4, 6, or 8GB of RAM. With double buffering, the PUD
+> Bloom filters alone could add roughly 8MB of memory overhead.
+> 
+> Given that the number of distinct PUD keys is likely to be much
+> smaller than that of PMD keys, I wonder if we could use a much
+> smaller bitmap for PUD, say 256 bytes instead of 4KB.
+> 
+> For example:
+> 
+> #define PMD_BLOOM_FILTER_SHIFT 15
+> #define PUD_BLOOM_FILTER_SHIFT 11
+> 
+> This would reduce the additional memory overhead to roughly 500KB
+> for 1,000 memcgs.
 
-That's because he didn't want to discourage you too much for you to give up
-too quickly. Your Sensei sounds like a wise teacher who knows how to work
-people just the right amount... not that you would give up, the way I know
-you. :-P
+Thanks for careful checking and reviewing.
 
-> I feel like Sashiko is doing exactly that. It gives you 3 things
-> to correct and after you fixed them, it will give you another 3 things
-> to correct, even though they could have been corrected from the first
-> version!
+Yes. This is what the follow-up series I sent separately does,
 
-People have gone nuts with that LLM gunk and trust it almost blindly. Yeah,
-yeah, it does find a lot of sh*t but sometimes it is just way off.
+[RFC PATCH 0/2] mm: multi-gen LRU: fix the Bloom filter size and keys
 
-No matter what, the only thing that holds true is that a human needs to look
-over. So yeah, it sure does help with review but at the end, one needs to
-review the review. I am sorry but this is the experience I'm making in recent
-months.
+That patchset lets each level pick its own m from its own insertion count,
+so no separate constant is needed for PUD. Please see below stat from my
+earlier testing:
 
-Because even if it says "all good", it still doesn't have the creative
-thinking to actually even question a patch and say: why are you even doing
-this?!? This is a totally stupid thing to do, you should do it this way
-instead, or, no, don't bother doing this at all, this is not going to happen.
+   hot anon   PMD shift  PMD bitmap   PUD shift  PUD bitmap
+   --------   ---------  ----------   ---------  ----------
+     2 GiB       12         512 B         12        512 B
+   9.5 GiB       15          4 KB         12        512 B
+    19 GiB       16          8 KB         12        512 B
+    38 GiB       17         16 KB         12        512 B
 
-Unless we decide to relinquish control and we all can go shopping and let AI
-do everything. I pity the humans who would do that...
+The PUD level never goes above shift 12, because it only ever holds 2 to 42
+keys. n counts dense hot regions, and 1 GiB regions are far fewer than
+2 MiB ones, so the PUD level always lands on the smallest rung.
 
--- 
-Regards/Gruss,
-    Boris.
+For your 1000 memcg case that is 1000 x 2 x 512 B = 1 MB for the PUD level,
+instead of 8 MB.
 
-https://people.kernel.org/tglx/notes-about-netiquette
+512 B is still twice the 256 B you suggested. If that matters, a shift 11
+rung (256 B) is a one line change to the tier table. But I would suggest
+keeping it as is because PUD false positive is more expensive then PMD,
+it will cost 512 PMD walks. 
+
+Thanks
+Baoquan
 
