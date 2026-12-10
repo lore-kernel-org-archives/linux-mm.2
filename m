@@ -1,72 +1,72 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E261F606A33F
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 08:54:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0B66F606A31D
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 08:55:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XfCzqBXk
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lba96qlV
 Received: by kanga.kvack.org (Postfix)
-	id 09CDA6B0746; Thu, 10 Dec 2026 03:54:05 -0500 (EST)
+	id 189F66B0747; Thu, 10 Dec 2026 03:55:00 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 04E7F6B0747; Thu, 10 Dec 2026 03:54:05 -0500 (EST)
+	id 13A1F6B0749; Thu, 10 Dec 2026 03:55:00 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E57A56B0748; Thu, 10 Dec 2026 03:54:04 -0500 (EST)
+	id 0299D6B074A; Thu, 10 Dec 2026 03:54:59 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id C4B6A6B0746
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 03:54:04 -0500 (EST)
-Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 569901A0596
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 08:54:04 +0000 (UTC)
-X-FDA: 85527461208.05.C49E251
+	by kanga.kvack.org (Postfix) with ESMTP id CD2426B0747
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 03:54:59 -0500 (EST)
+Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 609E11A0634
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 08:54:59 +0000 (UTC)
+X-FDA: 85527463518.22.D953D64
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf15.hostedemail.com (Postfix) with ESMTP id 8D402A000C
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 08:54:02 +0000 (UTC)
-Authentication-Results: imf15.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=XfCzqBXk;
-	spf=pass (imf15.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by imf22.hostedemail.com (Postfix) with ESMTP id 87A4CC000C
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 08:54:57 +0000 (UTC)
+Authentication-Results: imf22.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lba96qlV;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf22.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796892842;
-	b=kJusskPOnThEZpUyJ/tAA9pxNIBTFbRNHb7UwLNknN+FWo3aCf+OJ+rUP7afVtCJgE5z+w
-	SGZegKnpn8Uixwr7cd+R5mbXOm//GAouCv7tQHRH5l8JJ9xZGZCIF0x62N6FITIRvqBhaK
-	cE8I7sv1+HGafFDmhJuxdwmXoWkNokI=
+	t=1796892897;
+	b=DpY9A4A76JInTcDGaq3kNKSo88ZOuQHdKF5fBy7NP5G62Rf4pHDUmaxBZlZn4SIuDNrvsg
+	tEPFfwxhrYqmZ2748jIBAGrk1KpjvtHGSSG4o3+G3BysQrphCG/uUvr8N649O650j/GlD/
+	YgL7w1l+luGir80S4H8vzuDV+Ml8rX0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796892842;
+	s=arc-20220608; t=1796892897;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=ZD8LwCqX7qBhqf/I2/qiGwy665+bGRticCk4cIaFiqA=;
-	b=2QTysjhq3p05ct/YCZB8Oa4iDrw+AK2oYYA76xf2vA8k7ygMlDMFVyFUAE+VdCgM+p3uXt
-	teIgyGVtk4XwslEWlprAMZDDyoX30DexIq6P7sh36V9JmJQHXh2dkaNU/9EuAiwhm06YSD
-	mNgGAyFg+Fn0uF3RnH3Vs3rK890DfLU=
+	bh=4DtCYEcJBQxHplDdqhsB8VR73n2GkkuJAuOm1cC8vTA=;
+	b=ytZBKkm2gwVIKGSSTnum0cNIkOoiLRGYuvYY/GuSSozWsSNQoKpgeQKOVCe1XLiC+aU+m1
+	ZqM+qN1xlRTFeWdB9ZcaVT6D21eEcb6S+mjVJ+f7ZxIsGOjG4KBawfaZpVGfL3wOzCgX/+
+	ZAqkG1NOrlSVLem1MA8wcpCbOZYpEKw=
 ARC-Authentication-Results: i=1;
-	imf15.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=XfCzqBXk;
-	spf=pass (imf15.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf22.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lba96qlV;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf22.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 762F245383;
-	Thu, 10 Dec 2026 08:54:01 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B4D51F00936;
-	Thu, 10 Dec 2026 08:53:56 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id D86EE40631;
+	Thu, 10 Dec 2026 08:54:56 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABDB11F00A04;
+	Thu, 10 Dec 2026 08:54:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796892841;
-	bh=ZD8LwCqX7qBhqf/I2/qiGwy665+bGRticCk4cIaFiqA=;
+	s=k20260515; t=1796892896;
+	bh=4DtCYEcJBQxHplDdqhsB8VR73n2GkkuJAuOm1cC8vTA=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=XfCzqBXkcroyrsfTAamXEAJwHBTd7O7kb1HKpumDdayhpH7mUyNVN3XaIM/EoUkrw
-	 0WNbXfGNfj0br7vZpaDCPi6fC8vM20M0GYoCoIH2dIR92oZ7BKzzaqBlhpgMAMYaVn
-	 IsB0pTmFNGLu7oDKAkoxpthIqhTOpN2ARxVvwmGZuab7DkHqdMTEpVjrH+CxNpnFxw
-	 eDPwRnKkJX3q0m+Xh23k6bBk9C9xZz7ga+1CbklM8j5wvM/zCe4nEXLVnNr5L/o+5o
-	 VLE/DSUkngRFfzm2X0ZFWdJxhsHyrFC0K0Q9yMPFuWjshl23oew58Hjd+FrFXH5xzt
-	 CVI00DT8VS6zQ==
-Message-ID: <7b9129ff-cadd-4399-a3f3-031da4529599@kernel.org>
-Date: Thu, 10 Dec 2026 09:53:53 +0100
+	b=lba96qlVDIpwHvD2xndL5SX0zVQvnqwkM6EQ/DPvNRYXEosTLmRUNGYv64fmRI2Rt
+	 2R2kKRSYLRHJrBXRESivabzfhHjENx923Gk3m/G2blxUum6axW7OYg5cLHGmyFWDQc
+	 67c/Z/n0Ib48ZQLop2hKD85OV9vGD8VYoV0Uugttr62ebrSgtYZE2ZAM/QiasJP+tQ
+	 Q5rku5R/Ji/CZTEwGBffpvmCDMBqEO0DRXtPI+4TpUpkh+mhp+5Hg0JeZ12fzIH2EM
+	 Cbl+VaAMzWaiNr94gmuWhQ3cFMZttF6SvKKm1kt1JcAD4qUEHvxWBXhi9hB/EkReYI
+	 MnKEBzeNHn7lg==
+Message-ID: <e8883468-f548-4b70-9927-d398ccb8ad91@kernel.org>
+Date: Thu, 10 Dec 2026 09:54:48 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/4] mm: use release semantics in set_page_refcounted()
+Subject: Re: [PATCH 0/4] mm: only set the refcount after fully preparing pages
 To: Zi Yan <ziy@nvidia.com>
 Cc: Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
  Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
@@ -77,10 +77,10 @@ Cc: Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
  Brendan Jackman <brendan.jackman@linux.dev>,
  Baolin Wang <baolin.wang@linux.alibaba.com>,
  Oscar Salvador <osalvador@suse.de>, linux-mm@kvack.org,
- linux-cxl@vger.kernel.org, stable@vger.kernel.org
+ linux-cxl@vger.kernel.org, stable@vger.kernel.org,
+ Chris Mason <mason@kernel.org>
 References: <20261209-set_page_refcounted-v1-0-9608eebc4f7d@kernel.org>
- <20261209-set_page_refcounted-v1-1-9608eebc4f7d@kernel.org>
- <B7B70271-A517-4096-BDCD-285D8FA79989@nvidia.com>
+ <EE9A725A-2C06-4872-BFE8-0BA7D905A616@nvidia.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -127,21 +127,21 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <B7B70271-A517-4096-BDCD-285D8FA79989@nvidia.com>
+In-Reply-To: <EE9A725A-2C06-4872-BFE8-0BA7D905A616@nvidia.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Stat-Signature: 9yq75fgdh1mzg9scj3drah3qfurikj71
+X-Rspamd-Server: rspam11
 X-Rspam-User:
+X-Stat-Signature: rrukhijsbt9764q4fbq45cg1djam4zup
 X-Spam-Status: No, score=-8.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
 	autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 8D402A000C
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1796892842-311597
-X-HE-Meta: U2FsdGVkX191a9aisKJbc4CpJsAiylq2bLj8bUc/nOU19PhtdUNgBrNUzLgLe+Vtzrjb51gJbHSRNeuIFU7R3A0cXvHyIlgvsLrv/sGe7cT1US0wR22hUPYUAZHG4fc+pO0xq9nsYYheFvtD6yhK6uM2iZTw0JTVgUGVhx8Oky1NDOAu4Y/2V+tpa4b2o6nXU+wRc6zWORvFhccQBjA7q9hN5Ow8FzHte7d8dMRUPpyiIs2WAqbc9u5Vwpj285K0LO8h+BUjE1yYkuA2BUHpLYVogf1uw/RT+Tnfih0kM6ZsMZPEeKSfXb3McqHs5W5zyWOK1WIWKoHTACuZRoTeMDF9kwKPCBSFE2nMaECbgX8o0E1mxFWr+vE+s+o2ct6LGi700rKTLz7NZl3o0V6pE6vue46BhJh+aU4jW7dARA6bCI1E1IoDn+8xgpaR3IElSUUwVMO+VBZRihjYoktHI3GxbOen+wDHldt9P8FLlxdBbhxZ+NRK/xgpXunl16hagME0gQFc5RbzFiywI0CmHlpfxNjdBOx+7YDhnGxgK1y0ZaNU7Yp5cCCQsGd55BZhNRZ54ktwqIcBsRy1ZzHn50eZ0yG/6gOWZa6v7I+brhjlLadxB7EorT0ybtU23a4rBs58cg/EPXbJ5dDnevwxm7U/6cSa0dCxoKr38MG+VEKd+P8X3FZdbg3XSxfOFKoJ/rsTkTo/x1kWUGH4sBviWwhEibqoN15edV3Z/0ZQNhcwqNTtLDdOzld9VPBruDlj5sAC1lSQzRl1f850dX0DIFayvQ3IjHH4FvNzHo+xGNCkpG8/O5gB78qQBKN6qub+fCgtUCvci50abPjKXleN969Dx4s6XaywvRBHB7AZPuUyWqB9X6V31loee9kM7WhfvrTgEifYUZYdaGwKdQN18M28kgILvQWolmQDRkVe4uqlmjT1BB9bsQsaEnv/XXTc9BE/ZK3fFKCvQIuW7XB
- hlDMpJWK
- fANaf/CMq2aYSfax2HOShoLJz/o+wAF3mSKb23Gv6COM5xN3PDpKX2p89zZVK0LkqlstFcdMJvDPCYwyJycoYi+IKcUPScvaX01iW0xMsTgpmteFq1Tq2fLTcvlW2asU+mOL1pdVOiQRpEUh1PqD72VWJip27PDoGjPmMviH+obS0sHY+gXcSQaITRbAHB41wk85umhdHvV9nE2DSgGS2w8otonDdzoQiY0MGaKVK+b6qFo0dr+D+VYY3fiWN1hJas6fYgz20rzrcd95KaPf4s4XS4PFe2bSVOrOZ8A8XfwtGKoeF7rToDwjtAFLmSvT/CnGriI6bw+ov4u22Qqo8YPsz2udtX4dJxCacUmwJRfabq9qCyWf3jGLDsaFNO/UlHLHuzV03B7iLgPsuM5ovPGT+D19C8x+EI+Vndh7MLQfZpXQns24RiopKJq37EmMqZniuGUjgOmuMTxRuNQnsapverUl5TYjP8UfJ3+25JFKYnQ2BBqvQr6Iak6yaegA1Jvk2+2ffXw+BKaNm45EqcEBvfjP1raQtr7UU
+X-Rspamd-Queue-Id: 87A4CC000C
+X-HE-Tag: 1796892897-418591
+X-HE-Meta: U2FsdGVkX1/qTHOuBoWzMo3AWWZxfr6T1mnJioBkKvIStw5ELwcySWmmsvNMhB+4ArlkffnNBjfV6kNUPhHDDaNxHDWtUf3m0+n6/OE97J53Frn9ehSpEYmdTJmgZmNHu5DzWueaG8+xHONpUXlejv91Ebn5/MLftTcJ8qowm4QpIlXmzZSx93l6FXBnC9ViXHQM9X1vqSnuktajRax/jRcb6GXpBxWfz0dD3EjMOE50JBXXWAfCnoyL4A0+lEk/gXvF39/JFvJEkDhlcwDKB5aM08couYP7C53SiQAB1k2odlbMpCdew/sl1rnyG7FOZ0R+glebQEsAb3YwTnICsU4Mu5klVFEUxfSFR889tFfiwu8iaZzKRZaZ2C+yrinBuMCT52fkh17QYrqdxAnXzpJ9Ts1sR8AHZn8y1TUQ9O/SassIuJ/ZHPKvaW0DnmkaQQ3lNI9Pm5rkdtza4Z68BSqK3EZaVXr09IZLzL3EtoOHTncnmqmjU8k2FjL8II5WDPk7H9Y+D3XkO/CCdg/Xr0VCLwVfjklY6q4LRdiyjCBM6z378EpggwMS9eHtk8K8GMR7QL1pEesxACK0WWrtSmd15wVN+GqY4eY/VA95qrOJn/N4PN7K600Q0eJyIfRiLt9vjPf2LiH2Mu24JqbCw1la0E/fGcDrQ/a6F4j8Wzm0gXKeJSL2Ru/Sqhq6nmQu4A3hyq37H3H6OyZgeW66DGE/UjX5/eXobSiRvWtEtl4qSZRd8xA33Ks0JenvUy3esY0N/yNn3yfBCVbBmovipImLIzzW+pdb244ObCiohaQrH3rqkRR3XW8z7iNZHJEtuGjHuhVvIQK7VtoUq01Jb5hACfuSyxpZoBkIHdYs5+iCnOgyi6tYtYN3x7IcEBvwu7HB5jF712P4t8to3UERmWpJZT212vOzki8dZmHmT8C2xTJPDDNn6NeHbsZCcGNd+ZtLZzuNH5yFe5sryii
+ nka6JkWD
+ e5BN15FaqSTq/sFWv8Lb44PeDryGHdT0IZ9dRM67xL8CFXMZO/KQMctjT17m8MR2FEWM38w/FnQvtv5uo54hfjvYBgxCkaTJdWGn0quDU6tyTs/tI5sQd9oGge4235vs6JZi5qRTSP0VOXXGalQx6xdYPjvwroJbaFXsdEYmfhfY2HGXE5AFSQD56EEa92UaxS0YLyaBqFVjn+iRmbaNMBIaF/mWBK2r5Vgznrocqxhi8uRkFj4c8ht6ozh3g0l54hCgCPDOr0WQfIBQU9Lz0GfS75niCKG8uuTQ21mq17+9NEZWuE8qxE7ZV3dcBtsN8cXXa9mnx6rNdiWWDanubWUPQWTuTqnP8J5hU7SSVr2PO+n0N1mYRNFXELQd2f9J4Y4fHzErtxM5VJZ0iBTqqDGuk7IwN4VFoukKc3sQpWhphK+8aAUoQg65lbDD9zLaTU7YD4F1zitbGmYVpBpWS4hd1H7GKszd0NtMnGySpPvFG7EY=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -150,31 +150,23 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/9/26 22:16, Zi Yan wrote:
+On 12/9/26 22:25, Zi Yan wrote:
 > On 9 Dec 2026, at 15:20, David Hildenbrand (Arm) wrote:
 > 
->> When we hand out a refcounted page from the page allocator, we can get
->> speculative references as soon as we set the refcount to 1
->> ("unfrozen").
+>> Hi,
 >>
->> Users like GUP-fast expect the page to be fully initialized at that
->> point. For example, they assume that a compound page is fully
->> set up (especially _pincount initialized and can be modified).
+>> the issue in #2 was reported by AI, but I concluded that we should do
+>> this properly and always initialize the (compound) page / folio before
+>> setting the refcount to 1 and allowing for speculative references.
 >>
->> However, set_page_refcounted() uses a plain atomic_set(). Consequently,
->> on weakly-ordered architectures, we can get a speculative reference on
->> a page before initialization finished; for example, GUP-fast can then
->> corrupt the _pincount, or leak references on large folios.
+>> Patches #3 and #4 are consistency cleanups, not fixes.
+>>
+>> This should likely go through page_alloc.git.
 > 
-> Good to know this. After discussing with LLMs, I will add one more
-> preparation patch to my PG_folio series to change folio allocation code
-> to allocate a frozen page, page_rmappable_folio(), then unfreeze the
-> folio to make the folio public. Otherwise, PG_folio, set in
-> page_rmappable_folio(), will change a refcounted page to a refcounted folio.
-> That is probably also good for moving folio field initialization from
-> prep_compound_page() to page_rmappable_folio() in the future.
+> Is this going to be landed in 7.5-rc1? I think my PG_folio series should
+> build on top of them.
 
-Yes, I think so.
+I guess we can still get this into 7.5-rc1. @Vlasta?
 
 -- 
 Cheers,
