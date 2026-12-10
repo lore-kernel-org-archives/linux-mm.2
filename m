@@ -1,128 +1,124 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A90EC606A31A
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 11:04:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 375A5606A31A
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 11:20:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ISnJONR0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AckBpKC0
 Received: by kanga.kvack.org (Postfix)
-	id AE7D56B0788; Thu, 10 Dec 2026 06:04:50 -0500 (EST)
+	id 451066B078A; Thu, 10 Dec 2026 06:20:06 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A97EA6B0789; Thu, 10 Dec 2026 06:04:50 -0500 (EST)
+	id 402696B078B; Thu, 10 Dec 2026 06:20:06 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 9AE0E6B078A; Thu, 10 Dec 2026 06:04:50 -0500 (EST)
+	id 2F1346B078C; Thu, 10 Dec 2026 06:20:06 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 74F276B0788
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 06:04:50 -0500 (EST)
-Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 7391AA812A
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 11:04:49 +0000 (UTC)
-X-FDA: 85527790698.13.E5DF4CD
-Received: from mta0.migadu.com (out-167.mta0.migadu.com [91.218.175.167])
-	by imf19.hostedemail.com (Postfix) with ESMTP id B45FA1A001A
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 11:04:45 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=ISnJONR0;
-	spf=pass (imf19.hostedemail.com: domain of baoquan.he@linux.dev designates 91.218.175.167 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 0AFF86B078A
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 06:20:06 -0500 (EST)
+Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 987E7160694
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 11:20:05 +0000 (UTC)
+X-FDA: 85527829170.02.9D71AB1
+Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
+	by imf09.hostedemail.com (Postfix) with ESMTP id E380514000A
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 11:20:03 +0000 (UTC)
+Authentication-Results: imf09.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=AckBpKC0;
+	spf=pass (imf09.hostedemail.com: domain of studyjinhuang@gmail.com designates 209.85.214.171 as permitted sender) smtp.mailfrom=studyjinhuang@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796900687;
-	b=4SZ8Kn4UptxOtYKF7rJD0KqbwhssLBZdfFl/v7b9CVyi4zKYx7ICot6pUdko8ErVV1V354
-	bisyZBY15pqGaMqovQFDIU4nOwKbmWseMIvdB7hPiEiWb4dJEVdkJumubCp9P0IhkfCuSx
-	JhdC/yrPx92Bfoei19F++LCv/8ab6UQ=
+	t=1796901604;
+	b=ZyuKsz99HwQ7D/ysT4e6CKRB16eKc1MV8pB09wZTnJN7uuHn/EJOm2Rtc5QJ/Mb1xbzFs8
+	2oumZI+UUfhbb+Dk+lcoFRAHy+HQiisuQhdLQSml/QWf6CjUt9Ks5onukUBsxW+ZCwutKM
+	miAltVK5ANWbmHA8Jjnfzy6WQ0sz/34=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796900687;
+	s=arc-20220608; t=1796901604;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=iIjLZimYaMNB9Xl8RaQ1syqoqG6w05w7w4N/tRTaKEc=;
-	b=EuNIPHeoS/IEu0G+MuTAbNnO6Dr13F4SNqH8lYkgibe5TsTcJrQU14y8Ij650dLT9SmQwY
-	5FbGwfMlJGC88FOcdWkas4cqHAvNzm5kNAl/aObGV+/OPLEimbAIvfWZP+Q0rZPe4CzAXt
-	GNKg55uzsNg+1s3qCtdyoug2CkfLz98=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=jwdINQATbAc0jxUcr4fFI1IU2EyP0ohIgfMDyvM9kho=;
+	b=POjlvRJ0O74na86eyxwvb/59+fyVtupoCIenO+lR1DC+n7hv1n36RAzWfYL//8TnXEfMnQ
+	6U5mLpKTmp/ar+XN82YYshZZg0I7LYXgz/wJP8PwsjFQGwJGlMF/+2qk2ITg7R1NIluc1o
+	/bWJBqYE/MWtB0UiB7adW28BE6pps/A=
 ARC-Authentication-Results: i=1;
-	imf19.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=ISnJONR0;
-	spf=pass (imf19.hostedemail.com: domain of baoquan.he@linux.dev designates 91.218.175.167 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=YRilSSRdCbPAGJCKqDJ3HtZXeJStzDt0JZJAg+o3GN8=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796900681; v=1; x=1797505481;
- b=ISnJONR0/8it7qdbp9gymlUrwZVNKnOqW7mHDMjsJpMh+qbxbANfqndafysNMx/npeRf9FJv
- pu7WuM7EH8sd9qOaXchok8Rw0Epj5VfvcQBj8jcw5EBAt8hvUI5bGEdjELYhvmozFGf0yp5CQxd
- CdyEj60HkRhKgvj/Fl4bKhP4=
-X-Envelope-To: linux-mm@kvack.org
-Received: by mta12.migadu.com with ESMTPS id aeb526237807f02b;
-	Thu, 10 Dec 2026 11:04:40 +0000
-X-Mizu-Trace-ID: aeb526237807f02b
-X-Migadu-Flow: FLOW_OUT
-Date: Thu, 10 Dec 2026 19:04:36 +0800
-From: Baoquan He <baoquan.he@linux.dev>
-To: Nhat Pham <nphamcs@gmail.com>
-Cc: Chris Li <chrisl@kernel.org>, Kairui Song <ryncsn@gmail.com>,
-	Luka Bai <lukafocus@icloud.com>,
-	"David Hildenbrand (Arm)" <david@kernel.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Hocko <mhocko@kernel.org>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Muchun Song <muchun.song@linux.dev>, Barry Song <baohua@kernel.org>,
-	YoungJun Park <youngjun.park@lge.com>,
-	Chengming Zhou <chengming.zhou@linux.dev>,
-	"Lorenzo Stoakes (Oracle)" <ljs@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren =?utf-8?B?QmFnaGRhc2FyeWFu77+8?= <surenb@google.com>,
-	Qi Zheng <qi.zheng@linux.dev>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Yuanchu Xie <yuanchu@google.com>, Gregory Price <gourry@gourry.net>,
-	Wenchao Hao <haowenchao22@gmail.com>,
-	Jonathan Corbet <corbet@lwn.net>, Hugh Dickins <hughd@google.com>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Tejun Heo <tj@kernel.org>,
-	Michal =?iso-8859-1?Q?Koutn=FD?= <mkoutny@suse.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Kunwu Chan <kunwu.chan@linux.dev>,
-	Meta kernel team <kernel-team@meta.com>,
-	Linux Memory Management List <linux-mm@kvack.org>,
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	"open list:CONTROL GROUP - MEMORY RESOURCE CONTROLLER (MEMCG)" <cgroups@vger.kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Joshua Hahn <joshua.hahnjy@gmail.com>,
-	Rik van Riel <riel@surriel.com>, Wei Xu <weixugc@google.com>,
-	Yosry Ahmed <yosry@kernel.org>
-Subject: Re: Virtual Swap Sync
-Message-ID: <axqHN68Kjq-KuSau@fedora>
-References: <CAKEwX=NXSwSiuY65EV5nqFocMLd6-afsiJfgy_ahB2v_MDmcng@mail.gmail.com>
- <CAKEwX=O2McF-gyqJT2a8R5q79+QABCPjULrcjC2CC0v8TnXxJw@mail.gmail.com>
- <awfLp4H_pyefSM5v@fedora>
- <CAKEwX=O2d4KKzvmReuv3x4TPX+NGSN4WUmuWY-OtANse+=sNVg@mail.gmail.com>
- <CAMgjq7AAQT25Xmdua_+HjgwsAOJifaZj4PmhMBeeRmqPF+ODtw@mail.gmail.com>
- <CACePvbUZ=FqqMaomj7LK-7SMtPQDTw7hVJg_prtcBi3X+QfK8A@mail.gmail.com>
- <CACePvbUtbMyqvVtTa4AdyiTqHfSUekv1FzHOAKPaEDh6v-B4Lw@mail.gmail.com>
- <CAKEwX=MK-YxFNhmTB2j=LtKq+DLyPiMpPvAjTD2YBAAnYsaw3w@mail.gmail.com>
+	imf09.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=AckBpKC0;
+	spf=pass (imf09.hostedemail.com: domain of studyjinhuang@gmail.com designates 209.85.214.171 as permitted sender) smtp.mailfrom=studyjinhuang@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f1d18fbb98so15264685ad.3
+        for <linux-mm@kvack.org>; Thu, 10 Dec 2026 03:20:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796901603; x=1797506403; darn=kvack.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=jwdINQATbAc0jxUcr4fFI1IU2EyP0ohIgfMDyvM9kho=;
+        b=AckBpKC0hhPHa4oj7dqkzpXM4Q6kDS+ytLHjkc1hJXqgiijVyIYTmHGa/areGLMB1N
+         8bAhz9o9VwO6wm9Px3Blf0dJogYjQZmftXMsJ3c+1ta7By1y+vOgfkiNnyMKy4JDPXWs
+         qHoxWAckEi2da/zopClEkjLusitqdVfDXeGevlM643LxSepkUOOQ7jskgE92HBOfCnDm
+         W/JDIXK3hNUQDyV/ouu/2rSqrtLQdVVcmq5n1BpNgedCM+mUVzUpOMN7/rDq87HhyI+A
+         rbrtWqDDOQtvy4g/7DwgcUcRjiBKHIcnchGA32NJFl7ywm/ZLLUoKN/y7IiKFjtp0XL4
+         YHOA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796901603; x=1797506403;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=jwdINQATbAc0jxUcr4fFI1IU2EyP0ohIgfMDyvM9kho=;
+        b=oarL+hqhBMoVQcSEAK0vNLXt2ca/prJZothqHcI1yy+AOgZGND36WgSAMWvkeDmstE
+         UumIV0b6jLKsXuhOqE0sBjnSw+5wlToNgnJQEVrFZ7WtRxyn9kzYnM77HP3hQMyPZZAp
+         UEyIyOXah+A+0tvUB8imZyn7yG5NhjVLyk8Mh7sawwP083ZwrMwOEsU5CI17ZfViIwAf
+         PSPTdYYXLOokzDUYKvN6xb51EFYMeBowAmr8t2VM0V8VFvyinhAi4z0OXUaPGOyjA3Qn
+         u9xpIqY97RcUUP2ve2Dy+v48uoB94KwIBniPw3Cs+R9MnBNqJt+21h+rST/NgAaYhxiD
+         jMaw==
+X-Forwarded-Encrypted: i=1; AL+hErF+ay5SNi2m4vbIfarx/LiFL9/R/gKQWXoOsqg4lfxttSTCeR+mBQKzExziFJQs6+Qm6+cbSGAv7A==@kvack.org
+X-Gm-Message-State: AB4q+uGSVUWFSW/iDenbBUBM5QlaBrgNrKlEy5IFlqwtU3R0LYX4SHO1
+	1PO2+y5GjFpl+gHP3qFmyXJ8oGInpdlETrRVMxqP1wVNR2IemeCw164k
+X-Gm-Gg: AZFdTZcdEnOh0v45Y+BxgJSvWxa/StklqqCckhs8O2VmREpCSdn8pP+TUWGCGaGnbRR
+	U0HA+VZcqQgrLmddoMtKun/FwkTnf94v5XC9gS7JB0Ly1/q7BY07VCUPhUwZKkVi95VyuPEbrDO
+	4gXH8WQuRWjAhSGw+s0+cyQyUpcXjTF/P24hnWxgV90GY62PQ4FnhOt47jwEDZ02pJpDUXT8sgI
+	usqv03wtx9o1NkzLX9qxSNK8jCOIxUF+o9oQo0evIyHRDdg4y577Tl5/MZZ1dKWEJVSaTWj4rP2
+	iCSYgF3bfx/kdgBpkBgLk56CpSJJ8TVfI2bbqRhz8bxS6w7Ymrv1hfagr9tIHmo/8QcYYiYyBJ7
+	8driWA2y5DX1VPvdrtxjBjDMHZZORj1R0GGWa6CYJb9rMHF8P4G2BhU29TQPAfwpJIMOJ8amArz
+	vXwX96F0JxbR6Ikaja49U0J2w/qmiXHRhlmr40SPlGdqp4GZA2A54rLgM4ta1ECe3mi8JXi1YOk
+	ipg0f+iFfSqErnpHwfKt4yQ7UlCV4+eoBFtqFM5GafqieszxonOWE5YBUjHZU6NZc9It03sb9BV
+	cIm1u5rhzFCFdY6i3h3+GFZ9RZbubeFEUNcGtHSxFG4u
+X-Received: by 2002:a17:903:324d:b0:2ed:146c:cbbb with SMTP id d9443c01a7336-2f42c3ebb96mr58493695ad.17.1796901602622;
+        Thu, 10 Dec 2026 03:20:02 -0800 (PST)
+Received: from jin-INTEL.cs.utah.edu ([155.98.68.8])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c40effbsm38319525ad.72.2026.12.10.03.20.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 03:20:02 -0800 (PST)
+From: Jin Huang <studyjinhuang@gmail.com>
+To: Andrew Morton <akpm@linux-foundation.org>,
+	Muchun Song <muchun.song@linux.dev>,
+	Oscar Salvador <osalvador@kernel.org>
+Cc: David Hildenbrand <david@kernel.org>,
+	Hongbo Li <lihongbo22@huawei.com>,
+	Christian Brauner <brauner@kernel.org>,
+	linux-mm@kvack.org,
+	Jin Huang <studyjinhuang@gmail.com>,
+	Sashiko <sashiko-bot@kernel.org>,
+	stable@vger.kernel.org
+Subject: [PATCH] hugetlbfs: fix stale i_mode in hugetlbfs_destroy_inode tracepoint
+Date: Thu, 10 Dec 2026 04:19:50 -0700
+Message-ID: <20261210111950.852198-1-studyjinhuang@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAKEwX=MK-YxFNhmTB2j=LtKq+DLyPiMpPvAjTD2YBAAnYsaw3w@mail.gmail.com>
 X-Rspam-User:
 X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: B45FA1A001A
-X-Stat-Signature: t5tq8j9h5cr1k67bj7y18caeeueyt4no
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796900685-216997
-X-HE-Meta: U2FsdGVkX1/gvqCvICtBmMEeQiI3Uv16cdrRV2BjtPCkbYWUbaUb59Mid55ZMV7zZkXzlCz9gc77YngZNvXAG0vpeJ6/towtlqtPbwimV0kVj34zpriOvQJrLfLFewYQOUdemc0OnLDLnhpzDFvlZfJKTeKKNAW9EOalPXUljaUFta4oTj8i2pme0YPBTR6Uq84vKw8s1N2YNhuZ+LJBl1P5XTjuPYO65Fz6d4o7zxq7Tik7dVb4wWYVCNq8toeJAZJP7cJ2uFq0hTO9M9CXCF7Q7eZddjv8+N2TO2OKSPrhILsz8BvlnQ32D4il2+P/L0e4ZH9rA09hpS5PiEZ2Tzf2kT200NWt7GO/m7OwSAXlz1SNvoUvbE0KWZQxSZjiNAnoPY2182nKKK0vc91aGVb3/Q0QR3yiEX4c7FaY/KKsUjFlAI5iladGGlFWqzLpht/cTSMZnbgPd/TLntwCywanZXAsR+JNwKZ5ZUQg0/iAFGom4+nT3mnGsapsarBPQr3Jj52PcU37twG2PJaaRylRe6HsiWuqW3+U1iXk0iRghfinPuqPAqBx77gZ9H2HSceHV/+As+SR1tn6pfTOwWpHpZCRdjK2eg68u6azp64+LmyqpU57Mox49XoHlXG6RjZnc01FfRfi0PI3zltUEMuZViW7TvvClj94XU1cX1JhM/0QRCbHXVaY0AMlpvLATfyPQ6bmv4OE+vZP009dwF6SvmDX/50r5ogg330pSdlz1gHkQrnF6lAWl7y6u/UNRXsDzHsTmufYPry4IbeAUM0pgBbMwousufKBQhPcvOcUj86rcw077u5b9lJN3o724XaYGiEKWLzgFVnw7ZP2HjCY5ccbetmrqTbHTYpnAfxZw8tAJxGQWa4xek2ihmbNJFWX1JF1BFYs7xn85/7rY0OxwxiWtBfXlxfm8ySqI/Qp4BNst1VAasjA4uBmgyqEQZoeKGZVPS/tvb1cd8Y
- 5FuhZBe3
- TFf+5sDbOmIyQbemXNIg22d5+zU5Bsm/e8BQuT6xc8n/3KtlUk4zwN2HuWtPCFJfUa63/pzM1aJxXRku4n+1UTcsgibjlvNqO3wS1gfbyryS7KnKRNDNR6dmYWcYA1fctl2D/I6/nO0F56iO9QflTeiQu6QDQLTrzha7frb4xvq1XEf9MabNEg8uABtvaPl+S/JqsXSH+d3UpSzP7r+x+8+5RawdSbmYPZBl4MK/sM9vICOezMmVpuGX2TlS6D05TJHOMoLfFvB0NtcTLGln05Kka39fTOvu7K29Msccnz0Lf79jTtSN6IYYseL3E8GNGCgrS0AWQOPd4yO0RcCQDh+zsQ2xWxYauq6f5JXXaEp5FfJdNTJ2s+yI6EcD871xTT1eoJYB55moMc1UiOXO5awarySy6b8g1Db+p661YhqVZkgTRcmnOvDuVfLw8Bf6FU50IjrM9RnYQN5Ooco7QZj5XGDs+hpGiw9vpu8e+6f+ub22Rxg1HVr6dLuSK8Jzmjb8zO48klnMc0Qlf3os3Y3HOt8eP7YRDNflEDtrXf7HZW4jNC1AI4WLkSy8AWUXzvTEkHmI3l5ALSzR3zYUIVGc5/aJvgapIL+l491hI3++zGwyHDNYoRnM2hg==
+X-Rspamd-Queue-Id: E380514000A
+X-Stat-Signature: s9b5jxitp8d667m8mzxc4emf64nsxh7n
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796901603-448642
+X-HE-Meta: U2FsdGVkX1/YN9hOMz8BtQ2tG5JMXCDuxrtMQuo92wXj4QGH3MppdRCcHILTOoT7p3HjIjMo61A2W3NSbtzmgnjhKVOxwd83Nf2RqhD1xAbcKnynZO3RFFnmwQr6ckdbqnH9jdMYiAjEe2+QU+UXiW7YBr517EGCL9L8WUqWRmmhTiK4eIxZvhm4Vpk5LysVwiEKilORK2xeGANiubr1Ad4vfzObmZ7DvUR2xIKXz749BU+c4XtQ8C+Stk1ZfOIFvUy3YKWJvPVH4y3BJee73YwARqsXYt2FhcMpzkPRzAwSwl2r3SAvvZd7zJjcaf/oln89JX8KLv5IbajxhG88nqyM6d55apNv0EFn/2QxvnE/FVn08rWEcGsSDrUJ25G3q4Fnoj+1rgqMVGAKanNKa/T2S7qsADErFrFZFKfGqOanfwhO0HsgFLakrcWHJUe3r0nwvlwlQJH5whN/wJOeA6IIEyhMGk5W1BNEogdlpwPsSfIooWtL4duEByQJ9sRGDTtT/35ScgUfwMA2hCHWDssETWP7gDHumxzNEsGw+p8BeBMVa7v9zsBrMjDuPRUgzWXXHngrnjxsbNb1gGRcjyOYbLBlMTpcJFVrF1PGjNC09rZS+l+Wurp2ROn0qCb5x4bpQBdEFBywWE4OBpIvE1vZS9/7Yh2DmJXFaGweKGXBjvsHARvw27LnEBbJNNbpd+AxHnysNwBj1PnPS3haQ3VgOFLgbODaUXzhrJGhAFFXjtSAQxJ02bZEch1NEiOtNyFHv0Ur4HMmSmlG5QYC3jX5of9DqagZmvDaO2s7zucJKmgVd1cdvscvk1e3sJeia6ybymfRSvGoa8VHzHwPXR0//Qy4tEJuaCDZ3q4+Yh3+rno/PFAY4WXU/3d98oUfs8vDUjTGCvXJ2Y/XjUC8OCqXR3LhIuaf15h4cGW949gvcvkJwnalJwWBcYFC2389QTaUBYS+9L23AnE2s5+
+ tOFbtEXH
+ 236AQsHKqiEwY4k7ibvALeAFV7SI837qlTI+Fb6NL3XwaPunIJCKtd0I8eff+ooZ3hx6eziw9Gv0a0/5ZU03MXJKijtI7ic06OhnnW5+Jifqk4X1vFf64AxYjInieiNwkwSsaDC6gTBo4SmPkB9jXRcrGKlyo1gVVq3tm+QZZGRCtO63T6gQ6vbygIUkwVEZ1kBe8hCYiEF91wdiskp9FwiS0RT+o0pfYL4go4D4103PqR/RGFhquVkxwhZz40gWzZkabtbHi8MO13nBwZC0cmzwAY2dHi/SsRp683iLxKzU8jy1RtXWTAMWXEVSLlL5PkcSZp63q4yIjkCUuohh6yNQssCp9FkTLiWIHBdCWDw8MpKcu0qu2YlRoho0aOfIZ2VxfuvAvnJkBfK5yVt5ZI8/Bkq5Mg6AP8+rXsObX/jpACQ6Zx2OL2uFYOFvvtL2UaECsfqJ0PjplnD+YvJu4PGfVx6LP28Ybm1HLRe/iH+H3zNdRtKWuLj5PwjBTF9uX3UX/3MvsdJgd8NNsSkO4VDcTHhcTFY06J5PVWWW/azYUJyAUS2eC7E8TtKJXMBtKdetvD3ZqJwHqxUiytZEwnMGjuDeaeKdWTphYui+Aq3JWhU9qugc00b630nKqOTp1rubYEkN2mEt4uOkt751O5dOkmTbR/0LzC9e3Xl+LhvlZVhjVAAyrCWgIZ9NpTtFurTB/xTpDAK5Q+xOqS/Jku1JwhhTgmV9jv6xE
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -131,131 +127,63 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Nhat,
+If security_inode_alloc() fails in inode_init_always(), e.g. because
+the LSM inode blob cannot be allocated, alloc_inode() passes the inode
+straight to ->destroy_inode().  hugetlbfs_destroy_inode() then emits
+the hugetlbfs_destroy_inode event, which records i_mode, but nothing
+has set i_mode yet: hugetlbfs_get_inode() sets it only after
+new_inode() returns, and inode_init_always() does not reset it.  The
+event thus reports the mode of the hugetlbfs inode that last used the
+slab object, next to ino 0:
 
-On 12/04/26 at 11:58am, Nhat Pham wrote:
-> On Wed, Dec 2, 2026 at 5:47 PM Chris Li <chrisl@kernel.org> wrote:
-> >
-> >
-> > First of all, I want to apologize for the spamming created by the
-> > repeated event invite. Bad idea. Never again.
-> >
-> > For tomorrow's discussion agenda:
-> >
-> > Chris & Kairui: SEE principle:
-> > 1) Simple: Keep things as simple as possible
-> > 2) Enablement: Enable and serve more real-world use cases.
-> > 3) Efficient: If everything else is equal, faster execution and lower
-> > memory usage are better.
-> 
-> Hi folks, thanks for showing up yesterday, and thanks Chris for hosting.
-> 
-> Regarding our resolution yesterday to come up with a list of core
-> usecases and feature - I'll reach out to Baoquan to see if we can
-> build a consensus on the core set of features first, or at least the
-> non-controversial ones :)
+  hugetlbfs_destroy_inode: dev 0,62 ino 0 mode 0100751 size 0 nlink 1 ...
 
+Zero i_mode in hugetlbfs_alloc_inode(), as xfs_inode_alloc() does.
 
-I am glad you say so and agree to collaborate. I am waiting for your
-message on the proposal this week, hope you didn't go off on vacation
-for Christmas.
+Fixes: 014ad7c42a69 ("hugetlbfs: use tracepoints in hugetlbfs functions.")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/bug/linux-e475efcf-eddb-4811-8c0f-aa346aae02fc
+Cc: stable@vger.kernel.org
+Signed-off-by: Jin Huang <studyjinhuang@gmail.com>
+---
 
-(TL,DR)
+Reproduced on 07aa4b02beee without kernel changes (x86_64 virtme-ng
+guest, Landlock enabled, slab_nomerge): after hugetlbfs inodes of mode
+0751 are freed, failslab fails the next lsm_inode_cache allocation of
+the test task (cache-filter, task-filter, ignore-gfp-wait=N), so the
+following file creation fails with ENOSPC.  The event reported
+"ino 0 mode 0100751" without this patch and "ino 0 mode 00" with it.
+The normal create/remove path still records the right modes, and the
+hugetlb mm selftests and the memfd hugetlbfs tests pass.
 
-While waiting, I spent half day to adjust the xswap interface as vswap,
-retesting the whole series. Because you said that's very important to you.
-As I's said always, adjusting interface is quite easy, now xswap is
-created at boot and kept always, and it's 8PB big.
+On this path the event also records stale seals.  "hugetlbfs: zero all
+hugetlbfs-specific fields of new inodes" [1], now in mm-unstable, fixes
+those but leaves i_mode stale.  Both patches add a line at the same spot
+in hugetlbfs_alloc_inode(); with both lines kept, the same test on
+mm-unstable reports "ino 0 mode 00 ... seals 0".
 
-As David suggested, we two will work together, so I reset some patches
-credit to you as author including foundation (phase I), writeback (phase II).
-I believe nobody knows xswap/vswap better than we do currently. Any issue
-reported to you or me later via patch contact, we can take care of it. By
-the way, I set all charging patches author to you, and I own zswap removing
-xarray part (phase IV), you can also take phase IV over since you are
-zswap maintainer, I believe you can handle it better.
+[1] https://lore.kernel.org/20261208-hugetlb_fixes_2-v3-22-c58829b0625c@kernel.org
 
-About size tuning interface, I own it now, we can discuss later. For
-turning xswap/vswap on/off, I still suggest adding one knob for now.
-Because it's new feature and not so stable, porting it to distros or
-production environment may risk. With a knob to turn it off when serious
-issue emerged and change to take the normal swap device, that will be
-more helpful. And back porting it to my company's distros is my plan.
-But w/o a knob, either I have to stop until one year or two years later
-xswap/vswap become stable enough, or I need add distros ONLY patches to
-add the knob.
+Tool use: the analysis of the report, the fix, this changelog and the
+tests above were done with an AI coding assistant (Claude Opus 5.5 in
+Claude Code).
 
-In last meeting, you asked me in what condition you can win. In fact, what
-I want to say is that I've never thought of a total win. Community collaboration
-isn't a zero-sum game, where someone wins everything or loses everything.
-It can be a double win. The approach I've always offered is win-win: I provide
-the foundation which is the phase I, and you do the writeback afterward, phase II
-and III. As for removing xarray from zswap, we can discuss who does it. Right
-now what I have in mind is that we can work on each stage together. The
-foundation can be changed to your interface, name can be discussed. I am
-totally open minded. I never want you to lose, whenever you contact me to 
-talk about collaboration, this is my plan. I don't want to own this
-alone, we can work together to make it, it belongs to community. There
-are a lot of tasks in front of us, swap tier, swap ops adding, etc, etc.
+ fs/hugetlbfs/inode.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-Please feel free to send me message privately or publicly, I will be on
-standby. If you agree with my proposal, we can start now. You choose to
-take over which stage of patches to post. I have no other plan in kernel
-for now, if you do go off on vacation, please let me know. 
-
-Below is the patch list you and me own just for your and your team's
-reference, the v9 code can be found at below. As you can see, except of
-three VM_SPARSE related patches, I leave some trivial patches and phase
-IV to myself.
-
-https://github.com/baoquan-he/linux.git xswap-v9
-
-Baoquan He (21):
-  mm/vmalloc: support vmalloc-backed VM_SPARSE areas
-  mm, swap: refactor free_swap_cluster_info to take swap_info_struct
-  mm, swap: use a VM_SPARSE cluster array for xswap devices
-  mm, swap: let the command line set the xswap device size
-  mm, swap: add CONFIG_XSWAP_DEFAULT_MAX
-  mm, swap: add xswap grow trigger on cluster allocation
-  mm, swap: add debugfs counters for xswap
-  mm, swap: prepare the folio-less allocation path for xswap
-  mm, swap: drop swap_folio_sector()
-  mm, swap: drop a stale xswap physical slot range before reallocating
-  mm, swap: publish the xswap backend owner before its reverse map
-  mm, swap: skip a NOFS backend for xswap physical writeback
-  mm, swap: pass the folio order through the swap slot allocator
-  mm, swap: allocate a multi-slot range without a folio
-  mm, swap: pass the folio order to the xswap physical backend
-  mm, swap: keep a per-cluster backend record for every swap device
-  mm, swap: encode the per-slot backend record
-  mm, swap: add accessors for the backend record
-  mm, zswap: index entries in the swap device's backend table
-  mm, swap: release a range of backend handles at once
-  mm, swap: only run the xswap backend hooks on xswap devices
-
-Nhat Pham (22):
-  mm: xswap support for zswap
-  mm, swap: widen swap_info_struct max/pages to unsigned long
-  mm, swap: create the xswap device at boot
-  mm, swap: do not give an xswap slot to a cgroup that cannot zswap
-  mm, swap: prepare the swap IO path for xswap backends
-  mm, swap: tag a swap table entry with its owning xswap entry
-  mm, swap: add a physical backend for xswap slots
-  mm, swap: support swapoff of an xswap physical backend
-  mm, swap: use the xswap physical backend
-  mm, swap: fall back to disk when zswap refuses an xswap page
-  mm, swap: reclaim physical slots backing cache-only xswap entries
-  mm, swap: enable large xswap folios with a contiguous physical slot
-    range
-  mm, swap: enable THP swapin for xswap entries
-  mm, swap: split the swap memcg charge helpers
-  mm, swap: do not charge zswap-backed xswap entries
-  mm, swap: charge an xswap entry when it gets physical backing
-  mm, swap: don't gate xswap on the physical swap free count
-  mm, swap: do not retake the cluster lock when uncharging an xswap slot
-  mm, swap: uncharge an xswap backend where its record is cleared
-  mm, swap: account xswap backends for cgroup v1
-  mm, swap: drop a refused xswap backend slot range directly
-  mm, swap: route xswap by the zswap eligibility without flushing
+diff --git a/fs/hugetlbfs/inode.c b/fs/hugetlbfs/inode.c
+index f83c85caf874..7425aa662390 100644
+--- a/fs/hugetlbfs/inode.c
++++ b/fs/hugetlbfs/inode.c
+@@ -1194,6 +1194,7 @@ static struct inode *hugetlbfs_alloc_inode(struct super_block *sb)
+ 		hugetlbfs_inc_free_inodes(sbinfo);
+ 		return NULL;
+ 	}
++	p->vfs_inode.i_mode = 0;
+ 	return &p->vfs_inode;
+ }
+ 
+-- 
+2.43.0
 
 
