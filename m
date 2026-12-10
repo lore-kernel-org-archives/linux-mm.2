@@ -1,150 +1,141 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8BEEF606A32F
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 20:46:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4642D606A6AD
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 21:04:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jfGp6lEd
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=lrfMG+CC
 Received: by kanga.kvack.org (Postfix)
-	id 495EA6B0967; Thu, 10 Dec 2026 15:46:54 -0500 (EST)
+	id 2EB316B096A; Thu, 10 Dec 2026 16:04:41 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 446C96B0969; Thu, 10 Dec 2026 15:46:54 -0500 (EST)
+	id 29BCC6B096B; Thu, 10 Dec 2026 16:04:41 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 3352D6B096A; Thu, 10 Dec 2026 15:46:54 -0500 (EST)
+	id 18BA26B096C; Thu, 10 Dec 2026 16:04:41 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 0FC0C6B0967
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 15:46:54 -0500 (EST)
-Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 8A1A3A08A8
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 20:46:53 +0000 (UTC)
-X-FDA: 85529257506.28.8D6C0EF
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf02.hostedemail.com (Postfix) with ESMTP id B334680015
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 20:46:51 +0000 (UTC)
-Authentication-Results: imf02.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=jfGp6lEd;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf02.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id E371C6B096A
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 16:04:40 -0500 (EST)
+Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 5A31C8087D
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 21:04:40 +0000 (UTC)
+X-FDA: 85529302320.09.946CF91
+Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com [210.118.77.11])
+	by imf04.hostedemail.com (Postfix) with ESMTP id 456714000F
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 21:04:37 +0000 (UTC)
+Authentication-Results: imf04.hostedemail.com;
+	dkim=pass header.d=samsung.com header.s=mail20170921 header.b=lrfMG+CC;
+	dmarc=pass (policy=none) header.from=samsung.com;
+	spf=pass (imf04.hostedemail.com: domain of m.wilczynski@samsung.com designates 210.118.77.11 as permitted sender) smtp.mailfrom=m.wilczynski@samsung.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796935611;
-	b=YSGffPfht3EiDt4Joy2idlVs61T+1rH6YDcMJIE07h3SQcDIDC6iv/9pjl9W4u2Y581PzX
-	UwGp/Hi7EdctBcD0HFvdOfa7evDTynky+D9bgyPC7KM10zyLNblnTWxtPkV4uEtdSKtm3i
-	0K6pVvEpFjeLEECccRVqwy15T8dfM8E=
+	t=1796936678;
+	b=ewaX7oFgC3ZuWc5nLw2zmGBGZK19lzLlRbZIzAmzox2Bv8TfN9cOI6Mak3FGf3eXT5DoIq
+	X5KDeTso3nZaaLh5ouHKV7NwI62cFPFqGNthRkthmSeW6r00dAD/8aIHr1TegAyq40SH5a
+	GjgkNxTyIE/GquN8PtAIMGRcBA/A7NI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796935611;
+	s=arc-20220608; t=1796936678;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=AaOECcparZg4aP9x4cpup5+hHDhjA7W1HGk7VleRsq0=;
-	b=364K1tsxn8jJqDqVax2LtUYNXD+JtBbDNQTJmKXgg/Pb6PKR8Y1nHxQokyaUw3aezmw1pG
-	Vgg2Qf49br+ZdVVcbJolSnVCZDl6H/hfKCg3v//4Z20vcdI02k7me3JpFs7ksvBMR/RiD+
-	c2Nr1Us/AquchKCsjtLVTs13JxVSxic=
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:references:dkim-signature;
+	bh=6FSQkmHx/f9F6xqbFM3xRSGtrJxzmXf8GGyRTviIW2E=;
+	b=gK46cjNK2Lg/SWv0s050avZNk3DYwU4mWoC5p5Uy2Z6cuvxgx42XeR6cDLURbTgfYZomAZ
+	hGzAw5t2EI8wWBvkqqf6rdSNWL7S0ruD+HCm6VUSIlLsIxBap/SifBnedIjkruWBKDhom2
+	pZdb/fQlWUsBesMEJw/t62EjGDnjhOY=
 ARC-Authentication-Results: i=1;
-	imf02.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=jfGp6lEd;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf02.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 2B60060CB7;
-	Thu, 10 Dec 2026 20:46:51 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FA871F0092B;
-	Thu, 10 Dec 2026 20:46:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796935610;
-	bh=AaOECcparZg4aP9x4cpup5+hHDhjA7W1HGk7VleRsq0=;
-	h=Date:Subject:From:To:Cc:References:In-Reply-To;
-	b=jfGp6lEdJQMg5G9Bk7Ex7vLLj2g0Ehs27eSqbZ3XkGCSUT6YZhp7OE/2rBqaJfkw0
-	 +84KvB+wiVzVbG+jNGnITiTR+bg3z0f/sBkl2rGL04OJkGoFIeTffgGNGk+HgM4N4I
-	 WjFnJc7uRmFA3kzgQh8Ujuh0jWun6okV2LuDKT23rXSnybrTxFzGbvwFPCd28tQNfD
-	 TxV/3//mk4gRV4HjQkNvQv/2ClAeFYDh9B8XT+ADmfmF/6jGSx2zssjJojKpCZoFmk
-	 kOug7bS0lmhvpHQ+sJmYpO630f85I/6ce6V8waePSKx03eVI1bTGYV429f4fC6cqXC
-	 lspCHE8Me+8qw==
-Message-ID: <db4fb115-188a-4c7b-8603-7f9892703694@kernel.org>
-Date: Thu, 10 Dec 2026 21:46:43 +0100
+	imf04.hostedemail.com;
+	dkim=pass header.d=samsung.com header.s=mail20170921 header.b=lrfMG+CC;
+	dmarc=pass (policy=none) header.from=samsung.com;
+	spf=pass (imf04.hostedemail.com: domain of m.wilczynski@samsung.com designates 210.118.77.11 as permitted sender) smtp.mailfrom=m.wilczynski@samsung.com
+Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
+	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261210210434euoutp01faeb42a03abe4e462db5aee13e5e885d~wAGKhIRja2042420424euoutp01G;
+	Thu, 10 Dec 2026 21:04:34 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261210210434euoutp01faeb42a03abe4e462db5aee13e5e885d~wAGKhIRja2042420424euoutp01G
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1796936674;
+	bh=6FSQkmHx/f9F6xqbFM3xRSGtrJxzmXf8GGyRTviIW2E=;
+	h=From:Subject:Date:To:Cc:References:From;
+	b=lrfMG+CC4omVEjoYkYKYrn6EHLT4UvFO8AU/XRZxUrPB8/HgDQLy3xZOrCXySAzJW
+	 jSJlProW7Bu7vQow4TwCFQSxrjqs4uPYGOdIeQoKlivJAUCD6tVwkFLIOkpR/Mezlp
+	 rgv9ma4GmbrFQrwJEGHidU+ctAssmV0bRb4FrW0I=
+Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
+	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
+	20261210210434eucas1p1e165b4d5f8128a98ec8fdf044fc54af3~wAGKEMc263131631316eucas1p1x;
+	Thu, 10 Dec 2026 21:04:34 +0000 (GMT)
+Received: from AMDC4942.eu.corp.samsungelectronics.net (unknown
+	[106.210.136.40]) by eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
+	20261210210432eusmtip20060814481279b2c7f015f5a4a4113ac~wAGIDbhsc2245122451eusmtip2h;
+	Thu, 10 Dec 2026 21:04:32 +0000 (GMT)
+From: Michal Wilczynski <m.wilczynski@samsung.com>
+Subject: [PATCH v4 00/18] lib/lz4: stop forking upstream LZ4, vendor it
+ instead
+Date: Thu, 10 Dec 2026 22:04:24 +0100
+Message-Id: <20261210-lz4-vendor-upstream-v4-0-3e06db958eee@samsung.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC] mm/truncate: handle large folios in
- pagecache_isize_extended()
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-To: Jan Kara <jack@suse.cz>, sashiko-reviews@lists.linux.dev
-Cc: Namjae Jeon <linkinjeon@kernel.org>, Sungjong Seo
- <sj1557.seo@samsung.com>, Yuezhang Mo <yuezhang.mo@sony.com>,
- David Howells <dhowells@redhat.com>, Paulo Alcantara <pc@manguebit.org>,
- "Matthew Wilcox (Oracle)" <willy@infradead.org>,
- Andrew Morton <akpm@linux-foundation.org>,
- "Darrick J. Wong" <djwong@kernel.org>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- Shakeel Butt <shakeel.butt@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
- Zi Yan <ziy@nvidia.com>, Lorenzo Stoakes <ljs@kernel.org>,
- Dev Jain <dev.jain@arm.com>, exfat@lists.linux.dev, linux-mm@kvack.org,
- Chris Mason <mason@kernel.org>
-References: <20261208-isize_extended-v1-1-53c546980e16@kernel.org>
- <sashiko-outbox-258359@kernel.org>
- <cnofr2t73j2gcqvxy6xdr6kxntveor6gskrp6o3wfglmapvwd3@b4srihynhybn>
- <3948a713-a66c-4b88-a748-b0062bfa05ce@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- xsFNBFXLn5EBEAC+zYvAFJxCBY9Tr1xZgcESmxVNI/0ffzE/ZQOiHJl6mGkmA1R7/uUpiCjJ
- dBrn+lhhOYjjNefFQou6478faXE6o2AhmebqT4KiQoUQFV4R7y1KMEKoSyy8hQaK1umALTdL
- QZLQMzNE74ap+GDK0wnacPQFpcG1AE9RMq3aeErY5tujekBS32jfC/7AnH7I0v1v1TbbK3Gp
- XNeiN4QroO+5qaSr0ID2sz5jtBLRb15RMre27E1ImpaIv2Jw8NJgW0k/D1RyKCwaTsgRdwuK
- Kx/Y91XuSBdz0uOyU/S8kM1+ag0wvsGlpBVxRR/xw/E8M7TEwuCZQArqqTCmkG6HGcXFT0V9
- PXFNNgV5jXMQRwU0O/ztJIQqsE5LsUomE//bLwzj9IVsaQpKDqW6TAPjcdBDPLHvriq7kGjt
- WhVhdl0qEYB8lkBEU7V2Yb+SYhmhpDrti9Fq1EsmhiHSkxJcGREoMK/63r9WLZYI3+4W2rAc
- UucZa4OT27U5ZISjNg3Ev0rxU5UH2/pT4wJCfxwocmqaRr6UYmrtZmND89X0KigoFD/XSeVv
- jwBRNjPAubK9/k5NoRrYqztM9W6sJqrH8+UWZ1Idd/DdmogJh0gNC0+N42Za9yBRURfIdKSb
- B3JfpUqcWwE7vUaYrHG1nw54pLUoPG6sAA7Mehl3nd4pZUALHwARAQABzS5EYXZpZCBIaWxk
- ZW5icmFuZCAoQ3VycmVudCkgPGRhdmlkQGtlcm5lbC5vcmc+wsGQBBMBCAA6AhsDBQkmWAik
- AgsJBBUKCQgCFgICHgUCF4AWIQQb2cqtc1xMOkYN/MpN3hD3AP+DWgUCaYJt/AIZAQAKCRBN
- 3hD3AP+DWriiD/9BLGEKG+N8L2AXhikJg6YmXom9ytRwPqDgpHpVg2xdhopoWdMRXjzOrIKD
- g4LSnFaKneQD0hZhoArEeamG5tyo32xoRsPwkbpIzL0OKSZ8G6mVbFGpjmyDLQCAxteXCLXz
- ZI0VbsuJKelYnKcXWOIndOrNRvE5eoOfTt2XfBnAapxMYY2IsV+qaUXlO63GgfIOg8RBaj7x
- 3NxkI3rV0SHhI4GU9K6jCvGghxeS1QX6L/XI9mfAYaIwGy5B68kF26piAVYv/QZDEVIpo3t7
- /fjSpxKT8plJH6rhhR0epy8dWRHk3qT5tk2P85twasdloWtkMZ7FsCJRKWscm1BLpsDn6EQ4
- jeMHECiY9kGKKi8dQpv3FRyo2QApZ49NNDbwcR0ZndK0XFo15iH708H5Qja/8TuXCwnPWAcJ
- DQoNIDFyaxe26Rx3ZwUkRALa3iPcVjE0//TrQ4KnFf+lMBSrS33xDDBfevW9+Dk6IISmDH1R
- HFq2jpkN+FX/PE8eVhV68B2DsAPZ5rUwyCKUXPTJ/irrCCmAAb5Jpv11S7hUSpqtM/6oVESC
- 3z/7CzrVtRODzLtNgV4r5EI+wAv/3PgJLlMwgJM90Fb3CB2IgbxhjvmB1WNdvXACVydx55V7
- LPPKodSTF29rlnQAf9HLgCphuuSrrPn5VQDaYZl4N/7zc2wcWM7BTQRVy5+RARAA59fefSDR
- 9nMGCb9LbMX+TFAoIQo/wgP5XPyzLYakO+94GrgfZjfhdaxPXMsl2+o8jhp/hlIzG56taNdt
- VZtPp3ih1AgbR8rHgXw1xwOpuAd5lE1qNd54ndHuADO9a9A0vPimIes78Hi1/yy+ZEEvRkHk
- /kDa6F3AtTc1m4rbbOk2fiKzzsE9YXweFjQvl9p+AMw6qd/iC4lUk9g0+FQXNdRs+o4o6Qvy
- iOQJfGQ4UcBuOy1IrkJrd8qq5jet1fcM2j4QvsW8CLDWZS1L7kZ5gT5EycMKxUWb8LuRjxzZ
- 3QY1aQH2kkzn6acigU3HLtgFyV1gBNV44ehjgvJpRY2cC8VhanTx0dZ9mj1YKIky5N+C0f21
- zvntBqcxV0+3p8MrxRRcgEtDZNav+xAoT3G0W4SahAaUTWXpsZoOecwtxi74CyneQNPTDjNg
- azHmvpdBVEfj7k3p4dmJp5i0U66Onmf6mMFpArvBRSMOKU9DlAzMi4IvhiNWjKVaIE2Se9BY
- FdKVAJaZq85P2y20ZBd08ILnKcj7XKZkLU5FkoA0udEBvQ0f9QLNyyy3DZMCQWcwRuj1m73D
- sq8DEFBdZ5eEkj1dCyx+t/ga6x2rHyc8Sl86oK1tvAkwBNsfKou3v+jP/l14a7DGBvrmlYjO
- 59o3t6inu6H7pt7OL6u6BQj7DoMAEQEAAcLBfAQYAQgAJgIbDBYhBBvZyq1zXEw6Rg38yk3e
- EPcA/4NaBQJonNqrBQkmWAihAAoJEE3eEPcA/4NaKtMQALAJ8PzprBEXbXcEXwDKQu+P/vts
- IfUb1UNMfMV76BicGa5NCZnJNQASDP/+bFg6O3gx5NbhHHPeaWz/VxlOmYHokHodOvtL0WCC
- 8A5PEP8tOk6029Z+J+xUcMrJClNVFpzVvOpb1lCbhjwAV465Hy+NUSbbUiRxdzNQtLtgZzOV
- Zw7jxUCs4UUZLQTCuBpFgb15bBxYZ/BL9MbzxPxvfUQIPbnzQMcqtpUs21CMK2PdfCh5c4gS
- sDci6D5/ZIBw94UQWmGpM/O1ilGXde2ZzzGYl64glmccD8e87OnEgKnH3FbnJnT4iJchtSvx
- yJNi1+t0+qDti4m88+/9IuPqCKb6Stl+s2dnLtJNrjXBGJtsQG/sRpqsJz5x1/2nPJSRMsx9
- 5YfqbdrJSOFXDzZ8/r82HgQEtUvlSXNaXCa95ez0UkOG7+bDm2b3s0XahBQeLVCH0mw3RAQg
- r7xDAYKIrAwfHHmMTnBQDPJwVqxJjVNr7yBic4yfzVWGCGNE4DnOW0vcIeoyhy9vnIa3w1uZ
- 3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
- CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
- qIws/H2t
-In-Reply-To: <3948a713-a66c-4b88-a748-b0062bfa05ce@kernel.org>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIANgTG2sC/23O2wrCMAwG4FcZvbbSdnUernwP8aKHxBXcOtqtq
+	GPvbh2ioLsJ/CH5kpFECA4iORQjCZBcdL7NQa4KYmrVXoA6mzMRTFRszyS9PiRN0Fof6NDFPoB
+	qqNRG5AHLEA3Jm10AdLdZPZ1zrl3sfbjPRxJ/dd+e2Cx6iVNGudkiahDcSH2MqolDe1kb35CXm
+	MRH4ZxVy4rICgCTpkRmt9b8K+VXyWVZKbOiNqVGVDuB+ueXaZqeqYBBNEQBAAA=
+X-Change-ID: 20260904-lz4-vendor-upstream-4bc2202d0ffc
+To: Michal Wilczynski <m.wilczynski@samsung.com>,  Nathan Chancellor
+	<nathan@kernel.org>,  Nick Desaulniers <ndesaulniers@google.com>,  Bill
+	Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>,  Richard
+	Henderson <richard.henderson@linaro.org>,  Matt Turner <mattst88@gmail.com>,
+	Magnus Lindholm <linmag7@gmail.com>,  Russell King <linux@armlinux.org.uk>, 
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,  "James E.J. Bottomley"
+	<James.Bottomley@HansenPartnership.com>,  Helge Deller <deller@gmx.de>,
+	Heiko Carstens <hca@linux.ibm.com>,  Vasily Gorbik <gor@linux.ibm.com>, 
+	Alexander Gordeev <agordeev@linux.ibm.com>,  Christian Borntraeger
+	<borntraeger@linux.ibm.com>,  Sven Schnelle <svens@linux.ibm.com>, Thomas
+	Gleixner <tglx@kernel.org>,  Ingo Molnar <mingo@redhat.com>, Borislav Petkov
+	<bp@alien8.de>,  Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
+	"H. Peter Anvin" <hpa@zytor.com>, Minchan Kim <minchan@kernel.org>,  Sergey
+	Senozhatsky <senozhatsky@chromium.org>, Jens Axboe <axboe@kernel.dk>, 
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
+	linux-alpha@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-mips@vger.kernel.org, linux-parisc@vger.kernel.org, 
+	linux-s390@vger.kernel.org, linux-block@vger.kernel.org,  Yann Collet
+	<yann.collet.73@gmail.com>, Nick Terrell <terrelln@meta.com>,  Gao Xiang
+	<xiang@kernel.org>, Juhyung Park <qkrwngud825@gmail.com>,  Chao Yu
+	<chao@kernel.org>, Jaegeuk Kim <jaegeuk@kernel.org>,  Eric Biggers
+	<ebiggers@kernel.org>,  Herbert Xu <herbert@gondor.apana.org.au>,  David
+	Laight <david.laight.linux@gmail.com>,  Sungguk <sungguk.na@samsung.com>,
+	Jaehoon Chung <jh80.chung@samsung.com>,  Marek Szyprowski
+	<m.szyprowski@samsung.com>, linux-erofs@lists.ozlabs.org, 
+	linux-f2fs-devel@lists.sourceforge.net, linux-crypto@vger.kernel.org, 
+	linux-mm@kvack.org, linux-doc@vger.kernel.org,  Jonathan Corbet
+	<corbet@lwn.net>, "S. Biplab Raut" <Biplab.Raut@amd.com>
+X-Mailer: b4 0.15-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=20729;
+	i=m.wilczynski@samsung.com; h=from:subject:message-id;
+	bh=57NA9XORqhm8ICDis2hMbcP9d+ZkkjrZkKBzfoMxXsA=;
+	b=owGbwMvMwCGWumv6zndzRCIZT6slMWRLC9++fLLcfbdAVvUhd965G8su7ma5Lxs598OV5OyNv
+	0r+FvnIdZSyMIhxMMiKKbKc3RhtJPmP4Wn58ce/YOawMoEMYeDiFICJRDgxMrS1mCwKNNZ6125y
+	snB+j/B03nSPVqvAyTZrfK/Hp9zKncXwPzC284uiwqFQxb2pXwzPd25u+7ExyzlSMOnGlFhmlbd
+	nmAE=
+X-Developer-Key: i=m.wilczynski@samsung.com; a=openpgp;
+	fpr=CDB15B3219FE00E577C7E3FA65BA97B9EE9C1459
+X-CMS-MailID: 20261210210434eucas1p1e165b4d5f8128a98ec8fdf044fc54af3
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-RootMTR: 20261210210434eucas1p1e165b4d5f8128a98ec8fdf044fc54af3
+X-EPHeader: CA
+X-CMS-RootMailID: 20261210210434eucas1p1e165b4d5f8128a98ec8fdf044fc54af3
+References: <CGME20261210210434eucas1p1e165b4d5f8128a98ec8fdf044fc54af3@eucas1p1.samsung.com>
 X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Spam-Status: No, score=-8.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: k4d63taankdx93yw1bnpzx5k1wubhnqb
-X-Rspamd-Queue-Id: B334680015
-X-HE-Tag: 1796935611-883158
-X-HE-Meta: U2FsdGVkX1/MPChzxHQxfbPrv3Adocxa3QTkSbWXXt5o65r5DnwTN77PFDD9d3PVPfOsD7lzX8sDOUmToLQfzm/eF3c92hj129UnNZexz0sEKQdEytHyIThOYDPIPUnHCZjl3dhAPlCkU/YMHmFGw8c/feks7wFkc9xMw1xyRLo9DgOK+6tixrUa3DCHtjPtYupJ3+UjRJCT3RgaU5k1CA1uH8EqKUSuM5cWPZIKpRGlpPWEoVV8DXqTa/4kdzsddg5ZOplM4Hn1wXRtWOUOgg8VU9HmD0RtYX2BB3cIQKBH3WvUrYUuJGW4HyawM6A0WSwGD9jG+AZ8PPqrSlidxFuib5amUblWW/TwrayxO8XI1t94ZD4LW98iltscknVfY7vHijvXavm1nkNw5cHB6qtYIrpwCQFq80MOR1O585+i2gA8KE+rpZOPWkWjdSQc+/39I7c444aNmgwKgizuFRrxEJiC6SoXnhCV9A4PaKx3byUJxstcMmmN3rET1sxZxmkdRDE8KjgUGWuRoZdB0grxHh7CLYD+ZyBlzNOHA7R0i7/90qy0Uaw2yVfd8j508o6Le2h/8KujKRO+/2JgowXXwltW65gx+VyXSjF7EomP5WlIC79xrOC8XB5vRIls/f3P6u9P/7cCYC139rgmtUktjDtgcVdke7hdlEMFlld4+dZ7GF9cZp5mSVfrLxXl3d6PzlvS8kFUBR8F00xCS37R2ynrmUHyyMkHs6b2yb38vWEtWpvlfZXTYagqv/QdOOVHu4qJBYzIhiOcd5ecs/Fh+vfKYwXxpHoJWibsk2WvNg8SmdAcdg18EQ8OoqiLvq4L6h8P13HnP4BZ6B26w7MQXqZVj1/5id/L6XpasZ/z1hFzIMHZTCLzMO1Ph2X+CzL7pBMgPBvRW1QMuCjKbEJMK4CNcpcz03+cyw6c8avFhDbt3imdims8HqxuJjAP+pgWfn4eGSRELmjk6gq
- k+PcvxBi
- j+aymc2oZ4nqG20m3+o0GVTNzzYTFNrr0aU3oFZNMI5SuDOA4Br2NMpEDTuZNSAXZdF3Dv6LwimHAm4UuaVQZdNv69qdPd90Eb1wxcxMO7TD4VSSiy7U5EVhLY5+1ikC14hPQweR1UtgXUBn9Jg379D+ZuqI68IXxW38FUm3qmXrbbRyN5MwMpMFj2j4NpAvEKiGGD/5YMtGUxiQaMn8EyJe0uCEAew4dhwkbp1mb+ub/TjpxCew7uwQO0eOM/Eqf39wEvXCAJHOFnzjXwu1y2GNv0mucE5u6vdzFtABEvd6PCOq1Cqo44485Fp5L1pRd5ttJxOFm9s1yVqD93ucpKApQf0icGJ1uUH+QlHA8IpxbMKz10T3EGl4RKe/xPbXRn/4pDE7O1D1RG48mJcL2ZW48GoQB7U+WA1Xl0fEJMVjS7nBHcows0krXMVe2GNH0eu2PYhxQI/gAz2kRUcT4TI/yiyAgZTqME2lPxb+Cz6lLFsPkY7V6cytVGcKi3HxxxsV7fV2CP72Pyvj9z0VUK+PSqWLQ8PkRmmycDiGVmG5QVA4=
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Stat-Signature: 7hhph6uymgx47u63ywft71bxf3x7ar6y
+X-Rspamd-Queue-Id: 456714000F
+X-HE-Tag: 1796936677-374196
+X-HE-Meta: U2FsdGVkX1+/6onc8vM0Glxhr+vhSDRb0mnwKHMA2mDcjN52F8NdHQU75ZISvdzH1OIqZ6Nta5hl4p3XkGHi2Uveh10qqRJHL7hLlFzdTgK2tHC5DvZNvYoA/9TfY4paXW+7sneU/EoCowgF2f3k+hN2UGo2PfCbjiwLvt5go0qaHXB+yX5kEo7+kCkg5kta61JO4M7EXnuzT2vOL1G41iqftN74BY41qc0yxhUVbUOPhIEiweTuogmJ9XM7K2hXJK4t3SxRgeUA9Q2AkX14+jK+rVdD2dcirsf7K862iVEE1lJh0+XVgl6gbH2u6HgxzMzHjD0LJ5zrlwhELqwHfjeb9Y1yat6qoI2MXonkYEZtfOnbvinYtT0wIfNkjd905l32iPxiYK28NwjgonWc5qZaLt/ivsYLY0C1dVj9iCjQs/pE/Q+WCM1ltBpbbJnRwjg1tcekiVAUt953banh0KUSKWJWsJpM/TVggb2VP3Bu0Zpc1PVG3hH8HLa7uUn11raa/Rj18LxVhSrJ8hPPAuYd8trCQG6KmK/kuKqxTdyTM02moq8JVkzCZhGxqdugApg3eBZzfwBq0H8I1B3UcvUx6Tzv5V6kgElUjtPreb1dMGZJY425Q442ZKu5XU/LdPyQAYRlO/6jYwma4TfowWcWkBjpPO0LhqIRfTfWSaFPy/xIhGMLa69qn9uwa4Ui9QQTM3779R8bHJSx0fS8GcZSbIaWk91trKS8Q0IotaEhOB7TcRSt/8GUegsbYtx0yLq/0Gej9olA2NC9Kyfq33r/3aMeZAWFRAiFY60aosov5uhB1o4qD6nEJ1c19hUru/0AiICvfu6/+uMD1vkW7KUAx3PchVjJ8tvDFSITBLJpQDFCd7Pf/OfVETCQsry1Vqu2F5ZkUbbYPprzGi+biDKunh+36/ho0frO+Ieu/2u04L59eY5rnirM+Lhld0HJn1uF/meiJ0cRnFb8Ka0
+ nBKj2pty
+ zdj9ivFTrgcy8/QwyBd81bCqVTr/fU4SRIG1AkyhSF9hzE8lpcuMkfLGODFOewjr5toxVv0zG959SeTMc3K2IYYw+bLXgmnCyHwjjI4CGNKEYoDKQ1c6JQDrHdyykMJscHLEp5bnqoYtUNWqib77WNKyUOsfZiqsSU97vCoUTe4AhKXW5Yls6aYUkqc2bkLxfn4xkVgHSLvLnK+h8GnAfYmCGlSBvG5PTW7D4EVjqHek9HzlXmVACjhV2fMe4jn+xHahXK/VwWIGqcLqSq4RCDgHdNoZ6L6DFZKVwyepFwO+TmhQ6AfxIbhHLzAAf6Np98CYvyCxGGKT7QOapvtdTouh6sAxzQPx5L0UQOijm/wCofCXBJ8ASZSJyWw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -153,23 +144,399 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/10/26 21:22, David Hildenbrand (Arm) wrote:
-> On 12/9/26 13:40, Jan Kara wrote:
->> On Wed 09-12-26 09:13:48, sashiko-bot@kernel.org wrote:
->>> Thank you for your contribution! Sashiko AI review found 6 potential
->>> issues to consider:
->>> - [High] afs: AB-BA deadlock between io_lock and folio_lock in
->>>   afs_setattr_success()
->>
->> Might need addressing in AFS, didn't look much into it.
-> 
-> Ack, sounds independent of my patch right?
+The in-kernel LZ4 is a fork. The decompressor was last synced with
+upstream v1.8.3 in 2018 and the compressor with v1.7.3 in 2017, both by
+hand. Upstream has made over 600 commits against lib/ since, and the gap
+is maintained one cherry-pick at a time.
 
-Ugh, what a mess. I think we should just remove the call from afs. Seems pretty
-broken already.
+That has left real bugs in place: for example, the forked
+LZ4_decompress_fast() has no bounds checks on its input, so corrupted
+input reads past its end and before the output buffer.
 
+This series vendors the upstream sources unmodified and adapts them at
+build time, so a re-sync becomes a directory copy:
+
+  upstream/lz4.c, upstream/lz4.h    verbatim upstream sources
+  upstream/lz4hc.c, upstream/lz4hc.h
+  lz4_deps.h                        the build environment
+  lz4_kernel_api.h                  hands the LZ4 names back
+  freestanding/                     ISO C headers -nostdinc drops
+  lz4_compress.c                    the kernel's entry points
+  lz4_decompress.c
+  lz4hc_compress.c
+
+Patches 1-5 prepare the fork: the pre-boot decompressor moves off
+LZ4_decompress_fast(), which then goes, and zram and f2fs size their
+streams by the library's constants and the new lz4hc_mem_compress()
+rather than sizeof(). Patch 6 imports the v1.11.1 release, and patches
+7-10 take four upstream commits merged on its dev branch since, each
+by its upstream commit ID: the in-place decompression margin erofs
+relies on, a rename of the local variable "current", and two lz4hc
+speedups for small blocks. They go at the next re-sync to a release
+that has them. Patches 11-16 add the build environment and switch the
+compressor, HC compressor and decompressor over one at a time. Patch
+17 (S. Biplab Raut) adds KUnit tests, and patch 18 gives lib/lz4 its
+first MAINTAINERS entry.
+
+This is meant to go through Andrew's tree and is based on linux-next,
+which carries the zram rework the lz4 backends saw this cycle; patch 12
+needs acks from the boot maintainers, and patch 5 from f2fs.
+
+The exported API changes in four ways.
+
+The three stream types become incomplete. <linux/lz4.h> spelled out
+their layout for the fork's benefit, upstream headers define the same
+types and lib/decompress_unlz4.c ends up with both in one translation
+unit. Callers allocate LZ4_MEM_COMPRESS, lz4hc_mem_compress(level) or
+LZ4_MEM_DECOMPRESS bytes instead of sizeof(), as every caller but zram
+already did. Each conversion patch makes its own type incomplete so no
+step leaves the tree broken.
+
+Sixteen macros go with them: the hash geometry (LZ4_HASHLOG,
+LZ4_HASHTABLESIZE, LZ4_HASH_SIZE_U32, LZ4HC_DICTIONARY_LOGSIZE,
+LZ4HC_MAXD, LZ4HC_MAXD_MASK, LZ4HC_HASH_LOG, LZ4HC_HASHTABLESIZE,
+LZ4HC_HASH_MASK) and the sizes derived from it (LZ4_MEMORY_USAGE,
+LZ4_STREAMSIZE{,_U64}, LZ4_STREAMHCSIZE{,_SIZET},
+LZ4_STREAMDECODESIZE{,_U64}). They existed to lay out structures the
+fork defined here; none has an in-tree user outside lib/lz4.
+LZ4_compressBound() goes too: a static inline whose only caller was
+lib/decompress_unlz4.c, now using the LZ4_COMPRESSBOUND() macro.
+
+LZ4_MEM_DECOMPRESS, LZ4HC_MEM_COMPRESS_OPT, LZ4HC_OPT_MIN_CLEVEL and
+lz4hc_mem_compress() are new.
+
+LZ4_decompress_fast(), LZ4_decompress_fast_continue() and
+LZ4_decompress_fast_usingDict() go. Upstream has deprecated them since
+v1.9, and their last in-tree user, the pre-boot decompressor, now uses
+LZ4_decompress_safe().
+
+Four behaviour changes come from upstream. I have kept them rather
+than patch the vendored sources, which is the divergence this series
+removes.
+
+ - LZ4HC levels 10 to 12 select upstream's optimal parser, and levels
+   above 12 compress as 12. The fork had no optimal parser - level only
+   scaled search depth - and its levels 10-16 compressed within 0.2% of
+   its level 9, 0.05% on 4K pages. The parser's ~64K workspace follows
+   the state (LZ4_STREAMHC_EXTSIZE), so callers allocate
+   lz4hc_mem_compress(level) bytes: 64K more than LZ4HC_MEM_COMPRESS
+   from level 10 up, nothing more below. A caller that still allocates
+   LZ4HC_MEM_COMPRESS and asks for level 10 or more now writes past its
+   state; the in-tree ones allocate by lz4hc_mem_compress() or, like
+   crypto's lz4hc, compress at level 9, and patch 17's tests catch it
+   under KASAN. The parser suits data compressed once and read many
+   times. Level 12 against the fork's level 16, in independent blocks,
+   library level with the kernel's code generation flags:
+
+                       binary            kernel source
+       block      size     speed      size     speed
+          4K    -0.07%     -80%     -0.29%     -54%
+         16K    -0.10%     -80%     -0.45%     -44%
+         64K    -0.14%     -79%     -0.63%     -33%
+        256K    -0.18%     -78%     -0.73%     -21%
+
+   Level 10 is seldom worth it: on the binary from 64K up it is 1%
+   larger than level 9, in upstream's own lz4 tool too. f2fs and zram
+   get these levels as upstream has them. On a 4K page the parser makes
+   the output at most ~0.25% smaller while compressing 2-4 times
+   slower, so a zram setting of 10 or more is slower after this series
+   than before; levels 9 and below are not affected.
+
+ - erofs decompresses a pcluster in place when the slack after the
+   output is at least LZ4_DECOMPRESS_INPLACE_MARGIN(compressed size).
+   Upstream's fast decode loop copies matches in 64-byte steps since
+   v1.11.0 and needs more than v1.11.1's (compressedSize >> 8) + 32;
+   patch 7 takes upstream's + 65, which takes a 4K pcluster's margin
+   from 48 to 81 bytes.
+
+ - LZ4_decompress_safe_partial() with a zero-length target returns 0
+   rather than -1, matching upstream since 725cb0aafdf7. No in-tree
+   caller depends on it.
+
+ - The compressors require wrkmem aligned to 8 bytes. Upstream checks
+   this and LZ4_initStream() returns NULL, which upstream's own callers
+   then dereference or ignore. The entry points check the alignment
+   themselves, warn once and fail the call. Every in-tree caller uses
+   kmalloc() or vmalloc() and is already aligned; <linux/lz4.h> now
+   documents the requirement.
+
+The layout follows lib/zstd, except that LZ4 has no upstream import
+tool or deps header, so the glue lives outside the vendored files.
+
+The import is the v1.11.1 release tag, unmodified, plus the four
+upstream commits of patches 7-10:
+
+  3d5c81017890  lz4 PR #2104  enlarge LZ4_DECOMPRESS_INPLACE_MARGIN()
+  6f4ce6b867f6  lz4 PR #2112  rename local variable current to curIndex
+  e04b4e2a86fa  lz4 PR #2230  lz4hc: less pattern analysis
+  8ea12870852f  lz4 PR #2235  lz4hc: faster search without a dict
+
+v1.11.0 contains the three upstream commits v2 backported on top of
+v1.10.0, and v1.11.1 fixes LZ4_resetStreamHC() on uninitialised memory
+and turns on the fast decode loop on ppc64.
+
+checkpatch reports about 3400 errors against patch 6, and a few against
+patches 7-10: upstream's coding style, and no SPDX tags, in files kept
+verbatim.
+
+Measured in the kernel: three kernels differing only in lib/lz4, booted
+one core under KVM, each reading 1.3GB of kernel source from an LZ4
+erofs image with the page cache dropped before every pass, median of
+140 passes on an idle machine. The middle column is upstream v1.11.1
+with LZ4_FAST_DEC_LOOP=0, to separate the version bump from the decode
+loop upstream added in v1.9.0.
+
+                        erofs read, MB/s
+  erofs cluster    today   v1.11.1   + fast loop    net
+             4K     2131      2155          2356   +11%
+            64K     2602      2627          2869   +10%
+
+The same three decoders at the library level, each block decoded on
+its own as zram does a page: x86_64, the kernel's code generation flags
+(no SSE), median of 21 interleaved runs, on upstream's datagen with a
+fixed seed (byte-identical anywhere) and on a tar of kernel sources:
+
+                                 decompression, MB/s
+  corpus           block  ratio    today   v1.11.1  + fast loop   net
+  datagen -s0 -P60   4K  1.09x     4451      4446         5660   +27%
+                    16K  1.34x     3835      3825         5022   +31%
+                    64K  1.90x     4620      4651         5617   +22%
+                   256K  1.92x     6665      6767         8160   +22%
+  kernel source tar  4K  2.31x     3616      3527         4136   +14%
+                    16K  2.60x     3641      3569         4176   +15%
+                    64K  2.85x     3640      3570         4097   +13%
+                   256K  2.98x     4022      4078         4741   +18%
+
+Compression measured in zram: one core under KVM, 20 passes in each of 5
+boots per kernel, kernels interleaved, median of the per-boot ratios
+against today's kernel. The data is the anonymous memory of four
+programs started fresh (Firefox and Chrome headless on local pages, cc1
+compiling kernel/sched/core.c, Python running scripts/kernel-doc),
+same-filled pages dropped, 27-32MB each. lz4 is the same with or without
+patches 9-10:
+
+                 lz4 speed   size
+  Firefox          -0.1%   -1.47%
+  Chrome           +0.1%   -0.43%
+  gcc (cc1)        +1.2%   -0.43%
+  Python            0.0%   -0.44%
+
+lz4hc write speed, v1.11.1 alone and with all 18 patches:
+
+                           no dictionary        16K dictionary
+                       lz4hc:3   :6     :9    lz4hc:3   :6     :9
+  Firefox  v1.11.1        -6%   -4%    -1%       -7%   -4%   -32%
+           this series    -1%   +2%   +11%       -4%   -2%    +2%
+  Chrome   v1.11.1        -6%   -3%    +2%       -6%   -3%   -32%
+           this series     0%   +3%   +10%       -4%   -1%     0%
+  cc1      v1.11.1        -6%   -3%    -2%       -6%   -3%   -34%
+           this series    -1%   +4%    +9%       -4%   -1%    -6%
+  Python   v1.11.1        -5%   -2%    -6%       -6%   -4%   -40%
+           this series    -1%   +4%    +9%       -6%    0%    -5%
+
+lz4 is within 2% of today and compresses up to 1.5% smaller; on
+synthetic data it is within 3%. lz4hc compresses up to 0.15% smaller
+on program memory. On v1.11.1 alone it is slower at most levels, up to
+40% at zram's default level 9 with a dictionary; the section at the
+end explains it. With patches 9-10 it is faster than today at levels 6
+and 9 without a dictionary, within 1% at level 3, and within 6% with a
+dictionary. On a binary and on upstream's datagen output, lz4hc with a
+dictionary stays 6-11% slower. Patches 13 and 14 have library-level
+numbers.
+
+The cost is size: lib/lz4 grows from 45K to 119K of text on x86_64,
+the compressors most (lz4 21K to 40K, lz4hc 12K to 64K). That is
+upstream code the fork never had; patches 9-10 account for 28K of
+lz4hc's, by building the hash chain search once per case.
+
+========================================================================
+Background: lz4hc on small blocks, and the upstream changes
+========================================================================
+
+This explains the v1.11.1 lz4hc numbers above and patches 9-10.
+
+The time goes to LZ4HC_InsertAndGetWiderMatch(), which every lz4hc level
+runs. Since the fork it has gained a separate maximum match length
+(upstream 502b02b44630), an external dictionary branch and the level 9+
+pattern analysis, and it now keeps more values live than x86_64 has
+registers; perf shows no extra cache or branch misses. On zram's 4K
+pages of program memory that costs 2-7% at levels 3 and 6 and, with a
+dictionary, about a third at level 9.
+
+I reported this upstream with measurements and two pull requests,
+
+ 1. https://github.com/lz4/lz4/pull/2230 (merged, e04b4e2a86fa)
+    Pattern analysis is compiled out of levels 3-8, and at levels 9-10
+    runs only for long runs of a repeated value. Same output at levels
+    3-8.
+ 2. https://github.com/lz4/lz4/pull/2235 (merged, 8ea12870852f)
+    Builds the hash chain search a second time without the external
+    dictionary branch, for input without a dictionary, and checks the
+    maximum match length on pointers the search already holds. Same
+    output.
+
+Both are in upstream's dev branch but not in a release yet, so patches
+9 and 10 take them by commit ID. zram write speed against today's
+kernel, same setup as above, plus four synthetic inputs; the v1.11.1
+rows here and above are from a run the day before:
+
+                           no dictionary        16K dictionary
+                       lz4hc:3   :6     :9    lz4hc:3   :6     :9
+  binary   v1.11.1        -7%   -6%   -12%       -7%   -6%   -24%
+           + 1            -6%   -4%    -6%       -5%   -5%    -5%
+           + 1 + 2        -2%    0%    -2%       -6%   -6%    -6%
+  kernel   v1.11.1        -6%   -3%    +1%       -6%   -3%    -7%
+  source   + 1            -3%   -1%    +5%       -2%    0%    +4%
+           + 1 + 2        -1%   +2%    +8%       -5%    0%    +4%
+  datagen  v1.11.1       -14%  -14%   -14%      -12%  -11%   -11%
+           + 1            -8%   -8%   -12%       -8%   -7%    -9%
+           + 1 + 2        -3%   -4%     0%      -10%   -9%   -11%
+  byte     v1.11.1        -2%   -1%  +186%       -1%   +1%  +259%
+  runs     + 1            -2%    0%  +186%       -1%   -2%  +259%
+           + 1 + 2        -2%    0%  +186%       -1%   +1%  +257%
+
+With a dictionary, 2 leaves the dictionary search as it was but
+makes it about 2% slower at level 3 than with 1 alone: gcc inlines
+both copies of the search into one function, which grows from 28K
+to 47K. Keeping the dictionary copy out of line makes it about 2%
+faster than with 1 alone at levels 3 and 6, and I have offered that
+upstream.
+
+---
+Changes in v4:
+- Drop v3's patch 13, which had zram compress lz4hc levels above 9 as
+  level 9: zram passes the levels through (Sergey)
+- Drop v3's patches 16-18, which took the unmerged lz4 PRs #2216 and
+  #2217 (Sergey). Upstream reworked them into #2230 and #2235, merged
+  on its dev branch; new patches 9 and 10 take those by commit ID
+- New patches 7 and 8 take upstream's in-place margin fix (#2104) and
+  its rename of "current" (#2112) by commit ID (Gao Xiang, Juhyung
+  Park). The decompressor switch no longer overrides
+  LZ4_DECOMPRESS_INPLACE_MARGIN, and the build environment no longer
+  saves and restores the current macro for arc
+- Remeasure zram, and patch 14's library-level lz4hc numbers, with
+  the upstream commits; drop the section on the unmerged PRs
+- Link to v3: https://lore.kernel.org/r/20261202-lz4-vendor-upstream-v3-0-a53bffa82fbb@samsung.com
+
+Changes in v3:
+- Rebase on linux-next (next-20261201), which carries this cycle's
+  rework of zram's lz4 backends (Sergey)
+- Patch 8 also covers alpha's new pre-boot decompressor stub
+- Import upstream v1.11.1 instead of v1.10.0; the three backports are
+  in the release, so patches 5-7 of v2 go
+- Drop v2's patch 3: linux-next's zram resets the lz4hc dictionary
+  stream once in setup_params (Sergey)
+- New patch 4 has zram size its streams by LZ4_MEM_COMPRESS and
+  lz4hc_mem_compress(), so the lib/lz4 patches no longer touch
+  drivers/block/zram (Sergey)
+- Keep LZ4HC levels 10-12 as upstream has them rather than clamping
+  them to 9: new patch 3 adds lz4hc_mem_compress(), patches 4 and new 5
+  have zram and f2fs size their lz4hc states by it
+- New patch 13: zram compresses lz4hc levels above 9 as level 9, since
+  on a page the optimal parser takes 2-5 times as long for under 0.3%
+  smaller output
+- New patch 14: KUnit tests for lib/lz4 (S. Biplab Raut), with the HC
+  level test sizing its work memory by lz4hc_mem_compress()
+- Fold the in-place margin into the decompressor switch (Gao Xiang),
+  and widen it to upstream dev's (compressedSize >> 8) + 65 (lz4 PR
+  #2104) for v1.11's 64-byte match copies; +65 is upstream's bound,
+  where an earlier reply in the v2 thread said +68
+- Patch 1 decodes with LZ4_decompress_safe() rather than the partial
+  variant, and rejects an image that ends before its stated size
+- Restore the current macro after the vendored sources: fixes the arc
+  allmodconfig build (kernel test robot)
+- Predefine LZ4_FORCE_NOINLINE, new in v1.11, which the kernel's
+  noinline macro otherwise expands inside
+- Remeasure everything with v1.11.1
+- Measure compression in zram; explain the lz4hc slowdown on small
+  blocks and the upstream changes that would fix it, in a separate
+  section at the end
+- New patches 16-18, optional and last: take the two lz4hc changes
+  filed upstream as lz4 pull requests #2216 and #2217, and leave out
+  pattern analysis, so lz4hc in zram is faster than today at levels 6
+  and 9 on program memory instead of slower
+- Link to v2: https://lore.kernel.org/r/20261106-lz4-vendor-upstream-v2-0-ee04c3f0d7dc@samsung.com
+
+Changes in v2:
+- Drop the RFC prefix
+- New patches 1-2: move the pre-boot decompressor to
+  LZ4_decompress_safe_partial() and remove LZ4_decompress_fast() and its
+  variants from the fork, ahead of the import (Sergey)
+- New patch 3: zram's lz4hc backend resets its stream once, not per page
+- New patches 6-7: backport upstream's arm64 fast decode loop (Sergey)
+  and its match length limit fix
+- New patch 12: widen LZ4_DECOMPRESS_INPLACE_MARGIN for the fast decode
+  loop
+- Compressor entry points check wrkmem alignment, warn and fail (Sergey)
+- Patch 13 names the upstream counterpart of each retired local patch
+  (Sergey)
+- MAINTAINERS: also cover lib/decompress_unlz4.c and
+  include/linux/decompress/unlz4.h (Eric)
+- Remeasure erofs reads with more runs on an idle machine
+- Link to v1: https://lore.kernel.org/r/20260925-lz4-vendor-upstream-v1-0-1c7ffbe21c4b@samsung.com
+
+---
+Michal Wilczynski (17):
+      lib/decompress_unlz4: use LZ4_decompress_safe() before boot
+      lib/lz4: remove LZ4_decompress_fast() and its variants
+      lib/lz4: add lz4hc_mem_compress()
+      zram: lz4/lz4hc: size the streams by the library's constants
+      f2fs: size the lz4hc context by the compression level
+      lib/lz4: import upstream LZ4 sources verbatim
+      lib/lz4: take upstream's larger in-place decompression margin
+      lib/lz4: take upstream's rename of the local variable current
+      lib/lz4: take upstream's lz4hc pattern analysis rework
+      lib/lz4: take upstream's lz4hc hash chain search without a dictionary
+      lib/lz4: add the build environment for the vendored sources
+      arch: boot: put the LZ4 freestanding headers on the decompressor path
+      lib/lz4: switch the compressor to the vendored sources
+      lib/lz4: switch the HC compressor to the vendored sources
+      lib/lz4: switch the decompressor to the vendored sources
+      lib/lz4: replace lz4_kernel_api.h's prototypes with <linux/lz4.h>
+      MAINTAINERS: add an entry for the LZ4 compression library
+
+S. Biplab Raut (1):
+      lib/lz4: add KUnit tests for compression and decompression
+
+ Documentation/filesystems/f2fs.rst   |    2 +
+ MAINTAINERS                          |   10 +
+ arch/alpha/boot/compressed/Makefile  |    3 +
+ arch/arm/boot/compressed/Makefile    |    3 +
+ arch/mips/boot/compressed/Makefile   |    4 +
+ arch/parisc/boot/compressed/Makefile |    3 +
+ arch/s390/boot/Makefile              |    3 +
+ arch/x86/boot/compressed/Makefile    |    3 +
+ drivers/block/zram/backend_lz4.c     |    6 +-
+ drivers/block/zram/backend_lz4hc.c   |   13 +-
+ fs/f2fs/compress.c                   |    2 +-
+ include/linux/lz4.h                  |  261 +--
+ lib/Kconfig                          |   15 +
+ lib/decompress_unlz4.c               |   22 +-
+ lib/lz4/.kunitconfig                 |    5 +
+ lib/lz4/Makefile                     |   17 +-
+ lib/lz4/freestanding/limits.h        |   14 +
+ lib/lz4/freestanding/stddef.h        |   15 +
+ lib/lz4/freestanding/stdint.h        |   14 +
+ lib/lz4/freestanding/string.h        |   14 +
+ lib/lz4/lz4_compress.c               |  946 +----------
+ lib/lz4/lz4_decompress.c             |  724 +--------
+ lib/lz4/lz4_deps.h                   |  119 ++
+ lib/lz4/lz4_kernel_api.h             |   34 +
+ lib/lz4/lz4defs.h                    |  247 ---
+ lib/lz4/lz4hc_compress.c             |  799 +--------
+ lib/lz4/tests/Makefile               |    2 +
+ lib/lz4/tests/lz4_kunit.c            |  912 +++++++++++
+ lib/lz4/upstream/lz4.c               | 2955 ++++++++++++++++++++++++++++++++++
+ lib/lz4/upstream/lz4.h               |  873 ++++++++++
+ lib/lz4/upstream/lz4hc.c             | 2348 +++++++++++++++++++++++++++
+ lib/lz4/upstream/lz4hc.h             |  402 +++++
+ 32 files changed, 8038 insertions(+), 2752 deletions(-)
+---
+base-commit: d138596e9f822033490b2e577ec2ea64f2aa246c
+change-id: 20260904-lz4-vendor-upstream-4bc2202d0ffc
+
+Best regards,
 -- 
-Cheers,
+Michal Wilczynski <m.wilczynski@samsung.com>
 
-David
 
