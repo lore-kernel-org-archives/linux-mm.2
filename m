@@ -1,97 +1,92 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BC60E606A31A
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 06:46:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 08BAF606A323
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 07:13:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EV0mvdlH
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=YnJydehA
 Received: by kanga.kvack.org (Postfix)
-	id A2AFF6B0719; Thu, 10 Dec 2026 01:46:53 -0500 (EST)
+	id 0A43E6B071C; Thu, 10 Dec 2026 02:13:11 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 9B93E6B071B; Thu, 10 Dec 2026 01:46:53 -0500 (EST)
+	id 02E1B6B071D; Thu, 10 Dec 2026 02:13:10 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 87A9E6B071C; Thu, 10 Dec 2026 01:46:53 -0500 (EST)
+	id E388C6B071E; Thu, 10 Dec 2026 02:13:10 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id F04446B0719
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 01:46:52 -0500 (EST)
-Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 448FB140622
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 06:46:47 +0000 (UTC)
-X-FDA: 85527140454.26.17BF127
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf29.hostedemail.com (Postfix) with ESMTP id 8C05E120011
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 06:46:45 +0000 (UTC)
-Authentication-Results: imf29.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=EV0mvdlH;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf29.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id BB8D26B071C
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 02:13:10 -0500 (EST)
+Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 4C4E5A822E
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 07:13:10 +0000 (UTC)
+X-FDA: 85527206940.25.F9D8043
+Received: from mta1.migadu.com (out-46.mta1.migadu.com [95.215.58.46])
+	by imf11.hostedemail.com (Postfix) with ESMTP id 13FBD4000F
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 07:13:07 +0000 (UTC)
+Authentication-Results: imf11.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=YnJydehA;
+	spf=pass (imf11.hostedemail.com: domain of bradley.morgan@linux.dev designates 95.215.58.46 as permitted sender) smtp.mailfrom=bradley.morgan@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796885205;
-	b=gRdOXto9lC0/Joje7Q7PwDsYAUE4uYz0GtrZo3+FhHp+tas4Q+LRnOQRAiT/obo7pFFfIi
-	Ar96q1MoSmHOyUhIdKRfYcmpja3IocXE/WdEPSviqJuO3ED0NgSg8/8n2ENdNXYFFFHLDj
-	o3DRjCwSoIs7+lrBCw9PnvNG6yPZtYk=
+	t=1796886788;
+	b=MPO3fuUp/Ort/9z7ba20Wh7GOGC+z8dFxiQzbI9eUW71E8xPo1iSuSIdg31T6P5hh9qYke
+	qdAfjtGM4IR1VHafPjMk9TCAyX1ydpmVUbAPNv94SyUgr9sOQA+ePxRoLcSxLuOckn1RL8
+	QnOKN3si7bGOnWTBfPzYFIHLE343H0E=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796885205;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1796886788;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=hfbJMqFO9m1TxMRr5rlHeyUdN7Lkn1QzGG3XokeCUjQ=;
-	b=K0OwGTFzrKpMmNhQ+py5jY9zrV0t6jo0BmYje7bRID/FWgdObLJCHEDMTDKQUouZOHiewm
-	OPCRX/1RsJNGjSgBZH1iAdLV3EvuetncvUhjP+DSIZ4YNidD/McASzolSL1lUI36aoZQYe
-	O6f2FzxgpRjlBf76GzoRDPjLpttiFuE=
+	bh=VM5UMf+EhAi3EENaXCKl1f94UBO77ECuHhLcx46ylME=;
+	b=jfONYmsnrzmAEMyUgsupyzlpltiVtIpBz5WtsAaAJmg89Ls9mjcrj46HuBKLNIkCEZnoVz
+	2/UZBnE5FG+xQQIUKhBqeU91rWqzO0UzBryaa9bon5lNcFdVTXjD9A67QW8wViiislEFIj
+	bltSm/8rCDw0hwLQWiyzhAmK9X0VUbs=
 ARC-Authentication-Results: i=1;
-	imf29.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=EV0mvdlH;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf29.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id B063F42DAF;
-	Thu, 10 Dec 2026 06:46:44 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EFC6E1F00936;
-	Thu, 10 Dec 2026 06:46:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796885204;
-	bh=hfbJMqFO9m1TxMRr5rlHeyUdN7Lkn1QzGG3XokeCUjQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=EV0mvdlHiy7FL8KhfvO/vOTbwsTY9EqtJrxvc9lp4wO1Jp9RuIqYDfL+OHMZekIhI
-	 fHG5Dmu0GeUs1BuVbDA/MsoPSH0GnfsF94tB//4A/mI30DHlEAB/0mEgA3dxVhWvDv
-	 mCzhHmS1ugUGdbAbvI8dX94i22ha11b3eeru/4JHpCoxWcy5oBEum+HH4d4F9vadNB
-	 1u1hdRR4lxuxWR5g2qEUHMMU0liSrEoIiAJ3GatQHie5Mou+8aAAVmqtg+DSxnxBZy
-	 Le4N5nM7+Zox4nmlLGlqU4jGf2SQkc4sOKuLfuB8dEiUYlORTIMZ5Rj3322Q54xWmR
-	 Jkvwqg29rSiSw==
-Message-ID: <sashiko-outbox-260337@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v4 3/5] zsmalloc: add deferred threshold compaction
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Sergey Senozhatsky" <senozhatsky@chromium.org>, "Andrew Morton" <akpm@linux-foundation.org>, "Yosry
- Ahmed" <yosry@kernel.org>, "Nhat Pham" <nphamcs@gmail.com>, "Barry Song" <baohua@kernel.org>
-Cc: "Brian Geffon" <bgeffon@google.com>, "Minchan Kim" <minchan@kernel.org>, "Richard
- Chang" <richardycc@google.com>, "Johannes Weiner" <hannes@cmpxchg.org>, "Chengming
- Zhou" <chengming.zhou@linux.dev>, "Xueyuan Chen" <xueyuan.chen21@gmail.com>, "Xueyuan
- Chen" <xueyuan.chen@vivo.com>, "Nanzhe Zhao" <nzzhao@126.com>, "Chris
- Wiseman" <chriswiseman@google.com>, linux-mm@kvack.org
-In-Reply-To: <20261209064551.1637354-4-senozhatsky@chromium.org>
-References: <20261209064551.1637354-1-senozhatsky@chromium.org>
- <20261209064551.1637354-4-senozhatsky@chromium.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	imf11.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=YnJydehA;
+	spf=pass (imf11.hostedemail.com: domain of bradley.morgan@linux.dev designates 95.215.58.46 as permitted sender) smtp.mailfrom=bradley.morgan@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=X6yfAcNn2vx/Fykl1J3Gd5sutJOJA/Jju8AHauRVXzk=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796886786; v=1; x=1797491586;
+ b=YnJydehAFNovLw7Ao36UoA807kE4aqFezW6DOgE90LaPq9FzgECrDHIIIoESxmsp6oTkg8qB
+ qlFcawVHvSItamn9jDvIednZg6o8AwMc9IlJglQ4Iym8nHHoKt/rPxL09AipTZROD+xjYR1F4Jv
+ rv9AlqxEIvaRvOqdW+xm/TZg=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id 004828d0b2695a51;
+	Thu, 10 Dec 2026 07:13:06 +0000
+X-Mizu-Trace-ID: 004828d0b2695a51
+X-Migadu-Flow: FLOW_OUT
+Date: Thu, 10 Dec 2026 07:13:03 +0000
+From: Bradley Morgan <bradley.morgan@linux.dev>
+To: Balbir Singh <balbirs@nvidia.com>, akpm@linux-foundation.org
+CC: linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+ linux-kselftest@vger.kernel.org, bsingharora@gmail.com, oleg@redhat.com,
+ cyyzero16@gmail.com, thomas.orgis@uni-hamburg.de, shuah@kernel.org
+Subject: =?US-ASCII?Q?Re=3A_=5BRFC_PATCH_0/3=5D_taskstats=3A_complete_TGID?=
+ =?US-ASCII?Q?_accounting_and_a_lifetime_task_counter=2C_v18?=
+In-Reply-To: <8214d1c2-7127-42fa-8c0b-4bb1a9e24b51@nvidia.com>
+References: <20261209162423.843454-1-bradley.morgan@linux.dev> <8214d1c2-7127-42fa-8c0b-4bb1a9e24b51@nvidia.com>
+Message-ID: <ABEB1750-2222-418C-B5C4-2F6ECA1774CC@linux.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 06:46:43 +0000
-X-Rspamd-Server: rspam02
+Content-Type: text/plain;
+ charset=utf-8
+Content-Transfer-Encoding: 8bit
+X-Stat-Signature: wfg54brc1h7ced94b48duqq61ai7bikh
 X-Rspam-User:
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+X-Rspamd-Queue-Id: 13FBD4000F
+X-Rspamd-Server: rspam09
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-X-Stat-Signature: djospqyqt19i3nt6s44x4gbq7ojzsic8
-X-Rspamd-Queue-Id: 8C05E120011
-X-HE-Tag: 1796885205-646741
-X-HE-Meta: U2FsdGVkX1/Dspop/XyQqNhNIvNKDGzmwV9Cws6tFEOgG9/44/wIt3tKJtlweh0Cg7IlGhQaB/aJxe5GHfW2gdeslvJWjTb5NBIK3hTz+bjpHA7mMj/3f45vLSCfmuuAs3MsG78qAMdUpz/9tAZLsZsStlPP021B8ZPG/Nx+pGswvBsekPze+xoDmpCaRpvVQCUjF493IQcYyZOCnUZoEiFJ7INaWjkWkBHgGfTmLUltpEMkBUJB5+Znp04ZJFs62tyJ+MOJcPzXQIrFOpVrfevRJzxXKGPNGB7R0Da82mu2qz8dUuk8avkHoS2KcjZqy9wKm9feGO/+EUodYK1MAmT8aZu1w/vvGZ9oiAJ1IB9SA3Gs7jg+oy34Q+q5WxH1ocb/v5A0cXJb7u3glHUy6Dlap9L9us5OeMgr6P/aqCgSCjFktomfSfTPK1Bvza+Da9GvQIS7eJw/LYi3qHAoSMdpUpj76k05ZqOk0t9YukVVVImWs8xLXwjuz/sKmY2A6+nAlVhAPkbj9SQ1Wn7CO1rOPafGOe3O6KhAaI+LMv9j2pCizmYk/xca1p0UV/3b0cklqOp5CH08Xn/xuHRwtuCRwo5usoaif2lqEMOzI1oZmO5L4qTGfR1Mu+J2TNl4Alf5JX/W2Lx4kMOVQmgGP/6s0XEoP+owhzDLqsBBcCDMEyBw4Ef+pFoNrcdLLY8q5AhZIkWs2evpivJ3kRXQBsQidrs1DTIXMUKcVme4s4OTCMpahpuj3qbbrH3C+48HG5tfWhDGJ1q7ILYaaF9d9hzeByibywnR3c4KT9AlZ8sOZedwpzOH+hF5CZ2J2mcmUwmYwhqOlPD4j9w5B59PjLzcfmOVuo1H5vcJ1ofcN3Yn4kLIA8uxjFavijcEUTQr7FEGn5iKwBaoVdQCvzDrGeHzNN9dv8meqPmaQTjCz6uMEi+butoOA5dLEvFmEyjX3LpJduiZZEgGWzVCJCo
- WD9Yi8Kc
- MUcdoYJRtUgDb0C0+CS5YoqZhWuNVTy7fS8nuWAw8O9iKO6HpIXMWUiLX0A/wycaQJsifWdWKxRj13fql6gaWRjSq5FcKWQXgFelW8Dp5ipyCH6v3+GXKI34yo/nIhBkkKWxKY64CWZubISC1WZ63cEcEvrEJHZRW17PrBHhwoT4B8DDJX6xGU+99dvfACVhh9G56JGxNGJgN/D4lUK3U1XLRySKYo4fE+JBoScg8VJWmb/DldRCaIt+GirOFjX7tXlIQJoMFBJnyFhNoX8KcMy78YbGNNeWzp+Bhy/MpXyhsoJlSni6ZZZ+I9efn7w77F9/VcUoSPYCGFSb9+c+Jhnzq98GeREI+JUXRL6AmDuS4sqSZsAIjAcOJiyMhczPNX4JQQDjWNGHYoaBBv9Dftgin66l7q6XUNgeHAVoyQzZm1S90Oa5DfQM6WsuuZ9WQ04cmWZvT5tfjag8gODymGXlO0DAGaS50wVB0k/2AoyfHSYXY90tt4kMyBCVPKWiaWwuwfJpDHk9XhJC4FFBQDAt837yClON9LVYDZ1w9G2jaU6bqOd6sMOvE0zzMQ6TyWztXdqPL0ZaY33WJKqFwXbe1yL4zZGJt11jpljHkdFfJX/VTINqHeeV5ANrylFZqeLrISLrmvEQ5WNWrcaqdi7d5IwwRmmfiiv8Lm1Jo/CSJpw428DeAWnc3UfSK0A14lgufN5++imXLy8KYLOO1iUKc9nACeoAcEFZE9Pyu7lRrjH+jJcN9V3yLTco7Px5hqmh5o4+kkToqmfvjnpTDzBGTP7C4LoHI8YthyV9P4B7SJf2IfBl0vr/kZQwREb2ep1n+Yj+j/n5uDot1XDoKLOpDdr5jsmdZko4q1jIRy98NOcadUHx1H+yxNNjCy3S5ZJ7fZQSzSYnEqHQ=
+X-HE-Tag: 1796886787-283019
+X-HE-Meta: U2FsdGVkX1/zwlU/vUEIgUSD54Id4BlMkud2OBgpciPBcRdaL9qxO5/SwS4bGUkFgNI05BPfnKqOYQ3mHvojRp7coFM416/6Iycoa/BzMJoxDrJcMg8ZvWEpzgsI9Xf6Q1qfBfLNEDm8ZL0m0HyftIWsJL8ndg6xjbFY1vvbOph/O/6zkjKEyYZpxoRpPvdVXn6SbvGXqu5my5Hxh9EFxU0yzKXuokhScoJRjfYX7uadHc2uCck3I8r0ti6E83IOgq2kt0l0PUMofiddcm5vQ5kX8GGpweOEwjUNZNcjczYjojlntwypARUoYw3B9gfuLkrIrNXtqxHrEvjd3OhMNud9kaSxEE/K4eJsoA65RDzmyJg3JZC1kyT/ac71JVZnbt5uChtopoYtNwnYoFauLBxp7xeVOKgxhPwq+rVDd+AXbD9Nby7D2eRFUtFfFKm04VZiA7RsBOBSOCNlQ6dPQZGowU3VJNqKAOIRYae3fULQFiy4pbF4B711c+WgaHHWPrOEYUkfM8V5BRO4oYJS27uU2+T03Tk7THoqaA26b9gMnbgN3s9uSPKJfY4Al1BJKW0rVO7kVlBRuhrcom3JnTR3/PwbyotNHhocwJZuMGFBSj+XsL3j7boK7VakE5izn6nerV+fLN3/qJ2KQmS/qERZmxwaYBsGlqfcjmxAU2HC0oQ7CESR29igjrT4iMZq8knSrl7USnCvwrVJwHkUeEAf6Jjgxl/+MOO7GVTDC/6E4t3MC3sF9xv736+fvFqLlGbowQcYt0XyZoosdenXkD46hnorNBz0WE9B6Ob9qHdog8H44OcOs5FxuFe/x4yXeyxJ+SciApkOgSv/tsOM1uHSqWfAjnRYhiHtp/owRmFA+rpd4Bi5wR0SY8lVD3PPucJ60fo8dGZdyVhIEYc2QPgvRldEUhfWLDZ/slKKYimid7plXaE56IqmA8SXNmz4iM/vgGRV1iDcdeUhQ6w
+ t6T0AEKV
+ xkGvPQBVx8UvveDOsqLcZLA2491tprsjfyR+xQDHzj8NOoX/3r7IaGfn8SLyiUD6Vd8eMQLhSf5w7JbuOWx/GAvUbRujwB1OJAEYxlcsjIijUOes6LonIAvJHmDK1Tq9sMP1oUt6GMqbeLxt/UKmpkmnmelC0uh59LrL6tT3d8fnGwO8yRPQ6fk3B96XQmvHjGgrgXXpCerOzIJEcFkXQ1isKfdxgPHtop04pyBoHdffO8mKeQ/nik+Gaqr7D9beEUhNLPD231OViJJd+wkAomqKB6Pve8/1k39ewXlOFj5KQE/HRf0BWYxPapNmwJMDDJeyu+XeIS+HMbQkqND8Uaruu8wzxMCqrB0vabGBR7S0myOTULRkg8ZtIuyB8BBe2TPLxgsghKjtJI29HlADYWiSza7g23I4aWpGLPLQB++BY6GBCrmEWwuJn77yki6jvWm0Ov+6qtq7B8H/6y7FnL1FcJAFWd1DlvPYM8KfjQtNGsOwdJ5JYYE/TQOkHPDA7hgHhNBadjXh/XL6LTEXocC1Vvr8ylovqLwCX9+U2T+f/ZTddrlcWBEMnLeZbL2vZmpdwzQAZyBkLHSDauydIzFbNki0cwR5Y7aY9vjL3vZoY1zHTxCxHsUDRr0NwGGBdqI85nPljTXYnVMc=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -100,86 +95,109 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] mm/zsmalloc: zs_free() skips compaction trigger when freeing
-  whole zspages
---
+On 10 December 2026 02:37:07 GMT, Balbir Singh <balbirs@nvidia.com> wrote:
+>On 12/10/26 3:24 AM, Bradley Morgan wrote:
+>> Hi all,
+>> 
+>> So this is a RFC, not a PATCH series yet. Dont apply it as is.
+>> The semantics are the bit I need shooting down first, before
+>> this becomes a real series.
+>> 
+>> It picks up the March thread from Thomas Orgis and Yiyang Chen.
+>> Thomas wants a counter for total tasks over the group lifetime,
+>> plus the missing fields filled, so he can get per process CPU,
+>> memory and IO from TGID exit datasets alone instead of counting
+>> every thread himself. Yiyang said in March that his retention
+>> patch only covered ac_etime, ac_utime, ac_stime, nvcsw, nivcsw
+>> and delay accounting, and adding the other fields makes sense as
+>> a follow up, with a minor refactor to reuse the PID accounting
+>> code.
+>> 
+>> Link: https://lkml.indiana.edu/2603.3/10973.html
+>> Link: https://lkml.indiana.edu/2603.3/13249.html
+>> 
+>> You would be wondering why the TGID record is still thin. Right
+>> now, in torvalds HEAD at b83b037f934ea2bca81cc159e11e6814bb435ac7,
+>> tgid_stats_add_task() only accumulates delay accounting plus
+>> ac_etime, ac_utime, ac_stime, nvcsw and nivcsw. The PID path fills
+>> a lot more through bacct_add_tsk() and xacct_add_tsk() and
+>> exe_add_tsk(), and none of that reaches the TGID record. So a TGID
+>> query or exit notification still has zero in ac_minflt, ac_majflt,
+>> coremem, virtmem, the highwater marks, the read and write stats,
+>> and ac_exe_dev and ac_exe_inode. TASKSTATS_VERSION is 17, and
+>> there is no lifetime counter field anywhere in struct taskstats.
+>> Thats the gap, or something.
+>> 
+>
+>We intended tgid to be accumulative for time/ctxsw stats. The core idea
+>documented in taskstats documentation was
+>
+>"When a user queries to get per-tgid data, the sum of all other live
+>threads in
+>the group is added up and added to the accumulated total for previously
+>exited
+>threads of the same thread group."
+>
+>
+>
+>
+>> Patch 1 adds __u64 ac_tgid_tasks at the end of struct taskstats
+>> and bumps TASKSTATS_VERSION to 18, in include/uapi/linux/taskstats.h
+>> and in the tools copy, which is identical to it. Patch 2 fills
+>> the missing fields in tgid_stats_add_task(). Patch 3 extends the
+>> selftest in tools/testing/selftests/acct/ to pin the new fields
+>> down, version, counter, and group walltime, on top of the existing
+>> CPU non regression check.
+>> 
+>> The semantics, so you can shoot them down now. Counter counts
+>> threads ever created in the group, not threads exited. That is
+>> what Thomas asked for, and it is the number that lets him get
+>> tasks per process from a TGID exit dataset alone. Highwater is a
+>> max across the group, a sum would be nonsense here, and it
+>> matches how the 2007 code treated it. Coremem, virtmem and the
+>> IO stats are sums, same as the PID path does per task. Exe dev
+>> and inode come from the group leader, that is the process binary,
+>> and it is the only exe a thread group has. Group walltime in
+>> ac_tgetime is set from the group leader, not summed, every thread
+>> in the group shares the same leader so the value is the same
+>> whichever thread sets it.
+>> 
+>> One thing I cant work out, and id rather ask than guess. The exe
+>> and highwater reads use get_task_mm() and get_task_exe_file()
+>> under the siglock in fill_tgid_exit() and under the sighand lock
+>> in fill_stats_for_tgid(). The mm is still alive at both points,
+>> taskstats runs before exit_mm() in do_exit(), and the exe file
+>> ref is held by the mm, so neither put should be the last one.
+>> But is that safe enough under those locks, or does the capture
+>> need a different point? If it needs to move, say so and I will
+>> move it.
+>> 
+>> I left the identity fields out on purpose, so the series stays
+>> small. ac_uid, ac_gid, ac_pid, ac_ppid, ac_comm, ac_btime and the
+>> scaled delay max and min handling are not touched here. The delay
+>> max and min assignment in delayacct_add_tsk() is already being
+>> looked at separately. If you want any of the identity fields in
+>> the TGID record too, tell me and I will add them.
+>> 
+>> If this shape is ok I will send it as a PATCH series with the
+>> selftest first. If the counter should count something else, or
+>> the highwater should work differently, say so now and I will
+>> rework it before any code goes out as a PATCH.
+>> 
+>Let me review the patches, how do we account for threads that exited the
+>group
+>in the _tgid stats for the remaining bits?
 
-commit f235650e2edc6bc20e6082d0c2fbce97de9e35c5
-Author: Sergey Senozhatsky <senozhatsky@chromium.org>
 
-zsmalloc: add deferred threshold compaction
 
-This commit adds per-pool deferred compaction scheduled on a 5s delayed
-work item from zs_free() when reclaimable pages reach a configurable
-percentage of pool pages, along with zs_set_compact_threshold() to adjust
-or disable it.
+ Same stuff as time and ctxsw. Dead threads are counted once at exit into
+ signal->stats, live threads are added on each query into a copy that is
+ never written back. Exe is leader only, highwater is a max..
 
-Link: https://lore.kernel.org/linux-kernel/CAGsJ_4yoogQHpxGigawTfMPEKL_A6Ok=
-fEfsmJHzDHLPS3FCUQg@mail.gmail.com
 
-> diff --git a/mm/zsmalloc.c b/mm/zsmalloc.c
-> index c0bad8214853f..301dfd04a2505 100644
-> --- a/mm/zsmalloc.c
-> +++ b/mm/zsmalloc.c
+>
+>Balbir
+>
 
-[ ... ]
-
-> @@ -1498,6 +1505,10 @@ void zs_free(struct zs_pool *pool, struct zs_handl=
-e *handle)
->  		__free_zspage_lockless(zspage_to_free);
->  		atomic_long_sub(class->pages_per_zspage, &pool->pages_allocated);
->  	}
-> +
-> +	/* Created a hole in a partial zspage, check if compaction is needed */
-> +	if (fullness !=3D ZS_INUSE_RATIO_0)
-> +		maybe_schedule_compact(pool, class);
->  }
->  EXPORT_SYMBOL_GPL(zs_free);
-
-[ ... ]
-
-> +	pages_to_free =3D zs_pool_can_compact(pool);
-> +	if ((u64)pages_to_free * 100 < (u64)total_pages * threshold)
-> +		return;
-> +
-> +	zs_compact(pool);
-> +}
-> +
-> +static void maybe_schedule_compact(struct zs_pool *pool,
-> +				   struct size_class *class)
-> +{
-> +	if (!READ_ONCE(pool->compact_threshold))
-> +		return;
-> +	if (delayed_work_pending(&pool->compact_work))
-> +		return;
-> +	if (!zs_class_can_compact(class))
-> +		return;
-> +
-> +	queue_delayed_work(system_dfl_long_wq, &pool->compact_work,
-> +			   ZS_COMPACT_DELAY);
-> +}
-
-[Severity: Medium]
-Can freeing whole zspages leave pool-wide fragmentation above
-compact_threshold without ever scheduling compact_work?
-
-async_compact_pool() compares pages_to_free against total_pages, so the
-ratio rises whenever pool->pages_allocated shrinks.  Yet zs_free() skips
-maybe_schedule_compact() on fullness =3D=3D ZS_INUSE_RATIO_0, and
-maybe_schedule_compact() only checks the freed object's own size class.
-
-If a pool holds sub-threshold reclaimable pages in compactable classes
-(say 4% under the 5% default) and then frees huge-class objects, every
-huge-class free hits ZS_INUSE_RATIO_0 and shrinks total_pages without
-queuing compact_work.
-
-Pool fragmentation can then climb well past compact_threshold and stay
-uncompacted indefinitely until an unrelated partial free lands in a
-compactable class.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209064551.1637=
-354-1-senozhatsky@chromium.org?part=3D3
+--- Thanks!
 
