@@ -1,78 +1,78 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D041360A2634
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 21:05:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4B054606B6AA
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 21:05:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=F2OuAaAQ
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=knb2Cdr2
 Received: by kanga.kvack.org (Postfix)
-	id 731DE6B0975; Thu, 10 Dec 2026 16:04:54 -0500 (EST)
+	id 834A46B0976; Thu, 10 Dec 2026 16:04:55 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 6BBA56B0976; Thu, 10 Dec 2026 16:04:54 -0500 (EST)
+	id 7CC406B0979; Thu, 10 Dec 2026 16:04:55 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 5D0BE6B0977; Thu, 10 Dec 2026 16:04:54 -0500 (EST)
+	id 6457F6B097A; Thu, 10 Dec 2026 16:04:55 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 1CC426B0975
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id BC4C16B0976
 	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 16:04:54 -0500 (EST)
-Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 7CEA0C0872
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 21:04:53 +0000 (UTC)
-X-FDA: 85529302866.03.099F9EC
-Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
-	by imf31.hostedemail.com (Postfix) with ESMTP id 354EA2000F
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 21:04:51 +0000 (UTC)
-Authentication-Results: imf31.hostedemail.com;
-	dkim=pass header.d=samsung.com header.s=mail20170921 header.b=F2OuAaAQ;
-	spf=pass (imf31.hostedemail.com: domain of m.wilczynski@samsung.com designates 210.118.77.12 as permitted sender) smtp.mailfrom=m.wilczynski@samsung.com;
+Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 2D628140824
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 21:04:49 +0000 (UTC)
+X-FDA: 85529302698.23.82526B2
+Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com [210.118.77.11])
+	by imf05.hostedemail.com (Postfix) with ESMTP id EB176100009
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 21:04:46 +0000 (UTC)
+Authentication-Results: imf05.hostedemail.com;
+	dkim=pass header.d=samsung.com header.s=mail20170921 header.b=knb2Cdr2;
+	spf=pass (imf05.hostedemail.com: domain of m.wilczynski@samsung.com designates 210.118.77.11 as permitted sender) smtp.mailfrom=m.wilczynski@samsung.com;
 	dmarc=pass (policy=none) header.from=samsung.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796936691;
-	b=Q4pG05jR2zcQ2aBOVHih2ijovT2N5H4V6j1/8+lMToroOH201c+xMNw9UVcKn7+84DGMIQ
-	P/Ug1NFQNMD1CD6Os7sA9kdhePGUrcR+lCzIusMYBDABVIiRJ8MLrgW4iqGk2ir0RiTGql
-	U2WnjzEiT/mItZAyHuS0x+x5rA6kjFw=
+	t=1796936687;
+	b=YJVw00Op4UEd9CRx4xKsVjRiCtalHG03k6IQn+jxOwNzEOOKDOYVs2747rXiE1FRAX9lYr
+	Id1pj5sgQ2J/IHdGdrPKGOD3UkbmzhI2zgn+EnxJGCvFl+DuxHyQrX4vpoPg+P2AEKOF7Z
+	cq6gDs5Wc3JS/dsNJGe+tGO1RuAc0Ic=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796936691;
+	s=arc-20220608; t=1796936687;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=ufoQSZ+GwSDjS7OOOPh3V5iC0P04A0ahCC9l9jPcP0Y=;
-	b=Xzgjfu7YgWezmpdXXSjtHMswyrvELadhTLXsoN16QcECaQ67HLlItYLQTyBJHe/kE6s4kQ
-	khXwJY9bpylGW6081LxnvXoCI77CM4N6HKOtZd/UPtnInu8NWbwDQek58KxChUy6D9xmGx
-	39AMcQRQXrJgUHRmcPsIoExg6ttS97Q=
+	bh=SYDLz4i0yrrMY+m1Cr3os9h/p8TEbbAgLa9Dfye3acA=;
+	b=wyt/aeo0DozNUHVkGmbGNdT7MnVy1g78QbMKllIFVSbXFlB63mzmYPimMUXOAYyFsx5lvL
+	39GJe0+4IehdxUDBwnLvkjslNagU1GbgRJqiNR6VE5Hm0RRTcDxXHtAB0DPNMtYMda9QBx
+	sRsdC11eBKYtgEdTsutVc5SC00xvJk4=
 ARC-Authentication-Results: i=1;
-	imf31.hostedemail.com;
-	dkim=pass header.d=samsung.com header.s=mail20170921 header.b=F2OuAaAQ;
-	spf=pass (imf31.hostedemail.com: domain of m.wilczynski@samsung.com designates 210.118.77.12 as permitted sender) smtp.mailfrom=m.wilczynski@samsung.com;
+	imf05.hostedemail.com;
+	dkim=pass header.d=samsung.com header.s=mail20170921 header.b=knb2Cdr2;
+	spf=pass (imf05.hostedemail.com: domain of m.wilczynski@samsung.com designates 210.118.77.11 as permitted sender) smtp.mailfrom=m.wilczynski@samsung.com;
 	dmarc=pass (policy=none) header.from=samsung.com
 Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
-	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261210210449euoutp02642c9779ac2179348889386025152caf~wAGYeCPtY0166201662euoutp02R;
-	Thu, 10 Dec 2026 21:04:49 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261210210449euoutp02642c9779ac2179348889386025152caf~wAGYeCPtY0166201662euoutp02R
+	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261210210445euoutp01ac42484f807855175221e31d69276396~wAGUttG162393123931euoutp018;
+	Thu, 10 Dec 2026 21:04:45 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261210210445euoutp01ac42484f807855175221e31d69276396~wAGUttG162393123931euoutp018
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796936689;
-	bh=ufoQSZ+GwSDjS7OOOPh3V5iC0P04A0ahCC9l9jPcP0Y=;
+	s=mail20170921; t=1796936685;
+	bh=SYDLz4i0yrrMY+m1Cr3os9h/p8TEbbAgLa9Dfye3acA=;
 	h=From:Date:Subject:In-Reply-To:To:Cc:References:From;
-	b=F2OuAaAQM+2BUchX0YX5B3oCECdXlsueWJLLRNj9zHPOQC3BkiV0Si+2rWuPHRYBc
-	 uf6sv4Fj8mVvq1fbm9qdZSp/I+5A9VGrpeeueICF2hZKvPEpcdBRFth4eWlnDNJAhm
-	 4Yua5miCozcOlE0qBVf9CKbsCTZD36GogEoUALBs=
+	b=knb2Cdr2UFvvVRZlXpl2bTRTGkA7lxz9lrTMFYorwxYJ/dhS8jxWThGVMDYzKe/D4
+	 IJsTcLh+iQbC2aRKvrI6sLIWB/ubOu0HbIsudI+3gUeCuXJw03WHSXMALM2waV4YUg
+	 M6h8ya7gLuRf3wVcvKdEJNCMt0+nAPSWowo4ZMYE=
 Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
-	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
-	20261210210449eucas1p178da160be7d4eba7a811b0d006cc5356~wAGX_MNf22378023780eucas1p1o;
-	Thu, 10 Dec 2026 21:04:49 +0000 (GMT)
+	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
+	20261210210444eucas1p28bdc376b09cb8c7a1014675cd2db6745~wAGT2RWvy1769317693eucas1p2P;
+	Thu, 10 Dec 2026 21:04:44 +0000 (GMT)
 Received: from AMDC4942.eu.corp.samsungelectronics.net (unknown
 	[106.210.136.40]) by eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
-	20261210210447eusmtip26eec674926025d9ee8a3d9e1e57ca981~wAGWDiyRm2762327623eusmtip2U;
-	Thu, 10 Dec 2026 21:04:47 +0000 (GMT)
+	20261210210442eusmtip274842d4aef3a6b1e823f4a5a738c47a9~wAGR88DfR0680006800eusmtip2E;
+	Thu, 10 Dec 2026 21:04:42 +0000 (GMT)
 From: Michal Wilczynski <m.wilczynski@samsung.com>
-Date: Thu, 10 Dec 2026 22:04:31 +0100
-Subject: [PATCH v4 07/18] lib/lz4: take upstream's larger in-place
- decompression margin
+Date: Thu, 10 Dec 2026 22:04:29 +0100
+Subject: [PATCH v4 05/18] f2fs: size the lz4hc context by the compression
+ level
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-lz4-vendor-upstream-v4-7-3e06db958eee@samsung.com>
+Message-Id: <20261210-lz4-vendor-upstream-v4-5-3e06db958eee@samsung.com>
 In-Reply-To: <20261210-lz4-vendor-upstream-v4-0-3e06db958eee@samsung.com>
 To: Michal Wilczynski <m.wilczynski@samsung.com>,  Nathan Chancellor
 	<nathan@kernel.org>,  Nick Desaulniers <ndesaulniers@google.com>,  Bill
@@ -104,36 +104,36 @@ Cc: linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
 	linux-mm@kvack.org, linux-doc@vger.kernel.org,  Jonathan Corbet
 	<corbet@lwn.net>, "S. Biplab Raut" <Biplab.Raut@amd.com>
 X-Mailer: b4 0.15-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2589;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1198;
 	i=m.wilczynski@samsung.com; h=from:subject:message-id;
-	bh=F+5TpG9PxoebTHieKHNU7UdB29zuT3uMzKg8gi6aHSc=;
-	b=owGbwMvMwCGWumv6zndzRCIZT6slMWRLC98PsNR99S072We52frKv3N+HlzyKa14y7HD+1nTv
-	1x7/MimuqOUhUGMg0FWTJHl7MZoI8l/DE/Ljz/+BTOHlQlkCAMXpwBMhOc6w18hxxuBxl2MmgGJ
-	f/5zl5pZbNb+d6YnoLXg7sZPG906Cqcx/C8ymSdlWubAqJooq/Y0plbwxu3n+4/5Jsv+vfj4v+Q
-	+dnYA
+	bh=IFuAmEp6Ta/LEQ7fbeqUqTmrVP+ZbJbsbQXAX1fJbSY=;
+	b=owGbwMvMwCGWumv6zndzRCIZT6slMWRLC9+/63Vl0Y69+qv3GPXrGO/YNGvOpbI03Ylza010A
+	9Ya8J1V6yhlYRDjYJAVU2Q5uzHaSPIfw9Py449/wcxhZQIZwsDFKQATyV/LyHDhh+PCVXf8hSpT
+	fjm8XjLjYZyQ6Xq7vz/PF29nELsqtLiekWH2HmOd4k9sL4MvxZY/eCgjlfV6zjeLTZL/7KdMnrQ
+	ybiYfAA==
 X-Developer-Key: i=m.wilczynski@samsung.com; a=openpgp;
 	fpr=CDB15B3219FE00E577C7E3FA65BA97B9EE9C1459
-X-CMS-MailID: 20261210210449eucas1p178da160be7d4eba7a811b0d006cc5356
+X-CMS-MailID: 20261210210444eucas1p28bdc376b09cb8c7a1014675cd2db6745
 X-Msg-Generator: CA
 Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261210210449eucas1p178da160be7d4eba7a811b0d006cc5356
+X-RootMTR: 20261210210444eucas1p28bdc376b09cb8c7a1014675cd2db6745
 X-EPHeader: CA
-X-CMS-RootMailID: 20261210210449eucas1p178da160be7d4eba7a811b0d006cc5356
+X-CMS-RootMailID: 20261210210444eucas1p28bdc376b09cb8c7a1014675cd2db6745
 References: <20261210-lz4-vendor-upstream-v4-0-3e06db958eee@samsung.com>
-	<CGME20261210210449eucas1p178da160be7d4eba7a811b0d006cc5356@eucas1p1.samsung.com>
-X-Stat-Signature: 8q3bujqy3rkqzyrdekzuu16z1ypotwmi
+	<CGME20261210210444eucas1p28bdc376b09cb8c7a1014675cd2db6745@eucas1p2.samsung.com>
+X-Stat-Signature: zjijdy9cthzsr44hitjno81a95mq3kmx
 X-Rspam-User:
-X-Spam-Status: No, score=-24.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 354EA2000F
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
+X-Rspamd-Queue-Id: EB176100009
 X-Rspamd-Server: rspam01
-X-HE-Tag: 1796936691-100552
-X-HE-Meta: U2FsdGVkX186DIwXKBb3P0CWpr9oHnqDMFIAuNOM20On7C7MNWgP96XvxXsemtnIQT6BzSsBykCJcEc4PSvIrFU0n8QJmt7jHRbwoIrqGReX2zOn1OrtREDOHhXXTYJ6wPviDSUEH7ogWhWM1X4E/PZkOgU4x1+243xHqOh9zbAT3KZQnkjUBidhLVwHQCHQYKLEtiJsqzhzTKyiXwlVfjccpiXtGj/veC6bs4VYy3HblM/MdwksbBP/TjToXBU/DKC7j/yXK6cAZmoo83VYuAh+tPMD0u5pbtPPmXer/08P3xxirh0ePAyRxcqc6OoZEKsNNSNHKcn3LO/acCYNNyQD9Yboip8ws3VtgpYFPmkCVjBvuzXLokJXHE5KTR6ToYmA/At+dWUwUSHod88B0VP8m9uO++y00CHXAYh4G53UTrljGTw731bm1WJaFD+swF/hKDIhd6ynmQrQ5zYJluG69BEzHfU67ZgxaOUqcPPPXt4Sj+aWgfGc+s8oRvcfgO6GDbhvUtBqTas95x4wkHQG5aOzk5OWPcAG5JP6qWVQaVH0GJ+f7BeamcM/pTwmbimTOkxwUWUJLO7jU7e1AU5XZtT1/IEa6WIV+fbxfrtmqj+5ylP5rAUTGOkCAnxG+P+iBNa5eW7aXJBMlSqvtUQMfHe92nrH26OUeo3TWCdZcMGS8UowqBNbRw4Jhg1bsAHT6E/P0HLiGf8wI+AthyRzMOyYYgxjrYGKiUd2fL9HspVQTvq3d8FR+YvXzfUVx6vwzJhTKpDFsicnklzMwUxPmzraU9STnH+hR3pCWUXXzbQMkFtUJUzETvItW/RwvTqlzVlOQ2pAOfTWR9PVVS3wb1uD4RHfxSAQMDKrdjmc8LvZ3o4NsLdpiCvCCY5FHEjpanW0v4ipSL6k1rFOyYpfqzmN42z8H6AD7lpw2DUYbxHTZ3iZfbFrAFWlmwcFGi1/qbVpWUd8EXFq4yt
- M8WbMzlx
- y9LyYYrtNopqBDBROYbrgptmdy6COjnUVv9iE4LeNJ5Wr+H+M+aLQtkbaVLtfd4EfVnKIQ2m6dHT83463k1bnuK6bo7WDCrtmbvZzEDkfffi+sl9zrq588qDj92oVY+J/UkDWi9riKAyP0zjQuti0opC3A24msKswkbEY+ALPS+ol91lTto/flLWc0B0snQmLbNgjXMh/I/AQ4bS0Jpz1bsa5aaj7YSbAXppi80ZfiKpdaQ9XBRt1gZriVLvbmQGkx3rSQFufoDvGPCOGjQredOOW54Y+F25Jcx91HjmnbrxYuRoGQaWHinvK7HqfeEwhn1JV
+X-HE-Tag: 1796936686-783952
+X-HE-Meta: U2FsdGVkX19c8ymObFmQJU5ullMrxpu1dZ7l9OXAec8rF35KirjRUPQyiV40hDGBCTN5qpjfDkuPNSQ428XZM7yPi4Wrd39ILqfJHXzjO7/2xwhYwX1mx+LzXgGGBGa/CTUwXPqdnBUbQKTb9gSOP/Semag+FS1xLdseUUcAnF4vdLFOO2W1KbZS/MFNXKEZdg7DAgGpxHnvopcy6xuyiSTvQSaj1/gPWWuYAK4m7wKY+HpgFpfJ6FYGRThCVSih4DLWQOvtPsCgMzqZzIWbqa/K95PIlY0kD3XJCmlP6tHlqBqYuEyY3njs+kCJiqb7+M1VR8/PTN6L2hFJ8F2Y/oArWIgsnBTj76EIKxzXJ8rQyGYzYijBf3+YWznHB5mxvZ6l46qkaRq/Y7co6/UFK1lGbBKxr2cLrzrZjsXZrSl05/W7KjgkvnOsnexTfHRhB3lDL6fk9chCS3HJ71y51wO2Wb5H0LKS5mDSBcPCWbGo+wprdJY3uqe+dlqkCag16kE+aADeibx/gQRxuK/Iv23Va8UQyUqQSRXRLuyLqXG7n8MczLSoP1Qhzuch9wLLoDZeLRigUN931wPDXGoY1fjbjjzMD8qaVaZKqvFWATPCYa0SfQozbbh9WBB7RYonJViwXx2pMM27cl8alXeJkH/Pw7jT3oeEn/scG13e09E8D/FZgr8zrrbt/URj4NuOWKcGf862icMcHIMn8ckkDs7vR/LGOE+HejLM1O/4SO5AQN6GluRtZ42z6Kd1IoaaYR/zt+xMk0tEZxtiBdnu7eWOP1kyLc1S5COvlHwdmp8+IpArS0w56ggCnrCQoT2G5kzvy4lhPpSjplbfA2xOlPrRdeTVDIIlS7WApGo0KMdWwULUdFV3bC23gwhP6RR6jX8pVWOUTEhRBWqKDVdNaVnbepEkRfyKPP3ZeOVt/9LVaTPQWHLZAIrXy5xnaSb/MoVGNqs6RDLzf4rgsw0
+ fBktAjft
+ h6I7Y2XD4HVF3VHnUICQt6mhLydShHAertHnXDEUvpeZc03i8EjQPO6t6NCfdOi3CTEnkKFirNYuwlCRiM5hdwETqauOUK2YVkwulOWVd1bLVH/6SJDtOMnKwrgXGBKatOT81BMGxemQ2CpW/65zqR/qm+8HOz6LEBxHpJN+x+S2UnzR/MB9tttwcgW9du1czqAvd8iop4rqotcAOl/FPiP3iemeRUjI7n/yIYb205zo/vaMUmr7j3I2lrft3OfiO7pCWUT2vXQW13EfVng5yyA6mjzzjZms4yY6LbGQpbXT36LTDECHEmNql845qd934Q1rn3LbX/hWhRn4dhVUAwLUdSUzl1hiwVCMg+GwcwEJO0M4urzLzFabSljhz2YxENIDMw1ayqt6izijHTkz1WRjK3E2jh9Z/HHzcntHgVcefJ/2G8HKEx4PrCPrrZriLN9AcL27sgVzT/XYQGmOLOQDenopB+WJJPTEA8Yh77pXZtz0=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -142,46 +142,34 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-erofs decompresses a pcluster in place when the slack after the output
-is at least LZ4_DECOMPRESS_INPLACE_MARGIN(compressed size). v1.11.1
-defines it as (compressedSize >> 8) + 32, but its fast decode loop, on
-by default for x86, arm64 and ppc64 (and riscv64 with fast misaligned
-access), copies matches in 64-byte steps since v1.11.0 and can
-overwrite input it has not read yet: of 172410 valid streams laid out
-as erofs does at exactly that margin, 3660 fail to decode, none with
-the fork. Images mkfs.erofs built did not hit this, but nothing in the
-format rules it out.
+lz4_init_compress_ctx() allocates LZ4HC_MEM_COMPRESS bytes for any
+non-zero lz4hc level. With the vendored LZ4 library that follows in this
+series, levels 10 and up need a ~64K workspace after the state, so
+allocate lz4hc_mem_compress(level) instead. It is LZ4HC_MEM_COMPRESS at
+every level until then.
 
-Upstream has since raised the margin to (compressedSize >> 8) + 65, the
-exact bound for its 64-byte copies, which takes a 4K pcluster's margin
-from 48 to 81 bytes. Take that change: upstream commit 3d5c81017890
-("lz4: in-place decompression : enlarge LZ4_DECOMPRESS_INPLACE_MARGIN()"),
-lz4 PR #2104 by Yann Collet, on upstream's dev branch after v1.11.1,
-applied to upstream/lz4.h unmodified; its NEWS entry and unit test are
-left out. Nothing builds upstream/ yet. The next re-sync to a release
-that has the change replaces this patch.
+The context is sized by the level as it is already sized by lz4 vs
+lz4hc: F2FS_IOC_SET_COMPRESS_OPTION, the only thing that changes an
+inode's level, refuses an inode with dirty pages or blocks.
 
-Link: https://github.com/lz4/lz4/pull/2104
 Signed-off-by: Michal Wilczynski <m.wilczynski@samsung.com>
 ---
- lib/lz4/upstream/lz4.h | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ fs/f2fs/compress.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/lib/lz4/upstream/lz4.h b/lib/lz4/upstream/lz4.h
-index e69ae5627dcee63f71c0a4e42c4c8c58f337426c..1aceecf63030d2102c669856a0e5d3aeb5e3b968 100644
---- a/lib/lz4/upstream/lz4.h
-+++ b/lib/lz4/upstream/lz4.h
-@@ -684,7 +684,9 @@ int LZ4_compress_destSize_extState(void* state, const char* src, char* dst, int*
-  * so it's possible to reduce memory requirements by playing with them.
-  */
+diff --git a/fs/f2fs/compress.c b/fs/f2fs/compress.c
+index d0e989254ffe4b86bc20194d9e0f8137a3efb4b8..39c1bfb3619a0732306b6b30e3063121e8162b21 100644
+--- a/fs/f2fs/compress.c
++++ b/fs/f2fs/compress.c
+@@ -252,7 +252,7 @@ static int lz4_init_compress_ctx(struct compress_ctx *cc)
  
--#define LZ4_DECOMPRESS_INPLACE_MARGIN(compressedSize)          (((compressedSize) >> 8) + 32)
-+/* The distance between input and output shrinks by the expansion of incompressible data, up to (compressedSize >> 8) + 2 bytes,
-+ * and must stay larger than the 63 bytes the decoder can write beyond a copy : margin = (compressedSize >> 8) + 2 + 63 (+32 up to v1.11.1) */
-+#define LZ4_DECOMPRESS_INPLACE_MARGIN(compressedSize)          (((compressedSize) >> 8) + 65)
- #define LZ4_DECOMPRESS_INPLACE_BUFFER_SIZE(decompressedSize)   ((decompressedSize) + LZ4_DECOMPRESS_INPLACE_MARGIN(decompressedSize))  /**< note: presumes that compressedSize < decompressedSize. note2: margin is overestimated a bit, since it could use compressedSize instead */
+ #ifdef CONFIG_F2FS_FS_LZ4HC
+ 	if (F2FS_I(cc->inode)->i_compress_level)
+-		size = LZ4HC_MEM_COMPRESS;
++		size = lz4hc_mem_compress(F2FS_I(cc->inode)->i_compress_level);
+ #endif
  
- #ifndef LZ4_DISTANCE_MAX   /* history window size; can be user-defined at compile time */
+ 	cc->private = f2fs_vmalloc(F2FS_I_SB(cc->inode), size);
 
 -- 
 2.34.1
