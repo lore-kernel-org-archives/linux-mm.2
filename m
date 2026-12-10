@@ -1,140 +1,106 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C1ED3606A682
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 00:47:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2FBF6606A331
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 00:56:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=iuTNGxZs
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PDRWc7mJ
 Received: by kanga.kvack.org (Postfix)
-	id 8A7146B05DC; Wed,  9 Dec 2026 19:47:35 -0500 (EST)
+	id 1DE536B05B1; Wed,  9 Dec 2026 19:56:25 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 87E8F6B05DD; Wed,  9 Dec 2026 19:47:35 -0500 (EST)
+	id 1B6376B05B3; Wed,  9 Dec 2026 19:56:25 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 76D436B05DE; Wed,  9 Dec 2026 19:47:35 -0500 (EST)
+	id 0CCA76B05B5; Wed,  9 Dec 2026 19:56:25 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 510AB6B05DC
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 19:47:35 -0500 (EST)
-Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id C40ED405A9
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 00:47:34 +0000 (UTC)
-X-FDA: 85526235228.09.B724487
-Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
-	by imf29.hostedemail.com (Postfix) with ESMTP id 98922120012
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 00:47:32 +0000 (UTC)
-Authentication-Results: imf29.hostedemail.com;
-	dkim=pass header.d=alien8.de header.s=alien8 header.b=iuTNGxZs;
-	dmarc=pass (policy=none) header.from=alien8.de;
-	spf=pass (imf29.hostedemail.com: domain of bp@alien8.de designates 65.109.113.108 as permitted sender) smtp.mailfrom=bp@alien8.de
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 80C866B05B1
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 19:56:24 -0500 (EST)
+Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id EF3ADC0625
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 00:56:23 +0000 (UTC)
+X-FDA: 85526257446.13.62A91A2
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf07.hostedemail.com (Postfix) with ESMTP id 2B57740012
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 00:56:22 +0000 (UTC)
+Authentication-Results: imf07.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=PDRWc7mJ;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf07.hostedemail.com: domain of baohua@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=baohua@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796863653;
-	b=Tplmth5jRTdXSUxAo8Vnb0W4ldCpjV/k3gtlVqRr+DeKTHdQaRzl6uuuNELZ4X3p6ThPHA
-	c/NOwje/OU7PiIIN1nWyGJq4YQGsT94iauHgLLRcgll68b+uadIC7MmfIikLDbiCT5a46H
-	VHQXdvDgyd+doCXBf0nYImWdVv97lVs=
+	t=1796864182;
+	b=ydVX3ejGX/c8wk8dz7wTSoI5kQBBCOgrqtY4AzOvSZtS2s3VmCVLWQ08hreNw7J+8NObkD
+	hJIybyU1LjsU80gyYYovhUH3VBPkBMy/wk5Q1esIa0hseDz4bJps6x3pwULdmG4RMyYTl3
+	BIq8t5K23AGC46kJh6NQZB4t+Y+TZCc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796863653;
+	s=arc-20220608; t=1796864182;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=32r0KVg3yvnkWyyfXyGiMGNfCgpksdzQ8przn1vmvlI=;
-	b=mayFo/o77Y9Siu1GJPsHdoaa6mq1MxbY9Qv2EQT0FagvUvUcsVdi8X4BFggHaBoMYKXz2j
-	ACnM0O6IgTEdibjLBWusbPosCJ4ZL/Hiahilq6hQkcjPAGbJTBFJbrieTmTR8V2yihKac9
-	ZEjCvGNLyRXMjeLcRAEiAsnRAbAp4hY=
+	bh=tnifXuMO34YlTM68UJNEIlbZcXEiVxwD3F82oUx+szw=;
+	b=2JwTV9vURQijhXomiDtzFajsgoeIYDALT1Ct7us5rW+txs7vVnEg+VScp4ZOQFE+BK1DjM
+	rqpWyLhAxKPE+hV91i2SwNrwB+ItooiFANaD2h2C4olUoIJ6zOFhUTtANWttdbVRm2BmxE
+	2/+J7A+JAJYrqBWzd6MfwwdMP9Kwtcc=
 ARC-Authentication-Results: i=1;
-	imf29.hostedemail.com;
-	dkim=pass header.d=alien8.de header.s=alien8 header.b=iuTNGxZs;
-	dmarc=pass (policy=none) header.from=alien8.de;
-	spf=pass (imf29.hostedemail.com: domain of bp@alien8.de designates 65.109.113.108 as permitted sender) smtp.mailfrom=bp@alien8.de
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id B00BA40E0277;
-	Thu, 10 Dec 2026 00:47:29 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id 7-9vC0cjG5FI; Thu, 10 Dec 2026 00:47:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1796863645; bh=32r0KVg3yvnkWyyfXyGiMGNfCgpksdzQ8przn1vmvlI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=iuTNGxZsEkXY/Ir8WYSxWFdh8/vKxlo0v5qL42KqTzijm92CqS6HTaDtgR631qwup
-	 dZgkcS1SWHXXHevREyvhopOBiOAAV2SxO25/+SaQJgrGKy39bmIDudz852uE0FU4Su
-	 5ZQ1LoWFQt5LFWz2vZCrenRj7F9NhKETucX7DKObdGodG14ICivrxa9xGVSqL1aGvF
-	 j1igv4SmWh/aLR+Rh2VLVr3zjNrZO9IZaJBtyOEb7AZjNv4/woPr5ChyZ5QO/HqgMk
-	 nVKvruA3QnyRju+rk/Vai/q/6qtsNEoy9uQqXs+pXca3Xc3APw8LLmL5ooqILL4tw9
-	 lEf2X1XXV12IDLIJjkRZKeSDDJlV27MI/ZWxSwDoYwsU8Q7VkA3t367sIjtamxv3+i
-	 iYYnJikxVdj+C1cdVesFIhtkxJX9h5YnNPvOzSPbukqiQwXH1dzz/g6XGehXkJp6w4
-	 YS3MkWwyp22kYEb1+ey2HdUiOHC99CwYYjKiieHx3vKqNsYJpFwzDwBwBAtZ+8Q1oz
-	 3Ex/iEXjTcxK+TAu+DwTzdQDlGAbmVuPOucPCqsIiN/Ui/248gbPq4rjHnuGrsFNbz
-	 SZZNz+IQkAG/0YCJ/qKBGkDTM6cMk8zDHu7EailNfZAIycCP/U8kSSbA9wnoQ3FUyW
-	 GR2v8h2c2dTWNlOZWl2v64Jk=
-Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
-	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 0E62040E0244;
-	Thu, 10 Dec 2026 00:46:24 +0000 (UTC)
-Date: Wed, 9 Dec 2026 16:46:20 -0800
-From: Borislav Petkov <bp@alien8.de>
-To: Chris Down <chris@chrisdown.name>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Lorenzo Stoakes <ljs@kernel.org>, Jeff Xu <jeffxu@google.com>,
-	David Hildenbrand <david@kernel.org>,
-	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>,
-	Pedro Falcato <pfalcato@suse.de>, Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
-	Andrey Vagin <avagin@gmail.com>,
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
-	Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>, Jiri Olsa <jolsa@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Vincenzo Frascino <vincenzo.frascino@arm.com>,
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org,
-	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org, x86@kernel.org,
-	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
-	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
-	linux-kernel@vger.kernel.org, kernel-team@meta.com,
-	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
-Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
- boot
-Message-ID: <20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
-References: <cover.1796862702.git.chris@chrisdown.name>
+	imf07.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=PDRWc7mJ;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf07.hostedemail.com: domain of baohua@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=baohua@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id A5FB16206B
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 00:56:21 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5ECDF1F00A14
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 00:56:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796864181;
+	bh=tnifXuMO34YlTM68UJNEIlbZcXEiVxwD3F82oUx+szw=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=PDRWc7mJP+aOUAEgiYgO+q+v6ZnXrP2LXGTDwCOng782u9MfPyuPkXDDrSnT2TJrS
+	 6IsgS/wkEmNPCYXlO7MH0rEO3uuTiRCJbb+2/R6og55ZlVEk0p23zXrDsZLXydtelT
+	 cUuDzvdz01u8PzWrIcNHkQXFYdT2P/4zjiZJJhQnqJt6KLnHF1MDdKSLgUO1YbEpPc
+	 jEOG+GvDFC3iNa5JX60e43uFgtBo3LVAbC0BE8Aiizu0sGdxqmmHPbDgW7Ne85K3Mh
+	 nsmET1hwgHv/72stpKY4mbvildS3Ijb6MQATcy014UuUDTnyvIufdx81Gx00/MoDO3
+	 1vmcq4ir6jNcg==
+Received: by mail-qk1-f169.google.com with SMTP id af79cd13be357-94961b68685so153961485a.3
+        for <linux-mm@kvack.org>; Wed, 09 Dec 2026 16:56:21 -0800 (PST)
+X-Gm-Message-State: APuU4Z/IqbePS4UOBkJTQifHxVCqKE5/XdLIW0jhorGdtLgh0wvM6BmD
+	QGsTIdc6W75fJhQXBRiX9okbqQlAAWHY658BR1YLRYhhgnyxa+ZeeLSyXOk1GwDs9l/qhi3almk
+	t3lhMxasrhtOjxe10erOV7OA9HBgotag=
+X-Received: by 2002:a05:620a:1b8c:b0:93c:5c60:c3bb with SMTP id
+ af79cd13be357-94ac2e9c678mr786307685a.62.1796864180715; Wed, 09 Dec 2026
+ 16:56:20 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <cover.1796862702.git.chris@chrisdown.name>
-X-Rspamd-Queue-Id: 98922120012
-X-Stat-Signature: qeo3454rtz4cuksg18ttdxudueotugfo
+References: <20261127061630.11290-1-baoquan.he@linux.dev> <20261127061630.11290-2-baoquan.he@linux.dev>
+In-Reply-To: <20261127061630.11290-2-baoquan.he@linux.dev>
+From: Barry Song <baohua@kernel.org>
+Date: Thu, 10 Dec 2026 08:56:09 +0800
+X-Gmail-Original-Message-ID: <CAGsJ_4yokTDkw4zB9z+ezvqPADB2egRyZ6FYj8VEs5Ruh+h0Dg@mail.gmail.com>
+X-Gm-Features: Aa3M54omePutn5C75rUjU1UAzQ1kMitmIJv4guHguPCNbtbHYYUqILQWZq_vDFM
+Message-ID: <CAGsJ_4yokTDkw4zB9z+ezvqPADB2egRyZ6FYj8VEs5Ruh+h0Dg@mail.gmail.com>
+Subject: Re: [PATCH v6 1/4] mm/mglru: add MM_WALK_EMPTY stats and tracepoint
+To: Baoquan He <baoquan.he@linux.dev>
+Cc: linux-mm@kvack.org, akpm@linux-foundation.org, david@kernel.org, 
+	kasong@tencent.com, ljs@kernel.org, qi.zheng@linux.dev, 
+	shakeel.butt@linux.dev, axelrasmussen@google.com, yuanchu@google.com, 
+	weixugc@google.com, baolin.wang@linux.alibaba.com, liam@infradead.org, 
+	vbabka@kernel.org, rppt@kernel.org, mhocko@suse.com, riel@surriel.com, 
+	harry@kernel.org, jannh@google.com, lance.yang@linux.dev, hannes@cmpxchg.org, 
+	Baoquan He <hebaoquan@kylinos.cn>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1796863652-919307
-X-HE-Meta: U2FsdGVkX19Y1OdR9p+FdU3qUMXBCQ7ETDXwsibjT4z1jM4q6kNSKfjiTZDG2phbr3Vhp8ojzniKSZd/SIyFsEEeRK/WI3JozKIQmZQNWc0mOpu0dUbqLNoSNOexUy8/4Ck44/xMtPNLMBLIbm+mznwKhDEXv9LS+gNS8ro+eDdWQI5NOfHglWw3AHwWZQRb4GvuoHmUytQ0RseqbC8csBcpP7yE/NXwRNNOVwFkt/2htcYAWFBstm2seI+juTZUQhqqe9v0OrdJkiOBNU//FlajQSWs1BuJbErkjr14V/mS4gwSYM25hrrwUhitvcvyFvgeSuvmhL9P6FiToguL1/sZgUAHYqGBdie++lNNgosN8lvrfB3Q6Tz8EqplfgXbY28QlbkY2gA8WUelkJibUfWRZOCRENdhB7jjOV/3S0PJFMcRQLgnp7AUMnAQWNRFr5XfmaLw1G3vJteZ8t7u6p5pvFN6b7G56LaZnpLRdTBua+Oj3lbX5GNKV0DFnOquzRWSlXaXXyMJSuLyAiC5V3INoOJiMah1P70QJzr2E+s3TJNaWOtGEaIklSElt1Pgq32FH/ATk/NU0Fb6k1kv5/9JsNJhfzHVOgKCJUbN/t9GCiENUcnbNsfveprXQ3jmNXHTHxVAI3M0r1oxZC18ctWPd+WonZLnlQ++sr6WqCiFhwaDRhFC6kQWeDx0xdnjHlU4WAs4bJiBLLbu8FBT6fV3Z+q/MbfXWrqFzN37QtTcfTMqMX2mQYT2KKDshGCmMvxBD/Wgf3hZ2ITyTtz1E8fgIjzx5HNUFCp2WTKiFFGhpQmHprT1UrVknGZIdi+iKSZCXLLd0LrGoAmnUbcAsjrQMuWwvBjif4E0k0KnpCbupn9QFBZaVV9VQwrrYVkF6NlhSgx8yXrmz1KJPpb00PHkhtQxLihogMAKbtmsGsT2BWXGajohH+6TKqOuqHF2BpYIrTXjSMnd+nNAubb
- 95bz4raZ
- PIZkq/UI59d2QR2Igpug2hg90dea8EmPH77tYRdSjIGuR1K+ylYZzoOj0vwWZ59IAlXbsiKbnUUHW88wZUQ34Ff55vIp/clpVSkxh3FQtTJSNc02eVKY4BFUAVPg8H7OgJVHj4q1PdO2DNGLXmYiDYmBT9fJPJz0Noi6ES5/DKfUw0x6B0sritQlc9maFLVRl9vG7TPnurNPxaHj6MKEaibDZ1slBktoBBrKUAdJ1voDI5rSlSOJzEO8z522PhmHg71nwjB65WVS0BBbc5aB4UYckm70fZBJtnygEcMQeUa8IK0w0lo26GQHHG4AdBksZtfnVl2rpyDbnyTITiampDGKy+7c/maOsVYeJ9dJIz4KWmEbzhmC+ZWtJUKMiGD97wDJ3ah3uBYMpGtyfxQP5HyDM2nUKv9DNm9VCAE/WV281OqcbVj3/JYMspeYvxg7HNzMg
+X-Stat-Signature: airfr4a9qg8go3on5gsioqwoandkjbx9
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 2B57740012
+X-HE-Tag: 1796864182-497902
+X-HE-Meta: U2FsdGVkX19bLPh/13nUdmWaLHyG+ZEGgD1Lxy3hglMFasQJPQq+FgeU2DTLgqsGcIv1eWu03fWsGTr2F273GiYrRibzattcMgOKZ3PvSVeJjhaW3UikDVXyxuotOh8uiIAIRPAEmAvTRnqdwFkdGjIwkJ96LurrlaGA4qW7Su3sLElKXawLtXYBfvs5dpk9jUgVhXVhoY4d8g8O2L2XFf4xdJgkGGsRquh68Pqgo37or3qrgmR9GTwxZBqdr7xf3GWUnglFpdzkg44TAoG3uLju/JsgkSdqW+IF4pA6x9sYlh5L1DGY0dIMu4L8UzLHV2ZL+9TnYSVBg2/C09NJpkhL/Efg/0oNWm2PlN+E2cGzyu1D/iYt1jTaTsA6l/boc6rWmEn8JVutb0mz8P5ScQVjenS/A/565SlIp5dfmq7oUhPpOpRFpN6AEQdD9b8YIzDnGL0jsY7u73wioEkq8X0CvH5c+7Axol2MQWZWbVKxfExOKYSBaBPXgifMoIEzPwFoLy74tf0ufR/F8l5rpNvOJ91M/jZTKWmnKG35albARhY6sn4YuaClDfvxQjHDricSGUinuKTOXEDUeHZfsParOzB57MmQHiBiZfW/US5Owz9zFsZV1acsHXVS6AwALE7cQwwJWPvglROiDLj+GJCMXEB9xGt15s6pPla4FKxdsauyLHWgP8z0L7NVgfomroSEo9RAWWbDZSlQbY/KjaFv+EYnIzmvQ9W3nvQ2UhmFOXPMSU1bkyFku4yW9gU3gOFAv+e4FcI9+QLfWsngp4gfvQUSb6jkIz+v7aibvRloH5WuBCdXYeq4ebEGPXO9NJZ9OIouIM+t4QJfDW2ZhG76mOUMJnc/8WHqd1mEArVIklQ9vQ+16u+++Wl92RMwszD+q54A5Dk9DbpHEkSPmZenD+vjlbjBK5W6VIOiXkCO7XRlPzEZM98cPUDYQFnEvsHxBWzii9Py1FXMG/d
+ u2sd6txs
+ nnQieJtXErvO1M953OtiezT/bJCmPxzDow/xTjMHQ6nVSRDZrDh/ucca6Sf8CvqNI5hCEzVhQRtbetRA6iaurxDlze4WjoFi/dGpl9mP+7LYaKUcjH5ppqNnbnABwoFeZhVwakkXKOX+B0r2c3E3H8uCX8g3enlCWclug4hXuzontndEzigiWMmkZ4rEM5dlwj/Jtd1COId/eDyZ07FQ2PC4F6XUopR0PS3IKfUu6WHsvb2yfkZzt7tDp9FrZvOzegJNMtykpgqtprtDfCy3bvVqL/gjXuj3X8jq8shWgW2ihnA/TUv3Pgde4Xd7a2DNHm6hn76WR1134wo3U6/BS87rXJ07QzIIVCfDsPH1ZJZfyoBap/17YBoHTPU5ydny/anBI1eqPIiydCGsqp/ye443UR40fcuCxfL1lVS3fyKcyO6zG9DN9UBHO4hS9x+J9fioDvHKCo44KkUiasEuBqCwFHOFrfe+UCLjWIkwepuIoFEFv8dVLsm+Yk4cXyUCh0wWdjJa/HkNb/0xN3fvn8EuEvwsnu0tMHQ4XT6gvlzoMKEEVjWB01wAC3Q==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -143,40 +109,247 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 09, 2026 at 07:32:52PM -0500, Chris Down wrote:
-> System mapping sealing is currently a build time choice. Hosts which
-> want it and hosts which need to move or unmap these mappings therefore
-> need separate kernels, which is not ideal. Let's allow the administrator
-> to choose at boot time.
+On Fri, Nov 27, 2026 at 2:16=E2=80=AFPM Baoquan He <baoquan.he@linux.dev> w=
+rote:
+>
+> From: Baoquan He <hebaoquan@kylinos.cn>
+>
+> Add per-walk counters to measure empty aging walks, which traverse an mm'=
+s
+> page tables but find no young leaf for the current lruvec (node+memcg).
+> These are common on multi-NUMA node systems because lru_gen_use_mm() mark=
+s
+> an mm for all nodes at every context switch.
+>
+> New counters (accumulated in mm_state->stats[]):
+>
+>   MM_WALK_TOTAL        - page-table walks completed
+>   MM_WALK_EMPTY        - walks that found no young leaf for this lruvec
+>   MM_LEAF_EMPTY_WALKS  - leaf entries scanned during empty walks
+>
+> A walk is empty when MM_LEAF_TOTAL > 0 and MM_LEAF_YOUNG =3D=3D 0.
+> MM_LEAF_YOUNG already counts only the young leaves whose folio is in this
+> lruvec, which is the condition the PUD-level filter of the following
+> patches uses.
+>
+> The new tracepoint mm_vmscan_lru_gen_walk() fires after each walk, and th=
+e
+> debugfs lru_gen output ("TYFAWEE") exposes the counters.
+>
+> Signed-off-by: Baoquan He <hebaoquan@kylinos.cn>
+> ---
+>  include/linux/mmzone.h |  3 +++
+>  mm/trace_vmscan.h      | 28 ++++++++++++++++++++++++++++
+>  mm/vmscan.c            | 32 ++++++++++++++++++++++++++++----
+>  3 files changed, 59 insertions(+), 4 deletions(-)
+>
+> diff --git a/include/linux/mmzone.h b/include/linux/mmzone.h
+> index 14c58bbd1606..12cba15a02fa 100644
+> --- a/include/linux/mmzone.h
+> +++ b/include/linux/mmzone.h
+> @@ -631,6 +631,9 @@ enum {
+>         MM_LEAF_YOUNG,          /* young leaf entries */
+>         MM_NONLEAF_FOUND,       /* non-leaf entries found in Bloom filter=
+s */
+>         MM_NONLEAF_ADDED,       /* non-leaf entries added to Bloom filter=
+s */
+> +       MM_WALK_TOTAL,          /* page-table walks completed */
+> +       MM_WALK_EMPTY,          /* walks that found no young leaf for thi=
+s lruvec */
+> +       MM_LEAF_EMPTY_WALKS,    /* leaf entries scanned during empty walk=
+s */
+>         NR_MM_STATS
+>  };
+>
+> diff --git a/mm/trace_vmscan.h b/mm/trace_vmscan.h
+> index 9dafdb5bd3ce..b0c2af65c1ea 100644
+> --- a/mm/trace_vmscan.h
+> +++ b/mm/trace_vmscan.h
+> @@ -508,6 +508,34 @@ TRACE_EVENT(mm_mglru_aging,
+>                 __print_array(__entry->nr_anon, MAX_NR_GENS, sizeof(unsig=
+ned long)),
+>                 __print_array(__entry->nr_file, MAX_NR_GENS, sizeof(unsig=
+ned long)))
+>  );
+> +TRACE_EVENT(mm_vmscan_lru_gen_walk,
+> +
+> +       TP_PROTO(int nid, unsigned long seq, int leaf_total,
+> +                int leaf_young, bool empty),
 
-Nov 03 Chris Down [PATCH v2 0/8] mseal sysmap: Choose system mapping sealing at boot
-Dec 07 Chris Down [PATCH v3 0/4] mseal sysmap: Choose system mapping sealing at boot
-Dec 09 Chris Down [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at boot
+Could we include the memcg ID here as well? Otherwise, there's
+no way to tell which memcg is being scanned.
 
-Please stop spamming!
+> +
+> +       TP_ARGS(nid, seq, leaf_total, leaf_young, empty),
+> +
+> +       TP_STRUCT__entry(
+> +               __field(int, nid)
+> +               __field(unsigned long, seq)
+> +               __field(int, leaf_total)
+> +               __field(int, leaf_young)
+> +               __field(bool, empty)
+> +       ),
+> +
+> +       TP_fast_assign(
+> +               __entry->nid =3D nid;
+> +               __entry->seq =3D seq;
+> +               __entry->leaf_total =3D leaf_total;
+> +               __entry->leaf_young =3D leaf_young;
+> +               __entry->empty =3D empty;
+> +       ),
+> +
+> +       TP_printk("nid=3D%d seq=3D%lu leaf_total=3D%d leaf_young=3D%d emp=
+ty=3D%d",
+> +               __entry->nid, __entry->seq, __entry->leaf_total,
+> +               __entry->leaf_young, __entry->empty)
+> +);
+> +
+>  #endif /* CONFIG_LRU_GEN */
+>
+>  TRACE_EVENT(mm_vmscan_write_folio,
+> diff --git a/mm/vmscan.c b/mm/vmscan.c
+> index 81797b71228f..c755d4914d76 100644
+> --- a/mm/vmscan.c
+> +++ b/mm/vmscan.c
+> @@ -4375,8 +4375,32 @@ static bool try_to_inc_max_seq(struct lruvec *lruv=
+ec, unsigned long seq,
+>
+>         do {
+>                 success =3D iterate_mm_list(walk, &mm);
+> -               if (mm)
+> +               if (mm) {
+> +                       bool empty =3D false;
+> +
+>                         walk_mm(mm, walk);
+> +                       /*
+> +                        * A walk that traversed page tables but found no=
+ young
+> +                        * leaf for this lruvec (node+memcg) is pure wast=
+e: the
+> +                        * PUD-level filter will skip it next generation.
+> +                        * MM_LEAF_YOUNG only counts leaves whose folio b=
+elongs
+> +                        * to this lruvec, so it is the condition the fil=
+ter
+> +                        * uses as well.
+> +                        */
+> +                       if (walk->mm_stats[MM_LEAF_TOTAL]) {
+> +                               walk->mm_stats[MM_WALK_TOTAL]++;
+> +                               if (walk->mm_stats[MM_LEAF_YOUNG] =3D=3D =
+0) {
+> +                                       walk->mm_stats[MM_WALK_EMPTY]++;
+> +                                       walk->mm_stats[MM_LEAF_EMPTY_WALK=
+S] +=3D
+> +                                               walk->mm_stats[MM_LEAF_TO=
+TAL];
+> +                                       empty =3D true;
+> +                               }
+> +                       }
+> +                       trace_mm_vmscan_lru_gen_walk(
+> +                                       lruvec_pgdat(lruvec)->node_id, wa=
+lk->seq,
+> +                                       walk->mm_stats[MM_LEAF_TOTAL],
+> +                                       walk->mm_stats[MM_LEAF_YOUNG], em=
+pty);
+> +               }
 
-From: Documentation/process/submitting-patches.rst
+Since we're tracing each individual mm walk here, we might want
+to include some information to identify the mm as well. Also,
+as mentioned above, we're missing the memcg ID.
 
-Don't get discouraged - or impatient
-------------------------------------
+If we don't need to identify individual mms (which seems somewhat
+tricky anyway, given that mm_struct has no unique ID), could we
+instead accumulate the stats in local variables and emit a single
+trace event after the do-while loop?
 
-After you have submitted your change, be patient and wait.  Reviewers are
-busy people and may not get to your patch right away.
+>         } while (mm);
+>  done:
+>         if (success) {
+> @@ -6010,14 +6034,14 @@ static void lru_gen_seq_show_full(struct seq_file=
+ *m, struct lruvec *lruvec,
+>
+>         seq_puts(m, "                      ");
+>         for (i =3D 0; i < NR_MM_STATS; i++) {
+> -               const char *s =3D "xxxx";
+> +               const char *s =3D "xxxxxxxx";
+>                 unsigned long n =3D 0;
+>
+>                 if (seq =3D=3D max_seq && NR_HIST_GENS =3D=3D 1) {
+> -                       s =3D "TYFA";
+> +                       s =3D "TYFAWEE";
+>                         n =3D READ_ONCE(mm_state->stats[hist][i]);
+>                 } else if (seq !=3D max_seq && NR_HIST_GENS > 1) {
+> -                       s =3D "tyfa";
+> +                       s =3D "tyfawee";
 
-Once upon a time, patches used to disappear into the void without comment,
-but the development process works more smoothly than that now.  You should
-receive comments within a week or so; if that does not happen, make sure
-that you have sent your patches to the right place.  Wait for a minimum of
-						     ^^^^^^^^^^^^^^^^^^^^^
 
-one week before resubmitting or pinging reviewers - possibly longer during
-^^^^^^^^
+This is definitely not your fault, of course.
 
-busy times like merge windows.
+These magic letters have been driving me crazy for quite some
+time. I'm dying here. :-)
 
--- 
-Regards/Gruss,
-    Boris.
+Now that we're touching this code, could we make the output
+a bit more human-readable?
 
-https://people.kernel.org/tglx/notes-about-netiquette
+Anyway, it's up to you. We can always address this in a
+follow-up patch. Or perhaps we don't need to expose these
+stats through debugfs at all, given that you've already
+added the tracepoint above. That would also save us some
+memory in mm_state.
+
+@@ -6121,6 +6122,13 @@ static void *lru_gen_seq_next(struct seq_file
+*m, void *v, loff_t *pos)
+        return mem_cgroup_lruvec(memcg, NODE_DATA(nid));
+ }
+
++static const char * const mm_stat_names[NR_MM_STATS] =3D {
++       [MM_LEAF_TOTAL]         =3D "leaf_total",
++       [MM_LEAF_YOUNG]         =3D "leaf_young",
++       [MM_NONLEAF_FOUND]      =3D "nonleaf_found",
++       [MM_NONLEAF_ADDED]      =3D "nonleaf_added",
++};
++
+ static void lru_gen_seq_show_full(struct seq_file *m, struct lruvec *lruve=
+c,
+                                  unsigned long max_seq, unsigned long *min=
+_seq,
+                                  unsigned long seq)
+@@ -6158,20 +6166,16 @@ static void lru_gen_seq_show_full(struct
+seq_file *m, struct lruvec *lruvec,
+                return;
+
+        seq_puts(m, "                      ");
+-       for (i =3D 0; i < NR_MM_STATS; i++) {
+-               const char *s =3D "xxxx";
+-               unsigned long n =3D 0;
+-
+-               if (seq =3D=3D max_seq && NR_HIST_GENS =3D=3D 1) {
+-                       s =3D "TYFA";
+-                       n =3D READ_ONCE(mm_state->stats[hist][i]);
+-               } else if (seq !=3D max_seq && NR_HIST_GENS > 1) {
+-                       s =3D "tyfa";
+-                       n =3D READ_ONCE(mm_state->stats[hist][i]);
+-               }
++       if (seq =3D=3D max_seq && NR_HIST_GENS =3D=3D 1)
++               seq_puts(m, "    mm_walk (current):\n");
++       else if (seq !=3D max_seq && NR_HIST_GENS > 1)
++               seq_puts(m, "    mm_walk (historical):\n");
++       else
++               return;
+
+-               seq_printf(m, " %10lu%c", n, s[i]);
+-       }
++       for (i =3D 0; i < NR_MM_STATS; i++)
++               seq_printf(m, "      %-20s %lu\n", mm_stat_names[i],
++                               READ_ONCE(mm_state->stats[hist][i]));
+        seq_putc(m, '\n');
+
+ }
+
+>                         n =3D READ_ONCE(mm_state->stats[hist][i]);
+>                 }
+>
+
+Thanks,
+Barry
 
