@@ -1,86 +1,86 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6D83D606A68E
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 11:57:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D6B0F606A6AB
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 11:57:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=YLKjv+PS
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Xm9yRzWP
 Received: by kanga.kvack.org (Postfix)
-	id C90AC6B07C9; Thu, 10 Dec 2026 06:57:02 -0500 (EST)
+	id 5D9846B07CB; Thu, 10 Dec 2026 06:57:06 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id C68516B07CB; Thu, 10 Dec 2026 06:57:02 -0500 (EST)
+	id 58C2D6B07CD; Thu, 10 Dec 2026 06:57:06 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id B7D9E6B07CC; Thu, 10 Dec 2026 06:57:02 -0500 (EST)
+	id 4790B6B07CE; Thu, 10 Dec 2026 06:57:06 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id C43446B07C9
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 06:57:01 -0500 (EST)
-Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 34F47140688
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 11:56:57 +0000 (UTC)
-X-FDA: 85527922074.28.12C8E4C
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id C4E396B07CB
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 06:57:05 -0500 (EST)
+Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 5B1FF1A0689
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 11:57:05 +0000 (UTC)
+X-FDA: 85527922410.20.EF55BB9
 Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
-	by imf29.hostedemail.com (Postfix) with ESMTP id 004CE120011
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 11:56:54 +0000 (UTC)
-Authentication-Results: imf29.hostedemail.com;
-	dkim=pass header.d=ibm.com header.s=pp1 header.b=YLKjv+PS;
+	by imf17.hostedemail.com (Postfix) with ESMTP id 1105140015
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 11:57:02 +0000 (UTC)
+Authentication-Results: imf17.hostedemail.com;
+	dkim=pass header.d=ibm.com header.s=pp1 header.b=Xm9yRzWP;
 	dmarc=pass (policy=none) header.from=ibm.com;
-	spf=pass (imf29.hostedemail.com: domain of hca@linux.ibm.com designates 148.163.158.5 as permitted sender) smtp.mailfrom=hca@linux.ibm.com
+	spf=pass (imf17.hostedemail.com: domain of hca@linux.ibm.com designates 148.163.158.5 as permitted sender) smtp.mailfrom=hca@linux.ibm.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796903815;
-	b=RdZYHGO1QsL/ecFv9mtiVBicDooFrTsplk3OECKpFkloceoP1DSyjlGyByKhtQXTj0cS+Y
-	Scm+Z5+G3ccUe2GTkk1KjVs3IwfNx5E9CGo85hK48k8G6/ale1rcztMGr14Yz7EqO9hzhV
-	J3LIo4x/ERNIjY7gXT8ZV9tB35VNff4=
+	t=1796903823;
+	b=EZPqIwrSxrx3DIHgCp5+whutNuCO5YtKo7hq0w6I+Yt8JF++i/379Q6WApZFNZsoSRlYap
+	sxRMpGASpn/mNAFqhoDudHILljQxKgXWud1bRw8NhmqqQgoXsDhVhe1VpF5dpYzlfjwFnl
+	RMKy4pWARRMbOPzCQmjVY55ni2/nz1c=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796903815;
+	s=arc-20220608; t=1796903823;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=e2WgayingNDgAdLkYn/uGsto9jm/oRtO25MWR+9CEC0=;
-	b=56FP30jeGKlQQH7idkCZOyrnwaEygi/srXA6B9HM9jlzN5gqKplST6vwwwRk4biR/ssKdO
-	IAhTGxCB2hkcCVJLEwQOUvQ0+TdSxdwvH5LCLpBgPt61GPYP0Dwc+9Z6okx2vGmLtt7CIg
-	iqf2fNFQ7cKxJTfVNgqyWMIoay0T25c=
+	bh=aabLx5ggP3n+XT4WWq5xzIc4/T0taOyG0C2ZxzcGfzE=;
+	b=cjH0wIB8fVEzsPofdEUl7itnpIdZQWsJaHOY46Q22vqzTWLeurrOCagZGIxXxTH3dgQWfa
+	EW9otu/NGWKDN58/6beSrhQKbY59FF2LEra7sP5cNZcQBfWbiqq3puYZbZ7qq2Q8k8AJlK
+	usDXhqOMkHd3ZDPZQYur6VJVipD4zIs=
 ARC-Authentication-Results: i=1;
-	imf29.hostedemail.com;
-	dkim=pass header.d=ibm.com header.s=pp1 header.b=YLKjv+PS;
+	imf17.hostedemail.com;
+	dkim=pass header.d=ibm.com header.s=pp1 header.b=Xm9yRzWP;
 	dmarc=pass (policy=none) header.from=ibm.com;
-	spf=pass (imf29.hostedemail.com: domain of hca@linux.ibm.com designates 148.163.158.5 as permitted sender) smtp.mailfrom=hca@linux.ibm.com
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9LuXLv3495491;
-	Thu, 10 Dec 2026 11:56:38 GMT
+	spf=pass (imf17.hostedemail.com: domain of hca@linux.ibm.com designates 148.163.158.5 as permitted sender) smtp.mailfrom=hca@linux.ibm.com
+Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9LpeAh3495366;
+	Thu, 10 Dec 2026 11:56:41 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
 	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=e2WgayingNDgAdLkY
-	n/uGsto9jm/oRtO25MWR+9CEC0=; b=YLKjv+PSteXGa8RmJdZojG76vkUc10U7p
-	QJgCiyjqnpFeSuWqQJyOxrYCyCvRdaXSnIFDQHkTVWYUQDh9IM+hN6co93dGbQyX
-	mynwJUtpLpuBIxlx4FnEjjBPGCQFbjBT352nhgfubmhkRtI2SR2IqnU4PzDqFfM/
-	ujk/LzCvthr63S9lElU+pX0ZcmotlziUEFScicRc0wNUYfpjlxurlu2DCPmqzJ4y
-	232Ba05K4+bA0LTmgH6MQC1Mb/tKpIzcvdbsFBErJAm2lPVyIJ4zmmmUPRDqwzGp
-	4LaO3n1apJa3dw93mNGf5luFseXR6M9GGKjFdIiFMpqJOUbiaKYGQ==
+	:mime-version:references:subject:to; s=pp1; bh=aabLx5ggP3n+XT4WW
+	q5xzIc4/T0taOyG0C2ZxzcGfzE=; b=Xm9yRzWPbFnIhfIvt07rkSY55IJ/Ab5C0
+	cL22AS6qOZ6iyvbth5QHuIe1HhBeJaHPhrRrAalqAB3aRlSAKTSVoFX8TjQdReWt
+	IMTz0XRG+rbYHfof+k7J87THLxB+Y+FPOZHreED28Ygf92zMxUGTgoZ5pNlLDz4j
+	O2/00tLJk0gTY/JmgsJC21bH91mkZ23tiG5j6DBOQZHDKMJuVtNTCQcNOjVnAvT6
+	UIhS0iOD+tiCvGC2Wk9LA5i/K10CM1qR00pQOofzNvhuzpG3KSn6zHsRfKgwNH5B
+	ePx8kRSG1SCKftOeeX7RsfAd5XmRXlLU+Eh4WLaAX1w839RtKEJbw==
 Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4je78un0qv-1
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4je71qnefv-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 10 Dec 2026 11:56:38 +0000 (GMT)
+	Thu, 10 Dec 2026 11:56:41 +0000 (GMT)
 Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA7EEP81052784;
-	Thu, 10 Dec 2026 11:56:37 GMT
-Received: from smtprelay07.wdc07v.mail.ibm.com ([172.16.1.74])
-	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jf0j6dked-1
+	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA7ABV31052789;
+	Thu, 10 Dec 2026 11:56:40 GMT
+Received: from smtprelay06.dal12v.mail.ibm.com ([172.16.1.8])
+	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jf0j6dkeg-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 10 Dec 2026 11:56:37 +0000 (GMT)
+	Thu, 10 Dec 2026 11:56:40 +0000 (GMT)
 Received: from smtpav02.dal12v.mail.ibm.com (smtpav02.dal12v.mail.ibm.com [10.241.53.101])
-	by smtprelay07.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BABua1d26870298
+	by smtprelay06.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BABudOH45089046
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 10 Dec 2026 11:56:36 GMT
+	Thu, 10 Dec 2026 11:56:39 GMT
 Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id EB4015805C;
-	Thu, 10 Dec 2026 11:56:35 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id 0C1B15805C;
+	Thu, 10 Dec 2026 11:56:39 +0000 (GMT)
 Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 24FE65805A;
-	Thu, 10 Dec 2026 11:56:33 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id 381E75805A;
+	Thu, 10 Dec 2026 11:56:36 +0000 (GMT)
 Received: from tuxmaker.lnxne.boe (unknown [9.87.85.9])
 	by smtpav02.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Thu, 10 Dec 2026 11:56:32 +0000 (GMT)
+	Thu, 10 Dec 2026 11:56:36 +0000 (GMT)
 From: Heiko Carstens <hca@linux.ibm.com>
 To: Andrew Morton <akpm@linux-foundation.org>,
         Muchun Song <muchun.song@linux.dev>,
@@ -97,9 +97,9 @@ Cc: Luiz Capitulino <luizcap@redhat.com>,
         Michal Hocko <mhocko@suse.com>, Arnd Bergmann <arnd@arndb.de>,
         kasan-dev@googlegroups.com, linux-mm@kvack.org,
         linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v2 6/7] s390/pageattr: Add helpers to replace kernel page table entries
-Date: Thu, 10 Dec 2026 12:56:12 +0100
-Message-ID: <20261210115613.2684136-7-hca@linux.ibm.com>
+Subject: [PATCH v2 7/7] s390: Re-enable ARCH_WANT_OPTIMIZE_HUGETLB_VMEMMAP
+Date: Thu, 10 Dec 2026 12:56:13 +0100
+Message-ID: <20261210115613.2684136-8-hca@linux.ibm.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261210115613.2684136-1-hca@linux.ibm.com>
 References: <20261210115613.2684136-1-hca@linux.ibm.com>
@@ -107,43 +107,44 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-TM-AS-GCONF: 00
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA0NSBTYWx0ZWRfX4SfcVKN0JB42
- IOyQ7OQYsbivLEVLgyTA11XEqWt/9hrQKC6QewbVA9HrpSFdXIHJ7mKeAoDRudRSmcitGB+K5jI
- flJ9Ry7htDmHP4hw+aPCk9SPvYpY82bWetvsdPmmNrdE0ExLoAjmgPiR442i3QgRgcSMpCdtBxi
- kVfvR4yVtnBp9xJmkiYUhmcz/6S0d6sqNtwLLx74CpV9pFKWAj6cN8YYCkeq2slcYhOYZcgT7s2
- MHsrDynYEu32q8I+4pOBcqzedCfOjegS+/rqaFmGnGnGS6KBMuiT58IwPtZXP2VyLQuDplx43E3
- aKK9tGXJwGrW768mxThNFIxLAvkZjukSIymCIY0gbnTiGwh4SfMHeYm5+FbKugbKi92lV0JthY/
- pafToE1MST5gl3TyCAqPyLfmd4t70pVWE3yACdKu+/j+USFKnlbFAcxHUHHhY0KYrn6p6K8VlzR
- Y62JiqqKR1My1OUgqFw==
-X-Authority-Analysis: v=2.4 cv=Wv2+otfv c=1 sm=1 tr=0 ts=6b1a9376 cx=c_pps
+X-Proofpoint-ORIG-GUID: AxO_3KWMYaPU0IrX8L6z7sl7gZAic5gi
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA0NSBTYWx0ZWRfX0EfCcypdF4/7
+ ZCPLsfv/xMQDunWJYclj7ado/4RYLLL2WjuukeUbqPXdkPFfyTWNvIb6N5MEjvLLLKB2ylbL+40
+ CzICB0Ga0EaLpcOWvkr2mJSGQCqQblURf9QIi7Q2I/rFLocZ6vtli86PHTB2fNO9uzOELXc3gh0
+ NzvOPzVwpJjYtHPAJVdwC8G/udlIg4D3soj/bpUAC8/CODiZyovYkUEcmmMIack2S9gGduFxEDk
+ KzZRmnoE89RT88lUvnZBNhMfS7J6fhcHTaqkRsyyP1Fu95XURV5l28964Lmzcsk1oGlGFZoF2DE
+ Le8e6Gf7CbU1FIooEAdxinpu7QMC4wOa3G+wjzl62bz4TgMfgpNCmToGqPU+FfWiz8vxt3WkK6V
+ d9X0n05fHFAQiMIWvLqfh4mdPztH2UGg1bOYivnvcZq6SzJ0ccG4OuxRyYKI2U0zukcc2I7o5Sx
+ 2csGX1mByqqCrdf4tZA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA0NSBTYWx0ZWRfXwYdUQHYOhsuQ
+ QDuU7JKMgvTfiuqx7MHXzxC5/fpxoA8Yaf29kjNdsUexfTwKoKCznwK+10IwlMKqh3s75IjCXFQ
+ AxkPZw5MhrqkyWqMZOFcfEGn4NCGr0k=
+X-Proofpoint-GUID: AxO_3KWMYaPU0IrX8L6z7sl7gZAic5gi
+X-Authority-Analysis: v=2.4 cv=EotHPicA c=1 sm=1 tr=0 ts=6b1a9379 cx=c_pps
  a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
  a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=RzCfie-kr_QcCd8fBx8p:22 a=VnNF1IyMAAAA:8 a=SxT5cWqB_cYO2zCymNIA:9
-X-Proofpoint-GUID: Y120Kw4hub2qn8Y8IT4seGYm5mJbA1nX
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA0NSBTYWx0ZWRfX4TtBLymS+iRs
- DjN9/KyX0+XBzV7LElY2jrKgFsKjbdjZFc4vYBgk3ZWjKsOKsdErvwvEJ6OolyAtYfxB9OufbJw
- W/5sKKYx0a0GW1bpwKnlzXWWNkvjOvM=
-X-Proofpoint-ORIG-GUID: Y120Kw4hub2qn8Y8IT4seGYm5mJbA1nX
+ a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VnNF1IyMAAAA:8 a=qpQjZc4ZBBN4QVRS-0kA:9
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 impostorscore=0 malwarescore=0 adultscore=0 clxscore=1015
- phishscore=0 bulkscore=0 spamscore=0 lowpriorityscore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100045
-X-Stat-Signature: gasbc7tqohzxe6tbmqjs7pbfij9yhp8m
+ malwarescore=0 phishscore=0 clxscore=1015 suspectscore=0 spamscore=0
+ impostorscore=0 bulkscore=0 priorityscore=1501 lowpriorityscore=0
+ adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612100045
+X-Stat-Signature: yzbf3eoppdc6y8fwre91onfpczyxoss5
 X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
 	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Rspam-User:
 X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 004CE120011
-X-HE-Tag: 1796903814-406041
-X-HE-Meta: U2FsdGVkX1+Ia6KSSCw2oWn+gVugBLragZGNDkIM3RJ7kD65uFWXgFE6Tb0W7HZnNWnhvllFYvX1h/ceQ2PGETqsk03ihlAWFR1FEyDQCOD/XX+NWtwatAsn/JXfVMFtzfk3rnU3uCvvA0x+D6DwE+i6vWK7AebRXQ1uBJPjBTvVWV+phc/jTSZE4K3G37dPi0mKY1pFTei/LirmEfSxpBFvoMofpuzFwSyhSh4qzQSrmMTWIyYoaGOOyKuT0BV2rah6AyVfXEsXkIT/8dSTdV/8NiFlZ8U5lYq10xkZ9KpQ8dIKZoIcQsUO+dRelVkoORvqPHIMLQPKfQu7/hmhojvSiEp5gOVLU86ese2nJ0nnRqpWjPtWQDYeNjnPvILsyNZuT7EluKfZ5c5J3t0+LQpJ+7MlcUOccHaJvb7OIeOFeEyaCaZmbafOtTxychv4IhDG9qdFzclX8zzz3JSmflEdCn0zkDEWnl5WmAgRDIwzpJ0DNk2sxim2qCKSwfLW+sTkcKzPbJDAd1u1x7v4r0TIxMB3fX/KH5FA07GrcrWeU1vRH2cGppJOWSzI1f7AQ1q8dI9Fk3J0tPcN7u/2RqL1iq0doM8f95WZIX7INEzJJcTnBls6mQRMyAw7Odnj4D29GnItQtDcIJ/CTg/29I8uYj7nuqdpkmgkrzNUIgZQEBOtrTS9GyU7nkaxwWsfW+RWk8YfOjHacvWkr7rrTW5zv0PZtC7z6MoCq8hGKG1QQ/cmCrlBzAwa+b8clKklaYCMYaEm9EVReTTOdWymQi9xZrfXN/fgvZor4ldPy6wgEOFpoujrIiQcstPH3iBgE3wBflUGGx1my+CeyTWMDIZn95lDLqpwxzwALpVuRqrN/sHZpmLregqUWAUWAttY5HruY29SNkid/OhlvwBj/Ydu9hLOh77Wp26mUGEsMzR+rZN+Idboqzm8x4PrXbxvLlC2pFoB4o/ADzQYufe
- biPb9JBR
- qQeh1R2OK+Zxvz2Qg6feiv5r1I8ububysxZ5T1l+kwAqWYx4hSJpu9n52im1b4U7j+7Spx3C3SSp89CrpjEu2w7iTOFoQ+o97wowoJF0G5wV3LOeVHzFlX3Tzt3AV9+urhRprsnhqZjSEPx1Erbn6MNXZ1GFASAJucyTTbZ3FR2uGS4fFbM6hdWByO35anELye57ou7n5BA3X2BpgduKq46+tlKMPs91ehgQUb6SVGkWmmjfQL5wOY0IDdTs0FqqzWGiAC71dW7rEX/1D7HObebqnG9cdAm8YgWHqL7PSbUWKifrWEyXHThcaGKqa+HhYLiW7UyNbQYEWsDgXo+bTEZ6Q+RZGm9OxZGfhDS7IafaVM0xNQS32E0nYQroFfE3a/4KqPc8g8noDQjfXQ0VSt00djSOD7ZQ+V7c556DIYRneKvPxAH+cgGFTaEO67Yv6+VLEFJzWUG5ZSoeboyELQ5OA7sLIFauBzj1qRn8nCraWfszc506LjfBDSmoFIAf9qZTNvrvcWcR3JXM=
+X-Rspamd-Queue-Id: 1105140015
+X-HE-Tag: 1796903822-921924
+X-HE-Meta: U2FsdGVkX1+ku+6PyzN+P3xwAm6aeQPfBUb8+By/nL1HCe4nJcm1bEfbXx6QyPFfgf1U11SIYUP1vL/n9DBoWsfo8DY9X3fPoSDGzuSQfpbsq/eCkCrKcjEBURV5sLCVT6Gl4aBQIGq6LL74WZZfYyKBwTRU8B+r69p/iHvZmh6qVI83C7tk2+zicHmP/gxkUaKLZ6iTjnr8Hb9h69OlJtEeunsiBrdj6cZum4tyFUcYpTetf/s7N8mFS7WXmxCFkIzyp2sb3n/9wFXDnz567I0MLXS4+Zw4SI+T+pmjrPpLQWojkcHrHgo741tXw4YEItz0P9+GbNFnjCNFpqew91p/0M6pfQk6MgG+OV90QXe2/mBYrSWx1gT7wWndWJqjLl7jDoVaVVMnzaw+HlWghBmHPJjGZAOLZNK4CIngCytwB8v1uKzYDGcX5N2zk/Ma7FP705XGZZwTfaWq2gTV++g1nVOHWs64x3TZrroSp8Z9+HoEfwTTe4IvdydqWaqT38QZ1vKatGghMPeNDqj7UxN0HqEAWjxypn5Mmy2omXLWI6fn+M3PZcj3BUfhIeRyFyQt/lAQ+fDkwD0R0Bn3ApdACzuxUW737DZA9NkXegZK2ZoZbJW5xfRIApqTTVrfWrguXKe2ff4bl7JfbNL60aGF+bg/LIQrTTqHtsPzYT/6priOWlxkWBQCdnf//AVwVcBuNQR04jFfdmdL7HsVgljhCn+T1COMzd18pGldBhyfX63yOB+7x82l87PT8UP0yQVFDN/0cmqe5WVkuZOtK0n/3+vBs5IwbnmJWttG89fnim4gEb7kYILrDvWMOSTxyBPgZmiR3+uukscvSgvWnMnC+lYEqhfinuUQXquRLkEv1Ji4o+jJE+dASOtUdJ5sWYgIbn0hSd+QMCe749osjXX8UWlqgSWL0fSKymEY2aiVnQhr4SucknymFpoSNpl8Qbg3GimDHAl6Ojvf4NG
+ gOB02ixY
+ S/LsMS0p8CDI/muIznI8S/ea3WvfCXZyl513EgZTOfKv5rAZBe50E5krChJmN+/X0F1j1bu7pejjOyxOjvjCWgRtRUGNgV3s4mFtv3NV6Win9LG0MXUejIdeMw3hqFGNI9pUXngFOwneiSgu7GuWnzTJS3stRA2lkVyk9ZR4KEfhPML16y+DEHZjITW+1ajprRnVem64e8hax3pPa7hQLeIM2KO4eHxYB75veibmpxZHsIkYY/yR3k5NLjBcNFNDkl833vttM4RNo0vOWW80sLqMQQBSTeQrosyqCyDevD6ammLoBS8nj0wwvK8RBOsNxEQIm0oLawHSTYdQaxA/9UU8urz0T8t+V2vx/W3VOlGtvweg3f0j4ZGXVNRxqdgK67NVNJ4RTQHY1yFjZ0NGmF89cRabSgOh9ZCfXk7NOarooCcTVk00m/k9WRFupl9x5VNyGZDdJbC3JmMkPgXeT3yb5uZm/KBtDV0x9xfvG7eHzVWrn/0myngDgZoZ7vJ+HSqMjKrIAWWy7pOzvbSriyi3ACqJ1LNBJrf23N9/EmJSKKzZHvbzzC3Hf+w==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -152,147 +153,56 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add pXdp_replace_kernel() helpers which can be used to replace live
-kernel page table entries. The new helpers avoid having to use casts,
-and passing non-obvious CRDTE_DTT_* constants, when calling pgt_set()
-or pgt_replace().
+Commit 64e2f60f355e ("s390: Disable ARCH_WANT_OPTIMIZE_HUGETLB_VMEMMAP")
+disabled HVO on s390 because the HVO code performed direct valid-to-valid
+kernel page table updates via plain stores, violating s390 architecture
+rules.
 
-Replace all existing pgt_set() callers with them.
+Now that generic HVO provides vmemmap_update_pte() and
+vmemmap_update_pmd(), implement them using the existing
+ptep_replace_kernel() and pmdp_replace_kernel() helpers.
 
 Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
 ---
- arch/s390/include/asm/pgtable.h | 24 +++++++++++++++++++++++
- arch/s390/mm/pageattr.c         | 34 +++++++++++++++++++++------------
- 2 files changed, 46 insertions(+), 12 deletions(-)
+ arch/s390/Kconfig               |  1 +
+ arch/s390/include/asm/pgtable.h | 14 ++++++++++++++
+ 2 files changed, 15 insertions(+)
 
+diff --git a/arch/s390/Kconfig b/arch/s390/Kconfig
+index 7138d923d86f..50969070609d 100644
+--- a/arch/s390/Kconfig
++++ b/arch/s390/Kconfig
+@@ -167,6 +167,7 @@ config S390
+ 	select ARCH_WANT_IRQS_OFF_ACTIVATE_MM
+ 	select ARCH_WANT_KERNEL_PMD_MKWRITE
+ 	select ARCH_WANT_LD_ORPHAN_WARN
++	select ARCH_WANT_OPTIMIZE_HUGETLB_VMEMMAP
+ 	select ARCH_WANTS_THP_SWAP
+ 	select BUILDTIME_TABLE_SORT
+ 	select CLONE_BACKWARDS2
 diff --git a/arch/s390/include/asm/pgtable.h b/arch/s390/include/asm/pgtable.h
-index 7b309c21f946..f7ebe667b9c6 100644
+index f7ebe667b9c6..e16be3c55a6a 100644
 --- a/arch/s390/include/asm/pgtable.h
 +++ b/arch/s390/include/asm/pgtable.h
-@@ -1721,6 +1721,30 @@ pmd_t pmdp_xchg_direct(struct mm_struct *, unsigned long, pmd_t *, pmd_t);
- pmd_t pmdp_xchg_lazy(struct mm_struct *, unsigned long, pmd_t *, pmd_t);
- pud_t pudp_xchg_direct(struct mm_struct *, unsigned long, pud_t *, pud_t);
+@@ -2059,4 +2059,18 @@ extern pte_t *vmem_get_alloc_pte(unsigned long addr, bool alloc);
+ #define pmd_pgtable(pmd) \
+ 	((pgtable_t)__va(pmd_val(pmd) & -sizeof(pte_t)*PTRS_PER_PTE))
  
-+unsigned long pgt_replace(unsigned long *entry, unsigned long new,
-+			  unsigned long addr, unsigned long dtt);
-+
-+/*
-+ * pXdp_replace_kernel() - replace a valid kernel page table entry without an
-+ * intermediate invalid entry and without stale TLB entries.
-+ * Return the old entry.
-+ */
-+#define DEFINE_PXD_REPLACE_KERNEL(type, dtt)						\
-+static inline type##_t type##p_replace_kernel(type##_t *type##p, type##_t new,		\
-+					      unsigned long addr)			\
-+{											\
-+	unsigned long old;								\
-+											\
-+	old = pgt_replace((unsigned long *)type##p, type##_val(new), addr, dtt);	\
-+	return __##type(old);								\
++#define vmemmap_update_pte vmemmap_update_pte
++static inline void vmemmap_update_pte(unsigned long addr, pte_t *ptep, pte_t pte)
++{
++	ptep_replace_kernel(ptep, pte, addr);
 +}
 +
-+DEFINE_PXD_REPLACE_KERNEL(pte, CRDTE_DTT_PAGE)
-+DEFINE_PXD_REPLACE_KERNEL(pmd, CRDTE_DTT_SEGMENT)
-+DEFINE_PXD_REPLACE_KERNEL(pud, CRDTE_DTT_REGION3)
-+DEFINE_PXD_REPLACE_KERNEL(p4d, CRDTE_DTT_REGION2)
-+DEFINE_PXD_REPLACE_KERNEL(pgd, CRDTE_DTT_REGION1)
++#define vmemmap_update_pmd vmemmap_update_pmd
++static inline void vmemmap_update_pmd(unsigned long addr, pmd_t *pmdp, pte_t *ptep)
++{
++	pmd_t pmd = __pmd(_SEGMENT_ENTRY | __pa(ptep));
 +
- #ifdef CONFIG_TRANSPARENT_HUGEPAGE
- 
- #define __HAVE_ARCH_PGTABLE_DEPOSIT
-diff --git a/arch/s390/mm/pageattr.c b/arch/s390/mm/pageattr.c
-index 80e834e8b8e1..a2e26369af60 100644
---- a/arch/s390/mm/pageattr.c
-+++ b/arch/s390/mm/pageattr.c
-@@ -51,14 +51,23 @@ void arch_report_meminfo(struct seq_file *m)
- }
- #endif /* CONFIG_PROC_FS */
- 
--static void pgt_set(unsigned long *old, unsigned long new, unsigned long addr,
--		    unsigned long dtt)
-+unsigned long pgt_replace(unsigned long *entry, unsigned long new,
-+			  unsigned long addr, unsigned long dtt)
- {
--	unsigned long *table, mask;
-+	unsigned long *table, mask, old;
- 
--	mask = 0;
-+	old = *entry;
-+	if (old == new)
-+		return old;
- 	if (cpu_has_edat2()) {
-+		mask = 0;
- 		switch (dtt) {
-+		case CRDTE_DTT_REGION1:
-+			mask = ~(PTRS_PER_PGD * sizeof(pgd_t) - 1);
-+			break;
-+		case CRDTE_DTT_REGION2:
-+			mask = ~(PTRS_PER_P4D * sizeof(p4d_t) - 1);
-+			break;
- 		case CRDTE_DTT_REGION3:
- 			mask = ~(PTRS_PER_PUD * sizeof(pud_t) - 1);
- 			break;
-@@ -69,11 +78,12 @@ static void pgt_set(unsigned long *old, unsigned long new, unsigned long addr,
- 			mask = ~(PTRS_PER_PTE * sizeof(pte_t) - 1);
- 			break;
- 		}
--		table = (unsigned long *)((unsigned long)old & mask);
--		crdte(*old, new, table, dtt, addr, get_lowcore()->kernel_asce.val);
-+		table = (unsigned long *)((unsigned long)entry & mask);
-+		crdte(old, new, table, dtt, addr, get_lowcore()->kernel_asce.val);
- 	} else {
--		cspg(old, *old, new);
-+		cspg(entry, old, new);
- 	}
-+	return old;
- }
- 
- static int walk_pte_level(pmd_t *pmdp, unsigned long addr, unsigned long end,
-@@ -102,7 +112,7 @@ static int walk_pte_level(pmd_t *pmdp, unsigned long addr, unsigned long end,
- 			new = __pte(pte_val(new) & PAGE_MASK);
- 			new = set_pte_bit(new, PAGE_KERNEL);
- 		}
--		pgt_set((unsigned long *)ptep, pte_val(new), addr, CRDTE_DTT_PAGE);
-+		ptep_replace_kernel(ptep, new, addr);
- 		ptep++;
- 		addr += PAGE_SIZE;
- 	} while (addr < end);
-@@ -133,7 +143,7 @@ static int split_pmd_page(pmd_t *pmdp, unsigned long addr)
- 		ptep++;
- 	}
- 	new = __pmd(__pa(pt_dir) | _SEGMENT_ENTRY);
--	pgt_set((unsigned long *)pmdp, pmd_val(new), addr, CRDTE_DTT_SEGMENT);
-+	pmdp_replace_kernel(pmdp, new, addr);
- 	update_page_count(PG_DIRECT_MAP_4K, PTRS_PER_PTE);
- 	update_page_count(PG_DIRECT_MAP_1M, -1);
- 	return 0;
-@@ -158,7 +168,7 @@ static void modify_pmd_page(pmd_t *pmdp, unsigned long addr,
- 		new = __pmd(pmd_val(new) & PMD_MASK);
- 		new = set_pmd_bit(new, SEGMENT_KERNEL);
- 	}
--	pgt_set((unsigned long *)pmdp, pmd_val(new), addr, CRDTE_DTT_SEGMENT);
-+	pmdp_replace_kernel(pmdp, new, addr);
- }
- 
- static int walk_pmd_level(pud_t *pudp, unsigned long addr, unsigned long end,
-@@ -221,7 +231,7 @@ int split_pud_page(pud_t *pudp, unsigned long addr)
- 		pmdp++;
- 	}
- 	new = __pud(__pa(pm_dir) | _REGION3_ENTRY);
--	pgt_set((unsigned long *)pudp, pud_val(new), addr, CRDTE_DTT_REGION3);
-+	pudp_replace_kernel(pudp, new, addr);
- 	update_page_count(PG_DIRECT_MAP_1M, PTRS_PER_PMD);
- 	update_page_count(PG_DIRECT_MAP_2G, -1);
- 	return 0;
-@@ -246,7 +256,7 @@ static void modify_pud_page(pud_t *pudp, unsigned long addr,
- 		new = __pud(pud_val(new) & PUD_MASK);
- 		new = set_pud_bit(new, REGION3_KERNEL);
- 	}
--	pgt_set((unsigned long *)pudp, pud_val(new), addr, CRDTE_DTT_REGION3);
-+	pudp_replace_kernel(pudp, new, addr);
- }
- 
- static int walk_pud_level(p4d_t *p4d, unsigned long addr, unsigned long end,
++	pmdp_replace_kernel(pmdp, pmd, addr);
++}
++
+ #endif /* _S390_PAGE_H */
 -- 
 2.53.0
 
