@@ -1,105 +1,94 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7D625606A31D
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 03:11:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 162DD606A31A
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 03:12:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=GkHgEzJ7
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S9Hp3xbb
 Received: by kanga.kvack.org (Postfix)
-	id 83DD46B0665; Wed,  9 Dec 2026 22:11:31 -0500 (EST)
+	id C38546B0667; Wed,  9 Dec 2026 22:12:39 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 815D56B0667; Wed,  9 Dec 2026 22:11:31 -0500 (EST)
+	id BE8AF6B0669; Wed,  9 Dec 2026 22:12:39 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 7527B6B0668; Wed,  9 Dec 2026 22:11:31 -0500 (EST)
+	id B00226B066A; Wed,  9 Dec 2026 22:12:39 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 554A56B0665
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 22:11:31 -0500 (EST)
-Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id B0CEC1A05D7
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 03:11:25 +0000 (UTC)
-X-FDA: 85526597730.17.6EB497A
-Received: from mta0.migadu.com (out-208.mta0.migadu.com [91.218.175.208])
-	by imf16.hostedemail.com (Postfix) with ESMTP id BA1D3180005
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 03:11:23 +0000 (UTC)
-Authentication-Results: imf16.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=GkHgEzJ7;
-	spf=pass (imf16.hostedemail.com: domain of hui.zhu@linux.dev designates 91.218.175.208 as permitted sender) smtp.mailfrom=hui.zhu@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 8FDC96B0667
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 22:12:39 -0500 (EST)
+Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 0DD741405E7
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 03:12:39 +0000 (UTC)
+X-FDA: 85526600838.22.51DE60D
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf11.hostedemail.com (Postfix) with ESMTP id 730804000D
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 03:12:37 +0000 (UTC)
+Authentication-Results: imf11.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=S9Hp3xbb;
+	spf=pass (imf11.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796872284;
-	b=IfZMyY/rH/GkwfIv+SvG+oN2dQ8vJUllsFxeRhzeKNJ8oXu+IAf95P41ygZL5o72Ooo1YA
-	QeOtIuN6fRJMSICWHe8O/LL1k2VjxDHTvGKBk7iYk9T7Z6Efu3981Yk8QLg0FRtJvQqWD5
-	bxyb0vGD7czJO6KenEML/ye2pPK/H8A=
+	t=1796872357;
+	b=j33oAJDh17EVxpDKpIj0Ya3YkoVHhlXwkiFNVEUJo9NqDHVfQtoDvYLziuF5rLADOsdDGr
+	efjxm0p99nPSJBUn1ar0kJS0JrFreTuGeG1bUPpMeEohEoQc+RURU4iqxli0Q6tJtU85Ry
+	4AVl2FFUSJEJSAJ1dPwLktJrxiGxqaA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796872284;
+	s=arc-20220608; t=1796872357;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=uS42WcwhIb2sdUCGeiCJLVlsT49lPoljM4qTDq/3Kp0=;
-	b=EMOJskWQ4T+VypmvfPVNyiyaNbZvW9U3JYBC0u3H/kgn2oOciUrtBM4VAMDEfabpVpiiiI
-	zpakQEha3JgpGJJFw2PlrM6YCsq22FYyzzZMYNGqsXQQkqRjwYM5TnXIcq54mpL3qgqvpX
-	vfTFzlztJGuEKR7FCNqVboUf4+2DYC8=
+	bh=FyZlhAEuRIMhWm8bvVo0CnEYIuUulpIHFMO6V3gszQA=;
+	b=RyNX9ysiGd4MVcqIP7JDDPNdbrEW1CO8nXP0k1sJiFi4vka0FfXlWZmpTVcNVNf+Age5AC
+	JoGh5E7IBNq6NhxxULhzeQnOcTE3czvC4sspqxEZUBrNrZC2MN87DbIOEjSMKWEiM2c80E
+	JuijBrd8jIOxoPEP/UG9biuaUd07Z0w=
 ARC-Authentication-Results: i=1;
-	imf16.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=GkHgEzJ7;
-	spf=pass (imf16.hostedemail.com: domain of hui.zhu@linux.dev designates 91.218.175.208 as permitted sender) smtp.mailfrom=hui.zhu@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=KiWQDVdZCqBqldowi8j/URM1/VDfLwwV7z9ss2qDKYI=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796872282; v=1; x=1797477082;
- b=GkHgEzJ70KmiZJmg0CwNCt2kd+EONkOXEiUj/9/9wegaYMUyo40mdmYzgssGRyfUOjjDLxfG
- YDpb+57cJC6ydZ5owAthyP3+scqasNwO5xlz30OHZzOwckTQ8IQNGBGBucqIsrKbVhRv16SJstv
- V1qa6kC/m2cz9w/Mxne1KVTE=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 401b60c3eb1ac081;
-	Thu, 10 Dec 2026 03:11:22 +0000
-X-Mizu-Trace-ID: 401b60c3eb1ac081
-X-Migadu-Flow: FLOW_OUT
-From: "Hui Zhu" <hui.zhu@linux.dev>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	Kairui Song <kasong@tencent.com>,
-	Barry Song <baohua@kernel.org>,
-	Qi Zheng <qi.zheng@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Yuanchu Xie <yuanchu@google.com>,
-	Wei Xu <weixugc@google.com>,
-	Baoquan He <baoquan.he@linux.dev>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Hocko <mhocko@kernel.org>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Chris Down <chris@chrisdown.name>,
-	"Jan Alexander Steffens (heftig)" <heftig@archlinux.org>,
-	Steven Barrett <steven@liquorix.net>,
-	Oleksandr Natalenko <oleksandr@natalenko.name>,
-	Brian Geffon <bgeffon@google.com>,
-	linux-mm@kvack.org
-Cc: Hui Zhu <zhuhui@kylinos.cn>
-Subject: [PATCH 2/2] mm: vmscan: honor the page budget in scan_folios()
-Date: Thu, 10 Dec 2026 11:11:18 +0800
-Message-ID: <632c83459906353d482dbbe35f7dcc2d224feb8e.1796872040.git.zhuhui@kylinos.cn>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <cover.1796872040.git.zhuhui@kylinos.cn>
-References: <cover.1796872040.git.zhuhui@kylinos.cn>
+	imf11.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=S9Hp3xbb;
+	spf=pass (imf11.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 9E17A60CBD;
+	Thu, 10 Dec 2026 03:12:36 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CCD81F0092B;
+	Thu, 10 Dec 2026 03:12:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796872356;
+	bh=FyZlhAEuRIMhWm8bvVo0CnEYIuUulpIHFMO6V3gszQA=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=S9Hp3xbb1KQGQ/M69dWfVL1MoSI+QPjRUOq/pmJmjm63pAEnHb24Fuc8soOpy97mj
+	 Jtaj3qZt2rz9OhOl76+rmHJT0NlgI06MYnrOMnV9xyJ0C257oQk4jBKS6A2XBvQSz+
+	 OZHnSCbexU8IvYMjXmWjRWPI6Uz+ZBzKdLKpOm/UKZ3IjOTPRS8X15SutUF5vhyJV9
+	 ao+rhCUQ0jKsSYT9++TNUA89GTmWXRMzO+hoQH3usAqXVoUn7XdNC3dU0i77W2+nqz
+	 RUcCWQCN5pul9TB18qfhd001xIy9x6zXPcDEuhZC4Bv7BRosJxb1sEb5geMFS0wB4z
+	 vpIGhHjoa5how==
+From: SJ Park <sj@kernel.org>
+To: Enze Li <lienze@kylinos.cn>
+Cc: SJ Park <sj@kernel.org>,
+	shuah@kernel.org,
+	damon@lists.linux.dev,
+	linux-mm@kvack.org,
+	linux-kselftest@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v3 1/2] selftests/damon/wss_estimation: handle early access_memory exit
+Date: Wed,  9 Dec 2026 19:12:28 -0800
+Message-ID: <20261210031229.95212-1-sj@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261210021206.112209-2-lienze@kylinos.cn>
+References: 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 730804000D
 X-Rspam-User:
-X-Rspamd-Queue-Id: BA1D3180005
-X-Rspamd-Server: rspam03
-X-Stat-Signature: cy8symygtx43sykpijsst7drw8g1pi4m
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796872283-412897
-X-HE-Meta: U2FsdGVkX18V+aVJGidyfgdTcjchAZ35XVktGpl5rPDzHV+BX38r6vxV4bphNwEWR+6FLb9xxfoOJFdNmGUN7ETVgZKxLDQh3IwVPURnlvWKsQu4kivHU/ziHuByYTgqLLhe12npsaWg35nRk5pe4D8eoPZ9A1X5QlF0Z372C8HVlwoHJVg599Bf3v7Xv6nX2wcij+d8qrKmyghRqz0l5rpDeW5GtDViV7uialHBSUgBeloLhpQnrLCbZHifU2XzKUxt6hbk8JvGA3hDHq4o2/knxfYufL0UzwoYk1V5AGg4oK9LDNUJDHxg2GSLYxiDERLBwUy4X/yvAeoSjbTJq7S5DDNRu2WI742InHwOKeFzDJr/LD+iBpgnUmet32E8uOwWhoqS7ru74RM87LrA00gSUBIzYj1zBxUZZCbXsOK6wluE/CekkoPisAqcc6GA7BKvsFNzJD6fbWgy5b24g+3Wp40yHvGtiP8YY9ROlRinJ+7CexgtwD4bgFKzExcN+ufhQhYooFnMqWk4iC/ISdf82BnIYc+ig254ZlQ6hwXbZFbCeMpQa5hQE8IdlCqdxmRqq/JWOCCXgTlZkDPSO+EBdpyMeVL/Rh7B5olQNKT+FxjViDKYFlTtUSSPZQbAbVUI7hyRzkSSbnKa9GDEiW19D+MxZwYpr5Cf7CGkQB655N0R8HS5Us/0Bw2hw4Aj++OvoCnYFQBbr23mTp78q9NEQhW2JhHEjg43m3dtLLbItHInyj4E3GttCI7HndXveZXxf169HB5uiqnWGn0ffmgS5Ew2Pug8xw9AdFJBxz06VG6yVyfub/S1dzYqvuVVQYsgf/bq3vawdADBjKP0eRiM+AyrfWUCQSVFCHSRApiK6t7BbROt3+jySyHAYGdD/xyGWwTnmdIGLXIhrldfGTXVQgW0l92MOlXjXCD+Mg9aPjjLJagCdOIvQZciXZkTMgznkdWw2Fqh9yc10Ku
- 9VplISwI
- THxq200w2yO0gHZ//7sZr3whH0eX5UoyF26UXDeUHBDkS39Ht9BYFkf3GpQ3SuNjt4MJliie3V2qx3wQ0Yqs4owrSZs64IvAGOoi4DhUtkUAEpRo1jBDWUiYLpKBLJEAaLd37SdeWMxJ910AcxkvrH2dyUhBnFmY44jz4eqwv5s6tB8KjjrlNmsiihRrPLL2Qy6vnBo8ToVABBCMV5L8ITGwFZMQaIMqSbHgiRWNw1jDOURkSG4+SjC151s1Hii4COO+PFU2vVWDud5vrgDJ/Qp6bMIU1h301WWzCC29jhN7tiPMwyhZE+zGB1/8l9NrJJOhwE/kmh8fIubWcbyJ3Rncv9nvqp6CgF/yzAtFunQjqrrDJgwA5HA5aTpPh7Pu7PhRXsi8Ie9EKIjL1j7kLPNjyMUHoGHFHPO9LJdmcEOPaunAZRFLn4aMeUfeEMNCGDjbx
+X-Stat-Signature: mzkziazcud5gwgemocyd5dx7tjncmsit
+X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796872357-233622
+X-HE-Meta: U2FsdGVkX18JzuZZRk92gkqUxwB8jb2bCgedYUFIgMmb4hZf7r4M3CBcHeW0rybiqbR6Oq5fCQu96nB5hSYM6Tp5lh78318KuSOwwRc3RN3UHYiTEzRvopgPmx096zVlMfcaAr9RI2pm0+u3Ubjsqx94Q339MYMQSofTuSyxoJ2dukRU7A29LVTKm8Fbsy2/4ntJqR6f+0tOswIoD7aDoIzfXJnWhV+L3Ji5j11knYEVc9s0bbuCgo6KGRvO4xIJd9dKdCr5eZSN7+wDeio0j4jg6ZH0p10QEcCioerkrvCDMIaGuwxeUim/fQAJimTQimZbtWc9IquMMtWGfrPn7D/lMbKotP9BFI3toQolXCtxqtpvX5e6aVNO6p16fRWCyYkVTU/9wYVQTB5qB8VVn0QrSQifbUY7kyfgOpV3VRZZhHothDNFYt9rOLtLoycgO0zHJibX3iq6itCA4iZO1BRo45qKAzp6Rl3E5M0gmaN4luQV3NwUQr6/bAtitZbd5pv8G0QhYFUUg2zkgaQM1gJ7LJLkoWgNxaNOFFZ70I1e/U6zah/8pz+Y2e7gwFLOYA8XSCIFwpyWofX72vZqvflyK9pEQ5Ob3/MdXiY9q38oEwGdrZR8t/wkcReMhp6aQ9p5gUX731yxUToMwtvQx7eb4mQ4voHOP0ElrPKsmG8Avp22/ztbou+L594oGUMA75bRhLoaVDuD9S4Ej878VTpkGF215GrpWRV9zQuaDlhJEeoaF9AR1O6Nd0SMBaOsTF4D0TxiEf7EIVHzrDWIQPMLIGA6sP979iDJImF6pqxeRYd4AGsk1ZeKyOEhG5X1jIBrJ1SOszgR/0D7VL1sXbEDR7f/zkm4C+gEbmImAF7ZVuPrd9+B31E37RLQO02r14XQM+09QWB3Lb2JAv6MCgPg17ULXzxdy+njf8VUiXHTpxfCO4bWv6reMqJGHccpVGaQwXXPSOljrVmOXAi
+ MV5VExBC
+ Y5uURO49rNK50ccXTsmeof4jYqr0LNnhxKWDOfIA1HlcLFw7rPWBvXO/CedEuSDd62Amy0hwLOzAMBKYnuo6QHkL2OqvaYZGBOJ4InJkEOPdykvVb1Gz5FT9xKCN9Mu45iGPebXBV4LiwCxTv5Hs2Pt4to9zqkkQcH7Jegi8oDFdWxDDjJuX9rsSLJSGq833j74n6qRI26Q0dQqyVq2pno4bHonATS7jXQBTe7WOtb7c3BNSV+c93MQaN+nDFNmmp/radS30q5DeMHk1633TVOA7WiR9mK+yqXYhZyEJ2+D14JlycRqfjquDp7xROuwwU2lkK64DOEerdzfRIkcYbni428fmZRfT4QOTYv5ZxK6LJlYHFA+N3XQWLkxjCkKzuwRejWgORwkgmavJyyA3fUiNLVCqwGONUSV7vGo0R+qBFWlGXKlr+/5Xj4s3W8fJkGnEmGUIcrTBC8eUMkIFBbX5k7436BcDStyIQgD3pGqHn4f9pNjbN2pZgYfe5+p3nOaHS
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -108,78 +97,29 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Hui Zhu <zhuhui@kylinos.cn>
+On Thu, 10 Dec 2026 10:12:05 +0800 Enze Li <lienze@kylinos.cn> wrote:
 
-scan_folios() decrements remaining once per folio while isolated and
-scanned count pages, so a batch can reclaim more pages than nr_to_scan
-allows: with one page of budget left, isolating a 4-page folio still
-reclaims all four, overshooting the debugfs lru_gen nr_to_reclaim limit.
+> If access_memory exits immediately, wss_collected is empty and the
+> percentile check at the end crashes with:
+> 
+>     IndexError: list index out of range
+> 
+> Skip instead of fail when fewer than 40 snapshots were collected, since
+> an early exit of access_memory in repeat mode is most likely an
+> environment issue such as an OOM kill, not a DAMON failure.
 
-Count remaining in pages and skip folios that do not fit the budget.
-When the budget is spent without isolating anything, return 0 so the
-caller stops instead of rescanning the same folios.
+Looks good to me.
 
-Fixes: ac35a4902374 ("mm: multi-gen LRU: minimal implementation")
-Signed-off-by: Hui Zhu <zhuhui@kylinos.cn>
----
- mm/vmscan.c | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+> 
+> Fixes: b5906f5f7359 ("selftests/damon: add a test for update_schemes_tried_regions sysfs command")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Enze Li <lienze@kylinos.cn>
 
-diff --git a/mm/vmscan.c b/mm/vmscan.c
-index 11c430ccc428..26b7058544f4 100644
---- a/mm/vmscan.c
-+++ b/mm/vmscan.c
-@@ -4858,7 +4858,7 @@ static int scan_folios(unsigned long nr_to_scan, struct lruvec *lruvec,
- 	int scanned = 0;
- 	int isolated = 0;
- 	int skipped = 0;
--	unsigned long remaining = nr_to_scan;
-+	long remaining = nr_to_scan;
- 	struct lru_gen_folio *lrugen = &lruvec->lrugen;
- 
- 	VM_WARN_ON_ONCE(nr_to_scan > MAX_LRU_BATCH);
-@@ -4888,7 +4888,7 @@ static int scan_folios(unsigned long nr_to_scan, struct lruvec *lruvec,
- 
- 			if (sort_folio(lruvec, folio, sc, tier))
- 				sorted += delta;
--			else if (isolate_folio(lruvec, folio, sc)) {
-+			else if (delta <= remaining && isolate_folio(lruvec, folio, sc)) {
- 				list_add(&folio->lru, list);
- 				isolated += delta;
- 			} else {
-@@ -4896,7 +4896,8 @@ static int scan_folios(unsigned long nr_to_scan, struct lruvec *lruvec,
- 				skipped_zone += delta;
- 			}
- 
--			if (!--remaining || max(isolated, skipped_zone) >= MIN_LRU_BATCH)
-+			remaining -= delta;
-+			if (remaining <= 0 || max(isolated, skipped_zone) >= MIN_LRU_BATCH)
- 				break;
- 		}
- 
-@@ -4906,7 +4907,7 @@ static int scan_folios(unsigned long nr_to_scan, struct lruvec *lruvec,
- 			skipped += skipped_zone;
- 		}
- 
--		if (!remaining || isolated >= MIN_LRU_BATCH)
-+		if (remaining <= 0 || isolated >= MIN_LRU_BATCH)
- 			break;
- 	}
- 
-@@ -4919,7 +4920,11 @@ static int scan_folios(unsigned long nr_to_scan, struct lruvec *lruvec,
- 				type ? LRU_INACTIVE_FILE : LRU_INACTIVE_ANON);
- 
- 	*isolatedp = isolated;
--	return scanned;
-+	/*
-+	 * The page budget is spent without isolating anything: report no
-+	 * progress so the caller stops instead of rescanning the same folios.
-+	 */
-+	return isolated || remaining > 0 ? scanned : 0;
- }
- 
- static int get_tier_idx(struct lruvec *lruvec, int type)
--- 
-2.53.0
+Reviewed-by: SJ Park <sj@kernel.org>
 
+
+Thanks,
+SJ
+
+[...]
 
