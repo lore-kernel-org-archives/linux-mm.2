@@ -1,98 +1,90 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C2C62606A31A
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 04:35:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C0CE8606A32D
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 04:36:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rovGf/ji
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=P8caCQQo
 Received: by kanga.kvack.org (Postfix)
-	id A0EC26B06C1; Wed,  9 Dec 2026 23:35:53 -0500 (EST)
+	id C59E16B05C8; Wed,  9 Dec 2026 23:36:26 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 9C07E6B06C3; Wed,  9 Dec 2026 23:35:53 -0500 (EST)
+	id C32146B05CC; Wed,  9 Dec 2026 23:36:26 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 8D5076B06C4; Wed,  9 Dec 2026 23:35:53 -0500 (EST)
+	id B4B4F6B05CE; Wed,  9 Dec 2026 23:36:26 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 6AACB6B06C1
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 23:35:53 -0500 (EST)
-Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id E3316C065C
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 04:35:52 +0000 (UTC)
-X-FDA: 85526810544.10.CA13D17
-Received: from mta1.migadu.com (out-119.mta1.migadu.com [95.215.58.119])
-	by imf17.hostedemail.com (Postfix) with ESMTP id CD64E40007
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 04:35:50 +0000 (UTC)
-Authentication-Results: imf17.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b="rovGf/ji";
-	spf=pass (imf17.hostedemail.com: domain of hongfu.li@linux.dev designates 95.215.58.119 as permitted sender) smtp.mailfrom=hongfu.li@linux.dev;
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 887796B05C8
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 23:36:26 -0500 (EST)
+Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 097A5A04FA
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 04:36:26 +0000 (UTC)
+X-FDA: 85526811972.05.4E34601
+Received: from mta1.migadu.com (out-123.mta1.migadu.com [95.215.58.123])
+	by imf29.hostedemail.com (Postfix) with ESMTP id 1157D12000A
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 04:36:23 +0000 (UTC)
+Authentication-Results: imf29.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=P8caCQQo;
+	spf=pass (imf29.hostedemail.com: domain of hao.li@linux.dev designates 95.215.58.123 as permitted sender) smtp.mailfrom=hao.li@linux.dev;
 	dmarc=pass (policy=none) header.from=linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796877351;
-	b=AGWah4jmm3rZrluPgQXNn3pgeulZSJTZbEzgbP3l25+CfIQqohwLz+oTOnWQC2LHpoaO11
-	R0jl/ft7Y3COR/Oop0lPQjb5VsswifLycajAUkptvMSIhVp3dY+MmVGUk8uzJkUm88+nAW
-	PvUtC2dEb1o9yPoQ9mb4N/IfhJpPA0I=
+	t=1796877384;
+	b=oj08mY9II9l/Y2gm0JKiD++7AbZo79aAtJDaC7P5qKzxTNG2w8YyZhXE4PVckRWjt36cbw
+	NJepOp8AzB6YG7HUZtewZpniOEyedhI7/MkbusYsEXt6fhB05Nedl8YpnDfhDOi8mhfog7
+	oFpzoFT7lw9ouRr98sx5d/WxCLnUxsA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796877351;
+	s=arc-20220608; t=1796877384;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=yaC+1BXTS6U3K3o4AvGKrh6j9icHGmRNMDWFhk0zDU4=;
-	b=OgJ6vYg6xM95m1SRVxfKGTPPtdylD73n9YyhAgYgUscCiscZw1R+k4e5CONWcKu9n93m7z
-	b4q423RaW6vid6sn5UNkf8phQtrcJbXRsS//KIUSmL8lv9IrvCg7dJJRNw24HyAj1lX3AS
-	1AREnRnQWL9lkTel/GdQRmHBYYOMPUo=
+	bh=PhXhSqhMa6JLkbZ9l/Lmjcd6rWrcG/Opn2dV728L01E=;
+	b=psk/7HpJENNgWJW1AAW2IQ8omnT//l7nwAcV81htQC1kmIeLWU5ChCT91AdjTNbEYcBbSM
+	1ySPHYHm9Ief8tXQJbOPrjyTd0uRCD2ZViA76dg9lcLDdfdCpKZEAj6vA6B9y4QV5yg7XG
+	k2MRBYCywssUPWJHXmQANAQQ2NsEpXE=
 ARC-Authentication-Results: i=1;
-	imf17.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b="rovGf/ji";
-	spf=pass (imf17.hostedemail.com: domain of hongfu.li@linux.dev designates 95.215.58.119 as permitted sender) smtp.mailfrom=hongfu.li@linux.dev;
+	imf29.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=P8caCQQo;
+	spf=pass (imf29.hostedemail.com: domain of hao.li@linux.dev designates 95.215.58.123 as permitted sender) smtp.mailfrom=hao.li@linux.dev;
 	dmarc=pass (policy=none) header.from=linux.dev
 X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=exwazMb7oOt8N0RcpVvMhl6RLHlMB84p0treZySw+s4=;
+DKIM-Signature: a=rsa-sha256; bh=fCGezpL3vhUiFb1H6/AIQmqT0YLCZJ/hNL3BShXqf8Q=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796877348; v=1; x=1797482148;
- b=rovGf/jiMvWYCbjPuyMkWpnfxMSvDrbr2WoibHfVN1cD5G/3a/91iRDDI5a/T9LbJsWEbT8a
- 3rMeV0jgGmuMdv5QO+5QvhPz8qeZmRO9izSPokIhRkHoL9jdFxcwKfnYhjizkhuqfpwjDzc1Dma
- R/6KhPFdiTB3BUijJ/GFB57g=
+ t=1796877382; v=1; x=1797482182;
+ b=P8caCQQoilpNGOVx4NEGcjd6XT4jGKBoCOQgadBVD03H/7pQcyZOT6qDYt8hXlLVEALsKQ7U
+ YHSjgLUdVF+Ipg9m1d+o0UnEp4VkLKSdxxi1PWSFXhds2F+Gaa1o//q2ugfjpG0bUzk0ZklAtwv
+ e5NdILJd7KeLb29e1rKmKSjI=
 X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id df8a9d946552f8eb;
-	Thu, 10 Dec 2026 04:35:48 +0000
-X-Mizu-Trace-ID: df8a9d946552f8eb
+Received: by smtp.migadu.com with ESMTPS id 8fe5e0e627652b8b;
+	Thu, 10 Dec 2026 04:36:22 +0000
+X-Mizu-Trace-ID: 8fe5e0e627652b8b
 X-Migadu-Flow: FLOW_OUT
-Message-ID: <c89f4908-c7d5-4007-a4a2-946ad8c32474@linux.dev>
-Date: Thu, 10 Dec 2026 12:35:40 +0800
+Date: Thu, 10 Dec 2026 04:36:11 +0000
+From: Hao Li <hao.li@linux.dev>
+To: Junseo Lim <zirajs7@gmail.com>
+Cc: Harry Yoo <harry@kernel.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] mm/slub: cap the number of sheaves in each barn
+Message-ID: <axoo1mM5wfP4HA31@fedora>
+References: <20261208140254.6380-1-zirajs7@gmail.com>
+ <axggXZKGbHx-nUXi@thinkstation>
+ <axjpX7iENU4Dx_6K@srsys-zirajs>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: hongfu.li@linux.dev, linux-mm@kvack.org, Hongfu Li <lihongfu@kylinos.cn>
-Subject: Re: [PATCH 2/4] selftests: cgroup: stop sending uninitialized stack
- memory in tcp_server()
-To: sashiko-reviews@lists.linux.dev, Johannes Weiner <hannes@cmpxchg.org>,
- Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>,
- Shakeel Butt <shakeel.butt@linux.dev>, Muchun Song <muchun.song@linux.dev>,
- Tejun Heo <tj@kernel.org>, =?UTF-8?Q?Michal_Koutn=C3=BD?=
- <mkoutny@suse.com>, Shuah Khan <shuah@kernel.org>,
- Mike Rapoport <rppt@linux.vnet.ibm.com>,
- Andrew Morton <akpm@linux-foundation.org>, Haifeng Xu <haifeng.xu@shopee.com>
-References: <20261210-for-selftests-cgroup-v1-0-b433dc24dcbe@kylinos.cn>
- <20261210-for-selftests-cgroup-v1-2-b433dc24dcbe@kylinos.cn>
- <sashiko-outbox-260003@kernel.org>
-From: Hongfu Li <hongfu.li@linux.dev>
-In-Reply-To: <sashiko-outbox-260003@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Stat-Signature: aw4c5ggtni66dj8dqiwng71z43yicgdt
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axjpX7iENU4Dx_6K@srsys-zirajs>
+X-Stat-Signature: ebkgqw48nxxqwfxo9pp47hdwg5w1w9km
 X-Rspam-User:
-X-Rspamd-Queue-Id: CD64E40007
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796877350-227173
-X-HE-Meta: U2FsdGVkX193z8CYlGo1ttMXEWtVj5w3Lsru3b57rm59lMdeputBIUZ8kJWjnWXrmkQQ4+o02Bekh94g8sb5smhoF3DFrGrM7MK8un7Ei7JrBHrF2Wc7t07O29BApcKlanH2uGFz8wbjGU2xkIpLw3sc1IaUQMlfdv1rzlsygItssIJaSjo5002cTNlMbZi6BYq04kYD+4lAAY1JlmzeL/74pU0dTobq1h6Y95G44ST1Cpwe57QxsIt/8fj0rz6oVwrCEXFtKDfeacH2QEW/tXkIvl0xWVzuOABx1w7N+d7MNMh16kTyMIwr8Y0mx8REw/39KZMw85kYfcdE1ZE43Ex2Du1FpuDwLrhHrLCybYt94mPKvp72oEAkcSDGc+h3T0cGjaYp0MpRg42qIS39/KwYg8yLyYLR/ohhBiVrS+f1hjimhlD95u/HOE7pOx+sb4eMDE81dnLpk48DpmB5sPsLA/0xnq7XgXPzvcDWEHkufD+QrpW/O+QGRYtKmzDbTdGQsbRPSaFyZwunIRtqkRv1c7oVkO2uCZ4o4NxOCfsC3jiBtjDf9OE2LopQJVYnSQ1R9L/U1ZQfXiRW4ZkdcR0Tlv021MHWSJRbjQ7tgPqf3d5Jd7n9nIVKW/JMdfIPUbngbO12YpYH2w46VVE7vyPC4kQTl2GlnLe58OG0ED6W3oB4Xbgo4t01uVcFb+znErxPh+rrN/io0H32hSUlXsuK9E2C6779poqlp38sCvPfDv/Wv2mKXNsKliaPVS1dK6894eFl+52SgFrvls75yRKv57LnS8csj0JWagyNcaumuKyGwQ+vvqgjuCFWrc87ZQBw/nI0+woyDG30Uf+jEhF3ZLJM49qxS6X6WYniWHQsaYFF088+fTTfnBoCjbh4qr3lzMipz774sTUOnUPtQ16x9hy4NNe6LMeGhN5pGmXgflH/d6LWbQZaeVf0y2io89m205WnFmJsGKYx9zP
- 3sLFTiza
- kWh1jg0//XQfmnPgx1Izpk/f34mxeXH4qkJeJjET5rOueZAGYRPKaexoALRXbkFdvmiznl2kwDp35UR3CJqXEmZwHVBLYpqnQTcUl3K1BjykomoK2LEY1kzXDkvuPxPrPSxDM7Wlze8GmOpwN3wIOj3nzGgIb+vn94ihsV9Nh0nc5D/A116wOxWFNkZL8JB6v9dilhyyXA7NFxLlB1DBhJrtjqDzdzxMwiVHaVh2gNeggQQ4cZCY2OYB+SN4VD7P4cqcJxu+aIIrdF+fzCXbu4hU8oH64hfKMFG2WZFpB+M/mpL7PzhB2qwPqbJxxw2q+eYkMPOQNjgI0DWQbb6xo5yv0mAzo/UhbUGlWK8S/tdBVSGjzHpmjUG5bB0b9gk+6aOXwveUyq0qphMX9X+ER5UTiJ4lnR9BBALgNYwOgkKeCt0LZMnVLD+HeP+N5Q8HAxz4s9jCQv1UW39BaWZWitvyNMMkMsAKlCMPqxKXGyQJJdm3zGcN2Z7X4MO5BVHxB270ltdjA9t1kzMdjEy4l+3uKiN84b14JN4xRjQFdpH81IGALxvUF5JYRcsVmZILmNe8/eHZO0s9yU6U=
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 1157D12000A
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1796877383-621866
+X-HE-Meta: U2FsdGVkX1+uH0lhG1RuC+cUZ076FoxKZMjOjLKLULGkCUgB617FnAiR5oZO+EVFJJeFm2RFL+A0+bBuRmR1EiB39iaKLjmuq6hwr1vZGhxdyY3wEDnJQXCZtrO8rSV2JXbjjC9jLa+XECwI1JctglW9y0KgWsphghNl0k/A1CmpiU/c3Hh27Ma3eIbp4otFO3MucUBaHXQPPskx+/wXumWI1xSRdhGnzJo8gXnej8lW5vn7DJnWulkQieZJsnVP2wpm4oUVCpTkWlevyIo4Ih3UtBWwn2t/jy5uxxtT9xg19QuoD2Ef/SmDwdluwr9aZBX84iVxD9LzZVbhhphAQLw5PqVvl8wFMtLZ7/+lULRjs9G76ZaujKKOfivWJWYUtLALX/R4EpYdWPVF5nBhf+iOytUgofxbWizOiD9c2623F4JkxP/fWCB2Xrwevbf/9YIBlbDx7JdpAoKcQ3o0cDgIWUmklE1DVmJ7M4a2COKYT2mRSnmOIh1coZK0XUH9ACQqT1B10wtVSVuZz9t0k3NmLcG9dQy6vDKi26wmKwX0iryLIKVbOlLR7+aNnjSFabaNBBy9C0F466XcsZUYV7mnXpJcYX1zqTGHjTyxtzU6KTBjVBX4qtJ8hipHLba05JBnIPm8ePExyV7m/BBbRfp2+jXTKMIXEUTmS6H09GahP2OIv89S3FvH7vy+tV6FpkroEDZte0ExNQZEiLO45NtuI2e6UswP0e9RCfq/oML6u5qryJ5EIlp/ZlbmGLg9rJbQoIaRJG11xqC/z5TUMdLsKS64ZFEOlr6JIj8cnRaCgDTOJar6NaE2cyUumiF/ZaiU9ScyvLsr/VTek2voBXtnC8gZqGU64R/KjT71XWs95aGU6TFLcYjJXyj10lE86tJh3WZXrnZpwsNmczdEmCJ97T+aSeJRWVIIdioArF6ze1I2Tlnt/y7dRPYPWHD1gA4JTJyPLse0Zw64qTB
+ Mf+Toxlq
+ 4OSlkul/KLggOhXMJTMAUfLh1B6ZcMmRcLJI+/5pSv8SNTazr4TVwigFykeYqwzp6+XY/+VRJBiU1RkcVRtlxUCRbmUauI4DBAviupeWqEkQ2+Fg9HRQcmxhoQZ/tlgyQW7VVvv+AjEQg6nW0xySsBV5NFW2pKtw1y+IcVUi2M046LS2I9bQKzUNIvf0gHI5/BrCWf3szMJit2gGM4V2swTsC6yz9chyTQIMaZbAh/3E0be7kF3uNWgzxRZToS6p2Ed3lJsMX7nOiqqsOrVIUZJm/rKLgMTTb0L9M1Lu/z2Rrw7ZnhL8QYQtdhSfKs71pq9kui+GQG4L2ybP9DYawhA+cAtKQjqUa0xmkIMyaoRqn4wKetTbSE08woaPsiUOudFhfZ2DU7d8Ehp4iHkDYmoyGC1CjPjf19Qf8tE4wEf+qxxy/Whx53JRh9fLI8Y+NvgpgdwpP2puvexSkQ/JQsClkUSw4/CrrfeOy
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -101,70 +93,36 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Wed, Dec 09, 2026 at 02:40:18PM +0900, Junseo Lim wrote:
+> On Tue, Dec 08, 2026 at 04:00:16PM +0000, Harry Yoo wrote:
 
-在 12/10/26 10:45, sashiko-bot@kernel.org 写道:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] selftests/cgroup: static const buffer in tcp_server() placed
->    in .rodata
-> --
->
-> commit 947d4b696be551995d327501f3256f685f9a1fd0
-> Author: Hongfu Li <lihongfu@kylinos.cn>
->
-> selftests: cgroup: stop sending uninitialized stack memory in tcp_server()
->
-> This commit changes the 1 MiB write buffer in tcp_server() from an
-> uninitialized stack array to a zero-initialized static const array.
->
->> diff --git a/tools/testing/selftests/cgroup/test_memcontrol.c b/tools/testing/selftests/cgroup/test_memcontrol.c
->> index e91bd6f452a1d..d1619b25c1165 100644
->> --- a/tools/testing/selftests/cgroup/test_memcontrol.c
->> +++ b/tools/testing/selftests/cgroup/test_memcontrol.c
->> @@ -1315,7 +1315,7 @@ static int tcp_server(const char *cgroup, void *arg)
->>   
->>   	ret = -1;
->>   	for (;;) {
->> -		uint8_t buf[0x100000];
->> +		static const uint8_t buf[0x100000];
->>   
->>   		if (write(client_sk, buf, sizeof(buf)) <= 0) {
->>   			if (errno == ECONNRESET)
-> [Severity: Medium]
-> Does declaring buf as static const put the 1 MiB array in file-backed .rodata
-> and break test_memcg_sock() on a cold page cache?
->
-> tcp_client() snapshots allocated before calling connect(), and tcp_server()
-> only touches buf afterward in write().  When those .rodata pages are not
-> already cached, faulting them in charges up to 1 MiB of file page cache to the
-> memcg without increasing the sock counter.
->
-> Passing values_close(current - allocated, sock, 10) with a 1 MiB discrepancy
-> requires sock to reach at least 4.5 MiB, above the 4 MiB default
-> sysctl_tcp_wmem[2] limit, causing test_memcg_sock() to fail.
->
-> This also bloats the test_memcontrol binary on disk by 1 MiB of zeros.
-> Dropping const puts buf in .bss instead, avoiding the binary bloat and letting
-> read faults map the shared zero page without charging the memcg.
+[...]
+> 
+> > IMHO it's enough for barn_put_full/empty_sheaf() to handle this by
+> > racily reading nr_empty/nr_full to solve the problem (just like what
+> > rcu_free_sheaf() does now) or am I missing something?
+> > 
+> 
+> The problem is that the task can be preempted/migrated after the check,
+> and other CPUs can pass the same check concurrently.
 
-Yes, the analysis is correct. "static const" puts the 1 MiB buffer in
-the file-backed .rodata section, so faulting it in from tcp_server()
-charges 1 MiB of page cache to the test memcg, which makes
-memory.current grow. As a result, "current - allocated" is larger
-than the socket memory actually used, and test_memcg_sock() fails on
-a cold page cache.
+Maybe we could add a MAX_FULL_SHEAVES check inside the critical section of
+barn_put_full_sheaf to keep the full sheaves within the limit. That seems like
+a simple way to limit the full sheaves.
 
-My earlier test runs did not hit this because the test binary is
-normally already in page cache when it runs (just built or copied, or
-unpacked from an initramfs). Those pages are already accounted to
-another cgroup, and a page cache page is charged only once, so the test
-cgroup does not see a new charge. The problem only shows up when the
-.rodata pages are cold.
+(There is still a corner case though. For example, if the barn happens to be
+empty, one CPU might end up adding a full sheaf via
+__pcs_replace_empty_main->barn_put_full_sheaf due to contention, and another
+CPU could immediately replace the full sheaf with a empty sheaf via
+barn_replace_empty_sheaf. That would increase the empty sheaf count by one and
+leave the full list empty again. If a lot of these sequences happen in
+parallel, the empty sheaves could go over the limit with no hard upper bound,
+even though the number of full sheaves stays within the limit.)
 
-I'll fix this in v2.
+I feel like empty sheaves have very little memory overhead, so maybe letting
+them go over the limit would be more flexible?
 
 -- 
-Best regards,
-Hongfu
-
+Thanks,
+Hao
 
