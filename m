@@ -1,91 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 508AF606A327
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 02:50:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4A8B4606A31A
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 02:51:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=lneadQnB
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=aF8tMrTy
 Received: by kanga.kvack.org (Postfix)
-	id 96D666B0650; Wed,  9 Dec 2026 21:49:51 -0500 (EST)
+	id 467B06B0652; Wed,  9 Dec 2026 21:51:22 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 8F65F6B0652; Wed,  9 Dec 2026 21:49:51 -0500 (EST)
+	id 417DC6B0655; Wed,  9 Dec 2026 21:51:22 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 80D1B6B0654; Wed,  9 Dec 2026 21:49:51 -0500 (EST)
+	id 30B096B0656; Wed,  9 Dec 2026 21:51:22 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 40B576B0650
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 21:49:50 -0500 (EST)
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 0B31E6B0652
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 21:51:22 -0500 (EST)
 Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 698121405E2
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 02:49:50 +0000 (UTC)
-X-FDA: 85526543340.30.48A8484
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
-	by imf18.hostedemail.com (Postfix) with ESMTP id 9F1851C0004
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 02:49:46 +0000 (UTC)
-Authentication-Results: imf18.hostedemail.com;
-	dkim=pass header.d=163.com header.s=s110527 header.b=lneadQnB;
-	dmarc=pass (policy=none) header.from=163.com;
-	spf=pass (imf18.hostedemail.com: domain of liujinlong176@163.com designates 220.197.31.5 as permitted sender) smtp.mailfrom=liujinlong176@163.com
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 7BE9B1205D7
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 02:51:21 +0000 (UTC)
+X-FDA: 85526547162.30.E7FC1DA
+Received: from mta1.migadu.com (out-135.mta1.migadu.com [95.215.58.135])
+	by imf23.hostedemail.com (Postfix) with ESMTP id 16E4E14000C
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 02:51:17 +0000 (UTC)
+Authentication-Results: imf23.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=aF8tMrTy;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf23.hostedemail.com: domain of muchun.song@linux.dev designates 95.215.58.135 as permitted sender) smtp.mailfrom=muchun.song@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796870988;
-	b=0DCtKO5tkIbIjnheZ+0EwAhIx2HmYzegUOLqsdPpvDgCImuBaKKQSOPZTjQRJbOINSDgfa
-	EFDoDl2qCVkbnGVp961lqc3qgVrzAE6xTNaBl+xBVmfaZmX6P+EXopyZYM0RG0Qvr0fNzj
-	nMQu/PvDjZHqhpQZREAy3jEceqmojqc=
+	t=1796871078;
+	b=TQZEALxwxFQGBlSJWRBzHttiurBs9VnR8NgV5YI1A6QKSRWgoDA5euAAjsysDOs/s3euLa
+	54zgnljXq8VrZ85rOZXoPkdkB6nHuuQ7CgQmFMzyHmpuLXgsXhcZyh5pMhCkE2BxJL/02f
+	UNvfRoWt1sZNxkCtp79TIFZeucDAGuw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796870988;
+	s=arc-20220608; t=1796871078;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=6kscYHA/tVpeMPKWOvvUnoZaMAE8ZkeSxfKtmKv9xDY=;
-	b=6rlrrDWN3ifWfdRQ7Q2NpBmaSynVocm5K3mf7glnvdbxFHxi7jwqjYe3+3FNwOuLujLDER
-	i6FQdV+sav5wzgpMinintXoeVEcXjbJKaE4SCnUrYhUWG7CXBaB0IfSMD+fSeK5y1z2SB5
-	ekjOP0q174U8EmwkpRdsJohNRbNb1Sw=
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=uu0yQ/tmpGhDqRez7ylaoTAmQGSr/RqjD0b5zwB3RIQ=;
+	b=zwXiUvvNW8+weiyguFHAr01+nITT2oniJX7F+OGSTT+f79myYXeQhCMXrJfcMPXvC9Ka3G
+	3dm6pHzyLc+JzTOESWkWAl54LXJuvo27DmfNnWqeUUBW1cApmeTPGdONAzCzU3mRxoARox
+	7T5Bt73Mx+TBfG7uazAv/lfD0/NjU9E=
 ARC-Authentication-Results: i=1;
-	imf18.hostedemail.com;
-	dkim=pass header.d=163.com header.s=s110527 header.b=lneadQnB;
-	dmarc=pass (policy=none) header.from=163.com;
-	spf=pass (imf18.hostedemail.com: domain of liujinlong176@163.com designates 220.197.31.5 as permitted sender) smtp.mailfrom=liujinlong176@163.com
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=6k
-	scYHA/tVpeMPKWOvvUnoZaMAE8ZkeSxfKtmKv9xDY=; b=lneadQnBR6/iCPXpIZ
-	jWV/uueZU2Gylp+qj6L/oaxrCdA6hLQSEv5D58PpVazLp1Uj0/FhhCTUg0d2H/rn
-	G+lPHDe7r1ApPezx4Er6DV81ZvuwuVZXYsh/TCpkG2nqok8G7RvXY0nx1Ox9yzWi
-	luJohJJYF9jpWgBf5JWX3p6BQ=
-Received: from localhost.localdomain (unknown [])
-	by gzsmtp5 (Coremail) with SMTP id QCgvCgAXoJ4+ExpraLOfKw--.59516S2;
-	Thu, 10 Dec 2026 10:49:35 +0800 (CST)
-From: liujinlong176@163.com
-To: sj@kernel.org
-Cc: akpm@linux-foundation.org,
-	damon@lists.linux.dev,
-	linux-mm@kvack.org,
-	liujinlong <liujinlong@kylinos.cn>
-Subject: [PATCH v2 0/2] damon/core: fix 32-bit overflow in monitoring calculations
-Date: Thu, 10 Dec 2026 10:49:32 +0800
-Message-Id: <20261210024934.1501204-1-liujinlong176@163.com>
-X-Mailer: git-send-email 2.25.1
+	imf23.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=aF8tMrTy;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf23.hostedemail.com: domain of muchun.song@linux.dev designates 95.215.58.135 as permitted sender) smtp.mailfrom=muchun.song@linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=8dYCVXenlKa5eNVBJIOrJnHqOUpfAG/Ecg6JpFkLVWI=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796871070; v=1; x=1797475870;
+ b=aF8tMrTymz/vP9k1M8O4Rqn8oNHUEbvKP6bjoHdFFNamDr0/UsGgVHEwiTcrNQpwn7q1eJUm
+ g5hfE9ji084TSJCq/9HBcJL86LfWq5DyTZ3GVKEN2lUChDavON6DFM16R8JoITP4UTgL69uWh4M
+ VdI0pMkxuttbYPvIDjOcfYDI=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id 19aaa75cf286f164;
+	Thu, 10 Dec 2026 02:51:10 +0000
+X-Mizu-Trace-ID: 19aaa75cf286f164
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain;
+	charset=us-ascii
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:QCgvCgAXoJ4+ExpraLOfKw--.59516S2
-X-Coremail-Antispam: 1Uf129KBjvdXoW7Gw4fGr1ktr1rKw43Gr48WFg_yoWkArb_ua
-	ykta45K3WkZFyYgFW7uF17Jry8ZFWUZr1ru348WwsrZ3sFy3ZI9w4kArWIvFyxWF4DAF15
-	JF1UZFyfZwnagjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7IU8Ha0PUUUUU==
-X-CM-SenderInfo: xolxyxxqor0wqrxwqiywtou0bp/xtbC6B81SGsaEz9U0AAA3T
-X-Rspamd-Server: rspam04
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH] mm/hugetlb: preserve HPAGE_RESV_UNMAPPED across VMA
+ splits and mremap
+From: Muchun Song <muchun.song@linux.dev>
+In-Reply-To: <20261210001916.129189-1-wujianyue000@gmail.com>
+Date: Thu, 10 Dec 2026 10:50:57 +0800
+Cc: Muchun Song <muchun.song@linux.dev>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ linux-mm@kvack.org,
+ Oscar Salvador <osalvador@suse.de>,
+ David Hildenbrand <david@kernel.org>
+Content-Transfer-Encoding: 7bit
+Message-Id: <B9EFEBD7-9416-4570-9D67-2E526C9CB675@linux.dev>
+References: <20261210001916.129189-1-wujianyue000@gmail.com>
+To: Jianyue Wu <wujianyue000@gmail.com>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Rspamd-Queue-Id: 9F1851C0004
-X-Stat-Signature: nqkpmsn5iixm6msx41hfxh5dqkf5qzus
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796870986-465129
-X-HE-Meta: U2FsdGVkX1/wLpwjovp0myKfylv8EJRW22UFGCdU4YpRa4JI4BkG2Id4p/UVlqVwnMGDgRiw/me6Hqts5e3I8ey3IkIcjZU48D5qzQNbYp0lSx42ID9Kfgfxn5hlYp/joztjYqkRveEyIV6yjZCxlX3d449/BOAKBF0ej8s4L0G5uq8Qn3eEpRMWjDddnBiao2Isd3uy7c8yV5jifyVXV/5sb8gR3Jdr90abtJLb/F4ibjINF5Bvx4r4pMOU9WmxLYzVUbp1FGy+keapB4mCKJtTjlWMe88ZJ/rSHRBaxV9FsShoRKhjTUYCAARw5vXI7ej9BjhqFzyvggNF7WOL1/30IogdOkMOW3TmV9fUxocxmWa6zRmGPIA0dgRgjdbbm2mbNA38qwcp1zisSyLmpGxjwH30NmdQd8B/e72TSpPBvbLkTmiA6deScVArWDMJBSRoxfw6EqYUczgHjYfxGgfqnbgbkoT1RZ60Xs54T4PYaZ2keSykvg5kERWaVhX5BVJ3jurcHozqmIvKGNKeLSQYLrEQoJNCUs0z5ZRn+wCgqMmmYGRt4WzXlk6DLyKb7aRERfjAKbS8XPG7Y/9Fx1hu0gSwEqwz8SZYiCfMzTKHg75sRNKCL+vtAnerW7kBjD2XIZTcCgPqySt1DOodPXn8hSU7v7APj30vKXlXF4rUyBDHuCnJHC+rhI7r86gVP+ewBApkgm1Z9yxoCGGtMTmS1i8fmqyjLd1IS8MnxX2PpvkBrsfgMDjKOywt4UIDFjp54I3qRpPa0VVSbtyQd/U++fPwJkB9OuFJkbqf1TwbzmsxTYy/9DqluqqXWyKn501L0dUF8lzaNNBHIWrA7uAjql/ValiOeaAIAmYTbV/RuhEXNbgzz83G2i9WE4TGRaXL3e8RwvFI/CGXl4q4IapT0h8l5LD8T1+UigghjZZwkJR0vKJRtazR7y22Mi9Hz0ueeww4I3OjZH9SOxR
- 5tb/LviL
- VMtKTx8lrHBOVV4yakBbhigitVLy6NSgpe9c383Og/DaCOWzNxcZWzYTEgd6D9E8Vgplbv5WjUHZYdc20LSkzJpvoHwPFCa9647Z+MxkqmHGBMJZ6XJOhyMzhFBgqxbp8NOVimZFlJG4ff08OXizu2YW9jxIq12Pe+3hN3+vXs31b3a9BwvniAKQ/7T7Xic5Tk396fq8ghZL+UoslSg1F8+dZHe7nBkLdp4bXQrGIfuv7B0bDBfk3MLkPxtD6PLUhxjq1B03sLzdKZ+1+vq+GRm+iwKSG4hpBHJGlgF/KxnZb59ARkRR3y7gXKqlDwnvYFUQtlOOIuqw5Mj0X7zAI/HQiaTt3zAOjCOjIAutIC9R6uJeoGqZH75zg5CxIX+LS3oIB0MTsbmHWkl3B7mYnOG/16Dt+j/Gb8fyB7wsO6aKxKy5IvImH900zgfINBUVu6GSs5R+JWljWTHw=
+X-Stat-Signature: kbx73h9kwc7zduh8f1u9emqcjuppdfwm
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 16E4E14000C
+X-HE-Tag: 1796871077-331266
+X-HE-Meta: U2FsdGVkX19tOpAT1o2xXKzBikUIvw44vGChKedV88tMwZdHrpVb8/fjmb/Q3+ZdU0CPJSJfOvZQm9EXz74HzjKex8imVZ+8Sqv5sxNxR9/xon0kVIjKLzBRx/qT8XpQud0EQI6TBhI+peWdxriA5YNj0AaRvdDaTqzD7SU3hCJ76CUfdwvuj+6xmRlkRwOi6Z7OLuQOgtihZs1UuDqFmbi1RKsLU/l7LusrPA/oiw5XGSHZjK9RWZ+2Ef4gkoOvPUxM2gUZ7XAQtxem5+7muRPi97GzwG9lkVqZ+/NzrXDEG5lpkNz0p46Gy091LHDY0un5gQpUbAwCZDoItoN2SXomHQd+4Icn2IBDCISbD02Li/P4rcqhF38zfEaRGhF3rJWG+/dTJFebAb/unl/JAd5pNV8DNu0fwgoe62X4bBnuV1S4P0xTiY70MEt2V7QbvH1pYgaNBikaXxr2tDygiHvz18OzILfmMPAL8SxCKh86ZCBkJyG2H8QxyoauXN1VWMdMqS3GVEcGEC5Kn4T90TdtmjpLS1fRAmMyycgpVwPiFhT3gFI4wDOtyUzN7kySsXi/nfBYiGrooneGPbP6oBJrWG692rooimXBh8Cgl6Q76UhJ9ksynLQ5OQkV0QryV/KjIwLa3nduVykySJFoF6Jfj6iWd1lsnFF7xm+M/hOpmk5EAcuG6dUsig55vPdupIhHvomquf3Rqz/SzXE4kS2a8dHDno5Oj2QAUmM4pJgnz8NkSwYhkYBihwDEUP2MJPfNci/pKM8k2ct6ytftTp8Pbv3ZJbtPoAFffIIoSgQrMLfbvQVK4yIVhKbSNIAZX/3XiAj5JbjlIPpi3BpmbijFgu/d7kQFkpgKuHwLcqb8u18ZnONvsHkaGb9nMoe3YMXjzWv4KvbxNCmV/axMvy9hbVY5HUxmkDuboEVaZ5FEle/7MhE8s5z3PJbrgILAT8ZfDsExN46WdR+lcdq
+ YWlj9s4H
+ uh3cALoZ7fS2cizDST3GlsVf/LL14rcAwPd4eDNZjbozn169/9Q1ScVPhbF3m2XQwXpXfgrxwL0i94838cqZ/p90hw3T3E4RFXtuGco1iFTqJ3kGChOvnGl0fkwajbuDnMqOSgq3oMEGKDTx+r4p7dTRPp4Nxa6Hl0LxfhHdIb11110ZvVNwjvvL+AIRcxREM9iREBag9ZkIKvZSuGFKK6U6qPSe/Un38d6rkDy3uokQww+cAqwJxO7xHCWYXrymfeykcysb6kLfSeb4ilyGhKqJQiHxFhEaYPrBnZbuoQIeFyj+oG3dQavFiSfb/Q73o+S5+0aTOgYrRY5SMdA+bF+FKGD+IvvABppOasOLPwvfegryNA1JO3qrgkL/DVeR8ZhkSclJ/FrM0hbCLOI1xg7o9EhCfwg8zwq5EwBs9r8KmHxJC+jzslZoRBpexxamQVR7DV3d+v/kq6v+GZbjuhe1pAdylnpbnmVYD1dUTv2e3/gqsEPp4caetHqtfcb13D0cu3HCNEavlyBSF0QG8Otji9435XSjbYV8O
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -94,34 +98,55 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: liujinlong <liujinlong@kylinos.cn>
 
-Several monitoring calculations in mm/damon/core.c multiply values
-in unsigned long, which is 32 bits on 32-bit architectures.  The
-products overflow under normal operating conditions with default
-parameters, producing incorrect results for region age tracking,
-interval auto-tuning, and region merge weighted averages.
 
-Patch 1 fixes damon_age_for_new_attrs() and damon_get_intervals_score().
-Patch 2 fixes damon_merge_two_regions().
+> On Dec 10, 2026, at 08:19, Jianyue Wu <wujianyue000@gmail.com> wrote:
+> 
+>> We usually don't put this kind of info in the body text. It goes after the
+>> three underscores at the bottom.
+> 
+> Thanks, Muchun. Andrew, could you drop the "Based on akpm/mm-unstable"
+> line from the queued commit message? The original mail already has a
+> base-commit trailer after the separator.
 
-These are independent fixes but address the same class of 32-bit
-overflow.  The fixes follow the same div64_u64 pattern used in earlier
-DAMON 32-bit overflow fixes.
+Merging into akpm/mm-unstable does not mean it is merged, it is just for
+test. It can be dropped anytime. So you still can send a new version.
 
-Changes in v2:
-- Use div_u64 and mul_u64_u64_div_u64 in damon_get_intervals_score()
-  instead of raw division and mult_frac to avoid 32-bit linking errors.
-- Add missing Fixes tag for the age calculation in patch 2.
+Thanks.
 
-liujinlong (2):
-  damon/core: fix 32-bit overflow in age and intervals score
-  damon/core: fix 32-bit overflow in region merge
-
- mm/damon/core.c | 27 +++++++++++++++------------
- 1 file changed, 15 insertions(+), 12 deletions(-)
-
--- 
-2.25.1
+> 
+>> The comment should explain why instead of what.
+> 
+> The diff below explains why both paths need the flag. It applies on
+> top of Andrew's queued vma_test() changes.
+> 
+> Signed-off-by: Jianyue Wu <wujianyue000@gmail.com>
+> ---
+> diff --git a/mm/hugetlb.c b/mm/hugetlb.c
+> --- a/mm/hugetlb.c
+> +++ b/mm/hugetlb.c
+> @@ -4979,8 +4979,8 @@
+> 	i_mmap_assert_write_locked(vma->vm_file->f_mapping);
+> 
+> 	/*
+> -	 * The reservation owner can unmap folios after vm_area_dup().
+> -	 * Copy the source VMA's flag while holding the file rmap lock.
+> +	 * The reservation owner can unmap a folio after vm_area_dup(),
+> +	 * leaving the new VMA without the flag that makes faults fail.
+> 	 */
+> 	if (!vma_test(vma, VMA_MAYSHARE_BIT) &&
+> 	    is_vma_resv_set(vma, HPAGE_RESV_UNMAPPED))
+> @@ -5368,7 +5368,10 @@
+> 	/* Prevent race with file truncation */
+> 	hugetlb_vma_lock_write(vma);
+> 	i_mmap_lock_write(mapping);
+> -	/* Copy the source VMA's flag even if its PTEs are empty. */
+> +	/*
+> +	 * The reservation owner can unmap the source folio before the
+> +	 * move. Preserve SIGBUS on later faults in the destination VMA.
+> +	 */
+> 	if (!vma_test(vma, VMA_MAYSHARE_BIT) &&
+> 	    is_vma_resv_set(vma, HPAGE_RESV_UNMAPPED))
+> 		set_vma_resv_flags(new_vma, HPAGE_RESV_UNMAPPED);
 
 
