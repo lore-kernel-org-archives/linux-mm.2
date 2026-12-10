@@ -1,102 +1,92 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4EEE2606A31D
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 05:32:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E1195606A31A
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 05:36:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=roUysT2i
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=uGceZTQZ
 Received: by kanga.kvack.org (Postfix)
-	id 27A4B6B06F0; Thu, 10 Dec 2026 00:32:28 -0500 (EST)
+	id EE17C6B05CC; Thu, 10 Dec 2026 00:36:51 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 22B7B6B06F1; Thu, 10 Dec 2026 00:32:28 -0500 (EST)
+	id EB87E6B05CE; Thu, 10 Dec 2026 00:36:51 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 141AB6B06F2; Thu, 10 Dec 2026 00:32:28 -0500 (EST)
+	id DCEDF6B05D3; Thu, 10 Dec 2026 00:36:51 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id D3F506B06F0
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 00:32:27 -0500 (EST)
-Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 53F9B160644
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 05:32:27 +0000 (UTC)
-X-FDA: 85526953134.06.469DA78
-Received: from mta0.migadu.com (out-31.mta0.migadu.com [91.218.175.31])
-	by imf05.hostedemail.com (Postfix) with ESMTP id B0987100007
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 05:32:23 +0000 (UTC)
-Authentication-Results: imf05.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=roUysT2i;
-	spf=pass (imf05.hostedemail.com: domain of baoquan.he@linux.dev designates 91.218.175.31 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id B28306B05CC
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 00:36:51 -0500 (EST)
+Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 069818056A
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 05:36:50 +0000 (UTC)
+X-FDA: 85526964180.08.A25C6A2
+Received: from out30-124.freemail.mail.aliyun.com (out30-124.freemail.mail.aliyun.com [115.124.30.124])
+	by imf29.hostedemail.com (Postfix) with ESMTP id 1BFBE120011
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 05:36:46 +0000 (UTC)
+Authentication-Results: imf29.hostedemail.com;
+	dkim=pass header.d=linux.alibaba.com header.s=default header.b=uGceZTQZ;
+	dmarc=pass (policy=none) header.from=linux.alibaba.com;
+	spf=pass (imf29.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.124 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796880745;
-	b=tMYaqKlEj1QU77s/y3tQAKsN5GjbZorpr2OTbasB7+TcudCV48DjlZ/O+YutXMjiKi+JNv
-	TsDRw/bYpnqQYf4DXdHqu6eRy3Hey7hcK6AlM8YGWMhQS/8G9cHgxAVo+0+ND/1nHdtieu
-	/ELMHQelm5dtoemp+NTucg8cxj7Qx3o=
+	t=1796881008;
+	b=rF9muq6SO3jHhM6aeT2RMZeQOwUeGtLnOWt4ncCAQJSxhmkSiYszO3NQ+ly5WOGBTArmlD
+	21nkXi23iQmogfPTdEIJ7Zj7GUV9WpuMHGEibI+BzZQ6El2uatqMm2NUPGr1JR7L+j18Hv
+	PZJSJrc1AGWFVCjZfmf0LuHLOBywQkQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796880745;
+	s=arc-20220608; t=1796881008;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=r20vkmb1EZeNkRwTl52Qbj5we893FWdXnKVP6Tr3SdI=;
-	b=WQfoR2Q3cCUZglNCefZalvGkrTn2c4bjHg1wBJc2fNNllphzmQGYAL1m9g/ZT8P8MxbPqu
-	M2vGTIABa8evVp/wiJuKrLm3C7nPk21g5Czs18cmEj8URjmheOeV6qjpbgl/kREMhjZamG
-	QUcAMPM2DK1SSIdzd4KMTH+7C/Im1Zw=
+	bh=9l6gGkAanyuERfxyPep1/RpZN7kB9yiNgXlPfxi1/NU=;
+	b=bs8usllAbNizrjktRL1IFk9G+bEC5fgSwybk6tFLrOQi3YU8L2B7HoojmdPdcnB2+qrjjc
+	1KlDWQpkw+HUa+pU09nfqF+xKd1LPo4kAtWrGZYQvBdQm3BO+gpuO5rf4ynvPLdaBwAfo5
+	11/7U9xQH15ruqKUnA2hjQVbBG3p8iA=
 ARC-Authentication-Results: i=1;
-	imf05.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=roUysT2i;
-	spf=pass (imf05.hostedemail.com: domain of baoquan.he@linux.dev designates 91.218.175.31 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=IfF/z6QP6S0g4vWutb7MaRnfJ2wshTDS7nuh9322Xww=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796880742; v=1; x=1797485542;
- b=roUysT2iAjFPPY1J2RLdYh+IPPTbS8x43gobD5TcW3X45p+5+nklkhV6vID3MI9d2rbjZMUg
- dMrTHX1arLSUzjCB2RZYoJuOYGdloCg4jF6IOH4U4FQmwbdkMjSRF8jhs3FBaOf8N7wY5LuLZ7n
- KfCRiojamkagv+LpZRYUKRDA=
-X-Envelope-To: linux-mm@kvack.org
-Received: by mta11.migadu.com with ESMTPS id d9df0a911cd19a09;
-	Thu, 10 Dec 2026 05:32:22 +0000
-X-Mizu-Trace-ID: d9df0a911cd19a09
-X-Migadu-Flow: FLOW_OUT
-Date: Thu, 10 Dec 2026 13:32:13 +0800
-From: Baoquan He <baoquan.he@linux.dev>
-To: Barry Song <baohua@kernel.org>
-Cc: linux-mm@kvack.org, akpm@linux-foundation.org, david@kernel.org,
-	kasong@tencent.com, ljs@kernel.org, qi.zheng@linux.dev,
-	shakeel.butt@linux.dev, axelrasmussen@google.com,
-	yuanchu@google.com, weixugc@google.com,
-	baolin.wang@linux.alibaba.com, liam@infradead.org,
-	vbabka@kernel.org, rppt@kernel.org, mhocko@suse.com,
-	riel@surriel.com, harry@kernel.org, jannh@google.com,
-	lance.yang@linux.dev, hannes@cmpxchg.org,
-	Baoquan He <hebaoquan@kylinos.cn>
-Subject: Re: [PATCH v6 2/4] mm/mglru: add PUD-level Bloom filter state and
- generic helpers
-Message-ID: <axo47ArjbHA9Yt-c@fedora>
-References: <20261127061630.11290-1-baoquan.he@linux.dev>
- <20261127061630.11290-3-baoquan.he@linux.dev>
- <CAGsJ_4y1QkHph7MqgDLbfrrdkZkNiC79_U0hc8W8qMZABuCLTw@mail.gmail.com>
- <axoIR6qmK_2id9J1@fedora>
- <CAGsJ_4zXADN8h36DUeXt0VLh_X1DhYUAXMcN-oPquiaEfYQcQw@mail.gmail.com>
+	imf29.hostedemail.com;
+	dkim=pass header.d=linux.alibaba.com header.s=default header.b=uGceZTQZ;
+	dmarc=pass (policy=none) header.from=linux.alibaba.com;
+	spf=pass (imf29.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.124 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796881002; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=9l6gGkAanyuERfxyPep1/RpZN7kB9yiNgXlPfxi1/NU=;
+	b=uGceZTQZp/fgjyDuyTKyzBcyI/EvbwD5H3+7bpnsVhc2dWq2KWJFRmvwef6hfzAULOUxwGtHczf/0nTTdWR46kWh1IGYBmyKXSj3lOYkg1hhOZ6gKyc3XEpoOMGsAu9P+vjmbEWHdfygeXclvavrU9VZOctAyA35yTdAi2gPorM=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R171e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=15;SR=0;TI=SMTPD_---0XGveRSo_1796880999;
+Received: from 30.246.177.88(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XGveRSo_1796880999 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Thu, 10 Dec 2026 13:36:41 +0800
+Message-ID: <2ce41558-c8a1-490f-b1ea-fe8aa4901279@linux.alibaba.com>
+Date: Thu, 10 Dec 2026 13:36:39 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAGsJ_4zXADN8h36DUeXt0VLh_X1DhYUAXMcN-oPquiaEfYQcQw@mail.gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] mm: shmem: don't expose 'deny' and 'force' via the kernel
+ command line
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: david@kernel.org, hughd@google.com, ziy@nvidia.com, liam@infradead.org,
+ nico.pache@linux.dev, ryan.roberts@arm.com, dev.jain@arm.com,
+ baohua@kernel.org, lance.yang@linux.dev, usama.arif@linux.dev,
+ kas@kernel.org, linux-mm@kvack.org, linux-doc@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <5cbfef77032c2c5e69ee7b4df68d209c8e4f26c3.1796808953.git.baolin.wang@linux.alibaba.com>
+ <axmNiIUpdt0W8bao@gremlin>
+From: Baolin Wang <baolin.wang@linux.alibaba.com>
+In-Reply-To: <axmNiIUpdt0W8bao@gremlin>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Rspamd-Queue-Id: B0987100007
-X-Rspamd-Server: rspam03
-X-Stat-Signature: qc9hsobot9iobn6uk8s5u3fw1n1wpacy
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	UNPARSEABLE_RELAY,USER_AGENT_SANE_1,USER_IN_DEF_DKIM_WL autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796880743-288467
-X-HE-Meta: U2FsdGVkX1+is2gAlWR81h4KOO9uFGJyA5tR0+Xx7reYS0q2bNSAjR/WkEgM7p3nmBh5Q/1dBTDpmTLlPLjnMMGUfgeDYYacojzFOtCK+CQCJ+Xpbp53GomV6lwq5IsUDR13EcFJZhQgzE4ZXwHEsz9OWxp911RJfgWaiIR6G7M/brsUrJBVyZxMcnYxybQRRYgZJRC7E5KopE1Dch1Aigc6Xnjo2JVasHPQ+pf3GFlw9gl4YwBT4h/RqxuNE7AqXwjmhXE49hou7nUNnYj0JvW7kNen/iENxTTIer+G1UYmAPhwq9Hv07dhtCE3fyGVg1S0396Cmi+YzSsMrKMbBBystGPwxLzB4OjfHHYOZRFTDhmEK9An3IxB9dFbpLVHpw0riJgR7l9s8TmLeN733BYMHt1Xp2vGg/uadGj5KsGErF/leU44yFXliY7P7/5+rdjW5Ohydp4YhM6sBnDYbnBxQ0VZc7GRLp0lqtFQHOxoTz6bnUlhfCAElhgipwLvBu6YyroDf1U6CsiqzmxLWdpZl+XgOxQnzXkkKele1TwwCJfEGjr62TIFLlwlCrCYDpopw2Px3NaX7k5vck+U2dc3wIsKr6UJEyxBFbaWvfVSMnGnd9BhYYHrhfIyfakZlc2Ar/Pq1JTJthmg0AlTRXX9NZhEVFQQCz6ofQpKXYnyv5svFDzeGy3eW3LsAEgagwMJyWt1HBkNKg/D8oQsZTFO6ebhx6zDoaH8OIcm8J4/Po/ay7rrXL1+2HNqYLKhCpKKWb5B4Lv4yDXw284iPyUu+pPiL6fQ51ukoxWGM+vtGjnTY9AmULMJGQ9WIvlMEnnr2Rl21j2twyhMvNbdR6xmKX9nZW0mweOtPx6NClkDWh0fky8chp5FRJyyqqYSSMQDi+mWlO9jilX56bZ+tUscbEajzBFTvL7L8ueCfAvtXhj4f2r+YcqkFpdpVWrE7SH174sbF6G61KmN9Ln
- jY00eesd
- rD8elB1/YQXWi0Ldchu3YA31f2Sh62DoITe8TAhwCSgd0nz9sAln5ngkUl7x785EXtG7xo7hMxa3qcHrlQb4HRPUAgcYkDufnrfCR4wqgE6uzgT/kztSX50PAxkfbj/F5mzWrTmOQUBemfQwndpMFblfpC8ediIk/VoLnXY11S5doyOCvjmSWYe+SD11ySlCcOUI2IHoJsaZftrz4jWxli5g7sS/cTd5CZzUnWn0j9reaJCgIdrJSL4epN08xYfyQ0Z35piTmcKjQp9i2pmqo6QxEB8HGNAITv2pdn/rmsg+cDi6dAP1+XcD8AisNxoET5sej1xPC2q2xXf0OS4ZNQrMC0Al2E0oJFOWN5FXn9JF2xqS1TFQLa7kS4PLZdDOEtX46MWc2N8RWBZlwL2gszDpYuhyx0N3ViUgRq4TpDTE+KwyK5VNG0Yp0/M8JodnmH12BFlV5PoTEceSxpp2+ujsNXuABPaCbVjSbOkSns6GIlpiirSECOPwT2mg34TcS026Z
+X-Stat-Signature: ge5n7jqjej61pfo63un8nngnorz8ejix
+X-Rspamd-Queue-Id: 1BFBE120011
+X-HE-Tag: 1796881006-560268
+X-HE-Meta: U2FsdGVkX18CLnKlmyzZ2ORwRoWS6pADa+5EkQNuafEXmrgSzyoHUakvoeOFCLAMZ/lx6vesMHkp+lqhSlyL728Dpk39LiN8x+Qp0tMaCvjax0z4yf+audsqB41Q+L3PulSO28VKppSojqm7OXRN3354Zn3mju9B9+g8KezFWJyoKqjMn6DSJ1AQBkw5LAxs6+wjSfbn35nyimBRzYvwrxwV51Faz5CV9Il10W1BnxmbBxISmV4H+pGXUkDEHssZ7oVOMPyx4Sx8cLOxmRymWgnbQ+PRjxxoXkbD1VJ3RUhmRTik6XeWSfXJ/KUzv39sWA0OE8Qpa8bbUWU0kZ73BcsRkPBITNAMdP5mrW8nv7eziZjmwiNoy2T07EpRIr8eM5Lt22IfFADkz5lqKOs/P+EVeANGjl7BfqV7EBhQzll6ubyoC7/yuBliacj+bfvBb5Bi2nYIvAKK9Hvwi52zJSTxfIWayuAFe5qkLAUZc+ZTkCONW9f5xOLaGLeUSelyfavzsnfaVK1Namv5dI9LCdnDUtlpS+qjYYHIf/gfYMl0d5OjCLts7pbEokle5JpCGgDVkqPht8+2Xi1uyXYbZr8cWOuYrxmAZgapFiDEpdBB9Pmx+LFdQXbmWeo4UNsqGXeUlMTgsM2Ah8y3LTcsBE8t4OdxoSt4dMqyzY+31EyKcnW/G8vW0Gp/+Gnpd2O/9dmMecvkUoxKlDTgPrGhxu2xe4vw/IDTtxc0MFoGhfDwrDvKgNLlKfba9o2TIjTXxmUxpKvwnIXglMw7BGf+fOjLt0YtguPFKk9gbdq33UUcg/ZBBZa4DzakYx85W7DKHTOGPYpx3Jfo8KLrJAB1IlmgofyPSF0Xlfq46LQ9s3HUG//5egzM5WkeBg6BXe0m4pxATzRtSJEQqdDJ1BR5Btv56JsEjNdiJNlMPLRak1Bu/Ryvip78E3q+2Aup45P/hdVr2fh57D1zUSjgIx1
+ 4khS+db5
+ o8lMbHNc5Y3fBmRXwJ++TQSr6RnDQLpdNSS1wb8vX9OfTSPhHcX5+iN3kEwaEYf4+cYvjLR8Lm28/Gl/icESnx4SmIAs+kuf+zAYu1cXVRW2CHxSOcMOnW23chhIsYCX/abNmy908k1mmk+KmVhLfRq8w+AQcoYuc33IQdZF5PI2V58XrrxSWxjfgMlIwRW8+l30F7gY9A5+eVwv2RM5USZl3d++XG8ozJcXrD2bAVRl0JwhyAGDjtFKFpdCOUqXa8ZQsm6Ap9U88cyVdtiTebOwBSWjhPy0kq5UNgwve4PnapqyzQF/XdB92YhJFeyHQK9Ct9z1+i9fip24qWGR783HRdoUf3Hea9Owe2BkUHYzUBORaQe4QYce1Aj6yEBi/adGfkFXYaMI0Hre0wVj1s8vNedkDH9hpCZtlbbf/mdrCvPlBIoTuiuInFxBp52NA84FO22FrKkj1tiaFdJrbXPcZ5HdTZYYGFstB
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -105,96 +95,73 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/10/26 at 12:03pm, Barry Song wrote:
-> On Thu, Dec 10, 2026 at 10:02 AM Baoquan He <baoquan.he@linux.dev> wrote:
-> >
-> > On 12/10/26 at 07:22am, Barry Song wrote:
-> > > On Fri, Nov 27, 2026 at 2:17 PM Baoquan He <baoquan.he@linux.dev> wrote:
-> > > >
-> > > > From: Baoquan He <hebaoquan@kylinos.cn>
-> > >
-> > > [...]
-> > >
-> > > >
-> > > > -static void reset_bloom_filter(struct lru_gen_mm_state *mm_state, unsigned long seq)
-> > > > +static void reset_bloom_filter(struct lru_gen_mm_state *mm_state, int level,
-> > > > +                              unsigned long seq)
-> > > >  {
-> > > >         unsigned long *filter;
-> > > >         int gen = filter_gen_from_seq(seq);
-> > > >
-> > > > -       filter = mm_state->filters[gen];
-> > > > +       filter = mm_state->filters[level][gen];
-> > > >         if (filter) {
-> > > >                 bitmap_clear(filter, 0, BIT(BLOOM_FILTER_SHIFT));
-> > > >                 return;
-> > > > @@ -3116,7 +3117,7 @@ static void reset_bloom_filter(struct lru_gen_mm_state *mm_state, unsigned long
-> > > >
-> > > >         filter = bitmap_zalloc(BIT(BLOOM_FILTER_SHIFT),
-> > > >                                __GFP_HIGH | __GFP_NOMEMALLOC | __GFP_NOWARN);
-> > >
-> > > Hi Baoquan,
-> > >
-> > > Would it be possible to use different Bloom filter shifts for PUD
-> > > and PMD?
-> > >
-> > > Memory is quite expensive these days, and Android is moving towards
-> > > per-PID memcgs. This means we could easily have 1,000 memcgs on a
-> > > phone with only 4, 6, or 8GB of RAM. With double buffering, the PUD
-> > > Bloom filters alone could add roughly 8MB of memory overhead.
-> > >
-> > > Given that the number of distinct PUD keys is likely to be much
-> > > smaller than that of PMD keys, I wonder if we could use a much
-> > > smaller bitmap for PUD, say 256 bytes instead of 4KB.
-> > >
-> > > For example:
-> > >
-> > > #define PMD_BLOOM_FILTER_SHIFT 15
-> > > #define PUD_BLOOM_FILTER_SHIFT 11
-> > >
-> > > This would reduce the additional memory overhead to roughly 500KB
-> > > for 1,000 memcgs.
-> >
-> > Thanks for careful checking and reviewing.
-> >
-> > Yes. This is what the follow-up series I sent separately does,
-> >
-> > [RFC PATCH 0/2] mm: multi-gen LRU: fix the Bloom filter size and keys
-> >
-> > That patchset lets each level pick its own m from its own insertion count,
-> > so no separate constant is needed for PUD. Please see below stat from my
-> > earlier testing:
-> >
-> >    hot anon   PMD shift  PMD bitmap   PUD shift  PUD bitmap
-> >    --------   ---------  ----------   ---------  ----------
-> >      2 GiB       12         512 B         12        512 B
-> >    9.5 GiB       15          4 KB         12        512 B
-> >     19 GiB       16          8 KB         12        512 B
-> >     38 GiB       17         16 KB         12        512 B
-> >
-> > The PUD level never goes above shift 12, because it only ever holds 2 to 42
-> > keys. n counts dense hot regions, and 1 GiB regions are far fewer than
-> > 2 MiB ones, so the PUD level always lands on the smallest rung.
-> >
-> > For your 1000 memcg case that is 1000 x 2 x 512 B = 1 MB for the PUD level,
-> > instead of 8 MB.
-> >
-> > 512 B is still twice the 256 B you suggested. If that matters, a shift 11
-> > rung (256 B) is a one line change to the tier table. But I would suggest
-> > keeping it as is because PUD false positive is more expensive then PMD,
-> > it will cost 512 PMD walks.
+
+
+On 12/10/26 1:43 AM, Lorenzo Stoakes (ARM) wrote:
+> On Wed, Dec 09, 2026 at 05:42:41PM +0800, Baolin Wang wrote:
+>> Based on the previous discussion with Lorenzo[1], the 'deny' and 'force'
+>> options are testing-only configurations and shouldn't be exposed via the
+>> shmem kernel command line. Instead, they can only be configured through
+>> the top-level 'shmem_enabled' interface now.
+>>
+>> So drop these debug options from the shmem kernel command line and update
+>> the documentation to make this clear.
+>>
+>> [1] https://lore.kernel.org/all/6e4aae7b-2c71-4109-945c-6481efde3636@linux.alibaba.com/
+>> Suggested-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+>> Signed-off-by: Baolin Wang <baolin.wang@linux.alibaba.com>
 > 
-> Sounds good to me. Perhaps we could start by hardcoding the PUD
-> Bloom filter shift to 12 in this patchset and revisit your
-> follow-up proposal once this series has landed?
+> Thanks :)
+> 
+> The clanker points out that this was already all totally broken anyway. So if
+> somebody sets transparent_hugepage_shmem=deny that's parsed in:
+> 
+> start_kernel()
+>    -> parse_args()
+>      -> __setup()
+> 
+> Which happens before:
+> 
+> vfs_caches_init()
+>    -> mnt_init()
+>      -> shmem_init()
+> 
+> Which does:
+> 
+> 	if (has_transparent_hugepage() && shmem_huge > SHMEM_HUGE_DENY)
+> 		SHMEM_SB(shm_mnt->mnt_sb)->huge = shmem_huge;
+> 	else
+> 		shmem_huge = SHMEM_HUGE_NEVER; /* just in case it was patched */
+> 
+> So transparent_hugepage_shmem=deny would just end up as never before. Which is fun :)
+> 
+> For force shmem_parse_huge() does:
+> 
+> 	if (huge == SHMEM_HUGE_FORCE &&
+> 		huge_shmem_orders_inherit != BIT(HPAGE_PMD_ORDER))
+> 		return -EINVAL;
+> 
+> And huge_shmem_orders_inherit is still zero there unless thp_shmem= set it
+> somewhere previously.
 
-Unless you are only interested in this patchset, but exclude that 
-scaling Bloom filter size patch, I suppose both of them can be posted
-and picked after 7.5 merge window. If it's that case, I can hard code it
-to 12. I have no strong preference in both way though, just need write
-down the reason in commit log and change log.
+Yes, before my patch, 'transparent_hugepage_shmem=force' could not be 
+parsed either.
+> I think probably worth mentioning that this was already totally broken here?
 
-Thanks
-Baoquan
+Good point. Will metion this.
 
+> But now we have an issue in that transparent_hugepage_shmem=deny previously
+> would set shmem to never, but now it sets it to SHMEM_HUGE_DEFAULT, which could
+> be set to e.g. always if CONFIG_TRANSPARENT_HUGEPAGE_SHMEM_HUGE_ALWAYS is set.
+> 
+> I wonder in general whether it's worth having a shmem_parse_huge() failure
+> fallback to 'never' rather than to the default?
+
+Sigh, there is always some contradiction here. Before my patch, parsing 
+'transparent_hugepage_shmem=force' failed and it will fallback to the 
+default.
+
+Moreover, as you said, both 'force' and 'deny' were broken before, so I 
+think the semantics of falling back to the default on a parse failure 
+sound reasonable.
 
