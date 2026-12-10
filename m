@@ -1,91 +1,134 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 02F25606A31D
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 01:56:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id CFEE6606A31D
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 01:59:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=H/r7fqA7
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TtvlfKBU
 Received: by kanga.kvack.org (Postfix)
-	id 993D16B05B8; Wed,  9 Dec 2026 20:56:25 -0500 (EST)
+	id ECC176B060C; Wed,  9 Dec 2026 20:59:57 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 944BE6B05B9; Wed,  9 Dec 2026 20:56:25 -0500 (EST)
+	id E7DAC6B060D; Wed,  9 Dec 2026 20:59:57 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 833866B05C3; Wed,  9 Dec 2026 20:56:25 -0500 (EST)
+	id D6B446B060E; Wed,  9 Dec 2026 20:59:57 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 502296B05B8
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 20:56:25 -0500 (EST)
-Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id BD05CA063E
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 01:56:24 +0000 (UTC)
-X-FDA: 85526408688.14.1A809D9
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
-	by imf09.hostedemail.com (Postfix) with ESMTP id C659C140002
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 01:56:20 +0000 (UTC)
-Authentication-Results: imf09.hostedemail.com;
-	dkim=pass header.d=163.com header.s=s110527 header.b="H/r7fqA7";
-	spf=pass (imf09.hostedemail.com: domain of liujinlong176@163.com designates 117.135.210.3 as permitted sender) smtp.mailfrom=liujinlong176@163.com;
-	dmarc=pass (policy=none) header.from=163.com
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id B54056B060C
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 20:59:57 -0500 (EST)
+Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 4512D120600
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 01:59:56 +0000 (UTC)
+X-FDA: 85526417592.27.89382FC
+Received: from mail-pj2-f3.google.com (mail-pj2-f3.google.com [74.125.227.131])
+	by imf17.hostedemail.com (Postfix) with ESMTP id 74B4A40007
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 01:59:54 +0000 (UTC)
+Authentication-Results: imf17.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=TtvlfKBU;
+	spf=pass (imf17.hostedemail.com: domain of nzzhao.sigma@gmail.com designates 74.125.227.131 as permitted sender) smtp.mailfrom=nzzhao.sigma@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796867783;
-	b=mL4bepqDfjG0vvZp1gaJHneuPbmoETNACLiUtSk3KxrrMnq5+THGBKZlfXsI6at0rw5KtL
-	b/6375uf1r8yp/KK/5h6iHw7pwDnQ8KWdUvZM32QB/ZA2Ite7XfuchkxjR1nz46RQiUWd4
-	ZT2B3d0ZjVvHrko8WjDq54kDqounFAg=
+	t=1796867994;
+	b=EEjXe+A7pJqsJfoYF28BfLrLC6oGLXP3fMzd5tx/tAg4gVChqFGqs//U2TpyVlLCRnMBqs
+	6/yBkIP4WnMmflowO7lisJyMfznrSgjKpjlQHSO0fzNn5DcD8lZJ2Nqn6cuuq/8p/F0bcM
+	BthSA4rRQU+NBD4mIN50ny+IaKZS9ZY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796867783;
+	s=arc-20220608; t=1796867994;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=ehQQwh6e1iRNTyAcZlKU1y8TKziJ4ljylHL8Y1pma1M=;
-	b=IuHOKlfY6Ejtg3mHI8GndcOikd/3HRkJOrOHqZ7C+nNnbmbOghe7hRTnboLSEPyWH5KhDF
-	a6f2ZA/EC1gDM+s9qn66xuQHL49CmRFjbuuZQ8cgwtF4P/cb9/ONzeDcT0z0foJ9PZsdJv
-	92jHlVGOcZAUcs2ZM+1QKuSAjterYTk=
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=UHfZbre/QOFDpjqyMfEL8oLzH5rL5xwYQgec2TAvKzM=;
+	b=CZGi/fCJArthjxYMzvdRqogpooDCQtn/4zsjsNA9en6qz+BGMMqE6o2bbBqX7Qto+RPnx3
+	KEKUsqlCgGoaUEngHEmpaIV8cZmnEJW5uZbsxkuinbgb0GbvXSc844cLUHxLlTOXcVyiOT
+	jDCow2MPNL5ImyxqU9DclwLu1l32cnA=
 ARC-Authentication-Results: i=1;
-	imf09.hostedemail.com;
-	dkim=pass header.d=163.com header.s=s110527 header.b="H/r7fqA7";
-	spf=pass (imf09.hostedemail.com: domain of liujinlong176@163.com designates 117.135.210.3 as permitted sender) smtp.mailfrom=liujinlong176@163.com;
-	dmarc=pass (policy=none) header.from=163.com
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=eh
-	QQwh6e1iRNTyAcZlKU1y8TKziJ4ljylHL8Y1pma1M=; b=H/r7fqA7o+3dw7CA2L
-	V55O1FnkaufGxF9NhUgOkHRF6kz+ZUm3TFSVijIqmUqesBcCTqK9E0tk7UgSICDy
-	BmMc36NmnV4NAxjXc4qFGUCSEzi52Xedn14+DRXxzOaot6v032TrCccile2n15aa
-	8AWQhEVsmq+1Nl2cAZ0EvYvj4=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wD3fyK0BhprxhWCNw--.59629S2;
-	Thu, 10 Dec 2026 09:56:06 +0800 (CST)
-From: liujinlong176@163.com
-To: sj@kernel.org
-Cc: akpm@linux-foundation.org,
-	damon@lists.linux.dev,
+	imf17.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=TtvlfKBU;
+	spf=pass (imf17.hostedemail.com: domain of nzzhao.sigma@gmail.com designates 74.125.227.131 as permitted sender) smtp.mailfrom=nzzhao.sigma@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-pj2-f3.google.com with SMTP id 98e67ed59e1d1-3b542ebfbf1so353093a91.0
+        for <linux-mm@kvack.org>; Wed, 09 Dec 2026 17:59:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796867993; x=1797472793; darn=kvack.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=UHfZbre/QOFDpjqyMfEL8oLzH5rL5xwYQgec2TAvKzM=;
+        b=TtvlfKBUkXg5ahQDUsW7QnTh6E104Gpj3eoG+lKOpJVbINel9x0CRCSZW6s3CMU9Cl
+         bPmIGIH8dmH2G77YOzl1qshEafDyH0OndUICNqQbXbAmd4KBya466Maweu6LEs3jUw83
+         5TFLy9j/Q1mTKqY8FAbwbWX/gjcP1vJf7yDe9fgtRcWLNJvD5cTwKlf/o5zfhLAL8dEZ
+         vtz3PafMvjyAKhWLyPKSY1WxZ22Hm+C5CLfAKnDSIO9BmFC/Q375JECaAoUUMLqi3aqa
+         A7yk13JI8ua7g3KLMOKTaQ+6xgtHfn9gCxyigDs30dTEITdL6/AwUIip0vo5yt1cJgfZ
+         Jf4g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796867993; x=1797472793;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=UHfZbre/QOFDpjqyMfEL8oLzH5rL5xwYQgec2TAvKzM=;
+        b=Urpi+Fs3BUNEukqsWpIrHRM9Z8lu/yMhASXWGDUaDa+/uLxck+AcT2MVIsnoc+L3EZ
+         lC4z0eo93i3FYHgmDwB21UM7Wnp8F6Pyvmg0E4Of/mYOLk88gy6mC81oULNiM3XN1ZlE
+         IqHREpLagONcx12wcYSwxdqI8BHBzZYw+72nVfqHHO29MRiOyInryuYhJIwrMkLL0DIy
+         Yk5Gzn2cPYlG44jJtj5gd+WY3EN+IUjrMCV8zufPETX5TbYEjp3buRMGYAVuJPhFfRKz
+         E7yN1mmbuNeIIHTkHMeek43De0FXFUEbYjJTsze/TLtpgujZpvR3mut4/Mu/Dp/HGGqk
+         9HJg==
+X-Forwarded-Encrypted: i=1; AL+hErGzAt7c/fiuksuM6rVu5zpT9Y5ZYFqGXZ5Ccu+lIwrkJQxOL22ZdzfDNUNCEF5SKuRssSHOzcjW8w==@kvack.org
+X-Gm-Message-State: AB4q+uEHFNb9G9oJDGr/022XkTxKz4+n9eztC0Q8JV8yhKlnwoDw/OH9
+	BB6wNlx9hIOz4TPISN1iV9w+pxo4bZuub9NRq23TW/BcjJskoYLyBACv
+X-Gm-Gg: AZFdTZdBP7Q6a1DUPoli/Y9HNhmG78Zsw0E50n7DL3GUxZxYtrzDZ7ZR7DMsXlULCz2
+	HLtHNXmcIXz48u8tmj09ff7GKThkatNsUdvvLpywJ17mrbmlav0eJfjEuIEZJ+GWpGJ0nWjL5+w
+	qlHQoH3VmluUZwwrOBd27H1UGjgF7PTKXigcGa5wv8jjMvdb548OiE9sAzdSG0Gsb5xkL8U9d81
+	YeV6W0MEWvtp4srFd03K708RWk5q7v/QJZOtRon6JZJxuxMcZYKHkR2c/uUAlMvIoYDv3StsZtQ
+	Cp+E6Gf03o5azvCEdgt4vq6exkRfU6DjLcVH+WxTjolH8tk3/RYUBs3psKLBYpgKKc44LGWA6RT
+	6XKYQIRhRQV9BYFxcoOZnB0dEpZMY6f3tYUhy09zPNFMRL1l9HhZ+588UjvLTV2Y8Qi1sCefO6P
+	GxG8/TAxKZh2qqSqxFB7XOSqqjlzQH7cI048x+tkZWRg8Fp8NNv4fr9YuNdg4RcjSvdLOF7Y1gX
+	MVrQJvDSlDtewGRyo8XKPQ/uM7q+0WZqYLPeCtStRd6TnP6S3EPz4ZvmpvBXaDJv5UnwG5biL97
+	hC6JTBkYGccAeOza4IEZi0UfmBloHk9P4E8OAhxlqonnqt+iCga495TYUPwqfasI3f82QnVJh0i
+	9YKq2xp4PUytOpQ==
+X-Received: by 2002:a17:90b:5744:b0:3b0:9976:c1c6 with SMTP id 98e67ed59e1d1-3b86f8605e8mr4547919a91.66.1796867993201;
+        Wed, 09 Dec 2026 17:59:53 -0800 (PST)
+Received: from nzzhao-ThinkCentre-M760t.mioffice.cn ([43.224.245.179])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b89d35857csm1550575a91.3.2026.12.09.17.59.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 17:59:52 -0800 (PST)
+From: Nanzhe Zhao <nzzhao.sigma@gmail.com>
+To: Sergey Senozhatsky <senozhatsky@chromium.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	Yosry Ahmed <yosry@kernel.org>,
+	Nhat Pham <nphamcs@gmail.com>,
+	Barry Song <baohua@kernel.org>,
+	Brian Geffon <bgeffon@google.com>,
+	Minchan Kim <minchan@kernel.org>,
+	Richard Chang <richardycc@google.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Chengming Zhou <chengming.zhou@linux.dev>,
+	Xueyuan Chen <xueyuan.chen21@gmail.com>,
+	Xueyuan Chen <xueyuan.chen@vivo.com>,
+	Chris Wiseman <chriswiseman@google.com>,
+	linux-kernel@vger.kernel.org,
+	linux-block@vger.kernel.org,
 	linux-mm@kvack.org,
-	liujinlong <liujinlong@kylinos.cn>
-Subject: [PATCH 0/2] damon/core: fix 32-bit overflow in monitoring calculations
-Date: Thu, 10 Dec 2026 09:56:02 +0800
-Message-Id: <20261210015604.1486685-1-liujinlong176@163.com>
-X-Mailer: git-send-email 2.25.1
+	Nanzhe Zhao <nzzhao@126.com>
+Subject: Re: [RFC PATCH v4 5/5] zsmalloc: back off deferred compaction on no-op runs
+Date: Thu, 10 Dec 2026 09:59:46 +0800
+Message-ID: <20261210015946.3091992-1-nzzhao.sigma@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <axlgXxHq494C22-B@google.com>
+References: <axlgXxHq494C22-B@google.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3fyK0BhprxhWCNw--.59629S2
-X-Coremail-Antispam: 1Uf129KBjvdXoW7Gw4fGr1ktr1rKw43Gr48WFg_yoWfCFc_ua
-	4ktF98K3WkZFyaqFZF9r17Ary8ZayUZFyfua48Wr9rZ3s0ywnxur4kArWSvF1xXFs8AF43
-	J3WYvFySvwnYgjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7IU8Hq2tUUUUU==
-X-CM-SenderInfo: xolxyxxqor0wqrxwqiywtou0bp/xtbC6BYQI2saBrbvIQAA3C
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: C659C140002
-X-Stat-Signature: hos58i7k3reqacsn45g13xetnnqa5icg
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Rspamd-Queue-Id: 74B4A40007
+X-Rspamd-Server: rspam03
+X-Stat-Signature: kqxscu16mus41p8hwmwbyonikmawxxdz
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796867780-391453
-X-HE-Meta: U2FsdGVkX18C747w8W/H4e55P5Ck+8w+4shWUYLUj4rJKJfDki3P3TWT1EnI2o7cs/6tfVWX6TZlufVZGwu+V8Sy5NNrV0rSerrV53eIrkNtbmUr73NEWtbEprdvJ6TCZUavBNZ3j7tPX4B2POjOe/8Ub8TRONlWkvP8TKGMagiJkoBzVXNbvkpynCqaOaTkxyJz4+rlurghE/VnInBQCUWqDaSm04L6mP1y26l1MZOVybUWuNvEWW+y/nZ39yxYbvJgm6ZG06Ve/8+voqKQLDNJZq6SgHMtOikQKlWNmXTOT1usEKcNPPTx76qCkPf844P3pOz8LKzeZB1f2qkRH01XHM0ttBs6FhMnlfPcFtBwUgH8fbKUDK2QhFQf6jhGP5uPZcpQSIkPbaND67V5mbrrWnRnBfiKfav1HWCafmoLxCcCnzmwfumClh9tUbJN2fGafjfxvxo8n7SxvVckzjc82kqkuuVd0mLVO6hsmll8fA8UK+eeZ/vC4CGwKgeHU8973bORw8Hf0IlFTq7AJxi1JyKAlzPhtOWpkGQfCGA7lbsoOGSBeQfwtiaazNdJkDwxwvgY9oeM/0I+BxYdHKeiesQ5EbFNLYJfxnBKeX5M4TJBeztJJp3nDH48exXoGWdK/5D8/knErzAbfOks6P8RSy3RQQOuTUTtepexgCvCpu9HCcd6Vow9xOVETwlkRgXTCeAmupllcfzM/edWxM4VR5l85oG5/ct5aNZJKz6EjBa6WnyXSm9eUFXfLBHvvjJm+VNxcfjh5H5w+y5q+AvaB3K5Pd6woXmFA4b84jUhGGQiRss9JloVvpSTCQCe31/eZcOdZ5OJGOtM4JKTYlVoKNKXZirrX7kTL1Y05/LMAUm/okwej62YxEmPQF/9VbbCTVMWHyLCUSGq119vG3WejtgMYMoZxUdLN+U424bI5Q5BBrNUbBq1QAPHWHVFarnJzN96FORSp6AB3ol
- wmFamggB
- 2FYmx1jALUWNwKdhWycUyn83PusTKKvcTpZyurBS3gfWhN+rgTQefpWOqV8FalyO3wZ+ogng9mLDjiTNYYZ3qqFqSl8qhGT+ytfgNXoLe/sSexwEHjFiVvqkgo4wlna7B7XBfwindngx1EsTCwFfNoSdwRc8st3WNVN9oDUJsVqkdDIIlw9zYrjn/yQX7l1Zh2596DK3scDfyEYB57Lf0Nq6ssoweHcxKG2WlsO68Ie7d8Irlrk0myh04Ln08x7bwLBnB+cseZQz1YMd6Os7HOQScs6hCqVvMNLQ9tj3gMdYnZAMCB9jVMUZD62cFPQUSJ+iC4rIFEBXuy382TyR6fki/8nrlAlPzmEToosBfOURxCCEu6BSyqtTXmwqqZJHyeS98MlUFwuGVep/wEjl4Rkl2P8AcaJB5cmpELz2OxoDrTAL42/BKeCiChlp0ahKUuwgSh1tHUIPNh8Q=
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1796867994-282407
+X-HE-Meta: U2FsdGVkX1/PdfJpmw8W1Ag/aMhLisrImX5QXFM/A9nPaBTkLipEm0vt47AFGBc7OpCNllbpr1UUKC5ykp8HbSiOFL7T588vkcw94s67XihNuQJIFj+5bjWkxaKyuZRmaIcQiJ/cRaA1jaOMGjrNr8dBTiVq5wfRjrXyc1zp9ZMCetcL5aR2nuCqTGbV0+TbSvFvYJ7SMTW0vm8tP94/2HndFTd/grwmbV6bkK0cd5v2Bs6ydOyElb2dFm6o/z7dLmKy3DoyPzVETR/N+69/hsdgkrJIhkdNpuv11XNAM+ootAE9OsXyav/uLYfSxX0UpfqlZZIzNCZfiUS3PEcATVt0Gj1yhQwd1ryrHZm8SH9F4xkEljsUnwuP4Z2n+eO5RXWXgefi8ENCVc5Xm5qIvdkXWPdeAKmGEN0MCKn+B6Nz6zihtwrUhyGuPRGb8her4reUaGc4EuW1AW/Ar+60lKCoeGWWAhDeqB/H0A/tCBnrIZJYlto/jnJcLQ4eTpuZf/iJcWZ6Q2WPGmjdGWIzJThAD8CmuMrHajznFWzP/ggn1oOW5tQJvD8uvcsmcCY2nhS+CCJD+Hy6G5vP7H6PNu+tpOjOkXYRTbq5I7HbgUdLs/QvNCM5AoqV1FHP3fIQRQE3iT4hFf7KxK18ARusLmIZClc89jxUI0fAdradz3qeea0GXBdW2ZdZFYRltkO60CYk3vVEqOIXWqRUZWtmHlcpiOO+OGdbboGoVX7RywrezVPoXiGOgKchj5fF1qkyHlFUlDl78Zba2WrBUfFVYce70wXFShcIXdgN5qxYjzLgxMXV112Nktc1zcDUkNGGA4lGcC8EdIBi2llnOrLNTuINgT4VTkGZpeTlBqfZw1x21KG3kwwchUkhSX7fp3v8VwZISvM75XNAf6hBrBfM03TT0t1rxZrYme3l6OILv4AaAZGja+88HLjeX/kb0VGWr/90aCDQcra3LBUKPLd
+ wFm/PlBj
+ EdCWWUBlwjS/zE30wisK/wK/ycBGcTuMPjUOuVKnrJPVDwBhypgoXKA2XrIowQCi9Ztopu9KIbNFZdUYTqN/W+rxxrFDRKB9nfDua9ILFVyFtZa1zzSWXg7XwB3PMC8GYUHq/dVJaBctBbEsVGGiCcOIG1fRx4DjPChCl+stByrfRVQNToO1GF6Gu/QYORsp0CDiUiQ7VGAVcTxa37pb7fso9de/156imjlRiJW5gllSbDpCFbJt6iNUIsRtEyCqhqEZIIq7RO25wDpzXy1j74cwL3mgXMG7B6U6C6X/k2V2Mwv/o9ym3r5sQEiSlwZ6pnooOV6NOh6ny8gYbWDVBGnUF4rncl0cJq5JUCGdJhRqwLr1Xogg1vvIVLZvjcek5MwCcdjc6VfSuyy10Fy/0+m8a+ZgjWjYsfttFeq99D2DK4leOpgpeX1Wm35pNq9muK40M9oa47BlTgncon33abPM1RY5Z2jypQWkVL4iNT7ZFkpCXbR+YEupjp7kWB7u+Nswf400ZR3g3Sq5FTggGQUPjwrhKaZrW8H/JjptKAi8hIgwsXPMFkjy453X/I8ZKdRXVMCtPblUjN+J7vvDLIahR46l/8ee3jdUGpn5dKr8iXyng5IyldTO8nNnR340JTRFAcKMSEbcAQD8S0OhcvhkVl4GnzMikUNngcT1ipWvvqyCMccCABoUz1w==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -94,29 +137,34 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: liujinlong <liujinlong@kylinos.cn>
+Hi Sergey,
 
-Several monitoring calculations in mm/damon/core.c multiply values
-in unsigned long, which is 32 bits on 32-bit architectures.  The
-products overflow under normal operating conditions with default
-parameters, producing incorrect results for region age tracking,
-interval auto-tuning, and region merge weighted averages.
+Thanks for your quick reply!
 
-Patch 1 fixes damon_age_for_new_attrs() and damon_get_intervals_score().
-Patch 2 fixes damon_merge_two_regions().
+It was not until Barry Song pointed out that emails from my 126 account were
+consistently landing in spam folders that I realized this issue. Switching
+to Gmail as the SMTP server finally did the trick -- glad it made it
+through! :)
 
-These are independent fixes but address the same class of 32-bit
-overflow.  The fixes follow the same div64_u64 pattern used in earlier
-DAMON 32-bit overflow fixes.
+Those 20+ recovered emails were likely from when I was working on
+"mTHP-friendly compression in zsmalloc and zram based on multi-pages",
+which is currently still fighting with feedback from Sashiko...
 
-liujinlong (2):
-  damon/core: fix 32-bit overflow in age and intervals score
-  damon/core: fix 32-bit overflow in region merge
+> Hmm.  I see.
+> So fixed timeout is not that bad.  We probably still can do something
+> with the backoff, just need to think what.
 
- mm/damon/core.c | 23 +++++++++++++----------
- 1 file changed, 13 insertions(+), 10 deletions(-)
+From my stress test data, it looks like that. In real-world Android
+workloads, we often see mixed scenarios: when memory is under low pressure
+for long stretches, we probably do want the compaction work to stay backed
+off to avoid unnecessary worker wakeups. When memory pressure spikes
+suddenly, 5s might be also too slow to catch up with bursty fragmentation.
 
--- 
-2.25.1
+In the long run, we might still need a way to detect frequent zs_free()
+activity or directly perceive the pool-wide fragmentation ratio at
+zs_free() time, so we can wake up compaction in a much more targeted
+manner. What do you think?
 
+Thanks,
+Nanzhe
 
