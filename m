@@ -1,142 +1,107 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8D050606A31A
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 01:15:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A667D606A31D
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 01:25:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=fgEAvc6K
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=g9iWs9+g
 Received: by kanga.kvack.org (Postfix)
-	id 58E546B05E6; Wed,  9 Dec 2026 20:15:48 -0500 (EST)
+	id 57E8F6B05E8; Wed,  9 Dec 2026 20:25:51 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 53F9F6B05E7; Wed,  9 Dec 2026 20:15:48 -0500 (EST)
+	id 555EB6B05E9; Wed,  9 Dec 2026 20:25:51 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 454E36B05E8; Wed,  9 Dec 2026 20:15:48 -0500 (EST)
+	id 4453A6B05EA; Wed,  9 Dec 2026 20:25:51 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 22E156B05E6
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 20:15:48 -0500 (EST)
-Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id B1ACEC03AD
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 01:15:47 +0000 (UTC)
-X-FDA: 85526306334.23.6918731
-Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
-	by imf14.hostedemail.com (Postfix) with ESMTP id 9FDA7100012
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 01:15:45 +0000 (UTC)
-Authentication-Results: imf14.hostedemail.com;
-	dkim=pass header.d=alien8.de header.s=alien8 header.b=fgEAvc6K;
-	dmarc=pass (policy=none) header.from=alien8.de;
-	spf=pass (imf14.hostedemail.com: domain of bp@alien8.de designates 65.109.113.108 as permitted sender) smtp.mailfrom=bp@alien8.de
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 190B36B05E8
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 20:25:51 -0500 (EST)
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 8291B1C3EFD
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 01:25:50 +0000 (UTC)
+X-FDA: 85526331660.07.9036014
+Received: from mta0.migadu.com (out-75.mta0.migadu.com [91.218.175.75])
+	by imf04.hostedemail.com (Postfix) with ESMTP id 510A14000D
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 01:25:48 +0000 (UTC)
+Authentication-Results: imf04.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=g9iWs9+g;
+	spf=pass (imf04.hostedemail.com: domain of hongfu.li@linux.dev designates 91.218.175.75 as permitted sender) smtp.mailfrom=hongfu.li@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796865346;
-	b=dZEewA26Kjp+rfN17DeRWS6giYZYUkvTS3zWKQXlQKi+TjzFSShQXLLQRCdfsZ6tyC4zLJ
-	WMveqyWW4pOTsVw/h4nw29gtYfTGx8mvxQU7lnvv15u+uFiIOOw284YLPVfJbMAvoLs2So
-	kBfMtu2Y/jd+1kXU3KMJqVI8BGGP5g0=
+	t=1796865948;
+	b=cN4S5iQf5T1nZ0MqIDce2JnI7d3qhmjUmSrRrSUx/4MhW+9ZII1wrDCQ6YT6eyugQnSfUx
+	SpMCuaCwz4dKTpE37QpwbkpE873n58wYaCTXSAdqseI2C+Bpq414KbuiPA/kqylOdFTNA0
+	xU7RaTJOBpDJ6l76T3wQJI20U64Drtw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796865346;
+	s=arc-20220608; t=1796865948;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=rraA9oCv8vJlrBHchA9Y/7rYzrzNqY/mUzY15ohOy18=;
-	b=QiOdKTIHT2/i5blnxwrJzReHn3FAPf0KLWeSAvHD8rtz5/88sf4nMUI/4aaV9OXOY2ogbR
-	1xa52FOmpmXF98c5/i7gG13Av45cRCV9V8tQ0p8QlFf/L75d24XiBRGJSqqQ1+bE561k92
-	uag/9xJ7E99nu55eS5w/cXnVmdwk4q4=
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=uFgq2axWSLR1TgTyJabFJAYPV84rFLHBxvKP6hj9HbU=;
+	b=heFDXE4iUHTk+bjMEj/Cz6YukUdGdAwtuvtfooYSo4gPC2yDZBMshk6U+gRWnCf1AsS1HI
+	Ev50ITFs86K6EnAQmIrCaoWZqGK2Hz3mlemSTmoQp8MXq5wQ0LRNyIwgxAtwC3DMO17UQ3
+	O/nlDbhxzICZCb5jgSKbDkoheTaL/iU=
 ARC-Authentication-Results: i=1;
-	imf14.hostedemail.com;
-	dkim=pass header.d=alien8.de header.s=alien8 header.b=fgEAvc6K;
-	dmarc=pass (policy=none) header.from=alien8.de;
-	spf=pass (imf14.hostedemail.com: domain of bp@alien8.de designates 65.109.113.108 as permitted sender) smtp.mailfrom=bp@alien8.de
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 3C2AC40E0279;
-	Thu, 10 Dec 2026 01:15:43 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id jvSukwNeb4qO; Thu, 10 Dec 2026 01:15:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1796865339; bh=rraA9oCv8vJlrBHchA9Y/7rYzrzNqY/mUzY15ohOy18=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=fgEAvc6K3z5DB9uKBYbit4M7IWIyt4SWYvOZU1ItpsNRj6LYvIFJbjjgw4DP5LXED
-	 VIdItMwpqenyX1QfE6NHd+Yp/p6HecaEMpbbdAYyQxTSORBfgLDFRWAVJR60RQUGmQ
-	 51PlqOZGwbsc+A4mxpUJTMI3W/T0Qbf6m6m1/f6DOJE7hyNBREsUNs1EMkQDAftGn2
-	 Yp8uT0dZuGxdG3Pr11XCX97hdDNyjdTNlkZ2WJFnVHHGpexZUCiUb189bhZgK0awaQ
-	 ED/kfA8icBTQIWsDCEHi7mAhwcRb001V3zR59vfG0XMecd347vzPTSifYlWADdnj3L
-	 jcdDrRNFjkC2cuWtdE2S4sWsIKqNzDLxqROhbSSLT3KvuFn7HGpuh3wHUTzK42+YWH
-	 8i4KpMA6YNc35+dv/91xy0m4Dy52MZ3u2oYorAB9xlTLje4YbMyxleTT3BLbgiU2Xq
-	 NWkHCKq3TLfzmcnbeurvYh++kg2IdkSH/933qH3aYINiA+xHvTKD6ugQIkk4kx1dHh
-	 daJuidm7cU05fPoMH4fPSGwLqjBbZ3dQLe1ipcm17y0F8oCOI098Q4ywVnlJTVe1C3
-	 oUBYLo4o/8m0kpP51uF7LLARyz2V7I7xv39hikrr6tKxzq5YeDC/z+AGaHkcrZqW8S
-	 70ed0xcOV2mVT6vsU6uYAbWs=
-Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
-	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 89FE340E0222;
-	Thu, 10 Dec 2026 01:14:38 +0000 (UTC)
-Date: Wed, 9 Dec 2026 17:14:35 -0800
-From: Borislav Petkov <bp@alien8.de>
-To: Chris Down <chris@chrisdown.name>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Lorenzo Stoakes <ljs@kernel.org>, Jeff Xu <jeffxu@google.com>,
-	David Hildenbrand <david@kernel.org>,
-	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>,
-	Pedro Falcato <pfalcato@suse.de>, Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
-	Andrey Vagin <avagin@gmail.com>,
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
-	Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>, Jiri Olsa <jolsa@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Vincenzo Frascino <vincenzo.frascino@arm.com>,
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org,
-	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org, x86@kernel.org,
-	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
-	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
-	linux-kernel@vger.kernel.org, kernel-team@meta.com,
-	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
-Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
- boot
-Message-ID: <20261210011435.GEaxn8-_6tQQ_eWdIa@fat_crate.local>
-References: <cover.1796862702.git.chris@chrisdown.name>
- <20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
- <axn7JSK4riZF-vUz@chrisdown.name>
+	imf04.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=g9iWs9+g;
+	spf=pass (imf04.hostedemail.com: domain of hongfu.li@linux.dev designates 91.218.175.75 as permitted sender) smtp.mailfrom=hongfu.li@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=wQvPgksd9Fd7uKwaED8yznbn0LBF09VHdbDM6Zg/9H8=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796865946; v=1; x=1797470746;
+ b=g9iWs9+gXBqXbJnljceQvX3gCW+aGWu3829EwqYc05ffNpF85L5VSNo4SxR1i3XLKfxfBX5a
+ 8dwWBm0hgypGGZtE3xwDioelYFc27lMsnBQfoP7I/tH2INYtlAo6oylRMxA7aoMM+PNPmKWSypE
+ 0e6A3pJh7VIViA6LCDOYCkDo=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id 1366833c910e53e4;
+	Thu, 10 Dec 2026 01:25:46 +0000
+X-Mizu-Trace-ID: 1366833c910e53e4
+X-Migadu-Flow: FLOW_OUT
+From: Hongfu Li <hongfu.li@linux.dev>
+Subject: [PATCH 0/4] selftests: cgroup: fix error handling in
+ test_memcontrol
+Date: Thu, 10 Dec 2026 09:25:31 +0800
+Message-Id: <20261210-for-selftests-cgroup-v1-0-b433dc24dcbe@kylinos.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <axn7JSK4riZF-vUz@chrisdown.name>
-X-Stat-Signature: odwud535fbrw3u4rzqqr3byyt4xc1u35
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQrCQAxG4auUrA20g0jrVcSFxj81Ip2STEUov
+ bujLr/FeysF3BB0bFZyvCwsTxXdriG5X6YRbLdqSm06dKntWbNz4KkFUYJl9LzMDBkgstehV1B
+ NZ4fa+7c9nf+O5fqAlO+Ltu0DItLRe3gAAAA=
+X-Change-ID: 20261208-for-selftests-cgroup-ec9ecc4f98fe
+To: Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
+ Roman Gushchin <roman.gushchin@linux.dev>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Muchun Song <muchun.song@linux.dev>, 
+ Tejun Heo <tj@kernel.org>, 
+ =?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, 
+ Shuah Khan <shuah@kernel.org>, Mike Rapoport <rppt@linux.vnet.ibm.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, 
+ Haifeng Xu <haifeng.xu@shopee.com>
+Cc: hongfu.li@linux.dev, cgroups@vger.kernel.org, linux-mm@kvack.org, 
+ linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Hongfu Li <lihongfu@kylinos.cn>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796865939; l=1094;
+ i=lihongfu@kylinos.cn; s=20260915; h=from:subject:message-id;
+ bh=wQvPgksd9Fd7uKwaED8yznbn0LBF09VHdbDM6Zg/9H8=;
+ b=HKPeXOh3KoV4UqSUun/mrJZOEKPdUB0PIil5Afyjjse86v+Xd2p61k6pmxqlSMztvFjatHXKA
+ LN3mR0lp79uAa/q+mG4kO2zaAxlytLopdqnRNaBzVEVEUezICp9DCMX
+X-Developer-Key: i=lihongfu@kylinos.cn; a=ed25519;
+ pk=rUpDSpB3neoNZRlGG6dHlFb3RepiJakcev+ucyqaZzw=
 X-Rspam-User:
-X-Rspamd-Queue-Id: 9FDA7100012
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1796865345-55214
-X-HE-Meta: U2FsdGVkX1/BXQMh3DvjA5QBT4LTud+lysNQD0ixMXbYq2oCprbHWHiocekn9bP0SUMu2+g93XSjnCea4i/bvkGpXoZMaZOl92r1a3x6Bhjc7AqbiBizjjom5O/voVxVaRXPmroafZNmbSAS9rV04lSwq0lEB89j7KsCNp9tc8lPSaYzLiF9xnf2c5k/TvKvQVZ6GO6IlxgzU77MvaaznyrAdPQhRlSj1ll+OvobP93szP0E2249ZeILWz5M5fSvRLDC9FCP9a4GpBrfmKSZl3T/tLWc/H856AHde739utEL+kiXRw8ICuTLtw8MUp6KGwA063r7oB3bxh3Ahn/xp9Ts1z+j+GitsZ4AzBP+Zw1LnpptdRlk9kFyqcWz8kQDrL5fqF9qZdrtlOJ1LcqemG3XPxOkosb4v35zyTQ/bbLmYZEVERklihoiUrNCJWRfDoFOGQ3AsHfIIZLfSqY/3Uu2jXbjfHxP3AUOwtQJXuTdINM6A/u+WUvYtvztiYCErnkkuXzgk2XPgkX/MM4jmgSwmtJAt4Q4jmrH9Hj8E4Lw+mCG9WjkArJQ7CGkqYNOzIEZpkGa2UZD4GRPxW/FK46p+JGdonNCyJLMNwmlXG5JPBri99qS/rNRr6OOfIjQ2f5VRX9hACX2s4jUUvun3boTax8lv3JBqZRcbEKoKJxwh+6PiXrtUtZTPbiEuE1ejSqysUpNrZwRKnmNHMpyUKLglmlI0QSV02MRMfTOwzG1nY4BUdKholQBmstfHaMWZDH95MG8gOy3f4a7hCxTL8sjMqwG+KKW7vRihjIq6qEXLE8G3f/jItV17Rn0VdzBCyq72pQjVliJ/n2f3msAq63mxWv5GT06jrI+sI0MY6jRatdbVuUWin3GfyNltmk6LVWZr/40xVRvMoCZgeU0mSaK/bDNKO6RSlcaimhV/Pa8PDZjrX7ewOLwouTU1f2pfaLc4mpN/tylkRXDNaS
- +VlnLD7O
- 81r5QO22hHHGBu1+SEn5Hy3aGvyNkPJEayC4O6G4r6ElXYOUy6zaOtSLOJCqBORii8RqfW8sCjGi0s9kuVU8TcWTd1E+81momsjjhmlcU5I1rtkhp4TOY9WtGmgCX0Q05ZeHfQGZ5Ly3hVOytWSlysczCpQkfDIa5++VOK7ebWFEZgcpfPqEPODs/nUSeuipHH7A4OohZhcrqTdtU7PdRlu3FP3qbt2cuqdldj/mwN4IrJShKKh88eLj5zZvmM3ihVsTQ+WkMv0FrUuAJyEqjOT2ZFOPqvgPPtlKI0+vo/uYC4/K7OVFjKnk2DSxTIHRiwjD1rtHYgmtmjtgpNIEK/B9S7Mni+C/9aIU3oeBDMjIcLRX2yKuaEcALKRVxnuculdwEVwTxC38/ko0Lg9QU1UJe1ULsSzW7vhuB+6I5XXoN+h+isGGgvSczdYTO6GeRgekF
+X-Rspamd-Queue-Id: 510A14000D
+X-Rspamd-Server: rspam03
+X-Stat-Signature: kazmfgmnrdo8f49f7mcdzhof5jbxdrzj
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796865948-130468
+X-HE-Meta: U2FsdGVkX19PD7nPq+2xNdOhtLuRVrkG7ygfboJEPlNc/7OhCdcXrG4HccDINkgoEnWH6t9TtEBDzOl5mYgK1PiP8wNn7GdC170qRit3hrEMwPNLq2ttHZGpBxEH1wCCsV/0cPfKGrumNzU9Mgt65jsH45ac4FZa2EZhXlXQziB8IM7TtKHJIaQA1+vIoLgWGXYgxO0giFoRF2ZKBvkpSABXmJcJQ3shS3RvFr5HNsCvFjiJ6Ghc9Dv6KQh4Frud/hZYyEmyn8raQtIef5dsoNO1q4yC4kO9PD8eQEqRQhv/QW2KpXLLV57n1S0ZjoG4+IWYflwXKVEUlpGd+4IbJNlQUIpSkGh8SFaFsDhAXnd4iYXPylpeL5eRruGDihCSDuUF7XiprZzykgZOlxX2kRisYp2NHSXUUsDRVCjyWzCmPofX4672Y1yk0IgMRta346YeAJqEj3HfgHDaX51/Ew24wIMsz0st1EahaqVDNhV6qM3/0iYTK879YIcXN1LwpDRogGm/EFWHCFGCgoNVXRp9YZ0N/GO//ZxMNfyM5VEjHoqtx/vCRd6fu+6H9Wf3XyvqD8VbQiygf9bGjr6UhDzSmIYQf6GRo0bDeDuoyfSBj6gM1LHJ44U0SnF53ewhIQH+jdyPtPTRS9S8lCEdQb6yq1BrmTQvnLfhCYW9WOBpz1wUhyfhdhqiUsretWGM9dv39tF+9G+w0mtoitDCWuTRbJ1ZdI1KGNHNloKm8t/a8HYsMzQJevk+gLcM2HTxXsl0MI3GpNAatp0F7DTYDQibYrQwC49UieZSSr7U/aoRVjg3/qROriZ5t+dNX2mIpxnVJvnrQpX5HG5xX0CdDLATM4zQiZMElItuCloKwHGYXq4fgU1Oau6xKeIy4O3saZ1wezUQEUe/Y1v3Zv0VTBFj9M1gNvpDnWKORvM84i5a050THYmUSdI+9xlnuW7Ff5oZITIwMOJ7Pj4wNmi
+ cxkFrM98
+ GF46Ep83dqXtAYTa9U/LilPDYK0rAWnuoVIqJEyJABZvBUQdTI6fuw7zWNIV7W1F3EN3fCBpttFYUOeJ4X9PlUWqgeUSda/5B2XmL8lkeUv9hZgYIhlAU3ZbCa1wORSpfeUyMYQZadyMcXqWpZuUOGDlbrAFP4e1DiEGhGPJfVQoUNoK9KkfGGINl8xR9mxRAjm/JWkF7CTrhe3rY+ricQXsm75G31LiHxLrddarICsc8YYDG9bLD+2OxfsrSucSfK8NN9u6hEQVp5ZijRwSJdI6QvWmCio4kowUcwGJ2v4uMoEZx1FfzZo2kVHtOAxX9TEc8ekiUkNhUwwOp6OYBXaYmM5FGL3HIPgLcHS5MHSVY5Jb4RSpM6C+4L5AxUihTLXI7KswSiF6kTTwDXn7Qr0tm0Pakn9p1YBlwC6XvvBtS0FBjH53cXfs0fWlQvc+CpTg6/h0jqVeVHWw=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -145,24 +110,32 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 09, 2026 at 08:06:45PM -0500, Chris Down wrote:
-> Hi Boris,
-> 
-> Borislav Petkov writes:
-> >Please stop spamming!
-> 
-> Fair enough, sorry about that. v4 only changed one line in patch 1 after
-> Oleg's review, and I should have held it back until v3 had been out for
-> a week instead of resending two days later.
-> 
-> I'll leave v4 alone now and won't send anything else for this series
-> until it has had at least a week of review.
+This series fixes error-handling bugs in test_memcontrol.c. When a
+read or a syscall fails, the error is lost and the test reports a
+pass, hangs instead of failing, or fails for the wrong reason. No
+test expectation is changed.
 
-Thanks!
+Patches:
+1/4 keep the 50M charge comparisons signed
+2/4 stop sending uninitialized stack memory from tcp_server()
+3/4 fail when the initial memory.current read fails
+4/4 report failure when socket() fails in tcp_client()
 
--- 
-Regards/Gruss,
-    Boris.
+---
+Hongfu Li (4):
+      selftests: cgroup: fix unsigned comparison in the 50M charge checks
+      selftests: cgroup: stop sending uninitialized stack memory in tcp_server()
+      selftests: cgroup: check the initial memory.current read in tcp_client()
+      selftests: cgroup: don't report success when socket() fails in tcp_client()
 
-https://people.kernel.org/tglx/notes-about-netiquette
+ tools/testing/selftests/cgroup/test_memcontrol.c | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+---
+base-commit: 6cce17ffe54a9fdcadbadfd59c00de7ac2cba25d
+change-id: 20261208-for-selftests-cgroup-ec9ecc4f98fe
+
+Best regards,
+--  
+Hongfu Li <lihongfu@kylinos.cn>
+
 
