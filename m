@@ -1,156 +1,155 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 445F6606A31A
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 13:44:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 84582606A327
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 14:00:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=g7vj9FUx
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j8KcjXKJ
 Received: by kanga.kvack.org (Postfix)
-	id 6A8CD6B07B1; Thu, 10 Dec 2026 08:44:28 -0500 (EST)
+	id 7DDD66B084E; Thu, 10 Dec 2026 09:00:47 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 680076B07B6; Thu, 10 Dec 2026 08:44:28 -0500 (EST)
+	id 78E506B084F; Thu, 10 Dec 2026 09:00:47 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 595B76B07BC; Thu, 10 Dec 2026 08:44:28 -0500 (EST)
+	id 67CE26B0850; Thu, 10 Dec 2026 09:00:47 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 01F636B07B1
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 08:44:18 -0500 (EST)
-Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id B73498070E
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 13:44:14 +0000 (UTC)
-X-FDA: 85528192428.14.B9BA26D
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
-	by imf01.hostedemail.com (Postfix) with ESMTP id 6FCEF40009
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 13:44:12 +0000 (UTC)
-Authentication-Results: imf01.hostedemail.com;
-	dkim=pass header.d=ibm.com header.s=pp1 header.b=g7vj9FUx;
-	dmarc=pass (policy=none) header.from=ibm.com;
-	spf=pass (imf01.hostedemail.com: domain of nysal@linux.ibm.com designates 148.163.158.5 as permitted sender) smtp.mailfrom=nysal@linux.ibm.com
+	by kanga.kvack.org (Postfix) with ESMTP id 417046B084E
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 09:00:47 -0500 (EST)
+Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id AF034A8349
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 14:00:46 +0000 (UTC)
+X-FDA: 85528234092.01.62CED36
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf12.hostedemail.com (Postfix) with ESMTP id B263240025
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 14:00:44 +0000 (UTC)
+Authentication-Results: imf12.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=j8KcjXKJ;
+	spf=pass (imf12.hostedemail.com: domain of vbabka@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=vbabka@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796910252;
-	b=b0eFw+K3pLay8/mYYXNm1+eOmVkW+wpHGmgF8KgUzzHJpVVU4UNBpEh8yuqpI3e9s0G/rw
-	Zm1yfGjN56El3MDIhiF7Wo65brEGd2GCHDK21NlaST89iJfkcwrNVg0mANv3QU5xsR2OWG
-	JGk8qW6vEjpBTUTEWC55Sq7KLJMsNm0=
+	t=1796911245;
+	b=ONh1DaX5lVcKT4Zmo7UtjyD+iwsbBQfTx5n5K7mVQ2ofUoi0quB3jANoIY7NxuWeiy3djm
+	fU9Mg+230NRfSLbaSHFKk/nAUja3Zk86ko8NzGs2P6DNbPR3iNcSJN0aytU04bEIj1Yftj
+	cI/IU2cTKkcndzAJCsfZyqad2IQYFug=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796910252;
+	s=arc-20220608; t=1796911245;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=B7NFduOiaEfdaHmPWc5GotFpSmKKX5/daxKfbWyjKKU=;
-	b=nr5fzBOgkF5vfIpToy3tfNAv2dNUsDYq8ttWr745awrmBxNyMFkdpYZLynO1FqBwESdb6J
-	LWzoA0XTM05b4U3txbdOvuLiWnJ7PZKMXsQvI9TeziZawJWPNIpOrwQqxfcto4gutj3ngU
-	rtGaTZV3ZK7ncA2Cez4J/mUK9f+2Cnw=
+	bh=2zU3CewdbO475t829acyseJWtcVafI3DX2BAYcrEf+I=;
+	b=d8YPBuHHqXh8NPqGZRCZjSwjJ7uXi6zKU2V3QCA6vhx/P/7wFEu8inilzrtUECVSmOp7Hu
+	3DbMkzH/4gB4oDTMoq1lZ1Wke+dFssci4VueSLViw6Nb0q+i3MYuM2w/z9vZ5j2wZnzn+R
+	gF7E2+A6YoFevfb9kxx2q1Kbqszmwag=
 ARC-Authentication-Results: i=1;
-	imf01.hostedemail.com;
-	dkim=pass header.d=ibm.com header.s=pp1 header.b=g7vj9FUx;
-	dmarc=pass (policy=none) header.from=ibm.com;
-	spf=pass (imf01.hostedemail.com: domain of nysal@linux.ibm.com designates 148.163.158.5 as permitted sender) smtp.mailfrom=nysal@linux.ibm.com
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BADYW6N3495317;
-	Thu, 10 Dec 2026 13:44:02 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=B7NFduOiaEfdaHmPW
-	c5GotFpSmKKX5/daxKfbWyjKKU=; b=g7vj9FUxEY6PCx620dVT4h0n42GvZBeSG
-	fLBsaHgnsAbYLUwztz2dt5NHcjNyyZD72wa81wCg2mgfesRr+UPTOUgtcryBBEfO
-	G8gIrbEow0ADM2SW4H9EIWOmeC9PmYyPnSQMUq1ozVSLMwJXTsFlr/tjFxuEx+Uf
-	dg3S9pzeyKcYIr6hZb1GUjGhQOsb/MQY51OxhPCKTRwFwB7W0fIfjFR7PXIoVXjv
-	Gziytde41kQHmCIVXmPEFRfGugCG5ehsNRSbU9vDoIEiRKjmsZZ7rES4mu7suUxT
-	4op8qCIFV2Q0daKzPWoKTUn2eeyYcMIilaf/DVwq2MzAlynnPhf9w==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4je78unek3-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 10 Dec 2026 13:44:01 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BABvsRJ1803881;
-	Thu, 10 Dec 2026 13:44:01 GMT
-Received: from smtprelay03.wdc07v.mail.ibm.com ([172.16.1.70])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jegf6se24-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 10 Dec 2026 13:44:01 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
-	by smtprelay03.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BADh5iZ31064602
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 10 Dec 2026 13:43:06 GMT
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 10D1858063;
-	Thu, 10 Dec 2026 13:43:59 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 710F858058;
-	Thu, 10 Dec 2026 13:43:50 +0000 (GMT)
-Received: from li-398ad3cc-28e7-11b2-a85c-e030a5b10d54.ibm.com.com (unknown [9.43.84.74])
-	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Thu, 10 Dec 2026 13:43:50 +0000 (GMT)
-From: "Nysal Jan K.A." <nysal@linux.ibm.com>
-To: linuxppc-dev@lists.ozlabs.org
-Cc: Jeevitha Palanisamy <jeevitha@linux.ibm.com>,
-        David Laight <david.laight.linux@gmail.com>,
-        Samir Mulani <samir@linux.ibm.com>, linux-mm@kvack.org,
-        "Nysal Jan K.A." <nysal@linux.ibm.com>,
-        Madhavan Srinivasan <maddy@linux.ibm.com>,
-        Michael Ellerman <mpe@ellerman.id.au>,
-        Nicholas Piggin <npiggin@gmail.com>,
-        "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-        "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-        Shrikanth Hegde <sshegde@linux.ibm.com>,
-        Nathan Chancellor <nathan@kernel.org>,
-        Nick Desaulniers <ndesaulniers@google.com>,
-        Bill Wendling <morbo@google.com>,
-        Justin Stitt <justinstitt@google.com>,
-        Andrew Morton <akpm@linux-foundation.org>,
-        "David Hildenbrand (Arm)" <david@kernel.org>,
-        Kevin Brodsky <kevin.brodsky@arm.com>, SJ Park <sj@kernel.org>,
-        "Kiryl Shutsemau (Meta)" <kas@kernel.org>,
-        Usama Arif <usama.arif@linux.dev>, linux-kernel@vger.kernel.org,
-        llvm@lists.linux.dev
-Subject: [PATCH v2 3/3] powerpc: Enable lbarx/lharx for Power10
-Date: Thu, 10 Dec 2026 19:11:49 +0530
-Message-ID: <20261210134202.1595683-4-nysal@linux.ibm.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210134202.1595683-1-nysal@linux.ibm.com>
-References: <20261210134202.1595683-1-nysal@linux.ibm.com>
+	imf12.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=j8KcjXKJ;
+	spf=pass (imf12.hostedemail.com: domain of vbabka@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=vbabka@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 1D64F42D97;
+	Thu, 10 Dec 2026 14:00:43 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E90AE1F00A04;
+	Thu, 10 Dec 2026 14:00:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796911243;
+	bh=2zU3CewdbO475t829acyseJWtcVafI3DX2BAYcrEf+I=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=j8KcjXKJy7DPZ6lnVA0jRyW/3e0srGzsYqZSebmPEXjyA2qLpPKv/EyhgZ5arKADy
+	 6xQrkVeHEcmjoBPihoeKL6zfp5oP6ak/zc7JWHOAlrEGGA4+0TeSYvFETCW+vmWOwY
+	 uPnfuA9qSymvFYxk1DjI3/CGGLDJzR4hekMgBCDJd4xVteAD0j4zn0Th9yGRqTib5u
+	 teEVc/nUbF7xPBYox7JrfjsUtl8cRJZcW1oRZ45jwRMlVYIcPbeyB4YqWFE6I/W3j/
+	 xo20Njy42UuZUl6cOBss7o7cie3XCZfMJOgJInBImcsXH1tmZcSHLzAQf4pQvAZhms
+	 F5FhiiPQujuuQ==
+Message-ID: <7c53269d-c576-45d6-a43e-2ce489bf9c30@kernel.org>
+Date: Thu, 10 Dec 2026 15:00:35 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH bpf-next v1 1/4] bpf: Add call for selecting kmalloc or
+ kmalloc_nolock at call time
+Content-Language: en-US
+To: Emil Tsalapatis <emil@etsalapatis.com>,
+ Alexei Starovoitov <alexei.starovoitov@gmail.com>
+Cc: "David Hildenbrand (Arm)" <david@kernel.org>,
+ Peter Zijlstra <peterz@infradead.org>, Harry Yoo <harry@kernel.org>,
+ bpf@vger.kernel.org, andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com,
+ daniel@iogearbox.net, Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+ Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>,
+ linux-rt-devel@lists.linux.dev, Hao Li <hao.li@linux.dev>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
+ Brendan Jackman <brendan.jackman@linux.dev>,
+ Johannes Weiner <hannes@cmpxchg.org>, Zi Yan <ziy@nvidia.com>,
+ linux-mm@kvack.org, Ingo Molnar <mingo@redhat.com>,
+ Will Deacon <will@kernel.org>, Boqun Feng <boqun@kernel.org>,
+ Waiman Long <longman@redhat.com>, linux-kernel@vger.kernel.org
+References: <20261124060357.11700-1-emil@etsalapatis.com>
+ <20261124060357.11700-2-emil@etsalapatis.com>
+ <DN38HGVL8JHQ.2ZVZQCKFXVA9T@gmail.com> <awWRZ9xCzWLnj_R6@thinkstation>
+ <20261125140902.GE2668804@noisy.programming.kicks-ass.net>
+ <DN4QLI2XAGO1.2DDIFJ49PNRPS@gmail.com>
+ <20261126094403.GA49833@noisy.programming.kicks-ass.net>
+ <aecebb39-47c9-4b0f-a076-ac0ddc7724d9@kernel.org>
+ <DN5FM9P3X2P0.2IFD5DFBRELP1@gmail.com>
+ <3a44dbfb-265f-4749-b411-9491a0bcf8c0@kernel.org>
+ <DN5G409Y1VV6.FWWRMP1I8IB1@gmail.com>
+ <CABFh=a5qr40EZaUrkdAVohffRebTEJfzTX-1PB=OBSv9csJDUg@mail.gmail.com>
+From: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
+Autocrypt: addr=vbabka@kernel.org; keydata=
+ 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
+In-Reply-To: <CABFh=a5qr40EZaUrkdAVohffRebTEJfzTX-1PB=OBSv9csJDUg@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA1MyBTYWx0ZWRfX9A2jXDh8UkiJ
- kwEeICb6XkBGX2c61HQDIwbiLUfa3U4Zz7aR3zoPE/K3+Tl7R05t9vweJcZ1qFujl99DWxgaunv
- zKBTuigWts/PfwR2uYkGroOmi4kEOgNs00AaKiEQ3huphJi35UdIQgObqthvP78DjYs9JtWm5jt
- j9gghm/PLQTJfPWASD4x9xLtRDDERZlV4xPzdM/j7ButqrV+ZBCh4UxIX3Dgw2tonexuqqfKCld
- +8p6F/dEA7kSXvvnSVutytrUh6xfSWS0QSKDCLlmrGio/h3U1fCW2Ra0+JJM6EDR1qlC7GhIiHw
- mWsI73/qyzN3BjvXw0v9N+9lY72GNhaFb9/0a3spS0VHj0iQKFlyggNn7lVyr/GgdMD2K/e1oCa
- jaaYmn++31CIW76Ko5UcyqvUGqXeEIrTzT1nfc+mPP8YOSEHx+iQNZUfXtNlmuZtRZKEIZsMQdG
- tCSXQxI53ojXeOWHcrg==
-X-Authority-Analysis: v=2.4 cv=Wv2+otfv c=1 sm=1 tr=0 ts=6b1aaca2 cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=RzCfie-kr_QcCd8fBx8p:22 a=VnNF1IyMAAAA:8 a=Evex6xRZPpu2fT-j4YAA:9
-X-Proofpoint-GUID: wd9pczMeuf-nTI-LQFU0Yx1ahecIutwK
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA1MyBTYWx0ZWRfX9Yx2HBODEtr4
- tha6N0xrYILW9yq3c1TnxtGaaLlTFTntMOJGNeW7HeCk1Qx9ADGw9Kex6Ogr6XlByttA61SXgkx
- S0pya7n5WGNNha5qpNZeaK5eYhFc6mo=
-X-Proofpoint-ORIG-GUID: rvwexTzwcqUHQND6s-7OlTnZF-C6IBSP
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 impostorscore=0 malwarescore=0 adultscore=0 clxscore=1011
- phishscore=0 bulkscore=0 spamscore=0 lowpriorityscore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100053
-X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Stat-Signature: qn7bp17zb98ekhu6bf9a8mojic1rn5w1
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 6FCEF40009
-X-HE-Tag: 1796910252-966836
-X-HE-Meta: U2FsdGVkX183tG+B1/FjixMVRLe8WTD4PjFru3+nTlxFi7iUw6pkN3f9JSW9MCqaIJBh70lMa3cB1J+ymXLO+IuDdPkp4i0yGYZB/+q5tcI24hgtrarwRwd8npmTOQ9SDk8s1Pxot1xprtgPnpHdPJC+kgnUtRdatSQQr32gm0Bh3b6FfreJ6Uwxdgm3oD2ysUw3SmVLGSGH+7wClcSwub+A6PC8FyczayuO4LfpzSyTM6fmV1dK+5MRJpF3quF5/8iFRMRsXvdQFqIfClpUsQuCsdve1Of8+mbB1x8FW7/4pXmzMsdaAE7tdvR+DWupwJquzUEImboAvmOLs74oK+EPuVDx6oMDTW1GYuZNgsE1qNEc5FVitAot0L7yNmdws/fBdvAbfUt/gmDhxuffB95OHK6C8YG9Y8H30ZQM+AVjgon/t7Rc4G7TaDhWaIwbCeE9k8pMLLiX9/rFAyKbwr+HxqwiqdmrgvgZztpkysZC4+/C7mydZq3FCLTXpW5Q6trytBxJCHm1xCLiJiKd6w1eLXwBLWpVZEEr2qHPZVL75L85GLAMDwx8Z3cbI0u1UUvsWOwQpnX0/FCFyhcxP/iU4x2gDjwxATamjVuVwC+cInk5HsSzOn0Eg30XXuDJlq0EsmBbpMiQ5U/2z/3OsO+vFJiYrvQEma22iqswG5r9jq6pDr7NJmBFxcZT4ehxzOv5ZiyVhW94/lOGbW+tVSq6b1vVxHPQXiMqP7wYyh85dSjiYTwVMERKKah+vJr00oYx3nkJfcx2wvLn4VOahJVN5ApqO49cgHZua22FvJZa1MuR5GlFd/rzFD2TGWy+llMSIKBfbUtWpSW1G4h0/EAD5Sywni7cycz1HMvDI5mmFaESvv/Q9sFpdeqn6VfuQhNzvfFsOW7AGNPsoC/anN+fdDMntudvPbb6zfYgbcRdbD43vkv1MWIypeeFm1LADbZnjVlkgdQHI3EMGjK
- IbYq0keS
- 4boiZ8P+eRYnmGh0KretqzajgjQn285GmRAPiLuKV5krJKqcBw3F3D6+A8J/K4vX8CJxtaFVAnUmy0TOAvQ2aQYEcn9Z9bEwjUl600HUEtGJd7ajJo88XD+RITSRistdwpECH7ni9yvZsLzzvIXD62U/yIJQhJd5tZ3VngtjllAVG14jMGPAw2h/YGHU1xQ1uGQvVMeW5UYttAqqmOkytM1J4zYmfnYZLnpfj7/1O56KXvWWfJIuMvA/F+OSLuIK9iFJgWhr8Sq9so+UJ1JhOypV2R4u9A/P/yAkKpWdtcAYIDE2J0iqarUbKgvyWa+HvRQMFh3BFdDVTqA1eN7ZyWzw+m72DGwBeXGoJG9XN2Jklrhxw9xjsty9Imc1CJ8nrKrslIFMtEeMrsRUOlLssEmcKmjUQmsG+JGKMHnr1yYhqlw+ChLxxa3K25qRgK/z49sOgc5XETaz6Vs8cqixrxZrvCGNSV2ti+XwNwePjf4500fwI3DHxl3NNS4ZGwrlodAzeTTyps7rQkNqteKznoc06AoDaw1Bhx0OWWqaa80oCdC1lLimeI5ck+u/3tW/aKRfDyUcSeaYDZbZDxQ01Fn8Wt0e0zK8dSI/lQhu/ZrpqDsKSXAMEjNnRow==
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: B263240025
+X-Stat-Signature: i44zj1dqe5met7bg3d8fkjckk5ng8w6e
+X-Spam-Status: No, score=-8.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796911244-145915
+X-HE-Meta: U2FsdGVkX19SEDc38Xn3T8JsTELKmLOcoYlw6nuWDOQ4br6hW42CS0QcUKJEquWt6yMgzz7qWgfRKwJa/sr3mWWIDoDCYfGEyCAA0zBWabGjV4YbK8gvn5Um0SpJkehzZJpmis1zfJQnfn6GBVzN2GAl9D0UI17BvEujr7bs+PKPiuxFKHpacWJyODTkiW7ernogZRWlZggi22D0NbzbSRLUERppNalTz45Z0Ltc3ODhlrjL27QHWhV7t9ZnuHF9EJhgD8Y8Aqw569ZVmeSSJWsJuOb68b/OthfJPoYuopJj4+BDFarHtNlZGEBcYhLEkiSz/e3jJI7tN+jQliXBlZ+rBnKeHgHsS5+UNxk/2ZaGW3NOmWL+2excQJM3sbTzu0uK68b4WMvzF82D6gZ6zCkPTHhCOo/KAUbj4eRhwQmCQbGV3ZVi8Eal7qC0G3CvYRey6jehSjKiKSQnzDFOu3GH7orD3DGFlykHo4ZlzI5mhozPmphP0nX8ATkkly9gxp1hbzCjmEPoLTAJMGG3jRhj2b/25d/BmwLK+gq8m/PZsw59CYX0YGvZ1mucoFr1SZD8B3fXdfi3xezOVf4ls5hHC1TFhCwgpNr7OJy/t3I4wo9pbjccNStXIeZ3HkY4VqjP67wGW70mhhT/Vm3yl+pQyDEuK/Bh9MjdYNQighTJuI6BmpuCW1mkdqz6MRdI39yofd86+IKISu472+MIZ82kCGiV96cqYH6XAzBqOtohUhEjOy4ag+hQzBnKtG6wuHtLmQBsmXdquql6uuRz/iX+EBRj3LvhQJhnrH15BklUsxFuxG7NZepkFnT54tp4dl1wbYfUUcudjOEjTK7fc1wCx+n0UKv3HRQf6x+TH+CrpX64EbqI8gElKhf7f/RhLEBN0XWJAuXCXFh8JNzgeXm3OdHKqzvG/kH+19p571BlPI/VP3mp0EK/pZSJ3Cot9JOlrwM2odLloY0LH8L
+ LOAZ28o+
+ SH91K3VcskqfJLWJzNDXGFQj5IHOfiHz4U/uLVa7ujBhrmaHw7zw2b+SUv/fZG99xtf131Zf+t2rqy/xPXGc7GOnh2D4WKwCSETpv7z36zl8Z3SYpTs9xftedvpb1cAyeg3VtRdD77Lg9b/ZWW/YxBRghpJi5cDUhfsnuYIFK+Q2loJ2LaQ65/XvdiqQ3PZMJP6/mWuw2myX4xDMNmOnap+EQNVwePEH2yo7/Q613wGjuzgdzkdIE+efqWMDja5f8g6tOlt32H7C47Uq/5Poe7jLcr2x1CFIHJIBN1CPqhkaBGdJPAunOAwMzwh5wQ9563FNVkn0Jpwk73IubEg25rwa1KLajw1qtP9z8r5ly3UHXLfz2F/99ggQnS0pEHvJxpgi9FV2k+hp63YQjP0w/wc8WW5KBgPa1uaoPSG5Vt9Fa96R/+kTswgbsBjpHBsVap/HS5S24MCXUxn4obp67SqxgdibC3Q0FLRTkWyiScYrpofcGXpdG0n0Y2Tvtb0X68Y51DMYXR3F0+ZYSu88+vEfP1rDDNNYbPLWNWVepeLzST+5+y7PoBiRr8OkR8cC20NZ0bKsOTVJAI51kxJh6Kq8yzfaanO2/kGrJA1KXpC9DHzFC0fia1ixXxhoNtve0AzhrPBtSBpzGju81FxPrtF1KrTcpGQeo7sgb92NFzpt2lBWJp4aTyMPiVw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -159,29 +158,45 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Byte (lbarx/stbcx.) and half word (lharx/sthcx.) atomic instructions
-were introduced in Power ISA 2.06 and are implemented on POWER7 and
-later CPUs. Select PPC_HAS_LBARX_LHARX for Power10 as well.
+On 12/9/26 21:30, Emil Tsalapatis wrote:
+> On Thu, Nov 26, 2026 at 9:04 PM Alexei Starovoitov
+> <alexei.starovoitov@gmail.com> wrote:
+>>
+>> On Thu, Nov 26, 2026 at 12:45 PM David Hildenbrand (Arm) <david@kernel.org> wrote:
+>> >> Which part?
+>> >
+>> > kmalloc_nolock :)
+>>
+>> lol. Agree. I guess it is in some ways :)
+>>
+>> >> I don't see any new concepts of failure modes vs existing code.
+>> >
+>> > I hope we can sort out the rough edges.
+>>
+>> 100%
+>> That's the goal of this diff. It removes one of this rough edges
+>> for user's of kmalloc_nolock().
+>> Today it can return NULL when another CPU holds zone->lock
+>> or n->list_lock. It took long time to debug in production,
+>> since it didn't look like lock contention at all.
+>> With this short diff that rouge edge/corner case goes away
+>> and spurious NULL returns disappear.
+> 
+> Following up on this, should we take in the initial BPF-side
+> adjustments and look into modifying
+> kmalloc_nolock later? Avoiding kmalloc_nolock calls whenever possible
 
-Fixes: 4b2a9315f20d ("powerpc/64s: POWER10 CPU Kconfig build option")
-Signed-off-by: Nysal Jan K.A. <nysal@linux.ibm.com>
----
- arch/powerpc/platforms/Kconfig.cputype | 1 +
- 1 file changed, 1 insertion(+)
+Are these BPF-side adjustments as in the original patch here, or different?
 
-diff --git a/arch/powerpc/platforms/Kconfig.cputype b/arch/powerpc/platforms/Kconfig.cputype
-index f9b5e22dba36..a99264ccb2e0 100644
---- a/arch/powerpc/platforms/Kconfig.cputype
-+++ b/arch/powerpc/platforms/Kconfig.cputype
-@@ -179,6 +179,7 @@ config POWER10_CPU
- 	select ARCH_HAS_FAST_MULTIPLIER
- 	select PPC_HAVE_PREFIXED_SUPPORT
- 	select PPC_HAVE_PCREL_SUPPORT
-+	select PPC_HAS_LBARX_LHARX
- 	select PPC_HAS_LQARX
- 
- config E5500_CPU
--- 
-2.52.0
+While tracking the context (including being under raw_spin_lock or pi->lock)
+would be expensive by the kernel code, could bpf figure that out depending
+on where the given hook is attached, and provide that information from
+there? Or would that still require annotating all kinds of stuff in the code
+and risk missing something?
+
+> and making kmalloc_nolock
+> more robust are orthogonal. It makes sense to use the least demanding
+> alloc call possible for a
+> given BPF call site imo.
 
 
