@@ -1,92 +1,124 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6D513606A31A
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 09:43:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E031F606A334
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 09:46:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XrBaA6qW
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=bJaBx7pA
 Received: by kanga.kvack.org (Postfix)
-	id 946F66B0769; Thu, 10 Dec 2026 04:43:27 -0500 (EST)
+	id 136A36B076C; Thu, 10 Dec 2026 04:46:11 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 8F8696B076B; Thu, 10 Dec 2026 04:43:27 -0500 (EST)
+	id 0E7546B076D; Thu, 10 Dec 2026 04:46:11 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 80DED6B076C; Thu, 10 Dec 2026 04:43:27 -0500 (EST)
+	id F3F366B076E; Thu, 10 Dec 2026 04:46:10 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 573996B0769
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 04:43:27 -0500 (EST)
-Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 8C6134067D
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 09:43:26 +0000 (UTC)
-X-FDA: 85527585612.22.DB19895
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf20.hostedemail.com (Postfix) with ESMTP id ED2941C000A
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 09:43:24 +0000 (UTC)
-Authentication-Results: imf20.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=XrBaA6qW;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf20.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id DC86F6B076C
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 04:46:10 -0500 (EST)
+Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 724321A0631
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 09:46:10 +0000 (UTC)
+X-FDA: 85527592500.14.7E906A3
+Received: from mail-pg1-f179.google.com (mail-pg1-f179.google.com [209.85.215.179])
+	by imf14.hostedemail.com (Postfix) with ESMTP id 98BC1100010
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 09:46:08 +0000 (UTC)
+Authentication-Results: imf14.hostedemail.com;
+	dkim=pass header.d=chromium.org header.s=google header.b=bJaBx7pA;
+	spf=pass (imf14.hostedemail.com: domain of senozhatsky@chromium.org designates 209.85.215.179 as permitted sender) smtp.mailfrom=senozhatsky@chromium.org;
+	dmarc=pass (policy=none) header.from=chromium.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796895805;
-	b=8ixkOzHr5RQYjed6jNI9BicMFu8b+6t/yU2iLJRJNq/CFW8W5zclqHosZomTVd83G68Z6V
-	UxuBtJDq1Yfk2pR4lSqm0FvcfTRaZ0YSGxKi3OoKAKMZ2o+oNDaYWNq0Pbjj72gROYfsoo
-	uNbkOpI0hF5LCV5pGYCEXWWnwmc+j7c=
+	t=1796895968;
+	b=W1Jg3dNMGoapV73vCQfQIw8WO/ON/54I0Fn1Z4x2gxtFVmhRO4xtVV9IWLG+I3+wBtiCSE
+	92fTWZpLyDpj7EU54DlFYJX8IEUT603JXOwpkOoAscCby9RmNqr0GzSPniYGLC+VzUktUz
+	14WWnCFmaBRPh6w743CjTQDMbYKROVY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796895805;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1796895968;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=8dM0jxHgk/P1O5NACqNoCI9vQtZdL8ckjSmhTeTFqao=;
-	b=DnCWEYd9TfQWgRliMl1eCiaZufowHpPk9BNCVqfRVPUeZK3vS8jk6/mXzGlIzleew2dpg+
-	2nrA+MmMxyayFhf8wvy9DPzEtRWH1F6GxHIuM1gz9AglzVFor32Uwx1mzkRzQH0rE1NSxT
-	7SHKZujJfVpiYQ9i/9oixO9d4gL/0Ro=
+	bh=AS+QcutcraLirWp/eeZP2OXWrCQFlGtz/Tg+95Y9MsA=;
+	b=vhawUdshePSGVesIGC6XWWLYVQHoJl1edc/xMCfyQD7fV80TQOoUFIzknSQyqHkBlKojjG
+	3/C8IPVvIch0RHuuzAmBugg0l6oqdc2sMbMihkG5gt1S6gqSkd2RrIet9db7Jnxe9zOPM3
+	RenSWH5H2pI+43ZIQngJwCsL3GSiquk=
 ARC-Authentication-Results: i=1;
-	imf20.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=XrBaA6qW;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf20.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id A9824624A3;
-	Thu, 10 Dec 2026 09:43:23 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C97421F00A11;
-	Thu, 10 Dec 2026 09:43:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796895803;
-	bh=8dM0jxHgk/P1O5NACqNoCI9vQtZdL8ckjSmhTeTFqao=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=XrBaA6qW5lClvP03gnkGP/fyefG+dNmLPWbM7SrW20g3KAfHtm8IvNQ3465UdmWHI
-	 IWnDWDpGiAlomZBaLsL2BNlAmmkmwUQCVpyIXJ+EzZuNbZOF4bnUk7R+GiEkAfOHYN
-	 Keu2NMlV9I+Vgp6RHq9pt20RNYGebHnxkFq3BiXFmf6Qy6OEq5vE+0kaSvu6G9TSeW
-	 0pUzeamlL9tqhuRH88fkQtOU7eGPgmTSIyay8Wckci+O/yXNVSw0VDQL8ws6dGRfwy
-	 u5s2R51qFvbXcKvgY7WZB8JlbxTz3NnZvV3lWS3XgcsV+EUR121KU+gowDDh8OZsrC
-	 LYNGWyizvAsew==
-Message-ID: <sashiko-outbox-260709@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] mm: shmem: don't expose 'deny' and 'force' via the
- kernel command line
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Baolin Wang" <baolin.wang@linux.alibaba.com>, david@kernel.org, hughd@google.com, ziy@nvidia.com
-Cc: liam@infradead.org, nico.pache@linux.dev, ryan.roberts@arm.com, dev.jain@arm.com, baohua@kernel.org, lance.yang@linux.dev, usama.arif@linux.dev, kas@kernel.org, ljs@kernel.org, linux-mm@kvack.org
-In-Reply-To: <5cbfef77032c2c5e69ee7b4df68d209c8e4f26c3.1796808953.git.baolin.wang@linux.alibaba.com>
-References: <5cbfef77032c2c5e69ee7b4df68d209c8e4f26c3.1796808953.git.baolin.wang@linux.alibaba.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	imf14.hostedemail.com;
+	dkim=pass header.d=chromium.org header.s=google header.b=bJaBx7pA;
+	spf=pass (imf14.hostedemail.com: domain of senozhatsky@chromium.org designates 209.85.215.179 as permitted sender) smtp.mailfrom=senozhatsky@chromium.org;
+	dmarc=pass (policy=none) header.from=chromium.org
+Received: by mail-pg1-f179.google.com with SMTP id 41be03b00d2f7-ce18a820a28so89001a12.3
+        for <linux-mm@kvack.org>; Thu, 10 Dec 2026 01:46:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chromium.org; s=google; t=1796895967; x=1797500767; darn=kvack.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=AS+QcutcraLirWp/eeZP2OXWrCQFlGtz/Tg+95Y9MsA=;
+        b=bJaBx7pAR+CjQwzfalphE6A8MveMssXUpFYU03rZ2ITv4JDJjUk5wBeDyIAgDmeZXI
+         Mv6jKhNmXK10QNflky4FIHDCRjVlK4pBgTjK1hwTCIqHjVfOdBecI6azwWKpaUqmK806
+         VGE/+HpKAzEAhhIJPaQEuJENrytcRf6MpRPvg=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796895967; x=1797500767;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=AS+QcutcraLirWp/eeZP2OXWrCQFlGtz/Tg+95Y9MsA=;
+        b=YGkVhH8i+qANAYGLlxWc22kOxG8eju2oedfgzxGHny3Ss7bf2sMYi1sGJ2safNu9g5
+         vemLa35Ji48BRRtpRF99YrOa+BgKfS/1QLUNBIISr9IpyOxhmez1MBenaYIbL2ORqkBH
+         Jn5M0DUwfbs83LOFP3MLacNj8bZoMk9p0j17sgd1qQaSKsSV3gXuYpgvXNAjvEin0g31
+         6dcnWDwTXceUmX6hy+qpJ41MeM1DEaty4l6Xp93q40tt0Lq9MTOok+Dy5zXipi/zApJv
+         cU9sVQtquN+97c6+tvRt16D7/JEo8iltpGWIEcezu0INmNDTCRkSngmbct4586YUIdgH
+         Yewg==
+X-Forwarded-Encrypted: i=1; AL+hErHJcY8P4m4BQfDK59hPeqMXWWnm4EAw3k8BrBh01+XLyU0nxVfpO/pRZ5b/ksCzmPo+Sg/j2Xx36Q==@kvack.org
+X-Gm-Message-State: APuU4Z99v7hiwjRvJCfKDJHegsVAXfAA7l4+hL3s7BkbMLPiqqfVYwX7
+	KTWn9ubPLqPc5Hj+xkRg9QBFaVuFItrsLulUaWJO+sFCZ7pnmEXsDhnHaa3qECxYFQ==
+X-Gm-Gg: AZFdTZeYEwZNnlcr7xWTkyJk8sQ8Mr3Lna9rNy3/bjGJHmlY/hoYLNX44ybIFSyO/kw
+	E4MV16N4FAnClTfMIJ4c8AIV74wIbDcJdRhv6RMV++7ebIfCHcYZa3iSivZEG43KT2lSSZ50L9U
+	E4ySUP5mlW0gTOoJowuVkaifhpXK2TIHkts9kk8WMtkieVVnpfpA0dRzgruLOSWhUjK78j6nJRd
+	RL7a6U+TbgChvL2NNh8NiX+0LneOWbwsU4A//h8Hb2iFvqju2fmbF1CTIoe3etxjvXVWobdcLxC
+	SKyhVNGEOV16XYsV5lKtw+5SDknNcr3oIJzgbKBC4U7y+W2aplXghQ13TCdW5Gw37BHUxhgm7Nk
+	EisboUe+nhsLDStLtjhuV9mBcaHB6xexYSTS9WA5E15DgB9bidxioxEb7VbYwY4JwMZQPfNi/sF
+	j72E5Jm2RH0CZUQC35bXMr5uayQDIr4AU1phokcyYVOYBgZ4Hta4KtYE2w1MW1pXhHmOQXSzF9B
+	yz8TNpw/phZ3EdV+J4f8hxYf/RqWf2f7FMdAEOIIhM+mHPoy/J0CBiGUVWe4GHnyh6gALdsEThV
+	sGBAwllFQg1MaYlGiUoxD3khFK6RSA6t9iDRF8Y/E6gzpACsMzleNiziCw3p3vkTVhn//Q==
+X-Received: by 2002:a05:6a20:a8b0:b0:41d:ebe3:fe68 with SMTP id adf61e73a8af0-41debe402bemr1383287637.32.1796895967287;
+        Thu, 10 Dec 2026 01:46:07 -0800 (PST)
+Received: from google.com ([2a00:79e0:2031:6:663e:40c4:ebf5:bc47])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce17474f4casm3161911a12.25.2026.12.10.01.46.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 01:46:06 -0800 (PST)
+Date: Thu, 10 Dec 2026 18:46:02 +0900
+From: Sergey Senozhatsky <senozhatsky@chromium.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, Yosry Ahmed <yosry@kernel.org>, Nhat Pham <nphamcs@gmail.com>, 
+	Barry Song <baohua@kernel.org>, Brian Geffon <bgeffon@google.com>, 
+	Minchan Kim <minchan@kernel.org>, Richard Chang <richardycc@google.com>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Chengming Zhou <chengming.zhou@linux.dev>, 
+	Xueyuan Chen <xueyuan.chen21@gmail.com>, Xueyuan Chen <xueyuan.chen@vivo.com>, 
+	Nanzhe Zhao <nzzhao@126.com>, Chris Wiseman <chriswiseman@google.com>, linux-mm@kvack.org
+Subject: Re: [RFC PATCH v4 1/5] mm/zsmalloc: remove shrinker
+Message-ID: <axp0qmwDT1f3E3vt@google.com>
+References: <20261209064551.1637354-1-senozhatsky@chromium.org>
+ <20261209064551.1637354-2-senozhatsky@chromium.org>
+ <sashiko-outbox-260335@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 09:43:22 +0000
-X-Rspamd-Server: rspam11
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-260335@kernel.org>
+X-Stat-Signature: 164gywx6hz1d4jcmy6bxxafxmeasftdm
 X-Rspam-User:
-X-Stat-Signature: odbyy77ww7wb5wn8ck6dekx4z9my5g9o
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: ED2941C000A
-X-HE-Tag: 1796895804-97779
-X-HE-Meta: U2FsdGVkX18d/239dLJsVLbyMhUqyLcrwI6ePG6JEybR3jPmPqXxYsyZ/Ceba1N/0vLJwEOjxFg5mrRLGom5046Iw10LptnQHsUp0D9lRzHSKUknNFGgNvaPKCLUY1SDs+joVSBIkVesxgqnbNf2LzOE7TBcwAK3wGav27RgA0SUvkFh37svnxM++C81wF15Y5x3/li3kfab6IB/ex2c935dbLFE6WCiGFyt1UMPiatnr8v++/l6Thx8wNme68khjQDhUpdM9GPN+oaKYb8jpFC41jz1CQj2Vz6b7Bnx5eU6OsATroydlIM6VqAeZDVIhMAOzZb8RmFk3uJ8z0NF1EPtF4Y11LJy4nWebr4A6f152xHmllVlGGXLFKl/HrxVWAAt3oZBLkfwbcaAXOAWPeP3ViBz6+rYRgHEH6+9c+rRzdK2LO/7h4sejZJ3iVL0kDOXRYCFxzAU7iBPHdEkB5cKbKLt0DZJyJx9Q98Upe6hJVk65cWFHwPCkTL/zMuKKNuPG4+I94hB9XjDlQhyRxsFpTYZDKGok4RCRpO9TKumsmYPKnuwRiae7n3XrGBUiHCdYp/CN5yuDk/YJR/3Ec2ExTMN3ia+oNt5w14LucPedTv1Zh69zabDk8jmGjQEoJu5qvk+Bwlt24dif6T4WUdqOv4yNfdUsqGs7iTziS5bSIXyDB9ER29VBQPYCx7K+lF+a4+kYm1M7lkpbwUImypa8h83suI149rDO+CS4tY34nVm/w5FFLNvda674WyglvxYr3Z605xDjw1piROQoms0i2E1ttsm8jclkGNFfayYv6wZgmSOom5/inr3zjKxwBwudcULkv/NP6S7FepW4wmx4kTKNuqVUU2dr0XYM+D4d8ktuomAX/0lX5GBbHCQAcVutQ2noSN5hzcFfbAoBndeZLDDzz/IfAM9pjlAfPrmTC8/hhHlAmivYPTjOYaHvnKAMp1JivCFpGM38+j
- IdBRNmKJ
- Ji7Z3TnTuc6M5V/P3v6jWpjZi082164zp8fplnEFmwB0aCFkj9rxIhQAW8v08SsTeXB7wJW+YAtEhOqaG3xsZgeIEfCkx0L8sJDqLcuFYMqmI/mgN/AdHn9bRG+GMtI5VE3/UqkZUNafplzDxPlbxIXNPzisby6NqpRZLE7Z4hIbU020VEKgi8HP5fGPSTEVnPKoPJl96buzQowSy7UXzuvBn/S6Vn3bcR2M6u9SR+avtGdVlo8EAFnz8hk1UHpVrd1LjPG0WHmP9gg6MMHDsLLGZbK7HpVbeTUdpBL3KxpX72NSYLAA+WzZKd9Kyhf9gvDYZuI7BQHdG6IM9+E40ZfDCB/J6x18BPl34rmN+isUVTnOSaFmXfqr9FVNJVLkh3cywfBArXSr12jg4FcT8GKkj5eYi7gcXrd8VEQoykFzbv9blTD5iT4ATsNqhqjxhynxTIAvATxmVuejFSgcCW639Y8a+xyOjTw6wX1ixW3f8ydhWmHgUeJtv+AfGmJuW+b7HcS1s1mMIMMzPFn6E0SJ3tEj6v5JVjcu7f/h/xW1zJsO2kUFgzPaY5xXwnPgVre+eaSoMXTJtualxBoF6m6ZKhmC5NM/VDpE35fLIObI1NIGfhPDOZFAGgIQFIWzUiVw3o+uZr/O/2IcgFbWgHdr7xrhSIKqBBGw2X2Ygt5v8BufnggLsNAo0fD3hbfAC4J2PwqvLX9KtCg/5mUomaC87P9RM05gWTc+RlK7SzXLGwYsofv1cRzGfOM19HedeVOU1UX3hy3alUNE=
+X-Rspamd-Queue-Id: 98BC1100010
+X-Rspamd-Server: rspam09
+X-Spam-Status: No, score=-8.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,FSL_HELO_FAKE,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796895968-496747
+X-HE-Meta: U2FsdGVkX1/FX3lVxfOGXmX3qMOK2mFnUHCBqSrJp0kELzidbcrlC6zMeeAPfNIvM2HzTMuM6F0NkFHR15eX+JBGjnurQxLpnS5If15RAorq9D9D5hr2mFSvzO2pVNQeCRQTXETb1a9fSbBqveQ647ujm6G0iHe0gNcgzGuFu/UEYN8XAUS0HoZxxPBmTteBtHeCC5+0UF6pji1nichBsZpO2XiiRj2WEyoLSmKXnL0xJZ912LVF+OjMW85NXq81+8vXqzSy1HUxreWdUft+R0Kq5yoIXCVqpvHk+TjtbSG6KKz1vfOs7uULlYyoLXBc96oNOX+IqakaJ/ZrTcZgGNbIwunx0lmhKJJ82Re7YORsvpNt3WHE3N3zrZgM4kCCutLUFZ8GlM6UeaU00I2ST5AngamIrvqmIwGFOcrM8UUPIDLYTEYeZTmAmkagP72S2LbWIvBbzlapjkbZ2jGP3Vcd6qICEXwyLMNDNbkxH6D4Xkz2wcxd9hZZIetn9DnUqaJXRUzBhnx1v7UUls0bQFOg0tAsoViEL2B68q4hV53kDlRNr3Vzp6j6jIAmJ62t8LglCfcTNb49VYxi1f/MzwjQ27Ve27rnV0sLy6uXdLJ9mcqnYod8bCre9o4KHWrSfZK5OqhT6MOfEyCSpeh/uFkvhvD8ZmixUcpY4I325kAX/ddS/rkq/403/NdXw8hUOLxRXCIhNGHYpFWsTIzHoOY9LenpWTS5ZUWqwTZF2T2/5Z7p6zfU8qWH4o5LrwDMm1Ke4uQi8oI1CcZ17fpso1GocSEJ/LFLjdoABbFukRIVDej7o4DsMwaWRJd1hWUl/aVc4/Xyu0a8SuZC9saPfFQn97iuQRH8Sy7rDX1r4GxzqjylaRkHEKaGcMwC36K8hj+4OU5CPbBk7e1PiIGFBdtn0HDoRzPfqA4+kMbYDmtFrbk8Nzre4x8C0NpOwWAcqFtNNoWvGkkkq65cKM8
+ C1h1Nrft
+ Fv+jtalzLgyO4GPvmMosIJLTb7s31H34lvQHWxpslsb3uw8evnVh+2BWHcsqW9MRT5cbcaJB6IappBE8odStd+OjV5LNV4vQFc/io1JMumMxt1R27NuBsGKgvH0jh8qxSZD8gwZwoEZViF0tsPqK++BGBsWb8mlUIEL/dakAOimDXr64ifXJP+AKaIRzUOZjBp4NWlacAlk+wKb3rEEXyVWIman3uYcU57tPKuRJeaMi+yXw1gUZWWZPSlhtDOyo+TDxpuWReeATQwakM28WfgWEuFVf8ilZGi6WfaxbmqLpKKXh9W316KO6lvyfdbKzQFtkmlIhY5MWeCcPc0YrebEP5mATdWqUXOGrfhwb21irW21Olfbk4KiVNVLRhX+eUndE+V1APOT6c4BnOWTQfnwkcUySmvFtJmU64Ni1dp+A1k/+3HEolHmLGrDb6cMwlDPPqzvbQC+etDWOyUF2PknMBSaVvJVUATYUpx4vEuZZsGHrkCDSq34QeGmpmi86N1RtmyTgQDGgi2tE5DlHiXFVrD+fZBWsa3q0nrLsub27UDDOKpdNoM8FLcgX+gOC9qvtN3YVlmvlw9ABJQ20D82lwl35jeX+WspjLBvgnGKN8xSiNtUdRQi7kNoAfFE67m4jGL2jlwzGaX8G1BuQVCbkuIhE5h9g3NLDDuWSdM4vX5vktnWY2dpqtfw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -95,47 +127,27 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] mm: shmem: stale deny and force options in kernel-parameters.txt
---
+On (26/12/10 06:46), sashiko-bot@kernel.org wrote:
+> > diff --git a/mm/zsmalloc.c b/mm/zsmalloc.c
+> > index f263bd2b8d468..17ef924f748bd 100644
+> > --- a/mm/zsmalloc.c
+> > +++ b/mm/zsmalloc.c
+> 
+> [ ... ]
+> 
+> > @@ -270,17 +269,12 @@ struct link_free {
+> >  static struct kmem_cache *zspage_cachep;
+> >  
+> >  struct zs_pool {
+> > -	const char *name;
+> > -
+> >  	struct size_class *size_class[ZS_SIZE_CLASSES];
+> >  
+> >  	atomic_long_t pages_allocated;
+> 
+> [Severity: Medium]
+> Does removing pool->name introduce cacheline false sharing between
+> pages_allocated and size_class[]?
 
-commit 170f6ffcc16425fb5394c1223d659f527698104d
-Author: Baolin Wang <baolin.wang@linux.alibaba.com>
-
-mm: shmem: don't expose 'deny' and 'force' via the kernel command line
-
-This commit stops accepting the 'deny' and 'force' policies on the
-transparent_hugepage_shmem=3D and transparent_hugepage_tmpfs=3D kernel comm=
-and
-line parameters, restricting them to the top-level shmem_enabled sysfs
-interface, and updates Documentation/admin-guide/mm/transhuge.rst.
-
-> diff --git a/Documentation/admin-guide/mm/transhuge.rst b/Documentation/a=
-dmin-guide/mm/transhuge.rst
-> index b187d618452f4..0a8265d1cb553 100644
-> --- a/Documentation/admin-guide/mm/transhuge.rst
-> +++ b/Documentation/admin-guide/mm/transhuge.rst
-> @@ -389,8 +389,8 @@ is not defined within a valid ``thp_anon``, its polic=
-y will default to
->  Similarly to ``transparent_hugepage``, you can control the hugepage
->  allocation policy for the internal shmem mount by using the kernel param=
-eter
->  ``transparent_hugepage_shmem=3D<policy>``, where ``<policy>`` is one of =
-the
-> -seven valid policies for shmem (``always``, ``within_size``, ``advise``,
-> -``never``, ``deny``, and ``force``).
-> +four valid policies for shmem (``always``, ``within_size``, ``advise``,
-> +``never``).
-
-[Severity: Low]
-Should Documentation/admin-guide/kernel-parameters.txt also be updated to
-drop deny and force from transparent_hugepage_shmem=3D?  It still lists
-Format: [always|within_size|advise|never|deny|force], which now
-contradicts setup_transparent_hugepage_shmem() and
-Documentation/admin-guide/mm/transhuge.rst.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/5cbfef77032c2c5e69e=
-e7b4df68d209c8e4f26c3.1796808953.git.baolin.wang@linux.alibaba.com?part=3D1
+Brah stahp...
 
