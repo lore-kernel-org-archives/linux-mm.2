@@ -1,101 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D1B65606A31D
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 01:54:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7FA64606A31A
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 01:56:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=n5KOahNT
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=pJ9w3aTs
 Received: by kanga.kvack.org (Postfix)
-	id E23996B0604; Wed,  9 Dec 2026 20:54:17 -0500 (EST)
+	id 3C91F6B05BB; Wed,  9 Dec 2026 20:56:21 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id DAD2A6B0605; Wed,  9 Dec 2026 20:54:17 -0500 (EST)
+	id 3525D6B05BD; Wed,  9 Dec 2026 20:56:21 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C75516B0606; Wed,  9 Dec 2026 20:54:17 -0500 (EST)
+	id 268306B05C2; Wed,  9 Dec 2026 20:56:21 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 61E506B0604
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 20:54:17 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id E36C01405CA
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 01:54:16 +0000 (UTC)
-X-FDA: 85526403312.12.AF1BC12
-Received: from mta1.migadu.com (out-117.mta1.migadu.com [95.215.58.117])
-	by imf15.hostedemail.com (Postfix) with ESMTP id 4DBC5A0012
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 01:54:13 +0000 (UTC)
-Authentication-Results: imf15.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=n5KOahNT;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf15.hostedemail.com: domain of luiz.capitulino@linux.dev designates 95.215.58.117 as permitted sender) smtp.mailfrom=luiz.capitulino@linux.dev
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id EEE526B05BB
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 20:56:20 -0500 (EST)
+Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 6EED11205FA
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 01:56:20 +0000 (UTC)
+X-FDA: 85526408520.15.3F90C7C
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	by imf05.hostedemail.com (Postfix) with ESMTP id 92083100008
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 01:56:17 +0000 (UTC)
+Authentication-Results: imf05.hostedemail.com;
+	dkim=pass header.d=163.com header.s=s110527 header.b=pJ9w3aTs;
+	dmarc=pass (policy=none) header.from=163.com;
+	spf=pass (imf05.hostedemail.com: domain of liujinlong176@163.com designates 220.197.31.2 as permitted sender) smtp.mailfrom=liujinlong176@163.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796867655;
-	b=lnSqVENhoUDQ5WPs70LBbeRpwfc6sJlAGfGxKYwpbSgxH2ieFKkR/92BWwGiQMNmhFwJHM
-	/1d4jmW55Hw24ICyyV0kZtH1r6qys6ku/p6ifyXgvbcjwetT1HLYi+2vGMh5j57EJieGfy
-	Jy+gFRmw8mvWgUwB4LbiGmZTn4ItAYg=
+	t=1796867778;
+	b=Efv/2r2zyzDw4w+0ZGRldOH0HRP1JR5dS/ezjXtfu5LF2omOhyA9HdMY/bSKfT1nDD6Zlg
+	Lp/by/pXyDxYS7GFKWiQLgt/6SLIG7LpK53luhCeF6TQZ96aNtCYyjrvBo8psUe23Oj3aW
+	5vS7jAejG8EKpxvadRuerQGFP35vBlk=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796867655;
+	s=arc-20220608; t=1796867778;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=du7YyW/vSsgE2zL/eLa9s+MfsazbQW2ZEJOMrEXxFK4=;
-	b=KrwJHn9vxby0SVE0J1dCFUMwmz9Io4rxBr9nVlClxObpFgvMemyP4Uas5KncxCKp+Q6ckn
-	+5Cz/im1Ab1FLsm9Umrzv6XZcUvJb1Fw5uitsuzNhTivj8rHsgKaVBN1I0Sa789AQfz6/w
-	6rWUreZBADMIuz/2AD/ReqkmHr5aav8=
+	bh=5YPLMCnU9imOlweYUx/oFKw0rtNS2S3Svscs/ZaLUMU=;
+	b=fErRl9bQ5SPy3aohaD1XwL51NKVRmYtF4UGILD0IX2lWWcPvzluIMBvJybRnBdh+Nj0zgB
+	bJ7gwdvmOkBIaMW8AHylfmjCvanuDwRYiFGsIhxL9d/r++uoYD3tHtpmhuDoMRvnY6tiKF
+	tOGCBTiUgvJg3NeiO9nq734+9Eumm2o=
 ARC-Authentication-Results: i=1;
-	imf15.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=n5KOahNT;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf15.hostedemail.com: domain of luiz.capitulino@linux.dev designates 95.215.58.117 as permitted sender) smtp.mailfrom=luiz.capitulino@linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=d9lIAJX9Ba+dUtRmnM8qmhOplRl2eMOzmC/wDPQDDTM=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796867650; v=1; x=1797472450;
- b=n5KOahNTxCrAkOloTy7htxHQDuO7s5bubJgpvLGc3IfJw6JWShMCTU5TR2cU5yM1+HymCYbB
- 2Bn+unEbAdaeFh9yhn7RJGdfKQSSiCZbLz3NvnaRrp+ZEEVRQ0TjoFzYgCQJDDzf6dqHtfpyjIF
- ccVHzHs4kx0ai/+L3Nhs+KBY=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 518f99f27b20d5ad;
-	Thu, 10 Dec 2026 01:54:09 +0000
-X-Mizu-Trace-ID: 518f99f27b20d5ad
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <0dcbc890-80d7-4bc0-9755-97edb0b5d0f4@linux.dev>
-Date: Wed, 9 Dec 2026 20:54:06 -0500
+	imf05.hostedemail.com;
+	dkim=pass header.d=163.com header.s=s110527 header.b=pJ9w3aTs;
+	dmarc=pass (policy=none) header.from=163.com;
+	spf=pass (imf05.hostedemail.com: domain of liujinlong176@163.com designates 220.197.31.2 as permitted sender) smtp.mailfrom=liujinlong176@163.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=5Y
+	PLMCnU9imOlweYUx/oFKw0rtNS2S3Svscs/ZaLUMU=; b=pJ9w3aTs5hDhnMQUb3
+	c/ec/IdRkJwAAdtVUeQKFOf1gjkFOfP9Y/Sl6RQZ7a3/3wntmbFC6wZ8v+Q9g995
+	t/ht4a5CXe7h3jXzTESZoAhT7jKpTiuI2KE41V3toHwuOowbUOhUvzh3FVpaXT8H
+	iTek8I8eK9gJROeeE7Ag+RW00=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wD3fyK0BhprxhWCNw--.59629S4;
+	Thu, 10 Dec 2026 09:56:06 +0800 (CST)
+From: liujinlong176@163.com
+To: sj@kernel.org
+Cc: akpm@linux-foundation.org,
+	damon@lists.linux.dev,
+	linux-mm@kvack.org,
+	liujinlong <liujinlong@kylinos.cn>
+Subject: [PATCH 2/2] damon/core: fix 32-bit overflow in region merge
+Date: Thu, 10 Dec 2026 09:56:04 +0800
+Message-Id: <20261210015604.1486685-3-liujinlong176@163.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261210015604.1486685-1-liujinlong176@163.com>
+References: <20261210015604.1486685-1-liujinlong176@163.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/3] mm/hugetlb_vmemmap: page table replacement hooks /
- re-enable HVO on s390
-To: Heiko Carstens <hca@linux.ibm.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- David Hildenbrand <david@kernel.org>, Vasily Gorbik <gor@linux.ibm.com>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>,
- Gerald Schaefer <gerald.schaefer@linux.ibm.com>
-Cc: "Liam R . Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>, linux-mm@kvack.org,
- linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261208133219.1559914-1-hca@linux.ibm.com>
-Content-Language: en-US
-From: "Luiz Capitulino (Red Hat)" <luiz.capitulino@linux.dev>
-In-Reply-To: <20261208133219.1559914-1-hca@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam04
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3fyK0BhprxhWCNw--.59629S4
+X-Coremail-Antispam: 1Uf129KBjvJXoW7tFWrJw1kKFy8XFWDKr45Jrb_yoW8tr15pa
+	n3t34YkrWagF13Z3y0ya4UZr1Yk3y7GF47uayFvw17A3Z3Xr15KFyxAay7C3ZrAr97Kw15
+	Zr9rGFykGF92vrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jBLvtUUUUU=
+X-CM-SenderInfo: xolxyxxqor0wqrxwqiywtou0bp/xtbC5xYQI2saBrbtoQAA3P
+X-Rspamd-Queue-Id: 92083100008
+X-Stat-Signature: oiu38j1sbyrh8pmp44zysuhsff71nhe6
 X-Rspam-User:
-X-Rspamd-Queue-Id: 4DBC5A0012
-X-Stat-Signature: 3g3rtk36e1tgiiqyoaa8c58epbfeetty
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796867653-202238
-X-HE-Meta: U2FsdGVkX18qCKlXO7uT5A1X6Rg0QLV89qvHxGWqKrTsJMj7DILL9Giiwssq86r39wfe83hbL2/bYqXYSUZrug+uyq7TUbIdrqMa1oURJRYoncjlHpnzMrUjvLVbC+2sQBAhaL71dBa0s9JnF2UatOVfjX2QNe2vycy/Khl9bxC5ESD35e8ko7EZEFpgbKC0VvHlVxL3Ne2XQONWFFI0oVgh+9g9tgJMboSIizhbtoFCJ1prtx7MjPLRoG1pW+solJ9NJxgratOvybS7ctXQOB+JzaMZ9edGXCYNSh88LfDoxxmZuJd01eYJ6AaUvVqy6Z0KTB+DLZfPtwwU1T4fVeTIhv/OdkBqIicS0Pk1IV3nHHuuWVoS+0bxYiKL5WZCK2Z2OdRKe3zQWJr6wr576IrGCdPDaenG1Ge65Sxr+r368NKX4YDU/NNsNUrhrmmDw49H5vC3E4r9F3vy9WTICELs6cSWFD/EtmozunmvwHFzdrwpgucBN1AAnvJACz4bDof/eliragdLzWSaR6au5UmHXGTiHPGvwSU/PIe6rzT55TYOIyI6GyRKjZH8pcq+FQycC/KdAbEFkzzKZvbBJU/Omq/CL+g5DCABjRUySaEkCFf1APjBybp3VpPkykXBi4nYufDdbXdau0JDZEiB5apgrh0pU09aP32tFgI0iPWyKGMEG6nvdOqqeukp5ITJ8RCga+J1FixmIoEeCxqzpCyCVVvFJe/jwieZP8e96yIdg01szAiKmyIQYZdafby9zf9NNyOQJRGN+XabtBw0PaIKfr30KUQ2bZbnaFqHr3nQhW0Xbn2FpZJneIhLPX9i7c3a8rNZgbfnXvTkhq5X6aoP59D37LJwqaUm9Vk1+cccowwx2iuKvJk03H9JjiCX51D7S3eOY7JTHvf1N7umXvRe48Zv7odNoez+za7xVpnE/XRwiWUtY34B0NcJBEEh0jxm6oZUZZ8vRYovVR1
- xSMruQ59
- mPOBijoSSxpSQIp5bW2lu0MCnGMrg+U1BcCvdVzck6a+feTQBroXU8YQYSXQuFs3t6yaMnqVgpIu3DVWcPFcIMb7fFPr1jQhBPvLX47IKZSiOQ+oKr9eH6zKnh6nZaDhvvVNjfg6jfTUyXVuTlizT2uPggFg53TQcJk67fj7YHdGUQ4EGRN1cI0VuADcn1mm7qfcbbAdN8wgA+WgMnOVUygIoZXQC+gK9WAsZlheWlh9nx3WSGhus2mM2Zt2MpefNaW2DACuKgqaDqAV1nsTJJqeweIjp04bJf9DhKM00TIULzxO5QtYO4n10Ms8GmPxNhWbLCw34ulv0c2nl6pFjJHjyLUKks7bnUFpLEPXLbCoWxe21tsL0Fjv5jtlfPsymjMSP30kYUh74HZ28FK9jC1esrt0AtxdXMl0ri5ouQvEDUcPbjEXKlqQHt7kx4xTWaxml6g3NXF7YXiprGMeCjnsANSoOUlOJcwpd5iOAEBlM/5ekyMmle6u9Wml0h41JHe/3qKPcqf30NVvTLFpPHc0atRSGkW+OvQv5
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1796867777-335284
+X-HE-Meta: U2FsdGVkX18rhyJRgirjW8jh0KALXk17mQbgnJA/sA4XECnSIOM2MZ/JuxQnaxQyv9c+IIOxp/2HB0AG0dgG4thIGbX/EWN+O1DdKUa5oNwC7/Ef60fPPE5DCMUPWxh4gKDnIJa0Qr+xsoGKXf7fpU0Cb+C0IrCjvJ5WNsKElB6oMNG7/dTULOZ5KKRCtT6C0MtyeScFcHfK58WjDyZRg3K7/wbsxgWjZ2bjDqiIZR8OL4XlQ4vopDw11mrqYzqZtao9r6y0BOAKBqzVGZP+WZOhkZp+BrZ26U9NDCGCnaErwI4Pi9SeJ96PgQgCuHFIytMgnMSTxQrowaVTPnaCD1vEI63qlW7Kr8A1KPUtYfKAcUpi0fe0Uuz+GQaNYkQkoVcSzMayKu5GHYh88xDIrFtWQkYumZJGqzAt1WLl/KpgdoXwurhXLtWDR6E07vPl3RE3YSm61nM58n3kX1VIFlzVHu3czq++Lzy/lcf63qD17iKuMAJc857PT9aRJaMqs4J1xk5P5viY6YlvBB+grhiCgu4eF9IkQTQ5gPQ10Hc0GQhAGBYJdTPk/GhhHXgVL0Re+pVzmePXw3reZAvCa4QYJRBNe+D+6eJTkvk3w9zBs2BO8PIY8lt2NNlls2VrejKHBNhFBwMYqiQc4F3hm8cBngjS0v+GHIAHSWrJUBkGUYcYE+66G8tZ9X+iQ1q4OZqK6oii3CuCfpDvzS1CXI1rjyTXyX8IbgfnliaYHp1cZKFEzdhpWnnI5KzyaLHdpMnaCxdD42BpmQw3RPX7UWvzfytLDR0oWh+60nuM8iL+XmaRNuZ6njc3FIB7RgFpc6npEz8o9LMoRUQtt13V9M5iguW2N9ouWuAclYS9c0Yxc+Zh5l7E6e6lpXd87uH5H9odZX9H1Pfrw+m6wgSXwaS/KI6FCuoxiIbZie9dx239HwQpDeq4a7+p3xe8IOR49GuBqxf5Mh/VgLj5pb2
+ +WbdJTCn
+ rtLr0xfbd3/1vbyaWChkj/GIbRNNIGJ/D5/vdIYzh8ZgzN6SJe45pXaPlZ5Pys11f145dBU3fSryUwE+yUxtRXk+r99f8GQ5087NHPOP0EQr2IzTtsfWKfbvTfbrxzpNsTmyXpiqJOC8P/WBw8xSPb0uClG/yLTc4qThRf2Y58zghezaxWQ6yubwyQLX5j3rNpw7xPRRFJlMRD2LmmYNKKhh8iLHxmLawSV6Y0SdwI2fpgFh6sAdVTCls8bKV40gfec7y4a+VuQS0jeKdoKdEIDSvNdfS2VoZOCkNUdMDcAp72PsxP3jbN3WJxo8VPHhThgig8oC9w5lIH2ny7akzwGaKDTQRyZA5WH6Lp8ZP0cXbChYIZH1skQlQileTFeUGXAkDLrfDUDHTMgEqKAuIe+gu8k+PxWt2w+bVKtS3O3sSGh2FEXc6wuEsZGWBYOmfmqyOeTClhnRWiEs=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -104,160 +96,56 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+From: liujinlong <liujinlong@kylinos.cn>
 
+damon_merge_two_regions() computes size-weighted averages of
+nr_accesses, age, and probe_hits when merging two adjacent regions.
+The multiplications are done in unsigned long, which is 32 bits on
+32-bit architectures.  With default monitoring parameters and 2 GB of
+monitored memory, the age multiplication overflows after about 2
+seconds of monitoring, since each region can be up to ~200 MB and age
+increments every 100 ms.  The probe_hits multiplication overflows with
+regions as small as 17 MB when probe_hits is at its maximum of 255.
 
-On 12/8/26 8:32 AM, Heiko Carstens wrote:
-> Commit 64e2f60f355e ("s390: Disable ARCH_WANT_OPTIMIZE_HUGETLB_VMEMMAP")
-> disabled HugeTLB Vmemmap Optimization (HVO) on s390 because the generic
-> HVO code performs live valid-to-valid kernel page table entry replacements
-> using plain stores via pmd_populate_kernel() and set_pte_at().
-> 
-> On s390, modifying a live valid translation entry directly into another
-> valid entry via plain stores violates architecture rules and leads to
-> stale TLB entries, translation errors, and crashes.
-> 
-> This series introduces overridable architecture hooks for live page table
-> replacements in the generic HVO code, reuses the existing set_memory()
-> primitives for s390 kernel page table updates, and re-enables HVO.
-> 
-> Side note: the second patch is identical (except for context diff) to
-> [1], since it is also required for other page table updates in kernel
-> address space.
+The overflow produces incorrect weighted averages, corrupting the
+access frequency and age information that DAMOS schemes rely on for
+deciding which memory regions to target.
 
-It seems you might need to do changes according to Muchun's review, but
-I went ahead and did some testing given the work we did for
-64e2f60f355e.
+Use div64_u64 with u64 intermediates for all three calculations.
 
-I tested the following on a small s390 KVM guest:
+Fixes: b9a6ac4e4ede ("mm/damon: adaptively adjust regions")
+Fixes: 57c6332f2548 ("mm/damon/core: introduce damon_region->probe_hits")
+Signed-off-by: liujinlong <liujinlong@kylinos.cn>
+---
+ mm/damon/core.c | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-- MM selftests with HVO disabled
-- MM selftests with HVO enabled
-- Ran hugetlb-mmap against a single 2 GiB and HVO enabled
+diff --git a/mm/damon/core.c b/mm/damon/core.c
+index f02b988b0845..f70bb650ed0c 100644
+--- a/mm/damon/core.c
++++ b/mm/damon/core.c
+@@ -3578,14 +3578,15 @@ static void damon_merge_two_regions(struct damon_target *t,
+ 	unsigned long sz_l = damon_sz_region(l), sz_r = damon_sz_region(r);
+ 	int i;
+ 
+-	l->nr_accesses = (l->nr_accesses * sz_l + r->nr_accesses * sz_r) /
+-			(sz_l + sz_r);
+-	l->age = (l->age * sz_l + r->age * sz_r) / (sz_l + sz_r);
++	l->nr_accesses = div64_u64((u64)l->nr_accesses * sz_l +
++			(u64)r->nr_accesses * sz_r, sz_l + sz_r);
++	l->age = div64_u64((u64)l->age * sz_l + (u64)r->age * sz_r,
++			sz_l + sz_r);
+ 	l->ar.end = r->ar.end;
+ 	/* todo: do this for only installed probes */
+ 	for (i = 0; i < DAMON_MAX_PROBES; i++)
+-		l->probe_hits[i] = (l->probe_hits[i] * sz_l + r->probe_hits[i]
+-				* sz_r) / (sz_l + sz_r);
++		l->probe_hits[i] = div64_u64((u64)l->probe_hits[i] * sz_l +
++				(u64)r->probe_hits[i] * sz_r, sz_l + sz_r);
+ 	damon_verify_merge_two_regions(l, r);
+ 	damon_destroy_region(r, t);
+ }
+-- 
+2.25.1
 
-The original reproducer for 64e2f60f355e was running the hugetlb
-selftests with HVO enabled in a similar guest so that's covered.
-
-All tests passed. I'm getting the WARNINGs below while running selftests but
-this is also reproducible without your patches so:
-
-Tested-by: Luiz Capitulino (Red Hat) <luiz.capitulino@linux.dev>
-
-
-[  158.209363] WARNING: arch/s390/mm/vmem.c:448 at vmemmap_populate+0xda/0x100, CPU#0: modprobe/24242
-[  158.209374] Modules linked in: test_hmm(E+) xfs(E) virtio_blk(E) virtio_net(E) net_failover(E) failover(E) prng(E) aes_s390(E) dm_mirror(E) dm_region_hash(E) dm_log(E) dm_mod(E) paes_s390(E) crypto_engine(E) pkey_cca(E) pkey_ep11(E) zcrypt(E) pkey_pckmo(E) pkey(E)
-[  158.209391] Unloaded tainted modules: test_vmalloc(E):1
-[  158.209398] CPU: 0 UID: 0 PID: 24242 Comm: modprobe Kdump: loaded Tainted: G            E       7.4.0-rc6+ #1 PREEMPT(full)
-[  158.209402] Tainted: [E]=UNSIGNED_MODULE
-[  158.209404] Hardware name: IBM 8561 LT1 400 (KVM/Linux)
-[  158.209406] Krnl PSW : 0704e00180000000 000002bcf7d3e2fe (vmemmap_populate+0xde/0x100)
-[  158.209411]            R:0 T:1 IO:1 EX:1 Key:0 M:1 W:0 P:0 AS:3 CC:2 PM:0 RI:0 EA:3
-[  158.209414] Krnl GPRS: ffffffffffffffff 00000333ffe00000 000002bcf943e6a8 0000000083a2c200
-[  158.209416]            0000000000000000 0000000000000000 0000000000000000 0000000000000000
-[  158.209418]            000002bcf91b2020 0000000000000fff 00000333ffc00000 00000333ffe00000
-[  158.209420]            0000000000000000 00000003ffff0000 000002bcf7d3e254 0000023cf9183720
-[  158.209426] Krnl Code:
-[  158.209430]            000002bcf7d3e2f2: a798ffea     lhi    %r9,-22
-[  158.209433]            000002bcf7d3e2f6: a7f4ffcc     brc    15,000002bcf7d3e28e
-[  158.209435]       PGM >000002bcf7d3e2fa: af000000     mc     0,0
-[  158.209437]       PSW >000002bcf7d3e2fe: a798ffea     lhi    %r9,-22
-[  158.209439]            000002bcf7d3e302: af000000     mc     0,0
-[  158.209441]            000002bcf7d3e306: a7f4ffc4     brc    15,000002bcf7d3e28e
-[  158.209443]            000002bcf7d3e30a: a798fff4     lhi    %r9,-12
-[  158.209445]            000002bcf7d3e30e: a7f4fffa     brc    15,000002bcf7d3e302
-[  158.209446] Call Trace:
-[  158.209448]  [<000002bcf7d3e2fe>] vmemmap_populate+0xde/0x100
-[  158.209453]  [<000002bcf8147132>] __populate_section_memmap+0x52/0x90
-[  158.209459]  [<000002bcf81473a2>] sparse_add_section+0x152/0x3d0
-[  158.209463]  [<000002bcf810d2f8>] __add_pages+0xc8/0x160
-[  158.209467]  [<000002bcf81b1d3a>] pagemap_range+0x30a/0x460
-[  158.209471]  [<000002bcf81b1f82>] memremap_pages+0xf2/0x240
-[  158.209474]  [<000002bc781eac26>] dmirror_allocate_chunk+0xd6/0x3d0 [test_hmm]
-[  158.209478]  [<000002bc781f514a>] hmm_dmirror_init+0x14a/0x1000 [test_hmm]
-[  158.209481]  [<000002bcf7d09bcc>] do_one_initcall+0x4c/0x2b0
-[  158.209486]  [<000002bcf7e40618>] do_init_module+0x78/0x270
-[  158.209492]  [<000002bcf7e42290>] init_module_from_file+0xe0/0x150
-[  158.209495]  [<000002bcf7e4252a>] __s390x_sys_finit_module+0x1ea/0x430
-[  158.209497]  [<000002bcf89b02f2>] __do_syscall+0x1c2/0x4c0
-[  158.209501]  [<000002bcf89bf60a>] system_call+0x72/0x90
-[  158.209504] Last Breaking-Event-Address:
-[  158.209505]  [<000002bcf7d3e26c>] vmemmap_populate+0x4c/0x100
-
-[  158.209511] WARNING: arch/s390/mm/vmem.c:448 at vmemmap_populate+0xe2/0x100, CPU#0: modprobe/24242
-[  158.209516] Modules linked in: test_hmm(E+) xfs(E) virtio_blk(E) virtio_net(E) net_failover(E) failover(E) prng(E) aes_s390(E) dm_mirror(E) dm_region_hash(E) dm_log(E) dm_mod(E) paes_s390(E) crypto_engine(E) pkey_cca(E) pkey_ep11(E) zcrypt(E) pkey_pckmo(E) pkey(E)
-[  158.209527] Unloaded tainted modules: test_vmalloc(E):1
-[  158.209531] CPU: 0 UID: 0 PID: 24242 Comm: modprobe Kdump: loaded Tainted: G        W   E       7.4.0-rc6+ #1 PREEMPT(full)
-[  158.209535] Tainted: [W]=WARN, [E]=UNSIGNED_MODULE
-[  158.209536] Hardware name: IBM 8561 LT1 400 (KVM/Linux)
-[  158.209537] Krnl PSW : 0704e00180000000 000002bcf7d3e306 (vmemmap_populate+0xe6/0x100)
-[  158.209542]            R:0 T:1 IO:1 EX:1 Key:0 M:1 W:0 P:0 AS:3 CC:2 PM:0 RI:0 EA:3
-[  158.209545] Krnl GPRS: ffffffffffffffff 00000333ffe00000 000002bcf943e6a8 0000000083a2c200
-[  158.209590]            0000000000000000 0000000000000000 0000000000000000 0000000000000000
-[  158.209592]            000002bcf91b2020 00000000ffffffea 00000333ffc00000 00000333ffe00000
-[  158.209594]            0000000000000000 00000003ffff0000 000002bcf7d3e254 0000023cf9183720
-[  158.209598] Krnl Code:
-[  158.209600]            000002bcf7d3e2fa: af000000     mc     0,0
-[  158.209602]            000002bcf7d3e2fe: a798ffea     lhi    %r9,-22
-[  158.209604]       PGM >000002bcf7d3e302: af000000     mc     0,0
-[  158.209606]       PSW >000002bcf7d3e306: a7f4ffc4     brc    15,000002bcf7d3e28e
-[  158.209608]            000002bcf7d3e30a: a798fff4     lhi    %r9,-12
-[  158.209610]            000002bcf7d3e30e: a7f4fffa     brc    15,000002bcf7d3e302
-[  158.209611]            000002bcf7d3e312: 0707         bcr    0,%r7
-[  158.209613]            000002bcf7d3e314: 0707         bcr    0,%r7
-[  158.209614] Call Trace:
-[  158.209616]  [<000002bcf7d3e306>] vmemmap_populate+0xe6/0x100
-[  158.209619]  [<000002bcf8147132>] __populate_section_memmap+0x52/0x90
-[  158.209622]  [<000002bcf81473a2>] sparse_add_section+0x152/0x3d0
-[  158.209625]  [<000002bcf810d2f8>] __add_pages+0xc8/0x160
-[  158.209628]  [<000002bcf81b1d3a>] pagemap_range+0x30a/0x460
-[  158.209630]  [<000002bcf81b1f82>] memremap_pages+0xf2/0x240
-[  158.209633]  [<000002bc781eac26>] dmirror_allocate_chunk+0xd6/0x3d0 [test_hmm]
-[  158.209637]  [<000002bc781f514a>] hmm_dmirror_init+0x14a/0x1000 [test_hmm]
-[  158.209641]  [<000002bcf7d09bcc>] do_one_initcall+0x4c/0x2b0
-[  158.209644]  [<000002bcf7e40618>] do_init_module+0x78/0x270
-[  158.209648]  [<000002bcf7e42290>] init_module_from_file+0xe0/0x150
-[  158.209651]  [<000002bcf7e4252a>] __s390x_sys_finit_module+0x1ea/0x430
-[  158.209653]  [<000002bcf89b02f2>] __do_syscall+0x1c2/0x4c0
-[  158.209656]  [<000002bcf89bf60a>] system_call+0x72/0x90
-[  158.209659] Last Breaking-Event-Address:
-[  158.209660]  [<0000000000000400>] 0x400
-[  158.209663] ---[ end trace 0000000000000000 ]---
-
-[  158.209668] WARNING: arch/s390/mm/vmem.c:448 at vmemmap_free+0x80/0x90, CPU#0: modprobe/24242
-[  158.209672] Modules linked in: test_hmm(E+) xfs(E) virtio_blk(E) virtio_net(E) net_failover(E) failover(E) prng(E) aes_s390(E) dm_mirror(E) dm_region_hash(E) dm_log(E) dm_mod(E) paes_s390(E) crypto_engine(E) pkey_cca(E) pkey_ep11(E) zcrypt(E) pkey_pckmo(E) pkey(E)
-[  158.209685] Unloaded tainted modules: test_vmalloc(E):1
-[  158.209689] CPU: 0 UID: 0 PID: 24242 Comm: modprobe Kdump: loaded Tainted: G        W   E       7.4.0-rc6+ #1 PREEMPT(full)
-[  158.209693] Tainted: [W]=WARN, [E]=UNSIGNED_MODULE
-[  158.209695] Hardware name: IBM 8561 LT1 400 (KVM/Linux)
-[  158.209696] Krnl PSW : 0704e00180000000 000002bcf7d3e3a4 (vmemmap_free+0x84/0x90)
-[  158.209701]            R:0 T:1 IO:1 EX:1 Key:0 M:1 W:0 P:0 AS:3 CC:2 PM:0 RI:0 EA:3
-[  158.209705] Krnl GPRS: 00000000fffffe00 00000333ffe00000 000002bcf91b2020 0000000083a2c200
-[  158.209707]            0000000000000000 00000001fe62c660 0000000000000000 0000000000200000
-[  158.209710]            00000333ffc00000 000000ffffc00000 00000333ffc00000 00000333ffe00000
-[  158.209712]            0000000000000000 00000003ffff0000 000002bcf7d3e354 0000023cf91836f0
-[  158.209717] Krnl Code:
-[  158.209719]            000002bcf7d3e396: c417af000000 sthrl  %r1,000002bd55d3e396
-[  158.209722]            000002bcf7d3e39c: a7f4fff5     brc    15,000002bcf7d3e386
-[  158.209724]       PGM >000002bcf7d3e3a0: af000000     mc     0,0
-[  158.209726]       PSW >000002bcf7d3e3a4: a7f4fff1     brc    15,000002bcf7d3e386
-[  158.209729]            000002bcf7d3e3a8: 0707         bcr    0,%r7
-[  158.209731]            000002bcf7d3e3aa: 0707         bcr    0,%r7
-[  158.209733]            000002bcf7d3e3ac: 0707         bcr    0,%r7
-[  158.209735]            000002bcf7d3e3ae: 0707         bcr    0,%r7
-[  158.209747] Call Trace:
-[  158.209748]  [<000002bcf7d3e3a4>] vmemmap_free+0x84/0x90
-[  158.209752]  [<000002bcf8146b86>] section_deactivate.isra.0+0x2a6/0x2b0
-[  158.209756]  [<000002bcf81475da>] sparse_add_section+0x38a/0x3d0
-[  158.209759]  [<000002bcf810d2f8>] __add_pages+0xc8/0x160
-[  158.209763]  [<000002bcf81b1d3a>] pagemap_range+0x30a/0x460
-[  158.209766]  [<000002bcf81b1f82>] memremap_pages+0xf2/0x240
-[  158.209769]  [<000002bc781eac26>] dmirror_allocate_chunk+0xd6/0x3d0 [test_hmm]
-[  158.209773]  [<000002bc781f514a>] hmm_dmirror_init+0x14a/0x1000 [test_hmm]
-[  158.209777]  [<000002bcf7d09bcc>] do_one_initcall+0x4c/0x2b0
-[  158.209781]  [<000002bcf7e40618>] do_init_module+0x78/0x270
-[  158.209784]  [<000002bcf7e42290>] init_module_from_file+0xe0/0x150
-[  158.209787]  [<000002bcf7e4252a>] __s390x_sys_finit_module+0x1ea/0x430
-[  158.209790]  [<000002bcf89b02f2>] __do_syscall+0x1c2/0x4c0
-[  158.209793]  [<000002bcf89bf60a>] system_call+0x72/0x90
-[  158.209796] Last Breaking-Event-Address:
-[  158.209797]  [<000002bcf7d3e36c>] vmemmap_free+0x4c/0x90
 
