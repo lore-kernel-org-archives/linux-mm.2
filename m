@@ -1,79 +1,79 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CC738606A31A
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 09:01:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 70790606A323
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 09:03:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B+kvzNgd
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jAN3EWG7
 Received: by kanga.kvack.org (Postfix)
-	id DCC866B074C; Thu, 10 Dec 2026 04:01:04 -0500 (EST)
+	id 741776B074F; Thu, 10 Dec 2026 04:03:18 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id DA3A46B074D; Thu, 10 Dec 2026 04:01:04 -0500 (EST)
+	id 6F2456B0750; Thu, 10 Dec 2026 04:03:18 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id CB9126B074E; Thu, 10 Dec 2026 04:01:04 -0500 (EST)
+	id 5E0756B0751; Thu, 10 Dec 2026 04:03:18 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 9F4B66B074C
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 04:01:04 -0500 (EST)
-Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id E7FE1A8246
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 08:52:08 +0000 (UTC)
-X-FDA: 85527456336.05.7685751
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 324C16B074F
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 04:03:18 -0500 (EST)
+Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id B5C991C3EC5
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 09:03:17 +0000 (UTC)
+X-FDA: 85527484434.21.7EA9247
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf29.hostedemail.com (Postfix) with ESMTP id 32E47120011
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 08:52:07 +0000 (UTC)
-Authentication-Results: imf29.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=B+kvzNgd;
+	by imf27.hostedemail.com (Postfix) with ESMTP id EF99840011
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 09:03:15 +0000 (UTC)
+Authentication-Results: imf27.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=jAN3EWG7;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf29.hostedemail.com: domain of vbabka@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=vbabka@kernel.org
+	spf=pass (imf27.hostedemail.com: domain of vbabka@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=vbabka@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796892727;
-	b=c8v8YQhcRnC/jQuyvgoaOYCcA1ay9niD0qf+3soUG0hJVNLS1tjtcW7LnFpm4uy5KizCoo
-	DzhGXHynhC1Aa678H/jj6jN4kuz6B+w+g89/Ey985zRSZH7NT6y+9au2xZ5ZHwDAX33Ndt
-	TnAYxhcepyeNENsucF0Y93tT9T40WuI=
+	t=1796893396;
+	b=ruMVr5F8iQKa8bAg2yOluKw8Mwym+4B0VC+IQ9kkOv850sFJd7z2VWEwic+g4oMM8FHvKq
+	U66e1MWIkD1RzweNgCnrRf4VjJHyUOJobhxtlJHKok+AuqPZlw8iWsKoLUOhN8LioqgJJJ
+	mH5459iH2w7m1wj29qpxIQpQsIjgWLQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796892727;
+	s=arc-20220608; t=1796893396;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Z83CDPPRbeEJGxo3iDmrOr1YdlQBkgPh0HyxGWJaK7M=;
-	b=hB/ys6UljUbwx+0BKfzb91kkHvOvah6IZeKiDYg22HgaRWG2Kc8qBZ7kDXummdzsJX0TPB
-	QaZpTHxRSprYDckIbHcQ7u94W0ZYv+H/8m3c741IVrW3rngDyXr07k/WreL41UzLiTif+K
-	ZGcgJiahZNhFuRfJ938CTfHrjqzlKno=
+	bh=skENtwr8728C816gJdrFjSdVd8kFU8fMiOIXjUD5V3w=;
+	b=Ywx5eq4W4DLJhnLWDQEvlaZARRoVGDKIfjBVAL/RH8LiAs+HW4VSWXkpn/swC1yzFeGCN2
+	klZRjmnb81b/Kusy4A24hFRbowEnyeaMLr/j7muyMsfQWB7Bub1H46hSBL5JRZl4C+24bK
+	5v6RNhOZz0at8m+tdVRrqoBERHz/Qm8=
 ARC-Authentication-Results: i=1;
-	imf29.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=B+kvzNgd;
+	imf27.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=jAN3EWG7;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf29.hostedemail.com: domain of vbabka@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=vbabka@kernel.org
+	spf=pass (imf27.hostedemail.com: domain of vbabka@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=vbabka@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id A755F6180A;
-	Thu, 10 Dec 2026 08:52:06 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6927C1F00A06;
-	Thu, 10 Dec 2026 08:52:04 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id B4AA06140A;
+	Thu, 10 Dec 2026 09:03:14 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 338351F00A11;
+	Thu, 10 Dec 2026 09:03:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796892726;
-	bh=Z83CDPPRbeEJGxo3iDmrOr1YdlQBkgPh0HyxGWJaK7M=;
+	s=k20260515; t=1796893394;
+	bh=skENtwr8728C816gJdrFjSdVd8kFU8fMiOIXjUD5V3w=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=B+kvzNgdE2d/FQlw1MVKfTKivE4AHLFFrMBQqB5WYrxj9ul9ocQB4hBtqaT0k4N8I
-	 4kGbMwEucHXa7Cpf/MXwlVVj2dLJcq1EYVvjuxclA7LJrQL94HCWSfQsFp8nyJn6s9
-	 XNmUmpikZiouKi1brC1ILESRfOORNNbFLoNRYTB8XucIG0zFkMTSxEZnfUeiJF4bSf
-	 KJU7NiQp+GCy73OSkTE4aC4C4DEdiqBDLFiEMO3E+T/qzt1CsMVHZ9MFSuclq+5u/3
-	 fnrIh/TInni8AsHX+AWl2E3boSJLtTnD+JN2btWgsOf7zXsJxrmLFRRnaVWrqY8Z7J
-	 m7L2rep7qSXMQ==
-Message-ID: <811c6d18-823f-496c-afb6-698fbf7550bd@kernel.org>
-Date: Thu, 10 Dec 2026 09:52:02 +0100
+	b=jAN3EWG7EchloOPB8EPmpVHJONHlKu/EcIJ+LZXdY41uC5eZKy9Y2CtY+B8RuaqYD
+	 DzZMHXoM8n27eDtLLzhOdV+IKSzdFXLOB4Cz/hHTGoSygHs1rTqP90dkHO4WeFJmIZ
+	 DGthD0zWA4LWje/Dh7ZYhL0VFgAui1uTbfiogtjyYiqjG6fKl01X3ttrirwp4T5kxn
+	 F8tCFXo4iV1DMApeQ0d2YQWY4//omL3uGRieVEysP+T7tY5ZPPI9bGr40EtOapNGN4
+	 95sEmcPo/tUWDFBG6cLe9wVM6vWC+gtJ57C698tXE6I8TccugC4oOAZ3G8UGwEmc1+
+	 T9sNxojQrtCow==
+Message-ID: <d9c6e399-1ab8-47cd-9a43-c7894b1b490c@kernel.org>
+Date: Thu, 10 Dec 2026 10:03:11 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH slab/for-next] mm/slab: fix a hang in sheaf refills for
- __GFP_NOFAIL
+Subject: Re: [PATCH] mm/slub: cap the number of sheaves in each barn
 Content-Language: en-US
-To: Chris Mason <mason@kernel.org>, Harry Yoo <harry@kernel.org>
-Cc: hao.li@linux.dev, cl@gentwo.org, rientjes@google.com,
- roman.gushchin@linux.dev, david@kernel.org, akpm@linux-foundation.org,
+To: Hao Li <hao.li@linux.dev>, Junseo Lim <zirajs7@gmail.com>
+Cc: Harry Yoo <harry@kernel.org>, Andrew Morton <akpm@linux-foundation.org>,
  linux-mm@kvack.org, linux-kernel@vger.kernel.org
-References: <20261209050705.18210-1-mason@kernel.org>
+References: <20261208140254.6380-1-zirajs7@gmail.com>
+ <axggXZKGbHx-nUXi@thinkstation> <axjpX7iENU4Dx_6K@srsys-zirajs>
+ <axoo1mM5wfP4HA31@fedora>
 From: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
 Autocrypt: addr=vbabka@kernel.org; keydata=
  xsFNBFZdmxYBEADsw/SiUSjB0dM+vSh95UkgcHjzEVBlby/Fg+g42O7LAEkCYXi/vvq31JTB
@@ -114,22 +114,21 @@ Autocrypt: addr=vbabka@kernel.org; keydata=
  NcaZ+c6J4H+nEJGi2SkHAUJz5oBzuThvPudLvPA/SK8sKoM01IRxSihev/S/5WLazXB1PGem
  OCbvzC1IjWJJraxiDJ5IygokapUa2RP7+WBR22skQ3SSl6G107QgWKSyTOGWEaRmV53vxQLV
  jXuCmzSSasTL60zq5yGrT4/DYQVSNEUiUbG4pYekxJujNeEDkUlky0Y=
-In-Reply-To: <20261209050705.18210-1-mason@kernel.org>
+In-Reply-To: <axoo1mM5wfP4HA31@fedora>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Rspamd-Queue-Id: 32E47120011
-X-Stat-Signature: 1g1phu4x4mwnxsyatxrrmcrb5rid5ro5
-X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Queue-Id: EF99840011
+X-Stat-Signature: yiopiier7csn6g8qitwyhhqszzgqjzd7
+X-Spam-Status: No, score=-8.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
-X-HE-Tag: 1796892727-59236
-X-HE-Meta: U2FsdGVkX19FwIPH6tmeYGJg0tp2dUd35jBC8bLyD7ZsBLXTT/xyhytDh+VK75AManT95JminmRbg5P5L7MfEwxq3DlebC6h5ocPmLmHl3OWkhKKCJCCJc1SwZW6+pMdyKshLxCBsb2fN6l/frv+R2JKiVv5Eq+zcYDuQyIUsm8CmOsFhboO3/E7LYjvNmzbZ6N7QQTW7yt6rbSeLQOJAh/XCTp3ZFnFmr8Bxue658rC0OiJB5H5mIIPquots2ssmI9O9Bjb5FEcw7++YH4uLcWjVg5z+eordErbY2hLLh9pLHWsKkp0GWTn9GryebupGpxbNn0yL/S8TwPZeYmQQQFXY0omESkz72GCxbrNcXV8EJ7ojaBtTgPDYL+3EzdoAMsMIzEXNxS7+mAcsiS89deFmbUkDazRGiE8HpU67oRTZ4tXwYFI2a8TfsWVOgUNAo7covBOgzyFgxaRKzzvTrY+j9x5pej1zrJ67o2ZC9AqjZ+1rWTqOKYSqNfA9IL5/yxmNQM8ZbNK0ki2oqH+NWQc3o6Unxuv9+hPfU04cdhQVV8C6ELYtsmiixaQKhjaa3+8r7kgdJJNZ3UCsjElKVp7F7oENgAxdanErEjZHCc0VtG9sm06N2rJBRpk67niEyyLlzvtvFz1PBVrpVBynBvTp0pc+vJtHzjRIw5akoXqK4g45OwmakSQQlzepTGDHjyPvKCmLtAB6vNXqpXfXPW5ewC0Pua1nyMcJhhhtM7XFiE4/anmVQf/VxGwvGgTfNx8Fy1LWr93gsrhtHDLa8TEFZvb2loKEQ8pghRrDSuKfEyjOFXihxdNQJuUSiLl66SuqgdYH5Pc9IBC+HNg3iLsJirkdfsQ5VGtKVLV3UDs7fSXT9U68NhWIlEWmf6i4urFuoJaNP3IMK3E7ZhQuavGS8Xj3YpNn2Zr4icHC+X/ojdmiMEYeSNZAOcZJTF/wt7tWS9hteRNXtrzvR6
- UwombZoa
- K7ErTf5XeVc6VkpI44RCeoVWy0bcKEMi/tcJAjJL7clO7PYZbDJWwI6E6JP9/z7IfrMZnM8+oEH14NRs9CSIbt0EhmxSBwp6g1kJ0IYIoRhXOH7/PuGoppLyBHlUO/PHrrOdF0I5z1o9FxG82zOxDirU+rExS6dxofBHgKDsdoh72kgfU3vPglzeUbH8G5tRZCVxtqWLEZ9RvRSl9O1N19wIBcoHPq+wp/JjlUdvrJ+FI34srAuQoOgsmV72xGBzlSDTD8W6KRZTVlWF8cPhQZzfLo2cX14QwJSN4dnXt38jOFUVqrGvKAReaPRBElrZGKsK4kZ3eUBFL1sVi+lHnc+Xh18Qzx7lx0LGXN7/L1dQhYudJzoVvHAyBydSY65fzN4xWwm4/8Fk4yTjGl9foWtSwmgby1AwB/r/Rm5GKcYUJ76INsIQ86al4kFcDx0ZttP6CGmrcKN7rhUd3e8DDbQhXVu1+Pr6jNxk6fd0XVSNUdzSiK3tGDinF8JTQmbMSJyGvQcBF3GUfuH1h4QINmlSeyw5YjrdP29I5Hw2IRoBsTFE=
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796893395-624767
+X-HE-Meta: U2FsdGVkX1+IT6pYYYHDQafB+5PHSUbG1PJwA1z6LibzOzod2Lqqa+EqRtxPwGZqB9mKgzIh63+OyOsZ+2Qz5WBPdYpO7PcHa1Y24Lki+UY1ghXtvMzlwIDGcmCQK2gRIOhiLc5nFLqg2c16NY7GTQxsF6XshY+7iLCCgb7eft6pEgajncdXYJlHYKVftG6EjO2C6KlfaCWdK+WhwfIbl0seIJtlp+Xy8ElRFjqetiDHrcHPJabIkUVp13UWx70kBbP8eEnGQyRH0uraTSkv4hXsm2xSAAXk9DrQ6KpoFNidIA+9OqxasOeYq2EhHf1UxwEhWXkrhxngvU5IyuBfMIM6HHDsXfjZhvMP4fQ/zHFgzg2mtK44oyVpI63BtXEE6/+rt8D/DTxXUgYdy5xLtRLou7PU0A7+bvFyPqhwm9wqIWME1bG0ORLnkk28ISYxGMQYmxJKmRsfpyqAKiguDcqEZFQkxOSzNB0hFCvkFyL33RLLiJM9NjZC2MMc3NKKXFzqTpcq9aH3BvUir54eWhv0fypWSQFMU88dTPtht+nepP3k64tdr6jnga3g6O961m1n5yZ3ALyzCrdPFWz1MWaP0jmFjN6BZarAFa/j5nc93LizcSsBXNvzRw2AgGAzyNft12t8OHrdAO/mdJUH2whyv6ZI45hpOMn2kQcvPz5FPrKaFd4c9T3GJpRccY6DmNoldCtP1pwMmgvQtSovwOc9KBq4HCDZNtyz+VrpC+0g5ClFPaczGvSQMbUKgVzsU+pESdnHCJ700lib4EkFTDsJ7I/CqyHORNcbm7/tHnFjFBNMXDkoD9fKGzw+vT1Xx0QMjMdA8Iv8dIAVbXd0YKeW8/R+/sVtGPz+QfGKIscZgZj78Cqj6U9sXbaGBnNsAor1c0Fuff5qaHEonnTdrxUm5EpKPZXaKE7TOkMTSFKkk00JUzPpRB2wwXpufARdWrfyJWcQ0V6E3D8O3gm
+ dCfLfctS
+ EuCcZ+hgdqNN/tAKwn/+FjXuGdnug9CYH+Gs8Fz6TeYe8iJyBsv/Pu5vuXa8tnf72LlWTRGSLEvN/F4UN8booAfouxU/r5ZrS4KDDq1a8eA/mE/V6iynL5CN7SHGOZBDMfzyjT5sjIzUMGonlSnAAEiDcrCzaqC0nlCBS3VYAceaXEQolhX2GfHpua9LiG/pBVhC5qyiZfw8Vv7PwIP4DNetX+MyyELUfwlHd8HC8P5LzIDD8jieefFXUlaEDnJl49vmw9LoRKQR3J36UFbBgZZoNq2/WDhLBLnZE7EIZb1dTrSKodOcC4k7yKSul4WK2vhuIu69AAN6OBv6XPf89BTOkpM5CSYD94FA2RD3BSAtHWFEGZkd2T2N7qYZMA4irSaKgxkwNznqZbzu/ZlNfFAjxmqxorB5fsYLrnu/XBl1Hx73iaUP6I6mdELoziUnatik62yyA+apscd/s102kS5XRznAKtdJ4A8+N
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -138,76 +137,40 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/9/26 20:44, Chris Mason wrote:
-> If memory runs out, a slab allocation with __GFP_NOFAIL hangs until
-> another task frees memory, instead of using the reserves.
+On 12/10/26 05:36, Hao Li wrote:
+> On Wed, Dec 09, 2026 at 02:40:18PM +0900, Junseo Lim wrote:
+>> On Tue, Dec 08, 2026 at 04:00:16PM +0000, Harry Yoo wrote:
 > 
-> A sheaf refill drops __GFP_NOFAIL, so that it can fail if memory is
-> short. Then the fallback can use the reserves. But the page allocator
-> keeps retrying small allocations even without __GFP_NOFAIL. So the
-> refill doesn't fail, and the fallback isn't reached.
+> [...]
+>> 
+>> > IMHO it's enough for barn_put_full/empty_sheaf() to handle this by
+>> > racily reading nr_empty/nr_full to solve the problem (just like what
+>> > rcu_free_sheaf() does now) or am I missing something?
+>> > 
+>> 
+>> The problem is that the task can be preempted/migrated after the check,
+>> and other CPUs can pass the same check concurrently.
 > 
-> alloc_empty_sheaf() also drops __GFP_NOFAIL, so it can hang as well.
-> For an OOM victim, it can even fail, because the page allocator stops
-> retrying. But kmem_cache_prefill_sheaf() has no fallback, and returns
-> NULL despite __GFP_NOFAIL. The error path of mmap() doesn't expect
-> that, and frees VMAs that are still in the maple tree.
-> 
-> The fix used here is to let the refill fail early with __GFP_NORETRY,
-> and to keep __GFP_NOFAIL where there is no fallback.
-> 
-> Fixes: 7226265425e7 ("mm/slab: drop __GFP_NOFAIL when refilling sheaves")
-> Fixes: 73eccf8075ca ("mm/slab: handle __GFP_NOFAIL better with prefilled sheaves")
-> Fixes: 4c0a17e28340 ("slab: prevent recursive kmalloc() in alloc_empty_sheaf()")
-> Signed-off-by: Chris Mason <mason@kernel.org>
+> Maybe we could add a MAX_FULL_SHEAVES check inside the critical section of
+> barn_put_full_sheaf to keep the full sheaves within the limit. That seems like
+> a simple way to limit the full sheaves.
 
-Reviewed-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
+I'd try some approach where we allow full/empty sheaves go over its limit
+due to a rare race, but check and enforce if they are over twice that limit,
+so that we prevent the adversary workloads, but not pessimize everything
+unnecessarily in advance.
 
-Thanks.
+> (There is still a corner case though. For example, if the barn happens to be
+> empty, one CPU might end up adding a full sheaf via
+> __pcs_replace_empty_main->barn_put_full_sheaf due to contention, and another
+> CPU could immediately replace the full sheaf with a empty sheaf via
+> barn_replace_empty_sheaf. That would increase the empty sheaf count by one and
+> leave the full list empty again. If a lot of these sequences happen in
+> parallel, the empty sheaves could go over the limit with no hard upper bound,
+> even though the number of full sheaves stays within the limit.)
+> 
+> I feel like empty sheaves have very little memory overhead, so maybe letting
+> them go over the limit would be more flexible?
 
-> ---
-> This is an AI generated fix, on top of slab/for-next.
-> 
->  mm/slub.c | 10 ++++++++--
->  1 file changed, 8 insertions(+), 2 deletions(-)
-> 
-> diff --git a/mm/slub.c b/mm/slub.c
-> index c0068a7e47398..e68057b6a9d8a 100644
-> --- a/mm/slub.c
-> +++ b/mm/slub.c
-> @@ -2911,7 +2911,8 @@ static inline struct slab_sheaf *alloc_empty_sheaf(struct kmem_cache *s,
->  	if (alloc_flags & SLAB_ALLOC_NO_RECURSE)
->  		return NULL;
->  
-> -	gfp &= ~OBJCGS_CLEAR_MASK;
-> +	/* Keep __GFP_NOFAIL: kmem_cache_prefill_sheaf() has no fallback */
-> +	gfp &= ~OBJCGS_CLEAR_MASK | __GFP_NOFAIL;
->  
->  	return __alloc_empty_sheaf(s, gfp, alloc_flags, s->sheaf_capacity);
->  }
-> @@ -4849,7 +4850,12 @@ __pcs_replace_empty_main(struct kmem_cache *s, struct slub_percpu_sheaves *pcs,
->  	/*
->  	 * We don't want refills to rely on __GFP_NOFAIL or memalloc reserves to
->  	 * succeed, nor to warn on failure. Leave that to the fallback.
-> +	 *
-> +	 * Dropping __GFP_NOFAIL isn't enough to get there: without
-> +	 * __GFP_NORETRY, the page allocator keeps retrying small allocations.
->  	 */
-> +	if (gfp & __GFP_NOFAIL)
-> +		gfp |= __GFP_NORETRY;
->  	gfp &= ~__GFP_NOFAIL;
->  	gfp |= __GFP_NOMEMALLOC | __GFP_NOWARN;
->  
-> @@ -5247,7 +5253,7 @@ static int __prefill_sheaf_pfmemalloc(struct kmem_cache *s,
->  	if (gfp_pfmemalloc_allowed(gfp) || gfp & __GFP_NOFAIL) {
->  		memalloc_allowed = true;
->  		gfp_nomemalloc &= ~__GFP_NOFAIL;
-> -		gfp_nomemalloc |= __GFP_NOWARN;
-> +		gfp_nomemalloc |= __GFP_NORETRY | __GFP_NOWARN;
->  	}
->  
->  	ret = refill_sheaf(s, sheaf, gfp_nomemalloc);
-> 
-> base-commit: 57b34986b6968a1c8b76361e83f4586dbe586b18
-
+Maybe we could wait if somebody manages to reproduce this scenario.
 
