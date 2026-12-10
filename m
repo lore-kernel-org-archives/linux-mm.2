@@ -1,59 +1,59 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B2262606A323
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 01:37:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C3E57606A31A
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 01:37:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=UOPudlsv
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=LlzEfUdj
 Received: by kanga.kvack.org (Postfix)
-	id C76956B05F9; Wed,  9 Dec 2026 20:36:59 -0500 (EST)
+	id E245A6B05FB; Wed,  9 Dec 2026 20:37:00 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id C273C6B05FB; Wed,  9 Dec 2026 20:36:59 -0500 (EST)
+	id DD3E96B05FE; Wed,  9 Dec 2026 20:37:00 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id B3C576B05FC; Wed,  9 Dec 2026 20:36:59 -0500 (EST)
+	id CF2586B05FB; Wed,  9 Dec 2026 20:37:00 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 9587C6B05F9
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 20:36:59 -0500 (EST)
-Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 2D0CE8060A
+	by kanga.kvack.org (Postfix) with ESMTP id 99DFE6B05FB
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 20:37:00 -0500 (EST)
+Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 01755805F7
 	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 01:36:59 +0000 (UTC)
-X-FDA: 85526359758.04.D3142F9
-Received: from out30-118.freemail.mail.aliyun.com (out30-118.freemail.mail.aliyun.com [115.124.30.118])
-	by imf31.hostedemail.com (Postfix) with ESMTP id 8405120005
+X-FDA: 85526359800.05.3C2B610
+Received: from out30-131.freemail.mail.aliyun.com (out30-131.freemail.mail.aliyun.com [115.124.30.131])
+	by imf16.hostedemail.com (Postfix) with ESMTP id 12ED7180010
 	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 01:36:56 +0000 (UTC)
-Authentication-Results: imf31.hostedemail.com;
-	dkim=pass header.d=linux.alibaba.com header.s=default header.b=UOPudlsv;
+Authentication-Results: imf16.hostedemail.com;
+	dkim=pass header.d=linux.alibaba.com header.s=default header.b=LlzEfUdj;
 	dmarc=pass (policy=none) header.from=linux.alibaba.com;
-	spf=pass (imf31.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.118 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com
+	spf=pass (imf16.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.131 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796866617;
-	b=FjB3VoQx7jKVhws/z1E0M6J03WOERWmrmjoszL0MVYZArhKcrmwfljORDLs2be+QgzRsBj
-	RDPEdeIhYkDlfNhCcBF1CHyFIazdN1blsgG3cGHwdoNxTQfYr5LeQhBwNDRcCO4GzB+L2t
-	PDZK1cQ/5seyx6K2AEUHHQaUm7HjyR4=
+	t=1796866618;
+	b=BZhkYalJDHXsYkl5MKHo02YS4Fu//dbnjQEHSnNY+c//tokjuqqS+Vxu4wBgkBPk+38jxt
+	mhsWAUgiz+XQC6ipClCvlrEm4u8unVjtZYJJ4als0zXAEN7G1fKGznApn190DOn8swrBhO
+	SSTa7kqqGtDfLKgZksJd/rBCJf8bupE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796866617;
+	s=arc-20220608; t=1796866618;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=xDZP9jSweaoSzG/v0/TJaegKwa5PqIykF9rUuYJTruM=;
-	b=fRjFZPxGWEeAxJt7d60Fis+eFsTxy/5ZgopNUqO87q9CjlxINoK8i48YQ2F3vwb2d9O9d/
-	YU8B5HSo8p8Uy+gXWIJEIAQUzjFQD01aVnAlImNwIJnqwoQ8mqhNR1NvpXMlVzFCeLl48A
-	Atzn1fdQP7cTVyCKqUz0rC6NP8W7ZLw=
+	bh=OQLsK2Zbwr6JvaIk0XlgjO9AiVDXh6PEucwGAI15k8E=;
+	b=o5rcf19rrxGvOK34hNAO+SFWwKe2qK03TAzXJcG9MWNwYhgyYQ80Kpj7oPG2oWtmXl34w4
+	RjfBPZWXSKSvp3q4ma7iQuds/TGi/19KqNR1f8mzuHduvohj8Odl3xpBgUQPeDkT2u367u
+	PEgHrvK4zyG5oStIMGCYTtc/TF6TP7o=
 ARC-Authentication-Results: i=1;
-	imf31.hostedemail.com;
-	dkim=pass header.d=linux.alibaba.com header.s=default header.b=UOPudlsv;
+	imf16.hostedemail.com;
+	dkim=pass header.d=linux.alibaba.com header.s=default header.b=LlzEfUdj;
 	dmarc=pass (policy=none) header.from=linux.alibaba.com;
-	spf=pass (imf31.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.118 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com
+	spf=pass (imf16.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.131 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
 	t=1796866614; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=xDZP9jSweaoSzG/v0/TJaegKwa5PqIykF9rUuYJTruM=;
-	b=UOPudlsvvbFp+qhqMUFxaLxCKuWxYpx4XV/NzluA9u0aQbdkQAlvRl1TCrEtPjRU/zl9Tzop8CRa1/Vsbk3vbwFN95ooEBvhwCPwnwBuWPSDEeOgjCD2WPt37dzCjaefFFX9HXondExXtIVouvSLR+ri6iE97cLPM2WReR/HuTg=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R481e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=13;SR=0;TI=SMTPD_---0XGuxuoQ_1796866609;
-Received: from localhost.localdomain(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XGuxuoQ_1796866609 cluster:ay36)
+	bh=OQLsK2Zbwr6JvaIk0XlgjO9AiVDXh6PEucwGAI15k8E=;
+	b=LlzEfUdjkfC6Xn2RcKvXH0JxfjIna61pcARENcbdgCRr9k+6d2E6C2flAJAEuPqbt2iFYasGR7+/rNGaa3xLj7eQf3bgGklyFJirok+JQb8S6/b9L+BX8CsHLnDf/mgmlKkDNQjoDf5olBsvfjsGHNSivOpzubpbaX5rK+ZzKw8=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R201e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033045144198;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=13;SR=0;TI=SMTPD_---0XGuxupC_1796866611;
+Received: from localhost.localdomain(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XGuxupC_1796866611 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Thu, 10 Dec 2026 09:36:51 +0800
+          Thu, 10 Dec 2026 09:36:53 +0800
 From: Baolin Wang <baolin.wang@linux.alibaba.com>
 To: akpm@linux-foundation.org,
 	david@kernel.org,
@@ -68,28 +68,28 @@ Cc: chrisl@kernel.org,
 	baolin.wang@linux.alibaba.com,
 	linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 1/4] mm: shmem: exclude swapin-error markers from swap usage
-Date: Thu, 10 Dec 2026 09:36:34 +0800
-Message-ID: <9ea54b1c2a78ce837f6f48f0f21667216e913a81.1796866196.git.baolin.wang@linux.alibaba.com>
+Subject: [PATCH v3 2/4] mm: shmem: poison the full folio range on swapin error
+Date: Thu, 10 Dec 2026 09:36:35 +0800
+Message-ID: <cb7e57dbeb20f8bf734bb96954665c8436a9304d.1796866196.git.baolin.wang@linux.alibaba.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1796866196.git.baolin.wang@linux.alibaba.com>
 References: <cover.1796866196.git.baolin.wang@linux.alibaba.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam04
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Rspamd-Queue-Id: 8405120005
-X-Stat-Signature: ob9imcrrgkdcdiy4z7gf8jiihw7ue6jk
 X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL
 	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796866616-584977
-X-HE-Meta: U2FsdGVkX1+VfBRjG5B21yMloQxueQrkbkx/J0yBZXyf5dKr26XjSyVV+uGfWeM7JYLZ2yKPOYWKbd+Yepzes5ycBXnqeayed5keKeYWXX9JT0CmUCXzgPalcZiNN7UqYEt4ixMYxxQ91A5g+1Qvep5Y5SzvD4f4GJHOA0TPMfpWFE6/lgBRL0pUASoJjYS/TbGwmKfLEQieovUSrb1INmV55VUIVIyFTznytgcqHFri3xbFLH0WY7BiJZXWDwy4F4L5XyTaojeY/IH/KQpw3gtaUTRoFDjefFyY99KOjPXwZjQ3gJuGQ7CCv1AxOMh0SBF2rJylqEeCcbhfwokKJwAewW7M7BDO0rxDnCzJB8odvecHucloJPf21zfQUf0+QHxDXUPRiU/eW42NrOReq8bGL6k0NNRh2D1A+34+FAngztyQudG+bJ6Jj0e9FduF6IRut9+7V7PF4OyLWLFbUr/qCeWNs0rQ7M2My0PughnDHT5c48kLYgpOBVp2ojhBcsAojxYX6YqeP1rK098U6iOVlwQwJ8nuuWUtp1zURIk3+BGrYXwjx+V2LjntS1/OQpSMoCCrk3VBi5s7qqy8mX0kEdL+37hfp+G8qxxhQHCKolYyScS4PJ4U7Hm0X053LFewWPb0IW/1EjB8jg1d+upJn7YYf0ghvqtI0v9xQpKzoQVHw+QMqUDpb1jrkDndSpQnn36njWRDX+w6THVkWT5tCZfECO9EwLkRp2KUE4mWWJ6Zn22FCGMevCAxPqdSaoyoICuaJfNZc1mcAIVwNe/Cmas22VhsP56ytky8akfR+Z3odU9v5RMHz3QQgIiBPp5NnmuTmbTUt2yi+AGeCUf9yQ+HdR2O7z4zaf29GYDARi0oIbN5sj8SdAFP9Gg1pfJI7mZHXjO+w54wQXSe2a/rj9TWUZKplqVOczuRXJBU1rYE5llzqScBSjU2Yucm+eQVk7tvtbgZE/mlBQ2
- nr/wrn4l
- rdmbcMyO7CykPOvjwtyhvTziOU/Sb3PTsxh7bqBKztaMu68sCP63rC/in65ZKpJu7bykXZU0ShpmJg5OULncnbAUDfi1kpmS4qs9TLUoSngp+KZJgwbMgfGJj0sW5nY4Ay1Jifs1jzWE72KiSUImz5y6c6laudF+4hC77A94HJDQ1Hw0QU/o7c37AOnBsysu3yPWFY6F1i6f+vneFtj/f/8Iv9C6NKemGggvKevY+auAkX8uJSCpp4VqcDZumC4Y+6+HqwkxMLiwXYk2Nxn/FNIL6QZT8/j8eGgyDDdPm7d+uD5UQ5+WkJI3Vsm4pQe6oud6kUuNJlHuUCKE/bPYosO/vQnh8BnKRtbJmcZnoxr4LVV+4kOG5/eeiqZh89A+nswYUsxrforvhbcsEDhb4P1JPlPe9t0cvfdEN22TxCFqAy2sqh1kApnS8abn+fC8LON6/lhi1R4+VYfCbfBzdoxxy8G9rAJ5P6vBnEsfDySS2shqxnhSTfBWe9QFGEZ9O/mjO
+X-Stat-Signature: 8ynbouftyg1g7n64mq55e5z7wuzky47n
+X-Rspamd-Queue-Id: 12ED7180010
+X-HE-Tag: 1796866616-197414
+X-HE-Meta: U2FsdGVkX1+mftM02L6cMYoXQ+z1xe/GIz98lP70dd9CAUcXUK51tI4jvkM6b8EEGTacesTQny5KiCAD3nCo0SASMAniBBacUK7/hiKQvDCwP9K5EVOsorEzSubBZz9eKW0ZjRfIdfGCoqmyKKA5TkzHMtFY96871O807RPxlhE7+2F3WDuunprNpxGhVwhh9xLxxSAebHRHd6weNT8U1aoW/jOakihlLzz7CP8QMLIuxjDNaQQDyH3HLao7gFDR1bByEJCHcCnuYIRgmJ3RyJGF8s3jTRZ5ETqM9oVNIIW8hA295+nvtwCEBmMw6eVNCABzxqWK92B9X4cCqjGWRbCfvD7DaZ5zse7lqppCfP86PEVZjmhB0uaY3VezDMPcpShZO/LGqd9u+CVJZ8X5MLpILzxyyl1kbTuq4/9w0gx6HxdTXPVu+7aHgLEsoyb1JfXrNjeB2qCud1+KtX71hUAafRycvbbcOZED95QJ/f/8w7c27xvzWp/7aDLiJX/hva1GxQK5JbZ2qcFR9Obf8ZbCW+xN/Wy8hF8fy6N7HSCnMX1i1fpEz3FiYJblb25S3dzL/Z5NvbiSI+kcapUXGLjyEt1yGItlp9F4xq1Ehy9r0QomgMDscgHDD2NawQVrs3C5WYQrhLYqbB4iUZQz79IXp+IAGVxGVnijsTi97AOWsYoBoXmZNdF3KJIWRDOp+GGOwuXdIkIi9Prx0R7LwUOs6W1eGfq8rDPCojKZJUNKRzL1sK1wfsM/ezbAt53tt+29aF5449pRlRFN4bEUUFKHnSYm7Q7oADhT0Cts/r3kn6w7Wn5WGmVcLi9aUWsBn2swDkXXTpcJQtrGXPhZBD0wB/DVwTtdy3aUjNgp0gHA54GiHlU5hVEZu6+1JroliOe80/EsDxAzqrTix1YnE5W/Hfrgvf/m/75Yn0lP1GzRKr0rXgPPQ/QMSkZzOGO8f/eHvtqjgaBBRC30/gb
+ x+p6CZRb
+ 3rudlL1awJZ+Cv1OQpdXPghd260Iom0myVhwiLigeIs+9U5dfZWSZQVeTFyWeqBc0dPg0Xubwys7X/IG1LQyCpir6RebyVR2wEz90K/4ap22EkEosLTeOOlYNwsfyFywq0smKLaXP+yINwEnl1KLVPwa9wttKxkmNjypbCxZnONzQBBGloUqsNRjdMbOHkT7ojPk5+/LHX33Y+k8mU10ZH8DfM4QtuKICDFn+JQX9FE8F7uDhdeAltAN2+Uv3xAbIL+Bg3dLXoQ2+6H3jBS1ihxA51nIcMn9WL7wETLcqQTBt05uj45WxvzfvW/rjOsV7z7/v5HUD/uUwT+ACiUOQFCUk9cHnSu5comQ1vRyOhE2/xbZvoxN4H1GIKhwc8ExEopuC94EaHaB6p1XEtQ1hH4XVVXXKOFlGqtQ6i9kxHd4F7qjQe4N+vNqTebUAPe7nYDCTW6RVWEC6JP1Rl2qW/6Sw9bzDIjskdodMuLb37+TtzwV/FYgLMhpnbHa5cqAuuMgn
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -98,36 +98,147 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-shmem_partial_swap_usage() counts all XArray value entries as swapped
-pages. This includes swapin-error markers, whose swap slots have already
-been freed, inflating the swap usage reported by smaps and smaps_rollup.
+shmem_set_folio_swapin_error() can poison a large swap entry, but drops
+swap references and accounting for the entire cached folio. If the large
+swap entry has been split, the remaining entries refer to freed swap slots.
 
-Count only values representing real swap entries with softleaf_is_swap().
+A possible race is, initially, S is an order-2 large swap entry and the
+swap cache is empty. On synchronous swap devices, three swapins of the
+same index can race:
+
+  CPU0 (stale order)      CPU1 (allocation)      CPU2 (split)
+  read order=2; pause
+                         locked order-0 folio
+                                                find order-0 folio
+                                                split S -> S..S+3
+                                                wait on order-0 folio lock
+                         memcg charge fails
+                         delete/unlock order-0 folio
+  resume with order=2
+  allocate order-2 folio
+  swap read fails
+  head S still matches
+  poison only S
+  drop refs for S..S+3
+
+The large swap entry retains [poison, S+1, S+2, S+3]. Later accesses can
+use stale swap references, and freeing them can decrement info->swapped
+again.
+
+To fix this issue, validate and poison the full folio range under the
+xarray lock before releasing its swap references and updating accounting,
+as shmem_add_to_page_cache() does.
+
+Additionally, propagate the -EEXIST caused by a concurrent large swap
+entry split and hole punch from shmem_set_folio_swapin_error() to evict
+the mismatched folio and retry, so that a !uptodate large folio does not
+remain stuck in the swap cache, causing later accesses to the remaining
+pages to keep failing with -EIO and swapoff to spin forever in shmem_unuse_inode().
+
+This issue is hard to hit in practice, so it's not urgent.
 
 Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-4cc5f131-bf0e-4e62-ba50-77624c312f3b
-Fixes: 6cec2b95dadf ("mm/shmem: fix infinite loop when swap in shmem error at swapoff time")
-Reviewed-by: Nhat Pham <nphamcs@gmail.com>
+Closes: https://sashiko.dev/#/bug/linux-d56c15f0-6bb7-4cb0-8a5c-716115caab8d
+Fixes: 5c241ed8d031 ("mm/shmem, swap: improve cached mTHP handling and fix potential hang")
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Baolin Wang <baolin.wang@linux.alibaba.com>
 ---
- mm/shmem.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ mm/shmem.c | 64 +++++++++++++++++++++++++++++++++++++++++-------------
+ 1 file changed, 49 insertions(+), 15 deletions(-)
 
 diff --git a/mm/shmem.c b/mm/shmem.c
-index 3fa0e7c3f21a..40fa7e3e507f 100644
+index 40fa7e3e507f..50ebd49a0cc7 100644
 --- a/mm/shmem.c
 +++ b/mm/shmem.c
-@@ -1286,7 +1286,8 @@ unsigned long shmem_partial_swap_usage(struct address_space *mapping,
- 			continue;
+@@ -2469,22 +2469,43 @@ static void shmem_replace_folio(struct folio **foliop, struct folio *new)
+ 	folio_put_refs(old, nr_pages + 1);
+ }
  
- 		/* Account only clamped range as swapped. */
--		if (xa_is_value(folio))
-+		if (xa_is_value(folio) &&
-+		    softleaf_is_swap(radix_to_swp_entry(folio)))
- 			swapped += last - first + 1;
- 		if (last == max)
- 			break;
+-static void shmem_set_folio_swapin_error(struct inode *inode, pgoff_t index,
+-					 struct folio *folio, swp_entry_t swap)
++static int shmem_set_folio_swapin_error(struct inode *inode, pgoff_t index,
++		struct folio *folio, swp_entry_t swap, gfp_t gfp)
+ {
+ 	struct address_space *mapping = inode->i_mapping;
+-	swp_entry_t swapin_error;
+-	void *old;
+-	int nr_pages;
+-
+-	swapin_error = make_poisoned_swp_entry();
+-	old = xa_cmpxchg_irq(&mapping->i_pages, index,
+-			     swp_to_radix_entry(swap),
+-			     swp_to_radix_entry(swapin_error), 0);
+-	if (old != swp_to_radix_entry(swap))
+-		return;
++	XA_STATE_ORDER(xas, &mapping->i_pages, index, folio_order(folio));
++	swp_entry_t swapin_error = make_poisoned_swp_entry();
++	const unsigned long nr_pages = folio_nr_pages(folio);
++	swp_entry_t iter;
++	void *entry;
++
++	gfp &= GFP_RECLAIM_MASK;
++	do {
++		iter = swap;
++		xas_lock_irq(&xas);
++		xas_for_each_conflict(&xas, entry) {
++			if (entry != swp_to_radix_entry(iter)) {
++				xas_set_err(&xas, -EEXIST);
++				goto unlock;
++			}
++
++			iter.val += 1UL << xas_get_order(&xas);
++		}
++
++		/* Require complete coverage by the expected swap entries. */
++		if (iter.val - nr_pages != swap.val) {
++			xas_set_err(&xas, -EEXIST);
++			goto unlock;
++		}
++
++		xas_store(&xas, swp_to_radix_entry(swapin_error));
++unlock:
++		xas_unlock_irq(&xas);
++	} while (xas_nomem(&xas, gfp));
++
++	if (xas_error(&xas))
++		return xas_error(&xas);
+ 
+-	nr_pages = folio_nr_pages(folio);
+ 	folio_wait_writeback(folio);
+ 	folio_put_swap(folio, NULL);
+ 	swap_cache_del_folio(folio);
+@@ -2493,6 +2514,8 @@ static void shmem_set_folio_swapin_error(struct inode *inode, pgoff_t index,
+ 	 * for the freed swap pages.
+ 	 */
+ 	shmem_recalc_inode(inode, 0, -nr_pages);
++
++	return 0;
+ }
+ 
+ static int shmem_split_large_entry(struct inode *inode, pgoff_t index,
+@@ -2739,8 +2762,19 @@ static int shmem_swapin_folio(struct inode *inode, pgoff_t index,
+ failed:
+ 	if (shmem_confirm_swap(mapping, index, swap) < 0)
+ 		error = -EEXIST;
+-	if (error == -EIO)
+-		shmem_set_folio_swapin_error(inode, index, folio, swap);
++	if (error == -EIO) {
++		int ret;
++
++		/*
++		 * Propagate -EEXIST to evict the mismatched folio and retry, in case
++		 * a !uptodate large folio remains stuck in the swap cache, causing
++		 * later accesses to the surviving pages to keep failing with -EIO
++		 * and an endless swapoff retry loop.
++		 */
++		ret = shmem_set_folio_swapin_error(inode, index, folio, swap, gfp);
++		if (ret)
++			error = ret;
++	}
+ 	/*
+ 	 * A large folio that does not fit the mapping, e.g. because its swap
+ 	 * entries were freed and reused, would be found again on every retry.
 -- 
 2.47.3
 
