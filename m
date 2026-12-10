@@ -1,92 +1,92 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B8A66606A31D
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 17:53:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id F14DD606A31A
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 17:53:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OyZsqCL5
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=W3sGB6FU
 Received: by kanga.kvack.org (Postfix)
-	id 26F166B0908; Thu, 10 Dec 2026 12:52:35 -0500 (EST)
+	id E08066B090B; Thu, 10 Dec 2026 12:52:35 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 21F966B090B; Thu, 10 Dec 2026 12:52:35 -0500 (EST)
+	id DE0CA6B090D; Thu, 10 Dec 2026 12:52:35 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 0E7886B090C; Thu, 10 Dec 2026 12:52:35 -0500 (EST)
+	id CF59E6B090E; Thu, 10 Dec 2026 12:52:35 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id D306E6B0908
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 12:52:34 -0500 (EST)
-Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 1F2F71C41B0
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 17:52:34 +0000 (UTC)
-X-FDA: 85528818228.22.B9D35E0
-Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com [209.85.221.72])
-	by imf19.hostedemail.com (Postfix) with ESMTP id 54F491A0012
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 17:52:32 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=OyZsqCL5;
-	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf19.hostedemail.com: domain of 33uYaawoKCHcqYjiiZajmobjjbgZ.Xjhgdips-hhfqVXf.jmb@flex--vdonnefort.bounces.google.com designates 209.85.221.72 as permitted sender) smtp.mailfrom=33uYaawoKCHcqYjiiZajmobjjbgZ.Xjhgdips-hhfqVXf.jmb@flex--vdonnefort.bounces.google.com
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id A82F96B090B
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 12:52:35 -0500 (EST)
+Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 3E347A083D
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 17:52:35 +0000 (UTC)
+X-FDA: 85528818270.20.A73E177
+Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com [209.85.221.70])
+	by imf11.hostedemail.com (Postfix) with ESMTP id 73BCC40013
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 17:52:33 +0000 (UTC)
+Authentication-Results: imf11.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=W3sGB6FU;
+	spf=pass (imf11.hostedemail.com: domain of 34OYaawoKCHksalkkbcloqdlldib.Zljifkru-jjhsXZh.lod@flex--vdonnefort.bounces.google.com designates 209.85.221.70 as permitted sender) smtp.mailfrom=34OYaawoKCHksalkkbcloqdlldib.Zljifkru-jjhsXZh.lod@flex--vdonnefort.bounces.google.com;
+	dmarc=pass (policy=reject) header.from=google.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796925152;
-	b=I7CWlYfx1cgpV5dZgZ1NdEsxL9dB0qjQf/+97/q4o2acZINuRfMT7RGwe4emIS5em6B7KD
-	1pe1lEFIH1SN60D+MksP46nJ+8er8YSaTt2SQlZKkGr8JuJRX8qdXDWx0oG2LWtd+G7ZeH
-	9DLoSNNURp69SIgit5J1/5zRk+HGbMQ=
+	t=1796925153;
+	b=CurcNbiycYBckFleDMGJu/pDi0exTMoRDJU2I1Bf/ggLt3dfNW5Zy/vdt6w/PpRtMXbzyx
+	isnSFoPpsHWTl2FBS6AAplyvisrG+bf4r9xPPeF4+/CZSEbNrLiyNk/wet+78fGi0/ctJX
+	4hLlnl0ZIm0XfDcLSGWtlAa5FaQUQd0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796925152;
+	s=arc-20220608; t=1796925153;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=ljYCPSRrTW6JHjkFrt3VMW2OJr7J8El52lsI/jso89s=;
-	b=1YowDqpZFkmv4i+FfFpWsFfnGXz8LRyU+kNwjFPRoHOkrOYlbhcIuU3nD9nEmwzIgLBJBR
-	eHgto7bUQRIcBIZ1zefGNMDFpWdmvWip3Vu69haxnFiz+zazMb5yxaAitRiZaccXz75/Qo
-	I1j9Ph2lqF6RO57jAkF6nhhYqJPkEGs=
+	bh=xjYepXU+v40CFKAepEdHt90wF9M/ghCtPUlWN1EpcEQ=;
+	b=rzfCvQkZ8I0rE0n1IqwtnkVfJnJop1m2pxDJ80wm4IAfoqi5623IrqKHKmScP1PPTLR6gJ
+	F+rgMQJAtF+I1NVRg7Lh+9t4HRc11uSd6dEvK4DU1lDDulbNS17gbQgHC2ww7bJaosKUBy
+	9zEhZn5g7sewGhlPHCexTKtXR8ro484=
 ARC-Authentication-Results: i=1;
-	imf19.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=OyZsqCL5;
-	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf19.hostedemail.com: domain of 33uYaawoKCHcqYjiiZajmobjjbgZ.Xjhgdips-hhfqVXf.jmb@flex--vdonnefort.bounces.google.com designates 209.85.221.72 as permitted sender) smtp.mailfrom=33uYaawoKCHcqYjiiZajmobjjbgZ.Xjhgdips-hhfqVXf.jmb@flex--vdonnefort.bounces.google.com
-Received: by mail-wr1-f72.google.com with SMTP id ffacd0b85a97d-4d16be33341so11689f8f.3
-        for <linux-mm@kvack.org>; Thu, 10 Dec 2026 09:52:32 -0800 (PST)
+	imf11.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=W3sGB6FU;
+	spf=pass (imf11.hostedemail.com: domain of 34OYaawoKCHksalkkbcloqdlldib.Zljifkru-jjhsXZh.lod@flex--vdonnefort.bounces.google.com designates 209.85.221.70 as permitted sender) smtp.mailfrom=34OYaawoKCHksalkkbcloqdlldib.Zljifkru-jjhsXZh.lod@flex--vdonnefort.bounces.google.com;
+	dmarc=pass (policy=reject) header.from=google.com
+Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-4e1fecfe012so11919f8f.3
+        for <linux-mm@kvack.org>; Thu, 10 Dec 2026 09:52:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796925151; x=1797529951; darn=kvack.org;
+        d=google.com; s=20260707; t=1796925152; x=1797529952; darn=kvack.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ljYCPSRrTW6JHjkFrt3VMW2OJr7J8El52lsI/jso89s=;
-        b=OyZsqCL5+3VDPHfwg1ufR6nQTTdRocKHWAbSiq7jniQr2U+QNapRRf2WFfnGsYA2TH
-         6btlM13/RlW8Vexxfy0mbRQAU4gpM03RilV+it1WzjpTJQN/FZBm7ZkQ9JdO14Jkqvs/
-         UEFYl4RQVPMRl2YMZZ5pctHuOk6OJR4eE14r4qbud8YYtj2q1JJap2a5czg5/sumdSO4
-         9WloBWkyp9el6PXppfZISHhvJq6rjkI3NXLsOTWKbt0TO87StVtC25ZyT5gGge6eTvZz
-         hBMgbj5Q4KzbuqSdzIHie0BzUvdSaIyBkS9xdnMb7fuIwKD1pegP6cd3RcdWYZG5d51W
-         8n+g==
+        bh=xjYepXU+v40CFKAepEdHt90wF9M/ghCtPUlWN1EpcEQ=;
+        b=W3sGB6FUIcBtSnT3NQkyXyKTlbq1bfHySBh16VmEMsohy6wVJITUl8ijse5xfECRVA
+         ypgR4ORndtASX1i6lkAsaHra0RpJnd/zhpyIfb9GvY3EbpUaoTyRQa4fgXKb3mPzKWSB
+         iO30mA1crf8Y/XzjGtSorSgrBNjltDgLYl6StPU0YYGpfgXPKDXZ3f0zpBHz8qoMaWHI
+         G3gGrNCrwxJpXM9rZmQ/XPVHuRgHpwCME5SZdOPjpMvryleJNdDPyp5Olceo7CNXKEm0
+         kT+4o5/bwpXcRXJI5RjYsO9RBrjlbw7ePDXGbPZ5vCqwKPsyrkzBlILHbxLMTeRerEFy
+         2DLA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796925151; x=1797529951;
+        d=1e100.net; s=20260707; t=1796925152; x=1797529952;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ljYCPSRrTW6JHjkFrt3VMW2OJr7J8El52lsI/jso89s=;
-        b=BK1HW2NOarSwG2RLIWQ6qot0Z7nMhLq5RPpSXkTqBucE7iBBGyuCGVe7mqI2JnWUks
-         YlD2ujUqKU2Z2TMVf3VJ9JCMeugDjoJAdiOqyhfhJwuEqkZ7PK2ZNGjkPXatSQjt/D2r
-         9x5ROmwl1ki/p2013gsKW8JXgC8wMM/ZrmfH5BGzf3zC5TLUhl35XF1TAceCLmbN58mv
-         ofVgkR0/2u06aYEoKWPcvA+05saaCki/emmh22xqMX+FZeWFdlQNzRc9YrAnnoQ+QSPU
-         nwodjI5hcL7Fj+pLWLvIgYq5BtomhkQEfxLR2LSU2ZBK98MFQVI1yMuNYByqjQkgP4C4
-         XASg==
-X-Forwarded-Encrypted: i=1; AL+hErHcx782xLktm+YcDDGbrySZPFDbYBtOEIKV1zyT28dD0CaFoqFPhtUHUDF9E8l0HwQH5RZgm2chAg==@kvack.org
-X-Gm-Message-State: APuU4Z9E4cRLPeb1ijyUiDr/bnv0kYIPBNTzgiTsADxmuVOWAs+0oEdd
-	7KXKU7BG9EQenreaWLWtlp06MX4ulQpBZjWNVVU1wht8sFLN06QLlOe0Rzy6DiCAoIKZnYBtztQ
-	/N4mSrnV9ZPG2S2wH9ySjtQ==
-X-Received: from wmbz15.prod.google.com ([2002:a05:600c:c08f:b0:4ae:362d:4d6c])
+        bh=xjYepXU+v40CFKAepEdHt90wF9M/ghCtPUlWN1EpcEQ=;
+        b=MH+w40662OYdsyF/FqZbXq5xdo3rNwmClpnNTDI7ygce0TAVnD7+AErMDdsJFHUX0M
+         8oPbVZwka87cWaLUwABEDp6TCryoHDek+8vnG9pmNTT1eUIyv5aeqrcqw1unIL9fJt3d
+         9CYX4LkvPoEVDGjuCT0lUtRLnicN5xinsKDjDhxUi3fWch1M8t7Jjrv6aujCXHJDNBd1
+         MwjtBDu37NYI2jHvK/AkEUqctZtZs5l/hMvEkLSI86o0xIMjGn2khCnFOC30TtfI4eNc
+         TS8XeEtpbjpX0jUhxJT97wS7bCoirmH0bUWnFeYX+1V4wVsHX3KaOPk5fKBtzN3a1bbh
+         Rb4w==
+X-Forwarded-Encrypted: i=1; AL+hErGHrdO3Ex05s9RzDnC7b6wrAG0u2esHgGk0EAT8aWRP/EWQRKWddRhFFrqajzDE6fjuAuMXKGAHYw==@kvack.org
+X-Gm-Message-State: APuU4Z9BZ0nY70ss4oF4sObGGaMqZQbAPzzv0TA+Nz6SMCa96VnLAFNl
+	lGLvVW+lSR9jNjA7gSSez5K9tZ6bRY6i/u3V3gzSRYGFB8Wm8S45eTi2RTCIHxgGXotD8n2Zgjs
+	w+Oj9D2gcUTOFywZvNPNPPg==
+X-Received: from wrop11.prod.google.com ([2002:adf:f20b:0:b0:4b7:c81b:b8e8])
  (user=vdonnefort job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:600c:c087:b0:4a3:5aee:2c25 with SMTP id 5b1f17b1804b1-4bc27a34044mr1514815e9.31.1796925150787;
- Thu, 10 Dec 2026 09:52:30 -0800 (PST)
-Date: Thu, 10 Dec 2026 17:52:08 +0000
+ 2002:a05:600c:474e:b0:4bb:6687:5386 with SMTP id 5b1f17b1804b1-4bc27a1ffb6mr1907255e9.19.1796925152026;
+ Thu, 10 Dec 2026 09:52:32 -0800 (PST)
+Date: Thu, 10 Dec 2026 17:52:09 +0000
 In-Reply-To: <20261210175209.224169-1-vdonnefort@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261210175209.224169-1-vdonnefort@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261210175209.224169-9-vdonnefort@google.com>
-Subject: [PATCH v4 8/9] arm64: Introduce zap_direct_map() and restore_direct_map()
+Message-ID: <20261210175209.224169-10-vdonnefort@google.com>
+Subject: [PATCH v4 9/9] optee: Unmap dynamic protected memory from direct map
 From: Vincent Donnefort <vdonnefort@google.com>
 To: catalin.marinas@arm.com, will@kernel.org, rppt@kernel.org, 
 	akpm@linux-foundation.org, m.szyprowski@samsung.com, jenswi@kernel.org, 
@@ -99,20 +99,19 @@ Cc: mark.rutland@arm.com, robin.murphy@arm.com, ryan.roberts@arm.com,
 	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
 	Vincent Donnefort <vdonnefort@google.com>
 Content-Type: text/plain; charset="UTF-8"
-X-Rspamd-Server: rspam04
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 73BCC40013
 X-Rspam-User:
-X-Rspamd-Queue-Id: 54F491A0012
-X-Stat-Signature: 9midnsk9qucb7qo1px3tpf5t6ehn5dec
+X-Stat-Signature: 5zg9e4eam5bbgw6hf37qss9h7k9mu8ye
 X-Spam-Status: No, score=-26.7 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=unavailable
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796925152-157120
-X-HE-Meta: U2FsdGVkX1+KIbvfRUkyBcVMJPSUXGyJRN0/TmJN3+PGN3ALduHGACjBTQd4HH7ddSAERUqOvKeQfG998wc7oNvrOcFzBn5sL4fCxu49VSsSfp5TsCMkg1OJCbFe4ZKsf9LEcXMbYT9Hmv4Lf+SQKh6/X0pShhZpyA9EECG4jWn6CmzNOagWtpdSVo+Gd7QE/bRhdQF9KBDJ1DgfwzElrJBC4UKuGGr2AkEyTN0VjjO8Xh1O8/mn0/naoZ/hKgBgPi0OWqqyPFOZ3s549jEg4owitDJcHfyY/6yY+vVrMHH+SnSHoSc7VUZT5rLVAT7zA6pi7YxW8WUOtXnEcEnAOPf2ufBOaAwNvRkuGXD7EQO23GCzLERCgNMm+pYjxAsc7Rrr6XmEp16rNMkT7RZerahhiI8PJ5Z76KRiveiPRuAr9a4U4Ey4gNJpJVOZrYbcJcAqKTDRmdDdwc5jMIqok2OqQ+T8k3iWL0BSVYeWwmSFQ7ul7FZ//CR3nfxvRv+Wneh9mKmbHSV1zupXcw/MluE9OYqCZnMvHtJeTFwrpz09+Pyhk8y0gm8OMOgr4dzOOcQn6Fhx0UrwIoiksd1pfrrmf5/5bNZIhxRPRB5WhA89xYCMKsD0XhjeEWODAy/8nGcj+PjzntO67tq/0THBNYU5BB32Be0Fdv2F8euzNAwzjvfsGhxybSWvwq4tLfKJOclf5+LiMSUxBflLbmGX7GHIffprjpoyX7tmiza4y69iiWoQlACJGdJHSnG8S1oKbLKM/gdXL6qAtpmJSYtZgwEdbfGwo3cjndi++YCryMxlf4niJ+8mYBihI5LBEwMpfQgdv49Umb41NFRLL6rSshp9wmQM7t79SD/lDyw/4wl9jGsOu4wCYcq9r5mF/Gb/lP7a6z3NLw8ibov9dBb2vtkecjc0bCxyFNsuysqbZwPLmgf8sJuzV0b/MIvFDaV8daVzLX1pqsI9W/UuO6S
- 3Toi2m/Q
- IqvFFx2XwhqAoV+fkHGntDJU9hwtSq08JMZ/W0fcyWKyn3xF0he90NyISE3b+IbrJ3jSQSymUfR0WkbbMvJwmMbcb3SpOpVpnPNrV+7rYuGTRBAA3qMnQkpjODT0KNsUj0TXlec39C6wLOFoA27lg1o15YZ4mFt5YSQ2Ym9fZyuwD3ho5TpV5aQH0ezkDOZbE8nTFtpnCWpQSWPEicq8GxumUrpKw5N9Iph+wb2DROWe5cDYCtpZU35yf1COhf+iB7JgEiszzXXwQe9YUg0m2F+3pLYydF26R84ItZaw15f4c6XEa8Egi781pTmTp77TYPIxwUHr+4IGeTRPUxetVANFGXSDI5evYMTZ7/uu7vilUt4LMi9GxjPtcwpYd0ZqjCVTgP+Xx45a4cNsK75nQ/m6UkH1DdgLFed1DnD21BmCz2AYnGwXZeUg/lFEHvuBBWOeG8vcfszG5EeYfOyMxBIre+3U0phiIN/CcsS8bfnhdHBaIXF/cMpB/Uu3Ubjs0HvUQwbO6WGoFB5NbC/gHapZzFOeoUVp3ZtPWN7iqcrM7XNI7dLbZcy18fmw7xAYFI9uu4QS5WV50yjssHxx5imyyRto77GBolhfc6cRJuouWUSC3p5pBefgthXp5VMGsr3GHajEZ4ecPt17w2ggB9QP5B+cv04tuqyoVmgdh2rb7b6rW5hDAIkRt0reCOVrWZJRdfMZO7mcF3JWhtyfA25nfweCrinNGSyzZOH1lxsEmgWAqziPyYD3LOyl4FTgXbWafRi1adhxvczPw8I42SAowqKS9lvHWc2K755sM5k8o+HxPAEqAedflGvA8QFcYXs2/8gfRNl9X1U17L6XsETQ9b6sCZQwmTiurLgWclKXCYb0CJrUakqeOiQ5zJEbE9Hd1+XBVqJZv/wNka0f3cKVwk0hijjxALdVKp9uqH2htTlY6t0rcFxZ8l/JaaBQhqONdWIU9ca1aK6QlHQyYMLTFNcal
- VBjECGwr
+X-HE-Tag: 1796925153-972323
+X-HE-Meta: U2FsdGVkX1+ZXfis5J4WVr4Ut0C1F2OtoPvEHc5DAG1R70/vKSGC/Af5jMTIeZqX7vUxqeSrqiHAmIBDsYNgxFouLWXpcQ1tgGpopJHVuTtBfgeduZWlhzoa3qobszcvyJKEej/ZOZQDJ+UrHKglMv1KdfyWTfVTDJYZwNREFHySeG7TlX94rFyE904rabkjO8tV0UiRZjdyWQ6q0uNjqZvottUi7b+d0G0uaF8KxAQ4fkBE5vTPfT3x2265kZQsP6NTT+oQtVtgQfq7E0scrnpIoz/oWJznsBx6w1ueRr9axOZcs5o2ZKAMDOvpWoQnLtFGaG82YPBdQqwUOtXdONsHnuuY3rXuyffDngoDpPvf8g9Y/bomYGxh8uL0axKDRc7q+wQ3vkYn5Ybp05GBRzGvP0Gp3PXwjwMRQv/qQnCMW5MLF2eepA2gS7Nsp9ALFdi2+GqPdzfFHdR+LKllqi9IWLVZWpjNwd8HD2FRdxQ8lsNiwxnXgqrwJczyuCBYKHX1etL8gpwhaXkey6FaDMFPimeq71dh7C4gmGvf8oMo5DXlbwiTKHCmacoRB88DvO5DfsqqBJcAYTsNYkZi/t6QOrYEsRTJgKxEQOvDLXhWTy1XLWtJKkYAo2IXtttA8eYyKpTUL8HPB9V4tB/9FA7EuKNeIZ4/pIjd3ddCwHKZVETlsiPIhj3gC2r9HJQIpxe8mQild4XZrKQE42OiUttN4tXEpArRi4sArxUKi/puOxAcRu7kB1T0YUuVFQ2IgAq56N4jNvzVExi1FDgAqBNCSnQn2rYFDW4x0oNgtBh5jV5qZJ3p3LiMbZZm0ZXMyWBDmdPSeji1a0nHqjfmqCDg0LJBC2KRaapWAlspxT/SdoC44HB42+LE1jvqBbzLWUb0/SdL6ofJlhfW20LcO1pzOIlueJHs22DmpWwVkV0HrnPYV2o9iIQ4IooWa7kTIQW0pnXlFmzYZaA3qMr
+ uAlBY7od
+ UcygRTQUOVbPthuyu4Oa2F8Wr9hs1IYjkL7xjC1mNtdbS1xQJ/DBclwnlUUyHDVvoaz6kzMPumnFGeX8cRKeugsFdlU0pTW2KhoV627LMQDxXd9BUzDDi0iDIpbR18oJ0mJ++Zw/s2HUtzv+1G6pt6a/tamXQUkeP1ey/NEPquyYFBQu0LTtZZuQTSFMEJu2Ld7V7lNPerAxEeeYebVEkVieFdPfnzauZfUKAaKaMgV7b9XHVKA11hm8KO0/AjzxzslsvOIiLAi8cdPRvEyqeFBuccln3qyeYU/+hpHvuG2qHzaLzLzUjCrpAklbG5+r9/P8l+7zh1JtMyca9NGiNVN3wo73bKosB+Hs9yapbacczn13JwyCtHSIhbBzNHU5wR4Hn5HXA6EB9XCysPrDV/uOen40GFnCSLT7XdgOwdyli7Bo9LlWJKa9sZE1+imqy98UAhNdV/4tZFSLY5kuRMHQw7HE6E+coFK2vnCdJntjUolFo+ATFIpDE3ERw9JxjxN4svGYnLfc/UvuS2wyfFYbt535nZj+3m4fvHGTe4hh/98PCcBdFs6ZozWsXAGlUVT5bFUzaZdOmmb1/YZc6dBIC8UYg3uzAvI4fAn0E0OAE24Mf+/99BqG3yA+tJUDV+nPqHg/4hW1QrORTIpAxHrpoHh8i9rLHyMK5wj0EbEUrkVeWO34J6vmJOcWB93V3tl+G7mAjYrRLRH58e413dBg3kfxRLiPSooJh2nOKbx62Jduvddht7eLFQ2iEd/9krG9g08+Jlsi3O2IkfjlELlUrpuWJsNxh6tdPrFP6r3DTS/ocH3VNT9rdM7h7wlTNyWCzsqfoYYiBX3VEB8dROvhARv2Jsc8rQV2kG1/SWZ1DYM4lfuKmR3r6wK9NAtzTISyPTq8i1dkGwWLRnthF7c7j6nlPNZPvRDtYcFemyAXyMMDE2Bg8vyuXtg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -121,344 +120,125 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When memory is lent to secure world (e.g. via Arm FF-A), fatal CPU
-speculative reads can still occur while it retains a cacheable direct
-mapping. Add zap_direct_map() and restore_direct_map() to allow modules
-to unmap and remap lent memory. To zap the direct map, either the entire
-direct map is at PTE-level (e.g. rodata=on) or the range lies in a
-MEMBLOCK_PTEMAP region (e.g. "lendable-dma-pool").
+When memory is lent to secure world, fatal CPU speculative reads can
+still occur while it retains a cacheable mapping. Use zap_direct_map()
+and restore_direct_map() to unmap pages before lending and restore them
+upon reclaim.
 
-zap_direct_map() guarantees no CPU access from non-secure is possible by
-invalidating the lent memory and the TLB. It also protects against
-hibernation until all pages are accessible again.
+If the architecture cannot modify the direct map globally, a
+lendable-dma-pool reserved-memory node can be used to back those
+allocations.
 
 Signed-off-by: Vincent Donnefort <vdonnefort@google.com>
 ---
- arch/Kconfig               |   5 +
- arch/arm64/Kconfig         |   1 +
- arch/arm64/mm/pageattr.c   | 232 +++++++++++++++++++++++++++++++++++++
- include/linux/set_memory.h |  18 +++
- 4 files changed, 256 insertions(+)
+ drivers/tee/optee/protmem.c | 55 +++++++++++++++++++++++++++++--------
+ 1 file changed, 44 insertions(+), 11 deletions(-)
 
-diff --git a/arch/Kconfig b/arch/Kconfig
-index 1163736de1f9..b466ae33e569 100644
---- a/arch/Kconfig
-+++ b/arch/Kconfig
-@@ -359,6 +359,11 @@ config ARCH_HAS_SET_MEMORY
- config ARCH_HAS_SET_DIRECT_MAP
- 	bool
+diff --git a/drivers/tee/optee/protmem.c b/drivers/tee/optee/protmem.c
+index bf2c678108df..b6f698e25421 100644
+--- a/drivers/tee/optee/protmem.c
++++ b/drivers/tee/optee/protmem.c
+@@ -6,6 +6,7 @@
  
-+# Select if arch provides zap_direct_map() and restore_direct_map()
-+config ARCH_HAS_ZAP_DIRECT_MAP
-+	bool
-+	depends on ARCH_HAS_SET_DIRECT_MAP
-+
- #
- # Select if the architecture provides the arch_dma_set_uncached symbol to
- # either provide an uncached segment alias for a DMA allocation, or
-diff --git a/arch/arm64/Kconfig b/arch/arm64/Kconfig
-index 9b08b2457a55..b551c8d5effa 100644
---- a/arch/arm64/Kconfig
-+++ b/arch/arm64/Kconfig
-@@ -47,6 +47,7 @@ config ARM64
- 	select ARCH_HAS_HW_PTE_YOUNG
- 	select ARCH_HAS_SETUP_DMA_OPS
- 	select ARCH_HAS_SET_DIRECT_MAP
-+	select ARCH_HAS_ZAP_DIRECT_MAP
- 	select ARCH_HAS_SET_MEMORY
- 	select ARCH_HAS_FORCE_DMA_UNENCRYPTED
- 	select ARCH_STACKWALK
-diff --git a/arch/arm64/mm/pageattr.c b/arch/arm64/mm/pageattr.c
-index 07d3dd932459..697e77cbb2bf 100644
---- a/arch/arm64/mm/pageattr.c
-+++ b/arch/arm64/mm/pageattr.c
-@@ -2,11 +2,17 @@
- /*
-  * Copyright (c) 2014, The Linux Foundation. All rights reserved.
-  */
-+#include <linux/atomic.h>
-+#include <linux/bsearch.h>
- #include <linux/kernel.h>
-+#include <linux/memblock.h>
- #include <linux/mm.h>
- #include <linux/module.h>
- #include <linux/mem_encrypt.h>
- #include <linux/sched.h>
+ #include <linux/errno.h>
+ #include <linux/genalloc.h>
 +#include <linux/set_memory.h>
-+#include <linux/slab.h>
-+#include <linux/suspend.h>
- #include <linux/vmalloc.h>
- #include <linux/pagewalk.h>
- 
-@@ -374,6 +380,232 @@ int set_direct_map_default_noflush(struct page *page, unsigned int numpages)
- 	return __set_direct_map_default_noflush(page, numpages);
+ #include <linux/slab.h>
+ #include <linux/string.h>
+ #include <linux/tee_core.h>
+@@ -21,6 +22,7 @@ struct optee_protmem_dyn_pool {
+ 	u_int mem_attr_count;
+ 	refcount_t refcount;
+ 	u32 use_case;
++	bool unmapped;
+ 	struct tee_shm *protmem;
+ 	/* Protects when initializing and tearing down this struct */
+ 	struct mutex mutex;
+@@ -32,6 +34,33 @@ to_protmem_dyn_pool(struct tee_protmem_pool *pool)
+ 	return container_of(pool, struct optee_protmem_dyn_pool, pool);
  }
  
-+#define DIRECT_MAP_ZAP_DISABLED	-1
-+
-+struct ptemap_range {
-+	phys_addr_t start;
-+	phys_addr_t end;
-+};
-+
-+static struct ptemap_range *ptemap_ranges __ro_after_init;
-+static unsigned int nr_ptemap_ranges __ro_after_init;
-+static atomic_t direct_map_zapped;
-+
-+static int ptemap_range_cmp(const void *key, const void *elem)
++static int zap_direct_map_dyn_protmem(struct optee_protmem_dyn_pool *rp)
 +{
-+	const struct ptemap_range *req = key;
-+	const struct ptemap_range *r = elem;
-+
-+	if (req->start < r->start)
-+		return -1;
-+	if (req->start >= r->end)
-+		return 1;
-+	return 0;
-+}
-+
-+static bool is_ptemap_range(struct page *page, unsigned int nr)
-+{
-+	phys_addr_t start = page_to_phys(page);
-+	phys_addr_t end = start + ((phys_addr_t)nr << PAGE_SHIFT);
-+	struct ptemap_range key = { .start = start, .end = end };
-+	const struct ptemap_range *r;
-+
-+	r = bsearch(&key, ptemap_ranges, nr_ptemap_ranges,
-+		    sizeof(*ptemap_ranges), ptemap_range_cmp);
-+	return r && end <= r->end;
-+}
-+
-+/**
-+ * zap_direct_map() - Remove a page range from the kernel direct map
-+ * @page:	First page of the memory region
-+ * @nr:		Number of pages
-+ *
-+ * Cleans and invalidates caches and removes the memory range from the kernel
-+ * direct map to prevent speculative CPU accesses. Must be paired with
-+ * restore_direct_map().
-+ *
-+ * Context: Process context. May sleep.
-+ * Return:
-+ * * 0		- Success.
-+ * * -EINVAL	- Invalid @page or @nr is 0.
-+ * * -ENODEV	- Direct map cannot be modified and no MEMBLOCK_PTEMAP regions.
-+ * * -EFAULT	- MEMBLOCK_PTEMAP regions exist, but [@page, @page + @nr) is
-+ *		  outside them.
-+ * * -EBUSY	- Direct map zapping is temporarily disabled (hibernation).
-+ */
-+int zap_direct_map(struct page *page, unsigned int nr)
-+{
-+	unsigned long start, end;
-+	bool in_ptemap;
 +	int ret;
 +
-+	might_sleep();
-+
-+	if (!page || !nr)
-+		return -EINVAL;
-+
-+	in_ptemap = is_ptemap_range(page, nr);
-+	if (!in_ptemap && !can_set_direct_map())
-+		return nr_ptemap_ranges ? -EFAULT : -ENODEV;
-+
-+	/* Provides full ordering */
-+	if (!atomic_add_unless(&direct_map_zapped, 1, DIRECT_MAP_ZAP_DISABLED))
-+		return -EBUSY;
-+
-+	start = (unsigned long)page_address(page);
-+	end = start + ((unsigned long)nr << PAGE_SHIFT);
-+
-+	/* Flush any lazy vmap TLB aliases left from a previous use */
-+	vm_unmap_aliases();
-+
-+	dcache_clean_inval_poc(start, end);
-+
-+	if (in_ptemap)
-+		ret = __set_direct_map_invalid_noflush(page, nr);
-+	else
-+		ret = set_direct_map_invalid_noflush(page, nr);
-+
-+	if (ret) {
-+		atomic_dec(&direct_map_zapped);
++	ret = zap_direct_map(phys_to_page(rp->protmem->paddr),
++			     rp->protmem->size >> PAGE_SHIFT);
++	if (ret && ret != -ENODEV)
 +		return ret;
-+	}
 +
-+	flush_tlb_kernel_range(start, end);
-+
-+	return 0;
-+}
-+EXPORT_SYMBOL_GPL(zap_direct_map);
-+
-+/**
-+ * restore_direct_map() - Restore a zapped page range in the direct map
-+ * @page:	First page of the memory region
-+ * @nr:		Number of pages
-+ *
-+ * Restores the default kernel direct mapping and invalidates caches for a range
-+ * previously zapped with zap_direct_map().
-+ *
-+ * Context: Any context.
-+ */
-+void restore_direct_map(struct page *page, unsigned int nr)
-+{
-+	unsigned long start, end;
-+
-+	if (WARN_ON_ONCE(!page || !nr))
-+		return;
-+
-+	if (WARN_ON_ONCE(!is_ptemap_range(page, nr) && !can_set_direct_map()))
-+		return;
-+
-+	if (WARN_ON_ONCE(__set_direct_map_default_noflush(page, nr)))
-+		return;
-+
-+	start = (unsigned long)page_address(page);
-+	end = start + ((unsigned long)nr << PAGE_SHIFT);
-+
-+	/*
-+	 * In zap_direct_map(), between dcache_clean_inval_poc() and the TLBI,
-+	 * CPUs still have valid cacheable mappings and can speculatively
-+	 * allocate clean cache lines. Invalidate them before the memory is
-+	 * reused.
-+	 */
-+	dcache_inval_poc(start, end);
-+
-+	WARN_ON_ONCE(atomic_dec_return_release(&direct_map_zapped) < 0);
-+}
-+EXPORT_SYMBOL_GPL(restore_direct_map);
-+
-+static int direct_map_pm_notify(struct notifier_block *nb,
-+				unsigned long mode, void *data)
-+{
-+	/* Prevent hibernation while unmapped pages may be inaccessible */
-+	switch (mode) {
-+	case PM_HIBERNATION_PREPARE:
-+	case PM_RESTORE_PREPARE:
-+		if (atomic_cmpxchg_acquire(&direct_map_zapped, 0,
-+					   DIRECT_MAP_ZAP_DISABLED))
-+			return notifier_from_errno(-EBUSY);
-+		break;
-+	case PM_POST_HIBERNATION:
-+	case PM_POST_RESTORE:
-+		atomic_cmpxchg(&direct_map_zapped, DIRECT_MAP_ZAP_DISABLED, 0);
-+		break;
-+	}
-+
-+	return NOTIFY_DONE;
-+}
-+
-+static struct notifier_block direct_map_pm_nb = {
-+	.notifier_call	= direct_map_pm_notify,
-+};
-+
-+static int __init zap_direct_map_init_ranges(void)
-+{
-+	struct memblock_region *r;
-+	unsigned int nr = 0;
-+
-+	for_each_mem_region(r) {
-+		if (memblock_is_ptemap(r))
-+			nr++;
-+	}
-+
-+	if (!nr)
-+		return 0;
-+
-+	ptemap_ranges = kzalloc_objs(*ptemap_ranges, nr);
-+	if (!ptemap_ranges)
-+		return -ENOMEM;
-+
-+	for_each_mem_region(r) {
-+		phys_addr_t start, end;
-+
-+		if (!memblock_is_ptemap(r))
-+			continue;
-+
-+		start = PAGE_ALIGN(r->base);
-+		end = PAGE_ALIGN_DOWN(r->base + r->size);
-+		if (start >= end)
-+			continue;
-+
-+		if (!direct_map_is_ptemap(phys_to_page(start),
-+					  (end - start) >> PAGE_SHIFT)) {
-+			pr_warn("direct_map: ignoring %pa..%pa: not PTE-mapped\n",
-+				&start, &end);
-+			continue;
-+		}
-+
-+		if (nr_ptemap_ranges &&
-+		    ptemap_ranges[nr_ptemap_ranges - 1].end == start) {
-+			ptemap_ranges[nr_ptemap_ranges - 1].end = end;
-+		} else {
-+			ptemap_ranges[nr_ptemap_ranges].start = start;
-+			ptemap_ranges[nr_ptemap_ranges].end = end;
-+			nr_ptemap_ranges++;
-+		}
-+	}
-+
-+	if (!nr_ptemap_ranges) {
-+		kfree(ptemap_ranges);
-+		ptemap_ranges = NULL;
-+	}
++	rp->unmapped = !ret;
 +
 +	return 0;
 +}
 +
-+static int __init zap_direct_map_init(void)
++static void restore_direct_map_dyn_protmem(struct optee_protmem_dyn_pool *rp)
 +{
-+	int ret;
++	if (WARN_ON(!rp->protmem))
++		return;
 +
-+	ret = zap_direct_map_init_ranges();
-+	if (ret)
-+		pr_warn("direct_map: failed to initialize PTEMAP ranges: %d\n",
-+			ret);
++	if (!rp->unmapped)
++		return;
 +
-+	register_pm_notifier(&direct_map_pm_nb);
-+
-+	return 0;
++	restore_direct_map(phys_to_page(rp->protmem->paddr),
++			   rp->protmem->size >> PAGE_SHIFT);
++	rp->unmapped = false;
 +}
-+early_initcall(zap_direct_map_init);
 +
- int __set_memory_enc_dec(unsigned long addr, int numpages, bool encrypt)
+ static int init_dyn_protmem(struct optee_protmem_dyn_pool *rp)
  {
- 	unsigned long set_prot = 0, clear_prot = 0;
-diff --git a/include/linux/set_memory.h b/include/linux/set_memory.h
-index 27c32fbabfec..202d90115864 100644
---- a/include/linux/set_memory.h
-+++ b/include/linux/set_memory.h
-@@ -5,6 +5,10 @@
- #ifndef _LINUX_SET_MEMORY_H_
- #define _LINUX_SET_MEMORY_H_
+ 	int rc;
+@@ -42,19 +71,15 @@ static int init_dyn_protmem(struct optee_protmem_dyn_pool *rp)
+ 		goto err_null_protmem;
+ 	}
  
-+#include <linux/errno.h>
+-	/*
+-	 * TODO unmap the memory range since the physical memory will
+-	 * become inaccesible after the lend_protmem() call.
+-	 *
+-	 * If the platform supports a hypervisor at EL2, it will unmap the
+-	 * intermediate physical memory for us and stop cache pre-fetch of
+-	 * the memory.
+-	 */
++	rc = zap_direct_map_dyn_protmem(rp);
++	if (rc)
++		goto err_put_shm;
 +
-+struct page;
-+
- /**
-  * DOC: Kernel page table permissions
-  *
-@@ -164,6 +168,20 @@ static inline bool can_set_direct_map(void)
- #endif
- #endif /* CONFIG_ARCH_HAS_SET_DIRECT_MAP */
+ 	rc = rp->optee->ops->lend_protmem(rp->optee, rp->protmem,
+ 					  rp->mem_attrs,
+ 					  rp->mem_attr_count, rp->use_case);
+ 	if (rc)
+-		goto err_put_shm;
++		goto err_restore_direct_map;
+ 	rp->protmem->flags |= TEE_SHM_DYNAMIC;
  
-+#ifdef CONFIG_ARCH_HAS_ZAP_DIRECT_MAP
-+int zap_direct_map(struct page *page, unsigned int nr);
-+void restore_direct_map(struct page *page, unsigned int nr);
-+#else
-+static inline int zap_direct_map(struct page *page, unsigned int nr)
-+{
-+	return -ENODEV;
-+}
-+
-+static inline void restore_direct_map(struct page *page, unsigned int nr)
-+{
-+}
-+#endif /* CONFIG_ARCH_HAS_ZAP_DIRECT_MAP */
-+
- #ifdef CONFIG_X86_64
- int set_mce_nospec(unsigned long pfn);
- int clear_mce_nospec(unsigned long pfn);
+ 	rp->gen_pool = gen_pool_create(PAGE_SHIFT, -1);
+@@ -75,7 +100,12 @@ static int init_dyn_protmem(struct optee_protmem_dyn_pool *rp)
+ 	gen_pool_destroy(rp->gen_pool);
+ 	rp->gen_pool = NULL;
+ err_reclaim:
+-	rp->optee->ops->reclaim_protmem(rp->optee, rp->protmem);
++	if (rp->optee->ops->reclaim_protmem(rp->optee, rp->protmem)) {
++		rp->unmapped = false;
++		goto err_put_shm;
++	}
++err_restore_direct_map:
++	restore_direct_map_dyn_protmem(rp);
+ err_put_shm:
+ 	tee_shm_put(rp->protmem);
+ err_null_protmem:
+@@ -111,7 +141,10 @@ static void release_dyn_protmem(struct optee_protmem_dyn_pool *rp)
+ 	gen_pool_destroy(rp->gen_pool);
+ 	rp->gen_pool = NULL;
+ 
+-	rp->optee->ops->reclaim_protmem(rp->optee, rp->protmem);
++	if (!rp->optee->ops->reclaim_protmem(rp->optee, rp->protmem))
++		restore_direct_map_dyn_protmem(rp);
++	else
++		rp->unmapped = false;
+ 	rp->protmem->flags &= ~TEE_SHM_DYNAMIC;
+ 
+ 	WARN(refcount_read(&rp->protmem->refcount) != 1, "Unexpected refcount");
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
