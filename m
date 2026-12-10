@@ -1,151 +1,148 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B61A5606A32D
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 11:48:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4C369606A68B
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 11:50:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gSfkbFnN
+	dkim=pass (2048-bit key) header.d=scylladb.com header.i=@scylladb.com header.a=rsa-sha256 header.s=google header.b=pYMaejdn
 Received: by kanga.kvack.org (Postfix)
-	id CCBA56B07AC; Thu, 10 Dec 2026 06:48:05 -0500 (EST)
+	id 72A4C6B07A0; Thu, 10 Dec 2026 06:50:06 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id CA2E46B07AD; Thu, 10 Dec 2026 06:48:05 -0500 (EST)
+	id 701956B07A2; Thu, 10 Dec 2026 06:50:06 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id BB94C6B07AE; Thu, 10 Dec 2026 06:48:05 -0500 (EST)
+	id 617F56B07AD; Thu, 10 Dec 2026 06:50:06 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 945936B07AC
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 06:48:05 -0500 (EST)
-Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 2A7CB1606C3
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 11:48:05 +0000 (UTC)
-X-FDA: 85527899730.30.306E8E8
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf17.hostedemail.com (Postfix) with ESMTP id 6541140007
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 11:48:03 +0000 (UTC)
-Authentication-Results: imf17.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=gSfkbFnN;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf17.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796903283;
-	b=tl5HYpteTzYBPqwssBjiv4/SZnOEsMO5LH9AlMUL/+QmugNMaOlO2Ps87ogDelGPnS6cBu
-	0EzXq7Zm8CyHOwbUXSziRkkIDN9VCBmnhSCUNoVpCkyGSFOLJ6U2gRlnc7/FODsLaL/EGu
-	IhuvfR8q9Aio+xsKKYU35ooOXLs2Tyk=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796903283;
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 3DAD46B07A0
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 06:50:06 -0500 (EST)
+Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id C1BE01A0679
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 11:50:05 +0000 (UTC)
+X-FDA: 85527904770.16.693EFF1
+Received: from mail-vs1-f45.google.com (mail-vs1-f45.google.com [209.85.217.45])
+	by imf12.hostedemail.com (Postfix) with ESMTP id C960140009
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 11:50:03 +0000 (UTC)
+Authentication-Results: imf12.hostedemail.com;
+	dkim=pass header.d=scylladb.com header.s=google header.b=pYMaejdn;
+	dmarc=pass (policy=reject) header.from=scylladb.com;
+	spf=pass (imf12.hostedemail.com: domain of avi@scylladb.com designates 209.85.217.45 as permitted sender) smtp.mailfrom=avi@scylladb.com;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1796903404;
+	b=eiK9tW0SM0LYsXsaPaDycqAJlozusJpIu8nTP+N67mluAD/Lh78mSVt4Tq/xeEdtmVUxfo
+	WENacvHOARSe5KzWfGJoEdK5Lb66YalfSRWfB5NHcAN+1HPeEOTgbENDIKLvEPCFk0wOnx
+	NQNJnCcrUeTbip+nlBAwO1K/O9gWOQI=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796903404;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=LxTIzMqxxRXVSnddRa1yyC5DhC6CNGcKczS0tIi2NaQ=;
-	b=C9+7lck4V1KTZFna5rlWYbYAC+lBV4oCG28Ranz7YUR7GGHKFRZ9NkrIuSOng91ESuYFPW
-	yQGdua/bkIYgJCVnRWZE7ov0ELic7rF80s9sp9TwiXNNaH32fvICihDtCnZ82pnAs2VJ2a
-	0JQGtAWEiiBG1dvJ4JRwVFSoJozG1ao=
-ARC-Authentication-Results: i=1;
-	imf17.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=gSfkbFnN;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf17.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 083C862283;
-	Thu, 10 Dec 2026 11:48:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CB031F00A11;
-	Thu, 10 Dec 2026 11:47:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796903282;
-	bh=LxTIzMqxxRXVSnddRa1yyC5DhC6CNGcKczS0tIi2NaQ=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=gSfkbFnNTODoCx2bIB+0+gyNyWHegclUySyUL5pNYgurWTbulwY8FfY2lC6nNookw
-	 0ypweZYQeJYLH+GTYneOpLcZrhplZ1hCcxGQ7ZEfVFD3aeCMq0feXhOTyp0PKyKDu/
-	 jRwHj7KegwjdbwNRsFVbwdXMIdoRdVP01ceB0OKWmKkqhsGkZPQcnb/7hckwbQfGtx
-	 +eFkJP3VhauOQjbplde4xJeU4DFhFTs/oveTkrodjKPGqIXPbpNNkD38uQkcvKy6vq
-	 XcJ52zKTTBg/6ZwcJp2SIUt8t1pJm2y7D/RxS+HYL3WbHcYXbBPZ7i/iGpGyVFsYKM
-	 qp7uy5gNJ5t1w==
-Message-ID: <86ae535a-8930-4327-81c8-959280458a78@kernel.org>
-Date: Thu, 10 Dec 2026 12:47:51 +0100
+	bh=v+UL2VklzEdHIgLUQwOV/jOYsTM/QsS1rlBshp9qPqE=;
+	b=JooIJ4+RhZtHt0LOkQf945qwtjij6LMw7zqt+O54Q59SlyPi0veQywsEOTDzemDDCJcMxa
+	XVOqPgI8tXzc/9ViIIrTqXQ5MkkmfJMtjIU7X2VsCTw5ItzlVLnmZ2dr/Z1TEmPPF6+elc
+	mRMcZRxg3WAMKOuUPRxzaoA4QVdX8ZQ=
+ARC-Authentication-Results: i=2;
+	imf12.hostedemail.com;
+	dkim=pass header.d=scylladb.com header.s=google header.b=pYMaejdn;
+	dmarc=pass (policy=reject) header.from=scylladb.com;
+	spf=pass (imf12.hostedemail.com: domain of avi@scylladb.com designates 209.85.217.45 as permitted sender) smtp.mailfrom=avi@scylladb.com;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+Received: by mail-vs1-f45.google.com with SMTP id ada2fe7eead31-7cc53938a8fso379758137.2
+        for <linux-mm@kvack.org>; Thu, 10 Dec 2026 03:50:03 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796903403; cv=none;
+        d=google.com; s=arc-20260327;
+        b=jW8AdKCczwwqkkP7JqSH2UGBwlTJhk3ZTZv+kf4pQtUehpRFq+soGGO5fKRukKoqvS
+         INQ1Xsa1xp8loQFuL2uvYgkHXAji70sm8Gzk3qo3Lsjv2ql9pETX4yfsXTQXUByXFNlw
+         r199hhh5c+w0v9xdFT0Y4GgEIlgwX1ElpEv7lgcCN775SxsGkRTuUFQ2AgGpdoYw6VsT
+         zAbxPYX4zQhsgKXdeguR8SsZoQTKpOI4UVogqs2qiM0vTaKS7ksQAkmO5c9HuVe2Mwcb
+         Pvz7sr6nq0ddfv76vd1BdJeDHpo9RpdTs6HCXJR5jMPGl8r2hRWFHPB+ygdEuCZ1IXRe
+         6nDA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=v+UL2VklzEdHIgLUQwOV/jOYsTM/QsS1rlBshp9qPqE=;
+        fh=5DuGZ7g692HqDkNsQbW6eVo5xI4pk1eIjsx+dNdvFgQ=;
+        b=WLX6XooYSsOfA72/AERuA4ZStR8XtLFSNT8mHAx/Cc30y+H5vdqFVcucpzjDEFCrJQ
+         OXV7Fxm3DuTKkM7rx2xo66PPIgF5sHE6im+9xzxPo3Hckelu+vNiTLkmYleuYWBMfXk0
+         iSpqp24KIWE0PUGLGuRrRuSSMEkIM989xp0jfePcemgxMRXjR0PJrXJdiLNXyUIu6I5R
+         rq4M+cO9s8l2V9Kiqjc8Qf9KxCNf7bDadZTG5I1rKQWJo7w3+xRWnOp1MBBtEU2buqT0
+         Z03FlQYoLFFetlqTdfTzdq3hr+Qs9s5MmAdIihSI0fLCjPaRkFRzHegPFYFlJ0vlFbGF
+         b0LQ==;
+        darn=kvack.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=scylladb.com; s=google; t=1796903403; x=1797508203; darn=kvack.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=v+UL2VklzEdHIgLUQwOV/jOYsTM/QsS1rlBshp9qPqE=;
+        b=pYMaejdnWLEwHKe1pATxRciGfTRLA1FhKRLd3dyQrbd4iWbL2P6Saf35qgwGHUwCAM
+         tOL83jsxB43GhD3LY9B/DX3YHvWQG9hKRW+zDNLK4jRF4BYEXTRZxOtRLL0aowbry0oc
+         mCOlWE7lb/IXKskKNZ9UKMQWMGPzYl/ZZptWRJxbdHl70JkZQNQKWwdKGYB9193tWRF+
+         sKWSVvO500Yv3ogIxbqDh3h9h0tzHPQhyEmde4Mo977NFqqGBsyLpRJtpAq1lANSmM7R
+         W+GeAI/zzy5VRImQOfj482XWVfe+SEN2resjw2CvljOERAWQx0SB1fQILGFsG5rR8aR4
+         QcUw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796903403; x=1797508203;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=v+UL2VklzEdHIgLUQwOV/jOYsTM/QsS1rlBshp9qPqE=;
+        b=Ja1s/qd44jDF7s9ccoF2xDhWKpb6iu1joWlhVaQI3T3OjKD/q2W5J/+kkUCiNmqzy2
+         /q8KWgGJsfurqcaxsjVpu/37XQ6qcXqq7YrTsdR59DP2lF2ZBre5p0xujA8T3HVXr0QH
+         wsj+st0R3JqK7eCJsfxtwIRcHKxBu1+CHg61y87YTxHW1MIDAEM3VFcr9oOrfvEjKboU
+         jOKYFCXDXdrY8m7o6erHmiHXJExxYRDbn6KLBTfxwfPB77ylBApKyEzRM8QhZjpsF+DF
+         St8ZLfPGjUKTG890X1twqyaWv96vtG68FYdRPr/QCEdiJnhqHtQc6xoigSJ8dEpUXg+s
+         5Xsw==
+X-Gm-Message-State: AB4q+uF1N3DNl3sLLA9kR9ubwzfQQEz0iP8DJFu/rUijSCt2vnaQOojh
+	F8ekc6U8jzaxtNc+uV5owE43FGqBAUmfJXOYnMIhjg7l/Kpp1gDFIwzt0rZkQdmiF5MhGFRBpzs
+	SoaNicngI9pGohLsILOwARj+GLHH7SGFPAN+LPfnJRQz9KwKilr9X
+X-Gm-Gg: AZFdTZfs7CynYM8iSMqohVeLqeOWpstAcu9mEPmrScvVTEFtiTR4Cdx/366H9ee7MBh
+	i8UbsS7pB2xUM0gRyfcQI4rzaOkkd9HjjOzgYHHDQ3jjJwUuqLw6yOowMcfGcufbQdn7EehOxTT
+	40Ihi3QZPn1MicHgIgJKmCE22/464RWJELdKO/MiYCD5usK6mdAeOo1ojyc+lesdKPekbDjjmlc
+	mQxCoaSUvQb3t4yEs4z6aQUV7cVLZFINGczo+eykKsd/wK7XmhCvjBfjqmGUzC4FeF7Uu0KmBJ4
+	unSh3wsxpOTA0Mnkp/a0Fmu2raJXMLbjqozKdgLxFabHT1MgPfhRc7A96cHEoN2CfKv9N3y4U93
+	DImClDyU6NlBbq29hq7B+eHFOMh+GcaTMZoijCxxeb3Pyu/i/crnCmPn+XWXxEReyTtPoVzjbDT
+	D/wB2xu5dAJQ==
+X-Received: by 2002:a05:6102:32d2:b0:7db:2cf2:cf07 with SMTP id
+ ada2fe7eead31-7db4902c82amr3247063137.37.1796903402488; Thu, 10 Dec 2026
+ 03:50:02 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 2/3] mm/page_alloc: only free healthy pages in
- high-order folio
-To: Jiaqi Yan <jiaqiyan@google.com>, Miaohe Lin <linmiaohe@huawei.com>
-Cc: osalvador@kernel.org, ljs@kernel.org, ziy@nvidia.com,
- willy@infradead.org, osalvador@suse.de, jackmanb@google.com,
- hannes@cmpxchg.org, nao.horiguchi@gmail.com, william.roche@oracle.com,
- tony.luck@intel.com, wangkefeng.wang@huawei.com, jane.chu@oracle.com,
- akpm@linux-foundation.org, muchun.song@linux.dev, liam@infradead.org,
- rientjes@google.com, duenwen@google.com, jthoughton@google.com,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org, vbabka@suse.cz,
- rppt@kernel.org, shuah@kernel.org, surenb@google.com, mhocko@suse.com,
- boudewijn@delta-utec.com, Vlastimil Babka <vbabka@kernel.org>,
- Harry Yoo <harry@kernel.org>
-References: <20261110053331.2708996-1-jiaqiyan@google.com>
- <20261110053331.2708996-3-jiaqiyan@google.com>
- <ac843d8d-4415-85f3-6832-e3faf5cfd04f@huawei.com>
- <CACw3F51CU9XQDfUkdiOnb0OOMaQ=c=3vdrOBbAGipHdXmG0SUw@mail.gmail.com>
- <c6350a5e-29ab-602e-95e4-30063198d9ac@huawei.com>
- <CACw3F531bLgkWSDA69jLAd+cM++G+e88Y5MSWYZtC8-yOfvWwA@mail.gmail.com>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <CACw3F531bLgkWSDA69jLAd+cM++G+e88Y5MSWYZtC8-yOfvWwA@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+References: <20261210-kho-runtime-disable-v3-0-8ea70b1b94a6@scylladb.com> <axqQpqETfz0db_qO@kernel.org>
+In-Reply-To: <axqQpqETfz0db_qO@kernel.org>
+From: Avi Kivity <avi@scylladb.com>
+Date: Thu, 10 Dec 2026 13:49:51 +0200
+X-Gm-Features: Aa3M54p3KWAdgkR2CjxDFp9rvkQ5NKV9iewijG3h6_mZkTNe9TB3fgXvq2_VbnI
+Message-ID: <CAF950WJk0_qx8NOVmMzcGeP9K8Rtnhw03JOg=fJqaa-G4_1Nyw@mail.gmail.com>
+Subject: Re: [PATCH v3 0/2] kho: allow disabling at runtime
+To: Mike Rapoport <rppt@kernel.org>
+Cc: linux-mm@kvack.org, kexec@lists.infradead.org, 
+	Alexander Graf <graf@amazon.com>, Pratyush Yadav <pratyush@kernel.org>, 
+	Pasha Tatashin <pasha.tatashin@soleen.com>, Andrew Morton <akpm@linux-foundation.org>, 
+	Vlastimil Babka <vbabka@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
+	Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, Pasha Tatashin <tatashin@kernel.org>, 
+	David Hildenbrand <david@kernel.org>, Oscar Salvador <osalvador@suse.de>, linux-cxl@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Spam-Status: No, score=-8.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: 5szk8kni4fwc4g6jkk9y6xcdz794bq53
-X-Rspamd-Queue-Id: 6541140007
-X-HE-Tag: 1796903283-867888
-X-HE-Meta: U2FsdGVkX19d/2C2mLxNs3PZvRmzhq8+TOsGH8fvaTxcfLksjZsWIA2kPvUyiE1EmVHQ67mII98jnIPgNr+xX7q+tXrkgsprNl2PSYla6Xpr3n0Xe0h44/DZA37RHxL/dMCNxwUzLfN8tDPZbJkD12LGShcxf6EG8+mEkc+tOd7kDbqTZbeeU0rrLsNz7MdAr1AQ/slNqeIv8KPiZwakX+n03zZrMf9oIlj70OS2rhvND86H7z/ixGaP8t2ehatv4B4h10J5uFlkg6LjfIewNZmcywkjdQsc9lsknM62mvcd4exBxWjU/oHMIrZfk4bdzQ7vQ+R4DqIGUzTyJlY3iymaa3DT4ERMEqPal+6PEXGPUxhJJb8ByQhmhy0EyYnNu/qMu/caL5tc028TCqQNhnhBAqIZOpYB4XcZZsmtmVTS5URyv5bzpNWv2Dxuq2N3W0mZNenps+g3bFkUoRGJO1ck7BIFaYh74mmbY+DFpSprbyRAaCOz0/umyL1xb/7n1RIErkiiSdkdMJw8yUWBP41kCCrPVAH1Rzdp2qKJX2wDHfZ7KRd3NKYB5HHvldcUsy+t1i7VVV1qsY4znCY5Cv0jq5/T61XKD3eL59C6PV0AQhcKSSeLJpZOa1l1lpvlrYb8z2RxxePUgokVZimKZLhVs7O+S+Ro46+3uhszRMZ2+0oDm+b/sO6v7tT+D7DcBmnZvmtqV/iUheF3iFuLjmHPguwcJutPVxxLU9zVp8Am7gSmoicqfeFHgdoH6ga4hKlvdCRPrPl6ew+7K8kor96uLqUBfWGSWl/NWU/Gemyh/tXFf6Ef8qnU3YztbbhgO7bCZbjt0C8MGCGWrKS4eQih2/LlouWZrdYlq5xj9DQmK9ziyoO8SWlsMmGLx8ctTE0GeKVkJsSkc5QfqpC5fYU/sD42O+rMvYcVVJ6hqwRGms446VMLoTJSLyoqLLtdI2oZq9+F1R1tB8o5bj0
- JiK5C/mM
- C5WrtTxLqF6LornmIj0WCeBLV/jYlPhylk27qWjBMo5Zf1qm9INLlZGU0kjpoRkjhJ0evKtbBsX37DsAokg2zDLOyTqQLEQ2LWUscyzYtU0WHXKZct4djIuhajqOLTta2jjOoPPfKFjTlvhAuF7ICCquKRFoaSf+vBI75+i0NP2VJTugdz1UaobpOLIZ+MeW6Kc0A2bYeF6T9d4d6DzdMK69y4RcvvQCEylR5DFuT8NdjKxzHpAIE+VOdo04JQxLdvhIDLZKt3vKpKBWzj1m9gISQlXHEyNIHNU8feSBxmg3HiyhKKrbr2W+YNbBjPmUnzQ8lJ3s/4AB+tzdH4TP3dMupPIbStlbXcDxl+q3ap7yET1fyjkN4cTbdPI1mtprlQUkLEeFFdnQ4Z6triktbg1h7OElftt4jpMh8HXQBQNVEUZ2y2c7R3Z+b1pcHxxLr1YjnyfOePa0gH06F5k9ML9989+ltdf/52zigkae5JLvtu4JSA4DqPr9cW2/TYeFJuwE0HMCmBKMgvPvoktOGC9eZhGP3hPdkDHztY/d/Lh9GnpQfXfAQ2i4vWtbEv6DaGO5mb+OltLHHmAn2ofZpk0sTAn7hO0tWnOzTnICiCnTS7JqgsomV+vIBUCPctkhpi14Wu1EOi48xtcD939sgWAZ7umVZegZxJeuVhEft37KKmOVby5oxtup0CAtYEaabAhr+21MrCR3B1O0=
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-Stat-Signature: gg3z7s9twttqn6eakrdt1u3ugqdyd4qw
+X-Rspamd-Queue-Id: C960140009
+X-HE-Tag: 1796903403-505727
+X-HE-Meta: U2FsdGVkX1+T5TDZ85Mu7lwJMiPdMvkCpo+qdZEmsWDZh97wCdpq2Dug9LYvbEiC5Y9r0+xhQxRCSJdH8iksymI7fS8ISxmwiApBb4Av8oyKt4tdLBOuInV42NGet0arwgJgM4DnIZwgF94mOoKesZSgre1IZ/uHbxWT1Rwo4Y1ziJB4jA6Yuaa2XVxl+ltQ4BFXwZmu3+XBrCx+1zbA0jmgf4kNViHNBad45AksJ7+IZxJAwU6n3y0mKghdUMEPPacOP7XJrYk/xzLTvIwCKbEHomRTQc7LBJc0GJDonVzMxaoFwjVDiZXvi3vTZa6pcu0yQrBlbpBymOWPrW1klsw1NChDD6TfPGrWNieCXT+V3gyGmUzYIIiKLqjc+hfq+4C6+LTAJAK6g4nTC+sL+m4rGMZrPZOi3pgIsJ+BKc9LZYe6nKC42oH0G72QtBUdCDWmrrynpD+5Em70UOau9RrAjyEJEqxDh7PnETzLMkJNUumrKZdWvrhqgqvOEqtL3v0Y6uJjKR+QZ6X/CTz81dFtYX6eSi0jeorgNqGWkQ2BVj5R49qwjDeLAQyFfAUS1yu1YTRPJ+sLTpy4EkY92zlCeEczHXjVW9ARc0h9+OYWX9Gv0sF3e6K63egSj0pOpgi2wwypporsmYyuMqW0lk8fWosf99dkBdLJ/gQAguPrme8pPX1x/9/QxD50nUcvFJRu/J5TkWwyhwZrV7O1yLalwQfYVeytkfU26J7te3gyk31MvgpzoLfa0+GpSNuBsZQjCrEzivtWzNiI5iyyg0qRp1+jzeqbN3R0YXlpLxZppFrvvR8tQfRqug2Hgeyy+/zXbYF8kAKuAdFGl9GHfsMIyvjEWZ7uAvLEVtHTMEQEGliuLHnTGeCI5KFtvGN/LrWv2TXP8duBFCyznKW4y2x6fs4itBX6Yx4za10/hVetC965rtgNjWC90KOOxzKkUFYd9f2t2URsAb/CsRo
+ QnfQUTTx
+ fTwAPsHxbeMhtna6Wml8G01ytySLR8jfsvmtlhwCwNI0QAxkpXwyY2RWRlGKocLPh4qu25bCw7EcuEcO2KKRU7XNKDpt49IJ8w7h/ydEgwwVGq9pGnUCqXN9q5t4qD1+9sMYOb+GF8ftGS+sxLnjv+qGr0IlBTYpVs8dnYjKz0JIpZ8VnUTi0B3HkUwqFlfEJWCs3S5rvjqR2A9FmWir+IlJ1ZP9MUGVLmoRp52FxyXu/AFqlvV9KQxMWOC4SayMVRj19nsc8Dx/4eO+M+hcj4C6WmFK53j5D5OkSS75KfhT3d9eN2iInVqAjRSHCyS6FkLneVPl7of3MgiNW6iszeEPfY+vzl757Zfsl0iy9vQecNllEfcFm8R0g6DhuCaM2JL9Xob72jj9ey7cpDuHkVKuw77gJR/TpIlFC8xLAP1YPkXUCBCsHMe9MP+qF9AIm5QAlHCy9iFJrGKudIqOZKFVSr5ZFoRCJITezhAMsI7bF5UpE67kbdD9uCsKGWl7U8Xp22F1agZuijqjSz6lKQJnEUs2Wv0CYsHDr4QirfvHLeU8=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -154,95 +151,31 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/5/26 02:26, Jiaqi Yan wrote:
-> On Wed, Dec 2, 2026 at 1:19 AM Miaohe Lin <linmiaohe@huawei.com> wrote:
->>
->> On 2026/12/1 6:39, Jiaqi Yan wrote:
->>>
->>> Thanks for your review, Miaohe!
->>>
->>>
->>> Ah I think "dissolve" is ambiguous and confusing here. For
->>> raw_hwp_unreliable folio, dissolve_free_hugetlb_folio() does return 0
->>> and deemed "success"; however, nothing went to buddy due to
->>> raw_hwp_unreliable. How about I say: "the folio has left the HugeTLB
->>> pool but the page is not isolated."
->>
->> Makes sense to me. However, this does not always hold: when hugetlb_vmemmap_restore_folio() fails,
->> the raw_hwp_unreliable hugetlb page is added back to the hugetlb pool.
->>
->>>
->>> BTW, I am working on a change to free_huge_folio(), which can remove
->>> __hugepage_handle_poison() entirely. See
->>> https://lore.kernel.org/linux-mm/CACw3F53Q-h0jHH_JChMqojp6R_Zwx4DuD_Mte3Ve5CWc=01Z8A@mail.gmail.com.
->>
->> Sounds like a good change. Thanks for your work.
->>
->>>
->>>
->>>
->>> Yes, that is expected and safe: the whole folio is leaked if any bad
->>> check fails; neither healthy nor HWPoison page reaches buddy.
->>
->> For order == 0 folios, HWPoison is checked and delt before free_page_is_bad. But for order > 0 folios,
->> check order reversed. Won't this lead to divergent behavior?
->>
->>>
->>>
->>> Yes, free_has_hwpoisoned() can handle a 0-order page. I can do this in
->>> a separate commit, not folded into this commit, because once we leave
->>> free_has_hwpoisoned() to handle the 0-order page, its end state will
->>> be refcount==1 and HWPoisonTakenOff. This is a behavior change from
->>> today's: refcount==0 and no HWPoisonTakenOff.
->>>
->>> The end state matters to unpoison_memory(). Today unpoison_memory()
->>> only calls folio_test_clear_hwpoison() as the page's refcount is 0. So
->>> after unpoison the page is not freed to buddy. In comparison I think
->>> the new end state is better: after handled by free_has_hwpoisoned(),
->>> __get_unpoison_page() sees PageHWPoisonTakenOff so unpoison_memory()
->>> calls put_page_back_buddy() to free it to buddy.
->>
->> This sounds like a reasonable adjustment. :)
->>
->>>
->>>
->>> Yes, we can take the block out of "if (next != end_pfn)" and remove
->>> "if (next == end_pfn) break" too.
->>>
->>> One thing I want to add: unpoison_memory() on a page whose refcount is
->>> 0 (its ghp == 0 path) does TestClearPageHWPoison() without any lock
->>> the free path holds. If that races with the free, the scan runs to
->>> end_pfn. So I'd like to make it visible by:
->>>
->>>     if (WARN_ON_ONCE(next == end_pfn))
->>>         break;
->>
->> That reminds me of a scenario. Is below race possible?
->>
->> unpoison_memory            free_has_hwpoisoned
->>  get_hwpoison_page          PageHWPoison still holds
->>  if (!ghp)
->>   folio_test_clear_hwpoison
->>                             page_ref_inc(hwpoisoned);
->>                             SetPageHWPoisonTakenOff(hwpoisoned);
->>
->> PageHWPoison would be cleared while folio is still in PageHWPoisonTakenOff state.
->> So the folio is leaked. Or am I miss something?
-> 
-> Thanks, Miaohe.
-> 
-> Yeah, I think the race is possible, and the page is leaked: it ends up
-> with refcount 1 and MAGIC_HWPOISON in page->private, but without
-> PG_hwpoison, so it is not PageHWPoisonTakenOff and a second unpoison
-> just says "already unpoisoned".
-> 
-> Before addressing this and your other comments here, a heads-up on
-> the plan: following David's suggestion [1], I am splitting the actual
-> fix out of this series, 
-Yes please. As small and simple as possible.
+On Thu, Dec 10, 2026 at 1:44=E2=80=AFPM Mike Rapoport <rppt@kernel.org> wro=
+te:
+>
+> Hi Avi,
+>
+> On Thu, Dec 10, 2026 at 12:33:56PM +0200, Avi Kivity wrote:
+> > KHO requires a bunch of memory to be migrateable. This conflicts with
+> > applications that preallocate and mlock the majority of system memory;
+> > they may start, but any reserve they leave for the kernel will be
+> > shared with this reserved movable memory, and OOM will not be far away.
+> >
+> > Since distributions are moving to default KHO to enabled, add a way
+> > to back off without resorting to a lengthy system restart.
+>
+> They really shouldn't.
+> Which distros do that?
 
--- 
-Cheers,
+Ubuntu 26.04.
 
-David
+>
+> > Best regards,
+> > --
+> > Avi Kivity <avi@scylladb.com>
+>
+> --
+> Sincerely yours,
+> Mike.
 
