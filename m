@@ -1,92 +1,103 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D7039606A31A
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 02:18:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C5566606A31A
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 02:20:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gye00eBn
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Wn/WoTSt
 Received: by kanga.kvack.org (Postfix)
-	id 0297D6B061F; Wed,  9 Dec 2026 21:18:44 -0500 (EST)
+	id B77736B0621; Wed,  9 Dec 2026 21:20:18 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id ECDD86B0621; Wed,  9 Dec 2026 21:18:43 -0500 (EST)
+	id B00A26B0623; Wed,  9 Dec 2026 21:20:18 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id DBD5E6B0622; Wed,  9 Dec 2026 21:18:43 -0500 (EST)
+	id 9F06A6B0624; Wed,  9 Dec 2026 21:20:18 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id B4E8D6B061F
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 21:18:43 -0500 (EST)
-Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 697F71405D6
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 02:18:42 +0000 (UTC)
-X-FDA: 85526464884.07.D25455F
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf17.hostedemail.com (Postfix) with ESMTP id C7D664000B
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 02:18:40 +0000 (UTC)
-Authentication-Results: imf17.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Gye00eBn;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf17.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 6AB1A6B0621
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 21:20:18 -0500 (EST)
+Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id DA151120613
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 02:20:17 +0000 (UTC)
+X-FDA: 85526468874.11.CB5CE98
+Received: from out30-131.freemail.mail.aliyun.com (out30-131.freemail.mail.aliyun.com [115.124.30.131])
+	by imf25.hostedemail.com (Postfix) with ESMTP id 43A61A000B
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 02:20:13 +0000 (UTC)
+Authentication-Results: imf25.hostedemail.com;
+	dkim=pass header.d=linux.alibaba.com header.s=default header.b="Wn/WoTSt";
+	dmarc=pass (policy=none) header.from=linux.alibaba.com;
+	spf=pass (imf25.hostedemail.com: domain of ying.huang@linux.alibaba.com designates 115.124.30.131 as permitted sender) smtp.mailfrom=ying.huang@linux.alibaba.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796869120;
-	b=VUTE5kDHIs2+JyxCXRJKiKSk/XBnGWzz7u3d4K1cRJ3HqShAB1Qh1AQ27bFP/QWr86ZjHa
-	urDCW1/c3JGueYLQBt20oF0EhVHgE3r/yRWRh2OpR2CU4hYXLHlZVuta12edAcuaMSnIbF
-	cHwhnEaNRKyO4gJXw49y9TE5tAfDO+M=
+	t=1796869216;
+	b=YJ+jsuJ4XL2w1Bbbvo/eYD45qW/ybiQ3FzfK56tO3iHyuSYsbsSYqGRPnO8ZPStx1TZ1So
+	oXhFfsmVx7c4sKtzV4zgnE6jPMKtkHn5Fwye1DB3lgVmFB+gX5NO93yoib2/XzqxRLcI6o
+	5LBfHlloT4MhB89dYS3Ho9il5Jdg1oo=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796869120;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1796869216;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=bWz3KEdVw5y16X9ExeNGoGarYJoWXifadYfeNnQpKEw=;
-	b=LH7x4kNduSX3tfD3Lc+tKoLUpLMbbhdRq3A5u21JR+dtkDc+grtkDnwQjB/+LqOi5Npi40
-	MFohI5NguG1os37mNKyN39t78MLgL0uStiRRkZF8RHBg36srJOmz/SeprQpPVrKtViH9Gs
-	DWbL1gJIUHTDcRkjGSw9mDD+b0IjSuw=
+	bh=P36REhipl6x1JojBzA5YDWkLW2zRIiRkRx6imRB1E9A=;
+	b=4vIO9dOt3crQacojHm3WpojV1jXdQZ/6O3/jdYphYTGu55PUbHgg3bgrnhNuUL7mzFKzP1
+	o7CctLaKZTATUF5seT4bEpGZSTquIg9eoWL77FfVJWg/HWAqi58grRL5ABrmI4kmd1mBSE
+	V942m57dpXvuczBqDnyyp13xBS7+1Ok=
 ARC-Authentication-Results: i=1;
-	imf17.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Gye00eBn;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf17.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id E124142380;
-	Thu, 10 Dec 2026 02:18:39 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B7EC1F0092B;
-	Thu, 10 Dec 2026 02:18:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796869119;
-	bh=bWz3KEdVw5y16X9ExeNGoGarYJoWXifadYfeNnQpKEw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Gye00eBnoVo+xq6vKJuv+Zo0raxV170LdoyKrVxB3YA+A4HocYvWpF1vOBsuvf55s
-	 HpkiXkWrYgzYk8BEYt8O49gCOmwsELvhE/sa4Yv7YtHBXj4K1C9LdBq91oFS02KyzY
-	 69U8KClsEInvQXlIVb0RAd5qxA1EVf09MRizIIXovu0DaRmyl6tFm2mRvvVISER6d+
-	 OJ3AgTFeaFOenv7bVSruSHnP7uSuC28yFoUPO+UhSCVYLRAgegfRbLew1+xATUDEzx
-	 bdl6nFg6TTyHkh3qI70CjBhMeZ4EsWW1CKUBfjRRgisisZvaQnhck1NiMw+IrP7f6F
-	 iSHZ4yuqHu/kQ==
-Message-ID: <sashiko-outbox-259983@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] damon/core: fix 32-bit overflow in region merge
-Reply-To: sashiko-reviews@lists.linux.dev
-To: liujinlong176@163.com, sj@kernel.org
-Cc: akpm@linux-foundation.org, damon@lists.linux.dev, linux-mm@kvack.org, liujinlong <liujinlong@kylinos.cn>
-In-Reply-To: <20261210015604.1486685-3-liujinlong176@163.com>
-References: <20261210015604.1486685-1-liujinlong176@163.com>
- <20261210015604.1486685-3-liujinlong176@163.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	imf25.hostedemail.com;
+	dkim=pass header.d=linux.alibaba.com header.s=default header.b="Wn/WoTSt";
+	dmarc=pass (policy=none) header.from=linux.alibaba.com;
+	spf=pass (imf25.hostedemail.com: domain of ying.huang@linux.alibaba.com designates 115.124.30.131 as permitted sender) smtp.mailfrom=ying.huang@linux.alibaba.com
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796869210; h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type;
+	bh=P36REhipl6x1JojBzA5YDWkLW2zRIiRkRx6imRB1E9A=;
+	b=Wn/WoTStprZn+VeT2O14uUgHbhyndOzEyksfpqYl+fMpmd9oiS0IGe7aUZO5YWJh22tTme+48IkN+nGJj0AmyJPC1GgBE0tmTw2WEPuFGlo6P0ca1q4VVV1LOL0i3m5fnYaunRCldefM0/H8zBid4DBoiUDCLoCg/ZdeeGbBLmM=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R201e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033045144198;MF=ying.huang@linux.alibaba.com;NM=1;PH=DS;RN=21;SR=0;TI=SMTPD_---0XGv0zH6_1796869200;
+Received: from DESKTOP-5N7EMDA(mailfrom:ying.huang@linux.alibaba.com fp:SMTPD_---0XGv0zH6_1796869200 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Thu, 10 Dec 2026 10:20:09 +0800
+From: "Huang, Ying" <ying.huang@linux.alibaba.com>
+To: "Gregory Price (Meta)" <gourry@gourry.net>
+Cc: Joshua Hahn <joshua.hahnjy@gmail.com>,  Johannes Weiner
+ <hannes@cmpxchg.org>,  Dave Hansen <dave.hansen@linux.intel.com>,  Andrew
+ Morton <akpm@linux-foundation.org>,  Michal Hocko <mhocko@kernel.org>,
+  Shakeel Butt <shakeel.butt@linux.dev>,  Qi Zheng <qi.zheng@linux.dev>,
+  David Hildenbrand <david@kernel.org>,  Zi Yan <ziy@nvidia.com>,  Rakie
+ Kim <rakie.kim@sk.com>,  Kairui Song <kasong@tencent.com>,  Barry Song
+ <baohua@kernel.org>,  Axel Rasmussen <axelrasmussen@google.com>,  Yuanchu
+ Xie <yuanchu@google.com>,  Wei Xu <weixugc@google.com>,  Baoquan He
+ <baoquan.he@linux.dev>,  Baolin Wang <baolin.wang@linux.alibaba.com>,
+  linux-mm@kvack.org,  linux-kernel@vger.kernel.org,  kernel-team@meta.com
+Subject: Re: [RFC PATCH 2/2] mm/vmscan: don't demote in memcg limit reclaim
+ while the node has room
+In-Reply-To: <179685715286.3270528.5148457030069405213.b4-reply@b4> (Gregory
+	Price's message of "Wed, 09 Dec 2026 17:59:12 -0500")
+References: <20261130215258.2202513-1-joshua.hahnjy@gmail.com>
+	<20261130215258.2202513-3-joshua.hahnjy@gmail.com>
+	<87qzg1yv12.fsf@DESKTOP-5N7EMDA>
+	<20261201155714.294531-1-joshua.hahnjy@gmail.com>
+	<87fqwgzau0.fsf@DESKTOP-5N7EMDA>
+	<20261202150538.294531-6-joshua.hahnjy@gmail.com>
+	<871p7zxaxb.fsf@DESKTOP-5N7EMDA>
+	<20261203200426.3155944-2-joshua.hahnjy@gmail.com>
+	<179685715286.3270528.5148457030069405213.b4-reply@b4>
+User-Agent: Gnus/5.13 (Gnus v5.13)
+Date: Thu, 10 Dec 2026 10:19:59 +0800
+Message-ID: <87a4md98s0.fsf@DESKTOP-5N7EMDA>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 02:18:39 +0000
-X-Rspamd-Server: rspam02
+Content-Type: text/plain; charset=ascii
+X-Rspamd-Queue-Id: 43A61A000B
+X-Stat-Signature: 8ek35eyyb6nsq7co3taaec9bqgw1rzgt
 X-Rspam-User:
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: i7to19nwwtkkxj5a5hdwy31o68bw4mbq
-X-Rspamd-Queue-Id: C7D664000B
-X-HE-Tag: 1796869120-75943
-X-HE-Meta: U2FsdGVkX1+pOVnKqhF+W+jFZOkQxkwcFVmOGna6fz604CFjkln44bX+E1IlsNcXtjrJnoVW2sXzZ7159U9mxbqT4yWpXd1c0uBLpxP7eQ0z7ECsI/cvJk0xqIhfpVjBsQBT6ihKwbRSpb+eggxcLjaOluuS2Q/52/AhC9ELjQir1IbBBrbeNAsUuUDsiYNDfwMZwNyiz5O5FePUvaZs1p4BnAzNqC81k8WfUtelJzkApDCOAUW30ZRZro1VLTEy3sl0/IVUVJkI9eANPBYzvKAYLKUw3njokRJZAQuRy0Qdew1Y3LDRrGUZEHhyLy3Z+yFyEJ4lq3/NaN0nmN2Y2V7bVWASSL4oXIZ+wr15p4XtQ3GDz0cfe89s4dPmCOIkNR5crX/NoHT1tL2USsHR8jKZFk0fQ84k6JnbB0/GipFts1rNf5DrbVjN2C+1mpRDktNG8SiVKJHU1wJKEqEy1ZGBNN772pXLNdGlp7RsFtdJwdTvvmOtIjwhI+42vwM0rtOaKnKIO34pbVJzKhraEY7xXrii9Cxzzk9Hpqae/EoHRXERbg4bX1DEHqIkKMNY5EWj0qgFNRvOFjXW4bRsRno7XjykbgE7pgI7kj9+w7FY0xXMRdxvL/oUU7GujeWE3y/bfyBIkFMmvCmtnPeoeVAm4eqF6mvo7cT49x7RBWDPnhHSV2HXafjPn/h/b7yp3RvOw0DJkdALVgCw72J8+6LozqkVCzR62X4S8HNmsy9AQKtnxEieu031bAnDOpAk97ASSdRaVwfs+SRuTGJ8Mo86d/wxX6RndVhiLpWD/9iLnuRM70cN6mbzkTKuft460RXYyS3fe3veIpC/u20SgBjXrxKaLeSsY+3IJMfjoiW2NJomtNZPDemxH4vxAZnT/tq44tpfhTisq6z/g3Wns/vxBY1CgHb+DP42nNfMRSro+cxhVJmBdjXudB/TarKlEVzGEgu4sglfydpP9Tt
- 3neFxPmP
- qsZtkjMLzWtPCSYVpG0N9S2p/7tw/F2HhhY9D1QRojKMgVi9U9WZINYRVV+GwMbcRsNp4cgOyygY5ClUd4NZLmLvm6q3303UAWaxRKmPiOLCrbGiYMR58Ndoy8LbPJ3TZapTiXhrCCZlkzLd02nYlBTKOLldPGLW2bUC56nJmVp8kRiSn4kJRBCRPcpL3EmoWRErcnQoi1gxRmpnfP8TC/cK6YRX7VH7QG9ikxSeclYqAgRZF6mmQIAHipYvqjhsKaC8RRPwtwdoAMqMIotP/L9jFwV4sJAzRIbN6yedAUo8jyn8S2+CiLLw5F/2j8UdY+Hw7/bhKuGnAZ2xS/Vm+I1A1IpmLzGjEMV5j7BrKmo1rSowoS8yA2BAl5MUOMPZzeDQGoqfNnxwdB3NWQ+ZrptiKw5BYnGd/wJTOlccqzUWF8cbN/Uj5mO/KTguXizgznCvi9Dclz1NT7SE09LlF85OkIVOIjIJqV52gBTi57SI1jaDDkqFpp2fWDtHZECt9otpl7A4W9tHaCA7WDHDHGpsEE36RTyg+99iw8xTkZN5cp7XDu30NtLIF3K4l4uq2W/vnPbZEBV7hkijvrTNpMhlCU07aSS1QrLds3eYTzGwqQegEmxXDmkZuYix76/n7t+ga3wHVlw8J79HtX8R93axJp72j5UejipS4nhomCgjuSrH0RKLYhdT2p38HojL88asE16m1AtxsyajgUGxckQWjwmTFAQI+GHG4Hv0ICibhrxXZO8NAojbRSKNhNcuAR38O06M129VBi20=
+X-Spam-Status: No, score=-15.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_SANE_1,USER_IN_DEF_DKIM_WL autolearn=no autolearn_force=no
+	version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1796869213-959643
+X-HE-Meta: U2FsdGVkX1+XGU6sBdmoNf3wLbn+XvJbSeoSdgPh5wcNOEdmJrv6nkTm1JjFHtAbXoFPVCwiYLAxxUuGKf10avw/owRSsfezRI7t+xMUvaq6xIcS4rQR/LfSaJKrvN8wo8v79Fw+RyH43W/6mqT3SRnpx3AWIuSWV9RyIQ5ryNkgu2aV676HHuWS4KDZopt5M2ChlaWN/+dxGCZAbcKK8JrGGCQuxLUK/TcXO3+dUbb+rm6wROMaW4cuThJV0fQZXCviygp6a8hRm7NDO432t83Ki9KC127oB9QhtPPlMS4pO3kVEy8pHLvlrSsHP2orLtft7cy7VJI9M4EIhhOKkCsRaSoDWlNvzbU8FFAjUaGqEjO0rJAj6gmadPi2/jwtzewMLsxB/96pXGT92jk+MtbHaPW5WzmqAfMiLEkf70IliQk2ZHcf9T0SNim/f+ewmnH6SORIzYTmqVvA9IAj4fXDBpziRm51murAnlPwW+g1tI7qvTfi4nZIbUqZOoJeu6w9a+9p1LgTyRY9vIFXMQuB7uUjDODKIuoEwDu7LB7Q4xmtk8Xfrg+rRyPLskPj/WlFa+/N1jdQ4pHfMqfViE38cwpKHGAV2O1okNmkLS1oKJEae6Hpx3dWeOTXagKMRO1ug2Eryyy1lrjQ6lKGFDPYELBgnuEor950ULhrEu4Rff+tb6IXd3AC/bXPzxttDaPRcdPkpo+JqIUeZ7fNlWxtco4FRC9jmLyouV9Dlgh3PkBIkdMAGLZzi+OD+H497WbTwQXgsCA9w9Sysp/L+KhQfwbF6wGXXYwE/nVDAYi8gaJK3e8mhYwbD8hllzooujI6en3bXngL8/PpCLIwPm1YI8QlBLgJweU+Z+Ib2D4ZQx1D7Y8FjuorMnCZY4jlh7LvsTrs2jFuiQ8SbzCSfgsZ8UlWvfDYXTd6O1ZSBfGKUk+SW+v9o4GBw8zr5vX/HFbjqsytV96sU6CdFk8
+ YQ0qQ4AI
+ e4g6oWkCkEsYnD0D32+2xlLxZZ9xJDfjzEZZ1Lh6Y7nf/GU1gwdb1Rp47PEwXj40p9ZkKZtILnO8cviDckPTVpk496BjLF9DMF9cPl6ztHnqqzqAXZcrEfbpAqRvNt0u//twz7S97HU+HpsAq/TsnKfm2Ay0KIeIrcVOcK9bhHZmQxXt0oAlUdtWfXbCfg9rKicDpnvvfklMgxWTfNxWg/XoiLol9gMT4OYozjQBvUDbFUZWkyj6QTF4T7SgYI6U0qvH20Tl6n363Qq3HJwuEuCeZW2uBAMCY3WZNj3MwAxf5QP3pjuTAqFOqudNM0KBpA2OXFt5356RF/nQGQIAjpdHOUqy/Y4+HL/0fUIBwxOJJXfHyDpTro6QtvqwmiitV+kNaVrAHKBZneAT4DbvYxdhzHXyOO+H1wwYSXtnmX76zK8FVwIl7dU3AACfpSE8RNd/wZHw+8AaC5ZMWIgXEoI9ECbgTQiwXeN+sbFM8fwdvZSQUW71j2+4NeNyc48d9HipIO26lXyh3+OkDx4NOWEaNyk73tuFipLzaPrM/AG+VOt9FTuLVvvOPXdOOJsgDCF829+FRdQd4WYQ=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -95,44 +106,37 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] mm/damon: missing Fixes trailer for fda504fade7f in region merge
-  fix
---
+"Gregory Price (Meta)" <gourry@gourry.net> writes:
 
-commit 386601487404ac46addc81b0dd4a5bb34fda5865
-Author: liujinlong <liujinlong@kylinos.cn>
-
-> damon/core: fix 32-bit overflow in region merge
+> On 2026-12-03 12:05 -0800, Joshua Hahn wrote:
+>> On Thu, Dec 03, 2026 at 12:09:20PM +0800, Huang, Ying wrote:
+>> > Joshua Hahn <joshua.hahnjy@gmail.com> writes:
+>> > 
+>> > [snip]
+>> > 
+>> > IIUC, if memory usage < DRAM size, we want reclaiming; if memory usage >
+>> > DRAM + CXL size, we want demotion to create DRAM -> CXL -> swap memory
+>> > hotness tiers.  And we demote in between as well.
+>> > 
+>> > If so, I think it's better to use WMARK_PROMO + drift margin, to avoid
+>> > missing the second situation.
+>> 
+>> Ah yeah, that makes sesne. In that case I'll go ahead and send a new
+>> version out that uses a step size as the drift margin? So it would check
+>> for promo + (promo - high) for the zones.
+>> 
+>> Thanks for explaining this to me, Ying. Have a great day!!
+>> Joshua
+>> 
 >
-> damon_merge_two_regions() computes size-weighted averages of
-> nr_accesses, age, and probe_hits when merging two adjacent regions.
-> The multiplications are done in unsigned long, which is 32 bits on
-> 32-bit architectures.  With default monitoring parameters and 2 GB of
-> monitored memory, the age multiplication overflows after about 2
-> seconds of monitoring, since each region can be up to ~200 MB and age
-> increments every 100 ms.  The probe_hits multiplication overflows with
-> regions as small as 17 MB when probe_hits is at its maximum of 255.
->
-> The overflow produces incorrect weighted averages, corrupting the
-> access frequency and age information that DAMOS schemes rely on for
-> deciding which memory regions to target.
->
-> Use div64_u64 with u64 intermediates for all three calculations.
->
-> Fixes: b9a6ac4e4ede ("mm/damon: adaptively adjust regions")
-> Fixes: 57c6332f2548 ("mm/damon/core: introduce damon_region->probe_hits")
-> Signed-off-by: liujinlong <liujinlong@kylinos.cn>
+> I was also a bit confused by the existing code, because the limits seem
+> completely arbitrary (magical 1GB number, arbitrary >> 4).  Would be
+> nice to know whether we could do something smarter here.
 
-[Severity: Low]
-The l->age weighted-average calculation in damon_merge_two_regions() was
-introduced separately from the two cited commits.  Should this also
-include:
+Yes.  It's kind of a magic number, and we could definitely improve it.
+IIUC, tuning it based on a set of workloads may be needed.
 
-  Fixes: fda504fade7f ("mm/damon/core: account age of target regions")
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210015604.1486=
-685-1-liujinlong176@163.com?part=3D2
+---
+Best Regards,
+Huang, Ying
 
