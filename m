@@ -1,107 +1,96 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 632DF606A330
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 02:43:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 81749606A31A
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 02:44:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PUGl5aZ/
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L1lOe/ur
 Received: by kanga.kvack.org (Postfix)
-	id 8EABB6B063E; Wed,  9 Dec 2026 21:43:32 -0500 (EST)
+	id 73F006B063F; Wed,  9 Dec 2026 21:44:06 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 8C3276B063F; Wed,  9 Dec 2026 21:43:32 -0500 (EST)
+	id 7164F6B0641; Wed,  9 Dec 2026 21:44:06 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 7FF2E6B0640; Wed,  9 Dec 2026 21:43:32 -0500 (EST)
+	id 605636B0642; Wed,  9 Dec 2026 21:44:06 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 641536B063E
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 21:43:32 -0500 (EST)
-Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id EF173A8176
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 02:43:31 +0000 (UTC)
-X-FDA: 85526527422.15.5176B93
-Received: from mta1.migadu.com (out-49.mta1.migadu.com [95.215.58.49])
-	by imf13.hostedemail.com (Postfix) with ESMTP id BDEB520008
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 02:43:29 +0000 (UTC)
-Authentication-Results: imf13.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b="PUGl5aZ/";
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf13.hostedemail.com: domain of muchun.song@linux.dev designates 95.215.58.49 as permitted sender) smtp.mailfrom=muchun.song@linux.dev
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id E46CB6B063F
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 21:44:05 -0500 (EST)
+Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 7081FA064B
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 02:44:05 +0000 (UTC)
+X-FDA: 85526528850.08.7677BBC
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf23.hostedemail.com (Postfix) with ESMTP id CA706140006
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 02:44:03 +0000 (UTC)
+Authentication-Results: imf23.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="L1lOe/ur";
+	spf=pass (imf23.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796870610;
-	b=jGS920O3EP/mThcJk9UCWyzwtfcK9W/n1GyNkC/PKJxk8x0LZhfH52esYasjD2jBYXwtdB
-	KXM9uIq5WYaYx5EHmCbJoEawZOGUR/3SH8eAEEpwE5zHvySqZ+9/2JzFjEVAfIWH3GagVP
-	Tm2ArebM4P3OUceP0UjF6UwVyI30lj8=
+	t=1796870644;
+	b=cYijsYj+QGHk06ePJ6MkXPZhqsYigKM21kjQZl1496zNBkZ7OiD5GCNK3igbe6vfF3woRS
+	+JQdIvImCkrKXFfBLql3WrSUr9phEb4yAWH7eup8iXC+ILeGADZkBdBUbYp41VzZj1u7tf
+	WktbnFvkSXGjjFHUQlCSftruYSKsu7k=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796870610;
+	s=arc-20220608; t=1796870644;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=L/6PJ5C3+mhyWBx2FWaQ3OEcoodmUjDbW0QKAOVRkKU=;
-	b=MCJCMyEu91LBlltpYHejXPWXLMuqKeH75vRMyert9KGnpCbXXCx9CR0iMv5jHpdShObzvx
-	aeR23xrxvz+hFEezneUkEGKeuxRpBgQ18RyGw1anT+8RW+URVMgdPjAzNUSJNZA1xoJOQd
-	cXY/5ByQreumqp6fTkUZYv5m4kjktF4=
+	bh=wDJZnL8ecYm5JD6SCs1Mmi+NucZcN7qhZQPtUNpRHN4=;
+	b=4ckk29Xq8ju00PzpRAmm5y0FW9E7xptZIKaGSvGih0CmgFJrwzqQfz/S7QwkRrqdHFXBT/
+	CDwoGokErtFDZsW2mLmvs/507exq+k2uibguwBVD/FgZkeiFktdIjFXOtOaHN+RaSWNjpg
+	esmlLudMOXUKf8dMKrn+m3jQS86dL9A=
 ARC-Authentication-Results: i=1;
-	imf13.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b="PUGl5aZ/";
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf13.hostedemail.com: domain of muchun.song@linux.dev designates 95.215.58.49 as permitted sender) smtp.mailfrom=muchun.song@linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=yNeAxiO2UdQ6Znkoul6FpZJAIv2KRvJLRMhITgRMJQU=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796870608; v=1; x=1797475408;
- b=PUGl5aZ/NyrJMICr8LLF5XSeT0Cqm4aA+kB6TJhiHbFUUKBiolv3GIL34ZzEA1ODfsn4PfSF
- wCrgRVa9jQiprtcwKfH+et6y26NDGH59z89Fp3M8mxbpOltdFzGETJZfrfXYl7f9AffCZ+raRPJ
- NuI/yCIZpSQcp/DtHPPkCDEM=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id f38101f2f8d447ff;
-	Thu, 10 Dec 2026 02:43:28 +0000
-X-Mizu-Trace-ID: f38101f2f8d447ff
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=us-ascii
+	imf23.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="L1lOe/ur";
+	spf=pass (imf23.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 0C5EB40014;
+	Thu, 10 Dec 2026 02:44:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B9121F0092B;
+	Thu, 10 Dec 2026 02:44:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796870642;
+	bh=wDJZnL8ecYm5JD6SCs1Mmi+NucZcN7qhZQPtUNpRHN4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=L1lOe/urCYBkvcPNtdBDFgnKeC21SarcbHS6dtq9g3VtPBaJ6bPr2AgCWqBQfIPx+
+	 dM/4Vvj0MawJEAqgKUc/MYZ95nboah6WJLltRbbpNncpYGXNoEKKMI08hzSkv0OLIe
+	 dxk90qs+eSI8RIENvVdLZLdcdre4/CqeC/OwgAqmsZCTQg6LghQUAh5nOmzJtE/LGX
+	 ISnfvrUwKENhHUfynl79JBMyt3290TGqtmHnyl5U3qt10qxCIhUvq8LYgY3Zp7vHbc
+	 DHTByhsNQWdPeYDLv9F8ejZwN8AZXIE39IL6LwMFTP+LJnNtyIDmGZZPVXtunoD0G7
+	 qCa4NBxrkF2Mw==
+From: SJ Park <sj@kernel.org>
+To: Aveline Noir <jm5905938@gmail.com>
+Cc: SJ Park <sj@kernel.org>,
+	Arijit Desai <arijit.desai@crusoe.ai>,
+	damon@lists.linux.dev,
+	hannes@cmpxchg.org,
+	Kairui Song <kasong@tencent.com>,
+	linux-mm@kvack.org,
+	ryncsn@gmail.com,
+	yuzhao@google.com
+Subject: Re: MGLRU: memory PSI misses swap-ins of repeatedly paged-out memory
+Date: Wed,  9 Dec 2026 18:43:55 -0800
+Message-ID: <20261210024355.94712-1-sj@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <179683307705.459353.15076767731974111661.b4-reply@b4>
+References: 
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH 1/4] selftests: cgroup: fix unsigned comparison in the 50M
- charge checks
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <20261210-for-selftests-cgroup-v1-1-b433dc24dcbe@kylinos.cn>
-Date: Thu, 10 Dec 2026 10:43:08 +0800
-Cc: Muchun Song <muchun.song@linux.dev>,
- Johannes Weiner <hannes@cmpxchg.org>,
- Michal Hocko <mhocko@kernel.org>,
- Roman Gushchin <roman.gushchin@linux.dev>,
- Shakeel Butt <shakeel.butt@linux.dev>,
- Tejun Heo <tj@kernel.org>,
- =?utf-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>,
- Shuah Khan <shuah@kernel.org>,
- Mike Rapoport <rppt@linux.vnet.ibm.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- Haifeng Xu <haifeng.xu@shopee.com>,
- cgroups@vger.kernel.org,
- linux-mm@kvack.org,
- linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org,
- Hongfu Li <lihongfu@kylinos.cn>
-Content-Transfer-Encoding: 7bit
-Message-Id: <3A5B0C30-DE3B-46A7-AE43-6574D31EC8F7@linux.dev>
-References: <20261210-for-selftests-cgroup-v1-0-b433dc24dcbe@kylinos.cn>
- <20261210-for-selftests-cgroup-v1-1-b433dc24dcbe@kylinos.cn>
-To: Hongfu Li <hongfu.li@linux.dev>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-Rspamd-Server: rspam02
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 X-Rspam-User:
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: sqm9nmchkukwpz7y1dzdt44xn9sygg9t
-X-Rspamd-Queue-Id: BDEB520008
-X-HE-Tag: 1796870609-698922
-X-HE-Meta: U2FsdGVkX1/bDhoaeWZvouNs1o1WBh9dhPOBX3RFDV+FKYwHNFyNhiCwAs8PaCO86OJrRXQYPnw82MwVAFGZGCSeBQJ67d8o/Q59/xmofxDGuuqUbOPLTlnisLMvNoIlI20me3XhCLJvEJsUiUqulwpd7tx/1mnD1KjjiP1LpgNfkcn9q8YrOXHdyC5XaA75LWM1nxBsICkDHlSZ+hb3jaK9dc0npINvr7eYPXwwos/GQRi+zoVb15zKVfc/FxXFARa9ITbkvMKYJo86+f/naX5cuO1QLz3pW500RbSUeOw0aR1ooCF5DXfPFWIPEIApUOqt4nX8qxxUlBikQsEsAZC92miYVc74047X1AzAlz2Qu0o+0hDQHU+kWHx168dDIx+jyidrJVYmP+ZaG/lf/rRmRrXJgY487QUh2HFOo1To/7fHMy4JYM2/VLnofaP6JPcClsQ1DWiM2qV3jJfRyWF/c/YI7DJ8cqAunb289kZwgRysjpmESWlG+iX6AHo7VYzShMs5pguK4PxqRBAC+KoacOXJpbWoTvi+NaWdsTXO89ZCFbhL2Dly9aZoAgZfe0GIZvj/9VV+9HtZXRgIAxAD99Cu6L/RnDAvr92g3yhvLoIWx2wzf/4q4P1eQIAa/085YLLzrMNRhItK3A6S8R8Nj4gXLsTicW+Mmfm4IM695IFIblAG4X4v583tH5o0XKE1aEAVYk1JmD+g7JiS8oOQ2PCyHT1xi9K3oD07eKnnnAIYCtRk4ZR1Yche8rlNlf4H2fO8K5/s9ZX2vIsJHR5k9xh/3Z6U19lO9Aqcq6y+2+MZE8/6D/V5IROoHl9+YSIYCFIRSkHSHtY3KNJqz4Y2WmYueHliulHJQZwyVhqV0GoFjlsE94axFjHHd8r09tTl5JbK3y9kXKAIRnz264cNc9Y0FKc86trrnK2gnTXRr//Zb/4uBl6yy5fFi/7Cm1G38Qz7jJz/13E2KDv
- wRKqJngU
- +01OLte/0WT7ygXNs//Y8yWP2gxoiK9pljGDOqAK2CVnOt684ZXcsiGhRdptq6g8NLS+EOGAn0GHaYENBZehhNrT70NUDEzf7PbjcHxnkrgHw80i5AAC0zPwpKdC/dWmIAqqBrmctumuHOWDt7rkd8GoekLSQHcSikBf4coRJxgl/tpdT5WGfZJsbiwdVtNZwtQgV/s/h91NM1PLkAGz5bPtwhKEDjoWtBCQVLNPa6jJ784nmYKI5EKmFMcbcTvNJQkrjlJU8K3nNcbtxKtNvLSZuYckfYXrQMw042s1eSL4nSyIKYsvdCdodutsjBudGmkhOnpFqtoCnzp+CzBPy0/dq3SZgf1R8vGbc9Ld75N68MYbeynAQcujGCKMqL7B9kCJ0C+7hOz4bOoDuhI2YrAIviJL9lRRK8N+fP5Szo53M3SIjb6VRzubj83U4vWULG4MfHKjehEirqYrpeyVWGIRvNNTYT3XbwqPH
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: CA706140006
+X-Stat-Signature: zythw6epik9rphixud1yzw93iiqdua9o
+X-Spam-Status: No, score=-9.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796870643-422862
+X-HE-Meta: U2FsdGVkX19ys1sLHC8yg8LM8YYrL9KfekUudGdcs4ZE70rcwYmQlkPd1Vnxp1ndUDd8oegKEdHOz2Y/35DsqBG+uobXjWeZBJzmuIoK8NuQpu7cka82hrB/r0n3zOe2iP69LGbGoB8rrTlkjeIKwdicWYyfU35KqXBgPYupPcaKhD9YMTPn2YzdSExt6NAxWMjLaWdmu3YC8LjQAMA5b2fZdA+c1zf59GybzcHUM9gcvUlEzJJp8nGJwCfbRSYn+luU5ZThiVEm7jvtiZCG3XsJJj+dgmmp5xpwk7NegBEciktEdVGTAFMVR+0JSFelouH4vqVtVhVle4uyKSFvjvOG9/cT0ZdqaxIpg3DuHDFLCf1OZuKOjVvPFrXXcGGy6dvK6aAuuGFM1Hl1JpArzYI2IBiy2Hgnw/ytCAx+snksoZ0eHu3LtEavSepFKJm8QEzoQVUszvbm2+JMtOT0xRph3eXKrNiK4k2r67m0GnAO9iECS64qwUgh0+n1ttQ5QJzGLwI8AbrEoUwCb+JeECuriEfDNZBMP1CiLXzCR9d8KhGgseAzBEHL+7gD/RdtUC5kdtsAsBvUlG8Bf+xjuAFL5nGt47HJ6rbPf+4cnAnjZqiczPd79hNuJFTUVF7VhgjfHdULf5JXw7uI2VJP2mrTS0tP/xk21OeBQ77YIy5FyDaazONdeI/gsbymAyAfvprhvW7MJaLlgjFUGK259GDOfK9f+AK+hO/00M3p9Kb5fPrwfoJh4M2DUisY3+1YhKNZ4OD4vbHRXvk8n18BbvM8c+bOaAAsVUxDVk/rmtWF6eYP4oN6PWDFoT+h5TCMsJAIRL8lx71fjd5T0z1cyXsoDB30WPv0b7XqjrVRuXM+WSdhf9yvwq/L91u1obJ5ecPeGO/NNctzVs9JOR0FQb6onJpVMX2c5aloa+vlS1ooUJy1VCvo5iSQjdTYXPQgDZele/p9O98DgbCZRwP
+ jixwBw/O
+ eEGaCHWUh2q2vrHPT6Tef2stoIwgSkCP9cyEKHio/xhiTQRRkv/o3H/LnhmNqtKtXGk3bp2zXkpo+kUWXEP5RRaprc6EoqbOpwG9v5t6viBn9NQy7qPlBA5lOnWbMINt9NeIwEeauwVqWdg1/9tYzzIPQyCDXmGC818O9GZ8oKahgryGtvUWI9egFuzOhezV8pG9rdML0zoZ/FfdRZuLRqnEIQ1WMqjOiUQpehkYjsMxTpKh14hA/jNn+4Y3y9rQN/pwpAFPeAcIoDyMBW7Bl5atnj2GRD1SUgYnRlmenP26EGKSICujyAcUv2Wn6f1gAng8FU1k+d2Yov4I00uXkSLhM+JgeQ2ioymHtEI5VqW8qGkQyiX/jI80yzmJy4uF3xwPqvllzuHrEBm2JEQMvyevMxqPbW6v+HQdt/HW2aBn6Y0xpQQrozHITjxslS/zBWuSkwYOxFNGDmTw=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -110,27 +99,39 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Thu, 10 Dec 2026 03:17:57 +1100 Aveline Noir <jm5905938@gmail.com> wrote:
 
-
-> On Dec 10, 2026, at 09:25, Hongfu Li <hongfu.li@linux.dev> wrote:
+> Hi all,
 > 
-> From: Hongfu Li <lihongfu@kylinos.cn>
+> I looked into this a bit more.
 > 
-> alloc_anon_50M_check() and alloc_pagecache_50M_check() compare the
-> signed long value returned by cg_read_long() against size, which is a
-> size_t. The usual arithmetic conversions turn the comparison into an
-> unsigned one, so a failed read (cg_read_long() returns -1) is promoted
-> to ULONG_MAX and the "current < size" check is bypassed. The test then
-> compares the charge against an invalid value and fails for the wrong
-> reason.
+> On Wed, 09 Dec 2026 22:08:28 +1100 Aveline Noir wrote:
 > 
-> Keep the comparison signed so a read error takes the cleanup path.
+> > That matches current mm-new (fb7215802075), which has the MGLRU-FG v8
+> > refs rework; PSI still stays at 0 there.
 > 
-> Fixes: 84092dbcf901 ("selftests: cgroup: add memory controller self-tests")
-> Signed-off-by: Hongfu Li <lihongfu@kylinos.cn>
+> This also happens without DAMON. On mainline and on mm-unstable with
+> FG v9, repeated MADV_PAGEOUT and process_madvise() on MGLRU leave PSI
+> at 0 on readback. memory.reclaim doesn't have this problem.
+> 
+> > I've tried a few approaches, but this seems trickier than it looks...
+> 
+> Without a scan between two pageouts, a page read back once and a page
+> used heavily after readback look the same to the kernel. So I see two
+> options:
+> 
+> 1) Count the next swap-in after one recent refault, like the classic
+>    LRU does. This also counts some read-once pages.
+> 2) Add a separate access check between the two pageouts.
 
-Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+Because I'm still not familiar to MGLRU, I'd like to first hear what MGLRU
+developers think.  I would prefer to have a way that we don't need to change
+DAMON code ;) but definitely open and willing to hear any suggestion from MGLRU
+folks.
 
-Thanks.
 
+Thanks,
+SJ
+
+[...]
 
