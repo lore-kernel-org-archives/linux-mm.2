@@ -1,101 +1,98 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 30757606A31D
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 04:46:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D48B6606A31A
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 04:48:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UED60Kbk
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iaPhWJAP
 Received: by kanga.kvack.org (Postfix)
-	id 804CC6B06CC; Wed,  9 Dec 2026 23:46:36 -0500 (EST)
+	id BD9AB6B06D0; Wed,  9 Dec 2026 23:48:05 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7B57C6B06CD; Wed,  9 Dec 2026 23:46:36 -0500 (EST)
+	id B89DA6B06D1; Wed,  9 Dec 2026 23:48:05 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 6CAF46B06CE; Wed,  9 Dec 2026 23:46:36 -0500 (EST)
+	id AA1366B06D2; Wed,  9 Dec 2026 23:48:05 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 4580B6B06CC
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 23:46:36 -0500 (EST)
-Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id C34E21C3F34
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 04:46:35 +0000 (UTC)
-X-FDA: 85526837550.22.8BDC631
+	by kanga.kvack.org (Postfix) with ESMTP id 29D516B06D0
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 23:48:05 -0500 (EST)
+Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id A216D16012F
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 04:48:04 +0000 (UTC)
+X-FDA: 85526841288.13.3489144
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf19.hostedemail.com (Postfix) with ESMTP id 255741A000C
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 04:46:34 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=UED60Kbk;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf19.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	by imf13.hostedemail.com (Postfix) with ESMTP id F37C92000D
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 04:48:02 +0000 (UTC)
+Authentication-Results: imf13.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=iaPhWJAP;
+	spf=pass (imf13.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796877994;
-	b=hp/8r+MeIUDO7CiolbLRKq3c/dQc6o9t1v6YcFWm5OPNzK88+/c71EiV4ilzugszrnenOv
-	0KBQ3ccS8c7fQAqjAuIY3Bj7QObkrQVA/InDoi49S3GU9h9Amp+MYpOdSiTGyAg4upnlni
-	LTuLC4fBORjygDGs3hlFvTuLQb/vx6Q=
+	t=1796878083;
+	b=KcyxeT3VcnxCzOJGq+A7WZ4SVbxHwRLJIROQ/B7cxctAsFsDrtlHUsJfubmKEDJGQH7NVn
+	Htrb6sjiMcnkLKY7qKyaELKBaBVXQRUHHaL5TlUnNkx9evQ3tMoBEXUAqM9LJyL+z4ypqo
+	FFzEYNgQrO+GhGIL2+4PHrosct6f2lQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796877994;
+	s=arc-20220608; t=1796878083;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=ATReHjCOB3Cpt/HmFp+uStrtXR6VIDBNeZsQud6zAKs=;
-	b=Dk8d/yhgCL+98+2Tgt5TKuFQeDnKP/e8rqVn/3Ps8Gp6Absp9SSTp6xGheEcfGBcgHfD2R
-	okQ97MWv75vcegJNI+GUbuBEbIvuWpdPgtVrgDrgitjKMUCCJBBP1HNUmJ/0+5JeCAE+Qq
-	/9agoS7vv9T93iWGX7sPhgCllSVUybk=
+	bh=DFGRamHfATSGAkcDJwW/kQs2wOv+C6BZHTvKQVsm5fI=;
+	b=TlUTG2Qk1BhtzsbtOMhXLNZr8kTx21mSGvCvoQ2iXwc5ILVT5QqaljVunJesUfktNs91YX
+	te/w05AcWj+ZDRNMLvp1GKPtbAi8cCyOJiIWw5iJYDYkl1u/OMdPHNIRuFLpiUMWyLW+h3
+	jtr8PIw1MA7Oaxqx4hbpzm7uipJxAoo=
 ARC-Authentication-Results: i=1;
-	imf19.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=UED60Kbk;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf19.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	imf13.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=iaPhWJAP;
+	spf=pass (imf13.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 6FC3F4428B;
-	Thu, 10 Dec 2026 04:46:33 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 625D81F0092B;
-	Thu, 10 Dec 2026 04:46:32 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 377DF40994;
+	Thu, 10 Dec 2026 04:48:02 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E6A21F0092B;
+	Thu, 10 Dec 2026 04:48:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796877993;
-	bh=ATReHjCOB3Cpt/HmFp+uStrtXR6VIDBNeZsQud6zAKs=;
+	s=k20260515; t=1796878082;
+	bh=DFGRamHfATSGAkcDJwW/kQs2wOv+C6BZHTvKQVsm5fI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=UED60Kbk3dr9lYKHRPS4hZZzwxmD1umD9wTDpWWwwr0ZtQTwWNPo/z4i26LryFZLu
-	 m/xqdeeg8rPPxxGgR5Lk3ZuIcHVuJKx0Wv3+HcdYwsNq0Xp392zzabLgLunl9SvF0/
-	 GiO1DKSNLXiNPglu2efo5ISPxUD30KsG2jgCqy2XDMtCbOyIGk+pxFE4oEQJ3OoteV
-	 jWihFID0tEfCBhGXiivCaXU8akjiEmKKqy7b+OueUpd9xwfFkTv23PhuxSySbGDxOx
-	 Xl8gEsDJlyapxiMefYcjl1vyBusIK0yRGi5pwRUqP4f/kfB+uKAIFr8F6+TBIbCx6m
-	 Z5AFBe8xnlIDQ==
-Message-ID: <sashiko-outbox-260194@kernel.org>
+	b=iaPhWJAPp4nP//geXaYwO7JBsGuPmstw6C7gAvEnsd8j3nS4ucvb+IWRotSgIMIlt
+	 IY8tzmG5VXFXbnishCiu34nKr4J2bsqzeGB9nyCrB1klKM25dKIW9KFFksslsUTi/t
+	 I3zd0eacCObM4Y/7ug34Yh/o3VAQqQshaZFQT/oUd5895Mr0xxHF/RgFRJtHVQakOy
+	 SZSn2zLs1xcx8eqMxNvbvA3W2I7iPK+ruHY2Uv7Wu7ZWrS/8hAcGVmzuYXNlM/iXcj
+	 fN7DIWzoZfVDJXTAsW8KXgC0ewWT0pf5YNkTuFxGoEQC5jSjAWKOSwfvgZsOvgTWIX
+	 P+ZgulejxOKsg==
+Message-ID: <sashiko-outbox-260197@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/3] mm: always clear kswapd hopeless when above wmark
+Subject: Re: [PATCH 1/3] mm/mglru: rotate memcgs as soon as aging is
+ observed
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "David Stevens" <stevensd@google.com>, "Andrew Morton" <akpm@linux-foundation.org>, linux-mm@kvack.org
-Cc: "Kairui Song" <kasong@tencent.com>, "Barry Song" <baohua@kernel.org>, "Qi
- Zheng" <qi.zheng@linux.dev>, "Shakeel Butt" <shakeel.butt@linux.dev>, "Axel
+To: "David Stevens" <stevensd@google.com>, "Andrew Morton" <akpm@linux-foundation.org>, "Kairui
+ Song" <kasong@tencent.com>, "Barry Song" <baohua@kernel.org>, linux-mm@kvack.org
+Cc: "Qi Zheng" <qi.zheng@linux.dev>, "Shakeel Butt" <shakeel.butt@linux.dev>, "Axel
  Rasmussen" <axelrasmussen@google.com>, "Yuanchu Xie" <yuanchu@google.com>, "Wei
  Xu" <weixugc@google.com>, "Baoquan He" <baoquan.he@linux.dev>, "Baolin Wang" <baolin.wang@linux.alibaba.com>, "Johannes
- Weiner" <hannes@cmpxchg.org>, "David Hildenbrand" <david@kernel.org>, "Liam
- R. Howlett" <liam@infradead.org>, "Vlastimil Babka" <vbabka@kernel.org>, "Mike
- Rapoport" <rppt@kernel.org>, "Suren Baghdasaryan" <surenb@google.com>, "Brendan
- Jackman" <brendan.jackman@linux.dev>, "Zi Yan" <ziy@nvidia.com>, "Michal
- Hocko" <mhocko@kernel.org>, "Harry Yoo" <harry@kernel.org>, "Gregory Price" <gourry@gourry.net>, "Jiayuan
- Chen" <jiayuan.chen@linux.dev>
-In-Reply-To: <20261208-fix-kswapd-v1-3-21028518d649@google.com>
-References: <20261208-fix-kswapd-v1-0-21028518d649@google.com>
- <20261208-fix-kswapd-v1-3-21028518d649@google.com>
+ Weiner" <hannes@cmpxchg.org>, "Michal Hocko" <mhocko@kernel.org>, "T.J.
+ Mercier" <tjmercier@google.com>
+In-Reply-To: <20261208-mglru-aging-fixes-v1-1-7005cc8d3f9f@google.com>
+References: <20261208-mglru-aging-fixes-v1-0-7005cc8d3f9f@google.com>
+ <20261208-mglru-aging-fixes-v1-1-7005cc8d3f9f@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 04:46:32 +0000
-X-Stat-Signature: ubjphf3sjjaqkqffzzmw7mk7kbyhaxnr
+Date: Thu, 10 Dec 2026 04:48:01 +0000
+X-Stat-Signature: 3nc9ozrcgdmuog4h1gebreehe6eth9g5
+X-Rspam-User:
+X-Rspamd-Queue-Id: F37C92000D
+X-Rspamd-Server: rspam09
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-Rspamd-Queue-Id: 255741A000C
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1796877994-342669
-X-HE-Meta: U2FsdGVkX1+7oFoGDKrPB3oLNbnsSXfz8dPEzvYgoAvYOspcUrG5O0LCwSsbi523zIQZw5AAZOO2wE/NhESA7KdAGq4d7lPzYXH8EDSyOUIb6nBkGjerqcZyzVWGiM/ECqG/OiWqQldFFRwiw8k9yTLjIVsg3A42Gjr/L7kwPyKLaZFfrDgaS5o/eBgBra1HoegoBQzEn5AARnhUB71f1swzyP38wvITrw0nQBCd40vzJCQqfNf15GZ8Mq3up8rwSPEamxcSGR3jaNvW+ONbupY9K8IU7qIjDsVEvvjvvGTQ2mW1TR8PU1304fuoRyVFY50chiD7EWcKL/mgcC6cuAD1Yyx1YZQw9lop24G17kXiniBq15deGBNxkD00jYyDzkTA3GlstRJ1X5Irl4MK03ZyzISt6FDPitOiVuHah2TiVjWMZ4dAMrqKmNbVPZWr/2DRUiaSR67Dk6P7QpGHzSyxKbTEYe2t6rYV3+ZuWB8SF6jsgUryrbcoongs51K4btU45nQ/xDaLxNBvuq/jX0cG9Ylx52xibJvOWRcReNBRnlOmH6ml9DDM8lc33v5r2BnzkJaE8vfEbMcrgaf9jg9+7YcuH/fQf9jaX/OKfhVyOIge2RRJqt4swi4wxUzfDAX0fkPLGDK10K9HSvl6V0Q4bbLlw86y53dTUPUFPl6fHnltjMIjfC8j8lPyhWNkBUmbU9LSKCpqmuUQSai4f47x9Fhqs8/ruFREnvU0c70987exPK6Bom6vYiCCTYtQvgotUUgsw7sDmXUYMn2tY7yaVecXX1XJS9ekH1TAdCFs71SIemq2f4R1vmZBedrtUbaTMkCii4Qw9IrfCOakHkddsj4zkoy7xP9/4YPtzG4H/0pKBGqTA7cGOE39Gas9Bam86jxb9JTMBY2I42IqXN9xkLpyOa3Igoz8U82Vqiq7pcbUVCgtJgkkJAzdf4CdD4vYt4aT454ofn+7xYu
- 6KuE7Pz/
- 5qrbTYI1wJrCi8Qvh+u5lT3/oQbRjqDJvPZT6cjfy7wiA1c52QlwAN+FPc6kdTlLaVgljKR8DQN4KEXKohriDOhQjg9pzB5GeJX6JuMh9NwSjZr9fY/8NA0qeg++c3umxlkvz3nbJBN5D2QEQdL3dd9/11wk/B1yxb5AYQLtgZlOAtqvSEzDtc2+eIzoLyPt79sneLQInmeBeZrvSDCtGv6j2aM5SZHY8wEe0X57JOW9hG1cDNfaRfZJZj7QjJZGbi+iBKygo+DEhmeiYN/2Y4RYZIDgwyX1uG2CDDT8mdR/3pP8LRFTadp8GbZmZqDL/sMUjI3FdS0Oc3vnDKyqInYMzZEsqqjI2wYCis1+UHjIqtaGmI9uThfcnhHVipZbq1FqllSRyyxLk3nRPh0z2HCrUVwmi0Q0mE7me/5gYM6Hum504Sk8fVg5l1mhHJDBu/Elf7nK+vmBg7WBx8DZfloKID57lFl5Ay30/n3AMMEcCTai/3laRjIAla6yRT0bXvM7dbqCEWpDcOhdcnBy2DhEMSW2FApFfJMin/GHuff479aLq5bior0AV+/OWJQhWd0/LAdBfavhwRVIH9G1B5DdWdtv2kEZ/RsUKwGZoDe70O5kt2nRYGXtjVw3x9umKjIFXXO9A3Kyz337ryBelNqNcPS+1qfGsCAEvCZu9Ol5ZhS3slfo/bnvPpEqKKjCFMzEB9Swx9rNiE7tLHyFQP8017TL1XYaXVA/7P9jeOJspEJkOkgbr1gEvf4wkkOvKc27dN1mT95zd+m94+Hqa/SOWXA==
+X-HE-Tag: 1796878082-58549
+X-HE-Meta: U2FsdGVkX18V1vSc3gQBw/f/RhBVuRUddlJMiR9aNpQ/9yTzYL7atj8mBTf994TWLaENA3qZ2ZlKqoat6k8lP94WZiu95cECJn7wYrW3Jl1EThS5T2m2Q/mMitCxrsD5CrDwb5U7ItX0sxw7dYPsSt5bciY36/ugNmoxfsU7ijJxZdDSIFqKOKVUaHZ8cr5TdRpe3lipt1kyWNjO5QkKKCR0hkZ2jriGKBZytoJuyzEskMgSJOV4bRu2I5yWkJtuDmlx4pSMVrohAZypYuyu6ldb6pocRA8beeR1VWQQLZ4VxlZwaUpZRhqjbsQhI0D6EM9DnPORCJoQJ5m3iz2SsW874DZtQEn0s0OglPYamaTiZ3yoP+gPSFdPhF0JMUqoiHMhWQMh/R0G2V1JEjdHs6caYJxFfqKjimskk88uHm+dLrOVXsfA4QlaxjD54kNV5PdJfhwlfbiBIKvxAi+Y8O8x6RHfxmlDsR4R1Gid5sP4MInzflyhn0z65y1C7FsTFjcHfOjigjHcoseDuHYxUc7q7NDXkm5yWygh1o1egGom7oqwBc8kwjAL/rbhRGt3Wu4iFPMU/bCr3l7F66uVnJjWEiumGY+UXDXxdK1Hsc3nsNgQpwlFA8chmpQLq8OLJuXlvH1CiFRr1VILGSsE/cLk0kzMBtJXfXj9i+sM/2b4gMnU37vX8QU40AS9H1F+0yIr0W6kmMhX/URpl0gS7bX+MdxE+SzZr62DELfrUlaIMrodn4+sEgDqYoYeBPL7mBto0SDxQO5zJpE0TSfOHErs+Kvj7qDURakO1s+5/pJng+uacu3xwRJcpqwVTnrGByz9IxcfAbQkpUfkeL2Mg7ZbYKonH12+Xsh3HlF7edUzhRW4dlpVFQtQKOpE8xuER2TtbxDPNpfWwN9410hAxrfazftsIgv7jhk0Nclg3VOGsuZSHGdUgqGuymsUs73jr0chYN+tum9k7RxU5Kf
+ 3patgt8i
+ 3O4v+bQc4p114mDBCKwIoCENoo9TTAaHEwWCgHZPz5Vh4W0D0XH+D6LV5Q+qyPcUeZIC0Yau116zNA2gfeHxdkgVyE+MrqdgC1Lqmmy+EdFZfH73KfPCp3qxeOlIO5UkENg7NMhkojtbBscHEpdTqPC02OVGIdgkoSO6ee7Ilq/ya8Qrc/onVZBd3SE7y2XAJmtm2wNIBSDBkz4imF2/3cs3bunYGuEcuUi1Bvylf7pLeyyEMg0Us3iWWNatPXDN/FrCI0UXA90ps19oZKgkMyOUr0YQ+KgEMYgGnQdcg4kfaNycnQ9LTg5xEzn4Ax4IkpRvzCFzMsTtLIjTej9rIDwY0MvHbRDJRoIxGqqPC9pwHnLPjQpMKwwCRPAR3tyJuUHFL0JEXVIoV0WMpkn5yS/e8omJGTvH+KsXhVqd1luhY5aOnnnXasC9ZMzyI9QiT7ohV2nbEgXYu+Rhn/ln4GR7RF9DbwsfCjoBAVp3QS0qx7qars3beBySZN2PxptMZlTYZI6SDl+i7PPy4tTuD+NNYCJ9gpHspuCbQveyzoIfsWxg2a63uDgwZot7OIpqD/wFMn6XEGs9sPnBd2iGGqAB3IEF/IBRa1xoRMcpbkj/pnVvmxdvR3eNbicFoFkECLNgGD1wFyzgHFeXT2PRyWMRI3kfmH3u6T1uCetB3vEY/XncPakAaGNvebtw7ei9BQtsvt7VL6mRwmWZaVM04EDuC/bf6W0c0A4jnXKASR7+14/IxL55KwfYtw6IFoPQ+f/xVjh2IoAXUiitbF+saPSAUOQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -104,89 +101,139 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] mm: order mismatch in free_frozen_page_commit() defeats
-  kswapd backoff
-- [Medium] mm: higher zone recovery clears node-wide kswapd hopeless
-  state
-- [Low] mm: free_one_page() never clears kswapd hopeless state on
-  CONFIG_SMP=3Dn
+- [Medium] mm: stale memcg_lru_seq in shrink_many() drops rotations
+  after wraparound
+- [Medium] mm: lru_gen_rotate_memcg() takes memcg_lru.lock without
+  lockless pre-checks
 --
 
-commit 5b5a3ad034d1d029ede1f6b3b386a5cf727b9171
+commit 55aaa902b39a3a430ade58ca8006bc53549225ae
 Author: David Stevens <stevensd@google.com>
 
-mm: always clear kswapd hopeless when above wmark
+mm/mglru: rotate memcgs as soon as aging is observed
 
-This commit removes the num_node_state(N_MEMORY) > 1 check in
-free_frozen_page_commit() so that clearing ZONE_BELOW_HIGH resets
-kswapd_failures on single-node systems as well as multi-node systems.
+This commit makes all threads that observe aging in try_to_shrink_lruvec()
+attempt to rotate the memcg to the young generation, and passes a
+snapshotted memcg_lru.seq to lru_gen_rotate_memcg() so rotations from
+stale memcg LRU generations are skipped.
 
-> diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-> index aa1ed599c7c6b..f4f6658d4e67a 100644
-> --- a/mm/page_alloc.c
-> +++ b/mm/page_alloc.c
-> @@ -2938,14 +2938,11 @@ static bool free_frozen_page_commit(struct zone *=
-zone,
->  		clear_bit(ZONE_BELOW_HIGH, &zone->flags);
+> diff --git a/mm/vmscan.c b/mm/vmscan.c
+> index 3db55735b8628..a2b267f0c4a4d 100644
+> --- a/mm/vmscan.c
+> +++ b/mm/vmscan.c
+> @@ -4757,7 +4757,7 @@ static void lru_gen_del_memcg(struct lru_gen_memcg =
+*memcg_lru,
+>  	hlist_nulls_del_init_rcu(&lrugen->list);
+>  }
 > =20
->  		/*
-> -		 * Assume that memory pressure on this node is gone and may be
-> -		 * in a reclaimable state. If a memory fallback node exists,
-> -		 * direct reclaim may not have been triggered, causing a
-> -		 * 'hopeless node' to stay in that state for a while.  Let
-> -		 * kswapd work again by resetting kswapd_failures.
-> +		 * Assume that memory pressure is gone and this node may be in
-> +		 * a reclaimable state. Let kswapd start the next time we fall
-> +		 * below the low wmark by resetting kswapd_failures.
->  		 */
-> -		if (kswapd_test_hopeless(pgdat) &&
-> -		    num_node_state(N_MEMORY) > 1)
-> +		if (kswapd_test_hopeless(pgdat))
->  			kswapd_clear_hopeless(pgdat, KSWAPD_CLEAR_HOPELESS_PCP);
->  	}
->  	return ret;
+> -static void lru_gen_rotate_memcg(struct lruvec *lruvec, int op)
+> +static void lru_gen_rotate_memcg(struct lruvec *lruvec, int op, unsigned=
+ long src_seq)
+>  {
+>  	int seg;
+>  	int old, new;
+> @@ -4767,6 +4767,9 @@ static void lru_gen_rotate_memcg(struct lruvec *lru=
+vec, int op)
+> =20
+>  	spin_lock_irqsave(&pgdat->memcg_lru.lock, flags);
+> =20
+> +	if (src_seq !=3D pgdat->memcg_lru.seq)
+> +		goto unlock;
+> +
+>  	VM_WARN_ON_ONCE(hlist_nulls_unhashed(&lruvec->lrugen.list));
+> =20
+>  	seg =3D 0;
 
 [Severity: Medium]
-Can clearing kswapd_failures here defeat kswapd backoff on fragmented,
-unreclaimable single-node systems?
+Can lru_gen_rotate_memcg() avoid taking pgdat->memcg_lru.lock when a
+rotation is already a no-op?
 
-get_page_from_freelist() sets ZONE_BELOW_HIGH when a high-order
-allocation fails due to fragmentation, even with order-0 free pages
-above high_wmark_pages(zone).  The next order-0 PCP drain then satisfies
-the order-0 watermark check here and resets kswapd_failures.
+Now that try_to_shrink_lruvec() returns should_age even when
+try_to_inc_max_seq() returns false, every concurrent reclaimer observing
+aging calls lru_gen_rotate_memcg() repeatedly while aging is in progress
+or after the memcg is already in the young generation.
 
-If this happens during kswapd_try_to_sleep()'s short sleep, kswapd never
-enters full sleep; otherwise the next high-order allocation wakes it
-again for repeated futile reclaim sweeps and sustained CPU burn.
+Each call runs get_random_u32_below() and takes the per-node
+IRQ-disabling pgdat->memcg_lru.lock only to jump to unlock, increasing
+lock contention across reclaim and memcg online/release paths on the
+node.
+
+Locklessly checking src_seq !=3D READ_ONCE(pgdat->memcg_lru.seq) and, for
+MEMCG_LRU_YOUNG, whether READ_ONCE(lruvec->lrugen.gen) is already
+get_memcg_gen(src_seq + 1) with READ_ONCE(lruvec->lrugen.seg) =3D=3D 0 befo=
+re
+taking the lock would skip those redundant acquisitions.
+
+[ ... ]
+
+> @@ -5687,8 +5687,9 @@ static void shrink_many(struct pglist_data *pgdat, =
+struct scan_control *sc)
+>  	struct lru_gen_folio *lrugen;
+>  	struct mem_cgroup *memcg;
+>  	struct hlist_nulls_node *pos;
+> +	unsigned long memcg_lru_seq =3D READ_ONCE(pgdat->memcg_lru.seq);
+> =20
+> -	gen =3D get_memcg_gen(READ_ONCE(pgdat->memcg_lru.seq));
+> +	gen =3D get_memcg_gen(memcg_lru_seq);
+>  	bin =3D first_bin =3D get_random_u32_below(MEMCG_NR_BINS);
+>  restart:
+>  	/* Yield between bins/retries that contain only skipped entries. */
+> @@ -5701,7 +5702,7 @@ static void shrink_many(struct pglist_data *pgdat, =
+struct scan_control *sc)
+> =20
+>  	hlist_nulls_for_each_entry_rcu(lrugen, pos, &pgdat->memcg_lru.fifo[gen]=
+[bin], list) {
+>  		if (op) {
+> -			lru_gen_rotate_memcg(lruvec, op);
+> +			lru_gen_rotate_memcg(lruvec, op, memcg_lru_seq);
+>  			op =3D 0;
+>  		}
+> =20
+> @@ -5741,7 +5742,7 @@ static void shrink_many(struct pglist_data *pgdat, =
+struct scan_control *sc)
+>  	rcu_read_unlock();
+> =20
+>  	if (op)
+> -		lru_gen_rotate_memcg(lruvec, op);
+> +		lru_gen_rotate_memcg(lruvec, op, memcg_lru_seq);
+> =20
+>  	mem_cgroup_put(memcg);
 
 [Severity: Medium]
-Should a single zone recovering above its high watermark clear the
-node-wide kswapd_failures counter?
+Can shrink_many() keep scanning newer generations with a stale
+memcg_lru_seq and drop all of their rotations?
 
-On a single-node system with multiple zones (such as ZONE_NORMAL and
-ZONE_MOVABLE), normal churn in a higher zone can clear ZONE_BELOW_HIGH
-and reset pgdat->kswapd_failures while a lower zone remains exhausted
-and unreclaimable.
+memcg_lru_seq is read once at entry and never re-checked across loop
+iterations, restarts, or remaining bins.  While a reclaimer is in
+shrink_one() or cond_resched_tasks_rcu_qs(), other reclaimers can advance
+pgdat->memcg_lru.seq enough to wrap modulo MEMCG_NR_GENS (3):
 
-Lower-zone allocations then wake kswapd in wakeup_kswapd() for another
-MAX_RECLAIM_RETRIES futile cycles, and allow_direct_reclaim() loses its
-hopeless-node bypass when ZONE_MOVABLE clears kswapd_failures,
-re-throttling direct reclaimers.
+CPU0                                    CPU1
+shrink_many()
+  memcg_lru_seq =3D S
+  gen =3D S % 3
+  shrink_one(...)
+                                        ... advances pgdat->memcg_lru.seq
+                                            to S + 2 (young gen =3D=3D S % =
+3)
+                                            or S + 3 (old gen =3D=3D S % 3)
+  gen =3D=3D READ_ONCE(lrugen->gen)
+  shrink_one(newer_lruvec, sc)
+  lru_gen_rotate_memcg(..., S)
+    S !=3D pgdat->memcg_lru.seq           <-- rotation dropped
 
-[Severity: Low]
-Will kswapd_clear_hopeless() ever run here on CONFIG_SMP=3Dn kernels?
+Because fifo[gen][*] is repopulated with newer-generation memcgs whose
+lrugen->gen matches gen, shrink_many() shrinks them and then silently
+drops every resulting rotation in lru_gen_rotate_memcg(), degrading memcg
+LRU fairness and wasting scans and lock acquisitions on remaining bins.
 
-On CONFIG_SMP=3Dn, pcp_spin_trylock() always evaluates to NULL, so
-__free_frozen_pages() and free_unref_folios() bypass
-free_frozen_page_commit() and fall back to free_one_page().
-
-Because free_one_page() never clears ZONE_BELOW_HIGH or kswapd_failures,
-kswapd stays disabled on uniprocessor systems until free pages drop to
-the min watermark and direct reclaim succeeds.
+Returning from shrink_many() once
+memcg_lru_seq !=3D READ_ONCE(pgdat->memcg_lru.seq) would avoid scanning
+newer generations after generation memcg_lru_seq has already emptied.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-fix-kswapd=
--v1-0-21028518d649@google.com?part=3D3
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-mglru-agin=
+g-fixes-v1-0-7005cc8d3f9f@google.com?part=3D1
 
