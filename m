@@ -1,93 +1,128 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1D415606A329
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 14:45:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 44069606A329
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 14:49:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DkVkNoS6
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fFslsJWN
 Received: by kanga.kvack.org (Postfix)
-	id E614A6B079C; Thu, 10 Dec 2026 09:45:52 -0500 (EST)
+	id D30386B0874; Thu, 10 Dec 2026 09:49:25 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E12756B07AF; Thu, 10 Dec 2026 09:45:52 -0500 (EST)
+	id CE1146B0875; Thu, 10 Dec 2026 09:49:25 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D28226B07BA; Thu, 10 Dec 2026 09:45:52 -0500 (EST)
+	id BD0D06B0876; Thu, 10 Dec 2026 09:49:25 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 650986B079C
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 09:45:52 -0500 (EST)
-Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id B0BD2A0799
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 14:45:51 +0000 (UTC)
-X-FDA: 85528347702.08.75431A4
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf17.hostedemail.com (Postfix) with ESMTP id F1ED540010
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 14:45:49 +0000 (UTC)
-Authentication-Results: imf17.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=DkVkNoS6;
-	spf=pass (imf17.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 550B76B0874
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 09:49:25 -0500 (EST)
+Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id E3BD812073E
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 14:49:24 +0000 (UTC)
+X-FDA: 85528356648.17.98D7451
+Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
+	by imf25.hostedemail.com (Postfix) with ESMTP id 149CEA0012
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 14:49:22 +0000 (UTC)
+Authentication-Results: imf25.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=fFslsJWN;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf25.hostedemail.com: domain of yphbchou0911@gmail.com designates 209.85.216.49 as permitted sender) smtp.mailfrom=yphbchou0911@gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796913950;
-	b=KPMIxaVVwabRmHayaTA8xkVW+iVBHh00NRD+rjrppYFHaA61hEsbUj9SZVjsLEWbpmTO4e
-	pBL3Srvo0Un0SFEiwdb2YmqAcYQxmlDpV2b4vXGM2E5Pu3xseGyjSNsBRMiS7hr6KLhwB5
-	mrtWc6MDZoVlgVNjxsW7IyD7+fpW+1U=
+	t=1796914163;
+	b=w7XId4h3biIOVDYF/jokuws1YW/o+URlVYINt2f1gPkzdvFeFXDthnxJl9rOh9q+fGajli
+	jw+ncAeTl8j6EN3Jd17fYFbcf9y0ffGp1UT0mpMNlO51A3yERRlltADxtvMIFakVotqGaN
+	v6y2mTZc76sdQawdzdHkKGEt49bvTmc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796913950;
+	s=arc-20220608; t=1796914163;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=09Q4Fb8drzQsqxVhQbj+Cm+RpA2Bwp8HpQ6yADWduus=;
-	b=qS8zmoxuLmDNWhy+aNPwniy2646P9pBsqO3UZyowLD0ytmyb5yx2PlRiMp8WOBbXCNJU7X
-	zbFUP2Dk4JD2LXaOl9rLFC0APsMYwBQ/Ndihzp+7951lxtNT0OCp4bJmZLR6rJ5DxgeGpO
-	fB6XmCHSIRBJca1cLNSbWzPOhKnFx0w=
+	bh=yT4puwbwtxcljbdb4gHo6PRZaA0hUsVQZTN1v2bGzt8=;
+	b=gNm6YrYjAzPy+FqJlFI0eWF9sNanGLNaNaOlgqUPfL8igB/Y5X5wxc1pI+MbYujMyCRtbZ
+	1UTaDZ2Sm7750cIt7Bb6v28A1wzRnOh//MHQf91q7bQygQv9JB5ztHjAwXLM7ZT/FhfpOl
+	WXJu08D9jd2kMoBiK9D2+HaScrzeCOQ=
 ARC-Authentication-Results: i=1;
-	imf17.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=DkVkNoS6;
-	spf=pass (imf17.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 2F923442CF;
-	Thu, 10 Dec 2026 14:45:49 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD3011F00A07;
-	Thu, 10 Dec 2026 14:45:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796913949;
-	bh=09Q4Fb8drzQsqxVhQbj+Cm+RpA2Bwp8HpQ6yADWduus=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DkVkNoS6ICtwKNTwVesffWEviACGI2piAFfyqdAQuCaeVJny+JK5DeMudmqOajVaW
-	 rocxPk8o74t9/GGD1nycKHv1CR7yOUxBUc9hBmE9XgiplDwbcfNB4nzABHXhVLwGyR
-	 WcHWtJJdPac7ZMGtS9OlYO//Cij7ceqVT0524bhRlieKWN1hW0e/rf8yI7SkhfJVdz
-	 JgmAl1SYIr48sDrfmlx0BgzxsA2pZFtFJ7C+invlI6CFHwMAN03qQ66t6rpqdiUlXG
-	 FjvVzD+a4irIpFYks9qI8mKMBA0qkEovUaK++MdEcmlix+RDoZRBgbpiCzIjzAJB6j
-	 x7IOTzRfkdymA==
-From: SJ Park <sj@kernel.org>
-To: liujinlong176@163.com
-Cc: SJ Park <sj@kernel.org>,
-	akpm@linux-foundation.org,
-	damon@lists.linux.dev,
-	linux-mm@kvack.org,
-	liujinlong <liujinlong@kylinos.cn>
-Subject: Re: [PATCH v2 1/2] damon/core: fix 32-bit overflow in age and intervals score
-Date: Thu, 10 Dec 2026 06:45:40 -0800
-Message-ID: <20261210144541.28436-1-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261210024934.1501204-2-liujinlong176@163.com>
-References: 
+	imf25.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=fFslsJWN;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf25.hostedemail.com: domain of yphbchou0911@gmail.com designates 209.85.216.49 as permitted sender) smtp.mailfrom=yphbchou0911@gmail.com
+Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3b602512f9aso1098967a91.1
+        for <linux-mm@kvack.org>; Thu, 10 Dec 2026 06:49:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796914162; x=1797518962; darn=kvack.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=yT4puwbwtxcljbdb4gHo6PRZaA0hUsVQZTN1v2bGzt8=;
+        b=fFslsJWNZ0qkklGU8cWYWOIS61pNyj2/4799eMhbQi1b9DI0QAfEiOMOXCDYK+rJ6Y
+         6GMb6JezOy2DSkNqhh9k3Dl6uj28ztqufRNux8TfSQmkLFdpD7Vei0NyX9dbhUEBDXkw
+         qW6Q6b7fWSGzsDmNPIJG6CEMFGNdlXlKAzmj+8cKHtIhJaAAKEhtPfh1lx/WhPy5EBG0
+         s+Y9cS5QNTJchl3UG93RGdEqwIWo4hT/or7p7Rd63VB12iOKGX491S0OEGlqhjtjglG6
+         G/G1t8SydP1pmk79y5s4w5PrPsEnJ7z9zICO9nt5wgQzlITel2WnKcJw+rFiWOVIZzfu
+         0Skw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796914162; x=1797518962;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=yT4puwbwtxcljbdb4gHo6PRZaA0hUsVQZTN1v2bGzt8=;
+        b=M1ENQ9LLzsyoZOvamr7tYKXtpqBtdeHOVZrFywB3oaYAgw8C65pJQtVEkNtflj5io2
+         BwyxIlQrPubwWgdWzPnYrfyYYQ46CXi3W1vxhoNJJas8PiEmuynRbrLib2lITd9wGiQh
+         jpRfTOOaXFKlRBaq/cPAnPERhwp9as8uc1O++z4NqJva9kuXTMYL4EUARzCSh3JJ5tST
+         z4FcptKBryfpHynGgqxxYi8Bs9U9q6or6QfjoAXblgxS60z8WN/6ktWV/AJZy1YFhUC/
+         4zL60o46fJLfStSD/bUVsarEE3Iywfp+ibg1vyt00n5vG48TVLNaKQ+EfoZJfFg5NVvL
+         RHYg==
+X-Forwarded-Encrypted: i=1; AL+hErHabCYVoMBVYyhM2L1w05nSqYJohqpoemW5TSnbrWcoaA7kivJNRrm1+vuSaB3yw2GfvOl3tGTySw==@kvack.org
+X-Gm-Message-State: AB4q+uG+815WpUC4dqhEINRU+pQUNQe7BJY2uvSqdzraE6EmTP8X3Akf
+	FtZUmkAgQo16WxwmBqV4UWsDBLBVFordSuHcvb7ue1b/2JCQJW8vVmlJ
+X-Gm-Gg: AZFdTZcaRYL1Srlk8O9Ar1FktN7raA1Xhf7M9PJ42LDYBXB2xvLwyRHIHuD8o9EWYie
+	O4hf8wxz0YvtXu32AXvZ+3Cv6sdlavt+Vx8Rouyy4jDGeyKqT3aIj+RQZmIBcgeHIyn6npHKQ7w
+	fNxDQGkhCRQZog5RAasdcxqMxKQeT5D9vIeluK4BP/jGCLbA4ojdM3HeD4tGnUFVAI5dJX9WWvh
+	AoLYqnNS/PJ+ZeeWkaoWlGbwajDf/qqcLNSah+JQqyuSM9/qr9eWcP1bYWFcVHKDkPL14mbZBG5
+	zZH+GqMV/nj/CqZS8zLDUX5MofFob75UNnQmlfW5SufY/3wNYMsbYfZybGwYiqiXiPDJhhb/czr
+	YXrbbuaNhTVCNGJBapQGSRsYTGkSvcuabQ17INR+PV7A20wlFNzJbsJzLmJ3tduWGdcM8tK5yPR
+	yBDRDKfoc3GOGvgAtQhxMHChH+q/6LKy/E/4/5CXEiEPt0asm+XdGisDYYRxkTKFy5s2OwkvYju
+	BZnbcVtpG73IFQ+3NlKD5717fMYV8XaWVHcxqTD3EdtanMywFLLJG/0IwwOgFOuMJ9pDXUPx9Ge
+	SvcaT87Nxrde2uJipCmsajV/LpS/tvG/x+jTwY3rFkecDHS8F83qT5lBa+ex9ihwc8W4uspih/h
+	F8ifZ/0UnyvVP6hqDovYsD66Kq6lvOXuO8BYsGF3sXw==
+X-Received: by 2002:a17:90b:270e:b0:3a4:945e:bc33 with SMTP id 98e67ed59e1d1-3b86f34ad0dmr6478989a91.47.1796914161836;
+        Thu, 10 Dec 2026 06:49:21 -0800 (PST)
+Received: from cchengyang.duckdns.org (36-226-209-114.dynamic-ip.hinet.net. [36.226.209.114])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8a12fc514sm3653520a91.17.2026.12.10.06.49.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 06:49:21 -0800 (PST)
+Date: Thu, 10 Dec 2026 22:49:13 +0800
+From: Cheng-Yang Chou <yphbchou0911@gmail.com>
+To: Peter Zijlstra <peterz@infradead.org>
+Cc: Mike Rapoport <rppt@kernel.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, Dave Hansen <dave.hansen@linux.intel.com>, 
+	Andy Lutomirski <luto@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
+	Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
+	"H . Peter Anvin" <hpa@zytor.com>, x86@kernel.org, Arnd Bergmann <arnd@arndb.de>, 
+	linux-arch@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Ching-Chun Huang <jserv@ccns.ncku.edu.tw>, Chia-Ping Tsai <chia7712@gmail.com>, chengyang.chou@mediatek.com, 
+	Tejun Heo <tj@kernel.org>
+Subject: Re: [PATCH v3 mm] mm/fake-numa: map each CPU only to its own node
+Message-ID: <20261210224349.G1402@cchengyang.duckdns.org>
+References: <20261209153749.15475-1-yphbchou0911@gmail.com>
+ <20261209154039.GV2883950@noisy.programming.kicks-ass.net>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: F1ED540010
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209154039.GV2883950@noisy.programming.kicks-ass.net>
+X-Stat-Signature: 79iybor3ic6z16b3x6niq86tu8crqoy8
+X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Stat-Signature: 61ictntqxgeg4b3sn9xkemjsmz991jkp
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796913949-838324
-X-HE-Meta: U2FsdGVkX1/sPKmZ6/p5aIonHBeF5nHZkLaUmDvtzaw/ms6089Mj6+DS5RTyh2FfNgIg0K2mxFTQCJSqybngOlaTHpyrUZKeZF62dIKYZ3sEtFyZfOxCsv9sHWfuqtH/nc3W/klyVUpzgTC9fip9pg6HyFPEiHsbY+9XxJN/N4KTQK9NntL33Ayf7J+5d47ZRXCeNzNR5AwEbjxTVPesclv0ePoGJh22GfQUDtTbmTXhc5M7Kluo2zvmOILTwqHMVW3HYNcu225L0YLWbiTsztkYGGSArL/enHui5+zk3EGyuHb2aawfLx2ARCA2o850vNhPlO594gHLf9HFLu5JAM7+hMPGf3JOJ6B0NJcRqVJVVTPou8V4eqZCVp/IEefzCvn/wNBfGERtZIvtpx+gq5XRskJBzGS9fDUJCbwX/zyG+17XJBoWVVnuUulTk2H6YhnIMgo8OrVyYac7/LJUqTVtDvZUYJw9Sqe1Y5MFnjEctbfyOkUv0vUQsN2lbr/s5XG/6aSYy0b/c/74Jxqb0iSV4d45N19Z/mRNLP6DLh9uWsZpNmg2SYVKXkxcsZebx7lLvNDxE5Cc1haBFBhNkYvignv/RxwuuwYvi1k35YzHlPszGG3NQxiXDXAWdGfp2Qfdch3QvLrY9PYn/q6irB22R/lhQf01GE84/ngAE29mfZueKMSFXWfy4DY8Zv+gXfeso6dZ9PGejo5bRd79xVLIutr7awPpb/7klPyouzsoozRd2+rNkHikrQo+eepdk/YmvDIz37/4pyc9Y/gcEGgsS8n3DPkVjwoq1EmOs9NsfWfr11ULUGJLdQC3XE73w5wmvJoO7G+7eAXtFLGbM7qT0F9CBGwt+un5QPnCXVQpeJrE0qA0OOy1FY2AeJ0BHhZTGKoxhTMV4JB2wg7f+M5nTftljLhOkdyzfWhka7vD30K5gvPb51E4EyBLKy/Cf18IdN78sty8RCAi7tT
- Ve7qP4mr
- VdINKOmljTXMdcqg6Aiu1uPVEKKOH/uQH2f+ZwGSYqz4VLKgJYg7WrMbVXzllqdiCeMtN4jl1VKlV3YLvDOaprsh7UBeUKJQnxmTitVwjeS5+01l58uFpvs6QhyTTjoNHx2ZRaA1+MifwJBywnFbVu8gvvTzwkwY2FhBix7fg1CPT+YxsTQR71DEqYgBaHsMmJnZN5Bmvb9AmjvIOuD4nK4kBEP17JC/GX5F7G/g9jZvBYNcI8Fz4mfIhLslBc2qlBepnmepgoS+0w2MG7bWRHzeYzln1qvP3pnkB+xkUTuGKdaeAR0HYzwubXMnF/J3woC7kUMSDFPy7cNTSYYiAwBbFJuuT0C/gb6Ycx+ccL0xZVD/z/pCuKbFdHG67IRA0m8B9+9kA6L3h2tdB8XcrceSH2qVmnrlSFEbkBQwoX80PsaeOnvFEpwXPyiISzB8UUlEu2ricAMEewrQ=
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 149CEA0012
+X-HE-Tag: 1796914162-505820
+X-HE-Meta: U2FsdGVkX18fKHcNNjjESVs87RvvWaf/zZAD085pUtrop5lTe8R7x3mW0x1WVMmkpAeNYd6KEN71OMq1gWpjIXZ2Y9FPwkzGAI+IHiH+n2ESEaIx5s5QO7aIALRN8ckPbwWW1VzpygCCUqMmErG7z2MJLoMWV0N/Oyt1NazKmYkkbP/OfgGUQ4jSa/G0/m04cPpUPT/rp8b0OF6lFimdoM+z+yuvn7NL5WtOnvORYX83UfakY8qnsSqAxxA3pnmaABiVF07MYXbqC0DTQwZPGsQoTTO1GYpwlZw2tXxm4eGyek3GBRUaqiiLkogxlA3HPkkQf7WWu9LgRUdAmL2578PTk2pTrammZGSh5ePnW6sCZ5Q3Ch5ZLl0T5nnjRispF3Y202K6gANWk1BYW6lkYG7pjBYhs4yVCrCPakTCMBAoZGYTVoTB9tdfBxSPpaSYfiXJlJLwIHM3eo6sdXQR+SPI12iIveio3MggJ5qxnKec3hKq7smXRZ26Cc0v3T87XrnkJogJsySqRGwO1u/5LbsAt2usIVr1vRFg3BKuvGx+78trcJF0mGswzxT317ZzyD0qQZV2DA+x0ZKKR4brkA7nTscJiiOgaAZq/NJwii4ZNDRNKik93a8JCm0ZRZtA9iEmE+GbYtJfPSnvL+L6FBD0PN2W0m3naQyaZhWQJKuOB4SxBz6ZEeAgnBa1WW+xML0nRANGQxCVb13RHinlZj9pIXvhrsdIK07kL3BrmWAle6odWQxmmjwh3/6q/7egw//a4bFPkeKRXwYWgxly+QWlueNyTu8Dr9JBmhucThSoNEMc6TqTE3VohebkS6pLGXvwOSy1A0yPls01l8X6xNSBhjyKKekfum1hVpxUe6clgazDrr8LeA0jVd7n/Z3Pwovox2G31uuFTmsViSx3oS4EXbRfs04IxCYk5cdgW+sdQuoeO6/xg+kqOqxyVcLlpW/82pbwMWEQQxjiEiW
+ 7zQMSr0k
+ 8agXKEAWK5ApnlFa2U3O3eSCgekMRsb/Gg4gYZkdN6Xb79s4K3SIDA91xLUj2Z7e74iYUkUHxdoIyEOLmJ9LvvyxwncQZ9porIk1rfBr9UwJl89Wc5wErzwrq9OaY45nSFfhSN4njznMouazUUIk9CMQDSt5S/ZpnGHSAUnXY85RuV1XkEAp0W9BS050ZqOw9WlNj6poi1ouN9gW7+1f1fl8cGox8xXrYZlxGqkO2Z+LmP8an8JNRyHXNY7Zzx0AlpVa5CZ0UC10WvYfxQet1fzz3OxcElQvxeRkUEGCgABleHtERnAuBm1ER9+w3DAY7L7rX6IfbDf8pw5f+JNsRZHEuuMnhRCt49PElInkC1Dl7otLNpov5WIReQjgC/EaoOZSstFXT+zOZFOAKrFMhdQmliUG3Efj1iSY/8IYCBowUQetQGOKobHYNTQAZMBd6a4j0Nde2aETFDAjHyTkwnNhWynUOR1UbbPCOqRe2987CthcXcIV2d8IWBbQqTrdWEw4OUAnbo15QMw64dEr5dnSSikoi0qMbgluUxIL7vVGA5h+ErowthgCSshuhL0OaIXVsBaafK7u0HEtV8JVTzxSjgx6G8U24Ay3xs7i0uMOp6K/aOJ7eyeCmTzXoId86gMT6H3b6y9tHDPLfzMbLHlXAwdl54RWKlxIujr8yh/vtvYXRfo7h8rKhJbYvoHTGlhnbMo575Vvj9CjwtKbi8loE6A==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,79 +131,21 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 10 Dec 2026 10:49:33 +0800 liujinlong176@163.com wrote:
+Hi Peter,
 
-> From: liujinlong <liujinlong@kylinos.cn>
-> 
-> On 32-bit, damon_age_for_new_attrs() multiplies age by aggr_interval
-> in unsigned long, which overflows after about 72 minutes of monitoring
-> with default intervals, producing incorrect age values when monitoring
-> attributes change.  damon_get_intervals_score() multiplies sz_region
-> by aggr_samples in the same way, overflowing with regions larger than
-> about 200 MB under default intervals, producing incorrect scores for
-> interval auto-tuning.
-> 
-> Use div64_u64 for the age conversion and u64 intermediates with
-> div_u64 and mul_u64_u64_div_u64 for the intervals score calculation
-> to avoid both the overflow and 32-bit linking errors from raw 64-bit
-> division.
-> 
-> Fixes: 2f5bef5a590b ("mm/damon/core: update monitoring results for new monitoring attributes")
-> Fixes: f04b0fedbe71 ("mm/damon/core: implement intervals auto-tuning")
-
-Seems this patch is fixing two bugs.  Could you please split this patch for
-each bug?
-
-> Signed-off-by: liujinlong <liujinlong@kylinos.cn>
-> ---
->  mm/damon/core.c | 16 +++++++++-------
->  1 file changed, 9 insertions(+), 7 deletions(-)
-> 
-> diff --git a/mm/damon/core.c b/mm/damon/core.c
-> index a1ac9cd65c33..046f9acb1362 100644
-> --- a/mm/damon/core.c
-> +++ b/mm/damon/core.c
-> @@ -991,7 +991,8 @@ static bool damon_attrs_equals(const struct damon_attrs *attrs1,
->  static unsigned int damon_age_for_new_attrs(unsigned int age,
->  		struct damon_attrs *old_attrs, struct damon_attrs *new_attrs)
->  {
-> -	return age * old_attrs->aggr_interval / new_attrs->aggr_interval;
-> +	return div64_u64((u64)age * old_attrs->aggr_interval,
-> +			new_attrs->aggr_interval);
->  }
->  
->  /* convert sample ratio in bp (per 10,000) to count */
-> @@ -2379,20 +2380,21 @@ static unsigned long damon_get_intervals_score(struct damon_ctx *c)
->  {
->  	struct damon_target *t;
->  	struct damon_region *r;
-> -	unsigned long sz_region, max_access_events = 0, access_events = 0;
-> -	unsigned long target_access_events;
-> +	unsigned long sz_region;
-> +	u64 max_access_events = 0, access_events = 0;
-> +	u64 target_access_events;
->  	unsigned long goal_bp = c->attrs.intervals_goal.access_bp;
->  
->  	damon_for_each_target(t, c) {
->  		damon_for_each_region(r, t) {
->  			sz_region = damon_sz_region(r);
-> -			max_access_events += sz_region * c->attrs.aggr_samples;
-> -			access_events += sz_region * r->nr_accesses;
-> +			max_access_events += (u64)sz_region * c->attrs.aggr_samples;
-> +			access_events += (u64)sz_region * r->nr_accesses;
->  		}
->  	}
-> -	target_access_events = max_access_events * goal_bp / 10000;
-> +	target_access_events = div_u64(max_access_events * goal_bp, 10000);
->  	target_access_events = target_access_events ? : 1;
-> -	return mult_frac(access_events, 10000, target_access_events);
-> +	return mul_u64_u64_div_u64(access_events, 10000, target_access_events);
-
-Sashiko raised a concern here.  Could you please address it?
-
-
-Thanks,
-SJ
-
+On Wed, Dec 09, 2026 at 04:40:39PM +0100, Peter Zijlstra wrote:
 [...]
+
+> ISTR suggesting deprecating/removing fake numa support for x86 due to
+> qemu and friends allowing spoofing all sorts of numa topologies in a
+> more consistent manner.
+
+As Mike suggested, I replied in the v2 thread [1] and asked about this
+there. PTAL, thanks.
+
+[1]: https://lore.kernel.org/all/20261210212707.G974e@cchengyang.duckdns.org/
+
+-- 
+Cheers,
+Cheng-Yang
 
