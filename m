@@ -1,99 +1,148 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CAE90606A31A
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 16:56:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9F621606A327
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 16:58:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=msKxlNkb
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I3kcnPH2
 Received: by kanga.kvack.org (Postfix)
-	id E76BF6B08D1; Thu, 10 Dec 2026 11:56:54 -0500 (EST)
+	id C09566B08D3; Thu, 10 Dec 2026 11:58:30 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E4E236B08D3; Thu, 10 Dec 2026 11:56:54 -0500 (EST)
+	id BE13A6B08D5; Thu, 10 Dec 2026 11:58:30 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D15EE6B08D4; Thu, 10 Dec 2026 11:56:54 -0500 (EST)
+	id AD3F76B08D6; Thu, 10 Dec 2026 11:58:30 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 9F0056B08D1
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 11:56:54 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 15D7D805E7
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 16:56:49 +0000 (UTC)
-X-FDA: 85528677738.12.AF20D6A
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf13.hostedemail.com (Postfix) with ESMTP id 682662000A
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 16:56:47 +0000 (UTC)
-Authentication-Results: imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=msKxlNkb;
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 3B1246B08D3
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 11:58:30 -0500 (EST)
+Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id BA754A02E2
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 16:58:29 +0000 (UTC)
+X-FDA: 85528681938.19.56CB7F3
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf15.hostedemail.com (Postfix) with ESMTP id DFBD0A0013
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 16:58:27 +0000 (UTC)
+Authentication-Results: imf15.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=I3kcnPH2;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf13.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf15.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796921807;
-	b=pRcqNFCa0RJssYSkLPiu/NoIGPcwIM1yiviVNE4UvZo+Dh/FzaJPXp/t/EnwDG8Gyg5W0v
-	k0zz4cNnnkDL/xlak5VVD2PuWGOEzifGh60iVlgtia58G9TrChhqmkStmSGYn/BbIRWpJB
-	BdQd/Mvg9IuFp4gffvlplX2a2LgZcrw=
+	t=1796921908;
+	b=gA526T4eTRJ8x0HpFLgRCcQyl5MfOSp5RcM30X9nR5gFeIKMrBVQIbiSiNZOHI82TBoa7Z
+	cuKFT848+V2B4FGa25IV4JqLZFO53WH6RtmfbwYYlucUUF+z9dquTVlPtF6fEJGIJHGsdm
+	wGRX7ldK5NvAzbZw6scAbTj3glaoIF0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796921807;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1796921908;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=keyF3t4GtekeK7n2M36lQCb4TZ14DHnfA9f54tDiKCE=;
-	b=TWpllGiiofbG96w6qAXJaqeM7gvlLSN/ELVhn4taKRNjwcx+q5YNo5mHXC+/L5LYwMfW5U
-	HSwzzLC44+9JUHP+Wn66dn/NHs7fTxumnit2ESXb6/vz44I8KfyuwiJnUFLoT3s1PrpCRw
-	JLVXGETKchfoAcpKORA+/Im6dPnDk0Q=
+	bh=3Yi+c+Brgjh5F0Sos9gN61k0Bh0l11a/iLTnZnr/hFA=;
+	b=b7OWpEngo4qWszG+JNHL90ylC3RRHDeWSPmV04KdZkcrVvJ3/TCfQL4h+VBfpj5XUCmG0X
+	3EYNqJadrT4lSrVA49XkRZStgGRYBBYxWrXjBStAG9Z+WWBp94xBf67pp0BCijs8bzhtdr
+	POn4Y5ozO4VNB8E7YwXrWgzS6FeJqEk=
 ARC-Authentication-Results: i=1;
-	imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=msKxlNkb;
+	imf15.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=I3kcnPH2;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf13.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf15.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 05AEE605C4;
-	Thu, 10 Dec 2026 16:56:46 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CF011F0092B;
-	Thu, 10 Dec 2026 16:56:41 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 16E2A453C1;
+	Thu, 10 Dec 2026 16:58:27 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 799501F00936;
+	Thu, 10 Dec 2026 16:58:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796921805;
-	bh=keyF3t4GtekeK7n2M36lQCb4TZ14DHnfA9f54tDiKCE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=msKxlNkbE4H14+Obyb11mVcWA/bUopEVGb6V6/OYmDCut5arpp4LNrlfflyMpEh80
-	 gDt+VRhXoDdrU9c2Gc/MusNHeYzTxAIYMESq5U+sCBDEo151dcV1/hY9zWaJWpOYMJ
-	 SyFGcc5vQDdDDS0uRAlwG3iY6tqY+ObakZhM0y65uu4/wqxg40bDLpifep/ib/elZ6
-	 c6mAeD7fJut3e9jFYN5GfOiSSmr/ZIABH8te/f/6yBrYNmiQFMAZZeowkP8Moc9Zhe
-	 aftyGCy5/zrcnKwGTx4YX0dgRekmhJWYUI90BzwKiN7+DAdQ0Ve9iys8TJsyk4TJV9
-	 uHq9KSMvTrBgg==
-Message-ID: <sashiko-outbox-261680@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 7/8] cgroup/freezer: don't hold cgroup_mutex for
- cgroup.freeze
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Shakeel Butt" <shakeel.butt@linux.dev>, "Tejun Heo" <tj@kernel.org>
-Cc: "Andrew Morton" <akpm@linux-foundation.org>, "Johannes Weiner" <hannes@cmpxchg.org>, "Michal
- Koutny" <mkoutny@suse.com>, "Michal Hocko" <mhocko@kernel.org>, "Roman
- Gushchin" <roman.gushchin@linux.dev>, "Christian Brauner" <brauner@kernel.org>, "Oleg
- Nesterov" <oleg@redhat.com>, "Sebastian Andrzej Siewior" <bigeasy@linutronix.de>, "Suren
- Baghdasaryan" <surenb@google.com>, "T . J . Mercier" <tjmercier@google.com>, "Usama
- Arif" <usama.arif@linux.dev>, "Meta kernel team" <kernel-team@meta.com>, linux-mm@kvack.org, "Espen
- Tveit" <espen.tveit@outlook.com>
-In-Reply-To: <20261209165525.3433580-8-shakeel.butt@linux.dev>
-References: <20261209165525.3433580-1-shakeel.butt@linux.dev>
- <20261209165525.3433580-8-shakeel.butt@linux.dev>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796921907;
+	bh=3Yi+c+Brgjh5F0Sos9gN61k0Bh0l11a/iLTnZnr/hFA=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=I3kcnPH2aH22RzKRrgbiqQDPxAXqXB7pVWnKFceEiktb3AI2QHOxGpmZ0jKwt83Mp
+	 EbLH27bENAWJ0OYoCDRTix6xysCqmvek3XRYZo9IMXqM7TtZl7n43+0tvNAONVEl4T
+	 evJobkcFj4cb+SSG+mUM6BCQkKkvoLB1IKxDMgIH5Df12dQp51MPHnnjlzZcuKEAtd
+	 Dwo2R6VbifUGH/IiNjD9H22/zm7bdrjZvIYUZQBZ3V+fnPLvmZmOpeNgVC4uDvqeVr
+	 9WdRjOlzHhGyqQoy7c884IF1DdBR0gYa4yQFyV9AqthZZWWTj7/5m5OsUn6p9BIHuP
+	 FLh7Q1c+eeTTA==
+Message-ID: <839efdca-ba0f-42de-8256-231e682c4a23@kernel.org>
+Date: Thu, 10 Dec 2026 17:58:18 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 16:56:37 +0000
-X-Rspamd-Server: rspam04
-X-Rspam-User:
-X-Rspamd-Queue-Id: 682662000A
-X-Stat-Signature: ajti3d6mdzjd4rwhnhihkucwrhwo4tw5
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH 1/5] mm/madvise: add MADV_UNFREE to keep what is left
+ after MADV_FREE
+To: "Liam R. Howlett (Google)" <liam@infradead.org>
+Cc: Hirotaka Yamagata <hiro@pisnp.net>, ljs@kernel.org,
+ akpm@linux-foundation.org, linux-api@vger.kernel.org, chrisl@kernel.org,
+ kasong@tencent.com, rostedt@goodmis.org, mhiramat@kernel.org, arnd@arndb.de,
+ hannes@cmpxchg.org, mhocko@kernel.org, roman.gushchin@linux.dev,
+ shakeel.butt@linux.dev, linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+ linux-fsdevel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+ linux-arch@vger.kernel.org, cgroups@vger.kernel.org, jstultz@google.com,
+ minchan@kernel.org, raging@google.com, ishitatsuyuki@google.com
+References: <m2rlaymsgsd4klnonfg323szdnpfmfrj5ljpdre2pab4lhfhaa@xgxxltxmpy4w>
+ <20261209183228.1312235-1-liam@infradead.org>
+ <20261209183228.1312235-2-liam@infradead.org>
+ <11f63899-4729-43ee-b0c6-d6eeb605a1fa@kernel.org>
+ <m3dcg36gq3dlnehkypdng66znrxkvqmtgy54ofwdjiemn4wvzc@uxqsptkwnb6l>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <m3dcg36gq3dlnehkypdng66znrxkvqmtgy54ofwdjiemn4wvzc@uxqsptkwnb6l>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: ots477kaugzw5typeqee8ew9ni3io7yc
+X-Spam-Status: No, score=-13.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796921807-467666
-X-HE-Meta: U2FsdGVkX19hiEl/gniRD46CSsx+ifAHyWDCxX23IY3qMmqX6Noi1R9nDmedPt3Xgtzqy2v1ejtOObx8RFQYwwiAZZVSU5mYhJvlUqiu9GB/+W0C1bI9geHf0bGfz6OH3xguOGcdiC6s1khuplt6mUGuZSKO36Fqx/hxIA92/fxJ7AfwQmCcNEJ4NFrUvLuJ2lJI9MH0IhyuSOXkqRVjQN3w1MJLUrs7ZpUwrSQ6wCIVprolGrgQpgRUXOKhITZvd6nbZ20BRYqVSnsMuNwGlvRl+4ebSlYujK1ZmU8p7oM6NZfx5FCqF/DHCZ9rZmrPhn6D89ikmosrHPXJU4aXa5P+rHaqpbol4Icy5QTFPAzV9IrKnh0MKq8ZFALz1EYsYlpnDGKPH6Fb5ypGjyo1DdOD6G4TbkBB+UK1UhjoH+UIa+fhMZulXv6r/kCQe0paEmvYaF50uLcVeM8sojHu7rijPTTEqJJbM/IhLKtxfqqSB5HLA7sLmjXU1hEA7DJSckxh0J1kwpGLRUCR70nsisFgyCkqlcErgksYDJBhK3rEYZAXp46wpI8FTNwBogSf2o+Q3/PIyCZRjVuuolQc5JA02DrCbMi9H6tm8Ii79JIqFKFNptIlb0Gvc3L3qY58uHOX7kMq3W+3SPimqKjuiLGs0JaO0fpp8KWRFBK1F9+t6eZ/AjlkV10EJmkeFHB2s86qvN1cRZ26beE5s5S6AAYnXP5QQSc1sPAm5PZC8w2BqD9mKf8ltH3qoMPxBvdtWDhl3g5GDXr1/1pmwsniZ2oRPTXtBas9zCM0Lj+Woh2TNW7q+LY7yTDMoX0+o9LC8dVs73z6MZ1HAX4ehY2PgmbOlgL1a11RzqAS8cuKUqtbl2LACw3jtani9JxKXrOslrcISL0DWlJCtFJd9Qu3JUFxIab702zsQ6f4Eb8Q0ev33hb6/kyJoyiWH3cYp8S7rpD0YFjJ1aGErKY7XT7
- cLdhz93X
- VaxA5p+rPkgepnCTf9O4lE5evtHycLOjqo25aaQKUC7oZLyv/RHXqKDUxy1eWTGgNKGhBLf570fJzGHcglCghwYXIne97rGZyt8kCljEdue7ZqLqBrSOBuH1E0QFfux3mc1ZjzNmpAxNvm3JSbaEc7sz+5O+IlT7PdfTzDAdmd0GjmEtUHBX881oxV68FM/18m7X5xRQRwnGasBTuiybrOUS/yWAtUX5OFwaRuI0iWpmammebdsXyTtVZFCJGNLvcJ64cIorzQYsu/YsaFu3cyhj8kW93ppFvqbVJadkT+9DtCwo1jPqpuNjmIG2pgA1llilmRWiXSSz+tP0MR2yQBTErgHmYHY6zFSUckUGKyJXSj9I24sjX7ctquHyzTawNKGTz6GX2X9dvWFC+DU6YM6ws+mc0O0yYCNv4Qn01kemBqtb3b7pH+/rffxar/aJ+otSpDu+5JRV4VnmU7rJims6/Ezf78ydD3UGyMQKOfRJys5qwRbfDL+t5X/IlEjF37jRtoiGV/zFS57H4ix2JS/iM0DBWZM471tfA/dhzZO4rG8w4vjtyzIOWTOrgU/fzcHRPsdfPaNEytxW8Xur/bhrp0RK4Z1XIB9I2bvF3iSrclxMkhj26QIB5AdWveDGeptjEbDCM/Dd6K9ELR/6iE7Bt3aAhAsyAlrhIcC5wFCycUFiFvOg/N8zqW87RB1MiJUZbluFViCsPv1+ha13jguOiSXpmTVobG11MLfVrjQrykbNnv9Mdwwhps/vfjAnD+Eejc3Mx0/GNvEuQQ4IzdbR2Z9/cHsOfhSQ8I8/7Gx9XRJI=
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-Rspam-User:
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: DFBD0A0013
+X-HE-Tag: 1796921907-460288
+X-HE-Meta: U2FsdGVkX1+dWhSjA4xbuaJoyBr2O/Kq21OhQ4xaLACbHp48A5k1iceNLQK78IogbCdPOrT8LtFYa3WX5SxmGgZ7uvIyY6YoX7gpIlPEhLlRQkU8EBKK/x0eBQAmvTpvOj9iKqatniiOjgFY2kpv56aqELcC/elAk/qKfzxoHoF5BggKb7TK/i/uf0Sz2pMolM02bnnI567Ut4PFVI00B+4ce7wUr95CVo8dozNXEhYxf1w7T8cnRKthdoPqSF1LFC4LASiC3N5mb0d6VV+cBx96Q1jjtfDt+cqlykylvAqBj3UA86dc5Poy5/eegYhPb6ib5lN/+rMq7Llbd1vTPLA68iKcCOYLgzOPG2WmgiKoetlaA0EGFg9b8ZejySnxW+iUya5dw3FNBpSIEqOmkOIMYlHPc+1ovmWU2RX+/ZsxJflTEXjCZJh3Hp8lHfHB5Nt+QtfHkhdd7BnEerqNZhw1MvChRin7va3/V7V2VyXcb3eb6jY1B7Kz5gsrYeB0qYqLL+GW9SU9GSUkab87eJyuEO4AdQGTahO6uaq54QYrSqmiQv/nKD1Pr4F1AjYmPvIl49Buy5b7+1FTThDqjW++1L9MrsqYJfTr+ollT1bsFQmYWZvB0+Iumv194VxiTGIr4cT/8I69rJrLy7G9mGYx53x3EI9cNBb8PgJAXMZd4MWsNdGzNrOIecnxneRcA0LlbweB6w6xwQguN2FifN16vIFVTOoeSWKRpU9OBbhpf7hwAv4Qvo3pfWmsK4RYYz9Nq6Fa5DfD5MNGvC9T/Qz1oG0W2M0IF3cwkzAhZLUdXkJ3tRqVrYH/uUV+9/PW9zKyZwnl9/Xzk3GYpu4MD2sZMMdxfVcWXo4JDFFAnIPfwa1MgJGuopEpsQdPoM9tY4i3k4QyAze00LKYnuPjwOaz8l1pl9cCk+7To4xFMtEmMaQU5VwpCJxKR5hslgM2Av/3xrZI8J5m84tPaud
+ vEAngtdo
+ VmyRRiSb0nSyEwGD576eCilim46c6uQTwLJtf31wGZXXlmE9Z0Fw/0y+R1Z7A08Gh74p84yOkDJM0aR3fdJ43CZSadbhWtxaIlwxNi0W70xX/D7qr8syAOvzaHV4psKKzZ+d6+N67BwKcfR/AQuPjlPddAGeVR49k8STgMfcQ3t5GwQLaSbX+1nmUBoTQmCAjHj5+PhvkG6oPTDLFmD9McLVo+UHnbirKfkqbReXZ1STRuq3Fm8P7fBDY3k/GygBkDTODdz2FaIzovMtHsQS5vFJmeAyaodJHrlXQ/G4lHSVRksjYcYT3TX7WIFTds2B4hgoxYCasj9xgJWVHpYfuqjQJ+5yNtOpwQ+RDxC6AXPFhNvOJFkgJ+EaJaKCWEg0hrtH3AH61w9az0rg7gtmKiM+ZgSSYDP5/ChNm7X4R3yHuG+OaljFtVkmcJSOn0wB/ebEa3QRTmhh+v13CBwR+inaX+dZl7D3vjH0YBhGkAxZ4BSHPhpSTcfa9f8Sa8N7fpDm/0Baj+v+xK2kzbXZ2cBB3LfWolzEecEr4
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -102,158 +151,53 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] cgroup/freezer: cgroup_do_freeze() holds css_set_lock across
-  task wakeups
-- [Medium] cgroup/freezer: cgroup_freeze() checks populated, not
-  cgroup_has_tasks()
-- [Low] cgroup/freezer: redundant lock and walk in cgroup_freeze() when
-  !applied
---
+On 12/10/26 15:38, Liam R. Howlett (Google) wrote:
+> On 26/12/10 01:02PM, David Hildenbrand (Arm) wrote:
+>>> index 66600e82605c2..35f2c7f2693c6 100644> --- a/mm/madvise.c
+>>> +++ b/mm/madvise.c
+>>> @@ -985,6 +985,105 @@ static long madvise_dontneed_free(struct madvise_behavior *madv_behavior)
+>>>  		return -EINVAL;
+>>>  }
+>>>  
+>>> +/*
+>>> + * madvise_unfree_folio() - Mark an anonymous folio dirty so reclaim keeps it.
+>>> + * @folio: The folio
+>>> + *
+>>> + * Note: MADV_FREE may still have the folio in a per-CPU batch, so it is
+>>> + * marked even if it is not lazyfree yet.
+>>> + */
+>>> +static void madvise_unfree_folio(struct folio *folio)
+>>> +{
+>>> +	if (!folio_test_anon(folio))
+>>> +		return;
+>>> +
+>>> +	if (!folio_test_dirty(folio))
+>>> +		folio_mark_dirty(folio);
+>>
+>> Marking the PTE dirty might be cheaper. Any reason we go straight to the folio?
+>>
+> 
+> It is, sometimes, but not with threads.  As ASCII tables are awesome, I
+> will now use one.
+> 
+>                                pte dirty   folio dirty   folio dirty
+>                                                           + patch 5
+>     64K                              922           683           490
+>     1M                              2902          6493          4089
+>     16M                            38996        102127         62346
+>     64K, 3 other threads           10303          1377          1003
+>     1M,  3 other threads           12191         11341          7440
+>     16M, 3 other threads           65322        139170         87777
+> 
+> 
+> 
+> The pte is cheaper for a large buffer in a single threaded task, but it
+> costs a TLB flush on the next MADV_FREE. 
 
-commit efbf94a618a67dedf8120612c209b69642eb0a0f
-Author: Shakeel Butt <shakeel.butt@linux.dev>
+You'd assume that if you unfree that you actually want to use it and write to it? :)
 
-cgroup/freezer: don't hold cgroup_mutex for cgroup.freeze
+-- 
+Cheers,
 
-This commit removes cgroup_mutex from cgroup.freeze writes, serializing
-writers with a new cgroup_freeze_mutex while protecting freeze state with
-css_set_lock and walking the subtree under RCU.
-
-> diff --git a/kernel/cgroup/freezer.c b/kernel/cgroup/freezer.c
-> index b905df5e416bf..9ba22dd911637 100644
-> --- a/kernel/cgroup/freezer.c
-> +++ b/kernel/cgroup/freezer.c
-
-[ ... ]
-
-> @@ -202,17 +239,19 @@ static void cgroup_do_freeze(struct cgroup *cgrp, b=
-ool freeze, u64 ts_nsec)
->  		 */
->  		if (task->flags & PF_KTHREAD)
->  			continue;
-> -		cgroup_freeze_task(task, freeze);
-> +
-> +		/*
-> +		 * Without cgroup_mutex, @task can have migrated since the
-> +		 * iterator returned it, and cgroup_freezer_migrate_task() has
-> +		 * already set it to its new cgroup's state.  Set it to the
-> +		 * state of the cgroup it is in now.
-> +		 */
-> +		spin_lock_irq(&css_set_lock);
-> +		tcgrp =3D task_dfl_cgroup(task);
-> +		cgroup_freeze_task(task, test_bit(CGRP_FREEZE, &tcgrp->flags));
-> +		spin_unlock_irq(&css_set_lock);
->  	}
->  	css_task_iter_end(&it);
-
-[Severity: Medium]
-Does holding css_set_lock across cgroup_freeze_task() introduce a lock
-contention regression on populated cgroups?
-
-cgroup_do_freeze() now re-acquires the global IRQ-disabled css_set_lock for
-every non-kthread task right after css_task_iter_next() drops it.  Inside
-cgroup_freeze_task(), lock_task_sighand() nests siglock under css_set_lock
-and calls signal_wake_up() or wake_up_process(), taking pi_lock and rq->lock
-and sending reschedule IPIs while css_set_lock stays held.
-
-Each signalled or woken task then contends on css_set_lock in
-cgroup_enter_frozen() or cgroup_leave_frozen(), forming a lock convoy that
-stalls concurrent host-wide fork and exit paths in cgroup_post_fork() and
-do_cgroup_task_dead().
-
-Only reading task_dfl_cgroup(task) and updating JOBCTL_TRAP_FREEZE (plus
-TIF_SIGPENDING under siglock on freeze) need css_set_lock; the scheduler
-wakeup can run after releasing siglock and css_set_lock.
-
-[ ... ]
-
-> @@ -257,55 +303,102 @@ void cgroup_freezer_migrate_task(struct task_struc=
-t *task,
-
-[ ... ]
-
-> +	spin_lock_irq(&css_set_lock);
-> +	if (cgroup_is_dead(cgrp))
-> +		ret =3D -ENODEV;
-> +	if (ret || cgrp->freezer.freeze =3D=3D freeze) {
-> +		spin_unlock_irq(&css_set_lock);
-> +		goto out_unlock;
-> +	}
-> +	WRITE_ONCE(cgrp->freezer.freeze, freeze);
-> +	applied =3D cgroup_apply_freeze(cgrp);
-> +	spin_unlock_irq(&css_set_lock);
-
-[ ... ]
-
-> +		/* @cgrp changed above, in the section that tested it */
-> +		spin_lock_irq(&css_set_lock);
-> +		if (cgroup_is_dead(dsct))
-> +			changed =3D false;
-> +		else if (dsct =3D=3D cgrp)
-> +			changed =3D applied;
-> +		else
-> +			changed =3D cgroup_apply_freeze(dsct);
-> +		spin_unlock_irq(&css_set_lock);
-> =20
->  		/*
->  		 * e_freeze is affected by parent's e_freeze and dst's freeze.
->  		 * If old e_freeze eq new e_freeze, no change, its children
->  		 * will not be affected. So do nothing and skip the subtree
->  		 */
-> -		old_e =3D dsct->freezer.e_freeze;
-> -		parent =3D cgroup_parent(dsct);
-> -		dsct->freezer.e_freeze =3D (dsct->freezer.freeze ||
-> -					  parent->freezer.e_freeze);
-> -		if (dsct->freezer.e_freeze =3D=3D old_e) {
-> +		if (!changed) {
->  			css =3D css_rightmost_descendant(css);
->  			continue;
->  		}
-
-[Severity: Low]
-Can cgroup_freeze() handle !applied before entering the descendant walk?
-
-When an ancestor is already freezing, applied is already false after the
-first css_set_lock section, yet the code still enters
-css_for_each_descendant_pre(), re-acquires css_set_lock just to set
-changed =3D applied, and calls css_rightmost_descendant(&cgrp->self) to scan
-all immediate children and the rightmost spine purely to exit the loop.
-
-Even when applied is true, the dsct =3D=3D cgrp iteration immediately
-re-acquires css_set_lock right after releasing it.  Handling the !applied
-notification and jumping to out_unlock right after the initial
-spin_unlock_irq(&css_set_lock) avoids both the extra lock acquisition and
-the css_rightmost_descendant() scan.
-
-> -		/*
-> -		 * Do change actual state: freeze or unfreeze.
-> -		 */
-> -		cgroup_do_freeze(dsct, freeze, ts_nsec);
-> -		applied =3D true;
-> +		/* do change actual state: freeze or unfreeze the tasks */
-> +		if (!cgroup_is_populated(dsct) || !css_tryget_online(css))
-> +			continue;
-> +		rcu_read_unlock();
-> +
-> +		cgroup_do_freeze(dsct);
-
-[Severity: Medium]
-Should this check cgroup_has_tasks(dsct) instead of
-cgroup_is_populated(dsct)?
-
-cgroup_is_populated() is true whenever nr_populated_children is non-zero, so
-every empty internal cgroup above a populated leaf still pins the css, drops
-RCU, calls cgroup_do_freeze() (acquiring css_set_lock twice in
-css_task_iter_start() and css_task_iter_next() only to find no tasks), and
-calls cond_resched().
-
-Since cgroup_do_freeze() only walks dsct's own tasks and the loop descends
-into children regardless, cgroup_has_tasks(dsct) skips empty internal
-cgroups as intended.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209165525.3433=
-580-1-shakeel.butt@linux.dev?part=3D7
+David
 
