@@ -1,94 +1,125 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EC212606A31A
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 13:04:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 18768606A31A
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 13:06:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CXSo08rm
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h5bawma6
 Received: by kanga.kvack.org (Postfix)
-	id 16D6E6B082A; Thu, 10 Dec 2026 08:04:35 -0500 (EST)
+	id 2F7B96B082B; Thu, 10 Dec 2026 08:06:17 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 144E36B082B; Thu, 10 Dec 2026 08:04:35 -0500 (EST)
+	id 2D05E6B082D; Thu, 10 Dec 2026 08:06:17 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 05A656B082C; Thu, 10 Dec 2026 08:04:35 -0500 (EST)
+	id 1E4DC6B082E; Thu, 10 Dec 2026 08:06:17 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id DB90D6B082A
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 08:04:34 -0500 (EST)
-Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 812861C3F6F
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 13:04:34 +0000 (UTC)
-X-FDA: 85528092468.06.2CDA99F
-Received: from mta1.migadu.com (out-66.mta1.migadu.com [95.215.58.66])
-	by imf17.hostedemail.com (Postfix) with ESMTP id 6AA1640024
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 13:04:32 +0000 (UTC)
-Authentication-Results: imf17.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=CXSo08rm;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf17.hostedemail.com: domain of qi.zheng@linux.dev designates 95.215.58.66 as permitted sender) smtp.mailfrom=qi.zheng@linux.dev
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id EA08C6B082B
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 08:06:16 -0500 (EST)
+Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 820E6406FA
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 13:06:16 +0000 (UTC)
+X-FDA: 85528096752.08.43082C1
+Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
+	by imf06.hostedemail.com (Postfix) with ESMTP id A7534180012
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 13:06:14 +0000 (UTC)
+Authentication-Results: imf06.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=h5bawma6;
+	spf=pass (imf06.hostedemail.com: domain of wujianyue000@gmail.com designates 209.85.216.53 as permitted sender) smtp.mailfrom=wujianyue000@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796907872;
-	b=0iTUB5C7YaQ/bDteibiXact+uvYlxKRBGQPnNLCBNnso5epYdWgtIQgHdNGadEaSVFzaaJ
-	wnns3+93karOWCk08F6KAKye0LzGlykuRM/CutG7Hw+9yEvNeCPxs0vy9z1HU7zU03MWPH
-	VI1DAaWQgxMxku66HgGsQpfEhSv5OlI=
+	t=1796907974;
+	b=CK6c6NxOr233VDwE0PZDn5yb0oNShKrkWnAtZytqfref+1PsiMa57lsUpDfOYNTuE/9UhW
+	O+yggCT5RSrqpeFCi8VPFOLHNoMgK+SblzfcS4oZRaNwyq/WJX3G2NNbUSW5vCuNuwZmYk
+	dgwqMGMKqwM/b75dBaQXc9MePzY2xEU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796907872;
+	s=arc-20220608; t=1796907974;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=QCrdr5vWBMAOAL5tAHRiUFYNVi/as1Cl3WShlF04Cf4=;
-	b=Q34g1xhh40z5LDkmYgSMRx98fyojdLdYiZ6RzO9fsv0Cr9ts4nAcrxSNjNKc3GeJKr+HuE
-	fHe2VOmTu4LZFezAD6CEI5i+LLgSjgBys3z/6VUC6OoGnq7j4y1kKssCkVlIgOVNf+auyE
-	7i951aO6lGikpTunfd8Hfe/dBzuYWGc=
+	bh=OssjJPsX6UCOpW7Pxxt1cD//amPQoSceLkShNS01f/E=;
+	b=6yAUAGPPVsO2Um0P1gHQeHtT3BfXAJ15Cs6CB1m3lFbtJu+tBILcnBLjnXGV+or2hsEiKL
+	YT0OHd9Dp3KWOxCpRlpNMZxz/vvi/hIPptSP+hlYKjvLWmfyAmu2PzV6GEI6ryc4n1DGxq
+	gPM3jNXiBfE/6rahKHy+PjgWd0/v1Tk=
 ARC-Authentication-Results: i=1;
-	imf17.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=CXSo08rm;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf17.hostedemail.com: domain of qi.zheng@linux.dev designates 95.215.58.66 as permitted sender) smtp.mailfrom=qi.zheng@linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=ir7xv01Ae2b6cN/RYLNXjY5uoAGhpfU/AYNPIloV6jg=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796907868; v=1; x=1797512668;
- b=CXSo08rma6vs14KItOQkehf4CNmqAYD6qBNpgtZD28OF6LXAAuGBazhzXSHSL9P9MX1/QBiZ
- lyVhryPzvlX9XhAg2imkTvDxOQkgk9LMh9phz4t1DnzfBUFDx+AQwpHuywH6Zq9u8XPy6iBiyZy
- Rh0J7iY0rB8TsIOnGRW4encg=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 781573202ae62e79;
-	Thu, 10 Dec 2026 13:04:27 +0000
-X-Mizu-Trace-ID: 781573202ae62e79
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <ab561c49-154a-4b7e-98f5-8cdc1f743bd6@linux.dev>
-Date: Thu, 10 Dec 2026 21:04:22 +0800
+	imf06.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=h5bawma6;
+	spf=pass (imf06.hostedemail.com: domain of wujianyue000@gmail.com designates 209.85.216.53 as permitted sender) smtp.mailfrom=wujianyue000@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3b41e5a1719so1151583a91.3
+        for <linux-mm@kvack.org>; Thu, 10 Dec 2026 05:06:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796907973; x=1797512773; darn=kvack.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=OssjJPsX6UCOpW7Pxxt1cD//amPQoSceLkShNS01f/E=;
+        b=h5bawma6oHfGHH8iHqA/WC6FuORiG+cmS1mgct90KY+1YeSKRGbhD+sgFLfEDtvTNI
+         SpMR3Psalxwuc4mOCvC+hP7y/qrx+cnOSIbOHJHZsPkXNvXaYuRXnZ2STcukA7AlsIXn
+         TSLM6XTvDPNFe/IHj158q780JfgbNt7cd/SKNVtq0Wjfe2PoZUl4e1Y6DkRwwIFb98AN
+         OPLcVpoid6E99FMuSxlAi0AyJhc60G2KRLtUzFx9fdqxCEfmvMiPM9peU7syhlo2+vKx
+         pETCoXtnjDu7k8yl1mF0RBvBNkwnLUCyRusgkr8NcHV7DsBiGdwCfoHUy6dho1T3XvRN
+         srYQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796907973; x=1797512773;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=OssjJPsX6UCOpW7Pxxt1cD//amPQoSceLkShNS01f/E=;
+        b=DKv09motnryZg0OJhnZcX20NmnoTBkaJQUX/w7HMO24J9zWYAbmbAOWndR58mEpQek
+         Bgy7XHMllHoIR5f/YLpFLXq6IOeaCLdqpICXNeexza8AJtiFQsCvh90tPL8XGsmZVNzm
+         tl4lCr8OPO+sbcIdB58ySMNVqWPVTr/TkKfBioXu4Bh16sWiugKctxjLt86LrIRla3+n
+         7HxN0YPYBpvuriwfwsifQA0+mLEiurIJ12yHreWls6ni13tRohpJg6OiwVe6yvrjTFmi
+         2Xi33ViGQYgWw/JnCmL1iqa1WfFL9dDeJSjtJcH3wfoIpvvci7aHoV7qEZADRsiV5Clz
+         qB+A==
+X-Gm-Message-State: AB4q+uGHXL43wnrVn1d/9EK2MVmjqjJG6RSroS8ENhuRZ7m1n/rENsAY
+	pSSx9npGJFI91+1taQNXqF9bNPuGdGK8245pD+VD7yEdChsKAKHifDYThC2eRWov
+X-Gm-Gg: AZFdTZfLuxySZ33R3vv3i5Y/qwF0FGoMqd6joSp5Dho9M3/yxYhpqlBZ3Q8bb50dv5z
+	zseuFxxp+XU1+iE3wjxotqs4Xx2okmkFciN+o8pWB+3nt5mUbnm9Mh1o0XkabWJX9zxPiYznY8T
+	fV9cP3VL+V5zm5bWhjI8nAIaa1J8vsSBX2dZXDsfVvp5D31aGVicRr5UFCJ0pKvp7aRw8Axdsjg
+	rG4++FrTsnkdqcPZzbcsa1M7Q/pRbUT/a97j2p1c5fdU3Ll4z37ue+SmuQBZD6W/L2JXrL75q/M
+	RF3G7uRMYZl2OKKuAGRD51eaO1bhXKkf4Lju92OzAVJufNcO/wotj0KLz+CDeKBWVDTOYGvJrqw
+	2ezmGER/qFlkf0a4V6IjFK8IteJ0U5bfGDsLJznVBabz9uKrXIstQt5QUJVOMzHAZhYXCJz3lB5
+	uk8oBk6zwvmmSDILfxeI92BEKfTFBJswWmwDfWFnujmzm9T3TwhuBF7Saozr24IsN3Fvw2PemxX
+	b8FydimOssEe85hNZKHhduAE2vVfmi9AixNqyJ9DSm+NRBzl7T2cgKihJC5mqkT/LL+lfzrMJg9
+	AhwjhGx87pQTutILdZvpSkx4FuDI2C7X1pFFb7fVtMvkD7+fmjALHhXoUYjmibgZ7ZKzqlqIU64
+	=
+X-Received: by 2002:a17:90a:d64b:b0:3b5:a3:442f with SMTP id 98e67ed59e1d1-3b86f5037ebmr5568715a91.41.1796907973337;
+        Thu, 10 Dec 2026 05:06:13 -0800 (PST)
+Received: from NV-J4GCB44.nvidia.com ([203.18.50.8])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b89d399203sm4024901a91.7.2026.12.10.05.06.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 05:06:12 -0800 (PST)
+From: Jianyue Wu <wujianyue000@gmail.com>
+To: linux-mm@kvack.org
+Cc: akpm@linux-foundation.org,
+	muchun.song@linux.dev,
+	osalvador@suse.de,
+	david@kernel.org,
+	Jianyue Wu <wujianyue000@gmail.com>,
+	Sashiko <sashiko-bot@kernel.org>,
+	stable@vger.kernel.org
+Subject: [PATCH v3] mm/hugetlb: preserve HPAGE_RESV_UNMAPPED across VMA splits and mremap
+Date: Thu, 10 Dec 2026 21:06:07 +0800
+Message-ID: <20261210130607.149402-1-wujianyue000@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261210115704.148916-1-wujianyue000@gmail.com>
+References: <20261210115704.148916-1-wujianyue000@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/7] mm/hugetlb_vmemmap: rename vmemmap remap lock helpers
-To: Muchun Song <songmuchun@bytedance.com>, Mike Rapoport <rppt@kernel.org>,
- David Hildenbrand <david@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>, Oscar Salvador <osalvador@suse.de>
-Cc: Muchun Song <muchun.song@linux.dev>, Lance Yang <lance.yang@linux.dev>,
- linux-mm@kvack.org
-References: <20261209113010.86993-1-songmuchun@bytedance.com>
- <20261209113010.86993-4-songmuchun@bytedance.com>
-From: Qi Zheng <qi.zheng@linux.dev>
-In-Reply-To: <20261209113010.86993-4-songmuchun@bytedance.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: 81mbd6pb5d5s18iati3ak7roji17dfj9
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: A7534180012
 X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 6AA1640024
-X-HE-Tag: 1796907872-830439
-X-HE-Meta: U2FsdGVkX18Ss0rKM1XNik/b8kZa8ZRhDRG9TcJhhvc+o4SyrIBcHpvtXDzLNEWKMaoumAdnlUKRFu0OZbMxjVMU9ClsREjBAWmiBMGApCwlQORoYaNyrKbjOqk6MFSZMWrJocPfmVkHR1oJHKnwik46m3kSEi+XNE457M0AGvpEOahJyuAEU1+fQJEI251im7zXFYfm8vbKowHbcNpZSvkoT6dBUuxYCXFyYN9DEA5c7+MVj255+sPDdm72te63lM4D3jUUqgrObBLuDcCapnxqqvoXCtm+sh0JDaY+cSg21lxpYSERHFqyPkV0fw1Ct41SdpZTPlrnhRHMveV9o4vPcxA3Mdc3gFnaGHjUBsn7f7HfUldrD6T9t3z+4h/Yq33J/SbfGRJfFBdlDdpOpAzERGa1tCc2uXEF3NM3TGn1kvXmQSeZhHge+FICGLkw8yD61F3to5Hzu//5Pca8NxDzt7NE0SVC32awpq7p0pfamm3vYX20FdjIn9zIf60yhwtELiYU18+Bb04XIh5Fn1lmQCHrY1zOvDxKO4+8zM3IoBccsvaLvMy/fLyFYm6uMoCYJFbfDZvmLzazKV5+6IbXSOgEkTdXGyD2/EqP7cHLZgfXzXDh7MbBMUfjWo8A8sR3BRph7lGj+m+2wlat49f2rE/4F9g5bMIvlSnXG94VGI6tR5Bg6OBYVr1LOm0OBaWMspfQg6hhHsr2g1V1IvE0lyAarrwnO7FLp875MtY+qK3s43k5F8LFMX2NFamlQUfkZnZE4/eyBwyF0oExfyIDaEE5an9lFj9Oe+I8D6PO3c5Fm7ogco/ETrqcezWwDYBrbOm1MHaMNLCZ0eih0j8NBE/651aUXNrUcDtb+bnU+YnwhV3LJnM+H/qAE2kOZRJf4uwiAJEfHT0wMBgXegt3oixcvTz7WTv1CkZZhZ5AbMBJ6DBQ5HA3ceRhsEK42Mlj+GBWaR2uIw5nUr6
- VQLuqpDa
- NIZ2EQl1hoB1IbIglaig+tO16XgrHvwIDEA866n0UWnM1QXj1Ztp10FfC5c6oAkCKeAtrSbO1pJrzyhczQ5YD22U0kONfGuQcWvk+xoT2dzkKTrypHaaYiBp9vZduB2TIhchoZfsVWeRD8kwdTW/UyBQJLH4Nj+LZQs2hCFoIm+Ntfn0rmtb0XLJEgVrjNGQleRl7KRrPZYSFmQ1s4yury48IiYZ8xPXEGEiYncwct3hvQxPT4u3pYNq1vIp1UkB6dvjeeQxBLhOy7s4zK7FJUrq9W8mrUq69pP2irjbfU/MMOxg3Ve1RML/lWUOKwhuOVJh4tC787is6hSKXl4zlpPttZg0uQRH8csGCpnpX/81OuUjKjo1839UI5wUYxnwuurc5rlAOga/QHGMZ4z9pmdV9OpjbmqVaECRJ5M3+A8dCI2gpkTdSS9L7O1P3agC5SZsIfwO8b7hO8X9qZpJL9sZ04f6zKsVDgej0RZ9oJP25T6KQy4v1+ayt7hRClLEl7PnarcFYBHsxKBM7Bm6yf3UAnf4ZOXAUS5TIKTrBkL8WaaI=
+X-Stat-Signature: 88rgacbsq184f9bwpjoazhfns7eeuoic
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796907974-423534
+X-HE-Meta: U2FsdGVkX1+/IX/6UBCvStxUxRb4NmkpZO1Oxcru1A4SOMwCZgp/rtutq0vZ+xcbaDBstwjd3IvF9Bn0t1es1vuBiHT6IJNmOKJTOLYE8qPh56LVUNmZjZRx1kC1FH7LOfEnpCZyoVdtgVwhUBhuf9ECgaRB2vcdDtalCVhWxUY6XuASJd26ByzbusFvnJyDNt0sf27hTJrtjImlMC5uxcyp5o3awOtxmA5akgOPAYme5JtVZkZt7M0shDtWtpbxoPGMDtFDvTumdqYSQRe0nrY8IW1ysZqBab8Pr5nd4JjM9OYcdNhG7OJTO3EauAul2jlUMgBlBcfFhbuarurB5hfb2wpucFFXTEC+6SAobQpIPv4l808I3JDeNn39jVN+WsS6xcQrREZImmMXoREqjiZxX5v40b/VWY9DS12OZgV18Z8hcFxUGEGsJ+IDgd9vh31AsTac8Q3PgY/MJgjYf2gIP8e4pW+tTsMDAIE5uxk8Cb/2vBibNO+g3MEzUofFb8P9tQy50LrlVADut380H1hNbpHsE9/7GZjNApqj8Bmv+cD35dZcBDtdtXPTdXgmt7u24UMit4UJqrk37jXtBvmdwkkp799K5/8IGUonfWchZsEfP54JQdU31VHLrKeozk069tmFGKzbXisHcSDyjnimty/cY58luRBeEUUQJ/nIwlJCEavh9LLPaXyWsb1/tk/opgI6MkcS6h27diHsudWB3fLEaw8IPcGwBicyVASbQXWwgAVRZO4PTPGVETxQqVm3evdLvd5qowMHWy4blH8QyEuJoIc5ivkAd+YS57SRGUP5OVoncporxYuf9t+CtnS93WZ89B8tpL6HAqKDDBLWZErE6WgUWmsL+njgSFRF+iso0Y/VO9qF7i37yFiw/SAtJX8iB//219liwnJ5qcadlUCx809H+qLv0r7EjAGo7+KktMXVi6nabP9Y776ivpg4TReigfk56OacmXy
+ gJZrdzKs
+ nMtFPbKDxp1P8EzgWbvgweUp63iyKgJlvzr+fBSJLB2crIzem0pj9ZCswtUmgelaFhRKj4IrK0V3mBbzYL/Hb3YYWcRJZpjC3MrtUnd8mLXUIQeUKOvXq1laAuFWDP4x8gRDJrCaRZLR+Hr4xLrJecXHsp+SbhQ8TPsgUdQzQNpUEbWkHmSA0WEljeS/5TUUsQHblko3jypHh8tfHTXGPRNNP+E7A6NO4CJ2XBjenLn9lu57+bR+UTjCS6ayOg4CEjKbBgtLUVm9cxtKVQIr3Fm/AUkGXk4cH4HAw+kXsC8xBvC/1spTWJGVh+KDFPT40S+2IbSuIypoHhovXOMQ9QE54dDL/4zAKCt0IldlPZIhKA+8GuDKDV8/udKcqPCj4Nx1+bwu9D/DTENvPSL7ueLg0fuEIDgqw9GpRDRaKvECJZJ0bJY5ZoEA8Q2mCBCrymIVPiaHcGxz5ivF1jGdY4jyLiyn9hwe1bgwnS+YDmG5Rv82U0hHSdausLsz43DQnjPQG9+7vSPQXoIJxGqysQo49ZYJ+Z1Nemo840PPrUP/Q6mHC4cAQVEOJTMcP97urFIX8LddTBJ7ZWRXUhKh81LN3t4LQ7/ooJVoum9+JrRyyMO1xOYW/1rkMW6uez+iDDqffBSJqhm4ufQOSAAYImpjTVdro6q5iZuGLWQZWx1rml/btyYj8Wf1NDx6tIDeCPbcTBSMPUKCWguHelFy8q2bmGkscI+eGDTg+0x4J5veSz3eg0cuEHBbHSA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -97,27 +128,97 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+When the reservation owner cannot allocate a HugeTLB CoW folio, it
+unmaps that folio from other private VMAs. It sets HPAGE_RESV_UNMAPPED
+on those VMAs so later faults fail with SIGBUS instead of silently
+replacing their data.
 
+A VMA split copies vm_private_data before it takes the file rmap lock.
+If the owner unmaps a folio in that interval, it marks only the source
+VMA. The new VMA can cover the unmapped address without the flag.
 
-On 12/9/26 7:30 PM, Muchun Song wrote:
-> The write lock helpers operate on vmemmap_remap_rwsem, but their names
-> still carry a hugetlb-specific prefix. Rename them to match the
-> semaphore and the vmemmap_remap lock guard.
+The same problem occurs when mremap() copies a VMA. The owner can unmap
+the source after the VMA copy but before the page-table move. The move
+then skips the empty source PTE and leaves the destination without the
+flag.
 
-That's great!
+Both races can cause silent data loss in userspace: the affected
+address remains in a VMA without HPAGE_RESV_UNMAPPED, so a later fault
+supplies a zeroed folio instead of failing with SIGBUS.
 
-> 
-> No functional change.
-> 
-> Signed-off-by: Muchun Song <songmuchun@bytedance.com>
-> ---
->   mm/hugetlb_vmemmap.h | 10 +++++-----
->   1 file changed, 5 insertions(+), 5 deletions(-)
-> 
+Copy HPAGE_RESV_UNMAPPED from the source VMA in hugetlb_split() and
+move_hugetlb_page_tables(). Both helpers hold the file rmap write lock,
+which also protects unmap_ref_private(). Copy the flag before completing
+the split or moving the PTEs. If the owner unmaps the folio later, it can
+find the destination mapping.
 
-Reviewed-by: Qi Zheng <qi.zheng@linux.dev>
+With a widened race, both VMA split and mremap reproduced the bug:
+after the owner's failed CoW allocation, the copied VMA lost
+HPAGE_RESV_UNMAPPED and a later fault returned zeroes. With the
+patch, the same interleavings retained the flag and the fault
+delivered SIGBUS. Successful-CoW controls preserved the original data
+on both kernels.
 
-Thanks,
-Qi
+Fixes: 04f2cbe35699 ("hugetlb: guarantee that COW faults for a process that called mmap(MAP_PRIVATE) on hugetlbfs will succeed")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/bug/linux-b89ccaf3-004c-438f-993c-41b1dce2da11
+Cc: <stable@vger.kernel.org>
+Signed-off-by: Jianyue Wu <wujianyue000@gmail.com>
+Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+---
+v2->v3:
+- add Cc: <stable@vger.kernel.org> and collect Acked-by from Muchun Song
+- Link to v2: https://lore.kernel.org/r/20261210115704.148916-1-wujianyue000@gmail.com
+
+v1->v2:
+- incorporate Andrew Morton's commit message additions and vma_test()
+  conversion
+- drop "Based on akpm/mm-unstable" from the commit body and update the
+  comments to explain why the flag copy is needed (Muchun Song)
+- Link to v1: https://lore.kernel.org/r/20261209004300.110088-1-wujianyue000@gmail.com
+
+Based on akpm/mm-unstable.
+
+ mm/hugetlb.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+
+diff --git a/mm/hugetlb.c b/mm/hugetlb.c
+index 8f8d141221cc..0c9e6a255ae4 100644
+--- a/mm/hugetlb.c
++++ b/mm/hugetlb.c
+@@ -4978,6 +4978,14 @@ void hugetlb_split(struct vm_area_struct *vma, struct vm_area_struct *new,
+ 	vma_assert_write_locked(new);
+ 	i_mmap_assert_write_locked(vma->vm_file->f_mapping);
+ 
++	/*
++	 * The reservation owner can unmap a folio after vm_area_dup(),
++	 * leaving the new VMA without the flag that makes faults fail.
++	 */
++	if (!vma_test(vma, VMA_MAYSHARE_BIT) &&
++	    is_vma_resv_set(vma, HPAGE_RESV_UNMAPPED))
++		set_vma_resv_flags(new, HPAGE_RESV_UNMAPPED);
++
+ 	/* Shared PMDs require a hugetlb VMA lock. */
+ 	if (!__vma_shareable_lock(vma))
+ 		return;
+@@ -5360,6 +5368,14 @@ unsigned long move_hugetlb_page_tables(struct vm_area_struct *vma,
+ 	/* Prevent race with file truncation */
+ 	hugetlb_vma_lock_write(vma);
+ 	i_mmap_lock_write(mapping);
++	/*
++	 * The reservation owner can unmap the source folio before the
++	 * move, leaving the destination VMA without the flag that makes
++	 * faults fail.
++	 */
++	if (!vma_test(vma, VMA_MAYSHARE_BIT) &&
++	    is_vma_resv_set(vma, HPAGE_RESV_UNMAPPED))
++		set_vma_resv_flags(new_vma, HPAGE_RESV_UNMAPPED);
+ 	if (anon_vma)
+ 		anon_vma_lock_write(anon_vma);
+ 	for (; old_addr < old_end; old_addr += sz, new_addr += sz) {
+
+base-commit: 9a61d561d80eec95728169967f5f4531755f1e41
+-- 
+2.43.0
 
 
