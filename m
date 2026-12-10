@@ -1,103 +1,108 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 16A60606A323
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 04:00:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 03CBC606A31D
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 04:03:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CO5g9Kvq
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hP+EkSyG
 Received: by kanga.kvack.org (Postfix)
-	id 32E356B06B9; Wed,  9 Dec 2026 23:00:13 -0500 (EST)
+	id EA7656B06BB; Wed,  9 Dec 2026 23:03:21 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 2DE846B06BB; Wed,  9 Dec 2026 23:00:13 -0500 (EST)
+	id E7F436B06BD; Wed,  9 Dec 2026 23:03:21 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 1CE086B06BC; Wed,  9 Dec 2026 23:00:13 -0500 (EST)
+	id DBB1B6B06BE; Wed,  9 Dec 2026 23:03:21 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id E70C86B06B9
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 23:00:12 -0500 (EST)
-Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 831978061E
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 04:00:12 +0000 (UTC)
-X-FDA: 85526720664.29.E478F58
-Received: from mta0.migadu.com (out-242.mta0.migadu.com [91.218.175.242])
-	by imf13.hostedemail.com (Postfix) with ESMTP id 2FAC120008
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 04:00:09 +0000 (UTC)
-Authentication-Results: imf13.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=CO5g9Kvq;
-	spf=pass (imf13.hostedemail.com: domain of luiz.capitulino@linux.dev designates 91.218.175.242 as permitted sender) smtp.mailfrom=luiz.capitulino@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+	by kanga.kvack.org (Postfix) with ESMTP id B75BF6B06BB
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 23:03:21 -0500 (EST)
+Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 44EF2A811A
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 04:03:21 +0000 (UTC)
+X-FDA: 85526728602.04.55E08C6
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf23.hostedemail.com (Postfix) with ESMTP id 592EF140006
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 04:03:19 +0000 (UTC)
+Authentication-Results: imf23.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=hP+EkSyG;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf23.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796875210;
-	b=hZWmrIiEgGu5pwrwwzthMsa3NKlnjrX6GuVABdeSm+JgDHHSYgHyelo2ir8Eb4RYEYIEE0
-	yPaSv00IVuYFM59DKR6Jfsc7kI2FG2vcR5VK18/AHmVrtlNfqPTUWpwLkHCi7YE1lI5cHe
-	3jJPtIpc6l5SF1o9gR10mqt4uTGMku0=
+	t=1796875399;
+	b=to4mk49gUL0lMH/ztGHEFRpoOkw7szMhB6eI3zxjUZ8DaMBrYYxco5NgQDjJ+slItC7byZ
+	xEhvxCuY1//XV5MpLKrgDzuwovKPPosmfLzmijX3EKJYLLfq6bbvPokfgTTlU3UVLLhsZL
+	n7gGrHgJPjvofCQwqoUO1Rlnj37Sj+o=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796875210;
+	s=arc-20220608; t=1796875399;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=KSvmJ8q/sftrdXXbOJhr3hQvvy18w9a2vX2lIJHk1Xo=;
-	b=wPRfflLdSRRZ3Q0BDv6w6FuexfuPGftBuUvKEG6U0Frimd2wZoiA4gmuQkD7z4hrRSOjXx
-	xdjgonlGq7OL5rT+8+dkC4vfTWpYwYkokjItJyXXvl/aW2yURdBvwBtfZLYQoS4AthTQib
-	62SnzDgaODu5W0XCArR0WtLqXofoG78=
+	bh=c0gh3EQEWEw6nX2SIB1bbHQb5kmVSdqyIy/eStgwvAc=;
+	b=2tG9Kxq8vvJbmd0cFZ9YzLa2pkExfNASg3BT4k/WhvJvlAxXScZNU0AzCb5ad7j80I2Kmw
+	Lp6HXL4p2VqDOoEhRI6Xco9fJRAEnd+2OcSbxAdVqEHnunu5X2nM/3T+L2uASKaUmBSb1f
+	ih6JB5K/SaYN8ab9R7YG5TqusdgHlfY=
 ARC-Authentication-Results: i=1;
-	imf13.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=CO5g9Kvq;
-	spf=pass (imf13.hostedemail.com: domain of luiz.capitulino@linux.dev designates 91.218.175.242 as permitted sender) smtp.mailfrom=luiz.capitulino@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=6edamfl5pefVPjSihSyv77FVo0AVzLcRFmecQF8ebUg=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796875208; v=1; x=1797480008;
- b=CO5g9Kvq/3r3CFzIFvW2yMNP6fL0lgbI9lm5tT9jBRrgvw0m0T3G7LN+GfCYF7jVyUDIg3Z8
- zaWFx89O0c2xXe2Qdd07N1QDLywRX0Vt6keEfUkOsIRjza3V6beTXTRYQEf92Ol7nQaCho16luu
- wwGF+xyO94nAawn8M8lzBXcQ=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id efdadb4e38e348e5;
-	Thu, 10 Dec 2026 04:00:06 +0000
-X-Mizu-Trace-ID: efdadb4e38e348e5
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <deef034e-c3d7-4e61-8c06-61f1d0dae6a4@linux.dev>
-Date: Wed, 9 Dec 2026 23:00:01 -0500
+	imf23.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=hP+EkSyG;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf23.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 8120C450E9
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 04:03:18 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 646361F00A07
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 04:03:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796875398;
+	bh=c0gh3EQEWEw6nX2SIB1bbHQb5kmVSdqyIy/eStgwvAc=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=hP+EkSyG4ddMoR37ryL+IuXoFF+zCAQ8zTGzPVFJfy8rD+HLZD/v3vi+vT68dVun5
+	 oCw4s0WoXtpoU0Jax6+rg4hDjaJO3p0i23E/S9j1UvyjP5yCb/CLy2YBsAr40U8LKW
+	 RJ8OJO/+cWGRu9mZlnFruJyiWDPnpZY4vJeGKW7Uk0YLejWVl5jxvkyNDPqkNqEujl
+	 dlbLKp/Q2LEp5QLuJr0p8aKZYnCduoq9dNRtf57XwIgVmT1OPhp2JYVi8CWi2aySkm
+	 aIFT/xoKUAPC1MxoPGg2t6apzx/yI7SC7+iqGWHTm1qQnoBO2avbCi2bvJEdknmlKw
+	 cTGRogkRB1YFg==
+Received: by mail-qv1-f47.google.com with SMTP id 6a1803df08f44-921d4d38913so1748476d6.1
+        for <linux-mm@kvack.org>; Wed, 09 Dec 2026 20:03:18 -0800 (PST)
+X-Gm-Message-State: AB4q+uEYV6kXL2wnnLPYtvtL2tH5EiOpFvmbRcU5fpcxtFmHVFEiH3qa
+	byo2I9n6hkhauoSDl/+k1n4L8Iijl4Ccly6c1ujnJwfjpBV65C0cSwezoMej15LvjyiaFqN5GI4
+	qOEdc8dXePEldxaTbgs2zjcD8gsr+v8Q=
+X-Received: by 2002:a05:6214:2484:b0:921:8129:4368 with SMTP id
+ 6a1803df08f44-923c3710368mr67296726d6.42.1796875397756; Wed, 09 Dec 2026
+ 20:03:17 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/3] mm/hugetlb_vmemmap: page table replacement hooks /
- re-enable HVO on s390
-To: Muchun Song <muchun.song@linux.dev>
-Cc: Heiko Carstens <hca@linux.ibm.com>,
- Andrew Morton <akpm@linux-foundation.org>, Oscar Salvador
- <osalvador@suse.de>, David Hildenbrand <david@kernel.org>,
- Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev
- <agordeev@linux.ibm.com>, Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>,
- Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
- "Liam R . Howlett" <liam@infradead.org>, Vlastimil Babka
- <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>, linux-mm@kvack.org,
- linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261208133219.1559914-1-hca@linux.ibm.com>
- <0dcbc890-80d7-4bc0-9755-97edb0b5d0f4@linux.dev>
- <0A19EE45-36B9-49B4-9040-70049C7286C5@linux.dev>
-Content-Language: en-US
-From: "Luiz Capitulino (Red Hat)" <luiz.capitulino@linux.dev>
-In-Reply-To: <0A19EE45-36B9-49B4-9040-70049C7286C5@linux.dev>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: uh8ccdyuyntkgh46ej4tpyuin31u3jb5
+References: <20261127061630.11290-1-baoquan.he@linux.dev> <20261127061630.11290-3-baoquan.he@linux.dev>
+ <CAGsJ_4y1QkHph7MqgDLbfrrdkZkNiC79_U0hc8W8qMZABuCLTw@mail.gmail.com> <axoIR6qmK_2id9J1@fedora>
+In-Reply-To: <axoIR6qmK_2id9J1@fedora>
+From: Barry Song <baohua@kernel.org>
+Date: Thu, 10 Dec 2026 12:03:06 +0800
+X-Gmail-Original-Message-ID: <CAGsJ_4zXADN8h36DUeXt0VLh_X1DhYUAXMcN-oPquiaEfYQcQw@mail.gmail.com>
+X-Gm-Features: Aa3M54p2l_nJd5vgvaVH9SgnMQJu93yLsCMYi-u4Ah1FWOjg5kmNVReeQG887Jw
+Message-ID: <CAGsJ_4zXADN8h36DUeXt0VLh_X1DhYUAXMcN-oPquiaEfYQcQw@mail.gmail.com>
+Subject: Re: [PATCH v6 2/4] mm/mglru: add PUD-level Bloom filter state and
+ generic helpers
+To: Baoquan He <baoquan.he@linux.dev>
+Cc: linux-mm@kvack.org, akpm@linux-foundation.org, david@kernel.org, 
+	kasong@tencent.com, ljs@kernel.org, qi.zheng@linux.dev, 
+	shakeel.butt@linux.dev, axelrasmussen@google.com, yuanchu@google.com, 
+	weixugc@google.com, baolin.wang@linux.alibaba.com, liam@infradead.org, 
+	vbabka@kernel.org, rppt@kernel.org, mhocko@suse.com, riel@surriel.com, 
+	harry@kernel.org, jannh@google.com, lance.yang@linux.dev, hannes@cmpxchg.org, 
+	Baoquan He <hebaoquan@kylinos.cn>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 2FAC120008
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1796875209-212051
-X-HE-Meta: U2FsdGVkX1+BUx/o9MAIWnTluormnFuY8iLOKdNoQvOTrBLwtbs68KBvHnPiYXMtl+dgBM8ikOXt4iMIN2p1K3N669M+xPttNLa1rg7tu7uh3SQu+Udla56OwJHpZN7fFT8i2OSyKk6a8+kmRvMDbAAAg1LTF7wQ90US7+ktMYad/dk+PQ5u5GS8Bb1uDskSmyz4k3VGjxDEouG6B9JV+ICZoTIc2/AxUDfhF9ynsiBqE9/NP9l/vpBvP4BzN12GX64QBAR82xKXHlHay4donKleH8xfrXVPmfi6WC2lBkJpF6ZHL5RtZud4vkLAgw2o/65qy1qhSgh0I14GBuFyQe6HJmFaipmx9Zg3+BtHbcUWmNDSrt4RvYJCM+e72AbjxJvUmQrN74PONoapX3gcIwBiQIkwdhA2nTVQAKsK9g1NwhxA1Ny6ATWDCj0Qpeh9scpeN3wdo0cl3In+PiU43QWbkc96IIXOZgsha5qPaphHU/O8Zcfy0Jmpda6rycEG3P0DYASv1h2EiXIKpyVdlf7bSCtp+PinHy4HHQ+2cyq32XklLg/Hu55Sh2OVFwMhZPw/J0vfFlMEPYXNzVgbWEWzZHlN6qLGIhh8N6yLQUqdx+3n+KlrO3LLKrn5reRH4Fa4ObTHu7BkIa3Pdsy714Rr6NAg3NkHJ+uYzxB2OSrCdx1s/fsjCoQg4Ira+dPuPQUbkJO004QwHdRkhyynLCS4YEaNhaigD7WdgNCGFvKIGzWeB4xa3WFDY4LN9hj4TNWZkw1GqUa8uD5KzJM/XB7z0rsUEuoDI3vmAclRnVHqFPYPKdztMpXu6qZuLu0V+EWgNIImTsLxqcfyAdFPMNk0FTSCYZFnV5yR9cFxX0ASmdTRtq+p+VGPmwQRkvAd3YhBj4PjaRDyf0HLGDW29nbhEl2hUWmgr6ePJYL2+brEqyTQAQsH777KNc9h2YzZt4eYJiuH7loPCMbcTcT
- 61B6nc57
- PtZF8Eh2SRmdv76aOxGkXNqCLSzMgI8DI0PD4uFwgJ1bKJ3FBJqhQLd1eW9qpkc9UMwYrRDlgGGl0gOWrbt6xl4FUyyHmEcUhXuIwL8JdpUKtlcT54cRZo1+Q7AZnq5mqpcqApJnF3CZBO69U49J3K2XK1oqqwn+CPRY9IveGslX18vlTjnp1MUC4G6KtfgbKxJiMpsssUhF3LKr9vZRl88vhH5S3sxEgI+49D4DpCFo6sq4rPa1ZILQ4+u7exuk4ojAdt/aT7rZEWReoBMnGu3PQ75rKABxpLmzmRDs1a4pXNs7u//njl8CBt6//0clguI20yxOpC4UgpNRFtWWcuPnfNq5nqZd1Vkk5E97CLSiBE0buweINDHHM81bYz3UjCUJsGN0QV/zaU6o9/LjiRwlQbW5wnoCKKCK8Yju2JZ/IStZN25OT/6uHm89/YmaLt3g9Kl1cwjkfKDhRwpc3pXpgXoUYGk8RF64R1/gFvRS1VPzyfOqJ5ivlbz9aG57JYa0YzRrDFyqKi9Db8l2nccFJ3Df3MU7F34/a
+X-Stat-Signature: um9aawog7fmxje5xbjtttqbb3jjbbc47
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 592EF140006
+X-HE-Tag: 1796875399-87306
+X-HE-Meta: U2FsdGVkX1/yDIB+5I6bYdoKSdyY/rW8sX4ghbn7Ods7rgU8+YWFDvGqRoZP9VxKiPs01MRPo0LcVz53cw8ynxuvXcBrthLPM12hOwG7XOwpSzQUNdYOF3sObZH641BrGtrtXZ4gPLwvuadwRYMLg0fR/eaqi6kKdJAtzL6oxJ3n4Kwsw9i3glUtemBoCehpGK8UxxrVJa2up6/gYS+Mx+1d6dZHAjXwc1RhaisutOqMqExmb/YaopdufcFkwCsdiy0OanohYRGk35H4XbmGUetWw9Re2JTXKeNB+gsRLbITIlo+77w/3lyrL90l/dKq+KTZCL7DQ7+WaouSSs5+NwlmPFJjyqiuyJHySwZvbUgMi+5C9rnLcdesBX8XVTPGHhrITiYRv19v42XPUzqy44zsHhtlT4SEXgJXquwM9RclgHQ4n2u8R08xo25wqTeJg4sqG7JF3SG3XRwNe1aTz53v3e4qUbzfepYL9GKwLTxvVyOFsWBfH9c5vJBcOnQedGCSLrNb/6HAChGuVMEKfyxOWlzZpXs4rzdT8DJnu2+DKwM8Ry5LXjboghQAXu/nBkXlGKrc/YQdn/tMvbXcw8znX8zxy+KgaLwI16y1MNIr5HwEKFSBqdeMLm75i62AqHIZpeVfGo7D+ckEtym9y7IrBswqi7+5nYVLQ/uJePQXrVSt3tWfaTiz7OMwsztE4zcGOCFcLTB1RQ5C/1S+vZ4TuO81oUA7ZbRSMTYAGheyEhvf5kKB7xGHXqMdVlIV5EApxgv5Zo5r+hQ1sEZmY12T7EzQehAiBYyKBQkwRz7tRq+YdLzbIPt7j9VXoTaeHRDWu4HiXhJnlMe29WUh1EkS2Mf/nbn2rb8I6qJlJie2jf7QM3KG3T3xWVmhorX2qZf6XxCk6L0yi8arvhbw+4ZKsjyMnnbd5jOn2dl3hfRVooRP/T+e2uQhp9wA7FiygYxBHthtwAtTvhZo2Vr
+ OIhNl/PF
+ cR2snHXYwpilWfleSO36dazWoHiBSWnDuS+TzlcDIl+iHJ8nxJ569LvWTvrSYncpVFP3s9r+tNqpCWUy9Bby2IAAwYXc/CdznU/QIwLMYAtRdM4onhf9AuU1/JsXSJBd+emH0i1aHuK+9YiZboyKWDfPwaSrJ9LPpKDeqYIsquER6dKEIE1Ww8biN45lh6bqU1Bvm5f3Y3RpokAbzyjU7VBELOw9Zk+ZF785L3LpNX2d08cFqcMZzzUOuG18F1AER2ISLvnJ+0FtQ6G6STG8bRssREZ6ZAXZsIAF/PiRKeTyW0mJd/aJ/6SVHAay4wJ8J2rpGYBGoapnfR9pwVEgNR6C+9truOm6U0OM5xkrkBcaPGThr+kUeK7unjxslVkkfvsPji4+krzg6tiByQQV+oN5b8vBFEdK9Dr380PgLtlhSwqYEV6lkEoqyWj9nNO8fpVuNHPYN3RH0TKzGoB02mgLpH+puWU0irVg42JozJTfScyWg+hZFjJoaSQBAEo0yJiPh
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -106,92 +111,97 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Thu, Dec 10, 2026 at 10:02=E2=80=AFAM Baoquan He <baoquan.he@linux.dev> =
+wrote:
+>
+> On 12/10/26 at 07:22am, Barry Song wrote:
+> > On Fri, Nov 27, 2026 at 2:17=E2=80=AFPM Baoquan He <baoquan.he@linux.de=
+v> wrote:
+> > >
+> > > From: Baoquan He <hebaoquan@kylinos.cn>
+> >
+> > [...]
+> >
+> > >
+> > > -static void reset_bloom_filter(struct lru_gen_mm_state *mm_state, un=
+signed long seq)
+> > > +static void reset_bloom_filter(struct lru_gen_mm_state *mm_state, in=
+t level,
+> > > +                              unsigned long seq)
+> > >  {
+> > >         unsigned long *filter;
+> > >         int gen =3D filter_gen_from_seq(seq);
+> > >
+> > > -       filter =3D mm_state->filters[gen];
+> > > +       filter =3D mm_state->filters[level][gen];
+> > >         if (filter) {
+> > >                 bitmap_clear(filter, 0, BIT(BLOOM_FILTER_SHIFT));
+> > >                 return;
+> > > @@ -3116,7 +3117,7 @@ static void reset_bloom_filter(struct lru_gen_m=
+m_state *mm_state, unsigned long
+> > >
+> > >         filter =3D bitmap_zalloc(BIT(BLOOM_FILTER_SHIFT),
+> > >                                __GFP_HIGH | __GFP_NOMEMALLOC | __GFP_=
+NOWARN);
+> >
+> > Hi Baoquan,
+> >
+> > Would it be possible to use different Bloom filter shifts for PUD
+> > and PMD?
+> >
+> > Memory is quite expensive these days, and Android is moving towards
+> > per-PID memcgs. This means we could easily have 1,000 memcgs on a
+> > phone with only 4, 6, or 8GB of RAM. With double buffering, the PUD
+> > Bloom filters alone could add roughly 8MB of memory overhead.
+> >
+> > Given that the number of distinct PUD keys is likely to be much
+> > smaller than that of PMD keys, I wonder if we could use a much
+> > smaller bitmap for PUD, say 256 bytes instead of 4KB.
+> >
+> > For example:
+> >
+> > #define PMD_BLOOM_FILTER_SHIFT 15
+> > #define PUD_BLOOM_FILTER_SHIFT 11
+> >
+> > This would reduce the additional memory overhead to roughly 500KB
+> > for 1,000 memcgs.
+>
+> Thanks for careful checking and reviewing.
+>
+> Yes. This is what the follow-up series I sent separately does,
+>
+> [RFC PATCH 0/2] mm: multi-gen LRU: fix the Bloom filter size and keys
+>
+> That patchset lets each level pick its own m from its own insertion count=
+,
+> so no separate constant is needed for PUD. Please see below stat from my
+> earlier testing:
+>
+>    hot anon   PMD shift  PMD bitmap   PUD shift  PUD bitmap
+>    --------   ---------  ----------   ---------  ----------
+>      2 GiB       12         512 B         12        512 B
+>    9.5 GiB       15          4 KB         12        512 B
+>     19 GiB       16          8 KB         12        512 B
+>     38 GiB       17         16 KB         12        512 B
+>
+> The PUD level never goes above shift 12, because it only ever holds 2 to =
+42
+> keys. n counts dense hot regions, and 1 GiB regions are far fewer than
+> 2 MiB ones, so the PUD level always lands on the smallest rung.
+>
+> For your 1000 memcg case that is 1000 x 2 x 512 B =3D 1 MB for the PUD le=
+vel,
+> instead of 8 MB.
+>
+> 512 B is still twice the 256 B you suggested. If that matters, a shift 11
+> rung (256 B) is a one line change to the tier table. But I would suggest
+> keeping it as is because PUD false positive is more expensive then PMD,
+> it will cost 512 PMD walks.
 
+Sounds good to me. Perhaps we could start by hardcoding the PUD
+Bloom filter shift to 12 in this patchset and revisit your
+follow-up proposal once this series has landed?
 
-On 12/9/26 9:27 PM, Muchun Song wrote:
-> 
-> 
->> On Dec 10, 2026, at 09:54, Luiz Capitulino (Red Hat) <luiz.capitulino@linux.dev> wrote:
->>
->>
->>
->> On 12/8/26 8:32 AM, Heiko Carstens wrote:
->>> Commit 64e2f60f355e ("s390: Disable ARCH_WANT_OPTIMIZE_HUGETLB_VMEMMAP")
->>> disabled HugeTLB Vmemmap Optimization (HVO) on s390 because the generic
->>> HVO code performs live valid-to-valid kernel page table entry replacements
->>> using plain stores via pmd_populate_kernel() and set_pte_at().
->>> On s390, modifying a live valid translation entry directly into another
->>> valid entry via plain stores violates architecture rules and leads to
->>> stale TLB entries, translation errors, and crashes.
->>> This series introduces overridable architecture hooks for live page table
->>> replacements in the generic HVO code, reuses the existing set_memory()
->>> primitives for s390 kernel page table updates, and re-enables HVO.
->>> Side note: the second patch is identical (except for context diff) to
->>> [1], since it is also required for other page table updates in kernel
->>> address space.
->>
->> It seems you might need to do changes according to Muchun's review, but
->> I went ahead and did some testing given the work we did for
->> 64e2f60f355e.
->>
->> I tested the following on a small s390 KVM guest:
->>
->> - MM selftests with HVO disabled
->> - MM selftests with HVO enabled
->> - Ran hugetlb-mmap against a single 2 GiB and HVO enabled
->>
->> The original reproducer for 64e2f60f355e was running the hugetlb
->> selftests with HVO enabled in a similar guest so that's covered.
->>
->> All tests passed. I'm getting the WARNINGs below while running selftests but
->> this is also reproducible without your patches so:
->>
->> Tested-by: Luiz Capitulino (Red Hat) <luiz.capitulino@linux.dev>
-> 
-> I guess you only test HVO at runtime, right?
-
-You're right.
-
-> What if you configure
-> 
-> 	hugetlb_free_vmemmap=on hugepagesz=2G hugepages=1
-> 
-> in the cmdline? Did you test this scenario?
-
-I hadn't test it. I see the Sashiko review now. So, I tried this now and
-voila:
-
-[    0.272986] CPU: 0 UID: 0 PID: 1 Comm: swapper/0 Not tainted 7.4.0-rc6.hvo+ #4 PREEMPT(full)
-[    0.272989] Hardware name: IBM 3931 LA1 400 (KVM/Linux)
-[    0.272991] Krnl PSW : 0704c00180000000 00000308a2fad132 (__hugetlb_vmemmap_optimize_folios+0xd2/0x200)
-[    0.272997]            R:0 T:1 IO:1 EX:1 Key:0 M:1 W:0 P:0 AS:3 CC:0 PM:0 RI:0 EA:3
-[    0.273000] Krnl GPRS: 0000000000000001 0000000000000000 0000000000000000 00000308a3f4e920
-[    0.273002]            c010fff03e9be350 ffffffffffffff00 0000030800000040 0000000000000001
-[    0.273004]            0000027e00000002 00000288a2a03c20 00000308a42f4b08 c010fff03e9be348
-[    0.273005]            00000000802a9600 00000308a4022270 00000308a2fad114 00000288a2a03a78
-[    0.273010] Krnl Code:
-[    0.273014]            00000308a2fad120: e3b04ff8ff71 lay	%r11,-8(%r4)
-[    0.273016]            00000308a2fad126: ec9400298064 cgrj	%r9,%r4,8,00000308a2fad178
-[    0.273018]            00000308a2fad12c: ec78ffd2007c cgij	%r7,0,8,00000308a2fad0d0
-[    0.273020]   PGM+PSW >00000308a2fad132: 9110b02f     tm	47(%r11),16
-[    0.273022]            00000308a2fad136: a7e4ffcd     brc	14,00000308a2fad0d0
-[    0.273024]            00000308a2fad13a: 5810a020     l	%r1,32(%r10)
-[    0.273026]            00000308a2fad13e: e300b0000004 lg	%r0,0(%r11)
-[    0.273028]            00000308a2fad144: eb56100000df sllk	%r5,%r6,0(%r1)
-[    0.273029] Call Trace:
-[    0.273030]  [<00000308a2fad132>] __hugetlb_vmemmap_optimize_folios+0xd2/0x200
-[    0.273033] ([<00000308a2fad114>] __hugetlb_vmemmap_optimize_folios+0xb4/0x200)
-[    0.273036]  [<00000308a404ceea>] prep_and_add_bootmem_folios+0x2a/0x190
-[    0.273041]  [<00000308a404dc90>] gather_bootmem_prealloc_node+0x2a0/0x2c8
-[    0.273044]  [<00000308a404dcea>] gather_bootmem_prealloc_parallel+0x32/0x50
-[    0.273047]  [<00000308a4043da4>] padata_do_multithreaded+0xac/0x490
-[    0.273050]  [<00000308a404e904>] hugetlb_bootmem_struct_page_init+0xa4/0xc8
-[    0.273053]  [<00000308a40472ca>] page_alloc_init_late+0x22/0x328
-[    0.273055]  [<00000308a4024cbc>] kernel_init_freeable+0x194/0x228
-[    0.273059]  [<00000308a38208b4>] kernel_init+0x34/0x180
-[    0.273063]  [<00000308a2b784f8>] __ret_from_fork+0x48/0x1c0
-[    0.273068]  [<00000308a382dad2>] ret_from_fork+0xa/0x30
-[    0.273070] Last Breaking-Event-Address:
-[    0.273071]  [<00000308a2facc26>] vmemmap_remap_range+0x96/0x110
-[    0.273075] Kernel panic - not syncing: Fatal exception: panic_on_oops
+Thanks,
+Barry
 
