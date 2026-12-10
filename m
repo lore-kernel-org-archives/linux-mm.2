@@ -1,69 +1,70 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id AB5FE606A31A
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 06:46:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A29E4606A31A
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 06:46:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UTa3iClb
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R8Z66m0C
 Received: by kanga.kvack.org (Postfix)
-	id B62066B0716; Thu, 10 Dec 2026 01:46:47 -0500 (EST)
+	id 93EA26B0717; Thu, 10 Dec 2026 01:46:50 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id AEBF56B0717; Thu, 10 Dec 2026 01:46:47 -0500 (EST)
+	id 8C86C6B0719; Thu, 10 Dec 2026 01:46:50 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 9DA866B0718; Thu, 10 Dec 2026 01:46:47 -0500 (EST)
+	id 790756B071A; Thu, 10 Dec 2026 01:46:50 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 2F1666B0716
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 01:46:47 -0500 (EST)
-Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 9766B120647
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id B856A6B0717
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 01:46:49 -0500 (EST)
+Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 381171C3F5E
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 06:46:48 +0000 (UTC)
+X-FDA: 85527140496.15.542A1B9
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf04.hostedemail.com (Postfix) with ESMTP id 815D640009
 	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 06:46:46 +0000 (UTC)
-X-FDA: 85527140412.17.48DCB6D
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf30.hostedemail.com (Postfix) with ESMTP id E5B6B8000D
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 06:46:44 +0000 (UTC)
-Authentication-Results: imf30.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=UTa3iClb;
-	spf=pass (imf30.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+Authentication-Results: imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=R8Z66m0C;
+	spf=pass (imf04.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796885205;
-	b=x3OB8Es5R6QW/21lqGcjb9deJHrNEqeWFTF7bh5GEbbAJVN5MI54mzOqbB86WZAf1kV4sU
-	zR+TPFl+LLlyidNME5FXQHMJP8Vn97V7bliWT1DpwAgtp2KvXSoKm+hg/snJr8phrH2A2l
-	Wx/6zf6qlSxYF+qlZMU2ZdvCWH1D1JA=
+	t=1796885206;
+	b=Uz+9DMbWNtOnmUhAtBNS+g5l4ts/j8MJR5h0jbmYCX9gj4pbPR7N1FwhfFL85TvqiH0F3d
+	RPO76pmnCCPX5+vof3p52EDIVrVkekejD9JSsAv0T52Euq8M3P0DpV4bt7s1yGB51oNs0Y
+	xPPLfOIojkPA+lXhWZFHOTmmzzMbqkM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796885205;
+	s=arc-20220608; t=1796885206;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Z4CtCSG9ICN5Rc1DL4iWBnxb7vMfVmVORT2WjlKc+Vk=;
-	b=mugiK+fa7hel+ty8j+5Gh0cMNHoq/qEAI3zcybJyY0Z0hM/TwRhcJhZ+GwQv9/FkS7lc3B
-	EqNPk/OUPBtFZz0Tck1qCjLJRzEfe7APiIaVDhQKp2sAeeXs+I8GsBjHDu4fT/bahG9XmB
-	sZ8s7BXm6n0+sNoHsK/Xzk0Ce1HSJSI=
+	bh=otArc1APzvv7y6CvbbvA/lf3LSeWgbpxhl8Grzg/bD4=;
+	b=vASC1oNguDlnTXMgbEFe1ZU5NVl7B99eTUdEMQq4XFd/Ol1Qa4LxJV2V1G4Shp/oWlKmMB
+	MwMDaWVyeoV+GD19p1p2Iym0VPIap6XljI2LSgm+OoG/FS7Dhz33+vJ1on76yd7PBXUhV5
+	gmcGL6ucKsVq3KLyJtq1/D5jRKbDdNc=
 ARC-Authentication-Results: i=1;
-	imf30.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=UTa3iClb;
-	spf=pass (imf30.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=R8Z66m0C;
+	spf=pass (imf04.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id BF62460E01;
-	Thu, 10 Dec 2026 06:46:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DAD221F00A04;
-	Thu, 10 Dec 2026 06:46:42 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id D2EAC4395D;
+	Thu, 10 Dec 2026 06:46:45 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1ACA21F00A06;
+	Thu, 10 Dec 2026 06:46:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796885203;
-	bh=Z4CtCSG9ICN5Rc1DL4iWBnxb7vMfVmVORT2WjlKc+Vk=;
+	s=k20260515; t=1796885205;
+	bh=otArc1APzvv7y6CvbbvA/lf3LSeWgbpxhl8Grzg/bD4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=UTa3iClbXsK1pxTDEPE1KY/A1o0BQSjyXb7Fn1y+uqklYctjytDckDDTpLYqIJs97
-	 S1nflxHAJZegifon24waKNt9Xw2NIgr10GmdXzzbPj2wUfsk5HqjBsUrvd7MQUWYL6
-	 l/M33P8mAdhQh9IYskXhCqjibSnmPByecww07zr1g84bc4U9K+RfD0PRA5fG3bl1Hi
-	 b659MO+sUgoEAS/U0D3ribh20//rSzOVMJnFi5TnMl5vzR9/+NZYjA8hRmCR5SKzy3
-	 ChGvaon8+DYItiU5CK7DWJ6k6KqeNj8cNzZxyn0TssvM6n04HUgsq4cOFdqJD4ZKp1
-	 drwfPZjzWjZtg==
-Message-ID: <sashiko-outbox-260335@kernel.org>
+	b=R8Z66m0COBNhi0nDgoCtDA+N97Vo7GNhKUJq2xgdxiRJcw8M1mUYDKQsdlO7oflZR
+	 apLPXsCNwNVUPvksyob1WCwU5dHhrFWzAtpl6bGGj0OGIveJjEvvGYVQRZz9ebZOZa
+	 lajNW7LBiR1RzaI3cyTJn339YT/Fqz4u8nzTOTvL5S2OaZktUtkBG2h63i3Ts96BxM
+	 j51xdiHGGsVSUCZabQcXQQT4xnedVwZqgYNwgMNcT2WfTzQIBXKQvLXZhV3Dmw+tDq
+	 3QVWC4gS6zbvpIRcp0Jkb3gXsbB+aTCTsZcd6MzS1Ckj8RduGFSFcnqecDuIuVttjx
+	 hPev6YIUFbieQ==
+Message-ID: <sashiko-outbox-260339@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v4 1/5] mm/zsmalloc: remove shrinker
+Subject: Re: [RFC PATCH v4 5/5] zsmalloc: back off deferred compaction on
+ no-op runs
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Sergey Senozhatsky" <senozhatsky@chromium.org>, "Andrew Morton" <akpm@linux-foundation.org>, "Yosry
  Ahmed" <yosry@kernel.org>, "Nhat Pham" <nphamcs@gmail.com>, "Barry Song" <baohua@kernel.org>
@@ -72,26 +73,26 @@ Cc: "Brian Geffon" <bgeffon@google.com>, "Minchan Kim" <minchan@kernel.org>, "Ri
  Zhou" <chengming.zhou@linux.dev>, "Xueyuan Chen" <xueyuan.chen21@gmail.com>, "Xueyuan
  Chen" <xueyuan.chen@vivo.com>, "Nanzhe Zhao" <nzzhao@126.com>, "Chris
  Wiseman" <chriswiseman@google.com>, linux-mm@kvack.org
-In-Reply-To: <20261209064551.1637354-2-senozhatsky@chromium.org>
+In-Reply-To: <20261209064551.1637354-6-senozhatsky@chromium.org>
 References: <20261209064551.1637354-1-senozhatsky@chromium.org>
- <20261209064551.1637354-2-senozhatsky@chromium.org>
+ <20261209064551.1637354-6-senozhatsky@chromium.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 06:46:42 +0000
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: E5B6B8000D
+Date: Thu, 10 Dec 2026 06:46:44 +0000
 X-Rspam-User:
-X-Stat-Signature: nfz9cuuqnq9dax9apw5z96ifxdkoontq
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 815D640009
+X-Stat-Signature: cyyq6feau738hfyzdyhf1iwg5pembyzb
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796885204-354701
-X-HE-Meta: U2FsdGVkX1/HCRu/LXEH3xgYw56jVcPQLBVwMnWClN+nv3Xi5jp1nFVJTrMLDgcwAxRMH6fk+YbcgxL/Q/y9bxnYnptONBYjR4FrHDAI1lFned8vaCdSGHrL/Af2E43HE7Y4ONg6eU+RYCNjQrczirpngLBwQtd3fOMz0twBKcP1+WOvxJlk/uQqGV8suPfOC2YoJJ3bXPx/1bqkUSpABXZAwXXEJK7t89Gexz2p8xtdJ8OVO7S18JEv9kb39eDMwGH+W+wrqAfx3trnCaF0/FmSEDWhwZmG9YINUzzHuNGVPJ0dZY/1yEEKL3z4c0FFdVnAz8EJkHnntdTDfDazKMXLtbv6LlCWUbYRp/C+0n2U2soP0xgrXaFwLF5l6CO3HF/+hKsbq/nqbe89S8+B4euJBCE8/aVYBc4dqV2s6vHL6gzlbbdWoHO9EZYPwl31cGC7MO92GjhOfeTSSihqesb3NDR5vfsL7p3NtlYl28V7+UxQvr+Uvka44Q9u0ehFrr+U/OhZwB5lQs7G8+5FxcA+moshte+38gaQfCRt3O8ntRBuhgxKvtnlTkHu0yal2NC3DeFNLfxFIJbuTn2JTnTyJtnvsYJ9IMNm5GUI64RHg5Nbtfn1/29i/JwWRBdHLOkr1CTzWB7faOVQDa2Fq+omEB2DHspKrsRecq9vEJpssSGMKwnStqCKEJlta5gZwgrg9e7BMofooO0Ewz4bGLufWMTuJ9Pyy4A5BCTD9jqn8cwr5rTMtKl5sQt0lFOWxkB85Zk18AaFiL+YWNxGJQy7XjvJxXBS6PoA/SmidbC7YZGmeBI9odXBjGgy9PGwncnXFfhq+cW1Y3MIjmedqc+ms7qAz1c6UdMJRgRIQcQETLcurviNaxgkCJx3GonrrlusWeiRRXfh+Y+dzX6F9iEhEv/I4RjXMpho2Vf8lqw0swQLZ0z0+UKRTkGGm0/W0kLG8hbh9SIdTKzsNnk
- Pu+kSDxf
- ACSjfTkoVPL3x6DBGekLwBb+vxrADvuvWiCWZDvadb9NuU2Q32OcUBZy0hdxPPlw3bAP7ao8DDZUmBKY9Fn1LzoW3NgyjWosE8AGQNLo0vFFHkwx+JWwUnm2qJFzmgcMoAPGDjG0O5fANsLWc8wk8qurIDc/wp18mG6dc0R4f+5jZ2aZNVeeSNfPSPKvTC5+UfDWomzL1SeZNteYxEYsCFwubEUg6mrIb+/xHT3PFerhO6e77dF6uC4k7q68EtktO1IJoja3vYcMVdMi2GlhiLMtbkiG9hDFjh0gsDhjQZ62GebYXtswITmOW7WYp5q3iD2O/AbjTvfhKPGT4Qs9a+H3hLtf9DN0/SNn8r0hn2jUVRf52gOwFCpccRbt3ShbTwnVxMBJzA0fJu7YKf6SISSqCexqVprW2yHdZ+yyIgtdr2RAcvwkqJ3NmybdAbFbrHTGD0nJyuimfeSkap71buGAxs77NWl0joAayMgTIDOjDYumr2ip1nBTOiImk2bBLl1UTGfyQ9CHmiQUEc4fEA4SVp15j1CfUiFJnPXjI1t/HKXg3O7v8iy8XwSS54WwGzK7E9wWgLkKzUuPttxUBX0NkHebg3dXr87QIs48EECKUYSBHYXHuYdrWJM70xihN5X4CG2cK9e1RdOMuVTuZv9QxspHrjpLuykg6b0B/F9LfCV+OG6ntNBV4aWjx6UjsBGP0AnUWHDou9F1SF60keU28kDJzV0BDIKOWCKYt09x85AAkyiE3nldiGySOnvPbd4Bzd+AT7YUzdPikMETmmMhJ/QARkrJJpIoX2JHvG71A95PSidJWS3zFOuC8505WHIgKAyDiT3qeXnfxQUcnow0PxrI0CnGXIZGuYIVi+BKeM7BtMD0aJulO3OrI6HHxS3rTvNYBQwTgMRPHOrJxvx7zqB2tREscxIGm
+X-HE-Tag: 1796885206-556116
+X-HE-Meta: U2FsdGVkX18yihgg/+4yHurr2NMoIXT/E0LNh9dsWuDCUmWQMdphOhNTf8HUdOVuX3FIW+nEJKvdiSM6PnFdQ0t25VcqwD8uyzfUCIVElvu1D4ale3Oh6NgwLqLjep7EXMcblEFXxT1PTYNk0FJZ2iNS+WioZjP3gDKeYkfxNFywHxTvoC40LPT6LgnaUezbRQf17DbJeWkNgEnyVo1Bk3VLHiKh2w0+6AHnDpTyRZSJJNgWthOi322juoyHdZlBWANe9chzvAbYjFQeiXqBq/XCOUqEKBPxoxKNuTdrnpswtocCXB6g0y1Gq/nSl5sYloHgn7tUjAr1Ki3PM/sR4eTXBacu/7fUUgGZWUdg4LJ3lwXycZz+DE2p7z769NmIvTmErZOUcs6wQTGJosGqqD/MIVithJKwuIrPcxEQnMTsazWFuw3EdqwtCCEkg5LUiBRdpDv/mxUJhVbwsynHh6XYZ9xnMC25uuHo2Qs/ZEQu/ZMGZMnXe/ifbBI17pPXICpSEdUU3GYygElWGL8bvblnLc7AblzVijoYc2wAUlr6m9wBEGG8+Ss8KhwhslHiGs0mkE7+bK6mhLEvdkwsn7Z5oFhPUyWEEVe+IFHZzXh6BxJ6Imk+eDMvsi2fUurAx/HcUycOc5gRcdfbRI7bs6CYfzU5rUmM54yPNzU/E+v62LjS+pFAHlQ+FjfdHrRiXcjBatqC80VczOAXtnct0dzeqL1kXR6x6/z3bfkjV5Dw32+DjfPQAphgIESNANYAdt3/+CmDdI5k+sk3D8lQlgG/L22vwig3YQObZmNIQjiRTJo7FnCsU3ITnwyLKGImlFAEPNmVdL2jMtSURRSgHIYZJ8cpFscJSP4tT8RGrInmw5DkvYii/96KeDl0umiRWpX8wD2wKM37LniqIZ+PKVCuaxceMfBg8GXMbNM7yo//ZBx/kngLsgqZFoaxyF4kQ2AVj/4yDoL9GHMSYet
+ tY3c7JCV
+ EV1G3ruMGoLYC1OJSZ8mZqA76PHMdMF35urnwB3ReVZppqbrXGACsg9m4yUqDJRLXa5WgTEQnaQky3Kl8Jp78/iCyalpdFBIu3FzOAvqN3T/EPVaFyc8TJ5ThXVhCCjEVOU4FzpijcigHqKpJeKe5TJadJMnJiQm5xHKWO3c2MduU8ls2r8TEWjF/QVSxzHBX9lBs7dqPoNooIevsJRYw7SoB6QJNVbo/9dQ79Hx/DYFCaVT7ZyzOFqW/jOTEXpFIS6ILn+OTIH09DTM22jHZwaxe4wR15FGOt1cxoXH4mbFBo829t3h4reISNkmndyhGgVdBrUSK74XxSsq3DGOz+6+Qik69H7IWp8k3Y/qc1qRu/NaitrxGzdqDHJ+DGo/KOHsrKROLVYn5wQmX8hSxLW5ox4ZwZCLqLepFB3PD81Ld/cFMA1jghqisu+wXpsIHA5iDZIQTk6ZdJBdx5hljl5rZmHVISisEKwqt0Q8cM0/mYctj9ttdnkMOqY08C/hKTJd4L/ELFGt7Fx6/JUxU4GRDPzYhpuVfZ8L9c8AS/rQcAvzxSJN96Iqnv7WroyLMSWtCpEm388bf+4yM0z2xmjduzSBCf1Ky/jwSjEXrsMP/luc5pSK73Rnu+fzCfVElZYBetwc72lZGywXjm+f9nD713OvwtvJRAu+iJEjcpP44KZUvseVR068GMmfJtA4eY/8ZLBKqk48Z9r3WLdlGEfsb/1wfp6kZnou/kXrok5K0eZhVkSaQZYr5SMrvukk1SutR/kXnnH3ZNwhYWYGRHWKl/t8pMoBgx5ejyw5IBis7aZHWjnN6fs9MCh06yx1OJjCD0tHVPKOakF7obIq4TQWsX8U48jed3Vev
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -102,60 +103,98 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] mm/zsmalloc: false sharing between pages_allocated and
-  size_class in zs_pool
+- [Low] mm: zsmalloc: TOCTOU in maybe_schedule_compact() arms stale
+  compact_work
 --
 
-commit b7489d5d0a40fe40757c359f577a0e89256bd513
-Author: Chris Wiseman <chriswiseman@google.com>
+commit 5a57a0653e88f61a2cd98dd66deb6b0c68baacb8
+Author: Sergey Senozhatsky <senozhatsky@chromium.org>
 
-mm/zsmalloc: remove shrinker
+zsmalloc: back off deferred compaction on no-op runs
 
-This commit removes the zsmalloc shrinker used for automatic pool compaction
-under memory pressure.  It also drops pool->name and its allocation since t=
-he
-shrinker was its only remaining reader.
-
-Link: https://lore.kernel.org/cover.1786003779.git.xueyuan.chen@vivo.com
+This commit adds exponential backoff to zsmalloc's deferred compaction
+delay (from 5s up to 80s) when compaction is below threshold or frees no
+pages, resetting the backoff on progress, an empty pool, or a threshold
+change.
 
 > diff --git a/mm/zsmalloc.c b/mm/zsmalloc.c
-> index f263bd2b8d468..17ef924f748bd 100644
+> index 301dfd04a2505..df096ed41d16a 100644
 > --- a/mm/zsmalloc.c
 > +++ b/mm/zsmalloc.c
 
 [ ... ]
 
-> @@ -270,17 +269,12 @@ struct link_free {
->  static struct kmem_cache *zspage_cachep;
+> +	WRITE_ONCE(pool->compact_defer_shift, next_shift);
+> +	/* Re-arm work queued by concurrent zs_free() with new delay */
+> +	if (READ_ONCE(pool->compact_threshold) &&
+> +	    cancel_delayed_work(&pool->compact_work))
+> +		queue_delayed_work(system_dfl_long_wq, &pool->compact_work,
+> +				   ZS_COMPACT_DELAY << next_shift);
+>  }
 > =20
->  struct zs_pool {
-> -	const char *name;
-> -
->  	struct size_class *size_class[ZS_SIZE_CLASSES];
+>  static void maybe_schedule_compact(struct zs_pool *pool,
+>  				   struct size_class *class)
+>  {
+> +	unsigned long delay;
+> +
+>  	if (!READ_ONCE(pool->compact_threshold))
+>  		return;
+>  	if (delayed_work_pending(&pool->compact_work))
+> @@ -2189,8 +2213,8 @@ static void maybe_schedule_compact(struct zs_pool *=
+pool,
+>  	if (!zs_class_can_compact(class))
+>  		return;
 > =20
->  	atomic_long_t pages_allocated;
+> -	queue_delayed_work(system_dfl_long_wq, &pool->compact_work,
+> -			   ZS_COMPACT_DELAY);
+> +	delay =3D ZS_COMPACT_DELAY << READ_ONCE(pool->compact_defer_shift);
+> +	queue_delayed_work(system_dfl_long_wq, &pool->compact_work, delay);
+>  }
 
-[Severity: Medium]
-Does removing pool->name introduce cacheline false sharing between
-pages_allocated and size_class[]?
+[ ... ]
 
-On 64-bit 4K-page kernels, ZS_SIZE_CLASSES is 255, so pool->name plus
-size_class[255] previously spanned 2048 bytes and placed pages_allocated at
-offset 2048 on its own cacheline.  Removing pool->name shifts pages_allocat=
-ed
-to offset 2040, sharing cacheline 31 with size_class[248..254].
+> @@ -2216,7 +2240,9 @@ void zs_set_compact_threshold(struct zs_pool *pool,=
+ unsigned int threshold)
+>  		return;
+> =20
+>  	WRITE_ONCE(pool->compact_threshold, threshold);
+> -	cancel_delayed_work_sync(&pool->compact_work);
+> +	disable_delayed_work_sync(&pool->compact_work);
+> +	WRITE_ONCE(pool->compact_defer_shift, 0);
+> +	enable_delayed_work(&pool->compact_work);
+>  }
 
-zs_store() and zs_free() atomically update pool->pages_allocated on every
-zspage allocation or free across all size classes.  Concurrent lookups of
-size_class[248..254], including size_class[254] for all merged huge and
-incompressible objects, then suffer cacheline invalidations.
+[Severity: Low]
+Can a preempted maybe_schedule_compact() arm pool->compact_work with a
+stale threshold or backoff delay?
 
-Since both 2128 and 2112 bytes still allocate from kmalloc-4k, annotating
-pages_allocated with ____cacheline_aligned_in_smp restores cacheline isolat=
-ion
-at no extra slab cost.
+zs_free() calls maybe_schedule_compact() after dropping class->lock in
+preemptible context (for example from zram_write_page()), without
+synchronizing against zs_set_compact_threshold() or async_compact_pool().
+
+CPU0                                    CPU1
+maybe_schedule_compact()
+  READ_ONCE(pool->compact_threshold)
+  delay =3D ... << 4  /* 80s */
+  <preempted>
+                                        zs_set_compact_threshold(pool, 0)
+                                          WRITE_ONCE(compact_threshold, 0)
+                                          disable_delayed_work_sync(...)
+                                          WRITE_ONCE(compact_defer_shift, 0)
+                                          enable_delayed_work(...)
+  queue_delayed_work(..., 80s)  <-- arms stale work after disable
+
+Because zs_set_compact_threshold() calls enable_delayed_work() even when
+threshold is 0, the resumed queue_delayed_work() leaves pool->compact_work
+armed for up to 80s after the call returns.  async_compact_pool() will
+still bail out on its threshold check, so the effect is a stray wakeup.
+
+The same race happens when compact_defer_shift is reset to 0 by a non-zero
+threshold update or by async_compact_pool() after cancel_delayed_work().
+The stale 80s timer then causes later maybe_schedule_compact() calls to
+exit at delayed_work_pending(), stalling compaction instead of using 5s.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209064551.1637=
-354-1-senozhatsky@chromium.org?part=3D1
+354-1-senozhatsky@chromium.org?part=3D5
 
