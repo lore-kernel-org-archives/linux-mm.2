@@ -1,97 +1,108 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6AC7F606A6A7
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 15:38:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 12CCF606A31A
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 15:43:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aU6XeiKL
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ACzqOB6b
 Received: by kanga.kvack.org (Postfix)
-	id 6C3846B0892; Thu, 10 Dec 2026 10:38:52 -0500 (EST)
+	id CE8E36B05ED; Thu, 10 Dec 2026 10:43:22 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 69BDA6B0893; Thu, 10 Dec 2026 10:38:52 -0500 (EST)
+	id C98DD6B07E2; Thu, 10 Dec 2026 10:43:22 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 5D8446B0894; Thu, 10 Dec 2026 10:38:52 -0500 (EST)
+	id BAEE66B07FE; Thu, 10 Dec 2026 10:43:22 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 350F46B0892
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 10:38:52 -0500 (EST)
-Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id B9F6FA83E8
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 15:38:51 +0000 (UTC)
-X-FDA: 85528481262.25.C874613
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 517966B07E2
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 10:43:22 -0500 (EST)
+Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id D5DB212074D
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 15:43:21 +0000 (UTC)
+X-FDA: 85528492602.26.66EA921
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf02.hostedemail.com (Postfix) with ESMTP id 1A40D80007
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 15:38:49 +0000 (UTC)
-Authentication-Results: imf02.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=aU6XeiKL;
-	spf=pass (imf02.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	by imf22.hostedemail.com (Postfix) with ESMTP id 2A839C0009
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 15:43:19 +0000 (UTC)
+Authentication-Results: imf22.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ACzqOB6b;
+	spf=pass (imf22.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796917130;
-	b=dDRjC59Gt5IiXmGif4ButOwiW1OB3oBJo6rBUo+rQPWmfFXVZQYSYpXe81TBkgEHgRDMYn
-	Hi382hduEDPArUa0RriZ3ZZ/De2mTczT8mmTTmNozAWUrHNWDsvxaqLp2dGrYXYoyFuFdg
-	dX3SjMJBMlG15wwC27g5spaqzdgJKFg=
+	t=1796917400;
+	b=EQaUP0pXiKxc7dkVGVS53tw6GI/iO3h1aiCwrFnCjtpbkOQ/6acpvKibpHbdnuYRftTXgj
+	A0C3UDmTiRBzXymabzw7doChuzhdijfEKCpbXbaUhuPEntDeIvGZ/IXr5sjenE3CPru4Z1
+	Bh5A4WGao4X+x0oyhr5+7tMOtXFZjLM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796917130;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1796917400;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=7tFpdPmNloCsTyDtSIhSQWk5HZjZFqNUcHFWv1sRBS0=;
-	b=yXb/vxyHMKx7XiAhcnXoDR/+E217RRQpdILgQ29xJTpkuYiH7lszjrc/3KdiYfCF/R5N92
-	HnlJ7zAoG/UJUwmqbNvD/lIFDFEu/nDcDOYV7B+eZ21NpqtJZoEKSCaoOmCVjXgbpv115q
-	jm1d69KpN4WVt5nCAKc9iSN5gPJlQuw=
+	bh=A6+57wjjrsMnef7rAPJGarSSo+MQtOiv0o+LrSuNlXk=;
+	b=5g2wUsYiXfTa8SfRgjywgwSWDQ+bae9rEdQx8wO2Dzt/bhftv0ktiBF/baQVvKacupqzFB
+	ufhz7hHxjyx3TSUj59DmS+sOJKIJSkFwKuZpEqH4W06Yqk9UY94IErSIuzAxsl6Ig9r361
+	Y4Kf6C0rRRMe1Ivhi9Y30jPFqpF/yj4=
 ARC-Authentication-Results: i=1;
-	imf02.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=aU6XeiKL;
-	spf=pass (imf02.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	imf22.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ACzqOB6b;
+	spf=pass (imf22.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 2951B45F5A;
-	Thu, 10 Dec 2026 15:38:49 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A6931F0092B;
-	Thu, 10 Dec 2026 15:38:47 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 5FA91408FA;
+	Thu, 10 Dec 2026 15:43:19 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D95841F00936;
+	Thu, 10 Dec 2026 15:43:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796917129;
-	bh=7tFpdPmNloCsTyDtSIhSQWk5HZjZFqNUcHFWv1sRBS0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=aU6XeiKL/5pF42Z9jYwWngHWfRYAiSgwEi4bM2jIKcD7myoiBbOOBXKsw3PENW2dz
-	 1gHpYWMd+5BZvEFzbewMWz9W6m4hJEISHoS/S2QyQWatniv+AeMTjExl18inT36H8y
-	 5Y5KMmNUNAyphLSFdY80Cm7yY2hzTAMB+cCbhP0FG8Z7Z4VzMoFEdYq/IGpdx4bMet
-	 Ubvn9+nIDkOzcdl02BF9rETlTcBUSaSCZeKojw9CnTia1ieIjP3y+fJL+8H1s742KG
-	 ApXk0oqJ872+bDF/jX6RVZb6czdiMMzphWBk8AVyUEbQZ5Sle/ew9uJNc/AeeICTXr
-	 rnJsfHTPf482A==
-Message-ID: <sashiko-outbox-261482@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 mm] mm/fake-numa: map each CPU only to its own node
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Cheng-Yang Chou" <yphbchou0911@gmail.com>, "Mike Rapoport" <rppt@kernel.org>, "Andrew
- Morton" <akpm@linux-foundation.org>, linux-mm@kvack.org
-Cc: "Dave Hansen" <dave.hansen@linux.intel.com>, "Andy Lutomirski" <luto@kernel.org>, "Peter
- Zijlstra" <peterz@infradead.org>, "Thomas Gleixner" <tglx@kernel.org>, "Ingo
- Molnar" <mingo@redhat.com>, "Borislav Petkov" <bp@alien8.de>, "H . Peter
- Anvin" <hpa@zytor.com>, x86@kernel.org, "Arnd Bergmann" <arnd@arndb.de>, "Ching-Chun
- Huang" <jserv@ccns.ncku.edu.tw>, "Chia-Ping Tsai" <chia7712@gmail.com>, chengyang.chou@mediatek.com, "Tejun
- Heo" <tj@kernel.org>
-In-Reply-To: <20261209153749.15475-1-yphbchou0911@gmail.com>
-References: <20261209153749.15475-1-yphbchou0911@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796917399;
+	bh=A6+57wjjrsMnef7rAPJGarSSo+MQtOiv0o+LrSuNlXk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ACzqOB6bGxGvlh+Mngcori4cNsCNS9M8vm3o0TMIyrIPMra45SZh2WZPqr6e8kbpb
+	 N1DLG8T+5gJ/J6Nzmu8g8CwM+QXZa0Mg5SvcV6+eXbzjhZpCXauVXWBQ3BuY4MP62e
+	 YFEgqo18zVEdg7Ts+um2fL9HphAvQwXbtLFOVJ51W6uE+mDeMKoA/jVDODS08wbvN+
+	 QVe3HNqlLEnkWpjAyL1F6hJfmpz4nufGBwit4ssbeAhdDzNkRDLkpOaW7+tTaRONu5
+	 YCIc0IA0pJMVbZvmOvjqwPPZCDmt0vYiZnOtsvlRE1aXmIusjwy22bxid3Kf/g54yQ
+	 cL2d/ebttmwEA==
+Date: Thu, 10 Dec 2026 17:43:10 +0200
+From: Mike Rapoport <rppt@kernel.org>
+To: Cheng-Yang Chou <yphbchou0911@gmail.com>
+Cc: Andrea Righi <arighi@nvidia.com>, sched-ext@lists.linux.dev,
+	Tejun Heo <tj@kernel.org>, David Vernet <void@manifault.com>,
+	Changwoo Min <changwoo@igalia.com>, linux-mm@kvack.org,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Ching-Chun Huang <jserv@ccns.ncku.edu.tw>,
+	Chia-Ping Tsai <chia7712@gmail.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>, "H . Peter Anvin" <hpa@zytor.com>,
+	x86@kernel.org, Arnd Bergmann <arnd@arndb.de>,
+	linux-arch@vger.kernel.org, chengyang.chou@mediatek.com
+Subject: Re: [PATCH v2 mm and sched_ext/for-7.5 1/2] mm/fake-numa: map each
+ CPU only to its own node
+Message-ID: <axrIjrijO8GiamSI@kernel.org>
+References: <20261201091829.16311-1-yphbchou0911@gmail.com>
+ <20261201091829.16311-2-yphbchou0911@gmail.com>
+ <s4z5aq7jm7j5r4k3tkinfcp2le3yhqtefzdibwmfz6e6fkpyjm@vijelydgggio>
+ <axkk5aaTW5ciFR15@kernel.org>
+ <20261209223202.G67ae@cchengyang.duckdns.org>
+ <axl4ShrTL0u6GhJg@gpd4>
+ <20261210212707.G974e@cchengyang.duckdns.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 15:38:47 +0000
-X-Stat-Signature: mqdgu8aq19q4txunokfqc7zija49mtjd
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210212707.G974e@cchengyang.duckdns.org>
 X-Rspam-User:
-X-Rspamd-Queue-Id: 1A40D80007
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Queue-Id: 2A839C0009
+X-Rspamd-Server: rspam03
+X-Stat-Signature: mrfheh5pfy5d7zo38nt7r9jdth7inamm
+X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796917129-687862
-X-HE-Meta: U2FsdGVkX1+40kLOs14hCB2URyLXjjWHM+AWW94jX2iXF67XgCJ93ChmasfDxijGr2FG2Bf76l/juUg6h221BZA8suUH0BL1leAp1f03uUMqTbTJgZq46xyKL9iE9/eGFPxJeU7KmdR/KC2nvxRIMGjfRC0VVZPAHKS9H/7OHlchyOOUxtJ9yM2rXYkJbSepYmIir1amoVEHx3rGAAcEmD6U42W6IACvkXDV9XHD94aaitqBsFXsk580ZZu/6PtKlILUDFjQNCr2UhENddVjK+65gj8YvPjHI3M4VBsrmiLHV6MlQh7+hFFzES2K3OEjOB2E9JcilqnwlYI2lPLpvBOMBslYbug0LBH2MgNMwXyOxSeACKO3L5ggRseyXIdyx/FOa6amYruuOVfEWWwkyky3xwR0uzN7M9tfdtKdiw0Wpn0DVvHz61FQczn+cnLmH2NFLgunnI278DYJSILfY7E5auBJUYQfOinb9Fmn73JBX/H48o8r9v7oHbkL7Qo+0wsuPYpHW0gChayB4R8n7i09tOHBWT5QVjUTgYf0PcjRBO86be1AymduM9xVtt0KaHsItfABOTI1kyi1+BSHc4c5IgLhyRmlSm/Yxa976lE3m1bVxMM+SVWZL2x5Cl1GyIJK41L1/OIQvHNg0PlreImVFTpLPuwI6Ojlo86On4jUVJiqaEsgISE0mKKrK313NV8Ox+y7a7mh+IfVScSfBxe+ronSRZAIWb+VpItEnDDx5e0IidyZXGA2/nkKj2k68VF+93MOZNa5L19IsYRmVCdYp+t/07K0eTcSqEIZeEiRRrf1XKeInhku2HXkCKpr7DDdtVXed3nFmHb9awWk8XkTLzjUungC0ouXUT+MH4iCo+VAFoKtgFW6OIlCLFn5Aeq2GJc3z+5hz6XOAisPr0gmCRbrM7+WzFKy4l+lSPYVlJk06sEg2sLu0RctL/mFZl/SBiFiLtDqyCoBMHJ
- ISiv/qTB
- Fpu4qFJAJq69JYhOpolYye/9TraZWQETZOmwr+h7l2t9YUC88mwHciwaNwS9/uwjtV7iwLcrIuqf3bQfV/wBhGYJAiqC450Z8FkpwUplDA0nuBzzjzDJ7UDc0htq+BkXUDQHXwsreMbZSzK3hGB2/U5ybBn4YT/TOYhPe4H+nTyz8/3dMw0KBSJ5eCWZ9cSYCt/rJ/MjCuzllxwJFNr58TlHj5bjP6GeU/I5Bgq2ssD/v+qSg9P3DQqgV9yufQln7oKBMEBh+AwDyqzfZaa+2tcQfX4HQfGjs83QCDIRVp8qIFVDxjZ60doVIj4PVeCn9FmZx7AllcCCpOvCRnr72/3TumUHNJH/DHDD44G5v+vOLHDy/0xBPrvS4wm/ZkjTzsCWUDYK8H0Lbe8DwFSBTke0wUhO22lRMmH77FAs5AyUlFte9ARDAe7EH33Xkg+wd/b//ZoK3j0tpPnuT+0oI9AVOaQVjwyCoa6LddRh1WBFsZHqkhEm80Bcoq42mrbwMJydASwC3Hnqy7mObpnUv3bPtpLjYh1rHBr5Ot2mj/LcZcjloTtlphFUROS7iU2+hUtmc2gV/9uINkjkDMzY0AiXDTaObQC8TsmhnAWReoVnrLUpUodJpCYR4DxO46HhS83HK+CjzbuaK8L4vHJDMDc+vso2c2mtvDTctSVlvPFLM7Qq8NoP++BX8TEZzI86hyaE0iLRjweFozUJVRPDq1qwwturp+HuPacUzA1s0yxcwEqpayAL8f1Viargty21Fddb3c/i3KUDmzk0Y8iQkth266g==
+X-HE-Tag: 1796917399-592887
+X-HE-Meta: U2FsdGVkX18RqqNHqBQ7kcmf2IlXVynVcyidODbg4x0R+hRiG6D9+/7jDqOh8VsHLpPuuORj4yWJsj8+3FIYfhpWEyQ+43Rs9U37/d75eN5YgKzmuDdcwrNBhAjaMSYZZWwBG4Isurrt6iHgMYkfuOGccz9we85LZtHpU841UcPRL085mBKaxJluwBUQB5HOCPMohnNLEEXwC8NrwmW5VIRhrYs8pFEd8o5F1hhiRIcAsEm/Xly9frPoYEJktZ4o+l2v+hBKZz//T2v0CdahABh1Y6jC5lY6jcDSlbtQGZzuEi/+tCQ3T2czYnChgKbpt65C35yhXeXVcI3CYBIIiq7YjaqlLe1YwWSIplji0GCzsrXcaVFHSXTcfZbbTTo06wjKoF75H91SRGxrZ9XHAfHjtkOWVD7l4lGuDCBJOg77YKCzBQqfLBDOfhMrN+JWwaP1RLOPLl7ZYFEMPdCv7m3NB2AxmW8qDFnRpRDrDL048T3APHtlO06acUVxeKVIrjDZhbyp8sCbLnuQ0LmN9R9YtibVrHmNvtYoB3SwSZ6t4FtXEu8wsf8PCbRWF6rEEgcxGONpbgJRTUvX378je0brkm/jItgWPoPfjBHZ3ZSKXJT1+UpeWz5Dy20JoQdqpBbtT+CWAfu4nB2DteE5kmswC9oFJO9kF9/jtZUJLdURpgHJCJZq1hq+0wiTb/mvfvhO6z1fCiJr0x/7VNRPitHgCpwaBZQdGyLXVNnII0KZpFZhgevdc3mYn06cpcdxeXLhLLM3/kk53rHQ43kKjFl7ghrrLih6+Lce8V6cLI9YKc23o3idZCHAZBzvyj2Lvz0p9nOlgNK2VrmqzFmZwlaInDCBl7eFFe6c99h1oF088AsRXpAXoVAjwrKZ9C6VGn/Kazwjww3NKkmzaWDfwiWxdcMKcsEVuuE4gNmpaxp54mWUW/52W9bdxYs2kZzhQWrUyl/Zw+boaGDZmx9
+ mBE8faY6
+ vZman9oA6im8/Ge4VdNgHoAxmt9AnMuy0c8QJwGN2VwCIFCOlP6u1p/T1Odu0EujiZ92XbgwPmfR5p5DHPUMpChQMa/f6ILSS2lAX2B+eFqbQTVuxl1dMfcHUauKXRKoZY7wC0Y2eGxk8M7788A59EYbFMsbK6VCWBqYMG7iXPwVew8yRx7CjIa/K32dFjO+GXKeIQf7bw3aLcXiniJ+Ks/GDNVHwfVhok3UhRlajK2FKbQUkXSyeN9OS8lKFY6pD2WcqslCqUb0sDI++6aDPeYoPg8lqhxicWC8EUcXyVNP38Gfy9M0dcJK8wmjmqI4nb9r5l46lfo88OistEr/324AtX4w7eae/XXFbQyH0PgKpU3BGDLnn6rE//O4voC23/MFsM3Nmy3GF76bjzQOXplREGaTJ9jDg+CVykZRS64qO/iKiGuWefA8eBFnP07Pnukv2PJMom08JppDEfihRht9fYWrSjPukzNYDfXzaAOtUYQp6QSQmqu7WAKkeZAXXYq1yyMCE5Eq9SdNqsBGTDEPvtwzPQEy8Aq7rh55PdCmjiGc84QBUNArGHEdg7YS2RDlSSB0BePC5S5HU8mfUGW2ibOlhiv+MOHCeO4JW3JkpnRRSTdjz/2qK6xz2WwSgPCwBMAoYYz3BY1DUWkxY9iEZdGn2d9dEdNgrCorKsVFzvPzuqp+NkppfzofF7SxIGHLY
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -100,49 +111,74 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] x86/numa: debug_cpumask_set_cpu() left non-static with unused
-  prototype
---
+Hi Cheng-Yang,
 
-commit c433b32010efc776fa872cf59c25ecf8432e13c8
-Author: Cheng-Yang Chou <yphbchou0911@gmail.com>
+On Thu, Dec 10, 2026 at 09:42:12PM +0800, Cheng-Yang Chou wrote:
+> Hi Andrea,
+> 
+> On Wed, Dec 09, 2026 at 04:48:26PM +0100, Andrea Righi wrote:
+> [...]
+> > > > > Hi Andrea and Mike, any thoughs on this patch?
+> 
+> Oops, I meant "Andrew" here. Sorry for the confusion, and thanks for
+> the review!
+> 
+> > > > > I do think it's a real problem and can easily reproduce it on an RPi 5.
+> > > > 
+> > > > fake-numa is a debug feature. Could be that the real problem is actually
+> > > > Raspberry Pi 5 firmware adding numa=fake=8 to the kernel command line? ;-)
+> > > >
+> > > 
+> > > I found this patch [0], which explains it right at the beginning:
+> > > 
+> > >   "Obvious question is why? Short answer - it can bring a significant
+> > >   performance uplift on Raspberry Pi 5."
+> > > 
+> > > So numa=fake=8 alone isn't enough, it also needs numa_policy=interleave,
+> > > which the firmware passes as well.
+> > > 
+> > > [0] https://lore.kernel.org/all/20240625125803.38038-1-tursulin@igalia.com/
+> > 
+> > Honestly, I'd drop this patch. The fake-node CPU masks expose the CPUs
+> > local to each node's backing memory. With 1/2, node 1's CPU mask would
+> > be empty on the Pi, so numactl --cpunodebind=1 would fail with EINVAL.
+> > 
+> 
+> Yes, I also noted this in the v3 changelog [1]: binding tasks with
+> "numactl --cpunodebind=N" no longer works.
+> 
+> I see your point, but I still don't understand why the emulated nodes
+> should list those CPUs at all. For example, on the RPi 5 all eight
+> nodes list CPUs 0-3, but cpu_to_node() returns 0 for every CPU. Doesn't
+> that look strange?
+> 
+> This was added on purpose in commit c1c3443c9c5e ("x86, numa: Fake
+> node-to-cpumask for NUMA emulation"), but the changelog only says it
+> is necessary, not why.
 
-mm/fake-numa: map each CPU only to its own node
+We could ask David but I really doubt he remembers :)
+ 
+> Or, Peter suggested removing fake NUMA on x86 [2], since QEMU can fake
+> NUMA topologies in a more consistent way. Could we do the same on other
+> architectures too? 
 
-This commit changes NUMA emulation so each CPU is added only to the cpumask
-of its own node instead of every emulated node on the same physical node,
-and removes the now-unused emulation cpumask helpers.
+Yes, qemu supports NUMA on many architectures and it's emulation is more
+accurate than fake-numa.
 
-> diff --git a/arch/x86/mm/numa.c b/arch/x86/mm/numa.c
-> index ced66e68a68e6..55d0fe9cd0b27 100644
-> --- a/arch/x86/mm/numa.c
-> +++ b/arch/x86/mm/numa.c
+> The RPi 5 does seem to need it, though. I'm fine with dropping this
+> patch, I'm just confused.
 
-[ ... ]
+RPi 5 isn't really a NUMA machine and fake-numa is there as a workaround
+for missing proper support for the memory controller capabilities.
 
-> @@ -393,7 +391,6 @@ void debug_cpumask_set_cpu(unsigned int cpu, int node=
-, bool enable)
->  	return;
->  }
-> =20
-> -# ifndef CONFIG_NUMA_EMU
->  static void numa_set_cpumask(int cpu, bool enable)
->  {
->  	debug_cpumask_set_cpu(cpu, early_cpu_to_node(cpu), enable);
+I'm not familiar with RPi hardware and firmware, but probably you can
+achieve what fake-numa does by defining NUMA nodes in DT, like Greg
+suggested.
 
-[Severity: Low]
-Should debug_cpumask_set_cpu() now be made static (or folded into
-numa_set_cpumask()), and its declaration removed from
-arch/x86/include/asm/numa.h?
+> [1] https://lore.kernel.org/all/20261209153749.15475-1-yphbchou0911@gmail.com/
+> [2] https://lore.kernel.org/all/20261209154039.GV2883950@noisy.programming.kicks-ass.net/
 
-With mm/numa_emulation.c no longer calling debug_cpumask_set_cpu(),
-numa_set_cpumask() in arch/x86/mm/numa.c is its only remaining caller.
-The matching declaration in include/asm-generic/numa.h was removed, so
-the x86 prototype in arch/x86/include/asm/numa.h is now unused as well.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209153749.1547=
-5-1-yphbchou0911@gmail.com?part=3D1
+-- 
+Sincerely yours,
+Mike.
 
