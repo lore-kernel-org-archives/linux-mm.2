@@ -1,93 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5783A606A336
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 03:24:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 74C8060A2628
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 03:25:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kA3w+H9T
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=of07fbiI
 Received: by kanga.kvack.org (Postfix)
-	id 7970E6B0689; Wed,  9 Dec 2026 22:24:45 -0500 (EST)
+	id 39FE26B0690; Wed,  9 Dec 2026 22:24:47 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 747CB6B068A; Wed,  9 Dec 2026 22:24:45 -0500 (EST)
+	id 377E86B0693; Wed,  9 Dec 2026 22:24:47 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 65E506B068B; Wed,  9 Dec 2026 22:24:45 -0500 (EST)
+	id 28E666B0694; Wed,  9 Dec 2026 22:24:47 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0014.hostedemail.com [216.40.44.14])
-	by kanga.kvack.org (Postfix) with ESMTP id 313486B0689
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 22:24:45 -0500 (EST)
-Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id ADDD81405ED
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id AA33B6B0690
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 22:24:46 -0500 (EST)
+Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 3EB878061B
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 03:24:46 +0000 (UTC)
+X-FDA: 85526631372.03.60C8B44
+Received: from mail-ot1-f70.google.com (mail-ot1-f70.google.com [209.85.210.70])
+	by imf20.hostedemail.com (Postfix) with ESMTP id 8FDE51C0002
 	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 03:24:44 +0000 (UTC)
-X-FDA: 85526631288.17.991B44B
-Received: from mail-pg1-f197.google.com (mail-pg1-f197.google.com [209.85.215.197])
-	by imf15.hostedemail.com (Postfix) with ESMTP id F0E3BA0007
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 03:24:42 +0000 (UTC)
-Authentication-Results: imf15.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=kA3w+H9T;
-	spf=pass (imf15.hostedemail.com: domain of 3eRsaawoKCHgfpdkqcdpkjckkcha.Ykihejqt-iigrWYg.knc@flex--jthoughton.bounces.google.com designates 209.85.215.197 as permitted sender) smtp.mailfrom=3eRsaawoKCHgfpdkqcdpkjckkcha.Ykihejqt-iigrWYg.knc@flex--jthoughton.bounces.google.com;
-	dmarc=pass (policy=reject) header.from=google.com
+Authentication-Results: imf20.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=of07fbiI;
+	dmarc=pass (policy=reject) header.from=google.com;
+	spf=pass (imf20.hostedemail.com: domain of 3exsaawoKCHohrfmsefrmlemmejc.amkjglsv-kkitYai.mpe@flex--jthoughton.bounces.google.com designates 209.85.210.70 as permitted sender) smtp.mailfrom=3exsaawoKCHohrfmsefrmlemmejc.amkjglsv-kkitYai.mpe@flex--jthoughton.bounces.google.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796873083;
-	b=ogJxpLNa5cY3IrI65rP0iqCodSwom3vjVy708QeWq60qJiWEBi3OTsJC8SetTRzGBCf4iT
-	mNLEjB2bujUCIjjexCIoCIznUa9zZ3rExrqvc/AFbgFQiIwF9ZzJyhcQHL3yEmO2BVaNMV
-	9N2zDVmfzHQdC43zEnxann6maqWKHwA=
+	t=1796873084;
+	b=I9vgwPJpdj6j7z+WOUQGESK5Uu0XzhgrCMICAX8lrS65EocJpKIk1dcrDX9ROk/Wzsu9eh
+	Gze/GDBhXD5V0tg8b/rS4y80fSCWP2XTwBs1BuwyzvPTZgKKLwlp1ZYR6U9oG2AOWPDir5
+	pW94HO0yCgXIi+VZUm4vrfEsU84/s8M=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796873083;
+	s=arc-20220608; t=1796873084;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=t5Q0BYJIGi61instXsndvG0gAzNTkIedTxyYJI5pJ/g=;
-	b=soXpnqPVq5e9M7vkuGn8BptV0tnLZjPSsnLcIKntJDkfJAniIg4L2Hypyo97m6ggvphDCQ
-	PSa9+WJkq5cuKl66lntvYhsKS3Clp7VphkheB2lK7LJA4wI4grjQy1E5G7W+INCz2NH+2C
-	oXVam0W6bH4y1iH9VPckJqh/UR43eYU=
+	bh=CYhTLBaGQgKP71BAHoVWcAmHdOeYRKEwTzt6kFcbNsk=;
+	b=1YXhKtmjstFR6OEQJdqYtT5ZhC1jPIE64/KViime6q218gLqzVm/nbqTfRl6g3lZwuPJHk
+	jqcqa50lwv5PNCLCbwbfETsz+HjoTJfO+ZWf34cKsWCaxaN6Bpv+PPATGHEh/fORGKbaaP
+	ccNOn03OnH76gZACsSc0K8lo2GDmdNs=
 ARC-Authentication-Results: i=1;
-	imf15.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=kA3w+H9T;
-	spf=pass (imf15.hostedemail.com: domain of 3eRsaawoKCHgfpdkqcdpkjckkcha.Ykihejqt-iigrWYg.knc@flex--jthoughton.bounces.google.com designates 209.85.215.197 as permitted sender) smtp.mailfrom=3eRsaawoKCHgfpdkqcdpkjckkcha.Ykihejqt-iigrWYg.knc@flex--jthoughton.bounces.google.com;
-	dmarc=pass (policy=reject) header.from=google.com
-Received: by mail-pg1-f197.google.com with SMTP id 41be03b00d2f7-ce14038fce3so1085209a12.3
-        for <linux-mm@kvack.org>; Wed, 09 Dec 2026 19:24:42 -0800 (PST)
+	imf20.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=of07fbiI;
+	dmarc=pass (policy=reject) header.from=google.com;
+	spf=pass (imf20.hostedemail.com: domain of 3exsaawoKCHohrfmsefrmlemmejc.amkjglsv-kkitYai.mpe@flex--jthoughton.bounces.google.com designates 209.85.210.70 as permitted sender) smtp.mailfrom=3exsaawoKCHohrfmsefrmlemmejc.amkjglsv-kkitYai.mpe@flex--jthoughton.bounces.google.com
+Received: by mail-ot1-f70.google.com with SMTP id 46e09a7af769-86452e0ce56so34597a34.0
+        for <linux-mm@kvack.org>; Wed, 09 Dec 2026 19:24:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796873082; x=1797477882; darn=kvack.org;
+        d=google.com; s=20260707; t=1796873083; x=1797477883; darn=kvack.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=t5Q0BYJIGi61instXsndvG0gAzNTkIedTxyYJI5pJ/g=;
-        b=kA3w+H9TD/ZH+WAVn8r0Nz195HZytI04akUp7SeJRqmBBrUDK7I6b5L61d0tKUWTW8
-         x+mRlaMeKYl+kpT3/bp2uVfVWVxtLexVHBHYNBvegoBhRZnD9jeYvTN4/YuQmrpYzDvj
-         mNgZlefu893B0XCUb7enpFRwvfbOn27pnR8bmYp0EPUjFYaL/ijMBndOTUHrWcA6y1lA
-         jZ8in4ugzLskYrc9Hcj6AthG3zZlMDz/l8KjMHybQT41kDw8kRp6WeSA/NVm5vMkRj+U
-         W0eSah0pnYmcfXM7+Eoy6OUBOR+uTK4DfoFAkVAt4nQFA6yvuj3PcEmvi+fz4Qeb0xhz
-         oByg==
+        bh=CYhTLBaGQgKP71BAHoVWcAmHdOeYRKEwTzt6kFcbNsk=;
+        b=of07fbiIeK3FkVwTo04Bzeb/tD1gOkLA4oEp5Jk6s/Ezcvh5fEl0DgGtD7xv7ypx79
+         PepV6gBo5tKAY5/ldHW4IbAgzMZNYpbMqGiA/OHE1inBPcVZfjKeieQ15bqbiFNv60GB
+         BSmeIOhNf5CXL5x7WP2N8ZQ9VW2AO9/K9SAn3rdZDNT2ZTuh7Np0N3BMLAHUmXnrR7c2
+         48zk6MW1yzZr6EpOVc3AkgGWKUtEm5UCblTMsawVPTLVdrgXlvbY/iBq4mhC7f9MP9dI
+         1u50GpcY5pldAzLI7Rl0rpMYNiX9rRSjARgp8WDAgazVMJzRG6q5eXC1bh0X2Z5/9gRU
+         zwXg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796873082; x=1797477882;
+        d=1e100.net; s=20260707; t=1796873083; x=1797477883;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=t5Q0BYJIGi61instXsndvG0gAzNTkIedTxyYJI5pJ/g=;
-        b=s2je4VBHLhN3F9FxGxBoSHgbFsbFFsizIunn2Y4gygJeyIaz0QL0jaItCuKF6x4Bpj
-         sG+LtA1VurYhNYndg5QorV/nzli2Ks4H8XUe2qLo7s1X/WWeSi0MTH2InPEm19jzoNS2
-         zj8+QYCKsugzQyUMNV5H9w05KLMVwTvG3Ho+4maFiXu9s3A9yDxDKPMWgVux1ih0V/kU
-         b5CDhe2WLdUPuxUEFvbVA7cJhbGEgv5F4UI/k5qVIOweaQiaV5WbcaW1TfhlYKSkr3cQ
-         aeBEmqc6cbB1XqfRcH+BxUjmKOZ2ztABZtEBkrdSKZU2srWjIznnrS/73UI3IHk4isvU
-         AQZA==
-X-Forwarded-Encrypted: i=1; AL+hErFbJ+F5aFVBfHQDcY7hUw2Anq/NS7Cxhu6NtZNlRMRZLa4h7pn6ilKhOOyhVifWR6Gf19EiZa3YhA==@kvack.org
-X-Gm-Message-State: APuU4Z/NQWPGYDRIyu41Mhb17D+VCHtJ6yir/wPBFRYNoGR0wKjgnl7z
-	AovPewd1Rshy8ftWNM5uk7i52kCFDlKkMMoggLkN/JKvftt5nweZkizM/CtNHkc0W0lhm5YSOXb
-	yOY7/nT7vF4Zf4uH0Lw805g==
-X-Received: from pgbx13-n1.prod.google.com ([2002:a05:6a02:63cd:10b0:ce1:50cd:1de2])
+        bh=CYhTLBaGQgKP71BAHoVWcAmHdOeYRKEwTzt6kFcbNsk=;
+        b=wCVRelsPoKOAs8mrvj1uYV2PN1KMJBXn2WSYBQwblZXWeskTtM3nzV+wwA4FB0HRto
+         hkQLMVaVeEGas5P+KxzGIK4DkUlDqJBYH7VKBhy/HYkn7/bwRvCwiuhIqxqnPXq5oaA/
+         FeEX/itD+lNrMebGvH/yBsPUeDSQdudwhnG3//2ba0NbZ6yEByf3XXE/nMBH30m5YOah
+         VbW78m6bd0G6xYgRs9/eSk+0oIK6IrCtOcupFTNC/90u9TZfeuXqBC+LOUgdpkhnIzd8
+         rdEDArj8uB+hJKCmSbipZe+97WfuFzCIWBiyZARJ7yL984DeD7ND+CnK0phGM8HrptrK
+         1vxQ==
+X-Forwarded-Encrypted: i=1; AL+hErFB6i5r0bKhjLY2FvN1GEeyQBfxac9/S4sHFdmePFb0zSb9I8Z4JinsRyCIv8tvrsuRzkQLCjZTeg==@kvack.org
+X-Gm-Message-State: AB4q+uGYVpL/erxxJB+rK0o5pc19o3rRIlnGWGZ5fd3C2qucnHLsJJsp
+	TLpCSh4QH2z3x/Jn0txyNLlXzI7ZetwoX7NZ1CUiVRLf/+QbLzeHXqjuJBY66cfDc4FxkyGn8iD
+	FHIB6zstAeIMQz28wJbclEQ==
+X-Received: from iock20.prod.google.com ([2002:a05:6602:8754:b0:9ea:45c1:e7a2])
  (user=jthoughton job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a21:3d8c:b0:3e2:8f4:ce69 with SMTP id adf61e73a8af0-41c56ca502bmr4404234637.5.1796873081703;
- Wed, 09 Dec 2026 19:24:41 -0800 (PST)
-Date: Thu, 10 Dec 2026 03:24:12 +0000
+ 2002:a05:6808:1820:b0:500:5e36:3a9d with SMTP id 5614622812f47-57f93eb1f9cmr4285902b6e.30.1796873083445;
+ Wed, 09 Dec 2026 19:24:43 -0800 (PST)
+Date: Thu, 10 Dec 2026 03:24:13 +0000
 In-Reply-To: <20261210032427.1373164-1-jthoughton@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261210032427.1373164-1-jthoughton@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261210032427.1373164-5-jthoughton@google.com>
-Subject: [PATCH v5 04/18] hugetlb_vmemmap: Use vmemmap_update_pte to update
- in-use PTEs
+Message-ID: <20261210032427.1373164-6-jthoughton@google.com>
+Subject: [PATCH v5 05/18] hugetlb_vmemmap: Allow architectures to dynamically
+ disallow HVO
 From: James Houghton <jthoughton@google.com>
 To: Will Deacon <will@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
 	Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
@@ -100,19 +100,19 @@ Cc: Kefeng Wang <wangkefeng.wang@huawei.com>, Nikos Nikoleris <nikos.nikoleris@a
 	James Houghton <jthoughton@google.com>, linux-kernel@vger.kernel.org, 
 	linux-arm-kernel@lists.infradead.org, linux-mm@kvack.org
 Content-Type: text/plain; charset="UTF-8"
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: F0E3BA0007
+X-Rspamd-Queue-Id: 8FDE51C0002
+X-Stat-Signature: e4q656tdsaqzh3nza3osufbw43mfs7mg
 X-Rspam-User:
-X-Stat-Signature: psobrxqdxn86h1ykjwwzruby4ddbgmcu
 X-Spam-Status: No, score=-26.7 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=unavailable
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796873082-176078
-X-HE-Meta: U2FsdGVkX18KQkbeIWIQkFgVir52yH/iTdm+olN7kAvxrOuwHz1hg5Llc378v7qspSOMGu9cVVh+5pJwQdfq2YI/PIJ1RDlnbD4LtQNqR2pQsECRSrGB50pxIoqZu07N8eX3fmd3Lb25UwtoOxcGay44NADU03UJdiRfa9eJ+jFfOLeqp+DTZAP5AdUtTGpIPrme8lRqomUSOQy0F3ce8/+CyvLQTFOIdt8VhojdeCC7JXj+pOER5Gzh0xafxop6xz37TjjtU/NB6aaVgywA1NqE2nGKRVz7byeDJdVhWViiAixKoKvGWpPPVNVwGwgH4fuf0yXSx2n77B4HHmQsHV5JR1VSB8lrJe2uPK1n/kKQadmj8eB+MQeSLTu4tHY+AvJwbRJVm1bdRGE9HqCj486OoFzb02zLIeKU4bq+TogyZL8PHA4cuwHGY5kRGfacFIRhRCEWvaAeX6y7MwK1te48dYgt7sQ/6SX4BUYCjtMynzMrCYP5yvGHPEMnHHY+51L1cvVbIy2zFPzrWEOMNHqvYOuJfU1WdxT5XLBO6UFfcq9id7DUpCS5IDtCt+taQLkcI1G0JzXHlMibvalxxjuyPCDdyYfHAawAoRAfRNrQ4rRU7pi8yLIifhVaWl015BFDQA0SZbX6dXHl+nVoSZz94S9zHjpIOCU6oahUYMSqh/lb9UIIxvR3WjHGldkDihxAeQalfJ3Dd9R6SYo3eyrknoWqvb0AyN0ifiMSjYsu7O0wDNOCAWMMYWrtfoMtR9ELmaG7Ow1kvpAGhQ9fOR6FbnBJke5gjzNqv0PcSoiL0YDRGt/+QtEkiSoXH0K5yTtmtP/MMxn9yBo9E17fxbu5p6K1Mmgql4TOF21jJ3mMPEgPHYY430unbyBd0YPulF4Ea7uySbkr8KLwtf5QxkpspYzfHIlysLYfjowN5EqJDeP4BMuDanzNXz/VBhS+4qKIgrojAilFr2sIgFI
- Ughy6FPw
- GCgYDRvOCo/clmKEmwZMpOu+LfptlNIFZxuWrCS8y5rS81m7aHRakg1SJnmBQXAx7uCSfpXw9X6/NRlmSaa0WWvwggaMNml6xSyletkmol/qAcVyROwtqA383TwklwPHXfZZ23AgMnw5027yT45I1lJZ1wch77reqRcVENwcBvF/ZGWfBu0oMHrWj3+HhFgoNfFPZHDKcGU3JCy+N85iugrQITJw+KrSorXafkGFLmQvYAE07JZQHcOaEtn5H3p6rf3u8rF1DfUn/emirEcgwbxCdYzg4itlhL98YjrDHHhw3t+7rylxk27JRF/zI3jGk9ypOgb8mnbZyOF93Joxmu5xmLbpbpLc4wUh84gRKNqgG09J3RfF6nV0uby1sGaur3NczeR6pZT81mCp1vlq6YBhAlo74L4SuM0B9zHFEweTUOfzjPAs9dpBsPetDsek6kteo814meNLAaZEwbmbPRbdP6Edy/NvbGqeKJ6Rz8rg7BIw2oDv0dEhcpuPCfMNGggiOoVdXxVr8IQb+IfEVMxXhUfGkdhhuvO6XS4l3VZkk0NDgu567zK0EveGBCQ0e1gbkXvDMMdNR41+lt7iju9z1b4uwE8wssDLvZE0qZbnQF2g4JSyIEuT7tiUpYhiXhaO5RqSYq9rZm6gh9GpHFyJ765/mkdORnyXW+kuO8utZDVmMLPJ+JvqWcxpqTyY2Nk5O/D26pvp31AkTgbjNHUgH99ObBe70MlKGrNNNNaJr4fLrPERoioq+t4Zb9pS1DUg+f/eVLTA7j+gSFQQGEs2xM0SkrubvFMWKLi4ZXRUMvOoJKX2OOGaP4DWwCG5JfievDoMblxArzkvk3fkuXQOwuxFZihbKQCMI
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1796873084-852839
+X-HE-Meta: U2FsdGVkX18YO9scO20M3HjqQxE62TkrDcAVt227tP2/7P3Ew88kLtWOOfZ/InM4RKm0Z2kBlTO8172l0IYcNcU4m+gmrR37AK2NYJVyDo+tKy3SFaisnKdqYiXOH4aUzQ8YfcClZa8XlCdV9zLy/qgPZnTEFg8q6ROknH+zKqvFAXAWrcnKnP1lZ69bBfIBzj9laEZRtDG7uM52X3HC05IXxgiTPhjXw9A3Fl6+bUN4JRirVtZ0gsrrirqCMtJpUMAMd+1T8ABp1iKbjNkCViS05X4CXZxRTt7Wqtw3aXZR+oQx7ZfAwUcgLHmBGXVFN4t9StAB+T9XfP2bZtIO2hSy39Syow28nztnV3rFYJaaphGBY2Uj0klbPCs5cI/RsTwcq30x7EMqlYwsSs7RmXl9oQjzLj9jBfKfCwrFWalDnSMx8S90PYn0w0Q1c2RS8JGC7hw5oab81HOyD3RW08cnqn5psk9drbCKSnRsfVOeJzzQ11WHL7chLT6u/RuEUJFUIbf6v2luEvi/+T+fJaAYEihyWILTpqnRx6+AnOqWkr7WapDT8Ewb1jn0Mk4MDuYttdcuEmvx+Z1VXmGwMzCZurjiBe5YEaq+HAcgiuRZ2OEZ0VqRd7CtiRCTMUyUBxfDK1e60cbdowi/sjktf0fJ2S7QJA9OpePzZdceqI+cvE6HtCfzWmyZMzyL2Zl6Dl8uRRwWQOatS2ty/7UI3nKTN+IRrFsy+gkCYPjFzKN3hAmpwzPRhRJ9LeIFtFqsgX5PntoLLNWV/HLELc4FIpQ6cDAu/HMf/tnQ1xmUa/jCjCK4Ij1P83+kiYr7FLzgEix+vy8V/HbdWb9V/pa0JCmHjZhDEXmvRunJkCC9qj3tptsNzec1mLC4lbPjSBkCfa7aksTDL92zKMdzi0hM4z08HaTvbBr8Y6VwvDd41EDxrIfwIonsu5bjSskVZfC4qinAcPb5nZklW1rIGIj
+ uSfrGQkU
+ ZB2D6RVp9ki3NA2R/icoTw06YkRXrGL3HP38NGKWDhYzZmwY0JwkKnrCLDS/664jotc4Q2ptJdeGrdQPcCNKlTTcgldTsRQgk/7AVg42YZw7r7OdXt/l2NnH41dqcGHfZu5bFxz3a0UtI2wTksfYAXhsPdQY6HOlmo/KcVu6XhWcpD+fSVuSj8CR/PwTX2XFFzzHvetkV7xm8IJuFwB3aHDC1cgVoXih/9I2GJ6Vp6nJ4vpKI4UP2hQTeANinWK7RxTDSB+MBE1toSqg2zKM2dFoJ8p7Gw2kB99+7RJy+GvU5fLwMToNSs/oNuxnJzrfQZu2zjnJ10vyYwdSjBEx2ukXBh8qYeq/G4QL+myAoPAZCn+5oVHZLyU4h09LaFczzPcV3LA1m+OoEASzm+QZpHv27jjXCw92sZW0pJ5UNDvAkipc0WjiMcb68GLP0AyvR/9OvdSvTu1BDx1pg17Pu/HYFuyrrzILR6afmD1amy9+b8IIS0tz8gOkPR6zNy85/o3GTwAp371UHUKsc5jVG9ZBwJ1j7EpeP1SugEB2HofjG+XZ32Vcp6NqzRRAsGwDUW9bdWvO1Wev3JH/QofONjM3p5y/gsiWqeOsO0alba8SivOJB4k2NZlcZ7g8nIiJu/J0Or8ozdkztPl6Q6ueRZSoc3PZvHwHZdAtAMlBe3Lb37Zxrku9fx5QxdIOv9BSECxWNJK27PbI96ue+0KWO15G7GynJOlFGjjqUBUOlrUhMclAf1ivZ6Qh+pbUNmlYm/TBccjwoTW+rwlm7Vr0hgg98OA96SJ4q3uvN13RQuws+UD+fMfpSW33AxHf3U8jFXq6P3/vqpc2b4xlxQ3iTpftT+w==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -121,54 +121,54 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-set_pte_at() cannot be used to replace in-use vmemmap PTEs on arm64, so
-replace it with a more specific routine, vmemmap_update_pte().
+For arm64, only some platforms support HVO. Add an arch hook,
+arch_supports_vmemmap_remap(), to prevent HVO from taking effect if the
+architecture lacks support. The hook is not HugeTLB-specific, so it can
+also be used by other users of in-place vmemmap remapping (e.g. FS-DAX).
 
-vmemmap_update_pte() is used for modifying page table entries such
-that there is a guarantee that no fault will be taken.
+Check it in hugetlb_vmemmap_optimizable(), so that hstates are not
+treated as optimizable (e.g. by the HugeTLB allocation and freeing paths,
+or when registering the HVO sysctl) when the architecture does not
+support HVO. Also check it in hugetlb_vmemmap_optimize_folio(), which
+does not check the hstate.
 
-The generic implementation still uses set_pte_at(). Architectures that
-cannot safely update in-use vmemmap PTEs with it must override
-vmemmap_update_pte().
+It may be the case that arch_supports_vmemmap_remap() returns false at
+first but eventually returns true. This is the case on arm64, where
+support depends on a system-wide CPU capability that is not yet known
+when bootmem hugepages are allocated. Such architectures cannot pre-HVO
+bootmem hugepages, so they must disable the section-based vmemmap
+optimization in their vmemmap population path with
+section_vmemmap_optimization_disable(). Their bootmem hugepages are then
+optimized when they are gathered instead.
 
 Signed-off-by: James Houghton <jthoughton@google.com>
 ---
- include/linux/pgtable.h | 27 +++++++++++++++++++++++++++
- mm/hugetlb_vmemmap.c    | 32 +++++++++++++++++++++++++++-----
- 2 files changed, 54 insertions(+), 5 deletions(-)
+ include/linux/pgtable.h | 16 ++++++++++++++++
+ mm/hugetlb_vmemmap.c    |  3 +++
+ mm/hugetlb_vmemmap.h    |  3 +++
+ 3 files changed, 22 insertions(+)
 
 diff --git a/include/linux/pgtable.h b/include/linux/pgtable.h
-index bc1353f03b08..d785dcd06a89 100644
+index d785dcd06a89..4ecb3c358c98 100644
 --- a/include/linux/pgtable.h
 +++ b/include/linux/pgtable.h
-@@ -458,6 +458,33 @@ static inline void set_ptes(struct mm_struct *mm, unsigned long addr,
+@@ -485,6 +485,22 @@ static inline int vmemmap_update_pte(unsigned long addr, pte_t *ptep,
+ }
  #endif
- #define set_pte_at(mm, addr, ptep, pte) set_ptes(mm, addr, ptep, pte, 1)
  
-+#ifndef vmemmap_update_pte
++#ifndef arch_supports_vmemmap_remap
 +/*
-+ * vmemmap_update_pte - Remap PTEs used by the vmemmap.
-+ * @addr: Base address of the remapped PTE.
-+ * @ptep: Page table pointer to be overwritten.
-+ * @pte: Page table entry to write.
++ * arch_supports_vmemmap_remap - Whether in-use vmemmap mappings may be remapped.
 + *
-+ * This function is only to be used to update PTEs that map the vmemmap. The
-+ * only valid transitions supported by this function are: leaf-level
-+ * (PAGE_SIZE), valid-to-valid. The pfn and prot bits may be changed.
-+ *
-+ * Implementations of this function must ensure that, while the update is taking
-+ * place, CPUs will not fault on the remapped virtual address. Architectures on
-+ * which set_pte_at() does not guarantee this must override this function.
-+ * Callers flush the TLB after the update.
-+ *
-+ * Return: 0 on success, or a negative error code if the PTE could not be
-+ * updated, in which case it must be left unchanged.
++ * Vmemmap optimizations, such as the HugeTLB vmemmap optimization (HVO),
++ * remap vmemmap page table entries while they are in use. Architectures that
++ * can only do this under certain runtime conditions may override
++ * this hook. It may return false early during boot and true later. Once
++ * it becomes true, it must not start returning false.
 + */
-+static inline int vmemmap_update_pte(unsigned long addr, pte_t *ptep,
-+				     pte_t pte)
++static inline bool arch_supports_vmemmap_remap(void)
 +{
-+	set_pte_at(&init_mm, addr, ptep, pte);
-+	return 0;
++	return IS_ENABLED(CONFIG_VMEMMAP_OPTIMIZATION);
 +}
 +#endif
 +
@@ -176,91 +176,33 @@ index bc1353f03b08..d785dcd06a89 100644
  extern int ptep_set_access_flags(struct vm_area_struct *vma,
  				 unsigned long address, pte_t *ptep,
 diff --git a/mm/hugetlb_vmemmap.c b/mm/hugetlb_vmemmap.c
-index ca36602cf131..a4fe5e835333 100644
+index a4fe5e835333..440692f8cc3d 100644
 --- a/mm/hugetlb_vmemmap.c
 +++ b/mm/hugetlb_vmemmap.c
-@@ -221,15 +221,19 @@ static int alloc_vmemmap_page_list(struct list_head *head,
- 	return -ENOMEM;
- }
+@@ -576,6 +576,9 @@ void hugetlb_vmemmap_optimize_folio(struct folio *folio)
+ 	if (!READ_ONCE(vmemmap_optimize_enabled))
+ 		return;
  
-+/*
-+ * Copy @src into the first page on @vmemmap_pages and return it. The page is
-+ * left on the list; the caller must remove it only once it has successfully
-+ * been installed in the vmemmap.
-+ */
- static struct page *vmemmap_dup_page_from_list(const struct page *src,
- 		struct list_head *vmemmap_pages)
- {
- 	struct page *dst = list_first_entry(vmemmap_pages, struct page, lru);
- 
--	list_del(&dst->lru);
- 	copy_page(page_address(dst), page_address(src));
- 
--	/* Ensure updates to @dst page are visible before set_pte_at(). */
-+	/* Ensure updates to @dst page are visible before vmemmap_update_pte(). */
- 	smp_wmb();
- 
- 	return dst;
-@@ -251,6 +255,8 @@ static int vmemmap_optimize_pte(pte_t *pte, unsigned long addr,
- 	const struct page *page = (const struct page *)addr;
- 	const struct folio *folio = page_folio(page);
- 	struct page *src = pte_page(ptep_get(pte)), *dst;
-+	bool dup = false;
-+	int ret;
- 
- 	if (likely(vmemmap_optimizable_pfn(page_to_pfn(page), folio_order(folio)))) {
- 		dst = folio_vmemmap_shared_tail_page(folio);
-@@ -258,16 +264,27 @@ static int vmemmap_optimize_pte(pte_t *pte, unsigned long addr,
- 			return -ENOMEM;
- 	} else {
- 		dst = vmemmap_dup_page_from_list(src, walk->vmemmap_pages);
-+		dup = true;
- 	}
- 
--	list_add(&src->lru, walk->vmemmap_pages);
- 	/*
- 	 * Map the shared tail page writable intentionally. A lockless get that
- 	 * read a non-zero refcount before the remap can still do its cmpxchg
- 	 * after it. The refcount is zero, so the cmpxchg fails and leaves the
- 	 * page unchanged.
- 	 */
--	set_pte_at(&init_mm, addr, pte, mk_pte(dst, PAGE_KERNEL));
-+	ret = vmemmap_update_pte(addr, pte, mk_pte(dst, PAGE_KERNEL));
-+	if (ret)
-+		return ret;
++	if (!arch_supports_vmemmap_remap())
++		return;
 +
-+	/*
-+	 * We successfully overwrote the vmemmap PTE, so the page that was just
-+	 * unmapped can be freed, and if we mapped a duplicated page, remove it
-+	 * from the list so that it doesn't get freed later.
-+	 */
-+	if (dup)
-+		list_del(&dst->lru);
-+	list_add(&src->lru, walk->vmemmap_pages);
+ 	guard(rwsem_read)(&vmemmap_remap_rwsem);
+ 	__hugetlb_vmemmap_optimize_folio(folio, &vmemmap_pages, 0);
+ 	free_vmemmap_page_list(&vmemmap_pages);
+diff --git a/mm/hugetlb_vmemmap.h b/mm/hugetlb_vmemmap.h
+index c75faf3e5510..09d69da7aba7 100644
+--- a/mm/hugetlb_vmemmap.h
++++ b/mm/hugetlb_vmemmap.h
+@@ -74,6 +74,9 @@ static inline bool hugetlb_vmemmap_optimizable(const struct hstate *h)
+ 	if (!IS_ENABLED(CONFIG_HUGETLB_PAGE_OPTIMIZE_VMEMMAP))
+ 		return false;
  
- 	return 0;
- }
-@@ -278,6 +295,7 @@ static int vmemmap_restore_pte(pte_t *pte, unsigned long addr,
- 	const struct page *page = (const struct page *)addr;
- 	const struct folio *folio = page_folio(page);
- 	struct page *src = pte_page(ptep_get(pte)), *dst, *tail;
-+	int ret;
- 
- 	if (unlikely(!vmemmap_optimizable_pfn(page_to_pfn(page), folio_order(folio))))
- 		return 0;
-@@ -294,7 +312,11 @@ static int vmemmap_restore_pte(pte_t *pte, unsigned long addr,
- 		return 0;
- 
- 	dst = vmemmap_dup_page_from_list(src, walk->vmemmap_pages);
--	set_pte_at(&init_mm, addr, pte, mk_pte(dst, PAGE_KERNEL));
-+	ret = vmemmap_update_pte(addr, pte, mk_pte(dst, PAGE_KERNEL));
-+	if (ret)
-+		return ret;
++	if (!arch_supports_vmemmap_remap())
++		return false;
 +
-+	list_del(&dst->lru);
- 
- 	return 0;
+ 	return vmemmap_optimizable_order(huge_page_order(h));
  }
+ #endif /* _LINUX_HUGETLB_VMEMMAP_H */
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
