@@ -1,107 +1,103 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9E18F606A68C
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 02:46:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DADD7606A323
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 02:48:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JQCEXThG
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=gIUkHOrc
 Received: by kanga.kvack.org (Postfix)
-	id 9665A6B0648; Wed,  9 Dec 2026 21:46:19 -0500 (EST)
+	id E27786B0649; Wed,  9 Dec 2026 21:48:33 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 917206B0649; Wed,  9 Dec 2026 21:46:19 -0500 (EST)
+	id DD6A56B064B; Wed,  9 Dec 2026 21:48:33 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 7DF256B064A; Wed,  9 Dec 2026 21:46:19 -0500 (EST)
+	id CC6406B064C; Wed,  9 Dec 2026 21:48:33 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 3F8E16B0648
-	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 21:46:19 -0500 (EST)
-Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 9E71E8060E
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 02:46:18 +0000 (UTC)
-X-FDA: 85526534436.25.45E9997
-Received: from mta0.migadu.com (out-197.mta0.migadu.com [91.218.175.197])
-	by imf06.hostedemail.com (Postfix) with ESMTP id 973C818000E
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 02:46:16 +0000 (UTC)
-Authentication-Results: imf06.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=JQCEXThG;
+	by kanga.kvack.org (Postfix) with ESMTP id A710F6B0649
+	for <linux-mm@kvack.org>; Wed,  9 Dec 2026 21:48:33 -0500 (EST)
+Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 337ACA81AE
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 02:48:33 +0000 (UTC)
+X-FDA: 85526540106.18.95F988B
+Received: from mta1.migadu.com (out-115.mta1.migadu.com [95.215.58.115])
+	by imf07.hostedemail.com (Postfix) with ESMTP id 373F54000E
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 02:48:31 +0000 (UTC)
+Authentication-Results: imf07.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=gIUkHOrc;
 	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf06.hostedemail.com: domain of muchun.song@linux.dev designates 91.218.175.197 as permitted sender) smtp.mailfrom=muchun.song@linux.dev
+	spf=pass (imf07.hostedemail.com: domain of muchun.song@linux.dev designates 95.215.58.115 as permitted sender) smtp.mailfrom=muchun.song@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796870777;
-	b=cmjBX3OhUBu8Q85CvZyy/lJWfeQY4Vcry9F8vc3RdRsVFOaaQcOnzZQH5O5gDM/2a+YFkd
-	Lw0Ra06M7g2vcI5T1yQSofs/8m2UENczPky1vwAoIiJzugF1CgjhQWAARd5sAHD4fZ4+8l
-	vpC2GSawLXUwNFqCY1rfY3BH6+2BrIY=
+	t=1796870911;
+	b=r1vzic65J+iTp4hJ0V7oZoY+8XmhxC1nUARXmORdSxE4Dgc8TePDwBAWZ2Cjs6hZsWrioa
+	/hqdNDfVtzCz7tgh0UeCWvOjSg7D2YaZqtBNN4wd5ZC68/zw2GSoIZfi762nkkrFai691V
+	bcPxkr67bIV4Nx+/Y/yHv136zn6pPFQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796870777;
+	s=arc-20220608; t=1796870911;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=TywTenPDN3J1W0PFE6/Yd7R4NZR5RY2GKmZH3CqICBA=;
-	b=pzd5bO2ARwpe3RH3+xRl/iEDJ7bYE60rIQcTt36SmubpXH3xTFASM9SiuEmjPJbo+q03j4
-	WD3liCAcwz6LTFA7HSPBpTLEcQnO6/n8hrchudH51oEB1L8/kWm2i4Rfucpte4RLjs5aee
-	v4UU8kD1LacgPZwcqnRD0kbwOjiKDgM=
+	bh=I6QH/S8eFaexfTg+qcICQxAS6LdiqLYH/VUhm9DDe+E=;
+	b=0enTHMFNJjzVLRfUPUOaJbYo7yaCVyMiuyAevFoxaWhp14vZXeGXX6JvP6fieKxG7Gfqyy
+	PJ4PkEJbgHqdjEwpaIoNlZNWnmANz7Zcy1/8TKSBrxfUeM1P0/2A5N8Of+lrpoU86KifdX
+	oS48jZOJbS6iFMYvlpqcHolC8sSDYiA=
 ARC-Authentication-Results: i=1;
-	imf06.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=JQCEXThG;
+	imf07.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=gIUkHOrc;
 	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf06.hostedemail.com: domain of muchun.song@linux.dev designates 91.218.175.197 as permitted sender) smtp.mailfrom=muchun.song@linux.dev
+	spf=pass (imf07.hostedemail.com: domain of muchun.song@linux.dev designates 95.215.58.115 as permitted sender) smtp.mailfrom=muchun.song@linux.dev
 X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=TywTenPDN3J1W0PFE6/Yd7R4NZR5RY2GKmZH3CqICBA=;
+DKIM-Signature: a=rsa-sha256; bh=bkvU+TU1K/xZVhgMUlftAAhzLGp3Pm4DYt84Z31MDb8=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796870775; v=1; x=1797475575;
- b=JQCEXThGeVsLkJC3RwGJa8jiiSAWPBVahC761URPAPs/ED6BN/FbYxP1/uN0B27Zr/sRP2QG
- x8wffjexXCOWaYpoMo+y+PqT8f2cs5HlUYBAz/cyIasmrTsLdxuDWpHUafGtxIFgr1yGqZtXGlD
- 1+KP7rKZNx5MGZPhhjf9rghE=
+ t=1796870910; v=1; x=1797475710;
+ b=gIUkHOrciPOlyFZUl/7fHdNAP5c/m2IiMA8Kd8SFIAABhRBQOhVIWbI8DoH+8DgtTuJUwNlb
+ LGUXje1ajjja+iFqIrCbjERe8fyvzp0JYfCMYFF1j3BW0Mn+hW9iK9zkejekuseJrMKbTUxwLgK
+ ztT5+ITK8qfatVNXywmqBONA=
 X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 0c7e93e6afb7a318;
-	Thu, 10 Dec 2026 02:46:14 +0000
-X-Mizu-Trace-ID: 0c7e93e6afb7a318
+Received: by smtp.migadu.com with ESMTPS id b4d8afd518159116;
+	Thu, 10 Dec 2026 02:48:29 +0000
+X-Mizu-Trace-ID: b4d8afd518159116
 X-Migadu-Flow: FLOW_OUT
 Content-Type: text/plain;
 	charset=us-ascii
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH 4/4] selftests: cgroup: don't report success when socket()
- fails in tcp_client()
+Subject: Re: [PATCH] selftests: cgroup: fix pipe fd leak in test_memcg_sock()
 From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <20261210-for-selftests-cgroup-v1-4-b433dc24dcbe@kylinos.cn>
-Date: Thu, 10 Dec 2026 10:45:28 +0800
+In-Reply-To: <20261210010125.723547-1-studyjinhuang@gmail.com>
+Date: Thu, 10 Dec 2026 10:48:13 +0800
 Cc: Muchun Song <muchun.song@linux.dev>,
+ Tejun Heo <tj@kernel.org>,
  Johannes Weiner <hannes@cmpxchg.org>,
  Michal Hocko <mhocko@kernel.org>,
  Roman Gushchin <roman.gushchin@linux.dev>,
  Shakeel Butt <shakeel.butt@linux.dev>,
- Tejun Heo <tj@kernel.org>,
  =?utf-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>,
  Shuah Khan <shuah@kernel.org>,
- Mike Rapoport <rppt@linux.vnet.ibm.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- Haifeng Xu <haifeng.xu@shopee.com>,
+ Mike Rapoport <rppt@kernel.org>,
  cgroups@vger.kernel.org,
  linux-mm@kvack.org,
  linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org,
- Hongfu Li <lihongfu@kylinos.cn>
+ Sashiko <sashiko-bot@kernel.org>,
+ stable@vger.kernel.org
 Content-Transfer-Encoding: quoted-printable
-Message-Id: <65F09175-3AE9-46F0-A8F9-CD05043402E8@linux.dev>
-References: <20261210-for-selftests-cgroup-v1-0-b433dc24dcbe@kylinos.cn>
- <20261210-for-selftests-cgroup-v1-4-b433dc24dcbe@kylinos.cn>
-To: Hongfu Li <hongfu.li@linux.dev>
+Message-Id: <0F82A4FE-73FD-4F44-992F-21AB7AAB35C9@linux.dev>
+References: <20261210010125.723547-1-studyjinhuang@gmail.com>
+To: Jin Huang <studyjinhuang@gmail.com>
 X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-Stat-Signature: cpru7s6fe7uot4wzki4gh18q73bxgqwz
+X-Rspamd-Server: rspam11
+X-Rspam-User:
+X-Stat-Signature: 4s6up5b53hmo3qh6x8mfuutdzerria6u
 X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
 	autolearn=ham autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-Rspamd-Queue-Id: 973C818000E
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1796870776-456381
-X-HE-Meta: U2FsdGVkX1+/Q1FiZRpwfcvs+5OlJwEklFVPwGiQWkUTlHLD8fQpoXXIBLYLdLkCY3My8o3FmDG+x7A4noqL9qsByAJvQHmTxgXl/F+CJCMvWKaemjZFAN2DirXh5drsT8NLMIDwCgB8hYGO8wR+6So7E3WEyKjkU11WTiiUH56iMr62jpRuubLYOksmKmgQueIxuJ4TzEWLbz/ktrP+8U2x0qOF7FpokzK+vtDMhgLiTXN8IEUlLOutqFci+M/ln95/BPrVW3vXl88/Et8+rccfHN7MTkIUonV2rpgkG5zYHAZGpsMUnOLYgrVtUJyWcTf32fRCtdvA4ryJJA/LPzTGvIHccEda0ELFmIFR6E43q9zrlcNIBAYdp90zicY4cLpRPnn/EGRRJX/LehrtvRnXoZcSAZEhVmCuVMnZqvSF7zIboqIuZr7MLrTzNsWCzS9lh63jgEnVc4IAEy6rlr6e/tgEm/IgPNnMUUNtBHiuc92KEEIyL8UONkyaVSPuRnT48ftITruozvzMcEfn9qXcTfyQikEPZRmRiM8OXpiQdEI4uA4C0aErGys1Y9rm+cZFNT5dpyKwZWZVXol5/6iVkP9E4ZBSJrMMUVsQCTdSTvve2LYih1HzlhDBAVALsM8jGiQYt08F6GibhpVetHXIol0XAG6EJpnSPNY2msvCe3Bp6FHcABT+hSezOIiU9sEOPmNyk1Jkxa0f37deGTMbdaKJsw6pYP2LAnzouKSSop+kJUdsg9CcPiQDdYg2r6S9ALQnK4FngzfBv+b4SrMPFToTBCrffVxMuHfQd02174ZDbbTYICzTQUh84Ecg+luKOhWeXqBbNaeBi1AyXpDmglevuMi+9CMMHsbjNwR8RZ/d9hicRiqr0rZAxlG3EXCKHUfGTK7i6qOZoDaNsWJotQu4jmAuTB7Sl33mouJs6lU9UxwY8IxUFxMvMUhL1S8ylZIJjy7F0b8T8tu
- pX2ifHdg
- d6WiYbrV3RU9v6B/tQpZfQ0/vdTGJ1NjYBBOmgqg7jqPcrubGc5YnNkBOqm70cSn+WVv9DEDD7SOOFs7Wf779wLsppW2FCc8U5zCXlgilk9lQGHX27SEoXWKXzOXi+l0d5Ochl9uYp+wiZ/F1Gxr0afCW7XHc+Xn6ZoOQjS7PVp8Xe4KJiWTGrsO5QWrmo1skISob+Qexk3bXkyv8uoxOx2JDoz0KTC7yREal9jwLl6GO5Ko/4XvAVyKy1+7geI7Egzu/UYAiwdlR+DN/u+DIWlDEhgKcmH1C1PZ01xM2L9kGiIdrt9akVOZ3up24T21OrHYXy9TMBeL1VRo1POo13JVWbwQiWcpEk2XXAnoP5fkUgNev3sS49+cPpzgsgYKZPZxh8TxUMzrZP2w+4hZeW9qr2hU6I7ujMh1wD7ol4XAE1fRTmMU+036Oe+aO1MF+8JLDk33M2SLyeb+BzRz04ybHD5j1KWJFgMq+E36rqw9CsyKLwzIV+kfyu+uZANBQhIhRv1y1ERWgoVltQerNzBnf1UpMMrC6A4txqV23vgKWWPlnjsy66x7wHGIZKxvEC7ux
+X-Rspamd-Queue-Id: 373F54000E
+X-HE-Tag: 1796870910-913154
+X-HE-Meta: U2FsdGVkX1+FeMDkM6HKrV6x+IDo5CrYO+NDjZSMwOTPO1H+TT16GWkONEaBhgej7Pi7zlxYi3g8A1obnLfI4wdGPSoTjJPW6Ogr8BFdJ3prdzHFJ7nNPaQEIlSf3sReuZaA14daNg5pUAnE8+eZ6k/UleBZY0vtBn318TJaU/zz0Z2DZZOpczuQBgAsr+sBtFAW7sNlsDdBZ8Sjpz6oeCKTxTN2GanA4Rit8uz2VQMARP3/dO6+HKR6z9cY6zkkR82pWSkFGynLSwv3uKHwu6rmvaYe+EhwkqJg2Pw/5mdFmnvtkPfhg5/fsZ5t96CBFYdsPnenRJ70KdtSUNw4h+t/naFeVTnWna9fuOgIiRB1ErcjNOTsT7MeMcCbgDSYxLfTJJJaIYJKbJg3KPchXIBepUrFp/BDdi1lyoEIX9QG7Hs5VYNiWcgVgN2PzYB4fstai68ETdyj14XEMt4WPLQtOUllCAcs0uvnbDjsFvfWXQCrRm9isDjKRimR8DwK3NSg7K9nNYuteCV53OYdM2KJ5X48zyMGhzub6oJngP57ZDhSxgUoJZeYikGypPucsWMPDhsqjuJDo6SRZCxvTHyVpOzrAal7gQJMT962j4AcJoXAzncMR6BVKGEulryjJHVcp5Fpc44V7DDHlDsxj2IbwLVpXdEhTKKzmKX21Tzv7C37npgXq15fCeFcSMUuep/oI8kFjoFk3IyYXkv+Y+4RwdyT/EouI4KiULSU2IdTSeB76oBXWz4mgnVRopGgmtzEg2wvJtpLo+xEWGOjhzXlheS+aIG2G3zL4DUWxhl33GWemm8EITE6mBdCwX7C+g4AAxIwziWImddgCE0zZJN4Ue/pbsjQiVuXf+KekvYlBcml4uuwXFEJ770EhONMSpxpAtz/Q56Kn38uQ5Lav7NUylqcbqtTGj69YwElybZFR3peJWFvKffqB3euvNxzGBnYbrm3mocbQY7lpvP
+ ZQKM9BQH
+ kB2a4byaKk74QKo74sk2hf5VwixDUnTtx4tiiSmygG8pTQV2SZsGBZKYISeufYW5vcAkwuGX0Jfc4J0yBAKfZUSe7NnDelb30bkeoHsV2agM0RbewXtNZzRIGV6XPbERBFHLCI4PGEt/eirmSbVG8e4g+sl3Jno92AxfPIQKEgtahDWbsiq34tlTHPqOhoXkbbfTSPAY8W7N/EZWssKQYYTkC+DIyPplMva3fmTeUjyKOLRsFSeBl1rcBKbywz8XMk2jiYsKvVQmAWYK55WIpEj4JxUEddDz6q8hTX/7x982LUQuSrZsGMacpwM2BsiDUV6y3cfKW4KMUT3se/lMcG/BmWq4dq4WDTuH3FmLcATiPLywzTUnodSVvkThJSG8gt+l9acB/2xp6rMGTCqmfkVMl4+raJiMUvSiFLCw0dNwp8p0CnABOcAIHMvko+96lI7nkqAJBtDV2fcBi/0/pBvhatM0jPUX7XGrJR7pAQnLxtsLuKzdMIW4/jeIp7tdweaKgMMwvIn0Lr46sQuUfJ9wliTJ1Q9M4co6/b6zDdwnwPADwTuCzbZDpqfJ36YT5q1uz4URlKAH612xOg+COi5JH14gXV1ezRABO5OqRbpqxkBCK6nKGntrNOg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -112,24 +108,27 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 
 
-> On Dec 10, 2026, at 09:25, Hongfu Li <hongfu.li@linux.dev> wrote:
+> On Dec 10, 2026, at 09:01, Jin Huang <studyjinhuang@gmail.com> wrote:
 >=20
-> From: Hongfu Li <lihongfu@kylinos.cn>
+> test_memcg_sock() creates a pipe for each tcp_server child it starts,
+> through which the child reports whether it could set up its listening
+> socket. Two error paths jump to cleanup without closing that pipe:
 >=20
-> getaddrinfo() returns 0 on success, so ret is still 0 (KSFT_PASS) when
-> tcp_client() continues with socket(). If socket() then fails, the
-> function jumps to free_ainfo and returns that value, so a failed
-> connection attempt is reported as KSFT_PASS. test_memcg_sock() then
-> trusts the result and calls waitpid() on a server that is still =
-blocked
-> in accept(), which hangs the test indefinitely.
+> - if cg_run_nowait() fails, both ends of the pipe are leaked;
+> - if the report cannot be read, e.g. because the child exited or was
+>  killed before writing it, the read end is leaked.
 >=20
-> Reset ret to KSFT_FAIL right after getaddrinfo() returns 0, so a
-> socket() failure is no longer reported as success.
+> The leaked fds stay open until test_memcontrol exits.
+>=20
+> Close the remaining pipe ends on both error paths.
 >=20
 > Fixes: 5f8f019380b8 ("selftests: cgroup/memcontrol: add basic test for =
 socket accounting")
-> Signed-off-by: Hongfu Li <lihongfu@kylinos.cn>
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: =
+https://sashiko.dev/#/bug/linux-fe34da2e-65ed-4efa-8c39-30afefad3e4b
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Jin Huang <studyjinhuang@gmail.com>
 
 Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
 
