@@ -1,98 +1,151 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0299E606A31A
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 12:14:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 41F29606A325
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 12:14:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OGnua5zk
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nVrMFo/s
 Received: by kanga.kvack.org (Postfix)
-	id 080626B07E4; Thu, 10 Dec 2026 07:14:03 -0500 (EST)
+	id 2F41D6B07D5; Thu, 10 Dec 2026 07:14:55 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 031506B07E5; Thu, 10 Dec 2026 07:14:02 -0500 (EST)
+	id 2CB496B07E5; Thu, 10 Dec 2026 07:14:55 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id EB10F6B07E6; Thu, 10 Dec 2026 07:14:02 -0500 (EST)
+	id 1BB1F6B07E7; Thu, 10 Dec 2026 07:14:55 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id CB4F66B07E4
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 07:14:02 -0500 (EST)
-Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 5F1C71606B0
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 12:14:02 +0000 (UTC)
-X-FDA: 85527965124.05.2ED1D6F
+	by kanga.kvack.org (Postfix) with ESMTP id 98A966B07D5
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 07:14:54 -0500 (EST)
+Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 4E1341C3F4A
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 12:14:53 +0000 (UTC)
+X-FDA: 85527967266.10.D676AC4
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf13.hostedemail.com (Postfix) with ESMTP id B1F4E2000D
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 12:14:00 +0000 (UTC)
-Authentication-Results: imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=OGnua5zk;
-	spf=pass (imf13.hostedemail.com: domain of rppt@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=rppt@kernel.org;
+	by imf15.hostedemail.com (Postfix) with ESMTP id 9151FA001C
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 12:14:51 +0000 (UTC)
+Authentication-Results: imf15.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="nVrMFo/s";
+	spf=pass (imf15.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796904840;
-	b=Ekhe3AOIeeIUMmpOwwyl8UKDDISixOaCjpBt14bYEn4+5Wl4b1LH+FpmeKbjPrmQjZw2GF
-	mttnqutFEhtXt5I0SfWB8ndQmYymq5FV4oV+30olp1Vvx+zZ/b5BHbG7BH/JQ67xN9k839
-	QyihBPAlBfs7diWvgBc3Ydpi0ekFgE4=
+	t=1796904891;
+	b=TZeRfB34SYGL80XJ6fWZe1iljhSkAjLZZLRO0eFPY8o5uWRjkMvPfZ+we37ZdZca7mqOr+
+	a8G7npQ0CSx6Ac+xAzOcI81pXBqRfqKVDe+Yr3WLeu2sHOoBkV42FU0LtLOeCQ+zPsrXMN
+	z/MfI6Nv586oZNAmMhiEOn9aRmjKYMM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796904840;
+	s=arc-20220608; t=1796904891;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=trqq+OOFdru/BoUAU8C+yAALrG0YCyslrsJ9MmDJzk0=;
-	b=XHLk4Ll3skWM95K3MQQqWWGxSu7YPjt3s8mrD9ulI0pad1jO4vIH9HC+6TafWNrMgpHfIT
-	sWpUXWnfIHiKllat8J3JAUXNCd3vEd4TOC56Iray+/3a2TPaqB/LiF+gCq2dG7BIJ9KNlU
-	PS5Og3cygfZS8eaxsymXjwX6SxhJ1TQ=
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=85KIWRp923E+eCMPkzaVPdnd3V1ECMFicKrn1of+Z1o=;
+	b=zX8xF5+dqbnf9uRYrTsIMh0hlkq+6+EN+mNNgjnWDe7iqugcMSUEK8CKt8yRFvUWL5v6fQ
+	9QcFE6tA+xMZOq866Rtxf53YrcrR5yU3+o83whTKOVzpNjbErJxBs4/EEQnNE8TMmeTuuk
+	kcbBTNRPhDIiTAZh4YBAmr/ooxbNd3g=
 ARC-Authentication-Results: i=1;
-	imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=OGnua5zk;
-	spf=pass (imf13.hostedemail.com: domain of rppt@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=rppt@kernel.org;
+	imf15.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="nVrMFo/s";
+	spf=pass (imf15.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 31ABD611C0;
-	Thu, 10 Dec 2026 12:14:00 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A13F1F0092B;
-	Thu, 10 Dec 2026 12:13:57 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 3722F6121E;
+	Thu, 10 Dec 2026 12:14:51 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0CC01F00936;
+	Thu, 10 Dec 2026 12:14:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796904839;
-	bh=trqq+OOFdru/BoUAU8C+yAALrG0YCyslrsJ9MmDJzk0=;
-	h=From:Date:Subject:To:Cc;
-	b=OGnua5zkNYRXkqHaNly+CRconvkZuyHoRK/Wr5ntRjFGqxECdkydjMsGf6uAmrg6b
-	 wgupjy4aojOaNuSOKo6rk7c10pBiDd2yBziK6cyrKANS2RZLjlgw3CJU1BIQj/b1LB
-	 PqtCFLbLfNugrfJHl+5xwMFxa23XAiE7xEA3eKDR8pg1GRosT5Axew3ToVdm3CoCMj
-	 J2kDKa7sMmoc8cGMsq7oIMjmt6l0JWBPKhcKmjorENsWr1A/LOCISWon81PSvNYoVz
-	 CysolGwqc83QklRYNxNmDYcCjuZ6+0mWXDzR91TpZcswNzXMNOsfr4AWe1LYpNQmP5
-	 8FajvciMWC0OA==
-From: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
-Date: Thu, 10 Dec 2026 14:13:52 +0200
-Subject: [PATCH] kho: clarify that KHO is an expert feature
+	s=k20260515; t=1796904890;
+	bh=85KIWRp923E+eCMPkzaVPdnd3V1ECMFicKrn1of+Z1o=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=nVrMFo/sAblmQGC91LdSKzGvr6n8/7PjjflBo0brc6ftrlVEiahc4J5akZRMYDceU
+	 MgzfPA/WBKlb5ohk62qOlyEZpfVGEO+XsJ7mr/FqR4CohD829bgFcNL11Hy38VP6Fb
+	 EhPJAECqiY84XxplC5hIiZDgvb7YDgrfhgM8xhUIf2bpyzReKxVbnNMZEc+6CSq/lm
+	 ig3Mx3VKdSMurRmEBCdtX8aS7H1XlFIRjn/D+Z1uYTzb58gV9PPJGYUch0eLR/uHLc
+	 JID3hu0SbgBvvkc4LDOfEjMajwaofX/Mu9Q9nAWJP2gycvxC/uP+/cYs5bp2qWfNfs
+	 wfKT732CU4l9A==
+Message-ID: <8bb59c84-d2ac-4d67-9acc-4a884e57a902@kernel.org>
+Date: Thu, 10 Dec 2026 13:14:41 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH v2 1/3] mm/cma: honour memblock flags in multi-range
+ search
+To: Chris Down <chris@chrisdown.name>
+Cc: Mike Rapoport <rppt@kernel.org>, Andrew Morton
+ <akpm@linux-foundation.org>, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+ Pasha Tatashin <pasha.tatashin@soleen.com>,
+ Pratyush Yadav <pratyush@kernel.org>, Alexander Graf <graf@amazon.com>,
+ kexec@lists.infradead.org, Muchun Song <muchun.song@linux.dev>,
+ Oscar Salvador <osalvador@suse.de>, Frank van der Linden <fvdl@google.com>,
+ Tarun Sahu <tarunsahu@google.com>, Samiullah Khawaja <skhawaja@google.com>,
+ Suseendran Bhaskaran <suseendranb@google.com>,
+ Changyuan Lyu <changyuanl@google.com>, kernel-team@meta.com,
+ sashiko-bot@kernel.org
+References: <cover.1796764025.git.chris@chrisdown.name>
+ <214637e4acde19c22a6e26139f0bda7265650f69.1796764025.git.chris@chrisdown.name>
+ <7984693c-5cc6-4ca3-ac2e-4f271bede8a4@kernel.org>
+ <axmdfizO_6qL_Hgy@chrisdown.name>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <axmdfizO_6qL_Hgy@chrisdown.name>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-kho-expert-docs-v1-1-5dc14bb88f7a@kernel.org>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMywrCMBBFf6XM2oEkUKX+irjIY2pGISmZKIHSf
- zfR5bncc3YQKkwC12mHQh8WzqmDPk3go00PQg6dwShz1kYrfMWM1DYqFUP2guvsFkt6voRFQbe
- 2Qiu3X/F2/7O83ZN8HZnxcFYIXbHJxzElahWO4wsDJxvuigAAAA==
-X-Change-ID: 20261210-kho-expert-docs-f5b9ae157d90
-To: kexec@lists.infradead.org, linux-doc@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-mm@kvack.org
-Cc: "Mike Rapoport (Microsoft)" <rppt@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Pasha Tatashin <tatashin@kernel.org>, 
- Pratyush Yadav <pratyush@kernel.org>, Alexander Graf <graf@amazon.com>, 
- Jonathan Corbet <corbet@lwn.net>, Randy Dunlap <rdunlap@infradead.org>, 
- Shuah Khan <skhan@linuxfoundation.org>
-X-Mailer: b4 0.16.1-dev
-X-Stat-Signature: y6ytbeqau4higoh8zgowe6purejoy5nw
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 9151FA001C
 X-Rspam-User:
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: rgbu1rsux48b1t6crdk4hqjsqrimnk35
+X-Spam-Status: No, score=-8.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
-X-Rspamd-Queue-Id: B1F4E2000D
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1796904840-231920
-X-HE-Meta: U2FsdGVkX18m0W9CdEA1UJ14NjeIU8mBD1zW8Fqa50HXhfMkH79QYwwKAclNogPvl5O5eZarxtziM0AqEJUPn7m4LxW10CNEd5s/wdWPj24/8neCOAMbGF39UocTEf1TCLBPu4kU+73rXdFFxFsiSb3YGmynuoNYIhdAOVYNsrYuAgBGo64SI4g6DjdHCbFNx4XUvHUcODWsB2rR3R+cdyldg2yUhYHWPYHXEbJ9CuGtri/ZTTDs4XdchA7LUZquLYzTLILLxZBxbueyuoZbj8uE5wIBTTEJ1QwGu/eS7fwLxHJp071ai5y7PQvidf5MCzdx8Svk0JzP2f3qTsaLwWr5MO8OhkJ5nvz6UFpNboVX80CXr7PTwPi3oebtw289Qx9YrRo06RGoP0zg3KXPxyflB6U6+1tM7tgJ6jOw1//wh247MB/+xbKMjSij5LduOy2b2FzAU4ekA5slm2XzLMjB4s2q4OcBE7f8AoHkBRMVmJSiVfwfyn0rXznSKjct5SiaU1AgHrZCDBOvuTF6wAT2l7TTxNYGwIxuKzdQpb1xiDzFfPRUnqWRlOYSTJLTcmTYVbJ74j+Rw5r8Qc5u4VOxPTTmoI2XbJmDhUwl3fLG7D1hk06IUSJ2Frwc61dEuuH4dO8DlWxhPAtsLr2wETogHXVQ9ESNPQ+W+NPA9AZ+88hUdUQxz2lrmgoUdij+LNLIQNpSYyyKOSQ9UkIBAa4Yl1hc33fzxYrTUT7HQ/Lik7eg+WjfkGRNVqRSo8QyFvUXfZOgLre/EXoJmphywR4xtFMfX4oQmI2K+k5PTrYwQ20sM3lToMsset0zZutNYatX2PyGtcC9XdfRgtMD4VEz2vHazTDFy86sSMsi8tge8RLkprHUHCfrAFBwpMaSD2TL0df/OXgqr3pPE/pGnaWW+ZJOIzAPMZN1klFd9WMUHew9dTXli40jp+Ca5JTGap2zJ0YcLPeAihrhIGZ
- pslcxhIe
- mQYWxYrfljriStnAQfwAfSMpsSHs9Tb0581t1IpR4QWQCI7MW6Ume/ElpDrMrER54cs1tpUK1cMbTZ+KuBJkUPacmTbOSiwicEUCOCZ0pnnpv1oS//3sprTMrHm3L5l/21XTPzSnvYfFq/jWZ7eF6T7Z1aNpA+OKMOUWEr5jl63cAKtWcACHq0DpV4l3juEhOq4NveZzzu50Xzp6g/ON/4UX/0ECfVrZgO0vppgDbr+y0sDgT+obO0RJ0ZwnkfqMpd2qR56+wzMrcf05LcDbu0rStRjBsz09ZzsQRgDUbYlm6VxnU61uSQY/u/rzX3OSTbpVczZ2QUpkt0svPYfJHHEfC1atJORLEzFuLfp6S8oGVymyq4OYvTvSIAO7cWbVGXogewk4guNIrU/BTGdmZWH2XATdLeW9D+GLDSKhdSZhg2xbVBZ+2KPIhC7y1Ir/CnhFJi6dIDlUpmPKSNm7yBpvEJgHLZ8vrfmcbC75hRbadS+5ja6i9kyTwspukrhbfzZKhyBondQEPKyYI1mZZ8bMWcPlATzjiNKQoJOoJaGuGSGWH0NXk0Ofw4PDRaGy7WuqOZIAFidCn692/FsnW8x3ww346FrC5/kPW426PBrN/dyFPy9lIWsXwaupakHmc5hHvRzpVCGO2778gQF1tJTgeyIIQG7P+2lT66DTbK4gZyY2bLBPzW5udq4PboE2RT5il
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=unavailable autolearn_force=no version=4.0.1
+X-HE-Tag: 1796904891-908209
+X-HE-Meta: U2FsdGVkX1+OaGxat26f/ml11J1MvzmDjKU6r+5DwNmok3pDmlC3zY6wYxzNlFcvI+RjQ+NLZrk84owj0f3wT+/51FTknnNttVN2Vi3fmYLSrC8RKNMe7DrtfL/2Hl+/cHLj9Sb7CzdAvRNl3ou2lEurnJTHC/o1UE/MBQWvAQHsPI2QDswmHIb/+QLK8y87DHU3s7k0oqYf69IDrlE7A3hbqgwGtgEKAFw6fbQy+A5QSWVh5QmDP6Xo3JbAk9g2ZoWyoHTQ0YXmUr6tU5rbW5WU/Sz5aZiPa8zcsGQQcHG99rZ+OMS8u6ZYHQ3Lc8AhqvFX42P6slahPE4pbOHnuu9cQIdzasOajHxVpx1YcKlN6QZ4Z6UndHVrMEp0Cae6SkTdHqu6YrshDHhWlm1wlIaKXYwDGnT3BBzIPOm4j2vtveE4Wq8hPLgvbsFeAOfMLApjfYJN5wYVvRNTClgk9nUxPjTr59ThUc0gM+PUkM1Dgai1xF6UDAgMgocjPsr58/qyAkBip+EoT7UA5sKvSSgDOWjT6B/znSQugCCniLFiak2NEjmytgW+W572u7N3l1R96LmFVfedMhxHqTblnZsfCofrfZDNoiBKiRL2YNX3S88twB/+QQaa2f9PVHdewhIXImXTO5qaEm0JFdFTvUv5BqnbWNYRWOFzKGC4ZSGuWuipsh/tTF3LB9h5tIDhjuTNyZ5KgwBUmQAOYoVvSN8IpVEmvPkd36EE/q2rf0mo5fhH81/L5zjNuU/z8bfJH55MSM0BcPRzI11PRjx3k4mbfL21D3hqEYiDcodZCoEld1jh+Iahn9fP3AQKNS+wKjakqkqgdfsEgTiRZA7v1XW37ZTHdyjufPRZG4MpzxsnQiVvJXvmmivqtfeba7h/q9gDvIpzryhtaZ5nCf+XNBlc+/AMWLbOLh7X1VfO19L/pWNpN5OJ2/ZGudQJ7uFgZo8Vr4KAs1QMdEkx/1N
+ oHitrx50
+ qaeRc9lNIjCT2XBCeh3Vob1njoWl/h8g0V/TpvUkT6JqGZt8kB3s2D4qo21yqKVK7tAEjwGhHxC8dQi3ZPoP4s9oly3Yj8ltfnplMWOoZXnhtSk/ddyShL79g3tWbix07ks9tVP6hI9LmzaQloGYl4dA5c3ndUHbm73In9EnZohZXPekkzHfdXvcyK/vgXidBkBSrlC6pH8yhOLEdRmlETzGCPW8wdoMZJM45ynlHWQY6ugtLUMHHNzVc1DUOEaxPDlyzHZp1yo58kIg38gYLmLnr6gaSutYAAR+R3jOu/VIRPOFFSPHlfkq6Hl67+k9ivSmcQJfvSbhXYu2f3WzK/FSh7LtICDSMNxtAWhwEDiovLKNQczfa4OmuSb+QFYtOs5m9ynh1u5m0Nfc6koOl3UfjQCJ9a8DPSP0N785MAWSNd8fLF2mjr2DLn7G8z20cdfWpH2/3voasO7zsp6Rosxt29LEmdig+vqktmGvEoHvwXbI=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -101,121 +154,49 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-KHO can affect workloads even when no KHO kexec is performed, but the
-documentation and Kconfig help do not warn against enabling it by default
-on general-purpose systems.
+On 12/9/26 19:27, Chris Down wrote:
+> Hi David,
+> 
+> David Hildenbrand (Arm) writes:
+>> It's absolutely disgusting to leak these KHO details all over the place.
+> 
+> I think that's fair enough. I have also been having similar thoughts when
+> working on the other issue with memtest= [0].
+> 
+> As an experiment I made for_each_free_mem_range() have the same logic as
+> memblock wrt what it will and won't allocate. I think that would fix both
+> this and the issue in the other patch I posted (although
+> calc_nr_kernel_pages() still wants to count everything, so it would need a
+> way to ask for that).
+> 
+> Mike, would you be open to something like that?
+> 
+> For 2/3 and 3/3 I'd like to keep cma.c out of it too. hugetlb_cma could
+> allocate its area with the HugeTLB memblock allocator and hand it to CMA as
+> an already reserved area, which I think is what Mike had in mind in [1].
+> Does that sound reasonable?
+> 
+> However more generally, that only stops the NOPRSRV-only mode in memblock
+> from spreading, though. From reading some archaeology, reserving aound the
+> preserved memory early (so that memblock needs no mode by the time hugetlb
+> allocates) was one of the options when discovery was added [2], and in the
+> end flagging the free blocks was considered the lesser headache.
+> 
+> In general I'd love to hear more of your thoughts. I have a lot of interest
+> in improving code and semantics interaction between KHO and mm in general
+> :-)
 
-Make it explicit that KHO is an expert feature for controlled environments
-where its impact on the system and workloads is understood and tested.
+We tolerate a bunch of intrusive hacks in kho code because we are told that "if
+you break kho, it doesn't matter, the handful of users will fix kho".
 
-Link: https://lore.kernel.org/all/CAF950WJk0_qx8NOVmMzcGeP9K8Rtnhw03JOg=fJqaa-G4_1Nyw@mail.gmail.com/
-Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
----
-To: Mike Rapoport <rppt@kernel.org>
-To: Pasha Tatashin <tatashin@kernel.org>
-To: Pratyush Yadav <pratyush@kernel.org>
-Cc: Alexander Graf <graf@amazon.com>
-Cc: Jonathan Corbet <corbet@lwn.net>
-Cc: Randy Dunlap <rdunlap@infradead.org>
-Cc: Shuah Khan <skhan@linuxfoundation.org>
----
- Documentation/admin-guide/kernel-parameters.txt |  5 +++++
- Documentation/admin-guide/mm/kho.rst            | 15 ++++++++++++++-
- kernel/liveupdate/Kconfig                       | 15 +++++++++++++++
- 3 files changed, 34 insertions(+), 1 deletion(-)
+Fair enough, it's some corner-case stuff.
 
-diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index cfa5f18a6fb52..dc6ff8068c350 100644
---- a/Documentation/admin-guide/kernel-parameters.txt
-+++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -3021,6 +3021,11 @@ Kernel parameters
- 			"0" | "off" | "n" - kexec handover is disabled
- 			"1" | "on" | "y" - kexec handover is enabled
- 
-+			KHO is an expert feature and should not be enabled on
-+			general-purpose systems by default. Enabling it restricts
-+			memory use even if no KHO kexec is performed.
-+			See Documentation/admin-guide/mm/kho.rst.
-+
- 	kho_bootmem=	[KEXEC,EARLY]
- 			Format: ll[KMG],mm[KMG],nn[KMG] | nn%
- 
-diff --git a/Documentation/admin-guide/mm/kho.rst b/Documentation/admin-guide/mm/kho.rst
-index 902d171a780af..72806d7e24ed2 100644
---- a/Documentation/admin-guide/mm/kho.rst
-+++ b/Documentation/admin-guide/mm/kho.rst
-@@ -7,6 +7,15 @@ Kexec Handover Usage
- Kexec HandOver (KHO) is a mechanism that allows Linux to preserve memory
- regions, which could contain serialized system states, across kexec.
- 
-+.. warning::
-+
-+   KHO is an expert feature for controlled environments where its impact on
-+   the system and workloads is understood and tested. It should not be
-+   enabled by default on general-purpose systems.
-+
-+   Enabling KHO changes how the kernel manages memory and can affect
-+   workloads even if no KHO kexec is performed.
-+
- This document expects that you are familiar with the base KHO
- :ref:`concepts <kho-concepts>`. If you have not read
- them yet, please do so now.
-@@ -20,7 +29,11 @@ need to enable if you would like to preserve their respective state across
- kexec.
- 
- To use KHO, please boot the kernel with the ``kho=on`` command line
--parameter. You may use ``kho_bootmem`` parameter to define size of the
-+parameter. KHO is disabled by default unless the kernel is built with
-+``CONFIG_KEXEC_HANDOVER_ENABLE_DEFAULT=y``. Use ``kho=off`` to disable it
-+at boot regardless of this configuration option.
-+
-+You may use ``kho_bootmem`` parameter to define size of the
- boot memory regions. For example ``kho_bootmem=16M,512M,256M`` will reserve a
- 16 MiB low memory bootmem area, a 512 MiB global bootmem region, and 256 MiB
- per NUMA node bootmem regions on boot.
-diff --git a/kernel/liveupdate/Kconfig b/kernel/liveupdate/Kconfig
-index f50daee8eff07..12cd1792e5dba 100644
---- a/kernel/liveupdate/Kconfig
-+++ b/kernel/liveupdate/Kconfig
-@@ -14,6 +14,15 @@ config KEXEC_HANDOVER
- 	  to keep data or state alive across the kexec. For this to work,
- 	  both source and target kernels need to have this option enabled.
- 
-+	  KHO is an expert feature for controlled environments where its
-+	  impact on the system and workloads is understood and tested.
-+	  When activated, it changes how the kernel manages memory and can
-+	  affect workloads even if no KHO kexec is performed.
-+
-+	  See Documentation/admin-guide/mm/kho.rst.
-+
-+	  If unsure, say N.
-+
- config KEXEC_HANDOVER_DEBUG
- 	bool "Enable Kexec Handover debug checks"
- 	depends on KEXEC_HANDOVER
-@@ -45,9 +54,15 @@ config KEXEC_HANDOVER_ENABLE_DEFAULT
- 	  features, such as Live Update, ensuring the mechanism is always
- 	  active.
- 
-+	  This option is intended for expert use in controlled environments.
-+	  Do not enable it for general-purpose kernels: KHO restricts memory
-+	  use even if no KHO kexec is performed.
-+
- 	  The default behavior can still be overridden at boot time by
- 	  passing 'kho=off'.
- 
-+	  If unsure, say N.
-+
- config LIVEUPDATE
- 	bool "Live Update Orchestrator"
- 	depends on KEXEC_HANDOVER
+But I won't let core-mm code get nasty because of kho :)
 
----
-base-commit: a478b8f3ad4a31ae8b4e1d97f13768cf82e3e56e
-change-id: 20261210-kho-expert-docs-f5b9ae157d90
+So any way to avoid special kho treatment in core-mm code is aprpeciated.
 
---
-Sincerely yours,
-Mike.
+-- 
+Cheers,
 
+David
 
