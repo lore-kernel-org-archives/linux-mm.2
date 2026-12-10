@@ -1,78 +1,78 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id DC516606A331
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 12:17:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 95321606A329
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 12:18:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e2iQsZ35
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bEvoimBa
 Received: by kanga.kvack.org (Postfix)
-	id 0AEF26B07F1; Thu, 10 Dec 2026 07:17:37 -0500 (EST)
+	id BFA5A6B05DF; Thu, 10 Dec 2026 07:17:55 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 088796B07F3; Thu, 10 Dec 2026 07:17:37 -0500 (EST)
+	id BD2366B07A1; Thu, 10 Dec 2026 07:17:55 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id EDEDB6B07F4; Thu, 10 Dec 2026 07:17:36 -0500 (EST)
+	id AE7D46B07AD; Thu, 10 Dec 2026 07:17:55 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id C41626B07F1
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 07:17:36 -0500 (EST)
-Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 5B4B91A0413
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 12:17:36 +0000 (UTC)
-X-FDA: 85527974112.26.17DEF0C
+	by kanga.kvack.org (Postfix) with ESMTP id 4A0666B05DF
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 07:17:55 -0500 (EST)
+Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id D51F3406CD
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 12:17:54 +0000 (UTC)
+X-FDA: 85527974868.28.7691FF6
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf17.hostedemail.com (Postfix) with ESMTP id 99CD14000F
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 12:17:34 +0000 (UTC)
-Authentication-Results: imf17.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=e2iQsZ35;
+	by imf28.hostedemail.com (Postfix) with ESMTP id 22A3EC0018
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 12:17:52 +0000 (UTC)
+Authentication-Results: imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=bEvoimBa;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf17.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf28.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796905054;
-	b=AmVin78NWGqdtJ8VXN1PbL2dI8WKSYfkNjBn0U+ViKEi+RBj+KfUbLbuJZyvSaYOyhNKZh
-	Sv/p4Sxbv0JvOjUiPevfkhg0vviwQO1gpmdQh+Lik3uZq2QzIopq7iWdaqfEnLB1/zQpS8
-	0fTXxw5S+iqLqiiXypomK6YbRU2SGGI=
+	t=1796905073;
+	b=5zE43uZ4Zst3b+hT/W+YUjSU3ZZe0PY641Yyno4H1eWapaT7BNvDvoIJrawpkxrWn8dtMe
+	a5YR6rEqx7YaJ282KVOeEvDF0mBRsCbDM9cZOzbjFYKVWj4eW+MxYg2KHinZls+cgAXxJN
+	YBg2CQA0HHJ/uxGww0PSzFwCjIuzxmI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796905054;
+	s=arc-20220608; t=1796905073;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=URai/ZVidSu2UhX0dP0QIDjWVBJTuV0kSHdzyV6hfww=;
-	b=TRSwdcqByhur1JCJpbY6QmLVsiqKVhennt5CIAj1d0CqIPivlslLnl7+C86KFGJ7PUDPMk
-	IJEcenTp6wvNroj3Vyo6hdpldNFtcbSlU468DTIQ6YMPODBFh7Yr90n3c0nlZYZPwyYQ1T
-	L2bj4/OelCMKul50abyYtij/jrTPgCc=
+	bh=0gAnhkIoPoT5SiCXBuf63PGwECjBT5IVZdS2CrER68I=;
+	b=zMuXuihiuD0Rc3AdmasBNzP34jO8ewptwIr79WKx+0p376OSGkX+VrigRxlDcKGMKeRpai
+	wnpr70JhRrczmSUsgKHbqkOunAko3/p9eFlF5ap3Bm6Eg2ZvIzo9+6QZTtGLAPoolx7cRT
+	aEtZowJYYzGq5adlJmm0XZVavemkq7Y=
 ARC-Authentication-Results: i=1;
-	imf17.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=e2iQsZ35;
+	imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=bEvoimBa;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf17.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf28.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 290596252D;
-	Thu, 10 Dec 2026 12:17:34 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 853BC1F00A12;
-	Thu, 10 Dec 2026 12:17:31 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id BD6D560F48;
+	Thu, 10 Dec 2026 12:17:52 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29F851F0092B;
+	Thu, 10 Dec 2026 12:17:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796905053;
-	bh=URai/ZVidSu2UhX0dP0QIDjWVBJTuV0kSHdzyV6hfww=;
+	s=k20260515; t=1796905072;
+	bh=0gAnhkIoPoT5SiCXBuf63PGwECjBT5IVZdS2CrER68I=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=e2iQsZ35Zi9JPOs2Jqtd6aZ3n4RxkFFNMGAzv6VI9gIX27qNlTdWaW9y8wmw9hV96
-	 W3op4/JoPqoTqsElYb4HtI/+DFrP0PcmXQ9mG0O3AYVY7yT7B9dkxuJqxnjnHpJiM7
-	 E9k4c3efi8pCfJx7O4rm9vtRVxzN6qPs3PvAdbLSj20Vyk2mCms8sIn/iDR18vr399
-	 Lke6vAL0qDtRaHtHqZnOVX/p9oW4ri0oQQ66E39ngzhwHya/81xI/Lez2IWZnR5iLr
-	 2HN7rWkyDVVehnVK9MGuD2qM+Dw/JJgZqq6kfF6zr+QUWoxaKMvYHsOal5EuponVmZ
-	 fX/xLUEYIOPvg==
-Message-ID: <062af184-624c-4fa8-959f-1202fadcd5da@kernel.org>
-Date: Thu, 10 Dec 2026 13:17:28 +0100
+	b=bEvoimBazY/lE0OyZfdFzBnnbdQ6zXNH+LgVdEAvmHtzZQ45pRv0x7faDs5Ma6DDh
+	 mrEAWmxapXIziFOdLZyl12dXWWyCIYHSccVf3f40jLQHLIyacy5jahYQ6vzvQX2QVn
+	 IfNFRlWY7hG1I6IXbDAaQf0d23QgHy2T+DUONRqUJxZapmS0mETj487YwU8hHoRXYJ
+	 HCytWMo+1IojdjssyzIkoncj0w1fkcIT/J5ZH7ptvN6fgaqM/vfaEdoMzOhRaeSTRv
+	 6luWFb72Oxpt7DoEHxoNI3vYR3XOp+uhNlctaOGcwnALWpf6MH7NbAdSn93TIIf+tb
+	 o46jnB8AJGDSw==
+Message-ID: <fa468070-6bb3-40ff-8e89-bb8bd7ec85d7@kernel.org>
+Date: Thu, 10 Dec 2026 13:17:47 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/7] mm/hugetlb_vmemmap: rename vmemmap page list helpers
+Subject: Re: [PATCH 3/7] mm/hugetlb_vmemmap: rename vmemmap remap lock helpers
 To: Muchun Song <songmuchun@bytedance.com>, Mike Rapoport <rppt@kernel.org>,
  Andrew Morton <akpm@linux-foundation.org>, Oscar Salvador <osalvador@suse.de>
 Cc: Muchun Song <muchun.song@linux.dev>, Lance Yang <lance.yang@linux.dev>,
  Qi Zheng <qi.zheng@linux.dev>, linux-mm@kvack.org
 References: <20261209113010.86993-1-songmuchun@bytedance.com>
- <20261209113010.86993-3-songmuchun@bytedance.com>
+ <20261209113010.86993-4-songmuchun@bytedance.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -119,21 +119,21 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261209113010.86993-3-songmuchun@bytedance.com>
+In-Reply-To: <20261209113010.86993-4-songmuchun@bytedance.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam02
-X-Rspam-User:
+X-Stat-Signature: fwixnrocy373p7tpxiyb998tzeosr4dt
 X-Spam-Status: No, score=-13.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
 	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: cpkebsx7jos974fwmzthqg4j1qc5h1eu
-X-Rspamd-Queue-Id: 99CD14000F
-X-HE-Tag: 1796905054-657275
-X-HE-Meta: U2FsdGVkX18JDXjT4hQ8szdQ3QrK/I1vVTZiQ5QyfbAGp9FWLbuv2IIv6yB20O36qVJaCKAjKFZMTdBTZkNYBDcBUQG5Wu7QvWNrcS2TzWWuZwlcOiD9BJBnUrMS3DM0Sy71hwhtJYHhvwzJn4jZMOi68ddk2YnezxHhIDptXP10nyHkG3b+XTxvQxk8Lp44WyKCt4nlelXsMJljabfFZLwVJ1B3oehQPsNCQUYbTlUAJNT7hYGV8lSfzDqVLYWgTQBxzyjnpnSSvrrMO9kLvD1cN+Rjf/h02A6awAm7VDplQKJZN83JF2wdNO/As6oUgBYvxz5ybDaIq35Fljc1L9fllbAI7gTxNkHu4Vhd0bekmORkwEQifjcnXF+oRnlatkY2zPXkaJ+h/SPCzsqXn43h7C0uSS2lUD88DD7bfohq3HAaYFmkmtuovCA72ZNcOz2s4YSH9lc+wY82wc5kpJ2dEUVAdZUmWixNRTi+p5HBkQOv1DQSJdKTX7sr0Mlg47cUcJRXPO4U+1jl9v/BLWwVEzfpMB6Q/zSp16+qWJuglASZQW3LclCEqt4UpiwhOmO/9QEvsWqNnQQ3bsw3d2TUZCr6YEDJ3pDWUzAYz9VhGzJxhqZwJRLkgsAxHBlHHjxGdJ0nJshZQL80Xxj0ypZ+sXKhxFx+UwUsKRaqNnIwrWDjl6umTjX4H41dt9h7ly7FyC98R/Jw2wGfZMmNtcIPbOls9sxiZl4Qf4oeH/S3aC9gMIXOyd+t0Mo6SMC+pLRoQbjJOccNe4wnrgqtl8FSn/dgZ9h2HAcNHv4WhekbbbLNsGB1GKmujEkXTeZYZFvUGSdKsI2knRTfuRq7I8k1nh4U5yvG3R4v1kORCDZmpgIZzVjwgH73NYMBIAud4PsiSe4i1/97+/DAIUKJtzuBUuI4jynJ5PgELII+kqLoailfllPF6oVBOibXaxgf1ZO7c/XqYqLt85MwfLZ
- D6SS73fl
- iJX2ngRBrmpqJgrFBJm1Ro1DvRB0EWqG1a3INMaKLY2k+2YgxpdAcs7d5pxGPeCpO1avzMlgYHZT5k6kQKJ0gVCVZ6DK78OPHT35X+eFz2clVInU2ysG63Kpmy1S0YbxpnYLe1Bomm4qtqOVZUX2tnFPHVsw0UQYYIjipeyKtdNp67OX62OfIsswD4hwGN5MZd1UdhpyO3MSIh2x6747UOak1tT3Vyon3zhe/5Xux0JHW568fdNzY06W28qNq/11idKw8Dl2kIDVYq6FU1FqNjQex6Jz0kUuroOt9CYHrKiQKK5YvIeNhyGRCPSEY17Vz1MxeFmsLwrVN8vtA1AKH4A5XUliXIs+XZXAnoPcmVCRSj8BL6JyhS5hYPi5KDZ2WC76sA6vGsbBuuRYjvmYRrErowMTvcTA/rnyn9fkVsMbHoimbO5xCwjHxLrhgnmIiG63wWM7DuTWA37+M/Ps7dMM1Oc6KMDcqVGyMARc7zJ7/MDp7Xyb0b44H/ta2J7wVUi7etJeumDdDN0qQ7NP0Sk2Ngyau01pdrJwKLkT1qJY3OAbPO8B+nu63FEv5pZ2BfQFM
+X-Rspam-User:
+X-Rspamd-Queue-Id: 22A3EC0018
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1796905072-135738
+X-HE-Meta: U2FsdGVkX19FD6S+JmdyPgAnEraYw4uz3tR//uwniY8TZO85FaYBWGgyhoNHuduvMAoX55nzXwoi2fLOIBHL8KWT7gjhjdi6czp2Ow3vVqkxHJMpw7F+pVDJROqL4ZVsd6kumwenzr4t4EMluNUpDDBqDP0jIE5rdvm2TrymfTUb51mOtZZm01u6zJJKZe2M5x3p15KYVqeSIw2gp4bIlot/89SGT1l4602rBb4gqcP2aGN6vMpZ0gkt7a7ddUCLAmw3IqoleOvG5gg0EDRxd5H8lKmKHEhRB7SwdkmlQZ/iKwVBhzKdN4pOy1/NphgILkA6hsDpVkO7zS9TuQkKUqxF81TL3gUygnlY6b9SN01ZoBZImjfCk8oeSDX7M+IB0YQl8Xx0kU+xZPAFtfEXMb9+yw0rwsnTonkHRuMnTsKlvc8MaHR/dwNx8IeVa07ryvsr7esUaDBqk+D7Q7rqDtpq/Uj7+/uY8p68Jerup/+DCQcs3uQQ64CZzcM3AGRSWdEabqDImRCVECffuyZitg2pQ4fCNlje0Y8YzuRoKjzVLgu/k1DbIUyoEh5rbDmMlI4ORYzfLPMoIX/6+AEn6b+qrLos6TLr9/+6I324dCTmMReRmvej0yBks2FE7QPpiLYS3ISyOkx6mqeXITqoecpHUl1PDUaAnmrjeniSRCHlwfcZ5fBPui5ozzybg/xcvYv43vIGoO8m9E9tb0DDW7PyMushqq5trQ4hr7AEAxqbB2siteGAP22s8FQJUURTu9ikCAX2KdzimW9nMFm53tk3D2jTJHk4KVGrPJ5J28OvwxvEvKz6iSGHv8H+wr1+f//D+sqnBSzzGufLPIqf7oTYC05FqNKDuJfE8I7pgR6VDUfpA+BNo3ofi34fVZ0ksGctgmRAlSgdPU+hN6IWPGQOmIWS7bkGC6LP3j6KwNjgeW5YXzh1lLCjZj3V0NsWRGJObkYoh9nlJaHd7Om
+ iSXe0fOp
+ PlSVO8eCYE+zp+/YZ56x4mhjGQNKheWPEC0PlEHy0LB2M57PF71oiEvMfD6dApwSubt01/eyTnWhfuaLIqu+6XfVLt5q0DkXwzpd1GIDKgkUb7CGi5DIoNZIk76Hqo7jBQj54dqntdCG3grsgbrlSLQ+stLvAXkR4uBGRQgkLQrIpMTr0hfFgGPOq6wNWCTDxraijwmvOonG4E0g2SZ/7YJmz2CmQsMZZWcoICa7gH96NxWHDZr6PYbGcAnKWQubQpRHYly/biHfKwXUMcSsZ2j7wlY1jYWceI02KOi0+bVCSYSSJIjCFg9crsIRR9beNU9iEP+6VkIPbUq9M6fbp0xJwSK+o9g5R/1ogtxyhuLlNrSnI2N0JV0mLE8KFB00nB2BnIiyv+ON5TBU79ucHfcoV57+5KISxyx8cY6qJG4bhyYg9J9TiKSZkRXcuzhaec58fc3MSGSEd0Eu/07PY5AdFXHKgeChCeDyNbEJuXUvube1y3u1cKPlolnJnxu+bI5vNKKQPzqZIVLspFmPhPcLhFQCepJyoo9JkjH5HzaCCmdKUOjalEvK/tSMqaPjDlfew2AboeY88+aI=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -143,11 +143,9 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 12/9/26 12:30, Muchun Song wrote:
-> Most helpers in hugetlb_vmemmap.c use the vmemmap_*() prefix, but
-> the page-list helpers still use alloc_vmemmap_page_list() and
-> free_vmemmap_page_list(). Rename them to vmemmap_alloc_page_list() and
-> vmemmap_free_page_list() to align them with the existing helper naming
-> style.
+> The write lock helpers operate on vmemmap_remap_rwsem, but their names
+> still carry a hugetlb-specific prefix. Rename them to match the
+> semaphore and the vmemmap_remap lock guard.
 > 
 > No functional change.
 > 
