@@ -1,120 +1,161 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B5DDD606A31D
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 16:15:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 27B3F606A684
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 16:16:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=frdqRgbl
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cP+6rRJU
 Received: by kanga.kvack.org (Postfix)
-	id 82B436B08B8; Thu, 10 Dec 2026 11:15:52 -0500 (EST)
+	id DF52E6B07BA; Thu, 10 Dec 2026 11:16:25 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7FF796B08B9; Thu, 10 Dec 2026 11:15:52 -0500 (EST)
+	id DA5EF6B07DD; Thu, 10 Dec 2026 11:16:25 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 714E06B08BA; Thu, 10 Dec 2026 11:15:52 -0500 (EST)
+	id C94766B07EC; Thu, 10 Dec 2026 11:16:25 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 10E2B6B08B8
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 11:15:52 -0500 (EST)
-Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 6CC8C1604CA
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 16:15:51 +0000 (UTC)
-X-FDA: 85528574502.17.A925905
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
-	by imf06.hostedemail.com (Postfix) with ESMTP id 6910B18001A
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 16:15:49 +0000 (UTC)
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id A45B16B07BA
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 11:16:25 -0500 (EST)
+Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id E6726A79A5
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 16:16:24 +0000 (UTC)
+X-FDA: 85528575888.11.74153DB
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	by imf06.hostedemail.com (Postfix) with ESMTP id 2150A180012
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 16:16:21 +0000 (UTC)
 Authentication-Results: imf06.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=frdqRgbl;
-	spf=pass (imf06.hostedemail.com: domain of bxrrosbusiness@gmail.com designates 209.85.128.47 as permitted sender) smtp.mailfrom=bxrrosbusiness@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
+	dkim=pass header.d=intel.com header.s=Intel header.b=cP+6rRJU;
+	spf=pass (imf06.hostedemail.com: domain of dave.hansen@intel.com designates 192.198.163.14 as permitted sender) smtp.mailfrom=dave.hansen@intel.com;
+	dmarc=pass (policy=none) header.from=intel.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796919349;
-	b=TfzujikzhTHnXb88T0uoowesZk6BiZAmTA2DHdoDuBU7p9NgD9Mc230eS8ZvVE2Xuk/unn
-	7O4APTyosJyQ7vWvWQcCNg3nzPEA4OR23wtu7SeI6MKurn6+B+cdAfrG6dIXrfuyeDbS/0
-	SQX0hUMCACkU/kluLESAko2gke18DYg=
+	t=1796919382;
+	b=rJ99loj+jMiu39/nCwU6/1ttgDKzPHh2ssaQik97coO9yXrEB5zhUV0o9iJ+HrTIRmn3JJ
+	Sh8OQ/9WMY8CVOsKgnAskev4PXALLnPTJxq84QoG5YCtJWiFzfrnwpd+28FpiEbLYE9OV2
+	XBhn9RTP/jDNuMpOZ2uBMulVemaH//Q=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796919349;
+	s=arc-20220608; t=1796919382;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=S0tOCsAfoo6PAnuPejTh1FX967ZkXsHkB1jSwwvDXBE=;
-	b=eyYQCsi7SCtEXTCxkwowjZkJ+7k7WxCiGSXYD/7KkeOtGw+5ENjWlXK2TjnrjEE3YZHqi9
-	BQOkjfCcwmsQUXq4jp+KXUxtbGRINDOwoe2B6pM5pmeghAkgrjIy8NoV6MR+SjZOR1GvZP
-	cE2LQY1ex87INZMssXBOqQPVtVBzRFY=
+	bh=oWB810fxzmoEZFSWHOd5Fs4/YvBcqWJkk7EJ0yQ2lGo=;
+	b=ybLJKNc9Q1aLB3CWKb+mzBoggjSAQWKgP1IpRpUAElsdcOEKBSpctCcB3iU+FTQ0gFU5Lr
+	KrbEPnZMEEl22Y+HL/HDZmRXmVFRpeTrC88UdKc8OfFcTr4IouZm6NUI6nutF7XsoE+qS5
+	WoVEWPXSCG4p1uz09L1dv0IqK5NC2Uc=
 ARC-Authentication-Results: i=1;
 	imf06.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=frdqRgbl;
-	spf=pass (imf06.hostedemail.com: domain of bxrrosbusiness@gmail.com designates 209.85.128.47 as permitted sender) smtp.mailfrom=bxrrosbusiness@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so14810865e9.0
-        for <linux-mm@kvack.org>; Thu, 10 Dec 2026 08:15:49 -0800 (PST)
+	dkim=pass header.d=intel.com header.s=Intel header.b=cP+6rRJU;
+	spf=pass (imf06.hostedemail.com: domain of dave.hansen@intel.com designates 192.198.163.14 as permitted sender) smtp.mailfrom=dave.hansen@intel.com;
+	dmarc=pass (policy=none) header.from=intel.com
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796919348; x=1797524148; darn=kvack.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=S0tOCsAfoo6PAnuPejTh1FX967ZkXsHkB1jSwwvDXBE=;
-        b=frdqRgblZzkIBZEr0shY6NrexvFgrv9FoWu8vZM+8xiJSsWCO/YE6YcmbSHpNEAFId
-         SilV2DBScjOEQAhJJUpCMpoKTBotKYe8d/Y3Rv1hG3d72KVzVDn+2D+lng8AwgS+bVyF
-         EakE9AbJrBJbiPRPLi4XuYn+gmt5gSsNjVE+grDR9GwBciyPjVT+LIhY/MJJO+AFj/1s
-         PI1r+7Z//zBo4PZvkPI9hIOrCsHx7aYxdBQv+v2RzJxNjDpmeheQNLOof7qfC8kFIH9I
-         76WoZGc4Vgcw4ggHNSrCpDnz9uFiEmR2o30Iant23g3U2UaPpk0t8frQKr5ZA/568cYs
-         a8/g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796919348; x=1797524148;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=S0tOCsAfoo6PAnuPejTh1FX967ZkXsHkB1jSwwvDXBE=;
-        b=DqC/+wud+KL7CLS/v4rtd1Sy/z5v7lEWLW5bI/lcUA1vtRacnYhCi2h6RvYLatmOI1
-         hTstkZYyOvS5SUFxXOoFrVqmsBY8Xjhg8GoSjdsGa9QVBEM6LtG/+WoK+MP6skyx5zMN
-         cp2m5GlRU7u6WDN+Og/3/9JT/L9h5lILdYUstEu6RA46ym5CgxfNnn0zoCP1PimjTzJk
-         kQgLJC3kScphN+ADwSw5s8/Kwp8E8VTy0qBfhJ1pl2GwQ7g6yu99HPgl/kCcTlpf8/oz
-         onWm/jYS8O4j9lvqpcXIALhWafVumDmkb3UNnBl5Pw7a3pr6vv00RkHAKTxlAWZkB1Hc
-         /VSQ==
-X-Forwarded-Encrypted: i=1; AL+hErE2vbyT/N+nyRoQoIWskHt9yZQAq6bpGMgQVwukauWQEOgSXulYpN64dyXrIXMtqg5oW+kC2jCuEQ==@kvack.org
-X-Gm-Message-State: APuU4Z+KSAsq9jn5IX0frADQ1cwjFpd8RQ+RG5lnbPD2z6FCQAE6DkAN
-	0Iv14exCPuPLIglaS3B2Bk0Aeo9ZyGkJ08rmQNCSNCjC8CPCYunyIr8l
-X-Gm-Gg: AZFdTZc2LgXtuPNh2t9XNGtsu2egLuREt+cYTKFkYegNjG/WwtuWPzD7hdypzwT7E9w
-	PcZwXK0lULPYH9Mml3d8fBjMztcKS5afi+bRrvKyHNvtJIp4R/9T4+Eylty4qdOnXxkH2gZBOdk
-	qd0ISDXYMOEE+oHxoFz2uP3vFUgoQIyCOcSvAxzoEQLLxJbQCyOBPMJhTUSMCu1m+qzLa6tKqFB
-	g/168nSCZO7yGtUvSnBL0wcRkW6djq+9cbM1ci2IamG4WfQgMLBbf6bAbr1FSKxOsAyc0Sl3yuU
-	CjW7y4POS1qokzpOWS0lz6rVGc+r50rQjpckVrlQkbctrQB1MXqtDO12QyE6D5TQEBSmlpLuWM6
-	D2sdELZCNnUeO5YICamXpH8HaryteYmi9BEbI2aOKBur0ocCFXm2N2vAWtFN8l8tqoiMxSjSGB+
-	py5AhGWCk6Xvx77fqEc0DAVHpYcKNIXbjjmSJGjmdyi8EOCKgY63Q1E1og3ce+BXRSvKQwYvf0Z
-	OJC+QGxJnDuYriDyFXJPQ7d+hnb3w93TyIz6OxtzFQZSyfWH7jssz3VLc5UqzDmE8GIcoP9WuCZ
-	CK9G6Q2OjiSHhQFGjfuUMnSs3srJ/7eW++sB9Jah1HdnuQZnmDc7VouXEq5T5g==
-X-Received: by 2002:a05:600c:3e14:b0:4b6:5dac:b61e with SMTP id 5b1f17b1804b1-4bc0ed34192mr110464845e9.32.1796919347929;
-        Thu, 10 Dec 2026 08:15:47 -0800 (PST)
-Received: from barros-lenovo-ideapadloq.lan ([2001:818:ea89:7900:5e73:4c2e:6c44:5c72])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc26e634a4sm504215e9.0.2026.12.10.08.15.46
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 08:15:47 -0800 (PST)
-From: Guilherme Pinto Barros <bxrrosbusiness@gmail.com>
-To: SJ Park <sj@kernel.org>
-Cc: Krishna Iyer <kiyer@crusoe.ai>,
-	damon@lists.linux.dev,
-	linux-mm@kvack.org
-Subject: Re: mm/damon: CPU TLB hides THP accesses (damon-tests THP 'always' case)
-Date: Thu, 10 Dec 2026 16:15:27 +0000
-Message-ID: <20261210161528.13158-1-bxrrosbusiness@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210021341.94285-1-sj@kernel.org>
-References: <20261209192616.314864-1-bxrrosbusiness@gmail.com> <20261210021341.94285-1-sj@kernel.org>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796919382; x=1828455382;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=oWB810fxzmoEZFSWHOd5Fs4/YvBcqWJkk7EJ0yQ2lGo=;
+  b=cP+6rRJUEHiX7WaD+uUdErwDZdwyrNHi4niKQ2v/Va16kIFV6eyWbdRq
+   BO5VxkDWackRQtHuM9ODL2NcWnxOhnu7LRKXlQ/Ibwqycd9aWB0Ix9A9n
+   YNqZfF9gHMn1BPmSvsSpnIEZAsZYk1oPDLTlqw/n3iHxhml1E09fvIoxX
+   S2ItN1cCiIlHChVqjQhnun1LT2HyrG5qVH5KpIuPuILgh/d7rh1fe/9mN
+   fmbMXFSamcnoqRjeH6kl7gWUbmta952R7sOw5Ul4ZlYH9VANoFXwpExho
+   eCQweCJUO+rdD9rwnyOmTXOcfXgqIz1f73FdMgSmDUcc24KKOSZ4mmGDv
+   Q==;
+X-CSE-ConnectionGUID: WemL940qTw23ldaxiTJ6Mg==
+X-CSE-MsgGUID: bz6RLcLqTvWEiDF6lqwg0g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5908097"
+X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
+   d="scan'208";a="5908097"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 08:16:20 -0800
+X-CSE-ConnectionGUID: d1+vUUz/QySjudlpjc1JGw==
+X-CSE-MsgGUID: hQUNhivCSy+EkZMzTNYBEA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
+   d="scan'208";a="15517039"
+Received: from dwoodwor-mobl2.amr.corp.intel.com (HELO [10.125.109.43]) ([10.125.109.43])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 08:16:19 -0800
+Message-ID: <70c10e69-cd2f-4d33-ac16-08b5aee8ef6c@intel.com>
+Date: Thu, 10 Dec 2026 08:16:18 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Stat-Signature: 88s9e9ekhxrbqto4k5ekxinith5kjg6t
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 4/4] mm: Generalize page fault trace points
+To: Nam Cao <namcao@linutronix.de>, Steven Rostedt <rostedt@goodmis.org>,
+ Masami Hiramatsu <mhiramat@kernel.org>,
+ Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+ linux-kernel@vger.kernel.org, Peter Zijlstra <peterz@infradead.org>,
+ Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+ Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>,
+ James Clark <james.clark@linaro.org>, linux-perf-users@vger.kernel.org,
+ David Hildenbrand <david@kernel.org>, "Liam R . Howlett"
+ <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, Andrew Morton <akpm@linux-foundation.org>,
+ linux-mm@kvack.org
+Cc: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
+ Justinien Bouron <jbouron@amazon.com>, Balbir Singh <balbirs@nvidia.com>
+References: <cover.1796911662.git.namcao@linutronix.de>
+ <3b14a1e19d418ecbb9ffe01c45f7b638bf374727.1796911662.git.namcao@linutronix.de>
+From: Dave Hansen <dave.hansen@intel.com>
+Content-Language: en-US
+Autocrypt: addr=dave.hansen@intel.com; keydata=
+ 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
+In-Reply-To: <3b14a1e19d418ecbb9ffe01c45f7b638bf374727.1796911662.git.namcao@linutronix.de>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: fhjyezp885zrhaetukji88naeygfjm1t
 X-Rspam-User:
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 6910B18001A
+X-Spam-Status: No, score=-8.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 2150A180012
 X-Rspamd-Server: rspam01
-X-HE-Tag: 1796919349-336766
-X-HE-Meta: U2FsdGVkX18+YbVfQdAyF6u9iPoc5GzlA+WRdBFV1dfX4Ugw90XdIUegBW/ZOF0PTA4ZMGOTmU4u7RGGkqag3Esyfm92Bj/xc1gGREfRLCHGGUkIaf3BGsJ9hbtmOCpSVup+3gs5dZ29US/3BfuJ7dyUuF2C26txsoVAYchsoNNuTpSuWupm2z8fTTIsmTPNgogMtAmZf/7ew3G0q+Zc1uXi+9v1yAW++49hRg5AHX0Nz/0So0LT30Y5MoVktYDhas6Zy92b+emViGqRmnjM1GPUNRdYWeAWnlRBwbFeJW/+YCmd+CWe78QL0+u3Uu0wdThmspo4ExP6tnTjXnOf6Uichsn5oookBaH9Rk3/A9Q52acuPniY7coX+9/0Vrms4VZJT2pqZlh+geHaqyKOFpQez+tAj/1drHbWBneWtnvzKuxupjlGhw60ZQP7f1bJnWTDOvLmMueI1KBNPcCUeySWwohEfwbhRukwEUs02WLIzVuLcivrJvkM84cejlPG6YdWx7MaIvQvIFkGzCejOhVEf4ZSVv7cXiQwdpr+JI03/OSIqoRctWv3FkHuPiClFM+hcoHpFwVHpXyNQIovVcM2UFafekzwEJJI+oMFjNFZtqRxyY2lbMqHbpbQxjx1zifanf+lDucs/FF69yBYBS/tg9XVNd/YHCnsplVQVwKKzlbdsKXzBTje6QNlIY6A6GAIez34fCS9aUuyILOuf/80Do40dr//ZtKdMoulBksy+sJ1uPbc4ZRYWhpqdq3zuGNjWgIzpFZ1RntwpTSptm3cmqAGrBfOpIqeKa+eK6ev/jeQ1h4cnBME8OjnyNJt1S9o5S2wnHrfcDPJYT523VOyvRXNFiBXqTzG4UC4hdzJT2n1eBUKrb7F9JCEDkTwthZnyP4m5EmEA8glc1/uN3YIy70P4sLf8qVXlXhAtcl39DsIasVMa/64BthUmkXggcT0SvjbKjs6Wc1n8ZB
- P0jxrXvI
- NI1WM+kd+TpTNTYWbSuOVvKtt+5l/Li155s228AoijUwBPEsi7+9L0arPaUtOSmSlF2qTKxXiO6FSk27HSETOaQNDdSx9jr0CmwgMSpylC3XTfUw938fvJZ3S7s66Hg6mVdCHJ82GNGhBUnDxQb+nhbRLjmwCpcGXDJ1ForHDiUuTVkfbh8xnGVkdmM1SqSqkygMFT9HGeRTWMh6J4gRQbKY5x/76F5v/VFRuNURcC9rPO3vNBwQyKKeJoGTYKr3xXcjdO4VuRGBeo2QE0WHDRU9F6HbjWT8GvL5nc60GDh/ghPlNxsG44C9rDfKwDxvZUa9/TEMteHDU6nwp2boDCFRRBcKLowdhs9O0ldLjDX8MAGu4pTfmxuaTNP1YMbg0lz5uPAgi74qxlW0JDmlYMGmfpzzOcOLIBPivOzF+vbrJBHcpzg24rPerG0xRN19WMW5NIxZ5L5wBgwu3BPZdV5FiROiL7LWsJg7a8zD/s/IH3W8qy7B8vFyq1M382RTblYQhCqhGizUv4MhZZgJR33tPefG2G04Fiy6B4fnN/+GZHpJCSEoVqBRy8wV8ORe9IiNxlUrLvco9IbrKeZnMnEIhTXDA9/V0hapaHBSzGzDKOf3oY5oedAQW8QundGqxK3G915TVZHVEZ5AK/qCIhx3GnPgNyzNbIkeDWP5MfG2mv/qhiZCi0OIgv9bFkQuzTWSi
+X-HE-Tag: 1796919381-366760
+X-HE-Meta: U2FsdGVkX1+wYORwZyTo7F6WBZCvsYT1L4uDxmatz8VoCiNtY/tVXfgXIke14///3O4881f+y+QC93/XnT0Ryn02GLW4yVqrNQ+QpRodbzoVHZ7cN1Fu7AMjetD3zG5uYfnqXHBhiNfAz/HPgc4GkXo4lEqfuGVjKSVGI6clGlul8b9fB2B9Pt+euy0wRzxxa0CThMOg5G7lSINA8C+5NmZlZDySxKTfk9OfCoXaHGfFG0I7g2k2YONMMBA581TEMm95N1P8ST8PxvqrNOPBYLsBnugWY9wHgvyZv/vJGea883fI/yQIrVOpqwJfhHnDA1/XOlrDBrBr87SWPiwhJfkZhc05FH6y5/d4NZaRLSNjmkEuHLXFOqLolnZU/VhWoQz2Dy+60t1IY/VRKS0zZmOdfaWolU/YPPzRRPpSBkx6OryvjxOmZrtGdJS2X/RR3VaRRTw23Ug8SXgkEGIUczLKdPp1o9XJKDmcXo7fUTgBNbMBmXc1ovn4CotLiOOkeJmu5EHoub14vID/iEvFweAz9esr+yOuBjs4MUrKxgxq9z6+MKS/F11wLW2r43vKoDbFhQNfqhz8fGnMxtbffI+sjlKRuj+xLsDzTIEQTwcIPLLc0irqsLgg5un42bAbmC3sg+ZAOGL/997UoHzKGZLe6lyzpuPuT6CadQHb6JwlSy2gYm1xoYZcKQiTde7SfynScXLC59QFKhgOWA+EhU7rk88nm/TLc9pVayThkQH2pyiymzxkmr+CAcpsd+zu83JxtFX0rjawz85SvRqId4j7n5Eks/KutFjMcD5qpyHHX7mmNhOm5WYsXjkDojQ7HmlyVQGm1Bz0El+eE3ENIO9d4UKaJ1+JdfGGaSAX2FSRtCD7bdOu48LBMSzum05sZ7yO20bZy+iK/I+OQ92JAk00gkj0gd7iGNt7zjpEfQLZr9G/Ac+fwAXAdVqHbmSINrgC6rwARzBX399FDBv
+ iMfbpMYv
+ TGQdJLpN9rnjJ1cAPqaL74ntNjL9LTw3jUa7lIKd0170E6kaV4iGwBE6bpObpGxaMdX9jfLpMKQNWm3THbrtQ4WSow3dKEoX3n/SFj32FHUWYJxOzHI9GyW4A+qKbvEbIyh9zMSX9Nidwp7qXch+GIbugJAyedEwPExKkOPaic4PgJ09KycY71w5W2jkYGe71dG3qK0T7KVv8RN815KjqWFnfBK0TkmWyTlrdL67gTwMSvlU1eq9l6Teo9xHPGr+ltR/fC5P3ZufcxN8dKJhM0IHUlQ1/Egdc7aIuH89FDMUCKQaFzi4hTIVZppeuvQ9mZY7jgm69GzrAqXevO7UUdCq1OKdlt62PEc85/6Shy+sAnDVw6NtS4lTk31TZInGJXym0r2ZSLTayOnUW+p2ybOl6NmutVDDLb0Vt7S82JU27pyE=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -123,24 +164,40 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi SJ,
+On 12/10/26 06:31, Nam Cao wrote:
+> This slightly changes the tracepoints' semantic. For instance, before, the
+> tracepoints are also triggered on erroneous faults; now they are only
+> triggered for successfully-resolved faults. But it is unlikely that anyone
+> cares about that.
 
-On Wed,  9 Dec 2026 18:13:40 -0800 SJ Park <sj@kernel.org> wrote:
+I *really* care about these.
 
-[...]
-> But DAMON show some access after the program access >=2GiB memory?
+This means that if the architecture code screws up, we can't see it on
+traces any more. Things like errata handling, spurious faults, or wild
+user accesses no longer get caught by tracing.
 
-Yes.  With THP, 2, 4 and 8 GiB of hot memory give 18, 17 and 18 out
-of 20, while 1 GiB gives 0/20.  The cut matches the STLB reach of
-this CPU (1024 x 2 MiB = 2 GiB), and masim stairs keeps only ~10 MB
-hot at a time.
+To me, an an architecture maintainer, that's basically all the good
+stuff. It's exactly what I need tracing *for*. I need tracing as close
+as possible to the hardware event delivery.
 
-[...]
-> I'm planning to try both when I get some time later.
+I can't tell you how many times I've used this mechanism and the
+*current* (before this patch) tracepoint placement to find and fix
+things. I guess we can go back and add a new tracepoint to replace the
+old one of this goes in.
 
-I saw DAMON_PREP_SET_FLUSH_PGIDLE in your damon/next tree, still
-without an implementation.  Could I work on it, starting with vaddr?
+I applaud moving things in to common code. The intent here is great. But
+the implementation and impact makes me sad. IMNHO, this is a sign that
+there is too much arch-specific code between hardware event delivery and
+the core mm code.
 
-Thanks,
-Guilherme
+The current structure is backwards:
+
+	#PF => arch_page_fault() => handle_mm_fault()
+
+It needs to be:
+
+	#PF => handle_mm_fault() => arch_page_fault_bits()
+
+Or at least a _very_ thin arch-specific wrapper that gets to
+handle_mm_fault() as quickly as possible.
 
