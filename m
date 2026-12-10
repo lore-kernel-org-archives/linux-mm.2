@@ -1,126 +1,138 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B7240606A31A
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 10:00:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E10CC606A329
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 10:00:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QDsJwtId
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Vq+KsfIv
 Received: by kanga.kvack.org (Postfix)
-	id D8C496B076E; Thu, 10 Dec 2026 05:00:39 -0500 (EST)
+	id 097E56B076F; Thu, 10 Dec 2026 05:00:54 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D3D2D6B076F; Thu, 10 Dec 2026 05:00:39 -0500 (EST)
+	id 06CA46B0771; Thu, 10 Dec 2026 05:00:54 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C52D36B0770; Thu, 10 Dec 2026 05:00:39 -0500 (EST)
+	id EC3DB6B0772; Thu, 10 Dec 2026 05:00:53 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 96A8A6B076E
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 05:00:39 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id C8EED8068A
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 10:00:38 +0000 (UTC)
-X-FDA: 85527628956.12.FB38FE8
-Received: from mail-pg1-f176.google.com (mail-pg1-f176.google.com [209.85.215.176])
-	by imf14.hostedemail.com (Postfix) with ESMTP id D8711100013
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 10:00:36 +0000 (UTC)
-Authentication-Results: imf14.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=QDsJwtId;
-	spf=pass (imf14.hostedemail.com: domain of zirajs7@gmail.com designates 209.85.215.176 as permitted sender) smtp.mailfrom=zirajs7@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 835546B076F
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 05:00:53 -0500 (EST)
+Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 0AC011C3EA2
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 10:00:53 +0000 (UTC)
+X-FDA: 85527629586.15.E10CAF0
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	by imf20.hostedemail.com (Postfix) with ESMTP id 5393D1C000D
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 10:00:50 +0000 (UTC)
+Authentication-Results: imf20.hostedemail.com;
+	dkim=pass header.d=redhat.com header.s=mimecast20190719 header.b=Vq+KsfIv;
+	dmarc=pass (policy=quarantine) header.from=redhat.com;
+	spf=pass (imf20.hostedemail.com: domain of mpilaniy@redhat.com designates 170.10.129.124 as permitted sender) smtp.mailfrom=mpilaniy@redhat.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796896837;
-	b=Jm+PJV301q7OQ5m0sjuCcg0Rlewa7o+okPCWvmMQxznVFIgNi1F4105Y5oL6QggHjH807S
-	jas/7VMIKaq2WB+MLdjeJrOTamo7RdqaYCxjBvnyMhGnOnyk8VAnqzGaOFtj7yrQohrngQ
-	rKhmtPSUjY5nCqo7pWloKYRo3EmnZZI=
+	t=1796896850;
+	b=dDptmepn2EMO8bCkUc4EdkkmbwQUtJWXL0Uo/OVWPnVaU2cBz8kDeidt4KedbNqqQefVnv
+	kq/KSViKnzm7hZeMSvuWaDWxP07eZqe+dq+d7VMFzHNfqewPMXnFtp6ZNkXt3Q1WgAcipg
+	nkv6lzKRlfiLZ/2AgNzgwIzHV8Hfd8w=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796896837;
+	s=arc-20220608; t=1796896850;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=LaEhiWeuG1dL8c58J6/9OPjU8Q1o1htvQJvTyjigbSg=;
-	b=K8IhGxYayKUokKFlAYk5RE+tyiIaV4UYc9EqSd+riFucbOZxY6NsXCcXpoEYztrwrn/lWF
-	eptdwN9ZT8/SPJ/GbS0DxLPWHyzBbxafqZHVry9tZWsltx9Kk30IRNmMIPbCq9lHBYs7AT
-	dKTqCDn/C6XyUU7Bx5O/UtA/lN6mAgw=
+	bh=DsnNTx80WnjaCwhUV2U2aTcbR/THqJjOkjyN/92F6QM=;
+	b=ma0/VLVgb8ER48dBGmfXXT0SPamxrZ9sr/ZM3mJTZIi+OskL430izJbvV3cBv5kxKykYZQ
+	E4Z4liYRr9R4Y+hcTCCEjq8u7SP6/fdfpjy0JlYCLaRW2OQpHvop2MuxGBlLL2kPKKo2Cu
+	Is6Qh1XyGp5vmv6ppMDbFFa0vy82O+8=
 ARC-Authentication-Results: i=1;
-	imf14.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=QDsJwtId;
-	spf=pass (imf14.hostedemail.com: domain of zirajs7@gmail.com designates 209.85.215.176 as permitted sender) smtp.mailfrom=zirajs7@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
-Received: by mail-pg1-f176.google.com with SMTP id 41be03b00d2f7-ce13249fff8so406135a12.0
-        for <linux-mm@kvack.org>; Thu, 10 Dec 2026 02:00:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796896836; x=1797501636; darn=kvack.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LaEhiWeuG1dL8c58J6/9OPjU8Q1o1htvQJvTyjigbSg=;
-        b=QDsJwtIdgZ3rU5DzkDGNl9rnBVnEkoTutAZiWkNvuyy7RJNZ84qzP0B5/vDLtRN1Ur
-         kmeAUYFFmn/8Hgs0podpeDgDh1FXyPf9G1aOt2Nx5/1GqKiMXj80GJrR+Y2D+HtluS5T
-         5fCpWpUuqmpW4myzyNGAhjxU5aVDBnGJvTZh+ypojbBX7f5u2qmY/740mYOpdxZ5r1gV
-         sI5m4G/KAmNxr+ebTwG6C503PzRa7UVRB4d27vDzoH4hvJZpqAtjUnjBpI/waKIH6yzt
-         vfhSkwo6seRFeyAFLPwmSomE3EZlrZ54ekhxNHmTrLi7xzJhgbL9ZOlLC13x920RbgWm
-         AGRA==
+	imf20.hostedemail.com;
+	dkim=pass header.d=redhat.com header.s=mimecast20190719 header.b=Vq+KsfIv;
+	dmarc=pass (policy=quarantine) header.from=redhat.com;
+	spf=pass (imf20.hostedemail.com: domain of mpilaniy@redhat.com designates 170.10.129.124 as permitted sender) smtp.mailfrom=mpilaniy@redhat.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796896849;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=DsnNTx80WnjaCwhUV2U2aTcbR/THqJjOkjyN/92F6QM=;
+	b=Vq+KsfIvujltdyP3JxFOLjBNpp19fpZ1Yij+nSEmmlZxVLYIL9/lof3Jz/N4BgxoZ/13/e
+	ymYmkOHaAGnYsWBTY0YR+wF1vMMOzlJoD/YMahT+JdoU3MmxgONz3lhQTYU81wDpfsHgca
+	N+1mY8aeGUQPIUCXAmur+fGfGnCFG8s=
+X-MC-Rep: binary re single
+Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com
+ [209.85.216.69]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-315-dDGe3mXWMYuGsiDE7D1YqQ-1; Thu, 10 Dec 2026 10:00:47 +0000
+X-MC-Unique: dDGe3mXWMYuGsiDE7D1YqQ-1
+X-Mimecast-MFC-AGG-ID: dDGe3mXWMYuGsiDE7D1YqQ_1796896847
+Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b44bcdb096so560181a91.2
+        for <linux-mm@kvack.org>; Thu, 10 Dec 2026 02:00:47 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796896836; x=1797501636;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=LaEhiWeuG1dL8c58J6/9OPjU8Q1o1htvQJvTyjigbSg=;
-        b=1vLI5ZcizpFBUexDN4oT8o7qLP/TGBxra7VioKv0WFRnhLcBUqAEF/9QfkXNMcXFH4
-         8euQ7fabEJBOtOGD13Tl7gA4KcYKPqPs1OOcX5tr2GbsoCrZBDB2saoqqmE86qnlgCXW
-         7d9XSBPYmNMXwMDR/YGFwAZN87I4gVxzksaW4TpaKLYWkvDG/in6faJt1FZaIj+LWFTn
-         uRcMXFqvnqoh+e5Pi+LNf8eMXCOOuv1sP5SdGCEXMPzRzPuq9p1M3d9o5vC6l7PcdYvH
-         QL0nzqaeCKKga7JuDAMpMfHCxN3iTL7vN/0nSNYRVGOhCis5/eJ7ofiP2xZR+5htGsCu
-         PV2A==
-X-Forwarded-Encrypted: i=1; AL+hErGE2Z51qHfh47IFRqCel9mLTCMU7tHJ0Al2OIdwqS79suzVMAm2J4dZ5ROjjjbXwFZyESjPR4xiWA==@kvack.org
-X-Gm-Message-State: APuU4Z94zTl2r5JUtuSfmV7zclHkTls6EJAO6aCh7/P2eapfC8bvbmXS
-	PFBfuaaVqZS3WUUHKTWWyYOsoZ7kJqquBlCfR8GOIQs/5aTXwIBBuYMv
-X-Gm-Gg: AZFdTZdZNXrHqal30jNd0fWZLed0hGzNc06DXcKuxmzG+No8ZPWg+mSpUkveJb/awHp
-	3rwNJOmyXI1gtILC2UtTnklb/E7A7w9gk6C1aU0jTI7i7RH+M9kG77c7VOwjWVvsvd3GmQIsybH
-	mZhSSHaTMaC5KXB8rgnoTWU3sMzWidhC408OGQqlqxDGud8t196Ld1dIFAjekl8kytL9xnCTPHT
-	WD5h1kUDliRvGjjZFcLugzj+r19z9aERhEwjAzgKjnKx/Arqbq+uOxUY1YnAOOEggSJwWCYmY6t
-	QKWPTXFUoYWdinZ7tNgyNVcmdHTxX0n51pELl5tX8bxfez+vAVAWgBcymdCyX+rSIKLmr/Pq7ui
-	IW9jA3j3wjYNGCLzIlOrslYb07SW5qckjZJVEFerhUlwrvwb4O4biUSMBExdYSzVTZKib0o8nvA
-	YHlOzAYmX8yeKMZgyWiuj/4fPnh2twBivUesrWI4N6PzMMJInKwUA1rzYxbsLI89mtsVZUAtu2u
-	gWwzBcH3gE2m+xIYI+uMcqVFugxOz2vttBUxngC+WmYTuYFhSRXRBp5enxt7Y+zqtiUz7x84mem
-	H3EFt64mwjrTBJO4O/+ec3eMVwo=
-X-Received: by 2002:a05:6a20:e212:b0:3e1:4fbc:5ce9 with SMTP id adf61e73a8af0-41db0bdc328mr1772365637.20.1796896835361;
-        Thu, 10 Dec 2026 02:00:35 -0800 (PST)
-Received: from srsys-zirajs ([147.46.174.210])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce17473fde5sm3237593a12.21.2026.12.10.02.00.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 02:00:34 -0800 (PST)
-Date: Thu, 10 Dec 2026 19:00:30 +0900
-From: Junseo Lim <zirajs7@gmail.com>
-To: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
-Cc: Hao Li <hao.li@linux.dev>, Harry Yoo <harry@kernel.org>, 
-	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] mm/slub: cap the number of sheaves in each barn
-Message-ID: <axpzbZbUEWCRCXq1@srsys-zirajs>
-References: <20261208140254.6380-1-zirajs7@gmail.com>
- <axggXZKGbHx-nUXi@thinkstation>
- <axjpX7iENU4Dx_6K@srsys-zirajs>
- <axoo1mM5wfP4HA31@fedora>
- <d9c6e399-1ab8-47cd-9a43-c7894b1b490c@kernel.org>
+        d=1e100.net; s=20260707; t=1796896846; x=1797501646;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=DsnNTx80WnjaCwhUV2U2aTcbR/THqJjOkjyN/92F6QM=;
+        b=Q/La6WukRzjJ9o0lvb8A4qTpgl/+N7YIZm90S0rL70jAkTiQ4eEvfomMhcRGNiLcGK
+         l8pobYA7ZYKY5xGrrPOJo4ZVOs7vvqnwSMYfyqIAOvUbRIFzz1yalUFfWq8Fe1QlMqZJ
+         T/743o1CMyWVLrR0eBVbDP3jCSVREb2OwfV9TBjRhoIRhNY0x7hY5OYB6ookBLtG0j54
+         YT0XitjysIohwE7vI6bAqSRnjE8eAMMQBT6kVNtAvYCGUn4HtJsF8hwZex0RYD3viv+G
+         ig1zlOgZ7vYuXg8L4PTNcE8l6MDFPgh2M2DbXYmPOjvW8+nv7yKusDN22jjaE9mNEo4+
+         NPuA==
+X-Forwarded-Encrypted: i=1; AL+hErECcQBovl0thX1COjOy4DWhGVK45PVkc4K4W2fVtA/2QVlJoRN6Ja4y3WvYvMtFNehcaeWiWxdZyQ==@kvack.org
+X-Gm-Message-State: AB4q+uHIlN4SA8/4DPyALUzm0IPuGex33pDa1AO1DJz8DM6GnYPWhCEs
+	4jL1xW8nPFsWhxYcm82akrBwGRXvWH5mXtJ0cxK35sXW/2/3ioa2r9OSD4BzwKbwJ7anjVSlFLP
+	p/6st0oWM+Blk/6aqOSqe2FyZ5fG/vz2YDcFdD5OAm9yO+oOYm2qa
+X-Gm-Gg: AZFdTZcrd8Rd4ZoRUbOkCDji2SgTl1epzFERmH4X/P5sDSoQ3Tv/HOFnJLT7KNxNd/u
+	EfT/EbilsDBoisfnFKet+eysmGvhO4HhvIGvyvmE2O3TDSbVFUKxIbS7lT+VdyvlRoGvgzwdDLv
+	ZnMPZsWfbx/RP36eUndsY029adCqfcKZucWDcKugEaGb7Keq3wfKv+Gstm14R+/uIOu71oGFQVl
+	zsNX9PeRBYY9btMTLJez3YuM+GzKs0fSyS6mZ/uzpB1WwGn21m8RM5yX1S9Hpcm7C7oPx6jgtNH
+	HqS0zxqdHT8YPHZ6OjUu5qEiLLFOmWasfyMk37yZLXsOWVG2dBbKeDBjicaBFXGFfrhYdCJmY98
+	kGOdAzBbZDUXUlbt/8fnQlDxD8fDrL3Irk3cW66ljpmQxxiJuJNhpgrrszVQmViyVg8cr
+X-Received: by 2002:a17:90b:4ad1:b0:3ac:9772:8da3 with SMTP id 98e67ed59e1d1-3b86f32deaemr5942674a91.31.1796896846481;
+        Thu, 10 Dec 2026 02:00:46 -0800 (PST)
+X-Received: by 2002:a17:90b:4ad1:b0:3ac:9772:8da3 with SMTP id 98e67ed59e1d1-3b86f32deaemr5942645a91.31.1796896845955;
+        Thu, 10 Dec 2026 02:00:45 -0800 (PST)
+Received: from [10.76.99.122] ([115.110.236.142])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e4fc86859esm3527151b3a.48.2026.12.10.02.00.41
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 02:00:45 -0800 (PST)
+Message-ID: <6ec93cc3-c6a0-42b1-9e01-23526ee7e13a@redhat.com>
+Date: Thu, 10 Dec 2026 15:30:39 +0530
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <d9c6e399-1ab8-47cd-9a43-c7894b1b490c@kernel.org>
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: D8711100013
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] mm/memtest: don't overwrite KHO preserved memory
+To: Chris Down <chris@chrisdown.name>
+Cc: Jonathan Corbet <corbet@lwn.net>, Mike Rapoport <rppt@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, linux-doc@vger.kernel.org, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org, Pratyush Yadav <pratyush@kernel.org>,
+ Pasha Tatashin <pasha.tatashin@soleen.com>, kexec@lists.infradead.org,
+ kernel-team@meta.com
+References: <c703bd46244910a2af6dda58277c4bb101204103.1796785170.git.chris@chrisdown.name>
+ <17071821-3202-4010-9e69-11786b35192e@redhat.com>
+ <axmSHD658nhKrC8r@chrisdown.name>
+From: Mukesh Pilaniya <mpilaniy@redhat.com>
+In-Reply-To: <axmSHD658nhKrC8r@chrisdown.name>
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: ceyFmZEPYMoj0EDOb8yAnAA9B5dFJrBXvh4Kxe-7es4_1796896847
+X-Mimecast-Originator: redhat.com
+Content-Language: en-US
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Stat-Signature: z86m6qez6p9r4f64hfoq7eq7eo5w38ie
-X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1796896836-526952
-X-HE-Meta: U2FsdGVkX1/RYVT3E8UU9y9+WCJPmw+BeLqkai1Vz65KMDXapnY/UB6ebIk0XUx0dvNEQZG2V7k/N8r3Q+7LyoIP3VJ6tSDm3ek8cpwwlNubQw/Af9qUJyb0sA0UbdiFthuFXXg71+HHiwvVEv1wIKg6BETX66wAAidJTYesjdvg6m2db7q27KQbHrJOh5NO0OW7RAqEzvh64JNofhu1VxSZ/+MskUi8IH49PuGnMohoqEbRCYWqbcMQ3LitQryFthrRZ1ZE+/c0giZgckv0SR6TrFZvM5o+gfwCht1JbYps/8zsDs+mFcd9ZnCYlGHtz4GrGZtQ9QcP0oqVPHDF8svdj2mxUnehSHWJob1oFuuJ4Zvh7cW4YeYvz5iN+cZzLnNSxiQv4wjWrBxJV+oneCBNLLvqnXPOQ2MIZC5bSpWu1ep8DDlLR7OM0qp7BETQzLtu620/n/d/Tpxyb9qE2wN5fgFxsjIStUW2VhsSRtjYBL+AqYn6gtoALD26PKtRtCl5MpMWN8OxLLo42v4CFutQtIhryv00RZT+Xn5CIy7VuLu7Ng+sKVKYST5vTIiRKgnD73NisYIQpfEK8ihtp5fR1NmcIC6qV40gD9jEFmMG70Hathqdwrpi10VzmhHb+iSByQB65DJBomrTPl6gIOSYul+MLD3JNGMlug2A6xGezpNrOJWb7gVVNLAw3gB96mH707eZUwQSFkaFPu30puX8t8MhvBk/MUKc27VTTTf5rlki0IkHfNUahx+QJS2/vZyuok5Cm3EpQJdp6Rj+QjDaxpHWMVz383KImzlbM/0Mw4C+vgdfpEqTjpXhH+ogFiGC+ZytB8SRK9hYNJTFg2En3WUXIrKwSearMDZT3a2c+qNv6awHE5rT8RXcvzY7B6LrFNUf7QuqniCaIwM8+R1fgsaLhiWf4TvH+Trmx0xGS40nPdNvJewCbGqjzhWFpbaOz00MrwScXZAgJ2B
- MNfJQnb6
- 8/avykxzYypLLtC4JuLiJ4/s8UHlApb5eF+eX9Zqsw3iQsFkIrBqYg0ZrMz+VOToXbmqinje6UI8wYHnNyzEJakwPS8HbIAktecGDZpZC7Md8VbmqmjM1E3vgPKvm8xnofihDbJoM4dwAEik08Wgeb59ntzu3kHgmruuGzPJ0EGyFxOc8HHweebewUdY03Ai0sKSOPK6kw3MvTIjvKmuGigqD38+Y7x2aZRGexui53DaMP5nQLpL8YMuensQT09txBRSYtHaBZ4iurfl0RmiZNAANNqc1eauOVuhb9PfzSjIdSzgKiGEOkMojf3MibJ7Cf9CY95MYB+MH92er9V1pjr61XUt3tPw390LAn1vb9FNEcBLqz42OteuZBeQag9lGeQPoDh+fqXYR/Aide+LxPCai/OogFBXm02o3VWRKZrAGU3DMyGNWiJVDu48z4vwN6Cr+QEeNZ63L9Ag/IFeY1ftZ6UXsDkkYv3rEcFfBjrMqPP9ccttS1Vv7B3xcmev6p+B3MPD3TOh6i/1oBqABAQHydH/iceYDOiBUT7m4YayulfiOd/t/W8OOziIS/1kgfgiSW0y8QW9zFK/IRjFI0c2kd6MgY8HGA7kQbx3eOhHwLezObv0nlJ0wb99nFZBYleOpfljqrW4U6gv7tc7WO3VSzGuj3mZGW3X2F9Wb7QJkZKI=
+X-Rspamd-Queue-Id: 5393D1C000D
+X-Stat-Signature: z4gtzzhamxyozganfbbxn9hqr5d1bjq8
+X-Spam-Status: No, score=-13.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796896850-213825
+X-HE-Meta: U2FsdGVkX1+78Hao1H0e8LnJpOWrutXyDvrfvGoiB8PeaggGqfExIPswK2hMfhAneejyAtv0++c2VudWG/pLjKGGNzfX34O29YuObErgc6ckiwnHwhPHden2pSEiz0T2OcdRS70xfc4KovwUy36R99WVLuZiSi8MCHwDTR21cxqkyKRqq7BPjY2DXSGMl6NLJJctYZkr35CWigXFelvCAzwlOClvFRRWJ/7ZyOc5u5fOpsyx+/aMkwOj4DxN26sQ05rmbqQKqAlPSCi25tQJ3Ksk3EmuwkIeQvntC2sYtyu3m1gLSU8t0CkW4fBRe8270HefEi0y/rvVFp5rOMLbNm6m/4E2rKfSavcHd/462ki45h2K0XvTNUFSJu4TwgS+6kEMV1bwaDfbMDqvNOBtxAv60O8nAByyIKbttvEYHCuMtVPPI+M/yYEhB+tW90anZAAWfwYqfejYpLCSp4RYVjLjjBftGQQebJkR+uA+8+YYvaSZ2HdTWNzEqOqxJhTBnYhMns4zm4SiJF/RuNMBBLM9yyTOchCALqPuMLOLDKq6SsSdC272yUuc0n0VA7rUloo5c9y6S2iVf3RUlSnI1N1W4w0PXUxVf3aK0bt0JWmbrOgzmj76Y66m0TYD+eS7wtDRCvPZxrNDvB/YIvpQLQebzAH/KNEKN5efiT9WFe+/YwFNFdsiiytW5mPzptNOAyMm+hnv73Hm30ys+IOUinW3FhyZf+zprgobJERFjE7T8rLSVOCYpVnZVjbl+sWL7wfv9ImkfS22ssqbCKQMCX1iMzX+AeI6aXE4mHaShbQlYutQKr4jBnwKSdexChxTDYhE1WT/WPLJ8odqdODcNoUQG8jym0vV13gWYkd9gC5pTrFxcLHJ+WuoMrw7wY4+nG5XvoQrHBE5Mjm7adWYtBxxO9e3bnwCCm7MmSAIi+YRNaMMXqHzGb/bwJ0UCYIYiNrxcOcUUD1d+ujO9C/
+ I37hBCcZ
+ h7R+I9TozXRIaXfglgyqb5KIkryG6veN3IaGi+VuRO0leTcSdE+OKhci3JC1N2pb9aykopcx1mGLw35t2sjw5gx1BLfrSHpWHhnAE3Wob9WGOPjbKPx+JOb9CcwICXaa2lcCGGhD4G+lCg863KDGy06VjqGveMSH7Zw2cd8YP0OjOaEUYpVFoau1J2zW95S9o008a+mMQ0lbx9EyLNAHfRdZGHTSpWIu+glkgd67o1HSml5msHP7bkmOsVd3xRo5aZtM4ggqcoZHFGpBT80Lge4ld6uODd78P22gKd2hsl383jupAv4h9zjOn1tMnNdIW/TsB/o1f5ql3IOSCbhQOBT0Srm3L3zMCCnF1xmqwCT5zr4xcXskjLY2uKQVbrVfJzNlS4oYjv0Km/Espa3ZhV5CWL+GEVAt6NlH0v6138S58FzyfRLovlGcnt7gaQ/ZLOQj/PzQKgJMMu38aNd1VWirMgpNogphXolQWbRnxrV+Nn4/wr0cIYycQPOhdssQDjV6IQRjXqPl9Z1CaQJFkdHsa/8M3w07frlJEQkr7r7WCHbvsA/COz6OXEehBNo5yZpn2Yyal/3EExgykNJS43CuP5WelD5hcv16+0XZPdoABfr/pvwkGq5UCk26bKYlR4vYDUXASDkGBBlrVRY7UV5MrUqI7inbSV/T4//HgkmeBZkUqF7c3DRXDPKxwxRCiNW5O+NGg8D1ELf8=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -129,94 +141,47 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 10, 2026 at 10:03:11AM +0100, Vlastimil Babka (SUSE) wrote:
-> On 12/10/26 05:36, Hao Li wrote:
-> > On Wed, Dec 09, 2026 at 02:40:18PM +0900, Junseo Lim wrote:
-> >> On Tue, Dec 08, 2026 at 04:00:16PM +0000, Harry Yoo wrote:
-> > 
-> > [...]
-> >> 
-> >> > IMHO it's enough for barn_put_full/empty_sheaf() to handle this by
-> >> > racily reading nr_empty/nr_full to solve the problem (just like what
-> >> > rcu_free_sheaf() does now) or am I missing something?
-> >> > 
-> >> 
-> >> The problem is that the task can be preempted/migrated after the check,
-> >> and other CPUs can pass the same check concurrently.
-> > 
-> > Maybe we could add a MAX_FULL_SHEAVES check inside the critical section of
-> > barn_put_full_sheaf to keep the full sheaves within the limit. That seems like
-> > a simple way to limit the full sheaves.
+Hi Chris,
+
+On 09/12/26 11:08 pm, Chris Down wrote:
+> Hi Mukesh,
 > 
-> I'd try some approach where we allow full/empty sheaves go over its limit
-> due to a rare race, but check and enforce if they are over twice that limit,
-> so that we prevent the adversary workloads, but not pessimize everything
-> unnecessarily in advance.
-
-I agree with retaining the existing limits as the normal thresholds
-while enforcing a higher ceiling. From what I’ve tested, an adversarial
-userspace workload can control the timing of competing tasks precisely
-enough to trigger this race repeatedly. A hard cap therefore seems the
-most concrete way to prevent the barn from growing beyond the intended
-ceiling. In v1, I capped the total, including the partial sheaf, at 20.
-Would you prefer separate hard ceilings of 20 for nr_full and nr_empty
-instead?
-
- 
-> > (There is still a corner case though. For example, if the barn happens to be
-> > empty, one CPU might end up adding a full sheaf via
-> > __pcs_replace_empty_main->barn_put_full_sheaf due to contention, and another
-> > CPU could immediately replace the full sheaf with a empty sheaf via
-> > barn_replace_empty_sheaf. That would increase the empty sheaf count by one and
-> > leave the full list empty again. If a lot of these sequences happen in
-> > parallel, the empty sheaves could go over the limit with no hard upper bound,
-> > even though the number of full sheaves stays within the limit.)
-> > 
-> > I feel like empty sheaves have very little memory overhead, so maybe letting
-> > them go over the limit would be more flexible?
+> Mukesh Pilaniya writes:
+>> The panic quoted in the changelog is a latent NULL deref in KHO's
+>> error path, not a direct memtest fault. kho_memory_init_early() leaves
+>> kho_bootmem == NULL while kho_bootmem_cnt is non-zero on its err path;
+>> free_area_init() then calls kho_bootmem_overlap(), which dereferences
+>> kho_bootmem[i].
 > 
-> Maybe we could wait if somebody manages to reproduce this scenario.
+> Yes, you're right that the panic itself comes from the error path. That's
+> fixed by patch 2 of my "kho: handle failures to reserve preserved memory"
+> series [0], which sets kho_bootmem before anything in
+> kho_memory_init_early() can fail.
+I hadn't checked your other patch at the time. Feel free to use
+Reviewed-by: Mukesh Pilaniya <mpilaniy@redhat.com>
 
-I tested a variant with the following full-side checks:
+> 
+>> So, clearing kho_bootmem_cnt in the KHO error path is the right fix. A
+>> NULL check in kho_bootmem_overlap() alone is not enough because it
+>> leaves a stale count behind.
+> 
+> I still don't think that's enough :-) By the time kho_memory_init_early()
+> runs, memtest has already overwritten the memory the previous kernel
+> preserved, including the handover FDT. So we should still make them not
+> selectable together, especially given that memtest= may be carried over
+> from the previous cmdline innocently.
+> 
+> So unless you have any objections, I think this should still go out, just
+> without the NULL dereference in the commit message, if that sounds good?
+> 
+> Thanks!
+> 
+> Chris
+> 
+> [0]: https://lore.kernel.org/r/3984142382337d767194263a4e23ad15c8814a81.1796530230.git.chris@chrisdown.name
 
-(I added the check in barn_replace_full_sheaf() too, since it can add a
-full sheaf and its earlier check may be stale by the time it takes the
-lock.)
-
--static void barn_put_full_sheaf(struct node_barn *barn, struct slab_sheaf *sheaf)
-+static bool barn_put_full_sheaf(struct node_barn *barn, struct slab_sheaf *sheaf)
- {
-        unsigned long flags;
- 
-        spin_lock_irqsave(&barn->lock, flags);
-+       if (barn->nr_full >= MAX_FULL_SHEAVES) {
-+               spin_unlock_irqrestore(&barn->lock, flags);
-+               return false;
-+       }
- 
-        list_add(&sheaf->barn_list, &barn->sheaves_full);
-        barn->nr_full++;
- 
-        spin_unlock_irqrestore(&barn->lock, flags);
-+       return true;
- }
-
-@@ -3309,7 +3314,9 @@ barn_replace_full_sheaf(struct node_barn *barn, struct slab_sheaf *full,
-        else if (!spin_trylock_irqsave(&barn->lock, flags))
-                return ERR_PTR(-EBUSY);
- 
--       if (likely(barn->nr_empty)) {
-+       if (barn->nr_full >= MAX_FULL_SHEAVES) {
-+               empty = ERR_PTR(-E2BIG);
-+       } else if (likely(barn->nr_empty)) {
-
-The same adversarial workload still brought the barn total to 40–50
-sheaves (maximum 68). That was lower than before (for some cache
-combinations, the overshoot fell to just six sheaves), but still allowed
-excessive allocation. barn_put_empty_sheaf() was unchanged in this test.
-
-If we rely on a racy read on either side (putting full or empty), the
-same workload may still cause the barn to exceed the higher ceiling. I
-believe the patch should ensure that this ceiling cannot be exceeded.
+-- 
+Regards,
+Mukesh Pilaniya
 
 
