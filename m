@@ -1,102 +1,123 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 33095606A33B
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 18:14:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C04E7606A33A
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 18:16:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VVZ2jmPo
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=byRKf3vM
 Received: by kanga.kvack.org (Postfix)
-	id 317CC6B0919; Thu, 10 Dec 2026 13:14:39 -0500 (EST)
+	id 42CF86B0844; Thu, 10 Dec 2026 13:16:21 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 2C6CD6B091B; Thu, 10 Dec 2026 13:14:39 -0500 (EST)
+	id 3DD126B0846; Thu, 10 Dec 2026 13:16:21 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 1B6616B091C; Thu, 10 Dec 2026 13:14:39 -0500 (EST)
+	id 2CAFB6B0848; Thu, 10 Dec 2026 13:16:21 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id ABC276B0919
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 13:14:38 -0500 (EST)
-Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 931CB407CE
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 18:14:37 +0000 (UTC)
-X-FDA: 85528873794.09.BB92681
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf14.hostedemail.com (Postfix) with ESMTP id B60C6100010
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 18:14:35 +0000 (UTC)
-Authentication-Results: imf14.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=VVZ2jmPo;
-	spf=pass (imf14.hostedemail.com: domain of yosry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=yosry@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 064126B0844
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 13:16:20 -0500 (EST)
+Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 1A65B8082F
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 18:16:20 +0000 (UTC)
+X-FDA: 85528878120.28.87820EF
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf15.hostedemail.com (Postfix) with ESMTP id 6F566A0013
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 18:16:18 +0000 (UTC)
+Authentication-Results: imf15.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=byRKf3vM;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf15.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796926475;
-	b=lOf1LlnHh/hsnBCi5Oh0XYmTAki2M0AsjTeyaXz0IClwN3aEvoaTBPJxrn7MGutQYrqROU
-	be6TUruA/9mv0N3AgpwJnCg0ce5VrdgqRkmIXuViab3MkTVVIKqx/5yO8e+7XPWQ/SqLcA
-	UCtudALNn+i6lI4gbLEQFUbhnpLkEzM=
+	t=1796926578;
+	b=4/nksZ1pXuCwePJHcc9Yn34PMcQpByL8snOk91LFPmWh5Stp/A3mF+AzgAOx8/pdlKHbnO
+	/vaIcScoNXvRs2D/M0nLJkj8CRED1HiR6DztHDqCnZ4VKwqWvKie69xKOfp34IZRLQ4HOd
+	tA2vcpq868PmEqGDI6Kg9VKN5nY6zWY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796926475;
+	s=arc-20220608; t=1796926578;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=N3qHbbe34cxlObSOO+XMYu4g39gh4yxr2czXMYb19f4=;
-	b=UvOoPZWSTB6/Vp55T5/fsevhKLvg8vkL82jMlTbxuHEZsjS9gbJk30eHOvQ6GpHAGt4wuE
-	3s3OPVBBP/A0Lh3yqFVfpPMBKSRCZbMGApfxBQ2E3S3wKct/bIcsqqvk5+s0ufddn2036e
-	+TyaCks69h/9TMt0SCzvy9yd8y1IbLU=
+	bh=n0fW9JMrGUEgAw42Wn7bKjf9V51hjfC86Ly9fFWVswc=;
+	b=zCytiBrHA7eZ+DE+8i1lz7PeO1/N/49Y/Ask9KNK+Y6yJ/nSsnShImiH1RK0IJw6tV8s/q
+	0Vk2SRLNNdgGBx28Ppg0MnekRdxDrVk6ks3tN/EmOyhB0uq2x6+kzrprrCfG9WjaTmsOn0
+	o1otovtsUJ1bs+HyWwDg+JiPTN2T5BQ=
 ARC-Authentication-Results: i=1;
-	imf14.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=VVZ2jmPo;
-	spf=pass (imf14.hostedemail.com: domain of yosry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=yosry@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf15.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=byRKf3vM;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf15.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 39EAD6125F
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 18:14:35 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E51841F00A11
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 18:14:34 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 955D541FD4;
+	Thu, 10 Dec 2026 18:16:17 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B5591F0092B;
+	Thu, 10 Dec 2026 18:15:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796926474;
-	bh=N3qHbbe34cxlObSOO+XMYu4g39gh4yxr2czXMYb19f4=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=VVZ2jmPoilw+Ul0DlcG4mMqSvGNaB8mxRMKK3+3xShwa/OvGI+l4Hj1XPJ8PY9juv
-	 OmquwRtg5sxtzcqzoVKedmLQXtvPGDAXFlZ0ALR0a79RTgMHBSf+7r3T89Bwmr+ARi
-	 Jih4LEH94vLBgnsKXMZmOwPnratLx/feUAUVh0tn8rF5jUE4tmqkQZC4O+L4mTFCOX
-	 a1CAlMy0avedh8snykaNhJ+sdbomWX2Zcl8PxT9KDetu2y3++JpDxHG9MlKAf33Nw7
-	 YNPuJ8aSS9NORaAgKkswnN0A7PvgVFEuotTITTdiZrGt9LvIx1lbJ12p0PyfckwTn8
-	 7izfrIItqWV1A==
-Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c4d28f75d62so20321966b.0
-        for <linux-mm@kvack.org>; Thu, 10 Dec 2026 10:14:34 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGKwR1ZDvAA9snm+Fu5v6/XDhd1eQPqNzl+8PLVoSjiaJDgx0QYWLwBDhEFNdxHds98IgJot/TmwA==@kvack.org
-X-Gm-Message-State: AB4q+uE8rG4uwKTk7cZIiaP+9YqTtxaPwTdaUJaoj03/MsP03yON5fPo
-	E2ebEgRhNpA0Bq7ZvO9mKLiOEO3X0jpB+9gFLefBV/KFQOaJpdV+JFo0kYNphec8jj1Y4xNdyex
-	chiDiKsDxpJ9aR1VZ92mT/xeckaTIYeI=
-X-Received: by 2002:a17:906:7314:b0:c55:4874:e8ea with SMTP id
- a640c23a62f3a-c55d119ba2cmr2058966b.46.1796926473856; Thu, 10 Dec 2026
- 10:14:33 -0800 (PST)
+	s=k20260515; t=1796926577;
+	bh=n0fW9JMrGUEgAw42Wn7bKjf9V51hjfC86Ly9fFWVswc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=byRKf3vMSqbmhPUdfqCNIhehBTE59vSfbHkD94HgyQ+9KvXKkvV/IDdAr1q+RefEq
+	 5fWfZsPOpK/3wxPTjyfSiR0qrMHFhFVij+E8FEg3Y8s3QGWCg1PffH2pKWs5B3Y7+u
+	 Jn4mKkkT0ckalESGzf7T+6t9RQ4g20YA9sx7qfSf9etPZ4Mql5urTOcguJ93LGeYYF
+	 30Q+pBvWHwqZh4/+LlCirdvk6KqcxYiItLU7jfv2qPJGUu1d8t9SRFHMp/r2lsCU3/
+	 CLvXp5534LB1/f7P42kdT/awA2pUZOTC1j8a87NoSHb7CNt1KnF94RBvXwvxA2FUxc
+	 vRWjoFnaqvctg==
+Date: Thu, 10 Dec 2026 18:15:55 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Borislav Petkov <bp@alien8.de>
+Cc: "David Hildenbrand (Arm)" <david@kernel.org>, 
+	Chris Down <chris@chrisdown.name>, Steven Rostedt <rostedt@goodmis.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, "Liam R. Howlett" <liam@infradead.org>, 
+	Jeff Xu <jeffxu@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
+	Jann Horn <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>, 
+	Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>, Andrey Vagin <avagin@gmail.com>, 
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>, Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
+	Masami Hiramatsu <mhiramat@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
+	Jiri Olsa <jolsa@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
+	Ingo Molnar <mingo@redhat.com>, Dave Hansen <dave.hansen@linux.intel.com>, 
+	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>, 
+	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, Huacai Chen <chenhuacai@kernel.org>, 
+	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>, 
+	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Alexandre Ghiti <alex@ghiti.fr>, Heiko Carstens <hca@linux.ibm.com>, 
+	Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, 
+	Christian Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, 
+	Vincenzo Frascino <vincenzo.frascino@arm.com>, Paul Moore <paul@paul-moore.com>, 
+	James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org, 
+	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org, 
+	linux-security-module@vger.kernel.org, linux-trace-kernel@vger.kernel.org, x86@kernel.org, 
+	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev, linux-riscv@lists.infradead.org, 
+	linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org, kernel-team@meta.com, 
+	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
+Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
+ boot
+Message-ID: <axrr8RUUPC7VEBL6@gremlin>
+References: <cover.1796862702.git.chris@chrisdown.name>
+ <20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
+ <20261209203133.6942f991@robin>
+ <axoVBuk0ugHqkcgv@chrisdown.name>
+ <20261210030614.GHaxoXJoH2ETOekCxf@fat_crate.local>
+ <a54444b6-e156-4ff4-947e-3eadd78dffe6@kernel.org>
+ <axqUSAgGO8BFUKu3@gremlin>
+ <20261210180105.GAaxro4WjJ4CpZ7U30@fat_crate.local>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261209194716.661271-1-yosry@kernel.org> <CAEmasaULEpetxxiWCPJuvMHsRQ+4tvCaNLPRC-PKjF4NWMFz7w@mail.gmail.com>
-In-Reply-To: <CAEmasaULEpetxxiWCPJuvMHsRQ+4tvCaNLPRC-PKjF4NWMFz7w@mail.gmail.com>
-From: Yosry Ahmed <yosry@kernel.org>
-Date: Thu, 10 Dec 2026 10:14:20 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zPq9fzQba_BOd7Pb0LFaoJPNaOzu5swkXC+phpU0SgEBg@mail.gmail.com>
-X-Gm-Features: Aa3M54r2DuGtZQrOW6qCnBSsNMmo4IQ68oG86gtfwOut0rRygsixshsGZFOCK0w
-Message-ID: <CAO9r8zPq9fzQba_BOd7Pb0LFaoJPNaOzu5swkXC+phpU0SgEBg@mail.gmail.com>
-Subject: Re: [PATCH] mm: zswap: avoid OOM kills during zswap writeback
-To: Alexandre Ghiti <alexghiti@meta.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Nhat Pham <nphamcs@gmail.com>, David Hildenbrand <david@kernel.org>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
-	Chris Mason <mason@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: B60C6100010
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210180105.GAaxro4WjJ4CpZ7U30@fat_crate.local>
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Stat-Signature: c4uenbmceq8rned7sbxrhqaqdfh7jsk9
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Queue-Id: 6F566A0013
+X-Stat-Signature: ir689x4pphp7m7h5jx3ojtegji1icg93
+X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796926475-765778
-X-HE-Meta: U2FsdGVkX1/tvppc4SVRi5vk3sIsDL6UV+W8Ghct1jHhIqZD5QeLKgSpBRFRE1X8MLWblyZlFIvhy+2rRMPLc9jYYZybFzgPiRxDojbCSua4rtjB7IDi/9tEIGbe1XGqzcBPhNk10PNEA0CuaI8rEJ7bR7w2jzYPrg6kevcYxgmtN6DpLf0+tbclxvBzsK8rmBzOySjPEs80Iyjn9A7HsjlZ+QdXKN6aUTOL4ZqAMpQHnTOuUGkYMzLQgLdCGAP6KChYOC10LD8YpxHrPMjV8ZzGBC0+GoeG49N2bvJ5HzQt1WoTyTj38tOBftNP1HKK+ifrB1NmNSyBO6uHwVVL8Qr1Th2tOWctZ0MpaT877J7u76RlT6ZBanxf7v18TzGxTO5cnZSs47+vQUvAes7DpCRjwxwQ4Lp2/v2TzgllaSZYwZE71XFd9+pjQ9LTtBksHcpd622Sq6JV62rtTah3VeoJzMJLWXNVicI4eqImftZgh/yRPUduIP+79oRND8O4M3IfEPGEVDUWjqAVe043p2JE71AnkiGpX+Wem3YTKf12KedQJcQNr+SsGtObn2/f1YhzowHaVXognfEkrHaY47rK7RcnES6LeOof7rJPwkBR1J0fkisgL7LFp6OTBlaUcLD0mExE8EDSUVpisINFVH+DhMzigZLwqtbdWcI/4MY7b+i2Uz5Wo+TYYwqM2shqFHX45DPBjBFr0U9IvLDfjiS6y7uV3kJxzSg0AsrFBPaWZkQH0A4L8ttHADfax3pVBFFSL+j9yqnGalLHx5eiK+gvgeWekW4LbG9RtHM2RhF/cBUN37pjEfxLsF+ixUtD6HcZfR24IdnQVv6/7g/Z8kwzaJexv8fO4HAWlJSC3odwQU9Jis+OGiAsOFnvHmIgnJ8ATProU+X/zRq+39yJvwuoWBpEow4I42fm/gklJlXGDM/efuTJLkuuGqFI4jLVVmwaQcxCcuEYAXeFT3P
- 08vdTMge
- r5fFfexYU3utFVVMHsi9licHEBnO/au0d7n49IMOWvwg3qLH/KUUtANJT4cBOc3yCrJUv0SsRaG6fj46QNG2fX85/mf6GEq79zgAxHcK59/fmhwgAkf6At3S5zDWl2q17QHXUKD7rdLKVzN8HNxBO6fBpZiqgcNsIbVAqeILu4ik4Xd8eVDdOaJtT5vqP7sQwC/iLj2Kd1g2dh4GR4Lpp6OszfcSfAw4r6snrxDdigD2a8gEAOsXBVSJNdQa0WliO7Ez8Z2WZQSYqjKHw+04f/JzNxCoFR1aDqril7txuPBjaW0cTE5csPBI8pZTRPFwgrVreOgQ4ZB3RzopVRke17/5rdoktkU3MmsonP7G+aJB1pnzbzcvcTvOHMXr+vdcIbfqk+txI3ik/MGAocFUu6an++sWLhfVHTj+qy+e5/9j4b9FbkGbN2PYoedS+3j4Fi76lADyg/2rfRZk2jYFSxBT8No6Id/bdOts00/T3fz1erz+c2njcN2Hj8s5nt0wnriWK
+X-HE-Tag: 1796926578-295075
+X-HE-Meta: U2FsdGVkX180OKGPstgQULzUiV6X0PSfQaHhW9nJMn6V/nL6prUShelhkM5bvmI8yMzaekSleW9f0oSb8Tx+PDoZrzM0bJP4NNtUurQEjhM6uciRQbFB8K/VSFDrWPYW/2EZ0GfCMrkjUan/n5XjjoIAiQdFFx18VuqnW2KcGYA+5W4O6Q55qwQrusKnI607OjBmhOR1Xdw/9MCE+3cNa6jZGhgj/06l3TvB2MBQSoDsfn28SjcMNfWSm3qY+vb2F4ixECq+dYB7M57W2566s+nQiIASfvgLMGYGn3v+p/j+CRLvsAILKF6y8TWq4UHov0hx/vsclO5fcv/lQTRW3X6qC/Svo7cTK4byaJpBsuCyf7ymL86o+BPXXPHrbnSzu5ssjDQQwoKZbzdRzoljlojlydTU8JY/9p8iRX+d2q1jsAoLeqPfaeEY93+6vGEa0uGL+xBLPUFkMK15r2fb55cH2V0mFQqn7ja9v6dTVB8M0WFN7Lp9qr1njo/AMDEL8gL0aAh2kdVAzO2BFJSgxBYz3wJlBmay/SmTtMvS9PZDeiYdI28W9NdMf9RBhePhrYavOKqwqY4SZnM5Y62MaGh/QiTa9MUk2csLDq/Pway+KkhRjOkKDotiimDIQMSUU9Y3jBTsrOAwSTYv3wMV/bmgpbBjcDiRXGppYvt5y99FydRa5QRuVm/mbMLg3dJmOxl3eEEOs6JLkeTurDH/FuPOpAkM8z4J877lXnW3jVVOL6qXJgGweOOwbz30KCSHmtC3IW+dgs90rgILSfCqujSu6Enl6WMxGDB2xSkVR2PPIRhNx8JHNI6u2H+ggoA5a79ODgV1SEVGDQd+wPFFtxrKxX4jsgDKCtOxf7Ek0c7Cosf1Z/0DW2OGidiE9L88D+YBcllsfwPVojmrA6KGcQKIjcoMY3THlifw4nlTbDyU5VrppjP2Q7ECy8/RTbe9XwOgZ3nxKHmxeRcQQ0/
+ gXWeeUVc
+ i3SRDL+iTHGQbZWKf30bbrx4wP5WgGDTVdZfe0uoiaTr8Bun870NspNSAJMjzKOxFB6FsiKmv0UJH93HPJt7Gg/gCKp4wpEL5DTDIN/N7wU+DR7zm9cviV7gJj2wKW2d/ievhBpEm+8MCuPkEAIjZCcyKvnfpQ7GGDpph0aAgZXV0PmC0owlcx31uemYZieoh501pxYA1sE5uqnzvfWlVNTewvxGR8oLYz3FV4vXwEQauDJlgJGxBPPmiUgcIx6U4qsAIsIvgFQqi9arlDPjhd7SM6EIsTrGxd62IjJmRrBHlVyE++h2fOq3kriH8PHP51gmIP6Oktfmd+I8swS0CDMpo/bPFSy2a6KoJMCattLaWch8BDCa+yDa49bY1AeSSzkGOHS07BTZMYj4HVmHSP4/Ts7BkJt5kBMWSweVt/B2NmtsCz/1D7Y14a9/XXzwbPD/Z+WK+SkyJ6zwhPzFdHRqsFb9Dc4oZR3/v
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -105,37 +126,30 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> > diff --git a/mm/zswap.c b/mm/zswap.c
-> > index 811e240d71c8e..75635319314a9 100644
-> > --- a/mm/zswap.c
-> > +++ b/mm/zswap.c
-> > @@ -1094,8 +1094,14 @@ static int zswap_writeback_entry(struct swap_io_ctx *ctx,
-> >                 return -ENOENT;
-> >
-> >         mpol = get_task_policy(current);
-> > -       folio = __swap_cache_alloc_folio(swpentry, GFP_KERNEL, BIT(0), NULL, mpol,
-> > -                                        NO_INTERLEAVE_INDEX);
-> > +
-> > +       /*
-> > +        * Avoid OOM kills, reclaim will fall back to other memcgs or using disk
-> > +        * swap if possible. Otherwise, an idle cgroup at its limit can be
-> > +        * randomly OOM killed from writeback.
-> > +        */
+On Thu, Dec 10, 2026 at 10:01:05AM -0800, Borislav Petkov wrote:
+> On Thu, Dec 10, 2026 at 12:01:59PM +0000, Lorenzo Stoakes (ARM) wrote:
+> > But to be fair, Chris has been doing review :)
 >
-> This comment could be a bit clearer by explicitly stating that only
-> non-reclaim paths can cause an OOM, but since that's already in the
-> changelog, it's fine.
+> I don't mean Chris only - I'm hoping others will read it too and realize that
+> the current situation is simply impossible to keep long-term.
 
-Hmm I think the key point here is to avoid "remote" OOM kills. Reclaim
-paths happen to avoid OOMs because of PF_MEMALLOC, but if they didn't,
-I think we'd still want to use __GFP_NORETRY to avoid them here.
-Otherwise, global reclaim can cause the same problem and cause an
-unexpected OOM kill in an idle cgroup. Right?
+I agree with you wholeheartedly, as somebody who does
+disproportionately-more-review-than-most in mm, and who has been burned badly by
+the AI slop wave, I'd like to see more of a balance.
 
->
-> > +       folio = __swap_cache_alloc_folio(swpentry, GFP_KERNEL | __GFP_NORETRY | __GFP_NOWARN,
-> > +                                        BIT(0), NULL, mpol, NO_INTERLEAVE_INDEX);
-> >         put_swap_device(si);
-> >
-> >         /*
+But sloppers in general are not going to do that. They're not going to do
+anything you want. They just need to be ignored, long-term, it's the only
+solution.
+
+'Write-only' developers need to step up though, especially now.
+
+I already dropped my reviewerships because I simply don't have the bandwidth for
+this any more, I know many people who've stepped back from review who used to it
+more, it's really a time that people need to step up.
+
+The silently relying on the 'usual suspects' to do the work thanklessly is just
+not working any more.
+
+--
+Cheers, Lorenzo
 
