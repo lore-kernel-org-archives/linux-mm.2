@@ -1,91 +1,127 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 57B7C606A6AA
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 10:08:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 85A94606A339
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 10:08:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f2oV0Qwh
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RtaFtGk2
 Received: by kanga.kvack.org (Postfix)
-	id 7D1A26B0774; Thu, 10 Dec 2026 05:08:06 -0500 (EST)
+	id 3DAB76B0775; Thu, 10 Dec 2026 05:08:37 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7A8816B0775; Thu, 10 Dec 2026 05:08:06 -0500 (EST)
+	id 3B1736B0777; Thu, 10 Dec 2026 05:08:37 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 6E5DB6B0776; Thu, 10 Dec 2026 05:08:06 -0500 (EST)
+	id 2C82A6B0778; Thu, 10 Dec 2026 05:08:37 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 162776B0774
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 05:08:06 -0500 (EST)
-Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id A21271C2CF5
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 10:08:05 +0000 (UTC)
-X-FDA: 85527647730.25.A519AD0
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf21.hostedemail.com (Postfix) with ESMTP id 050841C0003
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 10:08:03 +0000 (UTC)
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id D8D7F6B0775
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 05:08:36 -0500 (EST)
+Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 562C51202F2
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 10:08:36 +0000 (UTC)
+X-FDA: 85527649032.23.A63602D
+Received: from mail-oi1-f182.google.com (mail-oi1-f182.google.com [209.85.167.182])
+	by imf21.hostedemail.com (Postfix) with ESMTP id 7B7341C0010
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 10:08:34 +0000 (UTC)
 Authentication-Results: imf21.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=f2oV0Qwh;
-	spf=pass (imf21.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=RtaFtGk2;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf21.hostedemail.com: domain of joshua.hahnjy@gmail.com designates 209.85.167.182 as permitted sender) smtp.mailfrom=joshua.hahnjy@gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796897284;
-	b=J0rrrym8oiVgoIn2CMFQNMkmSe+HogPc1RlL3yXaWkRUbt53vE+xB5mGuTc2HFtED2jlWJ
-	F+E5w8GsDJBVF60w5mkCOACmZVjNPipsP8q+blSDrIZXerDbnSGdCPfSfsr0Uk5WOAOBuW
-	AGg67BGuaVQ2SnDUaL0wJDY/XnAr0sk=
+	t=1796897314;
+	b=g2m4TiUUaoey4UeHy3JZ+nc8vvPNM+i/+KpYFn5r8PEzL5xKLQQD2Yt/m7JN/wnPB6NxWt
+	BBu1IJ4yBain+mDmS5QC0oxhCtdxZOwTa/PAkciiiQ5MF1Da/Vy5uwDM3kUFso6yk6eFqR
+	eIiMfybWF+QzEsS4n71qUspgHAP0Md4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796897284;
+	s=arc-20220608; t=1796897314;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=nGRUKxEF3MlAFqhrRWsrkmQc6lU3AnGhBP6i8w9On7s=;
-	b=5DL5zwz1msvmqQl0Ey6wuFqd7NKIDdQrIrc5PAs+A6XxbpcwySnKy1YOAUF4jxc1iDPrJq
-	J0/oq5ZKgGCViP/rbATMLlyj4pM3H0KJ31npIuy2bad/POaK5/p4VI8rdTwSt3TOVjzH4d
-	e0nfKURV+r0ucH+UnesAnzHYLV2rr6Y=
+	bh=byHxVmcUzOAL2cLfIlD+4ijjfTYeeMTudx+Nl/MeFXw=;
+	b=XvqH+H5jPl7+N6h4HZKhN0ol5jE3PF5xiq8L+2O16An4nR6zDdDptUK5vByLFCsH2YovCN
+	xP267eBvE4zraww+CD3Q2QHaL3lTa0jsd8TpXFvGu8pp4ZmAYzjoWk/Cyw7Q7DdQJl4DJJ
+	f5AhbEYV5d0RGar4PYF/N3Q4Au1Pyuc=
 ARC-Authentication-Results: i=1;
 	imf21.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=f2oV0Qwh;
-	spf=pass (imf21.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id B980B404DD;
-	Thu, 10 Dec 2026 10:08:02 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24E721F0092B;
-	Thu, 10 Dec 2026 10:08:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796897282;
-	bh=nGRUKxEF3MlAFqhrRWsrkmQc6lU3AnGhBP6i8w9On7s=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=f2oV0Qwhq3JvSGehIYjiAV9pzMuJhrHO9fRuxst82DPpEE/KISKAtnXYt+fN2e8vM
-	 6rhR38noRCL1HK3cpZgmABk2kVzRn0+PN1E6njVi/VGS9FWoFZtShbtHAbI5Q7ATG0
-	 pUvj9xSQDjuEVGq5/2vUyHLChm3jxzc9qYaqFuGH9xzhqNOF879pS4L+viDPLGs/HI
-	 1ojRJN+ocuuYrh8xsqf8HyJIsSCY2uNsd3ghCirvqIMI5Va1kF55yQD3Dgtsb8PJh9
-	 StP9ZRrNtdXkDPwG+ZTaA2f0zttZ5PaCLTs6UepFkV3H2adWpRvYz+ZTFIXrzEe1Ci
-	 Et5hjru6vUG0w==
-Date: Thu, 10 Dec 2026 11:07:58 +0100
-From: Christian Brauner <brauner@kernel.org>
-To: Jan Kara <jack@suse.cz>
-Cc: linux-fsdevel@vger.kernel.org, Christoph Hellwig <hch@infradead.org>, 
-	linux-mm@kvack.org, Mikhail Rudenko <xyzzy@yandex-team.ru>, 
-	Andreas Gruenbacher <agruenba@redhat.com>
-Subject: Re: [PATCH v5 0/8] fs: Deferred inode reclaim
-Message-ID: <20261210-arztpraxen-grill-baugebiet-86f509769bbc@brauner>
-References: <20261201105733.18997-1-jack@suse.cz>
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=RtaFtGk2;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf21.hostedemail.com: domain of joshua.hahnjy@gmail.com designates 209.85.167.182 as permitted sender) smtp.mailfrom=joshua.hahnjy@gmail.com
+Received: by mail-oi1-f182.google.com with SMTP id 5614622812f47-57309bd40b1so946911b6e.3
+        for <linux-mm@kvack.org>; Thu, 10 Dec 2026 02:08:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796897313; x=1797502113; darn=kvack.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=byHxVmcUzOAL2cLfIlD+4ijjfTYeeMTudx+Nl/MeFXw=;
+        b=RtaFtGk2OzGR9O90VQ633XLge448FEEkqLxPxD8RzGLCfnmQwSRuGUvW2WMzrCpvev
+         dRaH6znvlDOczrghS5B/QfBMqcOV/Lxd8EuP2e2IzZjpViorktoHCPNPrj55Z6CvYY9Q
+         fV+KaeeQDi5TqyQlJFxPGxsHqDD8tAhT7fzb67/H0mPyKXz4rC66Y7m5T9B7/IHkqxGB
+         woOV/50jkFzClheZocC5/KE1JhPdjJ/WaukVvGIJ8MmfFvYlRJocWBItzFMpPzAfLH9z
+         LC8/4thCPqLX00VkgXmxvCM9OPTq+BUnBK/noSW8Jw4PFdb2Kwt2I+9xI177ouI31Bhw
+         wjrQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796897313; x=1797502113;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=byHxVmcUzOAL2cLfIlD+4ijjfTYeeMTudx+Nl/MeFXw=;
+        b=ci4NDl+z3XSyh8TEFK74aMgyDM2dW15aohDuXXbyjfSwgs7vft+d18C8B39jwgg2pu
+         zbgEEx42wKohnFC0hr9K2l2mINXTqIwLYE7BxSKDaVt+IoGOnv5U0IjczewpWPbSpva4
+         rfncsSoBZ35OR2PADN+CNJCCUipSrm8Rd3/CT2NASywPeoH47sbF5KeEMEAa++LlCaui
+         MSEf0GYEzmCyrvYysatUe5ajzAK/GSyaHuVwSqrhos2KC+TlZKAZ/PWltlORk6atfbsL
+         vcGdSk6OQ+xRU9zsWNseASBtiBIo3RWGbLb+SWHqXWRpKasPITzzbYqfNhlzLS8G4Ejk
+         FLBw==
+X-Forwarded-Encrypted: i=1; AL+hErHH3AZln8JWu6zTNkG+5EipgLePZjKQ/XJYWLPdzrfOqRg6tV5GxM8zS2Jxnf6p/1K1jx6pJKHE5w==@kvack.org
+X-Gm-Message-State: APuU4Z/Zd1nLm2mshsArVfIj6CynJ2+dK5yMTe7PaF0837UvpI2mPAFZ
+	2yjgLE+XYK9KkJSPjZCBvZgpMlhuXSGSWQbJwoimvB1ze4byencR3PpL
+X-Gm-Gg: AZFdTZcJ4buGtJpciAvUFWuZho/LUZ85NfVqv8eaUXVME4o+8fulyJUOoRE8GMRAiFf
+	cHGJEKY6X5C/CrW+zyKeYF4uSiD+swVnXcbVY/CALN0lZIEJoh9X80AH7W1sf73WFb3OVFIRMrh
+	pYYLM8taFewRXVf0tNdFIixCa+LSHsZtdu/eCCQp4FEuc72APW9tULZCRi2McHp9S41Rn9TiM4v
+	4vF0zGizty9CGBbeUORVAOxPP7SSnlJClXYDnHwZhQCWCPQGrwEWLY4SlCJ1IC/3kQ9Cxblahqx
+	ufHQVd3kcOX293MvKUTioMcU0/i3BNpojDTtn17LfjfW+aUjrrA4pCN4Bz+r+MbfI4ItnZKt9TX
+	eqHSAhOsWBkqq3ZQqT1OonIsOS8waSkqAKAGsQw61wO0ydY6oRDeq+u4l8tLjfdHD3HKtNRAKO+
+	4fwvdCP53X82gEboBvNFGOMRF9vKud+fNWYfZV8dyVKIcqPesOtxoOIEhxzvjran7G6hlXbqkiH
+	NLec9ULv9rOggVtBmhWfgPIBEM8OiNKqiuYKbrEeyLWv5nzmXdicMinLvkbNP2+b5qCVyTwwCYh
+	i8JVLOoxfr2a/pVQgHxfXnJt/4mKVS7E5l/3/2OZUDSBvZ783CeuFMXijHJT
+X-Received: by 2002:a05:6808:199b:b0:567:f627:67f9 with SMTP id 5614622812f47-57f93b48d50mr5434401b6e.5.1796897313385;
+        Thu, 10 Dec 2026 02:08:33 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:1f::])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-57f960542c6sm3529647b6e.10.2026.12.10.02.08.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 02:08:33 -0800 (PST)
+Date: Thu, 10 Dec 2026 02:08:32 -0800
+From: Joshua Hahn <joshua.hahnjy@gmail.com>
+To: Evangelos Petrongonas <epetron@amazon.de>
+Cc: Harry Yoo <harry@kernel.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Andrew Morton <akpm@linux-foundation.org>, 
+	Huang Ying <ying.huang@linux.alibaba.com>, Shrikanth Hegde <sshegde@linux.ibm.com>, 
+	nh-open-source@amazon.com, Brendan Jackman <brendan.jackman@linux.dev>, 
+	Michal Hocko <mhocko@suse.com>, Suren Baghdasaryan <surenb@google.com>, Zi Yan <ziy@nvidia.com>, 
+	linux-mm@kvack.org
+Subject: Re: [PATCH] mm/page_alloc: only take the pcp lock when
+ PCPF_FREE_HIGH_BATCH changes
+Message-ID: <20261210100239.3155944-11-joshua.hahnjy@gmail.com>
+References: <20261209140603.75745-1-epetron@amazon.de>
+ <20261209175947.3155944-10-joshua.hahnjy@gmail.com>
+ <20261209223838.90502-1-epetron@amazon.de>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261201105733.18997-1-jack@suse.cz>
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 050841C0003
+In-Reply-To: <20261209223838.90502-1-epetron@amazon.de>
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Stat-Signature: oypo7rdnt71uyorqwkx7shsucrso8y6u
-X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796897283-744946
-X-HE-Meta: U2FsdGVkX1+6YKh23PPv7AomD1yp69zaxMrBQWSUrOXRUbvJ5tOFoCma52aPy2tvgIffszV1Sl9wfZog05Bcs/emOh/POtdFnUzjJaIWkQUx/tD3aIbqsw7rTUt9VI6tYkC85rhAsJmmQDuCLMAW1YihleKGTaG+4HGDDQzaqyzaeTBef76yKi9PAw6LBIEf9P7cde5lQKB0o+jKFfdbE0inPDwXL4z3clb5FPb8IDT8U2Co3P94Vn+KZzN6I7jY0Fgk9IH7FNFwxaNIy6jOwLIeyhEQrjMDW03fApJ6aJC5z3BEv6ERbAl1TPpMLFHqLkZcIMetbp8H6XcphaIl4u5NoNSZqGnrt2QotmugEvKFczcRLY32uzElbdco9jQOeAcT+gPOBIR72biRr72iRl700uR11Ux3LX2MFuFJ+iLq3I4xLK1i4mwP1mKmoZ0VVcojpklpGTatVTYlUZXzqFEJNYyPL/2IipotzvpEDsnbLQSrsLA1fQk63HjFUjlVm0SvJF1COsBkJG/52C+LaCA4n2bggqDpkC89nWM7uer/dCZgSHfE3/dvZkmaLFSmktyuheTaLRxlRKDth9H1N0Lwe19Dc7/00gb6ha2Xr/I+BSE9NDHiCEYq1ZMaTQkQSYeLOjcUetc54GraZUfFSjeaZ0EFcLIjjAwLSny5X3Q0c6dtXxdFC4fXnQUDJb/qDJDCXRqfmPv+nAJuRkhT2Bng3Vl9zjQkCPOsb92bUxriCL5b9eb+EQTUX5QcHvpOZMlYCUkgLHViGX5lKcKtJOt7+cRVBAwXKQoBDBMzXUyCuM1A4lkRqkCdRbjtgHbcF/U8lSL6J17wrFuYADDzTRwlKyaDtF4BH9Cv/+gmopvDc3aRqP2yF7j//Btzpd8Btj803i6XQqCeWjz8ppn26spURdSLVW3y8B1JQqB0WsQRLgWbWTTzVi2fvUyY+s5poLAk7NiyAAxIpozOj/O
- HezGJiir
- /faf0jyrTN1CCMMX7Tw523EnvRaeCZJjD0hQy67DQkqy/18jIq9h+x35RlImWmHHbrDBNQEeku7bZ7yAthUzs9/0RBT7BlgWEPP//pkh+QvO3W1NvIcM46lUhDyv4x9SB/V7KFgd7ii+3rWk6OexiTkareBspQmr0W2Fau6OgkjK5gTobykvyS46rC8efyZAVE19yKq+Q39uHFNMxf244OF/oPMAFxpVm4WEGn7l+ewI+Kc6OHzfupTvifN9DxSjOnrJpN5L2LSncbVEnb+q6+GijySd7XPmBGujFVDZcHFKmOLVrgyfNJ0DjlratAPotQINRu+7d/+jYA9nL6ROZH/sygYYAEx/xcq23RTgH2sliWzFYWPBtswJBM4fN0m0lACiUQDsdE80PW+KoEYRggCujqt5th3mftiBVT0sh0u1Hv32Pgg44l/y46byKkQUt72We2lyHcRlcCFdTF9T8AWEX1oQTIKzzPQLK3CQ/pl3/gVjEdUFJOk5mTgOkeb8PEXa+PDq/keSBHd57wYMhT3V4Lg==
+X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Stat-Signature: 5jj1in4jh1j41h1nwujtght4q16sor4z
+X-Rspamd-Queue-Id: 7B7341C0010
+X-HE-Tag: 1796897314-629009
+X-HE-Meta: U2FsdGVkX19+2UdT0FpkNdFa5oEZaCDNEaWQCdPveCSCv9HNKJ8J5G0KUQNk9/U0nLecI79KqFYtbiAnjqreXmYuVkceOLBGXmG4mmNxmK8Mw79dMzTVcuVqW3M4uxobB7mQQReCIYmmyTtFCihQqqzTb9q16fULD4bM26nUuSAEPKVMFONOPJOcPAofYw+eto9Bwu3zjeVQdGphuhI7Tser3FvQu5r7M5qI1Jj1a6qeUyOJV93jSfJenoTRvYI0tneISTZi2p0l2NkINKnIeiKRh10vk31fZadFAita9H3GsYhCJ89OBoOIDEnKM1De9JTwefaBPlJIGnTL7fjt2p1WezukZiTk87mJQpJrdfea3XKE3ucF2pu6W8l4P6tmampD4A2vMCGgq2vO2ZIaMsK8+2KmNymzzKx4ea3/qNmibaFZkduAzVmcMi4ECIidCaBG5rzRWovHrYIl/2D8wXju1By4SPGYy2jCGS3W8MpuIZLfwON66l/TGmVPjTLjnYvjvjRcjw3VoKUapLlawgw0XyGpXrAz2SUVsZZ259uHPds5eEghn9s1Eq6HTo+v5s6ucLimzb2LngRkBRlyfiGHzb83MX/7wEE5ArI0EZrY+1inSEd54wPTszFiwgX9orM28EubFzKlLO0XQ6426ChdhuPb54WZyzROUzDlLw934aUIHEf/pAqMuudiknlLb/syjS1z1VITuLS2M92ZWNukf7dDYaE4MEZ/r/5YRolecWtPTIIbtZdoU1uSK3KEuewisHqEb7jt8SV5xppqVZ/BKq6Vg5FF+/JUr42ARS8oH4TNsv3Z3r6oBYj1tmfL0Vm850+mO54jrmxUuNS3yjRgDSz1/6Di/rTlmyqqiPW7Qsr+EPdOICi9ZhHE+jo05it1UwW/AI0otYRGcUkxGn0CjsfDJWitQyghAa1pUrMzGiTPcksrMkWKKsKZhq4WbTtTXs1nV25V2CUkT9G
+ KlpnABmo
+ LHiyZcYAoP2PK53Ik98HXgqXwfsFuc+m5DxRAOXEvgTrF44+uTuEPbGO7Y5Kn0H9ZOxTP390JCVwztXVorjnTv4op8b8vgAlJyjKPlXqd2TLSO+AWTop2wtF1bpnerTeS9PJHd89+Q4lOnP0Y+ME7QMWAXaS+aHckBMa/mWtximGv6M3QCxU3EFnuxJqt/BN4jX3f1/CRpOZql8R4Hocg3Od+bKdeG1QJLyCupG+E/RSrA4saVpQKe2/H67kmFsE+N/2ucOplZ/lhFullZCn/tkQ1cKmI0LTY4GhOuLg+cOocbLUGSiDrTXJC2fYfqGBXteTvYArVlU1/apnVi7P4JgLVJspQncfrqRFOT+d8kJQZwVwqEL/5g/yizVnfxDLCD4B9hiX65lUjS0rel3AP+BWmoGSoo0Lsy/QgsAFhYdgAkkqhz0JySuFdiJK3M7W9u/uMQS4kc7HbXF9PQOtU/8CtSvhaMNoPcHD+3EO/eZ2yp9BSHi7w82FAztY467C4ZMGoQ71jtHEjdUKetaR4d8jKC5/U0Jypn+0cmfjosf1HYE9xexhCWks5kAp5hJoJVRL3dLn7d5yP9W3Q55Tl1DCV6cYYu8vVBT4258KhwSJlC6nKhX8xs1EaoPfRmLKmzuIGSqPGw+899mfcanoL04LsOq8GwgYPwjDbN3JxInQIbav8X/fu+uMsl57VeT4976kyrLsvoA0vml3yQqIXH8wNEwccsWefmxgGDZhbaD5M2k8JScndKje1+k3xv/CLQM0VRIUyCM0BIrZbyhDCayk4vjSE4+TsmWEZuCH4KhNcRrCi8vhepaJn1w==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -94,44 +130,95 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 01, 2026 at 03:35:02PM +0100, Jan Kara wrote:
-> here is the fifth revision of my patches implementing deferred inode reclaim
-> to deal with MM warnings due to GFP_NOFAIL allocations from reclaim paths.
-> 1) Inode reclaim can hang on frozen fs now the same way as with deferred inode
-> reclaim. So far nobody complained about kswapd being blocked like that and
-> blocking deferred inode reclaim worker is going to have even lower impact on
-> the system. So this apparently isn't a practical problem today.
+On Wed, Dec 09, 2026 at 10:38:38PM +0000, Evangelos Petrongonas wrote:
+> Hi Joshua, Harry,
+> 
+> Thank you both for taking the time to look at this and for the quick
+> replies, I appreciate it. I'm answering both mails here.
+> 
+> On Wed, Dec 09, 2026 at 10:02:18AM -0800, Joshua Hahn wrote:
+> > Thanks for the patch! Just out of curiosity, I was wondering how you
+> > discovered this optimization opportunity / if there was a concrete
+> > usecase where this would be super impactful.
+> 
+> The use case is live update. The Live Update Orchestrator (LUO) is
+> still fairly new: the host kexecs into a new kernel while the state of
+> its VMs is preserved. The target is to keep the time the guests are
+> stopped as short as possible.
 
-I don't think that's true with a WQ_FREEZABLE workqueue.
-sb_start_intwrite() waits freezably, so kswapd or a direct reclaimer
-stuck there on a frozen fs can still be frozen for suspend. A work item
-stuck there can't. It keeps freeze_workqueues_busy() true and suspend
-fails. I guess that /sys/power/freeze_filesystems=1 isn't widely used so
-it shouldn't be super bad. And we can try and ignore it for now.
+Ah, I see. I am not at all familiar with LUO so please bear with me : -)
 
-It's also not limited to the frozen fs. get_inode_reclaim_batch() pulls
-inodes from all queues into the worker's private list. If the worker
-blocks on the frozen fs the inodes of other superblocks in its batch are
-stuck with it. IOW, deactivate_locked_super() waits for them with
-s_umount held? So umounting an unrelated filesystem hangs until the
-frozen one is thawed?
+> Today the kexec and the bringup of the secondary CPUs in the new kernel
+> sit on that hot path. Will Deacon's series [1] parallelises parts of
+> secondary bringup on arm64. The CPU hotplug AP callbacks are still not
+> fully parallel: they run one CPU after the other, and
+> cacheinfo_cpu_online() is one of them. This patch tries to make that
+> part of the bringup cheaper.
+> 
+> With the Caretaker approach [2] the goal is a blackout of under 50 ms,
+> and having this figure as a north star the 1 ms could matter.
 
-I think there's a second problem with 5/8. Evicting an unlinked ext4
-inode can iget() xattr inodes:
+I see. Please excuse my ignorance on how LUO works, but I must say I'm
+pretty surprised that (1) 50 ms is possible and (2) of all the things in
+the boot process, we are spending 6ms in CPU onlining. For the figure
+that you noted in the original patch (6.9ms --> 5.9ms) is this on a
+normal boot, or is this for a LUO boot? Just want to make sure that the
+1ms saved does indeed apply in the LUO case as well.
 
-    ext4_evict_inode()
-    -> ext4_xattr_delete_inode()
-       -> ext4_xattr_inode_dec_ref_all()
-          -> ext4_xattr_inode_iget()
-             -> ext4_iget()
+> > But we do have to weight it against the complexity that we add. For
+> > instance, it looks like we introduce a lockless read for pcp->flags
+> > which then breaks the convention that is outlined in mmzone.h:
+> >
+> > struct per_cpu_pages {
+> > ...
+> > 	u8 flags;		/* protected by pcp->lock */
+> > ...
+> > }
+> 
+> I went back and forth on changing that comment to "written under
+> pcp->lock". But free_frozen_page_commit() reads the flags as well:
+> 
+> 	free_high = (pcp->free_count >= (batch + pcp->high_min / 2) &&
+> 		     (pcp->flags & PCPF_PREV_FREE_HIGH_ORDER) &&
+> 		     (!(pcp->flags & PCPF_FREE_HIGH_BATCH) ||
+> 		      pcp->count >= batch));
+> 	pcp->flags |= PCPF_PREV_FREE_HIGH_ORDER;
 
-This gets deferred with this series. If this is behind the unlinked
-parent in the same worker's batch, iget() waits in
-__wait_on_freeing_inode() for an eviction only that worker can do. If it
-is still on the queue, the only work item queue_deferred_reclaim() wakes
-for a small backlog is the one that's already blocked. I think this
-deadlocks.
+Hmmmm but free_frozen_page_commit() is always called with the pcp lock
+acquired, right?
 
-Can you send a v6 that sorts out 5/8? If you get it out soon we can
-still land this for v7.5.
+> It tests PCPF_PREV_FREE_HIGH_ORDER and then sets it, and that needs the
+> lock. So "written under pcp->lock" would be wrong for that bit, and I
+> left the comment as it is.
+
+Why would "writen under pcp->lock" be wrong? That still is true,
+right? : -) It's the lockless test that I was a little bit conerned
+with.
+
+> On Wed, Dec 09, 2026 at 04:22:10PM +0000, Harry Yoo wrote:
+> > "pcp->flags must be accessed under the pcp lock, but
+> >  PCPF_FREE_HIGH_BATCH flag is special and can be checked without the
+> >  lock because the free path does not clear it"
+> >
+> > is quite counterintuitive.
+> 
+> I understand that, and I see it. I struggled to find a clearer way to
+> put it. Any suggestions?
+
+I don't think I see a clean approach either :p It just seems like a
+special case that will have to be remembered by future developers and
+seems easy to trip over.
+
+> Thanks again for your time and for the review. I'm looking forward to
+> your thoughts.
+
+Thanks! Have a great day Evangelos,
+Joshua
+
+> Best regards,
+> Evangelos
+> 
+> [1] https://lore.kernel.org/all/20261009100738.31288-1-will@kernel.org/
+> [2] https://lore.kernel.org/all/20261207040844.3940737-1-tatashin@kernel.org/
+> 
 
