@@ -1,110 +1,134 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5E04D606A31A
-	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 05:09:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BA9CC606A31A
+	for <linux-mm@archiver.kernel.org>; Thu, 10 Dec 2026 05:14:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=fv8VHFAd
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=WGmvtt6G
 Received: by kanga.kvack.org (Postfix)
-	id 442F36B06EA; Thu, 10 Dec 2026 00:09:38 -0500 (EST)
+	id C17426B06EB; Thu, 10 Dec 2026 00:14:56 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 419BE6B06EB; Thu, 10 Dec 2026 00:09:38 -0500 (EST)
+	id BC76F6B06ED; Thu, 10 Dec 2026 00:14:56 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 330B76B06EC; Thu, 10 Dec 2026 00:09:38 -0500 (EST)
+	id AB65C6B06EE; Thu, 10 Dec 2026 00:14:56 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id A41856B06EA
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 00:09:37 -0500 (EST)
-Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id EE84112063C
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 05:09:36 +0000 (UTC)
-X-FDA: 85526895552.15.4196317
-Received: from mta0.migadu.com (out-79.mta0.migadu.com [91.218.175.79])
-	by imf26.hostedemail.com (Postfix) with ESMTP id C0797140003
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 05:09:34 +0000 (UTC)
-Authentication-Results: imf26.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=fv8VHFAd;
-	spf=pass (imf26.hostedemail.com: domain of muchun.song@linux.dev designates 91.218.175.79 as permitted sender) smtp.mailfrom=muchun.song@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 86ED46B06EB
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 00:14:56 -0500 (EST)
+Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id B24AE1C3E7C
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 05:14:55 +0000 (UTC)
+X-FDA: 85526908950.29.5805F40
+Received: from mail-qv1-f44.google.com (mail-qv1-f44.google.com [209.85.219.44])
+	by imf17.hostedemail.com (Postfix) with ESMTP id CC8994000A
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 05:14:53 +0000 (UTC)
+Authentication-Results: imf17.hostedemail.com;
+	dkim=pass header.d=gourry.net header.s=google header.b=WGmvtt6G;
+	dmarc=none;
+	spf=pass (imf17.hostedemail.com: domain of gourry@gourry.net designates 209.85.219.44 as permitted sender) smtp.mailfrom=gourry@gourry.net
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796879375;
-	b=tHS5BgAW+b7dPRldr1IQ/ajMgkHYFdEpR1UoCELrjiDineMnNuWMNt+TeOECNKGw1Ltnd5
-	mvDsoMINStZGVWv80wbUN60AKKVpl80uIeAjpfwd8p5eLYXMHaYGJ4mdlwMNtbWcKQh5HO
-	uarQyyzl2eTD5M1CulQfFakoWtkSbVU=
+	t=1796879693;
+	b=Nk1O5DTCQHwETSx2ZzoCKvSkuqffjtNHoXtNoJbF3vlTBeesfykWo3hRuJyIX9spsfVS/V
+	HsTSBHFH32v3R5Q994Y5kOX5/2LiSvKAIK1yQd/3imhkELH0H59H9osBVP+tUjaqhiNiBf
+	Ks1s1yLBfTrFrH7ZSa0oFPqDFNb7AHs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796879375;
+	s=arc-20220608; t=1796879693;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=8b/RFqwgTjYXz+u2HO9qNfIKDDFZT8cmf4R2Vt23hTU=;
-	b=54Y1nn/8S8TS0TEA8zVZdHqqnEblyyrtW3jXVaOXdA9/NpSfJoYkiR1sCpVqV+MOzHH5KG
-	qUxE7RkYdf+U4YWC57W5t9hbu9sazw+Ub6gfRlAif0ZSukYbMok8fE7R5dXR5m8n5t8TbL
-	EfnQ24Uqr2jLO9iFQ9+O7513dIuj4Vo=
+	bh=r8vAg+rS0VdmXf3+VJElMzReWg1QCpvykQFk/txSY6M=;
+	b=rtIIE7pFIkVgiAiXw2uk9G8nAytSSzHvJLHoEleTUf75e73LwSRSHuivcn2gWlxt8+UDj/
+	eQOdEIrW7FyapLCBgYrqfkX9yuG7TQLZiT70GW7gXsz12Pd1B6ct/sl8wzo3Dya7QUs+Zd
+	5gBupFvkkfVdppn3L9umqFVWpW8rswU=
 ARC-Authentication-Results: i=1;
-	imf26.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=fv8VHFAd;
-	spf=pass (imf26.hostedemail.com: domain of muchun.song@linux.dev designates 91.218.175.79 as permitted sender) smtp.mailfrom=muchun.song@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=fWX6sz+QJWk/pcFDpCGKiwY1dOHHvZ10g8wsIl5PXto=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796879372; v=1; x=1797484172;
- b=fv8VHFAdoFKeMcuUOlXuL2HBzESGhQsK/r9ZLIQ439JzxlkOVNSxJSVrcZQrzbEZT6O01XH0
- H+WfGHCslN7iLBwQ6AnnHkE8seeazB6K3vxsTIcz/KUUDujYQM0ANpeWkWuTdV9xLNfVOOPPKHI
- /dqwi2c8Y4NWfXXrKNVlQRns=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id dc439e731878b074;
-	Thu, 10 Dec 2026 05:09:32 +0000
-X-Mizu-Trace-ID: dc439e731878b074
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=us-ascii
+	imf17.hostedemail.com;
+	dkim=pass header.d=gourry.net header.s=google header.b=WGmvtt6G;
+	dmarc=none;
+	spf=pass (imf17.hostedemail.com: domain of gourry@gourry.net designates 209.85.219.44 as permitted sender) smtp.mailfrom=gourry@gourry.net
+Received: by mail-qv1-f44.google.com with SMTP id 6a1803df08f44-921d4d38913so2231786d6.1
+        for <linux-mm@kvack.org>; Wed, 09 Dec 2026 21:14:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gourry.net; s=google; t=1796879693; x=1797484493; darn=kvack.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=r8vAg+rS0VdmXf3+VJElMzReWg1QCpvykQFk/txSY6M=;
+        b=WGmvtt6Gcmcuk+/dcMFciuMzJd2GhkoGWei3zqI0pxpjA5mSy8gBtxRWIDISIMDL5j
+         MtKUwKH47fuO/tuwq4P4c/kpKYPVkXwnY7lSPxGJLNyToGeBdCZ1IDZ/6jHp0Aci1Irc
+         X5ID6lapL+GYVoQEfFH3UrRFFIQoZcZHUW1VvhfZqOalAYdUx4DSZsoW2G3JI/JfNTDc
+         yKCtj6XAHkk5R4AFWHf2CZD1+5mwzVVQTcY5dH5/KcSHDy8Zv+bXCxKSKgexdlGnqz0d
+         wHTrQJflTuj/wY/QwQ9VEa82DU9H0WUm55FN1L3yyuHggkFD7EZ0mr12eabCQvsuNrOy
+         FMIQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796879693; x=1797484493;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=r8vAg+rS0VdmXf3+VJElMzReWg1QCpvykQFk/txSY6M=;
+        b=LF8/eyTOR8O7VyjBvLE64ETNOcKI4Zp9tELwq0PVYcJd83vRkNpS7gGfvuwFBkFKN+
+         ZHpy9BN1SHEYefLY94aw5ADUuEVk3TiYBqCfzshjd4yrPIllJ/MhqVGRwV7H25V9Tz76
+         U2RAy5fbmC+W/XKpVcrD7eeGWLReXNh34A1bdhr94j0jfx47aE4GcKhl6Pxz2AnN6NrU
+         EpSBBZaeH0nNLEJ6Y2EWK2b2gW5rFGTRfJN77qia4FI4UAIaRl0Tz0xXqyepuHaekljj
+         XiPujtnBpgesr/JbmcMwOjaAftoZO07iUPDU9bUFzH1kPObPPEf70L6Q48FseDqTvrNc
+         P5Qw==
+X-Forwarded-Encrypted: i=1; AL+hErHrLuBS3LM49CdZlhSJGoE6Lo8VC/gehfL5jRUleOWqYVsp6R6Yn1RCtLevkQGWQJ3M4JThN4AUqQ==@kvack.org
+X-Gm-Message-State: AB4q+uEAEK02BNTsJglnmhpQdJpd/BORlawQmjkrTQr6hNdCCKbaDcqn
+	Mj4fGLyZ7D7//TCbAYlkcOEPA+MCsbnG9K+IIYCARkUWHn4RmDy3RRh6yNOFRaxFOiQ=
+X-Gm-Gg: AZFdTZdqO42wAKenloegkg4MaOPl2wqLD3rfeN4P5+CY5CuEB6IeJZp93ouH2emo6E2
+	1Toqty4O/URx0qx5bUIQgynJKNWG+V0ogwz04Wj53x/vkx+rwE2w0br9RVc+yHmHyB5mETIT9fY
+	k2pSsSqXdG2Hcnoshd63Tdpw31tQpcGV5S3Oxa/tAY8E7nfi1r+isEoovIPwZgj3yTzdrEDeCuP
+	HuD0GqKWHUBuZ++olsyd560mZpJD+p3zoIRDUg5LAQ+TvoL+wCNnUelb7kQ+nMxKQy+N2OIZcX7
+	rOIckwHkj4ps1aWZLnhDCEsNSPaoR2bmZwAsiEHMf98beH2JH5OK8erT8TCPt5bjbMzWbwp9oU7
+	wIaBXgsOmAC5JWJmjAOO6+1FET3zLrqWw1nEHBZeHwuNf89bPVQuTNiL6owot497DaSMHnUwesx
+	XYPY0C0FhSDQCjubMaQnfd1l4mltxGrYqs+PqSo0RndxQXqXFRuh1jzCDhK/Ni5hdWdK6ZjEFu4
+	ALIkPnwC7bnVUej1cd9br7BiGJzajXcFOw4x2NP5S8l9Z8XzAL4t92FiBNPckfiYVRtlK+W5Q+F
+	bvdSTkfveeVZW4Q2B5UqPpzylmI0E4fgrCdiFX/pfVVslWRngCIZFOljntgWtWE2tmmMeTEF5vY
+	fu4SDPIyKEfxvtpTCSUdE77xw9w48
+X-Received: by 2002:a05:6214:428d:b0:921:7815:2632 with SMTP id 6a1803df08f44-923c372c128mr77075936d6.57.1796879692925;
+        Wed, 09 Dec 2026 21:14:52 -0800 (PST)
+Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923c3157656sm34051556d6.24.2026.12.09.21.14.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 21:14:52 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH 0/3] mm/hugetlb_vmemmap: page table replacement hooks /
- re-enable HVO on s390
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <deef034e-c3d7-4e61-8c06-61f1d0dae6a4@linux.dev>
-Date: Thu, 10 Dec 2026 13:09:15 +0800
-Cc: Muchun Song <muchun.song@linux.dev>,
- Heiko Carstens <hca@linux.ibm.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- Oscar Salvador <osalvador@suse.de>,
- David Hildenbrand <david@kernel.org>,
- Vasily Gorbik <gor@linux.ibm.com>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>,
- Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
- "Liam R . Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>,
- linux-mm@kvack.org,
- linux-s390@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <2BF29C19-1EA1-4C90-90AD-7861494F29CA@linux.dev>
-References: <20261208133219.1559914-1-hca@linux.ibm.com>
- <0dcbc890-80d7-4bc0-9755-97edb0b5d0f4@linux.dev>
- <0A19EE45-36B9-49B4-9040-70049C7286C5@linux.dev>
- <deef034e-c3d7-4e61-8c06-61f1d0dae6a4@linux.dev>
-To: "Luiz Capitulino (Red Hat)" <luiz.capitulino@linux.dev>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH 3/3] mm: always clear kswapd hopeless when above wmark
+From: "Gregory Price (Meta)" <gourry@gourry.net>
+To: David Stevens <stevensd@google.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, 
+ Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>, 
+ Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
+ Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
+ Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Johannes Weiner <hannes@cmpxchg.org>, David Hildenbrand <david@kernel.org>, 
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+ Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
+ Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, 
+ Michal Hocko <mhocko@kernel.org>, Harry Yoo <harry@kernel.org>, 
+ Gregory Price <gourry@gourry.net>, Jiayuan Chen <jiayuan.chen@linux.dev>
+In-Reply-To: <20261208-fix-kswapd-v1-3-21028518d649@google.com>
+References: <20261208-fix-kswapd-v1-0-21028518d649@google.com>
+ <20261208-fix-kswapd-v1-3-21028518d649@google.com>
+Date: Thu, 10 Dec 2026 00:14:48 -0500
+Message-Id: <179687968876.3270528.4449009915210036182.b4-reply@b4>
+X-Mailer: b4 0.17-dev
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: C0797140003
-X-Stat-Signature: jtn9ithknt3bqur1hg979ou73wrc3mht
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796879374-688416
-X-HE-Meta: U2FsdGVkX18CBWHmcKWMTxyPlzYwHhN4Je6EKsUDUOZwRMa84Fbi0jNCwr5ZonxqqIDwGYWoqlfCW/Nbi4CaU0Hw5VS8qJQxC4rh4Q+2s4w0HRrSx1Nz2Kn09HeDI3kIjZuDKiunwG+VLejn/XSMouAqHW9pAmWEk4Ei3n9EwHgVJmrgCfYq7kS1P4T7ThVLWkbqw3/hbNqV8VP+m/SA0PNy0WKXP1OSMuqp9188CR/tFB9qeXqGOtfOF3LpARR61vLGDMrrghZrxlJRD96sOvnA/yRHKlgtSrEZ+ZAhYN2E+v1p41RRus2jZ/XzdA/K7jh/XxLGVos5w2lPC+SwqIWrEgPMyW0IV/24O9BuCpPoW2J1yrzOgaoEnC4lfaANrI9zeUVZcCmPZRTm3H3lVHRbBpv9njqiXvNks9kL196fDLFvrOQcIsyoL3tA3akRvif3jZWuYy8DTiwFpV7j6J9abgovPAj7RTgCvi4QI4G5c4wXSnY+YO52/R+Ditk2J+0CfOuzDkMrgdP24ak3CbiQQxEOgd0tAjI0ZKGW8pnd4atE88EW7LeW6aOynfZZaRhri92YmRruseqK66ufrILS4bgobjiAMZZ8vNBZFUO2xNv9jL/p4/uPX28KmHGiBwg/wDEPEIvEQG5VnjaxcLN2s0OlkeCWKAF9qdhtBdoOkgRMuVQeS34+cvT6PtovikkKxsHlt7IYTfyceW/nZhZDXC3MkJTMZdY8PD/HSRuMtLhwfkl8YZOQguSkpmZfIEuan29c4Tj4gbLda4fMABPZqwPFcAseLUqj83qPr74xGxG9bvLwiqaKpDtPIiX+CLFshr+xhEUmJ6N4xEuGxUXt2w48fvO3WKig3ZSUWlDlaZ17NmwIJp4jH0znOv3Pn3aQ1quDIjmaDhAI1Qg5rOMuyrl8LP76lCZng+KdYM2kay0ZOj1aETZryqBTdmKm0mSC2xo75zdxlvbJJn3
- Wb7jIUdL
- QGOWntV66nQcdSdVnLWfZN1pA8JPcWxrsMZ9C4u8t+Oqp9va5J4RQkA/g/3PdCjGoDJLyx9kJ42WZehhlF1WeB1bdnG/r/KPonF4Uc3H3fOjP2a6Hk8PFupbhtlmDVRcnK0S9WLzXKTvmjaBg2Poz5uXZvQMgjdzNzjKNCN3I3tnfkyMuLi/s5j2iiDSiqtS+gcyawBS3SMXL4Bx7H4rUu8188ZGaFu08xw1OCFmgxwiSSFZGpKDVczdfbqsEUBsdis5NXwIqy1UiD+L6tFtJGOumtzgjFVxgWyPQfPIpObPyFuF/3to2bBDeyuRxQd5hweVIxAp4YG9FKe7HYkaHTp4RiIQaa6M4c66RuhxignrQqDis1IDb6343JaW95TrjzeDX6p0ChnPqHp951zRBkT5oIW0xLlUpXQM8dCaaBN0Jq64z/9q3W7la3PrYozncl1W0Qc2u55quGkyXWHKzbNhK34Bt/n5rRdiA6TTEHl9nGjSuDod0fG9QFHFN3wsTT+KxhdYfvq649dSoyN/esEI0Ag==
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Stat-Signature: kaugy31tywhjdh1m1md94iuqanymdsji
+X-Rspamd-Queue-Id: CC8994000A
+X-HE-Tag: 1796879693-373085
+X-HE-Meta: U2FsdGVkX18lcOhdQS6OOBY+6BzX8QGZhpCdfwuQnJBTAfe87DZnJndKeuQpDQVcTq7SSK7//SdofIsvSmmQleJhQ8p6gn9xGiBsf45OMqs6QfP1d5wh+xXq/r+2iQQFA2UVPsdgEdx0o6c7z4e1wbmUrzX3rjxBgUgvUbYntpkEjVZYnoaUzBuzACmtwvqClWB1hZ3JIAsVfZm4bC0dE3fjW1LMjbVHAsiTKhqUSC86fpPL13rZFFkZwx3+Hg/95ckdwXYav5Pc/Of+0FSiGeISaJXsK6w7kg8pWROAUQjtTfzUko4z053HmE15XA/jub7Uw08aN+f3lnV86kUq3pLoT+xp7IJR7niztAfYSInnLggSPe9MgDDsye2pBVmhr2dpHCXRfvGu9rYlk5c376wfpnZXIykS+cXyKSnf/IQHAak8GIZ/Bnc43QmWbJOm6iAesxqMsAjK4+YqDFtZfqW8vd/AODHCkZv2H3oIhvg5dSSt0oNlK4fwzNeR84vIcz+dVvHQ81vDqXoHG7kRkhYsCHmEpeWqUGrzJ+CdJMfV1bC+8FEvIzlFHx+WswV9kX8/6m8BuzdBEU1l9rZhquRhooej5+xGpx4LO8MGanGXARSLoTeAUJ39ysTlVdh2hKcLXMrCKYiZC0BjvFk+1dhdkgUsEyI0M7dGCknGGcjKyXPF1N3Ahqun/rdBYkyWuSp2anVKJ5bpQTbtQJ5QoGyL/Q9JJZTdRqUwk+koj5mvNPJhggvWwSDCk21X9CPpCo0Hi1TOCWpkQxFqX/Id4BAV3TlXWSPsYZXCK8iV7RdwQWoM2RjsKCW3GeNzYIRUBJ+A6BgSF7JrtpkDL8QxeSOR8JSyT06mSgcfqkQDAlQ0G21JLUVrmPNwBXKIZRoqONcuOhxZ4XU44+PaDs3yEV4fHRAh5juqnYrr7NVFiGUXx2A4Vf/V6ijjvyPGgr2FpqZ8n4YMcpvAYwh/G6L
+ p9us8hLv
+ WOhyXJKh4+k01gIUBy8qTto1+PVVQ/5lg33aSzZO7WcwTI7NqkYIlMuhBq59riLvcOnC9NJnxaDgLkydUM0+026gyb/4pFJBGMpwa9xpUWzR++5H6q7+nEyRDbdmVT6CgyadGS2Gil9tWXIvvTIVfVDrjO3HqO7GW5tT6G+qjD5C3bfN6uet+mNtdo1eUC56S4XM1NJPmxjP2kYlumSEcQSgzYgB5UogY4nb4FYr4ZrqoGVGoRwX2m5UyZAS0fIMW2nztl3fyyBWjgpBvOEQ6023ZpL7tDo2sqUaYoOHG0Bxx1WYb/YGyQ7G/aai9uAB8rbeoIW5pkbFmU/xBhiSC5tbXATBbmgxA3EEGYmKba1WJxjCV9PtckSU6e249SLceUJ7TEOBntxG5r1K/tMOt8dSdU5txr1V86gfNYfiHPolRejKcDVvFqaLtc9ktsXDfUbFzkwUtbGEPpWkr84XanvRNbejFZdoa6hYT/JngD/9sxvMzwEIhetHpA6JKg/lOvejcbLfjb+pGYnbcVzzWGjuniJkXj15QwJFDeGPwaoEccfmGnK4qrbvqZA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -113,138 +137,58 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On 2026-12-08 20:45 -0800, David Stevens wrote:
+> When freeing memory pushes a zone above the high watermark, always
+> clear kswapd hopeless state (instead of only doing the clear on
+> multi-node systems). This allows kswapd to wake up immediately the next
+> time the low wmark is breached, instead of needing to wait until the min
+> wmark is hit.
+> 
+> Signed-off-by: David Stevens <stevensd@google.com>
+> ---
+>  mm/page_alloc.c | 11 ++++-------
+>  1 file changed, 4 insertions(+), 7 deletions(-)
+> 
+> diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+> index aa1ed599c7c6..f4f6658d4e67 100644
+> --- a/mm/page_alloc.c
+> +++ b/mm/page_alloc.c
+> @@ -2938,14 +2938,11 @@ static bool free_frozen_page_commit(struct zone *zone,
+>  		clear_bit(ZONE_BELOW_HIGH, &zone->flags);
+>  
+>  		/*
+> -		 * Assume that memory pressure on this node is gone and may be
+> -		 * in a reclaimable state. If a memory fallback node exists,
+> -		 * direct reclaim may not have been triggered, causing a
+> -		 * 'hopeless node' to stay in that state for a while.  Let
+> -		 * kswapd work again by resetting kswapd_failures.
+> +		 * Assume that memory pressure is gone and this node may be in
+> +		 * a reclaimable state. Let kswapd start the next time we fall
+> +		 * below the low wmark by resetting kswapd_failures.
+>  		 */
+> -		if (kswapd_test_hopeless(pgdat) &&
+> -		    num_node_state(N_MEMORY) > 1)
+> +		if (kswapd_test_hopeless(pgdat))
+>  			kswapd_clear_hopeless(pgdat, KSWAPD_CLEAR_HOPELESS_PCP);
 
 
-> On Dec 10, 2026, at 12:00, Luiz Capitulino (Red Hat) =
-<luiz.capitulino@linux.dev> wrote:
->=20
->=20
->=20
-> On 12/9/26 9:27 PM, Muchun Song wrote:
->>> On Dec 10, 2026, at 09:54, Luiz Capitulino (Red Hat) =
-<luiz.capitulino@linux.dev> wrote:
->>>=20
->>>=20
->>>=20
->>> On 12/8/26 8:32 AM, Heiko Carstens wrote:
->>>> Commit 64e2f60f355e ("s390: Disable =
-ARCH_WANT_OPTIMIZE_HUGETLB_VMEMMAP")
->>>> disabled HugeTLB Vmemmap Optimization (HVO) on s390 because the =
-generic
->>>> HVO code performs live valid-to-valid kernel page table entry =
-replacements
->>>> using plain stores via pmd_populate_kernel() and set_pte_at().
->>>> On s390, modifying a live valid translation entry directly into =
-another
->>>> valid entry via plain stores violates architecture rules and leads =
-to
->>>> stale TLB entries, translation errors, and crashes.
->>>> This series introduces overridable architecture hooks for live page =
-table
->>>> replacements in the generic HVO code, reuses the existing =
-set_memory()
->>>> primitives for s390 kernel page table updates, and re-enables HVO.
->>>> Side note: the second patch is identical (except for context diff) =
-to
->>>> [1], since it is also required for other page table updates in =
-kernel
->>>> address space.
->>>=20
->>> It seems you might need to do changes according to Muchun's review, =
-but
->>> I went ahead and did some testing given the work we did for
->>> 64e2f60f355e.
->>>=20
->>> I tested the following on a small s390 KVM guest:
->>>=20
->>> - MM selftests with HVO disabled
->>> - MM selftests with HVO enabled
->>> - Ran hugetlb-mmap against a single 2 GiB and HVO enabled
->>>=20
->>> The original reproducer for 64e2f60f355e was running the hugetlb
->>> selftests with HVO enabled in a similar guest so that's covered.
->>>=20
->>> All tests passed. I'm getting the WARNINGs below while running =
-selftests but
->>> this is also reproducible without your patches so:
->>>=20
->>> Tested-by: Luiz Capitulino (Red Hat) <luiz.capitulino@linux.dev>
->> I guess you only test HVO at runtime, right?
->=20
-> You're right.
->=20
->> What if you configure
->> hugetlb_free_vmemmap=3Don hugepagesz=3D2G hugepages=3D1
->> in the cmdline? Did you test this scenario?
->=20
-> I hadn't test it. I see the Sashiko review now. So, I tried this now =
-and
-> voila:
+This exact change was being discussed here:
 
-I have a few local commits to convert S390 to use the generic vmemmap =
-population
-path. This might solve the problem. Would you be willing to help test =
-it?
+https://lore.kernel.org/linux-mm/DM92ROTIF1U8.26CQNH7ZPEBG@nvidia.com/
+https://lore.kernel.org/linux-mm/20261019201321.GJ371161@cmpxchg.org/
 
-Thanks.
+Interesting to see Sashiko triggering on this now.
 
->=20
-> [    0.272986] CPU: 0 UID: 0 PID: 1 Comm: swapper/0 Not tainted =
-7.4.0-rc6.hvo+ #4 PREEMPT(full)
-> [    0.272989] Hardware name: IBM 3931 LA1 400 (KVM/Linux)
-> [    0.272991] Krnl PSW : 0704c00180000000 00000308a2fad132 =
-(__hugetlb_vmemmap_optimize_folios+0xd2/0x200)
-> [    0.272997]            R:0 T:1 IO:1 EX:1 Key:0 M:1 W:0 P:0 AS:3 =
-CC:0 PM:0 RI:0 EA:3
-> [    0.273000] Krnl GPRS: 0000000000000001 0000000000000000 =
-0000000000000000 00000308a3f4e920
-> [    0.273002]            c010fff03e9be350 ffffffffffffff00 =
-0000030800000040 0000000000000001
-> [    0.273004]            0000027e00000002 00000288a2a03c20 =
-00000308a42f4b08 c010fff03e9be348
-> [    0.273005]            00000000802a9600 00000308a4022270 =
-00000308a2fad114 00000288a2a03a78
-> [    0.273010] Krnl Code:
-> [    0.273014]            00000308a2fad120: e3b04ff8ff71 lay =
-%r11,-8(%r4)
-> [    0.273016]            00000308a2fad126: ec9400298064 cgrj =
-%r9,%r4,8,00000308a2fad178
-> [    0.273018]            00000308a2fad12c: ec78ffd2007c cgij =
-%r7,0,8,00000308a2fad0d0
-> [    0.273020]   PGM+PSW >00000308a2fad132: 9110b02f     tm =
-47(%r11),16
-> [    0.273022]            00000308a2fad136: a7e4ffcd     brc =
-14,00000308a2fad0d0
-> [    0.273024]            00000308a2fad13a: 5810a020     l =
-%r1,32(%r10)
-> [    0.273026]            00000308a2fad13e: e300b0000004 lg =
-%r0,0(%r11)
-> [    0.273028]            00000308a2fad144: eb56100000df sllk =
-%r5,%r6,0(%r1)
-> [    0.273029] Call Trace:
-> [    0.273030]  [<00000308a2fad132>] =
-__hugetlb_vmemmap_optimize_folios+0xd2/0x200
-> [    0.273033] ([<00000308a2fad114>] =
-__hugetlb_vmemmap_optimize_folios+0xb4/0x200)
-> [    0.273036]  [<00000308a404ceea>] =
-prep_and_add_bootmem_folios+0x2a/0x190
-> [    0.273041]  [<00000308a404dc90>] =
-gather_bootmem_prealloc_node+0x2a0/0x2c8
-> [    0.273044]  [<00000308a404dcea>] =
-gather_bootmem_prealloc_parallel+0x32/0x50
-> [    0.273047]  [<00000308a4043da4>] =
-padata_do_multithreaded+0xac/0x490
-> [    0.273050]  [<00000308a404e904>] =
-hugetlb_bootmem_struct_page_init+0xa4/0xc8
-> [    0.273053]  [<00000308a40472ca>] page_alloc_init_late+0x22/0x328
-> [    0.273055]  [<00000308a4024cbc>] kernel_init_freeable+0x194/0x228
-> [    0.273059]  [<00000308a38208b4>] kernel_init+0x34/0x180
-> [    0.273063]  [<00000308a2b784f8>] __ret_from_fork+0x48/0x1c0
-> [    0.273068]  [<00000308a382dad2>] ret_from_fork+0xa/0x30
-> [    0.273070] Last Breaking-Event-Address:
-> [    0.273071]  [<00000308a2facc26>] vmemmap_remap_range+0x96/0x110
-> [    0.273075] Kernel panic - not syncing: Fatal exception: =
-panic_on_oops
+I agree with both Zi and Johannes from prior discussions that this
+check should probably be dropped regardless.
 
+Sashiko seems to be simply reporting a behavioral changes as a
+regression, which it can't possibly know from static analysis.
+
+May be worth trying to collect a little data on this, but it's probably
+fine if we reignite kswapd here
+
+-- 
+~Gregory
 
 
