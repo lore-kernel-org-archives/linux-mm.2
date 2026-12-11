@@ -1,100 +1,110 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5C771606A31A
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 05:31:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A159C606A684
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 05:39:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=FBcrh8wV
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=xZtgvWp4
 Received: by kanga.kvack.org (Postfix)
-	id 5D4406B05BD; Fri, 11 Dec 2026 00:31:46 -0500 (EST)
+	id BB3C76B05BF; Fri, 11 Dec 2026 00:39:52 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 5AAC26B05BF; Fri, 11 Dec 2026 00:31:46 -0500 (EST)
+	id B640B6B05C1; Fri, 11 Dec 2026 00:39:52 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 4E8986B05C0; Fri, 11 Dec 2026 00:31:46 -0500 (EST)
+	id A52B86B05C2; Fri, 11 Dec 2026 00:39:52 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id C45AF6B05BD
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 00:31:45 -0500 (EST)
-Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 51E96A09BC
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 05:31:45 +0000 (UTC)
-X-FDA: 85530580170.25.796BD88
-Received: from out30-113.freemail.mail.aliyun.com (out30-113.freemail.mail.aliyun.com [115.124.30.113])
-	by imf26.hostedemail.com (Postfix) with ESMTP id 1DB51140003
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 05:31:39 +0000 (UTC)
-Authentication-Results: imf26.hostedemail.com;
-	dkim=pass header.d=linux.alibaba.com header.s=default header.b=FBcrh8wV;
-	spf=pass (imf26.hostedemail.com: domain of ying.huang@linux.alibaba.com designates 115.124.30.113 as permitted sender) smtp.mailfrom=ying.huang@linux.alibaba.com;
-	dmarc=pass (policy=none) header.from=linux.alibaba.com
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 7182C6B05BF
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 00:39:52 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 06EED404BB
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 05:39:52 +0000 (UTC)
+X-FDA: 85530600624.12.D4F055F
+Received: from mta1.migadu.com (out-236.mta1.migadu.com [95.215.58.236])
+	by imf27.hostedemail.com (Postfix) with ESMTP id BCCA340006
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 05:39:49 +0000 (UTC)
+Authentication-Results: imf27.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=xZtgvWp4;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf27.hostedemail.com: domain of muchun.song@linux.dev designates 95.215.58.236 as permitted sender) smtp.mailfrom=muchun.song@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796967103;
-	b=lhxU3xCHNxVKSt6G5rmz1tziCG6XphshDf89dIF8VO0laaQ/WZ2q0MkcCcT1FNqHUhTDfD
-	owcP1WRj23VVN23/EPJdLRAXutCXFXc0y1Cn2MwmSBKaIwGDTC9gKx6+6B2RME2SUwkR3A
-	rAzBz8aN1QaH+TWV6K1Q0oOJ4DdjEvs=
+	t=1796967590;
+	b=Ct7XZC106gTn9j1u5iUeN8eWF3FF3Nn0/LR//s/lvbKLyEDeIiptQM5Z+vDaAWN/FmT4X8
+	7dvpzV4s+cCLOcNUfoOvO9Yzc7GorjhKA6BhBwCNwHGsC5RLhxqwMAaPpqx5ujWxtlANH4
+	nWAKU1EJerjhG5U0eyiy3eoFw/6EGc8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796967103;
+	s=arc-20220608; t=1796967590;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=+XJKBHhffkAfMqZpOB3s/wokSkTG7UhoQwEpLZ3wEhI=;
-	b=fsYsYF6/8zeKakXat6zfXCS/nNrl83CdTueTv3a41uzvIYhwJHiXsfbkc4xsoFi3x7noIH
-	gfVy9mrkccs+SuqbqN48Y3eVo8KWgVPiNe82CtieKSJFC4MQyHjDCcXtQNW12bfjr/xPk3
-	SlvdRfBryylbawy9U/0SKtOMRz8frII=
+	bh=TbMmXJQvnhEWLwmwKJ7WUsIhrhCbZzATOH1eQK8w32Y=;
+	b=tOHGhr8EsTuhUm8FwvvI9WmwrAP02s7gbxP90pTwvcUro1/K4qLy2bePhYrXloVo9qc8om
+	3snGq/CWVun2MSaTlhpLjFmTPcK4EAO8Pa79zVYVozGhPQ+U8s6h3CIS/R+/dP2OQp4P/D
+	tmsb6DxnQpk+hJsIF8HWpYoIZaye8Mk=
 ARC-Authentication-Results: i=1;
-	imf26.hostedemail.com;
-	dkim=pass header.d=linux.alibaba.com header.s=default header.b=FBcrh8wV;
-	spf=pass (imf26.hostedemail.com: domain of ying.huang@linux.alibaba.com designates 115.124.30.113 as permitted sender) smtp.mailfrom=ying.huang@linux.alibaba.com;
-	dmarc=pass (policy=none) header.from=linux.alibaba.com
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796967095; h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type;
-	bh=+XJKBHhffkAfMqZpOB3s/wokSkTG7UhoQwEpLZ3wEhI=;
-	b=FBcrh8wV4KFHrt7+wNZSf0zTl6rX735ONBya0zQE8RCkoDthSmqokTAnHEkyq6cYsKEiWqhxxIKzhzYpWDnYgLd3bh5H6fuXK9Y2ab362iA+usor1MIwOZLJaoQjtErQtf03r+IYlpl2oDHOhHhIzeCTv2qW53TRrZsX2lv7yYY=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R131e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033065142238;MF=ying.huang@linux.alibaba.com;NM=1;PH=DS;RN=21;SR=0;TI=SMTPD_---0XGyW83._1796967092;
-Received: from DESKTOP-5N7EMDA(mailfrom:ying.huang@linux.alibaba.com fp:SMTPD_---0XGyW83._1796967092 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Fri, 11 Dec 2026 13:31:33 +0800
-From: "Huang, Ying" <ying.huang@linux.alibaba.com>
-To: Joshua Hahn <joshua.hahnjy@gmail.com>
-Cc: sashiko-reviews@lists.linux.dev,  Johannes Weiner <hannes@cmpxchg.org>,
-  Dave Hansen <dave.hansen@linux.intel.com>,  Andrew Morton
- <akpm@linux-foundation.org>,  Michal Hocko <mhocko@kernel.org>,  Shakeel
- Butt <shakeel.butt@linux.dev>,  Qi Zheng <qi.zheng@linux.dev>,  David
- Hildenbrand <david@kernel.org>,  Gregory Price <gourry@gourry.net>,  Zi
- Yan <ziy@nvidia.com>,  Rakie Kim <rakie.kim@sk.com>,  Kairui Song
- <kasong@tencent.com>,  Barry Song <baohua@kernel.org>,  Axel Rasmussen
- <axelrasmussen@google.com>,  Yuanchu Xie <yuanchu@google.com>,  Wei Xu
- <weixugc@google.com>,  Baoquan He <baoquan.he@linux.dev>,  Baolin Wang
- <baolin.wang@linux.alibaba.com>,  linux-mm@kvack.org,
-  kernel-team@meta.com
-Subject: Re: [PATCH v2] mm/vmscan: don't demote in memcg limit reclaim while
- the node has room
-In-Reply-To: <20261210133942.3155944-14-joshua.hahnjy@gmail.com> (Joshua
-	Hahn's message of "Thu, 10 Dec 2026 06:32:48 -0800")
-References: <20261207085435.4189472-1-joshua.hahnjy@gmail.com>
-	<sashiko-outbox-256026@kernel.org>
-	<20261208111848.3155944-3-joshua.hahnjy@gmail.com>
-	<87se067kl4.fsf@DESKTOP-5N7EMDA>
-	<20261210133942.3155944-14-joshua.hahnjy@gmail.com>
-Date: Fri, 11 Dec 2026 13:31:32 +0800
-Message-ID: <87bj6s5qob.fsf@DESKTOP-5N7EMDA>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	imf27.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=xZtgvWp4;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf27.hostedemail.com: domain of muchun.song@linux.dev designates 95.215.58.236 as permitted sender) smtp.mailfrom=muchun.song@linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=+P8FxdJEn6ub8HCVfl69jVSylkj9xA1Deo8yxEWFTGs=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796967588; v=1; x=1797572388;
+ b=xZtgvWp41Ot+zhSKoBoBQEkdW3Bk9qOWhlR4ZW+LyiKODgvoGojEElZarab2AcycQlQILFiX
+ ZwJz3JpWVEMSOmyMLgERrQt15vkkDKCTy1NJZab1lOY6131kbvCtJT4J57tk5VgI0Tx9q83bRWy
+ 5NFnrYy71ZZawJoPdxQLHsoQ=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id 905ccdef0d86ba9b;
+	Fri, 11 Dec 2026 05:39:48 +0000
+X-Mizu-Trace-ID: 905ccdef0d86ba9b
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain;
+	charset=us-ascii
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=ascii
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 1DB51140003
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH v2 0/7] mm/hugetlb_vmemmap: Add page table update hooks
+ and re-enable HVO on s390
+From: Muchun Song <muchun.song@linux.dev>
+In-Reply-To: <51dec564-71eb-46c9-991d-f207dca83630@linux.dev>
+Date: Fri, 11 Dec 2026 13:39:32 +0800
+Cc: Muchun Song <muchun.song@linux.dev>,
+ Heiko Carstens <hca@linux.ibm.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Oscar Salvador <osalvador@suse.de>,
+ David Hildenbrand <david@kernel.org>,
+ Vasily Gorbik <gor@linux.ibm.com>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>,
+ Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+ "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>,
+ Michal Hocko <mhocko@suse.com>,
+ Arnd Bergmann <arnd@arndb.de>,
+ kasan-dev@googlegroups.com,
+ linux-mm@kvack.org,
+ linux-s390@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <1F395698-F5F1-4194-A4C9-5496C4845A2B@linux.dev>
+References: <20261210115613.2684136-1-hca@linux.ibm.com>
+ <51dec564-71eb-46c9-991d-f207dca83630@linux.dev>
+To: "Luiz Capitulino (Red Hat)" <luiz.capitulino@linux.dev>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+X-Stat-Signature: gdfp8i1wf9emh7m6g61dct8qqz7e1ei3
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Stat-Signature: c3wjoxr19q9qbngxiw6fd6cm8ihwknst
-X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_SANE_1,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
-	version=4.0.1
-X-HE-Tag: 1796967099-135911
-X-HE-Meta: U2FsdGVkX1/rbvZLakVHbJIZyKkdMP2tZ5eGYFp74uH9jLMudTfEgTmYw8AW1XcTi3p9wLxrR/qNXlJuaOLTiSxmEr6GpoX1lsJozwz4L8Fo6n/J/tJHT8NIGogEMA8633My+fAVvabkzE4cEKDmc3+5CxfYRu0IGQHUzZ1zEBM7NXzCmOPSWtA/alwZIpfryFHZW6mxKNjvRXhMUrXBATdaHw3cFazL3TpV17lmlL9SZiGMJ2KzbG4rIRlrEZ1M0qp6ucJ8BD/piWJXbxeYk+4PwCW86VdCmaTnvbBm0JHxfn9URci5bdGkVbaPuIigLUddHcpexb6rFmLeJTCKUahjbGqBIP0g1m0VVeSFGfroMsCo8vAZk6f9TTJtAAJ17IuWYSTo+epWHg9RxMb+VNC6DsX9yuSPvDr+MJ4I8tBEFvJpxhGgKUQtJyQ9W4PL6ViQKZg0Znv7lW5KMXqCiziUqyprma9pwIiew1a43A9koU6YPDX1M7O1rMEQKovxmumo2Hc4hx+4Qy0atSal6+zcPZLvhG5c12gqYrBLEpwcHzQEtkAmvBtEMzuSF/r7jSgX+ZqM1I96scb2ZbilgFyRipcZWkfUf9vmo5M3bQJ05SC11wvkj8QPQT28hOuaTO+DS06aPZSBs2YEGQjM8QcnDQs8lNR+/9MJ7Zvxxm+cRvYdKULhb+DWDYVxBu3AikOR0V+Dj8QSlIhDyYN2YOHjSKgNlv62CCi7CNZk4NWoHjyPwK0ASR6GcY1hNBtNUvZPLTGax2V7vgf5NavIcNWOosX/8MXRijVjzQNJVg0l/FE4vN4TLq/0+pRGii93qWXFtyaz1EHR7kDQlxEznC1t0VFOzv0xaUKwsu9aKeOx9r49alrKrabBggYJVfqV+sN1ZuPjsIzFy23syMq6bn9s0NmJKFegXw6ZaynDcDfQlyikPGAsABhrm5wHoh2O3X1kC25Ju44t8sDthaI
- dVpOzoEU
- 4IFvaaIPnNjy8HDRuaFGuXu9/ST0VYfH11QQFh/sWzNMlC0+oJfO+OGuHe+9thCw/AJOwJ4pF8FY007qbm30R4RfrSc0NLvyPFW7VSWNmILgOSXrqBPi1ujw8fPQ5HCe0HEYMo+CrOShZiu+UnXBVJwzBb6FZLiJK9W6lfRSnxrN2w8/JY2cXg6n53xRpIT4wcgIF8zNha4ZQjscI+yV2srzDz5KTNr0RxxOcPw9ghaj2ywT3kTYxBXl8kxeDavZPs9q3pMK9tTbv+57rIdP5n+Y8pd3lZ0b1QpbHP46PCN/F/2XpaHadcLTzjuMtkX1mEMQNUtoncgW2tB3FxKatqlzP+wmHoXNdZS/KagrwZ5QGeKjwO/pzWWeKwv59zyFkEycvn+B+cOyt5Cmmkr+Xnib8ZL4rdfVXzQTjA7vWI6pL4h1CeCpEfcRqvbdwonOLOAhkaUMIO+Ox45MJnnRMLctKysis3eBKcgaEqoEw57Pjx343aZP8Hcylq+/jn7TJocXoS/O/hBQDXvpTXDmFrBXgWRJIH10Nmv95
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: BCCA340006
+X-HE-Tag: 1796967589-197916
+X-HE-Meta: U2FsdGVkX191ftUqV41W91d1G7zdh9SWE4xp9yFhOR5V5M9jDM4fmEe4X9DpH89OMucFcpaBft+Q5Cxhh7mA1/pkW0mEAlD9Xdf4rXJmFDVQ1DJrdeS1EGI9ZtBN4z/EtAP5aRGiU953Zq9BxcV+PizDHzDNb5dg8kFFMQJe1z+QXkM4JFxan5ZToM1vHnIKMf8s1/bWwXeUF/wt3RaGUHnH7DOBQoBc0tUAPhZnSguUdyM1BDmgYpT3HPJakOAfh3s4K/Plb2muViP8jtWxVaEhLImaFrlxL/Hi+Sfd0CnaehiqYgp0/4bR4tBPxZVb5i9rbuBtzBW4RXEsTznJlxXbRWsHU34+i+H0+5HSD3wPuSZc3WtBou+FaQIlXPaNo6556aM0uDUh1Im2F7JCKb/13MSwHwBZQY6vZ0Bgo6ogyYLgDnMhA43L60TrY+3CSuMDrbgt8u79mxZi15+IvZv2mNwqgADjOaLK2GVk1MZfVmadAe0eLjwk+zazdGF7IGEgO7CGmfnBGv9TmurK67kn74NHiiowhJSYy+yXx1v+rAUrdwCabNLdA8fxLdJeXKAxdXDz4THE4xQKqJp+ozBtuWVfRY6lOT+K10j1F//Hk1BJXa2xMwd/V81W3Ar3VYmj1a72LKbUd9gPA/gwDDwT2tTpncy6HmHjdyZiVAzXAhoV1ZKUsAuFXKKXun13ZcXx/KA2a6XNEo1gW9iYi4hO4YX9EfEaLCbHbxq0rJFabAzFE6Sk0JV34cpxu47qI4yo5mgl2Nv7YNMG9qpAJkHa9IKe29vSZfy4Sq4ydJC1RRys/HiSuoG0Dolol58T/hd2xEWMFDO4n4ixscebz0CUNU5+IIO07aM17oX3KA0JLRedBvnxwCK1nlWP827AMgGGFnXIcXGQr1AE9Mtm4Chd9d5PqfEibIZiktX49PygLK/DdJ8CglzlWm2nReiGdrAPqfqC0MDJmgUeEke
+ v/TVWp6R
+ wI8OC1dtA06pk69DXE37pyHTQNliRYrZvteBcDYEHpY6uF4k9LyONhoW0u3tJqDEOoqc/adNWgvhSo14j6ZQi/HugYiMEg7fMAESw3O4mt45uKgvWMD1uiWXuaLpvvMERMNU/+JIWL6E50tUP8ZTYK4jtGsom4y2tMEKyl7XDTdfbuwo71XsHMtF6w1QSW36RXLK4KQ2aBup72fONm2qBItTs8wxYlNMbZbEosisnZsJzwQycXGcrN5HtvMm6ZGw43LfX3DWj79a1QjUUnHNhPRbpgXr3BiqYeM1m7K7CY3CeuHFAiBVhzytgJC2UEk7BoFeLFxMg1WfUmq6pQQbb/jCw8ApOtgUUdpFuyNkvvgNJ4+48eoSawMdBKMxs+6Wak6vqqFAODzjDrHrUY6fbEEXhdv+FC6Z4Jz48rZseoFkGJGLX95WTExWzcAruiTXb/TDQqt23IzKZRRDQKtidJiwTWytDmiM8/CF4/b2cphl9MmYLScEfW6jl+VZNGflAFOshXbcjOpP+o2g=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -103,166 +113,149 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Joshua Hahn <joshua.hahnjy@gmail.com> writes:
 
-> On Wed, Dec 09, 2026 at 07:35:35PM +0800, Huang, Ying wrote:
->> Joshua Hahn <joshua.hahnjy@gmail.com> writes:
->> 
->> > On Tue, Dec 08, 2026 at 08:54:48AM +0000, sashiko-bot@kernel.org wrote:
->> >> > v2 --> v1:
->> >> > ==========
->> >> > - Use a new iterator to check the limit against WMARK_PROMO + step,
->> >> >   rather than using pgdat_free_space_enough directly. Thank you
->> >> >   Ying for the suggestion!
->> >> > - Factored out the check into "prefer_swap_to_demotion()" to make it
->> >> >   easier to read.
->> >> 
->> >> [Severity: Low]
->> >> This isn't a bug, but the patch revision changelog ("v2 --> v1:") is in
->> >> the commit message body rather than below the "---" separator, so git am
->> >> will keep it (and the reference to the non-existent
->> >> pgdat_free_space_enough) in the permanent commit history.
->> >
->> > :p That's a mistake on my part. Forgot this wasn't a cover letter.
->> >
->> >> > +				    struct mem_cgroup *memcg)
->> >> > +{
->> >> > +	struct zone *zone;
->> >> > +	int z;
->> >> > +
->> >> > +	if (!sc || !cgroup_reclaim(sc) || sc->proactive || !memcg)
->> >> > +		return false;
->> >> > +	if (mem_cgroup_get_nr_swap_pages(memcg) <= 0)
->> >> > +		return false;
->> >> > +
->> >> > +	for_each_managed_zone_pgdat(zone, pgdat, z, ZONE_MOVABLE) {
->> >> > +		unsigned long promo = promo_wmark_pages(zone);
->> >> > +		unsigned long mark = promo + (promo - high_wmark_pages(zone));
->> >> > +
->> >> > +		if (zone_watermark_ok(zone, 0, mark, ZONE_MOVABLE, 0))
->> >> > +			return true;
->> >> > +	}
->> >> 
->> >> [Severity: Low]
->> >> Can the lockless watermark subtraction underflow here?
->> >> 
->> >> promo_wmark_pages() and high_wmark_pages() read zone->_watermark[] and
->> >> zone->watermark_boost without zone->lock or READ_ONCE(), while
->> >> __setup_per_zone_wmarks() updates WMARK_HIGH before WMARK_PROMO:
->> >> 
->> >> CPU0                                CPU1
->> >> prefer_swap_to_demotion()           __setup_per_zone_wmarks()
->> >>   promo = promo_wmark_pages(zone)
->> >>                                       zone->_watermark[WMARK_HIGH] = ...
->> >>                                       zone->_watermark[WMARK_PROMO] = ...
->> >>   high = high_wmark_pages(zone)
->> >>   mark = promo + (promo - high)       <-- unsigned underflow
->> >>   zone_watermark_ok(..., mark, ...)   <-- negative min, returns true
->> >> 
->> >> If watermarks are raised (e.g. via vm.watermark_scale_factor) so the new
->> >> WMARK_HIGH exceeds twice the old WMARK_PROMO, mark wraps past LONG_MAX.
->> >> __zone_watermark_ok() assigns mark to a signed long min, so the check
->> >> passes even with zero free pages and forces swap on an exhausted zone.
->> >> 
->> >> Separately, if balance_pgdat() decrements zone->watermark_boost between
->> >> the two helper calls, the boost is double-counted in mark.  Reading
->> >> _watermark[WMARK_PROMO], _watermark[WMARK_HIGH], and watermark_boost once
->> >> with READ_ONCE() and clamping the step at zero avoids both races.
->> >
->> > Ah yeah, I guess that can happen. Shouldn't be too hard to fix:
->> > unsigned long promo = promo_wmark_pages(zone);
->> > unsigned long high = high_wmark_pages(zone);
->> > unsigned long mark = promo + (promo > high ? promo - high : 0);
->> >
->> >> > @@ -250,6 +279,9 @@ static bool can_demote(int nid, struct scan_control *sc,
->> >> >  	if (nodes_empty(allowed_mask))
->> >> >  		return false;
->> >> >  
->> >> > +	if (prefer_swap_to_demotion(pgdat, sc, memcg))
->> >> > +		return false;
->> >> 
->> >> [Severity: Medium]
->> >> Can disabling demotion here reintroduce cross-tier LRU aging inversion
->> >> when the memcg already holds colder pages on lower-tier nodes?
->> >> 
->> >> prefer_swap_to_demotion() checks only the top-tier node's free watermarks
->> >> and the memcg's swap availability, without checking whether the memcg has
->> >> reclaimable pages on lower-tier nodes in allowed_mask.
->> >
->> > Yeah, this is on purpose. I mean, say there are reclaimable pages on
->> > the lower tier. This still doesn't change the fact that pages that
->> > should just get swapped out are spending extra time in the lower tier
->> > before getting swapped out. Also, for the case that I'm describing in
->> > this patch, the pages in the lower tier are only there because we are
->> > trying to manage a cross-node LRU when the entirety of the in-use memory
->> > fits in toptier.
->> >
->> >> When proactive reclaim or earlier kswapd pressure has already demoted
->> >> cold pages and top-tier DRAM later rises above WMARK_PROMO plus one step,
->> >> try_to_free_mem_cgroup_pages() still scans the local top-tier node first
->> >> and directly swaps out or evicts warmer top-tier folios.
->> >
->> > Yes, I think scanning toptier first is indeed a gap for this scenario.
->> > I do think that work to improve that (i.e. reverse that) is a good
->> > orthogonal effort.
->> 
->> Yes.  I think reversing node scanning order in shrink_zones() can help
->> when memory usage > DRAM and < DRAM + CXL, or right at the margin.  I
->> thought about it while reviewing your V1.  It surprised me that Sashiko
->> suggested that too!
->
-> Hi Ying!
->
-> Yeah, Gregory and Johannes were discussing this and I think we all
-> looked into it independently as well.
->
-> From what I found, one thing that I found was that memcg reclaim does
-> its best to pressure each node equally when the memcg needs to free up
-> space. This makes sense if each node should be treated equally, but once
-> we introduce tiers, I think maybe we need to revisit this.
->
-> The reason this matters for reversing the node scanning order in
-> shrink_zones() is because I think that alone doesn't really do much.
-> As I understand it, what we want is:
-> 1. Try to reclaim all the requested nodes from the lowest tier
-> 2. Reclaim remaining pages from the next highest tier
-> 3. Until we reach the toptier, and then we try again from the lowest
->    tier again
->
-> But instead what happens is when we get a request to free nr_pages,
-> we try to free the same number of pages from each node since we
-> ping-pong back and forth between the nodes up to 12 times.
->
-> 1. Reclaim N pages from node 0, and N pages from node 1
-> 2. Increase the value of N
-> 3. Go back to 1, up to 12 times.
->
-> If we simply just change the node scanning order, we would just switch
-> the order in step 1:
-> 1. Reclaim N pages from node 1, and then N pages from node 0
->
-> But it doesn't fundamentally change the fact that we're still trying to
-> free the same number of pages from both nodes.
 
-IIUC, **reclaim** N pages from node 1, and then **demote** N pages from
-node 0.
+> On Dec 11, 2026, at 11:58, Luiz Capitulino (Red Hat) =
+<luiz.capitulino@linux.dev> wrote:
+>=20
+>=20
+>=20
+> On 12/10/26 6:56 AM, Heiko Carstens wrote:
+>> Commit 64e2f60f355e ("s390: Disable =
+ARCH_WANT_OPTIMIZE_HUGETLB_VMEMMAP")
+>> disabled HugeTLB Vmemmap Optimization (HVO) on s390 because the =
+generic
+>> HVO code performs live valid-to-valid kernel page table entry =
+replacements
+>> using plain stores via pmd_populate_kernel() and set_pte_at().
+>> On s390, modifying a live valid translation entry directly into =
+another
+>> valid entry via plain stores violates architecture rules and leads to
+>> stale TLB entries, translation errors, and crashes.
+>> This series introduces overridable hooks for live page table =
+replacements
+>> in the generic HVO code, reuses the existing set_memory() primitives =
+for
+>> s390 kernel page table updates, and re-enables HVO.
+>> Patches 1-4 are from Muchun Song [2] (many thanks!). They make the
+>> generic early page-table paths honor architecture-specific allocation
+>> orders and initialization, and convert s390 to the generic vmemmap
+>> population path. They are a prerequisite for HVO on s390.
+>> Patch 5 adds the vmemmap_update_pte() and vmemmap_update_pmd() hooks
+>> to mm/hugetlb_vmemmap.c, patch 6 adds s390 helpers, and patch 7
+>> re-enables HVO.
+>> Side note: patch 6 is identical (except for context diff) to [1], =
+since
+>> it is also required for other page table updates in kernel address
+>> space.
+>> Tested with 1M and 2G hugetlb pages, including boot-time cases, using
+>> mm selftests. Everything seems to work as expected.
+>> /sys/kernel/debug/kernel_page_tables also shows the expected 4k =
+vmemmap
+>> mappings.
+>=20
+> I performed similar tests:
+>=20
+> - 1M run-time all mm selftests (HVO enabled & disabled)
+> - 2 GiB boot-time (Muchun's command-line) only ran hugetlb-mmap for =
+this
 
-We need to consider direct reclaim too, IIUC, which needs free space in
-node 0.
+Thanks for your testing.
 
-> I think what we need is kind of a rehaul of the semantics for memcg
-> reclaim, that we should apply equal pressure to every node within a
-> tier, but we should be iterating across tiers first.
->
-> With that said I think that work could be orthogonal, it doesn't address
-> the problem that we're seeing here in this patch, which is that we're
-> wasting cycles demoting when all the memory fits within DRAM.
->
-> After writing all of this I'm realizing that I'm speaking only for the
-> classic LRU case. I'm not entirely sure about MGyiLRU, I think the
-> behavior is actually quite different there...
+>=20
+> All passed now, with the exception that I'm getting this new WARNING
+> even when HVO is disabled. It doesn't happen on mm-new w/o this =
+series.
 
----
-Best Regards,
-Huang, Ying
+The warning comes from patch 4 ("s390/vmemmap: Use the generic vmemmap
+population").
+
+test_hmm gets its device-private range from request_free_mem_region(),
+which allocates from the top of the physical address space
+(DIRECT_MAP_PHYSMEM_END), i.e. above ident_map_size.  s390's vmemmap
+area only covers ident_map_size and ends below __abs_lowcore, so
+pfn_to_page() for those device pfns points above __abs_lowcore.
+
+Before patch 4, vmemmap_populate() went through add_pagetable() ->
+modify_pagetable() and rejected such a range with
+WARN_ON_ONCE(end > __abs_lowcore), making memremap_pages() fail early.
+The generic population path has no such check anymore, so populate
+succeeds and the same check only fires later in vmemmap_free(), which
+then bails out and leaks the vmemmap page tables/backing pages.
+
+It is unrelated to HVO, which is why it also shows up with HVO
+disabled.
+
+Minimal fix is to restore the check in vmemmap_populate():
+
+int __meminit vmemmap_populate(unsigned long start, unsigned long end, =
+int node,
+                               struct vmem_altmap *altmap)
+{
++       /* The vmemmap area ends below the absolute lowcore. */
++       if (WARN_ON_ONCE(end > __abs_lowcore))
++               return -EINVAL;
++
+
+This keeps populate and free in sync and restores the previous
+behavior (the out-of-range chunk is rejected at memremap time).
+
+Please note that this will still trigger a warning, now at memremap
+time instead of memunmap time.
+
+Thanks,
+Muchun
+
+>=20
+> [   99.799302] WARNING: arch/s390/mm/vmem.c:422 at =
+vmemmap_free+0x80/0x90, CPU#1: hmm-tests/25943
+> [   99.799311] Modules linked in: test_hmm(E) xfs(E) virtio_blk(E) =
+virtio_net(E) net_failover(E) failover(E) prng(E) aes_s390(E) =
+dm_mirror(E) dm_region_hash(E)
+> dm_log(E) dm_mod(E) paes_s390(E) crypto_engine(E) pkey_cca(E) =
+pkey_ep11(E) zcrypt(E) pkey_pckmo(E) pkey(E)
+> [   99.799326] Unloaded tainted modules: test_vmalloc(E):1
+> [   99.799334] CPU: 1 UID: 0 PID: 25943 Comm: hmm-tests Kdump: loaded =
+Tainted: G            E       7.4.0-rc6.hvo+ #2 PREEMPT(full)
+> [   99.799337] Tainted: [E]=3DUNSIGNED_MODULE
+> [   99.799338] Hardware name: IBM 8561 LT1 400 (KVM/Linux)
+> [   99.799340] Krnl PSW : 0704e00180000000 0000025d2d8d6ac4 =
+(vmemmap_free+0x84/0x90)
+> [   99.799344]            R:0 T:1 IO:1 EX:1 Key:0 M:1 W:0 P:0 AS:3 =
+CC:2 PM:0 RI:0 EA:3
+> [   99.799347] Krnl GPRS: 00000000fffffe00 000002d57fe00000 =
+0000025d2ed52020 0000000083552c00
+> [   99.799349]            0000000000000000 00000001fe673660 =
+0000000000000000 0000000000200000
+> [   99.799351]            000002d57fc00000 000000ffffc00000 =
+000002d57fc00000 000002d57fe00000
+> [   99.799352]            0000000000000000 00003fffffffffff =
+0000025d2d8d6a74 000001dd2deff7a0
+> [   99.799358] Krnl Code:
+> [   99.799361]            0000025d2d8d6ab8: af000000     mc     0,0
+> [   99.799363]            0000025d2d8d6abc: a7f4fff5     brc    =
+15,0000025d2d8d6aa6
+> [   99.799365]       PGM >0000025d2d8d6ac0: af000000     mc     0,0
+> [   99.799367]       PSW >0000025d2d8d6ac4: a7f4fff1     brc    =
+15,0000025d2d8d6aa6
+> [   99.799368]            0000025d2d8d6ac8: 0707         bcr    0,%r7
+> [   99.799370]            0000025d2d8d6aca: 0707         bcr    0,%r7
+> [   99.799371]            0000025d2d8d6acc: 0707         bcr    0,%r7
+> [   99.799372]            0000025d2d8d6ace: 0707         bcr    0,%r7
+> [   99.799373] Call Trace:
+> [   99.799375]  [<0000025d2d8d6ac4>] vmemmap_free+0x84/0x90
+> [   99.799381]  [<0000025d2dce345c>] section_deactivate+0x2ac/0x2c0
+> [   99.799388]  [<0000025d2dca72de>] __remove_pages+0x6e/0xa0
+> [   99.799391]  [<0000025d2dd4f5b6>] memunmap_pages+0x246/0x2c0
+> [   99.799395]  [<0000025cadd61b76>] =
+dmirror_device_remove_chunks+0x146/0x1e0 [test_hmm]
+> [   99.799400]  [<0000025cadd6275e>] =
+dmirror_fops_unlocked_ioctl+0xfe/0x310 [test_hmm]
+> [   99.799402]  [<0000025d2dd7aa3a>] __s390x_sys_ioctl+0xfa/0x130
+> [   99.799407]  [<0000025d2e54e312>] __do_syscall+0x1c2/0x4c0
+> [   99.799411]  [<0000025d2e55d03a>] system_call+0x72/0x90
+> [   99.799414] Last Breaking-Event-Address:
+> [   99.799415]  [<0000025d2d8d6a8c>] vmemmap_free+0x4c/0x90
+
+
 
