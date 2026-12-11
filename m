@@ -1,100 +1,92 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6B191606A31A
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 03:11:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D9023606A31A
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 03:15:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y0kU0hEx
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XdO2z+LZ
 Received: by kanga.kvack.org (Postfix)
-	id 814946B05B3; Thu, 10 Dec 2026 22:11:44 -0500 (EST)
+	id 9A36E6B05B4; Thu, 10 Dec 2026 22:15:21 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7C4896B05B4; Thu, 10 Dec 2026 22:11:44 -0500 (EST)
+	id 953766B05B5; Thu, 10 Dec 2026 22:15:21 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 6B44F6B05BD; Thu, 10 Dec 2026 22:11:44 -0500 (EST)
+	id 869246B05B7; Thu, 10 Dec 2026 22:15:21 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 3FEAE6B05B3
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 22:11:44 -0500 (EST)
-Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id AC36C80912
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 03:11:43 +0000 (UTC)
-X-FDA: 85530227286.29.EFDC44C
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 62FD66B05B4
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 22:15:21 -0500 (EST)
+Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id D14A240910
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 03:15:20 +0000 (UTC)
+X-FDA: 85530236400.24.80DC06D
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf10.hostedemail.com (Postfix) with ESMTP id 01148C0010
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 03:11:41 +0000 (UTC)
-Authentication-Results: imf10.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Y0kU0hEx;
-	spf=pass (imf10.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	by imf11.hostedemail.com (Postfix) with ESMTP id 385494000A
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 03:15:19 +0000 (UTC)
+Authentication-Results: imf11.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=XdO2z+LZ;
+	spf=pass (imf11.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796958702;
-	b=GrHOn3sweTffw/NBIJSyhEdYUmjfVjnV4CMu/LjLoaiTdgTpkTQgG2cWqV5eUSNi7Jd9RR
-	W2jjIfANLDNWnwu49q0+CZPWb+bsmxqubjiLEIlXI7w1OHKFeSScJ0VIL3gMZcHTuO2fVj
-	bwLF/rowavoAKZe2RLTc4DX4SbRlCy0=
+	t=1796958919;
+	b=EoGNHH1YJB01Fct7aQK03WXALmizhgxYcWDJkZZ955LosY21GcOXWZD/evFY7NZeDgXYUd
+	Jl+pmsGtLLCaPwYhniLwYxHcrbKtYn9NHhnmRlfNFiqfwwwFBWcN7b30d1Y+95S6oG7Ptd
+	9K7e6B1fx7lQFn9rdz6Sa9M4rfOJkVk=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796958702;
+	s=arc-20220608; t=1796958919;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=XyLLn8b1HUctLpi4MQMBBjcakKYybsPxBUxpfePqS2U=;
-	b=HGvBjdOoP7+wxwRTH0MnV7a2o4aQRvoXQmEJQsLmZDjMQW3h3KS1svwYj2ICBC4D+q7Bzw
-	L/3Z1LwlAQu4u/EU8e6KcEHcQCD5JsgHwLXYWlWeeY7HjLi99ohrCfuMU6WOT1MVyDkDuO
-	8EckbnyRqFQFnNsO/t+yCHxg03vYe2o=
+	bh=FjO4+yRnPHaTfbbEkXLUKmMsfl1NwdYIDsQEFG0Qj1k=;
+	b=szYFlM3cgRUfbo3FPBdqBDfjmpbfCZeoVx3z0yQtd8g9JLt44W8SDbHbZ8FyXMUIlD+mNj
+	5cpaxyrgIXJJ0+eb3lXA5LueQYS1OxEoLCb3Zp3/GRka5nUFe+Yakksxj/HgkfuGz/wz2X
+	eiMf4frBeH5QX1NoOakdBcjWfQwd1vc=
 ARC-Authentication-Results: i=1;
-	imf10.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Y0kU0hEx;
-	spf=pass (imf10.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	imf11.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=XdO2z+LZ;
+	spf=pass (imf11.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id B8B86601C8;
-	Fri, 11 Dec 2026 03:11:40 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 953351F0093B;
-	Fri, 11 Dec 2026 03:11:39 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 9ECA56132E;
+	Fri, 11 Dec 2026 03:15:18 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D51E91F0092B;
+	Fri, 11 Dec 2026 03:15:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796958700;
-	bh=XyLLn8b1HUctLpi4MQMBBjcakKYybsPxBUxpfePqS2U=;
+	s=k20260515; t=1796958918;
+	bh=FjO4+yRnPHaTfbbEkXLUKmMsfl1NwdYIDsQEFG0Qj1k=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Y0kU0hExyp7EheIcwp+OHi5tC7oLx0597QXAdu4iJI+qAjunNt2JOz/0bZZ9Chw32
-	 fcJ/JCE5Rm5tJY/Wyzt2XPXRWsvql3KKaupmrfB0w1LVL4efAeFSl08FPUeazZgz5I
-	 Wzy3S5oULO+mIiXACGjsHNnh6S+p3MsBYf2CGTqG+FGy0MpUW1Ivwnsh/s42Hxfo4P
-	 dYeJiiTdvj+G0zYFt6ZUoaTfXe009btO3HhV0u+UunXP/mC7Uufw3sQmtmOgVWggZt
-	 63NisT+c/J2RSAs0Ufj1c3po4NCzqCa1ExmCYueqGwSV9OCcB0H89sAnerU17SPqzf
-	 Yuvl9r0Lv4Klg==
-Message-ID: <sashiko-outbox-262427@kernel.org>
+	b=XdO2z+LZsX/8Xv22rNG0D+r2Nz4+b2dZEgKQS3TcDddW5QoMxPCLxwo2FuQWkzp6z
+	 EWpyLfUnnH+wRH8xTw7l3ud0cYClzaPEbZyhHkLZPWCeeVGznB2LrQJIHvwx0oj9DV
+	 a/Wx3uPMkseEzYgiyj29FzK84BJeFNz+WjYd1BXye495WdtmP8ds4X1vqkmUgIZDOl
+	 5mZ12F1CSpVRVcfbfnpluQmFog+N/Vid0KlDjhzx9VApTOrdm/SjMI8HIekaepyQWt
+	 j0B03tJHoEQtmibUccJrb9mmmsEa23GGzw7sYjp84EG3Q0tT64RjfCxY6dl1xp4FYl
+	 kSGMUWhXcHF9w==
+Message-ID: <sashiko-outbox-262441@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] mm: vmscan: honor the page budget in scan_folios()
+Subject: Re: [PATCH v3 02/10] mm/madvise: factor shared LRU folio handling
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Hui Zhu" <hui.zhu@linux.dev>, "Andrew Morton" <akpm@linux-foundation.org>, "Kairui
- Song" <kasong@tencent.com>, "Barry Song" <baohua@kernel.org>, "Qi Zheng" <qi.zheng@linux.dev>, "Shakeel
- Butt" <shakeel.butt@linux.dev>, "Axel Rasmussen" <axelrasmussen@google.com>, "Yuanchu
- Xie" <yuanchu@google.com>, "Wei Xu" <weixugc@google.com>, "Baoquan He" <baoquan.he@linux.dev>, "Baolin
- Wang" <baolin.wang@linux.alibaba.com>, "Johannes Weiner" <hannes@cmpxchg.org>, "Michal
- Hocko" <mhocko@kernel.org>, "Roman Gushchin" <roman.gushchin@linux.dev>, "Chris
- Down" <chris@chrisdown.name>, =?utf-8?b?SmFuIEFsZXhhbmRlciBTdGVmZmVucyAo?=
- =?utf-8?b?aGVmdGlnKQ==?= <heftig@archlinux.org>, "Steven Barrett" <steven@liquorix.net>, "Oleksandr
- Natalenko" <oleksandr@natalenko.name>, "Brian Geffon" <bgeffon@google.com>, linux-mm@kvack.org
-Cc: "Hui Zhu" <zhuhui@kylinos.cn>
-In-Reply-To: <632c83459906353d482dbbe35f7dcc2d224feb8e.1796872040.git.zhuhui@kylinos.cn>
-References: <cover.1796872040.git.zhuhui@kylinos.cn>
- <632c83459906353d482dbbe35f7dcc2d224feb8e.1796872040.git.zhuhui@kylinos.cn>
+To: =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, linux-mm@kvack.org
+Cc: kernel-team@meta.com, ljs@kernel.org, liam@infradead.org, surenb@google.com, vbabka@kernel.org, shakeel.butt@linux.dev, pfalcato@suse.de, david@kernel.org, jannh@google.com, akpm@linux-foundation.org
+In-Reply-To: <20261210031403.3567263-3-gourry@gourry.net>
+References: <20261210031403.3567263-1-gourry@gourry.net>
+ <20261210031403.3567263-3-gourry@gourry.net>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 03:11:39 +0000
+Date: Fri, 11 Dec 2026 03:15:17 +0000
 X-Rspam-User:
-X-Rspamd-Queue-Id: 01148C0010
+X-Rspamd-Queue-Id: 385494000A
 X-Rspamd-Server: rspam03
-X-Stat-Signature: nick653y3faotjicf9kqnbafnmncx4bm
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: yqmxngdbzk6mtquyrcipdf1nxe9wwjqk
+X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796958701-474612
-X-HE-Meta: U2FsdGVkX18IgXC+zHDifjbq2LmduCex8MZFg0tckTkh5s0Qv5/ExndU2HgkIAQi8z5Ot53UHeOW2Lv+gaqyJIHdUDxlqXdGueawAEiQ08fvIMsS8iwInUYopL+SEqqFw0No0We6TOdS58OOWXqUfcqZIgpfxHOiaGvwT2ocewmB+++rYU/GgICjiLxY3FoQW64+muTLzcCXeoVxrpTx7AObT+noV9781uqph62mBFVP4MVfQs9d2IEn/pGyrNTUJsDKAk9SaDmvLPuOJEJ0jh+6KzrLhc7SkPOPcmvCezRVhLwJ8UgOAOiLuRXDBBiRj0XuJhqQxArOJFz0p+q2k1u2Q+pgqLhXY/DXBcUUeWGZN/djdPBlEfWoIqQuhGxR9QPtYLSpnyq+65VLeYHNxDUkcHEWCkZlPMe+ZcJJ13FFSjFBSnuBCqOxFXV3I0UhbP330Gp/J0gg3cvmHWgsj5ETIeoNWBvsb/iJysbmRMeVmpiYUGNmLKAFfIaeeaWA6EvSevXUlv7GnUxodh9sPpfPkCeSvtikD0Nxy+fqSZZUcSHOVmWYqJc66/yz3eMudXUF95B3JA6mH06WgM9Q+tZlSwacvDGTbartmWpbc1h0jy6FoM7Wmqdb3ziFHgHD+xwMbAnT+MmXLjyYv46S88filnlkNXw/haLG57k2lLeUfc1dZcqUq5rcTFkUvauI4b5QCh+T94S92ruPAgF1mBFRfewlmrPjecTxAFWgmf8aqJMBDoc9Ny39BeCbUKj5a+YlV099FgAAzrnQozyRN7EWNr8AypYlgvIo40M5UZDbrye92ih0fV1h2V0niy+ZU0GuwIZ3NFftL7ItbQu7Up9QeufAEMoigaKOOnfG9QKoXnQVr/7boRwqc+/USGITDMG8apVEg5wtRr5zAXvvqEL+qMSZg6+9fgrAniqP5i7SHlnAm0YnzNqVZKbnprOPYWYT3pAiCVb0rSg1EP/
- y6CogH7Z
- hIQPlEPvv2wRY6V0gIDiwhCNOYH+vMQs854AcrkfZzJlXexmURdJBSd+m3YX/oxytpM2OEZ5+CcJobflRp63lnRF1IkjB34VOE90jKpND1wkCB9xASc6XhdOjjIJXbzvVnCxlLTPfwAzVVXU2r/Q5DNOMe+gYOhiAOxkhS9mdw6OGzfwqLk2lsMMTxQqugYaFqp4H66YBvy503oKOpkXMpqW0Vgvj7PvXhuOH8IkTYTypt9GL2sVnLxduN+WOT8jS6Is3Y1mImJZAlyyc9nth89EYnxpvn5JOxEPq37xaXBGJUduNMPW9hvrnzbDAtKv6JN/jcPVcHXSx3Lv/pXSkRGLsdkvOk6+OcY+ktaY29gdbIm67rooP4aNTMS55e/DUKvpcbJIMGd+qcPChFj6xerDKvLp6MWJil+QIy9BdGUaItoqeBn1umCmOV1hv7iGdK32T79F7Xe0Vo3qFtvBnEqUQUOwhY128Q3U7MxXZG1v4kGZLOvwrJJrZW7qXJZSHyORFoETnFpATLoh1mzeCQpqppCz/LXsejHgFrudreReQ/H+IdKgIHseDytUBJBjF9wrlkwok/9jfpCgVECd3ATXDKTn0KEw+bep+kWFjatMaBmv6JyL/9xX++4VTRqYSPP4SpKnLWODBg9iK5bGA3e4PkF7DVPTTBJNYWWffvvxrsR4f5giCj7M9xMVn5UPpasPB7eWeXRZKGyXomUW17gn2Ao7F3c+lELe3GkshYnHcpr+4Mws04TrPbwaG5a4uFv83w9YVTNoEf/hGXGgIf1Ju4aWJ0GdbP7DLHIJ+zi4foUh6KZryLz7ovqnvzTWqMBUdInjB8CBN/mw=
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796958919-347043
+X-HE-Meta: U2FsdGVkX1+QrmZ2FKLovj2aoe5oJE+6tJQbcqSvb4w1CEfesptpYrO6ZovdqUaAfKBmTttDLzcPe/7ZnGb6NqbVtp4Lt+XFgL61ffUOOcQjLogxs0FY4Es5FtA6wSpiJopF5d5FVPJLntcB4LSyAp3ZTxceaLN0gvJdbpzv6uuHuDs62nF2K1A4F7MsXpL/KKIxBLFB8wg8dnSFrAcAseofhce9J8YuvR5x2T0ZCYK4d/n0p+VRqO7/xlYtmvfjYROUk/6tlq2Aq71HT4eriwGyLj1FLPucexdyaqtVhKzQcwUCIQIWcaG3L65iTpaHUexx6Ve+n2gWlqCeY3CGx64jLz7xRUcMBT8KRG7CIDqaobj9Ro/q+ZFQlsm5THIAFvVhdWA/7TpIvg4cONxOcUqwuVrll3Qf5Z+aXGDyVLSIYcNdq5A0Ik+hQ+KBPLFqSaWX70E93hz7ij0EC7+iSNwovls5afnr0w6zamPCznHVCODAMIgpGm0RXHotVIVUn7GlOBh1DMMiR8za7THBwQVLkRSDvagaohDoh+sw8NvF7/V90LePEl9EaPi1vGKmaX0vA7WsSlXY68dxiAkHy85oXhe/AqgFGQ6QsWVCllgOZDDPoEYm2i7Y1Q3CI1Nh2P66AG4bNC/c+v+1rU1D+XIgjbLu25lKKwxZ3LeFX2S0CsEowHRv08kat0WBcubdteTQ9cxmBpY9AVz9HZUwcQjNgEUrFMLdwynGuWK8jxHP3xIzSvojlQZu13gFVSUPYxqrs5uMqRY4erdglLALLYBMSdLz3cmcjzpbBAeN2xMIEkv3Ob06ZS3g/hIHsfTXNa1AM2Y/Yc4XYULDt8pOcbPuwg9slgnNovIw8I/Aa3t2aa1AZBSI8Dp89ZNUTtjQLlNq0kOCnkNfTMoo4z/y3BzJNoj724uEfvtnoisD5Cf3h1ASXgFbh72SmOLDBODR96DG0HGHBjMp2cKlnHY
+ oKh/toRK
+ SPWjJftsUh9iWB1AdDtqHkxJRKgSQ/3UQzivvlqTVLzg03EGssjIKCXNaggJJnBjAlEDJ/mWnrxeFStv9w5fRWdlwfAjKvUe241aAq5G3s8PWO1KeRkOWMS+zikKTSgk7SydUC4soDLvcg3yHejxrVmPjvFfyKJzXfFGPfZgeeARfpTLPbwWoWiRYjuNkypnkJ1zeJT/HqSKX5dCbFO/iKTLN70wZG1GPYgIYslem5KlQPvopngb3tJwE85/yPi+2OBt+FgUoESPxz4TcrBKAZD0zpievHHRTGfLfTw6asxnRuWsSgQSmGaARaDlj/hoYqv2kYT18ck1eGH83FHMbDu1jEmasw/32BlmRzgLCp8BemQ5P4TJhZycv6syhzAPpi2yaVFLn1pmW+9GJ0TGFzXAFUmspXXbsHBMUHE6FEfd9DQjVlyCgqcLZ3neCAxJts+NRcb5bALLmVvJ4Gs9S4yarTtX8rCANE5LQp/DktVZDD+yHFobKOxFUK3Fj55PRq8mK7b6EaaOeyiO1GN70F+R7Vb95VtlO6VQxuqHXzNGFratkxRz9e0AKTTkC7LZZgqIYc0apbaiEzcHRV3x9Ul2woOqv0JMyx92UT8LPq9rx2q/bl5I5dftA6124lML1DyQUTuWx7FKnxGLmWomstNcKr28xQuo0yA207IbLZgiS3tHR2LENHs+EaoWpYNvA/5tnKK0tAFLGwX95XvhSJgCAZRwm0LqdAuPVwpaLgUIJ3HrBYuNKoyLde/gM+D0YGRcmpxXyFLU5j5eDl2cX1pEYOGIUwJoGOMlQe4hRwpSvFx+ZPUuAtWR1ERrZ54yf8GN2Lo8NNWMJDbKksLA9eg0ZNw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -103,145 +95,31 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Critical] mm: scan_folios() makes folios larger than MIN_LRU_BATCH
-  unreclaimable
-- [High] mm: scan_folios() returns 0 on lazy-sorting batches, breaking
-  callers
-- [Medium] mm: scan_folios() deducts skipped folio size from remaining
-  and aborts
-- [Medium] mm: scan_folios() delta <=3D remaining fragments reclaim
-  batches
-- [Low] mm: Fixes trailer cites ac35a4902374 instead of af827e090489
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] mm: commit message falsely claims change to madvise_pageout()
 --
 
-commit 4a55f8f19d38f0a4c52458dbbf3c951ff487956c
-Author: Hui Zhu <zhuhui@kylinos.cn>
+commit 137d9e2f2b4406a402b6513ef5f43a82e5724f93
+Author: Gregory Price (Meta) <gourry@gourry.net>
 
-> mm: vmscan: honor the page budget in scan_folios()
->
-> scan_folios() decrements remaining once per folio while isolated and
-> scanned count pages, so a batch can reclaim more pages than nr_to_scan
-> allows: with one page of budget left, isolating a 4-page folio still
-> reclaims all four, overshooting the debugfs lru_gen nr_to_reclaim limit.
->
-> Count remaining in pages and skip folios that do not fit the budget.
-> When the budget is spent without isolating anything, return 0 so the
-> caller stops instead of rescanning the same folios.
->
-> Fixes: ac35a4902374 ("mm: multi-gen LRU: minimal implementation")
-> Signed-off-by: Hui Zhu <zhuhui@kylinos.cn>
+mm/madvise: factor shared LRU folio handling
+
+This commit factors the shared folio filtering and LRU handling from the
+huge-PMD and PTE paths in madvise_lru_pmd_entry() into helpers and renames
+pageout_anon_only_filter to pageout_anon_only.
+
+> Also rename pageout_anon_only_filter to pageout_anon_only to match the
+> helper's parameter, and drop redundant parentheses from the file pageout
+> check in madvise_pageout().
 
 [Severity: Low]
-In ac35a4902374 ("mm: multi-gen LRU: minimal implementation"), scan_folios()
-did not take nr_to_scan and debugfs run_eviction() did not exist.
-
-Should this cite the commit that introduced nr_to_scan in scan_folios() and
-wired it from run_eviction() instead?
-
-  Fixes: af827e090489 ("mm: vmscan: apply proportional reclaim pressure for=
- memcg when MGLRU is enabled")
-
-> diff --git a/mm/vmscan.c b/mm/vmscan.c
-> index 11c430ccc4289..26b7058544f47 100644
-> --- a/mm/vmscan.c
-> +++ b/mm/vmscan.c
-
-[ ... ]
-
-> @@ -4888,7 +4888,7 @@ static int scan_folios(unsigned long nr_to_scan, st=
-ruct lruvec *lruvec,
-> =20
->  			if (sort_folio(lruvec, folio, sc, tier))
->  				sorted +=3D delta;
-> -			else if (isolate_folio(lruvec, folio, sc)) {
-> +			else if (delta <=3D remaining && isolate_folio(lruvec, folio, sc)) {
->  				list_add(&folio->lru, list);
->  				isolated +=3D delta;
->  			} else {
-
-[Severity: Critical]
-Does this make every folio larger than MIN_LRU_BATCH permanently
-unreclaimable under normal MGLRU reclaim?
-
-try_to_shrink_lruvec() caps nr_to_scan at MIN_LRU_BATCH (64 pages on 64-bit,
-32 on 32-bit) at all priorities.  For a 2 MiB THP or any folio larger than
-MIN_LRU_BATCH, delta <=3D remaining is always false and the folio is skippe=
-d.
-
-Those folios stay pinned in the oldest generation, so try_to_inc_min_seq()
-can never advance min_seq.  Reclaim then exhausts priorities and triggers
-premature OOM kills while cold large folios remain unreclaimed.
-
-[Severity: Medium]
-Can this fragment reclaim batches on mixed-order workloads even for folios
-that fit in MIN_LRU_BATCH?
-
-With nr_to_scan capped at 64 pages in try_to_shrink_lruvec(), isolating or
-sorting a single 4 KiB folio drops remaining to 63.  A following 256 KiB
-folio then fails delta <=3D remaining, is rotated to the head of the list, =
-and
-terminates the batch with only one page isolated.
-
-That multiplies lruvec->lru_lock cycles, shrink_folio_list() calls, and TLB
-flushes per reclaimed page.
-
-> @@ -4896,7 +4896,8 @@ static int scan_folios(unsigned long nr_to_scan, st=
-ruct lruvec *lruvec,
->  				skipped_zone +=3D delta;
->  			}
-> =20
-> -			if (!--remaining || max(isolated, skipped_zone) >=3D MIN_LRU_BATCH)
-> +			remaining -=3D delta;
-> +			if (remaining <=3D 0 || max(isolated, skipped_zone) >=3D MIN_LRU_BATC=
-H)
->  				break;
->  		}
-
-[Severity: Medium]
-Should remaining be decremented when a folio is skipped for exceeding the
-budget?
-
-When run_eviction() passes a small nr_to_reclaim (for example 10 pages) and
-the first folio is 16 pages followed by 1-page folios, remaining -=3D delta
-drives remaining negative and breaks out of both loops before reaching the
-smaller folios that fit.
-
-Sending budget-skipped folios through the else branch also rotates them to
-the head of the generation list and spuriously accounts them to PGSCAN_SKIP.
-
-[ ... ]
-
-> @@ -4919,7 +4920,11 @@ static int scan_folios(unsigned long nr_to_scan, s=
-truct lruvec *lruvec,
->  				type ? LRU_INACTIVE_FILE : LRU_INACTIVE_ANON);
-> =20
->  	*isolatedp =3D isolated;
-> -	return scanned;
-> +	/*
-> +	 * The page budget is spent without isolating anything: report no
-> +	 * progress so the caller stops instead of rescanning the same folios.
-> +	 */
-> +	return isolated || remaining > 0 ? scanned : 0;
->  }
-
-[Severity: High]
-Does returning 0 here discard forward progress when sort_folio() consumes t=
-he
-remaining budget?
-
-Because remaining -=3D delta counts sorted folios as well, a batch of 64
-promoted or protected pages in try_to_shrink_lruvec() exits with sorted > 0,
-isolated =3D=3D 0, and remaining <=3D 0, causing scan_folios() to return 0.
-
-Callers then treat the LRU as exhausted: isolate_folios() skips its retry a=
-nd
-switches LRU types, evict_folios() skips try_to_inc_min_seq() even if the
-oldest generation was emptied, and try_to_shrink_lruvec() and run_eviction()
-abort with cold folios still behind the sorted ones.
+Should the reference to madvise_pageout() be dropped from the commit
+message?  This diff does not touch madvise_pageout(), as commit
+53ccaa2cfbf6 ("mm/madvise: convert madvise_vma_behavior() to use
+vma_flags_t") already removed those parentheses.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796872040.gi=
-t.zhuhui@kylinos.cn?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210031403.3567=
+263-1-gourry@gourry.net?part=3D2
 
