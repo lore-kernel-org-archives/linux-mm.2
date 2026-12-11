@@ -1,137 +1,110 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 11F58606A325
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 20:41:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7B8CE606A327
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 21:14:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LVljBMc2
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P05Ei2ca
 Received: by kanga.kvack.org (Postfix)
-	id 265246B05B0; Fri, 11 Dec 2026 15:41:23 -0500 (EST)
+	id 98B5D6B00EF; Fri, 11 Dec 2026 16:14:13 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 217206B05B1; Fri, 11 Dec 2026 15:41:23 -0500 (EST)
+	id 93C7B6B05B1; Fri, 11 Dec 2026 16:14:13 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 0DD616B05B2; Fri, 11 Dec 2026 15:41:23 -0500 (EST)
+	id 809F96B05B2; Fri, 11 Dec 2026 16:14:13 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id D83F96B05B0
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 15:41:22 -0500 (EST)
-Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 67E2A1C43E1
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 20:41:22 +0000 (UTC)
-X-FDA: 85532872404.22.7EF59A4
-Received: from mail-ua1-f41.google.com (mail-ua1-f41.google.com [209.85.222.41])
-	by imf31.hostedemail.com (Postfix) with ESMTP id 983B820005
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 20:41:20 +0000 (UTC)
-Authentication-Results: imf31.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=LVljBMc2;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf31.hostedemail.com: domain of alexei.starovoitov@gmail.com designates 209.85.222.41 as permitted sender) smtp.mailfrom=alexei.starovoitov@gmail.com
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 10C716B00EF
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 16:14:13 -0500 (EST)
+Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 7400180BAB
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 21:14:12 +0000 (UTC)
+X-FDA: 85532955144.17.1169B87
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf03.hostedemail.com (Postfix) with ESMTP id C7A232000E
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 21:14:10 +0000 (UTC)
+Authentication-Results: imf03.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=P05Ei2ca;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf03.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797021680;
-	b=YWbsaKjL+PHkNYUumlzf/MrTb4Z6IqasjcI295aWXQbN6QbAgpWap7JECGcLjYWlPkXnuC
-	M/5M8AQsfa1Fr3xistfe+gAlHQpYjUwRsZtkNHJKFFT5DLK32+/MvKvmDkkWzY3J9jLMFy
-	x14OzIGZ+rTttnraaSvGzDe2RM5O1IQ=
+	t=1797023650;
+	b=Og+/mDwgvUlICzg9OV48oCRsBhu/HeaxxafqUlhO/Z3FGXcsskpRQge9jkHcJFF1pAwX45
+	/V4DMuZL1P0TfbgRp4wDcdsPX+RbFSa8IL7j4iQya+2Q8I7aUbcAAtXa6IUBTaJCIm/ZfD
+	45OaTNtTiCxoSCOL/wrqW53PpvEFcb0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797021680;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797023650;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=RDpEbqg4haURPt6BRdqi7B79edhM5yyEWlsZiBHjvPc=;
-	b=iYJYnbMkPpgI7uZzxTKHKuyiKIhvBQUflGklHw5da+P9jyZoTLwbk/X0cEA1mTMhjiZU7t
-	SfhCmXF8OOc/5ul8RjncMrpxzANfvUSSSDMEritDE+TGcq7NxMBwHDwwEFwsRyeCyhGxN+
-	48eKebJ18ur2G/vLf8zwnWe7tdN6pEk=
+	bh=ZxQE6k01Hwjbp00RJ4T28p+mUXXIFm4OpghSF1NWC5A=;
+	b=o2Jd1fbqBWfPaQ1q+1jBBRgodRfGCO1C81pm4N9pz0VzOtgA6lTmHDR8Sjep3T5sAlHeKj
+	XqKWaYxw4My1rGPIkPmhG2H5xnQtTM/LMpezjZYUv4E03tDUArONcVN6owMVvMn3BhtVjT
+	lNkBpavdMyxtNn86Nr2TF3AX3qProHc=
 ARC-Authentication-Results: i=1;
-	imf31.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=LVljBMc2;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf31.hostedemail.com: domain of alexei.starovoitov@gmail.com designates 209.85.222.41 as permitted sender) smtp.mailfrom=alexei.starovoitov@gmail.com
-Received: by mail-ua1-f41.google.com with SMTP id a1e0cc1a2514c-9906034086cso386688241.1
-        for <linux-mm@kvack.org>; Fri, 11 Dec 2026 12:41:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797021680; x=1797626480; darn=kvack.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=RDpEbqg4haURPt6BRdqi7B79edhM5yyEWlsZiBHjvPc=;
-        b=LVljBMc2tAJxoUMzGy4X1WWgA6NZAmzANsuADGom2BMU0Q1bXq4Qbyr+bqfrPJ83yi
-         hT+L6SnQ9ANEYzArzzZ68z9Jza+qINAt6bFRGNZSzp2V7Sf9j+Bggoy5M6vG2EWI+j0j
-         kHn9e4BrJbAUiTms67EymFJDgqXav9QtgSAyyJg41cy/GA3mTizWX6jdcJuJNgH1Yk+N
-         +kxarZAlxaM+qVwnoW7wxBMylClntAoTWNCTCI4unkW517wA4CjRlemJj+Uiwx0S6qXj
-         WJDRVMwFWm4T1GYFpwgsIq/mdvGLmXspPb1w60nazHHvUo8hbm52+Z66UuXEdSTAwRsz
-         C1VA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797021680; x=1797626480;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=RDpEbqg4haURPt6BRdqi7B79edhM5yyEWlsZiBHjvPc=;
-        b=1zx6P2j5L2p2P+Y6iChpBrRxj3LHsDRJ57eb5OLFh1gCYCCTGypJ/IG/mESCW8pc+W
-         Oe4+yljY9ow6pGWs3ShT7p7EkrZERLpVzF+YfrLECklARtGzKHR1B9ADcixtXHVmR8Nu
-         RGwGYUUC0BDEDU9Vfucw8g6l/06KxUI4Y7oN7hc1y6hcWukcugV7jZWvrObnVzK0o1qz
-         xHZpbSrQft98ekl+L1FfvBVLjjLiqPkpboOjUd6FQexefPb31nw1pph75nEg9RgbfydS
-         V1S9UIW/X2QeoA44BhB7bKELPjQUVTO0EoMjdqfHq8ytnDUfA/+rIjFV1e5JOW3iVl/s
-         Gziw==
-X-Forwarded-Encrypted: i=1; AL+hErF4w6/pKCWqc6MtFkDzukGOgX7RJWWqCrxu1QDcvAZL3qVm+AEWXo6f7OLkagLd5KLg8/6pxEsQxA==@kvack.org
-X-Gm-Message-State: AB4q+uEAj/KKnQ8LhUScTPEL46IAxkL5M6jdnGZ8+71WFGdv4gwsGo7J
-	ke61ppniV7cbMDm7gTm7DSOuiQenpo3I5TId7S2WsTIQv/1yQGvWHQtf
-X-Gm-Gg: AZFdTZf3ixDb5Hx/CxR+kja/GQ/hB/4MX1gE+r0krPlRQuxK995niuWArQoccKlqGw0
-	zT4BrmVn1i0/f4Q/4PXBqpCRhdiaNsEcsFi2KfHisekT5h1ad3+jxtMrY9yxoKY3GFrhSS9CeQZ
-	HF3dknPjLqjSsaK0aa4cSem6DyVY9EZPUeXCrXZdAZnDDu8TBHVIGgH2xPcsB7LOPzT3On0n9fj
-	jds/lN3ZCG6zinE/StYO69cAMn79dx+a/Fj9OP+Xl84e/A9KGEg3FQOGBqjb5zazidT6ZQJ1Wy+
-	X36Su/elQyMbGUREM+ZAiVEgaepeUbJ3TOJJEETjOqQcdb9IBedFB5HmsM92Ry4RDC21NG1Jj+t
-	GE/Q4hKD25Gxy2IkqLSal9eSPOZb2IeJxyt3MQCO0SKRLGKOcqYvLG0GlUUoMdnM9VoFsCcQx4H
-	3MraLQLS4SbkXTPGjbF3EBvlOb5omQPBMLIJ+KstC6PVhPjZlIHkmoNoVnfbS2lMfix6yUL57Uu
-	qpmkOA6kRQ9AyExAMweeKLOaJpuq3pMR7qdxk5kPRsQHwy/6S0kRWIkFXazdtXjuSyn+iaH9w2e
-	M5rCUagQTJE+iNT/DWQNkGfuNDJLXzAzIinrDkh92W8UEttWDQjIsKwNHtuesMmX4MT4I/OYq97
-	tEa2ArwvRgUr8L6wnlEP0F6/Cu9QenaY3VQ==
-X-Received: by 2002:a05:6102:5cc8:b0:7cc:1ace:fd06 with SMTP id ada2fe7eead31-7db73132987mr3048727137.20.1797021679442;
-        Fri, 11 Dec 2026 12:41:19 -0800 (PST)
-Received: from [127.0.0.1] (14.43.72.136.bc.googleusercontent.com. [136.72.43.14])
-        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-9a12d330b63sm1348931241.12.2026.12.11.12.41.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 12:41:18 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 11 Dec 2026 12:41:15 -0800
-Message-Id: <DNI70OZ3KVNY.3POOM468KFCKI@gmail.com>
-Cc: "Daniel Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko"
- <andrii@kernel.org>, "Andrew Morton" <akpm@linux-foundation.org>, "Johannes
- Weiner" <hannes@cmpxchg.org>, "Michal Hocko" <mhocko@kernel.org>, "Shakeel
- Butt" <shakeel.butt@linux.dev>, "Roman Gushchin"
- <roman.gushchin@linux.dev>, "Tejun Heo" <tj@kernel.org>, "JP Kobryn"
- <jp.kobryn@linux.dev>, "Eduard Zingerman" <eddyz87@gmail.com>, "Kumar
- Kartikeya Dwivedi" <memxor@gmail.com>, "Martin KaFai Lau"
- <martin.lau@linux.dev>, "Song Liu" <song@kernel.org>, "Yonghong Song"
- <yonghong.song@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>, "Emil
- Tsalapatis" <emil@etsalapatis.com>, "Ihor Solodrai"
- <ihor.solodrai@linux.dev>, "David Rientjes" <rientjes@google.com>, "Suren
- Baghdasaryan" <surenb@google.com>, "Josh Don" <joshdon@google.com>, "Sweet
- Tea Dorminy" <sweettea-kernel@dorminy.me>, "Chuyi Zhou"
- <zhouchuyi@bytedance.com>, "Yafang Shao" <laoar.shao@gmail.com>, "Lian
- Wang" <lianux.mm@gmail.com>, <benbwgardon@gmail.com>,
- <bpf@vger.kernel.org>, <linux-mm@kvack.org>, <cgroups@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH bpf-next v5 00/13] mm: BPF OOM
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Ben Gardon" <bgardon@google.com>, <chris@chrisdown.name>
-In-Reply-To: <CANgfPd85VR3FzhhVPk37C0bo7LKysLOCNMU4sO6DHBBzisGKNg@mail.gmail.com>
-References: <20261209183232.2129429-1-bgardon@google.com> <DNGS5BHFVOCI.3MUJ9QDFC4NVE@gmail.com> <CANgfPd85VR3FzhhVPk37C0bo7LKysLOCNMU4sO6DHBBzisGKNg@mail.gmail.com>
-Content-Transfer-Encoding: 8bit
+	imf03.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=P05Ei2ca;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf03.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 15EDD61D14;
+	Fri, 11 Dec 2026 21:14:10 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0F081F01563;
+	Fri, 11 Dec 2026 21:14:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797023649;
+	bh=ZxQE6k01Hwjbp00RJ4T28p+mUXXIFm4OpghSF1NWC5A=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=P05Ei2cah3o7lIM29SgsfJxOlxXUl4Vbl2agLC7UGzvizrs6/IMD6Ev7ahSAXJYTD
+	 5uzWpQkixeHWHB621apAdDwnPeVcA37uyEB1IcqVMuLWE4KrEhgP2qAW9T9mU7zyyj
+	 NojA9lLlfw6Eyqmm0Mcyh4IQTpsiDh9fm+2WJL6bKb0La7C5e1COKiASSvby3e/DlN
+	 Q7SoJ9sWiDhap7Jg3182IoRxl/Z4H0RLwtkOUh3G1Vx9jrTePw11qZpeBX+iMZuHrr
+	 dy74ajFV4LdFAMw38lkrLRqeEpqFzYtW1bXEWQ7VwHyopk//t/DEXyIYnSreKAj3zT
+	 3PzYhcWg0VebQ==
+Message-ID: <sashiko-outbox-264603@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 06/18] lib/lz4: import upstream LZ4 sources verbatim
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Michal Wilczynski" <m.wilczynski@samsung.com>, "Nathan Chancellor" <nathan@kernel.org>, "Nick
+ Desaulniers" <ndesaulniers@google.com>, "Bill Wendling" <morbo@google.com>, "Justin
+ Stitt" <justinstitt@google.com>, "Richard Henderson" <richard.henderson@linaro.org>, "Matt
+ Turner" <mattst88@gmail.com>, "Magnus Lindholm" <linmag7@gmail.com>, "Russell
+ King" <linux@armlinux.org.uk>, "Thomas Bogendoerfer" <tsbogend@alpha.franken.de>, "James
+ E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, "Helge Deller" <deller@gmx.de>, "Heiko
+ Carstens" <hca@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
+ Gordeev" <agordeev@linux.ibm.com>, "Christian Borntraeger" <borntraeger@linux.ibm.com>, "Sven
+ Schnelle" <svens@linux.ibm.com>, "Thomas Gleixner" <tglx@kernel.org>, "Ingo
+ Molnar" <mingo@redhat.com>, "Borislav Petkov" <bp@alien8.de>, "Dave Hansen" <dave.hansen@linux.intel.com>, x86@kernel.org, "H.
+ Peter Anvin" <hpa@zytor.com>, "Minchan Kim" <minchan@kernel.org>, "Sergey
+ Senozhatsky" <senozhatsky@chromium.org>, "Jens Axboe" <axboe@kernel.dk>, "Andrew
+ Morton" <akpm@linux-foundation.org>
+Cc: linux-s390@vger.kernel.org, "Yann Collet" <yann.collet.73@gmail.com>, "Nick
+ Terrell" <terrelln@meta.com>, "Gao Xiang" <xiang@kernel.org>, "Juhyung Park" <qkrwngud825@gmail.com>, "Chao
+ Yu" <chao@kernel.org>, "Jaegeuk Kim" <jaegeuk@kernel.org>, "Eric Biggers" <ebiggers@kernel.org>, "Herbert
+ Xu" <herbert@gondor.apana.org.au>, "David Laight" <david.laight.linux@gmail.com>, Sungguk <sungguk.na@samsung.com>, "Jaehoon
+ Chung" <jh80.chung@samsung.com>, "Marek Szyprowski" <m.szyprowski@samsung.com>, linux-crypto@vger.kernel.org, linux-mm@kvack.org, "Jonathan
+ Corbet" <corbet@lwn.net>, "S. Biplab Raut" <Biplab.Raut@amd.com>
+In-Reply-To: <20261210-lz4-vendor-upstream-v4-6-3e06db958eee@samsung.com>
+References: <20261210-lz4-vendor-upstream-v4-0-3e06db958eee@samsung.com>
+ <CGME20261210210447eucas1p1b58a2338567ba43262317ee604df6902@eucas1p1.samsung.com>
+ <20261210-lz4-vendor-upstream-v4-6-3e06db958eee@samsung.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Rspamd-Server: rspam11
+Date: Fri, 11 Dec 2026 21:14:07 +0000
+X-Stat-Signature: zae3fz5c9ky7eh3xkmk6q8opc1yurexq
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Stat-Signature: ykwf3j1fm5p5pu796f3to59k4yuyni5w
-X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 983B820005
-X-HE-Tag: 1797021680-287544
-X-HE-Meta: U2FsdGVkX19RWPK6np0NdBauGkmWiQMhMK1UvliIyqNeciNBI59s92umCyMwbv3HEgCis23/WmFSNIPkN2C9MbDhQ039lF8UgBYK9uJdVGr8u/WfH7lNQxh+Ojuhe0cQCE4f2+YRpJCze6WsdrZgNZZ/VI/TG0GesnEXbq0RYYUwwFj4YwvVPLRsSaP7QtaqawqXF/cgDwEH4arDXDJ6kt4Mhh4JQo5vLF1z8tVfXPf4ojX4htliS0pQMtyMCpVrDkooKIf4FtAiIB2Ex/vqStVf3COBjcoNj4kkVlaKGEZhlu0mzjMMIRvrRL4Bs/Pt6E/5EUfZaF9ri0iVdbqdJ46p9kiUTUDjppdpg2GkwHxOq6vECrg7fAutF/C+rm8dbaeva5wfyoj4zrZ5y1iE6sIPVo+TEQZVrMH8rA7N/Wdr0yTWkObDHRAQD57fZU8re2NGgGowgQFlqTkgrTHD6Vuf0sa8NyQr+oGhgnRXnh8NUTdzvflCgGzoqyMYZ4RCaPZsBliiKvMQoFFMkDBYXwylVppdQS10oi8mYr1wjHgECtAujQQYQeMR8Zac2lxToM7jYosbFUyNp9z378dDvgG4rlK9eRsrMXSER7rMIYdnOKkac8fFBAvZFYmMXMLoPY2xl8WS4apcq1fosn6oDKBnfsBBZSGsqO4DCBoFDKaXldrsSXfWViv5JC3gC8BhF7ZqroYTSL2Q7UzzfZdiQcVBX6CS5G6QEdMpu6rOvoZ2Ms1Q/5vRMZCejltH0wmq1cnx0U1GMTTpQyMoATrXrbZ5IF9dVC5854SBe9S2eCjzhSqbYBg4ataz7Zkc9qXN78l9qx2H3bI1OplQ7ZvCpxwAsT7MtzDrIA1iimER8UnSXuRpSLrbQzZ0z/zdOazWYTGdsC7blkRRpom/rMhy4qTTrJRtfCg5bryn9PO0aeMpSpC9bv/z95SZd5FR2HF+DsKUxM3aw/HTFIhL2Wd
- /VcdK+xt
- JNiUqpc6VZ9XogFsw7UZfAh4hRLoXU3WZbjwt7vqQa4iyHM5+PPJvaDT5cJg3Sjn25eqz49z/e9m9f9GrM2Nmyyixb6NuU4BriKhmqlazGbFxyDghHcFp97HO5oPtrTGKvoc8G995e0urTTFTM8tcQk8o7KNoyBSf0HoD6k0EXR2Aa7SR6HxofNmlVkrRRzQPQ3R2EtUDTrlUWMs9fDqt717OmRAPVXME8Ddrpoufga0uqMB6U1UZHt+rSApD5IrTK/F59n9kRvjuvFrmiyssgAnnJeFIjIqgZDjnHCq5X5AcegA0LqFuuXMEIgUpoUKvuM3BSBBoU/McZHhvqF4jBjnWYG8G6QgYNsS4IWOPs8ZemLUzKInT4TK6hYYYB8JI+uICtywbh5Mx2EgL4jzYNr6oIeDk3SNFfVRRlo/jhBubY8acF5PvYQR519dnuEBTwdYTytYgTWiAGdOGNT7SzZtD7LYL4Mxd/7Vnwigh8RVya99kNdM8BuIbfG13PpXjMBbso6zDIyEn5VKqWtGwYjAaJnV6NqoNivSpSZCfqhFE8zrG/2WUoCxbcgO8nEbYQK8XVkVDROs0iFaq+5/F/vQERjzXWkDDqx2vVSWEkU/spAdfx1GfPvl3rO72Jt6hZQMxHV5xrYLWIBtM/z1+ptVd4YyTLJx92T9S+jzEW/hSPJgGFYQ9NnMl1mhNZ1+dwazwjE80O8nUfnvOwz2/YIUn/xcec0JPfA6OHoLGCc5W8JEhslY+uSBb+MyoI6PbCoD8YVmn/hLgioKbBWyRilE+OLarwicXTvPY0tDe2Sz+8f4=
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: C7A232000E
+X-HE-Tag: 1797023650-542207
+X-HE-Meta: U2FsdGVkX18RrMMYBJk2w3Bn6a3HNePmRxmKg+ETYO0hcUBIJuSTCU5vHY63h68hW3jxt9jtiOKrV8I/88LjucEu0F7UuIFFQHpQ14BaX6JCzYHOZMWoIG6iCPEsGV7VAJJzEarjLEDRkmNSZXcjMUKxlNi+leANZqqPMO9yBYtdV7Oj2HUSlYGFGJf3UxnDUx2eSOs0X0Jhrln6LeUIcUrXs4D9msPSBsjMjDzta1UNswOHCGGk6melvBPeHgtS9+rrn7CMVwM5Ssmro5CWtaybqfHjIJ0ZCeF0/4vw+QgxBK+URH/3AiaUQFiGjBZsjpQ6Cf3DSFFzIJaoz3pHjV2PMy9nRNukjd0qYx5Y6zm8Ua7nZKAnNG6vItFG6/xKqmAGPpk9SIDqit2S4iw8pkgu/VkKAsSA/rI/nGn3ulPnJL3S3NQdBNuxQQkx1PYlRg5zCMuB4/sjOXb2mSe2Htxf3hZyBDxA0J3f8vDoy6yXxtLvXpF788tTmKnrE6fMbo2lg8MFfNzQ/TS7yEaIY1Y5W4+ptpgHYrNJnc4DtTqckGd1IHSxRfA/GVXWpnrjE616fqOtqf+7PA2BTGBf74PJMJqwEMKWIUsPMYAGXBUjk27I+pYeKAxe0xGahHsqgVkz/l+e24Yn/IJW6a+NJ5Kc/q6f2czsfoYxKavPgMCoeHgW9cRGxp0fkFt2JJ0cohdrwQXqR52ERrRWTjQjaiHWY3zko7Nves8MXzpBiNsMHKKt9Rlb9HG+oo7//+GSW4Joes3weGZtkDIc4PE2cRKixuBZg0Lt1i7bx/pEt5u8LNMY6mnqEd6/UcYk+tsPyP1tCrQbPDVGSgo420du+HhocvI6jCDL2KFy4QOq+XNrC/2sZI2ot6y9ggmcqm2HKUaAh5vC+e4qSMYYmUnQUifgbxkL2HfJ9d9q0Lt5/rGiyGNiz0kKs9CIZSrDC2/yMZ1vXD4nYZOFG4mUNE7
+ fmNJ0gH2
+ EesW68x8FJowt20N/SL/0ZzG/Y+CO7YZOGpBSiR8V0X6W/pgrRaYWDrVt8B5m/7nxv1D0EjRqmVVq9BSt11TZ0U2+wWCfmoYzZ7bJhUH8qsIfvL8/Gr5T+JvjxA67qk53Dus71+GT3wjI+dgYieOpW3nUfQZGu72LnwMouCoiw8ZLIf1lbX36ZYqghl8VThjzHYoF80v5A7u9IpMbTZa7C6wBM8+XF0G3Q/VE5ToIB5yDOkpFFGFwuxbdecHbXBenbiMLkSBDeGOMLdUig/2sAUKlKOv81oXv6I2u7rQMENT71BhC5VzHKIIBmu3d9cQTKkVWPBacwgo7QU2CYtHNtOl/Tg552/xFKWorsH5dJUduJTgcnNowhYqAQS8S55yj0IdH9tItuScdPTDlZW+xWm4ligWP5DjInuMHqGl5fzgcXe23RJTyoYM1sZNX9Hy+OIaoOGOQ9YXSY+vBQdfReBGvTsINnVahy2BEi5/bc58ZJMyu/x3AaUUSEUr8Qavh5LzJzCTOaYjOawIgXPoEUOnlQPEql2ZKTEByTLYOjghA+jhAXrNMmS3NBcxq2bTRB9m3BbYO3YdkxO0dlXSwoLyD+uhmOv3PF/WhOGdUSoNoPaKtF3GdtW4ByHfXdhKPehXYBhGIk1RYFmTKxSGstKeC1FIZ1UYPTEf9atD1VNydQWdIZz+C5AWMzONCR+Q3CnyKXCzljN/mEwDL8b8Gbs+e6CvLmPzpOTUGHEOJwBhebm6eRVeIftuAzUIIU0S6aVacUTJb9NX9zyCpPcuYrxyCEUOAwO7aurdZPIRdSPiYkCP8Aj6pLbKNJqJvbUQKPhAT0zfUhOuKBuhyQsluYMIrg0xtvBjaxuUrpKiXwD9H1MapNX4unqgRFV3Ydjcep7QUNzEaWqO0MlDo2XkPT83gBOeqk0ZneGHkiExnO2qij20TvFVtgGLtHjKQziO1zlH30O+hFVEr/IA=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -140,39 +113,110 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 11, 2026 at 11:31 AM Ben Gardon <bgardon@google.com> wrote:
-> Is ManagedOOMPreference the primary usecase you care about? I ask
-> because I want to understand how you envision this being used, given
-> that the policy in this series is invoked reactively in response to a
-> kernel OOM versus in response to PSI or some other system. (Though
-> such triggers could certainly be added in a subsequent series.)
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] lib/lz4: pointer overflow check precedes MINMATCH in
+  LZ4_decompress_generic()
+- [Low] lib/lz4: missing SPDX-License-Identifier headers in imported
+  upstream files
+--
 
-It was an example.
-What I sense between the lines in your response that you want to land
-infrastructure first and truly useful bpf_oom is a follow up ?
-I think we need both from the day one.
-Production worthy bpf_oom will give high confidence that kernel side
-struct-ops are solid.
-I want that bpf_oom to continue being developed in the tree
-after it lands.
+commit 582ca94a1f9125089e85dc8ec46ad0f96165c3a9
+Author: Michal Wilczynski <m.wilczynski@samsung.com>
 
-> I'm somewhat inclined to only handle the ManagedOOMPreference
-> initially, and add the pgscan_delta stuff in a later commit running
-> proactively off PSI hooks or a timer. WDYT?
+lib/lz4: import upstream LZ4 sources verbatim
 
-I don't quite get why you want to push pgscan_delta to later.
-It doesn't sound complicated reading your discussion with Chris...
-But I'm ok with delaying it, but, again, bpf_oom needs to production
-worthy. Something you're proud of. Something you would recommend
-people run in production. Maybe for one specific case,
-but it needs to be real and thought through.
+This commit adds four unmodified upstream LZ4 v1.11.1 source and header
+files under lib/lz4/upstream/ without wiring them into the build yet.
 
-> I'm nervous to take on the potential maintenance / compatibility
-> overhead of claiming parity with or, similarity to, systemd oomd.  Is
-> that valuable or would calling this just managed_oom_preference_policy
-> be adequate initially?
+> diff --git a/lib/lz4/upstream/lz4.c b/lib/lz4/upstream/lz4.c
+> new file mode 100644
+> index 0000000000000..2ab4a114f1414
+> --- /dev/null
+> +++ b/lib/lz4/upstream/lz4.c
+> @@ -0,0 +1,2955 @@
+> +/*
+> +   LZ4 - Fast LZ compression algorithm
+> +   Copyright (c) Yann Collet. All rights reserved.
+> +
+> +   BSD 2-Clause License (http://www.opensource.org/licenses/bsd-license.=
+php)
 
-Similarity is valuable imo. People already know how systemd-oomd picks
-a victim. No need to promise parity.
+[Severity: Low]
+All four imported files (lz4.c, lz4.h, lz4hc.c, and lz4hc.h) omit the
+SPDX-License-Identifier tag required by
+Documentation/process/license-rules.rst, and scripts/spdxexclude does
+not exclude lib/lz4/upstream/.
 
+This triggers SPDX_LICENSE_TAG warnings from scripts/checkpatch.pl and
+failures in scripts/spdxcheck.py.
+
+[ ... ]
+
+> +            if (ml =3D=3D ML_MASK) {
+> +                /* after match length extension bytes, at least 1 token =
++ LASTLITERALS literals must remain */
+> +                size_t const addl =3D read_variable_length(&ip, iend - (=
+1 + LASTLITERALS));
+> +                if (addl =3D=3D rvl_error) {
+> +                    DEBUGLOG(5, "error reading long match length");
+> +                    goto _output_error;
+> +                }
+> +                ml +=3D addl;
+> +                DEBUGLOG(7, "  long match length =3D=3D %u", (unsigned)m=
+l + MINMATCH);
+> +                if (unlikely((uptrval)(op)+ml<(uptrval)op)) { goto _outp=
+ut_error; } /* overflow detection */
+> +            }
+> +            ml +=3D MINMATCH;
+> +
+> +            if (op + ml >=3D oend - FASTLOOP_SAFE_DISTANCE) {
+
+[ ... ]
+
+> +            if (ml =3D=3D ML_MASK) {
+> +                /* after match length extension bytes, at least 1 token =
++ LASTLITERALS literals must remain */
+> +                size_t const addl =3D read_variable_length(&ip, iend - (=
+1 + LASTLITERALS));
+> +                if (addl =3D=3D rvl_error) { goto _output_error; }
+> +                ml +=3D addl;
+> +                if (unlikely((uptrval)(op)+ml<(uptrval)op)) goto _output=
+_error;   /* overflow detection */
+> +            }
+> +            ml +=3D MINMATCH;
+> +
+> +#if LZ4_FAST_DEC_LOOP
+> +        safe_match_copy:
+> +#endif
+> +            /* literals copied, match fully decoded (ml includes MINMATC=
+H), offset not validated yet */
+> +            if ((checkOffset) && (unlikely(match + dictSize < lowPrefix)=
+)) goto _offset_error;   /* Error : offset outside buffers */
+> +
+> +            /* end of block : the last LASTLITERALS bytes must be litera=
+ls */
+> +            assert(op <=3D oend);
+> +            if (unlikely(op+ml > oend-LASTLITERALS)) {
+
+[Severity: Medium]
+Can op + ml wrap around after adding MINMATCH and bypass the output
+bounds checks in LZ4_decompress_generic()?
+
+Both the fast and safe decode loops check (uptrval)op + ml < (uptrval)op
+before adding MINMATCH.  When dst sits near UINTPTR_MAX (such as a
+vmalloc buffer on a 32-bit kernel), crafted 0xFF match-length bytes can
+leave op + ml in [UINTPTR_MAX - 3, UINTPTR_MAX], wrapping it to 0..3.
+
+The checks against oend - FASTLOOP_SAFE_DISTANCE, oend - LASTLITERALS,
+and oend - MATCH_SAFEGUARD_DISTANCE then evaluate to false.  In
+usingExtDict mode, LZ4_copyExtDictMatch() overflows dst with the huge
+ml; in noDict mode, op wraps to 0..3 and triggers a NULL-page write.
+
+Adding MINMATCH before the overflow check, or comparing ml directly
+against (size_t)(oend - op), avoids the wraparound.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-lz4-vendor=
+-upstream-v4-0-3e06db958eee@samsung.com?part=3D6
 
