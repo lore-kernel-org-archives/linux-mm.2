@@ -1,123 +1,81 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 794B7606A31A
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 06:54:01 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m+QJr4HJ
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BAAAB606A327
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 06:58:13 +0000 (UTC)
 Received: by kanga.kvack.org (Postfix)
-	id 1B8BC6B05CB; Fri, 11 Dec 2026 01:54:00 -0500 (EST)
+	id 740BC6B05CF; Fri, 11 Dec 2026 01:58:12 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 16A8B6B05CF; Fri, 11 Dec 2026 01:54:00 -0500 (EST)
+	id 6F1A66B05D2; Fri, 11 Dec 2026 01:58:12 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 07FA56B05D1; Fri, 11 Dec 2026 01:54:00 -0500 (EST)
+	id 62E636B05D3; Fri, 11 Dec 2026 01:58:12 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id DA8D66B05CB
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 01:53:59 -0500 (EST)
-Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id F10411C3ED5
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 06:53:58 +0000 (UTC)
-X-FDA: 85530787356.24.038F36A
-Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
-	by imf30.hostedemail.com (Postfix) with ESMTP id 2D98280002
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 06:53:57 +0000 (UTC)
-Authentication-Results: imf30.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=m+QJr4HJ;
-	spf=pass (imf30.hostedemail.com: domain of vernon2gm@gmail.com designates 209.85.214.182 as permitted sender) smtp.mailfrom=vernon2gm@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 3F3786B05CF
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 01:58:11 -0500 (EST)
+Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 85E1AA09D9
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 06:58:11 +0000 (UTC)
+X-FDA: 85530797982.20.945DF26
+Received: from verein.lst.de (verein.lst.de [213.95.11.211])
+	by imf31.hostedemail.com (Postfix) with ESMTP id A7EA720005
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 06:58:09 +0000 (UTC)
+Authentication-Results: imf31.hostedemail.com;
+	dkim=none;
+	dmarc=pass (policy=none) header.from=lst.de;
+	spf=pass (imf31.hostedemail.com: domain of hch@lst.de designates 213.95.11.211 as permitted sender) smtp.mailfrom=hch@lst.de
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796972037;
-	b=GUBnr8/Hs3JRsmKcBi29G4chRF+/0ebxFIIEKWoh0b3vTIDCuCihuAE6X+Qc3S6tziph7r
-	Fu3s0Knwu4362bTrs3erCSMltOIzo81z8IplldXCds42nph+DheGYd1Xe+qcT/9zjtop5d
-	9ywHrWSu2AexeCsheg1Z8lzqKlII/mg=
+	t=1796972290;
+	b=lVagB9baSILMYdjHhuUJC7pb0/PNYK3trCsOV+/QK0UYwqz+rIVs7wbCWl/cgIqsba0EUa
+	ye8zIy3r+ofbkKNDL0U8JCHNBu1zDCQ4Sgg7nMi1vSaw0DfoehwiySnVjlSMR+C3rXdwqQ
+	4+ajtkAYQxKqUP7pdpDks8lViSLKz+E=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796972037;
+	s=arc-20220608; t=1796972290;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=IeGCvk+Gw372x4zx7/9+VpCr/79h3zcCZsVDGR1D0Qw=;
-	b=Kr6fwSG0mj8hIu3foTtIbF/H5WCcXuxTHLFtWNFZNd/8bdgZU6z125LNDP94mARFG7z3DN
-	fVvEh1b8gh6t03FyozjKMfVrccq87693wVyw05zJNgH4GbCWAw9yrt2LiMJIlLOngPOclr
-	HOGFWYNqWxhCj4dPwKcoqSCvnTX8xAQ=
+	 in-reply-to:in-reply-to:references:references;
+	bh=PDS+BDAvVONwN1iOzvMFpy0ia/7w1KnwT1YtmIKVcDQ=;
+	b=xINjw5j/9LhHrIa1x8Sytrxh5nsu7MYtCTK2N1qtyC/21H76tkNHOc3nL2FqUoIlo3UZqr
+	mB2Gt7kflRwHIyIoHfBpLQMAd3PmRo1oNzShzjnXq99a6fXUCdqreyzv39AKlTYxyzYLqs
+	5yFA7DDx1LcWsJ2k45ZT9fbs7jC+Pc8=
 ARC-Authentication-Results: i=1;
-	imf30.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=m+QJr4HJ;
-	spf=pass (imf30.hostedemail.com: domain of vernon2gm@gmail.com designates 209.85.214.182 as permitted sender) smtp.mailfrom=vernon2gm@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
-Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f01f296937so5208325ad.3
-        for <linux-mm@kvack.org>; Thu, 10 Dec 2026 22:53:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796972036; x=1797576836; darn=kvack.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=IeGCvk+Gw372x4zx7/9+VpCr/79h3zcCZsVDGR1D0Qw=;
-        b=m+QJr4HJoUWYBx+9xVuHq72PpZOFignoSkMM1f3AoiPt1/alzt1otiuUGAlS/7Y3Gj
-         7vieCFo/UfwViX6ELFzluJmet1Z/CB+WPFrtvozQdZxQXPKxynKZeuE8kC8pcH+Y0rk1
-         n1R1gg60wam/+iffzauu40vGLVrKUu/FfXfJLI/ldbqhE6/4d6T/OCjXdQrtKQ1DWMDy
-         tLpCTur9KY1P+UVrLvgbfNurWsaQjbezMcAp9ZoMuV8mfuXjQt2UoRuscz+VJJ38N+tW
-         C4+n5DmLf6+B2tDkfGD00VJO3oJ3DHbqQZ29xkse1TXED86gATwyGaeZ0TnrMs98+JuH
-         pQGw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796972036; x=1797576836;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=IeGCvk+Gw372x4zx7/9+VpCr/79h3zcCZsVDGR1D0Qw=;
-        b=cFkbowOnMxXkWK3PFyGpUet150OCjmIh6crcQjaKcGHIDpyO2k5U5m15HAwcsVfHvR
-         Jr4CVFavLaGRZyBWqZRrOKl+Y8Mvg9OubT2cH4OYcBheU4ZzST9B23hqwNjC8DVk0gP5
-         8v503ACdONoXJ4S8/8zCkkCruyg1K9pRUP7AT3hLzxpX04HuXMlBYfJ5IVfLC9jFtE2N
-         XnPKJWJGQ6dWvJWAB2Y2jxiyQqbrsYhjmyNGMX2mTNX6CQ23vikflMWGvqmyNIwHZYhj
-         1kNQwksnojDU3RQm9hmms/5Gg6gQFeYSbpXeBPMqjFvr0cT4IzoK7T9jPbnQbYH6I5rS
-         QSWg==
-X-Forwarded-Encrypted: i=1; AL+hErFVc9IZ5r6Kn4l1zGjJ006wkngHMsmBtYSLFlvpQkjrQpzX/IpPaJFQ43RlAcoI3gJhx0rsI1ujSg==@kvack.org
-X-Gm-Message-State: AB4q+uF4oq/9w5OG/hY2QCxtyTZwwtLv2fHRbotqH0PEoIWETeMc7b0w
-	GHY5sQAHWYA7EZEwqy9P6Id/wfgS8OMJuQZUR/WfYi85L0lAW/0SkLZDYKRJdRyH4Wk=
-X-Gm-Gg: AZFdTZcPYTbVliQqfFPRblnp9bQ/SV1tRLknkGErFxV6YM1YrxThGgBMzT4pvqsJi3M
-	LR0Sw9gBRBoYzEbVF1Bb7c6Pj4Ql2qZtfzRukIaeSfrMfLawSrgj1M5D19zzVm4SnZBMjENxaeu
-	cFOSMzVBII9hofpAB+uYsF7Vpj9OtveTzSN1HyBRPU7/AqD/Kk6kmNB4FRLEJeg7qJaVXNhkcNV
-	V6ULWJ7ZKkrLgxrBHVWfKXWLleMd+TpcEGKO23o33Mf0QKJvroYEZ4dBTloTCOY0Zatk6KymAo7
-	ZSIuOjHuQseincm5YMd2dcdwn9h+7qMI9RvL8RgbWlUp3XAAA7wDMuMbn/rlITVJvs13HIPBCe6
-	7jZ/GPVoOqErHFBm/GNyGfCmGzSnfKQo6Gn4fkVraixnJtHPunkUT/FxjZeGAtkkpN6NDbyZLd6
-	R7t00uSJ4HUkMj/O3U3hWGoQaSGwyFMZOvkAmQqw5dycDaInev4aZopZjt1ks+RFx2eXbvtQqdm
-	taL9KA1a58HScgYMZjMFqEqo6zw20QE+K67dxZFoOE1OKMFD0mkwNYnVkxI8USvFN3lUDzUXytg
-	JW/B/j4MwYklG5eAwpUFKMurTvlkhDqqbDyNfAJel721
-X-Received: by 2002:a17:902:ea12:b0:2f4:659:860d with SMTP id d9443c01a7336-2f47b9fb2cdmr19866305ad.22.1796972035914;
-        Thu, 10 Dec 2026 22:53:55 -0800 (PST)
-Received: from localhost.localdomain ([240e:b8f:1df9:a600:c693:b19f:ada0:748])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d9a94fcsm9398185ad.55.2026.12.10.22.53.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 22:53:55 -0800 (PST)
-Date: Fri, 11 Dec 2026 14:53:49 +0800
-From: Vernon Yang <vernon2gm@gmail.com>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: david@kernel.org, muchun.song@linux.dev, osalvador@suse.de, 
-	manfred@colorfullife.com, dave@stgolabs.net, nao.horiguchi@gmail.com, hannes@cmpxchg.org, 
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	Vernon Yang <yanglincheng@kylinos.cn>, stable@vger.kernel.org
-Subject: Re: [PATCH v2] ipc/shm: fix SHM_HUGETLB size overflow in newseg()
-Message-ID: <5c16f4dc-025a-4f09-a978-9a4e7f671d70@gmail.com>
-References: <20261210150743.613959-1-vernon2gm@gmail.com>
- <20261210095702.786fee8469b00edb451c45e6@linux-foundation.org>
+	imf31.hostedemail.com;
+	dkim=none;
+	dmarc=pass (policy=none) header.from=lst.de;
+	spf=pass (imf31.hostedemail.com: domain of hch@lst.de designates 213.95.11.211 as permitted sender) smtp.mailfrom=hch@lst.de
+Received: by verein.lst.de (Postfix, from userid 2407)
+	id 212BC68BEB; Fri, 11 Dec 2026 07:58:04 +0100 (CET)
+Date: Fri, 11 Dec 2026 07:58:03 +0100
+From: Christoph Hellwig <hch@lst.de>
+To: Chris Mason <mason@kernel.org>
+Cc: Carlos Maiolino <cem@kernel.org>, linux-xfs@vger.kernel.org,
+	"Darrick J. Wong" <djwong@kernel.org>,
+	Dave Chinner <david@fromorbit.com>, linux-fsdevel@vger.kernel.org,
+	Jason Gunthorpe <jgg@ziepe.ca>, Mike Rapoport <rppt@kernel.org>,
+	John Hubbard <jhubbard@nvidia.com>,
+	David Hildenbrand <david@kernel.org>, Peter Xu <peterx@redhat.com>,
+	linux-mm@kvack.org
+Subject: Re: [PATCH 1/2] xfs: don't retry unaligned dio on every -EAGAIN
+Message-ID: <20261211065803.GA27134@lst.de>
+References: <20261210190441.31702-1-mason@kernel.org> <20261210190441.31702-2-mason@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261210095702.786fee8469b00edb451c45e6@linux-foundation.org>
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 2D98280002
+In-Reply-To: <20261210190441.31702-2-mason@kernel.org>
+User-Agent: Mutt/1.5.17 (2007-11-01)
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Stat-Signature: g6spce8t93j4jwnxig1creus1sxys4zt
-X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1796972037-365624
-X-HE-Meta: U2FsdGVkX1+rCAvQSH63F+Cl84G4WjT1gABOFHDQtAuPLmOlm6rsg7iaL7DgY1aH+KfnX5gL//DhiKOLMXHa05muJOZZ0hukd1geP8aPQfAKWqKDh6ED+hZlz2cCl3ifTVj0VrVItB0gkR+abg5/ftLqyydVF0LfJ6ivmlY/M0ZalFltAFSF0ld2o1dFQzcW/56YuMuzrrJf73TOZfPRMo/Rv903PwfY5e6FI6IPsvaSh4Bj4xM4oWkUNko1uYG2ycjP5mVj8QTg/T0QaJsex/4JHsg95Lnv0vdzxnTFVEbln9zBhFOh50mr863na30nbbE1H3LbW5a17WnLrZ7BP1VMEsARylcTbau4SRjGuw9JdzTtt12zi5VdIcBVekSpbqZTy4r4+HSDiyrBNxzTf4V9jPjzvnhSQfgaW5Kq6FnJlPVON9m5oHPEf3NcFvlq3OmXNUZB55LqQ8mKGUuKr/vMb9CIioDH3h2jzVq48Xsk7C0tUZxJzQz4CNp2xkldfWyNfzvuFsrEj6j/GKIQtALDVehOxhhQXlcEAeY0OsJiMB1jbWtk0arUKGxVOxjdYkemGFo9KOSx+aT8PzTjykOxgKCrkk3KCRYrE58QeQ6gC/8F6IL6QDdbVY7+ONnQcUVbDiMAJWhRoofIhki2hz+8ojAcOgXhs00sDDtKeEWM9UhbTUaF3NHOwmE/ewd4phRKre5nSlUyokvj6w3bKsk3/jBB/NfzrTL9Zow7dvL4qfEpUwLGaeFbGDf4FYvu6j3jtGGN4GNGxDodMmBl+sDqPlv4tgID2zGh/SjkUaXOqSGs9Smg52QE6olgPbI0pbiRIje2Nwd37vjbfY6t/ly4dpSe+NRPbW9WKN6O+SzNn1h/vehiKH52mc2pdJ7xQZNx4RTpgIC5RFZgXNE96ngaCSFFbniYrMDt4Yz8ft4D7PU4IhZxvqq48J9P5O6dS1mBU9Hp00ybRJiI8aU
- TM0dienJ
- q/pX553juLNd9m/RFUhoAABT+gDqliSVpKJJbbsK0hI3IOtRy0h0C+cD0PYiq4doUrlw5zv9TMFB4dUGgaZhaVA4P0wKEJHuRh8aw8n2budU4eS+JYl4UQtMGteFAWHR4q/6mj9+Ne9n3ubu+cLPjsTegnIvC1SdagvU27pBDJzjplY65eHl8EP0uk2dMyuNxYfaso1GQ6I7pPwMeDHMAeTCKoc5pez+Hdidr8ri8nO0Sc22FIXNvkbJdcIdn1IX/NfLyTkJ8uHdYYwLFYeeNY2KlT58bPHkm8o1MmqG7VK5Pu4uUzk6DPo5377GTOxXulTOggQGUERa6bXngLu3BxvDL3eBgtZpxrl4tp7RZZ0N23GMQRLnaGRZrhvwMlGI3dI4BU7uQv0hp+PpUcWNhWXcr/UGa6KQqAi9dsGri8B/vgfvviiBH1BDJ0v0d89/P7X87rbJgOxVV9axKC5QkPMdSWJVf2xtkPx6Ro2Z6wXW6ZPD//OdE0wOm3fnpzrwmEo35dv+mgQhl75M2gbX56zQJu9bjnhVb0jK+9+XKnJ/4JF0uV3jMkN1/f12Xa7DNvgwIE/VC4ntXIynTSvaiD6SyxiEbvk11yfuSwrKQiOW35Ga+4RYrsuWGk1V3wHpmwBvOD0PRtKOcHvw1IbpZSr2zeBj+qgLlC1QTJyu1AEdW3WbudIwH/DV0Aqvlb8QLp3B/h+TgEvoe2ItKn3/EaWO909FXIZ0WBwKTBub62nrtbc9BQpBcYbklj7Ii7JJiXDjHn0g1sMqhClOTF4IAaehVagLvllgWXQ/pie0nTl2doU44JS4hF5+knxk72Ts34kkICHgCCdogcTo=
+X-Stat-Signature: qegbm1qq88ydmurwnw1kuf58hkbk8w3w
+X-Spam-Status: No, score=-10.5 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: A7EA720005
+X-HE-Tag: 1796972289-490049
+X-HE-Meta: U2FsdGVkX18Rsx0m7JwVAid5aVYv9LzWJiqtVd5zVpP2aZU2PSCcVoE57HE5VGiHWW/zYwdGLvmwJs70XGyVoAJxLLeHQrXFWwMxqMmGhq57sjDxAT8cbMq3y9dOmGuo8SyaBFbS080Bays0aOLPnB5wO3T5xS0u+CNnfbfmL4nAv7YNGvt0ocDfxPLikZHmAemql8WYFgqSv5+fbJK/kOLk4KhZzGmqTDo3rKej/TLgFQtWN21v48Ki9LXKfCw65KzANslwXn5cy2f5VLIaGExH84OKqm97P6uasaAoqZ34QOnBw9ADERDjG0a21DLNFnuzI7HNro8xiE8KtV+EgQVaQNqcHAr1797Azv+HTJJs7JV8kWjY2hYsVIF3YGSZShtv8Msi+/qrrU35weHGFMcPPo6r3pPwttVdt2mE3tqPz39mOeCnnr/WGDBPJHm7tTMQisvGSeDMbqRCYB4y0d+/DvL3f9myhZOKRU619FgGG3n1k1NmAltLoeYlY3QYMzRHxazhNzSdyrZ3bjX9ThTR+iG0dqxEPAplpXCSzigrDWAS8S2uF06Az1CY8KeNsIhaHHz9AfvEEM3vsCEwxE0per9rvSi0WjDeWBG7xzC97Jt624LK9PqdHdDc2NEXAvGBno7U04mfzTF/EpGy4SY6sB8dSQxJLfZGMsZkckrA7aMBHjZ/50jgYweh2QHjyNCi7eeRukr9zcX+NJdFwrjVVArThbsZ9YWR+C4HNVkCrIZo/599CUdJrLt4ooRgJD8IM2/o2OksVRLGtEisysm+Of4tXn9mJlCATDJuLXqvoKEl9E/qgOZSAQMv4iQvxoCPPPn93YyFKmqcFbU5cExvXuqJjL6B2iseEc4uF9iIhhvN/L5OWfY3uTWCj0Dyz9tKwmzzWU/uK6WXacVU5Ok/l8M/wM6PZkNPsHEqhQ26uLCNCCsG4ZeUi25DpkQpAIOoe7jw0lzeuRwYyCF
+ pThMUfXD
+ ci6s2gI9gqmpgr9LXjLSbtIo5arg+cKMUGiQB8sxmPDXoAn1FpgIjBrcs4IX31VD8BZ1ARhifCOvF/GQ0TwiOVFSsXMdFtDlokJvarLPT5Jj9qydfq5823GiJgjRLdPFR/s/0
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -126,41 +84,43 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 10, 2026 at 09:57:02AM -0800, Andrew Morton wrote:
-> On Thu, 10 Dec 2026 23:07:43 +0800 Vernon Yang <vernon2gm@gmail.com> wrote:
->
-> > From: Vernon Yang <yanglincheng@kylinos.cn>
-> >
-> > Two missing size overflow checks on the SHM_HUGETLB path in newseg()
-> > allow shmget() to create invalid shared memory segments:
-> >
-> > 1. hugesize = ALIGN(size, huge_page_size(hs)) can wrap to 0 when
-> >    huge_page_size(hs) > 16 MiB (e.g. 1 GiB) and size is near SHMMAX.
-> >    This creates an unattachable segment backed by a 0-byte inode with
-> >    no reserved hugepages while charging ns->shm_tot.
-> >
-> > 2. hugesize is passed to hugetlb_file_setup() and assigned to signed
-> >    loff_t inode->i_size without checking MAX_LFS_FILESIZE. With
-> >    SHM_NORESERVE and hugesize > LLONG_MAX, hugetlb_reserve_pages()
-> >    succeeds and leaves an inode with a negative i_size.
-> >
-> > So check for ALIGN() wraparound and (u64)hugesize > MAX_LFS_FILESIZE in
-> > newseg(), returning -EINVAL for both.
->
-> lgtm, thanks.  afaict these segments simply can't be attached because
-> do_mmap() rejects both sizes and creating one needs CAP_IPC_LOCK or
-> vm.hugetlb_shm_group.  If that's the worst effect then I don't think
-> this needs -stable.  If there's some worse impact, please tell us and
-> we'll add that info to the changelog.
+> diff --git a/fs/xfs/xfs_file.c b/fs/xfs/xfs_file.c
+> index f7e474161c224..1f30aa923d4a4 100644
+> --- a/fs/xfs/xfs_file.c
+> +++ b/fs/xfs/xfs_file.c
+> @@ -920,19 +920,31 @@ xfs_file_dio_write_unaligned(
+>  	if (mapping_stable_writes(iocb->ki_filp->f_mapping))
+>  		flags |= IOMAP_DIO_BOUNCE;
+>  
+> +	/* xfs_file_write_checks() can shorten the write. */
+> +	count = iov_iter_count(from);
+> +
+>  	trace_xfs_file_direct_write(iocb, from);
+>  	ret = iomap_dio_rw(iocb, from, xfs_direct_write_iomap_next,
+>  			   &xfs_dio_write_ops, flags, NULL, 0);
+>  
+>  	/*
+>  	 * Retry unaligned I/O with exclusive blocking semantics if the DIO
+> -	 * layer rejected it for mapping or locking reasons. If we are doing
+> +	 * layer rejected it for mapping or locking reasons.  It only rejects
+> +	 * IOMAP_DIO_OVERWRITE_ONLY I/O, and that can only start over if it has
+> +	 * not used any data yet.
+> +	 *
+> +	 * Any other -EAGAIN is an error.  For example, GUP can return it if the
+> +	 * task is being killed.  Return -EIO instead, because io_uring can
+> +	 * repeat a write for as long as it gets -EAGAIN.  If we are doing
+>  	 * nonblocking user I/O, propagate the error.
 
-Hi Andrew, Muchun,
+The XFS overloading of -EAGAIN is a bad enough and we need to fix it,
+but gup randomly returning -EGAIN and propagating it up looks like
+a real problem.  A killed task should not cause -EAGAIN and this probably
+create problems for tons of callers.
 
-Thank you for the explanation. I am resending V3[1] to remove cc
--stable, and adding a comment to make the code easier to understand.
+Can we please revisit that design decision in the core gup code?
 
-[1] https://lore.kernel.org/linux-mm/20261211064748.759170-1-vernon2gm@gmail.com/
+AFAICS the real issue here is:
 
---
-Cheers,
-Vernon
+b2a72dff85fa ("mm/gup: have internal functions get the mmap_read_lock()")
+
+not that commit touches the unaligned xfs direct I/O code.
 
