@@ -1,145 +1,97 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5F9A8606A33B
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 16:39:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C17FE606A686
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 16:40:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=PLi1A1DZ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PZOQPuSV
 Received: by kanga.kvack.org (Postfix)
-	id E72D36B060A; Fri, 11 Dec 2026 11:39:04 -0500 (EST)
+	id 9200D6B0612; Fri, 11 Dec 2026 11:40:04 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E23C96B060B; Fri, 11 Dec 2026 11:39:04 -0500 (EST)
+	id 8F7A56B0613; Fri, 11 Dec 2026 11:40:04 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id CC4506B060C; Fri, 11 Dec 2026 11:39:04 -0500 (EST)
+	id 833C86B0614; Fri, 11 Dec 2026 11:40:04 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id A9F386B060A
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 11:39:04 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 470B580AD0
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 16:39:04 +0000 (UTC)
-X-FDA: 85532261808.12.833F9BE
-Received: from mail-qv1-f41.google.com (mail-qv1-f41.google.com [209.85.219.41])
-	by imf21.hostedemail.com (Postfix) with ESMTP id 5D49C1C0016
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 16:39:02 +0000 (UTC)
-Authentication-Results: imf21.hostedemail.com;
-	dkim=pass header.d=gourry.net header.s=google header.b=PLi1A1DZ;
-	spf=pass (imf21.hostedemail.com: domain of gourry@gourry.net designates 209.85.219.41 as permitted sender) smtp.mailfrom=gourry@gourry.net;
-	dmarc=none
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 61FAF6B0612
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 11:40:04 -0500 (EST)
+Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id E7A92A0B35
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 16:40:03 +0000 (UTC)
+X-FDA: 85532264286.29.9D0745B
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf05.hostedemail.com (Postfix) with ESMTP id 48EBC10000B
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 16:40:02 +0000 (UTC)
+Authentication-Results: imf05.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=PZOQPuSV;
+	spf=pass (imf05.hostedemail.com: domain of yosry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=yosry@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797007142;
-	b=ZVOe+P9ZuJPPRDKxKaxT/DELMf1imX8OvqyrESgcQRKZBMXJN20GHp4AapMCch/ns+w5U+
-	GMdyU4vTUXNXKRFGdTEqpXXoJAHKU62vJzoRBwIuYC8MIkNA5nQEeVmwKf380xU3D7LKGW
-	llH+a8e49OPl7nNtGE7iCZLLGOt089I=
+	t=1797007202;
+	b=FLwFPpImuHXgBvthf3ibFRr0OOiWQcXQeB5XKHMMyUSxp6pCTeUKDYYy7Zx7RfsGOlvMOd
+	OWPsBh38o3lFjPCeO0P0Iobc1ePfJuhPBGx272wcP+H/yQeKxPo6+2RBDFXIjfFsgnlI+b
+	3VRk1dbP1gI3e0A542lDWXhj62Q6Wmc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797007142;
+	s=arc-20220608; t=1797007202;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=lQCHQKJQSQuzxfvZCy8kUqJdWF5z9S6q8Mom8U0WPMg=;
-	b=tjXzGuKbzLrrezOPA3JFy81RzNGJ6xQt2cZuu3wNv7uB/gDBVkCdtzBHUjRaJ/fwk/1qer
-	OLcBQNRTuP9we4Q4HNnGLhCd6PC1SGXwVXYTfwJ+YaNSXnQ4UqZ3UUdWaXMJvPlWteJQ4p
-	o0JvMEOl26GrlwZKuAGF+SghGCrJzNw=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=Qa/yEN/0nMzEzJCTw3tr+jjx1gqCIedah+GgGCQgjXM=;
+	b=lNtXbAKH5R5nz6yctgaawIWMSIC7umqMLaHdUHiMi4k3s4AxPV6/BBPuUVo7CVUOuab5le
+	xU1yvdW4Ffv/YLl4edLaQyxOzuV4o0/BE+3TOPOR3MJqZ2wIOWFvFRjfhNQ6kNGne1Vk4q
+	JhIJY8zfzlSS4dr866CjDzvBGjM4M2U=
 ARC-Authentication-Results: i=1;
-	imf21.hostedemail.com;
-	dkim=pass header.d=gourry.net header.s=google header.b=PLi1A1DZ;
-	spf=pass (imf21.hostedemail.com: domain of gourry@gourry.net designates 209.85.219.41 as permitted sender) smtp.mailfrom=gourry@gourry.net;
-	dmarc=none
-Received: by mail-qv1-f41.google.com with SMTP id 6a1803df08f44-921e822b7f1so11870786d6.3
-        for <linux-mm@kvack.org>; Fri, 11 Dec 2026 08:39:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1797007141; x=1797611941; darn=kvack.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=lQCHQKJQSQuzxfvZCy8kUqJdWF5z9S6q8Mom8U0WPMg=;
-        b=PLi1A1DZTR63JaG6S417ZzOsRTF9vRgST2CnXZ3K0A5KUXfFGrUS07zP5DpuGO0rDF
-         wsjCe8o/lhYLwkMhuv8uWkyjM+jGzChF+Odl9Xp088/zp0/cowI5eTArnbAFGKtmUAKq
-         OoNX1v/EP2cS00Kk56h6jQKW8wrNEwTQW0O8fIaXniXvzLYnAphgkqlYeCNjG2JRTBL2
-         PXNE2OjDMpCwc31mCfgutP1DLPZjILj+0avXP/4rUIWIm35R+1Hz9ar4XNikBJi2abmu
-         vK41qz7/4r7YS+qaki7HGz2KdtjdUrZXZFlPsXoONXPjzFoOVzmmJbiaW/Aam41Zg3LK
-         e7lQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797007141; x=1797611941;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=lQCHQKJQSQuzxfvZCy8kUqJdWF5z9S6q8Mom8U0WPMg=;
-        b=OuJsHwGN9hVEOA8w8XKUAxrfxb3uglE9hAIib7grrXojX0PXSva9WOppeMVxg1MJg1
-         e+YFVLZEHzA+mwshG5yKGPhAXBHHPwIJ3W+qHWDmnZBCjnxQGtAC8j/SnF0DgNcfK3i9
-         YIkGG4T5fgEJe5Wboy8SnNiwCgWUvyjLWNEqre4JNpcsrTguAYIWTFWIv/W9F3zgp5vh
-         dhJyGTElhRdYFpGPLVtQL51DC22msn5M8l7NfD/6kPKSppNviUnV0/m/Zw6JlrW3K5SL
-         A3qab37PbF9M5PoTi/54SrVpMwynHgYWl89NSufKbB4+AejjQGHWN+xJ9qiU5HwFbiBS
-         xdsQ==
-X-Gm-Message-State: AB4q+uFiNgLk7faQnncRqI5SJfRNOs/UYqzc1j+sxR7V318C5C7WDvno
-	o/Imh7vqvUbJICienMn4c7ixaOA0QnVtOctDTtIvi2cpp7jwXxzUu5IsN/0LtB2N9Jc=
-X-Gm-Gg: AZFdTZdeEQDXsP+r9j0FlQbaQ5qQRrXocV2tkn+ZwJ7KqPmhvmETk+sZYKh20va77hH
-	IQhLjaOJnNgsK0+Fv6dpRK2U0E2VlBt7HCTKR6rKFxr6Dy1ZYVlUa/aLm5jVjlF3S54IS4lvoJz
-	rcYTzJ9fX3BGv54J1b9xYhH95hLzJTuA1GiRM1HSX3uxP/HMvSegKtyUBFc5Qa8c8iTn6JwNoTP
-	/VVFLV0NCGwVl4kW5f8oZTaHcextY0wadiUUt0dGRasbf9qckTZJe6AcRnplQ4Mrk0qxf4WMbVx
-	9kgXHjPHLfAS1Cu71EvlBC2emf8rD7+l2CbAGzWDe3ZzUaBYCY3gBQb/A+5MkDb+iKt8+hPk1kc
-	meSqHCxp+/cn5e3/F5W4CocHKat6x/7j9C37eSkPzopmA+AAQ0nejs7EhQ/jxd9UcpGSrAyMd8P
-	8hNaodIDCzvRkq6NZMAJ8o8EtoRytoqH8bdSW6E0kTrbizGrjd3LS+1yOUUEk2W0yELyFXqHTNV
-	ZAh4SrKch33zLArpaJoabTbrX2kCAfN+KKv2ozu+5DJvkMGsckGocTvxelvNLEq2iRsx4yWJRdg
-	KKMd8s1iwj2d8KURuVeE6+2VkAvl8AdOlN0D2lWcnqwvOnn1kP/6MrIvjlCenWAzmxWwUKUguMq
-	6f5misdYVDVrSvqbtX8Qi9h6xF1mL
-X-Received: by 2002:a05:6214:320f:b0:921:e061:fe1f with SMTP id 6a1803df08f44-923e574ab80mr43247126d6.41.1797007141486;
-        Fri, 11 Dec 2026 08:39:01 -0800 (PST)
-Received: from [192.168.50.180] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923e3f1819dsm25179756d6.42.2026.12.11.08.39.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 08:39:01 -0800 (PST)
-From: "Gregory Price (Meta)" <gourry@gourry.net>
-Date: Fri, 11 Dec 2026 11:38:42 -0500
-Subject: [PATCH 6/6] selftests/mm: cover mempolicy nodemask bounds
+	imf05.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=PZOQPuSV;
+	spf=pass (imf05.hostedemail.com: domain of yosry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=yosry@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 5D8E94183D;
+	Fri, 11 Dec 2026 16:40:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C26EE1F01562;
+	Fri, 11 Dec 2026 16:40:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797007201;
+	bh=Qa/yEN/0nMzEzJCTw3tr+jjx1gqCIedah+GgGCQgjXM=;
+	h=From:To:Cc:Subject:Date;
+	b=PZOQPuSVt65Sb+fOsSEuty2pLCBtiCiM9IMUVx1TrJUnb93epB1si3I5OQ/HmCtoX
+	 nGeFRW+MWB56oF4g/2R1ox6s5Rxk8NM9XnQ9t3Rbc+wY8818bUgHYbH8rzWNK623Ra
+	 uE9bSnOUmeD65q6Vc2rTKWlICklDiVjFPDfeA/55SaGTbARispuXK9qwO9SbPykYAN
+	 OOnKs8IKYTXdYVriCQxi28tFrbmDtJldiugeOUp2gDrqzkROIL5tPptwQTrVPAgzEg
+	 Mnz3PnW1DvehOE6cr0NrRp4HVcAF5/BfkbzqNpaPLVZR+bdVA2eh4ZcGsvO3mjBPwT
+	 BWxq/qS92zJHw==
+From: Yosry Ahmed <yosry@kernel.org>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: Johannes Weiner <hannes@cmpxchg.org>,
+	Nhat Pham <nphamcs@gmail.com>,
+	Minchan Kim <minchan@kernel.org>,
+	Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Hongfeng Chen <hongfengchen@xiaomi.com>,
+	Hongfeng Chen <chenhongfeng0212@gmail.com>,
+	Barry Song <baohua@kernel.org>,
+	Chengming Zhou <chengming.zhou@linux.dev>,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	Yosry Ahmed <yosry@kernel.org>
+Subject: [RFC PATCH 00/10] mm: zswap: batch entry freeing
+Date: Fri, 11 Dec 2026 16:39:44 +0000
+Message-ID: <20261211163954.2782889-1-yosry@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-mempolicy-fixes-v1-6-25d5529aa0d6@gourry.net>
-References: <20261211-mempolicy-fixes-v1-0-25d5529aa0d6@gourry.net>
-In-Reply-To: <20261211-mempolicy-fixes-v1-0-25d5529aa0d6@gourry.net>
-To: David Hildenbrand <david@kernel.org>, Gregory Price <gourry@gourry.net>, 
- Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
- Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
- Andrew Morton <akpm@linux-foundation.org>, Arnd Bergmann <arnd@arndb.de>, 
- Feng Tang <feng.79.tang@gmail.com>, Michal Hocko <mhocko@suse.com>, 
- Wei Xu <weixugc@google.com>, 
- "Aneesh Kumar K.V" <aneesh.kumar@linux.ibm.com>, 
- Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, 
- Juri Lelli <juri.lelli@redhat.com>, 
- Vincent Guittot <vincent.guittot@linaro.org>, 
- Dietmar Eggemann <dietmar.eggemann@arm.com>, 
- Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, 
- Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>, 
- K Prateek Nayak <kprateek.nayak@amd.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Shuah Khan <shuah@kernel.org>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
- linux-kselftest@vger.kernel.org
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797007135; l=6023;
- i=gourry@gourry.net; s=20261120; h=from:subject:message-id;
- bh=kINHdN5etzDspKFNPhPN7Y3mea7rDiKxW4Pg3EW6Fkw=;
- b=fuMGW+1gVehMOrXIzRq1Sp8dfpYlusMjQQTBsCNHT2uHATA9mhd/UHf7FI35Fo+hTSrQ42jma
- B7wTImn6VKnB20PHYn2St6qFQBy3ng7LFrWZ9vgIqRZEvJeQWfO9Y1V
-X-Developer-Key: i=gourry@gourry.net; a=ed25519;
- pk=BZWDlx4htkR5KcvGjGtSDfx1tM0E5dlyBR43FEhjWVc=
+Content-Transfer-Encoding: 8bit
+X-Stat-Signature: n87abh3ofgmcpk78mdtxwzhjjc1asmwk
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 5D49C1C0016
-X-Stat-Signature: 3uxurubjx6ubr1qffutg1j8sncjd9uo3
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797007142-304049
-X-HE-Meta: U2FsdGVkX1//VvPlRyVRoZqGpUY/bi0FuP9p1UlCpmFAEfuDa47P6xw43Glu9z1gQ5rQTS/pY78qj6jwXnm74mvCPDDWh4gVLnE5nxXcjrBMt0p15LR7hvp+hDUSAs/XNkzhcTUEM8qdNM2zgEWXEDW7by7lLM8IXG3QzYN8s3883ZiApZLpVN4XvJcQbdl/XFzdVtNDvz82JxxnHLpw47ypF98RO4/nPkQ3K4KQem6R4c/pxSvEAt1nTn9tRiomv6fGiBIm86zqKdPIIsQhaqVm5DAAdO7nEMlKCisk0CkHdUm3do7zTm2iUHV2XqL1ZPuOrjBZTAtjljH1gLFRUMzGh90cXGd1sF5UteFyWSjXUZIjxmo+mwpr9FNooSkNCrQxtriE+qmXVApO2nYTG9R0LqgsSyhcQMYRQ2+tbYe/LR3J5ef+53e7sGrj/PqshZ7J4AuQSmnQ2SjjE9Y/EahAXEQ8KP1jMgJ3ky8avr50sVqpzhjFYVCQCLfCFVM0bpvkiWafwGLg/zVFbwwq2Ih5LxVdh8Zi3Dt5lXP5p8kr5sl4lfuCfPOwy8QjbOlIxWcer1jTp4RSQbXL+pcSFT3Y/g2wJtT+CSCfgRc3qhyNGyOHTf2gGxBGeZ9z25D6f8q0EFnbrJ2rP101KgNiZFmulhLnaoFe5zXBBfk3k3L3GUY0StmWysau3ioiswJvzu3vh1GiTKx6BNkfsQ5fIFh+tfOZF30iMFSxuipWn9Migd8W0MZV1JiJx2px8ZmhX+oNcekElxSCgiHwfmkVZTinGTXpXT6dDrBtwg+wfGWx3SGzhxhn3YC1PV6g7Wj9YOK4hujuSWJ0Mk5hydLGb29CXQdBSFdYV/P2dzRWlEvOcJVLxfanIC+/TkF+FnHMp2GXn/XUmU9Sd9kk3uZSH4AfXfsE8sS17Is0xoSxKPcnn96iiksMnPR8A+M647znb/pxNpsJ8PpoOB1/975
- B08EE6cD
- R1RbAOAdLMOIJBvj+lUsB6wteGZ02M7AJJgwlXbMByNDOQDL3Q0iTL0ScuTM/m/coaC1xyQSkiWRdPJCdeWz+Uy0ylJJUTkwbVemIMxsjOZYYUNoev6FIIcjZi49c47Q5ZudGa0b4Z8zh3+wYeo94700RZ4AeZsxAfuaTX2bD5PmiteAMITRhftHb/nIFvd59fOkCutBISD3CEtXbHQVEbpoeIU5yBY1B3Eos43xlCli8XGXEK+zOI6LmliB2AmF87yNj0gmME4ut9IOgoJwdZXmSaJ6cYi6aSTrRfZHhU+/N1zu+PrQ2K6WB3AWA9+YVoTOR2zdm9tWtfdep9Afm8+qVrEn6CNLztn65GzLIt35jitrDkUsfG+Ad+3xdeFCLrnKWwTQxduHZ45WlBIos9mx5UocnQxWmSlef8bt2MxzMRyecV3dNXqo8s5EdFOHLo/gi1+92qgm1i2C2XDsIAZU7r6vYyxX7+6Ey7/hSaZaMmEt9udlSEPSuQy6Y9eGtlBEmMbPtNjcPbwwV2g3IaMiCu85oiC9SQy/Ww+rnB+yNTBIhSQdOw0s1/CsNw6dXJpdM
+X-Rspamd-Queue-Id: 48EBC10000B
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1797007202-115888
+X-HE-Meta: U2FsdGVkX1+GPsW+lqIP/NddJcNTN6qzJYpcR0VS5Eg8oaGqFC14u7OK6yA3EdSiWjzDsolfgQS8Wz2IDbxjn2MlGO2q60A+aSfk9UMozCEl1/fquF7jT9E1Oo+kmxnJC2y2txnDwkPnRJlHIybSSAiNedQA/uK7wosg8U/RlgvegDcFf31rqLfMS8rgSMsd1mFNVnHmmBR9Da7sIoVn9kCAsoKHew4aTa/kLmNjjCDDyUhnqV3pr4zG69ABRlSCANcMf9RtUtEKge0XU/D71ehwRncTjdA31XYOLD47nUklzJSWuEXIa7xkF8m3nGfIghnpnJHZZJGA55KZ+ATYGSXR2CSW8MrolknHPLIZ81Ng8IDoSSm7iz2h/Foi8VkAOeU+iizhDzzfoZ81hHjhbd5JUVDbAq4ZTkG851h71dZWb4Dnf0TL3RJTXKEgPjeptstoA4pWGAjXjfnW3JCQKIZ59RFsL50T+lSOut51Cr1qo9eKx/xlmEG57LJ3hrPH3jY0ZUmKCRMVxeZZAO7K3X8jMFX6TQJ3RuE2AEo7M3vW4Qqj0cBPCI4UKVKX04DqQLd+jEN0tiPSsS8PZTsJnz5o02dmdVhmjrTwK6CVj26jtlNJGVTAXLgTiMjkxmd7uD5mXd1VV+JVYJTaCDpXKZQi01OxQD9c1eyqlV3rvzBIe/0zra8xm6aqVpywqBJ+ldqazbrteMFzdbCHWBJDKERJGGQmjcBUUIWTFX1GoDdqPYPMDkAhHR7FgZ1QZpsCDT3KMFkiif6z8hjUF6hXKclxVqTEaM35c8AHbji5ECp/pt/FGRj0/BNDOiZ/mmbrrKN/qL2yCWPNjv7K8TvyTxFRfo2wv2BWnON7efm/JE8eOdaQHyM9/7Dqx7ua+yHd9aOy6AmuZE6h4Zdelh+yFoopudKZRzblTYEysWPh+I/QsZPNPEGXDuZws+qXzoZZHsRkWyrAnV4lcrmhkYU
+ rFk1Wqmh
+ BDvhnnpJJMa5Xhly3wuRVE1mS9ZU71RL82qBklHEoHYLwT5zXu+9h/WN7Nberi1Qt4OOdHSPsX3xH2InKpw14U0HMr4If3yM3+Aypt55Zx2nFLBggHTTSelFyeJs5qEkCqvQZdxdw/QS6jO+VSveeurb1cyZp9hr30as03QSbXdQ7xBBVK4NNmP5fh7USfMJBQ6YiMHRJ+mYOrFxWVAitsgSzGunytZPlUn0BBZuds1hymYfuGkeC3BjtNMWf5/v7+EeAn6qmy2+j15gC9NSM0h9QXvFs8eXc9t0NrE1z3LuTOmlqb/6anB2De7ZC/y3BrLxKGHIp9dz0WBHVNxQYRnLfdbwfQWS9vAkNUpZrsFlKpLaQd7cmQz1SrXO00gUbK7xfR6N2IZNRIDUzN0BmDOG0ZRkv4kYBxzbt9YEzj7a2eQLI9/sb9GFvw6DJEt1QClzPDxuRd+Z5hCL+KIwFlGl1K10A0jRgWGC4ZE21BTnDJ+xyLljPBIlND2ARMnYTk7XZ
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -148,192 +100,69 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Exercise the variable-sized nodemask ABI with set_mempolicy() and
-get_mempolicy(). Check that input padding is ignored, significant bits
-are validated, and masks ending at a guard page are not overread. Check
-the largest permitted output buffer and oversized lengths that can
-wrap the output-size calculation.
+This RFC series speeds up freeing of zswap entries by batching multiple
+operations, both on the zswap side and the zsmalloc side. On the zswap
+side, the biggest gain comes from batching the LRU deletion. On the
+zsmalloc side, it mostly comes from batching the class locking.
 
-Run the same tests as a 32-bit binary on x86_64 when the existing
-multilib probe succeeds. The guard-page case then covers odd numbers
-of compat words without depending on the kernel's configured node
-limit.
+The first 3 patches can be split out and sent separately, but I wanted
+to give the full picture first. This interacts with Hongfeng's series
+[1] on the zram side. They both introduce zsmalloc free batching in
+slightly different ways and build different optimizations on top.
 
-Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
----
- tools/testing/selftests/mm/Makefile       |   7 ++
- tools/testing/selftests/mm/mempolicy.c    | 113 ++++++++++++++++++++++++++++++
- tools/testing/selftests/mm/run_vmtests.sh |   4 ++
- 3 files changed, 124 insertions(+)
+Numbers for each optimization are in the relevant changelog, but here
+are some summarized end-to-end numbers. Measured on a 48-vCPU Sapphire
+Rapids VM (2 MiB THP, zstd):
 
-diff --git a/tools/testing/selftests/mm/Makefile b/tools/testing/selftests/mm/Makefile
-index 675ec57d47de..4617fd808076 100644
---- a/tools/testing/selftests/mm/Makefile
-+++ b/tools/testing/selftests/mm/Makefile
-@@ -76,6 +76,7 @@ ifneq (,$(filter $(ARCH),arm64 riscv riscv64 x86 x86_64 loongarch32 loongarch64)
- TEST_GEN_FILES += memfd_secret
- endif
- TEST_GEN_FILES += memory-failure
-+TEST_GEN_FILES += mempolicy
- TEST_GEN_FILES += migration
- TEST_GEN_FILES += mkdirty
- TEST_GEN_FILES += mlock-random-test
-@@ -127,6 +128,7 @@ endif
- 
- ifeq ($(CAN_BUILD_I386),1)
- TEST_GEN_FILES += $(BINARIES_32)
-+TEST_GEN_FILES += mempolicy_32
- endif
- 
- ifeq ($(CAN_BUILD_X86_64),1)
-@@ -201,6 +203,11 @@ $(OUTPUT)/uffd-wp-mremap: uffd-common.c
- $(OUTPUT)/protection_keys: pkey_util.c
- $(OUTPUT)/pkey_sighandler_tests: pkey_util.c
- 
-+$(OUTPUT)/mempolicy_32: CFLAGS += -m32
-+$(OUTPUT)/mempolicy_32: mempolicy.c
-+	$(call msg,CC,,$@)
-+	$(Q)$(CC) $(CFLAGS) $^ $(LDLIBS) -o $@
-+
- ifeq ($(ARCH),x86_64)
- BINARIES_32 := $(patsubst %,$(OUTPUT)/%,$(BINARIES_32))
- BINARIES_64 := $(patsubst %,$(OUTPUT)/%,$(BINARIES_64))
-diff --git a/tools/testing/selftests/mm/mempolicy.c b/tools/testing/selftests/mm/mempolicy.c
-new file mode 100644
-index 000000000000..acf8ab090707
---- /dev/null
-+++ b/tools/testing/selftests/mm/mempolicy.c
-@@ -0,0 +1,113 @@
-+// SPDX-License-Identifier: GPL-2.0
-+#define _GNU_SOURCE
-+#include <errno.h>
-+#include <limits.h>
-+#include <linux/mempolicy.h>
-+#include <string.h>
-+#include <sys/mman.h>
-+#include <sys/syscall.h>
-+#include <unistd.h>
-+
-+#include "../kselftest_harness.h"
-+
-+#define BITS_PER_LONG (sizeof(unsigned long) * CHAR_BIT)
-+
-+FIXTURE(mempolicy)
-+{
-+	unsigned long page_size;
-+	unsigned long *mask;
-+};
-+
-+FIXTURE_SETUP(mempolicy)
-+{
-+	int ret;
-+
-+	self->page_size = sysconf(_SC_PAGESIZE);
-+	self->mask = mmap(NULL, self->page_size * 2, PROT_READ | PROT_WRITE,
-+			  MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-+	ASSERT_NE(MAP_FAILED, self->mask);
-+	ASSERT_EQ(0, mprotect((char *)self->mask + self->page_size,
-+			      self->page_size, PROT_NONE));
-+
-+	ret = syscall(SYS_set_mempolicy, MPOL_LOCAL, self->mask, 2);
-+	if (ret && (errno == ENOSYS || errno == EPERM))
-+		SKIP(return, "NUMA policy syscalls unavailable");
-+	ASSERT_EQ(0, ret);
-+}
-+
-+FIXTURE_TEARDOWN(mempolicy)
-+{
-+	munmap(self->mask, self->page_size * 2);
-+}
-+
-+TEST_F(mempolicy, input_padding)
-+{
-+	unsigned long bits, limit = self->page_size * CHAR_BIT;
-+
-+	/* The input ABI uses maxnode - 1 significant bits. */
-+	for (bits = 1; bits < limit; bits++) {
-+		self->mask[bits / BITS_PER_LONG] =
-+			1UL << (bits % BITS_PER_LONG);
-+		ASSERT_EQ(0, syscall(SYS_set_mempolicy, MPOL_LOCAL,
-+				     self->mask, bits + 1)) {
-+			TH_LOG("padding at bit %lu was not ignored", bits);
-+		}
-+		self->mask[bits / BITS_PER_LONG] = 0;
-+	}
-+}
-+
-+TEST_F(mempolicy, input_significant_bits)
-+{
-+	unsigned long bit, bits, limit = self->page_size * CHAR_BIT;
-+
-+	/* MPOL_LOCAL rejects every nonempty mask, supported nodes or not. */
-+	for (bit = 0; bit < limit - 64; bit++) {
-+		bits = (bit / 64 + 1) * 64 + 1;
-+		self->mask[bit / BITS_PER_LONG] =
-+			1UL << (bit % BITS_PER_LONG);
-+		errno = 0;
-+		ASSERT_EQ(-1, syscall(SYS_set_mempolicy, MPOL_LOCAL,
-+				      self->mask, bits + 1)) {
-+			TH_LOG("significant bit %lu was ignored", bit);
-+		}
-+		ASSERT_EQ(EINVAL, errno);
-+		self->mask[bit / BITS_PER_LONG] = 0;
-+	}
-+}
-+
-+TEST_F(mempolicy, input_guard_page)
-+{
-+	unsigned long words, *mask;
-+	char *end = (char *)self->mask + self->page_size;
-+
-+	/* Also exercise an odd number of compat words in a 32-bit build. */
-+	for (words = 1; words <= self->page_size / sizeof(long); words += 2) {
-+		mask = (unsigned long *)end - words;
-+		ASSERT_EQ(0, syscall(SYS_set_mempolicy, MPOL_LOCAL, mask,
-+				     words * BITS_PER_LONG + 1)) {
-+			TH_LOG("read beyond %lu words", words);
-+		}
-+	}
-+}
-+
-+TEST_F(mempolicy, output_bounds)
-+{
-+	unsigned long limit = self->page_size * CHAR_BIT;
-+	unsigned long invalid[] = { limit + 2, ULONG_MAX - 61, ULONG_MAX };
-+	unsigned int i;
-+
-+	memset(self->mask, 0xff, self->page_size);
-+	ASSERT_EQ(0, syscall(SYS_get_mempolicy, NULL, self->mask,
-+			     limit + 1, NULL, 0));
-+	for (i = 0; i < self->page_size / sizeof(long); i++)
-+		ASSERT_EQ(0UL, self->mask[i]);
-+
-+	for (i = 0; i < ARRAY_SIZE(invalid); i++) {
-+		errno = 0;
-+		ASSERT_EQ(-1, syscall(SYS_get_mempolicy, NULL, self->mask,
-+				      invalid[i], NULL, 0));
-+		ASSERT_EQ(EINVAL, errno);
-+	}
-+}
-+
-+TEST_HARNESS_MAIN
-diff --git a/tools/testing/selftests/mm/run_vmtests.sh b/tools/testing/selftests/mm/run_vmtests.sh
-index 973cb715b326..3e554bf806bd 100755
---- a/tools/testing/selftests/mm/run_vmtests.sh
-+++ b/tools/testing/selftests/mm/run_vmtests.sh
-@@ -453,6 +453,10 @@ CATEGORY="thp" run_test ./transhuge-stress -d 20
- CATEGORY="thp" run_test ./folio_split_race_test
- 
- CATEGORY="migration" run_test ./migration
-+CATEGORY="migration" run_test ./mempolicy
-+if [ -x ./mempolicy_32 ]; then
-+	CATEGORY="migration" run_test ./mempolicy_32
-+fi
- 
- CATEGORY="mkdirty" run_test ./mkdirty
- 
+- 16-class munmap microbenchmark [2] (48 procs x 256 MiB), plus a
+  modified variant placing each process in a separate memcg:
+  - shared memcg:
+    - wall time: -79.6% (1427.1 -> 291.5 ms)
+    - sys time: -80.4% (66.01 -> 12.94 s)
+  - per-process memcgs:
+    - wall time: -60.7% (354.8 -> 139.5 ms)
+    - sys time: -64.3% (15.74 -> 5.62 s)
+
+- vm-scalability usemem with the Silesia corpus [3] (shared memcg):
+  - free time: -82.4% (7.51 -> 1.32 s)
+  - sys time: -27.4% (652.3 -> 473.4 s)
+  - wall time: -17.7% (34.76 -> 28.61 s)
+
+- 30-process vm-scalability usemem [4] (10 GiB/proc, shared memcg):
+  - free time: -88.4% (23.63 -> 2.73 s)
+  - sys time: -36.2% (1742.5 -> 1111.6 s)
+  - wall time: -29.4% (71.99 -> 50.85 s)
+
+No regressions were observed on 4 KiB munmap or kernel build (kcbench)
+workloads. Usemem throughput remains unchanged as it only measures the
+write time.
+
+Any feedback and/or testing is greatly appreciated.
+
+[1] https://lore.kernel.org/linux-mm/20261211072047.1868714-1-chenhongfeng0212@gmail.com/
+[2] https://lore.kernel.org/linux-mm/20261016120927.3191690-1-hongfengchen@xiaomi.com/
+[3] https://lore.kernel.org/linux-mm/CACpmpofN-JfCgJtW9D0wNu0_pL1pRWGfNphUQnE9Bse-P5tHpQ@mail.gmail.com/
+[4] https://git.kernel.org/pub/scm/linux/kernel/git/wfg/vm-scalability.git
+
+Yosry Ahmed (10):
+  mm: zswap: support basic batched entry freeing
+  mm: zswap: batch entry freeing on invalidation
+  mm: zswap: batch LRU deletion when freeing entries
+  mm: zsmalloc: avoid nesting class->lock under pool->lock
+  mm: zsmalloc: unify size class lookup helpers
+  mm: zsmalloc: factor out locked object resolution helper
+  mm: zsmalloc: factor out locked object freeing helper
+  mm: zsmalloc: support batched object freeing
+  mm: zsmalloc: batch size class locking when freeing
+  mm: zswap: batch zsmalloc frees when freeing entries
+
+ drivers/block/zram/zram_drv.c |   6 +-
+ include/linux/zsmalloc.h      |   2 +-
+ mm/zsmalloc.c                 | 245 ++++++++++++++++++++++++++++------
+ mm/zswap.c                    | 160 ++++++++++++++++++----
+ 4 files changed, 339 insertions(+), 74 deletions(-)
 
 -- 
-2.56.1
+2.56.1.987.g2ec0ab4260-goog
 
 
