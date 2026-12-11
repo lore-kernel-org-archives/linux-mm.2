@@ -1,176 +1,130 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1C185606A325
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 12:04:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3ACE1606A31A
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 12:05:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Mke/oe2l
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qGHw6PpQ
 Received: by kanga.kvack.org (Postfix)
-	id 442916B05B5; Fri, 11 Dec 2026 07:04:29 -0500 (EST)
+	id 5A5CE6B06EA; Fri, 11 Dec 2026 07:05:58 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 41BD86B05C1; Fri, 11 Dec 2026 07:04:29 -0500 (EST)
+	id 57D576B06EB; Fri, 11 Dec 2026 07:05:58 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 309E06B05D6; Fri, 11 Dec 2026 07:04:29 -0500 (EST)
+	id 4929F6B06EC; Fri, 11 Dec 2026 07:05:58 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 097D86B05B5
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 07:04:29 -0500 (EST)
-Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 8D6901C4424
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 12:04:28 +0000 (UTC)
-X-FDA: 85531569816.23.381AA77
-Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011024.outbound.protection.outlook.com [52.101.57.24])
-	by imf06.hostedemail.com (Postfix) with ESMTP id 86F0A180005
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 12:04:25 +0000 (UTC)
-Authentication-Results: imf06.hostedemail.com;
-	dkim=pass header.d=amd.com header.s=selector1 header.b="Mke/oe2l";
-	arc=pass ("microsoft.com:s=arcselector10001:i=1");
-	spf=pass (imf06.hostedemail.com: domain of Pankaj.Gupta@amd.com designates 52.101.57.24 as permitted sender) smtp.mailfrom=Pankaj.Gupta@amd.com;
-	dmarc=pass (policy=quarantine) header.from=amd.com
-ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1796990665;
-	b=Yn0KlIf+TNDhZHPAkIYs7f6rlAzMvkFjMTE2qmjfI4s07s78F4xb5OOlJEAfBEn890wAEp
-	gc0BHShuN7sTXkEuUvKOm1AZHNhkdYhbh8roa+4eCS51RHP/0RtV/lrBfABdAwO1tBGsVO
-	BZy4zrfa6AC0oP41P+5mXEyfJKNPmH8=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796990665;
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 2431C6B06EA
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 07:05:58 -0500 (EST)
+Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id B9A4AA0A9F
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 12:05:57 +0000 (UTC)
+X-FDA: 85531573554.11.5B1E7E9
+Received: from mail-ed1-f43.google.com (mail-ed1-f43.google.com [209.85.208.43])
+	by imf25.hostedemail.com (Postfix) with ESMTP id 83700A0011
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 12:05:55 +0000 (UTC)
+Authentication-Results: imf25.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=qGHw6PpQ;
+	spf=pass (imf25.hostedemail.com: domain of krystianmkaniewski@gmail.com designates 209.85.208.43 as permitted sender) smtp.mailfrom=krystianmkaniewski@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
+	t=1796990755;
+	b=CM+IGwlOACrsb+i+6x8C2e/k67BvXU2l1WO5mQHIP41tZPtrJSp2gMkhvXdydQb5skIN2v
+	TsVBnuB1P/15OdiL7d4ZVC9apOLYHZKjrAJiQqACupzC9ObjaOjhW7eE0QAdmI9hi7z0eX
+	KjlxY+w57UCekBuPmxj5tQPc5UDtvWg=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796990755;
 	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=pPz2vWbUvZOBHvh+7IeQkR1O2TmPcX74blLaBm03slw=;
-	b=Tgu+1ivGv12uzPq2wEjM2BfO4/Tg/fDhbsGiYgmdMzQD0+YlXlaGijfleJ1f5HCu75JOug
-	qPvfwBvmHjE/ZSPADuIM24oTN1d+j3U+76BDEeA4xASRoHaM4FCKhAcjEoPmRha/t6yA8E
-	wlVTFpzfUVkh5rdYXV7UCt/J5C8QE3M=
-ARC-Authentication-Results: i=2;
-	imf06.hostedemail.com;
-	dkim=pass header.d=amd.com header.s=selector1 header.b="Mke/oe2l";
-	arc=pass ("microsoft.com:s=arcselector10001:i=1");
-	spf=pass (imf06.hostedemail.com: domain of Pankaj.Gupta@amd.com designates 52.101.57.24 as permitted sender) smtp.mailfrom=Pankaj.Gupta@amd.com;
-	dmarc=pass (policy=quarantine) header.from=amd.com
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=peXupPDbASRpCpKthAa+tPnPNFx/XJ7FhR7NX3nFGKzYIPg8dNX5jNxCyT23c0DGo0CFQgifSpeRdgpfkZiQ+u0oV0IFZo+aamX9Cl58y6t9fkNCnyjLQ0D7+QHNMmfH95dq5DE5AA9mzXUzSBaUgMmPkkYcjjav7VfQjgXV04W5lM/vgiqixTwrJEegWsKtEYTKhebBaOKI7/tEkd5YTBr5pwb3g0FJCvXwgf0aAhSPWLcy29Bmgs0bviibePj189y1zjPHhd9nYu1hdWlZHEp7o3VQq4/3cpwLFEn+hWFEBkNMGsooNqgSLKrYLoANregnw5UEaR1ogVbJrIpeKQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=pPz2vWbUvZOBHvh+7IeQkR1O2TmPcX74blLaBm03slw=;
- b=OWwPLSRBcbqJ5HKyfjA/6x63408RSruIC0AvOr9lk/0J83c3l+p8KeeH8hGT5LtZ/eyzpAOoDYgYaj14Zw18Yhpdx4RFD5h1sviOTmVJGrfhW1nMEoH3W34ujeySNm1VEC3/3DApBjsMXLBQs95E/ulnRBcdVtLH+ECCyjLADvoX0EDc1Uk83embsYhjZHlLMJQWTj2sCODsR6AR+/K5hLYIIAmlP0sD00RYIhiDm52vIO2nu+uukHjvbqel/Chw9yJcqCfcuJhZlqXu3sTBt85komjvYOdK4Sj4vjNpEFMr83IHhauKAX5npHUKGVRNirZOTq3cICc/KOAOfIY/CA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=pPz2vWbUvZOBHvh+7IeQkR1O2TmPcX74blLaBm03slw=;
- b=Mke/oe2lZN5qTojIQqRuVHoulyaJxYKPFChLGgMIVNWgPJayI7FRma/JwfsgbDHUg5JWQWUiIunxWSs0OgcxDPH2W30TiqWDcWeohWVIJMVAfwnIsqyHjOjOaKGYe2TDmh8O/x9T6iaiM7JxPVhrnTi5ShH0ENkJ9QN6T6zGuIU=
-Received: from IA3SPR01MB72172.namprd12.prod.outlook.com
- (2603:10b6:208:715::11) by DS0PR12MB445413.namprd12.prod.outlook.com
- (2603:10b6:8:3de::8) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.10; Fri, 11 Dec
- 2026 12:04:22 +0000
-Received: from IA3SPR01MB72172.namprd12.prod.outlook.com
- ([fe80::9da8:db43:9b9c:5aab]) by IA3SPR01MB72172.namprd12.prod.outlook.com
- ([fe80::9da8:db43:9b9c:5aab%3]) with mapi id 15.21.0709.005; Fri, 11 Dec 2026
- 12:04:22 +0000
-Message-ID: <af173a80-4717-440c-8cad-2383e3639f4c@amd.com>
-Date: Fri, 11 Dec 2026 13:04:17 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/2] mm/page_alloc: fix lazy memory acceptance before
- watermarks are set
-To: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
- Vlastimil Babka <vbabka@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
- Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>,
- Tom Lendacky <thomas.lendacky@amd.com>, Farrah Chen <farrah.chen@intel.com>,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- pankaj.gupta.linux@gmail.com
-References: <20261130172641.237214-1-pankaj.gupta@amd.com>
- <axIk68m_nFeAKFij@shutemov.name>
-Content-Language: en-US
-From: "Gupta, Pankaj" <pankaj.gupta@amd.com>
-In-Reply-To: <axIk68m_nFeAKFij@shutemov.name>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: FR2P281CA0019.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:14::6) To IA3SPR01MB72172.namprd12.prod.outlook.com
- (2603:10b6:208:715::11)
+	bh=NfhfkZXq9M7EImqOXn4kT15V1h2wvTGlZpRiTmjU6qo=;
+	b=e08YUHX9AEm3JQhpCezM3uVdLRox9UqgvynQLucarCna8/izkED62TxxWLoGV6SdkglEKG
+	u4G/wuayaZybIBvi3n0baTe4MGOYGtGO24b99lvUXF5REhWZ0rdm9nXu4o4t9GNo0HLYQN
+	fVH9Y2VmIG1FYDhh5suwjdCM+SOMAvY=
+ARC-Authentication-Results: i=1;
+	imf25.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=qGHw6PpQ;
+	spf=pass (imf25.hostedemail.com: domain of krystianmkaniewski@gmail.com designates 209.85.208.43 as permitted sender) smtp.mailfrom=krystianmkaniewski@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6b88d143160so839611a12.1
+        for <linux-mm@kvack.org>; Fri, 11 Dec 2026 04:05:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796990754; x=1797595554; darn=kvack.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=NfhfkZXq9M7EImqOXn4kT15V1h2wvTGlZpRiTmjU6qo=;
+        b=qGHw6PpQlvg2V5/UwWEUlmv8M/bhLBnNlk4EyOZcygoqy1ztpNWi/YJJZZ2JMP2P4/
+         ML5NrCwyjGmG95M4xWafyYNYwFIBEqI0kvqe2CSf3qQOs3PfYXspXWSyEs2aFQeOa89H
+         OOKCScnDg61wVFaIJM82yCdIER1UkL7LY5cLLlXmx6evax4v51JrpADMKuQ8HHYEaLkU
+         PMDqaNU+sf49qWtDm/dVdhLvKFq9dOmlkPcsugaE26Sg+i2lLah5goNPVOCia7GEmAzT
+         uWZY6g7D8Bm5LwQM/dtz5Uj/EbooUBCTvN1Ze8Pxk1QkIsgIZInxI5CDsgwxrLcf2Gm/
+         zAbg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796990754; x=1797595554;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=NfhfkZXq9M7EImqOXn4kT15V1h2wvTGlZpRiTmjU6qo=;
+        b=rBgGa2E+zwRVGM0sTJFldhj7NoUZptJZFWZTozLV8uwNKcZaGfeHuqsa0zlyirOo5w
+         uVRgkbGpIN+/3PjiHTmVABJCCQflGNykYSVIuHGf7W3HXZd4PXA1D9SU97Y9sDpfX3aM
+         t3d7liNIftpWmx0RKyrmsBsMr4hl2yRi430LZB3CK8W5KvUX6FH+Nr9z4szY2Hhqevec
+         7+a8M9KXKWfL7s6+O3SWMQN3SqS+btjMDpk1r3+qtduW85/1oR19jqQ4i21OSIS/FbvD
+         fQuqMrdmt9TsCecOjIek/cDuxSpLdkt0h6sQUCIX+jYpgM0TLiVMnf3bV1YRBJS27GzJ
+         Ep5w==
+X-Forwarded-Encrypted: i=1; AL+hErFY+j8jVb4ZBvng5EbtFo/N32H4XqPjizyMYBG65Iouvfpl/JVgDCwkaVvpKPEcroVSBsmLVzkcJg==@kvack.org
+X-Gm-Message-State: AB4q+uF4y6mo5zLV6zJ/r2q7rgMWKAmhcrZJPhWFIIKEhhUxtTDbPtqk
+	e3neav/sP6BYt6XENiz8Vmmie8il81YOL2gUhAKGPUtNFjiHdU7RW0HG
+X-Gm-Gg: AZFdTZdYuTuhv2jxuKA480d1RYUm+pCKdXxZAjUZMJZcqUa53h23DIVMecjE8GAtTma
+	2wtqAh7AnWPd3PhCk4cnyUov4M2ZMH+0flNbXyhYfbZSpDB92ecoc5QZeLqu8xEpWuUB0N/4r6x
+	ptACNVE/NhpZWppZkwgGpjOLZI0UQiRS0j4NpSoZPd6QW/2QcldalbyRuOJfXd9p9ZqIiBpSsKB
+	UaMc9K5zisvp3LNUEWNCwW9pFPV7Bs5Lcvpu2CxbkBsb6OLHU3Wp1pFZaJrrIzhbtq6HzSSlTO2
+	rjNJzhGX0ZnsSYKvVXDCvKOApZ7khYhgHJGcFXKgvA5e8Rash1LQgIwRc3i4mf6V3Gj9pcVUWjK
+	UXHiJU2XZEwWPHowfnyIwVoSflVy72lJiPRenHJ2WHjQEYGzzhxvGcXgKdiafVFyFenp2+uTgQG
+	wEdlwtrdIleq4kjcJYPL6B2N7Y26Z1fb69i72TMS5rFu3aJuGo3YQLh8qvLcNuy0do3uZubfi0D
+	SbaP8cCSmbNeG1hFRx6zH5VQKDMwgla09+vWNUC+wx1QsbQZpzPskCK/71jIn0fE5VgRgcH4QbB
+	leIuuRjEc1/Mr3xOhuuNeTjsQDQZsSrBTo5sdjncsgvd5Q2HC1UleOcyxdU40udgZearNlhvlsq
+	Z4paVnqQtwblTE3BrhuKE5XWKjiKDLTVeCI906BRqggA4au4w6bgcdJ5UUQg+2mHLk8UZgJ9Je2
+	oMasLkQeb84KDTdvdUTqyzr1evCasSHH8oUy5EyBX6jojSg5eIrwdttjnO2nQaQzk=
+X-Received: by 2002:a05:6402:c6c3:20b0:6bc:6c5c:c785 with SMTP id 4fb4d7f45d1cf-6c16c6c69f1mr1006613a12.7.1796990753778;
+        Fri, 11 Dec 2026 04:05:53 -0800 (PST)
+Received: from [192.168.100.100] (87-205-15-91.static.ip.netia.com.pl. [87.205.15.91])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c15fda206csm661268a12.8.2026.12.11.04.05.53
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 11 Dec 2026 04:05:53 -0800 (PST)
+Message-ID: <18525572-c2ae-4464-a193-8c5f6050d566@gmail.com>
+Date: Fri, 11 Dec 2026 13:05:52 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA3SPR01MB72172:EE_|DS0PR12MB445413:EE_
-X-MS-Office365-Filtering-Correlation-Id: 43113e0e-43e1-43c5-a7e6-08df577ee47f
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|376014|366016|23010399003|1800799024|22082099003|261026140227099003|260925022911599003|260925021911599003|260925021311599003|261022105027099003|10067099003|261021121427099003|261102123227099003|261009223027099003|261022075727099003|261028144727099003|261026121527099003|18002099003|11063799006|4143699003|56012099006;
-X-Microsoft-Antispam-Message-Info:
-	kGIM1SEk+Va2kE109qExBZrr3AzshCRM7mnKnL/1BSVW0X2CcNFl3YDslCkRZGT9OeS6VzoDkEpelokjFMAN9OpYr2sgi3QeSRLSLxj2PjNxSLmVNzWwqKKBanfU9HsG7HRxwct4Us+ZKNo6p88ESq6Uh3rQP7pRF8M4bQ4n7GWoeSw0Onhl/dJ9yzBNUXy/9ek0EUnRck3oMZuY5USx+aMVPCs6tZHfclXJ+LSk/mXMO+MlnblfFbAA56hq/wg5drzDzrd7nCIDzjcsQ2aMCTVzJhnkfBVW16e1N12RopYD+ufeY7RDQLdcg1zSnjmYS5GSgTLPYRCWQ5pxuTtbC6Dtit8kG0y4fJNSSyUaL4Xj4+LPwvNeggow6Q+24B/ELztpa79KKSt8idkmKvVJ3WIprPAdzdy8kEtjlBLRuHKBz53VZ7c4UVdx4wrtP1tUR3IXmspdREY6HqvhcofPf8LC/cIsrT/eGkt1kZLYhPLP868oEmqquoiEeJjAOBu85aZe+qq3UU6C7oIgp2JYQ6wT1s130oUWCNtbOXD0bNPMcRGy+8Rrdgg4VBwpfs7a5NK2zHOsCyEV6B7hW+l8kO20LEO65aIcwgqwgRvik2Oql+zLlQJLP/FYVypMc0sqBcnrIkqhjxverFgMb173L810AT+ZnGM8FPKdvxNDItM=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA3SPR01MB72172.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(366016)(23010399003)(1800799024)(22082099003)(261026140227099003)(260925022911599003)(260925021911599003)(260925021311599003)(261022105027099003)(10067099003)(261021121427099003)(261102123227099003)(261009223027099003)(261022075727099003)(261028144727099003)(261026121527099003)(18002099003)(11063799006)(4143699003)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?b0RFV1REZXIydDJUMUlDcUp1emVrc0swMWdGbGZ0c2JwQzFNemtEWWRIOWtU?=
- =?utf-8?B?dmRxWmkzK1JjWEdRdFlPNDdEVGFYb1NSMGhmYlpVbUFFdmphekNNYUFJK1g2?=
- =?utf-8?B?TWJKMEVDTzNKM0o0K2I2bktzQUdMWjJ3R2I3L3c5R09LVWduSExsWUIxSmoz?=
- =?utf-8?B?TG1DWU52bW9qUlhlZkNXdklybUhWM21QNWUxTFRpUDZQdkFYTVcvbmRMNCs5?=
- =?utf-8?B?ek1sSXNUTGcyNWhzUk5qUmkzVi9WNWNISDIwYWhZL1FocDdrT21wMjF1d1Qy?=
- =?utf-8?B?T1F4UnZNd2QxZ3Nha3c3NDVpYlh4dXJjaHY4eUVIeFlZVjlWdzY4OWpxemZH?=
- =?utf-8?B?bmdDUnpzZDhDK0JjQ3FMUHdwemkrUTgxMkJJVG8ram5SdWM1L2thREx1bUxJ?=
- =?utf-8?B?TXdpYzZDcFFJUzZwdzlFYWJvRnN6NE8xL0JRVmwxSVlUUWFiYnFFWFo2Q2Z3?=
- =?utf-8?B?VkFabFJwZXh6VjJSSFEyYWMzd1g5VWxzTU1ZaDZ5cTF2ZzJ1R3c3MnI0RWhp?=
- =?utf-8?B?TjRjZmhRU1dSWmpId2lIdUxSTUJvM0VsNHJWZytncFZjWHMvQXpXQWVYOTZx?=
- =?utf-8?B?YVExZUxaTjVkZ1ovcDZ1bkZxYWY3YnZFUmlkbTQ0UWdyQ1hWdHU2OTBlTDFN?=
- =?utf-8?B?TVdSV3h4Y3pDUE9BRlJjODlNTWxMcWhYUlZGMS8waGJmdmlseTRQdnp3M3dv?=
- =?utf-8?B?UE93YzBWMnlEWkJBT2gvWGpjRTJvUFNKSk1NclN6SHg2MEVmMWdRb3BHdFEx?=
- =?utf-8?B?cHY0Z0owaWViU1NmVUFZV3JmaGFMbXhTYndOcGRySHRidktTRTNlcXVHd3Bi?=
- =?utf-8?B?R2NadDMyenBuZmxTUVBVOVpwY2tFSS9QbTdNM2JtdnF2dWcxZ21vZytmNWV1?=
- =?utf-8?B?YUx4MDBqaldIcFdLUjFYd3NBZ2l3WEhCRTR1RHZqQ1gwQTNkM0lMQ1JYUHh2?=
- =?utf-8?B?QW1JYndwNVJuZ1lpY2thRUxCSTRvZE9oMElPMnRyR1NmaTFrSjUwTWM1SFRL?=
- =?utf-8?B?NXJxcUFMcFRhbDhQMDBnQU5iMkZkNVllQlNTcll4emxtdCtuQjVDcFQ1b05q?=
- =?utf-8?B?RmdFK3NEcXk1RW5RcTEzeXhBTWhPVWh6L3Rxalk5SFJzUlVDc3QzUHArVmdn?=
- =?utf-8?B?QWF3TmpwY1hlRjRXMUJSemZLTm9rei9NQmFxSFZrY2Q0d1htL3Q2UDNKcHJv?=
- =?utf-8?B?bUFCRlRCOWFRbjY0UXpJWFRvV25iVXIvRGs2MHBEVkFIb0x1OUpwSld4eDEy?=
- =?utf-8?B?UW9lUFdxeTQ0U3FzZXpacDIzVTA4NTNoc3BHQkYyYm5qdjlIbVBTVFBkZVN4?=
- =?utf-8?B?cG1ZalA3L2NQRlJ3cTJXK3JYSGM2N3F6UzYrbmpscU5QSmdUcnhDVWJabUd1?=
- =?utf-8?B?ZXRpaFBsSzUzUjBOdmV5RG52TlQ3cW5IZm1UYWRIM3V2VkFEdlBpMHFabVVp?=
- =?utf-8?B?Uy9UOVBiVHpnWnFmWlNVNVVobkhPQVB0SEtqNm1WN3EveHJHbGhLdi9yQ2ZS?=
- =?utf-8?B?WkFDMjlpenMzSjJWZHFtSUw4RTNESHU2Wk5URHBzcS8xdnU1MjE0RzJyQUNw?=
- =?utf-8?B?Z1ZZdWRMT1dtdGZldFJycGdNTmJjdGxNLzliN2YyVXlvcjFTUjNLQkUzT2JE?=
- =?utf-8?B?SlRQSFBRU1dyYW13Z1RucmZpVmZRMmVwcnRzaXR3UkFtajFJMDNERkZ2WTBU?=
- =?utf-8?B?RDFIYjhXM1VQT09BOGlnL092dDdHdzBNWkpHZTlZOGpza3RpZlJJcG51NDFl?=
- =?utf-8?B?ZVRBcDdUemhxQWlVZnZ0aktXTEpoU0xPTmYrdXJhQThDUFB0UXI1bHFVU083?=
- =?utf-8?B?NENoQldWVGdiNVp1RWhpSWEyR2RFM0ZPSXJiQUxLd3ZPdlVjNmtueDBLbXhh?=
- =?utf-8?B?N05KR09nc3NvUGt4RUU2VjViejhIbGNtbEFyZEZ4b0s4dURoU1lLWmlXWDdk?=
- =?utf-8?B?L0dEbXhudU5pZTF3RU44NXp2VTdDK1YxZEZMNUdiaXB4WDhGNW50Q2VzRm9p?=
- =?utf-8?B?TnFDc2gzRDA4UG1xTzRaM3JOWkNYY09LemxNN240enNwQWJaWjdhUFMvRHZu?=
- =?utf-8?B?NXJqSnpQaG9FQ1ZWL2gzQms1SlF2Ui9ob3pCS0dGbUVxeW94QlFNSjFyVnA5?=
- =?utf-8?B?d2pOM2xiM1BsQmxUNVlMM2pPeW5pcm1mS3U1RDZyeVNpb0dxSnhIWjlBTCtN?=
- =?utf-8?B?alpyT0JITGJ2VU0veUhQdjlMSGRYbUdEdnhoellQMmduQmUvZFhXSHpTb24r?=
- =?utf-8?B?NjlnUG5iTDNMWjdSUGlmbUNmbG9zOTBrbUlzNzhqNEY0RkMyV3NmeFRoR256?=
- =?utf-8?Q?i6iJ27Xe7NLfX5GWRI?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 43113e0e-43e1-43c5-a7e6-08df577ee47f
-X-MS-Exchange-CrossTenant-AuthSource: IA3SPR01MB72172.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 12:04:22.1882
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: OPBRPjTFVjxkhiQxDShoG3HU6lYMdYsA9+yU9Zvd/TteC8eqG05SrqLAFLEONsvLJiRpqp1zhLfQx372uuigwA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB445413
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 86F0A180005
+User-Agent: Mozilla Thunderbird
+Subject: Re: [syzbot] [mm?] INFO: rcu detected stall in __dentry_kill
+To: syzbot <syzbot+f8ccdac0a7eede0e1ae5@syzkaller.appspotmail.com>,
+ akpm@linux-foundation.org, hannes@cmpxchg.org, jackmanb@google.com,
+ linux-kernel@vger.kernel.org, linux-mm@kvack.org, mhocko@suse.com,
+ surenb@google.com, syzkaller-bugs@googlegroups.com, vbabka@kernel.org,
+ ziy@nvidia.com
+References: <69a69eb7.a70a0220.135158.0008.GAE@google.com>
+Content-Language: en-US
+From: Krystian Kaniewski <krystianmkaniewski@gmail.com>
+In-Reply-To: <69a69eb7.a70a0220.135158.0008.GAE@google.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-Rspam-User:
-X-Stat-Signature: shgxxx7c56qu5jab8so8ner8eiziogrs
-X-Spam-Status: No, score=-8.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796990665-188555
-X-HE-Meta: U2FsdGVkX19PB2w+XCm2nsentTvTYOI6KSFR1JFYJgwIyKq0qF0QMu4MZb8uJ4gVKXBzpIDU0wMM3jZrRA//4LkOYEQ9V0/nKATE4TcadXOMFDftLRg31PJzehhEXbee0k/bEkT9ILxmIalk+S/tLMC2JUKqOGvAJUmGyUg0XhqyCuMTSj8jjNPKcHdzn1LeO6TZ9OtN6o9QEJJ+PDbbEMGcy1hEfhK/OigzHhUTClu82UergHCs6LSS2dm9ttHmmlCQFDdITofKNaF8QtocqnuD+nN7PeOXwkYUubK28SXNzzVIU5HY4hhyrXDNAjbTKppjkuGSausDiAUTMGjDQdJ1NI0SrWJj4ESYanSfDM0MrkRInEUqHSrzH0vUz3lD118NngbqrR6UwZz3t55XgiPUD4vvFC0Wb+BtxZG5VVeohAjU2zqJNbfcdl0wFCz1hDTXu6NdZWFBkm3Au+7A3nPtvfC9TtQCXIZEZ76QmePFKXeDDLcxOnSvrETZreGmUZ2AyDJosieHBE2PMfDYM95xHEQiEvuooH/TyKQbe6DqfmT9WHUFyhm3F4fsSBDGn/axyUAwRgSRE1s5OH34Oy1mQww2ALx0FAHaFu0fJMbze+rJGhEkIRlNdWEe9r3UCeTa2uKyOl7sQf5SO7Ll3nHGhTJP18VRZKNSV9xhq1pe2ht7SknfzxxPW34uJFDqCgBJCgeFifLL3USIDRlhluKiDFB4N1+abuBGYWkHmpzXWzRjai1IiE9htB8cJtTHDPu40q2/f6+qBny9B+fvnZ8pquNJA+qRDD8wkRBCDNzTXKunhK7zjUrEudIn5JjvImjR1qtT7sJnDKYGppM6HxH2R2Ff8Cn/942jed1B+/FjsxPQWRtCHzt9RMPNdbFQdTRnPjTZcMcPdb4cJdJ/t8G6z9mhfUBt+fExN97DPJAWGFnlY2WdnMOQTf9rYazYkSeIRpyZvOJbVcMT4d1
- +V0qsVgh
- +vsZdHrBk1EUtE+7v+IY0vnr3wcKIgHLY4IQkHBFceBFdLdzmw8WtDrqfU7nrpC9ILDPEajx0gmBAoh2b7WOpPox/Y4Yy+dpgFB7p1fifEkObNYRZ+gUG7eNjNwrNj6oMcia9pcicVZFEhL8Xmip8k0AmxdNulfgkaLCbrIu2HteNTG9zebVuyFiio2msu6Bu+K1XZ+8A08uLTF2yA68CpyGzIr3ZTw2WhtKE7rJ6/GLxZa3kt9i/J6lW5Arn74fMlny0ZQ+j/PMzzroPYFN4Z5JezRJJ3Jdj43jtfMS9c66vMqmlpSt0u5Ab2TQVDmzn6xZZaXSvKFp2xgQy4DsumUICdTpqRoOo9kVDTnIRASUb7anQAXqEss+RlFRXSpXmSO+2gShYZZkq0gVwzHJEvNqkX+nlXvHd2a9FyEWPvCstQES3ZTV2z1fbPH9odt8rTwKqe7p/JH9I0M1oQBs2tbbBYfAWDI0nP8G8JhDTFk9AG9UqT1iqfw8gZAjJLpNBF+2Cy0SUJ2vWpr14+f/lKrxixyn2ne3SYfM/aa8BT1LF8NMjf/PatpqFBEyoMlVKJTz4sas/D+p2Cm236z/YJRGAx5EFUPJ/VKjSK3jF1uoEt6RJ6Z5Ta6gUBtl7QJsC6qW0Z0hqe1doM7IHSgKQNHaXPePUzKzMjH8+MOuaZDBObo3uS8ro5Wy6eY4BpXVN9kbJJxCdOtVxmHcO6orw+HKdWqSHMiNtcxu/JY0o1VbiTguPyT7QJGxWnzxoTdHNhfz32uDpOeuSfDYqFxEZ8HSsR8fhxAgQk4PQ3Ivs3KC24YRU2y6mGnwdbFhnictV3OVe2EHjrTa9ny5HXak7R9c1aTEsCwzN496tcbdFj/LCVkH9KM0ziyPnzQ==
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 83700A0011
+X-Stat-Signature: abgtsiasuh1qkeyhsqg8etcpyud8g5hf
+X-Spam-Status: No, score=-9.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796990755-755879
+X-HE-Meta: U2FsdGVkX1//FxPAeeNdN6l+G6L/RDke6fwnXg42O/lM7wSj9UEyeT8LmV9KHRgcEuM3oXejb+gFySNHsl+TGtX+XfxSTakQggzrcjyeExiYJg9sKt252xH9PLp7Mp3q/t9KIwZJLBh2Kr0LVQi+W6Ms+fSnImChyQj50C9DJNI7vK3A6Ns5w3vk+SmTrNrYwDgl03dByoXc+vATBDKw21hCFpA88VfMRf/xZcAhmHOcfpqt1BphfQtv1NdH1iUPCTWt5urox6heLxQnzAmQOK58wTqt1lmAvY81uF9+U/Bc9TlmSmtedJwBFRZamWDWkdXEBvHtZOrwRw6HT4rzQJRjhivwBQ6o6NFhzzZZJeuDUUlmRnKp+5TSzg92jQ5yWICr8G7jno/Tf8ISUWlY0idWGOEuTouJ74u6QNDAHUPqOdLulHofTbTvacIw4TFVaMqTU/Q939MlJaX58BUlJ0WON2kVjYe6rDg24Z41YtGYq/brLOqNlMfFz5VGGTwRbwTm7FllwDU+08oyGJaQfx78F0Xd8djelMoR4NfgT/54RCKYUZs6W1aSxWd4nobpcft0ECrisgcXsbhQAXxPxc+rYuyB9WhSuPt8n+LDFt7v7VDa3rApgxZAHt/Baj0DU1az2AxVU+Om2+s3JlSkZ098GZ7TOr0BHNMEJLex2orcqaiZNN+7clM/ExL37jS5A06eYNcoLP8/vGgP4koVVfwn1/n9qdbRCbo+kHZ2h9pytTmVYgyPrIWrBqobZj06Bzut9l7Ar6A781y3mi4S40CidKK9sAtOKcMeFlJ68k3DTcR0c8d+bOHOQxGXSQgrzLboNKK/9BWHQE6IgpM6EkX4OARI4BjjIJrBxG3OVw3BTPZLfpf9OQIBlNU43MGQmT1IZrVf3d0EW7yQbI07lIzUt33Wfd6b+45aTff3kSg8vhnWzJ4jKZeIsCxF+c42WXjMUFLPz06UZD2pHzB
+ rk6pgedZ
+ El09hf36+6QeRyjaaoFYwPvPtCNUjEeWTBSl94WUlIUPNTQ6YkaY0RopqTaIdAjqJYn/C+pAzt6QimXjm0hlpZsD0EUeQaezsWyCmvOiLD5X6ujgo6qQPC65lg06tRMOkQXp0NJeEDDYTfEhmMJ69B6cF8KmO4FksfI/H3/z/DbALEwKSVnQQNqb3B94aslz90g8UnT5T+VbZplPi1FM4kcFRSn5vJmihA0WlrGK18SHNRgwhQMsP5ulgwhwAAfX0gWqvzTlQKYVUgdRSdMulg44QAhH9hrDZ6Pbnk7VRlbx/j4JueQhmofe/C0GJaDL01GhSd+Hp4VoITB6Q/rSrTcRAGz5ENG/Y5QtPE4LAkVWcnE+SmdvwiV0Pe/D0k6W/j0LOMtw2eQdoBMXPDNPbf+GGsdr3FvoebuaGLqYk/Vf709UwP6vMBZQKeEwEpoJj8jZZ6gMLjY1YSmqqrthrc9uykTHvhfWST6I0nWw4lNOm88JT32vFKNA32wlyKeoh6FBrJMwZWINwd6ZIy9hSQu/ERcXcWtzgKySGIVMHyN8Kjie1SoJ6nTTKWF752hblmkLtSZgg+9aYirnP3ygJYZ0+j/Romfv8632R+EDsEg2UBQHmVcinNXJPT0viwoTAWRG7VhldGFuuQcBgiZELxTNDxKsEycKtBMY+/gYL4nfT6i8e+qKQfUsUBIxOTfJ/rxeLHvBH7hkWLX3QsoJ3RhCDlXcFEeO5ZXXAHPTEPl5ENI+p84RDXu2Bhi8bTsVjlH9QrMjzwMcnzJwgfs/hbAzt3kGghSNGLv3sNzDxzUhmGSUN4wmCV7NNYia6+tEtUl+ksVlFJBgLfDGyHGl0HZwKzvAlG37QWN5dkE7tTVOMxBnmapYICxtKya91VGBfE2b9jv1QsqtRUyrSQvWFDQqtxhxFAPfJV4ll9PXQaT/Dau0EcaMnAAoEtnmztuk2+n6KGhLoPHugv4ma6CQYIiInqfsl
+ KrHCgMYl
+ Q6kl1W9XtrmU886LKtMhSdlMHC1+tzgX6G8mvXEkz2YihLRe5hd/a+bbnfFXYlsbDga/E+/GhkXGa8QsrOnCdYNLxrI8Ct5VAHgkQW/s0xb/sZsduOfBKXYKyJEtPkAjSy8noImm05i3oBc1yCGk4xGITKv7SN9VpyCGcee02e7rqfksv1AOpoyv2b0GOZ4weg2ZKSkPRpgW0uaPRuvaRaZ5Npoo992QBUuZaVmg6HlW70tyYae8BHZLB59WEU0XJLFI1bTpT4xhhHpZnwGo8JN0dKw3c8Xi8WX+PP4JI7Tn39frSk61kGndXOUjtMRJQeWkpOAqPUex2npPPe1hdatPQWvMyuFyOCAAhS19MahHvfPXqxQ2lq/+jEzRQw9Z9A3n0dUSvd/2WVu0bMfAMdNLXP4h+K4lKZDS40qib9XdpJ9o252WSBEoEKSRVDsCXR7tO9lf5YbAcEDC2Gbmd7gYztcA8yz8rrwMkVvhYA7wWrXzDuqNjtYtBijZjO/nSfb16Uolj6oApLtoHpeiSQuChWYeIEnzPGKff232U6RvcrnXpPiVwE4sR+TSoziPnm9XxOy2icNHmPPl+43MMuQ6LmvmY8v5E7InI+fPbqBwD/KVm2SYng==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -179,83 +133,177 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Kiryl,
+On 3/3/26 09:41, syzbot wrote:
+> Hello,
+> 
+> syzbot found the following issue on:
+> 
+> HEAD commit:    2f9339c052bd Merge tag 'spi-fix-v7.0-rc1' of git://git.ker..
+> git tree:       upstream
+> console output: https://syzkaller.appspot.com/x/log.txt?x=17ee2d5a580000
+> kernel config:  https://syzkaller.appspot.com/x/.config?x=af6ed0125ed44356
+> dashboard link: https://syzkaller.appspot.com/bug?extid=f8ccdac0a7eede0e1ae5
+> compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
+> 
+> Unfortunately, I don't have any reproducer for this issue yet.
+> 
+> Downloadable assets:
+> disk image: https://storage.googleapis.com/syzbot-assets/80058c3aa6af/disk-2f9339c0.raw.xz
+> vmlinux: https://storage.googleapis.com/syzbot-assets/b80f7bb94c82/vmlinux-2f9339c0.xz
+> kernel image: https://storage.googleapis.com/syzbot-assets/2aca3560fd76/bzImage-2f9339c0.xz
+> 
+> IMPORTANT: if you fix the issue, please add the following tag to the commit:
+> Reported-by: syzbot+f8ccdac0a7eede0e1ae5@syzkaller.appspotmail.com
+> 
+> bridge0: received packet on veth0_to_bridge with own address as source address (addr:8a:88:71:a0:4a:94, vlan:0)
+> rcu: INFO: rcu_preempt detected stalls on CPUs/tasks:
+> rcu: 	Tasks blocked on level-0 rcu_node (CPUs 0-1): P10337/1:b..l P10386/1:b..l
+> rcu: 	(detected by 1, t=10503 jiffies, g=42749, q=1178 ncpus=2)
+> task:syz.1.1104      state:R  running task     stack:26792 pid:10386 tgid:10385 ppid:5832   task_flags:0x40054c flags:0x00080002
+> Call Trace:
+>  <TASK>
+>  context_switch kernel/sched/core.c:5295 [inline]
+>  __schedule+0xfee/0x60e0 kernel/sched/core.c:6907
+>  preempt_schedule_common+0x42/0xc0 kernel/sched/core.c:7091
+>  preempt_schedule_thunk+0x16/0x30 arch/x86/entry/thunk.S:12
+>  __raw_spin_unlock include/linux/spinlock_api_smp.h:169 [inline]
+>  _raw_spin_unlock+0x3e/0x50 kernel/locking/spinlock.c:186
+>  spin_unlock include/linux/spinlock.h:389 [inline]
+>  zap_pte_range mm/memory.c:1959 [inline]
+>  zap_pmd_range mm/memory.c:2021 [inline]
+>  zap_pud_range mm/memory.c:2049 [inline]
+>  zap_p4d_range mm/memory.c:2070 [inline]
+>  unmap_page_range+0x152f/0x4840 mm/memory.c:2091
+>  unmap_single_vma+0x153/0x240 mm/memory.c:2133
+>  unmap_vmas+0x295/0x590 mm/memory.c:2171
+>  exit_mmap+0x1ef/0xa30 mm/mmap.c:1302
+>  __mmput+0x12a/0x410 kernel/fork.c:1174
+>  mmput+0x67/0x80 kernel/fork.c:1197
+>  exit_mm kernel/exit.c:581 [inline]
+>  do_exit+0x78a/0x2aa0 kernel/exit.c:959
+>  do_group_exit+0xd5/0x2a0 kernel/exit.c:1112
+>  get_signal+0x1ec7/0x21e0 kernel/signal.c:3034
+>  arch_do_signal_or_restart+0x91/0x770 arch/x86/kernel/signal.c:337
+>  __exit_to_user_mode_loop kernel/entry/common.c:64 [inline]
+>  exit_to_user_mode_loop+0x86/0x4a0 kernel/entry/common.c:98
+>  __exit_to_user_mode_prepare include/linux/irq-entry-common.h:226 [inline]
+>  syscall_exit_to_user_mode_prepare include/linux/irq-entry-common.h:256 [inline]
+>  syscall_exit_to_user_mode include/linux/entry-common.h:325 [inline]
+>  do_syscall_64+0x668/0xf80 arch/x86/entry/syscall_64.c:100
+>  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+> RIP: 0033:0x7f663f59c799
+> RSP: 002b:00007f6640521028 EFLAGS: 00000246 ORIG_RAX: 000000000000001c
+> RAX: fffffffffffffffc RBX: 00007f663f815fa0 RCX: 00007f663f59c799
+> RDX: 0000000000000017 RSI: ffffffffffff0005 RDI: 0000000000000000
+> RBP: 00007f663f632bd9 R08: 0000000000000000 R09: 0000000000000000
+> R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
+> R13: 00007f663f816038 R14: 00007f663f815fa0 R15: 00007ffe16d21cd8
+>  </TASK>
+> task:syz.3.1088      state:R  running task     stack:26216 pid:10337 tgid:10337 ppid:5827   task_flags:0x40064c flags:0x00080001
+> Call Trace:
+>  <TASK>
+>  context_switch kernel/sched/core.c:5295 [inline]
+>  __schedule+0xfee/0x60e0 kernel/sched/core.c:6907
+>  preempt_schedule_irq+0x50/0x90 kernel/sched/core.c:7234
+>  irqentry_exit+0x17b/0x670 kernel/entry/common.c:239
+>  asm_sysvec_apic_timer_interrupt+0x1a/0x20 arch/x86/include/asm/idtentry.h:697
+> RIP: 0010:__sanitizer_cov_trace_pc+0x3f/0x70 kernel/kcov.c:217
+> Code: 05 12 a9 00 01 ff 00 74 1b f6 c4 01 74 07 a9 00 00 ff 00 74 05 e9 d1 30 88 09 8b 82 54 16 00 00 85 c0 74 f1 8b 82 30 16 00 00 <83> f8 02 75 e6 48 8b 8a 38 16 00 00 8b 92 34 16 00 00 48 8b 01 48
+> RSP: 0000:ffffc90004ba7188 EFLAGS: 00000246
+> RAX: 0000000000000000 RBX: ffffea0001354c80 RCX: ffffffff827e8e11
+> RDX: ffff888020f90000 RSI: ffffffff827e8b0d RDI: ffff888020f90000
+> RBP: 0000000000000000 R08: 0000000000000001 R09: 0000000000000000
+> R10: 0000000000000001 R11: 0000000000000000 R12: 0000000000000001
+> R13: 0000000001640274 R14: 0000000000000000 R15: 0000000002b60289
+>  __update_page_owner_free_handle.isra.0+0x6d/0x4d0 mm/page_owner.c:284
+>  __reset_page_owner+0x93/0x190 mm/page_owner.c:321
+>  reset_page_owner include/linux/page_owner.h:25 [inline]
+>  __free_pages_prepare mm/page_alloc.c:1433 [inline]
+>  free_unref_folios+0xaea/0x1790 mm/page_alloc.c:3040
+>  folios_put_refs+0x53c/0x840 mm/swap.c:1002
+>  folio_batch_release include/linux/pagevec.h:101 [inline]
+>  shmem_undo_range+0x5e5/0x1570 mm/shmem.c:1149
+>  shmem_truncate_range mm/shmem.c:1277 [inline]
+>  shmem_evict_inode+0x39e/0xbd0 mm/shmem.c:1407
+>  evict+0x3c2/0xad0 fs/inode.c:846
+>  iput_final fs/inode.c:1966 [inline]
+>  iput.part.0+0x605/0xf50 fs/inode.c:2015
+>  iput+0x35/0x40 fs/inode.c:1981
+>  dentry_unlink_inode+0x2a1/0x490 fs/dcache.c:467
+>  __dentry_kill+0x1d0/0x600 fs/dcache.c:670
+>  finish_dput+0x76/0x480 fs/dcache.c:879
+>  dput.part.0+0x456/0x570 fs/dcache.c:928
+>  dput+0x1f/0x30 fs/dcache.c:920
+>  __fput+0x519/0xb40 fs/file_table.c:477
+>  task_work_run+0x150/0x240 kernel/task_work.c:233
+>  exit_task_work include/linux/task_work.h:40 [inline]
+>  do_exit+0x829/0x2aa0 kernel/exit.c:971
+>  do_group_exit+0xd5/0x2a0 kernel/exit.c:1112
+>  get_signal+0x1ec7/0x21e0 kernel/signal.c:3034
+>  arch_do_signal_or_restart+0x91/0x770 arch/x86/kernel/signal.c:337
+>  __exit_to_user_mode_loop kernel/entry/common.c:64 [inline]
+>  exit_to_user_mode_loop kernel/entry/common.c:98 [inline]
+>  __exit_to_user_mode_prepare include/linux/irq-entry-common.h:226 [inline]
+>  irqentry_exit_to_user_mode_prepare include/linux/irq-entry-common.h:270 [inline]
+>  irqentry_exit_to_user_mode include/linux/irq-entry-common.h:339 [inline]
+>  irqentry_exit+0x1f8/0x670 kernel/entry/common.c:219
+>  asm_exc_page_fault+0x26/0x30 arch/x86/include/asm/idtentry.h:618
+> RIP: 0033:0x4021000
+> RSP: 002b:0000000000000009 EFLAGS: 00010246
+> RAX: 0000000000000000 RBX: 00007f8bdda15fa0 RCX: 00007f8bdd79c799
+> RDX: 0000000000000000 RSI: 0000000000000001 RDI: 0000000000000001
+> RBP: 00007f8bdd832bd9 R08: 0000000000000002 R09: 0000000000000000
+> R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
+> R13: 00007f8bdda16038 R14: 00007f8bdda15fa0 R15: 00007ffe5ae86398
+>  </TASK>
+> bridge0: received packet on bridge_slave_0 with own address as source address (addr:aa:aa:aa:aa:aa:1b, vlan:0)
+> bridge0: received packet on veth0_to_bridge with own address as source address (addr:8a:88:71:a0:4a:94, vlan:0)
+> bridge0: received packet on bridge_slave_0 with own address as source address (addr:aa:aa:aa:aa:aa:1b, vlan:0)
+> bridge0: received packet on veth0_to_bridge with own address as source address (addr:8a:88:71:a0:4a:94, vlan:0)
+> bridge0: received packet on bridge_slave_0 with own address as source address (addr:aa:aa:aa:aa:aa:1b, vlan:0)
+> bridge0: received packet on bridge_slave_0 with own address as source address (addr:aa:aa:aa:aa:aa:1b, vlan:0)
+> bridge0: received packet on veth0_to_bridge with own address as source address (addr:8a:88:71:a0:4a:94, vlan:0)
+> bridge0: received packet on bridge_slave_0 with own address as source address (addr:aa:aa:aa:aa:aa:1b, vlan:0)
+> bridge0: received packet on veth0_to_bridge with own address as source address (addr:8a:88:71:a0:4a:94, vlan:0)
+> bridge0: received packet on bridge_slave_0 with own address as source address (addr:aa:aa:aa:aa:aa:1b, vlan:0)
+> 
+> 
+> ---
+> This report is generated by a bot. It may contain errors.
+> See https://goo.gl/tpsmEJ for more information about syzbot.
+> syzbot engineers can be reached at syzkaller@googlegroups.com.
+> 
+> syzbot will keep track of this issue. See:
+> https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+> 
+> If the report is already addressed, let syzbot know by replying with:
+> #syz fix: exact-commit-title
+> 
+> If you want to overwrite report's subsystems, reply with:
+> #syz set subsystems: new-subsystem
+> (See the list of subsystem names on the web dashboard)
+> 
+> If the report is a duplicate of another one, reply with:
+> #syz dup: exact-subject-of-another-report
+> 
+> If you want to undo deduplication, reply with:
+> #syz undup
+#syz dup: INFO: rcu detected stall in handle_softirqs (3)
 
->> Lazy memory acceptance should accept memory only when it is needed.
->> Since commit 800f1059c99e ("mm/page_alloc: fix memory accept before
->> watermarks gets initialized"), one MAX_PAGE_ORDER page is accepted on
->> every page allocation until the zone watermarks are set. On a 19 GiB
->> SEV-SNP guest this accepts about ~14 GiB during boot and hence reduce the
->> boot time.
->>
->> Patch 1 renames cond_accept_memory() to accept_memory_to_wmark().
->>
->> Patch 2 accepts memory before the watermarks are set only when an
->> allocation cannot be satisfied.
->>
->> SEV-SNP guest with 19 GiB of memory, memory left unaccepted after boot,
->> before and after this change:
->>
->>               before      after
->>    4 vCPUs    3.1 GiB     14.7 GiB
->>   64 vCPUs    2.8 GiB     13.9 GiB
->>
->> This also reduces the boot time of the guest.
-> Numbers looks iffy to me.
->
-> The table puts the difference at 11.6 GiB with 4 vCPUs. At 4 MiB per
-> allocation, that is about 3000 page allocations before
-> init_per_zone_wmark_min(). Where do they come from?
+This report has the same root cause as the referenced bug. A delayed TAPRIO
+hrtimer callback causes advance_sched() to replay every missed schedule
+entry in a single interrupt. When processing one entry takes longer than
+its interval, the callback cannot catch up and the CPU remains in the
+hrtimer interrupt, starving RCU.
 
-I counted page allocations and accepts until init_per_zone_wmark_min()
-with a debug patch. SEV-SNP guest, 19 GiB, -smp 4, without and with the 
-series:
+The different task and top-level function named in this report only show
+where the RCU stall was observed. They do not indicate a separate root
+cause.
 
-                                       maxcpus=4 maxcpus=255
-                                        before   after     before    after
-  CONFIG_DEFERRED_STRUCT_PAGE_INIT not set:
-   page allocations                           771        765        
-  3475     3487
-   pages accepted (4 MiB)                    769        5              
-3473     12
-   nr_unaccepted, Normal (MiB)            13968    17024     3076     16920
+The common fix is commit 7a48731e43e3 ("net/sched: taprio: do not replay
+missed entries in advance_sched()"). The December retest used the net tree,
+which did not contain this fix.
 
-
-CONFIG_DEFERRED_STRUCT_PAGE_INIT=y:
-   page allocations                           771        795        
-  3471       3475
-   pages accepted (4 miB)                     268        4              
-597         11
-   nr_unaccepted, Normal (MiB)            15968    17028     14580    16924
-
-> I traced kmem:mm_page_alloc from boot on a KVM guest. I see a few hundred
-> page allocations before init_per_zone_wmark_min() with 4 vCPUs and about
-> 1,500 with 64. With deferred struct page init, most of ZONE_NORMAL only
-> reaches the unaccepted list in page_alloc_init_late(), and after that
-> there are 72 allocations with 4 vCPUs and 592 with 64. That is 0.3 GiB
-> and 2.3 GiB at most.
-
-You are right the deferred struct page init reduces the impact.
-
-My v1 numbers were with CONFIG_DEFERRED_STRUCT_PAGE_INIT not set.
-With it enabled, 1 GB (maxcpus=4) and 2.3 GiB (maxcpus=255) are accepted 
-before the
-watermarks are set, and the kernel part of boot (systemd-analyze) goes
-from 2.9 s to 2.3 s and from 4.2 s to 2.5 s with the series applied.
-
-> The number of early allocations also grows several times from 4 to 64
-> vCPUs, but your numbers barely move.
-Both rows had 255 possible CPUs, as mentioned in my previous mail.
->
-> Could you show where the memory gets accepted? nr_unaccepted at the point
-> init_per_zone_wmark_min() runs, on both kernels, would tell how much of
-> the difference comes from this path.
-
-That is the "nr_unaccepted, Normal" row in the table above. I will send 
-v2 with these numbers.
-
-Thanks,
-
-Pankaj
-
+-- 
+Krystian Kaniewski
 
