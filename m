@@ -1,121 +1,130 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 38469606A31D
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 12:34:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 07851606A680
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 12:37:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dnWLt0M7
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nzaOvf/H
 Received: by kanga.kvack.org (Postfix)
-	id 4D39D6B06FA; Fri, 11 Dec 2026 07:34:40 -0500 (EST)
+	id EEAB66B06F5; Fri, 11 Dec 2026 07:37:13 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 4AB4D6B06FB; Fri, 11 Dec 2026 07:34:40 -0500 (EST)
+	id EC2716B06F6; Fri, 11 Dec 2026 07:37:13 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 3C1C16B06FC; Fri, 11 Dec 2026 07:34:40 -0500 (EST)
+	id DFFFF6B06FB; Fri, 11 Dec 2026 07:37:13 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id B8F6A6B06FB
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 07:34:39 -0500 (EST)
-Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 4ED6080A09
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 12:34:39 +0000 (UTC)
-X-FDA: 85531645878.21.2E3AD94
-Received: from mta1.migadu.com (out-71.mta1.migadu.com [95.215.58.71])
-	by imf11.hostedemail.com (Postfix) with ESMTP id A21DB40010
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 12:34:35 +0000 (UTC)
-Authentication-Results: imf11.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=dnWLt0M7;
-	spf=pass (imf11.hostedemail.com: domain of muchun.song@linux.dev designates 95.215.58.71 as permitted sender) smtp.mailfrom=muchun.song@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+	by kanga.kvack.org (Postfix) with ESMTP id B140B6B06F5
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 07:37:13 -0500 (EST)
+Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 1AE111409E3
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 12:37:13 +0000 (UTC)
+X-FDA: 85531652346.09.4B7C285
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf13.hostedemail.com (Postfix) with ESMTP id 6C87420008
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 12:37:11 +0000 (UTC)
+Authentication-Results: imf13.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="nzaOvf/H";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf13.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796992477;
-	b=cHTnGnFPoBtZAmJmBZqiMO/AXE8bbNqJRg42k/5wpjf89KtLDKO3lwjonE0hzbKYnWF/x/
-	DnoKkhCucY4t0U2MHfEkvFl/WI6e/NZ+q1IYNKlXuWX599YT+bqsrq4RUqcHlzmunZs/2I
-	e3Hb+1eAdYtHx9CRtV3grQd6jLJrCNs=
+	t=1796992631;
+	b=CsuG/RxcwygMGsoWd2l5UknBVsGXdNfgPuK6jnqLJGwrXPppie3bDAu6bzxn45Egyb5icT
+	7E/Y2/8tumxcCB7GKxxvbqMAyb8pxMKJ3yp5OmGdosX7zxeOICt1jmEWWn89CFVb91Ma2g
+	DqBoZKLC/fVQCpUeY48f/ZrxwlZhMfE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796992477;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1796992631;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=lYKaZQoXThlFbTqJJS1cM7oTgwgl8JTIeIeRlVk8sjE=;
-	b=1fCbNwZwba+fWTJF00qOFERb9XMOhdLkPfWKE5mi9R1kzYqTpTeoOhYqrh+pVNVCOIJvg7
-	lwBZrdz8PV98nhxA8I1FlshebzjYgjLRnAUvy7VYFD6DfZg5QgmhuFbT8AgfKsjQ3LO0SZ
-	akHdK+CJwMwvv6q3I59MaFnJBNjJeZc=
+	bh=uFRIBf7ALnRb3e3GoFmLBC/BchGGRSiIVihQZu2a7pg=;
+	b=L8bAuIWwwhRaTltffAIZ5klZTrVVnkMFqSrofQX78ogRiCkGLMWxj8YZa9hWefa1PD+eb4
+	ghrDz6dnm0D/1HRJjS2cK/wPOxOJFs21lHsfMSmBBv0j1hH9sHHPrew8fEQ1zfN/lkz3k2
+	T5SLTYdYxFAdtG99blRdjnySyGzGKKo=
 ARC-Authentication-Results: i=1;
-	imf11.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=dnWLt0M7;
-	spf=pass (imf11.hostedemail.com: domain of muchun.song@linux.dev designates 95.215.58.71 as permitted sender) smtp.mailfrom=muchun.song@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=kFFPtwkSt8SdReZtK4fFpgs3yqh9B9Sl21F2Mx3wDh4=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796992471; v=1; x=1797597271;
- b=dnWLt0M7nBde9n//JmQ6LpKfyZ7SzYFTh6UHFaU6CzXElS1k0UaLVO0R2JgIbltZSe/59/47
- vQEzwMHfcQHvTB7ZdxG9jwV05NKQj0u/kqNvywmpxh0/M/kifrWiwitlMT6dF/iRzhEEAooRYlz
- 0u7ThiSCINgoZ1NdpAO8JdWk=
-X-Envelope-To: linux-mm@kvack.org
-Received: by mta11.migadu.com with ESMTPS id 9b8e512ba68c2ea3;
-	Fri, 11 Dec 2026 12:34:30 +0000
-X-Mizu-Trace-ID: 9b8e512ba68c2ea3
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=us-ascii
-X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH v3 1/7] kmsan: encapsulate per-page metadata access
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <CAG_fn=Wu1Z9OzzNQM8EkvkZvkLSrmGt6HSaGjiFgy5G_z5kkVA@mail.gmail.com>
-Date: Fri, 11 Dec 2026 20:09:57 +0800
-Cc: Muchun Song <muchun.song@linux.dev>,
- Muchun Song <songmuchun@bytedance.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- Marco Elver <elver@google.com>,
- Dmitry Vyukov <dvyukov@google.com>,
- Chris Down <chris@chrisdown.name>,
- David Hildenbrand <david@kernel.org>,
- "Liam R . Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>,
- Michal Hocko <mhocko@suse.com>,
- Johannes Weiner <hannes@cmpxchg.org>,
- Brendan Jackman <brendan.jackman@linux.dev>,
- Zi Yan <ziy@nvidia.com>,
- Joerg Roedel <joerg.roedel@amd.com>,
- Lu Baolu <baolu.lu@linux.intel.com>,
- Pranjal Shrivastava <praan@google.com>,
- Ketan <ketan.kishore@oss.qualcomm.com>,
- Mostafa Saleh <smostafa@google.com>,
- Sang-Heon Jeon <ekffu200098@gmail.com>,
- Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>,
- Sashiko <sashiko-bot@kernel.org>,
- kasan-dev@googlegroups.com,
- workflows@vger.kernel.org,
- linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org,
- linux-mm@kvack.org
+	imf13.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="nzaOvf/H";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf13.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id ECA3D62995;
+	Fri, 11 Dec 2026 12:37:10 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1FD391F0092B;
+	Fri, 11 Dec 2026 12:37:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796992630;
+	bh=uFRIBf7ALnRb3e3GoFmLBC/BchGGRSiIVihQZu2a7pg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=nzaOvf/HkbbN8qonBs+KZ1q8x4y6Vna2OEo2/kkGOmXJ7L8tbFdCsoddmyP26tUty
+	 i4xX/DBtkwNxP2cDd4bebuKx0Vp65Mop1VhTyCfOme9wEbFlwjG2DtX7zqwWyGEbNu
+	 /8Jxc0Oa/b9l8aFDsXtPSBdN3lKrwTuKx1l1YYfbuirj3CnJm3Dlu+5Nv/0gUuWaax
+	 5WPZ5aT4JSwD6FnrbiusbT7n7BkIbdDUSAz/us7VEWp2jPZNjfmViJdkugxdHW4Cha
+	 /UgvkEQZ/Zpxip2cPduOjGDThNxB5DZL4DDfYh0VyL17cI3N9SKtEeDcDS6y1LZV6m
+	 j++HAcElBKc4Q==
+Message-ID: <sashiko-outbox-263401@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7 31/65] mm/memory_hotplug: keep private memory out of
+ the auto-movable ratio
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, "Yury
+ Norov" <yury.norov@gmail.com>, "Rasmus Villemoes" <linux@rasmusvillemoes.dk>, "David
+ Hildenbrand" <david@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, "Vlastimil
+ Babka" <vbabka@kernel.org>, "Mike Rapoport" <rppt@kernel.org>, "Michal
+ Hocko" <mhocko@suse.com>, "Andrew Morton" <akpm@linux-foundation.org>, "Oscar
+ Salvador" <osalvador@suse.de>, "Johannes Weiner" <hannes@cmpxchg.org>, "Suren
+ Baghdasaryan" <surenb@google.com>, "Brendan Jackman" <brendan.jackman@linux.dev>, "Zi
+ Yan" <ziy@nvidia.com>, "Harry Yoo" <harry@kernel.org>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah
+ Khan" <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Greg
+ Kroah-Hartman" <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>, "Danilo
+ Krummrich" <dakr@kernel.org>, "Johan Hovold" <johan@kernel.org>, "Joshua
+ Hahn" <joshua.hahnjy@gmail.com>, "Rakie Kim" <rakie.kim@sk.com>, "Ying
+ Huang" <ying.huang@linux.alibaba.com>, "Matthew Brost" <matthew.brost@intel.com>, "Byungchul
+ Park" <byungchul@sk.com>, "Alistair Popple" <apopple@nvidia.com>, "SJ Park" <sj@kernel.org>, "Ingo
+ Molnar" <mingo@redhat.com>, "Peter Zijlstra" <peterz@infradead.org>, "Juri
+ Lelli" <juri.lelli@redhat.com>, "Vincent Guittot" <vincent.guittot@linaro.org>, "Dietmar
+ Eggemann" <dietmar.eggemann@arm.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Ben
+ Segall" <bsegall@google.com>, "Mel Gorman" <mgorman@suse.de>, "Valentin
+ Schneider" <vschneid@redhat.com>, "K Prateek Nayak" <kprateek.nayak@amd.com>, "Kees
+ Cook" <kees@kernel.org>, "Michal Hocko" <mhocko@kernel.org>, "Qi Zheng" <qi.zheng@linux.dev>, "Shakeel
+ Butt" <shakeel.butt@linux.dev>, "Kairui Song" <kasong@tencent.com>, "Barry
+ Song" <baohua@kernel.org>, "Axel Rasmussen" <axelrasmussen@google.com>, "Yuanchu
+ Xie" <yuanchu@google.com>, "Wei Xu" <weixugc@google.com>, "Baoquan He" <baoquan.he@linux.dev>, "Baolin
+ Wang" <baolin.wang@linux.alibaba.com>, "David Rientjes" <rientjes@google.com>, "Len
+ Brown" <lenb@kernel.org>, "Pavel Machek" <pavel@kernel.org>, "Nico Pache" <nico.pache@linux.dev>, "Ryan
+ Roberts" <ryan.roberts@arm.com>, "Dev Jain" <dev.jain@arm.com>, "Lance Yang" <lance.yang@linux.dev>, "Usama
+ Arif" <usama.arif@linux.dev>, "Kiryl Shutsemau" <kas@kernel.org>, "Xu Xin" <xu.xin@linux.dev>, "Chengming
+ Zhou" <chengming.zhou@linux.dev>, "Lorenzo Stoakes" <ljs@kernel.org>, "Pedro
+ Falcato" <pfalcato@suse.de>, "Jann Horn" <jannh@google.com>, "Chris Li" <chrisl@kernel.org>, "Kemeng
+ Shi" <shikemeng@huaweicloud.com>, "Nhat Pham" <nphamcs@gmail.com>, "Youngjun
+ Park" <youngjun.park@lge.com>, =?utf-8?b?TWF0dGhldyBXaWxjb3ggKE9yYWNs?=
+ =?utf-8?b?ZSk=?= <willy@infradead.org>, "Jan Kara" <jack@suse.cz>, "Waiman
+ Long" <longman@redhat.com>, "Ridong Chen" <ridong.chen@linux.dev>, "Tejun
+ Heo" <tj@kernel.org>, =?utf-8?b?TWljaGFsIEtvdXRuw70=?= <mkoutny@suse.com>, "Dave
+ Chinner" <david@fromorbit.com>, "Roman Gushchin" <roman.gushchin@linux.dev>, "Muchun
+ Song" <muchun.song@linux.dev>, "Dan Williams" <djbw@kernel.org>, "Vishal
+ Verma" <vishal.l.verma@intel.com>, "Dave Jiang" <dave.jiang@intel.com>, "Alison
+ Schofield" <alison.schofield@intel.com>, "Shuah Khan" <shuah@kernel.org>
+Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org, damon@lists.linux.dev, nvdimm@lists.linux.dev
+In-Reply-To: <20261211-private-numa-nodes-v7-31-1be29f58c80f@gourry.net>
+References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
+ <20261211-private-numa-nodes-v7-31-1be29f58c80f@gourry.net>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Message-Id: <BD7AE50E-F62D-477E-BF8E-F60DF311B061@linux.dev>
-References: <20261119065812.89959-1-songmuchun@bytedance.com>
- <20261119065812.89959-2-songmuchun@bytedance.com>
- <CAG_fn=Wu1Z9OzzNQM8EkvkZvkLSrmGt6HSaGjiFgy5G_z5kkVA@mail.gmail.com>
-To: Alexander Potapenko <glider@google.com>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: A21DB40010
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Date: Fri, 11 Dec 2026 12:37:06 +0000
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Stat-Signature: gndcdfjzi1jy7m6nst5i3uqtp6tunpam
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796992475-298242
-X-HE-Meta: U2FsdGVkX1/XFR/hDMQ20WZ6XfMjwTogl6r9q1iGQUD/R/uGVDb1tW4TcGpZW6K8h8QisX/SUnLEzP+6F5Xvya2p6u7S/FeHSzb1f7a/WORwyCsI2zI+cRwUy7Ia8QMG1swNTZpIJZ7/PXPZ8YnbZuid8tnTjBF4Cw7rq4v3vJnTd0mb+24+rphoIRS6VIsjLKz+rwzpkLdi3YvSzDpaplOvP3x8HR5SJTemmiWcxP9qrXm6k8+CSOB9fJSzvKKdSqX5wErhJTSWDHX9YOSRIJrIL/EDhk6vHDI6fN8YLI2mxiGnJrZzBpfgOBpJYO7/oH4NSS8RARI3RJXr0FQKUUYWrGWCDeVid4eswhkCQ12TBd8u/W21HAdI3h7q5ElARC4DfHD21SfYd0e70YWwe1+p4SMyRmIn8AVRJPxvC0RB/GseUHTnR5vRUt+YI7qM6gkWuBpW2/8FsX1fJL7LTU9ofqYEQ06B1I7Ik3JCmKPNZBNpsDeTldHo2Q1k8OscwBkay6UcN0CtbCXk+1M7ONE3B3fRr9/w7zGkZ3b+oqq88PHWMqruX9gIdyy2OLBs3qUQUPlq5IeumksdY0TQIJY1t7sFaFhqK9sd5gi+pD3vLQAkhzYJrUpfYNPbmBJ0UANynJKtr3rkIyEZyMstxf4s1KrhGVikzTnKmalerQVsYjAismeeFBg/OVtV8D5KD8SGJR3xL0oIeExuVkXXbVBmBZeI9Zd0ffQ2mQphB7REW0t14ct+L0DEf1kgyTYYSd2iWP+rX6ueyIFd8x/ev86qmlqe6JqZ8KlIdZl4rSaw5vwoLxTmbdB1UEXcROWcHU4ohV8gHuaclEz4Vhm0l1gvh3Wyg40ePULR6OTpeT5HP3Dsko3GBM6G3o/b8emeP8riTf1JBImsIidnRFsPilhUt89endYOWOzbHpP2m0xE8jNGu5fcWTOaUXCg4NFGTRleYUXz0uGPx+eOmo7
- 56l/xk/o
- ACglPF+gJEjKyuiV++NpLFTZ9y4ZgZmyAcdA/hsEocqFbQIvLxUPZC5CHktooQ/a/BeDGaF4IoTDR+hHPGShq2wgd67gSN14IqhC1kRFI/gebJKvoQhGh5ZJhkS0PZYBBQz9b26tV51ZY1Nj/l8ToQWEg4cBeJpLjaSL0TOS77/rgJyRLDoVN5zpN6zfOjFCiPulBy0Rhc9SS6MyPKeI5CsmU8eokhW8yepK08yXGlFJGJ8ihYW/yqROwEkJz+0wPLIe2HCIUQhtl24+AP02BNy2FGVSH/COmd35kPJPfgJaupriAW7PrOQgtcg5JVxKWN2t/u3UUGP2+vFjjMl6S3QjAa9uzvdB0DzXf7+7o4dV3iochuf5I4J7VRjeYnxXiPSuCMDKzRphNNoXYTcxdlFO0rptRlii88hgJEucOrSFTGoDKUJMT64wDsaxScJHyD308dwt8uyY8RoSh9Q+MjwYDsineyMtu7t4K/QacjB0AacpfuzNef5EGUEKmjSe3oofjMmIBDhgFu+9AAlo8vPnOLg==
+X-Rspamd-Queue-Id: 6C87420008
+X-Stat-Signature: fznitepygwn63xbwhuwn866dtdcj6we5
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796992631-935813
+X-HE-Meta: U2FsdGVkX18c2vrI93iL/LJ9mJkHOaJZt04sbKrnXaQ4l8ya/hfbFXZuhy6kkLd5e2Gl9XeyGoQv6npMfODbuENre9wZ8l094bUfFbVVDUPOd2CjLz3ix8Yrl0QRyywq3ft1RblyzykBdFp2+UcHCHKWbPHmSdM81pjrUPLT/m2yyfqgTbo9fENMjbXL8jEEAQ4iRpJCuCIl5z/ldlh0CHKzBv/73vsXdW45Apt4Chm1VUra3FvGkORP0IeJFi9Z75yKdQQ2VU0O3vTnuZLMPiv56MmQhfpOKedxFmpu05qUSknZdF8QHoGqYEMknlrywYNbhYS3OrqQzPcQRI6gbRrc2c5lsWDJ4CdOKA8ucdgcTR7mSvCBPHsJ8VxnQlydQDXZo5K3obL5AAju1mgDTqpGnxqGDB7sJys0eLtYPqYw7hDh26BImJQomlOF3R3tFjtovXIFzYeYYcRtuVr/D7hS1mJ4H5nGGcHSVM5/bp58tOEdC31y4YA/HZ2L3QPEiWHEH2YAK9jk4ihHWxiFCH9D5lQzePLK5D4Jtf7P2LtpYdrBWoDC14n6prmWvSrApYXZudHjC7JPndtZRzU2I5pfQzMclozdLpXIDLa0UYwFRF7k/x7DGWMgT/o8/Cyp2ShNtbvCadW78+IRP8jXIR0izYfkfUHoen6dQoMwuYtrVq3m6alhuPeARzdTy254M96zOUU9UVRia4Umthvn/OAEqGF5km6bZxvhR09AYkYyipODHJ0loQIQtzIjcRQIPUeFDF8XSaI8wDQ4U+vBh2hd9XbRrHx70u+9Abj1687jTkb7zcbcyjC0jEBCPU7ymUmP2zjJuVuV/Ac6zGYEWNvxCNf9VY2w8oxpUIp7l/SU5Uj/XquO9ogaaOwQ/6cXZeFOPxOrg8SWA2R8LPpk5Di9ApZZihtzJhPWkfah5aUjfKOSyCBg4KYSprq+Il1Y1MLrTiITgzraeN5/vnp
+ cS8gY0C2
+ c8sUkFhmLg/T2RAkYssPxNKlUgp3nBM7imbSQ/izpXG4P6MmLdkMWQgjnKfp2TJ8Y9/jgI+sMyHABAGBjUF9whQrRvU7KV5A0kffgW3m4eg2E/pN11k6QjaWfSo2Tw+SMvOBpSJu4+ukxKr7z+NZKhkrXsTxCXCZe1H8XTwoJOn3+EYwaHtnZSgMxntXq1g8hYJxYDv9Mtoaoq7ls6X+88CI7IoZzFgy1CJjnVOp028MQ1fg/EQr4IskB1/I2kXIvXREL3zd10UZYRIm7dSjIpH6EuqMmGIgvOlRGB2xRI7raUfXl8zXAQAG/0WBjJSU9KXojWK8P2IB0TnA2AdmKdo2CqChlx14OU+6Hl8+sq8kb7yLuGie4m6ts9GhpEBIJ3PnMHZ0keDM80S/lOZGhnskh8F6Gt0nIoaxthrN6fBJ4Q0DoCrTsO9bE6oJrMGMAsXLC9ZfjAMTnBnvhga8Z8oqp006qJWyCoRQB5lsHxjxALjQCjahnJMU5v+HerZZdzbb8F90YK5TFXRKLh68uCuDJRSdzsCPzqgj15INW1xYxie260IdVJpxCIUuQA5LFucMIvrSrQE7ENwXEkcyWvaILp7waXVZm1nwskjCietqVBb1jYdPNucAIRD3r2fO9pX1uIYZOapQk6hS4tl9mQQnbxX5C18VW7g7D+D4RamunhdIakLRlXkGo4C5INjIN9FAQ9GqAB7LBmiTpuKhRCMtyQoxmBNAE8hhXrITIEhPKrMjVGHyiqNahUbMyW2OVh1wkRN/NlrSsRFWzy7Az8HdhRjFDFzrQp/jXpEHPCNArHFTcCJzhGik4pEBMG8EcIW1AjH1HNo+53uyc5rwu9WGUV4boNrocLelnGwf7VLdK1u55s3BWbcyO8GqQTdjQVtkVcVDSTA6CAJzxRADLBhFkpXEgA0ZgVy3pLdXQPqjKwXs=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -124,72 +133,58 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] docs/mm: auto_movable_ratio doc overstates dynamic group
+  kernel-zone fallback
+--
 
+commit 8c3ee5f5993d2ddf09bbab13f7fa13f9c61dad95
+Author: Gregory Price (Meta) <gourry@gourry.net>
 
-> On Dec 11, 2026, at 19:43, Alexander Potapenko <glider@google.com> =
-wrote:
->=20
->> No functional change is intended.
->>=20
->> Signed-off-by: Muchun Song <songmuchun@bytedance.com>
->> Reviewed-by: Chris Down <chris@chrisdown.name>
->> Tested-by: Chris Down <chris@chrisdown.name>
->=20
-> Reviewed-by: Alexander Potapenko <glider@google.com>
+mm/memory_hotplug: keep private memory out of the auto-movable ratio
 
-Thanks.
+This commit excludes zones and dynamic memory groups on private memory nodes
+from auto-movable ratio accounting and onlines private memory to
+ZONE_MOVABLE under the auto-movable policy, documenting this behavior under
+auto_movable_ratio.
 
-> (feel free to only fix the nits if you respin a v4)
+> diff --git a/Documentation/admin-guide/mm/memory-hotplug.rst b/Documentat=
+ion/admin-guide/mm/memory-hotplug.rst
+> index 0207f87251421..e63bf67be93c0 100644
+> --- a/Documentation/admin-guide/mm/memory-hotplug.rst
+> +++ b/Documentation/admin-guide/mm/memory-hotplug.rst
+> @@ -523,6 +523,17 @@ The following module parameters are currently define=
+d:
+>  				 present, for example, because of some firmware
+>  				 allocations.
+> =20
+> +				 Memory on private memory nodes is not
+> +				 accounted, like ZONE_DEVICE memory: ordinary
+> +				 kernel allocations cannot use it, even in a
+> +				 kernel zone.
+> +				 The ``auto-movable`` policy onlines it to
+> +				 ZONE_MOVABLE, which keeps it offlinable, unless
+> +				 the ratio is 0 or its memory group already has
+> +				 memory in a kernel zone. Explicit
+> +				 ``online_kernel`` and ``online_movable`` are not
+> +				 affected.
 
-Will do.
+[Severity: Low]
+Is this accurate for dynamic memory groups?
 
->=20
->>=20
->> +static __always_inline
->> +struct shadow_origin_ptr __kmsan_get_metadata(void *address, =
-unsigned int mask)
->=20
-> Nit: Can this be named kmsan_internal_get_metadata() instead?
+In auto_movable_zone_for_pfn(), group->present_kernel_pages is only checked
+for static memory groups.  Dynamic memory groups only check online sections
+within the current unit (or skip the check when unit_pages =3D=3D nr_pages)=
+, so
+kernel-zone memory in another unit does not prevent onlining to ZONE_MOVABL=
+E.
 
-OK.
+Should this mention that for dynamic memory groups, the fallback only appli=
+es
+to the current unit, matching the commit message?
 
->=20
->> +{
->> +       struct shadow_origin_ptr ret =3D {};
->> +       struct page_metadata meta;
->> +       struct page *page;
->> +       u64 addr =3D (u64)address;
->> +       u64 origin_addr =3D ALIGN_DOWN(addr, KMSAN_ORIGIN_SIZE);
->> +
->> +       if (kmsan_internal_is_vmalloc_addr(address) ||
->> +           kmsan_internal_is_module_addr(address)) {
->> +               if (mask & KMSAN_META_MASK_SHADOW)
->> +                       ret.shadow =3D (void *)vmalloc_meta(address, =
-KMSAN_META_SHADOW);
->> +               if (mask & KMSAN_META_MASK_ORIGIN)
->> +                       ret.origin =3D (void *)vmalloc_meta((void =
-*)origin_addr,
->> +                                                         =
-KMSAN_META_ORIGIN);
->> +               return ret;
->> +       }
->> +
->> +       if (mask & KMSAN_META_MASK_SHADOW) {
->> +               ret.shadow =3D arch_kmsan_get_meta_or_null(address, =
-KMSAN_META_SHADOW);
->> +               if (!ret.shadow)
->> +                       goto lookup_page;
->=20
-> Nit: Can you please add a comment here that we assume
-> arch_kmsan_get_meta_or_null() always returns either both shadow and
-> origin or neither?
-
-No problem. Will fix it.
-
-Thanks,
-Muchun
-
->=20
-> Alex
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-private-nu=
+ma-nodes-v7-0-1be29f58c80f@gourry.net?part=3D31
 
