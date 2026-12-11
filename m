@@ -1,77 +1,75 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9FD61606A32F
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 01:24:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C51B6606A32E
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 01:24:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JTYweBZ7
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=iHJ16fFS
 Received: by kanga.kvack.org (Postfix)
-	id 8B0386B05B2; Thu, 10 Dec 2026 20:24:34 -0500 (EST)
+	id D1CD76B05B4; Thu, 10 Dec 2026 20:24:44 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 861A26B05B3; Thu, 10 Dec 2026 20:24:34 -0500 (EST)
+	id CF4846B05B5; Thu, 10 Dec 2026 20:24:44 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 776EE6B05B4; Thu, 10 Dec 2026 20:24:34 -0500 (EST)
+	id C0A716B05B6; Thu, 10 Dec 2026 20:24:44 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 4C8CC6B05B2
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 20:24:34 -0500 (EST)
-Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 876471208A7
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 01:24:33 +0000 (UTC)
-X-FDA: 85529957226.01.A82F953
-Received: from mta0.migadu.com (out-141.mta0.migadu.com [91.218.175.141])
-	by imf06.hostedemail.com (Postfix) with ESMTP id 2954618000F
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 01:24:30 +0000 (UTC)
-Authentication-Results: imf06.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=JTYweBZ7;
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 5F1B76B05B4
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 20:24:44 -0500 (EST)
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 54730A095D
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 01:24:42 +0000 (UTC)
+X-FDA: 85529957604.07.A39491D
+Received: from mta0.migadu.com (out-147.mta0.migadu.com [91.218.175.147])
+	by imf19.hostedemail.com (Postfix) with ESMTP id 2B5481A001A
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 01:24:39 +0000 (UTC)
+Authentication-Results: imf19.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=iHJ16fFS;
 	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf06.hostedemail.com: domain of hongfu.li@linux.dev designates 91.218.175.141 as permitted sender) smtp.mailfrom=hongfu.li@linux.dev
+	spf=pass (imf19.hostedemail.com: domain of hongfu.li@linux.dev designates 91.218.175.147 as permitted sender) smtp.mailfrom=hongfu.li@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796952271;
-	b=eROmpRNp5rQxkDDwG2T0QSQXxrVtlfDgUbbzdFp9ZY3meCbGA2Fula7A+3ZA0mVJcSppWE
-	qv3/b212CRO6GsyT4c/5yEuXnWhSYqDbTbMRNHCI0pJihTKIxWWsBJMMCSyOIbcZGy8Oey
-	5VbDQTmkoRDBz//tc5UwAMaRbgn29ME=
+	t=1796952280;
+	b=8n6p0KNwWnajdVno5/Kneq+mRI/Cnb3uZazvy2aKRV5ThysxR+gGrtJNmPhoHFOrO5VuxT
+	wCZwRNcMAYRwJR2EIBLdL7HG1wJxhpSpXEGHTw9BS660RFDUr/4QjgX2Mg2PKoamj7yVdb
+	6yBba9gMD/FYA1Q0iBg38TsgKnPvVXM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796952271;
+	s=arc-20220608; t=1796952280;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=6TjXhpwIYFWArmEG97KjuQhtbnUHY+0oxCV33mCpoFo=;
-	b=SDCRBv+whE9/MqfSmY0RXkUXKzQx7t5iteQNi2qh8DNu996WGG4FS0ue0rQAed005c8d2C
-	BKigm7DB5vi5rrF9rTp5knnArkGEXxprOCo0pa1yKc9ENH3oDKAKoy02xuSUgFC9nt4ieQ
-	CQ+ilKls1jMYVPpLnXdm2Kscm3L/ePc=
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=5vdXQ/TwR2i4R2JaLETLPSE6RVQQ/jfZ8uQhCqG/ix0=;
+	b=6zf5mEEHUtR4JNtvsvcVnfFf1Fq0xcWNe6Zef4157iFdidOhh2QHxhMmT2Q9DBNdT2Q0nw
+	9T2Pv0P/P9rDuoExtb8zuh717p6ywCGBi4HOrcrxriFnzApbz2+dGOTXo1BI6MK7YAQNoY
+	coe9p+pyEFwipuMpwxgG87Dy6cgVphU=
 ARC-Authentication-Results: i=1;
-	imf06.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=JTYweBZ7;
+	imf19.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=iHJ16fFS;
 	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf06.hostedemail.com: domain of hongfu.li@linux.dev designates 91.218.175.141 as permitted sender) smtp.mailfrom=hongfu.li@linux.dev
+	spf=pass (imf19.hostedemail.com: domain of hongfu.li@linux.dev designates 91.218.175.147 as permitted sender) smtp.mailfrom=hongfu.li@linux.dev
 X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=KuoqNquxx4MK3J8AeRxE7swS5d0JxyHG5sqEEI48ZNg=;
+DKIM-Signature: a=rsa-sha256; bh=1sHr0zq2pCy6D0mIcjmfP+U1+s7Rif127rvXnRUmZ2k=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796952269; v=1; x=1797557069;
- b=JTYweBZ73VJTXk6U9ypLEfxKiXiEcRkxcaM0Djd97dVe4j3veDNq/2sbypzgDLQpWXOECAc5
- AR2h0X8L2hgKyQsNnK7aWmyYqLmIx4pIVzCSGwhCcSq3ELRYpVtqZrO965YXf0uX6jNzb6tPln0
- 3SAue24qwtoZCzLukWEi0ffU=
+ t=1796952277; v=1; x=1797557077;
+ b=iHJ16fFSFNGvkKD8tJONV5/A/KjQ/MucCRNoazA5WG5y5nG4cJbunNZlVG+DS5vO1CSAqGFc
+ lDRECZnig5xGBzhFoN8BmVD75vpZQb10HoV5BrSXM8oAEoKvF3WGUfhDteewjeLY2TAqK8chSUM
+ 1rIH+vpEqMW13quKtFgvDz9w=
 X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id f5866a1049a8d60b;
-	Fri, 11 Dec 2026 01:24:29 +0000
-X-Mizu-Trace-ID: f5866a1049a8d60b
+Received: by smtp.migadu.com with ESMTPS id c5707c4ca9cf1a3c;
+	Fri, 11 Dec 2026 01:24:36 +0000
+X-Mizu-Trace-ID: c5707c4ca9cf1a3c
 X-Migadu-Flow: FLOW_OUT
 From: Hongfu Li <hongfu.li@linux.dev>
-Subject: [PATCH v2 0/4] selftests: cgroup: fix error handling in
- test_memcontrol
-Date: Fri, 11 Dec 2026 09:23:58 +0800
-Message-Id: <20261211-for-selftests-cgroup-v2-0-2b322c75c4d8@kylinos.cn>
+Date: Fri, 11 Dec 2026 09:23:59 +0800
+Subject: [PATCH v2 1/4] selftests: cgroup: fix unsigned comparison in the
+ 50M charge checks
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22NQQ6CMBBFr0K6dkxbiAFX3sOwkGEKVdKSTmkkh
- LsL6NLlS/5/bxFMwRKLa7aIQMmy9W4DfcoE9g/XEdh2Y6GlvigtSzA+ANNgInFkwC74aQTCihA
- LU5WGxHYdAxn7PrT3+ss8NU/CuLv2RW85+jAf3aT23S+h5P9EUiChKfK8RV202NDtNQ/WeT6jE
- /W6rh+liURmywAAAA==
-X-Change-ID: 20261208-for-selftests-cgroup-ec9ecc4f98fe
+Message-Id: <20261211-for-selftests-cgroup-v2-1-2b322c75c4d8@kylinos.cn>
+References: <20261211-for-selftests-cgroup-v2-0-2b322c75c4d8@kylinos.cn>
+In-Reply-To: <20261211-for-selftests-cgroup-v2-0-2b322c75c4d8@kylinos.cn>
 To: Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
  Roman Gushchin <roman.gushchin@linux.dev>, 
  Shakeel Butt <shakeel.butt@linux.dev>, Muchun Song <muchun.song@linux.dev>, 
@@ -84,25 +82,25 @@ Cc: hongfu.li@linux.dev, cgroups@vger.kernel.org, linux-mm@kvack.org,
  linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Hongfu Li <lihongfu@kylinos.cn>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796952262; l=1271;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796952262; l=1651;
  i=lihongfu@kylinos.cn; s=20260915; h=from:subject:message-id;
- bh=KuoqNquxx4MK3J8AeRxE7swS5d0JxyHG5sqEEI48ZNg=;
- b=v1PDKVhhzHLL+9zM4VYIS6uNlaMdAysHAwFUowieGBb0ZHpURb8gI1fQc3T+/Kub7Mj2TqIyy
- LcJ0mQH6qvPAB6J57E22xUiCRtR3QPuWzoUT1WVNeHC7CRew1rPoRJ6
+ bh=LBLJtdU9zCEIQnGgwq3188uWYBiYrX3aMv5NVrxQyLs=;
+ b=Whxds2Qi0BF4j3Qj0KryZoe7uYxrIVRDqMBOYusg8jRWCSdzTld3pYY5MIBUu764d95I++Lct
+ 9xT/La11ToYC2BPNuGJDZxQswAmlVlEpvjVg2C8T7ssfNYTH8cLsH5E
 X-Developer-Key: i=lihongfu@kylinos.cn; a=ed25519;
  pk=rUpDSpB3neoNZRlGG6dHlFb3RepiJakcev+ucyqaZzw=
-X-Stat-Signature: romuhntacm3odin6bqpe8gytda43twyc
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Rspamd-Queue-Id: 2954618000F
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1796952270-422755
-X-HE-Meta: U2FsdGVkX18LBaBcwbCG3XItxKDBWbZ6myt8ikc1nzZKWnFwEcYNT7mQq9bFLn05tyin/pptKMHFFCZD2dauze8Aktm4skLrvZQAUsGR4rBSRPOjEmUkfkIIqm/Tmpm2lcchM25128QBBnbpeEcDWrQ3bwfEQkrHhGzFxoJQzJl6SaH3vGNRfBm3d/Wm4pi0xWxHOp1A5aht9h+toWp7wGhbSD3bkIqxMnmAnJE26rmb1J9SE5JQWHVvF4eZgrrCUO8NzV9pg7DCcIu1+JtgyLQqNb4q/stMs3Fm5aSU/TQWaEGqOB3T5t6OsR8DL/vrDRWoGPY0QjfkuiL+uNuK9CXDxfIo8xhoY+YEAsKZWsgFeQudi4+dis9psSSenlH3VET7FJ5tkv4+cHnxPmXV+eeeGbIClFsSvVNLSdm61SKVwU+I+W03LllB5L+a21w0P3jECqUXUQniri+D7BB5Pc+eBxyqp6q9af4yx8iIEbdqC3e0vafJ5Rb5s5C9vAInsfH65lxDWuT/o7fVIykMNcL1YiozKMgjiBw0xWx/nAlLE0UY1691yrjVc/wjlkFNnHItlElkDBm2RnmV45wy+fEorpTYxBSjt0e8if6AZErs6yfWx0GaQPvUPWBn6u4t+o2CPr8rFKpOGb38P0JGhbAPveFAMnUssVQQxey8lKwVewK2cHma8+4sLqs/a74vUcVbNlyvsQPdYRLm+V+ZCdlNd1pCqZc0lpYyGMlZYEP0kuDAmdvWVyvHMxnTSQlQgM5/9XmS5tmvt+wuRscjUrDCpqaVkjZXsR7NvVQplQH2Gg9q2SMdcp5wXEtGyHt0EsWTEsioA60lVzT1jRfvtnEiL+8ALvbZ+NKA6/uMFZpSetpNEu6nFYpmci++Tvb2M+igwLt1xkmGtKFGuqcl9hweo6r/iGqfY8DYw9/+Cg6hhL0sLAt6qkkWrBJQi1yEyjN5xEoV88D5aW9XC48
- 3cBES52o
- Z3yOwX8QNMKE4ZIXfWegprvY/1QOlDZ/X1YU7btyt4rg+AqJ/3eLHJ/Sz+AGnvuy+ATwRE5hDQKBs0cxMyPoW0BhOh74BRLIrSHGq0aIvuJ9SX5D4gOw0BDSGepZyQMwucKvfAjzGuaNfbJnuitDbtnLXCOaqGFXBmPlmKSDA3z8C1jUsouvTJ9QJSLdG9vxlycOW+fgJBCCvJnKwz+VbojJyijypznX2oxVE1wTmLQG7YJuGC1wKyYJ//u73a2SZMFZBdvtht9oVzZzph4qgEdSbZ+omlNWLYzEIxJ8gfcZ87tFYzEhOX4hz//m/4G308hy9n6QoEed68td9i27kX72yjsREw7YPcsgoMDBE8FfoC7PPCqBnw9f464Fs5ljDg4TVzZqw60YYCwqPxYHm2bkhIBwjsR9yiyiCnGjIGIA/0rCr+sAK8yOL4NvPHd7HWBSH7n4h8o77QaI=
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Stat-Signature: 8nermbm9y9idmu6sa4n5w39ennph7ixi
+X-Rspamd-Queue-Id: 2B5481A001A
+X-HE-Tag: 1796952279-691886
+X-HE-Meta: U2FsdGVkX1+mC2MvTqMpqMyuPrPPK2JncQ1DHPAOa8hSnoX9UiUNQI5zAdFoRxcJW+TmVIEYU9Deoy4PMVXCwUqim4+5K0fRWcgcncbrqlkqbMzJZgIcfVVpzzgCmlhQnT93KznwNtHWFFTjpiSOZu7oSKKC5gh4Wh+TGl99LoMo9jcHkPSLr5f/FgIudXjhW+huJ59hmTZPeT01oNmsaVKdMJo2FAeUbI62RcVcXPDJqzwr43hTJClZVK7S7kZT91l3e9bST5TbCBFSRQl11USQDMnezIZxJAW/U/PZy/xN2c0UZHPCGZD3vpniQ/1AlOJMInKPJH9oBrl+UwSHoJpB5Ly0FedQ8TPkk2bRdmnKEIHjNdOo8PfmLUg67VMh6HGjlweRSQYb9ghe2857aeOmiTW+NgX/IkWNMsyPJHzNwXo+vEZn1zK1zW50FiyWm5m0WnGpepFVoPbXkJNPNz7XerDHICGktETcj7iL5dKPLtJJ8sNwFZuvB6YB2Gghl3fZQow7UTR9ICxNw/ZXVrvhFNFVJNErutzBGno6bRS7Y8dzwFADajGashgiMaeiBcIgu2T5hxU1JzDVG9ynIZHTTjoZ1V6u8jvAb06yrFXDQ9/0rnIsod9S975QAw4r9kwZlWI4RFlN0lIlbMNtkjFl9UzVF/lBA6nLKWRyGaJIGgxoxOSckymz/QaoKpRU1hItdRYRhFGrPd/MV0iosIUUJYcmOZEs8B1by2XElMZo44fNEAVQgeu/T4tvplRAujaPOztVwNVj4oEPIROq280CKaJ/0r/vwRAe1GR0PNRD2W3gz35NzfTan0eUxgMp+TE/BEPrhwA3t/txnRC9OxSh1V5S5mvaYefGIbpPa4aii32YwHfl5GZUKROVrT+LmJpjtYvzvlFhd09UJdr9el21zr263kHGh25p7dc3gO4nVmMeCHb7YV90rtB/L3nIFeOyAK7kM0elHo40eZ0
+ L6zDCpRb
+ jGXZRPS9FRBCnl4DLLnwddkUDhdnod0jDmb5P79hS6gC8eivw2PP35OSx6c2Y3h9DwDeaTnMikIhWNibfvogmtYyrvARCt2/4TC65EeR4stmSFPLH/wx50N1tSiVGDqMK39qjc4aM/ywW6A2pH9N9gQsFpbXIxyCjTP9mJtBZNfmb1wDVp3iewyTKouxS34eYiohJyPn4Hffv8URalSXR31J79YuLalmfPqB3GNiW82HlZIRtEg6gdZxPHTKDHKjZiLk2JTgY9jJ2Tsf282fCiePxfJC3B1A/GzmvNaetuteZkB51qSjaH132j4xybB4RHOUI308YpnllOx0+q5eQPq8K7BkCryHL39OBtBnG8xDEAccVqhgaqj73WDbEDHEITVww336pQg9Rs/kRqQ2TSJ8kgEtapGqausu6
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -111,38 +109,49 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series fixes error-handling bugs in test_memcontrol.c. When a
-read or a syscall fails, the error is lost and the test reports a
-pass, hangs instead of failing, or fails for the wrong reason. No
-test expectation is changed.
+From: Hongfu Li <lihongfu@kylinos.cn>
 
-Patches:
-1/4 keep the 50M charge comparisons signed
-2/4 stop sending uninitialized stack memory from tcp_server()
-3/4 fail when the initial memory.current read fails
-4/4 report failure when socket() fails in tcp_client()
+alloc_anon_50M_check() and alloc_pagecache_50M_check() compare the
+signed long value returned by cg_read_long() against size, which is a
+size_t. The usual arithmetic conversions turn the comparison into an
+unsigned one, so a failed read (cg_read_long() returns -1) is promoted
+to ULONG_MAX and the "current < size" check is bypassed. The test then
+compares the charge against an invalid value and fails for the wrong
+reason.
 
+Keep the comparison signed so a read error takes the cleanup path.
+
+Fixes: 84092dbcf901 ("selftests: cgroup: add memory controller self-tests")
+Signed-off-by: Hongfu Li <lihongfu@kylinos.cn>
+Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
 ---
-Changes in v2:
-- Patch 2/4: drop const from the static buffer, which avoids a 1 MiB
-  page cache charge to the test memcg on a cold cache.
-- Collected Acked-by tags.
+ tools/testing/selftests/cgroup/test_memcontrol.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-Hongfu Li (4):
-      selftests: cgroup: fix unsigned comparison in the 50M charge checks
-      selftests: cgroup: stop sending uninitialized stack memory in tcp_server()
-      selftests: cgroup: check the initial memory.current read in tcp_client()
-      selftests: cgroup: don't report success when socket() fails in tcp_client()
+diff --git a/tools/testing/selftests/cgroup/test_memcontrol.c b/tools/testing/selftests/cgroup/test_memcontrol.c
+index bb673012dcf0..e91bd6f452a1 100644
+--- a/tools/testing/selftests/cgroup/test_memcontrol.c
++++ b/tools/testing/selftests/cgroup/test_memcontrol.c
+@@ -203,7 +203,7 @@ static int alloc_anon_50M_check(const char *cgroup, void *arg)
+ 		return -1;
+ 
+ 	current = cg_read_long(cgroup, "memory.current");
+-	if (current < size)
++	if (current < (long)size)
+ 		goto cleanup;
+ 
+ 	if (!values_close(size, current, 3))
+@@ -237,7 +237,7 @@ static int alloc_pagecache_50M_check(const char *cgroup, void *arg)
+ 		goto cleanup;
+ 
+ 	current = cg_read_long(cgroup, "memory.current");
+-	if (current < size)
++	if (current < (long)size)
+ 		goto cleanup;
+ 
+ 	file = cg_read_key_long(cgroup, "memory.stat", "file ");
 
- tools/testing/selftests/cgroup/test_memcontrol.c | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
----
-base-commit: 6cce17ffe54a9fdcadbadfd59c00de7ac2cba25d
-change-id: 20261208-for-selftests-cgroup-ec9ecc4f98fe
-
-Best regards,
---  
-Hongfu Li <lihongfu@kylinos.cn>
+-- 
+2.54.0
 
 
