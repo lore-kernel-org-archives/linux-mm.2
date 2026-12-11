@@ -1,120 +1,130 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 27AD8606A31A
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 18:51:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B80CB606A327
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 18:54:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iZ5J6kLe
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TgZy6fah
 Received: by kanga.kvack.org (Postfix)
-	id 49F536B05B0; Fri, 11 Dec 2026 13:51:46 -0500 (EST)
+	id B833D6B05B2; Fri, 11 Dec 2026 13:54:03 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 477056B05B1; Fri, 11 Dec 2026 13:51:46 -0500 (EST)
+	id B33856B05B3; Fri, 11 Dec 2026 13:54:03 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 38D076B05B2; Fri, 11 Dec 2026 13:51:46 -0500 (EST)
+	id 9FBBA6B05B4; Fri, 11 Dec 2026 13:54:03 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id D4F7C6B05B0
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 13:51:45 -0500 (EST)
-Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 4F9CB120B4E
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 18:51:45 +0000 (UTC)
-X-FDA: 85532596170.01.8025F2A
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
-	by imf09.hostedemail.com (Postfix) with ESMTP id 7342E140005
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 18:51:43 +0000 (UTC)
-Authentication-Results: imf09.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=iZ5J6kLe;
-	spf=pass (imf09.hostedemail.com: domain of bxrrosbusiness@gmail.com designates 209.85.221.49 as permitted sender) smtp.mailfrom=bxrrosbusiness@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 3943A6B05B2
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 13:54:03 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id AF0C1A8801
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 18:54:02 +0000 (UTC)
+X-FDA: 85532601924.12.36BC31B
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf03.hostedemail.com (Postfix) with ESMTP id 03B2520003
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 18:54:00 +0000 (UTC)
+Authentication-Results: imf03.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=TgZy6fah;
+	spf=pass (imf03.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797015103;
-	b=3yFCr0RCkEH1qS+nynHJiTVU6DO9rlMMSbnt81YJ5TvtV7zbkSgIm9RYpw93TJjsKurBkw
-	6ZgLIy87ogKsDBvhBR097RmdEThO2qKytS/5SKrTsq2I/5pQKyxfswgJk6AMyrmZVYj0gR
-	lWKmMZ5P4FhpRzmTKOq66HifIBAWEv4=
+	t=1797015241;
+	b=1MLmMF54xo1QXXFX11LDatwE8Tjv1+1pC8lHe2L4lJEZB1rWlWLX0NN2FyepARPZVlWySp
+	cvUfvkSJjBzCNKFi660YxFjbtc+KTETOsIo+s4cv4fA2QrJQmqXYlYZRgYHiu0+zmGDxF9
+	ICTE/CyhJ1G9dufz6NeKQhF5C8pcX1I=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797015103;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797015241;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=bAAumjJnXz0bf81L5fvu7v9lRjlsdRD5BkUEtJUMT7E=;
-	b=ZoEXxv26tp81Wh2wAeiSBQhUn+eBD/YtHxBzxiZlKOzri31TVbd1OrGdk4xuUO8U9u/pWk
-	veHsAMlZcHK+ysGXMwDc9k3btbjkWs/KZvNIB2YGGevL3gJEcEGGAXqlAD3mNFl9a3zCTL
-	UqHYIqPcerBdPYak4dAm30sazrGdGN8=
+	bh=BScPweAW3UuhT+5Lwx+LND/3+l7BCmKiRgRUI8rPE6w=;
+	b=Ksrd7WkuBcPa9WUsnvdaBshZBUzBvPZM86NIWLo/grHxGhmgG1+ZeH8f56Gpfu+ywuNaWu
+	dB3XePd3G3iSshwfy50zKa2SMseeSnEQEKKncxLwEAlRp14FAr/7W+BQs+BRaE/wmhXNSz
+	7ozvFeMgn2CcmQ6naY33nVjFS6yNhm4=
 ARC-Authentication-Results: i=1;
-	imf09.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=iZ5J6kLe;
-	spf=pass (imf09.hostedemail.com: domain of bxrrosbusiness@gmail.com designates 209.85.221.49 as permitted sender) smtp.mailfrom=bxrrosbusiness@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4a358881793so773310f8f.0
-        for <linux-mm@kvack.org>; Fri, 11 Dec 2026 10:51:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797015102; x=1797619902; darn=kvack.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=bAAumjJnXz0bf81L5fvu7v9lRjlsdRD5BkUEtJUMT7E=;
-        b=iZ5J6kLeSbmSkfNc47VgAc7DuKLFCRO5ce60X5ueaioOpGk3R1NCJstUUtfRjVRgxU
-         xxt+J8hKqeCyogWMnyJPkeNV/4yy6iRfX3qrmk96qVNbpmHvEK7uOgZVj/8nFqITULrf
-         MFiBn6nx22pLtFy7UwSYID6mgSG06GIHWEL/HawOfJFyAG7YbgKFDvEbV+LCRpxnz4v5
-         dvMe7eANBngFSP0r8++BT4AeY35pLuxA0DBgILAsYYh5AptSH9vfRDQgkMF49pVQO4CZ
-         WBmqcovPXU//3hHjA+t8GFsbcSdRDGByPaODJ2P4lLSLk+Y2XsbjBrGZ+rRvY1LMNHuk
-         Rn8w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797015102; x=1797619902;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=bAAumjJnXz0bf81L5fvu7v9lRjlsdRD5BkUEtJUMT7E=;
-        b=zLPItNqjCaf5tvy0mFy5ge3wo2oh9U7Gcs7jI5WR2elg9oBPKIibj1KGNogddaznv6
-         hjgCcuCdkonIAPhFbju9YGPjiS4DqtwZ7C8ebkkjFJRjksKEUtLC7G1J4pV2MbGkWcK+
-         7628868iY+0vK79NS+KIJWn3jQnhFSC+agyjasU4Af/Vv2udpo8064Cymto2uD1aVDsy
-         lK2duR0XEwsQf4lfDazP88x8dsU3uJxjZTGNFJHDhGgCbU6ddKtbqLVfiDjXwL5F86JQ
-         PDEQjU6qAITAVeBaVe+CNbV31Vb7lt2Wq20q3iKQrD/HUuE/KRiTC6HMlYzfZz4jct3l
-         FOtA==
-X-Forwarded-Encrypted: i=1; AL+hErHyb07nFRk1X4YTseTORShs/eglppCs63ouVYD25KQSayXmy2GM+pFKTKEMnvdVl0jnjSJQ4igF/Q==@kvack.org
-X-Gm-Message-State: APuU4Z+ZVglqO7El1GixhuEf+rSUP0TlxAF+dlEMtO5X9+vb/s++yJrx
-	GijH35B9TSisYTWN/APkIDOwYal5Ir+yNcjrsucU5ihLjDQM7UmhalFf
-X-Gm-Gg: AZFdTZebTpTXD3XBiMI5qHttYoQyhY688y0ZxS5MRS7JvoVaZrjiEEiumHrpiRSikgm
-	+xU4f0D483u/4DUZpwiCE2lkhz13rAmsGFk3Mb1afmj1LcIQSiXqWvj/YgwOgMsh555ewTW0Wlm
-	XpsQ2BV5ZwZGdApZ3vL2onKF/aau/7BQwGaGZtd7YAc5ewMgBgCdBdBWiDla/NLgRqcqjQ4bz1L
-	npNLUs3AbXn9HJptNBA/FeXmpRXichluvzLLV48xYYC2XHJo5txASgSdB8JH1V+PzE19rCH4+8k
-	XtjTLh0D2ddfY+ddnlUlbOytD8QJLPOTvdyhtgMH61YeOSwGWUzfHcduJScaFFRDODd4Qyotyt4
-	Qbck1IrrZaLgPS2hH1Kv0axCkCViHHEi1nZ474Nrlh7FbSUU+Fpkie373MvN3yOGnB1O6Hefsb8
-	31fReTAAfg9u6AsTu4BHW0yvoyRd16WHiRKdgwfyCQGKoIDZkFQErQ6L4bUBsNtya2kZIDkOFb9
-	m4aRvefnIV+8ePMUO3mgJd6ek9szRhpxTWUqKXNklbhMbcuPqEjp5NFqZcnmv21m/G5lN+uuS0T
-	jJJyvbyY8JCepDGwobGXuChBxPFkY/nr8nGHrsCt3HWGjy5tSDLSb7rk5l7yUA==
-X-Received: by 2002:a05:600c:3b2a:b0:4bb:6752:8400 with SMTP id 5b1f17b1804b1-4bc27a10e15mr72870095e9.17.1797015101672;
-        Fri, 11 Dec 2026 10:51:41 -0800 (PST)
-Received: from barros-lenovo-ideapadloq.lan ([2001:818:ea89:7900:5e73:4c2e:6c44:5c72])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e341e7ab52sm7498080f8f.28.2026.12.11.10.51.40
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 10:51:41 -0800 (PST)
-From: Guilherme Pinto Barros <bxrrosbusiness@gmail.com>
-To: SJ Park <sj@kernel.org>
-Cc: Krishna Iyer <kiyer@crusoe.ai>,
-	damon@lists.linux.dev,
-	linux-mm@kvack.org
-Subject: Re: mm/damon: CPU TLB hides THP accesses (damon-tests THP 'always' case)
-Date: Fri, 11 Dec 2026 18:51:36 +0000
-Message-ID: <20261211185137.142553-1-bxrrosbusiness@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261211161549.95682-1-sj@kernel.org>
-References: <20261209192616.314864-1-bxrrosbusiness@gmail.com> <20261210021341.94285-1-sj@kernel.org> <20261210161528.13158-1-bxrrosbusiness@gmail.com> <20261211014919.93383-1-sj@kernel.org> <20261211072250.206907-1-bxrrosbusiness@gmail.com> <20261211161549.95682-1-sj@kernel.org>
+	imf03.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=TgZy6fah;
+	spf=pass (imf03.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 0A0C760D74;
+	Fri, 11 Dec 2026 18:54:00 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B55A31F01563;
+	Fri, 11 Dec 2026 18:53:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797015239;
+	bh=BScPweAW3UuhT+5Lwx+LND/3+l7BCmKiRgRUI8rPE6w=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=TgZy6fahY3CgvQVdt3+vJt1VYLCVGz/DWtnDofgLI6eEi7/Fdf/Hgx/6Mci9/YKyC
+	 ZXRvAi7TtD1einwnW/Ppb2w/WLnZnehMe1aYYNvjJ3e3VnTp2rEvMYhMFcGImkvr89
+	 4fvuLieUMSfGnuXpGTrCHkB4uQqbDtX5IYsZNnLEVMEoVBQy6WOEImHG1doCbZKLpA
+	 nmtELMzsIcU5LSygVGmS+65T3zQ2tWG4vfkrJUHppZ5XNFwCgQlq7r3m4e4vBXZqkI
+	 gQGahIZSDvsDCGVPCKQqx9AEbumjMkLN0zYn7TdSNAzofB4wJDmmCqaRYLoKifhqcY
+	 4iaMsDxnMkItw==
+Message-ID: <sashiko-outbox-264340@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7 58/65] mm/mempolicy: add MPOL_F_PRIVATE_NODES for
+ private node bindings
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, "Yury
+ Norov" <yury.norov@gmail.com>, "Rasmus Villemoes" <linux@rasmusvillemoes.dk>, "David
+ Hildenbrand" <david@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, "Vlastimil
+ Babka" <vbabka@kernel.org>, "Mike Rapoport" <rppt@kernel.org>, "Michal
+ Hocko" <mhocko@suse.com>, "Andrew Morton" <akpm@linux-foundation.org>, "Oscar
+ Salvador" <osalvador@suse.de>, "Johannes Weiner" <hannes@cmpxchg.org>, "Suren
+ Baghdasaryan" <surenb@google.com>, "Brendan Jackman" <brendan.jackman@linux.dev>, "Zi
+ Yan" <ziy@nvidia.com>, "Harry Yoo" <harry@kernel.org>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah
+ Khan" <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Greg
+ Kroah-Hartman" <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>, "Danilo
+ Krummrich" <dakr@kernel.org>, "Johan Hovold" <johan@kernel.org>, "Joshua
+ Hahn" <joshua.hahnjy@gmail.com>, "Rakie Kim" <rakie.kim@sk.com>, "Ying
+ Huang" <ying.huang@linux.alibaba.com>, "Matthew Brost" <matthew.brost@intel.com>, "Byungchul
+ Park" <byungchul@sk.com>, "Alistair Popple" <apopple@nvidia.com>, "SJ Park" <sj@kernel.org>, "Ingo
+ Molnar" <mingo@redhat.com>, "Peter Zijlstra" <peterz@infradead.org>, "Juri
+ Lelli" <juri.lelli@redhat.com>, "Vincent Guittot" <vincent.guittot@linaro.org>, "Dietmar
+ Eggemann" <dietmar.eggemann@arm.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Ben
+ Segall" <bsegall@google.com>, "Mel Gorman" <mgorman@suse.de>, "Valentin
+ Schneider" <vschneid@redhat.com>, "K Prateek Nayak" <kprateek.nayak@amd.com>, "Kees
+ Cook" <kees@kernel.org>, "Michal Hocko" <mhocko@kernel.org>, "Qi Zheng" <qi.zheng@linux.dev>, "Shakeel
+ Butt" <shakeel.butt@linux.dev>, "Kairui Song" <kasong@tencent.com>, "Barry
+ Song" <baohua@kernel.org>, "Axel Rasmussen" <axelrasmussen@google.com>, "Yuanchu
+ Xie" <yuanchu@google.com>, "Wei Xu" <weixugc@google.com>, "Baoquan He" <baoquan.he@linux.dev>, "Baolin
+ Wang" <baolin.wang@linux.alibaba.com>, "David Rientjes" <rientjes@google.com>, "Len
+ Brown" <lenb@kernel.org>, "Pavel Machek" <pavel@kernel.org>, "Nico Pache" <nico.pache@linux.dev>, "Ryan
+ Roberts" <ryan.roberts@arm.com>, "Dev Jain" <dev.jain@arm.com>, "Lance Yang" <lance.yang@linux.dev>, "Usama
+ Arif" <usama.arif@linux.dev>, "Kiryl Shutsemau" <kas@kernel.org>, "Xu Xin" <xu.xin@linux.dev>, "Chengming
+ Zhou" <chengming.zhou@linux.dev>, "Lorenzo Stoakes" <ljs@kernel.org>, "Pedro
+ Falcato" <pfalcato@suse.de>, "Jann Horn" <jannh@google.com>, "Chris Li" <chrisl@kernel.org>, "Kemeng
+ Shi" <shikemeng@huaweicloud.com>, "Nhat Pham" <nphamcs@gmail.com>, "Youngjun
+ Park" <youngjun.park@lge.com>, =?utf-8?b?TWF0dGhldyBXaWxjb3ggKE9yYWNs?=
+ =?utf-8?b?ZSk=?= <willy@infradead.org>, "Jan Kara" <jack@suse.cz>, "Waiman
+ Long" <longman@redhat.com>, "Ridong Chen" <ridong.chen@linux.dev>, "Tejun
+ Heo" <tj@kernel.org>, =?utf-8?b?TWljaGFsIEtvdXRuw70=?= <mkoutny@suse.com>, "Dave
+ Chinner" <david@fromorbit.com>, "Roman Gushchin" <roman.gushchin@linux.dev>, "Muchun
+ Song" <muchun.song@linux.dev>, "Dan Williams" <djbw@kernel.org>, "Vishal
+ Verma" <vishal.l.verma@intel.com>, "Dave Jiang" <dave.jiang@intel.com>, "Alison
+ Schofield" <alison.schofield@intel.com>, "Shuah Khan" <shuah@kernel.org>
+Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org, damon@lists.linux.dev, nvdimm@lists.linux.dev
+In-Reply-To: <20261211-private-numa-nodes-v7-58-1be29f58c80f@gourry.net>
+References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
+ <20261211-private-numa-nodes-v7-58-1be29f58c80f@gourry.net>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Stat-Signature: 3u144u8ucgtu6kk6393n4q4fsqdniksy
+Date: Fri, 11 Dec 2026 18:53:51 +0000
+X-Stat-Signature: kbpxb64tfyxbi49myjs56dks1a397bau
 X-Rspam-User:
-X-Rspamd-Queue-Id: 7342E140005
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1797015103-23078
-X-HE-Meta: U2FsdGVkX1+3cQhrF1hF57ZBDUfKJXGiZB4ONb+V7tUwZXSqQp+Nphhy/mAmCQKeT8hboJBjX9VYmQ/zYR0JL8JG0OlY7OxBeQdWJnfBplchKApskNx5vPpYw34ELVOOd9gp8ESHwyTgN4ga5dSEI9BbjkX68X24WWaSj1DnWw+XQygNXhh1Z1HL9m+QwkbmjF0CtsaFB0XEtwye3UCTI+c2TXyBw3GgDD0T2+sRQvXr5r0fB2nw1Ew6YbIIFMBqmjnLX87dVGuL+7hFIwddoKiLhVkuWUxN5HDgdCzyWlZUPyJx0oA/tVxgWkZwkqy9y3r4GgRL7Gqmb3q/7Bd1v/umv62KNPdwXC2jd7p+eiE7sVcBgRvOFkmYQjG2CfiAVaKsKxgZxvvbvyBtC/IOX04JaBRUZy8nLNi+m1QO0CE7C+3ddWJtWCoW7yP/ELHoUfig7iw0wBul9DgIWf20wywQmLiYmm0C1ZfaLBZzhOwHZ0oxyK4zIhx4mTVy2g3As7OYZsrSqn4ndmYqV8oo61A4aCyQQwRJXyBQhN8XDM03GY2gVWRghfvUktIcBJiWt/xmEEtPxj0LxGjqFxlaCq0JDAmTTBV+QLO/4LbX8ghUh16DD+6HpS3fM/YpsGeJ09jiKLgP+1NywEkRS6QiXoGq7G4SulxInDxUUOF39+GI8zzOIzur33tiggCpyoPLwGb7hsx8e8dn8PQ7KMI9y9D2M3wOkrPnT+/VXqMApVtCG3S7/Q5Y4JLTuNuIeXvRp5kAQ+6FDDUfwc1n1ExUNrSm3vo6I1XBC1Hb5hP0L1mqCxvbBNpBODQZWIx8nQ5N8kQm12pq080t6o25gvb42RCj0V2OpCBYsMIg9fU5Ykn6MYPUVato6oUwzBly6Sa6mqfAZvZJFYJCYMJ9354f5ucvr0lLx6nh4UGjj7GSe+KOijWNkIYIvM84WILGNjYIPdMvtGWfQsNan31nH8E
- gRFaE8c2
- Kfq9q1JGw4fFan6evtUHG7VsQMUGMv03r4bjHFCN5WAcvmcyLx9ZU4+aNx4RCHvKCW836cKnP7dGn8UTxLTfXCSvDwSliyYXUL7gJE4B2y/V/ATVcbLoOV5NzOJ8JQFbeivQj56UCJljJAz36ev+hjODORHvbX1LmaQSaRcELfLCZgKT2x21Apn2bT+PPfWyN9k1IzYd+HhR1K5uVOVGyxO2m/Eyxa542X5hCLfAOIlLCybFagd5lj/DZbFvbWUZLlDCq2mb54CZWrP5Nyhjwk09721wnOKpZ+av4CBJrWTAonrWiRRo+/ceHtC4VdU/Y11E+L4dvqJn0Qfzd+hEBYBwqiW7/jOPCo61MWsG49yF8iGYt2fnZOnEanBfjVU1/dJzrNqa+ti8nlpTft7XMW+ju5JjT2wzPQtXqmIUlZOgetmGXhyPdPf1lNyeb5fN4w7MNrPD2/fgBvRk57mvTWpW30TM4CeFFLUWzMDVkmSeTwKnMotHAK7fR7CTHd/Y4eVNJpoythV5PWy+1N3BXLnx5Flv/txbDXNgTtwtw3/sr4RcK3EfmEqNzFXoot7iK0vE1K3YSCibF6z/ECiueukCGAPMyvLoa1wOec9sZuTYzP/JJCJXRhEgzfJwL3jMby3yWvUDEgAjJzQvZ/hFc1+fIp3JcC32zbyntssBc0wPYs4E=
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 03B2520003
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1797015240-633438
+X-HE-Meta: U2FsdGVkX1/ejs2Wdl1AxTmPdhLNvdtuW/i1+bqQBpFJT9bDQnLe3+JpMP7PZjySFAOg87C3rJ5p5qi0JrnIkzU6apuXi7l+L1mV8eEvBl6F7mQdnSbwfZNT4nRudu8idQu3da84LlPYp3EXIJm3yIE/iZMvO2Z+chSmI/GWl6vn0oJhcRyabr/SIfmoHOJX/EewsphXL3AzUNNVXGGiZIbM2/c+YVtvllO4ZZ7w+zXSLSU4rkZefiaHJzza9lbdlRb9urf+AfjVGcxg2EzKlg91509WSuH0djJe8Y4irfCoZoTkPdW9xvn/H1f5k/mjSOtrbdaMNwfEmx5bjX+trYm8drqxWIS31KUkstYOCML5Ic6OioK96U3lKYrNkvhO+v1GzzOKuvU3LS6jCP1baHMjcQavz3Ew18I0dVkZ2kIFQ2V4kQatPhq5Kl9Fc65exyLtnpwPeZPHIrIdKEHj80E3nsgKu8Ta9g7FUyTKDgmb98ErsvHGYnwndqvTRq7/8Z+ifZjTQuFi/4C4IGSLNk75Q/DXiQZTaWLRfYu8Om/vGFfY/AQSWQMAft2GUEmg0JVppJWXFIzi/aP2hn1j3f1r9iwwiHWaF7uxIcqOzcBZWqHBsCQg3y9x+Uhd9CZr2bm2vZXWFgCUUH444RXmb98VzVfiyGbLHsI34KwRGyz9FO3d0Vj30nqCeGYYMjNVVg4su0FXAahqWDamTaXk6KJkBSzI1o9breeTOszVDxJTqGIiDGxP4gng2etYwTaHje5VtBEwLT28BwJEh9GF4OnY3+JNIpI3821pHAW52zqh4HwuLFDZHV/uwNaoHBIljVRvc3K0Pv4SmuEDUWcDsAN/sxqGQcnisbOnV1x61smE8qQeWNE3PDTsKyCo+QzOT1p83QtYBKdEb5WFc7WjX848uVRK+ZooxYrv6YznUcn+Uh6hHCYPirMypRweI/uG06jG/iXD1NrzDCDIzBI
+ vZ0nUa8D
+ qXVjpGR8IVpz9IArldt+DzXS52SBDFClEyq43EYPZrnwM67UBdFDYDbKsT6FJ8bJYG9XLmwfX4FD8Fj5pG/vNe6Ux6vibD/KT0lHYZocYH6FEo8P1o+zGPBBYLV7yiE4rHuuGMboug8nAGi5fYVRciWRm+/s68ONVnd3Xzjpk6MwyiOs5y7JQjZ+Joj607iEbwTMoIj3hVunB266htOLbG0ZX+Ii0yu5EFzSE7GJamuwTTmYQpqfNXmfjoNMiL5GbfEwUCzABWgIzJIapMBOQTK8gTyHaM6xvDDQgn3O/480PpzBbs9YMZ1xrykb4FAf/sEEQ+EX3M6Tqve7SLNJElekSLrtbji+Ft8BF5ZF4FuYZ0Ep1hG1W2UHTs9yGIxossxgYxxiTO9z/HCpjsEYIFGLg9OmoruCJRrxN/qdm6hEEh5LgTHrTfRqOEaDXDJfn15Behvh3slIgewgYbCsTqv25cZnwxAvZmmEzGrOVn/1ar1JeHTyor7QYtv8j+IyetBhnI/vw14MTlJtxZrrw3I4xiBPQLNbNz4RHw2mkPIXvft6fwZK0hW83QfPqbL828LTW9f8WWrBvVYe0n+pravXW7F5Wl9td4vEEFfsf098PQRXA7+LJ3qPnlCcnwsOOsWb2fy/PIlO9+6oLV7HreswtdA7R1Yj/uqDwkR8AuZc/epQPgkSmjkY0kS4GcORKwB4UIGAgMYgaWPOwXWu2q7Oq6lQFxnHvBKb0SR2eO7LpIi2nitACGSzbgeLzkUTjQ6ByzfhQHdL7h3hAL3xRyFzRDK7Ac/bEI0FmCU2phVN2rDJo3PYKl+dGofdWrvk6yNa2DxGMtJQjnmJjvcX7ag0X/MXFFksHMXf/kZ4W9dzd1gofGiRnBkbIBj+D3dXypmdviqi5WlkGgnbIVPGBzz7RIvqVl1W7haC6qQa9ziHG+mw=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -123,22 +133,65 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 11 Dec 2026 08:15:48 -0800 SJ Park <sj@kernel.org> wrote:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] mm/mempolicy: set_mempolicy_home_node() fails to reject
+  private nodes
+--
 
-[...]
-> What is the real problem that you want to fix?  Just DAMON selftest reliance?
-> Or, do you have some real issues?
+commit ea62931a763d6830c5c99f2b64a5db873f1c5ca1
+Author: Gregory Price (Meta) <gourry@gourry.net>
 
-Honestly, the selftest led me here.
+mm/mempolicy: add MPOL_F_PRIVATE_NODES for private node bindings
 
-But the blind spot also hits actions that need to find hot memory.
-With vaddr migrate_hot (256b0c7faa84) in a 2-node VM, 512 MiB of hot
-THP was never migrated in 40 s (DAMON saw 0/20).  With
-set_flush_pgidle, all 512 MiB moved within 8 s.  paddr is likely
-affected too, but I have not tested it.
+This patch adds the MPOL_F_PRIVATE_NODES flag for mbind(MPOL_BIND) to bind
+a VMA to a single private memory node and documents the new flag.
 
-Since it is a prep, only users who enable it pay the flush cost.
+> diff --git a/mm/mempolicy.c b/mm/mempolicy.c
+> index 42afffa0e7409..36a86404c3198 100644
+> --- a/mm/mempolicy.c
+> +++ b/mm/mempolicy.c
 
-Thanks,
-Guilherme
+[ ... ]
+
+> @@ -1855,6 +1889,11 @@ SYSCALL_DEFINE4(set_mempolicy_home_node, unsigned =
+long, start, unsigned long, le
+>  			err =3D -EOPNOTSUPP;
+>  			break;
+>  		}
+> +		if ((old->flags & MPOL_F_PRIVATE_NODES) &&
+> +		    !node_isset(home_node, old->nodes)) {
+> +			err =3D -EINVAL;
+> +			break;
+> +		}
+>  		new =3D mpol_dup(old);
+>  		if (IS_ERR(new)) {
+>  			err =3D PTR_ERR(new);
+
+[Severity: Medium]
+Does set_mempolicy_home_node() still allow private nodes to be set as
+home_node?
+
+For an MPOL_F_PRIVATE_NODES VMA, old->nodes contains only the single bound
+private node, so !node_isset(home_node, old->nodes) rejects every common
+node and accepts only the bound private node itself.  This contradicts the
+commit message, which states that home nodes cannot be private nodes.
+
+In addition, the earlier check in set_mempolicy_home_node() only tests
+node_online(home_node).  Because hotplugged private nodes are marked online,
+an ordinary MPOL_BIND or MPOL_PREFERRED_MANY VMA can also be given a private
+home_node.
+
+When policy_nodemask() overrides *nid with that private home_node and
+nodemask is NULL (for example when apply_policy_zone() returns false),
+alloc_pages_mpol() passes __GFP_THISNODE with ALLOC_DEFAULT to the private
+node.  Since build_zonelists() leaves ZONELIST_NOFALLBACK empty on private
+nodes, non-reclaiming THP allocations fail immediately.
+
+Checking node_state(home_node, N_MEMORY_PRIVATE) up front in
+set_mempolicy_home_node() would prevent private home nodes for both cases.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-private-nu=
+ma-nodes-v7-0-1be29f58c80f@gourry.net?part=3D58
 
