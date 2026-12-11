@@ -1,114 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id AE517606A31A
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 00:33:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id AAB8C606A31A
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 01:13:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NAyLD7F0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eV8hmWlB
 Received: by kanga.kvack.org (Postfix)
-	id 224016B09C7; Thu, 10 Dec 2026 19:33:26 -0500 (EST)
+	id A6C5D6B05B0; Thu, 10 Dec 2026 20:13:47 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 1FC5C6B09C9; Thu, 10 Dec 2026 19:33:26 -0500 (EST)
+	id A1CE96B05B1; Thu, 10 Dec 2026 20:13:47 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 111F16B09CA; Thu, 10 Dec 2026 19:33:26 -0500 (EST)
+	id 932636B05B2; Thu, 10 Dec 2026 20:13:47 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id CD0F86B09C7
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 19:33:25 -0500 (EST)
-Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 3BA60A84B3
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 00:33:25 +0000 (UTC)
-X-FDA: 85529828370.01.AF3507F
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 77EBB6B05B0
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 20:13:47 -0500 (EST)
+Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id CFB5FC08E5
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 01:13:46 +0000 (UTC)
+X-FDA: 85529930052.27.1F8DC0F
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf16.hostedemail.com (Postfix) with ESMTP id 9A695180016
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 00:33:23 +0000 (UTC)
+	by imf16.hostedemail.com (Postfix) with ESMTP id A98DD180010
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 01:13:43 +0000 (UTC)
 Authentication-Results: imf16.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=NAyLD7F0;
-	spf=pass (imf16.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=eV8hmWlB;
+	spf=pass (imf16.hostedemail.com: domain of harry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=harry@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796949203;
-	b=nwe612yqx//xX71pLjBOVbbQjqAupjGnuMSXmTputtQtX0g7WYFC4C8Jj3KsjdcM6JPZVi
-	jOPqmhVsM/hqQmJcZgWb39QOCOtwhiBqzM0nwZGZQw3w2hYFn1LGyLWDpMRy51q2pWOXC3
-	40E/4GKLy/oEh3A8MGqXUZc++G/Y/cQ=
+	t=1796951623;
+	b=VzTVdyakKrjhmllfAcKQMndcz1GZ6AsqAQdx55zyOJc7DnJvBTDi51apt1vuqGgPYUHHjE
+	/j0MO6RRJD61GKnHUWuGj7Sf0e+XmwNCL+R17aMvNUdpyKQrD0IfvstL62D7YU+tbC3wXs
+	HiZOzlUgzcPB7C7ZlKlOBVJFwj4139c=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796949203;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1796951623;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=8lr2YRgAqPF5FFPYys32aKJcTyZE+FVs7R4f9ja8Qqs=;
-	b=rd1aYa4WukZNK2JGX2QM63gllk3Bn1LxJP8G5xYoS3Glq3fszy23VeQK//kdXJqB9la7X6
-	KAZGAHltYPZ3YuO5zBwTB6Z9//dQpyK53UnESfixc/vCy3ADNYjYAgy3aHNTu+Wl3UPM2y
-	0OflU0+0ft0yiP1U8n82UuuxKfsMmm4=
+	bh=xn5G/YWnT5X5ocBWoySZO0BDkRql/nWUsF46G3GBCyo=;
+	b=4mwwRfI4IRcvrL9uudsHgzIGHTjgq3z+mkPNoDsW8QegTJCsZjVW1HnE341LRTl7Co0bQ2
+	xEoRLRkXx1ILd4d34VWrWIWzRiikGpol+jbw/cGrMW7X/Aenah4qg+9oMTDolkpwyq4qUO
+	jqDPWQGGJI93XUqunnuoPOuSzClZFZo=
 ARC-Authentication-Results: i=1;
 	imf16.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=NAyLD7F0;
-	spf=pass (imf16.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=eV8hmWlB;
+	spf=pass (imf16.hostedemail.com: domain of harry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=harry@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 0C0A760DF7;
-	Fri, 11 Dec 2026 00:33:23 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E9891F0092B;
-	Fri, 11 Dec 2026 00:33:19 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 1930960E33;
+	Fri, 11 Dec 2026 01:13:43 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5FFE71F0093B;
+	Fri, 11 Dec 2026 01:13:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796949202;
-	bh=8lr2YRgAqPF5FFPYys32aKJcTyZE+FVs7R4f9ja8Qqs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NAyLD7F0pG47aTsSmdiivmzM6FzZVZzTy50nLgRWt4Fz1vWnKCyTu/YFpI2pUKHcn
-	 kF1lXOWU9Qz6DivJ+poHfTX3B+O0GLn1q0wOMTzfD5YbYPz7Ukmm/kt2v3DVHqAk2V
-	 OA0B3i7dSW2vQRmgysOa7RqIC2UEOTQvwRzb4k2iCYMOoIDOkKj9qEqu8maaFq5Zcy
-	 0aiJ/gAsJeoOjVwyg5jp+IZQQS+L/1XcvujoK04K2Oo9FU+SkLih2aafEMIiIRZE3q
-	 P2E1hVdm5Fqzj7jEYb6oKGmYjDNQZorLv5JMfQtf0o+ef4VMdJp4T+6Ex2MReFgYoX
-	 mf4RK9Mv3s3PQ==
-Message-ID: <sashiko-outbox-262254@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 4/4] mm/mseal: add no_mseal_sys_mappings boot
- parameter
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Chris Down" <chris@chrisdown.name>, "Andrew Morton" <akpm@linux-foundation.org>, "Liam
- R. Howlett" <liam@infradead.org>, "Lorenzo Stoakes" <ljs@kernel.org>
-Cc: "Jeff Xu" <jeffxu@google.com>, "David Hildenbrand" <david@kernel.org>, "Vlastimil
- Babka" <vbabka@kernel.org>, "Jann Horn" <jannh@google.com>, "Pedro Falcato" <pfalcato@suse.de>, "Mike
- Rapoport" <rppt@kernel.org>, "Suren Baghdasaryan" <surenb@google.com>, "Michal
- Hocko" <mhocko@suse.com>, "Kees Cook" <kees@kernel.org>, "Andrey Vagin" <avagin@gmail.com>, "Alexander
- Mikhalitsyn" <alexander@mihalicyn.com>, "Shuah Khan" <shuah@kernel.org>, "Oleg
- Nesterov" <oleg@redhat.com>, "Masami Hiramatsu" <mhiramat@kernel.org>, "Peter
- Zijlstra" <peterz@infradead.org>, "Jiri Olsa" <jolsa@kernel.org>, "Thomas
- Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>, "Borislav
- Petkov" <bp@alien8.de>, "Dave Hansen" <dave.hansen@linux.intel.com>, "H.
- Peter Anvin" <hpa@zytor.com>, "Andy Lutomirski" <luto@kernel.org>, "Catalin
- Marinas" <catalin.marinas@arm.com>, "Will Deacon" <will@kernel.org>, "Mark
- Rutland" <mark.rutland@arm.com>, "Huacai Chen" <chenhuacai@kernel.org>, "WANG
- Xuerui" <kernel@xen0n.name>, "Paul Walmsley" <pjw@kernel.org>, "Palmer
- Dabbelt" <palmer@dabbelt.com>, "Albert Ou" <aou@eecs.berkeley.edu>, "Alexandre
- Ghiti" <alex@ghiti.fr>, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
- Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
- Borntraeger" <borntraeger@linux.ibm.com>, "Sven Schnelle" <svens@linux.ibm.com>, "Vincenzo
- Frascino" <vincenzo.frascino@arm.com>, "Paul Moore" <paul@paul-moore.com>, "James
- Morris" <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, "Jonathan
- Corbet" <corbet@lwn.net>, "Randy Dunlap" <rdunlap@infradead.org>, linux-mm@kvack.org, linux-security-module@vger.kernel.org, linux-trace-kernel@vger.kernel.org, x86@kernel.org, linux-s390@vger.kernel.org, kernel-team@meta.com, "Jiri
- Olsa" <olsajiri@gmail.com>
-In-Reply-To: <ac6cca360e06ffbe462ea94e26b8acd32bcef4e1.1796862702.git.chris@chrisdown.name>
-References: <cover.1796862702.git.chris@chrisdown.name>
- <ac6cca360e06ffbe462ea94e26b8acd32bcef4e1.1796862702.git.chris@chrisdown.name>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796951622;
+	bh=xn5G/YWnT5X5ocBWoySZO0BDkRql/nWUsF46G3GBCyo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=eV8hmWlBOFm5n08DFntRdOMjGX/sJogBRir3jjUvyjAmBHDYicMggTSRUG7J2mcbo
+	 EpmhUia501LNyhjzc0VDCntaOxvsyw6FP8Oy8TuKOZeqf8J32mRJDLrxQASbyuoaO0
+	 f8F2kUKoAGAQvYwLERp8M9LNbFMaW2ukYqRt8u0i03prjX/LLHX/wAqOYjL+ivYfPy
+	 Op4Eg27wX0mpO1H3w6orsfpWsIJkInzSUUc8ShdY+LxZa911PbHxdxpwrhLoSdYBR1
+	 kigUcmzjnF+K83Erjrd7DM6W70mV8c7tbBQwTo12ib4Tc33djfBGdqecnM5j7WKO4s
+	 5DtuuVoygPd0A==
+Date: Fri, 11 Dec 2026 01:13:40 +0000
+From: Harry Yoo <harry@kernel.org>
+To: Sang-Heon Jeon <ekffu200098@gmail.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+	Vlastimil Babka <vbabka@kernel.org>, Christoph Lameter <cl@gentwo.org>, 
+	Danilo Krummrich <dakr@kernel.org>, David Rientjes <rientjes@google.com>, Hao Li <hao.li@linux.dev>, 
+	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+	Michal Hocko <mhocko@suse.com>, Roman Gushchin <roman.gushchin@linux.dev>
+Subject: Re: [PATCH RESEND v2 3/4] mm/slub: copy only the requested size in
+ kvrealloc()
+Message-ID: <axtM4l7aYKZ3sLS5@minisforum>
+References: <20261209-slub-calculate-sizes-dead-return-v2-0-cb6b2be5e5db@gmail.com>
+ <20261209-slub-calculate-sizes-dead-return-v2-3-cb6b2be5e5db@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 00:33:19 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209-slub-calculate-sizes-dead-return-v2-3-cb6b2be5e5db@gmail.com>
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: A98DD180010
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 9A695180016
-X-Stat-Signature: 6gesqk1aryfhdnmegmbnpxyzjtfh9std
+X-Stat-Signature: prjmhaencfgcazarzo1975idyyza85eh
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796949203-660895
-X-HE-Meta: U2FsdGVkX1/mHLvZ4K7eQp8x+S9k2gZjTGSckw9t2b8pneQ6GaUrFATWpsYxtnMqULFbqfV10hdnXMXcfnkKs1NtM9KsjdV2nIfgfy0rWZFBx8EqwX6kMxtMdB/NP4HjwEq3JqmTel1O6y3CFro5KdprTkAfXhjmj2tOJBY0rFQFJdJNh8ONyy/rgokvZMXFh+yPy/uKCcTBxfndmGCwkekIOpMI0Vl3JJZZ1MF4sm9oXD9zMZ3elrIc3ti81XLQiMRUlkmoe51PNeiEIUXQiQKCdtDCoWZcnUTqvTM+HqwbU001tP6jfeqz7TMu3iJDtVezK6ubBtegxTvtiG6u7R0s33bdr6xzJpkD+YgFk7UGVhkZzrXcGpUAx0/j5q8skq5zjptIqQ0xBTcqyb9Qv9V6dEvyvPMG4UQk7c98eamZbmKNh28fTzS3AF4IkUlHplFqcTJG145S/hJNzK8KjutkwNHr9Cg5R31eU0rAXEZeMM6Oy8a94/GxKD1YuzCxBeSrlZvaOfaGTBO+7SqDgDPmyEUIG+9DFAe1Jrg5AIHUopmL1spBGkkR/1XdfICor/VHBcyvINDmyeq9JayU7nbnULIiXrd+1Scv+dg0dG2EI1er13p4MJ7XZ40uymzYRplfd82/ll5UZ/E9kzob6+WZMrNn/+EH2T9by5FMccXNaOne8SZmskuFRFlZSKIh/qyRzGCEAJPZkGQtkB9o3qZ3xdilDUuRAKxBZKgnBfR3PERoQC6HinRZ+juSQTW4eclE4oZVYCI6rxRkDBSV2KFk69YrxuGXkY1enS8IC7kWnBaCoJwTpAlmZcXXp2V7HG07/jDwoFHS0IscZKCNF7ggKMTTtfs8uKs97e/n1SXxfghrNJrcBDnYKh3aRZiYqeiqubzMsjbFKcqdJlJ618cw2SdseVaavL5CX3jfyE9NW7L0AsfS2PM5uQIiqulc8ePr8rFIjtwMmriAWCb
- SNmtEFbb
- pinoQzoE1Z4N1giPw7HpOXET37A45D2DxHDVc1uDAq9KEkxnS3xKAwNApg6Cvo9Va7Kkfdf2+K9RaamyPbAizz7rl62eCXPIzU1rDJcOK2xDPoRxfZNOjq1Hcx7+jKvP0QU47NHiyI/x1VIM2kJQsgE4cEYkhG7L8l7Asf854dYm2N8FKZZHMCURifelROxycQS95XhDv/UmmsLKYT9/g9xl1QY/xuy1Wl02n2mwFYcmGSNCRvx/tYmh1436FFvdFzqFd7OxHu8HPuOe+MNMui0w6JbIdWepxfUYZHxeN0XOCyK2aLPL/y0r8WVxSh5E6cyuOoWf5WjE01xo7NbK1yivTY65MIWR2sIQ8OAKb6Jl3xnN7WMzZPj8/h17fDgT121+yNo/fzsYM7+od+Gkz9wZ637Y/HjgjD4/EKeA76SK7/z8ViA/SfeY2wRSh/c8VxVb4V+uKjzCXzWtNgtkk/4dfK/EmaMfTigMMTJO0nlxXfMrQ9FP4qMLbhatBNjE+eSB8QUY2i288BWmJUGOAaIp+CPYD+Vb6pB8cDjYGgNqgxf0Ums4EpFFItzoupEflD5H7QoqlC/koyT7lxskJC/Jl/I/v8cy/b/PyTP41TfeTKu+WFb73cKIBfgZ5HjrLtR1WvYOj3GdiIhWdsaWMRYJWm2fIIfnvg+g5eQ8wjqoPDXUeLI52PsZRRuuVGogKyg7tLsOKOa52tg8tmmu52sQZtXCslt+fwXeHZgRh2xMP7GrjMsDEcLN8fPis6mn9J5mway0Qe0SEIT/mndCO0jJUjsPySDahe1Z8kzaAFTtoRcCRqJ1JEO94j5aJs5WuGvDjd+ij+9fdfcWk4e90AvEnclqjpxZ5TBkKmRpk4ud4w2+l9Jc0zsm81A==
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796951623-989517
+X-HE-Meta: U2FsdGVkX18WX6bbei7Kj31hM75E+Ls0Ovoxo6/WTv3KFtxJ9gQmDpeQO6AY6X1Hglk+3xhYraJtEUjj1HotnKJGOYO3KVJK5WbrX7+gGTvPclh/vSo+Fc2tcHnEJiYgJfQug+Q5oaITU/EADZo1eQshbkTujyM/KZPZ3jOO+aMN16sV66TzMmZ5lf7EnaTSmrBGxudgXmK/2FDMCjTf09DG54coUdcQ3fiDMs4H035nv9VNVfkYOPiGS5dpbrsCuq9ce6tioInrZ82tHQuJiZx3rJr3vVETaL0J7qtAq9LjDW+ZdY9H/ZJ6YVfb5aRutz3eOiqWh6wXsUfd4ha6CoMmGpIB1e1eFk4IABZ5YG1m14OrZMmJWm+2wdzPc09ymwv09q1/YOjR1vNRcl7PnyTL2Txoe9b0jzMxWPP5/cyjCzxyT4r2LrgdA9CUs3jfsBXS3J8O9jyxzkQsHyHNX0abXR2+4jRgOxh7ajSzEbVwgHdLu0og6u76U22FsJ99RMzNYo8ke6RnY5yd/DR4v9kB6jxcJN4lKkrU3EMWsIG5VXJVGwgffPS1wkE9exoZMrfBIpWxGq7rwF8VFiiTq9+wEI5QGHQ7EI/EggKAc6Jms9vVewviiTkYumOZKa6vHjK2cH5tcNVwBFankyTxS9DzPh/S7BogLcGcseHyD/jKtdgRkZ1PmPx6iu6Bq/xZvXu8/X5G2XfghZN0zrsMx0sd37KQjV+vmulLx0/Tf4uO2+op22aBqZSS1Y+8Cl88gxHk3a+ZJ5AmAOhdhRgfB3RSyYokBjIhF3qsGYFhvLTjcoz6ujiOtugqAe3fWglRJs0HSVLu+vzagFaNxE7f7f5KFzhaNm6et1S4maXeARorLdEQqDSLUvAWJ1PvzJAq3CFppJiK8aks1dcWKh6uffqLLWs1Xk506G9o42AeJAZ8IHTKscjEYfnq62DrErK3cCcD0JpCz4NKVkNGTjy
+ inNhtux9
+ cFpjGlqUigtQEDnoCss6G4niJAtUv0eagx46/MmKpzp2MpjNaqgUS5wNKhMd5Lsp2lC4oYvTKh43k72LiokKQcyDbn050EYF36JXo7H419vXCWqY9K1FSePREP7GhsO4p0hwcLD31a3DH7CtKVsNX2GTQqCPs1AXsJaEGv8iGNtoO1afbbkdV7nmTd/eCDTL9j/76nbgXzmPIt3sEyZvxXjBSMo/p5AqFSMl9J//7twR0vDa8T7ALnpfqkkx3l6gfS4BEHjPvaVGcY7cgGvW4pCf2HE3s747N9LzmcLbOWUgwWUk2j5GyC+hDLO9R4kmY5x6Yu6MEzrmuL4lxBMtBcM7aTPmuh8fBFYI42axX2Lx1xws+/W70Pr3tSw2FblqYdJGeajE6OZAOvNjAqaC2emGaJlgd4aSE2g3NRvYr8+ymde1izc2hCCulTvKWpovdHqDrQGIeFFMUBs2dt1rQcicnQMIOFdzbM4ejwLNGc6qjCqL0RWtqdcWaAqMOjRl4/if2y6i+VTqN7pc=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -117,43 +98,39 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] mm: config MSEAL_SYSTEM_MAPPINGS not moved to mm/Kconfig as
-  requested
---
+On Wed, Dec 09, 2026 at 01:58:10AM +0900, Sang-Heon Jeon wrote:
+> If SLAB_STORE_USER is enabled, the requested size is tracked and
+> kzalloc() zeroes only the requested size.
+> 
+> But if kvrealloc() falls back to kvmalloc(), it copies the bytes beyond
+> the requested size up to ksize(p), which might be non-zero even if
+> __GFP_ZERO is set.
+> 
+> So factor out realloc_orig_size() from __do_krealloc() and use it in
+> kvrealloc(). Since realloc_orig_size() returns the size of big kmalloc
+> objects, remove the zero handling of orig_size as well.
+> 
+> Fixes: 590b9d576cae ("mm: kvmalloc: align kvrealloc() with krealloc()")
+> Suggested-by: Harry Yoo <harry@kernel.org>
+> Signed-off-by: Sang-Heon Jeon <ekffu200098@gmail.com>
+> ---
 
-commit 2a2cff167022c4cdb16d140223d77ee42eac70f3
-Author: Chris Down <chris@chrisdown.name>
+We should probably pick this up as part of PR for 7.5-rc1.
+(unlike other patches that are less urgent).
 
-mm/mseal: add no_mseal_sys_mappings boot parameter
+Hmm, apparently my suggestion led to quite an intrusive patch to be
+backported :) Sorry.
 
-This commit adds the no_mseal_sys_mappings early boot parameter to disable
-sealing of system mappings at boot time when CONFIG_MSEAL_SYSTEM_MAPPINGS
-is enabled, and drops the !CHECKPOINT_RESTORE Kconfig dependency.
+v1 looks more appropriate for backporting.
 
-Link: https://docs.rs/reverie-core/latest/reverie/vdso/index.html [0]
+I need more thoughts on how to refactor this and improve readability,
+but let's fix the bug first.
 
-> diff --git a/security/Kconfig b/security/Kconfig
-> index a773985726a39..3af1b94665fbb 100644
-> --- a/security/Kconfig
-> +++ b/security/Kconfig
-> @@ -53,7 +53,6 @@ config MSEAL_SYSTEM_MAPPINGS
->  	bool "mseal system mappings"
->  	depends on 64BIT
->  	depends on ARCH_SUPPORTS_MSEAL_SYSTEM_MAPPINGS
-> -	depends on !CHECKPOINT_RESTORE
+I'll review v1 of this and either pick it up or adjust :)
 
-[Severity: Low]
-As reported by Lorenzo Stoakes (ARM) on v1 [1], should config
-MSEAL_SYSTEM_MAPPINGS be moved out of security/Kconfig and into mm/Kconfig?
-Leaving it under security/ routes future changes to this option, such as
-altering its dependencies or default value, to the security subsystem
-maintainers instead of the memory management maintainers.
+Thank you and sorry for the noise!
 
-[1] https://lore.kernel.org/r/auCxjbvY3qPv1sV6@gremlin
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796862702.gi=
-t.chris@chrisdown.name?part=3D4
+-- 
+Cheers,
+Harry / Hyeonggon
 
