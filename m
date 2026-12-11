@@ -1,65 +1,65 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C17FE606A686
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 16:40:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id F12E6606A6B5
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 16:40:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PZOQPuSV
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bzRNuoBR
 Received: by kanga.kvack.org (Postfix)
-	id 9200D6B0612; Fri, 11 Dec 2026 11:40:04 -0500 (EST)
+	id EC44D6B0613; Fri, 11 Dec 2026 11:40:04 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 8F7A56B0613; Fri, 11 Dec 2026 11:40:04 -0500 (EST)
+	id E757D6B0616; Fri, 11 Dec 2026 11:40:04 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 833C86B0614; Fri, 11 Dec 2026 11:40:04 -0500 (EST)
+	id DB6DA6B0613; Fri, 11 Dec 2026 11:40:04 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 61FAF6B0612
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id B74E06B0613
 	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 11:40:04 -0500 (EST)
-Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id E7A92A0B35
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 16:40:03 +0000 (UTC)
-X-FDA: 85532264286.29.9D0745B
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf05.hostedemail.com (Postfix) with ESMTP id 48EBC10000B
+Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 3BDF6160AC2
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 16:40:04 +0000 (UTC)
+X-FDA: 85532264328.22.686DD0E
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf24.hostedemail.com (Postfix) with ESMTP id 9B0F0180017
 	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 16:40:02 +0000 (UTC)
-Authentication-Results: imf05.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=PZOQPuSV;
-	spf=pass (imf05.hostedemail.com: domain of yosry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=yosry@kernel.org;
+Authentication-Results: imf24.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=bzRNuoBR;
+	spf=pass (imf24.hostedemail.com: domain of yosry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=yosry@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
 	t=1797007202;
-	b=FLwFPpImuHXgBvthf3ibFRr0OOiWQcXQeB5XKHMMyUSxp6pCTeUKDYYy7Zx7RfsGOlvMOd
-	OWPsBh38o3lFjPCeO0P0Iobc1ePfJuhPBGx272wcP+H/yQeKxPo6+2RBDFXIjfFsgnlI+b
-	3VRk1dbP1gI3e0A542lDWXhj62Q6Wmc=
+	b=rsueNOmm2YyEDcDaD+kAC64WttWGnBtmVfYv/hltsVUN912PIYrt+I1bM1ADeQwaEfk/5T
+	O1DCgp1Er0KQ4T7uhIHO3N3/CEgdVP3un0n/Vvasul9uwNqG85tlUP+HrevZXbDT3MxH6x
+	ORFqXZP5PuxHRqo0L6p24zQZa7dKqJI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
 	s=arc-20220608; t=1797007202;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=Qa/yEN/0nMzEzJCTw3tr+jjx1gqCIedah+GgGCQgjXM=;
-	b=lNtXbAKH5R5nz6yctgaawIWMSIC7umqMLaHdUHiMi4k3s4AxPV6/BBPuUVo7CVUOuab5le
-	xU1yvdW4Ffv/YLl4edLaQyxOzuV4o0/BE+3TOPOR3MJqZ2wIOWFvFRjfhNQ6kNGne1Vk4q
-	JhIJY8zfzlSS4dr866CjDzvBGjM4M2U=
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=ztyTQ/Vdmu5ATYOiSA7Z3wgxcBet9RtVZuGu5WPToZg=;
+	b=Wh73XeGC0FSyn0sat7ALI3ScEZsbTYeCQwZn2F0lPwIqUy2hL0u1+3CBnaehEh04IrWzkS
+	8hT6k7/oSGjB+HcISx50MnShkbcWtxPpa+0D95wfCfbbRPmxARrpZqdEWgiFmo7pSYPc3m
+	qYcbSQu67oWvkxhphnzkob9H4WLJY8o=
 ARC-Authentication-Results: i=1;
-	imf05.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=PZOQPuSV;
-	spf=pass (imf05.hostedemail.com: domain of yosry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=yosry@kernel.org;
+	imf24.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=bzRNuoBR;
+	spf=pass (imf24.hostedemail.com: domain of yosry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=yosry@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 5D8E94183D;
+	by tor.source.kernel.org (Postfix) with ESMTP id 2C46462E00;
+	Fri, 11 Dec 2026 16:40:02 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 680901F01563;
 	Fri, 11 Dec 2026 16:40:01 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C26EE1F01562;
-	Fri, 11 Dec 2026 16:40:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797007201;
-	bh=Qa/yEN/0nMzEzJCTw3tr+jjx1gqCIedah+GgGCQgjXM=;
-	h=From:To:Cc:Subject:Date;
-	b=PZOQPuSVt65Sb+fOsSEuty2pLCBtiCiM9IMUVx1TrJUnb93epB1si3I5OQ/HmCtoX
-	 nGeFRW+MWB56oF4g/2R1ox6s5Rxk8NM9XnQ9t3Rbc+wY8818bUgHYbH8rzWNK623Ra
-	 uE9bSnOUmeD65q6Vc2rTKWlICklDiVjFPDfeA/55SaGTbARispuXK9qwO9SbPykYAN
-	 OOnKs8IKYTXdYVriCQxi28tFrbmDtJldiugeOUp2gDrqzkROIL5tPptwQTrVPAgzEg
-	 Mnz3PnW1DvehOE6cr0NrRp4HVcAF5/BfkbzqNpaPLVZR+bdVA2eh4ZcGsvO3mjBPwT
-	 BWxq/qS92zJHw==
+	bh=ztyTQ/Vdmu5ATYOiSA7Z3wgxcBet9RtVZuGu5WPToZg=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=bzRNuoBR08vN7A1ax7ehv5WOMR/q5At5k7F5QBfoBtjlXTCwX6hVDWKrLLv1vBtuR
+	 zMnH/LnU0bhXiZG3vozvPnYeN9JNwZAv4C2paca/7/jyXvroVBpYcGbllvlCdxvaLj
+	 v+iix/8TxsAIWbchOa2IZg6qRekI+3hk3+YwFWtVXW239k+520Dd+ca1sTzw7GnGJX
+	 9BPHTdyG7ViXSiSH+alWz1o6Xrf0nv+jPHPyC/jqqmGpZP01No7SW6oDbUOnDD2FBg
+	 spNXQaZaoLwNcLrzC6sihADIGfPMONFi5Qyvv62ILUUcA6cIsyErBxqkcsqRIgH5zA
+	 19csNarbT2ERQ==
 From: Yosry Ahmed <yosry@kernel.org>
 To: Andrew Morton <akpm@linux-foundation.org>
 Cc: Johannes Weiner <hannes@cmpxchg.org>,
@@ -73,25 +73,27 @@ Cc: Johannes Weiner <hannes@cmpxchg.org>,
 	linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org,
 	Yosry Ahmed <yosry@kernel.org>
-Subject: [RFC PATCH 00/10] mm: zswap: batch entry freeing
-Date: Fri, 11 Dec 2026 16:39:44 +0000
-Message-ID: <20261211163954.2782889-1-yosry@kernel.org>
+Subject: [RFC PATCH 01/10] mm: zswap: support basic batched entry freeing
+Date: Fri, 11 Dec 2026 16:39:45 +0000
+Message-ID: <20261211163954.2782889-2-yosry@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261211163954.2782889-1-yosry@kernel.org>
+References: <20261211163954.2782889-1-yosry@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: n87abh3ofgmcpk78mdtxwzhjjc1asmwk
 X-Rspam-User:
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 9B0F0180017
+X-Stat-Signature: prejowp3yonrrcmwooo3nhar9qegng16
 X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 48EBC10000B
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1797007202-115888
-X-HE-Meta: U2FsdGVkX1+GPsW+lqIP/NddJcNTN6qzJYpcR0VS5Eg8oaGqFC14u7OK6yA3EdSiWjzDsolfgQS8Wz2IDbxjn2MlGO2q60A+aSfk9UMozCEl1/fquF7jT9E1Oo+kmxnJC2y2txnDwkPnRJlHIybSSAiNedQA/uK7wosg8U/RlgvegDcFf31rqLfMS8rgSMsd1mFNVnHmmBR9Da7sIoVn9kCAsoKHew4aTa/kLmNjjCDDyUhnqV3pr4zG69ABRlSCANcMf9RtUtEKge0XU/D71ehwRncTjdA31XYOLD47nUklzJSWuEXIa7xkF8m3nGfIghnpnJHZZJGA55KZ+ATYGSXR2CSW8MrolknHPLIZ81Ng8IDoSSm7iz2h/Foi8VkAOeU+iizhDzzfoZ81hHjhbd5JUVDbAq4ZTkG851h71dZWb4Dnf0TL3RJTXKEgPjeptstoA4pWGAjXjfnW3JCQKIZ59RFsL50T+lSOut51Cr1qo9eKx/xlmEG57LJ3hrPH3jY0ZUmKCRMVxeZZAO7K3X8jMFX6TQJ3RuE2AEo7M3vW4Qqj0cBPCI4UKVKX04DqQLd+jEN0tiPSsS8PZTsJnz5o02dmdVhmjrTwK6CVj26jtlNJGVTAXLgTiMjkxmd7uD5mXd1VV+JVYJTaCDpXKZQi01OxQD9c1eyqlV3rvzBIe/0zra8xm6aqVpywqBJ+ldqazbrteMFzdbCHWBJDKERJGGQmjcBUUIWTFX1GoDdqPYPMDkAhHR7FgZ1QZpsCDT3KMFkiif6z8hjUF6hXKclxVqTEaM35c8AHbji5ECp/pt/FGRj0/BNDOiZ/mmbrrKN/qL2yCWPNjv7K8TvyTxFRfo2wv2BWnON7efm/JE8eOdaQHyM9/7Dqx7ua+yHd9aOy6AmuZE6h4Zdelh+yFoopudKZRzblTYEysWPh+I/QsZPNPEGXDuZws+qXzoZZHsRkWyrAnV4lcrmhkYU
- rFk1Wqmh
- BDvhnnpJJMa5Xhly3wuRVE1mS9ZU71RL82qBklHEoHYLwT5zXu+9h/WN7Nberi1Qt4OOdHSPsX3xH2InKpw14U0HMr4If3yM3+Aypt55Zx2nFLBggHTTSelFyeJs5qEkCqvQZdxdw/QS6jO+VSveeurb1cyZp9hr30as03QSbXdQ7xBBVK4NNmP5fh7USfMJBQ6YiMHRJ+mYOrFxWVAitsgSzGunytZPlUn0BBZuds1hymYfuGkeC3BjtNMWf5/v7+EeAn6qmy2+j15gC9NSM0h9QXvFs8eXc9t0NrE1z3LuTOmlqb/6anB2De7ZC/y3BrLxKGHIp9dz0WBHVNxQYRnLfdbwfQWS9vAkNUpZrsFlKpLaQd7cmQz1SrXO00gUbK7xfR6N2IZNRIDUzN0BmDOG0ZRkv4kYBxzbt9YEzj7a2eQLI9/sb9GFvw6DJEt1QClzPDxuRd+Z5hCL+KIwFlGl1K10A0jRgWGC4ZE21BTnDJ+xyLljPBIlND2ARMnYTk7XZ
+X-HE-Tag: 1797007202-679710
+X-HE-Meta: U2FsdGVkX1/Ij7dx+YRrgRezgUlnz8XDYyrzqSfSXDxvJ+jsRBoXHNrZ5SN2bUAlAKLExv8Qiw5GRD+fRrb1OlDQ9wLnVdZ2Jlxkl50R35FA/sO5bNbz6Nbkqmuub7adFvJGH+oH/36MZAfkd6dvY7q76k1Ux8pMTBccEnupV3GgcN8WE1BxO83S/NNxrAVMWBms2HyPdwPzLg641FnOloyXPI9QXsfAl+8i/YlFWfoNVtihU2DA6DdebJscYO7SbuWCeITRX3F5TAXbL8pWrrJa9/mPw+YBsfx8nPHzMatSuQLfpQBaYm2yfshKTakh+t0PTFs7rlhnQattcnZkqUoHyTUueqt3MF9YboRigaG193Oq2fzOr+f1w9RLORFa9zdZmxI1DpPSignWb33nGagnuNbKder+YOLTXZmhkpPax6INSCel2jRG6EnkT0xabxY2bxhmhoAFfV4kC0rCPqAia56VBVXdKB/nR+x0c3PAkYKVIa46Vi159yA0XOWv/kFw/fzN6EJtN8ulWYzO/DHZhHkTfSEQDOgRmXp61bYypfvl5R4rnKT7Si5lQlmwTSu4xSagoR2/yAd909FCYLTR5e8mgLNXoqnMPaFfqPGa9PY29L166xhNOe11HbJp3wf1hzjGqjgaAUtEvwvmCXEVmBIosUJJlPFKXnHcZY/KTF4RjMSYPwyxSTuOmy521TsBg9Bi76wPRjwFIW8OladMAChyenXGFJWBUmOGh9NOA76rs6O49O1NXclLwTN4A0ecsulIMERfI5eOqngJJNx/+BbwzmZH9m2dP3qIBgvsbQssldV6am2qgsW6IlqvlMsaXrlPgCKDB9cG/653hJCX540WJeojJYQEZPMX7Aum8U7ZOFTv5Omd/KRmGSydrWDKmbuwhcyJv8EHf3lpEpRjRfuj20SE3bOvEfiX5w1u9qkcR7RjXpg7/Ekmlkwt/FUeAM0Kms2P9df5+/F
+ a/Gdh4qI
+ o94fC4kasaoxIFJI3gcH4X7Fbov0jndq10jV1lpm8BZHx9ExwMe8H0qC5ApRcWsQoTuJhXcQEAl+rZ6G8qBhsXyizffopokBnIt9+oH1e0VBaMXcWr3eXZqMnvpvvd4zgZM3WZEAMpJ3GJZRud7BngsK8DIwqN1d7yppTirRI37kg2pKCblzG1bJpDN6Np/lldD2YzZUUezgsQmzFNrAOnI3V3R+RrByu/i2b2SUciO4ehec1HKYx3jzNUw29c+eY3kpY2upPx1ByQIAlOmw9Ufhq+8iTKvmL2ws/Z6Od8MOgPYKjxbz0JLdLo6EP4JHYr37KivrqjwOtshBZBH/dIf+r4vBYE96miV8/vXIFMKTo2sklYINhf+NjSMcWu5TsFjeO0mKs/8lobbBfsTzk0vYsq22yq4ECv+hWmLeEAsf0Fpeo2gn0R5CEqR1JZlXJ/mAMQHr5mHGzLp1wvmMnbWtTCzjjJzxE+0gMavomvAugMpKPucydLfrarA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -100,68 +102,126 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This RFC series speeds up freeing of zswap entries by batching multiple
-operations, both on the zswap side and the zsmalloc side. On the zswap
-side, the biggest gain comes from batching the LRU deletion. On the
-zsmalloc side, it mostly comes from batching the class locking.
+Add __zswap_entry_free() to free an array of entries belonging to the
+same zswap_pool, batching pool percpu_ref puts via percpu_ref_put_many()
+and atomic updates to zswap_stored_pages and
+zswap_stored_incompressible_pages.
 
-The first 3 patches can be split out and sent separately, but I wanted
-to give the full picture first. This interacts with Hongfeng's series
-[1] on the zram side. They both introduce zsmalloc free batching in
-slightly different ways and build different optimizations on top.
+Accept an array of struct zs_handle pointers, not struct zswap_entry
+pointers, as it will be reused later for zsmalloc batched freeing.
+Preserve the existing !pool handling of unlinking entries from the LRU
+and leaking them.
 
-Numbers for each optimization are in the relevant changelog, but here
-are some summarized end-to-end numbers. Measured on a 48-vCPU Sapphire
-Rapids VM (2 MiB THP, zstd):
+Express zswap_entry_free() in terms of __zswap_entry_free(). Since
+zswap_entry_free() is currently the only caller and passes a single
+entry, no batching takes place yet.
 
-- 16-class munmap microbenchmark [2] (48 procs x 256 MiB), plus a
-  modified variant placing each process in a separate memcg:
-  - shared memcg:
-    - wall time: -79.6% (1427.1 -> 291.5 ms)
-    - sys time: -80.4% (66.01 -> 12.94 s)
-  - per-process memcgs:
-    - wall time: -60.7% (354.8 -> 139.5 ms)
-    - sys time: -64.3% (15.74 -> 5.62 s)
+No functional change intended.
 
-- vm-scalability usemem with the Silesia corpus [3] (shared memcg):
-  - free time: -82.4% (7.51 -> 1.32 s)
-  - sys time: -27.4% (652.3 -> 473.4 s)
-  - wall time: -17.7% (34.76 -> 28.61 s)
+Signed-off-by: Yosry Ahmed <yosry@kernel.org>
+---
+ mm/zswap.c | 65 +++++++++++++++++++++++++++++++++++++++++-------------
+ 1 file changed, 50 insertions(+), 15 deletions(-)
 
-- 30-process vm-scalability usemem [4] (10 GiB/proc, shared memcg):
-  - free time: -88.4% (23.63 -> 2.73 s)
-  - sys time: -36.2% (1742.5 -> 1111.6 s)
-  - wall time: -29.4% (71.99 -> 50.85 s)
-
-No regressions were observed on 4 KiB munmap or kernel build (kcbench)
-workloads. Usemem throughput remains unchanged as it only measures the
-write time.
-
-Any feedback and/or testing is greatly appreciated.
-
-[1] https://lore.kernel.org/linux-mm/20261211072047.1868714-1-chenhongfeng0212@gmail.com/
-[2] https://lore.kernel.org/linux-mm/20261016120927.3191690-1-hongfengchen@xiaomi.com/
-[3] https://lore.kernel.org/linux-mm/CACpmpofN-JfCgJtW9D0wNu0_pL1pRWGfNphUQnE9Bse-P5tHpQ@mail.gmail.com/
-[4] https://git.kernel.org/pub/scm/linux/kernel/git/wfg/vm-scalability.git
-
-Yosry Ahmed (10):
-  mm: zswap: support basic batched entry freeing
-  mm: zswap: batch entry freeing on invalidation
-  mm: zswap: batch LRU deletion when freeing entries
-  mm: zsmalloc: avoid nesting class->lock under pool->lock
-  mm: zsmalloc: unify size class lookup helpers
-  mm: zsmalloc: factor out locked object resolution helper
-  mm: zsmalloc: factor out locked object freeing helper
-  mm: zsmalloc: support batched object freeing
-  mm: zsmalloc: batch size class locking when freeing
-  mm: zswap: batch zsmalloc frees when freeing entries
-
- drivers/block/zram/zram_drv.c |   6 +-
- include/linux/zsmalloc.h      |   2 +-
- mm/zsmalloc.c                 | 245 ++++++++++++++++++++++++++++------
- mm/zswap.c                    | 160 ++++++++++++++++++----
- 4 files changed, 339 insertions(+), 74 deletions(-)
-
+diff --git a/mm/zswap.c b/mm/zswap.c
+index 811e240d71c8e..18d159be92c5e 100644
+--- a/mm/zswap.c
++++ b/mm/zswap.c
+@@ -231,6 +231,12 @@ static struct zswap_pool *zswap_entry_pool(struct zswap_entry *entry)
+ 	return xa_load(&zswap_pools, entry->pool_idx);
+ }
+ 
++static inline struct zswap_entry *
++zswap_entry_from_handle(struct zs_handle *handle)
++{
++	return container_of(handle, struct zswap_entry, handle);
++}
++
+ static struct xarray *zswap_trees[MAX_SWAPFILES];
+ static unsigned int nr_zswap_trees[MAX_SWAPFILES];
+ 
+@@ -469,9 +475,14 @@ static void zswap_pool_get(struct zswap_pool *pool)
+ 	percpu_ref_get(&pool->ref);
+ }
+ 
++static void zswap_pool_put_many(struct zswap_pool *pool, unsigned long nr)
++{
++	percpu_ref_put_many(&pool->ref, nr);
++}
++
+ static void zswap_pool_put(struct zswap_pool *pool)
+ {
+-	percpu_ref_put(&pool->ref);
++	zswap_pool_put_many(pool, 1);
+ }
+ 
+ static struct zswap_pool *__zswap_pool_current(void)
+@@ -780,27 +791,51 @@ static void zswap_entry_cache_free(struct zswap_entry *entry)
+ }
+ 
+ /*
+- * Carries out the common pattern of freeing an entry's zsmalloc allocation,
+- * freeing the entry itself, and decrementing the number of stored pages.
++ * Carries out the common pattern of freeing entries' zsmalloc allocations,
++ * freeing the entries themselves, and decrementing the number of stored pages.
++ * All entries in @handles must belong to @pool.
+  */
+-static void zswap_entry_free(struct zswap_entry *entry)
++static void __zswap_entry_free(struct zswap_pool *pool,
++			       struct zs_handle **handles, unsigned int nr)
+ {
+-	struct zswap_pool *pool = zswap_entry_pool(entry);
++	struct zswap_entry *entry;
++	unsigned long nr_incomp = 0;
++	unsigned int i;
+ 
+-	zswap_lru_del(entry);
++	for (i = 0; i < nr; i++)
++		zswap_lru_del(zswap_entry_from_handle(handles[i]));
++
++	/*
++	 * Entries are unlinked from LRU, but leaked: zsmalloc may still
++	 * reference entry->handle.
++	 */
+ 	if (WARN_ON_ONCE(!pool))
+ 		return;
+ 
+-	zs_free(pool->zs_pool, &entry->handle);
+-	zswap_pool_put(pool);
+-	if (entry->objcg) {
+-		obj_cgroup_uncharge_zswap(entry->objcg, entry->length);
+-		obj_cgroup_put(entry->objcg);
++	for (i = 0; i < nr; i++) {
++		entry = zswap_entry_from_handle(handles[i]);
++
++		zs_free(pool->zs_pool, handles[i]);
++		if (entry->objcg) {
++			obj_cgroup_uncharge_zswap(entry->objcg, entry->length);
++			obj_cgroup_put(entry->objcg);
++		}
++		if (entry->length == PAGE_SIZE)
++			nr_incomp++;
++		zswap_entry_cache_free(entry);
+ 	}
+-	if (entry->length == PAGE_SIZE)
+-		atomic_long_dec(&zswap_stored_incompressible_pages);
+-	zswap_entry_cache_free(entry);
+-	atomic_long_dec(&zswap_stored_pages);
++
++	zswap_pool_put_many(pool, nr);
++	if (nr_incomp)
++		atomic_long_sub(nr_incomp, &zswap_stored_incompressible_pages);
++	atomic_long_sub(nr, &zswap_stored_pages);
++}
++
++static void zswap_entry_free(struct zswap_entry *entry)
++{
++	struct zs_handle *handle = &entry->handle;
++
++	__zswap_entry_free(zswap_entry_pool(entry), &handle, 1);
+ }
+ 
+ /*********************************
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
