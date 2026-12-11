@@ -1,94 +1,104 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E176F606A325
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 16:02:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 87F02606A31D
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 16:04:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c8jbL9CW
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MEESLDzu
 Received: by kanga.kvack.org (Postfix)
-	id 08C236B05D7; Fri, 11 Dec 2026 11:02:40 -0500 (EST)
+	id 942E36B05DA; Fri, 11 Dec 2026 11:04:27 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 065AC6B05D9; Fri, 11 Dec 2026 11:02:40 -0500 (EST)
+	id 91AD06B05DB; Fri, 11 Dec 2026 11:04:27 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id EE46D6B05DA; Fri, 11 Dec 2026 11:02:39 -0500 (EST)
+	id 857A86B05DC; Fri, 11 Dec 2026 11:04:27 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 86E606B05D7
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 11:02:39 -0500 (EST)
+	by kanga.kvack.org (Postfix) with ESMTP id 5B44E6B05DA
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 11:04:27 -0500 (EST)
 Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 16940C0AAC
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 16:02:39 +0000 (UTC)
-X-FDA: 85532170038.30.1A51497
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf31.hostedemail.com (Postfix) with ESMTP id 400D620010
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 16:02:37 +0000 (UTC)
-Authentication-Results: imf31.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=c8jbL9CW;
-	spf=pass (imf31.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id E9E1FC0A9C
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 16:04:25 +0000 (UTC)
+X-FDA: 85532174490.30.1D3EAD1
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	by imf24.hostedemail.com (Postfix) with ESMTP id DB6BA180010
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 16:04:23 +0000 (UTC)
+Authentication-Results: imf24.hostedemail.com;
+	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b=MEESLDzu;
+	dmarc=pass (policy=none) header.from=infradead.org;
+	spf=pass (imf24.hostedemail.com: domain of BATV+929c23150a642d01eefd+8510+infradead.org+hch@bombadil.srs.infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=BATV+929c23150a642d01eefd+8510+infradead.org+hch@bombadil.srs.infradead.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797004957;
-	b=10QNl+fmaR9OsKz2P+xqmtBL+1cpW3AzTlY7upeoV/jY45gRbLy1jMgcO7HWKOLqGPDuDh
-	FkwCPSqrfJGnOHrunynY+ylY1OwWiX44olcleIx1wwJ+ec05nvi6nkdhQDjYAb6SpYWnkL
-	OIpw52yFDKFk29RE5FclIU1zv53Ys80=
+	t=1797005064;
+	b=jokxfN/c7fodtNef8/4TCH9OK+jk2EAqnx7VhqUae5kKNlwYU7jKMtjxAQPgKy4+FOTgng
+	5SDDz5+wXQ0147u9em6SkFJYksx9T8s2E+z4BngtNx+PXChCcCONHFLejdISf4+MCStU5a
+	SWQRaLosEWCNGIj+NpX8ON4samgbnYI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797004957;
+	s=arc-20220608; t=1797005064;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=j7VoiRCww11DKaHfxQMPrV3Fj7SkDNdX33myc1AHndE=;
-	b=mZb6RTuP7JJY2Biy7UR17IqepdnhC7tnKqf0sPNN75y1d3dgaR88a0LhpWbljdf5x9063M
-	aSrFN2K8n+4uXmiWyFDoyuPGocdUSMJ6txCxfSrXk2PTW6jNcp8V7AaTpvWjEUxtbttEEW
-	t44WhPbG/reMi2fMboSDB7gLk/hfyyg=
+	bh=EFuHLE2f/ph70AD/RUFE5uQDAUUXrwxWptM5rMk9oWg=;
+	b=j0E1oS/rKToIGFjkihYa8L14hr/7PFC6IxWu/TMb1jbDtLWt/VdH7JPMALmcKnzLYDbSlD
+	Fk+wJVupf/EIhjiEMU13hOL3EFJxYgHbQlT5pxg+bqmsJ1NfgWK84g+BYLX0yIxTLSlq7Y
+	r242zAoNVcey+W5PP0HNfl2MvB3HLBs=
 ARC-Authentication-Results: i=1;
-	imf31.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=c8jbL9CW;
-	spf=pass (imf31.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 6AEF6413B9;
-	Fri, 11 Dec 2026 16:02:36 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 161FB1F01564;
-	Fri, 11 Dec 2026 16:02:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797004956;
-	bh=j7VoiRCww11DKaHfxQMPrV3Fj7SkDNdX33myc1AHndE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=c8jbL9CW+u0Nw9ExMP6ODKIyizZ9AKK4/95ayHjxjhJ7ubFz+EctZSbeA6KBuCxAK
-	 wQ+O0GyNGSlC9DqCnDTaSarKLXRTtSDHPXGm3YQPJ/K6Ldy46kf1CUZ9Ij+biQkDhj
-	 cb1bO8AtNgG+nFOUgqjnuXwU1hqiZx6O5SI1jSTuUVbApS9RhjfELUWWK0RQWC4/7y
-	 KgISvwfdCKzYWXP0wa5Iyy/y8CTkD/JLLfiPD5mdts6up82gK9JsmLLgKrLwK92MdS
-	 DoMW910nTE7kGJyZ6kdPFNCUEkgyQk4Rz0PFB2LFI4/LuAXacjZ7hbBAGJYqUNP3rd
-	 98ObxYNHD1zqA==
-From: SJ Park <sj@kernel.org>
-To: liujinlong176@163.com
-Cc: SJ Park <sj@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	damon@lists.linux.dev,
-	linux-mm@kvack.org,
-	Enze Li <enze.li@linux.dev>,
-	liujinlong <liujinlong@kylinos.cn>
-Subject: Re: [PATCH v3 5/5] mm/damon/core: fix 32-bit overflow in probe_hits weighted average
-Date: Fri, 11 Dec 2026 08:02:28 -0800
-Message-ID: <20261211160229.94928-1-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261211030914.2026084-6-liujinlong176@163.com>
-References: 
+	imf24.hostedemail.com;
+	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b=MEESLDzu;
+	dmarc=pass (policy=none) header.from=infradead.org;
+	spf=pass (imf24.hostedemail.com: domain of BATV+929c23150a642d01eefd+8510+infradead.org+hch@bombadil.srs.infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=BATV+929c23150a642d01eefd+8510+infradead.org+hch@bombadil.srs.infradead.org
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
+	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=EFuHLE2f/ph70AD/RUFE5uQDAUUXrwxWptM5rMk9oWg=; b=MEESLDzuJfj2iqFxcDhY0skxIJ
+	kieTPtioF1CQUhGoMhcFuBeFA+Uu8dkGM9j+qxhquLPS3L71x9aKfY06Lu8iTepdedqC9UNkBOCic
+	+jwy57dNkIg37+qhtdcw0F/68A35pjOf4QoRhFOtf1vSewvOeo79WN3rtZSeFbX6Dkh24fOTHXHQ6
+	OHGAzfTgBacHxtR/9Z3gLURm6+bSUzTRQw0q/c4QvkSe5q0WMej1zg5BerKFcb5Ro2FnP9Iy2/37y
+	1ufaML97zy/SnAofXqxH8jzBDcYX0qFg66S2ZMWYmFKk8xEnACL+gOk1fa2GRd6CrJxpz6HHJY36z
+	wEvkI8tg==;
+Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xc36X-00000001Fi7-16xp;
+	Fri, 11 Dec 2026 16:04:17 +0000
+Date: Fri, 11 Dec 2026 08:04:17 -0800
+From: Christoph Hellwig <hch@infradead.org>
+To: Pengpeng Hou <hppiscas@163.com>
+Cc: Kees Cook <kees@kernel.org>, David Hildenbrand <david@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>, linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org, Coly Li <colyli@fygo.io>,
+	Kent Overstreet <kent.overstreet@linux.dev>,
+	linux-bcache@vger.kernel.org, linux-block@vger.kernel.org
+Subject: Re: [PATCH] fork: use IS_ENABLED(CONFIG_BCACHE) when initializing
+ sequential_io
+Message-ID: <axwfAVYd3DMM483Z@infradead.org>
+References: <179635128328.74470.8992894868872270442@163.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <179635128328.74470.8992894868872270442@163.com>
+X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Rspamd-Queue-Id: 400D620010
-X-Rspamd-Server: rspam03
-X-Stat-Signature: txyr8j7moaf4xqgifn8djwki7fdx8qgh
-X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797004957-645203
-X-HE-Meta: U2FsdGVkX18sYnTbB0ZWpWBsMpe9XOzqCZrDhAeuGv7WNH7bcgsTNEpbm7v4ZwhLzoeN7+K1kPl73CL6bMH7oaaxPHlW2aVC+Drlq39T2HxKcVV13z3n+A4yabMF5FwxXay85ZpwvsdxrRC2kvHMJPLN12oRhmbwBElJpjhpl/xO5PLl7mBWo/1G3fV4f/TeFdmVyjzYCH9wPWEyg0c2aGGKk0XU0ZO6A0MNEQYmBRvMO5JG/KgJVqEayNwU8HnFoBafk4ClW8hHrYFwxVfclN1hLLj6Pj75bqJyHYJgiJgAgltd3xdOKd7zsYT3M0bFmbg0QN29shyy5ojefNM4GVxhz6qln0uwhat/25JA7q7/wRaoVK+k28AyqOJGr+XfzWgzecSiFy98/VmE4yWTIuU5n5FxBg1tnFVVMg56z4LBdD4aD0hI9ilYDAKef+oZgLM4IsVuccSJJbRzGeEKLTknHlyClIxs+h1O6V/2JvOOWjsjIYyFZ2J3qqnlOS1NA4D3xjTDV7Qu2VMrnzqneGd4eH58GCqLuqBmJaTdt8WlLuFLpfYykWGnyltPW7RYa1Y+IgifMs9brf1q5TgWwC4CE30VocUlUTVn38vV83YYeAaUQXVYC3EpshFw7QsWpxZPqUJVuBzq36QgAIxNVjZiUTEb3UoVTqvEmmnu66/chdsCk/+I1qhGRfRsCknZKoaXTRVqdcyfBa6ri7TYTyQxb5GsY2xDb6dq4qp11YMT3WXhk0b6OeENMIve0gQ830iwu+MHmbsy2X4VL13n+Bs1sLKlne8+gfxOlx1o+w6KqP/3j182uaFTG/D1FnNKuISjMdOduEGpV8sh8bn2pw1mn30ZHgdyzm2i8v5Bd8So6/SlZZ/Vxd6WvaeMasMod8sDWf7DGJ0OuOqGVZ7iIOREUElsHpc0+MW6M9gfhnMdXmKUHAr6O13+Kd20f+DWp7zH/pJHmgfI9Hw/GDK
- fE83GeiZ
- 6+GEicNRR/1AyNHnk9smL+BRLWJdbmvzzU36SSm64JmZgv+LPzZry8gQlLqATy5AZSe/4tBl+mGRdn30Ga+YNCG7Pv39Z9D+4+APN0OB67CSvUj8zGL9sBWHnVV6uBPv2Rr/5Q0fE0yPSsWLwDJiugQPGJeZKUXopkSTxJCzshtAyAsLyAWL1gzjkOIQCi4CB1koSWEzcAysN/0UaG/QF11Kg2u9zp8qoV8kRdQ+YfJCByjj6DvNj0KkuqF9N28x00MiHZ/Q879a8A/pFBUuUglHxIaHOARDV2z256upmqjwIpvnuMWzTDlBxx5uLHqXsQfMWPtx2M6POWChV+K3aq3Sm64+1b9l0vDhaFQwE1xo48eCUuS6sEDK32aOKG2/8FxKtdkmxlTMLCI38A93UI8eE04EL4YtZ6kyHG7dJzxpH6bYWLdijHt1ev4iH8apmKd4CeQ4R/gcSBe+prfq+ejV2R/O9xgUba3PmDyN10oQt/vqWsoyLPvVzWaGGnbILBNE3PYbVWq7JWHCqxUfJMGFysA==
+X-Rspamd-Queue-Id: DB6BA180010
+X-Stat-Signature: 8hzr3ni434a7ja61z4uw58x8i4fhkez6
+X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1797005063-465785
+X-HE-Meta: U2FsdGVkX1+e1qHOEKQulNdBLNIKRlIwpIb7W9A2moeckezASjwq1xC22u7p6jfCupIrJLhgNc3CEoDz6qRQBmjH0pIUMnBnvII+rXXLRRYrPimr9wjdq6EhFOggO/n5LwcYkJ1qPSwHL+UZXec1yviodb81gnhH/wujWZds/746afcLaEVG+WVjBlQzwxLYlyW2rtd1kM/7rwoDYvMLDBKg3/MMXsnWr/275PJF3BwerVs+u6nUy5Gnu04CsCWGFajUkE5m+K38WQP3HrVLjdoMMYNxSHE+iEzFYXVIxwzD6/tBjM85KRS+t/TPfVBXCfbaFsuEa/ExsFNJyeoYk2vjc7SJNASgqaYLQ35Fjcp/xZFqnv+n6OanfHJrzjZLoqNShMEE3JYsoQhSg2TEIHFrOLszyukSM6YHtoxmAprPzMnqrL1XH4WVXu09UNZNSDhvlMXexwkcVg5AeMnclVN9Heo4l/Oqh9w1FES8SF0BbIYK6kFlVgeRKdbrPnEcu1wobmNpS6XbIxLj9+3mxOpKnQRc6I/Kgf4rIelmDqvwAZpbAk3VedUciVH8bVipSHfvzNfU/WdeYosVNHe66BaLLrEWa3z8pUYpmA4BwAzb4FufBn0ZZkmtRn7Dlr2ZrX2xV3tkTpDSVTAIy2WVrYN+bvOg1S7wBhIyIwjT72qnWxzxo1Pbq/sOlvLwjqSgdING1DIR0vEi7ub3Lm6bPQ1BG3w+jTsSeNrNmjMEY9LttdbEYUKigKb4WpRhOq17awqI1MMir1Kk2hYby4VYrh7RTSWHHErMNuc9K4KbKu44DLBkd54ffHU2TIwR1VmP/sjCivRAZi5uz288w3QcQCqeK3XI/sw25366EKsiPVApIhBLT+p5EqKVVBKMtFeouCwtry6kcV3FoBWLEq/qHzTJaacdeyKfFDdSkJsY0ZhwpVxxXfu3aI2KqgNJPOmgiAnIzx1Zc02QO6Ldo8f
+ QiXw66g5
+ G1Om44OeY3sMZzoS01YSo2kwSwe49tcoyYIW/tOM5Yq7DiD6qKwZf6xhkIiHdH5y3oFnuaO08CnPi/9Ls6wWQMNScoTmUgdjbqe8O5ctAI0OuVhydy+hGvpSSz5nZA8N8VOMtd5ctC/COlyB0Gs6+uMPjaQULXuhdFku+AhpVi3vzVONOd9MI5DAk5R212UmxUwmt5A/VG25poKuaO5FR3qwAQlQzmm8eGOX/vJPUR4jaiQHVYUAODkWG7gkJcHFwdSMH+M3XAQUr46UgrX9Ck/lExUl89OIO2fcmfsTJJsJbQ2IJayqmT++yW5/E5v4Mu8Xm6k/VQap0XpXcnl4CVJglynuPouzh8vUbgHnGiw0Icvvtin92+u5oSKtBPA0Swi/ptOrKkC2pM1bdzcHW0rRm7i44Q86OrlG8gweP60B1Jx7L34kZNHDQmVBQCxZD71D0zkpsepmXcul1gjrzSl4IMD8zjJjkN4gv6/krd2LnqJVILJKWGvu9RpTYclTFR+G/PE5EMQU+xjLCuVSMNtzYF08xlrdlE8c2p72ZeUo1xqToQFCzTm69nPdV7SkOrAT8lP9QFeYzKW+TYTtZIjCLWqGvzQ64jn9TbidkMB+HaY7VA4fwoIGMGcZqA1H58+hH9iQ0iSTIpPa2HqStL8awoHYLsNdK6T0FuGJIrhYnYIB5ytdhtg7EYDy5Ykbh0k+ar4AfqOL3p42H7+rXGt23ISqEglx0j7M9w7t2SRIy+F5Nqgnee5vJDCd9evvtPpCHsBMplmwwaq2M88ihG9RzBn5pFyQVKLeA6JLE6dPrFhiRaiWPRApK7Q==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -97,32 +107,28 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 11 Dec 2026 11:09:14 +0800 liujinlong176@163.com wrote:
+On Fri, Dec 04, 2026 at 10:28:03AM +0800, Pengpeng Hou wrote:
+> @@ -2285,7 +2285,7 @@ __latent_entropy struct task_struct *copy_process(
+>  	p->blocked_on = NULL; /* not blocked yet */
+>  	p->blocked_donor = NULL; /* nobody is boosting p yet */
+>  
+> -#ifdef CONFIG_BCACHE
+> +#if IS_ENABLED(CONFIG_BCACHE)
+>  	p->sequential_io	= 0;
+>  	p->sequential_io_avg	= 0;
+>  #endif
 
-> From: liujinlong <liujinlong@kylinos.cn>
-> 
-> damon_merge_two_regions() computes the size-weighted average of the
-> probe_hits of the two regions being merged.  probe_hits is an unsigned
-> char, but the multiplication with the region size is done in unsigned
-> long, so on 32-bit systems the product overflows once a region is larger
-> than about 17 MB when probe_hits is at its maximum of 255.
-> 
-> The merged region then has wrong probe hit counts for the DAMOS filters
-> to work on.
-> 
-> Use div64_u64() with u64 intermediates for the calculation.
+The real problem is the existence of these fields.  As seen by the
+module-aware ifdef they are for a specific driver, and actually rather
+broken, as they are used the calculate the I/O sequentiality, which is
+always bound to a specific device and just a task - task can and often
+do drive I/O to lots of different devices.
 
-Looksg good.
+So the proper, although much more invasive, fix is to have a
+[per-device, per-task] object to track this which would then need a
+LRU infrastructure to time it out, etc.
 
-> 
-> Fixes: 57c6332f2548 ("mm/damon/core: introduce damon_region->probe_hits")
-> Signed-off-by: liujinlong <liujinlong@kylinos.cn>
+Or just rip it out and see if the functionality is needed badly enough
+that someone implements the above.
 
-Reviewed-by: SJ Park <sj@kernel.org>
-
-
-Thanks,
-SJ
-
-[...]
 
