@@ -1,117 +1,103 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C6BEA606A31A
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 20:24:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 39175606A31A
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 20:28:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CfaSfdPB
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PLzBMGyx
 Received: by kanga.kvack.org (Postfix)
-	id 527AF6B05BA; Fri, 11 Dec 2026 15:24:16 -0500 (EST)
+	id 5F07D6B05B6; Fri, 11 Dec 2026 15:28:22 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 4FBD96B05BB; Fri, 11 Dec 2026 15:24:16 -0500 (EST)
+	id 5A1C76B05C2; Fri, 11 Dec 2026 15:28:22 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 411F36B05BC; Fri, 11 Dec 2026 15:24:16 -0500 (EST)
+	id 491026B05C0; Fri, 11 Dec 2026 15:28:22 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id F28256B05BA
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 15:24:15 -0500 (EST)
-Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 3F98AC0B63
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 20:24:15 +0000 (UTC)
-X-FDA: 85532829270.14.8EF273F
-Received: from mail-ej1-f70.google.com (mail-ej1-f70.google.com [209.85.218.70])
-	by imf04.hostedemail.com (Postfix) with ESMTP id 7B7F640004
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 20:24:13 +0000 (UTC)
-Authentication-Results: imf04.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=CfaSfdPB;
-	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf04.hostedemail.com: domain of 361scawUKCHQhlgkaYggYdW.Ugedafmp-eecnSUc.gjY@flex--ptosi.bounces.google.com designates 209.85.218.70 as permitted sender) smtp.mailfrom=361scawUKCHQhlgkaYggYdW.Ugedafmp-eecnSUc.gjY@flex--ptosi.bounces.google.com
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 28B716B05B6
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 15:28:22 -0500 (EST)
+Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id A22C01A0A69
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 20:28:21 +0000 (UTC)
+X-FDA: 85532839602.19.8CCAC26
+Received: from mta1.migadu.com (out-88.mta1.migadu.com [95.215.58.88])
+	by imf26.hostedemail.com (Postfix) with ESMTP id EA50114000C
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 20:28:17 +0000 (UTC)
+Authentication-Results: imf26.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=PLzBMGyx;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf26.hostedemail.com: domain of luiz.capitulino@linux.dev designates 95.215.58.88 as permitted sender) smtp.mailfrom=luiz.capitulino@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797020653;
-	b=7jMTNiJRIytFUZLK00ey8LFgAslM0L6KfmnOP/DyTwrs6vxEp4xnfqWH5EPgoadpyReqju
-	3usZRJluQjNzJGNFb7K0Mw9k0s/84RB1Ez9zY3tgF/y0jTlHlevlLHNbXEChL+pmxkn1kt
-	8KSGOso1Cm8r0oV8l8USZjUmEBdH5mI=
+	t=1797020899;
+	b=ko4Ch07phoIGyVeJEx3lmLooMmFf0FJFI93aF0SRyXvPUGwvbcvx4T/YCovY88seIOSWt/
+	rNj/8eNR6vGws0K2pEBxamjNEnAH1IKYJZXhZG7L2fZRp1UQ453HBH0NrDegxi8L4yClWs
+	LlAxNF7uqNk9lyL51VWTMHUchHF94v4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797020653;
+	s=arc-20220608; t=1797020899;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=nopRXL1cZnG/r9sIWSnajXn1Ak78Ur07u8k3CaK0bCI=;
-	b=GmZqQaUQMHwf9KuBFV/7l+PFQW8GFMi3vyFEHj2wVd5HT4eSAqIaeYTRlpi0stj74S5Q/X
-	9t+xkYqV/GTz6kAiqCGtY4psf1eZrPry5mcKHADJ3vwlxyCK7RA57CwlRkxDJoqCsKSPOK
-	JoDDoBgZeBmHCFl13u6OOILBywxCz5g=
+	bh=VXqxMFaRtwmHKMibeZvEIIXGqvNS1zPMjgzmGq8XE7o=;
+	b=NJjNBLf1uSodWXPrGE3lM01MIClNGJLUJv0zk3go5v4tRkvak7NfTgAwi6HHyx+KmF4hmQ
+	mB5BT0y2xfXGHT711npHmi7wkWUkxAaO3NJpQD+qPUiGZsIYuVm7RBoJxj1dNAqYfgLaGb
+	Ytd+DIM+wgq5BVlts02iJGKPdCnUsGg=
 ARC-Authentication-Results: i=1;
-	imf04.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=CfaSfdPB;
-	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf04.hostedemail.com: domain of 361scawUKCHQhlgkaYggYdW.Ugedafmp-eecnSUc.gjY@flex--ptosi.bounces.google.com designates 209.85.218.70 as permitted sender) smtp.mailfrom=361scawUKCHQhlgkaYggYdW.Ugedafmp-eecnSUc.gjY@flex--ptosi.bounces.google.com
-Received: by mail-ej1-f70.google.com with SMTP id a640c23a62f3a-c4d288b67ccso107600166b.0
-        for <linux-mm@kvack.org>; Fri, 11 Dec 2026 12:24:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797020652; x=1797625452; darn=kvack.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=nopRXL1cZnG/r9sIWSnajXn1Ak78Ur07u8k3CaK0bCI=;
-        b=CfaSfdPB9TLv/PzQHCPzcN9gu4xJZK1RFH+s9Am/2oML9BSke5/zgE9NB2lrbNslNs
-         exlBKwL6kZXcybphbeKMPZ4AMiQrDLOYXP6TY7EoD0dhrSeXq+RlAnOXnnVtC72TuONZ
-         vAb0dhjU3+3Ir693D4IMLvWOLh3JbHyAUjAZXEOVKRhttDSG7vNLu53V3jn4PLgfy6Tn
-         7nC/z94C24tZFjH1QTiAVAXD5y0UDTa+GRYwGWaOGD1mvb+ma2UDbcCqXk8AuVT8gtny
-         KkySjq2+Do4xsSrPJe3NpV6dapKmTPwWfINYEF13kCB5GRGeWQoJSZG8q1eU+7HeZgi0
-         NtmQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797020652; x=1797625452;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=nopRXL1cZnG/r9sIWSnajXn1Ak78Ur07u8k3CaK0bCI=;
-        b=wBpEd9nZdDSK7GcFflqZI5K2hJBOVhEFaaJQ834I1nBPNlwCKcXS4OYEIGoJ/PK4K6
-         6KlefdSQSFqNo0GeCY+Y3+hcYhnd3pd5g/QkEdh2YQ8IYed8mHigauOfQdBfqX20C1aj
-         ZM5ALHgl6t2HMYdNUVJwLZZDSJyuVlP62fPCrSJBsoTup0uFTmFsYE8I2qQu6oANeRAG
-         kX9Rc0iyaptaAVS56IdwpvGGt+J0JgGzDRt08cKi6BdsYq8JnBYGtMgnFEAkl3LkmtFX
-         Z+zAqR7O8w2q5QDbThR6gBNAcSufYYsvMcKu+wXvPtTs2D7OywqI//xoXsF1QH5OMFix
-         uNog==
-X-Forwarded-Encrypted: i=1; AL+hErErZ9hwWdhbNEY540MPZfnPWDyDvBLLoShHV9WeuHipC27apxnR4zAhdXoFpApNOWuPAJmuahya9g==@kvack.org
-X-Gm-Message-State: APuU4Z8NoqfNqMrM78dTBU1cqHgkyLmxvTJ73K29RChKDTKRi9yjDn8g
-	rO5h+fHUxJTn7uxqyrmgTEibDWQB723WJ88rS2tqMZvuXZ1AdIQXuWZqLjHmTRyWwqxIJpVKvUe
-	EYw==
-X-Received: from ejrn22.prod.google.com ([2002:a17:906:6896:b0:c55:6451:a0bd])
- (user=ptosi job=prod-delivery.src-stubby-dispatcher) by 2002:a17:906:9f8b:b0:c52:5dca:6417
- with SMTP id a640c23a62f3a-c55d113e270mr274228866b.23.1797020651901; Fri, 11
- Dec 2026 12:24:11 -0800 (PST)
-Date: Fri, 11 Dec 2026 21:20:47 +0100
-In-Reply-To: <20261211-mte-batch-thp-alloc-v1-0-96b812f08912@google.com>
+	imf26.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=PLzBMGyx;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf26.hostedemail.com: domain of luiz.capitulino@linux.dev designates 95.215.58.88 as permitted sender) smtp.mailfrom=luiz.capitulino@linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=QrevDcruU9A95B9hd7zO4cbmMPLdEr60cCK+6z1ZgYs=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797020895; v=1; x=1797625695;
+ b=PLzBMGyxHq+B+94g3IFxCpVz7OWEtF6e597L7eKYYLMnwG9vrpCq1oPmX5KNm3yAz5/a1+Wj
+ bzhgMyk7/7SA7lyuOC5UANGCPBoQTHSD48ve3teYKqY1Fp1dkKaahRLkWexW8tvypbVGMpFe405
+ +8Q9h4zwpTnDA+WXk/r9ZfCc=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id 5ef29b24e742771d;
+	Fri, 11 Dec 2026 20:28:14 +0000
+X-Mizu-Trace-ID: 5ef29b24e742771d
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <55054a10-30fb-4867-befa-595afc32b8fc@linux.dev>
+Date: Fri, 11 Dec 2026 15:28:10 -0500
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-References: <20261211-mte-batch-thp-alloc-v1-0-96b812f08912@google.com>
-X-Mailer: b4 0.14.3
-Message-ID: <20261211-mte-batch-thp-alloc-v1-2-96b812f08912@google.com>
-Subject: [PATCH 2/2] arm64: Batch tagging in tag_clear_highpages()
-From: "=?utf-8?q?Pierre-Cl=C3=A9ment_Tosi?=" <ptosi@google.com>
-To: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>, David Hildenbrand <david@kernel.org>, Ryan Roberts <ryan.roberts@arm.com>
-Cc: Mark Rutland <mark.rutland@arm.com>, Vincenzo Frascino <vincenzo.frascino@arm.com>, 
-	Andrey Konovalov <andreyknvl@gmail.com>, Steven Price <steven.price@arm.com>, 
-	Anshuman Khandual <anshuman.khandual@arm.com>, Dev Jain <dev.jain@arm.com>, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	linux-mm@kvack.org, "=?utf-8?q?Pierre-Cl=C3=A9ment_Tosi?=" <ptosi@google.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 0/7] mm/hugetlb_vmemmap: Add page table update hooks
+ and re-enable HVO on s390
+To: Heiko Carstens <hca@linux.ibm.com>, Muchun Song <muchun.song@linux.dev>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+ Oscar Salvador <osalvador@suse.de>, David Hildenbrand <david@kernel.org>,
+ Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev
+ <agordeev@linux.ibm.com>, Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>,
+ Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ Arnd Bergmann <arnd@arndb.de>, kasan-dev@googlegroups.com,
+ linux-mm@kvack.org, linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261210115613.2684136-1-hca@linux.ibm.com>
+ <51dec564-71eb-46c9-991d-f207dca83630@linux.dev>
+ <1F395698-F5F1-4194-A4C9-5496C4845A2B@linux.dev>
+ <20261211193500.17564Bed-hca@linux.ibm.com>
+Content-Language: en-US
+From: "Luiz Capitulino (Red Hat)" <luiz.capitulino@linux.dev>
+In-Reply-To: <20261211193500.17564Bed-hca@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Spam-Status: No, score=-26.7 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=unavailable
-	autolearn_force=no version=4.0.1
-X-Stat-Signature: 3zu4aocnwe699fwtej7cicgqtyy84ryj
-X-Rspamd-Queue-Id: 7B7F640004
-X-HE-Tag: 1797020653-331455
-X-HE-Meta: U2FsdGVkX19AO8TeJe4Pd8ig8THs5SoF+OuYJOS116N3YBO7j617AaAp1gIzG87tW/zu7U2DT1OMsNSN7CKcg9GrY8sFul+pe10Y75sNRLpa3I8daR7Xr5arV0tNd5eo/7hBqlR+GzX5IyL8MT+qakpygqAiaZ2sPYOg02fvm7xUCLIAAC9EUVW6Qb0WzKtPg94neQCbP17JXn//rj6wjEnjBwptsL0E8UqmhKiiOSbJgIDZDYbwb8orr+dyjqRkan2OocOFXMw5gxX4v5gOByfVTM15CCMwzW0FO8IeVSPPU9O8TC+uiyuvA847VsJZSOGul+b+h7TGgBdSjFlY1z+hNMaIyVDkBAKdHvMUSsXhPg2FekEEn7jxnrYVE8pQHvvfXFm8buXhZlhFPtc8Giv3AltUxhueaW9OiF8b97bUjuf6NOL35kNN6lcTa0QX3wkiPg3UiPc9lrPlqtRRECs5dYoptTlFuUh9kkNA/aNXnALRWtk3x5qDRjWWjg4nj67QdkwgoNLUV9OxWOz+rHQuMHff4GOOFsT3Yoqdm11TZMu18h9CuvtqZL6E5M53MceEkkxXS3870nZhLKxEZXYdGX4CPJHE+c5D7/fK9jfBVGD8s8/Xufb/+e6AcLCHnjGdq0HgoHD32rEhf9s2WgJPUFugqEaR8Cmup39G8CNtv5Ng+GXU3LVRdZEYU5BjP8l3IlU5w4AG6ITT4skK0tbpbV2gvImIoV9/3p5MSvaFk0mHB+1E4+JrAOyvdfSoa5GaxnEW3hgyjWbNChRuoLP6jZ3O36wET9AnrFMtVORFN+borEOaVRVUIQgV8mY6bsORXfk9GyMVNDSWXJlUiGBtACnukf2arrcoJMnBk+XGFWEBgL2k1yBhMXdzQXUiZfaKLtLHhtEToAXGIxMB0w2SX8X8MHJlXKnANgpOM83T8Y//rXR2guffp/6FPguIOIsIorL2XjxrCliY3Lc
- qle3J9p2
- 0qSEsoed5lhEKXqQCmS4iLDmpdM/gs2GqbXZpzFW4UwcTOnPxuYEdKX9ATOROmNqseobLnEHufXzAg/uKZlklHIMaeMyBQ7cEaPxxQ27drGOup+Sw0a1NoJWlxPVaG+NfsNQkJSYBDJFsbrMdrCQA/Vo47KATD0ir+bUn6dIiFSRJqDBVUHniwiQcInmM9gYFax06dMpVGBjwB/4wZmI2nDdruQEpAhz0w0zrWFfAatZ+XXBa8LJFKar4eGyjdHcSUIF/o24BmtKsPqMWJoLJEVIlnWfbMSotSmhMm1BMj+X+1BufhjL0sc0gTocaC5JLZPQ7y9u/+4AkntjolFoGwSM1BcuaU83NOZkpkeo6+RsiGa2qGvA3fsMR5Js61RP5Q+n2B7MTCezpH0jB0i2edU+SM/GXH20xfuDw5wFZg7bsKRIxXGAH5tR9w9SvmhZ5vxVczKDxr0guVbbgqwOZT3YP1uqSjCJN2leOljUE+3HNsFiSz3AMUJ5tcGK2Y02YHZaEcGT/BBll/85HGvELxTSFiVm+jBb4AMAjAKJjdKjHTT5lM7AbyyLuNBE0DNVdGWg7YHSwB8oIfZyJNxIkyaj5BJrkLStoYu2xSRhyn3kVH4z4ljXGvV+Yb71J/Mj5fJNBXT+DGecJnsQHUuWbYhYw3cfnSBmNXfg+0f1D/X/jSP0gtniicBrqmWgpD02L8RnVHACoHPBbZCRAPflhwmf/ONTrJQBFeJeUSKynZg5iCECXFQsMB/bA6jZKMvYFrVfnfnKcdvk141MxJDQ8rr/2mWcfbdjckPwRHbBhEHxBp4tCCIOeWQbUEi48+Pn6Qko6MIMzTK90ql8=
+X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
+X-Stat-Signature: 547eqfxjw36snprh3xhgyy8d7r9egfq4
+X-Rspamd-Queue-Id: EA50114000C
+X-HE-Tag: 1797020897-695297
+X-HE-Meta: U2FsdGVkX1/L+9oztaiKYoS5l7Eq36xg6CiMs+WeJiiuHY62A7Mv9JfOX1elWB0OaAoUhuWldKj0xOQSiQRi1cW3fUZycN2FCqCdkkBWTpCdG4yTTvU+fKjg2A615bNShLJG1dRx0XkOp4lOyNv4wZvJcM3ihh2XXhsGK4LZEDFwzoCH6hvNZNpBYFMSReuyyGihwuIOEW5jD5rPFIO+eaUtXX/rtNtXXM98J3BKYJVmJkjn3QdsDflgwkkucvx2/m+Zi/w0+PedOFipmoIFxNIvFZZ6zR7SjZZdOoSoKOpN5hFC0Tm//P9I8C+zdHZkxE40W+MIFsCMGs1T4L5aEpb1NLY6xIwZeStqUKIGP59eim+RBSLV34p/VjnvQ5sBFeP8G3tRJjn4cvgUM6nB/c8JHjL0SdyPDcxyPxs0LmzHmkZCxWW8LvbX2Cif0te1OmTHfl+hcAt7CIXclbIl0AqORCwi24uu0zde6L/TZq6IdI+ifrV92RKKJ/vPNUnJSyJduB1BJHNLFMumx69uZC3O8pRmRhzcFKxWSrMCBIxteZALy8HjYQvejj9ulY4l4o7HLJqQidGdPRozKh/B5H7GKFLn20En+n69Zf8WRIK9Wd4K0yllh2h8DBBuKtUMET1tYzAS/NkWYNPBTvuEixamAMKXhPGgl15ML9ov9Pn6WUgpNQlNOnzhl39y2z83PpMddsbrQdXu+lKrImXYk79tQX97URVXYQa2N8lWAaPl4EabxiknccJvnTDh2gJtv8y5qJQjv4cOcJTYPpVXH/mmq3IxpTRY0ZtO9Ofa4Zp7BdS8rtDByH7K6Xao+qq6HiXAnC03OvIIy4LWWHsdZ7hsinqZquDOMgHqysgPLQRjTkizJzY2R2B8QCmHnR4mt0QFiRAJTbT51tTVDyofjonB2FD4brNwAVaGQiOScho6euw2Ff5k9SW9XUfNouA8yYL9jbGQLD7cxF9eKHD
+ 2VR2y9Cn
+ +Y1zIII7CDdUJI/McgTovyZi/Q3Ev75KBw7RGcmoO2F0LCEy7zxMeoLGg6zhp8loCtv1DpoA6UppvbsCOaivpRJK7eKAChGbt1Q71MmPihQyPvR0JGehmqPZZ0OB0H8kDTsozXFgilKUixex7s8eRB3r7lCcVwE7GhSbdT3PeoNpfW+QUNIsib0NhlPMpMmh2ibb53tLlfMQ8iyDtPZVO7XsGxc9tngq0lNkbMyCwDfL6bu+gG7B/4X/cQLh05rZvhtsIomJvKwIxE9Q6DNw8CI1AQXxX7zaSN3g5eSEcz7vCPs51W/tS0E7t0MX1/qNt8LfKplwxlUWOyuAHKIsuXfg8G6uq1pF73AFdtIj3/pZtNhjSKLdYqGrODsdh49Dc4Cdbna8JNjvf6UPx9EI91KA0+Cek33j1wkDzjIWMweHf1gI8JuEfw1qn5wxVh8z6Q+h7cMEwvcZH6/YgFTrEm1mcOBKSx/pLmm4Zjv29NxL6aMChdalXH7xslFPSVvyFNPPJwTHxUzon036lTZ+XAD4fU3xgTj4NZxsE
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -120,52 +106,58 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-tag_clear_highpages() currently iterates page-by-page, locking each
-page, tagging, and immediately marking it tagged with an smp_wmb().
-These per-page barriers and repeated sweep interruptions affect
-performance noticeably.
 
-Since tag_clear_highpages() operates on newly allocated pages that are
-not yet shared, batch the operations by locking all pages first,
-tagging them in one single pass (better use of write-streaming mode),
-and marking them all tagged with one single barrier.
 
-Signed-off-by: Pierre-Cl=C3=A9ment Tosi <ptosi@google.com>
----
- arch/arm64/mm/fault.c | 18 ++++++++++--------
- 1 file changed, 10 insertions(+), 8 deletions(-)
+On 12/11/26 2:35 PM, Heiko Carstens wrote:
+> On Fri, Dec 11, 2026 at 01:39:32PM +0800, Muchun Song wrote:
+>>> On Dec 11, 2026, at 11:58, Luiz Capitulino (Red Hat) <luiz.capitulino@linux.dev> wrote:
+>>>> Tested with 1M and 2G hugetlb pages, including boot-time cases, using
+>>>> mm selftests. Everything seems to work as expected.
+>>>> /sys/kernel/debug/kernel_page_tables also shows the expected 4k vmemmap
+>>>> mappings.
+>>>
+>>> I performed similar tests:
+>>>
+>>> - 1M run-time all mm selftests (HVO enabled & disabled)
+>>> - 2 GiB boot-time (Muchun's command-line) only ran hugetlb-mmap for this
+>>
+>> Thanks for your testing.
+>>
+>>>
+>>> All passed now, with the exception that I'm getting this new WARNING
+>>> even when HVO is disabled. It doesn't happen on mm-new w/o this series.
+>>
+>> The warning comes from patch 4 ("s390/vmemmap: Use the generic vmemmap
+>> population").
+> 
+> ...
+> 
+>> It is unrelated to HVO, which is why it also shows up with HVO
+>> disabled.
+>>
+>> Minimal fix is to restore the check in vmemmap_populate():
+>>
+>> int __meminit vmemmap_populate(unsigned long start, unsigned long end, int node,
+>>                                 struct vmem_altmap *altmap)
+>> {
+>> +       /* The vmemmap area ends below the absolute lowcore. */
+>> +       if (WARN_ON_ONCE(end > __abs_lowcore))
+>> +               return -EINVAL;
+>> +
+>>
+>> This keeps populate and free in sync and restores the previous
+>> behavior (the out-of-range chunk is rejected at memremap time).
+>>
+>> Please note that this will still trigger a warning, now at memremap
+>> time instead of memunmap time.
+> 
+> I believe this needs to be revisited when I'm back from vacation -
+> initially I though this would be just a trivial patch set, but.. :)
+> 
+> Thanks a lot to both of you for helping.
+> This is highly appreciated!
 
-diff --git a/arch/arm64/mm/fault.c b/arch/arm64/mm/fault.c
-index 73320c11de64..ae17b9e52d46 100644
---- a/arch/arm64/mm/fault.c
-+++ b/arch/arm64/mm/fault.c
-@@ -1069,13 +1069,15 @@ bool tag_clear_highpages(struct page *page, int num=
-pages, bool clear_pages)
- 		return clear_pages;
-=20
- 	/* Newly allocated pages, shouldn't have been tagged yet */
--	for (int i =3D 0; i < numpages; i++, page++) {
--		WARN_ON_ONCE(!try_page_mte_tagging(page));
--		if (clear_pages)
--			mte_clear_highpage(page);
--		else
--			mte_tag_highpage(page, 0);
--		set_page_mte_tagged(page);
--	}
-+	for (int i =3D 0; i < numpages; i++)
-+		WARN_ON_ONCE(!try_page_mte_tagging(page + i));
-+
-+	if (clear_pages)
-+		mte_clear_highpages(page, numpages);
-+	else
-+		mte_tag_highpages(page, numpages, 0);
-+
-+	mte_finalize_pages(page, numpages);
-+
- 	return false;
- }
+Nothing is ever easy, we can only hope it's fun :)
 
---=20
-2.56.1.987.g2ec0ab4260-goog
-
+Enjoy your time off!
 
