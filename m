@@ -1,92 +1,92 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E1BF4606A335
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 17:58:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8A6A8606A31A
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 17:58:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ni0bQkvp
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nWRml0j4
 Received: by kanga.kvack.org (Postfix)
-	id D2AAB6B05B4; Fri, 11 Dec 2026 12:58:48 -0500 (EST)
+	id 452046B05B5; Fri, 11 Dec 2026 12:58:50 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D02356B05B5; Fri, 11 Dec 2026 12:58:48 -0500 (EST)
+	id 428016B05B6; Fri, 11 Dec 2026 12:58:50 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C3EC06B05B6; Fri, 11 Dec 2026 12:58:48 -0500 (EST)
+	id 317E76B05B7; Fri, 11 Dec 2026 12:58:50 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 59F5A6B05B4
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 12:58:48 -0500 (EST)
-Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id BB1251C3CF0
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 17:58:47 +0000 (UTC)
-X-FDA: 85532462694.01.B4943B1
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id EEE836B05B5
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 12:58:49 -0500 (EST)
+Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 1A507C0B0F
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 17:58:49 +0000 (UTC)
+X-FDA: 85532462778.18.5C6F931
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf05.hostedemail.com (Postfix) with ESMTP id 0A844100009
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 17:58:45 +0000 (UTC)
-Authentication-Results: imf05.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Ni0bQkvp;
-	spf=pass (imf05.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by imf06.hostedemail.com (Postfix) with ESMTP id 5BA96180009
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 17:58:47 +0000 (UTC)
+Authentication-Results: imf06.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nWRml0j4;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf06.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797011926;
-	b=GNe7QnVL3uu/BGcYHZkgHZLml5KPGfhWS8e4562mYN2XSmiko78heOzrc7V6fW+jncQRYo
-	IOOYd5g1i5upjPsRjHhak4e1nD+8gB0qkyqlS/HAfrqSU7Gt9fxSs8kpv91dqQxixOkMy+
-	lbfJ2RBNkpVCOqAWDQkrmQ3j8gUfDPU=
+	t=1797011927;
+	b=Ga+BgSfN8EbF9RarwlEacT+aWSYwiNdV5S3Jt4i0olL8ycN3jYXTQEbMMRt4OhCmnXj5iY
+	P2P2OMdhGAZzvKcWTmL/bKTQxUqsTpjdbAjXYZ0PgW1A4FiDxrFnS2WE1J5lq0uA7sCTH+
+	5ltohPEzVi57qpFskh3Xarv4EZONDVs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797011926;
+	s=arc-20220608; t=1797011927;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=rg+LugedIJCyBq0KKd0zqPnkaN82bdIEcDpqOmeoCVk=;
-	b=r6gVaPBFBLCckJmuPka5Jl/HnVKU2Vy5k0mpaS3QgtaGDgFxs2MbQbgjcV15t/VeXiG446
-	9L9hkrKer8oSu8lHJj6i5xkKD3dv/pRlT8uObvI2cc36qGkTcEK8dCPgiuORVmPrdCYGJr
-	zUiVbmFhQaH4NQoqFSZJmsayn+By6TM=
+	bh=dvPvftac+YocATlpJwA8KIO5MGqp4+8vZX6GJfyfyYI=;
+	b=4cmUUNCFh1zmJDHSqrDwZN5ViGZsnnFi5yvOv0TkfmBbyYhoPBY0QlVmrAxmC6/ykohRxE
+	QVIobz97feP5ksaUhk4vv88nprPpRV5nz2yT3gHYUYVR9qg0XE2J/LwiZeyO4RrfjWUYNs
+	4FULDH8OdHJ/PgpvLzjui2H2qeh0yCM=
 ARC-Authentication-Results: i=1;
-	imf05.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Ni0bQkvp;
-	spf=pass (imf05.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf06.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nWRml0j4;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf06.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 306C24696A;
+	by sea.source.kernel.org (Postfix) with ESMTP id A6880437FD;
+	Fri, 11 Dec 2026 17:58:46 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88CD71F01563;
 	Fri, 11 Dec 2026 17:58:45 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ACC671F01563;
-	Fri, 11 Dec 2026 17:58:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797011925;
-	bh=rg+LugedIJCyBq0KKd0zqPnkaN82bdIEcDpqOmeoCVk=;
+	s=k20260515; t=1797011926;
+	bh=dvPvftac+YocATlpJwA8KIO5MGqp4+8vZX6GJfyfyYI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Ni0bQkvpZ3zYddV52q7Jr//1Qk3KslP2QUaZ27vlvRAuGwK0ZREk61HvyvIxwXUgk
-	 4oQg47pyHodKT049AXhREbApddcPrZPfMiAJp6MQNRDz6ugjOQBo4aTX+O5Hj8UsmH
-	 FwimrEbwJbtxVLmjmOe0JPgDE1fmLO+90gS+S/D39ls8ys5dMY6ezweA0wsKxt3+zf
-	 9mDf/DIdqQNh5mYNQuIR4VFn5sFk/f14AcaQwGtem9wbonPRkGYvIPP3hs8kHEKNnH
-	 uMUUhJ0PpRG7cVECkYuL3hzbEJF0/s+ExGDH0AHJRi8AL9V9KnvU7GSwxGTN8kvZcQ
-	 re7ZeU5ecxDmA==
-Message-ID: <sashiko-outbox-264191@kernel.org>
+	b=nWRml0j44giFt92FJN9n9MsfOnjDTLSf31PcLm4GksiYy1kFJvQ0aw4NB6egUTN8z
+	 GTD012/vIHaTRMUfEwPoNQ1X+k+qtyz3vaGJWbj1n6f+7l/TDd0X0Blp3o4xvwpUUg
+	 z5urBd4Kgf0cRHLjv4Q1zTitcG7zEUfiC4SQFCnFB/hx+kF1ry07dGfIt1iZX4xgNo
+	 B3Pfzw2JRIBN0g8lWmNHnFF6GrNy6DE6npyAIvQQUrUzlQauI0kOamDwXb1iw27Q3K
+	 XE+9rqyPUM6mQk6fcwx0FUfn5bhcIhj07jPbpHOnVjs8vWkJ42LOPxUTKUNsvMicpn
+	 6IGP2mMXKvdvQ==
+Message-ID: <sashiko-outbox-264194@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 2/9] arm64: Add support for MEMBLOCK_PTEMAP
+Subject: Re: [PATCH v4 5/9] dma-mapping: Introduce lendable-dma-pool
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Vincent Donnefort" <vdonnefort@google.com>, catalin.marinas@arm.com, will@kernel.org, rppt@kernel.org, akpm@linux-foundation.org, m.szyprowski@samsung.com, jenswi@kernel.org, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org
 Cc: mark.rutland@arm.com, robin.murphy@arm.com, ryan.roberts@arm.com, sumit.garg@kernel.org, sudeep.holla@kernel.org, ardb@kernel.org, thierry.reding@kernel.org, david@kernel.org, danielmentz@google.com, linux-mm@kvack.org, op-tee@lists.trustedfirmware.org, devicetree@vger.kernel.org
-In-Reply-To: <20261210175209.224169-3-vdonnefort@google.com>
+In-Reply-To: <20261210175209.224169-6-vdonnefort@google.com>
 References: <20261210175209.224169-1-vdonnefort@google.com>
- <20261210175209.224169-3-vdonnefort@google.com>
+ <20261210175209.224169-6-vdonnefort@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 17:58:43 +0000
+Date: Fri, 11 Dec 2026 17:58:45 +0000
+X-Rspamd-Queue-Id: 5BA96180009
+X-Stat-Signature: 53hzwbn4gk39q9pi8rd5k6gqc67nh3f1
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 0A844100009
-X-Stat-Signature: s9x6n8pwhs8woes5db9bb6k5z9wsy5ii
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797011925-335132
-X-HE-Meta: U2FsdGVkX18oIqaoYXbuVTCZQCJqS7pdQ7WRYtyn9f9XGoUiz658H1oo6ul85LiX9t2zrhEpanSHS15cZvKuTVsFGy0H5jvqZfOxslm/f7Bm1dp2uJtx/uRCc11ulbTfS/uQ/hVMqhcqr38yzbeZvBugpNiYdaFb/EGu03hrznOihYJq/N+9nP7dbiEDx913h73mpBLe0ub8U6lZ4C7WsMykH/fpLnxmlowwXJQ92g8P5I+4JBnzNrr+ESeGo9BbzomyUIEVY0F4F3LYKh+54RqKQZEXLlGIg0RJcMzOWy1KGrEUJZICGUcUGzLyoMv23iHJEv0++7/hrkvYP7OlrEScckb9Ha/9RpSaw2BEz2vCeX9u0jrheDZ6NEqcDHRgU/YIvVHvJm4dSYzEllbN4PK9HcSPKAkH2Fo3lA/efRxHXzoLC70VVX4tciBoIh8CYEt19SXpSBkHQpr0uz7Vcr7/HFazmC0VmtEGw3w8cg82dg7SoTtAWg6r7nnAMWOA4vRiBNikmlgmRS69nF6LGU+4jyQhZ4FzBIIsqhWykOryOFbWajrU5jWADvLM56d5qh/GNY+oHPDU3yDibNchWoO/94ue1Z01hRCX5hQF4TFfODfG+xdbMkui/m0MTPC8xAbN1kWPr0va8ADolr7viSxY96+wjcaNIcavYNZ6Zg3tMk6OLn/saphIad01JK5kzDBVS/Fl/+TCJctrsJM3ZQLreDw7hFntCQWLvb6UMRtUFMn3tB+/LxJZko+B8wOuLq6l7Fw8O6CS5M7/1QoMjHLNPHKe96NM/uEgqPpuIsHiJqWFM3vFcZhRZBHWPbZdEwOGkAg2y/cyKq/d6QtrfQhQvaJqMEEy3aIXESRhfZzGAmKbPWbZvGkq3A2XLRgIpaHwaacAJmZUFHB5jJA3nsoP36m1EJPFXDAkmV0w7UlGi/LRQryXsddNN8yXd+9wSNtbJXuoy/+m5j+E3+t
- Nq0K+Q31
- KUSg3jo2Kq9UU68D3e4lNBhr2FkYNfVkCdIQ0fIbj9nyFcF07L3uXMybNTnlEfz/BoU9YkcviVKT8cZuuGysPKChUcH17dP67xmHDraClw0BRma2Z29Kbi/CQ4/H6sgkL1IK3DlbR6lOONCAVNPq9+EQrd3jJpKxEZWRHo/WhW9D4DoZVHQ4ctJ9aQpVsTKTSLkAQ3M1Y4f1rvUgaZwqts5OudaYq+2p0g6BF3hu07v+Q3BSGmT25E97LeeQ3twn99WWJL8Z2YiLHTVXoTHG4CMgW8q7nVjPRJOaM/DDXWI75vkWVN3SjrhwO6kv635PHZqGd3NLNzf4s07r+Kba6u42Gg1rHhGPW7t7BdN3jEQEiLUTVIjar8Lvlw6B0S7K6bUzaJK9S++0aIl5AeE+yQ1H+FMur794PoTsHIhL2L44tl5HkFq0y1Hd3RHRfq0n8arY+ZhSlZUyiu+IcaQt6cxIG/Jrhq6yCebfNo0KfXqVLjoJjWBA7PAKwrEADJSlFY2uwlh9Xh2Itnt89akj/pb3duXD+rwedstS/DmoF5nKcKDjLZ13izAK7b/LXTc0+ox60ogWrboTP7XN+tiuwtChaS7wBbCJmLcEQd0YgOCn+EHV8omtxNpHykLUaBdNh6IJsy9BXo3SDnhH/Fiiqk7bx23dPa9j701nxLwm1BLold5bY0Bmf2T+pIVzjY4lvNuvmkMkRfW8gw1a/xIv1DdmDVo5KOmR2iX5J9ia8iNhwMHbwehddttPqMLpe45BQxdTrZ1morZ858wXCwVSmWRVKe5xWZgA/gg44y6TRmF2MT0vwavMdY1rXaon8mAbzTtkfJhH/sQRABCh3FWENgvYiBkh35VQIzB2paCWwZZgBFlxF/25iEKhsqW3pT/+bmOCESImqG9TB6o637wEmgPrKfk+C/0yS6w1sNAX2lxY4NGk=
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1797011927-327000
+X-HE-Meta: U2FsdGVkX19icbDZeHfRS1hlk14gsdkdest4jSwflYM9mz/Zj4QncK9sqJ9qmypvf1x63euMHKPTCR4bMyilDAC+ZYQ4mT+mZSh05NrsZDk/zwcaZsTxzAbBhwnGF77knbxrvtnWcTMQzOnTA3qNVfwiBB5gOGaN4jHuizS3ipQl7P8eeg3uyhDKbuawCsA+9vJsKlojL7mdKeUiXLpvpEZfi5fRgW6nr6N+5qJXR5Es7KFBgVpOKiJJUcXjIMlcRRNCN0LAZvWue8xcaXYLeC2yHDWyKjbHy8iic3OHWjlroOxONtYLOLR1mwPXZsoMQYZt8/3fZKa3PKCPnmCm88alVJL2eZb0divrTU07jbwS0/MCVeUPQupo+VPWix3KdYl5nnWwD1nYyu5stu/jYIuIi999T1ufAbptfEgH1wyizhLm/vETNzWbWa+DsLld30Ix7HvEBcrm7YxUh3ULiNm15ayETh2N9C7WyGoHrvriF3eec0n6bP7cuEObvg9rBO2J9wqTc+LWEKUm1s7tDeBIodCvQPpXb6Y9LOLnaaSckACFbYmRCl/TSnTggg2ylXxskUsCwfj07OgBYJaMfX8J/GLl8qdmUd5SXOPKYUpM7PpfXWS+U0EjYtq4VDbvhjYyCRaBLyox5oyeT7rV8IcB9jv1+mj+nhKvH9Gy6cPyTK60arvA05T4QGO13l5rT271vzuMG5qN3fSlkujAP+qPp59L2J1RJa1gDKVhWVNNWExi4KAs+XCK8m7bDoDQDWIvCa8nbLGd/xcrWMBQMf6vv07FIfGX59hcXvWZeI1H3u1/lc1Uv8AQtsWor5uqpdTVjWilRFNUM8gwoqk/cq8+gL9FIwwbsB8soNtxIgrlO6l/FVCEdLVqA6kyOFteVu8ysDFM40y56T2Ra0z9Iz39bPbtl66ehqOQKNnybLyXU9ZRquHhrdWo4r+FDiEcDtBA9RxWu319kZDjS8B
+ eJYjOwQT
+ 5POapXlF5dApplgI5K1L/8l7xZMPhPnG35oSJq3TKFjm+/WXSbfaf4j0d/q3nDSGZ3KoGHdtmFyLsfXrw9lKV+ZQerRd+3YQcDF4YMZ20QNyFczaQrTye0p1voI/j0KLy1GwoVa7Pv+JnsHZi2lA9lLiT62VDZqZA4+/dTPEHvPUdSNWKWlT/7YzH1olbeOamSN4rTH8/EEbuBBHfICH7Iv6Smh5ue/ww3Y1XHSpUqe43SkVz8cxwGWkcDVds7QsToBIWfrNVaGNNV1DI2Xc1OZBF8BCuVQ/vlbNYdscykZ9WhD6iX4CnTYoW9ZMoIrEptHFfvoyotMuQtlV+otsC71vIGZty1J+8ThEFYndd9rptf4Jmuzxt0e593y+mBZc/2Iiwu/s+R3ROkpF+8eHHTXC0i+9e+xjhE+MamF5Y3N7nwV/X2sDnb/8z2lQVE4oddQPpyK71OF95AVah4NTgEDoKv0/jEy7j66jbDIc6g2aimVfgiouaEWphVYZcHwAVcElSkPH0DrY1dNtg3tFgBQzdh+3es/PwNsSr82DtOlFfLNYZ7gh/G8I0Hev7TiTTv/gRT26F7Put4QuJMQZhcJWoiFGAir3v+sKLODoHS6bKUzxmakri+7T/bM4HMaxFhpBYLADs9oUOCKcsxKUq7eDo4nDQODFk5kUf2O+fNCNk9d5OynC7UkEQMxTNCpKkvcqTWwD0qE6hDz5CJwUye6kn7SK6lk9hA0d/7zHrQIRrJvrVwU+rrECowR1Q1h7O5DLarJP6iJhstm8H6KNawF0jLgG4/Md95IFMuQ2sVWYX/U3DcEADpRZ8Zq4PmT4XhPXF3t+ibgFshz9zKCbaSi+SLcsrWEGxDSu20qiZ8vJ0hWt5rkutyAGOPwKZYBiv9zt4
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -97,72 +97,78 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] arm64: mm: map_mem() maps MEMBLOCK_PTEMAP after kernel linear
-  aliases
+- [Medium] dma-mapping: lendable-dma-pool bypassed in
+  dma_alloc_contiguous()
 --
 
-commit 4c41f4b786816194b864bbf6ca068246f21f3d80
+commit 56ced20f64b32bde77c0cbf7dc8c4a91026fb2a9
 Author: Vincent Donnefort <vdonnefort@google.com>
 
-arm64: Add support for MEMBLOCK_PTEMAP
+dma-mapping: Introduce lendable-dma-pool
 
-This commit switches map_mem() from for_each_mem_range() to
-for_each_mem_region() and adds NO_BLOCK_MAPPINGS | NO_CONT_MAPPINGS
-when mapping memblock regions marked with MEMBLOCK_PTEMAP.
+This commit adds the "lendable-dma-pool" reserved-memory CMA pool, which
+marks its memory range with MEMBLOCK_PTEMAP and delegates pool setup and
+device attachment to rmem_cma_ops.
 
-> diff --git a/arch/arm64/mm/mmu.c b/arch/arm64/mm/mmu.c
-> index 19459a4a870a2..f90138dcfcc2a 100644
-> --- a/arch/arm64/mm/mmu.c
-> +++ b/arch/arm64/mm/mmu.c
+> diff --git a/kernel/dma/lendable.c b/kernel/dma/lendable.c
+> new file mode 100644
+> index 0000000000000..2e93a0b673c1b
+> --- /dev/null
+> +++ b/kernel/dma/lendable.c
+> @@ -0,0 +1,78 @@
 
 [ ... ]
 
-> @@ -1237,17 +1241,21 @@ static void __init map_mem(void)
->  		 * regions. The cost is at most one page of unmapped gap at
->  		 * each boundary.
->  		 */
-> -		start =3D PAGE_ALIGN(start);
-> -		end =3D end & PAGE_MASK;
-> +		start =3D PAGE_ALIGN(r->base);
-> +		end =3D PAGE_ALIGN_DOWN(r->base + r->size);
->  		if (start >=3D end)
->  			continue;
+> +static const struct reserved_mem_ops rmem_lendable_ops =3D {
+> +	.node_validate	=3D rmem_lendable_validate,
+> +	.node_fixup	=3D rmem_lendable_fixup,
+> +	.node_init	=3D rmem_lendable_setup,
+> +	.device_init	=3D rmem_lendable_device_init,
+> +	.device_release	=3D rmem_lendable_device_release,
+> +};
 > +
-> +		if (memblock_is_ptemap(r))
-> +			rflags |=3D NO_BLOCK_MAPPINGS | NO_CONT_MAPPINGS;
-> +
->  		/*
->  		 * The linear map must allow allocation tags reading/writing
->  		 * if MTE is present. Otherwise, it has the same attributes as
->  		 * PAGE_KERNEL.
->  		 */
->  		__map_memblock(start, end, pgprot_tagged(PAGE_KERNEL),
-> -			       flags);
-> +			       rflags);
+> +RESERVEDMEM_OF_DECLARE(cma_lendable, "lendable-dma-pool", &rmem_lendable=
+_ops);
 
 [Severity: Medium]
-Can mapping MEMBLOCK_PTEMAP regions after the kernel linear aliases
-trigger a BUG_ON() panic during early boot?
+Does delegating "linux,cma-default" lendable-dma-pool directly to
+rmem_cma_ops cause dma_alloc_contiguous() to bypass the MEMBLOCK_PTEMAP
+pool?
 
-When force_pte_mapping() is false, map_mem() maps [kernel_start,
-init_begin) and [init_end, kernel_end) first without NO_BLOCK_MAPPINGS
-or NO_CONT_MAPPINGS, installing block or PTE_CONT mappings.
+When configured with "linux,cma-default", rmem_cma_setup() sets
+dma_contiguous_default_area while dev->cma_area stays NULL for devices
+without "memory-region" (such as OP-TEE's teedev->dev).  Allocations via
+dma_alloc_pages() then bypass the default pool in dma_alloc_contiguous():
 
-If a MEMBLOCK_PTEMAP region overlaps either range, re-mapping it here
-with NO_BLOCK_MAPPINGS | NO_CONT_MAPPINGS hits BUG_ON(pud_leaf(pud)),
-BUG_ON(pmd_leaf(pmd)), or BUG_ON(!pgattr_change_is_safe(...)) in
-init_pte() when clearing PTE_CONT.
+kernel/dma/contiguous.c:dma_alloc_contiguous() {
+	...
+	if (dev->cma_area)
+		return cma_alloc_aligned(dev->cma_area, size, gfp);
+	if (size <=3D PAGE_SIZE)
+		return NULL;
 
-For a static reg lendable-dma-pool DT node (added in commit
-"dma-mapping: Introduce lendable-dma-pool"),
-early_init_dt_reserve_memory() skips memblock_is_region_reserved() when
-nomap is false, and rmem_lendable_fixup() does not check for overlap.
+#ifdef CONFIG_DMA_NUMA_CMA
+	if (nid !=3D NUMA_NO_NODE && !(gfp & (GFP_DMA | GFP_DMA32))) {
+		struct cma *cma =3D dma_contiguous_numa_area[nid];
+		...
+	}
+#endif
+	if (!dma_contiguous_default_area)
+		return NULL;
 
-Mapping MEMBLOCK_PTEMAP regions before the kernel linear aliases,
-alongside arm64_kfence_map_pool(), would preserve map_mem()'s
-finer-before-coarse ordering.
+	return cma_alloc_aligned(dma_contiguous_default_area, size, gfp);
+}
+
+Any single-page allocation returns NULL and falls back to normal buddy
+memory outside MEMBLOCK_PTEMAP.  With CONFIG_DMA_NUMA_CMA on multi-node
+systems, dma_numa_cma_reserve() also creates non-PTEMAP per-node pools
+that take precedence over dma_contiguous_default_area.
+
+When can_set_direct_map() is false on arm64, zap_direct_map() rejects
+these non-PTEMAP pages with -EFAULT, breaking dynamic memory lending even
+when the lendable-dma-pool has free space.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210175209.2241=
-69-1-vdonnefort@google.com?part=3D2
+69-1-vdonnefort@google.com?part=3D5
 
