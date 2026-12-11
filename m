@@ -1,70 +1,70 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B1AF3606A325
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 13:19:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A7FBC606A31A
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 13:37:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=duXJk/h/
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fYu4S9Iu
 Received: by kanga.kvack.org (Postfix)
-	id CFE676B070D; Fri, 11 Dec 2026 08:19:05 -0500 (EST)
+	id 6E6056B070E; Fri, 11 Dec 2026 08:37:04 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id CD5A96B070E; Fri, 11 Dec 2026 08:19:05 -0500 (EST)
+	id 6956C6B070F; Fri, 11 Dec 2026 08:37:04 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id BEB186B070F; Fri, 11 Dec 2026 08:19:05 -0500 (EST)
+	id 583FF6B0710; Fri, 11 Dec 2026 08:37:04 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 8ABE16B070D
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 08:19:05 -0500 (EST)
-Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id A7C9AA0AB1
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 13:19:04 +0000 (UTC)
-X-FDA: 85531757808.08.9AA735E
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 266266B070E
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 08:37:04 -0500 (EST)
+Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 962FAA86D3
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 13:37:03 +0000 (UTC)
+X-FDA: 85531803126.01.2C79A9C
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf20.hostedemail.com (Postfix) with ESMTP id D73A61C0010
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 13:19:02 +0000 (UTC)
-Authentication-Results: imf20.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="duXJk/h/";
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf20.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	by imf27.hostedemail.com (Postfix) with ESMTP id DDF0140011
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 13:37:01 +0000 (UTC)
+Authentication-Results: imf27.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=fYu4S9Iu;
+	spf=pass (imf27.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796995143;
-	b=gdE4Zj4p3kmug4YjGuEyHNbBTxujlOrehuMN195O14RBKijqohiMrLCiyecxP5q+yDhEvg
-	L/JmTqsKHN6vyk7/M9TVGI0hh4aQPyjY2aNMj6GG5vpWF3vOa/5H4+goprYDI0CUpjWmdO
-	5aF0su6oTZuMVfMW/NKAS/8R2D/DYMU=
+	t=1796996222;
+	b=YvmHK+RLS+1C/8VpnGnr1RjLBSiYRrmS5OC+jC2aAXJXC9cuQEQ3v19ga+mMTelHfKnTRa
+	24I9ekUwJa+dOs8mLQskTmTRTFqhBXqb2tbvwbEEJ7KY2Zgrk7mkDz2zd6qWb4PTU03lg6
+	X9Fnv6z7IdxUwK54vEU1Wq6zeNBcmog=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796995143;
+	s=arc-20220608; t=1796996222;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=w6ryxGndIu1HreN7MpZA4oAHwxKTRjeoSsPmMWgEq+Q=;
-	b=iMDrEsrd2t5Xkn1C1RAr2h9OMHPTR/BdDeyeNMTFTbO8QulTIjd+9VGMcxxxQArtPwz7fn
-	PSJI/7e0xYZ2stpNe/E/h6O45Ui8tNRVZ7KZYzxN9RbOCqrL33157qrTzYBiRIudVL9YJn
-	A57weMyUCRGte/wILXG5j5wkixnsV14=
+	bh=iCWZOoVWOGX2QArRuWEIg0iWuEd9fM/Z5wRhtlszQ8o=;
+	b=PMWbkkm9umzlE97SMWXSN8phqFk355bmTeTKXZdxBkFx8YHnSTyUnkxrnL+4r2YHqPyUs/
+	7b0OhZg/U1nD8YgmzbkibF9CW+M8sPOh+1cZGQXMMuv4qinkC8DuL+RhFaZlt6ITn32DbZ
+	xMG+vV5UBSrlZdrkoBNZYxPEEgxH5qA=
 ARC-Authentication-Results: i=1;
-	imf20.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="duXJk/h/";
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf20.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	imf27.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=fYu4S9Iu;
+	spf=pass (imf27.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id D0B5943E29;
-	Fri, 11 Dec 2026 13:19:01 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E3BC71F0093B;
-	Fri, 11 Dec 2026 13:18:57 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 005EF41826;
+	Fri, 11 Dec 2026 13:37:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98ACD1F0092B;
+	Fri, 11 Dec 2026 13:36:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796995141;
-	bh=w6ryxGndIu1HreN7MpZA4oAHwxKTRjeoSsPmMWgEq+Q=;
+	s=k20260515; t=1796996220;
+	bh=iCWZOoVWOGX2QArRuWEIg0iWuEd9fM/Z5wRhtlszQ8o=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=duXJk/h/Q5Yl0FSg8qN1MMYZ1afaLaTjup5g3en5XhYZxamxBBe1wx4UbmqLx5AZi
-	 Xjo8DNoNhPUJnKGZ6ucNXEfuZng88o901XknzYMp1/4YlGUzn4s4q99pxSqTzqOkYj
-	 0onNeVC25SlD7aVWJjnPvMZIiEf2U4WZFQnIPzxNpeD5Y3QK1EKchFDzuzc522jmMs
-	 a3qNG482+LwaEvPqoxnl2pekrTp1UeKjvVVW0o+VB3DQHrOgg9lMpxFE34qw9UCGAZ
-	 7ngaA9+Uqc/F4pRgaEwLvqanDekXX5a47NNmSXOIKBE0cndLzSoiEcCr1H8frAgV8U
-	 bkBuMY1MHQo3w==
-Message-ID: <sashiko-outbox-263488@kernel.org>
+	b=fYu4S9Iu7B8IRS1Y67vL8TI+hHSla82c+Kx+jsmP+VvvhaJRNYlwzHuGe5k1upfjF
+	 eplvPIJDo3P7XdOVO/srXuqjwp2SbqAJRKqCL9jQUuUwIhcy0zp7ueM5QgHwNt8jxV
+	 1TCcJ6cHQV/hLbbEd8NiEHrVPADbjlcDQzg+qTZtkutY5LionK/d5t+nCy9WuPRE41
+	 Ovch7wz2H/Z7avRvkEqwdGDIrplWYta8pskDu9/+G/iB/xyAuaisWZTt/UvULmZ6qC
+	 951cVG3ldCPasXolBgXQrzus7LVPK5HNYMOMiWX73eKJGD5RLDIC331b7iUD7atmH+
+	 PoKNHq9iG31wA==
+Message-ID: <sashiko-outbox-263530@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 34/65] cgroup/cpuset: ignore private nodes when
- matching OOM victims
+Subject: Re: [PATCH v7 35/65] mm/mempolicy: don't rebind policies onto
+ private nodes
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, "Yury
  Norov" <yury.norov@gmail.com>, "Rasmus Villemoes" <linux@rasmusvillemoes.dk>, "David
@@ -105,26 +105,26 @@ To: =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, "Yury
  Verma" <vishal.l.verma@intel.com>, "Dave Jiang" <dave.jiang@intel.com>, "Alison
  Schofield" <alison.schofield@intel.com>, "Shuah Khan" <shuah@kernel.org>
 Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org, damon@lists.linux.dev, nvdimm@lists.linux.dev
-In-Reply-To: <20261211-private-numa-nodes-v7-34-1be29f58c80f@gourry.net>
+In-Reply-To: <20261211-private-numa-nodes-v7-35-1be29f58c80f@gourry.net>
 References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
- <20261211-private-numa-nodes-v7-34-1be29f58c80f@gourry.net>
+ <20261211-private-numa-nodes-v7-35-1be29f58c80f@gourry.net>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 13:18:57 +0000
-X-Rspamd-Server: rspam11
+Date: Fri, 11 Dec 2026 13:36:46 +0000
 X-Rspam-User:
-X-Stat-Signature: wsdoofzs4enr74u3dwjaogfufbajqmm5
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: DDF0140011
+X-Stat-Signature: uu4p314sg5zumztuaydb739gowhej5sp
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: D73A61C0010
-X-HE-Tag: 1796995142-53517
-X-HE-Meta: U2FsdGVkX1+1CXrZ9BTCdT1X+s5KY3p299UaO7YZdw3vug9bLJfvly/dvuj+0y0I1cpZp7r+cQ7bzuQLiRJD7//I4E5B/eXbgj4m2OCcndRRWZTYO/nhdv20eM4K7M+3dPp+hiOoCGEUA6XRjgSxMn6YPLLo5kXDr2O5hOCcOmhorb4mUvtplGZEr9hxiFqr5DMx7GzEzLPB6iJDhwLPTN8/461BfDUos3hEVIe2pmeI61lH3K+J59jCup2LJ5VhgUS+xlz8++MaWT3sxOoaUz/Q9zgtPK0Cd9I9ANrf3iGYT1yStG3KZgZfYN1rL0t0FhcUau9GE4MQ2637cBgMbiadGSV7urASSVIlrfYyVCgW6tVHxy6JUok29q5HN1/ZOf4Z+fXn0AYN+wmMeejXx26BOFsewD27ByiGh+EmdrVlKDR41M6BaCnQf11UjV1ZG+QXyHNpByvufXEaMuJ7FTOqjWt6ZGMUKC+zcfG7iOEdk/VYyJXXyFoQIDq+lr1b+BnFzupqARmaxa1eeG9jojIgbqcHmFxbGVsF/Yx1Je1EGYBBmInGHAi4dVwhQVH0TZxAxUIDU4RmSNf0UC6uNxZFrnzBNIpkWHF/VTZWMjaNYX7YeBsuRB5Cbw/MI6AuLoRSARRLw9ySuGeNpEjXxqEPZmyItqrM7zKmvhk6vHBR90XpC+4BiteGyhAWUPJJcstU39jrq/q/P7yyIsoutR8V4XtqexIyFFUeuYUC749QeNOpVZlyi+mKY0pXBEEJ7CcR0UkjJvjn5O+E3Z3z7PkT9V5KxlBLJBN3B9DofqCw/q2T55p9hrE4FEndYaFh50VONrDqjc1Rn1YNHJqmPu/ZyVO9rhbEwNwIZ/AYliL1DXN+Q2IEZQpsYvmfpas1JgWbrkdTfbOyOSGNRnYr2oRA2X0/qVZNpkujSSoQ9Guwx06qNjVViEqitP//SeF+MwuaYkCjvX2/IXbkI6T
- MDn2cdUZ
- ELIPIZ8Lw9MdmRA68nlJKPSgllklUcXdD7menxPBYqRn39AeFTqZhUAklv1fQiCjj199EV1eozAsFOhUnE5qKqFDXJRPm03oIfXmJWhgQaAzXYKYxzxsgdl0FKUxVLZJCGMU0qLn+wOPRjSXSpmCFB7JssTY10Em44FSuBlhV/3ZZKulAX7Kxi/In8XpI9LSinQTdsE/mtK9xUsy7vrKH/r2ZGgvNT2fIFauXxAp1BNbvmyNhoF7OUaFK1yM0GvlPijMfSEEvYLMfV0W/n+qwaYSGbeE+yhGy8WHKfNyz1WjB2L/BwdAaofkVRMVfckB1PSEa+IuuCsfmWOW+aVf+T0ymGXMxd5BT5mTlDdB3bQMOANqibPcOs/ukuQJse5QouVEMPAd78HBAGFt4cy4WvsPp63XripOeRqhBgQW71x/Bssrz3Pad/gUZHt3Wuh72h+Wqf/iy/8vJ86ZQgRDpo60n6vE0o/pbMZMYqAq1jm59DWP46nLOct2mx710rOhOTdxZVbFzWdcJjCaClTEhsGNnoZPI5tYMK4OhYnVdZeguPmZMmcZAY7km8/kRvHbBkU5kcetaKblXdgj3/F2bkFhIBnFVsCP/ni0F5NMcZOZfF4mtMAoreMRdzVYM2Dsxgf9vQ/J430cxQZuM/vIFgCe/s/WBc7IAnA/Si2hsLqlqwrKeoEqrQu5o2k3LSFQVkWB7/KdOf1x3jZbWlOn3uTMLeqicrpIvEh2BrCjsG5sTL0jCHesQkZSPG5gnJi6qn0TnvawlM9zVx/vAEWxjRZ7OVJRBffrYw5vEi9vPOh5auh4OwE+N/aj2YRrFQ4t/tUQdPxcvYDjsm9PrIcZJs8m2tqYOcxcpFt8h1Pkso2VRa96jPHPSligs1SdFS9vGKsxg
+X-HE-Tag: 1796996221-125605
+X-HE-Meta: U2FsdGVkX1+FJLh9V4zUF3b4qGQ2CEj1kbFUMo746IbQSmFvKWFOwtei/PEyTDE0/1lM+vNFUjXl57WkWXTEMv5Avx7OZUNPKYwLjN5bhBba5mRCLpeeH6GGAyO8TuP3JVRPtL7DwN2eZKHAp2lHfHv8/9WrjE+fixsQ3aOuoI4tZCspFNm883ppD+KKrDBJ2RwGETR24I8c1NhaWX1LhTbgWru0cdYtp5rqv88RSk6KlFXIJ8ksZdmpPkFBUdatYBrWPS0AK1eXwVUkr5Zo+JRTZYsiyKRWtxh+SCYArtcTSBoh2sMLA48x30+pYJlFA8f0DdgELb1NGuIk6yxuuZpFaq8rnrA7mQP9Nr3UKh0+yU5VUr2UN7wsdBLxJz8hhSvSZQoFuPf29xlwlfoaDCsXA2gYS+lb1aC313G3Mr0UY4Q3b/X+7gbHpQxFeLVUQwTuHLTt+xCdnhGgX1SSRJ3JaGZNnexI+V0Ng9UWhlxpdNKycLZIFqh8FZSok51nwJkQfFpl3yLD+nYXxI04uWRc4n5iVRn/iTEcB/oZ//kO/NwBQxoAchBcBN4sL5MyXxJ8vx1dE31UL8raTFjXZ+GtJc/B0pNIF+L+oyLQ6WhA7yms2ED2QuLs0txKdQikrj8ndWNcAK940Xu8d2cYS3D8GAivyHuIRGUn56POz6tHaO5+vQF1/I0V8AzNU/NRf7Bt8Slk1oUKBvbYXyL4cAd6ZFMSxB/1bQdojnQhEts94k6DIoFZkdhA4rUt9ExgsUOrr4A+VDWPmVv0mCdth03680H6R0Mu7aniUsxOW2KiC9CdHggh6PGkW7shiJF0wnzEYCx5C4Dlq18J6DoTyczefkujYXy4dj/uu3eK1P9cDjs/DxiVHRFkfewS5VVsZ4TFayYpUp7GyhIqmW6u915X6xCbcInT4vlz2gnwslir+PPxQnKRMtGDIKtjlYKe9ihL3bWP48EJRC7zyUH
+ 9yy7/wY+
+ S+/xLIcfNqWkWiH+h8q+Qnlxg5XRwmrg3vb1Zijm3nJNCdntOpMG3c51tFTwwNZqSNBpkvclkE+QEzQB2hcZHQ1fAbf37SaenWgZAhGfYMdc3aY4zXiRslJARCekitLpv6+k1tDYORu294ZwGVuIPUQLYBSImGkvdYkex3a8C7DflTdcoPVqDlLrckwoyavTM4KWI0cGjliCEQAe+oXfl+L/hXMWvBfzKe0e6hUVACnauoFxgcFcMOtl0lSQNOpLLs9Y8+VK3gLSlAjL55H8pTShbRZZMS5wef5KAQPb5mTzRZCTHh1PncBOlpdi+gEnWYAlsPCXCUPp4o93Q0RhvBOcUUl1/NZFLPKZK7q1mw3PLMc9BzlC8BcI/sPd9d49YSoZlqtzUGq+c9j1nMa3efWpA7o+1/kBO24t+PvlJl+stpbkn4zfLT1Rq9sbUay1VlbvUfOTzQJQsJdAXDNlTq4fM4BvR9LXFfP6CsYJxGVfcAsZjec7HcUYXTxXgHxNZZ9yUiJlRQeH336AwN8RrhEXK9iyKCddUvn9WngHV7uWw0nBUwNkcnD0eyrKvlMzx5RoCLW20aXyrVnniXBq8NEjBMMwCyIoBH1tDUJWFdLZjbaOuuwXusWk/RPL5eyM2xkzoECBY41JMzDrwbEoYkBxwNjR0VyDGikBiS/XIKT0tfpL0VCwUYIl6xFZAmJlf0EJBCd4Ei+lgqHp6kSDU7lRsz/HxTsWFmnhns4Z32TJYFklJpDj6wNuXxBgWyP1bAs7vG/udWGlfBZQcMoxBVCCJgGvPyQggAkI8ef6tV+P7DoIVfjQrlas4YKlmLNWHbuxq+LHYPU3gyfype7i8vdHNE4zzHAaodPBNF/KRAA2tsm2WSdzXT3bUmVITIP+aHiVg
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -135,84 +135,80 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [High] cgroup/cpuset: OOM panic on hot-unplug in
-  cpuset_mems_allowed_intersects()
+- [Medium] mm/mempolicy: mpol_rebindable_mems() misses offlining private
+  nodes
 --
 
-commit b7733aeaabd7cb7d94773cf01abeff26581dd09b
+commit 6625d4e410249a3cbe91b5887aaccfd78a53f18d
 Author: Gregory Price (Meta) <gourry@gourry.net>
 
-cgroup/cpuset: ignore private nodes when matching OOM victims
+mm/mempolicy: don't rebind policies onto private nodes
 
-This commit restricts cpuset_mems_allowed_intersects() to common memory
-nodes so that private nodes shared between cpusets do not make unrelated
-tasks eligible as OOM victims.
+This commit excludes private nodes from the nodemask used when recording
+the remap base in mpol_set_nodemask() and when rebinding policies in
+mpol_rebind_policy().
 
-> diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
-> index 8be1a555d16bb..8811ded41f490 100644
-> --- a/kernel/cgroup/cpuset.c
-> +++ b/kernel/cgroup/cpuset.c
-> @@ -4647,15 +4647,18 @@ int cpuset_mem_spread_node(void)
->   * @tsk2: pointer to task_struct of some other task.
->   *
->   * Description: Return true if @tsk1's mems_allowed intersects the
-> - * mems_allowed of @tsk2.  Used by the OOM killer to determine if
-> - * one of the task's memory usage might impact the memory available
-> - * to the other.
-> + * mems_allowed of @tsk2 on common memory nodes.  Used by the OOM
-> + * killer to determine if one of the task's memory usage might impact the
-> + * memory available to the other.
->   **/
-> =20
->  int cpuset_mems_allowed_intersects(const struct task_struct *tsk1,
->  				   const struct task_struct *tsk2)
->  {
-> -	return nodes_intersects(tsk1->mems_allowed, tsk2->mems_allowed);
-> +	nodemask_t shared;
-> +
-> +	nodes_and(shared, tsk1->mems_allowed, tsk2->mems_allowed);
-> +	return nodes_intersects(shared, node_states[N_MEMORY_COMMON]);
+> diff --git a/mm/mempolicy.c b/mm/mempolicy.c
+> index 0e06273efd80b..bc8c07bf540ce 100644
+> --- a/mm/mempolicy.c
+> +++ b/mm/mempolicy.c
+> @@ -418,6 +418,18 @@ static int mpol_new_preferred(struct mempolicy *pol,=
+ const nodemask_t *nodes)
+>  	return 0;
 >  }
+> =20
+> +/*
+> + * Policies are rebound over the cpuset's nodes other than private ones.=
+ A node
+> + * removed since the remap base was recorded keeps its position.
+> + */
+> +static void mpol_rebindable_mems(nodemask_t *dst, const nodemask_t *node=
+s)
+> +{
+> +	nodes_andnot(*dst, *nodes, node_states[N_MEMORY_PRIVATE]);
+> +	/* Cpusets keep common memory in every effective mask. */
+> +	if (WARN_ON_ONCE(nodes_empty(*dst)))
+> +		*dst =3D *nodes;
+> +}
 
-[Severity: High]
-Can intersecting with node_states[N_MEMORY_COMMON] cause an OOM panic
-during memory hot-unplug?
+[Severity: Medium]
+Can mpol_rebindable_mems() fail to strip a private node that is being
+offlined?
 
-When a cpuset's last common memory node is offlined, offline_pages()
-clears it from node_states[N_MEMORY_COMMON] and rebuilds zonelists before
-updating tasks' mems_allowed (and cpuset v1 defers migrating tasks out of
-an emptied cpuset to a workqueue via cpuset1_hotplug_update_tasks()).
+In offline_pages(), node_clear_memory_state() clears N_MEMORY_PRIVATE
+before build_all_zonelists(), kcompactd_stop(), kswapd_stop(), and
+node_notify(NODE_REMOVED_LAST_MEMORY) update cpusets.  Until cpusets catch
+up, nodes_andnot() against N_MEMORY_PRIVATE leaves the private node set.
 
-CPU0                              CPU1
-offline_pages()
-  node_clear_memory_state(node)
-  build_all_zonelists(NULL)
-  kcompactd_stop() / kswapd_stop()
-                                  __alloc_pages_slowpath()
-                                    __alloc_pages_may_oom()
-                                      out_of_memory()
-                                        select_bad_process()
-                                          cpuset_mems_allowed_intersects()
-                                            <-- returns 0 for every task
-                                        panic("System is deadlocked...")
-  node_notify(NODE_REMOVED_LAST_MEMORY)
-    cpuset_handle_hotplug()
+With common nodes 0 and 2 and private node 1 being offlined:
 
-In that window, a __GFP_HARDWALL allocation started after
-build_all_zonelists() passes check_retry_cpuset() and
-check_retry_zonelist() and enters out_of_memory() with only the offlined
-node (and any private nodes) in current->mems_allowed.
+CPU0 (offline_pages)              CPU1 (set_mempolicy(MPOL_BIND, {2}))
+node_clear_memory_state(1)
+  clear N_MEMORY_PRIVATE bit 1
+  clear N_MEMORY_COMMON bit 1
+build_all_zonelists()
+kcompactd_stop() / kswapd_stop()
+                                  mpol_set_nodemask()
+                                    nsc->mask1 =3D {0, 2}
+                                    mpol_rebindable_mems()
+                                      cpuset_mems_allowed =3D {0, 1, 2}
+                                        <-- keeps offlining private node 1
+node_notify(NODE_REMOVED_LAST_MEMORY)
+  cpuset_handle_hotplug()
+    cpuset_hotplug_update_tasks()
+      mpol_rebind_policy(pol, {0, 2})
+        nodes_remap({2}, {0,1,2}, {0,2})
+          pol->nodes =3D {0}  <-- policy shifted from node 2 to node 0
 
-Because current->mems_allowed has no bits in node_states[N_MEMORY_COMMON],
-cpuset_mems_allowed_intersects() returns 0 for every task including
-current.  select_bad_process() then finds no victim and out_of_memory()
-panics the system, even on systems with no private nodes.
+Because mpol_set_nodemask() records node 1 in pol->w.cpuset_mems_allowed,
+the subsequent hotplug rebind sees {0, 1, 2} !=3D {0, 2} and permanently
+remaps the policy from common node 2 to common node 0.
 
-Would masking out node_states[N_MEMORY_PRIVATE] with nodes_andnot() and
-returning !nodes_empty(shared) avoid rejecting just-offlined common nodes
-while still ignoring online private nodes?
+In the same window, a concurrent cpuset_attach_task() or update_nodemask()
+can also pass a stale effective_mems mask to mpol_rebind_policy() and
+rebind a policy onto the offlining private node.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-private-nu=
-ma-nodes-v7-0-1be29f58c80f@gourry.net?part=3D34
+ma-nodes-v7-0-1be29f58c80f@gourry.net?part=3D35
 
