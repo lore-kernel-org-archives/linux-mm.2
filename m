@@ -1,71 +1,74 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 37421606A698
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 22:49:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BFAD5606A31A
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 22:53:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SLlqhto8
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GJzcBafD
 Received: by kanga.kvack.org (Postfix)
-	id 0C5A76B00EF; Fri, 11 Dec 2026 17:49:47 -0500 (EST)
+	id 8E4B96B05B2; Fri, 11 Dec 2026 17:53:49 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 09D516B05B1; Fri, 11 Dec 2026 17:49:47 -0500 (EST)
+	id 8952D6B05B3; Fri, 11 Dec 2026 17:53:49 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id F1C5F6B05B2; Fri, 11 Dec 2026 17:49:46 -0500 (EST)
+	id 784066B05B4; Fri, 11 Dec 2026 17:53:49 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id C6EC46B00EF
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 17:49:46 -0500 (EST)
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 41FBC6B05B2
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 17:53:49 -0500 (EST)
 Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id F20ADA0C0F
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 22:49:45 +0000 (UTC)
-X-FDA: 85533195930.27.0F1CFB8
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 33BB01C453B
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 22:53:47 +0000 (UTC)
+X-FDA: 85533206094.27.FD77E1B
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf20.hostedemail.com (Postfix) with ESMTP id 4A8E61C0003
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 22:49:44 +0000 (UTC)
-Authentication-Results: imf20.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=SLlqhto8;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf20.hostedemail.com: domain of will@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=will@kernel.org
+	by imf16.hostedemail.com (Postfix) with ESMTP id 735EE180003
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 22:53:45 +0000 (UTC)
+Authentication-Results: imf16.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=GJzcBafD;
+	spf=pass (imf16.hostedemail.com: domain of broonie@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=broonie@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797029384;
-	b=tleC/+2voCl9tvzct0HqJYH/qYbuaCvF+h7m3c2w0GP/CneTPyes8DUUQVZB9Hrz2u9q7m
-	EC2YbjaNOucL/WSi10hXF1USSXgDqQn2hQ8Y6dbZXzzsNVPT9Mr0t+tyTE0cguyxrPqzZX
-	WaVDGc6fKbo4nHPRz8ojujo2qPf6J4Q=
+	t=1797029625;
+	b=r8E1PZ0AKJwR0e4kWcqZ9W6X+y6qxLuoVmmFv5rWyYUeqhP5Nzoj9tysgq+tXwYtnsQwIC
+	Gxo0JgnFqO4TjZRg5qTDfIuGn7jDTVRl1S8/PuG5VhWR5D0jGeyd/bRFzAS+bn/3D0MlOH
+	zJCFJ59NF7gvqVsYfg+sySt6w03fgtk=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797029384;
+	s=arc-20220608; t=1797029625;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=833i7kQ7517uTZ7AzXSvsXDBnH7OMbCf8+x73crfElg=;
-	b=luYbb2LI0ae+EmBwNUtXk6P9ksXTVgsAGQWPi1gdnKNrOptapfrqCS5RJHJNsoJdjYZejs
-	tnQM7FHIO7uXSK35WTjywx+m3/RV/BOeE+Yv/ug/peSLuG8YhcS1rYHtBokd1U2NJgjBcd
-	yjqU1CyiRRXQSKUsnK2r8v3EBo6jJZY=
+	bh=DYe6zg1TdQqoEuwe1kxbgVD7IOjgscZG089KPPLehRw=;
+	b=SjV2F59/gR2Bt3LRY3BtrEID/tcvlrpF1Ld+3RxShpDBabM+l+J+5EePwz1wMmOECcj6NE
+	NC2Uf4PKNHhgXRA2sM2ZrRRq1mu+pukGsH8XbczCZONFmVlUuLopi51RXP2IBBnWx7ukGl
+	2+B4eN2aBx5GkuVFoLygY+iyOxiM2l0=
 ARC-Authentication-Results: i=1;
-	imf20.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=SLlqhto8;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf20.hostedemail.com: domain of will@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=will@kernel.org
+	imf16.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=GJzcBafD;
+	spf=pass (imf16.hostedemail.com: domain of broonie@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=broonie@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 7236A4394A;
-	Fri, 11 Dec 2026 22:49:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 635791F01562;
-	Fri, 11 Dec 2026 22:49:33 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 6950441748;
+	Fri, 11 Dec 2026 22:53:44 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 08CD01F01563;
+	Fri, 11 Dec 2026 22:53:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797029383;
-	bh=833i7kQ7517uTZ7AzXSvsXDBnH7OMbCf8+x73crfElg=;
+	s=k20260515; t=1797029624;
+	bh=DYe6zg1TdQqoEuwe1kxbgVD7IOjgscZG089KPPLehRw=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=SLlqhto8cbOyJl7GeNbHxVRWwVViqfDbWfMc/GO7+6h5eLOMH/YWnev5KkqfmErsJ
-	 Ys8uEc7aUhOZ3Z5vZZ5H/mmvdaaPseN9jWTscSOUnLg3Pgj3edrs8iGctNZ2AOjGIp
-	 ubt/j7DaZVEziUpnkrVS39c/cMm9T5yeBKomJeROT+oW/jtMsAQVsIEtn3ZstzUiRL
-	 R1GpmGcUSwMoMq84OzxzzdlpNxnBeJ3WTEXqGqBnhWOiYIlx97oncFrDeepmypmSVy
-	 gHHZMuDEviWT4g2/nKfDWLP33wk3h98z+vqAAniBDcElHP4/WXJXh7FrKuJf75hdpP
-	 MZOvYBqe8S/SA==
-Date: Fri, 11 Dec 2026 22:49:28 +0000
-From: Will Deacon <will@kernel.org>
-To: Chris Down <chris@chrisdown.name>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Lorenzo Stoakes <ljs@kernel.org>, Jeff Xu <jeffxu@google.com>,
+	b=GJzcBafDwFduZgac8n3uT82UJVJXMtyBP7xnlShY3rx9BC4pOZXMdJ59t5Ln51oVW
+	 WJ0mOXUeEfElygCuh3XSAGTPYfLBLXj0ijkwwyPzIyNxZ8HOt9tPsQlaYaimvYAxQB
+	 AzQRF3Dd2elNP0RCYMREAVnQ/SeKydGmtPz+gf/NX/h20l/oHTz/OV9Q5/7XnBpW8B
+	 ieGWPbUjB/3h65qcW7lZZgnUr9NURAgvV5DzYaE77Rv0MX1p/vTkD7iSuAHK/Z/x8/
+	 e5ChHBwS3kwejAElwR1OzavH8EKWzAM5hu9pBslBNzQuY08utG9zcGoMcyk79Rx6ER
+	 EZ5N/9IpBZtQg==
+Received: by traversing.sirena.org.uk (Postfix, from userid 1000)
+	id 2B77C3684110; Fri, 11 Dec 2026 18:35:05 +0000 (GMT)
+Date: Fri, 11 Dec 2026 18:35:05 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Steven Rostedt <rostedt@goodmis.org>
+Cc: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+	Borislav Petkov <bp@alien8.de>, Chris Down <chris@chrisdown.name>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"Liam R. Howlett" <liam@infradead.org>, Jeff Xu <jeffxu@google.com>,
 	David Hildenbrand <david@kernel.org>,
 	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>,
 	Pedro Falcato <pfalcato@suse.de>, Mike Rapoport <rppt@kernel.org>,
@@ -77,11 +80,10 @@ Cc: Andrew Morton <akpm@linux-foundation.org>,
 	Masami Hiramatsu <mhiramat@kernel.org>,
 	Peter Zijlstra <peterz@infradead.org>, Jiri Olsa <jolsa@kernel.org>,
 	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
 	Dave Hansen <dave.hansen@linux.intel.com>,
 	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>,
 	Catalin Marinas <catalin.marinas@arm.com>,
-	Mark Rutland <mark.rutland@arm.com>,
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
 	Huacai Chen <chenhuacai@kernel.org>,
 	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>,
 	Palmer Dabbelt <palmer@dabbelt.com>,
@@ -103,27 +105,35 @@ Cc: Andrew Morton <akpm@linux-foundation.org>,
 	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
 	linux-kernel@vger.kernel.org, kernel-team@meta.com,
 	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
-Subject: Re: [PATCH v4 3/4] mm/mseal: remove VM_SEALED_SYSMAP
-Message-ID: <axx9-G3OGqIwTPWk@willie-the-truck>
+Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
+ boot
+Message-ID: <0922eeff-a41c-492a-bfd2-caceff807137@sirena.org.uk>
 References: <cover.1796862702.git.chris@chrisdown.name>
- <a3b06d7b21b13b61fad5d3e36079f4871842e8ed.1796862702.git.chris@chrisdown.name>
+ <20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
+ <20261209203133.6942f991@robin>
+ <20261210015921.GGaxoHed-JVVbEFUVN@fat_crate.local>
+ <20261210092313.78d1a4a0@gandalf.local.home>
+ <axq_lF4hftlq50IK@gremlin>
+ <20261211114524.5ce24fe2@gandalf.local.home>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="+tBbrTcMajPGfh+F"
 Content-Disposition: inline
-In-Reply-To: <a3b06d7b21b13b61fad5d3e36079f4871842e8ed.1796862702.git.chris@chrisdown.name>
-X-Rspamd-Queue-Id: 4A8E61C0003
-X-Stat-Signature: kgxs7rkfbhny5ggyta6aeqc44yxf4kzj
+In-Reply-To: <20261211114524.5ce24fe2@gandalf.local.home>
+X-Cookie: A watched clock never boils.
+X-Stat-Signature: hz9zbj666k1osgty86tyjrw418nmox13
 X-Rspam-User:
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1797029384-52614
-X-HE-Meta: U2FsdGVkX197nVAj09PjGnQX30j4FZsBvRpg/oSpt4V6UEQS9pojjaArSNO1JeLz8ytRLy+/CFBbYd44hOrRCadCQndTgO2/OFlBkTZy1rdHecpc9o5pAWWbRAmjM/T/7tFWluwAMbno+QaAJXqMZM67UOpe5SwcGGDtdXOTQ0WIUQlmrzvc6zM9eB7Y6qgxA9EfrZXck+aBoMoZuAlrEgzao2U08qtIqsyHC7wfWgPbAX8MmYP7CW3Z9SLnNuPzQamBRTj0V7tfqRGTi4gHjiDk2R+i+2IkXJNHGAYC4f0TcBTYU5YvPbu2dYqd9N7J0V1VWDqS9j0+qgx+GofEP+5GImdHBgBSyZIFi5TYVoytjVajrNKohjczYytoQjlU9Rq0isAa91oV+PFylNn4Se16J0AoK/j9e8mYsivrQ5mYft2B1uRcfqiIUzz+SRUQ7hxYwaevfRJqGFAEZ4+VNVzNI2JxMbE0ebU3gjYBVf41ygEiijclYNnIUIVU2+QQBZE3ippmT6f1v/rMI0uE+jklPoscy70eeSwyX2XIdAKnlwO7WjSDL0LHeAjDOwb3vhm8ViOnG+EU6lcx2OlasOcrO9C0SDUNuyq2H/DhC4c4dRMV1NHV2RAfsgvd6mo4tKnW6uStZiNvfvBPPqp/kMDbPCSs3huEt+ngOkXqLy6e2STKyQoCCqk3LnUcUP5B2guRzmm7kI7i7x5nXYV+crKs5RYNenPfD7/Ioo6KrgFbwuARiVX9g976ww/YX80dJB9B8aJUXFzzkuIHfY2etGi04a1JYxDmWSwbHNMAoGzp1D/bz9GM4ZU+/CJpJQbHm06yLkd6R0+/tAOWNumGuhTlQ6i2MztEJB5KguLEwmWoFdB4X1dvEJT2vnb9umIvHHJ30bvALdYSCkQArrXlNESdsHDbpT8J5ySGce0efZbMj4aViQYJAcOJwNaqBWtGg1rvvvO6dixviE9qV4d
- NuhEi+by
- R3kRkAKcx9ScvchEVZ/A6zJ+lvYCg7AqLxD9rw3kLQ3Lk9808szgomwQD695HrucU9Ygco7f//OQh8a2z0vn4CIfrAQKhM6K4+wnAozHa9R8MMfi/hR0LKXIGgxx5OJ+1vnjInCemWAEbPw4oCbtuRwBqXk4WPNrJer8J22vK4BuFdpB9LPDME+ENmdoYpZAwjIQU/P2MDGx/2ovbbkjdhbs+fJ7Sii2wdFoc/OqRmrwfcnrYCAZDJJbAWwp1r8DkK16XTf2ez3xcV7wwLWRpkBZVlaIP78cazJzKWQ0lBiN8FeY28Y6dIJXiURpU5t2Au+1U/cKTgLF7JWT7g3uM9d6pZ1jYVQ7p/lwLbirHPix9rnJ8KqCCvej00w+/G89vGxVWHdTQ8Hn/oM2brbvz1VXVRvlOMLziD2dAV7QI1MWh9sJK7MZnHxDxcwa46DTqODmPvDnJmpCTKoAb0JcT15oiuMMZebk56AZBQhrTm9peYlYtx4/OMa1kTvcbUKQMYlqYEmm6irm5cNsbzfZliFMCEVtl3vLB9Y2ku0ArrFiugShyR4NZT4Jcy0dL9Vv/v6P/
+X-Rspamd-Queue-Id: 735EE180003
+X-Rspamd-Server: rspam09
+X-Spam-Status: No, score=-5.2 required=3.0 tests=BAYES_00,DATE_IN_PAST_03_06,
+	DKIMWL_WL_HIGH,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1797029625-512017
+X-HE-Meta: U2FsdGVkX18rUNvVtIpRNqGjD/gj6lbyFCiK470xA+uHDgovblH5iFUJoILoPEFwBSvo6zw517MAgZaROrX6ax+MGE5Gwd8QTSkpe+HsHkvt0+3KfD3pMtRfts6tFemh7B7so6pwVSifNBUKY1F67rQ++hOeRA4CkZhQK61KPpAHuDwj+LtrynfigpebGi3DMdtENg/+8SiXy5Mr7e8TELPK0p/dbRbyuHNsSO8av38/App8oeYq+wBFVWXFW9Ni3APaLDST3142jZS/9OrCuuGclbmaQl675ROjUVFiLZjuQY112A2+dnwOv1ip8mPPfDxZ1kgA3dttDOMIoBgdjtg9bwsSISwbaEQ/aJb+igBHCpXsnwvIxduzq+/bmyNH6KrlUX1fccS7CipuvnODvqlzWs2n9sFGp4ybstCqQZE2yK6Mut07c7UNk5jecw8HNN7T1fXch2hf7MZVmO22Pc1XAFd6VFXynqK5sq3tGfGrLYbaqK6f54No9u5gyiExZU7EcfS5cfSQLoPaxmPGOO/FIZGGbbnZELBwhIZwR7nbDYb1V91XbApFx8wblgl/RPLHYGVuduK69mJbmHCoNZqoBg/8jZibKBL6i2f5s/U0JF/JensMtpeTokBaSj299JhiJL6Yr5XtMQDDf5VRigp9ShR5omYJY5aLHphav4Ka/Zx+PUCLMzvMZQ1cEAV++rRnPBTNeDk8/AQtwZ66EmRv30CJN3bNdJ/Qr2fMN1x8n2pyFbUUSPmgqc/pzPQTJxaXw/vLxagmX0/rDPrnG52MBR1n3ktjolGj3kjd68SKERSBp67QvJ7aRMDkxHTkZnKCoB4mrhxNLe0XHdBtUxSNrUsCjcGjVKqHAI44omaGUMTy9GuLes7ZpHo9KyjBgJxPMNW5cPqH40CGqaST9s66Y3A25Q1ZP88dXLv9DEtc3cIRI9+eJpLIkMVNR9i8aEmw1dMkfsl2Wm2oBS3
+ et9J1ypl
+ JCg3otfd0xradti6EiQxx+YIhQ0wbyWYp8HK85sGYjI2qXJDmDkFLFIc+hFQn19tSUURyuGxWJfLruTacoAaknnNSyLLt11y+z+J1rmYnGyASNYsltDUuz76P2WW2V9L9LOxA7larsjftpXGoFBYHpKICArtP9ynZhcTX6YruVirIkQ5i1XB8I4wBq+Jj2fn1B4RYJqOIZM7wZbLx4RFwapxEInWefY/TaUumUqjk9f8EIb77OAgQFCUu+Gsjw5GknxuWOv8scUcftUiV7Te/Lrrog2yXHdK5qlrOGsCnFuskQ60R5CfUF15eVY2bUpKn83qxKGdij9InF3AxJwUlf1oZqW776iM4KRpsbsKUBnzYEIXmXkLfITJ8hl1johwyS43FZXc1gWmeTeX2PJ6//YroL86FazYjvrqBE0P9B7T9f9mdvCQ8gBmLi9mTI3pQoiz3ckMsn/vRXt3SM7pz1BeOHzFK4Hmhj75FC3tiAw+9ZVKm614FtIwU3yYkh/DxtX7jYBxtgt2To2hUP41p6LxEAno46yuN0tmRAnvUeyuXPHIazyiQc3jEgBYp68/KJFCL
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -132,64 +142,93 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 09, 2026 at 07:32:57PM -0500, Chris Down wrote:
-> __install_special_mapping() now seals system mappings itself, so
-> passing VM_SEALED_SYSMAP to _install_special_mapping() no longer does
-> anything. Let's remove it from the callers, and remove its definition.
-> 
-> No functional change.
-> 
-> Reviewed-by: Jeff Xu <jeffxu@google.com>
-> Signed-off-by: Chris Down <chris@chrisdown.name>
-> ---
->  arch/arm64/kernel/vdso.c     | 9 +++------
->  arch/loongarch/kernel/vdso.c | 3 +--
->  arch/riscv/kernel/vdso.c     | 2 +-
->  arch/s390/kernel/vdso.c      | 2 +-
->  arch/x86/entry/vdso/vma.c    | 5 ++---
->  include/linux/mm.h           | 6 ------
->  kernel/events/uprobes.c      | 2 +-
->  lib/vdso/datastore.c         | 2 +-
->  8 files changed, 10 insertions(+), 21 deletions(-)
-> 
-> diff --git a/arch/arm64/kernel/vdso.c b/arch/arm64/kernel/vdso.c
-> index 50596dab23f9..542adc47cd02 100644
-> --- a/arch/arm64/kernel/vdso.c
-> +++ b/arch/arm64/kernel/vdso.c
-> @@ -127,8 +127,7 @@ static int __setup_additional_pages(enum vdso_abi abi,
->  	mm->context.vdso = (void *)vdso_base;
->  	ret = _install_special_mapping(mm, vdso_base, vdso_text_len,
->  				       VM_READ|VM_EXEC|gp_flags|
-> -				       VM_MAYREAD|VM_MAYWRITE|VM_MAYEXEC|
-> -				       VM_SEALED_SYSMAP,
-> +				       VM_MAYREAD|VM_MAYWRITE|VM_MAYEXEC,
->  				       vdso_info[abi].cm);
->  	if (IS_ERR(ret))
->  		goto up_fail;
-> @@ -254,8 +253,7 @@ static int aarch32_kuser_helpers_setup(struct mm_struct *mm)
->  	 */
->  	ret = _install_special_mapping(mm, AARCH32_VECTORS_BASE, PAGE_SIZE,
->  				       VM_READ | VM_EXEC |
-> -				       VM_MAYREAD | VM_MAYEXEC |
-> -				       VM_SEALED_SYSMAP,
-> +				       VM_MAYREAD | VM_MAYEXEC,
->  				       &aarch32_vdso_maps[AA32_MAP_VECTORS]);
->  
->  	return PTR_ERR_OR_ZERO(ret);
-> @@ -278,8 +276,7 @@ static int aarch32_sigreturn_setup(struct mm_struct *mm)
->  	 */
->  	ret = _install_special_mapping(mm, addr, PAGE_SIZE,
->  				       VM_READ | VM_EXEC | VM_MAYREAD |
-> -				       VM_MAYWRITE | VM_MAYEXEC |
-> -				       VM_SEALED_SYSMAP,
-> +				       VM_MAYWRITE | VM_MAYEXEC,
->  				       &aarch32_vdso_maps[AA32_MAP_SIGPAGE]);
->  	if (IS_ERR(ret))
->  		goto out;
 
-arm64 part is fine, thanks:
+--+tBbrTcMajPGfh+F
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-Acked-by: Will Deacon <will@kernel.org> # arm64
+On Fri, Dec 11, 2026 at 11:45:24AM -0500, Steven Rostedt wrote:
+> "Lorenzo Stoakes (ARM)" <ljs@kernel.org> wrote:
 
-Will
+> > I mean I'm glad that works for you, as above absolutely the complete opposite in
+> > my experience.
+
+> > You end up with MORE to review, MORE volume, and I find the people are more
+> > difficult to deal with because they just respan 7 times (or more likely
+> > their LLM did) for sashiko.
+
+> I also use patchwork, and only look at patches that are in patchwork. I
+> ignore most the stuff in my INBOX. This makes it really nice for those that
+> send you 10 different versions in one day, because patchwork only shows you
+> the last version. All the other ones are marked "Superseded". You can look
+> at them if you want, but by default, they are hidden.
+
+I'm doing a similar thing with b4, IME that works a lot of the time but
+over the broad base of submitters doing weird or unusual things you
+inevitably get a bunch of things where new versions don't get identified
+as new revisions of an existing thing.  The failure mode with b4 is a
+bit worse here in that you have to manually track things so you do have
+to pay attention on the way in (but equally thanks to the subsystems I
+maintain I get CCed on a fairly large volume of things that are of no
+relevance to me so the initial triage is helpful).
+
+> > My inbox is already a disaster and I dropped all my reviewerships over this
+> > AI flood (I simply don't have the bandwidth or sanity for that), and yet
+> > there is more and more.
+
+> Hence why I use patchwork. I tell people, if they don't Cc'
+> linux-trace-kernel, it doesn't exist for me. Now for the patches that don't
+> go there, I still have my internal patchwork that reads my INBOX and it too
+> only shows me the last version.
+
+The volume is a real issue no matter what.
+
+> > I would suggest listening to those of us who've been dealing with this for
+> > months and months and are somewhat at the end of our tether with it.
+
+> > And again, I'm glad that somehow works for you, but all my experience of
+> > this is the complete, diametric opposite.
+
+> Perhaps its the tooling you are using. I've given up using my INBOX as a
+> patch receiver long ago. I'll still go through it and reply, but I skip a
+> lot unless I know the person sending the email. Which is why it hasn't
+> bothered me. Yeah, it's annoying going away from your desk and coming back
+> with over a 100 email patches. But I use claws-mail which has a quick
+> keyboard shortcut to select a thread as "read" and I move on. I'm told mutt
+> has similar features.
+
+Part of the trouble is that if you're working with a popular subsystem
+(in my case mainly due to lots of driver code, in Lorenzo's case I think
+more an area where people have plenty of exciting new ideas) the volume
+of things that are sensibly directed is just very high.  Even after
+dedupling I can see 50 new serieses over a weekend that actually need
+some attention, a lot of those are just simple standalone patches so
+relatively easy to handle but still.
+
+> > The human pass is critical, a human brain is critical.
+
+> > 	AI + SKEPTICAL expert = force multiplier.
+> > 	AI + anything else = complete f-ing disaster.
+
+> > I deal day-to-day with this crap, banging my head against the wall
+> > wondering why I'm having to put up with it.
+
+> Unfortunately because it's here to stay. We need to come up with ways to
+> handle it. Banning it will only postpone the inevitable.
+
+I imagine at some point people will notice the econonics of the
+situation which is likely to help a bunch here.
+
+--+tBbrTcMajPGfh+F
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQReagvpf3TrrA7BoYYv73Ows9A4iQUCaxxCUQAKCRAv73Ows9A4
+iQSTAQCzskLAYedoDLmKf+DuEEfuXsmk+ir0TEDWwne1Ywr/zgD/ddio46/XbZdV
+bmNy363UVCNgoQSq8ZPwar5Kn73VbwU=
+=OZe+
+-----END PGP SIGNATURE-----
+
+--+tBbrTcMajPGfh+F--
 
