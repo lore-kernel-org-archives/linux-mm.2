@@ -1,104 +1,103 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1B21F606B582
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 07:07:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 94274606B582
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 07:08:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I5JPWybK
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BWcQqoKG
 Received: by kanga.kvack.org (Postfix)
-	id B73816B060D; Fri, 11 Dec 2026 02:06:04 -0500 (EST)
+	id DBD5D6B0604; Fri, 11 Dec 2026 02:06:02 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B232A6B060F; Fri, 11 Dec 2026 02:06:04 -0500 (EST)
+	id D6D9A6B060D; Fri, 11 Dec 2026 02:06:02 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 94F276B0610; Fri, 11 Dec 2026 02:06:04 -0500 (EST)
+	id C0E3B6B060E; Fri, 11 Dec 2026 02:06:02 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 62F406B060D
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 02:06:04 -0500 (EST)
-Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id D97C2C0939
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 07:06:03 +0000 (UTC)
-X-FDA: 85530817806.09.60F1156
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf06.hostedemail.com (Postfix) with ESMTP id AB4E418000F
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 07:06:01 +0000 (UTC)
-Authentication-Results: imf06.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=I5JPWybK;
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 8DE2B6B0604
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 02:06:02 -0500 (EST)
+Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 26C37140937
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 07:06:02 +0000 (UTC)
+X-FDA: 85530817764.18.398BDF2
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf14.hostedemail.com (Postfix) with ESMTP id 0F894100010
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 07:05:59 +0000 (UTC)
+Authentication-Results: imf14.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=BWcQqoKG;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf06.hostedemail.com: domain of devnull+gourry.gourry.net@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=devnull+gourry.gourry.net@kernel.org;
+	spf=pass (imf14.hostedemail.com: domain of devnull+gourry.gourry.net@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=devnull+gourry.gourry.net@kernel.org;
 	arc=pass ("kernel.org:s=arc20260519:i=1")
 ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1796972761;
-	b=6MYvidJ/hyOVpMbCp8GLZCYhRGFpWpqXnIgCZTvq/lBy+pX7kcvePkPZCbyrXl0vJrmHoV
-	lUNTqnlKO0Nvwfg9SZOILlJOCuTa4YzjPGcZeuINs1eh3p70wJDgzjbaEv/deI459OFUoP
-	szMyM0+aqeEi2wLmcUZv00mbv/ytoUc=
+	t=1796972760;
+	b=pTrp1yLo0EWVRluZyT8shzLMhWNh36Wo5wTN7GaUaDZXxSu7bBQcH9lRq1zKczfcfPVg7T
+	UJekQxWgNWBdUJ56C/TXK4XRKrwWjyFM5KSPNZSZgnBP3ugpGk5JSG2/cQiru6zqcZXGC7
+	oQ+wWSktLcEfuKvukiC23pMhRsRuIiE=
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796972761;
+	s=arc-20220608; t=1796972760;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=ssb5grge6WVAxLX8lPlOOc2cG1sIpuPWqMhZH0M1Ud0=;
-	b=3i4MHnG3R6eCv/1arH8Y7/OSCLs4d7g4+Rr+rjl1gyNhtv+nWNtdWyvsWyh7lRKLhysdB3
-	2hWse4DL8xwIa+yG8NStFsrl4W+XSoaKm/IHx+M2bgJkY820WEkQNEmIcvTodixUN8ugGE
-	OphlnQn/efoxwQlr7I11KHkai0YK0XE=
+	bh=FjV4KDxPS+hFRpDigfD2UKHOZuCWix9jOHsTRLvvJms=;
+	b=nUKAZuBP47XkbRlwkh+K631zxI98CC87er7X4VPNmoJx69ekqu3fmk3GuVa0Ns+zsNqeh4
+	Bb7gPwvP0Px68PuOKTM3y3to2dORJsJLNyXCZPvOfATWUtvKBVDRkbZkJVUF1kUPPBG4SU
+	s2U4zWlHhAaGrIOCzxhSUe+m/XZnKIs=
 ARC-Authentication-Results: i=2;
-	imf06.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=I5JPWybK;
+	imf14.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=BWcQqoKG;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf06.hostedemail.com: domain of devnull+gourry.gourry.net@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=devnull+gourry.gourry.net@kernel.org;
+	spf=pass (imf14.hostedemail.com: domain of devnull+gourry.gourry.net@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=devnull+gourry.gourry.net@kernel.org;
 	arc=pass ("kernel.org:s=arc20260519:i=1")
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 84B8B4596A;
-	Fri, 11 Dec 2026 07:05:56 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 8D40E61F63;
+	Fri, 11 Dec 2026 07:05:59 +0000 (UTC)
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796972756;
-	b=PbUp7ksFGcgiKgDR1CHqqH1Z6APoQ1R7RYM7qWhWh/O37572Dv0mMVE+Lx/ZQPg4hcck
-	 eYG0h5LVRNu2umiNf0OzR6xHwtkDXgNopK+kJMPDuH1oNesvCYeSu4ilabGX94AVjkVti
-	 ixdyFspQGLLgmO54rB0iy6Y2OqeYBmSUqsnEgi2LkUsPV4lAROHcg3Lmys6zWxbSUx609
-	 uveBsBMu53UyPSn8hd/khSYxxM7ddT+LjaHLhJBEpAWbQTV6Z2S6N4pMnDy9SrZ9hayDK
-	 o1xiTVJgQkhqTHXZUYyu1ZslX4GenZQJeNt4zIoTzDihWDdcj7Fvf0ZYNWJpFLr5Pnw==
+	t=1796972759;
+	b=cUZAYWTxVdIPnWwohamPjA3CU4bryvqmFrL1JX5rxYc4mcQqJGvc06B76+d02s7HBCew
+	 bQTY51rYC5u5wOh6A/5Cz+khLT+XuApsYlYodI78mgjFL/veqGKk0roFUgAeoje0ZojvD
+	 yjzd16JWvYPkWDlBcGk82g9D2mqFA5zzd71IVH3SvIZhUjCffHad+ojo/ihGYgXHBKkT5
+	 Tww0SCBlT1bomtgU8Df8VRCxHjnDc5tjtZoyNLHWvi47LtLwzzaFd7AK1s2woMwUMnsOR
+	 L7HsyqU1P/MAtIC5HjGRPQe7Cde2DqABjnNC84874GBcIEKMzavlmR2gA6UV6W8OGnA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796972756;
+	c=relaxed/relaxed; t=1796972759;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ssb5grge6WVAxLX8lPlOOc2cG1sIpuPWqMhZH0M1Ud0=;
-	b=gJpuFWBniHzB2aT38zI821t94XLjwLLX6x3pSmGx9V2N9AsPGDRzgMvbu2k15YlzQ9TA
-	 QTYJ6D/uMfqBdd8EQY025Ji1ZFpDfN9XBSndl6RrOAP8WD3fxbiiIwKBG7FCAEg1RAC9J
-	 F/YBmWcpVXozsPou5s21S9LhdqjqOeFCPRBv8sps2wDaLVUu8qa3hQtxEdgAbzFIlnib2
-	 9sBsYgr+u06Yd7n63M27f0cM8BEaLP30jCs3o4oFj3EygzKg0dXaide/jg0JthkF8JAd1
-	 fLJ6uyr8G/wtexhQL1B48LLAFWl1PK/40pAGccPikz7gc9D3LE86tNHcJ264niFuBWQ==
+	bh=FjV4KDxPS+hFRpDigfD2UKHOZuCWix9jOHsTRLvvJms=;
+	b=J3n/Qtseqquuudg3Osvmw+WGzx0E8UF2MOzt0LQ3r4y1CvMWDEPgKWLmUijz1jEWSMen
+	 6ZvpYNWYMR7ZbG1Ivuj9NXIAGHfxN/hTgBQt5S+1DvnYqJG8ZyqaSxRPrJfQQO0k7nN1d
+	 6f6VtV5mjaqkepA4vOl5PRfiI7tec0cM+T/EzJWs66Uq5DGaMb9x1qVmYNeVZZgquzSlz
+	 fBpKCk739uV2oEF5cXtMw+JCnGb4P8Uhy2R97sHUWiIDvQrR9v2Cpt+5kd5E1NuJrAvfk
+	 pLKZxTR8hAEaPu9xCIV9gqRI+g8/sxUYb1n86qzxacRFx3wYbpOsETEPYeB5mHEmHMA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2708F1F02814;
-	Fri, 11 Dec 2026 07:05:40 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 01DC81F00AC7;
+	Fri, 11 Dec 2026 07:05:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796972756;
-	bh=ssb5grge6WVAxLX8lPlOOc2cG1sIpuPWqMhZH0M1Ud0=;
+	s=k20260515; t=1796972759;
+	bh=FjV4KDxPS+hFRpDigfD2UKHOZuCWix9jOHsTRLvvJms=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=I5JPWybKAJVZDDuhdpmXC9TXdZauH7hQKkqLKvII+Vc30UzcypGaZdJ7iKYkpqEB/
-	 nleSc1pJTtqHSjogYYkQk+vGgdlYme4U67+bMJkDLQx/h4nmvhyL2rqHi1UeM0Yag4
-	 JWCu/3Vc8+JsgyG+Yeze3Aq1DVgaOT/pWYeuWG8YmD6s8pkoeFKUEJ5ApE7eCecQqU
-	 92qaVoktTh8JzqibO+w6kH1qsZctAg5RhKqSqXDqfyIi/TSRPcyUZyFfHM75Za+zhw
-	 4qzxPQasMrIbJ3Jqg2n0WzankBxJUqVxp4/8co5RtXnaHQPD9ZQIxbZfyWinaYyP6n
-	 +Dx8kP2LBlo7Q==
+	b=BWcQqoKGImuhK9osLxXd9A3Z0afliqIeEOfva1Wh0Or7sZ7BmZS9N0zePYUvfDDWI
+	 EmnCT/SU0ESaWfV9bNBP4DFXsD3FNVy4MzkTBmt02Tbn+3oEzkYenkdFiHRi0gO1A0
+	 WWABEU2AREnuzhbzjJESUahzghL7GkGPi7NR41ho7uov7FJgMNGJ2JiuC2TIAWlK9/
+	 KFiHjWMPtM3lDQnWHLeYhPrlDx7wnhJ45yi1A+VciP8BZ+7KUIaSunRZXzCrfTnNIf
+	 sPY1A0Apj6mpQXBXs5Dlu8G6XmlVNXNAuj/1ZBrJMJn5Eqq7MgumcUDW75u398NBMJ
+	 CQMg/5u9IkFVg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5418752638;
+	by lkml.kernel.org (Postfix) with ESMTP id ED30452644;
 	Fri, 11 Dec 2026 07:05:26 +0000 (UTC)
 From: Gregory Price via B4 Relay <devnull+gourry.gourry.net@kernel.org>
-Date: Fri, 11 Dec 2026 02:05:11 -0500
-Subject: [PATCH v7 25/65] mm/mempolicy: queue only common memory for
- mbind() and migrate_pages()
+Date: Fri, 11 Dec 2026 02:05:14 -0500
+Subject: [PATCH v7 28/65] mm: add the private-memory node state
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-private-numa-nodes-v7-25-1be29f58c80f@gourry.net>
+Message-Id: <20261211-private-numa-nodes-v7-28-1be29f58c80f@gourry.net>
 References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 In-Reply-To: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 To: Yury Norov <yury.norov@gmail.com>, 
@@ -159,11 +158,11 @@ Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org,
  cgroups@vger.kernel.org, nvdimm@lists.linux.dev, 
  linux-kselftest@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972716; l=1280;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972716; l=5626;
  i=gourry@gourry.net; s=20261120; h=from:subject:message-id;
- bh=8izxy41rMTa/Awrpn0Hbp534/fpqYJrWBCAvsrwyVFw=;
- b=nmMORKC/JhFXKEsevF8vVZ6tdP6APJIA4unhzI0ljroq82P6JezfsCMg5olsverpqX/WSbb6b
- qmA7w3pT1lsAdAl8bh/QS9AoTlDYe3/sf5gBl28nfxDocOLu7pzw5DG
+ bh=Reb3pjkl2+m7Bp9CmlEOpq9CKqopnFhSV/j9HEvetaI=;
+ b=jCY3eBfWgBeidNn0IgNJ/Mno8vQ1SDcCZdgXRGTs78HOLN6/JpjGfOPJAERaNyCG+yE7YpcyN
+ VWL3q+QczvwAo3aCTQSnDhjANkdE+BOHvUm7IsHl1HULFClIh0drM19
 X-Developer-Key: i=gourry@gourry.net; a=ed25519;
  pk=BZWDlx4htkR5KcvGjGtSDfx1tM0E5dlyBR43FEhjWVc=
 X-Endpoint-Received: by B4 Relay for gourry@gourry.net/20261120 with
@@ -173,16 +172,16 @@ Reply-To: gourry@gourry.net
 Content-Transfer-Encoding: 7bit
 X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Stat-Signature: q1orie34c9xfws9hrayewownh9s9hcnk
+X-Stat-Signature: oripj3b9obwnbpz7cx9jibucw3i6kifn
 X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: AB4E418000F
-X-HE-Tag: 1796972761-665623
-X-HE-Meta: U2FsdGVkX18MOdIeh66HU3sGOD++NazLWzVBIGUoO8QfRtOmXbIwhV/10T3amyVvd7KDfzffY5D9yMgYhFDTmmI2yax2GiEZPLzrCxr4ckIAB0Yc6FfgoWSYjp3KZwuRsl/BTT7YKhOV/HkFYf57zUi6ARWm2rxFQSJbR5pJS5NvwR42XF3nXDDYQg808XgKvIq9v0SRiAm6yB1DsYUK1WACOQHx3wBfZgmEK8S5C25HvLHNyl16KANjhqhVATvrx1wHkqdZf8lUX5KePUDr94YPaJzB8UIucOCAgdKB9p7yO/b/URZuc+Oyu+kDAAElW071YFLgUsEmbl0Zc+tS+eKf+BXKMWYvUoRl2iVY5E01TCOKxioJWVt51RGt+fGT37EsLJFvRUfJ5Vuvd0vePYdHGEk+wAsTl6eWZsBijssnpNnu/Ogy0EtBpj9upGxFDc5ao4oDrOUXFXEmZiRFn7dsosfJbi7UfiJl7w/PB2HRLCsmc2LtdApeIph6OVHph2EHLyxLode2VJqVJr4B7tocqiSTzavueHGJHwyE19zUatKjB7MPz8zzee49TrsGav5jzyK/pguqGm9wzbubpuwNHlObENcnVF1pSKr6thXrWYupYdAMcXvVbGlv7VETh+gTwYD8L9Ni//37Lyj/WJGVo6Btm724XQ9JJFQhEpxdO37O1iTljdMiwAhYjCoOeKfyujB6zcrgSBJE17zgyHVHR8CmlfG+9+npqoW7b21LWZxsJrEc0kxmgYXQLCRbnAqYRmrwZdpp38Lne8S68mqbkTLbBirVqZiV9D9oWhN3QZzUsXvuEZDVfz9fhVCzk7uX8kpxvJf9AryZvaznJGjYy+BU8sm3UAtkCqZEV4D0xm5A+STRrmTLX/D5I489w+o5QpHTUH9opYnXEOCEnAZD/7lNBrcDcXJ6F4kKrm9F3jX8H41QPfq/J/RXcjDDLQab+HzrSXqMe1kSeNX
- 7nAmup3I
- fKoNvY2eryyuOGqR7Fbak1JRvWeUUCgVas/xNTeABHCJu8FxnZ29PgNONRF++gZn7oi78jbwZ4qOQA29vPzznJqOdGk3NH155UzXmKXxCw9j8t9G12p1M1oNh4ZmsOW1pYkMzD2c2p+rJ8uDXHmf2lnjDkcljF5esjIRAleyn/kMsWZAAsJ1qM8x+o6YTr0UQu52LP6vxUxbGzsHbFfGR8iwDy+pteyyP5Lig8ivR4hbz/Oy5JRrdWGdK/c2WQRmZe3w+Ld0ECOWnl9bqcySsOGQjETTXn3N2aVprrKMXlLOAvLF+dmpn9k/j+hTrTaaB4YnUDOrJQAzoDMpKaPIPQM3KD5ySmj7vgZh6b07WIb8m7A5rRVEw6EGjAGTFILL25707LnUu1QMTRBcq7CtRAMR8xZWRGQlvf8cztlU0ayiipaaYM7ZNd3VS8CkjdS2qzmVo035QHxR5q/8ybgF+zPUwb+RVTETXlrhE9ynONuzOK5t4+fIWBoCIYdrRkGAtxlTC14p+E9h+MWcq/NK6Y6cQ5reQSsns4umcqmFum5FX3mHOBByHcGzg3Gj7JGkZyf9KLFpdZJUc6oR64SQAxdKy/lBD4SmMmwRA5kbMyjtwoSh3eLp3xxcXKLd+jE0FKrClx75KcGyzr3iNvowmF2dCPmPnPRvxWxugiC12XGP2Hy5OrBx0JMmfz+XMdet6eDr6S+3Iiy0EGYxrkTboaW1zbM4ym5s3GM9+QWYdZL5810iuIOaw16v+9dYV/pAv+lJMPCjoOKgYBFPjmcoxU+OKmv5F+ehDR/+1W9Wj+ztZxCs2EOVi7s6gJwyLvKue2FT2
+X-Rspamd-Queue-Id: 0F894100010
+X-HE-Tag: 1796972759-502273
+X-HE-Meta: U2FsdGVkX182xj8Kur43ZG8j9p+yJzRMR/flk4SHLGInAZ7oRFmt3zEdnbDb6nIdmc/BXruTBF+emvQMGSITiC8TjSY7f1IHBaniFuaIpn+YpH5r51osyQ83J9nTJgggtjVOFXn/1+SASt/6IMnnJkf79FpVqbpPVt68ml39HQxEHiVW/OmD7QAgSSu0jT2sQtG1PU1TII8hZeS24friKU8wF4gH2r+sCi3Zg/81Soob9B19WiUynZA0bwTv+Roy8nWvlgqYp0H7BZ6qQoOQXoLbb/gmmmaWPHZ4JtVLJ3EYr8liZrsmnLwM2FrGH341Tz3yyvIp5+/6FglRRkXFk9uAQBUTj3oyKEkkWJzZ5/ymYKEb3tCtTUpQdUERZGpA4C2SSv/TyAgRTDflcOeIp25z+8sjjSbKHDVVWFMzAQh2fW/IfIP3cZUgSkbfPL2P95kA+NzrRtutFa4y98L62JK2i/XhlFasJCbsskSSAu6RbtbEg5zlIGm+SJZmZNP7Jvn1BvhJbBtR2Srga/v1bvDtbOQzMg/YdjKfu/rnqy6D/aX3Naslh/7gDpFZK7yChN006LUZjVR7Fpp7CPk3eQZQ5YXRSdeWtP2cBf5564pC6Tbuhg2s5b/aE70uVrR4hJEuHuh6xXrEHf2CRuNZOeWzS6DASMOoJRLOo01KBqJwrLMf2OAYZu56JypWgcJ8KrpcFkYmbncTpX0tcW/3KnsuAOqURKkjjLPwezsOLR6rCcRUjrjXwijopJ/jB1j7grpuAOF+S2DuTAeMroYuekjmexQarhUWY5sV2BH6uHucwAt4V1jSTjMs5Pbs1XpRaEjys6id+N3JthuWmSEMAbuL1qVSyy6o6gYl5+0a5hcFN2lr8howRi5ZD6FsJryeyX27Mgq2P//GoLyzLq6Y7YVpF7I0wWBte69aBpzJwbyiT8hebHZFydA62PdY/i1mYuBuJKf7A/9087hCRsr
+ hNYQWdzN
+ xYJzuvTvqw27xIT6JSlBeLZ8oGR0C61+cSUCnl6uXPYwbhpMPbco1XnmueS91G2mKsG1Ko73odRK5X4gxFM1O3DoBxjQYu8ulw/ckix2BmvCcMfTn973q1Z8vWAPcB3xvWG+NY17mOl4/4qNbbflzun4QiT0Yx9II3PomcmT5rCZwUNKZ2Vshr98qRS0xTrAtwLK0pPCefI/MORHNSFY2/fHj0yifd/rPHO7+STBNbosAIUsZz2//sZ0H7Y6hh7i4ToNx3exKtfM09NezEB5NUdZlsytbcvL6LcQM83dV4Lgq+gc1CNd5jB03RvGg94UjsSeqg7PHMGglQDvOFUizQI7z0heAyAwtrKogd3yqYhUFDrMxTIkdfuvA47cfsAvSy/OVYhYAuQwtc51PSkbEZGX13nMahLNQhkkytfoJBXw+Tv2oelZPK09jTKePMucx/rrUkNTyl7Yiz8kfL0v/8gZAXzMSjkEnapdSgHYzzsOUtYw78irnuzl520yEot5fUusINNDUGYTTZDlq+jRmCWK3lakaouzGvyj8w8yJBlnnn1kpsi2fB3DrNDAlwDkY18oQUq9YhDjgLyUpT1xyNfn3pFfLzxXcyc2fWcgoEBQwcv7c3ltSWpgI/rSN/i4IrVwuWlDA+jiIkw+fgfmQXHFxfRPwdU7wP2QMztfpWR4TqqichYJhtJWH5HQXHN/MCFSUbSrdIyo2AYjsabri+9L7Lsx+MDfVQwVjSeNJsRvRVRoPfJbxgizMzNBvsiXgqlNFHnZDBc5F83PnFpegZjCOYe3R0eb01s7uKLQvLXic6kZOjI9fKBuLbC+9dqRIRKEy
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -193,40 +192,142 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: "Gregory Price (Meta)" <gourry@gourry.net>
 
-mbind(MPOL_MF_MOVE) and migrate_pages() queue folios from a task's
-mappings for migration.
+N_MEMORY_COMMON describes memory that ordinary allocations and MM
+services may use. Some memory is online but is not part of that pool.
 
-Queue only folios on common memory: convert the ZONE_DEVICE checks to
-folio_is_common_memory(). As with ZONE_DEVICE folios, the skipped folios
-do not count as failures, so MPOL_MF_STRICT does not report them.
+Add N_MEMORY_PRIVATE for nodes with such memory.
+
+N_MEMORY_COMMON and N_MEMORY_PRIVATE partition N_MEMORY, so a caller can
+drop private nodes from a mask without also dropping memoryless nodes.
+
+Expose the state via `has_private_memory`.
+
+Without CONFIG_NUMA, node 0 holds all memory and none of it is private.
+Make the !NUMA state queries and iterators treat N_MEMORY_PRIVATE as
+empty, without changing how they handle other states.
 
 Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
 ---
- mm/mempolicy.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ Documentation/ABI/stable/sysfs-devices-node | 10 ++++++++++
+ Documentation/mm/physical_memory.rst        |  3 +++
+ drivers/base/node.c                         |  2 ++
+ include/linux/nodemask.h                    | 12 ++++++++----
+ mm/page_alloc.c                             |  1 +
+ 5 files changed, 24 insertions(+), 4 deletions(-)
 
-diff --git a/mm/mempolicy.c b/mm/mempolicy.c
-index a0bba9f835a6..0e06273efd80 100644
---- a/mm/mempolicy.c
-+++ b/mm/mempolicy.c
-@@ -693,7 +693,7 @@ static void queue_folios_pmd(pmd_t *pmd, unsigned long addr,
- 		return;
- 	}
- 	folio = vm_normal_folio_pmd(walk->vma, addr, pmdval);
--	if (!folio || folio_is_zone_device(folio))
-+	if (!folio || !folio_is_common_memory(folio))
- 		return;
- 	if (!queue_folio_required(folio, qp))
- 		return;
-@@ -751,7 +751,7 @@ static int queue_folios_pte_range(pmd_t *pmd, unsigned long addr,
- 			continue;
- 		}
- 		folio = vm_normal_folio(vma, addr, ptent);
--		if (!folio || folio_is_zone_device(folio))
-+		if (!folio || !folio_is_common_memory(folio))
- 			continue;
- 		if (folio_test_large(folio) && max_nr != 1)
- 			nr = folio_pte_batch(folio, pte, ptent, max_nr);
+diff --git a/Documentation/ABI/stable/sysfs-devices-node b/Documentation/ABI/stable/sysfs-devices-node
+index 0a2cf3088233..70ab780c6ddf 100644
+--- a/Documentation/ABI/stable/sysfs-devices-node
++++ b/Documentation/ABI/stable/sysfs-devices-node
+@@ -46,6 +46,16 @@ Description:
+ 		requesting the node explicitly, and that kernel memory
+ 		management services manage.
+ 
++What:		/sys/devices/system/node/has_private_memory
++Date:		November 2026
++Contact:	Linux Memory Management list <linux-mm@kvack.org>
++Description:
++		Nodelist of the memory nodes absent from has_common_memory.
++		Together the two lists partition has_memory.
++
++		Ordinary allocations do not use memory on a node listed here.
++		See Documentation/mm/numa_private_nodes.rst.
++
+ What:		/sys/devices/system/node/nodeX
+ Date:		October 2002
+ Contact:	Linux Memory Management list <linux-mm@kvack.org>
+diff --git a/Documentation/mm/physical_memory.rst b/Documentation/mm/physical_memory.rst
+index 86a7d6080535..ddba7c890418 100644
+--- a/Documentation/mm/physical_memory.rst
++++ b/Documentation/mm/physical_memory.rst
+@@ -174,6 +174,9 @@ nodes with particular properties as defined by ``enum node_states``:
+ ``N_MEMORY_COMMON``
+   Ordinary allocations and memory management services may use the node's
+   memory.
++``N_MEMORY_PRIVATE``
++  The node has memory but is not on the fallback zonelists. Together with
++  ``N_MEMORY_COMMON`` it partitions ``N_MEMORY``.
+ ``N_CPU``
+   The node has one or more CPUs
+ ``N_GENERIC_INITIATOR``
+diff --git a/drivers/base/node.c b/drivers/base/node.c
+index cc6696d1390f..56a1741a6a45 100644
+--- a/drivers/base/node.c
++++ b/drivers/base/node.c
+@@ -966,6 +966,7 @@ static struct node_attr node_state_attr[] = {
+ #endif
+ 	[N_MEMORY] = _NODE_ATTR(has_memory, N_MEMORY),
+ 	[N_MEMORY_COMMON] = _NODE_ATTR(has_common_memory, N_MEMORY_COMMON),
++	[N_MEMORY_PRIVATE] = _NODE_ATTR(has_private_memory, N_MEMORY_PRIVATE),
+ 	[N_CPU] = _NODE_ATTR(has_cpu, N_CPU),
+ 	[N_GENERIC_INITIATOR] = _NODE_ATTR(has_generic_initiator,
+ 					   N_GENERIC_INITIATOR),
+@@ -980,6 +981,7 @@ static struct attribute *node_state_attrs[] = {
+ #endif
+ 	&node_state_attr[N_MEMORY].attr.attr,
+ 	&node_state_attr[N_MEMORY_COMMON].attr.attr,
++	&node_state_attr[N_MEMORY_PRIVATE].attr.attr,
+ 	&node_state_attr[N_CPU].attr.attr,
+ 	&node_state_attr[N_GENERIC_INITIATOR].attr.attr,
+ 	NULL
+diff --git a/include/linux/nodemask.h b/include/linux/nodemask.h
+index c3b984105bd1..5a9722d57701 100644
+--- a/include/linux/nodemask.h
++++ b/include/linux/nodemask.h
+@@ -403,9 +403,12 @@ enum node_states {
+ 	 * to manage per-node meta-data and topology decisions.
+ 	 * N_MEMORY_COMMON indicates whether the node can satisfy arbitrary
+ 	 * allocations and whether a service should manage that node's folios.
++	 * N_MEMORY_PRIVATE holds the other memory nodes: together the two
++	 * partition N_MEMORY.
+ 	 */
+ 	N_MEMORY,		/* the node has memory */
+ 	N_MEMORY_COMMON,	/* common pool (fallback zonelist) */
++	N_MEMORY_PRIVATE,	/* memory outside the common pool */
+ 	N_CPU,		/* The node has one or more cpus */
+ 	N_GENERIC_INITIATOR,	/* The node has one or more Generic Initiators */
+ 	NR_NODE_STATES
+@@ -478,9 +481,10 @@ static __always_inline void node_set_offline(int nid)
+ 
+ #else
+ 
++/* Node 0 holds all memory, and none of it is private. */
+ static __always_inline int node_state(int node, enum node_states state)
+ {
+-	return node == 0;
++	return node == 0 && state != N_MEMORY_PRIVATE;
+ }
+ 
+ static __always_inline void node_set_state(int node, enum node_states state)
+@@ -493,13 +497,13 @@ static __always_inline void node_clear_state(int node, enum node_states state)
+ 
+ static __always_inline int num_node_state(enum node_states state)
+ {
+-	return 1;
++	return state != N_MEMORY_PRIVATE;
+ }
+ 
+ #define for_each_node_state(node, __state) \
+-	for ( (node) = 0; (node) == 0; (node) = 1)
++	for ((node) = 0; (node) == 0 && (__state) != N_MEMORY_PRIVATE; (node) = 1)
+ 
+-#define first_node_state(state)	0
++#define first_node_state(state)	((state) == N_MEMORY_PRIVATE ? MAX_NUMNODES : 0)
+ static __always_inline unsigned int next_node_state(int nid, enum node_states state)
+ {
+ 	return MAX_NUMNODES;
+diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+index 1ec7d8000792..50336eb58edf 100644
+--- a/mm/page_alloc.c
++++ b/mm/page_alloc.c
+@@ -217,6 +217,7 @@ void __meminit node_set_memory_state(int nid)
+ 
+ void __meminit node_clear_memory_state(int nid)
+ {
++	node_clear_state(nid, N_MEMORY_PRIVATE);
+ 	node_clear_state(nid, N_MEMORY_COMMON);
+ 	node_clear_state(nid, N_MEMORY);
+ }
 
 -- 
 2.56.1
