@@ -1,125 +1,122 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3DF2E606A31A
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 09:40:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 04F42606A6AA
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 09:43:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FHHrTAgg
+	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=V9tgkPMS
 Received: by kanga.kvack.org (Postfix)
-	id 34FDA6B06A2; Fri, 11 Dec 2026 04:40:44 -0500 (EST)
+	id 1F67B6B06A3; Fri, 11 Dec 2026 04:43:38 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 2DA126B06A3; Fri, 11 Dec 2026 04:40:44 -0500 (EST)
+	id 1A7AF6B06A5; Fri, 11 Dec 2026 04:43:38 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 1A2346B06A4; Fri, 11 Dec 2026 04:40:44 -0500 (EST)
+	id 096E96B06A6; Fri, 11 Dec 2026 04:43:38 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id E17416B06A2
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 04:40:43 -0500 (EST)
-Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 817DE809BB
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 09:40:43 +0000 (UTC)
-X-FDA: 85531207566.24.BA1B80F
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf16.hostedemail.com (Postfix) with ESMTP id E495E18000F
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 09:40:41 +0000 (UTC)
-Authentication-Results: imf16.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FHHrTAgg;
-	spf=pass (imf16.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id D032C6B06A3
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 04:43:37 -0500 (EST)
+Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 4B30F120971
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 09:43:37 +0000 (UTC)
+X-FDA: 85531214874.14.A9CD1EC
+Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
+	by imf01.hostedemail.com (Postfix) with ESMTP id C2A2B40003
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 09:43:33 +0000 (UTC)
+Authentication-Results: imf01.hostedemail.com;
+	dkim=pass header.d=bytedance.com header.s=google header.b=V9tgkPMS;
+	spf=pass (imf01.hostedemail.com: domain of songmuchun@bytedance.com designates 209.85.215.170 as permitted sender) smtp.mailfrom=songmuchun@bytedance.com;
+	dmarc=pass (policy=quarantine) header.from=bytedance.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796982042;
-	b=EgFcrdz4hf6lhZu0RZKGaZQK0e2J6lj9t853im+0YM0jt7EHIsYnBF3x6GGYSfOEHwBmza
-	Tg1HDqo0CumhPaiYMYYO7dHfm0FYkRjLErHlaFx/R/jgyz2BoR1BxOe3lhAjtyJ9njSC2O
-	YelsXBSbQAUTdM2HcrqTrXFGZhV30X8=
+	t=1796982215;
+	b=0FFSyXZFN7tY6tVwhx/MnV66/VTJgR/bvgaYPMr7+VZZksLmbL7qWB8eGBFyRD6YT7Aa2j
+	qarARTtTq/tpuL8mP3RrucqSG33lhA7q/VjyrLDj6vMwi6Cgiaxk8M6ISyoGrNQlzwY1P2
+	Op+C9BT4iCpUopkG6Xx5KkUip7T8JVQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796982042;
+	s=arc-20220608; t=1796982215;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Ox0TB+M3U94OGXVkeGi1K0HxSz5h+728Wz/jdeHP/Ig=;
-	b=wQFqG6pNzq9XsfOdSYNfywX7cJezDbN5LkxzRpx8JTeP6dBCl28dGPHNjcc0xVjjc6lRMF
-	BovAsUGSI4BkADtjzUl4RkX58V7e00ZKbhA1TTxJQD2G/OmB3mYmb5VOD2TOG4YSm6TuAg
-	waC4PCxRhHiYtEj6jHmiLvBtaqXUaM8=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=SRuY6FzHzuwYZzTGuTLvlIb5f7l0nAhSeRGM9J02PP0=;
+	b=zAlYJxhHjEqTAHYrlhHnc1KQ9OnrrCg5r7ZrL1LYHYM4aeKxVeJLxp4h+G3+6H1xT15RIN
+	7Ny60UYli0cu/D5kP/RY9p+fCHAIYbp2Fl/tlf+d2msSrMuj8SslsSwo5JOU4Vv6+UuYF3
+	LWv15op7CsyEo1vyrj1+IkAyBDUzbYg=
 ARC-Authentication-Results: i=1;
-	imf16.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FHHrTAgg;
-	spf=pass (imf16.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 6563262774;
-	Fri, 11 Dec 2026 09:40:41 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2E621F0093B;
-	Fri, 11 Dec 2026 09:40:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796982041;
-	bh=Ox0TB+M3U94OGXVkeGi1K0HxSz5h+728Wz/jdeHP/Ig=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=FHHrTAgg3jsWyirf3ufMI3dodKEXBOjrYutAP+/pTTE36DpnTn0pmGXjhIFmR+Cnv
-	 aKTUZqe7Ct3EWuTyDuDNmXYwIkggbYFoY/cBPqxnuUzjl5IPBGxhYDugcCO5h3HUBt
-	 NlAX5g2Sg+Tzl27W1abMQuBKiTtYn96OhVEGNIGO+FrhE4DxOEc6I9QqZpvUBT0zme
-	 Z8kk7MdzcTtjHJSUnfchyph3n6/b9ru8SXT+6S28lRJJw/mG2/1Ay7CR1zEJRm52a8
-	 1U5HgWz0yeTojQ98rCKFXpvErm7DZ86Rgoc07g35aIm50fvv5wIxKpm64t42TEbKrK
-	 azIN7Ia0mazuQ==
-Date: Fri, 11 Dec 2026 09:40:23 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Borislav Petkov <bp@alien8.de>
-Cc: "David Hildenbrand (Arm)" <david@kernel.org>, 
-	Chris Down <chris@chrisdown.name>, Steven Rostedt <rostedt@goodmis.org>, 
-	Andrew Morton <akpm@linux-foundation.org>, "Liam R. Howlett" <liam@infradead.org>, 
-	Jeff Xu <jeffxu@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
-	Jann Horn <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>, 
-	Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>, Andrey Vagin <avagin@gmail.com>, 
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>, Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
-	Masami Hiramatsu <mhiramat@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
-	Jiri Olsa <jolsa@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
-	Ingo Molnar <mingo@redhat.com>, Dave Hansen <dave.hansen@linux.intel.com>, 
-	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, Huacai Chen <chenhuacai@kernel.org>, 
-	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>, 
-	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Alexandre Ghiti <alex@ghiti.fr>, Heiko Carstens <hca@linux.ibm.com>, 
-	Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, 
-	Christian Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, 
-	Vincenzo Frascino <vincenzo.frascino@arm.com>, Paul Moore <paul@paul-moore.com>, 
-	James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org, 
-	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org, 
-	linux-security-module@vger.kernel.org, linux-trace-kernel@vger.kernel.org, x86@kernel.org, 
-	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev, linux-riscv@lists.infradead.org, 
-	linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org, kernel-team@meta.com, 
-	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
-Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
- boot
-Message-ID: <axu-35HvSjG3AN4u@gremlin>
-References: <cover.1796862702.git.chris@chrisdown.name>
- <20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
- <20261209203133.6942f991@robin>
- <axoVBuk0ugHqkcgv@chrisdown.name>
- <20261210030614.GHaxoXJoH2ETOekCxf@fat_crate.local>
- <a54444b6-e156-4ff4-947e-3eadd78dffe6@kernel.org>
- <axqUSAgGO8BFUKu3@gremlin>
- <20261210180105.GAaxro4WjJ4CpZ7U30@fat_crate.local>
- <axrr8RUUPC7VEBL6@gremlin>
- <20261210201028.GBaxsHNNvTzeM9EWoP@fat_crate.local>
+	imf01.hostedemail.com;
+	dkim=pass header.d=bytedance.com header.s=google header.b=V9tgkPMS;
+	spf=pass (imf01.hostedemail.com: domain of songmuchun@bytedance.com designates 209.85.215.170 as permitted sender) smtp.mailfrom=songmuchun@bytedance.com;
+	dmarc=pass (policy=quarantine) header.from=bytedance.com
+Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-cc4be0e5351so517299a12.0
+        for <linux-mm@kvack.org>; Fri, 11 Dec 2026 01:43:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bytedance.com; s=google; t=1796982212; x=1797587012; darn=kvack.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=SRuY6FzHzuwYZzTGuTLvlIb5f7l0nAhSeRGM9J02PP0=;
+        b=V9tgkPMSHtsePDLE7lR86kJjzs+giQoW7HZNjxTh/RmocpBDlkd9PbaODjjk+cRTjz
+         r/4NwGVfo7Rw419hKeYxNKkDABtofbiamnrsuMV5gKRXKJGsw+R3cORbl0kXF6mN3Xs2
+         T2jWicmNuWBjV+m3WvmyQaIGDfPtWA68tU3/RYYYh/VpuXtIku/YH8tUhN+PIpcG+X6w
+         eWmiQAFlxuOg31pzzKyk5y4RSkkz94n1IPEcFu+nfhL0xps97zKV8QL43ZCawtjK0ZoL
+         T0lUOnCZIOr1lhUen+3+eamMGDPbM4jFrEiaG5hPiL9zFScMvcNMzpMN4R6FVC5zESC0
+         tr/g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796982212; x=1797587012;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=SRuY6FzHzuwYZzTGuTLvlIb5f7l0nAhSeRGM9J02PP0=;
+        b=QTLPny3uO7+1UjGuIstlkClPg2G+/1fVKtcxRA8ySXQ0XeBlBRUjlUrySR91jKkckL
+         V+CF+YiOLXzL5Dg5cR+HDKrpN0ugDGQkAD3CeSqt0PxIcR+OJ5Vn+v1VKbnh8B00PiLt
+         lUqUOF3+l6EiA3hMQ1NyhhZG3t+njkN8gMkS3Y5py0Lxhm1Ykpl5IKJbJDbq/ut3/TX2
+         gvqfU+xakv+69yOdVupW7A4vyJnUea4728vbC7ieZZxDH3VoCS6GGIn0ONqJA9HDrDcj
+         gclioIcFN2hGr02cT5l1T+yTrPn5sg9P58BVwgQbCIyFV8gjYF4VJec67L5MD4jCY9GA
+         hMbA==
+X-Forwarded-Encrypted: i=1; AL+hErGNXB8r2e0AM6YgoCDNYxnaCvuu0xPxdr04uV9mqKpgXbCJI7pgUK+98/0mzqqvCL7tWb0U7+93SA==@kvack.org
+X-Gm-Message-State: AB4q+uGfT60tCEf3VF1WH+RY8/DtJJD5E6r4pJA/FCNpzt2T55J3hRWN
+	9BR3MHT36d5D+Rz0IJpvmjONAA/R9oe65kXl1stXHh/mj9fsMVqsnd8sRsxQSXigKvo=
+X-Gm-Gg: AZFdTZd1daIZNw9MS3GM4Q1xHMAwQF07Z+HDMbK9VsXp0iatlSBsfXSFZKFyuOPYsFM
+	laZrsMIRXfgkDybzACZj01w/q16CPZLxtLIgKeuA5rCZUZTcLdSG4Oh8mf/t3254I1/EquBVsGn
+	EjBSP13jQvKHYXLQZV+mBSXUN0KByGUBBzTudNTnTdqmX9FoxXq8pAPrykfVTJ8KExtUK5J+kIC
+	PGmMq9yIfw2eWUeXwIcn2yCnPNRnVE+CiyX1dzlhfwQp7XyI6MJwsTmCHnwGnvsUJlQDZlKAVJ8
+	oDZhT62h8G3u0xSIY1TyhvnI+3NfvaeXmzbSQ6HZlxGEUvqY+93duisUM08BJRU0M0hiz9bu9vg
+	/3Cw9qj6wkpNao6E1dHpSKqjzd+EbQS0u//QXSI5eRy48LmA2z0eQ/RNbmAR8i5fbDrd+WxvGBx
+	zJfZjFNBqcQK2LXfhBrp5CeT1qmaftUnN7RdbCWXHGIEj9nWIoosCmk2G4nREEu72Dsn/dr0xLB
+	f8N8nV1YZ5OFeHv20/IKkNCkU9OqAvPPWdsTPWlVNVn4S/RJU0Yl3YZPoW5F8Byz9k9/SW/snGX
+	EYNHMAjQFzRZwDGS9wjR95zxOcv9KyXINU6xcQkGuZvjH7Qv9w==
+X-Received: by 2002:a17:90b:48c6:b0:3b3:b36e:8c40 with SMTP id 98e67ed59e1d1-3b8ba87c53dmr1633978a91.62.1796982212108;
+        Fri, 11 Dec 2026 01:43:32 -0800 (PST)
+Received: from n232-176-004.byted.org ([36.110.163.99])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8cba1f340sm1335869a91.2.2026.12.11.01.43.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 01:43:31 -0800 (PST)
+From: Muchun Song <songmuchun@bytedance.com>
+To: Mike Rapoport <rppt@kernel.org>,
+	David Hildenbrand <david@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Oscar Salvador <osalvador@suse.de>
+Cc: Muchun Song <muchun.song@linux.dev>,
+	Lance Yang <lance.yang@linux.dev>,
+	Qi Zheng <qi.zheng@linux.dev>,
+	linux-mm@kvack.org,
+	Muchun Song <songmuchun@bytedance.com>
+Subject: [PATCH v2 0/7] mm: Centralize vmemmap optimization code
+Date: Fri, 11 Dec 2026 17:43:13 +0800
+Message-ID: <20261211094320.1731184-1-songmuchun@bytedance.com>
+X-Mailer: git-send-email 2.54.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261210201028.GBaxsHNNvTzeM9EWoP@fat_crate.local>
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: E495E18000F
+Content-Transfer-Encoding: 8bit
+X-Stat-Signature: zyk7zgcigjzkzwufb4ce66yg3po8kubp
 X-Rspam-User:
-X-Stat-Signature: 9oujmqp4jgukza4ag1ft14uz8pgqhfge
-X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796982041-688210
-X-HE-Meta: U2FsdGVkX19DgYqcO9TGFtzB6KG0D+rsgjGoj+8ctDCoxMz42O4KkCRC19bXoAQHgc4EFxzcPGD4I7oFRq07l1dyTATZDu0a2uhXSnwSNJstOsIUTCpsV/p6DYRun6bMR2pOXIelnNU05ZtpO8ikEvWgtG85RoJ0g210ot9pJ+UR9G6C1zP600f16w553HN1pbq4gfOsOGXV7ZtgJ1shf4hZWcM6PvVOT82VIvnpm0IRe296ss6B7bobQyLe/kVXYuCRkj4u2IKyjsAmXheUUlzBNQuGj+S/ebnI+90Ysue7s4aWaP+Xwk0uDVdWCeeY3N9pFY8V/pxtBktf+RwzwDKlRxY46lseC95UiFc/uacXZ8NUFXnijPeEKjy4jkGziKirusNDLtlx3E1sUA1marGYn50/aGYQfeaBUg1efNprSB93zje8gcGxUvj8/TXG04BJTzSo+Dkx2TRrOaAd7Hf51ucmIkZv7bMCe/IdMFvzarnXAG0PvdnTbLIZrh3y/2OqpRHtwspblbs3aBqefU+//WJMcWwW5zpcaByZgTzEYEkx6ifBl3Q5EvhWvpkK8wH3bMOqY/i3zEFMtKEUAq0xQjuLFrwEL6NVtVjHSP/iYI6+kfKfTI0pH5HUeDTw3XO51vCMVH7hGpmUTZniuqJSAqNZHMWjWpRkjuvyAw65tb9NfOMjioI3huvdhTeNExLiyCqZeAZK9Y5MZ+a045hkpRHVz8xnr7A8H8+NlVkpo3+u06fpmUDV4TFT5SZ7QRpVeD8RWR6FQzssQQ7yzS43dKAn9ctIQ5o1VUcGERjd3eqppOXDAhS4tJM90VMA42riGWxKaRXmeRswKe9C+r49tfcZ3nIUB3u9AXQ7M3VuS2vXrz5sI+uvg9nkbAQvb9h+HgKaB13dT5Sv9pNsJ+cUxzuFjKBfgnEYHtQIhXRDI8brC+ixApbVMaw48wpOs/5g+7/PbbNn8EztWqV
- WRpzlsZ8
- kwFrFSzGmuTl68oOrOt+4necLgQxVDQPuB95jttD6RDLxn2DYIRTnsqbGCU/TciFdS9zdoVUmfUxW/+APd3eGybj8TcK97B4Rz7RjklLpOgmIcYbOy+gfMBs+EGL0ZUId2oqZfXlRzlraUiM/cknre8PrpRYBffSiPu8o14L1BNtH6GpYw4d6/wzra421kqsIo6nWS2VPPl0MPo47xfvOIpTwjAc2eLCYG4DgUT4gwfh5y/hQR2tIxAtwu91xMTtLDHiT/RusP1S5b8xbDxFpn89r297kBCplwHNLfaiHKniayDFP6EP3GxfKGIoig08b0aTbUgHy1CdBnwtGw6HtaAbGq7iymx0BYF4/cDr9rVyYjVjjPRD8hh0N5ynVE7tpEYUBqEjypJb4HBFcwDnxwyrnpccupJK5RUDGBDOlQs8uIMYqwmryTejvyTKSl4TUuahcUuaWztzr1wJkWMZhfn4sxtlrhqEPNoF8
+X-Rspamd-Queue-Id: C2A2B40003
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1796982213-617303
+X-HE-Meta: U2FsdGVkX19VI8hJXA6ADln/tb6mco8bo6GaL/Dx/QpayRXtotjytGchefDYAWpW6qSbR1Mu4rSaRx+gMY0Doq6+caG6tZjGLx6mrX9ijJ8qV88evw49WlX+HfsByfNL5ZnZLe0dhq69Ej55CJcMzGq1PPASQH5cEAswRBF6T8EUEjLJxhd7cCvWuf3A/VDZvZvSvLGybkGgBF1ETj5bslPrFK/4x0YDpRKwinNiEv4kCOUBoutIb6EzjQqhFyAfFgTvjXJA5QWLYTPKNMe4iqdpiHgehXwNJFwWeCsgAZKrl+sbZigDddaC+62PTAjl0Myluq+ZHyOnFKJyz0n6OeVE23uqIigC+9v5Vq64FqdF2Ubbfkk4EgXt8ElHOy+eCNT3kQCGkjc5FNYb+YO/E9H/9ZTYIGCJEa+OlSISkDWABSUjorPwTaJ2rphF7X41lIngOCqrtN1FXm6yhGGQ6UBz121e9Ioie7Y48buyDrV6wsRc63o6RYxJ1hcnhZMG6HhP27gSpnuV1TLHOGm90Wi+o1ULwZ+4UufWzXQsrGjTbJam2m6lg1d/d68nZGV/B76gEaAPVvj0sgVwW+1L73rzQUVDWLbi2eaRj2NDYgo1wTZtg5jXj0uTMoTpphFlLPYeW7V1BVkTKh8g7Yq6iHN4uCM/tFxw8u0XWJI2RZceaXSdoISnyuWE1p7VrUO77/ykEiD++CzF7ZG2+YY1ByR771hqKSe4+I3ob16PaOzlMwm+Olbu+9jVebY7oRUI+GFlA2RWAQCMPkVR6tKgwXtG7mw4jdwLQZucsvWbTcBwVNRQt0coJWsjBn6IN78c3i0tXVjUKWlFYHj7PptrRA5ShhkzW//S9WK64Crj6TPSX+VvVicqgY40GFPaNFloU/VZs6SjM1vixdoHhsD72suJ1VE469jLVzeDVV0gqW0+9QqbvUBfRVch6MRl/P03I1IbKth7B6f8yOn0AXo
+ eXtO+HSc
+ SFmqLQoNbqSzor4w3ZtLRhWIcCeJ98xGCTaeoScANhs2NOWatP1p5rRk9dSO+ZwtGpwIwV4Z0YiX0DenNUFKx7LnnknmRXFUGe3afjEHU3u55OfEVcdlN4dLSx+U3vYoOdHvf5kfXStC3UHMCkekRvUeSWDy1a8TE8Ss9iRKWXvATwJ+PgRNrc3c8wYzh4Zdo5W0gHP+8OFEElv6rALZV51B0JeZpoat55reNzqVgTNF3lteKlEbCpkctPwYv3tMMYcxn6Xnc0qtrAjCIbti76yigPMKEkdnhDEF57blADiqAxs7HxFewPaKgghzlPq/G+ZBAC/OMhHB6NV3Sso7p8CTM3+BSuJEytUFBZUINOaYPP6Ozw2nmdKKObLNUmT6M7vbrTbAWRBYhKcfWTC25vNHbchJ18edFLBHzlQQEeDUH+5QWT8us+Fc7tkpZA90BABdhvMidqnwH90Lr1xvxGODy/HYlavNUCPuw+BF09U7wwplvEvwCIxRSVdow0atjS3MiYpV1/4PfBuytJS4sUTQU+/UicH0TNAmUvHMIRL+Cz/dggo0r+zgngw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -128,48 +125,52 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 10, 2026 at 12:10:28PM -0800, Borislav Petkov wrote:
-> On Thu, Dec 10, 2026 at 06:15:55PM +0000, Lorenzo Stoakes (ARM) wrote:
-> > I agree with you wholeheartedly, as somebody who does
-> > disproportionately-more-review-than-most in mm, and who has been burned badly by
-> > the AI slop wave, I'd like to see more of a balance.
->
-> Agreed 100%.
->
-> > But sloppers in general are not going to do that. They're not going to do
-> > anything you want. They just need to be ignored, long-term, it's the only
-> > solution.
->
-> Yap, doing it already. IDGF if someone is pinging. People need to understand
-> that this cannot work this way.
->
-> > 'Write-only' developers need to step up though, especially now.
->
-> Absolutely.
->
-> > I already dropped my reviewerships because I simply don't have the bandwidth for
-> > this any more,
->
-> Yes, otherwise burnout. And no money or fame in the world is worth a burnout.
+Hi,
 
-Yup :) I have stepped over this line too many times... not worth it :)
+This series is based on mm-new commit 4c0a6ba40323.
 
->
-> > I know many people who've stepped back from review who used to it
-> > more, it's really a time that people need to step up.
-> >
-> > The silently relying on the 'usual suspects' to do the work thanklessly is just
-> > not working any more.
->
-> The networking people are doing something like a scoring system: whoever does
-> review, gets her patches reviewed first. I really like that approach. I am
-> trying it in a poorman's way, on a piece of paper.
+Vmemmap optimization code is currently split between hugetlb_vmemmap.c
+and sparse-vmemmap.c. The remapping, shared-tail allocation and optimized
+PTE population mechanisms belong to the common vmemmap optimization layer
+rather than to HugeTLB policy or sparse vmemmap population.
 
-Yeah it's definitely interesting, but I fear such a system could be gamed or
-somehow create perverse outcomes/discourage fixes/etc.
+Centralize these mechanics in a new mm/vmemmap-optimization.c. The first
+three patches prepare the move by making comments and helper names generic.
+The next three move the common HugeTLB and sparse-vmemmap implementations,
+then localize the shared-tail helper. The final patch records the reviewers
+who have agreed to help maintain the vmemmap optimization code.
 
-But broadly the idea of a balance obviously is something I agree with!
+No functional change is intended.
 
---
-Cheers, Lorenzo
+v2:
+- Reword the self-hosted vmemmap comment (suggested by Lance Yang)
+- Collect Reviewed-by and Acked-by tags from Lance Yang, David Hildenbrand
+  and Qi Zheng
+
+v1: https://lore.kernel.org/20261209113010.86993-1-songmuchun@bytedance.com
+
+Muchun Song (7):
+  mm/hugetlb_vmemmap: generalize the self-hosted vmemmap comment
+  mm/hugetlb_vmemmap: rename vmemmap page list helpers
+  mm/hugetlb_vmemmap: rename vmemmap remap lock helpers
+  mm/vmemmap-optimization: move folio vmemmap remapping helpers
+  mm/vmemmap-optimization: move common helpers out of sparse-vmemmap
+  mm/vmemmap-optimization: make vmemmap_shared_tail_page() static
+  MAINTAINERS: add vmemmap optimization reviewers
+
+ MAINTAINERS                          |   7 +-
+ include/linux/vmemmap-optimization.h |  41 +-
+ mm/Makefile                          |   1 +
+ mm/hugetlb_vmemmap.c                 | 406 +-------------------
+ mm/hugetlb_vmemmap.h                 |  24 --
+ mm/sparse-vmemmap.c                  | 144 -------
+ mm/vmemmap-optimization.c            | 552 +++++++++++++++++++++++++++
+ 7 files changed, 601 insertions(+), 574 deletions(-)
+ create mode 100644 mm/vmemmap-optimization.c
+
+
+base-commit: 4c0a6ba4032362f1949e83fdf882d2d288379080
+-- 
+2.54.0
+
 
