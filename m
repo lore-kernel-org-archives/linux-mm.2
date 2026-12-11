@@ -1,104 +1,104 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4B9C8606A68B
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 07:09:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id AD0C2606A31D
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 07:09:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BP2tt6SY
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qf144uae
 Received: by kanga.kvack.org (Postfix)
-	id 754846B0624; Fri, 11 Dec 2026 02:06:14 -0500 (EST)
+	id 691706B0626; Fri, 11 Dec 2026 02:06:15 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 6B7836B0626; Fri, 11 Dec 2026 02:06:14 -0500 (EST)
+	id 641F96B0629; Fri, 11 Dec 2026 02:06:15 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 4E2406B0628; Fri, 11 Dec 2026 02:06:14 -0500 (EST)
+	id 50A4E6B062A; Fri, 11 Dec 2026 02:06:15 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 1D9C06B0626
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 02:06:14 -0500 (EST)
-Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 9F4D4A83E8
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 07:06:13 +0000 (UTC)
-X-FDA: 85530818226.16.22A4911
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf31.hostedemail.com (Postfix) with ESMTP id 8F73C2000A
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 07:06:11 +0000 (UTC)
-Authentication-Results: imf31.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=BP2tt6SY;
-	spf=pass (imf31.hostedemail.com: domain of devnull+gourry.gourry.net@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=devnull+gourry.gourry.net@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	arc=pass ("kernel.org:s=arc20260519:i=1")
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 248516B0626
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 02:06:15 -0500 (EST)
+Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id ACEEF4096D
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 07:06:14 +0000 (UTC)
+X-FDA: 85530818268.24.BB666C2
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf14.hostedemail.com (Postfix) with ESMTP id 9130D100012
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 07:06:12 +0000 (UTC)
+Authentication-Results: imf14.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Qf144uae;
+	arc=pass ("kernel.org:s=arc20260519:i=1");
+	spf=pass (imf14.hostedemail.com: domain of devnull+gourry.gourry.net@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=devnull+gourry.gourry.net@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1796972771;
-	b=D44bH9LVLwFf3AEnqTUbdIxiQVCtsejO4ytw9m/P3ejE4m430RORE/pJoTE1265yLTCWCZ
-	5cMTPqNz8+Edk09mIcqpSYrfmYbLfw/5qFWiisdvQsCHZaNNqwNroab+JrAj0e5J8Pnljr
-	AWygWnhi7o7+kpp/dycRbmlWWQ/BUXU=
+	t=1796972772;
+	b=IrVIsB//IWA18pmam/n2bbOoeYnK+qcoJca/LriVoouLwFVivYZECgB8bcmWmVMcmgLqgX
+	DMo6jHp4RU10FlbuQEhr/lfapDnp9cvcfQF5bJ0+yGgXvCZXNIUTUv13+xYIXEh2RbEVC+
+	KhfG7AZIr/4XgveLU/sb+yIsB8txX3g=
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796972771;
+	s=arc-20220608; t=1796972772;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=2Izo9eoRYIPxIffoocZLhcAfmqVtfDEhVlRpcQYdbEk=;
-	b=xQvmPgeOP0moUSTYfXRN9Q4iAcnLYAhRb90K5kIt8T21BgHYdqiECUBzqMKxgu85oaGERD
-	MzeDQXCgexorhVFJIt+JUZpmJdUhzKml2k34zKb4184abvpd4QeHJmDKSRhyYvLDmp3NhI
-	A36ELDil+6nv5AF8t+ggm1bQtG21myk=
+	bh=wxChI6M8ZPwSxDHgBnPsOqHi4lHqD0NJGgbsx6iyh7g=;
+	b=Ytw5XR73n+/8lduckQFRKbDjBE68TQAgL0IyHCN/CR8DXV7TN+9TYJY0egp400D9pxeY6K
+	oItLghT4+QmlAYhRL+dX2TqXqsXHboQTXolv+ZW6mfQ5kvwGdW4K7Nl0IGRfw86DRomcZq
+	1nJlNEhyx01qzG87PUjw3u2t0qVL/gA=
 ARC-Authentication-Results: i=2;
-	imf31.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=BP2tt6SY;
-	spf=pass (imf31.hostedemail.com: domain of devnull+gourry.gourry.net@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=devnull+gourry.gourry.net@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	arc=pass ("kernel.org:s=arc20260519:i=1")
+	imf14.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Qf144uae;
+	arc=pass ("kernel.org:s=arc20260519:i=1");
+	spf=pass (imf14.hostedemail.com: domain of devnull+gourry.gourry.net@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=devnull+gourry.gourry.net@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 19AC06227D;
-	Fri, 11 Dec 2026 07:06:11 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id A9BA445C52;
+	Fri, 11 Dec 2026 07:06:05 +0000 (UTC)
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796972770;
-	b=oJgDyJBcoBH3vF9znxtcgkqvYnT3MF0OAf9eD2Kwj0cvUQq7rm2fw1eOHjHsoRJvamRD
-	 U8qW7PZpaN07c+Dce4ribYPo5i60+xKbdNAuSayDn/vlGK3plJNUd1XbTifN4bPTMcyFo
-	 uOAWDY2lfrRZm3KENyDpRXXnAe6WbOr9ZOmqKRsmlIAGBaJHdnpSQ3ntE762fVLT5Nvb8
-	 1L6ioIM3D0Gx73LmCOi7NE71shlD6aKwyOIoPfiY+Cw4pM/VpFC3ghzqJOhOpk1K0gAgS
-	 gqwQkumFG7yhQvNSdyg1JodigL5GFX1R54HOIQ/D19ZlzxI44fHc3yujGkfQN0wlvwQ==
+	t=1796972765;
+	b=EKpD6CoyoMKPsaPprGMO9+Eq1c6NYf36Xb0UX4wYcji4vl7vxujxhkbfbOdTEd42HyGn
+	 CWGHRgIK/a7nvh/bLeS2MzFdjzTfsF/vswD9HX2g7t7TsjJwng/CEzX8SkZgFMqMWUAfG
+	 sWlUhpVRZXNbwzScSWsSQvOHpDOaOx6vC94ZZ4tV4xzXA7+LZe8hF/4Yl0DtA8OIc9BmR
+	 XoUBSaKXf3TCm2/POqCu/6tGN9DjpJo//bgBW7okl+kvl8wBLSKSy43yRweyRrACHa0ej
+	 X8wvq8FdAwrczx3lrgrAjMUq8bVETzskyukx1J+fbiQQTYn0TGfqzYUIicvYyeCqkZg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796972770;
+	c=relaxed/relaxed; t=1796972765;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=2Izo9eoRYIPxIffoocZLhcAfmqVtfDEhVlRpcQYdbEk=;
-	b=k/hCNLfqklc57BF/A6k9CZRzXIjNyHuZw9GDrRXh0zT/5VhL1lOQIo4o8Pj/O6zyqu5v
-	 yd+T6eKnKSEvsEz6vGb5/iCqQT//jN3sLVrA1j0QpbB4MfHfZnUonEu2fcxX9B+TqNpQy
-	 F1mJWjTN4yDyAa8sVGDE0ydUzfWazFpUoR9oudmR/+3Pt3u5UpbBPINGiC5kBpfCSFuSG
-	 HetLoWzTYdx5TETxX2L9oaEKoZcSGvyTAhwRNNOyKsWA1OXr+uAqI5Pa4EJleGgtMN4pE
-	 7QkNYDeRfgyJl2Ff8N2BP1VdHaFICRQu2YqV7KHacJi0jRUYgNbcH2VMV840tSoTmVA==
+	bh=wxChI6M8ZPwSxDHgBnPsOqHi4lHqD0NJGgbsx6iyh7g=;
+	b=SvPlDIkYTmeqONVyqVGsxzefnQAaiviHv4LLviBP6T4VTYqfbQNFAK09u4a4aSSKG1gO
+	 rO1fi7IrZRb3qWK8nY8cDi/wxG21YMyK9mqiGsembjxuAcm17fhE/FT05lEkNfIA0Or5T
+	 kyW+7IDIb5atQLwK7stIBtd4LIzgj7fbCePgmOHY2uS2v2kcHnpPG1o1VoF2Q0MmhH4A0
+	 AAMQcR5jRVt8nPzxocnJB2LgUcKG6Ut8eylxkBrGklPZCIaETeq29xKzQCzX5W0WhoP3A
+	 BC353s83BdVLjyBoLEWRj6zy+n0BJpLw4JG4iwkIEValAUuVHrS79wwTwGU/lSz8xEw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 82D8A1F0092B;
-	Fri, 11 Dec 2026 07:05:45 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 87B881F02808;
+	Fri, 11 Dec 2026 07:05:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796972770;
-	bh=2Izo9eoRYIPxIffoocZLhcAfmqVtfDEhVlRpcQYdbEk=;
+	s=k20260515; t=1796972765;
+	bh=wxChI6M8ZPwSxDHgBnPsOqHi4lHqD0NJGgbsx6iyh7g=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=BP2tt6SY03qoa1wlLApiv67aX+WDyKuFJyTp3aRD8O/+mqhaaSsDx0VBHRhYkPGUN
-	 +k41BQRKbVGz4Ssro5rggxueZTiHKgsd647cb1PskzRR28F87Es6oGkJdq1C22FSwN
-	 wHaY22ASs/xs5LzQgq3z+kOZyhN9ozcT5oY58mtKo7kUcuPDOndeeIwOngsWnhCIfS
-	 L7MkgVqZBmFLAAlR+FzPqoOTWDn8KKmuoPjUnZLeC4pHKWN7C8sWF7iqOBiy0S8wIm
-	 Wl1dhQJ+lDCcDHGEVSVnw0M/Pip+GhAjaiifRKchA2ETRSncUjhMlMj0DSJWZnc77a
-	 IA3dSFtB7im2g==
+	b=Qf144uaedxFnenEmVVGF/rbmecX8eo6Xn1HA42ne40hdf6XyragUNADPDcEFO6mmd
+	 0Xyd3CVztslnFqTSRQ7c610zFjYOvWkWi4h1EoPd0dwAZmb+/3Pom963QWZxzb3U3T
+	 2aVTzm9AlnXKyg8qKn4a6S5R8QpTrA62d5V2pG3umCFLNnwv1K6xNfBQxP0fDhj1WG
+	 of/HutIlLaW4wI8Obs9twU+xoxfXMjovFROrEqi5LCmxuBYMimAae5jXlPA2fuKNE8
+	 XV+RwVo8N6qpfJT+LNRa6G9gZTUJ8CV3uP1JcL1ALOh3lBjWv3T6LI/i2YDGGVpc7j
+	 +8u036xLeq3bA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6399C5264C;
+	by lkml.kernel.org (Postfix) with ESMTP id CA79152653;
 	Fri, 11 Dec 2026 07:05:27 +0000 (UTC)
 From: Gregory Price via B4 Relay <devnull+gourry.gourry.net@kernel.org>
-Date: Fri, 11 Dec 2026 02:05:16 -0500
-Subject: [PATCH v7 30/65] mm: keep private memory out of the system memory
- totals
+Date: Fri, 11 Dec 2026 02:05:18 -0500
+Subject: [PATCH v7 32/65] cgroup/cpuset: inherit common memory when a
+ nodemask is private only
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-private-numa-nodes-v7-30-1be29f58c80f@gourry.net>
+Message-Id: <20261211-private-numa-nodes-v7-32-1be29f58c80f@gourry.net>
 References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 In-Reply-To: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 To: Yury Norov <yury.norov@gmail.com>, 
@@ -159,11 +159,11 @@ Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org,
  cgroups@vger.kernel.org, nvdimm@lists.linux.dev, 
  linux-kselftest@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972716; l=9658;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972716; l=9873;
  i=gourry@gourry.net; s=20261120; h=from:subject:message-id;
- bh=ruU2mxI7gZq9QzPWhPfkdFG599xi6sVEF3QPmYPwpHY=;
- b=lhyJsZGJbVDP+jUthaPmoFnm1eGQWPW5QsielPhSqjKR0HLBPeFiHK2lS+CAPv3HTu64M+jUz
- 2E65nGxsP3kCDPgLDK74Pg6svPl5S0jBGeP3BihY+wGlojFG9zl8VYu
+ bh=VsKvePxGpTdE/8GZPovweWsp1DJpP+bvWkYB0KqdpKw=;
+ b=wfZXnuxIb+L/7Q2oIu/lzOCaPpvg3I9H7XYJtk0zvE+iIoQmDIJMOfQuCCsiBnYGP03sArZ6E
+ EjfZA7Z8UYUBVoA8mNuwiUnXhKtnedzJKuFSkN/Z3KjkXQmHXzyiPoj
 X-Developer-Key: i=gourry@gourry.net; a=ed25519;
  pk=BZWDlx4htkR5KcvGjGtSDfx1tM0E5dlyBR43FEhjWVc=
 X-Endpoint-Received: by B4 Relay for gourry@gourry.net/20261120 with
@@ -171,18 +171,18 @@ X-Endpoint-Received: by B4 Relay for gourry@gourry.net/20261120 with
 X-Original-From: "Gregory Price (Meta)" <gourry@gourry.net>
 Reply-To: gourry@gourry.net
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 8F73C2000A
 X-Rspam-User:
-X-Stat-Signature: 31j38ffhshcxbzm3ctsxw5udz76tx48u
+X-Rspamd-Queue-Id: 9130D100012
+X-Rspamd-Server: rspam03
+X-Stat-Signature: nzh9k86ifoc7g9kqmd5wagcswjcoy4uy
 X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796972771-241096
-X-HE-Meta: U2FsdGVkX1/d7D8qMaj6uRyOYG8af994rnG7ms/h2nA+l8gk8k26qzBB6Cfj+jhppJo8KCbOYTgPAqIDwRLWfWplAl/6yaOchGYN9FhEJrklaEY/rQWTWxT2LEz+rdJ+t+Ye38ckAZ71LeYEd1Vh1m7rx68iMk4Onq4HAzAFmUb/oc6bBEVxmJq0c4Wsk2XWN9Q9EJd5zWX/fONce255YJRAq2QCZp8TpO28kjgd8AWQM6hRbX1n8HX4Li9UlcB+cslEcH7FSRmpQ2c/B3u3iLaF0Fd8YiJ1CAS8Yk9Yr16zY8/h72A4CUH/x6BqlZy3M+F95t/csOkR81ZSp85kZv1HZTgFKlLpGOhEOmH7mjqO4Khhd5mBWe/ffqoWzEl5E84QWzkf/EOFjqodCQfZ9pyiXr4vgxoqIRnfvnjJcSmxJwlZ6GDXKNZQa5UJln6G41mLp1DuQbRFKfgFZN9to7cQhzH8CH9kl0gczhpzo9dDuUDzzwfn2LcaGlTk9SsKSyFg7Ceq9hdzPka7oupYb/M9sOf+Eaz0K3peXVuCzJEE+GGJwAKDOt756dU0TSG4+myrwpUI4r818s6fdH7QArIc6IlfK15UuCc3xY8oue2SJaQFzZsbX42JJXrNJ9SpwEKhOp14ORjvQYdPRCZsMYLcSRRC3gSJWmw4QsP8PTOM9z4WrYe36snH8RbuHJ8LE47NhHrF/Q0e30GLdpnULtAH3O+5YgdL0CtLSCRX+Ewt+LzHKeaAo2gTrilUGsswzVMR0Lfu9jwTyjdxJUTdD6Q+apSZfhKUR3WIM1xIv3jhWcf6d63DcQEADNDBCIeo04lPYIJF3ozFWnDezri6aWQc56ezkmzKqMjSNTc9jxkhRbcZ4pRW40skPcffKFVjZCnaooojlKxHztICIB26bhajzyIZ+Oi+BpNkuhDoE12lIztGhF1O1fMCukMX8qpPO3PMemiBdc63TkQELH6
- cTjOqSUa
- A/hmljd0wz0o62uHCjD+e4AKPLnR94HZUkHFx9IvKs2wVXRqMZMLpshkOldj5F2g0HKUC8RnifqZ6A6CgI83YQ+uE70J8PcAZfkWeQ1ykwgCcMDdKf8BI4inDazL4GLhXeMCZTA/ma3xbMc+ILMyTpoJmoJukpstBvFDczTTlcION84JRse2NV8j9Cri8raPuoXZG4nnHR77bcYtOZBxPbXLvkaWLZVi6Rll4A2l0vh1JLtMlJrzru6NAlBkCLump7XhLl+b+zCbuK8bG3gcr3cOQ7c9BTykDhWewqP7pHbYwRaZrPrnAskxK44Zp30BtO5Qp0walAiZp+6A/XrojQx0oqaPbvSeV1qDW5Efgc1S5OXOeP41k0qvPbFT4RRkB28PxA8Wzilholg9iw4xw7KJqNKgzVi4SPBULBxETNJJThIt+fpEulsThWyI1IaS/VuhIj6MPdsDvAgBhJzO5yLTNQJu+cDkgc3rvQgYyuBSyK2m9NA9Hc7JlPIe5FZ6j29tgOTEVSuU1gPPb7Ugg3G/05v9WrulRM9Y2hoI+TANOA3dSyJ6SsR9wZPkqNUaYGwOvGRPWjahfnukbkLS9pysDK890P1RDQb1hqpxjOt141p7VEFzuDm9H0VdY3a8RVzYDTtdOrCkynsRKVOb3URPGOcEvTTJPuaCvC7uzdH7Ns0KBeFBhUkJCYbcjdlYSet1B01P1KJpoTEYatCO9HyOMrqFFSRHwQ9pJWYH0p9Tpec8a2epS0lMv90gJxlyi7AvWe/0WS1j6q/c=
+X-HE-Tag: 1796972772-862831
+X-HE-Meta: U2FsdGVkX19kDLolCgMhleWXEz8QMtC9H/CpYiF9gXsk/7LhxPa9jSkH7LtuRhfv/5plDUTqClQ6YfXvrE6eYiYo1VOf5uGR68XSg1eJhIgNHYw7xUAUEcFT/CwLxanlI1vM6uDjwA8Pxim4A6gDsDlFrSqKnFJppTQeLx521eSCZwbWQoxg3Qs5L1+WKRe2jVdG5O4gYBgK/IzUXxQkwbURGJ81ynHeBUt619mhEjAp/MENnCbPmkFLJ9PopmBYV5h7edZcx8UmTPQGzxJA1iM6P85QhibwdPpn4KZdZqoyaAI4GiiSv8CJ8Wvrt6g1E5yqaUY2DVOkP+fOHCuZ3HwlF5QfRPT/x2JtT4/0yPkO3PXy/f08PXqUQUrYNMFjlCbi9DssqF/kIFp5u0RA1Afl9WRoHYAgQtjrDNIkUTmrJE/nA07kQPYqx+z4qijvncBI+Tvo62sBY7o9acVf+51L32JwEZjfyrk2mOTT2oEuhnbpUza4YE9Lx2LfTYkcVPW6B4MOZwC6fLqlNwlLHl3w7JQHOwbA1VgwTGXSXe8ZR3PE+AJF5bWZ3plChsNi2S0fL8zM3M9YTWzyn7K9pU2IPE78YYyAgEGizW+mlkC9zUFYHCg89axhi9zBtkevrYT1jiOd9ImJ0husJ3nBSDhoTs07uLYcldzpYR8PH94bFAKGsePW7gxvhtx6leThG2pCO/rRg1dEPteTMWOJGz3B8xsWj0rBCgKJm6bE9TZqtp+83cFXlh/NUTx7Z9WWCHA0Cu78j2qjl64Z16ZAe9Um+4Smj57Zm+h8QEN5lECqnzRLw3Tinr0LFqUUiAABt/y2LjtKhc9L+P+C9BN/9AMzMnH+RhGYj9jEYQzBMWRfkZMSZ4dvg9NJLG+Uv8BNQSm9VqbklU2sLbi0CF30hvrY3tbimO6TiU3V/Cn9KhG8MgyTC+Gh8rG9j6LQ3FqKQfI1e5rpnsJZIOsvpNE
+ 3TfQwE3S
+ 1ekqRH3+jQ2pn5iUzCsYl5iZO9cFhA0VK1eORAd9zojpvJ30w1HfrrzzCWyBFwhydGJfQ0iYRJfVhEuOjK3iTKAyjKoSvqokoobaFQ/CNfsKqFUS0puCNcUmyEX3LwzPNW89kdQ0l+kZNLgpnoKo7ncP6jaDn6r3C88/yv9Gq22GkJk4IG/ZE2y57Hr7IcbI0vpETpM5E4u1hklLrl4Nhb+BaJxIN/MU73fErHahUh38WiIVvO8fHyNSTdkUfwiysGpZwnuWmj3CBOTlGKRhr7sKUJc6z2pOXCl6/numNx0B7KNW/xKVce83evOfnaYE2wrxcKs3bwAcRjZDAQZ1vDGJBozIa0EWCOWjwZcPrmCx/uE6GtyCEsWGUthVo5T29jip4tUDWuwO72ix8p18gVjYDT0xjoGAFXFHtZu7YVK1oo7f96lwlENL68pUmItQBsbVACsFUztx+MqVxYqjCib7uHSHOasny9W1Q8JwHOHOGvyE50pREqSOANSMzeTJLPTo/S3l7sCk/BHXVXqrILBo1p8QJY0eO9QtgQ6PVw6H+ODm4+FGZv/J4AMbv7kodVD+SLBLUfET5XjBGDtOeBbkKjeAiz/5hLm/TDQVZifYkrB1wYA7xRVJJqpnSggs3IhzHOYP1nCoNZShewOHM7qORTgobT0bbRZjON96gd8/VGarw6G1auFCqHVLa7H1hOfJpKB6n66kMqcWJ+DITThMIcZgX1lJQ07DAHmwZ77EYT2EGNuLdWMy8q1V2FbJqgnjb/afvXtfxDcA=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -193,288 +193,254 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: "Gregory Price (Meta)" <gourry@gourry.net>
 
-totalram_pages() (MemTotal) counts every managed page, and MemFree
-counts every free page, including private memory.
+cpuset.mems governs every N_MEMORY node, but ordinary allocations
+can use only N_MEMORY_COMMON memory.
 
-Many limits and defaults are sized from totalram_pages():
-  - the overcommit limit
-  - OOM capacity
-  - tmpfs
-  - zswap defaults
-  - others
+An effective mask without N_MEMORY_COMMON nodes creates an unsatisfiable
+condition for ordinary system allocations, such as page tables. This
+can cause an unsatisfiable OOM or an infinite fault retry loop.
 
-Private memory is not usable by ordinary allocations, so it should
-not inflate these counts.
+Treat a cpuset.mems mask without a common memory node as a condition
+to inherit the parent's common memory nodes.
 
-Count only common memory in totalram_pages() and nr_free_pages(). This
-also holds once applications can bind mappings to private memory: the
-commit charge is made at mmap() time, before any binding, and is not
-per node, so counting the private pool would let unbound mappings
-commit memory they can never use.
+The inheritance behavior differs subtly between v1 and v2:
 
-The two must agree because some callers (files_maxfiles_init()) use
-their difference as used memory. A node's features cannot change while
-it has memory, so counting each node by its features keeps the total
-exact.
+operation                             v1              v2
+ write {}, no tasks                 remain empty    inherit all
+ write {}, populated                -ENOSPC         inherit all
+ write {private}                    -ENOSPC         inherit common
+ write {outside parent}             -EACCES         inherit common
+ write {common, private}             normal intersection in both modes
+ task attach w/ {private}           -ENOSPC         use effective mask
+ {common, private}, unplug common   clear & move    keep & add common
 
-Several readers use NR_FREE_PAGES directly with the intent of getting
-the common memory count:
- - overcommit reserve defaults
- - DAMON's free-memory metrics
- - dirty limits
- - MemAvailable
+In the v2 {private} case, the cpuset inherits only the parent's common
+nodes and gains no access to unrelated private nodes. A request naming
+no node the parent allows does the same. Systems without private nodes
+are entirely unchanged by this commit.
 
-Switch them to nr_free_pages() as well. Other nr_free_pages() callers,
-such as hibernation's image writeout throttle, now also see only the
-free memory their allocations can use.
+An actual empty request still inherits the parent's full effective mask.
 
-MemAvailable also assumes that about half of the file LRU can be
-reclaimed. Reclaiming file pages on a private node frees only private
-memory, so count the file LRU on common nodes only. The dirty limits
-keep counting file pages on private nodes, which need writeback like
-any others.
+Example: (C=common, P=private)
+  parent.cpuset.mems = {C0, C1, P2, P3}
+  child.cpuset.mems  = {C0, P2}
 
-The vmstat counters and per-node meminfo still count private memory.
+  /* User sets private-only mask */
+  echo {P2} > child.cpuset.mems
+  child.cpuset.mems  = P2
+  child.cpuset.effective_mems = {C0, C1, P2}
 
-We have to decide based on the node's memory features rather than
-N_MEMORY_PRIVATE because the first onlined block gets accounted
-before hotplug publishes the memory state.
+      or
+
+  /* Hot-unplug removes C0 */
+  hotunplug {C0}
+  child.cpuset.mems  = {C0, P2}
+  child.cpuset.effective_mems = {C1, P2}
+
+      or
+
+  /* User clears the nodemask entirely */
+  echo {} > child.cpuset.mems
+  child.cpuset.effective_mems => {C0, C1, P2, P3}
+
+Private nodes are thus non-inheritable unless the nodemask is empty.
+
+Rejecting a private-only nodemask in v2 would be confusing (-EINVAL
+on a valid node) and inconsistent with hotplug, which can still leave
+a cpuset with only private memory. Resolve every case the same way:
+effective_mems inherits only the common nodes.
+
+Reject a private-only mask in v1 even if no task is attached: there is
+no inherited common fallback for future tasks. If hot-unplug leaves a
+v1 cpuset with only private memory, move its tasks to an ancestor.
+
+Automatic memory migration remaps only common nodes. Private nodes are
+never destinations, and migration does not touch pages on them. Strip
+private nodes from both masks before comparing them: a private node
+left in the source mask would shift the positional remap in
+do_migrate_pages() and move pages off a common node the cpuset still
+allows, and a change of private nodes alone would queue a migration
+with nothing to move.
+
+In guarantee_online_mems(), select an ancestor with effective common
+memory. This keeps the task's mems_allowed usable between offlining
+the last common node and updating the cpuset masks.
+
+Take only the ancestor's common nodes, and keep the cpuset's own
+private nodes. The ancestor's private nodes were never granted to
+the cpuset, so they're not inherited.
 
 Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
 ---
- include/linux/mmzone.h | 11 +++++++++++
- include/linux/swap.h   |  4 ++--
- mm/damon/core.c        |  5 +++--
- mm/mmap.c              |  6 +++---
- mm/nommu.c             |  4 ++--
- mm/page-writeback.c    |  2 +-
- mm/page_alloc.c        |  3 ++-
- mm/show_mem.c          | 41 +++++++++++++++++++++++++++++++++++++----
- 8 files changed, 61 insertions(+), 15 deletions(-)
+ kernel/cgroup/cpuset.c | 90 +++++++++++++++++++++++++++++++++++++++-----------
+ 1 file changed, 70 insertions(+), 20 deletions(-)
 
-diff --git a/include/linux/mmzone.h b/include/linux/mmzone.h
-index f64d5ebd582d..2246fcb63f03 100644
---- a/include/linux/mmzone.h
-+++ b/include/linux/mmzone.h
-@@ -1873,6 +1873,17 @@ static inline struct pglist_data *NODE_DATA(int nid)
+diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
+index 089f22e4a71a..fd4ed5395359 100644
+--- a/kernel/cgroup/cpuset.c
++++ b/kernel/cgroup/cpuset.c
+@@ -534,22 +534,30 @@ static void guarantee_active_cpus(struct task_struct *tsk,
  
- #endif /* !CONFIG_NUMA */
+ /*
+  * Return in *pmask the portion of a cpusets's mems_allowed that
+- * are online, with memory.  If none are online with memory, walk
+- * up the cpuset hierarchy until we find one that does have some
+- * online mems.  The top cpuset always has some mems online. With v2,
++ * are online, with memory.  If none of them is common memory, walk
++ * up the cpuset hierarchy until we find one that does have some.
++ * The top cpuset always has some common memory online. With v2,
+  * effective_mems should always contain online memory nodes except
+  * during the transition period where a memory node hotunplug operation
+  * is in progress.
+  *
+- * One way or another, we guarantee to return some non-empty subset
+- * of node_states[N_MEMORY].
++ * One way or another, we guarantee to return some subset of
++ * node_states[N_MEMORY] that includes common memory. Only the common nodes
++ * of an ancestor are taken: its private nodes were not granted to @cs.
+  *
+  * Call with callback_lock or cpuset_mutex held.
+  */
+ static void guarantee_online_mems(struct cpuset *cs, nodemask_t *pmask)
+ {
+-	while (!nodes_and(*pmask, cs->effective_mems, node_states[N_MEMORY]))
+-		cs = parent_cs(cs);
++	struct cpuset *anc = cs;
++	nodemask_t private;
++
++	while (!nodes_and(*pmask, anc->effective_mems,
++			  node_states[N_MEMORY_COMMON]))
++		anc = parent_cs(anc);
++
++	nodes_and(private, cs->effective_mems, node_states[N_MEMORY_PRIVATE]);
++	nodes_or(*pmask, *pmask, private);
+ }
  
-+/*
-+ * Whether the System RAM on @nid is private memory. All System RAM on a node
-+ * shares the features set before any of it is onlined, so this holds before
-+ * the first block publishes N_MEMORY_PRIVATE.
-+ */
-+static inline bool node_memory_is_private(int nid)
+ /**
+@@ -1688,22 +1696,40 @@ static void compute_effective_cpumask(struct cpumask *new_cpus,
+ 		cpumask_copy(new_cpus, parent->effective_cpus);
+ }
+ 
++/* @mems names private memory nodes but no common memory node. */
++static bool mems_private_only(const nodemask_t *mems)
 +{
-+	return !(READ_ONCE(NODE_DATA(nid)->memory_features) &
-+		 NODE_MEMORY_FEAT_COMMON);
++	return nodes_intersects(*mems, node_states[N_MEMORY_PRIVATE]) &&
++	       !nodes_intersects(*mems, node_states[N_MEMORY_COMMON]);
 +}
 +
- extern struct pglist_data *first_online_pgdat(void);
- extern struct pglist_data *next_online_pgdat(struct pglist_data *pgdat);
- extern struct zone *next_zone(struct zone *zone);
-diff --git a/include/linux/swap.h b/include/linux/swap.h
-index a3a98dc474c3..e6b3b3179c24 100644
---- a/include/linux/swap.h
-+++ b/include/linux/swap.h
-@@ -308,8 +308,8 @@ static inline swp_entry_t folio_page_swap_entry(const struct folio *folio,
- /* linux/mm/page_alloc.c */
- extern unsigned long totalreserve_pages;
- 
--/* Definition of global_zone_page_state not available yet */
--#define nr_free_pages() global_zone_page_state(NR_FREE_PAGES)
-+/* linux/mm/show_mem.c */
-+unsigned long nr_free_pages(void);
- 
- /* linux/mm/folio.c */
- void folio_add_lru(struct folio *folio);
-diff --git a/mm/damon/core.c b/mm/damon/core.c
-index 6dfa31cd2207..87904abb5897 100644
---- a/mm/damon/core.c
-+++ b/mm/damon/core.c
-@@ -11,6 +11,7 @@
- #include <linux/kthread.h>
- #include <linux/memcontrol.h>
- #include <linux/mm.h>
-+#include <linux/swap.h>
- #include <linux/pid.h>
- #include <linux/psi.h>
- #include <linux/sched.h>
-@@ -3349,7 +3350,7 @@ static unsigned int damos_hugepage_mem_bp(void)
- 	unsigned long thp, total_pages, free_pages;
- 
- 	total_pages = totalram_pages();
--	free_pages = global_zone_page_state(NR_FREE_PAGES);
-+	free_pages = nr_free_pages();
- 
- 	if (total_pages <= free_pages)
- 		return 10000;
-@@ -3997,7 +3998,7 @@ static int damos_get_wmark_metric_value(enum damos_wmark_metric metric,
+ /**
+  * compute_effective_nodemask - Compute the effective nodemask of the cpuset
+  * @new_mems: the temp variable for the new effective_mems mask
+  * @cs: the cpuset the need to recompute the new effective_mems mask
+  * @parent: the parent cpuset
+  *
+- * For v2, the parent's effective_mems is inherited if nodemask is empty.
++ * A nodemask whose memory is all private cannot serve an ordinary allocation.
++ * In v2, a non-empty request retains the requested nodes granted by the parent
++ * and inherits the parent's nodes other than private ones.
++ * In v1, cpuset_hotplug_update_tasks() empties such a mask, so the tasks move
++ * to an ancestor.
+  */
+ static void compute_effective_nodemask(nodemask_t *new_mems,
+ 				       struct cpuset *cs, struct cpuset *parent)
  {
- 	switch (metric) {
- 	case DAMOS_WMARK_FREE_MEM_RATE:
--		*metric_value = global_zone_page_state(NR_FREE_PAGES) * 1000 /
-+		*metric_value = nr_free_pages() * 1000 /
- 		       totalram_pages();
+-	bool has_mems;
++	nodemask_t inherited;
+ 
+-	has_mems = nodes_and(*new_mems, cs->mems_allowed, parent->effective_mems);
+-	if (!has_mems && is_in_v2_mode())
++	nodes_and(*new_mems, cs->mems_allowed, parent->effective_mems);
++	if (!is_in_v2_mode())
++		return;
++	if (nodes_empty(cs->mems_allowed)) {
+ 		nodes_copy(*new_mems, parent->effective_mems);
++	} else if (nodes_empty(*new_mems) || mems_private_only(new_mems)) {
++		nodes_andnot(inherited, parent->effective_mems,
++			     node_states[N_MEMORY_PRIVATE]);
++		nodes_or(*new_mems, *new_mems, inherited);
++	}
+ }
+ 
+ /*
+@@ -2688,15 +2714,27 @@ static void cpuset_migrate_mm(struct mm_struct *mm, const nodemask_t *from,
+ 	}
+ 
+ 	mwork = kzalloc_obj(*mwork);
+-	if (mwork) {
+-		mwork->mm = mm;
+-		mwork->from = *from;
+-		mwork->to = *to;
+-		INIT_WORK(&mwork->work, cpuset_migrate_mm_workfn);
+-		queue_work(cpuset_migrate_mm_wq, &mwork->work);
+-	} else {
++	if (!mwork) {
+ 		mmput(mm);
++		return;
+ 	}
++
++	/*
++	 * Private nodes are never migration destinations, and migration
++	 * leaves pages on them alone. Remap only common nodes, so a private
++	 * node in one mask cannot shift the positional remap of the others.
++	 */
++	nodes_andnot(mwork->from, *from, node_states[N_MEMORY_PRIVATE]);
++	nodes_andnot(mwork->to, *to, node_states[N_MEMORY_PRIVATE]);
++	if (nodes_equal(mwork->from, mwork->to)) {
++		kfree(mwork);
++		mmput(mm);
++		return;
++	}
++
++	mwork->mm = mm;
++	INIT_WORK(&mwork->work, cpuset_migrate_mm_workfn);
++	queue_work(cpuset_migrate_mm_wq, &mwork->work);
+ }
+ 
+ static void flush_migrate_mm_task_workfn(struct callback_head *head)
+@@ -2904,6 +2942,14 @@ static int update_nodemask(struct cpuset *cs, struct cpuset *trialcs,
+ 			  top_cpuset.mems_allowed))
+ 		return -EINVAL;
+ 
++	/*
++	 * In v1, if a mask has no common memory nodes, it's treated as empty
++	 * because there is no effective-mems inherited fallback. As a result,
++	 * we treat this state the same as-if there was no memory at all.
++	 */
++	if (!is_in_v2_mode() && mems_private_only(&trialcs->mems_allowed))
++		return -ENOSPC;
++
+ 	/* No change? nothing to do */
+ 	if (nodes_equal(cs->mems_allowed, trialcs->mems_allowed))
  		return 0;
- 	default:
-diff --git a/mm/mmap.c b/mm/mmap.c
-index 43e2a1ede9b8..17106fbd7922 100644
---- a/mm/mmap.c
-+++ b/mm/mmap.c
-@@ -1574,7 +1574,7 @@ static int init_user_reserve(void)
- {
- 	unsigned long free_kbytes;
+@@ -3094,7 +3140,7 @@ static int update_prstate(struct cpuset *cs, int new_prs)
  
--	free_kbytes = K(global_zone_page_state(NR_FREE_PAGES));
-+	free_kbytes = K(nr_free_pages());
+ /*
+  * Check to see if a cpuset can accept a new task
+- * For v1, cpus_allowed and mems_allowed can't be empty.
++ * For v1, cpus_allowed can't be empty and mems_allowed must have common memory.
+  * For v2, effective_cpus can't be empty.
+  * Note that in v1, effective_cpus = cpus_allowed.
+  *
+@@ -3107,7 +3153,8 @@ static int cpuset_can_attach_check(struct cpuset *cs, struct cpuset *oldcs,
+ 	bool cpus_updated, mems_updated;
  
- 	sysctl_user_reserve_kbytes = min(free_kbytes / 32, SZ_128K);
- 	return 0;
-@@ -1595,7 +1595,7 @@ static int init_admin_reserve(void)
- {
- 	unsigned long free_kbytes;
+ 	if (cpumask_empty(cs->effective_cpus) ||
+-	   (!is_in_v2_mode() && nodes_empty(cs->mems_allowed)))
++	   (!is_in_v2_mode() && (nodes_empty(cs->mems_allowed) ||
++				 mems_private_only(&cs->mems_allowed))))
+ 		return -ENOSPC;
  
--	free_kbytes = K(global_zone_page_state(NR_FREE_PAGES));
-+	free_kbytes = K(nr_free_pages());
+ 	if (!oldcs)
+@@ -3992,6 +4039,9 @@ static void cpuset_hotplug_update_tasks(struct cpuset *cs, struct tmpmasks *tmp)
+ 	parent = parent_cs(cs);
+ 	compute_effective_cpumask(&new_cpus, cs, parent);
+ 	compute_effective_nodemask(&new_mems, cs, parent);
++	/* A legacy cpuset left with only private memory moves its tasks. */
++	if (!is_in_v2_mode() && mems_private_only(&new_mems))
++		nodes_clear(new_mems);
  
- 	sysctl_admin_reserve_kbytes = min(free_kbytes / 32, SZ_8K);
- 	return 0;
-@@ -1639,7 +1639,7 @@ static int reserve_mem_notifier(struct notifier_block *nb,
- 
- 		break;
- 	case MEM_OFFLINE:
--		free_kbytes = K(global_zone_page_state(NR_FREE_PAGES));
-+		free_kbytes = K(nr_free_pages());
- 
- 		if (sysctl_user_reserve_kbytes > free_kbytes) {
- 			init_user_reserve();
-diff --git a/mm/nommu.c b/mm/nommu.c
-index df99495c8902..a6f70c5d9ec8 100644
---- a/mm/nommu.c
-+++ b/mm/nommu.c
-@@ -1858,7 +1858,7 @@ static int __meminit init_user_reserve(void)
- {
- 	unsigned long free_kbytes;
- 
--	free_kbytes = K(global_zone_page_state(NR_FREE_PAGES));
-+	free_kbytes = K(nr_free_pages());
- 
- 	sysctl_user_reserve_kbytes = min(free_kbytes / 32, 1UL << 17);
- 	return 0;
-@@ -1879,7 +1879,7 @@ static int __meminit init_admin_reserve(void)
- {
- 	unsigned long free_kbytes;
- 
--	free_kbytes = K(global_zone_page_state(NR_FREE_PAGES));
-+	free_kbytes = K(nr_free_pages());
- 
- 	sysctl_admin_reserve_kbytes = min(free_kbytes / 32, 1UL << 13);
- 	return 0;
-diff --git a/mm/page-writeback.c b/mm/page-writeback.c
-index 5e3e70f2f560..b73ea8bf5b0e 100644
---- a/mm/page-writeback.c
-+++ b/mm/page-writeback.c
-@@ -317,7 +317,7 @@ static unsigned long global_dirtyable_memory(void)
- {
- 	unsigned long x;
- 
--	x = global_zone_page_state(NR_FREE_PAGES);
-+	x = nr_free_pages();
- 	/*
- 	 * Pages reserved for the kernel should not be considered
- 	 * dirtyable, to prevent a situation where reclaim has to
-diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index 3a7c12fec906..a94a619a237e 100644
---- a/mm/page_alloc.c
-+++ b/mm/page_alloc.c
-@@ -6513,7 +6513,8 @@ static void setup_per_zone_lowmem_reserve(void);
- void adjust_managed_page_count(struct page *page, long count)
- {
- 	atomic_long_add(count, &page_zone(page)->managed_pages);
--	totalram_pages_add(count);
-+	if (!node_memory_is_private(page_to_nid(page)))
-+		totalram_pages_add(count);
- 	setup_per_zone_lowmem_reserve();
- }
- EXPORT_SYMBOL(adjust_managed_page_count);
-diff --git a/mm/show_mem.c b/mm/show_mem.c
-index b938cbcd774a..1ff750df3df3 100644
---- a/mm/show_mem.c
-+++ b/mm/show_mem.c
-@@ -30,6 +30,24 @@ static inline void show_node(struct zone *zone)
- 		printk("Node %d ", zone_to_nid(zone));
- }
- 
-+/* File LRU pages on common nodes, whose reclaim frees common memory. */
-+static unsigned long common_file_pages(void)
-+{
-+	unsigned long nr = 0;
-+	int nid;
-+
-+	if (!IS_ENABLED(CONFIG_NUMA))
-+		return global_node_page_state(NR_ACTIVE_FILE) +
-+		       global_node_page_state(NR_INACTIVE_FILE);
-+
-+	for_each_online_node(nid) {
-+		if (!node_memory_is_private(nid))
-+			nr += node_page_state(NODE_DATA(nid), NR_ACTIVE_FILE) +
-+			      node_page_state(NODE_DATA(nid), NR_INACTIVE_FILE);
-+	}
-+	return nr;
-+}
-+
- long si_mem_available(void)
- {
- 	long available;
-@@ -45,15 +63,14 @@ long si_mem_available(void)
- 	 * Estimate the amount of memory available for userspace allocations,
- 	 * without causing swapping or OOM.
- 	 */
--	available = global_zone_page_state(NR_FREE_PAGES) - totalreserve_pages;
-+	available = nr_free_pages() - totalreserve_pages;
- 
- 	/*
- 	 * Not all the page cache can be freed, otherwise the system will
- 	 * start swapping or thrashing. Assume at least half of the page
- 	 * cache, or the low watermark worth of cache, needs to stay.
- 	 */
--	pagecache = global_node_page_state(NR_ACTIVE_FILE) +
--		global_node_page_state(NR_INACTIVE_FILE);
-+	pagecache = common_file_pages();
- 	pagecache -= min(pagecache / 2, wmark_low);
- 	available += pagecache;
- 
-@@ -73,11 +90,27 @@ long si_mem_available(void)
- }
- EXPORT_SYMBOL_GPL(si_mem_available);
- 
-+/* Free pages of common memory, the memory totalram_pages() counts. */
-+unsigned long nr_free_pages(void)
-+{
-+	unsigned long nr = 0;
-+	int nid;
-+
-+	if (!IS_ENABLED(CONFIG_NUMA))
-+		return global_zone_page_state(NR_FREE_PAGES);
-+
-+	for_each_online_node(nid) {
-+		if (!node_memory_is_private(nid))
-+			nr += sum_zone_node_page_state(nid, NR_FREE_PAGES);
-+	}
-+	return nr;
-+}
-+
- void si_meminfo(struct sysinfo *val)
- {
- 	val->totalram = totalram_pages();
- 	val->sharedram = global_node_page_state(NR_SHMEM);
--	val->freeram = global_zone_page_state(NR_FREE_PAGES);
-+	val->freeram = nr_free_pages();
- 	val->bufferram = nr_blockdev_pages();
- 	val->totalhigh = totalhigh_pages();
- 	val->freehigh = nr_free_highpages();
+ 	if (!tmp || !cs->partition_root_state)
+ 		goto update_tasks;
 
 -- 
 2.56.1
