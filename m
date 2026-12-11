@@ -1,158 +1,99 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1C502606A31A
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 13:11:35 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=mLr7vS+D
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7A660606A31D
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 13:14:37 +0000 (UTC)
 Received: by kanga.kvack.org (Postfix)
-	id 1F1266B0702; Fri, 11 Dec 2026 08:11:29 -0500 (EST)
+	id A0FDE6B0703; Fri, 11 Dec 2026 08:14:36 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 17B156B0703; Fri, 11 Dec 2026 08:11:29 -0500 (EST)
+	id 9E5EE6B0705; Fri, 11 Dec 2026 08:14:36 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 01B696B0704; Fri, 11 Dec 2026 08:11:28 -0500 (EST)
+	id 922EF6B0706; Fri, 11 Dec 2026 08:14:36 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 6EAC96B0702
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 08:11:28 -0500 (EST)
-Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id E396E1A09BC
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 13:11:27 +0000 (UTC)
-X-FDA: 85531738614.03.D8AA9E0
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
-	by imf12.hostedemail.com (Postfix) with ESMTP id 836F140016
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 13:11:25 +0000 (UTC)
-Authentication-Results: imf12.hostedemail.com;
-	dkim=pass header.d=ibm.com header.s=pp1 header.b=mLr7vS+D;
-	spf=pass (imf12.hostedemail.com: domain of agordeev@linux.ibm.com designates 148.163.156.1 as permitted sender) smtp.mailfrom=agordeev@linux.ibm.com;
-	dmarc=pass (policy=none) header.from=ibm.com
+	by kanga.kvack.org (Postfix) with ESMTP id 6BB676B0703
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 08:14:36 -0500 (EST)
+Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 476011A09C1
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 13:14:35 +0000 (UTC)
+X-FDA: 85531746510.05.34DD5DB
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	by imf13.hostedemail.com (Postfix) with ESMTP id D7FC020004
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 13:14:29 +0000 (UTC)
+Authentication-Results: imf13.hostedemail.com;
+	dkim=none;
+	spf=pass (imf13.hostedemail.com: domain of lienze@kylinos.cn designates 124.126.103.232 as permitted sender) smtp.mailfrom=lienze@kylinos.cn;
+	dmarc=none
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796994685;
-	b=5jxkFHtrmtxF9KbLWnz8B1MT+ScZt5/RyFZHi2T15L5C+swUDME/kufCpJ6gBlCdUlbVKq
-	u/JTamf9wyp3urkq5wvxhL8mizsi7r7J3hqMTBjF284jZWPwShDgcdORdwtqtBbAaC5fx7
-	O6EYfEY4xGO8Le7GJn8eeq53dNyeVgI=
+	t=1796994872;
+	b=Gz3wfHbigyonBbFCPfy7vUTw/ilxTncmmzfK0wozKFKlgfkGrR0Xx+56309tb4h1z5KMpQ
+	We2m3FD1SUBJMl90MdokpMZU4SpUj61qQsWRwiErbHyzHzch04CxUmUEFS+as1otN/8Vpc
+	xshWiO1VukoOmnNl4qxCj/mQONeJgTA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796994685;
+	s=arc-20220608; t=1796994872;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=B/gR5fLC+4FYJaGdil6CKho/NiQREbzuNL8MzNqgnIM=;
-	b=CegPIc7Sm4n1kfZj85/hupA5yamGFsbljSHLwOLT8mGhZs27cZEeOh5bZ6ceR7XwIMXeVJ
-	QqdV2vUkFU1gfpw9lig4go73ME9kQXcpMFcU3p4IPEYLveEPI7Yr184jd44xe8dRsNjCpp
-	9rpWCrKPsHlJxZ90kLr7Xg+ifz/oros=
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=+UYda3tLGzEkOlL/5+z+ZMishRjhzjZM1p2WEzrv0sM=;
+	b=0Xp8qrs+Gh1H1opmgWO+ue4s+pLkRAN5ECmSOANneL7+ooCuIYkCSwwK5jAS9pWCQsiaN/
+	7Rh98TtNaGVNUgGuQWpTR7mB2KNNLYYGxcwXoRmnhJv2rwWL99MLEJnJdH0ITZUmat1XSu
+	eLYxyyaiFO9pSufNj4eEGFltn6OxKZI=
 ARC-Authentication-Results: i=1;
-	imf12.hostedemail.com;
-	dkim=pass header.d=ibm.com header.s=pp1 header.b=mLr7vS+D;
-	spf=pass (imf12.hostedemail.com: domain of agordeev@linux.ibm.com designates 148.163.156.1 as permitted sender) smtp.mailfrom=agordeev@linux.ibm.com;
-	dmarc=pass (policy=none) header.from=ibm.com
-Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB90CBv925658;
-	Fri, 11 Dec 2026 13:11:08 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pp1; bh=B/gR5fLC+4FYJaGdil6CKho/NiQREb
-	zuNL8MzNqgnIM=; b=mLr7vS+DL1kvQGH1MLOtwL1oO/9llvr1d9FfFBXZu73t0i
-	vl0ZSzQESV5jJ48hxm1qmiuSR5t7/MUV8LlJMWMT5lqwMzr7w7cVwLz3QxTkSiNc
-	KWGtkBss+6Ldr5wUsg+cRajPzIENwva90jk2XHrJAeFN884+pN+l6z+SraDWXehw
-	aUpE3XiBWoL1iRtQoQrb6yzyKjSSL/ycFdLq+zl2jYaH7x5rwvUEW+NpMf/7VA+D
-	KnzZAjgBgMH0G7iSkIu2tNr2bza9FDygjLWzeEaHshAwYdiBlyJTo2yYai1C2vnu
-	/9IHzzOTVdTRtaVWhACnkjJJ065StbNg433oURFQ==
-Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcab4f4k6-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 11 Dec 2026 13:11:07 +0000 (GMT)
-Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8nY7E147300;
-	Fri, 11 Dec 2026 13:11:06 GMT
-Received: from smtprelay04.dal12v.mail.ibm.com ([172.16.1.6])
-	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jftnxndvg-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 11 Dec 2026 13:11:06 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
-	by smtprelay04.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BBDB5ME18678482
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 11 Dec 2026 13:11:05 GMT
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 53B0658057;
-	Fri, 11 Dec 2026 13:11:05 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 8419C58062;
-	Fri, 11 Dec 2026 13:10:59 +0000 (GMT)
-Received: from li-008a6a4c-3549-11b2-a85c-c5cc2836eea2.ibm.com (unknown [9.68.17.117])
-	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTPS;
-	Fri, 11 Dec 2026 13:10:59 +0000 (GMT)
-Date: Fri, 11 Dec 2026 14:10:57 +0100
-From: Alexander Gordeev <agordeev@linux.ibm.com>
-To: Zi Yan <ziy@nvidia.com>
-Cc: David Hildenbrand <david@kernel.org>,
-        Baolin Wang <baolin.wang@linux.alibaba.com>,
-        "Liam R. Howlett" <liam@infradead.org>,
-        Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
-        Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
-        Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
-        Kiryl Shutsemau <kas@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
-        Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@kernel.org>,
-        Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>,
-        Kyle Zeng <kylebot@openai.com>,
-        Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
-        linux-kernel@vger.kernel.org,
-        Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
-        Christian Borntraeger <borntraeger@linux.ibm.com>,
-        Sven Schnelle <svens@linux.ibm.com>,
-        John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>,
-        linux-s390@vger.kernel.org, Jason Gunthorpe <jgg@ziepe.ca>
-Subject: Re: [PATCH v3 05/10] s390/mm: always clear _SEGMENT_ENTRY_READ in
- pmdp_invalidate()
-Message-ID: <2f6b4d86-7ae8-49f4-92b8-350e8b5a144e-agordeev@linux.ibm.com>
-References: <20261207-anon_vma_uaf_fix-v3-0-1f2bc85c5583@nvidia.com>
- <20261207-anon_vma_uaf_fix-v3-5-1f2bc85c5583@nvidia.com>
+	imf13.hostedemail.com;
+	dkim=none;
+	spf=pass (imf13.hostedemail.com: domain of lienze@kylinos.cn designates 124.126.103.232 as permitted sender) smtp.mailfrom=lienze@kylinos.cn;
+	dmarc=none
+X-UUID: c6d389acf56411f19a56ed5b684f684d-20261211
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:19bb9288-df39-4ccc-a401-46ce14791956,IP:20,
+	URL:0,TC:0,Content:-5,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
+	N:release,TS:15
+X-CID-INFO: VERSION:1.3.19,REQID:19bb9288-df39-4ccc-a401-46ce14791956,IP:20,UR
+	L:0,TC:0,Content:-5,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:15
+X-CID-META: VersionHash:7db8b62,CLOUDID:f884db15748dfaf9976a88bd75ed2046,BulkI
+	D:261206142458ZEUJ5M5E,BulkQuantity:5,SF:17|19|38|64|66|78|80|81|82|83|102
+	|127|153|841|865|898,TC:nil,Content:0|15|50|99,EDM:-3,IP:-2,URL:0,File:nil
+	,RT:nil,Bulk:40,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,D
+	KP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_FAS,TF_CID_SPAM_FSD
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: c6d389acf56411f19a56ed5b684f684d-20261211
+X-User: lienze@kylinos.cn
+Received: from [192.168.3.106] [(111.193.136.161)] by mailgw.kylinos.cn
+	(envelope-from <lienze@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_128_GCM_SHA256 128/128)
+	with ESMTP id 1049662643; Fri, 11 Dec 2026 21:14:20 +0800
+Message-ID: <e5ce8f2e-f484-4f2d-8801-cba2238c88aa@kylinos.cn>
+Date: Fri, 11 Dec 2026 21:14:16 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207-anon_vma_uaf_fix-v3-5-1f2bc85c5583@nvidia.com>
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA1MSBTYWx0ZWRfX/X0kIP4VkiX1
- GiSG6wBm9SRd6L7ReWrPfYtR9trBnAGFDCWdWeGmxRTTBSFawZzlIcodyWHGPckuu2UT7bAUa6N
- Jnm9UeYcgESAqE73R85SHudx9Z9itW9A4tVfnIfnAorbhSUAVb0bTw7ywpkYAwJGzyZWSeweS9B
- ZspbM8Ls7sH+o5496hmCsXbVlgKy+f4wmGrzAz0ATyxRlJDuwVWRVF2lHa6oikQiabQoXtHToyZ
- QC1/WJXVe/nz1eu3+v/Rw6xC3Lj0YZZZS1xEHd/tAWaC03JqTNG9WsCGfShizgaKUBQvce5/ITw
- na2lFITHAjzgw3M8C0HaJA9OTDaWkr5Wbc60bA7O53WbCvPgTOygcdvP2XH7e+l540ZDKe48++d
- Nq2oJijwy2/l1Pd4ZaD6uf291mQ4nLyhc1+U334aC0BD7ybPfMmp5HJCVzMvP9S22rG0urYSZqn
- p3i/ypkLDMn25RE2Acg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA1MSBTYWx0ZWRfXyRQ/+rMYhSOA
- tYTo4Nm5DUQ6eLfNPN/IVkDU2PbHnPMs9WTphY4OSt64AkjLVFYfFxq9zfArrD1eCmbzDZhrH4O
- RaY8fWzZarBiL7nbqbDMIja8X3yoH+I=
-X-Proofpoint-GUID: V-g1aAOWwOy21T5ihSA2AKgRAvO1QDb5
-X-Authority-Analysis: v=2.4 cv=IsKL47/g c=1 sm=1 tr=0 ts=6b1bf66b cx=c_pps
- a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VnNF1IyMAAAA:8
- a=Ikd4Dj_1AAAA:8 a=20KFwNOVAAAA:8 a=VwQbUJbxAAAA:8 a=lPEmKpTIdCjOw--0eMcA:9
- a=CjuIK1q_8ugA:10
-X-Proofpoint-ORIG-GUID: gzIukcAguuKqeoX4eIiVUqoJKfl7N33G
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_03,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 spamscore=0 clxscore=1015 malwarescore=0 lowpriorityscore=0
- adultscore=0 phishscore=0 suspectscore=0 priorityscore=1501 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110051
-X-Stat-Signature: qrhm85yzrh3qw4ruc8inxd6d6j9daaiu
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] mm/damon/core: fix pid reference leak in
+ damon_set_target_pid()
+To: SJ Park <sj@kernel.org>, Aveline Noir <jm5905938@gmail.com>
+Cc: akpm@linux-foundation.org, damon@lists.linux.dev, linux-mm@kvack.org
+References: <20261206183846.86531-1-sj@kernel.org>
+Content-Language: en-US
+From: Enze Li <lienze@kylinos.cn>
+In-Reply-To: <20261206183846.86531-1-sj@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: jzwdnja3xxm748hu57e713jted993hr1
 X-Rspam-User:
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 836F140016
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1796994685-774609
-X-HE-Meta: U2FsdGVkX19DI91gZdjTi8GYKyPkXdh6PGG5KcHBxPcUqhqoDbyg/d2bZIJtMR0M0FcVlIHhhXXIdAA3gCa8blO/Bk66rKU7kKpd/EC3tJjQNj58uQW8xeoCzsxhKq0R9jb0DEMMrvH9+7zEvLe5BeyLkOvmTdTBsZT4mPMOAz0jcKlyp3KJu1UfNZOswMBDOzn3GmIxA31YSJ7dcmN1aaj3IHVofOa1Mr8EXc7qawOZwV211EV3T3Fn28mmf+64rub6/lyvb/pteh00GmQWoHtprA/G3h+GQu337LE6B+VB0OIDRUUZUE3sRGKMP19lY9pt/8yKt5yRymAvurbiPF2FzX1TuJhlxtFcT/bHygZffDgHR1ilwvfC0BUEHngSdLpn0WzL4u3v9OB8qOTW6SowSKBXIyrei+HvMgJ1Jz+X9l/bx3KNiy1P31wdXIJMxDh3jVgawcyKLjpfrDQxVRRRXF71IXJkEqgfaACEhxgdGv4dSCWiZEg7Dk+EhK0g/e/Bo86Xa12VBzIBfI48lxbNT49rwXG4S7GO/WjQtER/WmXXPLciA3De1yXaAwPOhJpHi+NN7O/gi51oTjroIQk+RRwyrxxcBQkfVF8XVjgiWb9MvRYHf6EfTWABOkyQoOskU2dVzUUFnf1Bn1BSuXmP5hcbNqIdrpZFTZU1ZLlZc8fC8UlbpQPJ//6sBoZKof6+8KDMp5czp/8ClKmB365O4MJeBdqDAZkTqD/zwxS4nVwiUK5KGWmfkVMF2Ye7Uxw3I8MbZN6RDqVK4oNdGUOZomnFQEV6wwQff91WuAoYRzqGddTynWIloLjwH12uX7BZjpMq4rsEcOLz1SbcFgoB6i4C7AuN590+Os1mtnfhJ9vQp1NrxFSyvsSm5w7Gr0QfHacszRDKEdTYiRpPBUwtBeVqElUsmeJL5NlzRIOKN55TOhkVoYdGCEKhoOeyHJAv8NqcxBz5UO0o1Nr
- zuV4PRiq
- 74D5vvA3yf8CELtnC4Jr0R2JMm/4ZewDAFBN1y1C/YLoKyKsa9/xsXcC/jBtltwXJT0QkMFz2rh5PWJoPoR4H5/HKEXdRTuPqLtYeYMfplhMhtVeXR6spF9+zYd7uql6ZfrsoomkxY4VyKo3WqBpuvyyPfdykjFzh3Deb7E4Pfv83psuqM1gpjJ9O9gygYOrfVSVcPTAyPynBuq56qWrx8lDxUHZ2MtTwtwogq6t3VnH3fgaYpNzuI0eoajiya2Wret7KJddbPPWikqb3zbm3RSw+Y2FQVSgoFzlft2jluUTWNjEeWMLPDiL7VmnOPVqxZyDaOEFcFUXFJWw+rGvmBvy9aL1BUYecHG+OhCqIQ5a9Roydvz1LIDPX2LzXuL2jymmavfa1R1TYZP2/OUqTLqRU4aBhCx4J1qPplNGxpTs3AgqK0mY6kw5Lr6LGm26ZM45lk8wUmh3FCtWdelHxmZPkZEZkHG9Lf8Y7Rp38G1AHCtpobbnVlYq0+gHGDaLPQDjvqgXJLbpkOyGHara08cnJ9JOGmqY3BgWSxuuym9NFhwPBg3aJopESe/1d++Nk+629H7RmI5bVQBqIo1eyddtfHrMs+/Vr7Sj1yOEicGme2TChRZApYfmgjxbZvPkDN7GaPTUHin6t7vWWgkIPeTPFZsRlZiCNsspOc89eJMfFT7E=
+X-Rspamd-Queue-Id: D7FC020004
+X-Rspamd-Server: rspam09
+X-Spam-Status: No, score=-5.5 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
+	version=4.0.1
+X-HE-Tag: 1796994869-885014
+X-HE-Meta: U2FsdGVkX19iy6e42yivWnyihQA5W/dEFgBugb4msZVNCv/ZkrhIykAR+pgaeRFHE6Z3vQZoAre263MNrU2SFlY574i7682rnngO4oEq/XHHdkS8TYg8xBFIh2Ujd2hOTSGcNiAc/uee4JBLzla7sH60Wuo9NO/uoBD0fb+zaTpO/pazhMGSDUAvAskfz7dZK7SJ3wOcB/bDHu22C0drPdFUlJw1naVetdEiB3/q1sdsy+pljboLFTNAL89pzK0ZY7XtA7j2/AevL+yUJxfRDNc2vJ97quwgl/CMpouAm7rKL2Quk2NxzASO/j9R77w7cWdC1zTeRc8ZQkV7rQQEOQKzY2u7nXr/gNkZSnv+1z3/GfjNVbK9zu+MKrliji0/jS3Mu6cH6HzTMGDX6bebtAdQ3qlaBtKtiH6CJ48Aj7YEOo2Q3bFwsx4KYi7d9wEVu5PjBph3srbA7tauvaUoIx/AwSq558Do3AUFLMZd+6QSSpN0NCG0zXh/dQZMydGewoMWrdhz1cb5lRLo5/zDw3G8aWNZLwD4IoZTEqMlHEGya/QmlvEnopomCsvw4TT9lFoLdKtGKrzqz11fNhfQHexSYSHIT5Hgr2Ox9rZ75pAd2YZvKtZmxSUoUdDKKj4zqf5AiwiN/pQLwEVE0cjF0pIYPuS9DtGHdPTF59xI1WCiTqwi8qpXF/GIzZrmqKb6RHcYTqdBo9yncKUJOQeLeO0wgC6lEkua6d+3s10rHHMPWFgEiJHvGyqIqYPdA/kc86rmtNUztum1m3JXhw+yYMyQ++TJKPtugg3B7TdDotUmY4yBDApPGt0Kihw6hbQU8vYeQXz0PNtc/dMiZx0LRoICOuqXquFwerXYiVaMpQWhsO8gvGwp+L/BNboqlNDzq/SrYZ+ezK1uNcJdqHWXzuKJotAl4X2p/sIxoy8bg/7Ifs5gai4y2HQwStIT1+lCrnyeACbd4XUt4yWKhzc
+ an0R+MrE
+ UubVhM5H0hCdFclcBM/Z1Om5d/yjHN/RDTITSUvV8ZCeYu5kJ//SmJVpFbykouNyEz4F2ZVWlocORI0Vnby1ndrkAFlx8mdnmv1S31zfNdZyH+6sYmhLz77PWlZS3e4X2NWzxjhHqyxdiTj/+UEfeWWBYCrcip46YMwna
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -161,67 +102,31 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 07, 2026 at 04:38:06PM -0500, Zi Yan wrote:
-> pmdp_invalidate() sets _SEGMENT_ENTRY_INVALID, but that bit alone does
-> not make the entry pmd_protnone(). Also clear the _SEGMENT_ENTRY_READ
-> bit to achieve it, so that GUP-fast can no longer grab a reference on the
-> folio mapped by the invalidated pmd.
-> 
-> Code can invalidate a PMD and then based on folio refcount decides
-> whether it may drop the mapping. That relies on GUP-fast backing off
-> from an invalidated PMD, as it does on x86, arm64, and powerpc.
-> For example, lazyfree THP discard is about to use pmdp_invalidate() to
-> prevent GUP-fast before dropping a lazyfree folio.
-> 
-> With CONFIG_PAGE_TABLE_CHECK, pmdp_invalidate() already clears
-> _SEGMENT_ENTRY_READ, which makes the entry pmd_protnone(), so GUP-fast
-> does not follow it. Do that unconditionally. As noted in commit
-> 7b4dde5e40ad6 ("s390/pgtable: Add s390 support for page table check"),
-> an invalidated PMD that is pmd_protnone() is fine for the remaining
-> pmd_protnone() users, which run under the page table lock or are
-> lockless walkers that should not follow it anyway.
-> 
-> To: Alexander Gordeev <agordeev@linux.ibm.com>
-> To: Gerald Schaefer <gerald.schaefer@linux.ibm.com>
-> To: Heiko Carstens <hca@linux.ibm.com>
-> To: Vasily Gorbik <gor@linux.ibm.com>
-> Cc: Christian Borntraeger <borntraeger@linux.ibm.com>
-> Cc: Sven Schnelle <svens@linux.ibm.com>
-> Cc: Jason Gunthorpe <jgg@nvidia.com>
-> Cc: John Hubbard <jhubbard@nvidia.com>
-> Cc: Peter Xu <peterx@redhat.com>
-> Cc: linux-s390@vger.kernel.org
-> Cc: linux-kernel@vger.kernel.org
-> Reviewed-by: Gerald Schaefer <gerald.schaefer@linux.ibm.com>
-> Reviewed-by: Alexander Gordeev <agordeev@linux.ibm.com>
-> Signed-off-by: Zi Yan <ziy@nvidia.com>
-> ---
->  arch/s390/include/asm/pgtable.h | 8 ++++++--
->  1 file changed, 6 insertions(+), 2 deletions(-)
-> 
-> diff --git a/arch/s390/include/asm/pgtable.h b/arch/s390/include/asm/pgtable.h
-> index 2d5c2ab06de98..fe1ba746203ab 100644
-> --- a/arch/s390/include/asm/pgtable.h
-> +++ b/arch/s390/include/asm/pgtable.h
-> @@ -1781,10 +1781,14 @@ static inline pmd_t pmdp_invalidate(struct vm_area_struct *vma,
->  	pmd_t pmd = *pmdp;
->  
->  	VM_WARN_ON_ONCE(!pmd_present(pmd));
-> +	/*
-> +	 * _SEGMENT_ENTRY_INVALID alone also marks an old (not young) entry,
-> +	 * which lockless walkers like GUP-fast may follow. Clear
-> +	 * _SEGMENT_ENTRY_READ too, so the invalidated entry is pmd_protnone()
-> +	 * and is not followed, and page table check does not count it.
-> +	 */
->  	pmd = set_pmd_bit(pmd, __pgprot(_SEGMENT_ENTRY_INVALID));
-> -#ifdef CONFIG_PAGE_TABLE_CHECK
->  	pmd = clear_pmd_bit(pmd, __pgprot(_SEGMENT_ENTRY_READ));
-> -#endif
->  	page_table_check_pmd_set(vma->vm_mm, addr, pmdp, pmd);
->  	pmd = pmdp_xchg_direct(vma->vm_mm, addr, pmdp, pmd);
->  	return pmd;
+Hi SJ, Aveline,
 
-As the whole series is not making it into 7.4, I pick this one for s390.
+Sorry about the late reply, and thank you the review.
 
-Applied, thank you!
+On Sun, Dec 6 2026 at 10:38:45 AM -0800, SJ Park wrote:
+> Hello Enze,
+> 
+> On Sun,  6 Dec 2026 14:19:15 +0800 Enze Li <lienze@kylinos.cn> wrote:
+> 
+[...]
+> 
+> In my humble opinion, however, asking kernel-space callers to use some
+> functions with a caution is fine.  I don't feel like the rule is somewhat
+> really difficult for callers.  I'm rather concerned if having a guard for
+> unexisting issue makes me confused.  If the rule is unclear, we could improve
+> the documentations.
+> 
+> So unless I'm missing something, I'd like to keep the code as-is and improve
+> documentations if needed.
+> 
+
+Agreed.  The callers can follow the rule without a guard in the code,
+and documenting it is a better way.  I'll send a v2 that only adds the
+kernel-doc for damon_set_target_pid() shortly.
+
+Thanks,
+Enze
 
