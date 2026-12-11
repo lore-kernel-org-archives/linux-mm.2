@@ -1,125 +1,136 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E482F606A325
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 05:18:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 73EA0606A31A
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 05:22:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=nG7ri+wO
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=eUBXrVI4
 Received: by kanga.kvack.org (Postfix)
-	id 0F95D6B05B4; Fri, 11 Dec 2026 00:18:52 -0500 (EST)
+	id 6CF346B05B6; Fri, 11 Dec 2026 00:22:41 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 0AADF6B05B5; Fri, 11 Dec 2026 00:18:52 -0500 (EST)
+	id 6A6B36B05B7; Fri, 11 Dec 2026 00:22:41 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id F01FC6B05B6; Fri, 11 Dec 2026 00:18:51 -0500 (EST)
+	id 5BBEB6B05B8; Fri, 11 Dec 2026 00:22:41 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id C27EA6B05B4
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 00:18:51 -0500 (EST)
-Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 2351940925
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 05:18:51 +0000 (UTC)
-X-FDA: 85530547662.19.7B1B1D6
-Received: from mail-yw1-f177.google.com (mail-yw1-f177.google.com [209.85.128.177])
-	by imf22.hostedemail.com (Postfix) with ESMTP id 4CE24C0007
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 05:18:49 +0000 (UTC)
-Authentication-Results: imf22.hostedemail.com;
-	dkim=pass header.d=chrisdown.name header.s=google header.b=nG7ri+wO;
-	spf=pass (imf22.hostedemail.com: domain of chris@chrisdown.name designates 209.85.128.177 as permitted sender) smtp.mailfrom=chris@chrisdown.name;
-	dmarc=pass (policy=quarantine) header.from=chrisdown.name
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 36AC86B05B6
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 00:22:41 -0500 (EST)
+Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id B1F1FA85E2
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 05:22:40 +0000 (UTC)
+X-FDA: 85530557280.03.24BC891
+Received: from mail-yw1-f172.google.com (mail-yw1-f172.google.com [209.85.128.172])
+	by imf19.hostedemail.com (Postfix) with ESMTP id 71F4A1A0014
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 05:22:37 +0000 (UTC)
+Authentication-Results: imf19.hostedemail.com;
+	dkim=pass header.d=chrisdown.name header.s=google header.b=eUBXrVI4;
+	dmarc=pass (policy=quarantine) header.from=chrisdown.name;
+	spf=pass (imf19.hostedemail.com: domain of chris@chrisdown.name designates 209.85.128.172 as permitted sender) smtp.mailfrom=chris@chrisdown.name
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796966329;
-	b=v4YAjWhgovv13+ECTax88Goz/Yzrcszkf7RynqVH6gJbclBDaxwoqGvfAyW3cTzq/KerBi
-	RiX/e8ZST/xSRpjsY6ikF8NoOyTk+wDA6h1Y6Bx7o70vs0AtHdi013a9ku4vlMeK1Ung68
-	c7jcqoeUlnBDGLcrom7yzmRmmkVHSF4=
+	t=1796966557;
+	b=u0ZX4yDYG6+06t22UVSwJznyu6T68uj2ZjXWfNIV++Fm3K19Eo2uX2Jpx1xJNmcc7ZXLW6
+	nwFe0ZQ5bo7CEd8MGciY5p4tWka7wlLPY5qRbGMUFztl373cNXPfdwSQEhkUhCr+aD3izq
+	qFlps8xs3xmW1yIrroM2g1CTN1nmNR8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796966329;
+	s=arc-20220608; t=1796966557;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=+9PVIuASUqWrvTazSQWdqUZ+eM0y3DyDPHmYQN2VGmc=;
-	b=cKBTMz1WxWmn77nklUZcjYicmKhREQ7zgu83yOwocJ7lnBRc06FdmGTQPI0xYxKaixmzuR
-	SrwmpaqWaHNzetmAlAFSx3gr55jU7wDbiLOHGa+UMbGGPEUyGnqN592mACCbLgSx+FEYcF
-	onRum32Qc69lSCGZ3GgxCsmgq29UF6Q=
+	 content-type:content-type:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=MsrtZJrnpRd9GWl+NZRR8jk0HIKOXUqgA7GKj8fMfRs=;
+	b=mcP+ZLxqvJHGzy/0PiX/tDZ7S3RQqeBvHK0aaSxFxj0fnLRSxZTdXxPOw2nW6wMDaGnUEc
+	J0tyObM8N0tsQyzO2BuKIxJc3txBSeI8dNw0s/U2Rin4RedD3xBARf2UXzJMBOkQHPVNNS
+	cFoEGHBs1+T4TbVXdcFLUq0qZY/mY1k=
 ARC-Authentication-Results: i=1;
-	imf22.hostedemail.com;
-	dkim=pass header.d=chrisdown.name header.s=google header.b=nG7ri+wO;
-	spf=pass (imf22.hostedemail.com: domain of chris@chrisdown.name designates 209.85.128.177 as permitted sender) smtp.mailfrom=chris@chrisdown.name;
-	dmarc=pass (policy=quarantine) header.from=chrisdown.name
-Received: by mail-yw1-f177.google.com with SMTP id 00721157ae682-8b5981c4834so5079957b3.2
-        for <linux-mm@kvack.org>; Thu, 10 Dec 2026 21:18:49 -0800 (PST)
+	imf19.hostedemail.com;
+	dkim=pass header.d=chrisdown.name header.s=google header.b=eUBXrVI4;
+	dmarc=pass (policy=quarantine) header.from=chrisdown.name;
+	spf=pass (imf19.hostedemail.com: domain of chris@chrisdown.name designates 209.85.128.172 as permitted sender) smtp.mailfrom=chris@chrisdown.name
+Received: by mail-yw1-f172.google.com with SMTP id 00721157ae682-8b3402105b9so3921247b3.0
+        for <linux-mm@kvack.org>; Thu, 10 Dec 2026 21:22:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796966328; x=1797571128; darn=kvack.org;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:message-id:date:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=+9PVIuASUqWrvTazSQWdqUZ+eM0y3DyDPHmYQN2VGmc=;
-        b=nG7ri+wOrLo9LURCYc/4Tmab0iKLGqvrWssnjx3Q7IH1AwQfs7XGsVvWSauHyguiuh
-         U3bh//buBlj9+Isvi3boqx4Vf5o33X2mV9K2yCgj2o5lug/6NUm+NPeyD+1h1fmZyUa7
-         ajFfv8d2DH1n2UpvHegp/7ZdZl6qWtdCipA5w=
+        d=chrisdown.name; s=google; t=1796966556; x=1797571356; darn=kvack.org;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=MsrtZJrnpRd9GWl+NZRR8jk0HIKOXUqgA7GKj8fMfRs=;
+        b=eUBXrVI402bbNvV3rIlqtZXskXFvwofGTk4pSGXiqlNJF5oRYE4xL+Ns299oEyHS0p
+         0WgKJdr3Jz2loSdwNGuuZ0YDF0WLvON5dTqjhn1r6H7sGnf1Ow6E3UdHoqEuGOni8OP/
+         qbvT5BxtyswSm2+wXkJ02IGXzegamaI/6i0b8=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796966328; x=1797571128;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:message-id:date:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=+9PVIuASUqWrvTazSQWdqUZ+eM0y3DyDPHmYQN2VGmc=;
-        b=nl0RE2u4sAM/S7W/xu8e2TxQbVJuL7VgZmuFhhiE2GWUgyiuf0ok5157sPV9F/Z1QP
-         l8RJrg7As6p1oRbLCSreCcV0zJx4InCGlQwJQxj/KW/C623ORtjAZi/oGn96jPuAAn9I
-         8I0LQ8rY9sX71+Uycuf6wFSvArnASO3P2JBmQkAV6XSnNnjWI/sDsPOh2cglfMwr3qh/
-         6cWWUDaL4qzHnKbmOQhyfD1Z/V2p9gvfw1+WLkI3l89axL91k0a1wEy0t8a9FJvLG2iF
-         ZHc2B57DBIT9jdr3xSSBUT/Xq5qzFIp8XLJk9HAHvGsJJ0222+3iRylUgT9lqKnqUAre
-         kxtg==
-X-Gm-Message-State: APuU4Z+V5/Njvt+7VOvle+VMS+lBdX+yfPbmpHU/odMlC3FnNVnU2pHV
-	XCwHvEdoLwQsmH3fzPLyhbuGmpzyosa01JsP8PwoXfTnMdUmgOlsCxDaMp1/FZotZH0=
-X-Gm-Gg: AZFdTZdFufM8wr8ufECTh601+RBzp1wihEGAlt1Lp9usIdrIe94hJyc9OTX8WuIoSyt
-	20QCs2pGDjtZ8RqnmfO98TMBrcTNCBLXpSX9D5mHsrThQkLiwQJwU58xyr1fxjrrmnJn1JAT0VI
-	avIMi5YoIOOIKIxiu4UliugyX22J/xIhkzS9Zou/iJuXjKDHJNuQkiyfw5LG6l6qMqlxAKqzUw4
-	VE3L8BjhhssWI4cWSjNvr1nfQ33cHYfuhZ9uqRGevwV/Ud+dW1IJWZE5eGEenXYCdxWoWt0lLMx
-	w3DulrbQbMsa7dWFppQ30ipGQOEs/jSqODpcBTv37+lUpUMl2NmeHo/ukUu52Ku5KbAfKi7dsnz
-	YkX/YkvUVIovaS0CQ2lX84MFoZtvM8yBYePhJpuw8KW8Wv/kNjlT966/GTPNTADufL+I845zWRF
-	dGq4svERRj1KFSnPMOtina1VBgt6Afr2vX5z9MwL85vUiC+XM4lMdq4sa6syQbFkDzwLVKgmCvI
-	l+lLHWLgW3LR+C2ds1Qcn6MHMQPkN1mf3VxkU5YOge+bkGFREDjwEdyJ1bbZY41dSHURMEaDmz9
-	XlxowTjcNUMicYO5o1fApdBThyyzeHblo2hDWoGYKSLp3Ctdyy7FThEeE/hLeIxx9SBR466wEdf
-	xQMFkTWuJ5SzRikB++Com1G/VOgTJOzWDnE9ahmnx6jJmhdA2dLMfSJ3UEh3IJ3h6oVYLHRtyaC
-	oScpMw5AiCl5jBtfZV+dsc4vl+YFRbFB/uNePxWGH2iBOR6soU704+VxaED1KJgyapU3XNUjliN
-	85WXEfwwnIvQJHt5uA=
-X-Received: by 2002:a05:690c:60c4:b0:8b7:5eb7:973f with SMTP id 00721157ae682-8b75eb7988emr10346577b3.29.1796966328345;
-        Thu, 10 Dec 2026 21:18:48 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796966556; x=1797571356;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=MsrtZJrnpRd9GWl+NZRR8jk0HIKOXUqgA7GKj8fMfRs=;
+        b=wI2vS7DvN2Avyq/+SCTIWSjvXVJMVJt40xuk2XvgyM4jlw/TiOYoZYJ6Iku08IeuzJ
+         gpHeon3F8qRzOwg9GQzinAvNL3yGHZJEq7iG0IOZaj4+1qwij8Au8L9JuJbLJEH7K+86
+         YOoxarpxQ5r5TgA5brVx6O2P6pSrc7u6OFbLanif3fGnwCsMhvjzIHjKKp+HG2p/beLC
+         1XXhG+OhxLW1TdcbIL6J3WK54XeO0sElW13nkPU3O0Zad2IRIelkep8eGqtgcE0hwGxL
+         9LqvREge9UbMN7QHbfHxixgaA0hSxO6V4EAQyFgseoVEqcj0gYq9Wc+Nk98akkda8l3C
+         +bBQ==
+X-Forwarded-Encrypted: i=1; AL+hErGvdKuiLjvb+6cil5aQOBC4lJhqYFfETjWtaR8W9Wu0SgsOkN/iMyw/KTdvj5C1GN8w1CxCcDKwxg==@kvack.org
+X-Gm-Message-State: APuU4Z/bP7zJUhJf7o8xlX5VcP8z7MED3C6MpVHwpJN3TIIq/vUaxlpu
+	no+r/qU4smLMz0kVPfd2SzLcYJFtmpI8Grsfwq+FVcMZ16ZMiGcuf/jG1VxXfkQzrtw=
+X-Gm-Gg: AZFdTZdg4UyhF2wA+diC2V1V/ft8g28IHTf61xvi0gd+e5uSm+ZZqn2Jev6xBY+kdFi
+	LNlMhifsl2zt17AcEa1kQMZ3E0GR9pELvVCCQP5Egzwz4JM/IW7XI7VnBu5fqzYcuKaglIhZ1qp
+	Yos4FGa5IpAypj4SN6cwKXQwi9FJ/FdzFbelk4tu6xDqvm3E4/0rL1H7QURtVR2nV2RTIxDbx6F
+	h3GNy42oJHBxfN8iuCKMjH+wMzxAbdR0ouvFJp2D3JBomFGL9TSr0L7JmKdaM7eEy0XvBJS1SYH
+	lwtTbIZHQq78BBd/Y9L+vXGDtDs7DX666uxnGxofpqpy6Vvay0Ga32TD2cSa5VF6BGu1OcXFNb8
+	83/t4GP4p0N/7ek9nNWDvRtmniZxAxtj8B09AWVIjZjGkDZ0GAdaSfXeE5MxRjIK5NQXDTNk2DP
+	93F0b+Dg1GptvddgmxDjLOOjM5UClqfBzGdBbC9uXZ57JPu0r+NxVhXqo8Xy3RUI4qxO8Giqwm6
+	YV4X8SFY/eRCITYUcatn9m1klUs0reZbiTVp1or5eZ8ZpYaOml5GBfoBlFnk0h44ePP//U2PvWW
+	aU6nwdmvnr2OITHdbXtDaXJXYT00AplJwR2mhmgVObLWvYx2zcYlIvPeGGtGb79m7MlFffZqECu
+	BJjNY6uQE8MWHy2odKzvku7E0f0qqxxCIfYAqrJgESk0+pn1maUsLYUkEAAV8v6CPr/jGnn21Dq
+	Mx51bfDpWyl/7ZnWz/SmmN5WT95y0/r4mxjUVlYw52wgfHxfDY7r2coEVc1cC2GQ5DvcaKc1GMq
+	RzttEWW5/PuLH7U0EU=
+X-Received: by 2002:a05:690c:a41a:10b0:8ae:4420:20ed with SMTP id 00721157ae682-8b75eb01302mr4890967b3.45.1796966556511;
+        Thu, 10 Dec 2026 21:22:36 -0800 (PST)
 Received: from localhost (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b75ebf019csm5995577b3.33.2026.12.10.21.18.47
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b75eb683d9sm6008437b3.15.2026.12.10.21.22.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 21:18:47 -0800 (PST)
-Date: Fri, 11 Dec 2026 00:18:45 -0500
-Message-ID: <21a9ce57421b8b8ed1989300da1bfce6cdecd994.1796965745.git.chris@chrisdown.name>
+        Thu, 10 Dec 2026 21:22:35 -0800 (PST)
+Date: Fri, 11 Dec 2026 00:22:32 -0500
 From: Chris Down <chris@chrisdown.name>
-Subject: [PATCH] memblock: keep KHO preserved memory out of free range walks
-To: Mike Rapoport <rppt@kernel.org>,
-    Andrew Morton <akpm@linux-foundation.org>
-Cc: linux-mm@kvack.org,
-    linux-kernel@vger.kernel.org,
-    "David Hildenbrand (Arm)" <david@kernel.org>,
-    Suseendran Bhaskaran <suseendranb@google.com>,
-    Pratyush Yadav <pratyush@kernel.org>,
-    Pasha Tatashin <tatashin@kernel.org>,
-    Mukesh Pilaniya <mpilaniy@redhat.com>,
-    kexec@lists.infradead.org,
-    kernel-team@meta.com
+To: Joshua Hahn <joshua.hahnjy@gmail.com>
+Cc: Johannes Weiner <hannes@cmpxchg.org>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Michal Hocko <mhocko@kernel.org>,
+ =?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>,
+ Roman Gushchin <roman.gushchin@linux.dev>,
+ Muchun Song <muchun.song@linux.dev>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Kuniyuki Iwashima <kuniyu@google.com>, Harry Yoo <harry@kernel.org>,
+ David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>,
+ Maarten Lankhorst <dev@lankhorst.se>, Maxime Ripard <mripard@kernel.org>,
+ Natalie Vock <nat@pixelcluster.dev>, Tejun Heo <tj@kernel.org>,
+ Oscar Salvador <osalvador@suse.de>, Balbir Singh <balbirs@nvidia.com>,
+ cgroups@vger.kernel.org, linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+ kernel-team@meta.com
+Subject: Re: [PATCH v9 RESEND 5/7] mm/memcontrol: move memory stock to page
+ counters
+In-Reply-To: <20261207141943.3506310-6-joshua.hahnjy@gmail.com>
+References: <20261207141943.3506310-1-joshua.hahnjy@gmail.com>
+ <20261207141943.3506310-6-joshua.hahnjy@gmail.com>
+Message-ID: <axuImGBdCaML7BMY@chrisdown.name>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
-X-Stat-Signature: goaou9fs1bjwkedm3tnif4j7j1np7b6g
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Rspamd-Queue-Id: 4CE24C0007
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
-X-HE-Tag: 1796966329-212706
-X-HE-Meta: U2FsdGVkX18idhay1TLXMfOgIEe1MI0fTTPoAOsZOG6FgGVDBG0tmEGnimulkmpXCAwitPuvaTvAC3brQK5Lx2QMVXSHclT5nPGiWPa/xOEvPKbTscA9c97BFvOmzZ1JVHorUv3JrBQD6/G13HfYSMuorBgTycNXzcadUngJWOmthPPMIQTVWvmZXh1sHb+v3U6zrFlP9keeTFs3Aej8MuIk585HThiSVPGMgDYT7WSSdSVr0yLjYqFt9t/zzp+qUK31zo/3iaGbcH1JJIp5eaG6Y7RAhwiTTDzHCSBoNUDcCykMZJzvikCNqDoQOXZC5G5T7qV2UeIiYctj8iKlV/JG/uDg6TAxeZ4F9AlZYYZQ3IfHge1KXee6m8Xemh0gtkI7VKIoMqtW5D6z9S5EDwB0RMjODbkPcC6u3y9Vh1nLU2Mfgbu32IpezPFD9fRkTXrMEa2UnlGLXNBKBZNhe0jfpRk7PWKofxGisei5/WscrZZ+W/n6IjX2B0DXGJA3Wdu9uwoTspaknV+E0YejPCMw+NMn1ZuzgnLfuRVbjzTuX6gIyyotZyqp8ASX229qfZcJPLSO86zIzr+3RRzOa5OBQgx0p7AZET3WJG0Rf01BFCyH8162B1iT6wiP7y0mDE7AXWY1QQzGhooKWqXzDWIJt4xr+jjh6lZKxC77joKW1QBLdYXrnROijPJDp40BPobqy7kXEu0dkG0HyycjWWGwMXWTNiMTLsCs07jSHURnFrLmptnKiwR4S8FA+XkOGTai6MfsouJsX3w/2NG94D9jI+cXiIVs7EYLSB32vAD7h0Ncy73f62H5hdvA7qThFgX2swA+2L2dw1stkoVbb0vfE5guiKVcbcmqzVxws43zCS7ULF0sQ5n6tpxQldv//3n9TLNL9+yGVHjWzAMwh2N+OjSLQgUvu5Css4gTtb4ISrZGeAHBtKNH9olF2y3OPVxkZ5wXaUVJnace1kY
- 91dFIFpS
- LSRoFrtczu746Xwj0vI7oiMndI8vRBewhtctz5lsSBhiYHxl56dXj6KQiWRDlHbFJiCzNS6Hgs3vFwrbi20WatyMPS4FRNP5HZPrfqtwgsk6iKRm9rDmzL0gxkaSiP77dWBaBCOG3vQ56o6nyACC4wTttWw0qKJ2YAxiGF3VkfH4YT9alA0rDzjoFs563zPMPxP9ClrDaL7kJmFVYkT3s25MQUVnfmFb2TsvXKAfk/0YgjtXjQLAQ+6BnpVhYu/yX3uA0rCt8orJSSDWRNDn5SNayT17ITHE8MqoIj7R6Sty1p4YC3a9UtO9PNkNElvJrZ0N6/dEgIP0/RdNLiaWdDTOeZhNk1ukNl7MicDUnrjszsto1ROoKocgBNizLcippu7VT37cz7yGEF96SjnlThwx+XWyfE1e3q//ThNO7U9VNEO54/emGvtdmkIXq96vzwccwwDoiKogFxP3cc6NOou1zrsnjt8Kg6NjrgPNZ2RYCV6l+XBlLjEOgm9UEcRxHPS+Fbjkl+NaPq1pY8Us5iWOWYgqnOpni9XvDtySQxoOXRG7nLPbMxKQnUycg0wyv4CHqR/gjaAtosax7eIqAeBG7arFutAghQ+hJv4tmFjscHxGQCQDYECweuYyUE1PoR6yP34b6jM9P1AZO0NnYIuFjQ64MzgEMbTrvWOr52yDJji8RDJgQzViPq0mnrUnLpFZtoEjMeoPAIFeie4Ytof+rTE+FA2NKM+kqjjrR/jgiMm0=
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-Stat-Signature: 8g4ox8uoxfx6d8dkhdm9ksdna397z94w
+X-Rspamd-Queue-Id: 71F4A1A0014
+X-HE-Tag: 1796966557-386062
+X-HE-Meta: U2FsdGVkX1/PkBGuI92z3wkmh0pqZvq7uCP3/C3O0e8dkcjkBgQedrAstwmEpltKQkHTdnnZ0htNhPZlEPw4mmOms67kaqITmcO62Gh4LVr7pCCPT+mBEw10LyhYF1cmtn7FxWVm2gtG4xZoBQewMLUdTctWRZiZWoBjSXKz+UvPxBFId2njekW2Ga7zSz5a22eNJ7g3MD4ksiYccS9bc5/F9Tx+mK/9eA1GOJHEGFgWzu8gDx1dPnHp8KeRG0ZkP/Wm2S2eRBlTFUt15KYcN5HI5O3qUXxf9E7phEZcuQh9BLqs5mdeD8r/P9+KWcV45KlQ1hy0+3bdFvKOvE+SiZGeSO7aRM6M+WU2rda3+WUcQ72llwoPtNfe+AaiO1Lp1d9baUXupCcgAEgvd6qbFl8ncDzbN+4IgS2/ZzCPlOLitm8naKmkWTZYCkLcJpchtfAucds5cWnq/Cy8z7gsnLRw3CCl2UxkjHA7eY/ikZuIkiEyBtA/aObnq4LJMFip6jD2TJ74ay4t7reHzrBFTJzLT20UIAps1YZElcqQVxYGKL4XbBtUlQqwtbgCPZhafHf2NIXfevyndtj9tDAbwIE1r9tiftHAnYbvq7tZ0dZNPGWs5FH0J/jjGE5tgIjNARaWPFuKGnPWcOAWW2C2QM0aT1rs1umnwogiJjvmhlhhz7pmtBTJQf5rmHt0XWeJ/ARP31le6wusZf6zoU4EngF+4i1ays+T5RdRCe9aBLO6kBmXPrpfQE596RgzcGa1/d49abI19VO4I7h/aMt01AttChoaUlb+jjsz5ioCo1MsOT4d6iDVtFTdjS0yRtVPup71onfR+AvMtnUQr1sU7VRaCBTr+OtMU4uurwsHAa/NP1cl0DZ/RbPxLc+oDG3rMf4cS4T0CIWnjhE1ixam/vU3ITr5Qoluc5wJv+GXNTRKolcH8eHly4tYIpk7hAIBmQPlIboQbFEEn37Vfs2
+ OCMD+eQl
+ 5craz7geFC7nqkE5foKVZgfpu2eZOhah1HOu3fSzQApcYBPaGlyc2C2ABSi2vU6bD1/VczoOo+5e3nIIkpd+c8z+XTJeEOH/Pil4mLjsmbHdr+Q3lzTlcuWAepLSy64v3Ztij1q4eA5HAPVv62DrkB92ziuePBl5/aQCFmNrQ5QzZr0cBzei83RmIy9faPaycFsUJmQFRjmTeIkCUeFwrU63zuTdzrHFK71FZoNln1kKhve0x+QRVnCncFKp1Zdd9EBtWasgfxemxmSV01xcvJrB+qCi81ZcJduBjMME/rUUKv2RxxzqRswMiLDJ/v91a8BZ1zk8eF51z46C+j1q8gfv7gMuBJqY28DfNshM+f37dxAbBgs6gay/mISTOuVFYqw31nwyPAyRkxORXV5X9AFzgkLVxyJOJNbYNExxeZvm/+gQwRTgj3fktTTOtfFeAuquPMk2N8UlbXU9SOO5xygXmXcbxINdyLs9lLuRmya7b0+lMocdV/TcQ9kM3/4wWX3kBiETC+IXIHT/vr+hO6Hp0hHQQgoyofbLRoLFsGqBDTV04XzbxXQkcdeutt+6YiiOwPhPJYaEMVB2yr3ZlKSWqLRcEIwjal/MWHp1S15oBIsaTL5Ko60Xte5Eh2X7RPj/s1o/B/qO8pv41fMazdrsXbSdULmglSsQXVouyte5v+IFUsHzskYvBkLu2XGuJrQYkI4BFlZ0liFf5Rk1eWA1xzSAK1tPf9gC1wIvYY/Rom4g7GyHe23ERrgHnHlOS7KV6X+8/zKbX4r4=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -128,143 +139,26 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-After a KHO kexec, the memory that the previous kernel preserved isn't
-reserved in memblock until kho_memory_init(). Until then memblock only
-allocates MEMBLOCK_KHO_NOPRSRV memory. for_each_free_mem_range() and co
-are not constrained to that however, so code walking free memory also
-gets this listed.
+Hi Joshua,
 
-This happens for example in cma_declare_contiguous_multi(), which
-Suseendran found [0]. When the hugetlb_cma area doesn't fit in one
-range, the fallback can build it on top of preserved memory, and the
-pages are then handed out as HugeTLB or movable pages. For example with
-a 2G reservation and test_kho's test ranges:
+Joshua Hahn writes:
+>+	/*
+>+	 * With separate stocks, raw memory can exceed raw memsw, so memory can
+>+	 * fail first even when equal limits leave no room for swap. Don't swap
+>+	 * in that case, as if memsw had failed.
+>+	 */
+>+	if (READ_ONCE(memcg->memory.max) >= READ_ONCE(memcg->memsw.max))
+>+		return 0;
 
-    hugetlb_cma: reserve 2048 MiB, up to 2048 MiB per node
-    cma: Reserved 2048 MiB in 2 ranges
-    hugetlb_cma: reserved 2048 MiB on node 0
-    [...]
-    WARNING: kernel/liveupdate/kexec_handover.c:529 at kho_restore_page+0x137/0x150, CPU#0: swapper/0/1
-    test_kho: KHO restore failed
+Not that we care much about cgroup v1 any more, but this is another user
+visible v1 change from the separate stocks, so it's probably worth
+mentioning in the commit message next to the usage_in_bytes one.
 
-early_memtest() is another such case, and with memtest= it writes its
-patterns over the preserved memory before any of it has been restored.
+But other than that looks good to me, so:
 
-Let's try to fix this more systemically than previous patches by having
-both iterators only walk what memblock considers allocatable.
+Reviewed-by: Chris Down <chris@chrisdown.name>
 
-Note that calc_nr_kernel_pages() is an exception since it needs the
-whole list of ranges, otherwise the hash tables will come out too small.
+Thanks!
 
-With this applied the reservation above correctly fails (because the
-fallback no longer finds 2G free), and test_kho restores its data.
-
-Link: https://lore.kernel.org/r/20261202001946.1226273-2-suseendranb@google.com [0]
-Fixes: d59f43b57480 ("memblock: add support for scratch memory")
-Signed-off-by: Chris Down <chris@chrisdown.name>
----
-This is the memblock change that I asked about in [0]. If we go this
-way then "mm/memtest: don't overwrite KHO preserved memory" [1] isn't
-needed any more, since memtest= on a KHO boot then tests the KHO bootmem
-instead of being skipped.
-
-[0]: https://lore.kernel.org/r/axmdfizO_6qL_Hgy@chrisdown.name
-[1]: https://lore.kernel.org/r/c703bd46244910a2af6dda58277c4bb101204103.1796785170.git.chris@chrisdown.name
-
- include/linux/memblock.h | 16 ++++++++++++++--
- mm/memblock.c            |  9 +++++++++
- mm/mm_init.c             |  4 +++-
- 3 files changed, 26 insertions(+), 3 deletions(-)
-
-diff --git a/include/linux/memblock.h b/include/linux/memblock.h
-index 40e6e0aa2f8d..d3a5c3779d0f 100644
---- a/include/linux/memblock.h
-+++ b/include/linux/memblock.h
-@@ -336,10 +336,14 @@ void __next_mem_pfn_range(int *idx, int nid, unsigned long *out_start_pfn,
-  *
-  * Walks over free (memory && !reserved) areas of memblock.  Available as
-  * soon as memblock is initialized.
-+ *
-+ * The walk only covers memory that memblock itself can allocate.
-  */
- #define for_each_free_mem_range(i, nid, flags, p_start, p_end, p_nid)	\
- 	__for_each_mem_range(i, &memblock.memory, &memblock.reserved,	\
--			     nid, flags, p_start, p_end, p_nid)
-+			     nid,					\
-+			     (flags) | memblock_free_range_flags(),	\
-+			     p_start, p_end, p_nid)
- 
- /**
-  * for_each_free_mem_range_reverse - rev-iterate through free memblock areas
-@@ -352,11 +356,14 @@ void __next_mem_pfn_range(int *idx, int nid, unsigned long *out_start_pfn,
-  *
-  * Walks over free (memory && !reserved) areas of memblock in reverse
-  * order.  Available as soon as memblock is initialized.
-+ *
-+ * The walk only covers memory that memblock itself can allocate.
-  */
- #define for_each_free_mem_range_reverse(i, nid, flags, p_start, p_end,	\
- 					p_nid)				\
- 	__for_each_mem_range_rev(i, &memblock.memory, &memblock.reserved, \
--				 nid, flags, p_start, p_end, p_nid)
-+				 nid, (flags) | memblock_free_range_flags(), \
-+				 p_start, p_end, p_nid)
- 
- int memblock_set_node(phys_addr_t base, phys_addr_t size,
- 		      struct memblock_type *type, int nid);
-@@ -613,9 +620,14 @@ static inline void memtest_report_meminfo(struct seq_file *m) { }
- #ifdef CONFIG_KEXEC_HANDOVER
- void memblock_set_kho_noprsrv_only(void);
- void memblock_clear_kho_noprsrv_only(void);
-+enum memblock_flags memblock_free_range_flags(void);
- #else
- static inline void memblock_set_kho_noprsrv_only(void) { }
- static inline void memblock_clear_kho_noprsrv_only(void) { }
-+static inline enum memblock_flags memblock_free_range_flags(void)
-+{
-+	return MEMBLOCK_NONE;
-+}
- #endif
- 
- #endif /* _LINUX_MEMBLOCK_H */
-diff --git a/mm/memblock.c b/mm/memblock.c
-index 0f466fcfc719..4b9dd0682d7d 100644
---- a/mm/memblock.c
-+++ b/mm/memblock.c
-@@ -2573,6 +2573,15 @@ __init void memblock_clear_kho_noprsrv_only(void)
- {
- 	kho_noprsrv_only = false;
- }
-+
-+/*
-+ * The memory that the previous kernel preserved is not in memblock.reserved
-+ * until kho_memory_init(), so we need to skip it until then
-+ */
-+enum memblock_flags __init_memblock memblock_free_range_flags(void)
-+{
-+	return kho_noprsrv_only ? MEMBLOCK_KHO_NOPRSRV : MEMBLOCK_NONE;
-+}
- #endif
- 
- #ifdef CONFIG_KEXEC_HANDOVER
-diff --git a/mm/mm_init.c b/mm/mm_init.c
-index 0744c433cfd2..0609ec6b46a8 100644
---- a/mm/mm_init.c
-+++ b/mm/mm_init.c
-@@ -1342,7 +1342,9 @@ static void __init calc_nr_kernel_pages(void)
- 	unsigned long high_zone_low = arch_zone_lowest_possible_pfn[ZONE_HIGHMEM];
- #endif
- 
--	for_each_free_mem_range(u, NUMA_NO_NODE, MEMBLOCK_NONE, &start_addr, &end_addr, NULL) {
-+	__for_each_mem_range(u, &memblock.memory, &memblock.reserved,
-+			     NUMA_NO_NODE, MEMBLOCK_NONE, &start_addr,
-+			     &end_addr, NULL) {
- 		start_pfn = PFN_UP(start_addr);
- 		end_pfn   = PFN_DOWN(end_addr);
- 
-
-base-commit: ac7c811188aff9c65e9ae64d876a5a7146e26fa2
--- 
-2.56.1
-
+Chris
 
