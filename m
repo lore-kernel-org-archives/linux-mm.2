@@ -1,103 +1,96 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C2109606A325
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 02:45:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7A37E606A31A
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 02:51:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=fKpJursP
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=un+aE3zD
 Received: by kanga.kvack.org (Postfix)
-	id 0D3F86B05B0; Thu, 10 Dec 2026 21:45:30 -0500 (EST)
+	id 1A6946B05B2; Thu, 10 Dec 2026 21:51:35 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 085586B05B1; Thu, 10 Dec 2026 21:45:30 -0500 (EST)
+	id 1575F6B05B3; Thu, 10 Dec 2026 21:51:35 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id EDCBF6B05B2; Thu, 10 Dec 2026 21:45:29 -0500 (EST)
+	id 06CBF6B05B4; Thu, 10 Dec 2026 21:51:35 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 881E36B05B0
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 21:45:29 -0500 (EST)
-Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 0578D8091C
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 02:45:29 +0000 (UTC)
-X-FDA: 85530161178.14.1F6B160
-Received: from mta1.migadu.com (out-171.mta1.migadu.com [95.215.58.171])
-	by imf10.hostedemail.com (Postfix) with ESMTP id EEF6EC000D
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 02:45:26 +0000 (UTC)
-Authentication-Results: imf10.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=fKpJursP;
-	spf=pass (imf10.hostedemail.com: domain of muchun.song@linux.dev designates 95.215.58.171 as permitted sender) smtp.mailfrom=muchun.song@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+	by kanga.kvack.org (Postfix) with ESMTP id D96D96B05B2
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 21:51:34 -0500 (EST)
+Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 537AF1408CB
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 02:51:34 +0000 (UTC)
+X-FDA: 85530176508.05.44570FD
+Received: from mta1.migadu.com (out-209.mta1.migadu.com [95.215.58.209])
+	by imf27.hostedemail.com (Postfix) with ESMTP id 37CA240006
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 02:51:30 +0000 (UTC)
+Authentication-Results: imf27.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=un+aE3zD;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf27.hostedemail.com: domain of hui.zhu@linux.dev designates 95.215.58.209 as permitted sender) smtp.mailfrom=hui.zhu@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796957127;
-	b=CBkSqFSfM/bjk9lswYhF0dpSdpaKQtu5/i80f3kD6RlKEbJB63lIejV/LydsY3+CqGr4Vz
-	6Ec9uFoX9BAWsjD9cEc19pNQjLvLLWxwyopGLkUw6TyKsdHZjFOq7ZQioUoqB+Atrsg1z9
-	+TPbys2O4Sc73Hndv6T/ekSVR/AYFsU=
+	t=1796957491;
+	b=ebbDV1+Fw9IP8P43JdhEPCs7x9nvVAEabfVq+zgmlMgd+/upszfXrXFYCc7TCmes1C2e/V
+	H6MbYlK+rIBSNBboVR/JeglEWfUX3ByYBWBWqGmi1/znu3XOobnolGisDqwv45CVCSoMVp
+	1fTXSfwsSRr9qrfZcnXG6Y/xvUKHLJg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796957127;
+	s=arc-20220608; t=1796957491;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=0u4uijjyqsCfTG7Le150Z+BcBkjXHCqU8SZti2H/d+Y=;
-	b=HcX3doHBGSEaswrUV2VwSRT7IDlJJkf1gVwuvyGRORY2rf6rY7xSuKbG7w2523L8vhIo+Z
-	x7q71RFgiowd+Sh2kRBi96yCgOVCl8XGoBcSWB1R4Wr3ueVMIsYFHJU5i8Wli2PxG+6RqC
-	+tChHE9EQVim9UTpG9AUxzpWdren4cg=
+	bh=vlaVMbfubQCOY6bi+Mth/TGjPGz7NhTiGCPSS7Xm5Ds=;
+	b=mXWPREm1B20kR7CCLD4b+34emQlhXln8iy5Unx6Hihh1Swbeu+FWCnnL7UQ7A5StvwO/eB
+	Otkeg2msqJJr2Jfybo8yWDtOY1wteNplQrSjQgKq/09y6MNFvWwpt2WtFvZd5pTMq/Fttj
+	vUxdRsc2OwcQblsKX+OPrqXuN1nVfik=
 ARC-Authentication-Results: i=1;
-	imf10.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=fKpJursP;
-	spf=pass (imf10.hostedemail.com: domain of muchun.song@linux.dev designates 95.215.58.171 as permitted sender) smtp.mailfrom=muchun.song@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+	imf27.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=un+aE3zD;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf27.hostedemail.com: domain of hui.zhu@linux.dev designates 95.215.58.209 as permitted sender) smtp.mailfrom=hui.zhu@linux.dev
 X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=0u4uijjyqsCfTG7Le150Z+BcBkjXHCqU8SZti2H/d+Y=;
+DKIM-Signature: a=rsa-sha256; bh=ARYTCbCpNZNbXcuyYXTTM6fWyNYS6sMF7pQuC73LbHI=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796957125; v=1; x=1797561925;
- b=fKpJursP9j4rWEpU48Njyvho5G9N/xQE8JASnWk739FmhQ7ZEkBTpTGRO0QvtmDIQCKxuu0p
- FUz5VjRkfHAlns8QP6tat7Qt/UucmZpGwUrWjQiOTeATsf1NA9cHQguUtSKAmO8ngTaPLQb7Sdz
- zY8jqCwZTfEvwND5v4oBsbkc=
+ t=1796957489; v=1; x=1797562289;
+ b=un+aE3zD+Dp2yqnUeP34W0lgAMINjltaF17pbYVshzkvHpaMoTZOFLDaONAA7DloWZ8T/GOg
+ /JixaO6WVEa48YZloiOR6+1EOIVNKBtYh031AaEz97jPlYzthcO6EKCKe9UU2AqTKNeOHdkaYdi
+ EgBm9OeGehNKCL8u8MjjTVUI=
 X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id fedc50542f9b7d62;
-	Fri, 11 Dec 2026 02:45:23 +0000
-X-Mizu-Trace-ID: fedc50542f9b7d62
+Received: by smtp.migadu.com with ESMTPS id ef9a4c48053a351b;
+	Fri, 11 Dec 2026 02:51:29 +0000
+X-Mizu-Trace-ID: ef9a4c48053a351b
 X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=us-ascii
+Message-ID: <21eecec7-57b2-439b-ad18-e13dd9d79a24@linux.dev>
+Date: Fri, 11 Dec 2026 10:51:23 +0800
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH v2 1/2] mm/shrinker: keep the per-memcg shrinker units in
- an xarray
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <20261103-b4-prep-vstor-144717-per-memcg-shrinker-units-on-demand-xarray-v2-1-cf9b836859c5@virtuozzo.com>
-Date: Fri, 11 Dec 2026 10:45:08 +0800
-Cc: Muchun Song <muchun.song@linux.dev>,
- Andrew Morton <akpm@linux-foundation.org>,
- Dave Chinner <david@fromorbit.com>,
- Qi Zheng <qi.zheng@linux.dev>,
+MIME-Version: 1.0
+User-Agent: Betterbird (macOS/Intel)
+Subject: Re: [PATCH] Revert "mm: memcg: skip the RCU lock when the memcg is
+ not dying"
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>,
  Roman Gushchin <roman.gushchin@linux.dev>,
- Johannes Weiner <hannes@cmpxchg.org>,
- Michal Hocko <mhocko@kernel.org>,
- Shakeel Butt <shakeel.butt@linux.dev>,
- Harry Yoo <harry@kernel.org>,
- linux-mm@kvack.org,
- linux-kernel@vger.kernel.org,
- cgroups@vger.kernel.org
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <299DF8E1-3DA7-460B-A6BF-0A227919B88A@linux.dev>
-References: <20261103-b4-prep-vstor-144717-per-memcg-shrinker-units-on-demand-xarray-v2-0-cf9b836859c5@virtuozzo.com>
- <20261103-b4-prep-vstor-144717-per-memcg-shrinker-units-on-demand-xarray-v2-1-cf9b836859c5@virtuozzo.com>
-To: Konstantin Khorenko <khorenko@virtuozzo.com>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-Rspam-User:
-X-Rspamd-Queue-Id: EEF6EC000D
-X-Rspamd-Server: rspam03
-X-Stat-Signature: 5qmde9m8risbtw7fwa5rep4fwfgafana
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+ Shakeel Butt <shakeel.butt@linux.dev>, Muchun Song <muchun.song@linux.dev>,
+ cgroups@vger.kernel.org, linux-mm@kvack.org, Hui Zhu <zhuhui@kylinos.cn>,
+ stable@vger.kernel.org
+References: <20261210083855.482119-1-hui.zhu@linux.dev>
+ <20261210113941.b2315ed4d0c5de07b380d50b@linux-foundation.org>
+Content-Language: en-US
+From: Hui Zhu <hui.zhu@linux.dev>
+In-Reply-To: <20261210113941.b2315ed4d0c5de07b380d50b@linux-foundation.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Stat-Signature: rp5a3jsechem9nh1yzty8ss5csib6sw9
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796957126-230440
-X-HE-Meta: U2FsdGVkX18qJROWAHFIAhd6mp0pFF8LpsOUyKdCkYb7NgyUqI6RCbaUDH29J+gdczCTbxv+rGbl7/ilOn2izKyxv1VQD624WyznKen+2IGh+qqOz1iApVaP27v7zgzi809yi+8hCcCGyt/UvtvfYNrb697RYs3USwvXInJTyHMXnW+3DWpiYvhPkh3W/uTr5CnXP0mRvuNgcrO2txsnGS5KI/xMSI0Vh+iq/O6djC7vsIWmdj+DPYMVIiVAnvglUv0SmwBMvhuYtNFWTk2dhmGhGHxRUgGsWgLMn9a1fW1oYcCjpzwgrsDVRqOvSnXJZYoFsmbYUXfypezGftDL+/JLQWHUR0D7+07O00vWoacqBtY+HieGfj0Pi/riSLu5oBL+UQIrT9m6jwlDpVXgqNV9G86H0UViMwSUijtF2pjrMtSia4KIMgEzXtuWeAavDjkZamkQzEIJWtlgAIVSLFGuxg6+jzFs2O4KFotk3rMoxQd93aLUL/iGP8yc/3unvK0u45lMtbYBjHSB5O0BYGxjWegVDQK5Lj6A6l3h9O48s4GDDBPBPcGnKkcDHCm58ZOiN0ErBWUenKVWaiBMS4jIfrZCG+hZCeVAKZL0bvP8owYvJjtAK/2f6rREfQGPnl0uG4vxx9uFWPZXsyPb/VinGQAJbtzfwZ0Nzv7NvQqK9rDSvaWHYhqn2nAJZ22xnWsOBW9TXxpmciPJ0BEe7cU9VgqDekIaUyNTYc24n+jaqHgtiRLrqRcJ/IZ0lqH02xCDYHJMyBzPFCM2ZLo+MmOtbsKYf3ecY3jOTbd1LpiA06QiTEO4R2rmRhXZm4UG2XAcwT0RWBU5rvYkOQ0wOH3YaXtFwqMVKYchFzm7n1KJnBEs6tPswMg1jm/dAf3Gndp+KPEodf447hknqTix49gw4gnK6yy3erd2Ozz+dntItMYCO+f19i+UcQ1Zr3zXXDqwQCkOlVAFy/PLG3o
- XGhClRRh
- vDGqFRBz4E5A7gBfA6VEzsXZQt50NqqKNsJgDkvDHxjzZ0UYV1KiO8DyonfyuAjlhJCDXMnZ7JKRwexbphqZBBRi+0ZuI9dpouTjGxuhZI1o765/qdoriLBsCkVc62kskzMthr7y2Uqtn693n2gGsjp3/cedbGJzLY/2CQjRpzKcUr6Zoj8iv3cy4soAzRizNXCY7X6nYPR7Btea4F1qnWZIN481mnP1wyWdr8Qpw8HrLXdlMT0h/vmIDCgP5gOt8N/5Coma8JLy+M6gVbBfKyEWZ0/OBXvNVoZQJwQK7Zh7c5qb/5xTi4Xr+1jOmd9aKPD6IKYKaHyLuSNrkT508LjeIcz5caomajgWgA3tMg6qn0v9UNEnbk0GnZ8YRmmYugvs6X4zY1HxKkMFdp/DpRJ5Dwa0wCSsIaowu3rzBvbHjATf2MWv/jKMwGmxl3ctHLzTlcusEcLhwPK7J1kul+ZNhYJ0hmop007SxNy+IZxfRUd5VYP7Gxx35vydbSq1S6FzKFMSeYjNBYUPPGOx8Ia52XWN7tXCAz4yB
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-Rspam-User:
+X-Rspamd-Queue-Id: 37CA240006
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1796957490-797682
+X-HE-Meta: U2FsdGVkX1/WsQRdZCQ7qlR8oBsEr2OqAfhuZrbi10CPFSydksysotIfgrVrUctxhXWYEoKpbe4bvXwfdtxJ3WzuFmSfOyNBBfPbelt6mA69w2sCYj3exbnAxVg8p4nXctLwbn+DaqZ6yn8XG6sf+sr6Fi4P2LqIqUW6Rml5pFar1EkEd4T/LaBLoS0WP2UoLQEIAqgYJkMvCFB+R3F2DlpN4uB5fujChfChqIC2pgKqqJYnIsv18ewN5YO/hqMYSdbdMRnu3PgOBzbqQNPkU5V5+fY+u82W8JbIo4CF4524hHsJJs0QswIpe9OhTn4+CIimbHb+S1nK23mNr6pLVTJAI5a8wuyKaoGmU21I0btRmAz8V0k2S5Y/0ciGnLXyuM0BiW+DtZRjzlnF94q9YHHwYOBrDJzuTRTrpWTrwv+pZCZfeWKrn+QRSWSYzOB6cJkyxrDir9M7ncQxtr+0magLHD+JMVFWWlCPjnbCd0ckaAGznydKH3Uieyr68DEs/bHfvI72YRsXjVzZFxL7GUPtXQk4ihHagDG7cPrEZcRED9RLOSPs4d8ZvOOfijTRu5ffnyr12MOKcN/3yNy/y9IYKad25mHpW/p76QuLrR4723dgwCSMG4CN76hKygFN3xptbbxADpoWONp9QVpef2GLVdwBPN+syeJ1sK7+AlAQsvOKdHt0C4fE/+pRk5XbTzwU6CocB3RSZxB83Uyv1iDX2JO1AEEuLx0TJcJ1gZtCd1VHm3D6tPLSOdkk8vNNlfdc/aTvpseff753aqs7yuNbw1JRgmBde1NrUANL8kiX16/ER94smKt2T/dHE2sqSVNfrKucHshUAIE4zBAjPgbc08EyfXDg3pJoAqbBZTeITX9sjZ36TCt1J7+Fx6TDcsU6VUChw8Jxce2g2EK2/ysnALZJZ7abvv0jPNb9GjMpYzMWMmDJoBaaHNXdc+o/x6QETbBKIj6gTpBTB8T
+ ljKLq6Yi
+ B55mxW3SvE+u6QXld/H0Fm75EeIfxho8XZflfGvR3PfQXO3Srw9JTHV/hXiJ5JX0Sol+sW6KI+0FOI1hdg99edc+sGXVMSjoHbC6PjO411ZHO27iRkKU9MLtVgFZFi+VkFTQhY6IRZ45/wVsACfUN6eSrs/wUsrsbR+YDzwHPHTpZiU6bl2S7GdzoiFmiEh6G0UUgwOnKat1ZmRTrjrZXRGx5TCr/3Hrkl+6MD4SqR3nJWF6Pwji9q+4ob48nZ69SzhI4Ct/Zj9ezFU2WxbdVivEL7IR1cPtCzXSzrPIaDVvm63FrAjKmBoSJJKVpN9cCPo+PVnP644i+U+xIs+eO/o6gKor+UVB1PRONsWnL8OdQ/fLJaES57aICkyY4J1btNFOdBj0zF5fCgmqEgsBszWF2aZQso5GNNOtHmbQ1WuWsZBExq3Wc1sTvWx7ZD1I8pW7tclbhS+kQuO9qF1nKM+uRgsA22gISYk7X4Hlrp3H29EVXcv+G+VA9VOpDXhJj8w0iuorzmVUn/WUfavSadog/pTCVVJQJc7XH
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -107,23 +100,61 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
+2026/12/11 03:39, Andrew Morton:
+> On Thu, 10 Dec 2026 16:38:55 +0800 Hui Zhu <hui.zhu@linux.dev> wrote:
+>
+>> From: Hui Zhu <zhuhui@kylinos.cn>
+>>
+>> This reverts commit 7c0a645068deaf4c3a8c619ddbb8b84c477f9a9a.
+>>
+>> [LLM-generated eye-glazing wall-of-words]
+>>
+> argh.
+>
+> Please have that empathy thing.  Understand that your recipients are
+> humans who are buried in this llm-generated-etc.
+>
+> The first thing we humans ask is "why should I care".  So tell us!
+> Right there in the first paragraph in three lines or less!
+>
+> Fortunately we recipients have LLMs too.  With some prodding, mine
+> produced this changelog:
+>
+> : A memcg stat update which races with removal of that memcg can be lost
+> : on preemptible kernels, leaving the parent's cgroup v1 memory.stat and
+> : workingset shadow-node counts slightly off for good.  Found by Sashiko.
+> :
+> : This reverts commit 7c0a645068deaf4c3a8c619ddbb8b84c477f9a9a.
+> :
+> : That commit stopped taking rcu_read_lock() when the memcg is not dying.
+> : With CONFIG_PREEMPT_RCU the task can then be preempted between that
+> : check and the stat update.  The grace period which the css kill path
+> : waits for ends, reparent_state_local() moves the memcg's local stats to
+> : the parent and the update lands in the dead memcg.
+> :
+> : Disabling preemption across the check and the update also fixes this,
+> : but it measured 0.5% slower than the revert.
+>
+> What do we think of that replacement?
+>
+> All the words you sent are potentially useful to reviewers so please put
+> such material below the "---".  It is still accessible to interested
+> people who follow the patch's Link:
+>
+>
+Sorry about that, everyone.
 
-> On Nov 3, 2026, at 07:13, Konstantin Khorenko <khorenko@virtuozzo.com> =
-wrote:
->=20
-> Every memory cgroup keeps, per NUMA node, an array of pointers to its
-> shrinker_info_units, sized for shrinker_nr_max ids. shrinker_nr_max is
-> the highest memcg-aware shrinker id ever handed out; every superblock
-> takes one, and it never comes down.
->=20
-> Keep the units in an xarray per memcg and node instead. Every memcg
-> then holds just the units it has, not an array sized for the host,
-> and growing shrinker_nr_max touches nothing that already exists.
->=20
-> The units are still allocated for every memcg up front.
->=20
-> Signed-off-by: Konstantin Khorenko <khorenko@virtuozzo.com>
+I actually started with a short and clear changelog.  But this is a
+revert that gives up the performance gain of the optimization, so I
+thought the trade-off needed a fuller description to help review, and
+I asked an LLM to expand the message.  That turned out to be a bad
+idea: it buried the point instead of making it clearer.  I'll be more
 
-Hello, do you have time to respin a new version?
+careful about this in the future.
+
+Will send a v2 based on your reviews.
+
+Best,
+Hui
 
 
