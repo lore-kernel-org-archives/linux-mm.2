@@ -1,136 +1,105 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id F2EE2606A330
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 14:12:31 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oeiclO6Q
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 709CB606A31A
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 14:16:07 +0000 (UTC)
 Received: by kanga.kvack.org (Postfix)
-	id 0A41F6B072A; Fri, 11 Dec 2026 09:12:30 -0500 (EST)
+	id 89B576B05B0; Fri, 11 Dec 2026 09:16:06 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 055016B072B; Fri, 11 Dec 2026 09:12:29 -0500 (EST)
+	id 84D256B05B1; Fri, 11 Dec 2026 09:16:06 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E862E6B072C; Fri, 11 Dec 2026 09:12:29 -0500 (EST)
+	id 7622C6B05B4; Fri, 11 Dec 2026 09:16:06 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id C70496B072A
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 09:12:29 -0500 (EST)
-Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 5F1231608DB
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 14:12:29 +0000 (UTC)
-X-FDA: 85531892418.09.5E260F3
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf02.hostedemail.com (Postfix) with ESMTP id B228C80018
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 14:12:27 +0000 (UTC)
-Authentication-Results: imf02.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=oeiclO6Q;
-	spf=pass (imf02.hostedemail.com: domain of broonie@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=broonie@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 5598B6B05B0
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 09:16:06 -0500 (EST)
+Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id D2FEBA7D4C
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 14:16:05 +0000 (UTC)
+X-FDA: 85531901490.10.88844F5
+Received: from relay1-d.mail.gandi.net (relay1-d.mail.gandi.net [217.70.183.193])
+	by imf30.hostedemail.com (Postfix) with ESMTP id C560680012
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 14:16:03 +0000 (UTC)
+Authentication-Results: imf30.hostedemail.com;
+	dkim=none;
+	spf=pass (imf30.hostedemail.com: domain of alex@ghiti.fr designates 217.70.183.193 as permitted sender) smtp.mailfrom=alex@ghiti.fr;
+	dmarc=pass (policy=none) header.from=ghiti.fr
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796998347;
-	b=ZzE8dxfS2IAxgH8OyEkCBq8Y9v1m/QD75/Gz+Fgp6iT1qNYe1GEnNAQPCNJGWQImPTVIQr
-	9puELKC6s/4yQu98+cye0J1lDrwoyEd14ji9ZPZ0+NiELNbBbEuxQMNwI+xuhU9UmxtayL
-	fzTPlNQh6a5yeff5MnD/TAzjSE1V7NQ=
+	t=1796998564;
+	b=EUjLtQpKhpderQ2DvC2raKYNnxU99Dbl7uE4JSjsUNbyXPVv5T6n11g2UVIxJHwgJ3CJTb
+	WQCfw+cIGO+0TyQdBUBzB2EeqtWbKlwh8aZpdbno74oes0aF8FubJHz9Rruuu9riYPfMDl
+	I/fvEuWwT7ISTgElmmeA4xors0iDgOY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796998347;
+	s=arc-20220608; t=1796998564;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=uwCrUALOW2gSHAoJ783Gdfvvo6GeWkTX/Fd2vCC/nyo=;
-	b=0TrpfSFnyyZFC9fVHX0dn0waAR1qZCgHqmtYEVtBV/i3XcopRbGPRX/XRpW6FwWitDpRQ/
-	lqHA168IVUwBPuWXYcCkvplFEcz0YDffuIPmYJBs/kW3Psi2su99SU5IHEgykvc2GWw2oC
-	cBGvLxgb1w6p4UsZN5PTGiKTtEceez4=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references; bh=un3vPZBnHr1KuazCXDt8fVXUiTf4TiRPIFX7jh+UHWg=;
+	b=FGjqy5NX8yDPTYeJ7/QMkwJ65l31vQNQRpGNsK7R/DD6aTp7kCbU+yYXBISDdvkOZRaf3e
+	eE16jAfqLC8pIXg9kY1LvaayXioaSvwkHRCxrg+ultvrX3zxde1nNh3Gzb+dnVOSTQRQBz
+	47QV2DwkAo5NLj3iwVRy/Jb8IqSaGCY=
 ARC-Authentication-Results: i=1;
-	imf02.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=oeiclO6Q;
-	spf=pass (imf02.hostedemail.com: domain of broonie@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=broonie@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 9C26943B57;
-	Fri, 11 Dec 2026 14:12:26 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 711A11F0092B;
-	Fri, 11 Dec 2026 14:12:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796998346;
-	bh=uwCrUALOW2gSHAoJ783Gdfvvo6GeWkTX/Fd2vCC/nyo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=oeiclO6QtwZ2SGH1jR0wtrST36RF2iqZ8xBal4y2P7bYD3AzdqHu6O47/umZAFRO/
-	 2T5+xIHpQ0l6GjzpzM/HQuN01LwW2XGaVzoLSimpYp51G76ZDbIX45It7is2hU4vpt
-	 oLGfTG0iwB3aKwzcButflZV+mtAJUq6lLnp9rrE3sobgTURN0luS66KIoWZ6ccHH05
-	 OEjiv5nxgyD2TEAyL0v+Uifd1MSXGvFzJPuLaXY+PKeSxZqSN4wiYUPEzlQO0Bud/F
-	 pAJ4VEyfdR+ankpi8DHBz+OuCyys31VHpukF/7Ce/gHkmEM+vJHQWek60Iz/zYRhB7
-	 LwCtQoc4fDIjQ==
-Date: Fri, 11 Dec 2026 14:12:12 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Borislav Petkov <bp@alien8.de>
-Cc: Steven Rostedt <rostedt@goodmis.org>, Chris Down <chris@chrisdown.name>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Lorenzo Stoakes <ljs@kernel.org>, Jeff Xu <jeffxu@google.com>,
+	imf30.hostedemail.com;
+	dkim=none;
+	spf=pass (imf30.hostedemail.com: domain of alex@ghiti.fr designates 217.70.183.193 as permitted sender) smtp.mailfrom=alex@ghiti.fr;
+	dmarc=pass (policy=none) header.from=ghiti.fr
+Received: by mail.gandi.net (Postfix) with ESMTPSA id CFEFB3EDFE;
+	Fri, 11 Dec 2026 14:15:56 +0000 (UTC)
+From: Alexandre Ghiti <alex@ghiti.fr>
+To: Andrew Morton <akpm@linux-foundation.org>,
+	Chris Li <chrisl@kernel.org>,
+	Kairui Song <kasong@tencent.com>,
+	Kemeng Shi <shikemeng@huaweicloud.com>,
+	Nhat Pham <nphamcs@gmail.com>,
+	Baoquan He <baoquan.he@linux.dev>,
+	Barry Song <baohua@kernel.org>,
+	Youngjun Park <youngjun.park@lge.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Yosry Ahmed <yosry@kernel.org>,
+	Chengming Zhou <chengming.zhou@linux.dev>,
+	Usama Arif <usama.arif@linux.dev>,
+	Kunwu Chan <kunwu.chan@gmail.com>,
 	David Hildenbrand <david@kernel.org>,
-	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>,
-	Pedro Falcato <pfalcato@suse.de>, Mike Rapoport <rppt@kernel.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
 	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
-	Andrey Vagin <avagin@gmail.com>,
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
-	Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>, Jiri Olsa <jolsa@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Vincenzo Frascino <vincenzo.frascino@arm.com>,
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org,
-	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org, x86@kernel.org,
-	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
-	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
-	linux-kernel@vger.kernel.org, kernel-team@meta.com,
-	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
-Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
- boot
-Message-ID: <64fb6b77-54c3-4b2e-a662-8aae28996e31@sirena.org.uk>
-References: <cover.1796862702.git.chris@chrisdown.name>
- <20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
- <20261209203133.6942f991@robin>
- <20261210015921.GGaxoHed-JVVbEFUVN@fat_crate.local>
- <20261210092313.78d1a4a0@gandalf.local.home>
- <20261211041659.GIaxt5O1ddU36UjoUz@fat_crate.local>
+	Michal Hocko <mhocko@suse.com>,
+	Hugh Dickins <hughd@google.com>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Qi Zheng <qi.zheng@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Yuanchu Xie <yuanchu@google.com>,
+	Wei Xu <weixugc@google.com>,
+	Joonsoo Kim <iamjoonsoo.kim@lge.com>
+Cc: Kairui Song <ryncsn@gmail.com>,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	Alexandre Ghiti <alex@ghiti.fr>
+Subject: [RFC PATCH 0/3] mm: swap: keep the shadow displaced by zswap writeback in folio->index
+Date: Fri, 11 Dec 2026 15:15:45 +0100
+Message-ID: <20261211141555.1093608-1-alex@ghiti.fr>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="4qABrX7afTOc4xD7"
-Content-Disposition: inline
-In-Reply-To: <20261211041659.GIaxt5O1ddU36UjoUz@fat_crate.local>
-X-Cookie: Never trust an operating system.
+Content-Transfer-Encoding: 8bit
+X-GND-Sasl: alex@ghiti.fr
+X-GND-Score: -100
+X-GND-Cause: dmFkZTFtxhsQ7QovQbW5VHYLVQiThEOHhyFjZBsPzlpT6zS4opCC1aLzeGxCETpcuyEwBZpU5kIVQ2rKRnhI82QeNfOkOBbuE/S54IVk4SOBYX5jtZJmA72ZbsvqWBnxCMRDTR7Dx451BZQXlpxWuyDQE7xxM0GotnzZ6CFS2RwIqsU/3F3mTQu+qUBfYcKEd/DYrmln6alJUUbLywtmZd2SxK4AulEOC0AhqizXMf6V4lT0VS4FSKDi69FGecM3FNKuYzNM9QGuO+WmPukT2gXRAGkYNLIoTRGbPD1WBat5OkcN3/4zQxzdW8AS6xxyjke7G0qd0697pvpNhpHbit+kkSSSA51eIzn5tJTfYIFjnsFtj6Leh07LNlcsL9dA02ILv64QnNjtj5TCI/Db8/AU1p2xni2/Zbkjz4E8Dlsh9YhDm8AHdtqF1yy5zlxMF7Y/FCLK0HAvcU34c7pTZf0P1vGj7m8yZ9cQgZEIWtyOfISyG93JWH31steBoYcf5F5FbC3cd2iEp3dppt2tElvDXv5fEIiwbHYO3kM65+pghUs6rpL2UEej+z2H8yzb9Imd/PTgxMmbiqMPRG27YulyPSKnGlGpvZnn1NzLqy+0+bNHn4hhvYIjB+qa1hEHRUif21F8aeUIijRct5+z3TYYCwY73iS29A+uRXXzDQsunaxzCA
+X-GND-State: clean
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: B228C80018
-X-Stat-Signature: 8k7o8tw6m6qjxysjdjr751onnnkf1p15
-X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796998347-783131
-X-HE-Meta: U2FsdGVkX19jo22BLtGOplxxdJp3hmTRtdkSpRLXPVnOuqV5UhflB5XI4LfPnSClX/Vot/bfHlqwdf+pFN6yYewqFD/d48utjG78NcW/tCmXhaA0Iivg8BlkytEBXl2AQXhUZe1J9EaJlldutlVTlM94YwE2zlY/SFyUIX3Joq11rwxY97iA49/XJOXgzUee6Ao5krmnZoKnniag6CTizKzjchSwQAmurQDkrU/d1UQCKDutR9HPQ7pTMQ16hgjjSilcry0mKtBXBol/p8y4y8/tlMzffaUkzMAQiEN31Z/6LBOrjWZVCONz+LKlf7I57Fx32UNIDZpFzo+tixhS2gGhALv2twRACVG+WJm4g5b3CZIxFRoyA3xqzHvQA4KtJE/O7fuZs22YyoVBrxJLI5K/RnWhi9brx7tL2XwNWab3VG10nFbcQbhLzgSfXo02S4GSffkRYAIUUrbrqk2aappPi5CK/djg/YpV21LKAmNC+N0F6aGwNnCok8qtzIGkjNtCY2oPh0awIeQIB/PbBLUpjzwGyEPYoUEKPtv7XJxweMv/FPo7FL0NiqjWD8CV6Ij23AbBSOjoThlBV1oS0CigokbKXKiAiyCs4n7M6/oazIJc/wIhiMP6648+HkKh9kCKD8cIs5FzHczWjdTJcSxCt8IvgPnVhdezzDNTdNv5zUMQ4cZ+tSz4rD9uIZPtCpYgRm1ZoQEEwV1GBBrSFIuNVJHbu2XJA9EKRD5HUaBq0oqljmFInmGUYaCRtxRQZCg3tl+g/PUtcI4TjsDMkUgLfFr2t6MpzFcvolfG/l6U5y0KP7T5fRxZAc7lcXaDa/1Nc9lfPV3dSsXpwRVbSAi1Lt6UDRhnT8GptlIy/LjnHYoq0CJhqKpsEnRK2AgGwZoYL2LqeTZ3NZO0+jsBqk4x6gW6HeDswA7Q5wmmGgxITosID/YsDD1TRwXyLrj1E96yhSR+7I1iiDS6IHI
- O+XW7sOD
- jIJhV9LYjeTUN4AOl5mS0nWA2pobcyExBVaidbNqtkhzs58DdVv0scZIrLdq56VG8oLYXo5jww/cXZ6ldjQn811JmHZNcf0BLM3xKuN490CcFmaKAXOWniVNw6ghBIMpYVR7Q68WBGIP4lrkwWDfTHxCP+cW7KFICbxMgo+loqkDe0gRN/SrsPy0Imcx8z7yrYnK7itsDd0O3zs45CkPtPtCvauchuZik5SinHc8MRS4TEWEnYhWEKYjUCcQu/d3odRZPGgqsTEi1pial5Ur9hMxXGyUUKeYNE3jdCkgTJhdbaMlddroy/DublHfevWh8XXBh8hE3CEanEV83Qm4m36zzx8ey9UBOD8Yy1iOX4Ker+rt9Dwjv7wqK0oY1btVzKoQv38M7hciaBSfkiv+t4+S1g+Z2YEkb3yetHSyRNc+gIqTWfQTj3P+3l3CWHmu+KqOuvvk0Xl5mxj+Dd8uiwNKJis3AGziNPH3qZIeyVbvkByww/zh9dWfaF+KZOAcQCg4axezIVc/UhUifOKYvKD91q7yZuWAx8BGU
+X-Rspamd-Queue-Id: C560680012
+X-Rspamd-Server: rspam03
+X-Stat-Signature: edahadpg7pmppkoddme47xpqzhgkefoj
+X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
+X-HE-Tag: 1796998563-300135
+X-HE-Meta: U2FsdGVkX19tJB5gjB2CzXcbD7k/CUTpcf3XiYxDdKXciNxFSoT7/AXQ5DEL3fbMyA4TNCIcyBEJhlSPyIuBvjF6XaGM/cZvSQBuJpe6TVp4oDEKsIo+beCnbPdESp5xjhijn7/8g6F1tchWBXclyXYFg+/t6iPmMCLpawWJFSpHvG1F5VQZ6TK/mNPrxdeUgfkmH/3SGRxeR2hejSf71HQHo1ykL8z+f+XUaKISrk+/HiBShbSlR3IIQK1y1HBjD4iyovb/feGBYY7uay+aRzhYnFf0YzTxx8QpIXS/fL5WM5Bs2BYdnrYQdtskGx/yI1GChjRNUQnpz8W0v5BeVF5AHWArJm8iWsXmSML0Q6+5sxSR5zmSdDvIYH+4JXt6frTlhL8r+aN0d6C09a/A+2BvZYmeWYZluG/64HGuJNG8UqgXfWovbkmCPoNASazQYVAlgpz9+8b1VD5Fl92zrcWgL0KV17csNzmcC8EPDhr6WBlXHPHXOaX043XSp7sH6svMTik83nOynh95UnypTbsyTLev2yWJEkqRIAkJoaAHTN2NFu5DrkCOPNAxTFK9Jzk+MGIFLxZvzrfPuXJHW4hLjrfnfLvBVlzFWfUYzwhpGV64W9GxseJ4PxDpndBWDlJzuTqt79nbT5FZN75pDQ+Js3HlZ1IhW1Oh42iKMBCaNfXDJwBiQw1ZE3OgJOkaHHlMIS4AQ+uZq5k3rkl9e6TaweXhaKgFN7BHntOsuFlhtG/680jnPY/Osz+yYX9KXjcaPQ0wkYcvYvuTF58FWcyeQx6pypSQIGnr2xRUrdBYEi9cPcNXj2BdDsB8c140onk6eSSuGfsPgLbplvz0cF4ydznybTXgx2G+P3k6tTLTI0iHVsfBVigNcsT+i7dob+BLBzdBauxpt5hb+M5azDUnHWKECDlqXHKimU6mal6AECW00VxUeH03L6HoKWWBwBr5hFW9Tk839pkDjMj
+ T5UlNjYD
+ K4GSCXEL3PRnSlO29vl0h9rsQbHOWJgI84JzDCZheRxGt4oNAPULVp0BOWrswuT4YJkBwZd/FvwxFFOSXDBWc+9X0tpasH2EF97ao2XNO1sK9fSK/Lc14HpoJ61Wh9bQb5hps+rK72mXZ6XuRfj/HTF5vqh8ibN3nOZ4vS5hiD9YR+ZAxa5VFgQQZxELPCOw+vbiqy6Hcms8JbP/JWrMQN6gmzFjVx7Vq4pFL/FcZaNpXYCcxcrB8RrmvlvDLv2EAEDtOYbfI/NSQ12SsTc+3ieldVg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -139,46 +108,56 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Patch 1 v6 [1] stops zswap writeback from counting its buffer folio as
+a refault, but the buffer still replaces the swap slot's workingset
+shadow: it displaces the shadow when it enters the swap cache, and a
+new shadow is minted when it is freed, at writeback completion, or by
+reclaim if the completion could not free it. The slot then looks
+recently evicted while it holds cold data, which is why it was written
+back, and the workingset bit of the original eviction is lost.
 
---4qABrX7afTOc4xD7
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+v5 [2] kept the displaced shadow in the zswap tree. Kairui suggested
+[3] keeping it in folio->index instead, which nothing uses while a
+folio sits in the swap cache unmapped, and evaluating the refault
+before the folio is added to the LRU. This RFC implements that: the
+zswap writeback buffer keeps the slot's shadow in its folio->index,
+and gives it back to the slot when it leaves the swap cache, or uses
+it to evaluate the refault when it is swapped in.
 
-On Thu, Dec 10, 2026 at 08:16:59PM -0800, Borislav Petkov wrote:
+Kairui noticed the same problem with swap readahead: a folio read
+ahead evaluates its refault when it is allocated, whether or not it is
+accessed later.
 
-> We have an internal Sashiko instance which lets people talk to it and do
-> a back'n'forth with it until the patches are ready for human review. I'd =
-like
-> to have that for LKML too so that we don't need to pay attention to early
-> submissions, where the silly stuff still needs cleaning up.
+The main question of this RFC is whether reusing folio->index of an
+unmapped swap cache folio is acceptable, which Kairui raised too [4].
 
-This probably varies with the typical contributor profile for each
-subsystem but I do find we often need a design gate early on in the
-process.  You see submitters wasting huge amounts of time polishing
-something that's going in completely the wrong direction which is
-frustrating for all concerned once there is actually human review. =20
+This applies on top of mm-new and patch 1 v6 [1].
 
-I do also see issues with people spending time addressing bogus Sashiko
-stuff, usually understandably so due to lack of familiarity with the
-area in one way or another.  Sometimes it's issues in the "valid but
-nobody cares" bucket (one case was polishing the UI on a debug tool like
-it was and end user tool) and people get reasosnably frustrated.
+[1] https://lore.kernel.org/linux-mm/20261209081416.1152860-1-alex@ghiti.fr/
+[2] https://lore.kernel.org/linux-mm/20261201175729.790028-1-alex@ghiti.fr/
+[3] https://lore.kernel.org/linux-mm/CAMgjq7AicLjfOe5RVtkPCmzqNQSf+An+OzfwevkVUwxqyAT=Zw@mail.gmail.com/
+[4] https://lore.kernel.org/linux-mm/CAMgjq7B+izNFqHHYdEg47HU1QBx6z0tTLCzHidQPB4eR+MCppQ@mail.gmail.com/
 
---4qABrX7afTOc4xD7
-Content-Type: application/pgp-signature; name="signature.asc"
+Alexandre Ghiti (3):
+  mm: shmem: don't leave a stale ->index on a replacement swap cache
+    folio
+  mm: workingset: handle refaults after LRU insertion
+  mm: swap: preserve the shadow displaced by zswap writeback
 
------BEGIN PGP SIGNATURE-----
+ mm/internal.h   |  1 +
+ mm/memory.c     |  2 ++
+ mm/shmem.c      |  3 ++
+ mm/swap.h       | 28 ++++++++++++++++++
+ mm/swap_state.c | 76 ++++++++++++++++++++++++++++++++++++++++++++++---
+ mm/swapfile.c   |  2 ++
+ mm/vmscan.c     |  3 +-
+ mm/workingset.c | 69 +++++++++++++++++++++++++++++++++++---------
+ 8 files changed, 165 insertions(+), 19 deletions(-)
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmscBLwACgkQJNaLcl1U
-h9Bvmgf/dkfls9tthBHs1br4a6ElRo8mlI3F5X1lmycOgVTm0A+7wnhpLzMhdru3
-c6sl9m+bU6cyRizxQOsExiJhqZun+vQos4vDkz6Orm+inBYJmPOsQt3RnxFV0P3W
-sxLQ9a17NwFkdrQ67E5ZNx0cs91A03mXuRnEgeK5i2FaTt5C1/UhrcIJQr7EPcry
-oUPoHf37H+UMOWCFBg+TLPcqWh+sL2VSwkM1sjfAWzakQl45IBgEUhg8P3nLQITn
-2dFVof5Jss4CrjOVy9NCvn6YGwrtggvbrWN+fYTUJqTSEq9PaZ7S+wdKFPXgwnWG
-1/pDHvR8MtjQLOGsBzEv0QVj4K3p2w==
-=FMFO
------END PGP SIGNATURE-----
 
---4qABrX7afTOc4xD7--
+base-commit: d0d65ff2e433e741c23715e8359c4a248d432179
+prerequisite-patch-id: 5d3401c0f3589eb78a6fb333d48b5f9f944dbcbd
+-- 
+2.53.1-Meta
+
 
