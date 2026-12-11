@@ -1,76 +1,110 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 429C9606A33A
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 15:55:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0E592606A32D
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 15:55:20 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dPquxiE/
 Received: by kanga.kvack.org (Postfix)
-	id 5D1546B05CD; Fri, 11 Dec 2026 10:55:14 -0500 (EST)
+	id 228D16B05CF; Fri, 11 Dec 2026 10:55:19 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 582236B05CF; Fri, 11 Dec 2026 10:55:14 -0500 (EST)
+	id 1FFB56B05D0; Fri, 11 Dec 2026 10:55:19 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 497C56B05D0; Fri, 11 Dec 2026 10:55:14 -0500 (EST)
+	id 1155E6B05D1; Fri, 11 Dec 2026 10:55:19 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 24D506B05CD
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 10:55:14 -0500 (EST)
-Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id A1DDF40A8F
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 15:55:13 +0000 (UTC)
-X-FDA: 85532151306.15.78FF1B6
-Received: from verein.lst.de (verein.lst.de [213.95.11.211])
-	by imf29.hostedemail.com (Postfix) with ESMTP id AD52012000E
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 15:55:11 +0000 (UTC)
-Authentication-Results: imf29.hostedemail.com;
-	dkim=none;
-	spf=pass (imf29.hostedemail.com: domain of hch@lst.de designates 213.95.11.211 as permitted sender) smtp.mailfrom=hch@lst.de;
-	dmarc=pass (policy=none) header.from=lst.de
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id E78F86B05CF
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 10:55:18 -0500 (EST)
+Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id E76531609AA
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 15:55:17 +0000 (UTC)
+X-FDA: 85532151474.14.1FE76AB
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf15.hostedemail.com (Postfix) with ESMTP id EA76FA001B
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 15:55:15 +0000 (UTC)
+Authentication-Results: imf15.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="dPquxiE/";
+	spf=pass (imf15.hostedemail.com: domain of yosry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=yosry@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797004512;
-	b=TI2NFMiX4B78tgwzxjCM8jqRDPi4tUArlm3nkbsbLXVhZxk7q+2OL5NbFtkL7IyfyGHAM1
-	0Po3zylAlabiUPX5HSELqKB+9xJeU36H93skTt378DsnkjqUY+/f78nsOfWxZLkILeA/Ho
-	cXtK2/JptyIWXII7JArvkFnv69fwqV4=
+	t=1797004516;
+	b=CQnDiKH56KJXIfqnCRgv4IPMJ+yx+tva5Yo9T2FYvgxrbmybKA+xooxKhQlt7lGA3YWuR0
+	c+vqpLVicE3Cph3oGHIhBzNpAa+1SQ5DEV7k1Xg8ia8YcllGXNEGe9gyKaVMHROObNjxTO
+	AuvRvLXwhZ/f3KC9sj8SpWlnEyIlukM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797004512;
+	s=arc-20220608; t=1797004516;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=3ekHMPhW7ZmP8ATM9lZfLXVB2hcs9DZe6GLsjH5h8fg=;
-	b=1lC9d57dBbfWkxT8ivRITfxtAlqrxystDPMyKQUq/+XugslqnJjUF9RE9vWg5/6aV527jq
-	j5fUgis6KrgTnR+nqF9qq07T7EE5Mykd7BkZfvDsTjfY92oOJepkfJA6DD2SBs1Jon6iRJ
-	Hk9+V6bN/nnlNdF2PMUch4yWswl0Wdw=
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=h+cOeEdmqf6KFSj0lW2+9o0pJjGYO2N0PjDD/D0S4dY=;
+	b=J9ZTWXbQtIz9RMgxAw0cBByDnrfoBeO6g306lOpcYKLU4lfLj/K6KvTMON9ivjqIuLNurf
+	lG6hC68EpdzLEoeTmongoQcklKyWpj7goWqFCjQS8WkARfRXYgCuGXXwoDv648Rr2aSnL/
+	lAFlh8vD6Z/rGteUCJVbgm3diavjVzw=
 ARC-Authentication-Results: i=1;
-	imf29.hostedemail.com;
-	dkim=none;
-	spf=pass (imf29.hostedemail.com: domain of hch@lst.de designates 213.95.11.211 as permitted sender) smtp.mailfrom=hch@lst.de;
-	dmarc=pass (policy=none) header.from=lst.de
-Received: by verein.lst.de (Postfix, from userid 2407)
-	id 2C5DF68C7B; Fri, 11 Dec 2026 16:55:07 +0100 (CET)
-Date: Fri, 11 Dec 2026 16:55:06 +0100
-From: Christoph Hellwig <hch@lst.de>
-To: willy@infradead.org, jack@suse.cz
-Cc: linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
-Subject: Re: what is the correct hugepage dependency for large pagecache
- folios
-Message-ID: <20261211155506.GA25169@lst.de>
-References: <20261125084300.GA23551@lst.de>
+	imf15.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="dPquxiE/";
+	spf=pass (imf15.hostedemail.com: domain of yosry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=yosry@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 3A73245A5C
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 15:55:15 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C6A91F01576
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 15:55:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797004515;
+	bh=h+cOeEdmqf6KFSj0lW2+9o0pJjGYO2N0PjDD/D0S4dY=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=dPquxiE/CpAmE1mFttc09L55eKkgrjAUhyXKMV8lOWkDEQ6aB8UrY/5TVbSMa1Gr+
+	 Ryc7JgDQhxciJfsYms6pitj/sd7+rtSkgpsXPjPLO8iTaKyiEajlUyiWDVXlz1Cj+l
+	 hloPMVPJOCJOnePiqhpwhp6HYee38ESwmdutD3+RAGdM9JyFDNTU8x2uHWkWA95goJ
+	 aTcXvtdF/1o6/o2tIDHO7PPdkbdTctJ6jGM8O0VqkxUZ3PI6Ci5AEqqRQb6i0mgbsF
+	 hCn2kZAWV3+Zvl8aM4GF8YH13fBV7nLnkGAN6npnNAKjklinvw3lEHktC6/KdzPfAS
+	 SSM4KqdEc5Vow==
+Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c5552e47aa3so124209966b.3
+        for <linux-mm@kvack.org>; Fri, 11 Dec 2026 07:55:15 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFm+w4vRSTiU7SaCZO7R2sEolF3T8WZdP31mVUVlJ4oPnRKiHL+s/FJVHtfHXPiIqHMdG6gl121Hw==@kvack.org
+X-Gm-Message-State: AB4q+uGErIPKPJqBcRnEmgR9NIvuJd67giTIcLCgd4yeL6+RfXWDxHGG
+	EdH4l8h4YQYPOTYRmWAQGSfmOJQ6X+vaKNyuMQX5aWGAvXFj3UIwvh5QGF3dnMo6Ypto3xWuzVf
+	VqMkYw9UBlq7UaVGnAUuFRg+J12FoD80=
+X-Received: by 2002:a17:907:3f28:b0:c51:8c15:7eba with SMTP id
+ a640c23a62f3a-c55d10f84cemr232914566b.16.1797004514013; Fri, 11 Dec 2026
+ 07:55:14 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261125084300.GA23551@lst.de>
-User-Agent: Mutt/1.5.17 (2007-11-01)
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: AD52012000E
+References: <20261211072047.1868714-1-chenhongfeng0212@gmail.com>
+In-Reply-To: <20261211072047.1868714-1-chenhongfeng0212@gmail.com>
+From: Yosry Ahmed <yosry@kernel.org>
+Date: Fri, 11 Dec 2026 07:55:01 -0800
+X-Gmail-Original-Message-ID: <CAO9r8zPKUAJWBE5QuaEx6RgxfPVLjSxOgF=uWigNBXFETp6M3g@mail.gmail.com>
+X-Gm-Features: Aa3M54ptjuLp7k0dAZK40Wq9CcYleD7NxH2ngWEuIvybDxhOa0ff3SnvXBwaQEw
+Message-ID: <CAO9r8zPKUAJWBE5QuaEx6RgxfPVLjSxOgF=uWigNBXFETp6M3g@mail.gmail.com>
+Subject: Re: [RFC PATCH 0/4] mm/zsmalloc, zram: free swapped-out slots in batches
+To: Hongfeng Chen <chenhongfeng0212@gmail.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Barry Song <baohua@kernel.org>, 
+	Chengming Zhou <chengming.zhou@linux.dev>, Jens Axboe <axboe@kernel.dk>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Minchan Kim <minchan@kernel.org>, Nhat Pham <nphamcs@gmail.com>, 
+	Sergey Senozhatsky <senozhatsky@chromium.org>, Wenchao Hao <haowenchao@xiaomi.com>, 
+	Wenchao Hao <haowenchao22@gmail.com>, Hongfeng Chen <hongfengchen@xiaomi.com>, 
+	Chris Li <chrisl@kernel.org>, Kairui Song <kasong@tencent.com>, 
+	Kemeng Shi <shikemeng@huaweicloud.com>, Baoquan He <baoquan.he@linux.dev>, 
+	Youngjun Park <youngjun.park@lge.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	linux-block@vger.kernel.org, Catalin Marinas <catalin.marinas@arm.com>, 
+	Will Deacon <will@kernel.org>, linux-arm-kernel@lists.infradead.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Stat-Signature: fe5og4jmexcoom4gefqikyibys7pok43
 X-Rspam-User:
-X-Stat-Signature: oxxyin78fftcidoid5cn4xoh1q5y1hkw
-X-Spam-Status: No, score=-5.5 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
-	version=4.0.1
-X-HE-Tag: 1797004511-583272
-X-HE-Meta: U2FsdGVkX1/Rw+cyNf2shysok92beAs2WFEOE2/8MXkmYcsKEwxtknPWwgnwuGPAYW7A9yT2RRPabYTWzgddP4zCSJu5tNsR2g0PvWZ25Tya6p5DPCZGXP89AFNgWZ/EjafUbcqn9G2rI57Q1wAd8YoD8ofdLChK2/csWmfuBnfMiDICR09zshLV8+JaK0AQS/k8TDZ9bC6T0ByUSJBQ5RiLdGAd8Irfa1wODwaaz0Y3X+eU2jWsTOpQgVrNMYpZW9mkLHaClMOfSxzuRri9ja8ZTEExNJBYxrKwYgvQeaKHdaNNBMSl0Yvo1lGAF07+sptU75AZINhIrEAKi8qJPbxfDfbRJUYEnqugqsMMJilSkrkhVAdGHu1PV2eqLlMGas8C+H99cNoi+m/jxyL7nqqq5CRw1Jeay4NSfbcxzLYO0iulRz2IHWuKytcTGlvMPAlO1UE9uZkvLJye3rEYfD3ecl1q4vmIAsxxuYMknGhbUg6qbk886n4jze1uJBFRqwKInnduBZauqSRZgPd6HYxCCjAlKKTpt5+6CRc5MANAGtjvhlOSh5A+zqLlFsuFbbmjc3xWB/WAzEVzO0H9EcvuyOWZlEIMY+u7X/8uvtT9+c2DmK9KM7OfUGY2awGNZRncwHQEuvGv+weG6yEr+FvzHHjIvb2KhQMUkR+drkQDMc60UZc1CVve0KxhojtTyZJtGH0F8TRxKMH4Dg2UOJr/oSd5enysOevD9YCB1T151hIPcArMNfaFt8q/jgk/xtKjMo0zNZM0lQOir7BCOTHd4OBHmWadGJONP6pIiQVUA01pdvBl5lzLT9bGrUS5jlBB5Q107PTNgpztNKdAiHhj5DcIMiyxjYROmgkKDTItIYPTcYVTxu4Dmr6G4rniNJz79Vxn9Fa+ci4bHhIzzuXmLLYfqYXsUySEkOS7tEf9GwxBZZrIckUdCGy8ivMU/Nlu+wbL/BNltrughCQ
- 5k1w5LtR
- lnClVcTJdKD8+IEHsVhjdznWsUZPeyNaVeB/E/kIARE6btdVZ8uHEwJwnpBQKBEwaG+Fnnp5/GtoinvsZqV/DnCWWKJkkQ/M5YTV3RFSGZjlwMtcMMSGwtN3Reg==
+X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: EA76FA001B
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1797004515-26305
+X-HE-Meta: U2FsdGVkX19kf6Di4NgjtCi5JNkkBGSC1mPZu3GFaf9bIiIunJzvTw/7bCSjuXKhQKShCGrdGdmITPWRBbJJXHWEIqssaZYqTjCkaJEeLZxF8DzxJnxL2MfMO0a8P/pI3QZGulYSMhRWgmAmYS0mWM/HV9Fnpx6zuPu4ktcMQuTjZ1tVYu22eKLsq027apT1lpcCqen5ys27SBa7kztk2A3eAgbm2zDEvU8I+rk9jP0HC5nj1HuUPNdGycJdDbGQya4rgW4GXv9W6ejJbeMhonAk9r6+W+0PBSCZ2sB8h6B/QHyALU1e54xLCNaCi4B6Mn78kYgERi8FhVuPpwE5azD7eZMrx9CaQBhoutp8o1xE8FEZgp+31h/KwnGUTZlf9q0u1f61Zrh/yLi16L4I2aZQzUVnXBf0f0SHL9F/2Swjgck/P+akK3P59K8wcgoVTr0vqj+mqZegbEhssAaX/x6lGuGGxKAyTmrRNGLoY+PoVBF3QXfJHLoOC3upMqTNrxr9DNBpuCwdnpAXxONSy/f1FYmglp7+lQdavFUufB6TBgBaO40snOiXFlRAs4zfbHJxj9VCg+BJF+iapcCpe6Xs76ZA/nBE55dP8XPHsETryubaoPOKRvXFnPyS5SCIUrQmm17S3dZqm1aNvtOyLbJxIoH7DSaiyKDJAj7st/p1afMr9BxLTZgLJzF3Y+QlXlpx3GbEgVEFgKQwkjl0x/ALcDqK9ekzc2M/NwGg2PRaD1BeSiGoBwO28H32o+LtozSagnREmJVOMrnDYNIwJuWi8se+lBoMT41R14qm/cBfDf8BxUWsT8FO1LBYOfBVUZR7Czcsc/rywyTG22j/Txx2XPyOrCUMkZ4Q42gmRBlLM5U/S5xcCxbwMr99hSpEDM8qeLhxcKN/tpOO2j3mt6I12kpHM3M6MJbYnQAbPbrDGZ5qf+qTcEVeDxHdb6Mv6EkgGb6CfDQsbT+m9So
+ IBrZTYKK
+ xs2dWbU5IqB3MSWPmNBm3GW3Hn8Fr8EZngfeTXVrpLFY3c3xBLuajnQA/5ubeD2YRa1MRQDaHJUY/O6yrEPY32W8Dmc1GR12sGErge++YK/WBcJ1XSlBr6W4gG5gSnb7CeBfTICR3JcAlj9CML0CkbDj5ujTHQT06kxp20YWTBUkYRwGimGVn65bpi+cQE6tUXvhCR1m/GDnDVKg54hv/UQr9iXYtneXv+gDCqYwBsOKC68gj7d2//ZKqYhiPkS/tnzGPm5mT5oIm05aRQwYzxjvVDY5jaS9/Nqm61N8BGcj808+i1PAT5rlSYaHBk/VvLvSBXUuGs/dS3PMymn9QrAbljodZTUBIP7ps1I7tjmqLL3njn28DZZOxSfH5/qW9evsQj93hQQoM8ifPg4smLYrzkERFt37SgeMC/eLvbne525+iD7iUn96G4HdI6K88hmydACu0EtgBahh/9OecbmLxOBILTkekCxY3AqiUm8RV8d4M9YFb4W/ENKGGjRdd2GExg+bjeFFLvLkmF9SxntNmDbKx1yaSwcygPRvhR699oSMISwJkUDe1qg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -79,40 +113,47 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Any comments?
+On Thu, Dec 10, 2026 at 11:21=E2=80=AFPM Hongfeng Chen
+<chenhongfeng0212@gmail.com> wrote:
+>
+> From: Hongfeng Chen <hongfengchen@xiaomi.com>
+>
+> Freeing swap entries is expensive when unmapping a VMA that holds many of
+> them. swap_range_free() already has the freed slots as one contiguous
+> range, but it notifies zram one slot at a time, and zram calls zs_free()
+> for each slot. Every zs_free() takes the class lock, frees an emptied
+> zspage on its own, and updates pool->pages_allocated, and zram updates
+> its statistics per slot as well.
+>
+> This series frees a range of slots together, so the unmapping path does
+> less work.
+>
+> Patch1 adds zs_free_batch(), which frees up to ZS_FREE_BATCH_MAX (64)
+> handles in one call, frees the emptied zspages after the last class
+> lock is dropped, and updates pool->pages_allocated once.
 
-On Wed, Nov 25, 2026 at 09:43:00AM +0100, Christoph Hellwig wrote:
-> Hi all,
-> 
-> we ran into an interesting cluster of issues with an LLM review for
-> the (not upstream submitted yet but public) xraid code.
-> 
-> The LLM complained that largest_zero_folio might only return a
-> PAGE_SIZE zero folio, and this can happen because either:
-> 
->  - CONFIG_TRANSPARENT_HUGEPAGE is enabled by has_transparent_hugepage
->    returns false
->  - huge_zero_init can fail to allocate a PMD-sized huge folio even
->    when transparent huge pages are supported and
->    CONFIG_PERSISTENT_HUGE_ZERO_FOLIO is selected
-> 
-> This boils down to three interesting questions:
-> 
->  1) should mapping_max_folio_size_supported check has_transparent_hugepage
->     instead of CONFIG_TRANSPARENT_HUGEPAGE, or do all the required bits
->     for large folios in the page work fine even if there is no hardware
->     support for PMD-level or other mappings?
->  2) should huge_zero_init aim to allocate a large zero folio even
->     when has_transparent_hugepage returns true so that file systems
->     can assume to have a file system-block sized zero folio?
->  3) should we fail to boot if the allocation in huge_zero_init
->     fails?
-> 
-> Note that only 1) really applies to the current upstream kernel as both
-> current users of largest_zero_folio can fall back to building bios
-> with multiple segments of zero_page, but for some of my pending code
-> that won't be as easy, so if we can't actually reliably get a common
-> zero folio of mapping_max_folio_size_supported we might have to allocate
-> a duplicate one in fs code.
----end quoted text---
+Hi Hongfeng, I have an RFC series that optimizes zswap invalidations
+that I am getting ready to send out. It does a few optimizations (also
+batching) on the zswap side, followed by something very similar to
+zs_free_batch() on the zsmalloc side. I also try to batch class lock
+holding on top. I was hoping to send it out earlier this week, but
+life happens, I will try to send it out today or early next week.
+
+I think our series can be combined. Your patches 2-4 (and any
+remaining part of 1) on top of my series would basically give you the
+zsmalloc batching as well class lock batching.
+
+If you're interested, I can send the RFC and we can go from there,
+either land them on top of one another or combine into one large
+series. WDYT?
+
+>
+> Patch2 passes the freed slot range to swap_slot_free_notify(), and zram
+> frees the handles of the range with zs_free_batch().
+>
+> Patch3 makes zram update its statistics once per range instead of once
+> per slot.
+>
+> Patch4 does the same for the MTE tags on arm64: swap_range_free() erases
+> the tags of a range in one walk instead of one xa_erase() per slot.
 
