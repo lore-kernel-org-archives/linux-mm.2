@@ -1,127 +1,130 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A07D7606A31D
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 16:50:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D856C606A31D
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 16:54:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B6Nqhfdy
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HhfgOCJl
 Received: by kanga.kvack.org (Postfix)
-	id 6C56E6B05B5; Fri, 11 Dec 2026 11:50:09 -0500 (EST)
+	id 066F06B05B7; Fri, 11 Dec 2026 11:54:43 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 69DD96B05B6; Fri, 11 Dec 2026 11:50:09 -0500 (EST)
+	id 03EE76B05BF; Fri, 11 Dec 2026 11:54:42 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 5B2CA6B05B7; Fri, 11 Dec 2026 11:50:09 -0500 (EST)
+	id E96366B05C2; Fri, 11 Dec 2026 11:54:42 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 2FE946B05B5
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 11:50:09 -0500 (EST)
-Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id C7DC51C4539
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 16:50:08 +0000 (UTC)
-X-FDA: 85532289696.05.B558249
-Received: from mail-oo1-f52.google.com (mail-oo1-f52.google.com [209.85.161.52])
-	by imf19.hostedemail.com (Postfix) with ESMTP id D6F591A001F
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 16:50:06 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=B6Nqhfdy;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf19.hostedemail.com: domain of joshua.hahnjy@gmail.com designates 209.85.161.52 as permitted sender) smtp.mailfrom=joshua.hahnjy@gmail.com
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 6BD516B05B7
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 11:54:42 -0500 (EST)
+Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 0498CA88B5
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 16:54:41 +0000 (UTC)
+X-FDA: 85532301204.10.32EAFDF
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf07.hostedemail.com (Postfix) with ESMTP id 43FDF40014
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 16:54:40 +0000 (UTC)
+Authentication-Results: imf07.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=HhfgOCJl;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf07.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797007807;
-	b=01uACir3vc6lPNbNSZqmd+C+GSZT8y7/RjSS/NnOU+h51AQzYk85LdF1h36ocG97fa/+Dn
-	Vdk9cmke4Tl1MWYtwUHhPP3RTYhWcjVi0gGzakPiudKrg95AmBRfYxM2/jRx7dTU2o0WAw
-	kqQ7U0wWYh80JLXzMa7ye0FWFouhacY=
+	t=1797008080;
+	b=J+DdzRsvwstsjcH0cIAeFkEXo1nbEg6iyokytwvZFmBN5OxiJaAHNznTblr+gEKmkYc5TU
+	KKmM6+LNM/7T94zZqB+IyAfS276WdtkMNaO6AwuaULb6v2j6LF88gvgfGq8mBbPSoEE6iO
+	//3tKLaQBzy95CCB0qoT/rQENbYN6uc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797007807;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797008080;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=y/kp9Om4O1ywvLzUn5ymy5buiLlhrQ1jWQDZShJhsQU=;
-	b=C/NKWdw6dJvY0N5ZSlzd4mb2TTcjphCwjzZQ799sqzgvpX3q+wInX+u39x+1ukCdf8Qc4F
-	6uVLniun0+6CSgcmF89hTjlGxE4QpTPP/q6xEBG3/c+bt+JZqBWu71fLv9XgmixUA4vfMf
-	kowqNifpmo0OyBrGw/YhI2vlt73sYAA=
+	bh=R6hhYE3eYP7drLsEo93njebR+fSehGcUXouRrw36seU=;
+	b=WnzhZ9G9TffzRz87FRTU7aLQtq/9DHHH3cEmPw7FqDvOvYP3db2KWMAxTqoEFMh26GDioT
+	xGCnQqKv3jcEZIw0+WG7q75qOBItjI+dgN6C5UqjqwrB5tRFD5SohBpfJl6gHg1IqoGBi1
+	VZiPovLQWBYdsW7WRc5oi4PoLWm3sT8=
 ARC-Authentication-Results: i=1;
-	imf19.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=B6Nqhfdy;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf19.hostedemail.com: domain of joshua.hahnjy@gmail.com designates 209.85.161.52 as permitted sender) smtp.mailfrom=joshua.hahnjy@gmail.com
-Received: by mail-oo1-f52.google.com with SMTP id 006d021491bc7-70b875f6f13so1272852eaf.0
-        for <linux-mm@kvack.org>; Fri, 11 Dec 2026 08:50:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797007806; x=1797612606; darn=kvack.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=y/kp9Om4O1ywvLzUn5ymy5buiLlhrQ1jWQDZShJhsQU=;
-        b=B6NqhfdyoBs0hzS6I8PBBFHJ6hi87qDVLQZEi+hr531+z1EDZUW4nEK9Qc2l4nESKP
-         BRavhN1ddlagH2SereUgQIgjC7NBhnwTOHTlyf/3etjN0LzrF5gUeqqSG+RmomN4yJZ5
-         cvhlxM1maVTDCSnLe1JCherPYwQRLVanSQoHMqKvJC+P7ZbSqSMYEtflrEl0Nok1uD5N
-         O7rBm7qDOeADZw5pdAEyF7TTLZ1fJPKQpnakbVSB0jEf7iLqK9NftnhlE7It+p3xWjkN
-         qndEnpdEzhHe6e/C1onwy3bm8fRBguiTOew5FPqjgw3seZ2w9dBbQ3QrI0JdqhRJOZMW
-         GmxQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797007806; x=1797612606;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=y/kp9Om4O1ywvLzUn5ymy5buiLlhrQ1jWQDZShJhsQU=;
-        b=tN0Tyb++JFJmBiXoCBHjo65KV0V+UJJ45zksfKQWvA87qcFGYstr9+TYSwncRS5hxe
-         Ih/yeGAkSS3mkMIATeAyrSLLsGHkdmNTztFKc7YVBR3rwXeIEC14PhIWO860dKzdyKJh
-         FRMSa9nh/6nATDGx4K6N3onLxdcGqid+Itw/d0TucDeouAjsf8+Dml8fFrvUJM0WnzUC
-         WAQ98fFKSkR6/udTgGj5ZX5avlyNZv+r/6VCpW8K2MX6Kp/YM8m55aRYygUM2cifWG8/
-         vPsiV7Ase0VXBrRIrdBLgs+FzZGY5uolkGFuCF1cule/U14/VbI03K23oKvqyg/8bfBk
-         LFgQ==
-X-Forwarded-Encrypted: i=1; AL+hErGKd2aiUsxq3/DbzjQNsVmA0VNK3apIw8kdBPebbAunb045FSFnZL/7ieNj6uCeRMaeL0KVTbwuXA==@kvack.org
-X-Gm-Message-State: APuU4Z/Gpi6rC/t7/c4wJ1bYf8dlnUw3bOLL4yUYJazhbVhRcHob5you
-	fQBOiJN44cO2qq0m/bg//YzFX62TKojZrKQlByaSh74TOIQPuM7VADx8
-X-Gm-Gg: AZFdTZc3bwXiY1SUDg44SOoIZuM3LM/pj/P6pOgBLFm96kTyhDxg9gb4VGcUV501B1b
-	ig7K8QOdQ/4UvI9skkf5P1m4XS+iU5xUQMIlvLeR2Ezhjdrib/8KMWSWOH0Q/wBJEvh08IuGE4X
-	Rw63X3MyEddrk+M0eK1Mi9YP+qNntZsl4W2wwYTvYg+n3AS3kqvcdj4sNXkk8draqVRZxvLToUJ
-	b5Lv7uhA0PmFygXvEiEy2byDTHcyzqdYHTmTdssAgtqhQphKAEWdl0sMvfX4SMyOF4qD78xtyiN
-	HVemV4q0uK60B0dAgcM3IqXFd6dwP72haFNtruGWwZtCTrzHy7cCcTWdXcB3yL2sakC8BVdoBer
-	d8NOokaDz2iAm/dx9sEKeVBRM2BoYnv+HFkZ4McC9/jiBojpRopleWvI+XcjuTtzKqWv/WRibjd
-	ngpYvrN2K4gGw9HptG6lRYG6AJZoX4iBKemVQFeXfkgxqSJby5tBSW8saq/TCn/hoQFqs3ZWXIT
-	D+wiD8ZmxscuSpwhhNPJpCRFXUFTOggyBbqmfRDMx/fqDPdimqNBKcxb+qHABhLAaghhLk4SoZq
-	+Hu9kP4jTfkmKEmOYTXPMN8mvIIsLKRcg3BcZosfL5ugiEQyXtdVmT1l2c6d
-X-Received: by 2002:a4a:ec43:0:b0:71a:df61:2f8 with SMTP id 006d021491bc7-71c4cfd5aeemr2630786eaf.85.1797007805830;
-        Fri, 11 Dec 2026 08:50:05 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:12::])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71c507db1ffsm2236565eaf.13.2026.12.11.08.50.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 08:50:05 -0800 (PST)
-Date: Fri, 11 Dec 2026 08:50:04 -0800
-From: Joshua Hahn <joshua.hahnjy@gmail.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
-	Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
-	Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, 
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, linux-mm@kvack.org, kernel-team@meta.com
-Subject: Re: [PATCH] mm/page_alloc: keep IRQs disabled across pcp refills and
- flushes
-Message-ID: <20261211163622.3155944-22-joshua.hahnjy@gmail.com>
-References: <20261209121436.2496758-1-joshua.hahnjy@gmail.com>
- <sashiko-outbox-261005@kernel.org>
- <20261210154659.3155944-17-joshua.hahnjy@gmail.com>
+	imf07.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=HhfgOCJl;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf07.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 5ED9243D45;
+	Fri, 11 Dec 2026 16:54:39 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3A2D1F01562;
+	Fri, 11 Dec 2026 16:54:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797008079;
+	bh=R6hhYE3eYP7drLsEo93njebR+fSehGcUXouRrw36seU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=HhfgOCJloqwamfviJH3RvF8At9xF9OWHwnoTejoSZ6wYbIuUpI48B3c7rOYmgh2cg
+	 WuLX4DuY0MeNLFAl503urPd0QcBHr04d8ZgDdNcA6p1jMwPEC5sErwj3htJvGtYuRu
+	 wxOsXuyPZi6+llqGN/GJGShCs+w0CypKUedZLuOXN6WPnH1cnvvfkxeehuBTzm1arj
+	 q6SVbYC0hKFNZ0RgPUt5L8DlxfuyJT6pf4dM6HUEvF60u4yPfWfIF8YLes+xysHDwr
+	 oUzrDaqqvbXfD6KZLHEReG7JLjPSgZDQc08e5dRvxL+aMPB2zvcz61E4wozUySh2Zh
+	 zATt3LTaOD5yg==
+Message-ID: <sashiko-outbox-264019@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7 49/65] mm/vmscan: keep kswapd's MGLRU OOM kill on
+ common nodes
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, "Yury
+ Norov" <yury.norov@gmail.com>, "Rasmus Villemoes" <linux@rasmusvillemoes.dk>, "David
+ Hildenbrand" <david@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, "Vlastimil
+ Babka" <vbabka@kernel.org>, "Mike Rapoport" <rppt@kernel.org>, "Michal
+ Hocko" <mhocko@suse.com>, "Andrew Morton" <akpm@linux-foundation.org>, "Oscar
+ Salvador" <osalvador@suse.de>, "Johannes Weiner" <hannes@cmpxchg.org>, "Suren
+ Baghdasaryan" <surenb@google.com>, "Brendan Jackman" <brendan.jackman@linux.dev>, "Zi
+ Yan" <ziy@nvidia.com>, "Harry Yoo" <harry@kernel.org>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah
+ Khan" <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Greg
+ Kroah-Hartman" <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>, "Danilo
+ Krummrich" <dakr@kernel.org>, "Johan Hovold" <johan@kernel.org>, "Joshua
+ Hahn" <joshua.hahnjy@gmail.com>, "Rakie Kim" <rakie.kim@sk.com>, "Ying
+ Huang" <ying.huang@linux.alibaba.com>, "Matthew Brost" <matthew.brost@intel.com>, "Byungchul
+ Park" <byungchul@sk.com>, "Alistair Popple" <apopple@nvidia.com>, "SJ Park" <sj@kernel.org>, "Ingo
+ Molnar" <mingo@redhat.com>, "Peter Zijlstra" <peterz@infradead.org>, "Juri
+ Lelli" <juri.lelli@redhat.com>, "Vincent Guittot" <vincent.guittot@linaro.org>, "Dietmar
+ Eggemann" <dietmar.eggemann@arm.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Ben
+ Segall" <bsegall@google.com>, "Mel Gorman" <mgorman@suse.de>, "Valentin
+ Schneider" <vschneid@redhat.com>, "K Prateek Nayak" <kprateek.nayak@amd.com>, "Kees
+ Cook" <kees@kernel.org>, "Michal Hocko" <mhocko@kernel.org>, "Qi Zheng" <qi.zheng@linux.dev>, "Shakeel
+ Butt" <shakeel.butt@linux.dev>, "Kairui Song" <kasong@tencent.com>, "Barry
+ Song" <baohua@kernel.org>, "Axel Rasmussen" <axelrasmussen@google.com>, "Yuanchu
+ Xie" <yuanchu@google.com>, "Wei Xu" <weixugc@google.com>, "Baoquan He" <baoquan.he@linux.dev>, "Baolin
+ Wang" <baolin.wang@linux.alibaba.com>, "David Rientjes" <rientjes@google.com>, "Len
+ Brown" <lenb@kernel.org>, "Pavel Machek" <pavel@kernel.org>, "Nico Pache" <nico.pache@linux.dev>, "Ryan
+ Roberts" <ryan.roberts@arm.com>, "Dev Jain" <dev.jain@arm.com>, "Lance Yang" <lance.yang@linux.dev>, "Usama
+ Arif" <usama.arif@linux.dev>, "Kiryl Shutsemau" <kas@kernel.org>, "Xu Xin" <xu.xin@linux.dev>, "Chengming
+ Zhou" <chengming.zhou@linux.dev>, "Lorenzo Stoakes" <ljs@kernel.org>, "Pedro
+ Falcato" <pfalcato@suse.de>, "Jann Horn" <jannh@google.com>, "Chris Li" <chrisl@kernel.org>, "Kemeng
+ Shi" <shikemeng@huaweicloud.com>, "Nhat Pham" <nphamcs@gmail.com>, "Youngjun
+ Park" <youngjun.park@lge.com>, =?utf-8?b?TWF0dGhldyBXaWxjb3ggKE9yYWNs?=
+ =?utf-8?b?ZSk=?= <willy@infradead.org>, "Jan Kara" <jack@suse.cz>, "Waiman
+ Long" <longman@redhat.com>, "Ridong Chen" <ridong.chen@linux.dev>, "Tejun
+ Heo" <tj@kernel.org>, =?utf-8?b?TWljaGFsIEtvdXRuw70=?= <mkoutny@suse.com>, "Dave
+ Chinner" <david@fromorbit.com>, "Roman Gushchin" <roman.gushchin@linux.dev>, "Muchun
+ Song" <muchun.song@linux.dev>, "Dan Williams" <djbw@kernel.org>, "Vishal
+ Verma" <vishal.l.verma@intel.com>, "Dave Jiang" <dave.jiang@intel.com>, "Alison
+ Schofield" <alison.schofield@intel.com>, "Shuah Khan" <shuah@kernel.org>
+Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org, damon@lists.linux.dev, nvdimm@lists.linux.dev
+In-Reply-To: <20261211-private-numa-nodes-v7-49-1be29f58c80f@gourry.net>
+References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
+ <20261211-private-numa-nodes-v7-49-1be29f58c80f@gourry.net>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261210154659.3155944-17-joshua.hahnjy@gmail.com>
-X-Stat-Signature: wo16fpj51b38tdr8jw691irx3uy5tbp9
-X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+Date: Fri, 11 Dec 2026 16:54:35 +0000
+X-Stat-Signature: 4x4k8r361uh8bz1hysiyk4uoeyucucmp
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: D6F591A001F
-X-HE-Tag: 1797007806-717248
-X-HE-Meta: U2FsdGVkX1+Z0yYLUhEAJ9BtIKPG5WPlMRcH/P5pqzd9osZ1qEQfNhXYoC+nwcG1atbOiAm1mzI9/cBl8HYo+HZlcZ8C5wXgjmmi5eJuUQ3fhUh9e1cGxgpDZuUvnemCapRwgiU5CYbuf4RL7IeUqc/sNOZk4i+nXwOWWf8k7lQYraoTyl/oZORCPaWbO1vzEMJE09WT7T3voJBa00J/2/U62+NYngLz/cmVIpyt+BUMyN9ILY+hh+vtxmWyxwEeoAX3dMu9WbhAMZynYkfHMdLET13IXHnLPJVamzZTyoTFyoHM4s7Xz6MoC++NUu67XPFtKYMePBDQVvpWkdMI6RpRVsa0FxAu+m3AqaKmu6xJEgPNZqvbyNynWUUGpFLFN3HG0HojCNYT+7IY/y2s4Gsg4POGiAsVxy8ZyPCQigj2WRbSQhwraDcCe93i/qmJlN18yuSRuRRf4/LQOgoZSJZj1MNfwIyD3j+vrYLALRIWrnmE1APCxEagBKOUIhCnQLywdMKkop8L0/ALjiaafYlKG291Ygr7LpnZ1CFPn83eHr2EPJNCQhmB/IKCSi83tpfRzvmrrJgbKf6o7rTwVAKwhsNsqh55RCdlFCBDtWUQbUwWUPGjOuhS0Xn/Qbq934c4MolTRKfPW2LEAVnnPEzjPjk85AyW9Ubb1WhfsZhBGPvsI/WzRCv/7iJIkGxkkGQZjQKw2SbUEckWDGEZ4HuBbh1g43d9ykw8Z2yXL2D1Sar0eKK+0augdQC5OryTwcUQ2ArdEiq55uen0+3dBMjkrXrXrWyEfTvuoF/q9ZmPTtT0TEycMLWcovsKqt+mdFCYh962q5Akb3Z2/eqysyKKxn5usjlHpBg4FRP4VptPXRQ4uhj/MF6hnEbxlv8CWYeOjp5DR52Py0gWWuHX2NdSXoBeIucpkr5x+yVdsABAU2XMfQWfIcPWYTyvldlxd4tfgFAs9s+5ipBSZwf
- JNzxeMwU
- WXf5cuJwnViInmeEJn8Xyhh76NfFOuqdof9RVqEGcgOkRq1Qkd4vmuR4uGnDRG7nJCWiwjOV1l1WfQWXuv+P22NcUyltcooE3jX6HRjtzmmomsRgPHtAoVbsZzihgVjaHIrMDoh5LEt/84C+1ouJYyXYpXQzZKS+wIjbH6kBvyjxPsnCtR3J0YboSKAqxwzCJXetSxllfgVFb9d1pc2RWkYz82cGcPRAuYGn950Utkf2FY53SQFM4Ii86QOnhR4y8QP+r+n0In6Isx5fkl3r9pPvOBdXotPOzxbyYopaLrM7+ZX61WC2VMKOr/5e/pvdOHXqnJv9ysFnK93ActKuUEicv4ZTXKeeKoeB5R7lt0uxtFRw2N25nRp4bGKsTvUoBKe271DcFGdn57KkNgMTOEROEdoZaofVpvG6ssehYPYnAl0AlRznfu01BNgq80cVtxo+fK/56V1tKvD3RTPb1e45qvcdCLDkO247iT54HNVfHjwLD8YiCJQJ4yvdFUXdMXGN6DhhoqaKqBC2zVqEFTujmF/JKZOWKSAcEbS6Mb+CcSh66RpeAb39VfPllVq8P3HXkvWkMiBMDfV+/x7oZFr1KsDSEp0TMjuW3G1rX04QfnDP2ez7BQU/4KBQGgQ8e6gjHYuPFGThLPIv4A1Kr/+P1n09Vu45a8QY+8x98XRatMuuRcjwhoC9t8WU4QIy6FdgrQ3yK0eNiT0RMq4NGijP9K/3quQsYAvDnkpxFlvwZMBDkgVtbB2isMCGnbfFz/QX0vrDfXCQ7HAqR9Seiv/vSWZ7N1c14O6JC2wITZf2DGHulAMTvzs2UeLUTfMsSzq7AOrSHNi6ruPGYXz422scnWw==
+X-Rspamd-Queue-Id: 43FDF40014
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1797008080-340116
+X-HE-Meta: U2FsdGVkX1/f/aHB+ZyMsiBytOhE8P9IXWb224G5bpEVJAUbA2GSS20q+0FRSzMINhVOIAch3BK56HnuzH3GdlYyrZ7aoUq4miqhcgzFcSbLAHg/JYce7ueZNs9rr82niCYc0CzYBNXwT5Be8tNH2sxPysNkFfOG1lXoRxE21BMlhjhdlJQWglqp74PqlPEZvZ9foS366YAH2hAgsKTVfBzUVPx0DIhRI297STrqIE8Vrl/BYFF8mTqI5E2/9y5I4z2VouRpW+UflRLRNcRWPWgsp8Wa1EKsiVRafyHIktgOWiWW0bDSVeD7u/CjYqMyr2U9v9KT74OHKR0LwnvKh9uNrpghiCGrg+fMnzzjzFWBMltJFWvTcbK9c+wh0fSBkN/gcVoQV/VaUkUDIsbZIpiwtbXK7vPQ5Y/kkWP9ZVUzg+uIEdggsQI4F7gCHqVWYULqUwKFGpfZlyh70GWA4BGeEXDJb5MYjoTuj7gGFugEiOLDUP2nyaprd/TWCnB/U7Log1x+3fzMEE+y2c9mT+pKKb2vWcWHomG4P88/M4XYp3prEArJ+A27PBXISWgUo+QvxGqocXOBdDk0XjDH3pMnS0ryXtUSxirfRJzW9nLL3slhCT2ViLMhcIr55CeB+ys4JZnAsq0Mn43XauhKiJBD2H5JR8UsnwWDdI9jJvw/KSOqISKilZKvhKbzOxAczrUfeXZYbYC6qIf1sp4KpkFk3i9nRN+nFXe2j8Xf1KE+xMZjKu+LwpjT6j7e2dO1Lmq2yuDG+6yss2XzVYxsoFC3aDJezLPDWm0HwdbZFsuEuWvY9XSb8hJ8/t3liw5sjZ3zZdsjOS4raDHKNwQUFev3yRyfAtcwtR57v/UMw5eiEusRQbVLPBHPv0uZNAqhRCsamDQ3JGPi1Fvr2FmDo6/v8goeQfAX3VKBLaP4zOmLRWfDCpgUSBDs+KYDHwiqMkIwd+FsMDNBDHNKcwK
+ NxmnkysZ
+ /vNJtdtAngmP+bN/dW+glKJxNHBDRkReJElqx7gibsA03EJGvFCRzDbDrfxCnlZQ1VlVPNGS1BrC4+m3y1ewrv5qrHx7mi3fs2PTB90oUSynD9DBm6Wlf1QceVfQQTPoxU+ZCmObYEyq8zT2UXTMtzfp1sCN0mk3mqwWFtS+B/4l7yYHToR30nsrtxqm2IWRVsVUusGF0l0dRkYjnAAF56/Wc1ljJxkYjYg52Q4OWk/4iy1XJ8goECE7vt7wzXXkZyB92UNQsq6dxpsJUXPvsMgKNNTz5aPDAT1rDQIqzJh3Cc7j0/2CaDBADE9rvK/TVwZE74cUmj5NAs3e2WQJVOklWEFaZ/QpZQz4hu1EYiF8Kudgm6ge3QLoirS2yxmEsCLw49mIzcqEVbVK9uh4qNKPsaTHT1t8Ine9VQK1eoFbcsPSGFEDlY4UhsX2WbNYLYomJQ4/cV4NQwPNwIMDuaYInvXiZO8ugk7tJuJWO4t7LR7Dv+IaRV3tGAy7jSYozYvqqCRCBoBFwxQKaotsYQd7g6+Vv7dDqia2ELCmy4oDHNd0UGKJicYRXWwwLkOfeeXONkgLGSDFk35QT2PuKZfSslVvqh/wxmNKfcLQobbhbt6MOz/N4AzWXD0sj/Op39ttct89lW1PN+eaL0C/Mu9PmTwEYRCaWwgha9nDutotcYvJwpFGN2NRKOawi3LE3lomBx/BqHtn+AfPp1WA9BOtGNbsEuNJdgN2l/wN0Hep8cHILY9mnnlJMaAs4sTnZ9sACBBL7ObgJ/Cuov7la/Xaz3SY8C1rX86zpo2fjn8L/HVIze/1FYNh30GB54GzZKd7CMfEa2prdENIGS0HfFsPLQ/x/Z/NTZAr2mxdTRl+HEUYY0wiv9b9It+wX/9fWp7wp
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -130,64 +133,54 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 10, 2026 at 07:56:21AM -0800, Joshua Hahn wrote:
-> On Thu, Dec 10, 2026 at 12:14:55PM +0000, sashiko-bot@kernel.org wrote:
-> > Thank you for your contribution! Sashiko AI review found 2 potential
-> > issues to consider:
-> > - [High] mm: free_frozen_page_commit() breaks high == 0 invariants via
-> >   relock
-> > - [Low] mm: rmqueue_pcplist() relocks with IRQs off for ALLOC_HIGHATOMIC
-> > --
-> > 
-> > commit 26fae14f1e3f228032772bab36fb5c5d89d5e64c
-> > Author: Joshua Hahn <joshua.hahnjy@gmail.com>
-> > 
-> > mm/page_alloc: keep IRQs disabled across pcp refills and flushes
-> > 
-> > This commit drops and reacquires the per-CPU pageset lock with IRQs
-> > disabled before PCP refills and flushes, and disables IRQs across nopin
-> > PCP drains so that interrupts do not contend on a locked PCP and fall
-> > back to zone->lock.
-> > 
-> > > diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-> > > index aa1ed599c7c6b..b5a09f92be5ce 100644
-> > > --- a/mm/page_alloc.c
-> > > +++ b/mm/page_alloc.c
-> > 
-> > [ ... ]
-> > 
-> > > @@ -2903,6 +2943,8 @@ static bool free_frozen_page_commit(struct zone *zone,
-> > >  		return true;
-> > >  
-> > >  	to_free = nr_pcp_free(pcp, batch, high, free_high);
-> > > +	if (!pcp_spin_relock_irqsave(pcp, &flags))
-> > > +		goto out;
-> > >  	while (to_free > 0 && pcp->count > 0) {
-> > 
-> > [Severity: High]
-> > Can dropping pcp->lock in pcp_spin_relock_irqsave() break the high == 0
-> > invariant that a disabled or boot PCP is never unlocked while non-empty?
-> 
-> Yeah this is right. I think the fix is easy though, I can just flush the
-> pcp with the lock held like we already do in mm-new.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] mm/vmscan: dead per-memcg reclaimability scan in
+  lru_gen_age_node()
+--
 
-Following up on this after thinking about it some more.
+commit 9dedcabb0f4a7a793181bbf4c55fcb5cbe9c0072
+Author: Gregory Price (Meta) <gourry@gourry.net>
 
-So special casing the high == 0 does fix it, but it adds another special
-case for how the lock neds to work, and it requires more rules on how
-the pcp lock needs to be taken.
+mm/vmscan: keep kswapd's MGLRU OOM kill on common nodes
 
-So for v3 I'm thinking of dropping the relock and doing what the drains
-in this patch already do, which is to keep the pcp lock held, and then
-disable IRQs under it before taking zone->lock. Then the pcp is never
-unlocked in new places, so we can preserve the current behavior.
+This patch restricts kswapd's MGLRU min_ttl OOM kill in
+lru_gen_age_node() to nodes in N_MEMORY_COMMON so private memory nodes do
+not trigger global OOM kills.
 
-And we still don't touch the fastpath, which is nice. 
+> diff --git a/mm/vmscan.c b/mm/vmscan.c
+> index 16e09b04e34f5..86c9589fa08f4 100644
+> --- a/mm/vmscan.c
+> +++ b/mm/vmscan.c
+> @@ -4578,8 +4578,13 @@ static void lru_gen_age_node(struct pglist_data *p=
+gdat, struct scan_control *sc)
+>  	 * The main goal is to OOM kill if every generation from all memcgs is
+>  	 * younger than min_ttl. However, another possibility is all memcgs are
+>  	 * either too small or below min.
+> +	 *
+> +	 * The kill is global: the victim need not have any memory on this node.
+> +	 * A private node is a fixed pool whose exhaustion fails its own
+> +	 * allocations instead, so only a common node may OOM kill here.
+>  	 */
+> -	if (!reclaimable && mutex_trylock(&oom_lock)) {
+> +	if (!reclaimable && node_state(pgdat->node_id, N_MEMORY_COMMON) &&
+> +	    mutex_trylock(&oom_lock)) {
 
-I think this is a nice hybrid approach that doesn't touch the fastpath
-but also doesn't introduce new pcp locking semantics, so hopefully
-this will be the best of both worlds.
+[Severity: Low]
+Should the N_MEMORY_COMMON check also be folded into the initialization of
+reclaimable before the mem_cgroup_iter() loop?
 
-Vlastimil / Harry, please let me know if you have any thoughts!
-Joshua
+Right now reclaimable starts as !min_ttl, so on a private node with
+min_ttl_ms set, the loop still calls lruvec_is_reclaimable() on every
+memcg while reclaimable stays false, only to discard the result here.
+
+lruvec_is_reclaimable() has no side effects and walks memcg swap margins
+and lrugen->nr_pages via lruvec_evictable_size() -> lruvec_gen_size() on
+each balance_pgdat() priority pass.  Initializing reclaimable =3D !min_ttl =
+||
+!node_state(pgdat->node_id, N_MEMORY_COMMON) skips those dead scans.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-private-nu=
+ma-nodes-v7-0-1be29f58c80f@gourry.net?part=3D49
 
