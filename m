@@ -1,151 +1,116 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 68E7F606A688
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 19:32:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2770E606A68F
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 19:34:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jmwGP9Cn
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XebX481t
 Received: by kanga.kvack.org (Postfix)
-	id 830706B05E7; Fri, 11 Dec 2026 14:32:15 -0500 (EST)
+	id 37A2C6B05E9; Fri, 11 Dec 2026 14:34:16 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 8081A6B05E9; Fri, 11 Dec 2026 14:32:15 -0500 (EST)
+	id 351EE6B05EB; Fri, 11 Dec 2026 14:34:16 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 71E0E6B05EA; Fri, 11 Dec 2026 14:32:15 -0500 (EST)
+	id 28E4E6B05EC; Fri, 11 Dec 2026 14:34:16 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 4514A6B05E7
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 14:32:15 -0500 (EST)
-Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id CF7F51A0A03
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 19:32:14 +0000 (UTC)
-X-FDA: 85532698188.16.52A07BB
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
-	by imf22.hostedemail.com (Postfix) with ESMTP id C0D88C000E
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 19:32:12 +0000 (UTC)
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id A40ED6B05E9
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 14:34:15 -0500 (EST)
+Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 417AB80B4E
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 19:34:15 +0000 (UTC)
+X-FDA: 85532703270.11.B847DF3
+Received: from mail-ed1-f70.google.com (mail-ed1-f70.google.com [209.85.208.70])
+	by imf22.hostedemail.com (Postfix) with ESMTP id 7158BC0007
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 19:34:13 +0000 (UTC)
 Authentication-Results: imf22.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=jmwGP9Cn;
+	dkim=pass header.d=google.com header.s=20260707 header.b=XebX481t;
 	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf22.hostedemail.com: domain of bgardon@google.com designates 209.85.128.53 as permitted sender) smtp.mailfrom=bgardon@google.com;
-	arc=pass ("google.com:s=arc-20260327:i=1")
-ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1797017532;
-	b=Gg3Wigmlf0xv4BiQnQ7cYh8iIv8N79Axnbdzi5musomgcdjhUpKwfEj7XBuxUtB/mOCtLN
-	lTAB9md055GPlb++pz4y2FBXa19HJA5Smb84WvuestDLongy4WakjxcWgV8GX7Pd3KVL/E
-	7Bo3RRTSlL5tvVWl/7ycF5T5aKVeJ1E=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797017532;
+	spf=pass (imf22.hostedemail.com: domain of 3M1AcawUKCKQTXSWMKSSKPI.GSQPMRYb-QQOZEGO.SVK@flex--ptosi.bounces.google.com designates 209.85.208.70 as permitted sender) smtp.mailfrom=3M1AcawUKCKQTXSWMKSSKPI.GSQPMRYb-QQOZEGO.SVK@flex--ptosi.bounces.google.com
+ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
+	t=1797017653;
+	b=8Yu5oeHB3XZZPoYRKqTnP6+uEnJ8Q/BdjYHp6MeIwXsIVGNwzdmjbaQeFnRn+PT5s0Xf0z
+	8Y3OWwbRtsbqF3ZMnNdwkJ7qY0HQ+nY/SfvF8Dqv00JamOW04tJclT+JqjGQS60OX84o5n
+	4SdRsjHK3x/A8nZWs2fZ9vCd+CJn67U=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1797017653;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=8b6LGTKYMQ/U5SHgBA8XMQ2NvuBwRrSDIavpomSUGZU=;
-	b=E9EFbwMLDnbJK1bP7ZWJtCD5devHNo8KfZEv2F4DjpBUqniPPYsilqfZo6fEV+TEEWD7+O
-	Sf1wJ0FO5H78hjnIIXhwKe3y4LgzW7SgBK518LfMj1XwY5GxqtcPrNWBkS7V/59vWNVjvL
-	CwsEsVf7NIn1vas/sDCu3Xvvqw6/3Ro=
-ARC-Authentication-Results: i=2;
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=fbBH24Mi3oBOQde3ueanuouRpDDIfFAJUw3XQQUPbA0=;
+	b=rOwFGVJnS9MES2M6BjH4Dh5Icnr3wUQUR51LD9hxM1luuqccBvJw/sd8yGOQPf2akrJqx9
+	oT2uL7fV2g1AuKc9nutq0aHR3mLYRRkkQ0jvXLK0r9H0/rG0FXhGkrBRfWO72CwzAZHEQc
+	eP/2yDOHV+0AOqHWJAzghPauvgLkUZ0=
+ARC-Authentication-Results: i=1;
 	imf22.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=jmwGP9Cn;
+	dkim=pass header.d=google.com header.s=20260707 header.b=XebX481t;
 	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf22.hostedemail.com: domain of bgardon@google.com designates 209.85.128.53 as permitted sender) smtp.mailfrom=bgardon@google.com;
-	arc=pass ("google.com:s=arc-20260327:i=1")
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bba5e17cbeso10428555e9.1
-        for <linux-mm@kvack.org>; Fri, 11 Dec 2026 11:32:12 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797017531; cv=none;
-        d=google.com; s=arc-20260327;
-        b=VUTHQfzQt0aknm4AER7MN8XZxDyY5DxCb/W69Y9k2v+BOodIQcnloKiJNoxpjkVTJT
-         VbpxzCURhwSNMbBD7I8Tnspk8qi5sUNzX8ETARA7PiaLyxLdu/J605g6N4hx+MNVLY3i
-         4sUxHum5hqrKzOS93V00R4tePju99hAWrJGAdnbw/88fRGcLfnfLQEGMrEZwqFt2qu6V
-         CsRdC/1TA0bLaNNBVN/dHqeW5HeJNy3dMPYXG5Yea7PKtU6gSibK7lqnPWhhKakjvSIq
-         U6QWqDPs5XeoYJ4Si9BHtE4+qp6gJhzV3x5ism2hM/5SWuENaxX3OOO3iFSO3JLYuyW/
-         5PAQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=8b6LGTKYMQ/U5SHgBA8XMQ2NvuBwRrSDIavpomSUGZU=;
-        fh=t4fpCcg16qlqtx4ww4p/GCdjJ6QqaWvWnKkEQxbl5pg=;
-        b=oVf7XmQBlLfARkZ0Qiqk0PPWFGnKJJuMfsIxiDszEv6Z12DelzZA8f5vNatdmU+/xY
-         6UjxQisw12V0Tpmh/GOwcCvhWInh6WkaXt2ZGzUQpxOSDplqfunQba9NTDFqma7fkJ7d
-         uKoOU8liZsz9Ji30knaYW8Ss7dEYoXQ/gz/7M1LRT78rsfJsnEwW13il/l+L/SNRcMjz
-         Ar27WK8F/tkW3qZAAu0u3U/W6aOWjnazpAqMAwJ6Hajp+5IvXDDRH0tHnpHa35IBLu5Q
-         sLX1JuEXkd45NSDERD9ZP0V5dxIuNB1pMPnnx1vgShOtaHAcQNkfBU38+ZjrqLsJRo39
-         ASNw==;
-        darn=kvack.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	spf=pass (imf22.hostedemail.com: domain of 3M1AcawUKCKQTXSWMKSSKPI.GSQPMRYb-QQOZEGO.SVK@flex--ptosi.bounces.google.com designates 209.85.208.70 as permitted sender) smtp.mailfrom=3M1AcawUKCKQTXSWMKSSKPI.GSQPMRYb-QQOZEGO.SVK@flex--ptosi.bounces.google.com
+Received: by mail-ed1-f70.google.com with SMTP id 4fb4d7f45d1cf-6b5654ad27fso868208a12.1
+        for <linux-mm@kvack.org>; Fri, 11 Dec 2026 11:34:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797017531; x=1797622331; darn=kvack.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=8b6LGTKYMQ/U5SHgBA8XMQ2NvuBwRrSDIavpomSUGZU=;
-        b=jmwGP9Cn8rMTyPCYumOJJYmPAyUNyibgRIClrNvigDDUPz0b0xhrd1sy4MajLVnQMR
-         uzr9Th82pzdOtZSGjhkzbKF9x+KOUZ87KY9TgSIfb8TXqIUfaewaB2WfKN7NzmXOdDSi
-         Ugxi2S3rn3upavWgyXBEdukMgkUxPnWyVJeeoFlxp+3+4HoLTPVQZst612mJGcu4gQnn
-         VKeWIuYeWRNOC1lgbyvzr/GYTyEMD2G+Md+uPp66OKgU0oFdQKIWAtxyaWXKJ8ycdORM
-         XtrSX6Nt6Cmi9zh5xqwN0vLRxAk115DNm+Zuy+gqISP5oKdN0M1MOT4yD1Ihx5eZboXX
-         osEA==
+        d=google.com; s=20260707; t=1797017652; x=1797622452; darn=kvack.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:mime-version:date:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=fbBH24Mi3oBOQde3ueanuouRpDDIfFAJUw3XQQUPbA0=;
+        b=XebX481t7VI2l7qmVizaXDuOpUIFICCyLBxwXvJUL9kwvFu8/5v9DKvX0sxZqLp0ey
+         AqGjY+pdhre/3O4ogqMyn3ZJB1kLhJEzUlkukD9mMvu/gIYguKA1S63lpHhYaKAdfjM4
+         qMKM98iy4lTNNWS8QO2FEI+v+BUr8plrk382TbGDTiCEDLdKY2fyfUbr6mBgDFwKs9GB
+         3A6vgBcferJgJOM0xxuEGJ/8bIB/Kt6PTeXAO9+ZOxPLX49s2mfLi7RjcLQ0OaH/vtN/
+         CeurPAurVqq9TUwjhiq14XrwgQ4r2xKgtl8K7qLLMeAsxz5euAGSP4XYiFcPRWEHJ7r/
+         xg9A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797017531; x=1797622331;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8b6LGTKYMQ/U5SHgBA8XMQ2NvuBwRrSDIavpomSUGZU=;
-        b=oGNOqRKkEVyb7sAYFI9zuluOu8hIxpVKsUkRxS4h5urzkakTobQo2Btrjj1KEBTb2n
-         VGjN59EzFgeYNxgSfvqoo1fjoOa2rGOEHpzGYioDzcJImN+YbqIdV2b1BlC0vWK1+AFl
-         1ILtS12K/8tOudR4oxsULKZUhcvdQAN+lBOJvm8XnSepHU1mGXmmVKGKox97aWB+C+5y
-         2zl1C6I2nT0vD/gH607LTPqd+ldUbvCbPBWdpPMWAe52kM6SHOQ/60ezpoHnlNjJPhaD
-         5sqOQuauA6hpl01BU91A0Q7cL5GzNLwkQSku9TPqpllvfg5GY5LGnEofda+rqZuTvjTt
-         KQLQ==
-X-Forwarded-Encrypted: i=1; AL+hErGSUNfR0szhUMORE31IWuiPzK2x2wQ11yjJNvcsLkY0+d7zimiLMjQ18sScGHR9d6OZDfDZMau4yw==@kvack.org
-X-Gm-Message-State: APuU4Z/KXRLaa+fYOHyOy4fA7/NPB/Ey0bNecfrPpDV7qdSKKCPs38Tx
-	bOwqXfv78+vbjtsz7VuTe+ACYSkilaLrI+K/rqjqz83IQKvxr+hHZi2DMeAb48R/Fb1RtH+9xHt
-	Tx+QAM05wrZNXJfn22GSU/bnGRpIqkFJIG7Jn/QYH
-X-Gm-Gg: AZFdTZeo6y48A3HcypepAj/lwZISBgIJY6YZxWbtrCuAAA3GvXHn4ZFoPqBQyPlWC0T
-	w3UP9zRB24r1cNEbXIT6Lg5B5HxZ3eXTlspgV9DqqTZrL1FEIFB/d+zGDczz2f893Nd4/PvcjTl
-	VL3rsOLuWl2TeMRlryRKHsoBaVPcSfkkUQeSo8KQZb/incMWCi4QitO7d1JEDDZPcY7ex9hkamp
-	EVLr67MjYSIR6nTMjr5SW9cspd24IAm/NoqZQppGpbod7Uc/PYjxn73Mnxeqkr2x1xPCYwwuoGW
-	S1V1XmoUS9BQA0CBmMFMGXLHuEtd70Y53q6KmeaCaSTzwppJmH1Ar6jtlDB86kljfk5yynPhTEd
-	dlTIVSdCAkX0f0tgj4oxi+AwwMT5URR+xnprB0quXomb+KSt9GlDZxuVaH2nZ
-X-Received: by 2002:a05:600c:354b:b0:4a3:5991:718 with SMTP id
- 5b1f17b1804b1-4bc27a58b87mr72772195e9.16.1797017530808; Fri, 11 Dec 2026
- 11:32:10 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797017652; x=1797622452;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:mime-version:date:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=fbBH24Mi3oBOQde3ueanuouRpDDIfFAJUw3XQQUPbA0=;
+        b=BRHhqG3LhPZeTmrB1y60EuseanARx6byYC8a1tbhRm8nyl/otlQYlirk1PuxE2Uhrw
+         7wcwYr47IzcwZlqsRQhBCzvuULRyEZh8AvulT0vW2rSD8pncATh2WT3jZ8p/um0u19wv
+         7CDcE8uOZ3BbHnWf0WWfmHgPao8g6NFcnuGiq2fLTCtdgiPhECRZaEE18/Y/FyA7ruT1
+         UAp3jVHdvIWUa2JFz6ik7o/YbBusdk4Eyqnw+Qy1bAxl/2X4HmCIeWj9R9jMWCAjhOQ0
+         pSG+gfSrEQ4SuoOl+Nupx+AWf1VIQrQhqduz68wm9/Xa8r6qOBhAIEk7vwvpKb/+nBOd
+         FBUA==
+X-Forwarded-Encrypted: i=1; AL+hErG1VnFGpnYM2JbG+95l+gmYo/c4r4qnh/PJgH4SId17hbyAAu4SKCom7mkJCMwRpDGNgTnbPWUqdQ==@kvack.org
+X-Gm-Message-State: AB4q+uHRXHYrouU7Nx49hQGwPlKxIBqIDVjLi7jYOhTfmNuRxmhtgbyq
+	RmNdWtkXJy0DakL4CjT1Jgu6/NBDytihgcm1L1s3Qj4QCuqt3gMNTa3/VE9z/YAGcWhSHNdBQXf
+	1FA==
+X-Received: from edgi7-n2.prod.google.com ([2002:a05:6402:a587:20b0:6bc:d7bd:b545])
+ (user=ptosi job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6402:2420:b0:6b8:a2d3:afe
+ with SMTP id 4fb4d7f45d1cf-6c16db2d43amr2297805a12.40.1797017651935; Fri, 11
+ Dec 2026 11:34:11 -0800 (PST)
+Date: Fri, 11 Dec 2026 20:33:53 +0100
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-References: <20261209183232.2129429-1-bgardon@google.com> <DNGS5BHFVOCI.3MUJ9QDFC4NVE@gmail.com>
-In-Reply-To: <DNGS5BHFVOCI.3MUJ9QDFC4NVE@gmail.com>
-From: Ben Gardon <bgardon@google.com>
-Date: Fri, 11 Dec 2026 11:31:59 -0800
-X-Gm-Features: Aa3M54p1zDqRTr534MfEYEn883S-Zm97bsTLbBN0hshKB80KbTDQkP2cz2zipTs
-Message-ID: <CANgfPd85VR3FzhhVPk37C0bo7LKysLOCNMU4sO6DHBBzisGKNg@mail.gmail.com>
-Subject: Re: [PATCH bpf-next v5 00/13] mm: BPF OOM
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>, chris@chrisdown.name
-Cc: Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
-	Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Michal Hocko <mhocko@kernel.org>, Shakeel Butt <shakeel.butt@linux.dev>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Tejun Heo <tj@kernel.org>, 
-	JP Kobryn <jp.kobryn@linux.dev>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
-	David Rientjes <rientjes@google.com>, Suren Baghdasaryan <surenb@google.com>, Josh Don <joshdon@google.com>, 
-	Sweet Tea Dorminy <sweettea-kernel@dorminy.me>, Chuyi Zhou <zhouchuyi@bytedance.com>, 
-	Yafang Shao <laoar.shao@gmail.com>, Lian Wang <lianux.mm@gmail.com>, benbwgardon@gmail.com, 
-	bpf@vger.kernel.org, linux-mm@kvack.org, cgroups@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Mime-Version: 1.0
+X-B4-Tracking: v=1; b=H4sIACBQHGsC/32MSwqDMBQAryJZN5AXNdpcpbjI52mziKZJKgXx7
+ g1a6KLQ5QzMbCRhdJiIrDYScXXJLXMBuFTE3NU8IXW2MOGMCwB+pT4jDap4a+i0KiqM7bTpR+w
+ BSKlCxNG9juNtODni41nG+ZTfr6x+ryo4OvK+VS00Iygr1+P6t1lCdp5qIUTdaaYb3n0qrRJSs 3jvsqwYcGy0YYB1TYZ9fwMHsbNf+wAAAA==
+X-Change-Id: 20261129-mte-page-dc-gva-6cd7bc8fe811
+X-Mailer: b4 0.14.3
+Message-ID: <20261211-mte-page-dc-gva-v1-1-bd3ae7e5274d@google.com>
+Subject: [PATCH] arm64: Use DC GVA in mte_tag_pages()
+From: "=?utf-8?q?Pierre-Cl=C3=A9ment_Tosi?=" <ptosi@google.com>
+To: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>
+Cc: Mark Rutland <mark.rutland@arm.com>, Ryan Roberts <ryan.roberts@arm.com>, 
+	David Hildenbrand <david@kernel.org>, Dev Jain <dev.jain@arm.com>, 
+	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+	"=?utf-8?q?Pierre-Cl=C3=A9ment_Tosi?=" <ptosi@google.com>
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
-X-Rspamd-Server: rspam11
-X-Rspam-User:
-X-Stat-Signature: k9wc75fru8zrueuaezbkboo3fz8x6xwn
-X-Spam-Status: No, score=-18.7 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+X-Stat-Signature: px1odgg3nr9ts76yasy3uitigj1oi86r
+X-Spam-Status: No, score=-26.7 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: C0D88C000E
-X-HE-Tag: 1797017532-165877
-X-HE-Meta: U2FsdGVkX19P11aBRNsy0oe7YIRLhieBn5OKj/HS15ZVik9Cc7uX5Xvhcdpu3f4glGULqU/gyHNethjMmOgKJ4ZIMb1yejQaWX8VAvTCOxLxGsm2MESUAH+yLnLIfJOaRaVBBV2XOWBzXqc/t6pE4st6x/oXeIsrbrwEBVhMrpRAGTeFr4ShRYztLxt9LLe/1DuY4XPRDihoFmK6UiaD9lsVTzzNI6qn95qpq9OBq8xkT/8BYWQw3NvFuVK8yCrE8jBrHkVeuJ7tAQkA/jmfCKBaw50ydbk9XuKv/9GzcotTw0/pQv7nr4nxb9rNbAOD2+OXOigyBlvPn+mEwV9LcA/6W32+zbw2odpAPF2sBbhg4F0rP2lQ8X8VmuH4O1IcpPXEofA/iGbS/UnbqyzCyOcPqT66he0ZWBx8vIwEXQc6JE4xiy7Hg0+lsWoX3AkoneIeXhZLhXVzgnG3mIi6DcA6OD9CGz8NvoJIM9IT5UTldxkbfXsJXbDRlB0GZQvVH1uz2P/on2KXQZGiMeBGGMw/fdJbHAK7p3h5Ypi38paczrGQ4B8xUP414k8ZXAoLRbVeiZxrcnPHMuF4PxrRRIt4fqyAATA60vTTuUX6AZ0ARe+9HQv23kh8x/EJQsiMfrsmqIa3iGVnWZWu603qlbycy7zE6efheujkZnDLKyl8dvg79eEZ6ZHYq8sv8fZEW31Ry0fDZzYA2jSfTkz+1pWaEmywdc2p2fpY8bfOO57Hd9s25wlkB2TCjuzqhzroC8sJj9CKAkdIta/fG3MSoo7XfZHYPUu82JrbJortWXIPMvJNqfnh+wD6WyeBM8BQgQ3apqopAmJCiniclQSvpQFNSCsRpgOtHpXR1C/f5B5HWr5Luz2f8uf90uf621EIUw6r+Ftf4LAiF1MJXTTHP7XOGAa0luy4iX1I5m1BvRXbLBVMBaquKCwswFAf4wkK8Jt+FyEjvDP2LFNtwNH
- G8pGgTX9
- ebDV3G0mKY5VvYpTCfqox4zrU8d5HXq19zlMM/nPlLH88darzyith+rp6N9qRpyeqvYysnY7PmcZphHx+QTPiQ+51cuquOXYWw6Bcc8xTeGA17fKigEoIoTVQWdnnctm7g74RHpYAZ8J0UjZEZzhLkFLMWH9ATfyWdjPXHNBJ3FsVzitbHDnvNIBMwBhyDjYXm0CcO+Ls37eJJUaV8AqxqWVxoHj/cljyZEDfA/96Sa116OlbZ6+w4Ey3cQ9kdpo1DcNMfEyutaH8KZvFmF2doyUtc0tp2s9qOtzERCqSHqD+JU++34hRvCUWx2rfvH4OkqRhZspx0lRAa0EELcpAiCcnsddRq8/vi67Px+4O6Q1z0aVmdEtoBrE9jASlTGtAn1y8L8PhzTSRuVnivdvtg9tipN+fFt5rJHgluNNi8HhVLlrBKwW0/5ZZTfKuInq/5yZ/zWGqSywuYvBUxtcmH92hvp5hGM4hn+zT8eSkWkjxqpTdRCDeJiE6YSlxFz3V2jPMkXNwimXiM11B9K2ZJu5M+VKWCLxO2HN5ggX7uTkjgjERfLTWxECJ+gNgFGprm0pgUvIuZwDr5V4=
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspam-User:
+X-Rspamd-Queue-Id: 7158BC0007
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1797017653-700620
+X-HE-Meta: U2FsdGVkX19NXzbOlMCnSy7sdVizfHpXnBDl6eILvwQWwIM8Vd1zu59YMWCo5o+0K++KIiRbr59wnTKNjktqkc2RgnIIn5YrEzzkpZzupvfSZkQbLlurqYhQ7rJw0TRIdfw5lz1snY+rR9Eu3VTcq8w/SS7MQRqtzOa5ojYIR/bMBes1vVbtzNNqPoFn2BdX4fByPnRXz5T7F40oTAyMv3T6FqZ81fxtB3KJuitdGZJJVbzEaRngo3oI9v7tUBsvnTtZA7t2Zv1wVQLNWDimiAdDN4TSN0MaDVANvtJKRYYlwigzm7TGYQxEJ1x4TaIxdIvaM+hj9LNa0Yg95XYX20Twt9L1iZM+sSeE8lLyE9iC5V5cT258lfrbldV+WdqBhU8RplUVYEE7aS+SjnEhaip5mP9vlzAiCh4WYjqGfqu2awg9GGw+p00zwB4HldOf2e5kS8K++0PHBHk2TfxirOW6FcRQuX8I8LS6/esIWvEN/DgV9lDzIUssKa0ikb5p0aONSucz2SISOtTN6AVWJvg6EJRmZOrx7xB5fmeigg72u8Li5pax4ANUIswtPRaCQZsvntr5jkdozzbq4lJPNmZN65ilb3zBUyQ5W+T3wA2f0OMwLfOuBeblkCase+K57jy59U9dxkywyBDOePDOSbcPnEfRyt0bVQDjgcr+br434anPTLzYv1GANi72/DtEqPxdPBTo0QzCceQf7kWuSIFKj4b7Mz3QFxcNzVnfQD7AYw6NNtyF3aNI0Z4K9yZq77ENEhX6Xu1H3nH5CWtcWK+zLME4AV+pbK7k3lkEbWrjfH87TrpwTj073oClzkAOhssNGeSP5QZXga/CAnBELoEYyQG9+NEjxqqFi8Ljx7R9OewX8P/PRd/Lw9WqoG66pnjLxNrzZlsAjnpx1P4wezSxa1XJIXseJHxd5ukzNz+dhyrJgXJk7y7eE2BxWGLCR2530sZTYZflN7mKEpS
+ omVjbmfw
+ FnUu3HBjVwF/8LQNBs1jkU1n3NBCTBhjk7BClVLIbtb3D+Wom9EnGs6uQZECkFrvrF5vITEv77ipVyZDXJbPiUPbiCd5OZB3fBuO7h4E9M423MfnUmL6zZVsoTLo4tRV/00sToJRM1o3T6nZNy0xK6r/ET99/gsMZtFVQCDc/3L9lZChPd2B1rJf5KMM2KslWMXCSUY/FFzFZvVl3OIhdOOtmgv523/VdLTMRV32jCZLtKPY38fEDr8IsE6GzYRG6pDtwqc1coN5/5rrKfvda2IJsLQXbIzMnK19XSJdifHCHzwaBf+2hY2n8FDZfnHiNJCo7zYURrO5vE1JNq9qdnc5Irwec7b+YHjpa6IYSagwE6gXRHghMSHoDsz70Df8AlpJol51aU8R//uiTFieh8Y684arBh1K6kDdQhHCd79qW+Cn9g8Fig6QMreWnxlO3lNmLR6EWM0pW+9tPiJK3LGBQ0HZNXPBwYPhnWISt6ex2V3eSFSELCgOz0e/kRMyasj9fSUfBRe/iooiQobljRW5UlTBGAElOUwElUEwU8jcjandYyQL20bh8m7KcZy9UFGKpc449fqVM9s1jKofLTELjPuk74N0icnyphcG0CAiyzzJaO9KCliBy18taHSNDHhQWtvi9BYMCqWljEpyBRL5vORhkksuDuUxhvhFli3g1xZHyOwJHBfvnVw7rGPD9FcQFIQx1ShUv6fmQPa5b1qcrGpt2goq3PTWsFo5knfhl5MyepRoN1ToSn/9x2fCFkBWjeVTRiO8dTpXeW2LVnv/s4hzQAOYio7RhA342b6aPWLVllErYkx2amBgh7yFfZ4XLiZ8V3KC2rFAzmbZK676njStfwlPqg/lM
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -154,188 +119,111 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 9, 2026 at 8:49=E2=80=AFPM Alexei Starovoitov
-<alexei.starovoitov@gmail.com> wrote:
->
-> On Wed, Dec 09, 2026 at 10:32 AM Ben Gardon <bgardon@google.com> wrote:
-> > To make BPF OOM immediately usable without requiring clang or kernel
-> > sources on target machines, patches 8-12 provide a built-in
-> > systemd-oomd style policy compiled as an lskel. It is disabled and
-> > unloaded by default, can be enabled at boot via
-> > bpf_preload_oomd.enabled=3D1 or at runtime via
-> > /sys/module/bpf_preload_oomd/parameters/enabled, and can always be
-> > overridden by user-loaded bpf_oom_ops policies.
->
-> Thanks. It's getting there,
-> but it's not quite out-of-the-box experience I was talking about.
+On LITTLE CPUs, such as the Cortex-A510/A520, STGM doesn't seem to be as
+capable of taking advantage of the DSU as DC GVA. Other cores found in
+the Google Tensors G3 through G6, seem to treat STGM and DC GVA in very
+similar ways so the throughput is roughly similar.
 
-Thanks, I suppose I was responding to your request without entirely
-understanding how you envisioned this being used, or being personally
-familiar with systemd oomd beyond Roman's re-implementation.
-In response to your question and Chris's helpful comments on patch 9,
-I actually went and read the docs.
-Questions below so I can get this right in the next version of this series.
+With a micro-benchmark of single-page tag clearing on Cortex-A5xx, I
+measure a speedup (function return time, no DSB) in mte_tag_page() of
+~2.5-2.8x when caches are warm and, when cold, 1.35x on A510 (G3), ~7.1x
+on A520 (G4) and ~35x on A520 (G5). The massive gains come from the fact
+that the G5:A520 makes STGM miss on L1 access while DC GVA skips to L2.
 
->
-> To protect one service from the OOM killer the admin has to:
+However, for related reasons, DC GVA on those cores is much more
+impacted by barriers than STGM. As (m)THP relies heavily on smp_wmb(),
+this change alone could have a negative impact on (m)THP faults. But
+since other changes are simultaneously removing those barriers, moving
+to DC GVA becomes a clear long-term win. And as the potential regression
+would only be temporary and only localised to those LITTLE cores, it
+should not be a big concern if we don't land them exactly at the same
+time.
 
-Is ManagedOOMPreference the primary usecase you care about? I ask
-because I want to understand how you envision this being used, given
-that the policy in this series is invoked reactively in response to a
-kernel OOM versus in response to PSI or some other system. (Though
-such triggers could certainly be added in a subsequent series.)
+Signed-off-by: Pierre-Cl=C3=A9ment Tosi <ptosi@google.com>
+---
+Based on my MTE page-tagging API generalization [1] and optimization
+series [2].
 
-Chris commented on differences in how reclaim history is handled, but
-I have no way of knowing whether that's a consideration anyone is
-interested in for this policy trigger.
+[1]: https://lore.kernel.org/r/20261201-mte-page-api-v1-0-5e38d19462ea@goog=
+le.com
+[2]: https://lore.kernel.org/r/20261201-mte-page-optim-v1-0-322b9e4096c7@go=
+ogle.com
+---
+ arch/arm64/include/asm/mte-tagging.h |  9 +++++++--
+ arch/arm64/lib/mte.S                 | 11 +++++++++++
+ 2 files changed, 18 insertions(+), 2 deletions(-)
 
-I'm somewhat inclined to only handle the ManagedOOMPreference
-initially, and add the pgscan_delta stuff in a later commit running
-proactively off PSI hooks or a timer. WDYT?
+diff --git a/arch/arm64/include/asm/mte-tagging.h b/arch/arm64/include/asm/=
+mte-tagging.h
+index eb93e4c44db6..ab4966c5c130 100644
+--- a/arch/arm64/include/asm/mte-tagging.h
++++ b/arch/arm64/include/asm/mte-tagging.h
+@@ -14,12 +14,17 @@
+ #ifdef CONFIG_ARM64_MTE
+=20
+ void __mte_tag_pages(void *p, unsigned long n, u64 t);
++void __mte_tag_pages_dc(void *p, unsigned long n);
+ static __always_inline void mte_tag_pages(void *addr, unsigned long npages=
+,
+ 					  u8 tag)
+ {
+-	u64 tags =3D 0x1111111111111111ULL * tag;
++	if (alternative_has_cap_likely(ARM64_HAS_DC_ZVA)) {
++		__mte_tag_pages_dc(mte_tagged(addr, tag), npages);
++	} else {
++		u64 tags =3D 0x1111111111111111ULL * tag;
+=20
+-	__mte_tag_pages(addr, npages, tags);
++		__mte_tag_pages(addr, npages, tags);
++	}
+ }
+=20
+ void __mte_tag_clear_pages(void *p, unsigned long n, u64 t);
+diff --git a/arch/arm64/lib/mte.S b/arch/arm64/lib/mte.S
+index 962a8f4eb63c..87cb0a584d32 100644
+--- a/arch/arm64/lib/mte.S
++++ b/arch/arm64/lib/mte.S
+@@ -82,6 +82,17 @@ SYM_FUNC_START(__mte_tag_clear_pages)
+ 	blk_ops	stzgm, x2, x0, x1, x5, x6
+ SYM_FUNC_END(__mte_tag_clear_pages)
+=20
++/*
++ * Tag a page-aligned region (requires DCZID_EL0.DZP=3D0).
++ *	x0 - region start (pre-tagged)
++ *	x1 - number of pages
++ */
++	.p2align L1_CACHE_SHIFT
++SYM_FUNC_START(__mte_tag_pages_dc)
++	dczid_bs x5, x6
++	blk_ops	dc, gva, x0, x1, x5, x6
++SYM_FUNC_END(__mte_tag_pages_dc)
++
+ /*
+  * Tag a page-aligned region and clear its data (requires DCZID_EL0.DZP=3D=
+0).
+  *	x0 - region start (pre-tagged)
 
-I'm nervous to take on the potential maintenance / compatibility
-overhead of claiming parity with or, similarity to, systemd oomd.  Is
-that valuable or would calling this just managed_oom_preference_policy
-be adequate initially?
+---
+base-commit: 012e4bc01e339a65dc7c59181b5efb33b171d12c
+change-id: 20261129-mte-page-dc-gva-6cd7bc8fe811
+prerequisite-change-id: 20261129-mte-page-api-f285a514f1ad:v1
+prerequisite-patch-id: fc2943d14606f01e9594700b3b8e616a4e66d1d7
+prerequisite-patch-id: 87fc04e73de4eaf7d0d5ab4be5718e362dc47409
+prerequisite-patch-id: 0925d5cf3e744a9d6a71462a7198cfea73bb737c
+prerequisite-patch-id: 1ef6c57e30b209f30577f98d8e289e77977964ed
+prerequisite-change-id: 20261129-mte-page-optim-b66637b0b427:v1
+prerequisite-patch-id: fc2943d14606f01e9594700b3b8e616a4e66d1d7
+prerequisite-patch-id: 87fc04e73de4eaf7d0d5ab4be5718e362dc47409
+prerequisite-patch-id: 0925d5cf3e744a9d6a71462a7198cfea73bb737c
+prerequisite-patch-id: 1ef6c57e30b209f30577f98d8e289e77977964ed
+prerequisite-patch-id: 429ddcdee40c7bbd954664faf66c72fb6a7071bb
+prerequisite-patch-id: d0607f6db21f1a290461d2440f515f7c28df9a9e
+prerequisite-patch-id: 58470186d0c9609700a5ff0ef8ef397be802551b
+prerequisite-patch-id: 9d25231eff140870244e266e5bf1e88e05f297d5
+prerequisite-patch-id: 3f8f449fe1a08fba695871ac6e501a24e3dc3a32
 
->
->   1. build with BPF_PRELOAD=3Dy and BPF_PRELOAD_OOMD=3Dy
->   2. echo 1 > /sys/module/bpf_preload_oomd/parameters/enabled
->   3. mount one more bpffs. populate_bpffs() pins the maps at mount time
->      only, and /sys/fs/bpf is mounted before step 2.
->   4. find the id of the cgroup and write it into oomd_policies
->   5. do step 4 again after a restart of the service.
->      The new cgroup has a new id.
->
-> quite cumbersome.
->
-> Steps 2-5 can go away.
->
-> For example
->
-> iirc systemd keeps ManagedOOMPreference=3D in the user.oomd_omit and
-> user.oomd_avoid xattrs of the cgroup, so bpf_cgroup_read_xattr()
-> can read them and do its thing.
->
-> The unit files that people have today will start to work.
+Best regards,
+--=20
+Pierre-Cl=C3=A9ment Tosi <ptosi@google.com>
 
-Oh that would be very convenient. I can certainly do that.
-
->
-> Here is what to aim for:
->
->   the user wants to         the user does
->   ------------------------  ------------------------------------------
->   see the policy            bpftool link
->   turn it off               BPF_LINK_DETACH, or the boot param
->   load a different policy   BPF_LINK_UPDATE to another bpf_oom_ops map
->
-> Whether to default bpf-oom on/off at boot time is arguable,
-> but if people selected BPF_PRELOAD_OOMD=3Dy, I think default=3Don is expe=
-cted
-> and bpf_preload_oomd.enabled=3D0 will turn it off.
-
-That makes sense and is very concrete. Thank you.
-
->
-> Also pls rebase
->
-> diff --git a/kernel/bpf/cgroup.c b/kernel/bpf/cgroup.c
-> index e4e680d..ecb5698 100644
-> --- a/kernel/bpf/cgroup.c
-> +++ b/kernel/bpf/cgroup.c
-> @@ -3265,7 +3265,11 @@ int cgroup_bpf_struct_ops_attach(struct bpf_map *m=
-ap, const union bpf_attr *attr
->                 return err;
->         }
->
-> -       cgrp =3D cgroup_get_from_fd(attr->link_create.target_fd);
-> +       /* No target_fd: the root of the cgroup namespace of the caller *=
-/
-> +       if (attr->link_create.target_fd)
-> +               cgrp =3D cgroup_get_from_fd(attr->link_create.target_fd);
-> +       else
-> +               cgrp =3D cgroup_get_from_path("/");
->         if (IS_ERR(cgrp)) {
->                 err =3D PTR_ERR(cgrp);
->                 goto cleanup;
-> diff --git a/kernel/bpf/preload/Kconfig b/kernel/bpf/preload/Kconfig
-> index aef7b0b..f7b4fe5 100644
-> --- a/kernel/bpf/preload/Kconfig
-> +++ b/kernel/bpf/preload/Kconfig
-> @@ -18,4 +18,11 @@ config BPF_PRELOAD_UMD
->         help
->           This builds bpf_preload kernel module with embedded BPF program=
-s for
->           introspection in bpffs.
-> +
-> +config BPF_PRELOAD_OOMD
-> +       bool "Built-in systemd-oomd style BPF OOM policy"
-> +       depends on CGROUP_BPF && MEMCG && BPF_JIT && BPF_LSM && DEBUG_INF=
-O_BTF
-> +       help
-> +         Attach a systemd-oomd style BPF OOM policy to the root cgroup a=
-t boot.
-> +         bpf_preload_oomd.enabled=3D0 on the kernel command line turns i=
-t off.
->  endif
->
-> diff --git a/kernel/bpf/preload/bpf_preload_oomd.c b/kernel/bpf/preload/b=
-pf_preload_oomd.c
-> new file mode 100644
-> index 0000000..ab78684
-> --- /dev/null
-> +++ b/kernel/bpf/preload/bpf_preload_oomd.c
-> @@ -0,0 +1,46 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> +#define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
-> +#include <linux/init.h>
-> +#include <linux/module.h>
-> +#if __BYTE_ORDER__ =3D=3D __ORDER_LITTLE_ENDIAN__
-> +#include "oom/reactive-systemd-oomd/oomd.lskel-little-endian.h"
-> +#else
-> +#include "oom/reactive-systemd-oomd/oomd.lskel-big-endian.h"
-> +#endif
-> +
-> +static bool enabled =3D true;
-> +module_param(enabled, bool, 0444);
-> +
-> +static int __init load(void)
-> +{
-> +       struct oomd_bpf *skel;
-> +       int err;
-> +
-> +       if (!enabled)
-> +               return 0;
-> +
-> +       skel =3D oomd_bpf__open_and_load();
-> +       if (!skel) {
-> +               err =3D -ENOMEM;
-> +               goto out;
-> +       }
-> +       /* bpftool generates it with target_fd =3D=3D 0 */
-> +       err =3D oomd_bpf__attach(skel);
-> +       if (err)
-> +               goto out;
-> +       /*
-> +        * This reference keeps the policy attached. The link has an ID. =
-The user
-> +        * sees it, detaches it or updates it to another bpf_oom_ops map.
-> +        */
-> +       err =3D PTR_ERR_OR_ZERO(bpf_link_get_from_fd(skel->links.bpf_oomd=
-_ops_fd));
-> +       /* The fd can be 0 this early and skel_closenz() skips 0, see bpf=
-_preload_kern.c */
-> +       close_fd(skel->links.bpf_oomd_ops_fd);
-> +       skel->links.bpf_oomd_ops_fd =3D 0;
-> +out:
-> +       oomd_bpf__destroy(skel);
-> +       if (err)
-> +               pr_warn("failed to attach the OOM policy: %d\n", err);
-> +       enabled =3D !err;
-> +       return err;
-> +}
-> +late_initcall_sync(load);
->
-> pw-bot: cr
 
