@@ -1,103 +1,104 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A7D37606A695
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 07:05:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 69F93606A6BD
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 07:05:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dXAKoymS
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W1n7c4qU
 Received: by kanga.kvack.org (Postfix)
-	id 7A17E6B05DA; Fri, 11 Dec 2026 02:05:30 -0500 (EST)
+	id E583D6B05B8; Fri, 11 Dec 2026 02:05:32 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7014A6B05DB; Fri, 11 Dec 2026 02:05:30 -0500 (EST)
+	id DE1866B05BA; Fri, 11 Dec 2026 02:05:32 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 57D296B05DC; Fri, 11 Dec 2026 02:05:30 -0500 (EST)
+	id CA8D66B05BB; Fri, 11 Dec 2026 02:05:32 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 072B46B05DA
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 02:05:29 -0500 (EST)
-Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id D9FC0A09E9
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 07:05:28 +0000 (UTC)
-X-FDA: 85530816336.09.801ECD3
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf17.hostedemail.com (Postfix) with ESMTP id B5A444000A
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 07:05:26 +0000 (UTC)
-Authentication-Results: imf17.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=dXAKoymS;
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 93DBF6B05B8
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 02:05:32 -0500 (EST)
+Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id E7D061208B8
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 07:05:31 +0000 (UTC)
+X-FDA: 85530816462.05.8BA71BF
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf24.hostedemail.com (Postfix) with ESMTP id CAD95180008
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 07:05:29 +0000 (UTC)
+Authentication-Results: imf24.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=W1n7c4qU;
+	spf=pass (imf24.hostedemail.com: domain of devnull+gourry.gourry.net@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=devnull+gourry.gourry.net@kernel.org;
 	arc=pass ("kernel.org:s=arc20260519:i=1");
-	spf=pass (imf17.hostedemail.com: domain of devnull+gourry.gourry.net@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=devnull+gourry.gourry.net@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1796972726;
-	b=x9/G4Ba0WSDgNMuuPhFIHvAJUQPLEOOEKfa0MdgftUipkQ1HImHDEzD4jVOk19GokQnjFP
-	KoNTlCQm4+/vJh9SrnEEky1I9jk0pQJuG994AJw2tbp3GsLNSI5rBSBqky8VEEVqNDcQ9X
-	V8p5LVzhN0serjtkTMpdUst+2RF0Png=
+	t=1796972729;
+	b=n2y3Q0Uv5A0Geua6IZUhQgPK/6XWaV93T4RdTB+oKdmnWG5/DY1kn+y+BhB1PpjPZfswyD
+	y4orbDm4n/NE2PGNc5krdb2Vnj/1X0QCmCJT6oQua0VEh0xxaF9Ht6E7WxMbso2DwUHzoZ
+	ACt5dHfKKDCuKt4Pcd6DoIKaF7ei648=
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796972726;
+	s=arc-20220608; t=1796972729;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=NTsNDMBuz7zPhiY5EdCthhkTLILbhAv/FdI9gjXNQX4=;
-	b=bYMmPiltmPqXPReh2M0pJ86M8Snwk8iASLjWyXhE8G4+65HQKV9is5cm5BKqz5fOTC6gcN
-	4K+1iBWmkrX9dlRd4UimsI94zJ9jUSnjx1PJtnYmplF/EvwS5YpOhCqJ0J99EfTakuT/7p
-	zUhrgZHpN9GUBNNCfgPorcw0HsHng1w=
+	bh=mbrQaKXDvaHYVPdAxuewZwgKCKODV2ZH8TgDtCbH2K8=;
+	b=bjFHgqwj4aOxvTVaD8DLgRbWeFOqWpNEYxSPqdrH8iWDX7wSkF0/E38sTz93eFDgNyrjEE
+	ds3+PEcoG21HAhyE6M7J6XcPiAsmdP42EJvbOqtL+gJZ7ix7ri5jeXhtxV24t5YeGPeuQd
+	Mgba/Zjno6BDNGTIypLS1/7gOeLYufA=
 ARC-Authentication-Results: i=2;
-	imf17.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=dXAKoymS;
+	imf24.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=W1n7c4qU;
+	spf=pass (imf24.hostedemail.com: domain of devnull+gourry.gourry.net@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=devnull+gourry.gourry.net@kernel.org;
 	arc=pass ("kernel.org:s=arc20260519:i=1");
-	spf=pass (imf17.hostedemail.com: domain of devnull+gourry.gourry.net@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=devnull+gourry.gourry.net@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id A123A451B8;
-	Fri, 11 Dec 2026 07:05:25 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 2F05061F4D;
+	Fri, 11 Dec 2026 07:05:29 +0000 (UTC)
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796972725;
-	b=BwWigbUbHPy05XEh+92K91F3/+pGBxhlJjRQWwuodwnMEpAHecCb78+1jDMe79H+bqOP
-	 34OphJBvBmeu8tScnr1iVCbj7yUnnVEGVKf6Va7XgeiWDL7hh/zKLKowD4pFRH7St53hp
-	 IoqbUY7zfN6BMIKh5P9LbnKaEpvOJmo3qwq5KsPHQuFQoowfGdjIeN8oT65/kqfbW31zD
-	 vk9MnJnNYmeRo0Nk8/wNcur57JFKI4b2X/8jth5Rs2esFjzFkOxFYXAyplqI6Mt6sVSDw
-	 s8HvWSfkkyzAq0uTLBNkFLe9fLyPmeqYnC04gwDEfeGC24wt27V7Xi9Mae9RrW+gsjQ==
+	t=1796972728;
+	b=ZII33SxQQYANzo52NaemqyWkBlGMSp7D6xwOjyT8d40MtAGIqljLQDPiZiS7PS8BScsr
+	 +vrvF3PtxezFa5dD6ZcDO9zwgLj5maM0zIs28jMGxYVGImtu8fENn2lgOLdKlPy3tz8ew
+	 AU9kf9IR6f6WHfmBySo2TQLaC+UhLXymlvGFRGQEpAb3qX2drmVdT1RJMPu+VrEOLd6+H
+	 Zx6PgQ5Y4MMtKSCb83SFNaM3q3S11Cq556ouAuaTmtSIYNXTAFN/dE1WmwZEkwVxyICk2
+	 xzsz6nXcnHVmdrvBDj2jzL+CwGksYKt2EjySj/n7OtJASqoHgNqkgrnPPZiSnhpqGFA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796972725;
+	c=relaxed/relaxed; t=1796972728;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=NTsNDMBuz7zPhiY5EdCthhkTLILbhAv/FdI9gjXNQX4=;
-	b=KBSvlY2wIWMgAqMNPTu03/OSLiBLIFubi7PspgmgHGNl4UMaStxVRUuqaQeNd0fSesWh
-	 syffZkslX7lfJJClSXwGOetWGvRQIvyAmhjIMsK6fTP3wLaeMf9rf8EAuLwc/8wgPqKtA
-	 fn4/d2DQy2c294tpXI8kqUEm3pv5Z/4erpHYIilFYI4bsov2Mb+EhUJcuDN/bFh2B82yJ
-	 AhA2eoN2bVbJUEMxvE3K/OhzVpRmf1A4Q14p1N3GrZpJwdGNfbrNagz+RmHFYI4WjKovQ
-	 ujjE08QhWinTtxPN3gNb41oISz33Rns1uHVvy5bDzze9QRioAbYvaz0YZ5rZkEj2dXA==
+	bh=mbrQaKXDvaHYVPdAxuewZwgKCKODV2ZH8TgDtCbH2K8=;
+	b=f74dY9IllysnmvrvW13tsfGin2wznBzplBMRz+rb/mO52q9s4QQ2EXdgWGUHH0T2v6Qt
+	 r1gkjIiFEzF3qusmkr4z/0hCj4gYa3o0HF0CVZP8tb/EkStJMKxHJ+wiBkM9HstrWynYt
+	 9PYe5ZQdsx5IL6TowR3OOEMBrNhFfp720gSiFVRLDDyaWmKt1jGUcbSNNy17J16pLXcAb
+	 XtZaz2Yk+/hqrDKoJjVYJFoHtBWf1pYsnasr4S2uF/TEecxcbBrV/9Xa7ZU7u3vo2fV2L
+	 2q/82drwDzkJ1dFYx5Hm7+4gOGmiemD93wQChh9Y668ejpSAZE7+QT7h2VxuVlzzrsA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C64561F00A04;
-	Fri, 11 Dec 2026 07:05:21 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id F347C1F00A15;
+	Fri, 11 Dec 2026 07:05:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796972725;
-	bh=NTsNDMBuz7zPhiY5EdCthhkTLILbhAv/FdI9gjXNQX4=;
+	s=k20260515; t=1796972728;
+	bh=mbrQaKXDvaHYVPdAxuewZwgKCKODV2ZH8TgDtCbH2K8=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=dXAKoymSH7Gdt/STX7XttZj0ztoOeJlSPZscUNUfBkjF/FvIzlEUtFsbEb/F77Omz
-	 cbvOF2FI4CAgzhkZFHHzk2gQBfVso1NSBy689RZ4ZrhTYztnZhvQTPXaNdIXoPC5Gx
-	 GQxzphfkBBBCzyVTCvtgwBQPJARpWFo5hlokg4jEM10lae4+n6UBkx8Jo9IagIt8MD
-	 8bkSVV55RcqxDdB41t6T4DtNXC4Hu684Xm1+4sCEj3TPIWX9OqgPQ2AeJSpxteFxJ3
-	 UMjOTjmXkUs1Y/Q9XH45jbQ6+ipM4HaOtCffPNt9eqI6tz9kGaELKtcCMAsi9BfLq9
-	 vU7lOeF+Q7q8w==
+	b=W1n7c4qU7omYuHmoDBStKcSIOi3NvT8EKa/OpR635VU0Z3bcUtuV4O4gXJm3Jsor+
+	 AA0A2zIWEUln0n61xIshlpHdJ5YV6M8d+VTBNkcQnSTZhc3Jod2otW0hitDLPtBEQL
+	 4Hj/tOXMgq/v0apEOIQuvqJV7VL1+nUFx6dtfGC59+PQS6BDHsrsQNYL1znFpq81W5
+	 AWoGr+0TylJoyqpWHK5ZjlbDiBUYuoJ+qZPmGpEns31InSCtoCHp7a2ao4ipfp0tsQ
+	 upVjGXNlNiO78k882CiBd9F+iwBUcyWxdagTNpYGtHwjsRnHvgCKSLjvLl5ylcCSXc
+	 ypazYYf6yJcRQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4E890525DF;
-	Fri, 11 Dec 2026 07:05:21 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 24088525EB;
+	Fri, 11 Dec 2026 07:05:22 +0000 (UTC)
 From: Gregory Price via B4 Relay <devnull+gourry.gourry.net@kernel.org>
-Date: Fri, 11 Dec 2026 02:04:47 -0500
-Subject: [PATCH v7 01/65] nodemask: add node-state iterators
+Date: Fri, 11 Dec 2026 02:04:51 -0500
+Subject: [PATCH v7 05/65] mm/mempolicy: keep interleave and tmpfs mount
+ policies on common memory
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-private-numa-nodes-v7-1-1be29f58c80f@gourry.net>
+Message-Id: <20261211-private-numa-nodes-v7-5-1be29f58c80f@gourry.net>
 References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 In-Reply-To: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 To: Yury Norov <yury.norov@gmail.com>, 
@@ -158,11 +159,11 @@ Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org,
  cgroups@vger.kernel.org, nvdimm@lists.linux.dev, 
  linux-kselftest@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972715; l=2119;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972715; l=4938;
  i=gourry@gourry.net; s=20261120; h=from:subject:message-id;
- bh=G4ssD0bod7vgjZxwR56nCucNo1kgkEnObUnor5Z23Ok=;
- b=tYTjfTAY7pysLl4qdJvCsuMNwSrqXEQs5aN63wd2YevgTF3JF3OtfOpVKU+pV1nM+lmBG5JIn
- KxVGLbKnZ7aAZzvP5Rf5boOc9LKwL68CnM4Hc8XJ0qe4L0YWEcqMNhn
+ bh=ppdwbEqmL07xZhs2M5vxV5zyHl5kv/H18m8DJcW4eX4=;
+ b=oprERyA0sah89pWVwDKQYkZ/aRn7CJPIa99/gHs+Bbg2VLjmn58oBl5nVT35zxUUhO4JURN5o
+ wJanwHSo+QvD8oOQewIm+mXG8UzTC76gzeJgj3zfUQSOznaheRQIkBP
 X-Developer-Key: i=gourry@gourry.net; a=ed25519;
  pk=BZWDlx4htkR5KcvGjGtSDfx1tM0E5dlyBR43FEhjWVc=
 X-Endpoint-Received: by B4 Relay for gourry@gourry.net/20261120 with
@@ -171,17 +172,17 @@ X-Original-From: "Gregory Price (Meta)" <gourry@gourry.net>
 Reply-To: gourry@gourry.net
 Content-Transfer-Encoding: 7bit
 X-Rspam-User:
-X-Rspamd-Queue-Id: B5A444000A
-X-Rspamd-Server: rspam03
-X-Stat-Signature: gayisb7tm5ngb8rtmczfmt8iezto9sg5
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: CAD95180008
+X-Stat-Signature: 7hqkujc7td85pxh41zcsc7dack61muq3
 X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796972726-629822
-X-HE-Meta: U2FsdGVkX19R0kz43A65ipoFKWdIGWgLzl4uMcEI/yn/n4pO/gUQMqo3+FLp21ZR0CaDo1JXOf8c06jBAcG8jpSfHMbb2/wCr9/OiFjuLMkn2eCVLWw8ZMJDkIF3Z6tIN3kjE4cxALit6ELbIhAuhKK74pwsWow0JbbeXeVSCgbO3f8kuxm7pzoetdm9zqSUV7U0eyvg4ouj6IxAeOHMhdvrmbeO9PLhSA1E2lLVcweE3be7aWMQSUAM8CYG0bilahPN9d1zOMtlDTxwVh2zeNEzRk5pj1mme462GZHZ5paf9IixbEj18JyV770iY+ISu90tQWdaCq5YSnl0NwYJsMZiSHjzue+GHmqwLpXae3mEtYU/SyBxc9uU9gkrSRgaGruYahXLcPH1CVOhlwwg8kLbRBDStM8cLtBwwp4bjcq3meMh0gG7fvwDHHy6NAo+XHSl2rQuvGjqpP4ugnVG2scAh3fqqzV3TcjBSDe1AehXDspx3U6rhm4XqabVsDldm0e3mIdUM0rOu5T/VSRLPQ8PDbJdJZ+AqldiMkw6cvayabWImka2V7wUV8rNB8eflMkXo0YOsh+pgxtPKWZ81kcDmvxxAvMe9Ogi5Ig3Vu/kmG0CeaymUvPdESwsA+RN/3DoFXmPTvmEAtotA2UmgopN/bOFs6z3i2Ou63X7ynDONsnrORykCVbbkHlf88SKGKndv+fxF6egpfX4zRax3girL/AOdj5I1YGyhCRwAnH4tzMIbV7qjTMCDG53Limd8KVKSDJYJo0y0LxVHl8vnkRF+UH8uO7UqktTTsQOcpzdE4eyZ2KL+/1t2hZRSaHLprvkv/VlAK+h+6/nH7ukjVPHKSkA6fkks5NzHKMtVAwVGzypaXYnhvr1sDBkOumXH2rLNTGbk+i5CQtJMuh3Vwn/DCqGuNg01EShAiLGXYkP1J1LyQKlnIydlmgA8HtwAyKwexu11gS4iHBBvYp
- /y+wbo4R
- Nhw/LYtdmlQW0qL1nHMgOqudOV7pWrZ0YxFV/TOgwZdynYU8qQq9L9n6xhW1GNvM6RRqQ5BNieA+8sqnuSlVyOjnMBBITANAEYqawAfXbP30LS0kUE1LxgrZoqPYfGQhtE5/3hefnH0YSF3equjGYp6WtmEGUd9RyDSmfZx9GzuaxYd2lEF2tuhCQozOE5QWMXGW/q0LA499MWYSDsnXIBmgu3BV9XzEbbYyZzIh+M+UtVAyLVridLwRJluDnPi/Q36p5aYHoD+0wxFmiUiYH9NHsRBmJbEMko3bY+uhu08JGo/17VIMWaUeL16rS5h43Qfir5umV3lkqh6/oIfk6pNzXB2Vvs2MPX3/lz/kAC3bYyjEmh2gwwn39xT9lByT+ZzRvfYRb7g3rjIPgnEpArItpeDJvuW/xhraB3pwEsoGQbhZbHcweBEhG3sTPn0yaBm8EXep4DH3qcpMYBu6atmspjLBLJTdKxAt4fhh2gnAV2G/DmuPoDsURogd/uQNmjnjQAkTRMxEXZAFR3g1wAtfDi3+kio+Lq6JL5RfRYw+JLsiu3YwSWrSl37EAd/W4HyMvSoToQv+vHiCWuJVDbrjRwmY/O8sstoQ/4k2Q5xaoVPJsJBrUgHRmagpONj8GRocZCCHbs0Nkoi0c3kraKYytMxy8TzuPtE1y2pnIyoGs9/wU54PTs2qq/M/f7H2N+icG4deZw7nxIsEAwXhI8jLcBzPR4ncKuZNe6zfuADWMKOzUnG7UxXYYDPKnCmtFL5PVqsrpJhpkaaY=
+X-HE-Tag: 1796972729-114448
+X-HE-Meta: U2FsdGVkX18OuL2ROGxQ+H7/g5IoEHYlqUvFROhul+uq4cvLl1xqdVLVyjGJbe79NQ3Mw6N+m2WUxzlrvK8U+EfnVrV01VGZkM+Lc+DSpRKkwaYp3wkuEFj28ZfyqnLtGFSHAtU4/yu1WroMVxfxkpDK9twr50uFFRPC98BrsJTlSThGC8jPxo9E/SK90ug7Vfm3HbnGBDp1/0KTcZ70iwv1/4cR5drjsiXgkjJUu0f1LXpkj3Bd26UiXAORWIRZRscVdDfRv/eU5fxAQTnmBJM6U5Y9pdSAF6RkFge+xfv215QUEwnNzrlbVIXuy1B2TDLr9vIRfngJRoXSk7sUjtvB9J9v+L278QNhUFQjgPjJXvD8b6W6I32q8phwkw6VvZ8iPWvaH0RzA61Fny6LnoYXckjQeqrP8FsoBeRA6FtTwz/eP0NsbAxLAiFnwkdqgkdZInfDSsm9IiuoDkVtXx28oTUoXs4BD2PIiHQ05DRGmOw0o2rPuJlzThkVjSgTLUr1CUVRkIRnv/K8jTZCYqFJ4jTsBYQVx3/1gCBUNKHXLMaH1uOgnFwps4MpV0kNyGUdrAiu3PG3eDNrd7UhKmrTWdttKvIJAr6TDFJREuLtIBiItvOS+4Zfj3CORmOw2oAbFe4q76rOv4sSFA+0xGzQB/2WaHjNTdnD+90y9X8Mx0WclSqdAXGGfaf+/McKSv85qGQ3mVdtY4IVEgM28LzJ3K3YhvushsUJIFTPm7D7pYH6+IfDGWdtYZKhSG6Aq3GdY806/9PFYzuJddntODPcjfAu214AyFIPLiU8ORKCCRPpqHTrU5ypBg+4iUAL+VhHxZ75MGvavOteleO0IrbUtprOqKh5sDNP63UVmEByUxEvFFfj28j0X0ByMwXT9aRHHxOvyOm3gyBql7VdPs1f0SD188Lr4xYYLDnztwQq+JEz/fWmAbT2qiAHVcS3rhYtH1aLm09sqGqHkNq
+ KvECXDMn
+ 81uDy5xRNnjRdbE46wojOFgOIwx4chc5TeitKzaONBSYOblExvVao1c7BANcWGV3k/PBNuWT0yWI/nfTxc6ZirNcMLzBLEBSDsSVXoUgbhtfBME+yPZ2uOzT9ANCV7iiO9AvnqmDs9gq05SJ58x5ypt02KWNxT7/qmKp2lQuHLN2NnATGVXTcEsYCFjqdw3uuM7rlY2WLo8D6DdK5+WT5XKjVt4+04VYG/Opjn6BpS2iSl7C8y+qXTMdIfUDcGFC4TrX5l60wYe14KiXTGO07A27/zKcq38AvlsIkZkMeINyPMY54iVmqmd+zCz7APipVelgAi1G6b+m6Df9zxdeA0cMrGvm83zJxOM5ogAqTrqTV46H6BMcoO6B+vzXnUT8DDAoWXKafpAshjZRclWlPfs6MS34U43NvKqDa/EKbOVfEFd3yWos05xLB8NOfKEG9UuFGt7TWXgnCJCt6/BJe7OtIhF/JCvMeEEE6n3S7/Kf6xxgwQZ2oGAynivuN3Are23MyCmp2lbRSxebIfCQaZvZSCgcdbB/HhN28oduBSVaLc34hF2y3lBf7fTZVaKvHnRFOT16APr9UudD59iKbtfUdMT2DUr234Bg4J6uyjHjW1OI3z+lk1BAsj6MZedH0UnGFW0MI0P8tC17/8V+9QRQU+bOA789cmNsDMp6JlwPXeXu1zM5UBtUt8wYfUQwSiJ/1wA7FGOoN/bc8wYf2BcO/bCxQjneUzFOtboBrrnqDNro0lsHkkBSQQU8O1UTDDv7M8lMvKTZhG0Y=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -192,60 +193,140 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: "Gregory Price (Meta)" <gourry@gourry.net>
 
-Add first_node_state() and next_node_state(), so callers can walk any
-node state the way first_memory_node and next_memory_node walk N_MEMORY.
+Use N_MEMORY_COMMON for boot mempolicy calculations and their per-node
+sysfs entries (weighted interleave weights).
 
-Add for_each_node_mask_state(), which iterates a nodemask intersected
-with a node state using the bitmap intersection helpers, without a
-temporary nodemask.
+Restrict the node set mpol_set_nodemask() applies to set_mempolicy()
+and mbind() masks to N_MEMORY_COMMON nodes. Memory hot-remove can leave
+a cpuset with no common node for a moment, and a relative mask cannot
+be folded onto an empty set, so fail with -EINVAL when the set is
+empty.
+
+A tmpfs mpol= nodelist must name only N_MEMORY_COMMON nodes, and an
+interleave policy without a nodelist defaults to them. A relative
+nodelist names positions in the allowed set rather than nodes, so it is
+not checked against them.
+
+This excludes private nodes from ordinary policy nodemasks, just as
+memoryless nodes are excluded today.
 
 Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
 ---
- include/linux/nodemask.h | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ mm/mempolicy.c | 41 +++++++++++++++++++++++++----------------
+ 1 file changed, 25 insertions(+), 16 deletions(-)
 
-diff --git a/include/linux/nodemask.h b/include/linux/nodemask.h
-index 607373bd83ee..90bdcffa42ea 100644
---- a/include/linux/nodemask.h
-+++ b/include/linux/nodemask.h
-@@ -411,6 +411,11 @@ enum node_states {
+diff --git a/mm/mempolicy.c b/mm/mempolicy.c
+index 03974f08d3ae..0bd4a02f4393 100644
+--- a/mm/mempolicy.c
++++ b/mm/mempolicy.c
+@@ -213,10 +213,10 @@ static void reduce_interleave_weights(unsigned int *bw, u8 *new_iw)
+ 	int nid;
  
- extern nodemask_t node_states[NR_NODE_STATES];
+ 	/*
+-	 * N_MEMORY can change while wi_state_lock is held. Remember the
+-	 * nodes contributing to sum_bw so all passes use the same set.
++	 * N_MEMORY_COMMON can change while wi_state_lock is held. Remember
++	 * the nodes contributing to sum_bw so all passes use the same set.
+ 	 */
+-	for_each_node_state(nid, N_MEMORY) {
++	for_each_node_state(nid, N_MEMORY_COMMON) {
+ 		node_set(nid, nodes);
+ 		sum_bw += bw[nid];
+ 	}
+@@ -439,9 +439,15 @@ static int mpol_set_nodemask(struct mempolicy *pol,
+ 	if (!pol || pol->mode == MPOL_LOCAL)
+ 		return 0;
  
-+/* Iterate the nodes in a mask that also belong to the specified state. */
-+#define for_each_node_mask_state(node, mask, state)			\
-+	for_each_and_bit(node, nodes_addr(mask),			\
-+			 nodes_addr(node_states[state]), MAX_NUMNODES)
+-	/* Check N_MEMORY */
++	/* Check N_MEMORY_COMMON */
+ 	nodes_and(nsc->mask1,
+-		  cpuset_current_mems_allowed, node_states[N_MEMORY]);
++		  cpuset_current_mems_allowed, node_states[N_MEMORY_COMMON]);
++	/*
++	 * Memory hot-remove can leave the cpuset with no common node for a
++	 * moment. A relative mask cannot be folded onto an empty set.
++	 */
++	if (nodes_empty(nsc->mask1))
++		return -EINVAL;
+ 
+ 	VM_BUG_ON(!nodes);
+ 
+@@ -2104,7 +2110,7 @@ bool apply_policy_zone(struct mempolicy *policy, enum zone_type zone)
+ 	 * if policy->nodes has movable memory only,
+ 	 * we apply policy when gfp_zone(gfp) = ZONE_MOVABLE only.
+ 	 *
+-	 * policy->nodes is intersect with node_states[N_MEMORY].
++	 * policy->nodes is intersect with node_states[N_MEMORY_COMMON].
+ 	 * so if the following test fails, it implies
+ 	 * policy->nodes has movable memory only.
+ 	 */
+@@ -3398,11 +3404,11 @@ void __init numa_policy_init(void)
+ 
+ 	/*
+ 	 * Set interleaving policy for system init. Interleaving is only
+-	 * enabled across suitably sized nodes (default is >= 16MB), or
+-	 * fall back to the largest node if they're all smaller.
++	 * enabled across suitably sized common memory nodes (default is
++	 * >= 16MB), or fall back to the largest node if they're all smaller.
+ 	 */
+ 	nodes_clear(interleave_nodes);
+-	for_each_node_state(nid, N_MEMORY) {
++	for_each_node_state(nid, N_MEMORY_COMMON) {
+ 		unsigned long total_pages = node_present_pages(nid);
+ 
+ 		/* Preserve the largest node */
+@@ -3474,8 +3480,6 @@ int mpol_parse_str(char *str, struct mempolicy **mpol)
+ 		*nodelist++ = '\0';
+ 		if (nodelist_parse(nodelist, nodes))
+ 			goto out;
+-		if (!nodes_subset(nodes, node_states[N_MEMORY]))
+-			goto out;
+ 	} else
+ 		nodes_clear(nodes);
+ 
+@@ -3506,7 +3510,7 @@ int mpol_parse_str(char *str, struct mempolicy **mpol)
+ 		 * Default to online nodes with memory if no nodelist
+ 		 */
+ 		if (!nodelist)
+-			nodes = node_states[N_MEMORY];
++			nodes = node_states[N_MEMORY_COMMON];
+ 		break;
+ 	case MPOL_LOCAL:
+ 		/*
+@@ -3545,6 +3549,11 @@ int mpol_parse_str(char *str, struct mempolicy **mpol)
+ 			goto out;
+ 	}
+ 
++	/* A relative nodelist names positions in the allowed set, not nodes. */
++	if (nodelist && !(mode_flags & MPOL_F_RELATIVE_NODES) &&
++	    !nodes_subset(nodes, node_states[N_MEMORY_COMMON]))
++		goto out;
 +
- #if MAX_NUMNODES > 1
- static __always_inline int node_state(int node, enum node_states state)
- {
-@@ -435,6 +440,12 @@ static __always_inline int num_node_state(enum node_states state)
- #define for_each_node_state(__node, __state) \
- 	for_each_node_mask((__node), node_states[__state])
+ 	new = mpol_new(mode, mode_flags, &nodes);
+ 	if (IS_ERR(new))
+ 		goto out;
+@@ -3901,6 +3910,9 @@ static int wi_node_notifier(struct notifier_block *nb,
  
-+#define first_node_state(state)	first_node(node_states[state])
-+static __always_inline unsigned int next_node_state(int nid, enum node_states state)
-+{
-+	return next_node(nid, node_states[state]);
-+}
-+
- #define first_online_node	first_node(node_states[N_ONLINE])
- #define first_memory_node	first_node(node_states[N_MEMORY])
- static __always_inline unsigned int next_online_node(int nid)
-@@ -481,6 +492,12 @@ static __always_inline int num_node_state(enum node_states state)
- #define for_each_node_state(node, __state) \
- 	for ( (node) = 0; (node) == 0; (node) = 1)
+ 	switch (action) {
+ 	case NODE_ADDED_FIRST_MEMORY:
++		/* Weighted interleave spans only common memory. */
++		if (!node_state(nid, N_MEMORY_COMMON))
++			break;
+ 		err = sysfs_wi_node_add(nid);
+ 		if (err)
+ 			pr_err("failed to add sysfs for node%d during hotplug: %d\n",
+@@ -3932,10 +3944,7 @@ static int __init add_weighted_interleave_group(struct kobject *mempolicy_kobj)
+ 	if (err)
+ 		goto err_put_kobj;
  
-+#define first_node_state(state)	0
-+static __always_inline unsigned int next_node_state(int nid, enum node_states state)
-+{
-+	return MAX_NUMNODES;
-+}
-+
- #define first_online_node	0
- #define first_memory_node	0
- #define next_online_node(nid)	(MAX_NUMNODES)
+-	for_each_online_node(nid) {
+-		if (!node_state(nid, N_MEMORY))
+-			continue;
+-
++	for_each_node_state(nid, N_MEMORY_COMMON) {
+ 		err = sysfs_wi_node_add(nid);
+ 		if (err) {
+ 			pr_err("failed to add sysfs for node%d during init: %d\n",
 
 -- 
 2.56.1
