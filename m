@@ -1,103 +1,104 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 19406606B422
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 07:06:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 53E6C606B58A
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 07:06:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xkbh/4oF
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IaKHQcwJ
 Received: by kanga.kvack.org (Postfix)
-	id A60DA6B05BB; Fri, 11 Dec 2026 02:05:33 -0500 (EST)
+	id D944B6B05BE; Fri, 11 Dec 2026 02:05:34 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 9EA7D6B05C0; Fri, 11 Dec 2026 02:05:33 -0500 (EST)
+	id D1E0A6B05C3; Fri, 11 Dec 2026 02:05:34 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 8B10C6B05BE; Fri, 11 Dec 2026 02:05:33 -0500 (EST)
+	id BE5CA6B05C5; Fri, 11 Dec 2026 02:05:34 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id B441D6B05DB
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 02:05:31 -0500 (EST)
-Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 09E93A84E7
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 07:05:31 +0000 (UTC)
-X-FDA: 85530816462.23.3424E55
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 6E0CA6B05BE
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 02:05:34 -0500 (EST)
+Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 5A0F31205F6
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 07:05:33 +0000 (UTC)
+X-FDA: 85530816546.24.A9C056E
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf15.hostedemail.com (Postfix) with ESMTP id D3B1AA0007
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 07:05:28 +0000 (UTC)
+	by imf15.hostedemail.com (Postfix) with ESMTP id 41330A0012
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 07:05:31 +0000 (UTC)
 Authentication-Results: imf15.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="Xkbh/4oF";
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=IaKHQcwJ;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
 	spf=pass (imf15.hostedemail.com: domain of devnull+gourry.gourry.net@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=devnull+gourry.gourry.net@kernel.org;
 	arc=pass ("kernel.org:s=arc20260519:i=1")
 ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1796972729;
-	b=4XsaKzA4+RK54d57Gyh5z4zzfbwm5HiRf9vxkhqWFk9wuAPqEonp5m4tpNiMguniByixuv
-	6MCM16vvsagnCMw+PdNth7VQKFssMsGE1LbUxWv2B47GR2/rmennE/QJQgYB+BHHoV7kAN
-	8YneDmWAIBTQaNLrkk2ybz/+Gn/AWjE=
+	t=1796972731;
+	b=X48M3EJWbLrDH6Mmt2QkIpoDMZyVXXx2XMaSW1VxdkHNXVX5u+/n5Cr1b5mi+vxaxmGA5b
+	4wd8Z0jiC11m4rTWhWjycHIx227b+2NcLLs68qc6EfUgrYKGussS+O4K7pgwWh6gMiy2zy
+	j4PcfVkmhwR7va3t+Eln/B9lh6CU+Ko=
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796972729;
+	s=arc-20220608; t=1796972731;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=ee79xbTJKgXU4YvTz1S2LPA9XzilalaBVfFAZEelRfs=;
-	b=poFu/CFqKJQpqcjt4rKGZ8smAYo6FJ1vCsepHxHr0sX97yJFDdTeWgy5/d8ZN9PSjVWt5t
-	IWxJN3VZiuKL5TRRDlZl/uffP2FQXpoZGsbEz/dWAFRXRMtRKCm+hYsSlDa/CyC2RmjyET
-	0CHZ0VIWR1oGl7xkvg8WkykqYhTXWX0=
+	bh=MaSTefAfa9beqMDUzP5ij8033bQJvp2k/KETic08G/A=;
+	b=GsLq7JGQz4j7d0R67KASxizuO1v8X5qYCtg8DXCXm8nr3ffrQgAsWnWtC7A09lG+cY3F3V
+	ajXhtdIRDwAjlXeWP1fezzNJW9pFzFc0weyH49HujZx6xIsYzo69qeTLkkdEMYVGASk5ft
+	D3AYrDkA5me64t+nRF8j5Etelba7d7I=
 ARC-Authentication-Results: i=2;
 	imf15.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="Xkbh/4oF";
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=IaKHQcwJ;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
 	spf=pass (imf15.hostedemail.com: domain of devnull+gourry.gourry.net@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=devnull+gourry.gourry.net@kernel.org;
 	arc=pass ("kernel.org:s=arc20260519:i=1")
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 1D734448B5;
-	Fri, 11 Dec 2026 07:05:28 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 10D6E457D4;
+	Fri, 11 Dec 2026 07:05:31 +0000 (UTC)
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796972728;
-	b=QCRvGERgPc3Tgs22uMQG8VHvx7d0ilOtHuGeM93EPdG1UbNG2MnNttVNVborkqsbwfab
-	 UcjPYgQ2i14hIjkdcA1ecK6VMt1R9zpG2bPHCXpjST23WEsmUgVCAqLfiWXcBEOsAfDhy
-	 qVG0d2hqA17G0gaViS97kXlfYbGuav7HhElOb9pQyCBFh3aAnyrTz4w8Y4EiSYvbLXTuZ
-	 WNHE+l/+HK3tQ6sgEFee87ipSIXuX73xNhLEzyjSm5HAHrl90jjZeM7ZJtZ6QYjZLHi+A
-	 hM4ai/GDQuE9dyj2X8rSvz0T9IpKfUtRPA6vBpTbI9NSJ44MD0ahlJWGp8XyECsV1oA==
+	t=1796972730;
+	b=VLr18+BCLhv9+kchONRwkb81vIvOKArCoDxDlbu//DEmg8W7ft3SzHFYtf0IwdQP+duY
+	 0b9gvparkpLTZ1TWGelCQI6jxcgV7VlqvQAF1FipmfLS9YgsGJIH7PukKn3769UQT5TON
+	 g1B7dUG40QI+MJFe0AlmFa7LxHInSp9e6Oq2yMiBS4VZFc4l/HWPV8S3vgbymWX1jk2v9
+	 H1DYii1bwf4mGrb/lbLcK1u2rHbdY8ZEWQLxrZj6w+9e5z2cuhffC43fQtGxLtaiJYeMN
+	 lPHc7TjFn23cApxZVluwd87Pom8WYaTXWoZmFNYmy2ij12fo/iWMpj9/HmEzeQ90Zyg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796972728;
+	c=relaxed/relaxed; t=1796972730;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ee79xbTJKgXU4YvTz1S2LPA9XzilalaBVfFAZEelRfs=;
-	b=CWlGfnZgn1/wGxRrXGvhMTD4E+mv5xjHvyntgg95NF/SQa7jjsqI/uit7mEQsvv2/8CC
-	 SLQgSiWWCVvF4ueAzVis31uYLIu5XJvafzsbAL0WoWH39XWHB6r03uMKJuO0nd3eAVqqJ
-	 73t9YCOHo/4wk6jlzcBCmYjILaRgKFnAQ9MOoCIPxkh3p+C7LXDVd/Ui0Wyuk5Z1YEVpR
-	 TKytsmzcEv4uobxaY8qDkEXnvSbF28u/Cl1fIuNsAEs8dx/8MSVFIUliEJm8RrWx+tx83
-	 M4TMafmHmEL1HSnNLHtcmNO6mh2U70RRQWkNB5mCsglIuPgANUGCCjH6gUas+TE5HTg==
+	bh=MaSTefAfa9beqMDUzP5ij8033bQJvp2k/KETic08G/A=;
+	b=g97USf1aCZVN29jNTESoiqb/ZYg7TAngt6ecolpxKhGMhu+S3+MC5L+XuMS+pNwPgDN+
+	 l5YBB0+pONVzhzwA3RuOZN57BQfxZXAbGcfpsyVJIkDjRFzn0sPxjcORrLI8bTyl0kP4l
+	 YgQ6s45sGLD0zTy2fdEaUZK8dsTLAmz1gkz6qAFnoN4t8E07AQd+4Gz1JaUWW7jeZV7aU
+	 cF4J/PjP+nvIvxraX/F1xoHcK3RRKJJXRLAl4VH9zDMSgycJWMCmU2fytoMQkoKhUrYPu
+	 wQPNMju9WRJ9bKuZUfUiBCb/EfuJ2TBi9Q6+6LfLD5I3LbRjfU27t510GLpSepwreRg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 12DEF1F00A11;
-	Fri, 11 Dec 2026 07:05:24 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 3DF011F00A2E;
+	Fri, 11 Dec 2026 07:05:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796972728;
-	bh=ee79xbTJKgXU4YvTz1S2LPA9XzilalaBVfFAZEelRfs=;
+	s=k20260515; t=1796972730;
+	bh=MaSTefAfa9beqMDUzP5ij8033bQJvp2k/KETic08G/A=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Xkbh/4oF5tmHDILCIxTYkSELZeJRjbrEX+/2rcg+q5yqpLMpg/X7bfxcwPaWo5KrR
-	 gksOS9QvZQGKvVOKJRF5rqO/fgue9Gm92BKaKgV3VgTl4HwOFLxY+ppA0maI3uPU0c
-	 JGRV7hmP9i4SCLhPFZNjMfe5mFG8G/psDvHv+tsCPkEQpr84MPDxmn8subJv8MApd3
-	 Ay3b3WBDOXdgkaEnjC9b7WIsBTOz2PAZgaofgOzg3UN8s40+/VpRGgGagIkTfI7mK4
-	 nN5kEyl63HjZyFMVoC5QNsuE6XrrNvbM6Biw0+yDnp85u9x+/BWNoeAv4Ng+k6wmjm
-	 JL/Ii+nlU/IaA==
+	b=IaKHQcwJs1L4qHkB/BWzK/DEFSVJ9vf3Cxqx8bSyjUqfohMYl/OVGikM8RKkqdEqX
+	 pBis8JMvpbuTWcl/4HZ56fmxVm1mN4dGd9ADZ8WBBFtGLLhzN6BO9YPGAztpzn1Zxh
+	 Bw5aE6zuArEVCk/beIxWLUIPA24XaBePS6B8pEYgRH5nZ7iStlnOj1rXGYvrsPyrg5
+	 4Qa1SwihCBZ41bTgJrCPJqiN9KteIXxqUKTVA8z84sgya8ARjuCamcbHrhIzsGuRZs
+	 b3iRmdtrhc4d4P3Cf17NmpcID3G0NcZafgCMe+yoKRFIDJBwxAH3mav2cmAtMGJ5gT
+	 yv9PBr7M4EY4g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B3E71525E3;
-	Fri, 11 Dec 2026 07:05:21 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id BE4F6525F7;
+	Fri, 11 Dec 2026 07:05:22 +0000 (UTC)
 From: Gregory Price via B4 Relay <devnull+gourry.gourry.net@kernel.org>
-Date: Fri, 11 Dec 2026 02:04:49 -0500
-Subject: [PATCH v7 03/65] mm: introduce the common-memory node state
+Date: Fri, 11 Dec 2026 02:04:54 -0500
+Subject: [PATCH v7 08/65] mm/migrate: reject move_pages() destinations
+ outside common memory
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-private-numa-nodes-v7-3-1be29f58c80f@gourry.net>
+Message-Id: <20261211-private-numa-nodes-v7-8-1be29f58c80f@gourry.net>
 References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 In-Reply-To: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 To: Yury Norov <yury.norov@gmail.com>, 
@@ -158,11 +159,11 @@ Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org,
  cgroups@vger.kernel.org, nvdimm@lists.linux.dev, 
  linux-kselftest@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972715; l=6041;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972715; l=835;
  i=gourry@gourry.net; s=20261120; h=from:subject:message-id;
- bh=ajsO63VrYOt1/B86M9EiwRSYqxX+EUlgXltSDFFhAuY=;
- b=ovLhdxUamIutXOFpmjhe6ePwgZMkAZh8F1XnXuGWz17IjBoLmmMMjp7H69YEeulQkfb1rbbm6
- vEvvipUTbmOBFTQBPn75kVZ4KJQIjvN77tpDRQgOJF58abAH1ktAtpC
+ bh=E+KRxITMP11YU6aPQJok1XxR1BqgGqBbouN9K44ngIY=;
+ b=tgj1a601qeQpUwvSzADzZWGmN9laDVcTM12gYKb4qmkIalowifpUlUquDeDK7pM5LEF2m+1Hn
+ 7likQ+M7AP8CUOMeJrKiHzm0MsO+5xzpQqJ9bxVeXeWx6VnSfq5Qz8d
 X-Developer-Key: i=gourry@gourry.net; a=ed25519;
  pk=BZWDlx4htkR5KcvGjGtSDfx1tM0E5dlyBR43FEhjWVc=
 X-Endpoint-Received: by B4 Relay for gourry@gourry.net/20261120 with
@@ -176,12 +177,12 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: b7smcwj3tqnc7ogu8y4ryoa6bewuuhdt
-X-Rspamd-Queue-Id: D3B1AA0007
-X-HE-Tag: 1796972728-350150
-X-HE-Meta: U2FsdGVkX18pD71gPTU0T0R/tv3dPKMjXeECd09/F600YkZol9U++Uo7MuMLM2p+duO8xTuDCm5Ij6cEf4u4nq6s3AEfnJMjGQ1Cc1ywCYVQLji23wRg6dgjpPGRQ5svrL9sUAjmxmC+D7WlLb+2Iz3a68vkrpVGiVOgERjrMbFzzi1A9I63mmT7oGsC1UkbtBZFGECyQyDxWIru52C+p7LorWMTjJbTh9pGHuobOIsLVeFSx1Kj92YaGCxvL2c4XfknnQ4XeIojzsf9Fs3roFEAwxGo+rtrMdTbJYXSLrFOrY3ju0yBX35R46k7MQCDo5JzdsfGxUVdzbwmXw+GQrnMiWG6yumJQmytWaRfLLMSigRMsqyVohpZSKwePE2CuFWzSg3UpI6RprGE+zY03AOiMIe9gfzkNzdECSk3s9eG8kEOLBHk686El07DGMU/W+8QNrLZZpyyT3xyLku/UN4b06GLNN7W4M+6eCey8Gw6gU5QKHZAp3ZcsM84eyfrv+qKcnOdWV75N1NCtx6KEifGA1HCRF+d6j9bIyENRskhFkKtYuPXBF8qqymTuhf1GtAlB8lpl5/8CBrC3qsY4/nvaIbo2l8T77F7GmNR5ivMjFoQm09y5hVmCnqJcCLt5FuA5SF3FhQigPkj4Vsp+WLdt25iqx11YOQHo0xovBunYhRwA8Fmo69k8h1Am/ynVih9NBI+vGNCGVT7nuTRy8M0nQzETj9JXhe336Y8BwNkBWOUFw+oy1bgSd3/BLLo+bhqG11r63kjv5PZ1en4LDyyifSn7lJ5Qqh3U9lePOwglhZs4UPRmt02SwyNhZA4qptve8PYHhQKgzRo65oib2IUFu+naQUgaR2/yV8xx7bzHkTFX6SxAJnUnoGQfZTOzX+2GJ4o1TsZRvmxLD0QNq6ZWwy1a7V9jsUY5D476bzuYYPmAtzHLwolu/Ga6jq39+zAzqTdfmmt92BQHdg
- 8/mHIpXB
- AArp+ewDh36NtHNu1PeWbz5nb/xVCxoNbBeSpzgnuwPhainlewvuKaeT289wE1uOPyyq/PtL4BQpZs/VVMSy2BJ9zZM0x/02dWpcmPCGOk8ObKkG9a/HA7JeXLS/ZOlbMWZOLDm4Q8ZTn0J1Je4GdNIGb8DG8G3Z4Apxbd/dCalP4zyMijawduU2GPQrQiyDwf8md7nfIXuQM/Xi824+nvQz8JamplPG6Sur2fKl2KjxaaCmwXq2CjvOsiaMGpYGxEbw+udDk+FG5qQCd7c+OxyIfsWuGRF1UZkC0r0ogQ52qMMnk97cSncxgDKe1XytKcflv3dhJMhVAeifyyuXWmvibKq1aYK2IiOd+ARmYpFVW7+ZftHdBeq1OPKV+wvoFVK4QvZH89FuFbH5gtYcBDm5i0/7oynaxkvd/Xoh3HxafdcxWfC8z1uA5DMCguHfTT+WfqiQ+wiWbQTGF+q7YL6WTOfkmMPvFiw9LME/PBA7tsBwaCKG0AiSChu9H91QLrLP42+FVmPLZ1jz4OTSWvkUMD837jmIvHL2Mu6QomKE1w1PikU3eRT0CjA770fx6f4+iXDQXeXXdG9sAWyVRIFXlSx2lagmU+iNw9IRlkVuR8F9GApTcBZytRjejWN4v2V/3GQzWeaSDQQsmXV47hzo5Q6kM+Ial2e5mOngfRa2TTlKwLlEJqkcRjaAKlSrW47IdEmwa3d5ywAYdZstVTs+QIARSTwXUT0yKFzj97IOifvbj0pkVQNNNRGMx4eEB/7GN/V8dg3SVP8WRB5/3rham/gcNJTHD4zEPktvDB1ePEmWErFQ+vqzU9hFhev5K8iaKfftE9+mjsq4=
+X-Stat-Signature: nkfkio1r4hc517dewbdm8yunkbys43n5
+X-Rspamd-Queue-Id: 41330A0012
+X-HE-Tag: 1796972731-619277
+X-HE-Meta: U2FsdGVkX1/aLpYOtd90cXs85XB3L6lvEUHe8W9FaAS6X7zR75mmhpULEX0AbHDkJAVF+/gTbWu1Z/lu/w+gitknlOQjGT3AVMUl07ahy5jF58RN2kZzdYIHFDHV9erT9Hhsxb69NPKBxhgB30pkume5W4NqURnisQtlsCxuza4eu8Vc5Y1rQ4tAx8c6uT4PnFugQacj0xSZS+JCj6GwuhrFCV7HROcAg+AWYITyWXIi77wU27NtcCPaR/3kphcICSbp6Hl6SDUvaGyS8BeqqA0QbADXI1BBzV1JpNrQlF+y9JcVAtuI404xxjDCY2y+62QwOSm2zFWAhLUbNoVHnb3CzxrY186W9zwMuJU7AyKbT1zMr6XTnco2oBDOxbkhX8+Jq+F45VIIZEtqhwvWt7TZSP3pDI/DUzL02hGnNHwmLnZT1OSlrk6wP9kmZ1vuiGXP3zSAh5RAJ6aO8klz2Qv8vn2Sb252cAjT/5xh6lga667v4m2LkfvYVmOcSdmB0j88Dirmkr8vsYrtAVIs2hoZOogKNrJ3yp+n6uNCwJQ1cRuk3D1j4NerkbhoqL0f1Tqy9pEgJw0VhO4H9kAjaTuxVmROZvT8cTYOj9Ka7JL2bKMcJps92fonPFzFAXlZOVaUrkn3nxGYzbvBRKaSLLA36n+oANDl007fS0BSB2phrOtYeLUwaQbnOcD4n08pq+wA1p0m2RvV9VGMeImm9w6hfNmvO5boWzFUBm99dLVVTt0rokEvfUc+VgYp8pdEnVoGdTaV5o2K8vn2kzmGpMz5V0uaJ7YJxi7//VVfq/2VK4UDa3crWJMaqlqDi6Wy5RAeftWNgspsmPVe+a1XaFlcWMN8ZZoSEgPAsejs33k+fQ+lBz+SDD6/+V44HroHlgwBm/WnOKM5+1PCZq6oa8iAzOKyhcvUTDmfZLbaSRs1KqkNkkusAxxS/afbCY7KTyW9LnYLUqk0vkM/LUT
+ /HdMhI6O
+ nsCczbvWLeECixcqwmsGNVjuOGEF2c0jLX8/sFg1GiInlEbhR1LjXtZwi3YxO5LHsxEVAioAr4UxenvRcWRIMWHIv+DXI5cTAzMByDyv3bOj84Q0FPNbJsYKHsFXPg09wsE5LfdYYR3eiExus48nWzgdwDzIUjinlqOXGUwBSmAR7QeCvM92f4BtcjDkebdlxdYrWOUK3CvSuLrrggwNgPwXGPwWNT5s3Kmtp8/5eq7nLfmCQh2x1GsxnitruBSbgBNB+yXGR1oyQl75eLJqxuIN64BMjQg3v8EncBs9JBOC/WxL7B+nNFWEK+6DNhvXHhJ4CJ3lpqbC7NnUA6G7AOQcy8xfwLHEfwgSlt2sB+1F3/IXqU+oUNZ0iQKhjqGGOf/szhHpnNblAQnqrQd7TtH2Cg2Z61I9dqj8YZ3r++NMPDBSvMHVtyv9cN66pbt1vxELowCqqb/lok6gQOBCNHr+dUy0Kmr22TTUlSi1lqPW7Foo91Lien59LZJ1Ul8G+h1Ck22FBzdiZUbcZuSfWc0AzMod5XpBA4BQaBixDwU2tawQdZRG2KDjkpiSr1sCh2IFScByd7iOrsasYeSCdJw4WtqC9uzyEGQCcWXMX8lo7ihx8tVC+1oI6OS8EuGpHyR3AYNfobAsZpf7dTn8QT3E/PA5lEgW5nU0n3OwXV/is1g9ussXLdKyT+T/41NWJunbf0Dr8mJHDg+KxGQ05uKRlm8Z277mI3tjZtTpMd1nRs+neROH4VnRFE+eV/I0wlSirRoLt7SHygnGP34N2dmmiyalS5clWW04gVYjMwvsCn4WERRssqWA4Z7SLqmINTXlQ
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -192,157 +193,30 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: "Gregory Price (Meta)" <gourry@gourry.net>
 
-N_MEMORY is overloaded with two meanings:
-  1) a node has memory.
-  2) a node's memory is reachable via ordinary allocation or
-     an arbitrary MM service may use that memory.
+move_pages(2) places user memory on a node the caller picks. As with
+memory policies, the destination should be general purpose memory.
 
-Allow N_MEMORY to mean #1, and introduce N_MEMORY_COMMON to mean #2.
-
-N_MEMORY_COMMON nodes contain "common memory" capable of being managed
-arbitrarily by the kernel MM based solely on zone membership. Following
-commits convert relevant N_MEMORY users to N_MEMORY_COMMON.
-
-Expose the state via `has_common_memory` so userspace can identify
-the memory available to ordinary allocations and common MM services.
-
-Add has_memory to the docs while we're here.
+Reject a destination outside N_MEMORY_COMMON with -ENODEV, exactly
+the same as a node without memory is rejected today.
 
 Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
 ---
- Documentation/ABI/stable/sysfs-devices-node | 17 +++++++++++++++++
- Documentation/mm/physical_memory.rst        |  8 +++++++-
- drivers/base/node.c                         |  2 ++
- include/linux/nodemask.h                    |  9 ++++++++-
- mm/page_alloc.c                             |  3 +++
- 5 files changed, 37 insertions(+), 2 deletions(-)
+ mm/migrate.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/Documentation/ABI/stable/sysfs-devices-node b/Documentation/ABI/stable/sysfs-devices-node
-index 2d0e023f22a7..0a2cf3088233 100644
---- a/Documentation/ABI/stable/sysfs-devices-node
-+++ b/Documentation/ABI/stable/sysfs-devices-node
-@@ -10,6 +10,15 @@ Contact:	Linux Memory Management list <linux-mm@kvack.org>
- Description:
- 		Nodes that are online.
+diff --git a/mm/migrate.c b/mm/migrate.c
+index d033f149d696..ed628f3dcd61 100644
+--- a/mm/migrate.c
++++ b/mm/migrate.c
+@@ -2477,7 +2477,7 @@ static int do_pages_move(struct mm_struct *mm, nodemask_t task_nodes,
+ 		err = -ENODEV;
+ 		if (node < 0 || node >= MAX_NUMNODES)
+ 			goto out_flush;
+-		if (!node_state(node, N_MEMORY))
++		if (!node_state(node, N_MEMORY_COMMON))
+ 			goto out_flush;
  
-+What:		/sys/devices/system/node/has_memory
-+Date:		December 2012
-+Contact:	Linux Memory Management list <linux-mm@kvack.org>
-+Description:
-+		Nodes that have memory.
-+
-+		This memory may or may not be reachable via standard
-+		allocations, see has_common_memory for details.
-+
- What:		/sys/devices/system/node/has_normal_memory
- Date:		October 2002
- Contact:	Linux Memory Management list <linux-mm@kvack.org>
-@@ -29,6 +38,14 @@ Description:
- 		Nodes that have regular or high memory.
- 		Depends on CONFIG_HIGHMEM.
- 
-+What:		/sys/devices/system/node/has_common_memory
-+Date:		November 2026
-+Contact:	Linux Memory Management list <linux-mm@kvack.org>
-+Description:
-+		Nodes whose memory ordinary allocations may use without
-+		requesting the node explicitly, and that kernel memory
-+		management services manage.
-+
- What:		/sys/devices/system/node/nodeX
- Date:		October 2002
- Contact:	Linux Memory Management list <linux-mm@kvack.org>
-diff --git a/Documentation/mm/physical_memory.rst b/Documentation/mm/physical_memory.rst
-index 2e67e8b23a99..86a7d6080535 100644
---- a/Documentation/mm/physical_memory.rst
-+++ b/Documentation/mm/physical_memory.rst
-@@ -168,7 +168,12 @@ nodes with particular properties as defined by ``enum node_states``:
-   The node has regular or high memory. When ``CONFIG_HIGHMEM`` is disabled
-   aliased to ``N_NORMAL_MEMORY``.
- ``N_MEMORY``
--  The node has memory(regular, high, movable)
-+  The node has online memory (regular, high, movable).  This is a topology and
-+  accounting state. Presence in this mask does not mean ordinary allocations
-+  can use the node's memory. See ``N_MEMORY_COMMON``.
-+``N_MEMORY_COMMON``
-+  Ordinary allocations and memory management services may use the node's
-+  memory.
- ``N_CPU``
-   The node has one or more CPUs
- ``N_GENERIC_INITIATOR``
-@@ -184,6 +189,7 @@ For example, for node 2 with normal memory and CPUs, bit 2 will be set in ::
-   node_states[N_NORMAL_MEMORY]
-   node_states[N_HIGH_MEMORY]
-   node_states[N_MEMORY]
-+  node_states[N_MEMORY_COMMON]
-   node_states[N_CPU]
- 
- For various operations possible with nodemasks please refer to
-diff --git a/drivers/base/node.c b/drivers/base/node.c
-index dcdc8626627a..cc6696d1390f 100644
---- a/drivers/base/node.c
-+++ b/drivers/base/node.c
-@@ -965,6 +965,7 @@ static struct node_attr node_state_attr[] = {
- 	[N_HIGH_MEMORY] = _NODE_ATTR(has_high_memory, N_HIGH_MEMORY),
- #endif
- 	[N_MEMORY] = _NODE_ATTR(has_memory, N_MEMORY),
-+	[N_MEMORY_COMMON] = _NODE_ATTR(has_common_memory, N_MEMORY_COMMON),
- 	[N_CPU] = _NODE_ATTR(has_cpu, N_CPU),
- 	[N_GENERIC_INITIATOR] = _NODE_ATTR(has_generic_initiator,
- 					   N_GENERIC_INITIATOR),
-@@ -978,6 +979,7 @@ static struct attribute *node_state_attrs[] = {
- 	&node_state_attr[N_HIGH_MEMORY].attr.attr,
- #endif
- 	&node_state_attr[N_MEMORY].attr.attr,
-+	&node_state_attr[N_MEMORY_COMMON].attr.attr,
- 	&node_state_attr[N_CPU].attr.attr,
- 	&node_state_attr[N_GENERIC_INITIATOR].attr.attr,
- 	NULL
-diff --git a/include/linux/nodemask.h b/include/linux/nodemask.h
-index 90bdcffa42ea..c3b984105bd1 100644
---- a/include/linux/nodemask.h
-+++ b/include/linux/nodemask.h
-@@ -398,7 +398,14 @@ enum node_states {
- #else
- 	N_HIGH_MEMORY = N_NORMAL_MEMORY,
- #endif
--	N_MEMORY,		/* The node has memory(regular, high, movable) */
-+	/*
-+	 * N_MEMORY indicates online memory exists on the node - it is used
-+	 * to manage per-node meta-data and topology decisions.
-+	 * N_MEMORY_COMMON indicates whether the node can satisfy arbitrary
-+	 * allocations and whether a service should manage that node's folios.
-+	 */
-+	N_MEMORY,		/* the node has memory */
-+	N_MEMORY_COMMON,	/* common pool (fallback zonelist) */
- 	N_CPU,		/* The node has one or more cpus */
- 	N_GENERIC_INITIATOR,	/* The node has one or more Generic Initiators */
- 	NR_NODE_STATES
-diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index 88d507f93b1a..ddb04b72a160 100644
---- a/mm/page_alloc.c
-+++ b/mm/page_alloc.c
-@@ -203,6 +203,7 @@ nodemask_t node_states[NR_NODE_STATES] __read_mostly = {
- 	[N_HIGH_MEMORY] = { { [0] = 1UL } },
- #endif
- 	[N_MEMORY] = { { [0] = 1UL } },
-+	[N_MEMORY_COMMON] = { { [0] = 1UL } },
- 	[N_CPU] = { { [0] = 1UL } },
- #endif	/* NUMA */
- };
-@@ -211,10 +212,12 @@ EXPORT_SYMBOL(node_states);
- void __meminit node_set_memory_state(int nid)
- {
- 	node_set_state(nid, N_MEMORY);
-+	node_set_state(nid, N_MEMORY_COMMON);
- }
- 
- void __meminit node_clear_memory_state(int nid)
- {
-+	node_clear_state(nid, N_MEMORY_COMMON);
- 	node_clear_state(nid, N_MEMORY);
- }
- 
+ 		err = -EACCES;
 
 -- 
 2.56.1
