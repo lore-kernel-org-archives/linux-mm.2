@@ -1,103 +1,94 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id AE47A606A31D
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 17:42:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 86499606A31D
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 17:42:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HL+b/lYf
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DS17dogS
 Received: by kanga.kvack.org (Postfix)
-	id 405A86B05B5; Fri, 11 Dec 2026 12:42:23 -0500 (EST)
+	id 58C7D6B05B6; Fri, 11 Dec 2026 12:42:30 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 3DCAF6B05B6; Fri, 11 Dec 2026 12:42:23 -0500 (EST)
+	id 53D666B05B7; Fri, 11 Dec 2026 12:42:30 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 31B3E6B05B7; Fri, 11 Dec 2026 12:42:23 -0500 (EST)
+	id 47A126B05B8; Fri, 11 Dec 2026 12:42:30 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id B79116B05B5
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 12:42:22 -0500 (EST)
-Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id C5351120AAB
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 17:42:17 +0000 (UTC)
-X-FDA: 85532421114.25.AF263B2
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf13.hostedemail.com (Postfix) with ESMTP id 0A94E20007
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 17:42:15 +0000 (UTC)
-Authentication-Results: imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="HL+b/lYf";
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf13.hostedemail.com: domain of vbabka@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=vbabka@kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id 28F276B05B6
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 12:42:30 -0500 (EST)
+Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id B0056120B0C
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 17:42:29 +0000 (UTC)
+X-FDA: 85532421618.27.19C77B7
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf05.hostedemail.com (Postfix) with ESMTP id 19592100008
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 17:42:27 +0000 (UTC)
+Authentication-Results: imf05.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=DS17dogS;
+	spf=pass (imf05.hostedemail.com: domain of harry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=harry@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797010936;
-	b=CY31wce2pCPjiCyQgB2OkrRc7VW7ZI2tlbwlDJbOok0j/bt31+YTcO+YhkIizCVrMgDoV5
-	LhXFOpYtiJSUyyhnoZY8mKepKyPqQ02qHhpye9dNPkJb8i+0I1ffetIbxujfzG/YABxB9y
-	mY32snVhNR0snV9DCXdj+Ff6G9/P7gg=
+	t=1797010948;
+	b=vkQiAfxv0Zj8dNf9ymMLoGS0NC+pYpUuMJ6e6I89vYh3G+kUaZS4rTzGqj6SwZkbuJV7/c
+	8cEGuINdwF0SAuOaMZiAwKt6ZOKHPlWi3PbZ0abryzjgdgZkBeg75WrgteBihYCDUZh/ge
+	seHk2OcvVi9ihwRMQWydC/jDAMGtzVU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797010936;
+	s=arc-20220608; t=1797010948;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=g9XS8U+bVQ4z08jbTDmYB2qM8Qpk5ARQHBsx0iGlcXg=;
-	b=ueV3V8ISpxCS+YadGoqeT+UzbXvCTYL8b0Jh8jNBlRjLOIvlTjmG7mWw10nMIVeIDwYCl1
-	ZTFFcoKSKk4QnI6NqzllBDnQfNjhduqlvfEFC9xuC6Sbd2gqxY83DEscxFliMqRhRLjo7h
-	yTm5f8IGAEV9jSpElGpYndhFi+8VMIk=
+	bh=A1AvzgvoPIL31cHNtwlTQ6GvdITIi4nYGcMtwp9BOKQ=;
+	b=mYNHNHoF5YAq72EUt5eiQKJYdNovlXlefN5aKjR9tl5PltgK/Psv6YejdoEEtQeYdACiAU
+	pjsN7EvzNvfK4g7XgBv4m8XEjbHs/Q2Z1cBadLRHvzaRmDwEBQPoiLK9cNfy34N7jXQPUT
+	NNTPT68UdqpLcmjZw3YVTEZVFzGs4gA=
 ARC-Authentication-Results: i=1;
-	imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="HL+b/lYf";
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf13.hostedemail.com: domain of vbabka@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=vbabka@kernel.org
+	imf05.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=DS17dogS;
+	spf=pass (imf05.hostedemail.com: domain of harry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=harry@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id BCF4B618E2;
-	Fri, 11 Dec 2026 17:42:14 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 855A81F01564;
-	Fri, 11 Dec 2026 17:42:10 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 6C32941381;
+	Fri, 11 Dec 2026 17:42:27 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D36451F01563;
+	Fri, 11 Dec 2026 17:42:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797010934;
-	bh=g9XS8U+bVQ4z08jbTDmYB2qM8Qpk5ARQHBsx0iGlcXg=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=HL+b/lYfcKppilVLmnEkz29PQJDZg6I4NQDU98gmxGrPGLu8vv4rRe16ebQfDUoQR
-	 NEC9ymRuOyMdI9EfPgBv5xoPbbVF5GKG3sW1ttaBkzY42L5Dc5rJOViKQPuHoWUbrz
-	 DHrM8sbJj4ux5fST5uL41O4d5UB7UiD+4rAJWFjD8kNu2SEfMiwsOmPbCRxi/LEvBF
-	 6TGgRJsRBbLzaTNc9VyLfzwZN9g+pwMgs319uvNU2WOhYa4VAptKJ389DD732yoLGL
-	 nG2SWYRcj1jKTnwO2bx8KTycZfabB7GR8rgAB1zU/h62CGWh0Nj4r2mkOKIndORlQa
-	 x983GVc8z6XVg==
-From: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
-Date: Fri, 11 Dec 2026 18:42:02 +0100
-Subject: [PATCH 1/2] mm/page_alloc: uncharge non-compound pages before put
+	s=k20260515; t=1797010947;
+	bh=A1AvzgvoPIL31cHNtwlTQ6GvdITIi4nYGcMtwp9BOKQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=DS17dogSd34XXXcuff/Gt+tui1ubOMj7qBBNSb3v+yYyJeQ1hgrNCuy+RpaRZ8ZoT
+	 ApJSMOiduibK4ygGgSE5Bm8QSOP5t0PArrzcYVhTbIF+vainmAvfyo+6p77FuB0ZAi
+	 Xb7KBoYuOF3NBcofacpw+SLosJeh4t9zxFrA4542kTEDX0pblY6NWEC7UXV5vVTGeW
+	 wAU6DIsUwStQfYWp5Wj1YvBZs7aC7uG7jrHlokW39O9dHGqsdaRZW2LIxqtzO7ynee
+	 ev6fKWfh76Qo/+YfNCS315T4JPbLuX/pbX/hetQofVVRye0BISPYqA5ZVKV7D+rUOr
+	 Q0v2aHGNpEsiA==
+Date: Fri, 11 Dec 2026 17:42:25 +0000
+From: Harry Yoo <harry@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: kernel-team@meta.com, Sang-Heon Jeon <ekffu200098@gmail.com>, 
+	Vlastimil Babka <vbabka@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
+	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
+	David Rientjes <rientjes@google.com>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Michal Hocko <mhocko@suse.com>, Danilo Krummrich <dakr@kernel.org>, linux-mm@kvack.org
+Subject: Re: [PATCH v2] mm/slub: copy only the requested size in kvrealloc()
+Message-ID: <axwywTIDfWqBZ7cy@thinkstation>
+References: <20261211-krealloc-fix-v2-1-5529228a262c@kernel.org>
+ <sashiko-outbox-264122@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-pgalloc-ai-hotfixes-pt2-v1-1-37c5a6be380c@kernel.org>
-References: <20261211-pgalloc-ai-hotfixes-pt2-v1-0-37c5a6be380c@kernel.org>
-In-Reply-To: <20261211-pgalloc-ai-hotfixes-pt2-v1-0-37c5a6be380c@kernel.org>
-To: Johannes Weiner <hannes@cmpxchg.org>, Harry Yoo <harry@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, 
- "Matthew Wilcox (Oracle)" <willy@infradead.org>, 
- David Hildenbrand <david@kernel.org>, Oscar Salvador <osalvador@suse.de>, 
- Wu Fengguang <fengguang.wu@intel.com>, 
- Haicheng Li <haicheng.li@linux.intel.com>, 
- Andi Kleen <andi.kleen@intel.com>, 
- Christoph Lameter <cl@linux-foundation.org>
-Cc: Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
- Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, 
- linux-mm@kvack.org, Lorenzo Stoakes <ljs@kernel.org>, 
- "Liam R. Howlett" <liam@infradead.org>, linux-cxl@vger.kernel.org, 
- "Vlastimil Babka (SUSE)" <vbabka@kernel.org>, 
- Chris Mason <mason@kernel.org>, stable@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Rspamd-Server: rspam04
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-264122@kernel.org>
+X-Stat-Signature: ucz38s1eyr5zzr8o8569qapa8jiihkpu
 X-Rspam-User:
-X-Rspamd-Queue-Id: 0A94E20007
-X-Stat-Signature: 9zyxg8bntowa3s9fgiun7x7f8zedxts9
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797010935-594151
-X-HE-Meta: U2FsdGVkX1+eMlIhjDAbmL02VmbhJ2b2v5Wm+mgxIjFhXPZs5daUXaKqLqQoi+N8wCjwIW3hnSE1fAS/5+vB9H2cr1bqmD7Fg6NDLF51eOR0fh+uonNCNplCgDgox9EWbMZRhDhK6G0OHMm7O7wfP985GMQNyiunuoFp3bN+C8Kh574xY8lP6+J0wUlfHQleKPCUd5sEjDNAM1y9Yc/O2o/mkzU8Tm+JOx8aYgSMKIpHLlrMcB50bZvWFFLloHQ3FskP2jUNzlRDfnV5nf7h1gkDgjDTl+9s8CKnnprwPsO+Tt5sVwcJtXxu5cgwBA0THL46n8u1Q8nIGW3+gGz9uCBbF/+jBdVKgyIf6hZej8nTL3LdAmCn0t4bqVysTNwrlAvhtM//CMrcvvoqfNqDkCzwwXsnradsC1/pGnazWJz5ZHw0iT5+lv5amZG4fjd7qJuvnwPOy9alJD/TYOhxArjteVQjYMFjINw4ZUjAaYYEOCNnzP3vgszJATGsXF74XOkJjx8p08/kLfdbnIJwbueje3qgd8lQewlpJDKKhvS8fcOkhjrc5ywJU0WcezNsrR5WwLO0dPTa5k8qUzN69Kc2gNlxpjXWAt9Ck13JS+/HVXBubeRqmE0q1qx36VvSpLDGRLTmfyfTQWEiYOpFnObcPp3v97lqoAgiyUUsCDQaBF+9CZIdhBqzAOc4Zy7zoc6VmM83YPmQ3lGAO9m4fwiJXV00b2jOHn8IXvYgqcFzZtB9DNTYHnZ4F+DkzH97MqEWzfaZjUyoXo/kKybcB4RrMwNotOVhcoqhanYi8V+bFyxE8go6X/1uE5N4lpjecuPvLlrVRxs7JRAmC64PI4X88q25SrHN27v32SY5BhzBmgjZQAVdsGJDk53BmnKTMT3ONq+Lky8ckoCwVX+AxCFIK14OjokutIZonzXxZwz4Rj9vJBCep4DzQzAvfptC8eHB7Vdo/6VBaXDaJl6
- N/nTowIi
- 4TqfsUzdcH0YRzqyEFjBKtwFMbnA1A6qRE4fQGr/jTTOuVM31f0NFdEYGRyJrg26mSKVcE5fJlg6BS4LmVJCQaYrSPns/lcfM8HViwhhsfAO2wWmDHx9g4a7L8iTltLSJg25y9Olb/rf6pMD2/iXAy6FM5s5cMn+4xnEJQl99k6IkdEw5M7WXQ8V+LFDPkiAK2o0JAL4tmNV/023btQxQPT5F0kTvbH8odcXDGRYw/+OPXKhSFg41JFgv3vD+bnqaDXlRpJFodWQvIq7hly5dt5TogPtUG69ppUBlIF2pzxlglnIQ0eK1H/z91TIkQmPhlAP+g7xlozRtTDZVL/QvSTUexxvntvmX+blBYB8xtYeF/86MK/PXOy6oFSkDopBVOL+QxxYJbMjpw69upFwMhk2G1Gu7AbmUB2Kczom5HH0Dg65dwZAOoagIpQJYs8dyDOMqDbOdcy4bnLeW6E95KTjG3MbP1hvti5YTwOXL5oZWO0QDrApIyjBejUXH09lOoIIjhZSq7UPoQjI=
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 19592100008
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1797010947-414654
+X-HE-Meta: U2FsdGVkX1/jALUhQDLUirRjkCFsCEJEvyA+PadAOCAo8qr1rYNUyORtaoI8McdzpqxVTVmQQSE0QostkSTrwTLjgM2LeI0V693V+5A5hzkKNoo6T+RvJP6glhsSJh+fHn/MZ+sacpBY9q577Z/3lmjX75qu9fNpEa/iwfPbpJLLqBqofKvtD8PJZdulXaeJkmeAyUqlfWTwX7enx0cgwzQ9GsUtffIldwzjdcljQkuKgCV1tp1emY4cgKdsS+qhAYhgmClMsotI5VQ/M4LwJ5r2INiRZVMhffoSmQxyk9BjerDwMwqGiW/hi/YXY808hvkX/2hPQ3g7vWMvgZRUygDo8HaUnJQxrUUh3KmPV1hWsredXFPcxSV96tt2tS/Q6A9wkx4u9riMkiyQ57Ebe1aHXtECwiVi/AUecyhO7W/xJIyxqSZ9rkFJ/RHpGzVSEst9nIT4Aw1CXjZDIohScY7GG8Q5SdsMQaedOFgO7ygyc/5lZ+rKafff84UurwwYVF4oKREi6vQlrSZlM3h7rT30gc3G0n6oWBo2uTqjPltJrhljpVVeED8M+uvNzdlBGXJIyG9IWpIKiNkhfuMP2LdsZstrslCRadTSnOCXTQrJ0a4EZg2BsRXwc26R1YeiTw2+c///XEXdkL91WtW4wNj/XBQmpLVAYNXctbBW6ULEiv2dpOWEurooMu6H4jC569NJ2LZI+FCWGHvrSZaChY0FjtjyAcrJV4Yh0ttL4iJj3mavWEvBujc0QyflxVABND28XpfgymFUYxG/IJ4ODsTa/uY1gfTQvIxgHtYpLItF/PJ9wBK0ZnZxAhjWgbEeMjASaLREmansLPGur4cSzCo4k9zuZfFeqMZjInUo8mm2nqlGSFq3Sk8ApD7b4ln12rMLsEmXWSiOrhH8V0MRPdyxlDYPoI/Ey/dioAJRFEWkZua+msZs/OBylZfRImFsjkc+bCOVS1YWWP1MAtt
+ Z5SJkPK8
+ zNCu/xTp7qPgiLcDpZHHoq9FxDeZ0Zr13cJxY6zbMjoF7IgL2p2X5QwQitymt4/bf0Y5XCuNbBBXaIW8ta8gryKdB1vWnJ6vwr+xnnoK5pRKOnKCYMSstIWWE2JHFVfPT92TAJFxEePAgybUnZEwSyRpW1vn6lflDwJLC77rskpJdJwxiTKsKMR/mABSk+E0Ik+pdiV0RrXt6iH1gGlEJtB69QrLZmo4bCULmifJ2juKEpU5DmJ15mgkuBF00e5JU7UaxSF+HHU7kzpIpnUjt8ItyymbcEGH9e9UNioY9VWAg3GZLpKUXCVyuSZ4TcgGVqD3vGyFmFormIpr0WTQD2CrzE4opRVf3PvrWpUuSJ81Hvv/vZja8Rb3S0dIC61Lgg9bKHJm4Is7OF0yriSDzAKN6mhnTmFm1euK6QrzH9+yI/TDv4jk7gEBLyDSAVjzwh1xRm6cw5fI9NxL2u+TLVPmEpgit2/Jy4Kh3oyx47JAJBiqwxzUKrDMSidGTCRUr7NJ+SU8H5LiGbitwrxGs4mNMYg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -106,60 +97,84 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Chris Mason <mason@kernel.org>
+On Fri, Dec 11, 2026 at 05:28:14PM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] mm: kvrealloc_node_align_noprof() drops kasan_check_byte() on
+>   fallback path
+> --
+> 
+> commit 2a320e25555f1a5a94d9c8f6e4c6ad16b610d9a8
+> Author: Sang-Heon Jeon <ekffu200098@gmail.com>
+> 
+> mm/slub: copy only the requested size in kvrealloc()
+> 
+> This commit changes kvrealloc_node_align_noprof() to determine the old
+> allocation size with page_size() or get_orig_size() instead of ksize()
+> when falling back to __kvmalloc_node_noprof(), so only the originally
+> requested bytes are copied.
+> 
+> > diff --git a/mm/slub.c b/mm/slub.c
+> > index d4a5985e8356d..e27a3f00a2951 100644
+> > --- a/mm/slub.c
+> > +++ b/mm/slub.c
+> > @@ -7249,10 +7249,19 @@ void *kvrealloc_node_align_noprof(const void *p, DECL_TOKEN_PARAMS(size, token),
+> >  		if (!n)
+> >  			return NULL;
+> >  
+> > -		if (p) {
+> > +		if (!ZERO_OR_NULL_PTR(p)) {
+> > +			struct page *page = virt_to_page(p);
+> > +			struct slab *slab = virt_to_slab(p);
+> > +			size_t old_size;
+> > +
+> > +			if (!slab)
+> > +				old_size = page_size(page);
+> > +			else
+> > +				old_size = get_orig_size(slab->slab_cache, (void *)p);
+> > +
+> >  			/* We already know that `p` is not a vmalloc address. */
+> >  			kasan_disable_current();
+> > -			memcpy(n, kasan_reset_tag(p), min(size, ksize(p)));
+> > +			memcpy(n, kasan_reset_tag(p), min(size, old_size));
+> >  			kasan_enable_current();
+> >  
+> >  			kfree(p);
+> 
+> [Severity: Low]
+> Does replacing ksize(p) here drop the kasan_check_byte(p) guard on the
+> fallback path?
 
-__free_pages() leaks the memcg charge for all but the first page of a
-non-compound high-order page if it doesn't drop the last reference.
+Yes.
 
-A __GFP_ACCOUNT allocation charges 1 << order pages but sets memcg_data on
-the first page only. If a speculative reference makes put_page_testzero()
-fail, ___free_pages() frees the remaining pages without uncharging them,
-and the last put uncharges the first page as an order-0 page:
+> When CONFIG_KASAN is enabled and a freed or invalid pointer p is passed to
+> kvrealloc(), __do_krealloc() fails kasan_check_byte(p) and returns NULL.
 
-    __free_pages(page, order)          speculative reference
-    =========================          =====================
-                                       folio_try_get()
-    ___free_pages()
-      put_page_testzero()  /* false */
-      __free_frozen_pages(page + (1 << order), order)
-        __free_pages_prepare()
-          PageMemcgKmem()  /* false */
-                                       folio_put()
-                                         __folio_put()
-                                           mem_cgroup_uncharge()
-                                             uncharge_folio()
-                                               nr_pages = 1
-                                               memcg_data = 0
+Yes, krealloc does this and kvrealloc doesn't.
 
-The fix used here is to uncharge the whole allocation in ___free_pages()
-before dropping the reference.
+> kvrealloc_node_align_noprof() treats that NULL as an allocation failure
+> and falls through to __kvmalloc_node_noprof().
 
-Fixes: e320d3012d25 ("mm/page_alloc.c: fix freeing non-compound pages")
-Cc: <stable@vger.kernel.org>
-Signed-off-by: Chris Mason <mason@kernel.org>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-Signed-off-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
----
- mm/page_alloc.c | 4 ++++
- 1 file changed, 4 insertions(+)
+Good point.
 
-diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index 2fef4092c913..01d3b0eb76b9 100644
---- a/mm/page_alloc.c
-+++ b/mm/page_alloc.c
-@@ -5599,6 +5599,10 @@ static void ___free_pages(struct page *page, unsigned int order,
- 	/* get alloc tag in case the page is released by others */
- 	struct alloc_tag *tag = pgalloc_tag_get(page);
- 
-+	/* uncharge before we drop reference, put_page() assumes order 0 */
-+	if (order && !head && memcg_kmem_online() && PageMemcgKmem(page))
-+		__memcg_kmem_uncharge_page(page, order);
-+
- 	if (put_page_testzero(page))
- 		__free_frozen_pages(page, order, fpi_flags);
- 	else if (!head) {
+> Previously, ksize(p) checked kasan_check_byte(p) before reading page or
+> slab metadata and returned 0, so memcpy() copied nothing.  Without it,
+> this path reads stale metadata and, under kasan_disable_current() and
+> kasan_reset_tag(p), copies freed or reallocated memory into n.
+
+I don't think it's particularly useful to address in this patch as it
+requires KASAN and e.g. double free to reach this. And not copying
+anything in kvrealloc is not going to be fine anyway.
+
+So I think it's fine.
+
+> Checking kasan_check_byte(p) and returning NULL before falling back to
+> __kvmalloc_node_noprof() when !ZERO_OR_NULL_PTR(p) and size is non-zero
+> would keep KASAN use-after-free containment aligned with krealloc().
+
+I believe Sang-Heon is looking into follow-up on this.
 
 -- 
-2.56.1
-
+Cheers,
+Harry / Hyeonggon
 
