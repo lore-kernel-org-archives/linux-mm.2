@@ -1,130 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B4B5F606A31A
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 11:22:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BFC1F606A31D
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 11:24:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TyZ4s0le
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hs3qWcXw
 Received: by kanga.kvack.org (Postfix)
-	id CBD4A6B06CA; Fri, 11 Dec 2026 06:22:14 -0500 (EST)
+	id E48436B06CB; Fri, 11 Dec 2026 06:24:16 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id C6DCD6B06CB; Fri, 11 Dec 2026 06:22:14 -0500 (EST)
+	id DD3326B06CD; Fri, 11 Dec 2026 06:24:16 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id B5CDE6B06CC; Fri, 11 Dec 2026 06:22:14 -0500 (EST)
+	id CC1DA6B06CE; Fri, 11 Dec 2026 06:24:16 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 91A476B06CA
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 06:22:14 -0500 (EST)
-Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id E20C5A8622
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 11:22:13 +0000 (UTC)
-X-FDA: 85531463346.26.55069E6
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf22.hostedemail.com (Postfix) with ESMTP id E301AC0004
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 11:22:11 +0000 (UTC)
-Authentication-Results: imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=TyZ4s0le;
-	spf=pass (imf22.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id A489F6B06CB
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 06:24:16 -0500 (EST)
+Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 32AD61209D2
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 11:24:16 +0000 (UTC)
+X-FDA: 85531468512.10.848B6BB
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf17.hostedemail.com (Postfix) with ESMTP id 82B6B40010
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 11:24:14 +0000 (UTC)
+Authentication-Results: imf17.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=hs3qWcXw;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf17.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796988132;
-	b=M8mil8rRTW3MP66wye6X9TnFfPpdgmeINMhQSARNq+r5cN1hw5du4WbNPbvmgFOF5xhD+S
-	xFYLFwmv4VVXoEUTB3cawSGae2odnp3a0bmOYOejVL+vApTF+DG610qTtaDOUhsyxY/u4I
-	0OL4vwQ7/9NLdV+vd1prVjkiykbEAqo=
+	t=1796988254;
+	b=LTCEWV1mNwLkkNiPlTdq2c2xUKnfyOjsNoHwyedENhyKhwZHcePzQq77ifMteI3UejdK9V
+	p4QCpyzCBC5kzrmqkYEXe66Pyfyi8cMvNM3gtAEzt/PvCHPLH4vMWy2OlxqR9CIMF135Ec
+	+aAXajo3JP2hQr6wAVZqRUCSYj46mRU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796988132;
+	s=arc-20220608; t=1796988254;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Kdq5CjfZbnIz3PRPjo4yuZpNA65qJ5E93MItdeBjW7w=;
-	b=K+/EV6TbcsVfGMpn0SyzVjZdGoyVcezEq/uEHbjv6IRu/vWbBj+qylqJKQv2DXn8NVD1bE
-	CKF4yhH1f3QlphzfBUg+AIxjWa5EBkhUuK1WHYoyjcLN6Ki8KaZlhpKOqy7a/b4XzktgAp
-	k7m7W/5rcHDa9WMXEzGk8KDJ1Q8yKzM=
+	bh=aRlD+SslbjTmgJLWplA8C8KqUJDqsjO79+G5np91q3c=;
+	b=XNAhgy/9mv5LdFRHnCyvvBw3KQ8HwP/LxU5ihO72xULWlaQx4I22WhQadHUxfNr7E1wYou
+	9TyBkd8hGPBL+9uMifBMy96kWLqBZrjiGJEDTrJPHNd5OBtdmXFo8NHLzJUVoqyBSJ45Ua
+	XiESYEa3a3f5GF2J+NFdPnIfPEf+ZIo=
 ARC-Authentication-Results: i=1;
-	imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=TyZ4s0le;
-	spf=pass (imf22.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf17.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=hs3qWcXw;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf17.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id D1F6F44405;
-	Fri, 11 Dec 2026 11:22:10 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 219C41F0092B;
-	Fri, 11 Dec 2026 11:22:07 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id B14DD601F7;
+	Fri, 11 Dec 2026 11:24:13 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D4241F0092B;
+	Fri, 11 Dec 2026 11:24:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796988130;
-	bh=Kdq5CjfZbnIz3PRPjo4yuZpNA65qJ5E93MItdeBjW7w=;
+	s=k20260515; t=1796988253;
+	bh=aRlD+SslbjTmgJLWplA8C8KqUJDqsjO79+G5np91q3c=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TyZ4s0leXi661FU9GtxYiMkI/qIEwTG4MRvoTMf3eEnWcsXEo+G+iE8SozKt+wRJ5
-	 wg+Bfd1qoRh1bjCVF4WDhJU+LqLNQe1lNR5ziXp3aoNRL5sSNcQi4EwSa9e1YklnsO
-	 EfbZQuhH3EjGbOm3xILoiVhqCQ/NU7F0VV+C+5tLmoPF64ZD01DLp0aabRsurrXKhR
-	 3UQNsv2ZIhoGr+l6uN0F0dXM3xl+eIwdKvBc8bBcyyNTdZSwXkBXaVhgpCAinv4DFE
-	 czC90E4C+vhHsCqW7NUz7wVji2XUrOz1z2MAl00YokVzd4l0WX7c/jIs/nbz92Jy04
-	 /OrRRFzh8zsiA==
-Message-ID: <sashiko-outbox-263253@kernel.org>
+	b=hs3qWcXwS0F9akO0gjy9bVrY/Nn7cfQ+ih6j7KZklX77IwN2cryv6dqf2a8P/djzR
+	 O23HdlGG8PLaTWl7t8TLxuDWoZS4zPhMl3BIIDUY6AYnLkeqVES24pJxXKk2I9ZubT
+	 Agha5Gn0sy6n7gejbOR6EO5d6rqYySINWAoUbWpOzNReTKeK978TtIblt8uaUn/+E9
+	 119UKMo22z38AMT8mvdoCsmW4CmJ/2IstUnyUHkUxxxLqegH4nsUixysbOJ7XHSxCt
+	 u8CpQ+GyDagOH6a8F6smpJN5eLIII49PL/aI39JTK/87X+vVdYZMrEUTSr4OYyGMPL
+	 qOa+iMCNcL4ZA==
+Message-ID: <sashiko-outbox-263259@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 23/65] mm/damon: restrict DAMON-native folio
- operations to common memory
+Subject: Re: [PATCH RESEND] riscv: mm: make pud_leaf() only care about the
+ leaf bits
 Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, "Yury
- Norov" <yury.norov@gmail.com>, "Rasmus Villemoes" <linux@rasmusvillemoes.dk>, "David
- Hildenbrand" <david@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, "Vlastimil
- Babka" <vbabka@kernel.org>, "Mike Rapoport" <rppt@kernel.org>, "Michal
- Hocko" <mhocko@suse.com>, "Andrew Morton" <akpm@linux-foundation.org>, "Oscar
- Salvador" <osalvador@suse.de>, "Johannes Weiner" <hannes@cmpxchg.org>, "Suren
- Baghdasaryan" <surenb@google.com>, "Brendan Jackman" <brendan.jackman@linux.dev>, "Zi
- Yan" <ziy@nvidia.com>, "Harry Yoo" <harry@kernel.org>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah
- Khan" <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Greg
- Kroah-Hartman" <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>, "Danilo
- Krummrich" <dakr@kernel.org>, "Johan Hovold" <johan@kernel.org>, "Joshua
- Hahn" <joshua.hahnjy@gmail.com>, "Rakie Kim" <rakie.kim@sk.com>, "Ying
- Huang" <ying.huang@linux.alibaba.com>, "Matthew Brost" <matthew.brost@intel.com>, "Byungchul
- Park" <byungchul@sk.com>, "Alistair Popple" <apopple@nvidia.com>, "SJ Park" <sj@kernel.org>, "Ingo
- Molnar" <mingo@redhat.com>, "Peter Zijlstra" <peterz@infradead.org>, "Juri
- Lelli" <juri.lelli@redhat.com>, "Vincent Guittot" <vincent.guittot@linaro.org>, "Dietmar
- Eggemann" <dietmar.eggemann@arm.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Ben
- Segall" <bsegall@google.com>, "Mel Gorman" <mgorman@suse.de>, "Valentin
- Schneider" <vschneid@redhat.com>, "K Prateek Nayak" <kprateek.nayak@amd.com>, "Kees
- Cook" <kees@kernel.org>, "Michal Hocko" <mhocko@kernel.org>, "Qi Zheng" <qi.zheng@linux.dev>, "Shakeel
- Butt" <shakeel.butt@linux.dev>, "Kairui Song" <kasong@tencent.com>, "Barry
- Song" <baohua@kernel.org>, "Axel Rasmussen" <axelrasmussen@google.com>, "Yuanchu
- Xie" <yuanchu@google.com>, "Wei Xu" <weixugc@google.com>, "Baoquan He" <baoquan.he@linux.dev>, "Baolin
- Wang" <baolin.wang@linux.alibaba.com>, "David Rientjes" <rientjes@google.com>, "Len
- Brown" <lenb@kernel.org>, "Pavel Machek" <pavel@kernel.org>, "Nico Pache" <nico.pache@linux.dev>, "Ryan
- Roberts" <ryan.roberts@arm.com>, "Dev Jain" <dev.jain@arm.com>, "Lance Yang" <lance.yang@linux.dev>, "Usama
- Arif" <usama.arif@linux.dev>, "Kiryl Shutsemau" <kas@kernel.org>, "Xu Xin" <xu.xin@linux.dev>, "Chengming
- Zhou" <chengming.zhou@linux.dev>, "Lorenzo Stoakes" <ljs@kernel.org>, "Pedro
- Falcato" <pfalcato@suse.de>, "Jann Horn" <jannh@google.com>, "Chris Li" <chrisl@kernel.org>, "Kemeng
- Shi" <shikemeng@huaweicloud.com>, "Nhat Pham" <nphamcs@gmail.com>, "Youngjun
- Park" <youngjun.park@lge.com>, =?utf-8?b?TWF0dGhldyBXaWxjb3ggKE9yYWNs?=
- =?utf-8?b?ZSk=?= <willy@infradead.org>, "Jan Kara" <jack@suse.cz>, "Waiman
- Long" <longman@redhat.com>, "Ridong Chen" <ridong.chen@linux.dev>, "Tejun
- Heo" <tj@kernel.org>, =?utf-8?b?TWljaGFsIEtvdXRuw70=?= <mkoutny@suse.com>, "Dave
- Chinner" <david@fromorbit.com>, "Roman Gushchin" <roman.gushchin@linux.dev>, "Muchun
- Song" <muchun.song@linux.dev>, "Dan Williams" <djbw@kernel.org>, "Vishal
- Verma" <vishal.l.verma@intel.com>, "Dave Jiang" <dave.jiang@intel.com>, "Alison
- Schofield" <alison.schofield@intel.com>, "Shuah Khan" <shuah@kernel.org>
-Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org, damon@lists.linux.dev, nvdimm@lists.linux.dev
-In-Reply-To: <20261211-private-numa-nodes-v7-23-1be29f58c80f@gourry.net>
-References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
- <20261211-private-numa-nodes-v7-23-1be29f58c80f@gourry.net>
+To: "Jingyi Sun" <1045704958@qq.com>, "Paul Walmsley" <pjw@kernel.org>, "Palmer
+ Dabbelt" <palmer@dabbelt.com>, "Albert Ou" <aou@eecs.berkeley.edu>
+Cc: "Alexandre Ghiti" <alex@ghiti.fr>, "David Hildenbrand" <david@kernel.org>, linux-mm@kvack.org
+In-Reply-To: <tencent_7367D11A5AF64E6FDC8F74BD2A6884C6E009@qq.com>
+References: <tencent_7367D11A5AF64E6FDC8F74BD2A6884C6E009@qq.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 11:22:06 +0000
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: E301AC0004
-X-Rspam-User:
-X-Stat-Signature: dgd9u7mw3beprmqsb68fhnrprfst7ch8
+Date: Fri, 11 Dec 2026 11:24:12 +0000
+X-Stat-Signature: rb78f1pz6iuw88fohdy9ikxugtk8f1hc
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796988131-45644
-X-HE-Meta: U2FsdGVkX18oJk0lfKbVXCBFvrJa4iRjaT7sXw44DsPFwpqb20B40q/txaMQaimUQ8VrghT/Z6CBB1KEHjI47Ja9M07Y2mpIX3IVw/7xaoRDBGtEp3c+B4cCoLfRUnt7e470KZ9rcB7ZfV9g/rTDh+lmjlPBBq32P9BLt6UzHeNSr8ZCthVndtgpfkd96DlI6RgPhzMh66UbEfn7R6Rliv0JP3ooAj4Z/Mf8mwaEScbj3ZE8E26xdWld4XfydBAPy8hkbrGeKDfR9FVmQNvNYvF5CnwnOFSHtE/7pDsS85S/OHc8FMvELTh9Qc2cOu4H8m70LxmmQ213QPebcrWYtb4IDweaDHa2xHq9Wu8xN9lN6lgosILHg1mrLszFINM5VT1Wzm+WbB6Lb+CEKEGdTIx+KTOtJsCQxqgT02xJYc6wMwWx/BKeR5NEkOA4gH1dOFnNfolKh9htg5PBWQFa5A6bRQPyrNUwsjAD07TFCE9erMBcyEtqb4WmqEu0voqPn9Kt/It2YsnKz5sw4DJC4/xcoGqFrECCVLRA1wpW9GkYjsdUP03IeqUauhvU66r0PYpoXVOQZN6gnUi2vuoW9mC2fDt8kZt6Jwo16FD9u7X8lSn08JWl9u2v2dfZUzOYDYzhQgkORpolvYa7JKCsyABlrh0NmCWhqaNztG0jU6i34TRS3TcjtKT0ZQVrLmSjv0LowPW16FdUDfalF7xkbKOZqX0Sl/umkCWm9bJ0F+IF5l6VoQ3ePDstx94TZQx6vmfZmkvHtQldDyhPSZUi5URTWuokHHMdeSdv0NpwKKnnTkz+a8OGsKWgoUBx6A9/W2Re65Kksue5GRU1bg8Qf77fPnCyiFWxH2M4NwSMws+HZWkUwb1wGosg+ZrqLEaS8IyyRR9EuYz4tjOOl3vr0V0CkBJUpRYbFdUouVix3j79RsY9yMkzm7FCsKJiDC6XIa1DXM2bUt1DC7DpRZP
- /uikeaoq
- 51NthI/TaI1VI9B6bnoqLaSPpCAEjQ+Qf/TuFX9pJV3K9Rdaqhz6QfkYLPZPbzRArvumboIA7N12iVuzxMMivXpIG8sP6S/KGRUGL47/BFCS+ILErDE0yb4kOnbF/+A+dvnl6t/INMr5yRE0un5Pinuj+AAXGO8PEr/dY2vNs6jJ8TkfS7FFTSHYM+kYCY7hasLMWdpBO6TCKcLa+jvJISc8WwPSzPWpREvABszdXQ5RiRFjbW1UEdREWQSPtJFXzjDWx2UhW5BW7sTJj8j1ddp016xK0dFGOQtXldm2AOmIw3acD67FRmT0J+io6Y+PXYEBfND9hhTKXU5NFoH+0AFYUd0OOu7ckY4NXC5CVE3ELd/9LJKBMMdEfnnvNxjUv3+lqTmEEEVNPZcf2nYDlixOPrlC9QSFjoUqaJ2TGt0st/B5eAWsTiiWp2nCQaBtG3ThtMaBk54x5BCARAZ/cgHyEHsqtmpUwHjle/iv73qngYN9LtB1SHojXn3QNWI+Klxya+OjuW67XrevqcFVeu8qmQtJ3lO2FUSBXse84i6rWqMqSVVuSBEnv0LEOULKmHbHhwY8EfO5IEquU7EbbRR+l2eXAADANZYHvLp6bJkTXF7Sgi5wkgq1HzVU7UGSt4YafyGU8063jWVImEjXgKHLYnhsSNFls1/yDIodTfwh200XVLtEdSO+g9zbg2URzNInolEhu/5jdznMJN/ZwMCAxqs9rCokokNxQKTcFfLBJG75LVRn8nqJFlvyh8FcVJTf1LeePvkJAWVqV/tdKHDr9I5ZHohGkVpSvXJYFzlbAGI3sO9Xo21ZTu5uoWjBg2NROw7dPQ4qK0ZOsnqkIK8Op1yH8anJ6mryna2TN8oD3siWt14RyQbdITLma+wqoXte7
+X-Rspam-User:
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 82B6B40010
+X-HE-Tag: 1796988254-16905
+X-HE-Meta: U2FsdGVkX1/gi1O/2cDLlfPFYs8yR4HhwDcC3yJFhtU8jjmDLqZmqNvYV9kil1FlZCOugt/Osarw80y2h/O6A2MEY5Cv3EIkhOZXJ7BiyKFiTJUgZmxG93lrXvRA4P2eCY+DBMCGCRC3Mi5c/7qKoN//LLIMTr3EZqTqxjR/kD5iyiTEtK590JygWFRfJLAZBxmK+oha6piK5K86X/o1JF6UI3f/iOWhDDggViSTSRjsUQj8t6UKHi9AXZGGsujrujzpx/IMcpkTLRBuCwOlR9AbyX7Tx5Hp+UobBSEjzyYDGIXX7Gd1JHAuMrZHnz4qK32IIU59v3sFLVOOoeo06dXKnaHnmlWLBdkQZrKRxdlksnn2CoNmxy0b1T4JIVXsTyTq27+XmJ9/xKTpcgsNZH6230nIKg6QdCm/ELqOUUITH1aQIJ9lbvyEWdz1ZyCNxITb2INaa98Wo+d86/4PG+63/+ztaPEb1PHcRbXcUmCUvF3gLIR/4WsxwbIcA+ww6PwNZ6EFSOJMmMZCvNOjj2mHejkeAvOolXRT3rwHgFGNHkyTr7DGvHG7bG9xz09rDomZoMZM2fYmBBrSvBIjU2Ynmjp2GqdZ2d4x0pKgFeq455rJsDv0PB75yiE8GtJ+thOrjhNEHJ7J1Uj3PIPo6+bmxRYkMdVdEWdzktQqO4CZAEJfNOGdISosB5Xzg1M+vik+uRJYi3XkxIVqmuYnMu/09kDnT3tb1le8y8loIldhcUrJ/zbtqtCu41+sUlCoGzJW/JM0CxdJjAgdtMM1s3NCGkAFIH60PYUbZ15cyDUJo4ECrbRp6Ycz45lc7QJX2sZ8T1pVCWG6Jp4ieyJYpnyd82N+4xGgbYzCJs91wevdOvWo7/zTQu40QMVxdFdVq7CBHNjNPqs1zQqj2RwuCoZyBKF/dacychGotBg0opuLUD/nvifPUgecQyVpVrUONHYo5gXs43vbH0U0p0n
+ vXKCzcEl
+ Gq798Nx1apRNRfFY4pfKuJNuL7PEpV2yycO8VmphRNuHo3ZQOL/OfUhkTT5eWVcssSWidzaMtkhoNYR2p+IPVWO+qqpfXYfaLxKQkD7/gc1reA35IN6b8+1zOVk3bn7OXyiy5uUpO2FyT78rfWcUeOs0py/t9pVE0FjPWJ+9CMCMz0y+R/eUagjsvNGpHCHHLzHYG35n3K29vABIcMM7WfgomH8xwiqUEtDSFwZAuPhZmNN3F7Vrxk8sto8TK2Ktazp4JkZ0rBhVPpTFgCYgzNIoV8bv5IaCYjv8WqrwXIzyK2vxLJWORZy3utKVye8KGiO9AQb+iW1Z1z91QLKSNA6ZxlgDxvxSlqScfHFuWtohWZT8VG5ZkyVLaBbjMy5MbYV5LFZriuShKMHYZbyfH0mhPzMHXlWqGlH+ZizsPghCqgr7VmzjMUMcjuULNEwhtkWy2DzUVvCusF9HDVf2VVniQY6cBLZVK093kP9kpZhfNjRYFWebk5skR1E5BhLW3cTrCSrhbk1+jokdUEn6w5Cclg207JQUrGLGOoB3F2qJsGJxipukToJoNq3djYld3jngfAUjb1Uv89wNsZeEL4G0WIhBm9UtI1lbd+/BRWODPW4ibOl8dnjOekXnaeNvKrPRcrVTMLkcuGlqh8dIr2LPi5WmRf4Vc7z3Y7I2jjyGOLdHeZJbcHw6jL2BuxqQaOvF+CaIXWF9zwEzWtcLCy02EYBW1Ckget+y/kA3VTWYG8wN0M+UnIaofppWbeJE/qggQlwttw8+ZjtK0+RH4Oj4Kpifo6jnNZHKFMo1/LqjbzJT5JBfqlJkAbRvPxbk4y7vX
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -133,59 +96,87 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] mm/damon: check N_MEMORY_COMMON after folio_try_get() in
-  __damon_get_folio()
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] riscv: mm: infinite retry loop in __get_user_pages() on
+  PROT_NONE 1G DAX PUD
+- [Medium] riscv: mm: VM_WARN_ON_ONCE(!pud_present()) fires in
+  pudp_invalidate() and zap_huge_pud()
+- [Low] riscv: mm: pud_user_accessible_page() accounts pud_mkinvalid()
+  entries
 --
 
-commit 27a04510e6f5814cb0fa00c77afb06df1364c99f
-Author: Gregory Price (Meta) <gourry@gourry.net>
+commit b73ef953b9571f8150e183a3969a81282a62746d
+Author: Jingyi Sun <1045704958@qq.com>
 
-mm/damon: restrict DAMON-native folio operations to common memory
+riscv: mm: make pud_leaf() only care about the leaf bits
 
-This commit restricts DAMON folio acquisition in damon_folio_acceptable()
-and DAMOS virtual-address migration isolation in
-damos_va_migrate_dests_add() to folios on N_MEMORY_COMMON nodes.
+This commit drops the pud_present() check from pud_leaf() so that
+PAGE_NONE huge PUDs are still recognized as leaf entries.
 
-> diff --git a/mm/damon/ops-common.c b/mm/damon/ops-common.c
-> index c20b69658a38d..29bccc1415356 100644
-> --- a/mm/damon/ops-common.c
-> +++ b/mm/damon/ops-common.c
-> @@ -17,6 +17,9 @@
->
->  static bool damon_folio_acceptable(struct folio *folio, bool monitor)
+> diff --git a/arch/riscv/include/asm/pgtable-64.h b/arch/riscv/include/asm=
+/pgtable-64.h
+> index eb7708e35cf92..1f45ebce8a750 100644
+> --- a/arch/riscv/include/asm/pgtable-64.h
+> +++ b/arch/riscv/include/asm/pgtable-64.h
+> @@ -226,7 +226,7 @@ static inline int pud_bad(pud_t pud)
+>  #define pud_leaf	pud_leaf
+>  static inline bool pud_leaf(pud_t pud)
 >  {
-> +	if (!folio_is_common_memory(folio))
-> +		return false;
-> +
->  	return folio_test_lru(folio) ||
->  		(monitor && folio_test_hugetlb(folio));
+> -	return pud_present(pud) && (pud_val(pud) & _PAGE_LEAF);
+> +	return pud_val(pud) & _PAGE_LEAF;
 >  }
+> =20
+>  static inline int pud_user(pud_t pud)
 
 [Severity: Medium]
-Should the N_MEMORY_COMMON check happen in __damon_get_folio() before
-folio_try_get() rather than in damon_folio_acceptable()?
+Can leaving pud_present() false for PAGE_NONE PUDs while pud_leaf() and
+pud_trans_huge() return true cause __get_user_pages() to livelock?
 
-Unlike ZONE_DEVICE, online private memory returns a valid struct page from
-pfn_to_online_page(), so rejecting it here makes __damon_get_folio() run
-folio_try_get() and folio_put() on every private-node PFN lookup.  That
-speculative refcount churn can also race with folio_ref_freeze().
+On a PROT_NONE 1 GiB devdax mapping, a FOLL_FORCE read such as reading
+/proc/<pid>/mem enters __get_user_pages().  follow_pud_mask() sees
+!pud_present(pud) and returns NULL via no_page_table(), so
+__get_user_pages() calls faultin_page() -> __handle_mm_fault().
 
-In physical-address walkers such as damon_pa_pageout(), a NULL return also
-falls back to PAGE_SIZE stepping instead of folio_size(folio), turning a
-2 MiB THP into 512 iterations and 1,024 atomic refcount updates without
-cond_resched().
+Because pud_trans_huge() now returns true, __handle_mm_fault() takes the
+huge PUD read path, calls huge_pud_set_accessed() (leaving _PAGE_PRESENT
+clear), and returns 0.  __get_user_pages() then retries indefinitely,
+spinning on CPU while holding mmap_lock for reading until SIGKILL.
 
-Because private nodes are registered as System RAM and damon_pa_young()
-reports them as not accessed, cold-memory DAMOS schemes repeatedly
-prioritize and scan them.
+[Severity: Medium]
+Does the same pud_present() vs pud_leaf() mismatch trigger
+VM_WARN_ON_ONCE() splats under CONFIG_DEBUG_VM?
 
-Checking node_state(page_to_nid(page), N_MEMORY_COMMON) on the online page
-in __damon_get_folio() before folio_try_get() would avoid the refcount
-churn.
+Transitioning a PROT_NONE 1 GiB PUD back to PROT_READ|PROT_WRITE now
+reaches change_huge_pud() -> pudp_invalidate() in arch/riscv/mm/pgtable.c,
+which trips VM_WARN_ON_ONCE(!pud_present(*pudp)).
+
+Similarly, unmapping a PROT_NONE mm-managed 1 GiB PUD such as devdax now
+reaches zap_huge_pud() in mm/huge_memory.c and trips
+VM_WARN_ON_ONCE(vma_is_anonymous(vma) || !pud_present(orig_pud)), panicking
+kernels booted with panic_on_warn=3D1.
+
+[Severity: Low]
+Will pud_user_accessible_page() in arch/riscv/include/asm/pgtable.h now
+misclassify pud_mkinvalid() entries under CONFIG_PAGE_TABLE_CHECK?
+
+pud_user_accessible_page() only checks pud_leaf(pud) && pud_user(pud),
+and pud_mkinvalid() clears _PAGE_PRESENT | _PAGE_PROT_NONE while leaving
+_PAGE_LEAF and _PAGE_USER set.  During change_huge_pud(),
+pudp_invalidate() -> pudp_establish() passes the invalidated entry to
+page_table_check_pud_set().
+
+For a pfn_valid() 1 GiB mapping such as devdax, __page_table_check_puds_set=
+()
+now walks all 262,144 subpages with atomic updates under the PUD spinlock,
+only for set_pud_at() to clear them right after; any caller replacing an
+invalidated PUD without page_table_check_pud_clear() would leak map counts.
+
+pmd_user_accessible_page() directly above it checks
+(_PAGE_PRESENT | _PAGE_PROT_NONE) to exclude pmd_mkinvalid() entries.
+Should pud_user_accessible_page() do the same?
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-private-nu=
-ma-nodes-v7-0-1be29f58c80f@gourry.net?part=3D23
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/tencent_7367D11A5AF=
+64E6FDC8F74BD2A6884C6E009@qq.com?part=3D1
 
