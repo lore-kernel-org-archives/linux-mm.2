@@ -1,161 +1,149 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CE57C606A31D
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 17:21:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 13221606A31A
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 17:22:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LVRwO+8r
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WTbtTC/9
 Received: by kanga.kvack.org (Postfix)
-	id 97B746B05B0; Fri, 11 Dec 2026 12:21:08 -0500 (EST)
+	id E135A6B05BA; Fri, 11 Dec 2026 12:22:23 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 953256B05B1; Fri, 11 Dec 2026 12:21:08 -0500 (EST)
+	id DE9D36B05BB; Fri, 11 Dec 2026 12:22:23 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 842966B05BA; Fri, 11 Dec 2026 12:21:08 -0500 (EST)
+	id CFFE26B05BC; Fri, 11 Dec 2026 12:22:23 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 5EB3C6B05B0
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 12:21:08 -0500 (EST)
-Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id CCB02160AC5
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 17:21:07 +0000 (UTC)
-X-FDA: 85532367774.09.BD16CA2
-Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
-	by imf20.hostedemail.com (Postfix) with ESMTP id CE5E61C0013
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 17:21:05 +0000 (UTC)
-Authentication-Results: imf20.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=LVRwO+8r;
-	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf20.hostedemail.com: domain of jthoughton@google.com designates 209.85.218.42 as permitted sender) smtp.mailfrom=jthoughton@google.com;
-	arc=pass ("google.com:s=arc-20260327:i=1")
-ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1797009665;
-	b=phuOL/W857rLC6p1Qa0BnwZUdvSNmfOYsCvKX0Vgw+W7r6dQGD3Dx+fw64+6yGVBtDyQgN
-	w5pqIYOaOww/6y2Mk5hFzQH9HMPxBvPRKZz5Wcr9mMl5Rm3OuYaY9NQ6QcVU2MW7AsA1a/
-	8P+6Mj6R0sxHhrZYbe4QgcgbhWH0ct0=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797009665;
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id A63156B05BA
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 12:22:23 -0500 (EST)
+Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 8E92CA8820
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 17:22:22 +0000 (UTC)
+X-FDA: 85532370924.14.1045EE2
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf24.hostedemail.com (Postfix) with ESMTP id CB9BC180014
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 17:22:20 +0000 (UTC)
+Authentication-Results: imf24.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="WTbtTC/9";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf24.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
+	t=1797009740;
+	b=W3ca/9ifSfg7P4jgsOzMaaoeGShJ/CVcixFMUh6cHwsUuxN7AvlM8ZFzeYrXBMsUjdouu7
+	qz1w1mZ/TVis0T1F7n+3b6AKqeS8TGGFW5viiW3Dz+SDokQRR/brqNJt1NBXKcEO9RzKzD
+	QPZnD8iu2cjKFmGvLpZ4rsv3HWM760s=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1797009740;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=CPP30yqTW+1ffRHvXRR18JjpBIwisJfuJXd62cKqk0Q=;
-	b=XZEOSRjJTnChwaWJbl+so1wSC8GxUgJIBuzJlH8ME0G5KnJDPQ8cePOBfXsLohTqqh6NVv
-	s8CvFOmbkU6mFLvWGyF5B3zCdLSxq6HOyQRbrxt4t/KQh8rw2ajICPjxSRwbc0UznzwId9
-	vD3CfouRoA5DmtgkDMLbtAntx0Bu56E=
-ARC-Authentication-Results: i=2;
-	imf20.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=LVRwO+8r;
-	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf20.hostedemail.com: domain of jthoughton@google.com designates 209.85.218.42 as permitted sender) smtp.mailfrom=jthoughton@google.com;
-	arc=pass ("google.com:s=arc-20260327:i=1")
-Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c5272b99fabso161995066b.2
-        for <linux-mm@kvack.org>; Fri, 11 Dec 2026 09:21:05 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797009664; cv=none;
-        d=google.com; s=arc-20260327;
-        b=r24Ih2x2xa80UinAmxBstbH41oNPE3Zg5zAcYRIfiswowrSPic7igjqa4oBt+/okiS
-         govy6sp6bQd722T8iXC0xS6+leVOE/GJTK8QuZuLnpypdf/UzBryvE6mb0ufrdG1Dt3M
-         k82ownss/LJP59xDX+q2yvqeO2pKhqYxLAC9dGRZUZ+CUULudWBVr3qe4cPeQZmjvruH
-         i5y/EzAVYT+vpzIZd4upZAF2btsbBHdYPRCfAg7rJUAtdt0HycehEta8AoJwFR71CJbH
-         ufTAkwnIYek6IZM7vPS8TRC4Bz5pGzjrQWuBeXiMi/o8LiUK5xTc+J4SQjvtMLUX5TxP
-         dPLg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=CPP30yqTW+1ffRHvXRR18JjpBIwisJfuJXd62cKqk0Q=;
-        fh=AhQPFvV1yC0DNpqYedA715EvukI8aIic27JurezhALI=;
-        b=aQnDw+l7NizzZEsZuot1Uuoj9NQV/eztUILqax5W07LZ8LNllT511MC8kKrTjwaZsY
-         7fhtLEYzFZlv/6tMyRiuQ/ReASoRb1B6yPefv0vl+u/aj+JrkPkQ6jzcmAKET2tSOOEA
-         kIcErknoKbgofw9DlaimTXo/n2lkgxpRCFbuFPZpqA8ALtRwBP0q9nvoOYDCVr3bP6gR
-         CBT51QsVTop0Ow3eCklqOHbVxpEA9svxOpaymU9Ip2eM9DIrjLSLttdjjSHIkdghG18Q
-         nvTJYAw2O0/hhqDZmSi/fSqQjq3Jkm1P7Hr4DV6cpFGH+kSP/5LTMeFl3MPUz0JghyC7
-         FwRQ==;
-        darn=kvack.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797009664; x=1797614464; darn=kvack.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=CPP30yqTW+1ffRHvXRR18JjpBIwisJfuJXd62cKqk0Q=;
-        b=LVRwO+8r58F4OVO16z6C0H+KR8MNCguBNetB0EAUMHNYVbXbNtJgbTXTKy7acIR9qg
-         datvA9ZQhhncSZ/QZfvFizQtOGO3ufmsY4xRZz8EKi6Q0Wml35s1DOAbkDzIrcG7h002
-         qKX97uUoBtvacLcB4XjH6adr7US6XJX20/VAONg1j9Fq8RZANEIwPczWqqkXeyutgZOI
-         pWkrOJrwfLQ+SJ1ukncwzPiFmapygYD7IrS+NeFEgx8jB5hpxPB2fHmqgqVxFJpNWXxa
-         3DpaXMxKeaPLY36+Tns0VUWfWXOuAMspuzI8WprR6h0PYHCTDCsrXewmNiXjYN3eYXUB
-         od7g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797009664; x=1797614464;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=CPP30yqTW+1ffRHvXRR18JjpBIwisJfuJXd62cKqk0Q=;
-        b=1akXDaqyj+9AXdkJ2GyWNmv/t8E1pdbZ7vmGqAdFy2THmpeZWStR3Evl96RDng1ENy
-         NDdP2mj8DtoQgzNudMGs0pL+e0t5TubjlAzlE+a0rkYEHu/dkQTPc77XacIb95xSHy26
-         Kz/jXLY8Sh1x1amsLf7VPKzSr88S0VwKN9M8E3SoRiX/+RwTIry6HrvQFxmVhpQ1RBbw
-         jlRpsI7vPEcAsWKo/yGuO1I3pW/tVzJRO9e3jYRlmXEEOZB4RdV9ykUEy+DfEQlQSmHB
-         kB/43PqZJjO3G7cYI9OYWiRlUqBbX7o3mTBWRf+8TfmtC9WYQy8KsxpJISUr6UZEVbYF
-         vqLA==
-X-Forwarded-Encrypted: i=1; AL+hErETOVXpy6AxkhnzKJAYyOej25GzM21n+CXBUYcv3khJQNDUq3wCreEXBkk+tMDvSbeX4ck2031L3A==@kvack.org
-X-Gm-Message-State: AB4q+uET9w/UhuQaPCcutRAkVoR2NsTA7Ypkpz9btaRG/igQhjEUkyf7
-	jPxTMerCYZV+DcSjkC8xyZAbp5SPb6BzdOg/Qzd5l6WdeWxW2//Y9F2ZEH8hQDrKOS28vrbUkVc
-	c1uues/t/eb/SG5l4VXGAK97/52G9iVXE5iIts8hW
-X-Gm-Gg: AZFdTZeHaIT+JO/PIea4hfRgoiBGeP5GWGYN0OZs8bu3CDqNz9BOUqvuIaK6kTqsoXd
-	LSvI/wF8YEzO4EfQryBXb4+Ina3iuhx4pDTtjx19+S3RGiMir2VwrCR+JaTrcbjraYWsIw+3Jxr
-	WxpvxU3ceXX+0pBdSRrw3iGEXM+xo6n1sEbzZQ90P2HcsO2VQA29tLMdlcuMfWz/2UDMBkBm5oT
-	HILY7G6+4dhSOwg4p/5ukVoABdM3d6oL4VYhoWQ2O9qeRf/8oynhkHQ53UK02aI44uJS0PZyIxl
-	9dtEfZift0gDzQr54N8oUSvJtgeiW/eQSsPwynF1YovJ57jlTe1QufIElbXiT6VKoyEErZDMH+k
-	88Ww7GiJCrBB2F0U/8hhfI1HZy6jbqqzD1I8FXwZwo8VByCVf83lBQrMxdeJskg28oleMRv53Xd
-	YwdS4nXr2xGmRDtxjx9HKta1/7qoU7FkxY/fFgToj9KXsL+sk7zib6FlIIsqaaUcEZ+9xXI+KXc
-	Sp1ggfhzE8GcPz7V8BmivZiWkKrMCL8Pg==
-X-Received: by 2002:a17:907:3f96:b0:c55:85f4:842f with SMTP id
- a640c23a62f3a-c55d11fe36dmr222304966b.30.1797009663642; Fri, 11 Dec 2026
- 09:21:03 -0800 (PST)
+	bh=ypTTwLUXe9dSP9uH4HxgClUahjo5L10YJLB/yUbI6aQ=;
+	b=8ABShzu1QxhLuP4crXxHpn4cwf4Dew+mHZ4g3Nfn6wsM58GGaO7z/Scd1F4JMGzxWWudfk
+	YjQDZGUYBh6Eiiecnc3GdZPLYl0DgQXuukPGzhNTjV/5AulOXgrfGhkYAYkqqHvp42wVLz
+	/Elr5mUZsLBpXzDYvbHbwY01gtpGdQk=
+ARC-Authentication-Results: i=1;
+	imf24.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="WTbtTC/9";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf24.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 4C79760CC0;
+	Fri, 11 Dec 2026 17:22:20 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A3351F01563;
+	Fri, 11 Dec 2026 17:22:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797009740;
+	bh=ypTTwLUXe9dSP9uH4HxgClUahjo5L10YJLB/yUbI6aQ=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=WTbtTC/9tZ1S4gR+ah1X675OuNRJUdG329hi5LCe1wCE5tMc/ZcZBqLyS5IUhLB8Y
+	 9WNpVhqgaQiM0V9aCjh1WQWnB1xDTnvWMdZ9vnPKPE0AcU4rJvJt0f/TQPEOMVo8KF
+	 K0Pkp6Si8yeCm2EPwegsRkQfiCP7Kekzau8S5BMuvpB+r25Q4VLOKh9KHjRatheYfg
+	 yP5fsHVGfF7KPLnUl1kftF8ovWIg70bc2H2TfHSQ5107Uey3WO1Voeeo1RyKmsK9fc
+	 +7JXpXMoMAfXAXJ1VSnIxmAfl3gjpXLzw0tIAdTw+JFqhg7Wafd8Ebjhvfw6JGC0Dc
+	 8y+mbEWUsE19g==
+Message-ID: <b94d0f73-fec8-437f-933a-e9589f2f3b67@kernel.org>
+Date: Fri, 11 Dec 2026 18:22:03 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261209163830.476066-1-jthoughton@google.com>
- <20261209163830.476066-8-jthoughton@google.com> <20261210100636.08ecfdc4@pumpkin>
- <CADrL8HWkjKOL7W5s-Psk4YGYGOmJBS-m9fa0PCKHyOAO0V9JYw@mail.gmail.com>
- <a8b39a5e-485a-4c7d-ba32-fb2c04408b44@app.fastmail.com> <CADrL8HV0hqxHxeVo8iq9OyMu40omNUBMwdW3-smjaZDzttZBxg@mail.gmail.com>
- <20261211163818.108a6263@pumpkin>
-In-Reply-To: <20261211163818.108a6263@pumpkin>
-From: James Houghton <jthoughton@google.com>
-Date: Fri, 11 Dec 2026 12:20:25 -0500
-X-Gm-Features: Aa3M54qsjHjxTqzYDoAfcbGz-mGBEzhz0uwi-ren1SKLZ8ymQQYO8R77pdsZHUk
-Message-ID: <CADrL8HVhn9aTT4v9-QuAfbRbyo6M_iAqBAym0xDwUEtsrUHfSA@mail.gmail.com>
-Subject: Re: [PATCH v3 7/9] uaccess: Refuse and warn on user copies when
- current->mm is NULL
-To: David Laight <david.laight.linux@gmail.com>
-Cc: Arnd Bergmann <arnd@arndb.de>, Andrew Morton <akpm@linux-foundation.org>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Sean Christopherson <seanjc@google.com>, 
-	Paolo Bonzini <pbonzini@redhat.com>, Jim Mattson <jmattson@google.com>, Jens Axboe <axboe@kernel.dk>, 
-	Christophe Leroy <chleroy@kernel.org>, "David Hildenbrand (Red Hat)" <david@kernel.org>, Chris Zankel <chris@zankel.net>, 
-	Max Filippov <jcmvbkbc@gmail.com>, Dinh Nguyen <dinguyen@kernel.org>, 
-	"schuster.simon@siemens-energy.com" <schuster.simon@siemens-energy.com>, David Sterba <dsterba@suse.com>, 
-	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>, 
-	Matt Bobrowski <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>, 
-	Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
-	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, linux-mm@kvack.org, 
-	linux-fsdevel@vger.kernel.org, linux-block@vger.kernel.org, 
-	linux-btrfs@vger.kernel.org, bpf@vger.kernel.org, 
-	linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Rspamd-Server: rspam04
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC mm/fs 0/1] mm, fs, fadvise: Introduce POSIX_FADV_PIN /
+ POSIX_FADV_UNPIN
+To: "Nabil S. Alramli" <dev@nalramli.com>, mingo@redhat.com,
+ peterz@infradead.org, juri.lelli@redhat.com, vincent.guittot@linaro.org,
+ dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com,
+ mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com,
+ liam@infradead.org, vbabka@kernel.org, rppt@kernel.org, mhocko@suse.com,
+ kees@kernel.org, akpm@linux-foundation.org, acme@kernel.org,
+ namhyung@kernel.org, mark.rutland@arm.com,
+ alexander.shishkin@linux.intel.com, jolsa@kernel.org, irogers@google.com,
+ adrian.hunter@intel.com, james.clark@linaro.org, shuah@kernel.org,
+ oleg@redhat.com, elver@google.com, brauner@kernel.org, tglx@kernel.org
+Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+ linux-perf-users@vger.kernel.org, linux-kselftest@vger.kernel.org
+References: <20261207025825.1253994-1-dev@nalramli.com>
+ <2feb1e8b-792c-4696-9321-b4b1ec9ebf0a@kernel.org>
+ <5c8bc905-601a-4deb-9d75-cd67b58a7b98@nalramli.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <5c8bc905-601a-4deb-9d75-cd67b58a7b98@nalramli.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Queue-Id: CB9BC180014
+X-Stat-Signature: s45586kb6obu3f1wrpgirdoewd4otkmc
 X-Rspam-User:
-X-Rspamd-Queue-Id: CE5E61C0013
-X-Stat-Signature: cij5yprm4j36pzhxhqoi7ym8apdh8qka
-X-Spam-Status: No, score=-13.7 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+X-Spam-Status: No, score=-8.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_IN_DEF_DKIM_WL
-	autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1797009665-334300
-X-HE-Meta: U2FsdGVkX1/r0/UCw/JOJ30TojAU60asvY9jXj4At0LjbbxTyuYmY/G+l3h7AFw0YIsBHFd33o4gtSiDcA7sSvkVI0eKQ8GvGkTQc26US/uJNEQSAcF7dVah6BITqLtJXY0MiLiVnnW+4SquA6lsTkfsWtRLgPDw30YP8J0ypvZcCP/5oOA/PFzTlBNewjCQlrSJtyfOEQHrWnjGcDWguQ3AhgP4uHM2CfRWjyWPMXEPMrDhBbcuxxoU8gWKLyQ3kyPha2z6Cvi0EWGhJdrJSHBCalB0GjXuEm6jJY/UlJzyoFRXk6ExpYfKFgXJ+kO/sqSyNdMZhFQ1HMMmkYrAvnZSFjTBxLyRhU3da+1DpgRQK6Ry4wWk9cqJAj1lGrtmud4N9FarooDYLZQ9I7JvUoJ8xEh+jXz8DANHnboAvsjaVeiASyzyhbkzPhlfVWsO4yhD73tSxG2ysCr0dnyREXvf3L54JRkk7f15ghCfhaacnLiGt4UpDXadAqzlXAf5kUlYfGceEqZa0Tcg/FSBPl8cO/aXYWcnIPdpuFpk0h57FGjccBnHp7TgQtnSDiE2LdooHCSNw3whbhkzxxNbTUm8rbGQ5thS9wPtH4R5JHw8he54Dh5HQBZd2aoi6D11Z9Ymc8MmWGtGS0NNsP+5Jsvh4QrY5CTJH/tOiCtu7+ZqYIS47F8ceVSBZW4QH3HvO3Am5VpSAlwVaHe0jJVyQeTrDzQzjilpTNzCc2MY6YB0PxTAI6zNbr0mdYqrhE1INLaVtpeWnJ6F43FUXABNaciQ8giUbrGtMVs6HMGO0yv5T6tFgb1ZLrqa2P9iGWl9Myn+f1nqnUULHRD5qa26UEikzS304yTWyfNAjD5K4fGHf+TzsJ4PbtXQweh1v1QKEzX1WxW0u7BV/Wd8A+/gZf58bDX9NrhB3TNkhm23b38Cn0et0ChaoTteKjzJzPzKE7K5Z0eU0+NveVoa5ry
- 89O4DhTj
- KrcO6iGWjaPzFOzfUVWk2p4i1hrs7TvkO6IGAnoExUOp0VSWHjJsaOFq0KMdyYOUrRWe2H0rVv1hA5d9TicGir2Iba/mMf6dr7+X6KHDNnYQXQiUpWqtrxF/UZvPeyUPjVkfW0tyGxTrau8lg50Nw4OeYznC0G3YSMJ2QW56iL/k3/gCHew4rNHzI/X8qx006g4GvUSPRHYMO5HvVKT74ZexQFXflcwPeG+OEwLJ8oT8I3eztkbdZXdC3Up4HyEYz+TQiwHK3/6CAz8L35nTYfoDzURt9PndJoCbKpLA9/CxFErailCNP544Ejl4Hs28tk7sQaSSySqLMAfClVWwuSdhPIctmZcIwEOBPb+U1sfmbE6F0F/QgAMePysWi34MlrtBhsoVRQrLAju1AP9IHRi2FY7lEtY9WHYKIYbkvdYMquYBnhRhsXGO/ip47n0OS3m980EKuB0PAUA+Ne6KblNWo44WG/neIi7y1XfyG171MHtNG8hGZ8ADQ0oDO482gK6imb+mGGx7+TQkgAasR+mkdBS7buhkDZeQ4vRExjrGzQUlll8yzNVfo7MycmE/0yrGXuUa8MkCosdbw8F9S2JoWBXZw/qat8KLjfnPNJf84Q1Q4DfXvSpx+Tg==
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1797009740-632226
+X-HE-Meta: U2FsdGVkX1+cgD7VpCKtzZ41DfTUTzCr2EqpLTpswKPR62lW+yQ3+sT9LzA8F5YZvTkT2ud8Qh73bvlyDUaC3ERPhzPOoLqlfvhuaj+yozoVvTwZ0k1DuarZOBtOGElc8WPCNS82hoQYYIUDphffQGv7xnXTHTucx8IiTjxo6NTzlJbarJrB75tVC5wAyWWHEBhUDd17guFD3yi/rfvQZ6DFuz5IukdqEp3pV3rLn70FFcVfbSLMHcR2mEjdqyapentKcXmZ8ABVhe258Eb0bk6dfpBqZsh8seccqcNLmImqbPaVOGlQpbKXumj1mdLbfckqOShDoEXlU706HPsBjTLmFvC4DBnMogEKMzBuh1r1XRknYkdmSI5pB0GMKDKCtZvT1gdkCwvUBmZgBa5GEjcGCNn4hWdhek6YpVVC7y3SHRIZbb7xtkWRZF4yrluty8YJOjQ1gs8/Vwzln67C2cS/jeCu4rsvZDQSHQ4pLm/AHZAShiGzxnd5VzD43kelIgBfmNXiDUctCPp2R9ld4fZ4zgUS1KgRjaQY4hRqBuF07gkKEsmUnHRtFQT3X+3FQsptsln8a0lTReJjUAZ1sG/mVGEHMtPpJ0YzTvi0JAC5MbbwaZ+n4n6gVYQYzGp9XSH0pBGUudS0melGe7u+fZTPTtmOVzsFKK1saWhGpxN6isroTZJ37+lNYj46/8Gr3HZOwq9zgUrUrN7TExI+vgTp0L5DxM+N8KEDKlxvA7ccUL28HrgUsfXS8uorKeQVP4WoE1pDQgtl02V+hnc1FsRGAfuoXs3CC2N7z8whDpe6XTkCt/SD657JGkdUKLaDARTSAFT5AmTTBqAuWwgwU3uULF2B55UdrdgS/mJiN9PqNLdpHwshlIT9WyLk0Yhu8qpmTlgnu+gZt0ZMjmAy0DkFd2cQ7+9H3c7rIWePC55u53AGEMPbOnYh23FfDegFslJwprdfRlAa/kUt1ox
+ opVRMMJV
+ M6xFK8pes49HPctZp0ogMT1dOmUN6OYlCMW0ktc5HnY8Btx2nmKrVEqQdqSDdf0XWW4PtuqHBXQiYEBNpe9R7fHPqUSeFcFqrukfn/iV/5HQiGSOckL3hDjXRnwPqSsguta5SxALHK6yO/poTAty5z7bMelRTElF1YvmgcfB2yGPMXM3p2HX5amXBOxeAIYNadUdV0c30cTLYWWA/2PWat2hdF764sVXSAH9Nu9vnyf7o2A5uGarNuoZ5szkjsd+BFRc3VcIpGRrJQarC/gmxQur+DrkqPQuxVu6ZvBNAcKV+6GgDlp/erYB9IFhqDd5XlAYkYjKp/fjV5O8d1rV5R8xhDd3QonrmvZWdmSXw7aQ/OFJyEdL6BY4QzfkuqOdLJ8doKKSDK7jNe8H5uNXdeYtfWpxidbk68/oiBHeqFiDWDr0qffCaKIWtE+E3TIFRVsfNUyDzP6Yl8L/smUK1bfnW4IZ2ZKVUjPZvluUZgzPxa8UZA7p7YUdcjwwbsKAVBjmAX7fA65U6EMQ2kzKoxMQB+CAHZd1k67J9h9xMswYjZKDV1qAKg1fcSehcM0A0r7nJQUEQ5ITwfrAGZkZoNEZyHSpBPhg8HHnKEiZgmh34eIQ=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -164,60 +152,48 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 11, 2026 at 11:38=E2=80=AFAM David Laight
-<david.laight.linux@gmail.com> wrote:
->
-> On Fri, 11 Dec 2026 10:32:26 -0500
-> James Houghton <jthoughton@google.com> wrote:
->
-> > On Fri, Dec 11, 2026 at 6:00=E2=80=AFAM Arnd Bergmann <arnd@arndb.de> w=
-rote:
-> > >
-> > > On Thu, Dec 10, 2026, at 18:00, James Houghton wrote:
-> > > >
-> > > > If we could make "runnable without an mm" compile-time enforceable,
-> > > > then I could get behind the static analysis argument. might_sleep()=
- is
-> > > > a useful preexisting analogue. If might_sleep() could be made
-> > > > compile-time-enforceable, then we could make the current->mm check
-> > > > compile-time-enforceable too.
-> > >
-> > > I think I'd also prefer a compile time option here, but perhaps
-> > > one that is default-enabled. CONFIG_DEBUG_ATOMIC_SLEEP is usually
-> > > turned off in distros and mostly used for debugging, while
-> > > CONFIG_HARDENED_USERCOPY is already turned on by a lot of distros
-> > > and by kernel/configs/hardening.config, though the default is off.
-> > >
-> > > I'd also be fine with making it part of CONFIG_HARDENED_USERCOPY
-> > > itself, as both the current->mm check and the object size check
-> > > deal with runtime detection of usercopy bugs that can lead
-> > > to data corruption.
-> >
-> > Putting the new check behind a Kconfig (that generally =3Dy) makes sens=
-e.
-> >
-> > CONFIG_HARDENED_USERCOPY would be a good fit conceptually, but it BUGs
-> > on failure (and its checks are more expensive). I think many
-> > production kernels will leave CONFIG_HARDENED_USERCOPY off but would
-> > want the new check.
-> >
-> > So I think something like USERCOPY_CHECK_CONTEXT (bool "...." if
-> > EXPERT, default y, in security/Kconfig.hardening) is probably best.
->
-> Hiding it behind EXPERT doesn't seem right.
-> Isn't that usually used for options that are likely to break things.
+On 12/8/26 06:48, Nabil S. Alramli wrote:
+> On 12/7/26 04:23, David Hildenbrand (Arm) wrote:
+> 
+>>> This is a request for comment on a patch that adds two new advices for
+>>> fadvise to allow a userspace application to pin certain pages in the cache.
+>> Isn't this something that cache_ext would solve?
+>>
+>> https://lpc.events/event/19/contributions/2165/
+> 
+> Hi David,
+> 
+> Thank you for your feedback. I was not aware of cache_ext, so I reviewed
+> the paper and I am reading up on it more.
+> 
+> The cache_ext paper mentions fadvise hints not working as expected as a
+> motivation for their approach. By Utilizing the new fadvise hints in the
+> patch, we eliminate the frustration of the older hints not working.
+> 
+> The cache_ext API is bpf, so in order to set the policy the applications
+> would have to run a bpf program, directly manage folios, maintain their
+> state information, and make eviction decisions. That is not needed with
+> this patch. Since userspace programs natively interact with file offsets
+> and sizes, rather than folios, the kernel patch approach might be more
+> intuitive for the simple use case of keeping pages pinned in the cache.
+> 
+> Furthermore, cache_ext is more of a callback model, where the kernel
+> notifies bpf of events such as pages being added or needing to be
+> evicted. On the other hand, this patch allows the application to inform
+> the kernel proactively of pages to load and unload. This would remove
+> the need to execute the bpf eviction logic under memory pressure, the
+> kernel can make the decisions immediately.
+> 
+> In your opinion, could there be room for cache_ext and this patch to co-
+> exist? For simple use cases, an application can use the fadvise hints
+> directly, and for more complex scenarios they can go with the bpf route?
 
-I hid it behind EXPERT because the new option would just be an
-unnecessary extra decision for most kernel builders. It's a pretty
-obscure safety feature that kernel builders won't know if it's okay to
-disable.
+I don't think we want more bells and whistles if we get the cache_ext stuff. And
+my impression after the last discussions was that getting cache_ext into the
+kernel looks promising.
 
-But if you really feel strongly, I could remove the `if EXPERT`.
+-- 
+Cheers,
 
-> Can't you just make options like HARDENED_USERCOPY enable it.
-
-I suppose I could make it `default HARDENED_USERCOPY || DEBUG_VM`
-instead of `default y`, but I quite strongly prefer `default y`.
-
-James
+David
 
