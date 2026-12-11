@@ -1,101 +1,117 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id DBAEA606A31D
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 18:57:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A30C1606A339
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 19:02:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q+mfpvY0
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Nx4djRiZ
 Received: by kanga.kvack.org (Postfix)
-	id DD3B56B05B5; Fri, 11 Dec 2026 13:57:11 -0500 (EST)
+	id BBCA36B05B4; Fri, 11 Dec 2026 14:02:18 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D5E666B05B6; Fri, 11 Dec 2026 13:57:11 -0500 (EST)
+	id B951F6B05B7; Fri, 11 Dec 2026 14:02:18 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C4C4B6B05B7; Fri, 11 Dec 2026 13:57:11 -0500 (EST)
+	id AAA326B05B8; Fri, 11 Dec 2026 14:02:18 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id A0E136B05B5
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 13:57:11 -0500 (EST)
-Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 29B5AA83F2
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 18:57:11 +0000 (UTC)
-X-FDA: 85532609862.15.2DAC3CA
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf11.hostedemail.com (Postfix) with ESMTP id 52D2E4000D
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 18:57:09 +0000 (UTC)
-Authentication-Results: imf11.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Q+mfpvY0;
-	spf=pass (imf11.hostedemail.com: domain of sashal@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashal@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 7C7336B05B4
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 14:02:18 -0500 (EST)
+Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id CEA1BA0BAB
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 19:02:17 +0000 (UTC)
+X-FDA: 85532622714.19.5D47C73
+Received: from mail-ej1-f72.google.com (mail-ej1-f72.google.com [209.85.218.72])
+	by imf10.hostedemail.com (Postfix) with ESMTP id EE305C0018
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 19:02:15 +0000 (UTC)
+Authentication-Results: imf10.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=Nx4djRiZ;
+	spf=pass (imf10.hostedemail.com: domain of 3tkgcawUKCBkEIDH75DD5A3.1DBA7CJM-BB9Kz19.DG5@flex--ptosi.bounces.google.com designates 209.85.218.72 as permitted sender) smtp.mailfrom=3tkgcawUKCBkEIDH75DD5A3.1DBA7CJM-BB9Kz19.DG5@flex--ptosi.bounces.google.com;
+	dmarc=pass (policy=reject) header.from=google.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797015429;
-	b=Pulg3w/aVFpV+77AwPH/j3OKCzBzjPCsD/jBvQJTYh61qqi7uYT2h7PySFvNTZwQ1O/Ctq
-	7smCY/mYpmy3IXs/FXj8eAR+Q3Iluw7QDOy6r7qy/eZKQGNyE5+0jeQhTwUooVc1QWgfv8
-	nSHewFZb2z942lN240yBZ6pRy1MUi3U=
+	t=1797015736;
+	b=NqYJdYT1d4Lgkr4N6lamqHv9pE6wNZfg6CXgM44z16piX3/VbWKsM4q4sOonbkQdfvq7/9
+	IEBAz5qqic5VfbOVyKzmHZEufpCa/ts8MGvtXinaB4ambLuCPjnzZF/rVjJCcNPuAJbg8a
+	mg6sczg64RH23isjPElzDs+OQPnaA+c=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797015429;
+	s=arc-20220608; t=1797015736;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Y8GZZlaXo5tnMtK2tcC+ceOSn9lgL90JfrvYfmkurWE=;
-	b=FkY2rk+3lLFWgZxDV0uR+5iOF7/acuMcsc18h6k5sbterZqJL+TR+K991FF+6MRfX0hesZ
-	sdTnY6O/uFhx9aXUhkRcfw9TEarY9OchxccefQ9/KLsjn8ff4Cy/1Z/S1WQEfg5UmqUsye
-	7LZ9x1RXXmRAyj9fPgkjUEGPe4oYfPo=
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=PKgmDtgTFz9GihFq3L5oWva+mSrr/P49R74GihSoWPI=;
+	b=DH8lb2Wj/KCN9SEPzkjQ1phaoh9k7O24V154uCcHdpSeMVSuZrEX5gnt+83KhFpw2cmgyg
+	5YkscrR97vg52GvbSwweKwEjZKi1ElHGw81T92Fu9K2rtXocoDfWZjASJG0nlI1YcHiRiz
+	90dNxgTQgChtalvWzQOE9SKYDb2MZXs=
 ARC-Authentication-Results: i=1;
-	imf11.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Q+mfpvY0;
-	spf=pass (imf11.hostedemail.com: domain of sashal@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashal@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id CACCF61755;
-	Fri, 11 Dec 2026 18:57:08 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 040C31F01563;
-	Fri, 11 Dec 2026 18:57:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797015428;
-	bh=Y8GZZlaXo5tnMtK2tcC+ceOSn9lgL90JfrvYfmkurWE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Q+mfpvY0bnWsEmWu/3xAXtEyIFdp5Nk5NIC5fHxFr4t/wv6FVuBFT9egk6y8Gtf5J
-	 YpX/ovqVRM8zZ7nKQHpcNNm58Rk5Q6Tu8SyuwJihruBuQXFCv2Xsvzs+HSfWV3xUwv
-	 EmOk/MBOApX6cTp12TM2OryMnC3r+aSPesZ5dz1/t6b1LhQZ6SK9vYQXurqWeEF6Fh
-	 32s6EuJNkSVZzL9TEjFISoKMcQZrjTChYF4Lu5q7ckYaauIzlKOKtBDmPRUoY3zD6Z
-	 3Ei7FvxNGYXBYkS0zkvkNOiqgtHj0QUf1LUIlPOewkdd++nrN3GuAvOwF+GUEVyjIr
-	 MF4UWE0LJe6bw==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Sasha Levin <sashal@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	x86@kernel.org,
-	Andrew Morton <akpm@linux-foundation.org>,
-	David Hildenbrand <david@kernel.org>,
-	linux-mm@kvack.org,
-	Arnd Bergmann <arnd@arndb.de>,
-	Michael Kelley <mhkelley58@gmail.com>,
-	linux-kernel@vger.kernel.org,
-	=?UTF-8?q?Radek=20Marci=C5=88a?= <github.unusual340@8alias.com>
-Subject: Re: [PATCH RESEND 6.12.y 0/2] Fix ioremap of addresses above 4 GiB on x86-32 PAE
-Date: Fri, 11 Dec 2026 13:56:36 -0500
-Message-ID: <2026-12-11-1-daily-reply-0022@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <179693390501.7.3488757405834672446.1850839084@8alias.com>
-References: <179693390501.7.3488757405834672446.1850839084@8alias.com>
+	imf10.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=Nx4djRiZ;
+	spf=pass (imf10.hostedemail.com: domain of 3tkgcawUKCBkEIDH75DD5A3.1DBA7CJM-BB9Kz19.DG5@flex--ptosi.bounces.google.com designates 209.85.218.72 as permitted sender) smtp.mailfrom=3tkgcawUKCBkEIDH75DD5A3.1DBA7CJM-BB9Kz19.DG5@flex--ptosi.bounces.google.com;
+	dmarc=pass (policy=reject) header.from=google.com
+Received: by mail-ej1-f72.google.com with SMTP id a640c23a62f3a-c525e30e645so82240466b.3
+        for <linux-mm@kvack.org>; Fri, 11 Dec 2026 11:02:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797015734; x=1797620534; darn=kvack.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:mime-version:date:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=PKgmDtgTFz9GihFq3L5oWva+mSrr/P49R74GihSoWPI=;
+        b=Nx4djRiZxdKkaU2pnEn0TEp+udqDcA198S9XXeRZDyfEg3fldssIsuHnqO2T+WS72Q
+         yB/fAoJVmFVaaVkk8J3qozs2RwAal155yoPY6Olkx9oxBS3fmAAI1tAgy372vl52Bv8R
+         cCqskz23L2beOUGyCCP1Bkl902Q7yPTtOuuW8mpLCYP3fUWMCTTlezSkJFQU7021ePG6
+         IYuj1AraXz5XdQ2YdvCrwC76n6n71Q9B+Gi1HuninPq4d2ddtPfbZ/DtktDL5f38AErM
+         MgxwQzR/MYYHhmNwa6bVX5rRMnMkCK4+KSqr1Q1q4h6mAmgis1dRxr0tl6UOgyKbLNIY
+         Exig==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797015734; x=1797620534;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:mime-version:date:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=PKgmDtgTFz9GihFq3L5oWva+mSrr/P49R74GihSoWPI=;
+        b=o0EeiUC+N6YXpFGJ/zfdWmxwc+8LSyUczAp9X1eQXMhLnrUI7QXgjxUL+EKNHMzUtP
+         RVLe4tshchGmW2MuGhixFU1ivP+CYMAKwIePktaQpJs4muS0amDqwY6j8NIZD0Bg2IB9
+         6YnrjbVSbx6U2E3wprKdZ6NdfMu9b/lPkugzpVE5oOPbM2agXBsCvVjFpPFgO4vB3oxT
+         nUMmbucLGYVYcJNt0qmVIEiMvE3jU0VTLnlgXK7fn7lrM8sybQPfkMvbw5LTs5lxNlw3
+         u/CMcij11r4ag54s/DRv2qByOXmXeIW79qxGByZ+CUJRGEayU8rMAYhA54UhaHHiRuph
+         CzlA==
+X-Forwarded-Encrypted: i=1; AL+hErHmJQfJZM0qSl9qdMtX+biVALbkoExPeCSkA1h1kWIniFUHlKcMCThvwU8aQoVmch6Ew0mmKKDedA==@kvack.org
+X-Gm-Message-State: AB4q+uFp77RaFS7ZYhTqELjC9yoB/I0YKqIk5u6HVqkZMVpzaVw0OxMF
+	EbITGAr2gki6D50yUuzfzvg/i27IVAa8SDO0K7o1hqsFqtEeLhisWXpCbFUw/gkY3YBXPqtC2uA
+	dSQ==
+X-Received: from ejcdi10.prod.google.com ([2002:a17:906:730a:b0:c55:88b4:9956])
+ (user=ptosi job=prod-delivery.src-stubby-dispatcher) by 2002:a17:907:3f28:b0:c51:8c15:7eba
+ with SMTP id a640c23a62f3a-c55d10f84cemr277241566b.16.1797015734088; Fri, 11
+ Dec 2026 11:02:14 -0800 (PST)
+Date: Fri, 11 Dec 2026 20:01:41 +0100
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+X-B4-Tracking: v=1; b=H4sIAJVIHGsC/x2MQQqAMAzAviI9W9gKivgV8TC3qkWZsoEIY3+3e
+ AwhKZA5CWcYmwKJH8lyRQXbNuB3FzdGCcpAhnpLZsDDZRdxlRefxO48L482LOwNUTC2Aw3vxOr /6TTX+gEYwXHvZAAAAA==
+X-Change-Id: 20261208-kasan-fix-vrealloc-1dbec022d015
+X-Mailer: b4 0.14.3
+Message-ID: <20261211-kasan-fix-vrealloc-v1-0-609635090743@google.com>
+Subject: [PATCH 0/2] kasan: hw_tags: fix shrunk vrealloc() poisoning
+From: "=?utf-8?q?Pierre-Cl=C3=A9ment_Tosi?=" <ptosi@google.com>
+To: Andrey Ryabinin <ryabinin.a.a@gmail.com>, Alexander Potapenko <glider@google.com>, 
+	Andrey Konovalov <andreyknvl@gmail.com>, Dmitry Vyukov <dvyukov@google.com>, 
+	Vincenzo Frascino <vincenzo.frascino@arm.com>, Andrew Morton <akpm@linux-foundation.org>, 
+	Uladzislau Rezki <urezki@gmail.com>
+Cc: Catalin Marinas <catalin.marinas@arm.com>, Dev Jain <dev.jain@arm.com>, 
+	Jeff Xu <jeffxu@chromium.org>, Ryan Roberts <ryan.roberts@arm.com>, kasan-dev@googlegroups.com, 
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	"=?utf-8?q?Pierre-Cl=C3=A9ment_Tosi?=" <ptosi@google.com>, stable@vger.kernel.org
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+X-Stat-Signature: 8xfpqg3wnoyrqwsp9yceg9p3bmfnsfdb
 X-Rspam-User:
-X-Rspamd-Queue-Id: 52D2E4000D
-X-Rspamd-Server: rspam03
-X-Stat-Signature: g7uz5rutnud7fqt4zensgqnpduwr17ff
-X-Spam-Status: No, score=-9.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Queue-Id: EE305C0018
+X-Rspamd-Server: rspam09
+X-Spam-Status: No, score=-21.7 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797015429-19226
-X-HE-Meta: U2FsdGVkX184nK+OfeRdYmjZorV1ZpKKrndC4yop6I9h0r4st2RHr4RqVJ8aZvL5Um01S+dv3Le/Kzi27yQiyDR4CzP6N/85jOOxkgWIN1lvd+KcXHRuyq7mloxHEmJRQcc3HXMqOhsvEGBPLmDb9A2x0OrlGxYkzfo4tOKL0BDl3l0/UrlTI8rPjiDTmuU/iSw4VUDEDrRjxIpwb7TXtOFRlOCLVckCoyC2q0x4aHMNVdNgI845djoUBY62w8K3DTBFWvarPzbIRD7JblGsSn5WUDn3spKS9tWSazYn0L5ut+tPV9CFCqg+YxCnpUXMBEhdeinPyxjA7uyQvAfDwP3YOgfQnTEoDdl8L1tjLtoMJPdrAN6CUQNLr0wYJr2EFqaMrwUO37NYItHJYveFfWMR1BxB4u25PAdJvHXm8kXTZawJvQ1n0gf/zQeuhwNRsu3LIrlagiqW4QupjL11gfPzk4KK/OktSJ9qNlIzMyHTCaKc8oHVn8vztP+0G7o0R6AKi85dcsGQ0wWPFvdmrFuF+UKF/5M9lX1SqI5BM97Nt0QJmBqjGXK5cokT6kReiLVGIFMeSnoVQYVPsRncpaDJwQiPQkzDEuZjASZiX61R0DW05VUIBj7GVROcpA9o29/KeMjeI4tj8xAxOBNn0vgMtQiaH5b3BD/Yr0Ciy5cqfz6ho5BdemILP6o95FlBrj0vt9se6FkAb5Hfw1que8l57GhtQnTEPtKJmPihXyLZZJLHAVtgCwDKomocpbtfGOEHa+2Umn5ZzpEbTpp4ElXH5Gsm20rz1KHlWivvoIEm/Z3V9uR/PKMPUv9+WurK/iRq4yMuUpRL3t4N4rI4o37gZqXOuADQz6qvIZUCw9wiIRGD34Qb+vEUPIKVMIBqAxsVaQcOn2DSkgtGtELCZK5MXsAel2Da7ZCT4RCbEYUSTtKPi017qsaWU2jD1qQg1/9CYSOP96n3lI9Zcsc
- jpqyWeVU
- vazY/YoChyyYVRRxI3c1x4SpzDahuQ+WBeTglKZHYn2UkUmi3dYFLJnoQwposPM/l+2Qer8atgEdQ0If1i4OkmcP4BGXP15RnVO81a7/RsMfi5UNSSk1Ua+oNxvIHqXM6Iq1JEGw5vIywPlWhmMR0dLCSZQBAzrBuCzERFS432WuQ0KTcSVe+g8xDa68KJIIJQFIjolmJx7H+Y/rK+mqTT6yuzdWaKP/LWg2YrpLiYBBY6GbTL8hLDsfiYHNtZm9469CIZ5gBWiVGc5iaLlp/hyF9UhKXyz+8JOnA+bOivFzgi+2H64ff8tpw1qFNmuhGAAO6IPCfcf71zgnvp4MR2s5lf+c48sQeJ/dhU2bFABFrLrX6bLUgQg5L9XcgPFEuaxkjayEy6VLHzGoa9k9AaLQBpxtpLT1zyFEoIbbapsG1UtR0THxuUs4kwzJpht6Ly0S+wBYUnLfrziZk4B94Wi3Cag==
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
+	version=4.0.1
+X-HE-Tag: 1797015735-600333
+X-HE-Meta: U2FsdGVkX1+1aXaSHYOCz3i3b6JgxPxN8dz4F+ilvEYktcRc9QTN18DzvMlmETdx6QhIIN4m4eG5d+VhMoAwBVWjl98Ah/hmdOcBHV9BO8/MOxtksvZrQ+zAJ4nUjgYtDqdjlbDLAxbnQR8VDp2Wd4kS2SSF21qJTiPyZuT/WsfbYm/jvuVplJwipSUwPtAacRyrTVgxNZ4zX6AfoT8PjPKGKsMK5AVxO7bfnb8qb+7CeYHdfIjDdv7AFtzntcfb8iuhLiBXL1S14xxsZH0e+YjyGbnFwuRiTMuLEQVuUgJakOafYW9Kl3jPdqkVNljsPbBmzLw+6ZZMywJ7IUEkI0h43CkvjobCMJlnjW8zI8QVxhT9RG6US1jArIJB1MDD4EVozqPjoPTeM9Xh8KdfRsfVDT2FJpkLWFl/1shNYZt2cVoTWf0gqaCKl5jg+Nlt5975V0mfi1jYq15wLcEXsw2FTX4IHZVy4csVBCwfrzl+x3BSYcS5qPB1lUx+6EEip9oGeiKtOOKx7JGBExaE13gy/HFDch9pBG+7MlaEclZuLsWIkf+n7illVI1fAeFzAOAtdXA9fn4FnFzx3YzCyLjJUuVpDSpnzSseWZNaVW9qHZOHFsvaqkSRcryQIFN8dyAQ8RECXuuInwz7mf/JuK1v8c4hhWfTcY2dQjtJouQpWklCahtQMFy7qeSQqdxClGznodX1xoCyqvHwWMifKEQIJjUbD1Qti3tbCnUKNxzaP4W6iBnaAI90DUYlBZD+M0CyZW/wmDH0NSQT2D/z88quM5e6GoMmtQzUc81AW+OOslhVptD5wWoAS4ZHNi5CzU0cCleLauVkGytdmhjmpxH5c0eqlRQB6m8jlBBxBUZ/EKIkKF0cKYKheD4dql8vGTfQiIvQSZ9HSGuaeBAX40ajwlfq37viLYRqWN9eI8HidC1IQ5R8hcM1Lul5ho+3w5jLqX8E5/ZMu4YuFiO
+ GIXBUes4
+ WILBpXcR/7M0XjF/rActjXJ3KllbJXcz/4c0Sz4DEzikjzZWBtiCPtJmKusWiEkfMZd+QyJZdGXOtSwUmwaVpmyZg+H43XITLWCI7Fh+Zou5yOmTbDaFN4zNv7LvZ//0wX6ltRNmN1EYShUqJphGmRzVewNi0m4ioL6/zcX586tUdKVkmk/DlJ8iw9NxPYii3FZKCvYmKqnf+S18Y0w7D3d4a/nDOlETSHz97+c3D4crflP7nAlA5jJ2RS/DzzQmQx7hfZbY125yExLHiBlL//wdi0or7/krn3vEma/1KvAuKi0+bLDN+153twMRZJapo1F/C5F9PQ/KynuF4jnquJQiaJjVPjW5qH8/XFfIkC8bTRFq2ffdLt5kmXd9k8RqgTATxW1qqPnpMAaeB1qpgMBl1jEsLoqBdDjwzCUx3lLxI8gogynvjEbLDZ0HDKAWPo9NqKYB3v6SRwTJBSW8bra8vHoVHi2j1wc9NFXOEqDu7XbvcO1VUDeS4PGnTkDSsbaNUxU8Y9BG4z1PMx8SRuM8PcklZEAqem7sqYlVJSgiYttafObFNu6xCMR7ClleHLs/935m1HVVKK1r1Iby459NLGq12z2ZYMkcig8FgYc5lEwqMcdXzOwWf6JmhEiTeZnC4Y40fTM6p8ZF3NxwEqfPSqkIwJIXRDjUpGE50Wa8EtiC9tgA95LzUF8biT67mGTfaBUVOV2T1eE4c9ryduFNnSyTn8+ZCucUyaMZEEXwYszch0RyEne2fJAYtXU+CdarUEq08zYfh9ih95EoDr0AMAE8zBYAKGZu7LAmaTxP5GIj9L+zT9P2t4eygacQXB4fP/FOGzynqCazAYtjlyl+a9uQx7EgWZnmIGR8WZk2R9HhdnDTUXQbwWU9fE7zyTAe5B7gXp9hUq3mWWRJRIx04ig==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -104,19 +120,43 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> I thought the problem was potential impersonation, that's why I
-> provided proof of my GitHub account which has a 7 year history. But if
-> the problem is the alias itself, I could send a v2 with the only change
-> being the email address.
+(Based on mm-unstable @ commit 6e0881316159)
 
-A v2 that only changes the address helps if the Signed-off-by is under your
-real name, at an address you stand behind for the DCO.  Switching to another
-alias wouldn't help.
+This series is a minimal 2-patch refactor + fix for a bug in KASAN_HW_TAGS
+which fails to poison the shrunk part of vmalloc() during vrealloc();
+see the fix for more details.
 
-The series also still needs an Acked-by from an x86 maintainer before it can be
-queued.
+The issue can be reproduced with existing KUnit tests on an MTE-capable
+platform, with an IS_ENABLED(CONFIG_KASAN_HW_TAGS) kernel booted with
 
--- 
-Thanks,
-Sasha
+    kasan.mode=3Dsync
+    kasan.vmalloc=3Don
+    kunit.filter_glob=3Dkasan.vmalloc_oob
+
+Before this series:
+
+  # vmalloc_oob: EXPECTATION FAILED at mm/kasan/kasan_test_c.c:2029
+  not ok 1 vmalloc_oob
+
+After this series:
+
+  ok 1 vmalloc_oob
+
+---
+Pierre-Cl=C3=A9ment Tosi (2):
+      kasan: pass struct vm_struct to kasan_vrealloc()
+      kasan: hw_tags: fix shrunk vrealloc() poisoning
+
+ include/linux/kasan.h | 16 ++++++++--------
+ mm/kasan/common.c     | 26 ++++++++++++++++++++++++--
+ mm/vmalloc.c          |  4 ++--
+ 3 files changed, 34 insertions(+), 12 deletions(-)
+---
+base-commit: 6e088131615932d9434d443b97ec29084b5e96c5
+change-id: 20261208-kasan-fix-vrealloc-1dbec022d015
+
+Best regards,
+--=20
+Pierre-Cl=C3=A9ment Tosi <ptosi@google.com>
+
 
