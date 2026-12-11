@@ -1,105 +1,102 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7DC3C606A33A
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 07:36:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E7073606A31D
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 07:38:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Zin5AV+L
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Uc5NHT7V
 Received: by kanga.kvack.org (Postfix)
-	id 8A8E16B0673; Fri, 11 Dec 2026 02:36:28 -0500 (EST)
+	id C7FD16B0675; Fri, 11 Dec 2026 02:38:29 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 833096B0675; Fri, 11 Dec 2026 02:36:28 -0500 (EST)
+	id C2F666B0677; Fri, 11 Dec 2026 02:38:29 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 748D66B0676; Fri, 11 Dec 2026 02:36:28 -0500 (EST)
+	id B1D846B0678; Fri, 11 Dec 2026 02:38:29 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 560206B0673
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 02:36:28 -0500 (EST)
-Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 752E3A84D1
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 07:36:27 +0000 (UTC)
-X-FDA: 85530894414.05.D5B6C84
-Received: from mta0.migadu.com (out-103.mta0.migadu.com [91.218.175.103])
-	by imf08.hostedemail.com (Postfix) with ESMTP id 5E41A16000F
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 07:36:25 +0000 (UTC)
-Authentication-Results: imf08.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=Zin5AV+L;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf08.hostedemail.com: domain of ridong.chen@linux.dev designates 91.218.175.103 as permitted sender) smtp.mailfrom=ridong.chen@linux.dev
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 492E66B0675
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 02:38:29 -0500 (EST)
+Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id D8046408E8
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 07:38:28 +0000 (UTC)
+X-FDA: 85530899496.28.DF1BA64
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf11.hostedemail.com (Postfix) with ESMTP id 1B9F140009
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 07:38:26 +0000 (UTC)
+Authentication-Results: imf11.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=korg header.b=Uc5NHT7V;
+	dmarc=none;
+	spf=pass (imf11.hostedemail.com: domain of akpm@linux-foundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796974585;
-	b=PZ0ivScDk3tKNuRmqQqHCVfffmRCiWwPWfYCiUm8yW9Yk4gqwe+mTBMz2/xFwESqs9e9wk
-	nPVXpjS3sauCm5OvxHDjTXsNYr2eq9om2kNNMftjSRP2bX42g0J10gAZg6BTkSFbHdjYzL
-	1LgaVf32mlozIlrqaeM516lVjWswUX4=
+	t=1796974707;
+	b=4L88mRO8ZxPsfZBTS8qHeqWTNfLrafUEIGII8WApipOvJGRAIJcmbqazaBD4FqPC66K98Y
+	69vIpq8v48xq2uaqmE0g0LOWg/Qpg5gXc7EGZZw5zVAaoksSUTwmSIBrpwTrcYaL3kTFsh
+	4P/KfgZis7Zc0TLKHt4uGsX7x8KC0M4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796974585;
+	s=arc-20220608; t=1796974707;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=SLvC+7dVgy0G6liDQoeGSnv2LzWnHFohud7Yu0JWKeY=;
-	b=EpqQHkDHvUQiHfoHHOo+Wn9sn/64W6rgPl2Ou2qxGgQFlZaX3Mi/pia/nT+LA0yFfzC2Lg
-	Q1K5oKhRUOP/MhF9V/QykDXTxjGbQBUXXfYP6zAqrUucbs8278U9ovEIcqxJGXnFnU2QgA
-	BUzkomJr7QmxTApR2FWTtPM3DRRt9KM=
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=I053qOC8eqVt2d8WWvxQwbTfkEBuT9c8mEFC7TDod1w=;
+	b=o44ZiuUpRuSv3XozgEYbNYKPERORPERMUwyFrt2ditFhzCYcILUqAkcdBRAY9OhvPdOzbv
+	kO4wK1TFDvrj9+tpsDhdm+BHsL+e+7ESpbPVU2w3v7DoQ7lastApiWutODi7JmLlRyKnM5
+	OFtgwFuDKWZzKuOQ/yEcQ3S0zPCEFqc=
 ARC-Authentication-Results: i=1;
-	imf08.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=Zin5AV+L;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf08.hostedemail.com: domain of ridong.chen@linux.dev designates 91.218.175.103 as permitted sender) smtp.mailfrom=ridong.chen@linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=aBlOVJgnB1UTGPD6JKcgzkeo7EQwBeWc6oXVruEylUI=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796974583; v=1; x=1797579383;
- b=Zin5AV+LKtS5+sIJkBb41oDTbePKIZKGnXrzLGILKYxB1BGmC7QGTTh4dlwrVM1in+SKnZp2
- aW6L1rwNyXlITDZxh0YdjbPAYaw5PldxOgQIXmhVJb3nyX9Ezulv9T/okV74ys11B9+S8Wq5WLC
- u0i+ffLj9KUBaQLO9LO3PqnY=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 3485dcaae46a4cc1;
-	Fri, 11 Dec 2026 07:36:23 +0000
-X-Mizu-Trace-ID: 3485dcaae46a4cc1
-X-Migadu-Flow: FLOW_OUT
-From: Ridong Chen <ridong.chen@linux.dev>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Kairui Song <kasong@tencent.com>,
-	Barry Song <baohua@kernel.org>
-Cc: Michal Hocko <mhocko@kernel.org>,
-	David Hildenbrand <david@kernel.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Qi Zheng <qi.zheng@linux.dev>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Yuanchu Xie <yuanchu@google.com>,
-	Wei Xu <weixugc@google.com>,
-	Baoquan He <baoquan.he@linux.dev>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Yu Zhao <yuzhao@google.com>,
-	Kalesh Singh <kaleshsingh@google.com>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Charan Teja Kalla <quic_charante@quicinc.com>,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	Ridong Chen <ridong.chen@linux.dev>,
-	Ridong Chen <chenridong@xiaomi.com>
-Subject: [PATCH] mm/mglru: account refaults regardless of the evicting memcg
-Date: Fri, 11 Dec 2026 15:36:11 +0800
-Message-Id: <20261211073611.3162162-1-ridong.chen@linux.dev>
-X-Mailer: git-send-email 2.34.1
+	imf11.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=korg header.b=Uc5NHT7V;
+	dmarc=none;
+	spf=pass (imf11.hostedemail.com: domain of akpm@linux-foundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 4E37B4085A;
+	Fri, 11 Dec 2026 07:38:26 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A612C1F0092B;
+	Fri, 11 Dec 2026 07:38:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1796974706;
+	bh=I053qOC8eqVt2d8WWvxQwbTfkEBuT9c8mEFC7TDod1w=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=Uc5NHT7VyYRgcU2ewQ/jbuydxVAE09ZHxbkLuw4/jwoIqHgAJO8NpUatLK+6wQZNw
+	 cs6GDUCQLEXynCRd1AUrkNi+6xfb+9qP+OZWG/KrKRGWoeA9NkD3D74D1xWdm311EN
+	 V+SgPsiPg+xfBHCZlqGYIYukRvhYFd1YqQk3fYxI=
+Date: Thu, 10 Dec 2026 23:38:25 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: Zicheng Wang <wangzicheng@honor.com>
+Cc: Ridong Chen <ridong.chen@linux.dev>, Kairui Song <kasong@tencent.com>,
+ Barry Song <baohua@kernel.org>, David Hildenbrand <david@kernel.org>,
+ Johannes Weiner <hannes@cmpxchg.org>, Qi Zheng <qi.zheng@linux.dev>,
+ "Shakeel Butt" <shakeel.butt@linux.dev>, Axel Rasmussen
+ <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu
+ <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, Baolin Wang
+ <baolin.wang@linux.alibaba.com>, Yu Zhao <yuzhao@google.com>,
+ <linux-mm@kvack.org>, Ridong Chen <chenridong@xiaomi.com>, Ji Zhang
+ <zhangji1@honor.com>, Tao Wang <tao.wangtao@honor.com>
+Subject: Re: [PATCH v4 2/2] mm/mglru: deactivate anon folios into the oldest
+ generation
+Message-Id: <20261210233825.5f4a420baa118aaba1755dfd@linux-foundation.org>
+In-Reply-To: <179697436667.1765650.960225189218678418@honor.com>
+References: <20261127031110.1034854-1-ridong.chen@linux.dev>
+	<20261127031110.1034854-2-ridong.chen@linux.dev>
+	<20261127031110.1034854-3-ridong.chen@linux.dev>
+	<179695513296.1693072.7105032761120722304@honor.com>
+	<95880337-69a9-47af-afd7-b06bb80bfb56@linux.dev>
+	<179697436667.1765650.960225189218678418@honor.com>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Stat-Signature: okykg84dbrj58nji84tfpd33rfp4amoh
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Rspamd-Queue-Id: 5E41A16000F
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1796974585-878846
-X-HE-Meta: U2FsdGVkX1+IWS0xNhAS2ZA7PTwYhW/06exJxMV76ihVMNl2mIhsIOiiH4FbxwU9GfGZuDfgxHGu+Rt9T4ZbwWHyM4o4JK/e8d3ps8QPHE51dlSUHCVuEz/FaPTg3mpiyMztiqWiygfUlpgwExqvGrOI9KNhYqXSBijGkuv+HcCIXq+0NvwwvWoB8d+ycCcI+lmv8YCL6Spkni+h11kVrFMSHBOol7w/fcJmRd8DPs9S2mSXNHTgTyWcx2MWa+uafBmWtrFb77K61BZt+OUf3s5WH8S1gMJ+XlUaTlPiM6UmJByvnqikh332XaEEpy0AOD98bNQEJaMKMYW8fMlyIihbv1JZqL1aajKj6teTAx0dvJI6x/ikQuakOrswyUvtbip4WeCrRGH8M2bot4QetDlYdebRCQCQO2/4o2lGYyfOiDcPhfyvrnvZaigrbNFuNy0G322Es3+/DF8CkhWrQH65V7zAWFdpLcR6NljvKq8tscvJeT2R5YtJ0+T+XnzuY95XhEGvDSRgICmchwvG8YMRDbSPavNWJMY07swbEHxr4thaMPKMjYPEtZ4PK4VkW53bCqJPlAMO6xmMvaM/VsFpgzKbAETqGuOaaVYpTHClsc/No/IFHQ10LjIsiCqsFZ9w9HnMLzr/y8A/ZBqpztlLAjJnoQFo5o3DQPvGyRgNeuGOiLJKx7n54AWl6DKkhsdNu+9y7nxTdYUllOVx5nL2DGxkI5QcmVcVHapNUnEeqYtspWrVzxgmwI6TAGWDNjwYMjWxM5IjE0VUNAwfwovyOf91RE0wIDzt1CzdkhyZ6ihnkp0iBwOHZCDqdYJbaM6p0lgSxPsolbDZ0rkiXc1FUUXUg/JW+KYTGgJHp/Ch+uoDnc591RcsHiLVtj9wFLIA55pYGOvTEiNlGPftAaHg3HthxzNQR4+ykeCAjecOVuEyTGjkl+P2+6xJwk37AonztCpMDNPQ/iqTiqZ
- lDA3shdC
- vJTlP3KTMnadaPlk9xTBLsJX5rhMiD0L/K+WdlqDo3X69raTaCyQTvHp8VWGZPA1edm2wmbwjYmi3WNi6OSbnwtmoUuXoBYnA5Le5eEgtUxVH6v2fvwGcBYcA1/eHv3ClbDnKtw2i+waSJ+k/cu/VYR9wgbajGUftUbRD1+ju//ExJjbdoUpMDX8Q5gKh9ze/uc/zCNkp5Go4DtmggSYWM5oOSTevY/Hed3QGH1P3geFaReH9lcblhT2tAVWtIEDzaDRnEkkZCijz5euyeTjvdRBjemfHk0976uYvys7b6owy0toaB5j6oxf7C76bXx5v/PXrLY1Z3d2HBG1pEU5RtaJ7UHCjylOMXSfObJgsYnzBED4zkJGaxsauX9TBdle4WDoJuPHOIWvZ7Io3Vgw/2PcJG1n+113p6JAh4Zu7qeszTcoTiGnNua4ra1HcvCzx9iqorLjDhRsfugHVQHdktpv4Cg==
+X-Rspamd-Queue-Id: 1B9F140009
+X-Stat-Signature: 9cxghscmfnp1usstr7yxrudkebat7oqx
+X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,NICE_REPLY_A,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796974706-959608
+X-HE-Meta: U2FsdGVkX1/P0Dw7zGM+uV3lAJquc1riWgRJdpEMRIP1O+iXMni6aQcg8RYbkKXoHFPfDtlVsfigy8XSPMDBCCbIz0ykBN7UWPmUYnBsgkl8LD5L9JK6kzIBwLf6kV0ev7fnG03EMP3FSFFZTGMZSwZ4Cgu/ubW0X7hkC2lJIVZqWeHR0T4Oys53iN4PiZIxKvvFzWe/4kewXYiureQp5DwTGWLQath7ThpyQ/NXzctIrQnptQHOosvDqsVic7JtV4whaUp+Mz6dtD1Dc4Vs8sCJdyzXxOpTbeYip25YGxhuxzrhwXbv46CWFomx4j2+9AkqKZAqQEpb/2SQ8n5L9u/jsiERNanbpSeNUruerVxgmBS4E+KldH0UL/QwmCGfyy8aOhd8A48I0goUkh9TPN97L2/0bZbKM4WLuB57EMnrvqNEUSpqDeTDGwuJ/y30jJ5ep/XXTBzoJtF9Yl7iG/xk8r3pRGVxKt12z7pcKdONaX4ZqoKF71T+tNtEv45A6FnsXfcYCpee0nV6Z6jzwQZh2gmJCIt5REt3TbvoDrO7E+64phZr7U/k7fE8PgR8GLzUwz4f0+sIGeWZHiBUyefDOjEUQ1px2IQ2zjanwi9qm33lgJ9lRZd0DxiojrkWPUaDbIZqxx88UEdFb5/HkvH25lAy7efi8UHLrJyZAxZUHVoOh5/0+IglnvD3yIzVDDmZ1hmpWhh307a65YLOLL1HI9pM/fSUiWD03bPfeqqopgYwwDNRAEAihYziDvMJBqXtK+95A/jn861/EwDtuVhiEPTZ1hvu1h7Av8h/soi6m8nx7MI98lFmpJbeAFt495CPd04W6AyHOhXk5I1zBgubSsvirB0z42DvjH7POtNk4UI+hNsq1cxBSkk9CmQzFFY8qUTVInFsZU8qXfcWSiAI9rt/nKKGzaMLlI0n01YPz1DzFGwH7PGoEpU0wtsvvxfGmBWOi2thf04kiAz
+ SATVNnqi
+ wkHAgcGGxsbXkE1ov5rLEQkSuUYFx52YdA8Q9Wdo+b5Frr97u3qOWXMjEsbe5/Ol8IlB+wUYgidI5g+n9SzhdLo2xUF4PQN/zVM206yIyM6UsFYmRQaFrAFdZbjm/a3BnEfa4jtshm4FAqX6JJhU3rpQS1WjmD15wrhvHXAvVaPU1L3KGRZx3yfFo6d9Nwix5D1KYWj7VOEtcIG5Px72Xb+roHXH24xFVf5xJIzYDGrzB81vkgwo8aeWdzluBYeWhDX6CTK9Dy7zELNAsCs0fRW9G04P/1Q3NmOP82HKp9tTaKUOMCqvi60LW/NtUJNegkCp8NSoXk9t3GvtFnLyXf03VfPZugz4ruLPd+t3aqQg6k9vJDhVke8xaDDi2chQVJtlV0WLbh3kR4rC5UYdS2LfxpWT0R36H5Nl9n2Ei+NMLBIR/P6RcIalcybudLyAIV3Q4GEKTzWH6+yDHU9ROBIWRFXa/YMESF4gE+ojaHQ/gwmCWPohJO9stROYGcwHgibDHyW1CXWVwjKw=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -108,62 +105,14 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Ridong Chen <chenridong@xiaomi.com>
+On Fri, 11 Dec 2026 15:32:46 +0800 Zicheng Wang <wangzicheng@honor.com> wrote:
 
-lru_gen_refault() only counts WORKINGSET_REFAULT when the lruvec
-decoded from the shadow entry matches the lruvec of the refaulting
-folio.  When a folio is evicted from one memcg and faulted back in from
-another, the refault is dropped from the statistics entirely.  This
-happens whenever file pages are shared between memcgs, and also when
-the evicting memcg has been removed in the meantime: its private ID is
-gone, so the shadow resolves to the root lruvec.
+> Agreed, and thanks for confirming the preconditions.
+> 
+> Andrew has already queued a fix on top of this series, so nothing to
+> send from my side.
 
-The classic LRU accounts the refault to the memcg that owns the folio
-now and only uses the shadow's memcg for the activation decision.
-Reading a 200M file in memcg A, reclaiming it, then reading it again
-from a sibling memcg B gives:
-
-                              workingset_refault_file
-                           classic   MGLRU   MGLRU, patched
-  A kept                    +48648      +0          +48643
-  A removed                 +48648      +0          +48643
-  read back in A            +48648  +48643          +48643
-
-Userspace that watches refaults to detect thrashing, such as Android's
-LMKD, does not see these refaults.
-
-Account the refault to the folio's lruvec before looking at the shadow,
-like workingset_refault() does.  The per-tier refault stats and the
-workingset handling still require the lruvec the folio was evicted
-from, since they feed that lruvec's PID controller together with its
-eviction stats.
-
-Fixes: 3af0191a594d ("Multi-gen LRU: fix workingset accounting")
-Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
----
- mm/workingset.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/mm/workingset.c b/mm/workingset.c
-index 1504f91cdca5..475b390977f2 100644
---- a/mm/workingset.c
-+++ b/mm/workingset.c
-@@ -302,12 +302,12 @@ static void lru_gen_refault(struct folio *folio, void *shadow)
- 
- 	rcu_read_lock();
- 
-+	mod_lruvec_state(folio_lruvec(folio), WORKINGSET_REFAULT_BASE + type, delta);
-+
- 	recent = lru_gen_test_recent(shadow, &lruvec, &token, &workingset, type);
- 	if (lruvec != folio_lruvec(folio))
- 		goto unlock;
- 
--	mod_lruvec_state(lruvec, WORKINGSET_REFAULT_BASE + type, delta);
--
- 	if (!recent)
- 		goto unlock;
- 
--- 
-2.34.1
-
+Actually I haven't.  I did so for testing purposes (and I let an email
+leak out, sorry) but I wasn't able to measure any change either way so
+I let it go.
 
