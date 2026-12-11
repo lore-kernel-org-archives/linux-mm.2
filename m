@@ -1,106 +1,101 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 929C7606A31D
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 01:25:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 49146606A31A
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 01:31:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=oHYpYCEy
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=wbp1C/gI
 Received: by kanga.kvack.org (Postfix)
-	id A10416B05B9; Thu, 10 Dec 2026 20:25:03 -0500 (EST)
+	id 6757C6B05B0; Thu, 10 Dec 2026 20:31:51 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 9C0B76B05BA; Thu, 10 Dec 2026 20:25:03 -0500 (EST)
+	id 64D806B05B1; Thu, 10 Dec 2026 20:31:51 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 8FDBC6B05BB; Thu, 10 Dec 2026 20:25:03 -0500 (EST)
+	id 563EA6B05BB; Thu, 10 Dec 2026 20:31:51 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 403336B05B9
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 20:25:03 -0500 (EST)
-Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 99A95C08B0
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 01:25:02 +0000 (UTC)
-X-FDA: 85529958444.05.3359F54
-Received: from mta1.migadu.com (out-156.mta1.migadu.com [95.215.58.156])
-	by imf31.hostedemail.com (Postfix) with ESMTP id 64A8320006
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 01:25:00 +0000 (UTC)
-Authentication-Results: imf31.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=oHYpYCEy;
-	spf=pass (imf31.hostedemail.com: domain of hongfu.li@linux.dev designates 95.215.58.156 as permitted sender) smtp.mailfrom=hongfu.li@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 377726B05B0
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 20:31:51 -0500 (EST)
+Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id ADDC11208A7
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 01:31:50 +0000 (UTC)
+X-FDA: 85529975580.19.4061D12
+Received: from out30-98.freemail.mail.aliyun.com (out30-98.freemail.mail.aliyun.com [115.124.30.98])
+	by imf28.hostedemail.com (Postfix) with ESMTP id 31BC4C0002
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 01:31:46 +0000 (UTC)
+Authentication-Results: imf28.hostedemail.com;
+	dkim=pass header.d=linux.alibaba.com header.s=default header.b="wbp1C/gI";
+	dmarc=pass (policy=none) header.from=linux.alibaba.com;
+	spf=pass (imf28.hostedemail.com: domain of ying.huang@linux.alibaba.com designates 115.124.30.98 as permitted sender) smtp.mailfrom=ying.huang@linux.alibaba.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796952300;
-	b=5WrvsyTJX6HFrF+pFPNLwiICWyW+Q0oKhpJ0MxD9EhZA6oX6ksWx9Syo9JcDlh5pMCGDO2
-	yf/UIUiFVhBO15hU8PTGDcu8XbUgh9P6iXc8/s0y5jwYX9jy4k6ZJdRudW/3pKaYv425Uy
-	tNyvsBCwTrifLT5favA7HziLvSaBO0A=
+	t=1796952709;
+	b=KMqFSRr1S5FONzYdtmBHkALs7qbIldtWbxJw2P8WJhghNQx/6Grd8axLj8pTzfS6oelPMA
+	L/Kam5FDMxxbVTDjlHcRMKULSuesFJ62WaUQc6Wt8ECMXTQ066mj0Gb4HNjSusfLT7kC2f
+	+EU2T6fk6pD1Tp1f+mcPxyw0NmvdTtE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796952300;
+	s=arc-20220608; t=1796952709;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=yJvExbg5bFu5xQmOlkXPb0NuqpMQ95dd13zpUU6zaZk=;
-	b=8DBda1RxlDglB+6vtU/fjuX/ZhvUr33rpJhhiTi5YwilPILI45TNBV+FcFoyLBFjbUjCQ/
-	JYSgZBdvqPS0G3JYahuTfPFnp0z1cK/T/jQugSz/Fdoo2wweY9fC0R0mEB0BVhjCaIj9wv
-	9JEY+zGvNi7GY4xY7iXtEmlRkx1mhLk=
+	bh=MBY17SF0ZOs8Pno3gtc3cvHyeB1GROeLgbp4Aik72TA=;
+	b=0U7DTalijG9//khPTPiqnzw5TwzlSrDsNayFrpPPjqvJs3f8dvaTQYUQWqVa9MM+a1bY+E
+	GwVE61nP/Ui9RPxbTo9x371By2IJGFRGTZbo5fyIEwT1bgnhFegY2yrbKyjAo9sQlQje+S
+	ha2CNF3yLJ45iLS3bSfGKVVXbCTnb3A=
 ARC-Authentication-Results: i=1;
-	imf31.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=oHYpYCEy;
-	spf=pass (imf31.hostedemail.com: domain of hongfu.li@linux.dev designates 95.215.58.156 as permitted sender) smtp.mailfrom=hongfu.li@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=OZegyzp6rLGKz1BDN7rQq28l89Ha1BEzjoGB0D+7Ofc=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796952299; v=1; x=1797557099;
- b=oHYpYCEyDXKele7INMxjgvzgdgZFwxiRbktTTQChYWrJgg4V1ex+cNOWxl2Qrxxb2qa1euZN
- 3ngMzL0Hc3m0I6ROXeTAvnFKShye5Ewn5xJP7FvarE0nC1Nle4D/xZMVKvjPh7vZ/NoDHoZ6Awy
- 076IWp79ujhm0rGh0Bubow74=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id f10f70d36846e010;
-	Fri, 11 Dec 2026 01:24:58 +0000
-X-Mizu-Trace-ID: f10f70d36846e010
-X-Migadu-Flow: FLOW_OUT
-From: Hongfu Li <hongfu.li@linux.dev>
-Date: Fri, 11 Dec 2026 09:24:02 +0800
-Subject: [PATCH v2 4/4] selftests: cgroup: don't report success when
- socket() fails in tcp_client()
+	imf28.hostedemail.com;
+	dkim=pass header.d=linux.alibaba.com header.s=default header.b="wbp1C/gI";
+	dmarc=pass (policy=none) header.from=linux.alibaba.com;
+	spf=pass (imf28.hostedemail.com: domain of ying.huang@linux.alibaba.com designates 115.124.30.98 as permitted sender) smtp.mailfrom=ying.huang@linux.alibaba.com
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796952704; h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type;
+	bh=MBY17SF0ZOs8Pno3gtc3cvHyeB1GROeLgbp4Aik72TA=;
+	b=wbp1C/gIJSXh16KaONP+2kZFGB3qWrOs9UM2v8VbPIhq9aAF/ecRbbgUO0o1niPRufmS/gLkokToY5ma6ZUW8gPeGymTCfuCK+MLo74kYHfMVqMaSy4U4cNbtFVxiTId7PIKZt+X6IY6pOe5N8R1/zVlkd8Z2GvXUj+x08HFRIk=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R161e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033065142238;MF=ying.huang@linux.alibaba.com;NM=1;PH=DS;RN=21;SR=0;TI=SMTPD_---0XGxtGHM_1796952700;
+Received: from DESKTOP-5N7EMDA(mailfrom:ying.huang@linux.alibaba.com fp:SMTPD_---0XGxtGHM_1796952700 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Fri, 11 Dec 2026 09:31:41 +0800
+From: "Huang, Ying" <ying.huang@linux.alibaba.com>
+To: Joshua Hahn <joshua.hahnjy@gmail.com>
+Cc: "Gregory Price (Meta)" <gourry@gourry.net>,  Johannes Weiner
+ <hannes@cmpxchg.org>,  Dave Hansen <dave.hansen@linux.intel.com>,  Andrew
+ Morton <akpm@linux-foundation.org>,  Michal Hocko <mhocko@kernel.org>,
+  Shakeel Butt <shakeel.butt@linux.dev>,  Qi Zheng <qi.zheng@linux.dev>,
+  David Hildenbrand <david@kernel.org>,  Zi Yan <ziy@nvidia.com>,  Rakie
+ Kim <rakie.kim@sk.com>,  Kairui Song <kasong@tencent.com>,  Barry Song
+ <baohua@kernel.org>,  Axel Rasmussen <axelrasmussen@google.com>,  Yuanchu
+ Xie <yuanchu@google.com>,  Wei Xu <weixugc@google.com>,  Baoquan He
+ <baoquan.he@linux.dev>,  Baolin Wang <baolin.wang@linux.alibaba.com>,
+  linux-mm@kvack.org,  linux-kernel@vger.kernel.org,  kernel-team@meta.com
+Subject: Re: [RFC PATCH 1/2] mm/memory-tiers: move pgdat_free_space_enough()
+ out of the scheduler
+In-Reply-To: <20261210131124.3155944-12-joshua.hahnjy@gmail.com> (Joshua
+	Hahn's message of "Thu, 10 Dec 2026 05:17:11 -0800")
+References: <20261130215258.2202513-1-joshua.hahnjy@gmail.com>
+	<20261130215258.2202513-2-joshua.hahnjy@gmail.com>
+	<179685702971.3270528.10469465011601788209.b4-reply@b4>
+	<87o6at7rli.fsf@DESKTOP-5N7EMDA>
+	<20261210131124.3155944-12-joshua.hahnjy@gmail.com>
+Date: Fri, 11 Dec 2026 09:31:40 +0800
+Message-ID: <87ld5w61s3.fsf@DESKTOP-5N7EMDA>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-for-selftests-cgroup-v2-4-2b322c75c4d8@kylinos.cn>
-References: <20261211-for-selftests-cgroup-v2-0-2b322c75c4d8@kylinos.cn>
-In-Reply-To: <20261211-for-selftests-cgroup-v2-0-2b322c75c4d8@kylinos.cn>
-To: Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
- Roman Gushchin <roman.gushchin@linux.dev>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Muchun Song <muchun.song@linux.dev>, 
- Tejun Heo <tj@kernel.org>, 
- =?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, 
- Shuah Khan <shuah@kernel.org>, Mike Rapoport <rppt@linux.vnet.ibm.com>, 
- Andrew Morton <akpm@linux-foundation.org>, 
- Haifeng Xu <haifeng.xu@shopee.com>
-Cc: hongfu.li@linux.dev, cgroups@vger.kernel.org, linux-mm@kvack.org, 
- linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Hongfu Li <lihongfu@kylinos.cn>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796952262; l=1339;
- i=lihongfu@kylinos.cn; s=20260915; h=from:subject:message-id;
- bh=mgCffz17uDS8qixGN3m8EKn4FLoweQOu5cIhrjNnJP4=;
- b=RyMIuEFIW676u8S9CWsqSqmPW4jsT3D/m5ZNstXQnu5UfAhXVtwdfnOzXOVY2CJoRTntvSHbe
- NXk7W16OndKBj7CW3YoR/UUsFoL7TcTzkLAdPDoxVa3Rnm2I1Cvmoos
-X-Developer-Key: i=lihongfu@kylinos.cn; a=ed25519;
- pk=rUpDSpB3neoNZRlGG6dHlFb3RepiJakcev+ucyqaZzw=
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Rspamd-Queue-Id: 31BC4C0002
+X-Stat-Signature: zzo1nn3ybcbxh8dasz7io9pgztp1mfou
 X-Rspam-User:
-X-Rspamd-Queue-Id: 64A8320006
-X-Rspamd-Server: rspam03
-X-Stat-Signature: at9b1ge3qw7dbg57pqtretddau3hhbcw
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796952300-717462
-X-HE-Meta: U2FsdGVkX18qq7uSk2vrkR5EO0KR7vspApyKKF5is6b/Mw4kMY/jkC2q7Cn5lF71vU8c4S5xmVFVNMGADVtAy/DN+99FSG2JwQHq/iJ+SNxDMvXDdKXGdKIiI/H02EIYZZ9fbIfD3CzqC42Rnwvr3anHWjGDnaGt+EyoH29+zvFnPWjQDiVZJDzuIwmZW6hcrBkKiZZeoo6w2gKb7XylzCpQkUTHnHWkS4sOhA22/Csnz2xSvmoiGnM7PavL1kAL8s5nkkNUX0/ToX1PFuTs0jtDpxaB1qBuYIt+WZ0Zm6whs5AgaEiL2AcvTIpNzwDm1oCi+SGGGH3tKpfFMHw75zZ+/Puo0GiPKZpgHB1IjaUY+0MAdO3CrKl0XFltzLhgHN0jY9w06aAm5E4mlTsnY0jL4dQWLM/+GG3QzDexflOOU8cHENi5yx9NLtjNIO2CVruMt//O1oUuZ9k5qiE1J2vTz2rFQbDy7pPny7tCGEmyZHZW9rHezGYZjBS23ySl19UqFUV7UPdCp4IUkIjVH09XOHMzaLFD7kyc+KLP0PUmMExQpYUX2wMnOZMcSaTDtObCyXJ7I4nT942ENAino5nHHJH/FwiET0udfzSiZoalB8BKdQm801I7T68dtFmWyAqmf4HcZ09tgsTh9IBhlhQr60PEdF1DT0WYYSKVU9rZxRlh/rLjOznjUK57PFUr46WeyesavQDATVc8peLvSIRQL6zVf9xMNQa6OVT/MOvaDsMG9yboRUr+wdvrTPHuaMHpSMqx24HmepQaAjV9BoyiJV0AH+u/pAjMFhfWbn0ubebDJCZVOSm0WYAW8EHmvsfpMRXlhPVgwHLzBu7FbSygSWutxbB6GuRdpMheNDx0rtRt6AsjRW48gokhX0c3QT6fEMcbGs/3wo8AW+5qVsYJQvxAvL5qg1DwxwpKKWK+gdsYIBTat/6r5anJTXNg1LlMldm5qIpZGqm0U5C
- 0jaCB7s6
- b9HmG2FgbqcOTpdf9mzHeU/up6nc0E5bRbw1v0Ei3e/i3PU9hWrHJWfu1lU0j1dp3IsvnzjQexIJNgdhT+XOqt01c3JX93bjwn7zFu0RgOd5qpd+OSKlH6WdFaQUAqVPgOsWwkwGAjNER1ch7jLbsw9nM80T/XHzY1Z52fhht/UTwYsiopWNvcD/GhOiItMPyq+De8Z0lBftPfA+BRND0OY83n+XQFrVxxAeZkYAfjxcvmF/dxwcU6zBONS8zjQexJ/zZi127eTnrvAwG3rStpW4JMXbp+VtyoJ/oQNYqVPgSiJe1OgW+1t2zm+FY7dwCapO2xGWApGnb5KmiibiIViHtDtytKStGkQizn42Q6TuFa0GYZzITwq7YHnXs31P2Xi0LawLwfWs0h7Z6hYTQJD/8FDkuxF2iiX5LvGQnM8pcqlryq1/kN1VrWzbuU0TamiCZE/VxxGDObtE=
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	UNPARSEABLE_RELAY,USER_AGENT_SANE_1,USER_IN_DEF_DKIM_WL autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1796952706-724353
+X-HE-Meta: U2FsdGVkX19dacQxPo64kIrjHnO5XmSin9kl8yyJ097uBNW9NxAgO57iwSkUSwciHEZsnLLkeYVQqbSrn8Ms8xE9Dj9Xf5TSIu8LjZHwtoN+JTkW5QIc4FBz+khePwHn0bTvy6R1vlsh+9RuZibt6GVgsH40gEsxEr7piYyCHKDuHfb55j47NAeWINRWC0W/zeqALxCIPJUJLtUw2YTQHefy6awaoZomZjZbvKLS5wIUyW/ulrJ8qc9deuWOcEsue+xDc1QHW0BQPL9EcQ85kfgtHDf3YYbeVP2CYCawQnnrM+tX2lie+GbO/feSoyY+574lJ/jZo//3Fv00AIYaBsRfFY1rNoqDs1Fc9v1GJP1szWJPY0HaHCNNBUck8LJuYvBMgBaOrikOQK05BLCXo5OuzFA7VMykxKzg9QtegLwK+f9L7BpZPjw6rInYZvTWaw5zohAYYQHqx9q1kiTAkmn+x3gzkIscT/5Lw8FfSy57JvCLe+pvkYdvDykvy4jADZ0eYGkHsWbeU8/c/8wob82WJnUms4B4mE0HohPw7heZl7hBTLV6R++cT/AiHqmSNRZOyAob/Pqd1eFK14nESvQb5mFsSceokaq85ma7Ivk27p8BKFsePFsMPyikGRfGrtFxIsDBU3kBegZs/lpP/VI2R22TaX02lyHfrKndzp2dqyLplozr+ZBxxdwy2mJp6Uce7LqXkZGT94TQzHlJg37mO4ox/U7D4hWaMfi4EjaeHPs3SN6sqjaQnNlI30I5lnTKBfxBMXxnnbH/Cay+Vhj68VSC+aEXLnjP8kv/yWFak9hRMqhqcSYQIhy493RLfjmVqKPyRseVN8/FSRiYnCJ2tTgFYWwCLtkx+5AVceFXXF0P6PWZTvDWQXPkndbSIpP9vH5jeISf+Q3byCiS6JkhSw59mvBryH923cwmcSs+A0g9NNVFODU1yCU3Huvn7Y5vKLKBz0kuMndx2Ii
+ qKzCTJzz
+ kE/ecbJB1hje1F3IGih9vFUPthKJLqpRynkB89i/dc39I9EaV63spxbxDD3DDis8Lgk+z8+x1Sr1H1Hz604A4AQ4bQQvg9u8wEhxRYH/T79/xPxHusxUTX/TdyN8rXyJ+YHzA7fgYHrLNuV3JxuRUccTWE+SQp73/ecajf6msStplesMeJu2+eOYBPFITQbPVsEfyCichSLU7kE114U4GAhMyU8VQs0z0hu1a3w1dW6vF6srwx3vspXJ5TLis+CCJx7jXlzSYDJAvPij79DtYZMhxe7nXSdAxLCSks5cgEYtb9aYBxtuXZ4ncx7V0nbon8uGKmAV2GrR/lkuKevPu4zSKj6Pf50jGyGY0qh66+Gszz0azi+gLrI437kJCd2DJbGDpOCOpXKs3vpJv4NdICh+FsmPzWoZcMZ1RE+yXBH6u8DP3Cwso1OdVCUDF62RtsistQNL98IHEx1q/l13a8Hvq/DOJBKintJTK3SMNiIkOZLeIlhYoVAxy8Z/2rfYylflZVaacCCrh63Wgh6p0R07U15pdabVZFJbfdjWXzbEfaAQTZovrKFtB3Rz7r2/KYdjDZTxa/5SUjPCL4Cvy4IMi7RCaxywHKXqD2XFpuLi0QPW/miUjTy1XkgTQbdXAHIpvk7YcpDiVTovgEywxWYQf9w==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -109,40 +104,74 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Hongfu Li <lihongfu@kylinos.cn>
+Joshua Hahn <joshua.hahnjy@gmail.com> writes:
 
-getaddrinfo() returns 0 on success, so ret is still 0 (KSFT_PASS) when
-tcp_client() continues with socket(). If socket() then fails, the
-function jumps to free_ainfo and returns that value, so a failed
-connection attempt is reported as KSFT_PASS. test_memcg_sock() then
-trusts the result and calls waitpid() on a server that is still blocked
-in accept(), which hangs the test indefinitely.
+> On Thu, Dec 10, 2026 at 11:16:25AM +0800, Huang, Ying wrote:
+>> "Gregory Price (Meta)" <gourry@gourry.net> writes:
+>>=20
+>> > On 2026-11-30 13:52 -0800, Joshua Hahn wrote:
+>> >> pgdat_free_space_enough() decides when a top tier node has enough free
+>> >> memory that NUMA balancing promotes slow memory pages without applying
+>> >> the hot threshold. It is a memory tiering policy, but it lives in
+>> >> kernel/sched/fair.c as a static helper, so mm cannot use it.
+>> >>=20
+>> >> Move it to mm/memory-tiers.c and declare it in <linux/memory-tiers.h>,
+>> >> next to node_is_toptier(), with a stub that returns false when
+>> >> !CONFIG_NUMA_MIGRATION. NUMA balancing depends on CONFIG_NUMA_MIGRATI=
+ON,
+>> >> so its caller always gets the real function.
+>> >>=20
+>> >> The next patch uses it in reclaim, so that memcg limit reclaim and
+>> >> promotion share one definition of a top tier node with room.
+>> >>=20
+>> >> No functional changes intended.
+>> >>=20
+>> >> Signed-off-by: Joshua Hahn <joshua.hahnjy@gmail.com>
+>> >
+>> >
+>> > Debating whether we should just rename this to something like
+>> >
+>> >   node_above_promo_wmark()
+>> >
+>> > or something.  "free space enough" is not very descriptive
+>>=20
+>> Or something like should_skip_rate_limit()?
+>
+> Yeah, I do think the name is not really descriptive :p
+>
+> I think node_above_promo_wmark() is a bit underspecific, since we do add
+> the "enough" magic number to the promo watermark. And maybe
+> should_skip_rate_limit() is good, but I think it would be nice to add
+> that we are making this decision based on free memory.
+>
+> How about pgdat_has_promo_headroom()?
+> I also like should_promote_unthrottled() : -)
 
-Reset ret to KSFT_FAIL right after getaddrinfo() returns 0, so a
-socket() failure is no longer reported as success.
+I'm not native speaker, so I googled the difference between rate limit
+and throttle,
 
-Fixes: 5f8f019380b8 ("selftests: cgroup/memcontrol: add basic test for socket accounting")
-Signed-off-by: Hongfu Li <lihongfu@kylinos.cn>
-Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+=E2=80=A2 Rate Limiting: Enforces a hard cap on the number of requests allo=
+wed
+  within a specific time window, immediately dropping or rejecting any
+  traffic that exceeds the limit (typically returning an HTTP 429
+  error).
+=20=20
+=E2=80=A2 Throttling: Regulates the rate at which requests are processed by
+  buffering, intentionally delaying, or shaping incoming traffic to
+  prevent system overload without outright rejecting the requests.
+
+It appears that the current algorithm is rate limit instead of throttle.
+
+> FWIW, this patch got dropped in the new versions [1] but I'd be happy to
+> just send a standalone patch to change the name.
+>
+> Thanks both, have a great day!
+> Joshua
+>
+> [1] https://lore.kernel.org/all/20261208121446.2571154-1-joshua.hahnjy@gm=
+ail.com/
+
 ---
- tools/testing/selftests/cgroup/test_memcontrol.c | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/tools/testing/selftests/cgroup/test_memcontrol.c b/tools/testing/selftests/cgroup/test_memcontrol.c
-index 4407610a002b..7aa87c6dfe50 100644
---- a/tools/testing/selftests/cgroup/test_memcontrol.c
-+++ b/tools/testing/selftests/cgroup/test_memcontrol.c
-@@ -1350,6 +1350,8 @@ static int tcp_client(const char *cgroup, unsigned short port)
- 	if (ret)
- 		return ret;
- 
-+	ret = KSFT_FAIL;
-+
- 	sk = socket(ai->ai_family, ai->ai_socktype, ai->ai_protocol);
- 	if (sk < 0)
- 		goto free_ainfo;
-
--- 
-2.54.0
-
+Best Regards,
+Huang, Ying
 
