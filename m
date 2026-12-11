@@ -1,94 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0C342606A31A
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 16:05:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D73F2606A681
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 16:06:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gjrR9mSg
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nUFxG0bz
 Received: by kanga.kvack.org (Postfix)
-	id 28EC36B05DB; Fri, 11 Dec 2026 11:05:30 -0500 (EST)
+	id 920476B05DD; Fri, 11 Dec 2026 11:06:11 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 266B76B05DD; Fri, 11 Dec 2026 11:05:30 -0500 (EST)
+	id 8F7FA6B05DF; Fri, 11 Dec 2026 11:06:11 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 1A4DA6B05DE; Fri, 11 Dec 2026 11:05:30 -0500 (EST)
+	id 80E766B05E0; Fri, 11 Dec 2026 11:06:11 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id EFD756B05DB
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 11:05:29 -0500 (EST)
-Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 95F9A1A0A59
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 16:05:29 +0000 (UTC)
-X-FDA: 85532177178.21.9D4CD57
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf09.hostedemail.com (Postfix) with ESMTP id F2151140006
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 16:05:27 +0000 (UTC)
-Authentication-Results: imf09.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=gjrR9mSg;
-	spf=pass (imf09.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 5738D6B05DD
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 11:06:11 -0500 (EST)
+Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id D172014091A
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 16:06:10 +0000 (UTC)
+X-FDA: 85532178900.10.29FAA8E
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf22.hostedemail.com (Postfix) with ESMTP id 2D583C0008
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 16:06:09 +0000 (UTC)
+Authentication-Results: imf22.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nUFxG0bz;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf22.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797005128;
-	b=xpKxhb50f56fQ43nLO3Mz+cCOhPdhB8IZFAG8qada0N5jIfJ5Zj7kUhzhiub6cjb4CKPpM
-	OhwKHuyP8iU+7KGp6UCk9+LMLaZrusXZRABy0aMTcjoIJWYLEoaBlLYxWFdIxg0iHANZTc
-	1OEZzYiXNLC23vom2uzIwyTjgY2dcbo=
+	t=1797005169;
+	b=zpYOcA2/J4alrgtsnqkyF41s54HXW8QUK9z7mn80KXXcC8m0MpsMlB2kJACVISgJjccPT9
+	g/VHCo5G4Iy9TCvWzBR7uAUe7Yms37Ikv6vfJ+hGvSkQAboIYA8RHrxheZByOdlO8aXxg+
+	kn7l41/MFaBia4Z3D000hB0OI545FeI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797005128;
+	s=arc-20220608; t=1797005169;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=3ImZICvqviwFTSAHWBxB+wHcT+iDnGddOOhpip/nG8U=;
-	b=V/J/Rrf7HQOXrRkYPABGLIOoJdqiJnkeyhfoomv3NzXOBGNztKazAnBX3FmCXqoqsJ+SQc
-	UhghoeaQhGN6Az7Crl8bBfdpVOuRceyDl7/2/NUBkudcrjx/VzbUJIYR+65byyYftu/+1V
-	KcqBxTZS0YbTUf0LLVTI/oCBMJMTR2c=
+	bh=5PZC/EHOpcZgDPAQIXM0MkNzOrv/lhtqTkkyAoD+ab0=;
+	b=paLWBmKBFOmgZaoMeYyqGFt0z70fXXMa1P0I/PPGs0epnoZBnEyQaOguO8v6x9uuyZUr35
+	Gyzf4G1gpYvScS+o56A6X/NnsXDJyYbq4hGmuRHXeQSfBbFMH+d04h6caZhjExeDJ2BFmT
+	fL+FfdJpxf491lmmrKO92K4kvk6oYEE=
 ARC-Authentication-Results: i=1;
-	imf09.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=gjrR9mSg;
-	spf=pass (imf09.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf22.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nUFxG0bz;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf22.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 7CA596014A;
-	Fri, 11 Dec 2026 16:05:27 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F17C71F01564;
-	Fri, 11 Dec 2026 16:05:26 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 5FE484028B;
+	Fri, 11 Dec 2026 16:06:08 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12DBB1F01562;
+	Fri, 11 Dec 2026 16:06:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797005127;
-	bh=3ImZICvqviwFTSAHWBxB+wHcT+iDnGddOOhpip/nG8U=;
+	s=k20260515; t=1797005168;
+	bh=5PZC/EHOpcZgDPAQIXM0MkNzOrv/lhtqTkkyAoD+ab0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gjrR9mSgUVCVaRvjEHEu8YV0BsFx3hkTs6SR7qfT5cNfpj7p7sNB8X47fpfH8bUp/
-	 gwj+NCOqNkgBDpYy4RUq8uod7IoIx4zGGFKlEGKywaAkDP6H5j+01ue3/pCEKnvydj
-	 H5K2+NYkynFtGtYjzR74vZm2UDSjcdHIofn7T/FI1EO9NZVG6aoc61QQEvvyMUXUmU
-	 OytvZRXtQxjVzLOHYJ93tlDdvE3Tpr1Sgvw/azoNmydI8bQqj8dnRAo4jmPblXTBm6
-	 4Rl3A99Oyfl2ieY8jbIztij/4bSyoI+kHRPqM+QVpa4rjX63NdYCNLpNRrQXpKgxd1
-	 zD4LZ5WEnXkRQ==
+	b=nUFxG0bzZs6BML48oXFSmMfWdpMB+mS6LLTfHY8L3DDCZJCvArNYvLDpVt7paGHTd
+	 7+XMLdvlsYRlpzP5v4GoFXImRZ+F2PpuLQAUNBuByLLCyAqBAlJN/aWgalcGVY4+/p
+	 YtA9odbc5Wor52FsGMRRsw49IzfwaLMzbbRL+FaWe0wyc3ITTdQZ1VP3e8WpqpVYMM
+	 rWZr2QLSJTLKKSgNH+lOqZdFX2hLk+QhM1dz/tVNHwrb57T63xA6C2rSI3dWYPohOn
+	 O0bm0dgoRjzaGM9qE24MLpBZ/X84sTimVEEJMEWEFDLOkGqewORle2RAorgcJ+xbSK
+	 KAYPzYtVDFQDg==
 From: SJ Park <sj@kernel.org>
-To: liujinlong176@163.com
+To: Enze Li <lienze@kylinos.cn>
 Cc: SJ Park <sj@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
+	Aveline Noir <jm5905938@gmail.com>,
+	akpm@linux-foundation.org,
 	damon@lists.linux.dev,
-	linux-mm@kvack.org,
-	Enze Li <enze.li@linux.dev>,
-	liujinlong <liujinlong@kylinos.cn>
-Subject: Re: [PATCH v3 0/5] mm/damon/core: fix 32-bit overflow in monitoring calculations
-Date: Fri, 11 Dec 2026 08:05:19 -0800
-Message-ID: <20261211160519.95102-1-sj@kernel.org>
+	linux-mm@kvack.org
+Subject: Re: [PATCH] mm/damon/core: fix pid reference leak in damon_set_target_pid()
+Date: Fri, 11 Dec 2026 08:06:01 -0800
+Message-ID: <20261211160601.95257-1-sj@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261211030914.2026084-1-liujinlong176@163.com>
+In-Reply-To: <e5ce8f2e-f484-4f2d-8801-cba2238c88aa@kylinos.cn>
 References: 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: 5dnuofna3hg781tt9944potnx9645nuy
+X-Rspamd-Queue-Id: 2D583C0008
+X-Stat-Signature: 5qhff9d5qdeuet9pf4s37ag5nykmp58g
 X-Rspam-User:
-X-Rspamd-Queue-Id: F2151140006
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-9.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797005127-988508
-X-HE-Meta: U2FsdGVkX1/QpijqnCp2y+kQxORnlvSz5C9QrTWB8X7tibk08+j2rolhOwdETcjG3RW6D5YJig7hiudCIllbrDrjwcz5yoJQ14dYqHyrJocI1iXmZHmKsFVVPOlSgvH2oERvzLfMYneF9NAmz5yud4HXEl6QDB8voL+kxYKFxQ5bCNZmFUlxjUWbogTibTSGNfXyKKJv4w9y0sZl+0Pk57MlpsKUylbtC5TIrRYuw7+ygqR7hW4IoKOERtYm1q5JsAiuyCcUMOYlYdXyd7hEkemWFNteM3zmTTRslqSl5nqeaJpj4ji4rF0Q/jjMSxABR0/1bvUPDljKbrpkC1EeTutvBrqFRIXcX6DlhzjlANk1VLK0fg6U0z014nPcYcVGUswfHA7how7jhZhYBqEDQoOCDx2auZDT/eav4THWGDd7eEvjJLAeEamsQ+aCtaclAZpLLVJryXukC2CHXL2mTv6hcVKjadfyPYlW6zOtufYWu+gmhRLU2FG5NcK8rb10iV93PfPzKZfID8jX5yrGTNsKFnTIpU2SbciSPeoTyDGhlR/dX90NU2nnhwnt+FEzWsT+tK+8PKm3zO4dliBksorxO6Vj76KqQXflclbOz2t2u1WAEbuF+GnH0Rlx8urrkNQjbNqW2bB2CaZy1UwFqx0Ovt/SBy+foGMC7NMlAM5HLLsFwY5Rz16O327LBzSqxMkzbehsxZNmsYefzVEksy0OecARlaJl7sR8l7taUFFikY4Xw2OqByGyC118XEZwoxX1/70ddqfQhxCVf/EJuPw3itV8Zz5VAqdeAdqqG/jCYmYErjR9h1SBJEj5HC0FGoGnDgfwqk1sS1wfIJdRmqIDCfXmjFFo2/mcIZBOYdIFOly3meSQtA7cO4YPD0KSHqAudFsZ9VbuL7NJ7Igw2oW+axSoZm2wFpnjFFTZZu+ib/nd8HmwmwCMAxZyRdm+CtsfSMbBQfdSW+CPSf4
- oZ5gw13x
- 5iBBixXtNzpIP8hzTOvtib7vukr8W0htwELxUPny8Hcki2Wd8ksr2U6lKSPO3L+X9KXDtN2LzfVo1ON4jJXIFsXlEL3YpDQ9CVkeHj4JADnAQNWyZ1BhL886uX9NCPgK50r0NQhsEvqxYBWTh7cKe//P00tZ/8Q3l/2UXa0TW22nITdrsuWUEY5lGSJq6uc3ArFT2kQUVkUEq4wys+Zsakp9PNTTSqn1ezxAZCfuEBJSjszrD+eVkDK9lbqdmrAqv9qhxrjAuN94B+4HSeYd79vnvXX1aPvZb1lf9mFpFLhMRtqOSiwCYTAxmRqsTkECClg20iv39sNlwPqjdOdokDujTN6zCTBS/fe5j4o7UVV1mxlJ5kM3kzTgKhjfcvpYIYN9/yvbXNXwYnvrF/l9/pGdT5FZ77Y0ZhXIKGHEE1Q447s2Lkf3X9KnEpUGpmoT5FHehJQUh3i2MUWcm+CHcKXzx1c6SE0yoHQKd
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1797005169-994794
+X-HE-Meta: U2FsdGVkX1+zEgPe+41wi1awa/ruMsfGrpJhqR/TWxpSXrqTRqD9gq+Z0taCfDqYv4wv9MnIaoXh/DIZUA9toZxhuHuTLdXw2oD9xGtgrW1ZsN90dDa498rnI9qxMwelFiPAYaqbUUxJ97iB77fUlgOsayastRkqNIXPiOcGeEnzOUIJ1rhEHwMyeGA4eWQ8d2ok4ojzk8Ll+wlnJeCQ525JNRk5VGAnPZcJV54saC/uDY/hDypstiSBesWQBldIudyfO8v90nWTm/Gd7LvkTgauuiZ/T1DFmBVDuPin0fOikT9bnU6yWc6BA6S234xSDwca9OCz7pXi+/K+0ruait/ib1q0xNk1fYPm+/arMEhfN0svW3Kf1V8JPgu5zoHlFBb6Zc9a2tvz8fkKzz0qSm94xW6T8Dl27+/KINP/WeH86UY5rK4Fvvnpn/V1Rye4gMgrXrp6bpjxZUhWSm3RHukJYJ/e7WscdRSAG0r8r8M4emOFTPjmfl3SaSPTCWfw7L+rMF5wlQshtw4WKI/QqpDFR0VSLeSa/Zo129BwSYRLD1tF+M10bn464HxF0GJR+cbQy7rx72PcG69adG7bfAAYRHIo2vF0K3KIBWxdOj73RVyMoyQNwCveh38d66I8JQdLRtkNyVRrEGnZdu4DaAvzBK2SDkpBKwXlK5D9egav5d3f7T0UATo6ls0Dz4yN83JRTXoMgxeV4gr2jeeklnTxnUVHRT4UQtEemN1t7rmP6nuY0Vcln4CoGjdDAp3h/TeWMFbLjahVBPYIv6aw0+AD7lkUHc+qvMcCiLaiRtmbOenOIz+RSTypdr1utBXayzQeH5r49AcsvPaJ2JM1iKQU322+n/VV9r7fzyzU/QYFRkBhVVODlEak24WBorFDo04/PGisbzxidS1zbNEfmZgoAKaLlb3NTAvODckFTKBMGTwtQZuwizgiUQ3bSBdRJDoSQDMS4NIuPq3kFSo
+ X4ghiHF/
+ Pn4LZZZSelkpdqMg9e3gB6gc1bxQDWFFapOkNR9pILJMbE8UxG/qW4uN4QZ+tmbAoNrw15v6n+MrUJAvjLo3qH8CoPkF1ztQM0qRrhdKiOpqNyYMeG+OjtnCEv8ZK1q+ebl+oLq1zldFzLQkkXzbg0a3dxM0xbC6G8iVVeJS6HrdGnNqvRD0jSJ75iaSdC6PhN2vPf+/d4hyoUJx2M5W2BYWVj++u3v86unnWa87r4Qe/zkOqBKo5JXYTPR1kG3BeFIpArW3XsxhukWqIaeN61+pgFxQGUC+QyDE6xrYH/WouMWvspQv3cW7/LSQMdL7YvyaCOV4WNw4HOvibYzyy8utG3ncWpFv0yb0DaFIvjB1rk3VSLtcV+9xL7CJrgctW46rNIwi26Ck1RfhLIECTE/QEjX8al/CBSuAROVvAxu1Fg040qxJ8Bf9d6gXaNNL7r9dEJwZSEC0EnW/VHuq0scfJ1jf9KHOXLI4l
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -97,49 +96,34 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello Liujinjong,
+On Fri, 11 Dec 2026 21:14:16 +0800 Enze Li <lienze@kylinos.cn> wrote:
 
-On Fri, 11 Dec 2026 11:09:09 +0800 liujinlong176@163.com wrote:
+> Hi SJ, Aveline,
+> 
+> Sorry about the late reply, and thank you the review.
+> 
+> On Sun, Dec 6 2026 at 10:38:45 AM -0800, SJ Park wrote:
+> > Hello Enze,
+> > 
+> > On Sun,  6 Dec 2026 14:19:15 +0800 Enze Li <lienze@kylinos.cn> wrote:
+> > 
+> [...]
+> > 
+> > In my humble opinion, however, asking kernel-space callers to use some
+> > functions with a caution is fine.  I don't feel like the rule is somewhat
+> > really difficult for callers.  I'm rather concerned if having a guard for
+> > unexisting issue makes me confused.  If the rule is unclear, we could improve
+> > the documentations.
+> > 
+> > So unless I'm missing something, I'd like to keep the code as-is and improve
+> > documentations if needed.
+> > 
+> 
+> Agreed.  The callers can follow the rule without a guard in the code,
+> and documenting it is a better way.  I'll send a v2 that only adds the
+> kernel-doc for damon_set_target_pid() shortly.
 
-> From: liujinlong <liujinlong@kylinos.cn>
-> 
-> Several monitoring calculations in mm/damon/core.c multiply values in
-> unsigned long, which is 32 bits on 32-bit architectures.  The products
-> overflow with the default parameters, producing incorrect results for
-> region age tracking, interval auto-tuning, and the weighted averages
-> computed when merging regions.
-> 
-> The five fixes are independent, but address the same class of 32-bit
-> overflow.  The divisions use div_u64() and div64_u64() to keep the
-> products in 64 bits on both 32-bit and 64-bit builds.
-> 
-> liujinlong (5):
->   mm/damon/core: fix 32-bit overflow in age conversion
->   mm/damon/core: fix 32-bit overflow in intervals score
->   mm/damon/core: fix 32-bit overflow in nr_accesses weighted average
->   mm/damon/core: fix 32-bit overflow in age weighted average
->   mm/damon/core: fix 32-bit overflow in probe_hits weighted average
-> 
->  mm/damon/core.c | 27 +++++++++++++++------------
->  1 file changed, 15 insertions(+), 12 deletions(-)
-
-Thank you for this series.  Looks good overall, except patch 2.  Please check
-my comment on it.
-
-> 
-> ---
-> 
-> Changes in v3:
-> - Rebase onto the latest mm-new, as Enze Li and SeongJae Park asked.  The
->   region merge patch now follows the damon_for_each_probe() loop.
-> - Split the series into one patch per overflow.
-> - Use div64_u64() instead of mul_u64_u64_div_u64(), which can raise a
->   #DE on x86_64, as Sashiko reported.
-> 
-> v2: https://lore.kernel.org/all/20261210024934.1501204-1-liujinlong176@163.com/
-
-Please add complete changelog for all previous revisions.  Also, please read
-and follow my comment about re-posting timing that I replied to v2.
+Sounds good, looking forward.
 
 
 Thanks,
