@@ -1,108 +1,145 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id DCC9D606A339
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 14:18:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3CB65606A325
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 14:18:41 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q+i247Qk
 Received: by kanga.kvack.org (Postfix)
-	id 08BC76B05B4; Fri, 11 Dec 2026 09:18:14 -0500 (EST)
+	id 435AF6B05B5; Fri, 11 Dec 2026 09:18:40 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 062F86B05B5; Fri, 11 Dec 2026 09:18:14 -0500 (EST)
+	id 40D246B05B6; Fri, 11 Dec 2026 09:18:40 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id EE2276B05B6; Fri, 11 Dec 2026 09:18:13 -0500 (EST)
+	id 323236B05B7; Fri, 11 Dec 2026 09:18:40 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id BC4566B05B4
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 09:18:13 -0500 (EST)
-Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 49440120246
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 14:18:13 +0000 (UTC)
-X-FDA: 85531906866.02.62F4611
-Received: from relay1-d.mail.gandi.net (relay1-d.mail.gandi.net [217.70.183.193])
-	by imf02.hostedemail.com (Postfix) with ESMTP id 69A2B80016
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 14:18:11 +0000 (UTC)
-Authentication-Results: imf02.hostedemail.com;
-	dkim=none;
-	spf=pass (imf02.hostedemail.com: domain of alex@ghiti.fr designates 217.70.183.193 as permitted sender) smtp.mailfrom=alex@ghiti.fr;
-	dmarc=pass (policy=none) header.from=ghiti.fr
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796998691;
-	b=RIEt163SbVZEmOc8e0K/k18xT/3gg+xczJL5zM640jv5xMTSXHs57Ryn38Tn9sQi8kDLQP
-	G5ao/qpwIypVis6natMcidlKVp1be6zLJ1EXUcpeex8ifTgDVRfL6dynzGIfVzxweto5pH
-	0F5lx01UC+ssnQP3HqapNghipOzi2l8=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796998691;
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 0AF5C6B05B5
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 09:18:40 -0500 (EST)
+Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 93AB1140A09
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 14:18:39 +0000 (UTC)
+X-FDA: 85531907958.11.E9FD8ED
+Received: from mail-yx1-f53.google.com (mail-yx1-f53.google.com [74.125.224.53])
+	by imf25.hostedemail.com (Postfix) with ESMTP id 9A41CA0012
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 14:18:37 +0000 (UTC)
+Authentication-Results: imf25.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=Q+i247Qk;
+	spf=pass (imf25.hostedemail.com: domain of ekffu200098@gmail.com designates 74.125.224.53 as permitted sender) smtp.mailfrom=ekffu200098@gmail.com;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	dmarc=pass (policy=none) header.from=gmail.com
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1796998717;
+	b=XosRiB8CkoNRdk59tkdZqhK0dweK5FjwSbQ1/55/xoULACfP6aRFnzhiw4NcTNjg60c+FJ
+	5fnj2ZP88mYv4qyGIxjLcSO6JQUdnuqYL5jvlEoPuw3wN+Xo0EhMxXcmPpwSHf7pbfDo38
+	Eq0wgbpVlobR0TMcmMda3Qejgttf/YU=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796998717;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=fdEtimMa+wnS05uyzh4/ahNerzUBftSGy5IpPBgw1c0=;
-	b=I2kHbnLsYn3yYDUDXTLFc51tURCspeoDtF5PAeKhzSWJUVx4xSqR56h+aA0XCFMDxkbkmx
-	7+XQw5DRsvDtqA6S2hF3FdbOc081NW9xdT2IjaJUTocQ8ktIwf8ZWONYTTYuxmjBX1hORk
-	XO5jApgempCGnf5tAAU3PiSFRHPBBZI=
-ARC-Authentication-Results: i=1;
-	imf02.hostedemail.com;
-	dkim=none;
-	spf=pass (imf02.hostedemail.com: domain of alex@ghiti.fr designates 217.70.183.193 as permitted sender) smtp.mailfrom=alex@ghiti.fr;
-	dmarc=pass (policy=none) header.from=ghiti.fr
-Received: by mail.gandi.net (Postfix) with ESMTPSA id 9CD5F3EE29;
-	Fri, 11 Dec 2026 14:18:06 +0000 (UTC)
-From: Alexandre Ghiti <alex@ghiti.fr>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	Chris Li <chrisl@kernel.org>,
-	Kairui Song <kasong@tencent.com>,
-	Kemeng Shi <shikemeng@huaweicloud.com>,
-	Nhat Pham <nphamcs@gmail.com>,
-	Baoquan He <baoquan.he@linux.dev>,
-	Barry Song <baohua@kernel.org>,
-	Youngjun Park <youngjun.park@lge.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Yosry Ahmed <yosry@kernel.org>,
-	Chengming Zhou <chengming.zhou@linux.dev>,
-	Usama Arif <usama.arif@linux.dev>,
-	Kunwu Chan <kunwu.chan@gmail.com>,
-	David Hildenbrand <david@kernel.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>,
-	Hugh Dickins <hughd@google.com>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Qi Zheng <qi.zheng@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Yuanchu Xie <yuanchu@google.com>,
-	Wei Xu <weixugc@google.com>,
-	Joonsoo Kim <iamjoonsoo.kim@lge.com>
-Cc: Kairui Song <ryncsn@gmail.com>,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	Alexandre Ghiti <alex@ghiti.fr>
-Subject: [RFC PATCH 2/3] mm: workingset: handle refaults after LRU insertion
-Date: Fri, 11 Dec 2026 15:15:47 +0100
-Message-ID: <20261211141555.1093608-3-alex@ghiti.fr>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261211141555.1093608-1-alex@ghiti.fr>
-References: <20261211141555.1093608-1-alex@ghiti.fr>
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=t0jO40U5t7b0V67kdwZFeYLBaON/E8ard7oOwnNshao=;
+	b=DJ+7XmyJa1b3llV4yHb7E7m9FaXZ27tASS3/qmZ2XLGkNlT7/RWfADO8i3VBnNJBsm3epP
+	Yk/La0SPIQwCGW9SvUnjO+j22BTlxrw/hfj3GLqM8vscEg76se4ErtttQUbdE4a+2nMEBn
+	cthhAUrsT8N+udLi7XMm9HPIx3qTIS0=
+ARC-Authentication-Results: i=2;
+	imf25.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=Q+i247Qk;
+	spf=pass (imf25.hostedemail.com: domain of ekffu200098@gmail.com designates 74.125.224.53 as permitted sender) smtp.mailfrom=ekffu200098@gmail.com;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-yx1-f53.google.com with SMTP id 956f58d0204a3-67be4f2f4d4so1182102d50.2
+        for <linux-mm@kvack.org>; Fri, 11 Dec 2026 06:18:37 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796998717; cv=none;
+        d=google.com; s=arc-20260327;
+        b=ILjgDWJ3muuZuTSghZ9yINDQNKqKC2PKCLeM0acyZaQTuxWtbeOzCgJ5ZLAFfxfFZo
+         LOGMPehNu8VUybcAfDi4tRNShoGdVPIE1Ct6lYNbcI9jVYO1xrc3g7527Lo2k261/OXb
+         lSiGm9gYvz+W1tm82Tsk0GqaXsWRZlXdrq/sidT3jaJIW/n1Qppm2cndcXN9mXFWyxfX
+         Yx48BGtXsLcR5q8WU9KyjMOMpJHxHGrnhKAQmszHJ0e7RtUGhjrK8x8Q/EeGuwYtt8+D
+         3tNgo4A2DYfQlKyF5enl2dW/hcC2D3NBdTplsGDZCKF8HNBPz6Qh0K/py7SyIIrDTbsR
+         YWug==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=t0jO40U5t7b0V67kdwZFeYLBaON/E8ard7oOwnNshao=;
+        fh=Wd8sma7ab7EfkfTItM6N+65P8/DtjwF9N1tRZ3kqA8k=;
+        b=sWwKf8XbveZit7eGGCoAjciAFQ5zsZUNQliSgFyATq1GSg7e3xxIhX72Z5lYbXznDz
+         wfs86OBUdKOynjTU6HpWtrKKBiA70ZgGgPTOf9s8Tm1QY4ewzIn3pT2DWt/WWOC75540
+         WTj/pLHP8SugznXgDODYRxibIeVu759b49d0Wrij5EI9rMEICAmfWXI8uSzvUg+eB5GU
+         /ZoPVSFKJYJzsh14DEpDNH0LX584vLaOfaM/ilY7DpGKCRobarUmWNo02eh/Mbqk5ZzR
+         YXOY/Qx58Z7rh6i1oAVo4MoIEza8BVYJba52pDovbWPr/CcPOb1lY71SIAVOl3WCI5ZR
+         k3ig==;
+        darn=kvack.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796998717; x=1797603517; darn=kvack.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=t0jO40U5t7b0V67kdwZFeYLBaON/E8ard7oOwnNshao=;
+        b=Q+i247QkcC67URjoeaXlIFCbEC93ybzKlSF8jiSTiDpJo+M7ODSTnuzlAl3s/Dp0dV
+         YHbjLLyqM7cVr+LX1z7ULMEDp7u6lCJIiLYhyc3gSuO/yIWF9nSKeY67jMJz1z2nMFi7
+         UZIJfp26gQnEQztn03DlpZYlqB4ajTK+MF83NlMAUpU1zym1J/XnPCVIWc2S2/iBFgaf
+         bOXpxQ1bwK//R2c1umqelDkl++kngS6SIQjeX1uNKjdTnBbQ7Y8QV2yFj5Op2KnmomwR
+         XTeNwD2leWEkl6z0+b5p2zkDMLK+srLz2sBKoSQdaa1aDLWiQ+PTrKFOlqQ2p/6AgFtN
+         PNBA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796998717; x=1797603517;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=t0jO40U5t7b0V67kdwZFeYLBaON/E8ard7oOwnNshao=;
+        b=lzguXeY9j8KOf04NCGh+8lcCFjYl/KdXldjLm0le6V0MlIxCjCzlIESUN8/PQIZ8o4
+         Y7F6FWOFG95usHAZZ86nraPQY1N+AvZ5TlKashFew7Q8f/s0yI1ZOrSgSGUmMWszUuLd
+         xaWLYD69nGUjAyD3QAYWEVICbzONddhtKaAS/mRAqb3O4kttzhcVco5UQvdAERPkMZot
+         lNwmT3hESEv+/bBRTnSX7DCKupPDgkhayVoVL7wLDO1ojSFBuqhjAdCYaXhaHDmJq7XH
+         3EDFh/EaM2Ma80oNDzWQiI/9J9VCoDklULKsKAI2Uf8gpfKWF7VGo//JtCElvN2/5pgA
+         gfZw==
+X-Forwarded-Encrypted: i=1; AL+hErELbqWnvWhAQBaLB9YpFaF9XUcAZZM1i3wS45Sb8xwfFK2fUdE+T8SxOssUH6WYS6vOskCKPCjbVA==@kvack.org
+X-Gm-Message-State: AB4q+uHoFy/yk4jwx1p1H3fn6hPlpwu6nP0sSMhThZ6ME9J6St8WeVdt
+	2prUue8rcL1mZbilTofrBYQrHGQBI3VNLECD43aUN5KjWFpsjg94lsp8d2FQ4eetA0IYBZ9YQUY
+	rN0gMizS/Bhw3qcpg1PavkVoJ0jamI1A=
+X-Gm-Gg: AZFdTZfeGeGBppT4hu27o4NAqTGII/OoyNENcONVdhs3pTVpdLMK7GD0KVyzcb1U78R
+	IIYQFMzda89+IQzo0po0jh3YpuCoTTtFof5ZFX+yQux/0AIOhkvdW08XsUZjy7rwyvtnMbnPsSv
+	XQZGstogIu4bxbTrebR95jfLnaI8H96FRH36pI4OlD2eK4iTsU3DAm6dWgaG1vWU2OJn6/z9fam
+	Rfwc7mNlQS404ZOi6Dr8StL6e5dcyFhRw6XjqZE1Fxxl3bOg4yfynoQggjvRrP5aNw8srcwwr1g
+	CJ3ytQ0orGB+yxdoswfMRjZiPgqnq9ZgUSAx/2raPfKzxaNbXMohhEGhPSYC5p3pFTTc46r6VWD
+	YrcH1QZwbgh3qwnIpLIz1O80y/6f95y85uDGUFYIA6iqHO0AeMgqhUQArVJtHgGwejyy5YycQUt
+	AIfa0mhEdDCnCMWolKRiSEs4V6WzB9wf5NfDfT/WkBmtptZgE=
+X-Received: by 2002:a05:690e:1917:b0:67c:58f1:80b0 with SMTP id
+ 956f58d0204a3-680500c070cmr1474173d50.80.1796998716437; Fri, 11 Dec 2026
+ 06:18:36 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-GND-Sasl: alex@ghiti.fr
-X-GND-Score: -100
-X-GND-Cause: dmFkZTGuAau1pzDza6tvDGAEs1BweTkyoXemeWyZD4kCaWydsEKvO3ey4CCgSyiEuEhUytC5NsiUZR7nXelCeBjiWA5Nak4AdjidAMzivYuo/h3bMl4i4bpzsvWHAQZJUiQdcHZqHizA/wEHxc3pjHKM3FbBaA2+L/B6pi9xEiFI3lFc8i/zJj3IjOA6XHo42ZiSxTTbiKl3QwvqiclgWwRcmQs9FqBhm3aEQpgvhvgEkzDw8rcs1rOHqIQFUsBUOr+lax3BOTPlfNsLGZQAUX1R2pOhF3QxiOYjB7XRlraWxnPU0iWwjB42rNM1aU3uZEY31LPqz7S6TWw51jbVIct6/vehFHF7Ql9pKbrNjh8wdwdkABXW1dvo9b0ntbiRM6so8XkPV9ol9vA3HPfFRlbDUayYTcpt3ZCU4kasAO9k83oozYH7J6PxLtoybERHkDnGgRnXWdosCarDNWiNO6+cD21osRo2lKWd6IGaEPDi6CWu5F1v52HtT9wH/FkC0d/6kaksfOEQskbHLbE6kpNpZ+/S19PvFHaSlsD6gi3XwdM02Lq7kZ51V3zHncdGzg4cnHsGNw4ycfzV3LeQChLZwAO8ST52mV/iBSqQp/gwNQmy/mgX53poTvw9lahI+cxsJuyOMIaZLa5wGrVl7Qfpog5pF3c+uMWPHTJHVPi57wS3DQ
-X-GND-State: clean
+References: <20261201165256.1286791-1-ekffu200098@gmail.com>
+ <20261201165256.1286791-4-ekffu200098@gmail.com> <axvmBRqFQdi6CKmu@minisforum>
+In-Reply-To: <axvmBRqFQdi6CKmu@minisforum>
+From: Sang-Heon Jeon <ekffu200098@gmail.com>
+Date: Fri, 11 Dec 2026 23:18:23 +0900
+X-Gm-Features: Aa3M54qhoEsFMrGOmeqKgQTBTDzYgSCf6ML5UEHRQOjUMHApiO9Hq2WJlt0bY34
+Message-ID: <CABFDxMHqJp+0=iGGhuNg6ZqoOw8o_HOt2f8oX1mGExCjv6=FrQ@mail.gmail.com>
+Subject: Re: [PATCH 3/3] mm/slub: copy only the requested size in kvrealloc()
+To: Harry Yoo <harry@kernel.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
+	Christoph Lameter <cl@gentwo.org>, Danilo Krummrich <dakr@kernel.org>, David Rientjes <rientjes@google.com>, 
+	Hao Li <hao.li@linux.dev>, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+	Michal Hocko <mhocko@suse.com>, Roman Gushchin <roman.gushchin@linux.dev>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-Rspam-User:
 X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 69A2B80016
-X-Stat-Signature: y8mdoebzcyzhpu9mhwnmewmasbfixioo
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
+X-Rspamd-Queue-Id: 9A41CA0012
+X-Stat-Signature: ohegctjpzag71imxhkim4pjk4h5qxadd
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796998691-174763
-X-HE-Meta: U2FsdGVkX18ZqWeYvVop2uYwWPUCxg2a6PMo7P4cgKHECwyCac4c79lXGGsF8h1x0+cnANwm4cyHEwB1sM0ifFcfZUXvZDV8LbpnzhMaujkvjIaW2RtL+ODv9R4nX0DZKuAGDXay4uuB92gj36iZ86i2aPIQJydsstoyoeCowpJROpJnCWzWYvcT0pW1Xgy7VjGQLdFPtwkiU+dlhzGiQ39x+eEc/d2LhdqNMiYQ6skbtAjipy+IUONc1ZWY6v/+uR/oMcGmygisOA5S+C5i6SF0mtVSP9SvfqeyukormfIHylz9q4ifvQpX2p1h2yh90yRyhYrwQNJfQhw1maHE5QJlsUuCjqxpETZ+zeQH6tA7QuKb9AoQKF5btezE9NZQO2hdP4vqomyfUlKEvpXzCk9CttDkWAZUs6VFgfN7l6gNGs91W9KCJ1J/o8QMs784bEA2WHfclzPHb5mhU3P7lsTBNj4w7WEyVzAvs4PBgkWf8Nmqw7X45s5I5tcz2XFPcAZC2oQx/wIIv7UDoa8GhxhkXUUkPd+nWzizewGBOt4Jt1/t8jttDd0quhifsBTa0ozvWgoOd8qD8p63K1bkHFqhOap1oE+DrANxbXF3zYglHYX0k5CZoJiqvOCEPHFeuiUVzIe2DiF+u1UtaahHgCyR8V0d0mz2nSSyg3xIMGTmQwHegf4WSy2myzTeCED9z97skLIm/vPcYUoAAegH2wo7fdcFDY/p9rZUbtTxzpcEoiTUHIkBxE60vVfiJbvkhsyTefBlcOw+hf90HBAR7IAWLBy45nPDmCCXG/p3eJtKi0/0C2hzRTUXe0GssqtH3ys34l3V3OTOJCmEhJYEqEb6DA56k6LCrw/OieJcPQcsy3L72tybPzr6UQWxgFSevkvgEHIuVQGynQIpV8WYdZsFjZl+anD3bKmCX8oOFr7ABZxq0PmxDqlZRaF5fmDbJyuPqzQQPcqNhvSLglp
- 0jMFqR8Z
- x+R+RV8OphsQ9jVHoK8pJhLh5cxkBP50jk1Pf5FbMG4pCXWZGJU8JPe/CiORTiCWhltynUYzk0xxyb06oL2tsOZytGGU7v8jF/b7n0Q9PvnVhv8nJj32d3f6BrQ3fgae32XIQr9S3p0hXnEtfUKEdItEUFf3SFxAPGwD+MCiErS4ITgaz5jxqo6MTHdwBxvu42F+Ec6WadkBRYf8Ltys2IurUIzdxM0GgaP25ZcgzqO5zckb9VgQ2n5NSQe1oflhyUKaF
+X-HE-Tag: 1796998717-777697
+X-HE-Meta: U2FsdGVkX1/5nR1x5AC3yJpQ7SjmYNrQAF3mEcSpqCwS8d4KHgZLarz7DT942Z4CKSpIE/kSeeVwWLhS546UkuATF10TPRXKUmvezodgMiasZhPrp9KJWyGBy/ggfsdquUVEjsZ3DtUIrcdUT5T8k8Xhp0y1l+FcZNoUb0soUgvsez8HMiExsKHxzU7RQLpKeX5j7owIw64640p0cZBZf0p+XdIIZND2ayOBwfJ8IaCkWDtHc+3sEFGP/NGxLiUn1ib8v5Y5X7hvHmgCV/1Mh9ZDveTL1VZqJmN0wJ1q4mHpocDlrpN17401zXeKltmfKyF0sB9t87PJry48jJv8vx6w4iLwL5YNIpzNBnDc/gWpVOIwk5DoTvB8XfHzNQE2ly8BE8QGmCd+b2bP8IctpDAeRM6/KMdsnzZsMrrSBdFLS+SxKjMEJE26ErS0bZ00JBp4zekt0x+7a3DK6ZlyKuQr9zVYijB+4RYlBwtSXtxvv+6vwk2k+MFwkteJP9w0YKu90yNhjrpVoQgJwrmNEe6V1vvhk7kJLdxc1nDs0xaTOaupQ5xlVbqDj1hrgeRM/zVFzF6Ko7OVxjS78SyxTEi+qA4YkOmN45HtCjpHHDl1xOID4LbC4+GFHykyP3U7eQXcixuX6tLq+xJoDPVEzgQzTkrHNpqc2EK1gkhStN3tukzKR55eBIz6DJwE2EUxN1Hi17bXH4LqE4OQkJppwiFF8G/XKKZZzXrSyefqbKO22oMM7whSQVCS8rOPZI1V15Hagsq3ONFgmayvpjrsSqdxYdyUw7DZporZgf7EKvL0tsSRoCEqdwTaAbny/6W3ahc6UXp3ecYKQlRCGOpmgB8wyP+BmFOjJnEuJ2TecuJ+76EjxvgkySC6waeqqMIdqgP3Ds9QajZGFfqgQGd9BKhPh3UXtcJqnyRTUHsbW5V70T6/WwB/NVHRZpSllUCg9FNxuEGITlMvXmIzj4G
+ 0cqhEzdm
+ F+y43k1z4TtOJ/pIScToA8NX2XidQREYTRk3t41NtKAQ9QAv/F0EH7wNLUwLeBHl9nfh01E3NFmYlUKT2rKO4nEJ7kh89aPzf6qdjQv4W6OL6m/7dGsDdbLrXbyEZqZy6QEFNX6eYEFzzVsdFznxCfv0cU6aWczR1GuMhQ+c6fqo7ydQE/tz/mlE0LLnCT9NKqYU2y48iORTMUBkV86QQllL2MjTcwE51xhWw2icVlc5UYY7OHeqB1By3vKj36plqsoC+dOrbMuIw1TyvSNDPEHtYcZKF30+BxCaJtO5VByx+SpScEIIOY3DYsePI4IyeukcCYO1gYDf9dF6dWhHTXGZdmiCKjdqCRTOzcBS1gHgs0gjnOdpognQyAF5EO6NovoKL8aR2FIobgSczrZgI1u6q8V+uZjsTkM55j01bolVPOqPm/5wtn3XImyD23MWh6rj3LCqsgXZcVmj22BvZO3WOT2zhZfMjqkY15WKW6QaxhAvGqwnXcq+/7Dv+AYuzYTfHiorSY9QHsvHXWyWHjujvwvuPiRKGvzm4iCgebJ/Mj6dXCHx/W2OECBj4z3JJjG7ZVmMDjSOgDp8cUQnIYUU53DzCuCI9w28zDaXnGVuqvOdl9V0KfVyI5EkC/5CdwgNz8zCdTgXTF/wKNRu8KK179YIOUR1Gbalz
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -111,166 +148,120 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A swap-in can find a zswap writeback folio that completion has already
-returned to the LRU. Do not set PG_active while it is linked, or try to
-restore MGLRU references on a folio that still belongs to a generation.
+2026=EB=85=84 12=EC=9B=94 11=EC=9D=BC (=EA=B8=88) =EC=98=A4=ED=9B=84 9:23, =
+Harry Yoo <harry@kernel.org>=EB=8B=98=EC=9D=B4 =EC=9E=91=EC=84=B1:
+>
+> On Wed, Dec 02, 2026 at 01:52:51AM +0900, Sang-Heon Jeon wrote:
+> > If SLAB_STORE_USER is enabled, the requested size is tracked and
+> > kzalloc() zeroes only the requested size.
+> >
+> > But if kvrealloc() falls back to kvmalloc(), it copies the bytes beyond
+> > the requested size up to ksize(p), which might be non-zero even if
+> > __GFP_ZERO is set.
+> >
+> > So copy only the requested size instead, like krealloc() already does.
+>
+> We'd need Cc: stable I think...
+>
+> But looks like backporting this automatically would cause quite some
+> pain though :)
+>
+> > Fixes: 590b9d576cae ("mm: kvmalloc: align kvrealloc() with krealloc()")
+> > Signed-off-by: Sang-Heon Jeon <ekffu200098@gmail.com>
+> > ---
+>
+> FWIW,
+> Reviewed-by: Harry Yoo (Meta) <harry@kernel.org>
+>
+> with some comments below.
+>
+> >  mm/slub.c | 12 ++++++++++--
+> >  1 file changed, 10 insertions(+), 2 deletions(-)
+> >
+> > diff --git a/mm/slub.c b/mm/slub.c
+> > index 8e6e900fc39b..9742c2825a06 100644
+> > --- a/mm/slub.c
+> > +++ b/mm/slub.c
+> > @@ -7272,10 +7272,18 @@ void *kvrealloc_node_align_noprof(const void *p=
+, DECL_TOKEN_PARAMS(size, token),
+> >               if (!n)
+> >                       return NULL;
+> >
+> > -             if (p) {
+> > +             if (!ZERO_OR_NULL_PTR(p)) {
+>
+> Ok, this is to skip ZERO_SIZE_PTR as virt_to_slab() doesn't work for it.
+>
+> > +                     struct slab *slab =3D virt_to_slab(p);
+>
+> Slab objects and kfence objects will return their slab here.
+> (and NULL for large kmalloc)
+>
+> > +                     size_t old_size;
+> > +
+> > +                     if (!slab)
+> > +                             old_size =3D ksize(p);
+>
+> so this is for large kmalloc.
+>
+> Hmm perhaps page_size() (or large_kmalloc_size()) would be better?
+> (It's hard to think about all the things that ksize() do and we don't
+>  need that)
 
-Isolate the folio first, evaluate its refault and put it back with the
-restored state. If it is still queued for insertion or another caller
-already isolated it, record the refault and its MGLRU history without
-claiming activation or restoration.
+I don't think there is much difference, at least for the issue that we foun=
+d.
 
-Fixes: aae466b0052e ("mm/swap: implement workingset detection for anonymous LRU")
-Co-developed-by: Nhat Pham <nphamcs@gmail.com>
-Signed-off-by: Nhat Pham <nphamcs@gmail.com>
-Signed-off-by: Alexandre Ghiti <alex@ghiti.fr>
----
- mm/internal.h   |  1 +
- mm/workingset.c | 69 +++++++++++++++++++++++++++++++++++++++----------
- 2 files changed, 56 insertions(+), 14 deletions(-)
+> so what about amending below:
+>
+> diff --git a/mm/slub.c b/mm/slub.c
+> index 947cdc1f6b4f..7f37bb7464e5 100644
+> --- a/mm/slub.c
+> +++ b/mm/slub.c
+> @@ -7305,11 +7305,12 @@ void *kvrealloc_node_align_noprof(const void *p, =
+DECL_TOKEN_PARAMS(size, token),
+>                         return NULL;
+>
+>                 if (!ZERO_OR_NULL_PTR(p)) {
+> -                       struct slab *slab =3D virt_to_slab(p);
+> +                       struct page *page =3D virt_to_page(p);
+> +                       struct slab *slab =3D page_slab(page);
+>                         size_t old_size;
+>
+>                         if (!slab)
+> -                               old_size =3D ksize(p);
+> +                               old_size =3D page_size(page);
+>                         else
+>                                 old_size =3D get_orig_size(slab->slab_cac=
+he, (void *)p);
+>
+>
+> > +                     else
+> > +                             old_size =3D get_orig_size(slab->slab_cac=
+he, (void *)p);
+>
+> Slab and kfence objects will return orig_size here.
+> (My previous comment was wrong, get_orig_size() handles kfence objects)
+>
+> > +
+> >                       /* We already know that `p` is not a vmalloc addr=
+ess. */
+> >                       kasan_disable_current();
+> > -                     memcpy(n, kasan_reset_tag(p), min(size, ksize(p))=
+);
+> > +                     memcpy(n, kasan_reset_tag(p), min(size, old_size)=
+);
+> >                       kasan_enable_current();
+> >
+> >                       kfree(p);
+> > --
 
-diff --git a/mm/internal.h b/mm/internal.h
-index 8942e57744a9..be620bdc7eb6 100644
---- a/mm/internal.h
-+++ b/mm/internal.h
-@@ -35,6 +35,7 @@ void workingset_age_nonresident(struct lruvec *lruvec, unsigned long nr_pages);
- void *workingset_eviction(struct folio *folio,
- 			  struct mem_cgroup *target_memcg);
- void workingset_refault(struct folio *folio, void *shadow);
-+void workingset_refault_lru_managed(struct folio *folio, void *shadow);
- void workingset_activation(struct folio *folio);
- 
- /* mm/folio.c */
-diff --git a/mm/workingset.c b/mm/workingset.c
-index 79cfaefad772..34a976d51ead 100644
---- a/mm/workingset.c
-+++ b/mm/workingset.c
-@@ -236,6 +236,11 @@ static void unpack_shadow(void *shadow, int *memcgidp, pg_data_t **pgdat,
- 	*workingsetp = workingset;
- }
- 
-+enum refault_mode {
-+	REFAULT_RESTORE,
-+	REFAULT_COUNT_ONLY,
-+};
-+
- #ifdef CONFIG_LRU_GEN
- 
- static void *lru_gen_eviction(struct folio *folio)
-@@ -294,7 +299,8 @@ static bool lru_gen_test_recent(void *shadow, struct lruvec **lruvec,
- 	return abs_diff(max_seq, *token >> LRU_REFS_BITS) < MAX_NR_GENS;
- }
- 
--static void lru_gen_refault(struct folio *folio, void *shadow)
-+static void lru_gen_refault(struct folio *folio, void *shadow,
-+			    enum refault_mode mode)
- {
- 	bool recent;
- 	int hist, tier, refs;
-@@ -324,6 +330,9 @@ static void lru_gen_refault(struct folio *folio, void *shadow)
- 
- 	atomic_long_add(delta, &lrugen->refaulted[hist][type][tier]);
- 
-+	if (mode == REFAULT_COUNT_ONLY)
-+		goto unlock;
-+
- 	/*
- 	 * Activate a fault-driven refault folio, which would have been
- 	 * promoted had it stayed in memory.
-@@ -356,7 +365,8 @@ static bool lru_gen_test_recent(void *shadow, struct lruvec **lruvec,
- 	return false;
- }
- 
--static void lru_gen_refault(struct folio *folio, void *shadow)
-+static void lru_gen_refault(struct folio *folio, void *shadow,
-+			    enum refault_mode mode)
- {
- }
- 
-@@ -545,16 +555,8 @@ bool workingset_test_recent(void *shadow, bool file, bool *workingset,
- 	return refault_distance <= workingset_size;
- }
- 
--/**
-- * workingset_refault - Evaluate the refault of a previously evicted folio.
-- * @folio: The freshly allocated replacement folio.
-- * @shadow: Shadow entry of the evicted folio.
-- *
-- * Calculates and evaluates the refault distance of the previously
-- * evicted folio in the context of the node and the memcg whose memory
-- * pressure caused the eviction.
-- */
--void workingset_refault(struct folio *folio, void *shadow)
-+static void __workingset_refault(struct folio *folio, void *shadow,
-+				enum refault_mode mode)
- {
- 	bool file = folio_is_file_lru(folio);
- 	struct mem_cgroup *memcg;
-@@ -565,7 +567,7 @@ void workingset_refault(struct folio *folio, void *shadow)
- 	VM_BUG_ON_FOLIO(!folio_test_locked(folio), folio);
- 
- 	if (lru_gen_enabled()) {
--		lru_gen_refault(folio, shadow);
-+		lru_gen_refault(folio, shadow, mode);
- 		return;
- 	}
- 
-@@ -583,7 +585,8 @@ void workingset_refault(struct folio *folio, void *shadow)
- 	lruvec = mem_cgroup_lruvec(memcg, folio_pgdat(folio));
- 	mod_lruvec_state(lruvec, WORKINGSET_REFAULT_BASE + file, nr);
- 
--	if (!workingset_test_recent(shadow, file, &workingset, true))
-+	if (mode == REFAULT_COUNT_ONLY ||
-+	    !workingset_test_recent(shadow, file, &workingset, true))
- 		goto out;
- 
- 	folio_set_active(folio);
-@@ -599,6 +602,44 @@ void workingset_refault(struct folio *folio, void *shadow)
- 	mem_cgroup_put(memcg);
- }
- 
-+/**
-+ * workingset_refault - Evaluate the refault of a previously evicted folio.
-+ * @folio: The freshly allocated replacement folio.
-+ * @shadow: Shadow entry of the evicted folio.
-+ *
-+ * Calculates and evaluates the refault distance of the previously
-+ * evicted folio in the context of the node and the memcg whose memory
-+ * pressure caused the eviction.
-+ *
-+ * Context: @folio must be locked and not yet queued for LRU insertion.
-+ */
-+void workingset_refault(struct folio *folio, void *shadow)
-+{
-+	__workingset_refault(folio, shadow, REFAULT_RESTORE);
-+}
-+
-+/**
-+ * workingset_refault_lru_managed - Evaluate a refault after LRU insertion.
-+ * @folio: The folio the evicted folio is refaulted into.
-+ * @shadow: Shadow entry of the evicted folio.
-+ *
-+ * Isolate @folio before changing its activation and reference state, then
-+ * put it back so the LRU can use the restored state. If @folio is still
-+ * queued for insertion or another caller owns its isolation, account for
-+ * the refault without changing its state.
-+ *
-+ * Context: @folio must be locked and referenced; IRQs must be enabled.
-+ */
-+void workingset_refault_lru_managed(struct folio *folio, void *shadow)
-+{
-+	if (folio_isolate_lru(folio)) {
-+		workingset_refault(folio, shadow);
-+		folio_putback_lru(folio);
-+	} else {
-+		__workingset_refault(folio, shadow, REFAULT_COUNT_ONLY);
-+	}
-+}
-+
- /**
-  * workingset_activation - note a page activation
-  * @folio: Folio that is being activated.
--- 
-2.53.1-Meta
+Looks okay to me as well. I'll address it and send another v2 patch
+which only includes this single patch.
 
+> --
+> Cheers,
+> Harry / Hyeonggon
+
+Best regards,
+Sang-Heon Jeon
 
