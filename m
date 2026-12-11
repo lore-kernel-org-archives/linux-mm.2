@@ -1,93 +1,100 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BFC1F606A31D
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 11:24:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 112EA606A325
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 11:24:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hs3qWcXw
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UkcYnRVm
 Received: by kanga.kvack.org (Postfix)
-	id E48436B06CB; Fri, 11 Dec 2026 06:24:16 -0500 (EST)
+	id BD7B26B06CD; Fri, 11 Dec 2026 06:24:17 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id DD3326B06CD; Fri, 11 Dec 2026 06:24:16 -0500 (EST)
+	id B37996B06CE; Fri, 11 Dec 2026 06:24:17 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id CC1DA6B06CE; Fri, 11 Dec 2026 06:24:16 -0500 (EST)
+	id 965876B06CF; Fri, 11 Dec 2026 06:24:17 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id A489F6B06CB
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 06:24:16 -0500 (EST)
-Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 32AD61209D2
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 6FE126B06CD
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 06:24:17 -0500 (EST)
+Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id C2F9F1C3E88
 	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 11:24:16 +0000 (UTC)
-X-FDA: 85531468512.10.848B6BB
+X-FDA: 85531468512.06.8BD74A2
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf17.hostedemail.com (Postfix) with ESMTP id 82B6B40010
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 11:24:14 +0000 (UTC)
-Authentication-Results: imf17.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=hs3qWcXw;
+	by imf05.hostedemail.com (Postfix) with ESMTP id 2C002100004
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 11:24:15 +0000 (UTC)
+Authentication-Results: imf05.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=UkcYnRVm;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf17.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf05.hostedemail.com: domain of harry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=harry@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796988254;
-	b=LTCEWV1mNwLkkNiPlTdq2c2xUKnfyOjsNoHwyedENhyKhwZHcePzQq77ifMteI3UejdK9V
-	p4QCpyzCBC5kzrmqkYEXe66Pyfyi8cMvNM3gtAEzt/PvCHPLH4vMWy2OlxqR9CIMF135Ec
-	+aAXajo3JP2hQr6wAVZqRUCSYj46mRU=
+	t=1796988255;
+	b=OGUApE9iVTOmuPchBCE0b2t35g2wsX0baQm0fCFqEYQ9FI2ekA3Jpg6oaE8tjNRgfuNOyo
+	A6knTsJ20vyUXRD5aTOwidXhuiPUWVdyCmogXP3VV28BS5cFz3F2mqbwh4NLdeM0f6EEhu
+	2ec6jorIvcebUk71jXSJPagv6yapdCM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796988254;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1796988255;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=aRlD+SslbjTmgJLWplA8C8KqUJDqsjO79+G5np91q3c=;
-	b=XNAhgy/9mv5LdFRHnCyvvBw3KQ8HwP/LxU5ihO72xULWlaQx4I22WhQadHUxfNr7E1wYou
-	9TyBkd8hGPBL+9uMifBMy96kWLqBZrjiGJEDTrJPHNd5OBtdmXFo8NHLzJUVoqyBSJ45Ua
-	XiESYEa3a3f5GF2J+NFdPnIfPEf+ZIo=
+	bh=rZocj71hfTKsgzSCwUHDUWwuBZ4ogK7Bkc51LkVGNxc=;
+	b=pG8MhPJC6UYSQXjQKAWvdjn0QiWvIGqjejttbjZwrr10+n9OaSzb3YmtFj98B1NUTh8eUc
+	hed/+RCMcx/MPBTwB677wZ9XZtisPVXPRfilC1Hs5E7owka7k8r9JflhSClyUx8F+x7/9c
+	bF3ztIzBSTxxCMdY6qEQn6eAJIPb48o=
 ARC-Authentication-Results: i=1;
-	imf17.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=hs3qWcXw;
+	imf05.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=UkcYnRVm;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf17.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf05.hostedemail.com: domain of harry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=harry@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id B14DD601F7;
-	Fri, 11 Dec 2026 11:24:13 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D4241F0092B;
+	by tor.source.kernel.org (Postfix) with ESMTP id AEBEC60CA0;
+	Fri, 11 Dec 2026 11:24:14 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4E601F0092B;
 	Fri, 11 Dec 2026 11:24:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796988253;
-	bh=aRlD+SslbjTmgJLWplA8C8KqUJDqsjO79+G5np91q3c=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hs3qWcXwS0F9akO0gjy9bVrY/Nn7cfQ+ih6j7KZklX77IwN2cryv6dqf2a8P/djzR
-	 O23HdlGG8PLaTWl7t8TLxuDWoZS4zPhMl3BIIDUY6AYnLkeqVES24pJxXKk2I9ZubT
-	 Agha5Gn0sy6n7gejbOR6EO5d6rqYySINWAoUbWpOzNReTKeK978TtIblt8uaUn/+E9
-	 119UKMo22z38AMT8mvdoCsmW4CmJ/2IstUnyUHkUxxxLqegH4nsUixysbOJ7XHSxCt
-	 u8CpQ+GyDagOH6a8F6smpJN5eLIII49PL/aI39JTK/87X+vVdYZMrEUTSr4OYyGMPL
-	 qOa+iMCNcL4ZA==
-Message-ID: <sashiko-outbox-263259@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RESEND] riscv: mm: make pud_leaf() only care about the
- leaf bits
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jingyi Sun" <1045704958@qq.com>, "Paul Walmsley" <pjw@kernel.org>, "Palmer
- Dabbelt" <palmer@dabbelt.com>, "Albert Ou" <aou@eecs.berkeley.edu>
-Cc: "Alexandre Ghiti" <alex@ghiti.fr>, "David Hildenbrand" <david@kernel.org>, linux-mm@kvack.org
-In-Reply-To: <tencent_7367D11A5AF64E6FDC8F74BD2A6884C6E009@qq.com>
-References: <tencent_7367D11A5AF64E6FDC8F74BD2A6884C6E009@qq.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796988254;
+	bh=rZocj71hfTKsgzSCwUHDUWwuBZ4ogK7Bkc51LkVGNxc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=UkcYnRVmMl2uk2TbGAL5aWovVLsRsom2UPKmdheUJKifdI9S8aS0ji8rzldyvTEHo
+	 K1VOIOh3ZrSo1C3aZzLHxFb4+lHN6vnBueiueDKnyeRYGZtd48uokr6ZK7ydAejIXk
+	 Kddv0QfG+dKw67FJ48QftNDFuyFWwQrnNRv+y9vZ2YgIiLqQSXOe1Ftq9VD7i9WCdb
+	 mqcWwTRjAxFEnyzI8/NeTVVKzC22ciNQhkx5buTilPEtsMYiKX5c6bLrKL5ka/npsa
+	 e3wyw02ldzRhE1oy7ZM0cFNX/G7jypMTtsYnlKke5R82MTNq5Vfaz8q06eKA8+YAl2
+	 F3wVk6K0wIuIg==
+Date: Fri, 11 Dec 2026 11:24:12 +0000
+From: Harry Yoo <harry@kernel.org>
+To: Sang-Heon Jeon <ekffu200098@gmail.com>
+Cc: sashiko-reviews@lists.linux.dev, 
+	Andrew Morton <akpm@linux-foundation.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Christoph Lameter <cl@gentwo.org>, Danilo Krummrich <dakr@kernel.org>, 
+	David Rientjes <rientjes@google.com>, Hao Li <hao.li@linux.dev>, 
+	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>, linux-mm@kvack.org, Michal Hocko <mhocko@suse.com>, 
+	Roman Gushchin <roman.gushchin@linux.dev>
+Subject: Re: [PATCH RESEND v2 3/4] mm/slub: copy only the requested size in
+ kvrealloc()
+Message-ID: <axvcXeRfd-nc5L5U@minisforum>
+References: <20261209-slub-calculate-sizes-dead-return-v2-0-cb6b2be5e5db@gmail.com>
+ <20261209-slub-calculate-sizes-dead-return-v2-3-cb6b2be5e5db@gmail.com>
+ <sashiko-outbox-259224@kernel.org>
+ <CABFDxMEYr7P9-X719qrSr00yd==SwhsX3Sp90q1NhJEV4RKRWQ@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 11:24:12 +0000
-X-Stat-Signature: rb78f1pz6iuw88fohdy9ikxugtk8f1hc
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CABFDxMEYr7P9-X719qrSr00yd==SwhsX3Sp90q1NhJEV4RKRWQ@mail.gmail.com>
+X-Rspamd-Server: rspam04
+X-Rspam-User:
+X-Rspamd-Queue-Id: 2C002100004
+X-Stat-Signature: nu4uoj9no5xdngk7tbqscu9tgktdd9sw
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 82B6B40010
-X-HE-Tag: 1796988254-16905
-X-HE-Meta: U2FsdGVkX1/gi1O/2cDLlfPFYs8yR4HhwDcC3yJFhtU8jjmDLqZmqNvYV9kil1FlZCOugt/Osarw80y2h/O6A2MEY5Cv3EIkhOZXJ7BiyKFiTJUgZmxG93lrXvRA4P2eCY+DBMCGCRC3Mi5c/7qKoN//LLIMTr3EZqTqxjR/kD5iyiTEtK590JygWFRfJLAZBxmK+oha6piK5K86X/o1JF6UI3f/iOWhDDggViSTSRjsUQj8t6UKHi9AXZGGsujrujzpx/IMcpkTLRBuCwOlR9AbyX7Tx5Hp+UobBSEjzyYDGIXX7Gd1JHAuMrZHnz4qK32IIU59v3sFLVOOoeo06dXKnaHnmlWLBdkQZrKRxdlksnn2CoNmxy0b1T4JIVXsTyTq27+XmJ9/xKTpcgsNZH6230nIKg6QdCm/ELqOUUITH1aQIJ9lbvyEWdz1ZyCNxITb2INaa98Wo+d86/4PG+63/+ztaPEb1PHcRbXcUmCUvF3gLIR/4WsxwbIcA+ww6PwNZ6EFSOJMmMZCvNOjj2mHejkeAvOolXRT3rwHgFGNHkyTr7DGvHG7bG9xz09rDomZoMZM2fYmBBrSvBIjU2Ynmjp2GqdZ2d4x0pKgFeq455rJsDv0PB75yiE8GtJ+thOrjhNEHJ7J1Uj3PIPo6+bmxRYkMdVdEWdzktQqO4CZAEJfNOGdISosB5Xzg1M+vik+uRJYi3XkxIVqmuYnMu/09kDnT3tb1le8y8loIldhcUrJ/zbtqtCu41+sUlCoGzJW/JM0CxdJjAgdtMM1s3NCGkAFIH60PYUbZ15cyDUJo4ECrbRp6Ycz45lc7QJX2sZ8T1pVCWG6Jp4ieyJYpnyd82N+4xGgbYzCJs91wevdOvWo7/zTQu40QMVxdFdVq7CBHNjNPqs1zQqj2RwuCoZyBKF/dacychGotBg0opuLUD/nvifPUgecQyVpVrUONHYo5gXs43vbH0U0p0n
- vXKCzcEl
- Gq798Nx1apRNRfFY4pfKuJNuL7PEpV2yycO8VmphRNuHo3ZQOL/OfUhkTT5eWVcssSWidzaMtkhoNYR2p+IPVWO+qqpfXYfaLxKQkD7/gc1reA35IN6b8+1zOVk3bn7OXyiy5uUpO2FyT78rfWcUeOs0py/t9pVE0FjPWJ+9CMCMz0y+R/eUagjsvNGpHCHHLzHYG35n3K29vABIcMM7WfgomH8xwiqUEtDSFwZAuPhZmNN3F7Vrxk8sto8TK2Ktazp4JkZ0rBhVPpTFgCYgzNIoV8bv5IaCYjv8WqrwXIzyK2vxLJWORZy3utKVye8KGiO9AQb+iW1Z1z91QLKSNA6ZxlgDxvxSlqScfHFuWtohWZT8VG5ZkyVLaBbjMy5MbYV5LFZriuShKMHYZbyfH0mhPzMHXlWqGlH+ZizsPghCqgr7VmzjMUMcjuULNEwhtkWy2DzUVvCusF9HDVf2VVniQY6cBLZVK093kP9kpZhfNjRYFWebk5skR1E5BhLW3cTrCSrhbk1+jokdUEn6w5Cclg207JQUrGLGOoB3F2qJsGJxipukToJoNq3djYld3jngfAUjb1Uv89wNsZeEL4G0WIhBm9UtI1lbd+/BRWODPW4ibOl8dnjOekXnaeNvKrPRcrVTMLkcuGlqh8dIr2LPi5WmRf4Vc7z3Y7I2jjyGOLdHeZJbcHw6jL2BuxqQaOvF+CaIXWF9zwEzWtcLCy02EYBW1Ckget+y/kA3VTWYG8wN0M+UnIaofppWbeJE/qggQlwttw8+ZjtK0+RH4Oj4Kpifo6jnNZHKFMo1/LqjbzJT5JBfqlJkAbRvPxbk4y7vX
+X-HE-Tag: 1796988254-154828
+X-HE-Meta: U2FsdGVkX19scGe5TAZctiqVhjFvyF92v/lU9WN7gTkg6qtEirHe+AKVrcUbIqg8G31iAyWkjC+88RMyc9riybiTv5BvhgaqTQ5cc7tPeodJzKB4iZsD/vwQiRAiATqXeTRUKKvmPe8RsLLZU2cuoYKdUHmym/NB9QAjVEkTiwR8HZWg8D9xIB2l7wCcHt/3bH134MqIdSYaq0g7nkJ+vA/0Yrqio8wCA5WA5eyLXHfDNWNqRgQfSkFJVTtI/SFfJx5g0DY3FSyMrPjv3Ejsv3A8AGTX53b5MH/e1+wEER30Bp+Ql7+lxnyeFMJZKBK9MKVG39BPgwj2XIk4ThcrZe9UfiHb10/U2fFyDjSj2VdYs89540hX+rA8pYVVYDElYNcsTJzKhVRw1LCmzQFpKN6RylD2AFgkvWv8lhPdzZyZepE7Y76/Ni/8srn3DqlQ6weuxh2A1Zr7Insn3fMOcqHJ3jwE4gCOUQyBoMRxchFOK9AFjof1WBghIN9AhzCpeXVGFsUiHl1j23t0PvmmRDsKqKawlJhwh/rsxVrpRC4sGWEIO9Ppt5a4ky1co17+SUIi+ezhxZl+XBGV0XtddQTdDKY5pssww1tkvmjua/7rksI9GVZlJG5tOCZYFZFG11g6sxzj6Z0yNvtMJVUAom56P4+Xfne2pAZO0fftaUOv17fGAPgcA5Ifkl+Duh08z7vBj5IIRMSaWR+zpjjJjKcfagxnVYwR3CWYZEZA8L07ZKHmRGkWj60IW9nNKkzvunM0GEnRIUCQTdK6S7yxYatamQxju47vT9XvLpuIyAGCL4zNpM7zH3qAAGOGJINVy7+YhckP3T/DyuOibEV6ZnWYOMzF+Yz+cEtggkZSno1TJQMWuy8OAdWT3StOsyLUH9O4HD9AmJpx7dIcdvcPtF2Yzv6m2NIv27zvVqezGkyx6WaIlQqgazssgc0mP2M8Jn/GL7u9VSXzWSitMuN
+ l3w1OmXK
+ 3Pk9BfvvCD4/uRbhFKy/DdAbTR25KyvSv/xma7btbUv+d72D6tIWchAq8y2CTzcMy2zjvgUtMlzN08r4SIUeUL8M1ocm5K9Lvhp+daTurLaOh/c/URpYK/wGfiCDDNb+tGYg9KGkC4BS/bGgJOk8J4zjd9p8qLq4uLqgkTdpurLbFW87jMaZbiVojOPd1ZbSI5yatZD7gf6+VuSx5KOoWNmDu3/JIcust0zy+PuwGjC1uouR6FoiWDnAjnyOlsueQqW3MMIgrhbDHG6zfZWUIJd2VlJ0AMce/5xHkNSCTPbBYLlNVJZopgsv22PYJ21a2edMtRx0h9+RE+rNxiaSCgVOqyTLX44AymvZfgVxWv78LCatC7K5nmLH5uycLLPlbzrjafcE9yPErYG7BRCktmc0gjabbsozuSXDHRSx+yOVh4u+ZRo9Hqij1aKv+YRTbW3xVVMfOrbJGn/CNAWExA90ShnznQo5To5mQ42J8rbL/kshg5hRwfqwPYft8WPgJ0rH5CyR3By+pn/9BO3GLzPUPmWrMLk5+dyfhQ7fH2GO0zYY=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,87 +103,68 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] riscv: mm: infinite retry loop in __get_user_pages() on
-  PROT_NONE 1G DAX PUD
-- [Medium] riscv: mm: VM_WARN_ON_ONCE(!pud_present()) fires in
-  pudp_invalidate() and zap_huge_pud()
-- [Low] riscv: mm: pud_user_accessible_page() accounts pud_mkinvalid()
-  entries
---
+On Thu, Dec 10, 2026 at 03:20:12AM +0900, Sang-Heon Jeon wrote:
+> 2026년 12월 10일 (목) 오전 2:02, <sashiko-bot@kernel.org>님이 작성:
+> >
+> > Thank you for your contribution! Sashiko AI review found 1 potential
+> > issue to consider:
+> > - [Medium] mm/slub: kvrealloc_node_align_noprof() drops
+> >   kasan_check_byte() guard
+> > --
+> >
+> > commit 5f50febd27e53311ec4acf4542f11bb33db7b899
+> > Author: Sang-Heon Jeon <ekffu200098@gmail.com>
+> >
+> > mm/slub: copy only the requested size in kvrealloc()
+> >
+> > This commit factors out realloc_orig_size() from __do_krealloc() and
+> > uses it in kvrealloc_node_align_noprof() so the fallback path copies
+> > only the requested size rather than ksize(p).
+> >
+> > > diff --git a/mm/slub.c b/mm/slub.c
+> > > index 8e6e900fc39ba..187d43372d0c8 100644
+> > > --- a/mm/slub.c
+> > > +++ b/mm/slub.c
+> >
+> > [ ... ]
+> >
+> > > @@ -7272,10 +7284,10 @@ void *kvrealloc_node_align_noprof(const void *p, DECL_TOKEN_PARAMS(size, token),
+> > >               if (!n)
+> > >                       return NULL;
+> > >
+> > > -             if (p) {
+> > > +             if (!ZERO_OR_NULL_PTR(p)) {
+> > >                       /* We already know that `p` is not a vmalloc address. */
+> > >                       kasan_disable_current();
+> > > -                     memcpy(n, kasan_reset_tag(p), min(size, ksize(p)));
+> > > +                     memcpy(n, kasan_reset_tag(p), min(size, realloc_orig_size(p, NULL)));
+> > >                       kasan_enable_current();
+> > >
+> > >                       kfree(p);
+> >
+> > [Severity: Medium]
+> > Does replacing ksize(p) with realloc_orig_size(p, NULL) drop the
+> > kasan_check_byte(p) guard on this fallback path?
+> >
+> > When a caller passes a freed or invalid non-vmalloc pointer,
+> > __do_krealloc() rejects it via !kasan_check_byte(p) and returns NULL.
+> > kvrealloc_node_align_noprof() treats that as an allocation failure and
+> > falls back to __kvmalloc_node_noprof(), which can reach this memcpy().
+> 
+> Right. I'd prefer kvrealloc() to return NULL in that case.
+> 26a5ca7a73be ("kasan, mm: fail krealloc on freed objects") explains
+> why krealloc() returns NULL, and I don't see why kvrealloc() behaves
+> differently. If so, should I make that change into a separate patch?
 
-commit b73ef953b9571f8150e183a3969a81282a62746d
-Author: Jingyi Sun <1045704958@qq.com>
+Yes as a separate patch please.
+The change itself makes sense, but not as part of the fix.
 
-riscv: mm: make pud_leaf() only care about the leaf bits
+As I replied elsewhere I'll take v1 of this.
 
-This commit drops the pud_present() check from pud_leaf() so that
-PAGE_NONE huge PUDs are still recognized as leaf entries.
+Let's separate 'factoring out duplicated code' part into a follow-up
+as well.
 
-> diff --git a/arch/riscv/include/asm/pgtable-64.h b/arch/riscv/include/asm=
-/pgtable-64.h
-> index eb7708e35cf92..1f45ebce8a750 100644
-> --- a/arch/riscv/include/asm/pgtable-64.h
-> +++ b/arch/riscv/include/asm/pgtable-64.h
-> @@ -226,7 +226,7 @@ static inline int pud_bad(pud_t pud)
->  #define pud_leaf	pud_leaf
->  static inline bool pud_leaf(pud_t pud)
->  {
-> -	return pud_present(pud) && (pud_val(pud) & _PAGE_LEAF);
-> +	return pud_val(pud) & _PAGE_LEAF;
->  }
-> =20
->  static inline int pud_user(pud_t pud)
-
-[Severity: Medium]
-Can leaving pud_present() false for PAGE_NONE PUDs while pud_leaf() and
-pud_trans_huge() return true cause __get_user_pages() to livelock?
-
-On a PROT_NONE 1 GiB devdax mapping, a FOLL_FORCE read such as reading
-/proc/<pid>/mem enters __get_user_pages().  follow_pud_mask() sees
-!pud_present(pud) and returns NULL via no_page_table(), so
-__get_user_pages() calls faultin_page() -> __handle_mm_fault().
-
-Because pud_trans_huge() now returns true, __handle_mm_fault() takes the
-huge PUD read path, calls huge_pud_set_accessed() (leaving _PAGE_PRESENT
-clear), and returns 0.  __get_user_pages() then retries indefinitely,
-spinning on CPU while holding mmap_lock for reading until SIGKILL.
-
-[Severity: Medium]
-Does the same pud_present() vs pud_leaf() mismatch trigger
-VM_WARN_ON_ONCE() splats under CONFIG_DEBUG_VM?
-
-Transitioning a PROT_NONE 1 GiB PUD back to PROT_READ|PROT_WRITE now
-reaches change_huge_pud() -> pudp_invalidate() in arch/riscv/mm/pgtable.c,
-which trips VM_WARN_ON_ONCE(!pud_present(*pudp)).
-
-Similarly, unmapping a PROT_NONE mm-managed 1 GiB PUD such as devdax now
-reaches zap_huge_pud() in mm/huge_memory.c and trips
-VM_WARN_ON_ONCE(vma_is_anonymous(vma) || !pud_present(orig_pud)), panicking
-kernels booted with panic_on_warn=3D1.
-
-[Severity: Low]
-Will pud_user_accessible_page() in arch/riscv/include/asm/pgtable.h now
-misclassify pud_mkinvalid() entries under CONFIG_PAGE_TABLE_CHECK?
-
-pud_user_accessible_page() only checks pud_leaf(pud) && pud_user(pud),
-and pud_mkinvalid() clears _PAGE_PRESENT | _PAGE_PROT_NONE while leaving
-_PAGE_LEAF and _PAGE_USER set.  During change_huge_pud(),
-pudp_invalidate() -> pudp_establish() passes the invalidated entry to
-page_table_check_pud_set().
-
-For a pfn_valid() 1 GiB mapping such as devdax, __page_table_check_puds_set=
-()
-now walks all 262,144 subpages with atomic updates under the PUD spinlock,
-only for set_pud_at() to clear them right after; any caller replacing an
-invalidated PUD without page_table_check_pud_clear() would leak map counts.
-
-pmd_user_accessible_page() directly above it checks
-(_PAGE_PRESENT | _PAGE_PROT_NONE) to exclude pmd_mkinvalid() entries.
-Should pud_user_accessible_page() do the same?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/tencent_7367D11A5AF=
-64E6FDC8F74BD2A6884C6E009@qq.com?part=3D1
+-- 
+Cheers,
+Harry / Hyeonggon
 
