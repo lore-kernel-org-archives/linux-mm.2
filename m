@@ -1,94 +1,94 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4CDBC606A31A
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 16:35:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 103B9606A325
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 16:35:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MnHpXM5e
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I0gOnWg5
 Received: by kanga.kvack.org (Postfix)
-	id 4F60F6B05F6; Fri, 11 Dec 2026 11:35:06 -0500 (EST)
+	id BAB276B05F7; Fri, 11 Dec 2026 11:35:06 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 47DA46B05F7; Fri, 11 Dec 2026 11:35:06 -0500 (EST)
+	id B82DF6B05F8; Fri, 11 Dec 2026 11:35:06 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 346786B05F8; Fri, 11 Dec 2026 11:35:06 -0500 (EST)
+	id A98AF6B05F9; Fri, 11 Dec 2026 11:35:06 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id A3A456B05F7
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 11:35:05 -0500 (EST)
-Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 24F58A0B16
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 16:35:05 +0000 (UTC)
-X-FDA: 85532251770.30.92A029F
-Received: from mail-oo1-f47.google.com (mail-oo1-f47.google.com [209.85.161.47])
-	by imf22.hostedemail.com (Postfix) with ESMTP id 23429C0007
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 7E1666B05F7
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 11:35:06 -0500 (EST)
+Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 09A08120949
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 16:35:06 +0000 (UTC)
+X-FDA: 85532251812.28.140F704
+Received: from mail-ot1-f52.google.com (mail-ot1-f52.google.com [209.85.210.52])
+	by imf18.hostedemail.com (Postfix) with ESMTP id 29C0F1C0009
 	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 16:35:03 +0000 (UTC)
-Authentication-Results: imf22.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=MnHpXM5e;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf22.hostedemail.com: domain of joshua.hahnjy@gmail.com designates 209.85.161.47 as permitted sender) smtp.mailfrom=joshua.hahnjy@gmail.com
+Authentication-Results: imf18.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=I0gOnWg5;
+	spf=pass (imf18.hostedemail.com: domain of joshua.hahnjy@gmail.com designates 209.85.210.52 as permitted sender) smtp.mailfrom=joshua.hahnjy@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797006903;
-	b=FNrRmuUPuZxZ0BCUADIvvTvwn0DMvAomjfb9JVqouzLTz9+HO78VRFuFZhiR4Eg3iFr+F/
-	pyW4pYeEPfTvoNItPDuaGPsU1SJnUGNzErL//5Elj/w8CjvDnzagY7wjSDNRAVzRlOmTbP
-	QL5FQsVV+LIdVpnwmJvBpwMxK2mFR1I=
+	t=1797006904;
+	b=CAX2sguLtGcanO/36BTdPAhne5ZqhbMC6DwPsV69pXITHMr8rnNGxcU/8CgMnlvtPfiEum
+	cTaOU5/4AGYVGrFqYbpud1Fk0u7qxqNvy8VbJqaF2Rit7SpwxVr8WwrZkUpFE8fEIPlM0q
+	GArV4monF0n83mLhOYn17VAf88wxukY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797006903;
+	s=arc-20220608; t=1797006904;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=1K5VSzvaojKYtOCy/NfsCv9Jj9bykPUJGXBHlBvzS3s=;
-	b=JZzw2aooA5zfnacOwjgccaRrFYGUCG5J+Wwbg1t2VyksCQAqf/oz8gxaXkpkHOHubgOkpL
-	KRK6MIK5Q8J1asrwlGs9RprF5zx651K1MqmjFzPAd1taBuH698Tue/WNK/voOVzKsncsDY
-	pgBKMew7nyIEjgKyLwS8LIZtRNgVryk=
+	bh=hARk2MIj7b/u440odi43cekB4Qrt9cJFbo7Trib3HKM=;
+	b=XBLUZ4UbF271MqgTpmpYjQf31epSZRXP1N+aTycEpccWubggCsgGn4VLatmi4gIbJDuigi
+	nrt7NY3jQKXQii7zMRC3cVneX7NpLUL5G2+XJ0yc741ie+6xE2XOoM2F0aFRho1t4D9I9Y
+	hu5LViDGK8NYqX+rHQ691Wdu2c8OUfA=
 ARC-Authentication-Results: i=1;
-	imf22.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=MnHpXM5e;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf22.hostedemail.com: domain of joshua.hahnjy@gmail.com designates 209.85.161.47 as permitted sender) smtp.mailfrom=joshua.hahnjy@gmail.com
-Received: by mail-oo1-f47.google.com with SMTP id 006d021491bc7-71af0656bedso613513eaf.0
-        for <linux-mm@kvack.org>; Fri, 11 Dec 2026 08:35:02 -0800 (PST)
+	imf18.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=I0gOnWg5;
+	spf=pass (imf18.hostedemail.com: domain of joshua.hahnjy@gmail.com designates 209.85.210.52 as permitted sender) smtp.mailfrom=joshua.hahnjy@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-ot1-f52.google.com with SMTP id 46e09a7af769-864496f9cffso596991a34.0
+        for <linux-mm@kvack.org>; Fri, 11 Dec 2026 08:35:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797006902; x=1797611702; darn=kvack.org;
+        d=gmail.com; s=20260707; t=1797006903; x=1797611703; darn=kvack.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=1K5VSzvaojKYtOCy/NfsCv9Jj9bykPUJGXBHlBvzS3s=;
-        b=MnHpXM5eMy3Vt2Tvi9ECdeaFvAQm0N3zcM3h7jy/4T5Odo2qIJT1O2y5kzcTOGEEaz
-         Mf0ei9W4r+WJryUO9+gRhyZKle0P1FKsclfLZhIBVZQP34ZWmgsOkBhDjymUqi10ywde
-         hzv4127jvTRMvu0UpQRNaO+JBVpDLa1FqLjqayA0smgPlRHhjuTRjnXJNdD95vthxipY
-         mo9VBLclyr19VIRkq8bu/d39UYAOAWQkvLGeZnFohp6caZfUKvDLYZuBhSm3nOb9c/fh
-         E1Am89BixdCaf8d/IJ4U466dPK5Z5JSAh5N1pfQzx+1rfHtKtmXb42lnRXFckXKCSDB6
-         06IA==
+        bh=hARk2MIj7b/u440odi43cekB4Qrt9cJFbo7Trib3HKM=;
+        b=I0gOnWg5OeZgBwPuTYI64LyyAEBTfMnzo1QpfwSL7DsgVkkdvIzfu/T9Kr2Y67zhuA
+         319q8JYgJxNs8MaN2w8mVHmCDV+3vVe9KMCmPj1nMqmUH9894jo92j4SqWVlT3VgMAfU
+         rZY+pyreSUzAkOajIh/bTtp1BTShQu1KWjY0CZ7NkgZbJx/hsDETuREBFBqS9tSozH48
+         UJOBXHk6YSU+6UkXJMoNChDe/qxZ2aWHkLYcejrQ0MeZAA4bhwcHZ/6UPcHohF1cOSo5
+         QCKZ8nY3f4/eFYbEvIPY84une5HUHmXcNlaMW4PURZzmaXWyHHD90do8odSfOfnBmT97
+         LTzg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797006902; x=1797611702;
+        d=1e100.net; s=20260707; t=1797006903; x=1797611703;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1K5VSzvaojKYtOCy/NfsCv9Jj9bykPUJGXBHlBvzS3s=;
-        b=DKMC/mOrbf7EgLO13VxF1enpT3kE55lEapwqWyEsNIEBuH9R5stclpwwqaEahoeOcX
-         0VA1MwTCJqTHpuKfuBBAJfMXXg/EbuC9HpjUjzfFP+NmS2EI8SggMftxuG0cK+4sV3Rw
-         rL1oLuCVRzQKxK0hJTiYgeWYiwgDYJF5hfVyIDF9VF929Ux9S40atIW23KWXzOHYJppI
-         QinJuI1AKyA1lyCKm9hs+3Loh/LuIzs2d8+7P1e5qusfGAUCqSRYaQeDGP3APnLDoHfI
-         Y6yo5MrY1gxsk2LBb01idEmNh18tc4QLJP5r3kyv9olBwOWNoAznTi4RDg8sfW8P1k3F
-         /vQw==
-X-Forwarded-Encrypted: i=1; AL+hErGv6DwaLvBiINCE2vZ/Vzcv9C0wtCMl0rVX9hNTd3xjNigH2aqxWDLhP4IaOuvw84S332Q7tBugsg==@kvack.org
-X-Gm-Message-State: APuU4Z94clBACTfb81HMdDp64S+7HAcP+oI3CzzXWuV6jPw58KWFvWbu
-	+UL53hltqPaBY0fe+PhT0EQh6OJrg23bslHqVmN39V3eZCoLOAZv8P6A
-X-Gm-Gg: AZFdTZcGfwhGyt6dE+aOURCkf7dldLbiY0obVlD68Q1eQ9S69Mp4mmjfNwQuGRJw7S2
-	0/odIiXMYiEoBYHWo95y60kSNBJRSOxZHsYRpCTqdxtjxWPQCVATfl9IuU2+k/2Tt1bLmacqmA8
-	38G4nDJjrxBBLxvAeyxyj76VivyxHbkvDmvK+c6cZuGlMovX4WmMHPt0l1rLKRafnQgTliDgQdd
-	CBn+S2QTWwo0yhsJlpnnormnRo4lCvCy7/AGT4lsSr5l2D+RYEhOkWiJIwxP5P31P80G38382Q5
-	xsbJ+M51ccxmV2p1dSyYeRBknREpo0FWh41KIPTeENSKH8iTm89k0iCFVrkNcVDXDoxKzRvYV8q
-	eZhUWrhO0V3NhIP8wszI6KWv1odzNLhGAc2CHDaRzKO6D27yMhbRfrnkpBUSrMdf4akDvJonwcw
-	eRVnkQrEq0iw7/cJfwWQnI97msC3G0ujh0ZNRlPQrmgOaBNru7/ZaTp3Yf8XBZsPvOQ448OMvo3
-	vY1jhCH5MGQeDu1xITaOIv9HnxWFuzy1Q8OJocAP39NfE5jpp+R/lhGiC/Db9CgS7yNShzwzzdH
-	mN7p3lY5kQERFJ+l5ZSjIbhuVthffKFuLNxpk5n5X3zWWBxd5mvuxdAXSb0m
-X-Received: by 2002:a05:6820:f021:b0:6f7:c0ec:1a67 with SMTP id 006d021491bc7-71c4cf1aa56mr2761927eaf.21.1797006902080;
-        Fri, 11 Dec 2026 08:35:02 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:5a::])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71c507bcca3sm2096660eaf.9.2026.12.11.08.35.01
+        bh=hARk2MIj7b/u440odi43cekB4Qrt9cJFbo7Trib3HKM=;
+        b=fZuHvcMHaHnHxEXAaBdqUj2zCEXhsJRiEBzAzyLrK2rz8mo2VtXKkB01TA2sA+LGLB
+         7HCjO0KkOI0QaEei4Q1XU26JtQnfMNGedgHxHR/kYoRiI7Y1OB8fA2ss/Eje0onJ19SJ
+         /48k4S7bsuYmVfMTFa9GXg1+bhXrgRif3nzZ/XVMhzAOqmGYfsIblseGJ7s+QGaNFVxZ
+         /n2mmc9iehb3HtSBI88kJh1CU/7uq7SWwf5RJvIciHTp1M8PfHIST4gqn5orH+u5FSBS
+         gr3Ij/9Rh6iYldIPiRBJ9JVHMGjsvsWGftdUt5V7qMgAcANeCV5xHnWeShUh5sj4y0p4
+         yNpw==
+X-Forwarded-Encrypted: i=1; AL+hErFv5AJorlAyg2i/xeZjrj2sag9ijafJLEAXPw/oOPzHHq9AgDKk9U4enBsTaHVVDCvgadhGWSqmow==@kvack.org
+X-Gm-Message-State: APuU4Z+lruZ3HbIP4RVLSbLnZ/KLDp1Vs2Upp53Yw4Ie8lPnLccXCeBB
+	iHEchid+XcijblDv0fQeMaW5QHNDxBKCcQVNuGAwJETnY3RoYPOy8xMp
+X-Gm-Gg: AZFdTZc9LjIodSn4gV4XVhCzKSlBKOYGCD5AzFjQEAyTcvMtpVRzWhLI+GTKyNpzscn
+	SgjBKiYiQNXR9xs5phUITDaNT+SPsqZoEoaoau5BCjhI9RFVPwGi091m+VFydSHpoiBv2+EcSqS
+	jcL8j1E2/8eJscykUqkqBM6RiwWi22gQmuAXMN60hpbviB8LU4rQONfp7peIBPVwBgQrxuXDrLH
+	6TWiDhtIAUu9c4841zEi9ulQZJ/hxki9Z6UJlhdjIHhh5S10KlSj2Ceqmo5yDjbc87NzttToORl
+	sAuxMAfITho2e+/YuC2Cu7sel43CyD+Xj77iiKSWYSxH+ZM3suD4+HLVb8fel1W8oIFmiR+PFmH
+	vJHflVoyt9e4+Kq+xNlwuI3UfzcclJpCjWR9HGwEfXS1DadUEEYid1B4uNxaaL+eX9JHNCWxdxB
+	VTW9mSpW2SdFLzQ3pQpx5k1V3XIEaQE7kw2uvya68g1+/k9r/BvJTcr27J0ociYZh332v795adQ
+	Vodgaw/+hhx/fRXLYaFR3OfWhMJMsB77oHHMkoL3w1YzoJcSKrhCSKMaOuXVTgxfCqIXM5BJFIe
+	c2hNbfcxRtFkI4xDL/uiSbPlEO2gx0RDosfoKHU+2XHGRn8b2HhLZYIRRAHN
+X-Received: by 2002:a05:6830:270b:b0:862:af88:e9bb with SMTP id 46e09a7af769-8645faa1271mr1680416a34.1.1797006903171;
+        Fri, 11 Dec 2026 08:35:03 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:d::])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-86460d98bc3sm1880991a34.22.2026.12.11.08.35.02
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 08:35:01 -0800 (PST)
+        Fri, 11 Dec 2026 08:35:02 -0800 (PST)
 From: Joshua Hahn <joshua.hahnjy@gmail.com>
 To: Johannes Weiner <hannes@cmpxchg.org>,
 	Shakeel Butt <shakeel.butt@linux.dev>,
@@ -116,28 +116,28 @@ Cc: Roman Gushchin <roman.gushchin@linux.dev>,
 	linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org,
 	kernel-team@meta.com
-Subject: [PATCH v10 5/7] mm/memcontrol: move memory stock to page counters
-Date: Fri, 11 Dec 2026 08:34:52 -0800
-Message-ID: <20261211163455.2088401-6-joshua.hahnjy@gmail.com>
+Subject: [PATCH v10 6/7] mm/memcontrol: add stock to the memsw page counter
+Date: Fri, 11 Dec 2026 08:34:53 -0800
+Message-ID: <20261211163455.2088401-7-joshua.hahnjy@gmail.com>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <20261211163455.2088401-1-joshua.hahnjy@gmail.com>
 References: <20261211163455.2088401-1-joshua.hahnjy@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Stat-Signature: epd7nu4bskm5wxba6dcge3167yx8petj
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 29C0F1C0009
+X-Stat-Signature: i8xg9wp9no16599erir7bpytyoxc4gzw
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 23429C0007
-X-HE-Tag: 1797006903-193933
-X-HE-Meta: U2FsdGVkX19Zw+8Apa0Yi77uL7W7Jol5QnAayzkEp0x1YXAQlb9XMKlppXmbw8En4DrJYsJNkx7RJBQKU9uW0dgYagYtJDCsq86n6vCZgTQsnfKDDa6ZwlRUOTDk1w5mhYVNaINAzdcm2KADA7Ww/DzFhiyRREg+srSSgYaDXYTuetP0aB9v3fpac4FwGxyTob5X6q6JrGp+fLUWskjPp8cX34Wn7q8llg4BkUvweE9FOOeiMusx0b8mPIiynHu1F/ZAKVlKVuWZRdW/dgvG93Vo15bC17W7FPa4m+dYeg/qtmmp+waKEq+V+4MYJ8zsDhnN/ZEr2hEtbyl9HO9LpvxSxvnFX3TMgux2Zkyp75mLnNr2KfgQbwPgKuIU2ouFtdm3uZtvN3TYwWr2d+RImmJlKEM6+x3SVAPySGcsrx9caI8T/L7J8wjrg3l0b0S6KQSds4MXE/0/ZaK5zrUvBp3vPYZ+1QzcRs7PCXdIZ6HjP3FhledIwSf22Iy0J6Yae5PGHFVt12i8py8jwQ92j9cvHxH9EC+j3mETowGkmlNHCzsRDvwIpBw83HQL535YTTqotsDw5AUgA+YYIC8JS2Phq8911jAr9ExKWdQxMmLe+RVMgMMBhnS/26cIpqZGEbptIrBM3VG/WPc6SpClww2m2Gh08J1QYYUX/eiM0OTgAYT56Xwvsl5oVVC1rUzUl3Vn8jODecWQQgempj3zuP4Pv938lr3Qk94fFeeiNur8a1x7IqwmqjXT572OqMUAFUUpxXp1RMUnhQqCMo4Pf0uGQSvUfMfOw7XyRhxCggfPlnAlGN8oeC+/tpNsZwr7ETaRrZwZPHNdbMqfL+auTYxmN81C6igdN+kVfPNAMDEZB35ZudpiefQNwT9ZE+lC0SA2/8lrYWKdUsbbmss4ZJPKgXm/HodayZTJ66spobiO+X4FkECoYGhe85msWtAxkZe4QPv65hOiMHqnFZ/
- U3AjUM/x
- JKSkWN4wF7edJQ3aofrW3u060oCx8ENmVEOXlBwVFTtEmaO/GEfYu8pRoGOKK+yjmdq+IDe3LmWdlXFiHpd01XaNXiJ3qT2XPeydabYT/i0zE4lQSRekTE8Sr6UOXveEUlMM56M/wlOOCBxLjxIcIIVp2UZsC2tgyUY3LP6P/VdVT93iL4GDP5VxPzgLf8wdz3E8idwSwtKCimESbBBK2rvDsjDT/aZqfzAB7SSfH3nj5bsig8v3ZVOl/QGRVVOhIO1VF+1Aut+oKkM0Ve6uZt4c6uROHjt1VsLBWT9ALTsJEU+EfJ13DOyQK9gM3mASDLltkPjv06ubDiXTZGBoGBZ1EZNOyRP2U1ijxuhGAK6CwpIKIV4twk/lVXo2/bep2REYrHiGQeGNjqUIGMagOscLR/I/i8zT0buLO5S2/B/TfbhAgw7hPF7OtmUeEMtILvyiUhjThyzFAEiHayvCggrUEOdbnYZQOiLPWZhe9kDkplDknIzqVtqpdb18Hb26FdXgW2jfCRT0AVtecJNDzVqoaJR980vyA9bnrauIcox7XgFEpZlG+WykHpvjdzCpNKw2/ZonrEum6h6NJA3UvqSw0YiQ02XU3eTvJOzZdGiHcgP7qjkLxI7yS0ibZXhID+3fvMX50P/LDzc8gh8xFmCgGhVykV3ZoXWbXSl3+MMbl4hCDwmy/CCnbjLg4CxoOhrqAmeaD9G0PF5yEmAKfqABKTSN/7U2Mlfz68Y5934fbXbS0g43xwU0DlNRQEAPdEfR8liU+oRh7pSDgIdISq0p/VxQyurDY0LlhkjYo7sU4AuL7jvZEh7JtcYmJLdgA4eRGk/Q7cqWWdfWvUfaLVyK1sQ==
+X-HE-Tag: 1797006903-534566
+X-HE-Meta: U2FsdGVkX1+3eKT6d4INaRSLeOeg78eNRlR+tjG8+TGQ6I6PP5Z6PUC74KIWWIt/UzS3400/wQ0YYAsXXlCc8yFuI3F49OVjKvwMQt5eauCOVAOUK8Eou9e7in7ZEG6HKOvIThvIlCGkUt5q0DsNuZN1XsqeUVhX1alUHCexWnlO/KyEtyDFmZ23KeH4gVR98b4RLBeZ1hLypBX1an+RpiLCZ/0deF7GqH0eIGoPEVkPAdl2oW27mNL28vTTyRowhKdqeDv7ON3o/l/5fz4xXSB0QY0fqjVe4KEebVbuU0c7QUpoicqywKJTbBJqPZD/2GAof6Mb6d+H8wt0iQvZdWbamhJuYg8dgilduTP3Hv942RU6Vbe1nO/SkCNX195Frw0ikhuV5+6he59Tp2yn4tDbk7pxG4H63aUm9uZscBK/wlT70vdEsMEBVEGAlYx872gGEmlA2LjcrXW4gQqapRlc4gyYxTITxDteOS0Uv4vykVioeg2MOXKFBJ3ia79/nX8qZVR2iyYnVuunMnx0jpeRCyBD8dacBDjTptNzbz28F9k1LIKTAFjW8uqLTbj58GHoIpRf0KegEcIsRtclFI69A3HnBpgktgXxTYgitL8g9pw4MXS8DHOekAEvK+0Wym52jmI8sf2Gj8QrZSR3Q1pPa6GdAq9DxBg4gUT+3/rhlXL1GmmZ39KvLAmamup+t+RAqSZsEAZGGLfan3fv39+6GbQcrzl9sbL3YeVL0FO035ZnLrurBYGgufHaGRggY1LRglVhlDhMi/Hc8TQ8xZJJOEvumwpZovIDV+z4iv/Xr14jV24jxB5WEg7VioEz3CedYfg6ppChDQZlwctJHmrbq1g4irZe+PCAvUUM22x6oHmUZaR7wtMvzQbqbeY/E3G4+3dyoMA6kE+gOc5pT3wlY3rtlMio6G6lufuSr2a6OB6XBzJVqv6wddFypq5WOqeTmIB6KSACe9WZFhL
+ 5HkP7s/3
+ 5OgObYYaYpY1kT7VyeqxDamQoYMu2UlFUI75SBU5/hvf5le2zGBXNVnNY6Scq/Qd5Yx3n63IUE5DUBNMZMP/WDW0fAt+DN22JwfJN7QoaZ3ZybHsw4c12djSU1SqCojZzVGFERp0MsCrvmXjDdvYvfeUB25kSQGAdON+iObqDnw1W3F3+vPw0qjteQYX4pDVogpSYcoGZpyf4zyTlg2r5q/x5neDcJ73W/vJoTFcUTD8Hm4RndY5ABqmBYzkHR5wJrllafJpcJmw8P48eU2XyTadKu0sQDhOzu3+/VcxnWcMItuGCkP63VwLfXrTDDeZhCzZOVWv8JjlwWGgVWJNOZat2m/AW75yYlnChQEZc4KqEO/cP/u3vG4gmrCFSAHZIGl+z0SySmYVD7RSlE/e1z7T/VAU6kxsV/NrB6yJY0cxtFYmLcjLGBe4AZjgzBp64BuNGFOdHODXLV3fPIu+sQog1nT0ctP6B2NeXfq9/hf7kabUlQDLplIjcumjcL+EfH1In08CZg3sHL5doFynHCkx0iSSP/rybddgnDEKWaJO2BDIsysa9ToPcYvdD6doc0hVozVF9LQiwnwRUbVwv8QkYVfpdmf4lrLL1JuVIKiwRYvMLVMLxkN4zoEHOgB6SjDzZVxlIQUURsTTkf82xWg3XXwrB76sxnjG4C1mPGaFffooLOOvmZS/oz9Dv1SSRQcikyYttCoS7aSujdm75g96zUm1j72SqZtc/
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -146,583 +146,164 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Transition memcg to use the page_counter_stock for the memory
-page_counter instead of relying on a memcg-wide stock.
+Attach legacy memsw page counters to their own seven-slot per-CPU
+stock. Charge, refill, drain, and hotplug handling now operate on the
+memory and memsw banks independently.
 
-One aspect that remains non-transparent to memcg is the uncharge path.
-This is intentional, as the caller is responsible for managing the
-batching. Cacheable releases refill the stock, while already-batched
-frees (i.e. uncharge_gather), rollbacks, and accounting transfers
-uncharge the hierarchy directly. The refill helper itself already falls
-back to a raw uncharge when the stock cannot accept the pages anyway.
+Factor the common drain scheduling into schedule_stock_drain() now
+that both stocks use it.
 
-Because the memory and memsw counters no longer share one stock, their
-raw values can temporarily diverge, and the raw memory counter can
-exceed the raw memsw counter. This has two user-visible effects on
-cgroup v1.
+If the memory charge fails, roll back only nr_pages from memsw. Any
+batch surplus the memsw charge already placed in the memsw stock
+stays cached, like any other stock slot.
 
-First, memory usage could read higher than memory+swap usage. Preserve
-the legacy memory <= memory+swap relationship by reporting the smaller
-of the two raw values for memory.usage_in_bytes, and of the two
-watermarks for memory.max_usage_in_bytes. We accept this fuzziness over
-breaking the invariant, as usage_in_bytes has always been a fuzzy value
-due to stock charges being included. Moreover, the raw counters are
-upper bounds on charged memory, so the reported value stays within that
-fuzz.
+The separate banks can hit, contend, evict, and drain independently,
+so their raw counters can temporarily drift by their cached amounts.
+The previous patch preserves the user-visible cgroup-v1
+memory <= memory + swap invariant by reporting memory.usage_in_bytes
+as the smaller raw value.
 
-Second, memory can hit its limit first even when the memsw limit of the
-memcg or one of its ancestors is no higher than the memory limit. The
-failure then shows up in memory.failcnt rather than in
-memory.memsw.failcnt. Reclaim must still not swap in this case, since
-memsw leaves no room for it, so treat it as if memsw failed. Factor out
-this logic into memcg_charge_reclaim_options() for clarity.
-
-With this transition, remove all memcg code that is no longer used.
-After all of this, there should be no functional change for cgroup v2
-users. All v2 behaviors from memcg are preserved, just moved from memcg
-to page_counter code, so that future work can introduce additional
-page_counters without removing the fast path.
-Explicitly, the preserved behaviors are:
- - 7-slot stock
- - drain policy works locally and remotely through the memcg_wq
- - check whether a stock requires flushing before taking action
- - exact charging for non-spinning callers
- - report hierarchy growth for memory.high overage accounting
-
-As of this patch, this leaves memsw un-stocked and always taking the
-slow path (raw hierarchy charge). The next patch will make memsw
-stocked, which will close the fast path gap for legacy cgroup users.
-
-Suggested-by: Johannes Weiner <hannes@cmpxchg.org>
-Reviewed-by: Chris Down <chris@chrisdown.name>
 Signed-off-by: Joshua Hahn <joshua.hahnjy@gmail.com>
 ---
- mm/memcontrol-v1.c |  18 ++-
- mm/memcontrol.c    | 329 +++++++++++----------------------------------
- 2 files changed, 95 insertions(+), 252 deletions(-)
+ mm/memcontrol.c | 64 ++++++++++++++++++++++++++++++++++++-------------
+ 1 file changed, 48 insertions(+), 16 deletions(-)
 
-diff --git a/mm/memcontrol-v1.c b/mm/memcontrol-v1.c
-index a146e54c6f9f7..46ecb4c6dae4f 100644
---- a/mm/memcontrol-v1.c
-+++ b/mm/memcontrol-v1.c
-@@ -122,10 +122,18 @@ static unsigned long mem_cgroup_usage(struct mem_cgroup *memcg, bool swap)
- 		if (swap)
- 			val += total_swap_pages - get_nr_swap_pages();
- 	} else {
--		if (!swap)
--			val = page_counter_read(&memcg->memory);
--		else
-+		if (!swap) {
-+			/*
-+			 * Both counters remain upper bounds on charged memory,
-+			 * but cached charges can make their raw values drift.
-+			 * Use the smaller value to preserve the user-visible
-+			 * memory <= memsw invariant.
-+			 */
-+			val = min(page_counter_read(&memcg->memory),
-+				  page_counter_read(&memcg->memsw));
-+		} else {
- 			val = page_counter_read(&memcg->memsw);
-+		}
- 	}
- 	return val;
- }
-@@ -1594,6 +1602,10 @@ static u64 mem_cgroup_read_u64(struct cgroup_subsys_state *css,
- 	case RES_LIMIT:
- 		return (u64)counter->max * PAGE_SIZE;
- 	case RES_MAX_USAGE:
-+		/* Clamp the peak like the usage, see mem_cgroup_usage(). */
-+		if (counter == &memcg->memory)
-+			return (u64)min(counter->watermark,
-+					memcg->memsw.watermark) * PAGE_SIZE;
- 		return (u64)counter->watermark * PAGE_SIZE;
- 	case RES_FAILCNT:
- 		return counter->failcnt;
 diff --git a/mm/memcontrol.c b/mm/memcontrol.c
-index ebc340a30fbe4..bd14e6b84b726 100644
+index bd14e6b84b726..5f05a268c7144 100644
 --- a/mm/memcontrol.c
 +++ b/mm/memcontrol.c
-@@ -2096,33 +2096,11 @@ void mem_cgroup_print_oom_group(struct mem_cgroup *memcg)
- 	pr_cont(" are going to be killed due to memory.oom.group set\n");
- }
- 
--/*
-- * The value of NR_MEMCG_STOCK is selected to keep the cached memcgs and their
-- * nr_pages in a single cacheline. This may change in future.
-- */
--#define NR_MEMCG_STOCK 7
--
--/*
-- * Watermarks for a charge stock slot, in the spirit of pcp->high and
-- * pcp->batch: MEMCG_STOCK_HIGH is the high watermark at which a slot is
-- * trimmed, and it is trimmed down to MEMCG_STOCK_LOW rather than emptied.
-- */
--#define MEMCG_STOCK_LOW		(MEMCG_CHARGE_BATCH / 2)
--#define MEMCG_STOCK_HIGH	(MEMCG_CHARGE_BATCH)
--
- #define FLUSHING_CACHED_CHARGE	0
--struct memcg_stock_pcp {
--	local_trylock_t lock;
--	uint8_t nr_pages[NR_MEMCG_STOCK];
--	struct mem_cgroup *cached[NR_MEMCG_STOCK];
- 
--	struct work_struct work;
--	unsigned long flags;
--	uint8_t drain_idx;
--};
--
--static DEFINE_PER_CPU_ALIGNED(struct memcg_stock_pcp, memcg_stock) = {
-+static DEFINE_PER_CPU_ALIGNED(struct page_counter_stock_pcp, memory_stock) = {
- 	.lock = INIT_LOCAL_TRYLOCK(lock),
-+	.base = &memory_stock,
+@@ -2103,6 +2103,13 @@ static DEFINE_PER_CPU_ALIGNED(struct page_counter_stock_pcp, memory_stock) = {
+ 	.base = &memory_stock,
  };
  
++#ifdef CONFIG_MEMCG_V1
++static DEFINE_PER_CPU_ALIGNED(struct page_counter_stock_pcp, memsw_stock) = {
++	.lock = INIT_LOCAL_TRYLOCK(lock),
++	.base = &memsw_stock,
++};
++#endif
++
  /*
-@@ -2172,54 +2150,6 @@ static void drain_obj_stock(struct obj_stock_pcp *stock);
- static bool obj_stock_flush_required(struct obj_stock_pcp *stock,
- 				     struct mem_cgroup *root_memcg);
- 
--/**
-- * consume_stock: Try to consume stocked charge on this cpu.
-- * @memcg: memcg to consume from.
-- * @nr_pages: how many pages to charge.
-- *
-- * Consume the cached charge if enough nr_pages are present otherwise return
-- * failure. Also return failure for charge request larger than
-- * MEMCG_CHARGE_BATCH or if the local lock is already taken.
-- *
-- * returns true if successful, false otherwise.
-- */
--static bool consume_stock(struct mem_cgroup *memcg, unsigned int nr_pages)
--{
--	struct memcg_stock_pcp *stock;
--	uint8_t stock_pages;
--	bool ret = false;
--	int i;
--
--	if (unlikely(nr_pages > MEMCG_CHARGE_BATCH ||
--		     !local_trylock(&memcg_stock.lock)))
--		return ret;
--
--	stock = this_cpu_ptr(&memcg_stock);
--
--	for (i = 0; i < NR_MEMCG_STOCK; ++i) {
--		if (memcg != stock->cached[i])
--			continue;
--
--		stock_pages = stock->nr_pages[i];
--		if (unlikely(stock_pages < nr_pages))
--			break;
--
--		stock_pages -= nr_pages;
--		WRITE_ONCE(stock->nr_pages[i], stock_pages);
--		if (unlikely(!stock_pages)) {
--			WRITE_ONCE(stock->cached[i], NULL);
--			css_put(&memcg->css);
--		}
--
--		ret = true;
--		break;
--	}
--
--	local_unlock(&memcg_stock.lock);
--
--	return ret;
--}
--
- static void memcg_uncharge(struct mem_cgroup *memcg, unsigned int nr_pages)
- {
- 	page_counter_uncharge(&memcg->memory, nr_pages);
-@@ -2227,49 +2157,22 @@ static void memcg_uncharge(struct mem_cgroup *memcg, unsigned int nr_pages)
- 		page_counter_uncharge(&memcg->memsw, nr_pages);
+  * NR_OBJ_STOCK is sized so the entire hot path of obj_stock_pcp
+  * (lock, accounting metadata, nr_bytes[] and cached[]) fits within a
+@@ -2207,12 +2214,30 @@ static bool schedule_drain_work(int cpu, struct work_struct *work)
+ 	return true;
  }
  
--/*
-- * Returns stocks cached in percpu and reset cached information.
-- */
--static void drain_stock(struct memcg_stock_pcp *stock, int i)
--{
--	struct mem_cgroup *old = stock->cached[i];
--	uint8_t stock_pages;
--
--	if (!old)
--		return;
--
--	stock_pages = stock->nr_pages[i];
--	if (stock_pages) {
--		memcg_uncharge(old, stock_pages);
--		WRITE_ONCE(stock->nr_pages[i], 0);
--	}
--
--	WRITE_ONCE(stock->cached[i], NULL);
--	css_put(&old->css);
--}
--
--static void drain_stock_fully(struct memcg_stock_pcp *stock)
-+static void drain_local_stock(struct work_struct *work)
++static void schedule_stock_drain(struct page_counter_stock_pcp __percpu *stock,
++				 struct cgroup_subsys_state *root_css,
++				 int cpu, int curcpu)
++{
++	struct page_counter_stock_pcp *pcp_stock = per_cpu_ptr(stock, cpu);
++
++	if (test_bit(FLUSHING_CACHED_CHARGE, &pcp_stock->flags) ||
++	    !page_counter_stock_flush_required(pcp_stock, root_css) ||
++	    test_and_set_bit(FLUSHING_CACHED_CHARGE, &pcp_stock->flags))
++		return;
++
++	if (cpu == curcpu)
++		drain_local_stock(&pcp_stock->work);
++	else if (!schedule_drain_work(cpu, &pcp_stock->work))
++		clear_bit(FLUSHING_CACHED_CHARGE, &pcp_stock->flags);
++}
++
+ /*
+  * Drains all per-CPU charge caches for given root_memcg resp. subtree
+  * of the hierarchy under it.
+  */
+ void drain_all_stock(struct mem_cgroup *root_memcg)
  {
--	int i;
--
--	for (i = 0; i < NR_MEMCG_STOCK; ++i)
--		drain_stock(stock, i);
--}
--
--static void drain_local_memcg_stock(struct work_struct *dummy)
--{
--	struct memcg_stock_pcp *stock;
-+	struct page_counter_stock_pcp *pcp_stock;
-+	struct page_counter_stock_pcp __percpu *stock;
++	struct cgroup_subsys_state *root_css = &root_memcg->css;
+ 	int cpu, curcpu;
  
- 	if (WARN_ONCE(!in_task(), "drain in non-task context"))
- 		return;
- 
--	local_lock(&memcg_stock.lock);
-+	stock = container_of(work, struct page_counter_stock_pcp, work)->base;
-+	local_lock(&stock->lock);
- 
--	stock = this_cpu_ptr(&memcg_stock);
--	drain_stock_fully(stock);
--	clear_bit(FLUSHING_CACHED_CHARGE, &stock->flags);
-+	pcp_stock = this_cpu_ptr(stock);
-+	page_counter_drain_stock_fully(pcp_stock);
-+	clear_bit(FLUSHING_CACHED_CHARGE, &pcp_stock->flags);
- 
--	local_unlock(&memcg_stock.lock);
-+	local_unlock(&stock->lock);
- }
- 
- static void drain_local_obj_stock(struct work_struct *dummy)
-@@ -2288,109 +2191,6 @@ static void drain_local_obj_stock(struct work_struct *dummy)
- 	local_unlock(&obj_stock.lock);
- }
- 
--static void refill_stock(struct mem_cgroup *memcg, unsigned int nr_pages)
--{
--	struct memcg_stock_pcp *stock;
--	struct mem_cgroup *cached;
--	unsigned int stock_pages;
--	int empty_slot = -1;
--	int i;
--
--	/*
--	 * nr_pages[] is a uint8_t and a slot's count is capped at
--	 * MEMCG_STOCK_HIGH. Raising MEMCG_CHARGE_BATCH beyond 127 would need
--	 * more careful handling of nr_pages[] in struct memcg_stock_pcp.
--	 */
--	BUILD_BUG_ON(MEMCG_CHARGE_BATCH > S8_MAX);
--	BUILD_BUG_ON(MEMCG_STOCK_HIGH > U8_MAX);
--
--	VM_WARN_ON_ONCE(mem_cgroup_is_root(memcg));
--
--	if (unlikely(nr_pages > MEMCG_CHARGE_BATCH ||
--		     !local_trylock(&memcg_stock.lock))) {
--		/*
--		 * In case of larger than batch refill or unlikely failure to
--		 * lock the percpu memcg_stock.lock, uncharge memcg directly.
--		 */
--		memcg_uncharge(memcg, nr_pages);
--		return;
--	}
--
--	stock = this_cpu_ptr(&memcg_stock);
--	for (i = 0; i < NR_MEMCG_STOCK; ++i) {
--		cached = stock->cached[i];
--		if (!cached && empty_slot == -1)
--			empty_slot = i;
--
--		if (memcg != cached)
--			continue;
--
--		stock_pages = stock->nr_pages[i] + nr_pages;
--		if (unlikely(stock_pages > MEMCG_STOCK_HIGH)) {
--			WRITE_ONCE(stock->nr_pages[i], MEMCG_STOCK_LOW);
--			stock_pages -= MEMCG_STOCK_LOW;
--		} else {
--			WRITE_ONCE(stock->nr_pages[i], stock_pages);
--			stock_pages = 0;
--		}
--
--		local_unlock(&memcg_stock.lock);
--
--		if (unlikely(stock_pages))
--			memcg_uncharge(memcg, stock_pages);
--		return;
--	}
--
--	cached = NULL;
--	stock_pages = 0;
--
--	i = empty_slot;
--	if (i == -1) {
--		i = stock->drain_idx++;
--		if (stock->drain_idx == NR_MEMCG_STOCK)
--			stock->drain_idx = 0;
--
--		cached = stock->cached[i];
--		stock_pages = stock->nr_pages[i];
--	}
--
--	css_get(&memcg->css);
--	WRITE_ONCE(stock->cached[i], memcg);
--	WRITE_ONCE(stock->nr_pages[i], nr_pages);
--
--	local_unlock(&memcg_stock.lock);
--
--	if (unlikely(cached)) {
--		if (stock_pages)
--			memcg_uncharge(cached, stock_pages);
--
--		css_put(&cached->css);
--	}
--}
--
--static bool is_memcg_drain_needed(struct memcg_stock_pcp *stock,
--				  struct mem_cgroup *root_memcg)
--{
--	struct mem_cgroup *memcg;
--	bool flush = false;
--	int i;
--
--	rcu_read_lock();
--	for (i = 0; i < NR_MEMCG_STOCK; ++i) {
--		memcg = READ_ONCE(stock->cached[i]);
--		if (!memcg)
--			continue;
--
--		if (READ_ONCE(stock->nr_pages[i]) &&
--		    mem_cgroup_is_descendant(memcg, root_memcg)) {
--			flush = true;
--			break;
--		}
--	}
--	rcu_read_unlock();
--	return flush;
--}
--
- static bool schedule_drain_work(int cpu, struct work_struct *work)
- {
- 	/*
-@@ -2422,23 +2222,25 @@ void drain_all_stock(struct mem_cgroup *root_memcg)
- 	 * Notify other cpus that system-wide "drain" is running
- 	 * We do not care about races with the cpu hotplug because cpu down
- 	 * as well as workers from this path always operate on the local
--	 * per-cpu data. CPU up doesn't touch memcg_stock at all.
-+	 * per-cpu data. CPU up doesn't touch the stocks at all.
- 	 */
+ 	/* If someone's already draining, avoid adding running more workers. */
+@@ -2227,21 +2252,13 @@ void drain_all_stock(struct mem_cgroup *root_memcg)
  	migrate_disable();
  	curcpu = smp_processor_id();
  	for_each_online_cpu(cpu) {
--		struct memcg_stock_pcp *memcg_st = &per_cpu(memcg_stock, cpu);
-+		struct page_counter_stock_pcp *memory_st =
-+			per_cpu_ptr(&memory_stock, cpu);
+-		struct page_counter_stock_pcp *memory_st =
+-			per_cpu_ptr(&memory_stock, cpu);
  		struct obj_stock_pcp *obj_st = &per_cpu(obj_stock, cpu);
  
--		if (!test_bit(FLUSHING_CACHED_CHARGE, &memcg_st->flags) &&
--		    is_memcg_drain_needed(memcg_st, root_memcg) &&
-+		if (!test_bit(FLUSHING_CACHED_CHARGE, &memory_st->flags) &&
-+		    page_counter_stock_flush_required(memory_st,
-+						      &root_memcg->css) &&
- 		    !test_and_set_bit(FLUSHING_CACHED_CHARGE,
--				      &memcg_st->flags)) {
-+				      &memory_st->flags)) {
- 			if (cpu == curcpu)
--				drain_local_memcg_stock(&memcg_st->work);
--			else if (!schedule_drain_work(cpu, &memcg_st->work))
-+				drain_local_stock(&memory_st->work);
-+			else if (!schedule_drain_work(cpu, &memory_st->work))
- 				clear_bit(FLUSHING_CACHED_CHARGE,
--					  &memcg_st->flags);
-+					  &memory_st->flags);
- 		}
+-		if (!test_bit(FLUSHING_CACHED_CHARGE, &memory_st->flags) &&
+-		    page_counter_stock_flush_required(memory_st,
+-						      &root_memcg->css) &&
+-		    !test_and_set_bit(FLUSHING_CACHED_CHARGE,
+-				      &memory_st->flags)) {
+-			if (cpu == curcpu)
+-				drain_local_stock(&memory_st->work);
+-			else if (!schedule_drain_work(cpu, &memory_st->work))
+-				clear_bit(FLUSHING_CACHED_CHARGE,
+-					  &memory_st->flags);
+-		}
++		schedule_stock_drain(&memory_stock, root_css, cpu, curcpu);
++#ifdef CONFIG_MEMCG_V1
++		if (do_memsw_account())
++			schedule_stock_drain(&memsw_stock, root_css, cpu, curcpu);
++#endif
  
  		if (!test_bit(FLUSHING_CACHED_CHARGE, &obj_st->flags) &&
-@@ -2458,12 +2260,13 @@ void drain_all_stock(struct mem_cgroup *root_memcg)
- 
- static int memcg_hotplug_cpu_dead(unsigned int cpu)
- {
--	struct memcg_stock_pcp *memcg_st = &per_cpu(memcg_stock, cpu);
-+	struct page_counter_stock_pcp *memory_st =
-+		per_cpu_ptr(&memory_stock, cpu);
- 	struct obj_stock_pcp *obj_st = &per_cpu(obj_stock, cpu);
- 
+ 		    obj_stock_flush_required(obj_st, root_memcg) &&
+@@ -2267,6 +2284,9 @@ static int memcg_hotplug_cpu_dead(unsigned int cpu)
  	/* no need for the local lock */
  	drain_obj_stock(obj_st);
--	drain_stock_fully(memcg_st);
-+	page_counter_drain_stock_fully(memory_st);
+ 	page_counter_drain_stock_fully(memory_st);
++#ifdef CONFIG_MEMCG_V1
++	page_counter_drain_stock_fully(per_cpu_ptr(&memsw_stock, cpu));
++#endif
  
  	/*
  	 * A drain work queued before the CPU went away is executed by an
-@@ -2471,7 +2274,7 @@ static int memcg_hotplug_cpu_dead(unsigned int cpu)
- 	 * clear the flags here to make these stocks drainable again once
+@@ -2275,6 +2295,10 @@ static int memcg_hotplug_cpu_dead(unsigned int cpu)
  	 * the CPU comes back online.
  	 */
--	clear_bit(FLUSHING_CACHED_CHARGE, &memcg_st->flags);
-+	clear_bit(FLUSHING_CACHED_CHARGE, &memory_st->flags);
+ 	clear_bit(FLUSHING_CACHED_CHARGE, &memory_st->flags);
++#ifdef CONFIG_MEMCG_V1
++	clear_bit(FLUSHING_CACHED_CHARGE,
++		  &per_cpu_ptr(&memsw_stock, cpu)->flags);
++#endif
  	clear_bit(FLUSHING_CACHED_CHARGE, &obj_st->flags);
  
  	return 0;
-@@ -2821,13 +2624,40 @@ static void memcg_enforce_high(struct mem_cgroup *memcg, unsigned int nr_pages,
- 		__mem_cgroup_handle_over_high(gfp_mask);
- }
- 
-+static unsigned int memcg_charge_reclaim_options(struct mem_cgroup *memcg,
-+						 struct page_counter *counter)
-+{
-+	struct mem_cgroup *iter;
-+	unsigned long memory_max;
-+
-+	if (!do_memsw_account())
-+		return MEMCG_RECLAIM_MAY_SWAP;
-+
-+	if (counter == &memcg->memsw)
-+		return 0;
-+
-+	/*
-+	 * With separate stocks, raw memory can exceed raw memsw, so memory can
-+	 * fail first even when a memsw limit leaves no room for swap. memsw of
-+	 * this memcg and of each ancestor includes this memcg's memory, so any
-+	 * of them with a limit at or below memory.max would have failed first.
-+	 * Don't swap in that case, as if memsw had failed.
-+	 */
-+	memory_max = READ_ONCE(memcg->memory.max);
-+	for (iter = memcg; iter; iter = parent_mem_cgroup(iter))
-+		if (memory_max >= READ_ONCE(iter->memsw.max))
-+			return 0;
-+
-+	return MEMCG_RECLAIM_MAY_SWAP;
-+}
-+
- static int try_charge_memcg(struct mem_cgroup *memcg, gfp_t gfp_mask,
- 			    unsigned int nr_pages)
- {
--	unsigned int batch = max(MEMCG_CHARGE_BATCH, nr_pages);
- 	int nr_retries = MAX_RECLAIM_RETRIES;
- 	struct mem_cgroup *mem_over_limit;
- 	struct page_counter *counter;
-+	unsigned long nr_charged;
- 	unsigned long nr_reclaimed;
- 	bool passed_oom = false;
- 	unsigned int reclaim_options;
-@@ -2835,37 +2665,31 @@ static int try_charge_memcg(struct mem_cgroup *memcg, gfp_t gfp_mask,
- 	bool raised_max_event = false;
- 	unsigned long pflags;
- 	bool allow_spinning = gfpflags_allow_spinning(gfp_mask);
-+	/* Charges from reclaim or non-spinning contexts don't batch. */
-+	bool may_batch = allow_spinning && !(current->flags & PF_MEMALLOC);
- 	int ret = 0;
+@@ -2671,8 +2695,8 @@ static int try_charge_memcg(struct mem_cgroup *memcg, gfp_t gfp_mask,
  
  retry:
--	if (consume_stock(memcg, nr_pages))
--		return ret;
--
--	/* Charges from reclaim or non-spinning contexts don't batch. */
--	if (!allow_spinning || (current->flags & PF_MEMALLOC))
--		batch = nr_pages;
--
--	reclaim_options = MEMCG_RECLAIM_MAY_SWAP;
  	if (do_memsw_account() &&
--	    !page_counter_try_charge(&memcg->memsw, batch, &counter, false,
-+	    !page_counter_try_charge(&memcg->memsw, nr_pages, &counter, false,
- 				     NULL)) {
+-	    !page_counter_try_charge(&memcg->memsw, nr_pages, &counter, false,
+-				     NULL)) {
++	    !page_counter_try_charge(&memcg->memsw, nr_pages, &counter,
++				     may_batch, NULL)) {
  		mem_over_limit = mem_cgroup_from_counter(counter, memsw);
--		reclaim_options &= ~MEMCG_RECLAIM_MAY_SWAP;
  		goto reclaim;
  	}
- 
--	if (page_counter_try_charge(&memcg->memory, batch, &counter, false, NULL))
--		goto done_restock;
-+	if (page_counter_try_charge(&memcg->memory, nr_pages, &counter,
-+				    may_batch, &nr_charged))
-+		goto check_high;
- 
- 	if (do_memsw_account())
--		page_counter_uncharge(&memcg->memsw, batch);
-+		page_counter_uncharge(&memcg->memsw, nr_pages);
- 	mem_over_limit = mem_cgroup_from_counter(counter, memory);
- 
- reclaim:
--	if (batch > nr_pages) {
--		batch = nr_pages;
--		goto retry;
--	}
-+	reclaim_options = memcg_charge_reclaim_options(mem_over_limit, counter);
-+
-+	/* Do not retry speculative batch charges after the first miss. */
-+	may_batch = false;
- 
- 	/*
- 	 * Reclaim may need memory to free memory. Let it go over the
-@@ -2976,9 +2800,9 @@ static int try_charge_memcg(struct mem_cgroup *memcg, gfp_t gfp_mask,
- 
- 	return ret;
- 
--done_restock:
--	if (batch > nr_pages)
--		refill_stock(memcg, batch - nr_pages);
-+check_high:
-+	if (!nr_charged)
-+		return ret;
- 
- 	/*
- 	 * Skip memory.high for charges from reclaim, so the high_work
-@@ -2987,7 +2811,7 @@ static int try_charge_memcg(struct mem_cgroup *memcg, gfp_t gfp_mask,
- 	if (unlikely(current->flags & PF_MEMALLOC))
- 		return ret;
- 
--	memcg_enforce_high(memcg, batch, gfp_mask);
-+	memcg_enforce_high(memcg, nr_charged, gfp_mask);
- 	return ret;
- }
- 
-@@ -3282,8 +3106,11 @@ static void obj_cgroup_uncharge_pages(struct obj_cgroup *objcg,
- 
- 	account_kmem_nmi_safe(memcg, -nr_pages);
- 	memcg1_account_kmem(memcg, -nr_pages);
--	if (!mem_cgroup_is_root(memcg))
--		refill_stock(memcg, nr_pages);
-+	if (!mem_cgroup_is_root(memcg)) {
-+		page_counter_refill_stock(&memcg->memory, nr_pages);
-+		if (do_memsw_account())
-+			page_counter_uncharge(&memcg->memsw, nr_pages);
-+	}
+@@ -3109,7 +3133,7 @@ static void obj_cgroup_uncharge_pages(struct obj_cgroup *objcg,
+ 	if (!mem_cgroup_is_root(memcg)) {
+ 		page_counter_refill_stock(&memcg->memory, nr_pages);
+ 		if (do_memsw_account())
+-			page_counter_uncharge(&memcg->memsw, nr_pages);
++			page_counter_refill_stock(&memcg->memsw, nr_pages);
+ 	}
  
  	css_put(&memcg->css);
- }
-@@ -4408,6 +4235,8 @@ mem_cgroup_css_alloc(struct cgroup_subsys_state *parent_css)
- 	page_counter_set_high(&memcg->swap, PAGE_COUNTER_MAX);
- 	if (parent) {
- 		page_counter_init(&memcg->memory, &parent->memory, memcg_on_dfl);
-+		memcg->memory.stock = &memory_stock;
-+		memcg->memory.stock_css = &memcg->css;
+@@ -4239,6 +4263,10 @@ mem_cgroup_css_alloc(struct cgroup_subsys_state *parent_css)
+ 		memcg->memory.stock_css = &memcg->css;
  		page_counter_init(&memcg->swap, &parent->swap, false);
  #ifdef CONFIG_MEMCG_V1
++		if (!memcg_on_dfl) {
++			memcg->memsw.stock = &memsw_stock;
++			memcg->memsw.stock_css = &memcg->css;
++		}
  		WRITE_ONCE(memcg->swappiness, mem_cgroup_swappiness(parent));
-@@ -5881,7 +5710,7 @@ void mem_cgroup_sk_uncharge(const struct sock *sk, unsigned int nr_pages)
- 
- 	mod_memcg_state(memcg, MEMCG_SOCK, -nr_pages);
- 
--	refill_stock(memcg, nr_pages);
-+	page_counter_refill_stock(&memcg->memory, nr_pages);
- }
- 
- void mem_cgroup_flush_workqueue(void)
-@@ -6029,6 +5858,8 @@ int __init mem_cgroup_init(void)
- 	 * exceed S32_MAX / PAGE_SIZE.
- 	 */
- 	BUILD_BUG_ON(MEMCG_CHARGE_BATCH > S32_MAX / PAGE_SIZE);
-+	/* Batched page-counter charges feed memcg's memory.high accounting. */
-+	BUILD_BUG_ON(MEMCG_CHARGE_BATCH != PAGE_COUNTER_STOCK_BATCH);
- 
- 	memcg_struct_check();
- 
-@@ -6039,8 +5870,8 @@ int __init mem_cgroup_init(void)
- 	WARN_ON(!memcg_wq);
- 
+ 		memcg->memory.track_failcnt = !memcg_on_dfl;
+ 		memcg->memsw.track_failcnt = !memcg_on_dfl;
+@@ -5872,6 +5900,10 @@ int __init mem_cgroup_init(void)
  	for_each_possible_cpu(cpu) {
--		INIT_WORK(&per_cpu_ptr(&memcg_stock, cpu)->work,
--			  drain_local_memcg_stock);
-+		INIT_WORK(&per_cpu_ptr(&memory_stock, cpu)->work,
+ 		INIT_WORK(&per_cpu_ptr(&memory_stock, cpu)->work,
+ 			  drain_local_stock);
++#ifdef CONFIG_MEMCG_V1
++		INIT_WORK(&per_cpu_ptr(&memsw_stock, cpu)->work,
 +			  drain_local_stock);
++#endif
  		INIT_WORK(&per_cpu_ptr(&obj_stock, cpu)->work,
  			  drain_local_obj_stock);
  	}
