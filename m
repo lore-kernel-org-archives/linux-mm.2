@@ -1,65 +1,65 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7BAFF606A6B0
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 16:40:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1B1C6606A338
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 16:40:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PsfmFXvk
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VE+kDbC0
 Received: by kanga.kvack.org (Postfix)
-	id AF4906B0616; Fri, 11 Dec 2026 11:40:05 -0500 (EST)
+	id 59D006B0617; Fri, 11 Dec 2026 11:40:06 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id AA8E46B0617; Fri, 11 Dec 2026 11:40:05 -0500 (EST)
+	id 54EAF6B061A; Fri, 11 Dec 2026 11:40:06 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 96DA36B0618; Fri, 11 Dec 2026 11:40:05 -0500 (EST)
+	id 45FC16B0617; Fri, 11 Dec 2026 11:40:06 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 71C8E6B0616
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 11:40:05 -0500 (EST)
-Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 0137EA8875
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 16:40:04 +0000 (UTC)
-X-FDA: 85532264370.10.ECB6E5F
+	by kanga.kvack.org (Postfix) with ESMTP id 1CBA16B0617
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 11:40:06 -0500 (EST)
+Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 9413880AED
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 16:40:05 +0000 (UTC)
+X-FDA: 85532264370.18.CF80C61
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf02.hostedemail.com (Postfix) with ESMTP id 4516D80015
+	by imf23.hostedemail.com (Postfix) with ESMTP id E17F514000F
 	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 16:40:03 +0000 (UTC)
-Authentication-Results: imf02.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=PsfmFXvk;
+Authentication-Results: imf23.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=VE+kDbC0;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf02.hostedemail.com: domain of yosry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=yosry@kernel.org
+	spf=pass (imf23.hostedemail.com: domain of yosry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=yosry@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797007203;
-	b=VBjRdDEDu8rUj3LPXr3PzHDHqYzuoY6vxKfqx+mRqNw3HWizDq+qHraS7NndiS4GBP3EYv
-	kuVDcGAiCAzMo7eFCmGJtnxw842xjXOVxGq6qaFrW7gnsbMUouxsihDnd6rn8183LId+04
-	N5JHzDmnFdtpWOwDJMd8LhfZ9H6UcHQ=
+	t=1797007204;
+	b=gGmvNd2XeETAtRQqhFPelbuDZDDsvw2rTclZsu6zaa0JIQzgT0gef3ivc6uoQBRogDmcBz
+	dauryGhhcEf6JjtNa+ubvZxEoJZG81IML+SoPPZEoVBb39CI3Z4XupZp3DlD5DlaSXcCLQ
+	g+9A7AshAQp3jwHUhp2TT5sCgA5ldkg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797007203;
+	s=arc-20220608; t=1797007204;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=P/PqCs2tLZQyBtAHwogV80EeII0hO+fBk+YELMgxvVw=;
-	b=FBbYqFAtQbV6Mg1bMKshc3NPNXXkrgXBE8B2HwnMFBJVx+DXrYoYc4gtoYhWV69c/WcI/y
-	oFZcMKxIklCWObCFYUzBE3/keDpwUhCHxaBzUEBJr8mOqJIhPGU1EiLP1enOaoljj76Otw
-	jVouWDhDeo4Bb3R2kJpB5OVfJHQIh+c=
+	bh=/P0NOtsnE0H5Q1N0pGbwSq4tngYdAVUKiMHCrnTFkQ0=;
+	b=avHcOZp2Jz1AafRTJaRzXpcLBh915Q9OWpJ+emWhc75LKlEIHRfsMnYD81BeHe0gbdd+oY
+	7Mo0YiJnTZ9t/2B36FLYbsA9v4EALnVdp2hD7FW/5X79pbeIvXvSp5w0gIbcOCLywEf/OX
+	n2h/U3J7x5ugoSg0ewSldrMO4sJShq4=
 ARC-Authentication-Results: i=1;
-	imf02.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=PsfmFXvk;
+	imf23.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=VE+kDbC0;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf02.hostedemail.com: domain of yosry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=yosry@kernel.org
+	spf=pass (imf23.hostedemail.com: domain of yosry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=yosry@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 939C643B49;
-	Fri, 11 Dec 2026 16:40:02 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AA6F1F01564;
+	by sea.source.kernel.org (Postfix) with ESMTP id 34D99419AD;
+	Fri, 11 Dec 2026 16:40:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9EF851F01568;
 	Fri, 11 Dec 2026 16:40:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797007202;
-	bh=P/PqCs2tLZQyBtAHwogV80EeII0hO+fBk+YELMgxvVw=;
+	s=k20260515; t=1797007203;
+	bh=/P0NOtsnE0H5Q1N0pGbwSq4tngYdAVUKiMHCrnTFkQ0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PsfmFXvkSt6vYNLzMfx3VXh/Y3ARWFZJE397yjbipC/Wca5YAo+iYXYf2/69SityI
-	 il2QHjRKehGD5vZJLQhv/DLDWrp+acyye8UH8bMC15YchXajqCE7/TH16VqPZJkcC0
-	 nQX+ap0Pz6aXv7TDgB8DS3tZn5tbclgPZ2e04TaVxCR7Byz8ax7OK+p51Ox0QUbw4Z
-	 8tXvO3GfHIkPPY7i9i9wfgAdw3rZB/U+LhcyifojOvb3wHuYLyAUr/Mmlg1NcuRtcy
-	 xqZCJxokVUNlt3Gn8JCLgIv6kq5F0s3aA+dxHv9d4Y7ZqyHIMp7m7bq4ySDA4iitc1
-	 g3/17jVA9Y7PA==
+	b=VE+kDbC0QXfkg2+XE1vBEldfUJC4rXE6GaBRwvMWoJ1I86ECCrKhRYWh/TMUNZmQE
+	 zKu3oBrIAmHz1Piv9TGC7XVsOqMD1tdbLKV+Tq0fDApRJuYFXBLJMkLHIk3hWk4nsl
+	 bEtXGc8rHE0HR1236dIdDeJrSJMdY5Sy9BbpOgZ4aEkyE81PJ/LaT4jmpwzvzH/kjr
+	 +TLC/1V8KEibwH5SSyFp4PFMQPuDCX6JIMdmJATc41/EoGZf0MUWHcmtU9egRogYIQ
+	 ErPXsdBr6G361EMQjDQOl1xzQBCZ6l18eM4Z4rt+QYi7hm/LuJnNG3HLtg2lNKFnYb
+	 aHVkp1nluPBGQ==
 From: Yosry Ahmed <yosry@kernel.org>
 To: Andrew Morton <akpm@linux-foundation.org>
 Cc: Johannes Weiner <hannes@cmpxchg.org>,
@@ -73,28 +73,28 @@ Cc: Johannes Weiner <hannes@cmpxchg.org>,
 	linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org,
 	Yosry Ahmed <yosry@kernel.org>
-Subject: [RFC PATCH 02/10] mm: zswap: batch entry freeing on invalidation
-Date: Fri, 11 Dec 2026 16:39:46 +0000
-Message-ID: <20261211163954.2782889-3-yosry@kernel.org>
+Subject: [RFC PATCH 03/10] mm: zswap: batch LRU deletion when freeing entries
+Date: Fri, 11 Dec 2026 16:39:47 +0000
+Message-ID: <20261211163954.2782889-4-yosry@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261211163954.2782889-1-yosry@kernel.org>
 References: <20261211163954.2782889-1-yosry@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: kmue81g9shzd6o7q87mjqor169knmgfy
+X-Stat-Signature: zfsgumsuxhoa7ns7g1mpsqqmbz9xospp
 X-Spam-Status: No, score=-24.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
 	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
 	autolearn=ham autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 4516D80015
-X-HE-Tag: 1797007203-523446
-X-HE-Meta: U2FsdGVkX19v24HIs1knXkE4DNTmP/7jMSAQDml2fNGdg34CgsmothDkayv2oUSy8aD/2FtAAgLidNZJb9VKwxDtEotwkqsBtvs9ubtW8rkTFrajXQB3VGCLQXJ72AUbjYdehOBDeBWl++qkVvsK4yB2FJudmBWzBH8cQMSDMRZtrIcgEqL3VuCdmF86/EZikR6VgV/EJaS9Y1KeJQ1RK4G2rerdt3+YKiGz12d49oVrxtvmkMbvQDiriaWlHChVwRY5uPFLeYqYZbZCLKDCi4I5rhfx9DFtxZ3vsUAv3yzwiaEY0qjfZyyQvDKHdvFiRPQSgjTpO9SS6P/LrANJ7BaUJD7kt+SZzBcSXDmjS5WL/d7FujCGwqvtcwSh/8L3bD+QSvsB5T/efGFgQDf6wlVP+Wss/GUUMtTTtHjJd7kLBfD3QAiIhmEcVCupP+jp7Qe96mBHWsm0dgVa4aPlfUkb0MMtxFAotjUPQCAsOfb5lx39WOMTmP0Q95W6s5opQwnog5aCDViyvHf1mGDC5Px0QngmVRl67iHC+3qo/5YjJkr46WSInyE2SYDh9ihga0muLoDR7PjBYGieBB87o7cnfRgcAKaY+EzDyI3qV5SRdXyWWan0soTFsREnm/AMG46LibJmkMKkYkoMnmsq6B37JGsfCchdUj5FmFFwCZd15LzFWgvhFK8GvPbzo/7fvW+rpROG0EEDhYhJQRbDslxKHIC+TgprwI+I2AHa74uF5r8+dLY/u7R3vnFCOh8vQXJq1poUhojI8sdhr1xDFY8ehpwYChpu6x+I+L5t+uxUVNA+VpQySQ7M2xf9EeVORYT2Vt5Tq6xN1IkqC43l7QFHIOuPYIFevrMsmRAwC8Y0XrgsHhb3E6RpdNYovSZQV8S9U5Zeko989SXFAl9fVpuaX3VVC12JXd/naLhGVKOxkMzY+A2qfbJgpsO7HmbcG5FtYF3FcJlrC57L/rt
- msdCcsoR
- 6MhfgeZzKl5DFviWw4JirUeL2eBrQmei+9YpJ5Cw2L1/zxcYVLo0QbmCiM5KaNNw85jbulP3QC8QElvmMRhapKzbQW2kyhNN7u1gzy/hwxbcA/4pdHNBD6HkSfJHZgdVgbMujxMi3Tsv6om/1EU+UVQGXmjyZ5vJI51LAkZFyu6md7Z3RsoWc1WxeDuy0Q0PBrzGRFcIQvu5Yz+tuXxeDptY7YwphfUuTyholoKKAKQhj1DskHHkIlLhGkUNaBX/Qe9b0rRaYnQlZTINLOwMys+DnFKE3iY+mEBjbciXagYbxn4LAnWe2YagNm/mEbWKCN82KR3JvaOPqVjyHQGPt1xsUgGo9fI7bBiebrW8+nszqoFhwCsCy+2w2MLSvMmtzHKQ8mLtwAXWrX032NwnxhyocBFGzYy3ASyl2YbcjUl3qfbPTaxJhVVf7nMT4s0rpPez1Z55QkXayi8amGbZaiesaxStec+5hP9ZPIh3thUZcEgMaI0dQtBAPlxwWcmA86D9e
+X-Rspamd-Queue-Id: E17F514000F
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1797007203-920357
+X-HE-Meta: U2FsdGVkX1/XNDf3v+jYrI3dFSS2JfyGN3X1LsuG1yKRN5jas8U3mTklro1hnfNN4p5nh8Epa3rmpVF6juENbjE1Gc/o6uhRdBtQapCVDIesW7ytf6EH8Puyoh/8acajhV0Qk4M0eV6ErwGMINN0O8TduFQ+OAnoH7DelNgG6GAUwOj8g3lxRZ+dQcxbVKE11s16y7742431bLMhVthmAXxBfXzsY2VYxpeLsIL/Prp0rMHSrOpM+whZY24sUTWLJssIm/49bL2XqZTXfO0gWSnh4FoevrcjEoPbNgtwqYI3yXWkmtJFstG9HIcSkRBUz0SLbXcdgBPLRXK+ECiFV4QAUzfr51wk2+bYCSp5445Ox5nzD7raix8h7aqt+J1b36lD7kCFbk9SsWvkWDKcKmSn+6uJihFALj3TrzrPuQ2ZmwTyGeKVqv1vC8bb36mB1SGYqi3eyX2FeNOX12QYBHf/2l4zYnKAPgf0bEZZMzFxZlme9Qv3MHooXCDNxlxfN0pt136YICFC7T2CZKeQHaWBGJgl1aE9nUkiRkqK4MqDREwWa8C4kxgrVP2EZbwRqfpW1kidQdDnJEIshoQEkkhyJv6kDRSqpE2AzEbGaqBp4DCCMpsm2nedMEp4d+cOJNDYEh9SN3xAyDSqOb5h4AQsLZC7Y4nIJe89N+mIpS5AZKZqr5k/ch3r4Eg4kiNaSL3gzlvkbziuIh4fOmL9QQ661HBcoItlXJLJBJWvS/hEK/APSH9RSg7x/mhcLa45gvs+6QeBPLI6dfijlUjxARVyjXqy0193jKPISUtv/oVM8dQJgSZQPQ8FSVUT8/6tWJhT4H4HLvZ7tIP2Z8Qnl6MCGzxVuNPre6LyQKVSRbCTS2YvfvRjJD4WZHxtOpWd6Y0qZBnDwIimmDYpNhKKCUUQIq2S0iWabToeibgc7h0D45yiZThKlwD4IFEoVDxydIurAStHNwNUWR/sKFk
+ xW1iN88+
+ 3wwJX9Q6uUi1RkvROFANRMvvpB6osbqcwQGOgEXus6NWT9r2tmLy/uM/M7THG/+ksz92WgPISjs6rl597bCaYfXv83bSYthTx1G4XdDd9dpawg84/SR5FhGm15ZW0EnGhreTcTJgX287N5Wh/PDXabKwBuyABMOrmJSsLgJqOyU/bR5boVbPpXjacB7t2bpHrQGZj+IfCahWwTnASPmXI+QcduEmyC64Ii3qRIv3X+eXt1JizczqGUGUZ8yUWpN0y/1TQTn6hIB4Bwmqi7iXK2PaStUVc+PfSXUfwbhsMbyuZYUGCWSAFQmjf1N5Um0TOfMuBbBG8C2MnozY01Wy+4Q5vHnvHmK7XUxrPKo6DkIgrSeOOb2NlEu8fEJklJaEOiwg4MBADvFvl6N/gG3AZAlZJY72Lck+2QxUC6du+O6K52ey+Hsto5IfOd+6Qi9cVKfGcXyidVO6K2gQYnH1VxfORSZ+no4mLNAw/bhofJwfFKnj5Rnhu9l06f9nkbbkNqtHZ
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -103,43 +103,42 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-zswap_invalidate() can be called for ranges of contiguous swap slots
-(e.g. during munmap, exit, or swapoff), but currently frees each erased
-zswap_entry individually via zswap_entry_free().
+Update zswap_lru_del() to take an array of handles and remove contiguous
+entries sharing the same (nid, memcg) from zswap_list_lru under a single
+list_lru lock acquisition.
 
-Factor out __zswap_invalidate() to erase a range of swap slots from the
-xarray and free contiguous entries belonging to the same zswap_pool in
-batches via __zswap_entry_free().
+Keep @memcg separate from the in/out @locked_memcg passed to
+list_lru_lock() so that if @memcg was already reparented, subsequent
+entries still referencing @memcg stay in the same locked batch. This is
+race-free because reparenting moves all of @memcg's entries atomically
+under the list_lru locks, and holding l->lock prevents @l itself from
+being reparented.
 
-When freeing a single entry, call __zswap_invalidate() directly with a
-single handle slot. Otherwise, process chunks of SWAP_CLUSTER_MAX
-(matching the typical batched swap slot freeing size while bounding
-stack usage) via a new helper, zswap_invalidate_many(). Mark
-zswap_invalidate_many() noinline so the batch array is kept off the
-single-entry stack frame, avoiding unnecessary stack usage and
-single-entry regressions from zero-initializing the array (e.g. under
-CONFIG_INIT_STACK_ALL_ZERO).
+Measured incrementally on top of batched zswap entry freeing on a
+48-vCPU Sapphire Rapids VM (2 MiB THP, zstd):
 
-Measured on a 48-vCPU Sapphire Rapids VM (2 MiB THP, zstd):
-
-- 16-class munmap microbenchmark [1] (48 procs x 256 MiB), plus a
-  modified variant placing each process in a separate memcg:
-  - shared memcg:
-    - wall time: -12.4% (1427.1 -> 1249.9 ms)
-    - sys time: -13.3% (66.01 -> 57.21 s)
-  - per-process memcgs:
-    - wall time: -35.7% (354.8 -> 228.1 ms)
-    - sys time: -36.6% (15.74 -> 9.98 s)
+- 16-class munmap microbenchmark [1] (256 MiB/proc), plus a modified
+  variant placing each process in a separate memcg:
+  - shared memcg (48 procs):
+    - wall time: -75.2% (1216.5 -> 301.9 ms)
+    - sys time: -75.8% (55.21 -> 13.36 s)
+  - per-process memcgs (16 procs):
+    - wall time: -17.6% (99.2 -> 81.7 ms)
+    - sys time: -14.8% (1.30 -> 1.10 s)
+  - per-process memcgs (48 procs):
+    - wall time: 0.0% (226.2 -> 226.2 ms)
+    - sys time: +1.3% (9.91 -> 10.04 s)
 
 - vm-scalability usemem with the Silesia corpus [2] (shared memcg):
-  - free time: -11.6% (7.51 -> 6.64 s)
-  - sys time: -3.8% (652.3 -> 627.7 s)
-  - wall time: -2.2% (34.76 -> 33.99 s)
+  - free time: -80.3% (6.78 -> 1.34 s)
+  - sys time: -25.2% (632.8 -> 473.4 s)
+  - wall time: -15.9% (34.15 -> 28.72 s)
 
-- 30-process vm-scalability usemem [3] (10 GiB/proc, shared memcg):
-  - free time: -7.8% (23.63 -> 21.80 s)
-  - sys time: -3.7% (1742.5 -> 1678.3 s)
-  - wall time: -2.9% (71.99 -> 69.87 s)
+- 30-process vm-scalability usemem [3] (10 GiB/proc, shared memcg;
+  bottlenecked by zsmalloc class->lock):
+  - free time: +3.1% (22.08 -> 22.76 s)
+  - sys time: +1.0% (1694.4 -> 1710.8 s)
+  - wall time: +0.2% (70.62 -> 70.77 s)
 
 Write throughput in both usemem variants is unchanged (usemem only
 measures throughput during the write phase, before munmap).
@@ -150,90 +149,68 @@ measures throughput during the write phase, before munmap).
 
 Signed-off-by: Yosry Ahmed <yosry@kernel.org>
 ---
- mm/zswap.c | 56 +++++++++++++++++++++++++++++++++++++++++++++++-------
- 1 file changed, 49 insertions(+), 7 deletions(-)
+ mm/zswap.c | 38 ++++++++++++++++++++++++++++++--------
+ 1 file changed, 30 insertions(+), 8 deletions(-)
 
 diff --git a/mm/zswap.c b/mm/zswap.c
-index 18d159be92c5e..e7394232ac774 100644
+index e7394232ac774..246296c5baec6 100644
 --- a/mm/zswap.c
 +++ b/mm/zswap.c
-@@ -1821,27 +1821,69 @@ int zswap_load(struct folio *folio)
- 	return 0;
+@@ -719,15 +719,38 @@ static void zswap_lru_add(struct zswap_entry *entry)
+ 	rcu_read_unlock();
  }
  
--void zswap_invalidate(int type, pgoff_t offset, unsigned long nr_entries)
-+static __always_inline void __zswap_invalidate(int type, pgoff_t offset,
-+					       unsigned long nr_entries,
-+					       struct zs_handle **handles)
+-static void zswap_lru_del(struct zswap_entry *entry)
++static void zswap_lru_del(struct zs_handle **handles, unsigned int nr)
  {
-+	struct zswap_pool *current_pool = NULL, *pool;
- 	struct zswap_entry *entry;
- 	struct xarray *tree;
-+	unsigned int nr = 0;
- 	unsigned long i;
+-	int nid = entry_to_nid(entry);
+-	struct mem_cgroup *memcg;
++	struct mem_cgroup *memcg, *locked_memcg;
++	struct zswap_entry *entry;
++	struct list_lru_one *l;
++	unsigned int i = 0;
++	int nid;
  
--	if (zswap_never_enabled())
--		return;
--
- 	for (i = 0; i < nr_entries; i++) {
- 		tree = zswap_tree(type, offset + i);
--
- 		if (xa_empty(tree))
- 			continue;
- 
- 		entry = xa_erase(tree, offset + i);
--		if (entry)
--			zswap_entry_free(entry);
-+		if (!entry)
-+			continue;
+ 	rcu_read_lock();
+-	memcg = obj_cgroup_memcg(entry->objcg);
+-	/* will always succeed */
+-	list_lru_del(&zswap_list_lru, &entry->lru, nid, memcg);
++	while (i < nr) {
++		entry = zswap_entry_from_handle(handles[i]);
++		memcg = obj_cgroup_memcg(entry->objcg);
++		locked_memcg = memcg;
++		nid = entry_to_nid(entry);
 +
-+		pool = zswap_entry_pool(entry);
-+		if (nr && pool != current_pool) {
-+			__zswap_entry_free(current_pool, handles, nr);
-+			nr = 0;
-+		}
-+
-+		current_pool = pool;
-+		handles[nr++] = &entry->handle;
++		/*
++		 * Keep @memcg separate from @locked_memcg so entries still
++		 * referencing a reparented @memcg stay in this batch. This is
++		 * race-free as reparenting moves all of @memcg's entries under
++		 * the list_lru locks, and l->lock prevents @l from being
++		 * reparented.
++		 */
++		l = list_lru_lock(&zswap_list_lru, nid, &locked_memcg);
++		do {
++			__list_lru_del(&zswap_list_lru, l, &entry->lru, nid);
++			if (++i == nr)
++				break;
++			entry = zswap_entry_from_handle(handles[i]);
++		} while (entry_to_nid(entry) == nid &&
++			 obj_cgroup_memcg(entry->objcg) == memcg);
++		list_lru_unlock(l);
 +	}
-+
-+	if (nr)
-+		__zswap_entry_free(current_pool, handles, nr);
-+}
-+
-+/* Keep noinline to keep handles[] off the single-entry stack frame. */
-+static noinline void zswap_invalidate_many(int type, pgoff_t offset,
-+					   unsigned long nr_entries)
-+{
-+	struct zs_handle *handles[SWAP_CLUSTER_MAX];
-+	unsigned long chunk;
-+
-+	while (nr_entries) {
-+		chunk = min_t(unsigned long, nr_entries, ARRAY_SIZE(handles));
-+
-+		__zswap_invalidate(type, offset, chunk, handles);
-+		offset += chunk;
-+		nr_entries -= chunk;
- 	}
+ 	rcu_read_unlock();
  }
  
-+void zswap_invalidate(int type, pgoff_t offset, unsigned long nr_entries)
-+{
-+	struct zs_handle *handle;
-+
-+	if (zswap_never_enabled())
-+		return;
-+
-+	/* Avoid the stack batch buffer in the single-entry path. */
-+	if (nr_entries > 1)
-+		zswap_invalidate_many(type, offset, nr_entries);
-+	else if (nr_entries == 1)
-+		__zswap_invalidate(type, offset, 1, &handle);
-+}
-+
- int zswap_swapon(int type, unsigned long nr_pages)
- {
- 	struct xarray *trees, *tree;
+@@ -802,8 +825,7 @@ static void __zswap_entry_free(struct zswap_pool *pool,
+ 	unsigned long nr_incomp = 0;
+ 	unsigned int i;
+ 
+-	for (i = 0; i < nr; i++)
+-		zswap_lru_del(zswap_entry_from_handle(handles[i]));
++	zswap_lru_del(handles, nr);
+ 
+ 	/*
+ 	 * Entries are unlinked from LRU, but leaked: zsmalloc may still
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
