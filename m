@@ -1,69 +1,69 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4B6C9606A31A
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 13:44:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 70CEA606A31D
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 13:44:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F14NDRIl
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j6ilnjDj
 Received: by kanga.kvack.org (Postfix)
-	id 8CB066B0715; Fri, 11 Dec 2026 08:44:38 -0500 (EST)
+	id E96196B0717; Fri, 11 Dec 2026 08:44:39 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 8A1A86B0717; Fri, 11 Dec 2026 08:44:38 -0500 (EST)
+	id E6FAA6B0719; Fri, 11 Dec 2026 08:44:39 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 790EA6B0718; Fri, 11 Dec 2026 08:44:38 -0500 (EST)
+	id DAA716B071A; Fri, 11 Dec 2026 08:44:39 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 4F9616B0715
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 08:44:38 -0500 (EST)
-Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id D156212060F
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 13:44:37 +0000 (UTC)
-X-FDA: 85531822194.17.BB0F478
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 5CF986B0717
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 08:44:39 -0500 (EST)
+Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id BEBEBA0AC6
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 13:44:38 +0000 (UTC)
+X-FDA: 85531822236.06.C2039D8
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf08.hostedemail.com (Postfix) with ESMTP id 18DF5160009
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 13:44:35 +0000 (UTC)
-Authentication-Results: imf08.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=F14NDRIl;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf08.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	by imf06.hostedemail.com (Postfix) with ESMTP id 0D452180013
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 13:44:36 +0000 (UTC)
+Authentication-Results: imf06.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=j6ilnjDj;
+	spf=pass (imf06.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796996676;
-	b=3cdOkd1v3XQE+7oAgDUmWwdQxb8rnS3MFAr4ZOqUfsEZX+9dZivjYKmOOxTe7Emt2Ea36k
-	OhIcZdOaeMAeWYrw1dUl9KOv030/Tl3qdQbPRhCrKlyrupmjEppQ7kkS4IQqn4fJg+igNb
-	Vvrwd3VDLeuqVYSSd2WO7kTWOFYEO1U=
+	t=1796996677;
+	b=fDS/MXYIEnBj8DoSO3IRzmzC0djaB2ji3Mzhp3DNziup356IhoFXIooDUwiKJuvqj5Dv/I
+	Yv8zeuypJTCgEh5Ua3FRacoA0aBrc2UsDD7VplBVVePvm8PyVbjCRhriBH0YrmASF2nhfY
+	BFAg+RGeJfm6lFUzzFylSsg8dZ6DKR4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796996676;
+	s=arc-20220608; t=1796996677;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=8Ks0+esQRdVmDMWajM8U/OdhJUz3COAIeRoMBCW0wsU=;
-	b=y2loObznNG4UZAMi5Q5UgV/ntw3lrLv9A8bpHkbJCi1gjtGeLB9wb2ajK33EKmBN+nJ2R1
-	DO4PSIIUx5CSMl1RJNCkOIgZfleLThfboVhpagPxvYMVj7hXDMgurwhirzRBM8WZWXBbjw
-	BsUWxmy3XEDQAv6vz8G309/Ixj/VAdk=
+	bh=7mTJSU2YG8Ifw/X8irA73UdJUcS66Jw5PR3WkyIOk0c=;
+	b=VvW/MiV3n/hJ4SMNyeL08oXnicDwsz44eT/xMMo/dfTu0L0fY21NRkqk+PyxHwD0lrMCHW
+	DhAD3xsCwC7IXGribMSDgC/Xk7XSXQjU4gnnBSS8YNdRkAVK3wvRWiHgaVw7PVkvE4zqHX
+	8r2//hm3xtWFMNqh1vV1Z6e+1X7bLxw=
 ARC-Authentication-Results: i=1;
-	imf08.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=F14NDRIl;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf08.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	imf06.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=j6ilnjDj;
+	spf=pass (imf06.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 08CEB41112;
+	by sea.source.kernel.org (Postfix) with ESMTP id 512D440340;
+	Fri, 11 Dec 2026 13:44:36 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D52B1F0093B;
 	Fri, 11 Dec 2026 13:44:35 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC1941F0092B;
-	Fri, 11 Dec 2026 13:44:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796996674;
-	bh=8Ks0+esQRdVmDMWajM8U/OdhJUz3COAIeRoMBCW0wsU=;
+	s=k20260515; t=1796996676;
+	bh=7mTJSU2YG8Ifw/X8irA73UdJUcS66Jw5PR3WkyIOk0c=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=F14NDRIlLGYcbcU6zbLq/YKay7QdJb1XkH5cl6HY0dTGjfZAORFjuqRE6qLlY3wFx
-	 fRLrnKUQwqT30bRbt7bj5j1FmDUhxO6xmTMqUlyAYP4VeIrL62tw14k0oLSTJ7OPkr
-	 L9sJl9VcaLo3mw4AgB9AHkBlNT23uL3pDQbilNZyvbnWFvMyj5yOCFZjbo6iYIO+N2
-	 ALleEw1DiijbUXcqeb9q6GUjP4IKrlEyBa0Q4yAISWp/S6RnMiN8YeqVGey1+MT9DU
-	 vaPtzk7UcED3JsTNaHaoIX0dlQjDry0htaZM2H/EylAEWg8u1uZl0bxc7IyhQzuHYN
-	 YG4OWXnPAiW4A==
-Message-ID: <sashiko-outbox-263550@kernel.org>
+	b=j6ilnjDj0uA6/RVDJmlNQYSsU6i0FoLV04fl1V4IrQAAvDlPDnIlA55aXnRTBcbIC
+	 PsktDjL+Hx/ttHtOZ/C6/rTjUAAv92/H198wRMu+f646zVb9Sk8GdHBwXhC1C/C5Ip
+	 tFWwXcAX9xiYYPXSVzGNex+EoAE5SYT1+xssX/2+aV0RwHV6Z8afosUajWPNtTfisL
+	 /d70ZtYRfc7RL+N2h+6s8VMpJ2w9qtK+Sa7HbHJ7nG/yhkt6c1CU4eAAAS2sl91ThN
+	 oeucTFz4n2w7vLxWYBanQkN/HHt3pjw+q34PorvTQsviibOrMeCtHRpIfG9IHUD8/8
+	 JoBpZfzhBam9w==
+Message-ID: <sashiko-outbox-263551@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/3] powerpc: Implement 128-bit cmpxchg fallback
+Subject: Re: [PATCH v2 3/3] powerpc: Enable lbarx/lharx for Power10
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Nysal Jan K.A." <nysal@linux.ibm.com>
 Cc: "Jeevitha Palanisamy" <jeevitha@linux.ibm.com>, "David Laight" <david.laight.linux@gmail.com>, "Samir
@@ -75,29 +75,28 @@ Cc: "Jeevitha Palanisamy" <jeevitha@linux.ibm.com>, "David Laight" <david.laight
  Desaulniers" <ndesaulniers@google.com>, "Bill Wendling" <morbo@google.com>, "Justin
  Stitt" <justinstitt@google.com>, "Andrew Morton" <akpm@linux-foundation.org>,
  =?utf-8?b?RGF2aWQgSGlsZGVuYnJhbmQgKEFybSk=?= <david@kernel.org>, "Kevin
- Brodsky" <kevin.brodsky@arm.com>, "Yeoreum Yun" <yeoreum.yun@arm.com>, "Zi
- Yan" <ziy@nvidia.com>, "Usama Arif" <usama.arif@linux.dev>,
- =?utf-8?b?S2lyeWwgU2h1dHNlbWF1IChNZXRhKQ==?= <kas@kernel.org>
-In-Reply-To: <20261210134202.1595683-3-nysal@linux.ibm.com>
+ Brodsky" <kevin.brodsky@arm.com>, "SJ Park" <sj@kernel.org>,
+ =?utf-8?b?S2lyeWwgU2h1dHNlbWF1IChNZXRhKQ==?= <kas@kernel.org>, "Usama Arif" <usama.arif@linux.dev>
+In-Reply-To: <20261210134202.1595683-4-nysal@linux.ibm.com>
 References: <20261210134202.1595683-1-nysal@linux.ibm.com>
- <20261210134202.1595683-3-nysal@linux.ibm.com>
+ <20261210134202.1595683-4-nysal@linux.ibm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 13:44:33 +0000
-X-Stat-Signature: 8b7hs4fg1wu1cxprjchf5szy5bwdfgzu
+Date: Fri, 11 Dec 2026 13:44:35 +0000
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 0D452180013
+X-Rspam-User:
+X-Stat-Signature: kcpjmrx1fb4cscmgkt1ndmg7ix4esu74
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 18DF5160009
-X-HE-Tag: 1796996675-711395
-X-HE-Meta: U2FsdGVkX18gJn4lcrpW+urrYEGziX1y11I4VEqWMPv1Mz1PtMy4mgxv9WDon/qpAK7Ecv/KuW3CIGmrlGYS3hZyYsxH6Vq/ZG4h11GUUitUXFgrWU/z4cs/PeB9vFnM48U6CD5PBsp09KRKDJBOSfXI5QPf4l0xVRFuJTseTkNayLYxpFa7hX9mLeQYBM2Dt2oj8S1z9ny6W158PvrfqUu4jB1JEcL3ziHbTZj9SleemqsV5WvilsOR9FWNlNjMtpTj1Ab4JWMefL3jzEwpFQs0rx2JUQu96re5Fi874NfxePVDkvXRte1oh682LRNGwrbeWbh87gXxIl9vn8q0wPU36laNbGNqtLR5w0xOv77jgjzg93d9kf6YB4SdbmNUSmLWFJuOFndPGoVqQ25fV7LvPK9tzRiYTB/ux5qYRTN8ilpwjNNJ+nWDsTIu2oewL9TWj1eY0ekrWpEx/KPK7PPqJA8ys4GuV+YlTfdJr5AcJcdyaOJ+GKnuqxmRrhVCT9x4Zj7AqVhwrqHxM6xCFgADz8JwKfbJruEMHPuXBSva5YovaMdFYmLVQNxdfzlEgDM6OafrFCJ5rz/8AMHBcoCTqEkRrX3nHFsS20iAq6HUY1zhh21UyIdZYLAXjNCCroTiF+evIzFrxAOj8+0kj8Qz51KSbNSfWYeCJUaNU9AKu3tWZdiHj5BC8XsTnVuBaT9NM0GhGTpNKQR4lAy6pz5pfCW/acJydWTg5Gdu5ifib7vzjtmK1DB+fHsD0cU3GcIWswW1GorfDLYTpSuTQKeqKwS/ZJt99s/kRoSCXXJDoZ1uBvnFUvRZolcRExpqguk7cCV+IrPmyLpAUJ5P3ebVOAiYQzqbOG0c11zA/ZiPoiqdfCerjEZ/0kKN1R/UbaA/Hgpbf5vt1PQ3AxjRkLQKplHWO+nAu6wQc2vQS9Tpzx0fHokIyG6K8LSdBt0OE+xKdjNXnCXR0sVvcX4
- 7Ed/5Dbm
- x2PpozQ1F93w2wgzGSPYAOyQBfzOWebpNzGVfaUF66XG38DN3tpNXiUpr6GXt6ztR7fA3zQaVtwWmixvBZCqpbU6xiX/TS7aZQXjp++f9gB507ILuIOh4EgValWAK26R+ZMS7NygKRekbZdpMTvL4hkL9Ek58X5c5KqrRVD50RCVvCMlCGHAS6LjaHcBEMOGGsYOKlEfKPx78K9SzumcPxAzseBSzrrUXC8TTLTwaqEdxySevpUXWsmqaFd9TaE36ahN20c2F8mfZFDPAu8nvZ4ckko7x5fuUi9VoIcyw5dUu5O3FMeiBS1XUjCoXEOLW7D+ZDQkUvHmgP9vKzit0epjdYMPuvC5IiMduUM180jGJXf+q5/kw+Kc5hftA0qGNNXGCRnfLTmHplzECLiHRmJ49VbMZ0dne+UaIntQbLZn/dj3xQCh19JG5SNQTC9pHqNf0/4SKCAGvewWxmlbjZ9GKt7Vfw/TRmAKb6EU7ynm6waaBLsD4gAUfTEK8YGMRYPTVfev0ninNbE7TPPxmmBzFI5GsjPDq3h/nROBeH0CTaG/RLiEqmvYFnmvG6OiGyTKcRxXV98Kbdl2u/VK4gTDFvVMrIrTB09BbqqxJksa2IbDtp65Av21rI9IiZIOZRCPxhj2JE2ezfEcwTSX6Pis6HV82WkFuG+f989txX9ZanrBHBJQMRn3gYu6jLXrUnm9s2iro/4tdWvX8PXLpFlWA/i20V15n7QxK+I2FVNZVD+9JIPlbKBbynQoqFAmcLNFLm6WeJhSoHykBfmZwxYgPLQV92R3Q56qPYuCvJovtkTusBW6nLKTvdZyGWWxUQkkXCAamP8iAD7Yb3+ibcxWTR24a2eCBfbDnpxl/Ks0upV0VOsf+cONc5e0a+rDqohI6
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796996676-649757
+X-HE-Meta: U2FsdGVkX191DBu9bs1PVuttWE/tsvSYk/Ekw+hGV9fACdUwg3kQDPNVuMQ6Q9V7HAu1jAMynAF6u8iRONkcIFkmfFzGH/QD5IobQQhlmL8UvP3uFPINbogtfIlkKkC38nr0K3SUczUTcH1qGQ5x6agcatJX2p+j+Fv6Ie0wKCL3sGk1jeKTulKyqRW4j45RTOthW+2blXJjYFfWbMIfPUdVNZ3zHP9eXIePjW1A/nhSy4mR+EgMcA8cGSQALlyRy0481SruwAwkG9e2z4wQHykp9RxFkFND5uoI+Fzx7o+7b4Qvjji4gs0cpFVG6nWfo8di79ckRuiwjPvyNOeLVKxjnaLJ+4dWOJE4wVgZoHYVCZyllY95fc2qKK4wDr0KyWFPN1MmGDLazVzv4TZXfXUQE+8+AX7YimmgRTANHQSCPOnRrA+WMsNl4hpXWCwrA6EYDz7X2kltTPXMXwaIKg+clPFTJyvaHbOY/whMZFAlplPCS/3Exd4EklyadyInP3NCFr35vuL9DhYnW/HSiR8GR62NzWqNuytiGt5nxfcSHwGMxlLFGuOzUcWGwXZIksks/qABF0f7iaXOfI3G4JXhbtIuNt2Mtij8EwlkGfaxACQz8hUpkhdysEo1qjojAna0o6o8g0KaY64sh7hI2UnJ+fJO9MAA8fLmI3swElZiXaPidwBnHgHc5f7loY7kxpuXGpzRx6HCIugH9oBfaAiYopW9WG98KSIQKpGHWYc/E6RJZH9INnaeTiz/nFDS3RObytJNzhmp2FUqyQOxWx0bjxtohN18zYv5Qida2tWqR01k42SEcj5N6vTcrUtqm0/ojZu9V/4HXe1zisVfC/JCCp71RIEZSoo/IQohqKJBmVsKgCI4dBgyHZI004EoxQJMWKTFAsmeguX0rPZVFIcHbdtcSX75XhKn20ge0hOGa3xRjnLnn0cExQq5c6+vXuNH1QgApifUCr5VaLb
+ D/+3m2Ht
+ TMrWJva5I8avsd/XRfVYSBbsJt0qUa8WGS3WKtA77PIO4cpQWXCqTj94lDmNXP/VocYTjTV1MC4+CV5ojixDduEOm7L7OqS7ZCIT96eMQr3S2b7pQTr0pAQBeKfcPHsrIldhluJXMPvkApUlZaDYCYrOqNgCI+zLxNzEbV2+l/rQ6f0Cm+winaW9nxLADK9736CsnshPscs6iFr6SzxWan6RGI0c13u7nHgjEgf1a7uHV2lAEcnabunICSk9RfgtW6LqHtKDcW5Q6dJjRolGJ3/+eNLyxXichg3jPYFIRBmOX5K/okAoLAwK7FULUrdh2gZDsntWXu9gIUgvE0S0fZy9vxSShbcglsJ4kyWtOT/hEEluYnxdsxy//yaznxyffQpYzIrQEUUWAuC2A1cJS3iDkqObC7G0sCPVDhsCnV28ta8HFbFtvqtFCtSaunKNVRqVdXujQPpjMpxQx5ZrzQyhKoDR1x8RrtsvguCJIU7+zINKmXYe/zaMbojA+tZABWWizQGtM1FIU9GMWDZxV75wm9kHOpaiKtIPtejzGPWpmO9oMFfcquBndfhATKic4JmFnoLnoS4itB8SMqFAqrgMNRV4PE5aOUeDOLkeTKk0wI2aIn4+Iw0afk8KvisGS/4CCKmgSrzXbfh603s6hKEJ1dCIyqfMepINpwD11Zp5AttgZw9EZayTaQUahSW/eYcXUzNDczwXulSXaYX4zSYALCznEIdRjl0HxJFG2QcPZAuc0f8M9DNGwRr5GYRVF7ApX2uazxvtCKCzF4F4DD5vh+JoDzHzgYDmzDCbkZJWmWVPR8uuvhNZ05WOcRg5+OjBVOSi4f9lezvmxAVWQXrKlgdcvdlwLXDdIbEUo5VovJ9xb6e2GzIusVuAm4xErM8qZ
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -106,83 +105,36 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] powerpc: unconditional HAVE_CMPXCHG_DOUBLE breaks Microwatt
-  hardware
-- [Medium] powerpc: PTI guard in __CMPXCHG128 breaks Rust bindgen and
-  sparse with GCC
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] powerpc: Fixes trailer cites 4b2a9315f20d instead of
+  b86cf14f240e
 --
 
-commit f5d5b01205d6919b951d23499abdc1f83cd17368
+commit f734230d77ec5dd06f74c3318f8e0f07860113b5
 Author: Nysal Jan K.A <nysal@linux.ibm.com>
 
-powerpc: Implement 128-bit cmpxchg fallback
+> powerpc: Enable lbarx/lharx for Power10
+>
+> Byte (lbarx/stbcx.) and half word (lharx/sthcx.) atomic instructions
+> were introduced in Power ISA 2.06 and are implemented on POWER7 and
+> later CPUs. Select PPC_HAS_LBARX_LHARX for Power10 as well.
+>
+> Fixes: 4b2a9315f20d ("powerpc/64s: POWER10 CPU Kconfig build option")
+> Signed-off-by: Nysal Jan K.A. <nysal@linux.ibm.com>
 
-This commit adds a fallback 128-bit cmpxchg implementation using fixed
-local register variables for compilers without PTI mode support, and drops
-the CC_HAS_PTI_MODE_VAR_ATTR dependency when selecting
-HAVE_CMPXCHG_DOUBLE and HAVE_ALIGNED_STRUCT_PAGE.
+[Severity: Low]
+Should the Fixes tag cite b86cf14f240e ("powerpc: add compile-time support
+for lbarx, lharx") instead of 4b2a9315f20d ("powerpc/64s: POWER10 CPU
+Kconfig build option")?
 
-> diff --git a/arch/powerpc/Kconfig b/arch/powerpc/Kconfig
-> index fc6350c733d22..87f433a098ffe 100644
-> --- a/arch/powerpc/Kconfig
-> +++ b/arch/powerpc/Kconfig
+PPC_HAS_LBARX_LHARX did not exist when POWER10_CPU was added; it was
+introduced by that later commit, which omitted POWER10_CPU.  Backporting
+this to a tree without it would select a nonexistent Kconfig symbol:
 
-[ ... ]
-
-> @@ -241,7 +241,7 @@ config PPC
->  	select HAVE_ARCH_SECCOMP_FILTER
->  	select HAVE_ARCH_TRACEHOOK
->  	select HAVE_ASM_MODVERSIONS
-> -	select HAVE_CMPXCHG_DOUBLE		if PPC_HAS_LQARX && CPU_LITTLE_ENDIAN && CC=
-_HAS_PTI_MODE_VAR_ATTR
-> +	select HAVE_CMPXCHG_DOUBLE		if PPC_HAS_LQARX && CPU_LITTLE_ENDIAN
-
-[Severity: High]
-Does selecting HAVE_CMPXCHG_DOUBLE on PPC_HAS_LQARX && CPU_LITTLE_ENDIAN
-break boot on Microwatt?
-
-microwatt_defconfig enables POWER9_CPU (which selects PPC_HAS_LQARX) and
-CPU_LITTLE_ENDIAN, while system_has_cmpxchg128() is hardcoded to 1.
-
-Microwatt lacks lqarx/stqcx. (microwatt.dts omits quadword-load-store
-from ibm,powerpc-cpu-features), so kmem_cache_open() in SLUB will enable
-__CMPXCHG_DOUBLE and crash at boot with a Program Check exception.
-
-Gating system_has_cmpxchg128() on a runtime CPU feature check for
-quadword-load-store, or excluding PPC_MICROWATT from selecting
-HAVE_CMPXCHG_DOUBLE, would prevent this.
-
-[ ... ]
-
-> diff --git a/arch/powerpc/include/asm/cmpxchg.h b/arch/powerpc/include/as=
-m/cmpxchg.h
-> index f57478ccdfffe..1b7e5b95754fd 100644
-> --- a/arch/powerpc/include/asm/cmpxchg.h
-> +++ b/arch/powerpc/include/asm/cmpxchg.h
-> @@ -627,6 +627,7 @@ union __u128_halves {
->  	};
->  };
-> =20
-> +#ifdef CONFIG_CC_HAS_PTI_MODE_VAR_ATTR
->  #define __CMPXCHG128(name, entry_mb, exit_mb)			\
->  static __always_inline u128					\
->  __cmpxchg_u128##name(volatile u128 *p, u128 old, u128 new)	\
-
-[Severity: Medium]
-Does guarding the PTI-mode branch with only CONFIG_CC_HAS_PTI_MODE_VAR_ATTR
-break Rust bindgen and sparse builds with a PTI-capable GCC?
-
-CONFIG_CC_HAS_PTI_MODE_VAR_ATTR probes $(CC), so on a CONFIG_RUST=3Dy
-ppc64le build with GCC, bindgen's libclang parses asm/cmpxchg.h with that
-symbol defined and fails on __mode(PTI) as an unknown machine mode.
-sparse (make C=3D1) similarly does not recognize PowerPC PTI mode.
-
-Checking defined(CONFIG_CC_HAS_PTI_MODE_VAR_ATTR) && !defined(__clang__)
-&& !defined(__CHECKER__) would route both tools to the fallback path.
+  Fixes: b86cf14f240e ("powerpc: add compile-time support for lbarx, lharx")
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210134202.1595=
-683-1-nysal@linux.ibm.com?part=3D2
+683-1-nysal@linux.ibm.com?part=3D3
 
