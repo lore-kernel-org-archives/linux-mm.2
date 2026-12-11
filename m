@@ -1,102 +1,130 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3CDF0606A327
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 14:31:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BF508606A327
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 14:40:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BRrGyjmK
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ltAsLaDs
 Received: by kanga.kvack.org (Postfix)
-	id 627A46B05B1; Fri, 11 Dec 2026 09:31:32 -0500 (EST)
+	id B45796B05B3; Fri, 11 Dec 2026 09:40:43 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 5D7C06B05B9; Fri, 11 Dec 2026 09:31:32 -0500 (EST)
+	id AF64A6B05B4; Fri, 11 Dec 2026 09:40:43 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 4C6AD6B05BB; Fri, 11 Dec 2026 09:31:32 -0500 (EST)
+	id 9E6876B05B6; Fri, 11 Dec 2026 09:40:43 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 1478A6B05B1
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 09:31:32 -0500 (EST)
-Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 0E13AC0A48
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 14:31:26 +0000 (UTC)
-X-FDA: 85531940172.20.C02EA7F
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf21.hostedemail.com (Postfix) with ESMTP id 5E4841C0012
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 14:31:24 +0000 (UTC)
-Authentication-Results: imf21.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=BRrGyjmK;
-	spf=pass (imf21.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	by kanga.kvack.org (Postfix) with ESMTP id 711D26B05B3
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 09:40:43 -0500 (EST)
+Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id E3906C09C7
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 14:40:42 +0000 (UTC)
+X-FDA: 85531963524.17.08CDD6B
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf14.hostedemail.com (Postfix) with ESMTP id 2F6BD100019
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 14:40:41 +0000 (UTC)
+Authentication-Results: imf14.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ltAsLaDs;
+	spf=pass (imf14.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796999484;
-	b=FbnW7MjUq6M1wsuHEZtsr9WzgQrTCGYCj+PBHS0iKRAHta/UKRJcojbk5qPaAyaHGzHyuE
-	5gDm9L5FwaeL/GT5gUIMIUbcXOweooWpvJu1ctUkRiY8vxthF7wIg0oQZk270zUR8vjJLS
-	C5/BtAOk+4w084anm4qUIk1BdJH+AY4=
+	t=1797000041;
+	b=s0pteARSirer6jJdCWwW/IvjD4lEXa4HzOw9AlAry2wRKJBep45n7bDWOeKU7OC2OAOj3G
+	qmh5on6NC6w/9Izm/UGtH/B9zPjy2FcJBpJ+THC8jhzOgX6+6lEB6wk/0V/YSWETJHESFQ
+	QwrTlUKkjihvi2jUipVR7O7pJ0qLxOc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796999484;
+	s=arc-20220608; t=1797000041;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=PAGBJm2IuFp0XyYOyopy5oo6Bk41s06IoQ+nVdEKr7o=;
-	b=ojnk0XlZBglX31XffAcmvqok/9JGlQ5j77P6cYCequK1Do0vpk3do76ShICvYypNmjanZp
-	HOh0kfuwaob2VmTktEZAX+5LIlFKXikl3wH3zz9X+slf4njbGfkitryW4p44kKGh33Nd+F
-	bopQ7ZWVBHZvmGYp/KdUm2nk+Hhug60=
+	bh=M/0A8Pn0g3TgVszhJ8fh6tkkN9U6vmhAcpAAWHh2BqE=;
+	b=jmtjiuckhXT59vicWeTdomS0wxEKYEjrUS8bjKfX2RaNag9xubszIspSvPP5C7UEPZaTrJ
+	QGjSNI3XjUxUWM5W9y4NFDZ+OX7sZu8lu1TsoxNXXMiaF8xrsz4vvP8dVUWZ5ZJiW5Wynx
+	Rp36feRA3NEsuLeDXpRDxvhcMbU7SLk=
 ARC-Authentication-Results: i=1;
-	imf21.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=BRrGyjmK;
-	spf=pass (imf21.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	imf14.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ltAsLaDs;
+	spf=pass (imf14.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id DD6E762D7C;
-	Fri, 11 Dec 2026 14:31:23 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8962C1F01565;
-	Fri, 11 Dec 2026 14:31:22 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 4B31B415CB;
+	Fri, 11 Dec 2026 14:40:40 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B19F1F01562;
+	Fri, 11 Dec 2026 14:40:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796999483;
-	bh=PAGBJm2IuFp0XyYOyopy5oo6Bk41s06IoQ+nVdEKr7o=;
+	s=k20260515; t=1797000040;
+	bh=M/0A8Pn0g3TgVszhJ8fh6tkkN9U6vmhAcpAAWHh2BqE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BRrGyjmK6tunBwiOzQwkf5CN+4i44cJeGwxWEPcjfCY+9NC9m6rCLGY25NI8+wW0k
-	 9p7fA8lE1jKEGx35Y21V9fclovotSMhNhhugozX5gbbkrrrSmgrKILnCbr0Gxv2lz+
-	 K8wR71nrbthg+bKkL0GvLh9bUKax9nuJyowRzOV60IWUBEg4bBCe7iFFsACq7GrK5r
-	 JoRt4KnmM3I6hv9kcBh0IDXtIR+ej5AWzPRgbFleT0YMIMcMCvpLhMsbdeUzBOzc6g
-	 EdWIDqt2610tJV1kaQYsHL1+22ThYbyEA+s87G/pFzaQDrYFxZ8Vw7DF6dIhmihKY7
-	 f0/5DnGwlknyA==
-Message-ID: <sashiko-outbox-263691@kernel.org>
+	b=ltAsLaDsvTXzBDX9F+wn6jxkBg/KC0toyjC4QSsHPCVHaNAMox4SH/Z18KeOCNMiu
+	 sn/F2WtL/K81AECoShsyo/x+xxTKXq40IRX9Ou2vjUf9UJkFF8ncVRr49zbYgp3dcn
+	 93szc02mZtfPrhEgU8r3In33yh4brltwGXx65h9mVkWmxqUydS7TGBwWoggWIU/vyq
+	 KtCEMvDWn3tlRvrDi0OG5LuO4AokAv9/ys+scS1H9rdj7p9uhb56erKin3cBWji1Iw
+	 UgLKE5VqPsKxZkryuM9fApBZX2e2JA/G/by5SIYMeMHvIahmrdFqZLPCjcmzAwIS3P
+	 3A3h0VpW2JwLQ==
+Message-ID: <sashiko-outbox-263712@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 4/4] mm: Generalize page fault trace points
+Subject: Re: [PATCH v7 39/65] mm/page_alloc: refuse contiguous allocation
+ from private memory
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Nam Cao" <namcao@linutronix.de>, "Steven Rostedt" <rostedt@goodmis.org>, "Masami
- Hiramatsu" <mhiramat@kernel.org>, "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>, "Peter
- Zijlstra" <peterz@infradead.org>, "Ingo Molnar" <mingo@redhat.com>, "Arnaldo
- Carvalho de Melo" <acme@kernel.org>, "Namhyung Kim" <namhyung@kernel.org>, "Mark
- Rutland" <mark.rutland@arm.com>, "Alexander Shishkin" <alexander.shishkin@linux.intel.com>, "Jiri
- Olsa" <jolsa@kernel.org>, "Adrian Hunter" <adrian.hunter@intel.com>, "James
- Clark" <james.clark@linaro.org>, linux-perf-users@vger.kernel.org, "David
- Hildenbrand" <david@kernel.org>, "Liam R . Howlett" <liam@infradead.org>, "Vlastimil
- Babka" <vbabka@kernel.org>, "Mike Rapoport" <rppt@kernel.org>, "Andrew
- Morton" <akpm@linux-foundation.org>, linux-mm@kvack.org
-Cc: "Catalin Marinas" <catalin.marinas@arm.com>, "Will Deacon" <will@kernel.org>, "Justinien
- Bouron" <jbouron@amazon.com>, "Balbir Singh" <balbirs@nvidia.com>
-In-Reply-To: <3b14a1e19d418ecbb9ffe01c45f7b638bf374727.1796911662.git.namcao@linutronix.de>
-References: <cover.1796911662.git.namcao@linutronix.de>
- <3b14a1e19d418ecbb9ffe01c45f7b638bf374727.1796911662.git.namcao@linutronix.de>
+To: =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, "Yury
+ Norov" <yury.norov@gmail.com>, "Rasmus Villemoes" <linux@rasmusvillemoes.dk>, "David
+ Hildenbrand" <david@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, "Vlastimil
+ Babka" <vbabka@kernel.org>, "Mike Rapoport" <rppt@kernel.org>, "Michal
+ Hocko" <mhocko@suse.com>, "Andrew Morton" <akpm@linux-foundation.org>, "Oscar
+ Salvador" <osalvador@suse.de>, "Johannes Weiner" <hannes@cmpxchg.org>, "Suren
+ Baghdasaryan" <surenb@google.com>, "Brendan Jackman" <brendan.jackman@linux.dev>, "Zi
+ Yan" <ziy@nvidia.com>, "Harry Yoo" <harry@kernel.org>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah
+ Khan" <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Greg
+ Kroah-Hartman" <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>, "Danilo
+ Krummrich" <dakr@kernel.org>, "Johan Hovold" <johan@kernel.org>, "Joshua
+ Hahn" <joshua.hahnjy@gmail.com>, "Rakie Kim" <rakie.kim@sk.com>, "Ying
+ Huang" <ying.huang@linux.alibaba.com>, "Matthew Brost" <matthew.brost@intel.com>, "Byungchul
+ Park" <byungchul@sk.com>, "Alistair Popple" <apopple@nvidia.com>, "SJ Park" <sj@kernel.org>, "Ingo
+ Molnar" <mingo@redhat.com>, "Peter Zijlstra" <peterz@infradead.org>, "Juri
+ Lelli" <juri.lelli@redhat.com>, "Vincent Guittot" <vincent.guittot@linaro.org>, "Dietmar
+ Eggemann" <dietmar.eggemann@arm.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Ben
+ Segall" <bsegall@google.com>, "Mel Gorman" <mgorman@suse.de>, "Valentin
+ Schneider" <vschneid@redhat.com>, "K Prateek Nayak" <kprateek.nayak@amd.com>, "Kees
+ Cook" <kees@kernel.org>, "Michal Hocko" <mhocko@kernel.org>, "Qi Zheng" <qi.zheng@linux.dev>, "Shakeel
+ Butt" <shakeel.butt@linux.dev>, "Kairui Song" <kasong@tencent.com>, "Barry
+ Song" <baohua@kernel.org>, "Axel Rasmussen" <axelrasmussen@google.com>, "Yuanchu
+ Xie" <yuanchu@google.com>, "Wei Xu" <weixugc@google.com>, "Baoquan He" <baoquan.he@linux.dev>, "Baolin
+ Wang" <baolin.wang@linux.alibaba.com>, "David Rientjes" <rientjes@google.com>, "Len
+ Brown" <lenb@kernel.org>, "Pavel Machek" <pavel@kernel.org>, "Nico Pache" <nico.pache@linux.dev>, "Ryan
+ Roberts" <ryan.roberts@arm.com>, "Dev Jain" <dev.jain@arm.com>, "Lance Yang" <lance.yang@linux.dev>, "Usama
+ Arif" <usama.arif@linux.dev>, "Kiryl Shutsemau" <kas@kernel.org>, "Xu Xin" <xu.xin@linux.dev>, "Chengming
+ Zhou" <chengming.zhou@linux.dev>, "Lorenzo Stoakes" <ljs@kernel.org>, "Pedro
+ Falcato" <pfalcato@suse.de>, "Jann Horn" <jannh@google.com>, "Chris Li" <chrisl@kernel.org>, "Kemeng
+ Shi" <shikemeng@huaweicloud.com>, "Nhat Pham" <nphamcs@gmail.com>, "Youngjun
+ Park" <youngjun.park@lge.com>, =?utf-8?b?TWF0dGhldyBXaWxjb3ggKE9yYWNs?=
+ =?utf-8?b?ZSk=?= <willy@infradead.org>, "Jan Kara" <jack@suse.cz>, "Waiman
+ Long" <longman@redhat.com>, "Ridong Chen" <ridong.chen@linux.dev>, "Tejun
+ Heo" <tj@kernel.org>, =?utf-8?b?TWljaGFsIEtvdXRuw70=?= <mkoutny@suse.com>, "Dave
+ Chinner" <david@fromorbit.com>, "Roman Gushchin" <roman.gushchin@linux.dev>, "Muchun
+ Song" <muchun.song@linux.dev>, "Dan Williams" <djbw@kernel.org>, "Vishal
+ Verma" <vishal.l.verma@intel.com>, "Dave Jiang" <dave.jiang@intel.com>, "Alison
+ Schofield" <alison.schofield@intel.com>, "Shuah Khan" <shuah@kernel.org>
+Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org, damon@lists.linux.dev, nvdimm@lists.linux.dev
+In-Reply-To: <20261211-private-numa-nodes-v7-39-1be29f58c80f@gourry.net>
+References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
+ <20261211-private-numa-nodes-v7-39-1be29f58c80f@gourry.net>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 14:31:22 +0000
+Date: Fri, 11 Dec 2026 14:40:34 +0000
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 2F6BD100019
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 5E4841C0012
-X-Stat-Signature: gm1abjfgtrfdj1fza4ogrz5egwspdxih
+X-Stat-Signature: c5w1i8duuhdtjysqoe8wdbsppa1azi9f
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796999484-53926
-X-HE-Meta: U2FsdGVkX18W4+HI/HjsfRFckpjgLz22x7dOy6NNvXvLCV0Y3EMGfdMDjSbwycivNHFlA4MEC66GIRZ176bRa5aDDE3yQyLL42j/qWzXX+w0HoBegFCO3dtJXrMkq2n8Vdx+Vx1tITk19zoWycx8j8ooQcHnfF8xx4YIL4W+YlypE1lIWzcMzn1921OECJC4rjNlF2HYPhihVtwrhW4Ju0YLbN7oZJ5FLpfc8K57qYJrUSVg1PmXWDoY33hnpufACq8Dn+K6Sq86Nh4vfEx/7cUA8OtjteXH+wgA7K7eoEypOH4lAt7oCVFPP3oFPWSn1pGw+LbYXBIx7dieE9BIlTkN8yN6ShhQfQ5vjUYyEPN4JQSe4aN9RBV5YdLlnOD+Xk3ekfCc43grmaKHj4f90fzmpXGBgmiWM0iJ/Uk5hPd9E9bAzt0niHCQRaT2ma9K/OAv1qkrdM+SkTVmKNVb7/y9cm4A8RJKtFxnCcbhMFV4HZgg5FPKhNrQx2M6Cjc1LahFuPjIGkRb6eJ02VQKUvLAe9nNgUk4Kn6CD907HPnQo9ApdBrZ/2/WOLJMBO0wS2iwnYFQ7GFgotpM6LIAQqh2g9jlmtHmSpcThLS0ZChILSyEbv+Eaq2FqqgXM+9EVJAPMZlVDJdKSYukFmLUxhMguyBQdCnS6yrsaZkhDyGa2oUc+z8xgXBnmp4lp78V9Mp6bTgFXGFIPKhtu40vs3zAYsb8w1UhmBJemo2Sg6d4oFEl0v1i1YmIJg3JM0MkQiYQsrDCvgi/VuQdiPs7s0/Dcq3Dq2SuAKQ3KxPouwA8+ijTbBqrAaQtDzdHGZGlchnOvenolyyRzTMsqMH2jf+kzX+YgHWWBShntGJIodiIKdBNk6OSHRy8xUjEC8JxkzV43ZL/xazcGo0FNXhoGBfetf7ZBW+lH+haaBdlGYy8Dx9J7LVIkYOiOPZ1vREp73LlxsrSq/qg8fhWnv5
- +TFmi6Oo
- qIUCKCnaro9TJ1io0zH8KAf0urwW3Ecb5NQCXHNbgr/K4Zs+Gy0JQ46fJDSuWmc7b8V26q/t0/JpT6oG11qbbuzy8j+J9byCq5AGSSHPxXnFtYq5HlAlEW2f6+g7jiLPGsAeJzLsCtpMawhiQPDbtKdT3cEUCoWW1u8xN9yjh69AQqQdItfj0Wa4GkTzs+ICfuslVgcf4mpYiSe40n2ccSvlzXq+37X2jd+1wcYrV3h1975ecKf3p+BB4CPy2xpENn7sXIJnNMk5FbppasdEnUd4nNNABNUK7HOpNexacvAqybGiS0q/F/0+LwIM0eHbaPVcy/GP3R0DLXy1oqWweFe4UQMifUDdEBH96/4E6yiGZ8MGSshdCRUzJPB5dajWt2IClSMguU8woKjcl2fm/BA2Uldmpn8auhjT84IdX6oCcxdIz2A4D381WpqCk83yk0RhcqaSgoXasRiXUJGWkUcZkIx2fPBrFK4/Kl5ta+sRsOdO8KGffnvN8WslhwiHBcLi6H08hGz4hYV/YWMTPELqW3WPasqkwgQlDAoP30iyLEfM4uf6aQ2Dknm/jU7TEvL0IFUctjW68d/IJwW5HuQd13wIBHiz1Wl4mGkuDLS0BdN1zSZo64nOBwMWCjTMMFKKlQ5eX3lM2qIkR0Do158r0kWhb6tDmxvm812aLyVrMlEX2nnmOHJVlOWZtvN7gYPIbzYWtbX3wfdFBec7d5vyVW7NsPBdVfbcjHogH4hI85+fmos1GtKawKn9VuxVgjedIJiWP/LFGeKJ9FMCYRqy+1wlfeRDkTWQx4W47V7UbI4rpQQ5xmrJMQt0FW36JMbYp
+X-HE-Tag: 1797000041-518765
+X-HE-Meta: U2FsdGVkX1/BQx/jKjZX1N6NB0yO9LHPuGTfdE1L1pYOxZKJRCwZzsaKSs3069ep+sOxP80yFOq7Jfp25Jda/SmauCLQRnMk98npUt5WVIKRVXHodBDYcaQesbPRGJ9+EVlM397qXd1qELwyR79+klarsutMwT8bv7BNaZAk/lsiuswEZPoQJqsZYmUrSFLAq2oYkGuT4tvlqFiNZrDsIBIBI4oTqOdipiKu8t6eFfEhcLCxaI3DbPogKKTUlIp5BWzmg8UxYhqGi/TmZEurViysCJYxDaiTy0RlhQkV7RokKqNXs0bU/NEBV0KRl99M7+J0ivfxzb63kBT96YKGV2f8KPgyH2sjMfJv2UcLpiJ57cwzTeRxNPCVRdPOc9xLKNZKzY0fbY8AWDkhniA2bUNTSFy7quYbCXIhQ+k9wh6/2YUwXn/PsXFMcBa7jsgx5mktfDX/7IJycXN8UgOnEBThOqw+dcyOt+65mtp/6JfgMdUOVXy8J4d7i8rrSEf4M4iVBOe3x0IGJ/vClhfZsU6jBqYDx8dSTy3VM6b7KclyYkEglytq/HUknRGO/ydmxDF/PfzPcqUqqrTWUxoOCOo/6YvPCGbvlP/kenGEVScxE3QGFex7m60vu1fHBH5jxaKUsmvCsW0XwP8477DcIZFM7BtzdE8u4rVHX2c3V+ZYsQO9TezGU8oyDfvy8yhI7vOC8jTT8Jvmbl1D1puL08dInGttdCnRBFu18UlsH56kwZ8wVR30XacHn0Ptu46AUo/g+r6jK/S5OvL3nVr47DAQA8KU9ZJGVSiwQNhkbIbry5VyeP13aSJGjevQC+qGXrfC2JBuOFzPghCV0W3lC1i5nfwXKmk1JRkl4OHKerJBWR5jZXNK7GeLUiXA8Ruuof+CUr+St64zjzECBsrAo7PSEslgqx65DARLcsJlq1PEXruy8fiaUbquNY7DHcSRS+/tUE+m9e8qoDNE7Rj
+ yRxQZZO5
+ DNEWKbQYY1k8C9mRc08aiLNQfPZ5t2Kx3eE+l4zDcmJmGBiPzQOyte7NFLWTYH0OtypzlSn2m7vL/ZjpYDxJyzyAU766EJDdw6AlpKJSMOfhCXGIOcsMngd9DVxfnfcxmU/TyxjfwXXEDJxlrW4XRqly+8/3rdzHS5kbBFQQV+WMjiVLxpmzAEM4pfPrRxUeQpcFsXeDHrX+zRzu4YgW7DgP068D3gEZICEZVrmmjSopCn+ukD2Xs1jVWQ2nTvMpg6XzbuJi7MVAOCJboyt4LPQF9DkX+rO49b2bKPK55qhVqZ1b89eNgj9hkYQLcuuETub7VMGAZhg2P980p1YMp5NE+VSozgzwK23BTctM2h696cJhAt65wd0fg9ETzALaFcv5AWGpQ6d0Eh8XC08VGEnMr2OUO04+BXSB6wXPudA4qpPDGxLbEtA0FJswucoXykQ3gSztrnR5pS9H9cQP3CEQ/+/fpUSnhP1sUQADSrTEiyVn0xVAxNK3xemyLneaJx0eS/QJ536y00LVL/lvx5olLJp4e+9s6DRsa6Wy22hZi5TF8+9b6YEWTDVYrjcWygBMFzZwYw91IosHS8HnCC5yKKPCVJRTjXRIVlmJK1K5UnM87u9TVoCxZTHs3B8XjkN9sXEFSMEExPwZi1r4MR2PojMEncqTqRUrlm3t0uOPyb7VmwS2JlFHhgHK6LFSpq7WRo4/nJ6pf6zhseof/QhcUb6nMRMqOmhKAWb7pwyl9t5hyDQ+ACi3j+XCMI+xF4TreWxN38Wyto1uvmC/+Laf+zwVy0rTJnPv0DHg7w/wOn5zP1F4K6mREwOaYOcGv1qMbPdqANBda6SA2O5ZThCKgQEecY0a5mP7Ygz7+wUDaICAc4ja6HGlvh1fn/rUpefWSaaFpPo3KcX0xEh+QL90ONy66AFtZdHq+C07ObZneke8=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -105,161 +133,72 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] mm: passing FAULT_FLAG_* as error_code breaks page_fault
-  tracepoint ABI
-- [High] mm: mm_account_fault() drops kernel/non-VMA/failed faults and
-  delays tracing
-- [Medium] mm: post-fault tracepoint races with RT/PI-boost state in RV
-  monitor
-- [Low] mm: mm_account_fault() skips page_fault tracepoints when regs is
-  NULL
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] mm: TOCTOU race in alloc_contig_frozen_range_noprof()
+  N_MEMORY_PRIVATE check
 --
 
-commit 514f04491b8f742211d7c0edc83e62afeda6dc14
-Author: Nam Cao <namcao@linutronix.de>
+commit 6244c818c4c023c649e405e51d36f507aa9d800f
+Author: Gregory Price (Meta) <gourry@gourry.net>
 
-mm: Generalize page fault trace points
+mm/page_alloc: refuse contiguous allocation from private memory
 
-This commit removes the page_fault_user and page_fault_kernel tracepoint
-calls from the x86 and RISC-V page fault handlers and moves them into
-mm_account_fault(), passing the generic fault flags as error_code.
+This commit rejects contiguous range allocations on N_MEMORY_PRIVATE nodes
+with -EPERM in alloc_contig_frozen_range_noprof() and documents the error.
 
-Link: https://lore.kernel.org/lkml/20251013035532.1793181-1-balbirs@nvidia.=
-com/
-Link: https://lore.kernel.org/lkml/20260902115216.49158-1-jbouron@amazon.co=
-m/
-
-[ ... ]
-
-> diff --git a/arch/x86/mm/fault.c b/arch/x86/mm/fault.c
-> index 6e769477bf4db..a6cda486ee153 100644
-> --- a/arch/x86/mm/fault.c
-> +++ b/arch/x86/mm/fault.c
+> diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+> index b7ab5bb7591d0..c6dea4756ac60 100644
+> --- a/mm/page_alloc.c
+> +++ b/mm/page_alloc.c
 
 [ ... ]
 
-> @@ -1454,22 +1451,10 @@ void do_user_addr_fault(struct pt_regs *regs,
->  }
->  NOKPROBE_SYMBOL(do_user_addr_fault);
+> @@ -7410,6 +7411,9 @@ int alloc_contig_frozen_range_noprof(unsigned long =
+start, unsigned long end,
+>  	if (WARN_ON_ONCE((gfp_mask & __GFP_COMP) && order > MAX_FOLIO_ORDER))
+>  		return -EINVAL;
 > =20
-> -static __always_inline void
-> -trace_page_fault_entries(struct pt_regs *regs, unsigned long error_code,
-> -			 unsigned long address)
-> -{
-> -	if (user_mode(regs))
-> -		trace_page_fault_user(address, regs, error_code);
-> -	else
-> -		trace_page_fault_kernel(address, regs, error_code);
-> -}
-> -
->  static __always_inline void
->  handle_page_fault(struct pt_regs *regs, unsigned long error_code,
->  			      unsigned long address)
->  {
-> -	trace_page_fault_entries(regs, error_code, address);
-> -
->  	if (unlikely(kmmio_fault(regs, address)))
->  		return;
-
-[Severity: High]
-Does moving these tracepoints into mm_account_fault() drop kernel-space
-page faults and delay tracepoint emission until fault completion?
-
-handle_mm_fault() only runs for user-space VMAs in current->mm.  On x86,
-kmmio_fault() and do_kern_addr_fault() (including vmalloc_fault(),
-spurious_kernel_fault(), and kfence_handle_page_fault()) never reach
-mm_account_fault(), and RISC-V vmalloc_fault() is similarly skipped.
-
-As a result, page_fault_kernel no longer traces kernel-space faults,
-only successful kernel uaccess to user VMAs.  Valid x86-64
-emulate_vsyscall_pf() user faults, atomic-context faults, VM_FAULT_ERROR
-returns, and signal-aborted VM_FAULT_RETRY faults are also dropped.
-
-Because mm_account_fault() runs at handle_mm_fault() exit, nested events
-caused by resolving the fault (allocation, I/O, sched_switch) are
-recorded before the fault event itself.  This also leaves blind spots in
-the RV rtapp/pagefault monitor and lets blocking faults sleep first.
-
-> diff --git a/mm/memory.c b/mm/memory.c
-> index cf3030eeb3f78..ac1c5165220d5 100644
-> --- a/mm/memory.c
-> +++ b/mm/memory.c
-
-[ ... ]
-
-> @@ -6914,6 +6918,11 @@ static inline void mm_account_fault(struct mm_stru=
-ct *mm, struct pt_regs *regs,
->  	if (!regs)
->  		return;
-
-[Severity: Low]
-Will this early return leave both tracepoints permanently silent on
-architectures that pass NULL for regs?
-
-UML's only handle_mm_fault() caller in arch/um/kernel/trap-mmu.c
-unconditionally passes NULL, so UML exposes page_fault_user and
-page_fault_kernel in tracefs without ever emitting events.  Sparc32's
-force_user_fault() in arch/sparc/mm/fault_32.c also passes NULL.
-
-The comments in mm_account_fault() still state that a NULL regs only
-skips perf event updates.  RV_MON_PAGEFAULT in
-kernel/trace/rv/monitors/pagefault/Kconfig also remains restricted to
-X86 || RISCV.
-
-> =20
-> +	if (user_mode(regs))
-> +		trace_page_fault_user(address, regs, flags);
-> +	else
-> +		trace_page_fault_kernel(address, regs, flags);
-
-[Severity: High]
-Isn't passing FAULT_FLAG_* as error_code a user-visible ABI break for
-exceptions:page_fault_user and exceptions:page_fault_kernel?
-
-Previously, error_code held the hardware fault code (X86_PF_* on x86
-since d34603b07c42 ("x86, trace: Add page fault tracepoints") and scause
-on RISC-V since a37c71ca412d ("riscv: mm: Add page fault trace points")),
-printed as raw hex in include/trace/events/exceptions.h.
-
-Passing internal enum fault_flag bits makes existing perf, trace-cmd,
-and eBPF consumers silently misdecode every fault (on x86, bit 0 changes
-from X86_PF_PROT to FAULT_FLAG_WRITE and bit 1 from X86_PF_WRITE to
-FAULT_FLAG_MKWRITE).
-
-enum fault_flag also exposes non-UAPI locking and retry state such as
-FAULT_FLAG_VMA_LOCK while losing hardware details like X86_PF_PROT,
-X86_PF_RSVD, X86_PF_PK, and X86_PF_SHSTK.
-
-Keeping the existing exceptions:page_fault_* tracepoints in architecture
-fault handlers, or adding new generic MM tracepoints with decoded flags,
-would preserve backwards compatibility.
+> +	if (node_state(zone_to_nid(cc.zone), N_MEMORY_PRIVATE))
+> +		return -EPERM;
+> +
+>  	gfp_mask =3D current_gfp_context(gfp_mask);
+>  	if (__alloc_contig_verify_gfp_mask(gfp_mask, (gfp_t *)&cc.gfp_mask))
+>  		return -EINVAL;
 
 [Severity: Medium]
-Can emitting these tracepoints after handle_mm_fault() sleeps race with
-task priority changes in the RV pagefault monitor?
+Can this N_MEMORY_PRIVATE check race with a concurrent hotplug retype of the
+node to private memory before start_isolate_page_range() runs?
 
-CPU0 (non-RT task)                CPU1
-handle_mm_fault()
-  __handle_mm_fault()
-    /* sleeps on I/O or lock */
-                                  sched_setscheduler(task, SCHED_FIFO)
-                                    /* task->prio becomes RT */
-  mm_account_fault()
-    trace_page_fault_user()
-      ltl_atoms_fetch()
-        rt_or_dl_task(current)    <-- sees RT, flags false violation
+The check runs without mem_hotplug_lock, zone->lock, or pageblock isolation,
+so a caller such as alloc_contig_frozen_pages_noprof() can pass it while the
+node is still common and then resume after the node is re-onlined as privat=
+e:
 
-kernel/trace/rv/monitors/pagefault/pagefault.c:ltl_atoms_fetch() checks
-rt_or_dl_task(task) (dynamic task->prio, including PI-boost state) in
-the tracepoint callback.  Promoting a sleeping non-RT task triggers a
-false-positive violation and any configured RV reactor.
+CPU0                                 CPU1
+alloc_contig_frozen_pages_noprof()
+  alloc_contig_frozen_range_noprof()
+    node_state(..., N_MEMORY_PRIVATE)
+      -> false
+                                     offline_pages()
+                                     ... (re-add as private)
+                                     online_pages()
+                                       node_set_memory_state(...)
+                                       undo_isolate_page_range()
+    start_isolate_page_range()       <-- isolates private-node range
+    isolate_freepages_range()        <-- allocates private pages
 
-Conversely, if a PI-boosted task loses its boost while sleeping in
-handle_mm_fault(), the monitor misses the violation.
+Neither start_isolate_page_range() nor set_migratetype_isolate() checks
+N_MEMORY_PRIVATE, and alloc_contig_frozen_pages_noprof() returns the pages
+without rechecking check_retry_zonelist().  This runs reclaim on the private
+node and hands private pages to common callers such as gigantic hugetlb.
+
+Re-checking node_state(zone_to_nid(cc.zone), N_MEMORY_PRIVATE) right after
+start_isolate_page_range() succeeds and jumping to done with -EPERM would
+close this window without taking mem_hotplug_lock, since isolation acquires
+zone->lock (pairing with undo_isolate_page_range()) and blocks offlining.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796911662.gi=
-t.namcao@linutronix.de?part=3D4
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-private-nu=
+ma-nodes-v7-0-1be29f58c80f@gourry.net?part=3D39
 
