@@ -1,106 +1,125 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 47FEE606A32D
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 09:28:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3DF2E606A31A
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 09:40:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pjY5gekX
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FHHrTAgg
 Received: by kanga.kvack.org (Postfix)
-	id B99BB6B05F8; Fri, 11 Dec 2026 04:28:41 -0500 (EST)
+	id 34FDA6B06A2; Fri, 11 Dec 2026 04:40:44 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B4A296B069F; Fri, 11 Dec 2026 04:28:41 -0500 (EST)
+	id 2DA126B06A3; Fri, 11 Dec 2026 04:40:44 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id A5FE86B06A1; Fri, 11 Dec 2026 04:28:41 -0500 (EST)
+	id 1A2346B06A4; Fri, 11 Dec 2026 04:40:44 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 853F66B05F8
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 04:28:41 -0500 (EST)
-Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id E7B4A40977
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 09:28:40 +0000 (UTC)
-X-FDA: 85531177200.21.2A9F3F5
-Received: from mta0.migadu.com (out-50.mta0.migadu.com [91.218.175.50])
-	by imf23.hostedemail.com (Postfix) with ESMTP id C9A9C140006
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 09:28:38 +0000 (UTC)
-Authentication-Results: imf23.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=pjY5gekX;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf23.hostedemail.com: domain of ridong.chen@linux.dev designates 91.218.175.50 as permitted sender) smtp.mailfrom=ridong.chen@linux.dev
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id E17416B06A2
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 04:40:43 -0500 (EST)
+Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 817DE809BB
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 09:40:43 +0000 (UTC)
+X-FDA: 85531207566.24.BA1B80F
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf16.hostedemail.com (Postfix) with ESMTP id E495E18000F
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 09:40:41 +0000 (UTC)
+Authentication-Results: imf16.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FHHrTAgg;
+	spf=pass (imf16.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796981319;
-	b=IE+H1XZwkWOc/xAevlQanFMeRGNEOtyzyaL+RmOM2eVlxiCyh4h1giaGU29OclizOIw5uG
-	AFBwfzFIsT/nIvP1JgOJMG2/8gOtpJ4BzISFhZV3Qo5aIKS/CGPd3uQrfHuibNtmzc+Sxw
-	cNi94tlvZ6bM6gFROIIQ+8thiHHKeeI=
+	t=1796982042;
+	b=EgFcrdz4hf6lhZu0RZKGaZQK0e2J6lj9t853im+0YM0jt7EHIsYnBF3x6GGYSfOEHwBmza
+	Tg1HDqo0CumhPaiYMYYO7dHfm0FYkRjLErHlaFx/R/jgyz2BoR1BxOe3lhAjtyJ9njSC2O
+	YelsXBSbQAUTdM2HcrqTrXFGZhV30X8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796981319;
+	s=arc-20220608; t=1796982042;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=D12wOb3NlCoZutL9lPt46FyKeEu6TwWZd1/nKM+QUk8=;
-	b=GQGzWmK/GgsT3OYoEyWQJHk75NJw9EAqbSkyA0hG25KBU0A0OHal4ulvuR83UyD9RaxIzL
-	IU6RVtfq0ckBncgzu/XgkrNLubDOV5ch6hZwBDra60ukSZD2UA0HIBdTqGmzufY0DtzQ2g
-	mwUJ9OzF1PcUB5y/4TGpghwgivFWKGE=
+	bh=Ox0TB+M3U94OGXVkeGi1K0HxSz5h+728Wz/jdeHP/Ig=;
+	b=wQFqG6pNzq9XsfOdSYNfywX7cJezDbN5LkxzRpx8JTeP6dBCl28dGPHNjcc0xVjjc6lRMF
+	BovAsUGSI4BkADtjzUl4RkX58V7e00ZKbhA1TTxJQD2G/OmB3mYmb5VOD2TOG4YSm6TuAg
+	waC4PCxRhHiYtEj6jHmiLvBtaqXUaM8=
 ARC-Authentication-Results: i=1;
-	imf23.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=pjY5gekX;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf23.hostedemail.com: domain of ridong.chen@linux.dev designates 91.218.175.50 as permitted sender) smtp.mailfrom=ridong.chen@linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=hFk2aLj9Hu6MO6sKgFeWhNuqsLfXAIOpfeGpD4RxAMc=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796981317; v=1; x=1797586117;
- b=pjY5gekXOIHPKO8VP3YZ6/55ZBQrRNi32/mYa+JUT4et3re4TjgaOV8z6VTiagkmVbj7QxO1
- RZNU1T6GkvkG7WPMMbv+byuQ1kHjou211q8pAlms28+Bpdl1yLQTGpy9HED4L2HnCJf3PAWbcRq
- jmPofddizcjlA2ibjsJnWsBY=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 68036b9430307d9e;
-	Fri, 11 Dec 2026 09:28:36 +0000
-X-Mizu-Trace-ID: 68036b9430307d9e
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <1ff6f4f1-3fbb-48be-a319-c013416cb572@linux.dev>
-Date: Fri, 11 Dec 2026 17:28:26 +0800
+	imf16.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FHHrTAgg;
+	spf=pass (imf16.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 6563262774;
+	Fri, 11 Dec 2026 09:40:41 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2E621F0093B;
+	Fri, 11 Dec 2026 09:40:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796982041;
+	bh=Ox0TB+M3U94OGXVkeGi1K0HxSz5h+728Wz/jdeHP/Ig=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=FHHrTAgg3jsWyirf3ufMI3dodKEXBOjrYutAP+/pTTE36DpnTn0pmGXjhIFmR+Cnv
+	 aKTUZqe7Ct3EWuTyDuDNmXYwIkggbYFoY/cBPqxnuUzjl5IPBGxhYDugcCO5h3HUBt
+	 NlAX5g2Sg+Tzl27W1abMQuBKiTtYn96OhVEGNIGO+FrhE4DxOEc6I9QqZpvUBT0zme
+	 Z8kk7MdzcTtjHJSUnfchyph3n6/b9ru8SXT+6S28lRJJw/mG2/1Ay7CR1zEJRm52a8
+	 1U5HgWz0yeTojQ98rCKFXpvErm7DZ86Rgoc07g35aIm50fvv5wIxKpm64t42TEbKrK
+	 azIN7Ia0mazuQ==
+Date: Fri, 11 Dec 2026 09:40:23 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Borislav Petkov <bp@alien8.de>
+Cc: "David Hildenbrand (Arm)" <david@kernel.org>, 
+	Chris Down <chris@chrisdown.name>, Steven Rostedt <rostedt@goodmis.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, "Liam R. Howlett" <liam@infradead.org>, 
+	Jeff Xu <jeffxu@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
+	Jann Horn <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>, 
+	Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>, Andrey Vagin <avagin@gmail.com>, 
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>, Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
+	Masami Hiramatsu <mhiramat@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
+	Jiri Olsa <jolsa@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
+	Ingo Molnar <mingo@redhat.com>, Dave Hansen <dave.hansen@linux.intel.com>, 
+	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>, 
+	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, Huacai Chen <chenhuacai@kernel.org>, 
+	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>, 
+	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Alexandre Ghiti <alex@ghiti.fr>, Heiko Carstens <hca@linux.ibm.com>, 
+	Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, 
+	Christian Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, 
+	Vincenzo Frascino <vincenzo.frascino@arm.com>, Paul Moore <paul@paul-moore.com>, 
+	James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org, 
+	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org, 
+	linux-security-module@vger.kernel.org, linux-trace-kernel@vger.kernel.org, x86@kernel.org, 
+	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev, linux-riscv@lists.infradead.org, 
+	linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org, kernel-team@meta.com, 
+	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
+Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
+ boot
+Message-ID: <axu-35HvSjG3AN4u@gremlin>
+References: <cover.1796862702.git.chris@chrisdown.name>
+ <20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
+ <20261209203133.6942f991@robin>
+ <axoVBuk0ugHqkcgv@chrisdown.name>
+ <20261210030614.GHaxoXJoH2ETOekCxf@fat_crate.local>
+ <a54444b6-e156-4ff4-947e-3eadd78dffe6@kernel.org>
+ <axqUSAgGO8BFUKu3@gremlin>
+ <20261210180105.GAaxro4WjJ4CpZ7U30@fat_crate.local>
+ <axrr8RUUPC7VEBL6@gremlin>
+ <20261210201028.GBaxsHNNvTzeM9EWoP@fat_crate.local>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm/memcontrol: migrate lru_gen mm for every task in the
- taskset
-To: Andrew Morton <akpm@linux-foundation.org>,
- Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>,
- Roman Gushchin <roman.gushchin@linux.dev>,
- Shakeel Butt <shakeel.butt@linux.dev>, Tejun Heo <tj@kernel.org>,
- =?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>
-Cc: Muchun Song <muchun.song@linux.dev>, Kairui Song <kasong@tencent.com>,
- Qi Zheng <qi.zheng@linux.dev>, Barry Song <baohua@kernel.org>,
- Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>,
- Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>,
- Baolin Wang <baolin.wang@linux.alibaba.com>, Yu Zhao <yuzhao@google.com>,
- Miguel Ojeda <ojeda@kernel.org>, Nathan Chancellor <nathan@kernel.org>,
- Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling
- <morbo@google.com>, Justin Stitt <justinstitt@google.com>,
- Steven Barrett <steven@liquorix.net>, Suleiman Souhlal
- <suleiman@google.com>, "Jan Alexander Steffens (heftig)"
- <heftig@archlinux.org>, Brian Geffon <bgeffon@google.com>,
- linux-mm@kvack.org, cgroups@vger.kernel.org, llvm@lists.linux.dev,
- linux-kernel@vger.kernel.org, Ridong Chen <chenridong@xiaomi.com>
-References: <20261211071357.3145640-1-ridong.chen@linux.dev>
-From: Ridong Chen <ridong.chen@linux.dev>
-In-Reply-To: <20261211071357.3145640-1-ridong.chen@linux.dev>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Queue-Id: C9A9C140006
-X-Stat-Signature: ikmhstci5r7pmuc4fd1ido57m8zhmq1e
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210201028.GBaxsHNNvTzeM9EWoP@fat_crate.local>
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: E495E18000F
 X-Rspam-User:
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1796981318-752423
-X-HE-Meta: U2FsdGVkX18kBFIfuoy6Ry+cO+14x9ikheYthu7VAIRLTe9LAbLHr+bpXELMHc4geha7dK50ZXjWE8nz3ixO1xFneumzcVSLGQ5O8swZDmpcMfM9llC0JuIdoVgwzfTu6Rb2pr/SYREIzsBb1fOiP21B0XGzSbjsY/P4Zt9iChunM5HoFhTVN83I9n7IK0x+jQMN4BZEtzodbEZkmaqB+eb5UCg7NZRt953jsd6kzGnNX/ugE5GnNU/GIoh8N/t5gVTl9Zlzjo+lARz5LmeIR2kexv47gOeqFQ18/mmiCrfaEO9eiZuEOI2HKX0HIjtuugrNgTEmCTGJE0XSDB3rWRPlVBSCfQ4wSPUnshpjjaYgaHTGruBLHdQ434A7J4E8NUQmXjv1b+AVRP46p47XKbEr9Jn4T2B+S4pLEvg635XQyEHkUIEDrB7eCfF3VFnBKf0qRRhYNunKZygz8j6y5HNi+o5S3o2JhXKCljshiGbgXvVh2Y/kE1TBSFHC/iBeX52NdW7hqbsCuZhY1iUWQzJNAXrlCXhGkeF6uELRijRCfQFW582dhC+nS0UCalapcQZ9L+H0GigPX3Nm5Nj2QN6hiIVuTSa9Epe0jnG6aamUvnndPnxEWsmOOLodTMNveKnT9uVd8VnIIjyGBM5wJnPY8x/29X3PBoprppsR25+Fwj4f/ZqtWPzza5k8EGeAzpv/tYNgpXuFxhinEPNHK8ZthrvqivtdH3iHxl72NhqQQTsjhxZflrc5cd2brJHjYjGUwt5XKG1dMI5qgQhigh0Yczppi28oaBZKmfbGHxdUcOi3tGPYZJbnr2pqva28sGX/+wT8fSfmQEWyAJcYz5wMHt0doXui3i2YAtS29sTxguBuX2ezQ72UomXyr3vpN+Ax37w1oSrArVisxaKFWExmgeJgmlkrUFK6FpISGivNNTaf8oe5WgMiLaJNU+hmxnbM6A3xEJUzl14EzRN
- 3rlToPme
- vkZYe5K4S9pzQIb7qatM1p3fN18n3wepxt22i3mjSlPY14hMdF679ZY+zOhEbPv9hg4UgedRaZLvpNssWUXhdEnIidzStNYXtmSuO394zFpEwdCIA2kLt2FFaTjiGic3w6MNPEPzGHKDVBvKC+DKvhBV54BgJ3o+45uzi0y7XUvwclVUR2Ijc3oKD1SbXDaypIZ36cGbYgzgaufjF/Iktg/0bpW5YAaG2EFXV2+d5IISHWW1N9AA7eUK225f0slQd600TRm0gLSf+eX3rolazCaMBRqHMgp57g3RwMDClGYyxKInpxcxfXptIMKKLKZ/kYVXcvQlmNIzV/dp3Eoq1/YsrDxv7A+MS5phlY4/iWMgQ1OFdQGsi+4as+6BZpohF4mPiJsiZYOxfpuSi4lfj4LM0f90jUHplsslxzsfQVrva7VOkI2v2BS5jslsKeV8ST2j0djSA1xuh/arIikqXW7U1GTkbkHvPlbGNEg17jiB2IGE6+ASrtcHySqt0nfFB7NDoZM72ANM/RzmRufiX5ImKxkB2nhycm4fl99pqsWM9TJ9cWOuuVbtn6/W3/xY92V9ZM05WoghkzRw2QnZxkzgylzXTpNwKqEw2
+X-Stat-Signature: 9oujmqp4jgukza4ag1ft14uz8pgqhfge
+X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1796982041-688210
+X-HE-Meta: U2FsdGVkX19DgYqcO9TGFtzB6KG0D+rsgjGoj+8ctDCoxMz42O4KkCRC19bXoAQHgc4EFxzcPGD4I7oFRq07l1dyTATZDu0a2uhXSnwSNJstOsIUTCpsV/p6DYRun6bMR2pOXIelnNU05ZtpO8ikEvWgtG85RoJ0g210ot9pJ+UR9G6C1zP600f16w553HN1pbq4gfOsOGXV7ZtgJ1shf4hZWcM6PvVOT82VIvnpm0IRe296ss6B7bobQyLe/kVXYuCRkj4u2IKyjsAmXheUUlzBNQuGj+S/ebnI+90Ysue7s4aWaP+Xwk0uDVdWCeeY3N9pFY8V/pxtBktf+RwzwDKlRxY46lseC95UiFc/uacXZ8NUFXnijPeEKjy4jkGziKirusNDLtlx3E1sUA1marGYn50/aGYQfeaBUg1efNprSB93zje8gcGxUvj8/TXG04BJTzSo+Dkx2TRrOaAd7Hf51ucmIkZv7bMCe/IdMFvzarnXAG0PvdnTbLIZrh3y/2OqpRHtwspblbs3aBqefU+//WJMcWwW5zpcaByZgTzEYEkx6ifBl3Q5EvhWvpkK8wH3bMOqY/i3zEFMtKEUAq0xQjuLFrwEL6NVtVjHSP/iYI6+kfKfTI0pH5HUeDTw3XO51vCMVH7hGpmUTZniuqJSAqNZHMWjWpRkjuvyAw65tb9NfOMjioI3huvdhTeNExLiyCqZeAZK9Y5MZ+a045hkpRHVz8xnr7A8H8+NlVkpo3+u06fpmUDV4TFT5SZ7QRpVeD8RWR6FQzssQQ7yzS43dKAn9ctIQ5o1VUcGERjd3eqppOXDAhS4tJM90VMA42riGWxKaRXmeRswKe9C+r49tfcZ3nIUB3u9AXQ7M3VuS2vXrz5sI+uvg9nkbAQvb9h+HgKaB13dT5Sv9pNsJ+cUxzuFjKBfgnEYHtQIhXRDI8brC+ixApbVMaw48wpOs/5g+7/PbbNn8EztWqV
+ WRpzlsZ8
+ kwFrFSzGmuTl68oOrOt+4necLgQxVDQPuB95jttD6RDLxn2DYIRTnsqbGCU/TciFdS9zdoVUmfUxW/+APd3eGybj8TcK97B4Rz7RjklLpOgmIcYbOy+gfMBs+EGL0ZUId2oqZfXlRzlraUiM/cknre8PrpRYBffSiPu8o14L1BNtH6GpYw4d6/wzra421kqsIo6nWS2VPPl0MPo47xfvOIpTwjAc2eLCYG4DgUT4gwfh5y/hQR2tIxAtwu91xMTtLDHiT/RusP1S5b8xbDxFpn89r297kBCplwHNLfaiHKniayDFP6EP3GxfKGIoig08b0aTbUgHy1CdBnwtGw6HtaAbGq7iymx0BYF4/cDr9rVyYjVjjPRD8hh0N5ynVE7tpEYUBqEjypJb4HBFcwDnxwyrnpccupJK5RUDGBDOlQs8uIMYqwmryTejvyTKSl4TUuahcUuaWztzr1wJkWMZhfn4sxtlrhqEPNoF8
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -109,59 +128,48 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Thu, Dec 10, 2026 at 12:10:28PM -0800, Borislav Petkov wrote:
+> On Thu, Dec 10, 2026 at 06:15:55PM +0000, Lorenzo Stoakes (ARM) wrote:
+> > I agree with you wholeheartedly, as somebody who does
+> > disproportionately-more-review-than-most in mm, and who has been burned badly by
+> > the AI slop wave, I'd like to see more of a balance.
+>
+> Agreed 100%.
+>
+> > But sloppers in general are not going to do that. They're not going to do
+> > anything you want. They just need to be ignored, long-term, it's the only
+> > solution.
+>
+> Yap, doing it already. IDGF if someone is pinging. People need to understand
+> that this cannot work this way.
+>
+> > 'Write-only' developers need to step up though, especially now.
+>
+> Absolutely.
+>
+> > I already dropped my reviewerships because I simply don't have the bandwidth for
+> > this any more,
+>
+> Yes, otherwise burnout. And no money or fame in the world is worth a burnout.
 
+Yup :) I have stepped over this line too many times... not worth it :)
 
-On 12/11/2026 3:13 PM, Ridong Chen wrote:
-> From: Ridong Chen<chenridong@xiaomi.com>
-> 
-> mem_cgroup_lru_gen_attach() only looks at the first thread group leader
-> in the taskset and moves its mm to the destination memcg's lru_gen
-> mm_list.  This assumes a taskset contains a single process, which holds
-> for writes to cgroup.procs but not for writes to cgroup.subtree_control
-> on cgroup v2: cgroup_update_dfl_csses() migrates every process in the
-> subtree with a single taskset.
-> 
-> The other mms stay on the old memcg's mm_list, and mm->lru_gen.memcg
-> keeps holding a css reference to it:
-> 
->   - "echo -memory > cgroup.subtree_control" offlines the child memcgs,
->     but all of them except the one of the first leader remain dying
->     until their processes exit.
-> 
->   - "echo +memory > cgroup.subtree_control" leaves the new child memcgs
->     with empty mm_lists, so their aging never walks the page tables of
->     the processes they own.
-> 
-> Reproduce with 8 children of a cgroup, each running one sleeping
-> process:
-> 
->    # echo -memory > p/cgroup.subtree_control
->    # grep dying_subsys_memory p/cgroup.stat
->    nr_dying_subsys_memory 7
-> 
-> and after "echo +memory", aging through debugfs lru_gen walks page
-> tables for only one of the 8 new children.
-> 
-> The mm owner is not necessarily the thread group leader either, e.g.
-> after the leader exits mm_update_next_owner() hands the mm to another
-> thread.  Visit all tasks in the taskset and let the mm owner migrate the
-> mm, so the check against mm->owner keeps each mm migrated once.
-> 
-> This was the only user of cgroup_taskset_for_each_leader(), remove it.
-> 
-> Fixes: bd74fdaea146 ("mm: multi-gen LRU: support page table walks")
-> Signed-off-by: Ridong Chen<chenridong@xiaomi.com>
+>
+> > I know many people who've stepped back from review who used to it
+> > more, it's really a time that people need to step up.
+> >
+> > The silently relying on the 'usual suspects' to do the work thanklessly is just
+> > not working any more.
+>
+> The networking people are doing something like a scoring system: whoever does
+> review, gets her patches reviewed first. I really like that approach. I am
+> trying it in a poorman's way, on a piece of paper.
 
-Hi all,
+Yeah it's definitely interesting, but I fear such a system could be gamed or
+somehow create perverse outcomes/discourage fixes/etc.
 
-Sorry, this duplicates a patch Aveline Noir sent earlier for the same
-issue, which I didn't notice:
-https://lore.kernel.org/linux-mm/20261112-mglru-memcg-attach-fix-20261112-v1-1-4c3c707ba922@gmail.com/
+But broadly the idea of a balance obviously is something I agree with!
 
-Please review that one instead.
-
--- 
-Best regards
-Ridong
-
+--
+Cheers, Lorenzo
 
