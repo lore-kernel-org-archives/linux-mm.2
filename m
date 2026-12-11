@@ -1,92 +1,105 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 91EAE606A31A
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 16:41:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 537E5606A31A
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 16:42:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T6xtq7wQ
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=CqZ5zYPx
 Received: by kanga.kvack.org (Postfix)
-	id 970AB6B0627; Fri, 11 Dec 2026 11:41:22 -0500 (EST)
+	id 469B36B0629; Fri, 11 Dec 2026 11:42:13 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 8FB756B0629; Fri, 11 Dec 2026 11:41:22 -0500 (EST)
+	id 41A786B062B; Fri, 11 Dec 2026 11:42:13 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 7EC006B062A; Fri, 11 Dec 2026 11:41:22 -0500 (EST)
+	id 30A066B062C; Fri, 11 Dec 2026 11:42:13 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 00CFC6B0627
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 11:41:21 -0500 (EST)
-Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 55A02A0B32
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 16:41:21 +0000 (UTC)
-X-FDA: 85532267562.13.E85816A
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf28.hostedemail.com (Postfix) with ESMTP id A9E53C0005
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 16:41:19 +0000 (UTC)
-Authentication-Results: imf28.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=T6xtq7wQ;
-	spf=pass (imf28.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 059106B0629
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 11:42:12 -0500 (EST)
+Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 32F27C0A92
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 16:42:12 +0000 (UTC)
+X-FDA: 85532269704.08.0F45037
+Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
+	by imf07.hostedemail.com (Postfix) with ESMTP id F133340014
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 16:42:09 +0000 (UTC)
+Authentication-Results: imf07.hostedemail.com;
+	dkim=pass header.d=infradead.org header.s=desiato.20200630 header.b=CqZ5zYPx;
+	spf=pass (imf07.hostedemail.com: domain of peterz@infradead.org designates 90.155.92.199 as permitted sender) smtp.mailfrom=peterz@infradead.org;
+	dmarc=pass (policy=none) header.from=infradead.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797007279;
-	b=iTJYjAn36cB1UQZ//y7qtPLXiZ/u/i7qq0chqZ28gOKGKrgaghgb/Gd7a4giUNKJlm8RQv
-	NtriM39g3KJzECUQm5SslTIECIa90O+t7Yy/XKfimchAJOjiLOZMfHhg+OY2BCKxwvt5hp
-	gt5PL5t0K9Bx9qlJqEBZ8X5LkfUkD9c=
+	t=1797007330;
+	b=kbNj79qNSWIWoiS0fha9PI7mQdjxNDAQ1hedoKBT2Dk/UZZGQco9qgU2wBrqSkgOEjbIuT
+	V6kjWnVU5/duC/KnxPgIiSZr4pGL8hd8ha1tWHLqOjHvZ9K0QzAfWlLgr4P5HaAglTKP6S
+	XwgmmJ3YNXSAyAFV/uIKfCso0WeBOok=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797007279;
+	s=arc-20220608; t=1797007330;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=EOCBcWxabeehQRRenGzDp5/TiN50gWlnWiBfvLDBifU=;
-	b=SF/tXJJTqHzHruJzS1qTsnP9GL9MKrgH1hpkZ356RwoMPj5gCmK71KGaOyRFTaOl7wJ1Qy
-	ZyIqM0k9ntSfN0B5upjF/QYDE1XMB/giTevCVqcGW9w1RZb0EGlbEzegvCuk8mMBKNmGTe
-	acTHdMT0baB6NJJ6+AXnF8biewrnR70=
+	bh=kI+PPrfxC4iC2ghQ4FNGBEx3Cj8IY2o8qh2hp61xjBM=;
+	b=ICIWdKn3Raek4EJFSJEceKdrvE3SiopInFXmpzfOGP+wElHKpmOKe1i210PVEWwHEeXR2O
+	w5OVqsO0u3P4jzqMaNySexTBewmrQuNMcEqgT1beGunkudfzQlNKq4+FgrdY/xCkVnfpuw
+	RlGCkM15AvrDJCGTgwNru43/IREVe5c=
 ARC-Authentication-Results: i=1;
-	imf28.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=T6xtq7wQ;
-	spf=pass (imf28.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id DF1044166A;
-	Fri, 11 Dec 2026 16:41:18 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7718B1F01562;
-	Fri, 11 Dec 2026 16:41:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797007278;
-	bh=EOCBcWxabeehQRRenGzDp5/TiN50gWlnWiBfvLDBifU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=T6xtq7wQ7eyK4PdOXtD6twx8loMxWAAsT4vx2DiwBa+CXg+9fDQLxu9PkSdtD9vHx
-	 9WEqZbjJ1hIeHnIWN8c4KKpMGBmAcc5TOH8zPXgHVjYG5UlZm1MCuHVHhAHiQe5fj1
-	 /iWOrSayaFSW7UreKkQe0X7wz2cCUhmfGvSYjDsSKjByWczQValGjEQBmALFk2RY4/
-	 XzwZm2lNPBmaQ0hcu0fEXmXnvgh7mByCHIa8DYrwmRm//j/t85t54Y10x8j9hL+o/P
-	 ExJrSUdTYT4eLZTssj4ubC5TqzedBRA8C08yUkI11VPhMK3OeLoWUBox3l9W8m7vqw
-	 0+KWnJSTgBd/Q==
-Date: Fri, 11 Dec 2026 16:41:12 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: "Gregory Price (Meta)" <gourry@gourry.net>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, kernel-team@meta.com, 
-	liam@infradead.org, surenb@google.com, vbabka@kernel.org, shakeel.butt@linux.dev, 
-	pfalcato@suse.de, david@kernel.org, jannh@google.com, akpm@linux-foundation.org
-Subject: Re: [PATCH v3 06/10] mm/madvise: separate huge PMDs from the PTE walk
-Message-ID: <axwm5xVLvhfI0Q4P@gremlin>
-References: <20261210031403.3567263-1-gourry@gourry.net>
- <20261210031403.3567263-7-gourry@gourry.net>
+	imf07.hostedemail.com;
+	dkim=pass header.d=infradead.org header.s=desiato.20200630 header.b=CqZ5zYPx;
+	spf=pass (imf07.hostedemail.com: domain of peterz@infradead.org designates 90.155.92.199 as permitted sender) smtp.mailfrom=peterz@infradead.org;
+	dmarc=pass (policy=none) header.from=infradead.org
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=kI+PPrfxC4iC2ghQ4FNGBEx3Cj8IY2o8qh2hp61xjBM=; b=CqZ5zYPxUrv1li22+GUUsmHxFj
+	t5xPb3cxQAD7PLo28a11XNHXcweAP6OFAGZ0i1rNQyA5HP77jDHWBnsUFHScytFbKkhoEtbbH/xQH
+	jaMWmJwSzGMKNb+HOzxJSFwVw6kZTY3FvbPuup0kcOWJYrbR/hB03V7X0LkmFC7kiJbNo5y7xFe4Y
+	u4o6KCVcgrX2T7ydOKObf7ZNdvmkSxcIB/5lBXir0aVV5/8QLdXg2k3ZBlTT0paO2AU1rQ0zuSMnS
+	O7KorTtlxoZTrd9J8tXqHrssNVLD/wfqj8KaKSkD+l7P5SbwFwMlGUkzSsdQz+bioNSR9r9VAf/iP
+	9OoUCUew==;
+Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
+	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xc3h8-00000002qr6-1bd1;
+	Fri, 11 Dec 2026 16:42:06 +0000
+Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
+	id 231DC300756; Fri, 11 Dec 2026 17:42:05 +0100 (CET)
+Date: Fri, 11 Dec 2026 17:42:05 +0100
+From: Peter Zijlstra <peterz@infradead.org>
+To: Chris Down <chris@chrisdown.name>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	"David Hildenbrand (Arm)" <david@kernel.org>,
+	"Liam R. Howlett (Google)" <liam@infradead.org>,
+	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+	Jani Nikula <jani.nikula@linux.intel.com>,
+	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+	Rodrigo Vivi <rodrigo.vivi@intel.com>,
+	Tvrtko Ursulin <tursulin@ursulin.net>,
+	intel-gfx@lists.freedesktop.org, Juergen Gross <jgross@suse.com>,
+	Stefano Stabellini <sstabellini@kernel.org>,
+	xen-devel@lists.xenproject.org, Christoph Hellwig <hch@lst.de>,
+	kernel-team@meta.com
+Subject: Re: [PATCH] mm/memory: don't let apply_to_page_range() get any more
+ users
+Message-ID: <20261211164205.GH2668804@noisy.programming.kicks-ass.net>
+References: <c15ffec55f0d3bdcfd88230407bf82a605b31834.1796963858.git.chris@chrisdown.name>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261210031403.3567263-7-gourry@gourry.net>
+In-Reply-To: <c15ffec55f0d3bdcfd88230407bf82a605b31834.1796963858.git.chris@chrisdown.name>
+X-Stat-Signature: smas3ohnhwqrfrg7zfn9zdaaqse9pyma
 X-Rspam-User:
-X-Rspamd-Queue-Id: A9E53C0005
-X-Rspamd-Server: rspam03
-X-Stat-Signature: eynncrod5gq9bus61gk3urimqztyudkq
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797007279-579323
-X-HE-Meta: U2FsdGVkX19T3O9OcQRMOwfLtPNIs9PUrBsetNpPHxu8IxzlwdJju5TitENfOjvGhsEm222RliSkUcimEppB35oePNQFn9oYaK4seg7wQhxq2uB4O1WLbEteXD3rwQb5GpYh67R0BhC2c6kVNjvk/TsnjxYYWhuKAsPuKOYJ2tff4tfq34lNG1jd8qMtNwRUDsTLQETYNukMomXDcrCgzFMNmXtpMr97M1hVYSm7G3RVdcO1Goe5m0FpnY4LrRqzpKtnFjDQkJtsrO7XfHoy9++TZvPI8jh+UQDcQEj+m8+wpf7uW80Yy+LlpBt7fbTdSe40zAFQY9Paf4okdE1uXuvcacHqNLJZFU9NogaGbdJ2RqA3toJr9L+cckJLjhZqurAXB+D38c9TkdOFBM1PoR3mwJ1sRGwa3JRB42TeYYLMJ8BwX6JiOGfF1dpJ0vIS3IpSzS1CnESqO/pPHXcpl9s+nXFXdXjbl/QecaB0Ys1mDty7ZwRzHG+H/zoo1BeVp4mQiiWqmhUDxMdV020m7lMxijtaZj3jhN7v7B6rvK2cp5ZPRBlEIJoJ/+aGo1Uu8acQ3OZTLK/N4MNCH8UxP3I0X2UnyQB1bkrtax6VlNH/jOwM5VWtes4Hoo3wUkyn6IJYGaAyRA+VG45phVl7WuY6QuXdgsWhWP1EgNMU7YU3Ute4Nu7cuy8eMQtjX9IqK9IsRlcLtUarto6CCJfFRzHkP/ci5l6XIlDXUwr7XxMpxkyiomLukZbPOMMCWVUA2QFD9vuOh9Ep226wi0qM4zUlGiMaHDmBgGUdzWjX8TSAlXW/tCFUjW9n9TqSypGpdfderP8VLeBc/tk4lfkz4WFfHRTihWrbBzJcif1KvhciRzcOjuOcn7d04qespS3E0uXUqPIg7dX6UQAJQishGFYOb1nXZBdUp9MeljsIaral28XVz8QdcW7A8NNgrsK+iLIcExR70d6S4ke7lUL
- G7OThLo5
- D84HjkYjbyjNG9yfMm+mv1CszYc3EOYH8FWt9c8prc7UJKe6944PxMTMzUfFpvxAM/mtm2zuKXorHimAaAf36ZgiLr4UcI6Y0gg6yeI1hRYmExk05oaZSVa07buE+xit94URXQg7AVpo2iZ0uuAh0Qooh37AiWYHNotcTNIUlFGUWLUuuEeNngHZFidwAtsYEJe/SFwqVysEeYpBJeynCNAtY8NPWhf3QpXLs/UyyssVAvnttacKWc3SQ384rEb5F8gqSOKa8KcNKIaeBcwS8Qt1fgJzMTD6W3FwdNOfZk6opZZBENTdIdpiYPOG8l9iYEMSzs3h6IDshLAndPLHItMV5tTkvaPAkUDOKhUe77K/pJ4U4xnf68uH+b8bCZQD7q/hiEZ0R3YmTkk+jYMQTHaneleZDe8TAerX2YSAdBzwZbovlH+dmLW01EfJMYP0/ZeJVXJ/uMrmJ4Y5Y/wroplyu9pnXrMUNiUWhwkANr2mcHj0aQmSwK8bIm97Wuu8ombQVoQtsTgcT+SM+ovLoGiXj1rAw5eHmYlUB+8RN6KYXjGihQOpp+a3vl0jdauS1f9UZ
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: F133340014
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1797007329-42567
+X-HE-Meta: U2FsdGVkX19LasYJRAHq7Gv1zrrUcseUdN+2HMH60ZOQDQ2+FeXC1bFn5ngi/8CwP+OaYFqIzcxqrjiFUzQ6oYDaNGbYIY1waiC1MXwNst0e8t02pgNztyGnWgmxnSA5mStqW1qF3JdJXuXAMFIIVkOxaehXOvcGbdpRRepa6a14FoPYUi3PCEjwWp1e/4u+8JPv6aEpRm80zLDcYqr7F/K4qOJ5Ia3WldtVOs7j3+TszDpbY9+JjAAw3lhLY5xKrAWmft8O5MtWPwuGJgeGXxWIRlXj2EVSc/3U7rlHbAg9jGk+MLrEhf0/rMnIYQewV8unm9nKoeEx6BP9FxJ6yjm/JUzIsDIQSmZ0/TSydnRfDDG4/xLca0shbqf6H1mncQA1rYGC4+5kBweRlxfExraySYd1x7BwEMtOc+OEhn8FsazW4qmMjV0GlKWWFVYEWO6HzVLsxggUDBtJ+m0oislMzK7wReQ6z/BczcvTa4TZwXoldN/EyAnFj+BaRxmhUvEUcj2aWT9sFk0o27dodrl60rponeeErzIpAJYwos2OKeOHpmCndfjcfCKf9sChUfe5vGZpSqQ5Syz0b33sIW/6dPLTQzI52nCurGyBKcdQnGUsxiUjpeRi6kdvf2MJX0mq34IDmwoBJ1b1TwtLnVLTvOzwAPiQy9bFRLAsmXdXvwo55+HfLa3nOPIXn4Wx5KTGd0LalvRH9Hdhcss+D+5XoHdykRFySbmXLIJotaiM6CU//aUiMF0YG4+ItHHJvSaDgk/sWD5FIGjBjV1RKOVm05OujwrFc2g9qCyEzHGsQpwmq9sNbM2GogSWq6PUFqKv7bXBC6L82GvP5wfv104i/QWaXxQMmJUZf7o7vD4ipdVnP9g243tXQ0PZ/1H414V1Y7Z57zyHQk8lsYQ+bC+jyQQ7vrCFySdagFqv5Oih4pQYT3/bROap5UgL+36RChZYM8OIfMS3yMh8mE9
+ fMrwlgOw
+ 5PLV6uN9hJDH7Qo9iPy+yD3Nnho7AzdTpqztbHSYENxL90u4t/muAvrD4gKL4xOzfCWkbPxdnU3pBfQcWgIA+0WCFpdL2jH+hL0PO+bKNmvP7hLJ5FhmW8gvFE2zEUSS5u+WjrIwAtBSHCTcs17TeTU68MMqZEX3NNVYdo81g3m32z8KXcIWtPSGsCfuuVqLqjC7Jrn6rKXIoyVnVq7w33Vd0oMkCzzT1xzKwjSCQdDbG8u5KLhEr04IuKHzj1qlwULEKc9CmCDmqsLd2QAx6+XSr+hcVBKKPdbgdD1PzcUCiC49pn9CNhTAQjAWssSuYKEq+fS8V1bDonO0VSBUeEn+LjvD/9Qg2PkU93++bC8TsOMNx4bDV/b+vzBUD0ieSmbjZo2tLRZcSyCujnW7oP4nDofgjopprN9HV8XdL2w/+ON7VvaapK3OiVIVd1jDOt3NdoJc5/R+XH2mqOi4/DoqdU11Y3BIokqlbVbl9aehtfdqOgZwVmcB5qUFVdu2pmWzqyXbbqDPNNf1fm90QWNJVq2cgwPpbWZuLN3ELXbJXhY0=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -95,155 +108,38 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 09, 2026 at 10:13:59PM -0500, Gregory Price (Meta) wrote:
-> madvise_lru_pmd_entry() still handles a huge PMD inline, and jumps
-> into its PTE walk with a goto when the huge-PMD folio was split.
->
-> The PMD lock, the split and the reclaim of the advised folio all
-> share a function with the PTE-table loop.
->
-> Move the huge-PMD path into madvise_lru_huge_pmd(), which takes the
-> PMD lock, advises or splits the folio and reclaims, and returns false
-> only when the caller must walk the new PTEs.
->
-> It uses the end address passed by walk_pmd_range(), which is already
-> clamped to the PMD boundary, instead of recomputing it.
->
-> No functional change intended.
->
-> Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
+On Thu, Dec 10, 2026 at 11:38:10PM -0500, Chris Down wrote:
+> apply_to_page_range() lets a driver write user PTEs directly without any
+> of the checks which vmf_insert_pfn() and friends do. Drivers should
+> absolutely not be (ab)using it.
+> 
+> Unexporting it needs longer term discussion about what to do with i915,
+> gntdev, and privcmd, but for now let's make sure the tumour cannot grow
+> any further in the interim.
 
-LGTM, one small nit below.
+I once did this:
 
-Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+  https://patch.msgid.link/20210412080012.357146277%40infradead.org
 
+it is also cleary something I had completely forgotten about until just
+now.
+
+> 
+> Signed-off-by: Chris Down <chris@chrisdown.name>
 > ---
->  mm/madvise.c | 97 +++++++++++++++++++++++++++++++---------------------
->  1 file changed, 58 insertions(+), 39 deletions(-)
->
-> diff --git a/mm/madvise.c b/mm/madvise.c
-> index 37612ce7fba6..66c69d2b020f 100644
-> --- a/mm/madvise.c
-> +++ b/mm/madvise.c
-> @@ -469,6 +469,62 @@ static struct folio *madvise_lru_huge_pmd_folio(struct vm_area_struct *vma,
->  		return NULL;
->  	return folio;
+>  mm/memory.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/mm/memory.c b/mm/memory.c
+> index 7a0ed3a9ed2d..9abcc4e3a06a 100644
+> --- a/mm/memory.c
+> +++ b/mm/memory.c
+> @@ -3740,7 +3740,7 @@ int apply_to_page_range(struct mm_struct *mm, unsigned long addr,
+>  {
+>  	return __apply_to_page_range(mm, addr, size, fn, data, true);
 >  }
-> +
-> +/*
-> + * Return false only when the folio was split and the caller must walk the
-> + * new PTEs.
-> + */
-> +static bool madvise_lru_huge_pmd(pmd_t *pmd, unsigned long addr,
-> +		unsigned long next, struct mm_walk *walk,
-> +		bool pageout_anon_only)
-> +{
-> +	const struct madvise_walk_private *private = walk->private;
-> +	const bool spans_pmd = next - addr == HPAGE_PMD_SIZE;
-> +	struct mmu_gather *tlb = private->tlb;
-> +	struct vm_area_struct *vma = walk->vma;
-> +	bool pageout = private->pageout;
-> +	LIST_HEAD(folio_list);
-> +	struct folio *folio;
-> +	spinlock_t *ptl;
-> +	pmd_t orig_pmd;
-> +
-> +	tlb_change_page_size(tlb, HPAGE_PMD_SIZE);
-> +	ptl = pmd_trans_huge_lock(pmd, vma);
-> +	if (!ptl)
-> +		return true;
-> +
-> +	orig_pmd = *pmd;
-> +	folio = madvise_lru_huge_pmd_folio(vma, addr, orig_pmd,
-> +			pageout_anon_only);
-> +	if (!folio)
-> +		goto unlock;
-> +
-> +	if (!spans_pmd) {
-> +		if (!folio_trylock(folio))
-> +			goto unlock;
-> +		folio_get(folio);
-> +		spin_unlock(ptl);
-> +		return madvise_lru_split_folio(folio) != 0;
+> -EXPORT_SYMBOL_GPL(apply_to_page_range);
+> +EXPORT_SYMBOL_FOR_MODULES(apply_to_page_range, "i915,xen-gntdev,xen-privcmd");
 
-NIT: could just be return !madvise_lru_split_folio(folio)
-
-> +	}
-> +
-> +	if (!pageout)
-> +		madvise_cold_pmd(tlb, vma, pmd, addr, orig_pmd);
-> +	madvise_lru_folio(folio, pageout, &folio_list);
-> +unlock:
-> +	spin_unlock(ptl);
-> +	if (pageout)
-> +		reclaim_pages(&folio_list);
-> +	cond_resched();
-> +	return true;
-> +}
-> +#else
-> +/* pmd_trans_huge() is always false without THP, so this is never called. */
-> +static bool madvise_lru_huge_pmd(pmd_t *pmd, unsigned long addr,
-> +		unsigned long next, struct mm_walk *walk,
-> +		bool pageout_anon_only)
-> +{
-> +	return false;
-> +}
->  #endif
->
->  static int madvise_lru_pmd_entry(pmd_t *pmd, unsigned long addr,
-> @@ -492,46 +548,9 @@ static int madvise_lru_pmd_entry(pmd_t *pmd, unsigned long addr,
->  	pageout_anon_only = pageout && !vma_is_anonymous(vma) &&
->  			    !can_do_file_pageout(vma);
->
-> -#ifdef CONFIG_TRANSPARENT_HUGEPAGE
-> -	if (pmd_trans_huge(*pmd)) {
-> -		pmd_t orig_pmd;
-> -		unsigned long next = pmd_addr_end(addr, end);
-> -		const bool spans_pmd = next - addr == HPAGE_PMD_SIZE;
-> -
-> -		tlb_change_page_size(tlb, HPAGE_PMD_SIZE);
-> -		ptl = pmd_trans_huge_lock(pmd, vma);
-> -		if (!ptl)
-> -			return 0;
-> -
-> -		orig_pmd = *pmd;
-> -		folio = madvise_lru_huge_pmd_folio(vma, addr, orig_pmd,
-> -				pageout_anon_only);
-> -		if (!folio)
-> -			goto huge_unlock;
-> -
-> -		if (!spans_pmd) {
-> -			if (!folio_trylock(folio))
-> -				goto huge_unlock;
-> -			folio_get(folio);
-> -			spin_unlock(ptl);
-> -			if (!madvise_lru_split_folio(folio))
-> -				goto regular_folio;
-> -			return 0;
-> -		}
-> -
-> -		if (!pageout)
-> -			madvise_cold_pmd(tlb, vma, pmd, addr, orig_pmd);
-> -		madvise_lru_folio(folio, pageout, &folio_list);
-> -huge_unlock:
-> -		spin_unlock(ptl);
-> -		if (pageout)
-> -			reclaim_pages(&folio_list);
-> -		cond_resched();
-> +	if (pmd_trans_huge(*pmd) &&
-> +	    madvise_lru_huge_pmd(pmd, addr, end, walk, pageout_anon_only))
->  		return 0;
-> -	}
-> -
-> -regular_folio:
-> -#endif
->  	tlb_change_page_size(tlb, PAGE_SIZE);
->  restart:
->  	start_pte = pte = pte_offset_map_lock(vma->vm_mm, pmd, addr, &ptl);
-> --
-> 2.56.1
->
-
---
-Cheers, Lorenzo
+Acked-by: Peter Zijlstra (Intel) <peterz@infradead.org>
 
