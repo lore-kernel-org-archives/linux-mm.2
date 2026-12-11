@@ -1,113 +1,151 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 60EBC606A696
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 09:03:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 21DC8606A687
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 09:04:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XT8mOLP+
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lpT1wmf1
 Received: by kanga.kvack.org (Postfix)
-	id 56BF46B068E; Fri, 11 Dec 2026 04:03:19 -0500 (EST)
+	id 325986B05C0; Fri, 11 Dec 2026 04:04:46 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 51C706B068F; Fri, 11 Dec 2026 04:03:19 -0500 (EST)
+	id 2FD3D6B05DE; Fri, 11 Dec 2026 04:04:46 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 432556B0690; Fri, 11 Dec 2026 04:03:19 -0500 (EST)
+	id 1ECDB6B05FB; Fri, 11 Dec 2026 04:04:46 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 228AE6B068E
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 04:03:19 -0500 (EST)
-Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id AA561A86B1
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 09:03:18 +0000 (UTC)
-X-FDA: 85531113276.28.AB97219
-Received: from mta1.migadu.com (out-142.mta1.migadu.com [95.215.58.142])
-	by imf19.hostedemail.com (Postfix) with ESMTP id 834AC1A0017
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 09:03:16 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=XT8mOLP+;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf19.hostedemail.com: domain of ridong.chen@linux.dev designates 95.215.58.142 as permitted sender) smtp.mailfrom=ridong.chen@linux.dev
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796979797;
-	b=Yyf3rxVhH4iuBF/CB6cpPN70UBy8aT5w74rJyDBZHqxoJxVIDF6U99DIFX+A1PQT+BX6fk
-	h409jFmbs+bzCo2d39M2I3KFxOvSlh6ZUGC/xkQue0gz3awe4oFHJwxjhefeVpltPgEei2
-	tOfek6NX/nqC1QUe0kicB2jkZBMRg5c=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796979797;
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id E954E6B05C0
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 04:04:45 -0500 (EST)
+Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 7897FA09A5
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 09:04:45 +0000 (UTC)
+X-FDA: 85531116930.10.17988D1
+Received: from mail-oi2-f1.google.com (mail-oi2-f1.google.com [74.125.231.193])
+	by imf03.hostedemail.com (Postfix) with ESMTP id 4E2C82000C
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 09:04:43 +0000 (UTC)
+Authentication-Results: imf03.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=lpT1wmf1;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	spf=pass (imf03.hostedemail.com: domain of jm5905938@gmail.com designates 74.125.231.193 as permitted sender) smtp.mailfrom=jm5905938@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1796979883;
+	b=7R2IUmVPhosANdlxo1/NHEqjfbq0nkxD1NZKrW+t81xfU2Nnu7gzUb94BhzPaOMqfF5n1i
+	EObeXtZyXyiyjEXslEGp+QkG4EPp25BiPmOw5cJ0HRHl2kYqBLce23AFzE0o+sjWYs2JUh
+	Hi+0v20ejrVaRd3Wf2Rj1FF3NfrVEC4=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796979883;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=a0HHSpfrnwwHH7g+S8AxNrgUtNWf7Fcn6ynVoYQ9AW4=;
-	b=oNxf4fuzE0/PQXrlYhgixGckKt0dBRL10C9sH2L10vXHYsOBeNhXa6N7RV7de0gwOpkASm
-	cG3t6XOz/tJ/U2QOJXI/GloTKqY5JSkTEDsHm+tN/z5Z5XKfC1PzNDdrEN/Y6oB7jQcTko
-	FbCVdC7CiZoLzterB77S+QhEtIGOp3s=
-ARC-Authentication-Results: i=1;
-	imf19.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=XT8mOLP+;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf19.hostedemail.com: domain of ridong.chen@linux.dev designates 95.215.58.142 as permitted sender) smtp.mailfrom=ridong.chen@linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=pBBlLHbXid1RRC07rSvAVZ2UkVviK5se67OMZFUtv98=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796979794; v=1; x=1797584594;
- b=XT8mOLP+xYL9BUN6br2rhLjPl/zqc06rg4JO3ZXp0mUCrbeLw/H/iLPBTtZvT6MHGAkfErJa
- Eyf+sLxpFOhKQdXGA+fh7jjwVNfHC+EprBa/L0RUII9JaImEiYGqwfJHj+5CJmNmWbcXJaMbQs7
- h6x+Oo9+KHOpEqsreRFUY8s8=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id ccebcfd66a6fc730;
-	Fri, 11 Dec 2026 09:03:14 +0000
-X-Mizu-Trace-ID: ccebcfd66a6fc730
-X-Migadu-Flow: FLOW_OUT
-From: Ridong Chen <ridong.chen@linux.dev>
-To: Aveline Noir <jm5905938@gmail.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Hocko <mhocko@kernel.org>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Muchun Song <muchun.song@linux.dev>,
-	Yu Zhao <yuzhao@google.com>,
-	Kairui Song <kasong@tencent.com>,
-	Qi Zheng <qi.zheng@linux.dev>,
-	Barry Song <baohua@kernel.org>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Yuanchu Xie <yuanchu@google.com>,
-	Wei Xu <weixugc@google.com>,
-	Baoquan He <baoquan.he@linux.dev>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Brian Geffon <bgeffon@google.com>,
-	"Jan Alexander Steffens (heftig)" <heftig@archlinux.org>,
-	Oleksandr Natalenko <oleksandr@natalenko.name>,
-	Steven Barrett <steven@liquorix.net>,
-	Suleiman Souhlal <suleiman@google.com>,
-	Xueyuan Chen <xueyuan.chen21@gmail.com>,
-	cgroups@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	Ridong Chen <ridong.chen@linux.dev>
-Subject: Re: [PATCH] mm: multi-gen LRU: migrate every mm owner on memcg attach
-Date: Fri, 11 Dec 2026 17:02:56 +0800
-Message-Id: <20261211090256.3219912-1-ridong.chen@linux.dev>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261112-mglru-memcg-attach-fix-20261112-v1-1-4c3c707ba922@gmail.com>
-References: <20261112-mglru-memcg-attach-fix-20261112-v1-1-4c3c707ba922@gmail.com>
+	bh=F3aLCjEOZTEoekO9E4YK2xqtz6926t5qFa+XtcYL9V0=;
+	b=2hi5Vw1nUop3o8IIb9M/03H6d0TfQy3WKiazN01yVwmqSn9cCeYDqN3yHvb2IZz5/9pjaA
+	NLevq52J1U4PFBap+ChkfsrfafNb7Y/k7Ipk8qpJ7KiC7WAPXj29rqDI3bTbbry1VI8fE5
+	l+xCkruF2Mb7kG1uJPucg7tQqWkIn9w=
+ARC-Authentication-Results: i=2;
+	imf03.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=lpT1wmf1;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	spf=pass (imf03.hostedemail.com: domain of jm5905938@gmail.com designates 74.125.231.193 as permitted sender) smtp.mailfrom=jm5905938@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-oi2-f1.google.com with SMTP id 5614622812f47-539d2baa897so281528b6e.0
+        for <linux-mm@kvack.org>; Fri, 11 Dec 2026 01:04:43 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796979882; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Jt8iEFJW7k4IlcrQ0DfE3ID8fZcvUhXBoywrCPivfvrp1MuQUfJ5bfs7Rx4GX3jCib
+         7oUdcQ/oNYu8aaN+xXAbxdxHbl6fwxhcA1wZcRZSgyOBIBEp3Ur/WeKMstdaUudd2cMi
+         KWGn7OzdV6urUxsBzIsWFpsO1VoBqLUZbxuyBGNFqW1HuARhrung507x+GEUg0x66QhA
+         GBqijARRFWsowjAlCOD4y7bZuw3QAWMF3BDnP3J5PqPS459IvycdCrfJIBf4Fw7MbCOW
+         VcqJY18vQxT9HkbgGutG/5MEjpveBkS2c95VMXhOjZUbDbnzjqta6PvtjUS30F+ErSw2
+         5LEQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=F3aLCjEOZTEoekO9E4YK2xqtz6926t5qFa+XtcYL9V0=;
+        fh=1l7EBeYebpi7a1z5BQZLgQTOmQmQnaekOhNSh4EfPtQ=;
+        b=ZaAdZDflqGxZ3i2cauwzau20KjZ9RKAhf8tHL6nkDYqxOtVdnldKI+HTlMFoS5hZ2i
+         JGZrvkpno+SV03MIPqx2MH9KLmjsSu+vB2wXByeVGVebbkPgM7n+CzfHkjv6mngSu0Cn
+         eXgzFYslbDCMO8awcyaCr/ssLAOo1Tu2ATpxs34NoI90lda9XsGcYtKZpJZ79ShKilRX
+         1VZUIInwvJmlv1PM5rBsG3yeTXLXyn0ujwjWjOJAWC4oeMldIlXB5nFHveOYMjiNuDy3
+         /pD6lKvNSAaLP5mds3p6masRdHqZi356usMla7E0B/a9DZfE8yagycBoq2z+V/AGNp/a
+         3f7w==;
+        darn=kvack.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796979882; x=1797584682; darn=kvack.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=F3aLCjEOZTEoekO9E4YK2xqtz6926t5qFa+XtcYL9V0=;
+        b=lpT1wmf1N44q06Y/kczOscyA4YWrQN3nPJpZwoKD33e2KHFGTXEqQOEJ7UIGnDBWDp
+         X7pVKS7Uj6Z22lk6ONTbzPu4vExS9d914fN+wAmUOHocd1bvpg0bDMK4RzFF+XG1W1gr
+         O0fMa4BV68XtCoN0O0+aiddVU+3chJZHGLQ++ey7DfaAuB/kAfsqnHJXns+kf3CkAeOc
+         eEifNDIxtg3bDpCtRokQVP+hvT3HPBLosNL7/+9VRPGrd8oq3r6qiak58wctO1v7YANo
+         C03NffxxD0Tp0aYoecdPqZt5X8tR3ELnZCjuWwoeCO3IcbYnhwn2A+8XThQOUrEePVY9
+         XWHw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796979882; x=1797584682;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=F3aLCjEOZTEoekO9E4YK2xqtz6926t5qFa+XtcYL9V0=;
+        b=PUjM93fz+cPSZZcPFnkMD5yaITdML/T6YFBSA8BpgZ9pXBU40CBknD5ihnvGymq2Yu
+         pv1691ZoV1f37w9S9dWfOIMre95LcDr/VXrDRfoVT8/15DIPQIVFaoh61wBTHuyOpWWu
+         aSD5lbAtY448PzBFzwCr4w4bQ/+penyWLwvaRHHEEQTU9akXqx1ua1tXw/JuKfjGuaTK
+         9yt/+FPrdcLq4MqYCWX8rbP/CqiOGIeGDmlWMP95nPp6UKKqK1Zumf9kfBkGjIUFDDbt
+         x+VXiQHbxu/KQQljRg7Epmhj1Ir77lTKU/sPHLRNCjwz/9SzvVJx91l0PZ/TJJGKItse
+         ZTEQ==
+X-Forwarded-Encrypted: i=1; AL+hErFY19TZTTTjPOhrM8PtiP1P4pcFykPMDcYYOJzOhWeWDlqQJpVkgF7Lyyst2fHBcNo0OkVa+ye4JA==@kvack.org
+X-Gm-Message-State: APuU4Z/R/V+2vTWD5bUzmrk00mrpX4sRX+jfcvGju8g1X3LmR6TwmYZh
+	UXcCx+djYG9o1dPl2fiLTno3JYxP7sEspnzyMx8m8veCunkyJQxqcjOKPtehr7PfdxS3EGR54eu
+	dZM/kceikczmS+DBz5kMfn/ci/qjTEkw=
+X-Gm-Gg: AZFdTZcCQJsRfANZepZJWV1k6qHGA1N4pbUz7pBkjG1Mu6TUYNyDbowDcP/tUySXydg
+	i5iiQS7Oa1pEtyXP4f5yaqMx+rELU2aY1Uh9cO4ikLlNXmWDKo8uL8fKhcelgzF5NPhsT0Mi0C3
+	5AWiVNwGadYzpuO1bU2bIN5e5AJYj8MeA0jjMwhXh0nyD7GKr2iFaKP2VTwYh5mDeD6x2/LDcZy
+	kwEvQ3Yfl+t/EGnv/+KoH2zyVDRXF3ow4ERONxjB73NpvxCEki+IpXVJ8c7MxrIY7b7f8kKmL7S
+	KqqZ5tX9pKsMsyHcjmovD8Vgn0AdUCdeDO3YKtPURwSll37Y9dmLcfiyRNKfQgBeYyNuBpffsxF
+	CAtiqX5gZX/cY/luOgBB3xlKiH7ImovQbnlVX+0UZi7VtWbAUrTkneRRp4Je/ZedkSGnywin3WG
+	ZbkfGZNtr2V6BGBP6sOZlCk9IgUho=
+X-Received: by 2002:a05:6808:50ab:b0:564:5fe0:dd76 with SMTP id
+ 5614622812f47-57fc6284b72mr2163774b6e.18.1796979882187; Fri, 11 Dec 2026
+ 01:04:42 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 834AC1A0017
-X-Stat-Signature: ucid7dc3e74bux6xo1x98w983ja15w9q
+References: <20261112-mglru-memcg-attach-fix-20261112-v1-1-4c3c707ba922@gmail.com>
+ <179697482851.480236.883600760611251350.b4-reply@b4>
+In-Reply-To: <179697482851.480236.883600760611251350.b4-reply@b4>
+From: Aveline Noir <jm5905938@gmail.com>
+Date: Fri, 11 Dec 2026 20:04:30 +1100
+X-Gm-Features: Aa3M54oqpMTqrXLWWe7c3vpsgY65-FQznn8MESswrREPAW3g6J5ndhAEazZNYoE
+Message-ID: <CANOyQmEJyc3apGJZqaqRukjAKjPMUsUK0_EAM7SrkER2DWQkSg@mail.gmail.com>
+Subject: Re: [PATCH] mm: multi-gen LRU: migrate every mm owner on memcg attach
+To: Xueyuan Chen <xueyuan.chen21@gmail.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Muchun Song <muchun.song@linux.dev>, 
+	Yu Zhao <yuzhao@google.com>, Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
+	Barry Song <baohua@kernel.org>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+	Baoquan He <baoquan.he@linux.dev>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
+	Brian Geffon <bgeffon@google.com>, 
+	"Jan Alexander Steffens (heftig)" <heftig@archlinux.org>, Oleksandr Natalenko <oleksandr@natalenko.name>, 
+	Steven Barrett <steven@liquorix.net>, Suleiman Souhlal <suleiman@google.com>, cgroups@vger.kernel.org, 
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 4E2C82000C
 X-Rspam-User:
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1796979796-791947
-X-HE-Meta: U2FsdGVkX18NBte+tpoYfcR3TcSb9Ug4eE3SWgWT5lHD44G350RorlveLoxZA/VAgTH0ZEx+eYK32wDFL3p/fabby8EDG+wMW+klTtggzAaQz2Dyuicn9BXkX9rFipdKjjbrCkBe+eMVEWTFq4uh6LXN46q98aG9ZkHQ3QV2kxOIJn3VAq2A1hu1GBJbLPla8WBEDd1TQdKzvSkZGYvu12olNZ8O7Zw58RGr8qSjWjJPy7PMGWeE2h2+n8cBtWjH0IMZTIwTk/4bLRFSdjaK7HXlKsZOgT0y16ngegmaMof6gZg8USF8a1dbmPyvXU4Sk6Pz//lGiCbxpAXtjImdrvZVqUxLWyR/GcKKdBiW3WdDJnkfTEiK2env7zguJVcyiLhLXtDDMCILfjLcaf6GqsUfAjT3IVqxwx2PcGp2TCtnv+w4uJWoCOTdrQGEDf2O3uzLNhM5z/SRH4XoAqAuqbfXiBMNnBmIbJ/Ws1zTbN6UWW8KrUlv75w2b3H67imaTHBr4RJfXRVOhwty0GFcKI7dJ8Y8JfuZJHnjPf09ZRVX7/H36OU8QaLJydnc+RZAIjJJ/UjUPg3RhGivbYblwPxUblJ6ad6FPv3s6HbnfYAno9SGDoHiwfhGb26nmSczlo7cSjNlLdtykXofLdGjd5NMvUZofRUteH8oalyF/tViwmtjptTPqfhNxeUDdiq6zUzIhA5TOjx3fHe9f5WIuoww208/GVkBtzF2c3nP6AvndhwNY46TrafsYSCNDaKs6lA/DM+fRGLygzcbetpkUWGgIY1I47ufgyIzGlIOE4c7G3lQLXkm+E8M/+X9OSuTTz4P025VZ4gjzErrOZWc2O0Z6U3/Cikf8VR6Dp/NAzh1NBJcN0JNYi7r6h4wpZ5Hc42R+IzPtUGtzhqehNqrsy/acp/Bd/lOnF6cu52XwIPJNf8xpNsJTXemPpqy5tUM3P/GGT05LKTlw6xrfGE
- nDBrKu1M
- d0KLCYNDnhqNE90eUeOb6N0eTSZHHuljek1KzxFNE5YMmp/IPOR59QEN6mDnObNND9dDLQ0rkoG27tn8ZWG3EAeUPbll+m8DoauZfOeQoslzBxVx9GK0ycN0zTZ67ddi3iGsvtCv9/0G2/1nIc6h/mhA2l6io3FTj9ZgfgTUXZRG7xpRwuxMJAgrFnLoH4oQ0wcLYhuZP4l7WDMNyjNoEt0q7Di9lylKp8fvtmnYD7ciT5+hgK6W/1/eh5+OQiZ/pftwl61uiIXrbqkSNo7AGd4F+50sZhJqXEokKP6GMj70qCBs0zxX10MzTwe06pECW2WnZRERKPqJPn3fFdoNaU0oY2yc2Lc2g189wBkO7OrIOyLGzUL2IrUSnYeO1rC6J3ZbanKv0ruCiIe87RM/YlSHxM+pi6vFUnW2Nn0dsiC8DchrevtolK8jYHqVfB9C2rbmDTIYGSygA4ozED0iHVmsnc8rPRmgQHcwC2CYlqK4VUVm85oM/kApvfjfKuXUOVUQR2laPYvNgbqWM4eOeWib1hjZhjSW5mCOB4exTNCq1zG+pXseYTixulH9X5LeQpkjb
+X-Stat-Signature: 8nytzgkbyuccpkgjgbh634y3ru865xto
+X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1796979883-546464
+X-HE-Meta: U2FsdGVkX1/Tm9eqV8zVX8TMvBGzrO5Nho3gffxg7TVAhchyOugTZXTjyys8AEutbZ4ekiUUhMgUr7RuTN17j6SyxGgdv3BrfQ04WqbM2tiU+yLfHosRRUuSTSRSeeHUOlT9Fdn3ccERsOgQ/lxfWciCwTJfbrigPX9PCHYMI46J7YT5Qzcb9RX4Or7ZTcl9Sa7wNlx8KQH2pEiPI1ciMVFj8moJHBXpvnVOGsj0eGjAmdtEi8AjDOwBfrygAq5r9rOVzG3IRDkA98uFr3Vb3o2rubiH3tJscBo/voFlaaX1Z++Y6T44kNixIzm6kkZQSZy1hj7jIqzNsbfnV6e6WU5WprJ04lAwZecAqt/8hpTPN2A2T8cOSX+1nRkOqm4C2WUuDSIvuOPQt2oPt2vqzFxIOuLQ1Mrxfomv3LsR5bKJFBGSy6f16vVfNkQ95ApCVfFm7kEGzpJZWeQIZKW4LK5r4HPu9Jl0Xqx7BuRrffLQjtTAGd+t8d5eWdxLLG1+ANn+qHPBKD3Eoj3VWTSoyxOsusBVZqJfsd5J2ddr9JrP0sAk8sp1gLUG+WU1ftbJaxUWcizp9+l8jPhtAKvPuIdWse+hRRW66MltwnyjAWuwMiTl9KgLyHujJ1zLC0ZzZlCvHJd9Alw8sU10A30JpWI6h0RLrAitI5dP85Nn48YfkZC4tPC/AapmTmtlGRGA5gDozxSqqZqb5u0vOZ8Ky30Ia+eVxcw7d4XjB9JV7FhHz1+9Ip5qkAJq5QWx35C9cZkN8qbW7nZdQsnilomkYELLSTLKX/9XrfZpEq4jLBjTQ6xex2uphCgXKAxkfU+1XLGBst7qeRAcre62fUa8nTFxtZYJhXmsrbEih2R5LHvbju7vRAjfBQ95d+K14xjj4gaBgGt8LrvhZUq8yuRtQ5JsLh1Ilzqw3qw7xVYjvRN4LJzdhuOHJ4JxbRbBZ04O/TsfXz2te/RTEB/F5mh
+ nFUOCSS2
+ hDTiI/DRQJ7A0PtCIakByHE+VPzY2fpCTs43uUT3FgjSnbxtHtTUaJl71wML4szmf9LdfNT6k1FFGs+hrTh6pYAkKenRj+58pq4ladyRDTFZp5NMIijwzaVwezTMxFuFhu0zawLNgeI03ttrRRwZ0aexzLcTMheTXcWlMCbRrJN458zIeCyWU47NGOsIIR92yM1MkPHeyMOjPFcBqsmyr4WaQ9xx0jVujUJdymDyqbRWfi3ZnITaV+IOqlGY8/qblVOAOWtquhfoabsa8pNEsX4f1wRMt470jF/D5AQIzuKCKos63e/hUGVSBCtOTGEO5imngdj9+HQ6xYWdhoeifvFWKIG9+jX0AOFAs+E73dIXC4xDox8gmysjfdpEEsaDZRoqQ6vVpTWYgwlbkslUD/F8DGZr6GRMk0Vyb8UX0g6QXSYuMcPGvkHU5gWSLBLASzOMouFv92xS0bZ1LHHPBO+V3fsE64U/OrPZdW1fu2ubtqY3mGfHiSvdTy3WdCIVuPstZFy98w0rv0Crd0R/55gx0G4flrhoyMA7vg/zJ+bffO2I61GsOL4TrUbcMr296h3Pp7FnVA/AMOF/jZ3j4PvyI/wFfcbciZgiBGtfvTeLuuX8eLe1F+CbPlGkpreTN7nvSIemmsPwf9+e8HLNWf8X7fzvLFQ1EgfZ+MOhdkaaP2fdA/2WklXRD+wIdqcWUTre+st2t0IAH8kM9P31K3kgN6kr09uU/+5PGuF3Eu+AiqzNI9kjOlDJmmA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -116,42 +154,17 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026/11/12 01:11, Aveline Noir wrote:
-> When a task moves to another memcg, MGLRU should move the mm it owns to
-> the new memcg's mm list.  mem_cgroup_lru_gen_attach() only checks the
-> first thread-group leader in the taskset, though.  A taskset can have
-> several processes, e.g., when +memory is enabled on a parent, or no
-> leader at all if the leader has exited.  An mm missed this way stays on
-> the old list, so the new memcg's aging doesn't walk it, and it keeps the
-> old memcg alive after its memory controller is disabled.
->
-> Check every task in the taskset instead.  Skip this when MGLRU doesn't
-> walk page tables, since lru_gen_migrate_mm() does nothing then.
->
-> This takes task_lock() for every task being moved.  Moving a 256-thread
-> process via cgroup.procs got about 2.8 us (26%) slower in a QEMU/KVM
-> microbenchmark.
->
-> Fixes: bd74fdaea146 ("mm: multi-gen LRU: support page table walks")
-> Signed-off-by: Aveline Noir <jm5905938@gmail.com>
+Hi Xueyuan,
 
-Hi Aveline,
+On Fri, Dec 11, 2026 at 6:40=E2=80=AFPM Xueyuan Chen <xueyuan.chen21@gmail.=
+com> wrote:
 
-Sorry, I didn't notice you had already sent this, and I sent a patch
-for the same issue:
-https://lore.kernel.org/linux-mm/20261211071357.3145640-1-ridong.chen@linux.dev/
+> I have an idea to reduce the overhead of your patch. Since threads in the
+> same thread group share the same mm, could we cache the last successfully
+> processed thread group to avoid unnecessary task_lock() calls?
 
-This patch looks good to me. The migration is not a hot path, so the
-per-task task_lock() should be fine.
-
-One more thing: this was the only user of
-cgroup_taskset_for_each_leader(), so it can be removed from
-include/linux/cgroup.h, along with its entry in .clang-format.
-
-Feel free to add:
-
-Reviewed-by: Ridong Chen <ridong.chen@linux.dev>
+LGTM :) Will do in v2 later.
 
 Thanks,
-Ridong
+Aveline
 
