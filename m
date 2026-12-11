@@ -1,93 +1,91 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2FF92606A31A
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 03:27:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8CFF6606A31A
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 03:29:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ejcdLemK
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=dDFpFU8A
 Received: by kanga.kvack.org (Postfix)
-	id 0BB366B05BF; Thu, 10 Dec 2026 22:26:39 -0500 (EST)
+	id 6B46F6B05C3; Thu, 10 Dec 2026 22:29:07 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 045626B05C0; Thu, 10 Dec 2026 22:26:39 -0500 (EST)
+	id 63DA66B05C4; Thu, 10 Dec 2026 22:29:07 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id EC3B46B05C1; Thu, 10 Dec 2026 22:26:38 -0500 (EST)
+	id 52C2D6B05C5; Thu, 10 Dec 2026 22:29:07 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 231E26B05BF
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 22:26:38 -0500 (EST)
-Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id EC64C40902
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 03:26:36 +0000 (UTC)
-X-FDA: 85530264792.13.B162AEC
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf07.hostedemail.com (Postfix) with ESMTP id 48D0C40007
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 03:26:35 +0000 (UTC)
-Authentication-Results: imf07.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ejcdLemK;
-	spf=pass (imf07.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 268876B05C3
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 22:29:07 -0500 (EST)
+Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 319F01208E5
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 03:29:05 +0000 (UTC)
+X-FDA: 85530271050.04.77AF3BB
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	by imf05.hostedemail.com (Postfix) with ESMTP id 5BA00100004
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 03:29:01 +0000 (UTC)
+Authentication-Results: imf05.hostedemail.com;
+	dkim=pass header.d=163.com header.s=s110527 header.b=dDFpFU8A;
+	spf=pass (imf05.hostedemail.com: domain of liujinlong176@163.com designates 220.197.31.5 as permitted sender) smtp.mailfrom=liujinlong176@163.com;
+	dmarc=pass (policy=none) header.from=163.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796959595;
-	b=otGDKR+TBjvmXUUCXfg5CzYmXz5e27USwitD3D+XF/SMdFtwsCBS73ffWNgULVEo34Dm9H
-	xffKl4I2iRFjA+ZIvzVU2v9HEQBOal81RJKZhynJIx3FqL8xcGo3P7PJxEU7rLs7Y066Z/
-	rEXD4KFPJ+FlGeFb8e379SdAvsZrI74=
+	t=1796959743;
+	b=R/NbccB7miKOrw5YWRV7VP3OqbP6JU+qT60YbONPsZnVBWwPFOZhVMF3Rh943r6IGwBiWe
+	5nwS0W4rfW0L6HPeByu37k+NoCzSu7q6lnJAgl0r64Tgc+sjeVfjzYRf5eSm/E0IPdbZZ/
+	yAixj0GGBLdFLbRD+Ty2oN5MhpPIapk=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796959595;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1796959743;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=cfe5lkjA0+3RBuWxmd+68HmRoiJ0aCBHYEQncke3Ibs=;
-	b=69JQqaoj9cSGxoQYKXJxo26YrCiHlNa33BBwxoFmXcWDO42ae09aVE6Typj3H44LrhycYS
-	x3HuwvMiXtLMRyifYuDRnexhrjP0AV28s1cbEJhZjrXYS1mMHtMP1dUfxdWDzZJ9BmgsXP
-	OMojtBO3vE5uYS2J77/Dv2yfVkICWaU=
+	bh=/r+d7YVj/KptKFAzDEMuzR9Y+gsLFKu0VYilfU3Fx5g=;
+	b=LVOPXkif+jxsEuCe1t39wgGk751SoBSE2hW7ysEmQrXvV1EFTeVNi7HivPQo3xjP1XtMwc
+	RKLX9riGz8Cm/yOLraEskbAd0kfgZ15i+ESdSB7kFXF+3Kve0BFzkPGYF8aoun/0P3pME6
+	T1EbidYDZ+ZcM6Fy0lM+ucNtW76qJAA=
 ARC-Authentication-Results: i=1;
-	imf07.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ejcdLemK;
-	spf=pass (imf07.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id DE2CF6242D;
-	Fri, 11 Dec 2026 03:26:34 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 530D91F0092B;
-	Fri, 11 Dec 2026 03:26:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796959594;
-	bh=cfe5lkjA0+3RBuWxmd+68HmRoiJ0aCBHYEQncke3Ibs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ejcdLemKRYQn8UNGXdgsJS+UcgHfENC/NGNQJfdeS/M6UdXQIHJtVLrzraCo53HXI
-	 lyP9vjJVTVnsXPIegt//uLXCvq0NnU84YTnajxXUSNuoTPSXKVx2OGsWHFzpyzfOnO
-	 pN8IQ2Fa1Y9EZJjWMN6QLkr4A7APedOWXBGM2NPy3YW5Cp6RYJnZ7WLErkwmlVSL+z
-	 CzkP+vYlo+58UzJVLD15zIvHDX+9+8553wwN4xaeti0rvUnhxQTlVqDh+ZdP1j+C7q
-	 CutkRL8UfrisaHYJ7wj2l8FKTf6En98f2LdkdQh/JcSYgw7OsSjIJW2vkwlVRLPhKt
-	 gL9vkMHbGGtcQ==
-Message-ID: <sashiko-outbox-262503@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH] mm/secretmem: avoid spurious SIGBUS on concurrent
- faults
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Qi Wu" <shijing.wuqi@linux.alibaba.com>, "Andrew Morton" <akpm@linux-foundation.org>, "Mike
- Rapoport" <rppt@kernel.org>, linux-mm@kvack.org
-Cc: "Lorenzo Stoakes" <ljs@kernel.org>, "David Hildenbrand" <david@kernel.org>
-In-Reply-To: <20261210032522.27628-1-shijing.wuqi@linux.alibaba.com>
-References: <20261210032522.27628-1-shijing.wuqi@linux.alibaba.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	imf05.hostedemail.com;
+	dkim=pass header.d=163.com header.s=s110527 header.b=dDFpFU8A;
+	spf=pass (imf05.hostedemail.com: domain of liujinlong176@163.com designates 220.197.31.5 as permitted sender) smtp.mailfrom=liujinlong176@163.com;
+	dmarc=pass (policy=none) header.from=163.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=/r
+	+d7YVj/KptKFAzDEMuzR9Y+gsLFKu0VYilfU3Fx5g=; b=dDFpFU8Ab83Q2Q7Phu
+	xI1CWYb9hh5nAU4T7KuGjxkSb4PBtHVVSBGRgT28HNW4mjVhbPxFEVwTiYN2TztL
+	R//c9PXK5U2Idpeu/UhYDV29igMW0SheObK4aNOwkukNo70eJixJVonnZHNhYE0V
+	r4aT+/AM1v3MkOm+44oR11U+8=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wD3H6n1bRtroYuBNg--.63353S2;
+	Fri, 11 Dec 2026 11:28:54 +0800 (CST)
+From: liujinlong176@163.com
+To: Enze Li <enze.li@linux.dev>
+Cc: SeongJae Park <sj@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	damon@lists.linux.dev,
+	linux-mm@kvack.org
+Subject: Re: [PATCH v2 0/2] damon/core: fix 32-bit overflow in monitoring calculations
+Date: Fri, 11 Dec 2026 11:28:53 +0800
+Message-Id: <20261211032853.2078847-1-liujinlong176@163.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <f8256750-6cfe-4033-86f0-cddef695f99e@linux.dev>
+References: <f8256750-6cfe-4033-86f0-cddef695f99e@linux.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 03:26:33 +0000
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 48D0C40007
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3H6n1bRtroYuBNg--.63353S2
+X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxUYHqcDUUUU
+X-CM-SenderInfo: xolxyxxqor0wqrxwqiywtou0bp/xtbC5xY6TWsbbfYLvAAA3a
+X-Stat-Signature: ahpy1ez8acdos5q6ktp4qjiocongygog
 X-Rspam-User:
-X-Stat-Signature: pfnrxxhy6tz8wzyfs9xoef1czs8o7fje
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=no
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796959595-407839
-X-HE-Meta: U2FsdGVkX1/S6dw0kQPzqoKtCq057cZewoQbaoZ2UVidGjtVOiM+0zi4eNkT2a403uReV6RLbg47xARBgts8esgidCMkZn7nRJHicEv2hlYpPE6H+ArZUrZIpktHqZPtw2cr+Z24f948F9XCB8dt+SNIrD4iRNavSYMeYqApqDBgYgf8seTxeM+owdCnsDL9H7CgAg3Dy2q6pdiG15z3v6THLVU+hkaX6SgdInGdnNCpwsfq70hDUqf6bOUsOfhji9ppzKaJgIZ0hdnGLgdGP7rVAbuR4B90wjlJAFX/g6t/TdvvV7tSxRzAY/saMz3Sa0znjMtWQwRb084ZPlWPo3As8N0aB6PqopiLZmhHlWl5sT/+ctnq72pNNjhY26haP0IUmil25aRrEbrzcXFoo0MT1l6YF5Rpy+4XL718VU1jcxZ2iTO+LMrTKmgzFgEovsrtTyBH3K3FMF/cz+k2mEzpdgXtfUZyI8jaqM3mODRXIz0vyT6BI3aTGVrS/pjxZqAdgBakWyiquD0evM7lXSjFRWdAXtPNv0c7ZbCLciyeJAf15Hx2jvm5+OYas1qyEqcJufxJMOXqdUrfCHees0jarSoqs2+aVsFR85qwtb31E+Tr1V6PoruRM+mGhejh86YtvKchUuYXcnn4Ot4Ds7k3dDkRIPMIJssaJnrPMDbwAQScai0j6x77u5wlok2wXQ+7mVK3VaWnLjMOy+MlFo7IPhx5dE2MUD/DdcVdh8fX6U5bS2bhRUSRKyxMlOs/SmDYnz5kuYfX4TjyMGe4sQ1TGDK6hloRdMssup9DfyzEmZl85Z8zZlLvapD5cDGjz8EuHDhvYXjKn3LhRhlE4betP+wxkaB3AbyTmr2koXhbPrL6wf6D2069Ee5DKN2HXJJMSSytfVxPV2ydmhmPc/fbXPO2FKIVlW097z1+074OsXCCOz3w2ZWCKpjPYq6w0rbup84D/GaostPqCnE
- /cvULEkZ
- Iv3miohrsd9OtucjKi8GsxCPv1yzcRINndz7vbUXvsRVdgyqigWpFppbY0t34w+1RALIjFAmvJwZa4qLQfNnIRHU7YuUsak1wFVz8MRR9My9xPmR2gFc1OvuaNvPK0OdWgnkDcqHXI4kJjSKi5AWRxkHLCo2CJSyoFYNnntZh+HhICx13Fewiw6q1QVF+hANxS8C7LNv2Pds0/zDgZ0XOk1o9RoM17ek18Q/FnBjFzJmB9ra+fPreagtOV2nBTjQQob3GzhTG86BbAq8c4mv7RDNF/sk5ID5+jjwzGukGk+Fy7tZgWWA8NslB7OQw103FOa/cxyH1pqUx10LBdmYwCF7crLiuMxMq3B4ZwYawAPU/fNTTFqP0gmbWdp4mcXzuvcBUr/B0UjYvrYc4SkQ0UiDRnLoCpE2XLjkEbK1G8dxTZkDcSUc3L+ODD0AezHOTAaf3kX1+vdJVPkmFxSF4+mXj+z6MjkLRSqJa7kULLnIqHnbNcaIV+HGtQ33pu5Hm+VpIeqYtFQ2z7qj8NhhOyB2a2P6Q20Bml4Hhgl4oewz6726FVIOXNzuRwYnZQlmnEQtebo1ymif8VJr0P0H9nKRkfkkVYVxy7ndqg+LXFmceaDVpsYBKUK13P59VphxV6T0dEr18BEdD4lM0oG1IsQp5RvsLmeUoEEgF60/KU2ZJGlPEIwcOymF67lRFzPmwn6Q391Ez6itQBaDVtc/RfJWs/pAPEcucmAZVY9Y0NoZB/XhXVIWDlrcwDC++AFSsvirvHlpFOW8nFp4=
+X-Rspamd-Queue-Id: 5BA00100004
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1796959741-873552
+X-HE-Meta: U2FsdGVkX18rCllwtGw+8CB+k1Qf0V2WT1eRl6pO30IdW+LoUP84cyzdx5Gy7FCEpn2o8YnB5WCHGNReiZ8qt5rsfBfGQ4kU25/53Q4nj3RO5oTUZsrtMC/BkQhwGOY0Nwd2QiHpaGwe50q3+1xzAR2NI+UEoSgkmj461ooAuH1GWhFkluEifoydexPQWquuJnPxdCbpGXsZxUFt8E5jXcRhR65KXXKD0yfz69dqML8nQjGsccOxk3owVQxkiJodEbu+ouI+CRjbxkGb+kwuI2Vo71thke/FtchFkmU/wbSwBmxof/4sAHf+/OKXfM7G+T69YmXfpf8xiqx9svsfpDO/G9587ymHL3GBPWidFF77QSA51W4wJ6DZdpxpSLGMKwA6GTR9Tzu5aVY89tTa9YBy+3F1rgXtagsWg6FsSVD/rSVSufKwTU+DXvpiIDXHt58aJqqjZqdF1IZcgsXWYm6Jn1dD1v0B9oJl8bhq6W1G7ebpCkzIqZZ71++hCJhxkCfZ2zxwwpLldG2XadqZXm5ZcwKt28Gfzosbc94CDpRdbJetuJeYJVRwwY5L524FA8I1y/F85SKDZWUGDkLqEuhbfOZ7nnGo2BMB1aVzSdzbWP1QZ2aMHvyYK3vefs0lEwW/m/ozA6PbikJBD9zkQn6xw3XN36ZcxgLBZeWMg27U8NDdHmogN6DOOFyoLtGmj/TQjPZiNgK9CC7LlsmwwbU2+V77BqSDrCuwrLM9KDIIBzIxELEnbUw3TYVou8N0VsYdDKE7QTC7G4t9ihUCpbTB7Jv1IO+0sgfsai/3jkzhdDW+SaHMkxRLhmCCwFSRN/MzU3fDbWnyg/ttl7PBhMpweGcYvIW8q7m70/G367C6fAVywXzp/SCb2ohOwnI6aDYh6zU5byQlqSoa5dNZ3NA1pQb4tDIejQu0nUjN0MQXF5Gieb4819vMz4nZs58h/fXmKybcPYAD9wt7dB3
+ 9k03WK43
+ VfWBZWiL9/zdQWCn8B/0CEzu+GR35p/0/VdfWJslx8go8rXFfm/WVgp6v5oqgba8pgJ1FIMWwRGBdMdUvNieA4iCphLI63dEQEpOVTYdRAWwUfP5pipBP7CHyZSmIq4AixBicQAbsWn9cDAu8qBH3pbl5zFTFqW3Xya6MOMg8SMR5h0bGbu7SHaiIO/z9OfhpaECbcj3WK8KmrI9lskQYcf904+gy5jZU+HJr9WrbNLXQN/zPKanWoDfsopzJXxKJX1H96nPJdi1FehcR3pY0GrzCF413rm19M0pnIuoM0vUMo+rDwYz0SDvTkMyEHVUwmXNpg87qcUn11X+1uiK3mgK7t6GtetI/LbXB3CMRs5SgQuiyrtac8+ak9E5OYcZZuRtRMJvlhQAKjxys7H1l1F0N51NDQJTfUl1vtggF4Zssm6/steoedc5jJCmigioOe94fhNdsR61O8IjOXWsundgLTj/b7KrDh6sCjkIU0/XsfWU3JNyJgVd8YyGNfUZaw8wrGhng9mBps2pwpYUFC0lQbQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,115 +94,16 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] mm/secretmem: alloc_lock serializes faults across distinct
-  offsets and IPIs
-- [Medium] mm: unkillable mutex_lock() across GFP_USER allocs in
-  secretmem_fault()
-- [Low] mm/secretmem: unreachable retry label and -EEXIST path in
-  secretmem_fault()
---
+Hi Enze,
 
-commit 70dd9647cde2f2a0b22fa19044bcf4c5ce6aaef6
-Author: Qi Wu <shijing.wuqi@linux.alibaba.com>
+Thanks.  I rebased the series on the latest mm-new and reposted it as v3,
+with the fixes split into one patch per overflow:
 
-mm/secretmem: avoid spurious SIGBUS on concurrent faults
+https://lore.kernel.org/all/20261211030914.2026084-1-liujinlong176@163.com/
 
-This commit adds a per-inode mutex to secretmem_inode_state to serialize
-folio allocation, RLIMIT_MEMLOCK accounting, and page cache insertion in
-secretmem_fault(), preventing concurrent faults on the same offset from
-charging twice and failing with a spurious SIGBUS.
+The region merge fix now follows the damon_for_each_probe() loop.
 
-> diff --git a/mm/secretmem.c b/mm/secretmem.c
-> index b3f79ad56790a..d977db890ba7f 100644
-> --- a/mm/secretmem.c
-> +++ b/mm/secretmem.c
+Thanks,
+liujinlong
 
-[ ... ]
-
-> @@ -127,14 +130,41 @@ static vm_fault_t secretmem_fault(struct vm_fault *=
-vmf)
->  retry:
->  	folio =3D filemap_lock_folio(mapping, offset);
->  	if (IS_ERR(folio)) {
-
-[ ... ]
-
-> +		mutex_lock(&state->alloc_lock);
-
-[Severity: Medium]
-Can mutex_lock(&state->alloc_lock) block unkillably while the holder is in
-reclaim or OOM handling?
-
-Since secretmem_vm_ops has no map_pages, waiters enter this mutex holding
-mm->mmap_lock for reading and mapping->invalidate_lock shared.  The holder
-runs GFP_USER allocations in folio_alloc(), direct-map splitting, and
-mem_cgroup_charge(), which can block in reclaim, memory.high, or OOM.
-
-If a waiter is chosen as an OOM victim, it ignores SIGKILL and cannot exit
-to drop its secretmem fd.  Since __oom_reap_task_mm() skips VM_SHARED file
-mappings, the OOM reaper sets MMF_OOM_SKIP and the OOM killer must kill
-additional processes.
-
-Honoring FAULT_FLAG_KILLABLE with mutex_lock_killable(), and unlocking
-mapping->invalidate_lock plus release_fault_lock(vmf) before returning
-VM_FAULT_RETRY on -EINTR, avoids unkillable waits.
-
-[ ... ]
-
-> +		folio =3D filemap_lock_folio(mapping, offset);
-> +		if (!IS_ERR(folio)) {
-> +			mutex_unlock(&state->alloc_lock);
-> +			goto mapped;
-> +		}
-> +
->  		folio =3D folio_alloc(gfp | __GFP_ZERO, 0);
-
-[ ... ]
-
->  			folio_put(folio);
-> +			mutex_unlock(&state->alloc_lock);
->  			if (err =3D=3D -EEXIST)
->  				goto retry;
-
-[Severity: Low]
-Is the -EEXIST retry path still reachable now that state->alloc_lock
-serializes insertions?
-
-secretmem_fault() is the only path that inserts into a secretmem mapping,
-and it re-checks filemap_lock_folio() under state->alloc_lock.  If
-alloc_lock is kept, filemap_add_folio() can never return -EEXIST, leaving
-this branch and the retry label dead code.
-
-[ ... ]
-
->  		addr =3D (unsigned long)folio_address(folio);
->  		flush_tlb_kernel_range(addr, addr + PAGE_SIZE);
-> +		mutex_unlock(&state->alloc_lock);
->  	}
-
-[Severity: Medium]
-Does holding state->alloc_lock across the entire miss path unnecessarily
-serialize first-time faults on distinct offsets?
-
-Concurrent threads faulting unrelated pages of a shared memfd_secret
-mapping now serialize behind one mutex held across folio_alloc(),
-direct-map splitting, mem_cgroup_charge(), and flush_tlb_kernel_range()
-(a synchronous all-CPU IPI on x86 without INVLPGB).
-
-Holding alloc_lock across flush_tlb_kernel_range() is unnecessary because
-filemap_add_folio() has already inserted and locked the folio.  Waiters on
-the same offset also call filemap_lock_folio() while holding alloc_lock,
-sleeping on folio_lock() during finish_fault() and stalling other offsets.
-
-Calling filemap_add_folio() before secretmem_account_folio() and
-set_direct_map_invalid_noflush() would serialize same-offset faults via
-the page cache and folio_lock() without an inode-wide mutex, removing the
-folio on error and guarding secretmem_free_folio() with folio_test_uptodate=
-().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210032522.2762=
-8-1-shijing.wuqi@linux.alibaba.com?part=3D1
 
