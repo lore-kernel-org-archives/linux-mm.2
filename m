@@ -1,130 +1,104 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3ACE1606A31A
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 12:05:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6EA0A606A325
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 12:09:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qGHw6PpQ
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=qe/5bfXj
 Received: by kanga.kvack.org (Postfix)
-	id 5A5CE6B06EA; Fri, 11 Dec 2026 07:05:58 -0500 (EST)
+	id 5873A6B06EB; Fri, 11 Dec 2026 07:09:40 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 57D576B06EB; Fri, 11 Dec 2026 07:05:58 -0500 (EST)
+	id 537B56B06ED; Fri, 11 Dec 2026 07:09:40 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 4929F6B06EC; Fri, 11 Dec 2026 07:05:58 -0500 (EST)
+	id 4257D6B06EE; Fri, 11 Dec 2026 07:09:40 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 2431C6B06EA
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 07:05:58 -0500 (EST)
-Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id B9A4AA0A9F
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 12:05:57 +0000 (UTC)
-X-FDA: 85531573554.11.5B1E7E9
-Received: from mail-ed1-f43.google.com (mail-ed1-f43.google.com [209.85.208.43])
-	by imf25.hostedemail.com (Postfix) with ESMTP id 83700A0011
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 12:05:55 +0000 (UTC)
-Authentication-Results: imf25.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=qGHw6PpQ;
-	spf=pass (imf25.hostedemail.com: domain of krystianmkaniewski@gmail.com designates 209.85.208.43 as permitted sender) smtp.mailfrom=krystianmkaniewski@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 223496B06EB
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 07:09:40 -0500 (EST)
+Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id A59ADC09E1
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 12:09:39 +0000 (UTC)
+X-FDA: 85531582878.22.C910794
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by imf19.hostedemail.com (Postfix) with ESMTP id 841211A000C
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 12:09:37 +0000 (UTC)
+Authentication-Results: imf19.hostedemail.com;
+	dkim=pass header.d=arm.com header.s=foss header.b="qe/5bfXj";
+	spf=pass (imf19.hostedemail.com: domain of yeoreum.yun@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=yeoreum.yun@arm.com;
+	dmarc=pass (policy=none) header.from=arm.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796990755;
-	b=CM+IGwlOACrsb+i+6x8C2e/k67BvXU2l1WO5mQHIP41tZPtrJSp2gMkhvXdydQb5skIN2v
-	TsVBnuB1P/15OdiL7d4ZVC9apOLYHZKjrAJiQqACupzC9ObjaOjhW7eE0QAdmI9hi7z0eX
-	KjlxY+w57UCekBuPmxj5tQPc5UDtvWg=
+	t=1796990978;
+	b=XVB5vzukarb5Dc06gbr+bkwquHBwri+dylWPLI2EyuiKaJXIjyOpFvZ1DSpNaLrTaLfKta
+	sqSb6LeaMw92XvCHqQU9rb+ArxznnIdUCzTs+ontv8swirzCb3C2BUYloyH2W4pjcY/GKq
+	LX3dXQnYfl7hHXvtfB6gADqLnJMxMI8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796990755;
+	s=arc-20220608; t=1796990978;
 	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=NfhfkZXq9M7EImqOXn4kT15V1h2wvTGlZpRiTmjU6qo=;
-	b=e08YUHX9AEm3JQhpCezM3uVdLRox9UqgvynQLucarCna8/izkED62TxxWLoGV6SdkglEKG
-	u4G/wuayaZybIBvi3n0baTe4MGOYGtGO24b99lvUXF5REhWZ0rdm9nXu4o4t9GNo0HLYQN
-	fVH9Y2VmIG1FYDhh5suwjdCM+SOMAvY=
+	bh=VHmfWSGBZk+E9k3t12E3oWasWky1xCNxFVgJ3iEAU+o=;
+	b=pGUNAU7e93BZr6DwLzIlDw3NerDyQDIUy6VjBanNmX/hGQhNUouANVRM5RIkSSRokGpCKU
+	fyvw92Po0GGlsTBGWZWmcbpC3Wy1VU4YwwJ+RKU/T7xqhVXPE13Sp7IM5H6jjSGkgrZ01h
+	dhK0L77JXzPePUyCSacvzO0zIG0naoE=
 ARC-Authentication-Results: i=1;
-	imf25.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=qGHw6PpQ;
-	spf=pass (imf25.hostedemail.com: domain of krystianmkaniewski@gmail.com designates 209.85.208.43 as permitted sender) smtp.mailfrom=krystianmkaniewski@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
-Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6b88d143160so839611a12.1
-        for <linux-mm@kvack.org>; Fri, 11 Dec 2026 04:05:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796990754; x=1797595554; darn=kvack.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NfhfkZXq9M7EImqOXn4kT15V1h2wvTGlZpRiTmjU6qo=;
-        b=qGHw6PpQlvg2V5/UwWEUlmv8M/bhLBnNlk4EyOZcygoqy1ztpNWi/YJJZZ2JMP2P4/
-         ML5NrCwyjGmG95M4xWafyYNYwFIBEqI0kvqe2CSf3qQOs3PfYXspXWSyEs2aFQeOa89H
-         OOKCScnDg61wVFaIJM82yCdIER1UkL7LY5cLLlXmx6evax4v51JrpADMKuQ8HHYEaLkU
-         PMDqaNU+sf49qWtDm/dVdhLvKFq9dOmlkPcsugaE26Sg+i2lLah5goNPVOCia7GEmAzT
-         uWZY6g7D8Bm5LwQM/dtz5Uj/EbooUBCTvN1Ze8Pxk1QkIsgIZInxI5CDsgwxrLcf2Gm/
-         zAbg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796990754; x=1797595554;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=NfhfkZXq9M7EImqOXn4kT15V1h2wvTGlZpRiTmjU6qo=;
-        b=rBgGa2E+zwRVGM0sTJFldhj7NoUZptJZFWZTozLV8uwNKcZaGfeHuqsa0zlyirOo5w
-         uVRgkbGpIN+/3PjiHTmVABJCCQflGNykYSVIuHGf7W3HXZd4PXA1D9SU97Y9sDpfX3aM
-         t3d7liNIftpWmx0RKyrmsBsMr4hl2yRi430LZB3CK8W5KvUX6FH+Nr9z4szY2Hhqevec
-         7+a8M9KXKWfL7s6+O3SWMQN3SqS+btjMDpk1r3+qtduW85/1oR19jqQ4i21OSIS/FbvD
-         fQuqMrdmt9TsCecOjIek/cDuxSpLdkt0h6sQUCIX+jYpgM0TLiVMnf3bV1YRBJS27GzJ
-         Ep5w==
-X-Forwarded-Encrypted: i=1; AL+hErFY+j8jVb4ZBvng5EbtFo/N32H4XqPjizyMYBG65Iouvfpl/JVgDCwkaVvpKPEcroVSBsmLVzkcJg==@kvack.org
-X-Gm-Message-State: AB4q+uF4y6mo5zLV6zJ/r2q7rgMWKAmhcrZJPhWFIIKEhhUxtTDbPtqk
-	e3neav/sP6BYt6XENiz8Vmmie8il81YOL2gUhAKGPUtNFjiHdU7RW0HG
-X-Gm-Gg: AZFdTZdYuTuhv2jxuKA480d1RYUm+pCKdXxZAjUZMJZcqUa53h23DIVMecjE8GAtTma
-	2wtqAh7AnWPd3PhCk4cnyUov4M2ZMH+0flNbXyhYfbZSpDB92ecoc5QZeLqu8xEpWuUB0N/4r6x
-	ptACNVE/NhpZWppZkwgGpjOLZI0UQiRS0j4NpSoZPd6QW/2QcldalbyRuOJfXd9p9ZqIiBpSsKB
-	UaMc9K5zisvp3LNUEWNCwW9pFPV7Bs5Lcvpu2CxbkBsb6OLHU3Wp1pFZaJrrIzhbtq6HzSSlTO2
-	rjNJzhGX0ZnsSYKvVXDCvKOApZ7khYhgHJGcFXKgvA5e8Rash1LQgIwRc3i4mf6V3Gj9pcVUWjK
-	UXHiJU2XZEwWPHowfnyIwVoSflVy72lJiPRenHJ2WHjQEYGzzhxvGcXgKdiafVFyFenp2+uTgQG
-	wEdlwtrdIleq4kjcJYPL6B2N7Y26Z1fb69i72TMS5rFu3aJuGo3YQLh8qvLcNuy0do3uZubfi0D
-	SbaP8cCSmbNeG1hFRx6zH5VQKDMwgla09+vWNUC+wx1QsbQZpzPskCK/71jIn0fE5VgRgcH4QbB
-	leIuuRjEc1/Mr3xOhuuNeTjsQDQZsSrBTo5sdjncsgvd5Q2HC1UleOcyxdU40udgZearNlhvlsq
-	Z4paVnqQtwblTE3BrhuKE5XWKjiKDLTVeCI906BRqggA4au4w6bgcdJ5UUQg+2mHLk8UZgJ9Je2
-	oMasLkQeb84KDTdvdUTqyzr1evCasSHH8oUy5EyBX6jojSg5eIrwdttjnO2nQaQzk=
-X-Received: by 2002:a05:6402:c6c3:20b0:6bc:6c5c:c785 with SMTP id 4fb4d7f45d1cf-6c16c6c69f1mr1006613a12.7.1796990753778;
-        Fri, 11 Dec 2026 04:05:53 -0800 (PST)
-Received: from [192.168.100.100] (87-205-15-91.static.ip.netia.com.pl. [87.205.15.91])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c15fda206csm661268a12.8.2026.12.11.04.05.53
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 04:05:53 -0800 (PST)
-Message-ID: <18525572-c2ae-4464-a193-8c5f6050d566@gmail.com>
-Date: Fri, 11 Dec 2026 13:05:52 +0100
+	imf19.hostedemail.com;
+	dkim=pass header.d=arm.com header.s=foss header.b="qe/5bfXj";
+	spf=pass (imf19.hostedemail.com: domain of yeoreum.yun@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=yeoreum.yun@arm.com;
+	dmarc=pass (policy=none) header.from=arm.com
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id A12AF1476;
+	Fri, 11 Dec 2026 04:09:33 -0800 (PST)
+Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 593C53F632;
+	Fri, 11 Dec 2026 04:09:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796990976; bh=YjXjPgQP/SyIWZWJ9i0Lih8G6Jfv5qtr+qFhtLUda1I=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=qe/5bfXjkCKPtG1RP2h7crk+xuH51a7vtYA90Qu8Y6IiikeMhbjOn4TkEnHiLNMkK
+	 WmDqtd7qFR84Q827MlrydNf8otXYMjN7/uzP00JqEgJsBgvYYW8yQMxVF7pb52mZgy
+	 KLRN1ErQ9xww1ZiJXPmQBhF7FuPUxKeIqyDWNyc8=
+Date: Fri, 11 Dec 2026 12:09:30 +0000
+From: Yeoreum Yun <yeoreum.yun@arm.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: Yeoreum Yun <yeoreum.yun@arm.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+	John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>,
+	linux-mm@kvack.org, Jan Kara <jack@suse.cz>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>, Jann Horn <jannh@google.com>,
+	Pedro Falcato <pfalcato@suse.de>,
+	David Hildenbrand <david@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Harrison Crosse <harrison@crosse.dev>
+Subject: Re: [PATCH v2 1/4] mm: gup: handle fault retries in __mm_populate()
+Message-ID: <axvn-svUe8oGyRIU@e129823.arm.com>
+References: <20261210-infinite_mm_populate-v2-0-e895230d07d5@arm.com>
+ <20261210-infinite_mm_populate-v2-1-e895230d07d5@arm.com>
+ <sashiko-outbox-262960@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [syzbot] [mm?] INFO: rcu detected stall in __dentry_kill
-To: syzbot <syzbot+f8ccdac0a7eede0e1ae5@syzkaller.appspotmail.com>,
- akpm@linux-foundation.org, hannes@cmpxchg.org, jackmanb@google.com,
- linux-kernel@vger.kernel.org, linux-mm@kvack.org, mhocko@suse.com,
- surenb@google.com, syzkaller-bugs@googlegroups.com, vbabka@kernel.org,
- ziy@nvidia.com
-References: <69a69eb7.a70a0220.135158.0008.GAE@google.com>
-Content-Language: en-US
-From: Krystian Kaniewski <krystianmkaniewski@gmail.com>
-In-Reply-To: <69a69eb7.a70a0220.135158.0008.GAE@google.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <sashiko-outbox-262960@kernel.org>
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 841211A000C
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 83700A0011
-X-Stat-Signature: abgtsiasuh1qkeyhsqg8etcpyud8g5hf
-X-Spam-Status: No, score=-9.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+X-Stat-Signature: tqwfku6e7rfwn9mpjborf9bq8pyhhs71
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796990755-755879
-X-HE-Meta: U2FsdGVkX1//FxPAeeNdN6l+G6L/RDke6fwnXg42O/lM7wSj9UEyeT8LmV9KHRgcEuM3oXejb+gFySNHsl+TGtX+XfxSTakQggzrcjyeExiYJg9sKt252xH9PLp7Mp3q/t9KIwZJLBh2Kr0LVQi+W6Ms+fSnImChyQj50C9DJNI7vK3A6Ns5w3vk+SmTrNrYwDgl03dByoXc+vATBDKw21hCFpA88VfMRf/xZcAhmHOcfpqt1BphfQtv1NdH1iUPCTWt5urox6heLxQnzAmQOK58wTqt1lmAvY81uF9+U/Bc9TlmSmtedJwBFRZamWDWkdXEBvHtZOrwRw6HT4rzQJRjhivwBQ6o6NFhzzZZJeuDUUlmRnKp+5TSzg92jQ5yWICr8G7jno/Tf8ISUWlY0idWGOEuTouJ74u6QNDAHUPqOdLulHofTbTvacIw4TFVaMqTU/Q939MlJaX58BUlJ0WON2kVjYe6rDg24Z41YtGYq/brLOqNlMfFz5VGGTwRbwTm7FllwDU+08oyGJaQfx78F0Xd8djelMoR4NfgT/54RCKYUZs6W1aSxWd4nobpcft0ECrisgcXsbhQAXxPxc+rYuyB9WhSuPt8n+LDFt7v7VDa3rApgxZAHt/Baj0DU1az2AxVU+Om2+s3JlSkZ098GZ7TOr0BHNMEJLex2orcqaiZNN+7clM/ExL37jS5A06eYNcoLP8/vGgP4koVVfwn1/n9qdbRCbo+kHZ2h9pytTmVYgyPrIWrBqobZj06Bzut9l7Ar6A781y3mi4S40CidKK9sAtOKcMeFlJ68k3DTcR0c8d+bOHOQxGXSQgrzLboNKK/9BWHQE6IgpM6EkX4OARI4BjjIJrBxG3OVw3BTPZLfpf9OQIBlNU43MGQmT1IZrVf3d0EW7yQbI07lIzUt33Wfd6b+45aTff3kSg8vhnWzJ4jKZeIsCxF+c42WXjMUFLPz06UZD2pHzB
- rk6pgedZ
- El09hf36+6QeRyjaaoFYwPvPtCNUjEeWTBSl94WUlIUPNTQ6YkaY0RopqTaIdAjqJYn/C+pAzt6QimXjm0hlpZsD0EUeQaezsWyCmvOiLD5X6ujgo6qQPC65lg06tRMOkQXp0NJeEDDYTfEhmMJ69B6cF8KmO4FksfI/H3/z/DbALEwKSVnQQNqb3B94aslz90g8UnT5T+VbZplPi1FM4kcFRSn5vJmihA0WlrGK18SHNRgwhQMsP5ulgwhwAAfX0gWqvzTlQKYVUgdRSdMulg44QAhH9hrDZ6Pbnk7VRlbx/j4JueQhmofe/C0GJaDL01GhSd+Hp4VoITB6Q/rSrTcRAGz5ENG/Y5QtPE4LAkVWcnE+SmdvwiV0Pe/D0k6W/j0LOMtw2eQdoBMXPDNPbf+GGsdr3FvoebuaGLqYk/Vf709UwP6vMBZQKeEwEpoJj8jZZ6gMLjY1YSmqqrthrc9uykTHvhfWST6I0nWw4lNOm88JT32vFKNA32wlyKeoh6FBrJMwZWINwd6ZIy9hSQu/ERcXcWtzgKySGIVMHyN8Kjie1SoJ6nTTKWF752hblmkLtSZgg+9aYirnP3ygJYZ0+j/Romfv8632R+EDsEg2UBQHmVcinNXJPT0viwoTAWRG7VhldGFuuQcBgiZELxTNDxKsEycKtBMY+/gYL4nfT6i8e+qKQfUsUBIxOTfJ/rxeLHvBH7hkWLX3QsoJ3RhCDlXcFEeO5ZXXAHPTEPl5ENI+p84RDXu2Bhi8bTsVjlH9QrMjzwMcnzJwgfs/hbAzt3kGghSNGLv3sNzDxzUhmGSUN4wmCV7NNYia6+tEtUl+ksVlFJBgLfDGyHGl0HZwKzvAlG37QWN5dkE7tTVOMxBnmapYICxtKya91VGBfE2b9jv1QsqtRUyrSQvWFDQqtxhxFAPfJV4ll9PXQaT/Dau0EcaMnAAoEtnmztuk2+n6KGhLoPHugv4ma6CQYIiInqfsl
- KrHCgMYl
- Q6kl1W9XtrmU886LKtMhSdlMHC1+tzgX6G8mvXEkz2YihLRe5hd/a+bbnfFXYlsbDga/E+/GhkXGa8QsrOnCdYNLxrI8Ct5VAHgkQW/s0xb/sZsduOfBKXYKyJEtPkAjSy8noImm05i3oBc1yCGk4xGITKv7SN9VpyCGcee02e7rqfksv1AOpoyv2b0GOZ4weg2ZKSkPRpgW0uaPRuvaRaZ5Npoo992QBUuZaVmg6HlW70tyYae8BHZLB59WEU0XJLFI1bTpT4xhhHpZnwGo8JN0dKw3c8Xi8WX+PP4JI7Tn39frSk61kGndXOUjtMRJQeWkpOAqPUex2npPPe1hdatPQWvMyuFyOCAAhS19MahHvfPXqxQ2lq/+jEzRQw9Z9A3n0dUSvd/2WVu0bMfAMdNLXP4h+K4lKZDS40qib9XdpJ9o252WSBEoEKSRVDsCXR7tO9lf5YbAcEDC2Gbmd7gYztcA8yz8rrwMkVvhYA7wWrXzDuqNjtYtBijZjO/nSfb16Uolj6oApLtoHpeiSQuChWYeIEnzPGKff232U6RvcrnXpPiVwE4sR+TSoziPnm9XxOy2icNHmPPl+43MMuQ6LmvmY8v5E7InI+fPbqBwD/KVm2SYng==
+X-HE-Tag: 1796990977-298767
+X-HE-Meta: U2FsdGVkX1+7BveAU7Te711ao/ylFNTxEcR5Txcf0tULdoQYzySDRGHmRlyxL3QQJmKP4bwJGIQ/IxNvNAVgOZXEP08KAgCIwOykoGojNaCrLYAFbZiEpUGcu826+m3gmbRSaneAH8OWuuAdiZiodt7T2C8T0BKAUTcJ9jwPMZiYoS1WtE2IP2dYNQvdphSXmkqKt7CNnXBBmz31ezrxI1s3V3ENyso5v2jkMn2cbKpHhV14OJAbYSCmTrweB1DnAu8kEJua6aKHIPQiT6NX7QxgXq3Nw7z1KzjVoL7bfqSYRdllYGYS1c0AWeAfUqg88JDgupQ5FXoF6hQMj7IZRsSZ7P9qKj7M44CGmLQ1H04EwHl62F4mESg3pFSUPeWfDoctCvpRBbn1gSzuB1nw1sPbMLcP4bbGC1rTbPnriWizK6ik9qXreLdu1dJMxqy+h0rlmA2x8Lc/qYugtg4fkSvsyd7UqO0ROdRgz/DJYG+DbvhZhDkgvi32k6s2mUfYIRub8slcSn6qWnC67ZBegFf2t+P9EnAAptoAasz0YD7MijzJkEzN7nh6aYhk8UTN5R5k8ws9unffHpGwsh5wKlTMkyZNzeBHRbWTIccFaVJJIrbr8DMkEWRCvYuT0jHIrFkzFctYwZuo+wcKhDWWf4G0yPc00JPIFOiuED9dyMjBtUGpNvVi8Sil+EEJtx4ejmxJtFo5Uco5c/T219kIB0mHzqPgPAWNGKhHjfHjv/Vg5/U/wICnm6Rpm9FOTFUals3s0rq9YlFKAcq188AsUhNyHl3EEudWrhq2TzRdBLXrdxvTu9+SF2VThcg3L6AnDo5gx6z+ZGbIcU+au+Zf1CO5diYDAEjTkpYyg+YYC6ao2PV3FO9Chfb2r1tdrI9Wk3HIr8C/pRF2AAqMO9ZAOVTW8wkgkhSrUOgCIexnpJ3Xy15fT0KZI4rCfDic0EqDn4aQTmd8QZ99XxYi2ax
+ hF5bAqH6
+ PflPFDsZ/pCF+WG5td9stjUiO1pYQbzyDmmaCrBnvmCbvuuPDGPrc/O0g5nKiILahfo+PUMgx4pdmxiWcPO/QMtW47apdjgksD9LBkTH/SC74AjWrROk8K/IsYFm4Ks3EIVExKbcFa52H3J/YLvlWNZQqj2K1xEM0/4ROSDnhAr/W/cyi2HDtSfZGwQpy4071zwApCHXdUx5WqcE/cEHgFcd3lU2shtY3WNq0Q7X7vGb2RtOVRJU20uTj4VpTU33nPaawb4hGi4x7J+9dxWUWCsrlXWc5hBqwIU54s1S0FXrInRdITcu1Gs6RZBu6UbnqEaMEzaH6ITk1njUaFZjf8bqC9ecEbFJKsehkL+iWfeu1uNVNh7xFV2XBqBamMZucUZGKLT04xFjJcrh97CTMT/NkIjZX+T08rd3gbwrEIdJj3LNBfNOnQhNXi4ipXgOA/1VH8K/t/Y/WFGZpgeUKNvVBk8P4BmexdWs40dfeR0+acbVQkBHAKsOoxQCk3E2FR+BarA0NbnTU0LedRUFUCh2ncY3Iy+AygJRFKdjFFVx4dKsetgherTRA0L2/cR8sR910ABs6kttbpN8bW9nx29+kVzQToh3i4pU752uA3Kp98of6cAwO/xKmIdowaB0lTndN0hMLXyj/F6WpIJbg8OXddJxw6U1/h29UWQcX8r9MuIw=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -133,177 +107,93 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 3/3/26 09:41, syzbot wrote:
-> Hello,
+On Fri, Dec 11, 2026 at 09:09:40AM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] mm: __mm_populate() drains LRU batches on every 1-page retry
+> --
 > 
-> syzbot found the following issue on:
+> commit 7264aed69ec7da95b9655a8c5db717236d555331
+> Author: Yeoreum Yun <yeoreum.yun@arm.com>
 > 
-> HEAD commit:    2f9339c052bd Merge tag 'spi-fix-v7.0-rc1' of git://git.ker..
-> git tree:       upstream
-> console output: https://syzkaller.appspot.com/x/log.txt?x=17ee2d5a580000
-> kernel config:  https://syzkaller.appspot.com/x/.config?x=af6ed0125ed44356
-> dashboard link: https://syzkaller.appspot.com/bug?extid=f8ccdac0a7eede0e1ae5
-> compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
+> mm: gup: handle fault retries in __mm_populate()
 > 
-> Unfortunately, I don't have any reproducer for this issue yet.
+> This commit tracks when __get_user_pages() drops mmap_lock in
+> __mm_populate() and retries a single page with FOLL_TRIED via a new
+> __populate_vma_page_range() helper.
 > 
-> Downloadable assets:
-> disk image: https://storage.googleapis.com/syzbot-assets/80058c3aa6af/disk-2f9339c0.raw.xz
-> vmlinux: https://storage.googleapis.com/syzbot-assets/b80f7bb94c82/vmlinux-2f9339c0.xz
-> kernel image: https://storage.googleapis.com/syzbot-assets/2aca3560fd76/bzImage-2f9339c0.xz
+> > diff --git a/mm/gup.c b/mm/gup.c
+> > index 00e61a5aebcf7..077d2b7e71fc6 100644
+> > --- a/mm/gup.c
+> > +++ b/mm/gup.c
 > 
-> IMPORTANT: if you fix the issue, please add the following tag to the commit:
-> Reported-by: syzbot+f8ccdac0a7eede0e1ae5@syzkaller.appspotmail.com
+> [ ... ]
 > 
-> bridge0: received packet on veth0_to_bridge with own address as source address (addr:8a:88:71:a0:4a:94, vlan:0)
-> rcu: INFO: rcu_preempt detected stalls on CPUs/tasks:
-> rcu: 	Tasks blocked on level-0 rcu_node (CPUs 0-1): P10337/1:b..l P10386/1:b..l
-> rcu: 	(detected by 1, t=10503 jiffies, g=42749, q=1178 ncpus=2)
-> task:syz.1.1104      state:R  running task     stack:26792 pid:10386 tgid:10385 ppid:5832   task_flags:0x40054c flags:0x00080002
-> Call Trace:
->  <TASK>
->  context_switch kernel/sched/core.c:5295 [inline]
->  __schedule+0xfee/0x60e0 kernel/sched/core.c:6907
->  preempt_schedule_common+0x42/0xc0 kernel/sched/core.c:7091
->  preempt_schedule_thunk+0x16/0x30 arch/x86/entry/thunk.S:12
->  __raw_spin_unlock include/linux/spinlock_api_smp.h:169 [inline]
->  _raw_spin_unlock+0x3e/0x50 kernel/locking/spinlock.c:186
->  spin_unlock include/linux/spinlock.h:389 [inline]
->  zap_pte_range mm/memory.c:1959 [inline]
->  zap_pmd_range mm/memory.c:2021 [inline]
->  zap_pud_range mm/memory.c:2049 [inline]
->  zap_p4d_range mm/memory.c:2070 [inline]
->  unmap_page_range+0x152f/0x4840 mm/memory.c:2091
->  unmap_single_vma+0x153/0x240 mm/memory.c:2133
->  unmap_vmas+0x295/0x590 mm/memory.c:2171
->  exit_mmap+0x1ef/0xa30 mm/mmap.c:1302
->  __mmput+0x12a/0x410 kernel/fork.c:1174
->  mmput+0x67/0x80 kernel/fork.c:1197
->  exit_mm kernel/exit.c:581 [inline]
->  do_exit+0x78a/0x2aa0 kernel/exit.c:959
->  do_group_exit+0xd5/0x2a0 kernel/exit.c:1112
->  get_signal+0x1ec7/0x21e0 kernel/signal.c:3034
->  arch_do_signal_or_restart+0x91/0x770 arch/x86/kernel/signal.c:337
->  __exit_to_user_mode_loop kernel/entry/common.c:64 [inline]
->  exit_to_user_mode_loop+0x86/0x4a0 kernel/entry/common.c:98
->  __exit_to_user_mode_prepare include/linux/irq-entry-common.h:226 [inline]
->  syscall_exit_to_user_mode_prepare include/linux/irq-entry-common.h:256 [inline]
->  syscall_exit_to_user_mode include/linux/entry-common.h:325 [inline]
->  do_syscall_64+0x668/0xf80 arch/x86/entry/syscall_64.c:100
->  entry_SYSCALL_64_after_hwframe+0x77/0x7f
-> RIP: 0033:0x7f663f59c799
-> RSP: 002b:00007f6640521028 EFLAGS: 00000246 ORIG_RAX: 000000000000001c
-> RAX: fffffffffffffffc RBX: 00007f663f815fa0 RCX: 00007f663f59c799
-> RDX: 0000000000000017 RSI: ffffffffffff0005 RDI: 0000000000000000
-> RBP: 00007f663f632bd9 R08: 0000000000000000 R09: 0000000000000000
-> R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
-> R13: 00007f663f816038 R14: 00007f663f815fa0 R15: 00007ffe16d21cd8
->  </TASK>
-> task:syz.3.1088      state:R  running task     stack:26216 pid:10337 tgid:10337 ppid:5827   task_flags:0x40064c flags:0x00080001
-> Call Trace:
->  <TASK>
->  context_switch kernel/sched/core.c:5295 [inline]
->  __schedule+0xfee/0x60e0 kernel/sched/core.c:6907
->  preempt_schedule_irq+0x50/0x90 kernel/sched/core.c:7234
->  irqentry_exit+0x17b/0x670 kernel/entry/common.c:239
->  asm_sysvec_apic_timer_interrupt+0x1a/0x20 arch/x86/include/asm/idtentry.h:697
-> RIP: 0010:__sanitizer_cov_trace_pc+0x3f/0x70 kernel/kcov.c:217
-> Code: 05 12 a9 00 01 ff 00 74 1b f6 c4 01 74 07 a9 00 00 ff 00 74 05 e9 d1 30 88 09 8b 82 54 16 00 00 85 c0 74 f1 8b 82 30 16 00 00 <83> f8 02 75 e6 48 8b 8a 38 16 00 00 8b 92 34 16 00 00 48 8b 01 48
-> RSP: 0000:ffffc90004ba7188 EFLAGS: 00000246
-> RAX: 0000000000000000 RBX: ffffea0001354c80 RCX: ffffffff827e8e11
-> RDX: ffff888020f90000 RSI: ffffffff827e8b0d RDI: ffff888020f90000
-> RBP: 0000000000000000 R08: 0000000000000001 R09: 0000000000000000
-> R10: 0000000000000001 R11: 0000000000000000 R12: 0000000000000001
-> R13: 0000000001640274 R14: 0000000000000000 R15: 0000000002b60289
->  __update_page_owner_free_handle.isra.0+0x6d/0x4d0 mm/page_owner.c:284
->  __reset_page_owner+0x93/0x190 mm/page_owner.c:321
->  reset_page_owner include/linux/page_owner.h:25 [inline]
->  __free_pages_prepare mm/page_alloc.c:1433 [inline]
->  free_unref_folios+0xaea/0x1790 mm/page_alloc.c:3040
->  folios_put_refs+0x53c/0x840 mm/swap.c:1002
->  folio_batch_release include/linux/pagevec.h:101 [inline]
->  shmem_undo_range+0x5e5/0x1570 mm/shmem.c:1149
->  shmem_truncate_range mm/shmem.c:1277 [inline]
->  shmem_evict_inode+0x39e/0xbd0 mm/shmem.c:1407
->  evict+0x3c2/0xad0 fs/inode.c:846
->  iput_final fs/inode.c:1966 [inline]
->  iput.part.0+0x605/0xf50 fs/inode.c:2015
->  iput+0x35/0x40 fs/inode.c:1981
->  dentry_unlink_inode+0x2a1/0x490 fs/dcache.c:467
->  __dentry_kill+0x1d0/0x600 fs/dcache.c:670
->  finish_dput+0x76/0x480 fs/dcache.c:879
->  dput.part.0+0x456/0x570 fs/dcache.c:928
->  dput+0x1f/0x30 fs/dcache.c:920
->  __fput+0x519/0xb40 fs/file_table.c:477
->  task_work_run+0x150/0x240 kernel/task_work.c:233
->  exit_task_work include/linux/task_work.h:40 [inline]
->  do_exit+0x829/0x2aa0 kernel/exit.c:971
->  do_group_exit+0xd5/0x2a0 kernel/exit.c:1112
->  get_signal+0x1ec7/0x21e0 kernel/signal.c:3034
->  arch_do_signal_or_restart+0x91/0x770 arch/x86/kernel/signal.c:337
->  __exit_to_user_mode_loop kernel/entry/common.c:64 [inline]
->  exit_to_user_mode_loop kernel/entry/common.c:98 [inline]
->  __exit_to_user_mode_prepare include/linux/irq-entry-common.h:226 [inline]
->  irqentry_exit_to_user_mode_prepare include/linux/irq-entry-common.h:270 [inline]
->  irqentry_exit_to_user_mode include/linux/irq-entry-common.h:339 [inline]
->  irqentry_exit+0x1f8/0x670 kernel/entry/common.c:219
->  asm_exc_page_fault+0x26/0x30 arch/x86/include/asm/idtentry.h:618
-> RIP: 0033:0x4021000
-> RSP: 002b:0000000000000009 EFLAGS: 00010246
-> RAX: 0000000000000000 RBX: 00007f8bdda15fa0 RCX: 00007f8bdd79c799
-> RDX: 0000000000000000 RSI: 0000000000000001 RDI: 0000000000000001
-> RBP: 00007f8bdd832bd9 R08: 0000000000000002 R09: 0000000000000000
-> R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
-> R13: 00007f8bdda16038 R14: 00007f8bdda15fa0 R15: 00007ffe5ae86398
->  </TASK>
-> bridge0: received packet on bridge_slave_0 with own address as source address (addr:aa:aa:aa:aa:aa:1b, vlan:0)
-> bridge0: received packet on veth0_to_bridge with own address as source address (addr:8a:88:71:a0:4a:94, vlan:0)
-> bridge0: received packet on bridge_slave_0 with own address as source address (addr:aa:aa:aa:aa:aa:1b, vlan:0)
-> bridge0: received packet on veth0_to_bridge with own address as source address (addr:8a:88:71:a0:4a:94, vlan:0)
-> bridge0: received packet on bridge_slave_0 with own address as source address (addr:aa:aa:aa:aa:aa:1b, vlan:0)
-> bridge0: received packet on bridge_slave_0 with own address as source address (addr:aa:aa:aa:aa:aa:1b, vlan:0)
-> bridge0: received packet on veth0_to_bridge with own address as source address (addr:8a:88:71:a0:4a:94, vlan:0)
-> bridge0: received packet on bridge_slave_0 with own address as source address (addr:aa:aa:aa:aa:aa:1b, vlan:0)
-> bridge0: received packet on veth0_to_bridge with own address as source address (addr:8a:88:71:a0:4a:94, vlan:0)
-> bridge0: received packet on bridge_slave_0 with own address as source address (addr:aa:aa:aa:aa:aa:1b, vlan:0)
+> > @@ -2050,16 +2063,31 @@ int __mm_populate(unsigned long start, unsigned long len, int ignore_errors)
+> >  		 * range with the first VMA. Also, skip undesirable VMA types.
+> >  		 */
+> >  		nend = min(end, vma->vm_end);
+> > -		if (vma_test_any(vma, VMA_IO_BIT, VMA_PFNMAP_BIT))
+> > +		if (vma_test_any(vma, VMA_IO_BIT, VMA_PFNMAP_BIT)) {
+> > +			retry = false;
+> >  			continue;
+> > -		if (nstart < vma->vm_start)
+> > +		}
+> > +		if (nstart < vma->vm_start) {
+> >  			nstart = vma->vm_start;
+> > +			retry = false;
+> > +		}
+> >  		/*
+> > -		 * Now fault in a range of pages. populate_vma_page_range()
+> > +		 * Now fault in a range of pages. __populate_vma_page_range()
+> >  		 * double checks the vma flags, so that it won't mlock pages
+> >  		 * if the vma was already munlocked.
+> > +		 *
+> > +		 * If we dropped the mmap_lock due to VM_FAULT_RETRY, retry only
+> > +		 * the faulting page with FOLL_TRIED, so the fault handler
+> > +		 * reports errors instead of making us retry forever.
+> > +		 *
+> > +		 * The VMA may have changed while mmap_lock was dropped.
+> > +		 * This is acceptable since this function looks it up again
+> > +		 * and populates the mappings currently covering the
+> > +		 * requested range, rather than preserving the original VMA.
+> >  		 */
+> > -		ret = populate_vma_page_range(vma, nstart, nend, &locked);
+> > +		populate_end = (retry) ? nstart + PAGE_SIZE : nend;
+> > +		ret = __populate_vma_page_range(vma, nstart, populate_end, &locked, retry);
+> > +		retry = !locked;
 > 
+> [Severity: Medium]
+> Does clamping populate_end to a single page on retry cause
+> __populate_vma_page_range() to drain per-CPU LRU and mlock folio batches
+> after every single retried page?
 > 
-> ---
-> This report is generated by a bot. It may contain errors.
-> See https://goo.gl/tpsmEJ for more information about syzbot.
-> syzbot engineers can be reached at syzkaller@googlegroups.com.
+> When mlock() on swapped-out memory hits VM_FAULT_RETRY, the 1-page retry
+> queues a single folio into mlock_fbatch, and __populate_vma_page_range()
+> immediately flushes it via lru_add_drain().  That acquires lruvec->lru_lock
+> with interrupts disabled for one folio instead of coalescing across the VMA.
 > 
-> syzbot will keep track of this issue. See:
-> https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+> The following loop iteration also re-enters __get_user_pages() for the rest
+> of the same VMA while still holding mmap_read_lock(), repeating
+> gup_vma_lookup() and check_vma_flags().
 > 
-> If the report is already addressed, let syzbot know by replying with:
-> #syz fix: exact-commit-title
-> 
-> If you want to overwrite report's subsystems, reply with:
-> #syz set subsystems: new-subsystem
-> (See the list of subsystem names on the web dashboard)
-> 
-> If the report is a duplicate of another one, reply with:
-> #syz dup: exact-subject-of-another-report
-> 
-> If you want to undo deduplication, reply with:
-> #syz undup
-#syz dup: INFO: rcu detected stall in handle_softirqs (3)
+> Hoisting lru_add_drain() out of __populate_vma_page_range() into
+> populate_vma_page_range() and once at the end of __mm_populate(), similar
+> to faultin_page_range(), would preserve batching across retries.
 
-This report has the same root cause as the referenced bug. A delayed TAPRIO
-hrtimer callback causes advance_sched() to replay every missed schedule
-entry in a single interrupt. When processing one entry takes longer than
-its interval, the callback cannot catch up and the CPU remains in the
-hrtimer interrupt, starving RCU.
+This seems fair enough and I think we don't need to call lru_add_drain()
+per each VMA too.
 
-The different task and top-level function named in this report only show
-where the RCU stall was observed. They do not indicate a separate root
-cause.
+I'll move lru_add_darin() out of __populate_vma_page_range() with
+another patch.
 
-The common fix is commit 7a48731e43e3 ("net/sched: taprio: do not replay
-missed entries in advance_sched()"). The December retest used the net tree,
-which did not contain this fix.
+Thanks!
+
+> 
+> -- 
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261210-infinite_mm_populate-v2-0-e895230d07d5@arm.com?part=1
 
 -- 
-Krystian Kaniewski
+Sincerely,
+Yeoreum Yun
 
