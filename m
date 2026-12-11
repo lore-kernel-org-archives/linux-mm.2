@@ -1,106 +1,125 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A8EE3606A681
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 06:27:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3F1B3606A31A
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 06:37:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=uJawSWRf
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=rys+Gue7
 Received: by kanga.kvack.org (Postfix)
-	id B17046B05C7; Fri, 11 Dec 2026 01:27:12 -0500 (EST)
+	id 22EBA6B05CA; Fri, 11 Dec 2026 01:37:46 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id AC7326B05C9; Fri, 11 Dec 2026 01:27:12 -0500 (EST)
+	id 1DF0B6B05CB; Fri, 11 Dec 2026 01:37:46 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 9DC516B05CA; Fri, 11 Dec 2026 01:27:12 -0500 (EST)
+	id 0CDD86B05CC; Fri, 11 Dec 2026 01:37:46 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 72B196B05C7
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 01:27:12 -0500 (EST)
-Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id B3451160905
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 06:27:11 +0000 (UTC)
-X-FDA: 85530719862.14.52D3980
-Received: from mta0.migadu.com (out-241.mta0.migadu.com [91.218.175.241])
-	by imf25.hostedemail.com (Postfix) with ESMTP id F1E2DA000F
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 06:27:07 +0000 (UTC)
-Authentication-Results: imf25.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=uJawSWRf;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf25.hostedemail.com: domain of hao.ge@linux.dev designates 91.218.175.241 as permitted sender) smtp.mailfrom=hao.ge@linux.dev
+	by kanga.kvack.org (Postfix) with ESMTP id D4B6D6B05CA
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 01:37:45 -0500 (EST)
+Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 7634B1C42F2
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 06:37:44 +0000 (UTC)
+X-FDA: 85530746448.06.5D25520
+Received: from mail-yx1-f44.google.com (mail-yx1-f44.google.com [74.125.224.44])
+	by imf23.hostedemail.com (Postfix) with ESMTP id 7E16F140002
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 06:37:42 +0000 (UTC)
+Authentication-Results: imf23.hostedemail.com;
+	dkim=pass header.d=chrisdown.name header.s=google header.b=rys+Gue7;
+	spf=pass (imf23.hostedemail.com: domain of chris@chrisdown.name designates 74.125.224.44 as permitted sender) smtp.mailfrom=chris@chrisdown.name;
+	dmarc=pass (policy=quarantine) header.from=chrisdown.name
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796970429;
-	b=NenmGv4nVRHtedd8x7z+fM53+3r61peDh1elhblTrA7be9ag6blKakj3PQwOJNb4ukRllI
-	RlZXtlQ46NqiKYxu+Wg/XFcWDwJ7xAceDAaCUj7oEYgHojQ1Y28HzzQaApoYm8Nx42TaAu
-	l22dVXEpy+4eBSYLYJ0ObyhGgf9LUrA=
+	t=1796971062;
+	b=vJinbrcHoKG+UHt77gz+3DD+nVNDlv3xA/8cjig2JaHUczoUGLXHiNFWoEEIsz8UrhaQ+v
+	Rn2eWBz9gfywDZPKRnE1tqDwJb509Aten7geGc0NBOfhmnCc7eHhSbjIn0fTHMvtZzb3Qh
+	z4wGTn0oHNN33N5LN1Y7u3ThC02ZOuU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796970429;
+	s=arc-20220608; t=1796971062;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=7sIAjqHsqIXG1st4xevBDaJOnHBBg2xSEGPeJLegICc=;
-	b=BpP6llpCfi0oaJyFIbavCzQm5pP8u4NTNru/4ZeOFcmesoVzaam1WiSj6fOPlXMRxdhn3o
-	rkyHWkcxUGKpr8Cd5dX2FcCm/NfWMKdLsjT2Xdt/9sRrY0saN6AA1dhLkuZp47eoCbXDOy
-	goriUo6Be6XQ1tKVELP8oTsNcO1G+H8=
+	bh=GaMtTJcUGkWgQR1tzhsECrDGr8aPLjgOAHraA0l1xCI=;
+	b=x2Q4XoSmL0MYDX2iVZwHSCduHJHVbz7OK03VkOrSYjtdOSw0AS77QXG4PAO9H86oPoDBEt
+	k8uHGHYeKYokHXwH6u19LPT44O3JCV4SkUHx3rIzUrXG/CMcYYiguxJzA6ZVFNEILGn/cJ
+	Ktf4GT4Qmn6RhNDxcPpvnRzUOkMdjGI=
 ARC-Authentication-Results: i=1;
-	imf25.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=uJawSWRf;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf25.hostedemail.com: domain of hao.ge@linux.dev designates 91.218.175.241 as permitted sender) smtp.mailfrom=hao.ge@linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=42/DsMOGA8M8wy/zHshi60UrAE72A46g28wVJnf8liE=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796970426; v=1; x=1797575226;
- b=uJawSWRfV3rqAxTHwziOnl7sIYwPh6PaADtVuyKBOacLI2I8dcLkIgr6V5vYF6e9dCYl7q7o
- UP2rcjIk9vBWP3aN3fqSCx76L8tpatBjwo8QGWnMxit3/LxcZj5q510UtvqPxrGjFJqF0gCF0TJ
- WkWiedb1ADhQhx7/pwEKwbOw=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 742bd4feabc48bf9;
-	Fri, 11 Dec 2026 06:27:06 +0000
-X-Mizu-Trace-ID: 742bd4feabc48bf9
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <8682ec45-d1c1-4c4c-b77f-b3794a5bb5f3@linux.dev>
-Date: Fri, 11 Dec 2026 14:26:50 +0800
+	imf23.hostedemail.com;
+	dkim=pass header.d=chrisdown.name header.s=google header.b=rys+Gue7;
+	spf=pass (imf23.hostedemail.com: domain of chris@chrisdown.name designates 74.125.224.44 as permitted sender) smtp.mailfrom=chris@chrisdown.name;
+	dmarc=pass (policy=quarantine) header.from=chrisdown.name
+Received: by mail-yx1-f44.google.com with SMTP id 956f58d0204a3-679a2b5fe87so513025d50.3
+        for <linux-mm@kvack.org>; Thu, 10 Dec 2026 22:37:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chrisdown.name; s=google; t=1796971061; x=1797575861; darn=kvack.org;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=GaMtTJcUGkWgQR1tzhsECrDGr8aPLjgOAHraA0l1xCI=;
+        b=rys+Gue7ezxnwKmyysc4mzGnkSecx1cq2MT5UkYUoB3sPTLcgnyj+rY4xmuc9cWp6J
+         xxYSonrbGnhYOOjliz0QmPYZEA58FLlAUXL4oLDApq56JslD+KhmTRwxEC+P4tmb9t4e
+         Gt7NhGo0YC4z1B1zArQ8fOFrAtJ6qj0hjE27E=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796971061; x=1797575861;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=GaMtTJcUGkWgQR1tzhsECrDGr8aPLjgOAHraA0l1xCI=;
+        b=Yx6PqPkgPX7BA6XqLTCcDitJwDj4KKuSlCBESuhl6l9rZ0N6iMy5pmftUjoOGrIqE3
+         26Pjom7pZeQiMckgRIz4U2XD4I10qqhg85ppPcsPY2gi6DrsxAS30sXVbw+vgaDV3+ej
+         65roShcl16lffSlyhbWjgeybe7gu6sIvmXDK+wVYYltC0VyHLT98WHknsqmXWWKPgRhR
+         Srw8A7rHnzsQX4VB0/+g7pC5GoMdqRA7+Qqmt6o8SG+OYUjeH6DATU717XWNopWxITyJ
+         GOPLKG9JXYm2EhfE+hnHm4WLQ8kHhSoFLByeC4+bfBoq5K0C2NQL1gNA9MLZwJcyIYf9
+         oTGw==
+X-Forwarded-Encrypted: i=1; AL+hErFbQEbMpOmzFVcJgifGMYDqz6smKrGynCI9P9OOE++FMSyPdJkQnyFFW68hWUUT5UdKhefsd2/bLQ==@kvack.org
+X-Gm-Message-State: APuU4Z8JGsP0XX2PC4yWLZhSixFCFNrIe8CcWl9r3M18m+vAapneMLEi
+	bgKCkebC+GqbbcE7HaP0uQLjH8DlAgkKIu/uH+WOL+8gba6zYfxseZJJnzx6UyJsxeo=
+X-Gm-Gg: AZFdTZeIoCOnCfX8woG+qqBlCXdi1RyXT0che2yjSoII8oy3fTCqrb8y08aaHiG6N+h
+	/2BfDqCmX1O339f8FKDxOIIWXtWcKeU/w/3WzkwNUvz6ecOCOH3g2gFvgg0Y3FVsvRkvArQTlED
+	wt9GrjkDWrl7mA6mZK+d7jE2OClDPjqitXvtgSlGTT0yS5m1+o8KG0O/4TCp0lrFU+TwOqBSwOG
+	2/AB2xk8OSwd02EuB2t4nYF6KOC9A8vSYgbLpxOBLRJzg+KXqn1+O1FF9AWwja1KTPBs7ovotHN
+	vHwbFjjYtuqeU1FkOnyOtxPkz8UpXu3tqghT0dAhja+FUlVY9IwbqYoICj8J0wVaijZVttiy/j9
+	CeNb3sSgrKRqHO2gCecYzP275VvHCEHwTQVukik/HVmjIlgD25oxF/xmaMKZyL7lBzLztV5ilP7
+	F/ZFzU99EsFAID/xwbjm/WS+F4Xzkq8v7SWwoE3CQ+JliuWJyBNKSQsdEK1pyGTTx1gJkIRBPk+
+	q2f5MWy0sYC/hOQMnxNqrZfJ5Jx6aYvmLuW9B0tiqNt95hGF4J1XgRQXWkBcAwsOT5ctvwmQmjK
+	c9fHIev7vnfg+38jnywA3q/xw8mr4UeUa547m3CxcEU+iWghML3Kj4UfaFVecgIiFFsAQwEJ9Ie
+	cDmR2Rkp+EtIQTRK5ZmGRWJGAx0tpCgtSy1sUtFPX1JJHQxqkIqTEmhUEk4N68WeQEtTeLa+eml
+	pDHYCKhn4B29Pg/INue7X6zTOLdn9LDW4uEQp4xJvePjPxDtXbLmWbs18zp9j0TrjiA9b4n5qf4
+	MubIhjJGChnNrtGUdg=
+X-Received: by 2002:a05:690e:47ca:20b0:67d:b729:eed3 with SMTP id 956f58d0204a3-68050124cd3mr598980d50.112.1796971061573;
+        Thu, 10 Dec 2026 22:37:41 -0800 (PST)
+Received: from localhost (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b75ebf3108sm6576397b3.35.2026.12.10.22.37.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 22:37:40 -0800 (PST)
+Date: Fri, 11 Dec 2026 01:37:37 -0500
+From: Chris Down <chris@chrisdown.name>
+To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
+Cc: kexec@lists.infradead.org, linux-doc@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+ Pasha Tatashin <tatashin@kernel.org>, Pratyush Yadav <pratyush@kernel.org>,
+ Alexander Graf <graf@amazon.com>, Jonathan Corbet <corbet@lwn.net>,
+ Randy Dunlap <rdunlap@infradead.org>, Shuah Khan <skhan@linuxfoundation.org>
+Subject: Re: [PATCH] kho: clarify that KHO is an expert feature
+In-Reply-To: <20261210-kho-expert-docs-v1-1-5dc14bb88f7a@kernel.org>
+References: <20261210-kho-expert-docs-v1-1-5dc14bb88f7a@kernel.org>
+Message-ID: <axuaMdk9dC_cDqoK@chrisdown.name>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 07/10] mm/vmalloc: undo what a failed vmap_page_range()
- installed
-To: Uladzislau Rezki <urezki@gmail.com>
-Cc: Suren Baghdasaryan <surenb@google.com>, Dev Jain <dev.jain@arm.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- "David Hildenbrand (Arm)" <david@kernel.org>,
- Madhavan Srinivasan <maddy@linux.ibm.com>,
- Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
- "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
- Shrikanth Hegde <sshegde@linux.ibm.com>,
- Alexander Potapenko <glider@google.com>, Marco Elver <elver@google.com>,
- Dmitry Vyukov <dvyukov@google.com>, Dennis Zhou <dennis@kernel.org>,
- Tejun Heo <tj@kernel.org>, Christoph Lameter <cl@gentwo.org>,
- linuxppc-dev@lists.ozlabs.org, kasan-dev@googlegroups.com,
- linux-mm@kvack.org, Sashiko <sashiko-bot@kernel.org>
-References: <20261203092728.157806-1-hao.ge@linux.dev>
- <20261203092728.157806-8-hao.ge@linux.dev> <axmSYSASzxsGQLou@milan>
- <2f703c03-fe7e-4eb3-b39d-2c80f79d0cfd@linux.dev> <axp9dfB6gVAGu0UH@milan>
- <axrc9EENNEUQMr7m@milan>
-Content-Language: en-US
-From: Hao Ge <hao.ge@linux.dev>
-In-Reply-To: <axrc9EENNEUQMr7m@milan>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam02
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 7E16F140002
 X-Rspam-User:
+X-Stat-Signature: 1szpe87ctqznc73gnshnk6s7yxd6jc4x
 X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: p458t3ipek88dzgictdsbduxzgieakyj
-X-Rspamd-Queue-Id: F1E2DA000F
-X-HE-Tag: 1796970427-110284
-X-HE-Meta: U2FsdGVkX1+6qgy77P2glToHBX8grCzekMatNw5HxYb7At8a/eN71dcul7mdeMUf0JBjqYak5/JQo2yQhj3syH6JX0CaCK1PrYaxmm2BB2QkseduAEc12PkSnuRnW1CYGhu+VoNxsVnMHKWLRC32Hj5A/4SCOyngeCwqRAcuXwMTP4i4zCf+KF/QsE+jxHUpbEqUSYezo8Lj3eEk9kmVURPq8fsAhIB0IuV2VMKShwxEc7FZa18dQ/vlXJhw+pmmB6/hqQLFNdVKQkNh55g1ahigJHybpXTYltyJ3UedQwd5du/d3FCMTHO79147PJWF9QE6Ycu8wK4pm+5dIhpHnMLdVVlpLzGKwkTTmUcFkg03575+LPA+NrhV8cPd2q+Ie4V1HckzJZ9HG5RiAcZ/80j5fszwjxcgcoTOKHVuWrIYkreYiQu/6dsZayLyqtqaARsf/6cI1CZ4tDQl0wJh0jGm8a+qJV+Wy8UB4iu1SoF6fNH9n+lG2FJ+89DlSzFce1bxnnZdd8DN690IZeysRM4IFDlvhJECY+3z481xlNz5wkR1MqCdjlpJY+RV1kkAp0uc7C5sdJjTfu5ja6yjylVY7UPZeEuLftrd/lLO/VZcHG+OKamQHsqOtzgVpnHLPuvTzwpZ6VWjDnNs9F3MhzEw/5mxX2p056PJXum2IdSuiYKI+Fykxf1dsvgSAciSF0s9X+PEV9KivaUBlX4UqLnXMgj2FCROw0djGLEaEoqCs/YHIuD52OMJ7VCPHbRxfzeHsJWj8+Qy9+Ch0e6Zk/wNOtlf256jtPrrFONCnc/514pKvG7eeVGQ37MWcOCQD+iVEKP3Gw8W1EykcGaX82Cv29e/ahNABiq2f3B8+Br+/Xp1u4aRsy796JnZ3qqVbqo0pv8rBd4HoMCVQdwWfSMWg5EjRFX7fJ4UI7sd6M21w7g9E+inKmNiSwf6ajYJYBDPvMcX2C9nPP2AA7v
- Xw1KahoV
- fcF8VOdzdZWeh3ucZIeUeYzmQbJUWMWydlNeqA9EfJ0EfxOApJ4tR1s4dgib6dkB843HqPEuNmQTNTRjpjz0gh102nBG5g9GQA6u9a9sHb/laglto7jzifTrsNbax2G4dkZjX/PJN80k5iENiP0+gzxJm4T8mgXERuyfd6hCj0+Q2m+8yOjUQJHnUOviVLA2MSlZYtvdvuXGkJx0xKwqbnLUyhs6UVh99wwMyLWWbo4jb2zURXQSDfNoX7+Or628Vzlf9D1OBZnKc6fA5f0iY8vc0OPDC1tvdQZYzixy0dnWNOGgD9Kz7IM+/ckFfpGw2Y3pGYR/s2wRRNLOTo3Kh8g9fye1NZsm/fAJl44fjZzRcvkmdXTOHCzl12dnhzhJir3tDJ0O2UQukuqTTx10uTUgCOQf7yOG5bj1Ra7oXvKnnK0MHmsKwv1MtCBR8eykCTZzOuhB5kn6ZW6XvQ9dkE772OjDIpIPktNUNiMBDaYbKR3hotDmqYS8GpK+nv1Xszt0swG3dRClADKhMU2S/8E/U1j8IYG1Wty5oCst+cIptL9sPzrlJh8uFcjsPEftnPvUdgLCCcz+pkQ8e+zKoqQcSibDUhZhEL5uKl9cEnO6RB3s=
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
+X-HE-Tag: 1796971062-555964
+X-HE-Meta: U2FsdGVkX1/zARhYQcr549p9teu3+xwFBkrqouUY1PwSlIt/Lxgwyb7dMynh1rcd748WI67pEGT0GT1BGEWZomhC3cIK7M0EzKxLVmLQXkSmV8MKTNEH18i/a9M1psu2Mkga1p/wo18a5EgHu5ynBNJmmo+eMDr+7fsze4dzhlNP90UzsU3AT+DDUgVlJJEldcbwkhhNLxb/A2ICFmLHmynmClV4SBVwhLiMn8eyXGa97us+ok4FkOk6clEC2geHes6q6ZfQZrP5ofdZumxN0kqQJTsWaYriMKDw5QEPDWNyCRs1bhSJ2TnLn69XqwnW5Pqu43sPPElBE7Ehwd8Tct1fxslxKlx7/Z6INnkl8CwNeDitTOG4nozpBsC2B6gPN/2kStzLUmy3pE3T2OOVc6CPqYuqaMiWuASpycphDbzFz5EV+jhCrFL0dQhcN2fSPrVfL+BFb7ZkSdCe2qMjxoAd3emjYIFnLEhPOMUpvmh71jOvwl1nLfkIgaayD7wZ+rVu/SiLdGcjXzaO82rRXfPJWuVjAMUxJsreccuAyy6eCT9R09ltQSBDnqbEpuOqsJ3hqsnJCL9p6lUdYw6xLtSVJ+FoIuby4O16RKAdGEuVYXdBv07K3ni2m3UfpL7naWD4NJ8VnUuKVHBLXJSdBReu+80aauxmRBpnjOy8lIcAO7GA7Uk3Z7yiFhbX7dnhQn4Sh3w8zoBhALWFEGFpj7gzvXUtamHL23wUl+6W3WmCoaM1iPt4yJONPS1yCsdRXmL9hpLUkmsxGdR08vAChYCBKJr3pix4Ge/Yyi+1ZrCAZ/aaRiN6y9hv4zhG9T+GyFn77nPJcoIHNFi+O+PK7J6J/AbtAeH+zhAhQCFM5Vnjek8OffNfwjx3V1BQhoKxKfp6xNSYPPFDuF5c72QSkwQvAya8+H0FN+TwNRVYtYIonc4EJdEGpaiaWp7wOZm3iIFM848/kzWhYUKdd9h
+ oSes58bv
+ bMP9Tdv0mwtdVIfwvzcXXFnR4YgEe2CzKN826yQOt2r5kptfRel/BUl3KUkw7eJazEfWF6c5mmvMKPRicGH3SyDyxlqhUxxopClrk5mjsatK8nwGkfkxU3zoqCaZBlmbGPC5MAkQOgmKvaEoU547g4TQHxa4rl+IR3NMjnq8gu9ywnStvq/Ow4y4ciP6yuRHHg4w7cPTKknWWeRBz6ksqWPpf4g0YH8YmZv8iuW5IWJwnMIhdYkZmlvGN0tcRsErZ2akg1apEmZeajegspNbcHKl34VgLXu1RtaEyrZe4+KMH4lQex49SCT6i/UtKN+HomyEOJKTM9impeuJebpH+wVOAgbNqNTLsptjwxlKBNzubWeRyr/9F6U0m0eVeBAC/CfgnvCX2b3dlo3u6iSw3BsY/X302UehoVHZaQLxfgA0yO7S5wM2adEUlZ3c6FP5VMlSQClvvSKtRSIVOTJGtMJNfYXfkHcJE9/0O1maDSdojvSd12U096A4Ijsg4bErl4Wh20TaUc6gcWisSeopFIjHcagXyMwNugRWDxnRKLSDXGEx7gssA7UCNoAq0RREX9nI0syc3Qr+a1NdT1ECsGoB673kzYOMykAILUVAnrs3jRGw2RHoY0pqEZY5h2fB9az+J2LJwzw7w1thWISbjvJUKeJ970BY1KqIPPyAQpe76vQVPUT0byADuHg89YyjeH5HYb5sYTykjdH44XJd6lmidBXWPhNHRUeNM
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -109,112 +128,7 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Ulad
+Thanks, this makes the cost of enabling KHO much clearer.
 
-On 2026/12/11 01:10, Uladzislau Rezki wrote:
-> Hello, Hao.
->>
->>>>>  int vmap_page_range(unsigned long addr, unsigned long end,
->>>>>  		    phys_addr_t phys_addr, pgprot_t prot)
->>>>>  {
->>>>> +	unsigned long mapped_end = addr;
->>>>>  	int err;
->>>>>  
->>>>>  	if (WARN_ON_ONCE(!PAGE_ALIGNED(addr)))
->>>>> @@ -372,11 +384,26 @@ int vmap_page_range(unsigned long addr, unsigned long end,
->>>>>  		return -EINVAL;
->>>>>  
->>>>>  	err = vmap_range_noflush(addr, end, phys_addr, pgprot_nx(prot),
->>>>> -				 ioremap_max_page_shift);
->>>>> -	flush_cache_vmap(addr, end);
->>>>> -	if (!err)
->>>>> +				 ioremap_max_page_shift, &mapped_end);
->>>>> +	if (err) {
->>>>> +		/* Undo the part the walk installed before it failed. */
->>>>> +		if (mapped_end > addr)
->>>>> +			vunmap_range_nokmsan(addr, mapped_end, true);
->>>>>
->>>> Why do we use vunmap_range_nokmsan() here? Shall we just remove PTEs
->>>> without flushing? Since the mapping failed and should not have been
->>>> used.
->>>>
->>>> Just __vunmap_range_noflush()? Why do we need to flush the caches and TLB?
->>>
->>> Yes, the mapping failed and should not have been used. But we
->>> cannot guarantee that nobody maps the same address with different
->>> pages later and then accesses it. We do not flush the TLB when
->>> mapping, so the stale entries stay wrong until somebody flushes
->>> them.
->>>
->>> This is based on my limited understanding; I may well be wrong.
->>>
->> No problem, i also may be wrong.
->>
->> We have a reserved vmap address space, i.e. via allocator. If we
->> fail to setup PTEs. Do you have a real example how, when and whom
->> it can be reused?
-
-Yes, back when I dug deep into vmalloc, I was already impressed
-by how well designed this whole vmap logic is. For the users
-that go through the allocator you are right, the lazy purge
-covers the reuse. But there is another kind of user: it takes
-its VA once and then manages it itself. alloc_tag is the
-example, let me show how it works.
-
-At boot:
-	vm_module_tags = execmem_vmap(MODULE_ALLOC_TAG_VMAP_SIZE);
-	module_tags.start_addr = (unsigned long)vm_module_tags->addr;
-
-execmem_vmap() is a __get_vm_area_node() over the EXECMEM_MODULE_DATA window.
-
-So the whole tag region is one vm_area, allocated once. It is never returned:
-there is no vfree() in its life at all, the area sits in the busy tree until reboot.
-
-It grows on demand as modules load: module_tags.size tracks how far the reservations reached,
-vm_module_tags->nr_pages how far the mapping got.
-
-For brevity, I'm not going into the code, just describing the concept.
-When a reservation extends past the mapped region, vm_module_tags_populate() needs to set up
-mappings for it.
-
-vm_module_tags_populate
-    alloc_pages...
-        vmap_pages_range...
-            fail halfway
-
-Even though alloc_tag disables further population when vmap_pages_range() fails, it will not
-attempt to call vmap_pages_range() again later. But some other module might adopt the same approach
-to manage its own memory region someday. If that module does not disable the feature after a
-vmap_pages_range() failure, a subsequent vmap_pages_range() call could trigger the issue I described.
-
-So to sum up: callers may grow and shrink their privately reserved address range via vmap/vunmap,
-and we should do our best to support them.
-
->>
-> OK.
-> 
-> <snip>
-> 5.10.2.3 Details of TLB Use
-> ===========================
-> ...
-> Subject to the limitations given in the previous paragraph, the processor may cache a translation for any linear
-> address, even if that address is not used to access memory. For example, the processor may cache translations
-> required for prefetches and for accesses that result from speculative execution that would never actually occur in
-> the executed code path.
-> ...
-> <snip>
-> 
-> So, TLB has to be flushed.
-
-Right. make sense.
-
-Let's think about how to fix the issue reported by Sashiko.
-
-Thanks
-Best Regards
-Hao
-
-> 
-> --
-> Uladzislau Rezki
+Reviewed-by: Chris Down <chris@chrisdown.name>
 
