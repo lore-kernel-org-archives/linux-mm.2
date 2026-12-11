@@ -1,66 +1,66 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0D2BC606A327
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 11:47:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6EAED606A680
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 11:48:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mQLEwAOB
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VRpE8QzX
 Received: by kanga.kvack.org (Postfix)
-	id 1FB216B06DE; Fri, 11 Dec 2026 06:47:54 -0500 (EST)
+	id 975786B06DF; Fri, 11 Dec 2026 06:48:23 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 1AB2F6B06DF; Fri, 11 Dec 2026 06:47:54 -0500 (EST)
+	id 926446B06E1; Fri, 11 Dec 2026 06:48:23 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 0E86E6B06E0; Fri, 11 Dec 2026 06:47:54 -0500 (EST)
+	id 83C876B06E2; Fri, 11 Dec 2026 06:48:23 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id E73636B06DE
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 06:47:53 -0500 (EST)
-Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 638BFC09D3
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 11:47:53 +0000 (UTC)
-X-FDA: 85531528026.28.A1D9DA3
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf21.hostedemail.com (Postfix) with ESMTP id B7CA71C000C
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 11:47:51 +0000 (UTC)
-Authentication-Results: imf21.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=mQLEwAOB;
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 6B7A06B06DF
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 06:48:23 -0500 (EST)
+Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 05B401409C0
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 11:48:23 +0000 (UTC)
+X-FDA: 85531529286.13.3520762
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf28.hostedemail.com (Postfix) with ESMTP id 56C58C000D
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 11:48:21 +0000 (UTC)
+Authentication-Results: imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=VRpE8QzX;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf21.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org
+	spf=pass (imf28.hostedemail.com: domain of brauner@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=brauner@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796989671;
-	b=kpokwcWC0qE0+P9Tvq1hMSFANSTYcs33ryOwxJ7JRGTVyS62mOFQ/9noZ0xVm6FmorXLJz
-	QFG4nWi0WAGL1BlMPa9tZwrXvCaJiu8ZRpf9xFoJZ8Hxvfhzuxv8PnkAdVxAf3ximB4cno
-	pxvDoYP4oYcmWegpLsVxrHEGbp3/yWo=
+	t=1796989701;
+	b=ySehAFpjWCQsbC0JVGL2ROcdgVavlS3lXMF1TZtoPOVhSjsTXSv9HE+hcn29rhxPDHkU1o
+	yvJfFBgGREJ3i9GqqTkbO0fKVX/bQInQLrfBuSurybzGZDYnV0vyYjr3FQaPVZzPkzsfP6
+	PQ8WijwBoDECNwTYp7zxu7FO0WqNvsg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796989671;
+	s=arc-20220608; t=1796989701;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=s4TFH11knC9hwEyz9oycyRsDMBodxkzAz+ovSMHh/Qg=;
-	b=zfFistxpf/b2zAmLEp1ygNbxZ9JXHBFUYMhvjhifzvl/hB1pXZvUfqpns/ROSZ9YclRR42
-	2xnnO7agqrTWiE+cz5y5rmnbyJ77BLEF3QpZ7QMJucmOtZzK+rJ05Xq3IJqRYhhf+cKBmj
-	PqlAbKJsUDK3azNLr/Khc6gp4D3/O30=
+	bh=8KI3yGX4vjviAJZ1SLzk0xbeDMRvBo8Jp5BvK0nLO0w=;
+	b=KahFkjXze/WOFK6bD1fNtTWjvJlYPduaTaupQVCGRKvvYLMMXil2dvJre2HBxKyQLsNu5h
+	24XmhKP8PI5lePZQgCZRzeOUNnqhPZUR4+HyTRWpWbRJzC9IDOKaSCEuogVoMcDvB8kNYn
+	lpytVEW0PBhjJ6NgPtFGYXvjuXEjBVk=
 ARC-Authentication-Results: i=1;
-	imf21.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=mQLEwAOB;
+	imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=VRpE8QzX;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf21.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org
+	spf=pass (imf28.hostedemail.com: domain of brauner@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=brauner@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id DD90B43D40;
-	Fri, 11 Dec 2026 11:47:50 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E4C8D1F0092B;
-	Fri, 11 Dec 2026 11:47:44 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 8BF5562770;
+	Fri, 11 Dec 2026 11:48:20 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 442321F00A06;
+	Fri, 11 Dec 2026 11:48:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796989670;
-	bh=s4TFH11knC9hwEyz9oycyRsDMBodxkzAz+ovSMHh/Qg=;
+	s=k20260515; t=1796989700;
+	bh=8KI3yGX4vjviAJZ1SLzk0xbeDMRvBo8Jp5BvK0nLO0w=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=mQLEwAOBDkS9GdEbl0HBHGigmJtQLvTnTYj0QQoWeaktMspwjiNvGqG1UZCvtCA8v
-	 WLTtidYrudtKOwdEJHiFSn+hniTEnHF4+JXGSd7n+qKjGaitXX9YokcP3G+NJnV8eL
-	 wQr2fGo4z4BfVOIGH7U7Eq5VbyZOAW2RWeoXHJ+0Upa+Y2Y/3QwL+22nkxcOkIfVyw
-	 vJ+PwczAIT6YFHIRy27Hhvm6mOgw9K7qu8SZEtoQxfus4PjClGXUIDDwVAs2S0BEoO
-	 AsITpYIRoGXzaS5wd+0t2CWqENWcsr4QscJWie4oXnoLie2fqlgr+sdYJrke6xF8fa
-	 zVbWZ6ev/8DgQ==
+	b=VRpE8QzXAy4BvLpZsLOidSNntrxnz3Cs9t9qUVjn5kjJJw3MHtjN2gVjHpa8PLKzY
+	 O7SlpJ7NGUhS1NhvKSD8n1PuVmevFMqacm0KLSHOUDTemn0tzJaHWjAhDZcqmvq1IU
+	 SO2b5vEU7+CKEEuyUsGiuvxiC9cdCMLcn5e/9qJ1CwrUZ5EOPAO7gipNWvl4Vd5k6R
+	 n2+ZNS3HCQb2nyqqayhU9ooGWx4KYWlnXyYie4m6Mg2cPKbk6LqqYmsXHbjjTmK7vy
+	 iYtkYiZ90ByuKfG4egECPxQGpauc6vGit+9bWsG/HAN08Ap11Al30QmXbNm7796dn7
+	 tyvpFYCMNsmbA==
 From: Christian Brauner <brauner@kernel.org>
 To: oleg@redhat.com, ast@kernel.org, daniel@iogearbox.net, 
  andrii@kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org, 
@@ -74,29 +74,29 @@ Cc: Felix Kuehling <Felix.Kuehling@amd.com>,
  ihor.solodrai@linux.dev, jason.wessel@windriver.com, danielt@kernel.org, 
  dianders@chromium.org, kgdb-bugreport@lists.sourceforge.net, 
  sched-ext@lists.linux.dev, linux-mm@kvack.org
-In-Reply-To: <20261208195337.14861-1-mason@kernel.org>
-References: <20261208195337.14861-1-mason@kernel.org>
-Subject: Re: (subset) [PATCH bpf-next v4 0/7] bpf, fork: fix
- use-after-frees on task pointers
-Message-Id: <20261211-umkleiden-datei-unbrauchbar-254586f81788@brauner>
-Date: Fri, 11 Dec 2026 12:47:42 +0100
+In-Reply-To: <20261208195337.14861-4-mason@kernel.org>
+References: <20261208195337.14861-4-mason@kernel.org>
+Subject: Re: (subset) [PATCH bpf-next v4 3/7] tsacct: don't read the leader
+ of a reaped thread
+Message-Id: <20261211-bandbreite-ingwer-rohrleitung-c6ee8ece554b@brauner>
+Date: Fri, 11 Dec 2026 12:48:12 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev-79e7b
-X-Stat-Signature: jdi6uryqc39rwik9638xsd5y5nsaczt7
+X-Rspamd-Queue-Id: 56C58C000D
+X-Stat-Signature: xqc9psp1jcxuc35itztiy3kaehrj8yye
+X-Rspam-User:
 X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
 	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-Rspamd-Queue-Id: B7CA71C000C
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1796989671-341367
-X-HE-Meta: U2FsdGVkX1+O5edO5Ip9ORw5C5vQj6h2Lh+K4g8kpmI5Th5VLmgjMMW0XdzbVuU90UP7AM1YmuCm1UhpkN6uoMhOGiEpoII9M3FO1ZLvhPmZ58Jf+WZ9NATIyNAbpxxfDlcosAomQi3Bc2hT8ayDUnriJalootGPZCf6AmPos5bmMHpO+lWVU1F66LUsA77nT6NeQ3o1F3Z29+ir6A9QV0xRecv5I0V3qJbDFpHJAhc0KZyg7MnkMBZPUepU6bDl8dNA3hotWP8ferxsXTM2c8lSpmBWVJqdSJ3/y6/Ogby5KotrJaUpkDiz7c+0WTur0Rm1AEvN26A6JV3eP8dmIkc/B/6iAaci7b3eQ7rVv71NoQvPfeXRbEDfs2wzxpoLNUv3lGRRenSNvX15VDCuL2QEvE1lP1rUhqts4XoSGK4vJwyRiIs7Bmf5vtGi1Hs6ApWm+R3ie4leDC8et32s9VKdy9uFK2GUk8etpSVhNJapbce3iKL7zarYXxmX+ffZOS/YXgpxpHunuQs1zX86r/r5gbhYqgsFRu7+Pru5OVe8zOJgH5661p+3m1IEvAzz2LIPPRnvRkLiTP7s7ljmeOPELjql15U/7wuANnT0UoRdsgVYXDf/nSecmYMKtGDp5frfrizbcb8hGTkY1kViSEVLpd2cmrt+JfZioDkWzziB/3l0E0tLuMn9twDXAwSeBmg0PMj09+IrhRdtI0XsEYgeXl4pGA7MYQ/lUWi2EZtXuq16XauzMJiAg5iG3Gygj3eQGVLkOHb8cyH1b+u8UKFjGbpwXl2Ju2LiND0Qy2UvyCuR8eC7N7SW+80p86RayLyW/sQtlpjIRsB9BIWXYlVDbw3dmCnpxjhOSti1yTLgm8q8dP1x2E+EL+R1xDWVQgO4HWb2LOBYN4LdNSL9QCCLQykKTiURT9f4oOCuiVEkjb8KWUOVg1bf4MNiKa6NNiQOgtjM2LSUfg7AL6e
- E9MW7GEF
- qJ0wvwyjOYk3dPe80GKyO3DCLxOXYYY7ibKPkANEgUeguvjz8E+WPOsC9LK/TKYnQXTH3iHcvBdy75m+XvpUwNrP2Maqc6gV23hy1vXtSwj8z+2lErZv0m0K+q+wxTxP3/CzJhMDhG71R/mCYuiDACC8oAzC1SKS7OsPlgUaXxe+Kx9FLGNmnVSh7Sg7n2ovG0ajYOqbpLSDEUBP5ib074HPJ+7hI7q8QN9TiXQhRpdhVS+kUrXyr2vDgIKDUxGBF5eCoekf9GHw93mpLEASo4xUvK/Kaju2eOwu6ftB0Z6Ku8YVrowMaUYEOuLuIR5URXTqJbYOVmyVMUZqPRDAnQ8tGxo8gcpaAS5YBfwCQs6tB7S2NNAv4lG3P0OarhErUabJu98tTTwzPV3hvYfOp8dJypu/vExD82SldkFOT38aYboS0UPP3zlFv7StXtTX8HN5K0nQorvU8srU1jqwDcrW9DBkP94azJQ+qdOezkQUWVe5aBwDnNAFZJNjwtVCRwJKDVYVXa7HpK90=
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1796989701-205529
+X-HE-Meta: U2FsdGVkX1/FcvnXNQoHRl4HgsYW2lpKzJcp9ye9/AgUjEYISXJ84idPeOmjfN2tw4gzbxFKY7gmYEz9Qp/wYQKrWt6DJ3r9XMZ+FQhNT5FCJ+bpRRT1MXH2uHyHyla9ybFqhAeXy0HFY7yD3RVZvNyENxk9GfSovwmh0A/Ms9fadEK1+Y8F9K9bnSLLPd0kSK/qf9OY09WtEMl48HcHmvFKC2/XQaowSs3jgFizCkmZHDT5yTPbCL3BC/4HQuRXd79U5gvjJTh+FSgbB+uWkP1CAoTwwY2MTgR91Kyv9+Gj7oHMD00nW/LsDftEQrsbd+Z3TDAcOJpnOGzhWRxdPcssR4nYMefipmOQd0lQEK5171dqHFA9LOTZiEHU9ej6/d0wtUgJQuZK+hejBabAqdUY4Nbx4NUht5K3VjqIhjchLmYTl60eU7liTOIXRYS1MgCXVoYuYHoJRgX5a9mGQ2bLYmQ0FYMEWMyXxjLrg9ymTa/D1olW2OSym6TmDzfVcw7UISz3B7j5inD/fA/QwBK/jxW/9h+AQxEWemBxF33pALx7SNi649+D7BwBUDzZ5vJ9Q/xFjd2HLiNSF/IZswWgX42z/LXeVX9PflHdxvRyAkqLw4S8ejeo7exLCXXjbjfCgvIPhnHjxZKVWzU1awmbwn0iaxdsMVAwpxgAMYyBTPfvcJWh6gh9gyeX/xCQtNriPTsv076uI7wVOvhijQR9zYldU3JPS/kB+UQsBQbyZVtmuw47tYNmtrJ+ymiXM0GqkULI3FMYXbrnK7R3cqlgxWdtQTvABjfGZOhfXRNxyt8d4lZK1HV67hsaDMwE8IiI2ddxgknQqJufb7hruStZ/535NstxFapyY8d/PpyZ3dFxbTU3RaJSmcK7zOvtTgSS9JfUH9V/M7JSdhu3RBfL8oxUEz9n7cO4mmiCoTJDIwD36alNL94EeLngxXGU6ukvcSUgXcbT/PgDdmU
+ /XeIoZYx
+ Y/tmSo6EEM9GbmaF3rSaWnP2ETlhFKMgJRdWc2q1Lwbp63LqNAL0o9KzBRDvX+/im143R6meVJjS/rdXsqnlRApf0iuOtUi9Kp8uvps6tx0eyiAg17qXOaPZnIqhbrPDQWZDYDLIs4bolv1P0qZ8LHzT8LoQ3BkNE+Xgd6wIni/9w8NPJHOh2pDm0ECi4GRYlS649r+lRszkerB6gFv/phJDCk7X5y3YIiBZ/iisajKIJaNu5olW60yXeYKPHHw8guS5nylXmY6sIo8p7p2rbaFEBNSTUa6QIf2pqdBCcgA6mlaOVxM56BuBKCurCC8iZDMbKw86avRGeXUToxEdC7bvutaAGduZ9UHBygxBR4N2/GVMSCBKdzjl/YIWI+iOmqkPA17MZ1Uqjp5fHfz9rIpXbMWNWWC468G4aK63NI6XHLtPTolxApw/52ud/erUxRR9+GslYsDWJA23ZWTLgdQmW2ec0lSNc/ISm4sWToFOv0Ko6fVYZdFZDtTnFTWZq+QeDZDdPvCHqTWs=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -105,13 +105,13 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 08 Dec 2026 16:27:49 -0500, Chris Mason wrote:
-> This is v4 of the AI generated fixes for stale pointers in task_struct.
+On Tue, 08 Dec 2026 16:28:07 -0500, Chris Mason wrote:
+> taskstats causes a use-after-free if a process exits while the stats of
+> one of its threads are being read.
 > 
-> Once a task has been released, its pointers to other tasks can be stale, and so
-> can some of them while it's still being forked.  Patches 1-5 fix the kernel code
-> that trips over that, and patch 6 gives BPF programs a safe way to get a task's
-> parent.
+> bacct_add_tsk() reads the start time of the thread's group leader. But
+> taskstats only holds a reference on the thread itself, so the leader can
+> be reaped and freed in the meantime.
 > 
 > [...]
 
