@@ -1,104 +1,153 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6EA0A606A325
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 12:09:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E2CA8606A336
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 12:11:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=qe/5bfXj
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hzDmqSnY
 Received: by kanga.kvack.org (Postfix)
-	id 5873A6B06EB; Fri, 11 Dec 2026 07:09:40 -0500 (EST)
+	id 00C0D6B05C1; Fri, 11 Dec 2026 07:11:44 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 537B56B06ED; Fri, 11 Dec 2026 07:09:40 -0500 (EST)
+	id F26C46B05D6; Fri, 11 Dec 2026 07:11:43 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 4257D6B06EE; Fri, 11 Dec 2026 07:09:40 -0500 (EST)
+	id E141F6B05DE; Fri, 11 Dec 2026 07:11:43 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 223496B06EB
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 07:09:40 -0500 (EST)
-Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id A59ADC09E1
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 12:09:39 +0000 (UTC)
-X-FDA: 85531582878.22.C910794
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by imf19.hostedemail.com (Postfix) with ESMTP id 841211A000C
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 12:09:37 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b="qe/5bfXj";
-	spf=pass (imf19.hostedemail.com: domain of yeoreum.yun@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=yeoreum.yun@arm.com;
-	dmarc=pass (policy=none) header.from=arm.com
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id BE6F16B05C1
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 07:11:43 -0500 (EST)
+Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 5B8BF409EE
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 12:11:43 +0000 (UTC)
+X-FDA: 85531588086.09.2FD5F3C
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf29.hostedemail.com (Postfix) with ESMTP id B139C12000E
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 12:11:41 +0000 (UTC)
+Authentication-Results: imf29.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=hzDmqSnY;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf29.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796990978;
-	b=XVB5vzukarb5Dc06gbr+bkwquHBwri+dylWPLI2EyuiKaJXIjyOpFvZ1DSpNaLrTaLfKta
-	sqSb6LeaMw92XvCHqQU9rb+ArxznnIdUCzTs+ontv8swirzCb3C2BUYloyH2W4pjcY/GKq
-	LX3dXQnYfl7hHXvtfB6gADqLnJMxMI8=
+	t=1796991101;
+	b=5TWy04LmqAokLS9ke6WQ9WtiB7Olr03F3IJFif+a6FhFjK5RkWiTSQUExl4DFDbhX6D/Re
+	fXOGRPdToGYRCiOlRYYq2vDYClQZTS+tmkJrjvRiA3iXPY+uBjhiNFLcymHUn0bsIjMBaT
+	fmFgi4mYyYJbvNGG4AoBlUGJglsVttA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796990978;
+	s=arc-20220608; t=1796991101;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=VHmfWSGBZk+E9k3t12E3oWasWky1xCNxFVgJ3iEAU+o=;
-	b=pGUNAU7e93BZr6DwLzIlDw3NerDyQDIUy6VjBanNmX/hGQhNUouANVRM5RIkSSRokGpCKU
-	fyvw92Po0GGlsTBGWZWmcbpC3Wy1VU4YwwJ+RKU/T7xqhVXPE13Sp7IM5H6jjSGkgrZ01h
-	dhK0L77JXzPePUyCSacvzO0zIG0naoE=
+	bh=fmgqzfDG56rcFi/zIhaQVJOH/buSFKjPXK4LK1o78U8=;
+	b=dO/uY7XK9aYdQ4C0WFfR0TONRseeX9UHqyQ7pSF7KEPdSwg+AqlrSzT2YZXdSMB712kZKm
+	s6iI53CSTz/CzGH7mIge5ie6wOW6X5uOaECymHUFKwdDx+LBm0C3sE/kJbwcSXSCo2hzua
+	5sBw6KkA5Dwsidm4N2qg0lYDHGjzlbQ=
 ARC-Authentication-Results: i=1;
-	imf19.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b="qe/5bfXj";
-	spf=pass (imf19.hostedemail.com: domain of yeoreum.yun@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=yeoreum.yun@arm.com;
-	dmarc=pass (policy=none) header.from=arm.com
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id A12AF1476;
-	Fri, 11 Dec 2026 04:09:33 -0800 (PST)
-Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 593C53F632;
-	Fri, 11 Dec 2026 04:09:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796990976; bh=YjXjPgQP/SyIWZWJ9i0Lih8G6Jfv5qtr+qFhtLUda1I=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=qe/5bfXjkCKPtG1RP2h7crk+xuH51a7vtYA90Qu8Y6IiikeMhbjOn4TkEnHiLNMkK
-	 WmDqtd7qFR84Q827MlrydNf8otXYMjN7/uzP00JqEgJsBgvYYW8yQMxVF7pb52mZgy
-	 KLRN1ErQ9xww1ZiJXPmQBhF7FuPUxKeIqyDWNyc8=
-Date: Fri, 11 Dec 2026 12:09:30 +0000
-From: Yeoreum Yun <yeoreum.yun@arm.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: Yeoreum Yun <yeoreum.yun@arm.com>, Jason Gunthorpe <jgg@ziepe.ca>,
-	John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>,
-	linux-mm@kvack.org, Jan Kara <jack@suse.cz>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>, Jann Horn <jannh@google.com>,
-	Pedro Falcato <pfalcato@suse.de>,
-	David Hildenbrand <david@kernel.org>,
+	imf29.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=hzDmqSnY;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf29.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with UTF8SMTP id 3A682611B1;
+	Fri, 11 Dec 2026 12:11:41 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 442A81F0092B;
+	Fri, 11 Dec 2026 12:11:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796991100;
+	bh=fmgqzfDG56rcFi/zIhaQVJOH/buSFKjPXK4LK1o78U8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=hzDmqSnYmCSIhPafJXnRggmGVUWLoo3FySiGWqB51GZE7+eCbQkgCiVUGOAcn2FJY
+	 AktDZI8bdR5c5PPnA/EDz/qbyqRjlYeVXVWTif3U3V1v3mocpoDg3d3R64pojNaw0M
+	 +MYYa7S/BpqupMn51x8v9WTYRrSFxJcOY8s01/PqIYIl+oM1YbfiJbZbkb+fIK0NSP
+	 rInG3psdIBMYWqEfmVSbVt3+fAxcH1dx+Awi+4wL+7qjOyVGUANwGA59XLHh5bBATs
+	 JVHHtv35oNcZB8kG56+n8Hh/7pp0isELvPNgazPU8TVO5UGcy64LYNQytLJo+rKopq
+	 uopubRiwBBUcQ==
+Date: Fri, 11 Dec 2026 14:11:37 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Christian Brauner <brauner@kernel.org>
+Cc: fsdevel@vger.kernel.org, bpf@vger.kernel.org,
+	containers@lists.linux.dev, linux-api@vger.kernel.org,
+	linux-arch@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org, linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-mm@kvack.org, linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Alexei Starovoitov <ast@kernel.org>,
 	Andrew Morton <akpm@linux-foundation.org>,
-	Harrison Crosse <harrison@crosse.dev>
-Subject: Re: [PATCH v2 1/4] mm: gup: handle fault retries in __mm_populate()
-Message-ID: <axvn-svUe8oGyRIU@e129823.arm.com>
-References: <20261210-infinite_mm_populate-v2-0-e895230d07d5@arm.com>
- <20261210-infinite_mm_populate-v2-1-e895230d07d5@arm.com>
- <sashiko-outbox-262960@kernel.org>
+	Andrii Nakryiko <andrii@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ben Segall <bsegall@google.com>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	David Hildenbrand <david@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Hugh Dickins <hughd@google.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
+	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	KP Singh <kpsingh@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Lennart Poettering <lennart@poettering.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
+	Michal Hocko <mhocko@suse.com>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
+	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v12 00/30] runfd: Staged PID 1 execution
+Message-ID: <axvoeawj1Ct2MGaF@kernel.org>
+References: <20261208144501.1176622-1-jarkko@kernel.org>
+ <20261210-navigieren-gondel-sitzgelegenheit-0c14e6f83929@brauner>
+ <axr0NyxXtY4UpjH1@kernel.org>
+ <axr1IIQ1PW3blocC@kernel.org>
+ <axr7BcCcQtp38e02@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-262960@kernel.org>
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 841211A000C
+In-Reply-To: <axr7BcCcQtp38e02@kernel.org>
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Stat-Signature: tqwfku6e7rfwn9mpjborf9bq8pyhhs71
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796990977-298767
-X-HE-Meta: U2FsdGVkX1+7BveAU7Te711ao/ylFNTxEcR5Txcf0tULdoQYzySDRGHmRlyxL3QQJmKP4bwJGIQ/IxNvNAVgOZXEP08KAgCIwOykoGojNaCrLYAFbZiEpUGcu826+m3gmbRSaneAH8OWuuAdiZiodt7T2C8T0BKAUTcJ9jwPMZiYoS1WtE2IP2dYNQvdphSXmkqKt7CNnXBBmz31ezrxI1s3V3ENyso5v2jkMn2cbKpHhV14OJAbYSCmTrweB1DnAu8kEJua6aKHIPQiT6NX7QxgXq3Nw7z1KzjVoL7bfqSYRdllYGYS1c0AWeAfUqg88JDgupQ5FXoF6hQMj7IZRsSZ7P9qKj7M44CGmLQ1H04EwHl62F4mESg3pFSUPeWfDoctCvpRBbn1gSzuB1nw1sPbMLcP4bbGC1rTbPnriWizK6ik9qXreLdu1dJMxqy+h0rlmA2x8Lc/qYugtg4fkSvsyd7UqO0ROdRgz/DJYG+DbvhZhDkgvi32k6s2mUfYIRub8slcSn6qWnC67ZBegFf2t+P9EnAAptoAasz0YD7MijzJkEzN7nh6aYhk8UTN5R5k8ws9unffHpGwsh5wKlTMkyZNzeBHRbWTIccFaVJJIrbr8DMkEWRCvYuT0jHIrFkzFctYwZuo+wcKhDWWf4G0yPc00JPIFOiuED9dyMjBtUGpNvVi8Sil+EEJtx4ejmxJtFo5Uco5c/T219kIB0mHzqPgPAWNGKhHjfHjv/Vg5/U/wICnm6Rpm9FOTFUals3s0rq9YlFKAcq188AsUhNyHl3EEudWrhq2TzRdBLXrdxvTu9+SF2VThcg3L6AnDo5gx6z+ZGbIcU+au+Zf1CO5diYDAEjTkpYyg+YYC6ao2PV3FO9Chfb2r1tdrI9Wk3HIr8C/pRF2AAqMO9ZAOVTW8wkgkhSrUOgCIexnpJ3Xy15fT0KZI4rCfDic0EqDn4aQTmd8QZ99XxYi2ax
- hF5bAqH6
- PflPFDsZ/pCF+WG5td9stjUiO1pYQbzyDmmaCrBnvmCbvuuPDGPrc/O0g5nKiILahfo+PUMgx4pdmxiWcPO/QMtW47apdjgksD9LBkTH/SC74AjWrROk8K/IsYFm4Ks3EIVExKbcFa52H3J/YLvlWNZQqj2K1xEM0/4ROSDnhAr/W/cyi2HDtSfZGwQpy4071zwApCHXdUx5WqcE/cEHgFcd3lU2shtY3WNq0Q7X7vGb2RtOVRJU20uTj4VpTU33nPaawb4hGi4x7J+9dxWUWCsrlXWc5hBqwIU54s1S0FXrInRdITcu1Gs6RZBu6UbnqEaMEzaH6ITk1njUaFZjf8bqC9ecEbFJKsehkL+iWfeu1uNVNh7xFV2XBqBamMZucUZGKLT04xFjJcrh97CTMT/NkIjZX+T08rd3gbwrEIdJj3LNBfNOnQhNXi4ipXgOA/1VH8K/t/Y/WFGZpgeUKNvVBk8P4BmexdWs40dfeR0+acbVQkBHAKsOoxQCk3E2FR+BarA0NbnTU0LedRUFUCh2ncY3Iy+AygJRFKdjFFVx4dKsetgherTRA0L2/cR8sR910ABs6kttbpN8bW9nx29+kVzQToh3i4pU752uA3Kp98of6cAwO/xKmIdowaB0lTndN0hMLXyj/F6WpIJbg8OXddJxw6U1/h29UWQcX8r9MuIw=
+X-Stat-Signature: fj9dhuboyks3z5a1k6ac9wpx3pesz6kg
+X-Rspamd-Queue-Id: B139C12000E
+X-HE-Tag: 1796991101-40971
+X-HE-Meta: U2FsdGVkX18M/2Y94FPTLtl1LrsgZ3DI3xLmIc+GiHlstdiTYLTwkiUcy2IMoJo+R+lTsx7ZU6y0tW1/vEbwGN36UEIRvb4z+o6IMUMJo4s0x5cf1e2SCaKrI0quxC/fwVVCpvT/5YMYrKJ9RShUM5FmJ37vKXoiAivzUfE0pOF4C0Pf1yUZm+b96YWJ7Tq6cshC5VmPj/1cKTTFFc9qrZW7DCq8vBFl2fKasDNro+lDOQg+4su/+39U3wO0gbDbGfFlw+EEG7DE4Gftfwfi/GGcx/C4snNDlAqALFqgLKbmCI/Mrpi/0ea2/nk/GXd3APiHxriJpCgxx7ufXRSHYcJ38kGd3SXJUOU0Kkb7SDYDg9tz3J2cJyWyk5A0j6JeXCZ0VbcChKmsurJuU/SyfEieC2P22OITfGXh4Q+q6Z4eIdh68hytVVYMVN66UojYHuFGgQ1z5PTxcc8sdYGUUeAq2qdkXTr8N9yIPGsRJzlfuNpZspBO28zf0hCGkClBkM5hFO91Ypl8Y0XZguyAOZTa7DgvtJIA9lO9/9bDf6U61nP8RWTj5QOzj3Ur8RoSL/3ZIOuCgycMU6rTon+9bgnyc4Qwsp58wf5Mpxq4BjRZ7/tCFfIBqp7Iry0oZ5f9uaDxmqhJjHkt1ddrMFytHp0PWPI5NxTns+7ocTm8idTiCBKLQxTa1wOibdPFlQbFpXVI32N7YGi+YP3bo8QNMe8BheFoE51JFCcoRacesInyRH7EQQHgeGzHEjpXSuL4BgBDsJFUqvmJivlTH1KjqLE/SIm76KeMNMz3k13ZfrEZWRgU7NNtH0FPbwFpI3v6wjVtSbn42aLlhAFueZWAoA6V9xVLPjba75XfumZLMS8GgNG2R6HNt5ikGFQbuvuxQ3J7+E/N/aziq8QG9HTvS5vPQ/CI0ZxmZf59bQ+pW/EIFA/K9urqq3qfOuUlmCZY7/6B7beYEg+W+6gpZLg
+ pJYY2lPt
+ XnFAVA9HJ3QSOPWODQRwv2wKOLptxzm+0ynOyQHfn8RkMADnCNqKj3vvzdqPq4+8Bh85C3Zrytc4LFKbAYIQjSeGCfQzG3/YQ7HTPln5P/zRW7Vmpv2iP++k/rgacTUeQQbQg3+GkI/Dnton9qNWlpxGKmvB/QrnSrPhs62DpdcHxyrHrYFgE87Na96kzMVnj1XjSqNO4gpv8YD8MIs75ksMDeYNIWvYvnZn7gC38bf0NZXXOlGrXgMAbUg2BE5gO5CtvboTHVFEYpcfuHCX+HloRvKRutff1oAFzaSQQAFVHIEH90xLYRUoq5gzu4Sp5JBm6Zndx8VD9mtXhjeNjbFxQ/PloQOTCYmAG/kU6U4+UIGZMBD/LrEuDrLYGkKX94RtsLULwKuHg7R+i2sdHmRlC4Ghhn6p8tqllaP/0Bj5976yCbdXNAYRhlvQKti/vvPOp1R29RGaw3Twlvvg+p1yEljYlKX68nJu1ed3hJn1zKr6Urn9PU9ZQ5vUAHiny+v1qHeYvFkmwPwQ=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -107,93 +156,53 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 11, 2026 at 09:09:40AM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] mm: __mm_populate() drains LRU batches on every 1-page retry
-> --
+On Thu, Dec 10, 2026 at 09:18:29PM +0200, Jarkko Sakkinen wrote:
+> > Or browsing source code while going to through call graph of successful
+> > runs to be exact. Not a merit of the test since I just by chance found
+> > it but good reference point for improving the concurrent version, like
+> > are all the remarks you made.
 > 
-> commit 7264aed69ec7da95b9655a8c5db717236d555331
-> Author: Yeoreum Yun <yeoreum.yun@arm.com>
-> 
-> mm: gup: handle fault retries in __mm_populate()
-> 
-> This commit tracks when __get_user_pages() drops mmap_lock in
-> __mm_populate() and retries a single page with FOLL_TRIED via a new
-> __populate_vma_page_range() helper.
-> 
-> > diff --git a/mm/gup.c b/mm/gup.c
-> > index 00e61a5aebcf7..077d2b7e71fc6 100644
-> > --- a/mm/gup.c
-> > +++ b/mm/gup.c
-> 
-> [ ... ]
-> 
-> > @@ -2050,16 +2063,31 @@ int __mm_populate(unsigned long start, unsigned long len, int ignore_errors)
-> >  		 * range with the first VMA. Also, skip undesirable VMA types.
-> >  		 */
-> >  		nend = min(end, vma->vm_end);
-> > -		if (vma_test_any(vma, VMA_IO_BIT, VMA_PFNMAP_BIT))
-> > +		if (vma_test_any(vma, VMA_IO_BIT, VMA_PFNMAP_BIT)) {
-> > +			retry = false;
-> >  			continue;
-> > -		if (nstart < vma->vm_start)
-> > +		}
-> > +		if (nstart < vma->vm_start) {
-> >  			nstart = vma->vm_start;
-> > +			retry = false;
-> > +		}
-> >  		/*
-> > -		 * Now fault in a range of pages. populate_vma_page_range()
-> > +		 * Now fault in a range of pages. __populate_vma_page_range()
-> >  		 * double checks the vma flags, so that it won't mlock pages
-> >  		 * if the vma was already munlocked.
-> > +		 *
-> > +		 * If we dropped the mmap_lock due to VM_FAULT_RETRY, retry only
-> > +		 * the faulting page with FOLL_TRIED, so the fault handler
-> > +		 * reports errors instead of making us retry forever.
-> > +		 *
-> > +		 * The VMA may have changed while mmap_lock was dropped.
-> > +		 * This is acceptable since this function looks it up again
-> > +		 * and populates the mappings currently covering the
-> > +		 * requested range, rather than preserving the original VMA.
-> >  		 */
-> > -		ret = populate_vma_page_range(vma, nstart, nend, &locked);
-> > +		populate_end = (retry) ? nstart + PAGE_SIZE : nend;
-> > +		ret = __populate_vma_page_range(vma, nstart, populate_end, &locked, retry);
-> > +		retry = !locked;
-> 
-> [Severity: Medium]
-> Does clamping populate_end to a single page on retry cause
-> __populate_vma_page_range() to drain per-CPU LRU and mlock folio batches
-> after every single retried page?
-> 
-> When mlock() on swapped-out memory hits VM_FAULT_RETRY, the 1-page retry
-> queues a single folio into mlock_fbatch, and __populate_vma_page_range()
-> immediately flushes it via lru_add_drain().  That acquires lruvec->lru_lock
-> with interrupts disabled for one folio instead of coalescing across the VMA.
-> 
-> The following loop iteration also re-enters __get_user_pages() for the rest
-> of the same VMA while still holding mmap_read_lock(), repeating
-> gup_vma_lookup() and check_vma_flags().
-> 
-> Hoisting lru_add_drain() out of __populate_vma_page_range() into
-> populate_vma_page_range() and once at the end of __mm_populate(), similar
-> to faultin_page_range(), would preserve batching across retries.
+> It would require more time to fully agree or disagree on everything, and
+> when I do that I use testing route rather than this route. The only part
+> that I disagree without proper investigation at first is that no effort
+> was done but it is not relevant and I'm fine for you think to have an
+> opposite opinion on that. However, I don't think this is 100% true
+> fact, that's all.
 
-This seems fair enough and I think we don't need to call lru_add_drain()
-per each VMA too.
+I'll do something harmless to work as progress meter that can be checked
+or ignored that I'll retain in 'runfd' branch and update when there is
+need to add an entry, or fix an existing entry:
 
-I'll move lru_add_darin() out of __populate_vma_page_range() with
-another patch.
+1. validate.c: this will have deterministic tests for review comments
+   starting from 2017 up to your response. It exposes couple of aspects:
 
-Thanks!
+   1. If the test captures the review issue, then it is evidence
+      (note: not using the word 'proof') that review comment having
+      been addressed.
+   2. If the test does not capture the review issue, then it is
+      evidence that I've failed to capture the gist of an issue.
 
-> 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261210-infinite_mm_populate-v2-0-e895230d07d5@arm.com?part=1
+   This way the effort is exposed and open for critique. It can be
+   always checked from tools/testing/selftests/runfd/validate.c at
+   'runfd' branch.
+2. stress.c: the stress test which I'll. I'm working on improving the
+   state graph model, and making it progressively more concurrent,
+   and doing more dynamic stuff like live mounts etc.
 
--- 
-Sincerely,
-Yeoreum Yun
+   The approach is to try to do recovery on expected failure like it
+   was real software instead of unit test alike assert style. This
+   provides more interesting data from expected failures.
+
+   I'm right now uppgrading the test to have runfdless containers,
+   so that I can run it with a mainline or distribution kernel.
+
+This way I can occasionally revisit this branch, and if someone wants
+re-use or upgrade  e.g., NS_SET_IDMAP, then validation.c can be
+referenced to check its status.
+
+I'd believe these are for common good and fairplay goals that cannot
+cause any harm whatsoever. This is what I'll do and submit bug fixes
+if found during the process.
+
+Br, Jarkko
 
