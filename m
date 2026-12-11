@@ -1,70 +1,70 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EAA8E606A31A
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 00:33:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id AE517606A31A
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 00:33:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ef4Nlw1O
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NAyLD7F0
 Received: by kanga.kvack.org (Postfix)
-	id 3D29A6B09C5; Thu, 10 Dec 2026 19:33:23 -0500 (EST)
+	id 224016B09C7; Thu, 10 Dec 2026 19:33:26 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 3835C6B09C7; Thu, 10 Dec 2026 19:33:23 -0500 (EST)
+	id 1FC5C6B09C9; Thu, 10 Dec 2026 19:33:26 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 272FC6B09C8; Thu, 10 Dec 2026 19:33:23 -0500 (EST)
+	id 111F16B09CA; Thu, 10 Dec 2026 19:33:26 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id E03256B09C5
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 19:33:22 -0500 (EST)
-Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 0C1A780902
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 00:33:22 +0000 (UTC)
-X-FDA: 85529828244.08.D56D4A9
+	by kanga.kvack.org (Postfix) with ESMTP id CD0F86B09C7
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 19:33:25 -0500 (EST)
+Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 3BA60A84B3
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 00:33:25 +0000 (UTC)
+X-FDA: 85529828370.01.AF3507F
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf19.hostedemail.com (Postfix) with ESMTP id 64BE41A001A
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 00:33:20 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ef4Nlw1O;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf19.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	by imf16.hostedemail.com (Postfix) with ESMTP id 9A695180016
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 00:33:23 +0000 (UTC)
+Authentication-Results: imf16.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=NAyLD7F0;
+	spf=pass (imf16.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796949200;
-	b=Y4lRZiO8MiPHCjRVQ/LytGkviw8l2aYA0foATYEOJvfUgfYDLPJ6dpvb0UiiZiB4RzFNn1
-	eTE6AZKlB77x0xmEYmsPNLMqrx0pQGdgMW5etMxTcGElTmQ8xByWoCDsVigfBNaJzLU4M0
-	HcznDuzsBdOkCYg8gbDHaTcpI3bBUGg=
+	t=1796949203;
+	b=nwe612yqx//xX71pLjBOVbbQjqAupjGnuMSXmTputtQtX0g7WYFC4C8Jj3KsjdcM6JPZVi
+	jOPqmhVsM/hqQmJcZgWb39QOCOtwhiBqzM0nwZGZQw3w2hYFn1LGyLWDpMRy51q2pWOXC3
+	40E/4GKLy/oEh3A8MGqXUZc++G/Y/cQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796949200;
+	s=arc-20220608; t=1796949203;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=/G1UeAY/l9W6cFVYSRNB1gFzeVr5lN7EbuScXFwdC/A=;
-	b=Zk3iMAtjsPQFFebBInTzvGXe6OhFuF3TTT2Wt9DsaShrIxpt4krCDiR0Zah9yX5mMAr7Bk
-	GC29AF11WFTyo0Mm2mVFRMCotpqosfKt7B8zlS/SUMYydvk7eOaK8QL8o067HrTOuoIK1x
-	XvyQ/yJBLMXbixZIILZN+j73AbtRzJM=
+	bh=8lr2YRgAqPF5FFPYys32aKJcTyZE+FVs7R4f9ja8Qqs=;
+	b=rd1aYa4WukZNK2JGX2QM63gllk3Bn1LxJP8G5xYoS3Glq3fszy23VeQK//kdXJqB9la7X6
+	KAZGAHltYPZ3YuO5zBwTB6Z9//dQpyK53UnESfixc/vCy3ADNYjYAgy3aHNTu+Wl3UPM2y
+	0OflU0+0ft0yiP1U8n82UuuxKfsMmm4=
 ARC-Authentication-Results: i=1;
-	imf19.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ef4Nlw1O;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf19.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	imf16.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=NAyLD7F0;
+	spf=pass (imf16.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 46037618AE;
+	by tor.source.kernel.org (Postfix) with ESMTP id 0C0A760DF7;
+	Fri, 11 Dec 2026 00:33:23 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E9891F0092B;
 	Fri, 11 Dec 2026 00:33:19 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 359B71F00A13;
-	Fri, 11 Dec 2026 00:33:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796949199;
-	bh=/G1UeAY/l9W6cFVYSRNB1gFzeVr5lN7EbuScXFwdC/A=;
+	s=k20260515; t=1796949202;
+	bh=8lr2YRgAqPF5FFPYys32aKJcTyZE+FVs7R4f9ja8Qqs=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ef4Nlw1OFWBHxmUseFDthgl/G9ixLffjCPvwMlS/w2/JuPJ4yuwK7uVCk8ginohR3
-	 PX+k9il56oRzj3j/GtJXDIb+tUV0dNjV/P0P087d+jM6v/Dk12Qc8iCHIkrsJRjwoY
-	 Wzy89V1T3up6BmiAtHcRyQWMjMeumlXj+5njN0fM4+tOlHMpQMbMwiHSrhMtRrmv7q
-	 a31Dxw8LerR0FYbyok1gcavp8+nUG7AuHwMw0VQ14084VcCWSNmUesS/OCP9kmBLdm
-	 WSvg9U9UQhsmuxucQuMgEYV+fEjofpTSwhkEOjra3HHagSV6mHCf5SqWlKBwIPvjn4
-	 rUkFCOqcU3snw==
-Message-ID: <sashiko-outbox-262252@kernel.org>
+	b=NAyLD7F0pG47aTsSmdiivmzM6FzZVZzTy50nLgRWt4Fz1vWnKCyTu/YFpI2pUKHcn
+	 kF1lXOWU9Qz6DivJ+poHfTX3B+O0GLn1q0wOMTzfD5YbYPz7Ukmm/kt2v3DVHqAk2V
+	 OA0B3i7dSW2vQRmgysOa7RqIC2UEOTQvwRzb4k2iCYMOoIDOkKj9qEqu8maaFq5Zcy
+	 0aiJ/gAsJeoOjVwyg5jp+IZQQS+L/1XcvujoK04K2Oo9FU+SkLih2aafEMIiIRZE3q
+	 P2E1hVdm5Fqzj7jEYb6oKGmYjDNQZorLv5JMfQtf0o+ef4VMdJp4T+6Ex2MReFgYoX
+	 mf4RK9Mv3s3PQ==
+Message-ID: <sashiko-outbox-262254@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 2/4] mm/mseal: seal system mappings in
- __install_special_mapping()
+Subject: Re: [PATCH v4 4/4] mm/mseal: add no_mseal_sys_mappings boot
+ parameter
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Chris Down" <chris@chrisdown.name>, "Andrew Morton" <akpm@linux-foundation.org>, "Liam
  R. Howlett" <liam@infradead.org>, "Lorenzo Stoakes" <ljs@kernel.org>
@@ -89,26 +89,26 @@ Cc: "Jeff Xu" <jeffxu@google.com>, "David Hildenbrand" <david@kernel.org>, "Vlas
  Morris" <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, "Jonathan
  Corbet" <corbet@lwn.net>, "Randy Dunlap" <rdunlap@infradead.org>, linux-mm@kvack.org, linux-security-module@vger.kernel.org, linux-trace-kernel@vger.kernel.org, x86@kernel.org, linux-s390@vger.kernel.org, kernel-team@meta.com, "Jiri
  Olsa" <olsajiri@gmail.com>
-In-Reply-To: <3bcd461cc1ad7cf882aa639e601fa1aae878b154.1796862702.git.chris@chrisdown.name>
+In-Reply-To: <ac6cca360e06ffbe462ea94e26b8acd32bcef4e1.1796862702.git.chris@chrisdown.name>
 References: <cover.1796862702.git.chris@chrisdown.name>
- <3bcd461cc1ad7cf882aa639e601fa1aae878b154.1796862702.git.chris@chrisdown.name>
+ <ac6cca360e06ffbe462ea94e26b8acd32bcef4e1.1796862702.git.chris@chrisdown.name>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 00:33:12 +0000
-X-Rspamd-Server: rspam04
+Date: Fri, 11 Dec 2026 00:33:19 +0000
 X-Rspam-User:
-X-Rspamd-Queue-Id: 64BE41A001A
-X-Stat-Signature: 95pkfgreehbzzkmkxf1ygq4anxfg6t8u
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 9A695180016
+X-Stat-Signature: 6gesqk1aryfhdnmegmbnpxyzjtfh9std
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796949200-836813
-X-HE-Meta: U2FsdGVkX1+NB3fVXkS/f2mInu+271LNMWjBQaOmcOTMNOnnyeVHVJdUWoJaDdW5W11ye2JvbBPjFIdv44gdsV0cxZn3NcohyvmdNGMq+/WuK5xK43nqpRvArRAso4Kt79/ILgwfpLWCZ/MAj/8/5SxVhpr5XNJcHe+KOrpcwZrvCS3cv4+er1vPLTVdQLspeWcuaMtVTECiKZOm4jxLrxxgxwrBfe7KuF/BknpdRDKrRxH4NauluYGV1WiDyPXN+OYpbWOPjV7SBvSQWJni+4b0AgXHg3bRPtFe1jSVxzWlSdVxyNxahK0kF+S0Y9PQn+oFj/l+QPW6+ZwGQt10i0p9cwdrPlu5Rqhs1+OnuzAnXfAX+Pd7akY5fhSDoA08wWKTZOg01EczEsyK/JMdUsF0PbuB02zgcttxOw3qD9txal36hZh4L9PKTMBrjRuU0x2DdbQ8APUfFD1QbxC3d51eYzIbruiSlGidQTmTH9gBcPBM4/23DHZh5+X41HKpq82i1nkPAxwbal/TY6TfyRYMdZFbw9Lpo4TjMtUVyKXnk/p6ymCye/68e/au+fAfocl4sbyYBO+NoY2XtPHxLEv4twwqMeeX7PY2W9jeCJxZ9F4Gsp44PNrUgeDUIRLogYBGY4xWoTyA9+htBv8/C6yqHaPzEAgH2T5JCf1iyuuO5Wabo7WdnfsWaPCQJE2XZl4CrCwXF53cVElBuxkVTaQsxK8OQwOaw/h0gtPKa0yHUr0sMrDCkuFHOmIuzHR2I3boUjfc76F5XgnEoWXxCSni32d88BVScwpi9CRg1hf8nBhaFsqFTqW4B3OZPesMhy8ieOKo1P8KktZ9j7fm3J6rKigCs/vNFgsID45j3XNHWmuMrnzpgwlI7HSLb5+V/jHF5dspWBoOfILrjtuOxMZJArjhdzBGdY80TgF+JEW2UcJr4T7IohzagEjTLqzweqPL8UBBcftwe5ZFCBd
- SU7/b3G5
- aHRUweEv1ms3X1P5cKGzTN1JUnFKgkCXWHyNhSvyPoECJaSrp8FaixlpxK5hzzIPXYhXobFnjwHIj89YtuIycgX5NP50vU5rxmOw05vKyjzXidB6gHR7vYSXiwBpava6hT7KVvil1LStcbq+I3E+t7e3CMHIi0CXBPfIbgnxrn77/sLJuKomuoxEIapxSx0kzhtXcpgmJxU73E98fWg8OR0kpC5zuDyEEto1lbIy3MPva/eDLkirl+5pqCUG4iclfmvaxNf9LjUXN9CQoxvbolZNpz2oNPmr1OrfjI8ZXIcN6B1xaG9XsRnm100y2BocL6JG0i6lMdActK1Sz2ghL9bht8lxd2cC58xZxGjGLhoWIy4J7jVAbJn4AAeHxzq+dB6C7oynpnt6LyCBqSnBMRwxkKD3VHVSGRNhFx0a/C2iFUe6SrIbWQ4IkHbXOxjf8jCo2ePE+yJ/Zi1bRzJgE2O4HIpCK2gfPSz6sUqmWVNGGeU+WxuWuVrhVTh2DWJvliBI2x7ZHb81zSpZ2LcdWHZ+U9S6lA8FtU6lhxGxXwLTaTnYK9Fn8nelK9zSpSaf7nfd7/KGFQfHS6U+0a3Q5b/2ZhuHi9VaHGaeM3hxTW5yJM85q9hc3kafJBZCFSvnYjvAyRq5/OhhM1SW4995sA3o5d+oLNOQDezZEsZMBPWfYf5c2vAY04wIXajtneRNEssY//hv0m0BcoMaSTSNb7syPEbsdqalopf45UC3NGcFKdPt/tUzNZE/OMRYEgLC2O2jSer9UTpiswz/WVy5f573G5G25NcBye+xmXnTxYs0B0Dyndhs12L3HUcmQs1wzwiTB
+X-HE-Tag: 1796949203-660895
+X-HE-Meta: U2FsdGVkX1/mHLvZ4K7eQp8x+S9k2gZjTGSckw9t2b8pneQ6GaUrFATWpsYxtnMqULFbqfV10hdnXMXcfnkKs1NtM9KsjdV2nIfgfy0rWZFBx8EqwX6kMxtMdB/NP4HjwEq3JqmTel1O6y3CFro5KdprTkAfXhjmj2tOJBY0rFQFJdJNh8ONyy/rgokvZMXFh+yPy/uKCcTBxfndmGCwkekIOpMI0Vl3JJZZ1MF4sm9oXD9zMZ3elrIc3ti81XLQiMRUlkmoe51PNeiEIUXQiQKCdtDCoWZcnUTqvTM+HqwbU001tP6jfeqz7TMu3iJDtVezK6ubBtegxTvtiG6u7R0s33bdr6xzJpkD+YgFk7UGVhkZzrXcGpUAx0/j5q8skq5zjptIqQ0xBTcqyb9Qv9V6dEvyvPMG4UQk7c98eamZbmKNh28fTzS3AF4IkUlHplFqcTJG145S/hJNzK8KjutkwNHr9Cg5R31eU0rAXEZeMM6Oy8a94/GxKD1YuzCxBeSrlZvaOfaGTBO+7SqDgDPmyEUIG+9DFAe1Jrg5AIHUopmL1spBGkkR/1XdfICor/VHBcyvINDmyeq9JayU7nbnULIiXrd+1Scv+dg0dG2EI1er13p4MJ7XZ40uymzYRplfd82/ll5UZ/E9kzob6+WZMrNn/+EH2T9by5FMccXNaOne8SZmskuFRFlZSKIh/qyRzGCEAJPZkGQtkB9o3qZ3xdilDUuRAKxBZKgnBfR3PERoQC6HinRZ+juSQTW4eclE4oZVYCI6rxRkDBSV2KFk69YrxuGXkY1enS8IC7kWnBaCoJwTpAlmZcXXp2V7HG07/jDwoFHS0IscZKCNF7ggKMTTtfs8uKs97e/n1SXxfghrNJrcBDnYKh3aRZiYqeiqubzMsjbFKcqdJlJ618cw2SdseVaavL5CX3jfyE9NW7L0AsfS2PM5uQIiqulc8ePr8rFIjtwMmriAWCb
+ SNmtEFbb
+ pinoQzoE1Z4N1giPw7HpOXET37A45D2DxHDVc1uDAq9KEkxnS3xKAwNApg6Cvo9Va7Kkfdf2+K9RaamyPbAizz7rl62eCXPIzU1rDJcOK2xDPoRxfZNOjq1Hcx7+jKvP0QU47NHiyI/x1VIM2kJQsgE4cEYkhG7L8l7Asf854dYm2N8FKZZHMCURifelROxycQS95XhDv/UmmsLKYT9/g9xl1QY/xuy1Wl02n2mwFYcmGSNCRvx/tYmh1436FFvdFzqFd7OxHu8HPuOe+MNMui0w6JbIdWepxfUYZHxeN0XOCyK2aLPL/y0r8WVxSh5E6cyuOoWf5WjE01xo7NbK1yivTY65MIWR2sIQ8OAKb6Jl3xnN7WMzZPj8/h17fDgT121+yNo/fzsYM7+od+Gkz9wZ637Y/HjgjD4/EKeA76SK7/z8ViA/SfeY2wRSh/c8VxVb4V+uKjzCXzWtNgtkk/4dfK/EmaMfTigMMTJO0nlxXfMrQ9FP4qMLbhatBNjE+eSB8QUY2i288BWmJUGOAaIp+CPYD+Vb6pB8cDjYGgNqgxf0Ums4EpFFItzoupEflD5H7QoqlC/koyT7lxskJC/Jl/I/v8cy/b/PyTP41TfeTKu+WFb73cKIBfgZ5HjrLtR1WvYOj3GdiIhWdsaWMRYJWm2fIIfnvg+g5eQ8wjqoPDXUeLI52PsZRRuuVGogKyg7tLsOKOa52tg8tmmu52sQZtXCslt+fwXeHZgRh2xMP7GrjMsDEcLN8fPis6mn9J5mway0Qe0SEIT/mndCO0jJUjsPySDahe1Z8kzaAFTtoRcCRqJ1JEO94j5aJs5WuGvDjd+ij+9fdfcWk4e90AvEnclqjpxZ5TBkKmRpk4ud4w2+l9Jc0zsm81A==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -119,48 +119,41 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] mm/mseal: config MSEAL_SYSTEM_MAPPINGS not moved to mm/Kconfig
+- [Low] mm: config MSEAL_SYSTEM_MAPPINGS not moved to mm/Kconfig as
+  requested
 --
 
-commit 68114bf85b3b018e1db3d5bfb4a597289b82bd71
+commit 2a2cff167022c4cdb16d140223d77ee42eac70f3
 Author: Chris Down <chris@chrisdown.name>
 
-mm/mseal: seal system mappings in __install_special_mapping()
+mm/mseal: add no_mseal_sys_mappings boot parameter
 
-This commit seals all special mappings directly inside
-__install_special_mapping() when CONFIG_MSEAL_SYSTEM_MAPPINGS is enabled,
-so architecture callers no longer need to pass VM_SEALED_SYSMAP.  It also
-updates Kconfig and documentation to reflect that x86 uprobe trampolines
-are now sealed as well.
+This commit adds the no_mseal_sys_mappings early boot parameter to disable
+sealing of system mappings at boot time when CONFIG_MSEAL_SYSTEM_MAPPINGS
+is enabled, and drops the !CHECKPOINT_RESTORE Kconfig dependency.
 
-[ ... ]
+Link: https://docs.rs/reverie-core/latest/reverie/vdso/index.html [0]
 
 > diff --git a/security/Kconfig b/security/Kconfig
-> index f7bf6cdc6229e..a773985726a39 100644
+> index a773985726a39..3af1b94665fbb 100644
 > --- a/security/Kconfig
 > +++ b/security/Kconfig
-> @@ -57,7 +57,8 @@ config MSEAL_SYSTEM_MAPPINGS
->  	help
->  	  Apply mseal on system mappings.
->  	  The system mappings includes vdso, vvar, vvar_vclock,
-> -	  vectors (arm compat-mode), sigpage (arm compat-mode), uprobes.
-> +	  vectors (arm compat-mode), sigpage (arm compat-mode), uprobes,
-> +	  uprobe trampolines (x86).
->
->  	  A 64-bit kernel is required for the memory sealing feature.
->  	  No specific hardware features from the CPU are needed.
+> @@ -53,7 +53,6 @@ config MSEAL_SYSTEM_MAPPINGS
+>  	bool "mseal system mappings"
+>  	depends on 64BIT
+>  	depends on ARCH_SUPPORTS_MSEAL_SYSTEM_MAPPINGS
+> -	depends on !CHECKPOINT_RESTORE
 
 [Severity: Low]
-As reported by Lorenzo Stoakes (ARM) on v1 [1], should
-config MSEAL_SYSTEM_MAPPINGS be moved from security/Kconfig to mm/Kconfig?
-
-Memory sealing is an mm feature, and leaving this option in security/Kconfig
-keeps it outside the mm/ MAINTAINERS entries so mm maintainers do not get
-notified of changes to its defaults or dependencies.
+As reported by Lorenzo Stoakes (ARM) on v1 [1], should config
+MSEAL_SYSTEM_MAPPINGS be moved out of security/Kconfig and into mm/Kconfig?
+Leaving it under security/ routes future changes to this option, such as
+altering its dependencies or default value, to the security subsystem
+maintainers instead of the memory management maintainers.
 
 [1] https://lore.kernel.org/r/auCxjbvY3qPv1sV6@gremlin
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796862702.gi=
-t.chris@chrisdown.name?part=3D2
+t.chris@chrisdown.name?part=3D4
 
