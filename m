@@ -1,73 +1,73 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 37EE2606A330
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 14:56:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 24E18606A688
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 14:56:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=BHtRi1oO
+	dkim=pass (2048-bit key) header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=GBQa4nYU
 Received: by kanga.kvack.org (Postfix)
-	id A30526B05B5; Fri, 11 Dec 2026 09:55:57 -0500 (EST)
+	id 3EF936B05B6; Fri, 11 Dec 2026 09:55:59 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 9B7916B05B6; Fri, 11 Dec 2026 09:55:57 -0500 (EST)
+	id 3518F6B05B7; Fri, 11 Dec 2026 09:55:59 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 80CB76B05B7; Fri, 11 Dec 2026 09:55:57 -0500 (EST)
+	id 1A3F46B05B8; Fri, 11 Dec 2026 09:55:59 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 0103D6B05B5
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 09:55:56 -0500 (EST)
-Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 6182DC09C1
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 14:55:56 +0000 (UTC)
-X-FDA: 85532001912.30.0FFB96D
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id D16826B05B6
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 09:55:58 -0500 (EST)
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 617B51A0A13
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 14:55:58 +0000 (UTC)
+X-FDA: 85532001996.07.AE817DB
 Received: from relay.virtuozzo.com (relay.virtuozzo.com [130.117.225.111])
-	by imf21.hostedemail.com (Postfix) with ESMTP id 59A6D1C000C
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 14:55:54 +0000 (UTC)
+	by imf21.hostedemail.com (Postfix) with ESMTP id 6F8851C0004
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 14:55:56 +0000 (UTC)
 Authentication-Results: imf21.hostedemail.com;
-	dkim=pass header.d=virtuozzo.com header.s=relay header.b=BHtRi1oO;
+	dkim=pass header.d=virtuozzo.com header.s=relay header.b=GBQa4nYU;
 	dmarc=pass (policy=quarantine) header.from=virtuozzo.com;
 	spf=pass (imf21.hostedemail.com: domain of khorenko@virtuozzo.com designates 130.117.225.111 as permitted sender) smtp.mailfrom=khorenko@virtuozzo.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797000954;
-	b=ChepTrJBzFBGwseSCgvZabVb40fIdPH9GY0cHXg5UgzV9zz25WzqBc+g9d2aFo8+NMzP4B
-	A+6JUOMddAfhYVxhBG0surN0hfjVL6L+QRYOhuQn41d7jE1ND3X/P5eK5pjTlumsScQ5Mb
-	3UzHOAsxMo2iZ+6JlsHE+7N+6ZSWwdg=
+	t=1797000956;
+	b=WwREIf/rjhKsR1pCcDMu5syC9ImB5vctU0BAMCW8ifDcy6fcdvqCxFAAFOLYqpqOSmK+yE
+	C7cfhEFsL3oX1B5QMDcUsM2BeQwb0EdLQkd9xC88J2+8XbMi8LDExwSTKwFjvplcwxFxZa
+	MXt880qhuSwTx7unrlRZlISVrVV4gKE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797000954;
+	s=arc-20220608; t=1797000956;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=uAy+jnoFrv1T/zbU3/ev5Pq00r2oQ0wsx4FRwSlCsxM=;
-	b=EcVpMP+TWut0jHByOGRnQHBDQd+A0wWh86aig0qainrFR0pN134raE9tEHZSTbAwMschGz
-	BppxnanFzeycAUjHqYWCuzGDRUJAKOBLTFpYzvjWdSq2wZXRWzfkGtGiM3PyczLJ40NIse
-	rAKxfizwUXCYAUb8byCF1y1YKLjBZ1k=
+	bh=DR3Vpg9YiLhhNJSezkKSnYy4gscVG7YX6CCpu9w2VgU=;
+	b=M7sEE9stZkP7625VbKel9H3I4+YoTIcO1x013wGYvIQreJUr4kVfHcaG6VicDSLmZg91QW
+	Hy+w+DCBEb7yxQLQesZUEzlzWVEId6eGNAOatyWey/mV3WYail/8iofidOIZ10cjM1E95K
+	fxKgwwJQjEhHV96Jf31ty17y/n6BvDU=
 ARC-Authentication-Results: i=1;
 	imf21.hostedemail.com;
-	dkim=pass header.d=virtuozzo.com header.s=relay header.b=BHtRi1oO;
+	dkim=pass header.d=virtuozzo.com header.s=relay header.b=GBQa4nYU;
 	dmarc=pass (policy=quarantine) header.from=virtuozzo.com;
 	spf=pass (imf21.hostedemail.com: domain of khorenko@virtuozzo.com designates 130.117.225.111 as permitted sender) smtp.mailfrom=khorenko@virtuozzo.com
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=virtuozzo.com; s=relay; h=Message-Id:Content-Type:MIME-Version:Subject:Date
-	:From; bh=uAy+jnoFrv1T/zbU3/ev5Pq00r2oQ0wsx4FRwSlCsxM=; b=BHtRi1oOmZcZN2rL0C3
-	Ln+3LGi0EDAZKH3tJM9TvN3/EWeudJOYHPfCtqhNUPjedNOKAC/GpcqNflmx6m2Pg6XhhOYHelccV
-	FwxcGLEoX0JNRKJghSQd1AEb9hmYWHTY3ZN/YVWIiVxK9vNcT3BTqbObLl5yGnf+HS9j73qptb5my
-	v5C5bHdzQFU2x5GSXViRnq8Z6gnAyXZZLvqECzRiQ/n2h0Ak9Ts5LWJi8+JEg7XdLDfzP8ZzcIjWd
-	6apkKwCrB4zx2ygmtzEnWcl49E0C0gIUyg3/sjZohPafcmCsg4csnczyZDWxT259vu/9gU1sV6HrP
-	w3EJve9y7RkvYhg==;
+	:From; bh=DR3Vpg9YiLhhNJSezkKSnYy4gscVG7YX6CCpu9w2VgU=; b=GBQa4nYUc6+Kfjwjldq
+	4S5H2asmZPXt2VbOvjAeQoinX2ZFbjZL3G/yOfX6ph9TGewSqg76N4bFV7DqG1rw/CBLem8l0P4dI
+	BjGJ7Hbt86gNDa7vyVFhTNXmIp7yWM69gbVPVH9xjZJQT18/ijrzXJ4QOCrYe4yeU9EcK9vBNwGTg
+	8d5M4ot6KflnjUZEt0mVb+taBwmQF6sdhdAqnBUrEzhcCw9EBEsl/Lj1KyuD6k1gMLHjo/ujmqfGN
+	q8F03lBjwmEmYtx2SmPJaIZzaXXulg6oTDVz98ulcAxlS0u8t/2PTx4bfGw1/69M40tYmSBlGR6Ed
+	YqMha0BimrVKoow==;
 Received: from ch-demo-asa.virtuozzo.com ([130.117.225.8] helo=f0.sw.ru)
 	by relay.virtuozzo.com with esmtp (Exim 4.96)
 	(envelope-from <khorenko@virtuozzo.com>)
-	id 1xc21Z-00Guy7-0w;
-	Fri, 11 Dec 2026 15:55:37 +0100
+	id 1xc21Y-00Guy7-2g;
+	Fri, 11 Dec 2026 15:55:36 +0100
 From: Konstantin Khorenko <khorenko@virtuozzo.com>
-Date: Fri, 11 Dec 2026 15:55:36 +0100
-Subject: [PATCH v3 2/4] mm/shrinker: allocate the per-memcg shrinker units
- on demand
+Date: Fri, 11 Dec 2026 15:55:35 +0100
+Subject: [PATCH v3 1/4] mm/shrinker: keep the per-memcg shrinker units in
+ an xarray
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-b4-prep-vstor-144717-per-memcg-shrinker-units-on-demand-xarray-v3-2-3681ba9901b2@virtuozzo.com>
+Message-Id: <20261211-b4-prep-vstor-144717-per-memcg-shrinker-units-on-demand-xarray-v3-1-3681ba9901b2@virtuozzo.com>
 References: <20261211-b4-prep-vstor-144717-per-memcg-shrinker-units-on-demand-xarray-v3-0-3681ba9901b2@virtuozzo.com>
 In-Reply-To: <20261211-b4-prep-vstor-144717-per-memcg-shrinker-units-on-demand-xarray-v3-0-3681ba9901b2@virtuozzo.com>
 To: Andrew Morton <akpm@linux-foundation.org>, 
@@ -79,35 +79,35 @@ To: Andrew Morton <akpm@linux-foundation.org>,
 Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
  cgroups@vger.kernel.org, Konstantin Khorenko <khorenko@virtuozzo.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=9034;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=16889;
  i=khorenko@virtuozzo.com; h=from:subject:message-id;
- bh=GDlCkBG5rI2BQcPrC48NE51PdjMEk9qa9ksrb+FI+Tw=;
- b=owEBbQKS/ZANAwAKAVGWCkf5YVwqAcsmYgBrHA7qTqxAM+wPPEnfefVEH5AMSascL8sonEKLQ
- 3xgEJnU0kmJAjMEAAEKAB0WIQRWD23IPcXT0GO9CCxRlgpH+WFcKgUCaxwO6gAKCRBRlgpH+WFc
- KizPD/sHy1yEQ0Y+mfF7TD0kNRSfX9IcangcftVzszBVVyxTRbZfi+HCYdrQ9Q4bd70/NUVhOjd
- lo78T7YmnaY0tZcw1/lilB1aq4Go08/fXhnJZnw84yVk62M7jW9sFLnBsaugLO4ynWFDk4UNif4
- pJVtogrrdlFbJrREx90S8Cs9v1CzLhABYGwPihyUmhWAcPBzw0YNM9Rn8SQGP2GsqJ6t7RULMqa
- U29MpegNw3NNUIMgLaG69wER7a+RqDhNMg1K9NAZyhNDE9HWWsWvDHnI6IAQEbPu+xU/v3+ipWu
- zM4ykPjDlYceI7n4LCUPW32+qjq3ENlvtksYMVYau0UyhJh/cDUyM9LmNTqrgfzhy2ajh9Gnmk1
- ESFeNmNmuBtgAPZYPN+NGematzotpeDrCcqA+ImD0mnzH0W2uoXp6DKNTFAXXyJDrpqQP6LsC18
- FcUqIK+T6setHDCEUw0DVNLOZOH0dhV+l0laJy4q5xtB5of2y46QCRn5Ao1wjXEkdl7FOPT/9r/
- gOrN9DLbh0Ox5rXM0yS1iLMTPdCbwqvZd7o1GpwqTQWRBzenEzosYapWjP/RR54yvtfWFbfTCAC
- UsDScSeFxzqMHHuGb/qBkeKGKvoLuGPUxpscQUAC83/4b3dpUR0GSWzXPBaSHyBLwqaHPfIel+z
- uMZwc913jE0EuwA==
+ bh=7hJy8DnISR7U/yOwVP09xdVM6nimde+DEg0ocGKz48w=;
+ b=owEBbQKS/ZANAwAKAVGWCkf5YVwqAcsmYgBrHA7q1Uo+0KRsDWKyrrLvKHmUL8dEuxuWHoKL7
+ GpCadenneuJAjMEAAEKAB0WIQRWD23IPcXT0GO9CCxRlgpH+WFcKgUCaxwO6gAKCRBRlgpH+WFc
+ KnwuD/4mqxG/VLOpRa7rpvsEuhc/i9/HmbpM+3fhWsIAyENWgTOtI5R3YyjK3VNvfuDjtn8Ka4i
+ K5k9C4vjVTFJZQwjFRD9vb40xgGvYW3OL/eu7ORDRU7AJqJRdM201/MNpQwpKeNh58DFYMNVnQN
+ nagrU2AKYRYqdW88nAZytZduIz6duV5a63eVH1+5pOfOg8xks3ua9bnKTJpz4ILTfw0mU4zOfel
+ /6stJEPWVafK9Q5ym8LUnpsKZZLECKgHfISc1Nt376Ysed5LP6kOonQ89pHRGnChGy8dqxLYiyO
+ fl6MBrK+TZJcnX4LsIjnH3H59NUjrg/JMv3mqrrEiGbqmVKD1hR+fmdhS6nd0+ZcJlgj63WeMrU
+ TyfXBfLwbuwojbSeG6mgQ63ruPnIDFLkpJGGUTRafG09mz6SFZ5Sa33T3oP/bAHLkbKL4WEKQmG
+ +IdBfc96GYe/b9+1Qovi3GTSQ8xZYjFG+gES7HV0ZMvUwHtm90wupBM9XT+vDwsTRFGgqv9woF7
+ zB1oqwC+ogUZmc8BZxBaGgzC9NPSnT6q7WDmg4Zg3Ebu/G4LviAfGIFW8c5Tc8ptbVShO+XVmVo
+ tOyrWUSJxca6FmUBtp2SXO9e3L1DjTLuyJNexxyzt59aD7TnZ8ZQ7rN3B84Y9oyavhEG3Ltqonq
+ nRPY1bOYPrRHqzQ==
 X-Developer-Key: i=khorenko@virtuozzo.com; a=openpgp;
  fpr=560F6DC83DC5D3D063BD082C51960A47F9615C2A
 X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Stat-Signature: 99tg8c37ageqqzzrd81og66npkriu4yj
+X-Stat-Signature: bpaxpa69yjizkdh83whm46kmb5n97zyw
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 59A6D1C000C
-X-HE-Tag: 1797000954-134301
-X-HE-Meta: U2FsdGVkX1/KK7m/5vo00/ovHgcT+kWDFCTHzJlc6ZGpd6JCc2T4glzMwXstO03v8M2xHFTlbb7fNaeJnAGxHSGRNQfUTNPdCCF/jf4yhf/KYSKS1QIPfhy8Yri5pMFJYpVPRaaW4N3rjCqHdxBNmkmrZdD0m4gf9MpgRQLRFyVcgDuEtPegh01X0LvXXz/o32iSCJpmmQiV0mF7mdvLEd9ngPiQFO/f11ZauyHuj4UiLMD5W+o8XyIFpjf13UJD9cog1kAwFsBUYGE4pOSN/LqrIrW7k8PSTEnZy3SSf34bdG5y8qXXVwACDnmKLKfq0VeQFN9inoucQN1JhkLADm/jNgc64+K5Xc0KCXO7b/fcgeezqh/xtcOfY4TKZNEKYKvVLtcTYTYhRZwL6Dkryp+M6oQKd+AjIGVG876Ys7jRz0PQSvSLl/gxEm+BVptE2jiSgFFNfcSJ4TVeYXdur+2V7IR4HArVuMEIntiGsflnfBF6kxTP3n3gxrYbAIGm7Bg1YmmmBCXROWpf6520DhWMSYXW8eozpBxE/k8a+L4Snl8EKhJ/EGlr/ROvSAbDrohFkbEx7KcaryKOTPnv3b8RGxkFfdSu9P+dMDS2LEl3D/hvLViLaIibFf0kji6CZVFP+N3MJ/myZOnJsB4qVlPR5q7fAiH8Ft2yDDMfkpMZdGg5xAnVnbEPnWNMJJ6MqAYsJqxze0+p9b1s2W5aI4AQJEOEnP7KwgOJpBTqR9eBCdqhuOCbRFvs5vgXADyOcHNwkMcjoVawbCXRC5dR6oY47JrhW8ZsSaJDBPNMNdHYVvgfwSIdJuMV8yNOz726lDYIWIBy3Jke36zY+fZSzom4zLPOCyRAcW9dmmAOXE4gCVOvsAy3MYU0/i51mepgU+I740PgnQrkgGY9WzR44Tm5DyPtx34aStK+Te/jMMB5QV63WISZb3AqGEC3cbXN+D84lt0f4NoTgsw/Qry
- 8R/bAAbV
- N/wwgzp70Y/3oU5URPbG9L7jkgeigAvMSPJbPafoGQZ7Lvql1BrKl4nS01HqgDpfiM/XI21L9Ts2pg6l24XzG7NAc48/GkxxoWHlP/EGdNv2QhnoWRuhSEjNHiP7IuN7bIMBSKpoGEiPXimB2t/bkk4I+8fo7JPd9Xv62V7iswily76bimcX+OREcHeW2+BkORXQ4aE9HrKxmIcPesEzwQ6q8pSiqSgG5biK3/giijAWbO6rx3mS00ARasadcjV9Dx7Fk53Wo186g5LTTY+i+2JqYoiUJhVNjuxXftzID4jzGERV/dO+5fakdkZrMlyjr5DotNIi4mH9NV6hz8zSdakbEToLTHRaIauaN5YLpf5I2U/WNQDnrFwbMWcndbJPRyGaV6c2wXFvvgRtkbt/dAk5VJf1m2tUEcaApfD6NjlOZI58scWyFBqj/ig==
+X-Rspamd-Queue-Id: 6F8851C0004
+X-HE-Tag: 1797000956-569948
+X-HE-Meta: U2FsdGVkX19qdnpsrSUsKQKBPTONmAhiSPymKlntG/OUC4MnWrycnhU/XVOPHi7LwMDvsHP5G35QnhdYv344WkX35VjynW8kCeMEPtE95RWu0c/7vJA5lTXkcRUd0xuA6AJS43of0ZQc3WSHVZbKIWXhz5HxEctzLLwMgmP28I/USY6iojorSMQAyLDVVYRGiSz+AZtbQQ1tqoaowRpwkeNdbiQ7nCLT8/+LmmeZVMHK/VcvhUQsKoHOeOKF6H0L0AHYN/mrEF7VI3raVi6IRlzYIf8fdkCWT8HJ4/grHjqZfIPRFyJFWPnt4fpikdLGVX/tobKKB1yxcj/aA0/MVTJGTniIZQoKO9dTRmY6JWoAhI8h+M4N5nziEFVorMcBjELXSubDVlFzpR/2UGfrEJcHH6vpDzjubvw/RC1Q/kfey9oYf9gWl4m47AzYRPDYcMPwFXPSLjMOSrRF+FGfuCo2zhgskMOH5xGQYw/DjSTrPNP3oWPXNPUPpVSvQw7L8GCwjD3GnNjCUE3DvOe5ps0XTdaMGozg78xxtK3XdgItHiA98V9qG7p+bs3LYCunhHVySq67BYZLq7nuNYgxKZN7sFSpRyU8RAJvgJlkiK68UWXsuP8DlmLsOmMrFeo30HrcPyHuKa0Ng0b8RpyBQAPrsn3WqT1qIAj3vejfvtYDk98UB23P60vNlJqXsYcXDSkYXXPvJAcGDxcG9GH3cfkN9ybtVpcaRC470rlKbKNYLpk252dm3DOa8gavOjrCkpWehsTEyizSQCwb1kQVXtDvgegABt0rAm6rKoz6mkUqnyNQ0na5eGtExhzxFhAeQbtxusioEJ7mAlPkuM3EJzwyNCAARB8PJDtjP1yl3JS1UclM/tnrPBCqVdEgnQ8hqIgoX4TrGdH1SxPKz0R2F95DMzUQDcVR4seWnDYRAPAXD9G6B+GXET4uAWX3ado1cLXcXutZ02wa344iu3F
+ 4/gVcvUG
+ e2bOoge3xOXyoPp8tBpnAqusD3SRiqRc7tdBfeKh6L0QsaW9+GJRfXW697FD18NrZ7x6vk+FoszrX05dOpUrfI1gLDJuol1LWJLy1Sl+W57AnRzE+5Go74SWMUninS8Ivef3FWPQa8wUV2MJ2FAs6Mpn4/7N22yoRzM+EnJTUs3s6OJABbEyKkzBAKvt46uJiQX8PgALeW7nJ1Tw6PSfeiHRTUwN6dwubiDIpzXgjRtmOCI6VRRHNtgHfIaxIjC5P0vpYIKjf+tGFOVi6vEgYdxPik5jvRL4R5gJbtdc5yxV4wy9YbzYL2qHXdDSUBeAARHiXSGaSqniXKgQEnvpCUYxTTYwMk9sGBr2hN0tL8DF7QFSEhc82oBmcv5M2LrxR6iBbxgaY7eC3TK6Q/9ezI7ja281U/kVVrOiGxJ2PAS20ZiVNo8QrsDfbYVoXYu05C7IfjiO/SEREd/j9hQ+d/Zj40HODsL1twxgZ4o6O+VSTbEw=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -116,282 +116,523 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Instead of a shrinker_info_unit for every SHRINKER_UNIT_BITS ids up to
-shrinker_nr_max on every NUMA node, give a memory cgroup only the units
-of the shrinkers it or one of its descendants holds a list_lru list of.
+Every memory cgroup keeps, per NUMA node, an array of pointers to its
+shrinker_info_units, sized for shrinker_nr_max ids. shrinker_nr_max is
+the highest memcg-aware shrinker id ever handed out; every superblock
+takes one, and it never comes down.
 
-The rule the code relies on:
+Keep the units in an xarray per memcg and node instead. Every memcg
+then holds just the units it has, not an array sized for the host,
+and growing shrinker_nr_max touches nothing that already exists.
 
-  A non-root memcg that has a list on a list_lru has the unit of that
-  list's shrinker, on every node.
-
-The unit is installed before the list is published and lives until the
-memcg is freed, so set_shrinker_bit() always finds it.
-shrink_slab_memcg() walks only the units a memcg has: one that is
-missing belongs to a shrinker the memcg never held objects of.
-
-The root memcg is outside the rule: global reclaim keeps the deferred
-work of memcg-aware shrinkers there. It gets every unit up front and is
-the only memcg a shrinker registration still visits.
-
-The install runs with the gfp of the list allocation and can sit under
-the i_pages lock, which is taken from interrupts, so the xarray lock is
-irq-safe and a node it could not get under the lock is allocated
-outside of it, as list_lru does for its own xarray. The same gfp
-charges the units to the memcg the lists are allocated for, as it does
-the list heads.
+The units are still allocated for every memcg up front.
 
 Signed-off-by: Konstantin Khorenko <khorenko@virtuozzo.com>
 ---
- include/linux/memcontrol.h |  2 +
- mm/list_lru.c              |  7 ++++
- mm/memcontrol.c            |  7 +---
- mm/shrinker.c              | 99 +++++++++++++++++++++++++++-------------------
- 4 files changed, 69 insertions(+), 46 deletions(-)
+ include/linux/memcontrol.h |   5 +-
+ include/linux/shrinker.h   |   6 -
+ mm/memcontrol.c            |   3 +-
+ mm/shrinker.c              | 311 ++++++++++++++-------------------------------
+ 4 files changed, 100 insertions(+), 225 deletions(-)
 
 diff --git a/include/linux/memcontrol.h b/include/linux/memcontrol.h
-index 1835c5ef63f31..74fde81ca5d53 100644
+index c0833d853da1d..1835c5ef63f31 100644
 --- a/include/linux/memcontrol.h
 +++ b/include/linux/memcontrol.h
-@@ -1751,6 +1751,8 @@ static inline u64 mem_cgroup_get_socket_pressure(const struct mem_cgroup *memcg)
+@@ -24,6 +24,7 @@
+ #include <linux/page-flags.h>
+ #include <linux/shrinker.h>
+ #include <linux/irq_work_types.h>
++#include <linux/xarray.h>
  
- void shrinker_unit_cache_init(void);
- int alloc_shrinker_info(struct mem_cgroup *memcg);
-+int memcg_shrinker_unit_alloc(struct mem_cgroup *memcg, int shrinker_id,
-+			      gfp_t gfp);
- void free_shrinker_info(struct mem_cgroup *memcg);
- void set_shrinker_bit(struct mem_cgroup *memcg, int nid, int shrinker_id);
- void reparent_shrinker_deferred(struct mem_cgroup *memcg);
-diff --git a/mm/list_lru.c b/mm/list_lru.c
-index 3a79b77acf730..634c2d30b4e08 100644
---- a/mm/list_lru.c
-+++ b/mm/list_lru.c
-@@ -630,6 +630,13 @@ static int __memcg_list_lru_alloc(struct mem_cgroup *memcg,
- 			parent = parent_mem_cgroup(pos);
- 		}
+ struct mem_cgroup;
+ struct obj_cgroup;
+@@ -83,14 +84,14 @@ struct mem_cgroup_reclaim_iter {
+  * per-node information in memory controller.
+  */
+ struct mem_cgroup_per_node {
+-	/* Set when the memcg is created, then only read. */
++	/* Set when the memcg is created, then mostly read. */
+ 	__cacheline_group_begin_aligned(memcg_pn_read_mostly);
+ 	struct mem_cgroup	*memcg;		/* Back pointer, we cannot */
+ 						/* use container_of	   */
  
-+		if (!css_is_dying(&pos->css) &&
-+		    memcg_shrinker_unit_alloc(pos, lru_shrinker_id(lru), gfp)) {
-+			kfree(mlru);
-+			ret = -ENOMEM;
-+			goto out;
-+		}
-+
- 		if (!mlru) {
- 			mlru = memcg_init_list_lru_one(lru, gfp);
- 			if (!mlru) {
+ 	struct lruvec_stats_percpu __percpu	*lruvec_stats_percpu;
+ 	struct lruvec_stats			*lruvec_stats;
+-	struct shrinker_info __rcu	*shrinker_info;
++	struct xarray			shrinker_units;
+ 	struct obj_cgroup __rcu		*objcg;
+ 
+ 	__cacheline_group_end_aligned(memcg_pn_read_mostly);
+diff --git a/include/linux/shrinker.h b/include/linux/shrinker.h
+index 1a00be90d93a9..2eae68a7ff6c5 100644
+--- a/include/linux/shrinker.h
++++ b/include/linux/shrinker.h
+@@ -18,12 +18,6 @@ struct shrinker_info_unit {
+ 	DECLARE_BITMAP(map, SHRINKER_UNIT_BITS);
+ };
+ 
+-struct shrinker_info {
+-	struct rcu_head rcu;
+-	int map_nr_max;
+-	struct shrinker_info_unit *unit[];
+-};
+-
+ /*
+  * This struct is used to pass information from page reclaim to the shrinkers.
+  * We consolidate the values for easier extension later.
 diff --git a/mm/memcontrol.c b/mm/memcontrol.c
-index 447fcf6a18240..e3bb4dfb304fa 100644
+index 3db9a0084198f..447fcf6a18240 100644
 --- a/mm/memcontrol.c
 +++ b/mm/memcontrol.c
-@@ -4262,7 +4262,7 @@ static bool alloc_mem_cgroup_per_node_info(struct mem_cgroup *memcg, int node)
+@@ -4262,6 +4262,7 @@ static bool alloc_mem_cgroup_per_node_info(struct mem_cgroup *memcg, int node)
  	INIT_LIST_HEAD(&pn->objcg_list);
  
  	lruvec_init(&pn->lruvec);
--	xa_init(&pn->shrinker_units);
-+	xa_init_flags(&pn->shrinker_units, XA_FLAGS_LOCK_IRQ);
++	xa_init(&pn->shrinker_units);
  	pn->memcg = memcg;
  
  	memcg->nodeinfo[node] = pn;
-@@ -4433,11 +4433,6 @@ static int mem_cgroup_css_online(struct cgroup_subsys_state *css)
- 	if (!mem_cgroup_kmem_disabled() && likely(!mem_cgroup_is_root(memcg)))
- 		static_branch_enable(&memcg_kmem_online_key);
- 
--	/*
--	 * A memcg must be visible for expand_shrinker_info()
--	 * by the time the maps are allocated. So, we allocate maps
--	 * here, when mem_cgroup_iter() can't skip it.
--	 */
- 	if (alloc_shrinker_info(memcg))
- 		goto reparent_lrus;
+@@ -5976,7 +5977,7 @@ static void __init memcg_struct_check(void)
+ 	CACHELINE_ASSERT_GROUP_MEMBER(struct mem_cgroup_per_node,
+ 				      memcg_pn_read_mostly, lruvec_stats);
+ 	CACHELINE_ASSERT_GROUP_MEMBER(struct mem_cgroup_per_node,
+-				      memcg_pn_read_mostly, shrinker_info);
++				      memcg_pn_read_mostly, shrinker_units);
+ 	CACHELINE_ASSERT_GROUP_MEMBER(struct mem_cgroup_per_node,
+ 				      memcg_pn_read_mostly, objcg);
  
 diff --git a/mm/shrinker.c b/mm/shrinker.c
-index 8881d9b33f578..175e6b4230032 100644
+index 4fbdade6d2f6d..8881d9b33f578 100644
 --- a/mm/shrinker.c
 +++ b/mm/shrinker.c
-@@ -42,28 +42,38 @@ static struct shrinker_info_unit *shrinker_unit_lookup(struct mem_cgroup *memcg,
+@@ -19,48 +19,66 @@ void __init shrinker_unit_cache_init(void)
+ 	shrinker_unit_cachep = KMEM_CACHE(shrinker_info_unit, SLAB_PANIC);
  }
  
- /*
-- * A memcg is visible to expand_shrinker_info() before it goes online, so
-- * a unit may already be there from either side.
-+ * Installs run with the caller's gfp, possibly under the i_pages lock, which
-+ * is taken from interrupts: hence the irq-safe lock and xas_nomem().
-  */
--static int shrinker_unit_install(struct mem_cgroup *memcg, int nid, int index)
-+static int shrinker_unit_install(struct mem_cgroup *memcg, int nid, int index,
-+				 gfp_t gfp)
+-static inline int shrinker_unit_size(int nr_items)
++static inline int shrinker_id_to_index(int shrinker_id)
  {
--	struct xarray *units = &memcg->nodeinfo[nid]->shrinker_units;
-+	XA_STATE(xas, &memcg->nodeinfo[nid]->shrinker_units, index);
- 	struct shrinker_info_unit *unit;
--	int ret;
-+	unsigned long flags;
- 
--	if (xa_load(units, index))
-+	if (xa_load(xas.xa, index))
- 		return 0;
- 
--	unit = kmem_cache_alloc_node(shrinker_unit_cachep,
--				     GFP_KERNEL | __GFP_ZERO, nid);
-+	unit = kmem_cache_alloc_node(shrinker_unit_cachep, gfp | __GFP_ZERO,
-+				     nid);
- 	if (!unit)
- 		return -ENOMEM;
- 
--	ret = xa_insert(units, index, unit, GFP_KERNEL);
--	if (ret)
-+	do {
-+		xas_lock_irqsave(&xas, flags);
-+		if (!xas_load(&xas)) {
-+			xas_store(&xas, unit);
-+			if (!xas_error(&xas))
-+				unit = NULL;
-+		}
-+		xas_unlock_irqrestore(&xas, flags);
-+	} while (xas_nomem(&xas, gfp));
-+
-+	if (unit)
- 		kmem_cache_free(shrinker_unit_cachep, unit);
- 
--	return ret;
-+	return xas_error(&xas);
+-	return (DIV_ROUND_UP(nr_items, SHRINKER_UNIT_BITS) * sizeof(struct shrinker_info_unit *));
++	return shrinker_id / SHRINKER_UNIT_BITS;
  }
  
- static int shrinker_units_install(struct mem_cgroup *memcg, int start, int end)
-@@ -74,7 +84,8 @@ static int shrinker_units_install(struct mem_cgroup *memcg, int start, int end)
- 		int index;
- 
- 		for (index = start; index < end; index++) {
--			int ret = shrinker_unit_install(memcg, nid, index);
-+			int ret = shrinker_unit_install(memcg, nid, index,
-+							GFP_KERNEL);
- 
- 			if (ret)
- 				return ret;
-@@ -84,12 +95,10 @@ static int shrinker_units_install(struct mem_cgroup *memcg, int start, int end)
- 	return 0;
- }
- 
--static void __free_shrinker_info(struct mem_cgroup *memcg)
-+void free_shrinker_info(struct mem_cgroup *memcg)
+-static inline void shrinker_unit_free(struct shrinker_info *info, int start)
++static inline int shrinker_id_to_offset(int shrinker_id)
  {
- 	int nid;
+-	struct shrinker_info_unit **unit;
+-	int nr, i;
++	return shrinker_id % SHRINKER_UNIT_BITS;
++}
  
--	lockdep_assert_held(&shrinker_mutex);
--
- 	for_each_node(nid) {
- 		struct xarray *units = &memcg->nodeinfo[nid]->shrinker_units;
- 		struct shrinker_info_unit *unit;
-@@ -101,22 +110,22 @@ static void __free_shrinker_info(struct mem_cgroup *memcg)
- 	}
- }
+-	if (!info)
+-		return;
++static inline int calc_shrinker_id(int index, int offset)
++{
++	return index * SHRINKER_UNIT_BITS + offset;
++}
  
--void free_shrinker_info(struct mem_cgroup *memcg)
--{
--	mutex_lock(&shrinker_mutex);
--	__free_shrinker_info(memcg);
--	mutex_unlock(&shrinker_mutex);
--}
--
+-	unit = info->unit;
+-	nr = DIV_ROUND_UP(info->map_nr_max, SHRINKER_UNIT_BITS);
++static struct shrinker_info_unit *shrinker_unit_lookup(struct mem_cgroup *memcg,
++						       int nid, int shrinker_id)
++{
++	return xa_load(&memcg->nodeinfo[nid]->shrinker_units,
++		       shrinker_id_to_index(shrinker_id));
++}
+ 
+-	for (i = start; i < nr; i++) {
+-		if (!unit[i])
+-			break;
 +/*
-+ * Global reclaim keeps the deferred work of memcg-aware shrinkers in the
-+ * root's units, and root has no list_lru allocation to install them from.
++ * A memcg is visible to expand_shrinker_info() before it goes online, so
++ * a unit may already be there from either side.
 + */
- int alloc_shrinker_info(struct mem_cgroup *memcg)
- {
- 	int ret;
++static int shrinker_unit_install(struct mem_cgroup *memcg, int nid, int index)
++{
++	struct xarray *units = &memcg->nodeinfo[nid]->shrinker_units;
++	struct shrinker_info_unit *unit;
++	int ret;
  
-+	if (!mem_cgroup_is_root(memcg))
+-		kmem_cache_free(shrinker_unit_cachep, unit[i]);
+-		unit[i] = NULL;
+-	}
++	if (xa_load(units, index))
 +		return 0;
 +
- 	mutex_lock(&shrinker_mutex);
- 	ret = shrinker_units_install(memcg, 0,
- 				     shrinker_id_to_index(shrinker_nr_max));
- 	if (ret)
--		__free_shrinker_info(memcg);
-+		free_shrinker_info(memcg);
- 	mutex_unlock(&shrinker_mutex);
++	unit = kmem_cache_alloc_node(shrinker_unit_cachep,
++				     GFP_KERNEL | __GFP_ZERO, nid);
++	if (!unit)
++		return -ENOMEM;
++
++	ret = xa_insert(units, index, unit, GFP_KERNEL);
++	if (ret)
++		kmem_cache_free(shrinker_unit_cachep, unit);
++
++	return ret;
+ }
  
- 	return ret;
-@@ -124,26 +133,15 @@ int alloc_shrinker_info(struct mem_cgroup *memcg)
- 
- static int expand_shrinker_info(int new_id)
+-static inline int shrinker_unit_alloc(struct shrinker_info *new,
+-				       struct shrinker_info *old, int nid)
++static int shrinker_units_install(struct mem_cgroup *memcg, int start, int end)
  {
--	int ret = 0;
- 	int new_nr_max = round_up(new_id + 1, SHRINKER_UNIT_BITS);
--	struct mem_cgroup *memcg;
+-	struct shrinker_info_unit *unit;
+-	int nr = DIV_ROUND_UP(new->map_nr_max, SHRINKER_UNIT_BITS);
+-	int start = old ? DIV_ROUND_UP(old->map_nr_max, SHRINKER_UNIT_BITS) : 0;
+-	int i;
 -
--	if (!root_mem_cgroup)
--		goto out;
-+	int ret = 0;
+-	for (i = start; i < nr; i++) {
+-		unit = kmem_cache_alloc_node(shrinker_unit_cachep,
+-					     GFP_KERNEL | __GFP_ZERO, nid);
+-		if (!unit) {
+-			shrinker_unit_free(new, start);
+-			return -ENOMEM;
+-		}
++	int nid;
++
++	for_each_node(nid) {
++		int index;
+ 
+-		new->unit[i] = unit;
++		for (index = start; index < end; index++) {
++			int ret = shrinker_unit_install(memcg, nid, index);
++
++			if (ret)
++				return ret;
++		}
+ 	}
+ 
+ 	return 0;
+@@ -68,18 +86,18 @@ static inline int shrinker_unit_alloc(struct shrinker_info *new,
+ 
+ static void __free_shrinker_info(struct mem_cgroup *memcg)
+ {
+-	struct mem_cgroup_per_node *pn;
+-	struct shrinker_info *info;
+ 	int nid;
  
  	lockdep_assert_held(&shrinker_mutex);
  
--	memcg = mem_cgroup_iter(NULL, NULL, NULL);
--	do {
--		ret = shrinker_units_install(memcg,
-+	if (root_mem_cgroup)
-+		ret = shrinker_units_install(root_mem_cgroup,
- 					     shrinker_id_to_index(shrinker_nr_max),
- 					     shrinker_id_to_index(new_nr_max));
--		if (ret) {
--			mem_cgroup_iter_break(NULL, memcg);
--			goto out;
--		}
--	} while ((memcg = mem_cgroup_iter(NULL, memcg, NULL)) != NULL);
--out:
- 	if (!ret)
- 		shrinker_nr_max = new_nr_max;
- 
-@@ -229,6 +227,30 @@ static long add_nr_deferred_memcg(long nr, int nid, struct shrinker *shrinker,
- 	return atomic_long_add_return(nr, &unit->nr_deferred[shrinker_id_to_offset(shrinker->id)]);
+ 	for_each_node(nid) {
+-		pn = memcg->nodeinfo[nid];
+-		info = rcu_dereference_protected(pn->shrinker_info, true);
+-		shrinker_unit_free(info, 0);
+-		kvfree(info);
+-		rcu_assign_pointer(pn->shrinker_info, NULL);
++		struct xarray *units = &memcg->nodeinfo[nid]->shrinker_units;
++		struct shrinker_info_unit *unit;
++		unsigned long index;
++
++		xa_for_each(units, index, unit)
++			kmem_cache_free(shrinker_unit_cachep, unit);
++		xa_destroy(units);
+ 	}
  }
  
-+/*
-+ * Called before @memcg gets a list on a list_lru of shrinker @shrinker_id:
-+ * a map bit is only ever set on a memcg that has such a list.
-+ */
-+int memcg_shrinker_unit_alloc(struct mem_cgroup *memcg, int shrinker_id,
-+			      gfp_t gfp)
-+{
-+	int nid;
-+
-+	if (shrinker_id < 0 || mem_cgroup_is_root(memcg))
+@@ -92,82 +110,22 @@ void free_shrinker_info(struct mem_cgroup *memcg)
+ 
+ int alloc_shrinker_info(struct mem_cgroup *memcg)
+ {
+-	int nid, ret = 0;
+-	int array_size = 0;
++	int ret;
+ 
+ 	mutex_lock(&shrinker_mutex);
+-	array_size = shrinker_unit_size(shrinker_nr_max);
+-	for_each_node(nid) {
+-		struct shrinker_info *info = kvzalloc_node(sizeof(*info) + array_size,
+-							   GFP_KERNEL, nid);
+-		if (!info)
+-			goto err;
+-		info->map_nr_max = shrinker_nr_max;
+-		if (shrinker_unit_alloc(info, NULL, nid)) {
+-			kvfree(info);
+-			goto err;
+-		}
+-		rcu_assign_pointer(memcg->nodeinfo[nid]->shrinker_info, info);
+-	}
++	ret = shrinker_units_install(memcg, 0,
++				     shrinker_id_to_index(shrinker_nr_max));
++	if (ret)
++		__free_shrinker_info(memcg);
+ 	mutex_unlock(&shrinker_mutex);
+ 
+ 	return ret;
+-
+-err:
+-	__free_shrinker_info(memcg);
+-	mutex_unlock(&shrinker_mutex);
+-	return -ENOMEM;
+-}
+-
+-static struct shrinker_info *shrinker_info_protected(struct mem_cgroup *memcg,
+-						     int nid)
+-{
+-	return rcu_dereference_protected(memcg->nodeinfo[nid]->shrinker_info,
+-					 lockdep_is_held(&shrinker_mutex));
+-}
+-
+-static int expand_one_shrinker_info(struct mem_cgroup *memcg, int new_size,
+-				    int old_size, int new_nr_max)
+-{
+-	struct shrinker_info *new, *old;
+-	struct mem_cgroup_per_node *pn;
+-	int nid;
+-
+-	for_each_node(nid) {
+-		pn = memcg->nodeinfo[nid];
+-		old = shrinker_info_protected(memcg, nid);
+-		/* Not yet online memcg */
+-		if (!old)
+-			return 0;
+-
+-		/* Already expanded this shrinker_info */
+-		if (new_nr_max <= old->map_nr_max)
+-			continue;
+-
+-		new = kvzalloc_node(sizeof(*new) + new_size, GFP_KERNEL, nid);
+-		if (!new)
+-			return -ENOMEM;
+-
+-		new->map_nr_max = new_nr_max;
+-
+-		memcpy(new->unit, old->unit, old_size);
+-		if (shrinker_unit_alloc(new, old, nid)) {
+-			kvfree(new);
+-			return -ENOMEM;
+-		}
+-
+-		rcu_assign_pointer(pn->shrinker_info, new);
+-		kvfree_rcu(old, rcu);
+-	}
+-
+-	return 0;
+ }
+ 
+ static int expand_shrinker_info(int new_id)
+ {
+ 	int ret = 0;
+ 	int new_nr_max = round_up(new_id + 1, SHRINKER_UNIT_BITS);
+-	int new_size, old_size = 0;
+ 	struct mem_cgroup *memcg;
+ 
+ 	if (!root_mem_cgroup)
+@@ -175,13 +133,11 @@ static int expand_shrinker_info(int new_id)
+ 
+ 	lockdep_assert_held(&shrinker_mutex);
+ 
+-	new_size = shrinker_unit_size(new_nr_max);
+-	old_size = shrinker_unit_size(shrinker_nr_max);
+-
+ 	memcg = mem_cgroup_iter(NULL, NULL, NULL);
+ 	do {
+-		ret = expand_one_shrinker_info(memcg, new_size, old_size,
+-					       new_nr_max);
++		ret = shrinker_units_install(memcg,
++					     shrinker_id_to_index(shrinker_nr_max),
++					     shrinker_id_to_index(new_nr_max));
+ 		if (ret) {
+ 			mem_cgroup_iter_break(NULL, memcg);
+ 			goto out;
+@@ -194,38 +150,20 @@ static int expand_shrinker_info(int new_id)
+ 	return ret;
+ }
+ 
+-static inline int shrinker_id_to_index(int shrinker_id)
+-{
+-	return shrinker_id / SHRINKER_UNIT_BITS;
+-}
+-
+-static inline int shrinker_id_to_offset(int shrinker_id)
++void set_shrinker_bit(struct mem_cgroup *memcg, int nid, int shrinker_id)
+ {
+-	return shrinker_id % SHRINKER_UNIT_BITS;
+-}
++	struct shrinker_info_unit *unit;
+ 
+-static inline int calc_shrinker_id(int index, int offset)
+-{
+-	return index * SHRINKER_UNIT_BITS + offset;
+-}
++	if (shrinker_id < 0 || !memcg || mem_cgroup_is_root(memcg))
++		return;
+ 
+-void set_shrinker_bit(struct mem_cgroup *memcg, int nid, int shrinker_id)
+-{
+-	if (shrinker_id >= 0 && memcg && !mem_cgroup_is_root(memcg)) {
+-		struct shrinker_info *info;
++	unit = shrinker_unit_lookup(memcg, nid, shrinker_id);
++	if (WARN_ON_ONCE(!unit))
++		return;
+ 
+-		rcu_read_lock();
+-		info = rcu_dereference(memcg->nodeinfo[nid]->shrinker_info);
+-		if (!WARN_ON_ONCE(shrinker_id >= info->map_nr_max)) {
+-			struct shrinker_info_unit *unit;
+-
+-			unit = info->unit[shrinker_id_to_index(shrinker_id)];
+-			/* Pairs with smp mb in shrink_slab() */
+-			smp_mb__before_atomic();
+-			set_bit(shrinker_id_to_offset(shrinker_id), unit->map);
+-		}
+-		rcu_read_unlock();
+-	}
++	/* Pairs with smp mb in shrink_slab() */
++	smp_mb__before_atomic();
++	set_bit(shrinker_id_to_offset(shrinker_id), unit->map);
+ }
+ 
+ static DEFINE_IDR(shrinker_idr);
+@@ -270,52 +208,44 @@ static void shrinker_memcg_remove(struct shrinker *shrinker)
+ static long xchg_nr_deferred_memcg(int nid, struct shrinker *shrinker,
+ 				   struct mem_cgroup *memcg)
+ {
+-	struct shrinker_info *info;
+ 	struct shrinker_info_unit *unit;
+-	long nr_deferred;
+ 
+-	rcu_read_lock();
+-	info = rcu_dereference(memcg->nodeinfo[nid]->shrinker_info);
+-	unit = info->unit[shrinker_id_to_index(shrinker->id)];
+-	nr_deferred = atomic_long_xchg(&unit->nr_deferred[shrinker_id_to_offset(shrinker->id)], 0);
+-	rcu_read_unlock();
++	unit = shrinker_unit_lookup(memcg, nid, shrinker->id);
++	if (WARN_ON_ONCE(!unit))
 +		return 0;
-+
-+	for_each_node(nid) {
-+		int ret = shrinker_unit_install(memcg, nid,
-+						shrinker_id_to_index(shrinker_id),
-+						gfp);
-+
-+		if (ret)
-+			return ret;
-+	}
-+
-+	return 0;
-+}
-+
+ 
+-	return nr_deferred;
++	return atomic_long_xchg(&unit->nr_deferred[shrinker_id_to_offset(shrinker->id)], 0);
+ }
+ 
+ static long add_nr_deferred_memcg(long nr, int nid, struct shrinker *shrinker,
+ 				  struct mem_cgroup *memcg)
+ {
+-	struct shrinker_info *info;
+ 	struct shrinker_info_unit *unit;
+-	long nr_deferred;
+ 
+-	rcu_read_lock();
+-	info = rcu_dereference(memcg->nodeinfo[nid]->shrinker_info);
+-	unit = info->unit[shrinker_id_to_index(shrinker->id)];
+-	nr_deferred =
+-		atomic_long_add_return(nr, &unit->nr_deferred[shrinker_id_to_offset(shrinker->id)]);
+-	rcu_read_unlock();
++	unit = shrinker_unit_lookup(memcg, nid, shrinker->id);
++	if (WARN_ON_ONCE(!unit))
++		return 0;
+ 
+-	return nr_deferred;
++	return atomic_long_add_return(nr, &unit->nr_deferred[shrinker_id_to_offset(shrinker->id)]);
+ }
+ 
  void reparent_shrinker_deferred(struct mem_cgroup *memcg)
  {
+-	int nid, index, offset;
+-	long nr;
  	struct mem_cgroup *parent = parent_mem_cgroup(memcg);
-@@ -237,8 +259,6 @@ void reparent_shrinker_deferred(struct mem_cgroup *memcg)
- 	int nid, offset;
- 	long nr;
+-	struct shrinker_info *child_info, *parent_info;
+ 	struct shrinker_info_unit *child_unit, *parent_unit;
++	unsigned long index;
++	int nid, offset;
++	long nr;
  
--	/* Prevent from concurrent shrinker_info expand */
--	mutex_lock(&shrinker_mutex);
+ 	/* Prevent from concurrent shrinker_info expand */
+ 	mutex_lock(&shrinker_mutex);
  	for_each_node(nid) {
- 		struct xarray *parent_units = &parent->nodeinfo[nid]->shrinker_units;
+-		child_info = shrinker_info_protected(memcg, nid);
+-		parent_info = shrinker_info_protected(parent, nid);
+-		for (index = 0; index < shrinker_id_to_index(child_info->map_nr_max); index++) {
+-			child_unit = child_info->unit[index];
+-			parent_unit = parent_info->unit[index];
++		struct xarray *parent_units = &parent->nodeinfo[nid]->shrinker_units;
++
++		xa_for_each(&memcg->nodeinfo[nid]->shrinker_units, index, child_unit) {
++			parent_unit = xa_load(parent_units, index);
++			if (WARN_ON_ONCE(!parent_unit))
++				continue;
+ 			for (offset = 0; offset < SHRINKER_UNIT_BITS; offset++) {
+ 				nr = atomic_long_read(&child_unit->nr_deferred[offset]);
+ 				atomic_long_add(nr, &parent_unit->nr_deferred[offset]);
+@@ -485,61 +415,14 @@ static unsigned long do_shrink_slab(struct shrink_control *shrinkctl,
+ static unsigned long shrink_slab_memcg(gfp_t gfp_mask, int nid,
+ 			struct mem_cgroup *memcg, int priority)
+ {
+-	struct shrinker_info *info;
+-	unsigned long ret, freed = 0;
+-	int offset, index = 0;
++	struct shrinker_info_unit *unit;
++	unsigned long index, ret, freed = 0;
++	int offset;
  
-@@ -252,7 +272,6 @@ void reparent_shrinker_deferred(struct mem_cgroup *memcg)
- 			}
+ 	if (!mem_cgroup_online(memcg))
+ 		return 0;
+ 
+-	/*
+-	 * lockless algorithm of memcg shrink.
+-	 *
+-	 * The shrinker_info may be freed asynchronously via RCU in the
+-	 * expand_one_shrinker_info(), so the rcu_read_lock() needs to be used
+-	 * to ensure the existence of the shrinker_info.
+-	 *
+-	 * The shrinker_info_unit is never freed unless its corresponding memcg
+-	 * is destroyed. Here we already hold the refcount of memcg, so the
+-	 * memcg will not be destroyed, and of course shrinker_info_unit will
+-	 * not be freed.
+-	 *
+-	 * So in the memcg shrink:
+-	 *  step 1: use rcu_read_lock() to guarantee existence of the
+-	 *          shrinker_info.
+-	 *  step 2: after getting shrinker_info_unit we can safely release the
+-	 *          RCU lock.
+-	 *  step 3: traverse the bitmap and calculate shrinker_id
+-	 *  step 4: use rcu_read_lock() to guarantee existence of the shrinker.
+-	 *  step 5: use shrinker_id to find the shrinker, then use
+-	 *          shrinker_try_get() to guarantee existence of the shrinker,
+-	 *          then we can release the RCU lock to do do_shrink_slab() that
+-	 *          may sleep.
+-	 *  step 6: do shrinker_put() paired with step 5 to put the refcount,
+-	 *          if the refcount reaches 0, then wake up the waiter in
+-	 *          shrinker_free() by calling complete().
+-	 *          Note: here is different from the global shrink, we don't
+-	 *                need to acquire the RCU lock to guarantee existence of
+-	 *                the shrinker, because we don't need to use this
+-	 *                shrinker to traverse the next shrinker in the bitmap.
+-	 *  step 7: we have already exited the read-side of rcu critical section
+-	 *          before calling do_shrink_slab(), the shrinker_info may be
+-	 *          released in expand_one_shrinker_info(), so go back to step 1
+-	 *          to reacquire the shrinker_info.
+-	 */
+-again:
+-	rcu_read_lock();
+-	info = rcu_dereference(memcg->nodeinfo[nid]->shrinker_info);
+-	if (unlikely(!info))
+-		goto unlock;
+-
+-	if (index < shrinker_id_to_index(info->map_nr_max)) {
+-		struct shrinker_info_unit *unit;
+-
+-		unit = info->unit[index];
+-
+-		rcu_read_unlock();
+-
++	xa_for_each(&memcg->nodeinfo[nid]->shrinker_units, index, unit) {
+ 		for_each_set_bit(offset, unit->map, SHRINKER_UNIT_BITS) {
+ 			struct shrink_control sc = {
+ 				.gfp_mask = gfp_mask,
+@@ -594,12 +477,8 @@ static unsigned long shrink_slab_memcg(gfp_t gfp_mask, int nid,
+ 			freed += ret;
+ 			shrinker_put(shrinker);
  		}
+-
+-		index++;
+-		goto again;
  	}
--	mutex_unlock(&shrinker_mutex);
+-unlock:
+-	rcu_read_unlock();
++
+ 	return freed;
  }
- #else
- static int shrinker_memcg_alloc(struct shrinker *shrinker)
+ #else /* !CONFIG_MEMCG */
 
 -- 
 2.43.0
