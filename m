@@ -1,110 +1,127 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 73611606A31A
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 16:47:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A07D7606A31D
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 16:50:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ijA/geTc
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B6Nqhfdy
 Received: by kanga.kvack.org (Postfix)
-	id 7D1A26B05B2; Fri, 11 Dec 2026 11:47:38 -0500 (EST)
+	id 6C56E6B05B5; Fri, 11 Dec 2026 11:50:09 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7A9536B05B3; Fri, 11 Dec 2026 11:47:38 -0500 (EST)
+	id 69DD96B05B6; Fri, 11 Dec 2026 11:50:09 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 6BEC86B05B4; Fri, 11 Dec 2026 11:47:38 -0500 (EST)
+	id 5B2CA6B05B7; Fri, 11 Dec 2026 11:50:09 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id D3D8A6B05B2
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 11:47:37 -0500 (EST)
-Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 4CA7FC0AC5
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 16:47:37 +0000 (UTC)
-X-FDA: 85532283354.19.AC6881F
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf20.hostedemail.com (Postfix) with ESMTP id 656AE1C0004
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 16:47:35 +0000 (UTC)
-Authentication-Results: imf20.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="ijA/geTc";
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf20.hostedemail.com: domain of yosry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=yosry@kernel.org
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 2FE946B05B5
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 11:50:09 -0500 (EST)
+Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id C7DC51C4539
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 16:50:08 +0000 (UTC)
+X-FDA: 85532289696.05.B558249
+Received: from mail-oo1-f52.google.com (mail-oo1-f52.google.com [209.85.161.52])
+	by imf19.hostedemail.com (Postfix) with ESMTP id D6F591A001F
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 16:50:06 +0000 (UTC)
+Authentication-Results: imf19.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=B6Nqhfdy;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf19.hostedemail.com: domain of joshua.hahnjy@gmail.com designates 209.85.161.52 as permitted sender) smtp.mailfrom=joshua.hahnjy@gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797007655;
-	b=hDmoYpF+CyzZED5O4iGGa2hazoOB7xVjo7Tu3+20nv6ZHHwKAkCX28EiSMHfPkR2BOTJRp
-	43JHREhHgNGDKyoloq0wyd5pG/1+NtQPAClvcXZydnA+cEBagzeuAfeoFThKIgIr9THhUK
-	ySOAm0BNnmsaOaXKrXpyxqHSjzhDNeQ=
+	t=1797007807;
+	b=01uACir3vc6lPNbNSZqmd+C+GSZT8y7/RjSS/NnOU+h51AQzYk85LdF1h36ocG97fa/+Dn
+	Vdk9cmke4Tl1MWYtwUHhPP3RTYhWcjVi0gGzakPiudKrg95AmBRfYxM2/jRx7dTU2o0WAw
+	kqQ7U0wWYh80JLXzMa7ye0FWFouhacY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797007655;
+	s=arc-20220608; t=1797007807;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=6GqKqrLZD1q2e2k1veNkylEaV5likxPF4Bwj9k5v4Wg=;
-	b=XfMQGDPUD2uvIFaTOJM3eMEyuPtrr97Y95cG9Oz/B1uwxtmFnIl+Y4nuY12Sv6xiB4EOU1
-	UjTf78cLZA8lnhC72/ow9JAwGcLMJc65/G453g5t6jeG3WHZ91QDS91D6qtjZ6y02naO9p
-	40OKnq0Jliq0Vx+EZmU9N8BuNjvsL3k=
+	bh=y/kp9Om4O1ywvLzUn5ymy5buiLlhrQ1jWQDZShJhsQU=;
+	b=C/NKWdw6dJvY0N5ZSlzd4mb2TTcjphCwjzZQ799sqzgvpX3q+wInX+u39x+1ukCdf8Qc4F
+	6uVLniun0+6CSgcmF89hTjlGxE4QpTPP/q6xEBG3/c+bt+JZqBWu71fLv9XgmixUA4vfMf
+	kowqNifpmo0OyBrGw/YhI2vlt73sYAA=
 ARC-Authentication-Results: i=1;
-	imf20.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="ijA/geTc";
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf20.hostedemail.com: domain of yosry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=yosry@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id ABC6843AE3
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 16:47:34 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8CC231F01573
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 16:47:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797007654;
-	bh=6GqKqrLZD1q2e2k1veNkylEaV5likxPF4Bwj9k5v4Wg=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=ijA/geTcSkAz+PmNGl4h2LXLdtlaHZpR+seCM2alNT6kbzXDxxAb4hRePg+Bc/IYU
-	 ZC/dmZnjk97s/8vqqCjH+jkuwo3IU5pIPPCeKByc9uHc7F0vL7CIWU5qVlGwyDYfrf
-	 DQQHg+ljMmlg8eJw1kf42xqaf22JX+oyXXuxl1Y9OEGIr1USUVREgpMVjsKKzSbwBL
-	 4dL32/rjTlDKXlAQr5Ni2hlnONWs9oAlfaVEPfM8oB7GVsRCioY1MrE8VgQo82qjqD
-	 6+CK8o+uSqwuqBdc2bGrxLXz1Cjw12wgMyBfbmB+pT4MwX9aLlWaKUgP+CLJBpiCRR
-	 3FuXQ9UI71LWA==
-Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c55ae474103so184811066b.3
-        for <linux-mm@kvack.org>; Fri, 11 Dec 2026 08:47:34 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErF9IWMJQBte0nsJag0xaIDMQ7LPfjtZA0Lu+qkiYJ8VgYZ9SnFeDmYKsCwQTwnNOg14XKG8GJP8tA==@kvack.org
-X-Gm-Message-State: AB4q+uGpqTYG7X8F7hsoJjN3G2T9/+uLfbXoLLLNKNNCN9EtSOziUYHd
-	wTwKEAVTrbyBWEJoodd94mjO/kUpsuRQUQ5eBI4lN2y0wY8t7gqzuPy8Y2vTxvxpk/lmQS6piYw
-	SWDF6alF1K2GxAdiMtY08u3vf9FxA+K4=
-X-Received: by 2002:a17:907:2d93:b0:c54:9fc0:dfdc with SMTP id
- a640c23a62f3a-c55d10de1a8mr235331966b.16.1797007653387; Fri, 11 Dec 2026
- 08:47:33 -0800 (PST)
+	imf19.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=B6Nqhfdy;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf19.hostedemail.com: domain of joshua.hahnjy@gmail.com designates 209.85.161.52 as permitted sender) smtp.mailfrom=joshua.hahnjy@gmail.com
+Received: by mail-oo1-f52.google.com with SMTP id 006d021491bc7-70b875f6f13so1272852eaf.0
+        for <linux-mm@kvack.org>; Fri, 11 Dec 2026 08:50:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797007806; x=1797612606; darn=kvack.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=y/kp9Om4O1ywvLzUn5ymy5buiLlhrQ1jWQDZShJhsQU=;
+        b=B6NqhfdyoBs0hzS6I8PBBFHJ6hi87qDVLQZEi+hr531+z1EDZUW4nEK9Qc2l4nESKP
+         BRavhN1ddlagH2SereUgQIgjC7NBhnwTOHTlyf/3etjN0LzrF5gUeqqSG+RmomN4yJZ5
+         cvhlxM1maVTDCSnLe1JCherPYwQRLVanSQoHMqKvJC+P7ZbSqSMYEtflrEl0Nok1uD5N
+         O7rBm7qDOeADZw5pdAEyF7TTLZ1fJPKQpnakbVSB0jEf7iLqK9NftnhlE7It+p3xWjkN
+         qndEnpdEzhHe6e/C1onwy3bm8fRBguiTOew5FPqjgw3seZ2w9dBbQ3QrI0JdqhRJOZMW
+         GmxQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797007806; x=1797612606;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=y/kp9Om4O1ywvLzUn5ymy5buiLlhrQ1jWQDZShJhsQU=;
+        b=tN0Tyb++JFJmBiXoCBHjo65KV0V+UJJ45zksfKQWvA87qcFGYstr9+TYSwncRS5hxe
+         Ih/yeGAkSS3mkMIATeAyrSLLsGHkdmNTztFKc7YVBR3rwXeIEC14PhIWO860dKzdyKJh
+         FRMSa9nh/6nATDGx4K6N3onLxdcGqid+Itw/d0TucDeouAjsf8+Dml8fFrvUJM0WnzUC
+         WAQ98fFKSkR6/udTgGj5ZX5avlyNZv+r/6VCpW8K2MX6Kp/YM8m55aRYygUM2cifWG8/
+         vPsiV7Ase0VXBrRIrdBLgs+FzZGY5uolkGFuCF1cule/U14/VbI03K23oKvqyg/8bfBk
+         LFgQ==
+X-Forwarded-Encrypted: i=1; AL+hErGKd2aiUsxq3/DbzjQNsVmA0VNK3apIw8kdBPebbAunb045FSFnZL/7ieNj6uCeRMaeL0KVTbwuXA==@kvack.org
+X-Gm-Message-State: APuU4Z/Gpi6rC/t7/c4wJ1bYf8dlnUw3bOLL4yUYJazhbVhRcHob5you
+	fQBOiJN44cO2qq0m/bg//YzFX62TKojZrKQlByaSh74TOIQPuM7VADx8
+X-Gm-Gg: AZFdTZc3bwXiY1SUDg44SOoIZuM3LM/pj/P6pOgBLFm96kTyhDxg9gb4VGcUV501B1b
+	ig7K8QOdQ/4UvI9skkf5P1m4XS+iU5xUQMIlvLeR2Ezhjdrib/8KMWSWOH0Q/wBJEvh08IuGE4X
+	Rw63X3MyEddrk+M0eK1Mi9YP+qNntZsl4W2wwYTvYg+n3AS3kqvcdj4sNXkk8draqVRZxvLToUJ
+	b5Lv7uhA0PmFygXvEiEy2byDTHcyzqdYHTmTdssAgtqhQphKAEWdl0sMvfX4SMyOF4qD78xtyiN
+	HVemV4q0uK60B0dAgcM3IqXFd6dwP72haFNtruGWwZtCTrzHy7cCcTWdXcB3yL2sakC8BVdoBer
+	d8NOokaDz2iAm/dx9sEKeVBRM2BoYnv+HFkZ4McC9/jiBojpRopleWvI+XcjuTtzKqWv/WRibjd
+	ngpYvrN2K4gGw9HptG6lRYG6AJZoX4iBKemVQFeXfkgxqSJby5tBSW8saq/TCn/hoQFqs3ZWXIT
+	D+wiD8ZmxscuSpwhhNPJpCRFXUFTOggyBbqmfRDMx/fqDPdimqNBKcxb+qHABhLAaghhLk4SoZq
+	+Hu9kP4jTfkmKEmOYTXPMN8mvIIsLKRcg3BcZosfL5ugiEQyXtdVmT1l2c6d
+X-Received: by 2002:a4a:ec43:0:b0:71a:df61:2f8 with SMTP id 006d021491bc7-71c4cfd5aeemr2630786eaf.85.1797007805830;
+        Fri, 11 Dec 2026 08:50:05 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:12::])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71c507db1ffsm2236565eaf.13.2026.12.11.08.50.05
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 08:50:05 -0800 (PST)
+Date: Fri, 11 Dec 2026 08:50:04 -0800
+From: Joshua Hahn <joshua.hahnjy@gmail.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
+	Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, 
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, linux-mm@kvack.org, kernel-team@meta.com
+Subject: Re: [PATCH] mm/page_alloc: keep IRQs disabled across pcp refills and
+ flushes
+Message-ID: <20261211163622.3155944-22-joshua.hahnjy@gmail.com>
+References: <20261209121436.2496758-1-joshua.hahnjy@gmail.com>
+ <sashiko-outbox-261005@kernel.org>
+ <20261210154659.3155944-17-joshua.hahnjy@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261211072047.1868714-1-chenhongfeng0212@gmail.com> <CAO9r8zPKUAJWBE5QuaEx6RgxfPVLjSxOgF=uWigNBXFETp6M3g@mail.gmail.com>
-In-Reply-To: <CAO9r8zPKUAJWBE5QuaEx6RgxfPVLjSxOgF=uWigNBXFETp6M3g@mail.gmail.com>
-From: Yosry Ahmed <yosry@kernel.org>
-Date: Fri, 11 Dec 2026 08:47:21 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zPWVb9QGyca46mTyrUa7CgDR56cQup+WxX=hcQaM_e=aQ@mail.gmail.com>
-X-Gm-Features: Aa3M54qw3yzgfjPRru0y40aUNnmpM38LZjWlPzNaLKoyoheicVHkpHZyHccgxT8
-Message-ID: <CAO9r8zPWVb9QGyca46mTyrUa7CgDR56cQup+WxX=hcQaM_e=aQ@mail.gmail.com>
-Subject: Re: [RFC PATCH 0/4] mm/zsmalloc, zram: free swapped-out slots in batches
-To: Hongfeng Chen <chenhongfeng0212@gmail.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Barry Song <baohua@kernel.org>, 
-	Chengming Zhou <chengming.zhou@linux.dev>, Jens Axboe <axboe@kernel.dk>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Minchan Kim <minchan@kernel.org>, Nhat Pham <nphamcs@gmail.com>, 
-	Sergey Senozhatsky <senozhatsky@chromium.org>, Wenchao Hao <haowenchao@xiaomi.com>, 
-	Wenchao Hao <haowenchao22@gmail.com>, Hongfeng Chen <hongfengchen@xiaomi.com>, 
-	Chris Li <chrisl@kernel.org>, Kairui Song <kasong@tencent.com>, 
-	Kemeng Shi <shikemeng@huaweicloud.com>, Baoquan He <baoquan.he@linux.dev>, 
-	Youngjun Park <youngjun.park@lge.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	linux-block@vger.kernel.org, Catalin Marinas <catalin.marinas@arm.com>, 
-	Will Deacon <will@kernel.org>, linux-arm-kernel@lists.infradead.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Rspamd-Server: rspam02
-X-Rspam-User:
-X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210154659.3155944-17-joshua.hahnjy@gmail.com>
+X-Stat-Signature: wo16fpj51b38tdr8jw691irx3uy5tbp9
+X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-X-Stat-Signature: 6wuneynmw68hz55rih4cz334zjryrgbu
-X-Rspamd-Queue-Id: 656AE1C0004
-X-HE-Tag: 1797007655-271991
-X-HE-Meta: U2FsdGVkX1+sNk4xdz39tAQmJYbSOF+6o1wXnJz1xPSvJ7Uht8g6L1/FjWVyHSHCcjSZWb6bI6m+wJ4azxPjx3Z1QTck8gd0qEf2DBNQR708HcpwWGW6DaeJM0pZrg2tnC//zML3ZF85L4wAsOdAzgCiBIBjk5+wMYkfP9ELg4ku6xMr1lC82sj+uJiEBeRDfoIZCCC4IDlK9ewhjWuO/YsZk0sMeQDGZwBpd0IG/i7tiOMM5TLApThTXYmfRPdtHOuJuVN3dIXkNyzL+2ex/qfJDr1F9O2bJmkwT0jEaYgppJ1gF/EVe7mZDu5LfcgBcLwdVC2gjsSsa3zgaDQihS/s/+okhhVKSc1EsWfZ3VAaTsN9T+6rfKZdByVybfR4G2/TXBeq2CM1zecjgLtWWhuu9/GvUne2KnGOp01oQ294d9c/3JwJILhvgIuzLQ+cyxuYPXdR/g39BPyfREKK4a4GUu4Ii5yU5uuvma6BIdbYq7WJGBVRzySwSzHkGgMSJA4zr2pcZigzfw7qJbA8tATteE0LTCXTSS3jhm63XVYwOThNLY5OHW6kriS+Upm1MgbOfgvQxg60o9mvvt/8z3w+rvGEOXrNc0HzkGwBTnpPiP1fjcrhTh1aEPXZS/MDJhdPbWkL/uh6PBzFMt2Sg+f/NifUaW4aH5HhZZHduFroC507jLZWtTiHoHLyhyuTDXfYO+bMPXwb696rXLLdV7afexPcccnAkEQUfGqv9ksnDLyblyhLz6DmpdWEdmrgrFs2YofF+9cyBDdpQsSPO+l9aedoDIuilLVVnHTXrNZCqUSB9PE8LkRJCzF26qLiNXaDM6iNDe6N/3573eHV+CGaykyakVj5QwTKClanKYkIFOmxUqYwPlzl8DiGamPMPSVyvxuDQcmPxdfH2DDK8uSmxzn5XcAKlV7nAvrdfxW3Hd1fBJXI111zBmYLpUnwBkUOLPmoK17oG3V5835
- sW6yyTjq
- wAkxAhbWTmwAXCf3MIo7roU/epd6aRaW7TKbe39nj6iV+u1aNBjXFf+01hViWISxvHTzt3kn/vfxmfvHvRA42hY/5Kxxrs+P1E10TbDIHtcfosjHCsvC0BIThTHXHd/adDPNMmtSCUqyZhZTcCxd7m5RvKZR+qECEoa8dc6Ck8vQynYCMpZgAtm6frnT5r7L6xL+ZQBKNU7yjJ9nWglfQNvcffwj7xRGOBZDoYVxfC3K9fyyrmCZqvvDSmArLvYFa/KMGuBkGcDovycIcxnHo1hoIbSItbRp0807WKx8xaGLRELT/Xq4R2Zo3/X1FWheZ5w4tmhSH+gp/gXk0ESWtNLGgCjIYtM9vMet2L4mSHW1jm2Aa0P5tqPDEqtHKgLXF7NwJOjPTciGNw8llLiKhJyZwvdpTe7VwqZcMNhftwyBFlAMbFtNkmjM4E5FAty+VX5pu2RK5o1rVPuv2LixvRMXf0pBCaSn70sRcvVLKloS3fPMxW7LUBM8inCls/0SNPkpTEDFj4SXtB4I3jRyuDWvPDCby7+E0zY/alMoG9jfGCS3OwTOr6lBUpXT9k+XLHsWzk235zgfO/Xc=
+X-Rspam-User:
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: D6F591A001F
+X-HE-Tag: 1797007806-717248
+X-HE-Meta: U2FsdGVkX1+Z0yYLUhEAJ9BtIKPG5WPlMRcH/P5pqzd9osZ1qEQfNhXYoC+nwcG1atbOiAm1mzI9/cBl8HYo+HZlcZ8C5wXgjmmi5eJuUQ3fhUh9e1cGxgpDZuUvnemCapRwgiU5CYbuf4RL7IeUqc/sNOZk4i+nXwOWWf8k7lQYraoTyl/oZORCPaWbO1vzEMJE09WT7T3voJBa00J/2/U62+NYngLz/cmVIpyt+BUMyN9ILY+hh+vtxmWyxwEeoAX3dMu9WbhAMZynYkfHMdLET13IXHnLPJVamzZTyoTFyoHM4s7Xz6MoC++NUu67XPFtKYMePBDQVvpWkdMI6RpRVsa0FxAu+m3AqaKmu6xJEgPNZqvbyNynWUUGpFLFN3HG0HojCNYT+7IY/y2s4Gsg4POGiAsVxy8ZyPCQigj2WRbSQhwraDcCe93i/qmJlN18yuSRuRRf4/LQOgoZSJZj1MNfwIyD3j+vrYLALRIWrnmE1APCxEagBKOUIhCnQLywdMKkop8L0/ALjiaafYlKG291Ygr7LpnZ1CFPn83eHr2EPJNCQhmB/IKCSi83tpfRzvmrrJgbKf6o7rTwVAKwhsNsqh55RCdlFCBDtWUQbUwWUPGjOuhS0Xn/Qbq934c4MolTRKfPW2LEAVnnPEzjPjk85AyW9Ubb1WhfsZhBGPvsI/WzRCv/7iJIkGxkkGQZjQKw2SbUEckWDGEZ4HuBbh1g43d9ykw8Z2yXL2D1Sar0eKK+0augdQC5OryTwcUQ2ArdEiq55uen0+3dBMjkrXrXrWyEfTvuoF/q9ZmPTtT0TEycMLWcovsKqt+mdFCYh962q5Akb3Z2/eqysyKKxn5usjlHpBg4FRP4VptPXRQ4uhj/MF6hnEbxlv8CWYeOjp5DR52Py0gWWuHX2NdSXoBeIucpkr5x+yVdsABAU2XMfQWfIcPWYTyvldlxd4tfgFAs9s+5ipBSZwf
+ JNzxeMwU
+ WXf5cuJwnViInmeEJn8Xyhh76NfFOuqdof9RVqEGcgOkRq1Qkd4vmuR4uGnDRG7nJCWiwjOV1l1WfQWXuv+P22NcUyltcooE3jX6HRjtzmmomsRgPHtAoVbsZzihgVjaHIrMDoh5LEt/84C+1ouJYyXYpXQzZKS+wIjbH6kBvyjxPsnCtR3J0YboSKAqxwzCJXetSxllfgVFb9d1pc2RWkYz82cGcPRAuYGn950Utkf2FY53SQFM4Ii86QOnhR4y8QP+r+n0In6Isx5fkl3r9pPvOBdXotPOzxbyYopaLrM7+ZX61WC2VMKOr/5e/pvdOHXqnJv9ysFnK93ActKuUEicv4ZTXKeeKoeB5R7lt0uxtFRw2N25nRp4bGKsTvUoBKe271DcFGdn57KkNgMTOEROEdoZaofVpvG6ssehYPYnAl0AlRznfu01BNgq80cVtxo+fK/56V1tKvD3RTPb1e45qvcdCLDkO247iT54HNVfHjwLD8YiCJQJ4yvdFUXdMXGN6DhhoqaKqBC2zVqEFTujmF/JKZOWKSAcEbS6Mb+CcSh66RpeAb39VfPllVq8P3HXkvWkMiBMDfV+/x7oZFr1KsDSEp0TMjuW3G1rX04QfnDP2ez7BQU/4KBQGgQ8e6gjHYuPFGThLPIv4A1Kr/+P1n09Vu45a8QY+8x98XRatMuuRcjwhoC9t8WU4QIy6FdgrQ3yK0eNiT0RMq4NGijP9K/3quQsYAvDnkpxFlvwZMBDkgVtbB2isMCGnbfFz/QX0vrDfXCQ7HAqR9Seiv/vSWZ7N1c14O6JC2wITZf2DGHulAMTvzs2UeLUTfMsSzq7AOrSHNi6ruPGYXz422scnWw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -113,51 +130,64 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 11, 2026 at 7:55=E2=80=AFAM Yosry Ahmed <yosry@kernel.org> wrot=
-e:
->
-> On Thu, Dec 10, 2026 at 11:21=E2=80=AFPM Hongfeng Chen
-> <chenhongfeng0212@gmail.com> wrote:
-> >
-> > From: Hongfeng Chen <hongfengchen@xiaomi.com>
-> >
-> > Freeing swap entries is expensive when unmapping a VMA that holds many =
-of
-> > them. swap_range_free() already has the freed slots as one contiguous
-> > range, but it notifies zram one slot at a time, and zram calls zs_free(=
-)
-> > for each slot. Every zs_free() takes the class lock, frees an emptied
-> > zspage on its own, and updates pool->pages_allocated, and zram updates
-> > its statistics per slot as well.
-> >
-> > This series frees a range of slots together, so the unmapping path does
-> > less work.
-> >
-> > Patch1 adds zs_free_batch(), which frees up to ZS_FREE_BATCH_MAX (64)
-> > handles in one call, frees the emptied zspages after the last class
-> > lock is dropped, and updates pool->pages_allocated once.
->
-> Hi Hongfeng, I have an RFC series that optimizes zswap invalidations
-> that I am getting ready to send out. It does a few optimizations (also
-> batching) on the zswap side, followed by something very similar to
-> zs_free_batch() on the zsmalloc side. I also try to batch class lock
-> holding on top. I was hoping to send it out earlier this week, but
-> life happens, I will try to send it out today or early next week.
->
-> I think our series can be combined. Your patches 2-4 (and any
-> remaining part of 1) on top of my series would basically give you the
-> zsmalloc batching as well class lock batching.
->
-> If you're interested, I can send the RFC and we can go from there,
-> either land them on top of one another or combine into one large
-> series. WDYT?
+On Thu, Dec 10, 2026 at 07:56:21AM -0800, Joshua Hahn wrote:
+> On Thu, Dec 10, 2026 at 12:14:55PM +0000, sashiko-bot@kernel.org wrote:
+> > Thank you for your contribution! Sashiko AI review found 2 potential
+> > issues to consider:
+> > - [High] mm: free_frozen_page_commit() breaks high == 0 invariants via
+> >   relock
+> > - [Low] mm: rmqueue_pcplist() relocks with IRQs off for ALLOC_HIGHATOMIC
+> > --
+> > 
+> > commit 26fae14f1e3f228032772bab36fb5c5d89d5e64c
+> > Author: Joshua Hahn <joshua.hahnjy@gmail.com>
+> > 
+> > mm/page_alloc: keep IRQs disabled across pcp refills and flushes
+> > 
+> > This commit drops and reacquires the per-CPU pageset lock with IRQs
+> > disabled before PCP refills and flushes, and disables IRQs across nopin
+> > PCP drains so that interrupts do not contend on a locked PCP and fall
+> > back to zone->lock.
+> > 
+> > > diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+> > > index aa1ed599c7c6b..b5a09f92be5ce 100644
+> > > --- a/mm/page_alloc.c
+> > > +++ b/mm/page_alloc.c
+> > 
+> > [ ... ]
+> > 
+> > > @@ -2903,6 +2943,8 @@ static bool free_frozen_page_commit(struct zone *zone,
+> > >  		return true;
+> > >  
+> > >  	to_free = nr_pcp_free(pcp, batch, high, free_high);
+> > > +	if (!pcp_spin_relock_irqsave(pcp, &flags))
+> > > +		goto out;
+> > >  	while (to_free > 0 && pcp->count > 0) {
+> > 
+> > [Severity: High]
+> > Can dropping pcp->lock in pcp_spin_relock_irqsave() break the high == 0
+> > invariant that a disabled or boot PCP is never unlocked while non-empty?
+> 
+> Yeah this is right. I think the fix is easy though, I can just flush the
+> pcp with the lock held like we already do in mm-new.
 
-I sent it out, it's a bit rough around the edges but should give you a
-good idea of what I had in mind:
-https://lore.kernel.org/linux-mm/20261211163954.2782889-1-yosry@kernel.org/=
-.
+Following up on this after thinking about it some more.
 
-It probably makes sense for the first 3 zswap patches to go in
-separately, and we can figure out what to do about the rest of the
-patches and your series. Let me know what you think.
+So special casing the high == 0 does fix it, but it adds another special
+case for how the lock neds to work, and it requires more rules on how
+the pcp lock needs to be taken.
+
+So for v3 I'm thinking of dropping the relock and doing what the drains
+in this patch already do, which is to keep the pcp lock held, and then
+disable IRQs under it before taking zone->lock. Then the pcp is never
+unlocked in new places, so we can preserve the current behavior.
+
+And we still don't touch the fastpath, which is nice. 
+
+I think this is a nice hybrid approach that doesn't touch the fastpath
+but also doesn't introduce new pcp locking semantics, so hopefully
+this will be the best of both worlds.
+
+Vlastimil / Harry, please let me know if you have any thoughts!
+Joshua
 
