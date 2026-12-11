@@ -1,111 +1,98 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BC97F606A31A
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 21:14:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 42B3A606A31A
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 21:22:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zp5WVNpH
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eDmGEhW5
 Received: by kanga.kvack.org (Postfix)
-	id 304A86B05B3; Fri, 11 Dec 2026 16:14:19 -0500 (EST)
+	id E59246B05B5; Fri, 11 Dec 2026 16:22:33 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 2D3B26B05B4; Fri, 11 Dec 2026 16:14:19 -0500 (EST)
+	id E09AB6B05B6; Fri, 11 Dec 2026 16:22:33 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 1C2606B05B5; Fri, 11 Dec 2026 16:14:19 -0500 (EST)
+	id CF8116B05B7; Fri, 11 Dec 2026 16:22:33 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 9AFD56B05B3
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 16:14:18 -0500 (EST)
-Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 96CD3160B6D
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 21:14:16 +0000 (UTC)
-X-FDA: 85532955312.24.9141767
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf27.hostedemail.com (Postfix) with ESMTP id EBC134000D
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 21:14:14 +0000 (UTC)
-Authentication-Results: imf27.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Zp5WVNpH;
-	spf=pass (imf27.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id AF67D6B05B5
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 16:22:33 -0500 (EST)
+Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 4895B1C45E4
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 21:22:32 +0000 (UTC)
+X-FDA: 85532976144.05.3DD1171
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf30.hostedemail.com (Postfix) with ESMTP id A329B80005
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 21:22:30 +0000 (UTC)
+Authentication-Results: imf30.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=eDmGEhW5;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf30.hostedemail.com: domain of harry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=harry@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797023655;
-	b=KFhJ32SDUfdVRG9gAPkPflWkF6B7X1vhByNlMExPj6u6sU+2dgRDAF3nA+JK8Bqz60qKj2
-	66rg7Crey3Ykgi1au1+dihX8d7QMG9vhSBhq78YduT2Lg/2qcvBeC/llWcVHCK9ypMPriE
-	vpne5y31Zjh/YBMEvpp0F3BgSFZFmG8=
+	t=1797024150;
+	b=YzH3mQLN00jvjmMFGcwgWeDtVOW0JvuW7pKbGCXZ3daq//2X9/xIp4mlPf4d2ZkO7v7KBq
+	0ZFmpeQgTdV7Am5cl79JpOzpK2z1CqtdaAlaQnFLIf/5UJuKCTDuffdCJcVAHuB4/l/PHi
+	/18Yn/VNx+u2wNza4mZYunhQjkRmeK4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797023655;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797024150;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=jOQ+rSyQpvrR6T4dA9MiEU1IL7TfR40En/MB2QNU3/g=;
-	b=ZptQ6OKbJyU47ew7e2YQz4pGmPqIRjA+uKaTlhrxTRG2Ut3xrkd84oxncCj9Ftc4bmRe+B
-	ezaRalE+5VA+NcgE4iLjB7hx136XDDcOtukKkSHnBERd8KOBe0/9h3BGIUBmXnYEIvSw+k
-	NxXstrt4BOOr06o+zzNKNcyd0brrEGY=
+	bh=5UMEuU8u1Z/CDSqu8YX2ak2WyUocA7YWx3xVqzcQFhg=;
+	b=aNY0YO4zplsYGmzp9wEokGx59e9qECcfuHKIpZOaLxUAnBKEDmFZCY0qccnZgjinY1bgWf
+	hTT/26b1bU1u5Sb0w1rrzGYoM1a1QqMT3+WW/URHJjLxL3U4C/Xr/hJJrWfhmPi05BcLfx
+	pteR8K3onTGreRunz4BTxZNmbnh/YxI=
 ARC-Authentication-Results: i=1;
-	imf27.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Zp5WVNpH;
-	spf=pass (imf27.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf30.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=eDmGEhW5;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf30.hostedemail.com: domain of harry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=harry@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 8F9E162010;
-	Fri, 11 Dec 2026 21:14:14 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C3131F01563;
-	Fri, 11 Dec 2026 21:14:12 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 7C14441839;
+	Fri, 11 Dec 2026 21:22:29 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBF481F01562;
+	Fri, 11 Dec 2026 21:22:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797023654;
-	bh=jOQ+rSyQpvrR6T4dA9MiEU1IL7TfR40En/MB2QNU3/g=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Zp5WVNpHuzXP466EMd1z69Q1kTerxBtiByd+XSHcHWPkMu0vcVhCqcKUOaZ6pFmS3
-	 RxAkSM9IyHJ62ZkjzoRyu0fFQERobc2/8YDK5qREZa9yY8xmHowvI1BBESeD1Wj6jC
-	 RwS6tx13sSzKCtbuuhk1MoEyaxlUPfzDXCAqwlzcLKAbzAmwvRqqkR3TwY+QyAaph4
-	 qP40CESpNmmbgZU1IpCe3huayZREdHl5UCbDg2bkytYBYZYf81fu4mgHaiMmYZqn5n
-	 DiKecZYV9ttjdtR9WYE6pnYo7sCbz88/NJPYRAGpzs2C+S+oAI95w4GxRAYHwxYMjP
-	 gdBoHVtEZJ97A==
-Message-ID: <sashiko-outbox-264614@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 17/18] lib/lz4: add KUnit tests for compression and
- decompression
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Michal Wilczynski" <m.wilczynski@samsung.com>, "Nathan Chancellor" <nathan@kernel.org>, "Nick
- Desaulniers" <ndesaulniers@google.com>, "Bill Wendling" <morbo@google.com>, "Justin
- Stitt" <justinstitt@google.com>, "Richard Henderson" <richard.henderson@linaro.org>, "Matt
- Turner" <mattst88@gmail.com>, "Magnus Lindholm" <linmag7@gmail.com>, "Russell
- King" <linux@armlinux.org.uk>, "Thomas Bogendoerfer" <tsbogend@alpha.franken.de>, "James
- E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, "Helge Deller" <deller@gmx.de>, "Heiko
- Carstens" <hca@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
- Gordeev" <agordeev@linux.ibm.com>, "Christian Borntraeger" <borntraeger@linux.ibm.com>, "Sven
- Schnelle" <svens@linux.ibm.com>, "Thomas Gleixner" <tglx@kernel.org>, "Ingo
- Molnar" <mingo@redhat.com>, "Borislav Petkov" <bp@alien8.de>, "Dave Hansen" <dave.hansen@linux.intel.com>, x86@kernel.org, "H.
- Peter Anvin" <hpa@zytor.com>, "Minchan Kim" <minchan@kernel.org>, "Sergey
- Senozhatsky" <senozhatsky@chromium.org>, "Jens Axboe" <axboe@kernel.dk>, "Andrew
- Morton" <akpm@linux-foundation.org>
-Cc: linux-s390@vger.kernel.org, "Yann Collet" <yann.collet.73@gmail.com>, "Nick
- Terrell" <terrelln@meta.com>, "Gao Xiang" <xiang@kernel.org>, "Juhyung Park" <qkrwngud825@gmail.com>, "Chao
- Yu" <chao@kernel.org>, "Jaegeuk Kim" <jaegeuk@kernel.org>, "Eric Biggers" <ebiggers@kernel.org>, "Herbert
- Xu" <herbert@gondor.apana.org.au>, "David Laight" <david.laight.linux@gmail.com>, Sungguk <sungguk.na@samsung.com>, "Jaehoon
- Chung" <jh80.chung@samsung.com>, "Marek Szyprowski" <m.szyprowski@samsung.com>, linux-crypto@vger.kernel.org, linux-mm@kvack.org, "Jonathan
- Corbet" <corbet@lwn.net>, "S. Biplab Raut" <Biplab.Raut@amd.com>
-In-Reply-To: <20261210-lz4-vendor-upstream-v4-17-3e06db958eee@samsung.com>
-References: <20261210-lz4-vendor-upstream-v4-0-3e06db958eee@samsung.com>
- <CGME20261210210510eucas1p25945e903b1d580c908abc0f28163053b@eucas1p2.samsung.com>
- <20261210-lz4-vendor-upstream-v4-17-3e06db958eee@samsung.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797024149;
+	bh=5UMEuU8u1Z/CDSqu8YX2ak2WyUocA7YWx3xVqzcQFhg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=eDmGEhW5u4JnE4W+lSEmXySNtxV+G1oP7+4/cxmz8nGj027wvFnTXqh1GZVNzGU65
+	 ibplHNxSJSuwlvW32mQNYqjvtLwlfp7wx068I3+0PM8LiGt/n1d30IPsRJsByuaPKO
+	 rC7a6f1EqqPikK/OdlRV+R6iBAsN/O8GGX3NisbKjrSeirHqqDK8d0QHgX4TncBr8Y
+	 S5UpahnO3K3Wwv+9VQAg0gdwdqK9MaWzhtIvcpj7/xG+aq4lh+GF3/l1gsi/oYl3Rq
+	 YyE29TrrExCshkPU321DcfRcs77zrROdu/a5iMJ1x/nI9McrPkW8eQV3EwR5ql0Tme
+	 Hv9yvL7fXwf3g==
+Date: Fri, 11 Dec 2026 21:22:27 +0000
+From: Harry Yoo <harry@kernel.org>
+To: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
+Cc: Johannes Weiner <hannes@cmpxchg.org>, Mike Rapoport <rppt@kernel.org>, 
+	"Matthew Wilcox (Oracle)" <willy@infradead.org>, David Hildenbrand <david@kernel.org>, 
+	Oscar Salvador <osalvador@suse.de>, Wu Fengguang <fengguang.wu@intel.com>, 
+	Haicheng Li <haicheng.li@linux.intel.com>, Andi Kleen <andi.kleen@intel.com>, 
+	Christoph Lameter <cl@linux-foundation.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Michal Hocko <mhocko@suse.com>, Brendan Jackman <brendan.jackman@linux.dev>, 
+	Zi Yan <ziy@nvidia.com>, linux-mm@kvack.org, Lorenzo Stoakes <ljs@kernel.org>, 
+	"Liam R. Howlett" <liam@infradead.org>, linux-cxl@vger.kernel.org, Chris Mason <mason@kernel.org>, 
+	stable@vger.kernel.org
+Subject: Re: [PATCH 1/2] mm/page_alloc: uncharge non-compound pages before put
+Message-ID: <axxjzFKjp_qoj5e1@kernel.org>
+References: <20261211-pgalloc-ai-hotfixes-pt2-v1-0-37c5a6be380c@kernel.org>
+ <20261211-pgalloc-ai-hotfixes-pt2-v1-1-37c5a6be380c@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 21:14:12 +0000
-X-Stat-Signature: iaxus6i845rjakrcpsw9sontm9aa94ye
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211-pgalloc-ai-hotfixes-pt2-v1-1-37c5a6be380c@kernel.org>
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Rspamd-Queue-Id: EBC134000D
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Queue-Id: A329B80005
+X-Stat-Signature: isbiyajj4xbnjksjcueien7359oa1m5s
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797023654-322545
-X-HE-Meta: U2FsdGVkX1+i6AfxQ6K9Ep+uPXqj1SCRMG6lpyu0UlHS+4fYnMriFdAlkJbql2eSwukN1//grpC/0oEGxczy8/o3BQt4iTB3sn17p06UkQwqfLaur4jRhqFUh77BV8eiH57TmZ4gUXw8lrkMsDSH5PvKFVAXyiwlNWJI12OCigZnV2ZLeykM4zfk41HvH/zaqgmkuyvjlwr0dZHnlnXlXObn47pAx+bS0ded5lvXxmXbaA8UOUUzK+cjsFCJkJiIfj/KnCz34LxpCmbPdoiz5WBD9f7qGhmyZC6+hWypqidfgDRYjJ02RBVxMCfgQg1RXw/XDJJvmglrDSvVAtgUSostBhYAiwx6/ynrdRhETDogDURsiYcrbIVpvdYXfEtbxRI6KRFNGtU/JVM5jkGR+s9Z5Yhhorm0qFUNF77XJFHJd7QHCeqwLMgeAstvGfVL6NOKhcmK/znpoK0qAMg+8/0tQx7tBqyLt4VP2G5I789/DWmJyJuJx2UHn76pnCn6RUUfnR1hvxBBF6K2V/RxH2ruRDaID42DQrXCuKX3K1VdN7h0ZIm98ZWYKyq4wCwVb4hWfCPoI+DEVLFuK4aLmaBCrFYoGqW1Pk6ALQPyb5e/BfuJaMb0/AqLpCl/cfUhES77CwiFrscEgXV0JXfcI3QjrlpO6jxHfIwEiu/PZT/51BVxITQBMZcum99jieyZcviVP0/iiQ+nJ0o9NVdxzDof6XtXEtgXlK7S6SIFjjoYAVbagmNTapH1GnCxe4AuRunoK6rNkL0i5Vitsjygdm4Yy9PUPKSuYWhCMen51qf9/z7v0LTHgsjIP9S5scwKB8ky4hsUBnRp8Dl5v7HTjzfxm2hyvM5T1UWze+I7D2hoOyY7cEeWem8H1cvgD6v71JKzbT0PFp8Tq2PO+lBmA1/t1deRu0faEywLCjvblzQ7VGU09ANc+KApj00VWX4KaKGcXAfiCCxF6Gu+lHR
- JXJ29Fms
- owZ8qfMN/J+pNTX+B7LR7P2u8W5Z0O1tF+VmwbmojJapjSwIHji4bN+oWAUCbviMzrV7octkZzAyO9P63xlmXDWTz+rhh6hGk5GEOcgqsDwkIxeWmkrNb8dDLh0t1w/VaV5RnJhl9alDliGCFOiZ9rchYadct8BUfot/y9ZFbecjF46aTmx3aVpeiVr9dc618hSZ/YSkL1NRfklWohKksy1NEPQIW9mdHggoK3/05G4E6ZTuLVJoQMu7KUehnfDyI1+KjfHTBgA9VoRf6a0OQbb478dkT11UG7h1uxqhqMLFHuDHP1jE2gJrD96qtsX8YxpcWzwJCJt6e6XrxqOLm9ZQc78+XDgQQtaLpIjOhboKZC8emi+P1W/CgDov3+1l+109m7N3E6tnMbcXb10dD+3V/bPkRZUIl9AZD6GFfEnNnekUCswXYb1l8SYQPMgHOxN5sjOCgoybTMLRkipIpPdvloiPO40ZutnRvvcSFywBo78BHGg7pg0Vvhn8t2iuZ5dBLN6B+xcjooP0kmDZdLadZ9qjbhaFNiJ0MEcRdm4JP0t/15AnBLQvGiPZ+vQ5vFOmckb9Wh+F8WtyedlhbRM0vtAYMPGomfuFt3ePfYS8WtTmmH7QXQURZgf5qjQGVLfOQlBrZq47oIgyfXS0PiDYWi35Hlc4O3e9c4Nvuy7Pcn5DSFQePTdm+rQM/pPvP2NKfZbYXZpv6Ka+r89utMlRdS6q4DNvH0SdQBQ2KL7B01BofmpYpY3FWP4xo2kksnSLvtCSjMh1E2SzaWG5YJRKkuDVeXW2PTEDzJJ1yakxGv+/rT+svITNBysuGutKtC4zGzcsMiEXjMZuw5c3B8cRWsw+bY7W/heAmSNTnRTi6HsyCXBw4rbD0MQ==
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1797024150-216389
+X-HE-Meta: U2FsdGVkX1+RNQpcONhhBCDbK5zlaEXM34qwLgcqxo4+KkD8w9uQOg8M82UFUaNeB2qu4sr/BzFMJiB4gaSL0a7r1b94TlHphKU1a283yCy8bJI8PqRC1skVvdn1+PR36eMfbNlMxN/q6DuBA6Zmrk6X4lNvPtcYK/WOIwsMTZgK22c26H+IasU6dpnDcJMfkInV9/fLPyQs+5uF+agEBLoqrNi904hboO4nC9GLGrz8IU7bbIDQ1BrxHxm8gshurqndWOVsLGlcmUq0RiWyQBHML4crVUQNzRnSuXzR/nxFw67b7Gg/J6JzMoVRpZ4NyxSWF36bPJ+XmfxwFhdqBUAD+koUymdigfq8eCaQr2/aeKTYNV9VykmR0YlDx2zkZn1cOQa2BAvYpfqr36IByse6C/wRWROMnTyraktz6wvUWAaPwkvE0YD6Ci6E8Ai2eBzl9jcUgcuHtoI0jzD0nkkWTZn3HqCPT/B/uMn8KB6+xh559jbvznG2MYuAm0E7diecFq5NeG039ybomvjdxuWKiCyiWxTihtGW/4IFrjCAeANAPTrkBRtWmQHE4GbwJx69OG+hDb70gqXFrMiUThghJnz8xnYeFhJilf4rK76BTl7weH7cxdZZzRDtaQhXmITracJaUqLTda0UhCmAQJ1MxKujWBSbKjvVYpmOCWXichmUGPNXHRpZ09TkhFTazb82nT5x6mYDY4ZG7HO1RMxyx1g2/Pjko2p7CjhI3VUC9OD6pmqkdbbf6baOsbRnjUSQ77VvY++J0fpo4ueXgPxIM515Lv0LVdk9AR6ALy6kwNBOdIAFqEKEwyMBM/OcyZujbBUbVoQM5xTGK9L1q2pa+DrDko5ZTEFW5ob4f3DAxzqmvfqieM7huAyHrawuESLIgirxajfMR/Z0HTnOHVharv0/r0AguthTdmIlONeOimEOdOw2U3CfjKAUPhX/valS9NBfrdR3yMIzWT9
+ tc7XrYcQ
+ e5sALZ7k+OR/fjEy3EDLCRMp/uauReGF83vORyzEo8vAI4vjP6eTsfploDvnm5Gqi9aL1/uHIM4mE3hf6obwXDS1Ywfj2YlNdgr1msR+nOY9ueOhAZ5pI28Y0F+66nZH5Ax9SadQmLRtx6VNXO6jhfLHhVKkaZiF5vglGjlLf4SbFyHeGe+VYfPULBym/kpmbogpJc3YBpcpRKJCyUzR5MdQ5bKQFvkT2rsQcki/Trubg0g4NSfEU7/1rZm561kJy5+9x18Ojy/1a3gur4hLiJ+KN/Nmu4FFzn97FzZiTkPEeGbcKb85kacv3is93wv1JUw/8bxM1OHi6s0pxQDGjftTHDtW17g/+bZj7Lww9JNBurlZ6ESo+cXGxSpk07ZI2mvzlrYVOGqS25iOYczAFEvz1p0wlOBh8hcZMKhEreV2YSGEi47Zi84YxcKmlG9j46ImWw4jVw5qlq01zshkDDDZ7iKC2Xw1xxPC+bmokNkIM9KLiDVjwhWfyOWAjepRHLScXFZex8egyNE8E0++JO4LnxB9eZ/AayK39RUWL9KrMVco=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -114,178 +101,68 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] lib/lz4: missing cond_resched() in long KUnit test loops
-- [Low] lib/lz4: heavy KUnit cases not marked KUNIT_CASE_SLOW
-- [Low] lib/lz4: KUnit decompression tests reuse populated destination
-  buffers
-- [Low] lib/lz4: KUnit HC dictionary test does not match zram lz4hc path
---
+On Fri, Dec 11, 2026 at 06:42:02PM +0100, Vlastimil Babka (SUSE) wrote:
+> From: Chris Mason <mason@kernel.org>
+> 
+> __free_pages() leaks the memcg charge for all but the first page of a
+> non-compound high-order page if it doesn't drop the last reference.
+> 
+> A __GFP_ACCOUNT allocation charges 1 << order pages but sets memcg_data on
+> the first page only. If a speculative reference makes put_page_testzero()
+> fail, ___free_pages() frees the remaining pages without uncharging them,
+> and the last put uncharges the first page as an order-0 page:
+>
+>     __free_pages(page, order)          speculative reference
+>     =========================          =====================
+>                                        folio_try_get()
+>     ___free_pages()
+>       put_page_testzero()  /* false */
+>       __free_frozen_pages(page + (1 << order), order)
+>         __free_pages_prepare()
+>           PageMemcgKmem()  /* false */
+>                                        folio_put()
+>                                          __folio_put()
+>                                            mem_cgroup_uncharge()
+>                                              uncharge_folio()
+>                                                nr_pages = 1
+>                                                memcg_data = 0
+> 
+> The fix used here is to uncharge the whole allocation in ___free_pages()
+> before dropping the reference.
+> 
+> Fixes: e320d3012d25 ("mm/page_alloc.c: fix freeing non-compound pages")
+> Cc: <stable@vger.kernel.org>
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> Signed-off-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
+> ---
 
-commit 273b70795e3f675527e4d1c4ae634bebbfebf097
-Author: S. Biplab Raut <Biplab.Raut@amd.com>
+reminding myself how problematic the interaction between non-compound
+high-order pages and speculative reference was...
 
-lib/lz4: add KUnit tests for compression and decompression
+The fix looks correct to me, so:
+Reviewed-by: Harry Yoo (Meta) <harry@kernel.org>
 
-This commit adds KUnit test suites covering LZ4 decompression, compression,
-in-place decompression margins, dictionary paths, and LZ4HC levels.
-
-> diff --git a/lib/lz4/tests/lz4_kunit.c b/lib/lz4/tests/lz4_kunit.c
-> new file mode 100644
-> index 0000000000000..627c7b33497df
-> --- /dev/null
-> +++ b/lib/lz4/tests/lz4_kunit.c
-
-[ ... ]
-
-> +		poison(dst, size);
-> +		r =3D lz4_dec(c, dst, csize, size);
-> +		if (r !=3D size || memcmp(dst, src, size) || !guard_ok(dst, size))
-> +			fails++;
+>  mm/page_alloc.c | 4 ++++
+>  1 file changed, 4 insertions(+)
+> 
+> diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+> index 2fef4092c913..01d3b0eb76b9 100644
+> --- a/mm/page_alloc.c
+> +++ b/mm/page_alloc.c
+> @@ -5599,6 +5599,10 @@ static void ___free_pages(struct page *page, unsigned int order,
+>  	/* get alloc tag in case the page is released by others */
+>  	struct alloc_tag *tag = pgalloc_tag_get(page);
+>  
+> +	/* uncharge before we drop reference, put_page() assumes order 0 */
+> +	if (order && !head && memcg_kmem_online() && PageMemcgKmem(page))
+> +		__memcg_kmem_uncharge_page(page, order);
 > +
-> +		poison(dst, size + 37);
-> +		r =3D lz4_dec(c, dst, csize, size + 37);
-> +		if (r !=3D size || memcmp(dst, src, size) ||
-> +		    !guard_ok(dst, size + 37))
-> +			fails++;
-> +
-> +		k =3D 1 + prng(&s) % size;
-> +		poison(dst, k);
-> +		r =3D lz4_dec_partial(c, dst, csize, k, k);
-> +		if (r !=3D k || memcmp(dst, src, k) || !guard_ok(dst, k))
-> +			fails++;
-> +
-> +		poison(dst, size);
-> +		r =3D lz4_dec_partial(c, dst, csize, k, size);
-> +		if (r < k || r > size || memcmp(dst, src, r) ||
-> +		    !guard_ok(dst, size))
-> +			fails++;
+>  	if (put_page_testzero(page))
+>  		__free_frozen_pages(page, order, fpi_flags);
+>  	else if (!head) {
 
-[Severity: Low]
-Could the later decompression checks in lz4_decompress_test_roundtrip()
-silently pass if a decoder omits writing output bytes?
-
-The first lz4_dec() writes src into dst, and poison() only fills the guard
-bytes past the capacity, so dst already holds the expected plaintext before
-the oversized and partial calls run.
-
-The same happens in lz4_compress_test_dict_stream(), where
-LZ4_decompress_safe_usingDict() reuses out right after decode_with_dict()
-filled it with page.  Clearing the destination buffer before each decode
-would avoid false passes.
-
-[ ... ]
-
-> +	for (it =3D 0; it < LZ4_KUNIT_INPLACE_ITERS; it++) {
-> +		int size =3D 64 + prng(&s) % (max - 64);
-> +		int csize;
-> +
-> +		gen(src, size, &s, 10 + prng(&s) % 85);
-> +		csize =3D lz4_comp(src, comp, size, cbound, wrk);
-> +		if (csize <=3D 0 || !decodes_to(comp, csize, src, size, ref))
-> +			continue;
-> +		if (!inplace_ok(comp, csize, ref, size, buf, bufcap))
-> +			fails++;
-> +	}
-
-[Severity: Medium]
-Can this loop trigger soft lockup or RCU CPU stall warnings on kernels with
-CONFIG_PREEMPT_NONE or CONFIG_PREEMPT_VOLUNTARY?
-
-lz4_decompress_test_inplace() runs 30,000 iterations of data generation,
-compression, and two decompressions without calling cond_resched(), which
-can monopolize a CPU for seconds under KASAN or slower emulation.
-
-The same applies to the long loops in lz4hc_compress_test_levels(),
-lz4_decompress_test_inplace_worst_case(), lz4_decompress_test_roundtrip(),
-and lz4_decompress_test_malformed().  Calling cond_resched() periodically
-in these loops, as lib/tests/memcpy_kunit.c does, would avoid stalls.
-
-[ ... ]
-
-> +/* zram's lz4hc backend: reset once, reload the dict before every page */
-> +static void lz4hc_compress_test_dict_stream(struct kunit *test)
-
-[ ... ]
-
-> +	cstrm =3D lz4_kunit_alloc(test, LZ4HC_MEM_COMPRESS);
-> +	dstrm =3D lz4_kunit_alloc(test, LZ4_MEM_DECOMPRESS);
-> +
-> +	gen(dict, LZ4_KUNIT_DICT_SIZE, &s, 50);
-> +	LZ4_resetStreamHC(cstrm, 9);
-> +
-> +	for (it =3D 0; it < LZ4_KUNIT_HC_DICT_ITERS; it++) {
-> +		int c, r;
-> +
-> +		fill_from_dict(page, dict, &s);
-> +		if (LZ4_loadDictHC(cstrm, (const char *)dict,
-> +				   LZ4_KUNIT_DICT_SIZE) !=3D LZ4_KUNIT_DICT_SIZE) {
-> +			fails++;
-> +			continue;
-> +		}
-> +		c =3D LZ4_compress_HC_continue(cstrm, (const char *)page,
-> +					     (char *)comp, LZ4_KUNIT_PAGE,
-> +					     cbound);
-> +		r =3D c > 0 ? decode_with_dict(dstrm, dict, comp, c, out) : -1;
-
-[Severity: Low]
-Does lz4hc_compress_test_dict_stream() actually exercise zram's lz4hc
-dictionary path?
-
-In drivers/block/zram/backend_lz4hc.c, lz4hc_setup_params() primes one
-stream and lz4hc_compress() copies LZ4HC_MEM_COMPRESS bytes from it via
-memcpy() before each LZ4_compress_HC_continue() across levels 1..16, while
-lz4hc_decompress() calls LZ4_decompress_safe_usingDict().
-
-This test instead reloads the dictionary on every page at level 9 and
-decodes via decode_with_dict(), leaving zram's primed-stream memcpy() path
-(including optimal-parser levels 10..16) and HC
-LZ4_decompress_safe_usingDict() uncovered.
-
-[ ... ]
-
-> +static struct kunit_case lz4_decompress_test_cases[] =3D {
-> +	KUNIT_CASE(lz4_decompress_test_roundtrip),
-> +	KUNIT_CASE(lz4_decompress_test_malformed),
-> +	KUNIT_CASE(lz4_decompress_test_offset0),
-> +	KUNIT_CASE(lz4_decompress_test_overlong),
-> +	KUNIT_CASE_SLOW(lz4_decompress_test_length_wrap),
-> +	KUNIT_CASE(lz4_decompress_test_inplace),
-> +	KUNIT_CASE_SLOW(lz4_decompress_test_inplace_worst_case),
-> +	{}
-> +};
-
-[ ... ]
-
-> +static struct kunit_case lz4_compress_test_cases[] =3D {
-> +	KUNIT_CASE(lz4_compress_test_bound),
-> +	KUNIT_CASE(lz4_compress_test_limited),
-> +	KUNIT_CASE(lz4_compress_test_accel),
-> +	KUNIT_CASE(lz4_compress_test_destsize),
-> +	KUNIT_CASE(lz4_compress_test_dict_stream),
-> +#if IS_REACHABLE(CONFIG_LZ4HC_COMPRESS)
-> +	KUNIT_CASE(lz4hc_compress_test_levels),
-> +	KUNIT_CASE(lz4hc_compress_test_dict_stream),
-> +#endif
-> +	{}
-> +};
-
-[Severity: Low]
-Should lz4_decompress_test_inplace and lz4hc_compress_test_levels be marked
-KUNIT_CASE_SLOW?
-
-lz4_decompress_test_inplace() runs 30,000 iterations (over 10x the work of
-lz4_decompress_test_inplace_worst_case()) and lz4hc_compress_test_levels()
-runs 1,440 HC compressions.  Without KUNIT_CASE_SLOW, KUnit warns once a
-case takes 2 seconds or more and speed!=3Dslow runs cannot skip them.
-
-In lz4hc_compress_test_levels(), calling lz4_kunit_alloc() inside the level
-loop also retains 12 work buffers (~3.44 MiB) until the test finishes, and
-levels 12..16 all clamp to level 12 and repeat 60 full optimal-parser
-iterations each.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-lz4-vendor=
--upstream-v4-0-3e06db958eee@samsung.com?part=3D17
+-- 
+Cheers,
+Harry / Hyeonggon
 
