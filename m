@@ -1,145 +1,92 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6FD9F606A330
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 04:18:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B943A606A31A
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 04:23:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=amiNVFrc
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Knt0tLhY
 Received: by kanga.kvack.org (Postfix)
-	id DB1C76B05B0; Thu, 10 Dec 2026 23:18:13 -0500 (EST)
+	id C881C6B05B2; Thu, 10 Dec 2026 23:23:57 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D629B6B05B1; Thu, 10 Dec 2026 23:18:13 -0500 (EST)
+	id C391C6B05B3; Thu, 10 Dec 2026 23:23:57 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C2A2E6B05B2; Thu, 10 Dec 2026 23:18:13 -0500 (EST)
+	id B4E376B05B4; Thu, 10 Dec 2026 23:23:57 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 9D1D96B05B0
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 23:18:13 -0500 (EST)
-Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 1AE7180946
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 04:18:13 +0000 (UTC)
-X-FDA: 85530394866.02.27B8642
-Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
-	by imf19.hostedemail.com (Postfix) with ESMTP id F10661A000B
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 04:18:10 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=alien8.de header.s=alien8 header.b=amiNVFrc;
-	dmarc=pass (policy=none) header.from=alien8.de;
-	spf=pass (imf19.hostedemail.com: domain of bp@alien8.de designates 65.109.113.108 as permitted sender) smtp.mailfrom=bp@alien8.de
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 919106B05B2
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 23:23:57 -0500 (EST)
+Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 1B9711208F7
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 04:23:57 +0000 (UTC)
+X-FDA: 85530409314.15.7DBA0ED
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf01.hostedemail.com (Postfix) with ESMTP id 947EB40005
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 04:23:55 +0000 (UTC)
+Authentication-Results: imf01.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Knt0tLhY;
+	spf=pass (imf01.hostedemail.com: domain of tatashin@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=tatashin@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796962691;
-	b=lC9kwEf+1Dapf2lm3MzkB5B6sveUr2PE16zolv0VhjzrL0fT7OaMNtRSaO4wrubs3g/z51
-	B8HwUuTnnkBUDXfohgXcPHBZ96zYx6UzwMVAeqPVFcXH0c5IwZjUEeOlzWAirynWIL68QX
-	KIMCtnQ57UtEri1zpjdy0bVVf7xzuOA=
+	t=1796963035;
+	b=uc4VtSWUN11X7ddzXfa9CdAzO+gfSYdh0edyHt/rQSdRnbrb8dS2MovwZR2jKdeewntoHA
+	yl7Msyl8K5RkMLRfPAmcFnsUAV1ua8ai480OHA1gSa9aQHgg/RLCCsUifXWhHCLH0wZVW4
+	Rru1rJuOi6AyGTiseqO0hwGnLWP/fD8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796962691;
+	s=arc-20220608; t=1796963035;
 	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=duIPwc5EpkkHpss7Cwzm0fEH3lKsD7Gp31weqOw3X7Q=;
-	b=jPyiRlWiFUDrXYGmrfu5Bwa79Mvjr4zHFsE9Q8F1RwiQntnO5CCPRyjJ04o/56/bEckfpV
-	0krEbNEp61sjcLOKcONlhJH/x7+H61ED0uPX1SY2DBx3cJvaxhNfXGdi6/wl3AHCeFAFU+
-	8m2mkmWIxcgXyB9qlx3Y6/cZ3UtkX8A=
+	 message-id:message-id:to:to:cc:mime-version:mime-version:content-type:
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=5W1Pkj7FUcsbsdNJ6abmlAn3SLBWEL8lYGiOySpWFMw=;
+	b=XsbYoWdIpWjRoiMO0XvvPbxyPsmtR7OynI/Xaj+NXvC4GObCRS9G+H0+0E7IN/Lyqyknbc
+	14zGMsoe2nEbnrhvT55krb0Fazm5xcYai8SSaveDKvZexhrlmpZzEDwbCIGPOB7sRyAImd
+	qJmfFd0lrJTWnxtH5Me5Uj0R3QlZofk=
 ARC-Authentication-Results: i=1;
-	imf19.hostedemail.com;
-	dkim=pass header.d=alien8.de header.s=alien8 header.b=amiNVFrc;
-	dmarc=pass (policy=none) header.from=alien8.de;
-	spf=pass (imf19.hostedemail.com: domain of bp@alien8.de designates 65.109.113.108 as permitted sender) smtp.mailfrom=bp@alien8.de
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id E877640E0232;
-	Fri, 11 Dec 2026 04:18:07 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id jH-p6NjME3n5; Fri, 11 Dec 2026 04:18:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1796962684; bh=duIPwc5EpkkHpss7Cwzm0fEH3lKsD7Gp31weqOw3X7Q=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=amiNVFrcU4vOHNyuKyHDf7CJ4ZlLNYrhSQ56nVdn1JBdIqqNrkMUe2HqfnAGhPtL8
-	 OGRq0DEOtmpKPnH5MSnwS2jtbkNxNGKwynuqIw/Bi+gQ0H161yZcUeiHKQwzkytKrU
-	 EPS5LAhLglN+2fKhgIu24OdsGE7ezdgLZDYZ02jkXVw0AVCrEHTFN2IbdKjzcAkUga
-	 W8kF2TBAQxo5U4WrnQS3AR42+xJV8dl+q/TTj/RUVGIaBUq7zzm5NOQjamuaJKPgCP
-	 jcgqBdiS8eCxRbjq58uSLVLK16Ckcb40wW/2jUXn/lZFDhiGOYM6jOPyCcYlle+MwX
-	 4hlShW4LTdS9IHWIZpqF7OMzHkE20JFdtZd3A7goI+xiiA20A6Zhdjtrkk4p5ru1gg
-	 1qqmbBdLVbJhh0Xzfyke0PZXk+MgIc+U7hPB4QMwxL1o9sLcKMfrQVIMfw985gUL6l
-	 FKS7h9HJ95g1JIrCTkrlRm+U+vv3qSKpWJUabquVS+09F03G55beR34FIBgZPnQ30b
-	 BOPynvoBcUZVCh0cqnmTTDeo/mOqUaq9qsyt3IJsursbOi/mw50lPkwDYooXrk001v
-	 B3lfyC6upxfeE7Sn125EmAkG7rhhKR2u6+WK8iebbuO9RssDxLk4HnJyUuHTSYJB9D
-	 cisZDjkqn/4y2YRpsyWzWgSA=
-Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
-	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 5BDF640E0219;
-	Fri, 11 Dec 2026 04:17:02 +0000 (UTC)
-Date: Thu, 10 Dec 2026 20:16:59 -0800
-From: Borislav Petkov <bp@alien8.de>
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: Chris Down <chris@chrisdown.name>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Lorenzo Stoakes <ljs@kernel.org>, Jeff Xu <jeffxu@google.com>,
-	David Hildenbrand <david@kernel.org>,
-	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>,
-	Pedro Falcato <pfalcato@suse.de>, Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
-	Andrey Vagin <avagin@gmail.com>,
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
-	Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>, Jiri Olsa <jolsa@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Vincenzo Frascino <vincenzo.frascino@arm.com>,
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org,
-	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org, x86@kernel.org,
-	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
-	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
-	linux-kernel@vger.kernel.org, kernel-team@meta.com,
-	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
-Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
- boot
-Message-ID: <20261211041659.GIaxt5O1ddU36UjoUz@fat_crate.local>
-References: <cover.1796862702.git.chris@chrisdown.name>
- <20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
- <20261209203133.6942f991@robin>
- <20261210015921.GGaxoHed-JVVbEFUVN@fat_crate.local>
- <20261210092313.78d1a4a0@gandalf.local.home>
+	imf01.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Knt0tLhY;
+	spf=pass (imf01.hostedemail.com: domain of tatashin@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=tatashin@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id B49C342E6E;
+	Fri, 11 Dec 2026 04:23:54 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13D6A1F0092B;
+	Fri, 11 Dec 2026 04:23:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796963034;
+	bh=5W1Pkj7FUcsbsdNJ6abmlAn3SLBWEL8lYGiOySpWFMw=;
+	h=From:To:Subject:Date;
+	b=Knt0tLhYQcqtQoHVDWjBFIsOH97DqW0nt/ph4mO/TvZtYazIYrnz2TpMf0Rk20pkS
+	 SWZf+IkQ+Ie5D0S3qWjeDQO7rklD3IWsy8XBHTa13kbLB8bqop1dwcpcaqr98estyj
+	 QCI0oARvwcKppUYT74wb+EUSYTNwFJilABZ8wnfJTklAZghbvhB+RqBwPfrvGQQJ8S
+	 G+lE0QxxhBD/QrbJVnNARMRrfAWOknfQgUTGMK8SpQkjLMgIlN7YRuIeXboR1p9HCS
+	 Ixof27B0DQHGH88WwGuXNBsqCKkLw/mvK/LW/Fn6YJOfJ5dD0eZ+jRKFvQON6Bwe+5
+	 2IIuhqQbvBi0A==
+From: Pasha Tatashin <tatashin@kernel.org>
+To: rppt@kernel.org,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	kexec@lists.infradead.org,
+	pratyush@kernel.org,
+	tatashin@kernel.org,
+	liveupdate@lists.linux.dev
+Subject: [PATCH] MAINTAINERS: update mailing list for live update
+Date: Thu, 10 Dec 2026 23:23:51 -0500
+Message-ID: <20261211042352.276765-1-tatashin@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261210092313.78d1a4a0@gandalf.local.home>
-X-Rspamd-Server: rspam02
+Content-Transfer-Encoding: 8bit
+X-Stat-Signature: ctdar98c73cep46p5hkawseqtf9uts38
 X-Rspam-User:
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
-X-Stat-Signature: q8h577tcp383x5czohzbhbd1uzatxeki
-X-Rspamd-Queue-Id: F10661A000B
-X-HE-Tag: 1796962690-121378
-X-HE-Meta: U2FsdGVkX1/qdDKv4wtrsY9PQe8lll3TVFlETGl8VUjjXNR1HFCatCra2ju8yTEozTexV3Bo0yc+HEpCRcaZbwqLYNBlOSx4EdmIKT75Uz34lE5tnMBiqfSJaDUbe8cGakHU00YQwwWxgcnkDEYkZm6093eZ8VmTnEAsM6RKVcLPhgGMCq1x2R+VhyPJEDGEHe+bWeJlkeGQMaJ+NNPaTSv2ZdKggkUmuHjWCDRLJWxSWn/9DwuXtibNmsIPH0DlzaTXIaPCe6km6LPPkUGw6uWq+EJGtUXJT4FlvCc9CHt309FzSkvsSXHnf0rOWZY4y5+2B09oscRLHn5o3kAu3HyAGP1xwaMV7ZZhlRjxVpAMIW2/UY8Z5l8gqHRMw77rD6p4bWc72fdKAltxp6mlTB18ugZ6vfBaZBKtoLvRjMr4SgR588wPNjtxPp2vrEaumxkLJIKlBHRzKNIFODVaafK+bNqp1GHG2yj01jKVUzW06Hbdbozum8+ZBd4kem0xg05u0cUF/2Lon42gY2zOSHSxteEPqBYdEE1aBdhq3GOW1ap1VDaRcu5fCO3XhQ2F5jkb9Jp78ViRXjSLK1em1wQSbE5b8sozeRoyGkZGHjDKzxEWFdVRrxujQJrWJHWzYiC0GS0MoOC6hrAgU5G5jIRJ3t502HKLGoaZPM+BtkqM5vVG1wYXgF6yqG2nlBLQIM/csxZ4SMBNT3D/WeR070GIBfeEReAxfTCHslkKXPE6mTQEP3fBivRyUrmq+LxHuG2Zqt0iiO4L9/j2jzs48WgoHNYaVZO2zoKp6UhFivIM+hOPAevFlOxTypUswjJGyKJ12W/XSzKSOma0KsxkD+y4aXZWoIC2T1gda+GX7wVoO19bfGHVbpRpWSMf5R5hTMbqPRSM4rMP4L7srpVfKVkIly97tj4NQAQHfZPKDwiOePS83l0AOb0Zw/3yhfV9omj75wUwDTpXHAcwxpe
- bmZBGiOQ
- 6pN3HkSJqZsIgopvK45H59kIm1xuLXsCws1hvkwYgECAUWWhup9aJNlp9ydgwUMgi28mGa25843JSBxRuOjA0kSEjtx2DVMecetY/0bJCkahds+uuInSmXBCEd90qp/WDb3y2bV8V8CQKfIeYKZW6kDJ5zPPgn5LvpDM/HU6Gc0OYlZD07qW41pwmfqKryF3eTxgMjROmOzfJbYBRTbnCt69MMnPRWMZ4/fIp63ABAnlUvnfUl1uOcXk+LS5TnzSd7aPIX/5k4b1czJ2+5/ja0dJysyRzUv7NjibK+TwbqoZkrLcqg+9oeT9nqLQtafZnkIBQuLQVPjvrxqVmSCh1JCY+XRf2Xs4zvetP9aWiHCSP6QYRZFMSlxNOvC5RwVZCw6XNJIOO4lSbMbL/d4gU6D6UevElm5rZ7QHOm4fxtHh4KA49JqpOkuDYgpcE2+PvT9qt
+X-Rspamd-Queue-Id: 947EB40005
+X-Rspamd-Server: rspam09
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
+X-HE-Tag: 1796963035-622878
+X-HE-Meta: U2FsdGVkX1/v8OpN2ZgQHSAkZzVOfFt9zRQnoRzc6yUGlLTc6GCCyjNCGQyXDPTqzbLIIGPwrScmhUpSQ6fvSdR6N1XLRf4wYCpyMuXCsXXfuhNCXPO/SthDGJfBP5dth1g2uU4acxdfDS//XBqy8BlKkApiymsxBaIV6qWaLMip1zPKG44VT+uLeNx7Vh57DtcebcnvY8ooP3MBEt0WNQh9hDUZ1emtgVkS3OcOOIu7Yj0bnDYRrljqzX95bO5zPddUlw/BTwbarkwIoBeU4xFDfWfewW30JM8PF8CCKakJBnYV/NaRimd34HITIGFoYGcWukEBOMDPTjC5ZgG+pMvMoNqoBzSRPkVxpAEPLn9mID2SJSLdQedD4/TM7BnBTEsy2LK2ITwURziUGezcYDzNjnewVk5ugiaFwxxJ93xVl2LM5cFjTlLxs40gIlLyHnarGBUvDhHRsZR4bIieBOX0nC52P8xqVrzo3DO190O14CzbuOptA2eUO4x5jkG0eZuwcnc8y2BUvtPLett/JDwBwQWUf7CJe5rh3Jj7vtgTmw29nOlVXyAiI7XzM85kI14kkiqVWs6cqPqhjdicthD/IsXqaDt5BKnDY63s/7juxbQiD0dsQcfYr4PgVU+yUBGMxtHBSMXiBGbxiuLnIVHnAs1cPQpfBpNw9z12iVDNBbhInt7bM1J418NPaYYJPnHFazHgrrYDH8bAT1bvbh4s7ViJb1IoJ5j65nZYhNZ2afAFMSJ2KdW+GNieN3yvn8SqotTVINi9JKEDV/Iz6O4ddvOLT7m1uB1ZTDk59L9mx6bF2QrKhxNAel2Desfg3DcF0WJycG8Rw1K55aS8uMownoiP9JxKMxHqRXdus0WPFKtM0eysPoivHVuaFnxc/czrW20M3rfXphGVgGJFImXMkdBu6pU0Me0pMVoGedXs0ktMmnrO0C5dPGbqFtZtRpfy2ZQPWTlRzwlYVi5
+ kEjSG9d/
+ gLrmE436Q0Fy55fm+rpC6IaW0Ga0sbTdlv6lkqYJVF6QBGfhNjDIY55pepITmYsba5FZVvgezqReir+V9cKh0570xNw7Qr4I1U8ROZunP8b3Qnaf9SqVS6a/gi8t6jEQ/P8Ivo29xwtzP67aPw7mqkovaABBhb6EfSBEql6aKJYksWyC9HGoC554lwgey34xl5NYqycIl8+OD/lMwUxjLAgmEP+lGRTpHGNOvTIyLWpXflUlAxFqqKg5uJggltenEm49iABCl4dQ2yQghGgEnXq9M2WlAZImt1DIhm7PTWAxnp0NrNVjK7JWLyf4jIpe9DX1dq23IupINsuNvVmHBECsCmsSd4sFjbL7tdv8kTlhWAKon+vpenWbglovukvOiywZZpzHTGbOunt8oY8rGyXP+W1O1kYrLwMlF6l0JY0yo6jJea0AtuH6NKqIt5CmpF6yeYZE+JfXrecmgV9ZpDidne9CZhx128Chup2twq2x7peEePYBfK4TbGJaAMARN+T38glTNZqln5agx6dOvjvwz2rGsUNJlcrCl8rQEtrfv4PEwWWArROoFLgQLZRrQR+ye7+Ozz+vl3ET3jhAe8aa0NS19zoLeF34XvG9OXLZeIPqORpcvLyJnHQwKyiwDm16fKioMd+8uBI4gLlzAtx8wAmH5zcl0uUvHmrBCE7psuN0PkFbbWPygaQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -148,72 +95,49 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 10, 2026 at 09:23:13AM -0500, Steven Rostedt wrote:
-> Yep. But it does help in the review workload for me. When I see sashiko
-> responses to new patches, I'll read them before reading the patch to make
-> sure that sashiko's reviews are not bogus, and let the author know if they
-> are. But if sashiko's reviews are fine, I just wait for another version
-> before even looking at the patches. I'll read the change log to see if the
-> work is useful or not, so the author doesn't do too much work fixing
-> sashiko issues when I'll nak it anyway ;-)
+Live Update has a new mailing list at liveupdate@lists.linux.dev.
 
-Yap, same here. I do like Sashiko's reviews, even if they're wrong. Because
-people need to explain why they're wrong. Either way, it asks good questions
-which hopefully makes the author reflect on their code.
+Replace kexec@lists.infradead.org with liveupdate@lists.linux.dev in the
+MAINTAINERS entries for KEXEC HANDOVER (KHO), LIVE UPDATE, and PCI LIVE
+UPDATE.
 
-We have an internal Sashiko instance which lets people talk to it and do
-a back'n'forth with it until the patches are ready for human review. I'd like
-to have that for LKML too so that we don't need to pay attention to early
-submissions, where the silly stuff still needs cleaning up.
+Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
+---
+ MAINTAINERS | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-> Agreed, but I've been of the mind set that the human looks at the code
-> *after* AI has finished the review. A human should look at the AI comments
-> to make sure they are not bogus, but when the AI has comments, that patch
-> falls to the bottom of my priority list until those comments are addressed.
-
-Agreed. That's what I try to do too. I ask people to address the comments by
-either working them in if they agree or saying why they don't agree. And if
-you do that, you've pretty much taken care of review feedback.
-
-> Agreed. But I have stopped having to tell people to fix the stupid things,
-> which AI has been good at telling them about. But at the end, it is a human
-> that makes the final decision.
-
-Yap.
-
-> One thing I've started noticing is the AI code tends to be harder to
-> maintain. One specific thing it loves to do is to duplicate code all over
-> the place.
-
-Yah, that's the taste aspect lacking, I think.
-
-> I guess it could be taught not to do that, but for AI, duplicate code is not
-> an issue. But for us humans, if we make a change, we need to know where
-> those duplicates are. Having helper functions is much better.
-
-It probably will learn over time. And if you have your own AI session where
-you keep telling it what exactly needs to do, it'll learn some design
-approaches over time when you keep asking it to do it this way or that way.
-
-> That is just one example. I'm sure there's more where AI's code generation
-> is great for the current environment, but it may not be best for adapting
-> for later changes (unless a human tells it to).
-
-Yeah, same experience here.
-
-That's why I always say "pfff" to all those "coding is solved" chest-beaters.
-You do you if you think that, I will check everything AI does.
-
-In any case, AI does help in some cases but in others, it actually adds to the
-workload. And I certainly can't stomach all those submitters sending AI
-patches with a wall of bullsh*t text commit message which, after wading
-through, is fixing some stupid error handling corner case.
-
-Yeah, no.
-
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 34e5276802c7..c2a9b165a4cd 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -14791,7 +14791,7 @@ M:	Mike Rapoport <rppt@kernel.org>
+ M:	Pasha Tatashin <tatashin@kernel.org>
+ M:	Pratyush Yadav <pratyush@kernel.org>
+ R:	Alexander Graf <graf@amazon.com>
+-L:	kexec@lists.infradead.org
++L:	liveupdate@lists.linux.dev
+ L:	linux-mm@kvack.org
+ S:	Maintained
+ C:	irc://irc.oftc.net/liveupdate
+@@ -15537,7 +15537,7 @@ LIVE UPDATE
+ M:	Pasha Tatashin <tatashin@kernel.org>
+ M:	Mike Rapoport <rppt@kernel.org>
+ M:	Pratyush Yadav <pratyush@kernel.org>
+-L:	kexec@lists.infradead.org
++L:	liveupdate@lists.linux.dev
+ L:	linux-kernel@vger.kernel.org
+ S:	Maintained
+ C:	irc://irc.oftc.net/liveupdate
+@@ -21647,7 +21647,7 @@ M:	David Matlack <dmatlack@google.com>
+ R:	Pasha Tatashin <tatashin@kernel.org>
+ R:	Mike Rapoport <rppt@kernel.org>
+ R:	Pratyush Yadav <pratyush@kernel.org>
+-L:	kexec@lists.infradead.org
++L:	liveupdate@lists.linux.dev
+ L:	linux-pci@vger.kernel.org
+ S:	Maintained
+ C:	irc://irc.oftc.net/liveupdate
 -- 
-Regards/Gruss,
-    Boris.
+2.56.1.987.g2ec0ab4260-goog
 
-https://people.kernel.org/tglx/notes-about-netiquette
 
