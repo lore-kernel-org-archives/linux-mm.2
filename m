@@ -1,65 +1,65 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C6B0E606A688
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 16:40:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DDF4C606A33B
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 16:40:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QRN2vvFt
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jiRIZlIR
 Received: by kanga.kvack.org (Postfix)
-	id 1CD4A6B061B; Fri, 11 Dec 2026 11:40:08 -0500 (EST)
+	id C7C0C6B061F; Fri, 11 Dec 2026 11:40:08 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 1A3916B061F; Fri, 11 Dec 2026 11:40:08 -0500 (EST)
+	id C51AB6B0622; Fri, 11 Dec 2026 11:40:08 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 0BCA56B0620; Fri, 11 Dec 2026 11:40:08 -0500 (EST)
+	id B91716B0623; Fri, 11 Dec 2026 11:40:08 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id D4BCD6B061B
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 11:40:07 -0500 (EST)
-Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 2E02D120AC0
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 16:40:07 +0000 (UTC)
-X-FDA: 85532264454.17.88CADF0
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 816396B061F
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 11:40:08 -0500 (EST)
+Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 13BBCC0A95
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 16:40:08 +0000 (UTC)
+X-FDA: 85532264496.09.76375CE
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf30.hostedemail.com (Postfix) with ESMTP id 69CAF80011
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 16:40:05 +0000 (UTC)
-Authentication-Results: imf30.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=QRN2vvFt;
-	spf=pass (imf30.hostedemail.com: domain of yosry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=yosry@kernel.org;
+	by imf14.hostedemail.com (Postfix) with ESMTP id 62D8F100012
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 16:40:06 +0000 (UTC)
+Authentication-Results: imf14.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=jiRIZlIR;
+	spf=pass (imf14.hostedemail.com: domain of yosry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=yosry@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797007205;
-	b=hq+26FmFG2kVx+nPqeo9HdNoyC5HrXm96++0HtAf4SMFUV6x9VluhRkPMUcENffkIJD+Jd
-	vscnxIbeGQQfB3JSdHuyOr90ePd0jZ/s0ZHEYzoeWXYf0ICA1Zqvk88u24Ui9qh7aQ8XLk
-	5q+SGKEvWY33YfU1fY/F/Jt4n1PHofM=
+	t=1797007206;
+	b=18KPVCqWSE1ppm7+GkQPtvFkV9P1mR1jg114VeOkcVMX6jz+f2rrohoHJagPpJvMNqhNOE
+	b+tDWRlHh2baIv03jMKhYDx4YxqzCQBAnuuz40yVFbcoX/fZKLROvdmBJoTyM6vw0zIxxg
+	TL65s9vszUPiketcyGFu51DXiY905Cc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797007205;
+	s=arc-20220608; t=1797007206;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=bdKXjDQWGYunhbY8VMW8W+GxglVXHbM8oRn8mdhQVfM=;
-	b=3EHmWd5VV1Kg0w/u1N1DFwKJHW/LUVMQtVCsjEOgXJrBFFWjQcUOFFUaieo0kdCESBUwo+
-	ys9AbOvakhOmymhhTSwhu5nX80DnW78m8UrXGCdBbIlceuNw4qb1I1jj5rWY2Ms+oriu1V
-	+xXR9J3IkjQuEP/5IhZXR/vKdPL3NkI=
+	bh=ldPh5oK5Q32y43E4G19w109arBFLflT39Yt+bHCs3nc=;
+	b=VQ0utStonS5jSBNAU5U0YmlcYP449MFNI0rpMzJOkg62n9fCIgKq5bGNo6o1e6N9mLkEGO
+	VkN08jL7JmOKO3BmUzBfuyNBTlupDkjJHyi2yZWKHmo5n3E5fk2ooL/qHCmboFf37b8/3B
+	Lip5hVj5rZUCNn282TFgyVrT7lHr8ck=
 ARC-Authentication-Results: i=1;
-	imf30.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=QRN2vvFt;
-	spf=pass (imf30.hostedemail.com: domain of yosry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=yosry@kernel.org;
+	imf14.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=jiRIZlIR;
+	spf=pass (imf14.hostedemail.com: domain of yosry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=yosry@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 6723B447A7;
-	Fri, 11 Dec 2026 16:40:04 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D51BF1F01568;
-	Fri, 11 Dec 2026 16:40:03 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 9BF1D4357B;
+	Fri, 11 Dec 2026 16:40:05 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 168241F01568;
+	Fri, 11 Dec 2026 16:40:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797007204;
-	bh=bdKXjDQWGYunhbY8VMW8W+GxglVXHbM8oRn8mdhQVfM=;
+	s=k20260515; t=1797007205;
+	bh=ldPh5oK5Q32y43E4G19w109arBFLflT39Yt+bHCs3nc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QRN2vvFt6JgvY4juXIsS6KALTo/LB2plh3/gHf/ziKYcsRoiM86pHL+tLGN/Hcs3R
-	 AdDdiVOcIQB7gQhWpsJCdMXRtGq33ifnkRpGu++cJaAknXD6TyZ5P6XFs5cqkYD4Io
-	 j0c4VwjzByv6ps6eCZ9y9v+7X3EwQWuVJqHPpespiXc76GBiKg6ooq4PwFNyEm2pLY
-	 YegA8hun6lFwotCw7ji0YnuV4kwP8/aYh2nAlPt8hIdO0DilQQ2jtNnCpo+SuLkrNh
-	 RaWKzspM5p6rqLudrme9IeiLML9xy7us2T849gUTfbxxPRRBEx9JuWLVwgp8x/z29E
-	 KGVpiaQN7s88A==
+	b=jiRIZlIRnbJQ26LEGriFPWeA3yvpeqv2gQpAXKq8Y+0U24vAtVQEtZb4U0d5Y3sXc
+	 /WITLlu0Frn+1sSSEVcduaB3om0bv0oei7SW5/csZFS0Vr39kzsWVaTgMkRI0CG5yM
+	 vUG4aElgSWbRWdCSNanx/oTJgJYmPguPKlWwjDWXquiXxqX/NTSZgU8agXHiM7TAmC
+	 ujjtzPydRmJ/BTLzCETpNbaFvJCqOq3n5ss3PWPkU7AG3U9uLSs7So5Sbds12o91Fo
+	 o+aXZlWn9GhQR/n2DZOW1H9urUoIz+yt8yrDsXwYM/PsfQpDqprBqeyuVfvYbwHwV3
+	 FSFQAcfA4PdAw==
 From: Yosry Ahmed <yosry@kernel.org>
 To: Andrew Morton <akpm@linux-foundation.org>
 Cc: Johannes Weiner <hannes@cmpxchg.org>,
@@ -73,27 +73,27 @@ Cc: Johannes Weiner <hannes@cmpxchg.org>,
 	linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org,
 	Yosry Ahmed <yosry@kernel.org>
-Subject: [RFC PATCH 05/10] mm: zsmalloc: unify size class lookup helpers
-Date: Fri, 11 Dec 2026 16:39:49 +0000
-Message-ID: <20261211163954.2782889-6-yosry@kernel.org>
+Subject: [RFC PATCH 07/10] mm: zsmalloc: factor out locked object freeing helper
+Date: Fri, 11 Dec 2026 16:39:51 +0000
+Message-ID: <20261211163954.2782889-8-yosry@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261211163954.2782889-1-yosry@kernel.org>
 References: <20261211163954.2782889-1-yosry@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: 14fbg6ner8jnt1oqk9j76on7o36cse7s
 X-Rspam-User:
-X-Rspamd-Queue-Id: 69CAF80011
-X-Rspamd-Server: rspam09
+X-Rspamd-Queue-Id: 62D8F100012
+X-Rspamd-Server: rspam03
+X-Stat-Signature: wobg1t4q8scghmhg75mwy1rzwjr41o7t
 X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797007205-823843
-X-HE-Meta: U2FsdGVkX1+3Jblr2R7rUc5LRZ9BiNYN3gEJsaRpQPNW3TOKDi9cQQC50ZmuN8NhR5k2ezzkeGXzid+14WM1FcPY0zGRJ1W7HIJcbKPUf7+cVFhCd0wqJJLt3SBbJTIbaILAiLJjpLYupogCHw8nvMgn7PJ66I7487BCrsgzKZPL24Xr/ANywa6SKGxnQLv7cbSKqZAOovNFwsktrEq7usN8UXiv3PhVPhpu4baOLZ8q8KgLtzIDVtz33bSeDJ5y87o5F0cw+zSBQZam+PxScEKRxrCDA3vk7/XG4RdkwVDGE5VHySYaNnST3WHQAYwzjcPtF8y5YLisR6WS7MTWtY16d+KcIgwyXgB4LZemuGrTB4RneVqSp0w0BPddRk7/FyYlIDoL2RwhKUELggNlkxJHh4bHzClMFMXC/fCy9YzmMK1/Sta2xo2FiKhJdDW12JZawUEUv+eZoLIt/qFf8IqcoyJR0ZR1l6RDhJyojkOfC3jKZcrfe4XDcKQvZemnDs8ndlP1yycmGMMFU9ueDR8qJok8yNe2g1PYuh98Dg4IMJbn+xbdqqibatedxSyTQLBruudUrMdwVT0Dg5LRmWdh/FEjxB0V7A7ySwHlXbjRfSFYyNATcRTFbpkkGTj4UzrYZ4Oyvw3u+ZkQkcrLhHFsv7Es/jMsijMyV7f3lvvzvsP8++YyDTCbJvEzQEdZ2kDI0tkqK/5SsCM8juO1bBxodx6rNGjZGMeDTXduAqiSgIEy8Tvkc0c7IxI1jdmxSCwsWeDji77ZIkoMcjN4JaUN+m6dFfNeyA57TPkxqWA6nxhIp8H43ZMmCOonA7+8gQ66xMyQ1lK8SxhDtQcuNQzNfNiijS5gv0dGizP/p07eSp1L9vIttN7bf6wPSJSiTZhB8CR+rDBdCbNikUMZ1BwffP0DD8luwb2BsQct96CrdT28r3F8zbxTRTyIkQLNLgJA/p175oJ0KrbwOrj
- x5+6H+Vi
- lWSqDHCN0C6WcBkOsk2aovG0vjjvsuSc4XIXr3WOocK1xe5Lg4/bJl16o0nFb38aKJFHTxDT9lUfmgDRcIsXM3juenTZ1jr46uMwa/SmSThQV2tzVyTQNFqvvMIEh6X7qjcRdu1INE6EAT0vQNcL0C1dvlmoWrorm695cF7XSJ4ic4cdgVJBQQkHhb+zWhhm1pAWgTy+ilx+Zr70vY4awaG6AnYZG6eMpvVjVzfmG6GXa1j9jMafROskM3ax8aT1bUyAx3Yt2xOzjPKp/R6O2thXRgrGRSkv/Z3PP/jC5qgmBPqyf+e+u3WuhJRmy/P3fVG2QGqQ8b7r6Ao6GPyLjWF6raQZp4P/44nk4pcOzfcj5BIsNVPQU6yp3tKxG8W/QBkQkglAuEWucaOkMpGSr5UGCgxjv97yMRhSRGD18H83glaCglvWE7CyliyJ2DZT/Xr+8Ug+82xwZH1v3fyEYX5FYXg==
+X-HE-Tag: 1797007206-695711
+X-HE-Meta: U2FsdGVkX19GD2EfTriXnJAb9HTtWCRE+8QQm7/MCsXnq4/cpoKesQZ/6ZBxf8VGetERYf/9ySgBlffcrihDYt3U56FJh++pLzKYcYZcAtNsLaOKCQTt49hV4+3lTfSdaCGwwzq2QU9xZSZ+Gf5p3ms/dDc+XqD/AuUwrzRvZFIzkzWqcR14vO+cHNbkXWn1CnBobA6e7h1s2LnaHFp2K8cTgedAOmjZKmwL31xpsXnrZuDWKbcf4WO+uZIZaifsYhLAWP1IpuGuYkfw5+v1+2+KeYIhhlTFDLc6Qylhl7V/05/irQvaN0XLbgg1QAc9AiG1axq9Mnb2pWCP3L57r598dpZRJGOSB7f6K5G6kW0/ND4eLLQvdM5ho5b6vnT3+U5cr2vb6YKd9cpXYLnuu5GUHSrhycejPwzuRT8RP88/JB4XdR9WJd9kyID34k+fu3eeP9LYWbK1I3KS/5vS6jLGxTPlrwEpTWU8rOVnzaDpyhgPcZPwbGVj8jPBmgtx9Jr/OUKbPBhyMrFV+rSzq7kzYHrAfIN9O690kcipEGyVW1KnLcdqaSg1+5XwBAKQhUoUltqiHK51uAu0SfM6oB+RbAbUPp8mP+grU6xShpvHp09zJGk5ZTkp8DzAHbis/McLPsXfqRivLswMqYPqmwFrytH+LQ3ifi6zDSnRvNKFU1bmpO+4VLHt8QvawrJl1kjOHuWdE1ghU8lPADT1R05FmxlRyKKlSoTlRGL6E7zFwDtFWtJ3srQ/ehWN+8/VOpVnf5o+ZAO6M4cqO2bXFJ5T9FgHE7VAp86wjL7/c4SWBiJk14jWw6lKKkmDnfEzpohS2QMRzjCVuzaxKXxiFlU+gqlFK5LpcJLsgaI3ZzWMmEphBz7rKDxPhh9ZCm505jBni0k2xGxQNbGbe/HYfa1hhvz0v48xis7WCk48le3GwAOl/SxkWM5uFbS7KHbSxDVC14kyWZm6EsmcsKO
+ 2O3HzDU/
+ bp4gsKM94LF3feTGVCktUKZvnW7uHBUwg4DnMa3oeF81vP6ZJO5E4iODQzq3zKqvIZ7jFxqlqUyKL2JRuLrL46TTA9iQeygZbIr8+yXxQCRU7adDaFEgGkjNX4YUZetbg6c8VoJqrNz+pjPd/dqbvL0zBOSTnxHGuKMrHaqfTA1sHsROPnOEKMCbJx1IeWjS5M+cJB6410oR7fuC+ptwl75FWTgBFhNYY6PmxyKCE96DBzCmyL5PEK6kYLkj4eboPpVu4mRzGY0sDbhY0o3YJMg5mdUXcNPBVH25cZUyVJebJ+MSbUK/g6T1X+FNIn9OPANQovKh7DRHBklsERYjGa4goXrUkHZ8yfYRAuTfjikZK/ub6ANP+WlF4MQRwUZL7U55JOVlCX6AEL9jnf8PjUSYE59D37fbtAgEl/ALKbo51FWVsytkxcwrZY5nqDf9dUQHnZEmB4ptSSj7GxEjm95MWVw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -102,118 +102,82 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Now that the ZS_OBJ_CLASS_BITS and !ZS_OBJ_CLASS_BITS implementations of
-obj_class_get_and_lock() have the same structure, factor the class-index
-lookup locking and resolution into helpers and unify
-obj_class_get_and_lock() into a single implementation.
+Factor the class->lock critical section of zs_free() into
+zs_free_obj_locked(), returning an emptied zspage to free locklessly if
+one can be removed.
+
+Instead of calling obj_class_get_and_lock(), perform the size class
+lookup and locking directly in zs_free(), and resolve the handle under
+class->lock via obj_get_locked() inside zs_free_obj_locked().
 
 No functional change intended.
 
 Signed-off-by: Yosry Ahmed <yosry@kernel.org>
 ---
- mm/zsmalloc.c | 67 +++++++++++++++++++++++++++++----------------------
- 1 file changed, 38 insertions(+), 29 deletions(-)
+ mm/zsmalloc.c | 35 +++++++++++++++++++++++++----------
+ 1 file changed, 25 insertions(+), 10 deletions(-)
 
 diff --git a/mm/zsmalloc.c b/mm/zsmalloc.c
-index 3abfd5947ead3..6dd84aa7d2735 100644
+index 4f5fd805e2771..533df6d38e37a 100644
 --- a/mm/zsmalloc.c
 +++ b/mm/zsmalloc.c
-@@ -1408,37 +1408,48 @@ static unsigned int obj_to_class_idx(unsigned long obj)
- #endif
- 
- /*
-- * Resolve @handle to its zspage / size_class and acquire class->lock.
-- *
-- * When class_idx is encoded in obj (ZS_OBJ_CLASS_BITS > 0), it is
-- * invariant under page migration, so the handle can be read locklessly
-- * to pick the size_class.  Once class->lock is held migration is
-- * blocked and the handle is re-read to obtain a stable PFN.
-- *
-- * Otherwise (32-bit, or 64-bit fallback paths like UML where the
-- * encoding is disabled), fall back to pool->lock for the lookup.
-+ * Resolve an object's immutable size class index.  When class_idx is
-+ * encoded in obj, this is lockless; otherwise pool->lock must be held
-+ * across the lookup so page migration/compaction cannot move the zpdesc.
-  */
- #if ZS_OBJ_CLASS_BITS > 0
--static inline void obj_class_get_and_lock(struct zs_pool *pool,
--					  const struct zs_handle *handle,
--					  unsigned long *objp,
--					  struct zspage **zspagep,
--					  struct size_class **classp)
--	__acquires(&(*classp)->lock)
-+static inline void zs_class_lookup_lock(struct zs_pool *pool) {}
-+
-+static inline void zs_class_lookup_unlock(struct zs_pool *pool) {}
-+
-+static inline unsigned int zs_obj_class_idx(unsigned long obj)
-+{
-+	return obj_to_class_idx(obj);
-+}
-+#else
-+static inline void zs_class_lookup_lock(struct zs_pool *pool)
-+	__acquires_shared(&pool->lock)
-+{
-+	read_lock(&pool->lock);
-+}
-+
-+static inline void zs_class_lookup_unlock(struct zs_pool *pool)
-+	__releases_shared(&pool->lock)
-+{
-+	read_unlock(&pool->lock);
-+}
-+
-+static inline unsigned int zs_obj_class_idx(unsigned long obj)
- {
- 	struct zpdesc *f_zpdesc;
--	unsigned long obj;
- 
--	obj = handle_to_obj(handle);
--	*classp = pool->size_class[obj_to_class_idx(obj)];
--	spin_lock(&(*classp)->lock);
--	/* Re-read under class->lock: PFN is now stable vs migration. */
--	obj = handle_to_obj(handle);
- 	obj_to_zpdesc(obj, &f_zpdesc);
--	*zspagep = get_zspage(f_zpdesc);
--	*objp = obj;
-+	return get_zspage(f_zpdesc)->class;
+@@ -1490,18 +1490,15 @@ static inline void obj_class_get_and_lock(struct zs_pool *pool,
+ 	obj_get_locked(pool, *classp, handle, objp, zspagep);
  }
--#else
-+#endif
-+
-+/*
-+ * Resolve @handle to its zspage / size_class and acquire class->lock.
-+ *
-+ * class_idx is invariant across compaction and page migration, so once
-+ * it is resolved we can acquire class->lock and re-read @handle to
-+ * obtain a stable PFN and zspage.
-+ */
- static inline void obj_class_get_and_lock(struct zs_pool *pool,
- 					  const struct zs_handle *handle,
- 					  unsigned long *objp,
-@@ -1449,11 +1460,10 @@ static inline void obj_class_get_and_lock(struct zs_pool *pool,
- 	struct zpdesc *f_zpdesc;
+ 
+-void zs_free(struct zs_pool *pool, struct zs_handle *handle)
++static struct zspage *zs_free_obj_locked(struct zs_pool *pool,
++					 struct size_class *class,
++					 struct zs_handle *handle)
+ {
+ 	struct zspage *zspage;
  	unsigned long obj;
+-	struct size_class *class;
+ 	int fullness;
+-	struct zspage *zspage_to_free = NULL;
+-
+-	if (!zs_handle_is_allocated(handle))
+-		return;
  
--	read_lock(&pool->lock);
+-	obj_class_get_and_lock(pool, handle, &obj, &zspage, &class);
++	obj_get_locked(pool, class, handle, &obj, &zspage);
+ 
+ 	class_stat_sub(class, ZS_OBJS_INUSE, 1);
+ 	obj_free(class->size, obj);
+@@ -1513,12 +1510,30 @@ void zs_free(struct zs_pool *pool, struct zs_handle *handle)
+ 			remove_zspage(class, zspage);
+ 			class_stat_sub(class, ZS_OBJS_ALLOCATED,
+ 				       class->objs_per_zspage);
+-			zspage_to_free = zspage;
+-		} else {
+-			kick_deferred_free(pool);
++			return zspage;
+ 		}
++		kick_deferred_free(pool);
+ 	}
+ 
++	return NULL;
++}
++
++void zs_free(struct zs_pool *pool, struct zs_handle *handle)
++{
++	struct zspage *zspage_to_free;
++	struct size_class *class;
++	unsigned long obj;
++
++	if (!zs_handle_is_allocated(handle))
++		return;
++
 +	zs_class_lookup_lock(pool);
- 	obj = handle_to_obj(handle);
--	obj_to_zpdesc(obj, &f_zpdesc);
--	*classp = zspage_class(pool, get_zspage(f_zpdesc));
--	read_unlock(&pool->lock);
-+	*classp = pool->size_class[zs_obj_class_idx(obj)];
++	obj = handle_to_obj(handle);
++	class = pool->size_class[zs_obj_class_idx(obj)];
 +	zs_class_lookup_unlock(pool);
++
++	spin_lock(&class->lock);
++	zspage_to_free = zs_free_obj_locked(pool, class, handle);
+ 	spin_unlock(&class->lock);
  
- 	spin_lock(&(*classp)->lock);
- 	/* Re-read under class->lock: PFN is now stable vs migration. */
-@@ -1462,7 +1472,6 @@ static inline void obj_class_get_and_lock(struct zs_pool *pool,
- 	*zspagep = get_zspage(f_zpdesc);
- 	*objp = obj;
- }
--#endif
- 
- void zs_free(struct zs_pool *pool, struct zs_handle *handle)
- {
+ 	if (zspage_to_free) {
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
