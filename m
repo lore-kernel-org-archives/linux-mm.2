@@ -1,100 +1,130 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 65F30606A31A
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 17:03:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 26C1D606A31A
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 17:09:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S5sMnxAa
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gXGtk5AP
 Received: by kanga.kvack.org (Postfix)
-	id 5A9706B05B0; Fri, 11 Dec 2026 12:03:25 -0500 (EST)
+	id 25B476B05B0; Fri, 11 Dec 2026 12:09:08 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 55A436B05B1; Fri, 11 Dec 2026 12:03:25 -0500 (EST)
+	id 20B6E6B05B1; Fri, 11 Dec 2026 12:09:08 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 470316B05B3; Fri, 11 Dec 2026 12:03:25 -0500 (EST)
+	id 0FC0B6B05B2; Fri, 11 Dec 2026 12:09:08 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 277066B05B0
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 12:03:25 -0500 (EST)
-Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 9AB0BA0B6E
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 17:03:24 +0000 (UTC)
-X-FDA: 85532323128.18.AFE9B7B
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id CEAE76B05B0
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 12:09:07 -0500 (EST)
+Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 629CC1C28B3
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 17:09:07 +0000 (UTC)
+X-FDA: 85532337534.17.1000606
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf04.hostedemail.com (Postfix) with ESMTP id D26D740004
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 17:03:22 +0000 (UTC)
-Authentication-Results: imf04.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=S5sMnxAa;
-	spf=pass (imf04.hostedemail.com: domain of harry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=harry@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by imf15.hostedemail.com (Postfix) with ESMTP id 77284A001B
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 17:09:05 +0000 (UTC)
+Authentication-Results: imf15.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=gXGtk5AP;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf15.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797008603;
-	b=hgwuB4teWSLslG0ZEjgprlEh7vVQEiqB5nVskPc/It1L/tnTtuD0KdHm/chaYr99zyZwwv
-	yyW2Ouy3MAh5YI7ETxTEMYs/6RcMBDEw+0cL7AYTJmSlxTYjJMwOWDkRPMwEa2BpSaqpnk
-	ygjiV74dcCjXXKJbhGYtKDQ8XvgqDns=
+	t=1797008945;
+	b=5BnqOR70XgDrgc9OfMBkeSAl4/Ib9wmhl69EyqknPPNgk7FKwnyvkkM9ImN4SrS0GnWk16
+	uogvblxIdggjvzYN0xq90BQH6grr5rrMh6SBIOljPIX7jWKwRqCoxW78LYcUa2e54azww0
+	bHQvXmBmu0rGzxyYAfR2DZoeBPrAvaw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797008603;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797008945;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=5xfoGrpWxaekwdc7bayS3QXrdgbkrOtaDRv0gNfjXds=;
-	b=PLMP2XlGzch4FilSK0hHvq+RQNDIDuPysv7YC9mZdpC2vDdO5R3eSRyyuskDiMu9+l15CL
-	CAtuVbCmqlyfCp2j/DH886+MWqspH/QIWEJFK4sY8SOUM5qcEd3s5lAK6mRYxmf/pNNa41
-	aEwoITTC37suzSW5yMp2ahI8xzolKDc=
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=iEC/egP/gLK/QlptinaNIknhE1gwQ+JM/8kKwfIubHM=;
+	b=OIw4Enb75Y2HtR2ufxRc1skvq/Yd1YM1vUKJGG0Bdn1KjWCgOEdG/ZrjOFtuUY6SYbcFFv
+	Ov5CjO5Ss6UYcHLboeKEYX+VJ1MWsGQOczfk2FzcdTATCJkEWM+o7dRViqqwFR7muLrjhi
+	amog6+h2tnUaN5kOFRzwXyRj4HsY1l4=
 ARC-Authentication-Results: i=1;
-	imf04.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=S5sMnxAa;
-	spf=pass (imf04.hostedemail.com: domain of harry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=harry@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf15.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=gXGtk5AP;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf15.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id F3A9B43D76;
-	Fri, 11 Dec 2026 17:03:21 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D4DD1F01562;
-	Fri, 11 Dec 2026 17:03:19 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 79EF346840;
+	Fri, 11 Dec 2026 17:09:04 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A76121F01562;
+	Fri, 11 Dec 2026 17:09:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797008601;
-	bh=5xfoGrpWxaekwdc7bayS3QXrdgbkrOtaDRv0gNfjXds=;
-	h=From:Date:Subject:To:Cc;
-	b=S5sMnxAaAb/sdBW72WDOJ9dkpnWoRDVH7+K0uiY/qJUXds+oGWITb2LnhDLXJuodh
-	 nmL4u+smWYPCiZtWZSJO8IBiqa1Y23xAhTjT00fWjjizdG0ZuhELRjDD0U6E/sb52C
-	 QD8u2wYxgKYrdHeAXj0NRE5whUg7c5WOxDKout918P21TYIl29sZnos8tjYo41VquZ
-	 MzEMM+6SKGJQ0+mfC1ohoPaJR5qhNybylRbI6d/mtekDKRsOtyx3oGEOCJxjDHLmG2
-	 PFj16UllzcY1gTzJPpu826zggK36chsi/4fgapLkmcoX4UbRbYqY2h1goDIvJRMq74
-	 ha1NVH/Tsdx5Q==
-From: "Harry Yoo (Meta)" <harry@kernel.org>
-Date: Fri, 11 Dec 2026 17:03:17 +0000
-Subject: [PATCH v2] mm/slub: copy only the requested size in kvrealloc()
+	s=k20260515; t=1797008944;
+	bh=iEC/egP/gLK/QlptinaNIknhE1gwQ+JM/8kKwfIubHM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=gXGtk5APsiiBaBmC/nHm/McVj1k8pZ5LLLoUo237eRNn6P2XZGdAblXq3Q2PEg5kE
+	 GlzgFSfNBffVJhSYTlwJSM1O7Oc7OG+uCQpukwOYy2EAVFroCP983eqCVyc4VHcV4i
+	 OggUr3eKrkqQYwfXivTWBF1nh2lTZOZKyXtIuFWjgk0u9ITJjA6PiRU06z1YtfonSj
+	 u2eP99RX1rqedEKHX7w+LPnuHJBoe7Cvguj6uwnNE8F9AEQtl1bpN4kxgCD5Eovm3s
+	 DsGb+J3DA2RyNZkX8LZfuJafrIcpGt9dL6P1NeqjWvi/eJb3LkM0lubrPSexLRxRKA
+	 Jvx28XfBKx3EA==
+Message-ID: <sashiko-outbox-264067@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7 50/65] mm/shrinker: skip global non-NUMA-aware
+ shrinkers on private nodes
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, "Yury
+ Norov" <yury.norov@gmail.com>, "Rasmus Villemoes" <linux@rasmusvillemoes.dk>, "David
+ Hildenbrand" <david@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, "Vlastimil
+ Babka" <vbabka@kernel.org>, "Mike Rapoport" <rppt@kernel.org>, "Michal
+ Hocko" <mhocko@suse.com>, "Andrew Morton" <akpm@linux-foundation.org>, "Oscar
+ Salvador" <osalvador@suse.de>, "Johannes Weiner" <hannes@cmpxchg.org>, "Suren
+ Baghdasaryan" <surenb@google.com>, "Brendan Jackman" <brendan.jackman@linux.dev>, "Zi
+ Yan" <ziy@nvidia.com>, "Harry Yoo" <harry@kernel.org>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah
+ Khan" <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Greg
+ Kroah-Hartman" <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>, "Danilo
+ Krummrich" <dakr@kernel.org>, "Johan Hovold" <johan@kernel.org>, "Joshua
+ Hahn" <joshua.hahnjy@gmail.com>, "Rakie Kim" <rakie.kim@sk.com>, "Ying
+ Huang" <ying.huang@linux.alibaba.com>, "Matthew Brost" <matthew.brost@intel.com>, "Byungchul
+ Park" <byungchul@sk.com>, "Alistair Popple" <apopple@nvidia.com>, "SJ Park" <sj@kernel.org>, "Ingo
+ Molnar" <mingo@redhat.com>, "Peter Zijlstra" <peterz@infradead.org>, "Juri
+ Lelli" <juri.lelli@redhat.com>, "Vincent Guittot" <vincent.guittot@linaro.org>, "Dietmar
+ Eggemann" <dietmar.eggemann@arm.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Ben
+ Segall" <bsegall@google.com>, "Mel Gorman" <mgorman@suse.de>, "Valentin
+ Schneider" <vschneid@redhat.com>, "K Prateek Nayak" <kprateek.nayak@amd.com>, "Kees
+ Cook" <kees@kernel.org>, "Michal Hocko" <mhocko@kernel.org>, "Qi Zheng" <qi.zheng@linux.dev>, "Shakeel
+ Butt" <shakeel.butt@linux.dev>, "Kairui Song" <kasong@tencent.com>, "Barry
+ Song" <baohua@kernel.org>, "Axel Rasmussen" <axelrasmussen@google.com>, "Yuanchu
+ Xie" <yuanchu@google.com>, "Wei Xu" <weixugc@google.com>, "Baoquan He" <baoquan.he@linux.dev>, "Baolin
+ Wang" <baolin.wang@linux.alibaba.com>, "David Rientjes" <rientjes@google.com>, "Len
+ Brown" <lenb@kernel.org>, "Pavel Machek" <pavel@kernel.org>, "Nico Pache" <nico.pache@linux.dev>, "Ryan
+ Roberts" <ryan.roberts@arm.com>, "Dev Jain" <dev.jain@arm.com>, "Lance Yang" <lance.yang@linux.dev>, "Usama
+ Arif" <usama.arif@linux.dev>, "Kiryl Shutsemau" <kas@kernel.org>, "Xu Xin" <xu.xin@linux.dev>, "Chengming
+ Zhou" <chengming.zhou@linux.dev>, "Lorenzo Stoakes" <ljs@kernel.org>, "Pedro
+ Falcato" <pfalcato@suse.de>, "Jann Horn" <jannh@google.com>, "Chris Li" <chrisl@kernel.org>, "Kemeng
+ Shi" <shikemeng@huaweicloud.com>, "Nhat Pham" <nphamcs@gmail.com>, "Youngjun
+ Park" <youngjun.park@lge.com>, =?utf-8?b?TWF0dGhldyBXaWxjb3ggKE9yYWNs?=
+ =?utf-8?b?ZSk=?= <willy@infradead.org>, "Jan Kara" <jack@suse.cz>, "Waiman
+ Long" <longman@redhat.com>, "Ridong Chen" <ridong.chen@linux.dev>, "Tejun
+ Heo" <tj@kernel.org>, =?utf-8?b?TWljaGFsIEtvdXRuw70=?= <mkoutny@suse.com>, "Dave
+ Chinner" <david@fromorbit.com>, "Roman Gushchin" <roman.gushchin@linux.dev>, "Muchun
+ Song" <muchun.song@linux.dev>, "Dan Williams" <djbw@kernel.org>, "Vishal
+ Verma" <vishal.l.verma@intel.com>, "Dave Jiang" <dave.jiang@intel.com>, "Alison
+ Schofield" <alison.schofield@intel.com>, "Shuah Khan" <shuah@kernel.org>
+Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org, damon@lists.linux.dev, nvdimm@lists.linux.dev
+In-Reply-To: <20261211-private-numa-nodes-v7-50-1be29f58c80f@gourry.net>
+References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
+ <20261211-private-numa-nodes-v7-50-1be29f58c80f@gourry.net>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-krealloc-fix-v2-1-5529228a262c@kernel.org>
-X-B4-Tracking: v=1; b=H4sIANQsHGsC/y2NzQ6CMBCEX4Xs2ZLuBip48j0MB6xbqPzUtEA0h
- He3oMdvMvPNCoG95QCXZAXPiw3WjRHolIBu67FhYR+RgSQpJETRea773mlh7FuYDE1mqJRaGoi
- Tl+cYH7pb9eMw35+sp92xN1obJuc/x9+Ce++vlogqp1ylSIU6lygywZ0xM0kpy+LaDLXtU+0Gq
- LZt+wJcHe12twAAAA==
-X-Change-ID: 20261211-krealloc-fix-f41f4f290c0f
-To: kernel-team@meta.com
-Cc: Sang-Heon Jeon <ekffu200098@gmail.com>, stable@vger.kernel.org, 
- "Harry Yoo (Meta)" <harry@kernel.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Harry Yoo <harry@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
- Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
- David Rientjes <rientjes@google.com>, 
- Roman Gushchin <roman.gushchin@linux.dev>, Michal Hocko <mhocko@suse.com>, 
- Danilo Krummrich <dakr@kernel.org>, linux-mm@kvack.org, 
- linux-kernel@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: D26D740004
-X-Stat-Signature: w48ukfub8gmttwybk6zb97u617a13m4k
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+Date: Fri, 11 Dec 2026 17:09:00 +0000
+X-Stat-Signature: 6jxono3n9mf6qh5h35x8ciesy61o38ao
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797008602-773000
-X-HE-Meta: U2FsdGVkX1+uHx3LG4V0f/Rmbc9IPl0SrY5Ml6+GmzX7ZqLP/wfmbBMp05cL6hBB6djcSgabdkkK3BoFS9S1DMBIKXAifSPklR2LHbrnroQud8t2qiuZmUG3VGapm93UJpI7rj9BSgSD25Pir0Vg0w5jJei8rcUww03+A2eSfIvoOOog5gXdWwdp44AM5nUYTP1HTAXwQ+OCtzK5/MJg89izSuNUjo/qxMyaZxoGD9aTxv+2ymwkG4UgYrA69ECc87IglxcL8O0jWqa4JvwE02rdYO3rGtjms5iq1cOkNph11PRrE7DxTDE/C6N+LKuo0keyE8Z7C+QBx67UQvPXFGtwA7zxdwwGQ49paNHIrHewQ9FKfGH08ZRnxDFWyzvLtw7WiS15gdLNwwYkanN0NErz/aO2J33v5x3y0fGlkVdXDGpfAgPP36LRqlGQadd/vWRNPqPIslhGwStI+4S8eLnnTP42Dw0t/fHUbKzPbd0Qq8HapInj8yvLhp79csDuYy7M1RjPaCk6HdltP0Y2S1RosG/4QZ1ThhXs6IyqOZWtg4BjgpF/anrdknO2gEkjVT+jjrYMMBYk3RvrudVCM0CQxb3vrRMKmzRu9TPgsHp4gkUbiWCBFnpalZCWiTSK1Ds66aDqOoo2uwYRRZLbIKdpbmp6jqw1AQ4+/7x9Wy4LOgxqiCeSnEc7uk+kF+3dfb8qIrcILhfH3hmBWVyAyuMomDsHSmhLuVrYsP4VzXePwkVsLIgS00FKAvrNF+V1Rt3qHanQ7o1YoQCCzTVXEhEELqNYMEV/a5gRWGy3h58X/zIhbmU08ptPXu4dXkczny0AZeAq1aWR0W7HzeNHJiDg0MR8srjwm4OP/dT6BnPMJotNE6Xkmbg04DSt1PRKDYaMQG4CXT00wfd2qjwhZFb3OiNkdlmRkKKT74j6IZdRrODA88gbhvrXHPhRQC2OMmh8Uq7ctIJ5DGoYezF
- hbo9muGx
- EhCBw6INhKXLCOpk7r85CiS5iEUeGpT1yjIcmLqAPBoLuevQLdODY1lgBXtdvAUcqekg6NxfXpu8/ymBtnDyis5YQta4v9Mq3PAaJ78wNsn+GmptGlVvcTuUyTiC9oRlA+VxGPfpd4GAivHWPGtN+XpseZyiOmI3Qq2Sn9PrzBFty/v4Ky53DlkNvWZsk/bDmgnPVLq764TqvRJtj4w7tmzJiCjyY0fybm1Oi/mY2nFXU4aOri8kYczFQbWu6x+lsekUO3NQpvm2XXiYT1fmIXyZp6/iBjFfas+ORyoHMquXilisyLRL2CHYkvLPY4n7Zgm6YhEanENNKxU4imF50xbzdg6kJuWFDQJdsI0zRVKudWEX9kwd1hAzp7EOcm9TgQPCLYjiMpIs8gWzHrjvH0TUXrmD4coQYZXU70ZK+FkKSA9yj3WARpDIsVablHvuFMWc2AZrHxS/9nEBRgGpwZJShPyO2H8AthdCgrqayKClHibVarnyfDFKyCfeovKM2ytAVFH8SxnTox0vXhf0vedqJXEFGTt9TnzaRR3FsMuyEElf3Rj9318cwYTg2bS2WzZ12JmpG9o8kQ5EhIQ/UlaxSPEzWDuWHkyMOTLTx35URbVjcDbkA4WdrQMNz1+wLS4dpOQADkWi+rG7C6OHLQlzU1J5Z4vzEs90FNZa8v7ZxcsiAcQXIAnb1K6LOUOKtjtQR9Qizbfyvgs4XT2Sl5C9GPlBHA8NBwesL9Je9kfIK/rhd2SVI1mah5UCCzUNpSc8svqilaYt8FVwEP0xt1xSfGt5BSBB1xLNxSXBdz/R5obSfi4M/CkVkQWXzkgcbuuMmu0p9RPmn2U5aceUTij8QZ2GoCsPbBjYc0Ng17GwAp6iQQXe61e9Z2ZCaSK+qtKMAZdiGhHPVgkU=
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspam-User:
+X-Rspamd-Queue-Id: 77284A001B
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1797008945-957330
+X-HE-Meta: U2FsdGVkX18VKnm9aMcviUiEPg1/fhbUFRM78hZ/3GygCeJJVPqsPSOOtEfd32HFskR/QqDHzkIUIJt9Bb6ovH30cE79yPrxuWyWHzsu2SSDWYWrHAUHIW5C2qy2liquunRK/eyJ5xOEti4kt+tE+LfddAN9SmqLQ8Figx7wtW51XNqzTGsElHhsrtUObOFiPxhwUOqZ+3qgfs8tm2SKHHTD5NS6i9FdvJ/m4kW3zyfCM74IWjDAvAOdh5n6rfNa0nGZmT4qFd9WmGv5XsgknV3tln+5iA0MzmWBKhcXncmuFNdIltk64BKSLV8eSH4PWp1V66S6hQcg9owfdql+ClQbVwD+wxmeHuiS0jNGekTJ9giH5O52TmkLYcR4GnncSP0lJSi/CJkVEncWC5ASiPsJ1v3BsBbdOFx7ds4E6zdBkD/0ZpJ1CNzSxbTmjDpKG20uP/l1ZHk3+5S7jCxaoiKjzMrdV+STSFt09M7QJko3lTLj+qb5dI0yEzeEhU+AES99cyzlSYPBfIyrvVn2dnYv+C9BK3tojTZaNHm15BXKhZXzrX1speM2wRlmTU9Mmy3OIjjHTPThu5kt28kpRDS07y3zHE6Wv7/ARb50j/tpYNCvYUhPXbX7JepV1U7qlj6BCjDKElaZSwK7ByAtOb8gJqEqSpxSUAs5zSf7SOs/fYSKLA7htrI2pgT3EvAhlR+wLL5ZKzyYmw0e5e/L+B+05OJTZhSfYv71a5eEb9NA19A/ZHI2n7opDmEvhxOVQNvd6LNEUfh0j3HQ147b0XR2nwiodj6IiEcS7WOgGOmiBDuTBAz/G0w9UY/dPyOL7ZWSBAL2KeX/7UpFj+Q/qFVgLk51QbB29yyTKtgogSMaU+iNPa2JTNg/LEQdrPyx0Ns7X2JoEAGnfZbL65XdRJWA56fkVpQTpMO+eABR1t1+XaJpzgNg+OIspB95k6Dfy+djag7IhJVR8X3LcQ2
+ cbnm5Z4f
+ us4hWyxqahT5tubJtnafJjuoEfAfgeBFAIPW8ZjxEW5e9IX1MDUbIFjKbb5sSDPh54GQWJTEkUXTYE3DMxGxzuJnxDC/J/9SUjWY1BCn5FX9Ep4+vzm19JKc7v6j59GuHI2M6O/3RyfXBawIcNR22ZdO53Yse1wzOUGJs3oaFkFUeZ9azf/0A+7wx4Gd2EKLc/wn7MQ2AU2zMOlOS8KrleqEVCb3znalznzSiAwzLfpn8ltTkggoCy9LBp203XwVMQS2Fx62GPyZBMo4DKi4nFAP0G2xCLg0eyVbSZJBWuqzWRY70Sgsb2TD1mwNv1MzmiWC3zGg6el+AJZOE0zK5kygJ5dwguCJPzibmuXbXmuUu0AeP6hoiCsT0QfbJtSqQdd862b4ZNZp2fPtuoGoTK/wz1K6As1lArI1Ubla1LoHx3gMtTCeL0COnCKfricaFfgrnkdJtYDdLre74ZkYjfH7FDeSv/gpClQ2t2bWZOcX9kD7bjLiMbDOwzeX0LrF4f4Bj1kTVJaXLYrVR8XwEb1imIwYUd3X0YvRfNZRZnPYFbcrJltby6YEf2MFEoBRHIgSuZsYSmhK8hnpQ6g5egJ4gQXec0AJqnDlYUgHh5cqHXcHBXujL89k+0kwNz0ETPqZa05E3XzuKUOHJib7vmdBJZie1FMvQTjfOFjxsi7bV6bfX+NOUXlAdZjWmsaQ10ErmQXTYo4jZ2h0O3KVeA+Nt35cmHI96jnU7qKFdN1W3QCq5vCvNJ0hp4pE8CuX3ErJG0oMP3P2MExUmY2oxZ/CcAdV0F8SBruLBlGgNS4R8uslCTbC8+KoJCx0pCyyH/BBjOLBwsiwxqWhFTZVg8pfXyTMve758TUl69szkxGlUnVy3LHrBc/ZXk3HKjBgjfo8X
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -103,79 +133,89 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Sang-Heon Jeon <ekffu200098@gmail.com>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] mm: shrink_slab() still runs non-NUMA XFS/Btrfs superblock
+  cache shrinkers
+- [Low] mm/shrinker: data race reading shrinker->flags before
+  shrinker_try_get()
+--
 
-If SLAB_STORE_USER is enabled, the requested size is tracked and
-kzalloc() zeroes only the requested size.
+commit a043dd042654feefe5a8440cd522ad1757c0df05
+Author: Gregory Price (Meta) <gourry@gourry.net>
 
-But if kvrealloc() falls back to kvmalloc(), it copies the bytes beyond
-the requested size up to ksize(p), which might be non-zero even if
-__GFP_ZERO is set.
+mm/shrinker: skip global non-NUMA-aware shrinkers on private nodes
 
-So copy only the requested size instead, like krealloc() already does.
+This commit skips shrinkers without SHRINKER_NUMA_AWARE during the global
+shrink_slab() walk when reclaiming on a node that is not in N_MEMORY_COMMON.
 
-Cc: stable@vger.kernel.org
-Fixes: 590b9d576cae ("mm: kvmalloc: align kvrealloc() with krealloc()")
-Reviewed-by: Harry Yoo (Meta) <harry@kernel.org>
-[ harry: use page_size() instead of ksize() for large kmalloc. ]
-Signed-off-by: Sang-Heon Jeon <ekffu200098@gmail.com>
-Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
----
-Changes in v2:
-- use page_size() instead of ksize() for large kmalloc.
-- Link to v1: https://patch.msgid.link/20261201165256.1286791-4-ekffu200098@gmail.com
+> diff --git a/mm/shrinker.c b/mm/shrinker.c
+> index 4fbdade6d2f6d..aa1377be999e0 100644
+> --- a/mm/shrinker.c
+> +++ b/mm/shrinker.c
+> @@ -633,6 +633,7 @@ static unsigned long shrink_slab_memcg(gfp_t gfp_mask=
+, int nid,
+>  unsigned long shrink_slab(gfp_t gfp_mask, int nid, struct mem_cgroup *me=
+mcg,
+>  			  int priority)
+>  {
+> +	bool common_node =3D node_state(nid, N_MEMORY_COMMON);
+>  	unsigned long ret, freed =3D 0;
+>  	struct shrinker *shrinker;
+> =20
+> @@ -675,6 +676,9 @@ unsigned long shrink_slab(gfp_t gfp_mask, int nid, st=
+ruct mem_cgroup *memcg,
+>  			.memcg =3D memcg,
+>  		};
+> =20
+> +		if (!common_node && !(shrinker->flags & SHRINKER_NUMA_AWARE))
+> +			continue;
+> +
+>  		if (!shrinker_try_get(shrinker))
+>  			continue;
 
-To: Vlastimil Babka <vbabka@kernel.org>
-To: Harry Yoo <harry@kernel.org>
-To: Sang-Heon Jeon <ekffu200098@gmail.com>
-To: Andrew Morton <akpm@linux-foundation.org>
-To: Hao Li <hao.li@linux.dev>
-To: Christoph Lameter <cl@gentwo.org>
-To: David Rientjes <rientjes@google.com>
-To: Roman Gushchin <roman.gushchin@linux.dev>
-To: Michal Hocko <mhocko@suse.com>
-To: Danilo Krummrich <dakr@kernel.org>
-Cc: kernel-team@meta.com
-Cc: linux-mm@kvack.org
-Cc: linux-kernel@vger.kernel.org
----
- mm/slub.c | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+[Severity: Medium]
+Does filtering only on SHRINKER_NUMA_AWARE still allow non-NUMA filesystem
+caches such as XFS and Btrfs to be reclaimed from a private node?
 
-diff --git a/mm/slub.c b/mm/slub.c
-index d4a5985e8356..e27a3f00a295 100644
---- a/mm/slub.c
-+++ b/mm/slub.c
-@@ -7249,10 +7249,19 @@ void *kvrealloc_node_align_noprof(const void *p, DECL_TOKEN_PARAMS(size, token),
- 		if (!n)
- 			return NULL;
- 
--		if (p) {
-+		if (!ZERO_OR_NULL_PTR(p)) {
-+			struct page *page = virt_to_page(p);
-+			struct slab *slab = virt_to_slab(p);
-+			size_t old_size;
-+
-+			if (!slab)
-+				old_size = page_size(page);
-+			else
-+				old_size = get_orig_size(slab->slab_cache, (void *)p);
-+
- 			/* We already know that `p` is not a vmalloc address. */
- 			kasan_disable_current();
--			memcpy(n, kasan_reset_tag(p), min(size, ksize(p)));
-+			memcpy(n, kasan_reset_tag(p), min(size, old_size));
- 			kasan_enable_current();
- 
- 			kfree(p);
+alloc_super() sets SHRINKER_NUMA_AWARE on every superblock shrinker.
+Although s_dentry_lru and s_inode_lru are empty on private nodes,
+super_cache_count() and super_cache_scan() also invoke
+sb->s_op->nr_cached_objects() and sb->s_op->free_cached_objects().
 
----
-base-commit: 4eee01b1742414277e0b4ff1049f2402bdddfd54
-change-id: 20261211-krealloc-fix-f41f4f290c0f
+xfs_fs_nr_cached_objects() and btrfs_nr_cached_objects() ignore sc->nid and
+report global objects on common nodes.  Private-node reclaim then evicts
+common-node XFS inodes and Btrfs extent maps, pushes the XFS AIL via
+xfs_ail_push_all(), and builds nr_deferred debt while freeing no local page=
+s.
 
-Best regards,
---  
-Cheers,
-Harry / Hyeonggon
+Checking node_state(sc->nid, N_MEMORY_COMMON) in xfs_fs_nr_cached_objects()
+and btrfs_nr_cached_objects() would avoid thrashing common-node caches while
+leaving shmem's NUMA-aware superblock shrinker active.
 
+[Severity: Low]
+Can reading shrinker->flags before shrinker_try_get() cause a data race with
+shrinker_register() and shrinker_free()?
+
+CPU0                                    CPU1
+shrinker_register()                     shrink_slab()
+  list_add_tail_rcu(&shrinker->list)      rcu_read_lock()
+                                          list_for_each_entry_rcu(...)
+  shrinker->flags |=3D SHRINKER_REGISTERED
+                                            shrinker->flags  <-- data race
+
+shrinker_free() similarly clears SHRINKER_REGISTERED after list_del_rcu()
+and before call_rcu() waits for an RCU grace period.  Because all previous
+reclaim-path reads of shrinker->flags ran after shrinker_try_get() succeede=
+d,
+they were serialized with both writers.
+
+Although SHRINKER_NUMA_AWARE is immutable and writers only toggle
+SHRINKER_REGISTERED, this unmarked load triggers KCSAN warnings.  Checking
+after shrinker_try_get() (putting the reference when skipped) or using
+READ_ONCE()/WRITE_ONCE() on shrinker->flags would avoid the race.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-private-nu=
+ma-nodes-v7-0-1be29f58c80f@gourry.net?part=3D50
 
