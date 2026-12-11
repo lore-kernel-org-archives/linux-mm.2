@@ -1,104 +1,104 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id ECE25606BB48
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 07:08:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D93DA606A6A0
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 07:08:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AvVDChcN
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VpiX6HIK
 Received: by kanga.kvack.org (Postfix)
-	id 1AF076B061F; Fri, 11 Dec 2026 02:06:12 -0500 (EST)
+	id 001C36B0620; Fri, 11 Dec 2026 02:06:13 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 160B06B0620; Fri, 11 Dec 2026 02:06:12 -0500 (EST)
+	id EF41F6B0623; Fri, 11 Dec 2026 02:06:12 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 027536B0622; Fri, 11 Dec 2026 02:06:11 -0500 (EST)
+	id D95466B0624; Fri, 11 Dec 2026 02:06:12 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id CF6D56B061F
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 02:06:11 -0500 (EST)
-Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 39A541206A4
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 07:06:11 +0000 (UTC)
-X-FDA: 85530818142.17.21AA606
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf14.hostedemail.com (Postfix) with ESMTP id 19846100012
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id A73226B0620
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 02:06:12 -0500 (EST)
+Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 27E421A072B
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 07:06:12 +0000 (UTC)
+X-FDA: 85530818184.27.8A348BD
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf01.hostedemail.com (Postfix) with ESMTP id 100584000A
 	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 07:06:09 +0000 (UTC)
-Authentication-Results: imf14.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=AvVDChcN;
-	arc=pass ("kernel.org:s=arc20260519:i=1");
-	spf=pass (imf14.hostedemail.com: domain of devnull+gourry.gourry.net@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=devnull+gourry.gourry.net@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Authentication-Results: imf01.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=VpiX6HIK;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf01.hostedemail.com: domain of devnull+gourry.gourry.net@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=devnull+gourry.gourry.net@kernel.org;
+	arc=pass ("kernel.org:s=arc20260519:i=1")
 ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1796972769;
-	b=VV394RCYuvG6lf6iPY4p4MiSOJL7iNagr21A4QA3oxN0TacyyZQV6r4hgW8W7rA+9ui2UA
-	RQGB2SZNUrrGf+MoFWRTG2E7OywlwgJLPxcddYxGN+hhXHC2xKcunmOCaxHAvHf+Yv3+Uf
-	5INGMWy0f0CIv/WOzHkKbbaTRDyHMdI=
+	t=1796972770;
+	b=FOCUSoN6OBZ37vqhI+1/x4OwKHltOqslEn8SOuFLdu887mgGU7S6wHP2DfNR5IU2LtssMY
+	AxdUQRofRaS+XFiHaqMQavoh/HDDOv0sww+ZpBb9gKbaUaDbwOIB2Q3gTMm7GuDaTig9SI
+	kpZ2ct9X8+JAU/YTuVZcLOsSfvtXFL0=
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796972769;
+	s=arc-20220608; t=1796972770;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=YjgsR2zM/+co2s9L1zuCjEyfnSFxM6bKnzKEbiiR73c=;
-	b=eU3PCeeLP49zn6b9+CIDTOutQmGy+VsuBtQRaBUl2nY3GhvAx7Xs+DZXYmXWMpq1LZPSpH
-	9b1YL4bu7GBFRaKpBC58wlo6TT7LZmCD8kjieoZo5PFEG51GsMkUPuGNgA6GMY2pDLiLLC
-	/WxMQzUCNDDYiwUhSnX1hzSPHdU+/EQ=
+	bh=RGDKEps89lqVsj/EVtbwoEcZBW8tdR2+aV3rRutAvUA=;
+	b=Pe4lfAxbGhQbIaT+hBz2ttGg9y1nMRfAbts+A0ZY+zNcKy9ro+E9lbmEpRdCqIqoXXISH5
+	so8moi7CW6y4lx0ROF6QCuNXO6+tWKEHNdszzOFmS0QfLKuVjOaMGNVtaaQG3dpjaFNbWT
+	iW75UapFFDwib8/JBU+P5ImcbXxwwmE=
 ARC-Authentication-Results: i=2;
-	imf14.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=AvVDChcN;
-	arc=pass ("kernel.org:s=arc20260519:i=1");
-	spf=pass (imf14.hostedemail.com: domain of devnull+gourry.gourry.net@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=devnull+gourry.gourry.net@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf01.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=VpiX6HIK;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf01.hostedemail.com: domain of devnull+gourry.gourry.net@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=devnull+gourry.gourry.net@kernel.org;
+	arc=pass ("kernel.org:s=arc20260519:i=1")
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 7B53045F34;
-	Fri, 11 Dec 2026 07:06:02 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 989B1620AF;
+	Fri, 11 Dec 2026 07:06:09 +0000 (UTC)
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796972762;
-	b=vFEZFbz/2Ks1AQ0cm2WPC+IrYvVDz2Yny7gcLUBk3tyAydo90aCwb2xk3XilJB9/NPF7
-	 3qP6sG1VoElrWJ1SQUomZx8CNsS71/MqyZjxifcVJLvSgn3jypva53Hsr80Y1wjhY8+UE
-	 R86zRdU2Sg4XRrhG/625Xonik5v/GaQgK9GGme5L/qqEeFhseu/EfnbkrHsYtGo5dH0J2
-	 vSl7herGAWMLTbRFq3zgVFi/1g5/kvfHS8VqRnMstHDplWisR8gPji71BjL8QFV6v3Rd+
-	 tjaFZY45BTPN6pgVObZjvs+uk522pzhQYAlLJQ4EgSUD9Z+H5b4f3YbWz3fcQaRKAfw==
+	t=1796972769;
+	b=p8Y9NGwDee8pPrPnMr/yh7ko+tIlMSy9nUHxgBTQJaAddpDBhILjwY5AVXZqMzX+r6ID
+	 HiRkpgnZ9YK9D4FQVGWHF1fR5N+DF1ZhGQjyPWabTjJH9OSShf5QvhJKzWJMnco5dC7D3
+	 QN5OfhxXjADjfA725LDG9bzVbwG6IhcR/XnVS5midCr0JQuDXR0a9TMEgAn86R8P96gxb
+	 u5CLzOChgFxkbYgcOx7EVHePA7E4V2tk11leKDfJnPQ8iEMD83rQYqX8NMWVJafYpMR51
+	 3nWQJzWJS9AHiSkIPJBIjSEp8r5LgJzkp+6TH+M2p8m77Rg0jESr8i0YVt1YfEyUDoQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796972762;
+	c=relaxed/relaxed; t=1796972769;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=YjgsR2zM/+co2s9L1zuCjEyfnSFxM6bKnzKEbiiR73c=;
-	b=yd/LVriJWBWo6xBLpYJuOoiV+9pCNyCQXUcC17ZvW5X4PryYEhPllAvvMO/YPA6c5Gp5
-	 GGif2zkmERsZum5Lovwk2XdYC/F77uJKU9r0WdFV04rnGwM746L0FuK3NPGxosyrPk9ZQ
-	 ekwsi/rC8O88Lo2dmWPSVQcJ4UTS6ad2I0bGo5eE+BZzy5FaiGRCVbd9QSUrpi91UnScB
-	 YZEiUgqIc05746M/asNqzMl5XajV9eEMZJxIcIQxtj00YIz13AVuwWan40rdBfIXSmKM9
-	 eux1xF8FZKIoPxZo2j59zFuI5agRtoJYl4G9SvGFdHQyUz/Jc1pYDfanFIqZxGd7Xsg==
+	bh=RGDKEps89lqVsj/EVtbwoEcZBW8tdR2+aV3rRutAvUA=;
+	b=NSzS35lvX4PpKVZi8kZN7N8P5zN29DbzZ/3ACh5xFJh1kzTlj0z/ZP1CfzudjsYDOAeK
+	 IDwBypkpre4+jFofaEyGyvZKgXWlkhRBANX4ucWTkdTt7sG8diNcOTFC2SD9HwiQ0QpMJ
+	 +dO1hSkFHOiZ/SU6li305afkwFsowFCC8tM/ZGsIC6MGFh8YrSaJbUl16w6WNWg3gfEV7
+	 4zQdOeECWXElS06JpWpFK3Zb618kFvDZ8dAY4H3nmGVi3ninN8LdJlPyMy94eMpDtaFMr
+	 X2V3V9sn4w3j4SKWVFxvPkgO+FietmoZ4LZlJSGq3b4uH5XuqrMfQkI9AAYEWlpRrgg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1F3A11F01D41;
-	Fri, 11 Dec 2026 07:05:57 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id A5A1A1F00AC3;
+	Fri, 11 Dec 2026 07:06:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796972762;
-	bh=YjgsR2zM/+co2s9L1zuCjEyfnSFxM6bKnzKEbiiR73c=;
+	s=k20260515; t=1796972769;
+	bh=RGDKEps89lqVsj/EVtbwoEcZBW8tdR2+aV3rRutAvUA=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=AvVDChcNLkwqeLfXtTuXolz111Cs/KZ7DkTzHdwOOwpPhh0Sn47wfnDEJXZOrfDD4
-	 t6Knn9DUV97sS5NRlKfLruRjG+BBf4BVXD01XgnpoR/zqll84VwAv8RVPS4d1nMncd
-	 BTP6L2k7qPQQwmR/utNRblUkbPb+98LD3DQemOfvitfnVarHErIcAVX7j36wtiuEhw
-	 oZEbIs4VrkS6yF8Q/ebaWL455CTXnQCmrgb9+3ZR1ry9PrcofLiQ+100lImcje7TfM
-	 SqSfnQdB0c4gLJZKnY2EcXU+ceKHSx/mDsHMV2V8jgN+93gyZN4AHqJecVNxBdCr7V
-	 LNR+jNN1h+bNA==
+	b=VpiX6HIK9oTjmRG+tfHtnx0P+m9kDw0Fab3pnmAucQGDGHdmEoGdn5FNGWW8spWlo
+	 mdjURALvqfrvwsjxC903REZN7w0jvidCKIanRYbaSLw8XMmEp6ZcbKTTVTjZJwoL/b
+	 FWx9t3xwZ5JUikt6avU+9pIuGJBMPKso6Niy6T/+ILJerCh9QoC9yp/2DmeuuF2T63
+	 6IGC85N3O9rWBWjjK0HYObDiwFI4lpZ/V6hiJ7m4V/0ZeGwJvskr4S2MvqwM6xDyaN
+	 XVVaTRKLl0cfgn/BdSzjcNfsmOCkGniQ2BrXKifA1DH3nXcR/NRbI7zbyf1A6l3E7L
+	 bByAbDOsleGDw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 100115266A;
+	by lkml.kernel.org (Postfix) with ESMTP id DF00852679;
 	Fri, 11 Dec 2026 07:05:29 +0000 (UTC)
 From: Gregory Price via B4 Relay <devnull+gourry.gourry.net@kernel.org>
-Date: Fri, 11 Dec 2026 02:05:24 -0500
-Subject: [PATCH v7 38/65] mm/page_alloc: keep private memory out of reclaim
- reserves
+Date: Fri, 11 Dec 2026 02:05:28 -0500
+Subject: [PATCH v7 42/65] mm/page_alloc: relax a private request whose node
+ becomes ineligible
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-private-numa-nodes-v7-38-1be29f58c80f@gourry.net>
+Message-Id: <20261211-private-numa-nodes-v7-42-1be29f58c80f@gourry.net>
 References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 In-Reply-To: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 To: Yury Norov <yury.norov@gmail.com>, 
@@ -159,11 +159,11 @@ Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org,
  cgroups@vger.kernel.org, nvdimm@lists.linux.dev, 
  linux-kselftest@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972717; l=2669;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972717; l=6823;
  i=gourry@gourry.net; s=20261120; h=from:subject:message-id;
- bh=Qvx67GKMK7/KaW2BN5pjqhObixpmQTgziuGKlR48vHA=;
- b=JI5ytXgXWIQFpz55mJbC9dN0kh/GFNM8SH5MfhRrq9rB8EO9i8/lvMQHeYuhgyun/wmSq4nno
- 9B5ejlwmcReDs4hTSQsCAUskD0dY/lL+3F1RLlaG+mD9aU28/+YHN4O
+ bh=SzOmIOHPk9xTopbQAUiM+PknkBXwPDmzcM4M8YBggqY=;
+ b=JQVEolZNY8oF3JvfzdZUA0+elplW81FYdCDq7l9NWeMGKkKZ7hDxelMXCHGDzqCImRcMStM/i
+ rzvYhM/i3LTCa1m9c3RS2QzBNP9hK/ZoRg8d/QWV9bUaQ5ZcO77A8l3
 X-Developer-Key: i=gourry@gourry.net; a=ed25519;
  pk=BZWDlx4htkR5KcvGjGtSDfx1tM0E5dlyBR43FEhjWVc=
 X-Endpoint-Received: by B4 Relay for gourry@gourry.net/20261120 with
@@ -171,18 +171,18 @@ X-Endpoint-Received: by B4 Relay for gourry@gourry.net/20261120 with
 X-Original-From: "Gregory Price (Meta)" <gourry@gourry.net>
 Reply-To: gourry@gourry.net
 Content-Transfer-Encoding: 7bit
-X-Rspam-User:
-X-Rspamd-Queue-Id: 19846100012
-X-Rspamd-Server: rspam03
-X-Stat-Signature: ihj186gc3xs7ejqcjcafda6cfuag4a71
+X-Stat-Signature: nh6b7zmaxqciujgp5pmhu9nhd8x9hsq4
 X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796972769-275786
-X-HE-Meta: U2FsdGVkX1+etkXdIqkEaPpu8mxw06rhuuhWzKYzmkVaJX3bozStVfwYlOfc02w4eo/W6QY0LwW4FJ/S0ad7ImmKdJ9eRoKSgaVIin4/fCCc8RMb1tohRh/wqLDfP8UNbWcIwPiRJjgrntZUq2vv1sgNDa03ARo+ixbY3Z3/sHhOrCGOiBfrf0au2RjPSBTv7+dmaRG1P+BqjHlmssSxIXkdHfjoRmU+RnpYQFie6RRZ8TcdCNlQOTJFDj5/KvwLZU4nJ7sdh7xQ8obuL4+xwjleGS2UHLelBtLi7IxzoWOUpg02EIR4kqxIPvLNIbLM53MFZ6uCMLLOywIj0n/fGZBcVpsaMC+a/3MegIlAm01Wro7q2in/+PguzMSGs4VTebffr2NHB6+HNJnSLPpI8uZ6Qvhi974CEUvB54jLgR8l75rr8GIsqE0ZlnL0QE55i/N0nIQ/ZavYxoQTrY8zuhlglusZfUXmND1i8sH4//Cx8BD1NeGbDCmYyJ4TwXSHBFkMKtuEPgsM06HrbErvykreyw8bCxsyaqOni/QY3Atbo3lLQDZRobGD74jEi7uhYTMWIFG//H+V+xR8CNKIH4s5iaS+7sbq9RpiopQwElu4kl6Di4J/6v9F/2XXdyo1GdcqE5ARyICqa/N5LsVggB1DNYuQdHRfb0otE0oxTPgeK7XHUFVDfxv6qG6y+LLHsTfbQjgxUL0KN85ZRogKYC/3RQpHZegmlbcEUMiTKxgFssEnsj7Lsok7PeCBFF/zZOGTi90KwvWU4zdgV7SFoHnn5UwvU6oklzEqY4LPekAkg5lvGF68PpdeqKaJesWwVPuhaEZMxlrWGBORD1u2P12KoJ/An1DUdxzdN8eVL+F8Cfs0lk+RWOGGuVgHJjtMtMfF6F7zP/ByGEa3U3KvIO3wgLShpTCNC8u1mQ9VZvg9tKf1YPGy6FjFDd+GUO2wYlJkiAIY35s5KU+28te
- vVg185+W
- WdcpzhHllcFHKch29cX4Zp3R8kgqAify/TIYr7Jxjq+0zC0fWydf2iJpn687LbuDrLMcKkLs7jK4wQenMPtIrM48d2RA5+adcBjdx+yE3oTyHJpmw8xzMwoKlLupx7Eh1YaGUjNI5aejsypwj6sLaYLVT26gZ4UqPLLLCxzOTLjoP8xipYnZ7DeN5NRjyLCjRe4mMW3fJMLY5c5kA4SLCq1y8SQXf21HE4QhKjJtXxSKGMe/s5jnL2m7DelanWtp9e4LmZ7+ASctbWLd+fmMeRk4TW/2lTbUmKrxA3x2CDoZPH5fkdKAOrCJZIS915Hds7WLhBe3dCmPv8sPRKmVelakx4PXSvNByJ/piBEk0cy6ruNnQ6K9sHhYuhCHg3gKhwzpCLJQWcRUaOjLNdvoCrBjcylZ6dVNdt//j6udLyG2X3Bh0fhj/2Z2L32qjjbt8NkZzpTmf4JUvMlufCk4J/g1q6cn4I04XZz573dJ6vxj4PP4n34hzu3f6CpSLpdrQ8o0ep6fL32ROBy79AigEYnSzbJNBJmAOPFGDwqDwNqu0VGdgforWKP1vFvjFzHMwKK4yZeV6ia7FfPUihZiG9t49tAAdOt3xMJgZTSj32YB/c+2aa+cz2Skplhqi9aPts8iESoGvl6WcI5ZhXpmQKnlGOnoshlzV60+EqMZAPPmsDOxcO4M/cYGJPs9MGKTMYycqBaG6VxDHKU4wjWQ1PB2ZDNq+vMcPLOkwqJdKxP5lxcBLVMDG0P8CFvzb49tHc8OGdVa0yKsbm05iZruBEa6FyGxBn9CttS5Q2qcBIhpXEUGPi/gaVpOzp8vidKq7exEM
+X-Rspam-User:
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 100584000A
+X-HE-Tag: 1796972769-97882
+X-HE-Meta: U2FsdGVkX1/+MUgwbFU8NK+TSDvqUEE5KAdUYWV1OsPtFHVrcOjiXUD4IOe0WgyS9wojz6MYz4gwX1xkmpQCMWOfPPnIocAXnWLI8baBmAHeX3nCFavuJjg5P3FoVHrLCIedj2AI8ZRsCK7keasUSlBJIULaUO/pwG3MwrNfZh+yYhRZS+QJTmbq3vZd0sKDmW/EZhP5XSWVD0pH+UDrMJ/cpfj6lFgbuiGYjHKKp2lIQZv9JSWDwGMN+MTDK3qppQwugymDRG0UdykYzfaahVUS4JQWQXHUQVGFfUH9vwz9qQ3q15c41/q60iAXsI47MdOyZCPq4cS6VVbgqjAWyKkRSPMDN/qSEv05rFdcX5o+1Ir7FtwPRVvVrhmhf7PuzcHJzPWLz8y2LOp8DLrmQrwuvw66avruz6VDyX59gvxP7oe7s2BQY8403Ka+j99TKId2pmsK3OS+hsgWA5DEYmlTOLSk753ECrBPfGUw8EnkEoc3e4EghzYBr3waHf5GipaNnOcxwGqJmMo402tnpG4x1BcFU5FuaAwRw+zqqErZO1zu0Zo1UatNCZ+5GnGDpugYGX5uObzHKYzF4HgvZ2bWQvZrRUP3YhI7Lm+qdutcyR56zMW2pF9U+uyVysi0zDqyEFVnUF1k9C1A3iLRrHj5QD7lbmQ+ACkXB3VI6eVK/pB/lOuKlzeTw4MISjPtT/zgiRzluEGdY8I6PDeKRrfnsG9UysF8H9B265X5FewXecnMBRCehYDf6H/yLXhczdGwPawHj4szHeTLM2XAKmhoq8KaUZd/OaEceVzp3Vn3jWT3qe7rfgi87X5QiJrowP1YQnjZ83aMbLnWlrGxpPLmpA7NvCncdUIK9tUeADtNu5jloFklJTSXiTPIhML3eMA2okh8UVY/uIFn2YnagiIF0fcF0DDA5tZrga02ptavI4thWb5Hn58C9tGKOiYK8LD1y60n763/3vwj4mL
+ rAVFcgPz
+ HQnSke4j1DctdF6XS4voFX/OeSVzoOeA/ljEaI4TlZ/7PuJweuUk0Fye2yPcuyz0ufDSHCJZN5ImIHgTqpKBS0oNWWYRYOIdI2UyYvXKjYuOI1P7a4+jDZWUXGzVkXafzo9zOx7VOQxFZcLLLUKbJ9VjBMfbdPnaAhjAt4OmdYRiAP6hfdi4NnFm7bm/0DC0McN4P4Vx8AYZlGdClWuMBwSmmk5YrLjO7xYxmOF1NL+OIaA9KaCAJ/W+WE+/khG0V35INRaQul0qEKQtCQSZPalfazmRRJrvsANFliDw683yrmJPtjLnwKd1iv437QV0Mn5LzEms5LJyY9SU+ZC7WCKNebpKLAEjehfcSArMy222qDopv6TysjJdmw0UyYTsF+OO9VW9oIxeNPuErhhOfRJkZqjYCykadOWXq/iSTZxNhLliAwpqFiXRcW8L8X46Uq0qYCkPOHFSznt0r2lCj5yUI61JeC5CCUk5GDHE1GjMrFZ3DnkdchmoU2IFfiqID3HfXXXob0iNQODNUURpZUUSjOlTthmPd7E3BJ+8WwhBOkHVVIPeYJAB4+DFf6dSU11Iqby9f7QsayFfdO78oHbDtRq9D1W3li0rOuUxTRlsMZkie81Pf7ppihhRZKtjfjvIu8/u26CBe4iaWLCkXNAZZNjfzWc4IbEV92FIgM7jDShf8jBxHn8iwRyH66B56CPaVvq0jvZ4qMiMz5bblAsPqVek8kjJszwRnjVVw0co6R9ghrt530xtjaLcxo8a6ckaBlZMBijh8QgLXzEJuy7atW96Bhi3iMMK5Rvj9zvHZlqDvVyVkv4RvHom+D6k0GvfcVQnn+20aRyh1kpe4ZxR1AuQSjYe6dSvfEe8kGPA8DRA=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -193,80 +193,184 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: "Gregory Price (Meta)" <gourry@gourry.net>
 
-Private memory cannot serve general system allocations, so it should not
-contribute to reserves.
+A private request allocates only from its node's private zonelist.
 
-Exclude private capacity from the lowmem denominator and the global
-reserve total, so the pages_min budget and the system reserve stay on
-common memory. A private node still records its own reserve, which
-its per-node dirty limit subtracts.
+When a cpuset revokes the node or hotplug removes it, dropping the
+nodemask alone leaves the request on an unusable zonelist.
 
-Zero private zones' watermarks. No kswapd runs for a private node to
-restore them, and the pages below the minimum would be unreachable.
-With no high watermark, a migratetype fallback never boosts them
-either.
+Split the slowpath's cpuset retry check into a condition check and
+the actual relaxation.
+
+alloc_constraints_unreachable() keeps the existing cpuset intersection
+test for an ordinary nodemask.
+
+check_retry_cpuset_zonelist() then checks the cpuset and zonelist
+cookies from the start of the slowpath attempt, and retries with the
+constraints unchanged if either changed.
 
 Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
 ---
- mm/page_alloc.c | 23 ++++++++++++++++++++---
- 1 file changed, 20 insertions(+), 3 deletions(-)
+ mm/page_alloc.c | 73 +++++++++++++++++++++++++++++++++++++++++++++------------
+ mm/page_alloc.h |  7 +++---
+ 2 files changed, 62 insertions(+), 18 deletions(-)
 
 diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index a94a619a237e..b7ab5bb7591d 100644
+index bc19caaa0852..49fef3a6acfe 100644
 --- a/mm/page_alloc.c
 +++ b/mm/page_alloc.c
-@@ -6610,6 +6610,8 @@ static void calculate_totalreserve_pages(void)
- 	enum zone_type i, j;
+@@ -4740,9 +4740,20 @@ should_reclaim_retry(gfp_t gfp_mask, unsigned order,
+ 	return ret;
+ }
  
- 	for_each_online_pgdat(pgdat) {
-+		/* Only common memory holds the system reserve. */
-+		bool common = node_state(pgdat->node_id, N_MEMORY_COMMON);
- 
- 		pgdat->totalreserve_pages = 0;
- 
-@@ -6640,7 +6642,8 @@ static void calculate_totalreserve_pages(void)
- 
- 			pgdat->totalreserve_pages += max;
- 
--			reserve_pages += max;
-+			if (common)
-+				reserve_pages += max;
- 		}
- 	}
- 	totalreserve_pages = reserve_pages;
-@@ -6705,9 +6708,13 @@ static void __setup_per_zone_wmarks(void)
- 	struct zone *zone;
- 	unsigned long flags;
- 
--	/* Calculate total number of !ZONE_HIGHMEM and !ZONE_MOVABLE pages */
+-static inline bool
+-check_retry_cpuset(int cpuset_mems_cookie, struct alloc_context *ac)
++/*
++ * Whether the slowpath must drop its placement constraints to make progress.
++ * A private request is unreachable once no node in its zonelist is in its
++ * nodemask and allowed by the cpuset.
++ */
++static bool alloc_constraints_unreachable(gfp_t gfp,
++					  const struct alloc_context *ac)
+ {
++	bool private_zlist;
++	struct zoneref *z;
++	struct zone *zone;
++
++	private_zlist = ac->alloc_flags & ALLOC_ZONELIST_PRIVATE;
++
+ 	/*
+ 	 * It's possible that cpuset's mems_allowed and the nodemask from
+ 	 * mempolicy don't intersect. This should be normally dealt with by
+@@ -4754,23 +4765,54 @@ check_retry_cpuset(int cpuset_mems_cookie, struct alloc_context *ac)
+ 	 * when it does not intersect with the cpuset restrictions) or the
+ 	 * caller can deal with a violated nodemask.
+ 	 */
+-	if (cpusets_enabled() && ac->nodemask &&
+-			!cpuset_nodemask_valid_mems_allowed(ac->nodemask)) {
+-		ac->nodemask = NULL;
+-		return true;
++	if (!private_zlist)
++		return cpusets_enabled() && ac->nodemask &&
++		       !cpuset_nodemask_valid_mems_allowed(ac->nodemask);
++
++	/* A strict local private request keeps its allocation domain. */
++	if (gfp & __GFP_THISNODE)
++		return false;
++
 +	/*
-+	 * Calculate total number of !ZONE_HIGHMEM and !ZONE_MOVABLE pages.
-+	 * Distribute the global pages_min budget only over common memory.
++	 * Any zone type counts: neither a GFP zone restriction nor an
++	 * exhausted node makes a reachable node ineligible.
 +	 */
- 	for_each_zone(zone) {
--		if (!is_highmem(zone) && zone_idx(zone) != ZONE_MOVABLE)
-+		if (!is_highmem(zone) && zone_idx(zone) != ZONE_MOVABLE &&
-+		    !node_state(zone_to_nid(zone), N_MEMORY_PRIVATE))
- 			lowmem_pages += zone_managed_pages(zone);
++	for_each_zone_zonelist_nodemask(zone, z, ac->zonelist, MAX_NR_ZONES - 1,
++					ac->nodemask) {
++		if (!cpusets_enabled() ||
++		    node_isset(zone_to_nid(zone), cpuset_current_mems_allowed))
++			return false;
  	}
++	return true;
++}
++
++static bool check_retry_cpuset_zonelist(gfp_t gfp, struct alloc_context *ac,
++					unsigned int cpuset_mems_cookie,
++					unsigned int zonelist_iter_cookie)
++{
++	bool unreachable = alloc_constraints_unreachable(gfp, ac);
  
-@@ -6715,6 +6722,16 @@ static void __setup_per_zone_wmarks(void)
- 		u64 tmp;
+ 	/*
+ 	 * When updating a task's mems_allowed or mempolicy nodemask, it is
+ 	 * possible to race with parallel threads in such a way that our
+ 	 * allocation can fail while the mask is being updated. If we are about
+ 	 * to fail, check if the cpuset changed during allocation and if so,
+-	 * retry.
++	 * retry. A zonelist rebuild is handled the same way. Use the cookies
++	 * from the start of the attempt, so that a change racing with the
++	 * reachability check above also retries with the constraints intact.
+ 	 */
+-	if (read_mems_allowed_retry(cpuset_mems_cookie))
++	if (read_mems_allowed_retry(cpuset_mems_cookie) ||
++	    check_retry_zonelist(zonelist_iter_cookie))
+ 		return true;
++	if (!unreachable)
++		return false;
  
- 		spin_lock_irqsave(&zone->lock, flags);
-+		/* No kswapd runs for a private node to restore watermarks. */
-+		if (node_state(zone_to_nid(zone), N_MEMORY_PRIVATE)) {
-+			zone->_watermark[WMARK_MIN] = 0;
-+			zone->_watermark[WMARK_LOW] = 0;
-+			zone->_watermark[WMARK_HIGH] = 0;
-+			zone->_watermark[WMARK_PROMO] = 0;
-+			zone->watermark_boost = 0;
-+			spin_unlock_irqrestore(&zone->lock, flags);
-+			continue;
-+		}
- 		tmp = (u64)pages_min * zone_managed_pages(zone);
- 		tmp = div64_ul(tmp, lowmem_pages);
- 		if (is_highmem(zone) || zone_idx(zone) == ZONE_MOVABLE) {
+-	return false;
++	ac->nodemask = NULL;
++	if (ac->alloc_flags & ALLOC_ZONELIST_PRIVATE) {
++		ac->alloc_flags &= ~ALLOC_ZONELIST_PRIVATE;
++		ac->zonelist = node_zonelist(ac->preferred_nid, gfp);
++	}
++	return true;
+ }
+ 
+ static void check_alloc_stall_warn(gfp_t gfp_mask, const nodemask_t *nodemask,
+@@ -5051,8 +5093,8 @@ __alloc_pages_slowpath(gfp_t gfp_mask, unsigned int order,
+ 	 * infinite retries. No "goto retry;" can be placed above this check
+ 	 * unless it can execute just once.
+ 	 */
+-	if (check_retry_cpuset(cpuset_mems_cookie, ac) ||
+-	    check_retry_zonelist(zonelist_iter_cookie))
++	if (check_retry_cpuset_zonelist(gfp_mask, ac, cpuset_mems_cookie,
++					zonelist_iter_cookie))
+ 		goto restart;
+ 
+ 	if (should_reclaim_retry(gfp_mask, order, ac, alloc_flags,
+@@ -5086,8 +5128,8 @@ __alloc_pages_slowpath(gfp_t gfp_mask, unsigned int order,
+ 	 * Deal with possible cpuset update races or zonelist updates to avoid
+ 	 * a unnecessary OOM kill.
+ 	 */
+-	if (check_retry_cpuset(cpuset_mems_cookie, ac) ||
+-	    check_retry_zonelist(zonelist_iter_cookie))
++	if (check_retry_cpuset_zonelist(gfp_mask, ac, cpuset_mems_cookie,
++					zonelist_iter_cookie))
+ 		goto restart;
+ 
+ 	/* Reclaim has failed us, start killing things */
+@@ -5112,8 +5154,8 @@ __alloc_pages_slowpath(gfp_t gfp_mask, unsigned int order,
+ 	 * Deal with possible cpuset update races or zonelist updates to avoid
+ 	 * a unnecessary OOM kill.
+ 	 */
+-	if (check_retry_cpuset(cpuset_mems_cookie, ac) ||
+-	    check_retry_zonelist(zonelist_iter_cookie))
++	if (check_retry_cpuset_zonelist(gfp_mask, ac, cpuset_mems_cookie,
++					zonelist_iter_cookie))
+ 		goto restart;
+ 
+ 	/*
+@@ -5164,6 +5206,7 @@ static inline bool prepare_alloc_pages(gfp_t gfp_mask, unsigned int order,
+ 		unsigned int *alloc_flags)
+ {
+ 	ac->highest_zoneidx = gfp_zone(gfp_mask);
++	ac->preferred_nid = preferred_nid;
+ 	ac->zonelist = select_zonelist(preferred_nid, gfp_mask, *alloc_flags);
+ 	ac->nodemask = nodemask;
+ 	ac->migratetype = gfp_migratetype(gfp_mask);
+diff --git a/mm/page_alloc.h b/mm/page_alloc.h
+index c0a0e6abe4cd..3dd73ce641b5 100644
+--- a/mm/page_alloc.h
++++ b/mm/page_alloc.h
+@@ -73,11 +73,11 @@
+  * between functions involved in allocations, including the alloc_pages*
+  * family of functions.
+  *
+- * nodemask, migratetype and highest_zoneidx are initialized only once in
++ * migratetype, preferred_nid and highest_zoneidx are initialized only once in
+  * __alloc_pages() and then never change.
+  *
+- * zonelist, preferred_zone and highest_zoneidx are set first in
+- * __alloc_pages() for the fast path, and might be later changed
++ * zonelist, nodemask, preferred_zone, highest_zoneidx and alloc_flags are set
++ * first in __alloc_pages() for the fast path, and might be later changed
+  * in __alloc_pages_slowpath(). All other functions pass the whole structure
+  * by a const pointer.
+  */
+@@ -85,6 +85,7 @@ struct alloc_context {
+ 	struct zonelist *zonelist;
+ 	const nodemask_t *nodemask;
+ 	struct zoneref *preferred_zoneref;
++	int preferred_nid;
+ 	int migratetype;
+ 
+ 	/*
 
 -- 
 2.56.1
