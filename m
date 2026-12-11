@@ -1,94 +1,94 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id DC6A9606A31A
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 19:05:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DF3AC606A31A
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 19:05:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=iwED7YK7
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FDaaeKfF
 Received: by kanga.kvack.org (Postfix)
-	id 449856B05BF; Fri, 11 Dec 2026 14:05:06 -0500 (EST)
+	id B75C86B05C0; Fri, 11 Dec 2026 14:05:07 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 410666B05C0; Fri, 11 Dec 2026 14:05:06 -0500 (EST)
+	id B4D1B6B05C1; Fri, 11 Dec 2026 14:05:07 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 2E86D6B05C1; Fri, 11 Dec 2026 14:05:06 -0500 (EST)
+	id A640A6B05C2; Fri, 11 Dec 2026 14:05:07 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id EAEE76B05BF
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 14:05:05 -0500 (EST)
-Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 7A4BF140ADA
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 19:05:05 +0000 (UTC)
-X-FDA: 85532629770.15.35F162A
-Received: from mail-ej1-f69.google.com (mail-ej1-f69.google.com [209.85.218.69])
-	by imf29.hostedemail.com (Postfix) with ESMTP id ACE3D120011
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 19:05:03 +0000 (UTC)
-Authentication-Results: imf29.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=iwED7YK7;
-	spf=pass (imf29.hostedemail.com: domain of 3XkkcawUKCMEw0vzpnvvnsl.jvtspu14-ttr2hjr.vyn@flex--ptosi.bounces.google.com designates 209.85.218.69 as permitted sender) smtp.mailfrom=3XkkcawUKCMEw0vzpnvvnsl.jvtspu14-ttr2hjr.vyn@flex--ptosi.bounces.google.com;
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 7E7546B05C0
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 14:05:07 -0500 (EST)
+Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id B48FC40B73
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 19:05:06 +0000 (UTC)
+X-FDA: 85532629812.10.9010DC8
+Received: from mail-ej1-f72.google.com (mail-ej1-f72.google.com [209.85.218.72])
+	by imf09.hostedemail.com (Postfix) with ESMTP id CE63A140015
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 19:05:04 +0000 (UTC)
+Authentication-Results: imf09.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=FDaaeKfF;
+	spf=pass (imf09.hostedemail.com: domain of 3X0kcawUKCMIx1w0qowwotm.kwutqv25-uus3iks.wzo@flex--ptosi.bounces.google.com designates 209.85.218.72 as permitted sender) smtp.mailfrom=3X0kcawUKCMIx1w0qowwotm.kwutqv25-uus3iks.wzo@flex--ptosi.bounces.google.com;
 	dmarc=pass (policy=reject) header.from=google.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797015903;
-	b=RFdVI4+cwpFeHwchoOCRz1lECi1+0eaGgTNbhsGsLurJQkQXkYseS/h8jnmTUt3Eb7vxvF
-	tcBYRxo+OWoXFTn0FIL7YJPXPkUmHaEsZAmFVHh/FI5re0y+TFw/ML4ZQ8JKXsdRtwPgoG
-	OZpm4TpGruwzNifuqRLSraVK+CHyBcA=
+	t=1797015904;
+	b=yT5H+b8aSbDlsSHXuWTlQUjBCz2Nqg0DRGZ+AqpND72WxHyvSwxIFo+zGtLTwKLDNkEfeu
+	v187X6EEp5QrW8AXRq4EsmmtTJ15UXFH3kZejWnMKPJK8yRHkggwYNna3L/8oIW+CfyCwV
+	WGKQmrL6QeA7oENID2Anx1GRfRykats=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797015903;
+	s=arc-20220608; t=1797015904;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=uKYUV8av6lb9JbObySzQ7tPEhJvrg/Xo/wO1XLjcWB0=;
-	b=exuYx1qvCnUq6YwURliEnkWTZ55YvDjCJ0pEPhi0yBF1SPh11C3tLlMfqql8aJ4+6vFE2B
-	85imvg6cty82Jn2hmIWcfqxUTzbkMD1hF0aFzQerfaKFlI6kwt5245Ll64aEaBDbWpq3Cx
-	XlUIUuFPxR+4Zvq1h6GHjvjlKdvSsDE=
+	bh=zGI2kwXnb046oVemrq6HVPuzuMOVYnub9LoCu1MCF3s=;
+	b=6uaDKcCy3Lx4Ffgk9hUK3q2nsmnPIRLlDaxJTiRTq0sc40c9ytPJHGcL79sMFpazeQD9lz
+	eFpSi2de92jLAbwLXl5izdmnxKaOM4eR39r+TlodD4naMMDnmUJoPPaHBbtFvJ+6uvgoZd
+	gzZ/OG+I6CSnNadzzoDknVQCs66pMjg=
 ARC-Authentication-Results: i=1;
-	imf29.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=iwED7YK7;
-	spf=pass (imf29.hostedemail.com: domain of 3XkkcawUKCMEw0vzpnvvnsl.jvtspu14-ttr2hjr.vyn@flex--ptosi.bounces.google.com designates 209.85.218.69 as permitted sender) smtp.mailfrom=3XkkcawUKCMEw0vzpnvvnsl.jvtspu14-ttr2hjr.vyn@flex--ptosi.bounces.google.com;
+	imf09.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=FDaaeKfF;
+	spf=pass (imf09.hostedemail.com: domain of 3X0kcawUKCMIx1w0qowwotm.kwutqv25-uus3iks.wzo@flex--ptosi.bounces.google.com designates 209.85.218.72 as permitted sender) smtp.mailfrom=3X0kcawUKCMIx1w0qowwotm.kwutqv25-uus3iks.wzo@flex--ptosi.bounces.google.com;
 	dmarc=pass (policy=reject) header.from=google.com
-Received: by mail-ej1-f69.google.com with SMTP id a640c23a62f3a-c5276e8e301so69193666b.3
-        for <linux-mm@kvack.org>; Fri, 11 Dec 2026 11:05:03 -0800 (PST)
+Received: by mail-ej1-f72.google.com with SMTP id a640c23a62f3a-c514c051a65so142854566b.2
+        for <linux-mm@kvack.org>; Fri, 11 Dec 2026 11:05:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797015902; x=1797620702; darn=kvack.org;
+        d=google.com; s=20260707; t=1797015903; x=1797620703; darn=kvack.org;
         h=content-transfer-encoding:content-type:cc:to:from:subject
          :message-id:references:mime-version:in-reply-to:date:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=uKYUV8av6lb9JbObySzQ7tPEhJvrg/Xo/wO1XLjcWB0=;
-        b=iwED7YK79BzggLGHc9KeuNGOjHgKzhWJHU+JGQL5Mms7BzLSpimwYeMgvbD31b6zqi
-         4VATwGwrF4ReKrOLD+x8BG3m/JhJGDdYV5SRfJasjck0fzFNHb9PhxoIVD1REXedh5BN
-         3sg4Fl5rq/D+JBuUoUrM16+WdgeBJmAt5VV2lZv/0G0sTKjR0IhekM5CWAV8JTRaUGHz
-         vLh7tfnDdLHvLCDZKOxFgd5/+Z4+Vz18zGmqzCIRBOx0Jq7u2jLXZdumTtXfB4ac9Kmi
-         F4I5WYukcAkad1R2Q1vOq/tCyNGwsfl7eKhyERPRAhiSHT7f3NXlAIRdlHkNOGWHNeTG
-         Rn1A==
+        bh=zGI2kwXnb046oVemrq6HVPuzuMOVYnub9LoCu1MCF3s=;
+        b=FDaaeKfFxPOvB64Qw6VP9GI+ZL/5G3uFjRN6k/zth7ZyrjCSkbIOtcU39pvsP2JkUx
+         9x3Wy4HaUkoyhOz2mTt45s1FMDVuw2tGpqLM9ISl6dTdxFsP2x4bGXpNXVTxxyG+Aw+E
+         RaPBA6UIgDDvARE6BTkwLu6aC8tVUK8J4UXsp+GqFjU+8xHP6Pg4bsfegFm1Ji80xj25
+         03nsR0NDJhbKWeVoW8jtotjKEb9c5oKEYkdgLFZbV7GqPKTuHrUcKFmvUPZaeceS/YV0
+         8fNuY1SKVlMtWZqUIT3m17aLahv/mBH5OyRt+I9b7iw/nhxoNfdjOTAHHMF8z73cknzG
+         iRrg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797015902; x=1797620702;
+        d=1e100.net; s=20260707; t=1797015903; x=1797620703;
         h=content-transfer-encoding:content-type:cc:to:from:subject
          :message-id:references:mime-version:in-reply-to:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=uKYUV8av6lb9JbObySzQ7tPEhJvrg/Xo/wO1XLjcWB0=;
-        b=BpMmvZcvA0tBo28pChKzptwW6Je6Ys2jA5q6ShP2s4XV65wcZHPxJ5Z+i4HMsCc4mm
-         klLwUhcgWL7pXRfwFEhSt5ZjvO7+hrrV8DFD7Yn3ouBL0KAf1ox0DNXiAGt7ysLec+CH
-         ljPKinohZoEMVh7L86DPZ/+h8Iqt9EKjK7HLVoz8vyW9iw2TW6RsySqyFHybnKUbSj2a
-         ++69Bag+uL1cJa5K0BGGHN34AwaQBkHUbznNswxTEs1njNDBtjLhUiApV14w4l2Zvtpr
-         D/uDFAZnYibtEqJpiBeo8ousFUurhWaqvdfDv+BVH8FWhX02XZBLDAKdIBwxYLJyU6EP
-         VKFQ==
-X-Forwarded-Encrypted: i=1; AL+hErG+yvjvt7xAJYfV59PJ+BUWSXYmTY+Ikrzt17Jio/4y/sNPgOK1DS6MvXZhKXYB4IN0QxkQutboYQ==@kvack.org
-X-Gm-Message-State: APuU4Z9pwpPfT7w8SRkOGDn1bR2RbuQOeGOsuPTTnIQjrYl0X7bt5bAl
-	heEpkowYWrPtiG5b6PBGeJ5pbc5hUAF6eb/YDr9K9RjLoPVp0qJROfZg8oNtbn5R0WOLozOyjJn
-	jOw==
-X-Received: from ejej12.prod.google.com ([2002:a17:906:2a0c:b0:c55:7df8:cb24])
- (user=ptosi job=prod-delivery.src-stubby-dispatcher) by 2002:a17:907:9490:b0:c55:90dd:4ab2
- with SMTP id a640c23a62f3a-c55d0cc2dcamr294716766b.3.1797015902171; Fri, 11
- Dec 2026 11:05:02 -0800 (PST)
-Date: Fri, 11 Dec 2026 20:04:55 +0100
+        bh=zGI2kwXnb046oVemrq6HVPuzuMOVYnub9LoCu1MCF3s=;
+        b=ZHkGuRhp5xtwFHHiEIizR6+61Ezmt/cmVlVJ6W7dftVdqblzSy+ahAEGZGsiCjZLFl
+         7v+5kjT4t6kvYfMJVzmRhwGvkh013Z/m86Kaw+N5zc1B808z1DM9KCCtfoFACKwPnRj0
+         8YOOhe4rA37QTM8L5UjG/yeDEVhUIyQuWXXOPO2eq8QmbFY1Z25P4QDv84PmOSw4pbb/
+         AzvSDoMX13devbVuBTMtVr1KOCX0P6KHLjm0nUIr5vlomexH6HEWMiZ8KSmAVcWbIjJz
+         j4q+hCEagjA9pAbSzXfOBMRVKDuEKVoLvwTM43n15+HpOiDQtDRsmdcWz0mCvYrDRWVN
+         NJTg==
+X-Forwarded-Encrypted: i=1; AL+hErE7HNXWUq80YbcBGV26fYdrPl6sTQK0ebXeS7xYfPRIm0O9MXXQLYiXFUqmr953XcOca99J2dUkWA==@kvack.org
+X-Gm-Message-State: APuU4Z+ydCwbV6t0uu0lA0muHLY/JqCU9cUUtw7uoYZGAmRcMqrO6qIq
+	pu6RsAcOhTJwHXZPnVsC5DfvNILa4n6KA+pveoDcuIbvUVIYisCLw4mjTkVrxKUgKm5mK5ntR8d
+	imA==
+X-Received: from ejrp18.prod.google.com ([2002:a17:906:6a92:b0:c51:9af7:3169])
+ (user=ptosi job=prod-delivery.src-stubby-dispatcher) by 2002:a17:907:1b21:b0:c55:6e5d:5972
+ with SMTP id a640c23a62f3a-c55d154ce00mr236271366b.44.1797015903156; Fri, 11
+ Dec 2026 11:05:03 -0800 (PST)
+Date: Fri, 11 Dec 2026 20:04:56 +0100
 In-Reply-To: <20261211-kasan-fix-unpoison-vmalloc-v1-0-ed7a0adbd1cd@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261211-kasan-fix-unpoison-vmalloc-v1-0-ed7a0adbd1cd@google.com>
 X-Mailer: b4 0.14.3
-Message-ID: <20261211-kasan-fix-unpoison-vmalloc-v1-3-ed7a0adbd1cd@google.com>
-Subject: [PATCH 3/5] mm/vmalloc: fix reliance on KASAN when kasan.vmalloc=off
+Message-ID: <20261211-kasan-fix-unpoison-vmalloc-v1-4-ed7a0adbd1cd@google.com>
+Subject: [PATCH 4/5] kasan: reflect KASAN in kasan_vmalloc_enabled()
 From: "=?utf-8?q?Pierre-Cl=C3=A9ment_Tosi?=" <ptosi@google.com>
 To: Andrey Ryabinin <ryabinin.a.a@gmail.com>, Alexander Potapenko <glider@google.com>, 
 	Andrey Konovalov <andreyknvl@gmail.com>, Dmitry Vyukov <dvyukov@google.com>, 
@@ -101,18 +101,18 @@ Cc: Catalin Marinas <catalin.marinas@arm.com>, Dev Jain <dev.jain@arm.com>,
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: ACE3D120011
+X-Rspamd-Queue-Id: CE63A140015
 X-Rspam-User:
-X-Stat-Signature: tdtrzuk45qy1nco8w59s8uye9ksotfst
+X-Stat-Signature: izc6bnmdfnwiqfierfuof85e6c5djinq
 X-Spam-Status: No, score=-26.7 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797015903-960963
-X-HE-Meta: U2FsdGVkX185VOtSr7KjeSpUu7a/3rlTMMOMgnosZjDv0XZDGkH/lgJoiOh4fY+cumWKcVC7Z/CKBWTv352PV27e5p+i8S8TN/Qm8mK0PSlDG8xIjdAOcFd2lTwBW4QKupOLAXoTLM1x4NET/PN/7x9FwojKOZ5A8VF4xvGbs1Ul5YyiAdqTkx9dIGGq5Q7PzZCGQ96SlP8pm+Kni4cJXfK4bIxrsaNTV8to+j3MiTgv2gEOUXg2kdzPYCZJyDWDcYONxp2Envq9FSNE5fdwYW8BxDuTt1LM5NeeVeIWHeraRDVVaXM/Zf5MizPAgJGc1eF/aSCFh4G2xtm4sDf8lzyTTIbwKDh23TRbsaQPCtlfJrvsECQ1Ljw+3hdUHYarYXNcNlA7Ay7zmsC9IWE/B5I1OlS+Uqxt+dBFWm1xEgqONmQTZni7DHzo8BQbmJIo66xH+MbZEgLdjkzkdvnBT94d5A94+h9Y5Vz/YO+d/vT5hg6ldf1QdcOr5HfYNVuT2ghxASorE4XY7EjSCVYzifveHFn400sJXH4/sH7U4SxwQvmPRo5w8hSbOZABUY2fLlSn4jc/DOaFhVrPnowDShdY4BHvG9k2iu8ULSbaoiBwR2Ss1Gji+q3BLj0qJkZEDRlh2ojdw1lU/oRMqgLSLLBk0zja/ng+bNTMSxeOJf7/KEc8a5rxu3C2ogj3+Jq7oQ9l0hvOmx6GmjEAK+QXXBAiIbwRw7cOWtVO3iZ+12PckAlgFfbfsIy3TeLJs5Gp9b+SolCznlF2v0TkxoW9wA7om9n123QMziiLukGCItzqgVvxqYe0X5WDp/5ztRrLBCgmaUlX67feh6gEv0Y76CGzwvx78q0bytp/6z2OHE4sqdFlflmxrVqsVJjfQ8BXWUPJ4v8j6PIH78AOBtIgvBb4Jtbdg4XOV/9xfwsQfJ05wgsz54XRIIDDUrfW68gSD76SxtNWOOjok5mNu50
- o78jaf4O
- UxW0fHtN6vVecilCQFyBzBaeokF4fGpdlHmIrudeEovThT6210qdVcrlDF3YcD27nlSrNvzfnY7T0UBsevqDw45Aj5aKIvdRAJ94Wt4QUCBHPfmdskl9OoF9Mh4e8Z1UesngtR/DVUu6YNxQTIOcSGibI9nZ1g6hc0MivIH5Hz9w8TnYZ048uIL1apCJf3F2IWQfM11w89m5uO/c/PNz7WjrqBewtfD6VmE1Fbk9cHmnXyRG5eaFbR+R7NZzlBWB2dw1DH7YOp+XzmY22sdOXjC+GdC/lVCnGUF67ckXcgwm/lkph6AiPxqeELyTJYsYmun6de+NgOqR+Zo2Qv69tSRTEuyAjdjfmTvciWLPZBiRBThLB2U9+CUwyf6YmpJKpT0c6Y8a3GAZf2xFyRfbCCauK/gv2MEB6udsrdbTRysj+UDlhwZSgo7MOPFZu92W1JAH3/SauKZT7/1sv/PVGrvwKRVovRqtva0336U7ZrPGCYLDUQU7K+dhwmQWIw0Q9TZTB/qQ4NCMmkOUxQLeANwP8aqD2qpdKgTEzO67N3wkmMHNo3ot2Gtjl0bOHcgnGXAzX+SQfEwUVObK3WaNuYTIU/wdack64blLBnATwPdEhhdMqiIdfCxZMVLkJ+/wSXc6iOpB9kZ/8FZLezYM/org87v2k2eC6RyOcJhf0NVhplbIkqBAyqOAjSUJphKrkHxBLNlFUEzlgZBxL8Reoix/V/tTbTOKNFG1b/CgYh69jflsS+BlitkD9KxsesCFqFgbahA/+GBF7S9GYdovsSdq0psDOMW3jKdywf1MGjqCIizCNOur3CBGWbhLsRuW4IOUR5E092JyLuZ9ZBGIAf+nrAE2CezFdbKD+5SFkmOILUOY=
+X-HE-Tag: 1797015904-267170
+X-HE-Meta: U2FsdGVkX187n/+uctGA6sdxBi1mioV/rLc3V5YjGGznTh6B6JskdmslwZbXH1rNLoPBTC/WjivLEvN47F2tbjX1s09DDnOhLPBMDIjU5PjW+EcWXNHcJN+RcspzGYmkbBuAByu3eDdZB1CdEdIABnra0jLviG2u9ITLgv0LrN2VhXcyDgrMxDtvqz8qOTrCgkWxjcHbp/sgw6xBxVXOmA/F3BYno/eaeYZhk9BcZP9Kd+NFCjTXBXBrORnX56sPKU7M/vpt23K/finC7dyCOlosjq9clCOPSDfxUisHahPryI7zVdjQgJ1lU3xImJ4HJ1yJZLP04cHzd7uhsvYZcTxyeJ5QzfES3pwbot5GdcAFyUVMpHQqVd1O0mL0r3JpOdKto72Y7cgQG591WFDyTM+HUG3PBLLwosi4mzdu6mXhdQqQWJf40HANLMz3rhBVzCK9n74MQh+LswxrvYE0oLFdz9otJ01Shsm+wlVePNIYTp9E0zpK7IL/g71zYecz2uI4rEyQ75G5+6uNhJLfFTE/qkHm6iBKMg/EGjjGw464VIBMjhudEijXofsC34ut7dEfpAYGnw41hGbjh6q6j2JPquh3KSInrQxdKfA0IHYGAoN+K0DWKmVIV56iwSqBtS0F2fGVcqLff20SGhTP0BroKw+93XMhrA8CJ+dkQJ/oNxaWiKzoG9aWDkyJS9xJJFvY6qQ4m5gbSzE5OE3TlA5haBMc8ETg1I8sysxQVIn4j2YT0wnK0YckDzlRQgEH8cTsGehk9QFVs6dQM+xZX2jbGHM6zZaNX4mtuBuUGJ3HN9Scg2WZw8G0DrVHSfvgc7jx/o0oUGK+Y3+4EH1EPqivoRdG6ebFdD5UGMo/ytB99yxvApjKSrHckZloYP6vRa7wiHbeuaovM0GU/0u8cY5UzkQapqxSQxrirNWh8xEMrlVexDM/bvfwmeTdhxEW75JaXhtDaYKlDdWV9Zo
+ 2VeWthRB
+ H5X3q5HpqcMge9dpAY2WE5/Suzo2NWfW8QXrtDCpVB1aGt540BQjU2UI6+zFDX/s4I/y48Ke94C7CMNakYpV/4Lej3Z4+s3S6XEQKvAVWPeBv5I3ECk1sJuA9EwcKWTruVp0PEMFahUovBt6Uv/KQqDiAaZUwyVjyL1Qxt7FMo/yqt8VpFO4qiWeJ7W7cIfz0TlKQg1j5Z3xxsyynf0LhOF6mSsJmzT6/ywDEMawHldOAUyvhy/kuDH56nBPWWpMvUx0nROj5q/lhJ0PEgo9fJg6pdmOE0bybHp2KZ/xSZuHR+Dy0El+bKLzqp8usVscj1fcirVoYnjcNlV0vk2AGPpB5z6szAYKfw8zqT3VDS1xFX+21XG++3sn1CYiA/8sjf/RjKT7gjdnrFgSeRfO523/6ohf1hQAHLipwg0x5k3eecinhEnpxybAfRxNYqgixGUcpAObFL6V74FBtwe6KGqDDzRQaB44HMXoNN6EXPPfS70P8adA3djemwhMyv8i3RF085aZUIU5F+CwL51nASnxwiKSTrJRU6UIl8uNQHAV6hP3cdV+GK2DFODS9RO++I6nS5YaMOCskrUTKXRrzp/PWlilrSWBeDxGkRYHEXSbOX1qP6itZiaNg7Kj6aKK9Gho4ocYYPaFxkWpTyrqxPFP6VeZzj9l7BYK4Y4mt5J4+IgtQsqMLS8rSFm7iyxjWM6UfmQzgW3Cxc1N+MV+Q4UzfgO6rqBGe7uUWM1Au2mX3UQraxCFlYE/kPXdXqifmIxbdlsuo6q4nGnWqo/HcQ6dJXis3DbPVUUus5KYJ90Dsy6CmZuWXQkX8tLuELv6bpz+J146V2MkCu6YbF3YgDiNibLLMyXXoFgCatIFC5J0ZHVLgsarYfChPVgXjdKpf+sTIQqqt9naD28qD/l5+eVuCI2hMRMknH5Eo
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -121,91 +121,116 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-With CONFIG_KASAN_HW_TAGS active, __vmalloc_node_range_noprof()
-instructs the page allocator to skip zeroing and tagging (__GFP_SKIP_ZERO
-and __GFP_SKIP_KASAN), delegating that work to kasan_unpoison_vmalloc()
-to avoid successive passes and tag conflicts.
+Make kasan_vmalloc_enabled() imply kasan_enabled(), which simplifies
+both callers and the implementation. In particular, it removes the
+complicated handling of the static key across build configs.
 
-However, it does so unconditionally even when !CONFIG_KASAN_VMALLOC or
-kasan.vmalloc=3Doff, causing several issues:
+The invariant remains: kasan_vmalloc_enabled() is only true if built
+with CONFIG_KASAN_VMALLOC and kasan_enabled(), and, under KASAN_HW_TAGS,
+when kasan.vmalloc !=3D off, but from simpler code; no functional change.
 
-1. When !CONFIG_KASAN_VMALLOC, kasan_unpoison_vmalloc() is a no-op stub,
-   so pages are never zeroed, even when __GFP_ZERO or init_on_alloc=3D1
-
-2. When kasan.vmalloc=3Doff, init_vmalloc_pages() misses huge-page slack
-   as it only zeroes PAGE_ALIGN(size) rather than all area->nr_pages
-
-3. Mappings are always arch_vmap_pgprot_tagged() even though disabling
-   vmalloc tagging makes it unnecessary
-
-Fix this with the much more straightforward logic: vmalloc delegates
-page initialization to its KASAN hook (mapping allocated pages tagged)
-only when kasan.vmalloc=3Don and otherwise relies on the page allocator.
-
-Remove the now unused init_vmalloc_pages().
-
-Note that without vmalloc tagging, the page allocator now tags the
-physical pages backing vmalloc allocations, so linear-map accesses via
-page_address() are tag-checked just like non-VM_ALLOC mappings or
-regular page_alloc allocations.
-
-Fixes: 23689e91fb22 ("kasan, vmalloc: add vmalloc tagging for HW_TAGS")
-Fixes: 6c2f761dad78 ("kasan: fix zeroing vmalloc memory with HW_TAGS")
 Signed-off-by: Pierre-Cl=C3=A9ment Tosi <ptosi@google.com>
 ---
- mm/kasan/hw_tags.c | 16 +---------------
- mm/vmalloc.c       |  3 +++
- 2 files changed, 4 insertions(+), 15 deletions(-)
+ include/linux/kasan-enabled.h | 13 ++++++-------
+ mm/kasan/hw_tags.c            | 24 +++++++++---------------
+ mm/vmalloc.c                  |  3 ---
+ 3 files changed, 15 insertions(+), 25 deletions(-)
 
+diff --git a/include/linux/kasan-enabled.h b/include/linux/kasan-enabled.h
+index 4f9e76b37bfe..be306f081efa 100644
+--- a/include/linux/kasan-enabled.h
++++ b/include/linux/kasan-enabled.h
+@@ -46,22 +46,21 @@ static inline bool kasan_hw_tags_enabled(void)
+ }
+ #endif /* CONFIG_KASAN_HW_TAGS */
+=20
+-#if defined(CONFIG_KASAN_HW_TAGS)
+-#if defined(CONFIG_KASAN_VMALLOC)
+-DECLARE_STATIC_KEY_TRUE(kasan_flag_vmalloc);
+-#else
++#if defined(CONFIG_KASAN_VMALLOC) && defined(CONFIG_KASAN_HW_TAGS)
+ DECLARE_STATIC_KEY_FALSE(kasan_flag_vmalloc);
+-#endif
+=20
+ static __always_inline bool kasan_vmalloc_enabled(void)
+ {
+-	/* Static branch is never enabled with CONFIG_KASAN_VMALLOC disabled. */
++	/*
++	 * As kasan_init_hw_tags() calls kasan_enable() first, before enabling
++	 * this static branch, the following implies kasan_enabled().
++	 */
+ 	return static_branch_likely(&kasan_flag_vmalloc);
+ }
+ #else
+ static __always_inline bool kasan_vmalloc_enabled(void)
+ {
+-	return IS_ENABLED(CONFIG_KASAN_VMALLOC);
++	return IS_ENABLED(CONFIG_KASAN_VMALLOC) && kasan_enabled();
+ }
+ #endif
+=20
 diff --git a/mm/kasan/hw_tags.c b/mm/kasan/hw_tags.c
-index a848eb2f9910..4e647ded035a 100644
+index 4e647ded035a..f6bc184bc4ae 100644
 --- a/mm/kasan/hw_tags.c
 +++ b/mm/kasan/hw_tags.c
-@@ -305,28 +305,14 @@ static void unpoison_vmalloc_pages(const void *addr, =
-u8 tag)
+@@ -54,11 +54,9 @@ EXPORT_SYMBOL_GPL(kasan_mode);
+=20
+ /* Whether to enable vmalloc tagging. */
+ #ifdef CONFIG_KASAN_VMALLOC
+-DEFINE_STATIC_KEY_TRUE(kasan_flag_vmalloc);
+-#else
+ DEFINE_STATIC_KEY_FALSE(kasan_flag_vmalloc);
+-#endif
+ EXPORT_SYMBOL_GPL(kasan_flag_vmalloc);
++#endif
+=20
+ /* Whether to check write accesses only. */
+ static bool kasan_flag_write_only;
+@@ -258,22 +256,18 @@ void __init kasan_init_hw_tags(void)
+ 		break;
  	}
- }
 =20
--static void init_vmalloc_pages(const void *start, unsigned long size)
--{
--	const void *addr;
--
--	for (addr =3D start; addr < start + size; addr +=3D PAGE_SIZE) {
--		struct page *page =3D vmalloc_to_page(addr);
--
--		clear_highpage_kasan_tagged(page);
+-	switch (kasan_arg_vmalloc) {
+-	case KASAN_ARG_VMALLOC_DEFAULT:
+-		/* Default is specified by kasan_flag_vmalloc definition. */
+-		break;
+-	case KASAN_ARG_VMALLOC_OFF:
+-		static_branch_disable(&kasan_flag_vmalloc);
+-		break;
+-	case KASAN_ARG_VMALLOC_ON:
+-		static_branch_enable(&kasan_flag_vmalloc);
+-		break;
 -	}
--}
 -
- void *__kasan_unpoison_vmalloc(const void *start, unsigned long size,
- 				kasan_vmalloc_flags_t flags)
- {
- 	u8 tag;
- 	unsigned long redzone_start, redzone_size;
+ 	kasan_init_tags();
 =20
--	if (!kasan_vmalloc_enabled()) {
--		if (flags & KASAN_VMALLOC_INIT)
--			init_vmalloc_pages(start, size);
-+	if (!kasan_vmalloc_enabled())
- 		return (void *)start;
--	}
+ 	/* KASAN is now initialized, enable it. */
+ 	kasan_enable();
++#ifdef CONFIG_KASAN_VMALLOC
++	/*
++	 * Enable the branch right after kasan_enable(), so that kasan_enabled()
++	 * is always implied by kasan_vmalloc_enabled(), with no extra check.
++	 */
++	if (kasan_arg_vmalloc !=3D KASAN_ARG_VMALLOC_OFF)
++		static_branch_enable(&kasan_flag_vmalloc);
++#endif
 =20
- 	/*
- 	 * Don't tag non-VM_ALLOC mappings, as:
+ 	pr_info("KernelAddressSanitizer initialized (hw-tags, mode=3D%s, vmalloc=
+=3D%s, stacktrace=3D%s, write_only=3D%s)\n",
+ 		kasan_mode_info(),
 diff --git a/mm/vmalloc.c b/mm/vmalloc.c
-index 941787791d09..e2df276660d4 100644
+index e2df276660d4..b902ac616745 100644
 --- a/mm/vmalloc.c
 +++ b/mm/vmalloc.c
-@@ -4201,6 +4201,9 @@ static inline bool should_skip_vmalloc_kasan(gfp_t fl=
-ags)
- 	if (!kasan_enabled())
- 		return true;
+@@ -4198,9 +4198,6 @@ static gfp_t vmalloc_fix_flags(gfp_t flags)
 =20
-+	if (!kasan_vmalloc_enabled())
-+		return true;
-+
- 	return flags & __GFP_SKIP_KASAN;
- }
+ static inline bool should_skip_vmalloc_kasan(gfp_t flags)
+ {
+-	if (!kasan_enabled())
+-		return true;
+-
+ 	if (!kasan_vmalloc_enabled())
+ 		return true;
 =20
 
 --=20
