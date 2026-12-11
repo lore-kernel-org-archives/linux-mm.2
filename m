@@ -1,35 +1,35 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 31367606A6A2
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 14:55:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8DFFF606A6A7
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 14:55:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=eeE9WMrb
+	dkim=pass (2048-bit key) header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=fOkDOm8n
 Received: by kanga.kvack.org (Postfix)
-	id DB42A6B05B2; Fri, 11 Dec 2026 09:55:55 -0500 (EST)
+	id 4163A6B05B4; Fri, 11 Dec 2026 09:55:56 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D3E3A6B05B3; Fri, 11 Dec 2026 09:55:55 -0500 (EST)
+	id 3C65F6B05B6; Fri, 11 Dec 2026 09:55:56 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C04D76B05B4; Fri, 11 Dec 2026 09:55:55 -0500 (EST)
+	id 266C06B05B5; Fri, 11 Dec 2026 09:55:56 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 3445D6B05B2
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id DE8BB6B05B4
 	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 09:55:55 -0500 (EST)
 Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id A9B4D809CE
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 14:55:54 +0000 (UTC)
-X-FDA: 85532001828.27.D567689
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 5C758A0AE6
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 14:55:55 +0000 (UTC)
+X-FDA: 85532001870.27.292E1FD
 Received: from relay.virtuozzo.com (relay.virtuozzo.com [130.117.225.111])
-	by imf05.hostedemail.com (Postfix) with ESMTP id C5700100007
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 14:55:52 +0000 (UTC)
-Authentication-Results: imf05.hostedemail.com;
-	dkim=pass header.d=virtuozzo.com header.s=relay header.b=eeE9WMrb;
-	dmarc=pass (policy=quarantine) header.from=virtuozzo.com;
-	spf=pass (imf05.hostedemail.com: domain of khorenko@virtuozzo.com designates 130.117.225.111 as permitted sender) smtp.mailfrom=khorenko@virtuozzo.com
+	by imf15.hostedemail.com (Postfix) with ESMTP id 8FC82A001C
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 14:55:53 +0000 (UTC)
+Authentication-Results: imf15.hostedemail.com;
+	dkim=pass header.d=virtuozzo.com header.s=relay header.b=fOkDOm8n;
+	spf=pass (imf15.hostedemail.com: domain of khorenko@virtuozzo.com designates 130.117.225.111 as permitted sender) smtp.mailfrom=khorenko@virtuozzo.com;
+	dmarc=pass (policy=quarantine) header.from=virtuozzo.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
 	t=1797000953;
-	b=nCkEAxUqPx2/BBjSqnLC6bQTX0J+PzhPo/7LZvzhQwBcnz5EZ4bWJEl/Cu3vblFPTEVTVW
-	BdlGTDYVmEYwJOhiacT4FZqWm6Z/x2NKnwdCH1jUr2JuwkFXSIoqdckzoozn3VNHNHcrMx
-	mMsXGjeje4PzFlFscr+4oKBx+kw1fuY=
+	b=l5c6aYRXWypkvpvFqdZ2az39X7tYasJgGoSo9v2wHNpgcfCMY5oTQSQbVqTze4rB1aAe5P
+	ktyY/svMKkp1ibYNJk8TwoN3WvH1b5mWAayoxQwbSb0+YpUK//CvUMSfq4dpQQ9PIwJHCE
+	yqaNKRntmpFKmIgbTvD/zy8bk42LP4Y=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
 	s=arc-20220608; t=1797000953;
 	h=from:from:sender:reply-to:subject:subject:date:date:
@@ -37,37 +37,37 @@ ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=8JosRlRBK+K3QnVPPESGcQBlMBt0HOXSkhtnPjmjGYc=;
-	b=dmLHVai+SglbMYhTqflE8Av4ibwoMjh2XDJFIbz43qPbD34DacYl7Es06cVFd94g4IMw6I
-	BHIONUkgzmF2hSb0EeYEk3P7XRUrpyKE1tvAqQy90XhZVAENTStQ0ny9vD6a3i+VCeJwNL
-	gbrLVUHueiz8u61VDORaPB94tzbxiWs=
+	bh=q+uRO7Ije5w3jMEN95XWIwau0snWqtoRZwocNdH7yQo=;
+	b=owOKEkc/StjdrJ5s/2q+VfHWXPvnbKHUEPcXeXKY/gR+7C1zK9LmGJGcvHV5OYZjYhqLcv
+	YbQA8Q4N09AdqxBwrRHBJ6TUXPEB9GPy4xRgHVA/KANhRJSQKR+GNffF1xzlBfha4OPBf+
+	VBcBWPoOi1EE/G4JRY8kQ7vYDMiThWU=
 ARC-Authentication-Results: i=1;
-	imf05.hostedemail.com;
-	dkim=pass header.d=virtuozzo.com header.s=relay header.b=eeE9WMrb;
-	dmarc=pass (policy=quarantine) header.from=virtuozzo.com;
-	spf=pass (imf05.hostedemail.com: domain of khorenko@virtuozzo.com designates 130.117.225.111 as permitted sender) smtp.mailfrom=khorenko@virtuozzo.com
+	imf15.hostedemail.com;
+	dkim=pass header.d=virtuozzo.com header.s=relay header.b=fOkDOm8n;
+	spf=pass (imf15.hostedemail.com: domain of khorenko@virtuozzo.com designates 130.117.225.111 as permitted sender) smtp.mailfrom=khorenko@virtuozzo.com;
+	dmarc=pass (policy=quarantine) header.from=virtuozzo.com
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=virtuozzo.com; s=relay; h=Message-Id:Content-Type:MIME-Version:Subject:Date
-	:From; bh=8JosRlRBK+K3QnVPPESGcQBlMBt0HOXSkhtnPjmjGYc=; b=eeE9WMrbGxcoyKG36j8
-	EMPOGOD9tOzZ1aAy29cvWKij+6A8k0QMdioXVoefBOqUE/DeSzG6KSvNRYJD3uPxH7JuJY1Izrj9k
-	FAeQgeH4Oqb94nV+oKKiEDhYAurdAI6RFJzDNw4kwdqn3oppc1VcTKxggoXYg4CHqWaotI8cm7o2l
-	CP7SipcbzqXEV+XgjBzsRTZEDTKKzBC2BzAEH+5oeBFnCu9DmtAn9e+rfseyegJk1mHxxhFgPok9A
-	WVsCxfSgQ/8212C36X6zM2TBVE1enhBojQkYiXMaZkLZtg66ylQjQpDLR9ddXFquyGIu1eoEX8oR9
-	CvRBT2okazu3YZw==;
+	:From; bh=q+uRO7Ije5w3jMEN95XWIwau0snWqtoRZwocNdH7yQo=; b=fOkDOm8nQJ3WF+uXgYM
+	oCmXVAMBofsYTf/Jg7bvnS2bQT9gm9sfN8n8ZE3+yafLkcEuITuFsmD2TwUerVv254cFFOXMvdrNJ
+	7ayC/TyZSRhaCj1Wicpds/T3Y0jIH1ZQU3ciI/N2iW/HMGwZYnrfwVKZ3/Ok++dO3RgQRjwDvxAvy
+	sCxxyqusqOyqUqRJhW2TbMAO/O/YwqNpg8wInrFylv2NIAUtW2gKs+Xq91nYdOrfhWNMf1SjmHAJa
+	VRsEjNaaKT1xQJgBwrcvCdZjnQ8woMXyJULyRCAJrWioXctsR8X/MAiNBGCzoqIyNCbarz7GvlGx8
+	KpHuNI7XeCgAcvA==;
 Received: from ch-demo-asa.virtuozzo.com ([130.117.225.8] helo=f0.sw.ru)
 	by relay.virtuozzo.com with esmtp (Exim 4.96)
 	(envelope-from <khorenko@virtuozzo.com>)
-	id 1xc21Z-00Guy7-2L;
+	id 1xc21a-00Guy7-0V;
 	Fri, 11 Dec 2026 15:55:37 +0100
 From: Konstantin Khorenko <khorenko@virtuozzo.com>
-Date: Fri, 11 Dec 2026 15:55:37 +0100
-Subject: [PATCH v3 3/4] mm/shrinker: move struct shrinker_info_unit into
- mm/shrinker.c
+Date: Fri, 11 Dec 2026 15:55:38 +0100
+Subject: [PATCH v3 4/4] mm/shrinker: charge the XArray nodes of the
+ per-memcg shrinker units
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-b4-prep-vstor-144717-per-memcg-shrinker-units-on-demand-xarray-v3-3-3681ba9901b2@virtuozzo.com>
+Message-Id: <20261211-b4-prep-vstor-144717-per-memcg-shrinker-units-on-demand-xarray-v3-4-3681ba9901b2@virtuozzo.com>
 References: <20261211-b4-prep-vstor-144717-per-memcg-shrinker-units-on-demand-xarray-v3-0-3681ba9901b2@virtuozzo.com>
 In-Reply-To: <20261211-b4-prep-vstor-144717-per-memcg-shrinker-units-on-demand-xarray-v3-0-3681ba9901b2@virtuozzo.com>
 To: Andrew Morton <akpm@linux-foundation.org>, 
@@ -79,35 +79,35 @@ To: Andrew Morton <akpm@linux-foundation.org>,
 Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
  cgroups@vger.kernel.org, Konstantin Khorenko <khorenko@virtuozzo.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1859;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2000;
  i=khorenko@virtuozzo.com; h=from:subject:message-id;
- bh=0A79JvxRrYUW7lhKgXkhcko/u+jpnLFQh8QrsXyqQ6I=;
- b=owEBbQKS/ZANAwAKAVGWCkf5YVwqAcsmYgBrHA7quZV1kaFqLDmv2w0yD/LlmPaBB+9QMgSZY
- 6GUbcWfq06JAjMEAAEKAB0WIQRWD23IPcXT0GO9CCxRlgpH+WFcKgUCaxwO6gAKCRBRlgpH+WFc
- Kq0ZEACMSWySjb3Y+uqgTVqNxgqykNys1s7qxUMEYvLlOmcKhhPRPtcOe5JDRL6M94pNgsJzKEC
- Y1/leSY5MMFR8RsXVvCprxF8NjbfPGAKTy1mmThnA9NB4ZtYsVduVaw3ovf0ywmzb6Y64maASxa
- iAyJ7IyVvstDO8DjXrbSPZYZSOJmfwUCkrpuVLzqqqdAJjHlNTbgwE36ZCE2Z8Dq5jjUjdGDVAU
- sJJQxGmMWCxKBK9JUlWTuZyXqKGBcJp3Uvqalvqz1y+93VbpI9JKcWtwWOVbnP/62d1TOdUas/Q
- wG3V6U5IuRV+y785hBXeIe+Ggv9b62tSBtdofCpb1BpOcLeElu5hOG//+kLetyS32lVHd5RZ+6R
- Gt43WSy1WybojQU8AMZuFr0VEQl3Q+dZp0xVn2OdDLxRBIdM780cZq3V0fY11SbC9uOJRkjvOQN
- ZsbmE8E+wTK3FnYDz34GeCCnNfS0DUmJPUi/Gu/xRojfQ9zsPv2YpNNUpWdLLSzNIZMEdtKl3wC
- M1+m+tOXWjxgvnsjq0Jp1LS9l7voQBtPBuQkUBgBSfWXjiCyHQu4iuNfc0C6MXYHEbDz0yP9pSY
- Y/2TsTFg6Vm0ZTqz0UvFPQk6Pm2UCuuGHPrLYnGsxfhNcgDQ7xkJzUVpFDwr6wRWsVul4qElmMc
- cuTKdWlqgVc2pag==
+ bh=iQhFQD+Zybv2TVRG3Wjh+tuq+rdDzQXnB6zEIGwSDTU=;
+ b=owEBbQKS/ZANAwAKAVGWCkf5YVwqAcsmYgBrHA7rT+zkLaPpejPKZLVtfIS6W7kq/+dmhY7Ds
+ jY4fuYICUSJAjMEAAEKAB0WIQRWD23IPcXT0GO9CCxRlgpH+WFcKgUCaxwO6wAKCRBRlgpH+WFc
+ KkxPEACb2jJQcYe6jtuBVXbFh6A8z1RFe8ndxK5cezEpz3zhJ0On74GukEvdS8+b29BYScXIu4o
+ RdXml1r/LqGfGimazhPmtTtmZScUyk/obDEi72gxxNOIkgzE83uvLVUcdXQleb8RYCiG8gCWWso
+ Skue8nMIAIaSckfmUAudD/m8+AfFcLzmNuOhw1TMdCgYHT3Eul94e3c99E0vhQy0QuEVXQ0Ib1Y
+ zqo54Va+nEXixC2PQQwGcEmjJCQ1x7c3QMXJoGo47BGPk3EoHYNlWAp0QHarf6IDpXnk+qAiNeO
+ 1oSQfTF8CgH3nSejQyZFSiBatOAnSsyv100JoKxAjmVGqFqnCouBS8hdysO8XNXOwNEdd3OmxVG
+ dug3DoKdOtwhT7NvvVuQUHnxV9K5WwiP8qRwgPTaqbRZ49JyeR88KtuKpImtFhFRYq6gtsn4rGh
+ lL96Am5fa/CIfHSbtNeTChN53U9CpOuHbszKoEPxMrt2wi7eNULWddhPQAnnuVNAU6/Nlae+hmF
+ fJyH7WcvKLJRk/4ev6AbuGqFhyg6396ALTaXWDPVsetCZGLFJm5ZfYeRMV5hGEDA9KkRj7nac2p
+ q0+NQzeqzCzGRiU9ruIv7s+2cVwC4/KdA1UhN29z1Fy7fGyq+8SGfqvxGGsInaqITPnYGW58vwq
+ hhqRHRUDzKvqSVQ==
 X-Developer-Key: i=khorenko@virtuozzo.com; a=openpgp;
  fpr=560F6DC83DC5D3D063BD082C51960A47F9615C2A
-X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Rspamd-Queue-Id: C5700100007
-X-Stat-Signature: bg9owqnisf9bzftsyf5ndsxq3cp4sfgt
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 8FC82A001C
+X-Stat-Signature: dwmpyu3dpahd3y8gnh9gru98fpsbkcci
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797000952-627857
-X-HE-Meta: U2FsdGVkX19f9dmIPARW9crlvIS30YWSu+xVaT19Sh4Mk9sTzebhxPqhipt5DoQ07s/1keLllTFYCgGUO5/OOnLV1NjoNM/5BwU2MB7yT0us1XqFhovAmQ25xIR7JqkccLkEbnY6VvrId3ngECx5VO/FFExU7roXzvAROGaCAR6uGXQ+ZpvAUa+kdbyWMV4BZKK3u2WcUuJsPMD79Tzf/efmO7PMU56nFquCKb2Oa01koWBpqK2dd3PhDNyfxeu7bVoxatm6Ypp8M5ZuhuQO6nBgtqvsLYHqcxeT+ANWPppnriSuxIYHntnbRvrOJik4gWHSZ8cOVLPvtXPcOBQA5VIlhPGBnoShkta03sIEyKUyYOByT59uQdB2bnSXZ0E6gkXPbM/opcoDt4/nuT5Vkrn2izvSALrOttWBOgg5RkLvjC+3Aqn6OTVrWETrchtUTXQ+8IogiSOm03vOk8AL9jdNxjW7UgArpqO3iKYRoj0yVureaKM47yK+oyKTCDsJfOsHsh42Fpin3Cy3RaEK5eAKADPOfWb0oDTpMVKEgog/H0YZha6rmPhg/nJhSbQy2aMuXmi4ob8ekeOxGrAY9PXbfeUmJgADUNVviUM6np3ZcHPV4aSyew49LMRhZibIzUcKlytr6FnKdNq+v1ZFhlGRLUyvx5Igd35HW/q2QZrMo8lu2ZyL2y5Lgr9WNfWMrW3I5txnXEIRw7ayXcgERRiyXmTX5axzAlSzi9Y8/0pRrXHA6KG4FccM+XehaliY61nDRlBXIlMNA0h0dusVQAPOtU93iAc8DJccOiIQtmCiYMybl6zZq/aAnVFO9zPtaAIlm9b/WgkViN1gG2xq41iWirpeMZIlK7sm1UkwXSJkgg2PMBZNUJFluGiUJ71UrJooHjALKzJ7S0iwd1gSoX4fA6QOExn3AUYVeC62zmqjweMqrdXLXVnaHWYmnjAB2pnF2Y4bnpX8R50AFOy
- aWNrbENG
- FtG6VFOvoC/qYzhJq3sWM2kzHF6llOTetjDymQ4bTlY90RnyymeEVyQn2J9fChXn2gtCYYhsvvZfsUri2dYHN2pog4clEaRdfffDMBgV5//JIBL24riCEXIbq4IOw8sf02A6cKDZyzPUZIb/jvQIYN1g71CMro2QNhooLNzsdFp9YZRwE53Gnmc5kvHtTUcWn/QzNXsPRsAOLseIIGRH0bCWrNPP2THExnn+7t+6+XweM+SG4rNFUZjJ2tz02d81t2zptuJs23Oo456v1grcAPxfE6cbOx0nZafg+J7Se2qNiec7f9M1EWOVoRi6ZMRhTr7TwaZa4vHA/AwxpEfGTlAwemjKFHCRytOXV5NekpKTb4CnHJNgMtog2gAD/voYT1rmzXW+FlZ9+pooTJ+mhNQ7SGobNTQsNjKSNO93KSmcjQn20yigM3JORjKKsfbRfYvl4hjlf5P7uZPfPq6Uw5SZhzpZwQobyWBMhmIjTE82S2XA5F5lXBT5Zmf86OQ5wdNeatnc+7kV028A=
+X-HE-Tag: 1797000953-890951
+X-HE-Meta: U2FsdGVkX1/qTZFp0dMEUgmEy7PHTT2xtD0POppyi298T6iwCM42LTJtbwqMLUqJrj+CoBvsqWxlH0JOpT0oxNPbUxDzuVUUniYZKjq+iys55gX4y+zhA2wNUXxHKHi58m5wN/G56pX6NUy5XD4Ftg6XurK/LdVCXiOWsLEya8ZsiOD4/yoec3u+SVDpRbzUhBjRailPJd9Vv13Ym3XFhxU03w8+hvbb4HtinRJ+p7xE7yBBJkzpk1nJMsbD6efjL0iu4kwBR9CsdtuY8MKpy89A6kMSUWU3LmQ18XxSJVq/RWtBY60qMnpMc0eU/gNEBljyR4Ob+L7KVXhe60+OxuEPJVtmIhZNHORJAlOUToNUwMOGy9ebeWdyHISQ4UzSn0OQVKKP22oUhrENMyFemzZJLGznnKdmtn4tLGjLNS457GwmNfPQp3buLWgTRKyGJG/z/eFMhyvpfppkTWZTqCaL1IoBCf7nHGggJ5Slo/zHTdLPCZnZ79XSorwFBQXXHfne85ptaQuZKJd3iuk0Zu2qx3fT+FmKO3CxAjPTcg5TJGmcRU3tyYRfalCp9WI3YPv2Xk5KRQY73wgTI4bT6PHcsZFlSRrZKt9asVohpjQf1t89gA8dJmxJ12slHVCzRS6EJgwQbqq+3HyhMZwDTAISvXNhrEusrNl5c3vo3KuZ0B62Tyn6lanz4F9JhD++M5RhCPF+SlqVnd32xauH5Iuecsh4yX8raCwbCLRXikbO866oloSCkTfLReWUKcIWgtxh+1tV6kZe3x2tZehtxfD+HoXZIExcNDOeLylJahbNJsGCa3tYxbKCMS/7xzqRjvcP2K5rVSsdY6CKq0E5/gaM8aT/zNaQlsw7W1CuV65djhE2AKShuafz1EcZnySXtP/k5sHGGXScpTny3MU+5gd3waHNuahvDn7s231T0R+5PFWPwzK1tNVZQhuHKDsBFLaOC7Z9cI/RS3015KN
+ ylyWgG48
+ wmPVHxT1XYhIEu9o+QgR72WgqOBIa5KbvfZj5QB6FnRqCDN8hOOzG1Niz0395kJRXBteKVyI55NdEufQchVp0v5Su3hdLjLi97wjQn8vHINtfg7jsX4Gb+v/nEH2yyRSHQgJrInxwtRDDM0bL09rMRybAnGMcxSJLdL2YKZZ/zlrEm1/YPeTCzFh5iVzqx7yy/cOZcuezSxbgLlZzG89EXEzOJn6kumb0jA2v43a0QFK7cBx4YJbrkt/gFVArQ1ZVK7xJEyS49leDYSVOVDyeOC+qQviUDfy7pVs7mQfIZuvyqYjhNTLxbg2jOtssK7miq0ZMkUV2/TZhQh1tPEjBH8V3mJtT/Ji1JBNPd5Z/1TSdbCcqlaTvV/iPNjXwhOCeXaPxOD5/QF2HUpSiAErKZhElnDK77xKJzxTSkC/1GKpfiRrh5lQlRhF7GitNDsJjh58OB2Ub87AvfGCR1Q0d0oMMYRjpPGX3/p0yHnw4OPBKzzmpO9Wf1Mt0cYwGCY8Iu0IeEJ0ckAZyoKbiz0/n0we72fdJIbLgMLGjbHyTpENt6iTn9V+Ch8SWLPBdXRRmXNjEmamW5g2NNYg=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -116,63 +116,57 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-struct shrinker_info_unit and SHRINKER_UNIT_BITS are used only in
-mm/shrinker.c, but include/linux/shrinker.h defines them for every user
-of the shrinker API. Keep them next to their only user.
+The per-memcg shrinker units are charged, but most XArray nodes that
+hold them are not. shrinker_units has no XA_FLAGS_ACCOUNT, so a node
+allocated under the XArray lock gets no __GFP_ACCOUNT, and it lives
+as long as the memcg.
 
-No functional change.
+Set XA_FLAGS_ACCOUNT for non-root memcgs, as "mm: list_lru: charge
+per-memcg lists and XArray nodes" [1] does for lru->xa.
 
-Suggested-by: Muchun Song <muchun.song@linux.dev>
+The root memcg stays uncharged: whatever task allocates a shrinker
+installs the root's units, and would pay for the root's nodes.
+
+Link: https://patch.msgid.link/20261204173929.2355221-2-hannes@cmpxchg.org [1]
 Signed-off-by: Konstantin Khorenko <khorenko@virtuozzo.com>
 ---
- include/linux/shrinker.h | 11 -----------
- mm/shrinker.c            | 11 +++++++++++
- 2 files changed, 11 insertions(+), 11 deletions(-)
+ mm/memcontrol.c | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/include/linux/shrinker.h b/include/linux/shrinker.h
-index 2eae68a7ff6c5..4e1857b44088d 100644
---- a/include/linux/shrinker.h
-+++ b/include/linux/shrinker.h
-@@ -7,17 +7,6 @@
- #include <linux/refcount.h>
- #include <linux/completion.h>
+diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+index e3bb4dfb304fa..1fbc7a746576f 100644
+--- a/mm/memcontrol.c
++++ b/mm/memcontrol.c
+@@ -4240,7 +4240,8 @@ static void free_mem_cgroup_per_node_info(struct mem_cgroup_per_node *pn)
+ 	kfree(pn);
+ }
  
--#define SHRINKER_UNIT_BITS	BITS_PER_LONG
--
--/*
-- * Bitmap and deferred work of shrinker::id corresponding to memcg-aware
-- * shrinkers, which have elements charged to the memcg.
-- */
--struct shrinker_info_unit {
--	atomic_long_t nr_deferred[SHRINKER_UNIT_BITS];
--	DECLARE_BITMAP(map, SHRINKER_UNIT_BITS);
--};
--
- /*
-  * This struct is used to pass information from page reclaim to the shrinkers.
-  * We consolidate the values for easier extension later.
-diff --git a/mm/shrinker.c b/mm/shrinker.c
-index 175e6b4230032..9f0133c147839 100644
---- a/mm/shrinker.c
-+++ b/mm/shrinker.c
-@@ -11,6 +11,17 @@ LIST_HEAD(shrinker_list);
- DEFINE_MUTEX(shrinker_mutex);
+-static bool alloc_mem_cgroup_per_node_info(struct mem_cgroup *memcg, int node)
++static bool alloc_mem_cgroup_per_node_info(struct mem_cgroup *memcg, int node,
++					   bool root)
+ {
+ 	struct mem_cgroup_per_node *pn;
  
- #ifdef CONFIG_MEMCG
-+#define SHRINKER_UNIT_BITS	BITS_PER_LONG
-+
-+/*
-+ * Bitmap and deferred work of shrinker::id corresponding to memcg-aware
-+ * shrinkers, which have elements charged to the memcg.
-+ */
-+struct shrinker_info_unit {
-+	atomic_long_t nr_deferred[SHRINKER_UNIT_BITS];
-+	DECLARE_BITMAP(map, SHRINKER_UNIT_BITS);
-+};
-+
- static int shrinker_nr_max;
- static struct kmem_cache *shrinker_unit_cachep;
+@@ -4262,7 +4263,9 @@ static bool alloc_mem_cgroup_per_node_info(struct mem_cgroup *memcg, int node)
+ 	INIT_LIST_HEAD(&pn->objcg_list);
  
+ 	lruvec_init(&pn->lruvec);
+-	xa_init_flags(&pn->shrinker_units, XA_FLAGS_LOCK_IRQ);
++	/* Any task allocating a shrinker installs root's units: no charge. */
++	xa_init_flags(&pn->shrinker_units, root ? XA_FLAGS_LOCK_IRQ :
++		      XA_FLAGS_LOCK_IRQ | XA_FLAGS_ACCOUNT);
+ 	pn->memcg = memcg;
+ 
+ 	memcg->nodeinfo[node] = pn;
+@@ -4340,7 +4343,7 @@ static struct mem_cgroup *mem_cgroup_alloc(struct mem_cgroup *parent)
+ 	}
+ 
+ 	for_each_node(node)
+-		if (!alloc_mem_cgroup_per_node_info(memcg, node))
++		if (!alloc_mem_cgroup_per_node_info(memcg, node, !parent))
+ 			goto fail;
+ 
+ 	if (memcg_wb_domain_init(memcg, GFP_KERNEL))
 
 -- 
 2.43.0
