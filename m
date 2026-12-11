@@ -1,104 +1,104 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id AD0C2606A31D
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 07:09:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1D3AE606A31D
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 07:09:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qf144uae
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OUQJYJtK
 Received: by kanga.kvack.org (Postfix)
-	id 691706B0626; Fri, 11 Dec 2026 02:06:15 -0500 (EST)
+	id 6DF716B0629; Fri, 11 Dec 2026 02:06:16 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 641F96B0629; Fri, 11 Dec 2026 02:06:15 -0500 (EST)
+	id 669BA6B062B; Fri, 11 Dec 2026 02:06:16 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 50A4E6B062A; Fri, 11 Dec 2026 02:06:15 -0500 (EST)
+	id 509896B062C; Fri, 11 Dec 2026 02:06:16 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 248516B0626
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 02:06:15 -0500 (EST)
-Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id ACEEF4096D
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 07:06:14 +0000 (UTC)
-X-FDA: 85530818268.24.BB666C2
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 236CD6B0629
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 02:06:16 -0500 (EST)
+Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 9C0C2804DC
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 07:06:15 +0000 (UTC)
+X-FDA: 85530818310.08.CDED16B
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf14.hostedemail.com (Postfix) with ESMTP id 9130D100012
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 07:06:12 +0000 (UTC)
-Authentication-Results: imf14.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Qf144uae;
-	arc=pass ("kernel.org:s=arc20260519:i=1");
-	spf=pass (imf14.hostedemail.com: domain of devnull+gourry.gourry.net@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=devnull+gourry.gourry.net@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by imf12.hostedemail.com (Postfix) with ESMTP id 781A940010
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 07:06:13 +0000 (UTC)
+Authentication-Results: imf12.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=OUQJYJtK;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf12.hostedemail.com: domain of devnull+gourry.gourry.net@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=devnull+gourry.gourry.net@kernel.org;
+	arc=pass ("kernel.org:s=arc20260519:i=1")
 ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1796972772;
-	b=IrVIsB//IWA18pmam/n2bbOoeYnK+qcoJca/LriVoouLwFVivYZECgB8bcmWmVMcmgLqgX
-	DMo6jHp4RU10FlbuQEhr/lfapDnp9cvcfQF5bJ0+yGgXvCZXNIUTUv13+xYIXEh2RbEVC+
-	KhfG7AZIr/4XgveLU/sb+yIsB8txX3g=
+	t=1796972773;
+	b=V1Dg95k4Y8kOb5eFN6pz0V09TGVRoI8kE9wnUW4y1J6/VYViwSwndgrkzFZpv3cDuzzyKu
+	LBBOpIc08dKde9nk46wUwF5fZCuZYi2YQ2h926Gq5gR9CyJa4GT2UDjna9OvsTFT8ewl8h
+	rcDfaPl0SWnILZ81/ev3p4TtXXETgJI=
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796972772;
+	s=arc-20220608; t=1796972773;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=wxChI6M8ZPwSxDHgBnPsOqHi4lHqD0NJGgbsx6iyh7g=;
-	b=Ytw5XR73n+/8lduckQFRKbDjBE68TQAgL0IyHCN/CR8DXV7TN+9TYJY0egp400D9pxeY6K
-	oItLghT4+QmlAYhRL+dX2TqXqsXHboQTXolv+ZW6mfQ5kvwGdW4K7Nl0IGRfw86DRomcZq
-	1nJlNEhyx01qzG87PUjw3u2t0qVL/gA=
+	bh=CElV7XVzI/7zDQy/N3DzSdsY7rmrOuWIvEFfEPhNgLg=;
+	b=cDiaxKGnjGMPYWQAoo9vBbrjLZTshXLXSGTEB/488aTXITkd+wJXLQLuBYhgb/i6rsq+ox
+	SddhMjMjtZzsDc6MHkmjhvPW99Wbj8p8o54fMv/JYwWeLZbRlkG3yWOitsMaFDjc5WI9oC
+	cV8hfoghm02tA5jcI9fTXy9cEo7wZgg=
 ARC-Authentication-Results: i=2;
-	imf14.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Qf144uae;
-	arc=pass ("kernel.org:s=arc20260519:i=1");
-	spf=pass (imf14.hostedemail.com: domain of devnull+gourry.gourry.net@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=devnull+gourry.gourry.net@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf12.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=OUQJYJtK;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf12.hostedemail.com: domain of devnull+gourry.gourry.net@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=devnull+gourry.gourry.net@kernel.org;
+	arc=pass ("kernel.org:s=arc20260519:i=1")
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id A9BA445C52;
-	Fri, 11 Dec 2026 07:06:05 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 400384572D;
+	Fri, 11 Dec 2026 07:06:06 +0000 (UTC)
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796972765;
-	b=EKpD6CoyoMKPsaPprGMO9+Eq1c6NYf36Xb0UX4wYcji4vl7vxujxhkbfbOdTEd42HyGn
-	 CWGHRgIK/a7nvh/bLeS2MzFdjzTfsF/vswD9HX2g7t7TsjJwng/CEzX8SkZgFMqMWUAfG
-	 sWlUhpVRZXNbwzScSWsSQvOHpDOaOx6vC94ZZ4tV4xzXA7+LZe8hF/4Yl0DtA8OIc9BmR
-	 XoUBSaKXf3TCm2/POqCu/6tGN9DjpJo//bgBW7okl+kvl8wBLSKSy43yRweyRrACHa0ej
-	 X8wvq8FdAwrczx3lrgrAjMUq8bVETzskyukx1J+fbiQQTYn0TGfqzYUIicvYyeCqkZg==
+	t=1796972766;
+	b=kdjWkaeMsFqOZq+myhWcenaah6cxMoeoxKYswqE6WwWHK9rtsnk1xvrzdXvPFeCG8YYg
+	 S3IxAQ3CfFX4WJunagJeBn5x/SkPuF8vLFK4bpVcDjFQPRhmkfs9n0E97LfRFwbz3+f4Y
+	 WhMBeSNKBTuWfc2fLiL4yX30koShjIfUWleaPadE5NPmB7HVVhJ3QPr2B90GmY8l/7qbX
+	 4bS/jgt8BFVT1vxefR4EdnaFsS2YB7N0CGZCqlqI2LtXVUOXUSKNSAI3ERpaO+Fty3VS/
+	 obsEm2q6+zX1DNqgCmhw4WwaFWJyc9HdOsOhGw16fpiThFU5mmZfvqJXiZtTUNRA/Cw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796972765;
+	c=relaxed/relaxed; t=1796972766;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=wxChI6M8ZPwSxDHgBnPsOqHi4lHqD0NJGgbsx6iyh7g=;
-	b=SvPlDIkYTmeqONVyqVGsxzefnQAaiviHv4LLviBP6T4VTYqfbQNFAK09u4a4aSSKG1gO
-	 rO1fi7IrZRb3qWK8nY8cDi/wxG21YMyK9mqiGsembjxuAcm17fhE/FT05lEkNfIA0Or5T
-	 kyW+7IDIb5atQLwK7stIBtd4LIzgj7fbCePgmOHY2uS2v2kcHnpPG1o1VoF2Q0MmhH4A0
-	 AAMQcR5jRVt8nPzxocnJB2LgUcKG6Ut8eylxkBrGklPZCIaETeq29xKzQCzX5W0WhoP3A
-	 BC353s83BdVLjyBoLEWRj6zy+n0BJpLw4JG4iwkIEValAUuVHrS79wwTwGU/lSz8xEw==
+	bh=CElV7XVzI/7zDQy/N3DzSdsY7rmrOuWIvEFfEPhNgLg=;
+	b=2KWoWnFgUp7+21lpgnYbpZEYskhUkbd5r8wVwfFnRzfxahXvH70VfcYFOJL/RicQdz4P
+	 a2dCmba+TuModVCu+A6nSYobn10LRS3XSVlv43HODuDzGm9q49NAqQhwe7q2h1FoNScie
+	 LuYTIdJYN/DqdO5qwPItE+gCBLUQK6hoNgXRDBvT2yTfsGpWDUYqE2V0PYnZ55fML+s6E
+	 QkRdRO7PCGmaMDgomE+vbvzsyDyvxw/UqAC8giaXWZQgXK3FDegKbZR29arrkoW7x3oZS
+	 zfjhAcXzNuWtlNJU9RYbOmConK4l2w4DcC+8ZvY64Fz+AbRyz7dNkPAB+30TmPew5Rw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 87B881F02808;
-	Fri, 11 Dec 2026 07:05:48 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 537E41F00A10;
+	Fri, 11 Dec 2026 07:05:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796972765;
-	bh=wxChI6M8ZPwSxDHgBnPsOqHi4lHqD0NJGgbsx6iyh7g=;
+	s=k20260515; t=1796972766;
+	bh=CElV7XVzI/7zDQy/N3DzSdsY7rmrOuWIvEFfEPhNgLg=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Qf144uaedxFnenEmVVGF/rbmecX8eo6Xn1HA42ne40hdf6XyragUNADPDcEFO6mmd
-	 0Xyd3CVztslnFqTSRQ7c610zFjYOvWkWi4h1EoPd0dwAZmb+/3Pom963QWZxzb3U3T
-	 2aVTzm9AlnXKyg8qKn4a6S5R8QpTrA62d5V2pG3umCFLNnwv1K6xNfBQxP0fDhj1WG
-	 of/HutIlLaW4wI8Obs9twU+xoxfXMjovFROrEqi5LCmxuBYMimAae5jXlPA2fuKNE8
-	 XV+RwVo8N6qpfJT+LNRa6G9gZTUJ8CV3uP1JcL1ALOh3lBjWv3T6LI/i2YDGGVpc7j
-	 +8u036xLeq3bA==
+	b=OUQJYJtKHZhWiuPZojGK5e+b5aNhWt0Bye1vXjD4a3wR3Y7RfCYe1diNLmj8/r7KW
+	 cdCPXwAfrdRrWWK/jiZFrqLX+njxx4/4pmsfnBZqfqiLytFazPdaZcd+SOnKSvU96B
+	 4IIbWKC0eBQEKRHtQvMj1kGHgdvSkJIWOqz7EFPmQJsKleyKnrSlcJ0KBtpAOzuJ03
+	 /LZF8Qp+NWFR2U5skOx4WsTSvbtRvwo33mD9YgrxYDg3U8AgX/EuPOlpJidhYE/Mge
+	 JxJH7S5xVooUF1SQHwCaIUx4Gp+0Bzz/xPGJR5Yca1Bc5hvvtXDt+HFy3deO60lgjf
+	 P6DyY5GiKcQzA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id CA79152653;
-	Fri, 11 Dec 2026 07:05:27 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id D299A52666;
+	Fri, 11 Dec 2026 07:05:28 +0000 (UTC)
 From: Gregory Price via B4 Relay <devnull+gourry.gourry.net@kernel.org>
-Date: Fri, 11 Dec 2026 02:05:18 -0500
-Subject: [PATCH v7 32/65] cgroup/cpuset: inherit common memory when a
- nodemask is private only
+Date: Fri, 11 Dec 2026 02:05:23 -0500
+Subject: [PATCH v7 37/65] mm: refuse explicit reclaim and compaction of
+ private nodes
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-private-numa-nodes-v7-32-1be29f58c80f@gourry.net>
+Message-Id: <20261211-private-numa-nodes-v7-37-1be29f58c80f@gourry.net>
 References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 In-Reply-To: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 To: Yury Norov <yury.norov@gmail.com>, 
@@ -159,11 +159,11 @@ Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org,
  cgroups@vger.kernel.org, nvdimm@lists.linux.dev, 
  linux-kselftest@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972716; l=9873;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972717; l=1212;
  i=gourry@gourry.net; s=20261120; h=from:subject:message-id;
- bh=VsKvePxGpTdE/8GZPovweWsp1DJpP+bvWkYB0KqdpKw=;
- b=wfZXnuxIb+L/7Q2oIu/lzOCaPpvg3I9H7XYJtk0zvE+iIoQmDIJMOfQuCCsiBnYGP03sArZ6E
- EjfZA7Z8UYUBVoA8mNuwiUnXhKtnedzJKuFSkN/Z3KjkXQmHXzyiPoj
+ bh=X2fun+krscd47dxfcMC/zPK8hNowxiLyCSK/YIN+w2I=;
+ b=RN4FUZvhHM3QAo5iNB6APCjhB6rSu5mqkk+wF04CTrsUVyXrENbnP81wJeb+9/LkEPpMhb226
+ xAp8Hqy//I2DBwfg2zVaRhg2EczI/b5qdHJcBRjjpUnx5loyv2YgrpF
 X-Developer-Key: i=gourry@gourry.net; a=ed25519;
  pk=BZWDlx4htkR5KcvGjGtSDfx1tM0E5dlyBR43FEhjWVc=
 X-Endpoint-Received: by B4 Relay for gourry@gourry.net/20261120 with
@@ -171,18 +171,18 @@ X-Endpoint-Received: by B4 Relay for gourry@gourry.net/20261120 with
 X-Original-From: "Gregory Price (Meta)" <gourry@gourry.net>
 Reply-To: gourry@gourry.net
 Content-Transfer-Encoding: 7bit
-X-Rspam-User:
-X-Rspamd-Queue-Id: 9130D100012
-X-Rspamd-Server: rspam03
-X-Stat-Signature: nzh9k86ifoc7g9kqmd5wagcswjcoy4uy
+X-Stat-Signature: nswpet1m95ywb7ieb81zj3przxa6eo5j
 X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796972772-862831
-X-HE-Meta: U2FsdGVkX19kDLolCgMhleWXEz8QMtC9H/CpYiF9gXsk/7LhxPa9jSkH7LtuRhfv/5plDUTqClQ6YfXvrE6eYiYo1VOf5uGR68XSg1eJhIgNHYw7xUAUEcFT/CwLxanlI1vM6uDjwA8Pxim4A6gDsDlFrSqKnFJppTQeLx521eSCZwbWQoxg3Qs5L1+WKRe2jVdG5O4gYBgK/IzUXxQkwbURGJ81ynHeBUt619mhEjAp/MENnCbPmkFLJ9PopmBYV5h7edZcx8UmTPQGzxJA1iM6P85QhibwdPpn4KZdZqoyaAI4GiiSv8CJ8Wvrt6g1E5yqaUY2DVOkP+fOHCuZ3HwlF5QfRPT/x2JtT4/0yPkO3PXy/f08PXqUQUrYNMFjlCbi9DssqF/kIFp5u0RA1Afl9WRoHYAgQtjrDNIkUTmrJE/nA07kQPYqx+z4qijvncBI+Tvo62sBY7o9acVf+51L32JwEZjfyrk2mOTT2oEuhnbpUza4YE9Lx2LfTYkcVPW6B4MOZwC6fLqlNwlLHl3w7JQHOwbA1VgwTGXSXe8ZR3PE+AJF5bWZ3plChsNi2S0fL8zM3M9YTWzyn7K9pU2IPE78YYyAgEGizW+mlkC9zUFYHCg89axhi9zBtkevrYT1jiOd9ImJ0husJ3nBSDhoTs07uLYcldzpYR8PH94bFAKGsePW7gxvhtx6leThG2pCO/rRg1dEPteTMWOJGz3B8xsWj0rBCgKJm6bE9TZqtp+83cFXlh/NUTx7Z9WWCHA0Cu78j2qjl64Z16ZAe9Um+4Smj57Zm+h8QEN5lECqnzRLw3Tinr0LFqUUiAABt/y2LjtKhc9L+P+C9BN/9AMzMnH+RhGYj9jEYQzBMWRfkZMSZ4dvg9NJLG+Uv8BNQSm9VqbklU2sLbi0CF30hvrY3tbimO6TiU3V/Cn9KhG8MgyTC+Gh8rG9j6LQ3FqKQfI1e5rpnsJZIOsvpNE
- 3TfQwE3S
- 1ekqRH3+jQ2pn5iUzCsYl5iZO9cFhA0VK1eORAd9zojpvJ30w1HfrrzzCWyBFwhydGJfQ0iYRJfVhEuOjK3iTKAyjKoSvqokoobaFQ/CNfsKqFUS0puCNcUmyEX3LwzPNW89kdQ0l+kZNLgpnoKo7ncP6jaDn6r3C88/yv9Gq22GkJk4IG/ZE2y57Hr7IcbI0vpETpM5E4u1hklLrl4Nhb+BaJxIN/MU73fErHahUh38WiIVvO8fHyNSTdkUfwiysGpZwnuWmj3CBOTlGKRhr7sKUJc6z2pOXCl6/numNx0B7KNW/xKVce83evOfnaYE2wrxcKs3bwAcRjZDAQZ1vDGJBozIa0EWCOWjwZcPrmCx/uE6GtyCEsWGUthVo5T29jip4tUDWuwO72ix8p18gVjYDT0xjoGAFXFHtZu7YVK1oo7f96lwlENL68pUmItQBsbVACsFUztx+MqVxYqjCib7uHSHOasny9W1Q8JwHOHOGvyE50pREqSOANSMzeTJLPTo/S3l7sCk/BHXVXqrILBo1p8QJY0eO9QtgQ6PVw6H+ODm4+FGZv/J4AMbv7kodVD+SLBLUfET5XjBGDtOeBbkKjeAiz/5hLm/TDQVZifYkrB1wYA7xRVJJqpnSggs3IhzHOYP1nCoNZShewOHM7qORTgobT0bbRZjON96gd8/VGarw6G1auFCqHVLa7H1hOfJpKB6n66kMqcWJ+DITThMIcZgX1lJQ07DAHmwZ77EYT2EGNuLdWMy8q1V2FbJqgnjb/afvXtfxDcA=
+X-Rspam-User:
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 781A940010
+X-HE-Tag: 1796972773-150025
+X-HE-Meta: U2FsdGVkX1+T9sISPC/2BJquCX24q5ih8WxYP6Av+3QuBJL4Q8l25BUUI4Vpctn7pas5aDty6WYmS6ghbofarSYYaLdoJ8i6ATXqGgVMVHxIuZG8a97Y11vA5vZLODO2GtSz9vxylMbXluUFzSTD+azmgtjScuTz7Hnz/+cfI8sbdOnxBxrCYoBaImG31Bg+Lt+5CfI7v7eMkW9VeKoqHH9CQiibB1WB9QoYXrERa8Z9J81iK5Y+yQc5C6m7pYLyj4lJTriK78F5h7mX2jaOSIiOT3vsbM8fvFdkmLoyJ1FtlDJ2BGseek/bfwobX2TyN4lLd1TuaTbJkBOQiLss2NNu1skEj0KjWyC70OpPKFsrpuySP1jIe2UCYf1aFh1ZPa0tAJKPdBK6uo7tqOqYySbzsqe7zjGXJPmFDnXWq+vlEhAURtdgtG/+/4c8CcbvBSHyP4lVAk/C38JkYa4KOpjtrZyvfl72DftBzqs0aYIWARie3IgOiyJaZTAr8AUQzrg7V8XTp0JJL+ASKxHn/nCIQ+ITokPjpK0iB8BTil34AEV4VsynqdIdrowRxPc9Zu81QDg55GH1k0tKUC1HL/YFerB1QiPf4EI+tBzEKtwRmiD2/ZqNCw/sDAu0cB28bfZqyLtTDRtnFv3MznKVT6+AIZKkp66mGAf3rnSZeuipe4Eyxxtw1F/ZnU5XRoh3mMeW9EVGs1nDUa6zuEsIadSygNoCyDCELziQZWHfYGGlnV/OnvzRsn3eiw8sBubHkSn5bq5+mUzsJfX8MnVbN41zHlTsJro+LjhhH6tB46R08sAKUY8AIPxKRf9g6VJ5gMcyKSebZGa44zwL766ycmsEc1nBCqPv7aXYUu8E6Vkl7xyLNjfmBjhtQw0tQmK90XmvvWP23fyKBQtl57b5KaKzk6NUXSM+ToGL98LIY5b3NtvJpfkJ2Yn+R+rjnBZRY77Dr8GBHHKzC0/d0L3
+ iOcbzHOv
+ Sj3Bb94gRibubBgCKMxY7t4wIv7VTOlw6VTqBTk4QTh20SNEp28ZS0iZWoe9tg8awsr0qwGap5sr9c9CwdTlz8oDAD3rZrjudK/ebnKGBjNIVC6IgSvCmOOPqNfN3B9JAh8sivkh2OUh3Bn88MIZlc6Ek43aFwyU/xBSOSMTPhljBq++O+vXS0mjiRQTI1TzS3QHropuiUzQxQbCbZYnK62hd2w/kkRTk7nWVhv+RXPr1MFM9u/FGcvxXYpLlkjb1gZghGnOOo3/8W1YrLGmzdNc9QmGcerkn2jKPYYxYkWXJy/Ur0eiYBf0X2g9DVkDyW2+r0sJlczmqYBeYE3q3hKen8PgU9XufUvF8ZFKSlC+9KCDSs8+2yj07wApP1aSBSMsoLHrNR0fdCm8xD1uaosd8g0Hg2QWZCe5WMIue5el+x898JAl1j9IoXRznQd2Eqz/6SXuRYNjYteRKLC4hyL5j4qP41I0zTmqtTgjasNVith/4B/3/hR/micuwd+RB9GdYeASH9HcxnAQEwtOz+Bd1+S0RtR7dfbZSolzxuc5Pb5E453XnazKRK+TA2NidomqkW9jJ1zEozRt583NUraLP/DbqEYGco0JBb4CHqbIPabDQ4hWfWfVKCYj0z7arOnxmsEbo7zUsP8Ap6WGa3pRh6S1mPpJGOJaiUjORlG7XtU1K1sXDiznmWO33vG4b8kiZFI/35iOzux1eqP+ZC9X66zt6niwayX72iTq0Q8u05ztJs5H4tvW8GaUEJyyhidEjqJpUvcHX/MY=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -193,254 +193,46 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: "Gregory Price (Meta)" <gourry@gourry.net>
 
-cpuset.mems governs every N_MEMORY node, but ordinary allocations
-can use only N_MEMORY_COMMON memory.
+kswapd and kcompactd do not run on private nodes, but nodeN/reclaim and
+nodeN/compact name a node directly. Reject them for a private node with
+-EOPNOTSUPP.
 
-An effective mask without N_MEMORY_COMMON nodes creates an unsatisfiable
-condition for ordinary system allocations, such as page tables. This
-can cause an unsatisfiable OOM or an infinite fault retry loop.
-
-Treat a cpuset.mems mask without a common memory node as a condition
-to inherit the parent's common memory nodes.
-
-The inheritance behavior differs subtly between v1 and v2:
-
-operation                             v1              v2
- write {}, no tasks                 remain empty    inherit all
- write {}, populated                -ENOSPC         inherit all
- write {private}                    -ENOSPC         inherit common
- write {outside parent}             -EACCES         inherit common
- write {common, private}             normal intersection in both modes
- task attach w/ {private}           -ENOSPC         use effective mask
- {common, private}, unplug common   clear & move    keep & add common
-
-In the v2 {private} case, the cpuset inherits only the parent's common
-nodes and gains no access to unrelated private nodes. A request naming
-no node the parent allows does the same. Systems without private nodes
-are entirely unchanged by this commit.
-
-An actual empty request still inherits the parent's full effective mask.
-
-Example: (C=common, P=private)
-  parent.cpuset.mems = {C0, C1, P2, P3}
-  child.cpuset.mems  = {C0, P2}
-
-  /* User sets private-only mask */
-  echo {P2} > child.cpuset.mems
-  child.cpuset.mems  = P2
-  child.cpuset.effective_mems = {C0, C1, P2}
-
-      or
-
-  /* Hot-unplug removes C0 */
-  hotunplug {C0}
-  child.cpuset.mems  = {C0, P2}
-  child.cpuset.effective_mems = {C1, P2}
-
-      or
-
-  /* User clears the nodemask entirely */
-  echo {} > child.cpuset.mems
-  child.cpuset.effective_mems => {C0, C1, P2, P3}
-
-Private nodes are thus non-inheritable unless the nodemask is empty.
-
-Rejecting a private-only nodemask in v2 would be confusing (-EINVAL
-on a valid node) and inconsistent with hotplug, which can still leave
-a cpuset with only private memory. Resolve every case the same way:
-effective_mems inherits only the common nodes.
-
-Reject a private-only mask in v1 even if no task is attached: there is
-no inherited common fallback for future tasks. If hot-unplug leaves a
-v1 cpuset with only private memory, move its tasks to an ancestor.
-
-Automatic memory migration remaps only common nodes. Private nodes are
-never destinations, and migration does not touch pages on them. Strip
-private nodes from both masks before comparing them: a private node
-left in the source mask would shift the positional remap in
-do_migrate_pages() and move pages off a common node the cpuset still
-allows, and a change of private nodes alone would queue a migration
-with nothing to move.
-
-In guarantee_online_mems(), select an ancestor with effective common
-memory. This keeps the task's mems_allowed usable between offlining
-the last common node and updating the cpuset masks.
-
-Take only the ancestor's common nodes, and keep the cpuset's own
-private nodes. The ancestor's private nodes were never granted to
-the cpuset, so they're not inherited.
+Memoryless nodes keep accepting the requests.
 
 Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
 ---
- kernel/cgroup/cpuset.c | 90 +++++++++++++++++++++++++++++++++++++++-----------
- 1 file changed, 70 insertions(+), 20 deletions(-)
+ mm/compaction.c | 3 +++
+ mm/vmscan.c     | 3 +++
+ 2 files changed, 6 insertions(+)
 
-diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
-index 089f22e4a71a..fd4ed5395359 100644
---- a/kernel/cgroup/cpuset.c
-+++ b/kernel/cgroup/cpuset.c
-@@ -534,22 +534,30 @@ static void guarantee_active_cpus(struct task_struct *tsk,
+diff --git a/mm/compaction.c b/mm/compaction.c
+index 99c58dc9e307..d59e9aa831ee 100644
+--- a/mm/compaction.c
++++ b/mm/compaction.c
+@@ -3028,6 +3028,9 @@ static ssize_t compact_store(struct device *dev,
+ 	int nid = dev->id;
  
- /*
-  * Return in *pmask the portion of a cpusets's mems_allowed that
-- * are online, with memory.  If none are online with memory, walk
-- * up the cpuset hierarchy until we find one that does have some
-- * online mems.  The top cpuset always has some mems online. With v2,
-+ * are online, with memory.  If none of them is common memory, walk
-+ * up the cpuset hierarchy until we find one that does have some.
-+ * The top cpuset always has some common memory online. With v2,
-  * effective_mems should always contain online memory nodes except
-  * during the transition period where a memory node hotunplug operation
-  * is in progress.
-  *
-- * One way or another, we guarantee to return some non-empty subset
-- * of node_states[N_MEMORY].
-+ * One way or another, we guarantee to return some subset of
-+ * node_states[N_MEMORY] that includes common memory. Only the common nodes
-+ * of an ancestor are taken: its private nodes were not granted to @cs.
-  *
-  * Call with callback_lock or cpuset_mutex held.
-  */
- static void guarantee_online_mems(struct cpuset *cs, nodemask_t *pmask)
+ 	if (nid >= 0 && nid < nr_node_ids && node_online(nid)) {
++		if (node_state(nid, N_MEMORY_PRIVATE))
++			return -EOPNOTSUPP;
++
+ 		/* Flush pending updates to the LRU lists */
+ 		lru_add_drain_all();
+ 
+diff --git a/mm/vmscan.c b/mm/vmscan.c
+index f39a465b4cca..16e09b04e34f 100644
+--- a/mm/vmscan.c
++++ b/mm/vmscan.c
+@@ -8638,6 +8638,9 @@ static ssize_t reclaim_store(struct device *dev,
  {
--	while (!nodes_and(*pmask, cs->effective_mems, node_states[N_MEMORY]))
--		cs = parent_cs(cs);
-+	struct cpuset *anc = cs;
-+	nodemask_t private;
+ 	int ret, nid = dev->id;
+ 
++	if (node_state(nid, N_MEMORY_PRIVATE))
++		return -EOPNOTSUPP;
 +
-+	while (!nodes_and(*pmask, anc->effective_mems,
-+			  node_states[N_MEMORY_COMMON]))
-+		anc = parent_cs(anc);
-+
-+	nodes_and(private, cs->effective_mems, node_states[N_MEMORY_PRIVATE]);
-+	nodes_or(*pmask, *pmask, private);
+ 	ret = user_proactive_reclaim((char *)buf, NULL, NODE_DATA(nid));
+ 	return ret ? ret : count;
  }
- 
- /**
-@@ -1688,22 +1696,40 @@ static void compute_effective_cpumask(struct cpumask *new_cpus,
- 		cpumask_copy(new_cpus, parent->effective_cpus);
- }
- 
-+/* @mems names private memory nodes but no common memory node. */
-+static bool mems_private_only(const nodemask_t *mems)
-+{
-+	return nodes_intersects(*mems, node_states[N_MEMORY_PRIVATE]) &&
-+	       !nodes_intersects(*mems, node_states[N_MEMORY_COMMON]);
-+}
-+
- /**
-  * compute_effective_nodemask - Compute the effective nodemask of the cpuset
-  * @new_mems: the temp variable for the new effective_mems mask
-  * @cs: the cpuset the need to recompute the new effective_mems mask
-  * @parent: the parent cpuset
-  *
-- * For v2, the parent's effective_mems is inherited if nodemask is empty.
-+ * A nodemask whose memory is all private cannot serve an ordinary allocation.
-+ * In v2, a non-empty request retains the requested nodes granted by the parent
-+ * and inherits the parent's nodes other than private ones.
-+ * In v1, cpuset_hotplug_update_tasks() empties such a mask, so the tasks move
-+ * to an ancestor.
-  */
- static void compute_effective_nodemask(nodemask_t *new_mems,
- 				       struct cpuset *cs, struct cpuset *parent)
- {
--	bool has_mems;
-+	nodemask_t inherited;
- 
--	has_mems = nodes_and(*new_mems, cs->mems_allowed, parent->effective_mems);
--	if (!has_mems && is_in_v2_mode())
-+	nodes_and(*new_mems, cs->mems_allowed, parent->effective_mems);
-+	if (!is_in_v2_mode())
-+		return;
-+	if (nodes_empty(cs->mems_allowed)) {
- 		nodes_copy(*new_mems, parent->effective_mems);
-+	} else if (nodes_empty(*new_mems) || mems_private_only(new_mems)) {
-+		nodes_andnot(inherited, parent->effective_mems,
-+			     node_states[N_MEMORY_PRIVATE]);
-+		nodes_or(*new_mems, *new_mems, inherited);
-+	}
- }
- 
- /*
-@@ -2688,15 +2714,27 @@ static void cpuset_migrate_mm(struct mm_struct *mm, const nodemask_t *from,
- 	}
- 
- 	mwork = kzalloc_obj(*mwork);
--	if (mwork) {
--		mwork->mm = mm;
--		mwork->from = *from;
--		mwork->to = *to;
--		INIT_WORK(&mwork->work, cpuset_migrate_mm_workfn);
--		queue_work(cpuset_migrate_mm_wq, &mwork->work);
--	} else {
-+	if (!mwork) {
- 		mmput(mm);
-+		return;
- 	}
-+
-+	/*
-+	 * Private nodes are never migration destinations, and migration
-+	 * leaves pages on them alone. Remap only common nodes, so a private
-+	 * node in one mask cannot shift the positional remap of the others.
-+	 */
-+	nodes_andnot(mwork->from, *from, node_states[N_MEMORY_PRIVATE]);
-+	nodes_andnot(mwork->to, *to, node_states[N_MEMORY_PRIVATE]);
-+	if (nodes_equal(mwork->from, mwork->to)) {
-+		kfree(mwork);
-+		mmput(mm);
-+		return;
-+	}
-+
-+	mwork->mm = mm;
-+	INIT_WORK(&mwork->work, cpuset_migrate_mm_workfn);
-+	queue_work(cpuset_migrate_mm_wq, &mwork->work);
- }
- 
- static void flush_migrate_mm_task_workfn(struct callback_head *head)
-@@ -2904,6 +2942,14 @@ static int update_nodemask(struct cpuset *cs, struct cpuset *trialcs,
- 			  top_cpuset.mems_allowed))
- 		return -EINVAL;
- 
-+	/*
-+	 * In v1, if a mask has no common memory nodes, it's treated as empty
-+	 * because there is no effective-mems inherited fallback. As a result,
-+	 * we treat this state the same as-if there was no memory at all.
-+	 */
-+	if (!is_in_v2_mode() && mems_private_only(&trialcs->mems_allowed))
-+		return -ENOSPC;
-+
- 	/* No change? nothing to do */
- 	if (nodes_equal(cs->mems_allowed, trialcs->mems_allowed))
- 		return 0;
-@@ -3094,7 +3140,7 @@ static int update_prstate(struct cpuset *cs, int new_prs)
- 
- /*
-  * Check to see if a cpuset can accept a new task
-- * For v1, cpus_allowed and mems_allowed can't be empty.
-+ * For v1, cpus_allowed can't be empty and mems_allowed must have common memory.
-  * For v2, effective_cpus can't be empty.
-  * Note that in v1, effective_cpus = cpus_allowed.
-  *
-@@ -3107,7 +3153,8 @@ static int cpuset_can_attach_check(struct cpuset *cs, struct cpuset *oldcs,
- 	bool cpus_updated, mems_updated;
- 
- 	if (cpumask_empty(cs->effective_cpus) ||
--	   (!is_in_v2_mode() && nodes_empty(cs->mems_allowed)))
-+	   (!is_in_v2_mode() && (nodes_empty(cs->mems_allowed) ||
-+				 mems_private_only(&cs->mems_allowed))))
- 		return -ENOSPC;
- 
- 	if (!oldcs)
-@@ -3992,6 +4039,9 @@ static void cpuset_hotplug_update_tasks(struct cpuset *cs, struct tmpmasks *tmp)
- 	parent = parent_cs(cs);
- 	compute_effective_cpumask(&new_cpus, cs, parent);
- 	compute_effective_nodemask(&new_mems, cs, parent);
-+	/* A legacy cpuset left with only private memory moves its tasks. */
-+	if (!is_in_v2_mode() && mems_private_only(&new_mems))
-+		nodes_clear(new_mems);
- 
- 	if (!tmp || !cs->partition_root_state)
- 		goto update_tasks;
 
 -- 
 2.56.1
