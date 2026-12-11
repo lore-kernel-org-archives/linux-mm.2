@@ -1,94 +1,94 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CA2BB606A32D
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 07:21:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7FF14606A31A
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 07:21:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Juefm2ny
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DXVXXOwV
 Received: by kanga.kvack.org (Postfix)
-	id E2CB16B0665; Fri, 11 Dec 2026 02:21:10 -0500 (EST)
+	id A0E706B0667; Fri, 11 Dec 2026 02:21:17 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E03F16B0667; Fri, 11 Dec 2026 02:21:10 -0500 (EST)
+	id 9E5D46B0669; Fri, 11 Dec 2026 02:21:17 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id CF3D36B0668; Fri, 11 Dec 2026 02:21:10 -0500 (EST)
+	id 8FBC16B066A; Fri, 11 Dec 2026 02:21:17 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 612D36B0665
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 02:21:10 -0500 (EST)
-Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id CE3EC160842
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 07:21:09 +0000 (UTC)
-X-FDA: 85530855858.25.AC214B7
-Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
-	by imf06.hostedemail.com (Postfix) with ESMTP id 03DFE180005
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 07:21:07 +0000 (UTC)
-Authentication-Results: imf06.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=Juefm2ny;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf06.hostedemail.com: domain of chenhongfeng0212@gmail.com designates 209.85.216.46 as permitted sender) smtp.mailfrom=chenhongfeng0212@gmail.com
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 691C76B0667
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 02:21:17 -0500 (EST)
+Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id E56A714092F
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 07:21:16 +0000 (UTC)
+X-FDA: 85530856152.08.43E5580
+Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
+	by imf25.hostedemail.com (Postfix) with ESMTP id 16474A000B
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 07:21:13 +0000 (UTC)
+Authentication-Results: imf25.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=DXVXXOwV;
+	spf=pass (imf25.hostedemail.com: domain of chenhongfeng0212@gmail.com designates 209.85.210.179 as permitted sender) smtp.mailfrom=chenhongfeng0212@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796973668;
-	b=UoK9xfIExWA3BUEx42Tr0vVcc2UzC9JZPWdTWW3IzcQkUVowLR5FDAeU/eb4CJDEnUrIlJ
-	W6FJhdOWiRkxizp+1qJNn6QMMVtWuogjVqGjvab0qew2rDZD5qnbpqP09ccMACLpa+2juq
-	RgP2KTuC+MiFUZruPig1pVfeQBcqf/c=
+	t=1796973674;
+	b=8FqMh/dwjuzFlB8r4ATkhAwr/IFLRrlzLGKYhxNEA5YYfbE9HqFjm9/051Hg5Qygkbi2fq
+	vj8mRxfz96cXQsh+ompGL99kLgYnMs0LTjqAzbAOltfpKceIQG+HSAeEtuuYCZmWltydmu
+	KmnP8lLgDZGW1xp31r8J7hwQsFihCiM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796973668;
+	s=arc-20220608; t=1796973674;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=VWUDEg5kT/tlzOSspbdwlVoXEd6c9DKSS5nqbf5C3Mo=;
-	b=ngAU7Y9o604UUxRJSW+HWXh6e1CV0iKxvdMteI5hb5q344+H0Ht9HFSSYpYj2f+mOqZUVu
-	mVrX6yE6IZ6WJc7y8aV/x5UmSSei3efli41zjHZIKceBzBRa+fhMrTwVZJAkyyIcMocqm3
-	vHGVqtZMcwaZMpEp+wbHRIzToGYSLYc=
+	bh=KXrdajvD2KUm3539luGHmGg1TkqnaKZLth3RLsmbqaY=;
+	b=waQe1FAkP+yQKtx3yB5sBT2UaC00Rim4VdHX9I5jiMVeDny5Rzfkr/T8538SIPOKlZZ2vN
+	x1gVddCODE1jT7pJ9yMh3pTHfwBLo+Q+3X1W2polmg/iZckWrN9UjPEXbj0Eq80RkGRK3l
+	KK2FY0xR6sC2VBTIg+oAGeIN5bS+n6M=
 ARC-Authentication-Results: i=1;
-	imf06.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=Juefm2ny;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf06.hostedemail.com: domain of chenhongfeng0212@gmail.com designates 209.85.216.46 as permitted sender) smtp.mailfrom=chenhongfeng0212@gmail.com
-Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b602512f9aso333100a91.1
-        for <linux-mm@kvack.org>; Thu, 10 Dec 2026 23:21:07 -0800 (PST)
+	imf25.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=DXVXXOwV;
+	spf=pass (imf25.hostedemail.com: domain of chenhongfeng0212@gmail.com designates 209.85.210.179 as permitted sender) smtp.mailfrom=chenhongfeng0212@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8e8253e8cc1so240556b3a.1
+        for <linux-mm@kvack.org>; Thu, 10 Dec 2026 23:21:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796973667; x=1797578467; darn=kvack.org;
+        d=gmail.com; s=20260707; t=1796973673; x=1797578473; darn=kvack.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=VWUDEg5kT/tlzOSspbdwlVoXEd6c9DKSS5nqbf5C3Mo=;
-        b=Juefm2nyAgqTsSGyH8d+pFRrQW78q1+EIRhGgrATmjFpxeF/Cyi158peKCifaL2dKo
-         ksoNAUCeG6KBrR3cCWCHc8+3qli4bfsK2eaiPtseZtf0L0QyvF/+p1fG8Va73rW1UMVG
-         3ctmnxBj7ectK0eB6G0Pxvh7utTieGhUADp3HAaWPqHR9m0d1v6T8tadY4CQ07A0rYEN
-         7SwDYukwYIvLwOUmqH06HDl6gIsCPbfc1GWOPYEPVVq+0WplZXjl5qdNpzvxIPdmCYbw
-         WTjGMgTZbUoqdg8xmmoM0WbbWvQd/2ccW/DK8K1SbATvGkeYtgzsNDBhyX0GtZu/rFdw
-         Zftg==
+        bh=KXrdajvD2KUm3539luGHmGg1TkqnaKZLth3RLsmbqaY=;
+        b=DXVXXOwVtWhREruOdA5zwmbUJWMJKu3cxPimBwf+GHV4DC5QprOGy7SNW5+WF8bmae
+         5gjA9CfqJYFUtKyIVMKhZk3TtTYtPHun9P/vy8P6xWzzbt6KKUtGpyRrMT0PsL74PPgl
+         kESrWqUhP4eWshNGNhUTEIlXztJcWE77efPRG/4n6RwMygCOYUNTHonCm+HoP4Jtdwa9
+         gqyC9udyIIqxDPhV2Q/hmeW63pXep7HValCn2/vKOOmxKXEkdr2KMIeJQK5I1HuHrB2u
+         G5YEVPmVBTGviBL4HDbD73lypXnah2o/M1c6iqf/NGAFbuLj8k4NHUYgtVkASQuyuodJ
+         GYtw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796973667; x=1797578467;
+        d=1e100.net; s=20260707; t=1796973673; x=1797578473;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VWUDEg5kT/tlzOSspbdwlVoXEd6c9DKSS5nqbf5C3Mo=;
-        b=0i0B0CLAcdwyERLyC98Oio63owjXP3uasPFCaJdkttNCe+QAJDvwR6AKBw6kDhce2/
-         +s375/0vaeXDdzzS3qd6vapEdGhy4qg6/qKv3CeHibM1f0kXmxlUC9SStXMCx3Wwi4tx
-         2Lc+m5gA/Pc2j8IhUUeAB/LekhPJm/xl1a7xNwCgGicfIspH/v8qV3vu7Nsat65qPq1S
-         TdbYXaYmSHm81gWatluVWkUMq5hsxFlRAOt1BXm2Baec/cHhVceT2cs1RItTUk+VKvgt
-         YfSIVsim3VIl7EaakF9sdv20FK8m6vCC939wjP5FWsaL5TA5LczqEfKpzCcZ2/fVaEdb
-         ND3g==
-X-Forwarded-Encrypted: i=1; AL+hErH497LS16HuIk9AeD/1dXQqsc55apbajHpzeLXbUzPdzTpNkSox+MpDN/wURkLjgxdTYlm//v75pg==@kvack.org
-X-Gm-Message-State: AB4q+uF1iSEgXjn6B+61Bo6TYL6aBK7g8T35WQOcFJq4Qa54LaTo9T/T
-	6p6PW+PWoGhrUAKqt3KFX+1uGUVi3avqtEtqxE9Csc23AAhd60zQLG0q
-X-Gm-Gg: AZFdTZe7HmK1NjFqTJpkd9vkaAARpS4aSPvHrYqERZcSf/p9gTfUkkFiH3xL+z/y2Z7
-	tNa5RpQN8XjAyqCAxQtDS7id1BNgcNMC1Ig1zXrW3yrcREvLOCoYlPvK4asOOjrEdRyI2V4YRE+
-	v+o6KKv1lhRH6Aj7p3LkxKGdr11Rzm5LjBqFauFcT3WFjCRp8l2fuJjOek+8mrLPbwKmce0yFNU
-	JlJg4zfdylRwsqKaLVnxw7VMXzslvt9V95/6JF2EDJiV5qkCN8hxO0SnNhsHolGlD8x8k6BPErD
-	Lt9WSMHhGYwCjiEeUCysHlAGgkMqTojFe+iS3/8s6sWy4UsY7GH6SxG39nUIFuQOsJ0E/7pyux0
-	X38X8xnEPz8STTUokZRjHJC/f3mZRbXjBjm39z/R2JGJvHpFx2bYykWK5cg7X3tIvgvPhUJm0wO
-	6nGOXiwROAuOIi1oTn4pL61ZTKrwxDYTSbsBGjKsL7L8BL75fX0UCeMFHjEDUZpJVnWRKosqBjO
-	aqJ9QhTGif26iGwszDRsOstLUDoN7MAAOh3PBXaWpCxoopIkQFhuVEVikC9jhQt5YvQVy9BcGxa
-	WKrn0mpSruO153w23J1msT02gIYKTb1NCv7/19vKaANAaDch3g==
-X-Received: by 2002:a17:90b:1805:b0:3b4:22d:e078 with SMTP id 98e67ed59e1d1-3b8ba1c66b0mr1517934a91.1.1796973666371;
-        Thu, 10 Dec 2026 23:21:06 -0800 (PST)
+        bh=KXrdajvD2KUm3539luGHmGg1TkqnaKZLth3RLsmbqaY=;
+        b=OmJq34q7kUYCRcheS0hkE9soT5Qh4Mbf2fHKSuGgQUuauhfBdoyRvVrVWWnuXPSrfs
+         Ca+1AeKNhdWMm2gO9SWcqrkvOepNZByZhOCddVDhEDv4gTTVJbfe4psdUkblLM218/BI
+         YKiwTJBszIt97i/JOzksvDcm7S5lMdQUYxCS9kTOwkLsENqzKISUrTl4F0/v35L+eM/c
+         xLrGv7eyFs9Nmsq8Qh57X0Xll5Cy7Dj8GmsiRcm8bQOzz8ZD9JwqE1BpGiswGhhTJy2a
+         yIuWnk86BSNLjxLZ7Cx9/WeWcO+NFDz3pb2IxQFiHvkfVcu71A45ao/NiX/kURtgOUAL
+         wIew==
+X-Forwarded-Encrypted: i=1; AL+hErH+gLypxHxvdg+5If3zARWdh38eFeTPOYccUi2Qp1uG6go3F5N1D7iH2NAZC2ExUuj0NXQnRViyIg==@kvack.org
+X-Gm-Message-State: AB4q+uGeGp1I8pdQbaP62qP4BtYAK1bN2Oeb/jSP66BgAy3TMPpUUPKF
+	uA5aHbdaA7WvkHsVWWRN+c71vLYpzHq/ZTf/yYPGEnTg1EZabvLT5gPi
+X-Gm-Gg: AZFdTZd2UZllmCEy10QqoQOXoh1ogspyMhq0XChsXt22+RSXYDs+lxZJlloQzS4N7HG
+	rLCSdv4MgGfkEb9lLHpnHPEBOgwQ0v430VZGg5LnpnABf+wRrLPj1inr4XVWp2/DXb50ZMcVOXi
+	BQMQsC9nZpzsTEN1LyVhzpjY40A76bZCue4DltVuxv3b3107ImmfvmajLs2s3JOh6dK7ImbESmq
+	Qb3wNOgY94LACeDoA/XwHbdU46ijlnlLvEbferWyjbA1n9CfJq4MkXffbXytAoKuXYJ7Zqgc/i4
+	efJCZCpB+cJQvyn/pKAk5QLXLJJwQO92VxHdJ+S99+u6wt/b6QzK3cjqS86HP2A2OHuLAVplX1O
+	n2l3d0PGQz7cHQ/gUDZIsN68Es940vhsMCYvjC6xvjwe9W7kfle2aCT4+z16XKQn98B4P9iKVv3
+	e3y/5qr/mtBv3JYHfrt7q0GkgMHNiDNH2w1GVlQAqdif38NJERp+kggIh2QlitmPBT/VK/0JghQ
+	dNwdRQl7j4HaexxLDdI3U5lFiZMWoOr8UPNiRxELznM1RABBnpHI3flk4Vyemsjm7dGbS71zbNu
+	e87b2xWCmxHrU1ObDA7zP2STopFxvnxK0CsHJezzpxPa49zCjw==
+X-Received: by 2002:a05:6a00:b88:b0:8e1:cbec:c9d2 with SMTP id d2e1a72fcca58-8e7c525d596mr1994120b3a.36.1796973672887;
+        Thu, 10 Dec 2026 23:21:12 -0800 (PST)
 Received: from hongfeng.mioffice.cn ([43.224.245.240])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e86bea4a9fsm523171b3a.8.2026.12.10.23.21.00
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e86bea4a9fsm523171b3a.8.2026.12.10.23.21.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 23:21:05 -0800 (PST)
+        Thu, 10 Dec 2026 23:21:12 -0800 (PST)
 From: Hongfeng Chen <chenhongfeng0212@gmail.com>
 To: Andrew Morton <akpm@linux-foundation.org>,
 	Barry Song <baohua@kernel.org>,
@@ -113,28 +113,28 @@ Cc: Hongfeng Chen <hongfengchen@xiaomi.com>,
 	Catalin Marinas <catalin.marinas@arm.com>,
 	Will Deacon <will@kernel.org>,
 	linux-arm-kernel@lists.infradead.org
-Subject: [RFC PATCH 1/4] mm/zsmalloc: add zs_free_batch()
-Date: Fri, 11 Dec 2026 15:20:43 +0800
-Message-ID: <20261211072047.1868714-2-chenhongfeng0212@gmail.com>
+Subject: [RFC PATCH 2/4] mm/swap, zram: pass the freed slot range to swap_slot_free_notify()
+Date: Fri, 11 Dec 2026 15:20:44 +0800
+Message-ID: <20261211072047.1868714-3-chenhongfeng0212@gmail.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261211072047.1868714-1-chenhongfeng0212@gmail.com>
 References: <20261211072047.1868714-1-chenhongfeng0212@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam02
+X-Stat-Signature: kh7iwea67e7isfceh9m7b9nqgm5ihysc
 X-Rspam-User:
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Stat-Signature: juz8gpyy3kmyg95bstd4a8qq4fikd5ja
-X-Rspamd-Queue-Id: 03DFE180005
-X-HE-Tag: 1796973667-954310
-X-HE-Meta: U2FsdGVkX18HbX3BEKryOmf3fXDvJ9k/0RP3ePiqb4AmwYxg24jeABHR+Wa44HBLMH+1o48C9jRAHTJfOh+pRTHHb3wda+3NcqXsv+mFWCtAlwOf9a1dy45NkG1wHJh1qO105VkVFvYTBr8jJ649ca9NvNYVpKC6ETV+dKnR1tedVtYdIe3OgZsfTmIOqgmtDRWYwqnRipTc7N5QY5O2fe6vJtBHOSvW+uwaCkPoALpY2Kzp+o35bCvV9m1HEwRqq+XUVPgeA45+feh38Y6bjW31K9RZSLHPYiYVJn4kzVzvylefDMrbI9Y3MP8r1f6KW94p38P5EC4DhRMH5oK/vXVm3qmrUJUFDY9IQ4YEEVLWwXVrY6bZMsS1EAYLrQrFfNL9DkyhbzOb06bhj4y5ShE5MDfSpRMTD7QDTr9xIfqxDY9611OxTEGIHnqFm8/Kuq5SNQjQUgE4Whni+HZMC6F3tIcCsBZvXwOrFNgpxfAD2zQdn3/8rjqz8qv+56COjgxRh67x3Fci1Qf4R0G5PVu9eFg29sL1zNLHdn8KlVK49Tka/1e+HFBnSu10iULsWleMyu2rojz43seeRcOUe34T2rIT5HIX2ok98THrgt8v6bsHwtHsL6n63EARJdv0ekyceP+zlpPduk2FJGFSMsXBG7P9oNRRrWzVEW2oaN95xQQZRJp0p3Q/DzQlUd7xeKpgTPlaJJhv+qYIPdxBKbE0RC6gfgd1s3afJelKv2ww6lFJtkTlnaMgRxyt/EjzkyZR2QdNUV1sDPIApocIJFMf2jtnrvYFt1uGa+colA1/v9zKN/KerzD1sJBClFJI4CMJSyA+QLxqvu/MvyzSRQLCp188cIkEXVlwGKaRLwl5SkDiixjWjq/ln/neCf9YKcFo6IEkGRU3RYnJ6chD/N+YLP/qlgwusXsDEAe/0Rxmf2qmfHSN2uFcymlQNPXUUUIWgYg6Kwq23sTjg0P
- 2lu4UhCb
- 3C/aGbewzH9dawbsHmZpN+OJQdFuFyO1nszIkeYQJ4ZvsGc7RtLqxeu95lX9M+tNhLju3SmIV8PvBI8fEAzXc/uDZWjlC0HqMwX7SWmicVjd2cOxBLfFee7JbCJWpL1jeNfFWt77BFP0PvPnoYbDabcPNOhTupxTySELVn/DhLVQ01HPfJM3vR1o8PBhLSnzsgl/a3MMJZi5FjdmgEwx1min4vAP+hwAKrmqDfg2eYH3J6tsYqirpJNjQ+yf9nN3QiPyNOJ9Bcx0qvCLGC3fXs8Y2qhyhymkmeN4m9fl/rKnDGJK/gcrdfnPkuTU0fjRfcXl7vAmhmetsMDAEQWAnhIeELAS/tIwP0oXJ21nC/7hJPBJF4ehAVP1UzMxL6vqwmmq1qYluAful6Ivo6cERm4JSE28vLST8ayrCtNjTNIO+B5iwsiMRbhREaKWHXE3CM4VHasFwra2r3IEtEz2axDEmwdKhu3BFmqREdqKbp91cQB4TINd4f645+4DsBu3IHFBCftoD6MEe+L/fVkMCPw6l5AG8qtSUX5L959RFOtAI0sS8F5Paf9PqZsj3JYZODhtMCAkOrvhXF0yMxFNTubmNsJ1vDsAYxdb1j4yc79qCGvjEne+xTBZFtVraoLVb7zk/k4CyVlv4yb7540h0iNywP/Ejcn3tDu76tcFniJQs354=
+X-Rspamd-Queue-Id: 16474A000B
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1796973673-341795
+X-HE-Meta: U2FsdGVkX1+vIpQhxuevJdMdzmLhoU3f15iTBLg/q4kDEj7Dl3Esx72228WFGxXGk2Cv0U4gRy9qVHQFPr8CLpqfrtJ/5Oumz7aTEZcXFFUePMpkouigS2toMToqJMKw5I+3pfdBqTFkVb7JfjKDBmXfP7iuuNWFJHKeGLv0XF2zFYZ0UYz/j2azP8CFiAmKRoUY4x69tCmbMc1B3xlQMD3EhBosERwORZ+gNFEDcNVkgHh43UyOv3iL56Bxf8D8SBSbQUrchGpWhuhMeyJM3+HcU6IhcrTZwRyvQhblyPrXwZTQ2KaNgxuUb/s/9OaB5IQghUNOxYRxORganKlapUqo65FLUTNcct8TFjCXWsNbkqIdEEjPHC2CfRl7SXijggZt7vmhCVjMkSl0AJuknV5opUj5PVRw+NlLFpduX93b+caLKm2QTod4FyDPE/BBbud4cp73w/AYBbPp9BQe6yxZn+uA3jB+b4oF0L3o1WPqHOgnmaLi6CuC8LRD2maWVxFe6v8wmMdTeZ3siw4UfwidFPdfnqu+TxEX1UAdC4eLWBIXVjLbtdeYrJi+LblgFlZ5xwgQ9of5nfx9DedWAKKD8mei/ktaLF6cTpp1udkl7iLsqxzPzsKGXnM5hesoBBFiN3Y0YWJhs+3XPJpGb4We4cXw022PcP/KltfG/nuTFIoPY9jwQ/p7DcFXVQZEuhvlIkWgI6T0IgiSW9Tb/BuF45S99A+qMLXUQa2To8OKNydlvflapli/5az74grqulj2sZm7T+dDUZi/S0CfvcDnB6rx6CVWlXzW4ReMd2sqDzS9SH8Arxnz/xHehfrFOneZBRlyXocyuIQNBABH5WONuooHPahpvHLB7XwieiArmv2TNV7qs4NUz03tejJ9RkGmCzTDSVteY6FH/3O6TC1/ukj+WQDVNOSTz8HqoaOtvP2rlTcvJBr+a1P1YIppG24PiLjcY+uqD6RdLws
+ enVraeBR
+ 7+OMjqBAr9GhVh3gEnJ0lnfViIHtrrGtjubdizRGjZqukl7q//x94SHHzERUO6fryhBHp6GLEvZRmHhY8RVFQJzUHmnJTfK5g6tj4a0kJEqitHUKRJ74bxhl9ysk+v//X5y8nV5WnU/fKXj/ftRi5fF6cSvAn+oUKDWFiTbSUdqHOX15obaW3conQQTdEu8xTQIciEvbefNVC58BWJxkj4tLxGPKYfOjURBwOoor5SmSZ3ygt0Ak6cM1e/FGa2Zi/u92xwnzera2YhRxRsDyLUnGWxLuyz/XhODXy9JT8QuF7HMn9+m9mMjUrcYWCSwGuLXP0JzREuEFWs9V1liJBR2uxhxAaximd/pDoD2koXDpWb4jx/XaikwXgE4s/VB2pzTgPDem91FKDrTxkiOT1pfL9lDKKvZ5Z+IinSePBr/Z8Lh/V+Xc7HgOscxBB3ALvnerrSxoBt34/YtO/QmI3SK6DsJ3JMWgoK1zeLepnfJWHwfkhpYZ1h6dYSuTQtiRyhQC97ROGOjP48KCidgthO38J3YqiJjOFEHcSBshH5prUkMZYSJxiYDJb2O1DzIraoMcbtUqOVaJYQQUz+dyhgIN+QP7WXtoSOZs0+G+0IHKAQ3MKkyfDPSgxVOEyyN3rTW4a10BSWmBnsdPR3JlXH/FuUFvmRYUL2kr7fnpgbWnzBlxbeOtIuI2Z8VlHgQkMFYJkOTIqoSj32hUUDsufck3w0Q==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -145,188 +145,158 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Hongfeng Chen <hongfengchen@xiaomi.com>
 
-When munmap() unmaps the swapped-out pages, their swap slots are freed
-as contiguous ranges:
+swap_range_free() already has the freed slots as one contiguous range,
+so pass the whole range to swap_slot_free_notify() instead of calling
+it for each slot.
 
-  zap_nonpresent_ptes()                /* contiguous swap PTEs */
-    swap_put_entries_direct()          /* contiguous slots */
-      swap_put_entries_cluster()       /* contiguous slots, one cluster */
-        __swap_cluster_free_entries()  /* contiguous freeable slots */
-          swap_range_free()            /* (offset, nr) */
-
-swap_range_free() then notifies zram one slot at a time, and zram
-calls zs_free() for each slot.  Each zs_free() that empties a zspage
-frees it and updates pool->pages_allocated on its own.
-
-Add zs_free_batch() to free up to ZS_FREE_BATCH_MAX (64) handles in one
-call.  Empty zspages are freed together after the last class lock is
-dropped, with one pool->pages_allocated update.
-
-Move freeing one object into __zs_free_one(), shared by zs_free() and
-zs_free_batch().
+zram_slot_free_notify() still clears each slot under its slot lock.
+Instead of freeing each handle right away, it collects the handles and
+frees them with zs_free_batch(), up to ZS_FREE_BATCH_MAX at a time.
 
 Signed-off-by: Hongfeng Chen <hongfengchen@xiaomi.com>
 ---
- include/linux/zsmalloc.h |  4 ++
- mm/zsmalloc.c            | 96 ++++++++++++++++++++++++++++++++++------
- 2 files changed, 87 insertions(+), 13 deletions(-)
+ drivers/block/zram/zram_drv.c | 58 ++++++++++++++++++++++++++++++++---
+ include/linux/blkdev.h        |  3 +-
+ mm/swapfile.c                 |  7 +++--
+ 3 files changed, 59 insertions(+), 9 deletions(-)
 
-diff --git a/include/linux/zsmalloc.h b/include/linux/zsmalloc.h
-index 8971eef333ba..6441f4b7dd9d 100644
---- a/include/linux/zsmalloc.h
-+++ b/include/linux/zsmalloc.h
-@@ -55,6 +55,10 @@ void zs_free(struct zs_pool *pool, struct zs_handle *handle);
- void zs_rebind_handle(struct zs_pool *pool, struct zs_handle *dst,
- 		      struct zs_handle *src);
- 
-+#define ZS_FREE_BATCH_MAX	64
-+void zs_free_batch(struct zs_pool *pool, struct zs_handle **handles,
-+		  unsigned int nr);
-+
- size_t zs_huge_class_size(struct zs_pool *pool);
- 
- unsigned long zs_get_total_pages(struct zs_pool *pool);
-diff --git a/mm/zsmalloc.c b/mm/zsmalloc.c
-index f263bd2b8d46..d85bc8fc0ffe 100644
---- a/mm/zsmalloc.c
-+++ b/mm/zsmalloc.c
-@@ -44,6 +44,7 @@
- #include <linux/zsmalloc.h>
- #include <linux/fs.h>
- #include <linux/folio_batch.h>
-+#include <linux/prefetch.h>
- #include <linux/workqueue.h>
- #include "zpdesc.h"
- 
-@@ -1460,16 +1461,13 @@ static inline void obj_class_get_and_lock(struct zs_pool *pool,
+diff --git a/drivers/block/zram/zram_drv.c b/drivers/block/zram/zram_drv.c
+index 6e1d25f51da6..3413ed45fcc4 100644
+--- a/drivers/block/zram/zram_drv.c
++++ b/drivers/block/zram/zram_drv.c
+@@ -2088,7 +2088,8 @@ static bool zram_meta_alloc(struct zram *zram, u64 disksize)
+ 	return true;
  }
- #endif
  
--void zs_free(struct zs_pool *pool, struct zs_handle *handle)
-+static __always_inline struct zspage *
-+__zs_free_one(struct zs_pool *pool, struct zs_handle *handle,
-+	      struct size_class **classp)
+-static void slot_free(struct zram *zram, unsigned long index)
++static __always_inline struct zs_handle *
++__slot_free(struct zram *zram, unsigned long index)
  {
--	struct zspage *zspage;
--	unsigned long obj;
-+	struct zspage *zspage, *empty = NULL;
- 	struct size_class *class;
--	int fullness;
--	struct zspage *zspage_to_free = NULL;
--
--	if (!zs_handle_is_allocated(handle))
+ 	struct zs_handle *handle;
+ 
+@@ -2129,16 +2130,26 @@ static void slot_free(struct zram *zram, unsigned long index)
+ 
+ 	handle = &zram->table[index].handle;
+ 	if (!zs_handle_is_allocated(handle))
 -		return;
-+	unsigned long obj;
+-
+-	zs_free(zram->mem_pool, handle);
++		return NULL;
  
- 	obj_class_get_and_lock(pool, handle, &obj, &zspage, &class);
- 
-@@ -1477,22 +1475,33 @@ void zs_free(struct zs_pool *pool, struct zs_handle *handle)
- 	obj_free(class->size, obj);
- 	record_obj(handle, 0);
- 
--	fullness = fix_fullness_group(class, zspage);
--	if (fullness == ZS_INUSE_RATIO_0) {
-+	if (unlikely(fix_fullness_group(class, zspage) == ZS_INUSE_RATIO_0)) {
- 		if (trylock_zspage(zspage)) {
- 			remove_zspage(class, zspage);
- 			class_stat_sub(class, ZS_OBJS_ALLOCATED,
- 				       class->objs_per_zspage);
--			zspage_to_free = zspage;
-+			empty = zspage;
- 		} else {
- 			kick_deferred_free(pool);
- 		}
- 	}
- 
- 	spin_unlock(&class->lock);
-+	*classp = class;
-+	return empty;
+ 	zram_stat_sub(zram, ZRAM_STAT_COMPR_DATA_SIZE,
+ 		      get_slot_size(zram, index));
++	zram_stat_sub(zram, ZRAM_STAT_PAGES_STORED, 1);
++	set_slot_size(zram, index, 0);
++	return handle;
+ out:
+ 	zram_stat_sub(zram, ZRAM_STAT_PAGES_STORED, 1);
+ 	zram->table[index].element = 0;
+ 	set_slot_size(zram, index, 0);
++	return NULL;
 +}
 +
-+void zs_free(struct zs_pool *pool, struct zs_handle *handle)
++static void slot_free(struct zram *zram, unsigned long index)
 +{
-+	struct size_class *class;
-+	struct zspage *empty;
++	struct zs_handle *handle = __slot_free(zram, index);
 +
-+	if (!zs_handle_is_allocated(handle))
-+		return;
++	if (handle)
++		zs_free(zram->mem_pool, handle);
+ }
  
--	if (zspage_to_free) {
--		__free_zspage_lockless(zspage_to_free);
-+	empty = __zs_free_one(pool, handle, &class);
-+	if (empty) {
-+		__free_zspage_lockless(empty);
- 		atomic_long_sub(class->pages_per_zspage, &pool->pages_allocated);
+ static int read_same_filled_page(struct zram *zram, struct page *page,
+@@ -2860,13 +2871,50 @@ static void zram_submit_bio(struct bio *bio)
  	}
  }
-@@ -1545,6 +1554,67 @@ void zs_rebind_handle(struct zs_pool *pool, struct zs_handle *dst,
- }
- EXPORT_SYMBOL_GPL(zs_rebind_handle);
  
-+static void __free_zspages_lockless(struct zspage *first)
++static noinline void zram_slot_free_range(struct zram *zram,
++					  unsigned long offset, unsigned int nr)
 +{
-+	struct zspage *zspage, *next_zspage = first;
++	struct zs_handle *handles[ZS_FREE_BATCH_MAX] __uninitialized;
++	unsigned int i, n = 0;
 +
-+	do {
-+		zspage = next_zspage;
-+		next_zspage = list_next_entry(zspage, list);
-+		__free_zspage_lockless(zspage);
-+	} while (next_zspage != first);
-+}
-+
-+#if ZS_OBJ_CLASS_BITS > 0
-+static __always_inline void zs_prefetch_obj(struct zs_pool *pool,
-+					    const struct zs_handle *handle)
-+{
-+	unsigned long obj = handle_to_obj(handle);
-+	struct size_class *class = pool->size_class[obj_to_class_idx(obj)];
-+	struct zpdesc *zpdesc;
-+	unsigned int idx;
-+
-+	obj_to_location(obj, &zpdesc, &idx);
-+	prefetch(zpdesc);
-+	prefetchw(page_address(zpdesc_page(zpdesc)) +
-+		  offset_in_page(class->size * idx));
-+}
-+#else
-+static inline void zs_prefetch_obj(struct zs_pool *pool,
-+				   const struct zs_handle *handle) { }
-+#endif
-+
-+void zs_free_batch(struct zs_pool *pool, struct zs_handle **handles,
-+		   unsigned int nr)
-+{
-+	struct zspage *empty = NULL, *zspage;
-+	unsigned long freed_pages = 0;
-+	struct size_class *class;
-+	unsigned int i;
-+
-+	VM_BUG_ON(!nr || nr > ZS_FREE_BATCH_MAX);
-+
-+	zs_prefetch_obj(pool, handles[0]);
++	zram_stat_add(zram, ZRAM_STAT_NOTIFY_FREE, nr);
 +	for (i = 0; i < nr; i++) {
-+		if (i + 1 < nr)
-+			zs_prefetch_obj(pool, handles[i + 1]);
-+		zspage = __zs_free_one(pool, handles[i], &class);
-+		if (!zspage)
++		unsigned long index = offset + i;
++		struct zs_handle *handle;
++
++		if (!slot_trylock(zram, index)) {
++			atomic64_inc(&zram->stats.miss_free);
 +			continue;
-+		if (empty)
-+			list_add_tail(&zspage->list, &empty->list);
-+		else
-+			empty = zspage;
-+		freed_pages += class->pages_per_zspage;
++		}
++
++		handle = __slot_free(zram, index);
++		slot_unlock(zram, index);
++		if (!handle)
++			continue;
++		handles[n++] = handle;
++		if (n == ZS_FREE_BATCH_MAX) {
++			zs_free_batch(zram->mem_pool, handles, n);
++			n = 0;
++		}
++	}
++	if (n == 1)
++		zs_free(zram->mem_pool, handles[0]);
++	else if (n)
++		zs_free_batch(zram->mem_pool, handles, n);
++}
++
+ static void zram_slot_free_notify(struct block_device *bdev,
+-				unsigned long index)
++				  unsigned long index, unsigned int nr)
+ {
+ 	struct zram *zram;
+ 
+ 	zram = bdev->bd_disk->private_data;
+ 
++	if (nr > 1) {
++		zram_slot_free_range(zram, index, nr);
++		return;
 +	}
 +
-+	if (empty)
-+		__free_zspages_lockless(empty);
-+	if (freed_pages)
-+		atomic_long_sub(freed_pages, &pool->pages_allocated);
-+}
-+EXPORT_SYMBOL_GPL(zs_free_batch);
-+
- static void zs_object_copy(struct size_class *class, unsigned long dst,
- 				unsigned long src)
+ 	zram_stat_add(zram, ZRAM_STAT_NOTIFY_FREE, 1);
+ 	if (!slot_trylock(zram, index)) {
+ 		atomic64_inc(&zram->stats.miss_free);
+diff --git a/include/linux/blkdev.h b/include/linux/blkdev.h
+index 215753171cef..6e00ad2f2477 100644
+--- a/include/linux/blkdev.h
++++ b/include/linux/blkdev.h
+@@ -1589,7 +1589,8 @@ struct block_device_operations {
+ 	int (*set_read_only)(struct block_device *bdev, bool ro);
+ 	void (*free_disk)(struct gendisk *disk);
+ 	/* this callback is with swap_lock and sometimes page table lock held */
+-	void (*swap_slot_free_notify) (struct block_device *, unsigned long);
++	void (*swap_slot_free_notify) (struct block_device *, unsigned long,
++				       unsigned int);
+ 	int (*report_zones)(struct gendisk *, sector_t sector,
+ 			    unsigned int nr_zones,
+ 			    struct blk_report_zones_args *args);
+diff --git a/mm/swapfile.c b/mm/swapfile.c
+index bad1e45878cc..fae4be6da633 100644
+--- a/mm/swapfile.c
++++ b/mm/swapfile.c
+@@ -1386,7 +1386,8 @@ static void swap_range_free(struct swap_info_struct *si, unsigned long offset,
+ 			    unsigned int nr_entries)
  {
+ 	unsigned long end = offset + nr_entries - 1;
+-	void (*swap_slot_free_notify)(struct block_device *, unsigned long);
++	void (*swap_slot_free_notify)(struct block_device *, unsigned long,
++				      unsigned int);
+ 
+ 	zswap_invalidate(si->type, offset, nr_entries);
+ 
+@@ -1395,10 +1396,10 @@ static void swap_range_free(struct swap_info_struct *si, unsigned long offset,
+ 			si->bdev->bd_disk->fops->swap_slot_free_notify;
+ 	else
+ 		swap_slot_free_notify = NULL;
++	if (swap_slot_free_notify)
++		swap_slot_free_notify(si->bdev, offset, nr_entries);
+ 	while (offset <= end) {
+ 		arch_swap_invalidate_page(si->type, offset);
+-		if (swap_slot_free_notify)
+-			swap_slot_free_notify(si->bdev, offset);
+ 		offset++;
+ 	}
+ 
 -- 
 2.55.0
 
