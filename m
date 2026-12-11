@@ -1,99 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 32A5E606A31A
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 03:27:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2FF92606A31A
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 03:27:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aAhW7sc5
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ejcdLemK
 Received: by kanga.kvack.org (Postfix)
-	id 3532A6B05BE; Thu, 10 Dec 2026 22:26:37 -0500 (EST)
+	id 0BB366B05BF; Thu, 10 Dec 2026 22:26:39 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 28F136B05BF; Thu, 10 Dec 2026 22:26:37 -0500 (EST)
+	id 045626B05C0; Thu, 10 Dec 2026 22:26:39 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 17DF66B05C0; Thu, 10 Dec 2026 22:26:37 -0500 (EST)
+	id EC3B46B05C1; Thu, 10 Dec 2026 22:26:38 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id CDF9C6B05BE
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 22:26:36 -0500 (EST)
-Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 35E041A089E
+	by kanga.kvack.org (Postfix) with ESMTP id 231E26B05BF
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 22:26:38 -0500 (EST)
+Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id EC64C40902
 	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 03:26:36 +0000 (UTC)
-X-FDA: 85530264792.21.B7EA6E0
+X-FDA: 85530264792.13.B162AEC
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf20.hostedemail.com (Postfix) with ESMTP id 90AF21C0002
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 03:26:34 +0000 (UTC)
-Authentication-Results: imf20.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=aAhW7sc5;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf20.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	by imf07.hostedemail.com (Postfix) with ESMTP id 48D0C40007
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 03:26:35 +0000 (UTC)
+Authentication-Results: imf07.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ejcdLemK;
+	spf=pass (imf07.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796959594;
-	b=tqTJt3OTjRqjCgg/wxaVIVoCbU62F2GogyUORACjSk0XInWQOELhTf21pECkX5jsxmfu/4
-	1gwLY4HUhcX6jQKfq2eHYzGdah3avuzGIGsApg52Usi0T6oCPZCSHVLXV7oK97uX5WTzOZ
-	5pBkuIEYAMf4976BGg8iiyjUeklGDZM=
+	t=1796959595;
+	b=otGDKR+TBjvmXUUCXfg5CzYmXz5e27USwitD3D+XF/SMdFtwsCBS73ffWNgULVEo34Dm9H
+	xffKl4I2iRFjA+ZIvzVU2v9HEQBOal81RJKZhynJIx3FqL8xcGo3P7PJxEU7rLs7Y066Z/
+	rEXD4KFPJ+FlGeFb8e379SdAvsZrI74=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796959594;
+	s=arc-20220608; t=1796959595;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=+Oj4DX+fLz+QK06nQLu5ymWx1Oswcw5nhR9IpGE61xg=;
-	b=iSt0Nysv2eTImk1ZmPKrEnsHkR82RpTSBW+H5R9XK8Y03nhSDrcXBOvYbdzg6OLYleK6Xv
-	dFyTv+gFyi4LHuHX0vSk3KyXuae0AShs69zk7yOyrsStXRDd7fmBcqKKe9IeY1Oek82juY
-	LOM+lWHMAX6CupR1WD+LRxqI5p51PBU=
+	bh=cfe5lkjA0+3RBuWxmd+68HmRoiJ0aCBHYEQncke3Ibs=;
+	b=69JQqaoj9cSGxoQYKXJxo26YrCiHlNa33BBwxoFmXcWDO42ae09aVE6Typj3H44LrhycYS
+	x3HuwvMiXtLMRyifYuDRnexhrjP0AV28s1cbEJhZjrXYS1mMHtMP1dUfxdWDzZJ9BmgsXP
+	OMojtBO3vE5uYS2J77/Dv2yfVkICWaU=
 ARC-Authentication-Results: i=1;
-	imf20.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=aAhW7sc5;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf20.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	imf07.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ejcdLemK;
+	spf=pass (imf07.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 284EB6134A;
+	by tor.source.kernel.org (Postfix) with ESMTP id DE2CF6242D;
 	Fri, 11 Dec 2026 03:26:34 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 214931F0092B;
-	Fri, 11 Dec 2026 03:26:33 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 530D91F0092B;
+	Fri, 11 Dec 2026 03:26:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796959593;
-	bh=+Oj4DX+fLz+QK06nQLu5ymWx1Oswcw5nhR9IpGE61xg=;
+	s=k20260515; t=1796959594;
+	bh=cfe5lkjA0+3RBuWxmd+68HmRoiJ0aCBHYEQncke3Ibs=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=aAhW7sc5s30W3qj69mO0RwvQdYU3OR+1hbjUlScmPyNXk5X31Wc8noySYi6uR3h0x
-	 dAuAdS2NvTdhpjdUT12722m5VNYFhQFXazgT96yHkIaBHez1+20FDpLd2YPW89kpoJ
-	 PjE67hYWC+eeRGPaIBB27hACMQmGShmCXQ9hlcUqdoHf1/BKZ+ku5ydslc2bCsOS3i
-	 beZY8vCYRuxLBFt7mTpFGvjHZEakA3akaTGoJjRW8baZDLKqBBPJg9e98/G3tVls3r
-	 5oHIhg/Wf1bwBhSgLAvuOjWMuihZKNhKzuiakn3kRel4xdtLIimZy0ZdMpBfLUWZM+
-	 ejvoOkm7B6iUw==
-Message-ID: <sashiko-outbox-262502@kernel.org>
+	b=ejcdLemKRYQn8UNGXdgsJS+UcgHfENC/NGNQJfdeS/M6UdXQIHJtVLrzraCo53HXI
+	 lyP9vjJVTVnsXPIegt//uLXCvq0NnU84YTnajxXUSNuoTPSXKVx2OGsWHFzpyzfOnO
+	 pN8IQ2Fa1Y9EZJjWMN6QLkr4A7APedOWXBGM2NPy3YW5Cp6RYJnZ7WLErkwmlVSL+z
+	 CzkP+vYlo+58UzJVLD15zIvHDX+9+8553wwN4xaeti0rvUnhxQTlVqDh+ZdP1j+C7q
+	 CutkRL8UfrisaHYJ7wj2l8FKTf6En98f2LdkdQh/JcSYgw7OsSjIJW2vkwlVRLPhKt
+	 gL9vkMHbGGtcQ==
+Message-ID: <sashiko-outbox-262503@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v5 18/18] selftests/mm: Add HVO pmd-split fault
- injection tests
+Subject: Re: [RFC PATCH] mm/secretmem: avoid spurious SIGBUS on concurrent
+ faults
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "James Houghton" <jthoughton@google.com>, "Will Deacon" <will@kernel.org>, "Catalin
- Marinas" <catalin.marinas@arm.com>, "Muchun Song" <muchun.song@linux.dev>, "Oscar
- Salvador" <osalvador@suse.de>, "Andrew Morton" <akpm@linux-foundation.org>
-Cc: "Kefeng Wang" <wangkefeng.wang@huawei.com>, "Nikos Nikoleris" <nikos.nikoleris@arm.com>, "Linu
- Cherian" <linu.cherian@arm.com>, "Mark Rutland" <mark.rutland@arm.com>, "David
- Hildenbrand" <david@kernel.org>, "Ryan Roberts" <ryan.roberts@arm.com>, "Nanyong
- Sun" <sunnanyong@huawei.com>, "Yu Zhao" <yuzhao@google.com>, "Frank van der
- Linden" <fvdl@google.com>, "David Rientjes" <rientjes@google.com>, linux-mm@kvack.org
-In-Reply-To: <20261210032427.1373164-19-jthoughton@google.com>
-References: <20261210032427.1373164-1-jthoughton@google.com>
- <20261210032427.1373164-19-jthoughton@google.com>
+To: "Qi Wu" <shijing.wuqi@linux.alibaba.com>, "Andrew Morton" <akpm@linux-foundation.org>, "Mike
+ Rapoport" <rppt@kernel.org>, linux-mm@kvack.org
+Cc: "Lorenzo Stoakes" <ljs@kernel.org>, "David Hildenbrand" <david@kernel.org>
+In-Reply-To: <20261210032522.27628-1-shijing.wuqi@linux.alibaba.com>
+References: <20261210032522.27628-1-shijing.wuqi@linux.alibaba.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 03:26:32 +0000
-X-Rspamd-Server: rspam11
+Date: Fri, 11 Dec 2026 03:26:33 +0000
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 48D0C40007
 X-Rspam-User:
-X-Stat-Signature: mxtgyr1hp83y8dspbn95dcawhsjb6upp
+X-Stat-Signature: pfnrxxhy6tz8wzyfs9xoef1czs8o7fje
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 90AF21C0002
-X-HE-Tag: 1796959594-504173
-X-HE-Meta: U2FsdGVkX1/d+S3GkHpQAZ3/5yFCsfXdZxyOL7jeu9Id6hfnyp7C7S8uuk2i5n8/hoNe3/zFm3tjS7Qjrh/HfzmeFrYmWLwW3h215FMc7xvsGCJpy0EEfhOpK14iZLopq4aWj3ExeSJ4ir8H4Fb/1WdGQoPZphhQj+vKHeCAPP/TtZ+abdphxKGzAyjI9FUKAMuFd8TqSByIRo2oCiVXKd41IBqtRrVOQsPV5e4lvr9jLTWpASY79rnMM8o9qxwWGYDt2vSXMiwHucyddtr8fT8sTbJ+NV0wQgkCim+lDGqfNTmlFul5HzBxFdGGXOCIPzNBGbIrS/d6V+wIC3vqwy3XSwVvXlW9LOekBUyFXPMLfeOEi+rN/K1MCPb1KahcwEcbb148DaTbN5pp8zRYYXOS6sPBiDXYiHX5MtAcPwf6MUnhbLMISP+vfLU19lzF/jBFAPcQI9etw+9zZQ1h831azROkMHw1Lt1ipbM1TMwR0uuJ8k7x6uPT/h12dDTBm8TBSLKBCU533c/cDryPceO2Mx65Wk3I8GUp96F09yu3IS8dceNnaKM00zjrVegfmwJXETtCRedJ5Vzp5uselvwih2jv+/iEcaIn48TxLLStUZ77DEdFRWZpTaN65a5KltFbeG/LQCdI7abfnNcnfBe2tNo6lqxjK65FgPbiYkCI0MWFAjmzItoqWAmh/FZlyUy/Rql7WlEYTEgFNotX0vbhbqmtfSvXelPzWHx7IuV6S35YJEeb/owfCTY8nJlwbBLoNrL9HR1hwN32bEbhmHQtxLxD5CuVLsrPvFScAsw12z1CeMFu50zuBLiwMfC1M17djPdeV8j5EpAJA0/gFbDXxu2SMQBYlzbPr1FTHR6tlNIGs+2lE9YDOAIqgBNDr3zrivG4qAwbbHGhttfgbIqhHwrH/yMwoygoEBhiBgQSQkbjl8VaZ61JpJLUhAgygElL2cxX1Npg6+38Q5j
- zXzaYJco
- GYE0kWxmFN8Od83rj86H/Z0EzwGX2ZaeufgArox7k8MRAfiTke6JQCIAzSV5JCznm4LGewY1vCMAgLeJ6XuBovm4pAqHgVg39FXmh1GoWxfGsiXYsNtgjPEcECRq8ifCfXcIH5+MOAOmbL45TubKeSRewQwY3rteXBXPArihpHeLNecX0g1/KChhDnNTpxwvbEHNALIQku1mA5DLh/BtXeflcuwlhP6GSmZwZlSLudnSWI+YHeez20hzXw3nv7B0WCfhw5pwrUJqHYxWKH6AujIsQ03bRAZTuXF14GlQwFSc4d4Y9ZhoS79AwcmR34y5C4S0X2qbTc1cZL2aUu5OlqrUrRD8E1OcswRJnepAQiDoYPapP9fT1DVMdh2QOhU4BJPjm7aIAlZs5dcR2OBkaQiJJrMusNXSGqNaIrGi7ttPwXyxNyXqzXVUasI+ReM38Lpw3kIY9DuRCdEB/8Pt+j7Jk7A0bVnC4a7aqL3ekUSCaMyS5RJrJpXjvvI9JRi3Hspcg+qXZMcvkIgD3UP4RbfCvWePdfRPYFZvIUKUdXNjZjIwu60CRFCo2DWmdwoOybHCwDkH6qmzkkt0qFfirvVHV7XK8fDSNUZghazsPTT0/18b3v3UZMaOhcVq57knvxnRWL1QB85OqjiCzDWSUEhZr7GvZSL96vXFGEL7HHgfYPBYxi2tyoE2vvb3KBPdj3FxHWhylYWXN+YMI7AHual/V6WrIeeabPTwQeUD9CMU6B4W1/Hpt8PG4ohtFiJmOlWYO9PnXgKIAaLveS2kb36f7cg==
+X-HE-Tag: 1796959595-407839
+X-HE-Meta: U2FsdGVkX1/S6dw0kQPzqoKtCq057cZewoQbaoZ2UVidGjtVOiM+0zi4eNkT2a403uReV6RLbg47xARBgts8esgidCMkZn7nRJHicEv2hlYpPE6H+ArZUrZIpktHqZPtw2cr+Z24f948F9XCB8dt+SNIrD4iRNavSYMeYqApqDBgYgf8seTxeM+owdCnsDL9H7CgAg3Dy2q6pdiG15z3v6THLVU+hkaX6SgdInGdnNCpwsfq70hDUqf6bOUsOfhji9ppzKaJgIZ0hdnGLgdGP7rVAbuR4B90wjlJAFX/g6t/TdvvV7tSxRzAY/saMz3Sa0znjMtWQwRb084ZPlWPo3As8N0aB6PqopiLZmhHlWl5sT/+ctnq72pNNjhY26haP0IUmil25aRrEbrzcXFoo0MT1l6YF5Rpy+4XL718VU1jcxZ2iTO+LMrTKmgzFgEovsrtTyBH3K3FMF/cz+k2mEzpdgXtfUZyI8jaqM3mODRXIz0vyT6BI3aTGVrS/pjxZqAdgBakWyiquD0evM7lXSjFRWdAXtPNv0c7ZbCLciyeJAf15Hx2jvm5+OYas1qyEqcJufxJMOXqdUrfCHees0jarSoqs2+aVsFR85qwtb31E+Tr1V6PoruRM+mGhejh86YtvKchUuYXcnn4Ot4Ds7k3dDkRIPMIJssaJnrPMDbwAQScai0j6x77u5wlok2wXQ+7mVK3VaWnLjMOy+MlFo7IPhx5dE2MUD/DdcVdh8fX6U5bS2bhRUSRKyxMlOs/SmDYnz5kuYfX4TjyMGe4sQ1TGDK6hloRdMssup9DfyzEmZl85Z8zZlLvapD5cDGjz8EuHDhvYXjKn3LhRhlE4betP+wxkaB3AbyTmr2koXhbPrL6wf6D2069Ee5DKN2HXJJMSSytfVxPV2ydmhmPc/fbXPO2FKIVlW097z1+074OsXCCOz3w2ZWCKpjPYq6w0rbup84D/GaostPqCnE
+ /cvULEkZ
+ Iv3miohrsd9OtucjKi8GsxCPv1yzcRINndz7vbUXvsRVdgyqigWpFppbY0t34w+1RALIjFAmvJwZa4qLQfNnIRHU7YuUsak1wFVz8MRR9My9xPmR2gFc1OvuaNvPK0OdWgnkDcqHXI4kJjSKi5AWRxkHLCo2CJSyoFYNnntZh+HhICx13Fewiw6q1QVF+hANxS8C7LNv2Pds0/zDgZ0XOk1o9RoM17ek18Q/FnBjFzJmB9ra+fPreagtOV2nBTjQQob3GzhTG86BbAq8c4mv7RDNF/sk5ID5+jjwzGukGk+Fy7tZgWWA8NslB7OQw103FOa/cxyH1pqUx10LBdmYwCF7crLiuMxMq3B4ZwYawAPU/fNTTFqP0gmbWdp4mcXzuvcBUr/B0UjYvrYc4SkQ0UiDRnLoCpE2XLjkEbK1G8dxTZkDcSUc3L+ODD0AezHOTAaf3kX1+vdJVPkmFxSF4+mXj+z6MjkLRSqJa7kULLnIqHnbNcaIV+HGtQ33pu5Hm+VpIeqYtFQ2z7qj8NhhOyB2a2P6Q20Bml4Hhgl4oewz6726FVIOXNzuRwYnZQlmnEQtebo1ymif8VJr0P0H9nKRkfkkVYVxy7ndqg+LXFmceaDVpsYBKUK13P59VphxV6T0dEr18BEdD4lM0oG1IsQp5RvsLmeUoEEgF60/KU2ZJGlPEIwcOymF67lRFzPmwn6Q391Ez6itQBaDVtc/RfJWs/pAPEcucmAZVY9Y0NoZB/XhXVIWDlrcwDC++AFSsvirvHlpFOW8nFp4=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -102,53 +96,115 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] selftests/mm: accounting_phase() miscomputes added pages on
-  drain failure
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] mm/secretmem: alloc_lock serializes faults across distinct
+  offsets and IPIs
+- [Medium] mm: unkillable mutex_lock() across GFP_USER allocs in
+  secretmem_fault()
+- [Low] mm/secretmem: unreachable retry label and -EEXIST path in
+  secretmem_fault()
 --
 
-commit 4bbaaa17b8993909c46b98aa0115240eebb00dd2
-Author: James Houghton <jthoughton@google.com>
+commit 70dd9647cde2f2a0b22fa19044bcf4c5ce6aaef6
+Author: Qi Wu <shijing.wuqi@linux.alibaba.com>
 
-selftests/mm: Add HVO pmd-split fault injection tests
+mm/secretmem: avoid spurious SIGBUS on concurrent faults
 
-This commit adds a pmd-inject stress phase using fail_hugetlb_vmemmap_pmd
-to hugetlb_vmemmap_stress.sh, running it before accounting_phase() so
-vmemmap PMD splits are exercised before later phases split them.
+This commit adds a per-inode mutex to secretmem_inode_state to serialize
+folio allocation, RLIMIT_MEMLOCK accounting, and page cache insertion in
+secretmem_fault(), preventing concurrent faults on the same offset from
+charging twice and failing with a spurious SIGBUS.
 
-> diff --git a/tools/testing/selftests/mm/hugetlb_vmemmap_stress.sh b/tools=
-/testing/selftests/mm/hugetlb_vmemmap_stress.sh
-> index 8d373b5bea290..0c4c965e0e463 100755
-> --- a/tools/testing/selftests/mm/hugetlb_vmemmap_stress.sh
-> +++ b/tools/testing/selftests/mm/hugetlb_vmemmap_stress.sh
+> diff --git a/mm/secretmem.c b/mm/secretmem.c
+> index b3f79ad56790a..d977db890ba7f 100644
+> --- a/mm/secretmem.c
+> +++ b/mm/secretmem.c
 
 [ ... ]
 
-> @@ -394,6 +397,7 @@ accounting_phase() {
-> =20
->  echo "$marker" > /dev/kmsg
-> =20
-> +stress_phase pmd-inject fail_hugetlb_vmemmap_pmd
->  accounting_phase
->  stress_phase stress ""
->  stress_phase pte-inject fail_hugetlb_vmemmap_pte
+> @@ -127,14 +130,41 @@ static vm_fault_t secretmem_fault(struct vm_fault *=
+vmf)
+>  retry:
+>  	folio =3D filemap_lock_folio(mapping, offset);
+>  	if (IS_ERR(folio)) {
+
+[ ... ]
+
+> +		mutex_lock(&state->alloc_lock);
+
+[Severity: Medium]
+Can mutex_lock(&state->alloc_lock) block unkillably while the holder is in
+reclaim or OOM handling?
+
+Since secretmem_vm_ops has no map_pages, waiters enter this mutex holding
+mm->mmap_lock for reading and mapping->invalidate_lock shared.  The holder
+runs GFP_USER allocations in folio_alloc(), direct-map splitting, and
+mem_cgroup_charge(), which can block in reclaim, memory.high, or OOM.
+
+If a waiter is chosen as an OOM victim, it ignores SIGKILL and cannot exit
+to drop its secretmem fd.  Since __oom_reap_task_mm() skips VM_SHARED file
+mappings, the OOM reaper sets MMF_OOM_SKIP and the OOM killer must kill
+additional processes.
+
+Honoring FAULT_FLAG_KILLABLE with mutex_lock_killable(), and unlocking
+mapping->invalidate_lock plus release_fault_lock(vmf) before returning
+VM_FAULT_RETRY on -EINTR, avoids unkillable waits.
+
+[ ... ]
+
+> +		folio =3D filemap_lock_folio(mapping, offset);
+> +		if (!IS_ERR(folio)) {
+> +			mutex_unlock(&state->alloc_lock);
+> +			goto mapped;
+> +		}
+> +
+>  		folio =3D folio_alloc(gfp | __GFP_ZERO, 0);
+
+[ ... ]
+
+>  			folio_put(folio);
+> +			mutex_unlock(&state->alloc_lock);
+>  			if (err =3D=3D -EEXIST)
+>  				goto retry;
 
 [Severity: Low]
-Can accounting_phase() miscompute added and report a spurious memmap
-accounting failure if pmd-inject fails to drain the hugepage pool?
+Is the -EEXIST retry path still reachable now that state->alloc_lock
+serializes insertions?
 
-The script runs without set -e, so if drain() fails in stress_phase() and
-returns early with nr_hugepages above orig_nr, execution continues into
-accounting_phase().  There, base is sampled via memmap_total() with those
-leftover hugepages already counted, while added uses got - orig_nr.
+secretmem_fault() is the only path that inserts into a secretmem mapping,
+and it re-checks filemap_lock_folio() under state->alloc_lock.  If
+alloc_lock is kept, filemap_add_folio() can never return -EEXIST, leaving
+this branch and the retry label dead code.
 
-Subtracting added * freed_per_folio from base then double-counts the
-undrained hugepages and triggers a false accounting mismatch.  Sampling
-the current pool size before set_nr() (or skipping accounting_phase() if
-drain failed) would avoid this cascading failure.
+[ ... ]
+
+>  		addr =3D (unsigned long)folio_address(folio);
+>  		flush_tlb_kernel_range(addr, addr + PAGE_SIZE);
+> +		mutex_unlock(&state->alloc_lock);
+>  	}
+
+[Severity: Medium]
+Does holding state->alloc_lock across the entire miss path unnecessarily
+serialize first-time faults on distinct offsets?
+
+Concurrent threads faulting unrelated pages of a shared memfd_secret
+mapping now serialize behind one mutex held across folio_alloc(),
+direct-map splitting, mem_cgroup_charge(), and flush_tlb_kernel_range()
+(a synchronous all-CPU IPI on x86 without INVLPGB).
+
+Holding alloc_lock across flush_tlb_kernel_range() is unnecessary because
+filemap_add_folio() has already inserted and locked the folio.  Waiters on
+the same offset also call filemap_lock_folio() while holding alloc_lock,
+sleeping on folio_lock() during finish_fault() and stalling other offsets.
+
+Calling filemap_add_folio() before secretmem_account_folio() and
+set_direct_map_invalid_noflush() would serialize same-offset faults via
+the page cache and folio_lock() without an inode-wide mutex, removing the
+folio on error and guarding secretmem_free_folio() with folio_test_uptodate=
+().
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210032427.1373=
-164-1-jthoughton@google.com?part=3D18
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210032522.2762=
+8-1-shijing.wuqi@linux.alibaba.com?part=3D1
 
