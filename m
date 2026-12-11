@@ -1,99 +1,92 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1F335606A31A
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 01:48:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B7A13606A33E
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 01:49:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=email-od.com header.i=@email-od.com header.a=rsa-sha256 header.s=dkim header.b=JfDBf13P
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RmIpVF+y
 Received: by kanga.kvack.org (Postfix)
-	id 564326B05B0; Thu, 10 Dec 2026 20:48:26 -0500 (EST)
+	id ABB3F6B05B2; Thu, 10 Dec 2026 20:49:29 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 513456B05B1; Thu, 10 Dec 2026 20:48:26 -0500 (EST)
+	id A92A66B05B4; Thu, 10 Dec 2026 20:49:29 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 429BE6B05B2; Thu, 10 Dec 2026 20:48:26 -0500 (EST)
+	id 9A9CC6B05B6; Thu, 10 Dec 2026 20:49:29 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 177CA6B05B0
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 20:48:26 -0500 (EST)
-Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 8A251C0710
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 01:48:25 +0000 (UTC)
-X-FDA: 85530017370.14.0630FB7
-Received: from s1-ba86.socketlabs.email-od.com (s1-ba86.socketlabs.email-od.com [142.0.186.134])
-	by imf08.hostedemail.com (Postfix) with ESMTP id 99752160008
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 01:48:23 +0000 (UTC)
-Authentication-Results: imf08.hostedemail.com;
-	dkim=pass header.d=email-od.com header.s=dkim header.b=JfDBf13P;
-	spf=pass (imf08.hostedemail.com: domain of 4504.82.35ca3000027986b.20e95ef64b8bbbf8b82a72740f0d5b80@email-od.com designates 142.0.186.134 as permitted sender) smtp.mailfrom=4504.82.35ca3000027986b.20e95ef64b8bbbf8b82a72740f0d5b80@email-od.com;
-	dmarc=none
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 6AF406B05B2
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 20:49:29 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id CFB311C42E1
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 01:49:28 +0000 (UTC)
+X-FDA: 85530020016.12.9B8B0B0
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf06.hostedemail.com (Postfix) with ESMTP id 362F6180006
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 01:49:27 +0000 (UTC)
+Authentication-Results: imf06.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=RmIpVF+y;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf06.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796953703;
-	b=27Nr25bbJs8XRCGVAg2FJJViigp62sMEZLOCzCWnZMqOTfBZAm7spMtnHEawxKxp8WhcY6
-	wyD0ukTQMAz2Ul89V/gWYL8QwlU/cEVQB4pxgFzbxCMz0IlFj5xuxlGpW7t52mvBi9J/dC
-	bZo22KmaMh54uc/V3FAEprayj3t7zGw=
+	t=1796953767;
+	b=U0yYA1ZGFyCg9SzTF8r13g1BTcQ5XSPupJgW45tTOpxun/fxg/m1GB9AUZK2J9q+SEhcpa
+	b/57gxfzPRr/9XiEZkoJJvzxYJQUDNGW9AUoNfxG1q7+3KJli2XyDETzcEKIKAJIrAWkZ0
+	cYlPIghZ2wFyEO5mgFone6hfbVKcgBI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796953703;
+	s=arc-20220608; t=1796953767;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=juHH06reciELabSs/7EUbmaa5mD8qryQoc7m2Q8FyWU=;
-	b=z/TQiAqEF0FhLvKgrkrM8+wpVmqwNZcgZze3gRnChTPE4Ja9l0I8wZ+evCuSJx3KP9++Pv
-	NsMyMtwD4M1iE7v4oxskuscVX3LjVesX49Y09FoYfzNrKVWl5A0lDQce73qTO26lwmLgNf
-	sce6FhuNREoEBmhgPlVRKQveIxcdAXI=
+	bh=rgbau/grmiksLU0e3UAYD0/ecOEL/cHHjWUpUz0otRk=;
+	b=WmiVI4HPgQlq23TD87ssBtAn4A7QS1c1anBVKTFTN5TeNLfCEAJ8cVEFzACYtIt5WwpQeY
+	ltTa6fDruzY+D3s78QdZo3SiTv3qSIW0Lu+1ce56R3lI2wWyji+o0bKVX7SKqw527Kdi6I
+	59iSDA0dDL2WidfUjMBo0Epe7SE0uLc=
 ARC-Authentication-Results: i=1;
-	imf08.hostedemail.com;
-	dkim=pass header.d=email-od.com header.s=dkim header.b=JfDBf13P;
-	spf=pass (imf08.hostedemail.com: domain of 4504.82.35ca3000027986b.20e95ef64b8bbbf8b82a72740f0d5b80@email-od.com designates 142.0.186.134 as permitted sender) smtp.mailfrom=4504.82.35ca3000027986b.20e95ef64b8bbbf8b82a72740f0d5b80@email-od.com;
-	dmarc=none
-DKIM-Signature: v=1; a=rsa-sha256; d=email-od.com;i=@email-od.com;s=dkim;
-	c=relaxed/relaxed; q=dns/txt; t=1796953704; x=1799545704;
-	h=content-transfer-encoding:content-type:in-reply-to:from:content-language:references:cc:to:subject:mime-version:date:message-id:x-thread-info:subject:to:from:cc:reply-to;
-	bh=juHH06reciELabSs/7EUbmaa5mD8qryQoc7m2Q8FyWU=;
-	b=JfDBf13PbjBI/xMLfQjjgBUtPJ2v3d9+pak3IQQiGYmlFyoDe683Bj01VZPKlZIUvHeL72PVvUIW0H4o+/jv2ZavC18pmLJtSCEobS6FxrPclz+lxlYoPy0svIzMlZx+yyoVy7qjOrWa/5tak0ZTHLIiA/rRQW856Uq9dd9zDkc=
-X-Thread-Info: NDUwNC4xMi4zNWNhMzAwMDAyNzk4NmIubGludXgtbW09a3ZhY2sub3Jn
-x-xsSpam: eyJTY29yZSI6MCwiRGV0YWlscyI6bnVsbH0=
-Received: from [192.168.0.216] (unknown [67.149.241.172])
-	by nalramli.com (Postfix) with ESMTPSA id 2EF102CE04A4;
-	Thu, 10 Dec 2026 20:48:20 -0500 (EST)
-Message-ID: <e2b7d945-8325-4248-8c94-88a2f0ac8a05@nalramli.com>
-Date: Thu, 10 Dec 2026 20:48:19 -0500
+	imf06.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=RmIpVF+y;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf06.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 4A23D40565;
+	Fri, 11 Dec 2026 01:49:26 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 044C11F0092B;
+	Fri, 11 Dec 2026 01:49:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796953766;
+	bh=rgbau/grmiksLU0e3UAYD0/ecOEL/cHHjWUpUz0otRk=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=RmIpVF+y0pQv4BGuKX9FzofKcBEN3TfZdAhW0r9cTSze/wBggRcab9RTM0ogkQOK1
+	 459WORMjarf57VlYOo4Q5CmBbVadjJ58WJnV7pElEqg8n6bP/bux7j0P7ChM9MCKd/
+	 uZ/i90Q1vzTQ9cANX9T2iIohwbvSitdxXE1+TkagAz0RZyW91AR7Sh86P8Rp9dPCN6
+	 r84fZQz2A6qpQaUYd8rmth1rBdaWMe9xes/X9z5ipwSmvlCcU+UjLeFVEFk/COgodD
+	 zbYLjcuLSj0tPluH4W6fU860f3T9GuYL7wnVhBMRCdamsQ/0NDlFXchf2Zl725TknP
+	 1GT8q512FSSvQ==
+From: SJ Park <sj@kernel.org>
+To: Guilherme Pinto Barros <bxrrosbusiness@gmail.com>
+Cc: SJ Park <sj@kernel.org>,
+	Krishna Iyer <kiyer@crusoe.ai>,
+	damon@lists.linux.dev,
+	linux-mm@kvack.org
+Subject: Re: mm/damon: CPU TLB hides THP accesses (damon-tests THP 'always' case)
+Date: Thu, 10 Dec 2026 17:49:18 -0800
+Message-ID: <20261211014919.93383-1-sj@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261210161528.13158-1-bxrrosbusiness@gmail.com>
+References: 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC mm/fs 0/1] mm, fs, fadvise: Introduce POSIX_FADV_PIN /
- POSIX_FADV_UNPIN
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: mingo@redhat.com, peterz@infradead.org, juri.lelli@redhat.com,
- vincent.guittot@linaro.org, dietmar.eggemann@arm.com, rostedt@goodmis.org,
- bsegall@google.com, mgorman@suse.de, vschneid@redhat.com,
- kprateek.nayak@amd.com, david@kernel.org, liam@infradead.org,
- vbabka@kernel.org, rppt@kernel.org, mhocko@suse.com, kees@kernel.org,
- acme@kernel.org, namhyung@kernel.org, mark.rutland@arm.com,
- alexander.shishkin@linux.intel.com, jolsa@kernel.org, irogers@google.com,
- adrian.hunter@intel.com, james.clark@linaro.org, shuah@kernel.org,
- oleg@redhat.com, elver@google.com, brauner@kernel.org, tglx@kernel.org,
- linux-kernel@vger.kernel.org, linux-mm@kvack.org,
- linux-perf-users@vger.kernel.org, linux-kselftest@vger.kernel.org
-References: <20261207025825.1253994-1-dev@nalramli.com>
- <20261207222109.2c2f9510f835a9840f11d3b6@linux-foundation.org>
-Content-Language: en-US
-From: "Nabil S. Alramli" <dev@nalramli.com>
-In-Reply-To: <20261207222109.2c2f9510f835a9840f11d3b6@linux-foundation.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 99752160008
+Content-Transfer-Encoding: 8bit
+X-Stat-Signature: j643m4oztgyjckbrkn7d3ouogrewuq96
+X-Spam-Status: No, score=-9.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Stat-Signature: 35by9odg7enyo4xgx3pmjx6pa9akus45
-X-Spam-Status: No, score=-5.7 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
-	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1796953703-454366
-X-HE-Meta: U2FsdGVkX1/NCLqkz97dhDY+vdMo5IuDAAhMFlEtYKfDgUtrNY4wvjjHKJHt2MNvunqgRNQrCchfeEbJyQ9qMm3/eas2/9h5FsfddLlbBZHWiB8yWNZPi9MhK0eTl2QMXaX/mXUuLyhTwe6HQDB797tVF0buaXFCBvOJVj0qZhuI5jAxeug0ImlUrU+yeT+Tz3eRiy6KdA2NEHqY7X6PydTYktJj/qWdIrkrbKv1BP2WxLkMoTF3EWoOSOn2ngLO8n5SnsBXYPdix5CIguK7toek5JJsYhx3GN+vQ48cncidHaBPY4k0UiQjq5Kl97HX7c5KRaOyL80a3YHl7QzqIT6bJa6klfLy8MAeZuSm95fVrTfzsoytoql4eg2mpl6hMcuuyU1/IA/ULcDX56fvE3Y6Q/HoTZWYMutCO/F+zp+DHO7fTfmo3Lny37q7Xb3YE57X5M++b0B6VSnFXVeY+lAjSfz82esS/qxq8njgUTvC3AR8GFSZ0Ws4nm8p92tHwWFJD+KmRoqKP/xxhTEtTjFCUb9X0A8MUDstdHXKxyQF898DJtIoY/I/vLMatHyE8tDXCujRvDII5U9nvlql9BxQH73foEIdc/s44oKgFwWxrf3IHm3WVhAlVWikPwiVfPlCKwT2P/ZG1yAgd7he80dGcfUCiaxfSFwdJlHDjj2nDYY/WWAjiMTM931Da4DLZGGQnd79Akz043xuY+eCAVmOIYXxFvMGYUU5fWb3lWAHbCLO6orOb4UjEskSjCrRQf44sMoAOE+uvZX3lPQ1OfIM3HlxSJW4WshN+ekHUbii9O7EfmaTWvdkXFWXXBkgAL8cCXO3cSEhrCpnSYh3C9Pv6whL8yszkpWtMN7yxAhHvNUX17kKOgB/Vnyy/JgPCniEK9UyWlEdQyHXNLvP3Q9zFZufF8HxMsV01vHj4XTswBG1K037BbxaxsB0quwCNktl8UIHpNJXxQttxxr
- lS3fAsTI
- rm2VMluMRpz9T0gph81HvQKbnNi7vdA4XTPPpg4Z+c/7oJdzdUmAzpu8PMjoDyWa3BZythcKRUfUX611saYjRlCZ9IGx8jShHDgXU6U5O3ce5dCPV0XpjCsXwjDvuvK+7SvV6WTg2x+FeCqNPCmd3VKnax55T91gy0yPEe5zOQDZdto8qVtE1lp9TAdoz63sWUziraj/xhnMPVIf/ZMJJ0wd358T8JqqT673ukGObhCkDtz8Qqtczs3WNFfKcU1X6pdK9oI/TLUzFxoWWkF+vqOlAkb2iCMsZWEYSCjEnh8YdtLT3RNgUmfZOqSS5+/6bbV/23SrVpaR7qxcvYxABsHaqv+4uJfJtZfYUWeBn0NcCidd+iFKIK33QXQSc4M70CzHd9XJ5nffwpuTTJgj0Hm8d0MlRz5AoowM3JYabQlfcI2yOpzL8mrV3R4rCxxbcfkTO7xJecxvU3I5UODZEYSH3YfjOnnIlp6m/uxg9Dxl3cB6EINs91GRGvSsQouuICRrYRgCaAjuhNXxXCEWZwaT2Qt3E+zDYsT2wFcjnXr34QYsN/vuz462Epkx/iLkzR6XUgnCMPAkWJAC+Mrs/7smxFsHvno/3aeJybKTi4pHP5ptBM7JYUydpoJDDqkJAcyWkPzS9gDuOtzCpLxOzwCAIEDLCGzPKtpM13v/kKIWcrwjvyy7+FTap12w8K9J+QCRNI+ae6x9qgV3oIfqTDBsmBA==
+X-Rspamd-Queue-Id: 362F6180006
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1796953767-808115
+X-HE-Meta: U2FsdGVkX18VVBSusnoe7/TIr6w3fm/649N+MSqGpcFpx55qsEbQFFKeu9gbd+5dFrU9qmfeZ/juBq1FpqnsOGQ8+4b7s9U/NXWrT+YJNbrqU2rz8BDFAeMRkXnPzVcrq2AOKlCsaN9YeKcXMxvw4A/Xc3WCkgBU/TqA3xoJt4PmmhDS4GM1GjOWFYFrcNOO4/Wi97KwXnKlc3jahy8pI5vnKh0A2kGteiC1JjRTwf6Ovdww0oTLZk3XJ3HA+YdTniFta8ljCENCpBC7lBbCLxZMjUIDrxfOV+/lhNaT3lK+ypMXkKBXkYW+RB/J3m3NSiIbDacPba2NjZzdGN/cCM4Y0i7aomOBCuopjHCJMYeSy3iTbnkoFto8wx9p/sEdu6z0cR9ZsQGe1gV4tvcqdbvL1W9ec69WVsG5/YllYj+TiHiAol4wTQu/QNu0nSNh6LcCSqO8Q2n5LM6bn9IkAXgj5R6bpM4h9WQiMqDdQY8XAFc/kxvbfI1PB2pY/2F+/ybH7pFvVnMrhE6NImgGdSJGkqQAonPYscqVXhPTdG0VYLKOKh3LR6mnWY8YhMlCW5ET8tkoFyS+0J+75l9qV21hNUMntt46LMf/XcTn2glpjogVulcs01zpliC6m83r1dCCgjZhoQTn2gTaubvo35x+EHu9vZjhB8tqy3truhXwnWFghyAk5t3PmBTmvXqDbjDgDCDFKpnx8WY5DgfPkAtzn/rp6k7xKZnu+joqA7egN6+HVlMZCgDTmm6u1u32fAcP02G1tpIvx8EXh0tYQ7pOkPC0fjG4kpo9rm0SwYWEdBUpLiGlw35o276SoYIPq6Cvi0gQiZ7NQa+2JSWZ2vmPJtJRwMQYUnlFwiRnCVemneQoW9AwvlGyiubOa2K5g6vmSCOdREHicGPoqP12Eb9dSLRsoLd0nQCWFIB2EyXnJVubmNB1BbHFHTd0LLS3CBoLm21jB53gcXVy4A8
+ 50yOoTfm
+ ogommeximYB2WsGOXluq4OwLfqlB43blcrDN/6BJ2fRH2kz0kkUdiUCxeMTua8feMGGgXYFn0GCjXuZP+pzAF8X28UP0n3XL/iNKKtX2THaKsLCe5E4QhGELMz2bzJwr+atLHsBSubK7xWCifatfs6++S3xdhd6LKN2y+dmzEjWlTJqslhARSRPTPVBwd1pKNaMeA9omN8SFGWxhc4knk1cgKsszCu1zS2g355wjjFUNTnIVMT6xKVYzSny/R63ml2oPAS2yAJx7e2IupTrz0sjGcU+5ISj71JW21xHpnvHFT6zeAwa2XZtf1iL2rFTCiM20Z/BiKKGj2gewDatW7mmmyX8yXo6mz6kZpzvRfCehoST5eUjDwCGi6ZlVR8NUfVu7Ql8bdJsZWpI2uJmfl4DgZhNO7NwsMI9fF4/UKO6wLv4ZJtFfSRHB/AU0eTXZ0jBStOG6H87L/vb8Ugdy9jJPERVRQAoLocaz5
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -102,27 +95,39 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/8/26 01:21, Andrew Morton wrote:
+On Thu, 10 Dec 2026 16:15:27 +0000 Guilherme Pinto Barros <bxrrosbusiness@gmail.com> wrote:
 
-Thank you for your comments.
+> Hi SJ,
+> 
+> On Wed,  9 Dec 2026 18:13:40 -0800 SJ Park <sj@kernel.org> wrote:
+> 
+> [...]
+> > But DAMON show some access after the program access >=2GiB memory?
+> 
+> Yes.  With THP, 2, 4 and 8 GiB of hot memory give 18, 17 and 18 out
+> of 20, while 1 GiB gives 0/20.  The cut matches the STLB reach of
+> this CPU (1024 x 2 MiB = 2 GiB), and masim stairs keeps only ~10 MB
+> hot at a time.
 
-> There are obvious DoS issues with permitting unprivileged userspace to
-> do this, presumably solvable by observing RLIMIT_MEMLOCK.
+So increasing masim's working set size in proportion to the system memory or
+STLB could be one of options to make the tes more reliable.  I didn't have a
+time to dig deeper and prove the approach, though.
 
-Good point, I can put some safeguards into this system.
+> 
+> [...]
+> > I'm planning to try both when I get some time later.
+> 
+> I saw DAMON_PREP_SET_FLUSH_PGIDLE in your damon/next tree, still
+> without an implementation.  Could I work on it, starting with vaddr?
 
-> But isn't the simple answer to mmap the pagecache, mlock it then go to
-> sleep?
->
-> Turns out, there's an app for that ;)
->
-> 	apt install -y vmtouch
-> 	vmtouch -h
+I have no reason or right to block anyone from doing something.
 
-But this patch provides a way for a userspace application to make the
-request directly from the kernel, without having to install a separate
-tool to manage the pagecache. The application already knows the file
-offset and size that it wants to pin, so wouldn't it be trivial to just
-call fadvise with the new hint?
+Nonetheless, I'm curious.  Could you elaborate what exactly you are trying to
+do about it, and why?
 
+
+Thanks,
+SJ
+
+[...]
 
