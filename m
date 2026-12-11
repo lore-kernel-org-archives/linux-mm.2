@@ -1,147 +1,92 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 46D66606A684
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 17:50:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E1BF4606A335
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 17:58:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hdBB8BQ+
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ni0bQkvp
 Received: by kanga.kvack.org (Postfix)
-	id 3F1666B05B1; Fri, 11 Dec 2026 12:50:58 -0500 (EST)
+	id D2AAB6B05B4; Fri, 11 Dec 2026 12:58:48 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 3C93D6B05B2; Fri, 11 Dec 2026 12:50:58 -0500 (EST)
+	id D02356B05B5; Fri, 11 Dec 2026 12:58:48 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 2B82A6B05B4; Fri, 11 Dec 2026 12:50:58 -0500 (EST)
+	id C3EC06B05B6; Fri, 11 Dec 2026 12:58:48 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 9693B6B05B1
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 12:50:57 -0500 (EST)
-Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id E474AC0B00
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 17:50:56 +0000 (UTC)
-X-FDA: 85532442912.21.5C81022
-Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
-	by imf22.hostedemail.com (Postfix) with ESMTP id E3898C000D
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 17:50:54 +0000 (UTC)
-Authentication-Results: imf22.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=hdBB8BQ+;
-	arc=pass ("google.com:s=arc-20260327:i=1");
-	spf=pass (imf22.hostedemail.com: domain of ekffu200098@gmail.com designates 209.85.210.169 as permitted sender) smtp.mailfrom=ekffu200098@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
-ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1797011455;
-	b=iGHpR2bBI9/WLcE86igZq12pAy8WMUM+r8XGJ0kYb3APSH8lUDhI+scNmxtc2vt0MOcjFm
-	VTeI1dzO5A3CTpkFJiuahN7V4/KrgC13EzGWx4TbG5/DFuqPeiqZcM3ParP2d4azQV8033
-	ThBh8tfez4M+nLm0wGQRdr73gPgE0b0=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797011455;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 59F5A6B05B4
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 12:58:48 -0500 (EST)
+Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id BB1251C3CF0
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 17:58:47 +0000 (UTC)
+X-FDA: 85532462694.01.B4943B1
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf05.hostedemail.com (Postfix) with ESMTP id 0A844100009
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 17:58:45 +0000 (UTC)
+Authentication-Results: imf05.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Ni0bQkvp;
+	spf=pass (imf05.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
+	t=1797011926;
+	b=GNe7QnVL3uu/BGcYHZkgHZLml5KPGfhWS8e4562mYN2XSmiko78heOzrc7V6fW+jncQRYo
+	IOOYd5g1i5upjPsRjHhak4e1nD+8gB0qkyqlS/HAfrqSU7Gt9fxSs8kpv91dqQxixOkMy+
+	lbfJ2RBNkpVCOqAWDQkrmQ3j8gUfDPU=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1797011926;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Kzc6rTeu+RE2VfWSCF39VS7DaDxrSbiXFJTwiEDaHDc=;
-	b=4yUKWd35bak4fT2t4Idmz9VI2kHiDGdVaridrTLplzjiKO29BVTabcHB96B7+Vw+JBtPJE
-	PSePatuKVIcQiUxnQdGRvPjb99olXhg0iZNSkvob1zXpUdhE/PItwY6NvTkEVExWfHrg3s
-	lPHvJyD0L+pLQMUheZfHZ3Q/YvXg2OE=
-ARC-Authentication-Results: i=2;
-	imf22.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=hdBB8BQ+;
-	arc=pass ("google.com:s=arc-20260327:i=1");
-	spf=pass (imf22.hostedemail.com: domain of ekffu200098@gmail.com designates 209.85.210.169 as permitted sender) smtp.mailfrom=ekffu200098@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
-Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8e0bcaeed37so1050500b3a.0
-        for <linux-mm@kvack.org>; Fri, 11 Dec 2026 09:50:54 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797011454; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Bbn+fYDr8ULFZ7Yi2sZuKDc08i9moauvWK2Lp4d88v+2acPkCvqSw9ybVRPtbbHm/E
-         zh65PbcuuNdbkAE2dBkMC/ueC4soGDjo/m7gcWj7Gam8aQp17oJib0eSL7j6/4cgdxqC
-         CqQPmse/buYFGZLPuKziWThC0a+kKY2svvBRg/zn3up+CtzdgrMoctt8RYOogJBMWLMH
-         DVdMuLK+PuSoU5CgLT8Ka8+ar6dWvdRqiLPlRWdryA9FbUE+UXJM3UwQ6oqoxnT3DfM5
-         xQjefk1nfVBKndwGp7weTJBpkt4taFEky8WHjbgRwl8W/g3M0+nyyqKUrC1T6GEohDdv
-         rhsg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Kzc6rTeu+RE2VfWSCF39VS7DaDxrSbiXFJTwiEDaHDc=;
-        fh=nbQZU/PnA6lWFtaygO+UPRn88KP+q3lCb0kzKc4XHWg=;
-        b=iuJEHMNwVgpOF/3Y8cRDtt8lO11GQMtxM6Mh6OVXSnVEp7sVeEmKXnGT0r5xGlUaIk
-         FQCVcd/B6GPd5CoEVfd60gdveR3FP/2NenOAU3dNN+NPBigfbeqkqAxvDAvs0ukaoMDC
-         gjPCbhKUcp5k//e6Q4az+Uq55R6WuATeEyg6GRzvcXpFq5zC2L3H2lRzU3x5CuUsHzBO
-         N5kzMZywASuSF3sqS38zzk2vjEeAY3dZSNWT5AVb4mYV6KknEp5lJ+YD38WlaW1p0DOT
-         C1Vyiu4VXAdMDfjx9cjd6ibovMaO7oxxPgJjtGrioRwudd8J1OsYbd035CwAXvU0AWm5
-         XbZw==;
-        darn=kvack.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797011454; x=1797616254; darn=kvack.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Kzc6rTeu+RE2VfWSCF39VS7DaDxrSbiXFJTwiEDaHDc=;
-        b=hdBB8BQ+Ab+ILbW/aIRfQY/bLfg1SAHP35ZQ6K25czHfbc8AGbx9KAq3EFuixksY2s
-         E2L3hHF9DXmJh4a/AjbdnB0S00lclrZmJCaiy5Aqz26ib/LpwJaHAoexjdOpAkLXRamj
-         GZSo27gZAQEY8zUapCcwyO6R5Cp2BSd18REWFT/Hkuw4twROHdB0RkkD5vFXDZvBOxG+
-         n3RFT/MNTzb2zqI+gd5dxU719HYAbNMVD3cea1Ceq/c3vZMMRaF2410hvhO4NyYtmkzX
-         ZORZTD07AI8AwRMc3AHsk/vKPTy2AQjG2xdTTfDzQUZdIqKvRuCJLhAyCQdLIDlIA/1k
-         fHPw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797011454; x=1797616254;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Kzc6rTeu+RE2VfWSCF39VS7DaDxrSbiXFJTwiEDaHDc=;
-        b=yICqbma2yWDG82tzVB0K0U3vmNLS0dG8/CTNmW1u73Jy0TDc80sh3cepg+sQr1jkzU
-         Pu6hd0+AAutGDwXTJWlcqB5RbZO5ntB2Go2WQdOq2EMhLMGJYuGzAA77iyhC2OtyXlh/
-         LFojsUzSxj9Skc2aNdyyxKEt59+jInI5s9ZrWo4HLI26MGLCtCE9a/1gOvsrMC0m+CbA
-         yZ4PbHk7xxB0sS/GLzM9fZZEG5i5R7+OmfjvrnTT7gUYYSuyNONI6OLl29KI4cPmuzM1
-         FVyd9hEu98ZLvYizpDV3eitJ/5c2oN0+T5MVaCnkzL7hV77dYMY7zmU3cjbv6+T/D77p
-         9Miw==
-X-Forwarded-Encrypted: i=1; AL+hErH+7jmHOj22pdkfngyBtt+JQUqRJpdcbWdrPB6egJUkZqnhWm0mRDMnfM5H6AHH//KcUC+eqySOiQ==@kvack.org
-X-Gm-Message-State: AB4q+uGBZQpXlg3IU95f8Lw+YFde9J1Ga8lCFz7M7qIC8uYLLhsPQml1
-	zjyWK5U0FveUlNpzwu0ZkhpeWaWi7ITdYQ42B56xHGb3jeiXOkkOznz9hHsrSjnUHjSB1k0WRgu
-	QKJIJaK/RD4yWQsb//rvVAX3WAhjozbM=
-X-Gm-Gg: AZFdTZd2ejjXEsn7DGaqYxuuFCOwiN1i5P383b0OW5ifv50FgP4U9oelC19cHUeQmEp
-	UZpfZM6JJRT4dMUNftqi9yOgsukBt8VIsaZCndZZtG1Z2RBCjKyVNVfAxrMPZEzuxMhtirB2K0+
-	6DDPoDWFiTETounM96q7HqCuthqBxZ3r3L/fU/Ali/0se8SuFCLLZ3LwOxQpKbKAU44VzxP5Ekw
-	rzirypDdmHSD2LMEB6+yjR4A2koWGdoIijsE905MwJP+A+Fo+P+88AuXO/xVZrvLt50udgodkYD
-	DbSxjbaTUHwfzNSKdFKcGCrhK5EjlY+Ih7gsHdU3ouaylOR5Vr/f3pX0Vh1h5S3MaihnMtZT6Gi
-	a2qegvoGgq8KtXAbEZvYxDjM20sryjH4rqj3Fj2jPvbvxPVeZXaNG2zYRVwqvYNeKpb4NBVMHG3
-	BMeAevyVslfUX52X9FcgvQ8RXhuGQBDQg92wEWoUIM69wGKy8=
-X-Received: by 2002:a17:90b:1e47:b0:3b4:1a5f:8664 with SMTP id
- 98e67ed59e1d1-3b8ba8a6ee2mr2793012a91.65.1797011453541; Fri, 11 Dec 2026
- 09:50:53 -0800 (PST)
+	bh=rg+LugedIJCyBq0KKd0zqPnkaN82bdIEcDpqOmeoCVk=;
+	b=r6gVaPBFBLCckJmuPka5Jl/HnVKU2Vy5k0mpaS3QgtaGDgFxs2MbQbgjcV15t/VeXiG446
+	9L9hkrKer8oSu8lHJj6i5xkKD3dv/pRlT8uObvI2cc36qGkTcEK8dCPgiuORVmPrdCYGJr
+	zUiVbmFhQaH4NQoqFSZJmsayn+By6TM=
+ARC-Authentication-Results: i=1;
+	imf05.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Ni0bQkvp;
+	spf=pass (imf05.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 306C24696A;
+	Fri, 11 Dec 2026 17:58:45 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ACC671F01563;
+	Fri, 11 Dec 2026 17:58:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797011925;
+	bh=rg+LugedIJCyBq0KKd0zqPnkaN82bdIEcDpqOmeoCVk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Ni0bQkvpZ3zYddV52q7Jr//1Qk3KslP2QUaZ27vlvRAuGwK0ZREk61HvyvIxwXUgk
+	 4oQg47pyHodKT049AXhREbApddcPrZPfMiAJp6MQNRDz6ugjOQBo4aTX+O5Hj8UsmH
+	 FwimrEbwJbtxVLmjmOe0JPgDE1fmLO+90gS+S/D39ls8ys5dMY6ezweA0wsKxt3+zf
+	 9mDf/DIdqQNh5mYNQuIR4VFn5sFk/f14AcaQwGtem9wbonPRkGYvIPP3hs8kHEKNnH
+	 uMUUhJ0PpRG7cVECkYuL3hzbEJF0/s+ExGDH0AHJRi8AL9V9KnvU7GSwxGTN8kvZcQ
+	 re7ZeU5ecxDmA==
+Message-ID: <sashiko-outbox-264191@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 2/9] arm64: Add support for MEMBLOCK_PTEMAP
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Vincent Donnefort" <vdonnefort@google.com>, catalin.marinas@arm.com, will@kernel.org, rppt@kernel.org, akpm@linux-foundation.org, m.szyprowski@samsung.com, jenswi@kernel.org, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org
+Cc: mark.rutland@arm.com, robin.murphy@arm.com, ryan.roberts@arm.com, sumit.garg@kernel.org, sudeep.holla@kernel.org, ardb@kernel.org, thierry.reding@kernel.org, david@kernel.org, danielmentz@google.com, linux-mm@kvack.org, op-tee@lists.trustedfirmware.org, devicetree@vger.kernel.org
+In-Reply-To: <20261210175209.224169-3-vdonnefort@google.com>
+References: <20261210175209.224169-1-vdonnefort@google.com>
+ <20261210175209.224169-3-vdonnefort@google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261211-krealloc-fix-v2-1-5529228a262c@kernel.org>
-In-Reply-To: <20261211-krealloc-fix-v2-1-5529228a262c@kernel.org>
-From: Sang-Heon Jeon <ekffu200098@gmail.com>
-Date: Sat, 12 Dec 2026 02:50:40 +0900
-X-Gm-Features: Aa3M54qdXU9wQwsQNphAtyv_08FmT5A65RXKeR1aowuQ_83iPHm8r4wDlrlg08s
-Message-ID: <CABFDxMEFnPLzk+soZMcXReaMmTqRJ128hF9-UvxFMFDQYUbdvg@mail.gmail.com>
-Subject: Re: [PATCH v2] mm/slub: copy only the requested size in kvrealloc()
-To: "Harry Yoo (Meta)" <harry@kernel.org>
-Cc: kernel-team@meta.com, stable@vger.kernel.org, 
-	Vlastimil Babka <vbabka@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, Hao Li <hao.li@linux.dev>, 
-	Christoph Lameter <cl@gentwo.org>, David Rientjes <rientjes@google.com>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Michal Hocko <mhocko@suse.com>, 
-	Danilo Krummrich <dakr@kernel.org>, linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Date: Fri, 11 Dec 2026 17:58:43 +0000
 X-Rspam-User:
-X-Rspamd-Queue-Id: E3898C000D
-X-Rspamd-Server: rspam03
-X-Stat-Signature: fj6de6m6hxreyzpbu71he9fst7fzsu1n
-X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 0A844100009
+X-Stat-Signature: s9x6n8pwhs8woes5db9bb6k5z9wsy5ii
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797011454-38723
-X-HE-Meta: U2FsdGVkX1+Z4iY0l3MzUfHq3fu845sb0bSAS6dyE7opjWNqtEwUTO4pY0BdnMMU5kadGX1fVlF+MYtDnDhnAXQdw+vux0ukCR2cSMd0NL7bJx/LTK22XpWvGIwT53vjJHlM2EfUNfMdCdT93af91jOlp8AbipmpoOngGqS2p2sAsyTbLZYAJxaOqrNqwkA/oErJDGQTrlh+0XJ0Yfnn8joarbCRCapsFNY+vqnDlWBe0SyeolhHatTRU2dwLjSilYe6KQNL1+HsNB4bj+ejQ/a3Mpxr2EH4+UHvWIMcwGgLlnDRHIIOa31bUeaU4aVAdOc3WLrRD4yvP9LJpryKsO+6klQf5Zs2MpWSRMMfXS4MjGn3ODFbqyC6Yz1cfJkyM4nBPSzPlBjZoczooLIpI98K+gRhPmNBXGsYpmT7winh8VB1h3A0a2Y7IpAMRbKc/Slr4Y8FtbLADW3wtEVREPpdSAVpGvQzRgVGA2v8b634cpAEEtG8H9jrFDN+N/RkCSL8AAhRlmnWT5qEhkFDyG9dvmm0ZMxk93qHeaEzS0zNsuyazbgbsqX0ETl9axHU/uebv3yhseoD6TwTcsjaM7YWMGHdIvTBCBt1xv9pCEGXwSiNF49dUwt2s1mfteICT6OmArWRD3wAZpkDa6n+cBhdy5khRG0JV5jJ3SHKN5LEVREYvz392A3/vDbTUDPYV8Yv08CKnerem61ClvNXVoxX2kb+9d3UC085g41Uk4/1A/sBlI0PjkkYBgXeeTevXJYqFTzfTRaJ3IFOowuVHfgIqFvuq9Q8Z67meeL3YaF1R7pIXmWWtfH73Z+vD/ZWzYi09/aXJ5h+qyK+7Znz87ZFCBHzejnDSyD4q+ndxL8Xm7aJpK/nEW4qi98mt/7VUVB67zWnqvAKikKEyyb8WazDb1z3/gNI6HNbLK7neglGSqEtaE7BvysTUVFZlvYVGFJwynVgiFWfG2BQreW
- KxvdsSA2
- RxTINorvx7vMxApCH6f5NDPgwLzwQriraU+l1Vcrl0HooWs5Un38XMe7Xthy6qVGvJ2kZ1LU84Mt3RRREkHUhDYm27kmyDvu7NMAbAsk1S2eD0lJm8jpajH5SHlmEWWDkfMOuOWmhtDKcp4iEn4OS+F8yKqBNEbEksmMWZ4Aax6lWXaAKYtb3drAYNziSGP4lux1YZ2pdhJEwmZQf3yMsxJUFGdCj4/jF75IxiNF3kCFXOB/6UK28oCFRx2C5ERWkfWlWhv0vIAmbRLVfqqFG4NQ1nxtq91Ge7IFI7ecuoHYw5D8Bv5ZibnhuHU7ghuSsaIX6geYcUExcf39HlEmcfY5MiYzZeDWuCeoCrFtP2dDzcO/kRpmfHdJP9yR6gGl6jQD1NcOPmBiRM0m94dMDOE1AJj4/51iVLxwrWmWZ7R+vryq1X2JpmYoolAlMT7chyAExVViR4/DJO92ErPB8pRdb0m7Ku/1HRO2t1z4XdxIoJ7Ph/LFx0DKthGR722FcqQqwqZ2O0Lgwd1JW6jZx5VlYerg3LV+C87NAnb+wytGuZ7IhZhcKVO4pPsDsZbJZ4Gsh+c5Nuwl/Fbb7Jtf8Nmorj5NtKgXuCA7I+yp1B7Zlsl6VS5nqSyyDB8B5SglC3o2SHOIenAG4UpwLG8vZ8yLvoHfbsyC0bhEYNSf4CsJR9h7ig80mcC11qYDC6zEqd/0fGQUUH3pO9b9EkYER8Nl5CtkTYIW1V7ccvW2+saSjyzk5t41FcmgnDosbB3MZ2JLSLwom+UWyQnoYPwdT3J1C8hkC7IixvC6vOsCzfUryPd7qwQTMrwMIUCLcIfN6UW8F+leIXPTAzKyxNTlW6b3dearlDVRQSv9fDjrP6KEmkSkncMCudyWiWtT47JTaLR3YXdPGDThTEDUXggO/73Y4+tf3kOptlKEStEGyw9mjLLXuyshpoC/YDm7sH/ksDQ+4QvS6gWPxCFTs53v8LBde4/8n
- UCbotKZX
- aAEfu973Nie8srUyry89CRvKiK4RV+6s5DUfAMTj7gVEiZDylujtYapaIGXys/7P0eXCdQ911DbK2zAcoNsfddtA3gHWmnCv
+X-HE-Tag: 1797011925-335132
+X-HE-Meta: U2FsdGVkX18oIqaoYXbuVTCZQCJqS7pdQ7WRYtyn9f9XGoUiz658H1oo6ul85LiX9t2zrhEpanSHS15cZvKuTVsFGy0H5jvqZfOxslm/f7Bm1dp2uJtx/uRCc11ulbTfS/uQ/hVMqhcqr38yzbeZvBugpNiYdaFb/EGu03hrznOihYJq/N+9nP7dbiEDx913h73mpBLe0ub8U6lZ4C7WsMykH/fpLnxmlowwXJQ92g8P5I+4JBnzNrr+ESeGo9BbzomyUIEVY0F4F3LYKh+54RqKQZEXLlGIg0RJcMzOWy1KGrEUJZICGUcUGzLyoMv23iHJEv0++7/hrkvYP7OlrEScckb9Ha/9RpSaw2BEz2vCeX9u0jrheDZ6NEqcDHRgU/YIvVHvJm4dSYzEllbN4PK9HcSPKAkH2Fo3lA/efRxHXzoLC70VVX4tciBoIh8CYEt19SXpSBkHQpr0uz7Vcr7/HFazmC0VmtEGw3w8cg82dg7SoTtAWg6r7nnAMWOA4vRiBNikmlgmRS69nF6LGU+4jyQhZ4FzBIIsqhWykOryOFbWajrU5jWADvLM56d5qh/GNY+oHPDU3yDibNchWoO/94ue1Z01hRCX5hQF4TFfODfG+xdbMkui/m0MTPC8xAbN1kWPr0va8ADolr7viSxY96+wjcaNIcavYNZ6Zg3tMk6OLn/saphIad01JK5kzDBVS/Fl/+TCJctrsJM3ZQLreDw7hFntCQWLvb6UMRtUFMn3tB+/LxJZko+B8wOuLq6l7Fw8O6CS5M7/1QoMjHLNPHKe96NM/uEgqPpuIsHiJqWFM3vFcZhRZBHWPbZdEwOGkAg2y/cyKq/d6QtrfQhQvaJqMEEy3aIXESRhfZzGAmKbPWbZvGkq3A2XLRgIpaHwaacAJmZUFHB5jJA3nsoP36m1EJPFXDAkmV0w7UlGi/LRQryXsddNN8yXd+9wSNtbJXuoy/+m5j+E3+t
+ Nq0K+Q31
+ KUSg3jo2Kq9UU68D3e4lNBhr2FkYNfVkCdIQ0fIbj9nyFcF07L3uXMybNTnlEfz/BoU9YkcviVKT8cZuuGysPKChUcH17dP67xmHDraClw0BRma2Z29Kbi/CQ4/H6sgkL1IK3DlbR6lOONCAVNPq9+EQrd3jJpKxEZWRHo/WhW9D4DoZVHQ4ctJ9aQpVsTKTSLkAQ3M1Y4f1rvUgaZwqts5OudaYq+2p0g6BF3hu07v+Q3BSGmT25E97LeeQ3twn99WWJL8Z2YiLHTVXoTHG4CMgW8q7nVjPRJOaM/DDXWI75vkWVN3SjrhwO6kv635PHZqGd3NLNzf4s07r+Kba6u42Gg1rHhGPW7t7BdN3jEQEiLUTVIjar8Lvlw6B0S7K6bUzaJK9S++0aIl5AeE+yQ1H+FMur794PoTsHIhL2L44tl5HkFq0y1Hd3RHRfq0n8arY+ZhSlZUyiu+IcaQt6cxIG/Jrhq6yCebfNo0KfXqVLjoJjWBA7PAKwrEADJSlFY2uwlh9Xh2Itnt89akj/pb3duXD+rwedstS/DmoF5nKcKDjLZ13izAK7b/LXTc0+ox60ogWrboTP7XN+tiuwtChaS7wBbCJmLcEQd0YgOCn+EHV8omtxNpHykLUaBdNh6IJsy9BXo3SDnhH/Fiiqk7bx23dPa9j701nxLwm1BLold5bY0Bmf2T+pIVzjY4lvNuvmkMkRfW8gw1a/xIv1DdmDVo5KOmR2iX5J9ia8iNhwMHbwehddttPqMLpe45BQxdTrZ1morZ858wXCwVSmWRVKe5xWZgA/gg44y6TRmF2MT0vwavMdY1rXaon8mAbzTtkfJhH/sQRABCh3FWENgvYiBkh35VQIzB2paCWwZZgBFlxF/25iEKhsqW3pT/+bmOCESImqG9TB6o637wEmgPrKfk+C/0yS6w1sNAX2lxY4NGk=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -150,100 +95,74 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] arm64: mm: map_mem() maps MEMBLOCK_PTEMAP after kernel linear
+  aliases
+--
 
-2026=EB=85=84 12=EC=9B=94 12=EC=9D=BC (=ED=86=A0) =EC=98=A4=EC=A0=84 2:03, =
-Harry Yoo (Meta) <harry@kernel.org>=EB=8B=98=EC=9D=B4 =EC=9E=91=EC=84=B1:
+commit 4c41f4b786816194b864bbf6ca068246f21f3d80
+Author: Vincent Donnefort <vdonnefort@google.com>
 
->
-> From: Sang-Heon Jeon <ekffu200098@gmail.com>
->
-> If SLAB_STORE_USER is enabled, the requested size is tracked and
-> kzalloc() zeroes only the requested size.
->
-> But if kvrealloc() falls back to kvmalloc(), it copies the bytes beyond
-> the requested size up to ksize(p), which might be non-zero even if
-> __GFP_ZERO is set.
->
-> So copy only the requested size instead, like krealloc() already does.
->
-> Cc: stable@vger.kernel.org
-> Fixes: 590b9d576cae ("mm: kvmalloc: align kvrealloc() with krealloc()")
-> Reviewed-by: Harry Yoo (Meta) <harry@kernel.org>
-> [ harry: use page_size() instead of ksize() for large kmalloc. ]
-> Signed-off-by: Sang-Heon Jeon <ekffu200098@gmail.com>
-> Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
-> ---
-> Changes in v2:
-> - use page_size() instead of ksize() for large kmalloc.
-> - Link to v1: https://patch.msgid.link/20261201165256.1286791-4-ekffu2000=
-98@gmail.com
->
-> To: Vlastimil Babka <vbabka@kernel.org>
-> To: Harry Yoo <harry@kernel.org>
-> To: Sang-Heon Jeon <ekffu200098@gmail.com>
-> To: Andrew Morton <akpm@linux-foundation.org>
-> To: Hao Li <hao.li@linux.dev>
-> To: Christoph Lameter <cl@gentwo.org>
-> To: David Rientjes <rientjes@google.com>
-> To: Roman Gushchin <roman.gushchin@linux.dev>
-> To: Michal Hocko <mhocko@suse.com>
-> To: Danilo Krummrich <dakr@kernel.org>
-> Cc: kernel-team@meta.com
-> Cc: linux-mm@kvack.org
-> Cc: linux-kernel@vger.kernel.org
-> ---
->  mm/slub.c | 13 +++++++++++--
->  1 file changed, 11 insertions(+), 2 deletions(-)
->
-> diff --git a/mm/slub.c b/mm/slub.c
-> index d4a5985e8356..e27a3f00a295 100644
-> --- a/mm/slub.c
-> +++ b/mm/slub.c
-> @@ -7249,10 +7249,19 @@ void *kvrealloc_node_align_noprof(const void *p, =
-DECL_TOKEN_PARAMS(size, token),
->                 if (!n)
->                         return NULL;
->
-> -               if (p) {
-> +               if (!ZERO_OR_NULL_PTR(p)) {
-> +                       struct page *page =3D virt_to_page(p);
-> +                       struct slab *slab =3D virt_to_slab(p);
-> +                       size_t old_size;
+arm64: Add support for MEMBLOCK_PTEMAP
+
+This commit switches map_mem() from for_each_mem_range() to
+for_each_mem_region() and adds NO_BLOCK_MAPPINGS | NO_CONT_MAPPINGS
+when mapping memblock regions marked with MEMBLOCK_PTEMAP.
+
+> diff --git a/arch/arm64/mm/mmu.c b/arch/arm64/mm/mmu.c
+> index 19459a4a870a2..f90138dcfcc2a 100644
+> --- a/arch/arm64/mm/mmu.c
+> +++ b/arch/arm64/mm/mmu.c
+
+[ ... ]
+
+> @@ -1237,17 +1241,21 @@ static void __init map_mem(void)
+>  		 * regions. The cost is at most one page of unmapped gap at
+>  		 * each boundary.
+>  		 */
+> -		start =3D PAGE_ALIGN(start);
+> -		end =3D end & PAGE_MASK;
+> +		start =3D PAGE_ALIGN(r->base);
+> +		end =3D PAGE_ALIGN_DOWN(r->base + r->size);
+>  		if (start >=3D end)
+>  			continue;
 > +
-> +                       if (!slab)
-> +                               old_size =3D page_size(page);
-> +                       else
-> +                               old_size =3D get_orig_size(slab->slab_cac=
-he, (void *)p);
+> +		if (memblock_is_ptemap(r))
+> +			rflags |=3D NO_BLOCK_MAPPINGS | NO_CONT_MAPPINGS;
+> +
+>  		/*
+>  		 * The linear map must allow allocation tags reading/writing
+>  		 * if MTE is present. Otherwise, it has the same attributes as
+>  		 * PAGE_KERNEL.
+>  		 */
+>  		__map_memblock(start, end, pgprot_tagged(PAGE_KERNEL),
+> -			       flags);
+> +			       rflags);
 
-Thanks for the quick patch, Harry.
+[Severity: Medium]
+Can mapping MEMBLOCK_PTEMAP regions after the kernel linear aliases
+trigger a BUG_ON() panic during early boot?
 
-In v6.12, get_orig_size() does not handle kfence objects. So do we
-also need to send 9ef8568bd7cd ("mm/slub: Consider kfence case for
-get_orig_size()") as a separate patch for 6.12.y?
+When force_pte_mapping() is false, map_mem() maps [kernel_start,
+init_begin) and [init_end, kernel_end) first without NO_BLOCK_MAPPINGS
+or NO_CONT_MAPPINGS, installing block or PTE_CONT mappings.
 
->                         /* We already know that `p` is not a vmalloc addr=
-ess. */
->                         kasan_disable_current();
-> -                       memcpy(n, kasan_reset_tag(p), min(size, ksize(p))=
-);
-> +                       memcpy(n, kasan_reset_tag(p), min(size, old_size)=
-);
->                         kasan_enable_current();
->
->                         kfree(p);
->
-> ---
-> base-commit: 4eee01b1742414277e0b4ff1049f2402bdddfd54
-> change-id: 20261211-krealloc-fix-f41f4f290c0f
->
-> Best regards,
-> --
-> Cheers,
-> Harry / Hyeonggon
->
+If a MEMBLOCK_PTEMAP region overlaps either range, re-mapping it here
+with NO_BLOCK_MAPPINGS | NO_CONT_MAPPINGS hits BUG_ON(pud_leaf(pud)),
+BUG_ON(pmd_leaf(pmd)), or BUG_ON(!pgattr_change_is_safe(...)) in
+init_pte() when clearing PTE_CONT.
 
-Best regards,
-Sang-Heon Jeon
+For a static reg lendable-dma-pool DT node (added in commit
+"dma-mapping: Introduce lendable-dma-pool"),
+early_init_dt_reserve_memory() skips memblock_is_region_reserved() when
+nomap is false, and rmem_lendable_fixup() does not check for overlap.
+
+Mapping MEMBLOCK_PTEMAP regions before the kernel linear aliases,
+alongside arm64_kfence_map_pool(), would preserve map_mem()'s
+finer-before-coarse ordering.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210175209.2241=
+69-1-vdonnefort@google.com?part=3D2
 
