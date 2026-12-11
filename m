@@ -1,130 +1,100 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D856C606A31D
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 16:54:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 65F30606A31A
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 17:03:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HhfgOCJl
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S5sMnxAa
 Received: by kanga.kvack.org (Postfix)
-	id 066F06B05B7; Fri, 11 Dec 2026 11:54:43 -0500 (EST)
+	id 5A9706B05B0; Fri, 11 Dec 2026 12:03:25 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 03EE76B05BF; Fri, 11 Dec 2026 11:54:42 -0500 (EST)
+	id 55A436B05B1; Fri, 11 Dec 2026 12:03:25 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E96366B05C2; Fri, 11 Dec 2026 11:54:42 -0500 (EST)
+	id 470316B05B3; Fri, 11 Dec 2026 12:03:25 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 6BD516B05B7
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 11:54:42 -0500 (EST)
-Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 0498CA88B5
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 16:54:41 +0000 (UTC)
-X-FDA: 85532301204.10.32EAFDF
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 277066B05B0
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 12:03:25 -0500 (EST)
+Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 9AB0BA0B6E
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 17:03:24 +0000 (UTC)
+X-FDA: 85532323128.18.AFE9B7B
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf07.hostedemail.com (Postfix) with ESMTP id 43FDF40014
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 16:54:40 +0000 (UTC)
-Authentication-Results: imf07.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=HhfgOCJl;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf07.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	by imf04.hostedemail.com (Postfix) with ESMTP id D26D740004
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 17:03:22 +0000 (UTC)
+Authentication-Results: imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=S5sMnxAa;
+	spf=pass (imf04.hostedemail.com: domain of harry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=harry@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797008080;
-	b=J+DdzRsvwstsjcH0cIAeFkEXo1nbEg6iyokytwvZFmBN5OxiJaAHNznTblr+gEKmkYc5TU
-	KKmM6+LNM/7T94zZqB+IyAfS276WdtkMNaO6AwuaULb6v2j6LF88gvgfGq8mBbPSoEE6iO
-	//3tKLaQBzy95CCB0qoT/rQENbYN6uc=
+	t=1797008603;
+	b=hgwuB4teWSLslG0ZEjgprlEh7vVQEiqB5nVskPc/It1L/tnTtuD0KdHm/chaYr99zyZwwv
+	yyW2Ouy3MAh5YI7ETxTEMYs/6RcMBDEw+0cL7AYTJmSlxTYjJMwOWDkRPMwEa2BpSaqpnk
+	ygjiV74dcCjXXKJbhGYtKDQ8XvgqDns=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797008080;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797008603;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=R6hhYE3eYP7drLsEo93njebR+fSehGcUXouRrw36seU=;
-	b=WnzhZ9G9TffzRz87FRTU7aLQtq/9DHHH3cEmPw7FqDvOvYP3db2KWMAxTqoEFMh26GDioT
-	xGCnQqKv3jcEZIw0+WG7q75qOBItjI+dgN6C5UqjqwrB5tRFD5SohBpfJl6gHg1IqoGBi1
-	VZiPovLQWBYdsW7WRc5oi4PoLWm3sT8=
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=5xfoGrpWxaekwdc7bayS3QXrdgbkrOtaDRv0gNfjXds=;
+	b=PLMP2XlGzch4FilSK0hHvq+RQNDIDuPysv7YC9mZdpC2vDdO5R3eSRyyuskDiMu9+l15CL
+	CAtuVbCmqlyfCp2j/DH886+MWqspH/QIWEJFK4sY8SOUM5qcEd3s5lAK6mRYxmf/pNNa41
+	aEwoITTC37suzSW5yMp2ahI8xzolKDc=
 ARC-Authentication-Results: i=1;
-	imf07.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=HhfgOCJl;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf07.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=S5sMnxAa;
+	spf=pass (imf04.hostedemail.com: domain of harry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=harry@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 5ED9243D45;
-	Fri, 11 Dec 2026 16:54:39 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3A2D1F01562;
-	Fri, 11 Dec 2026 16:54:35 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id F3A9B43D76;
+	Fri, 11 Dec 2026 17:03:21 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D4DD1F01562;
+	Fri, 11 Dec 2026 17:03:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797008079;
-	bh=R6hhYE3eYP7drLsEo93njebR+fSehGcUXouRrw36seU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HhfgOCJloqwamfviJH3RvF8At9xF9OWHwnoTejoSZ6wYbIuUpI48B3c7rOYmgh2cg
-	 WuLX4DuY0MeNLFAl503urPd0QcBHr04d8ZgDdNcA6p1jMwPEC5sErwj3htJvGtYuRu
-	 wxOsXuyPZi6+llqGN/GJGShCs+w0CypKUedZLuOXN6WPnH1cnvvfkxeehuBTzm1arj
-	 q6SVbYC0hKFNZ0RgPUt5L8DlxfuyJT6pf4dM6HUEvF60u4yPfWfIF8YLes+xysHDwr
-	 oUzrDaqqvbXfD6KZLHEReG7JLjPSgZDQc08e5dRvxL+aMPB2zvcz61E4wozUySh2Zh
-	 zATt3LTaOD5yg==
-Message-ID: <sashiko-outbox-264019@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 49/65] mm/vmscan: keep kswapd's MGLRU OOM kill on
- common nodes
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, "Yury
- Norov" <yury.norov@gmail.com>, "Rasmus Villemoes" <linux@rasmusvillemoes.dk>, "David
- Hildenbrand" <david@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, "Vlastimil
- Babka" <vbabka@kernel.org>, "Mike Rapoport" <rppt@kernel.org>, "Michal
- Hocko" <mhocko@suse.com>, "Andrew Morton" <akpm@linux-foundation.org>, "Oscar
- Salvador" <osalvador@suse.de>, "Johannes Weiner" <hannes@cmpxchg.org>, "Suren
- Baghdasaryan" <surenb@google.com>, "Brendan Jackman" <brendan.jackman@linux.dev>, "Zi
- Yan" <ziy@nvidia.com>, "Harry Yoo" <harry@kernel.org>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah
- Khan" <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Greg
- Kroah-Hartman" <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>, "Danilo
- Krummrich" <dakr@kernel.org>, "Johan Hovold" <johan@kernel.org>, "Joshua
- Hahn" <joshua.hahnjy@gmail.com>, "Rakie Kim" <rakie.kim@sk.com>, "Ying
- Huang" <ying.huang@linux.alibaba.com>, "Matthew Brost" <matthew.brost@intel.com>, "Byungchul
- Park" <byungchul@sk.com>, "Alistair Popple" <apopple@nvidia.com>, "SJ Park" <sj@kernel.org>, "Ingo
- Molnar" <mingo@redhat.com>, "Peter Zijlstra" <peterz@infradead.org>, "Juri
- Lelli" <juri.lelli@redhat.com>, "Vincent Guittot" <vincent.guittot@linaro.org>, "Dietmar
- Eggemann" <dietmar.eggemann@arm.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Ben
- Segall" <bsegall@google.com>, "Mel Gorman" <mgorman@suse.de>, "Valentin
- Schneider" <vschneid@redhat.com>, "K Prateek Nayak" <kprateek.nayak@amd.com>, "Kees
- Cook" <kees@kernel.org>, "Michal Hocko" <mhocko@kernel.org>, "Qi Zheng" <qi.zheng@linux.dev>, "Shakeel
- Butt" <shakeel.butt@linux.dev>, "Kairui Song" <kasong@tencent.com>, "Barry
- Song" <baohua@kernel.org>, "Axel Rasmussen" <axelrasmussen@google.com>, "Yuanchu
- Xie" <yuanchu@google.com>, "Wei Xu" <weixugc@google.com>, "Baoquan He" <baoquan.he@linux.dev>, "Baolin
- Wang" <baolin.wang@linux.alibaba.com>, "David Rientjes" <rientjes@google.com>, "Len
- Brown" <lenb@kernel.org>, "Pavel Machek" <pavel@kernel.org>, "Nico Pache" <nico.pache@linux.dev>, "Ryan
- Roberts" <ryan.roberts@arm.com>, "Dev Jain" <dev.jain@arm.com>, "Lance Yang" <lance.yang@linux.dev>, "Usama
- Arif" <usama.arif@linux.dev>, "Kiryl Shutsemau" <kas@kernel.org>, "Xu Xin" <xu.xin@linux.dev>, "Chengming
- Zhou" <chengming.zhou@linux.dev>, "Lorenzo Stoakes" <ljs@kernel.org>, "Pedro
- Falcato" <pfalcato@suse.de>, "Jann Horn" <jannh@google.com>, "Chris Li" <chrisl@kernel.org>, "Kemeng
- Shi" <shikemeng@huaweicloud.com>, "Nhat Pham" <nphamcs@gmail.com>, "Youngjun
- Park" <youngjun.park@lge.com>, =?utf-8?b?TWF0dGhldyBXaWxjb3ggKE9yYWNs?=
- =?utf-8?b?ZSk=?= <willy@infradead.org>, "Jan Kara" <jack@suse.cz>, "Waiman
- Long" <longman@redhat.com>, "Ridong Chen" <ridong.chen@linux.dev>, "Tejun
- Heo" <tj@kernel.org>, =?utf-8?b?TWljaGFsIEtvdXRuw70=?= <mkoutny@suse.com>, "Dave
- Chinner" <david@fromorbit.com>, "Roman Gushchin" <roman.gushchin@linux.dev>, "Muchun
- Song" <muchun.song@linux.dev>, "Dan Williams" <djbw@kernel.org>, "Vishal
- Verma" <vishal.l.verma@intel.com>, "Dave Jiang" <dave.jiang@intel.com>, "Alison
- Schofield" <alison.schofield@intel.com>, "Shuah Khan" <shuah@kernel.org>
-Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org, damon@lists.linux.dev, nvdimm@lists.linux.dev
-In-Reply-To: <20261211-private-numa-nodes-v7-49-1be29f58c80f@gourry.net>
-References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
- <20261211-private-numa-nodes-v7-49-1be29f58c80f@gourry.net>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797008601;
+	bh=5xfoGrpWxaekwdc7bayS3QXrdgbkrOtaDRv0gNfjXds=;
+	h=From:Date:Subject:To:Cc;
+	b=S5sMnxAaAb/sdBW72WDOJ9dkpnWoRDVH7+K0uiY/qJUXds+oGWITb2LnhDLXJuodh
+	 nmL4u+smWYPCiZtWZSJO8IBiqa1Y23xAhTjT00fWjjizdG0ZuhELRjDD0U6E/sb52C
+	 QD8u2wYxgKYrdHeAXj0NRE5whUg7c5WOxDKout918P21TYIl29sZnos8tjYo41VquZ
+	 MzEMM+6SKGJQ0+mfC1ohoPaJR5qhNybylRbI6d/mtekDKRsOtyx3oGEOCJxjDHLmG2
+	 PFj16UllzcY1gTzJPpu826zggK36chsi/4fgapLkmcoX4UbRbYqY2h1goDIvJRMq74
+	 ha1NVH/Tsdx5Q==
+From: "Harry Yoo (Meta)" <harry@kernel.org>
+Date: Fri, 11 Dec 2026 17:03:17 +0000
+Subject: [PATCH v2] mm/slub: copy only the requested size in kvrealloc()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 16:54:35 +0000
-X-Stat-Signature: 4x4k8r361uh8bz1hysiyk4uoeyucucmp
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261211-krealloc-fix-v2-1-5529228a262c@kernel.org>
+X-B4-Tracking: v=1; b=H4sIANQsHGsC/y2NzQ6CMBCEX4Xs2ZLuBip48j0MB6xbqPzUtEA0h
+ He3oMdvMvPNCoG95QCXZAXPiw3WjRHolIBu67FhYR+RgSQpJETRea773mlh7FuYDE1mqJRaGoi
+ Tl+cYH7pb9eMw35+sp92xN1obJuc/x9+Ce++vlogqp1ylSIU6lygywZ0xM0kpy+LaDLXtU+0Gq
+ LZt+wJcHe12twAAAA==
+X-Change-ID: 20261211-krealloc-fix-f41f4f290c0f
+To: kernel-team@meta.com
+Cc: Sang-Heon Jeon <ekffu200098@gmail.com>, stable@vger.kernel.org, 
+ "Harry Yoo (Meta)" <harry@kernel.org>, Vlastimil Babka <vbabka@kernel.org>, 
+ Harry Yoo <harry@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
+ Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
+ David Rientjes <rientjes@google.com>, 
+ Roman Gushchin <roman.gushchin@linux.dev>, Michal Hocko <mhocko@suse.com>, 
+ Danilo Krummrich <dakr@kernel.org>, linux-mm@kvack.org, 
+ linux-kernel@vger.kernel.org
+X-Mailer: b4 0.16.0
 X-Rspam-User:
-X-Rspamd-Queue-Id: 43FDF40014
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1797008080-340116
-X-HE-Meta: U2FsdGVkX1/f/aHB+ZyMsiBytOhE8P9IXWb224G5bpEVJAUbA2GSS20q+0FRSzMINhVOIAch3BK56HnuzH3GdlYyrZ7aoUq4miqhcgzFcSbLAHg/JYce7ueZNs9rr82niCYc0CzYBNXwT5Be8tNH2sxPysNkFfOG1lXoRxE21BMlhjhdlJQWglqp74PqlPEZvZ9foS366YAH2hAgsKTVfBzUVPx0DIhRI297STrqIE8Vrl/BYFF8mTqI5E2/9y5I4z2VouRpW+UflRLRNcRWPWgsp8Wa1EKsiVRafyHIktgOWiWW0bDSVeD7u/CjYqMyr2U9v9KT74OHKR0LwnvKh9uNrpghiCGrg+fMnzzjzFWBMltJFWvTcbK9c+wh0fSBkN/gcVoQV/VaUkUDIsbZIpiwtbXK7vPQ5Y/kkWP9ZVUzg+uIEdggsQI4F7gCHqVWYULqUwKFGpfZlyh70GWA4BGeEXDJb5MYjoTuj7gGFugEiOLDUP2nyaprd/TWCnB/U7Log1x+3fzMEE+y2c9mT+pKKb2vWcWHomG4P88/M4XYp3prEArJ+A27PBXISWgUo+QvxGqocXOBdDk0XjDH3pMnS0ryXtUSxirfRJzW9nLL3slhCT2ViLMhcIr55CeB+ys4JZnAsq0Mn43XauhKiJBD2H5JR8UsnwWDdI9jJvw/KSOqISKilZKvhKbzOxAczrUfeXZYbYC6qIf1sp4KpkFk3i9nRN+nFXe2j8Xf1KE+xMZjKu+LwpjT6j7e2dO1Lmq2yuDG+6yss2XzVYxsoFC3aDJezLPDWm0HwdbZFsuEuWvY9XSb8hJ8/t3liw5sjZ3zZdsjOS4raDHKNwQUFev3yRyfAtcwtR57v/UMw5eiEusRQbVLPBHPv0uZNAqhRCsamDQ3JGPi1Fvr2FmDo6/v8goeQfAX3VKBLaP4zOmLRWfDCpgUSBDs+KYDHwiqMkIwd+FsMDNBDHNKcwK
- NxmnkysZ
- /vNJtdtAngmP+bN/dW+glKJxNHBDRkReJElqx7gibsA03EJGvFCRzDbDrfxCnlZQ1VlVPNGS1BrC4+m3y1ewrv5qrHx7mi3fs2PTB90oUSynD9DBm6Wlf1QceVfQQTPoxU+ZCmObYEyq8zT2UXTMtzfp1sCN0mk3mqwWFtS+B/4l7yYHToR30nsrtxqm2IWRVsVUusGF0l0dRkYjnAAF56/Wc1ljJxkYjYg52Q4OWk/4iy1XJ8goECE7vt7wzXXkZyB92UNQsq6dxpsJUXPvsMgKNNTz5aPDAT1rDQIqzJh3Cc7j0/2CaDBADE9rvK/TVwZE74cUmj5NAs3e2WQJVOklWEFaZ/QpZQz4hu1EYiF8Kudgm6ge3QLoirS2yxmEsCLw49mIzcqEVbVK9uh4qNKPsaTHT1t8Ine9VQK1eoFbcsPSGFEDlY4UhsX2WbNYLYomJQ4/cV4NQwPNwIMDuaYInvXiZO8ugk7tJuJWO4t7LR7Dv+IaRV3tGAy7jSYozYvqqCRCBoBFwxQKaotsYQd7g6+Vv7dDqia2ELCmy4oDHNd0UGKJicYRXWwwLkOfeeXONkgLGSDFk35QT2PuKZfSslVvqh/wxmNKfcLQobbhbt6MOz/N4AzWXD0sj/Op39ttct89lW1PN+eaL0C/Mu9PmTwEYRCaWwgha9nDutotcYvJwpFGN2NRKOawi3LE3lomBx/BqHtn+AfPp1WA9BOtGNbsEuNJdgN2l/wN0Hep8cHILY9mnnlJMaAs4sTnZ9sACBBL7ObgJ/Cuov7la/Xaz3SY8C1rX86zpo2fjn8L/HVIze/1FYNh30GB54GzZKd7CMfEa2prdENIGS0HfFsPLQ/x/Z/NTZAr2mxdTRl+HEUYY0wiv9b9It+wX/9fWp7wp
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: D26D740004
+X-Stat-Signature: w48ukfub8gmttwybk6zb97u617a13m4k
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1797008602-773000
+X-HE-Meta: U2FsdGVkX1+uHx3LG4V0f/Rmbc9IPl0SrY5Ml6+GmzX7ZqLP/wfmbBMp05cL6hBB6djcSgabdkkK3BoFS9S1DMBIKXAifSPklR2LHbrnroQud8t2qiuZmUG3VGapm93UJpI7rj9BSgSD25Pir0Vg0w5jJei8rcUww03+A2eSfIvoOOog5gXdWwdp44AM5nUYTP1HTAXwQ+OCtzK5/MJg89izSuNUjo/qxMyaZxoGD9aTxv+2ymwkG4UgYrA69ECc87IglxcL8O0jWqa4JvwE02rdYO3rGtjms5iq1cOkNph11PRrE7DxTDE/C6N+LKuo0keyE8Z7C+QBx67UQvPXFGtwA7zxdwwGQ49paNHIrHewQ9FKfGH08ZRnxDFWyzvLtw7WiS15gdLNwwYkanN0NErz/aO2J33v5x3y0fGlkVdXDGpfAgPP36LRqlGQadd/vWRNPqPIslhGwStI+4S8eLnnTP42Dw0t/fHUbKzPbd0Qq8HapInj8yvLhp79csDuYy7M1RjPaCk6HdltP0Y2S1RosG/4QZ1ThhXs6IyqOZWtg4BjgpF/anrdknO2gEkjVT+jjrYMMBYk3RvrudVCM0CQxb3vrRMKmzRu9TPgsHp4gkUbiWCBFnpalZCWiTSK1Ds66aDqOoo2uwYRRZLbIKdpbmp6jqw1AQ4+/7x9Wy4LOgxqiCeSnEc7uk+kF+3dfb8qIrcILhfH3hmBWVyAyuMomDsHSmhLuVrYsP4VzXePwkVsLIgS00FKAvrNF+V1Rt3qHanQ7o1YoQCCzTVXEhEELqNYMEV/a5gRWGy3h58X/zIhbmU08ptPXu4dXkczny0AZeAq1aWR0W7HzeNHJiDg0MR8srjwm4OP/dT6BnPMJotNE6Xkmbg04DSt1PRKDYaMQG4CXT00wfd2qjwhZFb3OiNkdlmRkKKT74j6IZdRrODA88gbhvrXHPhRQC2OMmh8Uq7ctIJ5DGoYezF
+ hbo9muGx
+ EhCBw6INhKXLCOpk7r85CiS5iEUeGpT1yjIcmLqAPBoLuevQLdODY1lgBXtdvAUcqekg6NxfXpu8/ymBtnDyis5YQta4v9Mq3PAaJ78wNsn+GmptGlVvcTuUyTiC9oRlA+VxGPfpd4GAivHWPGtN+XpseZyiOmI3Qq2Sn9PrzBFty/v4Ky53DlkNvWZsk/bDmgnPVLq764TqvRJtj4w7tmzJiCjyY0fybm1Oi/mY2nFXU4aOri8kYczFQbWu6x+lsekUO3NQpvm2XXiYT1fmIXyZp6/iBjFfas+ORyoHMquXilisyLRL2CHYkvLPY4n7Zgm6YhEanENNKxU4imF50xbzdg6kJuWFDQJdsI0zRVKudWEX9kwd1hAzp7EOcm9TgQPCLYjiMpIs8gWzHrjvH0TUXrmD4coQYZXU70ZK+FkKSA9yj3WARpDIsVablHvuFMWc2AZrHxS/9nEBRgGpwZJShPyO2H8AthdCgrqayKClHibVarnyfDFKyCfeovKM2ytAVFH8SxnTox0vXhf0vedqJXEFGTt9TnzaRR3FsMuyEElf3Rj9318cwYTg2bS2WzZ12JmpG9o8kQ5EhIQ/UlaxSPEzWDuWHkyMOTLTx35URbVjcDbkA4WdrQMNz1+wLS4dpOQADkWi+rG7C6OHLQlzU1J5Z4vzEs90FNZa8v7ZxcsiAcQXIAnb1K6LOUOKtjtQR9Qizbfyvgs4XT2Sl5C9GPlBHA8NBwesL9Je9kfIK/rhd2SVI1mah5UCCzUNpSc8svqilaYt8FVwEP0xt1xSfGt5BSBB1xLNxSXBdz/R5obSfi4M/CkVkQWXzkgcbuuMmu0p9RPmn2U5aceUTij8QZ2GoCsPbBjYc0Ng17GwAp6iQQXe61e9Z2ZCaSK+qtKMAZdiGhHPVgkU=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -133,54 +103,79 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] mm/vmscan: dead per-memcg reclaimability scan in
-  lru_gen_age_node()
---
+From: Sang-Heon Jeon <ekffu200098@gmail.com>
 
-commit 9dedcabb0f4a7a793181bbf4c55fcb5cbe9c0072
-Author: Gregory Price (Meta) <gourry@gourry.net>
+If SLAB_STORE_USER is enabled, the requested size is tracked and
+kzalloc() zeroes only the requested size.
 
-mm/vmscan: keep kswapd's MGLRU OOM kill on common nodes
+But if kvrealloc() falls back to kvmalloc(), it copies the bytes beyond
+the requested size up to ksize(p), which might be non-zero even if
+__GFP_ZERO is set.
 
-This patch restricts kswapd's MGLRU min_ttl OOM kill in
-lru_gen_age_node() to nodes in N_MEMORY_COMMON so private memory nodes do
-not trigger global OOM kills.
+So copy only the requested size instead, like krealloc() already does.
 
-> diff --git a/mm/vmscan.c b/mm/vmscan.c
-> index 16e09b04e34f5..86c9589fa08f4 100644
-> --- a/mm/vmscan.c
-> +++ b/mm/vmscan.c
-> @@ -4578,8 +4578,13 @@ static void lru_gen_age_node(struct pglist_data *p=
-gdat, struct scan_control *sc)
->  	 * The main goal is to OOM kill if every generation from all memcgs is
->  	 * younger than min_ttl. However, another possibility is all memcgs are
->  	 * either too small or below min.
-> +	 *
-> +	 * The kill is global: the victim need not have any memory on this node.
-> +	 * A private node is a fixed pool whose exhaustion fails its own
-> +	 * allocations instead, so only a common node may OOM kill here.
->  	 */
-> -	if (!reclaimable && mutex_trylock(&oom_lock)) {
-> +	if (!reclaimable && node_state(pgdat->node_id, N_MEMORY_COMMON) &&
-> +	    mutex_trylock(&oom_lock)) {
+Cc: stable@vger.kernel.org
+Fixes: 590b9d576cae ("mm: kvmalloc: align kvrealloc() with krealloc()")
+Reviewed-by: Harry Yoo (Meta) <harry@kernel.org>
+[ harry: use page_size() instead of ksize() for large kmalloc. ]
+Signed-off-by: Sang-Heon Jeon <ekffu200098@gmail.com>
+Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
+---
+Changes in v2:
+- use page_size() instead of ksize() for large kmalloc.
+- Link to v1: https://patch.msgid.link/20261201165256.1286791-4-ekffu200098@gmail.com
 
-[Severity: Low]
-Should the N_MEMORY_COMMON check also be folded into the initialization of
-reclaimable before the mem_cgroup_iter() loop?
+To: Vlastimil Babka <vbabka@kernel.org>
+To: Harry Yoo <harry@kernel.org>
+To: Sang-Heon Jeon <ekffu200098@gmail.com>
+To: Andrew Morton <akpm@linux-foundation.org>
+To: Hao Li <hao.li@linux.dev>
+To: Christoph Lameter <cl@gentwo.org>
+To: David Rientjes <rientjes@google.com>
+To: Roman Gushchin <roman.gushchin@linux.dev>
+To: Michal Hocko <mhocko@suse.com>
+To: Danilo Krummrich <dakr@kernel.org>
+Cc: kernel-team@meta.com
+Cc: linux-mm@kvack.org
+Cc: linux-kernel@vger.kernel.org
+---
+ mm/slub.c | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
-Right now reclaimable starts as !min_ttl, so on a private node with
-min_ttl_ms set, the loop still calls lruvec_is_reclaimable() on every
-memcg while reclaimable stays false, only to discard the result here.
+diff --git a/mm/slub.c b/mm/slub.c
+index d4a5985e8356..e27a3f00a295 100644
+--- a/mm/slub.c
++++ b/mm/slub.c
+@@ -7249,10 +7249,19 @@ void *kvrealloc_node_align_noprof(const void *p, DECL_TOKEN_PARAMS(size, token),
+ 		if (!n)
+ 			return NULL;
+ 
+-		if (p) {
++		if (!ZERO_OR_NULL_PTR(p)) {
++			struct page *page = virt_to_page(p);
++			struct slab *slab = virt_to_slab(p);
++			size_t old_size;
++
++			if (!slab)
++				old_size = page_size(page);
++			else
++				old_size = get_orig_size(slab->slab_cache, (void *)p);
++
+ 			/* We already know that `p` is not a vmalloc address. */
+ 			kasan_disable_current();
+-			memcpy(n, kasan_reset_tag(p), min(size, ksize(p)));
++			memcpy(n, kasan_reset_tag(p), min(size, old_size));
+ 			kasan_enable_current();
+ 
+ 			kfree(p);
 
-lruvec_is_reclaimable() has no side effects and walks memcg swap margins
-and lrugen->nr_pages via lruvec_evictable_size() -> lruvec_gen_size() on
-each balance_pgdat() priority pass.  Initializing reclaimable =3D !min_ttl =
-||
-!node_state(pgdat->node_id, N_MEMORY_COMMON) skips those dead scans.
+---
+base-commit: 4eee01b1742414277e0b4ff1049f2402bdddfd54
+change-id: 20261211-krealloc-fix-f41f4f290c0f
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-private-nu=
-ma-nodes-v7-0-1be29f58c80f@gourry.net?part=3D49
+Best regards,
+--  
+Cheers,
+Harry / Hyeonggon
+
 
