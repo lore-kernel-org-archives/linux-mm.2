@@ -1,122 +1,102 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A2B27606A684
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 19:38:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5A465606A685
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 19:40:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=GqaN06Nk
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SWkLYTnu
 Received: by kanga.kvack.org (Postfix)
-	id 9EC786B05EF; Fri, 11 Dec 2026 14:38:46 -0500 (EST)
+	id 77F8C6B05F4; Fri, 11 Dec 2026 14:40:29 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 9C4306B05F0; Fri, 11 Dec 2026 14:38:46 -0500 (EST)
+	id 756F76B05F5; Fri, 11 Dec 2026 14:40:29 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 8D9F06B05F1; Fri, 11 Dec 2026 14:38:46 -0500 (EST)
+	id 696D06B05F6; Fri, 11 Dec 2026 14:40:29 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 6CD046B05EF
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 14:38:46 -0500 (EST)
-Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id EF2E280B6D
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 19:38:45 +0000 (UTC)
-X-FDA: 85532714610.29.A92D6A2
-Received: from mail-ej1-f69.google.com (mail-ej1-f69.google.com [209.85.218.69])
-	by imf06.hostedemail.com (Postfix) with ESMTP id 27722180009
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 19:38:44 +0000 (UTC)
-Authentication-Results: imf06.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=GqaN06Nk;
-	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf06.hostedemail.com: domain of 3QlEcawUKCLUkojndbjjbgZ.Xjhgdips-hhfqVXf.jmb@flex--ptosi.bounces.google.com designates 209.85.218.69 as permitted sender) smtp.mailfrom=3QlEcawUKCLUkojndbjjbgZ.Xjhgdips-hhfqVXf.jmb@flex--ptosi.bounces.google.com
+	by kanga.kvack.org (Postfix) with ESMTP id 461AD6B05F4
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 14:40:29 -0500 (EST)
+Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id CE194A8940
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 19:40:28 +0000 (UTC)
+X-FDA: 85532718936.21.3061AB8
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf11.hostedemail.com (Postfix) with ESMTP id 3EDD040009
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 19:40:27 +0000 (UTC)
+Authentication-Results: imf11.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=SWkLYTnu;
+	spf=pass (imf11.hostedemail.com: domain of harry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=harry@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797017924;
-	b=zkbWUGoLgeqCKz0JTdtDcb5rRbYy/qaK/V7qGlvS5tfdjErzSqPH/ec+2m1GnoRHd3o4fs
-	/lxqwdITaVtWW6om14yfmR+BFAuNYqrt0cDmVUkRvnhjrFlZd61jzA9CR8ovyPSmMfvanB
-	cl8u0I+T0TR4RPKyv7M7D27h+GC/Ljc=
+	t=1797018027;
+	b=Vkl8rd+eRQ3cuQKuBLO4R4yzFZQSRZyynd4JsBG+1wkrPRZSzXLbNadgA5Y3hdfo9ywPCI
+	dO+ww5ngeINz7v7A/kUlcdyXjKCpvIcKFQu7dTGc1vW9ZQAgNRs3IjXupB/cBWQiImA4YQ
+	ptVPQV4WRybsT1PGT1NPWraLluMFLvs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797017924;
+	s=arc-20220608; t=1797018027;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=0/ZAM7+/sWreDQK5ZSs7bK/yz0g1WGxJvYavRUF2o54=;
-	b=juys6reOBcSNlolNR3HB1gqGxzm8Rz8VyzNS9O6Qk2SdmMwWrcBrgcKm8+0sYY3JQh3t1q
-	4z+sdT2hvIZDypcnzp+N3gn5R/GWdDqykScg5J9V6dIr4lvpVfQsmNZ89e17qpiAL432Fe
-	oYhh+AZVtLhs6GzxuXp9Hf63pjxumA4=
+	bh=slohvWu06bT4bLUzblkG1XuVhBDHXVHmtgSuYNOyp84=;
+	b=o5VlUUu45HD9tr+Qkg41ghSSEOi2pf9+q5qKNT0ZRoxWBYdsftuwWuhdqNABlfu/oTBMeS
+	zFiI3mSf0a1he0oLrtTdRjfgXMBFURZj8GTKrvY+7r/E2SpkunB7dFKa9de10pH8dSu92n
+	/SvVj+W2g1WBxGz3osvC/0ba/Pr1HjU=
 ARC-Authentication-Results: i=1;
-	imf06.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=GqaN06Nk;
-	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf06.hostedemail.com: domain of 3QlEcawUKCLUkojndbjjbgZ.Xjhgdips-hhfqVXf.jmb@flex--ptosi.bounces.google.com designates 209.85.218.69 as permitted sender) smtp.mailfrom=3QlEcawUKCLUkojndbjjbgZ.Xjhgdips-hhfqVXf.jmb@flex--ptosi.bounces.google.com
-Received: by mail-ej1-f69.google.com with SMTP id a640c23a62f3a-c542cf1dd12so121196966b.0
-        for <linux-mm@kvack.org>; Fri, 11 Dec 2026 11:38:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797017923; x=1797622723; darn=kvack.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=0/ZAM7+/sWreDQK5ZSs7bK/yz0g1WGxJvYavRUF2o54=;
-        b=GqaN06NkA68/9AshBrivgUAEvrejwoMYNwrjhyv+7ynS6yS+nogiO7PIpHcwHiatvR
-         HMUC938J2NN9ayPPGl2nG8K9jl9oxTaEMsEciDBHvwsOf/ipiqKyZnGGeQR8faOSSBSH
-         CjPyykkAbZtFk/iZuF1lWmOCHQYqSMBs8gGWRV5ybydIMKyRq6TdaHBKuX3lhQbSiFdo
-         3oPInbDIHE2qE0JbcWpZv55YJJhNY0p/t76E0ix6/7hztdRhhWaajsLQDxEO1//GDvID
-         q2IeWCRRjR5c5xrHUbnb/xv3c3/LyXs+AGXW1Uy/I1DvuXFw6BpEBJE8VaZsQN0oxgV7
-         NGfg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797017923; x=1797622723;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=0/ZAM7+/sWreDQK5ZSs7bK/yz0g1WGxJvYavRUF2o54=;
-        b=UAsChG1P/dsGwzvH9h3aRx0HPThDXp4XDVH03aMSmHIR1REuCKhdGRKrYE3nYoBXGz
-         b/1P3ZIflQvmL5+fXEptk+oTlkd4ZFaR8j0g1UqDiMuP0orMPRKWBFnOlEkS4TsnBjWu
-         dJqvAlKjvDH3z0odDKzjPCW+6z7T/WJTeEJQa3XuBLMO8T4uUUbUr1H7Nc1MM21A+1tN
-         24l1empkGFnVRPzgwOku4HiRSMpbXkLJ5YLM6onvuiHbcuKVPsRowtNbvAPC7uSLEkA8
-         i+YRPGoWkLjTLJa7KIXF1Js19YxAoDa77JCiQfMadXQtZcBIv9Thyt+CnWNWfiTAA4i+
-         rA3g==
-X-Forwarded-Encrypted: i=1; AL+hErHwyPuhBKKFdNJjbg+E3+g2UJi0ThyhEYfZvi9Vbt3HFAT/4/6I0cfM2rK7TiNCRpKfBl1jzDYiyw==@kvack.org
-X-Gm-Message-State: AB4q+uFWyQfFgQtP9Mypkdn8QUhoDAGtF0AITWMNZXCnuW4GVDs75RwA
-	jDnJ6FFtWFtzex2zTc80s6mUCc68P/pymk0dK7hFfzuUCuXD/hvV7h6sIWghlQurHZO8JQ4bdZP
-	W5w==
-X-Received: from edgd12-n2.prod.google.com ([2002:a05:6402:a50c:20b0:6ba:903e:952a])
- (user=ptosi job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6402:a6ce:10b0:6ba:5993:cec5
- with SMTP id 4fb4d7f45d1cf-6c16ce85262mr1875484a12.35.1797017922675; Fri, 11
- Dec 2026 11:38:42 -0800 (PST)
-Date: Fri, 11 Dec 2026 20:38:29 +0100
-In-Reply-To: <20261211-mm-dedupe-init-on-free-v1-0-5cbb12ae5325@google.com>
+	imf11.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=SWkLYTnu;
+	spf=pass (imf11.hostedemail.com: domain of harry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=harry@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 907AA62C90;
+	Fri, 11 Dec 2026 19:40:26 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD3FA1F01562;
+	Fri, 11 Dec 2026 19:40:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797018026;
+	bh=slohvWu06bT4bLUzblkG1XuVhBDHXVHmtgSuYNOyp84=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=SWkLYTnurkCS+eB/DB30Eg+0SEj978rW/uVL7S2a01g8hXi2XViy5KwM7LY7T1+XW
+	 IqOnLEGms8MEEPhAehK2RExXbOYQ/P8J37gvvaWDamTLvtyok/rqRNU3n/4oD/ZUNU
+	 6FErZC84ByTlOIo5++iOCXfbHtoBIKKZFxBXVc8zygbsL31CLERrZaQZKUrHe+UJMD
+	 uiQ5cLJiFvhdyYvVb4xM3OWFX8xPjCybw7MI0Z8oGDcFT6yUrA2EFLc1ws7v+5uWxs
+	 uhSK6mNvRL4EuC1Rc955Wkb1WTt4evXadAYbjWyVwy6tExz8mf+eK1zik+1n/iuBlX
+	 by7O1nODQoYnQ==
+Date: Fri, 11 Dec 2026 19:40:24 +0000
+From: Harry Yoo <harry@kernel.org>
+To: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
+Cc: Salvatore Dipietro <dipiets@amazon.it>, linux-kernel@vger.kernel.org, 
+	hch@infradead.org, abuehaze@amazon.com, Andrew Morton <akpm@linux-foundation.org>, 
+	alisaidi@amazon.com, blakgeof@amazon.com, brauner@kernel.org, dgc@kernel.org, 
+	dipietro.salvatore@gmail.com, djwong@kernel.org, hannes@cmpxchg.org, 
+	Brendan Jackman <brendan.jackman@linux.dev>, linux-fsdevel@vger.kernel.org, linux-mm@kvack.org, 
+	linux-xfs@vger.kernel.org, mhocko@suse.com, ritesh.list@gmail.com, rvvandan@amazon.com, 
+	stable@vger.kernel.org, surenb@google.com, vbabka@kernel.org, willy@infradead.org, 
+	ziy@nvidia.com, David Hildenbrand <david@kernel.org>, 
+	Christoph Hellwig <hch@lst.de>, Dmitry Ilvokhin <d@ilvokhin.com>, usama.arif@linux.dev
+Subject: Re: [PATCH v6] mm/page_alloc: avoid direct reclaim and compaction
+ for costly __GFP_NORETRY allocations
+Message-ID: <axxBod5DSY2KjXoV@thinkstation>
+References: <20261001082152.2879289-1-dipiets@amazon.it>
+ <aw12ZA6QugnWNSnX@thinkstation>
+ <axHjfsDZpq0Oj3-W@shutemov.name>
+ <axK6nSmiF7FYG4kM@thinkstation>
+ <axNCXqd77MnUVhlO@shutemov.name>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-References: <20261211-mm-dedupe-init-on-free-v1-0-5cbb12ae5325@google.com>
-X-Mailer: b4 0.14.3
-Message-ID: <20261211-mm-dedupe-init-on-free-v1-2-5cbb12ae5325@google.com>
-Subject: [PATCH 2/2] mm: Skip zeroing user folios under init_on_free=1
-From: "=?utf-8?q?Pierre-Cl=C3=A9ment_Tosi?=" <ptosi@google.com>
-To: David Hildenbrand <david@kernel.org>, Zi Yan <ziy@nvidia.com>
-Cc: Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Alexander Potapenko <glider@google.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
-	Barry Song <baohua@kernel.org>, Geert Uytterhoeven <geert+renesas@glider.be>, 
-	Hugh Dickins <hughd@google.com>, Kees Cook <kees@kernel.org>, Kiryl Shutsemau <kas@kernel.org>, 
-	Lance Yang <lance.yang@linux.dev>, "Liam R. Howlett" <liam@infradead.org>, 
-	Lorenzo Stoakes <ljs@kernel.org>, Matthew Wilcox <willy@infradead.org>, 
-	"Michael S. Tsirkin" <mst@redhat.com>, Michal Hocko <mhocko@suse.com>, Mike Rapoport <rppt@kernel.org>, 
-	Samridh <samridh@modal.com>, Usama Arif <usama.arif@linux.dev>, 
-	Vlastimil Babka <vbabka@kernel.org>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	"=?utf-8?q?Pierre-Cl=C3=A9ment_Tosi?=" <ptosi@google.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
-X-Rspamd-Server: rspam04
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axNCXqd77MnUVhlO@shutemov.name>
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 3EDD040009
 X-Rspam-User:
-X-Rspamd-Queue-Id: 27722180009
-X-Stat-Signature: g5ed4ennsptj8wrabwie49co7xyjb446
-X-Spam-Status: No, score=-26.7 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+X-Stat-Signature: a8f7tqzqo1nmmjopu51ycu3oc3df9jo4
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797017923-494340
-X-HE-Meta: U2FsdGVkX19TpPYIAZ0Rt5dqKBtEwtstSdC6kpUNDkbL7NzlXFzy67Z53jjCj6wPpLPPs56D1tuQ5gvMRtnKwuCBrbUH016V//rfbLAsAIdixAjn4igKcr8RGYVkb9qx3mCuoiD3Z/1kV1MepTgEgoDm7qAUPMn6xVo1zlbPUMBsexF2F+bTpYMugYKyKRJb4jegDUOB08VJEe80mRfgW5MR/ByYHk9UvUAViE3A7dRz6AJdqMkGlPn9+6kr0X/5fO7IN7ojG/bVD7+3gq7goJoDmu2FVjgddyyAmCCK8P6/9Q6OHSzf5GLdfxnXFUfC49r4stP4PsV1eiGGsybgQ5TVWFgJefJfUJGxkm22/JiDf1t38zaLhzUaHcMvNPtZ5vAtyLZgL/a8Bw6Hh0aFhS40vqBzWPcT00vjO80mveQs2X+ElFgFv7FQSOLZdD+/XYWtFlvwmx4H7TVlWAoG/KNBpDCtLbNMe3FG8Qb9C8KbwTEUX+dONKoJGNcojOrnmRbxsu/hmXFFRZfMdEZaIMyr1brjXXmkI8X/KaqbMVeKpNfzdeQeydMmFBlgeTogkCTA7EXVD2o7iuwt61lgyFj1kfv9xG/7f5tZucCXFcW1JlKRpMnXKkmwhVvuWn4yCeZ9jE5GBqQvd2mKF1aoJW/dJWy0AJItjOTZZo595pKaCoTx8KiY67YGxEWwELZqz50FLQmzGugSV9ppdeqyLNrjkliH6tFuWQ/SCcY+c0A1KOj5pxhIcTm0/1HowyYAeNq1oRaaAal/2rpDL8gZrWk4JHohSIlw8I4+UsA/31v0EsvSykbxoW9tktooqcWCt6AUy9PNXg3aIQYI7revefxA9ZQLAOxSxpEE8DOzlQKJK7oTvLUWfvbHJGUyF2LQzZ4ecV8ApPEOYH6Wwxv/tpxf4hAFC2j0y7ktJAMq+jUUlsAX7usxnj5uRYqew/kmRwcHee+9aGUsKOWvZCF
- /4JgZ0F7
- uAQQMAASdyFS8fad4MSlMuJZCwxJxBIuFo7lGwYN+cPSxKBvA6NPlNriUXxXdjPynWNwXr94R3X5tCwIEDjeYR0sTefpASUCXsNDTBt6eLeiGiv3LajQrFrhQcgHnwBlMwO50e8hRUlXlnmEr0pnNh+DzZpr8qOPmm/DCd6BektxQGF4K5luQzUbhNY/Z7KVMMCs0vNuTxpDGWOOWNfbYx87qMQQtnRekn5YqeAt1RzwhBuvbAmPb8Uqw6NWtCwtuGtbFd+VpgZ1oD65TCyzl3/J15VnwRCG0XoylSN/UcAVk2LmDqU3BtV5npEPKGfgHQL2lXZLM2OLqljLBaeBp5AGqjFUYKPdG8BMK1sQRe+2ZhJ+mNdxcn/VZtWkoiCnsXJCdRJwq535amDHPcNFmiZWpP03vJN3hMeFUoEfZZwSS+tsS2Vi9wxmhUEBhsxBn9AJI3cJE2wcEFtGqclSqt2EhIsr+7EZGkg+olEWkZ0jiV3kHbqi9hXYJUxsKmUVboFNyi/lT4wmHd/A35RbdbDxvUJkschw7qFbeJI/4MKrpInwnZfSQDJYJffu6IzLiFsJhZhC8LpUVkpjHo1rp7Ft+ydb9mIOkJxeh1hRzlmop0VAdUpBFyX6M4RnwJRva9XSWIFYLzQjV81rS9DWYq4Uc43W7LqlWhlDwJdh/YGpO5MGTFwNPD/S/sm/RfWqRzcgqD97XEaGpgsT6HXZ6EA8JYOlUBf+NQb5sRMO+apivmnZFz30GFCtMJiVuVlOqZHzs3+w0Snj3sUo1nF4dcDNfDx19mmpxXhR2IIQIKtsG3jklsXKtUgGaxlg5qPe3VvhSXiB1n6m64EPE5hDcN9lpznnekwPDh7Fe1ssfsk2hIGdqD8Z8v4qPVPxdpE8Bt1fJZq3JuyTLGlCChkgMf1EXYpOy93zOsEssOzJI4fNx2pSGMKjR5bBrAwD8ZJcAULli
+X-HE-Tag: 1797018027-375384
+X-HE-Meta: U2FsdGVkX1/rd8vvkZrd3eCJlwlybcB12CSa3wpiNt5guVh/e4Xy0b20rMc4mPboquoOgxovX6jeMK3lNWgjGJDDNFWUV7LovXJGkk2LG+ag+hgrKD4hOXhjytg2CW9fepnLKlO6cQHFvm6oKjw6NmdXxWHSQLsI/QAFr8tiRFlg/5fWDfPLe+F9mDD6aNe3Y0XUy7LcmEWsg+rIO0gznlqgKPU2mBrZyR2KhuVEmbH/hroCQ0nQwVmysLbF8GYVwpmTFeqwsAxa74AtlGNRt/Wzyv3PjOdbwlDmt3plLFSh7251m4d438KdyoGZfPRqEzovqkb1Sp1aAc58liHsYLEGQ0sf1N9WY0d7hQY1yF/6afNbeAGkIln6goV1K2HO5JD+F9VuTPOwn3AAPPwcmEVQEY0gGMZrjW+sWQHQSK29AjtNVUi5mBxJpibSHgu6hJMT2CnUElUIb1kgocUHLrQ0T9gdV1LQC5eQ7zB9Ith468dtXupTIgx5Cg3B5VF6BEx4RI2CemEvh41bPoli8TVtu4D8AK7HhyHkgJ803CEc3dM5wm2M+k1xlidnu/AUqq/cNFh8Z8mExXbPlZ4WfxzIMBOOMpSIQmy3HxsmXnf8HVuSa6xtUkVKgBYP/7gdyvR2RWouQA+Z9K4Cx4cocLKDhVXMrIAaVpVxn0f4rFDz9zl+IahNQJQBVaj4wM/cJ5C4nvUjyYmXLuwr+VLXfwjot0l1RkNnQkEMsRxDL59ZP0yZi83pDf/+hhUq97jqMlnmbU93T5aFoOKYWBy/TuIi62MT4+Ytt5N9qI5GMDWj7SHcX9HLXrRbPj65y0h0/aAoHDnECa02SBE/euXmxLXNd0GypX7fDLFKqoxJaSd5YKAEAsVJ2XPB4VwkW31siw5JzuC3f+sPR+KuHg1Tk6vLYjzDik0uZQgs1vjgCq45rDHWegfYJJoUVIZsAaSHNQofYJUp6wB0lgtObAY
+ yq+B88yA
+ IXf8foqDC1OcLyedMvrkJ6TWxI8PVJ3OVsSlnyC4kJoFmCtW0Rcc7eyFTj7ZpQNxzsrjUqu8+PSsjH0pnCPrsZ+OTQ0CHZgoPSB7idE3QoJ53vafyhhlT+amoR0HYACCa+6Br6R5NLUJzxOqnsuJJmlrtXLkO8SM/ieeEVIw5qUM4/qFfCDWxGyoH0poHuH/rHf+D1vWK4HKL951ykHftX5B20Hjz8PiUmcwwrpEtkRzVgmMh1OtjqjIhEgrpyuUG2vTIxD0wFgPu6UCL3Ta5i1QAm1Id+ABDG6zuKq7K7l+ftu7bhqFBnG1GBFu1cTWoJnfZRw/4k02iAr0eiWixkz/11+Bqnaovt7Lx45LVu37RfNBTVEj66v9SWa9V9EPErjMwODB4xpp+UH5e7ODLsPWX2/e1ycL3hzftvtqdI7OP9FELaOx9Jw+QNyyTwokOQso0fbUwVohKNUP+c7udNxAg4ferHWEYBLRPaZ9UmsNc4Cq4+aAyZOQDHlp+LLHFFWS672vXeU26FcYrb2rKoSFC/G0qMNn+Ve+JxW/Z0n3fXLIhIRF73ezg2aKO0misQ0Nthmv442Hm+sWOliUhzpzqKi5YYz8CHqPn
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -125,42 +105,59 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When init_on_free=3D1 is enabled, every page entering the buddy allocator
-is expected to have been zeroed in __free_pages_prepare(), an invariant
-which post_alloc_hook() already relies on when skipping zeroing (even
-ignoring __GFP_ZERO) if want_init_on_free().
+On Fri, Dec 04, 2026 at 02:45:51PM -0800, Kiryl Shutsemau (Meta) wrote:
+> On Fri, Dec 04, 2026 at 01:12:34PM +0000, Harry Yoo wrote:
+> > On Thu, Dec 03, 2026 at 02:05:24PM -0800, Kiryl Shutsemau (Meta) wrote:
+> > > On Mon, Nov 30, 2026 at 01:27:02PM +0000, Harry Yoo wrote:
+> > > > > @@ -4802,6 +4802,18 @@ __alloc_pages_slowpath(gfp_t gfp_mask, unsigned int order,
+> > > > >  	bool can_retry_reserves = true;
+> > > > >  	unsigned long alloc_start_time = jiffies;
+> > > > >  
+> > > > > +	/*
+> > > > > +	 * Costly __GFP_NORETRY callers have a cheap fallback, so don't stall
+> > > > > +	 * them in reclaim or compaction. __GFP_THISNODE callers are exempt.
+> > > > > +	 */
+> > > > > +	if (costly_order && (gfp_mask & __GFP_NORETRY) &&
+> > > > > +	    !(gfp_mask & __GFP_THISNODE))
+> > > > > +		gfp_mask &= ~__GFP_DIRECT_RECLAIM;
+> > > > 
+> > > > Does this apply when the order is not costly but reclaim_compact_order
+> > > > is promoted to a costly order by defrag_mode?
+> > > 
+> > > No, the check uses the request order and the promotion happens later.
+> > > 
+> > > I think the question is whether, under defrag_mode, a __GFP_NORETRY
+> > > request whose reclaim and compaction get promoted to pageblock_order
+> > > should skip direct reclaim like a costly one does.
+> > 
+> > Yes, that's what I meant. Thanks.
+> > 
+> > > Such a request of order 1-3 currently compacts at pageblock_order,
+> > > reclaims at pageblock_order and compacts again, then fails without
+> > > dropping ALLOC_NOFRAGMENT.
+> > 
+> > which should be avoided given the purpose of this patch.
 
-However, user_alloc_needs_zeroing() does not check it. As a result, its
-callers unnecessarily re-zero already-zeroed user folios on fault when
-init_on_free=3D1 is set. So extend it to check want_init_on_free(). This
-change does not affect architectures with aliasing caches.
+Hi Kiryl, sorry for the late response.
 
-Note that order-0 folios were not affected by this bug on major
-architectures providing their own vma_alloc_zeroed_movable_folio(), as
-they feed __GFP_ZERO into post_alloc_hook() which already detected and
-adapted to want_init_on_free(), as previously mentioned.
+> I am not sure. I can see it both ways.
+> 
+> The request is not costly, but under defrag_mode the only way to serve
+> it is costly work: reclaim and compaction at pageblock_order. That is
+> what this patch spares costly __GFP_NORETRY requests.
 
-Signed-off-by: Pierre-Cl=C3=A9ment Tosi <ptosi@google.com>
----
- include/linux/mm.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Yup.
 
-diff --git a/include/linux/mm.h b/include/linux/mm.h
-index f098b81f1d55..5ed148df78c5 100644
---- a/include/linux/mm.h
-+++ b/include/linux/mm.h
-@@ -5677,7 +5677,7 @@ static inline bool user_alloc_needs_zeroing(void)
- 	if (cpu_dcache_is_aliasing() || cpu_icache_is_aliasing())
- 		return true;
-=20
--	return !want_init_on_alloc(0);
-+	return !want_init_on_alloc(0) && !want_init_on_free();
- }
-=20
- int arch_get_shadow_stack_status(struct task_struct *t, unsigned long __us=
-er *status);
+> On the other hand, non-costly requests are expected to reclaim and
+> compact. If these skip it, block device writes get order-0 folios
+> whenever no free unmovable chunk is around, even when one pass could
+> have made a whole block for them.
 
---=20
-2.56.1.987.g2ec0ab4260-goog
+Well, the downside is with defrag_mode non-costly unmovable allocation
+will be stuck in compaction trying to create a free pageblock even when
+there is a cheap fallback :(
 
+-- 
+Cheers,
+Harry / Hyeonggon
 
