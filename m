@@ -1,91 +1,129 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5DC3D606A31A
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 22:41:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 37421606A698
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 22:49:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=KPpJ3P1f
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SLlqhto8
 Received: by kanga.kvack.org (Postfix)
-	id 3C0DD6B00EF; Fri, 11 Dec 2026 17:41:22 -0500 (EST)
+	id 0C5A76B00EF; Fri, 11 Dec 2026 17:49:47 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 371146B05B1; Fri, 11 Dec 2026 17:41:22 -0500 (EST)
+	id 09D516B05B1; Fri, 11 Dec 2026 17:49:47 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 286CC6B05B2; Fri, 11 Dec 2026 17:41:22 -0500 (EST)
+	id F1C5F6B05B2; Fri, 11 Dec 2026 17:49:46 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 09B146B00EF
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 17:41:22 -0500 (EST)
-Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id F27661C4604
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 22:41:19 +0000 (UTC)
-X-FDA: 85533174678.11.62643F3
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id C6EC46B00EF
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 17:49:46 -0500 (EST)
+Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id F20ADA0C0F
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 22:49:45 +0000 (UTC)
+X-FDA: 85533195930.27.0F1CFB8
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf25.hostedemail.com (Postfix) with ESMTP id 25CF0A0017
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 22:41:18 +0000 (UTC)
-Authentication-Results: imf25.hostedemail.com;
-	dkim=pass header.d=linux-foundation.org header.s=korg header.b=KPpJ3P1f;
-	spf=pass (imf25.hostedemail.com: domain of akpm@linux-foundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org;
-	dmarc=none
+	by imf20.hostedemail.com (Postfix) with ESMTP id 4A8E61C0003
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 22:49:44 +0000 (UTC)
+Authentication-Results: imf20.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=SLlqhto8;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf20.hostedemail.com: domain of will@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=will@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797028878;
-	b=gNl3bLXjH/OLepffnfS30C/swYkXjPMPOeh49eOQfjD59WQx7q+VWIBd0y6i78hJJ65kvD
-	etco2ch3OTSz1eI2wXj1wv6/F49lwX2nphPTUKK6BVo72llr2sowhXv/t1elxY8WFxDcBo
-	/hgx0UljEHDLziIZcd7t5j+ALv3BrTY=
+	t=1797029384;
+	b=tleC/+2voCl9tvzct0HqJYH/qYbuaCvF+h7m3c2w0GP/CneTPyes8DUUQVZB9Hrz2u9q7m
+	EC2YbjaNOucL/WSi10hXF1USSXgDqQn2hQ8Y6dbZXzzsNVPT9Mr0t+tyTE0cguyxrPqzZX
+	WaVDGc6fKbo4nHPRz8ojujo2qPf6J4Q=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797028878;
+	s=arc-20220608; t=1797029384;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=2ecarH0GEq9ogzqBTBndNKaMjuptJDmvc4Gf50mqeR0=;
-	b=lpQUe9l+AWai9F/JDGZghqMHCls/ZHMJXg42LRut9CjCCBj7RsfSJFFTUQafROmw0vZ3Ro
-	3hZC/ZH348CSY4Xx35rMPUrYDKvmOb6v2xBiPE0HvCvQJeVsqWlqE9f9QNWPX/lxExPOqd
-	mD6sjgg7C6614MPdqouzvBP46qZqSZY=
+	bh=833i7kQ7517uTZ7AzXSvsXDBnH7OMbCf8+x73crfElg=;
+	b=luYbb2LI0ae+EmBwNUtXk6P9ksXTVgsAGQWPi1gdnKNrOptapfrqCS5RJHJNsoJdjYZejs
+	tnQM7FHIO7uXSK35WTjywx+m3/RV/BOeE+Yv/ug/peSLuG8YhcS1rYHtBokd1U2NJgjBcd
+	yjqU1CyiRRXQSKUsnK2r8v3EBo6jJZY=
 ARC-Authentication-Results: i=1;
-	imf25.hostedemail.com;
-	dkim=pass header.d=linux-foundation.org header.s=korg header.b=KPpJ3P1f;
-	spf=pass (imf25.hostedemail.com: domain of akpm@linux-foundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org;
-	dmarc=none
+	imf20.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=SLlqhto8;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf20.hostedemail.com: domain of will@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=will@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 29DE543B16;
-	Fri, 11 Dec 2026 22:41:17 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C59B51F01562;
-	Fri, 11 Dec 2026 22:41:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797028877;
-	bh=2ecarH0GEq9ogzqBTBndNKaMjuptJDmvc4Gf50mqeR0=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=KPpJ3P1fxcrpi5Sv1KRUM5XLCq18yyMfazuP+fn2f4b7fvXDUAms0gHs825+k0n/q
-	 3XPG+++hGp2x+LRndP8MLLMgArZHwI/9USEMFquWoM3mobFkhDN+qNt5n5E7QM3rOT
-	 zFuuz16Pz4uUP2IZ4MuMahO+NlpvyWrgfGYAzayE=
-Date: Fri, 11 Dec 2026 14:41:16 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: Muchun Song <songmuchun@bytedance.com>
-Cc: Mike Rapoport <rppt@kernel.org>, David Hildenbrand <david@kernel.org>,
- Oscar Salvador <osalvador@suse.de>, Muchun Song <muchun.song@linux.dev>,
- Lance Yang <lance.yang@linux.dev>, Qi Zheng <qi.zheng@linux.dev>,
- linux-mm@kvack.org
-Subject: Re: [PATCH v2 0/7] mm: Centralize vmemmap optimization code
-Message-Id: <20261211144116.13a516f87b026440fd0c08a0@linux-foundation.org>
-In-Reply-To: <20261211094320.1731184-1-songmuchun@bytedance.com>
-References: <20261211094320.1731184-1-songmuchun@bytedance.com>
-X-Mailer: Sylpheed 3.7.0 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	by sea.source.kernel.org (Postfix) with ESMTP id 7236A4394A;
+	Fri, 11 Dec 2026 22:49:43 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 635791F01562;
+	Fri, 11 Dec 2026 22:49:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797029383;
+	bh=833i7kQ7517uTZ7AzXSvsXDBnH7OMbCf8+x73crfElg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=SLlqhto8cbOyJl7GeNbHxVRWwVViqfDbWfMc/GO7+6h5eLOMH/YWnev5KkqfmErsJ
+	 Ys8uEc7aUhOZ3Z5vZZ5H/mmvdaaPseN9jWTscSOUnLg3Pgj3edrs8iGctNZ2AOjGIp
+	 ubt/j7DaZVEziUpnkrVS39c/cMm9T5yeBKomJeROT+oW/jtMsAQVsIEtn3ZstzUiRL
+	 R1GpmGcUSwMoMq84OzxzzdlpNxnBeJ3WTEXqGqBnhWOiYIlx97oncFrDeepmypmSVy
+	 gHHZMuDEviWT4g2/nKfDWLP33wk3h98z+vqAAniBDcElHP4/WXJXh7FrKuJf75hdpP
+	 MZOvYBqe8S/SA==
+Date: Fri, 11 Dec 2026 22:49:28 +0000
+From: Will Deacon <will@kernel.org>
+To: Chris Down <chris@chrisdown.name>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Lorenzo Stoakes <ljs@kernel.org>, Jeff Xu <jeffxu@google.com>,
+	David Hildenbrand <david@kernel.org>,
+	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>,
+	Pedro Falcato <pfalcato@suse.de>, Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
+	Andrey Vagin <avagin@gmail.com>,
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
+	Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>, Jiri Olsa <jolsa@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Vincenzo Frascino <vincenzo.frascino@arm.com>,
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org,
+	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org, x86@kernel.org,
+	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
+	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
+	linux-kernel@vger.kernel.org, kernel-team@meta.com,
+	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
+Subject: Re: [PATCH v4 3/4] mm/mseal: remove VM_SEALED_SYSMAP
+Message-ID: <axx9-G3OGqIwTPWk@willie-the-truck>
+References: <cover.1796862702.git.chris@chrisdown.name>
+ <a3b06d7b21b13b61fad5d3e36079f4871842e8ed.1796862702.git.chris@chrisdown.name>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: 8bqsdx85kicobm1r8xb4nshax58mp6jk
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <a3b06d7b21b13b61fad5d3e36079f4871842e8ed.1796862702.git.chris@chrisdown.name>
+X-Rspamd-Queue-Id: 4A8E61C0003
+X-Stat-Signature: kgxs7rkfbhny5ggyta6aeqc44yxf4kzj
 X-Rspam-User:
-X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,NICE_REPLY_A,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 25CF0A0017
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1797028878-811792
-X-HE-Meta: U2FsdGVkX18Zi5HfmSxJSORIoikxPwVCuCmrgTzXjlNd8i/X9Uh6lMK1p36YR2+1Kvmk5jXjfwKIOSJmHDe//oStAOOfuUTbtjJqBFTJ5z4/c0ATMtsqnnJNVh6mcuVOANyRSr7CvvozzKdb7zU08/2AbveJvnf4z9Z248SCeGlS0OyLwnPQ2TaV32dumbsKPb2Ow71sY+YacNzPgOSM4iGTFWN+jT5Hl64F03nAd+jujZyZjp0nys6Qo8QbMtz9vXeaLnw2eU5aYJcbR/HA1YfzusOJE7iMENnDlqU8AxUElk1fhdjrbaj6b6DFotWlfuDagFTCWF9ma9WYq4JjqjkCPXX5AGMEHlmqe+BERp4EoIxPR8rp7k5kO/mbNsuZhmkdhHSwQhE+pPCUfdlfjbeEYw2r+J37xx9QJVDedb8IFE+MFE3+cCuqIFU9ibzsO3xG9ySNkP6Gq/IYhkIrRi3I0xSXuFFaHdzp+X0SbXJqwwUC++y1ykazXkppgjxXp9LJ09oMUhSlmef5LqVznuHgCwxssWg/cRthWjecvyDvR58msFtmiLOLNO3OYKQ/GS0kIpezw5+dQbHHaQNmhwKedTgsQxjKc/DtVfNoXnvlMNfqlithBNqYBTfr2CQoleDtKorDoV/oa+GCnVdKvVvLEnV08+gMI1oU7YkRafx30cTUXz4pW7tx1u4vHYbE6RNtxowdoG0kZJyRaa7ufnmV7JXRuE9su/QBOLe9JB2t4SqjuOslnJHe6i3TWysld09meLF4/YkzRUlCxVh35kYegQIxxiN4W9IHnQjQQvcvpf3Dce5mRrNNzkJLdQfRznUV8NtrsNzZn5cHCPjaZuTtOhchu6TDgtMdS8bSmd183qZbHafLFIMH4LjVwZLUhTBqjH4t2OPdqKVieRaX22gmRbTNb3VK6uFN9o6zoS+nwZSZeM9lOSZ91xpgbyH9Av5iSEcMVHbv4hYRznW
- mUK9I460
- 0i3Ddaz+9FImmPjsXyftRx/+u20j0Iz6OvDx95I2syFdq7uK84CEPsgQZ9DMc5IGt69YsiYgTHBJOAsV9FafY7kZUZopcdpGpGTm+Zq88yy5cxjAxUfFdVfYiGnyU8qYWE0rCnDHv5jDrcWrco0xYApkk0ZWwuIqk98OGuKZT7a1QESiN4OEg//ZlHtEbxhx+ep/OLBoAzulOMivVrPH7WkW5zlJNHXPzzcMonpusWtpytetNcvfTMiWdag/WUNtQoPkka+AvCfhWMiCfWf4bZMBoI2dgspc6g49R89kPNQDBvEGto9dA6zDEDzuPgCVPBBnaO2SozXhnc6MWz92+xVr+wS+wRySf8jmOb73scXk872bHZCWpRFSe1nP401Z+XEwsF1pGy23jziteVN3JvmaJpvVmRvvy2gVWByTi6ceHXnbUkaly37Au7fi8auZ71pFaXBhMAp36LBo=
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1797029384-52614
+X-HE-Meta: U2FsdGVkX197nVAj09PjGnQX30j4FZsBvRpg/oSpt4V6UEQS9pojjaArSNO1JeLz8ytRLy+/CFBbYd44hOrRCadCQndTgO2/OFlBkTZy1rdHecpc9o5pAWWbRAmjM/T/7tFWluwAMbno+QaAJXqMZM67UOpe5SwcGGDtdXOTQ0WIUQlmrzvc6zM9eB7Y6qgxA9EfrZXck+aBoMoZuAlrEgzao2U08qtIqsyHC7wfWgPbAX8MmYP7CW3Z9SLnNuPzQamBRTj0V7tfqRGTi4gHjiDk2R+i+2IkXJNHGAYC4f0TcBTYU5YvPbu2dYqd9N7J0V1VWDqS9j0+qgx+GofEP+5GImdHBgBSyZIFi5TYVoytjVajrNKohjczYytoQjlU9Rq0isAa91oV+PFylNn4Se16J0AoK/j9e8mYsivrQ5mYft2B1uRcfqiIUzz+SRUQ7hxYwaevfRJqGFAEZ4+VNVzNI2JxMbE0ebU3gjYBVf41ygEiijclYNnIUIVU2+QQBZE3ippmT6f1v/rMI0uE+jklPoscy70eeSwyX2XIdAKnlwO7WjSDL0LHeAjDOwb3vhm8ViOnG+EU6lcx2OlasOcrO9C0SDUNuyq2H/DhC4c4dRMV1NHV2RAfsgvd6mo4tKnW6uStZiNvfvBPPqp/kMDbPCSs3huEt+ngOkXqLy6e2STKyQoCCqk3LnUcUP5B2guRzmm7kI7i7x5nXYV+crKs5RYNenPfD7/Ioo6KrgFbwuARiVX9g976ww/YX80dJB9B8aJUXFzzkuIHfY2etGi04a1JYxDmWSwbHNMAoGzp1D/bz9GM4ZU+/CJpJQbHm06yLkd6R0+/tAOWNumGuhTlQ6i2MztEJB5KguLEwmWoFdB4X1dvEJT2vnb9umIvHHJ30bvALdYSCkQArrXlNESdsHDbpT8J5ySGce0efZbMj4aViQYJAcOJwNaqBWtGg1rvvvO6dixviE9qV4d
+ NuhEi+by
+ R3kRkAKcx9ScvchEVZ/A6zJ+lvYCg7AqLxD9rw3kLQ3Lk9808szgomwQD695HrucU9Ygco7f//OQh8a2z0vn4CIfrAQKhM6K4+wnAozHa9R8MMfi/hR0LKXIGgxx5OJ+1vnjInCemWAEbPw4oCbtuRwBqXk4WPNrJer8J22vK4BuFdpB9LPDME+ENmdoYpZAwjIQU/P2MDGx/2ovbbkjdhbs+fJ7Sii2wdFoc/OqRmrwfcnrYCAZDJJbAWwp1r8DkK16XTf2ez3xcV7wwLWRpkBZVlaIP78cazJzKWQ0lBiN8FeY28Y6dIJXiURpU5t2Au+1U/cKTgLF7JWT7g3uM9d6pZ1jYVQ7p/lwLbirHPix9rnJ8KqCCvej00w+/G89vGxVWHdTQ8Hn/oM2brbvz1VXVRvlOMLziD2dAV7QI1MWh9sJK7MZnHxDxcwa46DTqODmPvDnJmpCTKoAb0JcT15oiuMMZebk56AZBQhrTm9peYlYtx4/OMa1kTvcbUKQMYlqYEmm6irm5cNsbzfZliFMCEVtl3vLB9Y2ku0ArrFiugShyR4NZT4Jcy0dL9Vv/v6P/
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -94,30 +132,64 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 11 Dec 2026 17:43:13 +0800 Muchun Song <songmuchun@bytedance.com> wrote:
-
-> Vmemmap optimization code is currently split between hugetlb_vmemmap.c
-> and sparse-vmemmap.c. The remapping, shared-tail allocation and optimized
-> PTE population mechanisms belong to the common vmemmap optimization layer
-> rather than to HugeTLB policy or sparse vmemmap population.
+On Wed, Dec 09, 2026 at 07:32:57PM -0500, Chris Down wrote:
+> __install_special_mapping() now seals system mappings itself, so
+> passing VM_SEALED_SYSMAP to _install_special_mapping() no longer does
+> anything. Let's remove it from the callers, and remove its definition.
 > 
-> Centralize these mechanics in a new mm/vmemmap-optimization.c. The first
-> three patches prepare the move by making comments and helper names generic.
-> The next three move the common HugeTLB and sparse-vmemmap implementations,
-> then localize the shared-tail helper. The final patch records the reviewers
-> who have agreed to help maintain the vmemmap optimization code.
+> No functional change.
 > 
-> No functional change is intended.
+> Reviewed-by: Jeff Xu <jeffxu@google.com>
+> Signed-off-by: Chris Down <chris@chrisdown.name>
+> ---
+>  arch/arm64/kernel/vdso.c     | 9 +++------
+>  arch/loongarch/kernel/vdso.c | 3 +--
+>  arch/riscv/kernel/vdso.c     | 2 +-
+>  arch/s390/kernel/vdso.c      | 2 +-
+>  arch/x86/entry/vdso/vma.c    | 5 ++---
+>  include/linux/mm.h           | 6 ------
+>  kernel/events/uprobes.c      | 2 +-
+>  lib/vdso/datastore.c         | 2 +-
+>  8 files changed, 10 insertions(+), 21 deletions(-)
+> 
+> diff --git a/arch/arm64/kernel/vdso.c b/arch/arm64/kernel/vdso.c
+> index 50596dab23f9..542adc47cd02 100644
+> --- a/arch/arm64/kernel/vdso.c
+> +++ b/arch/arm64/kernel/vdso.c
+> @@ -127,8 +127,7 @@ static int __setup_additional_pages(enum vdso_abi abi,
+>  	mm->context.vdso = (void *)vdso_base;
+>  	ret = _install_special_mapping(mm, vdso_base, vdso_text_len,
+>  				       VM_READ|VM_EXEC|gp_flags|
+> -				       VM_MAYREAD|VM_MAYWRITE|VM_MAYEXEC|
+> -				       VM_SEALED_SYSMAP,
+> +				       VM_MAYREAD|VM_MAYWRITE|VM_MAYEXEC,
+>  				       vdso_info[abi].cm);
+>  	if (IS_ERR(ret))
+>  		goto up_fail;
+> @@ -254,8 +253,7 @@ static int aarch32_kuser_helpers_setup(struct mm_struct *mm)
+>  	 */
+>  	ret = _install_special_mapping(mm, AARCH32_VECTORS_BASE, PAGE_SIZE,
+>  				       VM_READ | VM_EXEC |
+> -				       VM_MAYREAD | VM_MAYEXEC |
+> -				       VM_SEALED_SYSMAP,
+> +				       VM_MAYREAD | VM_MAYEXEC,
+>  				       &aarch32_vdso_maps[AA32_MAP_VECTORS]);
+>  
+>  	return PTR_ERR_OR_ZERO(ret);
+> @@ -278,8 +276,7 @@ static int aarch32_sigreturn_setup(struct mm_struct *mm)
+>  	 */
+>  	ret = _install_special_mapping(mm, addr, PAGE_SIZE,
+>  				       VM_READ | VM_EXEC | VM_MAYREAD |
+> -				       VM_MAYWRITE | VM_MAYEXEC |
+> -				       VM_SEALED_SYSMAP,
+> +				       VM_MAYWRITE | VM_MAYEXEC,
+>  				       &aarch32_vdso_maps[AA32_MAP_SIGPAGE]);
+>  	if (IS_ERR(ret))
+>  		goto out;
 
-I had Claude check the "no functional change" (it's getting very late
-in -rc!).  It claimed to find one thing:
+arm64 part is fine, thanks:
 
-: The vmemmap_remap guard is now controlled by
-: CONFIG_VMEMMAP_OPTIMIZATION rather than
-: CONFIG_HUGETLB_PAGE_OPTIMIZE_VMEMMAP.
-:
-: So on kernels which support DAX vmemmap optimization but not HVO, the
-: two guard(vmemmap_remap)() sites in mm/memory-failure.c will now
-: actually take the rwsem.
+Acked-by: Will Deacon <will@kernel.org> # arm64
 
+Will
 
