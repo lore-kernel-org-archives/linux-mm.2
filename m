@@ -1,65 +1,65 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1EB11606A327
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 15:58:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7B504606A325
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 16:01:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SrUmnWKf
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TbiBgYY2
 Received: by kanga.kvack.org (Postfix)
-	id DC98E6B05D3; Fri, 11 Dec 2026 10:58:17 -0500 (EST)
+	id 655156B05D6; Fri, 11 Dec 2026 11:01:18 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D7A0D6B05D5; Fri, 11 Dec 2026 10:58:17 -0500 (EST)
+	id 62E936B05D7; Fri, 11 Dec 2026 11:01:18 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C90286B05D6; Fri, 11 Dec 2026 10:58:17 -0500 (EST)
+	id 569CD6B05D8; Fri, 11 Dec 2026 11:01:18 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 970A36B05D3
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 10:58:17 -0500 (EST)
-Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 96BAC120A86
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 15:58:16 +0000 (UTC)
-X-FDA: 85532158992.25.C6D9C23
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 34FC86B05D6
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 11:01:18 -0500 (EST)
+Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id B73BC160A8D
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 16:01:17 +0000 (UTC)
+X-FDA: 85532166594.27.28E3F3B
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf22.hostedemail.com (Postfix) with ESMTP id F2AF0C000E
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 15:58:14 +0000 (UTC)
-Authentication-Results: imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=SrUmnWKf;
+	by imf10.hostedemail.com (Postfix) with ESMTP id E4375C002C
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 16:01:15 +0000 (UTC)
+Authentication-Results: imf10.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=TbiBgYY2;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf22.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org
+	spf=pass (imf10.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797004695;
-	b=iFa7k6/ZO2nJtxxUp1APhH57Z36Xg8I3gIMVIktG4vDXTtCD7TPw2B9uyU/M5TrCdvw0uk
-	RrMWtc1BcdG2hwZsTlPiWontW+yvwBWVqeKRsxTHzgJNMxsju/0tZs0uLQYEOKivRGK6Tl
-	xF6tBqrfghcD1jg/Yhx+tAvKBMDixsY=
+	t=1797004876;
+	b=hTBtEbuyPJfyWvzy49xsEO72v0lizJJ+GnrTqwxh0cJZ3JP0RbhIaqQH3f5NzZuJgZO+y+
+	FhNWxVqF4G85z3ad8H07N9QGfATWA0HqA6ODKfGzvvhJx1YUxxZBToo6k09NSzq1Ucu2Nv
+	5RB2xqh2o0vMndJJKdMMJaaskbcV468=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797004695;
+	s=arc-20220608; t=1797004876;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=wK8z+qOFXGbs54TtV9si4rcv4LMuTXphmxjJX9jesQQ=;
-	b=lRYwNaglLVDiFgxo5kokUobQEaf9hHQC8HqJ1swkIHT89acx+n8LccqXRzEEhSvL6UzKY4
-	5F5NN4xvM28StiSoPLIaxqRNg5cvk9n+NhkmfmHZErltXYvtKCdLlV4DCHRI7r/hJcVWKB
-	q0UzsJW/Or7BBVXNQeeqLc9LzMk3AOY=
+	bh=hfnkcAMeVI1IqFyP9uqQ7waS08gtCPViq+047OiFdvw=;
+	b=27PH7dfrgLbXj9Z1rXq0pGyJkUe+7JPGUJDWUx8wJAMz7kVPhgxZBrhPClswEfyHdlamBd
+	HmcnYSLc283h4hfaPtmZG92qqQB59uQHNCUybUZCdsMFY3ISEZDNcjTN32Qb7n0FiHdL3U
+	6Hrvhh/okGyxZ6LpzhteTierHl+5D70=
 ARC-Authentication-Results: i=1;
-	imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=SrUmnWKf;
+	imf10.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=TbiBgYY2;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf22.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org
+	spf=pass (imf10.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 37549443D1;
-	Fri, 11 Dec 2026 15:58:14 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D9B051F01563;
-	Fri, 11 Dec 2026 15:58:13 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id E8128406BF;
+	Fri, 11 Dec 2026 16:01:14 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 90DDB1F01563;
+	Fri, 11 Dec 2026 16:01:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797004694;
-	bh=wK8z+qOFXGbs54TtV9si4rcv4LMuTXphmxjJX9jesQQ=;
+	s=k20260515; t=1797004874;
+	bh=hfnkcAMeVI1IqFyP9uqQ7waS08gtCPViq+047OiFdvw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SrUmnWKf9sYDsgwoiGPFz36yLn1+rVNiVYKJy8QGxe4lFPSXlIYdIjKUYJZderncW
-	 +mR54i55Bdta3n51o3L6H8jWgFmGUdiZPQCU+ttqNgePvXkORhXNLtmhMKqeL+hLLT
-	 wAUUKTC3rnphIFk/utTTfCsw2f15cAX36ChOWSgOiwYvF1EXAdWyceO1oB3imsdab7
-	 dle6nG13Zo0EWnOq0odiOvB9svxy8juhWNa99e366DMLjKGWGHPmFFjoCSsMoVTYPP
-	 ZacTKgSvBrMecFRnYnVciVvadtHNwi32uJ9tKN5t9c+D0DL4fhTXJugeWdp0IGmhch
-	 mwmrlKW2x91Iw==
+	b=TbiBgYY2cpchfiSNbLPDNejckd//Psz/RzmXQ7opYw91/nj0LBcNl+M1b+9TSUgaE
+	 YyFHeqRhKyxMpTCIaxdQ4yhOL8ykQ3ldMRQYyVwyw7u8IE6Zz+jR2VnfWqjaleNREf
+	 VfT1Sw6BDz/fgQHcfCX4thWHUqjfI/u17+pMXhgSTU5hxIn1LOO7OpkheA+1NigMpK
+	 z2wjn+vvyLPJMtb6exgIIEblK1sj+zQz3Mmp9Rk8Y2V2y/S3IgmlG2JeqoRxqwy7kX
+	 iWJggYZZb0SUvFVPXg3+EF8DuZAC6hqXfm9dasYmsE7fo+MMuyO5g5YXvqJ3ssKnTT
+	 0lut/lgiAbwKQ==
 From: SJ Park <sj@kernel.org>
 To: liujinlong176@163.com
 Cc: SJ Park <sj@kernel.org>,
@@ -68,27 +68,27 @@ Cc: SJ Park <sj@kernel.org>,
 	linux-mm@kvack.org,
 	Enze Li <enze.li@linux.dev>,
 	liujinlong <liujinlong@kylinos.cn>
-Subject: Re: [PATCH v3 3/5] mm/damon/core: fix 32-bit overflow in nr_accesses weighted average
-Date: Fri, 11 Dec 2026 07:58:06 -0800
-Message-ID: <20261211155807.94580-1-sj@kernel.org>
+Subject: Re: [PATCH v3 4/5] mm/damon/core: fix 32-bit overflow in age weighted average
+Date: Fri, 11 Dec 2026 08:01:07 -0800
+Message-ID: <20261211160107.94770-1-sj@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261211030914.2026084-4-liujinlong176@163.com>
+In-Reply-To: <20261211030914.2026084-5-liujinlong176@163.com>
 References: 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: 6fnowjdu4f6f7qibm8joy84ebmreob54
+X-Rspamd-Server: rspam04
+X-Rspam-User:
+X-Rspamd-Queue-Id: E4375C002C
+X-Stat-Signature: t4xfex6gksocpujofczw85z1dpih7ti5
 X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
 	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-Rspamd-Queue-Id: F2AF0C000E
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1797004694-32996
-X-HE-Meta: U2FsdGVkX1+icFEW1ujL3JObl8IgN7rPUeFw799RkedUhf5xcyk1FzAnSSjN0QYRWb/7BhEyhhelWd8jGi/UUAyikLseKA8JbhNqOteAMvu8r8Jfb4eTwXdBvfwMTO1FcKEfMTmpnBssba5qlyOvlNSCc6oGcqgFZPri+Z30msnX5w7Ok3tzIAidtBHXCF3CwAZj/SW/pqHuapFCJ7oYuyBL4Io3uhUrCigGv/hECeBH/NXXAAsG/OWlVTJIoPYLBHpS3sPQ4WEjsURd+59Kc8Snwr2hS2yYthikNO6wQpUVVK0bO1M5GHYQFvmrT+2Z8ZV2Hg5rA32iSWQbj6iCkjkBjdRMJyQ+HKhve0fL8Uka6Y2+4Mez00wnUz2qDkeKt/NYMMLVWDPuvE/9+NgcLbOqqOqDi92qy/axvyLteuykJhXGcQEuppbFFZHDPnYIyJCS1uU9Wc892uSoZWmad87310KD5LbQEPGVaQVFKNo6zSPgR7ukoCNkYAyFt/eVRtqA+GXAekXVhIXg9BJHAuby6M7TNdWtWW/4QfnFLIZIBRf1jRHf9wI2CeEG5xbkTpgoNtCGTKEGDXWi3GpLspYoLMPDliYciiKvbAesDCH9Vl6PEcbrLK6i+tWMKjUjH9TI5TUeStGLDwBnk604iBcYa0bydoL27mzxQsr97HevA2vH0WyTPGBbHP+nm/aDLkhuKLeo0lVf1TlVbBV2WNz9mz47hUB5MYA7nFZh8vKBh5OQHb3lpzgcm7HOWz3GAdcom9yaH9rXXTb69I/kABt+Gf/EGyYgZcSO9yoKryBcYbJMyINh41lE/u0jxF8DyHwjPCcxu++mQn2PE6WorqQrkrED4T6uN27SRg8Ir32cD6DQxvjNNhCwunaAf05zmaQqh9xsKDp9tlZuisdh9HC4aHb6Y6TBj0DFpUbDmgLy/Je6IKmmuYRRZRJo/8xbNmnubfEbtgnOsN15BJI
- EpKiRl90
- Kp1X5L6KJT5eIFFng/jQ7cqTPkUWLaDo1tA/PRvtqY+YA1xW17ZBOCJYt9ii/vmy6vRSG9z5KqBlc+XU50Yp5ClBl10jLcez6RtYgo9zmoWncHLfPR3WVAOLmWFLuVclZnK6JxXqA/L+sjuUpQcNsb0POKi7EsGr26HyJOimbA0iyvphZrxg7PxV/9oU2QsqovHHODWKefzWVq5rXh5me/NJJJtSl65v9F/mf5p1MH1czfO1carQ8UkeqNrcyj5AcPwIpaG5ROyKXsg3gUCtU4kR9X6BO1xFf8D7EAXY//xUmRTgebBTDK2yoNHBlcNZaPq/q4vlWcatYDoV1y9lLhCwlOR+lZSnZld5+mkNx4O1Xk5RxxQgMiL8diBmJQIZAiMcwRzonKJhO7fd+GYgMUhcYS1xfvvOBT8HTyFfkiondnxlYABaAAsqUoe1fgnGUaAj5lTA+imFqpAIskrnrkaJMu4nqib5j0zR/7/oXxzGfcVepW/PXOgE7BUVxAn86wOpJHQKWP6lkkQQCntTqG1mfJ15RkwyxSpmNCFNo5/3XxAw=
+X-HE-Tag: 1797004875-960054
+X-HE-Meta: U2FsdGVkX1958OcXp1E0ktgNUCu0t+WqP7IQCv6IgJ4uN9MdpmjdGbRkkp8B7JIBodW/wWuTaMp5QZrONgvmjQBB6kEf3AdHMdhuHitnIadBbjaWwgsiCErUd95hUHSRhYEpH+ka8w8zZ9YEUuQMWm3G0+ExOGByLMw3nkZ6nxY9jeXaz0C2web+oFYIUOOBp6P7u4bcAdvXZL2M4ul+jbCOLUerB6XFjyHG3UV2BSTydnYK3C4W7FwOmPi5TBoLthcdy80cZjjexZko5Fo6aNDNqUdnpdWlxPZyLNDzJ06tGqYyPBo64K3bV5mj0weL9fflkfKPeLkgtWXDkvKCd2SsqOef8LbzaYAM2wtNKsvSkRgTqo6CaGpEDFHIiZPyo4DgZQO+Hn0o3Yl16F4GSUqrNx3/ZT60gsOEynRgn/8QVwSJ1eEK0edyhVXvL2dWfFajEQK8O+j9py9qnvxy1XZHDV5waRWf6wIQPDzMYhoLhXrn0QhU03x9ccDxfBhsgG21YLFVCGdT9E76W7y3313g7FgD4S3MLmebpATbsrL1IWP+hencKAmz2Tk3DZoG7DNKKweyZV+BJhCjHMk/s1wrEd2PBAm67WIq9NNQ1IuOUJzW8LqI9wT25oGpmuBxVAZ/zp0CEkYfdCi8zl0JK7NbI4WGZmdrNBtamxO9AKQ/hoQ8HPxS5u6C2tkqfYE45UmwDurWoRk5qpnjwRLPFTYkzQDHIUdwvkTDI9autNCz5439R8LYT1wt5+LTL+pvJKtjbvmpsGpO+JyKse4aJ/JksZflgQiOI+vxz2GXSb2EDuRZ3muBrHwOj49wyYOyyBfalQRYwDR0AJVMqMOPOGDHloAaKHA+gehXZj1dOFSVs8pGEgyMFN7/4H9zR/r66ExX49FzGRYRMJx8tDncchHdpyViQWiIcVglnTtqO1vkF8inI/2lvdNN+0S640F+AEMSXxU7wB5MXhqkjvu
+ qMaaJlF7
+ 8EpdBfK5GkS58uiNCYM5e7Y3CwMJIBYcQKbrC7EIAO7Z1mgGV37FJeZek9NTKxB3RLvOhShhGEwIeNCWE4E51pTjEOgGUIoL9xeMswtssUMdhGK6ABW/9m8AsP02gIdUKkcxKjev/goyQ5Copo2IGfhIZwctOOZ4mJTyTCZrazEPphocy4Z8HnczHRN+/5Duzc6YU6NGAWo4N7KZMa10b3nmMoPB08WjWDU4piEb78U5kEmVx9ZXW5v4UDzd2+y7CIheqTELCxkUHTMx4fdiizmcWHdLkxfVwnD0yujJYSdBoVZv1IqtYRP18Lt9ppibJqwygI39T5HGoFdZ3FQnNPkYPjBLK0uIDtyqPni/yZJYxYwVfOoahFo/q725OjJIi5TjQF5jL7/mY/rXpGB7RuIalW5av3buYQ5FxH97buFgXdZZgUjqC9a1fUOoF+eISa1z4IpQHpSaLayFVaWHtVvH2H0VrIq2aqkdyFN5y1vQcbQboMfpiiEKKU5XDeqoL7Pe2
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -97,25 +97,25 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 11 Dec 2026 11:09:12 +0800 liujinlong176@163.com wrote:
+On Fri, 11 Dec 2026 11:09:13 +0800 liujinlong176@163.com wrote:
 
 > From: liujinlong <liujinlong@kylinos.cn>
 > 
-> damon_merge_two_regions() merges two adjacent regions and computes the
-> size-weighted average of their nr_accesses.  The multiplication is done
-> in unsigned long, which is 32 bits on 32-bit architectures, so the
-> product overflows once a region is larger than about 215 MB with the
-> default 20 samples per aggregation interval.
+> damon_merge_two_regions() computes the size-weighted average of the ages
+> of the two regions being merged.  The multiplication is done in unsigned
+> long, so on 32-bit systems it overflows once age times the region size
+> exceeds 2^32.  age grows by one every aggregation interval, so with the
+> default 100 ms interval and regions of about 200 MB this takes only a
+> few seconds.
 > 
-> The wrapped sum gives the merged region a wrong access frequency, which
-> DAMOS schemes then use to decide which regions to target.
+> The merged region then gets a wrong age.
 > 
 > Use div64_u64() with u64 intermediates for the calculation.
 
-Looks good to me.
+Looks good.
 
 > 
-> Fixes: b9a6ac4e4ede ("mm/damon: adaptively adjust regions")
+> Fixes: fda504fade7f ("mm/damon/core: account age of target regions")
 > Signed-off-by: liujinlong <liujinlong@kylinos.cn>
 
 Reviewed-by: SJ Park <sj@kernel.org>
