@@ -1,93 +1,147 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BB67B606A327
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 16:19:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B28DB60A2607
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 16:29:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I0C1Wj6D
+	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=bfiQLXib
 Received: by kanga.kvack.org (Postfix)
-	id C73476B05EB; Fri, 11 Dec 2026 11:19:46 -0500 (EST)
+	id EAAC86B05ED; Fri, 11 Dec 2026 11:29:19 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id C256E6B05ED; Fri, 11 Dec 2026 11:19:46 -0500 (EST)
+	id E5C786B05EF; Fri, 11 Dec 2026 11:29:19 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id B3AAF6B05EE; Fri, 11 Dec 2026 11:19:46 -0500 (EST)
+	id D4B8E6B05F0; Fri, 11 Dec 2026 11:29:19 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 8856F6B05EB
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 11:19:46 -0500 (EST)
-Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 18DB01C4363
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 16:19:46 +0000 (UTC)
-X-FDA: 85532213172.03.ACDF1E0
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf17.hostedemail.com (Postfix) with ESMTP id 68E694000B
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 16:19:44 +0000 (UTC)
-Authentication-Results: imf17.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=I0C1Wj6D;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf17.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id A82326B05ED
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 11:29:19 -0500 (EST)
+Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 3DEF21A0A82
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 16:29:19 +0000 (UTC)
+X-FDA: 85532237238.17.019AB4F
+Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
+	by imf13.hostedemail.com (Postfix) with ESMTP id F078F2000D
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 16:29:16 +0000 (UTC)
+Authentication-Results: imf13.hostedemail.com;
+	dkim=pass header.d=alien8.de header.s=alien8 header.b=bfiQLXib;
+	dmarc=pass (policy=none) header.from=alien8.de;
+	spf=pass (imf13.hostedemail.com: domain of bp@alien8.de designates 65.109.113.108 as permitted sender) smtp.mailfrom=bp@alien8.de
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797005984;
-	b=79yc6zo4P/plpv0qYoquBNVuCGcVKcWv3qoxS06osrslurFvc/ah0fU6195OddAEVosmOF
-	F5oPPm6iK9NKRqvd+SO9YMpFwrkiXPa9x7A/41CtU4lnRqfwUTunhxUNU5P2T8URQShgOq
-	jn12IuHKGDiRoKgwtAzbo7Soj/qTzzk=
+	t=1797006557;
+	b=XbeSj9iCKrXbOZP2nAntrOQHLyRJDg+ZI0BBLKlSQmI+6oXWr5UqKy3EKL/AMVcx5YXm0Z
+	jjDryH4ijaGXdYhugqvlrgeufCU5sOx8WgI0aRkjcLnhTZ7OiUxZRtQPI7GL8hrX91798L
+	v+dDQeVJ2eaLSXnoBHNHii+PdmwCI4Q=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797005984;
+	s=arc-20220608; t=1797006557;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=CBdhRUhxl/WmcBHOhByUNRFNeCWiByHIWaMxXy4PvOE=;
-	b=NgQGKVdmFJ9G7boTfGPDvOhTZrDSA1MKNANRVXSZcsvesHcxvAgS8brTMKs+C30mBjdS0Y
-	B4Gk8g/MkxWqNMdfHLqyNm5ax6FpYN+243ss3nXoJ+x5AyRcSqHb/zdvpAaWuFmHNKJVbc
-	fLtenXoOO5xjqwCHAawGAtK9UqaYDnU=
+	bh=FnZrm1L6WmkDnaouquxtgPCzqe1tKyxREe06QD+w5eU=;
+	b=hd2qttraHWgkcjFdNqCx3t3GzJb9pgtSuv939GUpkBlKHUbot3mwkOeCD/tQufQBeJVB6K
+	iHeeHs105vNaeh1CfJCCSM7xqOaJ4lmQRnKjz0kNPm1qED2HyEr98AW86HsiHdUaX8fJn0
+	X1qIfa2XDhyZjIfKxWDze/7gWvMdeEU=
 ARC-Authentication-Results: i=1;
-	imf17.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=I0C1Wj6D;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf17.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 90E85410E6;
-	Fri, 11 Dec 2026 16:19:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2458F1F0157D;
-	Fri, 11 Dec 2026 16:19:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797005983;
-	bh=CBdhRUhxl/WmcBHOhByUNRFNeCWiByHIWaMxXy4PvOE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=I0C1Wj6D84w3mS8T4lTithBYRlCHAySD/F898FlabqbwtD06kOzbfdrNwTZUGvATI
-	 8DmPUbCqqtveQiIbDO5K0mfZXukdhZ/ZYpCYEKc/kykCHY/jrVmP1Shuv1pI00KpRR
-	 nX1dVNo1f4Tv1qY/H0hOcf8Ilr7EftS7A5uo1ro4dqEnYBzwaIfHeXMERvQR5lZTYz
-	 frgUVlYtppiVIf/dh++1qKirWVjgCYFuuxk7DHFtbu7V5DrtLLRPsIlS0kL6AFCq/+
-	 Est7bM4zAQDK+YKuNRGHbS4TkAVGeTL5ISZmV8Cx1CTsbFLDOgvbYb8+9PwFTgkdCc
-	 1zTpVsFmVoSsQ==
-Date: Fri, 11 Dec 2026 16:19:37 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: "Gregory Price (Meta)" <gourry@gourry.net>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, kernel-team@meta.com, 
-	liam@infradead.org, surenb@google.com, vbabka@kernel.org, shakeel.butt@linux.dev, 
-	pfalcato@suse.de, david@kernel.org, jannh@google.com, akpm@linux-foundation.org
-Subject: Re: [PATCH v3 04/10] mm/madvise: factor the cold and pageout folio
- split
-Message-ID: <axwhkXy68Op_xdnw@gremlin>
-References: <20261210031403.3567263-1-gourry@gourry.net>
- <20261210031403.3567263-5-gourry@gourry.net>
+	imf13.hostedemail.com;
+	dkim=pass header.d=alien8.de header.s=alien8 header.b=bfiQLXib;
+	dmarc=pass (policy=none) header.from=alien8.de;
+	spf=pass (imf13.hostedemail.com: domain of bp@alien8.de designates 65.109.113.108 as permitted sender) smtp.mailfrom=bp@alien8.de
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 2A24040E0277;
+	Fri, 11 Dec 2026 16:29:12 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
+	with ESMTP id zfQjOU6mCWLi; Fri, 11 Dec 2026 16:29:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
+	t=1797006548; bh=FnZrm1L6WmkDnaouquxtgPCzqe1tKyxREe06QD+w5eU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=bfiQLXibTCFNr3I1Qsn788ozasltAfNQjo59o6EO7/tSuzJKzaJE+SzJ8m2HIfeed
+	 Tl7GIYrJWCtmkcrATjXOK/ql1fRy1A5qXcj+STnYprNZBKYDSMbbD8hWRCP9tBs77a
+	 HqsdGzUXroLhDYKoH7w6upyfIIBXTbOzAVTyUelmOFqUulb4rfLq75PZfHP/lgUm5K
+	 2y1phH0ins0BnQFo6/JjQ9KJNMHA94WEctsvfeOv2+0SquWFAtEP1UoEFS1B6n1g9S
+	 AJAjHhFkp5pyRL6ZYDy/n46l3rK2+jd5WtpmRWeXm7cKYP7NP+ueE8y5Ht/4f/s04D
+	 B4iYsIbOqSXXrt6yxqB5vHNBZpJsJOlhXTM10RNb1k27XF+hf6RGo/l6NKK2utdP9p
+	 s2OV6BzOz8buIEsiJGM8rWpCmdlDCHPxnvuYLRu57c+9eoiQocowWF30cJJZOqR6gg
+	 9Wb5AvvSV0TRjSz2Ia7nfiJ2usHxQujTrtg3d8u16MWl6RbF2qopWmuJ/CBFAiNg9K
+	 AAn1Qo3FjwbuN2TbBwuJg1rMsLLXMHRqE2Y3FAdfp2F4nYTCCu6hILRq8G79HDgoOQ
+	 1TuKtJCI3YQL+/6R8dcuFSiYVbbow0efbYngfEf9ocJTcHlk5Lr+25qxNJlvKntJsg
+	 IGxIy0r3qDwXTs6xZid4O3J4=
+Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::1b])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id C06E640E0232;
+	Fri, 11 Dec 2026 16:28:05 +0000 (UTC)
+Date: Fri, 11 Dec 2026 08:28:02 -0800
+From: Borislav Petkov <bp@alien8.de>
+To: Mark Brown <broonie@kernel.org>
+Cc: Steven Rostedt <rostedt@goodmis.org>, Chris Down <chris@chrisdown.name>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Lorenzo Stoakes <ljs@kernel.org>, Jeff Xu <jeffxu@google.com>,
+	David Hildenbrand <david@kernel.org>,
+	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>,
+	Pedro Falcato <pfalcato@suse.de>, Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
+	Andrey Vagin <avagin@gmail.com>,
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
+	Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>, Jiri Olsa <jolsa@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Vincenzo Frascino <vincenzo.frascino@arm.com>,
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org,
+	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org, x86@kernel.org,
+	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
+	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
+	linux-kernel@vger.kernel.org, kernel-team@meta.com,
+	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
+Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
+ boot
+Message-ID: <20261211162802.GAaxwkkrgvRGKa76Ti@fat_crate.local>
+References: <cover.1796862702.git.chris@chrisdown.name>
+ <20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
+ <20261209203133.6942f991@robin>
+ <20261210015921.GGaxoHed-JVVbEFUVN@fat_crate.local>
+ <20261210092313.78d1a4a0@gandalf.local.home>
+ <20261211041659.GIaxt5O1ddU36UjoUz@fat_crate.local>
+ <64fb6b77-54c3-4b2e-a662-8aae28996e31@sirena.org.uk>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261210031403.3567263-5-gourry@gourry.net>
-X-Stat-Signature: pd7n9ta1fpj8397kpau78grh5actuxbe
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+In-Reply-To: <64fb6b77-54c3-4b2e-a662-8aae28996e31@sirena.org.uk>
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 68E694000B
-X-HE-Tag: 1797005984-266521
-X-HE-Meta: U2FsdGVkX19H4nov7gr2WuWkfP5uUSRBFZ6Yi2kDZzjwUKSEfT+VfqCq5cHYDU7VddJyAuG340vxYN+WhjZCFlujCNshAJ2gdLtyf42OpYhmpF+/pMjrFarF5yWbZkT+Yu8XWeUsrQtRUu/J7T6dvtBqTENBta4O2NFIyQkbv7f0OOyZAw+dpi4+/K/0EMVM512WEmi81vK6fm9XmPLCKApv2uu0wSEtBDXtMTSgPQLQLWrToj/l5dKa8kHYKiBZwOTsuBBWtdnywsJnoL8wMZQuaUtSsFHGEgjRBeGRqEPTI2zBctibnU5V29SNQF+Kxh/TTU8W0nXvPRlmFFhqZ2tRoIiVF58VjN7KJ2f3TE5QZYdJCvRNsq/MoJ6FLjf7TdOp3BTq8+G7UBQhajbHbMUVxaDhOmW59CFRcuy+bcE6WuhfL+fqYg4FzIuaS8KQ+9blF+fNLT2i42r7TiTwlKg4Ig9i+QPUfuzkVMWwNBodJJTqZ6T5ntIe4r9iDOkA3CEZ/cIdqmM+Iao8OnowpAWbVexbKAuUaoDtqRGFu5SMwqfiyf8UFuFBJREvp/rXRst/Pt594WTWOD8v3VeXvTPb9ovX4YJUL9GgMl78spqMzzUXs64hbgeabchDxL6xhCceSEN05MN0USggyUpTD6pdDDy/Sor2L8sSKc611LhkyaH6vr3gXNpZivGRBlVs7fHDcm0VAT/TVbXPD39UEbZYqUvpUBz3FfcGwnAdty8yi6PuQbA11r0hsFXOr1o9XvHA1kOL//j/UJc7bTNi3BVMQqssH685pZgA4POArBae6pRg0+Zeujta81OZCfukReQrDv9a5Fc9brDDw/TxaoZXbjeyj4o8EJXVPf7nr4fOnawmjxClFpIhPoq70Ohln5+clekY3A1g7Z+bKaq2XOkVV75P4+Xqp83SW4OuHaRwkuK1IgaE3BgGnKvblmBBrrzmDA7aUzyJ9PRlvvP
- E7uAV7Cb
- Ye7LlL8tgS5amyLIc5L2OWdRR6tKaew4B5rW6dA54QYJVh/BFsVkeITftASdZGI7V6A00fvua5wDBC+5ZZm3cQZc6Wq97Eg4AdURYM96+6lCU+J6RmV6X5pbOOPNA1WIjWGIpVcf9xB1yJ/jh9jNZe7HZ/mN+rkHoZ94P5o9PCygrmA31tR8W7LhLPJiTk5T0AK/puoFFT0u8NjKYfI5GL+LBM/StMpp3pUrCgox4DPEO1jMzJUXdD0o4QeFwDmR3BE12Nsp9kXpSm79ajK6usNJJ4hF3CcOSuZcfllNFiB+0UyviZ/M65v+K2j65ihdehiGzQ2/K88LXrlWp9lw8qzoCMUQiFE83v6vIT6s5DeeQ123MMinwbxsqlTJruKIQZHhqkatqO81tWZGahGn7TREyAX0o6YSDlwKnRfLRGQrbrcqa6amhmdBIBY5nPgeaNg0oNW9IOmF8GvL1/H8l7kQFYYoqpktAZCF2s/xIMQYQlPPcUP6R8ifExNMV04LTqkJSyG+8S+v5yE/1qaRSoTmZbGDgv1JaZ2rM6q/dIW16zPS2BlwpieNeKg==
+X-Rspamd-Queue-Id: F078F2000D
+X-Stat-Signature: hoaup47ozrjdm38ecyr5fyzxcuad8fcc
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1797006556-36037
+X-HE-Meta: U2FsdGVkX1+s0sn6gDORJAJBRVj4vDMKaFbcFsaSi4qSmxmmeyayheRWH6+yWOZ3/fWy1ojr80jShJlgm+mzEtUcMdfD/wBJiWwOIYtlDkbPnI4W64wrnwTiFQ8cj+cMaqRZy1UZZH3ldG20BS4+JJh6Ac1PgKxSKyUeVlbrRAuTJTSQkRwG+Eb0C+lMOjpjkwHlJ7urEGO2OOxu48/Q/1kiWVUfaszmQZ5wo3uq5CdVkqF7PnMs0mPw9elhWBT52QQi2iTqNXeWPjjjXuJejvwbDz6KgeS8a6NdqZTDllsD08LI5Fg33XJi7Oky0AmJe7N7JVcIzDNbEJ6TvI4OlU926TVBCwC1/I3/JAPhEx9QsE4XE4a9Y1ozRapwh2D4ezIGN0gPuRHpv5c4yldvoSoa86wbLgWVDHXko8VMkdGZIBqdMrKd40D/6xcTN7YKFgqwR27TKpjnLStpJg25y+WG1oSUm/F5lN8fo9fgDFgtfMihjoaqi997Z3OLAIBxYa+4jYTdUBbBpWAnKKAvPa7aF92g78GlDzRj6VxAk2vJZVB2lHE3U12LqQZLP2rcNxJz0PAOJqFm0rNQ2s3mEvyB1Y+UJ4piDkyR6DjTt/HN8juFmew1dqb9mbthtEQcXpT0NPif/eNycWCL99ZyE6A7cefufXTookrCdg//a13CE1Hbjzn9OEFphgLj9DKU6E3cluG1kBYDGJ3CC3uN5O3S56TPd2G6/q2aCFdCVbPEW3lAjaBTQeLf3NKUCQzKNQ0V/Mv1EiLPSXVnHVtxOHriO9mAlZRRPWHYDCefr6RMEXeAB18w4xi9SoOdykCknU9AAaSJeaaD0B7wDxFjOK+gcOccx9RG+osQnqDHOsG1qbB8xC53oW7QIbK8QkqCTD7P4qTjM7mi6degse/ZPyynUQC5LZx0BObFf3tbZY3ZnImCfW5z2H7TBVNA+nH0Yj3qzDDz72+FbBYuGzm
+ B0Rlwhou
+ spkXIKn9VrEFUEOOm4TN+M59ZLB99q4giZ3nN7g7L5cg9v9Z07gRXcdhIFm6AQDdyQwWeA6UveKJzg+9gk6KGEMXJysjEDKFKzd+lzcOB1+imF7oxpbQFvt0iyl8LCemvgHhgOSpnh3mKWdYfNRZdR8Uqkjpj7hvQoq4Jury9ovi13H16kCPpA2HQZGqJEHL1NRicelEaWYK3VLdvJPGMVVIuJ2/c9/F+338rgfC+nwTLAWAXdkiD35H4aCBX5LwcHTHMVoCcrcy/9TUfYkDvBecZia2sxpr3H2pA5OoEGzbQycx9om/f+iphmxjpwdA060Xe57KjXS8Hs1GSdIB3yYUSAmMWSul5IoQs+OW35eHJB0nX8zkOOW/fTcKBJwWYDLQEyRzES1bpBST4YSMCiQ0JuTmG7+Z4dVlOec5xkyEPruvspBWx1z9siFbt50xzA4+h
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,87 +150,30 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 09, 2026 at 10:13:57PM -0500, Gregory Price (Meta) wrote:
-> Both the huge-PMD and PTE paths of madvise_lru_pmd_entry() split a folio
-> they hold locked and referenced, then drop the lock and the reference,
-> with the same three calls open-coded at each site.
->
-> Move that sequence into madvise_lru_split_folio(), which returns the
-> result of split_folio().
->
-> No functional change intended.
->
-> Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
+On Fri, Dec 11, 2026 at 02:12:12PM +0000, Mark Brown wrote:
+> This probably varies with the typical contributor profile for each
+> subsystem but I do find we often need a design gate early on in the
+> process.  You see submitters wasting huge amounts of time polishing
+> something that's going in completely the wrong direction which is
+> frustrating for all concerned once there is actually human review.  
+> 
+> I do also see issues with people spending time addressing bogus Sashiko
+> stuff, usually understandably so due to lack of familiarity with the
+> area in one way or another.  Sometimes it's issues in the "valid but
+> nobody cares" bucket (one case was polishing the UI on a debug tool like
+> it was and end user tool) and people get reasosnably frustrated.
 
-Couple comments below, more so explorative, LGTM so:
+Yap, I see both issues.
 
-Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+If only we had some time to take a look at patches early and be able to
+comment on the design decision and check the sanity of Sashiko's feedback...
+oh wait, we're swamped with crap.
 
-> ---
->  mm/madvise.c | 21 ++++++++++++---------
->  1 file changed, 12 insertions(+), 9 deletions(-)
->
-> diff --git a/mm/madvise.c b/mm/madvise.c
-> index e15d241f646f..bc3ff71c9f5e 100644
-> --- a/mm/madvise.c
-> +++ b/mm/madvise.c
-> @@ -430,6 +430,16 @@ static bool madvise_lru_folio_is_filtered(struct folio *folio,
->  	       (pageout_anon_only && !folio_test_anon(folio));
->  }
->
-> +/* Split a locked and referenced folio, then drop the lock and reference. */
+:-(
 
-Being nitty, maybe say 'try to split...' and describe the return value?
+-- 
+Regards/Gruss,
+    Boris.
 
-> +static int madvise_lru_split_folio(struct folio *folio)
-> +{
-> +	int err = split_folio(folio);
-> +
-> +	folio_unlock(folio);
-> +	folio_put(folio);
-> +	return err;
-> +}
-> +
->  static int madvise_lru_pmd_entry(pmd_t *pmd, unsigned long addr,
->  		unsigned long end, struct mm_walk *walk)
->  {
-> @@ -478,16 +488,11 @@ static int madvise_lru_pmd_entry(pmd_t *pmd, unsigned long addr,
->  			goto huge_unlock;
->
->  		if (next - addr != HPAGE_PMD_SIZE) {
-> -			int err;
-> -
->  			if (!folio_trylock(folio))
->  				goto huge_unlock;
->  			folio_get(folio);
->  			spin_unlock(ptl);
-> -			err = split_folio(folio);
-> -			folio_unlock(folio);
-> -			folio_put(folio);
-> -			if (!err)
-> +			if (!madvise_lru_split_folio(folio))
->  				goto regular_folio;
->  			return 0;
-
-Kinda weird semantics (already existing, not your fault) of error = return 0 :)
-but I guess this is best-effort?
-
->  		}
-> @@ -559,9 +564,7 @@ static int madvise_lru_pmd_entry(pmd_t *pmd, unsigned long addr,
->  				lazy_mmu_mode_disable();
->  				pte_unmap_unlock(start_pte, ptl);
->  				start_pte = NULL;
-> -				err = split_folio(folio);
-> -				folio_unlock(folio);
-> -				folio_put(folio);
-> +				err = madvise_lru_split_folio(folio);
->  				start_pte = pte =
->  					pte_offset_map_lock(mm, pmd, addr, &ptl);
->  				if (!start_pte)
-> --
-> 2.56.1
->
-
---
-Cheers, Lorenzo
+https://people.kernel.org/tglx/notes-about-netiquette
 
