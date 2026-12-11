@@ -1,152 +1,130 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D5104606A6A8
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 13:17:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B1AF3606A325
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 13:19:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=A7EzlK/V
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=duXJk/h/
 Received: by kanga.kvack.org (Postfix)
-	id 530D66B0708; Fri, 11 Dec 2026 08:17:03 -0500 (EST)
+	id CFE676B070D; Fri, 11 Dec 2026 08:19:05 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 509C06B070A; Fri, 11 Dec 2026 08:17:03 -0500 (EST)
+	id CD5A96B070E; Fri, 11 Dec 2026 08:19:05 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 3F6CD6B070B; Fri, 11 Dec 2026 08:17:03 -0500 (EST)
+	id BEB186B070F; Fri, 11 Dec 2026 08:19:05 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id F24F36B0708
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 08:17:02 -0500 (EST)
-Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 7D7BA1409C5
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 13:17:02 +0000 (UTC)
-X-FDA: 85531752684.02.03A11F9
-Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013032.outbound.protection.outlook.com [40.107.201.32])
-	by imf31.hostedemail.com (Postfix) with ESMTP id 680C220009
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 13:16:59 +0000 (UTC)
-Authentication-Results: imf31.hostedemail.com;
-	dkim=pass header.d=amd.com header.s=selector1 header.b="A7EzlK/V";
-	arc=pass ("microsoft.com:s=arcselector10001:i=1");
-	spf=pass (imf31.hostedemail.com: domain of Pankaj.Gupta@amd.com designates 40.107.201.32 as permitted sender) smtp.mailfrom=Pankaj.Gupta@amd.com;
-	dmarc=pass (policy=quarantine) header.from=amd.com
-ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1796995019;
-	b=HL7VM6ozge5Ljamr8PJg9M+q98MyV2uxwB5Aycw+kQ116MnV3DXV3Zpg72gmZ02Xbfndic
-	ywj/5Ae/jDMl6AOyRbtvaWELv4zbr13HNHdQczBpnpH3Ycu8kDsEFujbFDguDnTtB5hJSr
-	ti2bL/l9/FpIHT3esot9PNm+IEz6Smo=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796995019;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 8ABE16B070D
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 08:19:05 -0500 (EST)
+Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id A7C9AA0AB1
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 13:19:04 +0000 (UTC)
+X-FDA: 85531757808.08.9AA735E
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf20.hostedemail.com (Postfix) with ESMTP id D73A61C0010
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 13:19:02 +0000 (UTC)
+Authentication-Results: imf20.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="duXJk/h/";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf20.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
+	t=1796995143;
+	b=gdE4Zj4p3kmug4YjGuEyHNbBTxujlOrehuMN195O14RBKijqohiMrLCiyecxP5q+yDhEvg
+	L/JmTqsKHN6vyk7/M9TVGI0hh4aQPyjY2aNMj6GG5vpWF3vOa/5H4+goprYDI0CUpjWmdO
+	5aF0su6oTZuMVfMW/NKAS/8R2D/DYMU=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1796995143;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=0SruwUIo9TfAwGG8C3ASIvGdvB2aJgNc8jUwz+VNhdg=;
-	b=IUfKBgqDaUXm8JKFZVvqpeJbFL20QuEC6fqKMcWyNsiVxKOXLPvX81jv5xsfrQu/gdBY+f
-	QFUw/MzaN9r+AuNPQzxzJ+rU7jOR2ukn7J3gNDV47vASPNWbylP9nvuxSaip3YndfFayr7
-	E9GXEYz+ajYHIUskhOI/KHRlLaa2w/c=
-ARC-Authentication-Results: i=2;
-	imf31.hostedemail.com;
-	dkim=pass header.d=amd.com header.s=selector1 header.b="A7EzlK/V";
-	arc=pass ("microsoft.com:s=arcselector10001:i=1");
-	spf=pass (imf31.hostedemail.com: domain of Pankaj.Gupta@amd.com designates 40.107.201.32 as permitted sender) smtp.mailfrom=Pankaj.Gupta@amd.com;
-	dmarc=pass (policy=quarantine) header.from=amd.com
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=yRAIM19W9cpdOj3RgNEvPzVBQJEKi3dd7Sw1qYUw+JDpOcwlm6QULDcSxJCpKR6qQKotbDiirtN9eI9GzrwCkiUFEz9zEbNwZggNZnFLgbZRApnmhSyl3qtjnT33DM4/Ric1EXCClwKtplSvM9OsVZyODrgYd+QWsFnG1VIFvPYkuQdBGxiuf6AABbrYnmJVVs4+7uJ/eS6QnhZqCIWuLzcPKCh1tAPFVwCVaK/LLnXxO455wwENuNeQxjmWgzB1WHRMLg80irlbEHpClJLrJRXbNccCnmQmXkOzF+zHeJjQgGBOPuaJKh1CBXcgpzMoF8JhRSkQ7g9XrK+z8q9J4Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=0SruwUIo9TfAwGG8C3ASIvGdvB2aJgNc8jUwz+VNhdg=;
- b=fb6CX8ymbqWMiakIyDoADlln4MM6SzOXDMEAmE7thuB07GJpDwRKSYj9l/96Dp5i0tHRPejAZUU9Ajr74wznXquSWOMdqGZ0S8QOUCBOuLCm1oocqiyc7N1oz6XFOUV4lSa1CnMB9kCqtLv2FKZIXPdfRfGxUfB662T0XSq+Vka++9UM/pmUQtF282bV5kK3Pt+NznrscRDLl7XBBCoQ5Rf/aLBo5jFbM1XokbNPGMVLOXLfbkMH+eUcJQ3EfBBJp7E2HjB02zS5c0ijBCJr5hnJ3q6n9TYF9y768GKDdLxJhEfbAD2IByVGm8jUgRqQCqLgivcB9fuAluW9RpuOVA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=linux-foundation.org smtp.mailfrom=amd.com;
- dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
- header.from=amd.com; dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=0SruwUIo9TfAwGG8C3ASIvGdvB2aJgNc8jUwz+VNhdg=;
- b=A7EzlK/VbOWsz4QDRqJliTElKiOFVgG0fhBFXoddk45wdcT1b7ykEfId7fInKdKyLvTEZka888ZXfBDPs7CH2392j0bqSih6hTMkbtNjHrBKcTJPNQVIbgZ8qFRCCjo9IlXgZUUmeqK4/A/+pDGKHIsEF4vCN1lBJKdzNalF88s=
-Received: from CH0PR03CA0234.namprd03.prod.outlook.com (2603:10b6:610:e7::29)
- by PH9PR12MB677494.namprd12.prod.outlook.com (2603:10b6:510:412::16) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Fri, 11 Dec
- 2026 13:16:53 +0000
-Received: from LV8PEPF0000005A.namprd02.prod.outlook.com
- (2603:10b6:610:e7:cafe::5d) by CH0PR03CA0234.outlook.office365.com
- (2603:10b6:610:e7::29) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Fri,
- 11 Dec 2026 13:16:52 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb08.amd.com; pr=C
-Received: from satlexmb08.amd.com (165.204.84.17) by
- LV8PEPF0000005A.mail.protection.outlook.com (10.167.245.135) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Fri, 11 Dec 2026 13:16:52 +0000
-Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb08.amd.com
- (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 11 Dec
- 2026 07:16:51 -0600
-Received: from pankaj-M75q.amd.com (10.180.168.240) by satlexmb08.amd.com
- (10.181.42.217) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Fri, 11 Dec 2026 07:16:50 -0600
-From: Pankaj Gupta <pankaj.gupta@amd.com>
-To: Andrew Morton <akpm@linux-foundation.org>, Vlastimil Babka
-	<vbabka@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>
-CC: Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
-	Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, "Kiryl
- Shutsemau" <kas@kernel.org>, Tom Lendacky <thomas.lendacky@amd.com>, "Farrah
- Chen" <farrah.chen@intel.com>, <linux-mm@kvack.org>,
-	<linux-kernel@vger.kernel.org>, <pankaj.gupta.linux@gmail.com>, Pankaj Gupta
-	<pankaj.gupta@amd.com>
-Subject: [PATCH v2 2/2] mm/page_alloc: do not accept memory proactively before watermarks are set
-Date: Fri, 11 Dec 2026 07:16:48 -0600
-Message-ID: <20261211131648.280549-3-pankaj.gupta@amd.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261211131648.280549-1-pankaj.gupta@amd.com>
-References: <20261211131648.280549-1-pankaj.gupta@amd.com>
+	bh=w6ryxGndIu1HreN7MpZA4oAHwxKTRjeoSsPmMWgEq+Q=;
+	b=iMDrEsrd2t5Xkn1C1RAr2h9OMHPTR/BdDeyeNMTFTbO8QulTIjd+9VGMcxxxQArtPwz7fn
+	PSJI/7e0xYZ2stpNe/E/h6O45Ui8tNRVZ7KZYzxN9RbOCqrL33157qrTzYBiRIudVL9YJn
+	A57weMyUCRGte/wILXG5j5wkixnsV14=
+ARC-Authentication-Results: i=1;
+	imf20.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="duXJk/h/";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf20.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id D0B5943E29;
+	Fri, 11 Dec 2026 13:19:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E3BC71F0093B;
+	Fri, 11 Dec 2026 13:18:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796995141;
+	bh=w6ryxGndIu1HreN7MpZA4oAHwxKTRjeoSsPmMWgEq+Q=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=duXJk/h/Q5Yl0FSg8qN1MMYZ1afaLaTjup5g3en5XhYZxamxBBe1wx4UbmqLx5AZi
+	 Xjo8DNoNhPUJnKGZ6ucNXEfuZng88o901XknzYMp1/4YlGUzn4s4q99pxSqTzqOkYj
+	 0onNeVC25SlD7aVWJjnPvMZIiEf2U4WZFQnIPzxNpeD5Y3QK1EKchFDzuzc522jmMs
+	 a3qNG482+LwaEvPqoxnl2pekrTp1UeKjvVVW0o+VB3DQHrOgg9lMpxFE34qw9UCGAZ
+	 7ngaA9+Uqc/F4pRgaEwLvqanDekXX5a47NNmSXOIKBE0cndLzSoiEcCr1H8frAgV8U
+	 bkBuMY1MHQo3w==
+Message-ID: <sashiko-outbox-263488@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7 34/65] cgroup/cpuset: ignore private nodes when
+ matching OOM victims
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, "Yury
+ Norov" <yury.norov@gmail.com>, "Rasmus Villemoes" <linux@rasmusvillemoes.dk>, "David
+ Hildenbrand" <david@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, "Vlastimil
+ Babka" <vbabka@kernel.org>, "Mike Rapoport" <rppt@kernel.org>, "Michal
+ Hocko" <mhocko@suse.com>, "Andrew Morton" <akpm@linux-foundation.org>, "Oscar
+ Salvador" <osalvador@suse.de>, "Johannes Weiner" <hannes@cmpxchg.org>, "Suren
+ Baghdasaryan" <surenb@google.com>, "Brendan Jackman" <brendan.jackman@linux.dev>, "Zi
+ Yan" <ziy@nvidia.com>, "Harry Yoo" <harry@kernel.org>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah
+ Khan" <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Greg
+ Kroah-Hartman" <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>, "Danilo
+ Krummrich" <dakr@kernel.org>, "Johan Hovold" <johan@kernel.org>, "Joshua
+ Hahn" <joshua.hahnjy@gmail.com>, "Rakie Kim" <rakie.kim@sk.com>, "Ying
+ Huang" <ying.huang@linux.alibaba.com>, "Matthew Brost" <matthew.brost@intel.com>, "Byungchul
+ Park" <byungchul@sk.com>, "Alistair Popple" <apopple@nvidia.com>, "SJ Park" <sj@kernel.org>, "Ingo
+ Molnar" <mingo@redhat.com>, "Peter Zijlstra" <peterz@infradead.org>, "Juri
+ Lelli" <juri.lelli@redhat.com>, "Vincent Guittot" <vincent.guittot@linaro.org>, "Dietmar
+ Eggemann" <dietmar.eggemann@arm.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Ben
+ Segall" <bsegall@google.com>, "Mel Gorman" <mgorman@suse.de>, "Valentin
+ Schneider" <vschneid@redhat.com>, "K Prateek Nayak" <kprateek.nayak@amd.com>, "Kees
+ Cook" <kees@kernel.org>, "Michal Hocko" <mhocko@kernel.org>, "Qi Zheng" <qi.zheng@linux.dev>, "Shakeel
+ Butt" <shakeel.butt@linux.dev>, "Kairui Song" <kasong@tencent.com>, "Barry
+ Song" <baohua@kernel.org>, "Axel Rasmussen" <axelrasmussen@google.com>, "Yuanchu
+ Xie" <yuanchu@google.com>, "Wei Xu" <weixugc@google.com>, "Baoquan He" <baoquan.he@linux.dev>, "Baolin
+ Wang" <baolin.wang@linux.alibaba.com>, "David Rientjes" <rientjes@google.com>, "Len
+ Brown" <lenb@kernel.org>, "Pavel Machek" <pavel@kernel.org>, "Nico Pache" <nico.pache@linux.dev>, "Ryan
+ Roberts" <ryan.roberts@arm.com>, "Dev Jain" <dev.jain@arm.com>, "Lance Yang" <lance.yang@linux.dev>, "Usama
+ Arif" <usama.arif@linux.dev>, "Kiryl Shutsemau" <kas@kernel.org>, "Xu Xin" <xu.xin@linux.dev>, "Chengming
+ Zhou" <chengming.zhou@linux.dev>, "Lorenzo Stoakes" <ljs@kernel.org>, "Pedro
+ Falcato" <pfalcato@suse.de>, "Jann Horn" <jannh@google.com>, "Chris Li" <chrisl@kernel.org>, "Kemeng
+ Shi" <shikemeng@huaweicloud.com>, "Nhat Pham" <nphamcs@gmail.com>, "Youngjun
+ Park" <youngjun.park@lge.com>, =?utf-8?b?TWF0dGhldyBXaWxjb3ggKE9yYWNs?=
+ =?utf-8?b?ZSk=?= <willy@infradead.org>, "Jan Kara" <jack@suse.cz>, "Waiman
+ Long" <longman@redhat.com>, "Ridong Chen" <ridong.chen@linux.dev>, "Tejun
+ Heo" <tj@kernel.org>, =?utf-8?b?TWljaGFsIEtvdXRuw70=?= <mkoutny@suse.com>, "Dave
+ Chinner" <david@fromorbit.com>, "Roman Gushchin" <roman.gushchin@linux.dev>, "Muchun
+ Song" <muchun.song@linux.dev>, "Dan Williams" <djbw@kernel.org>, "Vishal
+ Verma" <vishal.l.verma@intel.com>, "Dave Jiang" <dave.jiang@intel.com>, "Alison
+ Schofield" <alison.schofield@intel.com>, "Shuah Khan" <shuah@kernel.org>
+Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org, damon@lists.linux.dev, nvdimm@lists.linux.dev
+In-Reply-To: <20261211-private-numa-nodes-v7-34-1be29f58c80f@gourry.net>
+References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
+ <20261211-private-numa-nodes-v7-34-1be29f58c80f@gourry.net>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV8PEPF0000005A:EE_|PH9PR12MB677494:EE_
-X-MS-Office365-Filtering-Correlation-Id: 3f3cb1d1-7b45-4f98-3834-08df578905c8
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|1800799024|82310400026|23010399003|376014|7416014|22082099003|18002099003|10067099003|261028144727099003|56012099006|261102123227099003|261021121427099003|261022105027099003|261022075727099003|261021123027099003|261026121527099003|261026140227099003|261009223027099003|5023799004|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	qaYwEQs9+dhIIEwlsS9inCA0yQMhJ3m1y9wParDM44iqh1tgGSzjr7FTz98vzmH/YgSoRjbUz48pqyPMSIJETdbHEeslS+zvZ7Ngs2ucqgviy2gBlpHH0Y5FMla8YAP4rZ5RWVL4yPI62S28C1ZoIRVDSOLlM7mleP1LJ0EHJUaaicz3YT1qoLD9jeYXtDc3zV30fpA2CJxZpKeZ7soBcfkMCmNl4vs2xZhYa4I1FWQ08hekYOFJLRcYLCVq8JatWQBrNkweryQynXDDZGrQXO0F9z/HaN95Ty8ZFXEyKm7YtAQO3hzIgNDXEE7oD+eJx1ceZ+E2XnVUwtT6OWJjdypvlN4UoJFAi56nWLGTVWSSlyS7m2ZXrIkkOiAs5HIdle1GgyDwGVSLUuLZXy4RhEYcXSQSEgIeTw2rfghEHg1XOM2MmyE+Sgu85o0sEJ0AXV2Qd2/LQvXkOB8FfZTYlL35IQKlwZ459KZ8qd94SZkkll3HJjUy6uP+Crro1xWZk9jAi4MizGn5rcEDUIIWgi6fAVRv++ZfOwlzC5sRMadkAy+NSyRpCE5e/+B/DhIRCrEz37h8anGcM76z2z0G+mHklNsy+npE/LE+Umjz75Gg/OwDIgUc9x/YJcks1Yz95AYVCxgVjfjvfZvxiLJupDgWlflwPNC3LU57wt9Tu1oW2D/ZMquO6Fj/qEFRY/Eyu2DhfifAyAgwPwQnlltDwg==
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb08.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(82310400026)(23010399003)(376014)(7416014)(22082099003)(18002099003)(10067099003)(261028144727099003)(56012099006)(261102123227099003)(261021121427099003)(261022105027099003)(261022075727099003)(261021123027099003)(261026121527099003)(261026140227099003)(261009223027099003)(5023799004)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	5E5GFjLkCFuvLN5FtVznAhHeudODSfNZEPVgDUbUtp9AAMrzA0iQqmS+sCDTQIi9q6I8aP6F+Ti4EeU+Jgf2VBmht3iMOuqhL8xF7vkKlsV0+xK4HCgX/HFqiOP7ltpa6eAeszy0EpnxSwik/OLlAI44N31+577vT93Ks3HO1m6sg80ODcWHH39e4Rpgy4zmm8EnBHLuPvHvTnOsEx/yUWwupVIZC+TJYnvynHl1wqntoIKL9tpWor+f6cH8XOxPxErgENKTuH1OS0JJdbV+pc1bWKN2LASjESRp+Xna7ElotJenYitRwcYW3nl5QIYhfEqQf07ado2GCY1K6xvEEN7t8jaNsFeakjMnZtmaBkcKMnjpIK8k7Xl0W2NVeLCCAK7gtgnBzpoyCPcHWlWNXXmK/R9aegJIyXPTy1Z52CZqGDfCg9sWtKny+qHzBTDB
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 13:16:52.8589
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3f3cb1d1-7b45-4f98-3834-08df578905c8
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb08.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	LV8PEPF0000005A.namprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH9PR12MB677494
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 680C220009
+Date: Fri, 11 Dec 2026 13:18:57 +0000
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Stat-Signature: biujuizjy51fg8b7epyoycy47bmhggqn
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: wsdoofzs4enr74u3dwjaogfufbajqmm5
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1796995019-266234
-X-HE-Meta: U2FsdGVkX1/3DY3PxHfufBsr32iuxgK+hkqlh8742/dU5CDkUv2nNYSQP/9bockQOsCPoNFox7MRu6pXPmpZDI7NZT1E7x6z2IpaCXuBFPViErHnrUuFMsU3dn6lD0AIQwq/M9CMY17Iqmrj0bjT5bs9nKTF8pIE/2b9Y6zu6UWWOYxUFPk2ZdZhu51N3qXWjWskbLtbSNdVeIvOkEBMZhR3mjSnlBvlrvGkBjeNE+hQGctVPzjnKydsa3Issl4cgVlWZx8reN/t+CZlTp4mXzf2vMiQJCbmoCgm9M87dMPFAqEzQUbJL5ygdID+fbmV7oZ3926sHo2qQF2gtjRpgR5fdCqqKoUoTKwVwW19RNsLE8/5xpzH/QtvHtvISfzJAV+ExQbk81ECLeIK9tQxG3fFii+jP5qIT3mWIaBOUW1Q1p1zbkGo3W6u8sjCDMDBAufw/Oy4Nlmg5V2DvyaXlW4InSlSSrqUj8fZW7vlEbEJsDvees9XjdeBZnuANQCmgH8VQJTJm6mimgjJKDp/a6raHCekaeGY8qMaMQxcgvF1Kl6TR4I7BoCwDLHy/1gczGI8yFc+KKFXiXors7aPSIyC0e40tR/l8p3KO4B96IcWik4ThN1TPueyKSiAMPW7NIC1xAs6y3OAQguHlNiflcjUY0hzjAkDieWG9nkSAt/TM8REIcAxX24LfU+TJTtMW8FqoACldjz/3k51Ga0lcKLGWBAY3uOmn4HTNpOsK6z7xaLJQYOQZOsifndhYZwypW0tZ/OiGM61Z1bwcEyQ0a97ZpAGb0rkAAtQngkWXrgzoJ322JCLglpec2pAzDvzQ9GT8c2LmB5L15CatK2Be3DDC6fqtg7cHHCcXIYsxDCOebCLeMwVzB6lo/sDB1MKbu/TeDNx0tC4clSA8W7Qy6zw5hrieacj+1RLD4EaVDyCGyzSmFutkNkFg4gX5N3qkz9+Rqa1jx0nLDutVGA
- Jr3jZRFW
- 3dq2RJQxFutiSxmr5+XxqQ9jKCnutnJxcamKF5AY2jNwFUDov/FNZVKNxhiNokOvhF8Sd4xr5Wf3S2tDvNbTbdcQGoynrzlybNeXUWUb3RcPVQPoOktWtSgSftOCCUTkB2/yFXvt4F0uJ7H+TyIGtnuds6BiSfBqNiaX29LIXlCFVqwzzCPAzWe5wwn/w693YyAxo+e58QXg2EGBTHOtqzfK3oV8HOEdwEWiUkpKkCtx4toP1zjnl5skjbdd7qAvRrPYl9Pr07YXvL7tguHSZOiBG6VqHCcBfFTU866GqtaLo/ZfFUP6DcCZ8BGkBVuE9QEannLnxvsV40KEQ+okV759EpnGLtU0c98030PJPIozmWH7NiWQhd/JVrQOvkyLWFQiwMBn5OOV+FDdL0s1YJUZZWD8FQbJi1raBU7g57bkH/NhnkNwvEJq2mPRauvHUV3SUJ8XnYAowNm/CxWZCOZuQOTNegYR492kGAGJ/Rvxja5X3ZM1PVlr2nCWGClUUdisioY2M/v9u8Atrgovku5AdksM16v+n/tCHAqqaWLvY2c3r28PuJ7rolWw4+k/14S4YF4CIsRfY5w+fHnts9Pw2ag4WQYe9tbA0z/QlwlNOl0790GppdP6Q0tJ64ltSK77BYzQxAzlg/6avaWgolvfnZ5JGfCRfOH3e9F9Hgi0D2bY5hHcbJ2qaGOaj3iJIVJs6e5EgnnT6gHfC/cLvOQ9JvwUf4NX2ZtAduY1UqTx0DBNJNtgdG0rIl8t4g5qIcKHy1qCSBEN7DOvbiglaKesoCXBWvGf7pm4GpHgk+QgC/VI=
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: D73A61C0010
+X-HE-Tag: 1796995142-53517
+X-HE-Meta: U2FsdGVkX1+1CXrZ9BTCdT1X+s5KY3p299UaO7YZdw3vug9bLJfvly/dvuj+0y0I1cpZp7r+cQ7bzuQLiRJD7//I4E5B/eXbgj4m2OCcndRRWZTYO/nhdv20eM4K7M+3dPp+hiOoCGEUA6XRjgSxMn6YPLLo5kXDr2O5hOCcOmhorb4mUvtplGZEr9hxiFqr5DMx7GzEzLPB6iJDhwLPTN8/461BfDUos3hEVIe2pmeI61lH3K+J59jCup2LJ5VhgUS+xlz8++MaWT3sxOoaUz/Q9zgtPK0Cd9I9ANrf3iGYT1yStG3KZgZfYN1rL0t0FhcUau9GE4MQ2637cBgMbiadGSV7urASSVIlrfYyVCgW6tVHxy6JUok29q5HN1/ZOf4Z+fXn0AYN+wmMeejXx26BOFsewD27ByiGh+EmdrVlKDR41M6BaCnQf11UjV1ZG+QXyHNpByvufXEaMuJ7FTOqjWt6ZGMUKC+zcfG7iOEdk/VYyJXXyFoQIDq+lr1b+BnFzupqARmaxa1eeG9jojIgbqcHmFxbGVsF/Yx1Je1EGYBBmInGHAi4dVwhQVH0TZxAxUIDU4RmSNf0UC6uNxZFrnzBNIpkWHF/VTZWMjaNYX7YeBsuRB5Cbw/MI6AuLoRSARRLw9ySuGeNpEjXxqEPZmyItqrM7zKmvhk6vHBR90XpC+4BiteGyhAWUPJJcstU39jrq/q/P7yyIsoutR8V4XtqexIyFFUeuYUC749QeNOpVZlyi+mKY0pXBEEJ7CcR0UkjJvjn5O+E3Z3z7PkT9V5KxlBLJBN3B9DofqCw/q2T55p9hrE4FEndYaFh50VONrDqjc1Rn1YNHJqmPu/ZyVO9rhbEwNwIZ/AYliL1DXN+Q2IEZQpsYvmfpas1JgWbrkdTfbOyOSGNRnYr2oRA2X0/qVZNpkujSSoQ9Guwx06qNjVViEqitP//SeF+MwuaYkCjvX2/IXbkI6T
+ MDn2cdUZ
+ ELIPIZ8Lw9MdmRA68nlJKPSgllklUcXdD7menxPBYqRn39AeFTqZhUAklv1fQiCjj199EV1eozAsFOhUnE5qKqFDXJRPm03oIfXmJWhgQaAzXYKYxzxsgdl0FKUxVLZJCGMU0qLn+wOPRjSXSpmCFB7JssTY10Em44FSuBlhV/3ZZKulAX7Kxi/In8XpI9LSinQTdsE/mtK9xUsy7vrKH/r2ZGgvNT2fIFauXxAp1BNbvmyNhoF7OUaFK1yM0GvlPijMfSEEvYLMfV0W/n+qwaYSGbeE+yhGy8WHKfNyz1WjB2L/BwdAaofkVRMVfckB1PSEa+IuuCsfmWOW+aVf+T0ymGXMxd5BT5mTlDdB3bQMOANqibPcOs/ukuQJse5QouVEMPAd78HBAGFt4cy4WvsPp63XripOeRqhBgQW71x/Bssrz3Pad/gUZHt3Wuh72h+Wqf/iy/8vJ86ZQgRDpo60n6vE0o/pbMZMYqAq1jm59DWP46nLOct2mx710rOhOTdxZVbFzWdcJjCaClTEhsGNnoZPI5tYMK4OhYnVdZeguPmZMmcZAY7km8/kRvHbBkU5kcetaKblXdgj3/F2bkFhIBnFVsCP/ni0F5NMcZOZfF4mtMAoreMRdzVYM2Dsxgf9vQ/J430cxQZuM/vIFgCe/s/WBc7IAnA/Si2hsLqlqwrKeoEqrQu5o2k3LSFQVkWB7/KdOf1x3jZbWlOn3uTMLeqicrpIvEh2BrCjsG5sTL0jCHesQkZSPG5gnJi6qn0TnvawlM9zVx/vAEWxjRZ7OVJRBffrYw5vEi9vPOh5auh4OwE+N/aj2YRrFQ4t/tUQdPxcvYDjsm9PrIcZJs8m2tqYOcxcpFt8h1Pkso2VRa96jPHPSligs1SdFS9vGKsxg
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -155,144 +133,86 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Zone watermarks are set in init_per_zone_wmark_min(), a postcore
-initcall. Until then accept_memory_to_wmark() accepts one
-MAX_PAGE_ORDER page (4 MiB) on every call, and it is called before
-every page allocation. So early page allocations accept memory that is
-not needed, which defeats lazy acceptance.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] cgroup/cpuset: OOM panic on hot-unplug in
+  cpuset_mems_allowed_intersects()
+--
 
-Make accept_memory_to_wmark() do nothing while the watermarks are 0.
-Add accept_memory_for_alloc(), which accepts one MAX_PAGE_ORDER page in
-that case, and call it only where an allocation cannot be satisfied.
+commit b7733aeaabd7cb7d94773cf01abeff26581dd09b
+Author: Gregory Price (Meta) <gourry@gourry.net>
 
-alloc_pages_bulk() no longer accepts memory and retries after a failed
-watermark check while the watermarks are 0. Accepting memory does not
-change NR_FREE_PAGES, so the retry could not succeed.
+cgroup/cpuset: ignore private nodes when matching OOM victims
 
-Memory accepted before the watermarks are set, SEV-SNP guest with
-19 GiB of memory, before and after this change:
+This commit restricts cpuset_mems_allowed_intersects() to common memory
+nodes so that private nodes shared between cpusets do not make unrelated
+tasks eligible as OOM victims.
 
-                                      4 possible CPUs    255 possible CPUs
-                                      before   after     before    after
-  CONFIG_DEFERRED_STRUCT_PAGE_INIT=n  3.0 GiB  20 MiB    13.6 GiB  48 MiB
-  CONFIG_DEFERRED_STRUCT_PAGE_INIT=y  1.0 GiB  16 MiB    2.3 GiB   44 MiB
+> diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
+> index 8be1a555d16bb..8811ded41f490 100644
+> --- a/kernel/cgroup/cpuset.c
+> +++ b/kernel/cgroup/cpuset.c
+> @@ -4647,15 +4647,18 @@ int cpuset_mem_spread_node(void)
+>   * @tsk2: pointer to task_struct of some other task.
+>   *
+>   * Description: Return true if @tsk1's mems_allowed intersects the
+> - * mems_allowed of @tsk2.  Used by the OOM killer to determine if
+> - * one of the task's memory usage might impact the memory available
+> - * to the other.
+> + * mems_allowed of @tsk2 on common memory nodes.  Used by the OOM
+> + * killer to determine if one of the task's memory usage might impact the
+> + * memory available to the other.
+>   **/
+> =20
+>  int cpuset_mems_allowed_intersects(const struct task_struct *tsk1,
+>  				   const struct task_struct *tsk2)
+>  {
+> -	return nodes_intersects(tsk1->mems_allowed, tsk2->mems_allowed);
+> +	nodemask_t shared;
+> +
+> +	nodes_and(shared, tsk1->mems_allowed, tsk2->mems_allowed);
+> +	return nodes_intersects(shared, node_states[N_MEMORY_COMMON]);
+>  }
 
-Fixes: 800f1059c99e ("mm/page_alloc: fix memory accept before watermarks gets initialized")
-Signed-off-by: Pankaj Gupta <pankaj.gupta@amd.com>
----
- mm/page_alloc.c | 48 ++++++++++++++++++++++++++++++++++++++++--------
- 1 file changed, 40 insertions(+), 8 deletions(-)
+[Severity: High]
+Can intersecting with node_states[N_MEMORY_COMMON] cause an OOM panic
+during memory hot-unplug?
 
-diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index adba323ba894..524c5c27bc22 100644
---- a/mm/page_alloc.c
-+++ b/mm/page_alloc.c
-@@ -301,6 +301,8 @@ static unsigned long alloc_stall_warn_jiffies = INITIAL_JIFFIES;
- static bool page_contains_unaccepted(struct page *page, unsigned int order);
- static bool accept_memory_to_wmark(struct zone *zone, unsigned int order,
- 				   int alloc_flags);
-+static bool accept_memory_for_alloc(struct zone *zone, unsigned int order,
-+				    int alloc_flags);
- static bool __free_unaccepted(struct page *page);
- 
- int page_group_by_mobility_disabled __read_mostly;
-@@ -3927,7 +3929,7 @@ check_alloc_wmark:
- 		if (!zone_watermark_fast(zone, order, mark,
- 				       ac->highest_zoneidx, alloc_flags,
- 				       gfp_mask)) {
--			if (accept_memory_to_wmark(zone, order, alloc_flags))
-+			if (accept_memory_for_alloc(zone, order, alloc_flags))
- 				goto try_this_zone;
- 
- 			/*
-@@ -3964,7 +3966,7 @@ try_this_zone:
- 
- 			return page;
- 		} else {
--			if (accept_memory_to_wmark(zone, order, alloc_flags))
-+			if (accept_memory_for_alloc(zone, order, alloc_flags))
- 				goto try_this_zone;
- 
- 			/* Try again if zone has deferred pages */
-@@ -5316,6 +5318,7 @@ retry_this_zone:
- 	if (unlikely(check_retry_zonelist(zonelist_iter_cookie)))
- 		goto failed;
- 
-+retry_pcp:
- 	/* spin_trylock may fail due to a parallel drain or IRQ reentrancy. */
- 	pcp = pcp_spin_trylock(zone->per_cpu_pageset);
- 	if (!pcp)
-@@ -5337,6 +5340,12 @@ retry_this_zone:
- 			/* Try and allocate at least one page */
- 			if (!nr_account) {
- 				pcp_spin_unlock(pcp);
-+				/*
-+				 * Unaccepted memory counts as free in the
-+				 * watermark check, but cannot be allocated.
-+				 */
-+				if (accept_memory_for_alloc(zone, 0, alloc_flags))
-+					goto retry_pcp;
- 				goto failed;
- 			}
- 			break;
-@@ -8052,13 +8061,8 @@ static bool accept_memory_to_wmark(struct zone *zone, unsigned int order,
- 
- 	wmark = promo_wmark_pages(zone);
- 
--	/*
--	 * Watermarks have not been initialized yet.
--	 *
--	 * Accepting one MAX_PAGE_ORDER page to ensure progress.
--	 */
- 	if (!wmark)
--		return try_to_accept_memory_one(zone);
-+		return false;
- 
- 	/* How much to accept to get to promo watermark? */
- 	to_accept = wmark -
-@@ -8076,6 +8080,28 @@ static bool accept_memory_to_wmark(struct zone *zone, unsigned int order,
- 	return ret;
- }
- 
-+/*
-+ * Accept memory after the watermark check or the allocation itself has failed
-+ * for @zone.
-+ *
-+ * Returns true if memory was accepted and the allocation should be retried.
-+ */
-+static bool accept_memory_for_alloc(struct zone *zone, unsigned int order,
-+				    int alloc_flags)
-+{
-+	if (list_empty(&zone->unaccepted_pages))
-+		return false;
-+
-+	/* Bailout, since try_to_accept_memory_one() needs to take a lock */
-+	if (alloc_flags & ALLOC_NOLOCK)
-+		return false;
-+
-+	if (!promo_wmark_pages(zone))
-+		return try_to_accept_memory_one(zone);
-+
-+	return accept_memory_to_wmark(zone, order, alloc_flags);
-+}
-+
- static bool __free_unaccepted(struct page *page)
- {
- 	struct zone *zone = page_zone(page);
-@@ -8107,6 +8133,12 @@ static bool accept_memory_to_wmark(struct zone *zone, unsigned int order,
- 	return false;
- }
- 
-+static bool accept_memory_for_alloc(struct zone *zone, unsigned int order,
-+				    int alloc_flags)
-+{
-+	return false;
-+}
-+
- static bool __free_unaccepted(struct page *page)
- {
- 	BUILD_BUG();
--- 
-2.34.1
+When a cpuset's last common memory node is offlined, offline_pages()
+clears it from node_states[N_MEMORY_COMMON] and rebuilds zonelists before
+updating tasks' mems_allowed (and cpuset v1 defers migrating tasks out of
+an emptied cpuset to a workqueue via cpuset1_hotplug_update_tasks()).
 
+CPU0                              CPU1
+offline_pages()
+  node_clear_memory_state(node)
+  build_all_zonelists(NULL)
+  kcompactd_stop() / kswapd_stop()
+                                  __alloc_pages_slowpath()
+                                    __alloc_pages_may_oom()
+                                      out_of_memory()
+                                        select_bad_process()
+                                          cpuset_mems_allowed_intersects()
+                                            <-- returns 0 for every task
+                                        panic("System is deadlocked...")
+  node_notify(NODE_REMOVED_LAST_MEMORY)
+    cpuset_handle_hotplug()
+
+In that window, a __GFP_HARDWALL allocation started after
+build_all_zonelists() passes check_retry_cpuset() and
+check_retry_zonelist() and enters out_of_memory() with only the offlined
+node (and any private nodes) in current->mems_allowed.
+
+Because current->mems_allowed has no bits in node_states[N_MEMORY_COMMON],
+cpuset_mems_allowed_intersects() returns 0 for every task including
+current.  select_bad_process() then finds no victim and out_of_memory()
+panics the system, even on systems with no private nodes.
+
+Would masking out node_states[N_MEMORY_PRIVATE] with nodes_andnot() and
+returning !nodes_empty(shared) avoid rejecting just-offlined common nodes
+while still ignoring online private nodes?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-private-nu=
+ma-nodes-v7-0-1be29f58c80f@gourry.net?part=3D34
 
