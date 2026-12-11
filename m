@@ -1,95 +1,130 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4849E606A31D
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 17:28:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BCEE4606A329
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 17:29:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hTF91e8V
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gZuX5zj5
 Received: by kanga.kvack.org (Postfix)
-	id E1EFF6B05B0; Fri, 11 Dec 2026 12:28:18 -0500 (EST)
+	id E227C6B05B3; Fri, 11 Dec 2026 12:29:26 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id DF7166B05B1; Fri, 11 Dec 2026 12:28:18 -0500 (EST)
+	id DF92C6B05B4; Fri, 11 Dec 2026 12:29:26 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D33F36B05B3; Fri, 11 Dec 2026 12:28:18 -0500 (EST)
+	id D36556B05B5; Fri, 11 Dec 2026 12:29:26 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 946D76B05B0
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 12:28:18 -0500 (EST)
-Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id E3DB640AE6
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 17:28:17 +0000 (UTC)
-X-FDA: 85532385834.08.C5514E7
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id B09FB6B05B3
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 12:29:26 -0500 (EST)
+Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 564131C450A
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 17:29:26 +0000 (UTC)
+X-FDA: 85532388732.09.9942D27
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf02.hostedemail.com (Postfix) with ESMTP id 3EA7D8000C
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 17:28:16 +0000 (UTC)
-Authentication-Results: imf02.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=hTF91e8V;
+	by imf08.hostedemail.com (Postfix) with ESMTP id 872CE16000E
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 17:29:24 +0000 (UTC)
+Authentication-Results: imf08.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=gZuX5zj5;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf02.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf08.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797010096;
-	b=BO6aXuEhQIQL+90i/emlXszDrr7Ev+q1I2M3gv5SFYoOVpY9GItcwLDX6xIozVD6l44OOl
-	g57b5PP4r9A2t6NvZ6kaMiti2UBLxXP1Y/ClsKlsbOa1UjWAV8AXepAhReU52NvPdM5GFM
-	ecK5jCKQhH4ifPywwxB1hrEE78rm2+s=
+	t=1797010164;
+	b=zCbfbkjEg5fXwuh2ckpV7uwLdb6Mi5a5bjC//wt4ps40SQJDnyoDUsfxPR789PfjGl/tG5
+	DuaFM5qP+XHXWuKfoXh5GsMCg2FbRNCCdoQcSdx++oGyifqxx5OJwKVUIG/FjeFbTAGN3B
+	iCiUh4toyM/ViqLR7ftVWk5ND51jYhE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797010096;
+	s=arc-20220608; t=1797010164;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=szoGmUIaBu+9cb0/XiXsEMtixN0kk+hiIKRtmZFYeoU=;
-	b=0w1LILVBs+/0Bh8fq9UFRs+g3f0z5RaoUPMknCgFJ91nfiBETcER2zmyFuAGZiqzrHh3Fe
-	3PtdQzyqs6PmXYlxOx6yLZThYC7cxEH0nsZjAs0moS0NcIGVTaeCD6gsYq2Ux+lGQ6/nRZ
-	Eau5BlACraTtS2VOzBR24h25/oN5Itg=
+	bh=9S2qLCmqf5Y7P9I8/vnKxE/S+FS5IP5PY2ogz5TTCLg=;
+	b=N/JMYrknefc9po3nRwK+PirlnPitWWSX7OFRnzMzUQqjGAuILNV6aZKptpjyBJsLpMziXz
+	Dw2g53SU8/3Q00tO1HHLUAmpL+YU3Xy3bXa6tBq83dv8fSH6ndNOsnJvRiJ0CYFay8FiH/
+	EbCIPBaI/1C4tGU9KpT2DDNszOphGjg=
 ARC-Authentication-Results: i=1;
-	imf02.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=hTF91e8V;
+	imf08.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=gZuX5zj5;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf02.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf08.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id A9D1F63737;
-	Fri, 11 Dec 2026 17:28:15 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CED731F01564;
-	Fri, 11 Dec 2026 17:28:14 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id F144863711;
+	Fri, 11 Dec 2026 17:29:23 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 269041F01563;
+	Fri, 11 Dec 2026 17:29:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797010095;
-	bh=szoGmUIaBu+9cb0/XiXsEMtixN0kk+hiIKRtmZFYeoU=;
+	s=k20260515; t=1797010163;
+	bh=9S2qLCmqf5Y7P9I8/vnKxE/S+FS5IP5PY2ogz5TTCLg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hTF91e8Voe6jKiQ8A1824P8FfZv7KkMPfmTvk7IrTeyzYFk7KRqSnibC4UxLDJUUy
-	 kDpTu2bOpi48Xe2a7AsT2bd++ECNBB/PjZQLuYY5Kp/URPlaJiLUppIX32iilXJAMY
-	 OCe5/5WYX8vFGhuwW5aDZRNqoSuWyeSxuTRh5Vpap/B4odnjRQdlL0XdiHhbr9o+kL
-	 p1NccRWILZVh06wqBIrA7ZYjG/fqdXhKsZK8dT/shYI75nsF0cb022lmjHvzyEQOwm
-	 VL8M3TVqJN5gRaKJ/d5dTvDjZ3yymlGkIcSf2eG2/vdQToZ2uZijv/coPkgZeYXq4r
-	 6M9TL1eDICBDw==
-Message-ID: <sashiko-outbox-264122@kernel.org>
+	b=gZuX5zj5eAhSMAFmYbMaaMQto71ATq9FE17aGa0VLPz+O6IMK4w4m8EQPoOo1upJI
+	 b75gdZRQd8oiXuXdWvqk25TK0PrV2Ql5i4B/LrzcU2hd3GNfsbNozRyy+nAXcx/cv4
+	 BqPppXO+MegIUP9qqXLyuUVxBXeySr9eHeRl7W/Fp1joZ81iKk9vFxWeGlCHR7JEVM
+	 zRu6XySHT7jsTIlbmrFjHoLp25rS8paHTVLtoEPhcPOY+gx0Msv5mAYoqn+7jMRTul
+	 M7wFmB//j/xhgxRgo46zvY8jzbZDokZEb/eXJlEbrsL7o7n7cZ7mAbOSvvc2r439YC
+	 Xo4HBDi/n2eHg==
+Message-ID: <sashiko-outbox-264126@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] mm/slub: copy only the requested size in kvrealloc()
+Subject: Re: [PATCH v7 52/65] mm/page_alloc: give reclaim-capable private
+ nodes watermarks
 Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?SGFycnkgWW9vIChNZXRhKQ==?= <harry@kernel.org>, kernel-team@meta.com
-Cc: "Sang-Heon Jeon" <ekffu200098@gmail.com>, "Vlastimil Babka" <vbabka@kernel.org>, "Andrew
- Morton" <akpm@linux-foundation.org>, "Hao Li" <hao.li@linux.dev>, "Christoph
- Lameter" <cl@gentwo.org>, "David Rientjes" <rientjes@google.com>, "Roman
- Gushchin" <roman.gushchin@linux.dev>, "Michal Hocko" <mhocko@suse.com>, "Danilo
- Krummrich" <dakr@kernel.org>, linux-mm@kvack.org
-In-Reply-To: <20261211-krealloc-fix-v2-1-5529228a262c@kernel.org>
-References: <20261211-krealloc-fix-v2-1-5529228a262c@kernel.org>
+To: =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, "Yury
+ Norov" <yury.norov@gmail.com>, "Rasmus Villemoes" <linux@rasmusvillemoes.dk>, "David
+ Hildenbrand" <david@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, "Vlastimil
+ Babka" <vbabka@kernel.org>, "Mike Rapoport" <rppt@kernel.org>, "Michal
+ Hocko" <mhocko@suse.com>, "Andrew Morton" <akpm@linux-foundation.org>, "Oscar
+ Salvador" <osalvador@suse.de>, "Johannes Weiner" <hannes@cmpxchg.org>, "Suren
+ Baghdasaryan" <surenb@google.com>, "Brendan Jackman" <brendan.jackman@linux.dev>, "Zi
+ Yan" <ziy@nvidia.com>, "Harry Yoo" <harry@kernel.org>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah
+ Khan" <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Greg
+ Kroah-Hartman" <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>, "Danilo
+ Krummrich" <dakr@kernel.org>, "Johan Hovold" <johan@kernel.org>, "Joshua
+ Hahn" <joshua.hahnjy@gmail.com>, "Rakie Kim" <rakie.kim@sk.com>, "Ying
+ Huang" <ying.huang@linux.alibaba.com>, "Matthew Brost" <matthew.brost@intel.com>, "Byungchul
+ Park" <byungchul@sk.com>, "Alistair Popple" <apopple@nvidia.com>, "SJ Park" <sj@kernel.org>, "Ingo
+ Molnar" <mingo@redhat.com>, "Peter Zijlstra" <peterz@infradead.org>, "Juri
+ Lelli" <juri.lelli@redhat.com>, "Vincent Guittot" <vincent.guittot@linaro.org>, "Dietmar
+ Eggemann" <dietmar.eggemann@arm.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Ben
+ Segall" <bsegall@google.com>, "Mel Gorman" <mgorman@suse.de>, "Valentin
+ Schneider" <vschneid@redhat.com>, "K Prateek Nayak" <kprateek.nayak@amd.com>, "Kees
+ Cook" <kees@kernel.org>, "Michal Hocko" <mhocko@kernel.org>, "Qi Zheng" <qi.zheng@linux.dev>, "Shakeel
+ Butt" <shakeel.butt@linux.dev>, "Kairui Song" <kasong@tencent.com>, "Barry
+ Song" <baohua@kernel.org>, "Axel Rasmussen" <axelrasmussen@google.com>, "Yuanchu
+ Xie" <yuanchu@google.com>, "Wei Xu" <weixugc@google.com>, "Baoquan He" <baoquan.he@linux.dev>, "Baolin
+ Wang" <baolin.wang@linux.alibaba.com>, "David Rientjes" <rientjes@google.com>, "Len
+ Brown" <lenb@kernel.org>, "Pavel Machek" <pavel@kernel.org>, "Nico Pache" <nico.pache@linux.dev>, "Ryan
+ Roberts" <ryan.roberts@arm.com>, "Dev Jain" <dev.jain@arm.com>, "Lance Yang" <lance.yang@linux.dev>, "Usama
+ Arif" <usama.arif@linux.dev>, "Kiryl Shutsemau" <kas@kernel.org>, "Xu Xin" <xu.xin@linux.dev>, "Chengming
+ Zhou" <chengming.zhou@linux.dev>, "Lorenzo Stoakes" <ljs@kernel.org>, "Pedro
+ Falcato" <pfalcato@suse.de>, "Jann Horn" <jannh@google.com>, "Chris Li" <chrisl@kernel.org>, "Kemeng
+ Shi" <shikemeng@huaweicloud.com>, "Nhat Pham" <nphamcs@gmail.com>, "Youngjun
+ Park" <youngjun.park@lge.com>, =?utf-8?b?TWF0dGhldyBXaWxjb3ggKE9yYWNs?=
+ =?utf-8?b?ZSk=?= <willy@infradead.org>, "Jan Kara" <jack@suse.cz>, "Waiman
+ Long" <longman@redhat.com>, "Ridong Chen" <ridong.chen@linux.dev>, "Tejun
+ Heo" <tj@kernel.org>, =?utf-8?b?TWljaGFsIEtvdXRuw70=?= <mkoutny@suse.com>, "Dave
+ Chinner" <david@fromorbit.com>, "Roman Gushchin" <roman.gushchin@linux.dev>, "Muchun
+ Song" <muchun.song@linux.dev>, "Dan Williams" <djbw@kernel.org>, "Vishal
+ Verma" <vishal.l.verma@intel.com>, "Dave Jiang" <dave.jiang@intel.com>, "Alison
+ Schofield" <alison.schofield@intel.com>, "Shuah Khan" <shuah@kernel.org>
+Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org, damon@lists.linux.dev, nvdimm@lists.linux.dev
+In-Reply-To: <20261211-private-numa-nodes-v7-52-1be29f58c80f@gourry.net>
+References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
+ <20261211-private-numa-nodes-v7-52-1be29f58c80f@gourry.net>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 17:28:14 +0000
+Date: Fri, 11 Dec 2026 17:29:19 +0000
 X-Rspamd-Server: rspam02
 X-Rspam-User:
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Stat-Signature: 6cohi4cfp3fcymp57amk45jgha5e5hmo
-X-Rspamd-Queue-Id: 3EA7D8000C
-X-HE-Tag: 1797010096-311119
-X-HE-Meta: U2FsdGVkX1/nk/uj8+yd3yMmGAFHsGw6l/IqSYtBKoCIhl//KvvVAArfnF4hUXKkSEANjw+MZ4zIYRpVFS0yQ5lt94bNAYKqb63+qDDqo12wKr2OyuK2CpZeiwl40WfC6W9UmxNRjO1Op2txKdKKyI0UNvO3sGph3WM2bxbulbgKmZGDMqWbETpZfdzMTQm92LH9iYNbCSiB/JyXFZ+129BZK84eQ9w2wLz3Ji4dy7FmiWMvvbh7PbXnv8U6JSCdTU8pxuTjcS4OOA6UivUh9R1zTFGaW5jvDNUpVytKuRmkh9zr5+QrZ4NOvSh1cD5NdhOnfB97LQAkopt95CE2nIa3YlhDILw/nT0yXRxHBWbdxDAs/mVbQUDxcT4BJTr/hfBni9BE2xKp6Kuym2EyqAjzcGiDP1Zfpvp9B9aU+VP0KqpY98xuFNBJ71+FL+oulFKcCEWzXPi5MelHt4B5Y/WZn7pnUfyFxueY4URC31TSPbr442mnbLX1AoyYojbBgvmDdNOEOeq9nZKUfpD4OAtgdi1VIRzJAcw7wdipXW8SlozJ1fnDmxxpU7ZTfJ6T7nkuYhARZcmRe2ltZu64TkKD34x+AMBYEpkL2p/4ydM9MtB2tDu7tx2dSAylMUYN7xo8JPyFiYrRqC77XGsnl4acSZvZ1U+9a3beMXONfcRNst7J9egi1q2lTBptC8iFrP8+YP60NxbnMQBzK0Yc+1+sckdMDMRXGddeiQ/m73NyyQhbSYJX7CHHdmSbTbsBPZJcG8U/odAyGpQf1eDp/2WZtsce70o/0ZEMkbksL7OyQDO2AZ/kHC556ILrqqUdPG1OX9BshNlE3EWH+oRB7xLgLWobHcUUBAmDL4DwMWWtBiV4+jIfOTacYast4eRPDARwlpHLd55/vJA4hM1bJHeB6OOhluzxKxpD7lcSBXXP5x/cn1jIHJ4mXUAdBwk5iYabrtTsJ19//PjV+cc
- VboLIN9x
- tBeIrg8QVTdiJaKneU6X/hFDeoNfOCXS2con1kJqbgCt89GErXEjmN/9QCMiryxo7MQgxLyMch8QkDeSDe4bmojC2rk1fB7jNGtbKSZ/Bb6o+HdUrrhiQQrV6UGPLiChE00WbChBffnsrl4kc9pXfn8foiaaMAjNkaeU5jP9/TRiVwSD3eZZMVxIaX73vvHxkrFLu1jFbBLvpMlusVvjqgJ/oljBGz9r9u+jsl9nYs7NzRvvwrxL3U2DoPfOjSbnPH/jybw86NXPV0/3HEEorrcR0bbbsbqIPNdHlGS8qInJQdUzzbYCOwnh0Ihf7Z3xGlwEaXXxcGgBZFEE9U7TPNPusBaupNKYJQDcuHzFBjmjZ9hBu1hHPSbV7Wx/HhK4JG/ilUfjUS/QX/zQUgse2NXO4liCtHkdPsEeelRnIAOi3B3ZZ1EYIJwQJOK0HnSpcXLgmXWZ2dWVPBKCegtgGyTHeIakeXIgQidUjlwtUXsCgyZwrm0WBNDQY4w6t7rUhaIt6+7jtu/XgZIJGdQDkNrRhgTJk1oQN3b+y+veknuBQJ5c65teWzcP6FVIP5CZ+gVGuS88eXTpptGVx5jglDavfa5+yQsrGgl+ezjDeLtpz3q7DCSx0DvGGHYUU0HFFT3g+flHokTazXr2Vfe168uFnKin/1xDTH2bb0Jysi4HKC8rTMC3MA1BZ+6zIjwKXoENARQ8KkJTGeoH9Ch6RukXgszz69JbYowknRTyPIWf2bRmLIDsCHTQQpZS3C6p9Ez04YYpawrNxwEQkIBhceQ6u2t647pNAzEfQq8HnyjwsVyK0pSVw8d7QEjUwGan8FAtRSm0vDqYvWzY=
+X-Stat-Signature: rnt3y5nq41zjswjse1yct8dk3wswb8t5
+X-Rspamd-Queue-Id: 872CE16000E
+X-HE-Tag: 1797010164-593833
+X-HE-Meta: U2FsdGVkX1/v446F6ywyN3C2nCjRRC6buLMO1wUQKUvN+q4+JE0OBD4G6jUmD5f35T4wAMfzx/5FKMq95JJB7UESivKVHTRXr2AhYCj8dzKK/qw+gWAoMhS/b+htXzgh8blCQq3soAg4vmS8cVoh+fpmWxztMGopu3pBx/CzPpI2+vAdyhxvR2BsW4n1X6jmyexJjerDlir3g1Pa1mqEKU2XUR/3YLEyE2l02vp5yrL9DFQdGeii8fRBpix1f+TE/1/wVCKXd3UcYkQIYSsARTobK0smxHotxKPWKwSjOqZACot+1CvGPRQ7uq1lIJDkm8t8IRBJWkjrzMVxJFXgZ7WKJJcMZeCj1JircpMOivxRfAAxMypchsmVuT2hRKgKbGNWYvLS1OcFwTdTww10j4ouYakqUgP5A2ZZwDi44JPHX5UfJ4vh5Ly1RFVwp3QQ4ZE5hZi9LrnlVLgKjyOixTG4KU+U/804rAL9aCPN7H4gG7Dt8r7kQifRoUzN1dBKnoZGJZeVoR48ZYATnno0ZMAtOa/9J6limTJiguU0+i1bTtoiWsCLIOGVSO4BEtHXqG9+XBsok6x4KmXusgyDDvdN7zAg2MsUqxaRxk+PiQ6RdJQqLaBsX8d0ZoPi/SPVd+tB55ebF7kZHi6X3ZKbOfoJXmcHeQogkBzTKdSSa8Pl7u7uN8NmL/dYQUtcWRfvcsrFAy9sBANGqREdHBpx78BDp/lLGhE/cl4GqzEnxFvbsm+itUNjjOIdlFT2T26/bWqWg2QgjULxCWNmbfJ4jIH6NrH7Oy1zI3EAVk/GJrL/GswCylKcPwueLJO87xGFfHqXwdxNelzrcrU15vA3qJlLp1ah+A8AWHVWMe2KTShlYOkX+Ti8HweCbh99etOcof3fp87jAf5qiJTDm4nneOnKmsSGF7rjmGZA26Vv1UCwZAEDmtM3mxshCny2jyGoyv3DH41HoaY2KVf0+Tt
+ eLvziY0Z
+ +UbYH8OxAcnDQDV3e+XMsjULOCNagDuss11sdpff1Oq+l42WoDyP78fDC0t0+fLVKMdZD2ThG/5thkcF7sTjYLNG9kfuROWAogb3/7WnH6CTXnnLVL+5XD38eeoBYEg+VL5LTwm7kCwWCC/qN2yb7IOdkkHW+lXjnQKSoDYihS3T60BJcGKjAhlHL3BhzUCxJeoN2wF66ubEZ8Ncd6L9i1W+e/m6/5FCBnp7sKXCMAWGvU230IUG4iayLx0ZyOFFfAgPR8CGClNcZvR4t0WG9x0BL8Cr5bOCU1U4e4fO7lKww1KYlHCnLbhCuMyDATTvMasxpPU1PTqZnUI8IQU66jZcgsyp/KBKD5fMx8XY/TRQcv3GL9Q+Hp9Cpk46f1YqP5RHZ0W6cJXcMsM+dY/W6gOki3tlXfOkUbGFFm4koPxZQn2hAqhqedIy4ozu108+ysodjHsZRv3dq2g+2K0b5Ix3R3VLMmg5iq8fRiYocR++LSHbfd7vaZ10bES/aD9NyNYanF3EWYIcdqzSJ1tzu9vPUyIHnNn7gw8M7kJrrj1wzIsf60smosmit5f/PMN0XEdx7ZvCZxUsGm82UTKPRD2hQzMLVO81qCKzwLfOS7TrnhPJQ2SPIs0Qttl9HYw2jUM1XW9JYqnLcqEC3ocgc9sxywBiPeaqimVu3f8qXYsDjJwkuK5j63eV7K4Ieol1fEH6uMOrPFRm2w55GdAvuo8A/gINQlFRsxB+bpcYusfrw8EwJ9eNPtd23fe3Le6HHbmAWOk6wOUCjw1dbKvswNv1pVfffPUPWURZcyOYs3E2ef7qT9FYB7lX2d5PJ/NiNAQLFXADJdVJ8xV9Rzcm3/4S7ZxPNbzOf3CDgVn4R1miJ68Z0PQS4RMtB5xpL4vwNdEhGaIXDo/OxsO1Jgll5XW5ydkrT72BqxxdlSW6uV/WJwWM=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -100,67 +135,82 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] mm: kvrealloc_node_align_noprof() drops kasan_check_byte() on
-  fallback path
+- [Medium] mm/page_alloc: private reclaim nodes get stuck in hopeless
+  kswapd state
 --
 
-commit 2a320e25555f1a5a94d9c8f6e4c6ad16b610d9a8
-Author: Sang-Heon Jeon <ekffu200098@gmail.com>
+commit db4d383e0fbbd8c381931a6c06e084b92ac16a4b
+Author: Gregory Price (Meta) <gourry@gourry.net>
 
-mm/slub: copy only the requested size in kvrealloc()
+mm/page_alloc: give reclaim-capable private nodes watermarks
 
-This commit changes kvrealloc_node_align_noprof() to determine the old
-allocation size with page_size() or get_orig_size() instead of ksize()
-when falling back to __kvmalloc_node_noprof(), so only the originally
-requested bytes are copied.
+This commit restores non-zero low and high watermarks for reclaim-capable
+private memory nodes while keeping their minimum watermark at zero, and
+excludes private zones from si_mem_available()'s low watermark sum.
 
-> diff --git a/mm/slub.c b/mm/slub.c
-> index d4a5985e8356d..e27a3f00a2951 100644
-> --- a/mm/slub.c
-> +++ b/mm/slub.c
-> @@ -7249,10 +7249,19 @@ void *kvrealloc_node_align_noprof(const void *p, =
-DECL_TOKEN_PARAMS(size, token),
->  		if (!n)
->  			return NULL;
+> diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+> index a70fe2961d211..a092b719bb705 100644
+> --- a/mm/page_alloc.c
+> +++ b/mm/page_alloc.c
+
+[ ... ]
+
+> @@ -6817,8 +6817,8 @@ static void __setup_per_zone_wmarks(void)
+>  		u64 tmp;
 > =20
-> -		if (p) {
-> +		if (!ZERO_OR_NULL_PTR(p)) {
-> +			struct page *page =3D virt_to_page(p);
-> +			struct slab *slab =3D virt_to_slab(p);
-> +			size_t old_size;
-> +
-> +			if (!slab)
-> +				old_size =3D page_size(page);
-> +			else
-> +				old_size =3D get_orig_size(slab->slab_cache, (void *)p);
-> +
->  			/* We already know that `p` is not a vmalloc address. */
->  			kasan_disable_current();
-> -			memcpy(n, kasan_reset_tag(p), min(size, ksize(p)));
-> +			memcpy(n, kasan_reset_tag(p), min(size, old_size));
->  			kasan_enable_current();
-> =20
->  			kfree(p);
+>  		spin_lock_irqsave(&zone->lock, flags);
+> -		/* No kswapd runs for a private node to restore watermarks. */
+> -		if (node_state(zone_to_nid(zone), N_MEMORY_PRIVATE)) {
+> +		/* Nodes that reclaim does not serve carry no watermarks. */
+> +		if (!node_state(zone_to_nid(zone), N_MEMORY_RECLAIM)) {
+>  			zone->_watermark[WMARK_MIN] =3D 0;
+>  			zone->_watermark[WMARK_LOW] =3D 0;
+>  			zone->_watermark[WMARK_HIGH] =3D 0;
+> @@ -6829,7 +6829,14 @@ static void __setup_per_zone_wmarks(void)
+>  		}
+>  		tmp =3D (u64)pages_min * zone_managed_pages(zone);
+>  		tmp =3D div64_ul(tmp, lowmem_pages);
+> -		if (is_highmem(zone) || zone_idx(zone) =3D=3D ZONE_MOVABLE) {
+> +		if (!node_state(zone_to_nid(zone), N_MEMORY_COMMON)) {
+> +			/*
+> +			 * Private memory holds no emergency reserve: only
+> +			 * private requests reach it, and they are denied
+> +			 * reserves. LOW and HIGH remain as kswapd thresholds.
+> +			 */
+> +			zone->_watermark[WMARK_MIN] =3D 0;
+> +		} else if (is_highmem(zone) || zone_idx(zone) =3D=3D ZONE_MOVABLE) {
 
-[Severity: Low]
-Does replacing ksize(p) here drop the kasan_check_byte(p) guard on the
-fallback path?
+[Severity: Medium]
+Can a reclaim-capable private node get stuck in the hopeless kswapd state on
+a host with only one common memory node?
 
-When CONFIG_KASAN is enabled and a freed or invalid pointer p is passed to
-kvrealloc(), __do_krealloc() fails kasan_check_byte(p) and returns NULL.
-kvrealloc_node_align_noprof() treats that NULL as an allocation failure
-and falls through to __kvmalloc_node_noprof().
+With non-zero low and high watermarks, a private N_MEMORY_RECLAIM zone now
+tracks ZONE_BELOW_HIGH and hopeless-node state.  If unreclaimable pages fill
+the node until kswapd hits MAX_RECLAIM_RETRIES, it becomes hopeless, and
+__alloc_pages_may_oom() skips OOM kill until the workload frees its pages.
 
-Previously, ksize(p) checked kasan_check_byte(p) before reading page or
-slab metadata and returned 0, so memcpy() copied nothing.  Without it,
-this path reads stale metadata and, under kasan_disable_current() and
-kasan_reset_tag(p), copies freed or reallocated memory into n.
+When freed pages bring the private zone back above high_wmark_pages(zone),
+free_frozen_page_commit() skips kswapd_clear_hopeless() whenever
+num_node_state(N_MEMORY_COMMON) is 1:
 
-Checking kasan_check_byte(p) and returning NULL before falling back to
-__kvmalloc_node_noprof() when !ZERO_OR_NULL_PTR(p) and size is non-zero
-would keep KASAN use-after-free containment aligned with krealloc().
+mm/page_alloc.c:free_frozen_page_commit() {
+    ...
+	if (kswapd_test_hopeless(pgdat) &&
+	    num_node_state(N_MEMORY_COMMON) > 1)
+		kswapd_clear_hopeless(pgdat, KSWAPD_CLEAR_HOPELESS_PCP);
+}
+
+After that, wakeup_kswapd() skips the hopeless node, and direct reclaim at
+WMARK_MIN =3D=3D 0 does not reclaim enough to satisfy pgdat_balanced() in
+kswapd_try_clear_hopeless().  Background kswapd reclaim stays disabled on
+that private node, forcing later workloads to drain to zero and stall in
+direct reclaim.
+
+Should free_frozen_page_commit() also clear the hopeless state for private
+nodes (for example, when num_node_state(N_MEMORY_COMMON) > 1 ||
+node_state(pgdat->node_id, N_MEMORY_PRIVATE))?
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-krealloc-f=
-ix-v2-1-5529228a262c@kernel.org?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-private-nu=
+ma-nodes-v7-0-1be29f58c80f@gourry.net?part=3D52
 
