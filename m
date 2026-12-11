@@ -1,101 +1,105 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 02162606A31A
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 02:32:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8794F606A685
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 02:35:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=l7ezF3OW
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ht7e8u+T
 Received: by kanga.kvack.org (Postfix)
-	id 39D016B05B9; Thu, 10 Dec 2026 21:32:03 -0500 (EST)
+	id 68C096B05B2; Thu, 10 Dec 2026 21:35:25 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 34D546B05BA; Thu, 10 Dec 2026 21:32:03 -0500 (EST)
+	id 5EDA06B05B3; Thu, 10 Dec 2026 21:35:25 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 263096B05BB; Thu, 10 Dec 2026 21:32:03 -0500 (EST)
+	id 4B4236B05BB; Thu, 10 Dec 2026 21:35:25 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 036596B05B9
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 21:32:02 -0500 (EST)
-Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 6754B80724
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 02:32:02 +0000 (UTC)
-X-FDA: 85530127284.01.0F98FE5
-Received: from mta1.migadu.com (out-77.mta1.migadu.com [95.215.58.77])
-	by imf03.hostedemail.com (Postfix) with ESMTP id 1934B2000C
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 02:31:59 +0000 (UTC)
-Authentication-Results: imf03.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=l7ezF3OW;
-	spf=pass (imf03.hostedemail.com: domain of muchun.song@linux.dev designates 95.215.58.77 as permitted sender) smtp.mailfrom=muchun.song@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id CCFDD6B05B2
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 21:35:24 -0500 (EST)
+Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 3EDF21A03FC
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 02:35:24 +0000 (UTC)
+X-FDA: 85530135768.17.2C69578
+Received: from mta1.migadu.com (out-103.mta1.migadu.com [95.215.58.103])
+	by imf20.hostedemail.com (Postfix) with ESMTP id 130D31C0008
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 02:35:21 +0000 (UTC)
+Authentication-Results: imf20.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=ht7e8u+T;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf20.hostedemail.com: domain of muchun.song@linux.dev designates 95.215.58.103 as permitted sender) smtp.mailfrom=muchun.song@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796956320;
-	b=QFBx5NlaCkL/ci11sZssvhBBas1Mkarrp/td4AycccodW21GhTI1FXPLUquMD8lxEn5y4I
-	YbhKTGePRQu0TbJJVkp4pf2K5vA5sA6Zmwqqg+B99yInic8QZm6Lel4fNE2NjuH4h4cD1Y
-	DKScjDGGv666F17+2eJBDH5FIfA9NnY=
+	t=1796956522;
+	b=IIvzw95OsnxnHRaukqGb+lQkHA0Zxvlj8gegZbzcUnCkNMHRq0r0i6ombLWoqJKmAN71GO
+	tVMZF2IACOgfpokABEMljztW5Q201MRilAOjFsJ7e/MTnDIQ/usDmsImo55Z6GOnjfWzWo
+	6KnVSExRTfIrZe3LqcWCIWyxUZsfyGs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796956320;
+	s=arc-20220608; t=1796956522;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=y3fOvnRcLg6VfWNGmxdtQ0KwAKLo6AssKb36YfzPhjc=;
-	b=0p+ABAqlZEsz71pc4nXbEv0PRWBhr6fIbDR7y5rBcNXYbRGfS4YCS0AcIHVU2NC0/t8/Ku
-	kguy71kcBmJMxWznFzo7SKsrDAHcYJJGI2v/92Kq/cjqDO5qsMbvySe7AqnhMSTEhC176n
-	HPsqeZyg0XvBlvkElkzTQ1wR3NncvSM=
+	bh=ucLnEQRPfddLJ2Trr/zL1xEbp8oXLeF9qX0EikNb9l4=;
+	b=k5bFGUOVEn7mWHZbe+HT0nyLK6x4c+hpRVfNcmPdyo4RhDwxMyXiLvvmfYO8EIiJth1bLH
+	uT+lzbp38oG2KTO68B9syVBEjjV0vv5n76NnwZ9Cl8bCO/SJP/DwnBDXqcic/hjjI892lZ
+	b5bG7qWzoAyYL2X+FW41+3HXSktk+mM=
 ARC-Authentication-Results: i=1;
-	imf03.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=l7ezF3OW;
-	spf=pass (imf03.hostedemail.com: domain of muchun.song@linux.dev designates 95.215.58.77 as permitted sender) smtp.mailfrom=muchun.song@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+	imf20.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=ht7e8u+T;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf20.hostedemail.com: domain of muchun.song@linux.dev designates 95.215.58.103 as permitted sender) smtp.mailfrom=muchun.song@linux.dev
 X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=r+45GIBMm3o4fGwjfGu/Pt7SYU6zSTUQfvoKPoPn2z4=;
+DKIM-Signature: a=rsa-sha256; bh=w/ryasNNOpfC6+nemAVYKlvoa/ERBGv2YBi8YnY3nFU=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796956318; v=1; x=1797561118;
- b=l7ezF3OWcNzkH3giiGWl/PH01RUTJ83+6g21CvfOjVcofO0/7oHZxy842k6eY96MeGlVmrED
- mwP3YjzTxlrabpjqdbT+BVaUA9wdMDeFf5enbOi70xX/LESCfm9hn4iZW7mwqwYOUpEqwdfN9Xg
- 8Ndmz7EbgpD8i/C4pphpkUYQ=
+ t=1796956520; v=1; x=1797561320;
+ b=ht7e8u+TsQc8wTWLD8gOp/tSSgCdqyCOrUya2iGuQBGuBG1ZQ3ldkHT28yJhJawjHHU4rlBB
+ 2UGpXHaLq3eDfI9cY5W7tRv3FEb0WQDrm4wX8Y/J02hMg7Kct3bK7oCF/NZmiP7xthZQVt6kTDC
+ mlpxnrDEKssZRhKeHv+xS97U=
 X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 21140e69e76ce613;
-	Fri, 11 Dec 2026 02:31:58 +0000
-X-Mizu-Trace-ID: 21140e69e76ce613
+Received: by smtp.migadu.com with ESMTPS id fd51420720467999;
+	Fri, 11 Dec 2026 02:35:19 +0000
+X-Mizu-Trace-ID: fd51420720467999
 X-Migadu-Flow: FLOW_OUT
 Content-Type: text/plain;
 	charset=us-ascii
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH] Revert "mm: memcg: skip the RCU lock when the memcg is
- not dying"
+Subject: Re: [PATCH v3] mm/hugetlb: charge hugetlb cgroup and memcg in
+ alloc_hugetlb_folio_reserve()
 From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <20261210113941.b2315ed4d0c5de07b380d50b@linux-foundation.org>
-Date: Fri, 11 Dec 2026 10:31:39 +0800
+In-Reply-To: <20261112-for-alloc_hugetlb-1109-v3-1-7a144510a373@kylinos.cn>
+Date: Fri, 11 Dec 2026 10:35:01 +0800
 Cc: Muchun Song <muchun.song@linux.dev>,
- Hui Zhu <hui.zhu@linux.dev>,
- Johannes Weiner <hannes@cmpxchg.org>,
- Michal Hocko <mhocko@kernel.org>,
- Roman Gushchin <roman.gushchin@linux.dev>,
- Shakeel Butt <shakeel.butt@linux.dev>,
- cgroups@vger.kernel.org,
+ Oscar Salvador <osalvador@suse.de>,
+ David Hildenbrand <david@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Jason Gunthorpe <jgg@ziepe.ca>,
+ Gerd Hoffmann <kraxel@redhat.com>,
+ Dave Airlie <airlied@redhat.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>,
  linux-mm@kvack.org,
- Hui Zhu <zhuhui@kylinos.cn>,
+ linux-kernel@vger.kernel.org,
+ Ackerley Tng <ackerleytng@google.com>,
+ Gregory Price <gourry@gourry.net>,
+ Daehyeon Ko <4ncienth@gmail.com>,
+ Hongfu Li <lihongfu@kylinos.cn>,
  stable@vger.kernel.org
-Content-Transfer-Encoding: 7bit
-Message-Id: <5DB37449-98A0-4755-A3E9-0BA487BED23C@linux.dev>
-References: <20261210083855.482119-1-hui.zhu@linux.dev>
- <20261210113941.b2315ed4d0c5de07b380d50b@linux-foundation.org>
-To: Andrew Morton <akpm@linux-foundation.org>
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <D11A5477-E831-4119-AF24-C896BE3A3E3D@linux.dev>
+References: <20261112-for-alloc_hugetlb-1109-v3-1-7a144510a373@kylinos.cn>
+To: Hongfu Li <hongfu.li@linux.dev>
 X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-Stat-Signature: nckmkci8st8mdufbd6ykryi7ci6tco7q
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Rspamd-Queue-Id: 1934B2000C
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Stat-Signature: qr57fsw6hcbot9skqhn5z447nzj4tgrj
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796956319-248607
-X-HE-Meta: U2FsdGVkX19pjGLZn9wS252yfrvxJzvZ/LW8Xq6eecoTleiSVsJteL3Dp1bjMbeKcSNlxWFEe7dX6mTbW1HrefsU258BV8zPArH/wWBOt4I5hXj88k4/729UDiP6paimD8E4tyYBT0/Pogco5Vs14Qw+NK2dEd805Irk9w3l/OsYf78epMN2TtgiBClgeS6tbx0CgubpGhQoaTgLwG/gLAvFVKfFUvufv+NngO12t/Lzh7vL1cB64OeL8gYu/6ri9TkZ08YGzv4fEe6UVq52B0hOv2332tE5/C5/zhAYR8LsDXTUGyG0kiLLvaTZOdKq8wcQ8/RHRvRaDEIde7LQtppIqC/D1ESy4QDZ6xGhkUygNvHFBfWJI8kf3q0mqddZKHTqX6KEYb/smvGXAIHFPZk9ityaFe+pRVswK5PrK7jyRf+yBBno0S+Y/iEQg37fMThhkkOWJWnQYfVXc9WHd4574v+MgYdKWV5luW8o3K3U2rL15tnLfOOJ2F4VvjYDQQ1SrlKGjoT6+crap7GMMt19An/nR0hjvZc1IysQrFZsiYE4Dl8YVO32xghwR9UGJ+Os2iMgHB+4xYOs/8dLb87tTOvV46zze5+agvCXg5uX3trDp5V3HQnsDdoGPGsvV+Gpn0rAm7DhdcdWLdUUvMne28qXvwwOBeeMLffCRwQHOyILY/vUJGM99B/6Sdj9GVjRe3TWmtHDpf9cF3BXAtCY+/iVMlNlTeqrTqKy06tSQYxNNJpgMcht86vMQzDWCdW0A1sAd6U9Sm1sux1KX5L+VSSeniYlBICSZJ2nSuWuxFA0o9AupBjaJqYVdJunD9PZBFidugKFlPNQdr4xuj229/0Ao5J6SgwnYJZ9e6gP4h9hxmNaw3mRgPY9mHFJmZpMrbLuuU7hOA68xv2It5+57Pnxe9OqiVL2fHY35LOqfoxp2gpMiyoNO5ry9RmJcWbM5HNuXKiO70bK/k0
- C8KDGTKY
- N51gzeoeldAFwK3WWUbMUVCMHNNh0NesQ5aGweVNcO3joTMzgC9YrbyTIlVOS2zTqBA5HtdLne0hpeYjkpKMjYwC2eTqDrpvcmpk6vVSW1WomOLJD6gdyOqF+gbMRwGq5ub/zN9t7j5j95TgjneDXaXLEJcMRZO47y4c9RKiUtOyJLqb8tZsh4fXWQLhiHbmhRah2DeFT4YtAiWKJa72yHCWLVLcTp1c8HAR+nSxoEnM+SM/co2bxG2HIGLXo43LlXv8pP31SKHS2G1Mj2yAURQQTpU3Hm/DJIubMMdvq4FIucnodNCqRnXDPNgBTlIBW3O0a3gBstw/WzFKhebVg/P1lJ+N5u8jBXyUaTIt7B6eY4JHUnjsGY2tlUAXvrszgYuzeNmJJ1Q1XhOGAYoKKt2HTqtuw5gQT1r8Y0DQH85t2WvXXFbumy69LLgbpodyf/zKhnCfg0c+TU/LqV5VuqjRaTPj7EeMn+OBdaGtIAWunf3gq2OvIJdTV7dvPwC0GwcwvgT7LKVE8dFICY8HsVSADm4V3oNb6YWAWWm1DGZ5OX+SIKkVbtb649g==
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 130D31C0008
+X-HE-Tag: 1796956521-990666
+X-HE-Meta: U2FsdGVkX1+uPiRlh7y0uuCJxbIMxahmVLob3Y4TOBxxZhhQnuqpiUhoV/bi9z8S54uOen2JMff8CS7X8K72zQHT0Ooq+jHvGqT4OR4RPX4UAVQunj5PGlUPqOyygjDyoiL1TkNzwT15zV4BqJ67mBPO0gYcctYQIkW6PI8ueueCQXfivNkUjJZuDnQmV7D1mruY4tKxi69ssj6SWEpxU87sfePU97NBULIudf9drQ6iqx09+YMi1PyapRUvxLWucjq7ZXZZLIHK+XggDx+UJhzwpZ0ceS+isEnLyM5cffz60+1g9ba6ZEOi9+g63GVQFo93na2ny7mSnIyMjtPjybj491UcGIY7QPT+tlQPa5HJGn62QJByBZIDyLgoAz2qUH5zjEF7RzOMWNZjlN+lDknnnSkGtZVVHw6jNBKJEfZitUG/bktTVkysh81m9+aYp503xJfHxegDhYpfV88LfyGS6fnz6D0AUOvbl4Oz+pYg2KP0K2pa/MNvygQYikiaa6bBH+xH0H6Wc7pJ9wMTLdfDEz/sBegCA4nw2USzQQs/Xpbktk+9FrIPH+6wYkwR7DZeaG1gJ5rNs1OlrDyqgJitOglFwoO5r5L+t4xh0QuOVHud63hNj5UbMZRb2N7Z7H5blC9oSczvtO9xVeLiqu4BgDG9wyZ4G5Co4OHzhY+tdhj70QYL9PQyHBOmd7R5x1z4iIB6xQZblaeUiNuUD2GL7Tf3NXGMk64D9qeW5zdIUNpWmUinHpultO90ZjZ0mJhcsDHKbRhyYKmXt2Y9oz4w6Sz3yOrNWmjKTmZc7pbAg3IBrugKh1thqL4i3Jbp3pEtY/WuLaY/DJ6hdboy+K0KgBYOPjB+HaHN+8OVRIlJHc521nNA1tPdgY2NrXlva2EMNas1kFho7Ccm/KOAxe+nQ+Okm0S6vuCkOAlzbA+rDVo0USunBnFsXsajaQW0jcGu82uNMjpexqpO75n
+ Sz+ZwETu
+ XDoM0ebEnNkes5kSL5pHJcJsjNKKww+igyM8/Ec0u+hYwF+bCBSFFiugdHAfFfPtfMDRNQZKbUSVzJWYXtrxLzicKVNpcrVVJbH51EZRj46w21UKEBY26GkZQBEERH7BXaXBWfxMaYCrN8GQKFaOT5tX6MS0P2tvs5Ohgy6w9i+MbAi5qyGa4wyIzGnHnERZ8pjbXXy8QUUCnluGYusP436jdAsl8PJMe/IfR9i2XsJ7V3aut2kJMfV9m3plxjJc2lfoWt6smVKEz4vmFOcB2nemg+BiuSaxIQfwvsLu/vInD4YccqDEbDYFhXhRvEwGIxnUpACmMjHCpYg15RHCxumahfNUf7YTl+aQoKrM/koMATEkKtOIMXBSOmtuIDK/1F76HluOICX8ia9Mpwu2vrn2GAcEy3giV/OYF//PJxXumvUBVY/QO5u9X7+19ldUVQL7/56p5V1zUpczEF9MoeLa5L5Isylxfosi0Ykapc5TNHZeVAy66XYAGbUMJe7pHpJJiiFk5MAXWOoYSzvvOE9KQgVAPY9z8jKGuGbVTf3ghVqjbu48ERWte7ca6M9lwPDhQjOHdjAV4lNMwqIy9BslA9ejcwDk9h9tR
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -106,53 +110,66 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 
 
-> On Dec 11, 2026, at 03:39, Andrew Morton <akpm@linux-foundation.org> wrote:
-> 
-> On Thu, 10 Dec 2026 16:38:55 +0800 Hui Zhu <hui.zhu@linux.dev> wrote:
-> 
->> From: Hui Zhu <zhuhui@kylinos.cn>
->> 
->> This reverts commit 7c0a645068deaf4c3a8c619ddbb8b84c477f9a9a.
->> 
->> [LLM-generated eye-glazing wall-of-words]
->> 
-> 
-> argh.
-> 
-> Please have that empathy thing.  Understand that your recipients are
-> humans who are buried in this llm-generated-etc.
-> 
-> The first thing we humans ask is "why should I care".  So tell us! 
-> Right there in the first paragraph in three lines or less!
-> 
-> Fortunately we recipients have LLMs too.  With some prodding, mine
-> produced this changelog:
-> 
-> : A memcg stat update which races with removal of that memcg can be lost
-> : on preemptible kernels, leaving the parent's cgroup v1 memory.stat and
-> : workingset shadow-node counts slightly off for good.  Found by Sashiko.
-> : 
-> : This reverts commit 7c0a645068deaf4c3a8c619ddbb8b84c477f9a9a.
-> : 
-> : That commit stopped taking rcu_read_lock() when the memcg is not dying.
-> : With CONFIG_PREEMPT_RCU the task can then be preempted between that
-> : check and the stat update.  The grace period which the css kill path
-> : waits for ends, reparent_state_local() moves the memcg's local stats to
-> : the parent and the update lands in the dead memcg.
-> : 
-> : Disabling preemption across the check and the update also fixes this,
-> : but it measured 0.5% slower than the revert.
-> 
-> What do we think of that replacement?
+> On Nov 12, 2026, at 10:15, Hongfu Li <hongfu.li@linux.dev> wrote:
+>=20
+> From: Hongfu Li <lihongfu@kylinos.cn>
+>=20
+> alloc_hugetlb_folio_reserve() hands out a folio from the hugetlb pool =
+and
+> consumes a global reservation, but unlike the fault path it never =
+charged
+> the folio to the hugetlb cgroup or to the memcg.  Folios allocated for
+> memfd_pin_folios() through memfd_alloc_folio() were therefore silently
+> bypassing the accounting: they are never charged to the hugetlb cgroup
+> usage counter (hugetlb.<size>.current or =
+hugetlb.<size>.usage_in_bytes),
+> so the limits (hugetlb.<size>.max or hugetlb.<size>.limit_in_bytes) =
+are
+> bypassed.  In cgroup v2, with memory_hugetlb_accounting enabled, these
+> folios are also not accounted in memory.current and are not bounded by
+> memory.max.
+>=20
+> Charge the folios to both the hugetlb cgroup and the memcg, just like
+> hugetlb_alloc_folio() does.
+>=20
+> Test with a process that creates a hugetlb memfd and pins pages =
+through
+> UDMABUF_CREATE. The counters were read while the folio was still =
+pinned:
+>=20
+> Before this patch:
+> $ echo $$ > /sys/fs/cgroup/test/cgroup.procs
+> $ ./memfd-alloc-folio 1 &
+> $ cat /sys/fs/cgroup/test/hugetlb.2MB.current
+> 0
+> $ cat /sys/fs/cgroup/test/memory.current
+> 1351680
+> $
+>=20
+> After this patch:
+> $ echo $$ > /sys/fs/cgroup/test/cgroup.procs
+> $ ./memfd-alloc-folio 1 &
+> $ cat /sys/fs/cgroup/test/hugetlb.2MB.current
+> 2097152
+> $ cat /sys/fs/cgroup/test/memory.current
+> 3313664
+> $
+>=20
+> memfd_pin_folios() can now fail because the memcg charge fails. Two
+> tasks allocating concurrently against the same memory.max may see a
+> spurious failure. That failure frees the folio, returns the global
+> reservation, and undoes the hugetlb cgroup charge, so no accounting is
+> left behind.
+>=20
+> Fixes: 89c1905d9c14 ("mm/gup: introduce memfd_pin_folios() for pinning =
+memfd folios")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Hongfu Li <lihongfu@kylinos.cn>
+> Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
+> Tested-by: Gregory Price (Meta) <gourry@gourry.net>
 
-Great. Ever since AI came along, people's commit messages seem to carry way
-more information, making them really hard to read.
+Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
 
-> 
-> All the words you sent are potentially useful to reviewers so please put
-> such material below the "---".  It is still accessible to interested
-> people who follow the patch's Link:
-> 
-> 
+Thanks.
 
 
