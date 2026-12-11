@@ -1,129 +1,98 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1AF4B606A68D
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 07:20:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 13016606A692
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 07:20:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fk3fq0+4
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q1uRnOiP
 Received: by kanga.kvack.org (Postfix)
-	id 0BD346B0660; Fri, 11 Dec 2026 02:20:32 -0500 (EST)
+	id 1A7E36B0661; Fri, 11 Dec 2026 02:20:40 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 095656B0661; Fri, 11 Dec 2026 02:20:32 -0500 (EST)
+	id 1593C6B0663; Fri, 11 Dec 2026 02:20:40 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id EEEA06B0662; Fri, 11 Dec 2026 02:20:31 -0500 (EST)
+	id 095E06B0664; Fri, 11 Dec 2026 02:20:39 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id BE01C6B0660
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 02:20:31 -0500 (EST)
-Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 529D01C437A
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 07:20:31 +0000 (UTC)
-X-FDA: 85530854262.22.9D74E8A
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id CBDC76B0661
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 02:20:39 -0500 (EST)
+Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 53113A09E5
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 07:20:39 +0000 (UTC)
+X-FDA: 85530854598.29.CCBD949
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf29.hostedemail.com (Postfix) with ESMTP id 9C265120011
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 07:20:29 +0000 (UTC)
-Authentication-Results: imf29.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Fk3fq0+4;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf29.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	by imf04.hostedemail.com (Postfix) with ESMTP id B309A4000A
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 07:20:37 +0000 (UTC)
+Authentication-Results: imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Q1uRnOiP;
+	spf=pass (imf04.hostedemail.com: domain of patchwork-bot+f2fs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=patchwork-bot+f2fs@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796973629;
-	b=GP3J+dK1f5kT/Kf4t1XA+V59bYw6uyLwNKxbeIb+5WmypgGwe/tmyNG9ToRdvf3TUkM902
-	5JV06rEiruNvgNIkI6B03xAKFZ5rHQa5mm4UMSyrcSA6BA4y/WVCd22ul8CQcqXbx4qlPU
-	63/CoALDGZHMFmoKRS5TBGXpBNylHE8=
+	t=1796973637;
+	b=Nu9lP/xQOg4mFEYLLuaV4lJGjAhoom5qUhHQBcoCDRxQSKSdK+fjD8lK6MHOgSVKFLk0H1
+	/H72XD7gBnnX+GpdV4MFbctm2fp7wBYNvvNZ1vLg40hSzfaphbu/jWhG3Gjs7ifkuzyqOy
+	CFXCvl9l0oMhJ+lB3AC82ZUHx5QhKlY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796973629;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1796973637;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=e8DXnX6cRgAMJsnu2C3GRlx0ZT7kIKAhrXbiuiP6ORo=;
-	b=bJNOK+apdSY31d+iRQVPq8tbrPYv7R6HVaAxmKOwLMoPtq4kt0QBvYSElnSBiRH3CUG71I
-	p/3vBZRh1skuWkMkGWNl7E2UkGxL5NqDmMj7K9zY5S5sf8hjRKAdYU7bu2HeZxCVJ8UEcV
-	ee1WIKfjcH8Vg2ygVBxdGGJSS/1oKAA=
+	bh=2W2GblK13TRha9QIdbPkr+2a3Nu0R59j19359X1tSDI=;
+	b=jj4ZBvLeLGwmyNZgRm8FH7T4+e01AkTIDPZfy+vOXa6mXPPdlHqG0rDkT+0uhTMTtU21Zx
+	myJIuZMHYnE6NJsO6yETDdPvW2HbYgTWWmLed8Uf72iaiIzptUfTvCLJj30YCTjiW4OqVQ
+	zaoMAUKjq/vjYD1zKFoXrYdoJ+/zvag=
 ARC-Authentication-Results: i=1;
-	imf29.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Fk3fq0+4;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf29.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Q1uRnOiP;
+	spf=pass (imf04.hostedemail.com: domain of patchwork-bot+f2fs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=patchwork-bot+f2fs@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id A557C44819;
-	Fri, 11 Dec 2026 07:20:28 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0731A1F00A10;
-	Fri, 11 Dec 2026 07:20:19 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 0B1F4459A5;
+	Fri, 11 Dec 2026 07:20:37 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E044C1F0093B;
+	Fri, 11 Dec 2026 07:20:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796973628;
-	bh=e8DXnX6cRgAMJsnu2C3GRlx0ZT7kIKAhrXbiuiP6ORo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Fk3fq0+4jr1NrsVhZzL1lFRb41mE0rUPmECE9Mqq3pYWWACRDCBr1FXHlWj9rRls9
-	 XE/sGSeOvxcdCCEzM8MSGxJWatmSOAtsGMjKgEsomzbWjxpbqZsS48Z2OGx5PMhX1H
-	 vIWrx/QoFmIMPgXcOUdAAqtFQOv+KNXG/RrRMB2fI93fNlURMMiHYJkHaP8OLppkoA
-	 XhYVNsWk2xk7lrYjCFYvFllunjm38Emp6EYiiQaAVjfIptIDw22x1HkZhljC5jhr+3
-	 2fXtffm26pJifd9aD7ZwARA6KyyQgqlKz+pIwVXTFQ2Sis0+l0N8P/hYcpH/EQ/O32
-	 DI1m+zrdHYDEQ==
-Message-ID: <sashiko-outbox-262756@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 01/65] nodemask: add node-state iterators
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, "Yury
- Norov" <yury.norov@gmail.com>, "Rasmus Villemoes" <linux@rasmusvillemoes.dk>, "David
- Hildenbrand" <david@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, "Vlastimil
- Babka" <vbabka@kernel.org>, "Mike Rapoport" <rppt@kernel.org>, "Michal
- Hocko" <mhocko@suse.com>, "Andrew Morton" <akpm@linux-foundation.org>, "Oscar
- Salvador" <osalvador@suse.de>, "Johannes Weiner" <hannes@cmpxchg.org>, "Suren
- Baghdasaryan" <surenb@google.com>, "Brendan Jackman" <brendan.jackman@linux.dev>, "Zi
- Yan" <ziy@nvidia.com>, "Harry Yoo" <harry@kernel.org>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah
- Khan" <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Greg
- Kroah-Hartman" <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>, "Danilo
- Krummrich" <dakr@kernel.org>, "Johan Hovold" <johan@kernel.org>, "Joshua
- Hahn" <joshua.hahnjy@gmail.com>, "Rakie Kim" <rakie.kim@sk.com>, "Ying
- Huang" <ying.huang@linux.alibaba.com>, "Matthew Brost" <matthew.brost@intel.com>, "Byungchul
- Park" <byungchul@sk.com>, "Alistair Popple" <apopple@nvidia.com>, "SJ Park" <sj@kernel.org>, "Ingo
- Molnar" <mingo@redhat.com>, "Peter Zijlstra" <peterz@infradead.org>, "Juri
- Lelli" <juri.lelli@redhat.com>, "Vincent Guittot" <vincent.guittot@linaro.org>, "Dietmar
- Eggemann" <dietmar.eggemann@arm.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Ben
- Segall" <bsegall@google.com>, "Mel Gorman" <mgorman@suse.de>, "Valentin
- Schneider" <vschneid@redhat.com>, "K Prateek Nayak" <kprateek.nayak@amd.com>, "Kees
- Cook" <kees@kernel.org>, "Michal Hocko" <mhocko@kernel.org>, "Qi Zheng" <qi.zheng@linux.dev>, "Shakeel
- Butt" <shakeel.butt@linux.dev>, "Kairui Song" <kasong@tencent.com>, "Barry
- Song" <baohua@kernel.org>, "Axel Rasmussen" <axelrasmussen@google.com>, "Yuanchu
- Xie" <yuanchu@google.com>, "Wei Xu" <weixugc@google.com>, "Baoquan He" <baoquan.he@linux.dev>, "Baolin
- Wang" <baolin.wang@linux.alibaba.com>, "David Rientjes" <rientjes@google.com>, "Len
- Brown" <lenb@kernel.org>, "Pavel Machek" <pavel@kernel.org>, "Nico Pache" <nico.pache@linux.dev>, "Ryan
- Roberts" <ryan.roberts@arm.com>, "Dev Jain" <dev.jain@arm.com>, "Lance Yang" <lance.yang@linux.dev>, "Usama
- Arif" <usama.arif@linux.dev>, "Kiryl Shutsemau" <kas@kernel.org>, "Xu Xin" <xu.xin@linux.dev>, "Chengming
- Zhou" <chengming.zhou@linux.dev>, "Lorenzo Stoakes" <ljs@kernel.org>, "Pedro
- Falcato" <pfalcato@suse.de>, "Jann Horn" <jannh@google.com>, "Chris Li" <chrisl@kernel.org>, "Kemeng
- Shi" <shikemeng@huaweicloud.com>, "Nhat Pham" <nphamcs@gmail.com>, "Youngjun
- Park" <youngjun.park@lge.com>, =?utf-8?b?TWF0dGhldyBXaWxjb3ggKE9yYWNs?=
- =?utf-8?b?ZSk=?= <willy@infradead.org>, "Jan Kara" <jack@suse.cz>, "Waiman
- Long" <longman@redhat.com>, "Ridong Chen" <ridong.chen@linux.dev>, "Tejun
- Heo" <tj@kernel.org>, =?utf-8?b?TWljaGFsIEtvdXRuw70=?= <mkoutny@suse.com>, "Dave
- Chinner" <david@fromorbit.com>, "Roman Gushchin" <roman.gushchin@linux.dev>, "Muchun
- Song" <muchun.song@linux.dev>, "Dan Williams" <djbw@kernel.org>, "Vishal
- Verma" <vishal.l.verma@intel.com>, "Dave Jiang" <dave.jiang@intel.com>, "Alison
- Schofield" <alison.schofield@intel.com>, "Shuah Khan" <shuah@kernel.org>
-Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org, damon@lists.linux.dev, nvdimm@lists.linux.dev
-In-Reply-To: <20261211-private-numa-nodes-v7-1-1be29f58c80f@gourry.net>
-References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
- <20261211-private-numa-nodes-v7-1-1be29f58c80f@gourry.net>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796973636;
+	bh=2W2GblK13TRha9QIdbPkr+2a3Nu0R59j19359X1tSDI=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=Q1uRnOiPDc1jswagrKdTgaowTmIsbChBHIYNeaMu1D4/xgs0A2xjLoYSsWppi4VSj
+	 6kE/8UUSVPio/SlqiyiAfiHDuxC16/wyxr4FKeAVt337Pg0fBpKqvUEFk3Fq7gtaZa
+	 xVVHzp/UybYneJlY+aahiXvvW1MjqFJNn6EZs4Z6QHoro5T7NwnMXr4mtwnP3OAHTo
+	 2g4T+/PKNyNQifnNtQNUStI1TSMSr2t/0jZzd5Hbx3oNZn4KI36uBPnS7+o7BKg6hG
+	 FitQWG88QF+RNa2pNBP2fbwKCbCF1M0AcyOIoc5EAZVgi6MZLxQC//csaQIqJ7c+DM
+	 K+H6suD+hNVcw==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3BB8380044D;
+	Fri, 11 Dec 2026 07:20:36 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 07:20:19 +0000
-X-Rspamd-Server: rspam11
+Content-Transfer-Encoding: 8bit
+Subject: Re: [f2fs-dev] [PATCH] f2fs: let memory-failure remove poisoned
+ page-cache folios
+From: patchwork-bot+f2fs@kernel.org
+Message-Id: 
+ <179697363539.4142832.15933189603361923739.git-patchwork-notify@kernel.org>
+Date: Fri, 11 Dec 2026 07:20:35 +0000
+References: <20261202-f2fs-error-remove-folio-v1-1-645aef601439@gmail.com>
+In-Reply-To: <20261202-f2fs-error-remove-folio-v1-1-645aef601439@gmail.com>
+To: Kurt Lin <lylin1023@gmail.com>
+Cc: jaegeuk@kernel.org, chao@kernel.org, linmiaohe@huawei.com,
+ linux-kernel@vger.kernel.org, nao.horiguchi@gmail.com,
+ linux-f2fs-devel@lists.sourceforge.net, linux-mm@kvack.org,
+ akpm@linux-foundation.org
 X-Rspam-User:
-X-Stat-Signature: hugakkkpddp49dw91z19k8s5kizcunx7
+X-Rspamd-Queue-Id: B309A4000A
+X-Rspamd-Server: rspam03
+X-Stat-Signature: jrjfc1371tf7thr85zqighi7fbzwb4jt
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 9C265120011
-X-HE-Tag: 1796973629-207906
-X-HE-Meta: U2FsdGVkX18FHEOW5WQgUV//XK0EIK783Xlb2Z/x2uoJ/aYdnE2SHqpa6YCn1dr3TTohxMdAfx8JlsvD7FlMJO//xgGOVgzG9ew3tfa7FtkMrxnKI2CFZ8MBn+lZNQp1aOhHbSEoCSdrCoZDQaUugj9tS1SH0khhoOuV7HSiyaKhR5fe+Z5kNXdk6sZXkB9WJgKb1Kif/d/ptIoZWg+whT4sSVKYwWyKj8PjpYsG+X3+pDsaJQTX807WmcidweDTqDjBECA1wFUIMmIZLaDPdh5kTRXDb2yhJUmMqFiEryLXSZhDThUVb7sK5j3p4BBmRME0H6IGmSf+3AtrISDG/mztKOU/NBh3gUDtpLHlxFBFXGrtDk/7OSjYVov89tkGQ7WNJCnOFDYHQGz5vLDhmNQdob2Nh/2XiGI09sGXIE7isycaQHTDUcSo5JZeC93+JaLAbbw9z66pj0I0SOhF3dzye3+SAoLAlpvthPXmVGpGIwvhS66/0Io9qQ3JyFORp6xpgGMplAHHQMFEG/g4fWrqpVvv0Mz5EfR+Qvp9ZvJ/yuTA+Y+uUvvmKwEKlgAb7RK0hwDWaGFrEHLoHsTL7MyDXw5fqGpXxju3YfyP3RJ5sXB8MSvRlTeRYq3b0J9iyxm9ofh4kNcbXejx6L9yax1242gL2h3PiM3wFnp7iFf2/A/tm0yqzEyNGZRw2HV4NdUN9j/YsiVUUhvU0uTN3IfCoBlG8884rJrHtlrdwTMUR/5lWLJF7ivnlI7THUjsraRWNvmp2nOpoCsz85FyOZQSHJgsoBzNUk7Y8vBGfMc7MDzonnyp3sdNIdpXgkA/CVKLQRaVYwwoL1tUMsj9XhZJSdOlLJ+tVu+2piVPeJfJe+O+N3mf9pRbFDJqi3h4XuYaGZDsztAU1zw88DTYg5jfXHmQUf+E7HRDr7RJRF/jOfy92w4KGAqe0mMzuWJ2OeCQJRNkjfLEsJp7d/i
- Q4CgrJJq
- qpVbvkC2rJXa44OjJBvHma0jMlnz8NQT3Cdb52idMBwGruB0T352iezwzqxzGTVn8qHZ/KBBmqJRaJHRQ7va6eyGHvk9Kg5XR/MYLyVO/j6B0mvmw6ZCY4Svu5hJ7rHV2cEo7CutA0xQWNc9g/iQxpDjcd1wg/MmrmCecg+oY/hPNxPeuU/iniS0Oxc8u0nWyhT8LzlSl4OjR7999HafHfy5+p+mh11smRtBe3i/iZN80oXCOwJsBzG/INwDVuuBJ6ZxjGEhkgUyQvZFWIKxKiTV8de48ax+OzdNMcqbKS9/jx0iklGKmUBuvP2cmydRn3CfE4Jbd9OrRLTF1UgOlJUGLdJFqRWST3jp+tTSlXsCStuba/PXlr2DaQFleIYYyelqH03purKi37NG3mS+pvUvV6BA5UaYz0dYYS5rTUuExMRSrNMY2a+UBhK9bt3qDEJxoMhOs2hjfzmbZATtD/4F1tdL0ssGmra75G2ciKsoIbO1WARWwVpeWPSHu8DIc5Lk0ScKUtSiid2Dw7YmZwF4qwourwOVkRaH8sfQxN0w47697stg/UDqwcb6QqjoWuzthwa+eIgJidVBMhK1ULsGBafeR+yxlawIbik5lSZ9fcLLeAViKKWhoeLfynKb2bvL4fIrBi353EE3jDmw4DmHen1mFWBIPneqU2spvif9A6j5+JnFCTi9IZ+HmjBHwGjQXhEzpLtLWoGYKmzTblAC2j7IL4atiPXeyA9iKbX/LyZMnKOpzFP50fs4ewL88thuVF9/9XOtV+/o/Bu5MzkdBeGsjIEmmCO7xz8D4x9YghQaNBn3f/kGFdFh9JdAU33f1MX8MVQoWjdLEF9vB+aP+v6+X1Dep/OEpLdH6nfuJvNwlIAZ6m8pOVXzgXFfAXpcVHCOpnyx0Na8E3G2ua2aXyA==
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796973637-388727
+X-HE-Meta: U2FsdGVkX1+wFfTHVSMI0I9tGy1xJbLqEBkdHnc+Qr5iZwa69/1VXgZadZu3fzbAIxQsD7jNaKc/+aJyDYG7HdXxUZCqkEnAuSUZAa2o9Pw7FSamg+Ffrsb8y1mYDjOLR7FPeIGCK7SS6WoOrE4JURTbPEh07IuYsu93hZI7OnYq8EzxLvD7HzUhnj7B5F9ZzY+pNaAE+/f32K19RCMsT8R25B9jO1Lj7+t+8Y1ewoRkMgP/+4iH9mhyt2zMUTVE7IG6IHT90Ns+W4263TWHVuekPqNPvXkDse2xEj/19s9+eZm3v79XnNJjpuEDyFdZ3jp+CTpGCAXrXGK2wwQylml986JR9VQYPPyYjv/gPNWoAtWeo1yb5iujhaEss3XSHnih6Lko1WQ5oq3RV424GDNILLTwBy+yQ0MJEJtMWg2GKQcDWqLfvlpnaq4bqeDYBdXNVSVcZ0CuvsBBbqrut7/7aJ55FvhnAXkl0C0xXTqNXL7Cjd2Hj6ha2Yq2+6tfJ5lCT70bz3EU9ZzCHOkdt2gPLREKyS/mvKi0pMEK4HWCxCHADAlC39B9KXt5XnX/ivLKa2Wz1leFcSSmflK0f1o1oRshrXFeKFeTAZXdRmZ7r8if/QyslT8+PKc//bQrg5SdP3c8016mNIjiCAILaDF1M0bJqhpeM0Mu+geR90pt2GaI7l3fSwx9YBfLzfZCRsucjGWXTw3sneeuQrsOWQNgSqMUBmJsBT3WZIjHscf53Dk3l2lzA24HIkZpAeBzSPLWir8Y/MP0AScHR9dTPLY+OPN9HZ52OumIrA/SVTCAnBOyKr/fhSxRMt99x7G8/k+CIqu3HyebkjR9Vjx4phUwxOUoeskHw0VvHQlTPMTbhjsj7B23k4xLUCqTZu5WyvtVQyDVOX9zU8J72zfLu5FzkD81UrSD9k1yxSpg/Rxb3p7l+QlKKYTKT1QYZgH8LsknuAEBTuob5IMRL5r
+ bbF4enjj
+ GUZPSRSGq28RIFCJ/3MC1T9MSR5tLsFqOw0k9EM2dTfGKcNbmmDRMhUxrKtEkOUkO9Ykwr4AfW6+6JoR59789x6EOjVKi8DW7xGCtNcWiniffAvB7Z7UhPHtr39FWmhM+qum01/1v05C5HnFlXpMFqA0ELdt0K83nFs+gbu4l9WxaK6zspFKwW45GFcpv7PuUqpbCqhDKTd9XUbNW5aJvQfnkRx3nZf+XoH8DdwSo0DTegq8pyF4997o+JpFPlDLfuRflZ4CnmHLEiXBwNRtxGzY4AurquNGbG1cgDqQcuIE/BA1dKGx3Tk/Q7Fl+uKTjq8G8RnIr3aAA6eVFaqbmoAdM0OJ6eVXjfc6zBsmevl+ImuQJjIyOEijepps90muKjFNhTuCT8lrxWqKwTOxV1Q8kQ7/AnzF2884F7qb5qldQPPhiWm1EpDp0v4y9eT1IVskoREm3noMeL5oVx7ciQ4S83mgxyV6imL0RB25yku/yE0oIVXbPWVhNb4TNmmolV1CmbCtCYHGwHzDEedVSEaS5S8f51UK8Cqlf7ty8j6vHAgWq2XWGnPOkRb5RmrCIETzMXnm42bVdLR8SRC0qSrQ0km/vLtSeQa1CE7bmSkDHMtlyB+LIikW5+B4NkBLIJWzRpKgwJy6UayzG39QDIaEk6BamKbCg0IyQ
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -132,86 +101,29 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] nodemask: duplicate first/next helpers and unaddressed API
-  naming feedback
---
+Hello:
 
-commit 26a6cf8bf99d69d92aa1621edb8024c376e6922b
-Author: Gregory Price (Meta) <gourry@gourry.net>
+This patch was applied to jaegeuk/f2fs.git (dev)
+by Jaegeuk Kim <jaegeuk@kernel.org>:
 
-nodemask: add node-state iterators
+On Wed, 02 Dec 2026 01:15:45 +0800 you wrote:
+> f2fs_dblock_aops has no ->error_remove_folio(). memory_failure() then
+> falls back to mapping_evict_folio(), which cannot remove a dirty folio.
+> So when a dirty f2fs page-cache page is hard-poisoned, recovery fails:
+> 
+>   Memory failure: 0x6289: Failed to invalidate
+>   Memory failure: 0x6289: recovery action for dirty LRU page: Failed
+> 
+> [...]
 
-This commit adds first_node_state() and next_node_state() for walking
-arbitrary node states, along with for_each_node_mask_state() to iterate
-the intersection of a nodemask and a node state.
+Here is the summary with links:
+  - [f2fs-dev] f2fs: let memory-failure remove poisoned page-cache folios
+    https://git.kernel.org/jaegeuk/f2fs/c/108bb79359fa
 
-> diff --git a/include/linux/nodemask.h b/include/linux/nodemask.h
-> index 607373bd83ee6..90bdcffa42ea9 100644
-> --- a/include/linux/nodemask.h
-> +++ b/include/linux/nodemask.h
-> @@ -411,6 +411,11 @@ enum node_states {
-> =20
->  extern nodemask_t node_states[NR_NODE_STATES];
-> =20
-> +/* Iterate the nodes in a mask that also belong to the specified state. =
-*/
-> +#define for_each_node_mask_state(node, mask, state)			\
-> +	for_each_and_bit(node, nodes_addr(mask),			\
-> +			 nodes_addr(node_states[state]), MAX_NUMNODES)
-> +
->  #if MAX_NUMNODES > 1
->  static __always_inline int node_state(int node, enum node_states state)
->  {
-> @@ -435,6 +440,12 @@ static __always_inline int num_node_state(enum node_=
-states state)
->  #define for_each_node_state(__node, __state) \
->  	for_each_node_mask((__node), node_states[__state])
-> =20
-> +#define first_node_state(state)	first_node(node_states[state])
-> +static __always_inline unsigned int next_node_state(int nid, enum node_s=
-tates state)
-> +{
-> +	return next_node(nid, node_states[state]);
-> +}
-> +
->  #define first_online_node	first_node(node_states[N_ONLINE])
->  #define first_memory_node	first_node(node_states[N_MEMORY])
->  static __always_inline unsigned int next_online_node(int nid)
-> @@ -481,6 +492,12 @@ static __always_inline int num_node_state(enum node_=
-states state)
->  #define for_each_node_state(node, __state) \
->  	for ( (node) =3D 0; (node) =3D=3D 0; (node) =3D 1)
-> =20
-> +#define first_node_state(state)	0
-> +static __always_inline unsigned int next_node_state(int nid, enum node_s=
-tates state)
-> +{
-> +	return MAX_NUMNODES;
-> +}
-> +
->  #define first_online_node	0
->  #define first_memory_node	0
->  #define next_online_node(nid)	(MAX_NUMNODES)
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
-[Severity: Low]
-As reported by Yury Norov on v1 [1], should first_online_node,
-first_memory_node, next_online_node(), and next_memory_node() delegate to
-first_node_state() and next_node_state() once below the #endif instead of
-duplicating both MAX_NUMNODES branches?
 
-Existing in-tree callers that walk node_states directly, such as
-next_node_with_fallback() and for_each_node_with_fallback() in
-kernel/workqueue.c, also remain unconverted.
-
-In addition, for_each_node_mask_state() still uses its v1 name rather than
-matching the existing nodemask/cpumask naming convention (such as
-for_each_node_mask_and() or for_each_node_state_and()).
-
-[1] https://lore.kernel.org/r/awMK9V6TbU9Xtzn9@yury
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-private-nu=
-ma-nodes-v7-0-1be29f58c80f@gourry.net?part=3D1
 
