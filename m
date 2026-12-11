@@ -1,136 +1,131 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 14B77606A682
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 07:46:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2311A606A32D
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 07:48:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h2lROiJF
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f9Ge6DXh
 Received: by kanga.kvack.org (Postfix)
-	id 2F1176B067C; Fri, 11 Dec 2026 02:46:16 -0500 (EST)
+	id 42EC96B067D; Fri, 11 Dec 2026 02:48:39 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 2C9426B067D; Fri, 11 Dec 2026 02:46:16 -0500 (EST)
+	id 406926B067F; Fri, 11 Dec 2026 02:48:39 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 1B84A6B067E; Fri, 11 Dec 2026 02:46:16 -0500 (EST)
+	id 343586B0680; Fri, 11 Dec 2026 02:48:39 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id B8BE36B067C
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 02:46:15 -0500 (EST)
-Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 5EF671C4381
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 07:46:15 +0000 (UTC)
-X-FDA: 85530919110.18.C5B8F17
-Received: from mail-lf1-f46.google.com (mail-lf1-f46.google.com [209.85.167.46])
-	by imf23.hostedemail.com (Postfix) with ESMTP id 9B808140002
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 07:46:13 +0000 (UTC)
-Authentication-Results: imf23.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=h2lROiJF;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf23.hostedemail.com: domain of mbkchelofficialdev@gmail.com designates 209.85.167.46 as permitted sender) smtp.mailfrom=mbkchelofficialdev@gmail.com
+	by kanga.kvack.org (Postfix) with ESMTP id 196636B067D
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 02:48:39 -0500 (EST)
+Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id AC4DD1C4383
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 07:48:38 +0000 (UTC)
+X-FDA: 85530925116.21.DC020CC
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	by imf20.hostedemail.com (Postfix) with ESMTP id CC48E1C0004
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 07:48:36 +0000 (UTC)
+Authentication-Results: imf20.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=f9Ge6DXh;
+	spf=pass (imf20.hostedemail.com: domain of azpijr@gmail.com designates 209.85.221.41 as permitted sender) smtp.mailfrom=azpijr@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796975173;
-	b=o5z7BNRbWwphgvvzefDttL26UNliGuLEnpa4KszrfJ6aXjYi4OmNC0ZM63oSimMo9Ir0iP
-	ZhC98M/9Qs6gvnyGJyUg3q/zH7dL+FdXqrBJZLg0BBp5M3ZNkLSCgo58YEARshQJVsPuN4
-	vo63ZHr1liJEPU6B2Noc+HBc+xQqMT0=
+	t=1796975316;
+	b=p391des5kjhH9P5rEyHB8RXahQQaB0lr2aHMaVqI92F4Coai1w+nVkqOmFplqxaNdKZ+4R
+	GRCuN7jxVgru8XnMgdSAHyVQDhqF3ZZMYzvn7DZWunssb9TdtykKCJWke7LHUROzFIe0BT
+	rUENT+1F9RIv3uETzeIKTAwX+cSem2o=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796975173;
+	s=arc-20220608; t=1796975316;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=t1H5AW0GyMXVDajymd0EccivNnYnu/kZ6hhFV/hitck=;
-	b=7Og9jS4A2Hik+dcpxkq/ZC48VJ3Ton63Z7je/E1eIH1loeWNVARtQr06fmgfjZEqPImgm/
-	Z8RDkM12I1YAMGnV90kxVSBvOY1O6r3IQuEh3WT4oeZP4suIld8pqB9bvFT7BlbVW90CdH
-	ZgOFw2+Ks0p7t7TsdVPbOz9MR909SjA=
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=8GGy5SmN4wuFFeGKU7VzSNgflJJc8MM0qwy5Eaj0AWQ=;
+	b=kfYltwdUItFHThjiNfsqWpGofEbAm/083U3QD0A94WfBBIuNCon7Xr4YHARl3mYOgQxok1
+	ZnDFeG5HU+imyrI6I0YCg3xqq6GcNZnZAOKMpmmyhtQ1LUgb2j0UGA7DL+ZjHOcp3zX6Ma
+	kWEv098CilbLv0acfW8R16bmKB24lsY=
 ARC-Authentication-Results: i=1;
-	imf23.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=h2lROiJF;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf23.hostedemail.com: domain of mbkchelofficialdev@gmail.com designates 209.85.167.46 as permitted sender) smtp.mailfrom=mbkchelofficialdev@gmail.com
-Received: by mail-lf1-f46.google.com with SMTP id 2adb3069b0e04-5c3a7a72f4fso432245e87.1
-        for <linux-mm@kvack.org>; Thu, 10 Dec 2026 23:46:13 -0800 (PST)
+	imf20.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=f9Ge6DXh;
+	spf=pass (imf20.hostedemail.com: domain of azpijr@gmail.com designates 209.85.221.41 as permitted sender) smtp.mailfrom=azpijr@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4a32576da88so292244f8f.3
+        for <linux-mm@kvack.org>; Thu, 10 Dec 2026 23:48:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796975172; x=1797579972; darn=kvack.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1796975315; x=1797580115; darn=kvack.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=t1H5AW0GyMXVDajymd0EccivNnYnu/kZ6hhFV/hitck=;
-        b=h2lROiJFJHgWP7W24IRMNH1uLJ8Jlx4kN/Yol8VLzooal2yvUwZeEhkIDV88xT6x2C
-         ITDSWbwovMeXUB6lG17Pon2/O4J6x7urozt0Mak3PeKBBruFLDK3Y4W671BKtvP9xOQN
-         WO9R86Gk8PVNwYnpqXXan9prhd/OE04cUrXnAA5D9JZoPLXawSaqAE2XVyt3IfUvXBbc
-         yDO6/DzW/GIzIY/P3VSLPzduNxxR9tiNmdTwZsFglkKd4VX4dxywLJCPGkOCqhN8ceOQ
-         2F+4BZmo98p/0LvpcQhNJf8hpRiDKviIVcsvzxzMIstm8abDIkPASWZhnlFC72BMNpdC
-         XSZw==
+        bh=8GGy5SmN4wuFFeGKU7VzSNgflJJc8MM0qwy5Eaj0AWQ=;
+        b=f9Ge6DXhmLAm+oYiS7F7voGZoZE3XRKoPxf2NG40FvKSdmzJRYjBnYKRomV8rrPVT/
+         l757bzbu8supGz9k5bY+tAwNuHe8qj1zf828kLrT3PrmSHfwNgGoluy/vDwtuo7fBj6/
+         PgKpraGaqQf0xFx4HyBBfrpTRfm0JJhgbfdjKsq2UQI0zGq7T1+EbhI5HjwP5QXAoskp
+         ZHwUa0se4nVLQcNnQ6yXGbshf6iCXGsUKVD2b8nBj8yspslTBiewCeO69m7xxwnux+8U
+         BVZ+XlFRMCVogxOLRJGLQE8NhqD4CtA4rn95Hiw9Uv4fzdvTgllkqifOsvvwkmT0UFxO
+         FGuA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796975172; x=1797579972;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=t1H5AW0GyMXVDajymd0EccivNnYnu/kZ6hhFV/hitck=;
-        b=fE2GAadSSUPbl4IusKWyOYNmekZAtfXs/3BY+VdhoxHE5Tsth6rzsOMxG6LtRvhTBi
-         BXplVYgy9U5ZChXpC06xpTiJ+tzM71nc/Cpjq0epRc/PFPpbloYLR0IzfYb1BnRXGXou
-         Ya3ZpHeNJj97puNIMDurV712IikH8MH2/6hW+Nnm+dzuGxn2rtPOQIDOEAZH4PiG1RGW
-         s8YiaqWtcZflWX1i86zw9LZm1/VD76zubYT8hhNiU8sfr4rhclEN0thXVGXFQZAxbLMN
-         E2SCmQNc7uVhm09fQerOVfww0Maw8AgiYEVBvLTdq50vwtvkSR4eaxjKaO8YjaNkvLvI
-         U8VQ==
-X-Forwarded-Encrypted: i=1; AL+hErFoOPMbw2kb9bzXhWw1jF0tc8iWtwOpD+bI1TqD+eqHbnsu2SzvbFHvRrnN6TjiNvgC9/BglzZm5g==@kvack.org
-X-Gm-Message-State: AB4q+uG34bMspGb+DfxEHKLeYwj0jtHsAHBecyWT0F5jTiG6KFmxroLi
-	8vAb8YNxLmFiJ4GdJGuV4kaBjIeF3UHrOugcwrbSm+El09a/Y077GCuQ
-X-Gm-Gg: AZFdTZfeqjdRgWvnZGGysNzRQcXA+7kMOOi1JaY2sXyJibqdVAILgXqYFvB9tRrpVV4
-	Y+vCkjqeNyL+tvr+/CCPIoSs1HKBdPpra0xkCI3/3byLvX2LFgTd4/mdfvD+L9DNmP7SdmUTBGD
-	QW7FkRWLRAyT7Q+MM8VZFTX9B8SRwwlDFhrH1MfsItWbdGY4oqE0YeBllognW6jTxZICeFNIU7M
-	VddsLUshnv1yaP8ip4C0c+7wJRxETmtSrFXv9zmc0ksUQnXqV4TXVKv+S4JY83oPqfYBmOiArbr
-	WUW+JIS8hZWKfoAr/fh/IPOA5Hw5z9wMXCuIR0Yj8cyce0W7wS3X8XqOtY5cLgs91e5XRMYWL4r
-	vVkZ2PhvfO/31SXeP4JKfZ62KItIjjr9++Bu+l2fKx6cbI8WWI3jlmi2jMBo6mL1+XMdjl4oNlT
-	HFsFwBmT9FNvSD46WnoR6gUwGYp/KhT2rdl3XD2Mm6S+HRnEJjF+XMeh37Y3EH79uzt6Lj5NNL1
-	ZdF7dhRg8X1ZW+EeyXjIOY1cswKDHs8iRi0KZcTsu3Af/5U5dkJDmWIelc25QLTmEs9+K5MrHM+
-	ogXJNIKsznwEu9fFco4hTsPfRg2nPu+yBAiQ
-X-Received: by 2002:a05:6512:3e14:b0:5c3:a00e:fa01 with SMTP id 2adb3069b0e04-5c5055237b5mr334333e87.26.1796975171576;
-        Thu, 10 Dec 2026 23:46:11 -0800 (PST)
-Received: from archlinux ([194.28.181.64])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c5047549cesm399020e87.5.2026.12.10.23.46.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 23:46:10 -0800 (PST)
-From: Ivan Tverdokhleb <mbkchelofficialdev@gmail.com>
-To: Alice Ryhl <aliceryhl@google.com>,
-	Miguel Ojeda <ojeda@kernel.org>
-Cc: "Liam R . Howlett" <liam@infradead.org>,
-	Boqun Feng <boqun@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?= <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
-	=?UTF-8?q?Nicol=C3=A1s=20Antinori?= <nico.antinori.7@gmail.com>,
-	FUJITA Tomonori <tomo@flapping.org>,
-	FUJITA Tomonori <fujita.tomonori@gmail.com>,
-	linux-mm@kvack.org,
-	rust-for-linux@vger.kernel.org,
-	Ivan Tverdokhleb <mbkchelofficialdev@gmail.com>
-Subject: [PATCH v4] rust: mm: warn once on invalid VMA range
-Date: Fri, 11 Dec 2026 09:46:03 +0200
-Message-ID: <20261211074604.15011-1-mbkchelofficialdev@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        d=1e100.net; s=20260707; t=1796975315; x=1797580115;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=8GGy5SmN4wuFFeGKU7VzSNgflJJc8MM0qwy5Eaj0AWQ=;
+        b=FYLzdprpfU610Fu0OVfiGi8DsTuuIKBCRtieNwYaZ/BNyKHxzGFIGtSPh17c6q/GMF
+         JGxLIUGoA/FicPLzyYA2HdPt31KMBB5PejiuHIa6NhmqjCYAiMlkcbYhE+MQrMUg2Tb9
+         6gGxQhoWS15ParbmyGaKqO4u7mbr+O8RPNhLpXCGp+x8+/T0nxdb3JkDB4i8nBznmwxz
+         +G/XbcmqACiIa/6paw7J8E9TbAjIJN4kViytFiQP7W/oibtRTsbTTK+JoRFoF8CSYpAx
+         spsnPDtwTpiFryEdxhJ+w3gJOnCFpBif6dy/ggFoKl0rkRAfw50gA7U+zVI9G2WfFHbc
+         9wdQ==
+X-Gm-Message-State: APuU4Z9pOq9zEHyVPvhBmTftu+iFBIw0vJZIn0rst7afBwdS1n1pV5Ji
+	VwZ8j8dMqX1CC3l1EJhQllOdgh1pRW0e8gmg3DqfGONzuhv7inY2r1wM
+X-Gm-Gg: AZFdTZemDNl5QatcTH0kxiMtO9dzVqNeWkF5ZPI0kzGjxyhwPwpvNAlhzQftTNwN+kP
+	GNm+N3Zd9on6vtBd3oMvYG8OIU1EHU3gmw5fcJHVFgTsblwk9kzQImVTNWA64fMrhpOgM4h+olZ
+	o0MeAPL8WgZKvAsGVpMHCJyifD3BSMWNgA8B8+JPvG1HCV9FY3gmWBsGqXT7VnbJrpxHGZus0e9
+	eILZVS5Cv6IeT0ErUsaHv5aOR/ZmNxMkDpz85uchwxs07h+3zLE5udUdVG/5s9S3DWezDBSboQZ
+	dAHrag7YxGze7AKgyBIms2dooPCM9NJPZrL5FVq1iBmxKsX9rlUhgViGejoTGmCyWNZfEv/hYCN
+	vR75+BoDVpqWD8VT4AR39YXJ44YvpdVpVBCmUV4pwrhD1ZJqWGq8IaOhcDz5t8a3CdQzYOcEaKK
+	Cj+o/Hc7QHdz+R8pAFOexRkGf6ghV5QONMHUfUPGMd4zKsEIpIcO7p7BjC+G/g1iP3ojGMRfgUG
+	kSupVx6ZmJ4m2mVssXLEml26G0+4JsDXY/AC+jbTSDRyDzznbK0B8uWaDtuYItmEaztdOGIitoQ
+	Uf+GVhV4vZG2bWQ+TQlhtKi48DXcPNXEqNRjNm57ZvcGbcaHQQ20cIkjkZUBk4aH7nyLSBpJEDE
+	uqw==
+X-Received: by 2002:a05:600c:3ba0:b0:4bc:696:ee68 with SMTP id 5b1f17b1804b1-4bc279f8cfdmr38071865e9.7.1796975315147;
+        Thu, 10 Dec 2026 23:48:35 -0800 (PST)
+Received: from [192.168.1.22] ([83.231.69.9])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7836f4sm29089795e9.8.2026.12.10.23.48.34
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 23:48:34 -0800 (PST)
+Message-ID: <688ed3f1-f752-4f08-94cd-44d65927ef2d@gmail.com>
+Date: Fri, 11 Dec 2026 08:48:33 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] memblock: keep KHO preserved memory out of free range
+ walks
+To: Chris Down <chris@chrisdown.name>, Mike Rapoport <rppt@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+ "David Hildenbrand (Arm)" <david@kernel.org>,
+ Suseendran Bhaskaran <suseendranb@google.com>,
+ Pratyush Yadav <pratyush@kernel.org>, Pasha Tatashin <tatashin@kernel.org>,
+ Mukesh Pilaniya <mpilaniy@redhat.com>, kexec@lists.infradead.org,
+ kernel-team@meta.com
+References: <21a9ce57421b8b8ed1989300da1bfce6cdecd994.1796965745.git.chris@chrisdown.name>
+Content-Language: en-US
+From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+In-Reply-To: <21a9ce57421b8b8ed1989300da1bfce6cdecd994.1796965745.git.chris@chrisdown.name>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam02
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: w6fsb9yhtn5kbtd8juz3zgrkm5tg96p5
 X-Rspam-User:
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-9.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Stat-Signature: qcf7mc9uki3a7bfou6mqabpuerfqp1mk
-X-Rspamd-Queue-Id: 9B808140002
-X-HE-Tag: 1796975173-941852
-X-HE-Meta: U2FsdGVkX1/v0QTgS7RYLTbGjKIBbHN63eWQH6ZFRv7rhNEKcsBy1gheoumTSwa3lXJ+K0ESkf+tE1H7V5c0AlxLyiUTm282Ssfdjgq/4t9m/OX+FOSYho6dsdZ7qHo7lY0z3IBLK8tmfLFS5CrI698DHqfLjqO05ONO/qKAmlKD81V71l4bs7KNRrUe95B8bdGeDv3E5KpjGYtGx28og19gvU2/O8HUyeaFbl5EDRMC2ap1c5nWUYzmPNnbctRqsYmFfNKcuxLXxyc3g0Ol3IXSkzgXjS0JTaRPa90kluSlBKpGdjIZFQ4A8zP/9PNjb21jiCg/L96mfXgAX0eSIiadz3uQ4jAG1leJJjBwdyhLhFWBo/T2r4vg2T8HIqlT0WuSoe54v8nrhWf0968Aipsd2y2NLb9LIKmdii3hz8OQTNo5GwKksUJBRKI9mmH09IHHZ1bKDJbXMQEBQFSM5U9awfxq6DIz0Svecp9PR6gMALQAZU9Q0S6c+lYO6oYUAB5Pie6n4qfC0fh3jI4j3p7B88r95c9o0WesfAMFXhavKwEC5EdmAw7MDzRphHrqS9Eq3NhOfWggyi/usuhZEDzaC87ZpsCNoxN/lmRi6QJLsYfPy+vYKMJRHzviZf/pk49XErt9eydc23xXR6eV6O9Hke79d8BD6b1PU3s7Nxs95Uky+lU63gjpGIbEcOaCoVcaN0rBbrADmyGh0t2Ky6fer2+SMsFulyKLDQil7/R2OZf0Ly9GF3I+hfEjZhHODg2uluSFMjCdK7ZMdszPWOT+6gCIj6/ejBmq60nlRkNpGcfI+7fEAlD++19zxg4IWSLtHvvAKkBJeAKqEjfRK+q/WkypNIO+PEBYtoCxEOzYMNshvCUbDVFZ+5MXDVfBahlCuOlldX/ZoUmcmPOk/9jk/oOGACiVkWw6JTb4lffdwnWxt9vGFB3d5XdDS4N43/mAbjyZSTgGTVcPhB6
- Hw8sukkw
- 44UhNvxYXUF9R8gQCpWnBRaRsqdkbjWtypGewOwoZ6VpdamTufBoZ4BWcMOe46kGmtXiUgnJD7S+V2aW+TgF8p3PboyFTTXXYRKd7qL4aqMhgjk9v/3KjFa1rZxaQgemCoHY1XydIR+BI3tRBB8Yqgu3zrN7AGa8kAz8cvzDUhmWLh2jO58Vxdb+k627Rx323ROcblXIEvglcUZ9Y2jWRNFrnc3BaG2KNaeiyy9KztK8UoraTZuydzfI6EBKzLYvm+FmRLCQWgktx4/GmmqEweVeR3/dOqKJd2loebEdveeec6kphH/R0mdniIn8P+X+divW00gedj1eI4IbHmSl/bYa23x9m3EMSSS7nWFctW/P0tfxXTpJdETONlGMAfU6CSQxvArtK9AH/IgabJCWhqsM5x4pcaZ6BV5t0P4BVCxvO1qscX32LSyU+KYrGFFqdF9CWqve0qL6Dz6vqmu7DLHDnt42l7HSMzu8NkI2eui553xRD/YuJk2YjNmocJ60PjZvUJhk6nm2GZMhY12cT051tW6xeS3wzqEjr1sedLBaD8g128DX1edXxyX4noi6cR8eBUimr4HabPxB5OJap8BLeLWIF4jo4KgEP4mXI/oyFKodf/BgtjFyY7qa6MUSJsnNqNyDIS3smz78r8iCLfI9e4rnU9dl1I9cwfsD1YEpiUSS8sdMdKki6YQU8ghHUGn/GymmKbpfYoDaLhi0cdEzQ8VcYgE+8CVxpwHCQUhhuHpPkiCW10gJ7J1LP8/z/rmDrbo2hNfUVXsjrj3j4lzhvdECQ8iYM/uYX/defOuwd+gBprTtK7bLNy7zmMmlqzSUzOFmo6XUCMSImKsAMJUrlaoqLnYwHB3fl
+X-Rspamd-Queue-Id: CC48E1C0004
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1796975316-407634
+X-HE-Meta: U2FsdGVkX18TW97C7/LOaBV9x7dfjuBK1wtit+5vjmmO7hMy30EXA3+uspZEBSBWJPJvUL2BTw8/1zhxauhki2BA9yVhV7KI5Hme1H4PrHlVli9ALnCGwV67a0/NmZ3mz488KtvrcTzEh//aU7QsUsXjwQBLAVNBs17uRWhuBZ/MQe4gW/MCYxZ8raxv8fM9OQ15tHzixzONtRiDT0UQRbSTQRbM4NUPV5X5GaB5HmwJbvtCbBX6n+w5Ryv/bQ1U65nqs4Qi+NCmE4x2t7FXGkS6UvxOJFYTt1DKbCuazXQN1AffhlJ5mezEW6NK/lKqVs4dV+bHiCbEWc6M+zF7K7dfqdUROiPlEfj9/7rcDq+STlT6C9V3iVkDtpwpgO7BpPhaEtN5gCj15/riiWkUzTdrqthx1hFWP93s+l/zj8VrM95yn3Yi8bBQO8qs+ZjJh+YGrKEi1UtBbwMIxRVRi1bo5K39gV3CnA1BCC38Xuz6gu4ytQuLx8r2xDTjWadRr9U8m2X63nZuNcTetVRBNBWx393iEruCrwO4Otoha1HPtITeqV50vhgL90+9DHUdgL5g1z4qVTSyaLufH2ZVYreDjLFLHMEnsiZ0YJVhaUrIPc1rQawQ7mu8wsRla8cYv5nzRSjQwjNVbpVQjptCYo6zKVS6GJI1Oe9qjy1eyTSHXwuBlDxW/0CJutY5VRrie0UiF+4ZXXPgjE2OkTiC7/kyEqL7I1Sxu1JpbP9kYgvfBpBU3eWzL6doXOCCAjXY7PRsNwszsUeum2l0Jjg1gzPnCqaNaS9LoMafL3dK30Xs5rAYuAEu+NPo4JBOd8glgzCkWBZLE0E3DWA+/yre6nFvIodUpiDyhf9SH8NggOPETTDEDDhGvbn2QQYVB/FGhUy/KlCakfHEdD+LS9hYWuouvbZUurJoMVOFHPZXkkH1naWvGzFL/M4oax1v23axpfyCMgTcq1zvip2mLiZ
+ jjEf8Y1c
+ HpDdWBOQhJnRNSAGzCqTXCZP3w/sn0pH1RniNRe/Uux5ZJ/oqZngraQjLZzarOtWY5+zOvf/W34n0+CbC/OPJMtE4uZkd+QoOYe4r0Q8wlNXu/CgwOkggx1wK5vuxexBifMXpVdMkI+hIRLrp74yRPtZ7KdohFJd5xhPNgenv1L86rC8O+60XuFAmZQ3wG0djRyIUH0x1MVvipTHMpmBaJsJg1AmOZ4dk+ohpQgnjNK2KlwLlJzepwYqN/QJc4vwqdyZ8Fs2vbepUmHm+NvEpgIUr/EHaZ12DgPKHb7s7kiAL2M2VHDOJb76ScMfOGcsVcQOusZvgdBkxPrSYGuv3lA1lE6hraSjCtlm2V62onylFnjxB8iJ/vkEt3JJmZl+CRkJs7YxmU4V7am5Al0VQXt1qqdXwxC/C4YC8KjVBafiIRoCqYUogg3cjn9vMl3DAtyA0S2YrO04tccbFmHnxXEihtGFideCXCLQtxFMgPcEj1NnzKLstbNhsGk0gGdmoalsJcIlHUl/POUkBZmysrfKz9RI02UvmrfQFxcHGvPlqch2UMrnJVcuNs9EpnK6NOACsl9Xct88XfqxjodJcCmk8slJ1FjgFBMxi0v9DNDNJH4UkeH4ssKIgu1xXzE+nZAg/ni7oQRmM7zp34G+MiE262xCBSISulTKo/I29hA9F4FUSQl6RZzsCMoW1rc0fwIZSFglntuD3ykQtcWzKgKg/Ae0LV8GQg6dl
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -139,43 +134,47 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Use `warn_on_once!()` in `VmaRef::zap_vma_range()`
-to report invalid ranges.
+On 12/11/26 6:18 AM, Chris Down wrote:
+> After a KHO kexec, the memory that the previous kernel preserved isn't
+> reserved in memblock until kho_memory_init(). Until then memblock only
+> allocates MEMBLOCK_KHO_NOPRSRV memory. for_each_free_mem_range() and co
+> are not constrained to that however, so code walking free memory also
+> gets this listed.
+> 
+> This happens for example in cma_declare_contiguous_multi(), which
+> Suseendran found [0]. When the hugetlb_cma area doesn't fit in one
+> range, the fallback can build it on top of preserved memory, and the
+> pages are then handed out as HugeTLB or movable pages. For example with
+> a 2G reservation and test_kho's test ranges:
+> 
+>     hugetlb_cma: reserve 2048 MiB, up to 2048 MiB per node
+>     cma: Reserved 2048 MiB in 2 ranges
+>     hugetlb_cma: reserved 2048 MiB on node 0
+>     [...]
+>     WARNING: kernel/liveupdate/kexec_handover.c:529 at kho_restore_page+0x137/0x150, CPU#0: swapper/0/1
+>     test_kho: KHO restore failed
+> 
+> early_memtest() is another such case, and with memtest= it writes its
+> patterns over the preserved memory before any of it has been restored.
+> 
+> Let's try to fix this more systemically than previous patches by having
+> both iterators only walk what memblock considers allocatable.
+> 
+> Note that calc_nr_kernel_pages() is an exception since it needs the
+> whole list of ranges, otherwise the hash tables will come out too small.
+> 
+> With this applied the reservation above correctly fails (because the
+> fallback no longer finds 2G free), and test_kho restores its data.
+> 
+> Link: https://lore.kernel.org/r/20261202001946.1226273-2-suseendranb@google.com [0]
+> Fixes: d59f43b57480 ("memblock: add support for scratch memory")
+> Signed-off-by: Chris Down <chris@chrisdown.name>
 
-Signed-off-by: Ivan Tverdokhleb <mbkchelofficialdev@gmail.com>
----
-Changes in v2:
-- Drop the `warn_once!()` macro and its KUnit test.
-- Use `debug_assert!()` and `pr_warn_once!()` in `Vma::zap_vma_range()` as suggested by Miguel.
+LGTM:
 
-Changes in v3:
-- Add `#[cfg(CONFIG_DEBUG_VM)]` in 'pr_warn_once!()' as suggested by Nicolás.
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 
-Changes in v4: 
-- Replaced `pr_warn_once!()` and `debug_assert!()` with `warn_on_once!()`
-- Fixed the commit message to use VmaRef instead of Vma (as requested by Alice).
-
-This patch depends on Fujita Tomonori's series "rust: bug: support WARN_ON_ONCE()", now in linux-next
-Link: https://lore.kernel.org/all/20261208221032.3473486-1-tomo@flapping.org/
-
- rust/kernel/mm/virt.rs | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
-
-diff --git a/rust/kernel/mm/virt.rs b/rust/kernel/mm/virt.rs
-index 63eb730b0b05..0646ff1bb1f6 100644
---- a/rust/kernel/mm/virt.rs
-+++ b/rust/kernel/mm/virt.rs
-@@ -115,8 +115,7 @@ pub fn end(&self) -> usize {
-     #[inline]
-     pub fn zap_vma_range(&self, address: usize, size: usize) {
-         let (end, did_overflow) = address.overflowing_add(size);
--        if did_overflow || address < self.start() || self.end() < end {
--            // TODO: call WARN_ONCE once Rust version of it is added
-+        if crate::warn_on_once!(did_overflow || address < self.start() || self.end() < end) {
-             return;
-         }
- 
 -- 
-2.56.1
-
+cheers,
+jose a. p-a
 
