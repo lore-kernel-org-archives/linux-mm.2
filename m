@@ -1,93 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8D1C2606A31A
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 17:58:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8E5A0606A31A
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 17:59:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aR7/rytF
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aWJNe7fk
 Received: by kanga.kvack.org (Postfix)
-	id 786446B05B6; Fri, 11 Dec 2026 12:58:52 -0500 (EST)
+	id 22DEA6B05B7; Fri, 11 Dec 2026 12:58:53 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7365F6B05B7; Fri, 11 Dec 2026 12:58:52 -0500 (EST)
+	id 206786B05B8; Fri, 11 Dec 2026 12:58:53 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 6730A6B05B8; Fri, 11 Dec 2026 12:58:52 -0500 (EST)
+	id 0CEF66B05B9; Fri, 11 Dec 2026 12:58:53 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 3279E6B05B6
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id C9D396B05B7
 	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 12:58:52 -0500 (EST)
-Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 8D94F120596
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 02E2680B31
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 17:58:51 +0000 (UTC)
+X-FDA: 85532462904.07.600A29C
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf03.hostedemail.com (Postfix) with ESMTP id 52E8420005
 	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 17:58:50 +0000 (UTC)
-X-FDA: 85532462820.25.E71CC2F
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf14.hostedemail.com (Postfix) with ESMTP id CEFC0100015
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 17:58:48 +0000 (UTC)
-Authentication-Results: imf14.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="aR7/rytF";
-	spf=pass (imf14.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+Authentication-Results: imf03.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=aWJNe7fk;
+	spf=pass (imf03.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797011929;
-	b=f78b5+NtdAjKC6GZ3gNqh1LfDtbRsI6qDo87/9ESKqM0coYw4QFni/vQDwoCI6HWeMuCMd
-	wfdokm+g6oGC92ZXonA8lz+ftjJtRkaF1wpPxdELw557Cn32m0DrwgRYapprJIOsRFNh9f
-	Pr5wUQHXbEBCqIy9tC7U8a81DWpIWgk=
+	t=1797011930;
+	b=NZQ77PiqpywZ612Ll9w8oBH9vSrHjPXdl+RxGzeiZaeDH8+8E5+OqYCr5TP/X4od3DqRtl
+	qF/MlNwQgaCYPLVjqvrLE5v9KpIXnpRwt6ZnSnmMtY/SD5pUg5FqxWv4aaKSJMRRRijUh0
+	bJD2jtGyM/UhRGR9GnzI9TVp0gHgUxQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797011929;
+	s=arc-20220608; t=1797011930;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Ts4Bn0GzBvQIJGVR+YFooJmizxBL3gIRGVKUVD86ig4=;
-	b=qIsJ5x0k5GdO3j85YMuA55t3+dmRLP9urmL6UeXq0NSMZCEVnO/z63If45NtcqNwLMm/HT
-	mykogdFbjM2858SsgSC+xx3lyJ0qjB9fbPjCb/7QVPW2SbvYcp/FNr0Zj5UnJETQtBoId6
-	WTXEMMok3kX8QfvoVuLQPlzgkFZu8MU=
+	bh=x3hmLGJB7gjbVgraxxVyjWOaP/MEzYhY5I9xTuN3fYM=;
+	b=qjv6qK+qFJsjPHA3/wet9GbuwVGJ9LAr5C4ZIMqRmCWI0Tx1NX69J6n/FULvqGdTArjbNB
+	Rj4KHhVmveQ9IZMlQnd5n3sjCtSFNxYaIlvZJVfREq11+3nQjQa+CBrlfLFavVbVDziFga
+	wrDix0rBtjseSQgNH7TlwMVm6Qsw2Z4=
 ARC-Authentication-Results: i=1;
-	imf14.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="aR7/rytF";
-	spf=pass (imf14.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	imf03.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=aWJNe7fk;
+	spf=pass (imf03.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 3427942D5F;
+	by tor.source.kernel.org (Postfix) with ESMTP id D1C0E6127D;
+	Fri, 11 Dec 2026 17:58:49 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E5D71F01562;
 	Fri, 11 Dec 2026 17:58:48 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FA3D1F01562;
-	Fri, 11 Dec 2026 17:58:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797011928;
-	bh=Ts4Bn0GzBvQIJGVR+YFooJmizxBL3gIRGVKUVD86ig4=;
+	s=k20260515; t=1797011929;
+	bh=x3hmLGJB7gjbVgraxxVyjWOaP/MEzYhY5I9xTuN3fYM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=aR7/rytFv6jEzM449Mypf2USCcL4pQP2FEB4qgLgDFW0ZgnbNdITmCobW1x6nm3vM
-	 R9U96TUWgGbSwXbT1HEJjc0XpBVv78ZMANIrQOThKbxKAd8daFztHC+30Z+r8mojAU
-	 YU2WhHbiD0+3pBKNbzWCYz7aWtLqNyQ2tzyfiho2ySCpu63LJt/M/x9WsniXjykZES
-	 WdvJ5xlhmNhMU7XTlUpFydOR4nMpp6hhyCqEQBir2yp8T1vEMzFaRDjtGKHr9eL6cb
-	 F7lFtth6MtwrGAXACa4lhrk37C5SV4ZEOdFg366iZnr3qFkPKZdON57ERNHawCTri9
-	 v7ChECUjU3B5w==
-Message-ID: <sashiko-outbox-264197@kernel.org>
+	b=aWJNe7fkwZTiFZSny+WIoOjzokF8VAVycS6tMRehEu+yatY/rFhnJJRaXNYerC4TD
+	 iNyKwKyUkF73nkJasrhab3wek+QYE1TFHj4GzTNGBRaW9/EYUjK4Xa23iebBTEoXqq
+	 05HfCMUzZW+PWP+N+YsESELS12eKZLuZ3jj3ujCgj7SmWcuF25npwc6SQS4tXonfsK
+	 SQ1zZbSYkzA72FVXfcGuY1yGtfz9+egVVl83d9be8TgrrNk1XZko5eg1QOcueZbAhy
+	 8gLMWsrONMKZrEt8bJwmcXwS1vLyaTuqEC745sVJDoIHCJT0o3gpx48/wcrbV/zxQa
+	 gAErZBpsFtZnA==
+Message-ID: <sashiko-outbox-264198@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 8/9] arm64: Introduce zap_direct_map() and
- restore_direct_map()
+Subject: Re: [PATCH v4 9/9] optee: Unmap dynamic protected memory from
+ direct map
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Vincent Donnefort" <vdonnefort@google.com>, catalin.marinas@arm.com, will@kernel.org, rppt@kernel.org, akpm@linux-foundation.org, m.szyprowski@samsung.com, jenswi@kernel.org, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org
 Cc: mark.rutland@arm.com, robin.murphy@arm.com, ryan.roberts@arm.com, sumit.garg@kernel.org, sudeep.holla@kernel.org, ardb@kernel.org, thierry.reding@kernel.org, david@kernel.org, danielmentz@google.com, linux-mm@kvack.org, op-tee@lists.trustedfirmware.org, devicetree@vger.kernel.org
-In-Reply-To: <20261210175209.224169-9-vdonnefort@google.com>
+In-Reply-To: <20261210175209.224169-10-vdonnefort@google.com>
 References: <20261210175209.224169-1-vdonnefort@google.com>
- <20261210175209.224169-9-vdonnefort@google.com>
+ <20261210175209.224169-10-vdonnefort@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 17:58:46 +0000
+Date: Fri, 11 Dec 2026 17:58:48 +0000
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: CEFC0100015
-X-Stat-Signature: 9pmjfrjucpp1sbj15s3fmaac1au851si
+X-Rspamd-Queue-Id: 52E8420005
+X-Rspamd-Server: rspam03
+X-Stat-Signature: asi44rmjk58m161kukz1ypwz7kd5g9gz
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797011928-604980
-X-HE-Meta: U2FsdGVkX18jZ8Y48p11kvQ3yzkPXMHlzQAGUbJLpnANRVJpADLOCXRnrFEB+OgHEaeBp6AD37UEu1XLkSxFSb0vLW4ooF9YtV6Kyv3RxOA/kNiDv/J90Ux6yZ8v1fVi5OaOAZ0KtIeR4G7tM7khVYsmT4YMjefpGkgQuP0oEaCOMWv+QBvbm+a9Hd5crI8OBZIHaEsAIwvDbhk+gKVDIMWXq/VAOPF1zdGpsSa/JyJKSArrans9a7wyCgYGfBegIi0odt3+bolpDMKQfFwJcwzwfyC9VMpokqNmCoEO5w6UO7uamRAfiDJZVDStG88MiuMCwvjG9nJ8aRWdKlpKurPWXY+rMttPA9Rk5Txe7TV8vRMSzfbbZ4pIW+Mkq+egvkXwdIdCIeuET9+MeiGFr/araeHXw5lc3eUznhS8nm5bQlwDgnUR1/G9rE6ASfaZhyFlJ2UfFjKAOK2UfVt6am2EHgttxSqNNYFMF8m1rdJuClHDEpirUz0UY4c1/hzMZGDe52G+OcppzcwP1J7vIx97a/KMvqPH12tSNnehrxd6UzXupM2DgMpZNY/2ZBi/8FNi0HJ/VAxUItgVs9zA833BwViWVkxklpxdcMqmv97FRxt7S4NUivOSwjgXAZxhmNRLZegd1UuSPmsPYi4CoS7fjjN4maJFXyL+cH10QKARY+ZvDtKs3UlbSlh2Qq1p2CIPKTm6jZcpD4hZwjV3uzF9TMTJxHBoWfXSBWF6Q4+A0NjN9jZpKVmOaitHHqL78uv4yUhaaKlf/LzBuLJsrxC0Z/eAmoanZhwQcrevHo4gRqTyJepRB5RORE4OPahP2mlgzMJ/pKQR79Q2fr/DfELr2OKradSY/ye4ElP93AlSIhuQoertdQUnFliN/FmoKOlrzgNqY+c8rr7f9Ra3B/9DqggNjBitMmQHNpw+fCqpiUKj8FpDJPlkaiYUA5fHYwXinjXs5UZo/PRwgV7
- sFakvI5i
- 3/8wC8aFaVG9QJV5IyZTRVn1jf700O3/Bb7ejJHO+c5PVZw4bee06f57bviL6U6xHLfxuMggPGkQDb8YTHD8JXbzNWfwp6c6cpTGdG88Px7PcfFzVTtvwjxWnJncGAeJLcq9HagYbs7fLqGv28KG9pzhelBd8W6LRVLm1jiqT26LELOrY1yqdHJelpIji09xMZWpEzzO6BV+KKHzN0rHps937+l8euRra3MkY/IObqlPxzcGpgkoOrwLQEoEkcHa4mvXPoDUb9pV4oxjHtZ7UhwXqyJPlROSCkRURpwOVcoyZ/9m6OCTVJ6iP0anR6Amlma2mAmIfNi+dYO1ADMnPo5PkY1c5gLnUm2x/PmU6uFiAt3slhIp6PfXeMwgq2H7uGDkQknXR7NurOiNTWfca5LCDtLrZU+mBNwGZfh4XlmStDN4XDKfEHibpm8q2mZekeqRgeS1kRhNngu+ovq/zSKKUY/ebs2iHia5UbEXrSEiBXfdDqsK0SxZCrTdF57cQ3SDjmAge/qEq0mQNx6yFErJOxhI3DsB5ug1rYpUFDU9SovANXDS1p8/whv/0pBXHqiGWLJI/dzvZLpjw6HLa7CjJ/XhxFBsAagvLyWDgYA5cauMeIZi+ivpx3jBus7UHmgS5eb6XG3ArJ10292CEHIX0hshx923dT4IOBoQN3FZqtKTNyu0IYM1BP0Kt0/l8zNjIqGeKlwcXOxHNDxfZ43LpP1XLcIImZ+9sULXWqZi7vt6OVmekB5MGONa5xzc5Et0sD5KU9ACZKiNslYSDaqFB5wjb4TOrtwHqiamYrdt6k9GuH4gPjiai9Lkf3tCnZiTEexW1Z/q+Uuf6trY+cAldcUswBX7XDGOXQx1mV9bQF93HQNWsZOhK+4ab93NV7+YK41q1fEbIgxPfvUKOWBo713ZBONVsz4TO3coLMGaN/nDBO/ZyxLb0C0xaRMuqdwgbTc3HfAZ76to=
+X-HE-Tag: 1797011930-649640
+X-HE-Meta: U2FsdGVkX18212FpXByg7WUpx5k0NX7UeniUxSpVjjt4AK7bBDi1xTMuw4ToY0frvt6ZxUZdAC7BnepgY2SwhpP2LClb+YP3a3jrfWIwsPwoC8BSQHBSWpqTQISyRzO8CE3MwhODptA8ZEjOJHxnTkpFyXHWwFHmOrFO3+sQcYYewARgdau826o8GT9zrK+Za+e/KWtSeoDzZ0VWEoNCQIFHOOvbCkC8VQ0rxZ07Y/KOfAoGc4kViRJdx9ku6kX1NKFLvpITlPWiRqZgStN5wzYorALGameF8YOqD+jzWyH6dvL4euTkJIHw9lXb4cmttTe1HBvCoXkS5Cai1ztlFv84NC06enpFJ4KQobuU6+migVK3LSfrTSF45JHKbynRY5D8g5IHgM8Ul78k2AFdOrS4aScKQXStP2SqxYAVAPHPlnyCpYQ56CRVmRQF26lMUOD5jcnyp6aejzwNZvrC0A1n3V0gnArSNT4Je9IGaAr7Tv9ccgNsOqiD8DsRL3w88wlM3G9bJoZMkKy2D61CsIcVp/+yL5gIJdFByfcd98LV+irb93d8eA4LLLqtFaWHbDktc7vMeL91jjy/w9uf8SnWZ+BMszmjXUtKHiOxNyNa8PiYJWvFLwUfLT0lmzyc5hrBoJePvISed6pTkPL1hHWDKL8wKZkUELy14rksTpXAa3eCztQtSh5EzACZI5hsLIm1iJlkMtjVSvbpIzuH6u4s0FPF09iBwR7trK1EUF9eNmK8cdDWYYx4pU5adq/0DgvYJC1HANrzsteayEnXQyaI4IZ6oc5O4/W1pG/rDNZ7L2M2L/75sZPffh+lXs9DqErfO9P3f7hNYkNpQyWuHqvPjOBBmYT0mXnVeHdhgZeC96pt3qqv5Mf0fkz0yrYXD78Q0+uajdk6AXQa0zTBRNKGqn765efY1fYiIY0oIU+lZX/uHhjFE4iVQ8ghX7d0OAIY+h21mOE/+y3/cc6
+ 2qC4Wrzx
+ dlrJEl7uvlmJxuvlgVVFZzsWxPdyCof2/oizNxYd8SsUHG+EWR01J2lj07mYC/JHs12ngAfWf82HZvB8lA9R0HuJpKWYGH5TO8eBZj0wDAPwwL46to4aRdZXX/D1oSilqaNOG9oEBh+ZGQUtomninz07jmqqEUwEhgd5/a2xgN1voLdlWXvr0sERfp3vEW/Fw6WnA5lAPNJ3KzTbxLzphDJ4WskXg3omPFjMJXIkegoWqLLNul7DdwNaItbGLBI+HafsH89/eMPnQ2LRNyJE+t7hJM6yVIWxsjhn3rUUwkVdL7OdTDmJfCExciUJPkLacGwJXisR+vZAs0FCXb09g1EGDGjbOx0N89WyULoC/26TsKlbmlRJcJNAn4SwzonMjkHBz7jprcI/JXTYc6XPK7M8lr/Q/kyg9dlJCEAewgdo9/SvFYNwOXTAMTH8Ve2Jf8QoOumHAVJm+LE2vptEh+xjwYfnfE4m5FlGHGgb+RJ+kDkfVq8/vfaEcozJRYs2NagckLOBeStU01lHkLi3xt4f41qV0QEsDenyZHvV6s7C1b6zLSxr+09+9lssmQfdMOj4KKtUaH3bAONVSclXcMWLb0A6g3vMBtYktzqDJqzDfUBGzjFAUtHDBYF9KhrTlEbWkqtaYywSfnpePdbGUZV8Gq5ff9zUDPpxRXJfpNZ1dzc99GVgZc3EJ4bkrYPzKbxsjb/CxwULTFE6Pj62iBxWC2dN1ky7ZI5/C+TlSngRlcjTuF/Jn8X7xhYE7cRqwFzfhYKIdpob6Da3CFFvKTi73oK1kK5TQW0WZL2h6UN2TjVmSNnWNzn7D9ZKm+8+r6SrJPg+XzdFH5RCYuVOAWY9s9SU+oWQfvgjT4QsgZiLzaMBFZi9CKrJeC5tpsi2KrF/D
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -98,131 +98,146 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] arm64: mm: restore_direct_map() can take non-IRQ-safe
-  swapper_pgdir_lock
-- [Low] arm64: mm: MTE tag cache maintenance in
-  zap_direct_map()/restore_direct_map()
-- [Low] arm64: verify stage-1 unmap in zap_direct_map() suffices under
-  pKVM stage-2
+- [High] optee: tee_shm_put() frees direct-map-zapped pages on
+  reclaim_protmem() error
+- [Medium] optee: init_dyn_protmem() restores direct map after failed
+  FFA reclaim
+- [Medium] optee: missing teedev->dev CMA area breaks lendable-dma-pool
+  with -EFAULT
 --
 
-commit ec3aff510daa132b08a898b6a41ac0a8474b162f
+commit 26c476b0775633989564656ac98d1579986148dc
 Author: Vincent Donnefort <vdonnefort@google.com>
 
-arm64: Introduce zap_direct_map() and restore_direct_map()
+optee: Unmap dynamic protected memory from direct map
 
-This commit adds zap_direct_map() and restore_direct_map() on arm64 to
-unmap and remap kernel direct map ranges for memory lent to secure
-world, along with cache and TLB maintenance and hibernation protection.
+This patch unmaps dynamically allocated OP-TEE protected memory from the
+kernel direct map before lending it to secure world and restores the
+mapping upon reclaim.
 
-> diff --git a/arch/arm64/mm/pageattr.c b/arch/arm64/mm/pageattr.c
-> index 07d3dd9324599..697e77cbb2bf9 100644
-> --- a/arch/arm64/mm/pageattr.c
-> +++ b/arch/arm64/mm/pageattr.c
-
-[ ... ]
-
-> +	/* Flush any lazy vmap TLB aliases left from a previous use */
-> +	vm_unmap_aliases();
-> +
-> +	dcache_clean_inval_poc(start, end);
-
-[Severity: Low]
-On systems with FEAT_MTE enabled, do dc civac (via dcache_clean_inval_poc())
-and dc ivac (via dcache_inval_poc() in restore_direct_map()) also clean and
-invalidate cached MTE allocation tags to the Point of Coherency, or do they
-only operate on data cache lines?
-
-This rests on an architecture detail that could not be confirmed from the
-kernel source.  Because map_mem() maps linear-map memory with
-pgprot_tagged(PAGE_KERNEL) when MTE is enabled, if dc civac and dc ivac only
-maintain data lines, zap_direct_map() would leave dirty allocation tags in
-non-secure caches that could be written back while secure world owns the
-memory, and restore_direct_map() would leave stale cached tags on reclaim.
-
-> +
-> +	if (in_ptemap)
-> +		ret =3D __set_direct_map_invalid_noflush(page, nr);
-> +	else
-> +		ret =3D set_direct_map_invalid_noflush(page, nr);
-> +
-> +	if (ret) {
-> +		atomic_dec(&direct_map_zapped);
-> +		return ret;
-> +	}
-> +
-> +	flush_tlb_kernel_range(start, end);
-
-[Severity: Low]
-As reported by Sumit Garg on v3 [1], when an arm64 host runs under
-two-stage translation with host stage-2 enabled (such as pKVM), can a CPU
-still speculatively access or cache-fill physical addresses whose EL1
-stage-1 direct-map PTEs have been invalidated and flushed with vaale1is,
-solely because valid cacheable host stage-2 mappings remain?
-
-This rests on an architecture detail that could not be confirmed from the
-kernel source.  Under pKVM, __do_ffa_mem_xfer() handles FFA_MEM_LEND via
-ffa_host_share_ranges() -> __pkvm_host_share_ffa(), which marks pages
-PKVM_PAGE_SHARED_OWNED without unmapping them from host_mmu.pgt.  If the
-answer is yes, unmapping only EL1 stage-1 in zap_direct_map() would not
-prevent non-secure speculative accesses on pKVM hosts unless host stage-2
-also unmaps lent pages.
+> diff --git a/drivers/tee/optee/protmem.c b/drivers/tee/optee/protmem.c
+> index bf2c678108df4..b6f698e254213 100644
+> --- a/drivers/tee/optee/protmem.c
+> +++ b/drivers/tee/optee/protmem.c
 
 [ ... ]
 
-> +/**
-> + * restore_direct_map() - Restore a zapped page range in the direct map
-> + * @page:	First page of the memory region
-> + * @nr:		Number of pages
-> + *
-> + * Restores the default kernel direct mapping and invalidates caches for=
- a range
-> + * previously zapped with zap_direct_map().
-> + *
-> + * Context: Any context.
-> + */
-> +void restore_direct_map(struct page *page, unsigned int nr)
+> @@ -32,6 +34,33 @@ to_protmem_dyn_pool(struct tee_protmem_pool *pool)
+>  	return container_of(pool, struct optee_protmem_dyn_pool, pool);
+>  }
+> =20
+> +static int zap_direct_map_dyn_protmem(struct optee_protmem_dyn_pool *rp)
 > +{
-> +	unsigned long start, end;
+> +	int ret;
 > +
-> +	if (WARN_ON_ONCE(!page || !nr))
-> +		return;
+> +	ret =3D zap_direct_map(phys_to_page(rp->protmem->paddr),
+> +			     rp->protmem->size >> PAGE_SHIFT);
+> +	if (ret && ret !=3D -ENODEV)
+> +		return ret;
 > +
-> +	if (WARN_ON_ONCE(!is_ptemap_range(page, nr) && !can_set_direct_map()))
-> +		return;
+> +	rp->unmapped =3D !ret;
 > +
-> +	if (WARN_ON_ONCE(__set_direct_map_default_noflush(page, nr)))
-> +		return;
+> +	return 0;
+> +}
 
 [Severity: Medium]
-Can restore_direct_map() acquire the non-IRQ-safe swapper_pgdir_lock,
-violating its documented "Any context." guarantee?
+Can zap_direct_map_dyn_protmem() fail with -EFAULT when a platform uses
+lendable-dma-pool?
 
-On systems with 3-level paging (!pgtable_l4_enabled()) or 2-level paging
-(__PAGETABLE_PMD_FOLDED) and block mappings outside MEMBLOCK_PTEMAP,
-split_kernel_leaf_mapping() leaves full aligned PUD or PMD leaves unsplit.
-Restoring such a range calls __set_direct_map_default_noflush() ->
-pageattr_pud_entry() -> set_pud() (or pageattr_pmd_entry() -> set_pmd()),
-which routes entries in swapper_pg_dir through set_swapper_pgd() and takes
-plain spin_lock(&swapper_pgdir_lock):
+tee_shm_alloc_dma_mem() allocates pages on &teedev->dev, which
+optee_ffa_probe() and optee_probe() create with a NULL parent and never
+bind to a reserved-memory CMA pool, leaving dev->cma_area NULL.
 
-vmalloc() / zap_direct_map()
-  set_swapper_pgd()
-    spin_lock(&swapper_pgdir_lock)
-    <hardirq>
-      restore_direct_map()
-        ...
-          set_swapper_pgd()
-            spin_lock(&swapper_pgdir_lock)  <-- spins forever
+Because dev->cma_area is NULL, per-device lendable-dma-pool nodes cannot
+back these allocations, and single-page pools (size <=3D PAGE_SIZE) bypass
+dma_contiguous_default_area in dma_alloc_contiguous() and fall back to
+normal buddy RAM.
 
-In addition to self-deadlocking on interrupt re-entry, spin_lock() sleeps in
-atomic context on PREEMPT_RT.  Should restore_direct_map() document a
-stricter context requirement?
+When can_set_direct_map() is false and any MEMBLOCK_PTEMAP region exists
+globally, zap_direct_map() returns -EFAULT instead of -ENODEV for pages
+outside ptemap_ranges, failing pool initialization.
 
-[1] https://lore.kernel.org/r/179578166371.172025.10770561998032628043.b4-r=
-eview@b4
+This also breaks EL2-hypervisor platforms that previously relied on
+-ENODEV if any unrelated device defines a lendable-dma-pool, and
+surfaces -EFAULT instead of -ENOMEM on default CMA exhaustion.
+
+[ ... ]
+
+>  	rc =3D rp->optee->ops->lend_protmem(rp->optee, rp->protmem,
+>  					  rp->mem_attrs,
+>  					  rp->mem_attr_count, rp->use_case);
+>  	if (rc)
+> -		goto err_put_shm;
+> +		goto err_restore_direct_map;
+
+[Severity: Medium]
+Is it safe to jump to err_restore_direct_map on every lend_protmem()
+failure?
+
+In optee_ffa_lend_protmem(), if do_call_lend_protmem() or
+optee_shm_add_ffa_handle() fails after mem_ops->memory_lend() has
+transferred ownership to secure world, the unwind path calls
+mem_ops->memory_reclaim() and ignores its return value.
+
+If that reclaim fails, init_dyn_protmem() cannot tell that the pages are
+still lent and calls restore_direct_map(), which re-establishes cacheable
+direct-map PTEs and runs dcache_inval_poc() on secure-world memory before
+tee_shm_put() frees the pages, risking an external abort or SError.
+
+[ ... ]
+
+> @@ -75,7 +100,12 @@ static int init_dyn_protmem(struct optee_protmem_dyn_=
+pool *rp)
+>  	gen_pool_destroy(rp->gen_pool);
+>  	rp->gen_pool =3D NULL;
+>  err_reclaim:
+> -	rp->optee->ops->reclaim_protmem(rp->optee, rp->protmem);
+> +	if (rp->optee->ops->reclaim_protmem(rp->optee, rp->protmem)) {
+> +		rp->unmapped =3D false;
+> +		goto err_put_shm;
+> +	}
+> +err_restore_direct_map:
+> +	restore_direct_map_dyn_protmem(rp);
+>  err_put_shm:
+>  	tee_shm_put(rp->protmem);
+>  err_null_protmem:
+
+[ ... ]
+
+> @@ -111,7 +141,10 @@ static void release_dyn_protmem(struct optee_protmem=
+_dyn_pool *rp)
+>  	gen_pool_destroy(rp->gen_pool);
+>  	rp->gen_pool =3D NULL;
+> =20
+> -	rp->optee->ops->reclaim_protmem(rp->optee, rp->protmem);
+> +	if (!rp->optee->ops->reclaim_protmem(rp->optee, rp->protmem))
+> +		restore_direct_map_dyn_protmem(rp);
+> +	else
+> +		rp->unmapped =3D false;
+>  	rp->protmem->flags &=3D ~TEE_SHM_DYNAMIC;
+> =20
+>  	WARN(refcount_read(&rp->protmem->refcount) !=3D 1, "Unexpected refcount=
+");
+
+[Severity: High]
+Does calling tee_shm_put(rp->protmem) after a failed reclaim_protmem()
+free pages whose direct-map PTEs are still invalid?
+
+Both init_dyn_protmem() (at err_reclaim) and release_dyn_protmem() skip
+restore_direct_map_dyn_protmem() when reclaim_protmem() fails, leaving
+the pages unmapped in the direct map and still lent to secure world, yet
+still pass rp->protmem to tee_shm_put() -> dma_free_pages().
+
+With init_on_free, page poisoning, or hardware-tag KASAN enabled,
+__free_pages_prepare() immediately dereferences the invalid direct-map
+PTEs and panics; without them, the next allocation reusing those pages
+(such as memset() in dma_direct_alloc_pages()) faults on the invalid PTEs.
+
+Like dma_direct_free_pages() when dma_set_encrypted() fails, pages whose
+direct mapping cannot be restored after a failed reclaim need to be
+leaked rather than returned to the allocator.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210175209.2241=
-69-1-vdonnefort@google.com?part=3D8
+69-1-vdonnefort@google.com?part=3D9
 
