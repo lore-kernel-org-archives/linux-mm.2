@@ -1,154 +1,130 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 22E62606A327
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 20:07:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0150E606A31A
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 20:09:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jQrSL/Zn
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OGVzYy8+
 Received: by kanga.kvack.org (Postfix)
-	id D89926B05B1; Fri, 11 Dec 2026 15:07:49 -0500 (EST)
+	id B43246B05B4; Fri, 11 Dec 2026 15:09:06 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D3B5D6B05B2; Fri, 11 Dec 2026 15:07:49 -0500 (EST)
+	id B1A5B6B05B5; Fri, 11 Dec 2026 15:09:06 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C503B6B05B3; Fri, 11 Dec 2026 15:07:49 -0500 (EST)
+	id A576C6B05B6; Fri, 11 Dec 2026 15:09:06 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 8FA4F6B05B1
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 15:07:49 -0500 (EST)
-Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 1CAFB16039F
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 20:07:49 +0000 (UTC)
-X-FDA: 85532787858.05.4098769
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
-	by imf19.hostedemail.com (Postfix) with ESMTP id 0F2FA1A0019
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 20:07:46 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b="jQrSL/Zn";
-	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf19.hostedemail.com: domain of bgardon@google.com designates 209.85.128.43 as permitted sender) smtp.mailfrom=bgardon@google.com;
-	arc=pass ("google.com:s=arc-20260327:i=1")
-ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1797019667;
-	b=hM6T8DnIzs8dgMqquH2m4vFtLcvtkif/VJD1kGpm84px+dC5uFXBXSlH6Hom8A4+8VgvUJ
-	2pvzYzCdGyxjq+cd78XLSFcK/CE5yKqscSHp1BdwRMjiExqThQd5JS6rxXWp3K9ntXhW2k
-	f6DwB3fBOis4EObthIvtWHYuunAAt/g=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797019667;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	by kanga.kvack.org (Postfix) with ESMTP id 867E76B05B4
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 15:09:06 -0500 (EST)
+Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 0828B160B54
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 20:09:06 +0000 (UTC)
+X-FDA: 85532791092.03.45D0881
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf05.hostedemail.com (Postfix) with ESMTP id 684BB100009
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 20:09:04 +0000 (UTC)
+Authentication-Results: imf05.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=OGVzYy8+;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf05.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
+	t=1797019744;
+	b=emN8OkoVTlosH4a60pyD/RhgMl6wFQWFifhl6r/Zqa+cgVv02KwHetKfzzx26B6y6DH4LT
+	FufZSOne0HEPhfUS/Y8XVh7rMtqmiv0pal/HgTQe6uWj7IiNgdDf3Me/k2l1DyjmS0gnyU
+	1WfQ0ukFz5SMEu32Zsjh9IrKb5TDQ7I=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1797019744;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=+i8hxMDge5YvxwqUimcS5y5YjJ/9YZInYVD3yw7tflo=;
-	b=8WzRqnniU+UeXBBn3qd6mZUeiPUKLjQ+icmZZAH31C39zU3M8KXPrUUDmVZd6n/XSkD+3C
-	zEEp8BCCLX3MdHriYjH37h+Odyrk9E9LtOoz3JRGJodAewE42gu9DoI27LIaBIstXVurt/
-	AkMcuZ5SeY74lhrqaQ9oMSBgrxd5Fb8=
-ARC-Authentication-Results: i=2;
-	imf19.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b="jQrSL/Zn";
-	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf19.hostedemail.com: domain of bgardon@google.com designates 209.85.128.43 as permitted sender) smtp.mailfrom=bgardon@google.com;
-	arc=pass ("google.com:s=arc-20260327:i=1")
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bc2f602ac1so5085725e9.2
-        for <linux-mm@kvack.org>; Fri, 11 Dec 2026 12:07:46 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797019665; cv=none;
-        d=google.com; s=arc-20260327;
-        b=X3Jj5ARtYRk0GE0cdMPNkhuujqtTnmQYB1XJ/LvuO6lnJ7Ysjzd1lnh3wEfdyqGCiF
-         4e7WgzzmkvafhGdyb5JTk248n+BSZ68QBeLV1SHb3lsPfA13DvvklrWtEjS68Cw1rEIz
-         kE48Yttc1B3b5aJdmXWjTLomuYhFvxzaNFBqZpHHAfqGFj6ZyNMAFGFyX4NmnIx9tXj6
-         q2L+qTyXEHlOadG9R5HVJx8MpMbmcMUMcs1GahSc8IsIBfMvD3jfgPAL1sc9MO8+mhSk
-         Ir2XaJRKqL4VSRj+8VXjCVpX7qvPQN4PH1Oley7JEOmx50ADzcYIgIBYIOHwFdA/vauR
-         pADw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=+i8hxMDge5YvxwqUimcS5y5YjJ/9YZInYVD3yw7tflo=;
-        fh=MVn6/BoferiPIyiRe2fBYr4gj72VYCUj3xPD98dOx9w=;
-        b=CvJhRcOgz9hGUlDdE3XWWLgH7Y9MFSJTIq92LvGUl5UXaJdMqq5JmdyPxW6OY1w5rm
-         66qRUC9YyTpJgVdZbQecSV7hfQGNocGFdTwP4brmdnnol+NWz2Z2ReACfNa5er5KW4tc
-         Hppr9catMbLnDejrQF7jGunIHTtJ/gMtn6oMq9ymjM+SKFAyQ07UPgq0itBE+hWZzdjc
-         dNAOhTpiA6rG2hiRIo5+FnRYmR0nmEnyDemVXkWmjNw2JnQ9obB5cSAd1q0ui48CUBjT
-         qR6Y4BL74pJgVCvuGItrHyRoSqfDStSJoaY9gnuWfkYznmH20+DdGGl4fOwwSup670Th
-         0UiA==;
-        darn=kvack.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797019665; x=1797624465; darn=kvack.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=+i8hxMDge5YvxwqUimcS5y5YjJ/9YZInYVD3yw7tflo=;
-        b=jQrSL/ZnlbpZodoBRk4BTDZ0qw+lSRfu2PTUg2R9sXx0Q7tTBrqwgAGMU50eJdUsLT
-         A7SKkjMqfzWeYNykhdFxXnkF+wYTeZyVminndBDMzcmCvL/SwnCkW+kNr3ArpHI442CI
-         eX0QmrGSt0z0Y0GHJnIr7n/wEx3yHTHISJ3Y62h/E69yEC+oRAC3r9nY5Xec1h6JjuMI
-         N1I6AUaiJD6XwQBLtoTFSfr2Q2jQXCu56VzyQ7cK3XcGrrSHYSzmzlSuFORLSHugmS0R
-         Lam+a2HIhk054xI0ihlIaJ2JOUM4IZQwaWbers87sHtCioAQ7YfJlGIKTldp2Z4BZ2vG
-         iLLg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797019665; x=1797624465;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+i8hxMDge5YvxwqUimcS5y5YjJ/9YZInYVD3yw7tflo=;
-        b=JcPYvANdIUbdf5ZxorTQY2+4eRs8EFouIzrIIv3lnJDIVwF8MQSePRnsGNED8KhraL
-         /fCkmw8OM/H+4i95SsJV8LSCxnfwT+7RnnULtDaWfJHqohoVeEdyj3ZJltu1DlWz4bcg
-         ZUtejLbEUmF0IWQLuHVi3f/8AsXogCZBHVBX8fU2DAHjhpaPn5dN75SqqtQ1iVBoGE5+
-         1J4gCZ4PTgFaJazPTF9Kfmdjw9pI4Jxp80s64zo5aEIbTHJdCFIfpRvde9aHxmIqDvDp
-         v+rmdZ8pA5wTq5kCt+QPywFc3oW3UGRs9gqY+aywaSWEmTvPiah3L9V0lW7Z0eTaDi9B
-         ikTA==
-X-Forwarded-Encrypted: i=1; AL+hErH3HkPOc0aN9V5mXPNy8T9iI/gSJEW/O1+wp/V2JVlcSj32y6w6jdJCGfnIAnAdlwhAsL7FfnuHog==@kvack.org
-X-Gm-Message-State: APuU4Z8FB9j7lY5DiZV9+EZxM7aBltH16kVjC2m317T/Y+936fc8gxRh
-	yyIn4T/0Qhwcu4xj0a60RnBcuI9qVRN9kVAnYlvp2xiQrKjAfu+rfJEux63xBQAcOmW01tIbERl
-	9C+N3dqJ0AvHgHOAAIK+d9yUWtxuDOI6avQIDnlOf
-X-Gm-Gg: AZFdTZeDMe19NOi7kwEgfn0ZxCCwHmPSXa6K6/eezZ7XnmD2r1N2u44snEZWMHIaxwd
-	UK1JOLa4NFdGKQM3sZlOX1r8aXItNquFU/5BfxyLdwAuVZ1xFlQFND06ih8gnzhjxh01sUFLw2z
-	3NFe3b8P2qtasBOLrbSeJy/xTiv3pwZhIblWnboVZIeqjosU4RYfSJTdhSFdvhDf+OVJbtEbGfF
-	jrJOJBLohkNsF/RxvBo4wu2meQZGWWMLpJq+unMqlXY0EDa8Bmg2w0W+ulSsxFowvr+Ho0jejS5
-	ZlaapFbPHCCt+3I5zo/Sk0eMFfvRVCKi5AlWrip9sUk5Qjq7Oelu0+3J4OBhz4AxwW63ZGyZHPS
-	Qrj7qFaqJWTbuWn+HIXFpfRpJ7DCjq33bmmXpVm3/hxNLJx2ZBHjauLcD+pA=
-X-Received: by 2002:a05:600c:6994:b0:4bc:26ab:abc9 with SMTP id
- 5b1f17b1804b1-4bc27a12ee3mr75442695e9.19.1797019664950; Fri, 11 Dec 2026
- 12:07:44 -0800 (PST)
+	bh=lV6lWqrsJlFnvxiW8Xtbb9bYh7t542J9fgBptwKN1OA=;
+	b=RZo0gwsqw7f6CyoBh1f6pSxmNWFLnJT2NZ8QDTO2BObKgB46xlNMR2yuoFbwbTdiw9TBrN
+	2Gh9RNBi3rxPE/hfT5FZqSWJ+JFdg/6ZK1p7CGhT5z1YV0H/GuzK8P7ojyBK0gQB9KaHxg
+	54RgR2SmAVrLm31fnOHUgahuhfN3oFA=
+ARC-Authentication-Results: i=1;
+	imf05.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=OGVzYy8+;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf05.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 8CC4060E57;
+	Fri, 11 Dec 2026 20:09:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF95C1F01563;
+	Fri, 11 Dec 2026 20:08:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797019743;
+	bh=lV6lWqrsJlFnvxiW8Xtbb9bYh7t542J9fgBptwKN1OA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=OGVzYy8+q+c+h/KXM2Rw+d6w0XU4gMEngPRRr+di7MjJ4vRW8zUivmyEUwnt+yM8m
+	 eMN412GHAF+GKcexro/MyEOih5VDLxRfrQT9iJ48bfGAwov5A4fgVeRHIFgX/RgzJm
+	 sYn5UUPBJcJC5rD/61i3XJGE37KcqR1w3OuDCjorOHU6cwQn5YO6MGK7TklFfu1u3i
+	 ZIpkufDfvwry413iUoaQHYJP5dQS2/SWX93qvOYHRE5AgG/0mwqIm5yZ6xiZGjE6qd
+	 fL2vt1y3wAhqQ9ROGoWPLNUJxVBYLVy/MxuYNTL/su1M04qGDr9VxvLdYT+VcdMu/V
+	 c6FqmTEfZNrgQ==
+Message-ID: <sashiko-outbox-264504@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7 64/65] selftests/dax: test cpuset interaction with
+ private nodes
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, "Yury
+ Norov" <yury.norov@gmail.com>, "Rasmus Villemoes" <linux@rasmusvillemoes.dk>, "David
+ Hildenbrand" <david@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, "Vlastimil
+ Babka" <vbabka@kernel.org>, "Mike Rapoport" <rppt@kernel.org>, "Michal
+ Hocko" <mhocko@suse.com>, "Andrew Morton" <akpm@linux-foundation.org>, "Oscar
+ Salvador" <osalvador@suse.de>, "Johannes Weiner" <hannes@cmpxchg.org>, "Suren
+ Baghdasaryan" <surenb@google.com>, "Brendan Jackman" <brendan.jackman@linux.dev>, "Zi
+ Yan" <ziy@nvidia.com>, "Harry Yoo" <harry@kernel.org>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah
+ Khan" <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Greg
+ Kroah-Hartman" <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>, "Danilo
+ Krummrich" <dakr@kernel.org>, "Johan Hovold" <johan@kernel.org>, "Joshua
+ Hahn" <joshua.hahnjy@gmail.com>, "Rakie Kim" <rakie.kim@sk.com>, "Ying
+ Huang" <ying.huang@linux.alibaba.com>, "Matthew Brost" <matthew.brost@intel.com>, "Byungchul
+ Park" <byungchul@sk.com>, "Alistair Popple" <apopple@nvidia.com>, "SJ Park" <sj@kernel.org>, "Ingo
+ Molnar" <mingo@redhat.com>, "Peter Zijlstra" <peterz@infradead.org>, "Juri
+ Lelli" <juri.lelli@redhat.com>, "Vincent Guittot" <vincent.guittot@linaro.org>, "Dietmar
+ Eggemann" <dietmar.eggemann@arm.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Ben
+ Segall" <bsegall@google.com>, "Mel Gorman" <mgorman@suse.de>, "Valentin
+ Schneider" <vschneid@redhat.com>, "K Prateek Nayak" <kprateek.nayak@amd.com>, "Kees
+ Cook" <kees@kernel.org>, "Michal Hocko" <mhocko@kernel.org>, "Qi Zheng" <qi.zheng@linux.dev>, "Shakeel
+ Butt" <shakeel.butt@linux.dev>, "Kairui Song" <kasong@tencent.com>, "Barry
+ Song" <baohua@kernel.org>, "Axel Rasmussen" <axelrasmussen@google.com>, "Yuanchu
+ Xie" <yuanchu@google.com>, "Wei Xu" <weixugc@google.com>, "Baoquan He" <baoquan.he@linux.dev>, "Baolin
+ Wang" <baolin.wang@linux.alibaba.com>, "David Rientjes" <rientjes@google.com>, "Len
+ Brown" <lenb@kernel.org>, "Pavel Machek" <pavel@kernel.org>, "Nico Pache" <nico.pache@linux.dev>, "Ryan
+ Roberts" <ryan.roberts@arm.com>, "Dev Jain" <dev.jain@arm.com>, "Lance Yang" <lance.yang@linux.dev>, "Usama
+ Arif" <usama.arif@linux.dev>, "Kiryl Shutsemau" <kas@kernel.org>, "Xu Xin" <xu.xin@linux.dev>, "Chengming
+ Zhou" <chengming.zhou@linux.dev>, "Lorenzo Stoakes" <ljs@kernel.org>, "Pedro
+ Falcato" <pfalcato@suse.de>, "Jann Horn" <jannh@google.com>, "Chris Li" <chrisl@kernel.org>, "Kemeng
+ Shi" <shikemeng@huaweicloud.com>, "Nhat Pham" <nphamcs@gmail.com>, "Youngjun
+ Park" <youngjun.park@lge.com>, =?utf-8?b?TWF0dGhldyBXaWxjb3ggKE9yYWNs?=
+ =?utf-8?b?ZSk=?= <willy@infradead.org>, "Jan Kara" <jack@suse.cz>, "Waiman
+ Long" <longman@redhat.com>, "Ridong Chen" <ridong.chen@linux.dev>, "Tejun
+ Heo" <tj@kernel.org>, =?utf-8?b?TWljaGFsIEtvdXRuw70=?= <mkoutny@suse.com>, "Dave
+ Chinner" <david@fromorbit.com>, "Roman Gushchin" <roman.gushchin@linux.dev>, "Muchun
+ Song" <muchun.song@linux.dev>, "Dan Williams" <djbw@kernel.org>, "Vishal
+ Verma" <vishal.l.verma@intel.com>, "Dave Jiang" <dave.jiang@intel.com>, "Alison
+ Schofield" <alison.schofield@intel.com>, "Shuah Khan" <shuah@kernel.org>
+Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org, damon@lists.linux.dev, nvdimm@lists.linux.dev
+In-Reply-To: <20261211-private-numa-nodes-v7-64-1be29f58c80f@gourry.net>
+References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
+ <20261211-private-numa-nodes-v7-64-1be29f58c80f@gourry.net>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261209183232.2129429-1-bgardon@google.com> <20261209183232.2129429-10-bgardon@google.com>
- <axpCEDE0qg3Q4EhS@chrisdown.name>
-In-Reply-To: <axpCEDE0qg3Q4EhS@chrisdown.name>
-From: Ben Gardon <bgardon@google.com>
-Date: Fri, 11 Dec 2026 12:07:33 -0800
-X-Gm-Features: Aa3M54ope1H6Ph3h_BmwrJvn3eoeX0J35DxeGHuHWhazBQaklig4WpKJBjYzAQk
-Message-ID: <CANgfPd9JqJuBnbGB26rj9SFVDJ45iWsoP-z3mpKDOKnPxk50kg@mail.gmail.com>
-Subject: Re: [PATCH bpf-next v5 09/13] bpf, preload: add systemd-oomd style
- BPF OOM policy source
-To: Chris Down <chris@chrisdown.name>
-Cc: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	Andrii Nakryiko <andrii@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Tejun Heo <tj@kernel.org>, JP Kobryn <jp.kobryn@linux.dev>, 
-	Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
-	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
-	David Rientjes <rientjes@google.com>, Suren Baghdasaryan <surenb@google.com>, Josh Don <joshdon@google.com>, 
-	Sweet Tea Dorminy <sweettea-kernel@dorminy.me>, Chuyi Zhou <zhouchuyi@bytedance.com>, 
-	Yafang Shao <laoar.shao@gmail.com>, Lian Wang <lianux.mm@gmail.com>, benbwgardon@gmail.com, 
-	bpf@vger.kernel.org, linux-mm@kvack.org, cgroups@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Stat-Signature: pguqu18mz5dzx39yrn3c3aknbcrkw6b8
-X-Spam-Status: No, score=-13.7 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_IN_DEF_DKIM_WL
-	autolearn=no autolearn_force=no version=4.0.1
+Date: Fri, 11 Dec 2026 20:08:54 +0000
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 0F2FA1A0019
-X-HE-Tag: 1797019666-841185
-X-HE-Meta: U2FsdGVkX18j/NZwj9zdnwLIuPTu0oCOyNwlsacb9ADnLuiqmDDPRPSq/tnUZxMfFq+KePt0LPE/d7hhI0ENIIf8Mnh4/n/SQG+auu+CnMtNq8+L8z+hAlI9gMKau5ESD5zok4eHj2wyjIH86xxfEAdv3iUh0I6li59qrZ2P1zyT3jRe1ojVXw9V2RMhdaFLtTvW4KMIeqK9LYYQt9cDRXcnRaliG9FCMQife4RAd2J1oYn/rx6sGN73js6Xkk+pK6vP5etr3VVhFaqaRNh2k+pj126GvJ4TYiDweXh7L4peiCJb9SWQaNbYomA5zQA3nC+ndBueQFFZ3Wu35Qt1ImyCiob/7lVA/NHOSzpMwJr+93812eBxe0TQsiiT757wNlmFRAE6ZoLLoTgjcVDwBwTJMQIRCTrw1gAwKrvxqQpclRtnRzXvk7hN7aqB2XnwVyI+3w8DnThW4duZBmxefRTZD2gFD/INr39lFEhS3STsDrP68dn4MFVMHdU4ERN/tnOdzmiGlZiGuVjpg+fLollQC65WSk3xVzRuiYeYnkrXgUKaI5av1hYKgOT7gVF+4nK8kqu6lfPJbejt+zBwXyWDCRusgQFfbRGwyobiL68ixJiSV5oTH2feLt3bDwLeXPV2l2bAyNyWZ9Q+uP+l1csL/AbtXm2kSYCvgGxc78K1PpS0RkZy9op1bSM1OavriC7f4wJmPNjhX9N+Gy8N4ULV978j/6iG8LEOYUMLs+QGYcvjHlC6oj4Aq0RU++8rCWd7e7QRanZSHf/b4iE4sGRtsktKQT2tS2MFDAxrWCe8lSsVH4nHargFcBAyetLAP7QWySZbbv5+TeOWUGhpr+jhDeemL7JtX3R+yvT5KdzomY36e35MTb4VWxiNQ2p5JFx45VMqZXuBfrPIJPP5Tnx8XiYt8mvRrnRxvnhe0link6gCx1IuDfIt6Ugwtdwm0vHEm+U7aTc2e94CkYt
- Bu9sLHZF
- OM1O27Lre3Yv4tJ4ZCX85prnxSNR6gGuClxUTez5f1OZvKlJF303h70P8ZFu0V+QnIAlE+JngaG6RtvCim64tBeHFTgy+Ovmu0s9fbbd/f3QndPqwOQMOwIIO0V7oq1gwnvIWmbopYEoQTsOcRNLG5vWOqAxKN1kODT2X0yjSub8vk7oImPGKD83UrfNsrXvzVwfPUK7YfhcwroAHSXr+c7gcDQxHLpIU84Yd6O2qSY9ZiTduAA41iaJhHIuBMFZAs2HAsM4GyQ/U59popvPUIjiL/F64HWFEvwewJrc6x89G1IEL4c2TiEEtMjB0XlX8SFKdBLAy9DgzwveMb/C5TBClEXDiPWhbpS/joK6ksOoDH8SBG3IuaHYp2KLaZ69kJEVV0b56fHkv6vuxZaduGKuxpIPCF9prDNmUAuSBj0lREGu/743j35AzWng1qJug4u/2snzOFwZfwOeibEH09NrInCLlo7H0PZ0bD8KBCiZz2eAAhW5+DiVpFLiVwgEn48DCu/ldxCl4RBv91TztqVYSVltgR4U6eW52
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Stat-Signature: z33ayme6pd66zen9unkwzzgc7xht8sna
+X-Rspamd-Queue-Id: 684BB100009
+X-HE-Tag: 1797019744-736801
+X-HE-Meta: U2FsdGVkX184l9XvCDIf0lvkUgG5hKa/cAi15EmsPBtNAfeDeedfYQi4tmIGBoTdgr/ItJmAPi0e6PWSTEchfZZ/v15j68bQf+fRKWZCC0xzcMXCb/cWHCpDShVLi1wDFHkn5zdReMY5Ht+kv/5d1v/bFSF1MhfW5FuMgHlykeij1Cq1YrGba4S9sqyZ8kp//mdTom13/Vev0WEABuwtT1Cl0Q5JTOAf8Pp1F6Fkr5KZWPNdX8lz9YPLV/ADpJsErWfoT5P3bXOfoMPDxhoXKTwoI0QuCAoC1Tkhp3cTZ7Fj0NyRg6JgIOUFvdCet7Uv83vzrGFg8i01ocUmmAYtFqwmqVc5ufI9vFR5XaROK5y/6HI/ytk8gTkVhgT+ORfVCI8QY3fuhItaB3ZMr807u/XyfHhesPra3oqO8Orvxxcf+xAKFTUNOEbL9rOOUziOszc1AGwP0sJza8HbTJqmMtZ4BuHUESGD25WOKs4FJe9fIDOypToJakSx0k1y4IEw8YI0Q/DmVjcPBBD4+otV67zzPJEiKw2I9J3VlBv4CasO6fIc9rD5dJi5BevoL+o2cwsaBJIkRyeOLj3qeGnXhRAjAo0UFfyLDNrRyURdS2eUKYhZk2yeBQPIa0zQ4qCCpSSqArWSrIgCdgAHt+Ev1RbLcE/7Cq1884vCdzYeXVZKWlzC+xKNId3u4+ivHuYJREAKjAW3KDehbC7tzBBFo6bajtl2c0sAmb/bWMcnz03pP9MBScuR+86vEuBvxqmUT9q5Ap81cxTVkGS3To+4CsVhkQF4Cpo/7ntnxwm56+7mn+Kz79UAmfzA5m3t7n/4ov9aL1uxbzEC9gf9cvU4bNDXsRTTYh9KCTf7z1eAvktRMj4NZy/yNF9C8uKS0nf1OjyzwBKSDWVvUaAvgyN+Dm8iNfPDxA4DoZ6yGTwU1Sho845DFOGGC8UrhRPF4Ba7zB6cB2y/KSCvwhbYn69
+ Eo3n3wW9
+ 78ugdmEnLdNF4qeRhrRBmPCI7GQB4Amxd0pZ57r+ytamPMZrGW2vjgGN4kMl0nVfOd485cPCfOOWmKzQ35NU7wWB7rVXGO6Wo4WfOVyMMlV/D39Mf/9pv0uuxXKOD8H1qU9gHZTd1LxtdnwUf6wiRp8/Ge8OGF4FTU7+8Msuw+Ltg/cmviTINoqrZW+E8BpTqAiExJ/NliJOkpsL9HI/yYkzuTI/iWRKJ8l7GWeLTqbQEH+50WjfbSM1T09nRjtVK4pphSDFqAiTIDQ43UMfAQw8MiToTXpc5thyMZTAqbup6lXWC2Y1k7XeHuYu0CnVF/SvbUNIEZi5QL30cWugQzIbFqbiUSL/Ak38p9WWucrzcrxLAeB6XvW3pOnC/sdUJQ/5T6jkvn2qJYTOB5dE6bJ+/Cf4otjva2nGSHAOznoY7PPJwXIiljtbw7c97+hzD6v+ygt/PGYdVHmGdvc6dYsNSL3NEqxeh0AK01QAbhxvZQbgqAlAbEK6rxSs7ISzaqt3DxA3kxp6Af7emSsgQTbQs71Rp9KLcfzgkrU7ovL1TUuISaLfvTnCIEQ6JyVkwRVDgTaSaU4yBxovRgEsJl8e9uzx9pdKPaGXeC00wKNvsMyWXs3CtAz5b6++PEsVCeBntxz7va7QIh63vr0MGccVKpuiJnxvEYSpbv1M9SxjlnD//+l+iW4JLmV/xz7IhS7og7L5jkJ2ylQTAO5PeVJNkqTNfUZF+AZpkwDAgrghalljnMP8yXXy2U54ZM0GA6txZrzSP5eoFIwg3tzzj7ZdxEsAY3159waVlXGR6gycj5xsbOfrcIKRDy7TRcPBYeboff75BrzfWLDrI8MgZQ5QXYuDPfOhTjcMLbIzblI4c5Fwh1upiw0POiYtQao+pqZAK
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -157,68 +133,125 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 9, 2026 at 10:09=E2=80=AFPM Chris Down <chris@chrisdown.name> w=
-rote:
->
-> Hi Ben,
->
-> I thought I'd chip in from systemd(-oomd) side. Given the title I get the
-> impression there's an attempt to instil some amount of similarity, so I
-> thought I'd have a brief look through and go over a few things I saw that
-> are a little different :-)
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] selftests/dax: wait_output() TOCTOU race misses final stage
+  output
+- [Low] selftests/dax: run_common_retype() hides diagnostics on check
+  failure
+- [Low] selftests/dax: private_rebind() lacks getppid() check after
+  PR_SET_PDEATHSIG
+--
 
-Thank you for taking a look! I added you on my reply to Alexei in the
-cover letter too. I was not super familiar with systemd oomd so your
-perspective is very helpful.
+commit 19aee57d5c635d14061a722919a5a2027343b38b
+Author: Gregory Price (Meta) <gourry@gourry.net>
 
->
-> Ben Gardon writes:
-> >+static __u64 oomd_pgscan_delta(__u64 cgid, __u64 pgscan)
-> >+{
-> >+      __u64 *last =3D bpf_map_lookup_elem(&oomd_pgscan_state, &cgid);
-> >+      __u64 delta =3D pgscan;
->
-> This is a little different than how systemd-oomd does things. In oomd we
-> rank by reclaim over about ~the last second. Here the window is since the
-> last relevant OOM. So that has an interesting effect I would imagine, tha=
-t
-> an idle cgroup with old reclaim history is much more likely to get killed
-> first.
->
-> I suspect you want instead to have the policy have its own periodic sampl=
-e,
-> eg. from a bpf_timer.
+selftests/dax: test cpuset interaction with private nodes
 
-Good point and you are probably right. This wouldn't be too
-complicated to add and just cache in a BPF map. I'll extract the
-consideration of reclaim history to a separate patch to make things
-simpler.
+This commit adds cgroup-v2 cpuset and policy rebind selftests for private
+kmem nodes along with the kmem_private_rebind_tool helper.
 
->
-> >+ * Terminate an eligible task in the chosen cgroup. When memory.oom.gro=
-up is
-> >+ * enabled on chosen (or an ancestor), bpf_oom_kill_process() delegates
-> >+ * recursive group termination to the kernel OOM handler; otherwise it
-> >+ * terminates an eligible task in the chosen leaf cgroup, retrying up t=
-o
->
-> Hmm, don't you want oom.group semantics? We also do that on OOMPolicy=3Dk=
-ill.
+> diff --git a/tools/testing/selftests/dax/kmem_private_rebind.sh b/tools/t=
+esting/selftests/dax/kmem_private_rebind.sh
+> new file mode 100755
+> index 0000000000000..5282ca0f8228e
+> --- /dev/null
+> +++ b/tools/testing/selftests/dax/kmem_private_rebind.sh
 
-I'm not 100% sure what you mean. We do honor oom.group=3D1, it's just
-that the kernel handles it, the same way oom.group is usually handled.
-The divergence here from systemd oomd is that if oom.group is 0, we
-only terminate a single process versus systemd oomd terminates an
-entire leaf cgroup.
-Not sure there's an obvious answer as to which is better in this case.
+[ ... ]
 
->
-> >+ * - user-space-only systemd inputs such as ManagedOOMPreference/xattrs=
- can be
-> >+ *   supplied through oomd_policies, keyed by cgroup id;
->
-> I suspect like systemd-oomd you will want to only honour these on
-> root-owned cgroups, or users can omit their own delegated subtrees.
+> +wait_output()
+> +{
+> +	local pattern=3D$1 i
+> +
+> +	for ((i =3D 0; i < 100; i++)); do
+> +		grep -q "$pattern" "$OUT" && return 0
+> +		kill -0 "$CHILD" 2>/dev/null || break
+> +		sleep 0.1
+> +	done
+> +	return 1
+> +}
 
-Good point, I will remedy that!
+[Severity: Medium]
+Can wait_output() miss the final stage line and return 1 even when the tool
+succeeded?
+
+On the last stage of private_rebind() and private_retype(),
+kmem_private_rebind_tool flushes its stage line and exits right away:
+
+shell                             tool
+report_stage()
+  kill -USR1 "$TARGET"
+  wait_output()
+    grep -q "$pattern" "$OUT"
+                                  printf("stage=3D...\n")
+                                  fflush(stdout)
+                                  exit(0)  (CHILD exits and is reaped)
+    kill -0 "$CHILD" || break
+    return 1  <-- misses final output
+
+Because wait_output() returns 1 without re-checking $OUT after breaking out
+of the loop (or after the final sleep), report_stage() reports "no answer
+from the tool" and fails the test.  Ending wait_output() with
+grep -q "$pattern" "$OUT" instead of return 1 closes the race.
+
+[ ... ]
+
+> +	kill -USR1 "$TARGET"
+> +	if wait "$CHILD"; then
+> +		line=3D$(tail -1 "$OUT")
+> +		ktap_print_msg "$line"
+> +		if grep -q 'ok=3D1$' <<<"$line"; then
+> +			ktap_test_pass "$name"
+> +		else
+> +			ktap_test_fail "$name"
+> +		fi
+> +	else
+> +		ktap_print_msg "tool failed or timed out"
+> +		ktap_test_fail "$name"
+> +	fi
+
+[Severity: Low]
+Will run_common_retype() hide the diagnostic line whenever a check fails?
+
+common_retype() prints its private/common/policy/ok counts and returns !ok,
+so an ok=3D0 failure exits with status 1.  Because wait "$CHILD" takes the
+else branch on any non-zero status, $OUT is never printed and the failure is
+reported as "tool failed or timed out", leaving the inner else unreachable.
+
+[ ... ]
+
+> diff --git a/tools/testing/selftests/dax/kmem_private_rebind_tool.c b/too=
+ls/testing/selftests/dax/kmem_private_rebind_tool.c
+> new file mode 100644
+> index 0000000000000..176720e2f732e
+> --- /dev/null
+> +++ b/tools/testing/selftests/dax/kmem_private_rebind_tool.c
+
+[ ... ]
+
+> +	if (shared) {
+> +		if (pipe(requests) || pipe(replies))
+> +			return 2;
+> +		child =3D fork();
+> +		if (child < 0)
+> +			return 2;
+> +		if (!child && prctl(PR_SET_PDEATHSIG, SIGKILL))
+> +			return 2;
+
+[Severity: Low]
+Can the forked child in private_rebind() be orphaned and hang if the parent
+exits between fork() and prctl(PR_SET_PDEATHSIG, SIGKILL)?
+
+PR_SET_PDEATHSIG only fires if the parent exits after prctl().  If the
+parent dies in that window, the reparented child proceeds to sigwait() and
+blocks indefinitely while holding the shared private-node mapping, which can
+prevent device hot-unplug during cleanup if TARGET was not yet captured.
+
+Recording the parent PID before fork() and checking getppid() after prctl()
+closes the window.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-private-nu=
+ma-nodes-v7-0-1be29f58c80f@gourry.net?part=3D64
 
