@@ -1,92 +1,94 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D9023606A31A
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 03:15:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EFCDF606A31A
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 03:16:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XdO2z+LZ
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LmKxlJbB
 Received: by kanga.kvack.org (Postfix)
-	id 9A36E6B05B4; Thu, 10 Dec 2026 22:15:21 -0500 (EST)
+	id BEEE26B05B7; Thu, 10 Dec 2026 22:16:16 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 953766B05B5; Thu, 10 Dec 2026 22:15:21 -0500 (EST)
+	id BC6046B05B8; Thu, 10 Dec 2026 22:16:16 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 869246B05B7; Thu, 10 Dec 2026 22:15:21 -0500 (EST)
+	id ADD216B05B9; Thu, 10 Dec 2026 22:16:16 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 62FD66B05B4
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 22:15:21 -0500 (EST)
-Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id D14A240910
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 03:15:20 +0000 (UTC)
-X-FDA: 85530236400.24.80DC06D
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf11.hostedemail.com (Postfix) with ESMTP id 385494000A
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 03:15:19 +0000 (UTC)
-Authentication-Results: imf11.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=XdO2z+LZ;
-	spf=pass (imf11.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 849D06B05B7
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 22:16:16 -0500 (EST)
+Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 0BC2E8073A
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 03:16:16 +0000 (UTC)
+X-FDA: 85530238752.21.47E92DD
+Received: from mta1.migadu.com (out-96.mta1.migadu.com [95.215.58.96])
+	by imf23.hostedemail.com (Postfix) with ESMTP id EFBF6140002
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 03:16:13 +0000 (UTC)
+Authentication-Results: imf23.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=LmKxlJbB;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf23.hostedemail.com: domain of hao.li@linux.dev designates 95.215.58.96 as permitted sender) smtp.mailfrom=hao.li@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796958919;
-	b=EoGNHH1YJB01Fct7aQK03WXALmizhgxYcWDJkZZ955LosY21GcOXWZD/evFY7NZeDgXYUd
-	Jl+pmsGtLLCaPwYhniLwYxHcrbKtYn9NHhnmRlfNFiqfwwwFBWcN7b30d1Y+95S6oG7Ptd
-	9K7e6B1fx7lQFn9rdz6Sa9M4rfOJkVk=
+	t=1796958974;
+	b=tOr3X3bpWwgRwNeBThq6E7oiRnsTbJI7Z9B96Ye01UWC3U2RZenPwBaFDN4yifPVlNHlD0
+	MopL9VgmbHuJoW5Ir3mC1CZQepq3n6vn8USiDpLzbzlDJaGc1Fbs0sism/4lBUGjOuCgq/
+	pTxWtSxzh3wtm3d7ujgaDD2aPyX1Meo=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796958919;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1796958974;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=FjO4+yRnPHaTfbbEkXLUKmMsfl1NwdYIDsQEFG0Qj1k=;
-	b=szYFlM3cgRUfbo3FPBdqBDfjmpbfCZeoVx3z0yQtd8g9JLt44W8SDbHbZ8FyXMUIlD+mNj
-	5cpaxyrgIXJJ0+eb3lXA5LueQYS1OxEoLCb3Zp3/GRka5nUFe+Yakksxj/HgkfuGz/wz2X
-	eiMf4frBeH5QX1NoOakdBcjWfQwd1vc=
+	bh=soG3yGc7CGVuPLzPv78o8xbUUIo0cafQ9H2FWr17osI=;
+	b=7kLOX0wvIOW6waNLVeCoNqNWEUDBjleThAD+swqL/VXz9oXSDhHGWc7TZp0WTXtkwpCQE4
+	Fcx0t/F6vR2jfMA1bPvYcjLgQYdVS2iv+Jmk2KnEwir7JWmlzWeClbzsinMre36CYuKz+t
+	dU0bfi5PATu9O9pxdt1p8fzlc+uQkKA=
 ARC-Authentication-Results: i=1;
-	imf11.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=XdO2z+LZ;
-	spf=pass (imf11.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 9ECA56132E;
-	Fri, 11 Dec 2026 03:15:18 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D51E91F0092B;
-	Fri, 11 Dec 2026 03:15:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796958918;
-	bh=FjO4+yRnPHaTfbbEkXLUKmMsfl1NwdYIDsQEFG0Qj1k=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=XdO2z+LZsX/8Xv22rNG0D+r2Nz4+b2dZEgKQS3TcDddW5QoMxPCLxwo2FuQWkzp6z
-	 EWpyLfUnnH+wRH8xTw7l3ud0cYClzaPEbZyhHkLZPWCeeVGznB2LrQJIHvwx0oj9DV
-	 a/Wx3uPMkseEzYgiyj29FzK84BJeFNz+WjYd1BXye495WdtmP8ds4X1vqkmUgIZDOl
-	 5mZ12F1CSpVRVcfbfnpluQmFog+N/Vid0KlDjhzx9VApTOrdm/SjMI8HIekaepyQWt
-	 j0B03tJHoEQtmibUccJrb9mmmsEa23GGzw7sYjp84EG3Q0tT64RjfCxY6dl1xp4FYl
-	 kSGMUWhXcHF9w==
-Message-ID: <sashiko-outbox-262441@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 02/10] mm/madvise: factor shared LRU folio handling
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, linux-mm@kvack.org
-Cc: kernel-team@meta.com, ljs@kernel.org, liam@infradead.org, surenb@google.com, vbabka@kernel.org, shakeel.butt@linux.dev, pfalcato@suse.de, david@kernel.org, jannh@google.com, akpm@linux-foundation.org
-In-Reply-To: <20261210031403.3567263-3-gourry@gourry.net>
-References: <20261210031403.3567263-1-gourry@gourry.net>
- <20261210031403.3567263-3-gourry@gourry.net>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	imf23.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=LmKxlJbB;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf23.hostedemail.com: domain of hao.li@linux.dev designates 95.215.58.96 as permitted sender) smtp.mailfrom=hao.li@linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=0YZAFBQZtZh/jJ1AiqJi9KqM4Z3hC4r0fWrEawMdjmw=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796958972; v=1; x=1797563772;
+ b=LmKxlJbBcHL0jcrObMWZqdd5IqhIscRbYMpMnMhaV2IkLyGdS4JjQPVegGhQwR/pR5thx44Z
+ STRQKa/bJ+zokCONgBLqv/3vPzNnRmrCmadTroFrZvY8MqGXCzwXOTHRArFQiZreGZ7O4EHex3W
+ imEnTQMqGKndEOQGH90hjFUs=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id 50d9f2e1f46f3158;
+	Fri, 11 Dec 2026 03:16:12 +0000
+X-Mizu-Trace-ID: 50d9f2e1f46f3158
+X-Migadu-Flow: FLOW_OUT
+Date: Fri, 11 Dec 2026 03:16:06 +0000
+From: Hao Li <hao.li@linux.dev>
+To: sashiko-reviews@lists.linux.dev
+Cc: vbabka@kernel.org, harry@kernel.org, akpm@linux-foundation.org, 
+	cl@gentwo.org, rientjes@google.com, roman.gushchin@linux.dev, 
+	linux-mm@kvack.org
+Subject: Re: [PATCH slab/for-next 2/2] mm/slab: simplify conditional logic in
+ new_kmalloc_cache
+Message-ID: <axtnb0CfWOivwoac@fedora>
+References: <20261210124722.154275-1-hao.li@linux.dev>
+ <20261210124722.154275-3-hao.li@linux.dev>
+ <sashiko-outbox-261769@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 03:15:17 +0000
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <sashiko-outbox-261769@kernel.org>
+X-Rspamd-Queue-Id: EFBF6140002
+X-Stat-Signature: 3drpugym9auiram4bkricj8mnz18m3rp
 X-Rspam-User:
-X-Rspamd-Queue-Id: 385494000A
-X-Rspamd-Server: rspam03
-X-Stat-Signature: yqmxngdbzk6mtquyrcipdf1nxe9wwjqk
-X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796958919-347043
-X-HE-Meta: U2FsdGVkX1+QrmZ2FKLovj2aoe5oJE+6tJQbcqSvb4w1CEfesptpYrO6ZovdqUaAfKBmTttDLzcPe/7ZnGb6NqbVtp4Lt+XFgL61ffUOOcQjLogxs0FY4Es5FtA6wSpiJopF5d5FVPJLntcB4LSyAp3ZTxceaLN0gvJdbpzv6uuHuDs62nF2K1A4F7MsXpL/KKIxBLFB8wg8dnSFrAcAseofhce9J8YuvR5x2T0ZCYK4d/n0p+VRqO7/xlYtmvfjYROUk/6tlq2Aq71HT4eriwGyLj1FLPucexdyaqtVhKzQcwUCIQIWcaG3L65iTpaHUexx6Ve+n2gWlqCeY3CGx64jLz7xRUcMBT8KRG7CIDqaobj9Ro/q+ZFQlsm5THIAFvVhdWA/7TpIvg4cONxOcUqwuVrll3Qf5Z+aXGDyVLSIYcNdq5A0Ik+hQ+KBPLFqSaWX70E93hz7ij0EC7+iSNwovls5afnr0w6zamPCznHVCODAMIgpGm0RXHotVIVUn7GlOBh1DMMiR8za7THBwQVLkRSDvagaohDoh+sw8NvF7/V90LePEl9EaPi1vGKmaX0vA7WsSlXY68dxiAkHy85oXhe/AqgFGQ6QsWVCllgOZDDPoEYm2i7Y1Q3CI1Nh2P66AG4bNC/c+v+1rU1D+XIgjbLu25lKKwxZ3LeFX2S0CsEowHRv08kat0WBcubdteTQ9cxmBpY9AVz9HZUwcQjNgEUrFMLdwynGuWK8jxHP3xIzSvojlQZu13gFVSUPYxqrs5uMqRY4erdglLALLYBMSdLz3cmcjzpbBAeN2xMIEkv3Ob06ZS3g/hIHsfTXNa1AM2Y/Yc4XYULDt8pOcbPuwg9slgnNovIw8I/Aa3t2aa1AZBSI8Dp89ZNUTtjQLlNq0kOCnkNfTMoo4z/y3BzJNoj724uEfvtnoisD5Cf3h1ASXgFbh72SmOLDBODR96DG0HGHBjMp2cKlnHY
- oKh/toRK
- SPWjJftsUh9iWB1AdDtqHkxJRKgSQ/3UQzivvlqTVLzg03EGssjIKCXNaggJJnBjAlEDJ/mWnrxeFStv9w5fRWdlwfAjKvUe241aAq5G3s8PWO1KeRkOWMS+zikKTSgk7SydUC4soDLvcg3yHejxrVmPjvFfyKJzXfFGPfZgeeARfpTLPbwWoWiRYjuNkypnkJ1zeJT/HqSKX5dCbFO/iKTLN70wZG1GPYgIYslem5KlQPvopngb3tJwE85/yPi+2OBt+FgUoESPxz4TcrBKAZD0zpievHHRTGfLfTw6asxnRuWsSgQSmGaARaDlj/hoYqv2kYT18ck1eGH83FHMbDu1jEmasw/32BlmRzgLCp8BemQ5P4TJhZycv6syhzAPpi2yaVFLn1pmW+9GJ0TGFzXAFUmspXXbsHBMUHE6FEfd9DQjVlyCgqcLZ3neCAxJts+NRcb5bALLmVvJ4Gs9S4yarTtX8rCANE5LQp/DktVZDD+yHFobKOxFUK3Fj55PRq8mK7b6EaaOeyiO1GN70F+R7Vb95VtlO6VQxuqHXzNGFratkxRz9e0AKTTkC7LZZgqIYc0apbaiEzcHRV3x9Ul2woOqv0JMyx92UT8LPq9rx2q/bl5I5dftA6124lML1DyQUTuWx7FKnxGLmWomstNcKr28xQuo0yA207IbLZgiS3tHR2LENHs+EaoWpYNvA/5tnKK0tAFLGwX95XvhSJgCAZRwm0LqdAuPVwpaLgUIJ3HrBYuNKoyLde/gM+D0YGRcmpxXyFLU5j5eDl2cX1pEYOGIUwJoGOMlQe4hRwpSvFx+ZPUuAtWR1ERrZ54yf8GN2Lo8NNWMJDbKksLA9eg0ZNw==
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1796958973-910627
+X-HE-Meta: U2FsdGVkX1+800gZBu4nEGFbQ3iqnc+3UG7KpiW5OJFKv9DnOlM/F2Ch2rH5Y0O+krP7xfcXadgP8H8DZlpCzXSagJ2qjmr2dPbT2L3c9p2XSlcTsHjYdhDAuqS0S/Sh1oP0HQeRKyJRkZBCFiqy0cOM+mEgV4Pnl7HTMQ8ubInCPS5gTdIzI/01XPNYdgitJ80v9EStPr1+1Wky+4avee26SoCXTEEw6w9yE7LL2rJbCK6njoQUgrCzTHhnSpSsuDtv8IaaKf+Ase76QhnlimDWHmoP1kI76NPMfYsUbz1mVHwRbedn/YWbUaVooHVNnS+wxJxh6EGjCQS3eBpLDIOcgfbmWHvL9uQwtb8qZ1hUc4wAPXu5b5tUmh6DeuP571H/NsAnCeF475DwyqfrJhQoUo2J6USNWYUJLRz9c6qp2lsf7KFFEUCODY8q3DVllbhPQEu83We2paVa1o5wAepjEzmtfRbbAP6qz8hWTGsQhf2kYLutRDG/6w2ni0XzI84MBZ0gvd/Ng5OJ5fExf6OW+qA90M51c6k/ACD+gbX7NL/EOzkFRWcoClxdFri+audBYyVdtzbksOnFDFU86rtCcdP6bCo43VwnQl8BoDh4gVd/u9sLhbIaWqQ+TOuW1Cr/ShqOEELM0DSx223H9bx3t9dFhAVZLRPyGq4u/AcSyEsmK/Z1Qi0b5oNDdGb2bgs24yfqm2cUkhJh6kykuESWSOKQ11oDoffcTrMuuGZ5ovI3E9D1XlspT2l0FNDcQmxmk0+mN/qWeNA4pJ4+Q7xV4HYflSQtuFbZMwBoww1oBQ8IYZXGj6WHX4hu5ov6+cjZkdZmgoqKII6uKqbhSwmWMUG1HdPFiK5ELy8zpYGyEOUPDGks6zymh+2kotSzfjW3mB9XzEvisDn/bk+gaSoWqmGLecY43uLFFCd9BpZuMVmKEhI8zOWViDOvHJ/Ds6WBQzMd+Js+7DgCbJv
+ 9rQQk74L
+ /Pre2Zz3aVDLixo4I2WdIx9a44wUVkomATv9XKd+g8RNRHMpJaM8gv5HVva9qiVW8ci2mogiugFhcN8JJpX15J95fk5ueE9bWPexkEBCwfXhfnDkF1AbFJJpsyY/4XS18htkiTu1bLnv+FdLfeho4U58FMNbJryZQ13xf81tlN1I6a+yRPRAy7JI9KdgLoR5vzi11VnNEmgmxEOZge2qfa3D3grggiKl5jimZbYFgprZzGoyucBjYZ783McYTOC6gKsspCkg85o4OyxiNr5+sX1NV1kd7Td7LlM4YjmkL4JYAgfgCJLznVCNnE5J0fmskYgXlCMl41IgnM2LhjPDtgZ1sOBBeNisCud+86dw3SdidclAprEJtsxE/TlkyCPu4sI9wfbN6HdrRsFY546zlTz4HWMy8Rj7ZqxMV/QJ9UVWhl1BD4PLNOy1VRqY+t1d3TruODc3rNiwepPzuPYuWD2PeokIgx/5KnzjBBjXUQvXNw1z5osrI2ktbS4sRUKTxVfYB04Xw3lo6Dq6hlO9CzkZUNMMq5XgexrKpx+pf1stJnfTzv/eZ2cWaUDi2sYoG8Aoj2ehFlQ9WIA3AcNZCr2qAuTvRzqZ61BitGgHmOFz0YYvTgygIYAysHRue41I/0o0B
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -95,31 +97,96 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] mm: commit message falsely claims change to madvise_pageout()
---
+On Thu, Dec 10, 2026 at 05:44:14PM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [High] mm: sysfs unique ID collision in sysfs_slab_add() for
+>   KMALLOC_NORMAL
+> --
+> 
+> commit cba6402a0d073bf46de5de54db22de812a285856
+> Author: Hao Li <hao.li@linux.dev>
+> 
+> mm/slab: simplify conditional logic in new_kmalloc_cache
+> 
+> This commit simplifies the SLAB_MAY_ACCOUNT and SLAB_NO_MERGE flag
+> assignment in new_kmalloc_cache() and stops setting SLAB_NO_MERGE on
+> KMALLOC_NORMAL caches when memcg kmem accounting is enabled.
+> 
+> > diff --git a/mm/slab_common.c b/mm/slab_common.c
+> > index b369b1d9c28da..14871e2cd99a3 100644
+> > --- a/mm/slab_common.c
+> > +++ b/mm/slab_common.c
+> > @@ -1024,21 +1024,17 @@ new_kmalloc_cache(int idx, enum kmalloc_cache_type type)
+> >  		flags |= SLAB_NO_MERGE;
+> >  #endif
+> >  
+> > -	/*
+> > -	 * If memcg_kmem is enabled and this is a KMALLOC_NORMAL or
+> > -	 * KMALLOC_PARTITION_CACHES cache and not aliased with any other type,
+> > -	 * make sure it's never merged with any other cache.
+> > -	 *
+> > -	 * In other cases the kmalloc cache may end up being used for a
+> > -	 * __GFP_ACCOUNT allocation so mark it as such. The exception is a
+> > -	 * KMALLOC_NO_OBJ_EXT cache.
+> > -	 */
+> >  	if (!mem_cgroup_kmem_disabled()) {
+> > -		if (type >= KMALLOC_PARTITION_START &&
+> > -		    type <= KMALLOC_PARTITION_END &&
+> > -		    (!slab_tiny_enabled || type != KMALLOC_NORMAL))
+> > -			flags |= SLAB_NO_MERGE;
+> > -		else if (!(flags & SLAB_NO_OBJ_EXT))
+> > +		/*
+> > +		 * 1. Unconditionally set SLAB_MAY_ACCOUNT for
+> > +		 *    KMALLOC_RECLAIM, KMALLOC_DMA, and KMALLOC_CGROUP.
+> > +		 *
+> > +		 * 2. For KMALLOC_NORMAL, only set it when slab_tiny is
+> > +		 *    enabled.
+> > +		 */
+> > +		if (type > KMALLOC_PARTITION_END && type != KMALLOC_NO_OBJ_EXT)
+> > +			flags |= SLAB_MAY_ACCOUNT;
+> > +		else if (type == KMALLOC_NORMAL && slab_tiny_enabled)
+> >  			flags |= SLAB_MAY_ACCOUNT;
+> >  	}
+> 
+> [Severity: High]
+> Does removing SLAB_NO_MERGE here cause sysfs name collisions in
+> sysfs_slab_add() for KMALLOC_NORMAL caches?
+> 
+> With memcg kmem accounting enabled and default settings (slab_tiny_enabled
+> false, CONFIG_HARDENED_USERCOPY=n, CONFIG_KMALLOC_PARTITION_CACHES=n),
+> KMALLOC_NORMAL caches now have neither SLAB_NO_MERGE nor SLAB_MAY_ACCOUNT,
+> so slab_unmergeable() returns 0.
+> 
+> Meanwhile, __kmem_cache_create_args() sets SLAB_MAY_ACCOUNT on every named
+> cache.  Because SLAB_MAY_ACCOUNT is in SLAB_MERGE_SAME, find_mergeable()
+> does not merge named caches with KMALLOC_NORMAL, leaving both caches
+> separate and mergeable.
+> 
+> In mm/slub.c, sysfs_slab_add() calls create_unique_id() for every mergeable
+> cache, but create_unique_id() does not encode SLAB_MAY_ACCOUNT.  A
+> KMALLOC_NORMAL cache and a same-sized named cache therefore generate the
+> same sysfs ID (such as :0000064).
+> 
+> The second kobject_init_and_add() then fails with -EEXIST, triggering
+> boot-time sysfs_warn_dup() warnings (which panic with panic_on_warn=1) and
+> leaving /sys/kernel/slab/ entries missing.
+> 
+> Keeping SLAB_NO_MERGE on KMALLOC_NORMAL when it lacks SLAB_MAY_ACCOUNT
+> avoids the collision without changing existing /sys/kernel/slab/ names.
+> 
+> -- 
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261210124722.154275-1-hao.li@linux.dev?part=2
 
-commit 137d9e2f2b4406a402b6513ef5f43a82e5724f93
-Author: Gregory Price (Meta) <gourry@gourry.net>
+Oops, this is indeed an issue.
 
-mm/madvise: factor shared LRU folio handling
+To fix it, this patch would need to be based on top of Harry's series [1].
+With patch01 merged and the resulting condition already quite clear, this
+cleanup isn't worth the extra churn. I'll drop this patch.
 
-This commit factors the shared folio filtering and LRU handling from the
-huge-PMD and PTE paths in madvise_lru_pmd_entry() into helpers and renames
-pageout_anon_only_filter to pageout_anon_only.
+[1] https://lore.kernel.org/linux-mm/20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-1-7c680f02a734@kernel.org/
 
-> Also rename pageout_anon_only_filter to pageout_anon_only to match the
-> helper's parameter, and drop redundant parentheses from the file pageout
-> check in madvise_pageout().
-
-[Severity: Low]
-Should the reference to madvise_pageout() be dropped from the commit
-message?  This diff does not touch madvise_pageout(), as commit
-53ccaa2cfbf6 ("mm/madvise: convert madvise_vma_behavior() to use
-vma_flags_t") already removed those parentheses.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210031403.3567=
-263-1-gourry@gourry.net?part=3D2
+-- 
+Thanks,
+Hao
 
