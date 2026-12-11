@@ -1,147 +1,101 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 460F0606A31A
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 04:57:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B6EDD606A330
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 05:15:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LZ13FT5h
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=od1LoaDX
 Received: by kanga.kvack.org (Postfix)
-	id 078AD6B05B0; Thu, 10 Dec 2026 23:57:00 -0500 (EST)
+	id 9A2B26B05B2; Fri, 11 Dec 2026 00:15:07 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 050D56B05B1; Thu, 10 Dec 2026 23:57:00 -0500 (EST)
+	id 92CAE6B05B3; Fri, 11 Dec 2026 00:15:07 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E811A6B05B2; Thu, 10 Dec 2026 23:56:59 -0500 (EST)
+	id 7F49C6B05B4; Fri, 11 Dec 2026 00:15:07 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id C643F6B05B0
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 23:56:59 -0500 (EST)
-Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 36A4AA840F
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 04:56:59 +0000 (UTC)
-X-FDA: 85530492558.16.A41CB23
-Received: from mta0.migadu.com (out-87.mta0.migadu.com [91.218.175.87])
-	by imf14.hostedemail.com (Postfix) with ESMTP id 09D97100011
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 04:56:56 +0000 (UTC)
-Authentication-Results: imf14.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=LZ13FT5h;
-	spf=pass (imf14.hostedemail.com: domain of lance.yang@linux.dev designates 91.218.175.87 as permitted sender) smtp.mailfrom=lance.yang@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 568176B05B2
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 00:15:07 -0500 (EST)
+Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id CC20340929
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 05:15:06 +0000 (UTC)
+X-FDA: 85530538212.23.FEC5EF7
+Received: from mta1.migadu.com (out-249.mta1.migadu.com [95.215.58.249])
+	by imf01.hostedemail.com (Postfix) with ESMTP id 35E0140005
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 05:15:02 +0000 (UTC)
+Authentication-Results: imf01.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=od1LoaDX;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf01.hostedemail.com: domain of muchun.song@linux.dev designates 95.215.58.249 as permitted sender) smtp.mailfrom=muchun.song@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796965017;
-	b=KEWOW6ZwS1lXzeruCJzktZ1WTyw4f+E2ywmabDpRjD+6D8hW+PyI/n95vMxVz/vGfxV3rD
-	3LauckW9sPNBENXDgHnLfTcrNqfyINJ+QYJDkAPUEdRGG7SvAsiD+2NnCVluCh7i8onQP9
-	UBe+5HSZaQu9bIPNBCWd5eB1eO61GVk=
+	t=1796966105;
+	b=r1O1WnIEPP1h9bsBgjBIxxXZo5h+bAJehH0M+Gm/lSfFpEoKG777JmKnab/Q0WGnBrRk3d
+	ug0wzUC+024Ahlf09sKPz/TNwa/G0SloEdEtKFMno2Hg8AFwU6aMXPNjIITqB1STHsjZBk
+	WSlqjqmcDZolUpTm1rhIfTVHYK7ZRQM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796965017;
+	s=arc-20220608; t=1796966105;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=yv8TO78jSGHLo4OXF8e1lpHPOwF0ReNfsqAC3a4CwY8=;
-	b=n07Sc2EDz5f4McAwMTGEVapyxvtqyFwJKFmTetKiuOS1YqyVdtvlfgVxMbnY9fUQrhoVL8
-	9ecPRf6nvK5I8qCYCBfGdUExZ0d0r5lOSKKwNDLQz//C90qm3MhdwxXd6LUcyhVunt4eRn
-	dGMMVESM36ExXCsajuxc7HfsH2ABzBg=
+	bh=xCEPS7LojV4k+K2Ndg86QhZeY89zUGGhCU+cXCce68o=;
+	b=8F61qpKUO2BVrAiA9U0zUzMvDlzV1bX3v0J8YPoaeogkpKd+gEAGG5+Ay0z1Utws5yL7/p
+	RKD2rMDJbjFfXETFUw//nxP2wIYZiZkbQYBPvVJh500nlSRGYhvm5h5waVtvJq1O84Iy1B
+	gPpp4/GiztqWr2S/i4j+QyshoTdrauM=
 ARC-Authentication-Results: i=1;
-	imf14.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=LZ13FT5h;
-	spf=pass (imf14.hostedemail.com: domain of lance.yang@linux.dev designates 91.218.175.87 as permitted sender) smtp.mailfrom=lance.yang@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+	imf01.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=od1LoaDX;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf01.hostedemail.com: domain of muchun.song@linux.dev designates 95.215.58.249 as permitted sender) smtp.mailfrom=muchun.song@linux.dev
 X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=hnUFy5XGp2m7ZIXyWtPJVZoJzUndisvYsaWHv12VQTA=;
+DKIM-Signature: a=rsa-sha256; bh=r4kuq8VXuyjz00NY/ZbVTMwOphKsOpus81o6OPKqAsg=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796965014; v=1; x=1797569814;
- b=LZ13FT5hxboSha1uPCtjQw8ncIMyeBSk8Z9DplFH4iAdZzXt79ZAb95I4b5lBh8RBkKboDFP
- GzX92MkFB/3CbflRotUG/sRFtvMnxdIp2s2GB+JKAdElvFcx6SWi3Kwm6NfxS/U8VEwWdLM2UH4
- 1dQdvh+S2H7/1JGz1z7gtjoE=
+ t=1796966101; v=1; x=1797570901;
+ b=od1LoaDX8Udjs5uAbeLRqHgCYdxHLaduBGvXaHrX2jbdAR2kE2P+Kvecy7hDi+5ysO8hElSb
+ Rw30Wln+LSTAEkkTpTZV9np8llYd02U0wW4Esc0zOUUYuYCcS+CCHi0fKgsQIdY+zhyAPv+Wmfz
+ t8ZB3LzgNSR0m0Q9PXv3ZSJA=
 X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 78a90ad6e32e61ef;
-	Fri, 11 Dec 2026 04:56:53 +0000
-X-Mizu-Trace-ID: 78a90ad6e32e61ef
+Received: by smtp.migadu.com with ESMTPS id 559eb2c11c453d7a;
+	Fri, 11 Dec 2026 05:15:01 +0000
+X-Mizu-Trace-ID: 559eb2c11c453d7a
 X-Migadu-Flow: FLOW_OUT
-From: Lance Yang <lance.yang@linux.dev>
-To: david@kernel.org,
-	ljs@kernel.org
-Cc: yosry@kernel.org,
-	mhocko@suse.com,
-	roman@kernel.org,
-	shakeel.butt@linux.dev,
-	akpm@linux-foundation.org,
-	linmiaohe@huawei.com,
-	nao.horiguchi@gmail.com,
-	rppt@kernel.org,
-	pasha.tatashin@soleen.com,
-	pratyush@kernel.org,
-	graf@amazon.com,
-	jhubbard@nvidia.com,
-	peterx@redhat.com,
-	xu.xin@linux.dev,
-	chengming.zhou@linux.dev,
-	kasong@tencent.com,
-	baohua@kernel.org,
-	qi.zheng@linux.dev,
-	axelrasmussen@google.com,
-	yuanchu@google.com,
-	weixugc@google.com,
-	baoquan.he@linux.dev,
-	baolin.wang@linux.alibaba.com,
-	ziy@nvidia.com,
-	matthew.brost@intel.com,
-	joshua.hahnjy@gmail.com,
-	byungchul@sk.com,
-	gourry@gourry.net,
-	ying.huang@linux.alibaba.com,
-	apopple@nvidia.com,
-	rientjes@google.com,
-	vbabka@kernel.org,
-	harry@kernel.org,
-	hao.li@linux.dev,
-	cl@gentwo.org,
-	roman.gushchin@linux.dev,
-	chrisl@kernel.org,
-	shikemeng@huaweicloud.com,
-	nphamcs@gmail.com,
-	youngjun.park@lge.com,
-	liam@infradead.org,
-	nico.pache@linux.dev,
-	ryan.roberts@arm.com,
-	dev.jain@arm.com,
-	lance.yang@linux.dev,
-	usama.arif@linux.dev,
-	kas@kernel.org,
-	dennis@kernel.org,
-	tj@kernel.org,
-	hannes@cmpxchg.org,
-	muchun.song@linux.dev,
-	surenb@google.com,
-	pfalcato@suse.de,
-	jannh@google.com,
-	riel@surriel.com,
-	jgg@ziepe.ca,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 02/17] MAINTAINERS: remove inactive memcg maintainer
-Date: Fri, 11 Dec 2026 12:56:43 +0800
-Message-ID: <20261211045643.54047-1-lance.yang@linux.dev>
-X-Mailer: git-send-email 2.49.0
-In-Reply-To: <85eb6580-a1da-498e-a554-5e91e33267f6@kernel.org>
-References: <85eb6580-a1da-498e-a554-5e91e33267f6@kernel.org>
+Content-Type: text/plain;
+	charset=us-ascii
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 09D97100011
-X-Stat-Signature: jpy1d13rbd8ard3he119hehx5p7jjzpj
-X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH v2] ipc/shm: fix SHM_HUGETLB size overflow in newseg()
+From: Muchun Song <muchun.song@linux.dev>
+In-Reply-To: <20261210150743.613959-1-vernon2gm@gmail.com>
+Date: Fri, 11 Dec 2026 13:14:47 +0800
+Cc: Muchun Song <muchun.song@linux.dev>,
+ David Hildenbrand <david@kernel.org>,
+ akpm@linux-foundation.org,
+ osalvador@suse.de,
+ manfred@colorfullife.com,
+ dave@stgolabs.net,
+ nao.horiguchi@gmail.com,
+ Johannes Weiner <hannes@cmpxchg.org>,
+ linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org,
+ Vernon Yang <yanglincheng@kylinos.cn>,
+ stable@vger.kernel.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <B1F09D22-DFA9-4932-A4E5-442014120D8B@linux.dev>
+References: <20261210150743.613959-1-vernon2gm@gmail.com>
+To: Vernon Yang <vernon2gm@gmail.com>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+X-Stat-Signature: 6go15ny9xxw9jz58t18u7585krm8cb7h
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1796965016-365571
-X-HE-Meta: U2FsdGVkX1/+K1+yLs6pt8Hsapdfux7bAqya5St4hmIalow6FivOWFHag1Znk52bIYzM38bznqAnPgUd1LOQQ5D/IuArjB+n2TPYRJZo2fpK/h/F9ytp6HCQkbGO36XuwmPjDve05fiqTDdgRPx8mKR5Q1vxDF7drqr6dXUxO+EI5Pb85kDX2vCyLeQZQICPiS/XClaaaie1QFmjEYq22e5NWYtheK+JRBQpGD+UWbOuKTRgiTjj3nMJNHMz/o7W0jdRtHiLmaz0Mzh+nO7CdrkDuj7rIFpatgzBMq+VUnTAHG2aQ26I2/2ZNZJABnVQAt+0Bm7MZZjNgLnT3jjoJsYvbY6z8HyNlRc2MN/6em2bV377U0s1KwqR63t+9L59O0ick0xDggpFXhb9teTGDS0aSsV3TxY85PQ0wK0o7QtQeLCGUHAjOfTItYWipMZ3ZBeQTj2VKTJkGE7b5WT1Jh9JFeedBA3keW7pOnkiLqEnJItigsMWhjImsUSkbnZRcbToo3pVLvT9GnAw7ITQBGNqBOljXlWqWg1JcnagZKsHcVZFsgBDKWkDlmepgrTy2soEVRj6rCK9k6ufoYcHon461mPM7pPGUW7793qD7rervDeboq0uZapWqhwNxz++GEcCFULsu9AJrYUiGmDnDriL47M0HPmAPe6qucCHMT4RiLeejf6l4eqV2BOLl15WOaUqHE3h5yuNdcI4UIGRUWQg7hoxk8L5XZJogZ1IX0INJckNkKtntKjaiWT274NoboS117CarsxaA0jip4cONbkZvEpQwJXKCDgKmH8ot5IF9D9k8B2RZd6CF4dmIZvIpbNJ88fMQS4H1QoBM1Wpy5W9/fXTfH0PXevbpptvNZx3Pgz3MSRAJxCPFYnn1oa9gEt/Q7raSuBUSj82g4DKRw9jHWHdOuFtvNlRc/PHHT2pnRR9HOxnlpU3PlcQsAU9JGLI52W2AZZuGNDbbw9
- CupruKIz
- FRFtjYY/xdRtE2qBaFfW6zc3ZAaqBSozsbpmuyfC9tGM9Aj9FocbeSOObJOq7eTxj2gqC5ZkuTlD3xxKUSVujG0vB09ZYl2XJ1xlG5vCyDHJzHgDb/PO58nt6FevkZ9FABPv17fMPUFD/2N8iNrBHZgK6lJNjm2ZXMc2wudrjKAAJ/jbu/LAz9ly3t2zoWIBX6PJYUUeP9IddKxE9W8aRfXy5hjnQC+KBALncX6di5C6pZQzyDU7zCHZ/96cfTAlXZAnNg8Py/R8i8TZsnNTIje4/AgAP0O4j7MGBuwsPzWdikzT7unVKgXfdOoRHm7hc4hoFddoGTf9F7iGS0pZo7sUzo4azRoIcWFLBUWTJEcVMjqhV37+lHvhmI4vbh2+gMpAvJ8b27w4PdEJlj2YzBgmmtcHnSP2Yq+ORCss1I89BmrGTdX6DblyJzz40bnTyRl3xh717TDqHWFHVOwUVJhabwu2sllU4onLqOvQK9CL2bdhywc5wqa2k3OzGF5dChBmr7gaNfuHMwE4k1Ao+kQOrLkqKMBaU9a2/iF/IItAJcT0E5siwKjK7JsP0V2zT1UsG
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Rspam-User:
+X-Rspamd-Queue-Id: 35E0140005
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1796966102-982086
+X-HE-Meta: U2FsdGVkX18BfJFR1lx7saouNvh+dohuGzgldvwWZwnLMbkt8KQKM7foE7SxW7LqC6B1e+lyNp6ZNs1/tId2zx/DBkVIzC27s7mfbr/txGEBI7TCEzi0bhVz07/BH/APM5iETzs6VPEnFNiSZ25w1LBJoNKNycjMRWE4hVPS0UAqOhEkfMp8IJUbZ2ssguNR5dvZPtlysdbQmpoxWLN/bdNPG84aZFNQ5AxsXy/UK1ap9fIqdYLiAPBISbWzHBAc4YlOJ2ekbp9xSjJYos87cjzyxGX9NRwCfv2lzGOW12r92O9sSSTH0bxg9ghztEA4U+5ASy4CVKjD2A9EftTS/xqsPKQoASDDvCYGdCMuJCLm/ebrmIZ274Zig/U0alhg8wU6hNpauRr6D9YLPcEE6tWqEFADmcUSSIaD+KIt9HOfSwjiaawYOqIr9Tu1a6eVBvpvCFCuIjx6KCUbZthhkMkKkBImxj6cqoeM8zzjPcW612YGzgkxX/6mQNHFSTOdn4L1qohCJLHDQCTZJ+KP5Ct2MJ1hjRU2f0LZGBWuWNA+rRlUMjFSXxGdzaaEsZ+Pf24t7TykECBt4W3nnQDc44UnuV29ZKS5tEnu6wMbFPhfT2B2OBaJoM0bQl1ufRkjXDZsMKmI7xm+3sRmp6xCH8wsVs+f94jXpJyCxqDN2u9escN1ZmWGdff8t0tXG7l72xLLH2gFhbll26IqXBpxINOw759n4fDwx8OcDcyzGw5LVb7Eptd3s1rwXrX3msJYxygbezd4rCL7wn5M2N15Md54jOGHsq6Iz7MpeWO2om3XlQ08cC+43f9tJmcMvKfosRxFl6h3XIfUQn3CpFnxtPfm0b53+BzVD2L3bcWq+mabdrbxoDxPOqmgayZc0imLJVxphldEYMhfWA0ho45zwtMWgGoA+RbvxqHeh/Zpbsu/mTLoE5YRSUlqgeEKlNgOK1nhXcuTueaISHDbS2A
+ vW1FWykB
+ S24729sdGvi3j3AbkSLD27sNFVZUy6mnvcEPqHADd4Pznf97nxcc3ljqTIEfkleKNjpQV/UVhxid1UIQLAPvA0JtSKC4pMDm2CWXNvjDyTWf3BWPm+H8f3837tyPG3RslFcOJfElk+ms79tgtsBXwAY74NPalpjXVAqL8RJuJgDPIvSfXSta+eqBexVSJg0d6+ZmJCgFcOLKFtV1yhrmkCkG8eORM/7lBoP4BsOXg6bUPvZPFKOMqlgklRnKM9YYGWXFlPf/7DmhjAjnmo4HFSAu2ENQMhw5M0wBfOuBwU0guCxSCe8bDPUJuUkRYmxIH5CvALuhvbSdIWhUzj/7niLuKYavN8rerN66MBeGAUd+arQNKAGpR+eQlD4waJ5Z0RKX9Qm3gDZQykeNGYWN7IFr/bsiYXO91dJLxNdTgvCC1LDWC0GX/M4lzdC49oXGiIQ2tJRU+7kynA/jEi6fmwgpmLyYdB3pncgDD/UwZUQTLSyYmGbadyBJcaq4zBOG5PtTF9zeNhOk1Ysxhrx/qz+esyr2shrdkZAbm3qM2U9JFcI3qeKcpiH/0Zt0kqtZsVizocktDLRCQHo6UQtjlkApfojEmYviE/bQ9Hd5MQRPz9wiNfzcULn5HlKqS6kq4QiOXi8mLKwLQTvnITXN/hZNrBqCCUiOZzON4c64DJFIeBYJkYNG6dIdwTWOtkiIBJz2EvnsWOp11w4Y=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -151,90 +105,76 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Thu, Dec 10, 2026 at 09:09:56PM +0100, David Hildenbrand (Arm) wrote:
->On 12/10/26 20:57, Yosry Ahmed wrote:
->> On Thu, Dec 10, 2026 at 11:52 AM David Hildenbrand (Arm)
->> <david@kernel.org> wrote:
->>>
->>> On 12/10/26 20:33, Yosry Ahmed wrote:
->>>>
->>>> Thanks for reconsidering, but please see Roman's other response (which
->>>> I also whole-heartedly agree with). It's not just about the time
->>>> window.
->>>
->>> Well, to a big degree it is.
->>>
->>> As I wrote in my other reply:
->>>
->>> "
->>> Maintainers that are permanently inactive are not maintainers anymore, I think
->>> that's clear. I'd consider 6 months already borderline ... but life is full of
->>> surprises so there can be valid cases where that's not the case.
->>> "
->>>
->>> So sure, if we expect people to actually maintain again soon, there are
->>> certainly cases where we should have exactly this discussion.
->>>
->>> If this whole discussion encourages people to actually maintain again or review
->>> more, that is *great success*. Lorenzo's push then actually helped remind people
->>> what they signed up for.
->>>
->>> You say "that people should talk about it and decide, not solely based on the
->>> stats." -- and that's precisely what we are doing here I would say?
->>>
->>> I mean, this is patch review. This stuff is not committed upstream yet.
->> 
->> Some comments on the series made it seem like this was a data-driven
->> decision that was kinda already made, not a discussion. Maybe I
->> misread the room :)
->
->People took it very personal, and I can understand why that happened (and it's a
->shame that it happened) :) That's why we hear statements like "kicking people
->out", when that's really not the goal of this.
->
->You have to start somewhere. No/little upstream engagement is a clear sign that
->something is very off. So coming up with the list certainly is data driven (I
->don't know how else one could find stale entries really).
 
-Fully agree with David here, and genuinely appreciate Lorenzo taking on
-such a thankless cleanup. Nobody enjoys sending patches like this, yet
-mm really needs it.
+> On Dec 10, 2026, at 23:07, Vernon Yang <vernon2gm@gmail.com> wrote:
+>=20
+> From: Vernon Yang <yanglincheng@kylinos.cn>
+>=20
+> Two missing size overflow checks on the SHM_HUGETLB path in newseg()
+> allow shmget() to create invalid shared memory segments:
+>=20
+> 1. hugesize =3D ALIGN(size, huge_page_size(hs)) can wrap to 0 when
+>   huge_page_size(hs) > 16 MiB (e.g. 1 GiB) and size is near SHMMAX.
+>   This creates an unattachable segment backed by a 0-byte inode with
+>   no reserved hugepages while charging ns->shm_tot.
+>=20
+> 2. hugesize is passed to hugetlb_file_setup() and assigned to signed
+>   loff_t inode->i_size without checking MAX_LFS_FILESIZE. With
+>   SHM_NORESERVE and hugesize > LLONG_MAX, hugetlb_reserve_pages()
+>   succeeds and leaves an inode with a negative i_size.
+>=20
+> So check for ALIGN() wraparound and (u64)hugesize > MAX_LFS_FILESIZE =
+in
+> newseg(), returning -EINVAL for both.
+>=20
+> Fixes: af73e4d9506d ("hugetlbfs: fix mmap failure in unaligned size =
+request")
+> Closes: =
+https://sashiko.dev/#/bug/linux-839d5886-6759-40eb-860b-64bf7599f112
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Vernon Yang <yanglincheng@kylinos.cn>
+> ---
+> Changes in v2:
+> - Move the MAX_LFS_FILESIZE check from hugetlb_file_setup() into =
+newseg()
+>  so oversized MAP_ANONYMOUS | MAP_HUGETLB mmap() calls preserve their
+>  existing error codes (e.g., -ENOMEM instead of -EINVAL on 64-bit).
+> - Cast hugesize to u64 before comparing against MAX_LFS_FILESIZE to =
+avoid
+>  a -Wtautological-constant-out-of-range-compare warning on 32-bit W=3D1
+>  builds.
+> - =
+https://lore.kernel.org/all/20261208130536.291507-1-vernon2gm@gmail.com/
+>=20
+> ipc/shm.c | 4 ++++
+> 1 file changed, 4 insertions(+)
+>=20
+> diff --git a/ipc/shm.c b/ipc/shm.c
+> index 83ac223352ba..2e31ce05715a 100644
+> --- a/ipc/shm.c
+> +++ b/ipc/shm.c
+> @@ -748,6 +748,10 @@ static int newseg(struct ipc_namespace *ns, =
+struct ipc_params *params)
+> 			goto no_file;
+> 		}
+> 		hugesize =3D ALIGN(size, huge_page_size(hs));
+> +		if (hugesize < size || (u64)hugesize > MAX_LFS_FILESIZE) =
+{
 
-Stale M/R entries in MAINTAINERS aren't harmless. Contributors send
-patches expecting reviews that never come, while a handful of active folks
-end up doing all the heavy lifting with everyone still wearing the same
-M/R hat.
+The first part of the check is quite unintuitive. My recommendation is =
+to add a short
+comment to explain it.
 
-Keeping a role without the responsibility isn't healthy anywhere, whether
-in a community, a company, or a family.
+Thanks.
 
->(a lot of upstream engagement is not necessarily a good metric whether somebody
->should keep being a maintainer ... but that's a different discussion)
->
->I expect the same discussion we would have on any other patch review. (note that
->I didn't ack the patches for exactly that reason)
->
->"I was very busy with other community work throughout the last year, but I
->expect to be more active again soon, so let's keep me listed to see how the next
->moths go" to me would be a perfectly reasonable reply.
->
->But so would be "Yes, I really don't have the capacity, but I would love to
->help. being CCed on mails (Reviewer) is sufficient for that."
->
->But I would want people to be honest with themselves.
+> +			error =3D -EINVAL;
+> +			goto no_file;
+> +		}
+>=20
+> 		/* hugetlb_file_setup applies strict accounting */
+> 		if (has_no_reserve)
+> --
+> 2.56.0
+>=20
 
-+1. Far better to step off MAINTAINERS when review bandwidth isn't there.
-Stepping back doesn't take away from anyone's past work or care for mm.
-Once bandwidth returns, showing up with reviews and patches comes first,
-and re-adding an entry takes one patch.
-
->
->Side note: If we have reviewer/maintainers that each review 0.5% of the patches,
->we only need 200 of them to get each patch reviewed on average ;)
->
->-- 
->Cheers,
->
->David
->
 
