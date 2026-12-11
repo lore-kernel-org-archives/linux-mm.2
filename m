@@ -1,129 +1,106 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 31CA3606A32E
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 19:28:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 231CB606A325
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 19:29:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i/gAjmuj
+	dkim=pass (1024-bit key, unprotected) header.d=8alias.com header.i=@8alias.com header.a=rsa-sha256 header.s=dkim header.b=EbykwHi3
 Received: by kanga.kvack.org (Postfix)
-	id 4F4306B05E3; Fri, 11 Dec 2026 14:28:53 -0500 (EST)
+	id 061DF6B05E5; Fri, 11 Dec 2026 14:29:25 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 4A6E96B05E5; Fri, 11 Dec 2026 14:28:53 -0500 (EST)
+	id 03A4A6B05E7; Fri, 11 Dec 2026 14:29:24 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 3BA8D6B05E6; Fri, 11 Dec 2026 14:28:53 -0500 (EST)
+	id EB9446B05E8; Fri, 11 Dec 2026 14:29:24 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 1B42C6B05E3
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 14:28:53 -0500 (EST)
-Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id B3291A0BBE
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 19:28:52 +0000 (UTC)
-X-FDA: 85532689704.06.5E64F27
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf25.hostedemail.com (Postfix) with ESMTP id EED50A0012
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 19:28:50 +0000 (UTC)
-Authentication-Results: imf25.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="i/gAjmuj";
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf25.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797017331;
-	b=11oilAUBsnJ/rrjFtSnDJBaIrljW2SXfvbR5n/7BS42nj9GGHlax+jnTsRwXeNQW2Tz6sf
-	2h0d/zfDT6sq9jlehqK6W5zJRqMiFC4t0ScR2GLWpzSv/FZnwNKLqvhKx+VhVgQT8Y+F78
-	0051bJYEQetB48iP7BvNfKVrPVNYJM4=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797017331;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id C71EC6B05E5
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 14:29:24 -0500 (EST)
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 5146680B65
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 19:29:24 +0000 (UTC)
+X-FDA: 85532691048.07.A19A29F
+Received: from mail-200170.simplelogin.co (mail-200170.simplelogin.co [176.119.200.170])
+	by imf20.hostedemail.com (Postfix) with ESMTP id 6909B1C0002
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 19:29:22 +0000 (UTC)
+Authentication-Results: imf20.hostedemail.com;
+	dkim=pass header.d=8alias.com header.s=dkim header.b=EbykwHi3;
+	spf=pass (imf20.hostedemail.com: domain of sl.lmysyibrha2tgobwgaytamrmeazdmmbqgm3dsxi.m6y2nrskr6who@8alias.com designates 176.119.200.170 as permitted sender) smtp.mailfrom=sl.lmysyibrha2tgobwgaytamrmeazdmmbqgm3dsxi.m6y2nrskr6who@8alias.com;
+	dmarc=pass (policy=quarantine) header.from=8alias.com;
+	arc=pass ("simplelogin.co:s=arc-20230626:i=1")
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1797017362;
+	b=eI5K1v5YepegNMv2WJH3nQhkDqRQdOzkfvbIeCiV/a/L1UQ7CKBmokTFQKbafZA4Jlrp6L
+	m/SL7tCs75tAdvAs8jxiYVqyaXr+mwFPjGc2+zJkw6/GaaikUG8XqKVodfMbQZwHZa0LiC
+	bwsYgQqe7w/FYqnehr2vquAF4+MToG4=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1797017362;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=+kpEhbSrQE3H92t3vV5V6ElCuZlvLZxI9wHM14KM54A=;
-	b=a5ZvtpHjKnHfa1UJdF1ByO9dy2/QIYTxKnDZfv5aFS4yAR//OhXmUvFba3H0WiA4EBTXrO
-	k551h86Ulqg/4w3C8A7gWpYms2BZyZ4UTvPku+/JqnmuORygm+GNUgvgH4s1Y9gQBecQvt
-	jxqowXXLwqoZqtEpkMrLp9PhGpE6t/w=
-ARC-Authentication-Results: i=1;
-	imf25.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="i/gAjmuj";
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf25.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 6500343A6C;
-	Fri, 11 Dec 2026 19:28:49 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AF7F1F01562;
-	Fri, 11 Dec 2026 19:28:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797017329;
-	bh=+kpEhbSrQE3H92t3vV5V6ElCuZlvLZxI9wHM14KM54A=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=i/gAjmuj6isX0FLKsVnv3OHSFTH/ClR4ooiy2RbkMq/WjXWO+n9ROTu7C3c2O7qyx
-	 yD1o4p0AFaDG3JMskfAA4cQ/hZ8kNdLSFpx5uKuHRU+UjOyuzIVGmL87g0ndqBoBff
-	 96MY7gHfYPq5EyyI/0a6ZXqBMx2Khg86FmpkHVqnVPLqzdHs7O4JqEks5kQwa47vtf
-	 DZtrmlu7bvTAMRXCV2vgCujUzuCNJEM0yyeWhNhe9ug6XpG868c79fBGczs/Rwabpf
-	 wM9yJkfPxHuH+GydnY1TRdA+FJJNv5qe3fvyTpGVsgQXe4mxEC+ovanrnz3dzlH6is
-	 l2qFKTSbCRL5A==
-Message-ID: <sashiko-outbox-264407@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 61/65] dax/kmem: add a private memory mode
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, "Yury
- Norov" <yury.norov@gmail.com>, "Rasmus Villemoes" <linux@rasmusvillemoes.dk>, "David
- Hildenbrand" <david@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, "Vlastimil
- Babka" <vbabka@kernel.org>, "Mike Rapoport" <rppt@kernel.org>, "Michal
- Hocko" <mhocko@suse.com>, "Andrew Morton" <akpm@linux-foundation.org>, "Oscar
- Salvador" <osalvador@suse.de>, "Johannes Weiner" <hannes@cmpxchg.org>, "Suren
- Baghdasaryan" <surenb@google.com>, "Brendan Jackman" <brendan.jackman@linux.dev>, "Zi
- Yan" <ziy@nvidia.com>, "Harry Yoo" <harry@kernel.org>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah
- Khan" <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Greg
- Kroah-Hartman" <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>, "Danilo
- Krummrich" <dakr@kernel.org>, "Johan Hovold" <johan@kernel.org>, "Joshua
- Hahn" <joshua.hahnjy@gmail.com>, "Rakie Kim" <rakie.kim@sk.com>, "Ying
- Huang" <ying.huang@linux.alibaba.com>, "Matthew Brost" <matthew.brost@intel.com>, "Byungchul
- Park" <byungchul@sk.com>, "Alistair Popple" <apopple@nvidia.com>, "SJ Park" <sj@kernel.org>, "Ingo
- Molnar" <mingo@redhat.com>, "Peter Zijlstra" <peterz@infradead.org>, "Juri
- Lelli" <juri.lelli@redhat.com>, "Vincent Guittot" <vincent.guittot@linaro.org>, "Dietmar
- Eggemann" <dietmar.eggemann@arm.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Ben
- Segall" <bsegall@google.com>, "Mel Gorman" <mgorman@suse.de>, "Valentin
- Schneider" <vschneid@redhat.com>, "K Prateek Nayak" <kprateek.nayak@amd.com>, "Kees
- Cook" <kees@kernel.org>, "Michal Hocko" <mhocko@kernel.org>, "Qi Zheng" <qi.zheng@linux.dev>, "Shakeel
- Butt" <shakeel.butt@linux.dev>, "Kairui Song" <kasong@tencent.com>, "Barry
- Song" <baohua@kernel.org>, "Axel Rasmussen" <axelrasmussen@google.com>, "Yuanchu
- Xie" <yuanchu@google.com>, "Wei Xu" <weixugc@google.com>, "Baoquan He" <baoquan.he@linux.dev>, "Baolin
- Wang" <baolin.wang@linux.alibaba.com>, "David Rientjes" <rientjes@google.com>, "Len
- Brown" <lenb@kernel.org>, "Pavel Machek" <pavel@kernel.org>, "Nico Pache" <nico.pache@linux.dev>, "Ryan
- Roberts" <ryan.roberts@arm.com>, "Dev Jain" <dev.jain@arm.com>, "Lance Yang" <lance.yang@linux.dev>, "Usama
- Arif" <usama.arif@linux.dev>, "Kiryl Shutsemau" <kas@kernel.org>, "Xu Xin" <xu.xin@linux.dev>, "Chengming
- Zhou" <chengming.zhou@linux.dev>, "Lorenzo Stoakes" <ljs@kernel.org>, "Pedro
- Falcato" <pfalcato@suse.de>, "Jann Horn" <jannh@google.com>, "Chris Li" <chrisl@kernel.org>, "Kemeng
- Shi" <shikemeng@huaweicloud.com>, "Nhat Pham" <nphamcs@gmail.com>, "Youngjun
- Park" <youngjun.park@lge.com>, =?utf-8?b?TWF0dGhldyBXaWxjb3ggKE9yYWNs?=
- =?utf-8?b?ZSk=?= <willy@infradead.org>, "Jan Kara" <jack@suse.cz>, "Waiman
- Long" <longman@redhat.com>, "Ridong Chen" <ridong.chen@linux.dev>, "Tejun
- Heo" <tj@kernel.org>, =?utf-8?b?TWljaGFsIEtvdXRuw70=?= <mkoutny@suse.com>, "Dave
- Chinner" <david@fromorbit.com>, "Roman Gushchin" <roman.gushchin@linux.dev>, "Muchun
- Song" <muchun.song@linux.dev>, "Dan Williams" <djbw@kernel.org>, "Vishal
- Verma" <vishal.l.verma@intel.com>, "Dave Jiang" <dave.jiang@intel.com>, "Alison
- Schofield" <alison.schofield@intel.com>, "Shuah Khan" <shuah@kernel.org>
-Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org, damon@lists.linux.dev, nvdimm@lists.linux.dev
-In-Reply-To: <20261211-private-numa-nodes-v7-61-1be29f58c80f@gourry.net>
-References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
- <20261211-private-numa-nodes-v7-61-1be29f58c80f@gourry.net>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	bh=o+FIYh9kEX5oLfn0Oe1hi/VPceO42yiP+E3pqV2l978=;
+	b=L5hwBtZR4iqLR9Ap/HDX3PpJSdLZg+8FDWKDdecvdlrf/CS3CXgiHmiYqFFtT8URudZvst
+	mZUumEzlSZMTRApJec3qTxs00+l1NzeTsqoCjyM8lJsSde/Dk6LSLpxN58b0rCHPSiN/Uh
+	S0vh7hKfxdDqjq6wLnKDRdxdTSO0TXk=
+ARC-Authentication-Results: i=2;
+	imf20.hostedemail.com;
+	dkim=pass header.d=8alias.com header.s=dkim header.b=EbykwHi3;
+	spf=pass (imf20.hostedemail.com: domain of sl.lmysyibrha2tgobwgaytamrmeazdmmbqgm3dsxi.m6y2nrskr6who@8alias.com designates 176.119.200.170 as permitted sender) smtp.mailfrom=sl.lmysyibrha2tgobwgaytamrmeazdmmbqgm3dsxi.m6y2nrskr6who@8alias.com;
+	dmarc=pass (policy=quarantine) header.from=8alias.com;
+	arc=pass ("simplelogin.co:s=arc-20230626:i=1")
+ARC-Seal: i=1; a=rsa-sha256; d=simplelogin.co; s=arc-20230626; t=1797017361;
+	cv=none; b=X2JfkEGSyqOf80q813c1fngTEowCGHFUBiUqNP8o98UixPQEbYFRXfEt0jVgk/iaoKUYaDeSxBcUfBtBB0HfvR0i98s9meSfjUKFn62i3C/DfAyC3rFIEuIIpO5jOqXBpfvme+9cU20ieQDCC7UY5BrwhVMf4U5YO51n1zKwhj8v3Di8+bglLt58pXzc4M80ypwl7s91+jP46RItlnqr1ePl9KAcZF5O6zOhU03zC7FC4WEIKpC4kCe+tZt9moD+t+zOyPyyXG6Kr6bftPxJT8MfbFe92sAFoAsb/4IxWXcS7BY3kMVQvfk48EI42nYfko2rsYb1y6eSDYgh5b1W8Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; d=simplelogin.co; s=arc-20230626;
+	t=1797017361; c=relaxed/simple;
+	bh=o+FIYh9kEX5oLfn0Oe1hi/VPceO42yiP+E3pqV2l978=;
+	h=Date:Subject:In-Reply-To:From:To:Cc:References; b=HffE6A1quQGD9nG7q0ZUuZfc1hnITjFiIwl343/1BriPT6XHccJ7zrD+KYZt5wcWyhHltqa2x/bs9AIJqwXfn7SeIiXufQNXjriQpiasA4C17MY/z7ba2d4/nGdAVWbytWZsHcdFFvA4nugRhcJj7lrRj2Zw+20ZpoC8eQA3z4jWtL0x2U8v7HrewyJdXmDOmvnb81VRSIlCwnQ8swItQof9rR7kYDoq7wICSvMzT1tX3uJ0+N/4O4qwXKxuupBb9udTzH4kNALrZXu6Oe6yQTQHeIPPo2Maz63nMfnrf4VRVzgc3SLfac7+pSrpmcXZbFQgNLPhGuY37r8pHZJLeA==
+ARC-Authentication-Results: i=1; mail.protonmail.ch
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=8alias.com; s=dkim;
+	t=1797017360;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=o+FIYh9kEX5oLfn0Oe1hi/VPceO42yiP+E3pqV2l978=;
+	b=EbykwHi3RqvctM2X2vGdA3sG/yAdzjY8IvY1ESNcI0KGEJ80d62JaEsa+1VHbmTEvoQ44B
+	vzDwvoqzIIRedlWU+BRrVTzeztHIz4qLC/ReNDdrDeS1CFKB8YvkMZ9WtwN6aFz3QYtzPx
+	y/+g0yEOJXoW2dt3LlKghBWhymIbpOA=
+Date: Fri, 11 Dec 2026 19:29:10 +0000
+Subject: Re: [PATCH RESEND 6.12.y 0/2] Fix ioremap of addresses above 4 GiB on
+ x86-32 PAE
+In-Reply-To: <b264c510-1bdb-4b1c-a5e3-43b6b30a4d19@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 19:28:42 +0000
-X-Stat-Signature: opniq9x1sgh7hn1b5ifuppcyo4pufnje
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+From: =?utf-8?q?Radek_Marci=C5=88a?= <github.unusual340@8alias.com>
+To: Dave Hansen <dave.hansen@intel.com>,Sasha Levin
+ <sashal@kernel.org>,stable@vger.kernel.org
+Cc: Thomas Gleixner <tglx@kernel.org>,Ingo Molnar <mingo@redhat.com>,Borislav
+ Petkov <bp@alien8.de>,Dave Hansen
+ <dave.hansen@linux.intel.com>,x86@kernel.org,Andrew Morton
+ <akpm@linux-foundation.org>,David Hildenbrand
+ <david@kernel.org>,linux-mm@kvack.org,Arnd Bergmann <arnd@arndb.de>,Michael
+ Kelley <mhkelley58@gmail.com>,linux-kernel@vger.kernel.org
+Message-ID: <179701735704.6.3040549551865701971.1853860078@8alias.com>
+References: <179693390501.7.3488757405834672446.1850839084@8alias.com>
+ <2026-12-11-1-daily-reply-0022@kernel.org>
+ <b264c510-1bdb-4b1c-a5e3-43b6b30a4d19@intel.com>
+X-SimpleLogin-Type: Reply
+X-SimpleLogin-EmailLog-ID: 1853860102
+X-SimpleLogin-Want-Signing: yes
+X-Stat-Signature: n1scg4wtkqserotawrf4rcy6guyqb66h
 X-Rspam-User:
-X-Rspamd-Queue-Id: EED50A0012
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1797017330-166245
-X-HE-Meta: U2FsdGVkX19/tFItpyZeC1ZJGnCms/n7MIDfTcWlQCM7uGGxMJnMAwV2Xk9NaFv8Me4ZbcqVyAOQo6yQZW2jdMLRZWMWANiYBHlUnfiuJxhldBC+vDEr5bctQlV4+Sa77jWRWX7bO/Mpzq1NERZbVb6/jKf4NgEo+vG6M4qZM/T1MZRS+7YuhHDRgwKkWdfIAKYeNAcRFUnA0WJ2Gj9r8hre39UR/02+lYaFoAgnWZwcA9Re5qQQnl2zvV95smjwJ1+u8FNUwVX1gWAxRT9xscJ81Nmadw98r/2TRv2x2q0aX3Y8TilJIp3MuOIKnqmtsqmJTIps81AnSdlId8kV0pGz2o6ObYzeORkfPc9877dBRAhgmWH5b8uE2NzX+jIDoXMhnh9kO297QU7XmH6Ijco+wpxcSIa1KVj7l8PaKIvo7X1HoGDgapeY9YBKOTykCnpXSklLZ4/kTEapv9EuSBA9yer1fd+Ey5bcbGzEgHydiL5XaE3/e4NBS83vuISXv6Db74g3L/c9LNKL+Z14aLrLNYDAWCA8Cfo+SZ1Fbe+DeUc1uTuT55D1mdLzJzJH68uguoPSifjpRgQ1Up3GbeoJP7lBwPegxrEirWHAOTXEhEn1rJ82qq1OWV1+wNYYpbGpMVSWGGp+WNDwYUxLqfToCfHsmKRmOYyJhqfhG2jOMykH064tu9rkFBBEH9kB8CBj8GrprzksPB/41GN1zPL6Zp3D1wyPy54xVW6Fp4MucW9rYwmBm5XdFqIRIaN8pXNGACcm6tUTmfkNOW7hWXFNndhgyPdzbHYehhwfvEJeCeyFWQ5sO3/DclAECbgNYind2cSh91a2mgu2byHQp1p5YnSy0vCg1o5zyEVJtg37S81Qamy5+WhfEaLyWXNOx/rdX2FCxF/Vl+VOfAvK3HHj8z7qojdk6GGy0h8+BX8cwIvzBRtHDbGP7/ih1wuutTgQ88ByYX6FQwPkwpc
- SKTAycdp
- KiCnlwxBYpyxzTP4wuosHZvwzgw/8MKoPWdZ6zHUBwp0nmVMqSbi+tjgUXO7TqpEQ1ilaN1VyzTD5x+xbib8GrZlNmjS+7mgT0QK0kWEnuEQ1v4mX8DRThjff27eD0k7HtCrwftAF+3KBlGJrJctPkthOxp0MvdNv+1ie/vRCuxeiCHWnEXIh6IsI4ESRIxIx2GnQ9yK/Ihr7U96ZEYUKiR79GZdMkIbnahdngeSK7d9lX+YTcMTWd/ztB0fWr0TjmeyeH+FKBU9asEJaaafzmzcCx/6BSS1PHcuJ80XCRJ5VfemVNEGd8oRyzHqdnMC+lGAIH2xkqVVfaD7D8/q8d4fAJHu4AdW78LbXrxCHYTsDExwyLXuXPkhddnTM0mnkmAWMsk5n9eCGm/QMfDsooDNjvfdR5nmRl5qjw9W4kO4mfL5AVq5NqL7nxxnAO4RUs1rLgwH403qYYDZDJ9HHkwcOXlYGh9C44j6vXq16orhR1RnsOIxOE5zG2qptlHjVO4uG+DqwP/H6w1AX/VkFbdEY5yDel3PeJNze4Sx3Rnx9fAVRmp8GxTqMaeuEPYs5HOFEtdrfl4yBaTtJeFjfX/VkqVBWm49FuwJM0DzT4fVVUM8DPbfXn+TPwERJmZrgWoHFXltXyo9en3HtejZNQNbKyMXGvQnFJf6vfTP46z5UtztCg0lUoChkMWxRON8miFHrIW4Cbmzv2zTvZPEpKD745qU7g64Kank3QDbwjR8FTrxlpWU/qHgQ7aMSsiFE39RFJgL0l1rzbpMxc7mo4wQZYuCGK7LyfEgIf74WMYVm2Jfj3KgtV4p0vBGs6xXZP7NSRUcJnI8m12X90EERchA85HEZioIcv3rBse3KOP1tR0nls23vJc+ZHx2xGRNvnWAy
+X-Rspamd-Queue-Id: 6909B1C0002
+X-Rspamd-Server: rspam09
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1797017362-789101
+X-HE-Meta: U2FsdGVkX1+NinpznTK6b6ND5LNcwC6S2bLlb96cXrPxCRDxdZpKvZIyiMLy9bDN7b7xc7ndYe/5eM6YWM4nVhvaZ57kRVZBKx/8CMLpZDyw047UoJokgOhLTcbBlvvq9q8EJ0J/011oMPjs/RihLzbq1yuMD3YZrrA0l2xZ9GYfmFZs7ij9V7XlCUOJ8SMWIlNF460jsUwPRIbp5LDMqxpPefxqPfgwya+cbFVM/TGIMNPUmpmOW/fZRVcTZKF88ht7QNIgrOf6dr1JnXOMutB2G8HJe5RNmE2M+l/KwC/4ynlgPmZahm5E7wl1QCfiPggoOO1gZiDnWUu71kmdWmbsAstgVypH1d/1aRhMnAKGhrN0yGkCFsFf3ZMqNqR+PrkqORmQVi1L7UqqWHBDJp9lcqEi7Uxh+57MPpWcOMNbkIss+ZX/dfkTQyG9CWvJD7/5AlGfikRzpEe/HOeoFj5S6YqHYFRs4c7iOkM2Ld+N5Ge7iSQ+irgWBKkx2g4kqcdgx9qipoPiV7mUy8xQqF1FxyeIZe60/qauxvxHIcQOs6e5AIIL4WbTD3za/htMqCrH2pDVjfNw4l5OVjN211DliMMV5o96KW4jgXRkAUyBVJELPoIvhmz/pO5LhD+KRuwJLY4ZPawrsqFGpjcqqT8DGX1dWOzyOACNsxLLjDygFoF2Oi8l5z34vCAxx8ME17TFJ1TfaPMPMxQhtam13caKigl1ExyNxmkWSxFONYUMkojXHehVO1V5SqDg0LFqr2c4rhQq9Evlu4Jk86zAcwV0PjMLUa2sohnM8g0NR3rX/RoXz6TQ42pagbzIyiUWlD4l20MUf48pyJl6jchNldbI834IFEoZPpTC2iOfT3Uet5o4oVjki4aHjQkmSlcI0dpokkbi0O35OrjnPbIeGSEwy2iX7fxnCX31ue+aj5lc4sdWUHHJ6zWwc0IYzdh8o5+e5Ckur58JFO0dr+e
+ FQVF6rV4
+ FtjKMRBN+MQ1k89+FR0SciCmLw5ZRjlMujU+0Juk9CujnN8P4A0hiK1QVhIMCidS1kk+JudY08VRI89lpjuGunTXQ6sxf/AxJ7CqljJXpiu0hI43i7mLhH4Yf3B6brZ6lhCSE2nidLfG4uFSlhj5CragBq9pzHd1uRva5/x4AdYtSxlznrYtZ/ansZMXZNmkp4+XyBRviJcv10DempqCHiBFXInErqiRu37gD/n9/eg2VV/e2s3Tz8PztQc7Vazs4Gh5YUqhQU895j7iP7O4K5nBX+Zgrsw670RNaguWu7dX9JCWJo7D/f1bYtD+T3K6r/nMdfrvALfIoWjVerD2PSYKVrrtiwg/ueDihlDd4hpCQnOMc+FlAohRMCVr7vvkjvrjhU6ASpRGSqkdz3qlPjN2oXZ482giuMoZB+ILsRxsP0c/76er1MzRXYCTSg+AIdi2rGQ/ZnyoxZ1VVmHoZ7oGB8lkL1+W4PBNz2yOs+H2CyJESkp7dVKOwm3tTv85fsGpEu9GyAxIdQhhZHC6dGI1PI/qtPbMjUR7dZ8WXRgKZXuePQb3DVCwQYXKl6IbCHoJgvpooDiYcaRHgbhtpV4HRqDgRNcITbzGj3mew4Hjy6Op0U8JZVrcPGVTT0OkDOZPK8z6p6FjWj46GsBaI7tkTK+9dEr1q3vnHwmvgEfmNRLBWir2bcfR83VL+9yI08Lp5XUfUkjmIVAnO5w1smtdqnZUu3904DUknV8p1AlZbDro=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -132,77 +109,16 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] dax/kmem: unlocked node_memory_is_private() check in
-  dev_dax_kmem_probe()
---
+> This looks like a purely theoretical problem that can only be
+> triggered in _highly_ contrived environments. I don't want to ack it
+> because then I'm on the hook if it regresses something _real_.
 
-commit c74169ae5760711943a800f4262d91d108929846
-Author: Gregory Price (Meta) <gourry@gourry.net>
+Incus VMs hit this and won't boot correctly with a standard 32-bit
+Debian image and 4GB of RAM. That's how I found the problem in the
+first place.
 
-dax/kmem: add a private memory mode
+Only the second commit is theoretical, but it was the same fix, so I
+included it.
 
-This commit adds a writable private sysfs attribute to dax/kmem devices so
-memory can be onlined as private memory with mempolicy, reclaim, and
-compaction features, and initializes private from the target NUMA node's
-existing memory state during probe.
 
-> diff --git a/drivers/dax/kmem.c b/drivers/dax/kmem.c
-> index 5ec653bc88f07..237d5bbc2aed3 100644
-> --- a/drivers/dax/kmem.c
-> +++ b/drivers/dax/kmem.c
-
-[ ... ]
-
-> @@ -457,6 +491,12 @@ static int dev_dax_kmem_probe(struct dev_dax *dev_da=
-x)
->  	if (rc < 0)
->  		goto err_resources;
-> =20
-> +	/*
-> +	 * All System RAM on a node is of one kind, so a device whose node
-> +	 * already holds private memory starts out private.
-> +	 */
-> +	data->private =3D node_memory_is_private(numa_node);
-> +
->  	rc =3D dax_kmem_do_hotplug(dev_dax, data, online_type);
->  	if (rc < 0)
->  		goto err_hotplug;
-
-[Severity: Medium]
-Can node_memory_is_private() race with a concurrent hotplug on the same
-NUMA node?
-
-Multiple dev_dax devices can share target_node and run probe or
-state_store() concurrently under separate locks.  dev_dax_kmem_probe()
-reads NODE_DATA(numa_node)->memory_features outside device_hotplug_lock
-and mem_hotplug_lock before dax_kmem_do_hotplug() acquires them.
-
-CPU0 (dev_A)                  CPU1 (dev_B)
-state_store()
-  ...
-  __add_memory_resource()
-    mem_hotplug_begin()
-    memory_features =3D private
-                              dev_dax_kmem_probe()
-                                node_memory_is_private(N) <-- uncommitted
-    arch_add_memory() fails
-    memory_features =3D old
-    mem_hotplug_done()
-                                dax_kmem_do_hotplug()
-                                  __add_memory_resource() <-- onlines priva=
-te
-
-Because __add_memory_resource() writes tentative memory_features before
-arch_add_memory() succeeds and restores old_features on error under
-mem_hotplug_lock, CPU1 can observe the uncommitted private state and
-silently online dev_B and the empty node as private memory.
-
-Conversely, if dev_A finishes onlining as private after CPU1 reads false,
-dev_B's probe fails with -EBUSY instead of inheriting private mode.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-private-nu=
-ma-nodes-v7-0-1be29f58c80f@gourry.net?part=3D61
 
