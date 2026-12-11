@@ -1,93 +1,132 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D73F2606A681
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 16:06:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0CB26606A325
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 16:10:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nUFxG0bz
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xCgBiiRf
 Received: by kanga.kvack.org (Postfix)
-	id 920476B05DD; Fri, 11 Dec 2026 11:06:11 -0500 (EST)
+	id 337D76B05E0; Fri, 11 Dec 2026 11:10:32 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 8F7FA6B05DF; Fri, 11 Dec 2026 11:06:11 -0500 (EST)
+	id 30EBC6B05E1; Fri, 11 Dec 2026 11:10:32 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 80E766B05E0; Fri, 11 Dec 2026 11:06:11 -0500 (EST)
+	id 2253E6B05E2; Fri, 11 Dec 2026 11:10:32 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 5738D6B05DD
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 11:06:11 -0500 (EST)
-Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id D172014091A
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 16:06:10 +0000 (UTC)
-X-FDA: 85532178900.10.29FAA8E
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf22.hostedemail.com (Postfix) with ESMTP id 2D583C0008
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 16:06:09 +0000 (UTC)
-Authentication-Results: imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nUFxG0bz;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf22.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id E0CA76B05E0
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 11:10:31 -0500 (EST)
+Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 45CADA87F3
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 16:10:31 +0000 (UTC)
+X-FDA: 85532189862.02.CCA1849
+Received: from mail-ot1-f44.google.com (mail-ot1-f44.google.com [209.85.210.44])
+	by imf23.hostedemail.com (Postfix) with ESMTP id 4B3B4140009
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 16:10:29 +0000 (UTC)
+Authentication-Results: imf23.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=xCgBiiRf;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf23.hostedemail.com: domain of joshua.hahnjy@gmail.com designates 209.85.210.44 as permitted sender) smtp.mailfrom=joshua.hahnjy@gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797005169;
-	b=zpYOcA2/J4alrgtsnqkyF41s54HXW8QUK9z7mn80KXXcC8m0MpsMlB2kJACVISgJjccPT9
-	g/VHCo5G4Iy9TCvWzBR7uAUe7Yms37Ikv6vfJ+hGvSkQAboIYA8RHrxheZByOdlO8aXxg+
-	kn7l41/MFaBia4Z3D000hB0OI545FeI=
+	t=1797005429;
+	b=ddOHfAQC82OSSPuz7weGhjpPSyDtzp3MBffsfhOSvaDf0etqQZgeN2qO3i7Iwt/uttx48P
+	gFB7DnmdBCktwkWGenNs/nj7POVhxD5DTIQ0nWuuqEqXJdwschsDck3jLzQ0I8eFFhwXCh
+	+2+piJcw1uFoRpRzOLjgOz6wP1MPSEU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797005169;
+	s=arc-20220608; t=1797005429;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=5PZC/EHOpcZgDPAQIXM0MkNzOrv/lhtqTkkyAoD+ab0=;
-	b=paLWBmKBFOmgZaoMeYyqGFt0z70fXXMa1P0I/PPGs0epnoZBnEyQaOguO8v6x9uuyZUr35
-	Gyzf4G1gpYvScS+o56A6X/NnsXDJyYbq4hGmuRHXeQSfBbFMH+d04h6caZhjExeDJ2BFmT
-	fL+FfdJpxf491lmmrKO92K4kvk6oYEE=
+	bh=gPqLNALt66L1y0SDBmiUUoUPhNaKpejapSSyZpqN+cE=;
+	b=NEoemh3eOEtFJGNUsLXH+Q486OdzQE44Y70Wynvy2+TFB+JgfUElBVccHngHG30hz1/Mc5
+	LxKvPX6UgvWRSIb8QGsdLoMpkbnMK4yphPm7bZLWIXLNuP3H9XuaRGKIosT0YuQiJp6yeR
+	zVX0P4U7G/z0d1kZztY3q00rBMEPZNI=
 ARC-Authentication-Results: i=1;
-	imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nUFxG0bz;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf22.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 5FE484028B;
-	Fri, 11 Dec 2026 16:06:08 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12DBB1F01562;
-	Fri, 11 Dec 2026 16:06:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797005168;
-	bh=5PZC/EHOpcZgDPAQIXM0MkNzOrv/lhtqTkkyAoD+ab0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nUFxG0bzZs6BML48oXFSmMfWdpMB+mS6LLTfHY8L3DDCZJCvArNYvLDpVt7paGHTd
-	 7+XMLdvlsYRlpzP5v4GoFXImRZ+F2PpuLQAUNBuByLLCyAqBAlJN/aWgalcGVY4+/p
-	 YtA9odbc5Wor52FsGMRRsw49IzfwaLMzbbRL+FaWe0wyc3ITTdQZ1VP3e8WpqpVYMM
-	 rWZr2QLSJTLKKSgNH+lOqZdFX2hLk+QhM1dz/tVNHwrb57T63xA6C2rSI3dWYPohOn
-	 O0bm0dgoRjzaGM9qE24MLpBZ/X84sTimVEEJMEWEFDLOkGqewORle2RAorgcJ+xbSK
-	 KAYPzYtVDFQDg==
-From: SJ Park <sj@kernel.org>
-To: Enze Li <lienze@kylinos.cn>
-Cc: SJ Park <sj@kernel.org>,
-	Aveline Noir <jm5905938@gmail.com>,
-	akpm@linux-foundation.org,
-	damon@lists.linux.dev,
-	linux-mm@kvack.org
-Subject: Re: [PATCH] mm/damon/core: fix pid reference leak in damon_set_target_pid()
-Date: Fri, 11 Dec 2026 08:06:01 -0800
-Message-ID: <20261211160601.95257-1-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <e5ce8f2e-f484-4f2d-8801-cba2238c88aa@kylinos.cn>
-References: 
+	imf23.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=xCgBiiRf;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf23.hostedemail.com: domain of joshua.hahnjy@gmail.com designates 209.85.210.44 as permitted sender) smtp.mailfrom=joshua.hahnjy@gmail.com
+Received: by mail-ot1-f44.google.com with SMTP id 46e09a7af769-862b76e3c8cso606845a34.1
+        for <linux-mm@kvack.org>; Fri, 11 Dec 2026 08:10:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797005428; x=1797610228; darn=kvack.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=gPqLNALt66L1y0SDBmiUUoUPhNaKpejapSSyZpqN+cE=;
+        b=xCgBiiRf1r2R0B0JaJpLo4rLWVGZZzg4jwpA+PwgCU3Ymx6fQmbhNtnEfTmRfUfOb0
+         87yiLXDO4EHXNn6FNXCJ7S0Th8AWE4tV4HRwepAkTZdGVeay/Iuu8YyE/W6HSLlSme2p
+         CodNLTBdNBx8qw95HXFoxi5SSHSf0gaceZJSVeHPpVV8Boa2tonrzca0wo8i+MjUYleB
+         x8e+mleO8O5Wd5djmUSek3xFNEyNDSS9DjRUD/8njOfDoIZx4+CmQwHn5ZtZXsfNel2Z
+         1Pp/uXiP9wEDDrJBjLyKiRUuyXky6ViZCauyUD2rXYS8kNsmX6Kx17NncrrGjzx/z9RU
+         i3mA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797005428; x=1797610228;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=gPqLNALt66L1y0SDBmiUUoUPhNaKpejapSSyZpqN+cE=;
+        b=XKH8QpY09D1R2itnE6a8AFWn1ZJLbRu2q1Himbk8DiGAAUAkxJc4I3sb8OLKAVgZW1
+         w5hIn1r3K/LiTZRKxGwhyl7fkLUMMX0/0ORG5+kEpRheq8Zzr63s+TQw/gIaDby2sPFO
+         fKyW7JQmJMtga3L2GxDxJ7jVAtAZzQoMCC6HtUFN4nl+crdG30zhRFD33xaRPiLuA8AL
+         zIHBhTOVczod6CYxe2/SHyvZFssSeV6FbnA9k3mjtO9gzG8Qggyde+MV7UzDw9Ry/4gu
+         M1hSOjVdU2TrzCEb8rZcmSyqQmrAbmF612N3ZWashfbo3s42O+YLaMuvb4ZVqGTGWEOx
+         1i/g==
+X-Forwarded-Encrypted: i=1; AL+hErEJMMKgoaz1kpU1TbT2khTE7bVD6Lqv6K6C8QSRSo53LjHagREjoH7OUroxHThoqe2wMM9+drQXIw==@kvack.org
+X-Gm-Message-State: APuU4Z8xm9d0B/G9BXgudNIjQKUJqAvAGMVB0Fo0tRUb4YrANzqs7cII
+	bzCqmuB97CnPlbAAiT3rOrgd3s5yEFzPbWSC97dE2dW7g6iaqtuE+Ifc
+X-Gm-Gg: AZFdTZed0uAsUKeIIXmdIYWbynCQbX0rz/3yeixS0LBBCWlcos2KaL+DEQIXEnkJAAL
+	0L91ifFgfElgGHbRwwvVlNfFEW2Jl4RVW7eFU2bK/gaBWpCokzvAtA+DuoR2N0JlOwWZXccuY95
+	8s6zr4koufTViak6S6TCAmlX22lLorc+oGLjywxtUT64dVRyNujcFgqyD0tnrrtPdGjQN0CFjze
+	I499mwb2BFN0OKze5phk1/PCvLnAyFG+TevDEJE8W0X/66HETKxZPLX1PofSxAMEqXKPhMlnmH1
+	o1AxU4+gxplxCnAWYH6SjrwQhRTTKW0oBIV8/QSLPR08U3wn9j+yusokQwcNkHBsklY7bxwqd/f
+	eWl9NQJN8j64A22TKSkldfnmcSKzPqBwEO2Mr5H6UusITIM/Qd8Etib5kYS1/TNR9Vu+tnVgwTk
+	gQ6BzNBO5WlhbemunMqi0WIxWJelfqTKc8JkgoLUB0cerpAXAts0/tah7F3cSl/g5csuwQq1jhd
+	wi+PCyJ1haLK39uFkul6QY0t0HZjVqU2oXbJedNIMjuc+TBZJmctLAuWvG17v9HFNtsGAFdT+hb
+	gppAHvXdpAA/ZIflZl0anFI1FESLo1URLYBeWyAl0HeSAH7BwhCsjSeN6dU=
+X-Received: by 2002:a05:6830:4486:b0:822:95ff:43f3 with SMTP id 46e09a7af769-8645bff1ac3mr2948166a34.24.1797005428149;
+        Fri, 11 Dec 2026 08:10:28 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:8::])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-86460d9959esm1952378a34.23.2026.12.11.08.10.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 08:10:27 -0800 (PST)
+Date: Fri, 11 Dec 2026 08:10:27 -0800
+From: Joshua Hahn <joshua.hahnjy@gmail.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: Johannes Weiner <hannes@cmpxchg.org>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Michal Hocko <mhocko@kernel.org>, 
+	Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Muchun Song <muchun.song@linux.dev>, Andrew Morton <akpm@linux-foundation.org>, 
+	Kuniyuki Iwashima <kuniyu@google.com>, Harry Yoo <harry@kernel.org>, 
+	David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
+	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Maarten Lankhorst <dev@lankhorst.se>, Maxime Ripard <mripard@kernel.org>, 
+	Natalie Vock <nat@pixelcluster.dev>, Tejun Heo <tj@kernel.org>, Oscar Salvador <osalvador@suse.de>, 
+	Balbir Singh <balbirs@nvidia.com>, linux-mm@kvack.org, kernel-team@meta.com
+Subject: Re: [PATCH v9 RESEND 7/7] mm/memcontrol: restrict memory stock to
+ leaf cgroups on v2
+Message-ID: <20261211160749.3155944-21-joshua.hahnjy@gmail.com>
+References: <20261207141943.3506310-1-joshua.hahnjy@gmail.com>
+ <20261207141943.3506310-8-joshua.hahnjy@gmail.com>
+ <sashiko-outbox-256731@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 2D583C0008
-X-Stat-Signature: 5qhff9d5qdeuet9pf4s37ag5nykmp58g
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-256731@kernel.org>
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Spam-Status: No, score=-9.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1797005169-994794
-X-HE-Meta: U2FsdGVkX1+zEgPe+41wi1awa/ruMsfGrpJhqR/TWxpSXrqTRqD9gq+Z0taCfDqYv4wv9MnIaoXh/DIZUA9toZxhuHuTLdXw2oD9xGtgrW1ZsN90dDa498rnI9qxMwelFiPAYaqbUUxJ97iB77fUlgOsayastRkqNIXPiOcGeEnzOUIJ1rhEHwMyeGA4eWQ8d2ok4ojzk8Ll+wlnJeCQ525JNRk5VGAnPZcJV54saC/uDY/hDypstiSBesWQBldIudyfO8v90nWTm/Gd7LvkTgauuiZ/T1DFmBVDuPin0fOikT9bnU6yWc6BA6S234xSDwca9OCz7pXi+/K+0ruait/ib1q0xNk1fYPm+/arMEhfN0svW3Kf1V8JPgu5zoHlFBb6Zc9a2tvz8fkKzz0qSm94xW6T8Dl27+/KINP/WeH86UY5rK4Fvvnpn/V1Rye4gMgrXrp6bpjxZUhWSm3RHukJYJ/e7WscdRSAG0r8r8M4emOFTPjmfl3SaSPTCWfw7L+rMF5wlQshtw4WKI/QqpDFR0VSLeSa/Zo129BwSYRLD1tF+M10bn464HxF0GJR+cbQy7rx72PcG69adG7bfAAYRHIo2vF0K3KIBWxdOj73RVyMoyQNwCveh38d66I8JQdLRtkNyVRrEGnZdu4DaAvzBK2SDkpBKwXlK5D9egav5d3f7T0UATo6ls0Dz4yN83JRTXoMgxeV4gr2jeeklnTxnUVHRT4UQtEemN1t7rmP6nuY0Vcln4CoGjdDAp3h/TeWMFbLjahVBPYIv6aw0+AD7lkUHc+qvMcCiLaiRtmbOenOIz+RSTypdr1utBXayzQeH5r49AcsvPaJ2JM1iKQU322+n/VV9r7fzyzU/QYFRkBhVVODlEak24WBorFDo04/PGisbzxidS1zbNEfmZgoAKaLlb3NTAvODckFTKBMGTwtQZuwizgiUQ3bSBdRJDoSQDMS4NIuPq3kFSo
- X4ghiHF/
- Pn4LZZZSelkpdqMg9e3gB6gc1bxQDWFFapOkNR9pILJMbE8UxG/qW4uN4QZ+tmbAoNrw15v6n+MrUJAvjLo3qH8CoPkF1ztQM0qRrhdKiOpqNyYMeG+OjtnCEv8ZK1q+ebl+oLq1zldFzLQkkXzbg0a3dxM0xbC6G8iVVeJS6HrdGnNqvRD0jSJ75iaSdC6PhN2vPf+/d4hyoUJx2M5W2BYWVj++u3v86unnWa87r4Qe/zkOqBKo5JXYTPR1kG3BeFIpArW3XsxhukWqIaeN61+pgFxQGUC+QyDE6xrYH/WouMWvspQv3cW7/LSQMdL7YvyaCOV4WNw4HOvibYzyy8utG3ncWpFv0yb0DaFIvjB1rk3VSLtcV+9xL7CJrgctW46rNIwi26Ck1RfhLIECTE/QEjX8al/CBSuAROVvAxu1Fg040qxJ8Bf9d6gXaNNL7r9dEJwZSEC0EnW/VHuq0scfJ1jf9KHOXLI4l
+X-Rspamd-Queue-Id: 4B3B4140009
+X-Stat-Signature: n66sutoxtw3seg1rpoyb1xzccxsoez1d
+X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1797005429-182375
+X-HE-Meta: U2FsdGVkX19MzruqpE/t4Y5TjO7X22lhQiDNf05nX3j0l5dHKkKpONab0EVRWQLNYw/Bl2yi9sNzpTvDrNFBIdhKMCMhtt6mYspeduufq8vuJWy/7Mfei7KdOuSk4eyd7DJS0nK+zuzeETettYzBuwevtBrCHEm7kTCMjXRr6ZXhHQH2oHQiaZr1qmHmZZe0VKsbq1FUH/HwCG3wLY2ypPmC8UsSHFMBrRa18BkN4hezAsbWcT6HbQH3ZIXBFZVK/P1oD+fu5mL/jRYmFSnLesWa8d6r3N9gV2kZ02mLif544soFDxk/eKCerhP4OqoweSVDDZfGl+6lnMRiY4mvW9Qo47HKM7k/tVfCq8xO/lYXocB5x1U6U518AQzyj7ZlxZK7d4JIGxdLVK9UO97m2e2lVtXxLfLK87emsMvJT2KSnvFwX+jzCDNCVr+a9YYMSMBF0zMFcnfETf2mD9AzKpJdiPMQ516sL+7jPzCyf2o9XCsqgwKX2gDmwRG69OrFNHnB4NFUu1jKpJa/ULEAVs9p/6XGAf1cwRpkPfqiZyLiR1nP9C5u4j11VNsLhqXdI0+nEw9nIOo2ExRPyOEYIMvBTyg/LedM4C21K7fxNqGgS4B6ETdY8ODvgk26FnROBlVm5V2FzGzVS88+ty4EyL2dGH2Kzn/e1zj9I6yiv1VWviOrJA5LQNH1teZ0HBFYvNfStsUb8s2BZ/jkfCXChi9jp/oW5DnUo3+GP9F0ssYB7q+Komwx+qCMW+BygQnbNAPxpjbDT4St/FhnVKVfPFiEPiS5t75htuPG0Orvj7LUUOmpGgk/xQBgLTAAfIQnZIueS0k30jUe1AMnWpZqlzR3LWXzL3MXFRQMl9B9vd/hFTWngVRhkWW09BboAm1VyD25tqCRRmlmUtD34NRaeM2/O1uIu6VdF/L+juJBrp513VU6ubYaSYm4mT5pCsNe50DH4KMZ5layUbeeync
+ pUxrLOvB
+ hOecvZ0IfK90hzVAcMTXLTzN0O2XEZjWPI9mtlttdhmOMpMbNBGUDi1n+z4+VQbLN2TnHTxQ+UYxWfMGZOWzdRFs0ldLzSsaA5pF/Maik2yBJAG7fI9SfkeSGHdgcyKgH497N7o/YPSkT6B+VexDVzV50qkx3QXBCE0xHWG7vaWvlR9F/wCGbB27bzg6zvfOvk8fIVaJo/xbPjeRNPXx+lW1J/wgRq5JpL7vbOL3+6htlLY+VSfutNoeHyZRXo53kOniv1G5RPQyWmWaTFIIcA7CI2ZVc1iQDgkRDT5KbIfG/yBhxIV/gJMBnOoc15QNnxLkbaIugNQwG5o8mVVq718R5P7vwA6D5VYz3vE4wPRkpfN6wxEZRsnLhgNqUrT9lk4+Zn0BTCLENikt9kA7fzge+vY2XkN8Jk8nF4cvqMvCaT83YkJJyb0X/rN5QjQi1PyQXCJKOTvk3gqXaoXM9mOaCVl9XhejXompX4voL6qQ3owWYlQP5cYfLFLU1PqEXJWuQD3CaHXuJlDutXcUMUyF0CqRXLCcOymPCgrqzKYjSf/k7+zvVsEGRgAbY1wJUB9W2W1UlDhT33rwfnoMWCCnsWhQyYSE50aTYNu7/8K7j0zg8UFw0TDIbBrn0uotCsThUVG4XvpezEdCdiQrK/EUm7VMCaFqoqDARaGTpGL7PQsd8Wi5mokKOWuE+QAqAN7lf+SWBmzdDmiaBTnScJQrTwY15AkjozXxaDxjbCBWd2gOgg5VBTnid17AvhFaSTfqM8qFRRctYaKMhpzcPwURnJoDHoyEu8HHE
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,38 +135,101 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 11 Dec 2026 21:14:16 +0800 Enze Li <lienze@kylinos.cn> wrote:
-
-> Hi SJ, Aveline,
+On Tue, Dec 08, 2026 at 02:20:07PM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issues to consider:
+> - [Medium] mm/memcontrol: unconditional xchg() dirties read-mostly
+>   page_counter line
+> - [Medium] mm: mem_cgroup_disable_stock() scans CPUs and drains stock
+>   filled in alloc
+> - [Low] mm/memcontrol: mem_cgroup_css_offline() inspects internal
+>   css.online_cnt
+> --
 > 
-> Sorry about the late reply, and thank you the review.
+> commit 863fa94553f6ebebea9015c313b75c575fb4770e
+> Author: Joshua Hahn <joshua.hahnjy@gmail.com>
 > 
-> On Sun, Dec 6 2026 at 10:38:45 AM -0800, SJ Park wrote:
-> > Hello Enze,
-> > 
-> > On Sun,  6 Dec 2026 14:19:15 +0800 Enze Li <lienze@kylinos.cn> wrote:
-> > 
-> [...]
-> > 
-> > In my humble opinion, however, asking kernel-space callers to use some
-> > functions with a caution is fine.  I don't feel like the rule is somewhat
-> > really difficult for callers.  I'm rather concerned if having a guard for
-> > unexisting issue makes me confused.  If the rule is unclear, we could improve
-> > the documentations.
-> > 
-> > So unless I'm missing something, I'd like to keep the code as-is and improve
-> > documentations if needed.
-> > 
+> mm/memcontrol: restrict memory stock to leaf cgroups on v2
 > 
-> Agreed.  The callers can follow the rule without a guard in the code,
-> and documenting it is a better way.  I'll send a v2 that only adds the
-> kernel-doc for damon_set_target_pid() shortly.
+> This commit disables memory page_counter stock on cgroup v2 parents when
+> a child cgroup is onlined, scheduling per-CPU stock drains for the parent,
+> and re-enables stock when the parent's last child is offlined.
+> 
+> > diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+> > index a9f32e31369d5..ac7f67b535446 100644
+> > --- a/mm/memcontrol.c
+> > +++ b/mm/memcontrol.c
+> > @@ -2229,6 +2229,22 @@ static void schedule_stock_drain(struct page_counter_stock_pcp __percpu *stock,
+> >  		clear_bit(FLUSHING_CACHED_CHARGE, &pcp_stock->flags);
+> >  }
+> >  
+> > +static void mem_cgroup_disable_stock(struct mem_cgroup *memcg)
+> > +{
+> > +	struct page_counter_stock_pcp __percpu *stock;
+> > +	int cpu, curcpu;
+> > +
+> > +	stock = xchg(&memcg->memory.stock, NULL);
+> > +	if (!stock)
+> > +		return;
+> 
+> [Severity: Medium]
+> Does this unconditional xchg() dirty the read-mostly cacheline of
+> struct page_counter even when stock is already NULL?
 
-Sounds good, looking forward.
+Yeah, that's true. I'll change this in the next version.
 
+> > +	migrate_disable();
+> > +	curcpu = smp_processor_id();
+> > +	for_each_online_cpu(cpu)
+> > +		schedule_stock_drain(stock, &memcg->css, cpu, curcpu);
+> > +	migrate_enable();
+> > +}
+> 
+> [ ... ]
+> 
+> > @@ -4341,6 +4357,9 @@ static int mem_cgroup_css_online(struct cgroup_subsys_state *css)
+> >  	 */
+> >  	xa_store(&mem_cgroup_private_ids, memcg->private_id, memcg->private_id_objcg, GFP_KERNEL);
+> >  
+> > +	if (cgroup_subsys_on_dfl(memory_cgrp_subsys) && css->parent)
+> > +		mem_cgroup_disable_stock(parent_mem_cgroup(memcg));
+> 
+> [Severity: Medium]
+> Is disabling parent's stock here in mem_cgroup_css_online() too late,
+> causing a self-inflicted local drain and an all-CPU scan under
+> cgroup_mutex?
 
-Thanks,
-SJ
+I did think a bit about where to do the actual disabling, and ultimately
+ended up here. css_create() can still fail after css_alloc and the error
+path frees the css from a workqueue, so it's not really plausible to
+later re-enable the stock safely. I think on the other hand the cost
+here is rather small, so I'd prefer to keep it this way.
 
-[...]
+> > @@ -4393,6 +4412,20 @@ static void mem_cgroup_css_offline(struct cgroup_subsys_state *css)
+> >  	drain_all_stock(memcg);
+> >  
+> >  	mem_cgroup_private_id_kill(memcg);
+> > +
+> > +	if (cgroup_subsys_on_dfl(memory_cgrp_subsys)) {
+> > +		struct mem_cgroup *parent = parent_mem_cgroup(memcg);
+> > +
+> > +		/*
+> > +		 * The parent's online_cnt counts itself and its children.
+> > +		 * Once the current css is offlined, a parent with an online_cnt
+> > +		 * of 2 will become a leaf again.
+> > +		 */
+> > +		if (parent && !css_is_dying(&parent->css) &&
+> > +		    atomic_read(&parent->css.online_cnt) == 2 &&
+> > +		    !mem_cgroup_is_root(parent))
+> > +			WRITE_ONCE(parent->memory.stock, &memory_stock);
+> > +	}
+> >  }
+> 
+> [Severity: Low]
+> Should mem_cgroup_css_offline() reach into cgroup core's private
+> parent->css.online_cnt field and compare against the magic constant 2?
+
+OK, the next version will check cgrp->nr_descendants and subtree_ss_mask
+under cgroup_mutex instead. I think it's a bit overkill to add a counter
+to mem_cgroup just so we can track this.
 
