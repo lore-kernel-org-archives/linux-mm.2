@@ -1,101 +1,96 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 49146606A31A
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 01:31:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 65957606A327
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 01:38:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=wbp1C/gI
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=2SM4fBPV
 Received: by kanga.kvack.org (Postfix)
-	id 6757C6B05B0; Thu, 10 Dec 2026 20:31:51 -0500 (EST)
+	id EC2126B05B3; Thu, 10 Dec 2026 20:38:22 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 64D806B05B1; Thu, 10 Dec 2026 20:31:51 -0500 (EST)
+	id E991F6B05B5; Thu, 10 Dec 2026 20:38:22 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 563EA6B05BB; Thu, 10 Dec 2026 20:31:51 -0500 (EST)
+	id DD6406B05B6; Thu, 10 Dec 2026 20:38:22 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 377726B05B0
-	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 20:31:51 -0500 (EST)
-Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id ADDC11208A7
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 01:31:50 +0000 (UTC)
-X-FDA: 85529975580.19.4061D12
-Received: from out30-98.freemail.mail.aliyun.com (out30-98.freemail.mail.aliyun.com [115.124.30.98])
-	by imf28.hostedemail.com (Postfix) with ESMTP id 31BC4C0002
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 01:31:46 +0000 (UTC)
-Authentication-Results: imf28.hostedemail.com;
-	dkim=pass header.d=linux.alibaba.com header.s=default header.b="wbp1C/gI";
-	dmarc=pass (policy=none) header.from=linux.alibaba.com;
-	spf=pass (imf28.hostedemail.com: domain of ying.huang@linux.alibaba.com designates 115.124.30.98 as permitted sender) smtp.mailfrom=ying.huang@linux.alibaba.com
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id C1E996B05B3
+	for <linux-mm@kvack.org>; Thu, 10 Dec 2026 20:38:22 -0500 (EST)
+Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 8378D1608B7
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 01:38:20 +0000 (UTC)
+X-FDA: 85529991960.23.97FE176
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf14.hostedemail.com (Postfix) with ESMTP id B11F0100010
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 01:38:18 +0000 (UTC)
+Authentication-Results: imf14.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=korg header.b=2SM4fBPV;
+	spf=pass (imf14.hostedemail.com: domain of akpm@linux-foundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org;
+	dmarc=none
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796952709;
-	b=KMqFSRr1S5FONzYdtmBHkALs7qbIldtWbxJw2P8WJhghNQx/6Grd8axLj8pTzfS6oelPMA
-	L/Kam5FDMxxbVTDjlHcRMKULSuesFJ62WaUQc6Wt8ECMXTQ066mj0Gb4HNjSusfLT7kC2f
-	+EU2T6fk6pD1Tp1f+mcPxyw0NmvdTtE=
+	t=1796953099;
+	b=KOzk0WTspCYcqdjsxGxgec63aq+uf2qpXUXgWuUYOrdRv3T3BLyGBErdSOp9Vk2Hb2O/DI
+	s35H+vqWsjKNR3Qm0DlWEy7wTKncmeljjNylE9IbcdsVCCVJU4e5b8+xNze9cxIS2KGlPo
+	KGQxLDtkVGTnU5dIJ157XzG07KONd7E=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796952709;
+	s=arc-20220608; t=1796953099;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=MBY17SF0ZOs8Pno3gtc3cvHyeB1GROeLgbp4Aik72TA=;
-	b=0U7DTalijG9//khPTPiqnzw5TwzlSrDsNayFrpPPjqvJs3f8dvaTQYUQWqVa9MM+a1bY+E
-	GwVE61nP/Ui9RPxbTo9x371By2IJGFRGTZbo5fyIEwT1bgnhFegY2yrbKyjAo9sQlQje+S
-	ha2CNF3yLJ45iLS3bSfGKVVXbCTnb3A=
+	bh=ZZfUNpwQL4Uz/jIbbL0hVNypeQGkdj47fQX19f0PZco=;
+	b=TJ6huaz5hxWX+rbxRmXOtOHWkQMJx35Or1Pi0caclW0TckT24iDN3VCNw7ByqN8VP5D7/2
+	HD3lVBsh96fqB9ZRfAUvgI0vGitvqEItR/y2NwW6i1bsOD9UYFgojXN6tFa/MnEP9xIJj/
+	NKl8KBwwPAF5KT06REdFXWgsq5HAIBA=
 ARC-Authentication-Results: i=1;
-	imf28.hostedemail.com;
-	dkim=pass header.d=linux.alibaba.com header.s=default header.b="wbp1C/gI";
-	dmarc=pass (policy=none) header.from=linux.alibaba.com;
-	spf=pass (imf28.hostedemail.com: domain of ying.huang@linux.alibaba.com designates 115.124.30.98 as permitted sender) smtp.mailfrom=ying.huang@linux.alibaba.com
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796952704; h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type;
-	bh=MBY17SF0ZOs8Pno3gtc3cvHyeB1GROeLgbp4Aik72TA=;
-	b=wbp1C/gIJSXh16KaONP+2kZFGB3qWrOs9UM2v8VbPIhq9aAF/ecRbbgUO0o1niPRufmS/gLkokToY5ma6ZUW8gPeGymTCfuCK+MLo74kYHfMVqMaSy4U4cNbtFVxiTId7PIKZt+X6IY6pOe5N8R1/zVlkd8Z2GvXUj+x08HFRIk=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R161e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033065142238;MF=ying.huang@linux.alibaba.com;NM=1;PH=DS;RN=21;SR=0;TI=SMTPD_---0XGxtGHM_1796952700;
-Received: from DESKTOP-5N7EMDA(mailfrom:ying.huang@linux.alibaba.com fp:SMTPD_---0XGxtGHM_1796952700 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Fri, 11 Dec 2026 09:31:41 +0800
-From: "Huang, Ying" <ying.huang@linux.alibaba.com>
-To: Joshua Hahn <joshua.hahnjy@gmail.com>
-Cc: "Gregory Price (Meta)" <gourry@gourry.net>,  Johannes Weiner
- <hannes@cmpxchg.org>,  Dave Hansen <dave.hansen@linux.intel.com>,  Andrew
- Morton <akpm@linux-foundation.org>,  Michal Hocko <mhocko@kernel.org>,
-  Shakeel Butt <shakeel.butt@linux.dev>,  Qi Zheng <qi.zheng@linux.dev>,
-  David Hildenbrand <david@kernel.org>,  Zi Yan <ziy@nvidia.com>,  Rakie
- Kim <rakie.kim@sk.com>,  Kairui Song <kasong@tencent.com>,  Barry Song
- <baohua@kernel.org>,  Axel Rasmussen <axelrasmussen@google.com>,  Yuanchu
- Xie <yuanchu@google.com>,  Wei Xu <weixugc@google.com>,  Baoquan He
- <baoquan.he@linux.dev>,  Baolin Wang <baolin.wang@linux.alibaba.com>,
-  linux-mm@kvack.org,  linux-kernel@vger.kernel.org,  kernel-team@meta.com
-Subject: Re: [RFC PATCH 1/2] mm/memory-tiers: move pgdat_free_space_enough()
- out of the scheduler
-In-Reply-To: <20261210131124.3155944-12-joshua.hahnjy@gmail.com> (Joshua
-	Hahn's message of "Thu, 10 Dec 2026 05:17:11 -0800")
-References: <20261130215258.2202513-1-joshua.hahnjy@gmail.com>
-	<20261130215258.2202513-2-joshua.hahnjy@gmail.com>
-	<179685702971.3270528.10469465011601788209.b4-reply@b4>
-	<87o6at7rli.fsf@DESKTOP-5N7EMDA>
-	<20261210131124.3155944-12-joshua.hahnjy@gmail.com>
-Date: Fri, 11 Dec 2026 09:31:40 +0800
-Message-ID: <87ld5w61s3.fsf@DESKTOP-5N7EMDA>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	imf14.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=korg header.b=2SM4fBPV;
+	spf=pass (imf14.hostedemail.com: domain of akpm@linux-foundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org;
+	dmarc=none
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 96F94412B2;
+	Fri, 11 Dec 2026 01:38:17 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F3F9A1F0093B;
+	Fri, 11 Dec 2026 01:38:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1796953097;
+	bh=ZZfUNpwQL4Uz/jIbbL0hVNypeQGkdj47fQX19f0PZco=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=2SM4fBPVnUBHFWuxShaAToFXOC07LtoWzgIAA3/vYrHEm8GU3/epyHWas2A+nVUWu
+	 S3PrQDSTn1eIqHGMWlm32k5v34hUv9IUC7O/tiIecNo9qG0VbynFDwVctsLUKu7xey
+	 841I9RBnDd72aFg53QL9p/YQNibxwGYtozYKRvyg=
+Date: Thu, 10 Dec 2026 17:38:16 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: Hongfu Li <hongfu.li@linux.dev>
+Cc: Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>,
+ Roman Gushchin <roman.gushchin@linux.dev>, Shakeel Butt
+ <shakeel.butt@linux.dev>, Muchun Song <muchun.song@linux.dev>, Tejun Heo
+ <tj@kernel.org>, Michal =?ISO-8859-1?Q?Koutn=FD?= <mkoutny@suse.com>, Shuah
+ Khan <shuah@kernel.org>, Mike Rapoport <rppt@linux.vnet.ibm.com>, Haifeng
+ Xu <haifeng.xu@shopee.com>, cgroups@vger.kernel.org, linux-mm@kvack.org,
+ linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, Hongfu Li
+ <lihongfu@kylinos.cn>
+Subject: Re: [PATCH v2 0/4] selftests: cgroup: fix error handling in
+ test_memcontrol
+Message-Id: <20261210173816.eb13aca920d4051e2ef3cb43@linux-foundation.org>
+In-Reply-To: <20261211-for-selftests-cgroup-v2-0-2b322c75c4d8@kylinos.cn>
+References: <20261211-for-selftests-cgroup-v2-0-2b322c75c4d8@kylinos.cn>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-Rspamd-Queue-Id: 31BC4C0002
-X-Stat-Signature: zzo1nn3ybcbxh8dasz7io9pgztp1mfou
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 X-Rspam-User:
-X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Rspamd-Queue-Id: B11F0100010
+X-Rspamd-Server: rspam03
+X-Stat-Signature: rowo619gbrcxi35x9cpts9prue157zhs
+X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	UNPARSEABLE_RELAY,USER_AGENT_SANE_1,USER_IN_DEF_DKIM_WL autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1796952706-724353
-X-HE-Meta: U2FsdGVkX19dacQxPo64kIrjHnO5XmSin9kl8yyJ097uBNW9NxAgO57iwSkUSwciHEZsnLLkeYVQqbSrn8Ms8xE9Dj9Xf5TSIu8LjZHwtoN+JTkW5QIc4FBz+khePwHn0bTvy6R1vlsh+9RuZibt6GVgsH40gEsxEr7piYyCHKDuHfb55j47NAeWINRWC0W/zeqALxCIPJUJLtUw2YTQHefy6awaoZomZjZbvKLS5wIUyW/ulrJ8qc9deuWOcEsue+xDc1QHW0BQPL9EcQ85kfgtHDf3YYbeVP2CYCawQnnrM+tX2lie+GbO/feSoyY+574lJ/jZo//3Fv00AIYaBsRfFY1rNoqDs1Fc9v1GJP1szWJPY0HaHCNNBUck8LJuYvBMgBaOrikOQK05BLCXo5OuzFA7VMykxKzg9QtegLwK+f9L7BpZPjw6rInYZvTWaw5zohAYYQHqx9q1kiTAkmn+x3gzkIscT/5Lw8FfSy57JvCLe+pvkYdvDykvy4jADZ0eYGkHsWbeU8/c/8wob82WJnUms4B4mE0HohPw7heZl7hBTLV6R++cT/AiHqmSNRZOyAob/Pqd1eFK14nESvQb5mFsSceokaq85ma7Ivk27p8BKFsePFsMPyikGRfGrtFxIsDBU3kBegZs/lpP/VI2R22TaX02lyHfrKndzp2dqyLplozr+ZBxxdwy2mJp6Uce7LqXkZGT94TQzHlJg37mO4ox/U7D4hWaMfi4EjaeHPs3SN6sqjaQnNlI30I5lnTKBfxBMXxnnbH/Cay+Vhj68VSC+aEXLnjP8kv/yWFak9hRMqhqcSYQIhy493RLfjmVqKPyRseVN8/FSRiYnCJ2tTgFYWwCLtkx+5AVceFXXF0P6PWZTvDWQXPkndbSIpP9vH5jeISf+Q3byCiS6JkhSw59mvBryH923cwmcSs+A0g9NNVFODU1yCU3Huvn7Y5vKLKBz0kuMndx2Ii
- qKzCTJzz
- kE/ecbJB1hje1F3IGih9vFUPthKJLqpRynkB89i/dc39I9EaV63spxbxDD3DDis8Lgk+z8+x1Sr1H1Hz604A4AQ4bQQvg9u8wEhxRYH/T79/xPxHusxUTX/TdyN8rXyJ+YHzA7fgYHrLNuV3JxuRUccTWE+SQp73/ecajf6msStplesMeJu2+eOYBPFITQbPVsEfyCichSLU7kE114U4GAhMyU8VQs0z0hu1a3w1dW6vF6srwx3vspXJ5TLis+CCJx7jXlzSYDJAvPij79DtYZMhxe7nXSdAxLCSks5cgEYtb9aYBxtuXZ4ncx7V0nbon8uGKmAV2GrR/lkuKevPu4zSKj6Pf50jGyGY0qh66+Gszz0azi+gLrI437kJCd2DJbGDpOCOpXKs3vpJv4NdICh+FsmPzWoZcMZ1RE+yXBH6u8DP3Cwso1OdVCUDF62RtsistQNL98IHEx1q/l13a8Hvq/DOJBKintJTK3SMNiIkOZLeIlhYoVAxy8Z/2rfYylflZVaacCCrh63Wgh6p0R07U15pdabVZFJbfdjWXzbEfaAQTZovrKFtB3Rz7r2/KYdjDZTxa/5SUjPCL4Cvy4IMi7RCaxywHKXqD2XFpuLi0QPW/miUjTy1XkgTQbdXAHIpvk7YcpDiVTovgEywxWYQf9w==
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,NICE_REPLY_A,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1796953098-976535
+X-HE-Meta: U2FsdGVkX18azJDKKlCzfher4RTtD4WfP6fQQstWpY1S6Se2uORBteXiw13uJX4hDhdA2278cGCAFtGM/ZR4Sph+hUdlpbn7Dv5MTPxVXVAn/hCEIlmIA2iBFknP/Tm2edaEPoIV7Xcxll+6i5OcvpMGakMaMkaf/PQpXpU8qc1xq6lOvQ/fzORkVwXq2Ush/o/XBHQG+NCYUf+aiztgDOUfhzzHekHzZDqf/8KVtX0dSQz+LXRlKl3i+Rvqn1krLEibNi8SKha07UNo05m1Q0IUozWar/lFB8BwVSvGAi5eRO7KWpPSNT4aQihuYfscndy4h1SC4u7B/0dK+dTqgAyPH6bAUxMM8I1FQz3yxFw+S0prIeM6rFgkQejaweJDL95dECZm7kKLI80QBoz5BIYAH+Hv66f1piJXHTc8/Cu/gmBmtKraIDFvKfcPZRcuJbVIg+6xwn7rYWRou+t/KbSdDELhg1CQzz3U02YYkxShYo2ipDaYjArInwQZ77LLW3GoIYJeaoeCWWnso9mpxo0HG6WsORUItGdTJd0p0EntNGiVBiA5EnH8q2M8k80btw4MTZta6DNgp2sJnDV+qzJefmJxivApHD/qBMHtdsZ0uOqxwivnbNPnBfrHwiTI4JYY/8fgWtWUmMZ6yV4UYptwcZ9zs5Uazl7K1JwbYnRb8OWIWIBHTrKjzLpwPl/eL8u1tcvAG0/0UK6CbCGpeR6HXzemd27HMfeuU+cmQXGoLk4NjFp6higgyWFnoxYv0P4T44w5gd0T17mdQONFG2Nj/0+3TF+CvfLqo/LZh6H1tRQx9VxNyFSYZaj7TMCpabK+Blh6qvzbjMtGUxEKft552laDUjkr6qiC4WxnvWM6746awA2AdGdsuHxPuY36420f8eetKMV5LSktTrsj5jBS7iyGCGi51gfucHK3w3/PPrvfHAV0vWBDIxdnsllhbm+5ibuLWOoeS7sESCI
+ GQpPYrJT
+ v6/vmEgTzEee9oQEeTgQCwLbtgYAXmkNctPEGyJ7E5NNZX/+9brgLfO+y0f0Dcc5jmXKNpmILE+cchGtLtsdE3+vjoFOkMLT38BCpSVmjqT0accr9Hc3RzISmpQW21ubqG+WBYLitCqCZf7CKsGjgUNmh1Xm952cLwVonY5XIYCmRoigs8poPI9vSCHV/aDX60CyqIitQmZ7hASN9ttCXwFCiLyCH01TMpeSpH9VzZxVF2Co1e0H3/5v0xQ3dyYsx38wmNVGxErbEO6lB72gwAguPaDz1NBPvmPuIrEwXq2mAx2wHQ/wQ2gU2IPSyrPnSjxSEHohAESzf1QMSdUmmsbXCwHxrmbvaCdMDEo77pcVwetqIqrIbehO4Id6te8Fuy3/ZvGjA6arIKSBwW58i4dFXe57qYmrPJHg1u04/tNEIbE8C+QoWZF+0u5cRy3L4IrLq7dzkWxNjFW3ociUQb/acLrXL3iCRFLu1Wn8OWLc8BQc=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -104,74 +99,17 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Joshua Hahn <joshua.hahnjy@gmail.com> writes:
+On Fri, 11 Dec 2026 09:23:58 +0800 Hongfu Li <hongfu.li@linux.dev> wrote:
 
-> On Thu, Dec 10, 2026 at 11:16:25AM +0800, Huang, Ying wrote:
->> "Gregory Price (Meta)" <gourry@gourry.net> writes:
->>=20
->> > On 2026-11-30 13:52 -0800, Joshua Hahn wrote:
->> >> pgdat_free_space_enough() decides when a top tier node has enough free
->> >> memory that NUMA balancing promotes slow memory pages without applying
->> >> the hot threshold. It is a memory tiering policy, but it lives in
->> >> kernel/sched/fair.c as a static helper, so mm cannot use it.
->> >>=20
->> >> Move it to mm/memory-tiers.c and declare it in <linux/memory-tiers.h>,
->> >> next to node_is_toptier(), with a stub that returns false when
->> >> !CONFIG_NUMA_MIGRATION. NUMA balancing depends on CONFIG_NUMA_MIGRATI=
-ON,
->> >> so its caller always gets the real function.
->> >>=20
->> >> The next patch uses it in reclaim, so that memcg limit reclaim and
->> >> promotion share one definition of a top tier node with room.
->> >>=20
->> >> No functional changes intended.
->> >>=20
->> >> Signed-off-by: Joshua Hahn <joshua.hahnjy@gmail.com>
->> >
->> >
->> > Debating whether we should just rename this to something like
->> >
->> >   node_above_promo_wmark()
->> >
->> > or something.  "free space enough" is not very descriptive
->>=20
->> Or something like should_skip_rate_limit()?
->
-> Yeah, I do think the name is not really descriptive :p
->
-> I think node_above_promo_wmark() is a bit underspecific, since we do add
-> the "enough" magic number to the promo watermark. And maybe
-> should_skip_rate_limit() is good, but I think it would be nice to add
-> that we are making this decision based on free memory.
->
-> How about pgdat_has_promo_headroom()?
-> I also like should_promote_unthrottled() : -)
+> This series fixes error-handling bugs in test_memcontrol.c. When a
+> read or a syscall fails, the error is lost and the test reports a
+> pass, hangs instead of failing, or fails for the wrong reason. 
 
-I'm not native speaker, so I googled the difference between rate limit
-and throttle,
+I see no problem here ;)
 
-=E2=80=A2 Rate Limiting: Enforces a hard cap on the number of requests allo=
-wed
-  within a specific time window, immediately dropping or rejecting any
-  traffic that exceeds the limit (typically returning an HTTP 429
-  error).
-=20=20
-=E2=80=A2 Throttling: Regulates the rate at which requests are processed by
-  buffering, intentionally delaying, or shaping incoming traffic to
-  prevent system overload without outright rejecting the requests.
+Thanks, nice easy little fixups.  Added.
 
-It appears that the current algorithm is rate limit instead of throttle.
+> Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
 
-> FWIW, this patch got dropped in the new versions [1] but I'd be happy to
-> just send a standalone patch to change the name.
->
-> Thanks both, have a great day!
-> Joshua
->
-> [1] https://lore.kernel.org/all/20261208121446.2571154-1-joshua.hahnjy@gm=
-ail.com/
-
----
-Best Regards,
-Huang, Ying
+Does this guy ever sleep?
 
