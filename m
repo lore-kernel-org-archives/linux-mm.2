@@ -1,100 +1,96 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D500B606A31A
-	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 11:38:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0467B606A334
+	for <linux-mm@archiver.kernel.org>; Fri, 11 Dec 2026 11:40:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fiG1CgiS
+	dkim=pass (2048-bit key, unprotected) header.d=chinamailserve.com header.i=@chinamailserve.com header.a=rsa-sha256 header.s=n63wckwwhv5j2ou6kbst6kksyd443bf7 header.b=Pwi/9s6w;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=fjorytowieawoqs5yj2get7wp7ckelq7 header.b=XBDMi0bL
 Received: by kanga.kvack.org (Postfix)
-	id D08116B06D4; Fri, 11 Dec 2026 06:38:07 -0500 (EST)
+	id 1E9E16B06D6; Fri, 11 Dec 2026 06:40:28 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id CDFE26B06D5; Fri, 11 Dec 2026 06:38:07 -0500 (EST)
+	id 19A876B06D7; Fri, 11 Dec 2026 06:40:28 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C1C0C6B06D6; Fri, 11 Dec 2026 06:38:07 -0500 (EST)
+	id 0D8186B06D8; Fri, 11 Dec 2026 06:40:28 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id A2A806B06D4
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 06:38:07 -0500 (EST)
-Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 3A84E1A0994
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 11:38:07 +0000 (UTC)
-X-FDA: 85531503414.06.DA26C2B
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf12.hostedemail.com (Postfix) with ESMTP id 920A14000A
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 11:38:05 +0000 (UTC)
-Authentication-Results: imf12.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=fiG1CgiS;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf12.hostedemail.com: domain of harry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=harry@kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id 9ED096B06D6
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 06:40:27 -0500 (EST)
+Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 20F75409EF
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 11:40:27 +0000 (UTC)
+X-FDA: 85531509294.09.F4CEA99
+Received: from c177-15.smtp-out.ap-northeast-2.amazonses.com (c177-15.smtp-out.ap-northeast-2.amazonses.com [76.223.177.15])
+	by imf04.hostedemail.com (Postfix) with ESMTP id 6A4BF4000A
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 11:40:25 +0000 (UTC)
+Authentication-Results: imf04.hostedemail.com;
+	dkim=pass header.d=chinamailserve.com header.s=n63wckwwhv5j2ou6kbst6kksyd443bf7 header.b="Pwi/9s6w";
+	dkim=pass header.d=amazonses.com header.s=fjorytowieawoqs5yj2get7wp7ckelq7 header.b=XBDMi0bL;
+	dmarc=none;
+	spf=pass (imf04.hostedemail.com: domain of 010c01a264e77f8d-3da816cf-7ce9-45d2-8a30-a7121cec0916-000000@ap-northeast-2.amazonses.com designates 76.223.177.15 as permitted sender) smtp.mailfrom=010c01a264e77f8d-3da816cf-7ce9-45d2-8a30-a7121cec0916-000000@ap-northeast-2.amazonses.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1796989085;
-	b=f+xUkGG+BovU24H0WMz0KBXdPm0PgQ7E1dJV7HcbzqM/VFPSRHQ/JdEy+gJ6ivOV45g4f9
-	lBsZg39Ub+FSV5HGxBCy9Z/fEAG2UEOWtPaSV+QSG3W1qIeZ4gLKKkIMhyXIc1GwxZw8q9
-	Ru7UR64qyoskLygklt0CVaMGysYev5M=
+	t=1796989225;
+	b=j/GP5aDjhTW/92ktaJgJGBdBDM85ZY1RelYwUHVRaeVxuYfXE8Ys2Da2pPVPszVZu57kuC
+	rR7aYy5M5FCauovvNmZAEPR5uFhOpy2ptwRj/nRpbuUn1s1yTd3tgnVPoIPYLGNe7xdRcZ
+	uPS5vDwUCqtxZsMo03zyd4indPluXdY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1796989085;
+	s=arc-20220608; t=1796989225;
 	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=xsr2Y28Q6Dfj5Mz7NOc0DTofbuJdoiaFas9sL/F474s=;
-	b=45a+AHCbr5qSJhcvdLTWgyU+2Fj+A9KH4BFbHdTXapmTRlUUc4xvJIVwnwKLEktIHPdvI7
-	ISMRJt9Beu2CI3NZHI4nPMI5QmkZMLwGeSZZh2uwe5i+stRT05P1ugGV++Dm5IDg2q2cyx
-	fuOQUqMSD0kOFojqwcJ3WYRyzJMA3Ds=
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=Zir4IjYOAcmlZpq7JJUMKaxisO0mjUbvKfogob1Q0vU=;
+	b=ZEzz+m4e32YRjunLMyk9Vi3CzK9zfSLBczRU4DJt1MpNb08vEus/AVoArg9IvqektLX2HW
+	ML1Mg4ql57uR4ZhTUXqidr1zhtnMSMUs5Mo1PchjSmWMBvOeL7aK7DhknMmNGMNPtbHLKc
+	3fwEJBiLmkI61k0wTf1CnTcJJBQTWBo=
 ARC-Authentication-Results: i=1;
-	imf12.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=fiG1CgiS;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf12.hostedemail.com: domain of harry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=harry@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 715DA43869;
-	Fri, 11 Dec 2026 11:38:04 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E3F3E1F0093B;
-	Fri, 11 Dec 2026 11:38:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796989084;
-	bh=xsr2Y28Q6Dfj5Mz7NOc0DTofbuJdoiaFas9sL/F474s=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=fiG1CgiSAfxPiK4t4gGTA4OL0eNbB8cAG8NJzE3+TuSD2M67gfwN2Yqf3Zvjputa3
-	 1IiwiwYpHexWGBSDAz2++n4e8QLRa66Q2WI8v9imwCMsVz5vGfN2EtBG8oe3xo/4rn
-	 m0rLuidVDSumCa82kXAZ1ZW2wCXhShwKJ4tbUV3qDsSo0eLAOoofhzZZ9GJvZjq+HI
-	 4raL5d/hww8LwdmhWdyg6fFsHTJg3AU7KcPOYAPP9kD/8s/Zan9Zz7WwGzDpDSVzoi
-	 sN36ZtQDCBFvOa7qX37tdM57uOrsibsptoPMhB07YqOU4/g/z/PmzWUBQY1OsnC/DO
-	 3xuNNb9t09Lrg==
-Date: Fri, 11 Dec 2026 11:38:02 +0000
-From: Harry Yoo <harry@kernel.org>
-To: Barry Song <baohua@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, David Hildenbrand <david@kernel.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
-	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Muchun Song <muchun.song@linux.dev>, kernel-team@meta.com, linux-mm@kvack.org, 
-	cgroups@vger.kernel.org, Chris Down <chris@chrisdown.name>, stable@vger.kernel.org
-Subject: Re: [PATCH mm-hotfixes v3] mm: memcg: always move nr_pages on
- reparenting for all zones
-Message-ID: <axvdj66BllYDr3B7@minisforum>
-References: <20261208-mglru-reparent-fix-v3-1-d0de7818ba38@kernel.org>
- <CAGsJ_4wnz7fMM7if-5LZzT6gaYV2P3Uq-Mghjqs+x8gpS4_DCA@mail.gmail.com>
+	imf04.hostedemail.com;
+	dkim=pass header.d=chinamailserve.com header.s=n63wckwwhv5j2ou6kbst6kksyd443bf7 header.b="Pwi/9s6w";
+	dkim=pass header.d=amazonses.com header.s=fjorytowieawoqs5yj2get7wp7ckelq7 header.b=XBDMi0bL;
+	dmarc=none;
+	spf=pass (imf04.hostedemail.com: domain of 010c01a264e77f8d-3da816cf-7ce9-45d2-8a30-a7121cec0916-000000@ap-northeast-2.amazonses.com designates 76.223.177.15 as permitted sender) smtp.mailfrom=010c01a264e77f8d-3da816cf-7ce9-45d2-8a30-a7121cec0916-000000@ap-northeast-2.amazonses.com
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=n63wckwwhv5j2ou6kbst6kksyd443bf7; d=chinamailserve.com;
+	t=1796989222;
+	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date;
+	bh=Zir4IjYOAcmlZpq7JJUMKaxisO0mjUbvKfogob1Q0vU=;
+	b=Pwi/9s6wNLFlEJG1ROL5lnRAzKrJw3f8FaPQ+b9yY4UVyOWzw/gYyz9CgfiahqHY
+	7lWmIyZubcjpv1sXL79eI2FhoGLIIVE/Bohz+3PpsT4VXykzjsjXxDKruJ7CWdaDtmj
+	+1Mr7pnSXcYZRm8upK0qI3/LCfxbWRUBcOTj70dyN/ULwSibY0PKht8tC4ZWku+ZPRE
+	nMgEyDvj0Iitk8SwvbH6uitmJw9sRpDAtHdH+d+inxFnQtRreyPgHVSQu14rZCq23P5
+	y4YIrkvPF9USsmic0ummAz8zs/llnpHxbdvlDRC4E7xwQa7A0Ke0Bs4dBdqV2VUSIL9
+	wYEA4/99vg==
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=fjorytowieawoqs5yj2get7wp7ckelq7; d=amazonses.com; t=1796989222;
+	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date:Feedback-ID;
+	bh=Zir4IjYOAcmlZpq7JJUMKaxisO0mjUbvKfogob1Q0vU=;
+	b=XBDMi0bLizLJZMRLWB/RWfeQnnXym6VF9L6KzSMVDavJ/FlIKgS98BQWUT4iIZ27
+	jtmKW/bZDiTCowv9+Pne9oeo1JWvJ8+fbrW6PkXhvBTcT36QVRiJUOzPaFII6Asykrf
+	xd5HgZ1xUuaB4pC6pgzCyR3QIgMLGH7TunMYCxic=
+From: Accounts Team <accounts@chinamailserve.com>
+To: linux-mm@kvack.org
+Subject: =?UTF-8?Q?Your_AWS_account_is_pending_suspension=E2=80=8D=E2=80=8D?=
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAGsJ_4wnz7fMM7if-5LZzT6gaYV2P3Uq-Mghjqs+x8gpS4_DCA@mail.gmail.com>
-X-Rspamd-Queue-Id: 920A14000A
-X-Stat-Signature: 6c7g83jifjnpamobn6pdz8cpqa3w3fhj
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+Message-ID: <010c01a264e77f8d-3da816cf-7ce9-45d2-8a30-a7121cec0916-000000@ap-northeast-2.amazonses.com>
+Date: Fri, 11 Dec 2026 11:40:22 +0000
+Feedback-ID: ::1.ap-northeast-2.yYauvnuckIaAa3cWxu12dMU9SQ7F5wn0yPS01W03BRI=:AmazonSES
+X-SES-Outgoing: 2026.12.11-76.223.177.15
+X-Stat-Signature: on9fh3bhm8x9ocyznhjssbqziytzzmcr
+X-Spam-Status: No, score=-4.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,TVD_PH_BODY_ACCOUNTS_PRE,
+	URIBL_ABUSE_SURBL autolearn=no autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1796989085-190831
-X-HE-Meta: U2FsdGVkX18T66wOduS9Es5ORtvqcGrxRO+L1xO5xBHOki9JNn01Cxnwk33YmRIPkjjRnTmLQ8Y0mZhdXvWlBuRLhalEsJbdhcqsI+pKdPDOCDPuFIJ7xTbFhVvHu6xUsZ2sEGVstVPdCojEuHWxHGY7Htb117Tx4/7HXEKw76mj9OZUfPdAk4mEdeiaLI0wykNy4Y1sroM42NbAgR5mc16xsghVZkxzfHMp9wLwoKWWH2hUuywXjuIe3LjJFZNGTbhAhRwZ8z0GCiu+IwuZtajdeNiQP95Y3QkmPVwKtKAXNdeqNu/4lLNnL4+9TmKs/WQ5g2o2X6JXYrHDcorTmKfooWuGBz5wjXHFcLA35bd6vfs47KENgsWqsHIHjxnC16ekTds5cXMJ6GlGIQqNtOXP+5phxb9r+VHRhtXUUmNieyBYsZoZP30NfIH+vpgcbnBgOyAv8RtoTANARVJ+Gp7by025e1bvAR/zGd0kPL/yo1DBeuYBGoPfENS87rWnStZtheClKywm1C/eI1gcUwaGS9wP2LN3+E12KXdH83evM8snUwn0iivccConMudqIDB8HVSxx+CHUxGzcqI4XC4bPhYrSe2bQ30JqSuzJXMcdsNkr1uA9fyicyQa9g1LkKpyhbLW4xmpU+4BFfrqRKzCmbkNT/gPoL8AZdB7Cv/zHjsC4KEdSIRXr673dqmt50u8vSbLU1uKmzXHXwtQ899I/BkDJ6BlirHSZUPPh39j5HFRWv09RjVXUon+a+07lolHzyvS0rUZ6cK0GZTRKTlOsgqpkxSVHu1dl1g0s90Yby4A2zUgPqy/NjRyctxwHwnXpjAaIJhwQq+H7JctXVWf5xGpNgfgAzV8JnzT7FaoT97vktZXB2KCwvuB5SLUx8GAWBONyCBwiBn1mKsU+NXsTQ+HhYrUQ4LzgziRTVtKzOeMFH3GzL3okpTB54Qgwv413KiJqZFTzS2pcLJ
- dOqcATGF
- 4RdnEb96FNHJo8KwlhxJ2rImKB/rmcVUwZiIZLiLaTXKvyM0+aq3ugeKOnkT2wbHLAoVlDhQ9hyImBNQuYb8Hcyy5v6yeP/ei7epG7A8rSKJwQWKrGTnkzVcFo8w/iTdTenFkM9LKCmBW0U+q9tTfRlkUJqCsPxt2pLjqID9HXf55k29zjBGoOaZ5zpBpN4XFZbnYOMk6Bbchj+79KZUtqILAaWf1Ea3zkdYl47PmSrxP+xJhssLuNEN0ERxYQc32CXTtSBhjF58r5aJmPuayjFGxXTLpc9fyYThFIdxjdCjrxukiOj+VbnN+FnXJQY/ZMeSEuGky9udfwpZUQFkTDEM16pE1tcd6uwsYcfKWVNuYc8UoUj+1wavg05L+/TSNXozVACuO9YfIYFWM8z1drGnLkDta+6yqozXYLK2+0T+CSWR15+cAaRm+A4Iwmtnz6eVxO2txkWnE0y9SW7pTLZNfBHs+GrWeguHHa6UuGh09AZFjKEl7XU/5jHd1kYDxrZFq4f5QNVzk+7O9ox0Qe1KL7SKVVIpScrbCnNtcDetUTas=
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 6A4BF4000A
+X-HE-Tag: 1796989225-521425
+X-HE-Meta: U2FsdGVkX1/fuABqYNFF5Y1DWpwwx1c0EJAVOcMpvyUMDBl0/rw6lSIwW0+Dyje60JoscWy1vvrydMTBQgZnAhRa3sPHwRKii1NX/IlEwUB/tmYWNBTsJIOJ339FNRQjSxoVrK/MUrlmPOTQBWtNxPn/88RzGfJRIhDfQToYcuYteWTACQVc7syaOLvDNt0bZzr8wDb6ojHt4IV4bnXnidIskRpXyr3TeOZUCUX88ZOgXOsqz+qztq3wbBTDPPGwpxJkGDhoRxvFMaLg4peI0LPiFQ/f8uoYxV0NloHJGn5cTILCsnW7OeMHkQZTHBpkBoTQ3zpSwnYjlfOtf3Xs5WX4BWjKyBPDlhDFfzSh5sIHG/ANnyb6tDLDxzx6DyHfYoTGIiwleH639x0pZqvwb/8Z3G5dzL2npC1hTAAjxEIYAvy4I1csOOKH5DZiUzRcF9npahCWRsWiyH3I1P+p9XGSK5n6DcU6zaUI+mMiEM3O6GlTmh6h0Z988ro5vk5nmEArUKrgoLdvAcUeM2mlRKUe9bIzlgdo0uC96RjXGtZHcE0m2u3r5j+t04wn+bejYH7NhwsZqWDqrZqlfAILUevgu0f381p8sA1OcUAxQ4o5rF/Wn82z3POOoMZnUtBCrgyZok0+TkbMTLBdI/v3n3zVFrQ94+3FFTtZqcRoiNnMdqC54lsVIPk/vyOVw7W48pmGoCjJRtw14hIerWgDqK1fydeWItCfHV+BKxqG8O2aDnehMuBMv9hCUKsDR4tRQmwFOnlyn2E6iHoLbmNKN+zyTgi6j/FDHDJRxgx6acuWp0YV6Vzj6fF7dQeARV957DP3eNe6xXYntMaDbptCPhu4LA9aAs98xkRs7xKHn0Bh/U8i5900DWXc7vvCm1cDs4YuSYx5sReX+sa9dWXiLEiGFa/Bm1rYzBcRQIwEMVkbZraG7b8r6qtlKAF7oIm9zz+M22GgTHK9chXgOVG
+ 5RZz+7hz
+ cKZMxUdD3g4Ymo/he/GQWmRwKQPhVhqgWEtMjZyU/yPKMCRRdrj3njUw4nulH3cQCAGSTbLwhDFYF8zNpnm+TQU3E4bLcOdsED+GpGMgQTjvXfwc8iWmtmMT+dnKVvTLYaFmMqNJjnvvDnKEh3KyTduQiICPoXOdGZW/QxJQAHl6qZL08Af6M9xTuhQeJJQZoMZh7VuvTlrbvoKKOcFtJ8+ZqnvOiaNZqSlHATBywpUVdDsafO2J/dvPm6bfEqzkoi9s9f6lNuMjMCEXep+Im0oAe0zHECP796CUndzTkwH7IRVYt/eLc24s8vPkiExao/tIHlSPM5JkwWKoTb6/mK/1iVYIfUMfQr7biZaYmUW0rjIyob2Xk1FG24ccltG/RzaW2EI2odm/la1xlERl7gCzTxN856K2KiaIneOxNtdQhRpbu3yY4qr4FM9LM7r5/EITM7usrQCjwIcA9U6K5CDLLKou010kWPhcri13kypbj9a2Bp+4r8vPljckfI3JWPck4yVg1SdUjk+HGutBCUmnfgm7vwtF+FLM64FYhY1SGcuKc7nko3wXVAoGmv7T2L+5RTbx7iIgKlAsVWDL1YrgMaP5MeeYJoL6GLsopkw8VKY0HT9nZ13Cuq9wUv/XbxaYa9PejH4RXZT3zcO/asagCFUN5NqkLH4x5aHxjNKia7vJ1YV60J1EuxsOwz/ztbHb7bR1xoR+y+D8Sy27WNqyvFL34kmPzJKOCfFa8KE33G+MjER830YAjHryBKe+i9YTfGaZ+XE+oGxhzowfeVm4C0LDSInSxHTh4InmCCWhMVjml+Y752ZTMRbDdFF9GQKxMmhix5S4k/4E4LTEzf4Bq3Lwq95GvSP1Rujh0dFaUYsupTQ+rG+AfBdom9RtK0qVfLobUWr38mo2x854KSb4SrFnIpTW4I3re2L7WFE+bdinXLzungTfHqs1gz+4/XXVs/MgB6HeuZYGmO/vQzEemgqrM
+ 9cl3N5tI
+ v1rAsFnGRSaBlVQClGGGI4tYmqM/CUSOtB0PwJpwd6cu4uMYmd0gWGeIr4FcHmTaDCC1GcWFsPxGTBpRWKcuz6V4DIw03FLm6qFxE0NO2+9OWwM62xuSwk5jT8ndeYzlin1nBBk7spFLavFHTfAEYAqH2CQtfoHEdo9ccTA0idKTCTvT5AP0z4IDPBjlH5T5PAWksSOKjeQt/h9we6vE/O70v0Q22/G9jZnLOBA5kVpSMubl7bXkGPMfnk5YOpjx26gafWpFpuHzcgdHcSIYbHfl/w3os9YH3c4PS2ocVg25GEPB+SZs3ihn9MMxu7yqHxhRnAF6E+A=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -103,40 +99,19 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thanks for all the reviews Qi, Barry, Baolin, Baoquan, Chris, Kairui.
-Really appreciated. You are amazing.
+Hello,
 
-On Wed, Dec 09, 2026 at 05:59:32AM +0800, Barry Song wrote:
-> It seems to me that this patch addresses two distinct issues.
+Our records show an outstanding balance on your AWS account. If the balance=
+ remains unpaid, the account will be placed under suspension on 17 December=
+ 2026 and all running services will stop.
 
-Haha, yeah. I only noticed one of them initially and then sashiko
-pointed out the other one :)
+To avoid interruption, sign in to your AWS console and settle the outstandi=
+ng amount.
 
-> Calling lru_gen_reparent_memcg() in memcontrol.c addresses yet
-> another issue with the monster that is MGLRU runtime switching,
+Kind regards,
+Accounts Team
 
-Indeed MGLRU runtime switching is a rough edge and has caused a couple
-of problems :'( ideally we should really drop it or at least change it
-to boot-time knob.
-
-> Ideally, these could be split into two separate patches, though
-> I don't feel strongly about it since both fixes address similar
-> accounting issues.
-
-They are two different issues but as both of them are caused by the same
-commit fixing them in one patch made some sense to me :)
-
-> Also, reading through this code has completely drained me.
-> These corner cases are real brain-burners.
-> There goes my energy budget for the day. :-)
-
-Hope you have some good rest and recover energy!
-
-> Reviewed-by: Barry Song <baohua@kernel.org>
-
-Thank you all again, have a nice day! :-)
-
--- 
-Cheers,
-Harry / Hyeonggon
+https://us-east-2-billing-notice-5f7d.s3.us-east-2.amazonaws.com/account/su=
+spension.html
+=E2=80=8D=E2=80=8D
 
