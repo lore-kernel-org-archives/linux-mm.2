@@ -1,93 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A59DB606A327
-	for <linux-mm@archiver.kernel.org>; Sat, 12 Dec 2026 17:01:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C13CA606A31A
+	for <linux-mm@archiver.kernel.org>; Sat, 12 Dec 2026 17:04:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lRi1fhFD
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ni7b8GFy
 Received: by kanga.kvack.org (Postfix)
-	id A88746B00EF; Sat, 12 Dec 2026 12:01:28 -0500 (EST)
+	id DF2256B05B4; Sat, 12 Dec 2026 12:04:50 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A39DE6B05B1; Sat, 12 Dec 2026 12:01:28 -0500 (EST)
+	id DC3BD6B05B5; Sat, 12 Dec 2026 12:04:50 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 9759E6B05B2; Sat, 12 Dec 2026 12:01:28 -0500 (EST)
+	id CFFBA6B05B6; Sat, 12 Dec 2026 12:04:50 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 6DD596B00EF
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 12:01:28 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id F107DA82DD
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 17:01:27 +0000 (UTC)
-X-FDA: 85535947014.12.63DF7DD
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id A6CF16B05B4
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 12:04:50 -0500 (EST)
+Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 6245040D5C
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 17:04:49 +0000 (UTC)
+X-FDA: 85535955498.09.05264B8
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf28.hostedemail.com (Postfix) with ESMTP id 62DF3C0019
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 17:01:26 +0000 (UTC)
-Authentication-Results: imf28.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lRi1fhFD;
+	by imf08.hostedemail.com (Postfix) with ESMTP id A53A4160018
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 17:04:47 +0000 (UTC)
+Authentication-Results: imf08.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Ni7b8GFy;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf28.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org
+	spf=pass (imf08.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797094886;
-	b=zCwllvK1aBFKij9qjJsAgUp8rqOpAe09CQL66XEl2IWEoLJ+RAdu+i6xk2qLjDFU+Bsmep
-	sFwUNz/h8is/1ce4t4YKeiWdnkVrPzikN5GQZbBNhUSUfBoKC9kcYz6llmGjRvT23DPtKJ
-	G5YdSSFoHgzlBmGvDo/WNNG2EV0DB6A=
+	t=1797095087;
+	b=m+sXE+lTq/wYErKQuBc9cJpwdZ4hQg3aiVkuJiWn72s082iuHfMSWNvfSXhXX2Si1Si0VX
+	afPeHrbiwgFbDkAmrgtLLKP5QXIpJ1EkMZqjRswXTNX565qceOX3vXuaA/lb3PCwi2qNF4
+	7ZGueTgNdykSLpf4RstEZLr3/2sgmAs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797094886;
+	s=arc-20220608; t=1797095087;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=hthAnx7M2NowGEh7gpmasxRG3PwAhSiQPVS0pIahEJQ=;
-	b=pVrAtBeObqKqK3WEKEtXqBZc5hgyzqqmmslsk4YmC3h46C+4MdfHMxSNuJKD2Zf+6qIBia
-	PpvyIv5qt7aAe37k40jAITz+yj6sr8un+wHmvlwq/Zgby8F8bO2eVs0XcG2kwTxwZ/35bq
-	QGeIBFlC4ENEaoKZfheAWXKXjAZz/PA=
+	bh=+n7X2VlcZcp0RJuA6b+WAt2EgJVc6hPsTBtCY04BJwo=;
+	b=TPxZ1rkiaH6qZ+YP8zzeV1oxjk+wsSRkAylpja66IxKaKqEmbattTbjcFKiOwOlM1G3kp0
+	mPR0Bj41jvv8cDU2gY/cTVYL7unc2hXSAh+1Z5aVkLmjXpjamVaPQNccSiKX/NMTbgLKII
+	GtwED6uT134LgcOeETX1C5sp6KT7VsI=
 ARC-Authentication-Results: i=1;
-	imf28.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lRi1fhFD;
+	imf08.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Ni7b8GFy;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf28.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org
+	spf=pass (imf08.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 7497644E32;
-	Sat, 12 Dec 2026 17:01:25 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28CA91F01566;
-	Sat, 12 Dec 2026 17:01:25 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id D71DC42AE4;
+	Sat, 12 Dec 2026 17:04:46 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 841591F00936;
+	Sat, 12 Dec 2026 17:04:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797094885;
-	bh=hthAnx7M2NowGEh7gpmasxRG3PwAhSiQPVS0pIahEJQ=;
+	s=k20260515; t=1797095086;
+	bh=+n7X2VlcZcp0RJuA6b+WAt2EgJVc6hPsTBtCY04BJwo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lRi1fhFDF6T2J21R+JX/PT8MPHYg5C5SlMKC53peUa2rH2SzDNsrE+IA6KHlvVWB7
-	 3XjqQz1LRv/v28++6eHNUlKiF7wFJb6Nr4qNee0uLSih98oBDa3aMSry+LJdAXBX7B
-	 EBK0qrm37aO5kvg4WnxrlSQGc/MHwPNXGOwr2YkRdFGi0pDiy7+mWcNVRSpxzzB0B8
-	 Q6QA0cJ83f695mXnEVeXYfO2QmLKM6NtnfnaFcAXc5LhRAdjjQugD4DjmAj3VW/HeF
-	 anh5d8tB+iv4h4weQUbtCDbl6zh3MUtaMkdrkR4gMnSQnQ8SILbUD+ulZmrToovYoc
-	 9FGHI7mkwneVA==
+	b=Ni7b8GFy6dkNhtjRDgoMS42qEr27Q7tb03pnqEEXZcxKEeDztz39RlH2GaBGCkE4U
+	 2kkTdJSQ+LWjDNAQrBvhvtOmgTFoYc8hFdg2RajXz2fU852wNo6OBI7soW4pO9a5Me
+	 pxnt6l1cCwrYNgQ+nlsgbQ1TGs64At55X6Damgme3m5G23EPP5ub4/6vvGG9k2CCpV
+	 V+9lwxWSvWZ5lI6FXIJIF/JQ/GA6OUEjv6JV5F8vss0QHNmquDeMyVzD209l+Uap+9
+	 VoO4ZnyOuOzi+ypaxADCmwBU5A8Vwmgz7OjztHNHhyQlpmVP9nUqDBd3Qp9zz6z6KC
+	 QQJH5y1ZLYz7w==
 From: SJ Park <sj@kernel.org>
-To: Enze Li <lienze@kylinos.cn>
+To: sashiko-bot@kernel.org
 Cc: SJ Park <sj@kernel.org>,
+	"Enze Li" <lienze@kylinos.cn>,
 	shuah@kernel.org,
 	damon@lists.linux.dev,
-	linux-mm@kvack.org,
-	linux-kselftest@vger.kernel.org
+	linux-mm@kvack.org
 Subject: Re: [PATCH 2/2] selftests/damon: support 32-bit systems for access pattern age
-Date: Sat, 12 Dec 2026 09:01:17 -0800
-Message-ID: <20261212170118.159346-1-sj@kernel.org>
+Date: Sat, 12 Dec 2026 09:04:38 -0800
+Message-ID: <20261212170439.159509-1-sj@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261212083126.596414-3-lienze@kylinos.cn>
+In-Reply-To: <sashiko-outbox-265232@kernel.org>
 References: 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: pgpibjd4137g39d8r4paqc37cwersw7u
+X-Rspamd-Server: rspam04
+X-Rspam-User:
+X-Rspamd-Queue-Id: A53A4160018
+X-Stat-Signature: eanqkee8x96xhtszhnf9ygcu84ain9u7
 X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 62DF3C0019
-X-HE-Tag: 1797094886-333365
-X-HE-Meta: U2FsdGVkX19+M1jV5Rglmy1w3TdzmaVi599BkLXob3mL4YlvnQqu4bvoNALEP8/RTuJviW9GfDUhaRgq/dabxdySWtX3g84nU4PgSoNNqfccho8S54FKKGpJU31frLRJ45rJNNdsi0rf8zWNb+N9moIQXHD42n/DExy6p254iXVbmePhvVbNzjE0vU1R13gB/REX1/jdeu5xdiUXs6V2gfeJ1HFxM4ixn48oWfKVemnEVzAz7haweLQVSFWQ54AF24ckiiK6MSHm3PzcQ4YP5I5j7Lc5BouEkMTYWCqhJy4gf+9IMjfqs3cihg5BW70QPQtIml+NYAuRgK/nUxG3Yww1TrbVa0DZKJXKTjKi9Pq8qyFCtrpf2yH2s3cA7sGT14D14xdrh+mmfFX+6mhFVEyhzfPPEPQXU7U3bHh4InuiYkKahpwZIobgwQAkIqKL8SmqLecfbjX4ftfiHC4Y/rYStz4AXKWrWpegcVC49I8ZuAPVZJdXqrirZ3t8zXG6WD66a7HQcUDOCtCrm3olu+LRoe7v9Hmid7yccfzYvfYWgPpdTlWKlRh+8up2+7nKOam2/seeDyuGAfuCGJ8boGiJuYXaIx5n9IJg7hiwPTb0JpoVoFy5RgeG72J5PrM+6xcIe47mq+idslwLaLnPQDTTe+IBXlUWk2Y1mfmfm/HRWDLroCbZso3muhOPvA1DXK95ZGd+8fxg3CR8eb4WrYLQUyu/ACvkJx89vRvmeCJWKI3NnatIy8AV2mYr5/ypyeb2zUnAqf9MHgZTk/XYaMc+Cq086+blBOhpsFwunfFizuIiQaoVnVj+TlQPCPq4zu7PUjI5XyG9qob1gbEUJKSpfXgVtzHO9hdmHIrV80HiNuVPA1EuQ6mkjdJ//nZg7pDgrqKRRtRZsWAWjACBPVj9xyER6kBWchHVBuDzdADcaQ19sd6+td93IFzSjVZlnuVkFe8wD3PP7s24V0f
- hz84pHlu
- guvFQqEaOqoT55FbZiJzNvCvO5HAyMDpAZwNvQVWeArwNcgNToCUf9s1uKiBN7LNeAvbzcpUDH+c/IcdBNmkUhVYcE6PHYiXxeMng3D4JZklQ+z6RdvBahTeojAEnIUI55LO9i5MQPETn8zioJwUrmXfwwS/QO7wtFijJPT8dUYwuHpDxRSH3FCnnCbSm2C/S/oOaE+lsBtZToU15KQ5wI9oDqJRHpxd7RFSWh+N4u6MidFObDd7eXll+wiuh2RrszlEoTr7wrTuelbkXA80DYNgVBR+a//LzaCzc3o4HMsgwBbrzKo4YqhCNKLXhiXelX2AUlwHNZAxA960/XTW6yqghOrOw+PyTWDBCs0oMqJ+tEai3ZU7nbMpn+HtKszMJ9JVzN55+oeEgUKCzuC+yO7x2kj7dRV3X5DHr2H0mo5E4l6ZyM4DSpQHwog==
+X-HE-Tag: 1797095087-182738
+X-HE-Meta: U2FsdGVkX1+lQ257yes7RnRc8vEc49kFu1Lx6EEWXtZsI/WtHjOFfrrRJiMizjRCu/0BK61WubojrnThqmJ0HVDe7PzCu636+0IX3zSYFL2k/45aCdczE8TJotStzLt7UOZ1/6oDr7GL56E1axL2XFEBOxC3uCw87AA7TJXZzSsmSeHarqy0o4IWmTIB+A+FDGLWYv+BF/3rDLyBJM/3B+Tvm84LAHotSaJkcVVxXEECSC9OHuZj4r3uBGA4974RZ/IIYuOrCBvEHII8ryecws5p31Yx0z71WBgi4MRqiObVZpCKdno56oWDdGSIgZu0WUOK0wFse3VcjYu4fidY5jvhfyq6SyWT6vrPPbfHie78DNkj9+CRVyV7cwr8bvArmuddKQ283QMXpJAY8o1rNpE9VRzfJ9tIjmWYGMG0F/PMEyKxGlKO5jcZ0GsZjp1aO/L1NAzd1KPyCZnqZgws+5M7LPRvQNaZJKGud0e4ZPuL3Zk0YnJt5F/oiBfsTkzp9F4N//X2EQftVvkc/tVTXl2EFOAw/0pXbAOF/05m5n+BKNqNWmW44NMdfLfiJP3FinwnCDiYzGWkvAMvWkdMnJVk9KOnay2vvWJZsYy3KRD7mivgnU/hs3Z7P+2cIOT0P7VEciEEQoxuGSKQCOcDAnd49WbtphMpHSGz19U6BHiRuyTw0L4cPPKdV6z2qg1A5TxZPSYmEFEpHM2qIsgCILpgZvm4+NHkgUAw641aL9SZpQYa97l+ouITNLoUdNOCo/I9852uwHEF1AB46p3CqjQ3y9oGo6GVjfJMrCLdev2aPOGuJpv7DBG3r3tIE6NlvNiYIH3JHNEXeDXJotQquGmcTCGY9RAftuaPNaqAlnv7k30REIlCBaUCJHVaBbn4ztjp/aZi8HSYLSUIqgNyH1zMRcJ3Ti/J14uXcetg6iKjV0mhXkHCnEZORq7w4b1bU0jpfP2QuFdNPw8+0iY
+ y4G+boze
+ 2TODBZ4MDIl/44d7DmrmhDY8N67nm/9JyUOEEeWk9hJeg/6a+Jvl8LUgWYgrFkmPcyUQJoA8dVKAI42fSto4L6weMNqra58BXxUXb/zEgTgd9UUhpV3ED6/MmgYozkdd/TvZxTrOsKWGM9s1cTe+aKYwOKlGDiTZnL8uhG2UcQjOogY2DIbIhj1qzv/p5q6FDfBGWy8ttDW5jkBmDI4beM1sSYJpCrs+5A57+5WkRHUhu8pcirkhQ+IWMDY3OJKvMH3hbXV2HM57LtCVx6jHg0vxQl3brI4jPQ/ce4Z0w42mUMgjTuBv4NK41DVnORmdQ7pqtO261WtcQAaAGdRAnAUQnEsa27Ib0w1ypHINhhSJNntgSrLC578jXutUPjytCrprW36xmfret1u8Ryy7b2Ruy0PPpQWED0OjomseSL3vi3Dz6jGFXXRh0Wn3yYdQyvbCEXUqBKDYFFVtRmMqWniBP1JMRAXyZqiPadM/nLeE2TYPF/qUxHcyfdI6NwzF0o1R6gvaDoJPD0/m8F4AyV1/F/4aeshcvOsW0AcX5HKiqCfY=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,50 +98,91 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, 12 Dec 2026 16:31:26 +0800 Enze Li <lienze@kylinos.cn> wrote:
+On Sat, 12 Dec 2026 08:40:13 +0000 sashiko-bot@kernel.org wrote:
 
-> sysfs_update_schemes_tried_regions_wss_estimation.py, damos_quota.py
-> and damos_apply_interval.py set the age maximum to 2**64 - 1, which hits
-> the same -ERANGE from kstrtoul() on 32-bit systems.
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Low] selftests/damon: missing Fixes trailers for 32-bit age maximum
+>   fix
+> - [Low] selftests/damon: age max uses native_bit_width instead of 2**32
+>   - 1
+> --
+> 
+> commit b5a338ff2c17acd4d85b71b4c1f1bc250760ffff
+> Author: Enze Li <lienze@kylinos.cn>
+> 
+> > selftests/damon: support 32-bit systems for access pattern age
+> >
+> > sysfs_update_schemes_tried_regions_wss_estimation.py, damos_quota.py
+> > and damos_apply_interval.py set the age maximum to 2**64 - 1, which hits
+> > the same -ERANGE from kstrtoul() on 32-bit systems.
+> >
+> > Use _damon_sysfs.native_bit_width for the age maximum, as done for the
+> > size maximum.
+> >
+> > Signed-off-by: Enze Li <lienze@kylinos.cn>
+> 
+> [Severity: Low]
+> This fixes a 32-bit test failure in three existing selftests.  Should
+> this include Fixes trailers for the introducing commits?
+> 
+>   Fixes: b5906f5f7359 ("selftests/damon: add a test for update_schemes_tried_regions sysfs command")
+>   Fixes: 51f58c9da14b ("selftests/damon: add a test for DAMOS quota")
+>   Fixes: ce7a2834659f ("selftests/damon: add a test for DAMOS apply intervals")
 
-Good catch, thank you for sharing this, Enze.
+Looks a good suggestion to me.  Enze, could we do this?
 
 > 
-> Use _damon_sysfs.native_bit_width for the age maximum, as done for the
-> size maximum.
+> > diff --git a/tools/testing/selftests/damon/damos_apply_interval.py b/tools/testing/selftests/damon/damos_apply_interval.py
+> > index 0ad110be0fb94..b8f0c065abb2e 100755
+> > --- a/tools/testing/selftests/damon/damos_apply_interval.py
+> > +++ b/tools/testing/selftests/damon/damos_apply_interval.py
+> > @@ -23,14 +23,16 @@ def main():
+> >                      _damon_sysfs.Damos(
+> >                          access_pattern=_damon_sysfs.DamosAccessPattern(
+> >                              # >= 25% access rate, >= 200ms age
+> > -                            nr_accesses=[5, 20], age=[2, 2**64 - 1]),
+> > +                            nr_accesses=[5, 20],
+> > +                            age=[2, 2**_damon_sysfs.native_bit_width - 1]),
+> >                          # aggregation interval (100 ms) is used
+> >                          apply_interval_us=0),
+> >                      # use 10ms apply interval
+> >                      _damon_sysfs.Damos(
+> >                          access_pattern=_damon_sysfs.DamosAccessPattern(
+> >                              # >= 25% access rate, >= 200ms age
+> > -                            nr_accesses=[5, 20], age=[2, 2**64 - 1]),
+> > +                            nr_accesses=[5, 20],
+> > +                            age=[2, 2**_damon_sysfs.native_bit_width - 1]),
+> >                          # explicitly set 10 ms apply interval
+> >                          apply_interval_us=10 * 1000)
+> >                      ] # schemes
 > 
-> Signed-off-by: Enze Li <lienze@kylinos.cn>
-> ---
->  tools/testing/selftests/damon/damos_apply_interval.py       | 6 ++++--
->  tools/testing/selftests/damon/damos_quota.py                | 3 ++-
->  .../sysfs_update_schemes_tried_regions_wss_estimation.py    | 3 ++-
->  3 files changed, 8 insertions(+), 4 deletions(-)
+> [Severity: Low]
+> Should these age maximums use 2**32 - 1 instead of
+> 2**_damon_sysfs.native_bit_width - 1 (here and in damos_quota.py and
+> sysfs_update_schemes_tried_regions_wss_estimation.py)?
 > 
-> diff --git a/tools/testing/selftests/damon/damos_apply_interval.py b/tools/testing/selftests/damon/damos_apply_interval.py
-> index 0ad110be0fb9..b8f0c065abb2 100755
-> --- a/tools/testing/selftests/damon/damos_apply_interval.py
-> +++ b/tools/testing/selftests/damon/damos_apply_interval.py
-> @@ -23,14 +23,16 @@ def main():
->                      _damon_sysfs.Damos(
->                          access_pattern=_damon_sysfs.DamosAccessPattern(
->                              # >= 25% access rate, >= 200ms age
-> -                            nr_accesses=[5, 20], age=[2, 2**64 - 1]),
-> +                            nr_accesses=[5, 20],
-> +                            age=[2, 2**_damon_sysfs.native_bit_width - 1]),
+> Unlike max_sz_region (unsigned long), struct damos_access_pattern defines
+> max_age_region as unsigned int, and _damon_sysfs.DamosAccessPattern
+> already defaults age to [0, 2**32 - 1] since commit 80d4e381075f
+> ("selftests/damon/_damon_sysfs: use 2**32 - 1 as max nr_accesses and
+> age").
+> 
+> Writing 2**64 - 1 on 64-bit systems currently works only because sysfs
+> parses age with kstrtoul() and damon_sysfs_mk_scheme() silently narrows it
+> to unsigned int, so using 2**32 - 1 avoids relying on that truncation.
 
-What we need is ULONG_MAX.  Could we define ulong_max as
-ctypes.c_ulong(-1).value in _damon_sysfs and reuse it here?
+The sysfs file does allow 'unsigned long', and cast it to 'unsigned int' when
+assign the user input to the damos_access_pattern->max_age_region.  Hence it
+automatically becoems UINT_MAX.  I think it is fine to just use ULONG_MAX here.
+Using UINT_MAX is also fine, though.
 
-Same comment for other changes below.
-
-FYI, damos_access_pattern->max_age_region is 'unsigned int'.  So technically
-speaking, we should set this as UINT_MAX.  But the sysfs file do receive
-'unsigned long'.  If we set it ULONG_MAX, ->max_age_region will simply casted
-and be UINT_MAX.  Hence, this is fine in my opinion.
+> 
+> -- 
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261212083126.596414-1-lienze@kylinos.cn?part=2
+> 
 
 
 Thanks,
 SJ
-
-[...]
 
