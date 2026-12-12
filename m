@@ -1,105 +1,102 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C2776606A31A
-	for <linux-mm@archiver.kernel.org>; Sat, 12 Dec 2026 08:37:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D36FF606A327
+	for <linux-mm@archiver.kernel.org>; Sat, 12 Dec 2026 08:38:13 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=0LxYjNdU
 Received: by kanga.kvack.org (Postfix)
-	id 887F56B00EF; Sat, 12 Dec 2026 03:37:17 -0500 (EST)
+	id F405D6B05B4; Sat, 12 Dec 2026 03:38:07 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 85F466B05B4; Sat, 12 Dec 2026 03:37:17 -0500 (EST)
+	id EF1836B05B5; Sat, 12 Dec 2026 03:38:07 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 74DDE6B05B5; Sat, 12 Dec 2026 03:37:17 -0500 (EST)
+	id DE0176B05B6; Sat, 12 Dec 2026 03:38:07 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 504D96B00EF
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 03:37:17 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id BD5B6C0C1C
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 08:37:16 +0000 (UTC)
-X-FDA: 85534676472.12.012D944
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
-	by imf27.hostedemail.com (Postfix) with ESMTP id 94B8940006
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 08:37:13 +0000 (UTC)
-Authentication-Results: imf27.hostedemail.com;
-	dkim=none;
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id ABA766B05B4
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 03:38:07 -0500 (EST)
+Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 0FE071C45D8
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 08:38:07 +0000 (UTC)
+X-FDA: 85534678614.17.204E2F2
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf22.hostedemail.com (Postfix) with ESMTP id 1B0D9C0007
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 08:38:04 +0000 (UTC)
+Authentication-Results: imf22.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=korg header.b=0LxYjNdU;
 	dmarc=none;
-	spf=pass (imf27.hostedemail.com: domain of lienze@kylinos.cn designates 124.126.103.232 as permitted sender) smtp.mailfrom=lienze@kylinos.cn
+	spf=pass (imf22.hostedemail.com: domain of akpm@linux-foundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797064634;
-	b=PKDBwkkurxt5qvGPQrt1i0QOZXlatyFxhsREveltDJLGUO4sHq/mKZeggFHfVhbE1U3hmk
-	cOoGz8rF9udCR1DBs+u+aorQvvWizi9Zu6Glx+24p3vYvuVQFWREnApO1E10QMA1AmA3in
-	9s9qrD3v0Hb+AadZfwWtGFA9NJ5zFY4=
+	t=1797064685;
+	b=0rntX4zYXapog7DCQPCLGPXmIxTVgBxmVlXcGnFYn/TQ3nNW68mMYWKyaJQtYgSQnrKkEw
+	rgvZJUuUWzqhK9ZRQKA3GidBgn1Os986yJzVviE82nxw18hWOE5L5OtD83mnphug+Is1XA
+	jMcYBTlxkKXyTzmMfAwlHOf2HJRjxwk=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797064634;
+	s=arc-20220608; t=1797064685;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references; bh=YGcxvcUMSDVQLcIbGymLf9claTmzn5DSWH/efRZSIMc=;
-	b=t2cTI7xVkGUyMytdbLGZlPQ12IeJsmw2HkyM1AKyp3n8Cy6446olWAKItRMXGqJFP0AzmZ
-	yS+W+LwbdKDQCtMjQ9uvNw3wp/znH0dnvGJSpImJ0yJ8nZsBpthTRW+xbkLrXl6V+9lr1H
-	JTUqovtPU0nCAadsJIkA/clds/rgK2E=
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=1k2AEgnF5FqXI+kYg/CkKxP4sap8CR5tdE85BKD96X8=;
+	b=yb6nqLn4TFYdW/HDptJYKFgTNt5vFdoB1cb1o0mgZ4LCkWEXeWa/951DjboSrIcVk8OFAt
+	sGL5LaCbk3Ht6zI/+YOFhom17kiWgC4mifJ8CKZGxr6zh8g9Pt3P2Ga5PFXb2KtQxfqhBc
+	4yJvqg1WZccVvt4NwidpSzUpp6yHuzo=
 ARC-Authentication-Results: i=1;
-	imf27.hostedemail.com;
-	dkim=none;
+	imf22.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=korg header.b=0LxYjNdU;
 	dmarc=none;
-	spf=pass (imf27.hostedemail.com: domain of lienze@kylinos.cn designates 124.126.103.232 as permitted sender) smtp.mailfrom=lienze@kylinos.cn
-X-UUID: 77cb4ca8f60611f19a56ed5b684f684d-20261212
-X-CTIC-Tags:
-	HR_CC_COUNT, HR_CC_DOMAIN_COUNT, HR_CC_NAME, HR_CC_NO_NAME, HR_CTE_8B
-	HR_CTT_MISS, HR_DATE_H, HR_DATE_WKD, HR_DATE_ZONE, HR_FROM_NAME
-	HR_SJ_DIGIT_LEN, HR_SJ_LANG, HR_SJ_LEN, HR_SJ_LETTER, HR_SJ_NOR_SYM
-	HR_SJ_PHRASE, HR_SJ_PHRASE_LEN, HR_SJ_WS, HR_TO_COUNT, HR_TO_DOMAIN_COUNT
-	HR_TO_NO_NAME, SA_TRUSTED, SA_EXISTED, SN_TRUSTED, SN_EXISTED
-	SPF_NOPASS, DKIM_NOPASS, DMARC_NOPASS, UD_TRUSTED, CIE_BAD
-	CIE_GOOD_SPF, GTI_FG_BS, GTI_C_CI, GTI_FG_IT, GTI_RG_INFO
-	GTI_C_BU, AMN_GOOD, ABX_MISS_RDNS
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:82f78920-db82-4ad5-a965-9ee9bf67ad49,IP:10,
-	URL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
-	:release,TS:10
-X-CID-INFO: VERSION:1.3.19,REQID:82f78920-db82-4ad5-a965-9ee9bf67ad49,IP:10,UR
-	L:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:r
-	elease,TS:10
-X-CID-META: VersionHash:7db8b62,CLOUDID:dad218ffc1515d02e8256ed6e4aef081,BulkI
-	D:261212163150YNHZZJT4,BulkQuantity:0,SF:17|19|66|78|102|127|136|153|865|8
-	98,TC:nil,Content:0|15|50|99,EDM:-3|-100,IP:-2,URL:99|1,File:nil,RT:nil,Bu
-	lk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:
-	0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_FAS,TF_CID_SPAM_FSD,TF_CID_SPAM_ULS
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 77cb4ca8f60611f19a56ed5b684f684d-20261212
-X-User: lienze@kylinos.cn
-Received: from ubuntu [(111.193.136.161)] by mailgw.kylinos.cn
-	(envelope-from <lienze@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 121985553; Sat, 12 Dec 2026 16:31:46 +0800
-From: Enze Li <lienze@kylinos.cn>
-To: sj@kernel.org,
-	shuah@kernel.org
-Cc: damon@lists.linux.dev,
-	linux-mm@kvack.org,
-	linux-kselftest@vger.kernel.org,
-	Enze Li <lienze@kylinos.cn>
-Subject: [PATCH 0/2] selftests/damon: add support for 32-bit systems
-Date: Sat, 12 Dec 2026 16:31:24 +0800
-Message-ID: <20261212083126.596414-1-lienze@kylinos.cn>
-X-Mailer: git-send-email 2.53.0
+	spf=pass (imf22.hostedemail.com: domain of akpm@linux-foundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 698EB4071D;
+	Sat, 12 Dec 2026 08:38:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8DDB1F01562;
+	Sat, 12 Dec 2026 08:38:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1797064683;
+	bh=1k2AEgnF5FqXI+kYg/CkKxP4sap8CR5tdE85BKD96X8=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=0LxYjNdUaYCJcvugb685E4N20dJW4GBf/N17bRhuTXxX/1SpE9qyzDdS76hyVZ4f1
+	 x8JyMbVrCz2m1DteaFIVfBht7sECnPc50w5M92qpGivDGQozgGfM0CBNI761+5R41d
+	 Ewbj//KaMbp4OPKrG4DJP+uqeCbCr6V7bVMq+dAc=
+Date: Sat, 12 Dec 2026 00:38:02 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: Michal Hocko <mhocko@suse.com>
+Cc: Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, Shakeel
+ Butt <shakeel.butt@linux.dev>, Roman Gushchin <roman.gushchin@linux.dev>,
+ Muchun Song <muchun.song@linux.dev>, David Hildenbrand <david@kernel.org>,
+ Qi Zheng <qi.zheng@linux.dev>, Lorenzo Stoakes <ljs@kernel.org>,
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>,
+ Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner
+ <brauner@kernel.org>, Jens Axboe <axboe@kernel.dk>, Christoph Hellwig
+ <hch@lst.de>, Greg Thelen <gthelen@google.com>, Greg KH <greg@kroah.com>,
+ Ming Lei <tom.leiming@gmail.com>, linux-mm@kvack.org,
+ cgroups@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH RESEND] mm/vmscan: Fix legacy memcg reclaim deadlock
+ against filesystem freeze
+Message-Id: <20261212003802.76a21fceda286f65d209d3aa@linux-foundation.org>
+In-Reply-To: <awlMzHMo6_Vj7gmq@tiehlicka>
+References: <17d0d1395c0237d201a1abb2473d51f5@kernel.org>
+	<f188775aea9580f9ab2b477788503434@kernel.org>
+	<20261126180228.9b672a945d480e3d3f301985@linux-foundation.org>
+	<awlMzHMo6_Vj7gmq@tiehlicka>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Stat-Signature: kis5bz7w4ktkzcjmtuc188hq9ttawzjd
-X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Rspamd-Queue-Id: 94B8940006
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1797064633-719774
-X-HE-Meta: U2FsdGVkX1/wymHKcuCkVEgiyPPuoxs7PpYsKuuTe6wVtKIXuP3d+fQPUVqhsMMf6ZIRroZvfGHT/v8TkUEXAJBCfInkq6o2Z7BWkOB/egZ99kItAP2oERhWbgEf0ZH3vsAwlxoKG9I08DjkOeZMAPYTLWpd0ymPJZ6BUk//OiDPEQw59KbcJy9WusxBRB3nJ4kC//0bnVtv3WkkF0QEsTBFVZ9LZ5aN6DMjtH6EZMrpWs902NGLfZlinEaR2C1tjZeVqOVXEkvMMpG42YZMaBYlTcZRxEpeOQnSU3kHV5lSl6YnyZI8rldz7P4HU+e2nCxqAoghzD4/CuyxKJpHWopE8kEEIA5Q7xuha+cBwuqdZgyuQ/Gb9Q+03YFDj7q84XXPY32LeD+DwY+XUHHLotz36kPt1E8nh9ifyJ9GWhCUiuQselddQbTPjAIeXME34vDLuyu4iFtn+PdNY/dSSUXwZ1y/aL20RTTnIreL5xfmp4kUEmb3DqvS5pQOhiePkqdpNJj4ToRK+V0LRy/1V754CvG/dvw6hPIci0Fl3NTHILj/Ai7Vg5Th6D7LcfQ0bulwdjPCx3rfdr2tsOHSwG89H3tmj37g+OKVW710DuQ7dLWT7+8uJJo8QxCNWFQ+FH7eDQJjJINgUcpBxGI6whc5Ulr/ZrRRPyeP7BFcBtejb4+MTJARcMOglxfWMmQiV8TxmLed4tmnensTaZkzFIjP6HAW3OuFuwxGAkQSIpDhW3goX3OMGE2OfVOj6TG4AtSpWxP1cgi869yhH9dMwDs7SjyHD8l2y2ljXBlJwiKWHTa53L8t0eCTAfUB4yruLKK9YAOnLfe329EDh1CE+AHCrvIrVWkr4gGUzSXxYPfGnBCmxX9nFKqzDkvN2CkauxrGLCx9O4J/bCPE1T4yVIOYftvMRZPaoaXzUqsrv8c8Vhah726RUyR9xFORDb3zGpjpx+zy7UDduaihbx4
- NyPeLrol
- d5YTkn79hj5P4P/UDoIj0uN8OoyzkCFU2CrTazBWuxsIlMaEEnZoVVeMvBs9DI2qxXnYKN1NCklhLS46AQAtqzFqfHl/MI3S26KagmAL9zjORmd0=
+X-Rspamd-Queue-Id: 1B0D9C0007
+X-Stat-Signature: 4pk4ekei9oip64d7bp3idka1mkr6asje
+X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,NICE_REPLY_A,
+	SPF_HELO_PASS,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1797064684-601317
+X-HE-Meta: U2FsdGVkX1+4Yp7hwit2wwuAydqiGAPAIFaOw/kcosZfCxiQw5DGDboI4WSWo87XtCKF+qyJ9yNtMcQf43y2bO74qVSouTuP4HBn7m+kTrXltEZBAs2RYFEik38N88WFe/m0ibPt8hKs9zZ7Aa6Pp+Zr4a56XYSOKNXOTfnRx30ftvnqyVFsaSvnlhTmdazMqtoz097yf4lHVHydEb3yxUULX5xSrl3/BpKRo9X60LB+sdhEQR8B6DMBAgYcTstxweCciowIs+x03+ukhEE77lBNBuoV0DQeIZ+vU2zDUQE96JrYryg5AbRUGY2TWB+UIPQOuWAOmg0/Bf2dvYrq++zj/osWest7KrCDqDD3Hq5uErcOJfvHrtj19yuDnX3digBLft9cQMwp1/CGSg51C+Uxp9of+AJPVdLG4dw4UW/+PVMMC8ni/FBSiM5dbPKkTdLqSDRToAdyQ0BU5eqNU+6sqyxZI5PPZ/5jGau6Op7AeaxMIp3AW7awHDxoZ0CyoBaKV8soeWkKgzTH7J8xSMNji891D8dPNWUrKFQb2iZflDW3GOLxayPYqDPMr71q8F/N5ZHxwheMX5Uf1M3wRq9keVhjKITLfFhhNvGmwJHz5urLpibqamUOARoEJ1nprEeoRi33h6t2tA9W7+J63zNkHSOU6dB/YkU1n26flfzaZbNmfzsMy8ZUF+hTkkbah99rL15RkNJ9M9d2uyRCQfmpnMS2qzMTZVEqHwHpIjJjbMCoxgHPMDy5N1EogPs4/LMh6B8LH0OkwDqa8ZKUAfiozXTnNhe09vIRoXjFfXdyX24ihyHBE8vQcvdEQW7tZgVMHvowNlbBa1x29EqGeY5yP3I+aSIRFVctWmKq5VLV4+IJ1F3MfEOZhPKlI71V5pnmNjlBhcu9Vb59GiV8o72gZmERE/HB7i4qiqzzp8AgLEc/nV7jN+824OUQgvVNNtbaSgTKW6plVCcALMQ
+ samxnXNC
+ IAXsn4aY3wLgLLxex6gkjmITyq5xR5o1BULcO5PhMfn/oL8Ue5GWIQcAymz2CrAg9V76eBRhiB9zolUB3cl/D+wQUafFaSvqM1Y/ymdCJY/2EFEbMDTixxxzk8G01e8o5sVdv+vd4Grkyi6W6WpK3i4vhZEPF+RYz6EQ0rTxCb4oAWntIckNcgaHRZC5DOymzio0jipplWmV+bIpAlpEJN/vEYyz16VAnH7/DWi+vxCyPD5X8LJkjSY5amumvyxtYXRJjdKSuQxpG7vwbITLFtA3iKl3ZFHT97NqNDEq9oXnQyjQmzltqf2avAOcAvGf1r5Y6y08iZTn0rwLTtO+APIflCoyS3Pq0CfgBC0Hv8j4phKU2hwfxBeMu7HxADeDw6iv1lUASO2WtMct64o2vjzQpJ47fxsfi7LYrNhaswL1B/3uQLSuw2B716LUtmt0GPspFQzLbKcWJIXbv/GCmPQ25ylZsLebG0mHM7fOOQ8iwZMLmmVBHEq92g9uaxVItVOoCL45zewShy3EAP0ovMuhGUS1ZfiSNOxZUCpEK6ud7CrkLMF66rLXWiiZQq1dhC6o9OERdxnODrYi6HzjMm1bMe92iybybrPxkNMt5EmpsE5TLD9VI64NEejZPbxrJ7yS/6N2Y2Uhs2Cl81ApagcMpcQ5z1M/jeP7I+EArm3WClpvcpXs2qR5zpkGAUAoF6q2n614+4LWB0mkzrPD2G/ZNlOaLQfqghPKoIqsK6VXmYfwhlzCHw5dSBTDictaXMO/ItkNq7iX+bgNQCraJz4ISElIrmEz94ZTpw7TXuuBKc5tE4Yn1gSteKKlm4JbwIFv7DZqd/Qoe550BMDkwJTl5GQvQsI9/fVbrbKC9R5OBs1V0pvn0Aj6D6iBaeDHbqnN/hivDTdxc1UQDQceoJhJ8A9tYspXjGoykwP7B3jqzHweE9woXlT8SCQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -108,32 +105,203 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The 32-bit overflow fix series [1] needs to be validated on a 32-bit
-system.  While reviewing that series and preparing the DAMON selftests
-for that run, I found the tests fail to start at all on 32-bit systems:
-the size and age maximums are written to sysfs as 2**64 - 1, which
-kstrtoul() rejects with -ERANGE.  kdamonds fails to start and the tests
-exit.
+On Fri, 27 Nov 2026 10:26:36 +0100 Michal Hocko <mhocko@suse.com> wrote:
 
-Make the selftests work on 32-bit systems.  Patch 1 derives the default
-size maximum from the native pointer width in _damon_sysfs.py; patch 2
-uses the same helper for the age maximum in three callers.
+> On Thu 26-11-26 18:02:28, Andrew Morton wrote:
+> > On Thu, 26 Nov 2026 02:17:38 -1000 Tejun Heo <tj@kernel.org> wrote:
+> > 
+> > > Hello, Andrew.
+> > > 
+> > > Your follow-up, "mm/vmscan: scope freeze writeback skip to the reclaim
+> > > target", applies on top of this patch and tests fine here.
+> > 
+> > Cool, thanks.  I'd forgotten about that ;) It was a hastily slop-coded
+> > "maybe you'd like to include something like this in your patch" thing.
+> > 
+> > Can people please take a look and suggest whether it should be a
+> > standalone patch, or just fold it into this patch, "mm/vmscan: Fix
+> > legacy memcg reclaim deadlock against filesystem freeze"?
+> 
+> standalone patch. And quite honestly I am not convinced we need this.
+> Let's see what other memcg maintainers think but I would keep the global
+> thing as this is a global situation.
 
-[1] https://lore.kernel.org/all/20261211030914.2026084-1-liujinlong176@163.com/
+Other memcg maintainers are shy.
 
-Enze Li (2):
-  selftests/damon/_damon_sysfs: support 32-bit systems for size range
-  selftests/damon: support 32-bit systems for access pattern age
-
- tools/testing/selftests/damon/_damon_sysfs.py               | 4 +++-
- tools/testing/selftests/damon/damos_apply_interval.py       | 6 ++++--
- tools/testing/selftests/damon/damos_quota.py                | 3 ++-
- .../sysfs_update_schemes_tried_regions_wss_estimation.py    | 3 ++-
- 4 files changed, 11 insertions(+), 5 deletions(-)
+Chris, I'll drop this.  Please pursue if motivated.
 
 
-base-commit: 4c0a6ba4032362f1949e83fdf882d2d288379080
--- 
-2.53.0
+From: Andrew Morton <akpm@linux-foundation.org>
+Subject: mm/vmscan: scope freeze writeback skip to the reclaim target
+Date: Tue, 17 Nov 2026 14:04:43 -0800
+
+The freeze workaround sets memcg_wb_wait_skip globally when a memcg's
+writeback wait times out.  While any superblock freeze is pending, this
+makes reclaimers in unrelated memcgs bypass their writeback waits and can
+drive an otherwise recoverable cgroup to OOM.
+
+Store the flag in the reclaim target memcg instead.  Use
+sc->target_mem_cgroup, not the folio's memcg: reclaim against a parent
+limit scans descendants.  This also keeps the skip across successive
+try_to_free_mem_cgroup_pages() calls in try_charge_memcg(), each of which
+creates a new scan_control.  Reclaim against a different target must first
+time out on its own writeback.
+
+Reclaimers sharing the target can still OOM early during a freeze.
+
+Reclaimers of the same target can run concurrently, without a lock
+protecting this flag.  Keep READ_ONCE() and WRITE_ONCE() for its lockless
+loads and stores.  The flag does not publish any other data.  As with the
+global flag, a clear racing with a new timeout may cost another 15-second
+wait; the timeout path can set the flag again.
+
+[akpm@linux-foundation.org: update memcg_struct_check(), per Chris]
+Link: https://lore.kernel.org/20261126180228.9b672a945d480e3d3f301985@linux-foundation.org
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reviewed-by: Chris Down <chris@chrisdown.name>
+Cc: Tejun Heo <tj@kernel.org>
+Cc: Al Viro <viro@zeniv.linux.org.uk>
+Cc: Christian Brauner (Amutable) <brauner@kernel.org>
+Cc: Christoph Hellwig <hch@lst.de>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Greg Kroah-Hartman <greg@kroah.com>
+Cc: Greg Thelen <gthelen@google.com>
+Cc: Jan Kara <jack@suse.cz>
+Cc: Jens Axboe <axboe@kernel.dk>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
+Cc: Michal Hocko <mhocko@kernel.org>
+Cc: Ming Lei <tom.leiming@gmail.com>
+Cc: Muchun Song <muchun.song@linux.dev>
+Cc: Qi Zheng <qi.zheng@linux.dev>
+Cc: Roman Gushchin <roman.gushchin@linux.dev>
+Cc: Shakeel Butt <shakeel.butt@linux.dev>
+
+ include/linux/memcontrol.h |    2 +
+ mm/memcontrol.c            |    2 +
+ mm/vmscan.c                |   52 ++++++++++++++++++++---------------
+ 3 files changed, 35 insertions(+), 21 deletions(-)
+
+--- a/include/linux/memcontrol.h~mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target
++++ a/include/linux/memcontrol.h
+@@ -255,6 +255,8 @@ struct mem_cgroup {
+ 	struct list_head memory_peaks;
+ 	struct list_head swap_peaks;
+ 	spinlock_t	 peaks_lock;
++	/* Legacy writeback wait timed out during a filesystem freeze. */
++	bool wb_wait_skip;
+ 
+ 	/* memory.events and memory.events.local */
+ 	struct cgroup_file events_file;
+--- a/mm/vmscan.c~mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target
++++ a/mm/vmscan.c
+@@ -1057,39 +1057,49 @@ static bool may_enter_fs(struct folio *f
+  *
+  * Reclaim can't tell which filesystem a writeback depends on. As a crude
+  * workaround, memcg_wait_writeback() times out and, if any filesystem is being
+- * frozen at that point, sets memcg_wb_wait_skip. While it is set, legacy memcg
+- * reclaim neither waits for nor throttles on writeback, so that the task a
+- * freeze may be waiting for isn't held up in reclaim and can drop its freeze
+- * protection. This can cause premature memcg OOM kills.
++ * frozen at that point, sets a skip flag on the reclaim target memcg. While
++ * it is set, reclaim against that target neither waits for nor throttles on
++ * writeback, so that the task a freeze may be waiting for isn't held up in
++ * reclaim and can drop its freeze protection. This can cause premature memcg
++ * OOM kills in that reclaim target.
+  */
+-static bool memcg_wb_wait_skip;
+-
+-/*
+- * Test memcg_wb_wait_skip. It takes effect only while a filesystem is being
+- * frozen and is cleared here once none is. A freeze that starts before it is
+- * cleared inherits the skip.
+- */
+-static bool memcg_skip_wb_wait(void)
++#ifdef CONFIG_MEMCG
++/* Retain the skip across separate reclaim attempts against the same limit. */
++static bool memcg_skip_wb_wait(struct scan_control *sc)
+ {
+-	if (!READ_ONCE(memcg_wb_wait_skip))
++	struct mem_cgroup *memcg = sc->target_mem_cgroup;
++
++	if (!memcg || !READ_ONCE(memcg->wb_wait_skip))
+ 		return false;
+ 	if (atomic_read(&sb_nr_freezing))
+ 		return true;
+-	WRITE_ONCE(memcg_wb_wait_skip, false);
++	WRITE_ONCE(memcg->wb_wait_skip, false);
+ 	return false;
+ }
+ 
+-/* wait for writeback of @folio, see memcg_wb_wait_skip for the timeout */
+-static void memcg_wait_writeback(struct folio *folio)
++/* Wait for writeback, unless a freeze stalls this reclaim target. */
++static void memcg_wait_writeback(struct folio *folio, struct scan_control *sc)
+ {
+ 	while (!folio_wait_bit_timeout(folio, PG_writeback, 15 * HZ)) {
+ 		if (atomic_read(&sb_nr_freezing)) {
+-			WRITE_ONCE(memcg_wb_wait_skip, true);
+-			pr_warn("memcg1 writeback wait timed out during fs freeze, skipping waits, may OOM early\n");
++			WRITE_ONCE(sc->target_mem_cgroup->wb_wait_skip, true);
++			pr_warn("memcg writeback wait timed out during fs freeze; "
++				"skipping waits for reclaim target, may OOM early\n");
+ 			return;
+ 		}
+ 	}
+ }
++#else
++static bool memcg_skip_wb_wait(struct scan_control *sc)
++{
++	return false;
++}
++
++static void memcg_wait_writeback(struct folio *folio, struct scan_control *sc)
++{
++	folio_wait_writeback(folio);
++}
++#endif
+ 
+ /*
+  * shrink_folio_list() returns the number of reclaimed pages
+@@ -1237,7 +1247,7 @@ retry:
+ 
+ 			/* Case 2 above */
+ 			} else if (writeback_throttling_sane(sc) ||
+-			    memcg_skip_wb_wait() ||
++			    memcg_skip_wb_wait(sc) ||
+ 			    !folio_test_reclaim(folio) ||
+ 			    !may_enter_fs(folio, sc->gfp_mask) ||
+ 			    (mapping &&
+@@ -1263,7 +1273,7 @@ retry:
+ 			/* Case 3 above */
+ 			} else {
+ 				folio_unlock(folio);
+-				memcg_wait_writeback(folio);
++				memcg_wait_writeback(folio, sc);
+ 				/* then go back and try same folio again */
+ 				list_add_tail(&folio->lru, folio_list);
+ 				continue;
+@@ -2025,7 +2035,7 @@ static void handle_reclaim_writeback(uns
+ 		 * enough for cgroupv1 writeback throttling to work
+ 		 * on a large system.
+ 		 */
+-		if (!writeback_throttling_sane(sc) && !memcg_skip_wb_wait())
++		if (!writeback_throttling_sane(sc) && !memcg_skip_wb_wait(sc))
+ 			reclaim_throttle(pgdat, VMSCAN_THROTTLE_WRITEBACK);
+ 	}
+ 
+--- a/mm/memcontrol.c~mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target
++++ a/mm/memcontrol.c
+@@ -5923,6 +5923,8 @@ static void __init memcg_struct_check(vo
+ 	CACHELINE_ASSERT_GROUP_MEMBER(struct mem_cgroup, memcg_cold,
+ 				      peaks_lock);
+ 	CACHELINE_ASSERT_GROUP_MEMBER(struct mem_cgroup, memcg_cold,
++				      wb_wait_skip);
++	CACHELINE_ASSERT_GROUP_MEMBER(struct mem_cgroup, memcg_cold,
+ 				      events_file);
+ 	CACHELINE_ASSERT_GROUP_MEMBER(struct mem_cgroup, memcg_cold,
+ 				      events_local_file);
+_
 
 
