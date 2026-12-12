@@ -1,82 +1,82 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 31B56606A325
-	for <linux-mm@archiver.kernel.org>; Sat, 12 Dec 2026 11:20:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D7CE9606A325
+	for <linux-mm@archiver.kernel.org>; Sat, 12 Dec 2026 11:21:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=FP3B2niH
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=C2r2+233
 Received: by kanga.kvack.org (Postfix)
-	id 5E04F6B05B5; Sat, 12 Dec 2026 06:20:33 -0500 (EST)
+	id 08AE26B05C6; Sat, 12 Dec 2026 06:21:08 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 5B87F6B05B7; Sat, 12 Dec 2026 06:20:33 -0500 (EST)
+	id 063926B05C7; Sat, 12 Dec 2026 06:21:08 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 4CF456B05C6; Sat, 12 Dec 2026 06:20:33 -0500 (EST)
+	id EBBE06B05C8; Sat, 12 Dec 2026 06:21:07 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id DB20E6B05B5
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 06:20:32 -0500 (EST)
-Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id C45EB80C81
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 11:20:31 +0000 (UTC)
-X-FDA: 85535087862.13.2122E4C
-Received: from pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.13.214.179])
-	by imf27.hostedemail.com (Postfix) with ESMTP id 70E1F40006
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 11:20:29 +0000 (UTC)
-Authentication-Results: imf27.hostedemail.com;
-	dkim=pass header.d=amazon.com header.s=amazoncorp2 header.b=FP3B2niH;
-	dmarc=pass (policy=quarantine) header.from=amazon.com;
-	spf=pass (imf27.hostedemail.com: domain of "prvs=799d46db1=graf@amazon.de" designates 52.13.214.179 as permitted sender) smtp.mailfrom="prvs=799d46db1=graf@amazon.de"
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id C4B3A6B05C6
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 06:21:07 -0500 (EST)
+Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id D32B41C3E48
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 11:21:06 +0000 (UTC)
+X-FDA: 85535089332.02.15D2A57
+Received: from pdx-out-001.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-001.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.245.243.92])
+	by imf10.hostedemail.com (Postfix) with ESMTP id A241DC000C
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 11:21:04 +0000 (UTC)
+Authentication-Results: imf10.hostedemail.com;
+	dkim=pass header.d=amazon.com header.s=amazoncorp2 header.b=C2r2+233;
+	spf=pass (imf10.hostedemail.com: domain of "prvs=799d46db1=graf@amazon.de" designates 44.245.243.92 as permitted sender) smtp.mailfrom="prvs=799d46db1=graf@amazon.de";
+	dmarc=pass (policy=quarantine) header.from=amazon.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797074429;
-	b=lTm7uhAB8VO2S8rV0b5dDBYTAoCzWxuDjDxDtnVkkMCjxbwk3Leflk77hbAWi00AF4N7Sh
-	WH+O1OuiS7eS+i60XNDeXcOQKdwU3u2bsOYcGwATkAJbWiPnNaa2EvbyFgq20cRG3qIgix
-	qqvTuqvLl/RkfM8lD1NQ9hjAqkI0238=
+	t=1797074464;
+	b=dVtwWBTZapaOHYf5AVwaiTQw2Vl/qw64zun1Ph9l9qaPOeA5QS44/3djgbzciaRmanoGOS
+	Wb9nc8DMFFgXZXdlVUnMRA3TWwMfxwKwjLXAa++OjxCx2cAy45/RXI31N9Vg22iedKpRnj
+	XfafztlXaf79GAcfoS0JTmRrSKmoDCY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797074429;
+	s=arc-20220608; t=1797074464;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=sOIxTP0N808fbyjapXvdxu7jmG2ryITsbRzV3Ensf84=;
-	b=cGWPGMYhHzZK1XWKFxKwfP+6JMe2kNFZ3svJYox63DSiMUjEoHl9bLGkqFwrOjqhFNMQAS
-	gsEj82+0Ngj8Gl/o9gVmKuPSu9v1sBAPG89Ft+RbFukeGLho/bEEgJGBiOjGcfN+JGO+5d
-	JWAxZ9eyM1bVs50sCFO1xN3IYw2VfCM=
+	bh=o09kp951dSge5sSv0dAxMsZqtfHlwmAY4UklaWLW7Vc=;
+	b=VHD7iRjXNJn4Bu/vYmjrIgg3WLq+KfgHkF9xuxiYHKfk9S9vquV57R4BLwWv76Uf2vDE06
+	GH3hgdr9vMxCar93va4HS+Q0kWrZRpX3WgDoc2BOvIEfFVYkcVFl7UGw4kr7kAaCBOAfva
+	QEq4fm8IqOb8HR/0JGcEgBojve1sULw=
 ARC-Authentication-Results: i=1;
-	imf27.hostedemail.com;
-	dkim=pass header.d=amazon.com header.s=amazoncorp2 header.b=FP3B2niH;
-	dmarc=pass (policy=quarantine) header.from=amazon.com;
-	spf=pass (imf27.hostedemail.com: domain of "prvs=799d46db1=graf@amazon.de" designates 52.13.214.179 as permitted sender) smtp.mailfrom="prvs=799d46db1=graf@amazon.de"
+	imf10.hostedemail.com;
+	dkim=pass header.d=amazon.com header.s=amazoncorp2 header.b=C2r2+233;
+	spf=pass (imf10.hostedemail.com: domain of "prvs=799d46db1=graf@amazon.de" designates 44.245.243.92 as permitted sender) smtp.mailfrom="prvs=799d46db1=graf@amazon.de";
+	dmarc=pass (policy=quarantine) header.from=amazon.com
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1797074429; x=1828610429;
+  t=1797074464; x=1828610464;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=sOIxTP0N808fbyjapXvdxu7jmG2ryITsbRzV3Ensf84=;
-  b=FP3B2niHnCFf4SX4SGNcYslJhmZKnyIYawuu4bNfY8FlSLQ6LsQ2jccN
-   Vd1jlRDM2qKaCSwFGWJ3PeYLGK/OPC4YzPGR9SbyfUhr6jxdFVffUgU8I
-   wxGnTV3aFUJUAm5M4XV4xBNxeP8v9cG1P65pXe3DyDjhxv5RVYfgNwVjb
-   UeUZZzFMvgffK6AFn+q3WtFXFt5ctrtXYB0rdCJcJLyg3ayqKuoRCoEII
-   FNyuM0cUVJu28Xlc5ACzRo4r66FGRXb1dOCHL/H92X3VXtgNcr/ZhNPGM
-   awZtMzhRmaDqp112A5BOPx50DpR5zK3lFWCAtE8A0PpusKA82/7yX4mT3
-   g==;
-X-CSE-ConnectionGUID: O7u7vAEkTdqHx/JADFJzbQ==
-X-CSE-MsgGUID: eJgPNa75Ttyj4tcD8mgFwA==
+  bh=o09kp951dSge5sSv0dAxMsZqtfHlwmAY4UklaWLW7Vc=;
+  b=C2r2+233ASnefn+oVFM3/0+qkUWFmwDpCPclRqMLPZHhfoeQIfHSEReO
+   gqsY0d/W8TiU6ZPePaTqFK84uaqb3er42+3nVNh+ah+7zOVyjkJuHWU4R
+   qr97lhhFUjHCgjmETOrTlrYiiTDg6rBbXYljlwviEeRBhLQ70OkLv/ely
+   uzwu3lYAPmcH4N4b0ENTyRA04T3K7BSAf6pHGms5oZMcH03dxmfm9yNkR
+   xxcohnNreYLndoO2pfwyKpZ0tDEICtJQFtlAa875DS+o2+1euULYvHuX2
+   7CG9fb0tZkeKJ1OSYoHcSsBv+mfCaokT4HJCk+bzuBk/83s4tFPSO71EP
+   Q==;
+X-CSE-ConnectionGUID: HObwWNcOQZi0evNpwQZEOQ==
+X-CSE-MsgGUID: 8wnHg2XoSte0OfyCwZc6nw==
 X-IronPort-AV: E=Sophos;i="6.29,96,1794873600"; 
-   d="scan'208";a="36706559"
-Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
-  by internal-pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 11:20:26 +0000
-Received: from EX19MTAUWB001.ant.amazon.com [205.251.233.104:25754]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.22.197:2525] with esmtp (Farcaster)
- id 72b7f6ea-b8a7-4b0e-8877-9fd2609769eb; Sat, 12 Dec 2026 11:20:25 +0000 (UTC)
-X-Farcaster-Flow-ID: 72b7f6ea-b8a7-4b0e-8877-9fd2609769eb
+   d="scan'208";a="36262610"
+Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
+  by internal-pdx-out-001.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 11:21:01 +0000
+Received: from EX19MTAUWC002.ant.amazon.com [205.251.233.51:4531]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.0.229:2525] with esmtp (Farcaster)
+ id e3a10a8c-31cb-4a33-a6c4-e21f7a6635d6; Sat, 12 Dec 2026 11:21:00 +0000 (UTC)
+X-Farcaster-Flow-ID: e3a10a8c-31cb-4a33-a6c4-e21f7a6635d6
 Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWB001.ant.amazon.com (10.250.64.248) with Microsoft SMTP Server
+ EX19MTAUWC002.ant.amazon.com (10.250.64.143) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Sat, 12 Dec 2026 11:20:24 +0000
+ Sat, 12 Dec 2026 11:21:01 +0000
 Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
  EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Sat, 12 Dec 2026 11:20:21 +0000
+ Sat, 12 Dec 2026 11:20:56 +0000
 From: Alexander Graf <graf@amazon.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
 	<arnd@arndb.de>
@@ -91,9 +91,9 @@ CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
 	<mknaust@amazon.com>, <nh-open-source@amazon.com>, <kvm@vger.kernel.org>,
 	<virtualization@lists.linux.dev>, <iommu@lists.linux.dev>,
 	<linux-mm@kvack.org>, <linux-doc@vger.kernel.org>
-Subject: [PATCH v3 10/23] nitro_enclaves: Wait for file operations before unbinding the PCI device
-Date: Sat, 12 Dec 2026 11:14:00 +0000
-Message-ID: <cdc5beb7afe336f43e47b0b6bb67347006d83767.1797067714.git.graf@amazon.com>
+Subject: [PATCH v3 11/23] nitro_enclaves: Let the region tracking arrays fall back to vmalloc
+Date: Sat, 12 Dec 2026 11:14:01 +0000
+Message-ID: <86b14972b8a0b70a47d3c899d9d01aa41a4ecd8f.1797067714.git.graf@amazon.com>
 X-Mailer: git-send-email 2.47.1
 In-Reply-To: <cover.1797062400.git.graf@amazon.com>
 References: <cover.1797062400.git.graf@amazon.com>
@@ -101,21 +101,21 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWC004.ant.amazon.com (10.13.139.246) To
+X-ClientProxiedBy: EX19D031UWC001.ant.amazon.com (10.13.139.241) To
  EX19D001UWA001.ant.amazon.com (10.13.138.214)
-X-Stat-Signature: bih7omfm9hpcfwrhorxuuekxhcd7hmks
+X-Rspam-User:
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: A241DC000C
+X-Stat-Signature: x5xcpgwxfdurgqyk5r4h3db6ee66z4gh
 X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-Rspamd-Queue-Id: 70E1F40006
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1797074429-340077
-X-HE-Meta: U2FsdGVkX19IHbvACwnUu22pxeJNCzqNdCRPOARTqzVOt7Yy1GsFdsS6jKNlXF8QxJjxeig0yFFA0Pf6MaVmOTJqIZ4fbVf+/5kW35DSk/KAC63t8D1/+1C1SdUlk6ib/mRgjoi09S5oeM4cD+HZtKvXPkHOs11YBFyfk3ZrNIAe1ARCqPYZoviFMXCVfyVxs0VuMM1Ek/SG3fhcLdJFOs9LMyy8BU9DqXjtIllSmdTLavfqSi69lmUHfSY1VFS7Bp0AihzqoV9kEI9ZqPeocNV75/ItrhmSFXZC44HNB28q+s6lkfGQT67Jn3+IdAvlz4ko4Y3kgslzZY0HaRuLNIhGXWxIyRCQLihPsFXsSLtsp1K2lXcUAVaXg3a8NIH+jrdZXM1ofpkrR7cal3TcSzeIJFbBqLT/l2UIOZQdXaL7PxyzGIuCT+u5MYw7Gq2uLuhW4mWpZL4UAjvKGiLkKo1o4j219NtUNgGuvLEmw75tp1pWyvu57sGQuQ2JOJEZrrTIKMt9qNMayJ7z14vTCNRl5j9UpWdjcV4nEE0PYfamF3owEMNHBAY7rGY4TQ/44NWSR4TTXWP7RgSFT7NH/11DnOdQFCicw6y7IgJ4/MwfSMKgto2uIi4MrfQueXiBjflsjY+0HjeqS22uWdBTUZIQXpLNKV+FT+bkQyL7QzZpfXn6GiNEKtMVSIZ9Jj0nfqn4x/L6F/3bAWHkTdb18GSXigrmqw16BifDZErIgml7+ETXcVHkmKRsvMoqcb5bFJytsMvPQi8Imd3bV5GDK9TGhsemTPEbh6pMdWQnYkQLi6RQt3L9+gDrMTxSBXX9JdQGh7D8As8cG48J9VF5GRlwu4GApQDANE8UHpAlne2YNdXW2wGOR73IcpCSHBpGK3Es/6VM69uxR6tiSsdY3sh+72NaOHVsLH44pPsCeXeksSBQgsLAjoVVOF4PuatK+HMou+XOfENy/2dcrsA
- jyGIUz+b
- W9xkDoob+NOyXew1jTXoUc71zJy1/zCEAh2c5jZN3P9GuK4ESCwDnLeiq0TK+Ssl9s5hZx1EjC4GRC6jDUc1YtnMMrGuSldr5hRyrprn3Nsaw8MTToDwpG3rwRdXEhzwuduc0z3XFTlurb1PNlSO4eWbw3ZZyZDxYjaXz4LwA8H4MTY3/Ryy/LNZTS9VKX0/9As+8qRqHY0E1Wd8TkoNcfLA5ZwTJ5EnzOqQHOQTObR5OHn27v8r/mFv6/MUsOwaCYVMk5sb2PuPGMLP2X1lWSL2vnMKjP/5JzcNY9WytcNpXaxBUn/SzYcrauuFBsdzxP89LZNNnMJNNkll5tkuOM70pomKTw6wzRr/7ow+r3/2DxpAjb72L2B50ro+H59SK21y2zZPLKKOqsyT7ouO/tRBJAo4pcieKsScwpSnToS9vYnuC8HdfQX22OxZ5r1vJbrAMy5+ls+s14d0yZdPNNlAxj4ZFn7LJ9rbjXPQQRQDJvKiN5UfPCj8IprAGfP4qPnb13dWQnO4scFmMD2+XcbCkDSLxfxteAZrLzKJwnMDLyXrPwktDYIpAapBY/NAGroD/3lwadTwl21xekV3/OiEGagTpKS24NQOg/j20xz67q7KNMhKtnxCm8eNLjqkboSJMwFeMLD8d29StsYSY8rQPEpepf3fGbcr5Tv97J/cyh3N6eb2tXlNROcRyIdFo1/DblhlENh74rWHrW7ge6GGf3p1C2051Yd6SvkFneTQVo+oBLmnLvxkMpWfwZIHu2UbxnbTsr6SiAXIkGmwizLTWxQQGiaq2+om9wPblU3GcZwWFopQItmd+sc1zPwLbhJPmdhsAn/nNzlOcvRiOJ/0U9RjjoTFBvEDLyIWtBHQB8gM=
+X-HE-Tag: 1797074464-379364
+X-HE-Meta: U2FsdGVkX1+FTZPndq2VpZjlk6TwxUuQM5By+3iLiju+edIHXl63S3r62iwXeukzRB3Xqe0JimGJo9LDo3Hw/RRENXxJoCgF+dW710pgen1qDbzoGsM0a/1H5U+6KKd+3Em2dPAEqGdzovwOma5k4vrrTW3kxNrzlleinxN4RNL+citTvA7nqr/29Dow276uWe4PD6mO/MHBXqR2koDEG/svF9m+wu+tkpT347Qk4noxIR7r+VG5Q3+5dmBMEBNRkWJbc9ZWDgzlNZ5k4aMG1jTXHHvISF6RMZDNvboo7Biqt3Zz/jaiaOthTocqwNvLhImoDbwQXjCktMrw9l8yF28TRa9QBle6sbOhJvyZpcWu4GJZYvz9pU4IYsbF3gTF4TpgyXqg0XKM+Fh7LETjjjlJGDVqr1+43ipn8XbEE46SgItIS7LnuAwVavaCQEEvRWrhIF87HRh1u0bPHiW4N8Ns38122CrY4qg1uNpZ7rD4tkJFPmRDvnmLqjZlTfMoQ7FqrEyXn1PDWB13VQtgVS/6q5+Qbx2pOJ9uh2GNBhcbsZmwz59LGpOskXfkSVS7PdEDyK2hEls1a2Nii32mIPyv/AS4yovC2Y3ri+qJd4sZ4662tiJixa+wURr6IW2ak+jyRh5ERJCFr1AJjzoWDOerbIkydGVrQdN+I4/9hq1sbIB91Q875DGzLDq8mgklK/ZoRnpEkrDWu2blyN4xkGS9cnosAzTh28mr5D6u4NtZuvj+1hx4CVXozFvdhlPqbGTAczd8FZJMKrmwWnb+FnqzwSZZkGJ9v/AmJGScPRyJ0/gc6uvUwh1yCSUn60wvFGj9WjNmXlWiU8ghVXQIfDjvcDxoXL9z7Gj/W+8DK7qwN9nZdp8MP+3O/DliYs9surj8anEEkpxa4DVze1sllBJ0byFlCgf7+MnGp+U3kRtnjvR53gmEWgFX1M7/oINHdkgr2XmGxW3IPNdHucW
+ NR5pRr/s
+ PvZ0HAMkzjfrU9iWdZcNxxeQRdrI896Otk0WLPdYH+7J9CNxAieuw/+Lj3g3tff8MX9PL5YBwv0zzCkoAFzCyt0EbAK+rIXzdZ4/GvIlu8xsGfXSc9TLwkOdiCX/QRHM8Xh5jqvpQccmEfmXlUd0To6M58GX6I/S1rhZ16X7gdR3OGdfBpQdgulxdznCkHstk+QDDo8JZlBnM4Dn9xM0jSCboyfajtmcFLbci3o5TrCfeKoY59Vl43VDNfjgo+0tBt0juwj7YUuzhdDXVI7xRCgh2A7U+iyzQNVoYL3cN8kHwM7o3tNn3f5JKrlwn1LmPjmMq0HTkFo4xqLCjgpFFpOoJwewueNWIS7nglqEP9I4MuTaTBCdMuuREhX6cCaSSgOlgW5X1mJK5WUJYKCbtQiFQTMtuxbm/Dkw2Q2gMfvOE0+MOMM5GLgdm7JSB51XpBCFNNV9E71tf8MJ8YPIKwLQYuDw83oWE8aRtGNYpp3JnLvsorykEUuwMmpjj+vAQSJZMLNf4AgSMWe+jgLSKFQg6WJ/lIcCE01IoDmNCyHc47z8VANjpCd/BAewsRapxPiNE4wnzN4Di7PZoQ7V8JdIG8FDwTGko5zyno7eVUOtzpkNFd7aRr7fCSYPV9Ce2iNjv5VYGZcllOt74VM3czwArI3/VPyAd0Umb26gNyEmNuwNR5X8V71KeWnflnW3LjjkvxljpLL+Zec60kdq2sPdDIxvulBGc4fsd1RwRmAb99N71agI2YFh+sn/ehqMHHLgGPFsaGb1k4+njvhCo7AEwmDkbu4A7SIWM/WfHHyMoAxiZxNYmY3JUK0BIXCsx94U0ZEYabvyNDL1vkgFvirQkTTZvzQpRnF9kDCM4FUZrAsJPpAExxZ0IYdj91Y5ckn75le5VZ/S0/q+5Um66dAuulB6AUWTqJdtMhg3+JaQl0LWHV8KDVn35TFHhhlGqh/upBNs2Bd7uP44=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -124,424 +124,140 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-User space may hold enclave fds and /dev/nitro_enclaves fds across a
-sysfs unbind or a hot-unplug of the NE PCI device. Their ioctls and
-their release then use ne_devs.ne_pci_dev and ne_misc_dev.this_device
-after ne_pci_remove() freed both, or oops on the NULL pointer it
-leaves behind.
+NE_SET_USER_MEMORY_REGION allocates two tracking arrays that grow with
+the region, and for a large region kzalloc_objs() fails with a WARN.
+Neither needs physically contiguous memory, so allocate both with
+kvzalloc_objs(), with __GFP_NOWARN since a region can push even
+kvmalloc() past its limit.
 
-Add ne_devs.lock, a rw_semaphore that probe and remove hold for writing
-and the file operations hold for reading, so that remove waits for the
-ones in flight. A release or a remove can hold it for minutes while the
-device frees a slot, so the ioctls take it with down_read_killable()
-and release, which cannot give up, waits for it in the idle state.
-Remove then marks every enclave detached, which wakes its poll like an
-out-of-band event, and an ioctl on a detached enclave, or on the misc
-device while no device is bound, fails with -ENODEV. A detached enclave
-keeps its memory and CPUs on release, because the device that could
-confirm that they are free is gone.
+kzalloc_objs() also capped both arrays at KMALLOC_MAX_SIZE. Without that
+cap, the region size alone decides how much the kernel allocates before
+it pins the first page. So charge both arrays to the caller's memory
+cgroup, and size the array of physical regions by the number of regions
+the slot can still take. The check against that number moves into the
+loop that fills the array, so the array cannot overflow.
 
-A second NE PCI function would overwrite ne_devs.ne_pci_dev at probe, so
-refuse it with -EBUSY.
-
-Kiro, an AI coding assistant, found this while checking device removal
-with enclave fds still open.
-
-Fixes: 38907e124088 ("nitro_enclaves: Add logic for creating an enclave VM")
+Fixes: 7dc9d4309fdb ("nitro_enclaves: Add logic for setting an enclave memory region")
+Cc: stable@vger.kernel.org
 Signed-off-by: Alexander Graf <graf@amazon.com>
 ---
 v2 -> v3:
 
-  - Wait idle for ne_devs.lock in release and for the enclave list on
-    unbind (Sashiko)
+  - Charge both arrays to the caller's memory cgroup
+  - Size the region array by the regions the slot can still take
 
- drivers/virt/nitro_enclaves/ne_misc_dev.c | 100 ++++++++++++++++++----
- drivers/virt/nitro_enclaves/ne_misc_dev.h |   8 ++
- drivers/virt/nitro_enclaves/ne_pci_dev.c  |  66 ++++++++++++++
- drivers/virt/nitro_enclaves/ne_pci_dev.h  |  16 ++++
- 4 files changed, 174 insertions(+), 16 deletions(-)
+ drivers/virt/nitro_enclaves/ne_misc_dev.c | 47 ++++++++++++++---------
+ 1 file changed, 29 insertions(+), 18 deletions(-)
 
 diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.c b/drivers/virt/nitro_enclaves/ne_misc_dev.c
-index 93200ad6bf8c9..e170c0a523e6e 100644
+index e170c0a523e6e..9582ebdd1e351 100644
 --- a/drivers/virt/nitro_enclaves/ne_misc_dev.c
 +++ b/drivers/virt/nitro_enclaves/ne_misc_dev.c
-@@ -78,6 +78,7 @@ static struct miscdevice ne_misc_dev = {
+@@ -978,6 +978,7 @@ static int ne_set_user_memory_region_ioctl(struct ne_enclave *ne_enclave,
+ 	long gup_rc = 0;
+ 	unsigned long i = 0;
+ 	unsigned long max_nr_pages = 0;
++	unsigned long max_nr_regions = 0;
+ 	unsigned long memory_size = 0;
+ 	struct ne_mem_region *ne_mem_region = NULL;
+ 	struct pci_dev *pdev = ne_devs.ne_pci_dev->pdev;
+@@ -994,15 +995,25 @@ static int ne_set_user_memory_region_ioctl(struct ne_enclave *ne_enclave,
  
- struct ne_devs ne_devs = {
- 	.ne_misc_dev	= &ne_misc_dev,
-+	.lock		= __RWSEM_INITIALIZER(ne_devs.lock),
- };
+ 	max_nr_pages = mem_region.memory_size / NE_MIN_MEM_REGION_SIZE;
  
- /*
-@@ -148,20 +149,25 @@ struct ne_phys_contig_mem_regions {
-  */
- static int ne_check_enclaves_created(void)
- {
--	struct ne_pci_dev *ne_pci_dev = ne_devs.ne_pci_dev;
-+	struct ne_pci_dev *ne_pci_dev = NULL;
- 	int rc;
+-	ne_mem_region->pages = kzalloc_objs(*ne_mem_region->pages, max_nr_pages);
++	/*
++	 * The slot takes at most max_mem_regions regions, so one entry more
++	 * than it can still take is enough to see that the region does not fit.
++	 */
++	max_nr_regions = max_nr_pages;
++	if (ne_enclave->max_mem_regions - ne_enclave->nr_mem_regions < max_nr_pages)
++		max_nr_regions = ne_enclave->max_mem_regions - ne_enclave->nr_mem_regions + 1;
++
++	ne_mem_region->pages = kvzalloc_objs(*ne_mem_region->pages, max_nr_pages,
++					     GFP_KERNEL_ACCOUNT | __GFP_NOWARN);
+ 	if (!ne_mem_region->pages) {
+ 		rc = -ENOMEM;
  
--	if (!ne_pci_dev)
--		return 0;
--
--	/* A release can hold the list mutex for as long as a slot free takes. */
--	rc = mutex_lock_killable(&ne_pci_dev->enclaves_list_mutex);
-+	rc = down_read_killable(&ne_devs.lock);
- 	if (rc)
- 		return rc;
+ 		goto free_mem_region;
+ 	}
  
--	rc = !list_empty(&ne_pci_dev->enclaves_list);
-+	ne_pci_dev = ne_devs.ne_pci_dev;
-+	if (ne_pci_dev) {
-+		/* A release can hold the list mutex for as long as a slot free takes. */
-+		rc = mutex_lock_killable(&ne_pci_dev->enclaves_list_mutex);
-+		if (!rc) {
-+			rc = !list_empty(&ne_pci_dev->enclaves_list);
+-	phys_contig_mem_regions.regions = kzalloc_objs(*phys_contig_mem_regions.regions,
+-						       max_nr_pages);
++	phys_contig_mem_regions.regions = kvzalloc_objs(*phys_contig_mem_regions.regions,
++							max_nr_regions,
++							GFP_KERNEL_ACCOUNT | __GFP_NOWARN);
+ 	if (!phys_contig_mem_regions.regions) {
+ 		rc = -ENOMEM;
  
--	mutex_unlock(&ne_pci_dev->enclaves_list_mutex);
-+			mutex_unlock(&ne_pci_dev->enclaves_list_mutex);
+@@ -1049,19 +1060,19 @@ static int ne_set_user_memory_region_ioctl(struct ne_enclave *ne_enclave,
+ 		if (rc < 0)
+ 			goto put_pages;
+ 
+-		memory_size += page_size(ne_mem_region->pages[i]);
+-	} while (memory_size < mem_region.memory_size);
++		if ((ne_enclave->nr_mem_regions + phys_contig_mem_regions.num) >
++		    ne_enclave->max_mem_regions) {
++			dev_err_ratelimited(ne_misc_dev.this_device,
++					    "Reached max memory regions %lld\n",
++					    ne_enclave->max_mem_regions);
+ 
+-	if ((ne_enclave->nr_mem_regions + phys_contig_mem_regions.num) >
+-	    ne_enclave->max_mem_regions) {
+-		dev_err_ratelimited(ne_misc_dev.this_device,
+-				    "Reached max memory regions %lld\n",
+-				    ne_enclave->max_mem_regions);
++			rc = -NE_ERR_MEM_MAX_REGIONS;
+ 
+-		rc = -NE_ERR_MEM_MAX_REGIONS;
++			goto put_pages;
 +		}
-+	}
-+
-+	up_read(&ne_devs.lock);
  
- 	return rc;
- }
-@@ -1188,17 +1194,18 @@ static int ne_start_enclave_ioctl(struct ne_enclave *ne_enclave,
- }
+-		goto put_pages;
+-	}
++		memory_size += page_size(ne_mem_region->pages[i]);
++	} while (memory_size < mem_region.memory_size);
  
- /**
-- * ne_enclave_ioctl() - Ioctl function provided by the enclave file.
-+ * ne_enclave_do_ioctl() - Ioctl function provided by the enclave file.
-  * @file:	File associated with this ioctl function.
-  * @cmd:	The command that is set for the ioctl call.
-  * @arg:	The argument that is provided for the ioctl call.
-  *
-- * Context: Process context.
-+ * Context: Process context. This function is called with ne_devs.lock held
-+ *	    for reading, on an enclave that is not detached.
-  * Return:
-  * * 0 on success.
-  * * Negative return value on failure.
-  */
--static long ne_enclave_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
-+static long ne_enclave_do_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
- {
- 	struct ne_enclave *ne_enclave = file->private_data;
+ 	for (i = 0; i < phys_contig_mem_regions.num; i++) {
+ 		u64 phys_region_addr = phys_contig_mem_regions.regions[i].start;
+@@ -1092,7 +1103,7 @@ static int ne_set_user_memory_region_ioctl(struct ne_enclave *ne_enclave,
+ 			dev_err_ratelimited(ne_misc_dev.this_device,
+ 					    "Error in slot add mem [rc=%d]\n", rc);
  
-@@ -1445,6 +1452,36 @@ static long ne_enclave_ioctl(struct file *file, unsigned int cmd, unsigned long
- 	return 0;
- }
+-			kfree(phys_contig_mem_regions.regions);
++			kvfree(phys_contig_mem_regions.regions);
  
-+/**
-+ * ne_enclave_ioctl() - Ioctl function provided by the enclave file.
-+ * @file:	File associated with this ioctl function.
-+ * @cmd:	The command that is set for the ioctl call.
-+ * @arg:	The argument that is provided for the ioctl call.
-+ *
-+ * Context: Process context.
-+ * Return:
-+ * * 0 on success.
-+ * * Negative return value on failure.
-+ */
-+static long ne_enclave_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
-+{
-+	struct ne_enclave *ne_enclave = file->private_data;
-+	long rc;
-+
-+	rc = down_read_killable(&ne_devs.lock);
-+	if (rc)
-+		return rc;
-+
-+	if (ne_enclave->detached)
-+		rc = -ENODEV;
-+	else
-+		rc = ne_enclave_do_ioctl(file, cmd, arg);
-+
-+	up_read(&ne_devs.lock);
-+
-+	return rc;
-+}
-+
- /**
-  * ne_enclave_remove_all_mem_region_entries() - Remove all memory region entries
-  *						from the enclave data structure.
-@@ -1597,7 +1634,7 @@ static void ne_enclave_free(struct ne_enclave *ne_enclave)
- static int ne_enclave_release(struct inode *inode, struct file *file)
- {
- 	struct ne_enclave *ne_enclave = file->private_data;
--	struct ne_pci_dev *ne_pci_dev = ne_devs.ne_pci_dev;
-+	struct ne_pci_dev *ne_pci_dev = NULL;
- 	int rc;
- 
- 	if (!ne_enclave)
-@@ -1610,6 +1647,25 @@ static int ne_enclave_release(struct inode *inode, struct file *file)
- 	if (!ne_enclave->slot_uid)
- 		return 0;
- 
-+	/*
-+	 * A remove that waits for another release to free its slot keeps
-+	 * this release out for as long, so wait idle.
-+	 */
-+	ne_down_read_idle(&ne_devs.lock);
-+
-+	/*
-+	 * The device the enclave was created on is gone, and with it the only
-+	 * party that can confirm that the slot no longer uses its memory and
-+	 * its CPUs, so the enclave keeps both.
-+	 */
-+	if (ne_enclave->detached) {
-+		rc = -ENODEV;
-+
-+		goto unlock_devs;
-+	}
-+
-+	ne_pci_dev = ne_devs.ne_pci_dev;
-+
- 	/*
- 	 * Acquire the enclave list mutex before the enclave mutex
- 	 * in order to avoid deadlocks with @ref ne_event_work_handler.
-@@ -1634,6 +1690,9 @@ static int ne_enclave_release(struct inode *inode, struct file *file)
- 
- 	mutex_unlock(&ne_pci_dev->enclaves_list_mutex);
- 
-+unlock_devs:
-+	up_read(&ne_devs.lock);
-+
- 	return rc;
- }
- 
-@@ -1831,16 +1890,25 @@ static long ne_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
- {
- 	switch (cmd) {
- 	case NE_CREATE_VM: {
--		struct ne_pci_dev *ne_pci_dev = ne_devs.ne_pci_dev;
-+		struct ne_pci_dev *ne_pci_dev = NULL;
- 		u64 __user *slot_uid = (void __user *)arg;
- 		int rc;
- 
--		rc = mutex_lock_killable(&ne_pci_dev->enclaves_list_mutex);
-+		rc = down_read_killable(&ne_devs.lock);
- 		if (rc)
- 			return rc;
- 
--		rc = ne_create_vm_ioctl(ne_pci_dev, slot_uid);
--		mutex_unlock(&ne_pci_dev->enclaves_list_mutex);
-+		rc = -ENODEV;
-+		ne_pci_dev = ne_devs.ne_pci_dev;
-+		if (ne_pci_dev) {
-+			rc = mutex_lock_killable(&ne_pci_dev->enclaves_list_mutex);
-+			if (!rc) {
-+				rc = ne_create_vm_ioctl(ne_pci_dev, slot_uid);
-+				mutex_unlock(&ne_pci_dev->enclaves_list_mutex);
-+			}
-+		}
-+
-+		up_read(&ne_devs.lock);
- 
- 		return rc;
- 	}
-diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.h b/drivers/virt/nitro_enclaves/ne_misc_dev.h
-index 2a4d2224babac..4031d5d23eb00 100644
---- a/drivers/virt/nitro_enclaves/ne_misc_dev.h
-+++ b/drivers/virt/nitro_enclaves/ne_misc_dev.h
-@@ -12,6 +12,7 @@
- #include <linux/mm.h>
- #include <linux/mutex.h>
- #include <linux/pci.h>
-+#include <linux/rwsem.h>
- #include <linux/wait.h>
- 
- #include "ne_pci_dev.h"
-@@ -35,6 +36,8 @@ struct ne_mem_region {
- /**
-  * struct ne_enclave - Per-enclave data used for enclave lifetime management.
-  * @enclave_info_mutex :	Mutex for accessing this internal state.
-+ * @detached:			The NE PCI device the enclave was created on is
-+ *				gone. Written with ne_devs.lock held for writing.
-  * @enclave_list_entry :	Entry in the list of created enclaves.
-  * @eventq:			Wait queue used for out-of-band event notifications
-  *				triggered from the PCI device event handler to
-@@ -63,6 +66,7 @@ struct ne_mem_region {
-  */
- struct ne_enclave {
- 	struct mutex		enclave_info_mutex;
-+	bool			detached;
- 	struct list_head	enclave_list_entry;
- 	wait_queue_head_t	eventq;
- 	bool			has_event;
-@@ -97,10 +101,14 @@ enum ne_state {
-  * struct ne_devs - Data structure to keep refs to the NE misc and PCI devices.
-  * @ne_misc_dev:	Nitro Enclaves misc device.
-  * @ne_pci_dev :	Nitro Enclaves PCI device.
-+ * @lock:	Held for writing while the NE PCI device binds or unbinds, and for
-+ *		reading by the file operations that reach it or log through the
-+ *		misc device, which goes away with it.
-  */
- struct ne_devs {
- 	struct miscdevice	*ne_misc_dev;
- 	struct ne_pci_dev	*ne_pci_dev;
-+	struct rw_semaphore	lock;
- };
- 
- /* Nitro Enclaves (NE) data structure for keeping refs to the NE misc and PCI devices. */
-diff --git a/drivers/virt/nitro_enclaves/ne_pci_dev.c b/drivers/virt/nitro_enclaves/ne_pci_dev.c
-index b1ae8a4fdd83c..6cb0b11e217ba 100644
---- a/drivers/virt/nitro_enclaves/ne_pci_dev.c
-+++ b/drivers/virt/nitro_enclaves/ne_pci_dev.c
-@@ -574,6 +574,42 @@ static void ne_pci_dev_disable(struct pci_dev *pdev)
- 		dev_err(&pdev->dev, "Error in pci dev disable cmd\n");
- }
- 
-+/**
-+ * ne_pci_dev_detach_enclaves() - Cut the enclaves off the NE PCI device that
-+ *				  goes away.
-+ * @ne_pci_dev:	Private data associated with the PCI device.
-+ *
-+ * Context: Process context. This function is called with ne_devs.lock held
-+ *	    for writing.
-+ */
-+static void ne_pci_dev_detach_enclaves(struct ne_pci_dev *ne_pci_dev)
-+{
-+	struct ne_enclave *ne_enclave = NULL;
-+	struct ne_enclave *ne_enclave_tmp = NULL;
-+
-+	/*
-+	 * The event worker can hold the list mutex across a command to every
-+	 * running enclave, so wait for it idle.
-+	 */
-+	ne_mutex_lock_idle(&ne_pci_dev->enclaves_list_mutex);
-+
-+	list_for_each_entry_safe(ne_enclave, ne_enclave_tmp,
-+				 &ne_pci_dev->enclaves_list, enclave_list_entry) {
-+		list_del(&ne_enclave->enclave_list_entry);
-+
-+		mutex_lock(&ne_enclave->enclave_info_mutex);
-+
-+		ne_enclave->detached = true;
-+		ne_enclave->has_event = true;
-+
-+		wake_up_interruptible(&ne_enclave->eventq);
-+
-+		mutex_unlock(&ne_enclave->enclave_info_mutex);
-+	}
-+
-+	mutex_unlock(&ne_pci_dev->enclaves_list_mutex);
-+}
-+
- /**
-  * ne_pci_probe() - Probe function for the NE PCI device.
-  * @pdev:	PCI device to match with the NE PCI driver.
-@@ -643,6 +679,20 @@ static int ne_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
- 		goto teardown_msix;
+ 			/*
+ 			 * Exit here without put pages as memory regions may
+@@ -1105,7 +1116,7 @@ static int ne_set_user_memory_region_ioctl(struct ne_enclave *ne_enclave,
+ 		ne_enclave->nr_mem_regions++;
  	}
  
-+	down_write(&ne_devs.lock);
-+
-+	/*
-+	 * The driver keeps a single device in ne_devs, and the enclaves and the
-+	 * misc device belong to it.
-+	 */
-+	if (ne_devs.ne_pci_dev) {
-+		dev_err(&pdev->dev, "Another NE PCI device is bound already\n");
-+
-+		rc = -EBUSY;
-+
-+		goto unlock_ne_devs;
-+	}
-+
- 	ne_devs.ne_pci_dev = ne_pci_dev;
+-	kfree(phys_contig_mem_regions.regions);
++	kvfree(phys_contig_mem_regions.regions);
  
- 	rc = misc_register(ne_devs.ne_misc_dev);
-@@ -652,10 +702,14 @@ static int ne_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
- 		goto disable_ne_pci_dev;
- 	}
- 
-+	up_write(&ne_devs.lock);
-+
  	return 0;
  
- disable_ne_pci_dev:
- 	ne_devs.ne_pci_dev = NULL;
-+unlock_ne_devs:
-+	up_write(&ne_devs.lock);
- 	ne_pci_dev_disable(pdev);
- teardown_msix:
- 	ne_teardown_msix(pdev);
-@@ -682,6 +736,10 @@ static void ne_pci_remove(struct pci_dev *pdev)
- {
- 	struct ne_pci_dev *ne_pci_dev = pci_get_drvdata(pdev);
+@@ -1113,8 +1124,8 @@ static int ne_set_user_memory_region_ioctl(struct ne_enclave *ne_enclave,
+ 	for (i = 0; i < ne_mem_region->nr_pages; i++)
+ 		put_page(ne_mem_region->pages[i]);
+ free_mem_region:
+-	kfree(phys_contig_mem_regions.regions);
+-	kfree(ne_mem_region->pages);
++	kvfree(phys_contig_mem_regions.regions);
++	kvfree(ne_mem_region->pages);
+ 	kfree(ne_mem_region);
  
-+	down_write(&ne_devs.lock);
-+
-+	ne_pci_dev_detach_enclaves(ne_pci_dev);
-+
- 	misc_deregister(ne_devs.ne_misc_dev);
+ 	return rc;
+@@ -1504,7 +1515,7 @@ static void ne_enclave_remove_all_mem_region_entries(struct ne_enclave *ne_encla
+ 		for (i = 0; i < ne_mem_region->nr_pages; i++)
+ 			put_page(ne_mem_region->pages[i]);
  
- 	ne_devs.ne_pci_dev = NULL;
-@@ -699,6 +757,8 @@ static void ne_pci_remove(struct pci_dev *pdev)
- 	pci_disable_device(pdev);
+-		kfree(ne_mem_region->pages);
++		kvfree(ne_mem_region->pages);
  
- 	kfree(ne_pci_dev);
-+
-+	up_write(&ne_devs.lock);
- }
- 
- /**
-@@ -714,6 +774,10 @@ static void ne_pci_shutdown(struct pci_dev *pdev)
- 	if (!ne_pci_dev)
- 		return;
- 
-+	down_write(&ne_devs.lock);
-+
-+	ne_pci_dev_detach_enclaves(ne_pci_dev);
-+
- 	misc_deregister(ne_devs.ne_misc_dev);
- 
- 	ne_devs.ne_pci_dev = NULL;
-@@ -731,6 +795,8 @@ static void ne_pci_shutdown(struct pci_dev *pdev)
- 	pci_disable_device(pdev);
- 
- 	kfree(ne_pci_dev);
-+
-+	up_write(&ne_devs.lock);
- }
- 
- /*
-diff --git a/drivers/virt/nitro_enclaves/ne_pci_dev.h b/drivers/virt/nitro_enclaves/ne_pci_dev.h
-index c38f0bf370bca..403d941829933 100644
---- a/drivers/virt/nitro_enclaves/ne_pci_dev.h
-+++ b/drivers/virt/nitro_enclaves/ne_pci_dev.h
-@@ -11,6 +11,7 @@
- #include <linux/mutex.h>
- #include <linux/pci.h>
- #include <linux/pci_ids.h>
-+#include <linux/rwsem.h>
- #include <linux/sched.h>
- #include <linux/wait.h>
- 
-@@ -335,6 +336,21 @@ static inline void ne_mutex_lock_idle(struct mutex *lock)
- 		schedule_timeout_idle(msecs_to_jiffies(NE_LOCK_IDLE_POLL_MSECS));
- }
- 
-+/**
-+ * ne_down_read_idle() - Take a rw_semaphore for reading the way
-+ *			 ne_mutex_lock_idle() takes a mutex.
-+ * @sem:	The rw_semaphore to take.
-+ *
-+ * Context: Process context.
-+ */
-+static inline void ne_down_read_idle(struct rw_semaphore *sem)
-+{
-+	might_lock_read(sem);
-+
-+	while (!down_read_trylock(sem))
-+		schedule_timeout_idle(msecs_to_jiffies(NE_LOCK_IDLE_POLL_MSECS));
-+}
-+
- /**
-  * ne_do_request() - Submit command request to the PCI device based on the command
-  *		     type and retrieve the associated reply.
+ 		kfree(ne_mem_region);
+ 	}
 -- 
 2.47.1
 
