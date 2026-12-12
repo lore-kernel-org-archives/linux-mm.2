@@ -1,120 +1,105 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 703FA606A31A
-	for <linux-mm@archiver.kernel.org>; Sat, 12 Dec 2026 17:20:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0ADB1606A31D
+	for <linux-mm@archiver.kernel.org>; Sat, 12 Dec 2026 17:34:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=rnynx24J
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=E2VSVJ8/
 Received: by kanga.kvack.org (Postfix)
-	id 731336B00EF; Sat, 12 Dec 2026 12:20:33 -0500 (EST)
+	id 135EC6B00EF; Sat, 12 Dec 2026 12:34:57 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 6E18A6B05B1; Sat, 12 Dec 2026 12:20:33 -0500 (EST)
+	id 0E6DD6B05B1; Sat, 12 Dec 2026 12:34:57 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 5F8126B05B2; Sat, 12 Dec 2026 12:20:33 -0500 (EST)
+	id F3E7A6B05B2; Sat, 12 Dec 2026 12:34:56 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 40A086B00EF
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 12:20:33 -0500 (EST)
-Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id C374740CF2
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 17:20:32 +0000 (UTC)
-X-FDA: 85535995104.30.CC34BB9
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
-	by imf28.hostedemail.com (Postfix) with ESMTP id D76F7C0005
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 17:20:30 +0000 (UTC)
-Authentication-Results: imf28.hostedemail.com;
-	dkim=pass header.d=chrisdown.name header.s=google header.b=rnynx24J;
-	spf=pass (imf28.hostedemail.com: domain of chris@chrisdown.name designates 209.85.128.42 as permitted sender) smtp.mailfrom=chris@chrisdown.name;
-	dmarc=pass (policy=quarantine) header.from=chrisdown.name
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id C86B06B00EF
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 12:34:56 -0500 (EST)
+Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 3182080D5C
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 17:34:56 +0000 (UTC)
+X-FDA: 85536031392.16.AF64299
+Received: from mta0.migadu.com (out-9.mta0.migadu.com [91.218.175.9])
+	by imf07.hostedemail.com (Postfix) with ESMTP id E67D240011
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 17:34:53 +0000 (UTC)
+Authentication-Results: imf07.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b="E2VSVJ8/";
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf07.hostedemail.com: domain of luiz.capitulino@linux.dev designates 91.218.175.9 as permitted sender) smtp.mailfrom=luiz.capitulino@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797096031;
-	b=5UIbkR8rHKDKbCVwkFwlJz6HiqrUTj9k4Sd21UvHlaUKlMiGyzY2e2Y4Z/87r8L0Rnqa8K
-	tncohZRJZB92IAGwNzNOf1VJay2Gly1Vt+OMDGeLyhzdA1nyU3+UTeHRA0hM96cBfWn2lk
-	JmOzoMDe2tAO3NxOydBYxqHbGAqMHC8=
+	t=1797096894;
+	b=t0p+RCbvIOmO+aFAjliKyzVX8vJY9cjb0PxwdYtVTkPAJrNJsGZHm2Uja+fRHdAODTiElT
+	ae9DZAHob1v3L9I7AFF+4oINr7VaR8xGE4f0yFGzq7uFi0/bK17Ed81/n3p6fyGY2Cs80t
+	gN1i3CNF27DiRPB7ckVszhY2sTvOnYk=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797096031;
+	s=arc-20220608; t=1797096894;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=f+UcsNuMg4Yueaqy8xslzDAXYJR5HIy/+gngqmLcoZw=;
-	b=Ai/LXj6g35aBscMxCSuUTLtqjOT2bdPVYTaMyXjrEoKq1HJHl1o1OeJ3Oc9wR9IpWLImU/
-	9ViBnwR14Dr/3doRoSsqz2amkw+i7trZ4EjOv6JXzUb/AXYgxn9uvqXopgSE5xZVSREZUL
-	p+G6tOzGbNLxop6oQ/CVKPvMdAdDReI=
+	bh=11D3KDoEPa/5FWqHoHfG2n/P94cQY3DQEremVGRK/h0=;
+	b=kgA/Af2LowDR9mVZoR+dVV11AL0x4D64SAqHxscrlfOPAMFzkB70965cEx9yCNFd2ai5E0
+	2aFBerAa+suQ99v1h4vZA5v46oWrimEIVmANZ4vEs4/tF+D9QK5eGT0SGO0ql3dljastUD
+	3chATWLsbQOqjkyFY+YoECfb6ipyLUI=
 ARC-Authentication-Results: i=1;
-	imf28.hostedemail.com;
-	dkim=pass header.d=chrisdown.name header.s=google header.b=rnynx24J;
-	spf=pass (imf28.hostedemail.com: domain of chris@chrisdown.name designates 209.85.128.42 as permitted sender) smtp.mailfrom=chris@chrisdown.name;
-	dmarc=pass (policy=quarantine) header.from=chrisdown.name
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bc36889656so3251325e9.0
-        for <linux-mm@kvack.org>; Sat, 12 Dec 2026 09:20:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1797096029; x=1797700829; darn=kvack.org;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=f+UcsNuMg4Yueaqy8xslzDAXYJR5HIy/+gngqmLcoZw=;
-        b=rnynx24Ju/0CHfoNiTqhAyqgtYohZ/hOIJmaz0xW5HSvchPXi+DRUckf4TDZyyDsri
-         OGIKJTsv1Rz3nfUx/KoG6oW1U90VlppkeLPk9hdz3p/OYZprhMCiAVy765X/GvJbQnbW
-         mu9jad4LCMyN/gu4q6eco5fmD6JVN2xYqtm70=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797096029; x=1797700829;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=f+UcsNuMg4Yueaqy8xslzDAXYJR5HIy/+gngqmLcoZw=;
-        b=jisXUMylEkYrNsNIWPGRuMhpNJ0IrPm4CcV7gvLsOP8u+31O+Xo2d1ubUv3nf/GO4w
-         NAsvV5q1h29g1gNDNF+5RMgxcJzBk6TRHgvviPaJfe7cqnSIVzOJnIVPteq0XPq9VZfn
-         5N2ZL7XA+YSIuEHYI6n1A2O3aQjfE1n0wsLcDkwmoBGi2kIFCswDzM0RWBtbaQGrETtP
-         X3bGBYhyTo3L/dfRAXn3kdp1d78aufi06WSt7XvZhYcOYbDdm8Ko3viEnQaQih5En6Wc
-         PGX8xYheSMFoFNIyBnaDteg4v+ovOpldTfJbIKvO7NM/K7nl6vkaGSxHwZA21WkCyrMy
-         s5kA==
-X-Forwarded-Encrypted: i=1; AL+hErHZl7iR8aOkkDCnjrCnAgzg1zUUg9gxGd2L9PfDvXSGH1VduFt8M88jcRSHVQbiwZLS2VyIE65wfA==@kvack.org
-X-Gm-Message-State: APuU4Z8phpMdasfWikgxXeDVrE1fYQjF0ZySORmQUfoVBMalhWFBvfDI
-	tjrEwpRF7RhABezkq32meX/gYty7nKOhzdbIw62jDmeRnio7NPkqVZ9yEhwa8B6qBIk=
-X-Gm-Gg: AZFdTZd2gJO/KHZq2nxdXXfnJ98ldjSf93JpiTxLP8df0r7ebffz5P3iqjL6r1LSljM
-	SMvGqT5tFf8bgh0u+1qSciAl+jwNzVuznWNL3vOyVHGZeatXVVlY7v4MjP8J3Ep99qmnSMtYpvg
-	NXQFMLw8TdAmwxkhPRA4Xaof1YN48HgXDLoZ719rktIXLH0/mbd3vkBMXsBBU+iwYrSrzKwW4nn
-	MtFwoN+oCXxn0ORWA08CSdQtu26hZLRdV20/Q2uM1JlhtnNaxq+5ACvOBadWxrYYwvKMJThoyXB
-	61l1XLUlWyfdVo4JVv34pW+gAYs2WWL59KVRSHj+E6EUPQibAOI0/DdYzlCetUcfOwv6Lhdpe9V
-	wAusI0cE9eMZw9amhVGYWVlmTWd7cT8YAkOUwxwwKWi7JiSXDx0psnFNS9WHH1MU597CoVJzyjy
-	iU8NYlvT02jZWqLcXA/54BiI7JO4T/gZHCdbD/zlIucbosyInSbc0KMVwHfaLEImvrtCky2vwkP
-	OhD1aLdvVLTP3UAXjA7rpZU7xE2L8dOUcx3FuhTAr5REJihdOvWJn8i845OfDtSSovh+Jr1XNeI
-	GPG80JgpnWhQzipdVZCJHFUxC9eM5X8iOIZdUsn9/T/f7h2XL9QW2qKiSpyZCtI1SPCwSp3Urp0
-	UhsXNAya7lXlqjbjnH9FgpZ6r8e3narMFYPnwpufcVEQI/dmoPiqWloGAYV36A+9O+QL3Q22zru
-	xrOlfwWgqnxpHe6Yi3dOcc+CSRebM2Mvp37pu4fB6RIBFKDlirIKuFAQNq
-X-Received: by 2002:a05:600c:620c:b0:4a3:59c9:a754 with SMTP id 5b1f17b1804b1-4bc368bd1b1mr25723735e9.22.1797096028946;
-        Sat, 12 Dec 2026 09:20:28 -0800 (PST)
-Received: from localhost ([169.150.197.53])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a469c03sm204752645e9.5.2026.12.12.09.20.27
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 09:20:28 -0800 (PST)
-Date: Sat, 12 Dec 2026 18:20:26 +0100
-From: Chris Down <chris@chrisdown.name>
-To: Pasha Tatashin <tatashin@kernel.org>
-Cc: rppt@kernel.org, linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- kexec@lists.infradead.org, pratyush@kernel.org, liveupdate@lists.linux.dev
-Subject: Re: [PATCH] MAINTAINERS: update mailing list for live update
-In-Reply-To: <20261211042352.276765-1-tatashin@kernel.org>
-References: <20261211042352.276765-1-tatashin@kernel.org>
-Message-ID: <ax2CWh_p9ugz4IlA@chrisdown.name>
+	imf07.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b="E2VSVJ8/";
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf07.hostedemail.com: domain of luiz.capitulino@linux.dev designates 91.218.175.9 as permitted sender) smtp.mailfrom=luiz.capitulino@linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=8m5HmixKDAyaJFAc8pFSYukD2NM6sOnJ2qmHMMtzAxk=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797096892; v=1; x=1797701692;
+ b=E2VSVJ8/u7j80aPQ5ypWJErKkN0T7MXCXa+TL3Oxb+g4qFH7rSAHKEXJEWOM4Xa4oZso/eUA
+ fpVVFAQPtlKtbZg7F2YnA9TP4P6s8oJpgjyYR+vIKNQ3u0fpAgVZLcVzxJS/cR4fz6UydWu0Fjz
+ 7pQnB7pd3gWmfJZuKIlSrzWA=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id 5c6cedb4e1cff8aa;
+	Sat, 12 Dec 2026 17:34:51 +0000
+X-Mizu-Trace-ID: 5c6cedb4e1cff8aa
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <ca8e0c31-6035-465c-b7d0-a4b770cc5b1b@linux.dev>
+Date: Sat, 12 Dec 2026 12:34:49 -0500
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: D76F7C0005
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 0/7] mm/hugetlb_vmemmap: Add page table update hooks
+ and re-enable HVO on s390
+To: Muchun Song <muchun.song@linux.dev>, Heiko Carstens <hca@linux.ibm.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+ Oscar Salvador <osalvador@suse.de>, David Hildenbrand <david@kernel.org>,
+ Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev
+ <agordeev@linux.ibm.com>, Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>,
+ Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ Arnd Bergmann <arnd@arndb.de>, kasan-dev@googlegroups.com,
+ linux-mm@kvack.org, linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261210115613.2684136-1-hca@linux.ibm.com>
+ <51dec564-71eb-46c9-991d-f207dca83630@linux.dev>
+ <1F395698-F5F1-4194-A4C9-5496C4845A2B@linux.dev>
+ <20261211193500.17564Bed-hca@linux.ibm.com>
+ <DEB8C450-19B6-46A3-846D-4B38A9B44C91@linux.dev>
+Content-Language: en-US
+From: "Luiz Capitulino (Red Hat)" <luiz.capitulino@linux.dev>
+In-Reply-To: <DEB8C450-19B6-46A3-846D-4B38A9B44C91@linux.dev>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Queue-Id: E67D240011
+X-Stat-Signature: xshruqdg54aizfag8x8uzzo5ff4oex9s
 X-Rspam-User:
-X-Stat-Signature: hq8byuqy8eud54395ae4b1kz9kzwiqt1
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797096030-14216
-X-HE-Meta: U2FsdGVkX1/JzqKp6X579PZbPnMMCxeUNFAbjagg1KhfNUnzSnrZk0PSz9xuKtzE0sN0FvPJ171gcI7EJt+lDP9lavcMlgudrpQQpPUdEF/s0J7UJlGmlfi7yRovtj6VQwyDV7V1daGoUKAmC2/r865DEj8G20fFJ49GDC0/SneMZcknF+CPhh/whSBoSS6zMNpPZozf4rENMcNzN6wi6pD295g7YLtkinl/fyKxy+ZIhvHF3oL/g/jdxPFSk+s7Q3Oje0dbRTZsPgIM7GfzXdonfXxqCJ32PIXJ8jKDD/3oKTAClL6iNsccejsZlsrJ0ne2fzvrGwxyddJamiPi1mVWg7EYDkePPbfhqc9b/4YqrT3Z6Fo9opm+EhrmphKjPQvrJ79+P2fLZ5JRHvnHE3Z+DGYjVgSwodznCjt9ysjxGQDAXryN7OZUHp/yFbfeo+a1iMRjYeYhwIsDhzWLq30Jigz5CxkMc048kYVNKrEwbrW3z2lBV8aew0yPq+rxOO/tXeV//9NkkM7ObqNKtvftEhhnOuChjjtubVUBXXmY9fNu9mogvZKoRYt/AQBQ7UGwiB3/P+67mlRPi8M9YOJyETk02oOiAcB+JuKbRU7muSU+ZasEaNalYyqsz+wYLNINyc4dY2Fzkl3lFpr/eGe44QflqpiN+k0JjVpCXQHSyO8YPos5KvrBv0SJctbZ4yY8iBlyF+gpveUouHSa92rCEA4CLj/D6MaPR62FimwKXRJ2ysLsTjiT4xwvB8WnK8+tc2t3E7v/xfxEigHrCtnzd8ONI/7RzXQQRxjG1g+DdkijT5se6PUmf2BfjFpXH4tO1YFjDtCdYV7gL7o/KabghcvCeoIJ1FQv9JbbsGO+gjJm0m7T3TLRmcI4tXs3lnOyZGFN7oL2Swl7jkR0WxhLcOaKiRCG6U8AhyNaAt/bIuZPKKbskCsSeWBVigtMNZH/c2auTc0T30i9kEp
- KATqij0X
- g3+7jpIHRkCzgeUNYmNmr4AWhgveO6GQ3JXz+gbGJY4oWR6w4cM5kr7gkr56TKSfmG1y3UqE+uB56AN+e+OJKe0vdm85Rs4bFsHsPuntwPRwRo2Rw5UWu+XZyYHgTEbftFF/ONjOZJNXFwj3i9h3Lgaai6L5u8g7ItF/UI6faw3580EiIascRvih4it2424ysQyL1MIKyPzk0W9epmOqAN/baRjw7bfWmzg8TI+Lop/3lSMk/aWuojl0UafPalDVj8M2MixzCWziQTl4iX9c2W2px4tRBdOccqX1Upx62Y9kryxupz770gZj4PKjRsjh6wJ+2TLYMJsmYySUhk3rdEHfowlxmTsQbhmyN21+suMkoMKqzAHJKwKcsHFZseGcXkHRnXAEEBA748Ukb3jXwiPGBtfQoro2Avq7nr36fbTfBKEVLip4ZXvPW/dez6LMleOijVIso38Fz8PNinLcMmKKgKRXxcmMSsm84WlOJND5IJGBw/Qko8sEXJN/GsX5GLedV35bo9Xi/bySmaT+GEKRc+PE9tNjHgAy2/evPROSNv1GuokhNBflUHv1DR1G8Xsyq/rSp9VGhtaqAT80emHfdN8rwztExXnEnjrWPMADFrBoE6kubrVju6RY+mKT2yS5f974S162rHlCgZgxAPIPBxf9KyJc0BjcEyZCRLXxI28W/3Iuc8Gx714w/dLyP/ncgrfJQGtHkZh5lNjYDFK4qrxzyPLdrINcYE9WBpy3SUMv+r8Ioy8Te4usSa4nCNzgWiuA/Kb3W2u4=
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1797096893-405977
+X-HE-Meta: U2FsdGVkX1/dusaATgVm3eZfCgv8qGLlWpDIXPr4f0FCfACZ15bWV8ad1nJnpffidsRI7ddq2Cvl1Dmsn0o5jrGpxEX3XvCe5xk/F/jtdw2a+vCD+x2DbCHV2zTrna9cfzbfS4wyt0HCLV4kz9K4r1OpYCf0COBDkPOKJLuEOBzSdg+DGmDmfSfORUf3tyffwrUygmoyQJ3t6M5X8yVTDUFF5cSg6iYi6YNELS4OSkvBb/iDzhOSsQtpm0X0Oxn2d+inHPPkFhQYiiqD3aZGWmhvhzhpg29mlpGLsbmhg108XA+i2z9FCznqvLIPSmB0GJGJonO/XyaXJ1xo0RbwLbKGhRKAjHTIjOwKZ5A6MZ00LUklBPttCS3G8+3hbaNhtKsErrhILyC9WpMA6t/QdAxXs/pMEgA7H9PceDC8bALBgD0YwiWDAn0Q3IglTKthXILoa+gmDTVIKmq5exxBFDSB7kRe1/G5lBqYmKl0jrK1Jn959T0B4cGC/IRHhDLzXaq2wvUCwTqR1cVtV7SIVC4IZlCdRLwzseo6HPksAI4sBnZo4dPVAKBMCqzv4LaZFucc4KPaF3rCMyU6p70bvAtEoXaTM3P1V3hj+nxstX/8AgN4fKsYzwYJA5n5pef6zIs2/tyvsge8yjiAEG51/F65nUNF+OhIL09qZkebedZDc2FklLNu1icI4PGLjS0/6dBzzZTHT2eS0S/27lTpfrmNpFBQfGv3oDCoKHQUyJbNCiQGQIcKeEmEv3asRgRoo4adcB9oJ1sKoLaCEkna5civI/5kWKGKcDZlgAn8ybtLVm3IfyRVE18OsumDvM3jdb8YFJpdKNsg1QJ9yH9cBgtXg7MgnsTRpKZV71EhzqgDypwILFcOwzdxVJSAZncNpHuh24bmjywfPuK3qAqNPg2BTT1d98gPLnhCCRqzhLH9C553azKVYPSzCgAWRPsuBQiOpZTSueKXPyThWrw
+ 5MtXJp/R
+ O2Yg0xljZLTxdb3iHS95OrkI81mBvl/Wrfb2bLzQ6/+160ry+l4RAvRuxydRl6fGapqyCpdWvD65Kqc2e8ZJxMd3gWCnaX85Z4Sd7H/fhiFQXfNfntnPxLv4gZaYtzie/Mx4D5HeGeVEMvsfSuxR/gtjcEsyjWjFEu0mwvDX5KEaYe7eNBaxcgJWS143vxnyZRHZ+oRp+xeGL0pbfVrKZbMXEUhrLjrRKZH5yLTDG9iT0m9h5emubtNByqZ9wZgzeQsx96sd3tDyYAPCA+23WdV8HBaPuL54RmCuzDAI+y6JQxV26ZRtVmpu5iNjFzR2QjtUUIyLDg6kkAFRUjht+0BdsRX42rr23sgWKZ9rV/7WiT5L8wldDUw6krhMJcSAN2BbOf7H85UDRvF7/tY0uNK5Lku7f+9WjGDQvPtWfn5DrHvzhRYYeYx7NyXpbE179EYjVmr4CEKPJrGZV0suzEyeB6WuM1BleNo8WZjyF3WGRqFXk7r2RXtU0CGACPlTWEyiEqGSxCzni1IM02eb+pLkVCii6Yr7z1lTDKw8EUeHsq13FOl4JI0TRzA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -123,5 +108,100 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Reviewed-by: Chris Down <chris@chrisdown.name>
+
+
+On 12/11/26 8:09 PM, Muchun Song wrote:
+> 
+> 
+>> On Dec 12, 2026, at 03:35, Heiko Carstens <hca@linux.ibm.com> wrote:
+>>
+>> On Fri, Dec 11, 2026 at 01:39:32PM +0800, Muchun Song wrote:
+>>>> On Dec 11, 2026, at 11:58, Luiz Capitulino (Red Hat) <luiz.capitulino@linux.dev> wrote:
+>>>>> Tested with 1M and 2G hugetlb pages, including boot-time cases, using
+>>>>> mm selftests. Everything seems to work as expected.
+>>>>> /sys/kernel/debug/kernel_page_tables also shows the expected 4k vmemmap
+>>>>> mappings.
+>>>>
+>>>> I performed similar tests:
+>>>>
+>>>> - 1M run-time all mm selftests (HVO enabled & disabled)
+>>>> - 2 GiB boot-time (Muchun's command-line) only ran hugetlb-mmap for this
+>>>
+>>> Thanks for your testing.
+>>>
+>>>>
+>>>> All passed now, with the exception that I'm getting this new WARNING
+>>>> even when HVO is disabled. It doesn't happen on mm-new w/o this series.
+>>>
+>>> The warning comes from patch 4 ("s390/vmemmap: Use the generic vmemmap
+>>> population").
+>>
+>> ...
+>>
+>>> It is unrelated to HVO, which is why it also shows up with HVO
+>>> disabled.
+>>>
+>>> Minimal fix is to restore the check in vmemmap_populate():
+>>>
+>>> int __meminit vmemmap_populate(unsigned long start, unsigned long end, int node,
+>>>                                struct vmem_altmap *altmap)
+>>> {
+>>> +       /* The vmemmap area ends below the absolute lowcore. */
+>>> +       if (WARN_ON_ONCE(end > __abs_lowcore))
+>>> +               return -EINVAL;
+>>> +
+>>>
+>>> This keeps populate and free in sync and restores the previous
+>>> behavior (the out-of-range chunk is rejected at memremap time).
+>>>
+>>> Please note that this will still trigger a warning, now at memremap
+>>> time instead of memunmap time.
+>>
+>> I believe this needs to be revisited when I'm back from vacation -
+>> initially I though this would be just a trivial patch set, but.. :)
+> 
+> Never mind, it's already a pre-existing issue.
+> 
+> The diff below makes request_free_mem_region() and mhp_range_allowed()
+> avoid or reject ranges above ident_map_size, so vmemmap_populate() and
+> vmemmap_free() never see an out-of-range range.  It matches other
+> architectures: riscv defines it as the vmemmap-covered range ("Needed
+> to limit get_free_mem_region()"), and arm64/loongarch/x86 define it to
+> their actual direct map limit.
+> 
+> I haven't tested it, but I think this should fix the issue. I don't have
+> an S390 machine to test on.
+
+I do :)
+
+I applied your diff on top of this series and re-ran my tests. The
+hmm-test WARNING is gone and my tests still pass.
+
+Feel free to add my Tested-by to this patch and to Heiko series:
+
+Tested-by: Luiz Capitulino (Red Hat) <luiz.capitulino@linux.dev>
+
+> 
+> diff --git a/arch/s390/include/asm/page.h b/arch/s390/include/asm/page.h
+> index 56da819a79e6..b497d06351b1 100644
+> --- a/arch/s390/include/asm/page.h
+> +++ b/arch/s390/include/asm/page.h
+> @@ -203,6 +203,12 @@ extern struct vm_layout vm_layout;
+>   #endif
+>   #define ident_map_size         vm_layout.identity_size
+> 
+> +/*
+> + * The identity mapping and the vmemmap only cover ident_map_size.  This is
+> + * the maximum physical address for which the kernel can create struct pages.
+> + */
+> +#define DIRECT_MAP_PHYSMEM_END (ident_map_size - 1)
+> +
+>   static inline unsigned long kaslr_offset(void)
+>   {
+>          return __kaslr_offset;
+> 
+>>
+>> Thanks a lot to both of you for helping.
+>> This is highly appreciated!
+> 
 
