@@ -1,119 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 98263606A31A
-	for <linux-mm@archiver.kernel.org>; Sat, 12 Dec 2026 14:05:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 42326606A31A
+	for <linux-mm@archiver.kernel.org>; Sat, 12 Dec 2026 14:57:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jti0TQfe
+	dkim=pass (2048-bit key, unprotected) header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b=mXePp9tE
 Received: by kanga.kvack.org (Postfix)
-	id 921BE6B05B7; Sat, 12 Dec 2026 09:05:27 -0500 (EST)
+	id EA0996B00EF; Sat, 12 Dec 2026 09:57:24 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 8D25E6B05B8; Sat, 12 Dec 2026 09:05:27 -0500 (EST)
+	id E52416B05B1; Sat, 12 Dec 2026 09:57:24 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 7C16A6B05B9; Sat, 12 Dec 2026 09:05:27 -0500 (EST)
+	id D67916B05B2; Sat, 12 Dec 2026 09:57:24 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 5E0D46B05B7
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 09:05:27 -0500 (EST)
-Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id E4E50A0C9A
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 14:05:26 +0000 (UTC)
-X-FDA: 85535503452.19.539F3C9
-Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
-	by imf12.hostedemail.com (Postfix) with ESMTP id 1FE894001E
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 14:05:24 +0000 (UTC)
-Authentication-Results: imf12.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=Jti0TQfe;
-	spf=pass (imf12.hostedemail.com: domain of jouyeol8739@gmail.com designates 209.85.210.177 as permitted sender) smtp.mailfrom=jouyeol8739@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id B45166B00EF
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 09:57:24 -0500 (EST)
+Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id A472F140C97
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 14:57:22 +0000 (UTC)
+X-FDA: 85535634324.28.61F6564
+Received: from out-2z4y-a154.jellyfish.systems (out-2z4y-a154.jellyfish.systems [198.54.127.154])
+	by imf31.hostedemail.com (Postfix) with ESMTP id C094B20005
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 14:57:20 +0000 (UTC)
+Authentication-Results: imf31.hostedemail.com;
+	dkim=pass header.d=tychen.cc header.s=spacemail header.b=mXePp9tE;
+	dmarc=pass (policy=none) header.from=tychen.cc;
+	spf=pass (imf31.hostedemail.com: domain of hi@tychen.cc designates 198.54.127.154 as permitted sender) smtp.mailfrom=hi@tychen.cc
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797084325;
-	b=8oXA3tM+a5Ivn5OO9e0AisnE0oCcmGD3xJeRYgnKW/LBCD/tyMeoZrHfOTKGfXts4PkWJL
-	luK0m/MdIoQlkqKBpj8P0Iujvw7jKTshS0LvAiz7kUFvfj5r5siIlqw0yyq7AS5c6zibj5
-	vjjooBnojjy9vC6hLCdMgO/rfIX3/KA=
+	t=1797087441;
+	b=IBGFp4O7FbB1DEbfA0m6GYvnhFg0GdWt4yzjtivtsAyqFzpeFTCk/2pWrzXvu7lPCcZrom
+	/RgFzQ+FGw1ndPqcT7FZnh978TWmkCaBvTIRVmfR9fD1yPFnUEJk01vkZUlPjfEM5vPX3+
+	vvHQCwkOcW6sH7INjlxMoB7S6F0Iar0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797084325;
+	s=arc-20220608; t=1797087441;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=eZwCdg+P+osqPtKZtFFXbbEPzfigrYy6wcMpXdT5gkg=;
-	b=BQ7ADtHrOX+4e/QmkaRTEtew2kQiZyJl0tH5fmyW+tY5+PZKKZrwPpifizFHHW4w1pscaC
-	vQvExy8X4Tt/AVNKg5b7bDsBM22wftZozYh38TPHqRPOiyqQ+mKiw/BADb0l6Dx8qdFfML
-	UCnabqC6ynke1sLF4jb18qb1n3UXDZI=
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=G7QCFIh6UduZUAV3EssNOZ2xRJDE76HvRqe6gO8ZAR4=;
+	b=NdMuP34K7YcKQC6nGJwEHwpJtLUrAxW3fA5wMWFtjYeJQ4W6KEPl/jDCAacIIeNMsYDYrA
+	AQ9d8L/n4UVwRm/eDVvMCFPysMm44z3wZK8f9XYj3rp2wzUw4vqPSSzzQWtEhCB0iSv6Qj
+	WKKvX8lmSMOdOY+yoxqznS4iATgFKKI=
 ARC-Authentication-Results: i=1;
-	imf12.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=Jti0TQfe;
-	spf=pass (imf12.hostedemail.com: domain of jouyeol8739@gmail.com designates 209.85.210.177 as permitted sender) smtp.mailfrom=jouyeol8739@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
-Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8e9fb9ca464so108924b3a.3
-        for <linux-mm@kvack.org>; Sat, 12 Dec 2026 06:05:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797084324; x=1797689124; darn=kvack.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=eZwCdg+P+osqPtKZtFFXbbEPzfigrYy6wcMpXdT5gkg=;
-        b=Jti0TQfeB9RDzBFIidIujT5bfX5ueJtxJI3BcjWkXqttBhqgNkxnlGQ9kgdgzMQm5I
-         6FVaOGbJ9ld3yK0KQipSK5wmARGyPeKIkZsAZbRyAhQtW7ZQGLNIL2Lwud692pxAL0CF
-         jKrKvWYZ4LEsIdNShao2BkbngHX2LvlK71v7jRLlMT1b9bvKBz5azH1D3XV7MhNmXCxJ
-         AT7sG8eLQVCZFrSwniBcfLcq4g4AzVM7YMZtWKVscsNXZ02DIxtEmj3scMn5Lav4gDmL
-         qfoH/2CyqFPAKV3K4EhvL1T1zkpyUPfT47OPD3z+cojR49xK6BIj4oTgmIxrFzd2MaXx
-         LM5A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797084324; x=1797689124;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=eZwCdg+P+osqPtKZtFFXbbEPzfigrYy6wcMpXdT5gkg=;
-        b=mwAscOmta6Gwis3sdUAVNQtkAevDJDYBnO0HWKCUusSP1I9Xy84vED/qxK1UIG5q+i
-         l3aZR5v0p6Dnz3MyJybl8gyWMFARzDVLfBhZpIuzQLUopafkG50Ow6BqYr3TkuupZf8R
-         F1YXheEkyKtH0+89iRG5XLEvUJChpZYMkJD5XJMG9d+E75N7sjSv/xAUImGqftoLr9n3
-         Mwbzb000FWFOK/uUafftexji8puLddieD2elKM0t7UbU/H4XDEVkKo3/AklW3oCew1x4
-         Z/JfA4EdABzXPhhbCJDnNYP1eM8zY7CFAq7IzDYM0lZ/28Y7s2mErxJAhiCUn8DhZKcj
-         GVkA==
-X-Forwarded-Encrypted: i=1; AL+hErHPNhRZu37denKRv8w280PpO9mn9b5s5FSLx2SEN0AroVPUVL8x4u1W9JzbSnU9rWPx4F+pNmmDpw==@kvack.org
-X-Gm-Message-State: AB4q+uEMAF4zp8cFkxjPfKdiQElIaecBSiJxxm+l5cqrtUTebq8PIRsP
-	gMhFGOs5mEy2lZDIo3WZY/re4khjC/HIShdvKSD9f6hg7RPQCW5ZGcC6
-X-Gm-Gg: AZFdTZdId+S4PN6HevQ88LZZBibrO1xcA3/Gn2x+lMAhWDUxk3J9NFxurAxCP5xeT8y
-	JCsWgTH1VP9XOXLSNXqyLnwK0LMMcQWQD1uIeWegvNmGYVOVgnakhgo6NtJGVDfn9b4mDWyAF1D
-	4BdVwi9KIJtT6B4qTfyyo1zOnVL5f9Z73CUieQeLpjex4y3j8wN5lHiILIvhPTfRvs+qZrP75Du
-	tXyAcX4OFap3IZ7nI1Bzc1GgjjU6btOgmdkyA2DGTCncWrLCSKA5nL4zkaFYxZ7/+PU8g1PG5qy
-	Sqmy0xk5h85h7MunKunkjyi78tL4NC1b+lZNYLdFk3rnMWsvkpTwyzeSi21mNkK8akwMP/SteLV
-	HHJpwD8amFtsUaQNgJm8CVPUeB93/7jKRNpglgbqC/O0ZMU4xcvCFe9hK2c3zHypL2RoRLFghs9
-	DqDCNvcA17N/V1OjGijbIEd+kNsILKYVMS50l8mdkQvsSsYEtywBOsENk11nymYSm6AWO1W3bLb
-	tOQ1OQUzu/1BjAgMbg+8wqFAbXGfgmKcyOLuc+Fy5UYpTyOZ9CMpp3UWi+qgtmK2LNCf2mQp+OM
-	OIgDgouc082yTU3/2XX7FnM0
-X-Received: by 2002:a17:90b:3ccf:b0:3ac:97bc:4c98 with SMTP id 98e67ed59e1d1-3b8ea027877mr696262a91.64.1797084323668;
-        Sat, 12 Dec 2026 06:05:23 -0800 (PST)
-Received: from fedora ([211.178.18.119])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bc3db534sm4829802a91.2.2026.12.12.06.05.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 06:05:23 -0800 (PST)
-From: UYeol Jo <jouyeol8739@gmail.com>
-To: rppt@kernel.org
-Cc: hi@tychen.cc,
-	karolinadrobnik@gmail.com,
-	linux-mm@kvack.org,
-	UYeol Jo <jouyeol8739@gmail.com>
-Subject: [PATCH] memblock tests: fix reserved region capacity check
-Date: Sat, 12 Dec 2026 23:04:59 +0900
-Message-ID: <20261212140459.119096-1-jouyeol8739@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	imf31.hostedemail.com;
+	dkim=pass header.d=tychen.cc header.s=spacemail header.b=mXePp9tE;
+	dmarc=pass (policy=none) header.from=tychen.cc;
+	spf=pass (imf31.hostedemail.com: domain of hi@tychen.cc designates 198.54.127.154 as permitted sender) smtp.mailfrom=hi@tychen.cc
+Received: from [10.18.116.108] (unknown [151.145.76.168])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.spacemail.com (Postfix) with ESMTPSA id 4jmqKQ2XBHz2x9C;
+	Sat, 12 Dec 2026 14:56:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tychen.cc;
+	s=spacemail; t=1797087419;
+	bh=G7QCFIh6UduZUAV3EssNOZ2xRJDE76HvRqe6gO8ZAR4=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
+	b=mXePp9tExJRmZBpcnTo+7HUudxw/y0zD2I4/GFuHBSyfgdK05ZIW5o+1+oOkUjLYs
+	 hbnCkyLJYR6fotsW0doQ3TzSyhvDYzyM+9slyk6rr6svPHR6s4vpJzOm2MKdWiu7ZN
+	 NDEShhztvcp+JKtxaXJeJgUYUanUaOnKJl+Ujpgi29EaAO6tpNqt2rio+HlA9tVQ70
+	 IXBh+KGa4IQ6Sx61OVgZZxWk6jidEv7F8Dqwke5Jd0OnY5UGcxcqt2OZWffdHYF9go
+	 4+ZPNG00Baa0PYMbjxJLxug+pxl/hhPwD7jdjIy7kF9OaRdRXpaaAJfEh+q8q4cQ8y
+	 dAy17A8BhpoEw==
+From: Tianyi Chen <hi@tychen.cc>
+To: UYeol Jo <jouyeol8739@gmail.com>
+Cc: Mike Rapoport <rppt@kernel.org>,
+ Karolina Drobnik <karolinadrobnik@gmail.com>, linux-mm@kvack.org
+Subject: Re: [PATCH] memblock tests: fix reserved region capacity check
+In-Reply-To: <20261212140459.119096-1-jouyeol8739@gmail.com>
+References: <20261212140459.119096-1-jouyeol8739@gmail.com>
+Date: Sat, 12 Dec 2026 23:56:56 +0900
+Message-ID: <179708741642.743448.6255768656737487270@tychen.cc>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-Envelope-From: hi@tychen.cc
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 1FE894001E
-X-Stat-Signature: c3oioiphe8ofeyrw8ska4mdqxpz5bacc
-X-Spam-Status: No, score=-15.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,HK_RANDOM_FROM,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797084324-129868
-X-HE-Meta: U2FsdGVkX1/Cmtlq1zv/mQ665L40ge6f710/MaJWocuJAfjyjNO8l6s3LeV3e043mAB8qamGGvN0cSCsaIvVkis1oOpv1iUOPIR5CE4h5LHiXMGo9neUHYq6LofO/6vL0at68IEH95/Kztfi3gTX34f0SrT3OVSsB7GhZEP55a6sD0VIOqdYB46RK+a5PRaz2v7Dzw7Wx+blG9cu1tWEzd5akqdcFwNXsxkis8r4jLef0y6b591bm6B7NpK8zUHAAAQUBOVvfAdDgLnaBE2Do+w4GVyXuy7CE+wxu3J9Mmryai3GqsSXRULbjP6rfhtkexXAV3UahEDIS0ibP/n3KHjyS66CDl3DvFBAyFZVthoUKzMcxiDXssBdPQCj9WHQnz6J/9OMt4YF9SlV4y01Q1TUYUBUFyunzBa4XUtuDy9HGbL26lWWFjQ82k6N8egc6a2PWUQJMqHqNbPwjkEy+WQZNF+M8Gjn4qMgUIML/J7KZZzgtmNJ/nKmWkZ0WvJ8GNbBhEGHpgWMNaJmlXKdUGs8Hx78UsTjAGI+ughoUYfeIcCTCka7twfr+bEz48/vGkAuKzID9JXrQ5JAtvsftHYXo8gSywYBXtl61MzCx1s+7SbEV5d+juwSVSsubqRrnHUEKBAmD2SK3+jLtq4+9cUin/AU9RVV1GZfXClTOlzZFuYJ6nsMuiXIjaQ5jE1YRNQMmuG2oszLuPmGfIFbepH2n4Hzrlm/3DSU1iYfOGb2e4AE4eSr3c3QcSOYX65vBghKCgXyZWPCF7s8NRZB6671tz/J+UrECOrK+8rgXPUL14J0Ea567kH4tlguelxv1VsWgKYa/C3xpudFgEohdpUC3fuu5hVT7Qk+ZroqLBO69e54rbjAM+Q8C4hMKDUdZD4oLPnD9eX+U77VnwBXqkPFOfwIZLA3sHakaG11RUl2HgSJKSKN9vFtsoPolHIriLkREZ9bIeW9EsWTaTl
- RgL2rumo
- wnY5exzKMwqzMNGwxESU3bcLrF6WWiEitCFpOiJOWZAZ5ht4bLOVxFE3sTwGLKV5nq0EiObaVHG5QcLB20K00wCGRlHIlQSf2lOu9EdrhfiLcLGzU5IMQ1vxw4vXe7qix/Lcoz1qpCyAb97NIkeGqrAhutTowsuf47GZJuFFb7CUfvnadj/BWNDwGR0/HJvpM/IN2wQsg3VXvz7fptuCj8vYNqWNHUGOzzUZ6nCjtZU6cwJ/KTgLE5+A1exQDHKlBGmNelTqiKiOdIm6YRA4DtRCl6A6e96n4nVh8uj/s6XNzETEKL/QW4a1gNc+XiR55jHThNOFDirhIT83pACkZ05F5jlHwyTRUKMJTRr0wWdPKsgMWsd/upuIWcyaE7DJQzEGkkdqhulh5RGKup64xwD0235NpCbLicTnvJ6a8FTfIaaDNy4fJk1diWCTge/NnrFY+LUne642nBlTbPazefJwMrzOHLNCN0e2ph0M8kHz7nOMj0ZeL7Nh1du7barw6ce/qJp0V+3Y6GedbK9fsgpT+cTFM3fRpUrGTrEVnZzs/28IebxcURQjroOzEpSsCyN13oHN5eRoIs/wchi5tHd2uL8GQ5UsL7u9XBim1FMsOyCHzP6Gqms16XuJszGQlMTJG
+X-Stat-Signature: qdt9eozs41uedhnxi16jcrdp8kekbdae
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: C094B20005
+X-HE-Tag: 1797087440-48446
+X-HE-Meta: U2FsdGVkX1+DqRFodpysrMXzzQR2YLfdtMDr4AkMUpQq4iMRjIG/1fr7J8Vup5sTBy0CwomKFPS9CHRpgKnyIy9b0aZ2vBgG0480eBdBsTkiIu1FIMmYXcuHo48UxjhvfQUk5yzCtEl/0h86Yo+bgWmqoXc1pISFOKnQFuC7Wkf+vWtKAOGyQj+lhn+lT+qJFU/kuMVpfOqXb6PlO4rqHXR512RAqLU/xwqiz0dU6nIOBadZOcpEQ4GKVi3Io6LvXCj7zo5wXpjdDgQKBfAsOyDBd8nc09rd0gDQzYQvRx4vSIy1ubT1r3z5AvgVdHlVrivB4By9zL883ixXkzCr6Br865f1Bw0NQ/XAZVT7DU+DRgN/Wx85GVppq9Xl0+yMhSNeG0VgMeXDBG5wtdPimjpNk36SBHwYqnKV3AKK43vN9211RwfukguHFT67t/0xGeqdfMyw3LzH2dHKzGxijZbWLsz1apvzn0pJpKXlKrENol8AY58tZMEdSf0rAaPDLGqy7dxdcQM0+awNAI4Luc3g9pdxUK0bQ81EMG4WOeUjIpntEh1udFRIgqKay4SXHv3PzJ0IVaVD/+aN8m7pw5v2PekFUsb8hpYwtVYjWz8mBxAZjBnG5CmH91VnbxrTtF/CW9x5cJw8n4axZTnoA42lw+sDv0jPgZcUvF84jyBdFLyR7IJtJ9PTf6GY0WbkpCl4DtA//NiM3Am6/OLAc+XWDokN3DTLu5lp42+gwxX8VTSbZcBuyxXhjmplBXL4IukRcsVGMTPtcaKlVz4i4xmVwqHuNl9f4nlyc65dD8ac5Gbuv4L/y/w9h2qiTCe+QiUpm05V0JJ5EhZsN1NkoNGdsYKZi1S6chuAjOU4z4NvmkoGp0yRqoSE7jsAqmqwgyLDGguVtmfV6yO2I0ydUK+oQIkOZPaXqccsZLjbA7US5Mv9xM9zU5hi2aOmIU3zur1DTJtDaGENNQnz+KH
+ o668maZJ
+ skZ1KQMHOx1B//+VCJLg09L+lYW/R5tRsgTRYcQ5jTe89VcnAdDz6Kbk4RSotaKjXijNhPL0vHO1Ti+QZXWrTqZOOUdPHy2x0TJke4LAV5m7i+ysMlJ5JqoNI/tiEg+QxMccxnzEwCs77s8NiXOFg8UTHvAjigGh7u3YTjvw//4D5mDLnqfwKyMS8I73itNCihfp+bB5yNFHeNJ0EFd8Z9Kxort+swZN7CH4zyzzpqUjHPvrBmttwW5pmqtczpmZ1saIJxslUNE29eWeSvg71zS5bsp68Fe+svF6ZPYzuqOoZle47ZmtoSG+ND5id9jQKfvxWGjoQm3XyUtvGl2SHk/inPJCTDkcjo7AWDe888vV/U/zuhYiOPVNT/PJ0NEoolCVD+2g+9VfAI0y2E7HtHXSEffRXat/pOYE7khqiN+JYv6gso21FdG6oyz/fK0l0QeAhWQOvbwixfxwPNVQBfbBHIjTS7qbuHQPFgyY54gzcLztjQUxhiYf6/FAYoXm+JSmGNXv3JpyYYPgpQDCoqZkTVKGTKFxNVBn4nWDGs9d57WuqBwoTVGxSZKH+TH1h81HR69yhreQ/yfLHLbV4aoKV0NHGw4ExqpzDDE+zMn5YWqKh7i7NxQmbGnEFZc2Xyxp151++ptQiY3w/xBNfAE/z/nuUy1QHKqWv
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -122,43 +96,14 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-memblock_initialization_check() checks memblock.memory.max twice
-instead of checking the initial capacity of the reserved region
-array.
+> -	ASSERT_EQ(memblock.memory.max, EXPECTED_MEMBLOCK_REGIONS);
+> +	ASSERT_EQ(memblock.reserved.max, EXPECTED_MEMBLOCK_REGIONS);
 
-Fix the incorrect assertion to check memblock.reserved.max.
+Nice catch! I touched this very file back in September and
+missed it too. :)
 
-Temporarily setting memblock.reserved.max to 64 causes the corrected
-assertion to fail as expected:
+Reviewed-by: Tianyi Chen <hi@tychen.cc>
 
-  not ok 1 : memblock_initialization_check: failed
-  Assertion `(memblock.reserved.max) == (128)' failed.
-
-After removing the temporary modification, the memblock test suite
-completes successfully with exit status 0.
-
-ChatGPT assisted in identifying the issue, suggesting the fix.
-
-Fixes: f3252a22d1f5 ("memblock tests: Add memblock reset function")
-Signed-off-by: UYeol Jo <jouyeol8739@gmail.com>
----
- tools/testing/memblock/tests/basic_api.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/tools/testing/memblock/tests/basic_api.c b/tools/testing/memblock/tests/basic_api.c
-index 47bcdcc115a5..26eb2a82249c 100644
---- a/tools/testing/memblock/tests/basic_api.c
-+++ b/tools/testing/memblock/tests/basic_api.c
-@@ -21,7 +21,7 @@ static int memblock_initialization_check(void)
- 
- 	ASSERT_NE(memblock.reserved.regions, NULL);
- 	ASSERT_EQ(memblock.reserved.cnt, 0);
--	ASSERT_EQ(memblock.memory.max, EXPECTED_MEMBLOCK_REGIONS);
-+	ASSERT_EQ(memblock.reserved.max, EXPECTED_MEMBLOCK_REGIONS);
- 	ASSERT_EQ(strcmp(memblock.reserved.name, "reserved"), 0);
- 
- 	ASSERT_EQ(memblock.bottom_up, false);
--- 
-2.55.0
-
+Thanks,
+Tianyi
 
