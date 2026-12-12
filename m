@@ -1,70 +1,70 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 10129606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 28A61606A32C
 	for <linux-mm@archiver.kernel.org>; Sat, 12 Dec 2026 07:21:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iZ7Hw8pd
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eaDuL3TQ
 Received: by kanga.kvack.org (Postfix)
-	id 0D4726B05B4; Sat, 12 Dec 2026 02:21:41 -0500 (EST)
+	id 9FB196B05B5; Sat, 12 Dec 2026 02:21:41 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 0ABAC6B05B5; Sat, 12 Dec 2026 02:21:41 -0500 (EST)
+	id 9D3126B05B6; Sat, 12 Dec 2026 02:21:41 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E8F726B05B6; Sat, 12 Dec 2026 02:21:40 -0500 (EST)
+	id 8E90C6B05B7; Sat, 12 Dec 2026 02:21:41 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id BDF296B05B4
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 02:21:40 -0500 (EST)
-Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id C9E6F1A04A5
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 07:21:38 +0000 (UTC)
-X-FDA: 85534485876.28.CF2825B
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 624C86B05B5
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 02:21:41 -0500 (EST)
+Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 4BAC580C5A
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 07:21:40 +0000 (UTC)
+X-FDA: 85534485960.21.02140CA
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf21.hostedemail.com (Postfix) with ESMTP id 271CA1C0003
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 07:21:37 +0000 (UTC)
-Authentication-Results: imf21.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=iZ7Hw8pd;
-	spf=pass (imf21.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	by imf12.hostedemail.com (Postfix) with ESMTP id 9228B4000F
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 07:21:38 +0000 (UTC)
+Authentication-Results: imf12.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=eaDuL3TQ;
+	spf=pass (imf12.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797060097;
-	b=coNqgjV0CGPcVmHazZLpuZarbR2vyYSUzRTJ+Jfm968ChS4Yh2yuAKrVAW9io+kKdmlt+H
-	3O88FBykro1hsvFNpZ4AtdIOoCv/Q/a6wiZuZneuf+VOKUc4x0JDdV4K65ZtM4cuQcMdXQ
-	Xy2tyiT2NWxbcP+A5JXhaK30B5VkwHQ=
+	t=1797060098;
+	b=myBpIrmK9iC0pD0V0fBRy6EyK6IfH9fZ50zViIAyqlixEdtK0P6x3PA1sCqes4mxZPtc09
+	Lh309/MmebhOjcYrfypMCFB3gTW79JW8WuKDZBEopPMOwjcz6v0f++8A5qK2GTZxz+p6uS
+	smfpZOS8TVFXN8xYr3Yzaj33FHrp+w8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797060097;
+	s=arc-20220608; t=1797060098;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=rmBuMfGDdZ35cyYEXCvvXfdEnx6XGi2ibSQt60mv0jM=;
-	b=aSkZ+WPmwv/eiNqGAO+9sQa3YVzqjgstEkzM9ZpymaXkTpKmypXYUYhotAi6Cbs552aEcU
-	+A79Th0HN5tyIlyJm+KOo4F3if8ERu4UAHslypcw4nRGyf25jNJHjng4uYd7ek1qtWowZx
-	huOin9e49K8IkLQOWJpGdCo4m13i1uA=
+	bh=LqmPNaRJ2v9L/5rz9rEF9WfkFB0T8YYKf9uMxtgEoM4=;
+	b=18pX9ixLHeFG+DS2+xnQQRTbE8/eVzqiA5eTJr5y8Y7TgGWGIhcspf5nIK1PSX9CRopIYI
+	5jr9nWNi9Qig4tKqY2r4VknVJFif8Py67HE4rMYs0JaK46gv3WwAIyQyud/kfKNWeHEIL7
+	dRMMdvgd/jpjr5/a/0McH2TDcQMUp74=
 ARC-Authentication-Results: i=1;
-	imf21.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=iZ7Hw8pd;
-	spf=pass (imf21.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	imf12.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=eaDuL3TQ;
+	spf=pass (imf12.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id C149260A4E;
+	by tor.source.kernel.org (Postfix) with ESMTP id 2C1F260120;
+	Sat, 12 Dec 2026 07:21:38 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED4DA1F00936;
 	Sat, 12 Dec 2026 07:21:36 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 973D11F00936;
-	Sat, 12 Dec 2026 07:21:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797060096;
-	bh=rmBuMfGDdZ35cyYEXCvvXfdEnx6XGi2ibSQt60mv0jM=;
+	s=k20260515; t=1797060097;
+	bh=LqmPNaRJ2v9L/5rz9rEF9WfkFB0T8YYKf9uMxtgEoM4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=iZ7Hw8pdrc8KSetA/HL/uRm82RwHMz0M+8hPvwG3iVmbjzUdrPsJRUMA9KakStKNB
-	 lPrwEIqIcA0n1KWtj8SGXQhw7oWuV5EudoihXFupefc+wbgfGIUOZMNaSOWSFxyGVb
-	 oTYliM9ZHo4sCkgvtCXrpfTlhOTm3FnKAohMgRNGCuobZbLUEIYu+t240s1mT2hO4K
-	 R3qF/g6wXxkQxuk1rBDhHur6ldKYZvnFMTIZ2MtmQV6F54sk/V8kAU1tWmwl6eHRRE
-	 enqvYJ2DChoeI5IfVmHcttpJiF/GMQZ155gzlk+umAis3XHrLQNJKBLF6OtJOKyzzR
-	 f8UmxJKHdECEA==
-Message-ID: <sashiko-outbox-265159@kernel.org>
+	b=eaDuL3TQD04fOb6AejDDqw6YatlNSXE8CfS0Cj5XsGnl3XW7CwCHZr145cHtS38D8
+	 5x/EUmEG6cdqOsA2FlgHlSMHhg7rTPrtm8sPbEuBCJxPQObxreuuPhkf0yPOXkVxxI
+	 UYFebTCJlZgZLgiv7ned64fnbwpKqThK/yBwQTXkjVXCh2UHcoPEZoS1Ab0d94KOzY
+	 35T2Xmat1RtyvDkFOetbvrnqA0N4dv1hr7HSHUH7PRk/XUcqvUm0yPXyz3Q2jEW3B7
+	 e/oQ//YbLkLDMCWgQhta+ooAvPtKTc31FXK64G2gkRaYpvIjVSoUpsYNiBd9Lxc5W4
+	 iCpI8tsqxKwaw==
+Message-ID: <sashiko-outbox-265160@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 3/4] zram: batch statistics updates when freeing
- slots
+Subject: Re: [RFC PATCH 4/4] mm/swap, arm64/mte: add
+ arch_swap_invalidate_range()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Hongfeng Chen" <chenhongfeng0212@gmail.com>, "Andrew Morton" <akpm@linux-foundation.org>, "Barry
  Song" <baohua@kernel.org>, "Chengming Zhou" <chengming.zhou@linux.dev>, "Jens
@@ -76,26 +76,26 @@ Cc: "Hongfeng Chen" <hongfengchen@xiaomi.com>, "Chris Li" <chrisl@kernel.org>, "
  Song" <kasong@tencent.com>, "Kemeng Shi" <shikemeng@huaweicloud.com>, "Baoquan
  He" <baoquan.he@linux.dev>, "Youngjun Park" <youngjun.park@lge.com>, linux-mm@kvack.org, "Catalin
  Marinas" <catalin.marinas@arm.com>, "Will Deacon" <will@kernel.org>
-In-Reply-To: <20261211072047.1868714-4-chenhongfeng0212@gmail.com>
+In-Reply-To: <20261211072047.1868714-5-chenhongfeng0212@gmail.com>
 References: <20261211072047.1868714-1-chenhongfeng0212@gmail.com>
- <20261211072047.1868714-4-chenhongfeng0212@gmail.com>
+ <20261211072047.1868714-5-chenhongfeng0212@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 07:21:35 +0000
+Date: Sat, 12 Dec 2026 07:21:36 +0000
 X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 271CA1C0003
+X-Rspamd-Queue-Id: 9228B4000F
 X-Rspam-User:
-X-Stat-Signature: p45z7gnzuxqe4usbh4aumci4ttnwrex9
+X-Stat-Signature: odohkacyq55c1xpfndhgu7z3zkp3frh9
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797060097-345677
-X-HE-Meta: U2FsdGVkX19lNMGcnW1aJfvaWQ0x+HBtMF45f7Af1D7H9zc7fnC+A4bNHFLq0ajiI4Svzpuvj7S78dxLfbmLDu/wvSzPbJ/THG3hzql11iDY8M6WL8a5t8sbmELPELZfua5VkcDihjef1f9WIjYHyUMb3zwJ8XQGCXJr0nIBHU8Pk6OZuPTFp3mkQ3LuaBU1SDMKhPxk8pUcE+hcQzZa/QQQBC1PA5OwJdgo/6O5CxSHJDX+H8QvZJ1mcf7TfNJc4KDHOlpG3JD2yuO5SPDVldwcenfWx/zqBAetGz+3OhrpWVYMO7ToXuNdwphMcPUnbe8yu9iMcIn2OfMEJCdJWI8Ee2i4yypTAoNPVndYmLReaLhkDRSM/P1w1uGHuiwLIQWVLxkGFSG6p4v6mdpq7CenO3W7IQTir9BRSF0aIVa42vdQEemGBtD6FsJ6tyzAfiGHpeXjJNGNjw/N5M7Vw/13lHJuWkB43W66QRJ9BktkuI2LNVuAs2LMt8bQCQFbLM/1ZVBHCroTo7Ktrqebg/P9oml94Q9lDE/Mh5g5MLBi5tQi6snkb76IW5X5q5IIOtCXZ0C+Iu4M4Rfh3pEIRlTy3H+biS+I2DIHWsJY6xCfJayn2qCI19Yui24hh1mgZWDOWQ9/CqYyybdv5dwWXJLwaHMeYPe4vAAVpYwGwAthcoOxSCDUf+w7EyiyT2ig10mJxQOGlDCPypJb24rHi/MKH8zNEs/Fw3ostVw+4k4kP4SQo5ot3FQLhBK45ftUWlDvYLgt5oHgmliNXYtCPqWVV+RKn5vSH8bpj9oRnoaZVYyK5W1606NcatjfEkHpQYUqIh1bu3sQRIUfU/1NU4AH/fHU5m4tTPPl3LbVNVnO4KNVbKpWM9dq0ihfIh5hrIq1r0+qhaRgkyonl6Kzc5baW9raPp87lpYOUWVrysfSq9qeUbPl+XhfT27MlSJ5cibuvupCQRa5aVhifAb
- PyxRhcUv
- bx3VE2Xj6daTZJf0KNzjWMMHiSVLjGuVYvk+JU2ovIldLkXdUspMStXboPyOqTDFrdVe8RT56aczQILUVjiE/hhgrKzloM/iZaGkHgqgp9F87ndj7Ms3unix7DM2vA4eBaZ8GKQpSfXivq/VzIOJ9S+iXSNiPkJs4NaamMOjgjfhqSyB+1iExPBngBdkdByoySNAYOjoSM2pcXPtAancQ2tloMyW0aIuyqnfbC04mW+UQl+4DTvgaIdHRv5QRML3LTFVN/8gZPVdCCvRca/18CqRThAmmetVLjf8b9+m7eg6TlPh8iP5KFwc4JSaafXuBbXzauxAZOEdo6H1uP5GXUAwlyOntPCOQ5G7JN3utIzMirqsYHLMSy+3dtaMAEq+c8LDi4JfPq36I1Mk12Cw5dICZh0P+St83NCfv6X2izSFr5KatRJ7di4Pr9RLECHnl8vrK2LxKO0e4GaYUelPqcoiwvRkffv0PNne7glpMlY9I9hf5CJulDnfkZznn8qT/aktkFOuOaoI4nlI2hfCq0FLFrdVKR4SPGX5vKDT47FOHy6Y+QwKfgADxUDiNblLxSrEmYSNz77fBjKKEo2CR/wSm92Dpn/+/jV+f2XXWvmG7m38OQNMUBhCwoYpE/f2iSu7Oo5YZSOf35+sPLOT9sU76jpPr/RbNnVJLJRDMD5/N6gmugEBuoZw/cE5Z4iKl3RNJcTi4BrJt4RDYunBti7TtIB2gHc5jH/z7Y2jitV2ebPKG+3TSQjQQJWe7GUeWu0KfVwsiG7UmwIX1fM+mF6297XF9Ok/ddf46
+X-HE-Tag: 1797060098-686267
+X-HE-Meta: U2FsdGVkX18O0WL841GbDjsH96Zv2whtepngKP7yZR6zzmyIRLxHaTGl9UPq8uOT5KzGzyiRizT3JdChSA9T/cqKl91O5QbiWQiBzdTDEq9v8Og4WM8+V85IeLq+TmUReH1Tw70TpPqHobSdJVPAP9ZTLa8B1upMT4rHKidYMEWda9qDiJjyxbt7uUfljH/0kwEQYFu7BBiCtZ5y6ev9U413ICn+wb7x+Mk8UXpenQSL3LDLm9etSbzh3nJkTE4AIcvTRMcjocoDYEWoSt9RCnBNEdB18kQ9fSUqo6I0J2OTw6zPBaZOFHDvtU4EX+rukzNgqsvQCFaFS9psZE1c1maVxMm6csFmrUrDwLF/iqzCCeNOZK8hW6h6GTRlr+K/bASEsTHlPONZwTrbAfoKW52XWQScJmZb2+dxuI11fioyTyrQ4uYhwPBb7fA4uv/nDICPZyEJvgeRBZYMW+OBJfG21qsmxBtGvseZwH55PEsckmtZBBQ+5u+5ad0qFMu3e4Pw5kmW0f9X+P8oSX8sdDhHY9ZvuKx/epsZlnxUIVJFu5gvw7AvuvrHR7c7RnIhXOAgr+FhNeuijJYE/jqtlkCBKwhWYMmVZYH7hnesWBJqVawqxIrj9qP6egqg6DNrY9cohB2y0Qj93+bGverpf0di9TyjmN1byvghnLBzFsXH90oizWFogzhutOnQw6/0NlO1m3Zqw3QptwE7kvYRlSe76rc7To9zyY8YkCIZnfrtgOTWyta8T4YsMomQAx6yjI0c+p5KfE/DujO1nUJt5BO0RzGW8tp86F7PubGK21G8QYEblQkXk4OEib/9N86qy5dHyrZiM2HJ6t2acL9fvRWyz/qGHGImI2FwbkgA/sw5AINnnQm4neXkBBu040nTramkGeCmLpeWPow6dV01h7QU6k8d3GQ7EgtB4mh7c2tiV//AZlQPv7Q+j8NjlPz4czFIdmjDPxm3zjTPnkk
+ 43QNFDnD
+ 1IUpVZ+rAuapoPUOetII6jpGOK0LWWsGWTYEg2MZNmUYPKRwxRqZqPGb+tjVzquPk7HloYyJkkQXCCFMyQAl0szwI3Vl3zKeRmsYoFdY/xoEoSXBFN2VAH9R79tT0bl/cbdST1Hb8LXw+Lpyts9+ZSAXMlUjgAr3pkpwlF0+8hHDHsy3oS6nX+uhblznsWVHyF17gDGxrQaCLQbDPPrazoTpFmyC77CtaHuRoqnSkDQdvpJr5oeuQinSpPceKkUqOqIxcWh23MXSQ2z4ddaM9bG8mCHpQmpFPqdqka0F1jJusaWVzuVB8+xczejgYgYDFI+w4uExCATOd6p34QbtCTfGYOjzuZDkYqauluhpZM0ZXlPhqUENeJ64U77RgrcfEmtGecJM4E3vTA1o9GgqLKA0h6B2ny9rFmE11M0Mge/ReVB6COPpy9VSNd1AAh7x14xhzezE5aQBFi3feE0t7wOqyqJbY3t7YP35FMZ5iw/bBpKxAWwoTeistwzewGozCQ7CAOdcn3oApG1Hmd5y7Jaz9kpumOeT/by7silvoaOAN6q2fJNnU5pcf7ysbUskH3HUoDLPViV6hYJSGirJ1g1U/cgPghU8UGdnD9ghVxc1kUt7sKV7T6PCKNQtdv8La34A5HMJPgkom+HimMC3xRfV8j+up4xFQ3uKWeCjWznd0O1lFGw53su5TFsGX6V2zbuioCRM13b0x4OKcgtRGJ2MW5xMQeLFBIPU33tmbwZFyuycPKeJ1L3ajNLXz53nQrBSxWKFS7VFqb/Pkm139WnErP2NInRE+IZOliAae0kIdE0b0NKr8dNzu6Z5vf6atBhyVFg3NZ+PGDqE3+ONjqVK8fA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -106,91 +106,62 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [High] zram: unlock slot before deferred zs_free_batch() in
-  zram_slot_free_range()
+- [Medium] arm64/mte: mte_invalidate_tags_range() calls kfree() under
+  global xa_lock
 --
 
-commit c3e441ee88f0ece5cd0c2b945cef9a1bbd53b909
+commit 03432cb0801fe3ab072db67b83b7a2234f96601c
 Author: Hongfeng Chen <hongfengchen@xiaomi.com>
 
-zram: batch statistics updates when freeing slots
+mm/swap, arm64/mte: add arch_swap_invalidate_range()
 
-This commit updates __slot_free() to accumulate statistics updates in a
-struct slot_free_acct and defers committing them to
-slot_free_acct_commit() after freeing a slot or range of slots.
+This commit replaces per-slot arch_swap_invalidate_page() calls in
+swap_range_free() with arch_swap_invalidate_range() so arm64 can erase MTE
+swap tags across a range in a single XArray walk.
 
-> diff --git a/drivers/block/zram/zram_drv.c b/drivers/block/zram/zram_drv.c
-> index 3413ed45fcc46..184eae3486d20 100644
-> --- a/drivers/block/zram/zram_drv.c
-> +++ b/drivers/block/zram/zram_drv.c
-
-[ ... ]
-
-> @@ -2875,6 +2895,7 @@ static noinline void zram_slot_free_range(struct zr=
-am *zram,
->  					  unsigned long offset, unsigned int nr)
->  {
->  	struct zs_handle *handles[ZS_FREE_BATCH_MAX] __uninitialized;
-> +	struct slot_free_acct acct =3D {};
->  	unsigned int i, n =3D 0;
-> =20
->  	zram_stat_add(zram, ZRAM_STAT_NOTIFY_FREE, nr);
-> @@ -2887,7 +2908,7 @@ static noinline void zram_slot_free_range(struct zr=
-am *zram,
->  			continue;
->  		}
-> =20
-> -		handle =3D __slot_free(zram, index);
-> +		handle =3D __slot_free(zram, index, &acct);
->  		slot_unlock(zram, index);
->  		if (!handle)
->  			continue;
-> @@ -2901,6 +2922,7 @@ static noinline void zram_slot_free_range(struct zr=
-am *zram,
->  		zs_free(zram->mem_pool, handles[0]);
->  	else if (n)
->  		zs_free_batch(zram->mem_pool, handles, n);
-> +	slot_free_acct_commit(zram, &acct);
+> diff --git a/arch/arm64/mm/mteswap.c b/arch/arm64/mm/mteswap.c
+> index f64202b69309a..3a7294d17cd21 100644
+> --- a/arch/arm64/mm/mteswap.c
+> +++ b/arch/arm64/mm/mteswap.c
+> @@ -63,6 +63,21 @@ void mte_invalidate_tags(int type, pgoff_t offset)
+>  	mte_free_tag_storage(tags);
 >  }
+> =20
+> +void mte_invalidate_tags_range(int type, pgoff_t offset, unsigned int nr)
+> +{
+> +	swp_entry_t entry =3D swp_entry(type, offset);
+> +	void *tags;
+> +
+> +	XA_STATE(xa_state, &mte_pages, entry.val);
+> +
+> +	xa_lock(&mte_pages);
+> +	xas_for_each(&xa_state, tags, entry.val + nr - 1) {
+> +		xas_store(&xa_state, NULL);
+> +		mte_free_tag_storage(tags);
+> +	}
+> +	xa_unlock(&mte_pages);
+> +}
 
-[Severity: High]
-Can unlocking the slot before zs_free_batch() race on
-zram->table[index].handle with concurrent I/O?
+[Severity: Medium]
+Can calling mte_free_tag_storage() inside xa_lock(&mte_pages) cause a lock
+contention and IRQ-off latency regression compared to the previous per-slot
+path?
 
-__slot_free() clears the slot's flags and size, but leaves
-zram->table[index].handle allocated until zs_free_batch() runs.  Calling
-slot_unlock() before zs_free_batch() exposes that half-freed slot to
-concurrent zram_submit_bio() callers, such as a non-exclusive O_RDONLY
-open of /dev/zramN (which swapon's O_EXCL open does not block):
+Previously, mte_invalidate_tags() called kfree() outside the global
+mte_pages.xa_lock.  Now swap_put_entries_cluster() can pass up to
+SWAPFILE_CLUSTER slots (512 on 4K THP swap, up to 8192 on 64K), holding
+that spinlock across all kfree() slowpaths and init_on_free zeroing.
 
-CPU0                                  CPU1
-zram_slot_free_range()
-  slot_trylock(zram, index)
-  __slot_free(zram, index, &acct)
-    clear_slot_attr()
-  slot_unlock(zram, index)
-                                      zram_bio_read()
-                                        slot_lock(zram, index)
-                                        read_from_zspool()
-                                          zs_obj_read_sg_begin(handle)
-  zs_free_batch(..., handles, n)
-    __zs_free_one(pool, handle)
-      record_obj(handle, 0)
-                                          zs_obj_read_sg_end(handle)
-                                            handle_to_obj(handle) =3D=3D 0
-                                            get_zspage()  <-- crash
+Because __remove_mapping() enters __swap_cache_del_folio() ->
+swap_range_free() with local IRQs disabled via
+swap_cluster_get_and_lock_irq(), a reclaiming CPU can spin on
+mte_pages.xa_lock with IRQs off for the entire batched kfree() loop.
 
-In this window, read_from_zspool() sees the flags cleared while
-zs_handle_is_allocated() is still true, and enters read_compressed_page().
-When __zs_free_one() zeroes the handle, zs_obj_read_sg_end() decodes
-obj =3D=3D 0, crashing in get_zspage() and leaking the zspage read lock.
-
-A concurrent write or discard taking slot_lock() in the same window frees
-the handle and double-decrements ZRAM_STAT_PAGES_STORED.  Deferred
-zs_free_batch() then crashes on the zeroed handle, frees a newly written
-handle (use-after-free), or decodes a same-page element as a handle.
+Collecting erased tag pointers into a small on-stack batch with xas_pause()
+and freeing them outside xa_lock(&mte_pages) would avoid holding the global
+spinlock across kfree().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211072047.1868=
-714-1-chenhongfeng0212@gmail.com?part=3D3
+714-1-chenhongfeng0212@gmail.com?part=3D4
 
