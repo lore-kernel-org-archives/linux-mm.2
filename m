@@ -1,82 +1,89 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 738EC606A327
-	for <linux-mm@archiver.kernel.org>; Sat, 12 Dec 2026 15:51:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 699D2606A33E
+	for <linux-mm@archiver.kernel.org>; Sat, 12 Dec 2026 15:55:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HtBTTEcB
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=leW4FJxA
 Received: by kanga.kvack.org (Postfix)
-	id 862596B00EF; Sat, 12 Dec 2026 10:51:36 -0500 (EST)
+	id 537836B05B2; Sat, 12 Dec 2026 10:55:38 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 83B156B05B1; Sat, 12 Dec 2026 10:51:36 -0500 (EST)
+	id 4E85E6B05B3; Sat, 12 Dec 2026 10:55:38 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 729626B05B2; Sat, 12 Dec 2026 10:51:36 -0500 (EST)
+	id 3D8256B05B4; Sat, 12 Dec 2026 10:55:38 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 475486B00EF
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 10:51:36 -0500 (EST)
-Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id BE410120C42
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 15:51:35 +0000 (UTC)
-X-FDA: 85535770950.23.BBC5E32
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf14.hostedemail.com (Postfix) with ESMTP id E8D38100013
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 15:51:33 +0000 (UTC)
-Authentication-Results: imf14.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=HtBTTEcB;
+	by kanga.kvack.org (Postfix) with ESMTP id F13CD6B05B2
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 10:55:37 -0500 (EST)
+Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 47CE2120A00
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 15:55:37 +0000 (UTC)
+X-FDA: 85535781114.25.912D59B
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf23.hostedemail.com (Postfix) with ESMTP id 8C281140009
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 15:55:35 +0000 (UTC)
+Authentication-Results: imf23.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=leW4FJxA;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf14.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf23.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797090694;
-	b=mFvZ23fpUv9R4AVyV75IKPQe2LSQs9WAFS67W/g8kRLHe1q/eizceW3GqD0uqpN+D0ZpcW
-	ogKb9saxENP3yfOo0+ttP0+1Innj/si30Mvx2xllwtySAaxLqaxhZYzXf6lGtZu+i+xnOx
-	j3e6nXZ3eL4RDk/CuRKBVFR81/LOsM0=
+	t=1797090935;
+	b=2lZdSJdi5jHHq0JgGVO8zplDjwpYCE6EdAWflwNekQlUYtXIB27cFdy/IRKMuwQbhwi/2M
+	w7jiMu3FOyGRbrGNmRUtPlFrMJVGMLh6NDCNe8bKdcs/LdIFJlbof0aIz85cRZIUAus/nZ
+	G6SireMaacrjcwaMb4SyuJn/nhHRUvc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797090694;
+	s=arc-20220608; t=1797090935;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=oBJRJDDIUXwTGGlv/+E2cCIa+NtLJPwQ3BFkouHdia4=;
-	b=miR4dLXOrNwrfshlGQovYxc2Xz+lcbKHlTcx3AiVEnYnzhxqNUgfyt5IsQ8kYUGPKiNjwr
-	ii5Qf8rlfNzvniaSF2uaYZeMDdAuwMivjtiRCkjhk+ESTb/wdBcRTbCljI0o01HJ4Evwmd
-	bc+MC5RiN2YjmbUbkWdADCX5DKtkcBQ=
+	bh=cWrOedT4XvE+4CIttsB+9yfZwNyUv3s7Iqq7khqY3kg=;
+	b=E/G1/fJlnFQ1vbM6g7LczBSdazKGOS7by6AqiXgmVtHvllMMH3iippYVE9MN7fxo1500AP
+	4gBEWOww/lqUFRQdyhbyBOC8QOJ9T7rFvP6PANuzV8riyAhbpe/PHlWFTzOQR/Pn6zdfAG
+	kiUMhElX9icd13LpHjsY6yCodmbFq24=
 ARC-Authentication-Results: i=1;
-	imf14.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=HtBTTEcB;
+	imf23.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=leW4FJxA;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf14.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf23.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id D0DA34447B;
-	Sat, 12 Dec 2026 15:51:32 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7ACD41F00936;
-	Sat, 12 Dec 2026 15:51:29 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id AA4F9605EF;
+	Sat, 12 Dec 2026 15:55:34 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E88951F00936;
+	Sat, 12 Dec 2026 15:55:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797090692;
-	bh=oBJRJDDIUXwTGGlv/+E2cCIa+NtLJPwQ3BFkouHdia4=;
+	s=k20260515; t=1797090934;
+	bh=cWrOedT4XvE+4CIttsB+9yfZwNyUv3s7Iqq7khqY3kg=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=HtBTTEcBO7ziB0zq8/AptrYyx5bJheZ8ihvmzfkRc/UxuR8j2229WmHyseq6lEMPa
-	 xT49Dmu2JEieGGT97CxPhsZUi74s8KypiqRIdpXtYgbt+SyQWmyhyV3cxQrEc4/4aR
-	 e8bFkyztraXpq7ZosF73peUXrZkVhHqR2hch/rn+5JLDMTNfKAqfEXNJTJlJx9kGm7
-	 hYiSDUhoIQaUB6odIl8ihcLW1sSilyaIWxUr6MmJPmEh5nmHv1aGPtBXeNPiFZKgyE
-	 Td2wUoRWrxm2ITT4hOQ4548RMX8djA4cFiraK793h8CipKyxbmD7+eD4PBzPYNbGtU
-	 mtj3XTbqLPHRQ==
-Message-ID: <f79e210c-c81f-4b77-a240-77442650b5ae@kernel.org>
-Date: Sat, 12 Dec 2026 16:51:24 +0100
+	b=leW4FJxAlqfbJqzD9xuABBYbuDQEcHOFdvfnfai4e4N6soaOONyGuFkEhQi+KJubH
+	 QZzNa5idXEspjtu1/xnE8/XJyACL8GcAQqKUmSpNKCnX9psNR7cItgfHFog8SL+Rqq
+	 ltfvVBJrMaxzrrcpiBqG1ptExLMztVEp5BBOH59YE+MrgC8iFZkLlgoEKZwwlC1xuO
+	 zvmhbEH+BjDF55wKEzWW0k8YEAZtapo5/46zVSQeXCViWgzKngtvbM14J5cAptEheN
+	 RDFH8ol/Eft4IL6K9zzrL8deB6Wjw5lLAFjgZE1S9TETVFaZPsQzNFpniZljLs4I3T
+	 SLXlwSfymf2bQ==
+Message-ID: <fdfc40cc-236b-480c-83bd-6696e7447e58@kernel.org>
+Date: Sat, 12 Dec 2026 16:55:20 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] xfs: don't retry unaligned dio on every -EAGAIN
-To: John Hubbard <jhubbard@nvidia.com>, Christoph Hellwig <hch@lst.de>,
- Chris Mason <mason@kernel.org>
-Cc: Carlos Maiolino <cem@kernel.org>, linux-xfs@vger.kernel.org,
- "Darrick J. Wong" <djwong@kernel.org>, Dave Chinner <david@fromorbit.com>,
- linux-fsdevel@vger.kernel.org, Jason Gunthorpe <jgg@ziepe.ca>,
- Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
- linux-mm@kvack.org
-References: <20261210190441.31702-1-mason@kernel.org>
- <20261210190441.31702-2-mason@kernel.org> <20261211065803.GA27134@lst.de>
- <9603d0b4-ef29-4b14-a2e3-7f25a6a3462c@nvidia.com>
+Subject: Re: [RFC PATCH 1/5] mm/madvise: add MADV_UNFREE to keep what is left
+ after MADV_FREE
+To: "Liam R. Howlett (Google)" <liam@infradead.org>
+Cc: Hirotaka Yamagata <hiro@pisnp.net>, ljs@kernel.org,
+ akpm@linux-foundation.org, linux-api@vger.kernel.org, chrisl@kernel.org,
+ kasong@tencent.com, rostedt@goodmis.org, mhiramat@kernel.org, arnd@arndb.de,
+ hannes@cmpxchg.org, mhocko@kernel.org, roman.gushchin@linux.dev,
+ shakeel.butt@linux.dev, linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+ linux-fsdevel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+ linux-arch@vger.kernel.org, cgroups@vger.kernel.org, jstultz@google.com,
+ minchan@kernel.org, raging@google.com, ishitatsuyuki@google.com
+References: <m2rlaymsgsd4klnonfg323szdnpfmfrj5ljpdre2pab4lhfhaa@xgxxltxmpy4w>
+ <20261209183228.1312235-1-liam@infradead.org>
+ <20261209183228.1312235-2-liam@infradead.org>
+ <11f63899-4729-43ee-b0c6-d6eeb605a1fa@kernel.org>
+ <m3dcg36gq3dlnehkypdng66znrxkvqmtgy54ofwdjiemn4wvzc@uxqsptkwnb6l>
+ <839efdca-ba0f-42de-8256-231e682c4a23@kernel.org>
+ <xqkqu3f5bmi3y22qmeoa3skp276qume5xv2tyjgtf6idoii5fe@ygzofdf7f4uz>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -123,21 +130,21 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <9603d0b4-ef29-4b14-a2e3-7f25a6a3462c@nvidia.com>
+In-Reply-To: <xqkqu3f5bmi3y22qmeoa3skp276qume5xv2tyjgtf6idoii5fe@ygzofdf7f4uz>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Queue-Id: E8D38100013
-X-Stat-Signature: r5d4e6kodppnoqstmgw7pacti543ifww
-X-Rspam-User:
-X-Spam-Status: No, score=-13.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: ac8irp6tngnc4n8jjf39sj544ydwibjz
+X-Spam-Status: No, score=-8.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1797090693-529298
-X-HE-Meta: U2FsdGVkX18A7Q0wxxiLqZ23HCvw65cyfLm/LTD2rIIhme1mdRgZTyvnwLHruOLQ+wAY+EYqQ039N1B+4zDTj4uXKjQSItd/nGXKIyIV7rIeCg6C3Bsr/3mvSUAxwokyl5UMcWcokFEbSHSQcJKyAfi1lOhjGkl4TP1UEduwKo0pNAg6ad16rfbMPq2IstXB519qwktOLyLvwo6zciQyVj0PfSOG23Qzvn2uBPxhNJLE/2wOLz+kFT5dfeCbRArDkfr90F+RvZhCz8FiXL6Kv4MXVeLkIYTrVfn3ZMZ96tCRqhvvRBw1JyIyzFgxB7eYHqlWy7slr46TRwmpEbuWBdLSiRF7pHCP1CK5LRh/xOlNFevZJJPk1bFAybRyxszv6kJbtAm3HZwQ/7O1bbypFUYAlyS/26cuMOG+UD7xrNzOntWNwMejWQ5FNeXRMHG3lUdZciaOg/cCJ+Bp3/UnAtt7XlseBMZoeNbyLXggtMcBzWFnfN3hpE1qFIyJRTzzLy6xWaxQkunL233TD9m2zi7gLqXLoX31RSKrsDjpW3aMGKjLXWqWFz8dg4ZHqel9r451BoRmDq0RtqSy4GRWgxNXSpOyb4Omi6YQBm5+EUeVAsdrQ/UK/5o8Xv4qmkJWpoffZjd6TjXUZBituk2tV753lpAL7wpJ4b4W/W6BMt7ujgT9elsiz8gxoHusHw4EkVYkadIHRann/rOWfwhD+pm1Na35KBKWP7NEzQ3aLn9tHmxk5/I1WUtJz3d5wNHs8Zrrog5IFB2VBSiwFkNiHNdLDBYd5NN6fxepZ8g5gzjp/CbF9Mg5muFdtyTsQ6kaJ9Hq4tlOT8osEhFusIRK1YZDqSYnM6SuUiOR4tmCuHhlyfnT8jhGfXQSUibjeoEri4erDq19XLWLSXHwLPjp1mXTuN8VLACOO5UujPp3dwJ9Yy9dZdI63/Ou7htgqnyyV9YTBtGuSvjW7H8kglS
- 4aGkoibi
- IQcRxvLcpSsmBvF0K9ihUwoKE4cwlQoJJ+Vn1QO2XUoUqJAK9YjB/eCZz/iYnPACGJzF2fNoEY5DHy9JVy0SYrg0I5KKWdEET0OpFozMMpiUrDAynfM9wC+gKpCJ0Y0dDwJ+jh+1JRt6zsosnoOh1ysUBcedkBKy8/JxbUWtNuXFB5RXemnSKLhcoZdKrnSKD5ta2P9BRBQ9qIa9SEUPbuKEKZYGA+Vgz1HXtDRlK4RDbExfG0H6yIyr+ynAed8teaRDSaJbN5LE2dSQm5PXUMtapLPquG1CpS1ogHOsHxxc5vuFMcwCxZgnuKrnhGOKKY6iUkyRe7rzoDuamliR3DXzZfqPQ6EM7giNHgan/ND+xLHp7EQaEls70XWn3UUhTG8fakKmkcX03w9DP5wr2SMTR8VUkG0+YSWmkuo2OUGBKHXoZkp+7kQyrEOsrBFfQOMcKJAYZDvLVoNZigtG68hHGLSnD6jRQ1uZPA+4B9g3bqRM=
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
+X-Rspam-User:
+X-Rspamd-Queue-Id: 8C281140009
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1797090935-276994
+X-HE-Meta: U2FsdGVkX19WQL7koVuOgbRdr+SsXzRd7GT6r607Wl8kBaF9yXi6lP8I392ZhcJIiYHhim4fy6I1Yus+I85RDe1JBGzsEUm/g5OnJj7w/oLVHgT5ysO53csNLvOHJYwiNtI4m1T8Dm0dQ3KTtezG5DIFCNXFjw5Bh6iylH7XxieEN7d9cs5VQTahU6xCkFF/hVuZ7aDdEFdFjKpUTZsim4GxtTOCucMQiMdB3bZDExzvtZN40HCmcnVlyPhlD1VI4Wtu2Bca9skPz6ur/PjPe+u3FpAx7ER+e3bLLhTu7K2U/X9Cn2pigBRYQdqBB7VnVVqcVqgbViF8U6cqn2u4UXYJLa4VwMP/XVo4TozYgq/2SidK75dBuyezH3/LS0WKY5sIjEm2xcoGB9gmqsl7Ip49W48p/7YRqUS8Yk1s8t3PdAXA2bvrBpqF3GnRPUC0VyF6J/TJXhOWjddkbN5GOsJZ0RuZfhhnoQnmdGUSRERKDQmzynCGk3x86H8Kb/HwQSKHPEuLiI0a3FGumNLTXUKeHhWeQz9rgV6IsFoKju/r/1g+D1ncOKLSDQZYYzd1OIRLva1e4t88+1fJBx6Xhv7eZ+0hEgNo8Woi7AzW+mG1nsAzdk5p8CZGjWqY1swctlKqu7VTMnI8tJLFuqKt2MD7HS42gvlaPfLuTjbrg7d96PL/P8cda32CQhyg7pzYfL20Hi+TcaKGg5cgjPzRP59SqHpFiUY9qUWBVEQTQwlRRkWQcOWq2/nH9LCBkYmc0P6nwOY74FvmG0hByxypwKPZTw/vG1wIEW2UBEnuJMK0VqMfqK9X2vkIQOSxhka0Gz/Ph+IbOj/WtEOIPgePC01fsAup2XglOcTf7/jiZ+hkTaILWPB9y8/4x3ECYfuP0OS8J3ttIRD/tmTUh70cv28DH8uX0lrATHq/HzQ5eY3siKrvMv6dyJkHSFnT0QTulH7C2KuQ/b9naX59u+G
+ kD+GBm3q
+ MOQCDoxsSBNO2Ql7DAMs4NODjXVnaZOd+UyLgrEFw8IGovvQKAio7MjLcaUyOgw4fkahpIGGObf4+Mt/GHvBov3P10CSYDih7f2cG6KsPz0Z/LLpZQHLIHBhEdmSnQlvIkQi9ahGwxgm8hPMsW+p2L6g/F9ALwHDHqoc7PV6k3HqOvZGEYDbn1XQLJpwihiBr1Em7uWldc5HJyqdZ6ySswJ2qoe/XZ+JZ7iNA99Lg5LDm7KkMsfwknvpiLt803psc6Vke4X0iDGb/lPsw+yCCAxz7j4I2kkRm4Lcw1o4IJCP1TCLju0tzNpZstxotjS55S8uVYUKYF2R0sI/0HpDdzmCPAcOZy9ACUutiOFbrMf2GqNzPQU58jlWw86mdyKjJ+7RGlCf823zxTH1OaswMFkeMh7fjcugq7rWZ7XtGUtX4/P++8LZL7QndDr3DUEfHaRtqhnVJsoxdtKa5PqvK83wvwYNVBb+TWqD3xXkN47Ptfun5FAGJQQFyapwR7+Nkf6ROUSupPrBYj/LNKWoIcig/Aw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -146,56 +153,33 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/12/26 03:17, John Hubbard wrote:
-> On 12/10/26 10:58 PM, Christoph Hellwig wrote:
->>> diff --git a/fs/xfs/xfs_file.c b/fs/xfs/xfs_file.c
-> ...
+On 12/11/26 21:10, Liam R. Howlett (Google) wrote:
+> On 26/12/10 05:58PM, David Hildenbrand (Arm) wrote:
+>> On 12/10/26 15:38, Liam R. Howlett (Google) wrote:
+>>>
+>>> It is, sometimes, but not with threads.  As ASCII tables are awesome, I
+>>> will now use one.
+>>>
+>>>                                pte dirty   folio dirty   folio dirty
+>>>                                                           + patch 5
+>>>     64K                              922           683           490
+>>>     1M                              2902          6493          4089
+>>>     16M                            38996        102127         62346
+>>>     64K, 3 other threads           10303          1377          1003
+>>>     1M,  3 other threads           12191         11341          7440
+>>>     16M, 3 other threads           65322        139170         87777
+>>>
+>>>
+>>>
+>>> The pte is cheaper for a large buffer in a single threaded task, but it
+>>> costs a TLB flush on the next MADV_FREE. 
 >>
->> The XFS overloading of -EAGAIN is a bad enough and we need to fix it,
->> but gup randomly returning -EGAIN and propagating it up looks like
->> a real problem.  A killed task should not cause -EAGAIN and this probably
->> create problems for tons of callers.
->>
->> Can we please revisit that design decision in the core gup code?
+>> You'd assume that if you unfree that you actually want to use it and write to it? :)
 > 
-> Thinking about this, I agree: it seems to me that using -EAGAIN, instead
-> of letting the -EINTR flow back organically and naturally, was in fact a
-> design mistake. Because it introduces an inconsistent, and I think wrong
-> return value for killed tasks.
-> 
-> In other words, something like this seems like the right thing to do:
-> 
-> diff --git a/mm/gup.c b/mm/gup.c
-> index 7d43ce717b24..4dab311c9607 100644
-> --- a/mm/gup.c
-> +++ b/mm/gup.c
-> @@ -1664,8 +1664,9 @@ static __always_inline long __get_user_pages_locked(struct mm_struct *mm,
->          * lock must be released when this returns.
->          */
->         if (!*locked) {
-> -               if (mmap_read_lock_killable(mm))
-> -                       return -EAGAIN;
-> +               ret = mmap_read_lock_killable(mm);
-> +               if (ret)
-> +                       return ret;
->                 must_unlock = true;
->                 *locked = 1;
->         }
-> @@ -1998,8 +1999,9 @@ static long __get_user_pages_locked(struct mm_struct *mm, unsigned long start,
->          * lock must be released when this returns.
->          */
->         if (!*locked) {
-> -               if (mmap_read_lock_killable(mm))
-> -                       return -EAGAIN;
-> +               ret = mmap_read_lock_killable(mm);
-> +               if (ret)
-> +                       return ret;
->                 must_unlock = true;
->                 *locked = 1;
->         }
+> I guess if you want to use it instead of make better numbers for ASCII
+> tables.. ;)
 
-We already return -EINTR on pending signals from GUP, so I'd assume this is
-fine. (but we better check the other callers ...)
+;)
 
 -- 
 Cheers,
