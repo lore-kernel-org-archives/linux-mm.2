@@ -1,112 +1,112 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1E83F606A31D
-	for <linux-mm@archiver.kernel.org>; Sat, 12 Dec 2026 00:21:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1F1B0606A31A
+	for <linux-mm@archiver.kernel.org>; Sat, 12 Dec 2026 00:51:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=POEhOZOz
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CAIxt+t7
 Received: by kanga.kvack.org (Postfix)
-	id 5870F6B05B1; Fri, 11 Dec 2026 19:21:01 -0500 (EST)
+	id 3D3AD6B00EF; Fri, 11 Dec 2026 19:51:46 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 538206B05B2; Fri, 11 Dec 2026 19:21:01 -0500 (EST)
+	id 3A9926B05B1; Fri, 11 Dec 2026 19:51:46 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 426BF6B05B5; Fri, 11 Dec 2026 19:21:01 -0500 (EST)
+	id 2BFB26B05B2; Fri, 11 Dec 2026 19:51:46 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 0A8776B05B1
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 19:21:00 -0500 (EST)
-Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 76514160A69
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 00:21:00 +0000 (UTC)
-X-FDA: 85533425880.18.11D457A
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf06.hostedemail.com (Postfix) with ESMTP id AFDED180009
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 00:20:58 +0000 (UTC)
-Authentication-Results: imf06.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=POEhOZOz;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf06.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id EFEDA6B00EF
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 19:51:45 -0500 (EST)
+Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id BAD0E40C0C
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 00:51:44 +0000 (UTC)
+X-FDA: 85533503328.11.1281138
+Received: from mta1.migadu.com (out-174.mta1.migadu.com [95.215.58.174])
+	by imf20.hostedemail.com (Postfix) with ESMTP id 84CD71C0002
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 00:51:42 +0000 (UTC)
+Authentication-Results: imf20.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=CAIxt+t7;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf20.hostedemail.com: domain of ridong.chen@linux.dev designates 95.215.58.174 as permitted sender) smtp.mailfrom=ridong.chen@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797034858;
-	b=UHew9geKLXLiLCaEEFu1z3cs2HjToRi1BbYOSRxlwZkJmT27ZEE58fEKs8De98AyxRTOhr
-	kN5U5+5XuOG/P1FfYCMIbtdooJYVZNRHqc/1AT9AMkrqzLMhIkEDs+gJJkvQCrb/CLtk5F
-	gTuTnUTLyviO1AwQgAgYhdFsCwlXrIs=
+	t=1797036703;
+	b=fgJzdP1RuACjC7s6nJxlUeKps7W/vGyczFXJvW621g6TBLpMdqBGcr9h0brOOlPTr9yN2V
+	0rxlEfP2OfvNJTPnYoh8M5vS7iyQf+Z2GHtkGiVUnc+/z7XVkykDUh5nl1ttHQUGOl2Axh
+	5PFRuF16O80l5iMYxWG3FjKvlZ94HJE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797034858;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797036703;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=+wJDiRSwqlL5GlqCnvn+yIud7jI+6jceTDpKVwdSUpY=;
-	b=nmq/D+pSdNELn3rzPRwypjL9oCylfNVA8o2xfNJ/Rp8zwVr1ZJoXmsA5dwifxcnIhYrXK/
-	Ew6FSWU5QyDV3civF5VkCh4dYsG84UAn/0ozno24wTgPp9eXgEz9bYzNd6j2uGh6bSyqCl
-	GdCq+GUef8/BAGHO1Jd0//DxQXXJhiM=
+	bh=dqcODDIapt7FmMR4G8PZ+NgyPZ1vqFqbeAaMEbIudS4=;
+	b=V9QDx71EuBmPVhdy4JMnxHftaTqG6ssnOqPXbh5ups8TCrBbtzvjMMIN86eeJj6L9gpS3J
+	YbR18n811FPn1sogAqLcx/B12z3LhsIXB06hkwc+3tqykq0NS3ltv7FHCW+8kYljMJ2Zor
+	3+L+XJ4kUya7YoRGlJVpEdN82dtXKgs=
 ARC-Authentication-Results: i=1;
-	imf06.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=POEhOZOz;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf06.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 58679618C4;
-	Sat, 12 Dec 2026 00:20:57 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E13C1F01562;
-	Sat, 12 Dec 2026 00:20:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797034857;
-	bh=+wJDiRSwqlL5GlqCnvn+yIud7jI+6jceTDpKVwdSUpY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=POEhOZOzBFUW5lq/rsdMl102tB5uksW3zw0UPiazL7BpS8d8+pWxCjJ8HN/mLyS2V
-	 FIES9K5GgMMDE3Asp8nawt2sGqtB8YRMEMGtVpBfZudPQYax1mdwAcrU3hLdaltytZ
-	 rnVoCqXEsCgtHjOROMLeNKG3gEfKSDYno5dTX08lVf41bn3ygnMt4FeZt5rkKRJLQ4
-	 4zBHhxk9Z6ShIEJmHr199VxnZTElOLtzgubCpO3qW/d6yLC2vWlFHwvN2e1vztj0o/
-	 MaGBDZ6leHkzlwGVv1vWqgbduGA3YYv/ek2vgE7fm2vDg/Sg1oPmnDPzS3pA65IjfR
-	 1/n7dp70i6YYA==
-Message-ID: <sashiko-outbox-264782@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/2] mm/kasan/kunit: add page_alloc_skip_kasan test
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jeff Xu" <jeffxu@chromium.org>, "Andrew Morton" <akpm@linux-foundation.org>, "David
- Hildenbrand" <david@kernel.org>, "Vlastimil Babka" <vbabka@kernel.org>, "Johannes
- Weiner" <hannes@cmpxchg.org>, "Andrey Ryabinin" <ryabinin.a.a@gmail.com>
-Cc: "Lorenzo Stoakes" <ljs@kernel.org>, "Liam R . Howlett" <liam@infradead.org>, "Mike
- Rapoport" <rppt@kernel.org>, "Suren Baghdasaryan" <surenb@google.com>, "Michal
- Hocko" <mhocko@suse.com>, "Brendan Jackman" <brendan.jackman@linux.dev>, "Zi
- Yan" <ziy@nvidia.com>, "Alexander Potapenko" <glider@google.com>, "Andrey
- Konovalov" <andreyknvl@gmail.com>, "Dmitry Vyukov" <dvyukov@google.com>, "Vincenzo
- Frascino" <vincenzo.frascino@arm.com>, "Marco Elver" <elver@google.com>, "Boris
- Brezillon" <boris.brezillon@collabora.com>, "Catalin Marinas" <catalin.marinas@arm.com>, "Chia-I
- Wu" <olvaffe@gmail.com>, "Dev Jain" <dev.jain@arm.com>, "Ian Rickards" <ian.rickards@arm.com>, "Jann
- Horn" <jannh@google.com>, "Jeff Vander Stoep" <jeffv@google.com>, "Jeff Xu" <jeffxu@google.com>, "Kees
- Cook" <kees@kernel.org>, "Mark Rutland" <mark.rutland@arm.com>, "Peter
- Collingbourne" <peter@pcc.me.uk>, =?utf-8?b?UGllcnJlLUNsw6ltZW50IFRvc2k=?= <ptosi@google.com>, "Ryan
- Roberts" <ryan.roberts@arm.com>, "Tomasz Figa" <tfiga@chromium.org>, "Will
- Deacon" <will@kernel.org>, "Alexander Viro" <viro@zeniv.linux.org.uk>, "Christian
- Brauner" <brauner@kernel.org>, "Jan Kara" <jack@suse.cz>, "Miklos Szeredi" <miklos@szeredi.hu>, "Baoquan
- He" <baoquan.he@linux.dev>, "Pasha Tatashin" <pasha.tatashin@soleen.com>, "Pratyush
- Yadav" <pratyush@kernel.org>, "Allison Henderson" <achender@kernel.org>, "David
- S . Miller" <davem@davemloft.net>, "Eric Dumazet" <edumazet@kernel.org>, "Jakub
- Kicinski" <kuba@kernel.org>, "Paolo Abeni" <pabeni@redhat.com>, "Simon
- Horman" <horms@kernel.org>, linux-mm@kvack.org, kasan-dev@googlegroups.com, kexec@lists.infradead.org, linux-rdma@vger.kernel.org, rds-devel@oss.oracle.com
-In-Reply-To: <20261211002027.1385448-3-jeffxu@chromium.org>
-References: <20261211002027.1385448-1-jeffxu@chromium.org>
- <20261211002027.1385448-3-jeffxu@chromium.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	imf20.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=CAIxt+t7;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf20.hostedemail.com: domain of ridong.chen@linux.dev designates 95.215.58.174 as permitted sender) smtp.mailfrom=ridong.chen@linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=Vw5DOTr4+bhZRYj9n0NAisc2NOYnJcyHptxj/C4NXMk=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797036700; v=1; x=1797641500;
+ b=CAIxt+t7rF/7g+iR+9b4kc4fHPtRGyBE2x4Yk558T6wnpN/7qPS4oSUlSRg1N0sx5qFhygwi
+ CB/p3mGTumGDOFt/RsX+b0XmLhwlSpA5nGolYSDXIeYNN66pnjNp248yxV6v7x7RU/iXq8EId4m
+ p50/LrEvwQyJSFf1o3m7DAaM=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id f2b74b14ff86f66c;
+	Sat, 12 Dec 2026 00:51:40 +0000
+X-Mizu-Trace-ID: f2b74b14ff86f66c
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <d9015072-7975-4ea7-bfd3-43e7213b1842@linux.dev>
+Date: Sat, 12 Dec 2026 08:51:29 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 00:20:53 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] mm: multi-gen LRU: migrate every mm owner on memcg
+ attach
+To: Aveline Noir <jm5905938@gmail.com>,
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>,
+ Roman Gushchin <roman.gushchin@linux.dev>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Muchun Song <muchun.song@linux.dev>,
+ Yu Zhao <yuzhao@google.com>, Kairui Song <kasong@tencent.com>,
+ Qi Zheng <qi.zheng@linux.dev>, Barry Song <baohua@kernel.org>,
+ Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>,
+ Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Brian Geffon <bgeffon@google.com>,
+ "Jan Alexander Steffens (heftig)" <heftig@archlinux.org>,
+ Oleksandr Natalenko <oleksandr@natalenko.name>,
+ Steven Barrett <steven@liquorix.net>, Suleiman Souhlal
+ <suleiman@google.com>, cgroups@vger.kernel.org, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org, Xueyuan Chen <xueyuan.chen21@gmail.com>,
+ Tejun Heo <tj@kernel.org>, =?UTF-8?Q?Michal_Koutn=C3=BD?=
+ <mkoutny@suse.com>, Miguel Ojeda <ojeda@kernel.org>,
+ Nathan Chancellor <nathan@kernel.org>,
+ Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling
+ <morbo@google.com>, Justin Stitt <justinstitt@google.com>,
+ llvm@lists.linux.dev, Ridong Chen <chenridong@xiaomi.com>, david@kernel.org,
+ rppt@kernel.org, vbabka@kernel.org
+References: <20261212-mglru-memcg-attach-fix-20261112-v2-1-7e96cdd85f8a@gmail.com>
+From: Ridong Chen <ridong.chen@linux.dev>
+In-Reply-To: <20261212-mglru-memcg-attach-fix-20261112-v2-1-7e96cdd85f8a@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Rspamd-Queue-Id: AFDED180009
-X-Stat-Signature: 5pcsen9z46thfamn191uhtsx88fuipnk
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
-X-HE-Tag: 1797034858-454381
-X-HE-Meta: U2FsdGVkX18tGHWlR1nnKlHsr6WsIa4GXtDemVfXw+nxMCBdQhD7yvTT6uawyAIRDBXXxihOWtx4AAXKOj9i/ImsKtRB7OYPVggct+ms/s4jioXx0euYmYX2yh8P7dIyuvo5SkHqghNIPRjTkdqUq3ZQ9Ixg6GKXIGle5TvoeSqKnnMC3Nfl4iGLQxJn68RQu/FPFmACScii0ckdEZ2TO8Z0u7xVkDfYRrJAR52GklmZicVnhtgrMv/Qi2NhR3NDq6zkm6CJXXhXHlTQ/XYKeyTvW29/gUbMzySBFvZP0XJuL96t4HwRzFmIw5aHBxC26No2tlqo59yU6muO6hyhIFrVKwXiY6FUvt4USur2CYzG712t/xZ62V3DhedmDyRrO/SC3In7fWSMAzoqECsSljZk7otki4qWslBPx6d+VDkd3CQBqY8jJr6HWN9unT1jdqgxONx1eDVTGqbAdTdUrnnL/Ii9lV8NgFOdG87emk4ETFvlVFrVJd40RYnzL2l5IPWpvmMtrKVgd7NFzunw/t2wXX+2PXG614DVrw5R8LHjvFW5zXpdmz1AEHQik9X8JSk7ADdZrhQXzGuvPnGm7rVhNmFA05L+/P5ODm8ovDyghEYH/UvWiQZ+TnVTebyw7DVhdfz8bz/29i0BYNzQbRWV1F0YLaW/I5lPjilwG1MzlHVzquKxwxczydoC3vvAaYJpDhrqQZusYy1utpYfcg8at1k+oGHAVjFYECUiqPx1eeEpKquqt/rh6Y5LG2L7unQ472TC0dxbJlUla/IiBYIIG8pj9zbZx2AZJd2CRnrM23hUgwSAvSV0zIOlume7y+KI6ABpoOmjFYfjjI4CTpdkMoFmsDTCJwhiNJQXf5t+Sybn3IVQi6F7lmIFiF7FcGPqFMdeInOVq8iZj2ECzJOleIWkazt5vn9BjyT9/DvjrakhfZ/qSoarE5QUmIl+GJ6mBBDMh9Hk4Lk+sGu
- Xe9FAAg7
- D8QzwrYLyCNtJHqVfZY5WeN6HEC45L+vrMy8mTqoBLsCs2q7v4gRPLL7HLyf9oNaXXncBogx2oHHiOKkHOtvmOvQOyFh5nEmq0d+I2CyRUq1qfSqn35ZdE5wuOouW4G7tIDZTefVG5iWcC8ypJynOw0f1ejujOJScLXClP3WEPI+uCDIMCAdiOjbWG6mryy+D+36Rew4WRSac/5ZS8wScYgyeQl7Bxe6NQCxYtSUarWKpo7F0YuftEXcDE3Mi4DRXfttfh/WORqJ3HdkZ+S4ggJrVYvz9U3Yo8kHcVv1z0+vnwF/i7HqUPdp6wI35Ch0BAxXUAJFDgx6lOHBvhQM34Ikb094+pcchP6vH0OEbe7YDdPXbBDeq004cRewikDRszPWtXkztHJMbwsNwp/HepMcoWXr0mgsuulvKBNshIwDaqwOHxtA6e7GjNEzeEljUBd9cdFuRAG3T96FqS+unf5JSmeiO31ZhCPmc0INHKX3XCoARlN9/WGWr5f3ZpNGoN9XYyMtjqT6mMlsvMBlDu+mGE7SqUu9mUJK5dJq9XrSt0djin01cRMqSgQtabHnuwrCdFpOFvaJ7IcmbYUsrbUoTTG8W49OMKKKl5msG/lyw0J35PdXGY+cWhOONA3ganyd+d0Z713oyhcYtKF7wWRK/LUQcLTmhbSgrcs9N9w5KmFshKhzXccTlFpxkmXN5fSxmT2q3dvoKQG7ZRKCVix3pBc8O5/txi3tdRUVn9CSJMjMMuFjwPLpTFX1WT3MAUAMJuzEfyRnvVvN1AlwRQwHSXJMk3D52aj8z0vgnlKe90G9V7ORp6RjPATZ63J63VuLjkCo5UjHnQz3efnIQFX5REdOUiKMWQym6wMqqV/Lir3OBoaRzKxxauBnVYejut0/cf2laoWdFX8M=
+X-Rspamd-Queue-Id: 84CD71C0002
+X-Stat-Signature: ep57xhmeioc5yzyabtxmgz5qpt7m63r8
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
+X-HE-Tag: 1797036702-446380
+X-HE-Meta: U2FsdGVkX18BXILWthGQEd4M1AwBITdHxUknm1goZi1cAmPJIk9H667piUGnbyEYbDTFjG+8zg/wv15zvwSHTPWhb4KJ1FiFyg1NWDPqJ5NE2BBGSawAw97ZeXvDsqi/b3RFbixp9WmspMhtK66Dwq7dI71zeIb8LX5hbQb6esZqscAZmmnIBAU9iE/Pk4rEe2/dMpTz3Zm4NnVcRWq0Buz4F3vPytLLH08T6L5DEUsotZ3ailWOhmvP6LTc7gnrQbWy8llxOoeqjide2ZAmmSchjeyEQORkQKKKkFDiVBcE2QKzU6yTi8Ko497jChy1JY1FLb0OejW9whmqykVY/suSGAnnl+BcgHLQgBr5uQ4welhHjqUcqdxkD/SA4TcK5n3iFOUWqPSTIxI2L8LRYm25HR2HDYQmAITVhsNrhS3cTDwStlTsoPKpIwQse6cUyCVVW4+A7dSCXKaEN483DqSlDBfoClNRTRuE0HiCeV6UN809oPq+tp5GOHNILqc3oCVjWmz+rR9YJAiZC2j+6+Mcdmh8Wtb60AiDmvfrM66d257P4tCuk811PcCEutokBxrLjml5u3kA09biYpLFWVRROaQQGpSHl27tIJeuEzblHGbYaf0urQpVfA4VpAwa9t3OpdluX6Nb8Ppyjc9F5NIK8SSZBTv7SBtSCfwQvcIS321TYgn8r4186SKy5uNk0Rvwo2lYQTB8RIAZmrRYp+JzEu2ib2w91Ieei1LIgGtqj6ml7BzGpCHvM8z1OOogNFaIPV3ZibEOuifZBs8LX8EQO5nY4oFqAIzqingjCk2DIdDxy6DHjvLu/PZZ3iv094HYWSUC7s/EttJQi491nlC3k7778u/n//vlhgPDLQx6wenwlefTtxLMnpuq+Kw4pEZAOm/BVZs+k8nZyevdUCwXyBxPu6Nz6wRHqsPi1AWZlFkb5diFNebJkCuj/X1A1HU8XKXOooti1N4ZZSQ
+ q54k5oLR
+ IZOLmQ3Tr33sm8MSblcK/wTU84Gbu8NQ5NpREx3j+5b90fX5IbDq50fy1teSMqwzmyLOGRxLhLRDrOqIrMR8wdfbyj3feJPnIwgCSNzH17mGySdhvRQT4lr1HAmEm0dqMePGDXMQ9D8UYXJol80VidyitL/le/m2EN25GUmQdoyRv9z1Ns8cIsOU65xfccndkj9LPKO+QyZuIPtvVguEpztVLJE5T8/hm2iECbg21DhWC2TSJYzGXmkzUq2+Bjiuv9lFQM5zJ8jJHXd25yH4ddCJzO4IlYKXcsxap/gdktOn1udsT2d5npRlHxsENozLwnXP/dAaHlblc4bGafVsn8GDqISW1Ygc5gQzAr6OT1buUy/4A1OIwV2u639pJpxdfYl8i7vFAPKmHqx8OhTSbf3JHqETmdHN5OYqfDXXpSwaGH70l6VwBnhjndwH6m3Ay7WjI3KpWJa576OGCuEMwznmL4OmjTkbkfTaTIQCaVUl9+35r9dnaWAkUcZ1kOSvR+xY3NKXgwsPvIYWJb0DMEDwA6l20huVaGSDSM1VwuAE5pa6AS3gEXOcVvXvW/iMfrSzkPtJyRSqnwoHQOuv7ahQ2scGDHu4bSohTqic6i57k6KI=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -115,83 +115,150 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] mm/kasan: page_alloc_skip_kasan_helper() does not prime
-  non-kernel page tags
---
 
-commit 3bbb94d3e38a5c8e6c9c44161e4d735495f683b1
-Author: Jeff Xu <jeffxu@chromium.org>
 
-mm/kasan/kunit: add page_alloc_skip_kasan test
-
-This commit adds a KUnit test under CONFIG_KASAN_HW_TAGS to verify that
-multi-page allocations with __GFP_SKIP_KASAN reset page_kasan_tag() and
-page_address() tags to KASAN_TAG_KERNEL across all sub-pages.
-
-> diff --git a/mm/kasan/kasan_test_c.c b/mm/kasan/kasan_test_c.c
-> index f34163e19bd68..7a19e8b825876 100644
-> --- a/mm/kasan/kasan_test_c.c
-> +++ b/mm/kasan/kasan_test_c.c
-> @@ -380,6 +380,44 @@ static void page_alloc_uaf(struct kunit *test)
->  	KUNIT_EXPECT_KASAN_FAIL_READ(test, ((volatile char *)ptr)[0]);
->  }
-> =20
-> +static void page_alloc_skip_kasan_helper(struct kunit *test, gfp_t gfp)
-> +{
-> +	/*
-> +	 * Allocate multiple pages (order > 0) so we verify tag resets on
-> +	 * sub-pages as well as the head page.
-> +	 */
-> +	const unsigned int order =3D 2;
-> +	struct page *pages;
-> +	int i;
-> +
-> +	pages =3D alloc_pages(gfp, order);
-> +	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, pages);
-> +
-> +	for (i =3D 0; i < (1 << order); i++) {
-> +		/*
-> +		 * __GFP_SKIP_KASAN allocations must carry the match-all tag
-> +		 * in page->flags, and so in page_address(), not a random tag.
-> +		 */
-> +		KUNIT_EXPECT_EQ(test, page_kasan_tag(pages + i), (u8)KASAN_TAG_KERNEL);
-> +		KUNIT_EXPECT_EQ(test, (u8)get_tag(page_address(pages + i)), (u8)KASAN_=
-TAG_KERNEL);
+On 12/11/2026 9:49 PM, Aveline Noir wrote:
+> When a task moves to another memcg, MGLRU should move the mm it owns to
+> the new memcg's mm list.  mem_cgroup_lru_gen_attach() only checks the
+> first thread-group leader in the taskset, though.  A taskset can have
+> several processes, e.g., when +memory is enabled on a parent, or no
+> leader at all if the leader has exited.  An mm missed this way stays on
+> the old list, so the new memcg's aging doesn't walk it, and it keeps the
+> old memcg alive after its memory controller is disabled.
+> 
+> Walk the whole taskset and migrate each mm on finding its owner.  As
+> Xueyuan suggested, cache the thread group of the last owner found so
+> that later tasks in that group can skip task_lock().  Compile the walk
+> only when MGLRU supports page table walks, since lru_gen_migrate_mm()
+> is empty otherwise.
+> 
+> Remove cgroup_taskset_for_each_leader(), which now has no callers.
+> 
+> In an x86_64 QEMU/KVM microbenchmark, moving a 256-thread process via
+> cgroup.procs took 27.36 us, up from 25.41 us on the unpatched kernel
+> (7.7%).  For a single thread the increase was about 52 ns (2.8%).
+> 
+> Fixes: bd74fdaea146 ("mm: multi-gen LRU: support page table walks")
+> Suggested-by: Xueyuan Chen <xueyuan.chen21@gmail.com>
+> Suggested-by: Ridong Chen <ridong.chen@linux.dev>
+> Signed-off-by: Aveline Noir <jm5905938@gmail.com>
+> ---
+> Tests passed on x86_64 QEMU/KVM.
+> 
+> Changes in v2:
+> - Cache the thread group after finding the mm owner, as suggested by
+>    Xueyuan Chen. This reduced the 256-thread cgroup.procs write latency
+>    from 32.44 us in v1 to 27.36 us in the same run (15.7%).
+> - Drop the unused cgroup_taskset_for_each_leader() macro and its
+>    .clang-format entry, as suggested by Ridong Chen.
+> 
+> v1:
+> https://lore.kernel.org/linux-mm/20261112-mglru-memcg-attach-fix-20261112-v1-1-4c3c707ba922@gmail.com/
+> ---
+>   .clang-format          |  1 -
+>   include/linux/cgroup.h | 17 -----------------
+>   mm/memcontrol.c        | 25 +++++++++++++------------
+>   3 files changed, 13 insertions(+), 30 deletions(-)
+> 
+> diff --git a/.clang-format b/.clang-format
+> index 395292ab2ac6..f468d47affe5 100644
+> --- a/.clang-format
+> +++ b/.clang-format
+> @@ -123,7 +123,6 @@ ForEachMacros:
+>     - 'btree_for_each_safel'
+>     - 'card_for_each_dev'
+>     - 'cgroup_taskset_for_each'
+> -  - 'cgroup_taskset_for_each_leader'
+>     - 'cpu_aggr_map__for_each_idx'
+>     - 'cpufreq_for_each_efficient_entry_idx'
+>     - 'cpufreq_for_each_entry'
+> diff --git a/include/linux/cgroup.h b/include/linux/cgroup.h
+> index 2afb4cb2bb4f..a847ccf49422 100644
+> --- a/include/linux/cgroup.h
+> +++ b/include/linux/cgroup.h
+> @@ -364,23 +364,6 @@ void css_task_iter_end(struct css_task_iter *it);
+>   	     (task);							\
+>   	     (task) = cgroup_taskset_next((tset), &(dst_css)))
+>   
+> -/**
+> - * cgroup_taskset_for_each_leader - iterate group leaders in a cgroup_taskset
+> - * @leader: the loop cursor
+> - * @dst_css: the destination css
+> - * @tset: taskset to iterate
+> - *
+> - * Iterate threadgroup leaders of @tset.  For single-task migrations, @tset
+> - * may not contain any.
+> - */
+> -#define cgroup_taskset_for_each_leader(leader, dst_css, tset)		\
+> -	for ((leader) = cgroup_taskset_first((tset), &(dst_css));	\
+> -	     (leader);							\
+> -	     (leader) = cgroup_taskset_next((tset), &(dst_css)))	\
+> -		if ((leader) != (leader)->group_leader)			\
+> -			;						\
+> -		else
+> -
+>   /*
+>    * Inline functions.
+>    */
+> diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+> index 84f4a8fd4d16..6879dffa783a 100644
+> --- a/mm/memcontrol.c
+> +++ b/mm/memcontrol.c
+> @@ -4762,27 +4762,28 @@ static void mem_cgroup_exit(struct task_struct *task)
+>   	task->objcg = NULL;
+>   }
+>   
+> -#ifdef CONFIG_LRU_GEN
+> +#ifdef CONFIG_LRU_GEN_WALKS_MMU
+>   static void mem_cgroup_lru_gen_attach(struct cgroup_taskset *tset)
+>   {
+>   	struct task_struct *task;
+>   	struct cgroup_subsys_state *css;
+> +	struct signal_struct *last_signal = NULL;
+>   
+> -	/* find the first leader if there is any */
+> -	cgroup_taskset_for_each_leader(task, css, tset)
+> -		break;
+> -
+> -	if (!task)
+> -		return;
+> +	cgroup_taskset_for_each(task, css, tset) {
+> +		if (task->signal == last_signal)
+> +			continue;
+>   
+> -	task_lock(task);
+> -	if (task->mm && READ_ONCE(task->mm->owner) == task)
+> -		lru_gen_migrate_mm(task->mm);
+> -	task_unlock(task);
+> +		task_lock(task);
+> +		if (task->mm && READ_ONCE(task->mm->owner) == task) {
+> +			lru_gen_migrate_mm(task->mm);
+> +			last_signal = task->signal;
+> +		}
+> +		task_unlock(task);
 > +	}
-> +
-> +	__free_pages(pages, order);
-> +}
-> +
-> +static void page_alloc_skip_kasan(struct kunit *test)
-> +{
-> +	/*
-> +	 * On non-MTE hardware or with kasan=3Doff, kasan_suite_init() aborts
-> +	 * the suite before any test runs because kasan_enabled() is false.
-> +	 */
-> +	KASAN_TEST_NEEDS_CONFIG_ON(test, CONFIG_KASAN_HW_TAGS);
-> +
-> +	page_alloc_skip_kasan_helper(test, GFP_KERNEL | __GFP_SKIP_KASAN);
-> +	page_alloc_skip_kasan_helper(test, GFP_HIGHUSER);
-> +	page_alloc_skip_kasan_helper(test, GFP_HIGHUSER_MOVABLE);
-> +}
+>   }
+>   #else
+>   static void mem_cgroup_lru_gen_attach(struct cgroup_taskset *tset) {}
+> -#endif /* CONFIG_LRU_GEN */
+> +#endif /* CONFIG_LRU_GEN_WALKS_MMU */
+>   
+>   static void mem_cgroup_kmem_attach(struct cgroup_taskset *tset)
+>   {
+> 
+> ---
+> base-commit: 067c5c24cef23d913b67eaaf71ae67e7169a6620
+> change-id: 20261112-mglru-memcg-attach-fix-20261112-7dc49d84708c
+> 
+> Best regards,
+> --
+> Aveline Noir <jm5905938@gmail.com>
 
-[Severity: Low]
-Does page_alloc_skip_kasan_helper() reliably test tag resets on sub-pages
-when the allocated pages have not been primed with a non-kernel tag first?
+Reviewed-by: Ridong Chen <ridong.chen@linux.dev>
+Thanks.
 
-Newly initialized pages already report KASAN_TAG_KERNEL from
-page_kasan_tag().  In addition, the first helper call frees an already-0xff
-order-2 block onto the per-CPU list, which the GFP_HIGHUSER call tends to
-reuse immediately.
+-- 
+Best regards
+Ridong
 
-If post_alloc_hook() stopped resetting tags on sub-pages, this test could
-still pass on fresh or already-reset pages.  Allocating and freeing an
-order-2 block without __GFP_SKIP_KASAN for the matching migratetype first
-would ensure the pages carry a non-kernel tag before the reset is tested.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211002027.1385=
-448-1-jeffxu@chromium.org?part=3D2
 
