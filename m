@@ -1,151 +1,111 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1811B606A334
-	for <linux-mm@archiver.kernel.org>; Sat, 12 Dec 2026 10:48:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4D4BD606A31A
+	for <linux-mm@archiver.kernel.org>; Sat, 12 Dec 2026 10:49:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DP+J3bEn
+	dkim=pass (1024-bit key, unprotected) header.d=8alias.com header.i=@8alias.com header.a=rsa-sha256 header.s=dkim header.b=uSBHYpQA
 Received: by kanga.kvack.org (Postfix)
-	id 1ECF16B05B2; Sat, 12 Dec 2026 05:48:39 -0500 (EST)
+	id 3002D6B05B4; Sat, 12 Dec 2026 05:49:21 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 1A4786B05B3; Sat, 12 Dec 2026 05:48:39 -0500 (EST)
+	id 2B1A36B05B5; Sat, 12 Dec 2026 05:49:21 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 064456B05B4; Sat, 12 Dec 2026 05:48:38 -0500 (EST)
+	id 1A1796B05B6; Sat, 12 Dec 2026 05:49:21 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id CBCFB6B05B2
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 05:48:38 -0500 (EST)
-Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 9D7D440C49
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 10:48:37 +0000 (UTC)
-X-FDA: 85535007474.24.546CCA7
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf12.hostedemail.com (Postfix) with ESMTP id 0902440009
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 10:48:35 +0000 (UTC)
-Authentication-Results: imf12.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=DP+J3bEn;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf12.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797072516;
-	b=51k7gJy/K1cw9rvo2ioRu7+SVrz+WhpbjwtDyYyO7uyCIjwtPpabG12A43fwmvqtCLI87z
-	RYKVLD69Ymzyi3KssikJIhfBMTpw+qFLjAQLlRwhRfTuWwTrUgL4wiDbqsRjNX42xRN1Ta
-	eO3QndgqQIJHICJtFjhfLXvjiwjvDYo=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797072516;
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id E811B6B05B4
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 05:49:20 -0500 (EST)
+Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 59275C0C08
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 10:49:18 +0000 (UTC)
+X-FDA: 85535009196.22.FC0FB8B
+Received: from mail-200170.simplelogin.co (mail-200170.simplelogin.co [176.119.200.170])
+	by imf10.hostedemail.com (Postfix) with ESMTP id 5BD8DC0010
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 10:49:16 +0000 (UTC)
+Authentication-Results: imf10.hostedemail.com;
+	dkim=pass header.d=8alias.com header.s=dkim header.b=uSBHYpQA;
+	spf=pass (imf10.hostedemail.com: domain of sl.lmysyibrha2tkmrwg4ztombmeazdmmbrgi4dsxi.vftv3fzxul24s@8alias.com designates 176.119.200.170 as permitted sender) smtp.mailfrom=sl.lmysyibrha2tkmrwg4ztombmeazdmmbrgi4dsxi.vftv3fzxul24s@8alias.com;
+	dmarc=pass (policy=quarantine) header.from=8alias.com;
+	arc=pass ("simplelogin.co:s=arc-20230626:i=1")
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1797072556;
+	b=HsX6rkmeTgp0isQIPStPCAc2C7hN4rDAXG/eqiT9YnNz7wzWE66A73GKEkJ9Zv/XpLyVCs
+	EpbIEGPqCWMbzYvskBel9dIkJioUT7MZtSM8Tqs7V7r4k3f1ED1ijk3VVVMSGsh0vpl80y
+	B2VjtwMphJ9U/Pe/7mt1CyVQOGRMDew=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1797072556;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=lnNYDxDuKYA8RWOTtolZp4n/9/SRFKXwQgHV4ZjZZ54=;
-	b=QTqMV+/sm5sXw2hKkHbG+7/VKQDFrOuvdsU5d6PfYMNASXxmGr7Q7JG4CZSt6KzvD3eQGX
-	kJ4xjjdQkE4P+QdaQMLtwshj+sVqryhKYbq2NyjXT4uzbCJOwyzeedmIpp0RzNlqx5CTTa
-	TpXsGsoeo/0oi5Asi6+4Nn6DlJGFni0=
-ARC-Authentication-Results: i=1;
-	imf12.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=DP+J3bEn;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf12.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with UTF8SMTP id 7481461CC9;
-	Sat, 12 Dec 2026 10:48:35 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 3F17D1F01562;
-	Sat, 12 Dec 2026 10:48:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797072515;
-	bh=lnNYDxDuKYA8RWOTtolZp4n/9/SRFKXwQgHV4ZjZZ54=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=DP+J3bEnigCwja/vi0LJJuapbJcv/9bzno2cDtMGFMkNwJsEEFqCwfyxgWY0q5HDZ
-	 yxLcAY/8+FW5W1saVYkfviZkH6Akohfyvj8pxq+gWXXgFler0mRfWHu/yvFt8kBv9Y
-	 UTV0RYn3q0rn47PpRu+izhYqYwzOHFefvQQsvesCCcYpN4VRSLUu3oUXG+Hx+lfopm
-	 INVKzazlu2TUufrCqIfkQAJeG4UKl1iEB1OJpImRhL1XSq31ifLNiioC+lqjm2QDJ+
-	 iKZ62UrLCFY9KBxbl4/FE1S9uQR+Y0WMEUn0NPOB4mR+SehQJbxUIW39JBMQMa6MXp
-	 nwkTq993NXrUw==
-Date: Sat, 12 Dec 2026 12:45:28 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Hildenbrand <david@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v12 28/30] selftests/runfd: A model-based kselftest
-Message-ID: <ax0lyGNDYdKzEm7R@kernel.org>
-References: <20261208144501.1176622-1-jarkko@kernel.org>
- <20261208144501.1176622-29-jarkko@kernel.org>
+	bh=4fiCjUqnYYkSAZMhfA6DH8R3Ld5SflQUcBLCp0Azf/Q=;
+	b=pZF3Un2oMidLfNpdveeS1sPLsBj+dbY6Qe03KuQ8SHx1fpqIRxu3YSY4XqnW+FNCaAOuQf
+	SGVEIlt6CGMsXdcPh2ISI2mOZbUrmkai5GidtrlrlppfciUT6chwVdYcgJ0AdSE21THTDA
+	eKqGVIJ9uZTbA96bepRH+u1s2n0jRo8=
+ARC-Authentication-Results: i=2;
+	imf10.hostedemail.com;
+	dkim=pass header.d=8alias.com header.s=dkim header.b=uSBHYpQA;
+	spf=pass (imf10.hostedemail.com: domain of sl.lmysyibrha2tkmrwg4ztombmeazdmmbrgi4dsxi.vftv3fzxul24s@8alias.com designates 176.119.200.170 as permitted sender) smtp.mailfrom=sl.lmysyibrha2tkmrwg4ztombmeazdmmbrgi4dsxi.vftv3fzxul24s@8alias.com;
+	dmarc=pass (policy=quarantine) header.from=8alias.com;
+	arc=pass ("simplelogin.co:s=arc-20230626:i=1")
+ARC-Seal: i=1; a=rsa-sha256; d=simplelogin.co; s=arc-20230626; t=1797072554;
+	cv=none; b=UL53UQilBHatPoCq9M850wem7MdtuQeySRPZZNoa2UtiSz9QXOOUeUW9d+UfSUx+L9lgMbHIsXbWwl591rLIY7b5QQItuuI1c7e4mH0XKzEobaExtOHTuFPw4ZSaULNVQwc8ObZoDLTihgvewBNz8hderV7tX8uF0Uk0GtonP+wo4gqXplEzNBxTyBTAAhErcgv3P95pl+nU1PLWo2OfSW3CXdeuKrP127h2l6974l591bVy3FTbRQBcFy+LAXREGwjTt60F2Q380n9BRremfPC1526/EO+yOfyv8AESdurgqHM/0ujHPFSnPb9VmrWewhvv6W5xmrT1pUkFQ0pHGw==
+ARC-Message-Signature: i=1; a=rsa-sha256; d=simplelogin.co; s=arc-20230626;
+	t=1797072554; c=relaxed/simple;
+	bh=4fiCjUqnYYkSAZMhfA6DH8R3Ld5SflQUcBLCp0Azf/Q=;
+	h=Date:Subject:In-Reply-To:From:To:Cc:References; b=JG0g/crHkQCwy3NtTV05wwLkrdIjwibpGpDEo/NUxFMEXSItTX6cDPyBd38LTZAm92k0c0BthLgJRTUwXUWk+TyMtgIPj9T22E3s/b/qh456PxCOE65/cMNvUVx8+viHpTmHHIDSlCXb4f/v/Zc+HfKs2UnmWWWOnuWdK+hPruCSe/lW8J+d/JHKYjKjaHAXnOVabea5pToBoA6pxKMYh1+y8uEZ47okZ8QTeWDCK7SguVdfbZuEI6XcU6vnI+BqfReFqqbFNci0+pv+SHbohTy8g3bLeSRgoX1x+fU1bsFTu6tenM6KiTOL4lLRE1XiKiicldY7jgaAcKHhIA+qVA==
+ARC-Authentication-Results: i=1; mail.protonmail.ch
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=8alias.com; s=dkim;
+	t=1797072553;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=4fiCjUqnYYkSAZMhfA6DH8R3Ld5SflQUcBLCp0Azf/Q=;
+	b=uSBHYpQAU4ZxcX2xLMgUaZV2qq1Vr50N2k5bhw0VRdRIkDjc11QHfRBTBybqqm81j9H5VS
+	6/ZE+hW15fBaQzOPYJ16ul+dtgy01UoQPZIqO1PtLBrb4DMYWOBtzfemyRVOAruYYETgYT
+	rS3Iypr4p1dIP77gSNqMWwsBXuN0iHY=
+Date: Sat, 12 Dec 2026 10:49:03 +0000
+Subject: Re: [PATCH RESEND 6.12.y 0/2] Fix ioremap of addresses above 4 GiB on
+ x86-32 PAE
+In-Reply-To: <179702693895.7.17627505963965946384.1854226271@8alias.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208144501.1176622-29-jarkko@kernel.org>
-X-Stat-Signature: urx6d4kbzqrh5xw3uqxq16ryho885zno
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_PASS,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+From: =?utf-8?q?Radek_Marci=C5=88a?= <github.unusual340@8alias.com>
+To: Dave Hansen <dave.hansen@intel.com>,Sasha Levin
+ <sashal@kernel.org>,stable@vger.kernel.org
+Cc: Thomas Gleixner <tglx@kernel.org>,Ingo Molnar <mingo@redhat.com>,Borislav
+ Petkov <bp@alien8.de>,Dave Hansen
+ <dave.hansen@linux.intel.com>,x86@kernel.org,Andrew Morton
+ <akpm@linux-foundation.org>,"David Hildenbrand (Red Hat)"
+ <david@kernel.org>,linux-mm@kvack.org,Arnd Bergmann <arnd@arndb.de>,Michael
+ Kelley <mhkelley58@gmail.com>,linux-kernel@vger.kernel.org
+Message-ID: <179707255288.7.15968784572853284861.1855267367@8alias.com>
+References: <179693390501.7.3488757405834672446.1850839084@8alias.com>
+ <2026-12-11-1-daily-reply-0022@kernel.org>
+ <b264c510-1bdb-4b1c-a5e3-43b6b30a4d19@intel.com>
+ <179701735704.6.3040549551865701971.1853860078@8alias.com>
+ <a32fffb6-795b-40b2-a819-0da4f70281df@intel.com>
+ <179701966063.7.4608772741601792994.1853951449@8alias.com>
+ <6b20fa0d-997d-44c9-925c-dfcc1e1e0188@intel.com>
+ <179702693895.7.17627505963965946384.1854226271@8alias.com>
+X-SimpleLogin-Type: Reply
+X-SimpleLogin-EmailLog-ID: 1855267370
+X-SimpleLogin-Want-Signing: yes
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 5BD8DC0010
 X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 0902440009
-X-HE-Tag: 1797072515-142852
-X-HE-Meta: U2FsdGVkX1/NUi7kI8Eog8dzwYcM+b9ZNJGJDFvvA6SxV6GtNLK9yAeIx2pmB2XzrLAlxdMtH1HlXQAcyxVSRfILUngOc/3liGrHzp+lawd+eFg4Ms/5VKHIWBpxCl/QRF+RbDRkf+M6ApWwsWGuYc+FhevO827xIko9M0PoO6zsVtCLyY2/GTt0N82DY41Gp9n0urFXycUpcKjAFglMW2YdpX1udvvI11W1vOoUannpetAgmjC8cXajgv6JaXLoaJq1zjUFiQGmrQGRENyQIURfzikqZlpGRkb7jQBi89sbeDmvwJaNGQqBtjkAwR5TUtxdfFOWV54Eb6rSsiv7ruxOODy3oqgdFxAjF+0WxNmQKFiRARjSZnJQO8NdgOYmDVK6cMLarFH1qzbZwLLWGezLXT85CBylRLCcnx3IrnFO56kgqAc5lNA8m5qJZtW9wdxS2i4UYiD4x8gzlqMFWotLD/R6FstoXiojsPmoK3lHJeJjbqXeuKgzWFQPfmzN2Uuu/zdJwsQ91i22gtHkWoDgTENlJQHflLmuvfrKxzAwO+TTPNbKyyGT79qD3kkR0geWo5lDapKqYvodBSG9F1AZcngFFiV/s8InfxNQfxv4mBJZ5iLal9DTN5y1RKvcdQPAlBMWHDO9oShh/K7BS11rn78VVfCazigvwrXvraZt/b7azZRsGjmzjyUbzNNX/yv3lymli6Reh4b98CaBJtYExv3/6tZGewObHc+io5GusrK84y2tzT4H5sdZuAxHic8gbW3M0BDG+hCCXj67Dj5QR7jzWz4VBLh/o46l40gr+ixcI1Z89Nj/a/IGzm1AVKG/6QwKs9gDj5CdcsFQpuGYI+bp8VVa8kieqjQMT4IfcIo0OIYFPcYh6kkOxfLvze5OHb9WhcLjjD7oors11hsc5o3F5tMD/v79ptwyPuH3Z9zG7ucTTOXflQCggmHQ5yKG5vhCqO9/nR+9hes
- 0vXnkBvI
- 5XWHQuDp6HSzdXAZTnU5UKwgyWc4eNqC95p04mkOkPFcUgf44YsnNfJic1NXiQcAMxTjjF8fxxwAmWVaIOvQ+V9+nDrYY2CPFuocTvkprKs6fuS+AXEnnSHjMtqiMKoOeRMS+JT42RmW9PXDIlectYURr1xQrs9b+4GJpifyWo6FAeu3uD9Y4Et1ctFA5oZuc/vgqynT7GJ0f6JXGMKtxJm7mW+pCzytD5iOCQFfe9kFOKJDgOIP2ldlnDPg9TxKAMZ1ILBBfuHvCe/0hXzZVqyzfeuCcjavivqP7Jq9DmdpYo+0/PXfQ47DWULopmzpV9zpRWOaHLP25FWfVUu+hpmPAb34Otor4sOne1MU2+iA7VJOU4GU7vdW3+OZ/z0e9ZjA6UwwxwluNPpc+r1dQkC74aHbrsMzckD+JRt0QTurUrgsO+GYL3C36nTXeNyMqVcwZS7K2WOry0ptIQXt5Ybz8prguCWOiCJZwq6XOPkcOO9ZyXgiyDqz+351XX7fdgc+unwh62p/inyr11o8tKEJ+quYkLN4GjDr2ehM1WH1qhc6RwMk14jgQac+eTOqiCaBbLZgQw9a2dGtuDBBa6KXkCw==
+X-Stat-Signature: oc36rfzfxyurm67oz4iyss8yt8htnbse
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1797072556-753392
+X-HE-Meta: U2FsdGVkX1/nh8ISF5f2Xpn+IHEGEUM269xgTG7R7UWZh3Uh8GxF/6VHkEJzfmoIDHJ7KiqM8FYyy8ZKx3b4yMuJWWmCOeAa5MvGv/VtST7pSWFLWKwKv3zHlXURcOR7zC9MnKjv/PZRP+Y8KVZ4RO7PJmCV1eNlUB/PXWNP/AwKxTK9+2d5hJvxzEhiXBUyOBApTRPbpQQsZHUSKyIe7kFLWH+dWI7KahuuUbkaiP3TfvcsVN1kVWhvevn8UdwcavICKWxdmSxLmU8YQ+7+X6qmhjV/nLy+6UQO7SkqQiMPbRyr+23/xBy8SblkYISla5Q7d0gAwXtDFl9pYlNvV5eFXtE0XwPo8J0nMptLD29wdrofsgangGVFCp9EvlOHEQ8SfdiOCyimtdPfz758HXzNeFwmEzVPglhArWcPCmrO6FQLdaeP5X3HpGYSMInR/jeVT6Bv1Uy+C8+qZ6XWaR0WK7PMb2U7oOTjcQyTTrRRAovxGfSXOBh2zi4pXGY2o92VEEbMB6hIdpLKMdDu5rZrppGilMbbPjDRLpd+qCsj0w++h7c7QHN6yIv9n2BAfCOCyg6AXlq5Yrzs9JgW8Kt+9MdiVRM4YU+UnsaM4FCM/9ydD/4hjDM184dLLDsiNPseZMvEDHfnVUQVVpcyYVjPqxph5lowIhzX+nasg9l2dOHhGaqXfZiBHAGmbUX2zOH1/5aEqjusSz6ZWcFwUfI+M3+edZWTUxS4b1EFCgIvycMg+auF0t5lIb+NlaX9JI3pHfuAXTJv+wX8OxDdZU2Jgk+xfLHA6ELVUefW8G56e/cptC0MIdGOl5Onai22ACotSTvIsYHhhbORSUeWKgfu/f4zPcyw8EjLgGJZoWhObsPBHJUzV5d7I4RW9LEUJ3A0gesDvVKNP+4NBUUOj1ABz3nePDWZwpj/hCMrr/wngqKAvUXLixVk1bvpLY9IkuMfwIOqSr4ORnCfs0x
+ WkYJNfMq
+ JrYg/WewzVan6L07JADLTmCJftmiSz7Br9DQWkDh7Qsn/k7dXnQyXOD/XGDEeZYr2hkcUqFcONg1QaP/aBpCaBDQF97Q5URPN2n+wtvhQDo0dwDcMmAZ3DJVDNCPO6eM4oF9q5vLMy9rD9+cECSg0DzC84bODjEj7u58c/ihSqtq4uplT6wiZ7Tc+6K/CNmX6obCpJ8KXWjdwCb0BR63/IkbHvlTUJcCh7ebIaFrfocxRX0pf+1Ywl2lJJ8l0rcdCzLxv7Qp0f6wVT83knI/D4ak1V4gDBU0IWR0Fx8CSHi6tQWCy0mi4PovM6sdTb3kymKzdRNir3thBBr0VTa5z/t5kQNBe9F5LBb8v7gvBJh8Q593MYDyA2HPF/HsMSN+s+ZpsqQduUkG8AZbpnEgJD4vAJFUkX/n2NV5jai1DaXvQdrdXRy16MYyHrUCD8jBDwmdLWpC5A722UpxFS85rOaUiOQTsgXBGMuEDhiby38pehOWoLi/+kLKhBakszC2m0MhM1ZhhK9qx2NsoN9prGRAABaLa4KgVNFlZT4ub5eULniRb9IFOPeE/x8LmD/zFyBIKvNgGQGhqY1iNxcNhEPRRLod/2W87xqAAEMLv9GVOqWVRa06vDl6GZjvV1/LLoJBxOjTkEKEOhgZPn9F1ojLBhVoKVnUK0g2tT5EiP80VCDvBfyEY1k0ScFVdsSoDtf/Q8BQ92tq5/OKihBp7CjDWHr9Y3H/qaiSf/uEn5sBFoQtJDcSTRNt62C926jbp4/Pj
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -154,597 +114,40 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 08, 2026 at 04:44:58PM +0200, Jarkko Sakkinen wrote:
-> The selftest is a seeded test executing artificial container runs. The test
-> makes indeterministic choices on each step taken, and executes total 32
-> runs.
-> 
-> The ideal is to keep this in par with runfd.rst, which is done with best
-> effort i.e., improved over time.
-> 
-> Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+> > There's _something_ else in that setup causing this whole mess. I
+> > have run 32-bit kernels under qemu with >=3D4GB of RAM all the time
+> > without issues.
+>=20
+> Incus adds a bunch of virtio devices like virtio_net and virtio_scsi,
+> which got mapped above the 4GB range causing them to fail, and the
+> disk device not being present on the first boot after install.
+>=20
+> By the way, the installer worked fine since it boots the non-PAE
+> kernel (but installs the PAE one).
 
-I fixed the issues that Christian reported with best effort, and while
-at it did some thinking about validation, which led into realization why
-this kselftest is not a great, and decision to discard it.
+I double-checked this to make sure I remember it correctly. Here's the
+reproduction for Incus if anyone is interested (presumably works for
+LXD too); versions tested are Incus 7.7, QEMU 11.1, SeaBIOS 1.17 (this
+version probably the most important).
 
-I had to explore the existential claim of progress, because if there is
-no progress, there are no any good reasons to continue.
+This assumes the daemon is already set up via incus admin init. The
+Bookworm image can be found here:
+https://cdimage.debian.org/cdimage/archive/12.15.0/i386/iso-cd/
 
-I proceeded that by reading all the associated LKML threads starting
-from 2017, and collected an errata of issues [1]. I also updated
-runfd.rst [2] reflecting it to the errata, and created a validation
-test:
+incus create deb32 --vm --empty
+incus config set deb32 security.csm=3Dtrue security.secureboot=3Dfalse limi=
+ts.memory=3D4GiB
+incus storage volume import default debian-12.15.0-i386-netinst.iso deb32is=
+o --type=3Diso
+incus config device add deb32 deb32iso disk pool=3Ddefault source=3Ddeb32is=
+o boot.priority=3D10
+incus start deb32 --console=3Dvga
 
-	selftests/runfd: Implement runfd validation test
+After the installation finishes, it will fail to reboot into the
+installed system due to the bug. If you want network working in the
+installer, set limits.memory=3D2GiB and raise it to 4GiB once it's
+installed (the installer is non-PAE and some devices will be disabled
+otherwise, that's not this bug).
 
-	Implement a validation test with errata derived from LKML discussions
-	2017-2026:
 
-	    ./validate           Run the full suite.
-	    ./validate -l        List ID, RUNFD and TITLE in discussion order.
-	    ./validate -t 0x03   Run a given errata test.
-
-	Print the URL only when the case fails. Tests have a runfd-column for
-	differentiating non-runfd tests, which demonstrate interleaving
-	functionality with runfd.
-
-	Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
-
-Example how errors are printed when the URL is available (the failure
-was synthetized):
-
-	TAP version 13
-	1..1
-	# Starting 1 tests from 1 test cases.
-	#  RUN           launch.0x01 ...
-	# /proc/45/uid_map
-	# validate.c:579:0x01:Expected status (-2) >= 0 (0)
-	# validate.c:579:0x01:launch: No such file or directory
-	# validate.c:571:0x01:pthread_join: Success
-	# 0x01: Test terminated by assertion
-	#          FAIL  launch.0x01
-	# 0x01: https://lore.kernel.org/r/20261210-navigieren-gondel-sitzgelegenheit-0c14e6f83929@brauner/
-	not ok 1 0x01 Helper: PID 1 sees root IDs, tmpfs and procfs
-	# FAILED: 0 / 1 tests passed.
-	# Totals: pass:0 fail:1 xfail:0 xpass:0 skip:0 error:0
-	Exit status: 1
-
-Here's the list of 71 errata tests included:
-
-	# /validate64 -l
-	ID     RUNFD   TITLE
-	0x1e   YES     AUTOKILL kills PID 1 on last close
-	0x1f   YES     Closing a duplicate does not trigger AUTOKILL
-	0x20   YES     PID 1 survives last close without AUTOKILL
-	0x36   YES     The tmpfs root has UID and GID zero
-	0x37   YES     The ramfs root has UID and GID zero
-	0x07   YES     A relative mount needs a root
-	0x08   YES     A second root returns EBUSY
-	0x3b   YES     PID 1 shares the manager's network namespace
-	0x3e   YES     Concurrent launches create exactly one PID 1
-	0x11   YES     A dead run reports status and rejects joins
-	0x09   YES     Absolute targets other than / return EINVAL
-	0x0a   YES     Each PID 1 sees only its own root
-	0x0b   YES     A foreign mount clone retains source restrictions
-	0x0c   YES     A clone of a shared mount becomes its slave
-	0x0d   YES     A namespace fd keeps the staged mount alive
-	0x0e   YES     No PID namespace fd or status before launch
-	0x0f   YES     A live run has a PID namespace but no status
-	0x10   YES     A second clone joins the PID namespace
-	0x12   YES     An invalid GID extent leaves both maps unset
-	0x13   YES     A second UID map cannot replace the first
-	0x14   YES     UID and GID maps can be installed separately
-	0x15   YES     Default GID mapping denies setgroups()
-	0x16   YES     Unprivileged creation requires binding
-	0x17   YES     Rebinding preserves the original run
-	0x18   YES     Binding can retry after a wrong fd type
-	0x19   YES     Parsing an option prevents late binding
-	0x1a   YES     PID 1 starts in a private UTS namespace
-	0x1b   YES     PID 1 shares the manager's UTS namespace
-	0x1c   YES     Sharing mount, user or PID namespaces fails
-	0x1d   YES     Sharing UTS after launch returns EBUSY
-	0x21   YES     A namespace fd does not defer AUTOKILL
-	0x22   YES     Unknown runfd flags return EINVAL
-	0x23   YES     Runfd and namespace fds are close-on-exec
-	0x24   YES     Namespace type zero returns EINVAL
-	0x25   YES     An unknown runfd ioctl returns ENOTTY
-	0x26   YES     Launch can retry after staging a missing root
-	0x27   YES     Incompatible clone flags return EINVAL
-	0x28   YES     Clone rejects wrong and closed fds
-	0x29   YES     Clone requires the runfd field
-	0x2a   YES     Signal zero returns ESRCH before launch
-	0x2b   YES     Signal zero succeeds while PID 1 runs
-	0x2c   YES     SIGUSR1 reaches PID 1 and a joiner
-	0x2d   YES     Signal zero returns ESRCH after exit
-	0x2e   YES     Repeated reads return the same exit status
-	0x2f   YES     Exit status survives waitpid()
-	0x30   YES     SIGKILL status matches waitpid()
-	0x31   YES     POLLHUP persists after waitpid()
-	0x32   YES     listmount() counts a mount added after launch
-	0x33   YES     PID 1 sees a mount added after launch
-	0x34   YES     A joiner sees a mount added after launch
-	0x35   YES     A live mount stays private to its run
-	0x38   YES     The devpts ptmx node has UID and GID zero
-	0x39   YES     Mqueue uses the run's IPC namespace
-	0x3a   YES     PID 1 shares the manager's IPC namespace
-	0x3c   YES     PID 1 shares the manager's cgroup namespace
-	0x3d   YES     PID 1 shares the manager's time namespace
-	0x3f   YES     Concurrent joiners get distinct PIDs
-	0x40   YES     Concurrent failed launches allow retry
-	0x01   NO      Helper: PID 1 sees root IDs, tmpfs and procfs
-	0x02   NO      Helper: launch preserves manager state
-	0x03   NO      Helper: manager receives PID 1 exit status
-	0x04   YES     Runfd: PID 1 sees root IDs, tmpfs and procfs
-	0x05   YES     Runfd: launch preserves manager state
-	0x06   YES     Runfd: PID 1 exit status matches waitpid()
-	0x41   YES     A recursive clone needs source mount authority
-	0x42   YES     A shared destination rejects both kinds of import
-	0x43   YES     An imported tree can be detached only as a unit
-	0x44   YES     A detached import cannot retain foreign peers
-	0x45   YES     ID mapping checks both caller and opener
-	0x46   YES     Binding requires the credentials saved by fsopen()
-	0x47   YES     A detached import rechecks source mount authority
-
-Run-transcripts for UID 0 and UID 1000 can be found at the end of this
-message.
-
-I don't know yet if it makes sense to continue but this provides for me
-enough smoking gun evidence that both effort and progress was done. And
-to add, by having this validation test based, I can rebase runfd-branch
-without functionality breaking, and keep it up to date at 2027 and 
-forward.
-
-Progress is made when the last index in the errata increases.
-
-[1] https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd.git/tree/tools/testing/selftests/runfd/errata.c?h=runfd
-[2] https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd.git/tree/Documentation/userspace-api/runfd.rst?h=runfd
-
-Br, Jarkko
-
-UID 0
-=====
-
-TAP version 13
-1..71
-# Starting 71 tests from 6 test cases.
-#  RUN           launch.0x01 ...
-#            OK  launch.0x01
-ok 1 0x01 Helper: PID 1 sees root IDs, tmpfs and procfs
-#  RUN           launch.0x02 ...
-#            OK  launch.0x02
-ok 2 0x02 Helper: launch preserves manager state
-#  RUN           launch.0x03 ...
-#            OK  launch.0x03
-ok 3 0x03 Helper: manager receives PID 1 exit status
-#  RUN           launch.0x04 ...
-#            OK  launch.0x04
-ok 4 0x04 Runfd: PID 1 sees root IDs, tmpfs and procfs
-#  RUN           launch.0x05 ...
-#            OK  launch.0x05
-ok 5 0x05 Runfd: launch preserves manager state
-#  RUN           launch.0x06 ...
-#            OK  launch.0x06
-ok 6 0x06 Runfd: PID 1 exit status matches waitpid()
-#  RUN           mounts.0x07 ...
-#            OK  mounts.0x07
-ok 7 0x07 A relative mount needs a root
-#  RUN           mounts.0x08 ...
-#            OK  mounts.0x08
-ok 8 0x08 A second root returns EBUSY
-#  RUN           mounts.0x09 ...
-#            OK  mounts.0x09
-ok 9 0x09 Absolute targets other than / return EINVAL
-#  RUN           mounts.0x0a ...
-#            OK  mounts.0x0a
-ok 10 0x0a Each PID 1 sees only its own root
-#  RUN           mounts.0x16 ...
-#            OK  mounts.0x16
-ok 11 0x16 Unprivileged creation requires binding
-#  RUN           mounts.0x17 ...
-#            OK  mounts.0x17
-ok 12 0x17 Rebinding preserves the original run
-#  RUN           mounts.0x18 ...
-#            OK  mounts.0x18
-ok 13 0x18 Binding can retry after a wrong fd type
-#  RUN           mounts.0x22 ...
-#            OK  mounts.0x22
-ok 14 0x22 Unknown runfd flags return EINVAL
-#  RUN           mounts.0x23 ...
-#            OK  mounts.0x23
-ok 15 0x23 Runfd and namespace fds are close-on-exec
-#  RUN           mounts.0x24 ...
-#            OK  mounts.0x24
-ok 16 0x24 Namespace type zero returns EINVAL
-#  RUN           mounts.0x25 ...
-#            OK  mounts.0x25
-ok 17 0x25 An unknown runfd ioctl returns ENOTTY
-#  RUN           mounts.0x26 ...
-#            OK  mounts.0x26
-ok 18 0x26 Launch can retry after staging a missing root
-#  RUN           mounts.0x36 ...
-#            OK  mounts.0x36
-ok 19 0x36 The tmpfs root has UID and GID zero
-#  RUN           mounts.0x37 ...
-#            OK  mounts.0x37
-ok 20 0x37 The ramfs root has UID and GID zero
-#  RUN           mounts.0x38 ...
-#            OK  mounts.0x38
-ok 21 0x38 The devpts ptmx node has UID and GID zero
-#  RUN           mounts.0x39 ...
-#            OK  mounts.0x39
-ok 22 0x39 Mqueue uses the run's IPC namespace
-#  RUN           mounts.0x40 ...
-#            OK  mounts.0x40
-ok 23 0x40 Concurrent failed launches allow retry
-#  RUN           mounts.0x41 ...
-#            OK  mounts.0x41
-ok 24 0x41 A recursive clone needs source mount authority
-#  RUN           mounts.0x46 ...
-#            OK  mounts.0x46
-ok 25 0x46 Binding requires the credentials saved by fsopen()
-#  RUN           foreign.0x0b ...
-#            OK  foreign.0x0b
-ok 26 0x0b A foreign mount clone retains source restrictions
-#  RUN           foreign.0x0c ...
-#            OK  foreign.0x0c
-ok 27 0x0c A clone of a shared mount becomes its slave
-#  RUN           foreign.0x0d ...
-#            OK  foreign.0x0d
-ok 28 0x0d A namespace fd keeps the staged mount alive
-#  RUN           foreign.0x19 ...
-#            OK  foreign.0x19
-ok 29 0x19 Parsing an option prevents late binding
-#  RUN           foreign.0x42 ...
-#            OK  foreign.0x42
-ok 30 0x42 A shared destination rejects both kinds of import
-#  RUN           foreign.0x43 ...
-#            OK  foreign.0x43
-ok 31 0x43 An imported tree can be detached only as a unit
-#  RUN           foreign.0x44 ...
-#            OK  foreign.0x44
-ok 32 0x44 A detached import cannot retain foreign peers
-#  RUN           foreign.0x47 ...
-#            OK  foreign.0x47
-ok 33 0x47 A detached import rechecks source mount authority
-#  RUN           lifecycle.0x0e ...
-#            OK  lifecycle.0x0e
-ok 34 0x0e No PID namespace fd or status before launch
-#  RUN           lifecycle.0x0f ...
-#            OK  lifecycle.0x0f
-ok 35 0x0f A live run has a PID namespace but no status
-#  RUN           lifecycle.0x10 ...
-#            OK  lifecycle.0x10
-ok 36 0x10 A second clone joins the PID namespace
-#  RUN           lifecycle.0x11 ...
-#            OK  lifecycle.0x11
-ok 37 0x11 A dead run reports status and rejects joins
-#  RUN           lifecycle.0x1a ...
-#            OK  lifecycle.0x1a
-ok 38 0x1a PID 1 starts in a private UTS namespace
-#  RUN           lifecycle.0x1b ...
-#            OK  lifecycle.0x1b
-ok 39 0x1b PID 1 shares the manager's UTS namespace
-#  RUN           lifecycle.0x1c ...
-#            OK  lifecycle.0x1c
-ok 40 0x1c Sharing mount, user or PID namespaces fails
-#  RUN           lifecycle.0x1d ...
-#            OK  lifecycle.0x1d
-ok 41 0x1d Sharing UTS after launch returns EBUSY
-#  RUN           lifecycle.0x1e ...
-#            OK  lifecycle.0x1e
-ok 42 0x1e AUTOKILL kills PID 1 on last close
-#  RUN           lifecycle.0x1f ...
-#            OK  lifecycle.0x1f
-ok 43 0x1f Closing a duplicate does not trigger AUTOKILL
-#  RUN           lifecycle.0x21 ...
-#            OK  lifecycle.0x21
-ok 44 0x21 A namespace fd does not defer AUTOKILL
-#  RUN           lifecycle.0x27 ...
-#            OK  lifecycle.0x27
-ok 45 0x27 Incompatible clone flags return EINVAL
-#  RUN           lifecycle.0x28 ...
-#            OK  lifecycle.0x28
-ok 46 0x28 Clone rejects wrong and closed fds
-#  RUN           lifecycle.0x29 ...
-#            OK  lifecycle.0x29
-ok 47 0x29 Clone requires the runfd field
-#  RUN           lifecycle.0x2a ...
-#            OK  lifecycle.0x2a
-ok 48 0x2a Signal zero returns ESRCH before launch
-#  RUN           lifecycle.0x2b ...
-#            OK  lifecycle.0x2b
-ok 49 0x2b Signal zero succeeds while PID 1 runs
-#  RUN           lifecycle.0x2c ...
-#            OK  lifecycle.0x2c
-ok 50 0x2c SIGUSR1 reaches PID 1 and a joiner
-#  RUN           lifecycle.0x2d ...
-#            OK  lifecycle.0x2d
-ok 51 0x2d Signal zero returns ESRCH after exit
-#  RUN           lifecycle.0x2e ...
-#            OK  lifecycle.0x2e
-ok 52 0x2e Repeated reads return the same exit status
-#  RUN           lifecycle.0x2f ...
-#            OK  lifecycle.0x2f
-ok 53 0x2f Exit status survives waitpid()
-#  RUN           lifecycle.0x30 ...
-#            OK  lifecycle.0x30
-ok 54 0x30 SIGKILL status matches waitpid()
-#  RUN           lifecycle.0x31 ...
-#            OK  lifecycle.0x31
-ok 55 0x31 POLLHUP persists after waitpid()
-#  RUN           lifecycle.0x32 ...
-#            OK  lifecycle.0x32
-ok 56 0x32 listmount() counts a mount added after launch
-#  RUN           lifecycle.0x33 ...
-#            OK  lifecycle.0x33
-ok 57 0x33 PID 1 sees a mount added after launch
-#  RUN           lifecycle.0x34 ...
-#            OK  lifecycle.0x34
-ok 58 0x34 A joiner sees a mount added after launch
-#  RUN           lifecycle.0x35 ...
-#            OK  lifecycle.0x35
-ok 59 0x35 A live mount stays private to its run
-#  RUN           lifecycle.0x3a ...
-#            OK  lifecycle.0x3a
-ok 60 0x3a PID 1 shares the manager's IPC namespace
-#  RUN           lifecycle.0x3b ...
-#            OK  lifecycle.0x3b
-ok 61 0x3b PID 1 shares the manager's network namespace
-#  RUN           lifecycle.0x3c ...
-#            OK  lifecycle.0x3c
-ok 62 0x3c PID 1 shares the manager's cgroup namespace
-#  RUN           lifecycle.0x3d ...
-#            OK  lifecycle.0x3d
-ok 63 0x3d PID 1 shares the manager's time namespace
-#  RUN           lifecycle.0x3e ...
-#            OK  lifecycle.0x3e
-ok 64 0x3e Concurrent launches create exactly one PID 1
-#  RUN           lifecycle.0x3f ...
-#            OK  lifecycle.0x3f
-ok 65 0x3f Concurrent joiners get distinct PIDs
-#  RUN           idmap.0x12 ...
-#            OK  idmap.0x12
-ok 66 0x12 An invalid GID extent leaves both maps unset
-#  RUN           idmap.0x13 ...
-#            OK  idmap.0x13
-ok 67 0x13 A second UID map cannot replace the first
-#  RUN           idmap.0x14 ...
-#            OK  idmap.0x14
-ok 68 0x14 UID and GID maps can be installed separately
-#  RUN           idmap.0x15 ...
-#            OK  idmap.0x15
-ok 69 0x15 Default GID mapping denies setgroups()
-#  RUN           idmap.0x45 ...
-#            OK  idmap.0x45
-ok 70 0x45 ID mapping checks both caller and opener
-#  RUN           lifetime.0x20 ...
-#            OK  lifetime.0x20
-ok 71 0x20 PID 1 survives last close without AUTOKILL
-# PASSED: 71 / 71 tests passed.
-# Totals: pass:71 fail:0 xfail:0 xpass:0 skip:0 error:0
-Exit status: 0
-
-UID 1000
-========
-
-TAP version 13
-1..71
-# Starting 71 tests from 6 test cases.
-#  RUN           launch.0x01 ...
-#            OK  launch.0x01
-ok 1 0x01 Helper: PID 1 sees root IDs, tmpfs and procfs
-#  RUN           launch.0x02 ...
-#            OK  launch.0x02
-ok 2 0x02 Helper: launch preserves manager state
-#  RUN           launch.0x03 ...
-#            OK  launch.0x03
-ok 3 0x03 Helper: manager receives PID 1 exit status
-#  RUN           launch.0x04 ...
-#            OK  launch.0x04
-ok 4 0x04 Runfd: PID 1 sees root IDs, tmpfs and procfs
-#  RUN           launch.0x05 ...
-#            OK  launch.0x05
-ok 5 0x05 Runfd: launch preserves manager state
-#  RUN           launch.0x06 ...
-#            OK  launch.0x06
-ok 6 0x06 Runfd: PID 1 exit status matches waitpid()
-#  RUN           mounts.0x07 ...
-#            OK  mounts.0x07
-ok 7 0x07 A relative mount needs a root
-#  RUN           mounts.0x08 ...
-#            OK  mounts.0x08
-ok 8 0x08 A second root returns EBUSY
-#  RUN           mounts.0x09 ...
-#            OK  mounts.0x09
-ok 9 0x09 Absolute targets other than / return EINVAL
-#  RUN           mounts.0x0a ...
-#            OK  mounts.0x0a
-ok 10 0x0a Each PID 1 sees only its own root
-#  RUN           mounts.0x16 ...
-#            OK  mounts.0x16
-ok 11 0x16 Unprivileged creation requires binding
-#  RUN           mounts.0x17 ...
-#            OK  mounts.0x17
-ok 12 0x17 Rebinding preserves the original run
-#  RUN           mounts.0x18 ...
-#            OK  mounts.0x18
-ok 13 0x18 Binding can retry after a wrong fd type
-#  RUN           mounts.0x22 ...
-#            OK  mounts.0x22
-ok 14 0x22 Unknown runfd flags return EINVAL
-#  RUN           mounts.0x23 ...
-#            OK  mounts.0x23
-ok 15 0x23 Runfd and namespace fds are close-on-exec
-#  RUN           mounts.0x24 ...
-#            OK  mounts.0x24
-ok 16 0x24 Namespace type zero returns EINVAL
-#  RUN           mounts.0x25 ...
-#            OK  mounts.0x25
-ok 17 0x25 An unknown runfd ioctl returns ENOTTY
-#  RUN           mounts.0x26 ...
-#            OK  mounts.0x26
-ok 18 0x26 Launch can retry after staging a missing root
-#  RUN           mounts.0x36 ...
-#            OK  mounts.0x36
-ok 19 0x36 The tmpfs root has UID and GID zero
-#  RUN           mounts.0x37 ...
-#            OK  mounts.0x37
-ok 20 0x37 The ramfs root has UID and GID zero
-#  RUN           mounts.0x38 ...
-#            OK  mounts.0x38
-ok 21 0x38 The devpts ptmx node has UID and GID zero
-#  RUN           mounts.0x39 ...
-#            OK  mounts.0x39
-ok 22 0x39 Mqueue uses the run's IPC namespace
-#  RUN           mounts.0x40 ...
-#            OK  mounts.0x40
-ok 23 0x40 Concurrent failed launches allow retry
-#  RUN           mounts.0x41 ...
-#            OK  mounts.0x41
-ok 24 0x41 A recursive clone needs source mount authority
-#  RUN           mounts.0x46 ...
-#            OK  mounts.0x46
-ok 25 0x46 Binding requires the credentials saved by fsopen()
-#  RUN           foreign.0x0b ...
-#            OK  foreign.0x0b
-ok 26 0x0b A foreign mount clone retains source restrictions
-#  RUN           foreign.0x0c ...
-#            OK  foreign.0x0c
-ok 27 0x0c A clone of a shared mount becomes its slave
-#  RUN           foreign.0x0d ...
-#            OK  foreign.0x0d
-ok 28 0x0d A namespace fd keeps the staged mount alive
-#  RUN           foreign.0x19 ...
-#            OK  foreign.0x19
-ok 29 0x19 Parsing an option prevents late binding
-#  RUN           foreign.0x42 ...
-#            OK  foreign.0x42
-ok 30 0x42 A shared destination rejects both kinds of import
-#  RUN           foreign.0x43 ...
-#            OK  foreign.0x43
-ok 31 0x43 An imported tree can be detached only as a unit
-#  RUN           foreign.0x44 ...
-#            OK  foreign.0x44
-ok 32 0x44 A detached import cannot retain foreign peers
-#  RUN           foreign.0x47 ...
-#            OK  foreign.0x47
-ok 33 0x47 A detached import rechecks source mount authority
-#  RUN           lifecycle.0x0e ...
-#            OK  lifecycle.0x0e
-ok 34 0x0e No PID namespace fd or status before launch
-#  RUN           lifecycle.0x0f ...
-#            OK  lifecycle.0x0f
-ok 35 0x0f A live run has a PID namespace but no status
-#  RUN           lifecycle.0x10 ...
-#            OK  lifecycle.0x10
-ok 36 0x10 A second clone joins the PID namespace
-#  RUN           lifecycle.0x11 ...
-#            OK  lifecycle.0x11
-ok 37 0x11 A dead run reports status and rejects joins
-#  RUN           lifecycle.0x1a ...
-#            OK  lifecycle.0x1a
-ok 38 0x1a PID 1 starts in a private UTS namespace
-#  RUN           lifecycle.0x1b ...
-#            OK  lifecycle.0x1b
-ok 39 0x1b PID 1 shares the manager's UTS namespace
-#  RUN           lifecycle.0x1c ...
-#            OK  lifecycle.0x1c
-ok 40 0x1c Sharing mount, user or PID namespaces fails
-#  RUN           lifecycle.0x1d ...
-#            OK  lifecycle.0x1d
-ok 41 0x1d Sharing UTS after launch returns EBUSY
-#  RUN           lifecycle.0x1e ...
-#            OK  lifecycle.0x1e
-ok 42 0x1e AUTOKILL kills PID 1 on last close
-#  RUN           lifecycle.0x1f ...
-#            OK  lifecycle.0x1f
-ok 43 0x1f Closing a duplicate does not trigger AUTOKILL
-#  RUN           lifecycle.0x21 ...
-#            OK  lifecycle.0x21
-ok 44 0x21 A namespace fd does not defer AUTOKILL
-#  RUN           lifecycle.0x27 ...
-#            OK  lifecycle.0x27
-ok 45 0x27 Incompatible clone flags return EINVAL
-#  RUN           lifecycle.0x28 ...
-#            OK  lifecycle.0x28
-ok 46 0x28 Clone rejects wrong and closed fds
-#  RUN           lifecycle.0x29 ...
-#            OK  lifecycle.0x29
-ok 47 0x29 Clone requires the runfd field
-#  RUN           lifecycle.0x2a ...
-#            OK  lifecycle.0x2a
-ok 48 0x2a Signal zero returns ESRCH before launch
-#  RUN           lifecycle.0x2b ...
-#            OK  lifecycle.0x2b
-ok 49 0x2b Signal zero succeeds while PID 1 runs
-#  RUN           lifecycle.0x2c ...
-#            OK  lifecycle.0x2c
-ok 50 0x2c SIGUSR1 reaches PID 1 and a joiner
-#  RUN           lifecycle.0x2d ...
-#            OK  lifecycle.0x2d
-ok 51 0x2d Signal zero returns ESRCH after exit
-#  RUN           lifecycle.0x2e ...
-#            OK  lifecycle.0x2e
-ok 52 0x2e Repeated reads return the same exit status
-#  RUN           lifecycle.0x2f ...
-#            OK  lifecycle.0x2f
-ok 53 0x2f Exit status survives waitpid()
-#  RUN           lifecycle.0x30 ...
-#            OK  lifecycle.0x30
-ok 54 0x30 SIGKILL status matches waitpid()
-#  RUN           lifecycle.0x31 ...
-#            OK  lifecycle.0x31
-ok 55 0x31 POLLHUP persists after waitpid()
-#  RUN           lifecycle.0x32 ...
-#            OK  lifecycle.0x32
-ok 56 0x32 listmount() counts a mount added after launch
-#  RUN           lifecycle.0x33 ...
-#            OK  lifecycle.0x33
-ok 57 0x33 PID 1 sees a mount added after launch
-#  RUN           lifecycle.0x34 ...
-#            OK  lifecycle.0x34
-ok 58 0x34 A joiner sees a mount added after launch
-#  RUN           lifecycle.0x35 ...
-#            OK  lifecycle.0x35
-ok 59 0x35 A live mount stays private to its run
-#  RUN           lifecycle.0x3a ...
-#            OK  lifecycle.0x3a
-ok 60 0x3a PID 1 shares the manager's IPC namespace
-#  RUN           lifecycle.0x3b ...
-#            OK  lifecycle.0x3b
-ok 61 0x3b PID 1 shares the manager's network namespace
-#  RUN           lifecycle.0x3c ...
-#            OK  lifecycle.0x3c
-ok 62 0x3c PID 1 shares the manager's cgroup namespace
-#  RUN           lifecycle.0x3d ...
-#            OK  lifecycle.0x3d
-ok 63 0x3d PID 1 shares the manager's time namespace
-#  RUN           lifecycle.0x3e ...
-#            OK  lifecycle.0x3e
-ok 64 0x3e Concurrent launches create exactly one PID 1
-#  RUN           lifecycle.0x3f ...
-#            OK  lifecycle.0x3f
-ok 65 0x3f Concurrent joiners get distinct PIDs
-#  RUN           idmap.0x12 ...
-#            OK  idmap.0x12
-ok 66 0x12 An invalid GID extent leaves both maps unset
-#  RUN           idmap.0x13 ...
-#            OK  idmap.0x13
-ok 67 0x13 A second UID map cannot replace the first
-#  RUN           idmap.0x14 ...
-#            OK  idmap.0x14
-ok 68 0x14 UID and GID maps can be installed separately
-#  RUN           idmap.0x15 ...
-#            OK  idmap.0x15
-ok 69 0x15 Default GID mapping denies setgroups()
-#  RUN           idmap.0x45 ...
-#            OK  idmap.0x45
-ok 70 0x45 ID mapping checks both caller and opener
-#  RUN           lifetime.0x20 ...
-#            OK  lifetime.0x20
-ok 71 0x20 PID 1 survives last close without AUTOKILL
-# PASSED: 71 / 71 tests passed.
-# Totals: pass:71 fail:0 xfail:0 xpass:0 skip:0 error:0
-Exit status: 0
 
