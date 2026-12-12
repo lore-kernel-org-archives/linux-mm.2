@@ -1,82 +1,82 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7F4B4606A31D
-	for <linux-mm@archiver.kernel.org>; Sat, 12 Dec 2026 11:23:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 354F0606A31A
+	for <linux-mm@archiver.kernel.org>; Sat, 12 Dec 2026 11:24:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=OOujyQPE
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=eDEfpDFW
 Received: by kanga.kvack.org (Postfix)
-	id A2C276B05B1; Sat, 12 Dec 2026 06:23:28 -0500 (EST)
+	id A7AEB6B05BA; Sat, 12 Dec 2026 06:24:00 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A033F6B05BA; Sat, 12 Dec 2026 06:23:28 -0500 (EST)
+	id A2C176B05CD; Sat, 12 Dec 2026 06:24:00 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 91A3F6B05CD; Sat, 12 Dec 2026 06:23:28 -0500 (EST)
+	id 9439C6B05CE; Sat, 12 Dec 2026 06:24:00 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 6842C6B05B1
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 06:23:28 -0500 (EST)
-Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id ED72180C84
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 11:23:24 +0000 (UTC)
-X-FDA: 85535095128.27.CD43A0F
-Received: from pdx-out-010.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-010.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.12.53.23])
-	by imf08.hostedemail.com (Postfix) with ESMTP id C886C160006
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 11:23:22 +0000 (UTC)
-Authentication-Results: imf08.hostedemail.com;
-	dkim=pass header.d=amazon.com header.s=amazoncorp2 header.b=OOujyQPE;
-	spf=pass (imf08.hostedemail.com: domain of "prvs=799d46db1=graf@amazon.de" designates 52.12.53.23 as permitted sender) smtp.mailfrom="prvs=799d46db1=graf@amazon.de";
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 6B4F36B05BA
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 06:24:00 -0500 (EST)
+Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id DC4C6160C20
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 11:23:59 +0000 (UTC)
+X-FDA: 85535096598.29.B4864DA
+Received: from pdx-out-002.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-002.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.246.1.125])
+	by imf27.hostedemail.com (Postfix) with ESMTP id A74D240009
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 11:23:57 +0000 (UTC)
+Authentication-Results: imf27.hostedemail.com;
+	dkim=pass header.d=amazon.com header.s=amazoncorp2 header.b=eDEfpDFW;
+	spf=pass (imf27.hostedemail.com: domain of "prvs=799d46db1=graf@amazon.de" designates 44.246.1.125 as permitted sender) smtp.mailfrom="prvs=799d46db1=graf@amazon.de";
 	dmarc=pass (policy=quarantine) header.from=amazon.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797074603;
-	b=A97K66Vrlrte/VoZqFMXR2FQzN7+HYbeS3whp8Wkx/Ptbw9YmtPE9KiwsKj3Fny0/8nHNc
-	BuoT8HGHIAkL7cxe5osJsAh8fF2PXX+giqD6s1BNV6j26qUKlzGDj1gbqsW/aV02d+SG/Q
-	CfgOyh/NRBZR+CoPoZgEb0H6cggOYvM=
+	t=1797074638;
+	b=LYEWiRmI24xy0n26oCGEKrmlqQUQ4pIROApJhQEMPtssByj23Wc1Bvrwu0m3YnZfODvVK9
+	Mr+qavnHaI7e8IFcRcqLcUy5yhPtuIjbPRQBKgE4JmvpE1G2DvgsFFCrJ7kV90hg+pQU/q
+	VwMWwXS5KAPAOOQU5JveSG0nw+Eo+V0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797074603;
+	s=arc-20220608; t=1797074638;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=YczgMDeexl0BOnXBYn6Skyh/UjVHq4sJL+YZqP7xU5E=;
-	b=bg6orf2GF4wLwo+76TMqYWt/iHYQcxtZgt30vrHvumytmSsFBuM0HH/ggfqvBb3fXPfnoM
-	8p4Y92oYk/Y5H6whXh4SSdcHyQkAEZpfjH+BEGBJTrxi+VTLsMT2pjR7OnK427CDmlZPes
-	GggPdkeEazB5SXaX3r5311U2Bi0+J6w=
+	bh=9CxKXKZc5u+OKvjp2H3URXuHGabiidMAd+FmtaEhNzQ=;
+	b=4U6X8MpaxT7Csa22Y6s7vWHA2MAVC4WMrs+XkO6YK9J2vbk9xHsM2bLXTwxAMJok47xs/u
+	Vu2Nw+178b3DS5wM1SkO1EB9+FVPllyVatXphmOV0X1MdzC+k7XtHGPxvzPynh2FbnlvZh
+	poR9I7J6Oht6XfUe86ONicQ8tNH9EtE=
 ARC-Authentication-Results: i=1;
-	imf08.hostedemail.com;
-	dkim=pass header.d=amazon.com header.s=amazoncorp2 header.b=OOujyQPE;
-	spf=pass (imf08.hostedemail.com: domain of "prvs=799d46db1=graf@amazon.de" designates 52.12.53.23 as permitted sender) smtp.mailfrom="prvs=799d46db1=graf@amazon.de";
+	imf27.hostedemail.com;
+	dkim=pass header.d=amazon.com header.s=amazoncorp2 header.b=eDEfpDFW;
+	spf=pass (imf27.hostedemail.com: domain of "prvs=799d46db1=graf@amazon.de" designates 44.246.1.125 as permitted sender) smtp.mailfrom="prvs=799d46db1=graf@amazon.de";
 	dmarc=pass (policy=quarantine) header.from=amazon.com
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1797074602; x=1828610602;
+  t=1797074637; x=1828610637;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=YczgMDeexl0BOnXBYn6Skyh/UjVHq4sJL+YZqP7xU5E=;
-  b=OOujyQPE78siJ0/hmSERHG7ds8GAQyyAK25XrHkXmMH5kLnW4d+GDZQe
-   8zXCoyiy48sZRgs2TMRKT+1F4ooNDMe9E605w0nCjYd0LzyXaGiq+AxEo
-   te7TozjHZzrHdQBFjLxCJYkT+IpBKVmcMpNFWJn+OqXnokB0H8DhTPS7F
-   ngVpcwNcSjZMbzPHfPQLL8KcHFEoKzQT+nOoYRtUuu5kOJ7rWR8eWuDqJ
-   5rJTkmh2FeFf0nLNm3tJZ4vOB1GhcedW85buroWjGiX9WBXHbufyLMY87
-   d36fEqISDA5D+qGMuGGc1JsQy+oW4cphPYvT+Ibg/lNZWA9iuhYlw5nBI
-   w==;
-X-CSE-ConnectionGUID: QZuwaDeKRkW3dKEK9UD4ZQ==
-X-CSE-MsgGUID: iR2MuOd4TMeoCKnS3wYmnA==
+  bh=9CxKXKZc5u+OKvjp2H3URXuHGabiidMAd+FmtaEhNzQ=;
+  b=eDEfpDFWzzM9zRofvU2b6KQlTroqL1wRW75A9OrvYL/y62Tu7Zg8wqU3
+   fTf/N887oLGEeRxWTGTgnjbOoGjR95gDgW8ataKRYzQcKpw5EO3L+srEV
+   jG3It2LGd0KIdnBuqlS+dLN9Ws9B4Ibciq/Qw04NhawBmz1ZSU3rVRUDY
+   9puqJa4bknJoiughd2SS8wfHJrVW9jNOK/FcOgkvf/+sup28M9Filo9x3
+   TzCLqlawDoT8G0O+KWtI32K3ZjvlsvkiGwf0dcdBoTqXURxnd4OrAMCpE
+   YUi5rOhDhXONQ4/4KmjaKHcgqXoHjzNckjIYSFGQaFhqMhtOmOIg3l2Sk
+   g==;
+X-CSE-ConnectionGUID: BkmnHjPfRyCn424PGbK6wQ==
+X-CSE-MsgGUID: zYX2OLZ0TjiSJ4GbsGYmDg==
 X-IronPort-AV: E=Sophos;i="6.29,96,1794873600"; 
-   d="scan'208";a="36577432"
+   d="scan'208";a="36726424"
 Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
-  by internal-pdx-out-010.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 11:23:21 +0000
-Received: from EX19MTAUWC001.ant.amazon.com [205.251.233.53:24789]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.0.229:2525] with esmtp (Farcaster)
- id 695d8de5-b83f-48e2-b425-8fd30b5e5995; Sat, 12 Dec 2026 11:23:21 +0000 (UTC)
-X-Farcaster-Flow-ID: 695d8de5-b83f-48e2-b425-8fd30b5e5995
+  by internal-pdx-out-002.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 11:23:56 +0000
+Received: from EX19MTAUWB002.ant.amazon.com [205.251.233.111:3392]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.42.165:2525] with esmtp (Farcaster)
+ id e11b49e6-4a34-4241-bd7f-78f9169d694e; Sat, 12 Dec 2026 11:23:56 +0000 (UTC)
+X-Farcaster-Flow-ID: e11b49e6-4a34-4241-bd7f-78f9169d694e
 Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWC001.ant.amazon.com (10.250.64.174) with Microsoft SMTP Server
+ EX19MTAUWB002.ant.amazon.com (10.250.64.231) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Sat, 12 Dec 2026 11:23:20 +0000
+ Sat, 12 Dec 2026 11:23:55 +0000
 Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
  EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Sat, 12 Dec 2026 11:23:17 +0000
+ Sat, 12 Dec 2026 11:23:52 +0000
 From: Alexander Graf <graf@amazon.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
 	<arnd@arndb.de>
@@ -91,9 +91,9 @@ CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
 	<mknaust@amazon.com>, <nh-open-source@amazon.com>, <kvm@vger.kernel.org>,
 	<virtualization@lists.linux.dev>, <iommu@lists.linux.dev>,
 	<linux-mm@kvack.org>, <linux-doc@vger.kernel.org>
-Subject: [PATCH v3 15/23] nitro_enclaves: Put the CPU pool back when the new CPU list is refused
-Date: Sat, 12 Dec 2026 11:14:05 +0000
-Message-ID: <19a3753fe19bf02bf60edced37cb71a0ac09bfda.1797067714.git.graf@amazon.com>
+Subject: [PATCH v3 16/23] nitro_enclaves: Initialise the CPU pool mutex statically
+Date: Sat, 12 Dec 2026 11:14:06 +0000
+Message-ID: <35fc61201bd3511cbb41e8d5ab0fe721d259b42c.1797067714.git.graf@amazon.com>
 X-Mailer: git-send-email 2.47.1
 In-Reply-To: <cover.1797062400.git.graf@amazon.com>
 References: <cover.1797062400.git.graf@amazon.com>
@@ -101,21 +101,21 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWC001.ant.amazon.com (10.13.139.241) To
+X-ClientProxiedBy: EX19D031UWA004.ant.amazon.com (10.13.139.19) To
  EX19D001UWA001.ant.amazon.com (10.13.138.214)
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: A74D240009
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: C886C160006
-X-Stat-Signature: qwnf75mfz9pqh3i1p7zentqc53p8phwd
+X-Stat-Signature: 4ahdjnbfzutyh76krg3ecjnwd6f5smpx
 X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797074602-657649
-X-HE-Meta: U2FsdGVkX1/ZZyDV7dLofesQi+Z9IgWaQly+Vulsk66LGKttHJLfDhCVXCi4R3mdo132BAftpvY0fMJcbxh99Y/1jYdv24mM3kI3hO5BCogNAqbcURuAtJvpfX4mO3UypHuG3Rfj0RvrUK6FOqhPmgkoTxUIOvklCDpmvo7TMDtcLuEc6Cf2+dZtXhJnYSWQrgIFHwdAQTBsS/1h/EkRHnZ5w/WPl7U3zRh4HwCOwTEQIvm0JSzsXIxCx9fgJqeXqCsWd46jvGruk3MEFpqrZVSTpfJO6GO+YeuPJgLxknjMA1FuWgiI6IQKBqy+FCzvyN/6C1Hn/SR2oTyMEZbAmdyejVjQgCr6yHYLoJGKbj1mc/a6Xns73o/MFikBqvCf167mEa/vW7yKZ5yzlybTOmCTd/l0426z3Y/QFVRR7k1GvcIZrSVPTQgV4bHDcAsF21UfD3EBdIK6utbxKlFexnlPjdJRSq80ubWUVvhe2TK+GdpbFFmuGetFJRg3qV15qXVmZHtDHy4C9yLniIsPtUAOh+Htxc2JnZ9a1f7X0+eNE0C1+qXzVZN4UWpmMZEPQ9udAvrLMRLcNCElxcoIpawGBZXJGH6aLPnqhtGwGIQuhEgTmdfBNobThKroEOkV+zDVuX+Y80Eu2pcsGMMkCtqeO/V5c/zT+Q2alG+AqknyGLEukLwh5DUIJ9aDwmpNhyrla31ukqHEz2S8XeY7DtjF0jxf56i7grJO1xb0k2KSMoZJfWnqxrWXGJC7JSEKJz3sR/q2RJFgU1YJwoRpYaPuUFgA6SQpUypKa2VAXOF+Bj4NngU6MAzeD0e9kOrbmtX24h8o/CeI4dxOlzyNhUWpYjnC2CfuuKWXzqKdDt2OEUu+HIH1ehYDyu4blZj8eo7bSR/u3PfRYmRN5O/YsEUBKoIBrdiCsilCN8W3TZWAuiXe/mAi39G3sWcVXUE9f5SH8wT9czEOrdziqEL
- x8zDp9x8
- y6rHMp+LECuSFrnJ8hgVQuX3JG6AMI2w51yvJiuWV4u6EH91anhh6iE1BgVXjDUZWiAb2YEHeZyxBndFyR7RLUuQVeKpQnFXst0OgPM1ziZtkxy1pxZGv997rR7QZMSPNYAiV7Q+tu0AAlchFJS6aCJ3oPlvucjx2OOALuCrBp0t4bpSiewjUwplq7rAYyQxNVQBBYikGt1xCZE/zqdEkZRR5jst2565/JRraXaINTMcwS2ZmJfGJzY2s+atSlCeEiaEJ2wmU5/j4JJeupn6eL0c63udvYR3aNdNzB+I+cGw2UNbS76DmCwI/19NGG3bPNj0ii+6ss+RYuJjs06j+TVvLpanU/4vtndk7uzZkmI/pF/EMt9IQW2BC70lunRA1Gcr2o0bxf8vA//d84sAOwsz8p5MIann+gOJpGBWrtnZZWigC0tp6IbXlFwc5zAAtr5f5J+2NvpE/ll83aZgu/3uyfHH/ZsEt7eRnmm6XUXhyWPkANJn908ES1P0LwAqCXypaxqyirT8VoTOR2vPVGBPUVVAF9Aat4zGWhMXlbXLlhMgS+gU96TpZJDzfUlrPWUolSdK3qc7YGxSyc8ypQjQT9rz4J8DcuV16Z5lUN/VRedDa4J0d8LLqc9TEqFWF0O/fFQXeyGcD+M393YC67/kt8ARkBFIGX5RMwVs3OQQupAZDjbpkNy//tHaBpr5loAwbCleVELiNnTaBiGqiQX4p1/ZpfaJKmrDnPEGuFe+w3c9DOlbliZZIA4JaAz4Nqun+aOoPezSwRVdwEL5FNHjEbWxeuU7TyhTlFZnqlPg7z1U+OSI2u7SG/h1k48dCcR7Pk3cRUXcvYLXzPboR5l9sJbMAWA66ETiZGqX72eAv4yx/FCRf8qW2kUwUJEsU4dVKQQ5u8BHbfADboaE32XDGM3PlgGFRh4+b38VbcdJNnMJp2UFKADMR8mwBupODh5GPMah75MSCHdY=
+X-HE-Tag: 1797074637-112465
+X-HE-Meta: U2FsdGVkX19o+Hm0oaoIMz+AtbRn5o7QPt2x4BKO2t6W7lec3z8HRJo9b/hjxb0BzOqjKgg55Rb+DcudnBBc4SvtA4CaWoDaNzpaUkwe7l4ma8dvJdoPlxSsa/d8ouptPz6gthl+QJAzo9csiUCzLnegZpM37tjgkq8zqAJJvdnq2BLi4yGtdyDCwTu2eJYotHzyDyI14KIVDoPj8m65P9WDr7LwYgojeyolEXu2Qli/d6Wbf2Oi7K0YvFfrtFE/VvHwLaYAV3TFS0NypT3670CWaMEJyydfooIseNINzvVscwOeCVAoOfpGMqWHwTqQkixEjNUMInQ1/13FTvO5yt9c4/TI50hXIK3cvf/xiQ5EmPSIgRnRyLWpDFT5SQftr2/zXQYycWCpB6kypM0Lkvz7ph0nxtiZqHa1KerXNZIEv/UNyRg0Jqswv8jdwM+A29Q2/50rIniElWO7vrlU/oUoiVftkxTa+WcFu6PRMUbn4f4gSw0p55SibxawTwswjxI80UlEjV1Kukm3Rk6JfPKQCeoCqOPwW5rEiDW72SqB2T4p6kHOQlF2U1dhSViGFtR4qNj9ybqXW8HNHMou/WdETaUvfR18iHtX+reT6jZ7K6bMOb1XkGgmHI9QZSQeyWA/O5V9iMjDh+e0aNLGJFVF+FaSKCB1zdZvVKCk5xIWwZ1QpIXptCQwapmcRVpEOTsW0UhnHrKftQ5w2ldHdQUBGnlhz0r9vF4Rnlm6qtYshHxff+7dODpYuNnAcOw44+5HPNn9eqj3mxGEp7jWghN9Dzb2Cw2RrY9ntGo3UUikrsNEvpq9V1t2tIhkhh6WUhGiVBLDzQdTK459KYpYp2JTl6jxTaptCjxZT9FgIcZG381vTQcXxfVNS6jSYmq+HOBKLmLTmPit1iNLc2fJQHFzp4pSqAoW0nhboy6+FxqNWRXyyENMzOqfs0kCglkHm6cxG+9EQfhEnkRU60m
+ g/EWBwdp
+ jpiIQUAt21M01NC3it06juT4byVIuDs49EMSc0hIJr9iiiWiI8Y/mFrDuPcKWh+XdHNOgXN7t8R3/Cp5MCu0AFTOWv59SrvEwGM8HqOhmttl3augaKFQFVa6fOuqwxc+y+jXc0sSk7EWOoXrNZKqif2OamP3/fpoyQlRgXKyI+QqlEkq8XJx8SSH5g5/bEVA7D/qrZodkerKczMTw4Cg4OJjDeSqLqLPHD60WmLggrac3ZBMKYdUT/5vIJBLvp8U3mxTZUvymG6Hru7kEkKI//rdzTWjGEYqMw1jtsl2G6q0ZTBAKbxy4i6mS8XGoIbdgpnC9iLRvY+Vvz/C1ZHAPnsC7yzEupCF/g8WsuTFYpJF5N02EwihbVcxiA2tUbCHu6L6zfzHBonqmVNeKQQwqYNgxRw6IB4muqqS1Vofp1ASKD+CiPuO8SIXsRWH6NoUPjupYHZ59lamEt686+pcjSocjI2cfDY2l+9IC+e+r/B/0IHfrOqdwI5RfmT50iiyslZseMvFXjYiYDkmuye4Ked42NlVMvc+YT7u758uAW4D7dCFyOEuReCkGaFMFSwzWfmCQslRjvLPim0n9y+kIcRyJ7BtTJTqTy1nsbrtaX5MzCpZAX1pJjXuDY8kdRokxH8m1bV4BfT4yaTmgM7dn6CMuueo52SjdM8Gs+gIq4DZM9qQT080VrZ06VFt+q9quCUA2/iXYnu73d5UqPISAbKv+3Sg80RlSVqUXWKQt+T3Dn+MNMpYq+yIhvIhkjgEsZ4jmuZxBsdIAfXxBXa6mfs/3velx5xW3i7/sD3g2wfSmSkU3j1WdlSHs+LqEYndCTnACIu0W/gUuterBn9JUGLKw6bI8gY+MdGT46uy26eb5h/LI153LdOtFCvAUYlwFFlJFYQXc4pka1fLipdeeE+7h1bZdYmKdqc48uofalosza+MBJmNTqeW3og==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -124,123 +124,40 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-An admin who writes a CPU list that the driver refuses, for example one
-that names CPU 0, leaves out a sibling or spans two NUMA nodes, loses
-the pool that was there. The checks need every CPU of the list online
-and a CPU the pool holds is offline, so they can only run after the old
-pool is torn down.
-
-Snapshot the CPUs of the pool before the teardown, and set the pool up
-again from the snapshot when the new list is refused. Where that fails
-as well, clear ne_cpus so that it does not name a pool that is gone.
+The ne_cpus setter can run before ne_init(), when the parameter is given
+at boot or to modprobe, and then takes ne_cpu_pool.mutex before
+mutex_init() ran on it. Initialise the mutex in its definition instead.
 
 Fixes: ff8a4d3e3a99 ("nitro_enclaves: Add logic for setting an enclave vCPU")
 Signed-off-by: Alexander Graf <graf@amazon.com>
 ---
- drivers/virt/nitro_enclaves/ne_misc_dev.c | 43 +++++++++++++++++++----
- 1 file changed, 37 insertions(+), 6 deletions(-)
+ drivers/virt/nitro_enclaves/ne_misc_dev.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.c b/drivers/virt/nitro_enclaves/ne_misc_dev.c
-index 703b92e5d0d68..6a5348eca9c60 100644
+index 6a5348eca9c60..79009c5b572b7 100644
 --- a/drivers/virt/nitro_enclaves/ne_misc_dev.c
 +++ b/drivers/virt/nitro_enclaves/ne_misc_dev.c
-@@ -427,6 +427,24 @@ static void ne_teardown_cpu_pool(void)
- 	ne_free_core_slots(threads_per_core, nr_cores);
+@@ -125,7 +125,9 @@ struct ne_cpu_pool {
+ 	int		numa_node;
+ };
+ 
+-static struct ne_cpu_pool ne_cpu_pool;
++static struct ne_cpu_pool ne_cpu_pool = {
++	.mutex = __MUTEX_INITIALIZER(ne_cpu_pool.mutex),
++};
+ 
+ /**
+  * struct ne_phys_contig_mem_regions - Contiguous physical memory regions.
+@@ -1999,8 +2001,6 @@ static long ne_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
+ 
+ static int __init ne_init(void)
+ {
+-	mutex_init(&ne_cpu_pool.mutex);
+-
+ 	return pci_register_driver(&ne_pci_driver);
  }
  
-+/**
-+ * ne_snapshot_cpu_pool() - Copy out the CPUs the NE CPU pool holds.
-+ * @cpu_pool:	CPU mask to fill in with the CPUs from the NE CPU pool.
-+ *
-+ * Context: Process context.
-+ */
-+static void ne_snapshot_cpu_pool(struct cpumask *cpu_pool)
-+{
-+	unsigned int i = 0;
-+
-+	mutex_lock(&ne_cpu_pool.mutex);
-+
-+	for (i = 0; i < ne_cpu_pool.nr_parent_vm_cores; i++)
-+		cpumask_or(cpu_pool, cpu_pool, ne_cpu_pool.avail_threads_per_core[i]);
-+
-+	mutex_unlock(&ne_cpu_pool.mutex);
-+}
-+
- /**
-  * ne_set_kernel_param() - Set the NE CPU pool value via the NE kernel parameter.
-  * @val:	NE CPU pool string value.
-@@ -441,6 +459,7 @@ static int ne_set_kernel_param(const char *val, const struct kernel_param *kp)
- {
- 	char error_val[] = "";
- 	cpumask_var_t cpu_pool;
-+	cpumask_var_t old_pool;
- 	struct ne_pci_dev *ne_pci_dev = NULL;
- 	cpumask_var_t *threads_per_core = NULL;
- 	unsigned int nr_cores = 0;
-@@ -452,9 +471,15 @@ static int ne_set_kernel_param(const char *val, const struct kernel_param *kp)
- 	if (!zalloc_cpumask_var(&cpu_pool, GFP_KERNEL))
- 		return -ENOMEM;
- 
-+	if (!zalloc_cpumask_var(&old_pool, GFP_KERNEL)) {
-+		free_cpumask_var(cpu_pool);
-+
-+		return -ENOMEM;
-+	}
-+
- 	rc = down_read_killable(&ne_devs.lock);
- 	if (rc)
--		goto free_cpumask;
-+		goto free_cpumasks;
- 
- 	ne_pci_dev = ne_devs.ne_pci_dev;
- 
-@@ -512,6 +537,8 @@ static int ne_set_kernel_param(const char *val, const struct kernel_param *kp)
- 	 * device_hotplug_lock, which ACPI hotplug holds around the probe and
- 	 * remove callbacks, and those take ne_devs.lock.
- 	 */
-+	ne_snapshot_cpu_pool(old_pool);
-+
- 	ne_detach_cpu_pool(&threads_per_core, &nr_cores);
- 
- 	if (ne_pci_dev)
-@@ -529,9 +556,10 @@ static int ne_set_kernel_param(const char *val, const struct kernel_param *kp)
- 	if (rc < 0) {
- 		pr_err("%s: Error in setup CPU pool [rc=%d]\n", ne_misc_dev.name, rc);
- 
--		param_set_copystring(error_val, kp);
-+		if (cpumask_empty(old_pool) || ne_setup_cpu_pool(old_pool) < 0)
-+			param_set_copystring(error_val, kp);
- 
--		goto free_cpumask;
-+		goto free_cpumasks;
- 	}
- 
- 	rc = param_set_copystring(val, kp);
-@@ -540,10 +568,11 @@ static int ne_set_kernel_param(const char *val, const struct kernel_param *kp)
- 
- 		ne_teardown_cpu_pool();
- 
--		param_set_copystring(error_val, kp);
-+		if (cpumask_empty(old_pool) || ne_setup_cpu_pool(old_pool) < 0)
-+			param_set_copystring(error_val, kp);
- 	}
- 
--	goto free_cpumask;
-+	goto free_cpumasks;
- 
- unlock:
- 	if (ne_pci_dev)
-@@ -552,7 +581,9 @@ static int ne_set_kernel_param(const char *val, const struct kernel_param *kp)
- unlock_devs:
- 	up_read(&ne_devs.lock);
- 
--free_cpumask:
-+free_cpumasks:
-+	free_cpumask_var(old_pool);
-+
- 	free_cpumask_var(cpu_pool);
- 
- 	return rc;
 -- 
 2.47.1
 
