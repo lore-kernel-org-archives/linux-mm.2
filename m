@@ -1,104 +1,146 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id F2939606A31A
-	for <linux-mm@archiver.kernel.org>; Sat, 12 Dec 2026 09:19:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 759EB606A329
+	for <linux-mm@archiver.kernel.org>; Sat, 12 Dec 2026 09:27:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ePX65mc8
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JfFF2WuA
 Received: by kanga.kvack.org (Postfix)
-	id CE1D56B00EF; Sat, 12 Dec 2026 04:19:43 -0500 (EST)
+	id 9983A6B05B2; Sat, 12 Dec 2026 04:27:06 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id C93596B05B1; Sat, 12 Dec 2026 04:19:43 -0500 (EST)
+	id 949266B05B3; Sat, 12 Dec 2026 04:27:06 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id BA9926B05B2; Sat, 12 Dec 2026 04:19:43 -0500 (EST)
+	id 837876B05B4; Sat, 12 Dec 2026 04:27:06 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 995BE6B00EF
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 04:19:43 -0500 (EST)
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 137326B05B2
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 04:27:06 -0500 (EST)
 Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 88964C0C05
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 09:19:42 +0000 (UTC)
-X-FDA: 85534783404.23.B7A6C09
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf02.hostedemail.com (Postfix) with ESMTP id 0A82E8000F
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 09:19:40 +0000 (UTC)
-Authentication-Results: imf02.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ePX65mc8;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf02.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 8F4631208BF
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 09:27:05 +0000 (UTC)
+X-FDA: 85534802010.23.653F03B
+Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
+	by imf14.hostedemail.com (Postfix) with ESMTP id A3AAF100012
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 09:27:03 +0000 (UTC)
+Authentication-Results: imf14.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=JfFF2WuA;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf14.hostedemail.com: domain of lianux.mm@gmail.com designates 209.85.214.173 as permitted sender) smtp.mailfrom=lianux.mm@gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797067181;
-	b=yxBeB695tsZ+akffm6IsAlBv5+e7FnXWDYQLYxwJSsO2m75FCS40quFCkXdqgEy+z4QaE5
-	7HN10yEXOoXXViIFXtOgG9ospCvIEejMKPasZLKophYYgCNC3iXuCtNDHngeSn+NflAtfI
-	f0IavPCyAZaaMQmPcrQa7SeW0LxJ/Jc=
+	t=1797067623;
+	b=3yJNnLfIW0ye+CsWFNbS5oP0hwl/uqQJWN4cIUUxtnJ1SoX7Ac/kb/5h5mprJqO33ENE0K
+	PHEkz0B+7aq3dlDwTgNjMEKocchoWlRhljsWrSSdJoXG7tY6Mms/MB3NZKnf7oK5TDc16d
+	8JZjZaEcTL0SIBXm2BwpF+72fWmKDR8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797067181;
+	s=arc-20220608; t=1797067623;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=lX5kBasp274FCmf/+t55YPWrDHP7/lr/GQW118sa+SY=;
-	b=TZ4innLct84XU/IvRUIblWWi9KlFQaS58z3CIvfRQjj6S9FYuJoqfIaxHZfEOG3T/9gNIp
-	tYtNCuPLcsL7c85Rd2c1tVZrOThLn8IsaKRCwlx1zduvrj98BFth7jPsCNmVypGdYZN8/w
-	MASVS3s2bINKCFa0vOYysf1o0Ql7ZiY=
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=t26g/UdAl2h1LReUrup7Xr4G5JiZQ74GlWVdMbD3qcU=;
+	b=kkf+UnFzLr3mXm2um8BC60vfuqkj25xqG9VGeXDKFsNF0lACk9hOlTxV4ItDj1+ns0I814
+	P1d65b1avb6Uigf1esxMutVOEcyIkqDioGCV3CNyg9AABMzbfVO8SGFAXsUgglf0T2OWuR
+	JwUE2aB1UAFc99E/hwb7vuTPRJ/nHsE=
 ARC-Authentication-Results: i=1;
-	imf02.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ePX65mc8;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf02.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 3C09E4463C;
-	Sat, 12 Dec 2026 09:19:40 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE8A11F00936;
-	Sat, 12 Dec 2026 09:19:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797067180;
-	bh=lX5kBasp274FCmf/+t55YPWrDHP7/lr/GQW118sa+SY=;
-	h=From:To:Cc:Subject:Date;
-	b=ePX65mc8AQyrkEI14RPE6QUz00ikw6IjiB5OMFH5Bh6vAPVNaiLGF7vTfFynTUXTO
-	 Sg2kA819z9CsulVYTXEZtH/p2GlXR68dBSLYvsP8al97QRSLlHnFHnynO5JBvWYr8L
-	 zBxaqkdJNA7BsytdEX82wiUMGWCeWNOhyXG+jJNmNRbbiUq2PFEYd3UD5f8uwheXXk
-	 3+M6YtCV6OZaJjLHZAwvS8tajLZSRnLhsbTO2uEk0ExJYQTHoax1GuKUEDrsaMq+qS
-	 sgl27dM3xzDErB/QUDW2KTbhAe4PbDLFPEzd42N3+mdTinuk2A+OEl9BL1Of5CLPWn
-	 a70Chr/FqKKFg==
-From: "Barry Song (Xiaomi)" <baohua@kernel.org>
-To: akpm@linux-foundation.org,
-	kasong@tencent.com,
-	david@kernel.org
-Cc: hannes@cmpxchg.org,
-	mhocko@kernel.org,
-	qi.zheng@linux.dev,
-	shakeel.butt@linux.dev,
-	axelrasmussen@google.com,
-	yuanchu@google.com,
-	weixugc@google.com,
-	baoquan.he@linux.dev,
-	baolin.wang@linux.alibaba.com,
-	yuzhao@google.com,
-	kaleshsingh@google.com,
-	mason@kernel.org,
-	stable@vger.kernel.org,
+	imf14.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=JfFF2WuA;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf14.hostedemail.com: domain of lianux.mm@gmail.com designates 209.85.214.173 as permitted sender) smtp.mailfrom=lianux.mm@gmail.com
+Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f1a4443407so7650735ad.3
+        for <linux-mm@kvack.org>; Sat, 12 Dec 2026 01:27:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797067622; x=1797672422; darn=kvack.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=t26g/UdAl2h1LReUrup7Xr4G5JiZQ74GlWVdMbD3qcU=;
+        b=JfFF2WuACA8ABQs1qYN9SAQNBgZf1qg0VLFi4qzEpGQvCF5ealA5u0hV9f3Qaqe3BV
+         4Kx8PgZ+F2M6+1nWJTj4fNDuCT5Sk7enRAqys1yWsWfN+IGBdKW1sra3BSvRlSR1CxT4
+         /3kGNx6hmnk2iSMp/CqqzBkA9ArVyWMIhUnkHLW646TVLAeD7g140dcyeqfDEwmFA1X1
+         AK5Q0UIVjKRgbYfJ1l1L+GKCYus63E5GWNUSO9ubdAxe2rO1STyTt2b6eFQCxO1cJSHX
+         8CYvv40toqrVdkNZFDfcoR9uHCTmYzgVYroHxhPzOFCzRRPu1s08qqR1jGP4pCMl4HOX
+         bK+g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797067622; x=1797672422;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=t26g/UdAl2h1LReUrup7Xr4G5JiZQ74GlWVdMbD3qcU=;
+        b=YXg20//mwGm0ezFhNw9gFKRhWva/MpuwWgk+nxBVlAhldoO69noPLabaykQoozgEAC
+         LeyXCQJ4oeCy1L8A+3IKppo6DLqyj0g8NuOLqKD1QZ0ejFLrlqpy2hNAT7+4rbW0plZt
+         p+DPOs1hPdr3mY9emmbSNePxC4x7qijMQcdnUuFe/wJ2kFVyKwLYnmC97X3KdtNIXOk5
+         HAtf6WMzBpt4hA3PMOi3ykXKC57VUa+bhu/ZZCVM/E5Bk08kKt56B9ojijlcHHZCTptw
+         /IomjIByF74xBN5vNeE7vjsG0UG6XYWK+CEqNmdAQ0yhv9UF6agr6jTOk+yNbvkxtHjA
+         laww==
+X-Forwarded-Encrypted: i=1; AL+hErGA5YmQTUdiszaqX9EYuBrXwBDzt92GJAngSePUm1xwnOZUjBBpAFV1kJi+uqtVqZuVHdQnB9e5fg==@kvack.org
+X-Gm-Message-State: AB4q+uFsnsSM7V/VZPI/On5l8EH08e4n+5tNWMZTzx/hM8OKLAa0zd6E
+	WXqvl0bwM8NVgnqWFRwdl+0HaeM9dpjGsO7VbVXiL7sXOtZcZF203FJ1
+X-Gm-Gg: AZFdTZel22DVK2U6AoHaBRi7I6b1QbImg6B5WsXLHmPiuSV/RZt/CGNBFEHYsZyio2+
+	Dd+bJR36ZpLXyg7IMoAvf673oAlkBswBlKiGFr4MeRVneF0SUjYPU/XYmRVDdm9wqa7ZlWgCzPa
+	BhWFSDqfLo489fdLLAncpoFBp3Qfs17WbbhGF1fChg8qvqLThSUBsvXkjncVt8yV26LfaEhiePM
+	+KttsuJcXSZjotUsDfzmEsuJtUHVKXfJzalbLNnmYqZwPPeYo8uI4RCl0eYlzNN7fDRmx4qc7uE
+	MF48SHa00FFP++3M6STXb+l4TbKgN8dRma9mnxCCFnH7A9OqmpjLGInaBKh4JUo19QiYHZY4d56
+	x/Lfz430h/qZQFtzrIJ5A2mg3F/epxRu3vg2dINHceJEJdfyrpwMld2T/G9yJE/HL7TcwFCtxtz
+	fNBOECwdDifoxC/fohNd/xpkCK/CgeDl31fH76Q7QMrqR13OToHvnZKelnmTW+JVWwXC0j+oLIL
+	c6xyAhuQ9ew/jVBDWvWTnleZ8hYKUiWqgQd3k+rvvP3EjY33Gi9fZuUk+z+19KwfcMyMX2sceKZ
+	YI+DYSYKbmFMnYXJt8C5i9J/aBBCnULxXqKzDph0xW6OFfQXKSWG1VyAp7MN65uJQKsAw3udF21
+	v4TTXcOk=
+X-Received: by 2002:a17:903:4b2b:b0:2f3:e984:8a12 with SMTP id d9443c01a7336-2f4a94f2111mr3994495ad.47.1797067622532;
+        Sat, 12 Dec 2026 01:27:02 -0800 (PST)
+Received: from HFGF46V04Q.bytedance.net ([203.208.189.13])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4ade703bcsm2242515ad.56.2026.12.12.01.26.53
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sat, 12 Dec 2026 01:27:02 -0800 (PST)
+From: Lian Wang <lianux.mm@gmail.com>
+To: Kairui Song <ryncsn@gmail.com>,
+	Aveline Noir <jm5905938@gmail.com>
+Cc: "David Hildenbrand (Arm)" <david@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"Jan Alexander Steffens (heftig)" <heftig@archlinux.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Michal Hocko <mhocko@suse.com>,
+	Oleksandr Natalenko <oleksandr@natalenko.name>,
+	Qi Zheng <qi.zheng@linux.dev>,
+	Wei Xu <weixugc@google.com>,
+	damon@lists.linux.dev,
+	Suleiman Souhlal <suleiman@google.com>,
+	Baoquan He <baoquan.he@linux.dev>,
+	Yu Zhao <yuzhao@google.com>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
 	linux-mm@kvack.org,
+	"Liam R. Howlett" <liam@infradead.org>,
+	SJ Park <sj@kernel.org>,
+	Brian Geffon <bgeffon@google.com>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
 	linux-kernel@vger.kernel.org,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Yuanchu Xie <yuanchu@google.com>,
+	Steven Barrett <steven@liquorix.net>,
+	Vlastimil Babka <vbabka@kernel.org>,
 	Barry Song <baohua@kernel.org>
-Subject: [PATCH] mm/mglru: reset the Bloom filter under mm_list->lock to avoid a memory leak
-Date: Sat, 12 Dec 2026 17:19:33 +0800
-Message-Id: <20261212091933.58467-1-baohua@kernel.org>
-X-Mailer: git-send-email 2.39.3 (Apple Git-146)
+Subject: Re: [PATCH] mm/mglru: clear the idle flag on explicit folio accesses
+Date: Sat, 12 Dec 2026 17:26:50 +0800
+Message-ID: <20261212092649.40485-2-lianux.mm@gmail.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <CAMgjq7Cx0NRNQvqZ1jw-FuFnMbGLrUgKrTf_s6uwVPT8Vy=m6A@mail.gmail.com>
+References: <20261211-mm-mglru-clear-idle-v1-1-935825d3a967@gmail.com> <e1103b8e-e943-4b95-a223-b68447a24da3@kernel.org> <CAMgjq7Cx0NRNQvqZ1jw-FuFnMbGLrUgKrTf_s6uwVPT8Vy=m6A@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: h9w5sxn1495eqsampgcxbpgnefcdyawm
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Stat-Signature: 8b4smmzjstctm9xha7i7ep1jcjbaznhr
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
 X-Rspam-User:
 X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 0A82E8000F
-X-HE-Tag: 1797067180-474783
-X-HE-Meta: U2FsdGVkX19unRK8jGk8TBV2iH3csTMob1EWd/3H3LyZb2XiOh/C2Y1aRS/4p6ZYEC0BVsCufzmXWehBaa6gXq6yzPfF4Cx+SrWovDyqXGVWlMvRj24TKwI1HMXGf2oHeJl5v+TyycSkKgoxKqUKQWUL5IucqqVpqCezfz5sptX+I6GkggkyS7HOA6Vt3srLDrUfKlf9L+51xnQKpeQlijsKF6JvfqVk+AQFaPuYEG7qLC1ahBeeCs6Y3qRkuGxvDPTzJ9AAPNzwUOqvXA/N7+pem3JyNDQs13eDxiUmk9jfHaekBtuWJMkA2MjAeWDsiQ1C+AalgXXpvZ5TuwNKxVVttBhvxPAiPIX8jwGdHmmY8fiw/qSPl9TKi7kRFjmnwbQEkpV6jQ72rLoYxi/svTjz87xlbOgEg8psTY1P4CTfCxu/UsDV7PlpaoOOBkqwtll/g27Kl2XD/c17CEgVgrqSJLXPKbwtpHgxQfGlBG3nc9LE6qSmOEWtDb7f/daX/+Jx0clLCZByflYoNdIVmpAU++Pgns7xBYRg0heshH8jxhf2fe9bFKI2ICIsLmTyC1k8kgol2V1S/2tgEdFWH3lHyjLhLkPgprhC6wnxoUQc0YkIgogbpePjSNgo3iwE4GwiQYmg88cFVc9FQgB1mi3sLIz5ZdZ+8/afQEv2hE7TAjmsccVv0iR1x09rQLGxg9H0cLQhvdn2nXCTmmYO8e6eCfNoq6GZqOftS2SGhYY3R6VHkPFeNYAyGLuJ/fJn0RaR2lwelvKCF8HrYF/FuSMszGq1ax4pROMzEWbXL6x9KMBzMTAy8RqCWjvp8m15VjqhIBRqrDFN9t8ju+/aeIIhpJ393m+Cc6+l5ss4GUdYnC/FUQAS3nGSfagkYyP0kT3jjNbV61y4LwhIrRR31wFuKopPTzKfZ3SLsIu5QJmPEaKRMC/6507j4FvYRTppfTpIrwkS/InEbyjAXZg
- qRQ2Skr4
- Ipc8KyK+qidZb4dx2fvgZJ/9nn/rEQEfPx9aGVpStkr8LrhYj6gj5SqYAvX1tY3jvmWhkVuUsbZF8QclubvI7OarTKdicHjRKZ7HiHjt505hudOlH8470nYkfIQgnZSP+xtBlcP612h85HwADo2lYzyhmHuTMbdX8ZIe7MD1R9my66qbEBwFSio0dKgsGjBSnn88f1LnUOusSQcV63aDQgackw0yeec4cVAOpSz2DXZ7jKzohNteckBGPCJTrEBIaqzdLdp3suRCY0HtbX9df/vRaKW9ADhCiXF1Bk5SBB5C3AWc1OuDcBtKHbdF9e02ifHmIsALtuvaKImDIQ681wGS5NeaeQhWZI2Q7PYQczkN6TWq7N/Ui4iwbBLpBa4dYtpbue0LvoZsyXD1MaNNxre4dxEa5i68vqVqkiw4pzASlWc97MYvLEGCFRHMU94b5GWyeL5+giFyrtamy8KD7FImxpMkYkVVFd3ULoEq+UrIAp4qA3PbGTBKvW7CM5ob+sE6g
+X-Rspamd-Queue-Id: A3AAF100012
+X-HE-Tag: 1797067623-83235
+X-HE-Meta: U2FsdGVkX18Szm2hkEKsUs7/wQT3Su1PpsCLya5cCmSjEDd3arOhfn8pr+EezO0vhkiabmijixSh3rgk7PqByw8ZmH/VC/MO3fzFdYXAn7gc2TTuE1NecBOKayrsZEquLcJP2BgEsp/f0YEO2IAOq57Bf5/MTApyyA5HmL6rJim/Qp0LDROw1PT5ouZ/27IYg0O6yKuaWL6MuowUslt40YvLiesJiPcZe4p5QvelGmoKV0LjKt4ucE3bl2Ui6FnkuVo7VBKGKBgEihamIFpfLB5hI4Ryq05kzym4drBHEkByjdcxnUxYZ+LNfYvTPavKSxeJOk70haTYKtr+zTq9E3M/hr9T01/5dAVCRljQEV7mDLhV1M5jOK0C5TGuUzLv9FpptnlAwS/g7ZPotC4UX0oaWQoDR1LQcEUwdJhPs+ARa1P8Ndyle+pDCpl9cPkVtjdgp+Om1GtXaxyaTrT2Pktw2UPYHLcbLGELrsXubjAqKcGihhOz6TrESrYqxH3kGL7dv+ZTCPkJ5PzuSjcPzBCUYB23JfRdx9FptZjOboU0Yu/AM8iobI77Shi4cgJ2kFD+ShWIj9TMGTDH58lVal7kFHXGE8VD6TwhU+P1gyP8q5Ls3vjkF+fTezcdoXAq6e3UrmdgbzzxXlPmOhOuwDym4iVTL2f5yJ9kuiWGebu9El8DfYeqQDm0jfU/qSEmm4+pqJzFSWusgil85e6tzAX1FpCWNwCCNqtpLbB45xEhRWwepMA9TIv+4D3WzWI5Eq9sUT9PYpGeH6VeaeZQP+zIOHkEHTwbMyLmZb5OmIUnI+anfzCOW3OAshuKt/yXYNH3twA+9LjGscFX2XR6Fyu4JHpb3YrxBLmR94rV5Ywr3Y+VzeIHS0EiUibk61PhErObPPcHTGvopJwdGpcabwI4WvZfrL4v+2FFmL7+Cxy6Ib6SGS+bYjgW63cGqRd6HKXyvmOaRo2Lhso4BIy
+ TGx11XF0
+ DnWb4U/g/cQfmcEGtzyFR+06gimT+w+hJLpmQ/+EK3CQxdies7eNCZk7IUN5ugcuVPfa77PK09+RGVfkmW49pRwuIIxDWXHUir3YWoftnFm+Wtag3JUFiwk+CNZwjyEne0UEESHIFQ5OAhmLocVQWS8vc4YQKrFLCu8ROn2njarc/hH2349Q7ednDgbnQ5JII6DJT6oXwN9DSkOQ0hXJfdRl77hnoRX1nU6ItpNOE7ulzdvOJykJ16859jitLGH6+GzkRy8ie/hvvGUnnkqm+RPx9r1tvMUxE6erBMnTHB4PGjG9s6KjG2iUD9I9Doe9Vvs7YxiF2d1RYoT4EROUi93SBAr1/i7xnzbBNt/nJtL2cSv4H5CVA+NHga6+7f5FcNUU16WJdBUES5ssEoZE7jBi9fGXKvkc9lfCF0jMWXAXXBs5Sp7UbeFzGal00rkib3y46aOfzOYBe71m0mCl3a4tH/vkTH8tJZ/p8vSUwrTECurCnieM9hHbeOHc4I50QRTUhPG/OeQW7EnLBf1uwhrZse5aY6YpbpeCKxu2hHG5zg6SkqKP7m70NS81KxR3mcdwcEhRSgvTTYB3eiUW7aiZxzeFE9iBnXPDgOU+Ay1I6FHk6Cgy524eAYsrEO0dVASlVergFH+HeStU2/4bodwwgv1N3EbH8ksBuYF40Bb3PCHk/vCq90UQFYA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -107,68 +149,30 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Chris Mason <mason@kernel.org>
+Hi Kairui and Aveline,
 
-reset_bloom_filter() leaks a Bloom filter if two page table walkers race
-to allocate it for the same lruvec.
+On Fri, 11 Dec 2026 02:27:03 +0800, Kairui Song wrote:
+> Hi, Aveline, I think we might still have missed the page table walking
+> part?
 
-iterate_mm_list() picks the first walker of an iteration under
-mm_list->lock, but that walker calls reset_bloom_filter() after dropping
-the lock. lru_gen_del_mm() can move mm_state->head back to &mm_list->fifo
-in between, which makes the next walker the first one too:
+Yes, I reproduced this. The walker cleared the PTE young bit but
+left PG_idle set, so the idle bitmap missed the access.
 
-    walker 1                          walker 2
-    ========                          ========
-    iterate_mm_list()
-      spin_lock(&mm_list->lock)
-      first = true
-      spin_unlock(&mm_list->lock)
-      reset_bloom_filter()
-        filters[gen] == NULL
-                                      iterate_mm_list()
-                                        first = true
-                                        reset_bloom_filter()
-                                          filters[gen] == NULL
-                                          filters[gen] = bitmap_zalloc()
-        filters[gen] = bitmap_zalloc()
+As a short-term fix, I tried clearing PG_idle in FG's existing
+cmpxchg. The bitmap then picked up all 128 pages I read, without
+a separate atomic clear. I can send a small follow-up patch for
+the walker if that would help.
 
-Nothing points to walker 2's filter after that, so it is never freed.
+> I'm thinking that with FG, will we be able to simply get rid of the
+> idle bit, set idle will be just a folio_inc_lru_refs with a special
+> flag as parameter (lazy promote that folio directly), just an idea,
+> will that work?
 
-The fix used here is to call reset_bloom_filter() before dropping
-mm_list->lock.
+Longer term, I think using FG to free up the idle bit is an elegant
+idea. Kairui, if you're short on time, we'd be happy to help with
+the implementation. We can also review and test a prototype once
+you have one.
 
-Fixes: 7f63cf2d9b9b ("mm: Multi-gen LRU: remove wait_event_killable()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Chris Mason <mason@kernel.org>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-[Barry: Clarify the patch title to highlight the memory leak]
-Signed-off-by: Barry Song (Xiaomi) <baohua@kernel.org>
----
- The patch was originally proposed by Chris and passed on to
- Kairui and Barry by David.
-
- mm/vmscan.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/mm/vmscan.c b/mm/vmscan.c
-index 5f95176f7969..73ec56bdc4eb 100644
---- a/mm/vmscan.c
-+++ b/mm/vmscan.c
-@@ -3428,11 +3428,11 @@ static bool iterate_mm_list(struct lru_gen_mm_walk *walk, struct mm_struct **ite
- 	if (*iter || last)
- 		reset_mm_stats(walk, last);
- 
--	spin_unlock(&mm_list->lock);
--
- 	if (mm && first)
- 		reset_bloom_filter(mm_state, walk->seq + 1);
- 
-+	spin_unlock(&mm_list->lock);
-+
- 	if (*iter)
- 		mmdrop(*iter);
- 
--- 
-2.39.3 (Apple Git-146)
-
+Thanks,
+Lian
 
