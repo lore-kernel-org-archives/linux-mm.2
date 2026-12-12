@@ -1,73 +1,73 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 50C63606A31D
-	for <linux-mm@archiver.kernel.org>; Sat, 12 Dec 2026 06:10:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E0B4E606A31D
+	for <linux-mm@archiver.kernel.org>; Sat, 12 Dec 2026 06:40:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=a/wnIMqg
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LBL6Btkv
 Received: by kanga.kvack.org (Postfix)
-	id 453796B00EF; Sat, 12 Dec 2026 01:10:47 -0500 (EST)
+	id CD2386B00EF; Sat, 12 Dec 2026 01:40:33 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 404046B05B1; Sat, 12 Dec 2026 01:10:47 -0500 (EST)
+	id C83626B05B1; Sat, 12 Dec 2026 01:40:33 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 2F3CA6B05B2; Sat, 12 Dec 2026 01:10:47 -0500 (EST)
+	id B9A0E6B05B2; Sat, 12 Dec 2026 01:40:33 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id F41ED6B00EF
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 01:10:46 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 582361A0B7A
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 06:10:46 +0000 (UTC)
-X-FDA: 85534307292.12.1BB7988
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 96B9B6B00EF
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 01:40:33 -0500 (EST)
+Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 6199C80C46
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 06:40:32 +0000 (UTC)
+X-FDA: 85534382304.19.71760F4
 Received: from mta0.migadu.com (out-192.mta0.migadu.com [91.218.175.192])
-	by imf04.hostedemail.com (Postfix) with ESMTP id 2786A40009
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 06:10:43 +0000 (UTC)
-Authentication-Results: imf04.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b="a/wnIMqg";
-	spf=pass (imf04.hostedemail.com: domain of muchun.song@linux.dev designates 91.218.175.192 as permitted sender) smtp.mailfrom=muchun.song@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+	by imf01.hostedemail.com (Postfix) with ESMTP id 3428040003
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 06:40:30 +0000 (UTC)
+Authentication-Results: imf01.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=LBL6Btkv;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf01.hostedemail.com: domain of muchun.song@linux.dev designates 91.218.175.192 as permitted sender) smtp.mailfrom=muchun.song@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797055844;
-	b=H7RKjZMaCdnvWzst2DlgiJa/4bE2r8H2byM0zd/8plJCbqf9s8jdxUk47Yw6JYVee4tI4b
-	EOCWykFTviOOaj4VE3ZxXKbK73ZG8I3Fu8Y31tRmqWlJvV2aa6owioS9SxegR4QVgElAka
-	1DpsXxJFEUcK7Zoj+JokNTXBMQIzXgA=
+	t=1797057630;
+	b=NyXf1xvEi+uWWyaCoBuGlmSySe9OXHAAAlY9QmJUF+ZJjD4dfDguWu8PcpLxrizd5GEEbO
+	rH+rVOcP+xMRBhRGeUUMauS4Yt4vAf5QryZs5/b1dSe/LJWpirbsNj2BTK8U9n74wW5Mbp
+	yrcA/1lb9JD/ZCm7gadLJ4tevLPBSWU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797055844;
+	s=arc-20220608; t=1797057630;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=WSbKwPWm2JigJERgEhDnf9dYpxh5SwixMTmo7UYVrtA=;
-	b=ZnYke4dAti49sHTfQmdi0st3Sv4SL0xAmGxYZkDPWPf66ZsS13a49TqXYMGcVBkkZJF8ib
-	qkaMWKYnkRzE3sGWRtQKOEIg8AwCkvHdzry7rNp+xabIKd2+IqVEWzW3neE2owx1zlOzUX
-	CuYE/GhWLMvFGiVU1MKpP4L1agjh27M=
+	bh=VkV0F58G8yPGNLbOIe3NEQ4BXGf2zS8xpLQBLk603HA=;
+	b=L2t+VpZoDid2KImM3lV4Y9KUBiYmd/3wjjz8rK/2pecBSnObhwf1Ewku0h85zyJrwQUQ1N
+	oN6sEFwDRyASgv0O1DKHUWtqzXrVVx0mjr48/2HHi0p2JL4e/KrtUePDRg2gNXC2ndvMT2
+	v5OPN/o2CIN6xaVyrSctB757bWkCkGM=
 ARC-Authentication-Results: i=1;
-	imf04.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b="a/wnIMqg";
-	spf=pass (imf04.hostedemail.com: domain of muchun.song@linux.dev designates 91.218.175.192 as permitted sender) smtp.mailfrom=muchun.song@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+	imf01.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=LBL6Btkv;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf01.hostedemail.com: domain of muchun.song@linux.dev designates 91.218.175.192 as permitted sender) smtp.mailfrom=muchun.song@linux.dev
 X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=9fvqR3xqC1aZHtQIyuKE8luNCAQPWPO2RdLzTY407pw=;
+DKIM-Signature: a=rsa-sha256; bh=1uLgt0iuy9dk6zIfttigifBbrditvJpavju4s8PWACI=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797055841; v=1; x=1797660641;
- b=a/wnIMqgqJpNoFZ1engHLQHPIVzo8Ja4AQvZZgTSl+tM6MRRBedVV620bhX1NNVzD8AtqBrg
- eaBT+BicnFkKJ1zM0oxO3mWtuoCGo3CtKUYDquXDcaqT//KYC8NwpdfP2BI3uJzfTA60e9clyPF
- ELn++2glN/Wz1hUUvxcrjHl8=
+ t=1797057628; v=1; x=1797662428;
+ b=LBL6BtkvyU1jzKG4UW8vWGA9uxdayp9zDW2AfYzvBSWsDi2bFpHLCtDKV/83XFQFiH58bCx/
+ EHqa2UTRtMpXJvXHaLHRadA4QCkAP0QEdZCllqmUs3IshckuwITNUDDu+KLDOQkH6IpvumQIp/2
+ 9IqsJxZGxeM4qHOFdTgIMntA=
 X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 9607f9e3479d37ca;
-	Sat, 12 Dec 2026 06:10:40 +0000
-X-Mizu-Trace-ID: 9607f9e3479d37ca
+Received: by smtp.migadu.com with ESMTPS id 92d3134f428f3533;
+	Sat, 12 Dec 2026 06:40:25 +0000
+X-Mizu-Trace-ID: 92d3134f428f3533
 X-Migadu-Flow: FLOW_OUT
 Content-Type: text/plain;
 	charset=utf-8
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH v3 7/7] kmsan: fix metadata loss during HugeTLB struct
- page reinitialization
+Subject: Re: [PATCH v3 6/7] mm/page_ext: inline unchecked page extension
+ lookup
 From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <CAG_fn=Waaf+z=CRWn_PRMtFEWzLBLX74qCq=ZXeCYsXPgP=g9w@mail.gmail.com>
-Date: Sat, 12 Dec 2026 14:10:15 +0800
+In-Reply-To: <CAG_fn=WeLXXmzTs-mWBuZuZEHWhaz9fNCvNyw8PYPwxygHFr-Q@mail.gmail.com>
+Date: Sat, 12 Dec 2026 14:39:56 +0800
 Cc: Muchun Song <muchun.song@linux.dev>,
  Muchun Song <songmuchun@bytedance.com>,
  Andrew Morton <akpm@linux-foundation.org>,
@@ -99,24 +99,24 @@ Cc: Muchun Song <muchun.song@linux.dev>,
  linux-kernel@vger.kernel.org,
  linux-mm@kvack.org
 Content-Transfer-Encoding: quoted-printable
-Message-Id: <1B4AA1B9-058F-4BA2-AF81-4616F36673BA@linux.dev>
+Message-Id: <1BF8F53D-9BA7-4DCC-A165-0594E1F2CCE9@linux.dev>
 References: <20261119065812.89959-1-songmuchun@bytedance.com>
- <20261119065812.89959-8-songmuchun@bytedance.com>
- <CAG_fn=Waaf+z=CRWn_PRMtFEWzLBLX74qCq=ZXeCYsXPgP=g9w@mail.gmail.com>
+ <20261119065812.89959-7-songmuchun@bytedance.com>
+ <CAG_fn=WeLXXmzTs-mWBuZuZEHWhaz9fNCvNyw8PYPwxygHFr-Q@mail.gmail.com>
 To: Alexander Potapenko <glider@google.com>
 X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 2786A40009
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Stat-Signature: nxc6zw69purrewkd8k3w3pourg7kcw8w
+X-Stat-Signature: oyp96h844nzkzj4thxzh7yeysnpipha6
 X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797055843-726867
-X-HE-Meta: U2FsdGVkX1+SvhiTK0OJbUDFi9n3N7QlV2c2IQtsR4qRH1wAVpeJxxZ2WHHVJDC3xZJQyk0zq0v6aagVj2V6VRIHTF0zZCf441+RT1yidsbOPp0gae3iZqdMPkyjsdkmXnEJIniKhjE1YOABcUE8PjdFKR153kZDngMaDn0DE+2dbouAMJKEfkIDv8XnpdBsE4YU6Y3d13C21rLbyp+fzpUQBekYM2j++bFDBgz9mE0pNAhNXF5lBhya7lKhPc2flzdS54Fu+6F9w2SL4Y727962EM7L8a7fyxXyulieW/oWtsILHOD8ldCHo8iEbakwLuAPVYiiq1B50SbfTRMX9kHOsYHre6KMJOFWhWSPibzvr82daLjHX+VQ+BPNjkXK+AIxG/6Sv7PWbUKGExcsuFwiaCoMO4A0Qv6rcGaen6AjO7uVmwoH35gXG7S+E6B9Ii316ZHFe3z8VYDq0MUzhRZTm/20tka606OfbQXVKhEAq3Xw8KQLbl6oP1pzja44BOAy6kWAL34oSKRpJdol5y329+5viBmAYgKHiWCTkgZCbX+XEjNkqRTIWUybFieCCxJL/tX4X1lMNj6Rt/V42fKep2G9uCKDi4nK67DpqOv/AtdXYrf5AR8v1COfIk1TDK3xZw01MSYLVwiRPhFyXF+TTgXE9v2AlUJtb+o+gEmD1AOHtZeiZIntw5krJ02jKXil1PUlfKPciL2BBe2K3NVm7VNyrEFI2xWzBBg4nej4C2dalNLlwNEOPx35ZTGMW06XNpBxyg8AuPRt8HdDn4wQ5sY7rGbJDEB+C/8FzKjGNA1NNaXs6VGc9fnEYNc7Vcq9qq/VWZnKU0slXwGOdBIrTH4gyAgVyu0XxQhEX3OujEGcoH+gN1fFRvFdajrv0oU6ziq5nWiJw5hmNWIfCDspmWZMaPSQAlM8SKRgG3Ic1kFBjQuysvXhK1Ax6pex3DPDzrnm/YNclxMo5uU
- YA85BqwP
- 97io4pQ+5DsTOylc59ki0aHE2qq/9Yky9xrp/+zp7KshZcqg3rmIIDPdhK1I4XdBjCRmTdE4fcwCTbasOPH6DVoROsdHlNhPmMYUeL+JbPFhhEvEA1frM6mmBoJgYRTOvtsz+kG8BLxCtc3Z8r8LAnIZwVF2SvsKYjN/wKpOebhDN9BWy+M2h95/Vq4QwBjOTkUCA118trLps67KDVWD70rMeK6AePaZjy8uw95/jN8GYRmj16jOgnYlJXLWGtM27Gan4T6g6eQRrR49fZ898woTLPMUmy5aEzczYv8U0u7MznLUSp0yeFbuagyIjUD1DD36Y/3ha5f5cvipUbe0c+kLfQe11YRA1zlEFRhqsUaP3wZF9ZIO4TtGl4sHVDD05m7QZ1kt7jeSQgV7QAJMJAYahRQLhfVrekC0yI8908aDWVT1QsjJSAlvvtjaDc+MftB7fRY2XaaIKfZxtP2ur0aPJ+34cMlAUG5sjcYFllKIzEFzp6INbRuGcbWOHgUwLWOsco2QdOrN2s6/bOah+371Akg==
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 3428040003
+X-HE-Tag: 1797057630-209571
+X-HE-Meta: U2FsdGVkX18js/Wbdn9hC9DYcjFV3e4I6nUhrz0gTgFm/9aoIvgGwubNPHeuDdFazM/kRjhZ9xxbOrSogUQRbVPXnDQ0Q8ddPOYsPwpTiUcFlLa+nUIp0AJTKrNBgPtgZY7xbt3tpjW+4HN2CxhnF2xEp8bnI99u5880jX0k/3kjpzbvU0iJbtrjyZwJCn9KCSeUo4z6tnBqDfB31b5y4WgrLO0k+D++Dw/ZCoMjbisGqQK7fFOa44etzA68QnqNlOqUfKIWYGLgL+Zel6QOPmKcC540qmtNPmnEfxfw2EX7zaB3iGu9wzG4Ey130h8jzHKGlTkrZJIgiLFzWgWXLigaDSqHNueBF9QKMrOfPbGORHJYdWKzkJ4ugi6DFjSyQ7KdjzeI4AyMIufYRrA4bsMbT8bsAR95Jftif6TmIPro7tAHI209SpKgIIfRX8sT3ua5c5ApMf56yX6ZNwI1DbTKpBqbMDt3M/hPb2qTx377S0cGei8xgmPqyLOb6b3dM1EkQgh2LMyWmZ8cn97CfeW2VUYuZIS215L0O4mVClfu8sE5bFK5tTEHIC3Gxw+0OvIP27LiTkWPHusZq9L2RX5ZMaOiNC9bCObkV0Jo7KFokTbiFYOOl/grVo//eDbnLJAEBzcaTbvouzsCrH1U5RWUWZD+RrneQTd/jdjzrnSWLzT1FM5iI+QyRs3saK/iwlwBhcvw+MufYmk8OYUKNJTf5y9+mzTyQTJ1N2rOAvF1Is1nKDwsQY2QY4Yem1NRdEiqby1QT9ZYs8ut0VlJ11KndEd7r1KrhAuVvRnaE7yqbLIerTcWCuUzQfrTYXn7hFnuh4eSasoVLpER0hJudCCALEsqBKaT4Kp9SkR1ehh8kEd5rp7Q1bOO1BUAunD26OonJDxFTAFqRjYILkhWVdTqMz/oB2NpKKdOTyXh/52CPcdeNJkStzYnMxvnM3oXfqt3VgGKoFlAsO8Ug9i
+ 9Z8BvcDp
+ 68h7ijNvBEnR/XzgSq0dDIV/nrLJ1s9247WF5sA015IjJufkfqJDt5GMVDSJlbSfqYQu0ROl4BJtio3dO75nqouVNe8xsU2puoDh2P17GXGGWd/R34/t1lUpcuUCwzd1jnHLPXbgX+owRtLh8cufOdZd7vucHckbnCYhUZib9R14pG0z42BAhapdTA7CFGTydRrgABNamUZlJhIaXstrc3cDYEILoaGi8Z10Yv4QLZYUuV92IuV7BxN0CUbpUf11gF2wy6TIbqrikpOyAnkcp2yeF2hcI8hKhTG6nEUam3GDudB6uyPrbRCSK0mmM75NtOKUffCNl0VHS0xoIPsdgvonCG9Om38ire4JPUXfHoDuLGX7h8anKPi3xfwEbiwlMwnZFrLB864WBfV0S7WbxhtpOhtqISPjZ4MrdtHZjaPS6P7p2lj7lFAHe4UQ0bjytigTvW7Tod5ASaxd/P+kCpCoK/EGilk9h73054nxviaQ6u60w3INQJ+wP91BHA1eqWf1C+Dl0xZjnPP0btDsIBZJxWlBlhCa5CVSy7A+p8rwT+e8ZGA3fqK4FTNmEBJXT2WwS
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -127,120 +127,75 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 
 
-> On Dec 11, 2026, at 23:07, Alexander Potapenko <glider@google.com> =
+> On Dec 11, 2026, at 22:44, Alexander Potapenko <glider@google.com> =
 wrote:
 >=20
 > On Thu, Nov 19, 2026 at 8:01=E2=80=AFAM Muchun Song =
 <songmuchun@bytedance.com> wrote:
 >>=20
->> KMSAN stores each page's shadow and origin pointers in struct page.
->> Boot-time gigantic HugeTLB pages are reinitialized after
->> kmsan_init_shadow() installs these pointers, dropping the mappings =
-and
->> leaving the allocated metadata pages unreachable.
+>> The KMSAN runtime needs an unchecked page extension lookup that can =
+be
+>> inlined into its uninstrumented compilation unit while page_ext.c =
+remains
+>> instrumented.
 >>=20
->> Move the pointers to page_ext, whose boot-time storage is available
->> before kmsan_init_shadow() and survives struct page reinitialization.
->> Use the inline unchecked lookup under notrace preemption so metadata
->> lookup cannot recurse through instrumented hooks.
+>> Provide an inline lookup for this use case while keeping the existing =
+RCU
+>> checks for other callers.
 >>=20
->> This shrinks struct page from 80 to 64 bytes on x86-64 KMSAN builds,
->> making its size a power of two and allowing HugeTLB Vmemmap =
-Optimization
->> with KMSAN.
+>> Signed-off-by: Muchun Song <songmuchun@bytedance.com>
+>> Reviewed-by: Chris Down <chris@chrisdown.name>
+>> Tested-by: Chris Down <chris@chrisdown.name>
 >=20
-> I haven't managed to reproduce it yet, but enabling HVO might break =
-KMSAN.
-> KMSAN assumes that every block returned by alloc_pages(order) has
-> contiguous shadow and origin: kmsan_alloc_page() only looks up
-> metadata for the first page and memsets PAGE_SIZE << order bytes from
-> there.
->=20
-> HVO frees memblock-allocated boot vmemmap pages into the buddy
-> allocator via free_reserved_page(). Their metadata comes from
-> kmsan_init_alloc_meta_for_range() and is separate from the metadata of
-> neighboring free memory, so if those pages merge across a
-> memblock-reserved/free boundary into a higher-order block, a
-> subsequent high-order allocation can overwrite unrelated memory past
-> the end of shadow/origin.
->=20
-> Can you please keep HVO disabled under CONFIG_KMSAN (e.g.
-> !IS_ENABLED(CONFIG_KMSAN) in vmemmap-optimization.h or "depends on
-> !KMSAN" in Kconfig), and drop the HVO sentence from the changelog and
+> Reviewed-by: Alexander Potapenko <glider@google.com>
 
-I'll go with the latter to fix this issue. Thanks for the review.
-
-> cover letter? Making KMSAN and HVO play together can be done as a
-> separate series.
->=20
->>=20
->> Fixes: fde1c4ecf916 ("mm: hugetlb: skip initialization of gigantic =
-tail struct pages if freed by HVO")
->=20
-> Will this work if other patches in the series do not have the Fixes: =
-tag?
-
-I just want to point out that this patch does fix the issue, but it does =
-depend
-on a few earlier patches. I don't think this is a serious issue. Since =
-KMSAN is a
-debug tool, I didn't add CC stable, and it probably won't be backported =
-on the MM
-side.
+Thanks.
 
 >=20
+>> +static __always_inline struct page_ext *__page_ext_lookup(unsigned =
+long pfn)
 >=20
->> diff --git a/Documentation/dev-tools/kmsan.rst =
-b/Documentation/dev-tools/kmsan.rst
->> index 0dc668b183f6..5330d21d141d 100644
->> --- a/Documentation/dev-tools/kmsan.rst
->> +++ b/Documentation/dev-tools/kmsan.rst
->> @@ -376,13 +376,11 @@ Metadata allocation
->>=20
->> There are several places in the kernel for which the metadata is =
-stored.
->>=20
->> -1. Each ``struct page`` instance contains two pointers to its shadow =
-and
->> -origin pages::
->> +1. Each page frame has a corresponding ``struct page_metadata`` =
-entry containing
->> +two pointers to its shadow and origin pages::
->=20
-> Please mention somewhere that page_metadata is stored in page_ext.
+> Can we document the preconditions for __page_ext_lookup() above?
+> (pfn must be valid, we must hold an RCU read-side lock or disable
+> preemption on !PREEMPT_RT)
 
-OK.
+Will do.
 
 >=20
->=20
->>        unsigned long *_pp =3D (void *)page;
->>=20
->> -        /* Check that struct page is either 56, 64, 72, 80, 88 or 96 =
-bytes */
->> +       /* Check that struct page is either 56, 64, 72 or 80 bytes */
->=20
-> Nit: Should this go to the patch description?
+> Also, since this helper is only used by mm/page_ext.c and
+> mm/kmsan/shadow.c, would it make sense to keep it in mm/internal.h?
+> I have no strong preference.
 
-Although I'd love to, Andrew just told me that this series has already =
-entered the
-stable branch. Therefore, I won't respin this series; I'll send out a =
-separate cleanup
-series instead. If we do that, we won't be able to update the commit =
-message anymore.
+We've been working on cleaning up the internal.h file lately because
+too many definitions from different modules keep getting moved into it.
+Given that, I'd rather hold off on making this change so we don't let
+it grow any further.
+
+I think we could clean this in the future. We can add an internal file
+specifically for page extension declarations, because I've noticed it's
+not just this one function that's only used by MM (e.g. =
+page_ext_alloc/init).
 
 >=20
+>> +{
+>> +       struct mem_section *section =3D __pfn_to_section(pfn);
+>> +       struct page_ext *page_ext =3D READ_ONCE(section->page_ext);
+>> +
+>> +       /*
+>> +        * The sanity checks the page allocator does upon freeing a =
+page can
+>> +        * reach here before the page_ext arrays are allocated when =
+feeding a
+>> +        * range of pages to the allocator for the first time during =
+bootup or
+>> +        * memory hotplug.
 >=20
->> +struct page_ext_operations kmsan_ops =3D {
->> +       .size   =3D sizeof(struct page_metadata),
->> +       .need   =3D need_page_metadata,
->> +};
->=20
-> Nit: perhaps name it page_kmsan_ops to match other page_ext clients?
+> Is the "before the page_ext arrays are allocated" part still valid?
 
-Make sense.
+The doc should be updated.
 
 Thanks,
-Muchun
+Muhcun
 
 
 
