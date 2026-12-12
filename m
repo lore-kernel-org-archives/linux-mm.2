@@ -1,73 +1,73 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0CF75606A31A
-	for <linux-mm@archiver.kernel.org>; Sat, 12 Dec 2026 16:40:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5BDAB606A31A
+	for <linux-mm@archiver.kernel.org>; Sat, 12 Dec 2026 16:43:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SrrOSen7
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OnqsC623
 Received: by kanga.kvack.org (Postfix)
-	id D19B16B05B5; Sat, 12 Dec 2026 11:40:54 -0500 (EST)
+	id 1D41D6B05B7; Sat, 12 Dec 2026 11:43:05 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id CF1136B05B6; Sat, 12 Dec 2026 11:40:54 -0500 (EST)
+	id 185036B05B8; Sat, 12 Dec 2026 11:43:05 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C07586B05B7; Sat, 12 Dec 2026 11:40:54 -0500 (EST)
+	id 072F46B05B9; Sat, 12 Dec 2026 11:43:05 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id A4C706B05B5
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 11:40:54 -0500 (EST)
-Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 3DD69140CEA
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 16:40:54 +0000 (UTC)
-X-FDA: 85535895228.07.2780B15
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf03.hostedemail.com (Postfix) with ESMTP id 8101920003
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 16:40:52 +0000 (UTC)
-Authentication-Results: imf03.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=SrrOSen7;
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id CB4056B05B7
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 11:43:04 -0500 (EST)
+Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id A20181C47A6
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 16:43:03 +0000 (UTC)
+X-FDA: 85535900646.14.198685A
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf09.hostedemail.com (Postfix) with ESMTP id C35EC140008
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 16:43:01 +0000 (UTC)
+Authentication-Results: imf09.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=OnqsC623;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf03.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf09.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797093652;
-	b=BbFrrpYF2/pqdIUCivwDYfDciYdX/ZkiCTb7J8df66CDCo+Z4O3g5eJAqzYyuP2t1IfoMW
-	GM+xPRsXfeXvUu/g/HGQ5Lwg5pab1qEI6gJs4HobEcPTzrEcgZuad6br2sC///nEEy2pV7
-	UOwtaP8i9Csdu2mEfixPfE92CJBEpBU=
+	t=1797093782;
+	b=gktPLr+HQj6hLFT5pPKyPcPvRuTP7XaiAxITdx/lY70fI4Fa1itwEvetHslHuUqqFAl8KX
+	FnA+0R3zir1Ao0rcUyipAymgaKSBbLp8vBePBsFVPH4jl9IzdkU25bv88TvvCrgjpWjbRU
+	hGXQpKRiKKWLDoInq3B+e1JrC/aQb/s=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797093652;
+	s=arc-20220608; t=1797093782;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=bZkIkqYKcybcyF3wjGxOS8WP5CQRzjo3pDQQI+rro7g=;
-	b=dGVZGJTFUmm7RkCAGNGPrZwtlxaDl33D4o5HhBIaWhyWZYc0yvwIfIDBtWk/+pvBPqL5j/
-	ivRRbo6ixeLmsJOLs1xFvWBwGLvVLUmwS6GDZdSCHdDx9MSF27Kyd7u6ZNHcx3JupCmJND
-	viTQrG1bv9+LNaWbioASUi3l5zRFLvI=
+	bh=0n1dOhmSuSpd3HyitDdBtGsqM00LKpJ+eJBfG+kEN/E=;
+	b=Gi9YiEZ4lV154I0Td41lcYgr9qRm4F42A31qhyyvsPr6PvuiRVgtO/rG/eOoxm8xsDDR2d
+	kurkov1Xjp2xBIlmoq4d+uvUwS5LtxjY+PiqGkOoX7Z4TdPAYXRkaSMEFaPxt4NfQYegA2
+	IsCkYQI7gwKo8lrvhiQzt+k4WZjyglU=
 ARC-Authentication-Results: i=1;
-	imf03.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=SrrOSen7;
+	imf09.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=OnqsC623;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf03.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf09.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id DAB6F61253;
-	Sat, 12 Dec 2026 16:40:51 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CBF6C1F01562;
-	Sat, 12 Dec 2026 16:40:42 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id E77FC42EAE;
+	Sat, 12 Dec 2026 16:43:00 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24ECD1F00936;
+	Sat, 12 Dec 2026 16:42:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797093651;
-	bh=bZkIkqYKcybcyF3wjGxOS8WP5CQRzjo3pDQQI+rro7g=;
+	s=k20260515; t=1797093780;
+	bh=0n1dOhmSuSpd3HyitDdBtGsqM00LKpJ+eJBfG+kEN/E=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=SrrOSen7vPVK06/MZUpU8Dp4X6NrT6bhPIUfC17lK/bedwFsjBUiGTvlSQVe2tLgy
-	 sP2e/d3PoGQ8Kaq9+7lGDRu18Iob9cM0uq4GITLzN5vpomnxMBQFn1YhgQr/8gZNTw
-	 Py4SEuvuVikR8KlS2MpiTPU32ScLGPtvn2PsuJln5ZbFcxoxeE6N+4j/lap/aN+VBM
-	 P6JHHcbTv2wfMLZIi9HAEtG5cxP0XXAkcgG3lNT82Ozt9fzD+Ina4387IhuGCOvIcl
-	 2fDM2ED5P9q3DQi43CmVnIsQOSgESE3wy1lwAGSqoT23bCiI6ae+SnpvbFthGaXTGB
-	 wUJGLh09lWXsQ==
-Message-ID: <9e04e8be-3fab-43e0-86b0-244a266fcb40@kernel.org>
-Date: Sat, 12 Dec 2026 17:40:39 +0100
+	b=OnqsC623Vtc2q7LvmtKdqmlgtSMihqG+8y9acLkxkjvbjKYIHSPMBzxw1NenndpzA
+	 K+2PGpn5BZUmDrBpHv8G/+/Fs/9cbqpKiQF7vC6cBWKmhx25UdanPOEBv3f/qS4d7p
+	 WooObHWVaE+9/zSJG+zfRGndYCG+ZtWuMHsIIgZiZG6uO2PY6dJ52Xgn6kizNJ6HTS
+	 xUfpGuXtq5j9aWRfJu3wH1YoTCdE1lmONtQwPzk4jfrKr4MuAcZHQoipLeHq1CZcVo
+	 CP6n6nntMO3hIO4FoCurWsKxUrljpo8/f6GNAzFsd9lCaNDOKa3ToxeDeFbPxqSkrO
+	 Q2zTA5O9Xgzfw==
+Message-ID: <f783433f-e61e-4626-983e-52bb243fe49e@kernel.org>
+Date: Sat, 12 Dec 2026 17:42:49 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH 1/3] mm: shmem: don't leave a stale ->index on a
- replacement swap cache folio
+Subject: Re: [RFC PATCH 3/3] mm: swap: preserve the shadow displaced by zswap
+ writeback
 To: Alexandre Ghiti <alex@ghiti.fr>, Andrew Morton
  <akpm@linux-foundation.org>, Chris Li <chrisl@kernel.org>,
  Kairui Song <kasong@tencent.com>, Kemeng Shi <shikemeng@huaweicloud.com>,
@@ -87,7 +87,7 @@ To: Alexandre Ghiti <alex@ghiti.fr>, Andrew Morton
 Cc: Kairui Song <ryncsn@gmail.com>, linux-mm@kvack.org,
  linux-kernel@vger.kernel.org
 References: <20261211141555.1093608-1-alex@ghiti.fr>
- <20261211141555.1093608-2-alex@ghiti.fr>
+ <20261211141555.1093608-4-alex@ghiti.fr>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -134,21 +134,21 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261211141555.1093608-2-alex@ghiti.fr>
+In-Reply-To: <20261211141555.1093608-4-alex@ghiti.fr>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam02
+X-Rspamd-Server: rspam11
 X-Rspam-User:
+X-Stat-Signature: q8u6dx6i5g3cwzc4ukks1z8xmfdosxjp
 X-Spam-Status: No, score=-8.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
 	autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: ciamyrcut6itxa9abensjz5defgmt65r
-X-Rspamd-Queue-Id: 8101920003
-X-HE-Tag: 1797093652-626771
-X-HE-Meta: U2FsdGVkX1/0gqksDQu6GErJNUyiQn8WarXXKRHkNGEcTsEa3aEzYJ3ESD0DZvcM0g6JKOqHHF5aoJk6Itan6tzlEUE0TXrVph6ScbtlQhx87YsYmx0oCV3YqMy6dpB8I/t6ijnH/kcQdx5spJQZ7OXe6E/wxg8JBuOjIAsNafC9YqxQQ8YGdhz8qsvzTCzY5LUcUK4V/h5nOsZUvr8MUAqiKYjVp+Lpw7v0kYmGbTQFZhyqL6PGFjxGO9Bo3uK1oHrttmXZmOjIx9lrISzBYcXv6hSLhzK3wapg6T7Vp+FfKHnlox4ghA03rn03EDKIIZ3PbXFZCXWAkztQDWJ7Ey2ineFbt7VP7l15yFvO9CvBMCAQClR/6K/+RX+pikFHDivuA96RsZNjRFzzrhaUC01zTJ/mySONKysEXeAYAQfHP2WkQOVucd9sBe2GK7Uy/V8a/q+VWVd4DIZ8tPbxtKKfCOaHOEH2aGQCK/ieLJWG+NUB5X5gYsP62miL+mGXRFHs3jsCdmkm3JT6C/7Q/c1MBesFessi5fDmGGMQEdfQXkqlVeJEgzqtT6f19w+9Aidfhf+vWkYxX1PTtpQXGD1AaLfhwppM2hx8gbrnm9OTyCQEiXxo9atQHwr43LhWpRhiyrrb3tM9HvhFnkO5+/BoR47xFrdpkvLhKo4XAQ9jXEMC1sS1waDDfY0RIqlNcsP7mx5dvaO6f4DJqEtROi81U3yDGBRnusz7TIRdfwLckewi+dvel/k0yAUYPOPsXqdue+55cRMkPPJfbGTvmKW+JcrZfWJQEbfVBkSXYoqPhXZkdlj3C/wRRKw5Z+aovpuQTe/MfVAcr8y1fHYi6kfC4XudeFqAR4QSUsR8Ne2nhqcGIqMFuxsYyEEHrdDSqXn57mepM7yOjD8Kyn5i4PlPmg3168HYq5uWN0PjVHygJgfr9+PdI40pScLJLkPMlw06308BWff64GTlsOO
- DttgdR6r
- 2MuhkLxmBpQ1ItyX4w/8B/S5iVvqdcQ7F9lv85IsLXBzxhaiYQUfslZpkfRiUBZjGKpFi2pyyNYCkfglCNNVMLSzyWJ8KY6IGTuEDgxoTu/MqGAFuNX0KqOP5E1GohrpHjklpV7aLZ03+MdFn/Ep852xwn+EAPIBhZCEOBeHxd6J0R92AighDTimeOfsMIfAlMo5H5YJow2eM73/x4CCUvs5E3h2swSwCxzeQJDnIMLzVTbkFJX8aKqnXew6bjeKXCecwmVvTe2ht+lDAwqJDXIsJdeVRzzc0bwKlp9EMgXcjKRiXezIGvDcVDcRiap400+hmG6P5yAHxNS/7IupANNZ8Kiv1ccCkC9gGRs1r3XdzxZtpB198aGDcwOkcO18btNfTgO6ObcJs2rmk3jMDugnGaGFj2PkSq9+diCyk6sknoOR5oQ1mKcrVvwqSd0OS+IPXQmPIaJvPrXjRTkTQF6T+q/d6M/suB6RpW3Xx/5KQnSRz89j3Jd/18fRVUCghY3GBa/gTPfIvLtMPlg1LRPKUrzSa5d5bf5GFx1sjufqEG+3YMhWDgDQcsuLUwXxMhuaN5qWqWRFIEZ4LLv6X7su04Q==
+X-Rspamd-Queue-Id: C35EC140008
+X-HE-Tag: 1797093781-942544
+X-HE-Meta: U2FsdGVkX1/F8wJaz300PwyKMtb7sa2i0BViKfCyjxUA9/1M0uPr5GHAsYwh08mhKLeLY9y7if0zDNpD10eQ8eeC8TReCGN5wzjVKP2M359Cb+pwpJ6xwU7rJNYWSSMuEmSsAsNs/SOHdw5B7VX8IiPKLlHdD1SYICbog9OWzgY/ZWBT7wnXx2aDcYkDGBJ7O0gGBHAuk8uzmzMaC2WznL5Hm8ADgHaQqr7csKzsRgN20l2zSg5qDsG4gO8Q8cl9pitiY6kmVAlHh91hgIchwqgaG7eP84MOQrIOMEyoeYoPuuzXz7MzmhnDXB5lyCA8Q/tSG9ZFphxbp06zI0qF+Q+b2Bi644oYauqWrrToM5w3R71mxvZ2uapKcgbNCH/3Bv9rxHjDnMA2Y4e812K1QVq0tNl+Q6buvLMAZY28Ov1np+g8OT0879AJPfD0auWfSeq264M6yM99ebdlAmsVpNXNDxBeiGr1pPw0wEW5xkKMgJLHwBaXb6MLJvkWY/Ra7y/KSgreXj4O24i0rhqCGpCwDZbyCN+c49MgDBxy2XrWWuEY4Vg2d/iMS3DpgpuocvPlqmG1HKCTOUAt+GqyXw2PlQD67KKoNUr++XzUJHExW9c/InBtK3oSXkfmj/ueU8gVdE5ha4i7tO3Bf8QAoBJysWvVjcM4TbPSWrUR6aa1/TdIK5Nw7F44sg9lurFjvhUUqUrrKoULaWm4gWI7KuY6nKUNGg8CxxofwpJy2vUn248eGBqXyk8GscTRDPLn+uMd/KYpZu8V7pveW8WDeO3zunFiGkkS4lAjPF7V4nQbH8SPJ8LA8nQVP2OcuFrKvTaRrBJ2PT4RNxcWHlAmdPT7BRjfJ4UZKRVbaavM7En69GEbC/lLMt7mCqPRH29zVkqtpMj5uc6+ALvuvSYRXJz3hmjBA52bNibMYL+HhCa5QGcrdViX9oTqaBPWGoAeN0ESpqZFTDOFst+U+lT
+ n24TLk9J
+ gKdHcZr/7BFmCjffHFSqwCdEOqzEAF1d/ewyaIiPbkdjUbmefVI8SIqVED2818lmxjPLWvBJyfUyWEpP33v9kjbZ8f2iRyHlhnz8MLPtIKxYSI1NuaUIqql2gPMK4MlNAuMG2gXkt8ZfJl2KN4uI+r/TyyVI3TCrTKT4WcBsWDCOtBpoFFdMkxc7UWeliVTTmreqtQZN5pco9NJxg6z6r6T3YooteWsLjoTPRYJnstVc/p5lOqjBhwFUjtcf8PYx6cBSWthayh7/WvbfrIh7kXO9DGmN1mvSmWS0F6qj4EGtXDNwwYcgGQGuGIS6M8q4dLLEgCAK4cZwegZiMGmwQY/5Y14AwGasGpTp7FLQPYXwnv2DLJOSTv9BPSfKa0p6ARJ+IkN7MiF9mbNcWfWKxtNDuTmeLYuR7DqgwTxA8AvSdYdU3Q6dGo1XTinGgM+vgQnHXIF733uifdFSbbtQh5etOpSz88f1Hj9kVbDP9FQsq75nQ/qI1BLNAwCHQFi0Yj8j6E2RUdrvjMJzttv7YRWnzskS9k2AG9OlKLcMiaG002lNCx/cJ4hdjOA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -158,17 +158,27 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 12/11/26 15:15, Alexandre Ghiti wrote:
-> shmem_replace_folio() allocates a new folio and puts it in the swap cache
-> in place of the old one, before shmem_add_to_page_cache() sets its ->index.
-> The page allocator does not clear ->index, so until then the new folio
-> carries whatever the previous user of the page left there, and keeps it if
-> adding it to the page cache fails and the folio stays in the swap cache.
+> A zswap writeback buffer displaces the swap slot's workingset shadow, and
+> a new shadow is minted when the buffer is freed, at writeback completion,
+> or by reclaim if the completion could not free it. The slot then looks
+> recently evicted while it holds cold data, which is why it was written
+> back.
+> 
+> Keep the displaced shadow in the buffer's folio->index field, which
+> nothing uses while the folio sits in the swap cache unmapped: it has no
+> ->mapping, and its swap entry lives in ->swap. When the folio leaves the
+> swap cache, give that shadow back to the slot instead of minting a new
+> one.
+> 
+> But folio->index of an unmapped swap cache folio is not always free: a
+> folio shmem swapped out keeps its file offset there. So use a tag on
+> bit 63 of folio->index, which a shmem file offset cannot reach on
+> 64-bit. To make room for the tag without reserving a bit of the shadow,
+> i.e. without requiring that its bit 63 is never set, store the shadow
+> shifted right by one: as an xarray value, its bit 0 is always set, so
+> dropping it loses nothing.
 
-Right.
-
-But until shmem_add_to_page_cache() the folio is not visible to anybody, right?
-
-So why should we make it look like it would be validly concurrently accessed?
+Yuck, abusing ->index this way is really disgusting.
 
 -- 
 Cheers,
