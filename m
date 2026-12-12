@@ -1,101 +1,107 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 28A61606A32C
-	for <linux-mm@archiver.kernel.org>; Sat, 12 Dec 2026 07:21:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0EBB9606A31D
+	for <linux-mm@archiver.kernel.org>; Sat, 12 Dec 2026 07:22:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eaDuL3TQ
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=xVP3wpD+
 Received: by kanga.kvack.org (Postfix)
-	id 9FB196B05B5; Sat, 12 Dec 2026 02:21:41 -0500 (EST)
+	id 2CFCC6B05B9; Sat, 12 Dec 2026 02:22:00 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 9D3126B05B6; Sat, 12 Dec 2026 02:21:41 -0500 (EST)
+	id 2A73A6B05BA; Sat, 12 Dec 2026 02:22:00 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 8E90C6B05B7; Sat, 12 Dec 2026 02:21:41 -0500 (EST)
+	id 1BD9F6B05BB; Sat, 12 Dec 2026 02:22:00 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 624C86B05B5
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 02:21:41 -0500 (EST)
-Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 4BAC580C5A
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 07:21:40 +0000 (UTC)
-X-FDA: 85534485960.21.02140CA
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf12.hostedemail.com (Postfix) with ESMTP id 9228B4000F
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 07:21:38 +0000 (UTC)
-Authentication-Results: imf12.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=eaDuL3TQ;
-	spf=pass (imf12.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id EE3DE6B05B9
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 02:21:59 -0500 (EST)
+Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 880D4140C02
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 07:21:59 +0000 (UTC)
+X-FDA: 85534486758.30.103C45D
+Received: from mta0.migadu.com (out-202.mta0.migadu.com [91.218.175.202])
+	by imf29.hostedemail.com (Postfix) with ESMTP id E303C12000A
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 07:21:55 +0000 (UTC)
+Authentication-Results: imf29.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=xVP3wpD+;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf29.hostedemail.com: domain of lance.yang@linux.dev designates 91.218.175.202 as permitted sender) smtp.mailfrom=lance.yang@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797060098;
-	b=myBpIrmK9iC0pD0V0fBRy6EyK6IfH9fZ50zViIAyqlixEdtK0P6x3PA1sCqes4mxZPtc09
-	Lh309/MmebhOjcYrfypMCFB3gTW79JW8WuKDZBEopPMOwjcz6v0f++8A5qK2GTZxz+p6uS
-	smfpZOS8TVFXN8xYr3Yzaj33FHrp+w8=
+	t=1797060117;
+	b=BNEm43VkleppOyIfZA8mmne9JX//fVMP4EJ+010ECS6qNevXFqSUN32vfb5/QjBGLg0LzW
+	IcQLRi4b7Bv3kFBnhQTNraKYhfkUmwMaCImA0D+U4j1MBPtHDO1yXL6yfYGmRVLMyXA/EV
+	wqpOfZqArXdffrfZoRuG6gpmX/aJv3U=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797060098;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797060117;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=LqmPNaRJ2v9L/5rz9rEF9WfkFB0T8YYKf9uMxtgEoM4=;
-	b=18pX9ixLHeFG+DS2+xnQQRTbE8/eVzqiA5eTJr5y8Y7TgGWGIhcspf5nIK1PSX9CRopIYI
-	5jr9nWNi9Qig4tKqY2r4VknVJFif8Py67HE4rMYs0JaK46gv3WwAIyQyud/kfKNWeHEIL7
-	dRMMdvgd/jpjr5/a/0McH2TDcQMUp74=
+	bh=1np0xRBBaSszaLHXVPRE1SyzOPTGSPc9DV9z0/COqBM=;
+	b=CjcxMMN38YSj1m77TqUv9iIkROEgpxmJPlbqdr3RA+K5vgYECfbxbilVrYYSP6fnClBYXi
+	yew7QvN8NC3htl+FMy5b09TUFDftKiIx9IyQN7pnRQq2GM5AqDcuppjnzGf8d6E5nALVg7
+	mEHxehemw68npn/vQQy2HBVGO7kuum8=
 ARC-Authentication-Results: i=1;
-	imf12.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=eaDuL3TQ;
-	spf=pass (imf12.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 2C1F260120;
-	Sat, 12 Dec 2026 07:21:38 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED4DA1F00936;
-	Sat, 12 Dec 2026 07:21:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797060097;
-	bh=LqmPNaRJ2v9L/5rz9rEF9WfkFB0T8YYKf9uMxtgEoM4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=eaDuL3TQD04fOb6AejDDqw6YatlNSXE8CfS0Cj5XsGnl3XW7CwCHZr145cHtS38D8
-	 5x/EUmEG6cdqOsA2FlgHlSMHhg7rTPrtm8sPbEuBCJxPQObxreuuPhkf0yPOXkVxxI
-	 UYFebTCJlZgZLgiv7ned64fnbwpKqThK/yBwQTXkjVXCh2UHcoPEZoS1Ab0d94KOzY
-	 35T2Xmat1RtyvDkFOetbvrnqA0N4dv1hr7HSHUH7PRk/XUcqvUm0yPXyz3Q2jEW3B7
-	 e/oQ//YbLkLDMCWgQhta+ooAvPtKTc31FXK64G2gkRaYpvIjVSoUpsYNiBd9Lxc5W4
-	 iCpI8tsqxKwaw==
-Message-ID: <sashiko-outbox-265160@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 4/4] mm/swap, arm64/mte: add
- arch_swap_invalidate_range()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Hongfeng Chen" <chenhongfeng0212@gmail.com>, "Andrew Morton" <akpm@linux-foundation.org>, "Barry
- Song" <baohua@kernel.org>, "Chengming Zhou" <chengming.zhou@linux.dev>, "Jens
- Axboe" <axboe@kernel.dk>, "Johannes Weiner" <hannes@cmpxchg.org>, "Minchan
- Kim" <minchan@kernel.org>, "Nhat Pham" <nphamcs@gmail.com>, "Sergey
- Senozhatsky" <senozhatsky@chromium.org>, "Yosry Ahmed" <yosry@kernel.org>, "Wenchao
- Hao" <haowenchao@xiaomi.com>, "Wenchao Hao" <haowenchao22@gmail.com>
-Cc: "Hongfeng Chen" <hongfengchen@xiaomi.com>, "Chris Li" <chrisl@kernel.org>, "Kairui
- Song" <kasong@tencent.com>, "Kemeng Shi" <shikemeng@huaweicloud.com>, "Baoquan
- He" <baoquan.he@linux.dev>, "Youngjun Park" <youngjun.park@lge.com>, linux-mm@kvack.org, "Catalin
- Marinas" <catalin.marinas@arm.com>, "Will Deacon" <will@kernel.org>
-In-Reply-To: <20261211072047.1868714-5-chenhongfeng0212@gmail.com>
-References: <20261211072047.1868714-1-chenhongfeng0212@gmail.com>
- <20261211072047.1868714-5-chenhongfeng0212@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	imf29.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=xVP3wpD+;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf29.hostedemail.com: domain of lance.yang@linux.dev designates 91.218.175.202 as permitted sender) smtp.mailfrom=lance.yang@linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=1np0xRBBaSszaLHXVPRE1SyzOPTGSPc9DV9z0/COqBM=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797060110; v=1; x=1797664910;
+ b=xVP3wpD+r362ha/ZDaHjmtQWiw48J+/2Ydj0QQk7QZQz+UzHauP8Fz4t7sD3t6LMbae6dGaH
+ UM06kkCLIVhHb6Nt5SAawUJUwWsc4px/gB8+c2n2qT72UC9dq1jqw9/MUJaQu/7r/k53Cl4sN2z
+ fro/w3w5dStbzMoYm2Qys86A=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id adf6b558e55db7ad;
+	Sat, 12 Dec 2026 07:21:49 +0000
+X-Mizu-Trace-ID: adf6b558e55db7ad
+X-Migadu-Flow: FLOW_OUT
+From: Lance Yang <lance.yang@linux.dev>
+To: hca@linux.ibm.com
+Cc: akpm@linux-foundation.org,
+	muchun.song@linux.dev,
+	osalvador@suse.de,
+	david@kernel.org,
+	gor@linux.ibm.com,
+	agordeev@linux.ibm.com,
+	borntraeger@linux.ibm.com,
+	svens@linux.ibm.com,
+	gerald.schaefer@linux.ibm.com,
+	luizcap@redhat.com,
+	liam@infradead.org,
+	vbabka@kernel.org,
+	rppt@kernel.org,
+	mhocko@suse.com,
+	arnd@arndb.de,
+	kasan-dev@googlegroups.com,
+	linux-mm@kvack.org,
+	linux-s390@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 3/7] mm/kasan: honor page-table allocation orders
+Date: Sat, 12 Dec 2026 15:21:42 +0800
+Message-ID: <20261212072142.54579-1-lance.yang@linux.dev>
+X-Mailer: git-send-email 2.49.0
+In-Reply-To: <20261210115613.2684136-4-hca@linux.ibm.com>
+References: <20261210115613.2684136-4-hca@linux.ibm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 07:21:36 +0000
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 9228B4000F
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Stat-Signature: idzowyitsofiqp68w9fhfquffu7qtrf9
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Stat-Signature: odohkacyq55c1xpfndhgu7z3zkp3frh9
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797060098-686267
-X-HE-Meta: U2FsdGVkX18O0WL841GbDjsH96Zv2whtepngKP7yZR6zzmyIRLxHaTGl9UPq8uOT5KzGzyiRizT3JdChSA9T/cqKl91O5QbiWQiBzdTDEq9v8Og4WM8+V85IeLq+TmUReH1Tw70TpPqHobSdJVPAP9ZTLa8B1upMT4rHKidYMEWda9qDiJjyxbt7uUfljH/0kwEQYFu7BBiCtZ5y6ev9U413ICn+wb7x+Mk8UXpenQSL3LDLm9etSbzh3nJkTE4AIcvTRMcjocoDYEWoSt9RCnBNEdB18kQ9fSUqo6I0J2OTw6zPBaZOFHDvtU4EX+rukzNgqsvQCFaFS9psZE1c1maVxMm6csFmrUrDwLF/iqzCCeNOZK8hW6h6GTRlr+K/bASEsTHlPONZwTrbAfoKW52XWQScJmZb2+dxuI11fioyTyrQ4uYhwPBb7fA4uv/nDICPZyEJvgeRBZYMW+OBJfG21qsmxBtGvseZwH55PEsckmtZBBQ+5u+5ad0qFMu3e4Pw5kmW0f9X+P8oSX8sdDhHY9ZvuKx/epsZlnxUIVJFu5gvw7AvuvrHR7c7RnIhXOAgr+FhNeuijJYE/jqtlkCBKwhWYMmVZYH7hnesWBJqVawqxIrj9qP6egqg6DNrY9cohB2y0Qj93+bGverpf0di9TyjmN1byvghnLBzFsXH90oizWFogzhutOnQw6/0NlO1m3Zqw3QptwE7kvYRlSe76rc7To9zyY8YkCIZnfrtgOTWyta8T4YsMomQAx6yjI0c+p5KfE/DujO1nUJt5BO0RzGW8tp86F7PubGK21G8QYEblQkXk4OEib/9N86qy5dHyrZiM2HJ6t2acL9fvRWyz/qGHGImI2FwbkgA/sw5AINnnQm4neXkBBu040nTramkGeCmLpeWPow6dV01h7QU6k8d3GQ7EgtB4mh7c2tiV//AZlQPv7Q+j8NjlPz4czFIdmjDPxm3zjTPnkk
- 43QNFDnD
- 1IUpVZ+rAuapoPUOetII6jpGOK0LWWsGWTYEg2MZNmUYPKRwxRqZqPGb+tjVzquPk7HloYyJkkQXCCFMyQAl0szwI3Vl3zKeRmsYoFdY/xoEoSXBFN2VAH9R79tT0bl/cbdST1Hb8LXw+Lpyts9+ZSAXMlUjgAr3pkpwlF0+8hHDHsy3oS6nX+uhblznsWVHyF17gDGxrQaCLQbDPPrazoTpFmyC77CtaHuRoqnSkDQdvpJr5oeuQinSpPceKkUqOqIxcWh23MXSQ2z4ddaM9bG8mCHpQmpFPqdqka0F1jJusaWVzuVB8+xczejgYgYDFI+w4uExCATOd6p34QbtCTfGYOjzuZDkYqauluhpZM0ZXlPhqUENeJ64U77RgrcfEmtGecJM4E3vTA1o9GgqLKA0h6B2ny9rFmE11M0Mge/ReVB6COPpy9VSNd1AAh7x14xhzezE5aQBFi3feE0t7wOqyqJbY3t7YP35FMZ5iw/bBpKxAWwoTeistwzewGozCQ7CAOdcn3oApG1Hmd5y7Jaz9kpumOeT/by7silvoaOAN6q2fJNnU5pcf7ysbUskH3HUoDLPViV6hYJSGirJ1g1U/cgPghU8UGdnD9ghVxc1kUt7sKV7T6PCKNQtdv8La34A5HMJPgkom+HimMC3xRfV8j+up4xFQ3uKWeCjWznd0O1lFGw53su5TFsGX6V2zbuioCRM13b0x4OKcgtRGJ2MW5xMQeLFBIPU33tmbwZFyuycPKeJ1L3ajNLXz53nQrBSxWKFS7VFqb/Pkm139WnErP2NInRE+IZOliAae0kIdE0b0NKr8dNzu6Z5vf6atBhyVFg3NZ+PGDqE3+ONjqVK8fA==
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: E303C12000A
+X-HE-Tag: 1797060115-185437
+X-HE-Meta: U2FsdGVkX1/G6g/ip9PxCaRwfRryAPt42e728yNqd1+i4pqxlds4T71kB6p3ehIf0xGHQXALEoZneE/ixZqH5pYwF6JiUCwvJMSqopyg3alh7vU9hM3+GEP4eH5gEvhFDEOuAvFXKiPZUm44ZMze/YjAdMn9reV2Ngx02w5Pf5NRGrTc5bDACAXbgfZzn+VjJxVTQ29oiXk8zVQMhMMw7hzeTlpNsk7udA7Gboln9Rwu/zu41qDOXjEkLAAB/tlRyC39/gJ39+ZfSMOL2LhnSuiuKTpJUPLlqGdbEWLOBRXv/zU8lAEeij9pCYMCMLxn/KuAivgUzv2czk56yGDzAAnfd3eDgwV/pMGlCvGgWs9YZX2jNaf/3Y7GQv3UeLN2m8Bkcbj+d6lL6kMgjLepjWxS5aZNMuUAKyjwOiiNOUZgAU9fRKZErPA7mY6QPQVU/yG9EDyyIbH/1MMY8F6+sAP0gLD+a5tQ3q2r2MQNdO7dCP/N3HDbr8fvsfDI5xG5053IJ74y6GJMx/we+TpD7ZhPVwkoiX5sJ+EMIQ4w3ptT9S1JQfubOhwQd5I3XbNZDxe4jkgGaPkuVO3nTBUbsqGXR5GAj6bcdRym91B5eE4y5GK9Soyu8q53w3gOq7RpXLOuHgWjtxjSVIhjlpMVjzgDG/DvGQqQpenL8+Vjp78Il1XULPEhxqLu/tPQoGtVK5xRhhoNiwkiVJUmPI7VmJDWOlwClzd+dx1ERwfNI+53ZMmVD+UoF6gbdPisBF1UkLE4kF7ai2GrcAGmF1qxZECCk5048uGvRMC1CR0uiuqh1s4ZIXRC/rjPlXx3cn4kC40xcw1QFBuWAggRrSEKcp46yMjhTSFCTJrY+i1eoBPUeYOoxQL9hBXd6yLcbn7kzdBBM+JlHwkAn5RtEdIsObQnDg23JXhNhgGQAqZrpCjZ4ILGnGwWZWK9tZpZvIz4nshO1GIEY6xHILTwvbM
+ s+7yBydS
+ WEi3wNv2NMMfQ9fdhpkiucRwttKjnVyWLmoWNbHSytO/4yvN3LxOzNbG+cS6F4vIMw6rnQyffQ85UgJ8+hQc86em0l6xp5p7ATvM4sjVYlPo/xCq/Brp9IF9ieqsx3+u63w8W3qZqdTkGW6FwNAEPKm1vGYit2zrdeuCWk6TVQBLfCBqbre4QOqQFDmHhEwiRUEFO8tVCJJi3CgTUPOeYZyXqiVgy2G3fRuTKBGoV9DOydfEI+tzpXLwycuXB+em02msJwcKhcJ6UdcFVni1ZvdZ9/ghEsTjkyEFJkdVjuUq62RUpe5Swwpw4NsB+52llK9Q4NXiEGajnseDVMU/8ayGR85edUcp1Eqkwr0tgbxtBXcC7rtdfOxO44Y9aiai60UwoX6kdTmo8gKz9oETB4akUEGF/JqyKXUF4Sa2qk+ioK9gRdV4pDb0CsGcMkk7xVJdLA/SKEG/jBeaLwkNHfA/8lbcasjZIS69x7IysRv+7U2uSHnMuB/2juw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -104,64 +110,25 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] arm64/mte: mte_invalidate_tags_range() calls kfree() under
-  global xa_lock
---
 
-commit 03432cb0801fe3ab072db67b83b7a2234f96601c
-Author: Hongfeng Chen <hongfengchen@xiaomi.com>
+On Thu, Dec 10, 2026 at 12:56:09PM +0100, Heiko Carstens wrote:
+>From: Muchun Song <songmuchun@bytedance.com>
+>
+>The pre-slab KASAN shadow population path allocates one base page for
+>every intermediate page table. This does not follow the generic
+>page-table contract for architectures whose tables occupy a
+>higher-order allocation.
+>
+>Allocate PMD, PUD and P4D tables using their respective orders and
+>initialize new P4D tables like the lower levels. Architectures with
+>order-zero tables retain the existing behavior.
+>
+>Signed-off-by: Muchun Song <songmuchun@bytedance.com>
+>Tested-by: Heiko Carstens <hca@linux.ibm.com>
+>Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
+>---
 
-mm/swap, arm64/mte: add arch_swap_invalidate_range()
+Handy that early_alloc() already aligns to size :D
 
-This commit replaces per-slot arch_swap_invalidate_page() calls in
-swap_range_free() with arch_swap_invalidate_range() so arm64 can erase MTE
-swap tags across a range in a single XArray walk.
-
-> diff --git a/arch/arm64/mm/mteswap.c b/arch/arm64/mm/mteswap.c
-> index f64202b69309a..3a7294d17cd21 100644
-> --- a/arch/arm64/mm/mteswap.c
-> +++ b/arch/arm64/mm/mteswap.c
-> @@ -63,6 +63,21 @@ void mte_invalidate_tags(int type, pgoff_t offset)
->  	mte_free_tag_storage(tags);
->  }
-> =20
-> +void mte_invalidate_tags_range(int type, pgoff_t offset, unsigned int nr)
-> +{
-> +	swp_entry_t entry =3D swp_entry(type, offset);
-> +	void *tags;
-> +
-> +	XA_STATE(xa_state, &mte_pages, entry.val);
-> +
-> +	xa_lock(&mte_pages);
-> +	xas_for_each(&xa_state, tags, entry.val + nr - 1) {
-> +		xas_store(&xa_state, NULL);
-> +		mte_free_tag_storage(tags);
-> +	}
-> +	xa_unlock(&mte_pages);
-> +}
-
-[Severity: Medium]
-Can calling mte_free_tag_storage() inside xa_lock(&mte_pages) cause a lock
-contention and IRQ-off latency regression compared to the previous per-slot
-path?
-
-Previously, mte_invalidate_tags() called kfree() outside the global
-mte_pages.xa_lock.  Now swap_put_entries_cluster() can pass up to
-SWAPFILE_CLUSTER slots (512 on 4K THP swap, up to 8192 on 64K), holding
-that spinlock across all kfree() slowpaths and init_on_free zeroing.
-
-Because __remove_mapping() enters __swap_cache_del_folio() ->
-swap_range_free() with local IRQs disabled via
-swap_cluster_get_and_lock_irq(), a reclaiming CPU can spin on
-mte_pages.xa_lock with IRQs off for the entire batched kfree() loop.
-
-Collecting erased tag pointers into a small on-stack batch with xas_pause()
-and freeing them outside xa_lock(&mte_pages) would avoid holding the global
-spinlock across kfree().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211072047.1868=
-714-1-chenhongfeng0212@gmail.com?part=3D4
+Reviewed-by: Lance Yang <lance.yang@linux.dev>
 
