@@ -1,89 +1,89 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C94CE606A31A
-	for <linux-mm@archiver.kernel.org>; Sat, 12 Dec 2026 16:29:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BD424606A31A
+	for <linux-mm@archiver.kernel.org>; Sat, 12 Dec 2026 16:32:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Iyc2FKqW
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FclDcww2
 Received: by kanga.kvack.org (Postfix)
-	id E0FD56B00EF; Sat, 12 Dec 2026 11:29:00 -0500 (EST)
+	id E64D56B05B1; Sat, 12 Dec 2026 11:32:15 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D71EE6B05B1; Sat, 12 Dec 2026 11:29:00 -0500 (EST)
+	id DEF376B05B2; Sat, 12 Dec 2026 11:32:15 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C13806B05B2; Sat, 12 Dec 2026 11:29:00 -0500 (EST)
+	id CB6BF6B05B3; Sat, 12 Dec 2026 11:32:15 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 56A046B00EF
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 11:29:00 -0500 (EST)
-Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id CD2D740D4C
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 16:28:59 +0000 (UTC)
-X-FDA: 85535865198.01.825D6A8
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id A3C706B05B1
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 11:32:15 -0500 (EST)
+Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id BD9ABA0D76
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 16:32:14 +0000 (UTC)
+X-FDA: 85535873388.25.7F31B27
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf26.hostedemail.com (Postfix) with ESMTP id E2AA3140010
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 16:28:57 +0000 (UTC)
-Authentication-Results: imf26.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Iyc2FKqW;
-	spf=pass (imf26.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
+	by imf24.hostedemail.com (Postfix) with ESMTP id F05B1180015
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 16:32:12 +0000 (UTC)
+Authentication-Results: imf24.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FclDcww2;
+	spf=pass (imf24.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797092938;
-	b=jspQvdd+GEBzKhWZbSS+HN1nkWPvKw3RiMZ8T4FafUC/CVuHgSBgdL3U7qiZXxDtELBans
-	zmsu1nWok/X6pHkJGCCmoZIDTw18qoBf0yPpvUzCLvxfOGlkG3izLi4J7mSOCZhAgXmr+I
-	ry6GwY4VBCQ57LzKFT0aTr7y/601p4Q=
+	t=1797093133;
+	b=qMcXQ5qya5RPd30AEq2NHPQb/U29cm0PR6x4wcrUpWGM7iHo10N0jH5nWNQ9Ls2fkbUHVV
+	RN1OO/QG4xIY4VegvidehB2RrUBqpDnHwrwWB7F0AZ+Jb0Tqy4mU0ho5yXbjv7Yxk13tWy
+	kpXpoWWj5wY8D19+FwZps/SAJOpwAj4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797092938;
+	s=arc-20220608; t=1797093133;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=kRuhIcVYQXgjJXa308oWqko3ZDwLhb3K6qEboiPXdM4=;
-	b=eAdOsrY2+U1iI1U0pYGaPmt5TE0fdHlF4xBmhCkErvo6Io0TS2xXzwDg9cYK+GnPsPlahx
-	V90ZqO5zNM7fNTHwFuvQakXK0MrfS8ZDj6Hd7l0GrsEGQKll3CmR8IztThTOJYQFMx2v3s
-	9YXlhZrwyMOLzR9yP8OWs1iOZaDRry0=
+	bh=l4qMhd39vgSuKLhytLmDO9jIXMTkxxRHui975KhBvpY=;
+	b=v4NQaPxyk21SN7DUGNDQeH4fTqGnGbo+MalTZWL2/L1f9ppMN6bq7hYswtjDJi27XW7bOO
+	oRdnk2bvSLhZskiOdSX9Xyc6cPHxWvnDZo3KMN3rydKPeZZlS4nUjKnL5/VXh/peU6lf/M
+	bGTQvdpMvf7aOI39MXMjD2QZEm1QJCM=
 ARC-Authentication-Results: i=1;
-	imf26.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Iyc2FKqW;
-	spf=pass (imf26.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
+	imf24.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FclDcww2;
+	spf=pass (imf24.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 0BFFD451B4;
-	Sat, 12 Dec 2026 16:28:57 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C6B51F00936;
-	Sat, 12 Dec 2026 16:28:48 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 1B14C44F2E;
+	Sat, 12 Dec 2026 16:32:12 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A9D31F00936;
+	Sat, 12 Dec 2026 16:32:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797092936;
-	bh=kRuhIcVYQXgjJXa308oWqko3ZDwLhb3K6qEboiPXdM4=;
+	s=k20260515; t=1797093132;
+	bh=l4qMhd39vgSuKLhytLmDO9jIXMTkxxRHui975KhBvpY=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Iyc2FKqWBFAALVFQ+WVfEFAwAkVSxc8b+sdzpSkNQ+Dicte8Cn5XuIjyICalSDbe9
-	 z+0ucK77vboes9C0ApKEUnJHiDwIuBAMaLys6o1ZtvOHKXRD611vnlRmG3kqRnhuBf
-	 ibz6cil76PRRrPe1dvNlV524+BhT4jgsqICUxIeA1Ievi2iRWrAKY8nIq6MMDjeiA2
-	 SLDjtlo8V1ggqQKjaZ7bqr3wLLx2TqnlEG53Vx2EASqLkP62le/YkxYu0x7BxKckL1
-	 Q/9bTlSPOuCA+X7D0ZQ8XTM10e7yFK5a1u6aphpuaAxP/HPfp4FtsUYKQigYyQ2czR
-	 9woX/+HjW91zQ==
-Message-ID: <6a28dd13-ec66-4e9b-af6d-971f3328391a@kernel.org>
-Date: Sat, 12 Dec 2026 17:28:44 +0100
+	b=FclDcww2HvrNmJ5ZBvMh7Tl8uibNhYGUIJ6pzA/iR9vufGalUwG9a+Zdee1IJvZOs
+	 /vyVOdjeCkCaa7WoS/YwnyEYy2RofG/+xvsX3Nu0nAGa8HKtToJc9BZVBxLLav9tK7
+	 P26muHhf7sT29HB/7P55HZUmpADjaPq2fLFGc7T+nWPWRkzy/Ylu4ctG9MRG2LH6SO
+	 CcRtIxqhe4P2ZUCPu0dMud/yxqA+zB2lN8xevOLx120JIuX1MDzhaCLTMQ0buej65l
+	 p9W85T+vSE0CHKlnvlJtLHBY6D2AUBEnsDPVcrC2AMcHHvjAYJ6N8ZSN+dASq9S5bQ
+	 VpoxncGjts+rA==
+Message-ID: <117514fe-739b-41a8-8a51-8a6725bd6169@kernel.org>
+Date: Sat, 12 Dec 2026 17:32:01 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/4] mm: Pass gfp to user_alloc_needs_zeroing()
+Subject: Re: [PATCH 0/2] mm: Skip zeroing user folios under init_on_free=1
 To: =?UTF-8?Q?Pierre-Cl=C3=A9ment_Tosi?= <ptosi@google.com>,
- Zi Yan <ziy@nvidia.com>, Hugh Dickins <hughd@google.com>,
+ Zi Yan <ziy@nvidia.com>
+Cc: Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
  Catalin Marinas <catalin.marinas@arm.com>,
- Ryan Roberts <ryan.roberts@arm.com>
-Cc: Will Deacon <will@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>, Baolin Wang <baolin.wang@linux.alibaba.com>,
- Nico Pache <nico.pache@linux.dev>, Dev Jain <dev.jain@arm.com>,
- Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
- Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
+ Alexander Potapenko <glider@google.com>,
  Andrew Morton <akpm@linux-foundation.org>,
- Mark Rutland <mark.rutland@arm.com>, Lorenzo Stoakes <ljs@kernel.org>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>, Barry Song <baohua@kernel.org>,
+ Geert Uytterhoeven <geert+renesas@glider.be>, Hugh Dickins
+ <hughd@google.com>, Kees Cook <kees@kernel.org>,
+ Kiryl Shutsemau <kas@kernel.org>, Lance Yang <lance.yang@linux.dev>,
+ "Liam R. Howlett" <liam@infradead.org>, Lorenzo Stoakes <ljs@kernel.org>,
  Matthew Wilcox <willy@infradead.org>, "Michael S. Tsirkin" <mst@redhat.com>,
- Samridh <samridh@modal.com>, linux-mm@kvack.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-References: <20261211-mm-zero-thp-tags-with-data-v1-0-7503207c0d31@google.com>
- <20261211-mm-zero-thp-tags-with-data-v1-1-7503207c0d31@google.com>
+ Michal Hocko <mhocko@suse.com>, Mike Rapoport <rppt@kernel.org>,
+ Samridh <samridh@modal.com>, Usama Arif <usama.arif@linux.dev>,
+ Vlastimil Babka <vbabka@kernel.org>, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org
+References: <20261211-mm-dedupe-init-on-free-v1-0-5cbb12ae5325@google.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -130,21 +130,21 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261211-mm-zero-thp-tags-with-data-v1-1-7503207c0d31@google.com>
+In-Reply-To: <20261211-mm-dedupe-init-on-free-v1-0-5cbb12ae5325@google.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-Stat-Signature: y3e54fb56xtga5mambg5e339jnkrjd4y
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: E2AA3140010
-X-Stat-Signature: 5fgzz6go3kxc3zkcsh366rps1j6xy8i8
+X-Rspamd-Queue-Id: F05B1180015
+X-Rspamd-Server: rspam09
 X-Spam-Status: No, score=-8.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
 	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797092937-246210
-X-HE-Meta: U2FsdGVkX1+fUNFPII4VVcf2sj34K2iEi4VYuhSuDRn5qDL6NEYVWeFLsP5ycWtkQW9/5Inorg5vhvOabXV3iL1Ls7Y4tWEVZ8WVT3wZQFtx7qQrNqdQ+wH9TphZ8RHDXDrSS+bNwDKjsKkOD3JeWomylBDRFVlPqVIFBx5Zoab6FdzkNdEs+n7NOb1CePhazAIzMFjvuLnG7q9jY9fB7C0VwJPa6SJXtQe4nx1NN7fJ9OHCClTl2n8irZxeWDWvfaWY1UMKf4MTtmKG2t348ZD9LubSRIcgaWXOAq5IwHxCmIiZBCNbtUxp5lo5640KsHGjwz/fgxpGyv/l9Ao3mNGVzuKJh59TV+WOkK1rcBwCQQ6Ok0jVHfRssXnflPBTNpmA0HKdFt1uMuoaCl3irFtHitlUcpnZpU6HXajSdl7xo66QTvSihmg5BvjxejRKEUUDHcRV9PQgudFAeKOEEom7a1yZY0zfUqtZ7qjmJ/BaPwUmRahnEQ/TB+HRv7KVUqV/cUgd1+mRNVu8VqE3aanb9OBsnpAEHZ633Zx92JgR+UXs0dm06OCYzTggfB4W5hOqUPwZGETjfkDERNysf21vXnRb4eXDiK48IQAY5ooyaerBnNsMSN+2I6zadrJe5db/Ptnp2RgkQI+OeyT/BkRWxJDjeK4A47JWAsD1is9ZbEpV0qdKU/+1MdnVk84ARBUsB5whaOj+YxtszWVYDBfMmQ+szFxjN+DiiOQGIU13/6vgBsxKRMJfMLMPGpCLpf6px+12m7CLybknF/xCGTRurPU6srumNqIRisZOLryuUBUZH1obQPrBBxI9A2w4jcY4JN/48zfBUPz79nOZKAz/tuZszA+PcE4puJVSC/FLIXB2RCVZ6DGtny2z97hXQXXZFhrkl3W6y1zXzwTXtQ2yyQV+h5DXKOMwIrzWzJPfDw8ynecvu98pdVXOru8+ajIfzcbp4yMpZhEmSwR
- uzErim+n
- 1Jwg13oOH9PUzaUnCC58GM5gb1jJR7EAOLW6mcBpEXAhqr/C+mw9kHiHvWLdwDDjxWWFV8vdbusJnZbLhXbo6vPBut/FwLzmfElJ/KtnYADIxli4c809jEQe1TNPEKt8RfZL7TBFjYejhd8eNtr1NA+PjchL05p9szRKVsybwUciX8pUIzbKhHoad8OXLSwI5bcHlAttvszvpZUVAOvw0IC5d2QfP5WQ/B309VP2A6a3PQiR/Ls+rec6dWsnKUXCpmGZ0qXrxEPcOCXs6v+FO/bvJb/RQvdhIkKcIgIkQR+bppWPZ/njewbiWwZydBHO4Mh51L/qeV6NJOv/l4aWUIwx/THF8LknrQA9OcXuqnM4voy390vsOihGJsQ5MZpK2ExlO9uwwFBBWBK+HPBOexqOR/7pLwKgsXPBjK4F7XJADIaRMq/CvfAYC7sYh0c3k6dMPkyfo19H9rLb8+MIFa5hk2KLLKfZ2ntWDW9YPk7+iFGf76dXHr0VStWVlu3sjv07BOfuGgZPZGKjv9mlkK0X5KVFW0hJcclcoQzy3MHcon0cNlZ6jEalXrQ==
+X-HE-Tag: 1797093132-955896
+X-HE-Meta: U2FsdGVkX197+XIl4Q1PsG9yKt/wGEHWaELI8DHk73kRSFUvHijUPtVmJgEa7YIWitXF0uAD4kO+EYMC7WhM8sb0CUXYRdU3Htp5Lj+1gwDLfybx/SgJU8qJ77jVIHkGlSMI0LU2/grvngGSZUMuTkp2pzeZuQhz1T6vzei4WaLPTGBGcVHIN6qfRl1+XMwslVfesnKqZLeeGbqWw7paKlPzO1A2chpaXdvmctAbAyJ0mAxYo/B7baNDgk/hnxnmZsqe0i0rdxYrIkfmbc932p+BGHMaQQ5hylkmKTCYNXEJL3h3YLbJ82OA9xH7jKXfTPmGc/nkNty2xXEj43nShK3iKzxAEpM14PdKr5ykHt8sXhhyJmriQp1EqtqoR51uvKmlgasNtxszLvNLPl63ILrPIXm6b0yxFwlelv6KRqFWRT/gxerUDH1rjiR/W5tfHQQkA/NZqlmol9y1WTgVaXG0Haei0Xr7KF84riil+Y0h9ttHbPa29y3rqlYz8gACZ6qdPJFggqf6h0Xf3Jb15F8IUIiAEybr5v6eUeEVMYDe4vs0f1XTy4HAeM4HiGvTJqeQcSzYy4H9duqc+C8We+mlQ/OQPGCsRTk7HRJQxKpvQCEAzs+dBGYHKLIwdFQfQ/Dr/10PWwcu5MXPitg4qeYXVt0OlUl2atD/SSMJ7T3UVCTvwrfwKpte4OOUpE9zcHmPPQsT5GjEDuwk3VhfAxsg3SoReAvoWxQrLWZjisc9MNc67oBKQjeXE9oj51nPVbnnwrhiRH+b6gOoZJ8rlY33Z3/o/vWwndSZwig8gHzUgLu0OJm0UmiERR2H/09vn1qco+a9cNOsx2ix1O2aB2tsQQfaS2reRuFYbhJWNUd46vH8eUCT1wLHLgdPa/+QBvs3IFeKb0nF8PKS97SEUSkQA3/VPkelu0y6HucslxC2bfGuVMN5z8v3+1rfe0hfgxxsAT2SiLGDURsvsVI
+ Ss8EikEC
+ qj2s2bRGr1jgzNqZqbrm0sAL86a/vkndOx/stJ0FEeDvgMwmM6kK+krK1ngDKfAkKugiZnvHHzpDN8IlkaPKI+aOzwdPTqKZZ9pOYnE+Is0ojyeh/5gOD+s9TXgQsoHqrInuGpgPmKSEIjVOIkT9xtHtyaNpBy9SioyfleW/r4Xu40gv2dovRhst8ITGG/bBhjf2zUkOhSP4KrcRbQRDH4Ig0DRgSXH5/M2x8W4/WIZ3p68f+6m/vCkrKbTnYT1OfVyRsZz4DF2mKvVlrB2RGkxicwZu48XmoB/Xo8FfuoMJowuBO6S3iAX7tYkOe8Ap7rcNZINw95frdUzdkezTUrAV+qaPMKz/eRUrseo8W8ylC9HelIEtM00DB0aZfpSJGUM1ShsJFsIB3DYGwgpB1En83I5GqFcUaOFQ2GfeqeSVY49apO7oq9Z+0bbAB83GTN6prURgiKymbQIzF9J6MmYokGOsaIjWEDKuCmgtiteWSyy9Y3w/31WU5detjXkB33/tyE4y0mj9VKKLr/yYZu70ChBGoopgCIgiFfmk0s47wxX+K70vNNqBkkY6WMQxRqyFUh+J2MHD2CDWSehvTZWaNdtK2pGFbig1KU6guYA/WVB0QFgs7sTmITrRKc/2OB9anUBSeUMhuC0lFrcy9qEpfUMM+pP1/2zNJwl4xTW5Y2vI=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -153,29 +153,16 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/11/26 20:45, Pierre-Clément Tosi wrote:
-> user_alloc_needs_zeroing() controls whether user pages get zeroed and is
-> commonly called on pages that were just allocated. The allocator can
-> zero pages itself, in which case there is no need to zero them again.
+On 12/11/26 20:38, Pierre-Clément Tosi wrote:
+> (Based on mm-core/for-next @ commit 5c05274b2f45)
 > 
-> Therefore, pass to it the GFP flags for the allocation it is being
-> called to evaluate, such that it can detect whenever the allocator
-> already zeroed the page and return false accordingly.
+> This series removes the unnecessary zeroing of multi-page allocations
+> (and on some architectures order-0 ones) under init_on_free=1.
 > 
-> Note that it already covered the special case init_on_alloc=1, so this
-> only further extends this pattern. Architectures with aliasing caches
-> are not affected. It's also worth pointing out that the comments above
-> the calls to this helper from vma_alloc_anon_folio_pmd() and
-> alloc_anon_folio() were already describing what this change implements.
+> As a motivation, running on Google Pixels with Tensor G3 through G6,
+> booted with init_on_alloc=0 init_on_free=1, and following
 
-Yuck. No need to look any futher into this :)
-
-> 
-> Update the callers, none of which currently allocates with __GFP_ZERO.
-
-Yeah, for obvious reasons.
-
-Sorry, but please don't touch code you don't understand.
+Why would you do that and why should we care about optimizing this?
 
 -- 
 Cheers,
