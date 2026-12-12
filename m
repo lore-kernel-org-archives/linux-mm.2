@@ -1,97 +1,99 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BE55E606A31A
-	for <linux-mm@archiver.kernel.org>; Sat, 12 Dec 2026 19:09:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4BD1B606A31A
+	for <linux-mm@archiver.kernel.org>; Sat, 12 Dec 2026 19:15:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fEsjj8tc
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SIsNG+hF
 Received: by kanga.kvack.org (Postfix)
-	id 67CD56B05B2; Sat, 12 Dec 2026 14:09:08 -0500 (EST)
+	id 216606B00EF; Sat, 12 Dec 2026 14:15:32 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 5FF6E6B05B3; Sat, 12 Dec 2026 14:09:08 -0500 (EST)
+	id 1C7266B05B1; Sat, 12 Dec 2026 14:15:32 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 4C6836B05B4; Sat, 12 Dec 2026 14:09:08 -0500 (EST)
+	id 0DD7A6B05B4; Sat, 12 Dec 2026 14:15:32 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 206AD6B05B2
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 14:09:08 -0500 (EST)
-Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id A39B71A04C8
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 19:09:07 +0000 (UTC)
-X-FDA: 85536268734.10.8743547
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id D01636B00EF
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 14:15:31 -0500 (EST)
+Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 25D87A8B5B
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 19:15:29 +0000 (UTC)
+X-FDA: 85536284778.13.2CFE325
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf26.hostedemail.com (Postfix) with ESMTP id C9FC4140003
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 19:09:05 +0000 (UTC)
-Authentication-Results: imf26.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=fEsjj8tc;
+	by imf05.hostedemail.com (Postfix) with ESMTP id 8C25D10000D
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 19:15:27 +0000 (UTC)
+Authentication-Results: imf05.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=SIsNG+hF;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf26.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf05.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797102545;
-	b=QlwLILeB4u0beHz2FaTTDVMSQMu07UjdFN84Ftne/82DGqOYJXdFOolRe2gvML6rAGXD0O
-	DqVSWLaMQuGcQAV4p/bPp+H48Pu9+2H1CeDdc3aB007cPEe6TFikflYGLwHmJGgkKpek4v
-	D0wYaPb9fUhJSiGlE2OPYqo5dc9YXGI=
+	t=1797102927;
+	b=uN4UF9+BhM8T20QKS7CZhuxZGyqD2rQ7MkHYa2Oz5wQh0yXuyuPQH8TpgGwZpC9OpAs7tm
+	iFMRPywwp/Kjq3TarQJ86pfEwqmJ9jXHF/w+ipDMD9Ain5YRovNcWkAxXpu6d5Wn+/q11Z
+	8SQWECwC2zeRXXgBTAUkK1wUbJLwkR0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797102545;
+	s=arc-20220608; t=1797102927;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=1QiL6mk0jXAQVBTrC63v8vYDaXGPdIRjU39pC86teQ0=;
-	b=pHpPe8D11lNxp3DF8ZMnFoGF7YqhQqKavAehqYjKUOq2tcfI5a+XMSxYYJCkMHpBEPz69Z
-	cwxrIyQaHI42Z/BT6rQnSNdpHwxwCaxr6W60AIRYhvCubetf2JyVW0TiC5BIbVZNB/0KGT
-	btcvhdpFUW2J//Dtiiq04dDpbXCLaVk=
+	bh=29BNqsGte3B5g+bwfoAIcYlnWJ19uU6/krTY5eDgZ9s=;
+	b=i0y+0psFfUSbw/fp4xCCvOky3SynBYhiilTKHoS3O8HmC10S0edCZP7lymG30yC4SFneyE
+	dV0PEVEArBRNetGJ8h3NhpF+sp1ta5pBHPNef0Rj7jGO000AVV5Kpe+G94EGE5T7eh2GOW
+	TYRlsSkMnvSeNm7tJuvtNy0YFsaT6H8=
 ARC-Authentication-Results: i=1;
-	imf26.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=fEsjj8tc;
+	imf05.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=SIsNG+hF;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf26.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf05.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 86F1E60D9D;
-	Sat, 12 Dec 2026 19:09:04 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94B261F00936;
-	Sat, 12 Dec 2026 19:09:00 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 1E50D61297;
+	Sat, 12 Dec 2026 19:15:27 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A8281F01566;
+	Sat, 12 Dec 2026 19:15:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797102544;
-	bh=1QiL6mk0jXAQVBTrC63v8vYDaXGPdIRjU39pC86teQ0=;
+	s=k20260515; t=1797102926;
+	bh=29BNqsGte3B5g+bwfoAIcYlnWJ19uU6/krTY5eDgZ9s=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=fEsjj8tcNS6SmSTdb+Teo3WHVH1RnsP82W4IgaY0VIQaqAQrVIPd71Z71Qq4HDEy7
-	 utHxZLnJCnTYqixasLNu03vCaytESWArbiDVI6aB07fsQcoY0N4EETtIdWyrQtiaLh
-	 RnmklEe9iK+eM3blK8WmXlyNdsIOM345lahTJes9X9xmMO6oNtl/uzvDS0jb9UzsA/
-	 0h0E4kO0AvN7OJnXJNc/azmD/7DFI0BYz6HrOhcYdg7yXBCykP7QjVpQzD4YeQeAg8
-	 5Kq7miIDfjAkVQtjAckYXeUK3mAahAXZLO7R3fvI8KroAlOvfoThXSu9kgoNrEdIo5
-	 4UTtctW6u52kA==
-Message-ID: <sashiko-outbox-265937@kernel.org>
+	b=SIsNG+hFv6BYnDZ3Z65K5mi5t1A0E+L4OlxafipLbW8KmFuW1Q5+AL68i4cufhXJC
+	 LfcNELpWJUqdHnx8WFgPrtHqrqhbS0YOMO3ctv0eFOsdcIcp4C6aDZiK67SfFvEnaF
+	 ExrkLnlhGMHPQ/eFm97X51pW1AiagaMv3HIX1XInh60ix6V7wrf1zRVs2kMlzdFLfS
+	 4LFFD+QH0yJVBHgFhh342ZBCJQugGr4QSZkm7r5oDAaD+NBJbv1XSkbhvcwiRnFdeC
+	 8eVt1Zkxu3wkmBCMJmizjdfBsCCEEljqzQ/xMJ4BQq73r2KLuel7PsRWsK54PuA+9t
+	 CsYvGcHhZAmLw==
+Message-ID: <sashiko-outbox-265949@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/4] kasan: hw_tags: optimize vrealloc() unpoison
+Subject: Re: [PATCH v2 4/4] kasan: unpoison vmalloc with page-granularity
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?UGllcnJlLUNsw6ltZW50IFRvc2k=?= <ptosi@google.com>, "Andrey
  Ryabinin" <ryabinin.a.a@gmail.com>, "Alexander Potapenko" <glider@google.com>, "Andrey
  Konovalov" <andreyknvl@gmail.com>, "Dmitry Vyukov" <dvyukov@google.com>, "Vincenzo
- Frascino" <vincenzo.frascino@arm.com>, "Andrew Morton" <akpm@linux-foundation.org>, "Uladzislau
- Rezki" <urezki@gmail.com>
+ Frascino" <vincenzo.frascino@arm.com>, "Andrew Morton" <akpm@linux-foundation.org>, "Vlastimil
+ Babka" <vbabka@kernel.org>, "Suren Baghdasaryan" <surenb@google.com>, "Michal
+ Hocko" <mhocko@suse.com>, "Brendan Jackman" <brendan.jackman@linux.dev>, "Johannes
+ Weiner" <hannes@cmpxchg.org>, "Zi Yan" <ziy@nvidia.com>, "Harry Yoo" <harry@kernel.org>
 Cc: "Catalin Marinas" <catalin.marinas@arm.com>, "Dev Jain" <dev.jain@arm.com>, "Jeff
  Xu" <jeffxu@chromium.org>, "Ryan Roberts" <ryan.roberts@arm.com>, kasan-dev@googlegroups.com, linux-mm@kvack.org
-In-Reply-To: <20261211-kasan-optim-vrealloc-v1-3-68e5ef371b1c@google.com>
-References: <20261211-kasan-optim-vrealloc-v1-0-68e5ef371b1c@google.com>
- <20261211-kasan-optim-vrealloc-v1-3-68e5ef371b1c@google.com>
+In-Reply-To: <20261211-kasan-poison-pages-v2-4-8f41913b6705@google.com>
+References: <20261211-kasan-poison-pages-v2-0-8f41913b6705@google.com>
+ <20261211-kasan-poison-pages-v2-4-8f41913b6705@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 19:08:58 +0000
-X-Stat-Signature: kc7tohgfjdruh3y3cwtb5pxgmmfc6br8
+Date: Sat, 12 Dec 2026 19:15:25 +0000
+X-Stat-Signature: dju67fprn3w6kmgd941eedhzzux5pxna
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Rspamd-Queue-Id: C9FC4140003
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1797102545-557194
-X-HE-Meta: U2FsdGVkX18WDn5RnunsS36g8ZyNxkBGn4kpwRFRgLImGU6ouvi0PCWPRW2oRs+ybAwUVo7jMzi7L708LU7bPnVamC+fX/VQ60OsRf9VzSHBR1GXEWP3OxMll+D4IXePnRKW6WjL7aiPPFh7j7vb3ULbn8HNeB0tlUNDE7DJ12mIIzi+yVfgHmDT9MMY7Bxz7DBnjS9DG9vgUOMbFs5QHoxHCaqS2j7ltRrX7vNl7AFImQ7P537N/tCeDVrEkAm4X/hWp2KSBJMSPeRjKsLRL6a7//JXeIP6DJHgYz3GRZcWPO++xdFZJQDhS75MggU+uSgOH0sb20d7Rb+HqP9qm3S77aeURKCmaEHmWynVjn6Hwx/j5PxTWInz4aIx6udAKh8X7xQuXejsyxCGR0bcQPuYeRVVeCHafk3Bx599fUIzp7u3pAAZRjcwFRU9Oi++L3tVRU5OyKHqVXaxA2C6fj91vUedkvp8+Z/sujIz08IJuS/znX+vuCU9FoZe8WgDf7rdMmyfxAU7tWhTsTepw2CFfsocISVN8RaozhWxyH9Adzc4I/0mx7SJ09vjoDkUCLOmlABxt08qsQevYy6kzqqUqfs5dRy23DyXOWGuunrZbzbaHC49OdwT6urSkmCQaZJG22LtCNbjKD4Wkq9sMBeY7il/N1NtcHglp8XF1f6cLJqs1TI+RbcPZMqeZWfFOXP0yWi+HbNegNDnbUuudV/MqHr3wJDDEKaW4umjpifxtGOswGIwuIPBVPya83rDbmiyBNei/LxCm4ZJxV/wV/H3Qg3OUYomudmiFv8H3ff4uj4CzXDvO5A9p4F5EzwdRaDhakW2xSfD+SYBN6z++28eO7Umu4/9OFSxXXXcpIezxSGJyIRL1KR5m8lHlxlDqId7+ptSmMNIupzmo+SWZXvJ8y2jdgBdenc+CBSL4WONWdDQc6ZaQy3VLidKfruE3AtLJH7s6Fe8XOLxtZV
- GuZydnoa
- EiiX7RdL2XUlVEw9YowqTbnQcPUC04AJKI0IDK8DkaIY29qWiRZ0gdPBoMz/qiVredtgrSqKJzoG1oqF885ychfDAYAWPHITVA/oTrCc1FnjI6iGt4eBF0X31cjVVQ5reMRebBtyWVItwTb0yJ/jIU+RtA8ITlWmkXvGoucyz0iucZsvD5v+2rohgWUCo+7rp1TG4mKGohZ/PoZ0j5BpTAXK1+df9IbkZPhHReYF655OibArumG3WCogIJHIZYafVDXMrRHED2n9HLvEdOaOKzSdSyy8K5+CS4Jvv3H/g7WhshUx8cCoOnn2pT89sOAzimm1IS3WsxeEdKFgnVYDycZS1CzJuK/WB/uL2Ja2PQmU6B4YQ6EDkOTfRxQwz7G76sfh8et+ZGWSiUtLW1RWXSUyGaMd/h5V2SmVjF+IXpFBKkPhk61tTjzjZw8P+BUX8kk7YOHQN2KesglKKzztjRQI/l/jpZk3L/5s3HOLfgCIEcOA8osCkgcOpbQMfTDX34F5Vgn7/YWA6jI+6Ce/rdFdFVAgXtcSoRXnVj2Yuf2FiGx5zyaaQLERYQbcNtxgz5ueKtP6JZk7nko/6KOqAbcJaCyW5ktR9H0nzOZ64TvA0HAlmnXDTY9LZTDzUOX8SDLDc7y26hg7DLUPzWV7mxWv8KUPCPhOgp0CPx8lsa50EEvQnSeTJ759IR9/ihTuYHhsoquJV7yz5RESet4oqHIppbbywR3f41b4g7xdQqbcQz/jBTQTPcNGg9vDbx+cYgYKoRYP33cCcN1mVrxneIL548aOw7AHioqxpeRjG36ZirfWAqy2s3dA/9Oxjh+JC3iE7Dk4Zcwu1H/AMe8aG+knXKSXsJXbIx3NMCYqwg/8KwEy0z07cwvHCUK/nq8mmtyg5Y27Dj+C4OgM=
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 8C25D10000D
+X-HE-Tag: 1797102927-446029
+X-HE-Meta: U2FsdGVkX1+rGJ1JPpuObp3ZCs19oJuYTYCpwwGH7Dsed5mW/jLyx950Ie99iOm4PeE9xpM2GjKPcspWC178B+KEzxA/U0VFc2gB5UgFNUV9EZNse1IdWgcei4KSa+zm9q6aSsIOe8GgRSNqbtRJtlJvfarot7VUWrUxXf58nG/JdESz0wo2t6AFBvR7XCgdDcuPKTdmcp/bNrRQdS4GyQaIjE4rgrMvdrNG5VEi4YqRBrarr5cMDHG00teIKT0Z2ZQzdRfqhvt0jAlAbk3aOEpvXzZ0ygDwMua67cmgcQ5FdkKAC13fiFrcjioAIXztEmWF2YCprVSWR+4wT4JVU4ihZfcUhw5SQaxOfzDTpN6ElZpzF0iTWtK0HOjTXlI9tFZJ0eantLeswte3KTydD8rFTnY3gNbjfYXk8t/qWKod6wQ8PYEUdkRbfcD5Wik95L9zPUyXxGbDncNWIUbHCp6BDaSD/aM25jU22NOLXq30POz5azsXAoY8Z8Cu7Krta4mV+tlrfkWN94t5aL4sovAQIrm58o+G895pw4ljXRfYQsgfU7zvj2MXGYePSarR4kJpocA1PL2slfZY7O1VJMfsPk5Eq6fbICmOKpj16cVYjeaI50ppbAGSc+eirPU79KvBbPyy1Bu9XkC2Yt5PUWXxGL8LtdJZ5U6/JQ1fgpLwhyKKtqc9ZFybSBS6odH1LEWu4xE071+fqGHh4HHuWUBpGa9xlx6dKA1hSeujT1JYFEtSJ+vVkrMuX5Fw9C3YOKstKrHEX1lJ+KBT0sb1Lq5romjJob+adiPYYNmfaklOeCQR37aJESkQvgACPkgRn/KrlPlFLZKHaW2IYzhd1LQqsF4yTDt1pQ+DqjKXkitzHC1Ep1swO9IWGaYDds4t93WSP3WPT1KQaN0sb3218410ziK+CZWNH07o80HXjgBKJcKTV2FsTCHlHzHin4c5ha8jcM59enLwLuXWTNs
+ lvV7+mXm
+ WZfKfdYxihQwdz1BsiH+54wIQPDDDmEVrJqq45VaEaI45GX5SXQ116phs3NfQv5+42fz8u4iqUEny63sNoA89CK23HkIzrYxuWqFLUG6tUXwuw+Ak+q3mCPGyExJNRiKWzHNFe23MVfG7e1tEUNVJ6Tw3VcadOhJ/Z090vzadNnAsC6LtHmEVfeY9+pwEC5oHpxSUhsVeYfzDh8D+gaN7FNSFqTRpX1Bfc6G+Z26Hsb91PYp/wQ4NZbVqDLDPmghVBicidQnzsbaqM/d/HpeHeoIB6z7wzw3HVAcNX5BinxzUMvfVLsh+fWoD3HLlqHYxVKR8XEayuvveOj15idfiaVnzfkZBWqO1SkhuWYnjoLydjlqZM7sW/Fft7kyDKbDXnZiUAY8m9SRDdd5raKp1WBLnJlnIsxcqm7TLKmRibTSl4561cEMmx1WixfmVzWlXbwQtwz+HLyZ4mTYxEfbuZfxMxJaL0gm08jJOi1vIdon3/wS/QbHCdozCW9kV00otu6L/ru/fCFOQpbI1AO+a2kYGjg07rleu/xHZbgYKlCBI5PjqCkm9ndIW4dAuLCrfjYo2cxwjRRdtN/tJXWmk3ei5T+3dIGQsSMODgKgsUwYA6aIg/rYy6Aa58bZW5IiURjvDFlzYEY4MYloMntj/0KY1or3i14VjepPb4TtmshX+bXvy//wFPYOsYJWdGcK13cVLEOap8dn7QimxPGsKWQ+RdG6yIYOq2vLOAXsQgOLnTc5n/Uf+lgAP2pvPSJLp9jG0tPKYTeeWD1mPxRoFEJQUhyquDWoaARwKhsnAWSU8bmtsqxn+qs8z3MU1Sa0e1yRwoHiOrGdiO2HbepEOmJBZJA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -100,81 +102,64 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] kasan: hw_tags: __kasan_vrealloc() skips redzone poison on
-  huge vmalloc grow
-- [Low] kasan: hw_tags: commit message misstates hoisted checks in
-  __kasan_vrealloc()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] kasan: redundant zero-size tagging calls in
+  __kasan_unpoison_vmalloc()
 --
 
-commit e93410d5c18f31e1d5f65ac639929616403e2f3c
+commit de2a4d3ec41475a6ea3ca24b0115502752c3c844
 Author: Pierre-Cl=C3=A9ment Tosi <ptosi@google.com>
 
-kasan: hw_tags: optimize vrealloc() unpoison
+kasan: unpoison vmalloc with page-granularity
 
-This commit replaces __kasan_unpoison_vmalloc() with kasan_unpoison() on
-the grow path of __kasan_vrealloc() and hoists the VM_ALLOC and
-KASAN_TAG_KERNEL checks above the shrink/grow branches.
-
-> Hoist the VM_ALLOC and KASAN_TAG_KERNEL checks outside of the if-else
-> since kasan_unpoison(), unlike __kasan_unpoison_vmalloc(), does not
-> contain those checks and needs to be guarded by them.
-
-[Severity: Low]
-Is this description of __kasan_unpoison_vmalloc() accurate?
-
-__kasan_unpoison_vmalloc() only checks the caller-passed flag bits
-KASAN_VMALLOC_VM_ALLOC and KASAN_VMALLOC_PROT_NORMAL, and it has no
-KASAN_TAG_KERNEL check.
-
-Before this patch, the grow branch passed both flags unconditionally, so
-hoisting these checks adds new guards to the grow path rather than
-preserving checks from __kasan_unpoison_vmalloc().
+This commit splits vmalloc unpoisoning in __kasan_unpoison_vmalloc() into
+kasan_unpoison_pages() for the leading whole pages and kasan_unpoison()
+for any trailing sub-page remainder.
 
 > diff --git a/mm/kasan/hw_tags.c b/mm/kasan/hw_tags.c
-> index 44df8ca4f6249..90c0ece6b4821 100644
+> index 4dfbcf7c6937a..6d1ed2e98c5e9 100644
 > --- a/mm/kasan/hw_tags.c
 > +++ b/mm/kasan/hw_tags.c
 
 [ ... ]
 
-> @@ -397,11 +402,7 @@ void __kasan_vrealloc(const void *addr, const struct=
- vm_struct *vm,
->  		old_size =3D round_up(old_size, KASAN_GRANULE_SIZE);
->  		if (new_size <=3D old_size)
->  			return;
-> -		__kasan_unpoison_vmalloc(addr + old_size,
-> -					 new_size - old_size,
-> -					 KASAN_VMALLOC_PROT_NORMAL |
-> -					 KASAN_VMALLOC_VM_ALLOC |
-> -					 KASAN_VMALLOC_KEEP_TAG);
-> +		kasan_unpoison(addr + old_size, new_size - old_size, false);
->  	}
->  }
+> @@ -353,14 +355,19 @@ void *__kasan_unpoison_vmalloc(const void *start, u=
+nsigned long size,
+>  	start =3D set_tag(start, tag);
+> =20
+>  	/* Unpoison and initialize memory up to size. */
+> -	kasan_unpoison(start, size, init);
+> +	size =3D round_up(size, KASAN_GRANULE_SIZE);
+> +	nr_pages =3D size >> PAGE_SHIFT;
+> +	kasan_unpoison_pages(start, nr_pages, init);
+> +	pos =3D start + (nr_pages << PAGE_SHIFT);
+> +	size &=3D ~PAGE_MASK;
+> +	kasan_unpoison(pos, size, init);
+> =20
+>  	/*
+>  	 * Explicitly poison and initialize the in-page vmalloc() redzone.
+>  	 * Unlike software KASAN modes, hardware tag-based KASAN doesn't
+>  	 * unpoison memory when populating shadow for vmalloc() space.
+>  	 */
+> -	poison_page_redzone(start + size, init);
+> +	poison_page_redzone(pos + size, init);
 
-[Severity: Medium]
-Does this skip poisoning the in-page redzone when a huge-mapped vmalloc
-allocation grows across a PAGE_SIZE boundary?
+[Severity: Low]
+Should kasan_unpoison() and poison_page_redzone() be skipped when size is
+zero?
 
-On initial allocation, __kasan_unpoison_vmalloc() only poisons the redzone
-up to PAGE_SIZE alignment rather than vm->nr_pages << PAGE_SHIFT.
+For page-aligned vmalloc() allocations such as THREAD_SIZE kernel stacks
+in alloc_thread_stack_node(), size becomes 0 after masking with
+~PAGE_MASK.  Unlike kasan_unpoison_pages(), neither kasan_unpoison() nor
+kasan_poison() short-circuits when size is 0.
 
-For a blocking kvmalloc() of at least CONT_PTE_SIZE on arm64
-(VM_ALLOW_HUGE_VMAP), trailing pages past PAGE_ALIGN(old_size) are
-allocated with __GFP_SKIP_KASAN and can retain stale or zero MTE tags
-instead of KASAN_TAG_INVALID.
-
-When vrealloc_node_align_noprof() grows such an allocation in-place into
-one of those trailing pages, kasan_unpoison() leaves the granules between
-round_up(new_size, KASAN_GRANULE_SIZE) and PAGE_ALIGN(new_size)
-unpoisoned, letting linear out-of-bounds accesses evade KASAN detection.
-
-Poisoning the trailing redzone up to PAGE_ALIGN(new_size) on grow, or
-poisoning all trailing pages at initial allocation, would preserve the
-redzone.
+On arm64, each zero-size call still runs mte_set_mem_tag_range(), which
+reads DCZID_EL0 via asm volatile and sets up range bounds for zero bytes.
+Since pos is page-aligned, guarding both kasan_unpoison() and
+poison_page_redzone() with if (size) avoids the redundant calls.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-kasan-opti=
-m-vrealloc-v1-0-68e5ef371b1c@google.com?part=3D3
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-kasan-pois=
+on-pages-v2-0-8f41913b6705@google.com?part=3D4
 
