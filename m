@@ -1,146 +1,119 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id ACC60606A31A
-	for <linux-mm@archiver.kernel.org>; Sat, 12 Dec 2026 13:58:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 98263606A31A
+	for <linux-mm@archiver.kernel.org>; Sat, 12 Dec 2026 14:05:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CVcpaXW7
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jti0TQfe
 Received: by kanga.kvack.org (Postfix)
-	id 89C766B05B3; Sat, 12 Dec 2026 08:58:19 -0500 (EST)
+	id 921BE6B05B7; Sat, 12 Dec 2026 09:05:27 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 873AE6B05B4; Sat, 12 Dec 2026 08:58:19 -0500 (EST)
+	id 8D25E6B05B8; Sat, 12 Dec 2026 09:05:27 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 7892C6B05B5; Sat, 12 Dec 2026 08:58:19 -0500 (EST)
+	id 7C16A6B05B9; Sat, 12 Dec 2026 09:05:27 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id A159A6B05B4
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 08:58:18 -0500 (EST)
-Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 1FE11120C82
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 13:58:18 +0000 (UTC)
-X-FDA: 85535485476.08.7E1D419
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf07.hostedemail.com (Postfix) with ESMTP id E6EBB40015
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 13:58:15 +0000 (UTC)
-Authentication-Results: imf07.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=CVcpaXW7;
-	spf=pass (imf07.hostedemail.com: domain of devnull+clusk.northecho.dev@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=devnull+clusk.northecho.dev@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	arc=pass ("kernel.org:s=arc20260519:i=1")
-ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1797083896;
-	b=009SX/rdeMSCGeC07JTLd6YVDJfTWZEZjHRB/zayXaKeXvHVXOLk3ab2gyxmy9STSIRJLV
-	XVXBqrgXEKrjiDUFGLKW2hWvrtudWRA8QvHTWeEVE4s2ibl2nOlppGY09zIXFUZWT0HL/z
-	BU1N/4d12nutAaN2PKkKQxpD8l48sbA=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797083896;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 5E0D46B05B7
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 09:05:27 -0500 (EST)
+Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id E4E50A0C9A
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 14:05:26 +0000 (UTC)
+X-FDA: 85535503452.19.539F3C9
+Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
+	by imf12.hostedemail.com (Postfix) with ESMTP id 1FE894001E
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 14:05:24 +0000 (UTC)
+Authentication-Results: imf12.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=Jti0TQfe;
+	spf=pass (imf12.hostedemail.com: domain of jouyeol8739@gmail.com designates 209.85.210.177 as permitted sender) smtp.mailfrom=jouyeol8739@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
+	t=1797084325;
+	b=8oXA3tM+a5Ivn5OO9e0AisnE0oCcmGD3xJeRYgnKW/LBCD/tyMeoZrHfOTKGfXts4PkWJL
+	luK0m/MdIoQlkqKBpj8P0Iujvw7jKTshS0LvAiz7kUFvfj5r5siIlqw0yyq7AS5c6zibj5
+	vjjooBnojjy9vC6hLCdMgO/rfIX3/KA=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1797084325;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=eCba3MNtvk8y3e40+Qi7wMdBYfL5ualzF7zCnuaM48k=;
-	b=IY0Y7F+P4IyjGCZjVVoExVgIOOc1jDoVbEmve+SXe8FMdYl/ZWsRwoBOcZm50MiyYKhSrM
-	zM8u5JCd8LhKPy2xWuYHq7Sa3SkzOGH5YnLDWaqb71EIeJDcCIt6N31NZU++Sn8hvLw+ii
-	cZP8AQsI3GL8Rkl7PxsqeiedHSouAiU=
-ARC-Authentication-Results: i=2;
-	imf07.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=CVcpaXW7;
-	spf=pass (imf07.hostedemail.com: domain of devnull+clusk.northecho.dev@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=devnull+clusk.northecho.dev@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	arc=pass ("kernel.org:s=arc20260519:i=1")
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 41CD745559;
-	Sat, 12 Dec 2026 13:58:15 +0000 (UTC)
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797083895;
-	b=vazTOrBqa5SWg+SBPdKXL4DFQo8X525qNwCV2gND19Y0epGKKmYvZDPIMe0kSXEA2SfN
-	 aWQmYcKJ/ZFVhNQubR2joIHaie2EmNL66Ivu0wNqVImhZo+n4OVr3W01qnVSRpFMWZ499
-	 9DNx9j8OCDk9S4YAITlO+NtvDaHeeRfsAuE1nhS9HH0ADR0LRn4wvHgc2zuPKwqP/2x0x
-	 3VFjBVirswNc003It/4mYUuMFR0HnLPdWS9pSyLD+cJ7Uz6R/m8YWpy4LLNGLVKgDltw2
-	 YP4T7zSZQqvUZ9lf0+zLgIgpQGuoORtQ8YlLLhmJ91U9c+PMeAPk/wWOrPfq2SQppDg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797083895;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=eCba3MNtvk8y3e40+Qi7wMdBYfL5ualzF7zCnuaM48k=;
-	b=Bo+oZ+y6baMaOuWUa9e1kvpIq3pk/LftJxeYby3fRk1oVTKdMcCgZye9eHTTbDa2rSF9
-	 +WBcpvSJHHktxslUU0uM3ILHrhjREua2c2hI4ZVIoIGnUEVAo9dO6OMXG95tjImQA4RNO
-	 IIp0p9jJKCo6NA/IBkumMAAciL7qBTYPrMlryqVrAFOqqOasFe6RHLLB+56PiXSBCFeNI
-	 HrXs5KCB+S87se8YL0tmU5zSo0oOeif0wjUNoI0uy1LyL9x89JYRo/M8Cz79WkamMnBa8
-	 hTxrPgq35Ljji8lB8ZlqnXsXMBAHJ6Y9ejNrGdbl4aDuvA5GGHf0ZBxxbV7L4w4H2AA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C6CF61F01565;
-	Sat, 12 Dec 2026 13:58:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797083895;
-	bh=eCba3MNtvk8y3e40+Qi7wMdBYfL5ualzF7zCnuaM48k=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=CVcpaXW7W2FHCUJm5/wI4pezJKyz6/yd7sdIAyCrAVbMKr53IdoGSByrijB5KrP3W
-	 RYT6fxzgFNY98bnqPz2kniyGtUOHjBN/wQqhxxidTWclMTnrcyTUBnKtLQrekLQgFY
-	 v2xDSZ1lrHyBXmanZJcdkkCg3vIs2TjDspSmdX/34b2qUnkE8xnDt3yuqp5emC8fEs
-	 d4BnHeqwIdWs5hycO+1Xv21kNpYMf5SVdETKa+fDiZkBB//WleoaOCeu+jcuZrtfR9
-	 YIt1R7dNssw5BlG5cCPSmnjs9oSSp/NhhcKEWZ1V3X5AdSlScnWYhzQtNW1hhRX5wj
-	 zvn9PFjE2Kmvg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 53B6452EEC;
-	Sat, 12 Dec 2026 13:58:13 +0000 (UTC)
-From: Christopher Lusk via B4 Relay <devnull+clusk.northecho.dev@kernel.org>
-Date: Sat, 12 Dec 2026 08:58:05 -0500
-Subject: [PATCH RFC v4 3/3] iomap: don't stop zeroing for a fatal signal
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=eZwCdg+P+osqPtKZtFFXbbEPzfigrYy6wcMpXdT5gkg=;
+	b=BQ7ADtHrOX+4e/QmkaRTEtew2kQiZyJl0tH5fmyW+tY5+PZKKZrwPpifizFHHW4w1pscaC
+	vQvExy8X4Tt/AVNKg5b7bDsBM22wftZozYh38TPHqRPOiyqQ+mKiw/BADb0l6Dx8qdFfML
+	UCnabqC6ynke1sLF4jb18qb1n3UXDZI=
+ARC-Authentication-Results: i=1;
+	imf12.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=Jti0TQfe;
+	spf=pass (imf12.hostedemail.com: domain of jouyeol8739@gmail.com designates 209.85.210.177 as permitted sender) smtp.mailfrom=jouyeol8739@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8e9fb9ca464so108924b3a.3
+        for <linux-mm@kvack.org>; Sat, 12 Dec 2026 06:05:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797084324; x=1797689124; darn=kvack.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=eZwCdg+P+osqPtKZtFFXbbEPzfigrYy6wcMpXdT5gkg=;
+        b=Jti0TQfeB9RDzBFIidIujT5bfX5ueJtxJI3BcjWkXqttBhqgNkxnlGQ9kgdgzMQm5I
+         6FVaOGbJ9ld3yK0KQipSK5wmARGyPeKIkZsAZbRyAhQtW7ZQGLNIL2Lwud692pxAL0CF
+         jKrKvWYZ4LEsIdNShao2BkbngHX2LvlK71v7jRLlMT1b9bvKBz5azH1D3XV7MhNmXCxJ
+         AT7sG8eLQVCZFrSwniBcfLcq4g4AzVM7YMZtWKVscsNXZ02DIxtEmj3scMn5Lav4gDmL
+         qfoH/2CyqFPAKV3K4EhvL1T1zkpyUPfT47OPD3z+cojR49xK6BIj4oTgmIxrFzd2MaXx
+         LM5A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797084324; x=1797689124;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=eZwCdg+P+osqPtKZtFFXbbEPzfigrYy6wcMpXdT5gkg=;
+        b=mwAscOmta6Gwis3sdUAVNQtkAevDJDYBnO0HWKCUusSP1I9Xy84vED/qxK1UIG5q+i
+         l3aZR5v0p6Dnz3MyJybl8gyWMFARzDVLfBhZpIuzQLUopafkG50Ow6BqYr3TkuupZf8R
+         F1YXheEkyKtH0+89iRG5XLEvUJChpZYMkJD5XJMG9d+E75N7sjSv/xAUImGqftoLr9n3
+         Mwbzb000FWFOK/uUafftexji8puLddieD2elKM0t7UbU/H4XDEVkKo3/AklW3oCew1x4
+         Z/JfA4EdABzXPhhbCJDnNYP1eM8zY7CFAq7IzDYM0lZ/28Y7s2mErxJAhiCUn8DhZKcj
+         GVkA==
+X-Forwarded-Encrypted: i=1; AL+hErHPNhRZu37denKRv8w280PpO9mn9b5s5FSLx2SEN0AroVPUVL8x4u1W9JzbSnU9rWPx4F+pNmmDpw==@kvack.org
+X-Gm-Message-State: AB4q+uEMAF4zp8cFkxjPfKdiQElIaecBSiJxxm+l5cqrtUTebq8PIRsP
+	gMhFGOs5mEy2lZDIo3WZY/re4khjC/HIShdvKSD9f6hg7RPQCW5ZGcC6
+X-Gm-Gg: AZFdTZdId+S4PN6HevQ88LZZBibrO1xcA3/Gn2x+lMAhWDUxk3J9NFxurAxCP5xeT8y
+	JCsWgTH1VP9XOXLSNXqyLnwK0LMMcQWQD1uIeWegvNmGYVOVgnakhgo6NtJGVDfn9b4mDWyAF1D
+	4BdVwi9KIJtT6B4qTfyyo1zOnVL5f9Z73CUieQeLpjex4y3j8wN5lHiILIvhPTfRvs+qZrP75Du
+	tXyAcX4OFap3IZ7nI1Bzc1GgjjU6btOgmdkyA2DGTCncWrLCSKA5nL4zkaFYxZ7/+PU8g1PG5qy
+	Sqmy0xk5h85h7MunKunkjyi78tL4NC1b+lZNYLdFk3rnMWsvkpTwyzeSi21mNkK8akwMP/SteLV
+	HHJpwD8amFtsUaQNgJm8CVPUeB93/7jKRNpglgbqC/O0ZMU4xcvCFe9hK2c3zHypL2RoRLFghs9
+	DqDCNvcA17N/V1OjGijbIEd+kNsILKYVMS50l8mdkQvsSsYEtywBOsENk11nymYSm6AWO1W3bLb
+	tOQ1OQUzu/1BjAgMbg+8wqFAbXGfgmKcyOLuc+Fy5UYpTyOZ9CMpp3UWi+qgtmK2LNCf2mQp+OM
+	OIgDgouc082yTU3/2XX7FnM0
+X-Received: by 2002:a17:90b:3ccf:b0:3ac:97bc:4c98 with SMTP id 98e67ed59e1d1-3b8ea027877mr696262a91.64.1797084323668;
+        Sat, 12 Dec 2026 06:05:23 -0800 (PST)
+Received: from fedora ([211.178.18.119])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bc3db534sm4829802a91.2.2026.12.12.06.05.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 06:05:23 -0800 (PST)
+From: UYeol Jo <jouyeol8739@gmail.com>
+To: rppt@kernel.org
+Cc: hi@tychen.cc,
+	karolinadrobnik@gmail.com,
+	linux-mm@kvack.org,
+	UYeol Jo <jouyeol8739@gmail.com>
+Subject: [PATCH] memblock tests: fix reserved region capacity check
+Date: Sat, 12 Dec 2026 23:04:59 +0900
+Message-ID: <20261212140459.119096-1-jouyeol8739@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261212-b4-ext4-eintr-v4-3-08bf52277046@northecho.dev>
-References: <20261212-b4-ext4-eintr-v4-0-08bf52277046@northecho.dev>
-In-Reply-To: <20261212-b4-ext4-eintr-v4-0-08bf52277046@northecho.dev>
-To: Christian Brauner <brauner@kernel.org>, Theodore Ts'o <tytso@mit.edu>, 
- Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
- Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
-Cc: Christoph Hellwig <hch@infradead.org>, Michal Hocko <mhocko@suse.com>, 
- Andreas Dilger <adilger.kernel@dilger.ca>, 
- Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>, 
- Ojaswin Mujoo <ojaswin@linux.ibm.com>, 
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
- Zhang Yi <yi.zhang@huawei.com>, Carlos Maiolino <cem@kernel.org>, 
- Andreas Gruenbacher <agruenba@redhat.com>, 
- Sungjong Seo <sj1557.seo@samsung.com>, Yuezhang Mo <yuezhang.mo@sony.com>, 
- Zhan Xusheng <zhanxusheng1024@gmail.com>, linux-ext4@vger.kernel.org, 
- linux-xfs@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
- linux-mm@kvack.org, gfs2@lists.linux.dev, ntfs3@lists.linux.dev, 
- ntfs@lists.linux.dev, exfat@lists.linux.dev, 
- Christopher Lusk <clusk@northecho.dev>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797083892; l=1605;
- i=clusk@northecho.dev; s=20261128; h=from:subject:message-id;
- bh=wSZdZQJCnMoFLG97NhB0zKxlFVZjGGnwRufo29W4Zig=;
- b=pXUwJ88WmphBugbxIKfA47Bql5n0baPF0O0EGRwE3XlgG32Nj/D9Vkj0k7+zAfvgqJvdqRZX7
- EvQQbClgZdRC580kfQdTOvVNWdNPryJ3mXCJsZgDbH+a9Yt5RrBC9+8
-X-Developer-Key: i=clusk@northecho.dev; a=ed25519;
- pk=ZM3GLuxrIQN40dt+s1cLwHjpuFeiMfiEYnQ/qyYhVGo=
-X-Endpoint-Received: by B4 Relay for clusk@northecho.dev/20261128 with
- auth_id=1681
-X-Original-From: Christopher Lusk <clusk@northecho.dev>
-Reply-To: clusk@northecho.dev
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: E6EBB40015
+Content-Transfer-Encoding: 8bit
 X-Rspam-User:
-X-Stat-Signature: 774639uui9hbti48d4xbus5qdoj3euxe
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797083895-491871
-X-HE-Meta: U2FsdGVkX18zFH2N8PLQiVwn9vnCuFanNn5xqKUaSVff1OCHhxgoK5Rvm+bupVq4hN6EHZh02NhVpKSJoY3m9w1TRhRO3ZGkgeinWtgwsmb7R0WgWzJwlmFeD6fxPO9PxYcfFxqq+qq7oewIhvDKDXOogaz8FwaAbpNHuAXUlP1s2at3hgURckbtvcH9h3EdVUmKUNxbKSxZ/dTD6AXFCmLY2t1mcyn61vKFpyFF+wvrrfTogIFb6nQisyG+aLAiynI5mCUjI5VGg83hw4cFXvLr41ou1qdCmuoncyV95Kh3XJWAoNWxqGHMhLFO3evhsNBTqIJj5ejuKS7qPfehkaS9xFJjSls/elgHnUyhe+i71xXsFhz9evx6kF1OCxIxQUlrJZy1BYploAuPm30hjTTBgxTLWwTAuCYM46CvogeD2no6O7SzGRA9e2RuVPIHzEEi0fxx/c+gU3m/BFboK3cicxK5gy/s/HGmGicuPhFALpEeZ/RKZCU5gGxJglXc8RGyi6Er7ZfI4x0qU1KyJSEcYvWGCouJG9k8lb+kPxcpbiMzeAOv0/PzrWHOV6FjCkk0YxsGSHhDdKO6sGJ4YGuMPgd8WMH0aF9QtvKrT6G0n/395ctSDlgIJ5jo100j8GLpmITeUgIlz+egRv22J509kTt7Y1wpHTJ2oSl/+a1mtU/qHJKO0HRbX2AoqobciARBu6cY5K6VCPd0079gOCj3TXySA7Wir39SNnchDH/w/grvPnm44dCKiPpdbuAG1KIwLrTzarCTdvEqG/Fv3Q90Yrjj9Lg5pdpZdgUWRo2Z6tA040KCahPgVQtyikOV02DPzEcKfU60JnxWlFBWrdviwqpXK2QOeSzSIAjfqqVmvpGWAK1cbHQQLADUuiov0IsX0BDY4N6sMBgnKNqv5mwQ4VcOC/YhE2TJpL/ZTlxXGqXf2QqEjouRLf+js46O22Gy0l6d2MY0/VnVejn
- c481mlkb
- mp2c6JO4gUu2u5oGK/CXd0ejZAuXmFiVHKie12i+fbDHOdAg0cMFSeOCRExEDUJhltpGjJCte967grHP5Zx21nwKGz5suJTzKgpyAC8dMwkdEPbNCc1bZ8yCYJXSmzCygXOJkjQMMyL+DQTgIrAkVz/D4tAIsqiq3z1bF2vI96RfoXn5RLRRsNjw2tLfWOMgj8vEdp9LQ4X0B2VPhQcJTBnZyp7aZDEtqrOSTkRCxPsDYZl8ZT54A/GnokoQw0G5Pnj+bMYzzaR6JkjJkw0TYwStFffW80bj/bFqXHYToasozwjkfASA9w+RGZpjXf1HQszJpeA5hJ2uWBMXDyomZMfU7UgHXhF2ICd/tEfdhRCSa/QXMqsUEfvAaO+TVZt9ykrqxscutvEVVoacakyECDlBZ6QpNm2uLN4E9E4wwdveqqr6gzM18wSE1lT381Y/6SD0PGAGPs4lfxARCucW6alVhbJ0qdZ694JsPqduyy9KzT+Rgau/YUMz5mh+J7NAwJLQQCTnzCgZjbrF2ORzdrBBcMpDC2WoVeHqrOYwhDN2LwMAjaBwVdapgsQX+B9PNkdrP12rn87S//NZRvKVJz5V2zDwxDp4GK3RBd6A6R/d66841RdBkc953+O2k2tvzXWWrnr6YlDl1y5oTX/0SAGwVZ6c8UPeqD8f8yELJzkhoFb0ndE8FaiO9ao14/bCL5SuKpNuEsnrK3Xwzr7pusF/h35Mek7dwg4pUOtL0JSbEwFLpVHmeGTsO856OB6cbh+MzLps9zq0muy8qx6s4W+jtug==
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 1FE894001E
+X-Stat-Signature: c3oioiphe8ofeyrw8ska4mdqxpz5bacc
+X-Spam-Status: No, score=-15.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,HK_RANDOM_FROM,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1797084324-129868
+X-HE-Meta: U2FsdGVkX1/Cmtlq1zv/mQ665L40ge6f710/MaJWocuJAfjyjNO8l6s3LeV3e043mAB8qamGGvN0cSCsaIvVkis1oOpv1iUOPIR5CE4h5LHiXMGo9neUHYq6LofO/6vL0at68IEH95/Kztfi3gTX34f0SrT3OVSsB7GhZEP55a6sD0VIOqdYB46RK+a5PRaz2v7Dzw7Wx+blG9cu1tWEzd5akqdcFwNXsxkis8r4jLef0y6b591bm6B7NpK8zUHAAAQUBOVvfAdDgLnaBE2Do+w4GVyXuy7CE+wxu3J9Mmryai3GqsSXRULbjP6rfhtkexXAV3UahEDIS0ibP/n3KHjyS66CDl3DvFBAyFZVthoUKzMcxiDXssBdPQCj9WHQnz6J/9OMt4YF9SlV4y01Q1TUYUBUFyunzBa4XUtuDy9HGbL26lWWFjQ82k6N8egc6a2PWUQJMqHqNbPwjkEy+WQZNF+M8Gjn4qMgUIML/J7KZZzgtmNJ/nKmWkZ0WvJ8GNbBhEGHpgWMNaJmlXKdUGs8Hx78UsTjAGI+ughoUYfeIcCTCka7twfr+bEz48/vGkAuKzID9JXrQ5JAtvsftHYXo8gSywYBXtl61MzCx1s+7SbEV5d+juwSVSsubqRrnHUEKBAmD2SK3+jLtq4+9cUin/AU9RVV1GZfXClTOlzZFuYJ6nsMuiXIjaQ5jE1YRNQMmuG2oszLuPmGfIFbepH2n4Hzrlm/3DSU1iYfOGb2e4AE4eSr3c3QcSOYX65vBghKCgXyZWPCF7s8NRZB6671tz/J+UrECOrK+8rgXPUL14J0Ea567kH4tlguelxv1VsWgKYa/C3xpudFgEohdpUC3fuu5hVT7Qk+ZroqLBO69e54rbjAM+Q8C4hMKDUdZD4oLPnD9eX+U77VnwBXqkPFOfwIZLA3sHakaG11RUl2HgSJKSKN9vFtsoPolHIriLkREZ9bIeW9EsWTaTl
+ RgL2rumo
+ wnY5exzKMwqzMNGwxESU3bcLrF6WWiEitCFpOiJOWZAZ5ht4bLOVxFE3sTwGLKV5nq0EiObaVHG5QcLB20K00wCGRlHIlQSf2lOu9EdrhfiLcLGzU5IMQ1vxw4vXe7qix/Lcoz1qpCyAb97NIkeGqrAhutTowsuf47GZJuFFb7CUfvnadj/BWNDwGR0/HJvpM/IN2wQsg3VXvz7fptuCj8vYNqWNHUGOzzUZ6nCjtZU6cwJ/KTgLE5+A1exQDHKlBGmNelTqiKiOdIm6YRA4DtRCl6A6e96n4nVh8uj/s6XNzETEKL/QW4a1gNc+XiR55jHThNOFDirhIT83pACkZ05F5jlHwyTRUKMJTRr0wWdPKsgMWsd/upuIWcyaE7DJQzEGkkdqhulh5RGKup64xwD0235NpCbLicTnvJ6a8FTfIaaDNy4fJk1diWCTge/NnrFY+LUne642nBlTbPazefJwMrzOHLNCN0e2ph0M8kHz7nOMj0ZeL7Nh1du7barw6ce/qJp0V+3Y6GedbK9fsgpT+cTFM3fRpUrGTrEVnZzs/28IebxcURQjroOzEpSsCyN13oHN5eRoIs/wchi5tHd2uL8GQ5UsL7u9XBim1FMsOyCHzP6Gqms16XuJszGQlMTJG
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -149,51 +122,43 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Christopher Lusk <clusk@northecho.dev>
+memblock_initialization_check() checks memblock.memory.max twice
+instead of checking the initial capacity of the reserved region
+array.
 
-iomap_write_begin() returns -EINTR when a fatal signal is pending.
-Commit d1908f52557b ("fs: break out of iomap_file_buffered_write on
-fatal signals") added this for large buffered writes, but it also
-stops zeroing.
+Fix the incorrect assertion to check memblock.reserved.max.
 
-Zeroing is usually one step of a truncate or hole punch that can't
-back out. With buffered_iomap, an ext4 truncate-down zeroes the EOF
-block after recording the new size, and the -EINTR is reported
-through ext4_std_error(), which can remount the filesystem read-only.
+Temporarily setting memblock.reserved.max to 64 causes the corrected
+assertion to fail as expected:
 
-Skip the check when zeroing, unless the caller used
-iomap_zero_range_killable(). Writes and unshares keep it.
+  not ok 1 : memblock_initialization_check: failed
+  Assertion `(memblock.reserved.max) == (128)' failed.
 
-Found by LLM-driven ext4 concurrency testing.
+After removing the temporary modification, the memblock test suite
+completes successfully with exit status 0.
 
-Suggested-by: Christoph Hellwig <hch@infradead.org>
-Fixes: 68738d77ce86 ("ext4: implement partial block zero range path using iomap")
-Signed-off-by: Christopher Lusk <clusk@northecho.dev>
+ChatGPT assisted in identifying the issue, suggesting the fix.
+
+Fixes: f3252a22d1f5 ("memblock tests: Add memblock reset function")
+Signed-off-by: UYeol Jo <jouyeol8739@gmail.com>
 ---
- fs/iomap/buffered-io.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ tools/testing/memblock/tests/basic_api.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/fs/iomap/buffered-io.c b/fs/iomap/buffered-io.c
-index 9bf7eed9b2b8..21432a7a2692 100644
---- a/fs/iomap/buffered-io.c
-+++ b/fs/iomap/buffered-io.c
-@@ -1045,7 +1045,12 @@ static int iomap_write_begin(struct iomap_iter *iter,
- 	*foliop = NULL;
- 	*plen = 0;
+diff --git a/tools/testing/memblock/tests/basic_api.c b/tools/testing/memblock/tests/basic_api.c
+index 47bcdcc115a5..26eb2a82249c 100644
+--- a/tools/testing/memblock/tests/basic_api.c
++++ b/tools/testing/memblock/tests/basic_api.c
+@@ -21,7 +21,7 @@ static int memblock_initialization_check(void)
  
--	if (fatal_signal_pending(current))
-+	/*
-+	 * Zeroing is often one step of a truncate or hole punch that can't
-+	 * back out, so only stop it if the caller asked for that.
-+	 */
-+	if (fatal_signal_pending(current) &&
-+	    (!(iter->flags & IOMAP_ZERO) || (iter->flags & IOMAP_KILLABLE)))
- 		return -EINTR;
+ 	ASSERT_NE(memblock.reserved.regions, NULL);
+ 	ASSERT_EQ(memblock.reserved.cnt, 0);
+-	ASSERT_EQ(memblock.memory.max, EXPECTED_MEMBLOCK_REGIONS);
++	ASSERT_EQ(memblock.reserved.max, EXPECTED_MEMBLOCK_REGIONS);
+ 	ASSERT_EQ(strcmp(memblock.reserved.name, "reserved"), 0);
  
- 	folio = __iomap_get_folio(iter, write_ops, len);
-
+ 	ASSERT_EQ(memblock.bottom_up, false);
 -- 
-2.56.1
-
+2.55.0
 
 
