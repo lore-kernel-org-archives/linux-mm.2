@@ -1,93 +1,109 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 94B43606A31A
-	for <linux-mm@archiver.kernel.org>; Sat, 12 Dec 2026 08:40:20 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mz7n944W
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 53F84606A31A
+	for <linux-mm@archiver.kernel.org>; Sat, 12 Dec 2026 08:43:15 +0000 (UTC)
 Received: by kanga.kvack.org (Postfix)
-	id A90B16B05B7; Sat, 12 Dec 2026 03:40:19 -0500 (EST)
+	id 560A76B00EF; Sat, 12 Dec 2026 03:43:14 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A3A856B05B8; Sat, 12 Dec 2026 03:40:19 -0500 (EST)
+	id 511F96B05B1; Sat, 12 Dec 2026 03:43:14 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 950546B05B9; Sat, 12 Dec 2026 03:40:19 -0500 (EST)
+	id 44EF66B05B8; Sat, 12 Dec 2026 03:43:14 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 23F376B05B7
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 03:40:19 -0500 (EST)
-Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 0DD1940C6A
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 08:40:18 +0000 (UTC)
-X-FDA: 85534684116.24.2BE8049
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf29.hostedemail.com (Postfix) with ESMTP id 634FA120006
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 08:40:16 +0000 (UTC)
-Authentication-Results: imf29.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=mz7n944W;
-	spf=pass (imf29.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id 16DEC6B00EF
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 03:43:14 -0500 (EST)
+Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 638C61A04AD
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 08:43:13 +0000 (UTC)
+X-FDA: 85534691466.16.FC5F27B
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	by imf30.hostedemail.com (Postfix) with ESMTP id AB9BF80002
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 08:43:08 +0000 (UTC)
+Authentication-Results: imf30.hostedemail.com;
+	dkim=none;
+	dmarc=none;
+	spf=pass (imf30.hostedemail.com: domain of lienze@kylinos.cn designates 124.126.103.232 as permitted sender) smtp.mailfrom=lienze@kylinos.cn
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797064816;
-	b=N337412FMHIHKRx81+AUuEX/WSIBuBZAm2ZsbllOTiARX2wIVVhnefqkkGi9mPcUzR+TVs
-	E9tA1rg9AWYfNthTYXhCHV/nuJPMJuh1enp5pdNC9wFZt/XiniYTy5AFkXSGlPlNZMhqUm
-	zt43rxL9rzIe2Sul+Meg87iv//yL7CA=
+	t=1797064991;
+	b=7DpXbNwJ9PNZ4Kq2AGuLEFU28Gs9cKYMSGp3kMSH8YEleB2vhkCpjGZdnGLf9WwTxeQXVq
+	RIeoi3VYQmBseYrc0Q7+X2nm6IGzXnyvIXPxgK76FQ1gxSbL2oWzFUXNjxYsRGs1IS3leG
+	hPIj1E9TevV5vihpxel3y96o+KJP310=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797064816;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797064991;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=BXXKnc/gTXFJJEt10QG7iRI6MSD0AlkxMSF4M/evEOY=;
-	b=iHAoRFVst1z57SvrJlpvunPmHNTtynrnns8R5OzFWZEXU1LqN+hkLQh/RtSeHTCPhmk04p
-	qMu7BgbAgtOXRkZcmzXUso3SmM2yD2HGQOiKLLCNKpkxCaKUGCrov5qXTNnDsvSQWGNuFp
-	8u4YwHL8WPUCKo4guqsZCLmJWSAlg/k=
+	 in-reply-to:in-reply-to:references:references;
+	bh=KvrLImb6iVGQ35tyuEi5qX+sM9fPhIJQR9lIA6bLgL4=;
+	b=uno+3KT7LXO3yykjEsYyA5Gyk3Aa0+YnNvZvC1/xTkBYHtFp4clHiNRZ7ldNR9XCWtePh0
+	kALNDXzXEWReWUzbs3DYuaOOnUE7Nz1EB1OmBSkc1qsxPnlzXI+shLX9PKfe/ZK1S8etEb
+	uM/gKOXH3T2qx5zIPjQnjC0tJiBsMRw=
 ARC-Authentication-Results: i=1;
-	imf29.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=mz7n944W;
-	spf=pass (imf29.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id F24D0612FB;
-	Sat, 12 Dec 2026 08:40:14 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DA201F01562;
-	Sat, 12 Dec 2026 08:40:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797064814;
-	bh=BXXKnc/gTXFJJEt10QG7iRI6MSD0AlkxMSF4M/evEOY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=mz7n944WH5vXrxHwtvCr9hBkq9qHLDUWl+C1A5+kDRT1bzOctt8YAJ0S+C+U4A4J8
-	 PFBHqJ5FFtSlIYF+5zKw9kAKGaW8IHZ10b+3iaovFRV3EcceZHNJOPtaR0aNvqgiCy
-	 Pv8+jVjKo3d2kKig4An9HH93hdZrO69kF9iicFZhHz9ePCJGhmOJvcgGi+wTl0SJIe
-	 3ZiH5YGxo53spXFBBKgSjzh9zMgGqrHXwR0o0fw8L2QACTp1hEjUtalLlDhW5YNfU+
-	 p0WUwQC4vq/MOQELbq9FBSoeg3a06CJKqVPq945PLp8Zpwp7tW36n9B30IF+e+j+9g
-	 yNq11Ve7qd6mA==
-Message-ID: <sashiko-outbox-265232@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] selftests/damon: support 32-bit systems for access
- pattern age
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Enze Li" <lienze@kylinos.cn>, sj@kernel.org, shuah@kernel.org
-Cc: damon@lists.linux.dev, linux-mm@kvack.org
-In-Reply-To: <20261212083126.596414-3-lienze@kylinos.cn>
-References: <20261212083126.596414-1-lienze@kylinos.cn>
- <20261212083126.596414-3-lienze@kylinos.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	imf30.hostedemail.com;
+	dkim=none;
+	dmarc=none;
+	spf=pass (imf30.hostedemail.com: domain of lienze@kylinos.cn designates 124.126.103.232 as permitted sender) smtp.mailfrom=lienze@kylinos.cn
+X-UUID: 08b340b2f60811f19a56ed5b684f684d-20261212
+X-CTIC-Tags:
+	HR_CC_COUNT, HR_CC_DOMAIN_COUNT, HR_CC_NO_NAME, HR_CTE_7B, HR_CTT_TXT
+	HR_DATE_H, HR_DATE_WKD, HR_DATE_ZONE, HR_FROM_NAME, HR_LANG
+	HR_MAILER_MTBG, HR_SJ_DIGIT_LEN, HR_SJ_LANG, HR_SJ_LEN, HR_SJ_LETTER
+	HR_SJ_NOR_SYM, HR_SJ_PHRASE, HR_SJ_PHRASE_LEN, HR_SJ_PRE_RE, HR_SJ_WS
+	HR_TO_COUNT, HR_TO_DOMAIN_COUNT, HR_TO_NAME, SA_TRUSTED, SA_EXISTED
+	SN_TRUSTED, SN_EXISTED, SPF_NOPASS, DKIM_NOPASS, DMARC_NOPASS
+	CIE_BAD, CIE_GOOD_SPF, GTI_FG_BS, GTI_RG_INFO, GTI_C_BU
+	AMN_GOOD, ABX_MISS_RDNS
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:a5cf8fe7-828d-4cbb-afa5-711bdd57def7,IP:10,
+	URL:0,TC:0,Content:-5,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
+	N:release,TS:5
+X-CID-INFO: VERSION:1.3.19,REQID:a5cf8fe7-828d-4cbb-afa5-711bdd57def7,IP:10,UR
+	L:0,TC:0,Content:-5,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:5
+X-CID-META: VersionHash:7db8b62,CLOUDID:fca683372d577228934e61451525537c,BulkI
+	D:261211214339KHTSX9SK,BulkQuantity:3,SF:17|19|38|66|78|81|82|83|102|127|1
+	53|865|898|1209,TC:nil,Content:0|15|50|99,EDM:-3,IP:-2,URL:0,File:nil,RT:n
+	il,Bulk:40,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,
+	BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_FAS,TF_CID_SPAM_FSD
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 08b340b2f60811f19a56ed5b684f684d-20261212
+X-User: lienze@kylinos.cn
+Received: from [192.168.3.106] [(111.193.136.161)] by mailgw.kylinos.cn
+	(envelope-from <lienze@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_128_GCM_SHA256 128/128)
+	with ESMTP id 1206918624; Sat, 12 Dec 2026 16:42:59 +0800
+Message-ID: <e9769c1c-a05c-459f-923e-f3e8f78748e0@kylinos.cn>
+Date: Sat, 12 Dec 2026 16:42:56 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 08:40:13 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] mm/damon/core: add kernel-doc for
+ damon_set_target_pid()
+To: SJ Park <sj@kernel.org>, Enze Li <lienze@kylinos.cn>
+Cc: akpm@linux-foundation.org, jm5905938@gmail.com, damon@lists.linux.dev,
+ linux-mm@kvack.org
+References: <20261211161045.95446-1-sj@kernel.org>
+Content-Language: en-US
+From: Enze Li <lienze@kylinos.cn>
+In-Reply-To: <20261211161045.95446-1-sj@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 634FA120006
-X-Stat-Signature: 8pkfzyj696px3f7nmp68qgyz3em4greg
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797064816-870748
-X-HE-Meta: U2FsdGVkX1/SNiso2nnUO/HdIs9lCMJUFl1JLK9lBGsfkhAvlmM3iUvm4PVtk1nAO02e47R4BcnwqMvvSkZovVTh2LlxXfidYPcp3dk7zKC+M39t8Ba09zN4Yd7ToEjURjc+Bj+zESVzYB+CDbanhc79N0NFhLuupmQPnmPT2ClrDS+l6b5Gk+aToVWN8WnQLs+iZm3rgR56Ve3BFWcSIecbkG6FY9AcRrwJkZexTtuydTlK5jA+vdxu0EU1oroh5DfIkoGwfdgLogFcItLcHQoI1BgWh1rMcs1d860930kEPM4JfQfmbf9/sbbhjsQXv3nn9Ls3ZUuvGwtfqagjF4MZv/xu/jmx9C2PG37Kip/7yZSpJWoyJ1bPvyq4Jzuj+No2G3DqomMydiBPmYcv1V9/iL38iNJEQsM2y0HwcKvm/W9CfRdtmwgHnwzsvLR2bI6y28Q4YZl+MUiU3n2lj7KmITaOoj8VUelV4EiXsyvylY/tFnWF7gwcg3R4YI+x/Hh9qhs/WKHRUB8FbzYpAHjOSXAUoRtNxBmOviimBJT7ebCQ47cXBTWJsYyHOI5TsISFCKNBr8Ggh85smcp1PSOTKKqk6zyQqyCqUeBHG9fFrVoIFWraZAWo9wxyV2+igikxxgBvEgGm6vf5yLmpUM4YqbazbmrzSrHu0iZR4DolRQF6ZVbNFJHrO3N5BxqUFnGB1dQsXj6Ik8Hht75c0KbATqvOQzqOoWz3YOY0rII40o8kg9WE+5TNe6mI5Hgm8AFv0yIvhN4DbhfmL+X3yak5oMlCiQHTwU70/jxa8Ia/Fc/e5ECWw8VBse381ELLBsXqVPygxd+BIglq8XaDTdiwIGNObfSy2Uf5U2XH6F94KfC/Eu/m0HTGtwVZAQlp0JyG0bbwYeOURQAi+v19YwufGI7ienqqFoVRiSsSjYf30IFdEGHrQGCwJDcq8xdN7R01kZLmb2V97+3AC7O
- LMkcdbTB
- G9nR8joDaJT4NNMcDQV9FIlIkZ9u/Li4PuTLyeeZrMEcSdCuxKe1ZDoWh9OVN3Sv8+4BXgQbBwyvhsV+XH9UNWA/M1yBmEHnG3qx9sZkiX915JULBE7rYNjJ3Vorr9SEblt7L7IJy3wtrQcJeiSxnV2usXAA5A6FBPKmsQojKtWbzl6C4l0FyBFgzy0GjsuzrNDICch6AhPS+8b01Uf3UN+7cHqXJZODFVKffVoOEWpwYgQqtimlaCtIX1Md9TP+sE7JsD7a1boW/CLuEOihidtcCNnxS7tX0st00rJBc2uhlZ4bzYxuV7zACQYyMZXsNxE0lVMbKbaEN5TCvKE8EWCRcQzMfNJ+BQrOxXdTvM/W7W3anct6Trsc0p68AgGf5Y2xIn7KgjGSzLaTYWVkLUQYiKiURjKulH5pi9uT5BRqPJsiI5kflZvXW1LJKeMTDg0+8dOrjp8sYjbCLnflhL1E8lFGWT0Zkv6isF6vh8VVkaC+PFgof8oiR/TccUMzaczFEckymUHKc5aKdSrzcwBjSOmEa6XK7xT1cKS/J4upOj3W7vSXOLIYrMolUaO23p7560+G4lSXSNGvJ8+PF/rWrcqBqo91hWLOKUKo6XmtdI7EWLO62XdnJ0Xn9Irtu13la1W3ijWQdycxv8TCdjg0Td7S2OXsVKW/b+yN5dnyEMOV5R0SezW26E+pi0C4c4kbOx2UdJuX+BZ463UphIuMcWaZ8BpyjlcnpTPXs27j7rzo=
+X-Stat-Signature: ur7ezayhfnmtorn6o8f1cei93stfgxna
+X-Spam-Status: No, score=-5.5 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
+	version=4.0.1
+X-Rspamd-Queue-Id: AB9BF80002
+X-HE-Tag: 1797064988-416723
+X-HE-Meta: U2FsdGVkX18eRJT+HTABhR1BmLkvzaHxosybLBpIXiAhunJ7imHlUjUugd6ZOTa2piVO6A2kFPNIoBV6KwpY2pB3DXJtpdNeWnX8wpXhALr9dyToJqQQp4JtwPq+sJNIUdcv8uAvcQaY1FgVa1V5QbWq9d09tj3S84PZWKb1m8M0ZJzlzL2usqBZCZSpQJ8w+jCRr5UEl3/w13j+347HEtpm0wC323lEAPJ0K4uoCxzn+CapdWzKU/yE3qdFlyiSKzT+P0LBix+sGQDWXuT3vPyO6aEkEn9GlVhe0xtDRmM3c5Fkw1O1gpomQ8Aa7B5yfnQwPUVDx+/mwwTS4lRpD0bmq3xzx3KqBLrxx2uDBKt56GoLTV8tjxjFBoTHG/qMUdqVK1Wcq86VN2EUx7MYnCn0l/P+0w5QqNzVY8UbARJbmwVz5/EuAGQW5EmOZ88OImVdgrUi6ZEHmc/mjExFIgpRKxyK3TmcyAjWUE7t/ieNIE8Xikfaqpj/fP46c1xL7R8SivtiVgYsQJOM1u4tqUpfc/ZRwiYUePePnVTxE91qUijMiIi0UiHC4XetfE3U7n4gQJfbSAV2Yd19tSmbS349qkGzB9h0ME5SiXA9zzFNkZUDoUT1lnBdIZtLpuWwlHtAKu2KqnOwqWQT3+LNxDJeJGXXSBNLCDDyQTjN8XMgQXSl9rcl4ITtAHGDc2vXguc0Ej3BQ6/uagzPIDKsap8Vb2yx26oOPEFJv0PqpR0mqeqvaQcSBYXXFoYLQpSWttpU03bBrzTeS/vwIp4S1cNthWm+wZN28EQ1eDhJTpeqWFTsZhr3fST3zKe/VJzRsgg+WopE6u3gU62GJNuosnzjQl4sTiQOxh687NyU1hckM5r0XkkiPxR2WK4QIucH2UTydgU1O05CHGe3SUB3VdmgXu8kjVTnnVMo5xyA+xCOoE1niCTxTi0rFrXh7wBerz+dT2ZwlLo4RJEBSyF
+ NX2HiSab
+ tDVx175n55yfPlX9yKxuyJ9dpMbvu4C/DsdCPdZzX11/UnOjnUSQf4jouai8ZjT87yWuHp0rs3oLffps6VX3mpqUfjEUpndwt7ELu8oJjUQXskCRQQuwAVYGXo56xBwKSS+8CMhXgFFrPrATEgCTIlGf6NFUV12K2uenw
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,81 +112,18 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] selftests/damon: missing Fixes trailers for 32-bit age maximum
-  fix
-- [Low] selftests/damon: age max uses native_bit_width instead of 2**32
-  - 1
---
+Hi SJ,
 
-commit b5a338ff2c17acd4d85b71b4c1f1bc250760ffff
-Author: Enze Li <lienze@kylinos.cn>
+On Fri, Dec 11 2026 at 8:10:44 AM -0800, SJ Park wrote:
+> On Fri, 11 Dec 2026 21:37:50 +0800 Enze Li <lienze@kylinos.cn> wrote:
+> 
+[...]
+> 
+> I think you posted this too early.  Please give time to people for adding any
+> comments after you shared your next version posting plan, from the next time.
 
-> selftests/damon: support 32-bit systems for access pattern age
->
-> sysfs_update_schemes_tried_regions_wss_estimation.py, damos_quota.py
-> and damos_apply_interval.py set the age maximum to 2**64 - 1, which hits
-> the same -ERANGE from kstrtoul() on 32-bit systems.
->
-> Use _damon_sysfs.native_bit_width for the age maximum, as done for the
-> size maximum.
->
-> Signed-off-by: Enze Li <lienze@kylinos.cn>
+Thanks for the review and the note on timing.  I'll keep that in mind.
 
-[Severity: Low]
-This fixes a 32-bit test failure in three existing selftests.  Should
-this include Fixes trailers for the introducing commits?
-
-  Fixes: b5906f5f7359 ("selftests/damon: add a test for update_schemes_trie=
-d_regions sysfs command")
-  Fixes: 51f58c9da14b ("selftests/damon: add a test for DAMOS quota")
-  Fixes: ce7a2834659f ("selftests/damon: add a test for DAMOS apply interva=
-ls")
-
-> diff --git a/tools/testing/selftests/damon/damos_apply_interval.py b/tool=
-s/testing/selftests/damon/damos_apply_interval.py
-> index 0ad110be0fb94..b8f0c065abb2e 100755
-> --- a/tools/testing/selftests/damon/damos_apply_interval.py
-> +++ b/tools/testing/selftests/damon/damos_apply_interval.py
-> @@ -23,14 +23,16 @@ def main():
->                      _damon_sysfs.Damos(
->                          access_pattern=3D_damon_sysfs.DamosAccessPattern(
->                              # >=3D 25% access rate, >=3D 200ms age
-> -                            nr_accesses=3D[5, 20], age=3D[2, 2**64 - 1]),
-> +                            nr_accesses=3D[5, 20],
-> +                            age=3D[2, 2**_damon_sysfs.native_bit_width -=
- 1]),
->                          # aggregation interval (100 ms) is used
->                          apply_interval_us=3D0),
->                      # use 10ms apply interval
->                      _damon_sysfs.Damos(
->                          access_pattern=3D_damon_sysfs.DamosAccessPattern(
->                              # >=3D 25% access rate, >=3D 200ms age
-> -                            nr_accesses=3D[5, 20], age=3D[2, 2**64 - 1]),
-> +                            nr_accesses=3D[5, 20],
-> +                            age=3D[2, 2**_damon_sysfs.native_bit_width -=
- 1]),
->                          # explicitly set 10 ms apply interval
->                          apply_interval_us=3D10 * 1000)
->                      ] # schemes
-
-[Severity: Low]
-Should these age maximums use 2**32 - 1 instead of
-2**_damon_sysfs.native_bit_width - 1 (here and in damos_quota.py and
-sysfs_update_schemes_tried_regions_wss_estimation.py)?
-
-Unlike max_sz_region (unsigned long), struct damos_access_pattern defines
-max_age_region as unsigned int, and _damon_sysfs.DamosAccessPattern
-already defaults age to [0, 2**32 - 1] since commit 80d4e381075f
-("selftests/damon/_damon_sysfs: use 2**32 - 1 as max nr_accesses and
-age").
-
-Writing 2**64 - 1 on 64-bit systems currently works only because sysfs
-parses age with kstrtoul() and damon_sysfs_mk_scheme() silently narrows it
-to unsigned int, so using 2**32 - 1 avoids relying on that truncation.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212083126.5964=
-14-1-lienze@kylinos.cn?part=3D2
+Thanks,
+Enze
 
