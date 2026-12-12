@@ -1,109 +1,127 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 53F84606A31A
-	for <linux-mm@archiver.kernel.org>; Sat, 12 Dec 2026 08:43:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 41737606A31A
+	for <linux-mm@archiver.kernel.org>; Sat, 12 Dec 2026 09:00:48 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kR9XXcb0
 Received: by kanga.kvack.org (Postfix)
-	id 560A76B00EF; Sat, 12 Dec 2026 03:43:14 -0500 (EST)
+	id 69CA56B00EF; Sat, 12 Dec 2026 04:00:47 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 511F96B05B1; Sat, 12 Dec 2026 03:43:14 -0500 (EST)
+	id 626606B05B1; Sat, 12 Dec 2026 04:00:47 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 44EF66B05B8; Sat, 12 Dec 2026 03:43:14 -0500 (EST)
+	id 4EDDD6B05B2; Sat, 12 Dec 2026 04:00:47 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 16DEC6B00EF
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 03:43:14 -0500 (EST)
-Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 638C61A04AD
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 08:43:13 +0000 (UTC)
-X-FDA: 85534691466.16.FC5F27B
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
-	by imf30.hostedemail.com (Postfix) with ESMTP id AB9BF80002
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 08:43:08 +0000 (UTC)
-Authentication-Results: imf30.hostedemail.com;
-	dkim=none;
-	dmarc=none;
-	spf=pass (imf30.hostedemail.com: domain of lienze@kylinos.cn designates 124.126.103.232 as permitted sender) smtp.mailfrom=lienze@kylinos.cn
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 216066B00EF
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 04:00:47 -0500 (EST)
+Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 9A25E80308
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 09:00:41 +0000 (UTC)
+X-FDA: 85534735482.05.6246DD5
+Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com [209.85.210.178])
+	by imf10.hostedemail.com (Postfix) with ESMTP id ABBEFC0019
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 09:00:39 +0000 (UTC)
+Authentication-Results: imf10.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=kR9XXcb0;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf10.hostedemail.com: domain of zhanxusheng1024@gmail.com designates 209.85.210.178 as permitted sender) smtp.mailfrom=zhanxusheng1024@gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797064991;
-	b=7DpXbNwJ9PNZ4Kq2AGuLEFU28Gs9cKYMSGp3kMSH8YEleB2vhkCpjGZdnGLf9WwTxeQXVq
-	RIeoi3VYQmBseYrc0Q7+X2nm6IGzXnyvIXPxgK76FQ1gxSbL2oWzFUXNjxYsRGs1IS3leG
-	hPIj1E9TevV5vihpxel3y96o+KJP310=
+	t=1797066039;
+	b=20DofJ7cqvdvDvFhfOeBIRY5am3mobwPjTw+SJHlrtYQc4hynLZldVvHQu2L5F83SroyDh
+	7AR/oW3O0xjIOzBUVPEfMzfIjXDg9ycKlU2YMSQLV2x31/zpsO5l5aiTat3HOf6Rn6K0FP
+	yQVDD+4oTT9lbF3QpjcPQJqLcSHS4Fw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797064991;
+	s=arc-20220608; t=1797066039;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=KvrLImb6iVGQ35tyuEi5qX+sM9fPhIJQR9lIA6bLgL4=;
-	b=uno+3KT7LXO3yykjEsYyA5Gyk3Aa0+YnNvZvC1/xTkBYHtFp4clHiNRZ7ldNR9XCWtePh0
-	kALNDXzXEWReWUzbs3DYuaOOnUE7Nz1EB1OmBSkc1qsxPnlzXI+shLX9PKfe/ZK1S8etEb
-	uM/gKOXH3T2qx5zIPjQnjC0tJiBsMRw=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=+haTk1Y3lGGXvPv8BR5Nmy7pS7eoeZWmrXY7qYF20LQ=;
+	b=UQC+f/h5sG2vTSzq+nQIeR2riY0dVVxvz6A06yPL6A4DMZg8OYEex4qNz3kcL7paaLg4Bz
+	xo5UZ1v4/HaBa8XCebY7yAj5uI3agqNBFFLvctva9JNIrMosQ9WV28bf2iJ1xavqfld3es
+	Ua5K/otbx801Fms/sINExSza9XKk14w=
 ARC-Authentication-Results: i=1;
-	imf30.hostedemail.com;
-	dkim=none;
-	dmarc=none;
-	spf=pass (imf30.hostedemail.com: domain of lienze@kylinos.cn designates 124.126.103.232 as permitted sender) smtp.mailfrom=lienze@kylinos.cn
-X-UUID: 08b340b2f60811f19a56ed5b684f684d-20261212
-X-CTIC-Tags:
-	HR_CC_COUNT, HR_CC_DOMAIN_COUNT, HR_CC_NO_NAME, HR_CTE_7B, HR_CTT_TXT
-	HR_DATE_H, HR_DATE_WKD, HR_DATE_ZONE, HR_FROM_NAME, HR_LANG
-	HR_MAILER_MTBG, HR_SJ_DIGIT_LEN, HR_SJ_LANG, HR_SJ_LEN, HR_SJ_LETTER
-	HR_SJ_NOR_SYM, HR_SJ_PHRASE, HR_SJ_PHRASE_LEN, HR_SJ_PRE_RE, HR_SJ_WS
-	HR_TO_COUNT, HR_TO_DOMAIN_COUNT, HR_TO_NAME, SA_TRUSTED, SA_EXISTED
-	SN_TRUSTED, SN_EXISTED, SPF_NOPASS, DKIM_NOPASS, DMARC_NOPASS
-	CIE_BAD, CIE_GOOD_SPF, GTI_FG_BS, GTI_RG_INFO, GTI_C_BU
-	AMN_GOOD, ABX_MISS_RDNS
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:a5cf8fe7-828d-4cbb-afa5-711bdd57def7,IP:10,
-	URL:0,TC:0,Content:-5,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
-	N:release,TS:5
-X-CID-INFO: VERSION:1.3.19,REQID:a5cf8fe7-828d-4cbb-afa5-711bdd57def7,IP:10,UR
-	L:0,TC:0,Content:-5,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:5
-X-CID-META: VersionHash:7db8b62,CLOUDID:fca683372d577228934e61451525537c,BulkI
-	D:261211214339KHTSX9SK,BulkQuantity:3,SF:17|19|38|66|78|81|82|83|102|127|1
-	53|865|898|1209,TC:nil,Content:0|15|50|99,EDM:-3,IP:-2,URL:0,File:nil,RT:n
-	il,Bulk:40,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,
-	BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_FAS,TF_CID_SPAM_FSD
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 08b340b2f60811f19a56ed5b684f684d-20261212
-X-User: lienze@kylinos.cn
-Received: from [192.168.3.106] [(111.193.136.161)] by mailgw.kylinos.cn
-	(envelope-from <lienze@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_128_GCM_SHA256 128/128)
-	with ESMTP id 1206918624; Sat, 12 Dec 2026 16:42:59 +0800
-Message-ID: <e9769c1c-a05c-459f-923e-f3e8f78748e0@kylinos.cn>
-Date: Sat, 12 Dec 2026 16:42:56 +0800
+	imf10.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=kR9XXcb0;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf10.hostedemail.com: domain of zhanxusheng1024@gmail.com designates 209.85.210.178 as permitted sender) smtp.mailfrom=zhanxusheng1024@gmail.com
+Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-8b68e59ab33so1275948b3a.2
+        for <linux-mm@kvack.org>; Sat, 12 Dec 2026 01:00:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797066038; x=1797670838; darn=kvack.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+haTk1Y3lGGXvPv8BR5Nmy7pS7eoeZWmrXY7qYF20LQ=;
+        b=kR9XXcb0nb7nWNAWo34xT279YkVnIrt4f2V3Dc8I7mMt2U8E7bOgsvyOmzfa5BbUuX
+         MLMWyUqias2hFMR3mSKDUrmKfvkg+O/3xlqVZ39bTIrxg+w1avVFGOFenYn9z4EtQrcT
+         7DI48oXV1NiNPA1nrkk/A72ZB1uMrnVZKaZKRaDC4vWz1RA+/L+ZygNbmeqqSPl3eOiB
+         K/cznxtCPgQTSUG0Yba3RKBBhidMcM+aSpWlBvC/ff6ONtmPc5bhbDWKDBbi50sXXIvo
+         x/kDrcsNDuDLNzFERzTBMmvQJyWgpjE2iFAvJyac+w1QEgbuKOrd62tb1YhHr3ToATKL
+         MQvg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797066038; x=1797670838;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+haTk1Y3lGGXvPv8BR5Nmy7pS7eoeZWmrXY7qYF20LQ=;
+        b=UXvTsKEPhUmsDldE1Q93MUEcz4sNULGYqZMKZWTGUMT4LzYBAEDQNL8QVcV1bjexd0
+         eMivJHHOcKW9QV8V7E1KJaO02aXwMr8cd8EOvFMIdCUjkUXvG6IbzQvh+JtNbaZQJXc+
+         ntl0rxB9zGY6f7sVjx/NBn0V4fFb4k9St+snCY7/GGg9aYXEG78hjdRTDzDlSsgpWJPA
+         bxG+D0u3Zc7tXnRmh8rhl9/mNkipqAVAtanScGY4YXcdm15lV1atOFEr2tlS+veG+Jw+
+         88aVkxkWbxB0AGs6ppDpQMoWXkhp6fE+mE0IR7VZIGQeyOPzaFlN3fRWzp6Qd+YLzplv
+         2smA==
+X-Forwarded-Encrypted: i=1; AL+hErHVbbsC0kek6STj7e/3fF7TO2W4pDABGzsgJQzN+uHTVUMknT/DDwLMBPQETVZ//xycCdDb9AYhbA==@kvack.org
+X-Gm-Message-State: AB4q+uGK37QM8xv9H/qW9rZ2Nng0W4IQEhEfVjUBLPPT4ZsVbtYJgIBC
+	4CiykOZX2ET+1FSqhrRdiwfEu85Klhe0kCGkS0o69cMEwzKztNzdKfYh
+X-Gm-Gg: AZFdTZe8L3S5Oz2P9ggRVYBVps963FiV/QLcYWA8pllAnXEBfAF2Y6gUFLNnBp2atF0
+	jMblMyxEgCiMCYPcuFh//Yvwcu4wWNGug9Z2UmgdAGdPRM1JU4icj/vTnATgaw5k6E+G9cxw5Ea
+	HRsNY3/E0ltNXR/qWAM36g8PLO/WUj/ZxsELhJ9MtLe6QpXU/TM1wtViLB5uoWanE0FSHrSS4Ea
+	2jxGeeJBJcUcbGzZEwAwB4XGBzJg5xqFlzzoga3poGbl17ar02BoDgbj9x1eJ15hKAzYz9tHWmo
+	jUExwZJZgaiYzV6BXtKXiXgk8nj6FwSTIrPkqFldS9XJHGXLMBVaq7kukzVl7bqxpFWgtsCw7Du
+	kC0p/6gjNs3tXJmv0SUBQ3AYmd74s1LykW4GfFXD0Aq4+GFwYgTD6//wyvIjUe+se6VFuHekGG0
+	ZrAyto2NOlbkuuha/WBMdbC7ktHU0qXZOWzeZr9UHRo4IPZmdzSdJWOJu/jQyYYRT22b+lkvIBx
+	F16J7bx5qs4ApszKAcSW71HC0ocpes7KHnyicfdvKUNgo3fJVDKbHtCbsSI0j8cbpHMRFGwSaB1
+	lp42UZ2fahkOiUYZNUPfySVBZ+W9sAkDvoQN1ZclfvIzbPhbm7jM5RhAEH9bNqwl24w=
+X-Received: by 2002:a17:90b:5247:b0:3b0:a1af:e4fa with SMTP id 98e67ed59e1d1-3b8ea001e14mr206847a91.24.1797066038335;
+        Sat, 12 Dec 2026 01:00:38 -0800 (PST)
+Received: from osman.mioffice.cn ([43.224.245.178])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8b90b9cb2sm4495919a91.0.2026.12.12.01.00.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 01:00:37 -0800 (PST)
+From: Zhan Xusheng <zhanxusheng1024@gmail.com>
+To: tj@kernel.org
+Cc: hannes@cmpxchg.org,
+	mkoutny@suse.com,
+	cgroups@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-mm@kvack.org,
+	bpf@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	oleg@redhat.com,
+	zhanxusheng@xiaomi.com
+Subject: Re: [PATCHSET cgroup/for-7.5] cgroup: Give processes their own cgroup membership
+Date: Sat, 12 Dec 2026 17:00:33 +0800
+Message-ID: <20261212090033.2034608-1-zhanxusheng1024@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261212013028.2105011-1-tj@kernel.org>
+References: <20261212013028.2105011-1-tj@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] mm/damon/core: add kernel-doc for
- damon_set_target_pid()
-To: SJ Park <sj@kernel.org>, Enze Li <lienze@kylinos.cn>
-Cc: akpm@linux-foundation.org, jm5905938@gmail.com, damon@lists.linux.dev,
- linux-mm@kvack.org
-References: <20261211161045.95446-1-sj@kernel.org>
-Content-Language: en-US
-From: Enze Li <lienze@kylinos.cn>
-In-Reply-To: <20261211161045.95446-1-sj@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam11
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Stat-Signature: ur7ezayhfnmtorn6o8f1cei93stfgxna
-X-Spam-Status: No, score=-5.5 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
+X-Rspamd-Queue-Id: ABBEFC0019
+X-Stat-Signature: ueuu18mcrpsqerbroorieouxekcsxyy8
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
 	version=4.0.1
-X-Rspamd-Queue-Id: AB9BF80002
-X-HE-Tag: 1797064988-416723
-X-HE-Meta: U2FsdGVkX18eRJT+HTABhR1BmLkvzaHxosybLBpIXiAhunJ7imHlUjUugd6ZOTa2piVO6A2kFPNIoBV6KwpY2pB3DXJtpdNeWnX8wpXhALr9dyToJqQQp4JtwPq+sJNIUdcv8uAvcQaY1FgVa1V5QbWq9d09tj3S84PZWKb1m8M0ZJzlzL2usqBZCZSpQJ8w+jCRr5UEl3/w13j+347HEtpm0wC323lEAPJ0K4uoCxzn+CapdWzKU/yE3qdFlyiSKzT+P0LBix+sGQDWXuT3vPyO6aEkEn9GlVhe0xtDRmM3c5Fkw1O1gpomQ8Aa7B5yfnQwPUVDx+/mwwTS4lRpD0bmq3xzx3KqBLrxx2uDBKt56GoLTV8tjxjFBoTHG/qMUdqVK1Wcq86VN2EUx7MYnCn0l/P+0w5QqNzVY8UbARJbmwVz5/EuAGQW5EmOZ88OImVdgrUi6ZEHmc/mjExFIgpRKxyK3TmcyAjWUE7t/ieNIE8Xikfaqpj/fP46c1xL7R8SivtiVgYsQJOM1u4tqUpfc/ZRwiYUePePnVTxE91qUijMiIi0UiHC4XetfE3U7n4gQJfbSAV2Yd19tSmbS349qkGzB9h0ME5SiXA9zzFNkZUDoUT1lnBdIZtLpuWwlHtAKu2KqnOwqWQT3+LNxDJeJGXXSBNLCDDyQTjN8XMgQXSl9rcl4ITtAHGDc2vXguc0Ej3BQ6/uagzPIDKsap8Vb2yx26oOPEFJv0PqpR0mqeqvaQcSBYXXFoYLQpSWttpU03bBrzTeS/vwIp4S1cNthWm+wZN28EQ1eDhJTpeqWFTsZhr3fST3zKe/VJzRsgg+WopE6u3gU62GJNuosnzjQl4sTiQOxh687NyU1hckM5r0XkkiPxR2WK4QIucH2UTydgU1O05CHGe3SUB3VdmgXu8kjVTnnVMo5xyA+xCOoE1niCTxTi0rFrXh7wBerz+dT2ZwlLo4RJEBSyF
- NX2HiSab
- tDVx175n55yfPlX9yKxuyJ9dpMbvu4C/DsdCPdZzX11/UnOjnUSQf4jouai8ZjT87yWuHp0rs3oLffps6VX3mpqUfjEUpndwt7ELu8oJjUQXskCRQQuwAVYGXo56xBwKSS+8CMhXgFFrPrATEgCTIlGf6NFUV12K2uenw
+X-HE-Tag: 1797066039-380587
+X-HE-Meta: U2FsdGVkX1+5EWAAKLlAEOJm9RUclhrLGRAARRLpyDj4B5VunnF0vGDbhrWI8ft779NoEezDPENwq8COzRZOYA3DQCafiazdgRiDdceRS8556Jyvc7t9XLtrrBqBrbMGvmUJkII5+nyCToRX+RIAW4M0PQKW41zxN5jvLPVNWnlHKa3IwR9MIsMyh4Qex+hALlBKCPrt1gG1Ov9IKwWokLSiJM21F4MAJB2c/ZYWXMTLx2gLw1lNoKvz3pfGC54Wgv6kIXtW4A8j/vfaSEZfOgK8I6E2N64BZMOYkho3MEH/lYCw8mD6cwTp+Vo9KNSLzKFI0KOXXnjuZAyh8Bsh4yDMlad3Lui1Vyk0EldSHEXAMhSzdsa1ajWAqRRPt/YsfKwsakHXt9awNsDx+ifiGWZxgQoVNIN4gPzFuoVMQn24fv5x/oyWGPAx3SiwBUXUoYIiOls5kG42lj2x+iWgoV0qpdL8+DaGpz0O6ilvKDhbfa6M8tBXbSBjjsL6LfKuOkiFrw9emQfWqZNcHlfdONDmLRC/3Mmbr15rKNEdPCJFk/9ML2gd1mb44JUssUO1yd3k601gMTTKlDMD9gEjDLxP8yYE1YYOwijaGukZwXigt4x3cq07jfTYkRlF5n6KhsZyJbs8IsSFCU9r56b3IcuVPEK9/TSqVgcs+Ygf7Jq9bTmAy42jrAXrdK5Asi9+gJCjyxEbG06ewD3gJ0culh3VIPtZasbITQ0rqa6tvpHw58GfxfryUfLT+CiJaZ32P4Xjxqw3bllrwn5ZTHgBataHGzUfzwm8HDEMtY/TEBRFN8fr+hU2105LqKiaa8BD3osAKkUVwLgg9gpAeeCYTiNu15ArgES1icATjNJcmgGAow4Quc322lW+gC2Ppu+87v+4nGxBNSWyCAsF+E0SwuOWQOkw2Eoon99kXFzJ4LXTewrAM43s/CVTiJZYm4Q60+89lFKEVM1gy5i+nOL
+ yUE0RRpq
+ jlpSUS33HPBC/QH+djJxmjohvuCSUlPdmS4HNtEBTBYI3QIarpDcVftlddcbjIDr2MM5PC8pAasLdJEmh62RUG7Zmmc3X/MvcPPygRP+3mpe4PvB1n4JhuPD9qKDk3EosXierfvEiO/28l4L0htVP6yXSQ2Z3V1MtOglEZKJvpKR7U5Vaob+cH0BTifBafEFBbfHqUGIrfsVczoI002+V/uN3NFNXe2l7JkiXhU8hraVHXzh3XhVkHXiavOb56IDCqxb02LMFBXw90Vn6K5QNHS9x1wCQ5h9eOXmvx6RyzgELOw5OfussNt/BFAux0LogQRKwE8Hjtd757ww90jXEVfi0fhQWyNUV+o/XM+IjlP+dMcZ/hG/vDzIJ54IallphNzg7OF+0MqIJhhhEbyh4Fk5dIRbZ8G+qQHLau8a1s5irMbUn005loO35zzEmIjjxYUHhih6QSilDc06Oa85ZeqLvFhiZDDqsmiH9TqRpNq2YpQxTm7tUYceFRmGs8cYnNDlCA0wwCh2bJgGM85tXkL6i6PMlOgqmI0ZozpZh55PuEHILntUgVLn5yVmI418lpxzE/IPDQPn1kn9wa6lWgY7JBmNoPvCkQC0gpXoEat8dq2Xz56ZdF6EyJPc7FxNVK61ZVxAAFdKsnQN4/v70tFrGGTSPo+uUGwNMUIjxtjGpqj0=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -112,18 +130,40 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi SJ,
+Hi Tejun,
 
-On Fri, Dec 11 2026 at 8:10:44 AM -0800, SJ Park wrote:
-> On Fri, 11 Dec 2026 21:37:50 +0800 Enze Li <lienze@kylinos.cn> wrote:
-> 
-[...]
-> 
-> I think you posted this too early.  Please give time to people for adding any
-> comments after you shared your next version posting plan, from the next time.
+I ran my tests from [1] and a few new ones on f7169534fa0c and on its
+base 18bafb4ca447, in a 2-CPU guest with KASAN and lockdep.  The
+process has an exited leader and two live threads, and one thread ID
+is written to dst/cgroup.procs:
 
-Thanks for the review and the note on timing.  I'll keep that in mind.
+                                      base           series
+  dst/cgroup.procs                    empty          lists it
+  /proc/PID/cgroup                    src            dst
+  OOM in dst                          no victim      killed
+  OOM in dst, oom.group, another      only the       both
+  process in dst                      other killed   killed
+  OOM in src                          picks it       leaves it
+  test_cgkill_exited_leader_migrated  fails 5/5      passes 5/5
+
+Also with the series:
+
+- When a non-leader thread execs after the move, the process is in
+  dst before and after the exec.  Base has it there only after.
+- In a threaded subtree, /proc/PID/cgroup shows the thread root and
+  /proc/PID/task/TID/cgroup each thread's cgroup, as documented.
+- With del/ delegated to uid 1000, uid 1000 can move such a process
+  from del/x to del/y.  Base fails with EACCES.
+
+test_core, test_freezer, test_pids and test_memcontrol match base.  A
+150 second stress run of migrations, controller toggles, exec from
+non-leader threads, cgroup.kill and reads of cgroup.procs and
+/proc/*/cgroup gave no reports.
+
+Tested-by: Zhan Xusheng <zhanxusheng@xiaomi.com>
+
+[1] https://lore.kernel.org/all/20261124033547.2373352-1-zhanxusheng1024@gmail.com/
 
 Thanks,
-Enze
+Zhan Xusheng
 
