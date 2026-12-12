@@ -1,152 +1,118 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id ECE04606A31A
-	for <linux-mm@archiver.kernel.org>; Sat, 12 Dec 2026 11:14:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 47DAA606A31D
+	for <linux-mm@archiver.kernel.org>; Sat, 12 Dec 2026 11:14:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PHqrk78c
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=adt5MBEg
 Received: by kanga.kvack.org (Postfix)
-	id 954E96B05B8; Sat, 12 Dec 2026 06:14:11 -0500 (EST)
+	id 5AB7B6B05B1; Sat, 12 Dec 2026 06:14:41 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 904836B05B9; Sat, 12 Dec 2026 06:14:11 -0500 (EST)
+	id 534226B05BA; Sat, 12 Dec 2026 06:14:41 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 7A5036B05BA; Sat, 12 Dec 2026 06:14:11 -0500 (EST)
+	id 3D76B6B05BB; Sat, 12 Dec 2026 06:14:41 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 11E216B05B8
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 06:14:11 -0500 (EST)
-Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 81998160C28
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 11:14:10 +0000 (UTC)
-X-FDA: 85535071860.20.A01341A
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf13.hostedemail.com (Postfix) with ESMTP id E447820008
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 11:14:08 +0000 (UTC)
-Authentication-Results: imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=PHqrk78c;
-	spf=pass (imf13.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id BDBF26B05B1
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 06:14:40 -0500 (EST)
+Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id C4602160C26
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 11:14:39 +0000 (UTC)
+X-FDA: 85535073078.13.B28F063
+Received: from pdx-out-002.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-002.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.246.1.125])
+	by imf05.hostedemail.com (Postfix) with ESMTP id 9FDB0100007
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 11:14:37 +0000 (UTC)
+Authentication-Results: imf05.hostedemail.com;
+	dkim=pass header.d=amazon.com header.s=amazoncorp2 header.b=adt5MBEg;
+	spf=pass (imf05.hostedemail.com: domain of "prvs=799d46db1=graf@amazon.de" designates 44.246.1.125 as permitted sender) smtp.mailfrom="prvs=799d46db1=graf@amazon.de";
+	dmarc=pass (policy=quarantine) header.from=amazon.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797074049;
-	b=etGYUH7rnyekwzIwzydV3JsKpUs3D9zVnBcB0qN0rSIdDOStnS2Gp78r1hOI1Sh1am4ybR
-	nIa9WxDe25z6+hfN0MSfyEQRD+Fv4jLoOpLwfDFA/bxiv8JiY/cdSdqsOLGm8gZn+aWDxD
-	vY3CQRqrO4g30L8HMLdJjIAkhkgEA/I=
+	t=1797074078;
+	b=pVF0OoEC+NOlWTx7S4a8BUz+sti+zOSvxZ5hF71xxsgsl6IhZHwNsi59a+ggxN8vXfJDwb
+	R7Nu257Mqi3v6Ft/Il1YkFlHy5m5OyDXHeZ717Addk0EFt8sK1HZ6fXQmQvPHdiz6zCDEN
+	KeyVc8yPKs+l+1jt0Y3KFhH/QuBA6ik=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797074049;
+	s=arc-20220608; t=1797074078;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=4jSGok2b99fg5nSMrs+f36lJycevT2zu+4uF1IX+Wy4=;
-	b=Q9aWfjdi7FzE2ct0ooLpqxwpTBbeQATSeQrMzxwJGFtzhHtvMJHQDjzQjlVZtGx//hI9V0
-	yfjBXGwPDL96Rl8puge6QDkbR8tmk8UK3GlDAaknTYqlbdmdMFzOJAyYf9enBxzWBGZpg1
-	LagtTqFQW4UKYGshCALp4tAZLr/dmRI=
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=xSIF7v3Q6U31guIzgDFo6KQVZWXKkt7twleLyEgyezk=;
+	b=sBIAdoZEq70yuxM7tcy4i9hR3KSL7LKMtd3eYhYkyzW6v0GJYhfygZ1eX4W95oi2FxwrRu
+	3d1FhEShCgn90EbJJ0LQM4dFQ758LuP4od8rwygXsw+8rnT+yAxpKb0J+tONzSpAFZE7uY
+	0pxFmpB5BuiO1MLQu5cK2A34ETpEXRI=
 ARC-Authentication-Results: i=1;
-	imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=PHqrk78c;
-	spf=pass (imf13.hostedemail.com: domain of jarkko@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=jarkko@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with UTF8SMTP id 6C23C600B9;
-	Sat, 12 Dec 2026 11:14:08 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 65D8F1F00936;
-	Sat, 12 Dec 2026 11:14:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797074048;
-	bh=4jSGok2b99fg5nSMrs+f36lJycevT2zu+4uF1IX+Wy4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=PHqrk78cigOhyNcw5muqqQph3HxnST75FM82foQQxW18DfyypsXHhBirD4OB9vJp9
-	 OcLxqvloHexuPMjg+nJjlsMOpr1ckgeEotRfnEuCtek4tXp8b9xMXsQgaz5Je/7vQg
-	 R26XfuUJcw0vwh9jAhYLTR9iXSFFre7Xu5i9kkT82z1+fl45QlFtoDEtQlERjXzj91
-	 TbK+3+T3T3tM4K4NBtwUZfLXv7f/kjZ7mWcGjS96Du6Is5+Izt6t91zk6XdqWx44ly
-	 AAON6QmLCFSxhylcLAmepjRgqs24TVXwGyHtvyZRxJ4tZlk6XUiDCtTtozIYVIbsnw
-	 R/Lr2EUU0zfAQ==
-Date: Sat, 12 Dec 2026 13:11:02 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Hildenbrand <david@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v12 28/30] selftests/runfd: A model-based kselftest
-Message-ID: <ax0rxlSXK588fGt_@kernel.org>
-References: <20261208144501.1176622-1-jarkko@kernel.org>
- <20261208144501.1176622-29-jarkko@kernel.org>
- <ax0lyGNDYdKzEm7R@kernel.org>
+	imf05.hostedemail.com;
+	dkim=pass header.d=amazon.com header.s=amazoncorp2 header.b=adt5MBEg;
+	spf=pass (imf05.hostedemail.com: domain of "prvs=799d46db1=graf@amazon.de" designates 44.246.1.125 as permitted sender) smtp.mailfrom="prvs=799d46db1=graf@amazon.de";
+	dmarc=pass (policy=quarantine) header.from=amazon.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1797074077; x=1828610077;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=xSIF7v3Q6U31guIzgDFo6KQVZWXKkt7twleLyEgyezk=;
+  b=adt5MBEga9sMulccFTu2StcaKKZh1RYoX2QKVsBAanr/cIE7u1L8JqZY
+   TBuyA+rnaQEbGY7jnzMyGnYch6oHHlOjr5gGjP1AyB5tTjOP2VFSywdrk
+   /RbO5xoeVI/gb3SpbRX3//49Yl4UBCLaLksHIfbooi9TuSTvD+4DALdrJ
+   lofL2DJVweJ6tIIvHS5LR4y5kCkphFe3e6Z8j54dDC2mm5yH1vyrlu5Uv
+   5l3AlJBq8eMzP1CUX2WGHlESy4RxR3ERa+EY/H4/ZHwzPfm4UcjllbxSH
+   RmnG+HwB5x+ADjJ6wPy6ppTzi/St2gBT+uvb2wDRsaNEVRjQ5yWXpoM4x
+   Q==;
+X-CSE-ConnectionGUID: djIfbudpR2e9kyKVeBZMog==
+X-CSE-MsgGUID: ZNwdyoRBQR2C2/seBl4bHQ==
+X-IronPort-AV: E=Sophos;i="6.29,96,1794873600"; 
+   d="scan'208";a="36726033"
+Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
+  by internal-pdx-out-002.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 11:14:34 +0000
+Received: from EX19MTAUWC001.ant.amazon.com [205.251.233.105:11890]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.8.157:2525] with esmtp (Farcaster)
+ id 634b656b-1103-44db-ba31-9d4c321d0f02; Sat, 12 Dec 2026 11:14:33 +0000 (UTC)
+X-Farcaster-Flow-ID: 634b656b-1103-44db-ba31-9d4c321d0f02
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWC001.ant.amazon.com (10.250.64.174) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Sat, 12 Dec 2026 11:14:33 +0000
+Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
+ EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Sat, 12 Dec 2026 11:14:29 +0000
+From: Alexander Graf <graf@amazon.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
+	<arnd@arndb.de>
+CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
+	<linux-kernel@vger.kernel.org>, Paolo Bonzini <pbonzini@redhat.com>, "Stefano
+ Garzarella" <sgarzare@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>,
+	Marek Szyprowski <m.szyprowski@samsung.com>, Robin Murphy
+	<robin.murphy@arm.com>, Andrew Morton <akpm@linux-foundation.org>, "David
+ Hildenbrand" <david@kernel.org>, Mike Rapoport <rppt@kernel.org>, "Jonathan
+ Corbet" <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, "Randy
+ Dunlap" <rdunlap@infradead.org>, <diapop@amazon.com>, <mancio@amazon.com>,
+	<mknaust@amazon.com>, <nh-open-source@amazon.com>, <kvm@vger.kernel.org>,
+	<virtualization@lists.linux.dev>, <iommu@lists.linux.dev>,
+	<linux-mm@kvack.org>, <linux-doc@vger.kernel.org>
+Subject: [PATCH v3 00/23] nitro_enclaves: Fix enclave release, command retries and the CPU pool
+Date: Sat, 12 Dec 2026 11:13:50 +0000
+Message-ID: <cover.1797062400.git.graf@amazon.com>
+X-Mailer: git-send-email 2.47.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ax0lyGNDYdKzEm7R@kernel.org>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWA004.ant.amazon.com (10.13.139.19) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
+X-Stat-Signature: nh7mq36qsd857hx5xiycuoee6oa5nb68
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: E447820008
-X-Stat-Signature: kqwcbmb7d3rbpgw1jnw7wx38rb4pmo37
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797074048-997281
-X-HE-Meta: U2FsdGVkX192N6d1WAkssiJQBul+aRCyE0T+KPSPxDCvhap3VF0bc1UHs8qE5ohvRCH9paa9T5p3Olhv777X0o6xRocLCVvhHuI2o8+M5e7K668tdbNgHzLPBjCRxULzMzYibk96p7L6j6qRhTkGwS/7vKhcVLBsEoEWHZKWpUCXsjuPFJtk9NosMzDcT24VXOxLcWl4K22cnQraFLQgdU7x0xlzg4znw5gtLPuZjIa/pQlUxiINBmx24GApUe/y1i8YH7qvvTwKJIiJu5WsxWdu4pFI7t4SG7vREkIGOdFNOh/gwsra8NQJNAkubwqXEGYSHs+ttEMNjr9DWzdN2Z5oeFZwRdZUboE2k91L3X9HOmsOYCSwFUcv2UbMXScll5LDxyxDjmQbsj5IyMSvVexFVByBIDifd4ffTe35e93aEkwDRx0V8AxEHZdWzbJzyIuvHoJM8S3aU/KTXu82yh7EwcLUMV/oQwinJsNG63+Ap8AVvJ8rm/h/xiSwG+7PhXp6Z8/KAUkLyl39mFFdx528T9G663iQMXp7Asuzy8Yi9dSZJOvGwp1550+DAlKuRnP8QQJOZ4cabwLYP8mNlyDd0f7Dkpgx8w1nk+YLEIGu6HzotsKbvMNZ6QFElbNHLSYtTupRcRQf3La+vajXB056UQiEwpjygXhrvN2/Q2xiftA+y4vCL7KECrNpXfc6OA5IXde7ehq7cki/T50Qvh6QOLkNmNWKVwjd9r8ebpBJu2TCiS155cmQ0rMNhOfvsaw1x1I8SauiT9H3zIwr/Xzs3ZEL9l8yFrcdesZAUO5+BgQvr/GBuzRcz91C4PEay6/W7ZmqpOHZoHxmdLi3OCPbdOaJQybmJDD+X5Q//swXhCZj3ilKFzupYCcf76hA7ANf7hCI2+q+uWdbk/HU30TdGXWSuDgJbTHPw6PdrRLIoe1PW3ejyeBtGyLTqEGGKmbxwyANnhO+SbyhvXQ
- fsit5gCG
- 5d+D9ddSh4lJT8Jl7ZLy+/QMolyjWSBOqOK03Sxh+pc7bZNWnL9EUykKlgClFJYZo8TOhymxKl5+FjO8OHfinLSvhCvISrrOtxpXS0lWeCUT/d7QEm9uVZvGjtaPaScNFkZOJQaKB4tjSnS827ODJtUPIzD+5UwxlH4Zz7UQjy7z8I8VGxwwextXhITW7Rm0tlXT0FJtzkSmsYMTUF15XBsGqlaFri/yfLK8H2U5yunhkiJ8gnENyehfPyBjTwzZE8C7tA5VJ/GPDPpAJ3FsN7pJf6w7ocVT5k6V2QUvZghJ8ebmHr0aINvNNgOUg3vaKAW5BepaGbMGjoZzxXcZO2etjv/KZmGqtByFcqYnLsZ0cnhvLRvVOQnzjcwJFr0//10l4tknJBKJ3XqO/30A5jm+XMzTjfjnNRYzNyaVd7hA303W2sF2kl7IRoo2IaKTXAq7OpT/xaH9GLAFhlzAN8fDO1twoV9aURQSSRw3NyKsysfZ4NWKydvFOpq/hl2XXQ9GYMVLD56TGGTm4AFvGTWyqZ3HcoeKoWyHg
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
+X-Rspamd-Queue-Id: 9FDB0100007
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1797074077-31359
+X-HE-Meta: U2FsdGVkX19n6aikUx0+4DCHX0CrsUv+Sayu67gkUzpsmuUfBMxUvxGqN3aNqJjWVI3klN8BH4kBJRmkHgEwH7UwJbH+R5RGQSaNLDw4UWKGUw8PDA6jXwG75vBCX4NEDChPItv7cXaofQSC+8eGDmtHRTOWyCyvNqaqk1aDPWDs9oKiJCOD3xYaY4BRwh5wATGXOD1+BqB15v0ihR+KnsKASa539CFmt89PSVOmgClGWIcLbGMFH10uT6wya71eJ711wSM6hXc+YPERxKEo3nQJaW9CJXwSwnZd2MB/hOhm83cu7H2iP/eRjLKsv4ZI3ywmUHMJwf1h5uVgqImVpAc62E5cHb3pQLJsNVa3kODBJsGCe9lOH3l6z/QFgLUBLRzOeNF2deNGDtt/sAuQAH+ViJSjDYX/FumHn6vh6Vt4snHi8wYEhjAbtck9tS/jVMGAkGJX2OFGUz1vH4aqGlAR9Olqp5vz8mmUC9Hbagj/SLQCRFDsEV2GwWWvAIyuDNpSfvqtD12UwBSeuOMzI/OLS/p95qQQSFA0VpYLLxF5/SdiJWHqESAFOfe3eEObQPQxs+oJME1Ae7tAW3iygTLr+sSM0FYo3PIxKq1zY+JKL6pSEnH1Tqm4XYQBdRYAIofrneATM8KOKyDEekcFA68jgYkv84s+LmqEoL78luk0MeUBwdPQ/xKB4Ider7udq29hN282f7yGDacxCLkmXCIdSANmwKfXzXLle9rPjhRWv0z6TMspT/l78/xoCM+/bSHtIkN7f4UcUdOZgn5gBMu66yEq+/sCkVhRLxcW0vpsS84pfPAGj5iiryi1wDE6NBpdFI6e8nuMgRsjPrRqP3qH4d9Wsg3/WDTanGl+jBgOsvnW9N4LSgUKKd2VtWgjF82DJwnvPWxxsLoPwKNpkAIG2SsWdneUjy+xARHmXeU7DCrGA22xn+wPEdGjnkRskAcKGlIU3rQLy9097b6
+ rdqgbc4F
+ +YrYd892JxOqxDwqXvsXjwQv8lp8d028ZExVtVssajKNdV6Cd28CcWdiYIX3Ao0+uB8aPzwBQXcmq6VQ7IzWr5kdv0iE1cQWHqkOpJhd7Qpud26C7uagYqtX6oB8Pj74c1nfFhu0qok/4991FZenUQDiSEIMGWqgFPphCj+KezbZ8WTaFkYBBLe6ic5SLAYpn3zAvtHc7aEfnSh9ppWPsYu6KHJEYr3aT2wL7MzUJYny87d/zG0+KfUQbIqWFWrDk90Zh/+bbs8yQc2nPtuyQOuhidD3sO8xiMzfGznIjhf+YoP040oJ+ogCIa6XWi+fAsEDDXgHi9im0H1PqbtCa1lc2Kq0cbdhc+OHZ7ZcS0hKG09JYAU9o4iwzelDTe5kzIUUan7LogH/egtzAsYdrhKdNs7Sqnd4WbK3ZTsPWXykbyRFtg7ot3rCb+tdc2f8XIRjl6Ng8XZpx+0aM85m1AUHcZh9gQIr1mhLuLFSZoxkd/9/1pEM4DRrfn4yBntQsL6bIlsjJuqtH+zU9ATWxHGKZ1HqmjC8PImZF4Kp+x1El7qKJjve/20Jv0nXLOsirYJENkCMH6tyWTqSb/K5//WUI/6pl/KDfeARFZZwSpiBI5sVG/VDKnBbixfhtYk+MymVZS/AhYzUofjJ9/tfwgrIiPj/srsyV/jdou+XEG7YQ5hmMM0hsEAdA6XLYe25qpZS+ow5EpEC9oZjUAvGemTQ5ChWpFEwcLzCj75U/glpWBA2DmLs8zAGZWCdHl9hM7WtjkGLCvTzhD7Vq5v9vuUn4cPfODCVZg4kLJdMPC0Lk/iRFe1GxyWZoxMbp8vAdj7jIPNFsq0BiSbIDdWkmacW7gJFLgEi/mc1EkPo/vLIpvVLy54I5Afk6RM3ToJqwm7qUIDnf9r+5CJQH/o+Y3pbrMN8F0zQwDPJZa1/dta1hIW54DETWsIWCO/vmN+GJwlla+QaipcBm/6U=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -155,25 +121,81 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, Dec 12, 2026 at 12:45:32PM +0200, Jarkko Sakkinen wrote:
-> Progress is made when the last index in the errata increases.
+While working with AI on the nitro_enclaves driver, it stumbled over a few
+issues in the code. None of them are out of the ordinary, but they all fix
+legit corner cases that are better to have fixed upstream.
 
-Silently for the time being but it can be revisited at 
+While at it, I also realized that the MAINTAINERS file is outdated.
+Alexandru Ciobotaru no longer works on Nitro Enclaves. I'm taking over
+the maintainer role instead.
 
-	https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd.git/log/?h=runfd
+Alex
 
-I'll only make updates to this branch with a reasonable explanation to
-add to the errata and validation test. Further, when I update the code
-or errata, I'll likely sanity check and correct also runfd.rst, if
-there is any need for this.
+Changes in v3:
 
-Rebasing the branch at least is definitely worth of the time investment.
-And neither making errata-documented considered updates occasionally
-sounds such a bad idea.
+  - Rebase onto v7.4-rc6
+  - Wait idle, not uninterruptibly, where a release, a slot free or an
+    unbind waits behind another slot free (Sashiko)
+  - Charge the region tracking arrays to the caller's memory cgroup and
+    size them by the regions the slot can still take
 
-It's not perfect but at least it is small enough that the ways that
-runfd is bad can be pointed out with a stick, and the implementation
-can be radiated through.
+v2: https://lore.kernel.org/r/cover.1794820000.git.graf@amazon.com
 
-Br, Jarkko
+Changes in v2:
+
+  - Rebase onto v7.4-rc4+
+  - Move the MAINTAINERS update to the front
+  - New patch "nitro_enclaves: Request write access to enclave memory regions"
+    to require write permission when pinning an enclave's memory
+  - New patch "nitro_enclaves: Online and offline pool CPUs with no pool lock held"
+    so that no driver lock is held across CPU hotplug (Sashiko)
+  - New patch "nitro_enclaves: Free the CPU pool when driver registration fails"
+    so that a failed module init does not leave the pool CPUs offline (Sashiko)
+  - New patch "nitro_enclaves: Free the CPU pool that ne_exit() does not see"
+    for a module load that fails or an rmmod that races a ne_cpus write
+  - Add the Fixes: tag on the interrupt setup reorder (Sashiko)
+  - Clear a rejected boot-time ne_cpus value (Sashiko)
+  - Refuse a CPU list that does not fit the parameter buffer
+
+v1: https://lore.kernel.org/r/cover.1794300000.git.graf@amazon.com
+
+Alexander Graf (23):
+  MAINTAINERS: Take over the Nitro Enclaves driver
+  nitro_enclaves: Release the reference on a rejected region page
+  nitro_enclaves: Request write access to enclave memory regions
+  nitro_enclaves: Split freeing the slot from freeing the enclave
+  nitro_enclaves: Ignore the reply of a failed slot info command
+  nitro_enclaves: Retry a command the device asks us to retry
+  nitro_enclaves: Stop sending commands to a broken device
+  nitro_enclaves: Set up the device state before requesting its
+    interrupts
+  nitro_enclaves: Online and offline pool CPUs with no pool lock held
+  nitro_enclaves: Wait for file operations before unbinding the PCI
+    device
+  nitro_enclaves: Let the region tracking arrays fall back to vmalloc
+  nitro_enclaves: Do not return enclave threads to a replaced CPU pool
+  nitro_enclaves: Do not report a torn down CPU pool as set
+  nitro_enclaves: Keep the CPU pool when the new CPU list does not parse
+  nitro_enclaves: Put the CPU pool back when the new CPU list is refused
+  nitro_enclaves: Initialise the CPU pool mutex statically
+  nitro_enclaves: Free the CPU pool when driver registration fails
+  nitro_enclaves: Free the CPU pool that ne_exit() does not see
+  nitro_enclaves: Build the boot-time CPU pool once the CPUs are online
+  nitro_enclaves: Set up the CPU pool under the CPU hotplug read lock
+  nitro_enclaves: Let 32-bit processes use the ioctl interface
+  nitro_enclaves: Index CPU pool cores by sibling mask
+  nitro_enclaves: Time the wait for the device to turn off by the clock
+
+ MAINTAINERS                               |   2 +-
+ drivers/virt/nitro_enclaves/ne_misc_dev.c | 837 ++++++++++++++++------
+ drivers/virt/nitro_enclaves/ne_misc_dev.h |  24 +-
+ drivers/virt/nitro_enclaves/ne_pci_dev.c  | 240 ++++++-
+ drivers/virt/nitro_enclaves/ne_pci_dev.h  |  47 ++
+ 5 files changed, 885 insertions(+), 265 deletions(-)
+
+
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+-- 
+2.47.1
+
 
