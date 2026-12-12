@@ -1,65 +1,65 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CB79B60A2612
-	for <linux-mm@archiver.kernel.org>; Sat, 12 Dec 2026 01:30:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 053CD60A2611
+	for <linux-mm@archiver.kernel.org>; Sat, 12 Dec 2026 01:30:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VMABtrDx
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hU48DF76
 Received: by kanga.kvack.org (Postfix)
-	id 7D44C6B05B3; Fri, 11 Dec 2026 20:30:35 -0500 (EST)
+	id BCE026B05B5; Fri, 11 Dec 2026 20:30:36 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 75D296B05B4; Fri, 11 Dec 2026 20:30:35 -0500 (EST)
+	id B54816B05B6; Fri, 11 Dec 2026 20:30:36 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 64B776B05B5; Fri, 11 Dec 2026 20:30:35 -0500 (EST)
+	id 9F5E66B05B7; Fri, 11 Dec 2026 20:30:36 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 42DA36B05B3
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 20:30:35 -0500 (EST)
-Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id B2F3F140BA1
+	by kanga.kvack.org (Postfix) with ESMTP id 5E91D6B05B5
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 20:30:36 -0500 (EST)
+Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id E76DCA8A06
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 01:30:35 +0000 (UTC)
+X-FDA: 85533601230.10.79929A0
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf14.hostedemail.com (Postfix) with ESMTP id 4987E100012
 	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 01:30:34 +0000 (UTC)
-X-FDA: 85533601188.29.6160178
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf16.hostedemail.com (Postfix) with ESMTP id 0E82D180013
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 01:30:32 +0000 (UTC)
-Authentication-Results: imf16.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=VMABtrDx;
-	spf=pass (imf16.hostedemail.com: domain of tj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=tj@kernel.org;
+Authentication-Results: imf14.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=hU48DF76;
+	spf=pass (imf14.hostedemail.com: domain of tj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=tj@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797039033;
-	b=VI+w8SdYJhc7jrC3N6kMdhvzvEzPNhvhqkr5sshkT7F6U4D7flxaNAbktBC7IBXrbSvzEB
-	M/TOBXgNhFWeWvFmuzHSAMcT6z/fOrLoeCGyDevXMV+/KBzMkcQMaaQ1s+fifqHlErIdD9
-	SOwYI9XErlfVccj2L2b7YNbRgqFUvhI=
+	t=1797039034;
+	b=YhYu3G2q7OwmwTUSS6AkU8loso/39f5YxFEQ/PnyWt3koYXdJeTgVOSDNcZywJn/lli/1L
+	KJZaIoeFRtq02qH0bc9kuFwdxzeGn3Gm2TwWUKqy9EJJ2RqxP/fETPatXzB4cDU3aAJcEn
+	0PcMwl0Co6Q3Lbl1/rV91vrNofXHDYw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797039033;
+	s=arc-20220608; t=1797039034;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=IbCjEsshtB0hSZgKOqpTkI0OPFtOA7Lvp1FQ7VNsoUQ=;
-	b=XKpccRMsPwKzZ3uzvb4G5hdSstIGozQETLFPyfA5eBFs/RZeRhk+0Mo0kr4bHAx8UGqY8P
-	FnUH3ywWR6JWGkVPmTqkxy9bdBXbPQRNeE1evJ59sVjJMn85tcr04ZEIOFszUNATlHzSmR
-	xpm5580rPOjIzgb7bKd6w9CP1ZjaohA=
+	bh=/t6fWib+1ayrX0uT54Q5HzlsVKkZVP9PFDJgJmDegXc=;
+	b=t9KEB7cnGW4jbXz+VhcRUmwawDPZMkREgCFr64butHg6+CE71xjnoLZ/mtIYFBznfcF5xs
+	/CMPV++HuICftyfGwYXbiQfHAooSX2pYbWmBMG1y8YDL5uPP06uH8kZeKxM8n2PLufleSP
+	2kSHBHVqPrk4IPsIUkNzRVwGSfu7NZs=
 ARC-Authentication-Results: i=1;
-	imf16.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=VMABtrDx;
-	spf=pass (imf16.hostedemail.com: domain of tj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=tj@kernel.org;
+	imf14.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=hU48DF76;
+	spf=pass (imf14.hostedemail.com: domain of tj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=tj@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id C161845C52;
-	Sat, 12 Dec 2026 01:30:30 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D2151F00936;
-	Sat, 12 Dec 2026 01:30:30 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 01A9A61B39;
+	Sat, 12 Dec 2026 01:30:33 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FC751F01571;
+	Sat, 12 Dec 2026 01:30:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797039030;
-	bh=IbCjEsshtB0hSZgKOqpTkI0OPFtOA7Lvp1FQ7VNsoUQ=;
+	s=k20260515; t=1797039032;
+	bh=/t6fWib+1ayrX0uT54Q5HzlsVKkZVP9PFDJgJmDegXc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VMABtrDxFfCD7RD38HWNQ6KR8UzLWdfKfXD2E4Bgk2fF3iH1mDjUBLoMCXRa3Vu2b
-	 bDZW7BZsgeckha2oDv2PX9X3DrekMZcY2PjbeN2ci3BztyGSbBROGoqdtN0EjbKv9h
-	 wMOrjYQAlPOU/EiJdU6QE4Nq+HMcKkhzxEYUT8Z8XueRkQDc9Ccm/6ecLSgLondQAg
-	 e/pCeWzQ3GqcH/EQqYVHyUvI7yJFza23X8UEHUJ8SC9LtSVU1ChCirQkFqIKJdE6sF
-	 FpV93QQohLnFhyJJoovUiGqEdILmK1FEtPMyJWETo7m0aCtT6w4DPhwWrLdPSBbknh
-	 Mp5ONQxKV85aA==
+	b=hU48DF76EzSP/kSMU8eZ7p6Ub+fgOH/dQKa7Txf53vhiLPc5XgoeUnjt8+w3gQcuT
+	 hp50o3rs/5p7g+Yq7TmvNmFopMv5yY8nFeS2nOfBPnHJcwBPejbohauTKhLm8wEt9Z
+	 kjUymHVavAglR9/kNtY5QqfxXvSHGOJ6waulZR2drMauEIAxPgHaVKnzJ96E56wBLy
+	 ECnzI094r0hoosOprhK6D82Z4uK9SrGhQHKJqGiVff4EuQb1/YJBtyqheJ+37l/pzf
+	 ohzCzq2VBPanJku2YxC6CjPcyrrO/Af4Od+ZKYoBimcYvw/FQMVU+udAYHEtRb7Jwp
+	 wDJJv+tpOyLgA==
 From: Tejun Heo <tj@kernel.org>
 To: Johannes Weiner <hannes@cmpxchg.org>,
 	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>
@@ -71,9 +71,9 @@ Cc: cgroups@vger.kernel.org,
 	Oleg Nesterov <oleg@redhat.com>,
 	Zhan Xusheng <zhanxusheng@xiaomi.com>,
 	Tejun Heo <tj@kernel.org>
-Subject: [PATCH 01/13] sched/signal: Add helpers for using signal_struct to refer to a process
-Date: Fri, 11 Dec 2026 15:30:16 -1000
-Message-ID: <20261212013028.2105011-2-tj@kernel.org>
+Subject: [PATCH 03/13] cgroup: Resolve the position of css_task_iter when it is consumed
+Date: Fri, 11 Dec 2026 15:30:18 -1000
+Message-ID: <20261212013028.2105011-4-tj@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261212013028.2105011-1-tj@kernel.org>
 References: <20261212013028.2105011-1-tj@kernel.org>
@@ -81,17 +81,17 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 0E82D180013
-X-Stat-Signature: zmgtrw3bos5buopqdjdc7qbp8h16pynh
+X-Rspamd-Queue-Id: 4987E100012
+X-Rspamd-Server: rspam03
+X-Stat-Signature: 5gd9gqy1osdks56an4qtncn8py7j9s37
 X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797039032-836059
-X-HE-Meta: U2FsdGVkX1/y2NwTZHh9EnNaBcmHkarWQVTtPlRQwH4C0qTgV+PjKCRi5CfdcthkhpF81FW+R9eQugyqtHlGPoUO75FeULO1Wp2KIb3Z787Hg2VpIVX3Jc2uVfYxbuz3TVSUI7Zd8nrNqHE3yGPEzBO7L7OcPP2uY+zjsXAlGiid+AkvL2USap08SI3rdMaLlRxMemzRKzJalHZTjY9owCjmLEP0BOx8Ncxe+9smnZWSJ7An267Eg5nh/ZBPs9enpnM0hXEWAzUFI5Vu9bbsOUnhMFdWdTsrFSjdywAFK+h6g5eQGy+aZVHFXiZ35BNphYZOXVZ2bngmjZkU4HnJDJFuF+VdJUoHEEqdaCbUw/d3gIfWwyVBuyAHJW7r6WjERzGwC+EA1gFm/+D2lQM6Vo9gZy2AtG+MzGghIZZA/NA1dapgvFK1BfWeXuAmJUnFj+QiL/VDPyD+Y757qKHIMUDT2GeP6Zees+xOizMAGqrcUxy0BaBs2PZ+0gmjMuOARPNgXzpMhEAoWMQ8tz67A/9wbdbwNol0yuqy/eU2L8CmWxVK9p424J0qU6U7y98YDlYYVjUJhN6bE0CzH2HhQ0+ykLPL+caAD1PxFv+Q8ChtISbcKOKK+vMQGiPssUCPd8cYt24YoQ+hQrHMaRwqID6QiZoejieP+hCu7rpXAp+meI3Y3bj2heuxzBfswp1kPAL4sSRRlQq+ODZjYAZD75BIEI4003Iqjv+J/zm+Yrogb6eAlmin77FcgZHP+nSI0ZRru/gzc9sO/mksJAkPLUuHP1VvFLxpbJKuT45N/BjmVQ+DWLbQWbslfEYQZhlUGidMXwje6yg/a5btP/wzLzpuW0XbRae5qeQoDfsa4Y6nz9njdeABlw+gQl+fuU5YQnPQjSvejFaMmpEA/Gkabv546V/26rBW43zXYAtp+pf7aFIdKROicLMnSVTtLWrXET/ze56AGQ5Jwc5mUEc
- ANh4n3zU
- h4V+tUr7LpxWxrQ673zOlsQVPkAE2PK6tTDlNbMMAgNfYZn+7+Tw4QUzyUcA07mrDx9H5JB1Nv/yNtCIubOU2AkZ2P/OZL/zZa5P4epx2e3IwobhsBMKizBJQetAGgQWj0ntmv+l1Fg/mJtAhEgdQlKpyJCKOFnF/RbuhSTA6yohcK/uR5G4ODC6eIZabrx1oeR/7msNDFFKZNa4oGViAAgXHQrrH/+ls2l6kJO02AMJOQ39KErxubj60zEkPgMy3dyJaLAcmBpod5auUl1vSI4T9xZgMBRVl5m2NAcxUGYmK+GqTQTDGYnP20Jjmj0grRQn2jYAjvUcWu8XJJHOdrEVo70s3xDhRQJD/SeyfLx0HIsKLxoVZqlltdyNkHLnx23Lt9sJph8MAv0BK7cqTRr0cPgYupXYqinbuu/CtWL5s3alHwR4138YJ96DDCgfsLzRWKryjl8k55djrOrX7zjB5PVQVi/9I2cNODSZESehpyvbd5brKo943mbTX/YtGLl87QCbSnKG2+S7fKaKlt7uU+A==
+X-HE-Tag: 1797039034-906051
+X-HE-Meta: U2FsdGVkX1+wcrKsf5dC4pkGbSWrHPO0gThCwDsZGm61U4RFMWsvhaQ3Mx/F2rezP3r91NOk63FoSxWnAWKc8l8QtyJTW3PUQwmfuLI4zY7xPqjEMGvo2ey/VD3diVvKrf0cdwLYpCWXx9NUcH+UHiXsWLLkDFwRtjLL0PQT72OBwDoaTEmrpmzBm40GrC4fMtRYVQw6K9GI7j52CR/1U3trmDoe/Am3YZtw+7zghOwsTwtlqLdzizjUM1c7Bf2U6pO0dIOUoSIzFY/qiQxBGNU/9L7t9zd12ZJ6BqG1yl4zr68uR7PdbL7RgDhHlExx8UWab9nsgGJAs/+eFIzzAzDGb/I/Pe9BEc8IU4I9tx5ccTKG+P1wZQRe/Gchk0Cg4uvJRRCMEIzd8P2XOlyP9+0T4vUFrSm/lboSdUfBc/BlxsdSGRd0MYSiCOx75r7gPcFuSBIAwAsNJ6+9pdkIVyEI0+S9yUJ0QsSOZ8LJ4JiFVxpiq4M7kRLMonGP+TOLm1AviDIw+eXjeeNcs4FL+8a9/xtqRZVnMnhdhKx5YQrYzTCW5s+KCwz5gwEdf8z40FT/VpeyypL3zNyNR7px3kUFrqNJVoYx9sgCtx1Nx0wYMwizEK7cN2ftK+hgcuvFuGB9B0iZje+5bw1XEr3hLy+BHMjH/4JjhHkxzgQk5GzfOna78g1i9N0votpei4lxjrUHUNZSYtSUr0rJHTGNLVlE6cmaO+ZLzAsrhc+5IeXLsxsD5dj2iPip0xImILEuRGn3rm6SEHXb4V1wIjbi0DpIfOPZWTTgaVbfZZu8GgHK5ihAapSJ+nB4x362Sg5HedHFDtlPNTnsudcEV8hK1t7JpvKvGSMp3nqmFLL3/jy0R/RsvTg5bgSuTBb2OeRcgQ8ZhJ66GywvU4J7BBpiv7fWQKQHx8Ix4nBOqXjx8C+bTFCWSwrI7+5UPTbOphjiBi3PxPtLSDZnkIb72xx
+ avhvcFsO
+ Xav9p8R/gOxWQEahMEJHpWPsCCGYGoi7+RgHOLHGPOJzbn7PUjxN6Rsi38zbXjSa2qA/joc88D1pR/vLx4V/xrFqdF7c2pG0diGKYC5ulP6hA4OHoQBvwd3D1xxizkz4+iHDt52er4O9zfhV6POyXSK9tQwui5ziC+agbbMmxciyug4QcoooD3U27TLuFQuMu1SVnGoTeB/rEGyWDU38JCpF5axq2JDVhMjNBv2gp+D2ylL6HlSXaVySV2x1BOvcVZv5QyHD++HaHfjVH5cQUYDQu1dlK5hXhgv7Qsj1pMv7fj6qOkNjiGgYhxtmhrceprCJmv5JUI9WCr/jQ1hpToxFMLMubVl9jpaPCY+SSh/nWgqXn6LpafDpGCnkSpO4Q/v6KVFvY8SyUx9W5AUkub+/o5773YhCCvdK/wp2OGInLk5p1Y7QfvFJBhopcgc7slUv5YcmAqd9sB0jJspVwhfzrvWfMjlHGY5ikv0pc8Qy+Rm89IC4D6PLxpzA7FPutxG+5
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -100,77 +100,284 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-signal_struct is shared by all threads of a process and lasts as long as the
-thread group does, but nothing uses it to refer to a process. Only the tasks
-of the thread group hold references on it, put_signal_struct() is static to
-fork.c, and there is no way to get from one to the leader.
+css_task_iter keeps ->task_pos on the task it is going to return next. After
+taking a task, css_task_iter_advance() moves ->task_pos to the next task
+which passes the filters, crossing task lists and css_sets on the way.
 
-cgroup is going to track which cgroup a process is in through its
-signal_struct and walk the processes of a cgroup through them. Prepare for
-it by adding the helpers it needs.
+When the task at ->task_pos leaves, css_task_iter_skip() moves ->task_pos to
+the next entry, which hasn't been checked against the filters and may be a
+list head. CSS_TASK_ITER_SKIPPED marks such an iterator so that
+css_task_iter_next() finishes advancing it first.
 
-- get_signal_struct() and put_signal_struct(), now available outside fork.c,
-  to pin the signal_struct a walk is at.
+Resolve ->task_pos when it is consumed instead. ->task_pos is the next entry
+to look at, and css_task_iter_advance() crosses lists and css_sets, applies
+the filters and returns the task while moving ->task_pos past it. A skipped
+iterator is then no different from any other, so CSS_TASK_ITER_SKIPPED and
+the extra css_task_iter_advance() call in css_task_iter_next() go away.
 
-- signal_get_leader() for the leader with a reference, or NULL if it was
-  reaped.
+css_task_iter_advance_css_set() then doesn't have to find a css_set with
+tasks and the first list of it which has one. It starts on ->tasks of the
+next css_set and css_task_iter_advance() moves on from an empty list like it
+does from one it is done with.
+
+Three things change as a result.
+
+- An iterator which is done with ->tasks of a css_set stays at its head
+  until the next step, where only a skipped one did before.
+  css_set_splice_mg_tasks() already handles an iterator there. If tasks
+  which it returned are moved to ->mg_tasks in the meantime, it returns them
+  again, as it could a migrating task before.
+
+- The css_sets are dropped when css_task_iter_next() returns NULL and not
+  when it returns the last task. A read of cgroup.procs which reaches the
+  end gets there in the same read() as seq_file calls ->next after every
+  record.
+
+- A css_set with no task is pinned and has the iterator registered on it for
+  the step which passes over it, where it was skipped before.
+
+While at it, walk ->task_iters in css_set_skip_task_iters() with the plain
+list_for_each_entry(). A skip never took an iterator off the list.
 
 Signed-off-by: Tejun Heo <tj@kernel.org>
-Cc: Oleg Nesterov <oleg@redhat.com>
 ---
- include/linux/sched/signal.h | 25 +++++++++++++++++++++++++
- kernel/fork.c                |  2 +-
- 2 files changed, 26 insertions(+), 1 deletion(-)
+ include/linux/cgroup.h |   1 -
+ kernel/cgroup/cgroup.c | 119 +++++++++++++++++++----------------------
+ 2 files changed, 55 insertions(+), 65 deletions(-)
 
-diff --git a/include/linux/sched/signal.h b/include/linux/sched/signal.h
-index 0adb51ab1542..612be9ebd1b5 100644
---- a/include/linux/sched/signal.h
-+++ b/include/linux/sched/signal.h
-@@ -740,6 +740,31 @@ static inline int get_nr_threads(struct task_struct *task)
- 	return task->signal->nr_threads;
+diff --git a/include/linux/cgroup.h b/include/linux/cgroup.h
+index da54d86d9070..25445a308e63 100644
+--- a/include/linux/cgroup.h
++++ b/include/linux/cgroup.h
+@@ -55,7 +55,6 @@ enum css_task_iter_flags {
+ 	CSS_TASK_ITER_PROCS    = (1U << 0),  /* walk only threadgroup leaders */
+ 	CSS_TASK_ITER_THREADED = (1U << 1),  /* walk all threaded css_sets in the domain */
+ 	CSS_TASK_ITER_WITH_DEAD = (1U << 2),  /* include exiting tasks */
+-	CSS_TASK_ITER_SKIPPED  = (1U << 16), /* internal flags */
+ };
+ 
+ /* a css_task_iter should be treated as an opaque object */
+diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
+index 93a8e6164381..7d2f08887118 100644
+--- a/kernel/cgroup/cgroup.c
++++ b/kernel/cgroup/cgroup.c
+@@ -864,16 +864,14 @@ static void css_set_update_populated(struct css_set *cset, bool populated)
+ 
+ /*
+  * @task is leaving, advance task iterators which are pointing to it so
+- * that they can resume at the next position.  Advancing an iterator might
+- * remove it from the list, use safe walk.  See css_task_iter_skip() for
+- * details.
++ * that they can resume at the next position.
+  */
+ static void css_set_skip_task_iters(struct css_set *cset,
+ 				    struct task_struct *task)
+ {
+-	struct css_task_iter *it, *pos;
++	struct css_task_iter *it;
+ 
+-	list_for_each_entry_safe(it, pos, &cset->task_iters, iters_node)
++	list_for_each_entry(it, &cset->task_iters, iters_node)
+ 		css_task_iter_skip(it, task);
  }
  
-+/*
-+ * A signal_struct can stand for its process. It is shared by all threads of the
-+ * process and lasts at least as long as the thread group does.
+@@ -883,11 +881,9 @@ static void css_set_skip_task_iters(struct css_set *cset,
+  *
+  * The tasks go to the tail of @cset->tasks.  An iterator that is done with
+  * @cset->tasks and is about to move on to @cset->mg_tasks would miss them.
+- * This happens when cgroup_migrate_add_task() skipped the iterator past the
+- * last task on @cset->tasks and the migration then failed.  Point such an
+- * iterator at the first task that is moved.  It may return tasks that it
+- * returned before, as it may when a task migrates to a css_set it hasn't
+- * walked yet.
++ * Point such an iterator at the first task that is moved. It may return tasks
++ * that it returned before, as it may when a task migrates to a css_set it
++ * hasn't walked yet.
+  */
+ static void css_set_splice_mg_tasks(struct css_set *cset)
+ {
+@@ -898,7 +894,7 @@ static void css_set_splice_mg_tasks(struct css_set *cset)
+ 	if (list_empty(&cset->mg_tasks))
+ 		return;
+ 
+-	/* only a skipped iterator stops at the head, see css_task_iter_skip() */
++	/* an iterator which is done with ->tasks is at its head */
+ 	list_for_each_entry(it, &cset->task_iters, iters_node)
+ 		if (it->task_pos == &cset->tasks)
+ 			it->task_pos = cset->mg_tasks.next;
+@@ -5394,19 +5390,7 @@ static void css_task_iter_advance_css_set(struct css_task_iter *it)
+ 
+ 	lockdep_assert_held(&css_set_lock);
+ 
+-	/* Advance to the next non-empty css_set and find first non-empty tasks list*/
+-	while ((cset = css_task_iter_next_css_set(it))) {
+-		if (!list_empty(&cset->tasks)) {
+-			it->cur_tasks_head = &cset->tasks;
+-			break;
+-		} else if (!list_empty(&cset->mg_tasks)) {
+-			it->cur_tasks_head = &cset->mg_tasks;
+-			break;
+-		} else if (!list_empty(&cset->dying_tasks)) {
+-			it->cur_tasks_head = &cset->dying_tasks;
+-			break;
+-		}
+-	}
++	cset = css_task_iter_next_css_set(it);
+ 	if (!cset) {
+ 		it->task_pos = NULL;
+ 		/*
+@@ -5426,7 +5410,6 @@ static void css_task_iter_advance_css_set(struct css_task_iter *it)
+ 		}
+ 		return;
+ 	}
+-	it->task_pos = it->cur_tasks_head->next;
+ 
+ 	/*
+ 	 * We don't keep css_sets locked across iteration steps and thus
+@@ -5450,6 +5433,13 @@ static void css_task_iter_advance_css_set(struct css_task_iter *it)
+ 	get_css_set(cset);
+ 	it->cur_cset = cset;
+ 	list_add(&it->iters_node, &cset->task_iters);
++
++	/*
++	 * Start on ->tasks whether it has tasks or not. css_task_iter_advance()
++	 * moves on from an empty list like it does from one it is done with.
++	 */
++	it->cur_tasks_head = &cset->tasks;
++	it->task_pos = it->cur_tasks_head->next;
+ }
+ 
+ static void css_task_iter_skip(struct css_task_iter *it,
+@@ -5457,48 +5447,51 @@ static void css_task_iter_skip(struct css_task_iter *it,
+ {
+ 	lockdep_assert_held(&css_set_lock);
+ 
+-	if (it->task_pos == &task->cg_list) {
++	if (it->task_pos == &task->cg_list)
+ 		it->task_pos = it->task_pos->next;
+-		it->flags |= CSS_TASK_ITER_SKIPPED;
+-	}
+ }
+ 
+-static void css_task_iter_advance(struct css_task_iter *it)
++/**
++ * css_task_iter_advance - Advance a task iterator by one task
++ * @it: the iterator to advance
++ *
++ * Return the next task which @it should visit and move @it past it, or %NULL if
++ * the walk is over.
++ *
++ * ->task_pos is the next entry to look at. It isn't looked at until this
++ * function gets to it, so it may be a task which is going to be filtered out or
++ * the head of a list which @it is done with. This is what allows
++ * css_task_iter_skip() to just move it to the next entry.
 + */
-+void put_signal_struct(struct signal_struct *sig);
-+
-+/* the caller must know that @sig has a reference, e.g. from one of its tasks */
-+static inline struct signal_struct *get_signal_struct(struct signal_struct *sig)
-+{
-+	refcount_inc(&sig->sigcnt);
-+	return sig;
-+}
-+
-+/* return @sig's leader with a reference, or NULL if it was reaped */
-+static inline struct task_struct *signal_get_leader(struct signal_struct *sig)
-+{
-+	struct task_struct *leader;
-+
-+	guard(rcu)();
-+	leader = pid_task(sig->pids[PIDTYPE_TGID], PIDTYPE_TGID);
-+	if (leader)
-+		get_task_struct(leader);
-+	return leader;
-+}
-+
- static inline bool thread_group_leader(struct task_struct *p)
++static struct task_struct *css_task_iter_advance(struct css_task_iter *it)
  {
- 	return p->exit_signal >= 0;
-diff --git a/kernel/fork.c b/kernel/fork.c
-index 8b108ed37152..674eaa56caf6 100644
---- a/kernel/fork.c
-+++ b/kernel/fork.c
-@@ -773,7 +773,7 @@ static inline void free_signal_struct(struct signal_struct *sig)
- 	kmem_cache_free(signal_cachep, sig);
+ 	struct task_struct *task;
+ 
+ 	lockdep_assert_held(&css_set_lock);
+ repeat:
+-	if (it->task_pos) {
+-		/*
+-		 * Advance iterator to find next entry. We go through cset
+-		 * tasks, mg_tasks and dying_tasks, when consumed we move onto
+-		 * the next cset.
+-		 */
+-		if (it->flags & CSS_TASK_ITER_SKIPPED)
+-			it->flags &= ~CSS_TASK_ITER_SKIPPED;
+-		else
+-			it->task_pos = it->task_pos->next;
++	if (!it->task_pos)
++		return NULL;
+ 
+-		if (it->task_pos == &it->cur_cset->tasks) {
+-			it->cur_tasks_head = &it->cur_cset->mg_tasks;
+-			it->task_pos = it->cur_tasks_head->next;
+-		}
+-		if (it->task_pos == &it->cur_cset->mg_tasks) {
+-			it->cur_tasks_head = &it->cur_cset->dying_tasks;
+-			it->task_pos = it->cur_tasks_head->next;
+-		}
+-		if (it->task_pos == &it->cur_cset->dying_tasks)
+-			css_task_iter_advance_css_set(it);
+-	} else {
+-		/* called from start, proceed to the first cset */
++	/*
++	 * We go through cset tasks, mg_tasks and dying_tasks, when consumed we
++	 * move onto the next cset.
++	 */
++	if (it->task_pos == &it->cur_cset->tasks) {
++		it->cur_tasks_head = &it->cur_cset->mg_tasks;
++		it->task_pos = it->cur_tasks_head->next;
++	}
++	if (it->task_pos == &it->cur_cset->mg_tasks) {
++		it->cur_tasks_head = &it->cur_cset->dying_tasks;
++		it->task_pos = it->cur_tasks_head->next;
++	}
++	if (it->task_pos == &it->cur_cset->dying_tasks) {
+ 		css_task_iter_advance_css_set(it);
++		goto repeat;
+ 	}
+ 
+-	if (!it->task_pos)
+-		return;
+-
+ 	task = list_entry(it->task_pos, struct task_struct, cg_list);
++	it->task_pos = it->task_pos->next;
++
+ 	/*
+ 	 * Hide tasks that are exiting but not yet removed by default. Keep
+ 	 * zombie leaders with live threads visible. Usages that need to walk
+@@ -5522,6 +5515,8 @@ static void css_task_iter_advance(struct css_task_iter *it)
+ 		if (it->cur_tasks_head == &it->cur_cset->dying_tasks)
+ 			goto repeat;
+ 	}
++
++	return task;
  }
  
--static inline void put_signal_struct(struct signal_struct *sig)
-+void put_signal_struct(struct signal_struct *sig)
+ /**
+@@ -5554,7 +5549,7 @@ void css_task_iter_start(struct cgroup_subsys_state *css, unsigned int flags,
+ 
+ 	it->cset_head = it->cset_pos;
+ 
+-	css_task_iter_advance(it);
++	css_task_iter_advance_css_set(it);
+ 
+ 	spin_unlock_irqrestore(&css_set_lock, irqflags);
+ }
+@@ -5569,6 +5564,7 @@ void css_task_iter_start(struct cgroup_subsys_state *css, unsigned int flags,
+  */
+ struct task_struct *css_task_iter_next(struct css_task_iter *it)
  {
- 	if (refcount_dec_and_test(&sig->sigcnt))
- 		free_signal_struct(sig);
++	struct task_struct *task;
+ 	unsigned long irqflags;
+ 
+ 	if (it->cur_task) {
+@@ -5578,18 +5574,13 @@ struct task_struct *css_task_iter_next(struct css_task_iter *it)
+ 
+ 	spin_lock_irqsave(&css_set_lock, irqflags);
+ 
+-	/* @it may be half-advanced by skips, finish advancing */
+-	if (it->flags & CSS_TASK_ITER_SKIPPED)
+-		css_task_iter_advance(it);
+-
+-	while (it->task_pos && !it->cur_task) {
+-		it->cur_task = list_entry(it->task_pos, struct task_struct,
+-					  cg_list);
++	while ((task = css_task_iter_advance(it))) {
+ 		/* a task on dying_tasks with zero refcount is only valid for
+ 		 * RCU readers, not even interesting for
+ 		 * CSS_TASK_ITER_WITH_DEAD, find another one */
+-		it->cur_task = tryget_task_struct(it->cur_task);
+-		css_task_iter_advance(it);
++		it->cur_task = tryget_task_struct(task);
++		if (it->cur_task)
++			break;
+ 	}
+ 
+ 	spin_unlock_irqrestore(&css_set_lock, irqflags);
 -- 
 2.56.1
 
