@@ -1,107 +1,101 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 27D1E606A327
-	for <linux-mm@archiver.kernel.org>; Sat, 12 Dec 2026 06:57:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1E219606A325
+	for <linux-mm@archiver.kernel.org>; Sat, 12 Dec 2026 07:06:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=o+4OXLjk
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OGhuP0LD
 Received: by kanga.kvack.org (Postfix)
-	id 29B156B05B2; Sat, 12 Dec 2026 01:57:58 -0500 (EST)
+	id 1EA1C6B05B4; Sat, 12 Dec 2026 02:06:11 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 24AD26B05B3; Sat, 12 Dec 2026 01:57:58 -0500 (EST)
+	id 1C14C6B05B5; Sat, 12 Dec 2026 02:06:11 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 161D76B05B4; Sat, 12 Dec 2026 01:57:58 -0500 (EST)
+	id 0FFC36B05B6; Sat, 12 Dec 2026 02:06:11 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id E23BE6B05B2
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 01:57:57 -0500 (EST)
-Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 6451EA0C7C
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 06:57:57 +0000 (UTC)
-X-FDA: 85534426194.13.D2F8DA3
-Received: from mta0.migadu.com (out-233.mta0.migadu.com [91.218.175.233])
-	by imf19.hostedemail.com (Postfix) with ESMTP id 47CFD1A000B
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 06:57:55 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=o+4OXLjk;
-	spf=pass (imf19.hostedemail.com: domain of lance.yang@linux.dev designates 91.218.175.233 as permitted sender) smtp.mailfrom=lance.yang@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id E00876B05B4
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 02:06:10 -0500 (EST)
+Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 72C551C46A2
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 07:06:10 +0000 (UTC)
+X-FDA: 85534446900.19.AA3240B
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf27.hostedemail.com (Postfix) with ESMTP id 9182C40006
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 07:06:08 +0000 (UTC)
+Authentication-Results: imf27.hostedemail.com;
+	dkim=pass header.d=linuxfoundation.org header.s=korg header.b=OGhuP0LD;
+	dmarc=pass (policy=quarantine) header.from=linuxfoundation.org;
+	spf=pass (imf27.hostedemail.com: domain of gregkh@linuxfoundation.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=gregkh@linuxfoundation.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797058675;
-	b=EDVm3AW8Iv8UPEkjzc0r1T5VddKhywG/TXKswRS0qsCSt++uKxrwH4eJXLWa5Ggd5K0zOd
-	PbZr9fmUuU983aCeTPjdWjjuNQRmlUBPsPg3Bvd0MQFyziUffWjBMhaaUQipA1kAe9wJLh
-	tZloy3Qu6tfYpxeAE/QlccFzFvIDeik=
+	t=1797059168;
+	b=FhmszJPXxz/WJPssgCLSD7cc60Do8CCImYsbJzkz5iGxI/LGtup/kJvMbVYd1GvPndZoq7
+	AE4mW8xAkbDnkNnjiWZtpvdFbYwfOO9pyN+NBNZpaTvBvGJwxsnwIUXxNjZyPQMjhWWPZN
+	ydyJN5M0NFdMCsGB3BA0ViKChbgX1TU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797058675;
+	s=arc-20220608; t=1797059168;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Q49yLnJofFP1MH0YHMr9AJGY3CIbW/2gQHL+e2lcMz8=;
-	b=1cKJxEMNE39xvSsXSReSZB621yMgeQDW0w9V9IHVGVsXq8nJGpbZQGBFW1I9FO4y+wNEDp
-	wbdd8P9v1a7AU2u2bdByK1kDPHsoG5fwY4QMvJiFBWHKvYe0/+WsEJ1EllmxVFBdZwrkZG
-	MxTjbSixBVXGgEpdjavoCCJ3GTZyVQw=
+	bh=W2VZnmecB52FBXuUaCVNC7os4WlZ0sZnSafqls8g2fc=;
+	b=yh1ApzEffeDWGpyKN5SWSKqPB/BFLdxafNUKkUV2TWQ2AoT9Z9H1IjTghec6sFfI1+zJf4
+	JkWoFYPLUOASLIoSpv1qWN3MRIjWVqJj3YxA6cXufo5IhCHgGKMQCurpgoMqo3wZ/Cn0Ee
+	H4g/6PdbZvDUvUQ1RCrJxCPwTpl9N2U=
 ARC-Authentication-Results: i=1;
-	imf19.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=o+4OXLjk;
-	spf=pass (imf19.hostedemail.com: domain of lance.yang@linux.dev designates 91.218.175.233 as permitted sender) smtp.mailfrom=lance.yang@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=L592qmodmDpwI0K0YT/4XPpRcbc1x5Zb7MHVNvx3HUU=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797058673; v=1; x=1797663473;
- b=o+4OXLjkCSTDP+4M7/TnU+PNUqFejhA4lFLmfiLwBgMg2p3LlZYA8Vp6lGsOST/L/PI+M+FF
- vitjnxrZ+L0pDZeRL8yRGREJSnQomPQvSxtXTSUKV/wHoj/D5rZyhQSCR5h/rLD4bjUQZUJi6kK
- Oa/YyDwoqwiKK1vPZ/8i1/cU=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 8b73e6953f7ea8dd;
-	Sat, 12 Dec 2026 06:57:53 +0000
-X-Mizu-Trace-ID: 8b73e6953f7ea8dd
-X-Migadu-Flow: FLOW_OUT
-From: Lance Yang <lance.yang@linux.dev>
-To: hca@linux.ibm.com,
-	muchun.song@linux.dev
-Cc: akpm@linux-foundation.org,
-	osalvador@suse.de,
-	david@kernel.org,
-	gor@linux.ibm.com,
-	agordeev@linux.ibm.com,
-	borntraeger@linux.ibm.com,
-	svens@linux.ibm.com,
-	gerald.schaefer@linux.ibm.com,
-	luizcap@redhat.com,
-	liam@infradead.org,
-	vbabka@kernel.org,
-	rppt@kernel.org,
-	mhocko@suse.com,
-	arnd@arndb.de,
-	kasan-dev@googlegroups.com,
-	linux-mm@kvack.org,
-	linux-s390@vger.kernel.org,
+	imf27.hostedemail.com;
+	dkim=pass header.d=linuxfoundation.org header.s=korg header.b=OGhuP0LD;
+	dmarc=pass (policy=quarantine) header.from=linuxfoundation.org;
+	spf=pass (imf27.hostedemail.com: domain of gregkh@linuxfoundation.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=gregkh@linuxfoundation.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id B702C60D3D;
+	Sat, 12 Dec 2026 07:06:07 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF8C91F01566;
+	Sat, 12 Dec 2026 07:06:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797059167;
+	bh=W2VZnmecB52FBXuUaCVNC7os4WlZ0sZnSafqls8g2fc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=OGhuP0LDEVf/bZoHvGKrkvsKQJbWvab85WQM6Kwdtaxe/SvlLR3Y8SbBssCO4Hm3/
+	 PxbJKnIS0p1Zk0fh/ua6Z3yphRAeGvCq/Z4vv8y1ZPX3Rr2GRUuNrqOB5FuIdB9eTE
+	 4EMXvTCf/wgEpA0RDll8a3W/7pYSmVL/jHbOz1yc=
+Date: Sat, 12 Dec 2026 07:44:29 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Alice Ryhl <aliceryhl@google.com>
+Cc: Carlos Llamas <cmllamas@google.com>, Lorenzo Stoakes <ljs@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
+	Gary Guo <gary@garyguo.net>,
+	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Trevor Gross <tmgross@umich.edu>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
+	linux-mm@kvack.org, rust-for-linux@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 1/7] mm: make page-table allocation orders generally available
-Date: Sat, 12 Dec 2026 14:57:44 +0800
-Message-ID: <20261212065744.40528-1-lance.yang@linux.dev>
-X-Mailer: git-send-email 2.49.0
-In-Reply-To: <20261210115613.2684136-2-hca@linux.ibm.com>
-References: <20261210115613.2684136-2-hca@linux.ibm.com>
+Subject: Re: [PATCH 0/2] rust_binder: charge allocated pages to memcg
+Message-ID: <2026121206-helmet-uncrushed-fb78@gregkh>
+References: <20261016-binder-memcg-v1-0-d659b8ae088b@google.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Stat-Signature: qj5nwjex33gwyhocup6rss7aiaejhpjx
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261016-binder-memcg-v1-0-d659b8ae088b@google.com>
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Rspamd-Queue-Id: 47CFD1A000B
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797058675-921762
-X-HE-Meta: U2FsdGVkX182wFVeDflvtgjnXdaOBcFBvw9YAmZXOcees0V2h680AIpPMwIGOJv9kqjAJXyUoFusIdiTExgxRDDx394BpZkSgZFgoEETvtMwz5VCu/HXRYLyd49Vyezfp8kU3l7aDv/6FMK/G6eo896SvUi3p1OYQfVLWwx1hDbl5FaMMgt/x2wNg4d82mlLrD6rEDeoJ4Q0/42Nmle2n7iLNliyH2fQtae4LsMjUpgI3vClxm4CdkiZDVl/3IATyTRNjwkvXK56QJvwgAaKe6i1d6wIN2wnIvSR2jS9fejjQ6k+9KpiBHDPTfuD2vgL8vLXNi8SrnptwPmdJ5Km51+vqUmyOxE4jtnhL7+8ndInMe7X3motAWJvgGUCyGzPotTcv/oydgPUs8AcILz7cy50pyR/nhM76U3hsPdT1ssgaRUHlLNMnAobwdB/h+YMHoQcxuh5ZXituDi3VppHk0/ZltVV1afoybqu0Sol1KzhWjvswuId4K+UiE66ohlkBrC2V/YfzlmWWGqASW4ies6uQF78AInD/xdgnaQ0okYW0Md0E6bzFZyPEp2DtvouCEGb1zSp8LcbKFuFOWsHl2bVzJuJpdvz1OI7T+DLcMtfTld1L1DkSwzVqf9LlzReDGIHH4fOI4EmVDHE8Tfe6Uf6kqxnT867pFufFAxd5D0NauNiw6WLHfh/97FtvCV2+AQiscqE/aYRR6OiK5yUHCGc5ZZulBu2WTQzkzWFclVe3/e+HknkxGvE39f2zaE2IxRAG5gAlR874Y4vVNnJUx81W9GZ42c4OcJGWqm6a5EjR3t6/wnhUpPnZ6hInsH+W75MyTaEmYwHmEePo/lMbfTsxvuyhgB06JNdNKojCo6jLnmf7kPgSFAtrV0MXdvb6huaT4wV/9CtIA0goL62VNk4UPIYnNAPldz69DkFVvMoZMGaNdHJfb/aJo8zWJFE446dFIvJkycKi581Q99
- IPMY2hqC
- 6RuEqVeXqLCNK2pT3qsnKzHqACpRw+2l7VFkTNCo+bJYnePm+ERy5tu1MFYbfWsYE8ncIr+qCiY8WDzrEPqMumbKe5LsxWCz41Vow+5gFXpHg5+22zDju/0JTi4pQau9lD8l19M9esRzfptv8R/ZS65lMDL1ykFI0RwYJlOUj1OWOTPpMzPjfiYmQX+XA65Ceet3mJROwRxbTq7XqUm8XlAN9xG3UCRgyun63fQf9NqN31MlV6fq9mcIf6U4aNRqyoPk2Tn/SXpwJ6gznCme3NUSt8j3Sbq7K8I1G8XcXStS2nnZ1+Oc8WJjO8sXmSPrSaEqJTx/OeQo27ejASgLM+3mwAP0L/HgihgHRnTKa2gVA48iLDQeY7QMEpa42h929B84eMNcXg2kmbRvixljOPC+XMJXAysZmVMMFv0fi8d1HKga5bdIEdLMa3rIG/0aT+R1gE29nFCEpizDPkpyPjD6Zv7LO+qHIRR1YjIM0Rm4Q/ffRvkaHVv2yLg==
+X-Stat-Signature: adgr36hmdodgjtsysypn63wjod9xdqe1
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 9182C40006
+X-HE-Tag: 1797059168-277684
+X-HE-Meta: U2FsdGVkX19e5t9gcOrkkpcbIcHElL6TqAwwOinCgQFxA7FLEYk8i0bomXf5Jg+sRfAITr5vCY8NWhGH+XiMxS6xPAc4di6oiW6VhG+UlOa6Q/dA7Erj7cUF+YuSGPgiYzlpYdHG/et9tVUSJXabdJMNNWTq75yEv6Yx48uhjio98WaXkEJV0k37jyGyAXiaOTn3UoMtqs7im4S+VL7H7ELB192iJ3aI7n60TlS7DyqzR5wi3Ay8uIXIdexY+kRJgaus7uP0BPxaeQ72Z/vuQkxtAc/x9slATg1asPp6fPoZ57DFkDvwnM9onb14UY8CeRb/y3bUe89u7Zfn/Pv8lPe2jzwa42Q0XhqLkXQi9NXS+NIoze81DRLRKn/1tMXwjp2AyFjQjtl1T9kjaiaZkFjmyLBXwMnMfrUAN946ctZQB4Zt96/npo74B4UJRO4rx68PsQF9ygCis785Im5F0hQNfas5/XmAawfvlD1bjoOjwts94SariDtWCSHqy7AM6TjF7g21xiEjOUA/+jOLpBhNf2hZkVgH2EdsfvLHUR4uKwCxOPLoYOjYQfRCN3UXX7b0WQNo+Mwg4mCb6ckKrHxnOWRXbiWfLL95LF+vRkAYzGvEOgomwQjH98bfMpgzG+CHf5aMIBglND6ofnIeWIWd6/u+0ghsYC89L8olnO3ru9yDQENZn+Z3pYhR3OynRi/xps/W0v8zFKp2PgtpsUoHUVgUZYnb9vW7PAnwFBdLcx+nK7u3TLotRWv7inPhwB93up75WzSEL1BzwOJ+IJPtozc5TCpnnFJhzPjDyO674xdWQr5yKPwitovHonhRt6aonUo/LAUS6vLCYVwuUmGjXpBIU4tnq9Nqo810s1pVINRRbxqbsuFA8RccTgTZneEWcjNhLsdSHa2f7foOA4WSLw4sB0sYAeABXr536zg10edY+ZVAirZlvoT0E+YGlkYiu2cQ/Ce8hBe1MwS
+ ZuWFvvCi
+ 3EXoImk9WEhT3wVtliQlI9GSUuPZGq/s4+yNkpDeBSJTOV/QYbwTxmX3hsu6EVXJxi8BOo0RRiI0mO/BAmIQTR2c54GN7BdqNF7WfqGL3gwdZYNS6pKnfyPfWxvctoqFADCKu3recEHCxmyJwQ93QJ1MnpEu/ECDyNJzg9ejL0/6/bqCHQd7IWBeN7IGUutJY6fba1ahmokK6dnShN7mG+vsav8vyvlQZ9qjyRt4Z9qATe1adjT3QVBbMJ46Wr71kO9CrvfRncDeuneRQG2kg8/lTVtCpF30/2vhW5Iu04S8tYcubtMIdx1VlkwRFvYUvmqD5coIcb2v34BROkXyqWLjG/k5fRT/pf9eR5FgtJ7kICsrs2Qdv7+rmzJlDC1sJxkFJkc9i/RdOb3uFjwT4YIq6FvmETQEsJmxDkpLN5Z6TIxapI4LH8+NX4FJiqo5TnglM9T6UPNT63lN0o8lwdGdFwiPadvBr2+O3+fUNERGqwS2GXQZb3lRAvPlLEyWMHVQ0HaE7Gp6XtvA1T6WpVJ2yul14Z0Q4fScq2R1ftZ/SjqLaD+pAS4tvcPagZ9avfI4Usi6KL/nEvrpf3K4pNlHTUHoanvZ6LRdGqCyER97QCYhF3kprvSlung==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -110,35 +104,23 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Fri, Oct 16, 2026 at 01:30:15PM +0000, Alice Ryhl wrote:
+> Pages allocated by the Rust Binder driver and mapped into a process's
+> VMA are currently not accounted to any memory cgroup. Add
+> `Page::alloc_page_memcg()` (using `put_page()` on drop so folios are
+> uncharged when freed), and use it to charge newly allocated binder pages
+> to the target process's `mm_struct`.
+> 
+> Signed-off-by: Alice Ryhl <aliceryhl@google.com>
+> ---
+> Alice Ryhl (2):
+>       rust: page: add Page::alloc_page_memcg()
+>       rust_binder: charge allocated pages to memcg
 
-On Thu, Dec 10, 2026 at 12:56:07PM +0100, Heiko Carstens wrote:
->From: Muchun Song <songmuchun@bytedance.com>
->
->PMD_TABLE_ORDER and PUD_TABLE_ORDER describe the allocation that
->backs a page-table level, but their defaults live in
->asm-generic/pgalloc.h. Generic page-table users outside that header
->therefore cannot rely on them.
->
->Move the defaults to linux/pgtable.h, add the corresponding P4D order
->and initialization hook, and make the generic P4D allocator honor both.
->Architectures that need multi-page tables can now override the orders
->and initialize the complete allocation, while the default remains
->order zero.
->
->Signed-off-by: Muchun Song <songmuchun@bytedance.com>
->Tested-by: Heiko Carstens <hca@linux.ibm.com>
->Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
->---
+What's the status of this, can I take it through the char-misc tree, or
+does it go through some other way?
 
-We now have:
+thanks,
 
-    Level   Allocation order   Initialization
-    PTE     0                  kernel_pte_init()
-    PMD     PMD_TABLE_ORDER    pmd_init()
-    PUD     PUD_TABLE_ORDER    pud_init()
-    P4D     P4D_TABLE_ORDER    p4d_init()
-
-I like the symmetry, nice work!
-
-Reviewed-by: Lance Yang <lance.yang@linux.dev>
+greg k-h
 
