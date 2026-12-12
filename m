@@ -1,101 +1,98 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1A912606A31A
-	for <linux-mm@archiver.kernel.org>; Sat, 12 Dec 2026 20:24:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1E9BC606A31A
+	for <linux-mm@archiver.kernel.org>; Sat, 12 Dec 2026 21:54:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HR1gvhI6
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a7Ui5Fqp
 Received: by kanga.kvack.org (Postfix)
-	id DD8F76B05B1; Sat, 12 Dec 2026 15:24:29 -0500 (EST)
+	id 160316B00EF; Sat, 12 Dec 2026 16:54:10 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D8AD26B05B2; Sat, 12 Dec 2026 15:24:29 -0500 (EST)
+	id 1113A6B05B1; Sat, 12 Dec 2026 16:54:10 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C9EBC6B05B3; Sat, 12 Dec 2026 15:24:29 -0500 (EST)
+	id F3FB36B05B2; Sat, 12 Dec 2026 16:54:09 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id A02366B05B1
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 15:24:29 -0500 (EST)
-Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 2419F120CC2
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 20:24:29 +0000 (UTC)
-X-FDA: 85536458658.24.6DEB120
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 822736B00EF
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 16:54:09 -0500 (EST)
+Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 07CF8160D15
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 21:54:09 +0000 (UTC)
+X-FDA: 85536684618.18.94BEEBA
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf17.hostedemail.com (Postfix) with ESMTP id 742514000A
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 20:24:27 +0000 (UTC)
-Authentication-Results: imf17.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=HR1gvhI6;
-	spf=pass (imf17.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org;
+	by imf18.hostedemail.com (Postfix) with ESMTP id 42ECA1C0004
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 21:54:07 +0000 (UTC)
+Authentication-Results: imf18.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=a7Ui5Fqp;
+	spf=pass (imf18.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797107067;
-	b=LMkzPYPU74Liq6m2ZcGFhRwrMcqavdwABBdMByiWwuB2p7O1ZqQF8tSPqpmGKxPxFuR1ec
-	mi/enz9uN9B7E6l9MJXpRvpKuyhVPSqemZ94yYdtN5X5v434Tx1lRm2c8CJX1SB8ofPj4J
-	8yQ+GoONPUrJvXjPReQaR/ukuoaTrdY=
+	t=1797112447;
+	b=POa4iCxntSPuig6AzGQ4s1TpWGanpf9Aa4r4Eu8wOTpqdsorEB5ZSIiUmlm48e8WdUR6p9
+	NFaotKCLtg6zBV55mKhjJAvZ3MZCDUKetxuyb/+UJwwTXf9+a0BihRBWdo3ZzKR4wOfxUj
+	cfc/SK8UfdjiqhwfV2n9UQ/2Che+Q/Y=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797107067;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797112447;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=wzpPLUuUe3Lf8B9b777e+hNBMRoYpGB2zqv05ALgSx0=;
-	b=iPsemMhz1FK/dsUkf9BzbRWqaNhSdnRwc4iCpk1t/deQKoEqe/62+luvuewnspl1wLyx/U
-	9SeDy+4ILST3xLMD/tdTRWAGP6WRZQ8ctVGfM6jwq8EX0tAW9A540M8Nye9VJC8Aq77m8y
-	guQISfnrtDa8XVOl5uTis5s7KSvadNM=
+	bh=fdpdfd4mbIdNvBjh0fPFVGuVJ+dWWtGezcqi892Frd8=;
+	b=4JTvVzSo2WpcKxHQPQaf3R55gh+hA4azE51Qe1lJ7Mw3RE3mMGhS8iiYnO/rVioP0RXsnY
+	RDs3Y8KNRPx/0voGrQ5k0H+bQD2osiJmanKshpjfVy/IAG0Ggma2C3dCQZft+uU5QLIFtc
+	stHDleyY/pyKL3HeAT9+ElAkwG3DyTc=
 ARC-Authentication-Results: i=1;
-	imf17.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=HR1gvhI6;
-	spf=pass (imf17.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org;
+	imf18.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=a7Ui5Fqp;
+	spf=pass (imf18.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id DABA940F1C;
-	Sat, 12 Dec 2026 20:24:25 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50DB81F00936;
-	Sat, 12 Dec 2026 20:24:25 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 3389740111;
+	Sat, 12 Dec 2026 21:54:06 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BFF21F00936;
+	Sat, 12 Dec 2026 21:54:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797107065;
-	bh=wzpPLUuUe3Lf8B9b777e+hNBMRoYpGB2zqv05ALgSx0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HR1gvhI6IuBvFm6IZjxvNpqMu6h1VyzcF7T/Jvg0qFT8/5ZcuF/lQtprFPhT2m2By
-	 j3PZsii4yU75npM03+9teYEYUq61pxWszO2zbsE8EnWJjFcjR2xIHC9Y9q5j126Exz
-	 oRaniuQC8fNBjsIZOg4oM4j8OdNqfAJAkhzSTutdf8JGUk24uyXhPhJrPbLNa8dsUX
-	 MbywTPQ2k2BP9sj8h0Kr/jTCt9PN5dqL5mSRhdhw7FU/pxuofGMoc6t626ZbkiyY8z
-	 Huc5uhkvUODUm5nGEjpmTmy9t7cve5NZo1KN6d5vXWvhYx3AlraACF7fTVS8SWQboC
-	 Z8lRO5c1t3Xng==
-From: SJ Park <sj@kernel.org>
-To: SJ Park <sj@kernel.org>
-Cc: Sasha Levin <sashal@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Liam R. Howlett" <Liam.Howlett@oracle.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	David Hildenbrand <david@kernel.org>,
-	Lorenzo Stoakes <lorenzo.stoakes@oracle.com>,
-	Michal Hocko <mhocko@suse.com>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Vlastimil Babka <vbabka@suse.cz>,
-	linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH 6.18.y] mm/internal: implement mmdrop_async() for !CONFIG_MMU
-Date: Sat, 12 Dec 2026 12:24:18 -0800
-Message-ID: <20261212202418.664587-1-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261212202140.664425-1-sj@kernel.org>
-References: 
+	s=k20260515; t=1797112446;
+	bh=fdpdfd4mbIdNvBjh0fPFVGuVJ+dWWtGezcqi892Frd8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=a7Ui5FqpoXk5OnPWEnsOtjrhMVCyOoMDLdWPCplVxPW9zrFLIMqK9ykWnjvkLYfyT
+	 ke+YTtYAuc1pld//AJsPudDI0ylTQfg2RTd+YLUmLz7ybBvWDjSfrJGWProCfJ8o+0
+	 vDYV3y6laqq6DUP1apYqKi+gOvQ0TJ/EX7KF/yP+OaQWvSqaFZDJGGBlOyoHDlsLDF
+	 TeDlLg+JGMR/WGyyJpxEfDJO6p+pqZ6iccB6MsHGvU7T5/HxKjxjWBRDWtZTioGVxg
+	 Sy/G5QavVenohfLidmcBJJqFr9OhQpVkvesiKZxbvMpGS4jR3xeDoD87TJ899m6Y+N
+	 ECJzuBNnAXyhQ==
+Message-ID: <sashiko-outbox-266058@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [patch v3] mm: page_alloc_bench: add synthetic benchmark for
+ the page allocator
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "David Rientjes" <rientjes@google.com>, "Andrew Morton" <akpm@linux-foundation.org>,
+ =?utf-8?b?RGF2aWQgSGlsZGVuYnJhbmQgKEFybSk=?= <david@kernel.org>, "Vlastimil
+ Babka" <vbabka@kernel.org>
+Cc: "Christoph Lameter" <cl@gentwo.org>, "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>, "Sarthak
+ Sharma" <sarthak.sharma@arm.com>, "Johannes Weiner" <hannes@cmpxchg.org>, "Suren
+ Baghdasaryan" <surenb@google.com>, "Brendan Jackman" <brendan.jackman@linux.dev>, "Zi
+ Yan" <ziy@nvidia.com>, "Harry Yoo" <harry@kernel.org>, "Hao Li" <hao.li@linux.dev>, "Roman
+ Gushchin" <roman.gushchin@linux.dev>, linux-mm@kvack.org
+In-Reply-To: <f0b77945-c1d9-cdce-3c7b-0940a7432111@google.com>
+References: <f0b77945-c1d9-cdce-3c7b-0940a7432111@google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Stat-Signature: wig4ubfezrwjtqqa9i7q1njtka9bm1db
+Date: Sat, 12 Dec 2026 21:54:05 +0000
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 42ECA1C0004
 X-Rspam-User:
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: gfok1omfywa8k3ifsqgy96qfyth7m7tw
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 742514000A
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1797107067-98905
-X-HE-Meta: U2FsdGVkX1+a/3Z0nH2VtQg17RaioYSQSy6UKYPSq1ehhW3aMrBHHFSXxoawlnBfcC+sNqyhC+t7po1oDuQXAYlMdumC7JJYh+2lQzlSNHyaNpwTH3z/sRffc+TN886klsmbvL+Fk8jtAinVM9bJkUh/cTmzUU5lRF0bQ73cBZ+vNOsJsUq2/kK0U6wLbesTHOEF78bf91l4KPLCFh12TEGKjuTkKhNfTqdj5/8vl6jre1QMDbIbPoS8LX3PNjOxnmP+u8qqDM0POkO5WsUFfqSLQT4n8ry9qb5ppPE2vKwLLz4piDLMALPlC+wWcO4vg9RHEycrXjSo+CgzshufPm/jMbMHMEYlN9ItrWkYzDNsKmssZVYmTeC44wlPbzXw28AQ3AvjBKw3ARtn8DIEI+bqROWjnAj/F55JqOuvPukOnObxAr2dO92Q8tWfIw0//Eu7j03+yso3x1CqulRMqIYWv93iz3uFAfPmCrE3MDsK1/9qw4P/wYabd6R5CY1SIHtgOgsaH4YSB9XEpk2P53qC3UYFUsy0H15Xdz1eunV+snjtxMJPrZpcx+F+JnroTOTkixKPNxy04ybHfTwyCULXeYhuRPjNL83Of7MDzksDY9qjItRtvQK2LYYCmagBCi+8xqVjN9OJxh2w8Vb+k3t3lLYJoRHyBluKdh9YJ20pBIFfHEagtYpblje5hWvoeG1c1hvpYBnmEODe773CD2qTLq8y2T9G1fWpJyt1Ye5X0B/Hgog47JLRC6er7KvQO9JzGeA9NzPRZnPF1mpzAhNW9cfOfq2kV0/Zatch4mG1/HKnqsj574z7p9H9Et3d/wuVzHsDEIar9HZ/Ygjf4wnCh+HurdVLq9vFys4u118QuX5Xy0MuFi8el8+xPsHpHzkDJqvhOJBB16uLuWRmdgfoA/In8jMxB7xCcymrdlhTfcjjzaBSiqqoawr9kbyhXwkdKuwx1LLQ38XSib1
- cw/QIjoe
- yRxowMeZ86cTszVzaaBK9Ein0llG5OZ46i9l4JYVX0vTYRePULJFmQVfHVdt48BU2f2If3hoLQRxznZeEgyuzEOVktar5tnteBbCKYuhUN0UmpNZp+pDevl7DkX0S3pyzxXm5g6CKJyPbQl7QaFaM+1R+X0IwHSiqpDyQ0gEPfjGAKCocnh2E8QYo8KDsy5w8D5Ln8FCD27CzW57XFG7xuWCMOiesWL7OBjkKQYe9fHxsu989KmtMxvCiu5skzNI9mcDzOWhnt+zZ01O0Updb2CanP2pe1I1Y7xsu66YJECtCWSaH8CLSR6PBXERokJIpvZGWgvtrpqNn4kwYb+CqYd5wBdXxrQEFLrZIB3SbiJAYtOiUUeYNoU92vkoBRUkYAd+h17XxM9FyaDSHv0E2uAmaUwQzA7156+kPPKv9MLieXqkhUuFnc6s+EonN9hO6ZNWCpuS0n/Lg2D9sU5Sojgiw4j2DrRICEbLmE+JCXZi0y3ia/z4HyS61wv1BAgAH4PIGV7AvpYZT4Jigo0oFCT/SKVzrDO1hBjxngy3WuoaPDSnsYEPAvs29/YJheyJvlgQu2AcFU+MVuM4=
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1797112447-794001
+X-HE-Meta: U2FsdGVkX19vaYdV8Tb7wBg7/OL/P7taS9XnywrRmhaFuaqE3il/Qfln9zd7ODVbNc46YqeVu+AX6VkgZYgX7bd0HUNWi84hGhB/j0DYkJSET0LSK/wufxAhGPJs7wSK4h41GAo9Ui7/hScBeQejLEc1gAqQNoPV7Q4sEQ+R3vtEbuJp7WaU/yElMDZhv8DLVnsW9VbPkGGp9dJHME66DERSrmKRde9pJt3AYWFawhGc57HbrmLz9ZPd42CF+CwXaVPRoGVP8cnJmKFu11x2Ug7M2HOVWDL/1CmdxAnuCuvCTygmJKPMSVQhqGvdzzvy26o/+ZX11tuDDBE0Izpk3lCEzDMMK2EQvtdPagBVNil1CbkWZce6Pr87yqWZalnFaJJs1NCY7F/0BKP5nOXD2AeoQwbVWm/K78bbTFH58e7ezxW7nEmsAlXj5B08Tl2AVq2km0YO19NHPLTqNFSbjXaLOju6BEf59EoQqUg8IZYeOZ+0bgfujhiDeScaLG/RRtQiL/dG3Hyc3XPDdt6raxCWO5U5yAwUPzr9YE0r2IpRqHBEyAqJelBrMvSRBX4z7I34azbZo2R6PQXffjr4iNpOcN4z5Weabs5iiZik6gY+zZtLs5hZzYe+0L44snJHf3O9tbDXh9oGBcB8fU+uyddBtP+5LcVKo51p+wVydUiImz1Be8w+lD9Gnfl0spaS6q7SE46UaZs0G8s8ejJStXCi7fkQzNjDonl1bDD08ms8MAVgHz51cR8aWki1JQAQ/bU5M1SFhJU/skeBf9UCilLMVsdqCt/KIw/6QEZPPhFac5garPGex5LPy9/BHTHU86T4AeJwdpXCyW8vqvoAkrEaYNs3z0bJjt0sIV//CnGj2xAhZhk1zfWL1fblnIFGoiC2n+N5bwoKUVgYdgDDqnYQacHeQwOACPyHGuMbZbcF231hco/VRigFDVzymg4PUotUcwmku1UlkV3hjWm
+ 9wwP3CF2
+ N2/1Cb78yq67Qg/R6lurpZaIJcDg4uQClUzEeEQubh60tpdmc+zKhvIPQuPx9/BcKp8PABRr905KfahTHLUbVXNkG+8WpUJizm11aGUOjL7NR/lDX1dRmWSqa0NsWpEhNNaxP53BzUS1HkfZ1McSs7LOGDCowpMiHpB9AvPpfELKE5Z20pw2nCQoK0TkD83yZmpjh8V3F2S/y4oCGlOaif6/4W6znWQ3oGybFZ9ajkdGSnHO8Q5vpernvkOZUCPWyflNrjoZxzuMWx6H2Mtct3EEZLD+KVqftpKmNqPZcrxnd9RKQ/ypbXprLSbzxEX+hvNlYsKZVsszdVz991zKrt9RT9+sQNaFHjwOphn/wED8ELx5kv/numuj7MZ1hIK6bMqIpc6FZSlzp2O+jAG1DDtqjKEmuPV4hyzk/kYDDQyJP5ZNIX9bPrrvpu+cqglXcIJ8dG3P41pGLaKDnDnlduxruhk10KV0/HvhcGt4/ntoDvv3Mf2Yep1XLVRnVTNH2a+CgVnXbrleDszm5WyLhhD5Xes1WfmAnKtMyyOM/qMWKLdDAIYYeT0AJwemWMUvVyupmbtbW+mJmSPDthYCjMQKQqv26eSLSFqUOsSGEWr2eGti8gKF7P/QJqTGAVCRFls1yUPKld7c8LvVVEa5i3WuFWZlUGo6Yh9ZuE/JS4MCTI0Dpw4/tAVabE6yENctaYLNb11HqkYZqIeHzF6v9NYh0xKDap3K6VaxOeR6WACbCpuL+poSVfkBr9erejNj9XxOJYqb3NVtgrQfKJSc5OTPnBtAx7C8G5w7Itc4gySazEUyvwL6YBPlDh41YhsDH1qEVfrRvkjfirgBE15mj3PLIPzgutnbxkHmiOjNgJWJ2XMdGuVTEllJ69frBE5t+jzlXPJ6fROCdpcR9wAKDPQx1SuFTYn60FbRN
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -104,102 +101,164 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, 12 Dec 2026 12:21:47 -0800 SJ Park <sj@kernel.org> wrote:
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] mm: page_alloc_bench forced on under KUNIT_ALL_TESTS without
+  KUNIT_CASE_SLOW
+- [Low] mm: TOCTOU race on num_online_cpus() in
+  page_alloc_test_remote_free()
+- [Low] mm: cacheline false sharing in page_alloc_thread and
+  page_alloc_ctx
+- [Low] mm: contiguous kcalloc() for ctx.threads in
+  page_alloc_run_concurrent()
+--
 
-> On Sat, 12 Dec 2026 15:02:06 -0500 Sasha Levin <sashal@kernel.org> wrote:
-> 
-> > > +#ifdef CONFIG_MMU
-> > >  /* mmap_lock.c */
-> > >  void mmdrop_async(struct mm_struct *mm);
-> > > +#else	/* CONFIG_MMU */
-> > > +static inline void mmdrop_async(struct mm_struct *mm)
-> > > +{
-> > > +}
-> > > +#endif	/* CONFIG_MMU */
-> > 
-> > The empty stub leaks an mm_struct on !MMU. mark_oom_victim() takes a reference
-> > with mmgrab(tsk->signal->oom_mm), and free_signal_struct() -> mmdrop_async() is
-> > the only place that drops it. Before this backport kernel/fork.c had its own
-> > mmdrop_async() that really dropped it on every config, so with the stub every
-> > OOM victim's mm_struct stays allocated on !MMU.
-> 
-> You're right.  I provided the diff as only a proof of the root cause.  But I
-> forgot my own intention and unnecessarily rushed posting it as a patch without
-> properly taking care and wait other's opinions.  Sorry about that, and thank
-> you for catching this.
-> 
-> > 
-> > How about moving the mmdrop_async_fn()/mmdrop_async() definitions in
-> > mm/mmap_lock.c out of the #ifdef CONFIG_MMU block instead? The file is obj-y
-> > and already includes internal.h, and mainline has had no such block there since
-> > 47e725702b0b ("mm: make per-VMA locks available universally").  I haven't
-> > compiled that here.
-> > 
-> > 7.3 has the same layout and the same link failure (7.3.9-rc1) with its queued
-> > copy of 44926897b6c2 ("mm/vma: drop mm asynchronously in vma_start_read()"), so
-> > it needs the same fix; nothing has been posted for it yet.
-> 
-> I agree this is the right fix.  I was trying to find a clean dependency patch
-> that would do that, but failed in time.  I quickly confirmed below attaching
-> patch fixes the build at least.
-> 
-> I will wait for others opinions and post the patch as a fix that would make
-> sense be squashed into the original patch, tomorrow, if nobody stops me.
-> 
-> === >8 ===
-> From 255241d66236189e8e32e49301ef005ed0375e25 Mon Sep 17 00:00:00 2001
-> From: SJ Park <sj@kernel.org>
-> Date: Sat, 12 Dec 2026 12:17:51 -0800
-> Subject: [PATCH] mm/internal: define mmdrop_async() out of CONFIG_MMU guard
-> 
-> Commit 05ba2b7861c2 ("mm/vma: drop mm asynchronously in
-> vma_start_read()") fails build for !CONFIG_MMU, like below:
-> 
->     kernel/fork.o: In function `__put_task_struct':
->     fork.c:(.text+0x7e2): undefined reference to `mmdrop_async'
-> 
-> Fix by adding a definition of mmdrop_async() for !CONFIG_MMU.
+commit 76c2865e95e443870580897bc5591d3dad8a8fea
+Author: Christoph Lameter <cl@gentwo.org>
 
-I copy-pasted this without proper wordsmithing.  Maybe a better wording is,
+mm: page_alloc_bench: add synthetic benchmark for the page allocator
 
-    Fix by putting the definition out of the CONFIG_MMU ifdef scope.
+This commit adds a KUnit-based synthetic benchmark for measuring page
+allocator allocation and free latencies across page orders, both
+single-threaded and concurrently across online CPUs.
 
+> diff --git a/mm/Kconfig b/mm/Kconfig
+> index 18925ccb4adc4..c3ccc490baaba 100644
+> --- a/mm/Kconfig
+> +++ b/mm/Kconfig
+> @@ -1494,6 +1494,18 @@ config VMSTAT_KUNIT_TEST
+> =20
+>  	  If unsure, say N.
+> =20
+> +config PAGE_ALLOC_BENCH
+> +	tristate "KUnit test for the page allocator" if !KUNIT_ALL_TESTS
+> +	depends on KUNIT
+> +	default KUNIT_ALL_TESTS
 
-Thanks,
-SJ
+[Severity: Medium]
+Should PAGE_ALLOC_BENCH be opt-in rather than forced on under
+KUNIT_ALL_TESTS?
 
-> 
-> Signed-off-by: SJ Park <sj@kernel.org>
-> ---
->  mm/mmap_lock.c | 2 ++
->  1 file changed, 2 insertions(+)
-> 
-> diff --git a/mm/mmap_lock.c b/mm/mmap_lock.c
-> index 2b2ea9507a63e..347380a2f835e 100644
-> --- a/mm/mmap_lock.c
-> +++ b/mm/mmap_lock.c
-> @@ -454,6 +454,7 @@ void __mm_reset_vma_seqcounts(struct mm_struct *mm)
->  EXPORT_SYMBOL(__mm_reset_vma_seqcounts);
->  #endif /* CONFIG_PER_VMA_LOCK */
-> 
-> +#endif /* CONFIG_MMU */
->  static void mmdrop_async_fn(struct work_struct *work)
->  {
->         struct mm_struct *mm;
-> @@ -469,6 +470,7 @@ void mmdrop_async(struct mm_struct *mm)
->                 schedule_work(&mm->async_put_work);
->         }
->  }
-> +#ifdef CONFIG_MMU
-> 
->  #ifdef CONFIG_LOCK_MM_AND_FIND_VMA
->  #include <linux/extable.h>
-> --
-> 2.47.3
-> 
-> 
+With "if !KUNIT_ALL_TESTS" and "default KUNIT_ALL_TESTS", automated runs
+such as kunit.py --alltests cannot disable this benchmark, and none of
+the cases in page_alloc_test_cases[] use KUNIT_CASE_SLOW() so speed
+filters cannot skip them either.
 
+Unlike correctness tests or opt-in KUnit benchmarks such as
+CRYPTO_LIB_BENCHMARK, page_alloc_test_alloc_then_free() holds up to
+1000 simultaneous pages per order up to MAX_PAGE_ORDER (4 GB at order 10
+on 4 KB pages), exhausting memory on default 1 GB kunit.py VMs.
 
-Thanks,
-SJ
+Because __alloc_pages_slowpath() only strips __GFP_DIRECT_RECLAIM under
+__GFP_NORETRY above PAGE_ALLOC_COSTLY_ORDER, orders 0..3 still trigger
+direct reclaim and compaction across all CPUs.  Making PAGE_ALLOC_BENCH
+opt-in or using KUNIT_CASE_SLOW() would keep automated KUnit runs fast.
+
+> diff --git a/mm/tests/page_alloc_bench.c b/mm/tests/page_alloc_bench.c
+> new file mode 100644
+> index 0000000000000..b2f17e9db6b53
+> --- /dev/null
+> +++ b/mm/tests/page_alloc_bench.c
+> @@ -0,0 +1,481 @@
+
+[ ... ]
+
+> +struct page_alloc_thread {
+> +	struct page_alloc_ctx *ctx;
+> +	struct task_struct *task;
+> +	unsigned int cpu;
+> +	struct page **pages;
+> +	struct bench_stat alloc;
+> +	struct bench_stat free;
+> +};
+> +
+> +struct page_alloc_ctx {
+> +	struct page_alloc_thread *threads;	/* indexed by CPU */
+> +	void (*phase1)(struct page_alloc_thread *t);
+> +	void (*phase2)(struct page_alloc_thread *t);
+> +	unsigned int order;
+> +	unsigned int free_cpu;	/* CPU doing the frees for remote free */
+> +	struct completion ready;
+> +	struct completion start1;
+> +	struct completion done1;
+> +	struct completion start2;
+> +};
+
+[Severity: Low]
+Can cacheline false sharing in page_alloc_thread and page_alloc_ctx skew
+the concurrent benchmark numbers?
+
+struct page_alloc_thread is 112 bytes on 64-bit, so adjacent entries in
+ctx.threads[] share cachelines between one CPU's written bench_stat
+fields and the next CPU's ctx and pages pointers.  In page_alloc_ctx,
+order shares a 64-byte cacheline with start1.wait.lock.
+
+Because the timed loops reload t->ctx->order and t->pages across
+alloc_pages() and __free_pages(), waking or finishing threads dirty
+those cachelines during measurement.
+
+Marking page_alloc_thread with ____cacheline_aligned_in_smp, separating
+the completions in page_alloc_ctx, and caching order and pages in locals
+before bench_start() would avoid contaminating the timings.
+
+[ ... ]
+
+> +	ctx.threads =3D kcalloc(nr_cpu_ids, sizeof(*ctx.threads), GFP_KERNEL);
+> +	if (!ctx.threads)
+> +		return -ENOMEM;
+
+[Severity: Low]
+Can kcalloc() for ctx.threads fail or stall on large-CPU systems?
+
+At 112 bytes per entry, ctx.threads exceeds PAGE_ALLOC_COSTLY_ORDER on
+4 KB page kernels once nr_cpu_ids >=3D 293.  After earlier orders fragment
+memory, this can trigger compaction stalls or -ENOMEM assertion failures.
+
+Since ctx.threads has no contiguity requirement and t->pages right below
+already uses kvcalloc_node(), using kvcalloc() and kvfree() here would
+avoid the high-order contiguous allocation.
+
+[ ... ]
+
+> +	if (num_online_cpus() < 2)
+> +		kunit_skip(test, "remote free requires at least 2 online CPUs");
+> +
+> +	for (order =3D 0; order <=3D CONCURRENT_MAX_ORDER; order++) {
+> +		cpus =3D page_alloc_run_concurrent(remote_free_phase1,
+> +						 remote_free_phase2,
+> +						 order, &alloc, &free);
+> +		KUNIT_ASSERT_GT(test, cpus, 0);
+> +
+> +		if (!alloc.ops) {
+> +			kunit_info(test, "order %u: unable to allocate pages\n", order);
+> +			continue;
+> +		}
+
+[Severity: Low]
+Can concurrent CPU offlining cause page_alloc_test_remote_free() to log
+a false allocation failure instead of skipping?
+
+num_online_cpus() is checked unlocked before the loop, while each call to
+page_alloc_run_concurrent() takes cpus_read_lock() independently:
+
+CPU0                                CPU1
+page_alloc_test_remote_free()
+  num_online_cpus() < 2  (false)
+                                    cpu_down()  (1 CPU remains)
+  page_alloc_run_concurrent()
+    cpus_read_lock()
+    remote_free_phase1()
+      t->cpu =3D=3D free_cpu -> return
+    return 1
+  KUNIT_ASSERT_GT(test, 1, 0)
+  !alloc.ops  <-- logs "unable to allocate pages"
+
+When only one CPU is online, remote_free_phase1() skips allocation on
+ctx->free_cpu, leaving alloc.ops =3D=3D 0 and reporting a passing test with
+zero remote frees.  Checking cpus < 2 after page_alloc_run_concurrent()
+and calling kunit_skip() closes this window.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/f0b77945-c1d9-cdce-=
+3c7b-0940a7432111@google.com?part=3D1
 
