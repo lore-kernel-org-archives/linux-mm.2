@@ -1,91 +1,91 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4CF52606A31D
-	for <linux-mm@archiver.kernel.org>; Sat, 12 Dec 2026 01:12:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6C2EF606A325
+	for <linux-mm@archiver.kernel.org>; Sat, 12 Dec 2026 01:12:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VvuiWNjW
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Fgcp1g0U
 Received: by kanga.kvack.org (Postfix)
-	id 2A0016B05B5; Fri, 11 Dec 2026 20:11:49 -0500 (EST)
+	id 4C22E6B05B6; Fri, 11 Dec 2026 20:11:50 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 208B56B05B6; Fri, 11 Dec 2026 20:11:49 -0500 (EST)
+	id 49A0A6B05B7; Fri, 11 Dec 2026 20:11:50 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 07C326B05B7; Fri, 11 Dec 2026 20:11:49 -0500 (EST)
+	id 33B5C6B05B8; Fri, 11 Dec 2026 20:11:50 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 713596B05B5
-	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 20:11:48 -0500 (EST)
-Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id B8F61C0BB1
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id D9C796B05B6
+	for <linux-mm@kvack.org>; Fri, 11 Dec 2026 20:11:49 -0500 (EST)
+Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 62635160BD4
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 01:11:49 +0000 (UTC)
+X-FDA: 85533553938.22.BF87CFE
+Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
+	by imf15.hostedemail.com (Postfix) with ESMTP id B528AA000B
 	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 01:11:47 +0000 (UTC)
-X-FDA: 85533553854.06.165DF27
-Received: from mail-qv1-f72.google.com (mail-qv1-f72.google.com [209.85.219.72])
-	by imf26.hostedemail.com (Postfix) with ESMTP id 0E1FE140006
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 01:11:45 +0000 (UTC)
-Authentication-Results: imf26.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=VvuiWNjW;
+Authentication-Results: imf15.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=Fgcp1g0U;
 	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf26.hostedemail.com: domain of 3UZ8cawsKCGINAMANGULATIGOOGLE.COMLINUX-MMKVACK.ORG@flex--namangulati.bounces.google.com designates 209.85.219.72 as permitted sender) smtp.mailfrom=3UZ8cawsKCGINAMANGULATIGOOGLE.COMLINUX-MMKVACK.ORG@flex--namangulati.bounces.google.com
+	spf=pass (imf15.hostedemail.com: domain of 3Up8cawsKCGMOBNBOHVMBUJHPPHMF.DPNMJOVY-NNLWBDL.PSH@flex--namangulati.bounces.google.com designates 209.85.222.198 as permitted sender) smtp.mailfrom=3Up8cawsKCGMOBNBOHVMBUJHPPHMF.DPNMJOVY-NNLWBDL.PSH@flex--namangulati.bounces.google.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797037906;
-	b=AbkgN7GIL3RhcsD/52+xUTTSMBxXRsfrQv6pnP51K8rK8qIgVcgiDlp/DQ14eYQJ2rI42F
-	6t8QSCvXHGBG2E7Prt2epTbafSNUeLXnQrmLI5q0aBQOSy7XNWQPTm0pp7nNDgroUwyJi1
-	3KVHMkUZMbnzvTIUzwYLy1hTH0hx88w=
+	t=1797037907;
+	b=C6XCEnsD1eDhJaNZ2ZobJdZNcUoTryg+LKAe+ajrk6ou7yIc7jMPLWB1dMBA9bbe1vUBgH
+	5sQfR6ScUACkMV+uGDDZktW02Ixg0ctZUdWZ3FnuD+VlLTz5vsk5jT1bWrKCdi2rmnaDEF
+	/OClLVB6Du0lx9RUUTrcH+c7ax1Qx2k=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797037906;
+	s=arc-20220608; t=1797037907;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=uRLT5b1AbpFkzB/HNIHo4XqMruSGPyMzyeTCSli6mPE=;
-	b=yMfZcdyi5uNesNx8b0L7TqapHJ5gYQJ5ffdFredBRxFrpL93957sS5jTVtXRXfcO2o2kCC
-	e7k+x5/gOPfbwtWKVCJtU1aSrtcA/nQ+l2iljnUhcL7TE05PX4XgfTltqFT+z1GzYPzMiI
-	xuvR58xU6TUETMb3ddDZMafwrnUO+Qo=
+	bh=/sDaa/+CYJxtLyGVdlrhoWqj8rNqpyOd3l9R1CZVg7k=;
+	b=7JTMKd9QiJ9At8N8pY7+W29yMP+UGFZY70NlAlEawXdyO1Xt569HmpTkPunITlHeoXtm1T
+	Y/EkeyE9858d5IdwSOYFeROtlQQ/pfpnNlipGPbruSR3CHHT+/AJTrA5XnWIq41qUXAsLd
+	ZZBvQ0PtZJAH5xh6xltNOIQGnDbtsbs=
 ARC-Authentication-Results: i=1;
-	imf26.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=VvuiWNjW;
+	imf15.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=Fgcp1g0U;
 	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf26.hostedemail.com: domain of 3UZ8cawsKCGINAMANGULATIGOOGLE.COMLINUX-MMKVACK.ORG@flex--namangulati.bounces.google.com designates 209.85.219.72 as permitted sender) smtp.mailfrom=3UZ8cawsKCGINAMANGULATIGOOGLE.COMLINUX-MMKVACK.ORG@flex--namangulati.bounces.google.com
-Received: by mail-qv1-f72.google.com with SMTP id 6a1803df08f44-923d6121736so32445406d6.3
-        for <linux-mm@kvack.org>; Fri, 11 Dec 2026 17:11:45 -0800 (PST)
+	spf=pass (imf15.hostedemail.com: domain of 3Up8cawsKCGMOBNBOHVMBUJHPPHMF.DPNMJOVY-NNLWBDL.PSH@flex--namangulati.bounces.google.com designates 209.85.222.198 as permitted sender) smtp.mailfrom=3Up8cawsKCGMOBNBOHVMBUJHPPHMF.DPNMJOVY-NNLWBDL.PSH@flex--namangulati.bounces.google.com
+Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-93909014c85so338944985a.0
+        for <linux-mm@kvack.org>; Fri, 11 Dec 2026 17:11:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797037905; x=1797642705; darn=kvack.org;
+        d=google.com; s=20260707; t=1797037907; x=1797642707; darn=kvack.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=uRLT5b1AbpFkzB/HNIHo4XqMruSGPyMzyeTCSli6mPE=;
-        b=VvuiWNjW6Ne5r/WdzfffeO/Xd4w+eGYhhKLlHd6wsFSesaqr6AJcFp2ucqT1Ek8jHG
-         PiGQUJ20oMW2WtVDzKUPyI6TKFZ0B78I0hM0H9t+4k7ZxwVXnexVhnxKpx+Hifvt5jlV
-         ZeWHLbmSPqYSsfykw69QmNrEz0jsPHLZPlzIkGSXA2EoQgLiADeuyznkXosFroPc5TBC
-         pQZgVeraLZI/0gvIeFMA1/fdetBuedcZFE64XbwfsTMmcxLfXbJKY0uA+3hat5STj8Xf
-         lekTNom9wOlsMpAh7NekmHtS6kuq1+CQG6Ig31TPvX/A8z1xcD2bgyKj054OOf/hs6Hk
-         RE/w==
+        bh=/sDaa/+CYJxtLyGVdlrhoWqj8rNqpyOd3l9R1CZVg7k=;
+        b=Fgcp1g0Ue2bsIGB/3WWAe+15dn2o8dcwaPAtnaI9zZNEe+Bxt8RNVAJ/o8iAcW4o2n
+         Ywnhsn35v5yb9au7lL5cOZMBnrN2udZbSQMLVoOf6YOPZV61EWEgzUborB7eZVyoiML9
+         L3AS6iTkKpiAQAsdzG6x8GT0fN1F1RBEkawr3X8FjZhn/QkD1ypxLl77qNjegmNASrfp
+         NszJP+4cm0+IM5+JvtX9HnjYouKoh9CC/rjdq/ggFvy+NBajYt6LzLhVgHRnpgf0qa88
+         SQ9+i4AJGHSKGbw7UqVvmaFt8WC34GctJOBrKfQcOn75Uj9ohT7x7Tk5wB43FmCaFSnI
+         Qrxw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797037905; x=1797642705;
+        d=1e100.net; s=20260707; t=1797037907; x=1797642707;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=uRLT5b1AbpFkzB/HNIHo4XqMruSGPyMzyeTCSli6mPE=;
-        b=fxj5v42gWomfOZQzRs/lIC1+QmzRT3FLSZV2yiwEInrhcpoxGkWPNACQXHcKC7TraU
-         1mBnz/USIKfcAO9sZcnss1Gzsg4jO0nh2+tqbPQR1mFPynqLfwtyQSQVptHQ+fxHM/w6
-         MGQpKQnoHx9pHM7hlhWQfOgcK5imkQM6aOyYo7SfVAXuYhJzpska4YSgzkTghAGYAfJb
-         mByGWXjtBL9/zQNlB0e8eVd6iXu37ET/9ya7Mpn8qAuNwYq/LbmCuHdTz0kdk+xcToMp
-         zy47RqZXNyv60MyytlfdQFAHsr4aCzVTL2hm/+C1VFVuDbgidYOYKNr8+cQ27qoRSu3T
-         1QaA==
-X-Gm-Message-State: AB4q+uFDsD0p0tXOCsEKXtRDtiyFudT2JrQoBAbfZUpa6vevrdtWg//l
-	5gPWulfrUTGZh8SGvOw0lhmop9bLRoDy2dtTxRZg6aFY5uNGZT1q+QtkdXGkmDq2a3rHyEpbEE5
-	M9JYC6J85kyVpNAbomH1nj5CkQw==
-X-Received: from qvbg14-n1.prod.google.com ([2002:a05:6214:83ce:10b0:91f:8f6:9128])
+        bh=/sDaa/+CYJxtLyGVdlrhoWqj8rNqpyOd3l9R1CZVg7k=;
+        b=oiNXGAN+UriI7HxsyNOdfpYBFm3NMt1Lnj3JBy6NxMWabo2sfXC4U0qexuA/8jAGBv
+         2eHxPq1mgnsGghWzJCKMIDro1oIjdODGGaYi9RQU9NLEClVwXi/SN1NmoUCIqVR64f55
+         9ghPzRfBlSey3zC4kmFUKBwRFx4QG/FNHp+b2+mts9gymv0hCH/co2e7xCXkAcoZ6KZ0
+         c5Bpn+mV+AbpokiPPP1oEM978bUEb3yQdZnh/sk1oC9srQY5DEKqhA4PYpETeDEDtuGP
+         5gjK3dqcrfZ/xvDitYunW6Gk7OkrnDyWE13r0vAfakDsajhP8bm3xbYmFLYwxPV/fZG3
+         8eqQ==
+X-Gm-Message-State: APuU4Z9xrMJhiRlWx0I7cAQUyrKGRyf4ieb/8lQKzUp8OWkgM7kr28dw
+	b+p4430GyXExTUXmC+psEedD8KXLAiuF9u7HfIHBqtKSxjkQ3/y4V3hPn+7DDFWgEX6JXVRcuLi
+	/ceTjculLz1fRMx2T8V4ohQO6mw==
+X-Received: from qknvw8.prod.google.com ([2002:a05:620a:5648:b0:93f:31eb:2292])
  (user=namangulati job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6214:20c1:b0:921:7e96:51a9 with SMTP id 6a1803df08f44-923f5ebab28mr6883866d6.52.1797037905043;
- Fri, 11 Dec 2026 17:11:45 -0800 (PST)
-Date: Sat, 12 Dec 2026 01:08:06 +0000
+ 2002:a05:620a:1a1b:b0:949:7270:b96 with SMTP id af79cd13be357-94afde4ec1bmr13954485a.36.1797037906685;
+ Fri, 11 Dec 2026 17:11:46 -0800 (PST)
+Date: Sat, 12 Dec 2026 01:08:08 +0000
 In-Reply-To: <20261212010810.3436586-1-namangulati@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261212010810.3436586-1-namangulati@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261212010810.3436586-5-namangulati@google.com>
-Subject: [RFC net-next 4/8] mm: add split_page_compound()
+Message-ID: <20261212010810.3436586-7-namangulati@google.com>
+Subject: [RFC net-next 6/8] net: netdev_dma: reclaim orphaned pages
 From: Naman Gulati <namangulati@google.com>
 To: netdev@vger.kernel.org
 Cc: linux-mm@kvack.org, Jesper Dangaard Brouer <hawk@kernel.org>, 
@@ -106,12 +106,12 @@ X-Spam-Status: No, score=-26.7 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Stat-Signature: et9jrgs6z8yb11kh675sce65x9e3e41c
-X-Rspamd-Queue-Id: 0E1FE140006
-X-HE-Tag: 1797037905-511040
-X-HE-Meta: U2FsdGVkX1/pXnRBd33uO0A7ABcAfzlE9zaNzTRVFBlawo1rUQlVz4Iucm2E2/2iTE1BHA+nPILUrfiF7maTS0Z80Kz5rRvR0sM7jyCduwDyKWXcdCUfjkDLWMBMOppt8K70ZWUEQ3hZPL3O0nlfZhoko3zTr8MMLXbJVtbMfOTnGfrsq5/93I1qTsESR2BFukh8FTAtRHQVzKiQ4yL/4anYeTsC4Rmckxyidutq8odLGkif0L7TE/jXn6+cUwX+fLl9cda3XTL52KTCyNMfg60ZQ1OwIlKRxDsT0ruvuKjfmXrQIxw+k9HSQ6arlFStVe/akz7Z2ZTvYprwfUqWZcvwYtusPn6BuwHKDeEUblSgg3ELQ4MTj00j5MldmmlREC/Et5uPYJQ90Tz/15YIS7i7k4h+P1s8jB0BmN63Gr55MqGiwHM3Ggc9zlvYGMxVtTcVD0MhHVshW+KB/wgZmzn6yAFn6w5pS9Rv//ktJPpJfPb/bEXaXbp9mdsKRaJPjuiAdfeLIJEIEz72+gUE7TT9R59TQe+dcwmHVfl+HtfTqVQHUw2tazEwRRkhJZeDWtEPW5vK3xXD/xk3k2+4gQOnK68px8ssHOSOrRSMn/NcTwVILosayUowDbQjCusRxdGTCjToeIvmsSoCNaYwg9wi5sSH11Ha6o2QG3P4PCnZJ0OuVL57LtyPqAQAi7fKVAdhcvksH0FQT/uPWDqnPTAIuhAhf+E4o/ZH99UNQedYUoHbHxmaYSeE+FRkRlrUsvC1kE6ee7wYO2o17lTx+Ms5qIQP6OWL8yIeAwESRCNJ0LsiSRGYPzaFD6g4Fj9JPuP5tKWR09KF1R/ylPpajxvCXXlStYasF+8pGTKkzY1TA8NGHNKbLQ4Jm01n9RAELIaIY+Z9wwC1/Q0Qm23EtD5ivJL1VMe1Zsjq3GkxAY7Sm9qnjn6X+PP7LXJAbmPHDm46JUPWga6RQx3o9oL
- kJEvcwmA
- eTNpd3HlFeLvpN9wwL9vDGtspQq9qnCcc7YMYdSCGq/CyE0b6jqut6vF6CUlS/HMInsqnzm7F47FxFYb67+KJ23X5Fpko6S9teiz+pRvrkpADXHDsFfyEG5iOmtFk9EBBvNrPGbcEz/mXQb3zoWHP0b5NIdAH4wiydDmfl+s/5DcxzLyIsAXLq4bUpprFFT60WZJ3xgY1MWZxXuctFMArGIfcoA0JIkiOi7WW2K09oWhOJ7UqSwuYHXteVZX5cBGw59WKHOvEhLRYZ3saINwtB5vjT6+MJaqeelF3oVD8LQiij5aC5RsEHghlc/nbWXOBStUkBmUa8tJ21mUiBZRF8Q1N8Qe4avjgcVEh9j0jyhxrDKIQD7JWgmEnDX+Y5C+WwN25vlWpnzwL6AG+U0+llfAtilC5F4UdlxavCW00mCgw7nX+bjTF4SecYH10JvQyjKjbCHa+yJz7Uj93j1dq3ChZYX7L+Q0PRS2LV0VFHi1/z6/6q++YSkwyFbdKnia1A9MUBA6vsis1zn7OBvCWvHRD29sZQa0BMLqgSYIiPQS1OzRZPVg6Lu6lDyzhRqQRNpiS4xa8hWFKtD1N7rjgwurJx5HMTLYZBhtXoII1K23HoET9SWTNOh0uK8K/LGpr3jAE80Bj4GQD/3lLebJtf/mrih/C3xLtvW1k/Vp3bJRFPJZqDZE3yD7NcEgYIri6lW86j8QWd11o0/NHOrfNtpyq+W0rMOsDTk0URi9HOhJXXSBbuyDXdd09QZzWX5jY61whIeExJ/VRZS3aoi2fS/W1oclL16//0CyskQxjAJkT5jqDtCfoxhdob8eFRG6lAD6ssItdOMf+3QEDvSoZpMv+lLUwmJ3Eb8sy
+X-Stat-Signature: k6zwukzepyfwarbgjeyxdspgxepsisu1
+X-Rspamd-Queue-Id: B528AA000B
+X-HE-Tag: 1797037907-822528
+X-HE-Meta: U2FsdGVkX1+2ACnhR9zn1832VTV6Zx9JkSPZ7hNTCT+/jU9m0xJT75ypUPOK+EKoGSohrwgplkeRBoZ2mwwjCfoS9RK/KSlltzRL0Fs1/awS308MTLvaMDJmBH4u1rcKmV2D7aao1MTjbdYZpZrX8ToGuFo7ZhA4ofh+gGs9qIyr5i1LQ3Gse/Z+Y0HehBYnTl5gGsr+HL6J5qsKJlOhsXBYwIUJ7kPvVaOLFAtMeCMAZ8nYnUIxCvKuqjJOOSmLOjBOviiZ59vhYliIeXojVKWgT4lWgJ49/RjIy9TKfKg77mzmRCZoei6Ym0t/Ig+1hgromnZGZtb2Gqoa1I5KO+R1ulsCsBWEQCBf82ZpQ7KxGjmkyEnVtrcUFX9q/bVQRbqRidGGLZQBtCBL/HR2mzPTwDMJx53d8PkEz3CKy5zZVhiTyqo2KJ1eAO2VyNSoAymNMgriO++kcGFvaL4VlP97YgT5Y/fWgV3lKtb1t95ueqkApl4kNofcP4n+c/qyo/YWsb5KTWiCOGCgfIq5JH1hDXSnhUy2SKb0q2j+ykcTt58W9ev6s0Tb5jfeVLJuw/nunGUeZWaT52ppeaymvp/JmkZ/7kNgoBTjTh5dLI81UxRvmBvgxIzzMZqdXJs/Q/wOw/1N0AsYdomfxlp5elS5sxhnMV2s++3nkUXimKV6MDaXTeSHLPabpsMOzmX6H91ulEeF2WIwBklQ9hknbTm87H9UZ0qiSEYKQawHvF5R03nxyC4/tiAbc/afxnbQoAB7+vm0uUzmUsBHjU6kfd3bw0VQgJLL+I7WuiQw8BD9q9/XcdNzRYwkmptBAZu5G+4xeQjYkMZezQ3ANpGEhdMK3O4LdK0F31Yg6i9slW0nrVdUm4A7BlVKlM+QPtuWl+ab6pNkITwrtoHBC5ydbepafiUfBHFWu4gc89V2wUiB3mwlnTZ/Dg092Y1oJ+IufR3VJg1JhPL2pIvHsDz
+ jkltylXR
+ 129VDSCXD2GnHCaKmSiJrEuj7teWXeCj9f3vJnb01M9Fg9WL2G3w+Um4IXUuarZimPLp95dqhz+Pzz+mc0xcHCdxlZwepVWiHzj+bwBG2Oryodkp2sTM4H9WxMNW/v0n7DBhAZXSyBDv9cMTAUwYWsOqw/LBHozdVMMps0Zbbsxb0AURwRLQwQWh3w0h2JfRo5W76BdQuJqlaFA1r1hMkaRT3L9gkxN/gc6GG1vU+T0PpvZpY7mOVwQQ1WLJP43pdpuBQf5Wtv5YwLgoDe5P3JVjDKafQxZLjjFH/suvzNA/T6ak8NTTFz9RCMXpQOjVjxHFrvirS5xzP3M8pDxkxGViHepb2T7jKidY+rb7oEh60aNv3c2/ipG63eqzuCl3vdsXaDhCkj6TvpDs8QDPSpNspUdRP7YeqFOE1KvbtFHfkI4Syg19QKHGg2b64nSlciTsLv3CcUC1Xi4xJz7SvlkLP0ikiXSxH8l9mXL8BfUcUg3M7MIeKsZQ11TtmH0+ZjkrRoxHRp18cZrgWIGPPbjyA8IP/I3aUrhlFiNBPm9dcGyHgxROaLLZR/ZtfcgoYhY4qEatUsC5FkfRV0ldOWys9dJqb5lhmmYIC6d1PfPcG9ev0/mZfEzzySHZDLE+BW/aiHVHJ+AQx1fv+vzqFFzPxPTBSFgE46LQEv02VBMp34V+Aq3Lr1gucLjOFVd3q3JDUpKrhFmAN0CD/e/GuM/djsvnibC2P+c1aBPs9//UqHUW3hRIxGaiVg1XkDyKcM7DenIvAuxiW3X9Fnjo7ArLkg9bauBsOjsrBxvEdBeC7spwX0+30qvB82EZugq8/uMXFJFRS7fy6X8fw2G62uGKl6VHe1Mwz/i5O
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -120,128 +120,177 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Luigi Rizzo <lrizzo@google.com>
+A page that page_pool releases while something else still holds a
+reference to it, such as a zero-copy receive mapping or a pipe after
+splice(), becomes an orphan. The provider keeps its own reference and
+does not hand the page out again. Nothing tells the provider when the
+other reference is dropped, so the page stays unused until its chunk is
+freed.
 
-split_page() turns a non-compound high-order page into independent
-order-0 pages. There is no counterpart that splits such a page into
-smaller compound pages, which a caller needs when it allocates one large,
-naturally aligned block and hands it out in pieces that get_page(),
-put_page() and friends must treat as independent compound pages.
+Record which pages of a chunk are orphans and which chunks have any.
+When no free page is left, and before a chunk is created, check the
+orphans of a few of those chunks and take back the ones that only the
+provider still references. The check runs under the lock and often in
+NAPI, so it covers at most 8 chunks and stops at the first chunk that
+gives a page back.
 
-Add split_page_compound(), which splits an order-@old_order page into
-1 << (@old_order - @new_order) compound pages of order @new_order, or
-into order-0 pages when @new_order is 0. All pieces are returned frozen,
-with a zero refcount, so that the caller can keep them in a pool and
-publish each piece with page_ref_unfreeze() when it hands it out.
-Memcg-charged pages are rejected, and a page that someone else holds a
-reference to fails with -EBUSY.
-
-The page_pool memory provider added later in this series uses it to cut
-a 2 MiB block, which is DMA-mapped once, into compound pages of the
-order that a page pool asks for.
-
-Signed-off-by: Luigi Rizzo <lrizzo@google.com>
 Signed-off-by: Naman Gulati <namangulati@google.com>
 ---
- include/linux/mm.h |  2 ++
- mm/page_alloc.c    | 71 ++++++++++++++++++++++++++++++++++++++++++++++
- 2 files changed, 73 insertions(+)
+ net/core/netdev_dma.c | 77 +++++++++++++++++++++++++++++++++++++++----
+ 1 file changed, 70 insertions(+), 7 deletions(-)
 
-diff --git a/include/linux/mm.h b/include/linux/mm.h
-index 040cff64381bf..eef6543c03810 100644
---- a/include/linux/mm.h
-+++ b/include/linux/mm.h
-@@ -2129,6 +2129,8 @@ static inline struct folio *virt_to_folio(const void *x)
- void __folio_put(struct folio *folio);
+diff --git a/net/core/netdev_dma.c b/net/core/netdev_dma.c
+index 28ea6b8b3a9d8..3d3cea1e8f0dc 100644
+--- a/net/core/netdev_dma.c
++++ b/net/core/netdev_dma.c
+@@ -9,8 +9,8 @@
+  * A page is free (held by the provider alone), issued (handed out to the
+  * page_pool with page->dma_addr set), or an orphan (returned by the page_pool
+  * while external references remain). The provider keeps its own reference on
+- * an orphan so the device never writes to a page that was freed and reused.
+- * An orphan is not handed out again, and is freed with its chunk.
++ * an orphan so the device never writes to a page that was freed and reused,
++ * and reclaims it once that reference is the last one.
+  *
+  * A chunk none of whose pages is issued is unused and is unmapped and freed
+  * immediately, unless it is the only chunk with free pages.
+@@ -48,6 +48,11 @@
+ #define NETDEV_DMA_CHUNK_PAGES	BIT(NETDEV_DMA_CHUNK_ORDER)
  
- void split_page(struct page *page, unsigned int order);
-+int split_page_compound(struct page *page, unsigned int old_order,
-+			unsigned int new_order);
- void folio_copy(struct folio *dst, struct folio *src);
- int folio_mc_copy(struct folio *dst, struct folio *src);
- 
-diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index 2fef4092c913c..c7cc8501d604e 100644
---- a/mm/page_alloc.c
-+++ b/mm/page_alloc.c
-@@ -3138,6 +3138,77 @@ void split_page(struct page *page, unsigned int order)
- }
- EXPORT_SYMBOL_GPL(split_page);
- 
-+/**
-+ * split_page_compound() - split a page into compound pages of a lower order
-+ * @page: the page to split
-+ * @old_order: the current order of @page
-+ * @new_order: the order of the resulting pages
-+ *
-+ * Unlike split_page(), which produces order-0 pages, this produces
-+ * 1 << (@old_order - @new_order) compound pages, each with its own head.
-+ * @page must not be compound, and the caller must hold the only reference to
-+ * it: the block is frozen while the new heads are built.
-+ *
-+ * All pieces (including @page at index 0) are returned frozen, with a zero
-+ * refcount. Publish each piece with page_ref_unfreeze(piece, 1) before
-+ * handing it out: its release store orders the compound layout built here
-+ * against anyone who then observes the refcount. A relaxed set_page_count()
-+ * would not, and on a weakly ordered machine a PFN walker could see a live
-+ * refcount on a head whose layout is not visible yet.
-+ *
-+ * Memcg-charged pages are rejected: the accounting helpers assume a split
-+ * produces order-0 pages and would mis-attribute the new compound heads.
-+ *
-+ * Return: 0 on success, -EINVAL if @page cannot be split or if @new_order is
-+ * larger than @old_order, -EBUSY if anyone but the caller holds a reference
-+ * to it.
+ #define NETDEV_DMA_ATTRS	(DMA_ATTR_SKIP_CPU_SYNC | DMA_ATTR_WEAK_ORDERING)
++/*
++ * Chunks with orphans scanned per reclaim pass: each may have hundreds of
++ * orphans to check, under the lock and often in NAPI.
 + */
-+int split_page_compound(struct page *page, unsigned int old_order,
-+			unsigned int new_order)
++#define NETDEV_DMA_RECLAIM_MAX	8
+ 
+ int sysctl_netdev_dma_provider __read_mostly;
+ 
+@@ -59,13 +64,16 @@ struct netdev_dma_chunk {
+ 	unsigned int		nr_free;	/* pages ready to hand out */
+ 	unsigned int		nr_orphans;	/* released with other refs */
+ 	struct list_head	list;		/* priv->partial, or to free */
++	struct list_head	orphan_list;	/* priv->orphaned */
+ 	DECLARE_BITMAP(free, NETDEV_DMA_CHUNK_PAGES);
++	DECLARE_BITMAP(orphan, NETDEV_DMA_CHUNK_PAGES);
+ };
+ 
+ /* Per-page_pool state stored in pool->mp_priv */
+ struct netdev_dma_priv {
+ 	spinlock_t		lock;		/* priv and its chunks */
+ 	struct list_head	partial;	/* mapped, with free pages */
++	struct list_head	orphaned;	/* chunks with orphans */
+ 	struct xarray		chunks;		/* by pfn >> chunk order */
+ 	bool			dead;		/* unmapped for good by scrub */
+ };
+@@ -165,6 +173,7 @@ netdev_dma_create_chunk(struct page_pool *pool, int nid, gfp_t gfp)
+ 	chunk->nr_free = netdev_dma_chunk_pages(chunk);
+ 	bitmap_fill(chunk->free, netdev_dma_chunk_pages(chunk));
+ 	INIT_LIST_HEAD(&chunk->list);
++	INIT_LIST_HEAD(&chunk->orphan_list);
+ 	return chunk;
+ 
+ unmap:
+@@ -203,6 +212,7 @@ static void netdev_dma_retire_chunk(struct page_pool *pool,
+ 
+ 	lockdep_assert_held(&priv->lock);
+ 	list_move(&chunk->list, dead);
++	list_del_init(&chunk->orphan_list);
+ 	netdev_dma_unmap_chunk(pool, chunk);
+ 	xa_erase(&priv->chunks, netdev_dma_chunk_key(chunk->base));
+ }
+@@ -242,7 +252,53 @@ static void netdev_dma_put_free_page(struct netdev_dma_priv *priv,
+ 		list_add(&chunk->list, &priv->partial);
+ }
+ 
+-/* Take up to @nr free pages, using up the first chunk on @partial first */
++/*
++ * Reclaim orphans that only the provider still references. Scan a few chunks
++ * with orphans and stop at the first one that gives a page back.
++ */
++static noinline void netdev_dma_reclaim_orphans(struct netdev_dma_priv *priv)
 +{
-+	unsigned int i, step = 1U << new_order, nr = 1U << old_order;
++	struct netdev_dma_chunk *chunk, *first = NULL;
++	bool reclaimed = false;
++	unsigned int i, idx;
++	struct page *page;
 +
-+	if (WARN_ON_ONCE(PageCompound(page) || !page_count(page)))
-+		return -EINVAL;
-+
-+	if (WARN_ON_ONCE(new_order > old_order))
-+		return -EINVAL;
-+
-+	if (WARN_ON_ONCE(folio_memcg_charged(page_folio(page))))
-+		return -EINVAL;
-+
++	lockdep_assert_held(&priv->lock);
 +	/*
-+	 * Shape the new compound pages while the block is frozen, which is
-+	 * the order __alloc_pages_noprof() itself uses: prep_new_page()
-+	 * builds the page with a zero refcount and the set_page_refcounted()
-+	 * that follows is what makes it visible.
-+	 *
-+	 * Freezing stops a speculative PFN walker from resolving a compound
-+	 * page that is only half built: get_page_unless_zero() fails for as
-+	 * long as the layout below is being written.
-+	 *
-+	 * A failed freeze means that someone, in practice only the hwpoison
-+	 * code, holds a speculative reference. That is not a bug, so return
-+	 * -EBUSY without a warning and let the caller fall back.
++	 * Go around the list: a chunk that was looked at moves to the tail, so
++	 * the next pass starts after it, and this pass ends when it is back at
++	 * its first chunk.
 +	 */
-+	if (!page_ref_freeze(page, 1))
-+		return -EBUSY;
-+
-+	if (new_order < old_order) {
-+		split_page_owner(page, old_order, new_order);
-+		pgalloc_tag_split(page_folio(page), old_order, new_order);
++	for (i = 0; i < NETDEV_DMA_RECLAIM_MAX && !reclaimed; i++) {
++		chunk = list_first_entry_or_null(&priv->orphaned,
++						 struct netdev_dma_chunk,
++						 orphan_list);
++		if (!chunk || chunk == first)
++			break;
++		if (!first)
++			first = chunk;
++		list_move_tail(&chunk->orphan_list, &priv->orphaned);
++		if (!chunk->mapped)
++			continue;
++		for_each_set_bit(idx, chunk->orphan,
++				 netdev_dma_chunk_pages(chunk)) {
++			page = netdev_dma_chunk_page(chunk, idx);
++			if (page_ref_count(page) != 1)
++				continue;
++			__clear_bit(idx, chunk->orphan);
++			chunk->nr_orphans--;
++			netdev_dma_put_free_page(priv, chunk, idx);
++			reclaimed = true;
++		}
++		if (!chunk->nr_orphans)
++			list_del_init(&chunk->orphan_list);
 +	}
-+
-+	/* Subpages of a non-compound block are already order-0 pages. */
-+	if (!new_order)
-+		return 0;
-+
-+	for (i = 0; i < nr; i += step)
-+		prep_compound_page(page + i, new_order);
-+
-+	return 0;
 +}
 +
- int __isolate_free_page(struct page *page, unsigned int order)
- {
- 	struct zone *zone = page_zone(page);
++/*
++ * Take up to @nr free pages, using up the first chunk on @partial first. When
++ * there is no free page, orphans are reclaimed first.
++ */
+ static unsigned int netdev_dma_pop_free_pages(struct netdev_dma_priv *priv,
+ 					      struct page **pages,
+ 					      unsigned int nr)
+@@ -253,6 +309,8 @@ static unsigned int netdev_dma_pop_free_pages(struct netdev_dma_priv *priv,
+ 	dma_addr_t dma;
+ 
+ 	lockdep_assert_held(&priv->lock);
++	if (unlikely(list_empty(&priv->partial)))
++		netdev_dma_reclaim_orphans(priv);
+ 	while (n < nr && !list_empty(&priv->partial)) {
+ 		chunk = list_first_entry(&priv->partial,
+ 					 struct netdev_dma_chunk, list);
+@@ -382,11 +440,15 @@ static bool netdev_dma_release_netmem(struct page_pool *pool, netmem_ref netmem)
+ 
+ 	spin_lock_bh(&priv->lock);
+ 	/* Released twice? */
+-	DEBUG_NET_WARN_ON_ONCE(test_bit(idx, chunk->free));
+-	if (page_ref_count(page) == 1)
++	DEBUG_NET_WARN_ON_ONCE(test_bit(idx, chunk->free) ||
++			       test_bit(idx, chunk->orphan));
++	if (page_ref_count(page) == 1) {
+ 		netdev_dma_put_free_page(priv, chunk, idx);
+-	else
+-		chunk->nr_orphans++;
++	} else {
++		__set_bit(idx, chunk->orphan);
++		if (!chunk->nr_orphans++)
++			list_add_tail(&chunk->orphan_list, &priv->orphaned);
++	}
+ 	/*
+ 	 * Keep an unused chunk if it is the only one with free pages. Else,
+ 	 * when a ring drains between bursts, the chunk would be unmapped and
+@@ -413,6 +475,7 @@ static int netdev_dma_init(struct page_pool *pool)
+ 
+ 	spin_lock_init(&priv->lock);
+ 	INIT_LIST_HEAD(&priv->partial);
++	INIT_LIST_HEAD(&priv->orphaned);
+ 	xa_init(&priv->chunks);
+ 
+ 	pool->mp_priv = priv;
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
