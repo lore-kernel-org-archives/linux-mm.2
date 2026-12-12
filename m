@@ -1,82 +1,82 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 11A1C606A31D
-	for <linux-mm@archiver.kernel.org>; Sat, 12 Dec 2026 11:16:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 83A2C606A32C
+	for <linux-mm@archiver.kernel.org>; Sat, 12 Dec 2026 11:17:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=qG4ngN/u
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=cjTZg3Qt
 Received: by kanga.kvack.org (Postfix)
-	id 3B4086B05BD; Sat, 12 Dec 2026 06:16:24 -0500 (EST)
+	id 3DC766B05B6; Sat, 12 Dec 2026 06:17:02 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 364526B05BE; Sat, 12 Dec 2026 06:16:24 -0500 (EST)
+	id 38DC46B05BF; Sat, 12 Dec 2026 06:17:02 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 2542C6B05BF; Sat, 12 Dec 2026 06:16:24 -0500 (EST)
+	id 27C906B05C0; Sat, 12 Dec 2026 06:17:02 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id E4F056B05BD
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 06:16:23 -0500 (EST)
-Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 80F0EA8889
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 11:16:23 +0000 (UTC)
-X-FDA: 85535077446.02.A3074E8
-Received: from pdx-out-008.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-008.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.42.203.116])
-	by imf12.hostedemail.com (Postfix) with ESMTP id 455744000F
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 11:16:21 +0000 (UTC)
-Authentication-Results: imf12.hostedemail.com;
-	dkim=pass header.d=amazon.com header.s=amazoncorp2 header.b="qG4ngN/u";
-	dmarc=pass (policy=quarantine) header.from=amazon.com;
-	spf=pass (imf12.hostedemail.com: domain of "prvs=799d46db1=graf@amazon.de" designates 52.42.203.116 as permitted sender) smtp.mailfrom="prvs=799d46db1=graf@amazon.de"
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id D3CB06B05B6
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 06:17:01 -0500 (EST)
+Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id BBE68C0C23
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 11:17:00 +0000 (UTC)
+X-FDA: 85535079000.19.CD06CA5
+Received: from pdx-out-009.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-009.esa.us-west-2.outbound.mail-perimeter.amazon.com [35.155.198.111])
+	by imf16.hostedemail.com (Postfix) with ESMTP id 7EA71180005
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 11:16:58 +0000 (UTC)
+Authentication-Results: imf16.hostedemail.com;
+	dkim=pass header.d=amazon.com header.s=amazoncorp2 header.b=cjTZg3Qt;
+	spf=pass (imf16.hostedemail.com: domain of "prvs=799d46db1=graf@amazon.de" designates 35.155.198.111 as permitted sender) smtp.mailfrom="prvs=799d46db1=graf@amazon.de";
+	dmarc=pass (policy=quarantine) header.from=amazon.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797074181;
-	b=kCfYo0YhlfLdpy4fs8RU52wvUtH0R1cPdc65kmS7pJyhZ7PQ5OXxHh5ZZmA1vlY5KuSA0B
-	IvPUm7Alb42k7xdWeKXlNG5BbVC+3AEEPCLg5yMr25AW44xmG1ptcrXqnyD8Wn3j0zozFL
-	DqaQlQlSYfMHOcO3AWAeFhljsAB7MZA=
+	t=1797074218;
+	b=4jiiEbgPNCUHlLvC957QtdhZikbUBXy4rYF3u1ea5D9LTNyX1Ws9PyXsmyPgqypX2dIHag
+	dAHvGTya/OzIjfofSliemqQf6B0hHAfyStCVoBrCKhRqzSfRJqHVW0Oclv5Zk+/Hh7RCTC
+	bBD3w+/HEIiKR3oUyWs94pPP+TY+dOM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797074181;
+	s=arc-20220608; t=1797074218;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=s/f15TlOSe7ye3TxZrNREh6cCcaBH4jfENlzsISvsIA=;
-	b=rl8RDmAMM03mT3ZXfDu61Lcdiq8p+0ORkbbIyUOAha2bJfF0bwPx4w5avAJj1FMAE9YUef
-	jqfZiDl8bGOAEf+6Ew3bT1orFsXvZHvWrGNqdiAk0QuDrNJpHGgNCQN3QcNSapVToYysa6
-	cl4z9KtAJIQqSKq2NPYYSsT2KAuwBfo=
+	bh=XuX/3/giu9LqSwNPdFGYWM4bNT3JHSi+jBgjppe+Rzs=;
+	b=cDllTte0yleJAZ0fK8V6D/ftZY0RTUVTokq8RHY3YxgJ1lVof5VUMfEgslrQd92ZkL64b3
+	yc3jF/fNTx3s63T9mHbvSynSL6iJSi4PAp+ZJzlgJyc9l/Mulq+oFAe6DZlHG1GphXbFff
+	8Ab6z+bzrZXPNSJD02JGZDM9hb7DIyw=
 ARC-Authentication-Results: i=1;
-	imf12.hostedemail.com;
-	dkim=pass header.d=amazon.com header.s=amazoncorp2 header.b="qG4ngN/u";
-	dmarc=pass (policy=quarantine) header.from=amazon.com;
-	spf=pass (imf12.hostedemail.com: domain of "prvs=799d46db1=graf@amazon.de" designates 52.42.203.116 as permitted sender) smtp.mailfrom="prvs=799d46db1=graf@amazon.de"
+	imf16.hostedemail.com;
+	dkim=pass header.d=amazon.com header.s=amazoncorp2 header.b=cjTZg3Qt;
+	spf=pass (imf16.hostedemail.com: domain of "prvs=799d46db1=graf@amazon.de" designates 35.155.198.111 as permitted sender) smtp.mailfrom="prvs=799d46db1=graf@amazon.de";
+	dmarc=pass (policy=quarantine) header.from=amazon.com
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1797074181; x=1828610181;
+  t=1797074218; x=1828610218;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=s/f15TlOSe7ye3TxZrNREh6cCcaBH4jfENlzsISvsIA=;
-  b=qG4ngN/ulU50KlQlRkmNxS0ifNBqbOqjtjVdNqzvzMEcFWyptV0AR/QR
-   1E4zc+mcRHEsePIibY1hqycQ2CZMNrsr5ZjYSnu/Y9t41Yx0bimEVMeRl
-   tZbJYV5mjvqIxgBI/VxDs0cxRcBhmDX95tEuwiERmJvWglxBX4+IpW/yp
-   CdF+4gEt0XTjCDF1Wz+t+1THSr4v2pfEJsEtvZBbwOjLJ68U4d2tRIjWS
-   4GKXT6Y9nK8dUUvVQ8MEoFg8As4Vg4j9IpUwJfRJul1dkRN0BbuYaNiUU
-   kIeK+rPNCwUUn7our7lxM8+0W/UpOW0KQyvf9CKYslbFzUwDDOc8TAgq8
-   A==;
-X-CSE-ConnectionGUID: u226aeRGQcmdOdWxfBoVlA==
-X-CSE-MsgGUID: agySffA1SrO6YInA5XN8ng==
+  bh=XuX/3/giu9LqSwNPdFGYWM4bNT3JHSi+jBgjppe+Rzs=;
+  b=cjTZg3QtKdlhkiVYC2dC8KMIo6x+0CPC6hTxIepr2f6YXA8wY/4tkaS4
+   UF9TxYNLkxjYLiRAWHrsVQu6WbI1wGITHxKSOjVRxyfDRC+wq3VyfvSX6
+   k9MgN3vpNuccRGszufPhmWO5OME2CE+DV/t2kqF/5UAAIGYfV1zK5PpIt
+   WaZNUcC/kTkXYS7Ol7GRmm4lgVMxQUIDoXl8Qqy1+sfCblNBYnV2tUpJq
+   ojLtVyMKEkAz2xXEBDLpFjYQuA4LrX7adSi42SlCiA3swokw6X+rW4Pia
+   8jc9Jpe+GwurBxAYHnHYXUN4D48buAk/xoRwJPgL+Z1U4zoIOK7R7Q26R
+   Q==;
+X-CSE-ConnectionGUID: QjOWO4yMQmSlIANSmJ53OA==
+X-CSE-MsgGUID: dqHgG0egQqqWdceg/SsLyg==
 X-IronPort-AV: E=Sophos;i="6.29,96,1794873600"; 
-   d="scan'208";a="36774800"
-Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
-  by internal-pdx-out-008.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 11:16:20 +0000
-Received: from EX19MTAUWB001.ant.amazon.com [205.251.233.104:9165]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.40.243:2525] with esmtp (Farcaster)
- id 56fb06a2-b6be-44e8-b4a4-01206e6ce688; Sat, 12 Dec 2026 11:16:19 +0000 (UTC)
-X-Farcaster-Flow-ID: 56fb06a2-b6be-44e8-b4a4-01206e6ce688
+   d="scan'208";a="36664907"
+Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
+  by internal-pdx-out-009.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 11:16:55 +0000
+Received: from EX19MTAUWC002.ant.amazon.com [205.251.233.51:31467]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.26.220:2525] with esmtp (Farcaster)
+ id 85756632-d53b-4b95-8c44-14f88a006875; Sat, 12 Dec 2026 11:16:55 +0000 (UTC)
+X-Farcaster-Flow-ID: 85756632-d53b-4b95-8c44-14f88a006875
 Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWB001.ant.amazon.com (10.250.64.248) with Microsoft SMTP Server
+ EX19MTAUWC002.ant.amazon.com (10.250.64.143) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Sat, 12 Dec 2026 11:16:18 +0000
+ Sat, 12 Dec 2026 11:16:55 +0000
 Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
  EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Sat, 12 Dec 2026 11:16:15 +0000
+ Sat, 12 Dec 2026 11:16:50 +0000
 From: Alexander Graf <graf@amazon.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
 	<arnd@arndb.de>
@@ -91,9 +91,9 @@ CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
 	<mknaust@amazon.com>, <nh-open-source@amazon.com>, <kvm@vger.kernel.org>,
 	<virtualization@lists.linux.dev>, <iommu@lists.linux.dev>,
 	<linux-mm@kvack.org>, <linux-doc@vger.kernel.org>
-Subject: [PATCH v3 03/23] nitro_enclaves: Request write access to enclave memory regions
-Date: Sat, 12 Dec 2026 11:13:53 +0000
-Message-ID: <f7cca4463cb1f0bcbdb59e4c9928b262497b8cda.1797067714.git.graf@amazon.com>
+Subject: [PATCH v3 04/23] nitro_enclaves: Split freeing the slot from freeing the enclave
+Date: Sat, 12 Dec 2026 11:13:54 +0000
+Message-ID: <1eec7eacebd67b9d91250dedfef16b033caa38da.1797067714.git.graf@amazon.com>
 X-Mailer: git-send-email 2.47.1
 In-Reply-To: <cover.1797062400.git.graf@amazon.com>
 References: <cover.1797062400.git.graf@amazon.com>
@@ -101,21 +101,21 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWA004.ant.amazon.com (10.13.139.19) To
+X-ClientProxiedBy: EX19D031UWC003.ant.amazon.com (10.13.139.252) To
  EX19D001UWA001.ant.amazon.com (10.13.138.214)
-X-Stat-Signature: hahjcb8x66eheecuaa9imcuo6bf8dmib
+X-Stat-Signature: bfuiqinca1x6gjyfe4t8cxf8ygtsfeuk
+X-Rspam-User:
 X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-Rspamd-Queue-Id: 455744000F
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1797074181-21640
-X-HE-Meta: U2FsdGVkX1/Rp4iDv2CkDbplIJ/wF9JSj2jCjvyaJs0EWLo6JtHLBrNI/B0Be2Q4nUw2o++bPwA9raeMPCGjFt9eQZJKeU0Hyx6O1AFVrDC7b/jIBYtH0xlNrkI3NyM/VwF3jcmElzCfG9FdfOQpVJqnRvPT2fMgAU5d5vs1DA/sAq/+FN2zWctrBlPzbn2p2YrO5h1+VOHDraaU8BiaMmIPXzt3h5/aqtpAFmB1YuWomjyuGohJiu0zXy4I+YDHW9HT0P0GQRH/OENsiycMiYxGxzc5lXcEYDgWnl7OixJsPOm/dumAu3UtvdECosFaRJDzO0pRb2LQ7g8Ae9+o4iah/6PhR2uMKSBv/3A7KjcbgRYT/qwskO/xLhrLRQOuzAiBxDg9Uo+9UkVBi9avKNKR+CtjVeEmUSaA1fCZN0rAHgWEJuUCZmu5I6/qajx+G+0FZim2Z4jUReYi8SpeH3PGQZboZx43urEZDDW2CRAHt/rUy7J3W2OEw7gTWYHsAdSTciQnFK2QpYMXuIDv9sUCMT1EQeTShHrczY64xZ2vPxlgdQMuS8i5fvcGm/yzUIyMfBiQ6wnWkPz+T2Z5ZXH6XX/sYPrLVxOGHJO3JSpcKFL4tEttdUT+Sh6OPh5hrNISPXzuz5030JTzq33lG0k/Hh9c/Nzli/ZEWnm09fTXgARLi8wlJ7cw0+t0xIGKYEIf/GaxR8/F5TWoZMxWx6G7dMDOA+1Nl8CV8LUaXa210DkV7tPZO9xJuQsbBAjKB40XpHUKKRic0a5O5fe7IL3lXPHqOiWdqLoA7Bs8J1Z9RV8AffBBxPckjcMYMpyDohqeNlWYtfNx6BqXkjA09r4gbUdW5LU67OsyZoy0YNepiJN21Ab2RVlapRGxswxROFuGk8AcXZsa964yxO7aquo/tJ6WpkMB8Owo6K2KS5S9sCUqjPEEbqyjwhkillWSQ7R3vb2PRBb3CiptAyH
- 8VAjJqgz
- kjqtZcakSWxQo2XyoDz8dgvxcQZ4E8dHc1lgffPec024BuIEvzaKBD4TjrnuFUrqWp1r/GTtixrxoiR1vqKtzyAIEA1ECaksKBcN8RIE9WS4NAGLxKOQgF1qIPJj/ceK5WUdQOalXgt4H7TlUUHJhKE5uenvMBkco4/PQ49VRkIO/XoD46AE0vqVz8ATan4oFmAGFDWDG722oLFg58vhGgcPw+J+BOH3JOofJiSohgNEWTYSasai+M29c32RVN6pTN9+lBn9ZLxY5pYIIJ/wytJsLXk3+IShHnBniydbLwpp6R7sZeYvckGlzl0id96P9PJb1furDSd3I7D3RRwR22s1zfCp53SL+n3WGHCuOFdbBkRp+la7QJp0auP0kwklHR+vmdNi4Zo/+p6aHwNvlilp20S2XVXZC0g9h5oqZVQZOcJ/G+LuEm0/poFD4/2D7d0Qblc+zxOn7seE3pKz85aQ8fTGSDy7qRhQsPk6ILIuEo7WW2eqwzfd8MG9aKRV7d6issoyLeMsWsXhqXaUA53KUPOp7npEox4eLiMY2DAOrV3xV+SWCrsNopvr+AkmYUs04Yt7BAnLkEDJKi54Re7UbLAdQshgd2HE4313wx5UsBkwkPuTIy1DGR15KUih11t23+O5hKny9NREeAquG/YLgha6APO6wwbwxmcWJi52D4Db6nlO4PPGIcIkIblexjMoXXba96t9LP55Tsa+REP8utLNf3Ki2gS1kdMZYmUIzJkeC5b7UpVNfrpX0yUs9Kky5OQH9TfSM9Z52m4ZQtoBYAJW/DIqIHyk5QP5hhUVAQGbttU/fF5idyjTXC5l7ohqqJdF+CXA4EcRXFWBsUGT26HLzS+AUvmerldKuruB72ZPuB/PetJusnm7/Vc28XTbH
+X-Rspamd-Queue-Id: 7EA71180005
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1797074218-743098
+X-HE-Meta: U2FsdGVkX1+WR7V9ZnuYde5J9w33uiqccUlSdVXiS2/aGW22C72xzAI13eoX+OlixnUMKu5PdmMit5EEXbnwonpuJ+MdnCR8Dq0sIyOsvdYmEBCMfhHI9LXQdr2LVzS1XXpJ+gly7IfEANkr7FXvvy0D54DM2vr4EHCz7PSh9zyiuf8RCvAitYmuafAbnIBa2f/V4m+pbb0wtgYK9VlmM/3FDe9k7koTN9qM8Cz2XzsmoUK6naEak2vrWb1hvPDoGdxStCmi1l2rcOYVVQGpHP2CSiE3jdlP4KHB9d1XSu+L45slmypDaM9sd+9WAyM6AbwDsKB89TXN2+uhj41rychn4EjYVHtt63omx8s22E+6k9aZnlgN2NcYX9npbiEOJ6hRG3SK27G/xlkYphC8rwGDx3Ui6+xZbYcWg+Owrym2+YoX9cX3d6fsvxs9cJTQseqR+NIFUIz2t5A8Q4E1g8wn961K8c+pEMfyHBnQvIBB3/d1aipnOWwwi6sqEy6yyDjll8Bs9KNc/1u8cx9RyYvICXf/QA3q20BKEsT61FT5Ak9XMVqkHnWWCRG/uEaeAfBRBSkemVH8+EYk5xev+2KqC/I02OJqb1UtyZR8ovG7e/aImAOrr7jzUFGPKSUEcLWnvrsdarr0uu1Jx4vT4lgR6omXsNftClfoCaxviZj2RicXBAZF7THD/XuqtWN6Bd6nUHvNnE3TxFwzYajE+rWlQuur2CsYf8KHwE82sOr3/xPE1elyK49vvSazF65iUeDtUd+qlhbnrJQScuqdPApzq9jSwdw9aGEAJxb8iWNswdo+QyN8kjqiD1sS/DD2x6Ql2jqes3c+h/+4ol6boVrSLonhZR8uWwONpNnnR+yYfskH33nRzaj6ocnPV9E4UmH8MHdA10ud8CXTjk9eEZyx14HSpbwsgSD/JAd9gRLOrcRLoiRCa1OY7dTfY7Md/3EUrsFDNs+EdK0FXv+
+ PmjyRVkZ
+ dF3ahIB+9J7HAmrlnBP1ErAOi46XmhTuCu17CPEOduEi0AvGEeHdg62EMJH6MccdlzXN0Wh/u2pG08VLytzU0LpP6l+4TsBlOQjEe67pA/2T6f+I799IipFYZwQPpHVJJPaAs/HRyUEBjIT8VYhk90zqfe/O2sR+DB5HekeCXUKnS4+mOo09d0B0sAq4OBCtkHyphRRYKd9FuLNjFZ8CRNIYIfKfpgnm/e6Gz+orfgb8Dr4uGfAOf/FHxckEcLXiQQmmoLSpAOYhfGIvFtNfR7fgraAVJ3DxEybQ3uoi/8sA2/bNXwy/vtV3fWaX1KUXj+/t4edzhgUhlGUj8ukyKZ3oR7Zp8qVLEes/cZiKdNpgn62zlBrZHwkM1uav2CsPkdwsoknThjAz72AZNoyg3O9A2Dki7qW1+z4V32Cs4isMvIH+efOtbeAOzkGAE9qEbQt9O4sLiELE6cVT9c/LccNo9REG+FJwbvhZjCZOLpX2eizW8TGWewjZpoxFD6dHAVx2gDCGqsjjw4IcBecDU7JtxVg7vfvQmu6TIHtXWg2W/KLfGuhO+QIp1kNZVgjeHEuEa9SupzIwXQ5NyJijOQv6bhifucYugEf4vfAn0gLzNLp0Y43As9g4gjUX2OPoJ4tXnPSVBsc9HPtrbEv3jKvsQ7btrs0CUfiIs0Khl6RGOtDiLVmKY4v+isuHGfg7NACJEIrKdvYIJEKsglPlMhXr9xSoKZC1KShV6saKMQhH2EXaBUVCrzCmph5rgoiMucwA8OB44ooa/xMs/MkrE/6+ho1nwkA+9Sw/To5qb0Cv0UvcGtbJVFQJ0O3BlwI3hbmdBG8t8eDcqSLVb/XKtIxJYDdEYwZkNdG0tPq4w/bOJ41o=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -124,42 +124,194 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-NE_SET_USER_MEMORY_REGION takes its page references with
-get_user_pages_unlocked() and plain FOLL_GET, which only asks for read
-access. The Nitro Enclaves device then writes to those pages for as long
-as the enclave owns them. So we accept regions that the calling process
-cannot write itself, for example a PROT_READ mapping.
+Under rare circumstances, the nitro_enclaves device may turn down an
+ENCLAVE_STOP or SLOT_FREE command. In preparation to handle that case,
+split ne_enclave_release() into ne_enclave_free_slot() and
+ne_enclave_free().
 
-Enclave memory has to be writable by the process that owns it, because
-the device writes it. Pass FOLL_WRITE as well, so that
-get_user_pages_unlocked() faults the pages in for writing and fails with
--EFAULT when the mapping does not allow writes.
+ne_enclave_free_slot() asks the device to stop the enclave and to free
+its slot. ne_enclave_free() drops the references on the memory region
+pages, puts the enclave's threads back into the NE CPU pool and frees
+the enclave. It only runs once the device has confirmed that it no
+longer owns what the enclave was given, which is the default behavior
+today.
 
-User space can see this change: a region without write permission used
-to be accepted and now fails with -EFAULT. Callers that map enclave
-memory PROT_READ | PROT_WRITE, like
-samples/nitro_enclaves/ne_ioctl_sample.c, are not affected.
+With the two apart, all donated Enclave resources like memory and CPUs
+can stay tracked as in-use when the device turns a command down, for as
+long as the device may still use them.
 
-Fixes: 7dc9d4309fdb ("nitro_enclaves: Add logic for setting an enclave memory region")
-Cc: stable@vger.kernel.org
 Signed-off-by: Alexander Graf <graf@amazon.com>
 ---
- drivers/virt/nitro_enclaves/ne_misc_dev.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/virt/nitro_enclaves/ne_misc_dev.c | 111 ++++++++++++++--------
+ 1 file changed, 74 insertions(+), 37 deletions(-)
 
 diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.c b/drivers/virt/nitro_enclaves/ne_misc_dev.c
-index a50dc4f737b55..bb16a35f82fc0 100644
+index bb16a35f82fc0..1dd77134e3ccc 100644
 --- a/drivers/virt/nitro_enclaves/ne_misc_dev.c
 +++ b/drivers/virt/nitro_enclaves/ne_misc_dev.c
-@@ -961,7 +961,7 @@ static int ne_set_user_memory_region_ioctl(struct ne_enclave *ne_enclave,
+@@ -1386,7 +1386,8 @@ static long ne_enclave_ioctl(struct file *file, unsigned int cmd, unsigned long
+  *						from the enclave data structure.
+  * @ne_enclave :	Private data associated with the current enclave.
+  *
+- * Context: Process context. This function is called with the ne_enclave mutex held.
++ * Context: Process context. This function is called on an enclave that is on
++ *	    no list and has no file left.
+  */
+ static void ne_enclave_remove_all_mem_region_entries(struct ne_enclave *ne_enclave)
+ {
+@@ -1413,7 +1414,8 @@ static void ne_enclave_remove_all_mem_region_entries(struct ne_enclave *ne_encla
+  *					     the enclave data structure.
+  * @ne_enclave :	Private data associated with the current enclave.
+  *
+- * Context: Process context. This function is called with the ne_enclave mutex held.
++ * Context: Process context. This function is called on an enclave that is on
++ *	    no list and has no file left.
+  */
+ static void ne_enclave_remove_all_vcpu_id_entries(struct ne_enclave *ne_enclave)
+ {
+@@ -1464,41 +1466,24 @@ static void ne_pci_dev_remove_enclave_entry(struct ne_enclave *ne_enclave,
+ }
+ 
+ /**
+- * ne_enclave_release() - Release function provided by the enclave file.
+- * @inode:	Inode associated with this file release function.
+- * @file:	File associated with this release function.
++ * ne_enclave_free_slot() - Stop an enclave and free its slot in the device.
++ * @ne_pci_dev :	Private data associated with the PCI device.
++ * @ne_enclave :	Private data associated with the current enclave.
+  *
+- * Context: Process context.
++ * Context: Process context. This function is called with the ne_pci_dev enclave
++ *	    mutex and the ne_enclave mutex held.
+  * Return:
+- * * 0 on success.
++ * * 0 once the device has freed the slot.
+  * * Negative return value on failure.
+  */
+-static int ne_enclave_release(struct inode *inode, struct file *file)
++static int ne_enclave_free_slot(struct ne_pci_dev *ne_pci_dev,
++				struct ne_enclave *ne_enclave)
+ {
+ 	struct ne_pci_dev_cmd_reply cmd_reply = {};
+ 	struct enclave_stop_req enclave_stop_request = {};
+-	struct ne_enclave *ne_enclave = file->private_data;
+-	struct ne_pci_dev *ne_pci_dev = ne_devs.ne_pci_dev;
+-	struct pci_dev *pdev = ne_pci_dev->pdev;
+-	int rc = -EINVAL;
+ 	struct slot_free_req slot_free_req = {};
+-
+-	if (!ne_enclave)
+-		return 0;
+-
+-	/*
+-	 * Early exit in case there is an error in the enclave creation logic
+-	 * and fput() is called on the cleanup path.
+-	 */
+-	if (!ne_enclave->slot_uid)
+-		return 0;
+-
+-	/*
+-	 * Acquire the enclave list mutex before the enclave mutex
+-	 * in order to avoid deadlocks with @ref ne_event_work_handler.
+-	 */
+-	mutex_lock(&ne_pci_dev->enclaves_list_mutex);
+-	mutex_lock(&ne_enclave->enclave_info_mutex);
++	struct pci_dev *pdev = ne_pci_dev->pdev;
++	int rc;
+ 
+ 	if (ne_enclave->state != NE_STATE_INIT && ne_enclave->state != NE_STATE_STOPPED) {
+ 		enclave_stop_request.slot_uid = ne_enclave->slot_uid;
+@@ -1510,7 +1495,7 @@ static int ne_enclave_release(struct inode *inode, struct file *file)
+ 			dev_err_ratelimited(ne_misc_dev.this_device,
+ 					    "Error in enclave stop [rc=%d]\n", rc);
+ 
+-			goto unlock_mutex;
++			return rc;
  		}
  
- 		gup_rc = get_user_pages_unlocked(mem_region.userspace_addr + memory_size, 1,
--						 ne_mem_region->pages + i, FOLL_GET);
-+						 ne_mem_region->pages + i, FOLL_GET | FOLL_WRITE);
+ 		memset(&cmd_reply, 0, sizeof(cmd_reply));
+@@ -1525,22 +1510,74 @@ static int ne_enclave_release(struct inode *inode, struct file *file)
+ 		dev_err_ratelimited(ne_misc_dev.this_device,
+ 				    "Error in slot free [rc=%d]\n", rc);
  
- 		if (gup_rc != 1) {
- 			rc = gup_rc < 0 ? gup_rc : -EFAULT;
+-		goto unlock_mutex;
++		return rc;
+ 	}
+ 
+-	ne_pci_dev_remove_enclave_entry(ne_enclave, ne_pci_dev);
++	return 0;
++}
++
++/**
++ * ne_enclave_free() - Give back what an enclave was given and free it.
++ * @ne_enclave :	Private data associated with the current enclave.
++ *
++ * Context: Process context. This function is called once the device has freed
++ *	    the slot of the enclave, on an enclave that is on no list and has no
++ *	    file left.
++ */
++static void ne_enclave_free(struct ne_enclave *ne_enclave)
++{
+ 	ne_enclave_remove_all_mem_region_entries(ne_enclave);
+ 	ne_enclave_remove_all_vcpu_id_entries(ne_enclave);
+ 
+-	mutex_unlock(&ne_enclave->enclave_info_mutex);
+-	mutex_unlock(&ne_pci_dev->enclaves_list_mutex);
+-
+ 	kfree(ne_enclave);
++}
+ 
+-	return 0;
++/**
++ * ne_enclave_release() - Release function provided by the enclave file.
++ * @inode:	Inode associated with this file release function.
++ * @file:	File associated with this release function.
++ *
++ * Context: Process context.
++ * Return:
++ * * 0 on success.
++ * * Negative return value on failure.
++ */
++static int ne_enclave_release(struct inode *inode, struct file *file)
++{
++	struct ne_enclave *ne_enclave = file->private_data;
++	struct ne_pci_dev *ne_pci_dev = ne_devs.ne_pci_dev;
++	int rc;
++
++	if (!ne_enclave)
++		return 0;
++
++	/*
++	 * Early exit in case there is an error in the enclave creation logic
++	 * and fput() is called on the cleanup path.
++	 */
++	if (!ne_enclave->slot_uid)
++		return 0;
++
++	/*
++	 * Acquire the enclave list mutex before the enclave mutex
++	 * in order to avoid deadlocks with @ref ne_event_work_handler.
++	 */
++	mutex_lock(&ne_pci_dev->enclaves_list_mutex);
++	mutex_lock(&ne_enclave->enclave_info_mutex);
++
++	/*
++	 * A slot the device did not free may still run on the memory and the
++	 * CPUs of the enclave, so the enclave keeps them.
++	 */
++	rc = ne_enclave_free_slot(ne_pci_dev, ne_enclave);
++	if (!rc)
++		ne_pci_dev_remove_enclave_entry(ne_enclave, ne_pci_dev);
+ 
+-unlock_mutex:
+ 	mutex_unlock(&ne_enclave->enclave_info_mutex);
++
++	if (!rc)
++		ne_enclave_free(ne_enclave);
++
+ 	mutex_unlock(&ne_pci_dev->enclaves_list_mutex);
+ 
+ 	return rc;
 -- 
 2.47.1
 
