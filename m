@@ -1,98 +1,180 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 397DC606A31D
-	for <linux-mm@archiver.kernel.org>; Sun, 13 Dec 2026 14:28:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A37C6606A685
+	for <linux-mm@archiver.kernel.org>; Sun, 13 Dec 2026 14:45:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S8juADDs
+	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=JH7ilJMU
 Received: by kanga.kvack.org (Postfix)
-	id 44D4A6B05B1; Sun, 13 Dec 2026 09:28:43 -0500 (EST)
+	id B036F6B05B1; Sun, 13 Dec 2026 09:45:33 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 424596B05B2; Sun, 13 Dec 2026 09:28:43 -0500 (EST)
+	id AB2186B05B2; Sun, 13 Dec 2026 09:45:33 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 33B956B05B3; Sun, 13 Dec 2026 09:28:43 -0500 (EST)
+	id 97BCE6B05B3; Sun, 13 Dec 2026 09:45:33 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 0DE146B05B1
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 09:28:43 -0500 (EST)
-Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 998AB1A05DD
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 14:28:42 +0000 (UTC)
-X-FDA: 85539190884.23.6F699E3
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf22.hostedemail.com (Postfix) with ESMTP id F0EBDC000B
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 14:28:39 +0000 (UTC)
-Authentication-Results: imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=S8juADDs;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf22.hostedemail.com: domain of rppt@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=rppt@kernel.org
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797172120;
-	b=wNTIOXffpf4GG0s6z24Cz9mQxti+XIARZBwNKLNGw1S13WQ9JW9HVN/33vSd4HGFZijUD4
-	SXykNzToInF1cbfg1WdKlsL+RgwDNG0o4qJf0Mqk9HY5915DTxow1RYPxlvkpHEkbCwL4P
-	OdL6xva5Hutut6PTgukGF02pVYIZHT4=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797172120;
+	by kanga.kvack.org (Postfix) with ESMTP id 26CF46B05B1
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 09:45:33 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 8BECA1A0D4D
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 14:45:32 +0000 (UTC)
+X-FDA: 85539233304.12.A3174DA
+Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazolkn19013075.outbound.protection.outlook.com [52.103.7.75])
+	by imf10.hostedemail.com (Postfix) with ESMTP id C1D97C0018
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 14:45:29 +0000 (UTC)
+Authentication-Results: imf10.hostedemail.com;
+	dkim=pass header.d=outlook.com header.s=selector1 header.b=JH7ilJMU;
+	dmarc=pass (policy=none) header.from=outlook.com;
+	spf=pass (imf10.hostedemail.com: domain of x-professor@outlook.com designates 52.103.7.75 as permitted sender) smtp.mailfrom=x-professor@outlook.com;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1")
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1797173130;
+	b=zn+kwnsfPtGnY4oCDZfaEQx33T+bRM6P2vSCXIY+RcvhvmhhIBugxwP/vYLSELDUc0JSLI
+	+7F0QOEdofb98VZBcKJPvhQCcneeZWVQYBd+ZRgktAKhmzNckxv7LUxrotxbssNsfbN4bp
+	pb4RG6SkEDD3TdrXYStZRNGijCBdm2U=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1797173130;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=3GPq8FMV8ujGMwbLcWJN0oNjAH7VDviHg+OzMwGM588=;
-	b=qvYmf3fI3ucswH0USW0Qrlh8DJtapFNN5QmAD9Sm0n6mTYn5UN71CEtz4rcrGNzUnsa5sq
-	vItExa3uu18X0y1Ut/qVreWWk43zA9Oi6LFgNZlrGteb5RfsBjFJdtA1L6psQxsusjK8YR
-	TF38lLwaUxKojFsZMo8nw3g/QbOd5Ms=
-ARC-Authentication-Results: i=1;
-	imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=S8juADDs;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf22.hostedemail.com: domain of rppt@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=rppt@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 55B4860F3A;
-	Sun, 13 Dec 2026 14:28:39 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0BD61F01562;
-	Sun, 13 Dec 2026 14:28:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797172119;
-	bh=3GPq8FMV8ujGMwbLcWJN0oNjAH7VDviHg+OzMwGM588=;
-	h=From:Date:Subject:To:Cc;
-	b=S8juADDsZVPTbi0NHV17nvxz45TppDvsD60av8zAtjqdfsFTupbzQvp6tX5qCe1Ts
-	 3Dr1hvy/lVJ0RdkjAcE/2O9QMFhLgAWBYyE5CIV0gljo01dXY2BKPqMJmrwrHHk4d2
-	 2lMVwl+JHsesAmK1JUhEirR7mQHhe90/d9kTywl2VTmo4DTK4WiHqC/4nnGSI8w+Ei
-	 bc3uhGljzc2orw3ahHuaQn4zIgjBWaPbHB1YCLLbi/9hCkqrH/z76oZWw0scpxvoRp
-	 sxcXOl/0FraKaU6rMbvAHUsTTHLCYOjOPjjB1PL1KAb5835JcJVxDf+PI0GJXmqMSW
-	 R/K4QFBgBTN/w==
-From: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
-Date: Sun, 13 Dec 2026 16:28:34 +0200
-Subject: [PATCH RFC] userfaultfd: drop the temporary hugetlb folio from
- UFFDIO_COPY
+	 references:dkim-signature; bh=+E1TdvOIceMRNTlBh/tGYpexn69+8hvx3O2nXnqkqM8=;
+	b=7PhWqg9iXlTEoZ0pkdHtAgDzMg9Dgh53zuTq3gdVbVYBqY9JngSUOy6iiGt77k/lg+dh7p
+	73WSf0KszuI2x9gVSwywMMAV79vXdywmySp+uTnPNacND3gxeudmTFYBEmtleQVYq84lR8
+	ussMdl+AXXh6MKHoOX3XF6K8nNFOEuQ=
+ARC-Authentication-Results: i=2;
+	imf10.hostedemail.com;
+	dkim=pass header.d=outlook.com header.s=selector1 header.b=JH7ilJMU;
+	dmarc=pass (policy=none) header.from=outlook.com;
+	spf=pass (imf10.hostedemail.com: domain of x-professor@outlook.com designates 52.103.7.75 as permitted sender) smtp.mailfrom=x-professor@outlook.com;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1")
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=pGpbVVycR0Wla1PjBbxdhYiPU3zmNvDHsjtWMMbEMMj9Q9grDJYHR4AjdxOP8xtA5Nb7J949C0HTkYaPRuTPRefZsLEDIcbTo4bUNOLS8FPuvR9PUG5RU3m1FVZs9A6ze4LiPkHm3Difme5GUS3vex7wJveZ4gtrEs8xvdotGTXBqbLQ3kTIzfHgF1kDdQh6KXgyV6PogtblKHIvTrD/dXHNKzvGG/VbVbonXR//+IePVPJQArkVEA8Uv7mx0iIX0cWrvuS16V36K0lmQMb0VeM6j1C8X9xbOPGvXTxXaHsNqfLoIfiAtIfYVkjRxETmdKDqvM9X8fTDRlox2fsiWQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001; h=From:Date:Subject:Message-ID:MIME-Version;
+ bh=+E1TdvOIceMRNTlBh/tGYpexn69+8hvx3O2nXnqkqM8=;
+ b=do3Bee2SlyoxVx6VScHJMuRfo5NgonKjsDP8f+8kkewV14Bg4XXJz4FbSezhWqf22jYHASLcFdg+NHLwHH3jnE2NY6BXxbVlF9c2b5JH9Ogu85+BVPKgSYOzrOhesqI51MAyl8kyI+FSAWShuWCFHf5boNFZWp+6W8vX8Sj3oEFJi5eFiEuI/cByxGhd9n0+1EVy1cY+hu+HbdfktRv/Tq1mX2+65NCoPU7QZXumqD2+FP6GIDP/IdB3uS3+95NQK19cUyG0nN1AoEDEBK2OqdcOKupcNdlehC5Q3R1xoIEZJqKa3YCTgpHv9KtWDVwF/9xCMqIMS7HbeGonDIHp4w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=+E1TdvOIceMRNTlBh/tGYpexn69+8hvx3O2nXnqkqM8=;
+ b=JH7ilJMUWikT6KsokfNNCUvke16cY42ySP68biDwFd3y49AGkLS5QQ/XUOXUlLK9btdZrx32u0PXss8EPWCC/B7svIZX4A/iy+Jw8ceurLZLtwqDZunVPgTs7h5XVTdB2yQKzOCENmCKyLohGB9P8cFfqPBst4xL9naFJVEfSCFHW98AtGqLDaxuGURs+8FtRINtT2sYRBtsaPI/OHD7RVarrG2DZvwaNaAkr030SkK/DH5yIo24TbnQ++X6yWg2BMKCFxqI/gZ+1WbdsihnYrlxSe8e8lx7x+Ok4BhGelyNKG6/EPF8R/BHgNrXXytsZXWo6DmwxP0vaqmVwyIGHg==
+Received: from DM5PR05MB3292.namprd05.prod.outlook.com (2603:10b6:4:42::34) by
+ PH7PR05MB9251.namprd05.prod.outlook.com (2603:10b6:510:1f0::11) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Sun, 13 Dec
+ 2026 14:45:25 +0000
+Received: from DM5PR05MB3292.namprd05.prod.outlook.com
+ ([fe80::6b3b:3284:92d5:791]) by DM5PR05MB3292.namprd05.prod.outlook.com
+ ([fe80::6b3b:3284:92d5:791%5]) with mapi id 15.21.0688.011; Sun, 13 Dec 2026
+ 14:45:25 +0000
+From: Yingjie Wang <x-professor@outlook.com>
+To: "netdev@vger.kernel.org" <netdev@vger.kernel.org>
+CC: David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>, "David
+ S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub
+ Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn
+	<willemb@google.com>, Simon Horman <horms@kernel.org>, Johannes Weiner
+	<hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, Roman Gushchin
+	<roman.gushchin@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, Muchun
+ Song <muchun.song@linux.dev>, "cgroups@vger.kernel.org"
+	<cgroups@vger.kernel.org>, "linux-mm@kvack.org" <linux-mm@kvack.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: [PATCH net-next v3 0/3] net: multicast: account memberships and
+ device records to memcg
+Thread-Topic: [PATCH net-next v3 0/3] net: multicast: account memberships and
+ device records to memcg
+Thread-Index: AQHdixCWObJPmsj8aUSqfTNeS8BmNA==
+Date: Sun, 13 Dec 2026 14:45:25 +0000
+Message-ID: <20261213144523.2577371-1-x-professor@outlook.com>
+Accept-Language: en-US, zh-CN
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: DM5PR05MB3292:EE_|PH7PR05MB9251:EE_
+x-ms-office365-filtering-correlation-id: 6ced260a-3c63-429e-e405-08df5927b914
+x-microsoft-antispam:
+ BCL:0;ARA:14566002|8062599012|31061999003|8060799015|19110799012|38102599003|25010399006|4140399003|51005399006|12121999013|24021099003|15080799012|10092599007|5062599005|24121999003|22091999003|11091999009|21061999006|41001999006|1602099012|40105399003|10035399007|30101999006|26121999007|102099032|440099028|4302099013|3412199025;
+x-microsoft-antispam-message-info:
+ =?iso-8859-1?Q?OwBDAEPiJggkbV6xrfl6CR0T8enS4tAgqdYW8clFBebSgx+B3Nu0jHB4kw?=
+ =?iso-8859-1?Q?T9iWA/arRFWeP79kSzLBxfsTIuTeO8sD8L3Mot5lp3PId9mqekXO4ohM/M?=
+ =?iso-8859-1?Q?eLZ67jOsFaIV++1u4Yav/qtFQXoZVFgT2WhH3bOBq2elaEfb4xHchZvogZ?=
+ =?iso-8859-1?Q?QuzIredSA/VZBP5FqAVylJq3015EFrePxmv+lFyQjebasrZGpOvYIvkcoK?=
+ =?iso-8859-1?Q?g/nseVMuuXQrM2aNkELO+6YmHobu7Cqy9DzI4OrxfGaKCPFbn+itOMNhaA?=
+ =?iso-8859-1?Q?tD4sGXOwR6NqrdVAowTa9Yg08oWTb3XL4TD4vJ+4v+BHCfmDec23rwkERF?=
+ =?iso-8859-1?Q?FjyW+V3A0Isao05Bvmkd+s2dWTd5n6eXCr4a4DTF6k+aKfH8ndy7BTl1hq?=
+ =?iso-8859-1?Q?Cs3oDl6mijvnIWcFDQvCQKGb/dHGd1gz3l3jo/q8ta7G3+pgY+p513LvyK?=
+ =?iso-8859-1?Q?IEyt09QS1ECjx9rS18nB9RfekwWtiz4GVieBWaeQtuRLUmqJaJjhS858cJ?=
+ =?iso-8859-1?Q?JDgtrKq3sJpT+8Scf1u6oC0qI8QCbWW2JPPKgruuC8XIcMP1KgiVDzEbIG?=
+ =?iso-8859-1?Q?FlFZYxMxIj6jlh2RLcabk7vpz9kL+eYHLjTrOnp8pahwHW5OM+vM+S0ymU?=
+ =?iso-8859-1?Q?aAek4PTnu9pt5gda906Ckx+W9gMFaPeficdltrRch4STv3IwmMeyzc9wDp?=
+ =?iso-8859-1?Q?ni1qDMHa+LQ3oFq6/Rmzxoi7KjUyCSP05KWKmG450wht1BAN+4IopNqAo8?=
+ =?iso-8859-1?Q?y3ui3pF3WifYJgzwOXmiGEBl+ljY3HkgowJ8a4uMY8P3dPoR4LnkYcwgVW?=
+ =?iso-8859-1?Q?4UGVKxALSZ0oROfciw9KvuzWJhsgvKa+AppgWCH/z5q5fUEOaYZxJLuJsS?=
+ =?iso-8859-1?Q?QGvL4+gpBZbdqNDiiffHFZtmFGzXJDz0+9lx5Nd73/x1rvQsU1/XA/xZc1?=
+ =?iso-8859-1?Q?oLzOuhtw+coJEpIiF+s9GFN/nX87Mq2/OoYJ12LaHtNM7WHAA9aG6kFywp?=
+ =?iso-8859-1?Q?SViIUQsWcMCd0iIn5si1dqLR83euM/+iFHSwreeMDcvimNMYDeqZU7QX3P?=
+ =?iso-8859-1?Q?kD70ouM/m0hZAV2j5fbRSJX1JDr7iyIhPHt11Fpi+1tJmXvuqY6lmUrSzR?=
+ =?iso-8859-1?Q?pV5EVKpJN3Yt5Q5luPFeyaN7OdnvGPTwxRC2QxFcueBKzfNApNSrNXwB6v?=
+ =?iso-8859-1?Q?PKpPumvtIPZUPYEFtqqyS8kiaoSFjJ6UOgB7euw+QXBdK5uJvk5EvaesUO?=
+ =?iso-8859-1?Q?i1OPNsl97rxsNvG98c/Ix6jJHWzM0f0OazaMD7vqQn1/hrsQO8AMGtjk3y?=
+ =?iso-8859-1?Q?w7oYGdLlnYkBYwVhfrFijTBF6ek6zqge9xr9h5tRj0EBkCY4bg4kOoU3xK?=
+ =?iso-8859-1?Q?2HVvznfkzU?=
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?iso-8859-1?Q?UvMpzzp5dTIQR2L5N21lNr0CxPCJ2n5MIV7CiojCG9gsa015xAJ1V3URoX?=
+ =?iso-8859-1?Q?6Sa5MPv29iOBtSjVy7nOOimcReeyMmzVddUrRt3G2t03st7MJPvXNgT8e4?=
+ =?iso-8859-1?Q?offQrwBcesRpnGBnwj20QZatHKrM530SXp2shnPx75SPh5ZvkQGZjLVfPi?=
+ =?iso-8859-1?Q?S3fO0lWM2MNPfltfALaqdKce8EV9rIhxMIJ2ETlRBmU8m9+EQ7K4JjexFh?=
+ =?iso-8859-1?Q?9ndrkkO75cza7Uv1AuZSeGXWdk8k6rH8zQ27XZMa56vLkYvXTAZ45+MARR?=
+ =?iso-8859-1?Q?Hcxc4IC7qWpGZ57j8sEIyCLKV0K3ov400pAkcA/kh2PE0yCVXNVrSCp2+Z?=
+ =?iso-8859-1?Q?v3soP3A2nyit7fiMxEhTaR1EicetVfzAsSMpZUpAaKJGUESg0pYI7vwgLn?=
+ =?iso-8859-1?Q?vX2KaNUjUdEZ/Zs7dXp70RjXdR7z0hcPVAWt/iJg5aWXQk7sD+U/8FWXjl?=
+ =?iso-8859-1?Q?FSNT3H00aGc0ceQa5oRoOG1lIqICy88OD8bal2MzxT/F9doEsfCtVVGbek?=
+ =?iso-8859-1?Q?beVD8Maqi4cTBi5HCnQSxlRUt/a41tABRk5PmCec3tB6A724SGuhazr1mK?=
+ =?iso-8859-1?Q?S37mSpkHw4S0tGrxNEVmygN8bSBE3XTQMdAt6XArSyvK6D1S27q13bhhTO?=
+ =?iso-8859-1?Q?PnDsiS1TNXEGK6AjHPSt4qyAxmplr0V3N+UeopDdw+S/9ZUcIwDZhMDo1N?=
+ =?iso-8859-1?Q?cYVN98T3eKQvFODgTaamX+sxpznHkGvjn5cdhjA1foQ3Euk+Ax/E85B3fd?=
+ =?iso-8859-1?Q?g1aF1qj6IVXMa828Pqso/JvsqcgkTzmLcjjdAns1M01LukMfkgQqN63pDp?=
+ =?iso-8859-1?Q?2OVoSFXqOtWD3VS4ivPOaTJiTrkeKZzDhI18oKS+fg4uaYRiYTdh3Tn+B9?=
+ =?iso-8859-1?Q?COWR7OQWH/ObZ3b6OhQgRYYQvFf0uU90EHEpQFYmonHs8aAge5vjZ8KrFP?=
+ =?iso-8859-1?Q?Y1Gm+VuVj2fNmKtR1grCPL43vZwbvMcfPkq+wJALcFh0sr/RR3PngVdXkS?=
+ =?iso-8859-1?Q?UBv7831ZgDxdzzVqQ5zZaaRBrIm3bNlHAjmSXBAB+YBp8oU+L8JmdpwQL+?=
+ =?iso-8859-1?Q?f8vTGk8otm4bmTuIvfL8n1SDpPnf0hBwcyk0S/mwLFJW1akmjaZ4gx5KMh?=
+ =?iso-8859-1?Q?Z7RR5bRlVn7z2hHoeWwvgKB+rc+LvrvWkA8fxSfuDTQIgfwXZd8ZyuFq/4?=
+ =?iso-8859-1?Q?LNoPnE8Eozgx1k4D8BKgh3gL7qLNv1LLYizTwNUNESW8LnVr51MbZFzaR7?=
+ =?iso-8859-1?Q?vIWi90OCDokBDuGTnWURIcCHpaYsEC9B70WxdIkoieCipKO9N2sqSXwOfo?=
+ =?iso-8859-1?Q?VELUr4ZV2wNcNnjPyleH+WhWftUoAqcVs6+sh0efRx/jhydRgJbywk6/7F?=
+ =?iso-8859-1?Q?goTWVqM0UBZLo0rrYLphXtJ3hMfum/wPBMqgLPDFLUECLaNNidxwg=3D?=
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261213-uffd-hugetlb-fault-in-v1-1-11c2f8393dff@kernel.org>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMywrCMBBFf6XM2kGTQLBuBT/ArbhI0kkTaVLJQ
- 4XSfzfV5TncexbIlDxlOHULJHr57OfYgO06ME7FkdAPjYEfuGSccazWDujqSGXSaFWdCvqIkgs
- hj5b1otfQvs9E1n9+3RtcL2e4/2Wu+kGmbMVtplUm1ElF4zYVwlzCPgSM9IZ1/QLPXUBCnQAAA
- A==
-X-Change-ID: 20261212-uffd-hugetlb-fault-in-623368f1939b
-To: Andrew Morton <akpm@linux-foundation.org>, 
- David Hildenbrand <david@kernel.org>
-Cc: Mike Rapoport <rppt@kernel.org>, Muchun Song <muchun.song@linux.dev>, 
- Oscar Salvador <osalvador@suse.de>, Peter Xu <peterx@redhat.com>, 
- linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
- Sashiko <sashiko-bot@kernel.org>
-X-Mailer: b4 0.16.1-dev
-X-Stat-Signature: hrbegacjmdkkui3wbjhjto9bhrmbp4zr
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-OriginatorOrg: outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: DM5PR05MB3292.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6ced260a-3c63-429e-e405-08df5927b914
+X-MS-Exchange-CrossTenant-originalarrivaltime: 13 Dec 2026 14:45:25.3231
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR05MB9251
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Rspamd-Queue-Id: F0EBDC000B
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1797172119-944564
-X-HE-Meta: U2FsdGVkX1/QAhOZjLYCIxf9w8IicPawmRfMW3kYep9PNqoYuDQWF7/rp6XRWFLmuIIilVApUef3/pX8F6ummIZ57n4zWsCpd8aNLSLQj4lfmxcLq2qF7R48F9YFaPsDSFktCQ3e7XkhXayLmbTO8F0Dd9CpMf4UNyWs5OH9Tzp5SSr1sAxunjGvOkhAhFOplRg2tI/sFlZX0PzC6d2nnDXQkKgbTql1mLkqYQmuZtmX7QZvLJiJH/t9abUX+3jcwfpWvoQRIrfqVO4Q9ifiB0ugZVPCCnPr5Y0PfzRL41v/uytO503AOe5IKoeHMKpYunGU+BckvkL/VIuhtwlHaIkXtaDl+afRT0UT6A1Oe2qIb30m5tNejzhNnznEdqP7aZOdtz9ln8npVxXMFEiqpbo+owlOfdVCLvyg2+oUmYYbm7PdQQiN4Bj6u1yrAqPkjZiTnbDE5nkDNU3NQJvtinp+qr8xH8m2v3ED2fl7UlpIrT+bx3WOMZuxP7O5DoqXP42WL1TRMmZH/0IX/b351cb89kUZviVXfwif1H/D4vU2zZi8x5HO2gnH6ltVx9fb/wQF84Rr7jgK0LLk1+Sb8FSIPkmucTTpszvEW4SyXdZ/3jSvmn5y3HLQIFkeFlV0GwnzbnolKEzE1W4Owl3NOv7OLdPW/aICUnf4W+KzNDwI15oCjWWNDLbZTmvJVJRgF4Xa1gX7Beq+8eU1PgXzAJDdFBU6lvBJVsqTn0u3I93of3mVbHqjgtQlvNmwm6GU9CiU2bRj8LViZAYEXUhSzHa0P0u4NJU1ZJ4SyDKzT3H2qkdqXHaORWUOxNfVUvCFcTQwA7QQWYY4UqhSE0JiXsf3NT8y1/5ldMDPNO4bu3bCeHfEMSkvDDImEj5JdncGYQnFU/V3oztFdA1E2aENSArk/nirGJRtt0+YkA/aa1Ds9N03/quuLkssg6dwpJqf8oOsZElfgX7GxzoRnVt
- Z3jQuVU1
- KomZq7dDNHBRJY2lSAynKMWAbzTDx4LSSgKHi5OFOjJZ4kiEUjccWjl5HS04V9U88vuQtPKrYgOx6rOVbdXL6b9TmjIpJ6isuQjYt9YQQVvclDKnf7ccMGAOCL/d6b4I9JXVdESVncX6aylxiBlRJrK3zn4pw62SoNQMlQt7xV8rtFVlMDz/4qU+oHYK2Cq4NJgyP5ch3qEriVnMxtc4ukCMDFe4kMnVu8rEU5LpCqTgXE1aPeZKd5HJslq12ZRoMrRRMBsD0JvQLOjtsB2n9Wv9xDCIbqugZ/zEYtHI6A3bq6aor+gUfbsdM8+y0vWPE5MSBTH4DMfJ/bka7cpb3vi/VcLWIjXc2Al+f2gicdZq7Tzk8x6PFX39DsYbTNFEewHO30twXgYuAp4D7uZKxYkEs+zHWclgQWzLsztIpElcZ7Ob3hKdThB9klI0i9eoZNNm8FQu7YAQaYy4fAgVv1RkY2tp1FC+S6jTIwQ4Qrw6PcNr3Q/6+PRpvVvJEufFg/8SHsnbjQrLHXzth7IXSGnI9XeQARDQ+ue0atauFYv2LBcBzIP02f7JjFsVGTd3q5Y2P
+X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,TVD_PH_BODY_ACCOUNTS_PRE autolearn=no
+	autolearn_force=no version=4.0.1
+X-Stat-Signature: y8ep3gmtps5knbhh4dp3nwkip3btxcgb
+X-Rspamd-Queue-Id: C1D97C0018
+X-HE-Tag: 1797173129-606584
+X-HE-Meta: U2FsdGVkX1+5IFJ9p62vs/q9RsO0mLhXtqw+aOexosNPiR+P5NyOsVxxn+mgm7xA+j0YtOa/KTYzTbDUtcmCIN8GvCqUoDJk+D1ywQWMUybCZlVynSmz8LLKs6nJFoAXW/g9xZjdKgPaarcY2zkWIm2dYLcp0VKeYaU9CpJdseENYE744HIxzDALPwQojitHAbBRpjJO+czNd65L1cfJcH9JsedykFRVtz6hruY83PNUHv/r0hfVn1QVdt9LM1TcXnN2sb3Z1wKhcB1QvzeX9MSvBJkG9A3/zFnKFqRGWLXcKsyEhGDbsas5HwaWnoVhS6w7oO28ccfD1z/tvVUus0xLie+pxqmfUaMmXVWIv+E0k4V1S17nQTnvVlKtkwutc6uOf9VXFBzK+3ViYRe26X14+xs4yUvivqkERclu1QyJq3WkXrbZIinOSb1AtRUmug35XIk1BnlVDX1yS1QN64aIQAomvWCHjJRfr5GMQuNZIo0ZFW9ajwEGcLHU/J6NI64+UHw0x6BnJhAvm7lGW167F/TMZvKii0Q7kt5xuaFdRBk1cr3jbpfkEGI7U/8pK+l29nPMeFq66j9ezwDF/aSe0/uzN8mr4U2c2onJR4xK/nNiEsIX2XKBio2eWpFl88qjUjj2vu/xQuzx9zMW9ji7zcBj9so3NP/Vq0P8+qNtE+zK/j1DaeuXFlsFokIqUwBeHdaz00pLbnDFPaQvJOP249cDkilQLhugErk2pIW+4yY0AopgfeGkOiwACnhNqRv94MBPrBxh35tPRvoRpWyJn6RkMzJsmTfoQUdUjy5+uig9V7lotv4pdGB7VU4UVe0H5M9MiV/8m3eA0J0fLWQMziW0nrTJTU4LxPH4HfiSLi1s3MKBIOABzCoAf2rVwqFzKf5dzRFg3kSd2/nKYMrujHAGcg7OLmYyUjQwICbKRQMieT284V+uOLx8UwM9zpcWlJw7N4B6MPdEjON
+ d4CFWA1c
+ T4gzZDRVWj6heNZa9FZcQSp4nM0tkzp5pnaN8yMcRNqEfqCcu4Tzb+hmjREf/1JHDGTUB+MWejrB7Re4j37QyRizTzGu0PzN3lxNQdpdxniMbaczVpBr08TlCVICLZ5q1oBWPS9Y9T+ZbJdVdn6WPUDpD1gb9/M/KravFla4EIaQKsTXZl1iecXIMLEAcbYy0lYYYtowrRHq3vJIe36Yg0C3D4+JKjWAfBR9iOKTZ2Iitg6voVWVwMMxJUHmXUvkz42wW9QCN8GPM7eQd2MqYqy/COilZegpw9rwK6ZNkmVeowOj5pDrELGL7T2tupo1FRpbOU+nOsApmREhScjFfBHUg80yEsVQwwL9WnrSoE/sI+UI8iwiCuG3mkk/WEOSY+kHTDZNGXSTGTv6daS/GH7XQVAIaETwaTGpDXZIlWvo1Pcn7/ZhcrcNg4vGR0gjPgccT/f05b3oChR8rn6DumOpzlpaHs71dPC/v7sfixulmvQqdAC8I5FAs8TAUAAHopjZyQ90R8Dbd+62ytjW9/un5weTzAWgoXJTHe7CiFZM7lft6w+zTHsmwkTQdS00V4puo4Ntfgng8YOq6DCs49Uqw1uPfuCkek7VHry+oYh61Px+Ce9kcn5r8tpU/9GvOOppODcVs5nZGXQU/+77Rc4xuHe2MCrdOSd7n9PMRpHArqqT6t/sugdAdQJz2coUJYoI/wAU+KbnAH0POP8HPfSOaaJ+2CvJbpePNFuh6T6SiLfNqjh7v4Zo+IHCfgPpVehNmYMOVFWgkv1uBX5lucxmMhwDUx/36t62Wua+uZw1+spPgwGkWlkS/cUxiBwG9DnEnuF7qAWVxkzZ+umyJHEDOLQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -101,309 +183,95 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When UFFDIO_COPY into hugetlb can't copy the source with page faults
-disabled, hugetlb_mfill_atomic_pte() frees the destination folio and
-allocates a temporary one. mfill_atomic_hugetlb() then drops the locks and
-copies the source into the temporary folio with page faults enabled.
-
-The temporary folio is not accounted anywhere. It bypasses the subpool,
-hugetlb cgroup and memcg limits. When the pool has no unreserved pages, it
-comes from the buddy allocator and ignores nr_overcommit_hugepages. A
-thread holds it for as long as the fault on the source takes, and the
-source can be a FUSE file or a range registered with another userfaultfd.
-
-For example, with nr_hugepages=1 and no overcommit, 16 threads that copy
-into the same huge page from a source with a blocked fault take 16 huge
-pages on top of the pool.
-
-Gigantic pages have the opposite problem. They can't come from the buddy
-allocator, so when all free pages are reserved the temporary folio can't be
-allocated and UFFDIO_COPY fails with -ENOMEM.
-
-The temporary folio was added because a folio that holds a reservation
-can't be kept while the locks are dropped.
-
-Instead of copying into a temporary folio, fault in the source with
-fault_in_readable() and retry the copy with page faults disabled.
-
-Unlike the copy into the temporary folio, which faults in the source a page
-at a time, the retry may never succeed: it needs the whole source of a huge
-page to be present at once, which is not possible, for example, for a 1G
-source in a memcg that can't hold all of it. Limit the number of retries
-and fail with -ENOMEM when they run out, like UFFDIO_COPY did for gigantic
-pages when it couldn't allocate the temporary folio.
-
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/bug/linux-0c323c88-9e95-4ab2-a993-4753fcce30a4
-Fixes: 8cc5fcbb5be8 ("mm, hugetlb: fix racy resv_huge_pages underflow on UFFDIO_COPY")
-Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
----
-This is an RFC because it changes user-visible behaviour.
-
-Faulting in the source and retrying the copy works as long as the source
-of a huge page fits in memory. When it doesn't, e.g. for a 1G page with
-the source in a memcg that can't hold all of it, UFFDIO_COPY now fails
-with -ENOMEM after a few retries. Before, such a copy succeeded if the
-pool had a spare page to use as the temporary folio.
-
-Pinning the source with GUP instead of faulting it in would avoid the
-retries, but it needs a separate copy from the pinned pages, and a source
-that doesn't fit can't be pinned either.
-
-Pinning also limits where the source pages can reside because GUP
-refuses VM_IO and VM_PFNMAP mappings.
-
-Generally, anon and shmem can also use fault_in_readable() instead of
-copying with the locks dropped. This would allow dropping
-mfill_retry_state and its checks at the expense of an extra page
-allocation.
----
- include/linux/hugetlb.h |  6 ++---
- mm/hugetlb.c            | 72 +++----------------------------------------------
- mm/userfaultfd.c        | 33 ++++++++++++++---------
- 3 files changed, 25 insertions(+), 86 deletions(-)
-
-diff --git a/include/linux/hugetlb.h b/include/linux/hugetlb.h
-index 2d06d648b2f66..7e1f7e1afae52 100644
---- a/include/linux/hugetlb.h
-+++ b/include/linux/hugetlb.h
-@@ -144,8 +144,7 @@ int hugetlb_mfill_atomic_pte(pte_t *dst_pte,
- 			     struct vm_area_struct *dst_vma,
- 			     unsigned long dst_addr,
- 			     unsigned long src_addr,
--			     uffd_flags_t flags,
--			     struct folio **foliop);
-+			     uffd_flags_t flags);
- #endif /* CONFIG_USERFAULTFD */
- long hugetlb_reserve_pages(struct inode *inode, long from, long to,
- 			   struct vm_area_struct *vma, vma_flags_t vma_flags);
-@@ -395,8 +394,7 @@ static inline int hugetlb_mfill_atomic_pte(pte_t *dst_pte,
- 					   struct vm_area_struct *dst_vma,
- 					   unsigned long dst_addr,
- 					   unsigned long src_addr,
--					   uffd_flags_t flags,
--					   struct folio **foliop)
-+					   uffd_flags_t flags)
- {
- 	BUG();
- 	return 0;
-diff --git a/mm/hugetlb.c b/mm/hugetlb.c
-index 1247da08a90fb..b0c81b6ba275c 100644
---- a/mm/hugetlb.c
-+++ b/mm/hugetlb.c
-@@ -6559,29 +6559,6 @@ vm_fault_t hugetlb_fault(struct mm_struct *mm, struct vm_area_struct *vma,
- /*
-  * Can probably be eliminated, but still used by hugetlb_mfill_atomic_pte().
-  */
--static struct folio *alloc_hugetlb_folio_vma(struct hstate *h,
--		struct vm_area_struct *vma, unsigned long address)
--{
--	struct mempolicy *mpol;
--	nodemask_t *nodemask;
--	struct folio *folio;
--	gfp_t gfp_mask;
--	int node;
--
--	gfp_mask = htlb_alloc_mask(h);
--	node = huge_node(vma, address, gfp_mask, &mpol, &nodemask);
--	/*
--	 * This is used to allocate a temporary hugetlb to hold the copied
--	 * content, which will then be copied again to the final hugetlb
--	 * consuming a reservation. Set the alloc_fallback to false to indicate
--	 * that breaking the per-node hugetlb pool is not allowed in this case.
--	 */
--	folio = alloc_hugetlb_folio_nodemask(h, node, nodemask, gfp_mask, false);
--	mpol_cond_put(mpol);
--
--	return folio;
--}
--
- /*
-  * Used by userfaultfd UFFDIO_* ioctls. Based on userfaultfd's mfill_atomic_pte
-  * with modifications for hugetlb pages.
-@@ -6590,8 +6567,7 @@ int hugetlb_mfill_atomic_pte(pte_t *dst_pte,
- 			     struct vm_area_struct *dst_vma,
- 			     unsigned long dst_addr,
- 			     unsigned long src_addr,
--			     uffd_flags_t flags,
--			     struct folio **foliop)
-+			     uffd_flags_t flags)
- {
- 	const int vm_shared = dst_vma->vm_flags & VM_SHARED;
- 	const bool is_continue = uffd_flags_mode_is(flags, MFILL_ATOMIC_CONTINUE);
-@@ -6617,10 +6593,6 @@ int hugetlb_mfill_atomic_pte(pte_t *dst_pte,
- 	if (!is_continue) {
- 		filemap_invalidate_lock_shared(mapping);
- 		if (!hugetlb_pgoff_valid(mapping, idx, /* partial= */ false)) {
--			if (*foliop) {
--				folio_put(*foliop);
--				*foliop = NULL;
--			}
- 			ret = -EFAULT;
- 			goto out;
- 		}
-@@ -6654,7 +6626,7 @@ int hugetlb_mfill_atomic_pte(pte_t *dst_pte,
- 		if (IS_ERR(folio))
- 			goto out;
- 		folio_in_pagecache = true;
--	} else if (!*foliop) {
-+	} else {
- 		/* If a folio already exists, then it's UFFDIO_COPY for
- 		 * a non-missing case. Return -EEXIST.
- 		 */
-@@ -6670,7 +6642,7 @@ int hugetlb_mfill_atomic_pte(pte_t *dst_pte,
- 			goto out;
- 		}
- 
--		/* fallback to copy_from_user outside mmap_lock */
-+		/* Let the caller fault in the source outside mmap_lock */
- 		if (unlikely(copy_folio_from_user(folio, (const void __user *)src_addr, false))) {
- 			ret = -ENOENT;
- 			/* Free the allocated folio which may have
-@@ -6678,44 +6650,6 @@ int hugetlb_mfill_atomic_pte(pte_t *dst_pte,
- 			 */
- 			restore_reserve_on_error(h, dst_vma, dst_addr, folio);
- 			folio_put(folio);
--
--			/* Allocate a temporary folio to hold the copied
--			 * contents.
--			 */
--			folio = alloc_hugetlb_folio_vma(h, dst_vma, dst_addr);
--			if (!folio) {
--				ret = -ENOMEM;
--				goto out;
--			}
--			*foliop = folio;
--			/* Set the outparam foliop and return to the caller to
--			 * copy the contents outside the lock. Don't free the
--			 * folio.
--			 */
--			goto out;
--		}
--	} else {
--		if (vm_shared &&
--		    hugetlbfs_pagecache_present(h, dst_vma, dst_addr)) {
--			folio_put(*foliop);
--			ret = -EEXIST;
--			*foliop = NULL;
--			goto out;
--		}
--
--		folio = alloc_hugetlb_folio(dst_vma, dst_addr, false);
--		if (IS_ERR(folio)) {
--			folio_put(*foliop);
--			ret = -ENOMEM;
--			*foliop = NULL;
--			goto out;
--		}
--		ret = copy_user_large_folio(folio, *foliop, dst_addr, dst_vma);
--		folio_put(*foliop);
--		*foliop = NULL;
--		if (ret) {
--			restore_reserve_on_error(h, dst_vma, dst_addr, folio);
--			folio_put(folio);
- 			goto out;
- 		}
- 	}
-diff --git a/mm/userfaultfd.c b/mm/userfaultfd.c
-index d445749f97430..604ca09617aec 100644
---- a/mm/userfaultfd.c
-+++ b/mm/userfaultfd.c
-@@ -731,6 +731,12 @@ static int mfill_atomic_pte_poison(struct mfill_state *state)
- }
- 
- #ifdef CONFIG_HUGETLB_PAGE
-+/*
-+ * A huge page is copied with page faults disabled, so its whole source must
-+ * be present at once, and that may never happen.
-+ */
-+#define MFILL_HUGETLB_MAX_RETRIES	3
-+
- /*
-  * mfill_atomic processing for HUGETLB vmas.  Note that this routine is
-  * called with either vma-lock or mmap_lock held, it will release the lock
-@@ -745,11 +751,11 @@ static __always_inline ssize_t mfill_atomic_hugetlb(
- 					      uffd_flags_t flags)
- {
- 	struct mm_struct *dst_mm = dst_vma->vm_mm;
-+	unsigned int retries = 0;
- 	ssize_t err;
- 	pte_t *dst_pte;
- 	unsigned long src_addr, dst_addr;
- 	long copied;
--	struct folio *folio;
- 	unsigned long vma_hpagesize;
- 	pgoff_t idx;
- 	u32 hash;
-@@ -770,7 +776,6 @@ static __always_inline ssize_t mfill_atomic_hugetlb(
- 	src_addr = src_start;
- 	dst_addr = dst_start;
- 	copied = 0;
--	folio = NULL;
- 	vma_hpagesize = vma_kernel_pagesize(dst_vma);
- 
- 	/*
-@@ -850,7 +855,7 @@ static __always_inline ssize_t mfill_atomic_hugetlb(
- 		}
- 
- 		err = hugetlb_mfill_atomic_pte(dst_pte, dst_vma, dst_addr,
--					       src_addr, flags, &folio);
-+					       src_addr, flags);
- 
- 		hugetlb_vma_unlock_read(dst_vma);
- 		mutex_unlock(&hugetlb_fault_mutex_table[hash]);
-@@ -858,23 +863,27 @@ static __always_inline ssize_t mfill_atomic_hugetlb(
- 		cond_resched();
- 
- 		if (unlikely(err == -ENOENT)) {
-+			size_t left;
-+
- 			up_read(&ctx->map_changing_lock);
- 			uffd_mfill_unlock(dst_vma);
--			VM_WARN_ON_ONCE(!folio);
- 
--			err = copy_folio_from_user(folio,
--						   (const void __user *)src_addr, true);
--			if (unlikely(err)) {
--				err = -EFAULT;
-+			err = -ENOMEM;
-+			if (++retries > MFILL_HUGETLB_MAX_RETRIES)
-+				goto out;
-+
-+			err = -EFAULT;
-+			left = fault_in_readable((const char __user *)src_addr,
-+						 vma_hpagesize);
-+			if (left)
- 				goto out;
--			}
- 
- 			dst_vma = NULL;
- 			goto retry;
--		} else
--			VM_WARN_ON_ONCE(folio);
-+		}
- 
- 		if (!err) {
-+			retries = 0;
- 			dst_addr += vma_hpagesize;
- 			src_addr += vma_hpagesize;
- 			copied += vma_hpagesize;
-@@ -891,8 +900,6 @@ static __always_inline ssize_t mfill_atomic_hugetlb(
- out_unlock_vma:
- 	uffd_mfill_unlock(dst_vma);
- out:
--	if (folio)
--		folio_put(folio);
- 	VM_WARN_ON_ONCE(copied < 0);
- 	VM_WARN_ON_ONCE(err > 0);
- 	VM_WARN_ON_ONCE(!copied && !err);
-
----
-base-commit: 1bfff9916632e78274678a161cd701e73af2957a
-change-id: 20261212-uffd-hugetlb-fault-in-623368f1939b
-
---
-Sincerely yours,
-Mike.
-
+Multicast memberships, their source filters and the device records=0A=
+they create are not charged to memory cgroups, so a task can keep a=0A=
+lot of kernel memory outside its memory.max limit.  In a QEMU guest,=0A=
+an unprivileged user with default sysctls joined 58,500 IPv6 groups=0A=
+from 25 sockets on one interface; slab grew by about 39 MiB while the=0A=
+user's cgroup was charged less than 2 MiB.=0A=
+=0A=
+Patch 1 makes adding a source to a socket filter fail without changing=0A=
+state.  The allocation of the source list can already fail today, when=0A=
+the socket's optmem_max budget is used up, and then leaves the filter=0A=
+in INCLUDE mode with no sources.  Patches 2 and 3 charge the socket=0A=
+and the device allocations.  What a join still leaves uncharged is the=0A=
+link-layer address entry and the two copies of it that the rx mode=0A=
+work keeps; on the dummy device used here, that is about as much again=0A=
+as what is now charged.=0A=
+=0A=
+Changes in v3:=0A=
+- Rebased on net-next with commit 0376f17f2bfe ("igmp: use=0A=
+  copy-on-write RCU updates in ip_mc_source()"), as Ido asked.  Patch 1=0A=
+  now changes ip_mc_source() the same way as ip6_mc_source(), and=0A=
+  patch 2 also charges the list that ip_mc_source() now allocates when=0A=
+  a source is removed.=0A=
+- Patch 1: the commit message gave an IPv6 request with gsr_interface 0=0A=
+  as an example of -ESRCH.  That case is a separate, older problem=0A=
+  (Sashiko, see below), so it now names the MTU case instead.=0A=
+- Patch 3 (Sashiko): deleted group and source records made by socket=0A=
+  operations use GFP_NOWAIT | __GFP_ACCOUNT instead of=0A=
+  GFP_KERNEL_ACCOUNT or GFP_ATOMIC | __GFP_ACCOUNT, so a task that=0A=
+  exits at memory.max no longer invokes the OOM killer, and dropping a=0A=
+  socket's groups is no longer throttled by memory.high under RTNL.=0A=
+  IPv4 source entries are allocated with GFP_KERNEL_ACCOUNT before=0A=
+  pmc->lock is taken, so they are no longer force-charged.  In my reply=0A=
+  to the v2 review I said they would use GFP_NOWAIT as well, but with=0A=
+  that, 6,593 of 20,000 IP_BLOCK_SOURCE calls failed with ENOBUFS in a=0A=
+  cgroup that page cache kept at memory.max.  ip_mc_add_src(),=0A=
+  ip6_mc_add_src() and sf_setstate() take gfp flags, so that joins=0A=
+  made by the kernel do not charge deleted source records to the=0A=
+  current task.  The commit message now lists the kernel users of the=0A=
+  socket join functions and says that a record which cannot be charged=0A=
+  means a lost report.=0A=
+v2: https://lore.kernel.org/r/20261205081856.2229881-1-x-professor@outlook.=
+com=0A=
+v1: https://lore.kernel.org/r/cover.1795102467.git.x-professor@outlook.com=
+=0A=
+=0A=
+Sashiko also pointed out that, with gsr_interface 0, ip6_mc_source()=0A=
+takes the device from a route lookup but can match the socket's=0A=
+membership on a different device.  An unprivileged socket can then=0A=
+move another socket's reference on the routed device, and the other=0A=
+socket stops receiving the group.  That is older than this series and=0A=
+not changed by it.=0A=
+=0A=
+Tested in x86_64 QEMU guests on net-next 5d3c93171e62, with and without=0A=
+this series:=0A=
+ - W=3D1 builds of the kernel, of the affected objects after each patch,=0A=
+   and with allmodconfig, i386 and CONFIG_IP_MULTICAST=3Dn, and a build=0A=
+   with lockdep, KASAN and kmemleak for the runtime tests below;=0A=
+ - the optmem_max case from patch 1, as uid 1000: 4/4 -> 0/4 group=0A=
+   datagrams on the base, 4/4 -> 4/4 with the series;=0A=
+ - slab fault injection on the source list and source entry=0A=
+   allocations: the base reports success with the source missing from=0A=
+   the device filter, the series returns ENOBUFS and keeps the filter=0A=
+   and the membership;=0A=
+ - MCAST_BLOCK_SOURCE with gsr_interface 0 while the route for the=0A=
+   group uses a different device, blocking a source after an MTU change=0A=
+   that recreated the device's IP state, normal IPv4 and IPv6 source=0A=
+   join/leave sequences, and leaving a source that was never added=0A=
+   behave the same on both kernels; so do the IGMPv3 and MLDv2 records=0A=
+   sent when an any-source membership becomes INCLUDE {S};=0A=
+ - the memory cgroup tests described in patch 3.=0A=
+No warnings, BUG reports or splats in the guest consoles.  Kernel=0A=
+selftests were not run.=0A=
+=0A=
+Yingjie Wang (3):=0A=
+  net: multicast: keep source filter state when adding a source fails=0A=
+  net: multicast: account socket memberships and source lists to memcg=0A=
+  net: multicast: account device records created by sockets to memcg=0A=
+=0A=
+ include/net/addrconf.h   |   3 +-=0A=
+ net/ipv4/igmp.c          | 123 +++++++++++++++++++++++++--------------=0A=
+ net/ipv4/ip_sockglue.c   |  33 ++++++-----=0A=
+ net/ipv6/addrconf.c      |   2 +-=0A=
+ net/ipv6/ipv6_sockglue.c |  11 +++-=0A=
+ net/ipv6/mcast.c         | 123 ++++++++++++++++++++++-----------------=0A=
+ 6 files changed, 183 insertions(+), 112 deletions(-)=0A=
+=0A=
+=0A=
+base-commit: 5d3c93171e62a9892679b0c19d591533521a24bc=0A=
+-- =0A=
+2.43.0=0A=
+=0A=
 
