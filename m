@@ -1,149 +1,141 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 01BCD606A31D
-	for <linux-mm@archiver.kernel.org>; Sun, 13 Dec 2026 09:47:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E9EF3606A6A6
+	for <linux-mm@archiver.kernel.org>; Sun, 13 Dec 2026 09:51:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PgN957FV
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OqbqK9Mw
 Received: by kanga.kvack.org (Postfix)
-	id 25FDD6B05BA; Sun, 13 Dec 2026 04:47:25 -0500 (EST)
+	id 0E26B6B05B1; Sun, 13 Dec 2026 04:51:47 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 210646B05BB; Sun, 13 Dec 2026 04:47:25 -0500 (EST)
+	id 094556B05B2; Sun, 13 Dec 2026 04:51:47 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 1265B6B05BC; Sun, 13 Dec 2026 04:47:25 -0500 (EST)
+	id EC4CC6B05B3; Sun, 13 Dec 2026 04:51:46 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id DF8656B05BA
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 04:47:24 -0500 (EST)
-Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 651861C47BB
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 09:47:24 +0000 (UTC)
-X-FDA: 85538482008.27.30BFD68
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
-	by imf23.hostedemail.com (Postfix) with ESMTP id 7BBB9140006
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 09:47:22 +0000 (UTC)
-Authentication-Results: imf23.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=PgN957FV;
-	spf=pass (imf23.hostedemail.com: domain of aliceryhl@google.com designates 209.85.128.44 as permitted sender) smtp.mailfrom=aliceryhl@google.com;
-	dmarc=pass (policy=reject) header.from=google.com;
-	arc=pass ("google.com:s=arc-20260327:i=1")
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id C4BC66B05B1
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 04:51:46 -0500 (EST)
+Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 65990120D6A
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 09:51:45 +0000 (UTC)
+X-FDA: 85538492970.09.BC8C22B
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf08.hostedemail.com (Postfix) with ESMTP id 406D3160008
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 09:51:43 +0000 (UTC)
+Authentication-Results: imf08.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=OqbqK9Mw;
+	spf=pass (imf08.hostedemail.com: domain of devnull+thamrinjonathan.gmail.com@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=devnull+thamrinjonathan.gmail.com@kernel.org;
+	arc=pass ("kernel.org:s=arc20260519:i=1");
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1797155242;
-	b=X2e7ra2qAhjGbrrqh6tJ6v+OIi8fXcBFidgn2gJtnLPZIlTr7svTlL55xF4Mcu077V5pez
-	pYrlmh/cYtT8v5AarXO6JNuX9JI5nD3O0Gns+CdnxNxE1FKEIRmA3sE2shHscpT+Qqmh9B
-	xnRVImk0ZoKgSE7QQhV8yAH1LHfEyg0=
+	t=1797155503;
+	b=P9t/s79drtXfliIaq9SMU0F1YWdlIZ0VllNMrCGU4YkviMuHaE/URx8AeGWHV76zPey6Vb
+	VjCLoikSIPjK5ltDkvlgIwh+TDp7qcNt12paMkFb6zZsHIzKrYwtw2TCFlG9hFneGv7GeM
+	A3LZc6vAdHy2jNyC57kzH3jdpYxZGNM=
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797155242;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797155503;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=1cHxa35iZ51XM/5DP7zIGnvOpZOANvuWmE57y9DemLo=;
-	b=4MckcQ59j0M6yVFJK25jR7NN/+WdJUH+VhpfZKkVCa29btl0sZ3jUl/TLyr+V0bHYOvigH
-	zWzw6iw9wVHbhNnDlKjp843wdvpE/mzUKnRTLCGE4PFWLZjHZORheIkL7i3uYaiYkhxiAE
-	HspcjmTsU29TCWg8Kj87V+F4GflC/GA=
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=J16c/YYPxFwEztklg4lTLgOuX5il873lFNgY+PLRcfA=;
+	b=cgsvJ4k9dBb+qlNHHm7ATvFw7gwCUncLEehyVxoyMIwi8c+PQt7Q6BjZxulw09dETwuqm0
+	qpvNVJpGetC0gAdcMSzktzDy6INz0zQGHR5IVZJah7Zrq+35yMJm+m7mlYny8mPNOXVM87
+	83y7vNboC2SzYAgIN1JB3fyNJSfU5xk=
 ARC-Authentication-Results: i=2;
-	imf23.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=PgN957FV;
-	spf=pass (imf23.hostedemail.com: domain of aliceryhl@google.com designates 209.85.128.44 as permitted sender) smtp.mailfrom=aliceryhl@google.com;
-	dmarc=pass (policy=reject) header.from=google.com;
-	arc=pass ("google.com:s=arc-20260327:i=1")
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bc1bb3e785so10001955e9.1
-        for <linux-mm@kvack.org>; Sun, 13 Dec 2026 01:47:22 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797155241; cv=none;
-        d=google.com; s=arc-20260327;
-        b=j1GDmNxU7e3KoE1VI56dVBm92ecVfwhJ9xbOJZUuvjCYg6smVcmkZT6hQsVZ8nuezI
-         li55k9Tp6tjMy1Freq9cwINlNiZKxstvYHyplq1cA7LBjCc/RnOlzvnLddkJIe06jaTW
-         NSzrB/a1adLyhMpQqqTHk7bHIjtn/2T3DIGJtSxG8v8bL8BVoeILTeqO8KXf1brVWGwZ
-         2FuyHjPx+3Z4ZBPyNYE5nAUQI1LbgukqBL+Strg5a17XqEdqKRXqjizw7yNKcnePBwno
-         /7GqpzDQ9WweIHM4G/W3FMqBhZ6q9x8lqDzIKyC2z7XwYKwpZbQIDLJTNg0LEdQGOQ5U
-         QSkw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=1cHxa35iZ51XM/5DP7zIGnvOpZOANvuWmE57y9DemLo=;
-        fh=H9zfQaO0JVDJ6BJPML+x5ujQ0rrNEaycF3G1FmvauF8=;
-        b=cjhHSpTD56e35zxQobGEo7k2a2zHaAGqTGmkSYPCMeduGIRv0jWYg5HhX7KTsTTo7G
-         K/ePPF/Zc+KWwGHyxQeGKbex5YhkwUuLSpW8ZWChiFP6Ye0CW5VxCjCSbPUskB0+9OQJ
-         H1v4KhwHweaO4z9OTg7BqaU6ABedfKBAl/uIyGArARDaukY/qBcOELf4ftlL518Oh72G
-         dinPhr1Bq7HlxFbTpYdXIfblWbSvEH8+q4sVL03oaEZk39E+kMav44cBL1WaHDl3amQH
-         LuTtGQPdzoVrAQR22yybOPasUr9nqArlAhu81X2Bvwyg6JkUhae4oLV14OBfpX2vElaq
-         IZlw==;
-        darn=kvack.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797155241; x=1797760041; darn=kvack.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=1cHxa35iZ51XM/5DP7zIGnvOpZOANvuWmE57y9DemLo=;
-        b=PgN957FVzEFl3paty4DvpD+aHKebRwxadz0AwpshXV5zEbBGeLXLTuBw87aWy4XnKF
-         8HTFZI2kqrWCNR7/5BwUMZciq6inmNqpN1a4DTo5DehM0ODuUeAY86uoSHPIUkpAQT9l
-         wUMHP4Yi/IQUxTrVxmL5Ph+VoPGnQ4WxGCqDAloy9syKJhP9SWb9kta9hiwLN9QUMEdR
-         ljKqJuptB2Gp/tie4Q7bYQEMGlAw7sGz0gJvIALguY+pXDQdXOscc5tf95cGKjXZMrwa
-         4OZERME7iZpo263pUiV315Fy5pkkWfZsruEWZQbohj1iTGSbnBLaAViqNzqIMxJ9dwiR
-         KCdQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797155241; x=1797760041;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1cHxa35iZ51XM/5DP7zIGnvOpZOANvuWmE57y9DemLo=;
-        b=p1+4PnJSHctBwVTvJMwDnm3UY78g5mCCXFXeFNfaBhjBGK7nCSuuFz9+6shQ726w+o
-         hwiBEQDbG52MSiXBSj2ZrRQey9akPPvtrUO/BV/vQ19CUUL3AFfA9iLBGtGbbGVpQ+/g
-         273MWw340oohCVsur3mZG06iOkaGfzhsdYdKd819fu4h6z0LmnTIH+lxioxgbiaPjBsp
-         z3y/pgOrXAbQlIiadR43hucG4omTaCcmfVgJcdDU5EmLweslowitc0/kZMA4ZFMaL0FZ
-         eFhhfB68GvO6yf5TKYaPs4h3dPHYt6fUe8Rugf3dUrdOWYvM9fQ67wE2tatznUFTwRsK
-         aGfQ==
-X-Forwarded-Encrypted: i=1; AL+hErHszMYUGfeXWMBQMBDRReY8RfM6QqzA3QICbAoKIGgKjFN+yh1ntKDMS1vJZXvxmxzJVXTRKDXsZg==@kvack.org
-X-Gm-Message-State: AB4q+uHL+pUXbyNJUlyX5V6MsT2SvRR+vD4z4pu9EvQYlBwVeQ5qLtFD
-	3UUcit62DIl/5dIvaXHvzRqc/DBYnpHRyO8EVF9AH0fvBpaMZoFANJo1P+l9qjekT9NN+EiDWbM
-	AfdQrj1pNzdZyw2UuybZsuNtmctIH7x8gDFBgPxQr
-X-Gm-Gg: AZFdTZfXUGkxgemzTU6bG7kvxq82rsNAUdq+zcLD7B+saoLQSQpExfUkqkPMwscWdEP
-	FcZFwdjZBAWkLH6s8RTv7D/PxYfabhRsJVa3gfcZobdwi3UAvxk+xBZzMo1gcnNW6VM6rPL6ynp
-	tr+cmEu1MtIIxSK1W0apmBuFDlsDLb0U1p91nZkcuJtFjRc7gbcZ89YI+Whe/A5fB3eCYyX+vQ5
-	OTQcMrrBlYcdSgaHIUVeFcpDIRoKNxzb2MBiVcEArscrUJSAmjBFTCgOk4DE3l8Pwlg1P/8pnCi
-	k8IZy73b0c5cq8kt/Hjie7Pscjg0B2vUTRgdj2V+PjmZZFJn8Qsigvr4qMQbT3shv9Wm4WrinuJ
-	hRWMFaCuqRfi1zPpFd2D7IPeBARFn9Eel/7saTntvR1Sh3Ih+wffQZ97ECbpwAD7cTo9stKac4S
-	8klvRer/3SHl+IAtr6GNV7JbHUfobxDY3mYw==
-X-Received: by 2002:adf:e19a:0:b0:4a6:d298:832e with SMTP id
- ffacd0b85a97d-4e4e5e271demr6609836f8f.45.1797155240490; Sun, 13 Dec 2026
- 01:47:20 -0800 (PST)
+	imf08.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=OqbqK9Mw;
+	spf=pass (imf08.hostedemail.com: domain of devnull+thamrinjonathan.gmail.com@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=devnull+thamrinjonathan.gmail.com@kernel.org;
+	arc=pass ("kernel.org:s=arc20260519:i=1");
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 774DA60138;
+	Sun, 13 Dec 2026 09:51:42 +0000 (UTC)
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797155502;
+	b=qQzYlgL1/RZgzDeWOKP3VtclqL8ZjJkucTQyCyDuoC/P1XDvqYM7d8xz+mnXngtyMIEb
+	 a6D0olWCjyau3DrfQPd2K0dSC73B1cmCHrKQ9UbOOsoIy668y5wrqsSCi07vhYm29SuCy
+	 QcasiV3zj1rZ3OhfbBNOPZG9zOxCHr0/njuW51SNWJQuv9+zZPWZkVVK6fdOzl28lFxa6
+	 heW92zMUf8eSPpayE7ZDwKmNviLfiyOp61dhlilDx/xVHe1FvAPeclT6607q70Hdw0/61
+	 sTGpethyHjI9Dex+dZF3is4WLuSt6ujV+yh72R6++cuZ2rda9q9m5SGmceXlEkKwSKg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797155502;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=J16c/YYPxFwEztklg4lTLgOuX5il873lFNgY+PLRcfA=;
+	b=lcbA1NHH200nRjq3opmQFlvAAAPYxX6CglmYS9uhs96yV2121FOi/4chNw3Q3JrtRPDp
+	 +ApyBxxPXgec0TVGh84y0eIJCk+vs2c6hdw1faemEtzZbqc1UOXMi0ar+A/Wo0WkLWexj
+	 2NhdHKbFr4Fg7zK7dXk3qNCnLKd2QOmIw5mYHSfDt9BDdxxwRuvMbXD/cGSOYJrYOXCxt
+	 tbOk6y+96Ifcy3j/Ol9o9RofNfTLzibsr52CEaw4X3Gsd1at6gs4wk88chbG6CZalAIKy
+	 dNH8FHE4i0w5T/hE3qsBwxRVAvHhQFI/Jq1xrOZZRSyurk8ubLA0onUBtfm34dat5vg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 7CF561F00936;
+	Sun, 13 Dec 2026 09:51:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797155502;
+	bh=J16c/YYPxFwEztklg4lTLgOuX5il873lFNgY+PLRcfA=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=OqbqK9MwL0go47rq2uaEf/umnPDpQ6eGc+TZvRpFWvWk1BOiQL4L6GiHPKhYKYrVX
+	 FhL9CemSdHb+Qm1OXlsxPIF5/XRLcjQRGmmVUnmPKic/mkNO1mSdmqv9U2hURAs7kp
+	 e8p3yC7X4VOS4SvU8TRZzGtyjEUob5jX9+9k2J8d3OO+hY+lUl6ctpmGEJIwuCdP1Y
+	 eZ8bNq84gmvCCS8ryOrfEN5q4aSNEMxB+scEe4Xca9JHFb8Pr4LtkecWjwt/orzhIM
+	 2RbkkwSyUC6QVt1ZRaHzUlGgOBJQy055MfZZfMdjR2IccVW+99RknNIIy4GlORADpg
+	 aVlkQCksaCmBA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id D5D2F53422;
+	Sun, 13 Dec 2026 09:51:40 +0000 (UTC)
+From: Jonathan Bastari Thamrin via B4 Relay <devnull+thamrinjonathan.gmail.com@kernel.org>
+Date: Sun, 13 Dec 2026 16:51:27 +0700
+Subject: [PATCH 6.12.y] mm/mmap: fix VMA iterator range after a failed
+ retry merge in __mmap_region()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261016-binder-memcg-v1-0-d659b8ae088b@google.com> <2026121206-helmet-uncrushed-fb78@gregkh>
-In-Reply-To: <2026121206-helmet-uncrushed-fb78@gregkh>
-From: Alice Ryhl <aliceryhl@google.com>
-Date: Sun, 13 Dec 2026 10:47:07 +0100
-X-Gm-Features: Aa3M54oiUMAIw0RPwbXZVWYqempElWD-1u9ePZDt2iBhJNZph_XDN6icIj37Z1w
-Message-ID: <CAH5fLgiMVGJriauvK_M+4eG4MSCcgETx6iAutabhECxt2mvqMw@mail.gmail.com>
-Subject: Re: [PATCH 0/2] rust_binder: charge allocated pages to memcg
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Carlos Llamas <cmllamas@google.com>, Lorenzo Stoakes <ljs@kernel.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, "T.J. Mercier" <tjmercier@google.com>, 
-	Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
-	=?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
-	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
-	Trevor Gross <tmgross@umich.edu>, Danilo Krummrich <dakr@kernel.org>, 
-	Daniel Almeida <daniel.almeida@collabora.com>, Tamir Duberstein <tamird@kernel.org>, 
-	Alexandre Courbot <acourbot@nvidia.com>, =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
-	linux-mm@kvack.org, rust-for-linux@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Stat-Signature: qkm4bmzwmxdbqdkhkebxm7i3icucdef9
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261213-m1-mmap-retry-v1-1-9ed164569106@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MQQqDMBBG4avIrJ3gREhNryJdiP62s4iVSZGKe
+ HeDy2/x3kEZpsj0rA4ybJr1uxRIXdH4GZY3WKdi8o0P4qXlJJzSsLLhZztjarrYxTjiASrNapj
+ 1f/96Ck682+l1nhdqWwlDZwAAAA==
+X-Change-ID: 20261213-m1-mmap-retry-ed089899ce7e
+To: stable@vger.kernel.org
+Cc: Lorenzo Stoakes <ljs@kernel.org>, 
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+ Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, Sasha Levin <sashal@kernel.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, linux-mm@kvack.org, 
+ Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797155500; l=3449;
+ i=thamrinjonathan@gmail.com; s=20261102; h=from:subject:message-id;
+ bh=Uhk5gbG7V8dC2ROCQAgu5qPBGGZ76c63dbsE+u+W/sY=;
+ b=29JSJJtQSr57H7czqlARZDSRSDS5Dct7eleWS8jLQK2MnPldLTSJkyWABVSom8iCcm1DY5AhQ
+ kuJqNeGeiwDCMZEdS4ZfwOXcg7g79LiDVw5rAzFdLcuUNoja5f0sVGk
+X-Developer-Key: i=thamrinjonathan@gmail.com; a=ed25519;
+ pk=mr0q5PZVaUIrv8WvTxIfK7QVcAiRSYI8hOByBQL1ZRo=
+X-Endpoint-Received: by B4 Relay for thamrinjonathan@gmail.com/20261102
+ with auth_id=1383
+X-Original-From: Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
+Reply-To: thamrinjonathan@gmail.com
+Content-Transfer-Encoding: 7bit
 X-Rspam-User:
-X-Rspamd-Queue-Id: 7BBB9140006
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 406D3160008
+X-Stat-Signature: hx1ekj3ahzy4ncbiukifubsxxjbe6q7q
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797155242-853357
-X-HE-Meta: U2FsdGVkX1+bspWcpLQrMZbtnTQ6nNZyGpwXAIBobiCqt4KaRpYY0T8fSW29qP8qTxG+b9NURYpLf+pVzW/D27NI+R25+maNZovOWvyuzf6XuZWjzcG/aqSROPv5BN5bVzDXYOM9nDEewblyp6iM5cxy6xkCNn4L8Er2qySFzbyY73Zr4n4PJji9OwQzjHq3u6BBlAKIZZpd6R5SX6dC1bCR/CqS9OkBl7mO08a7gZWBxLfolknIYToGOaM0KuJUJpTNgc9A+nZWWHiphe3a/NntwOR9Y8ptJbA8L/fQ7lCX++ma8U8cCrIy0OAxP6MiMMbhVxhXxNlfm/sH5WHKH+HyO51TNCrl7O2YTxymL0wj0gfuxX+MmKEp0AN2OmcLeZ420PEkdN8IkMsehOia4DCtBVwsF0hdz14nJ1TDUx8AEtQzMSwFIb/bdTgKR8F7qyfgFIZ480OuAERCE/wNVQj6iKbsMtMchqp25zh96O3A9zJQoVA0eBuGCD+JT7ooAPL9M2utjyJxAvCRyMGt3Jo4hv3VKEyV9GxbALLahB3IfKmyc/ueSM9zJWirDWQosOJJGPdP50hGIOJWa5L5yXWL+5FDp6xiIkekdnYkutgX/YafKcjNHxz5MS26WgUIOc44ImpDvXstWJbgxlZAac1aUbZE9GQsLxKxM47DRgsnGLAg+aSLggiRcvXKu6M7u5Uf37sbj5dx220ONiRzvBS/M6skS5ffB8CWDd/ZFR3Rr7xClTqs62OXdpv56NgE6TavcyRc0eogsmpKyd+p0Mv8euXgwchdqkK/Up0+PGMXTbvm8mdCce0zGkC3CSpbtckG8TkEdV2LhgvIQoN+vaXjDI1xNryCowkt4PJ7APYv1MLlPz+oCGM8ggYmFWXqMSbkdYcK/KZIJFZ03nSVjnopqLYvfEG047VVysX4Nida05NQ9plTVULrHTkkxbYuGeW3pHlDS+KadsNkABf
- 3FPiCCnv
- dm2QQ90lzHLawcW4P/Gkim7+EEeeUH9SsDbIY6/i2KhvUjUDXoMeYlJ/i3zxzcPxDLhzHOlKyO9Dt3JkImW4OJ4jDQdmsAP/uxQzMgdkTiaCmwfiHN2XAy+q76owXjhjc3g0aETW8Ke5bGyWVaxJztCXHvjey0wGmcsYoxDUATF1ozyTAoONDRqwGojYigf8k78OxsjPZdEFfW87hBiuw7B9SqTLD0cY8i4iwE1OyTNTShbRnPU/weVw2CxhnJxVe1if+TVRWFDwT7qV/ACY/AORCV9ltZWH3KgSw+cmHQTnjwDkp8LEKRtr251A/+zqfnJkIZlb50n/CqXm2VEg9D0tGEYxBNFaCio+pdhYTQUH+nDfnaluwAJe8WgrZxSXvCYlB/gjPVgYJr3IFIp/b0eeCwybAlaJyHdd+OCGgoX2+SpPU4EHwNaaUt6Wku/UcSUg6mjNWlrg8d4Nl8z358i1ug70S06HpxWQF9lodf83gRReCeA1L/jRKuVzEQcdYuxJlurlTd9p7QraYa4571KUqutBMlrdpQuJ0X/jOH8kAbqajK27nDzNE0vviaAP2jn8ypwMQ23G0nb4Ke2bnsmFohA==
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1797155503-310658
+X-HE-Meta: U2FsdGVkX189EdPXdsJxCfIsh0sifPgo+VmOzRmsdIm3Fl1cScYJr8vVnaB11ZbVAkNt/T8f1x90yrgDvBeyCPLf9ECP6uWsFlSPiplEUMP6khZknjV7IwUXkkMKgp01rZLeJjLxN1oyfgFARkO7g0BVSupOqkyvT6jSS5xz4jc9DJ/i9H0hRJq1rR91UUYuLV4h8Gud0N/Td0i+SaNaJpKAeTMQjdBSiiV/zRtVNJeNHSUYlPBbieABVORXApzKUHwx9lvYBcVtm/9bT4GnZ0ayPtMMGGs82CLOYvRk7UD7yi/hYtwC8pKe7EOu6/3h2rpLj4m9RvkMZYejjHStcImUJKAg6ggdjXVAoLxK5xQfR7LLCJcoA/Zk2CTVYSkLrgePtVU8zeZw/ywvXReHK+QgZnVBwGLgt/g2P52bGBILt+IsEttUwz31AAyVyvikeNg7/Nht6pHetcXsAb1Gl9vp9G+eDQhANOXlsnvQRPnZOhKbwiiq1sxROQobdnyWBJNop1hivjb1z9K4pQ2f70c9pHyBg83cyEWU26TlWYmOcMDEEvzpcBdZ7djerLEPchuCZXABWYXbTNPZJD43rGqSk6+cSB2uhe4WgAIJSgQgta6oJE4tunMbfEzOBmBlAG9sGvYhQ5Nmf3CzBl4psFB/cqGdsLjWIUWregPNVUmcsdy7FMYw4UXR7sbnwDLY9LCPY6kOayfJR5QvusNwgY40l5Aku7+cXo8mz/piWtPqieXcn7vysEwc7Zjw9gXUrX4dQUOAxsqxBgHP4QMUor5A7jk3D55L0Az0f1uAkOHhI5S+I47UyHDwL1rYYssIJAqQk47no2XaErJAf9QKokaSkcMvWjiVMV5l1WEuW8kyRghJIL/7dIA+7h3iydeeUyEWcdnSEqro9No/S5EZtz29kjP7PVfThug9VPjhw8gWDNLtfdxO+cxSnNYBVbKLi6pH/UZXR+NkJoJKSU5
+ M3scDhhg
+ pqV3i53FdsOZGI2VeywoL45rOJHJXwPkzLLIevKzMFDgmrV1UcWxmIcyeqKMAeeYZddGct/HIyZjczZHHgP7tCbCQznN2esUwSzFCNd167160uUxTXSCnWN90/TcPG8YnhqSyMGbeZMb5LZPy8gdPeLu1uT09qIW/M62GqdScCIREJ3Y0q2vlxE+8Rh0KPmozErb7nQBjC+q0gXqNZXwZPIaoRdM4E0ayZzadefKwWf6Oz+jgGSJEgep+mJ0SisX0kuUr1qas+7iixXGbmSvOCim3nKl+7sIXwN7+1JJXf7HufrDDZ0eWhXFJvkyEkNrud6Z7YRnahrXXC44AktB6BPWOQypOm9e12bDHRZx+q8PMeF5DGWxYoMJsaSCm14Q9nz56FVtsq+bvO5hhEE2hs0LUfJfUJ9ZdCCossGleO+ComXrVJVJgkpA1k2palph/ExMqd3Me+n/cS7J7zaTUo2LCRS7QrfCZmwrhvuqeBzj1yc7Ytj2vuPnQAvB4twjC7TFuW1U4gVCh6Q8ZIKzRAQulcGYpaeLPCKCQKP/xLTeMzUhoBBE35pF8phJIHVeMo11/JmEDLimrWtMdC9uGT46RkLAJmPJvmIDsCdZp4iIAOuhLMN5vqJPAfAv+Uguk1qBnABH/HsGasQHizGgLULhew6fO1aXmJjn+swKqMz+pZJGHTXiyVtJvFfIW8cxByHL9ABhkLzWaW+AyXOzg0oky8ZjM6eDEqkOmCn0y5Ayh6MpRaZkJonpwSUgqNxQJCL5NmJFJK39Iwx75ZBgpxDKX3367pEbBbxbzrJkiyTQCPoKsS9AWdXPApDz3tm/vbcR6bMv0M8kuZ0OJFEQytaUQ/6LLs1iN0i8GijO6QBaWBTmZRDy5pyddqyWdXopul7yHh9Cjv8Yz/cKIKbFQ+Khyv+EMT3q3lcTHDJ2Fj0l9gT7aEfvOkvh4HvSY7IuqxZ9tDzASwt/iyPZkXzXagAlKrwHv
+ Cl0FBmnI
+ v6MZvj2lpakkB+Ef8tg6DFX6ch9VXJ+ua5P8iFmLr54=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -152,29 +144,85 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, Dec 12, 2026 at 8:06=E2=80=AFAM Greg Kroah-Hartman
-<gregkh@linuxfoundation.org> wrote:
->
-> On Fri, Oct 16, 2026 at 01:30:15PM +0000, Alice Ryhl wrote:
-> > Pages allocated by the Rust Binder driver and mapped into a process's
-> > VMA are currently not accounted to any memory cgroup. Add
-> > `Page::alloc_page_memcg()` (using `put_page()` on drop so folios are
-> > uncharged when freed), and use it to charge newly allocated binder page=
-s
-> > to the target process's `mm_struct`.
-> >
-> > Signed-off-by: Alice Ryhl <aliceryhl@google.com>
-> > ---
-> > Alice Ryhl (2):
-> >       rust: page: add Page::alloc_page_memcg()
-> >       rust_binder: charge allocated pages to memcg
->
-> What's the status of this, can I take it through the char-misc tree, or
-> does it go through some other way?
+From: Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
 
-Hmm, looks like the dependency is now queued in mm-unstable.
+When ->mmap() changes the VMA flags, __mmap_region() retries the merge.
+If that merge fails with -ENOMEM, it falls back to a __GFP_NOFAIL
+mas_preallocate() so that the following vma_iter_store() cannot fail.
+That preallocation relies on the iterator still describing [addr, end),
+since commit 3cb721578ad9 ("mm/mmap: fix __mmap_region() error handling
+in rare merge failure case") dropped the explicit vma_iter_config()
+there.
 
-I will send a new version of this patch, so you can drop this one for now.
+Since commit 97f295d2d436 ("mm/vma: update VMA iterator state on error
+in new VMA merge") in 6.12.119, a failed merge that moved back to the
+previous VMA restores the iterator with vma_iter_next_range(). This
+leaves the iterator on the range after the previous VMA. That is the
+gap, which can extend past end, or, for a MAP_FIXED mapping over
+existing VMAs, the first old VMA, which is still in the tree at this
+point. Before that commit, the iterator was left on the previous VMA,
+which is not [addr, end) either.
 
-Alice
+The NOFAIL preallocation is then done for the wrong range, and
+vma_iter_store() writes the new VMA with a store type computed for that
+range. In the MAP_FIXED case, old VMAs that should have been overwritten
+stay in the tree after vms_complete_munmap_vmas() frees them. This leads
+to a use-after-free of a vm_area_struct (for example in acct_collect()
+at exit) and to bad page map reports.
+
+Set the iterator back to the new VMA's range before the NOFAIL
+preallocation. This also covers a failed merge that did not move back,
+where commit_merge() left the iterator on the merged range.
+
+This needs an allocation failure in the retry merge, so it is hard to
+hit outside fault injection, which is how syzkaller found it. On
+6.12.121 with KASAN, the reproducer crashes the unpatched kernel and
+runs clean with this patch while the injected failure still hits the
+retry merge. The mm selftests map_fixed_noreplace, mremap_test,
+mremap_dontunmap, mlock2-tests and madv_populate give the same results
+before and after.
+
+This is a stable-only fix. The retry merge in __mmap_region() was
+reworked upstream after v6.12 and mainline no longer has it there;
+__mmap_new_vma() sets the iterator range right before preallocating. So
+there is no upstream commit to backport.
+
+Fixes: 3cb721578ad9 ("mm/mmap: fix __mmap_region() error handling in rare merge failure case")
+Fixes: 97f295d2d436 ("mm/vma: update VMA iterator state on error in new VMA merge")
+Cc: stable@vger.kernel.org # 6.12.y
+Signed-off-by: Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
+---
+Stable-only fix for a 6.12.y regression; mainline does not have this
+code path.
+---
+ mm/mmap.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/mm/mmap.c b/mm/mmap.c
+index e2c51c6ed8..a62c130ffd 100644
+--- a/mm/mmap.c
++++ b/mm/mmap.c
+@@ -1515,6 +1515,12 @@ static unsigned long __mmap_region(struct file *file, unsigned long addr,
+ 			 * ensure the allocation for the store succeeds.
+ 			 */
+ 			if (vmg_nomem(&vmg)) {
++				/*
++				 * The failed merge can leave the iterator on
++				 * another range, so point it back at the new
++				 * VMA's range before preallocating.
++				 */
++				vma_iter_config(&vmi, addr, end);
+ 				mas_preallocate(&vmi.mas, vma,
+ 						GFP_KERNEL|__GFP_NOFAIL);
+ 			}
+
+---
+base-commit: 9d1a0a88d90ae4f45ec1a123b0a20ffd35ae54e4
+change-id: 20261213-m1-mmap-retry-ed089899ce7e
+
+Best regards,
+-- 
+Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
+
+
 
