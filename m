@@ -1,93 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3471A606A338
-	for <linux-mm@archiver.kernel.org>; Sun, 13 Dec 2026 08:54:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 02E24606A31D
+	for <linux-mm@archiver.kernel.org>; Sun, 13 Dec 2026 08:54:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=K3Lg0fBW
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=Q9TeQfWS
 Received: by kanga.kvack.org (Postfix)
-	id 518D56B05B5; Sun, 13 Dec 2026 03:54:41 -0500 (EST)
+	id 7AF6F6B05B6; Sun, 13 Dec 2026 03:54:43 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 4F0A36B05B6; Sun, 13 Dec 2026 03:54:41 -0500 (EST)
+	id 7617B6B05B7; Sun, 13 Dec 2026 03:54:43 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 3E3A36B05B7; Sun, 13 Dec 2026 03:54:41 -0500 (EST)
+	id 628FA6B05B8; Sun, 13 Dec 2026 03:54:43 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 7972F6B05B5
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 03:54:40 -0500 (EST)
-Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 146491C481D
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id DAEFD6B05B6
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 03:54:42 -0500 (EST)
+Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 6AF211A0CD8
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 08:54:42 +0000 (UTC)
+X-FDA: 85538349204.16.E22B068
+Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
+	by imf28.hostedemail.com (Postfix) with ESMTP id 73418C000D
 	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 08:54:40 +0000 (UTC)
-X-FDA: 85538349120.07.0EA5739
-Received: from mail-pg1-f178.google.com (mail-pg1-f178.google.com [209.85.215.178])
-	by imf01.hostedemail.com (Postfix) with ESMTP id 3A1BF40003
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 08:54:36 +0000 (UTC)
-Authentication-Results: imf01.hostedemail.com;
-	dkim=pass header.d=bytedance.com header.s=google header.b=K3Lg0fBW;
-	spf=pass (imf01.hostedemail.com: domain of songmuchun@bytedance.com designates 209.85.215.178 as permitted sender) smtp.mailfrom=songmuchun@bytedance.com;
-	dmarc=pass (policy=quarantine) header.from=bytedance.com
+Authentication-Results: imf28.hostedemail.com;
+	dkim=pass header.d=bytedance.com header.s=google header.b=Q9TeQfWS;
+	dmarc=pass (policy=quarantine) header.from=bytedance.com;
+	spf=pass (imf28.hostedemail.com: domain of songmuchun@bytedance.com designates 209.85.215.171 as permitted sender) smtp.mailfrom=songmuchun@bytedance.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797152078;
-	b=JmYpcK8/eydn1mtr+LldjVqyCzqZzQWOLoeZwt9XhADeB569VEfEWah7d1DPyrpNTG4O7P
-	lP6N6p7mtSdlysV6CAoMhLf62t8CXkuntF484bvyYoCvnqTNR5lGkq1raTwqviwhdfhcsN
-	eKtdbPiVWeR/QLT+lZEgoQDNrnHFNLs=
+	t=1797152080;
+	b=5Ocm3aWz1aWbECikylJDtJqd26SYqquk6q3Nux15qINaC57/tWdvcNPNJxQazWqeiC97mr
+	zsZ9bdtfoo6lzvfGVstWhgLURUOBEZlbGHa392KYMkzkJIrlzibnfFIm4014ZRR0z+GSiH
+	ItWU1vYF4oWRlh2CJml3IAJVlS9Z+90=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797152078;
+	s=arc-20220608; t=1797152080;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=O+gpeMHvWS+3H9WNQ/9atb6f8F0HFVk20SQnbUMxjFg=;
-	b=5CKoTVJp2xIUkmBmWsl4HK10MZhrnOGHPVpuKoU/kx2quqE06QtXEfilQAYEqXIlAJepos
-	84Bm+Ln8oQXJc4+Yd0GPwuGDK0n/T7x939DjS3rtjI5vuCLZ1MaW3nplBfyh/xYW3hEjIf
-	Yy1TlujzuBfSCsOSnEpeRC6sHiH9msE=
+	bh=IXCof6ruPvbVfYp/pd51I/zEvSG/JMSS31Wpi6QfcXM=;
+	b=lNOgrdf+ODEBYkw3adxRYHPtrlvmfvsGOpBo9mP07yrpIFw3LXqYHdm9AkjjANzODm+ID/
+	C/Xf1NG92Nr04baBdvR9RG291JK09+i+bcCT1uIuFiuKOabhGeWYqQEgwGAj23l4hG8d3I
+	7dRaBEqwpuuyQwjVfOjjK+M5C+4v0uY=
 ARC-Authentication-Results: i=1;
-	imf01.hostedemail.com;
-	dkim=pass header.d=bytedance.com header.s=google header.b=K3Lg0fBW;
-	spf=pass (imf01.hostedemail.com: domain of songmuchun@bytedance.com designates 209.85.215.178 as permitted sender) smtp.mailfrom=songmuchun@bytedance.com;
-	dmarc=pass (policy=quarantine) header.from=bytedance.com
-Received: by mail-pg1-f178.google.com with SMTP id 41be03b00d2f7-cc758830601so1756953a12.2
-        for <linux-mm@kvack.org>; Sun, 13 Dec 2026 00:54:34 -0800 (PST)
+	imf28.hostedemail.com;
+	dkim=pass header.d=bytedance.com header.s=google header.b=Q9TeQfWS;
+	dmarc=pass (policy=quarantine) header.from=bytedance.com;
+	spf=pass (imf28.hostedemail.com: domain of songmuchun@bytedance.com designates 209.85.215.171 as permitted sender) smtp.mailfrom=songmuchun@bytedance.com
+Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-ce15b24ec2fso1026096a12.3
+        for <linux-mm@kvack.org>; Sun, 13 Dec 2026 00:54:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1797152073; x=1797756873; darn=kvack.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=O+gpeMHvWS+3H9WNQ/9atb6f8F0HFVk20SQnbUMxjFg=;
-        b=K3Lg0fBWJhCYAlU68ojDn1UNBGo5UX7KuuN14mUUuGo3j2mrGTdxkCRQdz0a8d5db4
-         m/Vw/D06R5Pwf0/Q7yUYHGjD5DYtlelRnErvRMMX+5cwfFbj9SmI2KU6eHhIOcGPrO7h
-         Wo1hAj/yiREBJS9560sBA8vpGW9H73ly/wRunS45sjtVlb6PWgi7tKLXzOd0zEr0SwSf
-         1OvwU57VFASVyTjK4qwvmpO5PCgSkH2WknlsKuITSgNU6FCFZ4afsjVe2BLV03jtzZQi
-         CAqM155h244lvE2rRHwt7kths204Omt6qEYrM8YO2AIWVxX+Em+ZBQF76WZyeBYaUBnh
-         PEsg==
+        d=bytedance.com; s=google; t=1797152079; x=1797756879; darn=kvack.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=IXCof6ruPvbVfYp/pd51I/zEvSG/JMSS31Wpi6QfcXM=;
+        b=Q9TeQfWSuKRF7Vm7u9Vszr1UJihfsr63rB6ftsByhA4fd4+SAXzDp6Z3IEY48xTqze
+         Sft+Of+c6+FxCCIoJ8y5owlo9NIoSYqzh6skSm6Pm6JPdMbq+1+Xfy3HsbuKPMoHhR4L
+         yFDRlG1wFnvHnNY8+aBQl0+e08gysW4DNReuJPaspcUqpzdJOegDW+sa+tHAOK/I7JLj
+         WHOmZumjj/pIrCu26CcreNKBy2gtBnSjD9/XsNETnlk1HYPwosa/43KN/I1OEa/G33uE
+         BENnVkX39dYj9Vo0LK49DpF9kDYaZiu6Imgd0l45iCWPDqcocRQiVTj6SBsAQynY8OfC
+         I42w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797152073; x=1797756873;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=O+gpeMHvWS+3H9WNQ/9atb6f8F0HFVk20SQnbUMxjFg=;
-        b=iRlVNhETuExrt60YAAIOUV59o/WQoqUrHZmk5yahQ1EiW/KL2ahjhrNchhJhn3REwa
-         QIqOvadqiN8E2tRBojWoGzjnlRPDeU22VcbyPc2Nwz9VPijYEHmnY+9643R2n3pti0jK
-         dM8GwxHY3cY2OPZHHdc6MrE+yP7bnVuhXQRXbDRXAa7LJNgxhgSgJ5CmtAXOhvK+UgYL
-         MoxRaaSeXag0DepUe+0h80TQuQ3xw7RsxNjxv9AGDpYZvZQw4Dh3VxT7FrVxFNKVBj0T
-         veehEU+LK451YDAOkt6oNkyZ7gf/y2GkMUIQ+c+Kh6Vgs18RrhpOeboVr7oBtzAQyS4Q
-         7nGg==
-X-Gm-Message-State: APuU4Z9P9E+vKCqKp6tR2fnQ638gDTcxaqm3WFZRvfuJDeflRaRMdkCm
-	5z5VTy38/hNkGQ3LOa73fPz5fl899gZmS4Dtm8vUHtqd+75yLBkedhWPr38smG88/58=
-X-Gm-Gg: AZFdTZcZkjlH7pGAmUjZUMqVOhkfHwspE6qr+9axiTgubZC9udCEl2X67xzrJOUEGVV
-	YRBOyiZGxwh6FojcjJG7xaq6V2rHs3quRLHuP8E+6BTruMpPNGgyqsfOK3UYtGbSAof7vxwtkZc
-	znSc1GhzXVNW84T5UrqHuav82wnDuT2gdfGdMsn/2UWcEdJJaF/6N5XUy3ANBPA8scvJKROJBk1
-	P7jyBTDq6VCP0LGXHWDt8+o5ZUaDfdkNN1QbhP52T/pBR+PH4kHazlgY/JsSgwkmw+CmBYrrocS
-	1D8nBPIwwP04KMbw2KZIIIVFcBo/Oy4PSZax0hk2sA3XvmrNnq/K6xj2oj4mjxWQMcFtitbli9P
-	txxqQI05jW4a+JQWZhMvKU9mrDiwg7qLEQ9DsMyf6JMOXMUL+iK4urxaRiwQYP1OQdhGc7SDa5x
-	dKqAxTkfoKwOcfps9QCekn8jJvQA1E3xGqrEEzXtsi7XAOC3FGpV7UYPfvjE8M+7nncNsYOQ9VD
-	Zs9toK/7Xxjsycax1G0po8u8AhA5yyTrwEhH1OjHMDG5/c5XWB0WbS1aWLU/MJRAaR9/8+bcj9e
-	s0L90UxqHlgiwlTCV+4GHMewipwPbRdN56/0R7NIZ5gy1+DAw+ZPZILTBAOI
-X-Received: by 2002:a05:6a21:328a:b0:424:ab04:7c64 with SMTP id adf61e73a8af0-424ab047d3bmr322559637.5.1797152073157;
-        Sun, 13 Dec 2026 00:54:33 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797152079; x=1797756879;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=IXCof6ruPvbVfYp/pd51I/zEvSG/JMSS31Wpi6QfcXM=;
+        b=nKKszncXa6DZtKaQr8a3Xlj0T92+WxawyS/LwcrVdPopdDeIHqvB9a2XmE9omd9s8n
+         3SVDIw4k15KGTBv0CbHnjY7ngmxv7wa2D+mjnyNZ0KXpKPJ9mZFUdu+KWgOVst/sXk3l
+         cewKR3Snkprkw4NBINkIhkDJG1Z+V/kFDzQm7e9l5XRuF3Vm86/m6UwJp5uXgRFtLqUG
+         OjYMOz4Qh10mgSkEY0u82ei/rO3sOnUTRKGQzzFWIHC9dJ4UjG+cz2Y3W8EdH7W+FSZe
+         C9058fGTWIELX2sfdZVBJXUPFfR4BiQlkSVmNm5ohuVq5yUAkUwk+OPobATfyM4K09xk
+         eYuQ==
+X-Gm-Message-State: APuU4Z/Jk7n6ILgMMyWfPnJY5wpPZzN2b1GSbYABwQ2lpZt/KJwwRKeE
+	RBrkrN+dAPI87+oUUViIgpw/ufxhibQJa5mMoG/a50HaQoH5isV7sbOOiec9ODkeZww=
+X-Gm-Gg: AZFdTZfwKVHy6aYEguKqEYKdfVER4wlBS815kBC880ZU06YKgNrELpyfS+lMAxlC1Ei
+	cliZMgMqYJfBfxAySfsu6NAwnA6a69hJSNPbAWn3enX3O//Yf/Vb/c9ENs3/ZdmwE4r+7N/JAdh
+	Pvul9s13PHtqPJq5ExksdCFYcbChd93YC/2C0HxotxNpeBUQEpD5YrOj8SsSCvYmxnE1SEb11CB
+	idMviSZ27QFgct/PbNTHZUyuc8M+5M4Q16GQMc3EcQ/YdYa2oyUxVALCRoxgFbi8ocZ9Voxi8yY
+	qnGlOcPYhW/48i+wWfblVXeS+yds8uMfYx6GD5wHjF737VXiLnBNqZ8vgSMp01k1VZepfMqvpNL
+	OTOCHjF4gU7Zv7KS4lFLN6O9wYgcnAFyQ5iOS+v+tQNE6Ss6Zmyt/p0k9LSXKyZ2pk0O8zppW6y
+	BH9lhSRm54fWkLVYlDNxfza2M8N2D00KcP3+zoMHdEmwqr0MZWHdXrMcFPix2eCLySdePNUhWmz
+	CmbTvCegZnug8x2Fhyd9wVcD0S/Mpk9hNhMWw6RIGg74A9JiAkQA3OsPnrvF36S5ZoSO7e0bDnn
+	YYqev+f2kUDaXmPVJaPsCx+BvTOFGtUROce3Skp6I/EdlW0y8WoC7LyKb0j4
+X-Received: by 2002:a05:6a21:9198:b0:41e:a0c0:1235 with SMTP id adf61e73a8af0-42341a26191mr2332136637.49.1797152078991;
+        Sun, 13 Dec 2026 00:54:38 -0800 (PST)
 Received: from G6L4RL2QG9 ([2409:8a00:1832:bc00:ad4b:597b:c231:2a99])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1bbc0064csm704374a12.28.2026.12.13.00.54.26
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1bbc0064csm704374a12.28.2026.12.13.00.54.33
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 13 Dec 2026 00:54:32 -0800 (PST)
+        Sun, 13 Dec 2026 00:54:38 -0800 (PST)
 From: Muchun Song <songmuchun@bytedance.com>
 To: Andrew Morton <akpm@linux-foundation.org>,
 	Muchun Song <muchun.song@linux.dev>,
@@ -101,28 +103,29 @@ Cc: linux-mm@kvack.org,
 	linuxppc-dev@lists.ozlabs.org,
 	linux-kernel@vger.kernel.org,
 	Muchun Song <songmuchun@bytedance.com>
-Subject: [PATCH v2 2/3] Documentation/arch/powerpc: drop the vmemmap_dedup.rst document
-Date: Sun, 13 Dec 2026 16:54:00 +0800
-Message-ID: <20261213085404.18807-3-songmuchun@bytedance.com>
+Subject: [PATCH v2 3/3] Documentation/mm: generalize vmemmap optimization documentation
+Date: Sun, 13 Dec 2026 16:54:01 +0800
+Message-ID: <20261213085404.18807-4-songmuchun@bytedance.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261213085404.18807-1-songmuchun@bytedance.com>
 References: <20261213085404.18807-1-songmuchun@bytedance.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 3A1BF40003
-X-Stat-Signature: 5qdzmzmeza1xxwj79e3o33ynogc4s81e
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Stat-Signature: jdf76xokehyhs4x9sjdy7pb8u6965xng
+X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
-X-HE-Tag: 1797152076-299212
-X-HE-Meta: U2FsdGVkX19Pl33B6/eLKTBfgQ618K9HarTwon+fUOS0zVbgv/yUDJDNUb7SHCGk2LNLYFoyRIKdjoMP0f0hobpWbV+agfQLjIQjOqKgGD0bpohQNo3RTF3JD0uU0vt8+v9XwvxhXBMV13/cSlziScmnRjsqP+XXXbkhrN9B9SSmV4Dic39ikxenJwyyiBn/VkA+0Tn2cs4EZAo/JuvD220mpNNIQPbwTyU6/NQUt4QzKwFElRvm4ej91TmTDKQmRu2f0C0Qyo2zQjUtavICB4hkpHAHoD9sbfNWMILJXY0ZhieBaIbkFwzXi6SsymE9MbbxZ4IzrDQIQK99CUXnimNTJWZAFmLvBTiCC9pplGm/UAvND1txJI4YL6DBaBoe2qqzPuvZ20fcggCSEIkKWofkdOCk/bofYzWOXGYByNVADTRpacPlWWQL8igPKJ3HAFRcZOQ15QX1AAdUXODJJLV2V/dIs+v8u1IyvFJPl9DN3ra3hC1axTgwUU9dned7rBa4pMqhW5xupjcRDsvixQUNGgCOTk9VV6aAyIrxcm+B8nmMf2WnghnF26j2qI9LxglOlECzIOAaoLsaSnUyHff1CVfn4s+c/plBROt+0+Uui3cRLtLZZRS7ceVqd5d3u60wEOofNdI0NnWHR4QABnXa6t9GFc7Jxd1FQwkSUpFWXWjeWXkhZfP99MutGhlaqB//91l7LsIVJtZ25GGvBWgsDFoEf/qAmaqxkcePrl8YLvMJgZWQRQC3ZeniBGDNpo36F30TTRxlU8W9NtjCNDEWBLHDSUwW1TNGB9B/yXxRgsRnlefu6N3N8k0IhihE8srGmchhGL/tSoe61Ki6Ycbxk+sP0neJjtCZ2M93uJk6DKgJsPnU00YHTQQL42tFxTiaPM+8ZNv9lkRjRQ8MeIgm1UYwWsYGZYaNLu46h3W974edUVskl2oCESIzZtmplPGM6U8VDV+Z2asYvGo
- Zk5FDAu+
- GsFUfk7GuUhRFGE6SHbpvt7gOIaE6FSyNMwX7sKFUfKSl5XS3xzZ+w+mrFNFTu6+1XDFa+KeZ/yW27ItJ1eb5ZtDMWaVH1fCsdw4QekJm6KD6gCB9p2gwcyNt9vjVbIt3WP27DRhWo+xazVNJFHDtTDdRJipScJEe/i4YeDRJ02e6QCI3R4DRj8nL0+5Lv9177d4Maat854JHHhPoI93ZStfVdoLIi6d4WIYLU5EZT4UIbzeju61WdOLt2q5dzdaENl4npwH8TiIgtOTVzLtTFvtgc4ZfGOM0THIaE/raLb2EIhKKhemc2QRFwg8KF8BHcqLhc/KvKTN+TMtVforZhIIpBX0ZWZw7/2VKpiWq4r9ZLvdWglpiRCiTWGxNxK9UHZp0BpLPeQ4zjLshvc9KZ/q+bE5+DbuBqJn4IWjiisCIktN9YvNnCKVXYr3Gf+pVKBingQw8YKreC+lA6zcGfdy7gi1NnO5HAu0sS/ahRUCjb5V6WNWfvX/6vOHEClEKAFqQcixIRHjDEWP6q+l2sbJpv2lfG+12dbBUgyryyZocxVudcDvn3MNiQC6hZjTGTYKWx8GbC9k+wCe2ugbODmFtzQ==
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 73418C000D
+X-HE-Tag: 1797152080-875244
+X-HE-Meta: U2FsdGVkX1+BZfkJZxePQEHW5r1L8YnUMdAmt1I92sqEnmQAn3Wp7KYpwJCHbrQjCIHoV/e9XHoJAsv+2yWOXW029vp5Zx+zDinQ8EHLQzK0OPZrLqZxE/yHvHjdnDZ9WnKTwU5+W+y0nAcTu913vrR7tmenPHMY+WTFSJGitjxvxP00UvoEF2K5iXO+iG2WlYv3Gx1VjIEM+OxCvDOp2sg2+37Cpxusire/8aX3OVQnOexNZrZDWxGIy/jUDw4Xcpr2QA+0moZR2EHYICNfGE/BoP1SAbVFvtCwLrYEt2airwbhjPt8qjFPD0BtZf2htbClcpwu4mYmHPRK0PfRYogLVkuVo5cFhjHFxXVH1xtznBcCkTnrkIV9qqq7w/N0GRZYN662oY1TwpR2VxtRy0rdPuFKl5cZlwHuLI73hKni+MYjiDKnimqEJ1flmyfiYsAzaKbRfKJs9d6yn+nZ+BoLKV8JNWpxTYh4osgEToLHR+PAJ+26id6UrA2n+/UGjYflSpNzXAddVwBoQieQ61AE7hnT4j9x2I+/Qm4N+5yKddMoitJCKOaHOx3Yk0sxCDATrCVdnf77A6KRFq6XSupaZCSUnce/HRY7FeCXfR2iDsFU0U4AWhckpAMS22kEMMVObO6w4zxGJmcEGx+lUHQE5lJ0Hw6j5KtbJMTJHb8avVgQZrL4RDq5pE/Sm6vamtI/J4MuourSdy4eBv5WQC9cV71gl10pJvsxgd7ovn8eNjYMlDWi7VeGyus7CscFF8b+NArvKQY+lPnTwzN8nh945SZxrliBfjQ3OMUiTv4XYN+0RsFnpga8EDcxEupHeIntek+KX6rar+0RFphZgjLHJ224uaHk7BxaHpgnz9AkPdpQ3b6r/x3GR+RetnbIPOw8he/qOhNpay8s/OKtBI7WpU28fIKLKoeMU4dJPbx9oOo/nG2MTxgQnWiUvVcRoSV+pA8B+ArJ/p9Fql6
+ nR47ds8J
+ 2bNZ1sQAzU8E6XEvwsbd20gHyMZAhoo7MPJ4r2tVuQBQh05LKKe070QZsh/7yVwZBvLXa9RIgJYkAP0li3XxrONhd0e9XYN2KE3oR92PBiyjBfvQwOnmdd5aTd2EDpmEjO/P14anb3iIqPEhqW1slpUJCSAi/LDdPNm2rqZ1AuI1mVX2Fj7ayJLdmBX4NUtTHT7h7zecVYwHQZQpZChx0VTg8CrDRwGZl4QWo0E44DQwDRzNeuIDg+FYx0tWwdwV857H3EspkKp17gZzl90HcfO3fQoJoFYE8kHFBySCgygDWrY7dY0Ezw0sqpWvjMAnGqr8riEpqsfdETA7nbDDVS6zYrldpNTIKYOWOMLH3Zo8b2vXlAvsI3NqyilEhsR30RxT1Ci90wLgXh1cQwvQs2s8O4m4+2Ull50EKR+BKFuogzOUG9VJPE69pLeJLP1vUdDY6O5PfpM9tA/0UmWNs1ozrrebLOUFYRLpqLFLeHN9PcaIwoerrzyeKfOrrtHwkat7AtSv/uSlfsBCM7AORsYdj/PSqV1mjUy2PDczxbGnfvlOBC417p8GhYQSS3jnAFBDyOSL6Wji/tIG2dV2netQTaUdOX7zyTi0DkgoZHjk5OXHCwQAtOU+Kn4XD+CeK0TxFAtSdBkMXFdHoGV7H4E1JOuvcFD3gR2dChVneB7jlKwUUmYTm2dsrgS/IXGVJNWIhdxdiDUUUdGVWFpNwXr+sqJjwozxoXvRKGny0j1p8f4syzgPgFURtoQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -131,111 +134,703 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-PowerPC now uses the generic vmemmap optimization interface, so its
-architecture-specific document is redundant. Remove it.
+Hugepage Vmemmap Optimization (HVO) is no longer specific to HugeTLB. The
+same shared-vmemmap scheme is also used by device DAX for ZONE_DEVICE
+memory, and the implementation now provides two interfaces: section-based
+and folio-based. Documentation/mm/vmemmap_dedup.rst still describes the
+optimization from the HugeTLB point of view and does not cover this common
+framework.
+
+Replace it with Documentation/mm/vmemmap-optimization.rst. The new
+document covers the shared vmemmap layout, the optimization threshold,
+the restore path, both interfaces and their locking and TLB-flush rules,
+and the architecture and hardware requirements for enabling HVO. The
+interfaces and helpers are also documented with kernel-doc comments
+included through a reference section.
 
 Signed-off-by: Muchun Song <songmuchun@bytedance.com>
 ---
 v2:
-- Drop the stale powerpc/vmemmap_dedup entry from
-  Documentation/.renames.txt (suggested by Sashiko)
+- Rewrite the locking and deferred TLB flush rules for pteify,
+  optimize, and restore separately (suggested by Sashiko)
+- Drop the stale vm/vmemmap_dedup entry from Documentation/.renames.txt
+- Introduce the vmemmap concept in the introduction, add a reference to
+  memory-model.rst, and state that the optimization only applies to the
+  sparse vmemmap
+- Add kernel-doc comments and a reference section for the vmemmap
+  optimization interfaces
 ---
- Documentation/.renames.txt                   |  1 -
- Documentation/arch/powerpc/index.rst         |  1 -
- Documentation/arch/powerpc/vmemmap_dedup.rst | 47 --------------------
- Documentation/mm/vmemmap_dedup.rst           |  1 -
- 4 files changed, 50 deletions(-)
- delete mode 100644 Documentation/arch/powerpc/vmemmap_dedup.rst
+ Documentation/.renames.txt                |   1 -
+ Documentation/mm/index.rst                |   2 +-
+ Documentation/mm/vmemmap-optimization.rst | 268 ++++++++++++++++++++++
+ Documentation/mm/vmemmap_dedup.rst        | 207 -----------------
+ MAINTAINERS                               |   2 +-
+ include/linux/vmemmap-optimization.h      |  33 ++-
+ mm/hugetlb_vmemmap.c                      |   2 +-
+ mm/vmemmap-optimization.c                 |  22 +-
+ 8 files changed, 322 insertions(+), 215 deletions(-)
+ create mode 100644 Documentation/mm/vmemmap-optimization.rst
+ delete mode 100644 Documentation/mm/vmemmap_dedup.rst
 
 diff --git a/Documentation/.renames.txt b/Documentation/.renames.txt
-index aa7e5aa4a81b..d729cea34a70 100644
+index d729cea34a70..b01800f61a1a 100644
 --- a/Documentation/.renames.txt
 +++ b/Documentation/.renames.txt
-@@ -901,7 +901,6 @@ powerpc/transactional_memory arch/powerpc/transactional_memory
- powerpc/ultravisor arch/powerpc/ultravisor
- powerpc/vas-api arch/powerpc/vas-api
- powerpc/vcpudispatch_stats arch/powerpc/vcpudispatch_stats
--powerpc/vmemmap_dedup arch/powerpc/vmemmap_dedup
- process/clang-format dev-tools/clang-format
- process/magic-number staging/magic-number
- process/unaligned-memory-access core-api/unaligned-memory-access
-diff --git a/Documentation/arch/powerpc/index.rst b/Documentation/arch/powerpc/index.rst
-index 40419bea8e10..4dcf6b0f218c 100644
---- a/Documentation/arch/powerpc/index.rst
-+++ b/Documentation/arch/powerpc/index.rst
-@@ -36,7 +36,6 @@ powerpc
-     ultravisor
-     vas-api
-     vcpudispatch_stats
--    vmemmap_dedup
-     vpa-dtl
- 
-     features
-diff --git a/Documentation/arch/powerpc/vmemmap_dedup.rst b/Documentation/arch/powerpc/vmemmap_dedup.rst
+@@ -1126,7 +1126,6 @@ vm/unevictable-lru mm/unevictable-lru
+ vm/userfaultfd admin-guide/mm/userfaultfd
+ vm/vmalloc mm/vmalloc
+ vm/vmalloced-kernel-stacks mm/vmalloced-kernel-stacks
+-vm/vmemmap_dedup mm/vmemmap_dedup
+ vm/zsmalloc mm/zsmalloc
+ vm/zswap admin-guide/mm/zswap
+ watch_queue core-api/watch_queue
+diff --git a/Documentation/mm/index.rst b/Documentation/mm/index.rst
+index e9ae5cd82163..211fcdcbef6e 100644
+--- a/Documentation/mm/index.rst
++++ b/Documentation/mm/index.rst
+@@ -76,5 +76,5 @@ documentation, or deleted if it has served its purpose.
+    transhuge
+    unevictable-lru
+    vmalloced-kernel-stacks
+-   vmemmap_dedup
++   vmemmap-optimization
+    zsmalloc
+diff --git a/Documentation/mm/vmemmap-optimization.rst b/Documentation/mm/vmemmap-optimization.rst
+new file mode 100644
+index 000000000000..9c84412804b7
+--- /dev/null
++++ b/Documentation/mm/vmemmap-optimization.rst
+@@ -0,0 +1,268 @@
++.. SPDX-License-Identifier: GPL-2.0
++
++====================
++Vmemmap optimization
++====================
++
++The ``struct page`` structures are used to describe physical base page frames.
++By default, there is a one-to-one mapping from a page frame to its corresponding
++``struct page``. See Documentation/mm/memory-model.rst for how the memory
++models define this mapping.
++
++When the sparse vmemmap (``CONFIG_SPARSEMEM_VMEMMAP``) is used, the ``struct
++page`` structures are arranged in a virtually contiguous array indexed by the
++page frame number; this array is the vmemmap. Vmemmap optimization reduces the
++memory used by this array: when several ``struct page`` structures describe
++pages whose metadata is identical, the corresponding vmemmap entries can share
++a single backing page instead of keeping a private copy for each of them. It
++only applies to the sparse vmemmap, because it works by remapping the physical
++pages backing the virtual array.
++
++This document describes the common vmemmap optimization framework. It currently
++covers hugepage vmemmap optimization (HVO), the only implemented optimization
++family.
++
++Hugepage Vmemmap Optimization (HVO)
++===================================
++
++When huge pages, or large compound pages, are used, they consist of multiple
++base-page-sized pages. For each base page, there is a corresponding
++``struct page``. However, only a few ``struct page`` structures contain unique
++information about the huge page.
++
++For the remaining tail ``struct page`` structures, the information that must be
++preserved is limited to fields such as ``->compound_info`` and ``->flags``. The
++former identifies the head page, while the latter carries information such as
++the zone/node. For huge pages of the same order in the same zone, these tail
++``struct page`` structures can be initialized identically.
++
++To save memory, HVO remaps redundant tail vmemmap entries for huge pages to a
++shared backing page. This optimization is referred to as Hugepage Vmemmap
++Optimization (HVO).
++
++HVO does not change the layout or contents of the huge page itself. It only
++changes the physical pages backing the vmemmap area that describes the huge
++page. The virtual addresses of the tail ``struct page`` objects still exist,
++but they are backed by a shared page.
++
++The optimization is only applied when the size of ``struct page`` is a power of
++two. In this case, ``compound_head()`` can derive the head page from a tail page
++using ``->compound_info`` and the tail page address. This allows us to remap the
++tail pages of the vmemmap to a shared page.
++
++The first vmemmap page of an optimized huge page stays private and writable.
++It contains the ``struct page`` structures that hold the unique information
++about the huge page. The remaining vmemmap pages describe tail pages only and
++can be replaced by the shared page.
++
++The shared page is mapped writable by the runtime remapping path. A lockless
++get of a page reference can read a non-zero refcount before the remap and
++attempt its atomic update after it. The refcount of a tail page is zero, so the
++update fails without changing the page. Nothing else may write to the shared
++page: it is shared by all huge pages of the same size in the zone, and a stray
++write would corrupt all of them.
++
++Mappings created by the section-based interface are read-only, to catch
++illegal writes. For pages optimized at boot, nothing can do a lockless get on
++them before they are handed to the huge page allocator.
++
++Before optimization
++-------------------
++
++Let's take a system with a 2 MB huge page, a base page size of 4 KB, and a
++64-byte ``struct page`` as an example. The 512 ``struct page`` structures for
++the huge page occupy eight base pages of vmemmap. In the diagrams below, pages
++0 to 7 in the vmemmap column are the base pages backing the vmemmap area, not
++the base pages that form the huge page. Here is how things look before
++optimization::
++
++ 2 MB huge page                 vmemmap pages (8 pages)      backing pages (8 pages)
++ +-----------+ ---virt_to_page---> +-----------+   mapping to   +-----------+
++ |           |                     |     0     | -------------> |     0     |
++ |           |                     +-----------+                +-----------+
++ |           |                     |     1     | -------------> |     1     |
++ |           |                     +-----------+                +-----------+
++ |           |                     |     2     | -------------> |     2     |
++ |           |                     +-----------+                +-----------+
++ |           |                     |     3     | -------------> |     3     |
++ |           |                     +-----------+                +-----------+
++ |           |                     |     4     | -------------> |     4     |
++ |           |                     +-----------+                +-----------+
++ |           |                     |     5     | -------------> |     5     |
++ |           |                     +-----------+                +-----------+
++ |           |                     |     6     | -------------> |     6     |
++ |           |                     +-----------+                +-----------+
++ |           |                     |     7     | -------------> |     7     |
++ |           |                     +-----------+                +-----------+
++ |           |
++ |           |
++ |           |
++ +-----------+
++
++After optimization
++------------------
++
++We remap the tail pages (page 1 to page 7) of the vmemmap to a shared page for
++that zone and huge page order.
++
++Here is how things look after remapping::
++
++ 2 MB huge page                 vmemmap pages (8 pages)      private backing page
++ +-----------+ ---virt_to_page---> +-----------+   mapping to   +-----------+
++ |           |                     |     0     | -------------> |     0     |
++ |           |                     +-----------+       RW       +-----------+
++ |           |                     |     1     | ------┐
++ |           |                     +-----------+       |
++ |           |                     |     2     | ------┼
++ |           |                     +-----------+       |
++ |           |                     |     3     | ------┼        +----------------------+
++ |           |                     +-----------+       |  RO    | A single page shared |
++ |           |                     |     4     | ------┼------> | by same-zone huge    |
++ |           |                     +-----------+       |        | pages of the same    |
++ |           |                     |     5     | ------┼        | order.               |
++ |           |                     +-----------+       |        +----------------------+
++ |           |                     |     6     | ------┼
++ |           |                     +-----------+       |
++ |           |                     |     7     | ------┘
++ |           |                     +-----------+
++ |           |
++ |           |
++ |           |
++ +-----------+
++
++The diagram shows a section-based mapping, where the shared page is read-only.
++The runtime remapping path maps the shared page writable instead, as described
++above.
++
++Optimization threshold
++----------------------
++
++HVO must keep one vmemmap page private and writable for each optimized huge
++page. A huge page is therefore potentially optimizable only when its ``struct
++page`` array occupies at least two base pages of vmemmap space. If the whole
++array fits in one vmemmap page, there is no extra vmemmap page that HVO can
++remap. The kernel expresses this threshold as
++``VMEMMAP_OPTIMIZATION_MIN_ORDER``.
++
++The threshold depends on the base page size and ``struct page`` size. In the
++4 KB base-page and 64-byte ``struct page`` example above, one vmemmap page
++contains 64 ``struct page`` structures and describes 64 base pages, or 256 KB
++of memory. The first size at which HVO can remap any vmemmap backing page is
++therefore 128 base pages, or 512 KB, because the corresponding ``struct page``
++array occupies two 4 KB vmemmap pages.
++
++For huge pages above this threshold, the memory saved is roughly the number of
++vmemmap pages used by the ``struct page`` array minus the one private page. In
++the 2 MB example above, the 512 ``struct page`` structures occupy eight 4 KB
++vmemmap pages, so HVO can remap seven vmemmap backing pages to the shared page.
++
++Whether such a huge page is actually optimized also depends on kernel
++configuration, architecture support, runtime enablement, and whether the
++vmemmap backing pages can be safely remapped.
++
++Restoring vmemmap
++-----------------
++
++When an HVO-optimized huge page is returned to the buddy allocator, the full
++vmemmap coverage has to be restored because the individual base pages may later
++be used independently. This restoration requires allocating vmemmap backing
++pages again, so HVO trades memory savings for additional work on some huge page
++allocation and free paths.
++
++HVO interfaces
++--------------
++
++HVO has two interfaces. They differ in when the vmemmap is remapped: while the
++vmemmap is being populated, or at runtime on an existing folio. Both interfaces
++establish the state reported by ``folio_test_vmemmap_optimized()``.
++
++Section-based vmemmap optimization
++~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
++
++Section-based optimization decides whether a memory section is optimizable
++before its vmemmap is populated. The compound page order is recorded in
++``struct mem_section`` (``compound_page_order``) and set with
++``section_set_compound_order_range()``.
++
++Subsequent vmemmap population then maps the optimizable tail entries to the
++per-zone shared page, so no private metadata is allocated for them.
++
++Folio-based vmemmap optimization
++~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
++
++Folio-based optimization remaps the vmemmap of an existing folio at runtime.
++
++* ``vmemmap_optimize_folio()`` remaps the tail vmemmap entries of a folio to
++  the shared page and returns the displaced backing pages to the caller for
++  freeing.
++* ``vmemmap_free_page_list()`` frees the vmemmap backing pages returned by
++  ``vmemmap_optimize_folio()``.
++* ``vmemmap_restore_folio()`` allocates private backing pages and remaps the
++  shared tail entries back.
++* ``vmemmap_pteify_folio()`` converts PMD mappings covering the folio's vmemmap
++  into PTE mappings before a remap.
++
++Remap operations are serialized with ``vmemmap_remap_rwsem``. The locking
++and deferred TLB flush rules differ between the interfaces:
++
++* ``vmemmap_pteify_folio()`` requires the write lock. With
++  ``VMEMMAP_DEFER_TLB_FLUSH``, the caller must flush the TLB after all
++  pteify operations are complete and before any remapping starts, while
++  still holding the write lock.
++
++* ``vmemmap_optimize_folio()`` requires the lock to be held, either for
++  read or write. With ``VMEMMAP_DEFER_TLB_FLUSH``, the lock must remain
++  held until the TLB is flushed after the last optimize operation.
++
++* ``vmemmap_restore_folio()`` takes the lock internally for read. With
++  ``VMEMMAP_DEFER_TLB_FLUSH``, the caller must flush the TLB after all
++  restore operations are complete, without holding the lock.
++
++Code outside the vmemmap optimization code that modifies the ``struct page``
++contents of a frozen folio with a zero refcount must serialize with these remaps
++as well. It must hold ``vmemmap_remap_rwsem`` for write, for example with
++``guard(vmemmap_remap)()``. ``vmemmap_optimize_folio()`` copies the vmemmap
++page containing the head ``struct page`` of a folio whose refcount is zero, so
++an unsynchronized write could be lost.
++
++Architecture support
++--------------------
++
++An architecture enables HVO by:
++
++* Using the ``SPARSEMEM_VMEMMAP`` memory model. HVO requires the virtually
++  mapped memmap because it remaps vmemmap pages.
++* Selecting ``ARCH_WANT_OPTIMIZE_HUGETLB_VMEMMAP`` to enable HVO for HugeTLB,
++  and/or ``ARCH_WANT_OPTIMIZE_DAX_VMEMMAP`` to enable it for ZONE_DEVICE
++  memory. These opt-ins enable ``CONFIG_VMEMMAP_OPTIMIZATION``, which provides
++  the generic vmemmap remapping code.
++* Implementing ``vmemmap_populate()`` on top of the generic
++  ``vmemmap_populate_basepages()`` and ``vmemmap_populate_hugepages()``
++  helpers.
++* Calling ``section_vmemmap_optimization_disable()`` from a custom
++  ``vmemmap_populate()`` path that cannot populate optimizable sections.
++* Placing the vmemmap base so that ``pfn_to_page(0)`` is aligned to
++  ``MAX_FOLIO_VMEMMAP_ALIGN``. Architectures that choose the vmemmap virtual
++  address themselves can use ``MAX_FOLIO_VMEMMAP_ALIGN`` to align it.
++
++Section-based optimization has no special hardware requirement. It installs
++the vmemmap PTEs while the vmemmap is being populated, before the section is
++exposed to concurrent access.
++
++Folio-based optimization replaces a valid vmemmap page-table entry with another
++valid entry at runtime, while the vmemmap may be accessed concurrently. The
++hardware must allow such a direct replacement, including a changed output
++address, without a break-before-make sequence. Architectures that require a
++break-before-make sequence for such changes cannot use the folio-based interface,
++because the vmemmap cannot be made temporarily invalid while it is in use.
++
++Consequently, ``ARCH_WANT_OPTIMIZE_HUGETLB_VMEMMAP`` requires the direct
++replacement capability, because HugeTLB uses the folio-based interface at
++runtime. ``ARCH_WANT_OPTIMIZE_DAX_VMEMMAP`` only uses the section-based
++interface and does not require it.
++
++Reference
++---------
++
++.. kernel-doc:: mm/vmemmap-optimization.c
++.. kernel-doc:: include/linux/vmemmap-optimization.h
+diff --git a/Documentation/mm/vmemmap_dedup.rst b/Documentation/mm/vmemmap_dedup.rst
 deleted file mode 100644
-index 8286acbca9bc..000000000000
---- a/Documentation/arch/powerpc/vmemmap_dedup.rst
+index 55af722b3607..000000000000
+--- a/Documentation/mm/vmemmap_dedup.rst
 +++ /dev/null
-@@ -1,47 +0,0 @@
+@@ -1,207 +0,0 @@
 -.. SPDX-License-Identifier: GPL-2.0
 -
--==========
--Device DAX
--==========
+-=========================================
+-A vmemmap diet for HugeTLB and Device DAX
+-=========================================
 -
--The device-dax interface uses the tail deduplication technique explained in
--Documentation/mm/vmemmap_dedup.rst
+-HugeTLB
+-=======
 -
--On powerpc, vmemmap deduplication is only used with radix MMU translation. Also
--with a 64K page size, only the devdax namespace with 1G alignment uses vmemmap
--deduplication.
+-This section is to explain how Hugepage Vmemmap Optimization (HVO) for HugeTLB
+-works.
 -
--With 2M PMD level mapping, we require 32 struct pages and a single 64K vmemmap
--page can contain 1024 struct pages (64K/sizeof(struct page)). Hence there is no
--vmemmap deduplication possible.
+-The ``struct page`` structures are used to describe a physical page frame. By
+-default, there is a one-to-one mapping from a page frame to its corresponding
+-``struct page``.
 -
--With 1G PUD level mapping, we require 16384 struct pages and a single 64K
--vmemmap page can contain 1024 struct pages (64K/sizeof(struct page)). Hence we
--require 16 64K pages in vmemmap to map the struct page for 1G PUD level mapping.
+-HugeTLB pages consist of multiple base page size pages and is supported by many
+-architectures. See Documentation/admin-guide/mm/hugetlbpage.rst for more
+-details. On the x86-64 architecture, HugeTLB pages of size 2MB and 1GB are
+-currently supported. Since the base page size on x86 is 4KB, a 2MB HugeTLB page
+-consists of 512 base pages and a 1GB HugeTLB page consists of 262144 base pages.
+-For each base page, there is a corresponding ``struct page``.
 -
--With 4K page size, 2M PMD level mapping requires 512 struct pages and a single
--4K vmemmap page contains 64 struct pages(4K/sizeof(struct page)). Hence we
--require 8 4K pages in vmemmap to map the struct page for 2M pmd level mapping.
+-Within the HugeTLB subsystem, only the first 4 ``struct page`` are used to
+-contain unique information about a HugeTLB page. ``__NR_USED_SUBPAGE`` provides
+-this upper limit. The only 'useful' information in the remaining ``struct page``
+-is the compound_info field, and this field is the same for all tail pages.
 -
--Here's how things look on device-dax after vmemmap-optimized sections are
--populated. ``N`` is the number of vmemmap pages required by the DAX mapping
--above::
+-By removing redundant ``struct page`` for HugeTLB pages, memory can be returned
+-to the buddy allocator for other uses.
 -
--  Device DAX                  vmemmap pages (N pages)         backing page frames
-- +-----------+ ---virt_to_page---> +-----------+   mapping to   +-------------+
-- |           |                     |     0     | -------------> |      0      |
-- |           |                     +-----------+                +-------------+
-- |           |                     |     1     | ------+
-- |           |                     +-----------+       |
-- |           |                     |     2     | ------+
-- |           |                     +-----------+       |
-- |           |                     |     .     | ------+        +-------------+
-- |  PMD/PUD  |                     +-----------+       |        | A single,   |
-- |   level   |                     |     .     | ------+------> | per-zone    |
-- |  mapping  |                     +-----------+       |        | shared tail |
-- |           |                     |   N - 1   | ------+        | page        |
-- |           |                     +-----------+                +-------------+
+-Different architectures support different HugeTLB pages. For example, the
+-following table is the HugeTLB page size supported by x86 and arm64
+-architectures. Because arm64 supports 4k, 16k, and 64k base pages and
+-supports contiguous entries, so it supports many kinds of sizes of HugeTLB
+-page.
+-
+-+--------------+-----------+-----------------------------------------------+
+-| Architecture | Page Size |                HugeTLB Page Size              |
+-+--------------+-----------+-----------+-----------+-----------+-----------+
+-|    x86-64    |    4KB    |    2MB    |    1GB    |           |           |
+-+--------------+-----------+-----------+-----------+-----------+-----------+
+-|              |    4KB    |   64KB    |    2MB    |    32MB   |    1GB    |
+-|              +-----------+-----------+-----------+-----------+-----------+
+-|    arm64     |   16KB    |    2MB    |   32MB    |     1GB   |           |
+-|              +-----------+-----------+-----------+-----------+-----------+
+-|              |   64KB    |    2MB    |  512MB    |    16GB   |           |
+-+--------------+-----------+-----------+-----------+-----------+-----------+
+-
+-When the system boot up, every HugeTLB page has more than one ``struct page``
+-structs which size is (unit: pages)::
+-
+-   struct_size = HugeTLB_Size / PAGE_SIZE * sizeof(struct page) / PAGE_SIZE
+-
+-Where HugeTLB_Size is the size of the HugeTLB page. We know that the size
+-of the HugeTLB page is always n times PAGE_SIZE. So we can get the following
+-relationship::
+-
+-   HugeTLB_Size = n * PAGE_SIZE
+-
+-Then::
+-
+-   struct_size = n * PAGE_SIZE / PAGE_SIZE * sizeof(struct page) / PAGE_SIZE
+-               = n * sizeof(struct page) / PAGE_SIZE
+-
+-We can use huge mapping at the pud/pmd level for the HugeTLB page.
+-
+-For the HugeTLB page of the pmd level mapping, then::
+-
+-   struct_size = n * sizeof(struct page) / PAGE_SIZE
+-               = PAGE_SIZE / sizeof(pte_t) * sizeof(struct page) / PAGE_SIZE
+-               = sizeof(struct page) / sizeof(pte_t)
+-               = 64 / 8
+-               = 8 (pages)
+-
+-Where n is how many pte entries which one page can contains. So the value of
+-n is (PAGE_SIZE / sizeof(pte_t)).
+-
+-This optimization only supports 64-bit system, so the value of sizeof(pte_t)
+-is 8. And this optimization also applicable only when the size of ``struct page``
+-is a power of two. In most cases, the size of ``struct page`` is 64 bytes (e.g.
+-x86-64 and arm64). So if we use pmd level mapping for a HugeTLB page, the
+-size of ``struct page`` structs of it is 8 page frames which size depends on the
+-size of the base page.
+-
+-For the HugeTLB page of the pud level mapping, then::
+-
+-   struct_size = PAGE_SIZE / sizeof(pmd_t) * struct_size(pmd)
+-               = PAGE_SIZE / 8 * 8 (pages)
+-               = PAGE_SIZE (pages)
+-
+-Where the struct_size(pmd) is the size of the ``struct page`` structs of a
+-HugeTLB page of the pmd level mapping.
+-
+-E.g.: A 2MB HugeTLB page on x86_64 consists in 8 page frames while 1GB
+-HugeTLB page consists in 4096.
+-
+-Next, we take the pmd level mapping of the HugeTLB page as an example to
+-show the internal implementation of this optimization. There are 8 pages
+-``struct page`` structs associated with a HugeTLB page which is pmd mapped.
+-
+-Here is how things look before optimization::
+-
+-    HugeTLB                  struct pages(8 pages)         page frame(8 pages)
+- +-----------+ ---virt_to_page---> +-----------+   mapping to   +-----------+
+- |           |                     |     0     | -------------> |     0     |
+- |           |                     +-----------+                +-----------+
+- |           |                     |     1     | -------------> |     1     |
+- |           |                     +-----------+                +-----------+
+- |           |                     |     2     | -------------> |     2     |
+- |           |                     +-----------+                +-----------+
+- |           |                     |     3     | -------------> |     3     |
+- |           |                     +-----------+                +-----------+
+- |           |                     |     4     | -------------> |     4     |
+- |    PMD    |                     +-----------+                +-----------+
+- |   level   |                     |     5     | -------------> |     5     |
+- |  mapping  |                     +-----------+                +-----------+
+- |           |                     |     6     | -------------> |     6     |
+- |           |                     +-----------+                +-----------+
+- |           |                     |     7     | -------------> |     7     |
+- |           |                     +-----------+                +-----------+
 - |           |
 - |           |
 - |           |
 - +-----------+
-diff --git a/Documentation/mm/vmemmap_dedup.rst b/Documentation/mm/vmemmap_dedup.rst
-index 2e0e12b2f442..55af722b3607 100644
---- a/Documentation/mm/vmemmap_dedup.rst
-+++ b/Documentation/mm/vmemmap_dedup.rst
-@@ -194,7 +194,6 @@ the device (altmap).
+-
+-The first page of ``struct page`` (page 0) associated with the HugeTLB page
+-contains the 4 ``struct page`` necessary to describe the HugeTLB. The remaining
+-pages of ``struct page`` (page 1 to page 7) are tail pages.
+-
+-The optimization is only applied when the size of the struct page is a power
+-of 2. In this case, all tail pages of the same order are identical. See
+-compound_head(). This allows us to remap the tail pages of the vmemmap to a
+-shared page. The head page is also remapped to a new page. This allows the
+-original vmemmap pages to be freed.
+-
+-The shared page is mapped writable. A lockless get of a page reference can
+-read a non-zero refcount before the remap and attempt its atomic update
+-after it. The refcount of a tail page is zero, so the update fails without
+-changing the page. Nothing else may write to the shared page: it is shared
+-by all HugeTLB pages of the same size in the zone, and a stray write would
+-corrupt all of them.
+-
+-HugeTLB pages whose vmemmap is optimized when the memmap is first set up at
+-boot keep a read-only mapping of the shared page. Nothing can do a lockless
+-get on them before they are handed to HugeTLB.
+-
+-Here is how things look after remapping::
+-
+-    HugeTLB                  struct pages(8 pages)                 page frame (new)
+- +-----------+ ---virt_to_page---> +-----------+   mapping to   +----------------+
+- |           |                     |     0     | -------------> |       0        |
+- |           |                     +-----------+                +----------------+
+- |           |                     |     1     | ------┐
+- |           |                     +-----------+       |
+- |           |                     |     2     | ------┼        +----------------------------+
+- |           |                     +-----------+       |        | A single, per-zone page    |
+- |           |                     |     3     | ------┼------> | frame shared among all     |
+- |           |                     +-----------+       |        | hugepages of the same size |
+- |           |                     |     4     | ------┼        +----------------------------+
+- |           |                     +-----------+       |
+- |           |                     |     5     | ------┼
+- |    PMD    |                     +-----------+       |
+- |   level   |                     |     6     | ------┼
+- |  mapping  |                     +-----------+       |
+- |           |                     |     7     | ------┘
+- |           |                     +-----------+
+- |           |
+- |           |
+- |           |
+- +-----------+
+-
+-When a HugeTLB is freed to the buddy system, we should allocate 7 pages for
+-vmemmap pages and restore the previous mapping relationship.
+-
+-For the HugeTLB page of the pud level mapping. It is similar to the former.
+-We also can use this approach to free (PAGE_SIZE - 1) vmemmap pages.
+-
+-Apart from the HugeTLB page of the pmd/pud level mapping, some architectures
+-(e.g. aarch64) provides a contiguous bit in the translation table entries
+-that hints to the MMU to indicate that it is one of a contiguous set of
+-entries that can be cached in a single TLB entry.
+-
+-The contiguous bit is used to increase the mapping size at the pmd and pte
+-(last) level. So this type of HugeTLB page can be optimized only when its
+-size of the ``struct page`` structs is greater than **1** page.
+-
+-Device DAX
+-==========
+-
+-The device-dax interface uses the same tail deduplication technique explained
+-in the previous chapter, except when used with the vmemmap in
+-the device (altmap).
+-
+-The following page sizes are supported in DAX: PAGE_SIZE (4K on x86_64),
+-PMD_SIZE (2M on x86_64) and PUD_SIZE (1G on x86_64).
+-
+-The differences with HugeTLB are relatively minor.
+-
+-It only use 3 ``struct page`` for storing all information as opposed
+-to 4 on HugeTLB pages.
+-
+-There's no remapping of vmemmap given that device-dax memory is not part of
+-System RAM ranges initialized at boot. Thus the tail page deduplication
+-happens at a later stage when we populate the sections.
+-
+-The mapping layout is the same as HugeTLB.
+diff --git a/MAINTAINERS b/MAINTAINERS
+index ff2c2118be79..b40ae4f070d0 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -17622,7 +17622,7 @@ L:	linux-mm@kvack.org
+ S:	Maintained
+ T:	git git://git.kernel.org/pub/scm/linux/kernel/git/mm/core.git for-next
+ F:	Documentation/mm/memory-model.rst
+-F:	Documentation/mm/vmemmap_dedup.rst
++F:	Documentation/mm/vmemmap-optimization.rst
+ F:	arch/*/include/asm/sparsemem.h
+ F:	include/asm-generic/memory_model.h
+ F:	include/linux/vmemmap-optimization.h
+diff --git a/include/linux/vmemmap-optimization.h b/include/linux/vmemmap-optimization.h
+index 4cbf8eba8a0c..30233e2fb776 100644
+--- a/include/linux/vmemmap-optimization.h
++++ b/include/linux/vmemmap-optimization.h
+@@ -30,9 +30,19 @@ static inline bool vmemmap_optimizable_order(unsigned int order)
+ }
  
- The following page sizes are supported in DAX: PAGE_SIZE (4K on x86_64),
- PMD_SIZE (2M on x86_64) and PUD_SIZE (1G on x86_64).
--For powerpc equivalent details see Documentation/arch/powerpc/vmemmap_dedup.rst
+ #ifdef CONFIG_VMEMMAP_OPTIMIZATION
+-/* Defer safely batchable TLB flushes to the caller. */
++/**
++ * define VMEMMAP_DEFER_TLB_FLUSH - defer TLB flushes to the caller
++ *
++ * Defer safely batchable TLB flushes to the caller.
++ */
+ #define VMEMMAP_DEFER_TLB_FLUSH			BIT(0)
  
- The differences with HugeTLB are relatively minor.
++/**
++ * var vmemmap_remap_rwsem - serializes vmemmap remapping
++ *
++ * Protects vmemmap remapping and modifications to the &struct page
++ * contents of a frozen folio.
++ */
+ extern struct rw_semaphore vmemmap_remap_rwsem;
  
+ static inline unsigned int section_compound_order(const struct mem_section *section)
+@@ -51,6 +61,16 @@ static inline void section_set_compound_order(struct mem_section *section,
+ 	section->compound_page_order = order;
+ }
+ 
++/**
++ * section_set_compound_order_range - record compound order for sections
++ * @pfn:	start PFN of the range.
++ * @nr_pages:	number of pages in the range.
++ * @order:	compound page order to record, or %0 to clear it.
++ *
++ * Record @order in the section metadata for every section fully covered by
++ * [@pfn, @pfn + @nr_pages). The range must be aligned to section boundaries;
++ * partial sections are ignored.
++ */
+ static inline void section_set_compound_order_range(unsigned long pfn,
+ 		unsigned long nr_pages, unsigned int order)
+ {
+@@ -124,9 +144,12 @@ static inline void vmemmap_remap_write_lock(void)
+ static inline void vmemmap_remap_write_unlock(void)
+ {
+ }
+-
+ #endif /* CONFIG_VMEMMAP_OPTIMIZATION */
+ 
++/*
++ * Guard that holds vmemmap_remap_rwsem for write. Use guard(vmemmap_remap)()
++ * to serialize with vmemmap remapping.
++ */
+ DEFINE_LOCK_GUARD_0(vmemmap_remap,
+ 		    vmemmap_remap_write_lock(), vmemmap_remap_write_unlock())
+ 
+@@ -140,6 +163,12 @@ static inline bool vmemmap_optimizable_pfn(unsigned long pfn, unsigned int order
+ 	return (pfn & (nr_pages - 1)) >= VMEMMAP_OPTIMIZATION_NR_STRUCT_PAGES;
+ }
+ 
++/**
++ * folio_test_vmemmap_optimized - test whether a folio's vmemmap is optimized
++ * @folio:	folio to test.
++ *
++ * Return: true if the vmemmap of @folio has been optimized, false otherwise.
++ */
+ static inline bool folio_test_vmemmap_optimized(const struct folio *folio)
+ {
+ 	const struct page *page = folio_page(folio, VMEMMAP_OPTIMIZATION_NR_STRUCT_PAGES);
+diff --git a/mm/hugetlb_vmemmap.c b/mm/hugetlb_vmemmap.c
+index 5cf9c1ed970e..c5cbb9c3c0f7 100644
+--- a/mm/hugetlb_vmemmap.c
++++ b/mm/hugetlb_vmemmap.c
+@@ -6,7 +6,7 @@
+  *
+  *     Author: Muchun Song <songmuchun@bytedance.com>
+  *
+- * See Documentation/mm/vmemmap_dedup.rst
++ * See Documentation/mm/vmemmap-optimization.rst
+  */
+ #define pr_fmt(fmt)	"HugeTLB: " fmt
+ 
+diff --git a/mm/vmemmap-optimization.c b/mm/vmemmap-optimization.c
+index 7e9fae7707fc..5b9b3a3c58d3 100644
+--- a/mm/vmemmap-optimization.c
++++ b/mm/vmemmap-optimization.c
+@@ -4,7 +4,7 @@
+  *
+  * Author: Muchun Song <songmuchun@bytedance.com>
+  *
+- * See Documentation/mm/vmemmap_dedup.rst
++ * See Documentation/mm/vmemmap-optimization.rst
+  */
+ #include <linux/memblock.h>
+ #include <linux/mmdebug.h>
+@@ -22,7 +22,7 @@
+ #include "mm_init.h"
+ #include "sparse.h"
+ 
+-/**
++/*
+  * struct vmemmap_remap_walk - walk vmemmap page table
+  *
+  * @remap_pte:		called for each lowest-level entry (PTE).
+@@ -114,6 +114,18 @@ static __ref struct page *vmemmap_shared_tail_page(unsigned int order, struct zo
+ 	return page;
+ }
+ 
++/**
++ * section_vmemmap_optimization_disable - disable optimization for a section
++ * @start:	start address of the vmemmap range.
++ * @end:	end address of the vmemmap range.
++ *
++ * Clear the compound page order recorded for the section covering the range,
++ * so its vmemmap is populated normally instead of being remapped to the shared
++ * tail page.
++ *
++ * This is used by vmemmap population paths, that cannot support optimized
++ * sections. The range must cover exactly one section.
++ */
+ void __meminit section_vmemmap_optimization_disable(unsigned long start,
+ 		unsigned long end)
+ {
+@@ -311,6 +323,12 @@ static int vmemmap_remap_range(unsigned long start, unsigned long end,
+ 	return 0;
+ }
+ 
++/**
++ * vmemmap_free_page_list - free the vmemmap backing pages on a list
++ * @list:	list of pages to free.
++ *
++ * Free the vmemmap backing pages left on @list by vmemmap_optimize_folio().
++ */
+ void vmemmap_free_page_list(struct list_head *list)
+ {
+ 	struct page *page, *next;
 -- 
 2.54.0
 
