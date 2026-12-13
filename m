@@ -1,96 +1,127 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0514B606A31D
-	for <linux-mm@archiver.kernel.org>; Sun, 13 Dec 2026 10:39:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B0AC4606A32C
+	for <linux-mm@archiver.kernel.org>; Sun, 13 Dec 2026 10:45:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gJZ2kljD
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=fIpD8jLy
 Received: by kanga.kvack.org (Postfix)
-	id 063E16B05B8; Sun, 13 Dec 2026 05:39:11 -0500 (EST)
+	id CD0A16B00EF; Sun, 13 Dec 2026 05:45:19 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id F306F6B05B9; Sun, 13 Dec 2026 05:39:10 -0500 (EST)
+	id C80BD6B05B1; Sun, 13 Dec 2026 05:45:19 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E1E2E6B05BA; Sun, 13 Dec 2026 05:39:10 -0500 (EST)
+	id B6EF36B05B2; Sun, 13 Dec 2026 05:45:19 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id BFEB76B05B8
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 05:39:10 -0500 (EST)
-Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 50C79C0D9C
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 10:39:10 +0000 (UTC)
-X-FDA: 85538612460.17.395B572
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf04.hostedemail.com (Postfix) with ESMTP id B4A4E40006
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 10:39:08 +0000 (UTC)
-Authentication-Results: imf04.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=gJZ2kljD;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf04.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id 973806B00EF
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 05:45:19 -0500 (EST)
+Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 1CC92C0C43
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 10:45:19 +0000 (UTC)
+X-FDA: 85538627958.18.3F5DFCC
+Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
+	by imf26.hostedemail.com (Postfix) with ESMTP id C8C7A14000C
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 10:45:16 +0000 (UTC)
+Authentication-Results: imf26.hostedemail.com;
+	dkim=pass header.d=bytedance.com header.s=google header.b=fIpD8jLy;
+	spf=pass (imf26.hostedemail.com: domain of songmuchun@bytedance.com designates 209.85.216.49 as permitted sender) smtp.mailfrom=songmuchun@bytedance.com;
+	dmarc=pass (policy=quarantine) header.from=bytedance.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797158348;
-	b=Oj2X7LpRUSa/0Md+VRtGHH3LNwdgBUGWvjuXZcTsHmz/Q9zyQdMggdfCgsZBC+RVDqwtpt
-	FMoeepy3/BZRz1MjvhFuIZc554U3BuRTWMwfhJx9ootS9GGZrl7ttHhIGd+A+3U2u3LTT9
-	P8xf+T26Bxfigf+4ilvnIls5Er/IsRo=
+	t=1797158717;
+	b=KerlRPm0BDI3g1Rn2rIphPZ5mC5emCJgLjLyr/PE9fxwYPllKEGllHZbP1GK6hSRnEMUMk
+	r0AUTcLazauzzLf++r+IJS02aR7pe66OKKESmBstbm+VvPVc2qcbkfgmJtsV6bc3/BKz0Z
+	2IWNhoAeSOUYf95CL6H9y4j+mIYBP8E=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797158348;
+	s=arc-20220608; t=1797158717;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=tUnuFLlDzoIagzM8PbkY/t4Ocq+b453J43QpoSSDsYo=;
-	b=VWJtCld9nobt8lQZT6oS1fdSwB9cHBj6eMQMIXXnikppanvIWc+6mUuEj1sUFIXB+1ghXM
-	WWQMvFua7eADl0DM2ALM8UmlJHzW9Ngta5sNgp5z1u0JTMMfqQJjCZSQ5N91KYjgEKWUgg
-	h8dkiI3o4slqfjaUGejLK+VKKlzeKn0=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=nJXQP5yoNnOBmXAVzsBFO6CjHS/cg+elJxPzCq3hy9s=;
+	b=jcwnBWjsrhems4zghGxTcFxEWr5ZtnQ7ZzNcsdvKhOR1mzeHZM9aBxadkLm1RX3vg9zfyD
+	lDW1Zap5pWS34IFlHVBwCJrXpCsZm5PBN2czs2I1L4HKiwdljNM6fFsv5g3S6na84md90c
+	/i2p1H8zvS/tBdPLGqFKb1bx8NRVlFQ=
 ARC-Authentication-Results: i=1;
-	imf04.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=gJZ2kljD;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf04.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 191474352A;
-	Sun, 13 Dec 2026 10:39:08 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 180991F01562;
-	Sun, 13 Dec 2026 10:39:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797158348;
-	bh=tUnuFLlDzoIagzM8PbkY/t4Ocq+b453J43QpoSSDsYo=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gJZ2kljDplZwH4CjVAxijQ29cc1g/G7OAvmFYtahWBMtMZs71n0JGDeXzLwT6VZpz
-	 oTO+i8oeZtcQiMpcjAxmnthkcNcwnPIqVbWuBpO/LQ9K7dRx+Qsh8LJRO4CbZqZKJi
-	 aZCfwYRA9I1WIfHgG7LzRErzx6VihLV4c1NFMp2Pw41oo8bOeuVYByQFOQS6JH7NZT
-	 YLeOTVC7Gov2Q1h0isdy4KlOm3I8csJUYyTqFt7HvVpb7SyCw2/avBxlcfqegeHXYT
-	 8PDXSBcdp4I/ENhO6VOJBdrMDwxumbtf5jCCaaLanmiqL40QiIRIoZKj3vJnMnaadl
-	 S2zalQl+DVR2g==
-From: Mike Rapoport <rppt@kernel.org>
-To: linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	kexec@lists.infradead.org,
-	pratyush@kernel.org,
-	liveupdate@lists.linux.dev,
-	Pasha Tatashin <tatashin@kernel.org>
-Cc: Mike Rapoport <rppt@kernel.org>
-Subject: Re: [PATCH] MAINTAINERS: update mailing list for live update
-Date: Sun, 13 Dec 2026 12:38:54 +0200
-Message-ID: <179715832015.737179.8439643830619113342.b4-ty@b4>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261211042352.276765-1-tatashin@kernel.org>
-References: <20261211042352.276765-1-tatashin@kernel.org>
+	imf26.hostedemail.com;
+	dkim=pass header.d=bytedance.com header.s=google header.b=fIpD8jLy;
+	spf=pass (imf26.hostedemail.com: domain of songmuchun@bytedance.com designates 209.85.216.49 as permitted sender) smtp.mailfrom=songmuchun@bytedance.com;
+	dmarc=pass (policy=quarantine) header.from=bytedance.com
+Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3b8eab3b6b5so800441a91.0
+        for <linux-mm@kvack.org>; Sun, 13 Dec 2026 02:45:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bytedance.com; s=google; t=1797158715; x=1797763515; darn=kvack.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=nJXQP5yoNnOBmXAVzsBFO6CjHS/cg+elJxPzCq3hy9s=;
+        b=fIpD8jLys0rtpGIpGowsAiar90VhyE7RXURBvbi41mpZlhwS27iEoAWn7AvJDjlyz4
+         cvmN2KrNsgjQ1jsnmHkmMrw1JL03Zcwdy9qMXQyQ+gweSJ/aFngjvTzPo1tRoevbHn4u
+         xSf+N8/5rlH9bGy1dNjzKRvW0UVPv31fEBGLAq2zw/YAyjuBkeh7o59C3s57RVrB5EyH
+         JQj8zytyWJWcNAh4XRWHjGhBLrBqz8Y6DFPNZsOSn9Ltmzfz9/YoevZoPpDE6DxuXVRY
+         Ax8Iz0fzPpUYV0ujktXUyCTzaKClPRYSygSQ1d+gHIEYSOENr8XWr/0beiFyLnMWd41R
+         ErFw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797158715; x=1797763515;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=nJXQP5yoNnOBmXAVzsBFO6CjHS/cg+elJxPzCq3hy9s=;
+        b=YMeQPOgyNULMMr/fgg74Yskg8fA1afNAaS+6CvhAOcoRH0qUy+qv0fbG9fWkLxatdi
+         X8yXJRwiggTTrAXig2wg23HpMOXSd8CWVFmMSXZsWxcGDHlSC8VAkLbx+2f4U1npk/do
+         7l0ygle2t4MLm+KvIKfG6ansiQpmnTo8wLp1vFaNDzUxiMRJnynLYUlMXsuRgipx1AlZ
+         CQCioNvfoi/RYZ7XbU2AyDc34xSO5GjizyZYYkPM/CMEgQTbrpB85bnQTFoiJh5TwcHe
+         l+d8fzKEMOfCPJYW33CVvXQ/RsTqM2R7mMXRXw5Nm3TaqDx/MQlbgcT238+SxUkaQJUa
+         38jA==
+X-Forwarded-Encrypted: i=1; AL+hErE58qqlDsBaLDFAz6H8hQTMtrzydF5whE2R6NDim85ePNCaCeFdi5h5QTOe/X2zREONqQPz5wR0VQ==@kvack.org
+X-Gm-Message-State: AB4q+uFAFvG5WxJoZ244GUJ8ik8+WEY6NVBZ+pcQKEiJL5GLyDlQpjgz
+	CtZNVS4W7zu8M980w/pZxQknPY9OdqFCr6+GaBVyHBzX2Y9A+ta/pYl5NK/A9NVpjNg=
+X-Gm-Gg: AZFdTZceu0CYPFik8eGx0jHUV1DK5Pnn/lxioX+kvqe8YYYlD1/CSaU7o3BLvm1OtO7
+	VXkpD4YbI46ElU5mE6URqkySQv57Ih5XtPNgqTSXjHvtKlgyZMRn17kWdHywI7Kv5CMFnrFHCAn
+	e4KS+jYq+gPOH05/IB1rPtrpJzLS4EQKkwkzvz2LYpSHjJxGbUEwqlGHA71JNUEsb9quOj7SLHh
+	+6S/AwihpfetRk7szVtYZsW2+NC9mq+gHxFmTsm20rGRimV2kc02d+FAquKezavtXSiZRpewUV0
+	lYmixcY4Ec9ot39U9M2/+YIkjoiC19WjrNVNAFPf5sfXYJDVs3Afx7MCRlVm2Mh61N7giRfsf9Y
+	2C4+L3ctj2PazrVnGugj15s5KrSzlHd+iWhkGzkWbbR5iiaeT5RLW6zr9HBe0/hDCdkRlBIydKR
+	ISpxaxYCwI+sRMKTDh9MS9wnqiJEM86u0+nYUtsSPVvNwbLyB3CxihUq4n4Yszwv3HMU5KRUnSX
+	nfgYCbTuPJgUxcv7+wkgjRT4vsP9CkzoOIIFBRFyoi5jT3b7K4i93F+YSSBKg+SQimHsJAPk30o
+	Ez/vga1LV9z5yJo3jPZlBCGP7fIefJ3nZ+FW7u4IsSsio/q5O2f256hRug+2oqEmaeWI/bdC
+X-Received: by 2002:a17:90b:51cf:b0:3b4:f92:ade7 with SMTP id 98e67ed59e1d1-3b8ea027c4dmr2268548a91.52.1797158715493;
+        Sun, 13 Dec 2026 02:45:15 -0800 (PST)
+Received: from n232-176-004.byted.org ([36.110.163.103])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf4d577csm11511615a91.9.2026.12.13.02.45.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 02:45:15 -0800 (PST)
+From: Muchun Song <songmuchun@bytedance.com>
+To: Andrew Morton <akpm@linux-foundation.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	David Hildenbrand <david@kernel.org>,
+	Oscar Salvador <osalvador@suse.de>
+Cc: Lance Yang <lance.yang@linux.dev>,
+	Qi Zheng <qi.zheng@linux.dev>,
+	Alexander Potapenko <glider@google.com>,
+	Marco Elver <elver@google.com>,
+	Dmitry Vyukov <dvyukov@google.com>,
+	Chris Down <chris@chrisdown.name>,
+	linux-mm@kvack.org,
+	kasan-dev@googlegroups.com,
+	Muchun Song <songmuchun@bytedance.com>,
+	muchun.song@linux.dev
+Subject: [PATCH] mm/hugetlb_vmemmap: disable HVO with KMSAN
+Date: Sun, 13 Dec 2026 18:45:07 +0800
+Message-ID: <20261213104508.883929-1-songmuchun@bytedance.com>
+X-Mailer: git-send-email 2.54.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
-X-Stat-Signature: az8fj65bhuyp1766iy83379jf95wr8sz
-X-Rspamd-Queue-Id: B4A4E40006
-X-HE-Tag: 1797158348-492050
-X-HE-Meta: U2FsdGVkX1/LykMs9qr4Nn8B9fa4yWEFUvNLDl+Rof4pbrdlksuQ5sU2tqF+qoN1gJBXNx2LZisL1xsu/kPn1y4cjh2E1AUV1AOJ6jIqFm6xmnNsvC1tJGXEMbd7L3IYO1hWXR8AuHeqFVqzrU8V9pmLoPBayg4vIDgIeihLOqBPbqfm4bpwS4Nsd2qm1rDFuXj5JOeuVpMZ3WEW0Uet3Wx8Qpk4tQHstr16lUum+k6OxQLpY8nwTp2G+8LYyTSR9tm9Pr65cyWQe1M5MafKrJGNIFsmKhJc3eJleqFg7JyLw0LhRDiIIMsnpziB8+CutyahXCc0AZYfqar93YlHRqLUZrIdrAoRjFgIs4GF4FH5AwXXSrJqmydHB8/yAkBeSzE8d+Xp34Kymete7jWkWcqEjIEpWuSxL1actG3GZTqKPsuTEXDNfGedq9T/FjiaTqylWmaqKLfLTLjn1IUUT+WydIwWxehBO+v82NcZx3804y3TGJA7pcwnM3ANJjb8zN1CP61sLa0xrO9CWwS2tZ0mr0Cg1CffscII9/TNa7v5XKvFqvGq6Qoqu+VvobLNB6kE3sATLFxAMynbY3k9ZmuKlyUjnuXr9HjES27YIom5G3xI0C5ybtON4GvEpyS2quK0WZ/sYZSs31g5EABvdB7uRphqkPnU/Z5gFNrXF//87LqD0gPEqHo7q7PnBQihzB5ul1nqAUmiOh25+iIF8whp5gZ8Z7u96VMD7Z20mebm/yCqQ76PhgyLCD5hg3KpIGTkMadF6XiYYShaB9YxGj1ksi8M25vIzx8TVecVLCIS7ZBHRijK7fNw3+bYwquqiTYObA555SJUOv3ErfugUKk3jqCKYTyzyrRoK+xq012FJPljjFxp2PEmwDJe1upnAcPyDgVo7jQsHW/zLnZqtNH+Dw6isQVOX1uhbObxX0stNuVtQRIiWZdzKel5xhqzvSb+XHrf8liIrMpfvur
- t0afaWy6
- 7FkKKT43sjAx+OGToRgwu6d7DVZQc5zBqnx1I5qEc9VJ/alJO0cHmx/vHNkQTzz1yjaZsgv//+oY46IC585tGXoiUZ4w4qjOaImxoIZj2Bqo/DkBq0t4OU4KK9Iq6Edk8v8coHoTigGocb7f1JhXFPUarD1c4EUGNCzNaLcrGAUblgeYpOKf9IwUTNmGzOoycmmD/Q9Q50x7IIfXMsKv/FJgt+Y7t7DLENBStkCfimCtJERVuAEY0JzWsmeO0Px7qGp9b/EEXQuEYHV8NvfgRVG4KbKqAAp17jLRy1Fgfq6W64d1e3jQzeYFud91bC+PnEhyREnOW6j99l6zl5FTa60f+YyXFbO8pHDOZB6172ZBr7BCjrN2Fj5TUQr2zZDYUK8TH8E9dyFDHe9htaR9rrGffF5C1tpd8xf5nvAoAUr0iSnvrvA7hzsWKtZJsJEFESqf9UjSd4VqxU4zYbmggflZhmvEGL/atHQMqe/lNHTX4PcOqqxhwnFt0y7buNrw1VJEskce9VdZvaZ9ZFDL7KCZr2g==
+X-Rspamd-Queue-Id: C8C7A14000C
+X-Rspamd-Server: rspam03
+X-Stat-Signature: otbtwhx6ee5wj9h3375r4rge1jgufqit
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1797158716-472748
+X-HE-Meta: U2FsdGVkX19RubTCKAT7ZXtL03VFwgx84IoeJ31pkF37bh22pwg6dpJ5xkgejwkdYP2gqd1MvKzWNado/xtsrqVm7kj7ArIXyEWIC/nCc412749EkatoJ62WvvJR2C4TBsvDXGerQc84+6hWmPj3F+xi7WLRDzvVG2Fzqv1wlMuYwmpVWK2IMp48t7OfOWnYoSVazVcoF1nA77VXp+odYh0nMeF7QJVjehv3gX695JRnTXKt9w0BjPz6bX0fLec9EJ5T0xvd3JVVcVA7qAN5+5kZzp+jlTNCUCokFqYsvL+5zAXbDCBYL1mxhrmDa9GEYOKtPtRMoQw8i2kt6biM2SkYcahkeC2Ob5N5yJV7tBlh/GDtGEddlb+d/H+Kp7crSP6TEF6W+n2xXuKQ4u4gXHWcPyBTtMBnM+0LkCrG+VGNC4WSY9EoUtGcP2ZxzjTB8Nema8Fxib7IzlvA4ODZTVmBNsNR9t/Ga7qaY145ix7pO68NU71BQ8AYGbjPl6ZFMoS6s3wab21gan1beUOdzE/grkFpVw7j90vnl9i7VqY281nCf5KMFtQQB5OCCHZ/8cCJ0fVLSiH9HMEFi0TxrzGA9dwzzgxHsqVbQBOlehnL/dyyc+MmBUhcmJhFfe1YgpFzaK32a+eA7L7VfcqMQkVBob7gHqryj6ht4U9zu0xVBQmujU7Mc0/ETSriBMBHuXw4hkxFicWXMGT+p8uFWnvdW1DOLQVD1JxSjJ6PIB3fU9WqfOKbZW2kY0vqknxBjEnuQ7kVssED1Fr4PtRb/9w3yrVop+BxMXuT/qYs7bHI3yHObDiJtxDE8uNQ5YDmyVbQ6tr5LOxeA2yth88H2zntxjpiAOu0ESPykoWNkLhpyom769dnzWa6tmcB+6qiAhPpFq2xaWsMIgcTiDEjc1KQG19LYFhG/VBfA/ig98NGAB8ZNIX+HrOrM5pJ1HC8rA8VGbZ4ZHQEKiWSa4c
+ GqOZdzHx
+ E4uVMIhCxKtKnMQjfOopBlUe4q+HwP43/kMAY//GJ/qEIE6pvp0E+b/0I+pmOU8mPLb+ndB3Wxfd0tNHoJShJRRQTMVkEWOny6+cadmTE6iLTnXDO+BxohDfI8RS54u0MP7ogVuyybPbpC/LYlzuWen/y/BMd9CaDbIN9x/sYnqcgvrFYEbq4blTZzQcvkjaOqxkrYpeFuKuGXwwrNpQ6irgGfArU+Funb4GK2X1idJ9Wk0SXxj8oKchXbnzzLcOHqFwOkwOGufWF2zAtpCZh0czYaGGnmISUs1dcgVaHlqWiqdjRXwMsxfK/IjN6bhRxJjAgtFQTS70vp8Ta53NAQ4XRH1cZqfnoM5G/mBZAAcCRyhxT+EB4/xx+PbTC/STZky081lB7OHbSw73rQ4w9kXFdznK2keGTIN+rFnwa5ubnoEYLE5VgycBIEYpAswqNZ0aj7HzSJF1O5+Ts+xjZajdS3kvVBqqbAtS1LArT9Hmy2tmQ2/5le6htj5bKg2hHKuPTvNUJyGsMWW8tFQVsUA0bM+tU/uw3HLpaPxPBX9OlRkqO5CbBeVsvfYcb+Eyu8Ekmz4dgkLS7bug=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -99,28 +130,42 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Mike Rapoport (Microsoft) <rppt@kernel.org>
+KMSAN assumes that every allocation returned by alloc_pages() has
+contiguous shadow and origin metadata: kmsan_alloc_page() looks up the
+metadata of the first page only and then initializes PAGE_SIZE << order
+bytes from it.
 
-On Thu, 10 Dec 2026 23:23:51 -0500, Pasha Tatashin wrote:
-> Live Update has a new mailing list at liveupdate@lists.linux.dev.
-> 
-> Replace kexec@lists.infradead.org with liveupdate@lists.linux.dev in the
-> MAINTAINERS entries for KEXEC HANDOVER (KHO), LIVE UPDATE, and PCI LIVE
-> UPDATE.
-> 
-> 
-> [...]
+HVO frees vmemmap pages backing the tail struct pages of optimized
+HugeTLB folios back to the buddy allocator.  The metadata of vmemmap
+pages allocated from memblock comes from
+kmsan_init_alloc_meta_for_range() and is not contiguous with the
+metadata of neighboring free pages.  If such pages merge with adjacent
+free pages into a higher-order block, a later high-order allocation can
+overwrite memory beyond the shadow and origin of the allocated block.
 
-Applied to liveupdate-7.5 branch of liveupdate/linux.git tree, thanks!
+Keep HVO disabled when KMSAN is enabled.
 
-[1/1] MAINTAINERS: update mailing list for live update
-      commit: 8ad30ce520950c6fe544a38df7762a007ec5b5dc
+Fixes: 4fae1d21a54a ("kmsan: fix metadata loss during HugeTLB struct page reinitialization")
+Signed-off-by: Muchun Song <songmuchun@bytedance.com>
+---
+ fs/Kconfig | 1 +
+ 1 file changed, 1 insertion(+)
 
-tree: https://git.kernel.org/pub/scm/linux/kernel/git/liveupdate/linux
-branch: liveupdate-7.5
+diff --git a/fs/Kconfig b/fs/Kconfig
+index 70a1d0760d28..67aa455d01a1 100644
+--- a/fs/Kconfig
++++ b/fs/Kconfig
+@@ -278,6 +278,7 @@ config HUGETLB_PAGE_OPTIMIZE_VMEMMAP
+ 	def_bool HUGETLB_PAGE
+ 	depends on ARCH_WANT_OPTIMIZE_HUGETLB_VMEMMAP
+ 	depends on SPARSEMEM_VMEMMAP
++	depends on !KMSAN
+ 	select VMEMMAP_OPTIMIZATION
+ 
+ config HUGETLB_PMD_PAGE_TABLE_SHARING
 
---
-Sincerely yours,
-Mike.
+base-commit: 1bfff9916632e78274678a161cd701e73af2957a
+-- 
+2.54.0
 
 
