@@ -1,86 +1,86 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CC955606A31D
-	for <linux-mm@archiver.kernel.org>; Sun, 13 Dec 2026 20:09:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 47710606A31D
+	for <linux-mm@archiver.kernel.org>; Sun, 13 Dec 2026 20:10:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=cuMVU2Vz
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=1KAi34x6
 Received: by kanga.kvack.org (Postfix)
-	id EA18B6B05B5; Sun, 13 Dec 2026 15:09:49 -0500 (EST)
+	id 133686B05B4; Sun, 13 Dec 2026 15:09:50 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id DDD396B05B6; Sun, 13 Dec 2026 15:09:49 -0500 (EST)
+	id 10D6E6B05B7; Sun, 13 Dec 2026 15:09:50 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id CF3206B05B7; Sun, 13 Dec 2026 15:09:49 -0500 (EST)
+	id EA0236B05B4; Sun, 13 Dec 2026 15:09:49 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 931976B05B4
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id A5BF96B05B5
 	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 15:09:49 -0500 (EST)
-Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 06F4C1C24CE
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 20:09:44 +0000 (UTC)
-X-FDA: 85540050288.02.0500809
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf30.hostedemail.com (Postfix) with ESMTP id 7693580002
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 20:09:42 +0000 (UTC)
-Authentication-Results: imf30.hostedemail.com;
-	dkim=pass header.d=linux-foundation.org header.s=korg header.b=cuMVU2Vz;
+Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 0ABDC1A0183
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 20:09:49 +0000 (UTC)
+X-FDA: 85540050498.23.2530B3D
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf24.hostedemail.com (Postfix) with ESMTP id 8C9A2180010
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 20:09:47 +0000 (UTC)
+Authentication-Results: imf24.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=korg header.b=1KAi34x6;
 	dmarc=none;
-	spf=pass (imf30.hostedemail.com: domain of akpm@linux-foundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
+	spf=pass (imf24.hostedemail.com: domain of akpm@linux-foundation.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797192582;
-	b=PBex+9uQgT1lhBLYUfTQtUMvP0kjc9YqAundcyAEyxL1DUmTYKSI8hSSLK5mJjId+vwINU
-	4Y8dj2XcxqBTZhwn1oJ1hS00sqx9yZpiFBJLZq7QCfolQeyNneq07wZYNxF9ZIMvyXLjJM
-	aclURTKFNUcvvKsZxu3DKPmjWEq/ncA=
+	t=1797192587;
+	b=WRlnPbMU3ywuhlLRmlvYEJwS1Ig0Hsj9KRUWc8Ji3Sm/qByWwMPuKA72dF4T/HVcc2FdD0
+	jMGrWAavr5/guWv06a3ntpAUxtQ0hL58tq5eRdvqvJiURKKJixYNMhbIp1bImSCWHyRLFs
+	8s1gwgVy1tUG+pZLR0Am31GJt3YWTU8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797192582;
+	s=arc-20220608; t=1797192587;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:in-reply-to:
 	 references:references:dkim-signature;
-	bh=qQuHA9DDcmrGmCBg/up83LhPovTw7cgH8dqhXc4sr2U=;
-	b=luqvXc6PhPHEqqgngKagujGnWWs92kAZWCGnYkfL905ciEMhmO2vuspIKzKihIVkCv5BHZ
-	cgH+w92UT9OZq5gPlKEf5yo2JxL3MRPSwXbOwx9fh6m6XBq1kI8lEOyVEAw7lV9g7n2inA
-	N/umNUHVzGm9xJnKPXEbhwVyPGAc4MY=
+	bh=B3LA00CqN0NhGDxjLlopfrlxdcn6g4WZ6T8Igs9dRk4=;
+	b=8rXiZ3WXPxFc449xZD1tBXyFTTBHiXErM6AtmO8sBgQUFH9Llvrl5e9vJxozhoxSuMuE2X
+	uDyzBbQJsLTGrU9mnyET9g2elPcOpowf/9jX8A2zsqmbIDS7QF5KJg8/VA8LXyAif0d3W7
+	dux6ALbCXAE7cXzo8CD28Z7/FtOZ/oU=
 ARC-Authentication-Results: i=1;
-	imf30.hostedemail.com;
-	dkim=pass header.d=linux-foundation.org header.s=korg header.b=cuMVU2Vz;
+	imf24.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=korg header.b=1KAi34x6;
 	dmarc=none;
-	spf=pass (imf30.hostedemail.com: domain of akpm@linux-foundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
+	spf=pass (imf24.hostedemail.com: domain of akpm@linux-foundation.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id B890643CE6;
-	Sun, 13 Dec 2026 20:09:41 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 879341F01563;
-	Sun, 13 Dec 2026 20:09:41 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 2FC81601C8;
+	Sun, 13 Dec 2026 20:09:47 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA1A21F01569;
+	Sun, 13 Dec 2026 20:09:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797192581;
-	bh=qQuHA9DDcmrGmCBg/up83LhPovTw7cgH8dqhXc4sr2U=;
+	d=linux-foundation.org; s=korg; t=1797192586;
+	bh=B3LA00CqN0NhGDxjLlopfrlxdcn6g4WZ6T8Igs9dRk4=;
 	h=Date:To:Cc:From:In-Reply-To:References:Subject;
-	b=cuMVU2VzYe/D+ps8MubgimGWSgZkcHsbOsep21qA0w0feMmm+kKrAlmrhz+gFXIdb
-	 beKiF+LKSii4SOo7sd85SAipOjtqjMTVh10PrfRVuMDbHdlVt5mwezyz5tUhz9rXgT
-	 Q0dPkUsH9e+kwBcynUr5QJmdwX/w73FMDJ+b57hw=
-Date: Sun, 13 Dec 2026 12:09:41 -0800
+	b=1KAi34x6nuG6ZND59yezLzg3VaFmlJlDgcBaWZvJMAmn8ZBmsIhRDOduWRH7/O4O2
+	 xg2b4O83wfrW2/5YO4Tu7wNje//pSUKNI7uePGCva9os1mAEFfJi7jQ6/Le31JHRGs
+	 kg9hadTSkFAx+3jxxfsqI31nfIirQkUfKYKUmJPE=
+Date: Sun, 13 Dec 2026 12:09:46 -0800
 To: Mike Rapoport <rppt@kernel.org>
 Cc: linux-mm@kvack.org, Andrew Morton <akpm@linux-foundation.org>,
  Peter Xu <peterx@redhat.com>, David Hildenbrand <david@kernel.org>,
  Kiryl Shutsemau <kas@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
- "Pavel V. Panteleev" <panteleev_p@mcst.ru>, Shuah Khan <shuah@kernel.org>,
+ Shuah Khan <shuah@kernel.org>, "Pavel V. Panteleev" <panteleev_p@mcst.ru>,
  "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
 From: Andrew Morton <akpm@linux-foundation.org>
-Message-Id: <0fc41fa96449475ba93e5606298fa1a9.2@linux-foundation.org>
+Message-Id: <0fc41fa96449475ba93e5606298fa1a9.4@linux-foundation.org>
 In-Reply-To: <0fc41fa96449475ba93e5606298fa1a9.0@linux-foundation.org>
 References: <0fc41fa96449475ba93e5606298fa1a9.0@linux-foundation.org>
-Subject: [PATCH 2/5] userfaultfd: don't wait on a missing entry for a write-protect fault
-X-Rspamd-Server: rspam11
-X-Rspam-User:
-X-Stat-Signature: jxgas7c76imzdfpwgqi3oqbr9qjh9635
+Subject: [PATCH 4/5] selftests/mm: test UFFDIO_ZEROPAGE on a uffd-wp marker
+X-Stat-Signature: 79mn4eoqj1rsm5b51a73ps4fuco5nnm4
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 7693580002
-X-HE-Tag: 1797192582-521815
-X-HE-Meta: U2FsdGVkX19rH05mMn6EaBi7dZynkuSImn2U42gDZBlx6NT4vtnT669cIG9s0zNsYBt0WFTlccZAbRu87H7WLTjOD4IH1fhXfyqSYBeqTZUPT/fkRUY2C8iyJlETgfmwIeSbvhtOhG/IdHsWFnluW5YjhmoTcljOOUY+bnhvFrQJJlZsaDYoPiNtFuFKg4MG7UwxZFcbTK1QL0vNksPZ/PhtbMrAKHEq/NQOFLxFqV9CmVEtMTU65gr1jMiWcWSfIvwRiQYTUKpb9oBXgyaalQojOEGs2xSCIaxeX/kdXhm2LZZEul0oS226GBffzAoN9nCriDU0YjBzdMCE9Es35dbS0Pby1fYUtePKNZMzJHoBTrYIHZ6m9Q+tKiN11uR5R5eEwFRkEusM7Wwi0TaevTIvoeMQjpOEMdGzO2nHfdWOvWTmp3fPHWJPCbSsJyr0TFfG6hqJx8+l53rCZBiJac61kaJWfZeIc7FaAQn4TKid4VDNoePC59aJnXSYoDuRPc3KVgHHlQb/deOEPc1kt+4gFK5WJ5S2KpCrQIGu1iW5v4Uv9Idtx6thdJozjz0NLEb5i8R4FTk42+HkL7jZlrvUTVAhvSilr9adiCv1G53M5gX/aogq5XqqH7tT3nfG9zUHoUqVMS8wwbwLifUgafpz0W2gIsH2fduunmnyE0k/wkLPz6MR/uYRq2KxNYhWlbgOUezFGM0GKZsAQ82CIdctVO3ojziJYGPgetFfyhaqxW1v6ybJyadcyKgKlAnLTmWZVM6p2uUa4RxYlHpnnxRPXQ3G6k/mLMxoTZ2I5pcQ0n7CAK44FCrUCHVDwIzKG0rC3iuBL6O+M7X/NZNajPzIIYAX9X0t5TfnAxvpz3khuB2teLPTLwnmnQs7siYXiai0A/i5WyLjWzhl+bHnJruoeBsg4T47vhLHxx+gnckWF6U263xsL3/TmPG0eSq2F9tDkygvmMq5e5uOIwZ
- HEmCvw+M
- GdQRmVagBkB5I4zaBVVpb7e/VRD0QYlI9ziwAeTH5fVTuFmiECw6ADsQ2DC8lpA39/XeQhSgJ31A5Xb5qRlMKT8cAl48Lyu1K3vI9NTmGwCQfuMGZfRCasHE21a0CiQyGA25KdWn+7YTd8IR8LITyZqB/3HqG9+OrgQZMBgep+qRcxzEj3rssFC0+bb+3AII/4lnJOnoE4vuoeOqlUuWrlhRccEifeeu9k3b8lPEeTbbaKM9s9FYQCIy9XQ592wbTXTGouKmxf2ddKq7Jp4Gm2K1x8cWUgFgDlLINp50qLz275DdxzteLAZ93w2Mg/UgFChm7NtIPMANYpPufn4EiY6/ICdd2pM2f8ZcCQlZ60DmsZYPOQqfxOX+cvCbiEj+VeHj10KYAPqz/zges0KhHRDffyf9Is7hv8TN7cBQjowwYdzeW42YKUif5QMtjoQKcqGnwtFLsfyP+JAjwyS6S3O1X+Rqhyzm22RytSVHlyOA6DU2B5+P88jWUxTQ+5uYVw4pEKlGK/84/gVVBNGCP+kXKZ4QOKKexofOk58Js5JrNi+4Rt2JtbT6GNSqlK2wlL9bdSx0dICzzgg8q33R+UAA5m2zyccfIBlPYBWasb3iyRSCn3e7jDbyLd0B9Ha7L3umuUIkbokhsQEfeSPgFUvX7gA==
+X-Rspam-User:
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 8C9A2180010
+X-HE-Tag: 1797192587-839857
+X-HE-Meta: U2FsdGVkX1/1DBGhfE/lqLEUDPxWDK8nnIOPTESkHIvHm06JYb6AL/LmbjSSQeVM0kYzzy1LPvSLwd9xHc4eOqXJymQU+dXdeKf1iFRr3jknIFrV3YEww+116audIM7LdsSf9aZBsZxcJMBaaZR7IepLqOUNVetss9xgoLtUMduy2SoZSBDmdgQaWf4ZgorI0WcZ2lcMIFQ7GhnN9AxXh0zNq8xB/UhGGlatDIcmHvpez/ToSVAIJf7WZOs3J3RnALGlZUZCthNxYjlRPTW14w74UzVr/+o6RiJGPtz4ADM6XOoVypLw3/PRDp9J4Y0pMCG9KBi5fL3TNLyBW7CqmJPK9q3ov305/Q0wFoP8s3bhlQ3iCnkNvcITWIqFnHWqZhebvlDeoV4kgnVTKyceJ37bZTp6v2bdO5CoCvkIJa+VI7DJXCsk4XCAkCKI+nE3oWCelS58aEFJFfW4qeiSdLvYgREUnE/rzc/rgWpGUewkMbwQvuGY6f72cEJWUGBo6eVranqKAKsSqIut1y3U4UJb7KmyAaOv/c1qI9/jrDGwfrBK7kqv22FQBEBfKyKI8BK0YR21mdo91SH1ah3YMUn6OP/eaemqDwFHfXXnc5F47yFIZreaa++GEoywMNBUeQ3K2DumO7rVsURpspGHbmOJeT1Y9QolIdIZjerkJftyqbF9Rzy/+ZCm3bbxQ2FTd/gGLOUiFALgEf8J9r8RF3irA4cT3o3mQyRmjbOWKUJNVD13KllRYKPgBDhhvL7jjBVLBI2SIEMjtl19YaqV4INIObeoYSjI1cSJVwtqLQyzsBKYPPtC8/Z8Lq0V41kCo2/V5fSWW5w/Ev3uRFvxT937E8x0hGOcxsdMVEN1xvx803VN8FRAh7XkXa3cfLPxdLfGOowO+OEOygvwlU7gIjYmYCgNveWRkerPDC35huaSLbh4DQJUkNiglPM+8iFUedsM9mGN+b2TbMeHMVr
+ 8mJN1TAB
+ 3AUnsQKG/kNmPaIwBcA1Y1v++nGthsUdmQ9lpVbtd6mFWid0NY7myEbbLWaLGx00CbyCQKNk4yoaLTQT4PN/KMywbuz9NrxHmhoNKKq/EuZ09SCnWV7lk29pLehfHo1wjT7rm8OBQsQvZBhUKUpYXCQN7qiTyw/vMzxx9/GLa5mDbJ9FACOoiKSOA1ZOqWlG5gSIaOihqmAwDPWJpw1cyyCpOWLm3M0ftcmUTdEfDY5MTe0Wy7wSBaxSx1FStLAjQBV7DfVv1wZVHIKNQzTaWU30cElCmMMYlMoec6goSbaF3Bqars/ojuHiV0Iy6cblf/lWvREVG+97kespneLMKE3s1VO5L58d7djpMIzyoVuMGTtl30XF8DSfVufepGa/gKR3WfBCAVBByahLWJixMh2VUaaHT+GKKMLZm/8hzRyKVE8LjxB8109huosyRRpxpniNZJSBuB42STs+PhMDtS0f58VBNKf6dTyZWpWmKOc6/LfhVhNWcI9FiQzmoKiwCHs2BSjlNA3dp5j7DZsp4O1hq51CbZ3CmUjBDU0ggC13KGm+CqLxxGwfSw9YOT9lcQVpQBQ2Lung18HdcwYyRHaWITqjWERnw2jaymLltEaipruwqlRHHlG+3HVCB2EFa+Tk6ELgHgIVymwizG+17ZIvxL5iAFuO1Qrm3
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -90,145 +90,106 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-A thread which takes a userfaultfd write-protect fault can be left asleep
-if the page is unmapped and then unprotected before the thread has put
-itself on the wait queue:
+Add wp-marker-zeropage to uffd-unit-tests.  On a range registered
+MISSING|WP it write-protects an unpopulated page, which leaves a uffd-wp
+marker, then resolves it with UFFDIO_ZEROPAGE as a monitor would for a
+MISSING fault there.  The ioctl must succeed, the page must read as zero
+and pagemap must still show it write-protected.
 
-  CPU0 (write fault)                   CPU1 (monitor)
+It runs on anonymous memory with UFFD_FEATURE_WP_UNPOPULATED.  Without
+"userfaultfd: let UFFDIO_ZEROPAGE fill a uffd-wp marker" it fails with
+-EEXIST.
 
-  do_wp_page()
-    userfaultfd_pte_wp() is true
-    pte_unmap_unlock()
-                                       madvise(MADV_DONTNEED)
-                                         zap_pte_range()
-                                           the PTE is now none
-                                       userfaultfd_writeprotect()
-                                         mwriteprotect_range()
-                                           nothing to unprotect
-                                         wake_userfault()
-                                           CPU0 is not queued yet
-    handle_userfault(vmf, VM_UFFD_WP)
-      __add_wait_queue()
-      userfaultfd_must_wait()
-        pte_none(ptent): return true
-      schedule()
-
-userfaultfd_must_wait() is there to catch a wakeup which came before
-__add_wait_queue(), but for pte_none() it returns true whatever the fault
-was.  That is right for VM_UFFD_MISSING and VM_UFFD_MINOR faults, which
-wait for userspace to fill in the PTE.  It is wrong for VM_UFFD_WP: a none
-PTE is not write-protected and the wakeup has been and gone.  CPU0 sleeps
-until it gets a signal or the monitor wakes that address again, which a
-monitor that never reads fault messages won't do.
-
-Return false there for VM_UFFD_WP, so that the fault is retried on the
-missing entry.  Do the same for pmd_none() and for huge_pte_none() in
-userfaultfd_huge_must_wait(), which wp_huge_pmd() and hugetlb_fault()
-reach the same way.  A write-protected unpopulated PTE holds a marker,
-and pte_is_uffd_marker() still waits for that.
-
-A none PTE can also be seen briefly while change_protection() updates it.
-The fault is then retried and sees the updated PTE.
-
-CPU1 has to do all this between CPU0's pte_unmap_unlock() and
-userfaultfd_must_wait(), so it is rare.  It was found by reading the
-code and has only been reproduced with a delay added there.
-
-Fixes: 63b2d4174c4a ("userfaultfd: wp: add the writeprotect API to userfaultfd ioctl")
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Cc: Mike Rapoport <rppt@kernel.org>
 Cc: Peter Xu <peterx@redhat.com>
 Cc: David Hildenbrand <david@kernel.org>
 Cc: Kiryl Shutsemau <kas@kernel.org>
 Cc: Lorenzo Stoakes <ljs@kernel.org>
-Cc: Pavel V. Panteleev <panteleev_p@mcst.ru>
 Cc: Shuah Khan <shuah@kernel.org>
+Cc: Pavel V. Panteleev <panteleev_p@mcst.ru>
 Cc: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
 ---
-Testing:
+Testing (x86_64 KVM guest):
 
-To hit the window reliably, a test-only 2 second delay was added
-between dropping the fault locks and calling handle_userfault() in
-do_wp_page(), wp_huge_pmd() and hugetlb_fault().  One thread writes a
-populated, write-protected page.  During the delay another thread does
-MADV_DONTNEED on it and then unprotects it with UFFDIO_WRITEPROTECT.
-Nothing reads fault messages.
+Without "userfaultfd: let UFFDIO_ZEROPAGE fill a uffd-wp marker":
 
-                              without patch   with patch
-  anon pte, do_wp_page        3/3 hung        3/3 completed
-  THP pmd, wp_huge_pmd        3/3 hung        3/3 completed
-  hugetlb                     3/3 hung        3/3 completed
-  shmem pte, do_wp_page       3/3 hung        3/3 completed
-  THP split in the window     3/3 hung        3/3 completed
+  # failed reason: [UFFDIO_ZEROPAGE on a uffd-wp marker: -17]
+  not ok 40 wp-marker-zeropage on anon
 
-With the patch the write completes right after the delay and the
-written value is seen.  UFFDIO_WRITEPROTECT_MODE_DONTWAKE, or migrating
-the page with move_pages() first, changes nothing.  Without the delay
-no hang was seen in 4.6 million writes, with or without the patch.
+and the run carries on to the end: 122 pass, 1 fail.  With it, 123 pass.
+No other test changed.
 
-Faults which should still wait do so with the patch, and their messages
-are delivered:
+ tools/testing/selftests/mm/uffd-unit-tests.c |   52 +++++++++++++++++
+ 1 file changed, 52 insertions(+)
 
-- region also registered MISSING or MINOR: the retried fault blocks as
-  a missing or minor fault (pte, pmd, shmem, hugetlb)
-- MADV_DONTNEED with no unprotect on shmem and hugetlb, where the
-  re-check finds a write-protect marker
-- UFFDIO_REGISTER_MODE_RWP read and write faults, with MADV_DONTNEED
-  before the access or while blocked: same with and without the patch
-
-A monitor which does read messages no longer gets a write-protect
-message for the missing entry.
-
-A write-protect fault loop which takes the re-check on every fault showed
-no performance difference (medians of six 20 second runs: 84895 faults/sec
-without the patch, 83629 with it).
-
- mm/userfaultfd.c |   13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
-
---- a/mm/userfaultfd.c~userfaultfd-dont-wait-on-a-missing-entry-for-a-write-protect-fault
-+++ a/mm/userfaultfd.c
-@@ -2639,7 +2639,7 @@ static inline bool userfaultfd_huge_must
+--- a/tools/testing/selftests/mm/uffd-unit-tests.c~selftests-mm-test-uffdio_zeropage-on-a-uffd-wp-marker
++++ a/tools/testing/selftests/mm/uffd-unit-tests.c
+@@ -404,6 +404,51 @@ static void uffd_wp_unpopulated_test(uff
+ 	uffd_test_pass();
+ }
  
- 	/* Entry is still missing, wait for userspace to resolve the fault. */
- 	if (huge_pte_none(pte))
--		return true;
-+		return !(reason & VM_UFFD_WP);
- 	/* UFFD PTE markers require userspace to resolve the fault. */
- 	if (pte_is_uffd_marker(pte))
- 		return true;
-@@ -2684,6 +2684,11 @@ static inline bool userfaultfd_huge_must
-  * userfault that has already been resolved, if userfaultfd_read_iter and
-  * UFFDIO_COPY|ZEROPAGE are being run simultaneously on two different
-  * threads.
-+ *
-+ * A pte_none() entry means wait, except for a write-protect fault: a pte_none()
-+ * entry is not write-protected, so there is nothing for userspace to resolve,
-+ * and the UFFDIO_WRITEPROTECT unprotect which cleared it may already have
-+ * been and gone without waking us.  Return false and the fault is retried.
-  */
- static inline bool userfaultfd_must_wait(struct userfaultfd_ctx *ctx,
- 					 struct vm_fault *vmf,
-@@ -2714,7 +2719,7 @@ static inline bool userfaultfd_must_wait
- again:
- 	_pmd = pmdp_get_lockless(pmd);
- 	if (pmd_none(_pmd))
--		return true;
-+		return !(reason & VM_UFFD_WP);
- 
- 	/*
- 	 * A race could arise which would result in a softleaf entry such as
-@@ -2745,8 +2750,10 @@ again:
- 
- 	ret = true;
- 	/* Entry is still missing, wait for userspace to resolve the fault. */
--	if (pte_none(ptent))
-+	if (pte_none(ptent)) {
-+		ret = !(reason & VM_UFFD_WP);
- 		goto out;
++/*
++ * A monitor resolves a MISSING fault on a uffd-wp marker with
++ * UFFDIO_ZEROPAGE.  If that fails with -EEXIST the fault is retried
++ * forever, so it must fill the page and keep the write protection.
++ */
++static void uffd_wp_marker_zeropage_test(uffd_global_test_opts_t *gopts,
++					 uffd_test_args_t *args)
++{
++	struct uffdio_zeropage zeropage = { 0 };
++	uint64_t value;
++	int pagemap_fd;
++
++	if (uffd_register(gopts->uffd, gopts->area_dst, gopts->page_size,
++			  true, true, false))
++		err("register failed");
++
++	pagemap_fd = pagemap_open();
++
++	wp_range(gopts->uffd, ptr_to_u64(gopts->area_dst), gopts->page_size, true);
++	value = pagemap_get_entry(pagemap_fd, gopts->area_dst);
++	pagemap_check_wp(value, true);
++
++	zeropage.range.start = ptr_to_u64(gopts->area_dst);
++	zeropage.range.len = gopts->page_size;
++	if (ioctl(gopts->uffd, UFFDIO_ZEROPAGE, &zeropage)) {
++		uffd_test_fail("UFFDIO_ZEROPAGE on a uffd-wp marker: %"PRId64,
++			       (int64_t)zeropage.zeropage);
++		goto out;
 +	}
- 	/* UFFD PTE markers require userspace to resolve the fault. */
- 	if (pte_is_uffd_marker(ptent))
- 		goto out;
++
++	value = pagemap_get_entry(pagemap_fd, gopts->area_dst);
++	if (!(value & PM_UFFD_WP)) {
++		uffd_test_fail("uffd-wp bit lost");
++		goto out;
++	}
++	if (*(volatile char *)gopts->area_dst) {
++		uffd_test_fail("page is not zero");
++		goto out;
++	}
++
++	uffd_test_pass();
++out:
++	close(pagemap_fd);
++}
++
+ struct wp_copy_args {
+ 	uffd_global_test_opts_t *gopts;
+ 	char *src;
+@@ -2749,6 +2794,13 @@ uffd_test_case_t uffd_tests[] = {
+ 		.mem_targets = MEM_ANON,
+ 		.uffd_feature_required =
+ 		UFFD_FEATURE_PAGEFAULT_FLAG_WP | UFFD_FEATURE_WP_UNPOPULATED,
++	},
++	{
++		.name = "wp-marker-zeropage",
++		.uffd_fn = uffd_wp_marker_zeropage_test,
++		.mem_targets = MEM_ANON,
++		.uffd_feature_required =
++		UFFD_FEATURE_PAGEFAULT_FLAG_WP | UFFD_FEATURE_WP_UNPOPULATED,
+ 	},
+ 	{
+ 		.name = "wp-copy-reregister",
 _
 
