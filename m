@@ -1,96 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 76F4E606A330
-	for <linux-mm@archiver.kernel.org>; Sun, 13 Dec 2026 18:44:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 89D3E606A31D
+	for <linux-mm@archiver.kernel.org>; Sun, 13 Dec 2026 18:55:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ntcaXun2
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JQ0gCarJ
 Received: by kanga.kvack.org (Postfix)
-	id 52A4B6B00EF; Sun, 13 Dec 2026 13:44:13 -0500 (EST)
+	id B36AA6B00EF; Sun, 13 Dec 2026 13:55:28 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 503206B05B3; Sun, 13 Dec 2026 13:44:13 -0500 (EST)
+	id AE7706B05B1; Sun, 13 Dec 2026 13:55:28 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 419226B05B4; Sun, 13 Dec 2026 13:44:13 -0500 (EST)
+	id 9FDF76B05B2; Sun, 13 Dec 2026 13:55:28 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 260C86B00EF
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 13:44:13 -0500 (EST)
-Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id A78441C444E
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 18:44:12 +0000 (UTC)
-X-FDA: 85539834744.22.8E8F594
+	by kanga.kvack.org (Postfix) with ESMTP id 7D81D6B00EF
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 13:55:28 -0500 (EST)
+Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id EE038160151
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 18:55:27 +0000 (UTC)
+X-FDA: 85539863094.20.454AEF6
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf17.hostedemail.com (Postfix) with ESMTP id 0B81E4000B
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 18:44:10 +0000 (UTC)
-Authentication-Results: imf17.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ntcaXun2;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf17.hostedemail.com: domain of sashal@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashal@kernel.org
+	by imf04.hostedemail.com (Postfix) with ESMTP id 5706D40006
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 18:55:26 +0000 (UTC)
+Authentication-Results: imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=JQ0gCarJ;
+	spf=pass (imf04.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797187451;
-	b=s3dDmepzC+we0qYMunC5UFgWkrN3Ei9Ru9Cu6374PR0u2oDekS2ZXpVxJkGyz8E2C9zJEQ
-	IPRAOzJQKtQK8NSoHccFwcb7lO+YtS1upkbKlQiHy+X/J1zLtLuh515dxwjsswKNHkGzU9
-	tKBIcxfsOqYdfXafFWiFnp3dtQ89cOc=
+	t=1797188126;
+	b=D9jSrxnxr1asDrbcnKtyU4SCdzgwZhqwKV1XCaeYbchwuLey7xg5wLDnQCD1FWg0JL8Cx3
+	VxEkdOtuWAqssELAT0rtUJEs6oGywnbeI6Xr8J9gWmNUSG1SBKRg3ElkT0wNM8RbItj/Is
+	sxbWEFEq50U/ZXZSUQMazkIT8fUMgqw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797187451;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797188126;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=NIVesMOF+JUhaMdN5JF4LIl3apFidh8Mzsn02bPnQ/o=;
-	b=LreRbd3lz1cbEaoKKA1p68Rxr/BEoEFMpvel052MnvhOhl4eXb64n1soGPouXRGARiywqL
-	juQahJ849KiSU0x+b1NGrA4O/4fJ9pYJqvwi656TKV1LrJgZCXdf3SMydBbId4kyRkd3O6
-	JqFWgrDwPBAV1OdMPwcUps5xEcGCIoA=
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=c3HpoFy/AglQ/zkU0fRDwA9vWToNbbRKxTvSTKp6oqg=;
+	b=oW8iDk2PKGMrlakHLJc9w9J1gYY/EDPDNoqjDhfv4WZ7DXVUsJg/T4UrYVRJS8FTrapfHp
+	i4AW4tfbK3ggGF3lqnnt9yB/XBEZp1T054NbH9bQDe06+S1Z712enkL4JTtKzWIh0lzOI5
+	WgZDCBzi2E0HcJ6GVq432dyU28vBjnA=
 ARC-Authentication-Results: i=1;
-	imf17.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ntcaXun2;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf17.hostedemail.com: domain of sashal@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashal@kernel.org
+	imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=JQ0gCarJ;
+	spf=pass (imf04.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 38AD0443CE;
-	Sun, 13 Dec 2026 18:44:10 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00EE51F00936;
-	Sun, 13 Dec 2026 18:44:08 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 8BC9144693;
+	Sun, 13 Dec 2026 18:55:25 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F2D11F01562;
+	Sun, 13 Dec 2026 18:55:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797187450;
-	bh=NIVesMOF+JUhaMdN5JF4LIl3apFidh8Mzsn02bPnQ/o=;
-	h=From:To:Cc:Subject:Date;
-	b=ntcaXun23nO98DoEgXL1yI27O5Hog7esmaW3IqAoKXI9ATNM7Jojc5uhZazprVW99
-	 0CEv78prGzGmR7JuCeIgBkp4fe/u5VrwAgJmIoivk4C5y5xYz8mapdlN6dJeJ2UkUt
-	 79DrrDRvQZE66j3+PCxi1TS6ojbo6qrawRYVJXOdjj5jMCL2Y0Frp9cGALL92A5hiT
-	 WoR3w/V2ewllhB+TFSyox5PCRdn958cq7qZdKiVfFIfv9uMZ1hijviQnoumDI582O4
-	 +tPGkc5+8aX9IiPB+zQ9XnD7Ek/x6+ufwnWQotJgqqgEAPrFrxjB0izcCpxx9RgmPn
-	 IE1eY+iGj7CLQ==
-From: Sasha Levin <sashal@kernel.org>
-To: Mark Brown <broonie@kernel.org>
-Cc: Sasha Levin <sashal@kernel.org>,
-	Christian Brauner <brauner@kernel.org>,
-	Abhishek Bapat <abhishekbapat@google.com>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Hao Ge <hao.ge@linux.dev>,
-	linux-mm@kvack.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-next@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH linux-next] alloc_tag: let procfs copy the argument of ALLOCINFO_IOC_TOGGLE_TRACE
-Date: Sun, 13 Dec 2026 13:44:07 -0500
-Message-ID: <20261213184407.1714862-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
+	s=k20260515; t=1797188125;
+	bh=c3HpoFy/AglQ/zkU0fRDwA9vWToNbbRKxTvSTKp6oqg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=JQ0gCarJGJ3Z9i9y3pOhplPY9Mr0yU6hDcgd6f1XBT5dFtBgEu6xeieS/hIL1kbsL
+	 cGgF3ltsYGIGHaVps1IgfOuw8K/ud1gDTa7Dxy5CgAa2NhMChkaSu9LbOewk1QH80m
+	 AAs5gV0sTvXxL7b2scnPyHJFZ54lwLz84bXWZ3HkQKnzn2V/BcWo01gn6V9pj0mG+V
+	 Q0Y6tjJn1NeCm5fp0EhGPcqYk7tf0byGx897HFSLcTOEYeqVjzYJOi5gRw4zKH+Vjk
+	 3zLlqX7NF22mXJDhaYANjppbnB9z+/6HvZ80lOj97O3sGSVJvNLqtgcLTMCfVnVNeF
+	 yxLN/mdMj4DsA==
+Message-ID: <sashiko-outbox-267152@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] mm/vmalloc: Fix __GFP_NOFAIL retry after mapping
+ failure
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?VWxhZHppc2xhdSBSZXpraSAoU29ueSk=?= <urezki@gmail.com>, linux-mm@kvack.org, "Andrew
+ Morton" <akpm@linux-foundation.org>
+Cc: "Baoquan He" <baoquan.he@linux.dev>, "David Hildenbrand" <david@kernel.org>
+In-Reply-To: <20261213181635.2596444-1-urezki@gmail.com>
+References: <20261213181635.2596444-1-urezki@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam02
+Date: Sun, 13 Dec 2026 18:55:24 +0000
 X-Rspam-User:
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Queue-Id: 5706D40006
+X-Rspamd-Server: rspam03
+X-Stat-Signature: 1m43e7pmpyohzg75hewp5xxezi64rizf
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: 4y9171hxaubewgf1yogpxsacp7ke7t1j
-X-Rspamd-Queue-Id: 0B81E4000B
-X-HE-Tag: 1797187450-626987
-X-HE-Meta: U2FsdGVkX1+Gx1w3ERHB9S5UmkJx0EwHJ68hL2iQyGWajmjUvm0SiNQwkUBbKdnP0DFJzHvKKwBUbLlaH9b9HIMT2XW5qH+rIO9B9WDfxsKsWr8jGS4y/a4zorsKOn0kIE8WCzyjDDgBCyPsxaGhclqdlGCRQeFtQa5Bqt/kVJqj6hEb670rhPEb7tuAZWEbuOXhDVvctW+xPfcxuEUg1b1szGg/MjjA44lvheilJYpE1OldGov+IGdg9+R4ipw6OVGaDeep4NEw7FJE9gTXwNVtI6ma5lAUBsYGfqoGiFCNnKBW9u71QVLxhwinZNQVPLlHk4iuqV26+zFqX7JEWUpf8SoGr/UhPfOl9qOFGhAeLZesQXV9ea79ieGsZqfilf6eJEbxz2Cl+GH0qpZB56EfZftMXpSvzI60rHhD7ZwZDylAf/N9FnVFRP4fV6VwdJ4hiJu8ug4XTTOWBIp91OFGzvsKlRny5Qwi9XorOukcSdsk92pV+88n1uSJxL/Akpy278NFYjFh1blteLj0vXunN7BdqYD4W0V0BYlqB+yZNE//hFZ19FLhrxoBdH5+81GmGVF89ymeS50pJTf6xnY8+rJRP+2JUtv0takkf5pGmZNTb2GzEWFt9N6XcKQPasVXmOC2ZFIgH67bxgAHdYLh6uRrDpFAqo8TFUxgf/InhpM5VjVLVNY4VsfTWTiIYdgCxMJnyReRF9wa6l5o66tNtCJQ98wh9MtpgPUFDSNNeCCmyw3+r2F9zeM8v3K43zcWnwTBM2JkPTOo2yJFLjnIVRVhpB/bhWdNcJE3eeQETomZ1+L/hxSnUgRQjCrW2pXxZixxjuFfD51DoF/4mB04qD9knleAK9+MJVeOZxrka9qs5GUOi6F+rwncZgcd2LeB+owH7LZzneuUUlDs8WgP/8xXat+rHeTqecCdKSAY/D8mVznK51O63rntDXO6ovTZSH94oXSiE+YnquD
- IZbRTblb
- 57WHLKbH5pVYvWfjVnLa8HX2723xCxkUcHOAg8Zom9eKj9dyaP31tjOHznMJ0/X/vZDo91xYGORf+or40sX3lQri0malu8/hrHzYjaG/p5c13zCyjqicXv8R3Nej1PNDl3ZjaY71q2DAOCO4edxkSvU6TJ94vJyc+1+GSDczE82NLWiRQ4gqB1WIx9/L2fiIJb2ORGcfjc0ZPYyYy2A+MvBGK2CS0WjW24qFCuJlwvxG+ukMFzRFazlq4yjcfqE/o1waZG02njdfUx8QICei12qALEQy8Jc72QVEDEVCeznHDrj40qlHWIxWX6PfXuZphyORWu90raWEefnXZ/YStr9mJE001nw2i5hIHGZgsGExzkxTcu8l2tLNp9TlbW7nUnZ3iR3fw4YWApi6U3NajPacfS3KR3kpbv8hFR+kqx896l5Twu8TPvPVhIn97IUYFE3v1A6QYbl3GJuutDBK37MDhJEQutD1P3F/tSV2PH1RPBnodcSkd89hW63rna6IzMurA
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1797188126-506736
+X-HE-Meta: U2FsdGVkX1/WsOUGXPBVDt7jI49WvtffooCFUKfloZmUqaQlFIBk6vkN4ht3TDVYBEuIVDVMkYhReRJqb+5d+EsGiv7xANiEbJtmOp6t6vzAAdxXQqP255lv24sRCU8x5BxASxr+e9pboGqtao9eji2LllNMSDba8McR6XT6yK3rqaLpbQ9y85zqupqTDkDok2S+mt2JLig5OLJTlJ6IDu91/fXrHibAeJwHCRzPlFqChVMhPIDUoeKVlBIXmCEGRJIVxy+8joI7S3ySzpt+s+ley0VD1MgOJzisT4287BwPhbcfkGIpvvWjmPv+2VZ7Fn9trHwuBRtF/okq7BQzJiMZG1bS5zE/ysbwwHCZRHOil6M3aQL2vPcocxy+2CwzcG3Jo0sf2hFx3Rqnss5qbNCEGOQr47aIJ/wnvvkH1Eiy0I6U4grl4x0N7nfkY06CTa5B0e4K0HMyl30bHoy9fGu6DlXdUR1nadluG/5OlyqmkYxXY6rBEFZIS/k8NPwdB2BNYVY2pA8+x8DBv4cVsrzdlHUxd9y3z6PrhhVr7GD5xu6PfR+RenRV3v4d8D3ovM4WsyMjAMdAa2hpx5J7+VekSHiJ0X4VtVJFgR6ygfc6ZZTeYo7PV/5sbbhTQ/1VN2NHlTKbeZXJdSDvBb9mf/EMUPsAQpn+4VcHntbBCqpO15Nak9HcIaY01nWRYgNj//3pzx/nD3NDoeZX3DA7Az167SwFLrG+Lh8a5ou+/FOt88W1vQA+hGAtEMRywyIYcitESCoHIjLHlJyerln3hFlZAVxSrfYPEH4565d/usRTy5MesjC7RxTKz8DunW5HxhAUS/FArPv8Eo+HFpeC/GZboZYdDd+2cZvYesNqlHyTC5ZMLTXAO2hlDj07h7XLsociASbum/saimwesrMp6WYaFmu70abHM2Jw6WbxwjrlHWNL8tWKEblvKZi2xew5L1qDC+rmP/+CNWXDKRI
+ YJEsVeAt
+ Ltmwck8A+/9D1GI+45Jpm2AVbO/Tm8Gz/gmEvipKrOXUyqy094MC6pt+/5BEXnNtJvmhq2pWjv1/TU11QzmjoBMA4uTSN0w1qMTy8mfzw9A30FdF+3hefpV6hzIvOHPiZ/CjCBAOS1ywJIvuGVx75f4QLzUjCw/wxstVFruSOVtXTSIj9q1RO/7+DEipBAz6ZZIWDKWp8T+QkzOKx5o3FauhMRn1JL/kl7uq1iGd8mY/fVbxTG3FVvPLseeONWLCTy1dABuhykXGP/JdSVsOEwUhNtcy3tB/octJmTPUifN7gHE3mUqQ/edWJPRUsZ0QfreHgiRUa83N6qJx9f4spPKN+CiMxMZpRhJngjgOIdvUrYCRZ+49xv2yRod1wbze5uRIL0vzJeXFru1+uODWPGt6rQOay9+1ENPznJQAgTqB/E4HTxOKPY2mDCjxbxguZZpFIrXo2uxFaYA2eC3NtmqfDB+Mm3z0uETDfTw7ZHcBXd+UCvr30JXhyxK6qk+/DWZVoHi7btyz2kAGrISViwQGDNM8BiogRQTnE4n69ClMfDE/pkn+ZuVoCMubfF8hvUsr5LwLGQv4+qQwv/rGwQCZAXp9DS7vu05OdoGKYpHR1ZL3btfr1Sav+A4AlfETcNK908ZLw10/K4bke1TYHhuNHO0zCgy085ygWu0yf5VJn+rDq5k1aMGxyat4aDgQp/yZg/DmiplyBoC6PJSBObg6I9GgWrnbgUeLUKzqJCnEAVhnGozRp5TJI7DgpWkaAIoCYJynqqCBidSJyqg2cj7BM6AOsCDx9HiBJMGhVlBEwbv37a5PxhY6kMxrsok+zvqUSQBbTVbf7g7naQv+FwMOtRLPQpsVbqfYa
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -99,74 +96,58 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Commit d7c2fa638f96 ("alloc_tag: let procfs copy the ioctl arguments
-of /proc/allocinfo") in the vfs tree moved the /proc/allocinfo ioctls
-to ->proc_ioctl_buf(): procfs looks the command up in
-allocinfo_ioctl_args, copies the argument in and passes the handler a
-kernel buffer.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] mm: unconditional vunmap_range() on __GFP_NOFAIL retry causes
+  TLB IPI storms
+--
 
-"alloc_tag: introduce IOCTLs to toggle allocation tracepoints" in
-mm-unstable adds ALLOCINFO_IOC_TOGGLE_TRACE the old way. mm/alloc_tag.c
-merges without a conflict, but the new command is not in the table, so
-pde_ioctl_buf() returns -ENOTTY for it, and the handler would call
-copy_from_user() on the kernel buffer if it were reached:
+commit b9d1603083b337bbcc7556648ddc86e8b6a6847c
+Author: Uladzislau Rezki (Sony) <urezki@gmail.com>
 
-  # Failed to toggle tracing
-  not ok 2 test_tracing_toggle_and_filter
+mm/vmalloc: Fix __GFP_NOFAIL retry after mapping failure
 
-Add the command to the table and read the argument from the buffer.
+This commit adds a vunmap_range() call in __vmalloc_area_node() before
+retrying __vmap_pages_range() on __GFP_NOFAIL allocations so partially
+installed PTEs are cleared before the next attempt.
 
-Fixes: cbb1481c37ce ("Merge branch 'fs-next' of linux-next")
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
-On next-20261211. mm/alloc_tag.c merges without a textual conflict, so
-nothing flags this, and linux-next has been this way since both sides
-went in. Whichever of the two trees is pulled second needs the same
-change in that merge.
+> diff --git a/mm/vmalloc.c b/mm/vmalloc.c
+> index ad519419664b4..03ebac479ce77 100644
+> --- a/mm/vmalloc.c
+> +++ b/mm/vmalloc.c
+> @@ -4153,8 +4153,11 @@ static void *__vmalloc_area_node(struct vm_struct =
+*area, gfp_t gfp_mask,
+>  	do {
+>  		ret =3D __vmap_pages_range(addr, addr + size, prot, area->pages,
+>  				page_shift, nested_gfp);
+> -		if (nofail && (ret < 0))
+> +		if (nofail && (ret < 0)) {
+> +			/* Remove PTEs before next repeat. */
+> +			vunmap_range(addr, addr + size);
+>  			schedule_timeout_uninterruptible(1);
+> +		}
+>  	} while (nofail && (ret < 0));
 
-tools/testing/selftests/alloc_tag on next-20261211 in qemu, before and
-after:
+[Severity: Medium]
+Can this unconditional vunmap_range() on every 1-jiffy retry cause TLB
+shootdown IPI storms under memory pressure?
 
-  not ok 2 test_tracing_toggle_and_filter
-  ok 2 test_tracing_toggle_and_filter
+For GFP_NOFS | __GFP_NOFAIL or GFP_NOIO | __GFP_NOFAIL callers, page-table
+allocations in __vmap_pages_range() can repeatedly return -ENOMEM while
+reclaim is in progress, even before any PTE is installed.  vunmap_range()
+still walks the full range and calls flush_tlb_kernel_range().
 
- mm/alloc_tag.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+On x86 without INVLPGB, flush_tlb_kernel_range() sends a synchronous IPI to
+all CPUs (escalating to kernel_tlb_flush_all() above 132 KiB) up to HZ times
+per second per retrying task.  When mapping fails partway through a large
+allocation, clearing all installed PTEs also forces every retry to redo the=
+m.
 
-diff --git a/mm/alloc_tag.c b/mm/alloc_tag.c
-index 329dc58f78c72..5067f246174ea 100644
---- a/mm/alloc_tag.c
-+++ b/mm/alloc_tag.c
-@@ -483,7 +483,7 @@ static void alloc_tag_trace_toggle(struct alloc_tag *tag, bool enable)
-  * ALLOCINFO_IOC_GET_AT. Tags already in the requested state are not an error.
-  * Requires CAP_SYS_ADMIN.
-  */
--static int allocinfo_ioctl_toggle_trace(struct seq_file *m, void __user *arg)
-+static int allocinfo_ioctl_toggle_trace(struct seq_file *m, void *arg)
- {
- 	struct allocinfo_toggle_traces params;
- 	struct codetag_iterator iter;
-@@ -496,8 +496,7 @@ static int allocinfo_ioctl_toggle_trace(struct seq_file *m, void __user *arg)
- 	if (!capable(CAP_SYS_ADMIN))
- 		return -EPERM;
- 
--	if (copy_from_user(&params, arg, sizeof(params)))
--		return -EFAULT;
-+	memcpy(&params, arg, sizeof(params));
- 
- 	if (!allocinfo_filter_valid(&params.filter))
- 		return -EINVAL;
-@@ -559,6 +558,7 @@ static const struct proc_ioctl_arg allocinfo_ioctl_args[] = {
- 	PROC_IOCTL_IOC(ALLOCINFO_IOC_CONTENT_ID),
- 	PROC_IOCTL_IOC(ALLOCINFO_IOC_GET_AT),
- 	PROC_IOCTL_IOC(ALLOCINFO_IOC_GET_NEXT),
-+	PROC_IOCTL_IOC(ALLOCINFO_IOC_TOGGLE_TRACE),
- };
- 
- static const struct proc_ops allocinfo_proc_ops = {
+Tracking mapping progress to resume from the failed address, or skipping
+vunmap_range() when nothing was mapped and unmapping only the mapped prefix,
+would avoid these TLB shootdowns and repeated rework.
 
-base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
--- 
-2.53.0
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213181635.2596=
+444-1-urezki@gmail.com?part=3D1
 
