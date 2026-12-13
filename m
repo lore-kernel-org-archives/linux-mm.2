@@ -1,103 +1,83 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B54B6606A327
-	for <linux-mm@archiver.kernel.org>; Sun, 13 Dec 2026 19:52:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 53D1E606A31D
+	for <linux-mm@archiver.kernel.org>; Sun, 13 Dec 2026 20:09:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=qsJo64rJ
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=E3Hv+K3a
 Received: by kanga.kvack.org (Postfix)
-	id B9B236B00EF; Sun, 13 Dec 2026 14:52:51 -0500 (EST)
+	id 615F76B00EF; Sun, 13 Dec 2026 15:09:39 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B431C6B05B1; Sun, 13 Dec 2026 14:52:51 -0500 (EST)
+	id 5C69C6B05B1; Sun, 13 Dec 2026 15:09:39 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id A32596B05B2; Sun, 13 Dec 2026 14:52:51 -0500 (EST)
+	id 4B5916B05B2; Sun, 13 Dec 2026 15:09:39 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 393C16B00EF
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 14:52:51 -0500 (EST)
-Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 4622A4013D
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 19:52:49 +0000 (UTC)
-X-FDA: 85540007658.03.A2D3CBD
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 292146B00EF
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 15:09:39 -0500 (EST)
+Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id A2E1F16015B
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 20:09:38 +0000 (UTC)
+X-FDA: 85540050036.11.E0777A9
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf24.hostedemail.com (Postfix) with ESMTP id 7C7DB180010
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 19:52:47 +0000 (UTC)
-Authentication-Results: imf24.hostedemail.com;
-	dkim=pass header.d=linux-foundation.org header.s=korg header.b=qsJo64rJ;
-	spf=pass (imf24.hostedemail.com: domain of akpm@linux-foundation.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org;
-	dmarc=none
+	by imf26.hostedemail.com (Postfix) with ESMTP id 2D0F7140014
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 20:09:37 +0000 (UTC)
+Authentication-Results: imf26.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=korg header.b=E3Hv+K3a;
+	dmarc=none;
+	spf=pass (imf26.hostedemail.com: domain of akpm@linux-foundation.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797191567;
-	b=iLTAKvDC73Tr99xkxP0I4xA+al1bd/dP0ByfReBBSUmG9UscXVsvBBGYXzt59zyVI8gYtu
-	VrTzVlPipXAKFGQMJmlOBzjTNoNh56EfPaowlCiqvuEVh95rSOiLvIX8nLMFq4KXKfRu3P
-	UOKxyVZolJ5VlmdUM2OH0ws1Z4LupIE=
+	t=1797192577;
+	b=Q771gr6bSkaAd3UExn0P/3Q7iKP02HQ6kM6VbN4BHX++yckPkTzoYIZAP+QSbO9IbAgUi2
+	Lp6RkCZRng4YIJ4JaJuTyHNCWc0YTiX9l0fEiQy+IpGdWzCCgh7Wp2mSy4OOtZx55AanCt
+	rwDBJFr05LQeD+Ptd5JXzvQOJGjtM4s=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797191567;
+	s=arc-20220608; t=1797192577;
 	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=QKTGxwZMSD5E+VNWlJFi+EoxJufvWodapOEwGHwnles=;
-	b=h5sypaXyIKEvK+kKb6rl3IIfJS1rtbFmi5tLC0d9mRku/uKxwk238vGHBctmQfY/SqmP6b
-	gshKGKHmhEBt1yflPqW/5IOSdQa/njWRep1ro5wsAA5u+jUirT4yj8IlD78oLPqX9/Ejcq
-	GoSWVUcGgZLCQjUEfeQtqK5iYC5aGRE=
+	 message-id:message-id:to:to:cc:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references:dkim-signature;
+	bh=1s33osIzEfbILj2fsGB7joTNUY2RpVvERjb1HphjhlU=;
+	b=RdndbIAYH7N1KIkyR8+Rxpq7iabhHRCqENzcdjC6ysB7ANQP6OpgDqIZP1cvBkl4EQHaeT
+	JhTHo331/PGsKv//os+e9o6lMeX7K8ICYiDFOj5BkwCyhAwwz/x0i+RwfswPLEKX5kBRkO
+	s7HY6hMOCpp7bMyZE/2wwokpVNlUncU=
 ARC-Authentication-Results: i=1;
-	imf24.hostedemail.com;
-	dkim=pass header.d=linux-foundation.org header.s=korg header.b=qsJo64rJ;
-	spf=pass (imf24.hostedemail.com: domain of akpm@linux-foundation.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org;
-	dmarc=none
+	imf26.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=korg header.b=E3Hv+K3a;
+	dmarc=none;
+	spf=pass (imf26.hostedemail.com: domain of akpm@linux-foundation.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 86213601FB;
-	Sun, 13 Dec 2026 19:52:46 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9AFD21F00936;
-	Sun, 13 Dec 2026 19:52:45 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 999FC601C8;
+	Sun, 13 Dec 2026 20:09:36 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FB591F00936;
+	Sun, 13 Dec 2026 20:09:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797191566;
-	bh=QKTGxwZMSD5E+VNWlJFi+EoxJufvWodapOEwGHwnles=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=qsJo64rJdUO1NS20WEVeHqzIGb7eXC9jNuqBooMMTAMlet2/sEr0py+O+fPyJ0x8f
-	 +BBifO81kpu9JN+hbuoa1G+5NGbjbYqTeJdPCyNMcyJ5Immb9ZTP3ot6RpHedrVWNX
-	 iV4dVHOiu369QPJsLFZieXfArgpom8Sksc4QIZUQ=
-Date: Sun, 13 Dec 2026 11:52:45 -0800
+	d=linux-foundation.org; s=korg; t=1797192576;
+	bh=1s33osIzEfbILj2fsGB7joTNUY2RpVvERjb1HphjhlU=;
+	h=Date:To:Cc:From:Subject;
+	b=E3Hv+K3aOP/2znrrPjLlU6QKzqVxCw5OusB8Yi6uvGzxYNbmACq1bt0emrTm3n0lx
+	 zBxtduKWFB7QWksDYgoSbpPohtmYws7VQXGElsQbUw7pbRIhkQyIv3l4rRGH7sB9n0
+	 luuykcSlZ9vUOfozmEDQpa/IzZNI0VygloZTVSgo=
+Date: Sun, 13 Dec 2026 12:09:35 -0800
+To: Mike Rapoport <rppt@kernel.org>
+Cc: linux-mm@kvack.org, Andrew Morton <akpm@linux-foundation.org>,
+ "Pavel V. Panteleev" <panteleev_p@mcst.ru>, Peter Xu <peterx@redhat.com>,
+ David Hildenbrand <david@kernel.org>, Kiryl Shutsemau <kas@kernel.org>,
+ Lorenzo Stoakes <ljs@kernel.org>, Shuah Khan <shuah@kernel.org>,
+ "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
 From: Andrew Morton <akpm@linux-foundation.org>
-To: Heiko Carstens <hca@linux.ibm.com>
-Cc: Muchun Song <muchun.song@linux.dev>, "Luiz Capitulino (Red Hat)"
- <luiz.capitulino@linux.dev>, Oscar Salvador <osalvador@suse.de>, David
- Hildenbrand <david@kernel.org>, Vasily Gorbik <gor@linux.ibm.com>,
- Alexander Gordeev <agordeev@linux.ibm.com>, Christian Borntraeger
- <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, Gerald
- Schaefer <gerald.schaefer@linux.ibm.com>, "Liam R. Howlett"
- <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport
- <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, Arnd Bergmann
- <arnd@arndb.de>, kasan-dev@googlegroups.com, linux-mm@kvack.org,
- linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/7] mm/hugetlb_vmemmap: Add page table update hooks
- and re-enable HVO on s390
-Message-Id: <20261213115245.20c142ab563fcf258b116f2f@linux-foundation.org>
-In-Reply-To: <20261213174504.10198Ac4-hca@linux.ibm.com>
-References: <20261210115613.2684136-1-hca@linux.ibm.com>
-	<51dec564-71eb-46c9-991d-f207dca83630@linux.dev>
-	<1F395698-F5F1-4194-A4C9-5496C4845A2B@linux.dev>
-	<20261211193500.17564Bed-hca@linux.ibm.com>
-	<DEB8C450-19B6-46A3-846D-4B38A9B44C91@linux.dev>
-	<20261213174504.10198Ac4-hca@linux.ibm.com>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
-X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: g3jkom1bikcywhszqer3jfs5rnbmmhu6
+Message-Id: <0fc41fa96449475ba93e5606298fa1a9.0@linux-foundation.org>
+Subject: [PATCH 0/5] mm/userfaultfd: various fixes
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Rspamd-Queue-Id: 7C7DB180010
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,NICE_REPLY_A,SPF_HELO_PASS,SPF_PASS autolearn=no
+X-Rspamd-Queue-Id: 2D0F7140014
+X-Stat-Signature: r5of5z7ip5ywc8bnz37u9g847hb1iu94
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797191567-242940
-X-HE-Meta: U2FsdGVkX18BAaaPf6v3BiRs863cummsyIulUBdiZwR44LmgBVs2AFQGfm+takFYS52O9p1SEXnrNTf8ht/LpXfNIaBDLUlGY1h+fFTvHtGBSGqn4pL1ceEiKJGgFj1zHYRjwvpEmq3ws+VM3lRnGylOnI/vR1yhRg4VIqDXX8qTlqwWoylte1JUsGgxhdoWxM9Z9Is5GAmvaI8BJJhXk39ufb0Cb1k8PF5+CVcQLlAsTMuNb/Nu1mXhCEZJwd8B1E9WYUNUhShY4KyqGvL3Xb2ilmFKTobtBbhrE8LkTeUNZ1ZH1NhfW5w5jcj51DAwVY9kyq08vClRDzBtfQEuBziDykMfh304CfGdKRdkx/gTRLwOggPXyULvRAYg+hDBtUGNSnSnjm2sniqrGm9b1hobpaBBMedDMEN2dPNzf1YoCAKHt/K1aT6MbIulFoPHAouuNaLMkxIMf1I9ybStSZNTUaZyfHr3VwtrSdAVMdgHvokR7UzpFJvoXvSVTAGv8072RKikpvxTwU8gOIbaHMr5upq2wItHkjKWHY9+usAc+xWqyrV3td51fNkuHLNWsy7yvh37NMF9UA0jEHas4L7X1L0JJ+yKajCSBogu/1K47OK0XIbULEINwzt8BN0bLKJTgsO4SafvoIcFm/8/azNSmUK7poo1is1AtL3ApE9Qj3vw4BCnM+dXzM/HjC1Hk4L2VFeecWygJL1S2Qv6K2gLRLNBNUCTtVRg9OVKxXkAele78nopZCujFxGMlse6cvx9VEv6G4HrTwxBp6TO/KDs26NHEkaBFu7JDywIAMEXv/wEslf+VTPb8RCDIxPoVA5eDwVCdrj9yZhQ1VpVQ9rm9BTQCyPDiTjAmdA7hfg7P74woFXwh1wjkitRK6zgTaMoGXzpavTN225E/CxZpPmZXdWRKatdO4aDKfe/i/yS/KGMxZSC3fRbhF5TsKDFPApq/48j/JICrSOrzzw
- hlEnPdvz
- OfgMkheV7YyGiDooTzTRrTGQOUj9LGIUevonL+QyexS9v7dhRo5F8oN0YAV+B4xTG0888MMpNfD1ox6WOei5MCa4hwl0pFOx9jF91orqmfV1DggqSSAYQJQF3K1cW1u3zpxCCdTj743En2chOcd5M8lDvb8Ut1xrhxYegVV/DoMPtsylcEznGfNWO7KC3TWMNqCkRTabeXkoMHcOByz1RY/i86c7wXO1Q4gdzz4Vy1ldoqFOWksWBhd9JlLx5MonREr2TQMtaUqQ54GTz2p1Yxph2tOiJer8oGLHy2nwgVOcdegbpAKYQL9VZc0kbWGxNmZ0kYtftlRwrJayE6slitxGS40n+Q/XribLYdNSgxXV29AhztH0sHcm6iOQcJNd6dgIR+m7JhGt/u989CX/Bdfftet2c/LnCiWSvFkH+v8658M96dvuc2CP0SgEKUrRObIoYUSJB2hnOkg8lycd/p5GSRPNXTu/cnuNa
+X-HE-Tag: 1797192577-191868
+X-HE-Meta: U2FsdGVkX1/IlvVhpKfqLjHgvlSEf5bQUL+0JGoPBKjwtya9MiLuURbU7sX5TMKMZG0w6kBmoG5QQGBFRPY9SvnOBqAizZWxjqfLcwpOH/fHlixTrGxqp0bDScZkKtuNnZPwZ+Gl33lfa/ahOKrv1vm836WiGjbFcY78HoYHu03zfe30NBYikrTkrg3tckdrgSIBzF/VbhV50IP1t6Pxdcz9jLmKGEExtMjo+UAnorG/4ghda/2CdOFdWXnKqbZZtx+Ort3uVW5XaZsMKXqK7QN9RxKaIZFtE8lZBRFxy8fmvjSThHvutBT31DF59gGSpdlI8ODL+Pc4OQdrxgF861fb7QvQCx0i2HNwj3Xc4N95WqkRhzg2u9aS/8TSPRcZf59gUTtVXPu29onjqNL0/mSWQzRD1CsT8Fkzl+iaYUyGpb5l+RB5dOYQhAfgP3Lv1rAWeISf0ghNDQTF0nCR9Sc+x0wOHIOjWL6sWUuOa1SLvBFOreEqAQFpg8BicDdsG9flV72KSjoWU1EeTJkPOdrS4j4TOvEU5ug0Sc5rjOD6mZA/6BY9I2V/pERsH7mo2ElbSjDfw039Rro/0HOdUkXYWF9nLV2Q4SH6F2+U8RqBDN4ro5x1KnjgemFRBwDRA8RP6R9mW5++UN5fQzLfHwz45a1rgoDEx1QI8XjbEjC8dsTOdZRRS4osJNRmpVurdM8BC7cPrt87psdl06USAx2ZNQF1xhoB5C++bZdkQS6CZ1FElfzJJzVeEUX8AVaIBJ/S5UpbxqHThA7RI6SKYP0hm+PKaBe3FiXSKp+xKp8MTaVDwuONoP/mEOWNZ8b3Y+j4hzXU9LPRzT7MtESqHgViqRswYUwf1pXRo4b5wucRvE8cDKShCa8HOUIL5+L4GcrI2z7/aMAfrlYLSAdHCw+6oZNAEtndNHvKrJvUdyl/vucXpNhJuNae+QRUlv8pd+zjEJr6g1SBC2CSfgK
+ l2i/7bcV
+ 6gptG2SK959HDCXV9n7uO9PV4CMjrmPO1OLw2nJHlprbGyqd48k0Sl4HpkXPvEG6HGoMOAaoBsXT4/McTT7JLj7T7/uZEq7zpYok0utGXnmLdUzkRW77pxSSPjvCR6kGXmPzBSo3vL7P6TlzNq3P7l7XWPtZMdZA9hzmbgRWKEXJ9j84TO9oNhzTKoLc/iszJtOyNIwN6JqHVV2R7il1f116QrWiH4WBal2LuTtb5GRytWP3X2KjGkiZIB0FaSqowmriXrCeZNYCIvPddpeWb52KVWKZMv4hdHH5Z+aX7DHM5aXGVsmcTn/ng0E6B2ofzFHyyvaWyVbguS1pS7h3Xbc/amdsvXxWVJ0h4Vo0rXikPiBHHSuLW+7k1Iu6l43o/rpkJKCxMWIrw6pKX60h0Qe9TafFJDW1js1Vns4Sn8ZPNr9w=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -105,31 +85,32 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-> > >> This keeps populate and free in sync and restores the previous
-> > >> behavior (the out-of-range chunk is rejected at memremap time).
-> > >> 
-> > >> Please note that this will still trigger a warning, now at memremap
-> > >> time instead of memunmap time.
-> 
-> Andrew picked the series already up,
+A fix for a race which Pavel reported plus fixes for three issues I
+encountered while working on that.
 
-Well, not officially ;).  That's why I suppressed the added-to-mm email
-storm.  I added it to mm-new then forgot to comment the series out when
-rebuilding and pushing.
+Two of the races were demonstrated on regular mainline code; the third
+race is so tight I could only demonstrate it by adding a race-widening
+delay.
 
-It's super late in the cycle but this series seems important.
+Fixes 1-3 are minor and aren't securiy-affecting.  Patch #5 is probably
+less minor - we aren't doing what the manpage says we do.
 
-I'm planning on getting all of mm.git's MM material over to David in
-the next few days.
+1: Fix race in the WP fault re-check against UFFDIO_WRITEPROTECT unprotect
+2: Don't sleep on a WP fault whose page was zapped and then unprotected
+3: The same as 2: for RWP faults
+4: Add a selftest for 5:
+5: Let UFFDIO_ZEROPAGE fill a uffd-wp marker rather than fail with -EEXIST
 
-It's presently looking like I'll have to accumulate a little pile of MM
-material for the second week of the merge window so we can squeeze this
-material into that, if you feel it's important?
+Andrew Morton (5):
+  userfaultfd: fix lost wakeup after UFFDIO_WRITEPROTECT unprotect
+  userfaultfd: don't wait on a missing entry for a write-protect fault
+  userfaultfd: don't wait on a missing entry for an RWP fault
+  selftests/mm: test UFFDIO_ZEROPAGE on a uffd-wp marker
+  userfaultfd: let UFFDIO_ZEROPAGE fill a uffd-wp marker
 
-> I don't want to cause more curn
-
-Churn is a way of life ;)
-
-I do think a v2 series is needed, please - something which does oops at boot!
+ mm/userfaultfd.c | 50 ++++++++++++++++++++++++++++++++------------------
+ tools/testing/selftests/mm/uffd-unit-tests.c | 52 ++++++++++++++++++++++++
+ 2 files changed, 84 insertions(+), 18 deletions(-)
 
