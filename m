@@ -1,74 +1,75 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A37C6606A685
-	for <linux-mm@archiver.kernel.org>; Sun, 13 Dec 2026 14:45:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 26CAE606A31D
+	for <linux-mm@archiver.kernel.org>; Sun, 13 Dec 2026 14:45:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=JH7ilJMU
+	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=cBmAzR0k
 Received: by kanga.kvack.org (Postfix)
-	id B036F6B05B1; Sun, 13 Dec 2026 09:45:33 -0500 (EST)
+	id 388996B05B2; Sun, 13 Dec 2026 09:45:38 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id AB2186B05B2; Sun, 13 Dec 2026 09:45:33 -0500 (EST)
+	id 35EA46B05B4; Sun, 13 Dec 2026 09:45:38 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 97BCE6B05B3; Sun, 13 Dec 2026 09:45:33 -0500 (EST)
+	id 24DE16B05B5; Sun, 13 Dec 2026 09:45:38 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 26CF46B05B1
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 09:45:33 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 8BECA1A0D4D
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 14:45:32 +0000 (UTC)
-X-FDA: 85539233304.12.A3174DA
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 91E386B05B2
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 09:45:37 -0500 (EST)
+Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 8835AA0E69
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 14:45:35 +0000 (UTC)
+X-FDA: 85539233430.10.DD40404
 Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazolkn19013075.outbound.protection.outlook.com [52.103.7.75])
-	by imf10.hostedemail.com (Postfix) with ESMTP id C1D97C0018
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 14:45:29 +0000 (UTC)
+	by imf10.hostedemail.com (Postfix) with ESMTP id 9CF7DC0018
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 14:45:32 +0000 (UTC)
 Authentication-Results: imf10.hostedemail.com;
-	dkim=pass header.d=outlook.com header.s=selector1 header.b=JH7ilJMU;
+	dkim=pass header.d=outlook.com header.s=selector1 header.b=cBmAzR0k;
 	dmarc=pass (policy=none) header.from=outlook.com;
 	spf=pass (imf10.hostedemail.com: domain of x-professor@outlook.com designates 52.103.7.75 as permitted sender) smtp.mailfrom=x-professor@outlook.com;
 	arc=pass ("microsoft.com:s=arcselector10001:i=1")
 ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1797173130;
-	b=zn+kwnsfPtGnY4oCDZfaEQx33T+bRM6P2vSCXIY+RcvhvmhhIBugxwP/vYLSELDUc0JSLI
-	+7F0QOEdofb98VZBcKJPvhQCcneeZWVQYBd+ZRgktAKhmzNckxv7LUxrotxbssNsfbN4bp
-	pb4RG6SkEDD3TdrXYStZRNGijCBdm2U=
+	t=1797173132;
+	b=aJXQxhq4wtI/1NzcH5qpP+OiRn1V9SAYEaVCWEEH4OS0V8ZRRHO9A4GnCHguA7CsvoGYZa
+	SEj7UTC8TZj7q0pislkoixM0IhzD8JArS0COS95YAQa9Esx4ZkeVL5QljceDqA5gqqiejd
+	8WxKmcMBrYL0lMS0GhZPZGjVN6hB7zg=
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797173130;
+	s=arc-20220608; t=1797173132;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=+E1TdvOIceMRNTlBh/tGYpexn69+8hvx3O2nXnqkqM8=;
-	b=7PhWqg9iXlTEoZ0pkdHtAgDzMg9Dgh53zuTq3gdVbVYBqY9JngSUOy6iiGt77k/lg+dh7p
-	73WSf0KszuI2x9gVSwywMMAV79vXdywmySp+uTnPNacND3gxeudmTFYBEmtleQVYq84lR8
-	ussMdl+AXXh6MKHoOX3XF6K8nNFOEuQ=
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=yh/Mhgj64g0nqsFhGQ8cDDnGEHXfdqBNrE9BnkBzov0=;
+	b=CqEOoJzmm9dfgN+CFoHbiOGlcSDMyaQtvT9LpEbJHB7ia5cqyf3UvuhLXMi1DToH09oubX
+	OmztN43KNiwQs/B4I6Q1Y1LwOsNNhajNxoSO95WYu5IRgWX7sUQokdG2n0uajHLB3T0K4W
+	1VgPtKPZbLVJcTyv0diinUgeQiUJwjU=
 ARC-Authentication-Results: i=2;
 	imf10.hostedemail.com;
-	dkim=pass header.d=outlook.com header.s=selector1 header.b=JH7ilJMU;
+	dkim=pass header.d=outlook.com header.s=selector1 header.b=cBmAzR0k;
 	dmarc=pass (policy=none) header.from=outlook.com;
 	spf=pass (imf10.hostedemail.com: domain of x-professor@outlook.com designates 52.103.7.75 as permitted sender) smtp.mailfrom=x-professor@outlook.com;
 	arc=pass ("microsoft.com:s=arcselector10001:i=1")
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=pGpbVVycR0Wla1PjBbxdhYiPU3zmNvDHsjtWMMbEMMj9Q9grDJYHR4AjdxOP8xtA5Nb7J949C0HTkYaPRuTPRefZsLEDIcbTo4bUNOLS8FPuvR9PUG5RU3m1FVZs9A6ze4LiPkHm3Difme5GUS3vex7wJveZ4gtrEs8xvdotGTXBqbLQ3kTIzfHgF1kDdQh6KXgyV6PogtblKHIvTrD/dXHNKzvGG/VbVbonXR//+IePVPJQArkVEA8Uv7mx0iIX0cWrvuS16V36K0lmQMb0VeM6j1C8X9xbOPGvXTxXaHsNqfLoIfiAtIfYVkjRxETmdKDqvM9X8fTDRlox2fsiWQ==
+ b=BfymnHeLwP5bjroaKECbcInYbaa0pm6OGoLgQ/BqykBJJk8L2HtHLbIFlDlp1+7jcrbb3C+aLVdE3lqYusx7ZIqdTUZb7Bl+XRG233f7KOtHdZcC3WBEoc4lp80al8EW7hWGdg228zRSqYP6oct4T9LS5I8n4XWAKFyNnEf7wuRk+bRbWCVqv0ULdQ9++7rIoQKEEUEvXVRxekNJp5RsNXefXYkxT5sbTct8M0253qL1JSrhBNLC2ssMMVpc3hzlWedzxMzoZ16OlJ7omEAySjrirXcETCm10KZMq/V40ResZXjGcInO3W2yK9BxwfYdNyMc4RhkQcJG2WPxDT+Bew==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001; h=From:Date:Subject:Message-ID:MIME-Version;
- bh=+E1TdvOIceMRNTlBh/tGYpexn69+8hvx3O2nXnqkqM8=;
- b=do3Bee2SlyoxVx6VScHJMuRfo5NgonKjsDP8f+8kkewV14Bg4XXJz4FbSezhWqf22jYHASLcFdg+NHLwHH3jnE2NY6BXxbVlF9c2b5JH9Ogu85+BVPKgSYOzrOhesqI51MAyl8kyI+FSAWShuWCFHf5boNFZWp+6W8vX8Sj3oEFJi5eFiEuI/cByxGhd9n0+1EVy1cY+hu+HbdfktRv/Tq1mX2+65NCoPU7QZXumqD2+FP6GIDP/IdB3uS3+95NQK19cUyG0nN1AoEDEBK2OqdcOKupcNdlehC5Q3R1xoIEZJqKa3YCTgpHv9KtWDVwF/9xCMqIMS7HbeGonDIHp4w==
+ bh=yh/Mhgj64g0nqsFhGQ8cDDnGEHXfdqBNrE9BnkBzov0=;
+ b=QeUp7UyhWJR5B9g4n6a/8jn8Y29qax2EBoiaD5HgvYV6t0qhNd6ISi700K8CGwRKxBZQTXrJRhdOZpDBys1Ro0j3KwhOY2YJ9RKrelkcT1f9r+lObfmEjNFyDJnpV1ouO2eOeLMJFUmwoiu3jYutAI4nSxI85Njh/lIFSnQ+GDnSleKnEVWvy0yLoQNW2uxefbyGEiQAMoD5NCLD/HEHkhfha7eS6GQHCtz8FyRESGr1+iU7drKskLIFgkz196qTs4X1F6BHijatuoLlclPa7qchY/84zAa6BBtoGeJOCoRJ8gRAZgyfWh5Xa6ogW5O8AO2y3ehdiTfJX3gJ0/yA6Q==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
  dkim=none; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=+E1TdvOIceMRNTlBh/tGYpexn69+8hvx3O2nXnqkqM8=;
- b=JH7ilJMUWikT6KsokfNNCUvke16cY42ySP68biDwFd3y49AGkLS5QQ/XUOXUlLK9btdZrx32u0PXss8EPWCC/B7svIZX4A/iy+Jw8ceurLZLtwqDZunVPgTs7h5XVTdB2yQKzOCENmCKyLohGB9P8cFfqPBst4xL9naFJVEfSCFHW98AtGqLDaxuGURs+8FtRINtT2sYRBtsaPI/OHD7RVarrG2DZvwaNaAkr030SkK/DH5yIo24TbnQ++X6yWg2BMKCFxqI/gZ+1WbdsihnYrlxSe8e8lx7x+Ok4BhGelyNKG6/EPF8R/BHgNrXXytsZXWo6DmwxP0vaqmVwyIGHg==
+ bh=yh/Mhgj64g0nqsFhGQ8cDDnGEHXfdqBNrE9BnkBzov0=;
+ b=cBmAzR0kw2BKMnTJvPVliSl8A3BUXhX6vKXtWDeHOwh0x9btWyrXoRLoSHfQoRzI1kcclhZwB1ErnYnhnO+pAq50t/MzoH5v9b1APuisanXEBRE2t1MMS9a8csA3Ewc1qyKk5xom4dmAJEkmUTzpKYyl/Pmtyk/NXGhCOeNTDRV8zzmiL5aXRJNOJHWXYc3l65Hapm+jGlzE1RrVZvTJW5r9UOsVb4WGEAT18UeU5mU3tAIg2zpMHwV0DGVmCyJg/riJqWR2XvGrvLYLFD0SUmhV0ZLxQ55E9lzQ9TZHHQniegZV4geIgshAWAZVCqZjummqfOJHMWCCb+g4KZ/V/w==
 Received: from DM5PR05MB3292.namprd05.prod.outlook.com (2603:10b6:4:42::34) by
  PH7PR05MB9251.namprd05.prod.outlook.com (2603:10b6:510:1f0::11) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Sun, 13 Dec
- 2026 14:45:25 +0000
+ 2026 14:45:27 +0000
 Received: from DM5PR05MB3292.namprd05.prod.outlook.com
  ([fe80::6b3b:3284:92d5:791]) by DM5PR05MB3292.namprd05.prod.outlook.com
  ([fe80::6b3b:3284:92d5:791%5]) with mapi id 15.21.0688.011; Sun, 13 Dec 2026
- 14:45:25 +0000
+ 14:45:27 +0000
 From: Yingjie Wang <x-professor@outlook.com>
 To: "netdev@vger.kernel.org" <netdev@vger.kernel.org>
 CC: David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>, "David
@@ -80,73 +81,72 @@ CC: David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>, "David
  Song <muchun.song@linux.dev>, "cgroups@vger.kernel.org"
 	<cgroups@vger.kernel.org>, "linux-mm@kvack.org" <linux-mm@kvack.org>,
 	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: [PATCH net-next v3 0/3] net: multicast: account memberships and
- device records to memcg
-Thread-Topic: [PATCH net-next v3 0/3] net: multicast: account memberships and
- device records to memcg
-Thread-Index: AQHdixCWObJPmsj8aUSqfTNeS8BmNA==
-Date: Sun, 13 Dec 2026 14:45:25 +0000
-Message-ID: <20261213144523.2577371-1-x-professor@outlook.com>
+Subject: [PATCH net-next v3 1/3] net: multicast: keep source filter state when
+ adding a source fails
+Thread-Topic: [PATCH net-next v3 1/3] net: multicast: keep source filter state
+ when adding a source fails
+Thread-Index: AQHdixCX2sJEptpf1kenk4YYbvLUxw==
+Date: Sun, 13 Dec 2026 14:45:27 +0000
+Message-ID: <20261213144523.2577371-2-x-professor@outlook.com>
+References: <20261213144523.2577371-1-x-professor@outlook.com>
+In-Reply-To: <20261213144523.2577371-1-x-professor@outlook.com>
 Accept-Language: en-US, zh-CN
 Content-Language: en-US
 X-MS-Has-Attach:
 X-MS-TNEF-Correlator:
 x-ms-publictraffictype: Email
 x-ms-traffictypediagnostic: DM5PR05MB3292:EE_|PH7PR05MB9251:EE_
-x-ms-office365-filtering-correlation-id: 6ced260a-3c63-429e-e405-08df5927b914
+x-ms-office365-filtering-correlation-id: addc70df-e322-4bc5-88a5-08df5927ba45
 x-microsoft-antispam:
- BCL:0;ARA:14566002|8062599012|31061999003|8060799015|19110799012|38102599003|25010399006|4140399003|51005399006|12121999013|24021099003|15080799012|10092599007|5062599005|24121999003|22091999003|11091999009|21061999006|41001999006|1602099012|40105399003|10035399007|30101999006|26121999007|102099032|440099028|4302099013|3412199025;
+ BCL:0;ARA:14566002|8062599012|31061999003|8060799015|19110799012|38102599003|25010399006|4140399003|51005399006|24021099003|15080799012|10092599007|24121999003|22091999003|41001999006|40105399003|30101999006|26121999007|102099032|440099028|3412199025;
 x-microsoft-antispam-message-info:
- =?iso-8859-1?Q?OwBDAEPiJggkbV6xrfl6CR0T8enS4tAgqdYW8clFBebSgx+B3Nu0jHB4kw?=
- =?iso-8859-1?Q?T9iWA/arRFWeP79kSzLBxfsTIuTeO8sD8L3Mot5lp3PId9mqekXO4ohM/M?=
- =?iso-8859-1?Q?eLZ67jOsFaIV++1u4Yav/qtFQXoZVFgT2WhH3bOBq2elaEfb4xHchZvogZ?=
- =?iso-8859-1?Q?QuzIredSA/VZBP5FqAVylJq3015EFrePxmv+lFyQjebasrZGpOvYIvkcoK?=
- =?iso-8859-1?Q?g/nseVMuuXQrM2aNkELO+6YmHobu7Cqy9DzI4OrxfGaKCPFbn+itOMNhaA?=
- =?iso-8859-1?Q?tD4sGXOwR6NqrdVAowTa9Yg08oWTb3XL4TD4vJ+4v+BHCfmDec23rwkERF?=
- =?iso-8859-1?Q?FjyW+V3A0Isao05Bvmkd+s2dWTd5n6eXCr4a4DTF6k+aKfH8ndy7BTl1hq?=
- =?iso-8859-1?Q?Cs3oDl6mijvnIWcFDQvCQKGb/dHGd1gz3l3jo/q8ta7G3+pgY+p513LvyK?=
- =?iso-8859-1?Q?IEyt09QS1ECjx9rS18nB9RfekwWtiz4GVieBWaeQtuRLUmqJaJjhS858cJ?=
- =?iso-8859-1?Q?JDgtrKq3sJpT+8Scf1u6oC0qI8QCbWW2JPPKgruuC8XIcMP1KgiVDzEbIG?=
- =?iso-8859-1?Q?FlFZYxMxIj6jlh2RLcabk7vpz9kL+eYHLjTrOnp8pahwHW5OM+vM+S0ymU?=
- =?iso-8859-1?Q?aAek4PTnu9pt5gda906Ckx+W9gMFaPeficdltrRch4STv3IwmMeyzc9wDp?=
- =?iso-8859-1?Q?ni1qDMHa+LQ3oFq6/Rmzxoi7KjUyCSP05KWKmG450wht1BAN+4IopNqAo8?=
- =?iso-8859-1?Q?y3ui3pF3WifYJgzwOXmiGEBl+ljY3HkgowJ8a4uMY8P3dPoR4LnkYcwgVW?=
- =?iso-8859-1?Q?4UGVKxALSZ0oROfciw9KvuzWJhsgvKa+AppgWCH/z5q5fUEOaYZxJLuJsS?=
- =?iso-8859-1?Q?QGvL4+gpBZbdqNDiiffHFZtmFGzXJDz0+9lx5Nd73/x1rvQsU1/XA/xZc1?=
- =?iso-8859-1?Q?oLzOuhtw+coJEpIiF+s9GFN/nX87Mq2/OoYJ12LaHtNM7WHAA9aG6kFywp?=
- =?iso-8859-1?Q?SViIUQsWcMCd0iIn5si1dqLR83euM/+iFHSwreeMDcvimNMYDeqZU7QX3P?=
- =?iso-8859-1?Q?kD70ouM/m0hZAV2j5fbRSJX1JDr7iyIhPHt11Fpi+1tJmXvuqY6lmUrSzR?=
- =?iso-8859-1?Q?pV5EVKpJN3Yt5Q5luPFeyaN7OdnvGPTwxRC2QxFcueBKzfNApNSrNXwB6v?=
- =?iso-8859-1?Q?PKpPumvtIPZUPYEFtqqyS8kiaoSFjJ6UOgB7euw+QXBdK5uJvk5EvaesUO?=
- =?iso-8859-1?Q?i1OPNsl97rxsNvG98c/Ix6jJHWzM0f0OazaMD7vqQn1/hrsQO8AMGtjk3y?=
- =?iso-8859-1?Q?w7oYGdLlnYkBYwVhfrFijTBF6ek6zqge9xr9h5tRj0EBkCY4bg4kOoU3xK?=
- =?iso-8859-1?Q?2HVvznfkzU?=
+ =?iso-8859-1?Q?jDcxlvJNGZ8b3p3ZmWGewKHFCN0Wh3J40DuW+6gkRHyu3MxBZV0yLlzl7t?=
+ =?iso-8859-1?Q?ULtReA/cLUzvJtCwZA1b8oubkL5lmldndu6RfMhraDSshyL63f1LfWniUl?=
+ =?iso-8859-1?Q?yDUfgE2Tlo/Z2MHsPzzFQyu56FFHV2EYTwMMK8TaKe12HKB9MVpPXTr7z6?=
+ =?iso-8859-1?Q?hObQECxeukPxjoqEVgFCbguYCss1hGZ5KKprwM/lvMhbA2Q0i6fAHEb0LF?=
+ =?iso-8859-1?Q?moCAox4Ce51TdvGJtyWu8DTZGpF5Kexuux6yiwww4Uo1OIoeJJRChyCQZE?=
+ =?iso-8859-1?Q?rJyVYec//sPBbdcq+mca5BViOqj0cHAWJMat24aed5jUNlaOYYSW5jou8A?=
+ =?iso-8859-1?Q?mb+3hdSp1Dw8jWgkeO6j2ufWpvltOv/hyZ3Y9G/SYaZ54xYTUz/zlDidnW?=
+ =?iso-8859-1?Q?vkQBIGn/GReTrI11U1SBu3up/AM4yuePPf51DMCkX4f/0qzum5ZvHe4EDu?=
+ =?iso-8859-1?Q?5CBmpubI/fkpiO7QN3C12TWHVOQRXjU+dY5k0awjLnfvJSVA27XMWW3tfC?=
+ =?iso-8859-1?Q?V9sxi3sJCavNqf2sfoHzykYqFB4NoM4XE7ii1HoKi5OE06NAaGU68isJ7R?=
+ =?iso-8859-1?Q?jLOxe9tnHOIFy7hBNRk0Oepz8dToqjJi3xnNaNjSju1G67mB4r4PAjlWRP?=
+ =?iso-8859-1?Q?cqPUVh35FzYtrbQ/A2KrbVKMfZad3El5wyehP3kDfjRHS+/VGXnW1Q2ig/?=
+ =?iso-8859-1?Q?x6Wyrt3zi/jfhnkcd8OvZMiPAdljAiF1o4hwRXbuWMW/GpPbbbp68IOHkZ?=
+ =?iso-8859-1?Q?JO07y8zKZEyFCjmjQ6ogby/AWaGstH96KkVH4ciExVtXvK4dH+QtYMQtRM?=
+ =?iso-8859-1?Q?blZPwI+FxdvbO46Nmz0laAozCvEn6sIcF8txG3uvXnibbDzbIRPz38+hDJ?=
+ =?iso-8859-1?Q?W7822CpZJdcTx5qhKYnmXduoFDHHf2OKGusVYln2hJ9MS9ucLnlJXvqEQC?=
+ =?iso-8859-1?Q?cj9TbNB3SiNWMYJA3pmVrYaSxZjEBw2SNNypHkjYuLdsVoFCTRyF2D8fv7?=
+ =?iso-8859-1?Q?bq2Rtx6eV+h2ggiGRhyoBjaPrOzZvE1t/H84MVFwsE/HkmWCCoLjA4BJ0+?=
+ =?iso-8859-1?Q?kXiR9Ht6opOaRVzsfg+x81VbMFTUO0Sh3JyInkOSNCTDQbKnpaAnwAvyBY?=
+ =?iso-8859-1?Q?TJt+kB31PdeDKYTe+ElEeX4D+Y0GiPDDmkYddUoqqco+Z/J6Jpj3ALPA6y?=
+ =?iso-8859-1?Q?d+iPEumswDznDA=3D=3D?=
 x-ms-exchange-antispam-messagedata-chunkcount: 1
 x-ms-exchange-antispam-messagedata-0:
- =?iso-8859-1?Q?UvMpzzp5dTIQR2L5N21lNr0CxPCJ2n5MIV7CiojCG9gsa015xAJ1V3URoX?=
- =?iso-8859-1?Q?6Sa5MPv29iOBtSjVy7nOOimcReeyMmzVddUrRt3G2t03st7MJPvXNgT8e4?=
- =?iso-8859-1?Q?offQrwBcesRpnGBnwj20QZatHKrM530SXp2shnPx75SPh5ZvkQGZjLVfPi?=
- =?iso-8859-1?Q?S3fO0lWM2MNPfltfALaqdKce8EV9rIhxMIJ2ETlRBmU8m9+EQ7K4JjexFh?=
- =?iso-8859-1?Q?9ndrkkO75cza7Uv1AuZSeGXWdk8k6rH8zQ27XZMa56vLkYvXTAZ45+MARR?=
- =?iso-8859-1?Q?Hcxc4IC7qWpGZ57j8sEIyCLKV0K3ov400pAkcA/kh2PE0yCVXNVrSCp2+Z?=
- =?iso-8859-1?Q?v3soP3A2nyit7fiMxEhTaR1EicetVfzAsSMpZUpAaKJGUESg0pYI7vwgLn?=
- =?iso-8859-1?Q?vX2KaNUjUdEZ/Zs7dXp70RjXdR7z0hcPVAWt/iJg5aWXQk7sD+U/8FWXjl?=
- =?iso-8859-1?Q?FSNT3H00aGc0ceQa5oRoOG1lIqICy88OD8bal2MzxT/F9doEsfCtVVGbek?=
- =?iso-8859-1?Q?beVD8Maqi4cTBi5HCnQSxlRUt/a41tABRk5PmCec3tB6A724SGuhazr1mK?=
- =?iso-8859-1?Q?S37mSpkHw4S0tGrxNEVmygN8bSBE3XTQMdAt6XArSyvK6D1S27q13bhhTO?=
- =?iso-8859-1?Q?PnDsiS1TNXEGK6AjHPSt4qyAxmplr0V3N+UeopDdw+S/9ZUcIwDZhMDo1N?=
- =?iso-8859-1?Q?cYVN98T3eKQvFODgTaamX+sxpznHkGvjn5cdhjA1foQ3Euk+Ax/E85B3fd?=
- =?iso-8859-1?Q?g1aF1qj6IVXMa828Pqso/JvsqcgkTzmLcjjdAns1M01LukMfkgQqN63pDp?=
- =?iso-8859-1?Q?2OVoSFXqOtWD3VS4ivPOaTJiTrkeKZzDhI18oKS+fg4uaYRiYTdh3Tn+B9?=
- =?iso-8859-1?Q?COWR7OQWH/ObZ3b6OhQgRYYQvFf0uU90EHEpQFYmonHs8aAge5vjZ8KrFP?=
- =?iso-8859-1?Q?Y1Gm+VuVj2fNmKtR1grCPL43vZwbvMcfPkq+wJALcFh0sr/RR3PngVdXkS?=
- =?iso-8859-1?Q?UBv7831ZgDxdzzVqQ5zZaaRBrIm3bNlHAjmSXBAB+YBp8oU+L8JmdpwQL+?=
- =?iso-8859-1?Q?f8vTGk8otm4bmTuIvfL8n1SDpPnf0hBwcyk0S/mwLFJW1akmjaZ4gx5KMh?=
- =?iso-8859-1?Q?Z7RR5bRlVn7z2hHoeWwvgKB+rc+LvrvWkA8fxSfuDTQIgfwXZd8ZyuFq/4?=
- =?iso-8859-1?Q?LNoPnE8Eozgx1k4D8BKgh3gL7qLNv1LLYizTwNUNESW8LnVr51MbZFzaR7?=
- =?iso-8859-1?Q?vIWi90OCDokBDuGTnWURIcCHpaYsEC9B70WxdIkoieCipKO9N2sqSXwOfo?=
- =?iso-8859-1?Q?VELUr4ZV2wNcNnjPyleH+WhWftUoAqcVs6+sh0efRx/jhydRgJbywk6/7F?=
- =?iso-8859-1?Q?goTWVqM0UBZLo0rrYLphXtJ3hMfum/wPBMqgLPDFLUECLaNNidxwg=3D?=
+ =?iso-8859-1?Q?Gj+BPkt9zn1l+g7UwFva7ZihSIN7kJ1woGdoPWzrXNn94tQbsg62WSxEjO?=
+ =?iso-8859-1?Q?0zFCreZUMAxuKjkhoQBNWs8mBNd/n+VxtFi4rz2isTaeInJ0Ppc3EahV2P?=
+ =?iso-8859-1?Q?4zzVzIVVe2LfGTEY4RXoTkwOPV0uyVSVIdaYS7WzghcVLHaa4LRYU/aM+j?=
+ =?iso-8859-1?Q?uz4uQDjIf+pD7ONZPlU8u1lMAeRGqWYQU3iEqpItPLUqScjk2JKBHiVGsn?=
+ =?iso-8859-1?Q?5sr80uQYr4SV9TRJWiUx2QAF+56FjgfWi6F7P3sd9spxnqXqWrJR7Y/kF+?=
+ =?iso-8859-1?Q?cY6vGLFQPRfrY/gPMBKLw/O7ZOgj5U2pTeFg4Ckse+iHyGSN/0n+nzTo4Q?=
+ =?iso-8859-1?Q?NVbwy721Lswt/s4CsxoKqeAhryE8j0sSio9IjOIjcYIhzAb0beHCD8C+dQ?=
+ =?iso-8859-1?Q?aKbDIZuMEPnMNrWujAIQn1MdUYknW50HeMTVyU/ttnKb1QNo7MFKv+Fwx0?=
+ =?iso-8859-1?Q?ofp1QjDcPsSKM1h6tttpZSb3u40Esx9EyDaom9OH5yZneEiWuFl72szqy7?=
+ =?iso-8859-1?Q?GdTvS72YE/r2GnEIkDe8H5OBoUR9JO1G1T649RcXrUgq9nTwj0AgabkLIM?=
+ =?iso-8859-1?Q?QvSiUVgN/x73llL3zXW1jM69kNAQEpWS7sG5a6A5cy4XyfQijasUPhFqOO?=
+ =?iso-8859-1?Q?vyDbMALnurdeN+vKUOVUBnG1/jSjiLU9v+PhzeVsufY35NXXvhRH72Dsu+?=
+ =?iso-8859-1?Q?KPMrwtOkGEeeeDsjzY257ZYTfwl+veLSgbh5Cwph1fVVCDTud9U979QkH+?=
+ =?iso-8859-1?Q?O5tnRwmHtBtPcNI9WPt74M08tImSl/49/ooGEwUx/JwkWgnOkyE7sjgMTv?=
+ =?iso-8859-1?Q?DNnzARqBv+zXsgrZf5NdHePqkkpTQZ2fHGF+YYafBq/vewk5LYAXrxrFAQ?=
+ =?iso-8859-1?Q?tXoYwvZiXcHNxpE44/NpKz9w8dstcuAiOeWqtwPcrobX5Gawg20QBkUysD?=
+ =?iso-8859-1?Q?YtX5/DBzFg3MCD2pfgt4tdOfogK1L6VcQA3V0AaAgK1B+aRUDqK1ixCSzg?=
+ =?iso-8859-1?Q?g1HfrEMtzOWGplnJoZes7Umsls/a2h1DCv2+9NLS5ouDoEW4gRzLkiGIMg?=
+ =?iso-8859-1?Q?an9uVVpRptYKZrwRPyEuxmlUfOntraNStA/f3TubQFFGPHJg/KcQYlQdhN?=
+ =?iso-8859-1?Q?aoHNrF6LKKS0v29NrUtpETEgdHaYFH9L5+DMXhfOqYdj5gWANlQjb89YcM?=
+ =?iso-8859-1?Q?p2A+DEGoQxI1KNMOkDCU7RK5tyDMeJxHEmIl7qQ3fSJxdGXEPiJiJrUVgj?=
+ =?iso-8859-1?Q?tsKhZ24racPin3bVEQXaxf8sKipX+gj7uErMivIrHf+9/vdcAAl4dqnGiR?=
+ =?iso-8859-1?Q?kCh9XXdqI0W3gw3n2tipbCJLod/FWcJXyO+WPwFi6Luy7xhBbpF8WKt1ts?=
+ =?iso-8859-1?Q?g6vH49fihWcNfGsmOVirKrJABE3crIkrGlBw2V4tc/c5csXg5PYcc=3D?=
 Content-Type: text/plain; charset="iso-8859-1"
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
@@ -155,8 +155,8 @@ X-OriginatorOrg: outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
 X-MS-Exchange-CrossTenant-AuthSource: DM5PR05MB3292.namprd05.prod.outlook.com
 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6ced260a-3c63-429e-e405-08df5927b914
-X-MS-Exchange-CrossTenant-originalarrivaltime: 13 Dec 2026 14:45:25.3231
+X-MS-Exchange-CrossTenant-Network-Message-Id: addc70df-e322-4bc5-88a5-08df5927ba45
+X-MS-Exchange-CrossTenant-originalarrivaltime: 13 Dec 2026 14:45:27.3330
  (UTC)
 X-MS-Exchange-CrossTenant-fromentityheader: Hosted
 X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
@@ -164,17 +164,17 @@ X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-0000
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR05MB9251
 X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,TVD_PH_BODY_ACCOUNTS_PRE autolearn=no
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Stat-Signature: y8ep3gmtps5knbhh4dp3nwkip3btxcgb
-X-Rspamd-Queue-Id: C1D97C0018
-X-HE-Tag: 1797173129-606584
-X-HE-Meta: U2FsdGVkX1+5IFJ9p62vs/q9RsO0mLhXtqw+aOexosNPiR+P5NyOsVxxn+mgm7xA+j0YtOa/KTYzTbDUtcmCIN8GvCqUoDJk+D1ywQWMUybCZlVynSmz8LLKs6nJFoAXW/g9xZjdKgPaarcY2zkWIm2dYLcp0VKeYaU9CpJdseENYE744HIxzDALPwQojitHAbBRpjJO+czNd65L1cfJcH9JsedykFRVtz6hruY83PNUHv/r0hfVn1QVdt9LM1TcXnN2sb3Z1wKhcB1QvzeX9MSvBJkG9A3/zFnKFqRGWLXcKsyEhGDbsas5HwaWnoVhS6w7oO28ccfD1z/tvVUus0xLie+pxqmfUaMmXVWIv+E0k4V1S17nQTnvVlKtkwutc6uOf9VXFBzK+3ViYRe26X14+xs4yUvivqkERclu1QyJq3WkXrbZIinOSb1AtRUmug35XIk1BnlVDX1yS1QN64aIQAomvWCHjJRfr5GMQuNZIo0ZFW9ajwEGcLHU/J6NI64+UHw0x6BnJhAvm7lGW167F/TMZvKii0Q7kt5xuaFdRBk1cr3jbpfkEGI7U/8pK+l29nPMeFq66j9ezwDF/aSe0/uzN8mr4U2c2onJR4xK/nNiEsIX2XKBio2eWpFl88qjUjj2vu/xQuzx9zMW9ji7zcBj9so3NP/Vq0P8+qNtE+zK/j1DaeuXFlsFokIqUwBeHdaz00pLbnDFPaQvJOP249cDkilQLhugErk2pIW+4yY0AopgfeGkOiwACnhNqRv94MBPrBxh35tPRvoRpWyJn6RkMzJsmTfoQUdUjy5+uig9V7lotv4pdGB7VU4UVe0H5M9MiV/8m3eA0J0fLWQMziW0nrTJTU4LxPH4HfiSLi1s3MKBIOABzCoAf2rVwqFzKf5dzRFg3kSd2/nKYMrujHAGcg7OLmYyUjQwICbKRQMieT284V+uOLx8UwM9zpcWlJw7N4B6MPdEjON
- d4CFWA1c
- T4gzZDRVWj6heNZa9FZcQSp4nM0tkzp5pnaN8yMcRNqEfqCcu4Tzb+hmjREf/1JHDGTUB+MWejrB7Re4j37QyRizTzGu0PzN3lxNQdpdxniMbaczVpBr08TlCVICLZ5q1oBWPS9Y9T+ZbJdVdn6WPUDpD1gb9/M/KravFla4EIaQKsTXZl1iecXIMLEAcbYy0lYYYtowrRHq3vJIe36Yg0C3D4+JKjWAfBR9iOKTZ2Iitg6voVWVwMMxJUHmXUvkz42wW9QCN8GPM7eQd2MqYqy/COilZegpw9rwK6ZNkmVeowOj5pDrELGL7T2tupo1FRpbOU+nOsApmREhScjFfBHUg80yEsVQwwL9WnrSoE/sI+UI8iwiCuG3mkk/WEOSY+kHTDZNGXSTGTv6daS/GH7XQVAIaETwaTGpDXZIlWvo1Pcn7/ZhcrcNg4vGR0gjPgccT/f05b3oChR8rn6DumOpzlpaHs71dPC/v7sfixulmvQqdAC8I5FAs8TAUAAHopjZyQ90R8Dbd+62ytjW9/un5weTzAWgoXJTHe7CiFZM7lft6w+zTHsmwkTQdS00V4puo4Ntfgng8YOq6DCs49Uqw1uPfuCkek7VHry+oYh61Px+Ce9kcn5r8tpU/9GvOOppODcVs5nZGXQU/+77Rc4xuHe2MCrdOSd7n9PMRpHArqqT6t/sugdAdQJz2coUJYoI/wAU+KbnAH0POP8HPfSOaaJ+2CvJbpePNFuh6T6SiLfNqjh7v4Zo+IHCfgPpVehNmYMOVFWgkv1uBX5lucxmMhwDUx/36t62Wua+uZw1+spPgwGkWlkS/cUxiBwG9DnEnuF7qAWVxkzZ+umyJHEDOLQ==
+X-Stat-Signature: cm3fy5wcwbofur1rksddb7snh3uj5bpc
+X-Rspamd-Queue-Id: 9CF7DC0018
+X-HE-Tag: 1797173132-150858
+X-HE-Meta: U2FsdGVkX1+hS8Kun1oyseYSjA7GJfNfWt8kRjf1YA3S24O+kWOa6YCYFXKfDNyEpQtRi9/CM+LX8bd+EFBfxog2O/O+zPxCQqpYzfz4HhzVr3QpV9IgImin0oEeDVvabBLhmDMXGCztMVgr74oFhRjlSG83GhcC0tPzlynIka3d+jo13OQxzGTxWAGQq7e4sXkmJmuBsYefNW8Wh0XjrlYiBjDpjxVQ7b5xhySyeFtABWIfUt5kwH8DZCVFNebjp/4McMQiYdW5mW2+nQL1PypwP0QRHk7jf8p5ZBsrYwhWBdLSxJZ4CaF7k/eZ6BBm6u3BrDdY+i2W/x+E6VU+NMxAtX2/29JAseWPQ7gwi/g4/NVLGeMWhGBLjYuh1bwmomEUnuVkqUSKd19ADTaoOQ4bJcOLCgSSitv+VCWwV+3kqhQNjEx28kgIibloONVJsBCVZVH9Lx00rMAPJwQF/BJXXFC8n2VdiC9TW8Amb6iaByWfZn8VKcCagRP1nW0xehjSeT1INQJcUgx0Wu/Ak5oCF2Hqy9Rv7hxMTQKc+WjuUKsdBlIEG15t2tv7c18/lDrpnHrYhAOni7dHDRMzW1Z9m20eqjcLAvhe3Sgfs2HNKJke0SnuD3iLoqId1SKF6mz6IHXpSpCHBalJ9nsMMNa7FegsdiRskvo3vnIl/WKmgxY+z6lh/Fuu+NUMabQlGQBIfqapqw04J6TH/ioGtx6tesP0UWj6xcebiw7muTqY3KfEfHmNRzD1HPeQhK4rViqlSAt0cIAXfGlcBokE2a2UxczGGVOrZcFH4BiR7NCiDvltdarEwv6d3ZA8PpCRqnD3evgjy3MbnTkMP2ErpOh5i/uAaUDWKDt8qXGMvowBfVG0Q+JyY/RhlnEcAkgAdtonJXYxKnDR6UWbBNUDCY21tgeWYmqmU6iaDpqG1/MZEwqjP+ffZSK4tNZDtNdQQfaAolhrcs7bQ+C7ofX
+ RT2c2F+X
+ KgzE7SNXk0maUSQVLK8IgL9duFVN40N/ZzFNadrKsHBYfnCkZs1SiDUpNjWAXdDVxxrumqV+vaaSUZud6y+nNiOFuBEt9Eo/2udSUfL33PSpl0svJUsUQvsn/JudrtydHCMVssyqicFxz+brK3PLQIEhzZg/1e/jiD3PepPlo8wxBDdTj0r3UIbl2kynDSBIX4BfQHTcSDsqVyzXY/ENHL9DqZHXOMjSRYuaX4JSFg2HDY+LvuL9xtPoq+2kP/YWkoJ8ZoBwHUWgxyV4mQSsoTmeryFOPen0F835QR8gRXarksRJctx+KVgMjms4Al47K3Ba04Otn52VTfRhLceNLqbqablc1J9QPfLE4q9sskI9AvEQhvzn7w6+D+ZMMTyYJAy/7+g/8YpyODM1L4p2hqZPvwROveeG3iE2js/SGhhjznpPaStFE/zSK5yZiAH2Dlj3bs4h7oO1pObS1yqWNeGaz2Tj6snmPGsg9+vNSvBq1lbwInrIxCNNoSdTGyU0sRneEeaJ5tFpIDuVPVhfs3dLKR9oAqmKiLxMwBzoCJBjsTUe1wvu9LavM9Q/eedKRJ4ajIIu7+Y7Jjk1qkE+sGg3Pc/HAkTM30xceL1C76+0KEzGYNcCpCD8fT14HqJPa2SQQbCTgr2ICtuGMxzy92ymgyVIG80MQ3YlQqKHlIfVmb4HAI1PRlRxiFyjBxReTwMGuXOK1w+Z0OtbUdOrihNO4a1jM4B/WQTHNK5lfwUrrBYgAsngdFAUNKp2rsRRilprGrrRS1TmJEIaXfDSYWC01OZSbmzB23J4GHqk1LYkb8SlhT9cyl9ZbdA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -183,94 +183,293 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Multicast memberships, their source filters and the device records=0A=
-they create are not charged to memory cgroups, so a task can keep a=0A=
-lot of kernel memory outside its memory.max limit.  In a QEMU guest,=0A=
-an unprivileged user with default sysctls joined 58,500 IPv6 groups=0A=
-from 25 sockets on one interface; slab grew by about 39 MiB while the=0A=
-user's cgroup was charged less than 2 MiB.=0A=
+When a source is added to a membership that has no source filter yet,=0A=
+ip_mc_source() and ip6_mc_source() first move the socket's reference on=0A=
+the device group to the requested filter mode, then allocate the socket=0A=
+source list, and only then add the source to the device.  The mode=0A=
+switch is not undone when the allocation fails, and errors from adding=0A=
+the source to the device are ignored.=0A=
 =0A=
-Patch 1 makes adding a source to a socket filter fail without changing=0A=
-state.  The allocation of the source list can already fail today, when=0A=
-the socket's optmem_max budget is used up, and then leaves the filter=0A=
-in INCLUDE mode with no sources.  Patches 2 and 3 charge the socket=0A=
-and the device allocations.  What a join still leaves uncharged is the=0A=
-link-layer address entry and the two copies of it that the rx mode=0A=
-work keeps; on the dummy device used here, that is about as much again=0A=
-as what is now charged.=0A=
+The source list comes from sock_kmalloc(), which fails once the=0A=
+socket's optmem_max budget is used up.  An unprivileged IPv6 socket can=0A=
+use it up with about 2,300 memberships.  MCAST_JOIN_SOURCE_GROUP on an=0A=
+any-source membership of that socket then returns ENOBUFS but leaves=0A=
+the filter in INCLUDE mode with no sources, so the socket stops=0A=
+receiving the group: in a QEMU guest it received 4 of 4 datagrams=0A=
+before the call and 0 of 4 after it.  If adding the source to the=0A=
+device fails, the call succeeds, but the device filter does not have=0A=
+the source.  MCAST_JOIN_SOURCE_GROUP and IP_ADD_SOURCE_MEMBERSHIP also=0A=
+keep a membership they created when the source cannot be added.  The=0A=
+next patches charge these allocations to the memory cgroup, which makes=0A=
+such failures more likely.=0A=
 =0A=
-Changes in v3:=0A=
-- Rebased on net-next with commit 0376f17f2bfe ("igmp: use=0A=
-  copy-on-write RCU updates in ip_mc_source()"), as Ido asked.  Patch 1=0A=
-  now changes ip_mc_source() the same way as ip6_mc_source(), and=0A=
-  patch 2 also charges the list that ip_mc_source() now allocates when=0A=
-  a source is removed.=0A=
-- Patch 1: the commit message gave an IPv6 request with gsr_interface 0=0A=
-  as an example of -ESRCH.  That case is a separate, older problem=0A=
-  (Sashiko, see below), so it now names the MTU case instead.=0A=
-- Patch 3 (Sashiko): deleted group and source records made by socket=0A=
-  operations use GFP_NOWAIT | __GFP_ACCOUNT instead of=0A=
-  GFP_KERNEL_ACCOUNT or GFP_ATOMIC | __GFP_ACCOUNT, so a task that=0A=
-  exits at memory.max no longer invokes the OOM killer, and dropping a=0A=
-  socket's groups is no longer throttled by memory.high under RTNL.=0A=
-  IPv4 source entries are allocated with GFP_KERNEL_ACCOUNT before=0A=
-  pmc->lock is taken, so they are no longer force-charged.  In my reply=0A=
-  to the v2 review I said they would use GFP_NOWAIT as well, but with=0A=
-  that, 6,593 of 20,000 IP_BLOCK_SOURCE calls failed with ENOBUFS in a=0A=
-  cgroup that page cache kept at memory.max.  ip_mc_add_src(),=0A=
-  ip6_mc_add_src() and sf_setstate() take gfp flags, so that joins=0A=
-  made by the kernel do not charge deleted source records to the=0A=
-  current task.  The commit message now lists the kernel users of the=0A=
-  socket join functions and says that a record which cannot be charged=0A=
-  means a lost report.=0A=
-v2: https://lore.kernel.org/r/20261205081856.2229881-1-x-professor@outlook.=
-com=0A=
-v1: https://lore.kernel.org/r/cover.1795102467.git.x-professor@outlook.com=
+Allocate the source list before changing any state.  Add the source to=0A=
+the device and, for a membership without a filter, take the reference on=0A=
+the new mode in the same ip_mc_add_src() or ip6_mc_add_src() call; both=0A=
+undo their own changes on failure.  Drop the reference on the old mode=0A=
+only after that succeeds.  Return errors from the device update, except=0A=
+-ESRCH, which means that the device has no record of the group.  That=0A=
+happens for example after the MTU of the device went below the IPv4 or=0A=
+IPv6 minimum and back, which recreates its in_device or inet6_dev=0A=
+without the groups of existing memberships; such calls have always=0A=
+updated only the socket filter.  Drop a membership created by the same=0A=
+setsockopt() call if the source cannot be added.=0A=
 =0A=
+Removing a source that was never added is already handled by=0A=
+commit 2f14be6c9b9e ("ipv4/ipv6: preserve multicast filters after a=0A=
+failed source leave").=0A=
 =0A=
-Sashiko also pointed out that, with gsr_interface 0, ip6_mc_source()=0A=
-takes the device from a route lookup but can match the socket's=0A=
-membership on a different device.  An unprivileged socket can then=0A=
-move another socket's reference on the routed device, and the other=0A=
-socket stops receiving the group.  That is older than this series and=0A=
-not changed by it.=0A=
+The device side of this was found with slab fault injection while=0A=
+testing the next patches.=0A=
 =0A=
-Tested in x86_64 QEMU guests on net-next 5d3c93171e62, with and without=0A=
-this series:=0A=
- - W=3D1 builds of the kernel, of the affected objects after each patch,=0A=
-   and with allmodconfig, i386 and CONFIG_IP_MULTICAST=3Dn, and a build=0A=
-   with lockdep, KASAN and kmemleak for the runtime tests below;=0A=
- - the optmem_max case from patch 1, as uid 1000: 4/4 -> 0/4 group=0A=
-   datagrams on the base, 4/4 -> 4/4 with the series;=0A=
- - slab fault injection on the source list and source entry=0A=
-   allocations: the base reports success with the source missing from=0A=
-   the device filter, the series returns ENOBUFS and keeps the filter=0A=
-   and the membership;=0A=
- - MCAST_BLOCK_SOURCE with gsr_interface 0 while the route for the=0A=
-   group uses a different device, blocking a source after an MTU change=0A=
-   that recreated the device's IP state, normal IPv4 and IPv6 source=0A=
-   join/leave sequences, and leaving a source that was never added=0A=
-   behave the same on both kernels; so do the IGMPv3 and MLDv2 records=0A=
-   sent when an any-source membership becomes INCLUDE {S};=0A=
- - the memory cgroup tests described in patch 3.=0A=
-No warnings, BUG reports or splats in the guest consoles.  Kernel=0A=
-selftests were not run.=0A=
+Signed-off-by: Yingjie Wang <x-professor@outlook.com>=0A=
+---=0A=
+With this change, the MCAST_JOIN_SOURCE_GROUP case above still fails=0A=
+with ENOBUFS, but the filter stays in EXCLUDE mode and the group is=0A=
+still received (4/4 before and after).  Injected allocation failures for=0A=
+IPv4 and IPv6 return ENOBUFS and leave the filter and the membership=0A=
+unchanged.  Blocking a source after the MTU change above still succeeds=0A=
+and updates only the socket filter.  The IGMPv3 and MLDv2 records sent=0A=
+when an any-source membership becomes INCLUDE {S} are the same as=0A=
+before.=0A=
 =0A=
-Yingjie Wang (3):=0A=
-  net: multicast: keep source filter state when adding a source fails=0A=
-  net: multicast: account socket memberships and source lists to memcg=0A=
-  net: multicast: account device records created by sockets to memcg=0A=
+ net/ipv4/igmp.c          | 33 +++++++++++++++++++--------------=0A=
+ net/ipv4/ip_sockglue.c   | 33 +++++++++++++++++++--------------=0A=
+ net/ipv6/ipv6_sockglue.c | 11 ++++++++++-=0A=
+ net/ipv6/mcast.c         | 30 ++++++++++++++++++------------=0A=
+ 4 files changed, 66 insertions(+), 41 deletions(-)=0A=
 =0A=
- include/net/addrconf.h   |   3 +-=0A=
- net/ipv4/igmp.c          | 123 +++++++++++++++++++++++++--------------=0A=
- net/ipv4/ip_sockglue.c   |  33 ++++++-----=0A=
- net/ipv6/addrconf.c      |   2 +-=0A=
- net/ipv6/ipv6_sockglue.c |  11 +++-=0A=
- net/ipv6/mcast.c         | 123 ++++++++++++++++++++++-----------------=0A=
- 6 files changed, 183 insertions(+), 112 deletions(-)=0A=
+diff --git a/net/ipv4/igmp.c b/net/ipv4/igmp.c=0A=
+index 1af7d6dc5271..3c414524d53a 100644=0A=
+--- a/net/ipv4/igmp.c=0A=
++++ b/net/ipv4/igmp.c=0A=
+@@ -2534,17 +2534,9 @@ int ip_mc_source(int add, int omode, struct sock *sk=
+, struct=0A=
+ 		goto done;	/* err =3D -EADDRNOTAVAIL */=0A=
+ =0A=
+ 	/* if a source filter was set, must be the same mode as before */=0A=
+-	if (pmc->sflist) {=0A=
+-		if (pmc->sfmode !=3D omode) {=0A=
+-			err =3D -EINVAL;=0A=
+-			goto done;=0A=
+-		}=0A=
+-	} else if (pmc->sfmode !=3D omode) {=0A=
+-		/* allow mode switches for empty-set filters */=0A=
+-		ip_mc_add_src(in_dev, &mreqs->imr_multiaddr, omode, 0, NULL, 0);=0A=
+-		ip_mc_del_src(in_dev, &mreqs->imr_multiaddr, pmc->sfmode, 0,=0A=
+-			NULL, 0);=0A=
+-		pmc->sfmode =3D omode;=0A=
++	if (psl && pmc->sfmode !=3D omode) {=0A=
++		err =3D -EINVAL;=0A=
++		goto done;=0A=
+ 	}=0A=
+ =0A=
+ 	if (!add) {=0A=
+@@ -2629,9 +2621,22 @@ int ip_mc_source(int add, int omode, struct sock *sk=
+, struct=0A=
+ 	}=0A=
+ 	newpsl->sl_addr[i - 1] =3D mreqs->imr_sourceaddr;=0A=
+ =0A=
+-	/* update the interface list */=0A=
+-	ip_mc_add_src(in_dev, &mreqs->imr_multiaddr, omode, 1,=0A=
+-		&mreqs->imr_sourceaddr, 1);=0A=
++	/* update the interface list; an empty filter takes the new mode=0A=
++	 * together with its first source=0A=
++	 */=0A=
++	err =3D ip_mc_add_src(in_dev, &mreqs->imr_multiaddr, omode, 1,=0A=
++			    &mreqs->imr_sourceaddr, pmc->sfmode =3D=3D omode);=0A=
++	/* -ESRCH: no device entry for the group, update the socket only */=0A=
++	if (err && err !=3D -ESRCH) {=0A=
++		sock_kfree_s(sk, newpsl,=0A=
++			     struct_size(newpsl, sl_addr, newpsl->sl_max));=0A=
++		goto done;=0A=
++	}=0A=
++	if (pmc->sfmode !=3D omode) {=0A=
++		ip_mc_del_src(in_dev, &mreqs->imr_multiaddr, pmc->sfmode, 0,=0A=
++			      NULL, 0);=0A=
++		pmc->sfmode =3D omode;=0A=
++	}=0A=
+ =0A=
+ 	if (psl) {=0A=
+ 		/* decrease mem now to avoid the memleak warning */=0A=
+diff --git a/net/ipv4/ip_sockglue.c b/net/ipv4/ip_sockglue.c=0A=
+index 90d0b5bee68b..c5ff545612e2 100644=0A=
+--- a/net/ipv4/ip_sockglue.c=0A=
++++ b/net/ipv4/ip_sockglue.c=0A=
+@@ -723,7 +723,9 @@ static int do_mcast_group_source(struct sock *sk, int o=
+ptname,=0A=
+ {=0A=
+ 	struct group_source_req greqs;=0A=
+ 	struct ip_mreq_source mreqs;=0A=
++	struct ip_mreqn joined =3D {};=0A=
+ 	struct sockaddr_in *psin;=0A=
++	bool drop_group =3D false;=0A=
+ 	int omode, add, err;=0A=
+ =0A=
+ 	err =3D copy_group_source_from_sockptr(&greqs, optval, optlen);=0A=
+@@ -747,23 +749,24 @@ static int do_mcast_group_source(struct sock *sk, int=
+ optname,=0A=
+ 		omode =3D MCAST_EXCLUDE;=0A=
+ 		add =3D 0;=0A=
+ 	} else if (optname =3D=3D MCAST_JOIN_SOURCE_GROUP) {=0A=
+-		struct ip_mreqn mreq;=0A=
+-=0A=
+ 		psin =3D (struct sockaddr_in *)&greqs.gsr_group;=0A=
+-		mreq.imr_multiaddr =3D psin->sin_addr;=0A=
+-		mreq.imr_address.s_addr =3D 0;=0A=
+-		mreq.imr_ifindex =3D greqs.gsr_interface;=0A=
+-		err =3D ip_mc_join_group_ssm(sk, &mreq, MCAST_INCLUDE);=0A=
++		joined.imr_multiaddr =3D psin->sin_addr;=0A=
++		joined.imr_ifindex =3D greqs.gsr_interface;=0A=
++		err =3D ip_mc_join_group_ssm(sk, &joined, MCAST_INCLUDE);=0A=
+ 		if (err && err !=3D -EADDRINUSE)=0A=
+ 			return err;=0A=
+-		greqs.gsr_interface =3D mreq.imr_ifindex;=0A=
++		drop_group =3D !err;=0A=
++		greqs.gsr_interface =3D joined.imr_ifindex;=0A=
+ 		omode =3D MCAST_INCLUDE;=0A=
+ 		add =3D 1;=0A=
+ 	} else /* MCAST_LEAVE_SOURCE_GROUP */ {=0A=
+ 		omode =3D MCAST_INCLUDE;=0A=
+ 		add =3D 0;=0A=
+ 	}=0A=
+-	return ip_mc_source(add, omode, sk, &mreqs, greqs.gsr_interface);=0A=
++	err =3D ip_mc_source(add, omode, sk, &mreqs, greqs.gsr_interface);=0A=
++	if (err && drop_group)=0A=
++		ip_mc_leave_group(sk, &joined);=0A=
++	return err;=0A=
+ }=0A=
+ =0A=
+ static int ip_set_mcast_msfilter(struct sock *sk, sockptr_t optval, int op=
+tlen)=0A=
+@@ -1286,7 +1289,9 @@ int do_ip_setsockopt(struct sock *sk, int level, int =
+optname,=0A=
+ 	case IP_ADD_SOURCE_MEMBERSHIP:=0A=
+ 	case IP_DROP_SOURCE_MEMBERSHIP:=0A=
+ 	{=0A=
++		struct ip_mreqn joined =3D {};=0A=
+ 		struct ip_mreq_source mreqs;=0A=
++		bool drop_group =3D false;=0A=
+ 		int omode, add;=0A=
+ =0A=
+ 		if (optlen !=3D sizeof(struct ip_mreq_source))=0A=
+@@ -1302,14 +1307,12 @@ int do_ip_setsockopt(struct sock *sk, int level, in=
+t optname,=0A=
+ 			omode =3D MCAST_EXCLUDE;=0A=
+ 			add =3D 0;=0A=
+ 		} else if (optname =3D=3D IP_ADD_SOURCE_MEMBERSHIP) {=0A=
+-			struct ip_mreqn mreq;=0A=
+-=0A=
+-			mreq.imr_multiaddr.s_addr =3D mreqs.imr_multiaddr;=0A=
+-			mreq.imr_address.s_addr =3D mreqs.imr_interface;=0A=
+-			mreq.imr_ifindex =3D 0;=0A=
+-			err =3D ip_mc_join_group_ssm(sk, &mreq, MCAST_INCLUDE);=0A=
++			joined.imr_multiaddr.s_addr =3D mreqs.imr_multiaddr;=0A=
++			joined.imr_address.s_addr =3D mreqs.imr_interface;=0A=
++			err =3D ip_mc_join_group_ssm(sk, &joined, MCAST_INCLUDE);=0A=
+ 			if (err && err !=3D -EADDRINUSE)=0A=
+ 				break;=0A=
++			drop_group =3D !err;=0A=
+ 			omode =3D MCAST_INCLUDE;=0A=
+ 			add =3D 1;=0A=
+ 		} else /* IP_DROP_SOURCE_MEMBERSHIP */ {=0A=
+@@ -1317,6 +1320,8 @@ int do_ip_setsockopt(struct sock *sk, int level, int =
+optname,=0A=
+ 			add =3D 0;=0A=
+ 		}=0A=
+ 		err =3D ip_mc_source(add, omode, sk, &mreqs, 0);=0A=
++		if (err && drop_group)=0A=
++			ip_mc_leave_group(sk, &joined);=0A=
+ 		break;=0A=
+ 	}=0A=
+ 	case MCAST_JOIN_GROUP:=0A=
+diff --git a/net/ipv6/ipv6_sockglue.c b/net/ipv6/ipv6_sockglue.c=0A=
+index 48dcd2487907..bde66915acbf 100644=0A=
+--- a/net/ipv6/ipv6_sockglue.c=0A=
++++ b/net/ipv6/ipv6_sockglue.c=0A=
+@@ -145,6 +145,7 @@ static int do_ipv6_mcast_group_source(struct sock *sk, =
+int optname,=0A=
+ 		sockptr_t optval, int optlen)=0A=
+ {=0A=
+ 	struct group_source_req greqs;=0A=
++	bool drop_group =3D false;=0A=
+ 	int omode, add;=0A=
+ 	int ret;=0A=
+ =0A=
+@@ -173,13 +174,21 @@ static int do_ipv6_mcast_group_source(struct sock *sk=
+, int optname,=0A=
+ 		/* prior join w/ different source is ok */=0A=
+ 		if (retv && retv !=3D -EADDRINUSE)=0A=
+ 			return retv;=0A=
++		drop_group =3D !retv;=0A=
+ 		omode =3D MCAST_INCLUDE;=0A=
+ 		add =3D 1;=0A=
+ 	} else /* MCAST_LEAVE_SOURCE_GROUP */ {=0A=
+ 		omode =3D MCAST_INCLUDE;=0A=
+ 		add =3D 0;=0A=
+ 	}=0A=
+-	return ip6_mc_source(add, omode, sk, &greqs);=0A=
++	ret =3D ip6_mc_source(add, omode, sk, &greqs);=0A=
++	if (ret && drop_group) {=0A=
++		struct sockaddr_in6 *psin6;=0A=
++=0A=
++		psin6 =3D (struct sockaddr_in6 *)&greqs.gsr_group;=0A=
++		ipv6_sock_mc_drop(sk, greqs.gsr_interface, &psin6->sin6_addr);=0A=
++	}=0A=
++	return ret;=0A=
+ }=0A=
+ =0A=
+ static int ipv6_set_mcast_msfilter(struct sock *sk, sockptr_t optval,=0A=
+diff --git a/net/ipv6/mcast.c b/net/ipv6/mcast.c=0A=
+index 03138d1d850d..da456f006f85 100644=0A=
+--- a/net/ipv6/mcast.c=0A=
++++ b/net/ipv6/mcast.c=0A=
+@@ -400,16 +400,9 @@ int ip6_mc_source(int add, int omode, struct sock *sk,=
 =0A=
+ 		goto done;	/* err =3D -EADDRNOTAVAIL */=0A=
+ =0A=
+ 	/* if a source filter was set, must be the same mode as before */=0A=
+-	if (rcu_access_pointer(pmc->sflist)) {=0A=
+-		if (pmc->sfmode !=3D omode) {=0A=
+-			err =3D -EINVAL;=0A=
+-			goto done;=0A=
+-		}=0A=
+-	} else if (pmc->sfmode !=3D omode) {=0A=
+-		/* allow mode switches for empty-set filters */=0A=
+-		ip6_mc_add_src(idev, group, omode, 0, NULL, 0);=0A=
+-		ip6_mc_del_src(idev, group, pmc->sfmode, 0, NULL, 0);=0A=
+-		pmc->sfmode =3D omode;=0A=
++	if (psl && pmc->sfmode !=3D omode) {=0A=
++		err =3D -EINVAL;=0A=
++		goto done;=0A=
+ 	}=0A=
+ =0A=
+ 	if (!add) {=0A=
+@@ -485,8 +478,21 @@ int ip6_mc_source(int add, int omode, struct sock *sk,=
 =0A=
-base-commit: 5d3c93171e62a9892679b0c19d591533521a24bc=0A=
+ 	}=0A=
+ 	newpsl->sl_addr[i - 1] =3D *source;=0A=
+ =0A=
+-	/* update the interface list */=0A=
+-	ip6_mc_add_src(idev, group, omode, 1, source, 1);=0A=
++	/* update the interface list; an empty filter takes the new mode=0A=
++	 * together with its first source=0A=
++	 */=0A=
++	err =3D ip6_mc_add_src(idev, group, omode, 1, source,=0A=
++			     pmc->sfmode =3D=3D omode);=0A=
++	/* -ESRCH: no device entry for the group, update the socket only */=0A=
++	if (err && err !=3D -ESRCH) {=0A=
++		sock_kfree_s(sk, newpsl,=0A=
++			     struct_size(newpsl, sl_addr, newpsl->sl_max));=0A=
++		goto done;=0A=
++	}=0A=
++	if (pmc->sfmode !=3D omode) {=0A=
++		ip6_mc_del_src(idev, group, pmc->sfmode, 0, NULL, 0);=0A=
++		pmc->sfmode =3D omode;=0A=
++	}=0A=
+ =0A=
+ 	if (psl)=0A=
+ 		atomic_sub(struct_size(psl, sl_addr, psl->sl_max),=0A=
 -- =0A=
 2.43.0=0A=
 =0A=
