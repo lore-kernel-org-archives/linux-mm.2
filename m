@@ -1,136 +1,138 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6C147606A31D
-	for <linux-mm@archiver.kernel.org>; Sun, 13 Dec 2026 06:13:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A22B2606A31D
+	for <linux-mm@archiver.kernel.org>; Sun, 13 Dec 2026 06:41:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vaoWeGkE
+	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=R/7oKF8c
 Received: by kanga.kvack.org (Postfix)
-	id F0C2E6B05B2; Sun, 13 Dec 2026 01:13:45 -0500 (EST)
+	id 9CECD6B00EF; Sun, 13 Dec 2026 01:41:55 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E95616B05B3; Sun, 13 Dec 2026 01:13:45 -0500 (EST)
+	id 97FAF6B05B1; Sun, 13 Dec 2026 01:41:55 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D5DEE6B05B4; Sun, 13 Dec 2026 01:13:45 -0500 (EST)
+	id 848AA6B05B2; Sun, 13 Dec 2026 01:41:55 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id A518D6B05B2
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 01:13:45 -0500 (EST)
-Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 9814B80C33
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 06:13:43 +0000 (UTC)
-X-FDA: 85537943526.04.D01A57B
-Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
-	by imf08.hostedemail.com (Postfix) with ESMTP id A0702160008
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 06:13:41 +0000 (UTC)
-Authentication-Results: imf08.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=vaoWeGkE;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf08.hostedemail.com: domain of nogunix@gmail.com designates 209.85.216.49 as permitted sender) smtp.mailfrom=nogunix@gmail.com
+	by kanga.kvack.org (Postfix) with ESMTP id 1CECD6B00EF
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 01:41:55 -0500 (EST)
+Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 845CBA8A36
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 06:41:54 +0000 (UTC)
+X-FDA: 85538014548.11.BC032B9
+Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
+	by imf13.hostedemail.com (Postfix) with ESMTP id 37BC420008
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 06:41:52 +0000 (UTC)
+Authentication-Results: imf13.hostedemail.com;
+	dkim=pass header.d=alien8.de header.s=alien8 header.b="R/7oKF8c";
+	dmarc=pass (policy=none) header.from=alien8.de;
+	spf=pass (imf13.hostedemail.com: domain of bp@alien8.de designates 65.109.113.108 as permitted sender) smtp.mailfrom=bp@alien8.de
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797142421;
-	b=zSjadSUOq3I+bWdiANWyj+Wy9ywv7m0e+F30qkfYg/bC0wwEr1k7djAgM0Sin9CtNkpZ+8
-	66a7wUit9ASL539GDMkHd4EB3X8TrbQuthqmV7WCQ0RUWx+1uyz2pWPbnR8nnm1wVbPdgh
-	dqqKxgaDqiuV9eZupbiCNUUT0c9NjNs=
+	t=1797144112;
+	b=RCXfk6i2cbJbyl9tF1b6uRHGhWAJY5dCizIdm10GVKunsQNRXGHIozKa8P6xgI5rzb8wUl
+	YuOPgvGMrc5xLbRJVdGSsWo3itqhhwlI/eZPSivTTZ8bh2NMOaCVPNY44gY8kYZSbcteut
+	DHLNTfcKCx1a2bqaF/cgQ0lPawkCkQo=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797142421;
+	s=arc-20220608; t=1797144112;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=jf953KlSNWJVqoRHyLS1X0Lq/PWUpR1sMUyC8blcO/I=;
-	b=g+zDmpVzqRFz3TqF/cT5Isc7M4YPa3J6vr7yyWIT3ZwzjYQ/rbgZz6Dqo5xOy32Y613yvz
-	UMmo5MPckS+N4eacwJ54WzK1g4GxIlR6NSJS4mlTbQm6A06inu1CbHz//rHmEiLLaDkV92
-	hpWVHylQSLjm8KAZkbBiBM3woD7URSs=
+	 content-type:content-type:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=wQe0p+ZZnbFstJcxRz+A45n6/J29+3Zj8tmhIlPY7js=;
+	b=XbAbin67UQA597D5kGF39LUkl+z+13plYvOMC0GLSnDs8bwR35SF+Ssu6gU7OQyKwUdXId
+	DYGCrjSIu07Y3cvDuz3lknF+41/kslGnlYqWXBMcpZkf/7AH/D3YxJHiD1+2dVOp/dk3Zi
+	QU+gwqD+CvMXiaHhmBj6FKI2O7APVz0=
 ARC-Authentication-Results: i=1;
-	imf08.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=vaoWeGkE;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf08.hostedemail.com: domain of nogunix@gmail.com designates 209.85.216.49 as permitted sender) smtp.mailfrom=nogunix@gmail.com
-Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3b5912156e9so427077a91.2
-        for <linux-mm@kvack.org>; Sat, 12 Dec 2026 22:13:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797142420; x=1797747220; darn=kvack.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=jf953KlSNWJVqoRHyLS1X0Lq/PWUpR1sMUyC8blcO/I=;
-        b=vaoWeGkEZLx8VeU/Yi0RM2iK6r/rcKmVLYDdgXnvH2Z7f75vDbFF0i7fCbolr+lHVk
-         dsLBfzVPOw3D5ZJNJBV4ci0zu8vhjlcwZNAMua93IEBclC1M1RghXRBI8Av73GbJ6tF8
-         OkO/zn/Jl2Uqt0TWd4jcPpgqon0UIxKjx8agjtGh1xh/ODMRV0QJjaePD0UPQBJti0ox
-         2Evz+EUCBODlK9Vv9qT+ec1UN5ocPZpZEZTII9SuNh6wpbsu+vfaDeagQ1fXOKFbueiT
-         lAYdcH7Pd5+KYvEfMSsiz1WORiGYfocuriDWAXS29LcB6bpXLRLbpElHtMLggJXL2WrN
-         k/Og==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797142420; x=1797747220;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=jf953KlSNWJVqoRHyLS1X0Lq/PWUpR1sMUyC8blcO/I=;
-        b=y09mjqVXzhpEnQRTvq75qxUX/Wmdh9kC3dEkPPdNfvj4DgvK+bb4yjc8eTRNwEpTTc
-         SxtPgt04K83EqsmCsGrij72JV3yoSkHeDDy6IotKRHiCOQ3zIKiX1fwmcIkmwkk2hXq1
-         Kxa6DSHHmrCwm2Te9dtOEDavF9bk4Xyhnyjb8R7aPglj9J8agS0krbSk00etr9AN0Ymb
-         /z1eNIbmk/lpJQvNz0MHLZpxgx4Uf2FT3orv0T9WROWmHmvchD5Ei3asJZJ13NgTvu0W
-         9SS5SJ+FifbXBrax3kePiougjTtHi+zN5Dw5Jku9guzA9TYM/X5kB+Rk54YtzDHMOMSA
-         HTfQ==
-X-Gm-Message-State: AB4q+uEiHcKY7XTvbilzKLx2BCF/HZwv+Gip+yO/W7IgGCQAzOG+R5zX
-	W2bDR51wbpG1jzbxzo/etNcuWMn1vJVGk0vrREPDaenDwKw8HqK2Qb2c
-X-Gm-Gg: AZFdTZdgEsoi5Gjf/xdICAiCdLINWJP3Ajil+o/LWDmtqURWeB73MdUhIhPyYxVvp8g
-	suKQifhSr/2wP3duDMmgEAkuo5pG/4kwPp0BWQngEM62gNsKJchP+0dxOFkfcI0oB48Z58KmYPW
-	1hszLDaHcOFZxRh4CByz0gOP0oA1DH7F5uUnSNp6f4a2PXxdatSUKRasAQ79oujH8ECk1vA2jpN
-	md3zsW8/LeZzQxKt6dLUMHYglkrCJl0o0RKW7ofDkfUBYhEqqWHSvk64mVchjmrljsBUPKY2djM
-	N8+Q75TrNcD6UzZyU4G1T2lpgNw0/o3AidjOcYd7dEsUNZ4V5Nv6oTd6uJGwVY0mCzoc+duCU9j
-	kl5kydmloP34OkIwC9vmaE3gTFfNhUWdSU16VR+WFT76HjKUHKdXyguN8V4IWYH5H4ySQOXCJOY
-	GA6J5oJQfJWDI3sM9us8aiVdv92bJf95vrt0m1R0viLNEm0yX4gJ1onNkbuWjqsK/ts8DzjX+cd
-	ZipGDAf4Zm8Zvz2nzFkJP/huar500DZj8t4y+GSJ4Ex+BFDRWfbCACIF+ULd2ftk6RxUh1CEghK
-	8mGQy6rHgKNVa5UxCvv+W+aT3zn5DMHJNT1856kBsRo22LreAi/jZzuxMw==
-X-Received: by 2002:a17:90b:558f:b0:3b7:e58d:8cad with SMTP id 98e67ed59e1d1-3b8dcd9b5cfmr4957790a91.1.1797142420298;
-        Sat, 12 Dec 2026 22:13:40 -0800 (PST)
-Received: from [192.168.20.112] ([2400:4050:d860:9700:75bf:9e2e:8ac9:3001])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf0c58d9sm10740915a91.15.2026.12.12.22.13.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 22:13:39 -0800 (PST)
-From: Masaharu Noguchi <nogunix@gmail.com>
-Date: Sun, 13 Dec 2026 15:13:36 +0900
-Subject: [PATCH v3] mm/zswap: make zswap_pools xarray lock IRQ-safe
+	imf13.hostedemail.com;
+	dkim=pass header.d=alien8.de header.s=alien8 header.b="R/7oKF8c";
+	dmarc=pass (policy=none) header.from=alien8.de;
+	spf=pass (imf13.hostedemail.com: domain of bp@alien8.de designates 65.109.113.108 as permitted sender) smtp.mailfrom=bp@alien8.de
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 8801640E00DC;
+	Sun, 13 Dec 2026 06:41:48 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
+	with ESMTP id EXJFmNiEDy-u; Sun, 13 Dec 2026 06:41:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
+	t=1797144105; bh=wQe0p+ZZnbFstJcxRz+A45n6/J29+3Zj8tmhIlPY7js=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=R/7oKF8cS1RtfsSucgLu4JvzuxPEkP1OrVly/N+d0UteagGWsaoe8mW6zSLJFZO0F
+	 pIV6R152QxAoDod3Ao6Zf3knZJOZW2oeGRBjJ8KQP6u6gkTwWJk5risIM7OlgLaq+8
+	 nsla4Vi35aIRMgAMZYiquyvp3Z5N13qh6NR/QKtVw45tEgPBEqsPIA32NIKLOMSoc8
+	 92KIMX/IMszYOYD9nAyJcqZUDWSxn+Dxg+h0cHhquUmLO50Lq7gE3hEobOkxFFnJVV
+	 lDtagrV1OfHF9w6pz1VulJAdF43MFxc3b1nKqVokqdkIM/j4ZvQKdZczkxuwTAD1m0
+	 qqfENw+50dvZ/bPTR2nnqebnv5mWz5sN78kFx9eheVSGKx/I8KpvKxmwu0RGRa/qUC
+	 /bFeIaglP4n/RpB/ASV4am0SJo3rHEHQD8z1qI/MxBoDgEOKWhL06LKMTphXxXjX1h
+	 VXljA/uw3PZ44kF1AZBMmFZyqIfx9dMxeS5l1lciWtD4rFuxRJCMV8bFuvj30d4au2
+	 B1gXGQwoxR1CcqBRBwbsz03wsQFImLAVJKhajE6vNeXH73srYaZs74hlUI71iFcSc2
+	 OJzqmGvEGw6Dv5IcweQ7SFLHOLuqXHYJrx7Pqkl6lAlNjHNqqUCv3Aix5J6b+zLIDS
+	 abdQehNnL2VtfX8qrXXpjpIc=
+Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::1b])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 618AB40E00B8;
+	Sun, 13 Dec 2026 06:41:02 +0000 (UTC)
+Date: Sat, 12 Dec 2026 22:40:59 -0800
+From: Borislav Petkov <bp@alien8.de>
+To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: linux-coco@lists.linux.dev, Andrew Morton <akpm@linux-foundation.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Will Deacon <will@kernel.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
+	linux-mm@kvack.org, kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v11 07/23] x86/mm: Clear memory after successful
+ decryption transitions
+Message-ID: <20261213064059.GDax49-y9e7DeVAymZ@fat_crate.local>
+References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+ <20261202095446.2029567-8-aneesh.kumar@kernel.org>
+ <20261209064954.GHaxj6ErRX06c_GdtI@fat_crate.local>
+ <yq5a1p7qud3z.fsf@kernel.org>
+ <20261209160359.GAaxl774VMtTFOAMH-@fat_crate.local>
+ <yq5acxr5ra33.fsf@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261213-zswap-pools-xa-irq-v3-1-ae34b0074e4f@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/4XNTQ6CMBBA4as0s2aMLT+lrLyHcVHKCJOAxdYgS
- ri7gZUr3b7F9xaIFJgiVGKBQBNH9jeoRJoIcJ29tYTcQCVAHVUhlVT4jk874uh9H3G2yOGOpi5
- JZ87khjQkAsZAV5539HxJBHQcHz689sckt/qTmyRKTAtZ5yrTTarVqR0s9wfnB9i4Sf0nFEp0V
- NrMlLXRRn8T67p+ABnSrz/3AAAA
-X-Change-ID: 20261212-zswap-pools-xa-irq-9b8e74c959e7
-To: Johannes Weiner <hannes@cmpxchg.org>, Yosry Ahmed <yosry@kernel.org>, 
- Nhat Pham <nphamcs@gmail.com>, Chengming Zhou <chengming.zhou@linux.dev>, 
- Andrew Morton <akpm@linux-foundation.org>, 
- Jianyue Wu <wujianyue000@gmail.com>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
- syzbot+8c0d16449ca24f4c9d82@syzkaller.appspotmail.com, 
- Masaharu Noguchi <nogunix@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797142418; l=5176;
- i=nogunix@gmail.com; s=20261202; h=from:subject:message-id;
- bh=+PSxJFInkhpM1n9Jq28RQuptbfIdVaNdz1Bqm0MFEXk=;
- b=5vtA8waWVOr7Ue7g6KRqqinS2cD9nfKDrS8es/BLDWTCgDwQu2goTTvUVnd7TDN1wmYnBlmg4
- ALmToTQy1lLDHWjo5KWwrqFh6gLle8IFlAtrCuXRz9iH/zJ1PzSdRm+
-X-Developer-Key: i=nogunix@gmail.com; a=ed25519;
- pk=NgtNsZ+zeVmdqlocewi1nv2/pD3VYxk5S++pnPHKDf8=
-X-Rspamd-Server: rspam04
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <yq5acxr5ra33.fsf@kernel.org>
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Rspamd-Queue-Id: A0702160008
-X-Stat-Signature: xb8d8pkjouwtritf9r8zoema886pqpnq
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+X-Stat-Signature: 9876s18nfoiz9gp57rmb5dmfwegedecp
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797142421-63804
-X-HE-Meta: U2FsdGVkX1/kY+F1A+8W2dYqyv17zAVpZzs3G/yo+YEBV2KPFhXxZbWBWp4Rl6Gih3mVJBIHDJW5b2ziEIBc9nNpPkcHaSjg+Okys41Scky/8BzUF45m3Tdm8G626cEznTHbgcMllnWXaiTS/AZ3ybWEHviJaX5+fHfzxVpNvh95xgapgO+LLDDQGmQFJMFByRSbPbjMzPU2IOHVrXatcu1ZLXsxytCZwpzqRmCrQvhDyz0NYX7V8hpwzlhjAfJIwgdtz7eVW0gOdDzJ0NHYoPETjTs5/NdifSOZK6VXmThcUGYy19ZkzuYbWZrd/Bsn70cPWCS2loRY/tE3DD0JAE711UGf5KYpvuNjt5eEgi0vPgYrMFSkgOWf0e3W4CdQL/1qoHMNBaHecy9TrHI2WA+yW/OHhjgJE+yHZJS2P4dSx4JcuyLY0lYj0qTucEr/4F7uf0XwW2iwvYldMOdeDlG/pbWsizw6IT22vvul1NKJJE9LRMFI+gbXlU+wF5SUCCAMA/ntD8+UNZRWMCF1alfgd9G9vcPxccXmU/kG4Rk1hup1JZKOqu2haAvrAHL0L4KUXAMDPPHsrJWW0DDfnDbZ4ENoPmSsBSmLKpK4DNm+Stf+Xurk8GAr9Y6IHVNSU02JdHY9DcAPSW54kznnI8E7MeRjPYUBpIqk2MmHznuxqut9LQ6cfWGZntWNWdbnkPyMS7Law21fKM1CtINve1Lqytq/rjHweu5Nh2+lBPHb0RylX/BzF6iV+HMx8e6fHbqqQUtMPfOYdXXM1L3wrp62fkXPzXgMBVrRmAVmIJ9pZB6+WnLAS0+AF10/7TK9uXe2+8EYz1PJNa86m/FERM9Uj8FXJoclPm0PPC8PlWZtl0wrfO4VyWYU4HQ7dSMwmsMAmWO8q1bXahCaXKXCaAtGBnlwSPHyNbZhPhUBcWDbHu2ZjRherjqyoU/MrZx3qUjmSxrbwPoNoWrV6BF
- JEdKGu3O
- fLcNodyUF88wZJPPJMJTOhHjqOp6zidC0b59JXoICcX7xBHhLqe5Ilz42UM+R9ipHVQE//1Efe8vT0ngl25YPIZlAQY7079iOTujdWJLoAWfLoMH5vBwRPPaWpkBczC+MHkUB+eEvyAjARguPmkukElxZUzvVtdj8201OdWN0s3FNJLk4UPG9AU8bGHkvDor+Vb0afdL8AS8lH5vvp60/MXaatwTfALl6NctVoWLxPk0VWhJNZzv2/aXmdJL+x75j6B1E3I4xIarifgTTID0CjWR04wMImoEAzwaxN1GbUCtnIDwiniCO1aqBzb8VPCAr3d6mPJfS2ld8RCCwlPcJGd8CX34sQafJY5fi532z4RBkgROuXnAM6HhqbpjrRkePkWT09gpZb2Mpc+IL0cJYIuu01/MdVONVxzUTy3GlAKVvFTfFuchwCSCR5bIP0K1TLv9ciIxVifiWD1JOqFP2hrVaABn00mGAFXm2d8fQHUvTvwdjsAYqRGL8B/UjarXDcSt3hK9Te9nKeaTtvmx7M7XQP/HNu0SsCKuoZFPRz7fYYMCiPN+mEIb6XLO1pdu5niZeKzBmgVZkweIeoxBD9A41dRvJ5dOTQAgIaU03ME+MfqDTU2XgRWvmY+EmrlTbsuGQl8mP1aY7+PcIHELDNTINPGlOGnjuosQcvdcfoMuHWTv7xe5I/MeErbfu3ZAtDimpkFXbqdwRaGANip+25B25BN9G/ID+kGV5rRoijy5Ozz1OUE6A5jh+OyuBJV7TTJVLqom+ouDMhnfzoYu9SBh7cGpPHaXkKiTlQ508234OE919z/iBIOBz1JU7IF2Z2r2zm4hbp6V1UusHfKVOqDrbj3Wm0EUdOlPxsRnHYMOVwTGnNmNTqtK3/3rZWkbFF4B0C8fhrKkNy+qWFEw+H9S+8R0p+bSerM2/uAyiKqq413bVN+5c1b37mPZ+Ozha/R5xZG4KVEBqGoA8t0RWMnUbw0dU
- yZk077J8
- 3TC0XQz89pdOVUsZiURmq8OHZiKSOmvvHj741YSl3Ad84f+TVk7gwg==
+X-Rspamd-Queue-Id: 37BC420008
+X-HE-Tag: 1797144112-324586
+X-HE-Meta: U2FsdGVkX18kF5YGwL2inIJUVaareKFYQP+b7Id87HK/glQXA4uBxnbj70OWEIwEuZN2CikYMuDLDKUThKXoA1q8LmNT2A7hD6qcGaIFA2C+wAudBmoksWQYL9j5/+wrltcdQh7/aVUFHkQRJPyfci5U7zmPah0f3cIWFGkkTUR2k7xxe46GSe3XvD/8KXG7kirkPoyAPMVzY6NkSNJqwE6i9DJc6zi5JyfxK5T15cTO9ajzmeKfm+fHE8zsXzXMIY5nXJVGD1Y5Ef3iAfKoQiWuiCLbZBUTN0rsp6dHyER4uxWj2I5jAMqzYgSNSkEuh0dGEINqV9Sn1REpb8TIB56Zpts9RFc+wvpD5TX4pyyGro4wAM9Hmw7GRGKoQ75KV7DcykrQzXdDdetnlr+Ytrmk5d1aV5pbg9bvunaEZTHySU8/cw1NF5zTEZZTpTGFZLqXkm5Fa7AcQsXs6be6xtX7iA0gEyvYtYxdifKgMcRM9Of7f2mhpwFuDl3u0o2xDRpUf4QsYQbgBxK3kSL9Po5qQDxNIr+Vqz+N+L8+Rv1MQubXyAqQwPktiTZHRIiJKicOxu0Ot4skem9RKUclHbe2mjlq2e2QYM1uiUViB3Fxhi9+Uj7jLtWXO8xhNdE5SigisHLvZIZBRQCa/qKnuk9lbca7DV201X26EaX9IKpk6ontMc+gOvs0KqsxQTz/lUyXpFgXxidygUYyr4Nar9hLYVnPSuIK0Wcpxd0Wjm6z0/PfxBYIq1ltry9RLhCiHbh4LrBm9XA0bvGLvNbwas5IGCOMTQMbuzAohzeZU/hAVddEfl66Xm9NZdmTwUsYusg0qD/4Ip16h+7EtMlC2xIdcKtDkwqI1GkCNmb7dDc6WvI8JFQ1Qm6w6UqVdqJ6NAdU0FI6EfvhSfg8VtL/uFKPVHg/CV7ReIBcQZngWjywkxZ9Ue1KRd2EROLLTEe9N7E/lZcBLdnX4zKArsp
+ DdZQGXNM
+ GV1SmM6GE8h39hue7mxm/8WsRDmrR1wSymgYzTFdgDswtOTKUpbrFmcELoBvZ2iSd9KpVLTFvLt0jUo94tXAfmxUZd0CBYh3k/JBfo/qlKig5+HzAS7iF+pXxKE6kwbR6EirmbXOVu6yf9h9k9G0C455/ptCqG3ypMc8rMFCdfBI6/A/UDqITK97h+tEBflX+XYDPoG6PXX677FPZ1fstap7IPDj0LiWndMLCciRyu7AWIzheIX2wATAzxEQ2rL7cvMRZSFT9AfIPE3gYhFGws6WQNxiit8Cf+582fhWq5UC7Qrh3YHWtluKnyifP+ou4rTQh3C9YjeNVCzkfPGz3hvE3FvTqJUsGS+2epO/YLUB4WEPC0kERV+noQdXEKKJ+VZkJI0U52OTS9J4QbCH1brB0loj3Ik7TxyoD52DB9a+HnTlsqf7GAbHBYbvP8rIHZsCb062QaXz4YmqBXotNM38HEnjTuiWpq5gpXlOZ/BPANLNXaT0cVZuDsUMp0FQQC3kZvtGumB78k1A=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -139,121 +141,26 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-zswap_pools is currently initialized with XA_FLAGS_LOCK_BH and updated
-via xa_alloc_bh() and xa_erase_bh(), assuming __zswap_pool_empty() only
-runs in softirq or process context.
+On Sun, Dec 13, 2026 at 11:33:28AM +0530, Aneesh Kumar K.V wrote:
+> The followup discussion suggsted always zeroing in the backend as the
+> simpler approach, with a separate API for content-preserving sharing if
+> needed.
 
-However, when zswap_invalidate() is invoked from __remove_mapping() ->
-__swap_cache_do_del_folio() -> __swap_cluster_free_entries() ->
-swap_range_free(), the caller holds swap_cluster_info::lock via
-swap_cluster_get_and_lock_irq() with hardirqs disabled.  If
-zswap_entry_free() drops the last reference to a decommissioned pool in
-this path, percpu_ref_put() invokes __zswap_pool_empty() synchronously
-with hardirqs disabled.  Calling xa_erase_bh() then invokes
-spin_unlock_bh() -> __local_bh_enable_ip(), triggering
-lockdep_assert_irqs_enabled() in kernel/softirq.c.
+What about those who do not have to or do not need to or want to pay the perf
+cost of zeroing memory?
 
-Convert zswap_pools to XA_FLAGS_LOCK_IRQ, use xa_alloc_irq() in
-zswap_pool_create(), and use xa_lock_irqsave() / __xa_erase() /
-xa_unlock_irqrestore() in __zswap_pool_empty() so erasing preserves the
-caller's IRQ state.
+We don't shove mandatory and unnecessary perf overhead down the throat of
+callers no matter how much you talk procedurals here.
 
-Reported-by: syzbot+8c0d16449ca24f4c9d82@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=8c0d16449ca24f4c9d82
-Fixes: 2732acda82c9 ("mm, swap: use swap cache as the swap in synchronize layer")
-Signed-off-by: Masaharu Noguchi <nogunix@gmail.com>
----
-Note: An LLM (Gemini) was used to help analyze the report and draft the
-patch and commit message; all changes were reviewed, verified (W=1 build
-and ARCH=um lockdep test), and signed off by the submitter.
----
-Changes in v3:
-- Point Fixes: tag to 2732acda82c9 ("mm, swap: use swap cache as the swap
-  in synchronize layer"), since __zswap_pool_empty() already used
-  spin_lock_bh() before the xarray conversion (reported by Sashiko).
-- Link to v2: https://lore.kernel.org/r/20261212-zswap-pools-xa-irq-v2-1-ce8a498b9797@gmail.com
+Yes, it should be a very simple explanation why you absolutely must clear
+decrypted memory unconditionally. However, all I have received are some
+handwavy pointers to some threads...
 
-Changes in v2:
-- Fix typo in Closes: URL (appspotmail.com -> appspot.com).
-- Link to v1: https://lore.kernel.org/r/20261212-zswap-pools-xa-irq-v1-1-361b5247d372@gmail.com
----
- mm/zswap.c | 26 +++++++++++++++-----------
- 1 file changed, 15 insertions(+), 11 deletions(-)
+So NAK.
 
-diff --git a/mm/zswap.c b/mm/zswap.c
-index ae19e301fced..c36503ad8aa0 100644
---- a/mm/zswap.c
-+++ b/mm/zswap.c
-@@ -163,13 +163,14 @@ struct zswap_pool {
- 
- /*
-  * Live pools keyed by id (1..ZSWAP_MAX_POOL_ID).  XA_FLAGS_ALLOC1 keeps id 0
-- * reserved so it is never handed to a live pool.  XA_FLAGS_LOCK_BH makes the
-- * xa_lock softirq-safe: it is taken from __zswap_pool_empty(), which runs from
-- * a percpu_ref release callback in softirq context.
-+ * reserved so it is never handed to a live pool.  XA_FLAGS_LOCK_IRQ makes the
-+ * xa_lock IRQ-safe: it is taken from __zswap_pool_empty(), which can run from
-+ * percpu_ref_put() in hardirq-disabled context (e.g., zswap_invalidate() under
-+ * swap_cluster_info::lock) as well as softirq context.
-  */
- #define ZSWAP_FIRST_POOL_ID 1
- #define ZSWAP_MAX_POOL_ID U8_MAX
--static DEFINE_XARRAY_FLAGS(zswap_pools, XA_FLAGS_ALLOC1 | XA_FLAGS_LOCK_BH);
-+static DEFINE_XARRAY_FLAGS(zswap_pools, XA_FLAGS_ALLOC1 | XA_FLAGS_LOCK_IRQ);
- static struct zswap_pool __rcu *zswap_current_pool;
- 
- /* Global LRU lists shared by all zswap pools. */
-@@ -347,12 +348,12 @@ static struct zswap_pool *zswap_pool_create(char *compressor)
- 
- 	/*
- 	 * Publish only after the pool is fully built, so lockless walkers
--	 * never see a half-initialized pool.  The _bh variant pairs with the
--	 * softirq-context xa_lock taken in __zswap_pool_empty().
-+	 * never see a half-initialized pool.  The _irq variant pairs with the
-+	 * IRQ-safe xa_lock taken in __zswap_pool_empty().
- 	 */
--	ret = xa_alloc_bh(&zswap_pools, &id, pool,
--			  XA_LIMIT(ZSWAP_FIRST_POOL_ID, ZSWAP_MAX_POOL_ID),
--			  GFP_KERNEL);
-+	ret = xa_alloc_irq(&zswap_pools, &id, pool,
-+			   XA_LIMIT(ZSWAP_FIRST_POOL_ID, ZSWAP_MAX_POOL_ID),
-+			   GFP_KERNEL);
- 	if (ret) {
- 		if (ret == -EBUSY)
- 			pr_err("cannot allocate pool id (max %d live pools)\n",
-@@ -436,12 +437,15 @@ static void __zswap_pool_release(struct work_struct *work)
- static void __zswap_pool_empty(struct percpu_ref *ref)
- {
- 	struct zswap_pool *pool;
-+	unsigned long flags;
- 
- 	pool = container_of(ref, typeof(*pool), ref);
- 
- 	WARN_ON(pool == rcu_access_pointer(zswap_current_pool));
- 
--	xa_erase_bh(&zswap_pools, pool->idx);
-+	xa_lock_irqsave(&zswap_pools, flags);
-+	__xa_erase(&zswap_pools, pool->idx);
-+	xa_unlock_irqrestore(&zswap_pools, flags);
- 
- 	INIT_RCU_WORK(&pool->release_rwork, __zswap_pool_release);
- 	queue_rcu_work(system_percpu_wq, &pool->release_rwork);
-@@ -499,7 +503,7 @@ static struct zswap_pool *zswap_pool_find_get(char *compressor)
- 	unsigned long id;
- 
- 	/*
--	 * __zswap_pool_empty() can erase from zswap_pools in softirq while we
-+	 * __zswap_pool_empty() can erase from zswap_pools concurrently while we
- 	 * walk.  rcu_read_lock() keeps the walk consistent and each pool alive
- 	 * across tryget().  xa_for_each()'s own RCU does not span the loop body.
- 	 */
-
----
-base-commit: b83b037f934ea2bca81cc159e11e6814bb435ac7
-change-id: 20261212-zswap-pools-xa-irq-9b8e74c959e7
-
-Best regards,
 -- 
-Masaharu Noguchi <nogunix@gmail.com>
+Regards/Gruss,
+    Boris.
 
+https://people.kernel.org/tglx/notes-about-netiquette
 
