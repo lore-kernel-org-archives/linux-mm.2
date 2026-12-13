@@ -1,144 +1,98 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id AA1BA606A32D
-	for <linux-mm@archiver.kernel.org>; Sun, 13 Dec 2026 14:16:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 397DC606A31D
+	for <linux-mm@archiver.kernel.org>; Sun, 13 Dec 2026 14:28:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XDepllNz
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S8juADDs
 Received: by kanga.kvack.org (Postfix)
-	id A24A56B00EF; Sun, 13 Dec 2026 09:16:05 -0500 (EST)
+	id 44D4A6B05B1; Sun, 13 Dec 2026 09:28:43 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 9D5416B05B1; Sun, 13 Dec 2026 09:16:05 -0500 (EST)
+	id 424596B05B2; Sun, 13 Dec 2026 09:28:43 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 8C4046B05B2; Sun, 13 Dec 2026 09:16:05 -0500 (EST)
+	id 33B956B05B3; Sun, 13 Dec 2026 09:28:43 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 646096B00EF
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 09:16:05 -0500 (EST)
-Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id D96FD160844
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 14:16:04 +0000 (UTC)
-X-FDA: 85539159048.19.37CBB31
-Received: from mail-pg1-f179.google.com (mail-pg1-f179.google.com [209.85.215.179])
-	by imf23.hostedemail.com (Postfix) with ESMTP id 0FED9140009
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 14:16:02 +0000 (UTC)
-Authentication-Results: imf23.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=XDepllNz;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf23.hostedemail.com: domain of dingf3ng@gmail.com designates 209.85.215.179 as permitted sender) smtp.mailfrom=dingf3ng@gmail.com
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 0DE146B05B1
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 09:28:43 -0500 (EST)
+Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 998AB1A05DD
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 14:28:42 +0000 (UTC)
+X-FDA: 85539190884.23.6F699E3
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf22.hostedemail.com (Postfix) with ESMTP id F0EBDC000B
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 14:28:39 +0000 (UTC)
+Authentication-Results: imf22.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=S8juADDs;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf22.hostedemail.com: domain of rppt@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=rppt@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797171363;
-	b=Wc0v0ALQquYkeVO5Ds83oEJTDMoqnCjGpywX/8x064YrtmmvWt/5x/UUYXglaQSWUYVRsH
-	KPpilS+cJt+NUCH/7ou6gB7l5iU/tmxAMpB5Fs9y8cGeaaJwiUG+4W9DZe6nlW44XqQtsw
-	wr1uuF7s9TiEmKgdxUFHsGLdn926wLA=
+	t=1797172120;
+	b=wNTIOXffpf4GG0s6z24Cz9mQxti+XIARZBwNKLNGw1S13WQ9JW9HVN/33vSd4HGFZijUD4
+	SXykNzToInF1cbfg1WdKlsL+RgwDNG0o4qJf0Mqk9HY5915DTxow1RYPxlvkpHEkbCwL4P
+	OdL6xva5Hutut6PTgukGF02pVYIZHT4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797171363;
+	s=arc-20220608; t=1797172120;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=O3RjvmXfW2SQBCcuEqin80qDsLnrGbqzZ1R//pjmrRE=;
-	b=onUxgTt3wVXrIWQVHhtsOvXpJNnZWO0B9BKdb8DGQ9J2sFZRL4MA88BkUj/Kw+5nLmugob
-	wOoLBs8lhjQZlrKLXz+lEdcjxUr50ES+VegMsoW21kTuN9igIfxn/JEZwPU124jCVHQWK/
-	tCuzBPWyPLZ8+cLQX6TalUUBm9loC5I=
+	 references:dkim-signature; bh=3GPq8FMV8ujGMwbLcWJN0oNjAH7VDviHg+OzMwGM588=;
+	b=qvYmf3fI3ucswH0USW0Qrlh8DJtapFNN5QmAD9Sm0n6mTYn5UN71CEtz4rcrGNzUnsa5sq
+	vItExa3uu18X0y1Ut/qVreWWk43zA9Oi6LFgNZlrGteb5RfsBjFJdtA1L6psQxsusjK8YR
+	TF38lLwaUxKojFsZMo8nw3g/QbOd5Ms=
 ARC-Authentication-Results: i=1;
-	imf23.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=XDepllNz;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf23.hostedemail.com: domain of dingf3ng@gmail.com designates 209.85.215.179 as permitted sender) smtp.mailfrom=dingf3ng@gmail.com
-Received: by mail-pg1-f179.google.com with SMTP id 41be03b00d2f7-ce14e1622d4so1122587a12.1
-        for <linux-mm@kvack.org>; Sun, 13 Dec 2026 06:16:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797171362; x=1797776162; darn=kvack.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=O3RjvmXfW2SQBCcuEqin80qDsLnrGbqzZ1R//pjmrRE=;
-        b=XDepllNzoWJl7wxn/AGMPxBVlmeSjH51jkPKnZ5C7xD8k9IRHlquMZPy7ToXtC1OCJ
-         4TNc01UxEiBN8o9gKbExa2JpM3aqowcOdmjCQYePRE8l0qznRadiHwdwqh/7PfzZloas
-         0FSuc1oGfameMWOlbcJkppa8QNMLJVKs7qbg3irwpPXh4F+mGNaWEzR4HKwhE+DG4JXP
-         KmGczyYOGRCwc3tP71QPyqRTxgWW9p3MRg5y6xiwFix0JcR97O9aT6HyCMEXz3gnJWam
-         EChCVKqfFE5nf2tqG9TL2Km2K15mT8AY3nwBaOiTGgzLfUIE+09YNy6deCe+feZBE5X8
-         v/bg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797171362; x=1797776162;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=O3RjvmXfW2SQBCcuEqin80qDsLnrGbqzZ1R//pjmrRE=;
-        b=X/QSQNwsjvAoVj9uJixc0uyhwaIxhAszeBpvW+kb0nMpm+ZpnfIV4F5mvP3UimGVo6
-         ZemgXodCec5jARC1NkK4bmwPxe6ax08l7J/rBT5C/KKwIFWQP8cGWBsmXnozcjN4lN/4
-         KOu5i+VxPYUx0XfNMcMRPKP5iSpS0vedrToh3NPGdcQKBH6buH80wErHWgbHjQLbGa3N
-         0XqS8Zm8MHJeB+/8zMM6GGvfN18ktLARM31EqWEkyWuy7DtMb1ez/FOsuTEd5ZdoYsbS
-         s+gLJBOkrqeZeiNDZewHs9L64d8vXjG/B1QMRE3a0wNBkgZ56ueda8N0dSW9t7aJC8DW
-         Ja/A==
-X-Forwarded-Encrypted: i=1; AL+hErHb+yZwrKRQ5ADtZIHug6ebKax+7iDzlgWTT2JEvfXbajW0uGPvUEHda7ijzFcNqAXULZ7vlcTMWw==@kvack.org
-X-Gm-Message-State: APuU4Z/dcKhBgszbZ7JPu++qy1irZzSx8QEgexL7fx2wZQ8lwdy+YTD0
-	G6HcWGPejz1X2Xanj91hl03Rp3QVh6MhA/tGxonazC9tc+YZjFjBoY/S
-X-Gm-Gg: AZFdTZf64Lb9VzwI2rF9XZziUDlBHIw8EubZ/QPXYWHf8M+OqKNn1zSAaCJJ5cc7r7V
-	paY0u3Rq5QIyc4a2SjVs1zOw1NyRJLHGB2JtSDDHPSSGCY/grQhJqKqMoAdbpB2JvOau7xhZXVP
-	r569FmtyRyaRMAi+pMnpJB4LDnXpY13ah8hWrH7iGIMNx3oBpLQe5rQsAdXV8EivXn5JmA1caAW
-	eDn1AgMwXmwglbA8o/cLqwB6ydrDtXo7ImuZF17WePyt7uAWUeIRx6BjvzWGksJUz1ZxHo4H4T4
-	jPjL9Msrch5h1lAkS/75J1dBE9UiFuP4xC1VbDujDGCjKyWZcWWRkZFchP7/btAtu36duNKJDCp
-	fHTdxU6t8yZxYbKeH2Y3Npf+myfTOv08Y5xC2cWZxKoUt57uq/6cQOVRSGIjJog0HrtKwhSbAMG
-	dwJm8dnVGbWOEWgSWUHcG2SHbIIN/KNPMGq7RigmElWHzBevHQij/2+JaInDMkSC5XwZTdi9Kxz
-	aKsLeXGZUe8yWya5vvWK3WTtolbD02+K7VHnoXeoC3KZx/1UvXbCkxUfmuJgunY2Dovpq6ioTmf
-	V4JN/57iDTiJWugXrX8sRaTryGlNFfFNAVlOZocXC+zSB5WH
-X-Received: by 2002:a05:6a20:c894:b0:3eb:818f:619a with SMTP id adf61e73a8af0-42341610f84mr2729481637.33.1797171361608;
-        Sun, 13 Dec 2026 06:16:01 -0800 (PST)
-Received: from localhost.localdomain ([2a09:bac5:55f0:18be::277:27])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1bbc0064csm1064696a12.28.2026.12.13.06.15.49
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 13 Dec 2026 06:16:01 -0800 (PST)
-From: Ding Feng <dingf3ng@gmail.com>
-To: Christian Brauner <brauner@kernel.org>
-Cc: "Eric W . Biederman" <ebiederm@xmission.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Jan Kara <jack@suse.cz>,
-	Kees Cook <kees@kernel.org>,
-	Amir Goldstein <amir73il@gmail.com>,
-	Matt Bobrowski <matt@bobrowski.net>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Tejun Heo <tj@kernel.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Anna-Maria Behnsen <anna-maria@linutronix.de>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	linux-fsdevel@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	cgroups@vger.kernel.org,
-	netdev@vger.kernel.org
-Subject: [PATCH] ucount: tell a failed allocation from a reached limit
-Date: Sun, 13 Dec 2026 22:15:40 +0800
-Message-ID: <20261213141540.86693-1-dingf3ng@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	imf22.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=S8juADDs;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf22.hostedemail.com: domain of rppt@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=rppt@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 55B4860F3A;
+	Sun, 13 Dec 2026 14:28:39 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0BD61F01562;
+	Sun, 13 Dec 2026 14:28:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797172119;
+	bh=3GPq8FMV8ujGMwbLcWJN0oNjAH7VDviHg+OzMwGM588=;
+	h=From:Date:Subject:To:Cc;
+	b=S8juADDsZVPTbi0NHV17nvxz45TppDvsD60av8zAtjqdfsFTupbzQvp6tX5qCe1Ts
+	 3Dr1hvy/lVJ0RdkjAcE/2O9QMFhLgAWBYyE5CIV0gljo01dXY2BKPqMJmrwrHHk4d2
+	 2lMVwl+JHsesAmK1JUhEirR7mQHhe90/d9kTywl2VTmo4DTK4WiHqC/4nnGSI8w+Ei
+	 bc3uhGljzc2orw3ahHuaQn4zIgjBWaPbHB1YCLLbi/9hCkqrH/z76oZWw0scpxvoRp
+	 sxcXOl/0FraKaU6rMbvAHUsTTHLCYOjOPjjB1PL1KAb5835JcJVxDf+PI0GJXmqMSW
+	 R/K4QFBgBTN/w==
+From: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
+Date: Sun, 13 Dec 2026 16:28:34 +0200
+Subject: [PATCH RFC] userfaultfd: drop the temporary hugetlb folio from
+ UFFDIO_COPY
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam11
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261213-uffd-hugetlb-fault-in-v1-1-11c2f8393dff@kernel.org>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMywrCMBBFf6XM2kGTQLBuBT/ArbhI0kkTaVLJQ
+ 4XSfzfV5TncexbIlDxlOHULJHr57OfYgO06ME7FkdAPjYEfuGSccazWDujqSGXSaFWdCvqIkgs
+ hj5b1otfQvs9E1n9+3RtcL2e4/2Wu+kGmbMVtplUm1ElF4zYVwlzCPgSM9IZ1/QLPXUBCnQAAA
+ A==
+X-Change-ID: 20261212-uffd-hugetlb-fault-in-623368f1939b
+To: Andrew Morton <akpm@linux-foundation.org>, 
+ David Hildenbrand <david@kernel.org>
+Cc: Mike Rapoport <rppt@kernel.org>, Muchun Song <muchun.song@linux.dev>, 
+ Oscar Salvador <osalvador@suse.de>, Peter Xu <peterx@redhat.com>, 
+ linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+ Sashiko <sashiko-bot@kernel.org>
+X-Mailer: b4 0.16.1-dev
+X-Stat-Signature: hrbegacjmdkkui3wbjhjto9bhrmbp4zr
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Stat-Signature: rk4ssg1b5xmm4njaon7mch33h3wgkt1c
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 0FED9140009
-X-HE-Tag: 1797171362-2916
-X-HE-Meta: U2FsdGVkX18VgsPYAj2qrLAGIH/rxsviKURkst2sKGAHyVpLr1s5wWTqQ5qEibFk2SDdDnQEizbItFsugRr7b7ciFj+Xio7hsrisa0QGaS2kYB8eJI62QYV/vfbq8oWwgGvkkcT+VnSYktyNsHgr0BRDEizGGOeLA7XmH/qhH9wcAmva/DCcMxPXos0sYzVJxYwheorhUarkY4wMNKquEaYA05UE96z0bq82KnXScLEBhbjiHU7cGb+aS5QOtoiVzWTJnN2H37IzEKNdA9Mw82fy7CFXHgfBM8RCNZ0sErPr82JnbKpb+Skdmon27xhiDD3aUPvil2U1t3r2UwUZFxkBwlQWMB5CUf20Pd32HoW6rijB4MsFN8YMKWhNj8Gf2KNC98oNqHSfqMHG4IrFH3E2cMFlHsNi1Bu+/wUEBxJeb6bhdhuxkL80g/8js2X06bygEbC1YyamPiFfrxAzxxMHGiVk8qT+m/Gmifc4tI1/OyM9Q2FjcJgHBvlFbW8R6JQcESea7L1pMx6n6Smwn9XbAl2kUbwke1zGZVBfI7nfu/4Rh0CxY/UN11TQV49/1odlHfg+BpoadYizBSEIqLHJDsjmsMawjGgF/z39e1BZnH04LpBBjstDAFVX9CwjqX1luJ8/fiPbfrI3t1rIhKLxP3Dp+RImpEIkYngsH+H4Q5/1q7/070UbcoHPiCI2owFBQ5mtPVZQq+5k+jlkxs/LbI2oZAKzBxkY/1k6aKbKBtB/ex2CRYKMTQVBIAR9AY/XxrQzgZNDWZaR4HDRqOGBkNf5RP1sWKRZwxtVKT9L8kbWMn8OxqxDyIT/+0afD1Hb5bFMWfb5dqe/d8HmCAOyqIFUox7E1HVmSHU4ECwVnfVWC/tkkCzLf5XymQXuHJYaJXiOGIY7ZALCwcufaAYYQG5xNS04GYfGNnSivaln0UGpPIRZktaWaTaBzQM8vp64yBoMFkVbAZ9o700
- CPIp60U3
- iPKnPGzeVar9O2iQIiYQLA31PoX0jP35UQ2OjsZHu8NEgMc8D7hlEfv75llOn3dLONnVp/lX9iXR6Rl1xam0t1fcUVDtZ2dfO6Y1kPNz/M9gJjFzbxIHvdI4u/unHD5/thKOlVowjlB55K6QhYycjLIUBC8yLyiVbflaVFyhhfE00DNAVjsh/IjvqEFLCIKQ4nTUWb/kPnjRpTWn6mwe9RlqUCYJpwqNcqYQlKaHCxBAiAtCOEjKfVSEawqTkHeW8bBzt17Ha42N4m8LCILRl4lxRLXer8zY8ZfC0XyGzCmx6Lb7FdvGbd2ZlVBZoR3siHYNvN8vs9QwkiHuWW+IR8CHlQyRn7ljdbzW6LiIbuKxSzl5qzkgtlG8iz75ecew9XU9Z1Zc2wOFSIW+ZpugTl7WBczmEbEWFdWABQXjp3rDXft8CVVi9C2/2MgnWkcnpqBeQv1Se2OVknyDOme4x6mdwUgut8Sl8svconeUPROqcQPh0g4kTq8+GVpzl63yfqT1SuXojMExBTFhw6qhH07pvD51XPCMb6yDPQRK5KZ+r2uV5oqQGm5/7Zu9U09K6wuoBUE3R8Fe0ghDNT4Z8KM6iR0fRwYSzi09Uq/AW+TrHjICwMvwBwF8LlvZvgRqZthappWblhZ3Yq+OtyCN0a+X7fw==
+X-Rspamd-Queue-Id: F0EBDC000B
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1797172119-944564
+X-HE-Meta: U2FsdGVkX1/QAhOZjLYCIxf9w8IicPawmRfMW3kYep9PNqoYuDQWF7/rp6XRWFLmuIIilVApUef3/pX8F6ummIZ57n4zWsCpd8aNLSLQj4lfmxcLq2qF7R48F9YFaPsDSFktCQ3e7XkhXayLmbTO8F0Dd9CpMf4UNyWs5OH9Tzp5SSr1sAxunjGvOkhAhFOplRg2tI/sFlZX0PzC6d2nnDXQkKgbTql1mLkqYQmuZtmX7QZvLJiJH/t9abUX+3jcwfpWvoQRIrfqVO4Q9ifiB0ugZVPCCnPr5Y0PfzRL41v/uytO503AOe5IKoeHMKpYunGU+BckvkL/VIuhtwlHaIkXtaDl+afRT0UT6A1Oe2qIb30m5tNejzhNnznEdqP7aZOdtz9ln8npVxXMFEiqpbo+owlOfdVCLvyg2+oUmYYbm7PdQQiN4Bj6u1yrAqPkjZiTnbDE5nkDNU3NQJvtinp+qr8xH8m2v3ED2fl7UlpIrT+bx3WOMZuxP7O5DoqXP42WL1TRMmZH/0IX/b351cb89kUZviVXfwif1H/D4vU2zZi8x5HO2gnH6ltVx9fb/wQF84Rr7jgK0LLk1+Sb8FSIPkmucTTpszvEW4SyXdZ/3jSvmn5y3HLQIFkeFlV0GwnzbnolKEzE1W4Owl3NOv7OLdPW/aICUnf4W+KzNDwI15oCjWWNDLbZTmvJVJRgF4Xa1gX7Beq+8eU1PgXzAJDdFBU6lvBJVsqTn0u3I93of3mVbHqjgtQlvNmwm6GU9CiU2bRj8LViZAYEXUhSzHa0P0u4NJU1ZJ4SyDKzT3H2qkdqXHaORWUOxNfVUvCFcTQwA7QQWYY4UqhSE0JiXsf3NT8y1/5ldMDPNO4bu3bCeHfEMSkvDDImEj5JdncGYQnFU/V3oztFdA1E2aENSArk/nirGJRtt0+YkA/aa1Ds9N03/quuLkssg6dwpJqf8oOsZElfgX7GxzoRnVt
+ Z3jQuVU1
+ KomZq7dDNHBRJY2lSAynKMWAbzTDx4LSSgKHi5OFOjJZ4kiEUjccWjl5HS04V9U88vuQtPKrYgOx6rOVbdXL6b9TmjIpJ6isuQjYt9YQQVvclDKnf7ccMGAOCL/d6b4I9JXVdESVncX6aylxiBlRJrK3zn4pw62SoNQMlQt7xV8rtFVlMDz/4qU+oHYK2Cq4NJgyP5ch3qEriVnMxtc4ukCMDFe4kMnVu8rEU5LpCqTgXE1aPeZKd5HJslq12ZRoMrRRMBsD0JvQLOjtsB2n9Wv9xDCIbqugZ/zEYtHI6A3bq6aor+gUfbsdM8+y0vWPE5MSBTH4DMfJ/bka7cpb3vi/VcLWIjXc2Al+f2gicdZq7Tzk8x6PFX39DsYbTNFEewHO30twXgYuAp4D7uZKxYkEs+zHWclgQWzLsztIpElcZ7Ob3hKdThB9klI0i9eoZNNm8FQu7YAQaYy4fAgVv1RkY2tp1FC+S6jTIwQ4Qrw6PcNr3Q/6+PRpvVvJEufFg/8SHsnbjQrLHXzth7IXSGnI9XeQARDQ+ue0atauFYv2LBcBzIP02f7JjFsVGTd3q5Y2P
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -147,340 +101,309 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-inc_ucount() returns NULL both when the ucounts cannot be allocated and
-when a limit is reached. Its callers take NULL for the limit. So when
-memory is short, unshare(), clone() and open_tree(OPEN_TREE_CLONE) can
-fail with ENOSPC, and inotify_init() and fanotify_init() with EMFILE,
-although no limit is reached. The man pages give ENOMEM for a lack of
-memory.
+When UFFDIO_COPY into hugetlb can't copy the source with page faults
+disabled, hugetlb_mfill_atomic_pte() frees the destination folio and
+allocates a temporary one. mfill_atomic_hugetlb() then drops the locks and
+copies the source into the temporary folio with page faults enabled.
 
-Return ERR_PTR(-ENOMEM) or ERR_PTR(-ENOSPC) instead, and pass the error
-on. inotify_init() and fanotify_init() still turn a reached limit into
-EMFILE. They also store the ucounts in the group only once it is valid,
-because freeing the group drops whatever is stored there.
+The temporary folio is not accounted anywhere. It bypasses the subpool,
+hugetlb cgroup and memcg limits. When the pool has no unreserved pages, it
+comes from the buddy allocator and ignores nr_overcommit_hugepages. A
+thread holds it for as long as the fault on the source takes, and the
+source can be a FUSE file or a range registered with another userfaultfd.
 
-Found with the help of our verification tool and the AI coding assistant
-Claude. Claude was also used to write the patch, the tests and this text.
+For example, with nr_hugepages=1 and no overcommit, 16 threads that copy
+into the same huge page from a source with a blocked fault take 16 huge
+pages on top of the pool.
 
-Fixes: f6b2db1a3e8d ("userns: Make the count of user namespaces per user")
-Signed-off-by: Ding Feng <dingf3ng@gmail.com>
+Gigantic pages have the opposite problem. They can't come from the buddy
+allocator, so when all free pages are reserved the temporary folio can't be
+allocated and UFFDIO_COPY fails with -ENOMEM.
+
+The temporary folio was added because a folio that holds a reservation
+can't be kept while the locks are dropped.
+
+Instead of copying into a temporary folio, fault in the source with
+fault_in_readable() and retry the copy with page faults disabled.
+
+Unlike the copy into the temporary folio, which faults in the source a page
+at a time, the retry may never succeed: it needs the whole source of a huge
+page to be present at once, which is not possible, for example, for a 1G
+source in a memcg that can't hold all of it. Limit the number of retries
+and fail with -ENOMEM when they run out, like UFFDIO_COPY did for gigantic
+pages when it couldn't allocate the temporary folio.
+
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/bug/linux-0c323c88-9e95-4ab2-a993-4753fcce30a4
+Fixes: 8cc5fcbb5be8 ("mm, hugetlb: fix racy resv_huge_pages underflow on UFFDIO_COPY")
+Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 ---
-Tested on v7.4-rc6 in QEMU, by failing each allocation of a call in turn:
-open_tree(OPEN_TREE_CLONE), unshare() of the eight namespace types,
-inotify_init1() and fanotify_init(). For unshare(CLONE_NEWNET) these were
-the first 399 allocations. Without the patch, one allocation of every call
-gives ENOSPC, or EMFILE for inotify_init1(). With it, that allocation
-gives ENOMEM. A limit of 0 still gives ENOSPC or EMFILE.
+This is an RFC because it changes user-visible behaviour.
 
-fanotify_init() was tested for this only with the patch.
+Faulting in the source and retrying the copy works as long as the source
+of a huge page fits in memory. When it doesn't, e.g. for a 1G page with
+the source in a memcg that can't hold all of it, UFFDIO_COPY now fails
+with -ENOMEM after a few retries. Before, such a copy succeeded if the
+pool had a spare page to use as the temporary folio.
 
-With a limit of 1, inotify_init1(), fanotify_init(), inotify_add_watch(),
-fanotify_mark() and a binfmt_misc registration with the F flag behave the
-same with and without the patch: the first call passes, the second hits
-the limit, and once the first is undone the next one passes again.
+Pinning the source with GUP instead of faulting it in would avoid the
+retries, but it needs a separate copy from the pinned pages, and a source
+that doesn't fit can't be pinned either.
 
-The calls fail either way, only with a misleading error, so I did not add
-a stable tag. I can send the tests.
+Pinning also limits where the source pages can reside because GUP
+refuses VM_IO and VM_PFNMAP mappings.
 
- fs/binfmt_misc.c                   |  4 ++--
- fs/namespace.c                     |  4 ++--
- fs/notify/fanotify/fanotify_user.c | 18 +++++++++++-------
- fs/notify/inotify/inotify_user.c   | 19 +++++++++++--------
- ipc/namespace.c                    |  4 ++--
- kernel/cgroup/namespace.c          |  4 ++--
- kernel/pid_namespace.c             |  4 +++-
- kernel/time/namespace.c            |  5 +++--
- kernel/ucount.c                    | 10 +++++++++-
- kernel/user_namespace.c            |  4 +++-
- kernel/utsname.c                   |  5 +++--
- net/core/net_namespace.c           |  4 ++--
- 12 files changed, 53 insertions(+), 32 deletions(-)
+Generally, anon and shmem can also use fault_in_readable() instead of
+copying with the locks dropped. This would allow dropping
+mfill_retry_state and its checks at the expense of an extra page
+allocation.
+---
+ include/linux/hugetlb.h |  6 ++---
+ mm/hugetlb.c            | 72 +++----------------------------------------------
+ mm/userfaultfd.c        | 33 ++++++++++++++---------
+ 3 files changed, 25 insertions(+), 86 deletions(-)
 
-diff --git a/fs/binfmt_misc.c b/fs/binfmt_misc.c
-index d945b4f..aa8afd2 100644
---- a/fs/binfmt_misc.c
-+++ b/fs/binfmt_misc.c
-@@ -334,8 +334,8 @@ static int entry_attach_interpreter(struct binfmt_misc_entry *e,
- 	/* The binding keeps a file open, so charge it to whoever binds it. */
- 	ucounts = inc_ucount(current_user_ns(), current_euid(),
- 			     UCOUNT_BINFMT_MISC_INTERPRETERS);
--	if (!ucounts)
--		return -ENOSPC;
-+	if (IS_ERR(ucounts))
-+		return PTR_ERR(ucounts);
- 
- 	/* One allocation, both strings in it, like the entry's own buffer. */
- 	interp = kmalloc_flex(*interp, name, nlen + plen + 2,
-diff --git a/fs/namespace.c b/fs/namespace.c
-index 229b9be..6c99ec0 100644
---- a/fs/namespace.c
-+++ b/fs/namespace.c
-@@ -4412,8 +4412,8 @@ static struct mnt_namespace *alloc_mnt_ns(struct user_namespace *user_ns,
- 		ns_flags |= NS_COMMON_KERNEL;
- 
- 	ucounts = inc_mnt_namespaces(user_ns);
--	if (!ucounts)
--		return ERR_PTR(-ENOSPC);
-+	if (IS_ERR(ucounts))
-+		return ERR_CAST(ucounts);
- 
- 	new_ns = kzalloc_obj(struct mnt_namespace, GFP_KERNEL_ACCOUNT);
- 	if (!new_ns) {
-diff --git a/fs/notify/fanotify/fanotify_user.c b/fs/notify/fanotify/fanotify_user.c
-index 63c9759..5a1a870 100644
---- a/fs/notify/fanotify/fanotify_user.c
-+++ b/fs/notify/fanotify/fanotify_user.c
-@@ -1414,9 +1414,12 @@ static struct fsnotify_mark *fanotify_add_new_mark(struct fsnotify_group *group,
- 	 * in the limited groups account.
- 	 */
- 	BUILD_BUG_ON(!(FANOTIFY_ADMIN_INIT_FLAGS & FAN_UNLIMITED_MARKS));
--	if (!FAN_GROUP_FLAG(group, FAN_UNLIMITED_MARKS) &&
--	    !inc_ucount(ucounts->ns, ucounts->uid, UCOUNT_FANOTIFY_MARKS))
--		return ERR_PTR(-ENOSPC);
-+	if (!FAN_GROUP_FLAG(group, FAN_UNLIMITED_MARKS)) {
-+		ucounts = inc_ucount(ucounts->ns, ucounts->uid,
-+				     UCOUNT_FANOTIFY_MARKS);
-+		if (IS_ERR(ucounts))
-+			return ERR_CAST(ucounts);
-+	}
- 
- 	fan_mark = kmem_cache_alloc(fanotify_mark_cache, GFP_KERNEL);
- 	if (!fan_mark) {
-@@ -1589,6 +1592,7 @@ DEFINE_CLASS(fsnotify_group,
- SYSCALL_DEFINE2(fanotify_init, unsigned int, flags, unsigned int, event_f_flags)
+diff --git a/include/linux/hugetlb.h b/include/linux/hugetlb.h
+index 2d06d648b2f66..7e1f7e1afae52 100644
+--- a/include/linux/hugetlb.h
++++ b/include/linux/hugetlb.h
+@@ -144,8 +144,7 @@ int hugetlb_mfill_atomic_pte(pte_t *dst_pte,
+ 			     struct vm_area_struct *dst_vma,
+ 			     unsigned long dst_addr,
+ 			     unsigned long src_addr,
+-			     uffd_flags_t flags,
+-			     struct folio **foliop);
++			     uffd_flags_t flags);
+ #endif /* CONFIG_USERFAULTFD */
+ long hugetlb_reserve_pages(struct inode *inode, long from, long to,
+ 			   struct vm_area_struct *vma, vma_flags_t vma_flags);
+@@ -395,8 +394,7 @@ static inline int hugetlb_mfill_atomic_pte(pte_t *dst_pte,
+ 					   struct vm_area_struct *dst_vma,
+ 					   unsigned long dst_addr,
+ 					   unsigned long src_addr,
+-					   uffd_flags_t flags,
+-					   struct folio **foliop)
++					   uffd_flags_t flags)
  {
- 	struct user_namespace *user_ns = current_user_ns();
-+	struct ucounts *ucounts;
- 	int f_flags, fd;
- 	unsigned int fid_mode = flags & FANOTIFY_FID_BITS;
- 	unsigned int class = flags & FANOTIFY_CLASS_BITS;
-@@ -1676,11 +1680,11 @@ SYSCALL_DEFINE2(fanotify_init, unsigned int, flags, unsigned int, event_f_flags)
- 		return PTR_ERR(group);
- 
- 	/* Enforce groups limits per user in all containing user ns */
--	group->fanotify_data.ucounts = inc_ucount(user_ns, current_euid(),
--						  UCOUNT_FANOTIFY_GROUPS);
--	if (!group->fanotify_data.ucounts)
--		return -EMFILE;
-+	ucounts = inc_ucount(user_ns, current_euid(), UCOUNT_FANOTIFY_GROUPS);
-+	if (IS_ERR(ucounts))
-+		return PTR_ERR(ucounts) == -ENOSPC ? -EMFILE : PTR_ERR(ucounts);
- 
-+	group->fanotify_data.ucounts = ucounts;
- 	group->fanotify_data.flags = flags | internal_flags;
- 	group->memcg = get_mem_cgroup_from_mm(current->mm);
- 	group->user_ns = get_user_ns(user_ns);
-diff --git a/fs/notify/inotify/inotify_user.c b/fs/notify/inotify/inotify_user.c
-index 5f19c24..3fed786 100644
---- a/fs/notify/inotify/inotify_user.c
-+++ b/fs/notify/inotify/inotify_user.c
-@@ -579,6 +579,7 @@ static int inotify_new_watch(struct fsnotify_group *group,
- 			     u32 arg)
- {
- 	struct inotify_inode_mark *tmp_i_mark;
-+	struct ucounts *ucounts;
- 	int ret;
- 	struct idr *idr = &group->inotify_data.idr;
- 	spinlock_t *idr_lock = &group->inotify_data.idr_lock;
-@@ -597,9 +598,10 @@ static int inotify_new_watch(struct fsnotify_group *group,
- 		goto out_err;
- 
- 	/* increment the number of watches the user has */
--	if (!inc_inotify_watches(group->inotify_data.ucounts)) {
-+	ucounts = inc_inotify_watches(group->inotify_data.ucounts);
-+	if (IS_ERR(ucounts)) {
- 		inotify_remove_from_idr(group, tmp_i_mark);
--		ret = -ENOSPC;
-+		ret = PTR_ERR(ucounts);
- 		goto out_err;
- 	}
- 
-@@ -642,6 +644,7 @@ static struct fsnotify_group *inotify_new_group(unsigned int max_events)
- {
- 	struct fsnotify_group *group;
- 	struct inotify_event_info *oevent;
-+	struct ucounts *ucounts;
- 
- 	group = fsnotify_alloc_group(&inotify_fsnotify_ops,
- 				     FSNOTIFY_GROUP_USER);
-@@ -665,14 +668,14 @@ static struct fsnotify_group *inotify_new_group(unsigned int max_events)
- 
- 	spin_lock_init(&group->inotify_data.idr_lock);
- 	idr_init(&group->inotify_data.idr);
--	group->inotify_data.ucounts = inc_ucount(current_user_ns(),
--						 current_euid(),
--						 UCOUNT_INOTIFY_INSTANCES);
+ 	BUG();
+ 	return 0;
+diff --git a/mm/hugetlb.c b/mm/hugetlb.c
+index 1247da08a90fb..b0c81b6ba275c 100644
+--- a/mm/hugetlb.c
++++ b/mm/hugetlb.c
+@@ -6559,29 +6559,6 @@ vm_fault_t hugetlb_fault(struct mm_struct *mm, struct vm_area_struct *vma,
+ /*
+  * Can probably be eliminated, but still used by hugetlb_mfill_atomic_pte().
+  */
+-static struct folio *alloc_hugetlb_folio_vma(struct hstate *h,
+-		struct vm_area_struct *vma, unsigned long address)
+-{
+-	struct mempolicy *mpol;
+-	nodemask_t *nodemask;
+-	struct folio *folio;
+-	gfp_t gfp_mask;
+-	int node;
 -
--	if (!group->inotify_data.ucounts) {
-+	ucounts = inc_ucount(current_user_ns(), current_euid(),
-+			     UCOUNT_INOTIFY_INSTANCES);
-+	if (IS_ERR(ucounts)) {
- 		fsnotify_destroy_group(group);
--		return ERR_PTR(-EMFILE);
-+		return PTR_ERR(ucounts) == -ENOSPC ? ERR_PTR(-EMFILE) :
-+						     ERR_CAST(ucounts);
- 	}
-+	group->inotify_data.ucounts = ucounts;
- 
- 	return group;
- }
-diff --git a/ipc/namespace.c b/ipc/namespace.c
-index 69a7c94..90b8576 100644
---- a/ipc/namespace.c
-+++ b/ipc/namespace.c
-@@ -43,10 +43,9 @@ static struct ipc_namespace *create_ipc_ns(struct user_namespace *user_ns,
- 	struct ucounts *ucounts;
- 	int err;
- 
--	err = -ENOSPC;
-  again:
- 	ucounts = inc_ipc_namespaces(user_ns);
--	if (!ucounts) {
-+	if (IS_ERR(ucounts)) {
- 		/*
- 		 * IPC namespaces are freed asynchronously, by free_ipc_work.
- 		 * If frees were pending, flush_work will wait, and
-@@ -54,6 +53,7 @@ static struct ipc_namespace *create_ipc_ns(struct user_namespace *user_ns,
- 		 */
- 		if (flush_work(&free_ipc_work))
- 			goto again;
-+		err = PTR_ERR(ucounts);
- 		goto fail;
- 	}
- 
-diff --git a/kernel/cgroup/namespace.c b/kernel/cgroup/namespace.c
-index 7666033..b78bf7b 100644
---- a/kernel/cgroup/namespace.c
-+++ b/kernel/cgroup/namespace.c
-@@ -63,8 +63,8 @@ struct cgroup_namespace *copy_cgroup_ns(u64 flags,
- 		return ERR_PTR(-EPERM);
- 
- 	ucounts = inc_cgroup_namespaces(user_ns);
--	if (!ucounts)
--		return ERR_PTR(-ENOSPC);
-+	if (IS_ERR(ucounts))
-+		return ERR_CAST(ucounts);
- 
- 	/* It is not safe to take cgroup_mutex here */
- 	spin_lock_irq(&css_set_lock);
-diff --git a/kernel/pid_namespace.c b/kernel/pid_namespace.c
-index 127a5fd..f2f16ab 100644
---- a/kernel/pid_namespace.c
-+++ b/kernel/pid_namespace.c
-@@ -89,8 +89,10 @@ static struct pid_namespace *create_pid_namespace(struct user_namespace *user_ns
- 	if (level > MAX_PID_NS_LEVEL)
- 		goto out;
- 	ucounts = inc_pid_namespaces(user_ns);
--	if (!ucounts)
-+	if (IS_ERR(ucounts)) {
-+		err = PTR_ERR(ucounts);
- 		goto out;
-+	}
- 
- 	err = -ENOMEM;
- 	ns = kmem_cache_zalloc(pid_ns_cachep, GFP_KERNEL);
-diff --git a/kernel/time/namespace.c b/kernel/time/namespace.c
-index 635f7e5..f452cc4 100644
---- a/kernel/time/namespace.c
-+++ b/kernel/time/namespace.c
-@@ -85,10 +85,11 @@ static struct time_namespace *clone_time_ns(struct user_namespace *user_ns,
- 	struct ucounts *ucounts;
- 	int err;
- 
--	err = -ENOSPC;
- 	ucounts = inc_time_namespaces(user_ns);
--	if (!ucounts)
-+	if (IS_ERR(ucounts)) {
-+		err = PTR_ERR(ucounts);
- 		goto fail;
-+	}
- 
- 	err = -ENOMEM;
- 	ns = kzalloc_obj(*ns, GFP_KERNEL_ACCOUNT);
-diff --git a/kernel/ucount.c b/kernel/ucount.c
-index 94b7050..52e8fb4 100644
---- a/kernel/ucount.c
-+++ b/kernel/ucount.c
-@@ -215,12 +215,20 @@ static inline bool atomic_long_inc_below(atomic_long_t *v, long u)
- 	return true;
- }
- 
-+/*
-+ * Return: the charged ucounts, ERR_PTR(-ENOMEM) if it cannot be allocated, or
-+ * ERR_PTR(-ENOSPC) if a limit of @ns or of one of its ancestors is reached.
-+ */
- struct ucounts *inc_ucount(struct user_namespace *ns, kuid_t uid,
- 			   enum ucount_type type)
+-	gfp_mask = htlb_alloc_mask(h);
+-	node = huge_node(vma, address, gfp_mask, &mpol, &nodemask);
+-	/*
+-	 * This is used to allocate a temporary hugetlb to hold the copied
+-	 * content, which will then be copied again to the final hugetlb
+-	 * consuming a reservation. Set the alloc_fallback to false to indicate
+-	 * that breaking the per-node hugetlb pool is not allowed in this case.
+-	 */
+-	folio = alloc_hugetlb_folio_nodemask(h, node, nodemask, gfp_mask, false);
+-	mpol_cond_put(mpol);
+-
+-	return folio;
+-}
+-
+ /*
+  * Used by userfaultfd UFFDIO_* ioctls. Based on userfaultfd's mfill_atomic_pte
+  * with modifications for hugetlb pages.
+@@ -6590,8 +6567,7 @@ int hugetlb_mfill_atomic_pte(pte_t *dst_pte,
+ 			     struct vm_area_struct *dst_vma,
+ 			     unsigned long dst_addr,
+ 			     unsigned long src_addr,
+-			     uffd_flags_t flags,
+-			     struct folio **foliop)
++			     uffd_flags_t flags)
  {
- 	struct ucounts *ucounts, *iter, *bad;
- 	struct user_namespace *tns;
-+
- 	ucounts = alloc_ucounts(ns, uid);
-+	if (!ucounts)
-+		return ERR_PTR(-ENOMEM);
-+
- 	for (iter = ucounts; iter; iter = tns->ucounts) {
- 		long max;
- 		tns = iter->ns;
-@@ -235,7 +243,7 @@ fail:
- 		atomic_long_dec(&iter->ucount[type]);
+ 	const int vm_shared = dst_vma->vm_flags & VM_SHARED;
+ 	const bool is_continue = uffd_flags_mode_is(flags, MFILL_ATOMIC_CONTINUE);
+@@ -6617,10 +6593,6 @@ int hugetlb_mfill_atomic_pte(pte_t *dst_pte,
+ 	if (!is_continue) {
+ 		filemap_invalidate_lock_shared(mapping);
+ 		if (!hugetlb_pgoff_valid(mapping, idx, /* partial= */ false)) {
+-			if (*foliop) {
+-				folio_put(*foliop);
+-				*foliop = NULL;
+-			}
+ 			ret = -EFAULT;
+ 			goto out;
+ 		}
+@@ -6654,7 +6626,7 @@ int hugetlb_mfill_atomic_pte(pte_t *dst_pte,
+ 		if (IS_ERR(folio))
+ 			goto out;
+ 		folio_in_pagecache = true;
+-	} else if (!*foliop) {
++	} else {
+ 		/* If a folio already exists, then it's UFFDIO_COPY for
+ 		 * a non-missing case. Return -EEXIST.
+ 		 */
+@@ -6670,7 +6642,7 @@ int hugetlb_mfill_atomic_pte(pte_t *dst_pte,
+ 			goto out;
+ 		}
  
- 	put_ucounts(ucounts);
--	return NULL;
-+	return ERR_PTR(-ENOSPC);
+-		/* fallback to copy_from_user outside mmap_lock */
++		/* Let the caller fault in the source outside mmap_lock */
+ 		if (unlikely(copy_folio_from_user(folio, (const void __user *)src_addr, false))) {
+ 			ret = -ENOENT;
+ 			/* Free the allocated folio which may have
+@@ -6678,44 +6650,6 @@ int hugetlb_mfill_atomic_pte(pte_t *dst_pte,
+ 			 */
+ 			restore_reserve_on_error(h, dst_vma, dst_addr, folio);
+ 			folio_put(folio);
+-
+-			/* Allocate a temporary folio to hold the copied
+-			 * contents.
+-			 */
+-			folio = alloc_hugetlb_folio_vma(h, dst_vma, dst_addr);
+-			if (!folio) {
+-				ret = -ENOMEM;
+-				goto out;
+-			}
+-			*foliop = folio;
+-			/* Set the outparam foliop and return to the caller to
+-			 * copy the contents outside the lock. Don't free the
+-			 * folio.
+-			 */
+-			goto out;
+-		}
+-	} else {
+-		if (vm_shared &&
+-		    hugetlbfs_pagecache_present(h, dst_vma, dst_addr)) {
+-			folio_put(*foliop);
+-			ret = -EEXIST;
+-			*foliop = NULL;
+-			goto out;
+-		}
+-
+-		folio = alloc_hugetlb_folio(dst_vma, dst_addr, false);
+-		if (IS_ERR(folio)) {
+-			folio_put(*foliop);
+-			ret = -ENOMEM;
+-			*foliop = NULL;
+-			goto out;
+-		}
+-		ret = copy_user_large_folio(folio, *foliop, dst_addr, dst_vma);
+-		folio_put(*foliop);
+-		*foliop = NULL;
+-		if (ret) {
+-			restore_reserve_on_error(h, dst_vma, dst_addr, folio);
+-			folio_put(folio);
+ 			goto out;
+ 		}
+ 	}
+diff --git a/mm/userfaultfd.c b/mm/userfaultfd.c
+index d445749f97430..604ca09617aec 100644
+--- a/mm/userfaultfd.c
++++ b/mm/userfaultfd.c
+@@ -731,6 +731,12 @@ static int mfill_atomic_pte_poison(struct mfill_state *state)
  }
- EXPORT_SYMBOL_FOR_MODULES(inc_ucount, "binfmt_misc");
  
-diff --git a/kernel/user_namespace.c b/kernel/user_namespace.c
-index 5b04619..247e201 100644
---- a/kernel/user_namespace.c
-+++ b/kernel/user_namespace.c
-@@ -97,8 +97,10 @@ int create_user_ns(struct cred *new)
- 		goto fail;
- 
- 	ucounts = inc_user_namespaces(parent_ns, owner);
--	if (!ucounts)
-+	if (IS_ERR(ucounts)) {
-+		ret = PTR_ERR(ucounts);
- 		goto fail;
-+	}
+ #ifdef CONFIG_HUGETLB_PAGE
++/*
++ * A huge page is copied with page faults disabled, so its whole source must
++ * be present at once, and that may never happen.
++ */
++#define MFILL_HUGETLB_MAX_RETRIES	3
++
+ /*
+  * mfill_atomic processing for HUGETLB vmas.  Note that this routine is
+  * called with either vma-lock or mmap_lock held, it will release the lock
+@@ -745,11 +751,11 @@ static __always_inline ssize_t mfill_atomic_hugetlb(
+ 					      uffd_flags_t flags)
+ {
+ 	struct mm_struct *dst_mm = dst_vma->vm_mm;
++	unsigned int retries = 0;
+ 	ssize_t err;
+ 	pte_t *dst_pte;
+ 	unsigned long src_addr, dst_addr;
+ 	long copied;
+-	struct folio *folio;
+ 	unsigned long vma_hpagesize;
+ 	pgoff_t idx;
+ 	u32 hash;
+@@ -770,7 +776,6 @@ static __always_inline ssize_t mfill_atomic_hugetlb(
+ 	src_addr = src_start;
+ 	dst_addr = dst_start;
+ 	copied = 0;
+-	folio = NULL;
+ 	vma_hpagesize = vma_kernel_pagesize(dst_vma);
  
  	/*
- 	 * Verify that we can not violate the policy of which files
-diff --git a/kernel/utsname.c b/kernel/utsname.c
-index 1ebf87e..486e124 100644
---- a/kernel/utsname.c
-+++ b/kernel/utsname.c
-@@ -40,10 +40,11 @@ static struct uts_namespace *clone_uts_ns(struct user_namespace *user_ns,
- 	struct ucounts *ucounts;
- 	int err;
+@@ -850,7 +855,7 @@ static __always_inline ssize_t mfill_atomic_hugetlb(
+ 		}
  
--	err = -ENOSPC;
- 	ucounts = inc_uts_namespaces(user_ns);
--	if (!ucounts)
-+	if (IS_ERR(ucounts)) {
-+		err = PTR_ERR(ucounts);
- 		goto fail;
-+	}
+ 		err = hugetlb_mfill_atomic_pte(dst_pte, dst_vma, dst_addr,
+-					       src_addr, flags, &folio);
++					       src_addr, flags);
  
- 	err = -ENOMEM;
- 	ns = kmem_cache_zalloc(uts_ns_cache, GFP_KERNEL);
-diff --git a/net/core/net_namespace.c b/net/core/net_namespace.c
-index 217021e..1fe3980 100644
---- a/net/core/net_namespace.c
-+++ b/net/core/net_namespace.c
-@@ -565,8 +565,8 @@ struct net *copy_net_ns(u64 flags,
- 		return get_net(old_net);
+ 		hugetlb_vma_unlock_read(dst_vma);
+ 		mutex_unlock(&hugetlb_fault_mutex_table[hash]);
+@@ -858,23 +863,27 @@ static __always_inline ssize_t mfill_atomic_hugetlb(
+ 		cond_resched();
  
- 	ucounts = inc_net_namespaces(user_ns);
--	if (!ucounts)
--		return ERR_PTR(-ENOSPC);
-+	if (IS_ERR(ucounts))
-+		return ERR_CAST(ucounts);
+ 		if (unlikely(err == -ENOENT)) {
++			size_t left;
++
+ 			up_read(&ctx->map_changing_lock);
+ 			uffd_mfill_unlock(dst_vma);
+-			VM_WARN_ON_ONCE(!folio);
  
- 	net = net_alloc();
- 	if (!net) {
--- 
-2.56.1
+-			err = copy_folio_from_user(folio,
+-						   (const void __user *)src_addr, true);
+-			if (unlikely(err)) {
+-				err = -EFAULT;
++			err = -ENOMEM;
++			if (++retries > MFILL_HUGETLB_MAX_RETRIES)
++				goto out;
++
++			err = -EFAULT;
++			left = fault_in_readable((const char __user *)src_addr,
++						 vma_hpagesize);
++			if (left)
+ 				goto out;
+-			}
+ 
+ 			dst_vma = NULL;
+ 			goto retry;
+-		} else
+-			VM_WARN_ON_ONCE(folio);
++		}
+ 
+ 		if (!err) {
++			retries = 0;
+ 			dst_addr += vma_hpagesize;
+ 			src_addr += vma_hpagesize;
+ 			copied += vma_hpagesize;
+@@ -891,8 +900,6 @@ static __always_inline ssize_t mfill_atomic_hugetlb(
+ out_unlock_vma:
+ 	uffd_mfill_unlock(dst_vma);
+ out:
+-	if (folio)
+-		folio_put(folio);
+ 	VM_WARN_ON_ONCE(copied < 0);
+ 	VM_WARN_ON_ONCE(err > 0);
+ 	VM_WARN_ON_ONCE(!copied && !err);
+
+---
+base-commit: 1bfff9916632e78274678a161cd701e73af2957a
+change-id: 20261212-uffd-hugetlb-fault-in-623368f1939b
+
+--
+Sincerely yours,
+Mike.
 
 
