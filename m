@@ -1,69 +1,69 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 24EA7606A31D
-	for <linux-mm@archiver.kernel.org>; Sun, 13 Dec 2026 23:13:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E097C606A31D
+	for <linux-mm@archiver.kernel.org>; Sun, 13 Dec 2026 23:17:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FTbi/b48
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QhItJZzH
 Received: by kanga.kvack.org (Postfix)
-	id F2BA66B05BC; Sun, 13 Dec 2026 18:13:00 -0500 (EST)
+	id 01C0A6B05B8; Sun, 13 Dec 2026 18:17:03 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id F03FA6B05BD; Sun, 13 Dec 2026 18:13:00 -0500 (EST)
+	id F32126B05BE; Sun, 13 Dec 2026 18:17:02 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E47A06B05BE; Sun, 13 Dec 2026 18:13:00 -0500 (EST)
+	id E74166B05BF; Sun, 13 Dec 2026 18:17:02 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id C00346B05BC
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 18:13:00 -0500 (EST)
-Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 5A067A87FB
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 23:13:00 +0000 (UTC)
-X-FDA: 85540512120.15.E4745DB
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf11.hostedemail.com (Postfix) with ESMTP id A1F5B40010
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 23:12:58 +0000 (UTC)
-Authentication-Results: imf11.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="FTbi/b48";
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id C81706B05B8
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 18:17:02 -0500 (EST)
+Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 4F1351201D4
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 23:17:02 +0000 (UTC)
+X-FDA: 85540522284.26.C071E19
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf01.hostedemail.com (Postfix) with ESMTP id 998C240007
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 23:17:00 +0000 (UTC)
+Authentication-Results: imf01.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=QhItJZzH;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf11.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf01.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797203578;
-	b=rXzhsQm5faeFJULBNAn3Jdiu7raJj+u8MoN27emSCb8bJgNZdV/EZ45Vx8XL5fRfRJjbzy
-	jkkCfa7gLHFt3qiC84ba1+9X0iTFYC+GZeQTnqK7rawro6zKKyM62lTr8lrcSM6xPjLee+
-	9l2UIFoiijIFRJhi+dJiSEXzWQNNhqs=
+	t=1797203820;
+	b=C6T69k6HMVVmHzIwEXP14vgRoMZNDS/UyqeaFDaXjq84785K1Jb8KD0/k5mRLi6MsExXfL
+	28ZFRErKvbMwi/KOAxCrlRJCboEhimOrS6N7iavfqo3DH+76kYVX4VsYjWUYEJxr8T/Qfh
+	XKTHBseG0hLB/J3irOvTaQ8HtX9WDfg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797203578;
+	s=arc-20220608; t=1797203820;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=ZyMjvZHDzgurm+zpvHKfaUVWhghWRebEyRtF02oEYsw=;
-	b=o5jcKNKYx82Z/iIMHhmq5IxxnYo6xVO89UiZToyYChq6qpThxO1aF7W6nRSYSHxW9lmNbv
-	U4A3tctA6QzfaIlM+5uwxNUjz5E10qFy9tn9I+D+EKoJBt9d0A7Du2WHp7cbpHRzdaC++J
-	lmA8Y6YeIxmU0dJg8bQX/wXJoUCoh1w=
+	bh=6Veu4iMJciHRfMY7aU+cjvsi+68QBFCLbrMLAM2NlkQ=;
+	b=nkWXHJxI2zkStBQPXJ3veXPM7e5iy8FHCOT1xOPwj6lORp9fU7E10bATkLQP58GX35Y7+C
+	xggScscKau3cBaDiKvPU5wZaZCarL2mmafCDT+twPOsGNZR6DfJ9QUZj4FaJLJDaFor1bj
+	dhOCdR5BI/LiqGUx3WOcr8g4U6Z/+TY=
 ARC-Authentication-Results: i=1;
-	imf11.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="FTbi/b48";
+	imf01.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=QhItJZzH;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf11.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf01.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id D568160051;
-	Sun, 13 Dec 2026 23:12:57 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A14C1F00936;
-	Sun, 13 Dec 2026 23:12:56 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id CFE824057C;
+	Sun, 13 Dec 2026 23:16:59 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D79D1F00936;
+	Sun, 13 Dec 2026 23:16:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797203577;
-	bh=ZyMjvZHDzgurm+zpvHKfaUVWhghWRebEyRtF02oEYsw=;
+	s=k20260515; t=1797203819;
+	bh=6Veu4iMJciHRfMY7aU+cjvsi+68QBFCLbrMLAM2NlkQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=FTbi/b48PGE3IIV1Ooq8N7t/V/CNWXLuVXVjOHhk4kvTXj6dcI4YrMVVz28A7quln
-	 5xnmPQAWgk87OPua2XRDbaAG6N9YFc7fpsj4oj571Y2tA/qx0ojCsCNPLvcS/8LsVY
-	 EDH+VsAmu3Nb1c+5TCMosIDFP530wtADkHkXG6+LqwW2SKpcvlHsdDNSTDB/+zNv3e
-	 JZB4R1/DArRbe6eUMkZNlagF4jvs2W33LUOjyf5mbWTmyZ5gA+WHn9XSZcxJpo9yow
-	 qiSs17ykzW8pzDGaaEFeXFWZQpdUmeOUpMEJh0nsoapLztDNr6wmQVg/3hVU11f9ql
-	 Zgo4RCs3EXy7g==
-Message-ID: <sashiko-outbox-267416@kernel.org>
+	b=QhItJZzHqG8OIrDZIRfY1Vm6Simh2+w7Lz1ec0lLk3b2/vRHHEP/vdf7AQnEwBq25
+	 oO+NIUZYyZW4vSmFc2EVLa9q5ip4+/WZYjsi+uUKEuctF15vflIWl5J8TCNdBqS1rz
+	 DEQyLhEaVNEkipwDX8xNtopWd3DPzDpnCmfthtBtH5PJM0HiilooSxpu4rLm8gdPQQ
+	 TG73KW3jycAxk7rlDLIYsMnoYxHzEjxhQJpjl0nUhxKEeWo2XOQg75WhCFwdYuGeMG
+	 f/VnDzgyNQg9POFxzZNuhL2g3HVx94PXbyNzDuXN5EKULbHxDRrOjMgYvfCNkxb9Ms
+	 myHG61rdcZ2vw==
+Message-ID: <sashiko-outbox-267426@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/4] kasan: test shared vmalloc shadow
+Subject: Re: [PATCH 1/4] kasan: support shared vmalloc shadow pages
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Enzo Venturi" <rx@enzoventuri.com>, "Andrey Ryabinin" <ryabinin.a.a@gmail.com>, "Alexander
  Potapenko" <glider@google.com>, "Andrey Konovalov" <andreyknvl@gmail.com>, "Dmitry
@@ -77,26 +77,26 @@ To: "Enzo Venturi" <rx@enzoventuri.com>, "Andrey Ryabinin" <ryabinin.a.a@gmail.c
  Olsa" <jolsa@kernel.org>, "Emil Tsalapatis" <emil@etsalapatis.com>, "Ihor
  Solodrai" <ihor.solodrai@linux.dev>, "Shuah Khan" <shuah@kernel.org>
 Cc: kasan-dev@googlegroups.com, linux-mm@kvack.org, bpf@vger.kernel.org
-In-Reply-To: <20261213-kasan-sparse-shadow-v1-3-9d0de5194925@enzoventuri.com>
+In-Reply-To: <20261213-kasan-sparse-shadow-v1-1-9d0de5194925@enzoventuri.com>
 References: <20261213-kasan-sparse-shadow-v1-0-9d0de5194925@enzoventuri.com>
- <20261213-kasan-sparse-shadow-v1-3-9d0de5194925@enzoventuri.com>
+ <20261213-kasan-sparse-shadow-v1-1-9d0de5194925@enzoventuri.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 23:12:56 +0000
-X-Rspamd-Server: rspam04
+Date: Sun, 13 Dec 2026 23:16:57 +0000
+X-Rspamd-Queue-Id: 998C240007
+X-Stat-Signature: uq5cr66rxf8keubza6iykid46qee9cku
 X-Rspam-User:
-X-Rspamd-Queue-Id: A1F5B40010
-X-Stat-Signature: mo5i8wd7x494z97f4ymcqu5ruyg8niee
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797203578-887301
-X-HE-Meta: U2FsdGVkX1/RtYttLh1RWw9DimGAcHaOYG8qM2B6R9blctq0IMdw9G28RAParOKIiDNiPOJ8atu471AKtsXfjLOe0CQbqPTTyy5ahVMYNUblBbS0MJ09MNr0rryyqPHtUOPOOiWUhEIw+H5SX6k96SoV0QE+DVtgqIuSMim5JtO4V1768V64ESEcC3rtTaXKElYg+EFTNmKcwT/eO43SFbL0e4cpq0TEjW37e6+txUNkrPtSGtUArhhhVibE7YeCR5Ee4r3yzNfdNLZabBBCr9j70PVB6ajRuSLvE4HSk7HEm6JJ9er6luxcW8aS3FodIEUQSpPPxX2WC8laj6Zhrh/MIs9Slg4GpiFm2EK+36hbgZrkTNuLeXCghOeDZwGj0mDeeIjvZS2AGNm2kdp+p0cfNX+Ap6G55OY5G7SLjmUhwWp3LOQJ9atTpHETKYMYPvsoylki1Yqrm2QPLFF1mfHh9iQ8/k9YpXopK9zfEcR4fHQVNhtnF76RRC2V40vF3csuB4yXJdxqAPAR8k6xq0lOOqZRDxJvhKl0P3Yw64L0UST6w5HfRdPrYC6/2A5kuaptwLp7pgM0JeDJEeL8ZVISvmYSzVB0Y74dgVAmkEvKKgUEwdH1E+4e6jHi9oUaiQchomLV2kpnmC1SedNoQGEhABPdOeMdcIWrUr00UTw7lt0L/CLNAaPkm4SuUUsiVPAvxFJLkq9sQ1VTmdaWUGuwNwgaHOEKdf9iFMpGZGjcvCTHX9i+YEhusTXnQ4+AbS5+KHxyxhuhjfmfFSYg5b7MlFfqJyib6iBA+YIiv90AUOo2q0sjT6zda8x2LuJNWiLjFGOg1XHggjN3C0VfUKrg44zzePnBXZz8/15M7ZuduLnKOiODeKc1cUkcxflOwy45nFri/wwxuJmn3gc05Gf2niVoBRYQkxxep1izYAf3iv98agkwmG4Fh5d7KCpHa9CJmPvE7N2n/R6hbNO
- aUSwVNfD
- 8An6pm9wToX/NmLixGzxUj1Jp5Cv1hrTBd7gLO6RB0Y338aYIKaS80NocL6OnYDCVrfG2OW2kMDPJ7NHu3pC50lPKQOxdVHV49b+ttraT+j27ouEuz4CxWkEjRJStm//ZeSaZZhLLaJG+/zqXaa/Wwdx2iFZMy0CnyWbCZAGjWizcIEChY6PQv/POK53+HkprSCpcIO1IVXqAPPXCbyN9s8JFrLYcxOMpwCY7YJsui7/IMqO5wg37q2Yds2zIPV4L2tU3xVK46U35kwGhuQAq8l7SBfpAZRyCdOXRtq4jCX5Gch5+FQEXSqSrZLYpb7trh98z7gbBgz2RijHKB4ecFxsqT8vIm/k4yyWiDIZ/R3c0fIqxKLETxgP5NandKqMgsZgTX7vJtPBhm3sS3ilNyAVbRZim2DRIAkOBL3mNe2adsWu7s42rXcIhvv8DJpVOKbGxHTUnKxiy6oTV+/2Bv9Nbq+T7pJy6w5ZxaLH7yKHDl9ja0GhpjRrqwdBvASJMuPABBuIYQ1CdO4E/2GPguBrAwvLapa3tWsqUJxiuhw8MTZFbNh24L/Bn5jgNH0mGyPMDDlZzWcNegjIB56uUUIAmJM3rpdikpA1l7/8dopWz6cA7bRtMm4KRRXfI5a4JVujI867ffmNgoV0OsPFSACDEVwL84OU+IOMAAxnsutY4X4by+bWWN7mn9jGPZdYWGAdiWq+0eMQPCgqyMhkYmVu7xcLnltrbu0/i4xhIEgf6Vva80/O4Kva+Sa/aDyNi1rUGW4x7IMBwVfdB+OGxQ/nlLp19XM3Wav/DUJ/HUcpAhSFMURiWOU9div2QHWas+rkfkav8GrYuB8IjR44G7ksFSgpOD4UbAg9oYMIjoG/fCJb6TAcg8W4FzuHSujwZgOb9
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1797203820-600065
+X-HE-Meta: U2FsdGVkX1+TeUvBbzKJkVNVCQcufSWnERVpG+1QobimYpBVI55r65ng5A6CuS2w/2u5kkRlkqlrW0azsZCWtags6YvVuoch5dnQomrPV7hw2DvS6uSyq5FNoygfj3Tu9ZUa0ZxOfei+6NOAXHZN3l8pGt+7m84/kaUp4FI4GPrx1WxTA8hlSCdkHS5E2pF/1470V0anEGHv5y+d+Th2A+97gZeq3oJtHY8e38Myv8HTMe0pRGdTKix6B24zDz+Inbm4JRS0XBtLWjb10D3ab58T/UqBPZ+wHH6A87ycz13KwvmR/CvC5IUVKszCOyvdTTeGTOYSLKHY9uaDB0gqvmyu/xSZrMCubRZSb/fnhw+tCEHpmiHMJKx0NeTP7hjEy4qNTsahJyMpF/Jz8urDeAp2mIBxZ6sT0DBKNQslOmLHPbDiASpkH7EhfqD8jxNmsVKR2IawcnTNzCET3+PICGaC45VNGfiLp6xVQ9DyYc7urDSmEhHRW9nWocjVbhEdkwviQlrn6IpJ90JuxZ7hkruuV8cN8io2vI1XFUfc2oynwzxVcABBgBlefsEmQ00ZPzV3NvB2RQVujguXSTdwOvoydByZau8PEN5Mevl16PyznoJRbUBJ1SX9SuQ8rfZ59Glec3peQ0xg4CYG8IZZHZ9aSJP/9aMTlZj72S2Jy9vpJZr1LxLY3rIDe+U/4cUYKnUITdsS4B0uxHju9hM1QWh6gXaDoawWLqKqf/zJdbeciIzdWPdxhELvRH0aFBHt8UycdonH/Jxts4r48RzPyl0ktrfzMty3VWA/xSfEDAAyH4sJ+4KkSFp1cemM4scRadt1A/xyJGRFbC83Xqjc3wzIxModhgClKeiS5A+2KvchI0ttiNoCSgIYOiZ0XYvIEdgTdPe4uaRafxaZF59s2mOCqYUpiGU52SaxlMQy5gLfJd6Nqi55A1ISuV68dKso9TchpOTQGY1b4q/I/3F
+ MnLyNBCn
+ mXmF0N9HhKL8yppLkTGyCc8XOwJUuCiVbQK05EX5XNFpggnUhNyaFOBpWGKZCk8EUYWzYiXT/g+sAtJ4zRom9GD0PtiUxzaxuQ7zgfQJ1Vr7EOjc/fohiv3JwiJaOOTbLLwqTUEHJJ5eKfEyyH1znpVH5Ub1MKAJohWENn7JfQMLMcGM+dM0UvIOD2iXrh/6IOmsmu23MLeRipKx+p4WfTVi+DCMKmjGrN7ihLqCdZB/HDzK4H8HPhdmqT5PDsR15xbsqlFStgNsm4sQUQwZUyO2Gz4zwBe2oldcSy9YBFuZlRg9awe61Y30KKn54OT3VWeiHl3A5495jsS6dhuitz5IffkIVdRFPpqM7jsXdvYoYYs8O/N7WfI1Jwe8bViKdlJG4BtFD/FyWdIo3rI3oWAVGr+rfSXyHGYMsE+KhFrvG4/GLURk8a8lR0yRa2/eOvhThi419X9h3BmNPFT3cl+bIoYtdu/sUE2vWbBFBiLUZkEUPDbI7UEPfK3bIMmV6UiDlK594I0NFlaOTMae+KaeWUCv7A954kb/HL2KTGsr/RU7TM3/hcxIYzAc9d85PQHa+hNG5kTxTLjnQ5rwDHOCsUnahowiuz8XCELSsbb+/ZXwbJ+v+jPQrYTFj4l2VUAxNF7FFH0XeGxvmuhpk3RMv8us2cfWLehY8BIskna0gUstZR3XdKAgUgx49OSWCpJYaGGyN37fIplt3BTqvM2iut7ji7S36pOt52E2hESimuIgrHUp/DiEe4ts/IgH3dYJpQO5lF/elgdrJaeUHXHtiNuYZUlb6IR7UdXSlB65Wv4w/ARSBx3Juf2B2jKs8pGmeudYWb5/doTqfelrBxRfTNdPXOjdpDumbL9jyXpcLNxhMyUeAaeJwC3RGp9E5WgM8
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -105,121 +105,97 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] kasan: direct shadow reads in instrumented kasan_test_c.c
-- [Low] kasan: KUNIT_ASSERT exits leak resources in shared shadow tests
-- [Low] kasan: unsynchronized remote CPU work in shared shadow test
+- [Medium] kasan: over-broad TLB flush in
+  kasan_reap_stale_vmalloc_shadow()
+- [Medium] kasan: unchunked PTE walks without cond_resched() in shared
+  vmalloc shadow
 --
 
-commit ee11e95f5a9a067cc371f60ff06d9a71177dc552
+commit 808c276c4f565b54caa2c5bb6a212ae0aa3608ec
 Author: Enzo Venturi <rx@enzoventuri.com>
 
-kasan: test shared vmalloc shadow
+kasan: support shared vmalloc shadow pages
 
-This commit adds KUnit tests under Generic KASAN with CONFIG_KASAN_VMALLOC
-for shared shadow backing of eligible VM_SPARSE reservations, covering
-layout fallbacks, cross-reservation isolation and poisoning, neighbor
-survival, and reference release.
+This commit adds Generic KASAN helpers to back the shadow-page-aligned
+interior of a sparse vmalloc reservation with a single reference-counted
+shadow page mapped read-only across its interior shadow PTEs.
 
-> diff --git a/mm/kasan/kasan_test_c.c b/mm/kasan/kasan_test_c.c
-> index 3c9ffee8001b8..71cf59cb4192b 100644
-> --- a/mm/kasan/kasan_test_c.c
-> +++ b/mm/kasan/kasan_test_c.c
-
-[ ... ]
-
-> @@ -2054,6 +2058,419 @@ static void vmalloc_oob(struct kunit *test)
+> diff --git a/mm/kasan/shadow.c b/mm/kasan/shadow.c
+> index d286e0a045437..d2781e5405913 100644
+> --- a/mm/kasan/shadow.c
+> +++ b/mm/kasan/shadow.c
 
 [ ... ]
 
-> +static void expect_shadow_ro(struct kunit *test, unsigned long addr,
-> +			     bool expect_ro, unsigned long *pfn)
+> +static void kasan_reap_stale_vmalloc_shadow(unsigned long shadow_start,
+> +					    unsigned long shadow_end)
 > +{
-> +	bool is_ro =3D !expect_ro;
+> +	struct vmalloc_reap_data reap =3D {
+> +		.pages =3D LIST_HEAD_INIT(reap.pages),
+> +	};
+> +	struct page *page, *next;
 > +
-> +	KUNIT_ASSERT_TRUE(test, shadow_pte_info(addr, &is_ro, pfn));
-> +	KUNIT_ASSERT_EQ(test, is_ro, expect_ro);
-> +}
-
-[Severity: Low]
-Can an assertion failure here leak live test resources?
-
-KUNIT_ASSERT_TRUE() and KUNIT_ASSERT_EQ() abort the test immediately,
-skipping cleanup in the callers.  The same applies to the direct
-KUNIT_ASSERT_* calls in the four new tests: if one fails while holding
-vm_struct reservations, allocated pages, vmalloc buffers, or get_page()
-pins (such as page_a in vmalloc_kasan_shared_shadow_poisoning()), those
-resources remain leaked.
-
-Registering cleanup with kunit_add_action_or_reset() would avoid leaking
-them on failure.
-
-[ ... ]
-
-> +	KUNIT_EXPECT_GE(test, page_ref_count(pfn_to_page(pfn0)),
-> +			(int)(nr_interior + 1));
-> +	KUNIT_EXPECT_EQ(test, READ_ONCE(*(u8 *)kasan_mem_to_shadow((void *)u_st=
-art)), 0);
-> +	free_vm_area(area);
+> +	apply_to_existing_page_range(&init_mm, shadow_start,
+> +				     shadow_end - shadow_start,
+> +				     kasan_depopulate_vmalloc_pte, &reap);
+> +	if (!reap.cleared)
+> +		return;
+> +
+> +	flush_tlb_kernel_range(shadow_start, shadow_end);
 
 [Severity: Medium]
-Can this direct shadow read fault or trigger a spurious KASAN report?
+Should this flush only the reaped shadow PTEs rather than the entire
+[shadow_start, shadow_end) range?
 
-kasan_test_c.c is compiled with KASAN instrumentation and READ_ONCE()
-does not suppress it, so dereferencing kasan_mem_to_shadow() emits a
-shadow-of-shadow check.  The same direct reads appear in
-shared_remote_check_work() and vmalloc_kasan_shared_shadow_poisoning().
+When a large sparse reservation such as a 4 GiB BPF arena reuses vmalloc
+space from an unaligned allocation, kasan_release_vmalloc_node() leaves
+boundary shadow PTEs mapped.
 
-On architectures that do not map shadow for the shadow region itself
-(ARM32, RISC-V 64, and PowerPC Book3S 64), this causes an unhandled
-kernel page fault under inline KASAN or a spurious report under outline
-KASAN.
+Reaping even one stale PTE then passes the full interior to
+flush_tlb_kernel_range(), exceeding the single-page flush ceiling on x86
+(33 pages) and arm64 and escalating to a full-system TLB flush.
 
-Reading shadow bytes through a helper marked __no_sanitize_address would
-avoid instrumenting the shadow access.
+Tracking the cleared bounds, or flushing individual reaped pages when few
+PTEs are cleared, would avoid the shootdown.
 
 [ ... ]
 
-> +	/* Remote CPU must observe A poisoned and B live. */
-> +	cur_cpu =3D get_cpu();
-> +	remote_cpu =3D cpumask_any_but(cpu_online_mask, cur_cpu);
-> +	put_cpu();
-> +	if (remote_cpu < nr_cpu_ids) {
-> +		struct shared_remote_check rc =3D {
-> +			.poison_a1 =3D a_first,
-> +			.poison_a2 =3D a_last,
-> +			.live_b =3D b_first,
-> +		};
+> +	kasan_reap_stale_vmalloc_shadow(sh_shared_start, sh_shared_end);
 > +
-> +		INIT_WORK_ONSTACK(&rc.work, shared_remote_check_work);
-> +		KUNIT_EXPECT_KASAN_FAIL(test,
-> +					run_shared_remote_check(remote_cpu, &rc));
+> +	data.page =3D page;
+> +	data.pte =3D pte_wrprotect(pfn_pte(page_to_pfn(page), PAGE_KERNEL));
+> +	data.mapped_end =3D sh_shared_start;
+> +
+> +	flags =3D memalloc_apply_gfp_scope(gfp_mask);
+> +	ret =3D apply_to_page_range(&init_mm, sh_shared_start,
+> +				  sh_shared_end - sh_shared_start,
+> +				  kasan_populate_vmalloc_shared_pte, &data);
 
-[Severity: Low]
-Can the remote CPU check end up running on the poisoning CPU itself?
+[Severity: Medium]
+Can these unchunked walks over [sh_shared_start, sh_shared_end) cause
+scheduling latency spikes or softlockups under PREEMPT_NONE and
+PREEMPT_VOLUNTARY?
 
-get_cpu() and put_cpu() do not prevent CPU hotplug, and
-run_shared_remote_check() calls schedule_work_on() without
-cpus_read_lock():
+Unlike __kasan_populate_vmalloc_do(), which processes 512-page batches with
+might_alloc() between them, kasan_reap_stale_vmalloc_shadow(), this
+apply_to_page_range() call, and the error rollback walk the full interior
+without a cond_resched().
 
-CPU0 (test)                       CPU1 (hotplug)
-cur_cpu =3D get_cpu()
-remote_cpu =3D 1
-put_cpu()
-                                  cpu_down(1)
-schedule_work_on(1, &rc.work)     <-- CPU1 offline; runs on any CPU
+When PTE tables already exist in init_mm from earlier vmalloc ranges,
+pte_alloc_kernel_track() skips __pte_alloc_kernel(), removing even
+incidental might_alloc() preemption points.
 
-queue_work_on() requires the caller to keep the target CPU online, or
-the work executes on a randomly chosen CPU.  In addition, the test task
-can migrate between kasan_poison_vmalloc_shared() and get_cpu(), letting
-cpumask_any_but() pick the CPU that performed the poisoning.
+For a 4 GiB BPF arena in arena_map_alloc(), the CPU runs 131,072 PTE checks
+and then 131,072 try_get_page() and init_mm.page_table_lock acquisitions
+without yielding, risking RCU stalls or softlockups.
 
-Holding cpus_read_lock() across CPU selection, schedule_work_on(), and
-flush_work(), and recording the poisoning CPU when calling
-kasan_poison_vmalloc_shared() would prevent both races.
+Chunking these walks and calling cond_resched() between chunks when
+gfpflags_allow_blocking(gfp_mask) is true would bound the non-preemptible
+window.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-kasan-spar=
-se-shadow-v1-0-9d0de5194925@enzoventuri.com?part=3D3
+se-shadow-v1-0-9d0de5194925@enzoventuri.com?part=3D1
 
