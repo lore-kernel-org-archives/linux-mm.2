@@ -1,114 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 81AD7606A327
-	for <linux-mm@archiver.kernel.org>; Sun, 13 Dec 2026 02:28:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E1B16606A31D
+	for <linux-mm@archiver.kernel.org>; Sun, 13 Dec 2026 02:34:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hTOY5UCd
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IX8RRE1f
 Received: by kanga.kvack.org (Postfix)
-	id 82F6C6B05BB; Sat, 12 Dec 2026 21:28:24 -0500 (EST)
+	id CCFDB6B00EF; Sat, 12 Dec 2026 21:34:09 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 8073A6B05BC; Sat, 12 Dec 2026 21:28:24 -0500 (EST)
+	id C80AE6B05B1; Sat, 12 Dec 2026 21:34:09 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 744576B05BD; Sat, 12 Dec 2026 21:28:24 -0500 (EST)
+	id B96D26B05B3; Sat, 12 Dec 2026 21:34:09 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 468FF6B05BB
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 21:28:24 -0500 (EST)
-Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id B7E951204A0
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 02:28:23 +0000 (UTC)
-X-FDA: 85537375686.28.DC10B2C
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
-	by imf08.hostedemail.com (Postfix) with ESMTP id 077FF160008
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 02:28:21 +0000 (UTC)
-Authentication-Results: imf08.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=hTOY5UCd;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf08.hostedemail.com: domain of ritesh.list@gmail.com designates 74.125.82.173 as permitted sender) smtp.mailfrom=ritesh.list@gmail.com
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 283796B00EF
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 21:34:09 -0500 (EST)
+Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id AAA64804EE
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 02:34:07 +0000 (UTC)
+X-FDA: 85537390134.18.7DA8FB0
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf02.hostedemail.com (Postfix) with ESMTP id 03CA280011
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 02:34:05 +0000 (UTC)
+Authentication-Results: imf02.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=IX8RRE1f;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf02.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797128902;
-	b=RUv2DG4/k0wUCLV6+ZEwO/QB8JM2TeBcj+7BzEeI23Hud8hxY7ZrNW6GLw13KKCb++LXe1
-	AWaHhWzQ8y4ZxoeeAc6WVgttKHa7F90rVaWhWEfMIw8JF5Q5lB4DGFusMCV3NWakxIAWen
-	t4jaeZ6A0JwcXUFwM0Y5rtxmRMwH1tA=
+	t=1797129246;
+	b=Zbx0jqQRnkJI7s1DBPC88WgNZHvN0Nobm/K89n/q8rlKJPxol5Ekl+jY1yWVLkd8G1JIrO
+	CuVs5EQ5jUu/fe5w7lAnGqVjk6b+01r0q4hHxqDwjAC4ofQ0G1l29VAfn7XuCc6XBarDsg
+	ke98sLdpf7kNjIhzzOm3w/P20b+hp5M=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797128902;
-	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:in-reply-to:
-	 references:references:dkim-signature;
-	bh=Q+kvZqn3xnfaNBtsoFYrYiy+mrq7o6wa+PwCXTjUZUw=;
-	b=Qmd8hXXlkTg96NgMp6vCzszF37Pb9xl2EIIyDGzL0B8fiv4GP88zTwZyW/IBRzZf8U+P9d
-	Qfb4ECYcoAACOOj6N/wURwK2nso9DGsZYc7ETw/MPMVZuz9ne8rUKBM8/PLnrl6POuMucP
-	6BOidjaeVYv0ImMacdC2jBfvHNnLsZ4=
+	s=arc-20220608; t=1797129246;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=YP2sOcjSBiczID5yZDXDSqNY8TrcttXEQNgbfuQ9FXQ=;
+	b=yZwDnQYjNfm/lSWUQn4WUHbKIB8tk37jfqv47RtaKnut7KXxEx0sgieNyyvG2hG/LuR8mS
+	qsZdx8RvQUA5oymoQk+0D6iXMJohclgME3SJfl/JXb+nOVRaAj9PXMElyOpb7jakg29NdA
+	FBJ9phqkqq21NUTEcgUZsEtMy1MshJM=
 ARC-Authentication-Results: i=1;
-	imf08.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=hTOY5UCd;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf08.hostedemail.com: domain of ritesh.list@gmail.com designates 74.125.82.173 as permitted sender) smtp.mailfrom=ritesh.list@gmail.com
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso5565533eec.0
-        for <linux-mm@kvack.org>; Sat, 12 Dec 2026 18:28:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797128901; x=1797733701; darn=kvack.org;
-        h=references:message-id:date:in-reply-to:subject:cc:to:from:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=Q+kvZqn3xnfaNBtsoFYrYiy+mrq7o6wa+PwCXTjUZUw=;
-        b=hTOY5UCdvGhSH+dtccJSlPyxJzRPUpKCFqrxdKy4UrhYSvF+talw1BHVFnGo48aPza
-         151SZrEtfHvvsKtX0dnWVGYdtisNUVesw5JE/4WiiX4mHcHU9HLTxGlo40+hUFljEBIc
-         nJjjsL+peyRzPrJKKvVuziKWXDh5OMc3deqxSTfPy95a9DXCR99IDI9USZeyM1skx3VF
-         MyZJWDrjKLeQZ4jFI2wIZZ+yT1O5faS1IHH1Ua1cVMCv31pmHXUZEqHvwKPuJvgGEqkV
-         tyncjHKdNUbxgrxJQ88aA+RR+JqY3X0ATEIxZRZ7Z6sXQ+ttgpU/IMFUt18WupgAwxOL
-         lvmA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797128901; x=1797733701;
-        h=references:message-id:date:in-reply-to:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Q+kvZqn3xnfaNBtsoFYrYiy+mrq7o6wa+PwCXTjUZUw=;
-        b=l8/lTKX3pGKYpvAnKMVIfXB3d8QfA8NIti/7abQredU4m+grhNFxz03DkZ2bsHr+zq
-         9LDUBoRlC6Wfh/Ea3N4uANFTCbQFJbH0YIgh4fiwmomB7Mtxkjb3btWVKz9jBBrnPoVw
-         59aJLXG9CGKsOB1HaOeBvt2Q1LtL5T7jGpGCGrxJOsYMAW9VQhvwfOsnsPfauhMsrdo0
-         3Qnsf4jfNScsR4Dc1OyNFNnKE9ebk5KpjqO6vvtibOyWGpKVF9rCZRKIC0L3w0w1lsU2
-         tU7FFKiNnwTrRufdJLh4jc2zSClp8OgKF1w/ZW5xDbt2oiiRSiPMKe5+ku8PqmDfyObM
-         4CrQ==
-X-Forwarded-Encrypted: i=1; AL+hErGN6Tz8KYmqv9Ldk/J375odD4bfSybpRr3OvnrmrREzUYI+IXrQKf0/i7yVALefTxMd19TNNnIxFA==@kvack.org
-X-Gm-Message-State: AB4q+uGLDA+UHYBJ51pOdNowav1r4cjNHlF7gkdc474zpXwBarMHBxKi
-	7VJoMlKjtw9cxtzXcrjtk0Ug8QI1e9T66uKPpTVhvxXnkPRI4XWm4enl
-X-Gm-Gg: AZFdTZenOxHik/duAidnV1W8SbUku/5cTwQw0yKt+RuLqo6ZornjabWUxOADaDqYlpx
-	3ehELerKP3aJZUpmb3mGiBUN4VGH8jvYJMGgHLRdLS7Bao2ABZUe7tJkQZ9JjHn2HNjEU2YFyqs
-	YEoUqzLRcx16yl9kFVIpBE2LqEq1uGuHxZvr1os5RH6eMT6n74iP5k8fQ1PRv3dkPkHBxmCz1vT
-	0Xjj2vrybezG4+bCu5Ryvccfun/9os0oaY8hemOqqWxiWesHe6QzMy6MUWbqBpA8uLWE6CbyH1Z
-	DmXs1JGQdne63CxcgdQ/MiLc/+oBp38AvWCrDN8gBehLRKd7Owwo6TPJOdMIWHOizRzLp2KQHUk
-	RzU4sAT+bF9/61oopo7RE0oggFs6ZJp+MVFg9R0tuni3rD/71+P88E8LCv9qATRHSZwM59+1ix+
-	l/ZYOuW2PHxHlaGG2QvST34DUEBLPrZasrsynq4pup5Yo8HEXsAQ5f+2/lQLyh7h7N/IVIxFzLU
-	2ysSrQFm94lDxx2Rkhrs1OOTSC89yKBOvDAneKauC8Efvd8ygdmQYY8OAgmVP3KXaiCBCfCiYDw
-	r8hV9ldVxR19QQPJuI4nX1VMKfE=
-X-Received: by 2002:a05:7300:8188:b0:384:e31e:3c58 with SMTP id 5a478bee46e88-389fc978eb3mr3192258eec.33.1797128900624;
-        Sat, 12 Dec 2026 18:28:20 -0800 (PST)
-Received: from pve-server ([49.205.216.49])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f7702c4asm12716007eec.22.2026.12.12.18.28.15
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 18:28:20 -0800 (PST)
-From: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
-To: Muchun Song <songmuchun@bytedance.com>, Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, Madhavan Srinivasan <maddy@linux.ibm.com>
-Cc: Muchun Song <muchun.song@linux.dev>, David Hildenbrand <david@kernel.org>, Michael Ellerman <mpe@ellerman.id.au>, "Aneesh Kumar K . V" <aneesh.kumar@linux.ibm.com>, Pavithra Prakash <pavrampu@linux.ibm.com>, Lance Yang <lance.yang@linux.dev>, Qi Zheng <qi.zheng@linux.dev>, linux-mm@kvack.org, linuxppc-dev@lists.ozlabs.org, Muchun Song <songmuchun@bytedance.com>, Chris Down <chris@chrisdown.name>
-Subject: Re: [PATCH v2 7/7] powerpc/mm: reuse generic HVO vmemmap population
-In-Reply-To: <20261205032627.4745-8-songmuchun@bytedance.com>
-Date: Sun, 13 Dec 2026 07:55:40 +0530
-Message-ID: <tskhudaz.ritesh.list@gmail.com>
-References: <20261205032627.4745-1-songmuchun@bytedance.com> <20261205032627.4745-8-songmuchun@bytedance.com>
-X-Stat-Signature: enze8h1nkorcec7oemzackzonaj7ydba
-X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+	imf02.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=IX8RRE1f;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf02.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id F104144D18;
+	Sun, 13 Dec 2026 02:34:04 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 780371F01562;
+	Sun, 13 Dec 2026 02:34:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797129244;
+	bh=YP2sOcjSBiczID5yZDXDSqNY8TrcttXEQNgbfuQ9FXQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=IX8RRE1fZVmb5wTJC3cRqo2EvrgnbCQ7xykpJDfbnbi9uB1zKrrENAdm4PWEYA8yo
+	 wnkllwmpzaLD1ApgiKbVYgsysuw66GsvnTm8MMir/WJIjB9YRz7T8R0rG9I5vlt7Bt
+	 N8l1JenFRDrZgA7+ewLNe8rJeJddIoeGSK1s+L25glYPQBPMfWuUCciLY30prtMoFK
+	 AXVLGJxHyIPH4PQfGqQb7eQ5/Kb+EmNpDb3F96c/Bg6+IP01ylipLdrLYKGVkXEFBq
+	 ke0300+HGUqrL/LPcj9ZXMDz58R76uVm8JesSJ6FnP80YYUQlCZf38pjGfAayPD6mX
+	 17imgm6qXLwSw==
+Message-ID: <sashiko-outbox-266231@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] mm/zswap: make zswap_pools xarray lock IRQ-safe
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Masaharu Noguchi" <nogunix@gmail.com>, "Johannes Weiner" <hannes@cmpxchg.org>, "Yosry
+ Ahmed" <yosry@kernel.org>, "Nhat Pham" <nphamcs@gmail.com>, "Chengming Zhou" <chengming.zhou@linux.dev>, "Andrew
+ Morton" <akpm@linux-foundation.org>, "Jianyue Wu" <wujianyue000@gmail.com>
+Cc: linux-mm@kvack.org, syzbot+8c0d16449ca24f4c9d82@syzkaller.appspotmail.com
+In-Reply-To: <20261212-zswap-pools-xa-irq-v1-1-361b5247d372@gmail.com>
+References: <20261212-zswap-pools-xa-irq-v1-1-361b5247d372@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Date: Sun, 13 Dec 2026 02:34:04 +0000
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Rspamd-Queue-Id: 077FF160008
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1797128901-247927
-X-HE-Meta: U2FsdGVkX1+mxrKa2lsdgeinCchB/anIaUgyylhRSY6h6snK16kCZ3kEj4Pntlwyk4EuaRbGAvup3TBR5WgAtSTbPae3dfDDzhId1H+Klz0GZekROO9jaNWpbdj+oo7Ib9RI0Jjo4WkRKPY63GSxOoMbbQid5TCdkmWFf+uiHo8Rr5bQudfd2eR5HmXZR+tls+uEghqAiDfnfAeriC6wmprFKpICdn1Cc76mpt4cXodlPSKq8UuyWOP0W5LBXIlRm+IUWAMNRgouczWwOXtIQbLbo8JGU0r8rfkykeOJegDlhkjlq5SxiZnhpip83iO/J3xQJwBHp6e0LXLn2OuJEufIR3DSNlffJOz+jM4I21MCy8qjwWGshkQrbIUgbP6vpiqzKfquE1bVM2eE5tvjGPiU4qemvL0eStL8gA843n7q2llUSnUPwXPE8ECX3TZbmXTuYdi12Tv6Ac6nzIjvj/aliC2Y7zMCXbRuMXRQzdlzqMAXN5jcj3wQWz6SQgp+hx/NBbTKa2oACfuZSjNEr32BRD3AFLOSl4+WDDI0WAZMb0nUHm690VahKMukAVyfqeN/Jm7PMahVDQUA0ABoBuRRlXKwdZ+d3zFwQH213TtvlYjiOzYKbH8y9DXBYWQ31HwEXS+TMRIs2N0TzGO9PFHmJBmuoGusQQQOXo/bhkc5FJo0jlkBBM8uWOD/YQSQerJW3nD4ElkVs5KQigrXRieJUehKVT2TOwB0XNTQxW9XzdIfg8d1bhAY8SwwnDgOOsPUSWF/IW7fy7f7NcPfU45CD3BwTOXK5AHQTnVnOCshT4JZoaqX0+rmlzo8I3B6cPZ1gX2vh1f+aXZDA3hcULHYvIGU7cv6QFDp9PPl/1F9BGA/xNBs7l1PWE13G0MT+o1HfRgg60kAV6Tv/ESi4hHbz8ygI9eTIYGFjHpJ3t7/TZa50VSQBGECjFceUqln/tMBaplMMw9VoBEG6l/
- IBK78dn6
- 4y33Xf6nFkoayzJvQPgKeZPiXFqoMwxu2KP8mMeUEw5ijDP09MIBs76su9va2aqES3RNkMOT2CUl3AzTNcGeigkNW+0bmPw8N7SxicHqSqPqppYgI94aw6k/BraigkxUYt6IL15mG5sbT8VO+8TIDifoSmxad+qT/VPPm4SzeZJwJpE3qp+oS9nXRxwwXr75NjfgwjjeyjArtDoiW4OXhMquG8EAzX2J9e3QSR9T7Sw7PekgFjbaspFMKJyLa/SnqXX/BwRC03FF3XnI+O3fRHmKRmOuuwhgnwbbh00zPPNbGaMU9Q8QxugtQXjnKTG17Djwl2AefTH52He8OKR8MvHalniLY93IIolPeIJrh7+Vom0eoFUzpwKByZCWa9mbjc17DhafkDsE0YX5Nee0uVjXj3j8ySjjQKTsEmboMzxqDe5+aWw1sIEHIbgEKCmGrxMyB3Hv32bDTQd5bPmH/Z0L9bUIYDbvpBe8nKkWqaCST8lNAd7dcsQ0YrcPcaPCmzuAu0kjGOYtx3KzKKYGRpXQKOEQ+XTybcLsJtegOJjJ5oUcGlXvEEh2lAkcenwlkBrzY6eSrJujvPhRheiyGI7wz/mjvcGyiEyoi/djxwuauv+9e9Brx46YNeT1w+AgAPA2vnPuQhNERPQF+hX6YNDeNzBpoqGke1Rybe1Qv1Cfso1JPJ/DaQEd+WSh9J8XNpSv0IpziCi5gVWUBolGgOSzeB7jfwJjFi3JM
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-Stat-Signature: xa3bdmqs6pbqqfccqojeqn4g4csu3j4b
+X-Rspamd-Queue-Id: 03CA280011
+X-HE-Tag: 1797129245-952305
+X-HE-Meta: U2FsdGVkX1+DoYPVXC2z/0lm8C++72mQEdvZ05r9hSJlQ8LFpIsRHIj6m7Jlrv5f4kO9aPKBdtndIczg8jKi3qfN9hW3vnNRwfmLShiX9W66De1BrC+iPvp/GHFobya7Vzq9hWEbpYGnPWPSFZ1nnEY7U2rPrsF0JqG3kpZED9nfP9J9O/bxZ8EynsoAhpIoEd5vKrea/j2grUM5PUi1MkwXX/uAQaHYTi3M2Cl9RuJEbqo3fG6Mf6qYDGNPs2jI+U8XMFneWg/fP0dh8tfuh5+m329B6xzzdcsfhoZZEtxVtKjr6SLbEEQ2ZAbZUWRYWaAwhq5GWZpXAacY03iw4F5wdNZU3QwDUErfF2zpg6F3kzuBJ42nqhM7hcYbFjO1mBcvEOs2nBwwRUu3bfCGoMQmq4LC0I0kGsXdvuu3X3ieXMh8/2G1QufYlRZjCdSCVETm4+W9XuLpmhdlLTFeGrS/47HasLiK0N/Pu35DZt1LPZh+6I806JQ4LSYi5MuHzd5vbH7/S8eRz9IsvIT50pMUhneJKiUuZsBKw+ooZnc/wFfYyL6p5xqzyY7RXsgXnKv9u+mCii4ubMglXep1pdjf/Cxs1XbmyoYQxQ4RzbjYndHkoFT7FqTt3qWraH+4iHH0jGZXUEIhUyp8TlJUfY+8yyqJNRRp2I5NSht16oj8a6VXKZPuBSRphGRAKqybOaOnn5DWS4cpFm+3AV//gn5/msdKfW9rnFvBlp/rXFqCvkEKrhGsZ12SNkX6ZGFLdQOZeYPdIBvwU4Jc4oZm2o31K5xxFGSzLx2wL6FIOqbTjGN9Pjid2fo3Sp5pPhxKMuiEhj1U8R8EwzHS7P28UCOWbpGPYhLId1+7DW3/SE9YHiPKE8puWi3+3dJJz6B7Hw/110okNAS/f+1wR+iBffRQHSbo9M8UHhDe3TdF3++jYxKz8MIFnhNtsfIoChFBEAt0d6/ZSidx4unW95B
+ MW70vHCH
+ gSf++6sfXkbkMGOcwdU9aYgybEYZ8BtsqMCxa6KGjno3yNicyLomvcoJS8rTWfHArrcqZU7soWktYmG7EzVByyz32LlHD8bWP5q9sE0ef4OuvNu1haZB7q1TqfMyugN8VnrzRFNhG4E1ywwT0XCqKn75gAHchBt+dF6ocSSCjfPmWaUXXuxg46GN7ENEYk6SeDeoaTNhJfEV4AH/IOjRXxEmQuiH747YqZdAxq1/1Vq7VYDsr8ey3grp/tcPwqmFqzRjR83MGmk4iJkv7Im0He6FRnWRF913aDZgxKfWgbTaQpgd4z1YRXRxwVQTU8grElPD1ddOMh/gsFDu12efe0UJKidyQYYBW6IqfyfzZoBuvmx91ggT6Z3y4FRiA6A7jL7YVuwzTOTbew/uJI2f+gFbbwkapN4l1HWB70r+ESbBig2JfzjQ2Ds1nlbPVYnEQc21PDZo9wyCHmsckxIg/CcMsFUyVCqwXcEbVdIIpQAs9zMxpSRT8J5nk6xEYrRVPl/x/1wh+gk5lFnxYhT3wwaiaIO/+ZP+ViwF1S5kRETbNoDlcNQFVxQSUf6JlMjoh0TpGX7ASbO38fSGS0eVJEf7O2mgdbbQlUYBwoqpjrL03ZXf0iPVvwpZr9FEYBGLmQUoJnddTUz6wUPwP0mbL6W0fDusBOrGAkNGtgbMaxmVfS1SXMDptbc8NykAHfC+FK48BgLKoKr8AjEL3AViVm4acaUPg8xQt8BR5MCFP6ADXuLMYYmDB+l8CI1TTYtOClyxriOQjU+rYdjbmfsKYE6LdQ2kw8ZsXI7yd0MJrhJOEUQWIvvsziykVlOFrsh6eesWF82XKpX3jv13SzuFEurysjgP4JwxJdeN+01qTTqa7mWa17cB6FsPeU/uPr4hZ6OaxtU5Ax2H3Ezpr2WB8Eg1hVDRiyydR3g1x6uXs2f5NHNaAwCMH59JOSN9TzhKP9Vm0R9hTPlJ/JcAcr0W2M0xza5yI
+ 5mwHkFW3
+ 4+3UmWBilmuml1OWmRV7OpZrtgYs9Hd3
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -116,33 +97,56 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Muchun Song <songmuchun@bytedance.com> writes:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] mm/zswap: Fixes trailer cites refactoring commit 6ff57b96ab6b
+--
 
-> PowerPC radix has a PMD-sized vmemmap mapping that can cover more than
-> one sparsemem section, so its HVO populate path handled preexisting
-> ordinary PMD mappings while populating an HVO-capable range.
+commit 8d13ad875cd1c53ff0c034327f20967971377530
+Author: Masaharu Noguchi <nogunix@gmail.com>
+
+> mm/zswap: make zswap_pools xarray lock IRQ-safe
 >
-> Now that the generic sparse-vmemmap helper supports that case, switch the
-> PowerPC HVO path to vmemmap_populate_hugepages() and remove the duplicate
-> local page-table walk.
+> zswap_pools is currently initialized with XA_FLAGS_LOCK_BH and updated
+> via xa_alloc_bh() and xa_erase_bh(), assuming __zswap_pool_empty() only
+> runs in softirq or process context.
 >
+> However, when zswap_invalidate() is invoked from __remove_mapping() ->
+> __swap_cache_do_del_folio() -> __swap_cluster_free_entries() ->
+> swap_range_free(), the caller holds swap_cluster_info::lock via
+> swap_cluster_get_and_lock_irq() with hardirqs disabled.  If
+> zswap_entry_free() drops the last reference to a decommissioned pool in
+> this path, percpu_ref_put() invokes __zswap_pool_empty() synchronously
+> with hardirqs disabled.  Calling xa_erase_bh() then invokes
+> spin_unlock_bh() -> __local_bh_enable_ip(), triggering
+> lockdep_assert_irqs_enabled() in kernel/softirq.c.
+>
+> Convert zswap_pools to XA_FLAGS_LOCK_IRQ, use xa_alloc_irq() in
+> zswap_pool_create(), and use xa_lock_irqsave() / __xa_erase() /
+> xa_unlock_irqrestore() in __zswap_pool_empty() so erasing preserves the
+> caller's IRQ state.
+>
+> Reported-by: syzbot+8c0d16449ca24f4c9d82@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspotmail.com/bug?extid=3D8c0d16449ca24f4c9d82
+> Fixes: 6ff57b96ab6b ("mm/zswap: replace the zswap_pools list with an allo=
+cating xarray")
+> Signed-off-by: Masaharu Noguchi <nogunix@gmail.com>
 
-As discussed in the previous patches, the generic path now already does
-what PowerPC depends on, so it make sense to switch it to use the
-generic helpers.
+[Severity: Low]
+Should the Fixes tag cite 2732acda82c9 ("mm, swap: use swap cache as the
+swap in synchronize layer") instead of 6ff57b96ab6b ("mm/zswap: replace
+the zswap_pools list with an allocating xarray")?
 
-> Signed-off-by: Muchun Song <songmuchun@bytedance.com>
-> Reviewed-by: Chris Down <chris@chrisdown.name>
-> ---
-> v2:
-> - Collect Reviewed-by from Chris Down
-> ---
->  arch/powerpc/mm/book3s64/radix_pgtable.c | 150 +++--------------------
->  1 file changed, 16 insertions(+), 134 deletions(-)
+The xarray conversion only preserved the spin_lock_bh() locking already
+used in __zswap_pool_empty() since 94ace3fec847 ("mm/zswap: change
+zswap_pool kref to percpu_ref").
 
-Nice cleanup! LGTM. Feel free to add:
+Moving zswap_invalidate() under swap_cluster_get_and_lock_irq() introduced
+the hardirq-disabled call path, so stable kernels without the xarray
+conversion can hit the same lockdep_assert_irqs_enabled() failure.
 
-Reviewed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212-zswap-pool=
+s-xa-irq-v1-1-361b5247d372@gmail.com?part=3D1
 
