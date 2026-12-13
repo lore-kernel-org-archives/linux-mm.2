@@ -1,94 +1,104 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A9C97606A325
-	for <linux-mm@archiver.kernel.org>; Sun, 13 Dec 2026 00:00:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C3DB5606A31A
+	for <linux-mm@archiver.kernel.org>; Sun, 13 Dec 2026 00:08:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=PXx4YTPD
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KF8uTdZG
 Received: by kanga.kvack.org (Postfix)
-	id BE9ED6B00EF; Sat, 12 Dec 2026 19:00:09 -0500 (EST)
+	id C2A9B6B05B2; Sat, 12 Dec 2026 19:08:28 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B73F26B05B1; Sat, 12 Dec 2026 19:00:09 -0500 (EST)
+	id BD4E56B05B3; Sat, 12 Dec 2026 19:08:28 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id A3C896B05B2; Sat, 12 Dec 2026 19:00:09 -0500 (EST)
+	id AC3186B05B4; Sat, 12 Dec 2026 19:08:28 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 310FC6B00EF
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 19:00:09 -0500 (EST)
-Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 99D65409EF
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 00:00:06 +0000 (UTC)
-X-FDA: 85537002012.18.AD8FAD1
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf15.hostedemail.com (Postfix) with ESMTP id BE5F1A0020
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 00:00:04 +0000 (UTC)
-Authentication-Results: imf15.hostedemail.com;
-	dkim=pass header.d=linux-foundation.org header.s=korg header.b=PXx4YTPD;
-	spf=pass (imf15.hostedemail.com: domain of akpm@linux-foundation.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org;
-	dmarc=none
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 847446B05B2
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 19:08:28 -0500 (EST)
+Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 05EBD80DC1
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 00:08:28 +0000 (UTC)
+X-FDA: 85537023096.09.407C56D
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf09.hostedemail.com (Postfix) with ESMTP id 408F7140008
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 00:08:26 +0000 (UTC)
+Authentication-Results: imf09.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=KF8uTdZG;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf09.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797120005;
-	b=loeRgCnI6WNlKS9kG88QPFu74bFVs7mZng4U/T+cMNEQwaU4+VcP1TVVhHoqNGw8wAtDit
-	GpsWORVnIjiB9FVXMSm1WKwe6lHxSZVzLZvpt5RVWqfll9APaDOMwOi3J0xKsFWraQuszp
-	IzVsPl1ma/kACGF/vM5cWo+9fDiUbJM=
+	t=1797120506;
+	b=j0trtc/YwFfmSejLwgKZNnz5OJpfs3hxPL6uLfn7A/q3FJpLUeG8Ik007lj+zuii5xFiAG
+	F+kE6SByEQrPQJKYhzVUqSFh8i47s6sdeVUggW6N0JyjvEOgKZLgOenymrZUKjjhFeh49c
+	KqGSUUOpDCXDJS4Uc4/yJTzHQLEvGrk=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797120005;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797120506;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=sZsrmRY+uil1I4eY9ulpIaxgFAGhanGOKKhXIvNHwNQ=;
-	b=X0BiJ5kTM52d34DGkA8NhTy1gOg+T98r/yRg00h1g0FA656bPxIYWO7MxhNQGsut9hp/Q6
-	ADhzbqamjd0AI2btQTKtiW2YXtWG5YweUQIYnynyRsQc+4MwsO/IbZ3lilESl4CU2ZkST4
-	bOYLsqI890wv5SlhfYpyXH/Zj2z6ET4=
+	bh=s1XjuJ96+5c8xYRx0dgUHRpszmuCOLOwO0yLG7jmoXw=;
+	b=S8e+ggev42YKFZdi+SGYZm9dRb+XK3G93xqUr9NtiHNNZwW+ob70gBXdEToxpU89XBuOMW
+	gzU1p5cxyTVwMUvVz9Ca2LNxxAYHNcnfcK8TZ9SErbg/9M0fvPLMQw+4rMGhd/yo/gQNCP
+	P1yXOHvD+ghybb947DDYyn/JVgWcn2Y=
 ARC-Authentication-Results: i=1;
-	imf15.hostedemail.com;
-	dkim=pass header.d=linux-foundation.org header.s=korg header.b=PXx4YTPD;
-	spf=pass (imf15.hostedemail.com: domain of akpm@linux-foundation.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org;
-	dmarc=none
+	imf09.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=KF8uTdZG;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf09.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id ADD0A6025B;
-	Sun, 13 Dec 2026 00:00:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 16CCB1F01562;
-	Sun, 13 Dec 2026 00:00:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797120003;
-	bh=sZsrmRY+uil1I4eY9ulpIaxgFAGhanGOKKhXIvNHwNQ=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=PXx4YTPDVu4tgzKxc1KYUJW8z4KlUQqqGErbXMen1/mhpuq9wMm3NUB4JlKn/x0EQ
-	 gHKH6CajSmAmZX1htk6WbrgTPj2HEKir/8opnOV+gqqMmG2cJJTV0hsrnPiq3i41U7
-	 qQ6rF4MO0TqQLCG4bMS5v9anP+fyfkU/NKutSw3A=
-Date: Sat, 12 Dec 2026 16:00:02 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: kernel test robot <lkp@intel.com>
-Cc: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, oe-kbuild-all@lists.linux.dev,
- David Hildenbrand <david@kernel.org>, Linux Memory Management List
- <linux-mm@kvack.org>, mm-commits@vger.kernel.org,
- "Liam R. Howlett (Google)" <liam@infradead.org>, Thomas Bogendoerfer
- <tsbogend@alpha.franken.de>
-Subject: Re: [akpm-mm:mm-unstable 20/170] include/linux/mm.h:1047:2: error:
- too few arguments provided to function-like macro invocation
-Message-Id: <20261212160002.4473643405b8b7618ddac49e@linux-foundation.org>
-In-Reply-To: <20261213001713.BWsSofH1-lkp@intel.com>
-References: <20261213001713.BWsSofH1-lkp@intel.com>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	by sea.source.kernel.org (Postfix) with ESMTP id 39BFF449B2;
+	Sun, 13 Dec 2026 00:08:25 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC7FD1F00936;
+	Sun, 13 Dec 2026 00:08:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797120505;
+	bh=s1XjuJ96+5c8xYRx0dgUHRpszmuCOLOwO0yLG7jmoXw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=KF8uTdZGRxaXLUM0XUSS7M1D5ROGUmpc1vK16jaI3Q/xwDTONomFoQqcWqYEEvB21
+	 z1azo3yXfrzORc+ZzQPqfpvbbNmbrVKk00uc7G6GeGpVBd3+vtAtdnliFD1m8Ocsmi
+	 jq4y2nYERVRgqvbZqGp8DgmRrndwZmyYlet+oJ6mctG9Y+weGj54j5oe3z60jS3Peh
+	 poEFsF+xosOWcDcFm6ULT6AQRGVRL2MdQPTIj1Yn/pOznlBaiRxGTO8q2/qVIjEwH/
+	 ESUb/ssyBt+o0IveCluGA+fjYB+eLFFY6S8p2gF+PrnT0LCXTLutwdILsw7R47mBBz
+	 N1UAy0QZREnsQ==
+Message-ID: <sashiko-outbox-266135@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v1 1/2] mm/page_alloc: reject whole folio if it contains
+ HWPoison page
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jiaqi Yan" <jiaqiyan@google.com>, "David Hildenbrand" <david@kernel.org>, "Miaohe
+ Lin" <linmiaohe@huawei.com>
+Cc: "Andrew Morton" <akpm@linux-foundation.org>, "Naoya Horiguchi" <nao.horiguchi@gmail.com>, "Muchun
+ Song" <muchun.song@linux.dev>, "Oscar Salvador" <osalvador@suse.de>, "Vlastimil
+ Babka" <vbabka@kernel.org>, "Johannes Weiner" <hannes@cmpxchg.org>, "Suren
+ Baghdasaryan" <surenb@google.com>, "Michal Hocko" <mhocko@suse.com>, "Brendan
+ Jackman" <brendan.jackman@linux.dev>, "Zi Yan" <ziy@nvidia.com>, "Matthew
+ Wilcox" <willy@infradead.org>, "Lorenzo Stoakes" <ljs@kernel.org>, "Liam R
+ . Howlett" <liam@infradead.org>, "Mike Rapoport" <rppt@kernel.org>, "Shuah
+ Khan" <shuah@kernel.org>, "Harry Yoo" <harry@kernel.org>, "Tony Luck" <tony.luck@intel.com>, "David
+ Rientjes" <rientjes@google.com>, "Jane Chu" <jane.chu@oracle.com>, "William
+ Roche" <william.roche@oracle.com>, "Kefeng Wang" <wangkefeng.wang@huawei.com>, "James
+ Houghton" <jthoughton@google.com>, duenwen@google.com, boudewijn@delta-utec.com, linux-mm@kvack.org
+In-Reply-To: <20261212000759.1879770-2-jiaqiyan@google.com>
+References: <20261212000759.1879770-1-jiaqiyan@google.com>
+ <20261212000759.1879770-2-jiaqiyan@google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: BE5F1A0020
+MIME-Version: 1.0
+Date: Sun, 13 Dec 2026 00:08:23 +0000
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Stat-Signature: bg7kp1m3aoikkshrmw81rkgib6bahbun
-X-Spam-Status: No, score=-22.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,NICE_REPLY_A,SPF_HELO_PASS,SPF_PASS autolearn=ham
+X-Rspamd-Queue-Id: 408F7140008
+X-Stat-Signature: 3cdsox7y95ymhiakcmirudssorprjpo6
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797120004-387138
-X-HE-Meta: U2FsdGVkX19OtbkiymcUoGJA1bd6AiY5crcEYE6G37zHdQIbV6OOTtOWR2MTG4ELJvB8ZI2q6M9xyPmDqM0NZW209BkDHQ02VyPifrGisO6upoec5EGu5fVi7vVNpCn+2av43hfrpk/ydAVNXmPjMOmwoSLov2v+9Qzw1vxLlLBzwm5MlN+4b8Db55v+J4Ng389gIzQcZfu+RRohW6iPfqsUm7xjmGdhOGs/l5UUZP+6DPX1c9eAO66U4+4aPujrJqvGPpY2cnXc8xurBoU2Q27TmsVX0n9A3oN9eceuwwescB0kxLzg/T+h2FmD4EJCUnLG5OzAEI64dVp5rJXBRD5BV5tkVAcNn4GjvpmiCO7Dz/LTLjjNfCQAA/ujpaVz1raU04xvi+Z7iuy32ureQVoJXMihVGwxjB93KtrvdOmiB1Wxe3/sIYhDSZdNMYINAtzVJ8/pmrKJ/BhAs52g8FmDqrr5yBTXpNZwuya9PSsSOEESoiZ+WBVY9aEWFJDEdrj1r47gxGknfFDIWs+7kruE9sPfsow6+1EquOXOATjKFNhAh15hUrVceIbwSwgGbf/Zp+hAoTEDWzWhqF/BD8fGIXiIqAH2FbpuaxvF43MfnWWJz7TPc8YJPhk6B79IH79QbBTcFFa7faDVa+GxEU/4oGkhYLiuPSL3CKhhiL+SZLXMrrFt6GkwWar6aG0ejbifRdIU45U4UoEfLlywKO1oQKZbYL8oRbBoCBKbFERIcMRaAMn0Ag/qiUSYFoMPXo9pUYrUgQOQpbpsKFIINAKJIODx2QOdJEMGAc49LeMbEI1z1YEVm3dmO7r+xxumlLCzZjG2hiA8SWV/71QsW9kJ4sQHc/W6vKNJyx9/iEvxCUyAXaD0x5S1DhQBwIEorHx119rzUteuLKcA/aqkB14UxWbzfbkG5u98BoLSpv+WtM5+FTaM7awepw+DMwerrLs3z9c1mM9Ovd6I01Z
- kXV2PzxE
- Nj5X1nCbcSsn+0A48shjCZegJWzqmo5J6y2WNH5zWG+baUy3Y6o5xP0Fh7kjgqATGsmJmZ94OB+tPXNdj05pgqPzAGt5Q6GxUIqnq4PLu56qCDRKHZ2m5QYuF7yitg3iE2dGs6hzJO9XXp6Yqr0+GSqgo/qoVUeygTWc1ugbvsovTnRyWj0NT666cFnYijZ3u603xM//OcqfnrqStVT9+bjXYQIVKcSelEniIsZGcvq6CzndFl2gYS6lDoG73Xc/B6ywzr/SdYQpMBzVtZnMCZ3nDyfxYCUr1CTHjK2eyPKKQyMPgud82HXNkqHFdGYHKWd+m5sjLAjw2Vo/w8weU1sFkVCm6AtM5XbUu/22lnLVjXCGO/Giio/+1LCwxevn5nfFbMX5eQr9JKa21Ud0OxXVWlD1Yqtt2SPb5DXf7bD5gBF1BlUPdMlbIQhzlgrt0RveuZwB66NVgh4o1BYuBCdMYDlBs9ngP+kFS31vgWjPFzaAV8UgqnlQa9kfzyzwsYcf7o9nSHVWLco/3zxEU6JyIWEP6nA5jzf1ZEFKswKbqZD+HVOuklCuIYW3Em3aIhqNpWAekXtxCXAIonqL10/1uARE750oylDdWkR8I9MHOibjPRVcHk11eX8v1eMfp5lQJARCwAf2NVbbrUut5H/5rjEVT4ZIoFVzVWd3LgtPcXg0nGPAe7HNf97tfJ92ybv79
+X-HE-Tag: 1797120506-567923
+X-HE-Meta: U2FsdGVkX18bTOB87gymEgwnhb6DVPvpkXAF7Bd+U54wChW4DplDhkNI+3tuxtma11FNf0TRDrT84mL8xnac6O0K/XvDhzgqli/Hf93Nfruq93XZRGM/3cozDeGwU88AFNf3WO53j/2oLVOJUCgtVwYGYuRnyOjRjqR7NclQDexQrSaIGcEzG3OvqMUoP1r7u6MKo/co40vsLJlb55yfL79JXGMbKqV++Di5aCTDW2wetLEzA6WBJnAMp/jRuecPFpxsv0gZkbyJFqGk3NOywRjbZDjeKXBo3w7AYT7BtmjCqi7zF7Qe8tFshnXVY9Pdyw2iLjQkYfwZWdibQ4Tp5j+vL5HJwEnWh5IPhQHm2pAtcXWfQ2txx6zeCawcdmqvvEBe0gD32MrD6aQwdmLcg0Kxrjl2ZxjqAwzsMs6lOsYuv2PS5ekkmAvTMnLvJn/2PS6yBLnh03Gt/3rOQ0FRc776PhxqLMlvVUusipWR2qDM9G95ZJ5lrNipcjghaVy4YOnqPI252W4c46Q7TKJFEwzvsnLK6ut4sZxmZT6EvTo0pIiwxH4Z5CtxOIC/X6FzMOZX5fyFJ7oy7BUrlgQ/M0SxqQrpi6yQ0PXcTOVWgZKiv+DtlAlsh7nLd/zaNEhgIPXlku78HzYyd4jR1LopqlCtt5q12wV8QD3BDudTWPvAt5qygh4mLFPf/pQbBta9TN63/V6rTm7jc1K68xA9Ik+qmBUAa2yWmLe+vm7AhTZ48lsJSy6tOmjnwb311oGBFCmUBp0iakb7jF+fba3se9l3KYPQn+HUC5+D411oZRdTKlD/MXFsCRJm2rGvN6ptXHlWaqbKzbb3j9EYPTsFmFsHPvy0+WLB+a5spgaeBxrppR3+JPPt2RbOHuU8Dt7iZU4GpkmpKpLLWaRXX45Pl9WL4IW14B6o7ecZldtRtLeRTxh41itfBP/HRRI0bd4IglrKt/gN0TWt5v+Yj3R
+ 5XO5X4LR
+ 7XMaR9bo7nt+ZdnGPkonIfDODU86Y3iVkv0qV5xBlsKMni1Z1Ue1nhnQW6L6QcO2rM16fVu8lHeqSQhk9ek/wPsHeiA5GqtarzeerSnHxV6tPe5iMbzGKRpKwHp8W/5wqjFnX42n5EsPTdIWRWHy6DL1MeKwTw0EYEk2ymSGG0IzBScrCfYY5VJe8qeM8EgU/ge2erwYjsBEgBon5ezp3FV+Qdln1mv5wWHWL5iXNHHKlEAVmgvsox33k67BCi9P5Mk0TRHpjIGBahZMXNVtjU1RGhvS8nN9mblf9//a9ktJxxH78yG1N9f/FQJL6zV8WWpCPKrFsvcP8+qrOhTVJmm4ua1yV1cVaFKr4pL2mjaNDCcGo6LG1S2UbvP6PBKlN0ge3ak5Y3PqCQE3tZ7B0nd7XovXoCKu8e6a9UluASioNYTd4qPW/gEHOdU3d84CqBuMwh1qGfhXaerRAVWdUX7mF2xCA7b8Y/0g7Bv4apJoOaOutrdh2kd69rkhmmq/kjCT8CTr9WxCLGYBnRG+NCsv5pBfJSQ74A9cysdDHvEguv2HqQHfowCjKUwh+pFpim9hEDzUkHJzRInvYQD8ERI83/qQP+LzrD6jum65EAOyBA0WPOTssvGPIPTICXBKi2KO19Wb9LC9vMmzQjmTlIo88QgvcV/PwHWOl8HhSjkz3TA7h+rFO2zpBuf7pSXZpwF05cWSFlmDmha9TZ3SeBdKFUOilTiRGnP6UZaRcEPnY7vFZMyUZwwA29IgRuV6oTJFHK8gCYrPfkC874jwpEXxGcm9ztZ1rDcDzTUCm6EX6nShH2B4Hu745tgmwItrv6XaDrcA82uPJuKd8ATM8DXuhR0MzGUmeMu7tFDYRFMZStZz5N/apTcdXKBVtxGI19JqEYQwaSHzvmkg=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -97,87 +107,207 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, 13 Dec 2026 00:21:32 +0100 kernel test robot <lkp@intel.com> wrote:
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [High] mm/page_alloc: leaking high-order HWPoison folio livelocks
+  offline_pages()
+- [Medium] mm/memory-failure: premature MF_RECOVERED before hwpoison
+  teardown completes
+- [Medium] mm: __page_handle_poison() fails when soft-offlining poisoned
+  HugeTLB folio
+- [Medium] mm: page_is_unmovable() treats leaked refcount-0 HWPoison
+  folios as movable
+- [Medium] mm: leaked HWPoison folio siblings fail subsequent
+  memory_failure()
+--
 
-> tree:   https://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm.git mm-unstable
-> head:   9598e09f9bf4e5985ec8d079b505fb1de7b47ef0
-> commit: 0337db80fce487a8bfc2bc5fec807995ba3efbda [20/170] mm/vma: fix mk_vma_flags() failing to constant-fold
-> config: mips-randconfig-r2309-20261212 (https://download.01.org/0day-ci/archive/20261213/20261213001713.BWsSofH1-lkp@intel.com/config)
-> compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
-> sparse: v0.6.5-rc1-360-g56b9aef7
-> reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261213/20261213001713.BWsSofH1-lkp@intel.com/reproduce)
-> 
-> If you fix the issue in a separate patch/commit (i.e. not just a new version of
-> the same patch/commit), kindly add following tags
-> | Reported-by: kernel test robot <lkp@intel.com>
-> | Closes: https://lore.kernel.org/oe-kbuild-all/20261213001713.BWsSofH1-lkp@intel.com/
-> 
-> All errors (new ones prefixed by >>):
-> 
->    In file included from arch/mips/txx9/generic/setup.c:39:
->    In file included from arch/mips/include/asm/txx9/pci.h:9:
->    In file included from include/linux/pci.h:2308:
->    In file included from arch/mips/include/asm/pci.h:9:
-> >> include/linux/mm.h:1047:2: error: too few arguments provided to function-like macro invocation
->     1047 |         unrolled_full
->          |         ^
+commit dd78d6d8c233ceea9dc20e494fc7688b3a0083db
+Author: Jiaqi Yan <jiaqiyan@google.com>
 
-bah, mips already had an unroll[_full].
+mm/page_alloc: reject whole folio if it contains HWPoison page
 
-I'll slip this in immediately ahead of Lorenzo's collision-causing
-2-patch series "mm/vma: ensure VMA flag operations are
-constant-folded".
+This commit updates __free_pages_prepare() to keep an entire high-order fol=
+io
+out of the buddy allocator if any of its subpages has PG_hwpoison set.  It
+also updates me_huge_page() and try_memory_failure_hugetlb() to call
+dissolve_free_hugetlb_folio() directly instead of __page_handle_poison().
 
+> diff --git a/mm/memory-failure.c b/mm/memory-failure.c
+> index b215312f261b8..8ab5204a7c4b6 100644
+> --- a/mm/memory-failure.c
+> +++ b/mm/memory-failure.c
+> @@ -1200,16 +1200,12 @@ static int me_huge_page(struct page_state *ps, st=
+ruct page *p)
+>  		folio_unlock(folio);
+>  		/*
+>  		 * migration entry prevents later access on error hugepage,
+> -		 * so we can free and dissolve it into buddy to save healthy
+> -		 * subpages.
+> +		 * so we can free and dissolve it. The free path keeps the
+> +		 * whole folio out of the buddy allocator.
+>  		 */
+>  		folio_put(folio);
+> -		if (__page_handle_poison(p) > 0) {
+> -			page_ref_inc(p);
+> -			res =3D MF_RECOVERED;
+> -		} else {
+> -			res =3D MF_FAILED;
+> -		}
+> +		res =3D dissolve_free_hugetlb_folio(page_folio(p)) =3D=3D 0 ?
+> +			MF_RECOVERED : MF_FAILED;
+>  	}
 
-From: Andrew Morton <akpm@linux-foundation.org>
-Subject: mips: rename unroll() to avoid a Clang loop pragma collision
-Date: Sat, 12 Dec 2026 15:52:40 -0800
+[Severity: Medium]
+Can me_huge_page() and try_memory_failure_hugetlb() report MF_RECOVERED and
+release mf_mutex before the folio's hwpoison teardown completes?
 
-The mm/vma constant-folding change uses unrolled_full in
-include/linux/mm.h.  With Clang this expands to a pragma containing "clang
-loop unroll(full)".  When a MIPS translation unit has included
-asm/unroll.h, Clang interprets unroll(full) as an invocation of the MIPS
-unroll(times, fn, ...) macro and rejects it for having too few arguments.
+dissolve_free_hugetlb_folio() returns 0 as soon as another CPU clears
+PG_hugetlb.  Both __update_and_free_hugetlb_folio() and
+update_and_free_pages_bulk() clear PG_hugetlb under hugetlb_lock without
+holding mf_mutex, before calling folio_clear_hugetlb_hwpoison() and
+free_frozen_pages():
 
-Give the MIPS cache-operation helper a MIPS-specific name.  It has only
-one caller, in r4kcache.h.  This leaves the loop pragma in place and does
-not change the generated cache-operation sequence.
+CPU0 (memory_failure)             CPU1 (free_hpage_workfn)
+me_huge_page()
+  folio_put(folio)
+  dissolve_free_hugetlb_folio()
+                                  __update_and_free_hugetlb_folio()
+                                    __folio_clear_hugetlb(folio)
+    !folio_test_hugetlb -> 0
+  return MF_RECOVERED
+  mutex_unlock(&mf_mutex)
 
-Fixes: 0337db80fce4 ("mm/vma: fix mk_vma_flags() failing to constant-fold")
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: kernel test robot <lkp@intel.com>
-Closes: https://lore.kernel.org/oe-kbuild-all/20261213001713.BWsSofH1-lkp@intel.com/
-Cc: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Cc: Liam R. Howlett (Google) <liam@infradead.org>
-Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+unpoison_memory(head_pfn)
+  mutex_lock(&mf_mutex)
+  !folio_test_hugetlb(folio)
+  folio_test_clear_hwpoison()
+                                    if (folio_test_hwpoison(folio))
+                                      <-- false, skips teardown
+                                    free_frozen_pages()
+                                      <-- poisoned folio back to buddy
 
- arch/mips/include/asm/r4kcache.h |    2 +-
- arch/mips/include/asm/unroll.h   |    2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+Once unpoison_memory() clears PG_hwpoison on the head page without draining
+raw_hwp_list, __update_and_free_hugetlb_folio() skips
+folio_clear_hugetlb_hwpoison(), leaks the raw_hwp_page entries, and can
+return the poisoned high-order folio to the buddy allocator (or trigger
+bad_page() for nonzero private when page checking is enabled).  Even without
+unpoison_memory(), a poisoned tail page does not yet have PageHWPoison() set
+when memory_failure() returns 0.
 
---- a/arch/mips/include/asm/r4kcache.h~mips-rename-unroll-to-avoid-clang-pragma-collision
-+++ a/arch/mips/include/asm/r4kcache.h
-@@ -194,7 +194,7 @@ static inline void invalidate_tcache_pag
- 
- #define cache_unroll(times, insn, op, addr, lsize) do {			\
- 	int i = 0;							\
--	unroll(times, _cache_op, insn, op, (addr) + (i++ * (lsize)));	\
-+	mips_unroll(times, _cache_op, insn, op, (addr) + (i++ * (lsize)));	\
- } while (0)
- 
- /* build blast_xxx, blast_xxx_page, blast_xxx_page_indexed */
---- a/arch/mips/include/asm/unroll.h~mips-rename-unroll-to-avoid-clang-pragma-collision
-+++ a/arch/mips/include/asm/unroll.h
-@@ -13,7 +13,7 @@
-  * compiling our string functions. -funroll-all-loops leads to massive code
-  * bloat, even if only applied to the string functions.
-  */
--#define unroll(times, fn, ...) do {				\
-+#define mips_unroll(times, fn, ...) do {			\
- 	extern void bad_unroll(void)				\
- 		__compiletime_error("Unsupported unroll");	\
- 								\
-_
+[ ... ]
 
+> @@ -2150,12 +2146,8 @@ static int try_memory_failure_hugetlb(unsigned lon=
+g pfn, int flags)
+>  	 */
+>  	if (res =3D=3D MF_HUGETLB_FREED) {
+>  		folio_unlock(folio);
+> -		if (__page_handle_poison(p) > 0) {
+> -			page_ref_inc(p);
+> -			res =3D MF_RECOVERED;
+> -		} else {
+> -			res =3D MF_FAILED;
+> -		}
+> +		res =3D dissolve_free_hugetlb_folio(page_folio(p)) =3D=3D 0 ?
+> +			MF_RECOVERED : MF_FAILED;
+>  		return action_result(pfn, MF_MSG_FREE_HUGE, res);
+>  	}
+
+[Severity: Medium]
+Does dropping page_ref_inc(p) here and in me_huge_page() break
+page_is_unmovable() for contiguous allocations?
+
+With __free_pages_prepare() leaking the dissolved folio after clearing its
+compound metadata, every page in the folio -- including the raw HWPoison pa=
+ge
+-- is left outside the buddy allocator with refcount 0.  page_is_unmovable()
+returns false immediately whenever !page_ref_count(page) is true, before
+checking PageHWPoison().
+
+Previously page_ref_inc(p) kept page_ref_count(p) =3D=3D 1 so
+pfn_range_valid_contig() failed fast.  Now non-CMA contiguous allocations
+such as alloc_contig_frozen_pages() in ZONE_NORMAL scan the leaked pages one
+by one under IRQ-disabled zone->lock, isolate the range, run
+drain_all_pages(), and migrate live pages before test_pages_isolated() fails
+with -EBUSY on every subsequent attempt.
+
+> diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+> index 15ff5c1feef4f..031163c1da41e 100644
+> --- a/mm/page_alloc.c
+> +++ b/mm/page_alloc.c
+
+[ ... ]
+
+> @@ -1418,6 +1421,13 @@ static __always_inline bool __free_pages_prepare(s=
+truct page *page,
+>  	page_table_check_free(page, order);
+>  	pgalloc_tag_sub(page, 1 << order);
+> =20
+> +	/*
+> +	 * Keep the whole folio out of the buddy allocator
+> +	 * when any page is HWPoison.
+> +	 */
+> +	if (unlikely(has_hwpoisoned))
+> +		return false;
+> +
+>  	if (!PageHighMem(page) && !(fpi_flags & FPI_NOLOCK)) {
+
+[Severity: High]
+Will leaking the whole high-order folio cause offline_pages() to livelock?
+
+By the time __free_pages_prepare() returns false, PG_head and tail
+compound_head have been cleared, leaving all healthy sibling pages with
+refcount 0 and none of PageBuddy(), PageHWPoison(), or PageOffline() set.
+
+When offline_pages() runs on a memory block containing such a leaked folio
+(or a free HWPoison HugeTLB folio that offline_pages() itself dissolves via
+dissolve_free_hugetlb_folios()), page_is_unmovable() treats those zero-count
+pages as movable so start_isolate_page_range() succeeds.  However,
+__test_page_isolated_in_pageblock() breaks on the first leaked sibling page,
+so test_pages_isolated() returns -EBUSY on every iteration of the unbounded
+loop in offline_pages().
+
+Because offline_pages() holds mem_hotplug_lock for write, pcp_batch_high_lo=
+ck
+via zone_pcp_disable(), and lru_cache_disable(), this stalls memory hotplug
+and PCP operations system-wide until interrupted by a signal -- or
+permanently when called from a kernel workqueue such as
+virtio_mem_bbm_offline_and_remove_bb().
+
+[Severity: Medium]
+Does rejecting poisoned high-order folios break soft_offline_page() on free
+poisoned HugeTLB folios?
+
+If an earlier memory failure left a poisoned HugeTLB folio on
+hugepage_freelists (for example after dissolve_free_hugetlb_folio() failed
+due to !available_huge_pages(h)), PG_hwpoison is only set on the head page.
+When soft_offline_page() later targets a tail subpage of that folio,
+PageHWPoison() is false, get_hwpoison_hugetlb_folio() returns 0, and
+page_handle_poison() calls __page_handle_poison().
+
+dissolve_free_hugetlb_folio() then dissolves and leaks the folio via this
+return, so take_page_off_buddy() always returns 0.  soft_offline_page()
+retries get_hwpoison_page() on the leaked non-buddy page, runs three
+shake_page() retries, logs an unhandlable page error, and returns -EIO
+without marking the target tail page poisoned.
+
+[Severity: Medium]
+What happens if a second memory error hits a healthy sibling page of a leak=
+ed
+high-order folio?
+
+Those sibling pages are left with refcount 0 and no PG_lru, PG_hugetlb, or
+buddy state, so HWPoisonHandlable() rejects them with -EBUSY.  get_any_page=
+()
+exhausts three shake_page() retries, logs an unhandlable page error, and
+returns -EIO, causing memory_failure() to report MF_MSG_GET_HWPOISON /
+MF_IGNORED and return -EBUSY instead of 0.
+
+Because memory_failure() returns non-zero, x86 MCE handlers such as
+uc_decode_notifier() skip set_mce_nospec(pfn), leaving the newly poisoned
+page mapped present in the kernel direct map where speculative accesses can
+trigger further machine checks.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212000759.1879=
+770-1-jiaqiyan@google.com?part=3D1
 
