@@ -1,100 +1,96 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B84C1606A33A
-	for <linux-mm@archiver.kernel.org>; Sun, 13 Dec 2026 10:39:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0514B606A31D
+	for <linux-mm@archiver.kernel.org>; Sun, 13 Dec 2026 10:39:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KoHXVxMi
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gJZ2kljD
 Received: by kanga.kvack.org (Postfix)
-	id CE6C86B05B6; Sun, 13 Dec 2026 05:39:08 -0500 (EST)
+	id 063E16B05B8; Sun, 13 Dec 2026 05:39:11 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id C97466B05B7; Sun, 13 Dec 2026 05:39:08 -0500 (EST)
+	id F306F6B05B9; Sun, 13 Dec 2026 05:39:10 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id BAD666B05B8; Sun, 13 Dec 2026 05:39:08 -0500 (EST)
+	id E1E2E6B05BA; Sun, 13 Dec 2026 05:39:10 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 8D3776B05B6
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 05:39:08 -0500 (EST)
-Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id E8F04120DA3
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 10:39:07 +0000 (UTC)
-X-FDA: 85538612334.28.8F75F85
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id BFEB76B05B8
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 05:39:10 -0500 (EST)
+Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 50C79C0D9C
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 10:39:10 +0000 (UTC)
+X-FDA: 85538612460.17.395B572
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf22.hostedemail.com (Postfix) with ESMTP id 4D5BCC0004
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 10:39:06 +0000 (UTC)
-Authentication-Results: imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=KoHXVxMi;
+	by imf04.hostedemail.com (Postfix) with ESMTP id B4A4E40006
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 10:39:08 +0000 (UTC)
+Authentication-Results: imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=gJZ2kljD;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf22.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org
+	spf=pass (imf04.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797158346;
-	b=KN3L93zIvg9NcmcLN6R/z+sKNSwpSqoZeP/TlhhxW9/WfQi2/oB9HnFTBIOU8jy+xw10xH
-	09n9qDRwRN+a4JqQ72fvbh/AOdgNIOA/IqzXomcKm9d6oWLI79pJ03xf801aq2PN5l+i3j
-	08Y+YwIPYZktfcBzHt9ebt66GkiLDNQ=
+	t=1797158348;
+	b=Oj2X7LpRUSa/0Md+VRtGHH3LNwdgBUGWvjuXZcTsHmz/Q9zyQdMggdfCgsZBC+RVDqwtpt
+	FMoeepy3/BZRz1MjvhFuIZc554U3BuRTWMwfhJx9ootS9GGZrl7ttHhIGd+A+3U2u3LTT9
+	P8xf+T26Bxfigf+4ilvnIls5Er/IsRo=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797158346;
+	s=arc-20220608; t=1797158348;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=+1cCyQnIQIBqtI1GDwavf4QDQJugx2t3R5R5V299eP4=;
-	b=g31cmZBHpLVUjlAfCOXfrVTUlaXf+jvgu5DqfSjmjkLhNf+KBWQLmOzX2NZB4ZPFU49xLj
-	T/CGHkK4Tecq979ap7cjy8iTBgq3kDlsz7irsghlMVyOjp2JtQRDiQDE0IjeHo3nYs0Ccu
-	aOcUiLhXL1ogh2kC57evSLmx855Eixc=
+	bh=tUnuFLlDzoIagzM8PbkY/t4Ocq+b453J43QpoSSDsYo=;
+	b=VWJtCld9nobt8lQZT6oS1fdSwB9cHBj6eMQMIXXnikppanvIWc+6mUuEj1sUFIXB+1ghXM
+	WWQMvFua7eADl0DM2ALM8UmlJHzW9Ngta5sNgp5z1u0JTMMfqQJjCZSQ5N91KYjgEKWUgg
+	h8dkiI3o4slqfjaUGejLK+VKKlzeKn0=
 ARC-Authentication-Results: i=1;
-	imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=KoHXVxMi;
+	imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=gJZ2kljD;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf22.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org
+	spf=pass (imf04.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id AD3AF4352A;
+	by sea.source.kernel.org (Postfix) with ESMTP id 191474352A;
+	Sun, 13 Dec 2026 10:39:08 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 180991F01562;
 	Sun, 13 Dec 2026 10:39:05 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D202B1F00936;
-	Sun, 13 Dec 2026 10:39:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797158345;
-	bh=+1cCyQnIQIBqtI1GDwavf4QDQJugx2t3R5R5V299eP4=;
+	s=k20260515; t=1797158348;
+	bh=tUnuFLlDzoIagzM8PbkY/t4Ocq+b453J43QpoSSDsYo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KoHXVxMiJXqx9pB+f8RrfBbZOf7DQOYLT1d6KOmc8Xcvwkilvqe4FGI4JhJ5m0kFi
-	 XVMuXwgGEGB6Lqyg/o6jHF+IyYvc2yksXOk+hm5RmdYoLsKE5VOvcbBP2DvM0J7pTq
-	 NCAy05GmNRYz5jixK5gmFLyFiqMW0SUJPE5sQ76jwUoAx/u4YoFVHGOnRdQyRjToZV
-	 MNmYM9GkN/2qOtkEfYpdsESL1VLI/FJYaXtsuBt83onNcx3vn5KQZV5xIHvz6vJdkX
-	 k/P2C6s5IlwQ8GMJ+TsHoexOfPIR8bVPucJ5/cFSmEj0Y0ZYl6CRCsHMsl9Ba6CpTG
-	 ZOT1zlRIPnppA==
+	b=gJZ2kljDplZwH4CjVAxijQ29cc1g/G7OAvmFYtahWBMtMZs71n0JGDeXzLwT6VZpz
+	 oTO+i8oeZtcQiMpcjAxmnthkcNcwnPIqVbWuBpO/LQ9K7dRx+Qsh8LJRO4CbZqZKJi
+	 aZCfwYRA9I1WIfHgG7LzRErzx6VihLV4c1NFMp2Pw41oo8bOeuVYByQFOQS6JH7NZT
+	 YLeOTVC7Gov2Q1h0isdy4KlOm3I8csJUYyTqFt7HvVpb7SyCw2/avBxlcfqegeHXYT
+	 8PDXSBcdp4I/ENhO6VOJBdrMDwxumbtf5jCCaaLanmiqL40QiIRIoZKj3vJnMnaadl
+	 S2zalQl+DVR2g==
 From: Mike Rapoport <rppt@kernel.org>
-To: kexec@lists.infradead.org,
-	linux-doc@vger.kernel.org,
+To: linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org,
-	"Mike Rapoport (Microsoft)" <rppt@kernel.org>
-Cc: Pasha Tatashin <tatashin@kernel.org>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Alexander Graf <graf@amazon.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Shuah Khan <skhan@linuxfoundation.org>
-Subject: Re: [PATCH] kho: clarify that KHO is an expert feature
-Date: Sun, 13 Dec 2026 12:38:53 +0200
-Message-ID: <179715832013.737179.15516626057112553256.b4-ty@b4>
+	kexec@lists.infradead.org,
+	pratyush@kernel.org,
+	liveupdate@lists.linux.dev,
+	Pasha Tatashin <tatashin@kernel.org>
+Cc: Mike Rapoport <rppt@kernel.org>
+Subject: Re: [PATCH] MAINTAINERS: update mailing list for live update
+Date: Sun, 13 Dec 2026 12:38:54 +0200
+Message-ID: <179715832015.737179.8439643830619113342.b4-ty@b4>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261210-kho-expert-docs-v1-1-5dc14bb88f7a@kernel.org>
-References: <20261210-kho-expert-docs-v1-1-5dc14bb88f7a@kernel.org>
+In-Reply-To: <20261211042352.276765-1-tatashin@kernel.org>
+References: <20261211042352.276765-1-tatashin@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam04
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Rspamd-Queue-Id: 4D5BCC0004
-X-Stat-Signature: 7z517gdio49nks585qtjnc6jiz7ii3io
 X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
 	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
-X-HE-Tag: 1797158346-200249
-X-HE-Meta: U2FsdGVkX1+k/V70RzmvT6tHZTPMeGedo1IVV14Fl59v5wbPbz8335FcrcHlIxtAo4kzyBJZVJl9vhrHfT3agBaHsAIYAVjNgme1F/9uuyhje2snrhXTR7oIWxZurGqUqAsowAecpavTKZZTqaTs696UvWQqKQND2sjiWODHGp5e64DtuTP4GgX/pgrfDTzr6ZVxShrJWLogpHfUeJtPX6YoLSDniS+TpU3xa7yrk+kkOvfy0jzHEQB1gwTv2uxTwS9dUYEBOkKKqYrzyXI/2RVBXyUv/sk0+gbkvzhaNKmqE2lYx2i+xoTlLsVd+l7L8JgmR4aGkH7sZzjMVwwa8suygFMGhqwyRHDMdVrul6nni2Sr5Dwh6Jw/RI7Jv6kntMs3f1Ujk7aqeJHY1OdVvjDZoCWXw+JhEzu8TfWnRB1+M28OUE/m/M2SUvsodlxpl5x2SInR6iiALRGqFxq/HIVhuTAMzIr08DZmIkKAouC3G5gwt+k7Af5o/ExyRCgTm4VE+LauMmGcebe58133Jaxc13BKJlSZXNOZrCDZ6G14aVK+J2Vbt0+8IpdkrqbAAS+rUraDY0Qtjx5Bjd6vNTQdZAZJxdd5MH3gxNlRTO2LYi2dhVOSWd/q+XzwpfxQ3DMH0CBkxP0vrlIoMVpfRiE5a5vyctmhjAEqI1b6045dYq6p4/+KGtsBOfdDaa/Qt8nPLe8nD+SUwehTX+BLfD7Fycv+iBsWmWOjRm/EmeAS8u9ELZ7alGOMcubwxWgDE00dYEf4Fdt8Qgw4bdBbKULYZiYOwaRrepatvX/+OTHIL9/3t5zcSQsbBFQhpn72gXIoa2nWFbXDKrXzV10eeUT1MwA3gpwfROr2OEVykc4Udl40AAhuY5Tuc4qJwxmWVFQyoPD9QSgLO479QTsTwhQLHjY8AYoNTEVzSMjRzkgnehLXaLjFAaL9s9pEebbV693Wqq2RYqa6IyZjdwi
- L73dn1/g
- Rcng4vvhg9eeb2MEwjOIHJuzYoCKyfH0T6gt262trUvh7N+4OYZDP8EzAJoN7Wj1zNkMsFypDBw6zZPoDbTt03ldGf5sKhgif41AkM6I+7NQ7LU10BoilNAjuHl9i2FJTQXWtzaUbHw5abyy/9fsvovv3wVCLo+CwQTRB2ygOSf3QZIBa5FwW8BfVvwl3YRYy8/+vdL7kjlHVJxZm/ll+VULMBtcezwAiiggoZzhIXQIonwfY0ezQtSN4CYtmKp26ka/vK7EtZ7Fkx1Kig3kDjo/qYuL5rtt7zwrniw9xMuqzJ7LepwW1S3FSAEU/44AMt1xBquw5VIPwfiVjXa7MLSLS1k2dcvOcSaQ1MGHZxv0im8HrVpqVTh+VNDk6YdYPbRdXikPXjfWJZsrdclyHh8Yw8lZEo9MYivCUZCG5LSvdfMjn01NznXTKdRC1+ktNfdlzEbNInlVWZbEp4bfxVKN4EQ==
+X-Stat-Signature: az8fj65bhuyp1766iy83379jf95wr8sz
+X-Rspamd-Queue-Id: B4A4E40006
+X-HE-Tag: 1797158348-492050
+X-HE-Meta: U2FsdGVkX1/LykMs9qr4Nn8B9fa4yWEFUvNLDl+Rof4pbrdlksuQ5sU2tqF+qoN1gJBXNx2LZisL1xsu/kPn1y4cjh2E1AUV1AOJ6jIqFm6xmnNsvC1tJGXEMbd7L3IYO1hWXR8AuHeqFVqzrU8V9pmLoPBayg4vIDgIeihLOqBPbqfm4bpwS4Nsd2qm1rDFuXj5JOeuVpMZ3WEW0Uet3Wx8Qpk4tQHstr16lUum+k6OxQLpY8nwTp2G+8LYyTSR9tm9Pr65cyWQe1M5MafKrJGNIFsmKhJc3eJleqFg7JyLw0LhRDiIIMsnpziB8+CutyahXCc0AZYfqar93YlHRqLUZrIdrAoRjFgIs4GF4FH5AwXXSrJqmydHB8/yAkBeSzE8d+Xp34Kymete7jWkWcqEjIEpWuSxL1actG3GZTqKPsuTEXDNfGedq9T/FjiaTqylWmaqKLfLTLjn1IUUT+WydIwWxehBO+v82NcZx3804y3TGJA7pcwnM3ANJjb8zN1CP61sLa0xrO9CWwS2tZ0mr0Cg1CffscII9/TNa7v5XKvFqvGq6Qoqu+VvobLNB6kE3sATLFxAMynbY3k9ZmuKlyUjnuXr9HjES27YIom5G3xI0C5ybtON4GvEpyS2quK0WZ/sYZSs31g5EABvdB7uRphqkPnU/Z5gFNrXF//87LqD0gPEqHo7q7PnBQihzB5ul1nqAUmiOh25+iIF8whp5gZ8Z7u96VMD7Z20mebm/yCqQ76PhgyLCD5hg3KpIGTkMadF6XiYYShaB9YxGj1ksi8M25vIzx8TVecVLCIS7ZBHRijK7fNw3+bYwquqiTYObA555SJUOv3ErfugUKk3jqCKYTyzyrRoK+xq012FJPljjFxp2PEmwDJe1upnAcPyDgVo7jQsHW/zLnZqtNH+Dw6isQVOX1uhbObxX0stNuVtQRIiWZdzKel5xhqzvSb+XHrf8liIrMpfvur
+ t0afaWy6
+ 7FkKKT43sjAx+OGToRgwu6d7DVZQc5zBqnx1I5qEc9VJ/alJO0cHmx/vHNkQTzz1yjaZsgv//+oY46IC585tGXoiUZ4w4qjOaImxoIZj2Bqo/DkBq0t4OU4KK9Iq6Edk8v8coHoTigGocb7f1JhXFPUarD1c4EUGNCzNaLcrGAUblgeYpOKf9IwUTNmGzOoycmmD/Q9Q50x7IIfXMsKv/FJgt+Y7t7DLENBStkCfimCtJERVuAEY0JzWsmeO0Px7qGp9b/EEXQuEYHV8NvfgRVG4KbKqAAp17jLRy1Fgfq6W64d1e3jQzeYFud91bC+PnEhyREnOW6j99l6zl5FTa60f+YyXFbO8pHDOZB6172ZBr7BCjrN2Fj5TUQr2zZDYUK8TH8E9dyFDHe9htaR9rrGffF5C1tpd8xf5nvAoAUr0iSnvrvA7hzsWKtZJsJEFESqf9UjSd4VqxU4zYbmggflZhmvEGL/atHQMqe/lNHTX4PcOqqxhwnFt0y7buNrw1VJEskce9VdZvaZ9ZFDL7KCZr2g==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -105,20 +101,20 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Mike Rapoport (Microsoft) <rppt@kernel.org>
 
-On Thu, 10 Dec 2026 14:13:52 +0200, Mike Rapoport (Microsoft) wrote:
-> KHO can affect workloads even when no KHO kexec is performed, but the
-> documentation and Kconfig help do not warn against enabling it by default
-> on general-purpose systems.
+On Thu, 10 Dec 2026 23:23:51 -0500, Pasha Tatashin wrote:
+> Live Update has a new mailing list at liveupdate@lists.linux.dev.
 > 
-> Make it explicit that KHO is an expert feature for controlled environments
-> where its impact on the system and workloads is understood and tested.
+> Replace kexec@lists.infradead.org with liveupdate@lists.linux.dev in the
+> MAINTAINERS entries for KEXEC HANDOVER (KHO), LIVE UPDATE, and PCI LIVE
+> UPDATE.
+> 
 > 
 > [...]
 
 Applied to liveupdate-7.5 branch of liveupdate/linux.git tree, thanks!
 
-[1/1] kho: clarify that KHO is an expert feature
-      commit: 65d11c668aa43cb4f0d4f336b39998ca2c365b75
+[1/1] MAINTAINERS: update mailing list for live update
+      commit: 8ad30ce520950c6fe544a38df7762a007ec5b5dc
 
 tree: https://git.kernel.org/pub/scm/linux/kernel/git/liveupdate/linux
 branch: liveupdate-7.5
