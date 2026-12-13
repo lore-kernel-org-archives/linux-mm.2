@@ -1,95 +1,115 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id F24AD606A31D
-	for <linux-mm@archiver.kernel.org>; Sun, 13 Dec 2026 02:41:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DCCA4606A31D
+	for <linux-mm@archiver.kernel.org>; Sun, 13 Dec 2026 02:51:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cqMZ/vs9
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J61oJ6Io
 Received: by kanga.kvack.org (Postfix)
-	id 20C4D6B05B2; Sat, 12 Dec 2026 21:41:07 -0500 (EST)
+	id E5E3E6B00EF; Sat, 12 Dec 2026 21:51:01 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 1948C6B05B3; Sat, 12 Dec 2026 21:41:07 -0500 (EST)
+	id E077C6B05B1; Sat, 12 Dec 2026 21:51:01 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 0828E6B05B4; Sat, 12 Dec 2026 21:41:06 -0500 (EST)
+	id CF6266B05B2; Sat, 12 Dec 2026 21:51:01 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id D39856B05B2
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 21:41:06 -0500 (EST)
-Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 5ACB9120284
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 02:41:06 +0000 (UTC)
-X-FDA: 85537407732.23.1CCE65E
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf25.hostedemail.com (Postfix) with ESMTP id 9AE40A000E
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 02:41:04 +0000 (UTC)
-Authentication-Results: imf25.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="cqMZ/vs9";
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf25.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 56F8D6B00EF
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 21:51:01 -0500 (EST)
+Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id D447A1A0253
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 02:51:00 +0000 (UTC)
+X-FDA: 85537432680.29.6237555
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+	by imf28.hostedemail.com (Postfix) with ESMTP id 33CB2C0002
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 02:50:59 +0000 (UTC)
+Authentication-Results: imf28.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=J61oJ6Io;
+	spf=pass (imf28.hostedemail.com: domain of ritesh.list@gmail.com designates 74.125.82.172 as permitted sender) smtp.mailfrom=ritesh.list@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797129664;
-	b=z0MDErMB/8Pk20vfK3HAh7fuoPge52wlfm49D2Iy/PuvHU0sjgGFSPeLsf+9L01onxXQyJ
-	N/hUIanK2PPOxkdyoxq2e/y5GpkVkvzIzqMJUysm24ZclamRMHzbaw4To29khcQTAdlPbM
-	OBM83wFdz2f1ou7fHFFH9bWerX/zSxk=
+	t=1797130259;
+	b=3lpVheqjXtyh2pQAsXNbqQKJUhrGC9P3Yng7LCoUIM60pMJdR2GxjdjwtPO/iJWiSI2Lf9
+	7zGKMCYg808G7xu/+2Qh0jvnXtP2vX2fUSelaiWBmC4ygC5EO6yA1kSx4ywQM3/+VrGXVy
+	H/a47s/GfNRxR1imZ5LwYp+M5L41byE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797129664;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=y59KVxQoyBaSWLZmXkOKZzRUjZg722EhkBkPVJrs4Xs=;
-	b=zYpsT1ctRwZal08TQ2xRyGek3ll7rMeCUUvSIN5fXwqyYf1DdRU/dc4Ow95uoHQj4T7EmB
-	ee3rzQ6k47//vtiGOmP4Zi6QohP470zpy8jyR4mui2Vh/kirmSEYvecGCJE1cocyAX2x6f
-	kY3FjjN6GllIk+pbj9GsbQwEuhiykQ8=
+	s=arc-20220608; t=1797130259;
+	h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:in-reply-to:
+	 references:references:dkim-signature;
+	bh=fbAr9Rb3ygsnfed6bypS8H4Iq1avK84hPrNoeTsDXq4=;
+	b=bhKvIz3JpTsg/+sWUH96zbFcTplVitq8EADoQb6LYU0kfwb0xyz0Ml5XzF7KS8IFkWoEDx
+	cVVDELSubVMxDD/zsj+FQQ89JdW/8hv3onDZl1V11WnpDWIXRbPfyw5SoWUFsOqeP2exHb
+	KiO6fUhNMENHmz45JIlfxtTQS20Dqwk=
 ARC-Authentication-Results: i=1;
-	imf25.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="cqMZ/vs9";
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf25.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id BEAF644262;
-	Sun, 13 Dec 2026 02:41:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 480F71F00936;
-	Sun, 13 Dec 2026 02:41:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797129663;
-	bh=y59KVxQoyBaSWLZmXkOKZzRUjZg722EhkBkPVJrs4Xs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cqMZ/vs9vcyMLt/DH1GC4AoRFj1/xNTZgvffYOLWJp1Sujv6SD9+xIPU+TloGhDxL
-	 RIz7lklOvLLO5s4WR/Qk5zLFI6/JsDCG+nDHrwjBkf5VEYEVthOJ41m9P26SjaN3+f
-	 31d7la4qbcxr1V56/BHu5DKSJmS4HrBXy230KYfLgHUTd9twWwKtHI3l80LtRdEiNn
-	 2gZqt2qGMNVE1eg3SFjAmOK3XXEyA8DcmHTU/Zt5Y+6CgM9e1eRtngvE48MS6SS05/
-	 17czVUwEoOUQW1FJhf7peJE7T1l3xJ2SvjrO5vN3dkMwWAmmRkhJAfJd+yO1zViDME
-	 kXnMtEcNZ+hnw==
-Message-ID: <sashiko-outbox-266235@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] mm/zswap: make zswap_pools xarray lock IRQ-safe
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Masaharu Noguchi" <nogunix@gmail.com>, "Johannes Weiner" <hannes@cmpxchg.org>, "Yosry
- Ahmed" <yosry@kernel.org>, "Nhat Pham" <nphamcs@gmail.com>, "Chengming Zhou" <chengming.zhou@linux.dev>, "Andrew
- Morton" <akpm@linux-foundation.org>, "Jianyue Wu" <wujianyue000@gmail.com>
-Cc: linux-mm@kvack.org, syzbot+8c0d16449ca24f4c9d82@syzkaller.appspotmail.com
-In-Reply-To: <20261212-zswap-pools-xa-irq-v2-1-ce8a498b9797@gmail.com>
-References: <20261212-zswap-pools-xa-irq-v2-1-ce8a498b9797@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 02:41:02 +0000
-X-Stat-Signature: jtqba7cbmfjaq979exhn74cecdcokcbp
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	imf28.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=J61oJ6Io;
+	spf=pass (imf28.hostedemail.com: domain of ritesh.list@gmail.com designates 74.125.82.172 as permitted sender) smtp.mailfrom=ritesh.list@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-389abda70cbso2835658eec.0
+        for <linux-mm@kvack.org>; Sat, 12 Dec 2026 18:50:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797130258; x=1797735058; darn=kvack.org;
+        h=references:message-id:date:in-reply-to:subject:cc:to:from:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=fbAr9Rb3ygsnfed6bypS8H4Iq1avK84hPrNoeTsDXq4=;
+        b=J61oJ6Iouy5FJA6HyocvABGWd+K8lx30R2lK+vjMdrqhLPGp4UKiuuTf5H0aJzbZ8X
+         mUP6ISAPxIGH1HQPzUq6JgYcTWeEBODv/xsClSL1kdqsbSwzyiurdBI2q1x1gONjTv3x
+         DJLNiogmr1K1iwbXAFNIJDiTDIhWvEw7MRuQ7Drid281/oLQLNTne5VNDdD/DBJRGx/Y
+         lcze3K6QRLP4iDJevKZzYQeWNn+AUzXkOxjrSBmiuoeee+E2XRYQwQmocjLwM6rZwwKv
+         AddFvexoPU2AMTSgNtKL2wtVqO+tUUvNqO3OeHHOFEo8RL+IV2qvUCch83bqtumcmq2m
+         6gfQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797130258; x=1797735058;
+        h=references:message-id:date:in-reply-to:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=fbAr9Rb3ygsnfed6bypS8H4Iq1avK84hPrNoeTsDXq4=;
+        b=H7HmQIlS8KKKbDuMliNGk/gv2/jGatM3TbQs1+cDktfTWQCK8j+5jmfFhg1OGpyBun
+         zNtG3EZMyxIMo039K546xDzcB22nbcotMlMy+obw/YRF9N12/elzHJuwvIxGoCRsucAi
+         R1roL9v1S95fWT5Jguj9fA39tFtijjZ1lQ45gWVtudmxIYcUqTUSsE1SMURgIYUzgx07
+         H4jcf4VBqHnqd2NTiE7MGjPNuKXQybx+hLPO6K+QV09NQEuflprNShGKrXW5gPZf2pRZ
+         /5739byvZndm/BjVjwlxJOo9e9sRgca4NUoVuUo0Em0JwYyypH8gStRam5s9VGPGG0lJ
+         R7tg==
+X-Forwarded-Encrypted: i=1; AL+hErEXYdsZsHlBhjjg/0d4A8Mrc74K/L5FpBCLnGEXjVF1zyNVeFiBcHgc4DG5jPqLoSxGWYvNpgUTFA==@kvack.org
+X-Gm-Message-State: AB4q+uFYmCzq0Vq0XAcuFah3ZVE4PXa5KrYWEC3yLRpfim4FrXnvWdCK
+	JSVRPw5qDzTa0NfiIYOcFppmcuKBl8rolQGDc6XC1DDZ2xifFvHBpxzn
+X-Gm-Gg: AZFdTZfwCcbUL1dxJEEGT6Ruj0J0k8mBkLNiCOtmjDEfHd82ohbOOsDcNxQDbTVrcIl
+	jBMm/l41yVpgDEz/S1qDiaJqS4WZ8AcqkAuwAV9qXzgHTcjHpGPwVW748H6aqX6xQtmnWf6IIvP
+	T1GVHGI8zBttQGhbMnZVNSOh7DHSuSnZyY65AgUtKBmZPzTYbEPUjKZMNx1HD80XcN8+whlkeuL
+	XPgGV3Y6jviwTPk5OR+8NonlwBU1bikLqkubK3dwy91d8NmJrDBWA6Hio9yXqNVPrbK9H1v0Vnr
+	OIVJpzK69Z3e+6r9yIn9DZ9vSJrprqlPIlRakwdmoaqtfCGAGaDIGYLg2OKypnY0xc0SFO+ddEp
+	gJJtzqcuQpt9vMPUx91SS6xdXJFlwq2+f4lsb4XuqC/BpSAEMXZNiOZUMxRlQdXQQXbXHv+4Fny
+	JWYHzKwHuxOjzI0q6vgNt2tJMa7Tx7D5kk0AJ6RIT/8J8f6gJz4+SoacRjFpM8cf4exPMpntCZh
+	d0ySTZbMK0bbJKEdoTNgzvTcFg4tdKTGILf2+lRX21d+YoPwBeg44S04Cw7W5/wDwvnUyb1bu4x
+	5PxoZB+FVHb/b2L/Ag/7e6+vLAA=
+X-Received: by 2002:a05:7301:1699:b0:385:5b47:8aad with SMTP id 5a478bee46e88-389f63cfcdemr2830763eec.19.1797130257594;
+        Sat, 12 Dec 2026 18:50:57 -0800 (PST)
+Received: from pve-server ([49.205.216.49])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76daffdsm16218787eec.19.2026.12.12.18.50.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 18:50:56 -0800 (PST)
+From: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+To: Andrew Morton <akpm@linux-foundation.org>, Muchun Song <songmuchun@bytedance.com>
+Cc: Mike Rapoport <rppt@kernel.org>, Madhavan Srinivasan <maddy@linux.ibm.com>, Muchun Song <muchun.song@linux.dev>, David
+ Hildenbrand <david@kernel.org>, Michael Ellerman <mpe@ellerman.id.au>, "Aneesh Kumar K . V" <aneesh.kumar@linux.ibm.com>, Pavithra Prakash <pavrampu@linux.ibm.com>, Lance Yang <lance.yang@linux.dev>, Qi Zheng <qi.zheng@linux.dev>, linux-mm@kvack.org, linuxppc-dev@lists.ozlabs.org, Chris Down <chris@chrisdown.name>, Alison Schofield <alison.schofield@intel.com>, Michael Ellerman <mpe@ellerman.id.au>
+Subject: Re: [PATCH v2 0/7] mm: Generalize HVO vmemmap population
+In-Reply-To: <20261209215512.dab363645ef8b957c52b845f@linux-foundation.org>
+Date: Sun, 13 Dec 2026 07:58:32 +0530
+Message-ID: <se01ud67.ritesh.list@gmail.com>
+References: <20261205032627.4745-1-songmuchun@bytedance.com> <20261209215512.dab363645ef8b957c52b845f@linux-foundation.org>
 X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 9AE40A000E
-X-HE-Tag: 1797129664-225028
-X-HE-Meta: U2FsdGVkX1/YH35oj42pdAuPoLVgWtoPiGpJ1UC3rDBHX7+kUrSt660efq0Z8M6x4zFWXPz+016QSPN4xn9wmCx3+7PwJpTeKvC8g03nSfVJrGA/4rP/aAyggqY6mOz/LztqUmvDwaJMnMwZuq5i6ZF+jq2uYAtVFPHWIHHzfzQG4lNMn6OLYen/HAoLHA2Fcx05LnsVnGj0XKpLibaIukoewHn82VxNpX0Q2TjvkTNGOQRsLFhPV+2dEJ9DE2IwpjzL7MhUzNwVsrfn57ZcoVGCNp62AK4Pidp/OznTboS6elkm5Vmxpq/YxFO3nHb2ZK+nUhqhdyafmO2yGVJGcODK5LfZdg9Jnhbn24WPtIl490itJlSuaYK6ZqqM81xVKE72XmlkvAxnvyUqXfTdaJsGbtfrHeQRsfw/rlct5YrItrnlbZoy665k6iLNsi6pLk+1hp86dssb2EWPRQ86PPjE9f3RdlDMCJMpsvrEAVUH2WU6NN8riPFqeQ65qIEAUiDaom6lP6JIydGBvwy5flNYOnFQmxWPS8+YcoezaV21VnwS/O0ce9pYYbFsxgJqSB9DmnnopMsOQXOzCZXPLHxzSo+lJL1TqivgASPgfOG3Jg/V1mWybJZfBEDCcwiwjpV1OjB5HNStZWKTpuXhiDdXmrEjaHAfH4KJY6OS6CH0TIOtzWTcnoMnj+x+RlJACDxOnhCo/gw34M4HkVZgJIIxzNX7trddj6PXAzRy3pb5WjaiwH3kQ5H0ePS83lTwWVwpeq0n/lcJXyQkTknQ4FjeF+PrxYIXPpGymqnOYcro1yDfo7YDupLQhNVhhbCjaKqPtqY+LENR038XJIi+DXt4Mm2zlPrdPBFBnFql9m3iht0hvNkRsT8H3eRyT0vARDVJXP8TO8EFrT+lGYVXpkFT0LQSFdoq3pvXodr8rDcCEQYH6kw1jqktEX4WfnAlvBvKK83mD3dqFx7eITh
- sYH4/2BE
- P26qRo+HRYN+jAnCj0I4jN81ZpDbtxf2uXw7oaXdHYFom07Z2m2s0MeetPwWSBRakObiINCH8B5WSGegy20yQxwOwxIKp98zEuPHEcdfWQxKZTtDTxTBXyPXg8nOguyKs56YEQPELM/QxqDu41O5EmTU+dMZXcHg1NtSWMz6TuOl9NNPI/aITz9TRnw0SslhXkjJKqPEhvEn4zqftwMuJdBN2ElMAPt+j/btCMmIJA4q3xsJGEMOzrzqlh9MOYg+a6mA8hJi0xNGmQkAv4GI29H5CR+PWlvFstkGjNViaLNuQrJbIxQUD+AgmeTBmGbXTCEDfkbdW+jCWp5kX5ve7VWKDq4ETt2jEtbbfEwUpUJ+UFLxwDTQh0ZoJieJLi+3r+vFO+3nJ0JVJAyWzqx6UlZU6a0RmUYQNtRhOZ0jmF4hB1+BueMoP4j0GK06COoTxkhX68m0/pX1NvA1e4E5qPwuQhzRZqDoYSO7szg1p3cc+jwkCVkvG97z6g8MKIbwhkoO+doDurgFU0LCXWtxwaaJTYEQlDCq6qw1ob495ZJcVsfivufBywSpnoZJiMW7TM4PKhq58+1tBejXXktbspOW6UsQSMEM8iS8Vdr77KacBrt5nzVfcpjB3xmevfsRIsmEx0bsod6DF6creqQnO/QUHgkSJBSyPMqv4bTklvxbjduHriijrORjPRbfVWAmp5J32KCW8bld5mduM3c+yr2wKbo8QIKoIIdzDgZunPG6I+0HxEfRhoeYQEEnoI3zQjxH3o+MQN9VF0uw2rPwAALVl4p8xhISqdnXCz9yKVw5gbGmc8hku/5WbJ7QHFOp8wyZQkenb51qS0DBHa7HQhkom18TstZxeiZn/NzK8fdmZoiGWavUhjytwmMtyktNass8EM34NhD9ayPrYHsNZ9aWuPJpHguyRH5Qi4t3m0MAF+sSpyHJZXgTqoyIAp/XhauvgCKgoA8ouS1eW6xzGlDUrQC7E
- etc3rNiV
- I+K2C8jKZu9qb+SmZINtqjob8EccC0ZM+rKZNRU51RyRl8QKv2eTzdniSSeOjOO+ClOgDaNlSYJtdYq0sImo1DsNw0KiAH0p
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 33CB2C0002
+X-Stat-Signature: rijjr9rshgty6pkc7cid1jf7z3fziny1
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1797130259-83676
+X-HE-Meta: U2FsdGVkX19O2XoCGaC9zwgylBrez0RvfcKldaLuP3OMmjgO8HIFF4OKZVMme0Z2BPtMSFTNjYS6mNuG0rmbLZMcjN4rii7NM4jttJf+Vhq0yxh3m4hyyB+JcN0AM5AbvAyIkeeniRK8KNvoiOShwESWg+cBUmH7dhyEOUVdRpSiDmQgAPdUUbrtdmkY+z/kl38O5oOLr6CoenxEGpyOYdi9zcus71cPtk9khFwnGnT8qSDZRYjRrQLSRyqU9i2F42z86/6Id1vxXV+c1TRwDM/iKKQ/gM9XXgN+WrNKYyG4CM/l5X/waDhTCEmI7EcAV+y8QLfG7KWSoarPE3eGo8ZrQczGyVk/8VasAt3Lgu7X30iNb/3VnKR/fptlTJ8w7Ed4vKWxFOcMpR2AA0EJF/rItsoxDQM8o+gowSIn+4V8gh2eN+D4kCh2MvWmYneuPR0uL8X72H2vUm8mw+0fbZwq0L170Yg7Xa8kAqTaEzJIH8i3PZqoZuZ8iTWh4EjiHzMaceiWWX06khjEWCaiXuOH2M2wvq4RGt3IrFaYBJSl292r+RYyF6KBqKXLfCFs2DRCnvgmwJx7YyyqQXXDLbmLVYm6bC9TBPJgpHnPqdQ17uyKTrxFdMpNmT7oTR55Yxl0YcIlGGA6ZU7Tz8ZZBRDWacyeu/5K5oDBaVUNDP0hR7LuDHCeultowjsxA4UlSOknBWJlClq0qTBZ7AgwsiDLtXUUChVHb/K5An7Pd1LWwNmQkaoamll0vwktccStjDqdvh7b5hzidwQCMeBauLVObP1edZ5bXgJKkZVtIWs/4XrXQxtdbadkpfxjt380ARPT/KW/8o3YRr3o82ttqeItup8HmpOWTHOpqVpzH+q4KBKfb3Qq/OA6mnjtBPxTf9tTT5Yeeg67Kuttm/AjVHNIsUFDr/AbtMrnCkW+GkU5/zEadEFZMiWZGXzY4j7hjZBdswR7X7UUcTB8hSv
+ SjNAJuJa
+ QKoX6gCRpOcZJX6RWASPepCk2Rgp41qoblTlh2qHTLoMpSfEfVDUyHmoFGt1Jwxa/FWS+9ph5ZXhlU6u/ZpggJsTMQpPyY8afT85rPLc87m5v+jKsDHAjOp9Z3ZgWNqGSRg6ylahuzeBwugBFjl5iebuL4KF4YrucMmVo7+/ETaHz6SwG2RWV3v0vWiczi3vHTKelrr6WUAJCwRYt0WENf53UaR2SzOzLOaJgAyV6U8bgbgpJzB6MQiN4XvW7eK7HIEvLBiLT9VW5ZsjilRqwjDcTMec2HzKAtCBI5HChpqnox+qGHxYOwEJw2gqOHLE4IL2RNIz3DpN2fkqaQb7HI89YtEcqw6AHrjp3YByf/6VbpbszDEqBJAe2ZmjchMWnlfjRuGA13sA1ipG8IEVsiFwp2ySHB3VzxfjGLurDCND8PhkSFqqIYa/impj3FasIuUBdsJ38qELVgCpZ0nQ4DATFLMQyVf82CN72jPT9FtVdOVxaBzcQOuizqWJfrlobJ9Osy6ELYdr1OjYABbK6UW6wN0ddXJPYK89p1F8hKNI9Hdbeh+u0KHjkLDZYRrgBiwfZAuO2bREAjFjXVzNujL9UAsjPmTObJKoDcIjFHOEcds2F7Fc3+qFo33ZMwh1JJeHzXWO0vNCq/kkxfpoyWmKQBj8gSCRX88m0suYbgHmkd5ip+HDeGKcmsm8KgC5Hf4tJY6vk+YG37H5jbfQs7Kk7yxVOH/C9fqX0V+eZZohTR7zDa5CBplYoVpQCB61GKmCrYAm67Cvsysnqh/bukKFvbaRnScMwzKWhqW877JnPdJirjzaD77dJLRDUDdMkQ7/WZ4DXyGQjeCs=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -97,62 +117,151 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] mm/zswap: Fixes trailer cites refactoring commit 6ff57b96ab6b
---
+Andrew Morton <akpm@linux-foundation.org> writes:
 
-commit 892ecdd945a5484e225556bb073c2be986135f4b
-Author: Masaharu Noguchi <nogunix@gmail.com>
-
-> mm/zswap: make zswap_pools xarray lock IRQ-safe
+> On Sat,  5 Dec 2026 11:26:20 +0800 Muchun Song <songmuchun@bytedance.com> wrote:
 >
-> zswap_pools is currently initialized with XA_FLAGS_LOCK_BH and updated
-> via xa_alloc_bh() and xa_erase_bh(), assuming __zswap_pool_empty() only
-> runs in softirq or process context.
+>> PowerPC radix currently uses a private HVO vmemmap population path because
+>> the generic path lacks several properties it requires. This duplicates the
+>> generic sparse-vmemmap page-table walk even though the HVO layout itself
+>> does not require architecture-specific handling.
+>> 
+>> First, PowerPC uses the regular page-table allocators for runtime vmemmap
+>> tables, while the generic path uses vmemmap_alloc_block() for intermediate
+>> tables, bypassing the normal page-table constructor and destructor
+>> lifecycle.
+>> 
+>> Second, with 64 KiB base pages, multiple sparsemem sections can share one
+>> vmemmap PTE. The generic HVO path rejects an existing PTE even when it maps
+>> the expected shared tail page.
+>> 
+>> Third, a PMD-sized vmemmap mapping can also span multiple sections. An
+>> HVO-capable section can therefore encounter an ordinary mapping created
+>> for a neighboring section. The generic path rejects it instead of reusing
+>> it and disabling HVO for the current section.
+>> 
+>> Fourth, the HVO path maps the vmemmap with PTEs, and PowerPC needs a
+>> ptesync once they are set. Its radix__vmemmap_pte_populate() issued one
+>> for every PTE, while the generic vmemmap_pte_populate() did not. The
+>> generic path now calls flush_cache_vmap() after population, which is a
+>> ptesync on PowerPC, so the per-PTE ptesync can be removed.
+>> 
+>> This series removes these restrictions. Patches 1 and 2 address the first
+>> issue, patch 3 the second, patch 4 the third, and patch 5 the fourth.
 >
-> However, when zswap_invalidate() is invoked from __remove_mapping() ->
-> __swap_cache_do_del_folio() -> __swap_cluster_free_entries() ->
-> swap_range_free(), the caller holds swap_cluster_info::lock via
-> swap_cluster_get_and_lock_irq() with hardirqs disabled.  If
-> zswap_entry_free() drops the last reference to a decommissioned pool in
-> this path, percpu_ref_put() invokes __zswap_pool_empty() synchronously
-> with hardirqs disabled.  Calling xa_erase_bh() then invokes
-> spin_unlock_bh() -> __local_bh_enable_ip(), triggering
-> lockdep_assert_irqs_enabled() in kernel/softirq.c.
+> Tested, thanks.  tl;dr: I tried hard but couldn't break it.
 >
-> Convert zswap_pools to XA_FLAGS_LOCK_IRQ, use xa_alloc_irq() in
-> zswap_pool_create(), and use xa_lock_irqsave() / __xa_erase() /
-> xa_unlock_irqrestore() in __zswap_pool_empty() so erasing preserves the
-> caller's IRQ state.
+> : Tested on x86_64 under KVM and emulated powerpc64le (radix, 64K and
+> : 4K), base against base+series.  The [6/7] problem reproduces on the
+> : base: a 1G-aligned device DAX namespace under an existing vmemmap PMD
+> : gives the mm_init.c:600 warning, and in one layout O_DIRECT I/O on the
+> : device fails with ENOMEM.  The NULL deref oops didn't show.  With the
+> : series that is all gone.
+> : 
+> : Failing 10 of the 11 changed error paths unwound cleanly, populate and
+> : remove serialize on mem_hotplug_lock, and mode changes and 1G hugetlb
+> : boot pages are fine under KASAN, lockdep and DEBUG_VM.  No timing
+> : difference in bind/unbind, hugetlb free/alloc or namespace creation.
 >
-> Reported-by: syzbot+8c0d16449ca24f4c9d82@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=3D8c0d16449ca24f4c9d82
-> Fixes: 6ff57b96ab6b ("mm/zswap: replace the zswap_pools list with an allo=
-cating xarray")
-> Signed-off-by: Masaharu Noguchi <nogunix@gmail.com>
+>> Patch 6 is a standalone fix posted earlier but not yet merged:
+>> 
+>>   https://lore.kernel.org/all/20261030115326.1005755-1-songmuchun@bytedance.com/
+>
+> Someone merge that patch!
+>
+> I kept on hitting oopses so I added your "dax/pmem: fix unaligned
+> compound devmap initialization" which fixed them up.  That patch is in
+> libnvdimm-for-next, presumably as a next-merge-window thing.
+>
+>
+> Fault-injecting allocations triggered a WARN splat which Claude fixed
+> like this:
+>
+>
+> From: Andrew Morton <akpm@linux-foundation.org>
+> Subject: powerpc/mm/radix: map only the requested vmemmap range with base pages
+> Date: Wed, 09 Dec 2026 20:37:14 -0800
+>
+> On powerpc64le (radix, 64K pages), a 1G-aligned device DAX namespace
+> failed to probe after a neighbouring fsdax namespace had its PMD_SIZE
+> vmemmap allocation fail, and kept failing after the fsdax namespace was
+> destroyed:
+>
+>   WARNING: mm/sparse-vmemmap.c:268 at vmemmap_populate_basepages+0x42c/0x680, CPU#7: ndctl/470
+>
+> If the PMD_SIZE allocation for a vmemmap block fails,
 
-[Severity: Low]
-Should the Fixes tag point to 2732acda82c9 ("mm, swap: use swap cache as the
-swap in synchronize layer") instead of 6ff57b96ab6b ("mm/zswap: replace the
-zswap_pools list with an allocating xarray")?
+It is not necessary for this to be reproduced only when the vmemmap
+block alloc fails. We can even hit this simply with ndctl commands for
+e.g. with the following Qemu options:
 
-Before the xarray conversion, __zswap_pool_empty() already used
-spin_lock_bh() and spin_unlock_bh() on zswap_pools_lock, introduced in
-94ace3fec847 ("mm/zswap: change zswap_pool kref to percpu_ref").  The xarray
-conversion only preserved that softirq-only locking.
+    -m 3G,slots=2,maxmem=16G
+    -object memory-backend-file,id=memnvdimm0,share=yes,mem-path=<file>,size=4352M
+    -device nvdimm,label-size=256M,memdev=memnvdimm0,id=nvdimm0,slot=1,uuid=<uuid>,node=0
 
-It was 2732acda82c9 ("mm, swap: use swap cache as the swap in synchronize
-layer") that moved zswap_invalidate() into __swap_cache_del_folio() under
-swap_cluster_get_and_lock_irq() in __remove_mapping(), creating the
-hardirq-disabled call path into __zswap_pool_empty().
+    ndctl create-namespace -r region0 -m raw              -s 1280M
+    ndctl create-namespace -r region0 -m devdax -M dev -a 2M -s 256M
+    ndctl create-namespace -r region0 -m devdax -M mem -a 2M -s 256M
+    ndctl destroy-namespace -f namespace0.2
+    ndctl destroy-namespace -f namespace0.1
+    ndctl destroy-namespace -f namespace0.0
+    ndctl create-namespace -r region0 -m devdax -M mem -a 1G
 
-Kernels with that commit but without the xarray conversion hit the same
-lockdep_assert_irqs_enabled() warning and would be missed by stable tracking
-with the current Fixes tag.
+That last command then gives the following warning splat. This happens
+because the non-altmap path can leave stale vmemmap PTEs behind and when
+the last command maps an HVO-capable device over that range, it finds a
+stale PTE where the shared tail page is expected hence the warning: 
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212-zswap-pool=
-s-xa-irq-v2-1-ce8a498b9797@gmail.com?part=3D1
+
+[  491.354733][  T376] WARNING: mm/sparse-vmemmap.c:268 at vmemmap_populate_basepages+0x458/0x770, CPU#0: ndctl/376
+<...>
+[  491.358240][  T376] NIP [c000000000720970] vmemmap_populate_basepages+0x458/0x770
+[  491.358371][  T376] LR [c000000000720914] vmemmap_populate_basepages+0x3fc/0x770
+[  491.358512][  T376] Call Trace:
+[  491.358607][  T376] [c000000007d96be0] [c000000000720914] vmemmap_populate_basepages+0x3fc/0x770 (unreliable)
+[  491.358816][  T376] [c000000007d96ca0] [c000000000720f94] vmemmap_populate_hugepages+0x22c/0x350
+[  491.359000][  T376] [c000000007d96d50] [c0000000000a58e8] radix__vmemmap_populate+0x860/0xa80
+[  491.359181][  T376] [c000000007d96e70] [c000000000090f80] vmemmap_populate+0x44/0x4e4
+[  491.359365][  T376] [c000000007d96f50] [c000000000721170] __populate_section_memmap+0xb8/0x110
+[  491.359520][  T376] [c000000007d96fa0] [c000000000721574] sparse_add_section+0x270/0x508
+[  491.359671][  T376] [c000000007d97020] [c0000000006d6d28] __add_pages+0x158/0x264
+[  491.359858][  T376] [c000000007d970d0] [c00000000008f454] add_pages+0x30/0xe4
+[  491.360024][  T376] [c000000007d97100] [c00000000008f594] arch_add_memory+0x8c/0xcc
+[  491.360179][  T376] [c000000007d97150] [c0000000007880d8] memremap_pages+0x334/0xa38
+[  491.360352][  T376] [c000000007d97220] [c000000000788818] devm_memremap_pages+0x3c/0xa4
+[  491.360518][  T376] [c000000007d97260] [c000000001404694] dev_dax_probe+0x264/0x3d0
+[
+ 
+
+> radix__vmemmap_populate() falls back to base pages, starting from the
+> PMD-aligned address rather than start.  That maps vmemmap pages outside
+> the requested range.  A later hotplug overlapping that PMD finds PTEs
+> already present and hits the WARN.  The device DAX namespace then fails to
+> probe.  Skip addresses below start in the base page loop.
+>
+> The rounding came with f5164797284d, before "mm: Generalize HVO vmemmap
+> population", which makes the left-over entries fatal.
+>
+> Fixes: f5164797284d ("book3s64/radix : Optimize vmemmap start alignment")
+
+should we cc:stable as well here?
+
+> Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+> Cc: Donet Tom <donettom@linux.ibm.com>
+> Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
+> Cc: Michael Ellerman <mpe@ellerman.id.au>
+> Cc: Nicholas Piggin <npiggin@gmail.com>
+> Cc: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+> Cc: "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
+> Cc: Muchun Song <muchun.song@linux.dev>
+>
+>  arch/powerpc/mm/book3s64/radix_pgtable.c |    9 +++++++++
+>  1 file changed, 9 insertions(+)
+
+The change LGTM. Feel free to add:
+
+Reviewed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+
 
