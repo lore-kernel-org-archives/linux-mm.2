@@ -1,106 +1,106 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id AA5EB606A31D
-	for <linux-mm@archiver.kernel.org>; Sun, 13 Dec 2026 17:08:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A92AB606A32E
+	for <linux-mm@archiver.kernel.org>; Sun, 13 Dec 2026 17:08:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s1ZSEJmT
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NJrMXhr0
 Received: by kanga.kvack.org (Postfix)
-	id B32F26B05B2; Sun, 13 Dec 2026 12:08:03 -0500 (EST)
+	id C45686B05B4; Sun, 13 Dec 2026 12:08:29 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B0ABA6B05B3; Sun, 13 Dec 2026 12:08:03 -0500 (EST)
+	id C1D876B05B5; Sun, 13 Dec 2026 12:08:29 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 9F9BB6B05B4; Sun, 13 Dec 2026 12:08:03 -0500 (EST)
+	id B33A56B05B6; Sun, 13 Dec 2026 12:08:29 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 6FDAF6B05B2
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 12:08:03 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id DCCF1C013E
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 17:08:02 +0000 (UTC)
-X-FDA: 85539592404.12.58D93EC
-Received: from mail-pj2-f7.google.com (mail-pj2-f7.google.com [74.125.227.135])
-	by imf04.hostedemail.com (Postfix) with ESMTP id 08FE94000F
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 17:08:00 +0000 (UTC)
-Authentication-Results: imf04.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=s1ZSEJmT;
-	spf=pass (imf04.hostedemail.com: domain of jm5905938@gmail.com designates 74.125.227.135 as permitted sender) smtp.mailfrom=jm5905938@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 7F6C46B05B4
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 12:08:29 -0500 (EST)
+Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id F1BFF14013A
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 17:08:28 +0000 (UTC)
+X-FDA: 85539593496.15.EEDB51E
+Received: from mail-pj2-f5.google.com (mail-pj2-f5.google.com [74.125.227.133])
+	by imf14.hostedemail.com (Postfix) with ESMTP id 110FF100019
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 17:08:26 +0000 (UTC)
+Authentication-Results: imf14.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=NJrMXhr0;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf14.hostedemail.com: domain of jm5905938@gmail.com designates 74.125.227.133 as permitted sender) smtp.mailfrom=jm5905938@gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797181681;
-	b=x94IF/qbsi96DS/C8+eQT/0tQjqMudha9DpBN2bj8xmtepsWud2yR8KV0gY35lBCOUTsQQ
-	oNPmDb356XkTuKYC3G36+gMNxtJ1OjUf4qsY1FUDztUEKuFgXw9Gtbf+5NJj6pc2/s5vYj
-	KaYxJUwpL93aagldyXoAI6UFj3IUYmM=
+	t=1797181707;
+	b=yIUlsU6H0gMR0bCSTbYXuewVGCXLkDHOUD6STz8PuZqHwqy4z23gKNceCRtOElwPYzl4p9
+	eQuJLx+8tHoatnGZqWUUML211c4UZ3pCUpy7XjE0ihztr7oyX/mt+d8RNY83OAKjvKFsVS
+	FKQLrcu1KY3qLkx5i/7IpBh9oGzmMMo=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797181681;
+	s=arc-20220608; t=1797181707;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=zXlphSeiqS7xLeDu04nl4nAq+ghpQa8hd09rSROrg90=;
-	b=T/IkwBhw5XRXj0xCrH4dAzAfo5Rmb+7ZnMkBs+24XDVbCbVKrDoUjW+SS4R2fxrsIi3Fm8
-	XGwiyYlbP445m+xB42GYYGBaHgL3smS8Tpsve6n2gpbLq4+Vq4dyslYZidaEPpfJonR+hY
-	fE78sdvo0S80KFg3c81i4pb+9ufzqE0=
+	bh=+rpcXSQ+oXNp+22cpvD2yOzNg2xx7Q16Jd9OChgNl6o=;
+	b=77BAJLvH2HlpDQe3r9i3JIkZKBB8pdt94UZAimGjyLQo4fO5URmHfj+ucQtPsGodq3H/gJ
+	TmMJGKbiRM/18qmnCX+/NmkwMcL1Nd6MoEkhbhk/V1hxwnBkdhE0FBbBmuKERYypZbKLFp
+	AIezkyvf0NB3hriQgtS7jhY1U41Cl80=
 ARC-Authentication-Results: i=1;
-	imf04.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=s1ZSEJmT;
-	spf=pass (imf04.hostedemail.com: domain of jm5905938@gmail.com designates 74.125.227.135 as permitted sender) smtp.mailfrom=jm5905938@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
-Received: by mail-pj2-f7.google.com with SMTP id 98e67ed59e1d1-3b4be95e0afso1237159a91.1
-        for <linux-mm@kvack.org>; Sun, 13 Dec 2026 09:08:00 -0800 (PST)
+	imf14.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=NJrMXhr0;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf14.hostedemail.com: domain of jm5905938@gmail.com designates 74.125.227.133 as permitted sender) smtp.mailfrom=jm5905938@gmail.com
+Received: by mail-pj2-f5.google.com with SMTP id d9443c01a7336-2f03335ec43so12453365ad.0
+        for <linux-mm@kvack.org>; Sun, 13 Dec 2026 09:08:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797181680; x=1797786480; darn=kvack.org;
+        d=gmail.com; s=20260707; t=1797181706; x=1797786506; darn=kvack.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=zXlphSeiqS7xLeDu04nl4nAq+ghpQa8hd09rSROrg90=;
-        b=s1ZSEJmTztnI0Qv1RD49DcSh9rAETLl9IsdfGCvc1tlb46njsax5SW0d8nqvLrxlOF
-         zyvHeXJujiXqfm1Est0vtqUMI1JfqPVvCJ0ZvpfW7nfj8OMRbRgzT/FSlVGz8lCsz92d
-         wFYABiDdgsG6Ea4s6yA/sqVWD/yETB/cvfBKSquAe0xOyPSw3chZ47iXr57smTG9MNTT
-         jKuCdfoF3XtTHLkp+CHi7/+mGoZjhQSX0kPnpe74BdohBfk09qvdLdpm5cXnakgTy1Ma
-         eRFrLDC3C4+EYmQEA+8ykorCEMc9IQNTGQSUP8Gy9nlIb/6KLgWAJAE35NnkeW/hxeLz
-         7Rxg==
+        bh=+rpcXSQ+oXNp+22cpvD2yOzNg2xx7Q16Jd9OChgNl6o=;
+        b=NJrMXhr0AZYozacptC1d72r5OZyIRiU8UhYQZQ0okCZA2y8kyepsNiM4kRBCcx/RKB
+         8K9SlOeCBEygwhaIqtBFLicQ+hMqroZ5c9cToWlIVHJyHa+R/gOfVpObfK3KMVX49hXC
+         2NImZqbjX9SAD9W5QA2tYwhKrhelay/+QkrcXD02EzNV/kKIg9jfLxbfE4ycciznyQB1
+         f5Zr27O3nLaDePegHI+EM2Ep1ZU6NdI/9DFs3xRwymxDWFiCd2rXp0nSgWIsROsam0Z8
+         HhMs1LPV5j5dd5zHF6rSWdQReHpyyYAGuc1hI8BEeCky8mZxJlk2Mo2rvmrNxmhX13h/
+         x9iw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797181680; x=1797786480;
+        d=1e100.net; s=20260707; t=1797181706; x=1797786506;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=zXlphSeiqS7xLeDu04nl4nAq+ghpQa8hd09rSROrg90=;
-        b=UWNcRk7mYgqpWOKrv1GrW7Uza/1rP+UDuP5XuMpLNCrwyg/cJZCg7KoU8wkKHecV2i
-         DZfBzNMiWRYqYjE6/2lw+lcjg6RZNaNH8rpdN/WLZqvXAFImN4uc27M34tKuqlH/sr/i
-         FIf3ka+7HUe+orP1DB/9X6P2AedV0gelzO6P69N3X/ZocGUanY3vkC+kvrGiqRbnwTQ2
-         b3Nkrj7QshnBSL1SNwXqSMw2SD5FbMwm6jjtCoAtPbxp3R/ABTeem9ukNPJxEN8aAAl0
-         qK/beuB/jbOGwCA39O4RTgjj1yWBsQKtORX3HM816cay+T+m1aSIzhEwjuc/XG5sYlfh
-         PvUw==
-X-Forwarded-Encrypted: i=1; AL+hErGGZCPP58lWOiXOYLm8sXCxsC8UPepifJT+ZzNqOUVmf+YwtsSJyv5q4tTpwQ+4Z20zw9G5KYp3uQ==@kvack.org
-X-Gm-Message-State: AB4q+uFtahF90CNiYqljZgWcNnunV1l32jB51T7r2uuou6uPtiNvilm/
-	oy7cCjXL6O0vEs9NAvaC1k7X3d1zm1YOH06bSbO/pmyZl4lBWLex98s7IEdkDa3qVAh5x+1K
-X-Gm-Gg: AZFdTZel6v9RNqLn2A7eCzuptuIqV0xqJGBKedbByz45y5Cy6gLot7zJXEZnkoKC51k
-	EGdj3zreuDnewZAFS+ZBq8CxnVwDa7ggiGcTAzM+t/0TrH/bfC2YtIbRoMVjCkBvl8ENcll+pf/
-	3ntv9efUxEndFVDvm3zAIGjr00+znCZUxcp2hLGt4ODtSEBUgyzdu6uHLUJpKaMBlO7WuV5R7G9
-	73LZUCTQ2GNc3nvu1suYJaIp5oj5HlE8tzwOhBZFtrgVSon29AqHc2DRTfsHnnJxDhBwQYC1AtA
-	IVziKfwn+bRFzO3t2mbEzoLuN0GVVWemISsZsAKdPEESLxj7anzt8f+MgVfqukmwcHLiW1tzuDv
-	ilyYSsgOJvfJImbDTe5E03O17cllbonj0x+qbg0aN1VmZhUO65I9zOKQaFBaTToOwNnyH+qSRkM
-	LESBkerbxeAmhQh52jmXtOqlIUsFFMvjKPRroSzEJ4GbG3zytRAzyLHIZHZ3LNHxOu2BpvMGOGc
-	UeuxTL47P6z0Wm/V++AJBPPQGh9j0WleVFRr2d0SdfXCX3/2Qz56aeqfPJqRlyKz2HtKkmwmPtm
-	ilr1e22HPZT87DybHipP1ZxbzLhF3aTHIs4mKvyfIxBfokPAbinAKpZLpBuk+WBBQQvigmv1qdF
-	+B75+mFCwiX+kovVJC6tplApe2p5rdnL/eRMO7PejXx3AOc8tCn33Wo3k0dQkFxk=
-X-Received: by 2002:a17:90b:1d47:b0:3b3:bd07:665b with SMTP id 98e67ed59e1d1-3b8e067b0b3mr3423072a91.40.1797181679632;
-        Sun, 13 Dec 2026 09:07:59 -0800 (PST)
+        bh=+rpcXSQ+oXNp+22cpvD2yOzNg2xx7Q16Jd9OChgNl6o=;
+        b=Mq2Q/Gkch+zAs9PNPa4wpWataaajxON8Yuu5aQXoMt33VQzROAtRZp7ZzHWD/goMTh
+         kT4w8ttzfk9VE4pVCOopfS7aDoXyLhM3gs3A3fDgs4jOqXrGZ/39Y2P8WNAebYGRtJEO
+         zcnavSu3cbpLiBMCd05u2KCt3c30TSpfZvDCsOF9ljdzIV1hB+mU6wL3TsXUmgYVawFd
+         npe5CDDKyjETs30G7aT2VfP4/GRgTlrBpUd3NNrlbHdZqdpCK6lwRcgsAhMmHRHDmBx3
+         N6EPvat+fZ5EPXILPgSDyVjYC6xs6HwYV6HFUl17AhUjUGiLrXEhikzQFCJfmUbCrkQb
+         xzwQ==
+X-Forwarded-Encrypted: i=1; AL+hErGLArat+e+IHB6vbUxa9bjYaYxOExY/zMXFOulZLnAdjZfCunETsOmHscWXf/SuL2MA5oE2tMWXag==@kvack.org
+X-Gm-Message-State: APuU4Z8yV9BQq17vVetwxtJPBFJUxI92sPnB36eT2S6PIFn97akARxXV
+	7tSseTQy4kPMdyjIyzWkUOyCWHsy8qJY6OEJWNqhoos0Ow6xPo6101qV
+X-Gm-Gg: AZFdTZd52HMNt58LRBSmHWdvtgbOUlXWy5/cs3npMYS/h1juFIChAQ+C8EWGlMw19k6
+	tXhsMVPBLZug3i+BwrgK35CMIAKwra0DTODahWPgkbup2UAtgTHFaay/NaN6dYGLypl4E68feJ1
+	jRcCSBB+CSa0YK0rVPc27wHAucLShuz25qxkxd54kTU2cKbNIn8Hl9tRPYzVp/+u3gr2dylEDUJ
+	8IgvoLuj8T2tmJ5BEBuKh6Liip/Gc3ifA6LfQVZnAw7zGQBUzuFHRQmSA1P957AjoqTG/fJY8iW
+	TCenF8m6UH1nc4YwleDsFLGTPfKvW/zJMCD6iI5IJrQu1P+r2q04yd9EWVqfJ7KDssqIXnndpQw
+	QkC8Z3g9bN6H1sqyJ4XJ9wbZiRfigcc4KaMg8YVaVSU9dylVjgfX3DZ4N3TNuYSNQgbtuSaBDZf
+	3pUgSdm30gi5nzuaq98bANQGGCQn1qLrXqUKh04eQ2eauiaHdJh8VsFdEmdNZH7fREvr9Ojq4bF
+	fQyNbfnh+PVGi7SwCWjcD/McCndGZ+ObDOvZze62KhftkwKXa5Lviyc3bum+85ILq37Blu1XeWr
+	NwV33/WK4MWkxiEH3aiu7sMmfC4IJrxGFETuKsRgxvlPYxYUXjrGSYiZNHFCCBl1jFTsjL1XWF1
+	+edybT81DS4NlbeezNKaOXOniOAaMBPKyfLyqTAaLkAk187bmwr7IQugNpLPxYA==
+X-Received: by 2002:a05:6a20:a122:b0:3e2:2234:62a with SMTP id adf61e73a8af0-42341f1c7c5mr3392144637.55.1797181705677;
+        Sun, 13 Dec 2026 09:08:25 -0800 (PST)
 Received: from localhost (n106-71-19-159.sun21.vic.optusnet.com.au. [106.71.19.159])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea422fef60sm1617391b3a.7.2026.12.13.09.07.44
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1bbbda42asm1166104a12.16.2026.12.13.09.08.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 09:07:59 -0800 (PST)
+        Sun, 13 Dec 2026 09:08:25 -0800 (PST)
 From: Aveline Noir <jm5905938@gmail.com>
-Date: Mon, 14 Dec 2026 04:05:19 +1100
-Subject: [PATCH v3 1/2] mm/hugetlb: exclude pending charges from the
- subpool minimum
+Date: Mon, 14 Dec 2026 04:05:20 +1100
+Subject: [PATCH v3 2/2] mm/hugetlb: fix subpool usage leak on
+ alloc_hugetlb_folio() failure
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-mm-hugetlb-subpool-pending-v3-1-a44500af0852@gmail.com>
+Message-Id: <20261214-mm-hugetlb-subpool-pending-v3-2-a44500af0852@gmail.com>
 References: <20261214-mm-hugetlb-subpool-pending-v3-0-a44500af0852@gmail.com>
 In-Reply-To: <20261214-mm-hugetlb-subpool-pending-v3-0-a44500af0852@gmail.com>
 To: Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
@@ -115,19 +115,19 @@ Cc: David Hildenbrand <david@kernel.org>,
  linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
  Sashiko <sashiko-bot@kernel.org>, sashiko-reviews@lists.linux.dev
 X-Mailer: b4 0.16.0
-X-Stat-Signature: duasipueuf5gdu5pmnhao6wf1dqc4jjj
+X-Rspamd-Server: rspam02
 X-Rspam-User:
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 08FE94000F
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1797181680-35175
-X-HE-Meta: U2FsdGVkX1+XIeIbdxVAeu58FdVVqlxGGiC1sDLu8d+XdDmEbdleXUS+g+kZ8Kjff1Ee1tNp9Q8gZW5RmPMfquZ/8PGd2u/D1c9IFOhGky1NoJUYGyRMOj8S4C9UuMmgi19dAGMm3XuhE4Z8MPql0NzarkyypKi7sx6BfxsGWGir02jwQAFy04+DVwPxyscN+QcE662LJZXTVErqsQ21AFVA9BWoc6gbapZIRIfqLgbZGq4ftf6ebNWsTgxKOSNjMpjcLIRHwFnr/FfVjizW9uFnRrHlAJSqT7xPAbA+o4ix509NePOtSXWpx4e0OyZtOASE+EFQuqRUelj2bsASamMWdbaZmCRVlvZQMKIcwMcQqmr0ea6zznhGhDCAq2CGxhQ6NsVeQknnMOT2c5/x4VY2Q+nF2ExehxWt9tCfQuI7aiQUdmGvzm+YesgygiL+Ie3BW1DW4pWdBIf3zbYz3bHgjct3vQybYvqDxsLrzsK2BiCVh44YmPRZGfNihEpdEHUdjJbcZpr1ZL3uA5PZ7zd+AGTycFvZNHiLohEVveTIiGz/67dn+AoIpjL3JtBG45SKUaJ8oyw+U3Uc8f1EKrodD7sJMvmI23RgDcvH5+x4fOXAZwFhkA6FqAAXKlvpdhCqIupHMXzU/AeafjZvHSEzixWbWulQscC+LXaFPJ2tKDe0hQKKRLA+sITDlELJqY3oLl5e2UNnaji+41UuGLIanr081DpbOET+x+maXWmo4nJozWyApBkBjl5QxJ+8j+Cz2iI4S2WRdy8ish3k5O35B09PxcSvKAZfGAy30jpcAf3A8lt+IJxQRGrvqcFamKSmvB4ToaJHQj9vOgvwJN7JqW266i67MetpwQgB3Ffj/6DLYWb/KDocxfLVtHnSntleJwOHm0lS4m0sh7XNXjZtzZRfl2FpspQ+MqabEnaC7lMREDJ1mw23DIuzFpZmKOichQuJM7z8yLnHbMm
- e9HaZQcG
- LvIeyKhkbbvxRA2FwRIP5HE9vY+78PT1H5ElF4CEP7pA8z20VMAF0+Ds3jLaaO7g/qyCaQ9b+hLp9wTiY7Z1P6wdihg/afo+HXdSezJRbHohezlovBu8oENeFuniVxltuRUgoLeJVsCeYEmy9Uxuqqeq8fdT+TK9N+Gnml7MJyvIhX29+Qd7q8+FdIpjiR5UpnOxpSWb1IoQrKGIVsuC7jozh7Im+Jm6utH5Umeu4muoalLJUQ61VrLnepmnsUCxh7RULctSKbhTBbFzQtxH4azixXn6wyTY6YO6utFy2GlexuhE1fssMQhXKYiVANnhgE3V9xcETi8JQFFVgkCWBS+Rp6m0BGiLdYiLMpvGS3Uof+Zix5uzrtpNNfWA5Pc93t8+tqwhAMKVbqoT9b4QBzDk0DjiS+dOEhthwdPsTRTp6XZx8bx8GKkBWLMUwGGa50J3hJSKZ3ajRsJHsj/kvcZ4JxpxYIVBGXlwah0L2DuwonS4H+YYS2FK0u0xiVCTdkiCB180qDo0OTMQjyqiPYgFIqHDINPRN2rFmsdtFZmi47haKovr5aRJnPapj9I+nokS2atcw+6/JcAbhR5b/EFRYBi/GEZcPxt02kX0cpOjKMrFScJewzuy4SRvr9LZhaZG/xuGaHhq7gb/a3JEnkxX6xYh9ccmsuqUcI0qIZDLsykXwNY0+MXzHeLQyZc7r39LEUErSxszXkyeLhTR0ch/5YxiQzwLCKO739mXfMWs5VIoRlX+eEzXhWRqIOj+ozmIbzqm9HxvjAuoxj0FM7PlrruzXboejo7xc
+X-Stat-Signature: hy6ashy7ugztmjned7tpstcruoa4wize
+X-Rspamd-Queue-Id: 110FF100019
+X-HE-Tag: 1797181706-816876
+X-HE-Meta: U2FsdGVkX19/QmoOAjt7c/x575My+9ZUGqbL2dqryLwEk1Wecd6QdNWVNgVG4N2RHFh2ct7zE/VVqrvdHnpUfHS8pRWgKWA+cZHjJN8ldnF8s9vnDwhs/WFbaiNvROTp/JIuvuu/o2T7xEVNVKG/eaZ3Amzhy9IYmfbxCS6c4nbg1KaQbtyUjE8SiQp7Mv+7p/RYjPnN81tkFSScnWmspTwFe5wJN8ArgmKP5MFgMJe1c2jVDgwbnNfKX0UA+uJYgAnvOgxOvcFYkGBKnS6KDZgxKhBdbmVznqAxVIbnDcVutfbr2KxVbB1LeILT/slw+WaKmaPOgPdIphds1Juc4R0VfJk+Iwc5VT9sWF2hl0soa0ACsNVPUVrk8b2KoI9jAfejaGhnsGGZt1ZUVg5mutPTKPMCs9cOS5FUMKYj5D2BXuG7IpHEn76UP5wLhW2aetwzz+mtgrgdGLK9pzkI7+YRIm9iS3sA79Bo+l27QJOqb7vCdL/CJmDg9eUqnuieD7UbG0sr11Tq4oCEOZoRQ3gmz8vHtKGWjDcto+GUm4Fner27L8iRcOHQ1PU+L/1TwexE96io7xxQLcJVoiQ23p5ShURGEV6iVGikAkPiM42uOm/4Yiw99NNzw2Wwdf/szuYEhHHBTtwkSH6uweAqObkJ8Kubom7dwP/D0nJX9jl0Y9EeyI+P60B+578GivJ/q5X0MmrMCnATdlptAzbzvHXYle14TdO2tCpska5UpUZqloKLKkfAyDqBCG8v7PvtUF4b1bvixpSomUiaSMhe8bW675arFIaQmlZl4M/N63aOoS3mzwrMBTfTDabZDmfyykP1BVroQ+8eZUmEM/PpyaYaf6NO7Sng7nzH0GCRPn3r54gAvhzyFyWNmmJ7APRrGkDVQp6tiXwFZRJscwii3YjVgC83ZVNdOFg6qNZxqZN59jLU/VLZ/QTSFzVBnh62FtxN6MqUOjAG8xnE3CX
+ 3fpxK7sZ
+ nGXka5xdzsV6X2rcBL9vpfuNCi9T5gZOIW30J2N0cikP6+cPNdmVuyFUZb6TnKCrvTnxweOqrJXbCuHgnmAIv080iiXWg94hyF2ioFh9+1LnW9UVrJsHPuDswnq9T/6/JZvjY8f1Z0dEq44qBeb/yOco3DFOqmkC6LQzxB94gJwt4DZtynCz8tRR16hJYtRdbz1xhB36K0bZbMyFcUaSVK+d1QmqW1zhkfCm6gEqJSonDXa4LtFTvwZJUeYq/B32Bd8KAQYBJijRHRagOKkCE150dRZ+xMT5yhYOsQHkCSmlQMLMcXQpSuJMiYmolEyM/tsoRN2PvOS8CaRsRLjz0Tj0KNsHk76pDjOD9+H8D+/hU1+li/3mwMY30F4klg+VfjaoM1/DuND+JF0Mh/3+VPxB5hCTu/IV1doS6SHukW9PTAurlriZBnV1hXmOaeK0iaxHp8EujMbAlUGsNmA9VD4O6Z+lCFpDpEGIbJPz1PPOUmuOZwsEC2MUugo/+81ZnfX57mK6/E9DZm53CijIuVFrbU5clwv3DqI8bocBnE+i0M33iOZta2JJ3bdngBQBDw4Q7vjDvB3xgKbAyuvdImdGxDaq+sGZofyg4uPBcAYBcKvOI2dokLzAuNoCULBDc7w5s7+IB0SJM+qETKT/FDUa7OZB2o/xKcXgFKmtN5uzTWjf4G5ts2KAElpbO+9oPGNZSaoEItLGs8ROWShBZQZnQrMIfdLklhog8agbUbSRVglQlfwX3ceK2NX9+2wwaTf4uLlB6cCBuLPc7dbgUt+EWGp+an3biJAaSkB2XQFDhuU8sZrI9SIbX629yMBp+sgD9WYtnWhdWwKQ=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -136,199 +136,98 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On a hugetlbfs mount with size= and a positive min_size=, a reservation
-that fails global accounting while another task releases pages on the
-same mount can leave the subpool short of its minimum reservations. On
-unmount the subpool then drops all min_hpages global reservations, more
-than it still holds, so HugePages_Rsvd underflows or another mapping
-silently loses its reservation.
+A failed hugetlb fault without a reservation permanently consumes part
+of the mount's size= limit. Repeated failures make the filesystem look
+full: statfs() reports fewer free blocks and later faults get SIGBUS
+even though no huge pages are in use. The subpool is never freed on
+unmount, so with min_size= its minimum reservations also stay in
+HugePages_Rsvd.
 
-This happens because hugepage_subpool_get_pages() counts the request
-against the size limit before the caller obtains global backing. A
-concurrent put that counts this unbacked charge toward the minimum can
-release a global reservation that the mount still needs if the request
-fails, and reacquiring that reservation during rollback can itself fail.
+When the VMA has no reservation for the page, __alloc_hugetlb_folio()
+charges the subpool with hugepage_subpool_get_pages(spool, 1). If no
+subpool reservation was available (gbl_chg > 0) and the allocation
+fails, out_subpool_put leaves the charge in place, because it only
+handles gbl_chg == 0. The charge sits in pending_hpages on mounts with
+both size= and min_size=, and in used_hpages on size=-only mounts.
 
-Keep the portion still waiting for global backing in pending_hpages when
-both max_hpages and a positive min_hpages are set, as Karl suggested [1].
-It still counts against the size limit and is visible to statfs, while a
-put uses only used_hpages to refill the minimum. A request that overlaps
-such a release now fails with -ENOMEM if the global pool has no free
-page, as if it had run before the release.
+Move the rollback of failed global reservations in
+hugetlb_reserve_pages() into hugepage_subpool_unuse_pages() and use it
+for this case too. The charge did not consume rsv_hpages, so no global
+reservation has to be returned. Zhao Li posted a fix for size=-only
+mounts [1]. The min_size= case, which Karl reported [2], is fixed here
+as well.
 
-Once backing is available, hugepage_subpool_commit_pages() moves the
-charge from pending_hpages to used_hpages and returns any refill above
-the minimum for the caller to drop globally. In hugetlb_reserve_pages(),
-commit before publishing reserve map entries and clear gbl_reserve so a
-later region_add_limited() failure returns fully backed pages through
-the normal put path. If hugetlb_fix_reserve_counts() cannot get a global
-reservation, it uses one of the refilled reservations instead.
-
-Fixes: 1d3f9bb4c8af ("mm/hugetlb: restore failed global reservations to subpool")
-Link: https://lore.kernel.org/20260927170103.2381-1-kmehltretter@gmail.com [1]
-Suggested-by: Karl Mehltretter <kmehltretter@gmail.com>
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Fixes: a833a693a490 ("mm: hugetlb: fix incorrect fallback for subpool")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/linux-mm/sashiko-outbox-266563@kernel.org/
+Link: https://lore.kernel.org/20260428113037.88766-2-enderaoelyther@gmail.com [1]
+Link: https://lore.kernel.org/20260923065714.20781-1-kmehltretter@gmail.com [2]
 Signed-off-by: Aveline Noir <jm5905938@gmail.com>
 ---
- fs/hugetlbfs/inode.c    |  3 ++-
- include/linux/hugetlb.h |  1 +
- mm/hugetlb.c            | 62 +++++++++++++++++++++++++++++++++++++++++++++----
- 3 files changed, 61 insertions(+), 5 deletions(-)
+ mm/hugetlb.c | 36 +++++++++++++++++++++++++-----------
+ 1 file changed, 25 insertions(+), 11 deletions(-)
 
-diff --git a/fs/hugetlbfs/inode.c b/fs/hugetlbfs/inode.c
-index 1c61fe65e121..e971edad2b8b 100644
---- a/fs/hugetlbfs/inode.c
-+++ b/fs/hugetlbfs/inode.c
-@@ -1142,7 +1142,8 @@ static int hugetlbfs_statfs(struct dentry *dentry, struct kstatfs *buf)
- 			spin_lock_irq(&sbinfo->spool->lock);
- 			buf->f_blocks = sbinfo->spool->max_hpages;
- 			free_pages = sbinfo->spool->max_hpages
--				- sbinfo->spool->used_hpages;
-+				- sbinfo->spool->used_hpages
-+				- sbinfo->spool->pending_hpages;
- 			buf->f_bavail = buf->f_bfree = free_pages;
- 			spin_unlock_irq(&sbinfo->spool->lock);
- 		}
-diff --git a/include/linux/hugetlb.h b/include/linux/hugetlb.h
-index 2d06d648b2f6..683bafdb7f15 100644
---- a/include/linux/hugetlb.h
-+++ b/include/linux/hugetlb.h
-@@ -41,6 +41,7 @@ struct hugepage_subpool {
- 	long max_hpages;	/* Maximum huge pages or -1 if no maximum. */
- 	long used_hpages;	/* Used count against maximum, includes */
- 				/* both allocated and reserved pages. */
-+	long pending_hpages;	/* Unbacked charges (size= + min_size > 0). */
- 	struct hstate *hstate;
- 	long min_hpages;	/* Minimum huge pages or -1 if no minimum. */
- 	long rsv_hpages;	/* Pages reserved against global pool to */
 diff --git a/mm/hugetlb.c b/mm/hugetlb.c
-index 0c9e6a255ae4..2e43cd09be2c 100644
+index 2e43cd09be2c..615640c2b7d0 100644
 --- a/mm/hugetlb.c
 +++ b/mm/hugetlb.c
-@@ -153,7 +153,7 @@ static inline bool subpool_is_free(struct hugepage_subpool *spool)
- 	if (spool->count)
- 		return false;
- 	if (spool->max_hpages != -1)
--		return spool->used_hpages == 0;
-+		return !spool->used_hpages && !spool->pending_hpages;
- 	if (spool->min_hpages != -1)
- 		return spool->rsv_hpages == spool->min_hpages;
- 
-@@ -215,6 +215,11 @@ void hugepage_put_subpool(struct hugepage_subpool *spool)
- 	unlock_or_release_subpool(spool, flags);
- }
- 
-+static bool subpool_tracks_pending(struct hugepage_subpool *spool)
-+{
-+	return spool && spool->min_hpages > 0 && spool->max_hpages != -1;
-+}
-+
- /*
-  * Subpool accounting for allocating and reserving pages.
-  * Return -ENOMEM if there are not enough resources to satisfy the
-@@ -234,7 +239,8 @@ static long hugepage_subpool_get_pages(struct hugepage_subpool *spool,
- 	spin_lock_irq(&spool->lock);
- 
- 	if (spool->max_hpages != -1) {		/* maximum size accounting */
--		if ((spool->used_hpages + delta) <= spool->max_hpages)
-+		if (delta <= spool->max_hpages - spool->used_hpages -
-+		    spool->pending_hpages)
- 			spool->used_hpages += delta;
- 		else {
- 			ret = -ENOMEM;
-@@ -257,11 +263,39 @@ static long hugepage_subpool_get_pages(struct hugepage_subpool *spool,
- 		}
- 	}
- 
-+	/* Keep unbacked charges out of minimum-size accounting. */
-+	if (subpool_tracks_pending(spool)) {
-+		spool->used_hpages -= ret;
-+		spool->pending_hpages += ret;
-+	}
-+
- unlock_ret:
- 	spin_unlock_irq(&spool->lock);
- 	return ret;
+@@ -296,6 +296,26 @@ static long hugepage_subpool_commit_pages(struct hugepage_subpool *spool,
+ 	return excess;
  }
  
 +/*
-+ * A put may have refilled the minimum while the caller obtained backing.
-+ * Use those reservations first and return the redundant global charge.
++ * Drop a charge that never obtained global backing. It did not consume
++ * rsv_hpages, so there is no global reservation to return.
 + */
-+static long hugepage_subpool_commit_pages(struct hugepage_subpool *spool,
-+					  long delta)
++static void hugepage_subpool_unuse_pages(struct hugepage_subpool *spool,
++					 long delta)
 +{
-+	long needed, excess;
++	unsigned long flags;
 +
-+	if (!delta || !subpool_tracks_pending(spool))
-+		return 0;
++	if (!spool || !delta)
++		return;
 +
-+	spin_lock_irq(&spool->lock);
-+	spool->pending_hpages -= delta;
-+	spool->used_hpages += delta;
-+	needed = max(0L, spool->min_hpages - spool->used_hpages);
-+	excess = max(0L, spool->rsv_hpages - needed);
-+	spool->rsv_hpages -= excess;
-+	spin_unlock_irq(&spool->lock);
-+	return excess;
++	spin_lock_irqsave(&spool->lock, flags);
++	if (subpool_tracks_pending(spool))
++		spool->pending_hpages -= delta;
++	else if (spool->max_hpages != -1)
++		spool->used_hpages -= delta;
++	unlock_or_release_subpool(spool, flags);
 +}
 +
  /*
   * Subpool accounting for freeing and unreserving pages.
   * Return the number of global page reservations that must be dropped.
-@@ -1040,8 +1074,15 @@ void hugetlb_fix_reserve_counts(struct inode *inode)
- 	if (rsv_adjust > 0) {
- 		struct hstate *h = hstate_inode(inode);
- 
--		if (!hugetlb_acct_memory(h, 1))
-+		reserved = !hugetlb_acct_memory(h, 1);
-+		rsv_adjust = hugepage_subpool_commit_pages(spool, 1);
-+		if (!reserved && rsv_adjust) {
-+			/* A refilled reservation can back the map entry. */
-+			rsv_adjust--;
- 			reserved = true;
-+		}
-+		if (rsv_adjust)
-+			hugetlb_acct_memory(h, -rsv_adjust);
- 	} else if (!rsv_adjust) {
- 		reserved = true;
- 	}
-@@ -3285,6 +3326,10 @@ static struct folio *__alloc_hugetlb_folio(struct vm_area_struct *vma,
- 		goto out_subpool_put;
+@@ -3384,6 +3404,9 @@ static struct folio *__alloc_hugetlb_folio(struct vm_area_struct *vma,
+ 	if (map_chg && !gbl_chg) {
+ 		gbl_reserve = hugepage_subpool_put_pages(spool, 1);
+ 		hugetlb_acct_memory(h, -gbl_reserve);
++	} else if (map_chg) {
++		/* No subpool reservation was used, drop the charge. */
++		hugepage_subpool_unuse_pages(spool, gbl_chg);
  	}
  
-+	gbl_reserve = hugepage_subpool_commit_pages(spool, gbl_chg);
-+	if (gbl_reserve)
-+		hugetlb_acct_memory(h, -gbl_reserve);
-+
- 	hugetlb_set_folio_subpool(folio, spool);
+ out_end_reservation:
+@@ -7210,17 +7233,8 @@ long hugetlb_reserve_pages(struct inode *inode,
  
- 	/*
-@@ -7098,6 +7143,13 @@ long hugetlb_reserve_pages(struct inode *inode,
- 	err = hugetlb_acct_memory(h, gbl_reserve);
- 	if (err < 0)
- 		goto out_put_pages;
-+	if (gbl_reserve && subpool_tracks_pending(spool)) {
-+		gbl_resv = hugepage_subpool_commit_pages(spool, gbl_reserve);
-+		if (gbl_resv)
-+			hugetlb_acct_memory(h, -gbl_resv);
-+		/* A later region_add failure returns fully backed pages. */
-+		gbl_reserve = 0;
-+	}
- 
- 	/*
- 	 * Account for the reservations made. Shared mappings record regions
-@@ -7163,7 +7215,9 @@ long hugetlb_reserve_pages(struct inode *inode,
- 		unsigned long flags;
- 
- 		spin_lock_irqsave(&spool->lock, flags);
--		if (spool->max_hpages != -1)
-+		if (subpool_tracks_pending(spool))
-+			spool->pending_hpages -= gbl_reserve;
-+		else if (spool->max_hpages != -1)
- 			spool->used_hpages -= gbl_reserve;
- 		unlock_or_release_subpool(spool, flags);
- 	}
+ out_put_pages:
+ 	spool_resv = chg - gbl_reserve;
+-	/* Restore used_hpages for pages that failed global reservation */
+-	if (gbl_reserve && spool) {
+-		unsigned long flags;
+-
+-		spin_lock_irqsave(&spool->lock, flags);
+-		if (subpool_tracks_pending(spool))
+-			spool->pending_hpages -= gbl_reserve;
+-		else if (spool->max_hpages != -1)
+-			spool->used_hpages -= gbl_reserve;
+-		unlock_or_release_subpool(spool, flags);
+-	}
++	/* Drop the subpool charge for pages that failed global reservation */
++	hugepage_subpool_unuse_pages(spool, gbl_reserve);
+ 	if (spool_resv) {
+ 		/* put sub pool's reservation back, chg - gbl_reserve */
+ 		gbl_resv = hugepage_subpool_put_pages(spool, spool_resv);
 
 -- 
 2.56.1
