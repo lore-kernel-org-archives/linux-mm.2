@@ -1,104 +1,109 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 44FBC606A31A
-	for <linux-mm@archiver.kernel.org>; Sun, 13 Dec 2026 00:08:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id CBC14606A31A
+	for <linux-mm@archiver.kernel.org>; Sun, 13 Dec 2026 00:21:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hQ08jDjT
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VlalPJ2j
 Received: by kanga.kvack.org (Postfix)
-	id 352876B05B3; Sat, 12 Dec 2026 19:08:30 -0500 (EST)
+	id E8A9F6B00EF; Sat, 12 Dec 2026 19:21:49 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 321DE6B05B4; Sat, 12 Dec 2026 19:08:30 -0500 (EST)
+	id E62866B05B1; Sat, 12 Dec 2026 19:21:49 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 2384E6B05B5; Sat, 12 Dec 2026 19:08:30 -0500 (EST)
+	id D7F416B05B2; Sat, 12 Dec 2026 19:21:49 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id F35AE6B05B3
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 19:08:29 -0500 (EST)
-Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 34A521A04E0
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 00:08:29 +0000 (UTC)
-X-FDA: 85537023138.19.3E51A8C
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id AFFCF6B00EF
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 19:21:49 -0500 (EST)
+Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 370D2A0DD9
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 00:21:49 +0000 (UTC)
+X-FDA: 85537056738.14.B95A8D5
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf07.hostedemail.com (Postfix) with ESMTP id 8D20C4000E
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 00:08:27 +0000 (UTC)
-Authentication-Results: imf07.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=hQ08jDjT;
+	by imf08.hostedemail.com (Postfix) with ESMTP id A919C160006
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 00:21:47 +0000 (UTC)
+Authentication-Results: imf08.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=VlalPJ2j;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf07.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf08.hostedemail.com: domain of baohua@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=baohua@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797120507;
-	b=4bYSLg6pfFIXeZdRkrVi1HJz3x3wTIuxQcftvzjlxnIr7l0ieivPedWMdXXC7bZ0OM7UwM
-	M54ANKTXQ6W1/Sh/JdBKtkqz1/bSEOWDPOrczirYzWlGzeIHilfuTugNj5Etk3TGAwiqvx
-	D1SgxiHZE6sDyrPkGfhgcJrCXRyeJKw=
+	t=1797121307;
+	b=4Vkyqs3gCn7W+VTfJ7/x8MLjOi3g12jivUQGJ5VQ+mQPwkbQDsJ6SvjVXPm5wJb8Flazpb
+	DmUFzrNuskHcJGVYJYCJOuYiSemO8NjX8//+zFea0ZVrH2dtESR9R6O6KbLZcqnWtR6CpQ
+	TDyAzk7tpQvjwnFfiRyVYkXsMjpLAaQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797120507;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797121307;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=N18hV1UjIFrfxB+iPmbowT77FBzMz48296FR9HxaGfk=;
-	b=dPLftaoYmo2Ev4xPS8w1ka9zwKj79nGdCzwLWs3UwGiUJxyYCDn9OBuh/UAgePHg7DrJKO
-	tObG0G2/EVyQj51D4ds857xKX9VRyln24leoV0EBekmoaF9wHeFLvARuFaDgJtyNH9QmcX
-	zk1qXnAtmupm7WWjgLR/lgwiCYe8P58=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=MTdepLd/wJ9EsdjmWnVHRFG1Dc+SgwFWFLh9/EKoU2g=;
+	b=VXkxWwRzU1jRTQq8S3F3LMM1S/3qsHbN28ZSSj6FzctbZXneBQ1wE7MKg+cP0E/Mmu/hEp
+	WYnHbrbOMWwvRfTWdFCtkHuvdhGsKxD6rtveK6iDtwt+fOh3iSvu5oWA2lGOVscRRsjXI/
+	UCltl6IS5lnxl1xZFw6vlNGfq/4jCp0=
 ARC-Authentication-Results: i=1;
-	imf07.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=hQ08jDjT;
+	imf08.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=VlalPJ2j;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf07.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf08.hostedemail.com: domain of baohua@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=baohua@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 07B4960E86;
-	Sun, 13 Dec 2026 00:08:27 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B44C1F00936;
-	Sun, 13 Dec 2026 00:08:25 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 3216C60D68;
+	Sun, 13 Dec 2026 00:21:47 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 146171F01562;
+	Sun, 13 Dec 2026 00:21:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797120506;
-	bh=N18hV1UjIFrfxB+iPmbowT77FBzMz48296FR9HxaGfk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hQ08jDjTqWZE3cD5xpt5rJkLUy1ppFpK8wWFO51ckO9sb8ZDXk85ONeV9CNePWgT8
-	 G99Bl3vkmbEPIwRErit5F6ECFEKmOTYmrZgrMRQG2ZhkQWDC1mO5PLZmQAhNEWVu4p
-	 YyALOrkbqyoTxpW6AyPWedQFpjvlgKxh3X1b0TG/IKhKqxk/EV2LGxNxhbmxCjrQiO
-	 GcVdpRB5+3LOS1umpRxi9nwastxjEOdz0tN8D8lRkAV+l1tw1DMh0j40JlCCgefRyg
-	 fQxGnBtefzahSPon8Kwzl9j+JWtBJktYdXIIc6/sayefGnyFwQTrB3E3WWZvYLRjLh
-	 eXARykKJJz/0A==
-Message-ID: <sashiko-outbox-266136@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v1 2/2] selftests/mm: add hard memory failure anonymous
- HugeTLB test
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jiaqi Yan" <jiaqiyan@google.com>, "David Hildenbrand" <david@kernel.org>, "Miaohe
- Lin" <linmiaohe@huawei.com>
-Cc: "Andrew Morton" <akpm@linux-foundation.org>, "Naoya Horiguchi" <nao.horiguchi@gmail.com>, "Muchun
- Song" <muchun.song@linux.dev>, "Oscar Salvador" <osalvador@suse.de>, "Vlastimil
- Babka" <vbabka@kernel.org>, "Johannes Weiner" <hannes@cmpxchg.org>, "Suren
- Baghdasaryan" <surenb@google.com>, "Michal Hocko" <mhocko@suse.com>, "Brendan
- Jackman" <brendan.jackman@linux.dev>, "Zi Yan" <ziy@nvidia.com>, "Matthew
- Wilcox" <willy@infradead.org>, "Lorenzo Stoakes" <ljs@kernel.org>, "Liam R
- . Howlett" <liam@infradead.org>, "Mike Rapoport" <rppt@kernel.org>, "Shuah
- Khan" <shuah@kernel.org>, "Harry Yoo" <harry@kernel.org>, "Tony Luck" <tony.luck@intel.com>, "David
- Rientjes" <rientjes@google.com>, "Jane Chu" <jane.chu@oracle.com>, "William
- Roche" <william.roche@oracle.com>, "Kefeng Wang" <wangkefeng.wang@huawei.com>, "James
- Houghton" <jthoughton@google.com>, duenwen@google.com, boudewijn@delta-utec.com, linux-mm@kvack.org
-In-Reply-To: <20261212000759.1879770-3-jiaqiyan@google.com>
-References: <20261212000759.1879770-1-jiaqiyan@google.com>
- <20261212000759.1879770-3-jiaqiyan@google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797121306;
+	bh=MTdepLd/wJ9EsdjmWnVHRFG1Dc+SgwFWFLh9/EKoU2g=;
+	h=From:To:Cc:Subject:Date;
+	b=VlalPJ2jTnvFtV0nKibWQZQ8m/gl8bOemlcZAqZyEiNHzjCsQr/hptt9Sx8LRrVOf
+	 guzKkdU2YSOJZFl/9CMPFs8V0d+Ryvxy8VEoVQPD/PgqIP17ceCGyhPXZFhIxfm9EG
+	 AUfdVdV0G90/Bvh0ONNKagYJdWj8kbdQVNamutYaVYl3HWEzlQxsczLpxhgWKNPePq
+	 ZsTeWMAiRSXrXgrkjGYxGB+3HVNLJePTdvjOUTw8kAulXpBNlTX01RHaDfM0pWAHlO
+	 p03wmhjRfz/oTgcQQVe6Le3mOfATopklYmhpOUpGthYs/ue5ndjWbnxSsx75Kf80fg
+	 F/70rSWD0S0mQ==
+From: "Barry Song (Xiaomi)" <baohua@kernel.org>
+To: akpm@linux-foundation.org,
+	kasong@tencent.com,
+	david@kernel.org,
+	hannes@cmpxchg.org,
+	roman.gushchin@linux.dev
+Cc: mason@kernel.org,
+	qi.zheng@linux.dev,
+	shakeel.butt@linux.dev,
+	axelrasmussen@google.com,
+	yuanchu@google.com,
+	weixugc@google.com,
+	baoquan.he@linux.dev,
+	baolin.wang@linux.alibaba.com,
+	liam@infradead.org,
+	vbabka@kernel.org,
+	rppt@kernel.org,
+	mhocko@suse.com,
+	muchun.song@linux.dev,
+	harry@kernel.org,
+	linux-mm@kvack.org,
+	cgroups@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Barry Song <baohua@kernel.org>
+Subject: [PATCH] mm/mglru: reparent without aging the parent memcg
+Date: Sun, 13 Dec 2026 08:21:33 +0800
+Message-Id: <20261213002133.71858-1-baohua@kernel.org>
+X-Mailer: git-send-email 2.39.3 (Apple Git-146)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 00:08:25 +0000
-X-Stat-Signature: b3gs87hpuahmnxkzs4pfctd5jjxa4p3a
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+Content-Transfer-Encoding: 8bit
+X-Stat-Signature: 6d5tjdpouesq5qs4qugimfx3dztongax
+X-Spam-Status: No, score=-24.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 8D20C4000E
-X-HE-Tag: 1797120507-853346
-X-HE-Meta: U2FsdGVkX1+ygsTJt2bpEsSu+jAwR7xyIO1RcV+hiJv7ZOgqQG4gQL9utubxiZS9anzMp8uyWPg55m1O+tXXYyLDmsHWwuafGNr/M3xp6zzsLx2qe6owj9OgobHH8YG76OApbxx+K77ufo7aBizFyMmiGAXs6zvNkQVX0KNasOS4wkcB7dS3qQ6F/lY4uU4WZTXCGwengBhHdoaKXyREp8LiIRfmlSukwm5obUXM8pv6nl4J29Qk73ApTe1ysdOQbwmHc+NT4oRgOCThhaOX3i7YYZUECbWp/izWRwRi+R0N+q+0YZKxKhvjCLVrzSedLsIfQT+xvhWDx74LW+dxujxGozebsZ8igUucBbXczK51Ejc0WCiLRCiTMI8wtpl/143awQxggy7nuRALJbRX+X6Q2VbFQpU3MW9TVUghwFlwQUI8kVwggZljTbj2W3ZaltW2enemmVLpEZvcuWJD7RJvBo0rZEpJgkUJCgSwiNbN9xtXvH1JTm3GqOYhCbXwdG3PO5CSzLGnkIN8JPgWbFW6eKwNfbvV9iVMVdY5+G3QKvtzglaRGAiJ3Hwr3QjTlv8F0c7siYSAezItRNpJpKAPWiWmuPnEeNlNinWtvn6RlFzUvTY+6P/PnYcMZMpWySGd6QhlMPxhZ8yzRStelgDH3m9VSocIWfhmj9/2eh4x39sStBB3VLi6ldnALI/MdAO8GJiE3dTK0aWVM3EpmfScRRFRXAkZrSsdIBkKpzcCHG5qolWsIFe4rqmUMlZVTJXXkmXeWzD3RXwufCwdHIjHtjUUKPGSy30+Ovar27Be1GQoa+YH4RjHrSW70ARi9IRXCl+0DT4DnurInj6MN350n5Zyltk/3g2ErM+jJat4W1uARLl+ZFYhade0C+gsFf/tOicMhyhcdGA8sScV89rejPnejwTIVeqeigPOQSVwFhOaknb3ewRroxF7JU+gy/0XwiGkKlSCOyk7+RN
- +CrqyoLO
- JJ4EV/qACBQSUPdvfVYUgLqF7pwdFPJJqgb7z5FpIMTX+U7An/QpK56/DIvKEyPIixSaYjYR/Ptfgt7fPYvH5d4ByBarhfSdUIHinPEOHIOxDkiOPAq0+GTXMgyTp2AGpvkrx642Tea3vV/YhogbktUReGMZYBFOLVwnoXznjndtceo3XsFECt9+Z8QotAzMgGYri27WXcTUMo2CSObMLHbjIurj+Dcg1g8T1GDP47izahimKYSZ8qxq4yFmWfQLd19fIlnpr+WmPS9fBl3oGwSuBuh2Zo8fWhSL0D+AtSWlS5nbXVcQOBHNwIkKQAxt3I1Twp/sTqx+H7D/dGImXBeP+OHSGwGSxD51QD1eqFi7wa0mx90R1IGDs1YgsDPo21utGrvSNFBUOlsOZ9aTB/dmvSYEHRjEgEeDOAJ/FX0zn2ifvWsMvqxg9/pf0ax6YJuw8JK1CkJ1mOFGE23eJTIjkNAzq59S7y/0tDgmnjYmInIzEd+ZNwh5zkRNLJlMsKR45l0fi0AWOJLqWtN6WxjFjOZVyHf5kyLzxucK2m+Ijgo5LlhNR9bbPSlktkWCZYhDhhS4WU98RBHcYsDIoakbhH0vS83dbv3VC9HOxtBzq44RZoPD1pib95ApjtMZ2sGpgYr0poL1ApXjZ+8pew5pY6fwcZ0IVsEyM77uOOEHmjLb9/7vTIlvzwZ/q3bt6yhIPrlvYh73OxevMcSCLwCO/SJGhWz0ZprJWH8l2nD7ecfw0dPjJAMCED+R/LF56OX3Gg918qb8sf2o6hKjJTqf/bp1zgNa2yl1AQlm+P9OQTVnD8rykmVJ2FSWdy6ACNA0Rwr9W5FyUdKrm4FW9fzkfRw==
+X-Rspamd-Queue-Id: A919C160006
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1797121307-261319
+X-HE-Meta: U2FsdGVkX1/VQN62FBUHa/yaOg5cvYn2vu+gqwmLgHMd9wAEfmiawYpcBXKDaeOv9IN6ES50km6HpQS1sQZg0P7MttidJFEwLbmqQ1MaQbJNkoNTsG/KS6ZqWUC8iUm0SiOJG2tQLYlg6Rs2XbN3iRm/xUe2hQ87w+V1FCnh9m3Lc1KuFWM/CRnS+A32oqI8jxjg6R4nKPiYZLdKOcZg+W4mTojGLsrPXzIxfQZXc031O2tQ5vD5yptAVCyNF1qtu2qNjX0EIWcfOVupEHRVFx+dDnbOILB5tdNQwWoVBNtINjXFTKEVePEc+gE27TV8FpuKukk4y8/dgCAAMvbRTwVRdJLL9ufH29YXnFNIlsOZeFaLJtDXz5nUs3SGT0N216+Rv2MnbLa45MJ9hT0AGqhKw5JvB4I1KjKivZyKfmQVHgYgpeTcDElElkEbPf4Lea5c8pB7wVP/71bg8cJzFGmEeUje81+aBTMKS40EdDdP3lXxJNWU4HOfCaX3ez/YSB+/7EV523ptgABxXybnJ00O/WVjdXZt3GDzIJeeKg0t99dTMJO6SbUzHHlJ3USwOy06g+3zNtVeLDiGsieJT0sfgNvJzJ5fdJi43IoOoTSK2B52r3Ovgvd4X74vlyjdeJN/Cp5JkFsj8VVTzWNt2kHVXj97bbdSxLyJEL0zKm55SheEXdhfBQTG9uIx4erkkIs2GdBAMi7gSi1iwxFdDlQTg4kRDCD0Eqn6rPt7eUrVeZuic+4OamFpxiZGdoG37vPndygK0W+e8NEINDckQ2nMPQxz59tDCjgD6CL7cClFlgC4YBPSIfL7/2eK37K8oyID2/n0+brKxlxZlzT4Cr6zfLoB1xHZ24+xP3OxSVLKko/3qNFBQObJwRzn3rt45VKwNPwKVaiNy2KQpPdYteT6+rkZRTknJRKOdlce6T9HY05+oCT37roYO5yBY/X5xmalO6FbR+pZkArVL/X
+ 9gyWrlfJ
+ 6r8ttmyqwdUFv8slyUEg2GaNYU1glhEoBYoZi/oQ23O1xnCWta5lSMotAXS3gHhf84TFIrdEHhcYd/GbvsqGv8FehauouFAfBivmu1NdM02iAWtOJo6Gv44Ug2bbDGYnzOHr2cDnuPmV7TXlJjVzBd8BiH/cHUKvy7bqmeOWEXUS256HiMEHj5fimzwdGjD7AtIB0CgGuXisiexzs6MiMd7fZUNvsBgadAeJ6go1GlXa086Aukfp2p0Y4yg32vz2p74z4Y3KINzd8Sri9EbXc4qT0jS9VSIRd0L/ayhZqTyk7NueKoPVBsr9tW7wUE0tcoeMvKoxX4fp6QB27DFh79uNs4DvGW/EZmnKy1wdn/2KKWN9PYMxJ1Ny+9XdSqeMNQRxG/DVQm/O/Dk4QX2cysTfcNZY0Q1ImdjHi56CIu7Ejn/ZYzyT5gvD1msPozY18H35MxZS5bsgwsj1pHCTQ4F6Z82y80+roe7CNuSYmZzSOyPkgetVP/jGa+pNiE0rvrR+Vfj++9Qrgf5o=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -107,122 +112,232 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] selftests/mm: anon_hugetlb leaks hugepage in non-destructive
-  test suite
-- [Medium] selftests/mm: HUGETLB_SETUP_DEFAULT_PAGES() aborts on sysfs
-  write failure
-- [Low] selftests/mm: anon_hugetlb fails with EBUSY on non-runtime
-  gigantic hugepages
---
+From: Chris Mason <mason@kernel.org>
 
-commit 7700cc1d2820aad1938563aaecd3a3238c7ebcdd
-Author: Jiaqi Yan <jiaqiyan@google.com>
+With MGLRU, steady reclaim from a parent memcg can livelock the
+offlining of a child and stall other cgroup operations behind
+cgroup_mutex.
 
-selftests/mm: add hard memory failure anonymous HugeTLB test
+Reparenting splices each list of the child onto the same gen of the
+parent, so the parent needs MAX_NR_GENS generations.
+memcg_reparent_objcgs() runs under cgroup_mutex, ages the parent before
+it takes the lru_locks, and starts over if the parent has fewer
+generations once they are held. Nothing bounds that, and the aging
+itself lets evict_folios() drop empty old generations again:
 
-This commit adds the anon_hugetlb testcase to
-tools/testing/selftests/mm/memory-failure.c to test hard memory failure
-injection on an anonymous default-sized HugeTLB page, and defines KPF_BUDDY
-and KPF_HUGE in vm_util.h.
+    memcg_reparent_objcgs()             evict_folios()
+    =======================             ==============
+    retry:
+    max_lru_gen_memcg(parent)
+      nr_gens == MAX_NR_GENS
+                                        lruvec_lock_irq(parent)
+                                        try_to_inc_min_seq()
+                                          nr_gens < MAX_NR_GENS
+                                        lruvec_unlock_irq(parent)
+    reparent_locks()
+    recheck_lru_gen_max_memcg(parent)
+      fails
+    reparent_unlocks()
+    goto retry
 
-> diff --git a/tools/testing/selftests/mm/memory-failure.c b/tools/testing/=
-selftests/mm/memory-failure.c
-> index 135a2e8069ba5..4a043554c7408 100644
-> --- a/tools/testing/selftests/mm/memory-failure.c
-> +++ b/tools/testing/selftests/mm/memory-failure.c
+With commit 9436a736a148 ("mm: mglru: splice all generations when
+reparenting a memcg"), all generations are spliced regardless of
+min_seq and max_seq. In addition, lruvec_evictable_size() now accounts
+for all generations [1].
 
-[ ... ]
+There is therefore no need to force the parent to have MAX_NR_GENS
+generations before reparenting.
 
-> @@ -41,9 +42,14 @@ enum result_type {
-> =20
->  static jmp_buf signal_jmp_buf;
->  static siginfo_t siginfo;
-> +/* If set, only record the SIGBUS siginfo, without jumping. */
-> +static volatile sig_atomic_t sigbus_record_only;
->  const char *pagemap_proc =3D "/proc/self/pagemap";
->  const char *kpageflags_proc =3D "/proc/kpageflags";
-> =20
-> +/* HugeTLB settings will be automatically restored when test exits. */
-> +HUGETLB_SETUP_DEFAULT_PAGES(1)
-> +
+Although some reparented folios may initially reside outside the
+parent's [min_seq, max_seq] range, they are still accounted for as
+evictable pages and will become eligible for reclaim as subsequent
+aging advances max_seq.
 
-[Severity: Medium]
-Does HUGETLB_SETUP_DEFAULT_PAGES(1) break unprivileged runs of
-./memory-failure?
+Remove the forced aging and the associated retry loop.
 
-This macro installs a constructor that calls hugetlb_setup_default(1) before
-main() or FIXTURE_SETUP() runs.  When run without write access to sysfs
-nr_hugepages, hugetlb_set_nr_pages() calls exit(EXIT_FAILURE) with no TAP
-output instead of letting FIXTURE_SETUP() skip on /proc/kpageflags.
+With the help of ChatGPT, Barry developed a stress test [2] that
+creates a three-level memcg hierarchy (a -> b -> c). Each memcg
+is populated with both anonymous and file-backed folios and is
+subject to a memory limit.
 
-Because hugetlb_save_settings() already registered
-hugepage_restore_settings_atexit(), that exit() recursively calls
-exit(EXIT_FAILURE) inside the atexit handler.  Even when a free hugepage
-already exists, the atexit restore still turns KSFT_SKIP into EXIT_FAILURE.
+~/reparent # ./reparent 10000
+MGLRU memcg reparent stress test
+Root: /sys/fs/cgroup/mglru-reparent-76
+Loops: 10000
+Anon per worker: 8 MB
+File per worker: 8 MB
+Memory limit per memcg: 10 MB
 
-Running it in a constructor also mutates nr_hugepages for -h, -l, and filte=
-red
-non-HugeTLB runs such as -t anon.  Guarding hugetlb_setup_default(1) with
-if (!geteuid()) in main(), as madv_cold_pageout.c does, would avoid this
-regression.
+Iteration 1:
+  a: current=10004 KB, swap=23744 KB, anon=832 KB, file=8208 KB
+  b: current=9640 KB, swap=15620 KB, anon=764 KB, file=8196 KB
+  c: current=9084 KB, swap=7700 KB, anon=492 KB, file=8192 KB
+  Reparenting c -> b ...
+  Reparenting b -> a ...
+  c -> b: 13.608 ms, b -> a: 4.758 ms, a -> root: 4.564 ms
+  pgscan_anon:  7059
+  pgscan_file:  8431
+  pgsteal_anon: 6052
+  pgsteal_file: 4475
+  Max latency: 13.608 / 4.758 / 4.564 ms
+...
 
-[ ... ]
+The test repeatedly exercises multi-level memcg reparenting under
+concurrent reclaim. No issues have been observed after running
+many iterations.
 
-> @@ -261,6 +278,76 @@ TEST_F(memory_failure, anon)
->  	ASSERT_EQ(munmap(addr, self->page_size), 0);
->  }
-> =20
-> +/*
-> + * Inject a memory error into an anonymous HugeTLB page. memory_failure()
-> + * unmaps and dissolves the hugepage, and the whole hugepage is kept out
-> + * of the buddy allocator because one of its pages is HWPoison.
-> + *
-> + * Each run leaks one hugepage on purpose (2M with the default hugepage
-> + * size on x86_64): unpoison_memory() only clears PG_hwpoison of the raw
-> + * page, and never returns the hugepage to the buddy allocator.
-> + */
-> +TEST_F(memory_failure, anon_hugetlb)
+[1] https://lore.kernel.org/linux-mm/20261129143759.96221-2-baohua@kernel.org/
+[2] https://github.com/21cnbao/mglru_testcases/blob/main/reparent.c
 
-[Severity: Medium]
-Should anon_hugetlb be gated behind RUN_DESTRUCTIVE rather than running in =
-the
-default memory-failure binary?
+Fixes: f1cf8d2f36dc ("mm: memcontrol: eliminate the problem of dying memory cgroup for LRU folios")
+Signed-off-by: Chris Mason <mason@kernel.org>
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Co-developed-by: Barry Song (Xiaomi) <baohua@kernel.org>
+Signed-off-by: Barry Song (Xiaomi) <baohua@kernel.org>
+---
+The patch was originally proposed by Chris and passed on to Kairui
+and Barry by David. Barry then reworked the patch based on recent
+MGLRU changes in mm-new:
+- Drop the requirement for the parent to have MAX_NR_GENS generations
+  instead of moving min_seq backwards as in Chris's original patch.
+- Update the commit message accordingly.
+- Develop a stress test with the help of ChatGPT to exercise
+  repeated multi-level memcg reparenting under concurrent reclaim.
+  The test creates a three-level memcg hierarchy (a -> b -> c),
+  with both anonymous and file-backed folios in each memcg and
+  memory limits imposed at all three levels.
 
-./memory-failure is executed unconditionally by run_vmtests.sh and by
-ksft_memory_failure.sh under make run_tests, whereas existing HugeTLB tests
-that permanently remove hugepages (hugetlb-soft-offline and
-hugetlb-read-hwpoison) are gated behind RUN_DESTRUCTIVE in run_vmtests.sh.
+ include/linux/mmzone.h | 11 --------
+ mm/memcontrol.c        |  9 ------
+ mm/vmscan.c            | 62 ------------------------------------------
+ 3 files changed, 82 deletions(-)
 
-Running anon_hugetlb by default permanently leaks one default-sized hugepage
-of RAM on every run until reboot, and when nr_hugepages is initially non-ze=
-ro,
-restoring nr_hugepages on exit allocates a fresh hugepage and hides the
-accumulating loss.
+diff --git a/include/linux/mmzone.h b/include/linux/mmzone.h
+index 3ce98bb398da..e78a95096e1d 100644
+--- a/include/linux/mmzone.h
++++ b/include/linux/mmzone.h
+@@ -733,8 +733,6 @@ void lru_gen_init_memcg(struct mem_cgroup *memcg);
+ void lru_gen_exit_memcg(struct mem_cgroup *memcg);
+ void lru_gen_online_memcg(struct mem_cgroup *memcg);
+ void lru_gen_release_memcg(struct mem_cgroup *memcg);
+-void max_lru_gen_memcg(struct mem_cgroup *memcg, int nid);
+-bool recheck_lru_gen_max_memcg(struct mem_cgroup *memcg, int nid);
+ void lru_gen_reparent_memcg(struct mem_cgroup *memcg, struct mem_cgroup *parent, int nid);
+ 
+ #else /* !CONFIG_LRU_GEN */
+@@ -769,15 +767,6 @@ static inline void lru_gen_release_memcg(struct mem_cgroup *memcg)
+ {
+ }
+ 
+-static inline void max_lru_gen_memcg(struct mem_cgroup *memcg, int nid)
+-{
+-}
+-
+-static inline bool recheck_lru_gen_max_memcg(struct mem_cgroup *memcg, int nid)
+-{
+-	return true;
+-}
+-
+ static inline
+ void lru_gen_reparent_memcg(struct mem_cgroup *memcg, struct mem_cgroup *parent, int nid)
+ {
+diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+index 3db9a0084198..1b740f7c7b89 100644
+--- a/mm/memcontrol.c
++++ b/mm/memcontrol.c
+@@ -297,18 +297,9 @@ static void memcg_reparent_objcgs(struct mem_cgroup *memcg)
+ 	int nid;
+ 
+ 	for_each_node(nid) {
+-retry:
+-		if (lru_gen_enabled())
+-			max_lru_gen_memcg(parent, nid);
+-
+ 		reparent_locks(memcg, parent, nid);
+ 
+ 		if (lru_gen_enabled()) {
+-			if (!recheck_lru_gen_max_memcg(parent, nid)) {
+-				reparent_unlocks(memcg, parent, nid);
+-				cond_resched();
+-				goto retry;
+-			}
+ 			lru_gen_reparent_memcg(memcg, parent, nid);
+ 		} else {
+ 			lru_reparent_memcg(memcg, parent, nid);
+diff --git a/mm/vmscan.c b/mm/vmscan.c
+index 73ec56bdc4eb..41777583a353 100644
+--- a/mm/vmscan.c
++++ b/mm/vmscan.c
+@@ -4862,68 +4862,6 @@ void lru_gen_release_memcg(struct mem_cgroup *memcg)
+ 	}
+ }
+ 
+-bool recheck_lru_gen_max_memcg(struct mem_cgroup *memcg, int nid)
+-{
+-	struct lruvec *lruvec = mem_cgroup_lruvec(memcg, NODE_DATA(nid));
+-	int type;
+-
+-	for (type = 0; type < ANON_AND_FILE; type++) {
+-		if (get_nr_gens(lruvec, type) != MAX_NR_GENS)
+-			return false;
+-	}
+-
+-	return true;
+-}
+-
+-static void try_to_inc_max_seq_nowalk(struct mem_cgroup *memcg,
+-				      struct lruvec *lruvec)
+-{
+-	struct lru_gen_mm_list *mm_list = get_mm_list(memcg);
+-	struct lru_gen_mm_state *mm_state = get_mm_state(lruvec);
+-	int swappiness = mem_cgroup_swappiness(memcg);
+-	DEFINE_MAX_SEQ(lruvec);
+-	bool success = false;
+-
+-	/*
+-	 * We are not iterating the mm_list here, updating mm_state->seq is just
+-	 * to make mm walkers work properly.
+-	 */
+-	if (mm_state) {
+-		spin_lock(&mm_list->lock);
+-		VM_WARN_ON_ONCE(mm_state->seq + 1 < max_seq);
+-		if (max_seq > mm_state->seq) {
+-			mm_state->head = NULL;
+-			mm_state->tail = NULL;
+-			WRITE_ONCE(mm_state->seq, mm_state->seq + 1);
+-			success = true;
+-		}
+-		spin_unlock(&mm_list->lock);
+-	} else {
+-		success = true;
+-	}
+-
+-	if (success)
+-		inc_max_seq(lruvec, max_seq, swappiness);
+-}
+-
+-/*
+- * We need to ensure that the folios of child memcg can be reparented to the
+- * same gen of the parent memcg, so the gens of the parent memcg needed be
+- * incremented to the MAX_NR_GENS before reparenting.
+- */
+-void max_lru_gen_memcg(struct mem_cgroup *memcg, int nid)
+-{
+-	struct lruvec *lruvec = mem_cgroup_lruvec(memcg, NODE_DATA(nid));
+-	int type;
+-
+-	for (type = 0; type < ANON_AND_FILE; type++) {
+-		while (get_nr_gens(lruvec, type) < MAX_NR_GENS) {
+-			try_to_inc_max_seq_nowalk(memcg, lruvec);
+-			cond_resched();
+-		}
+-	}
+-}
+-
+ /*
+  * Compared to traditional LRU, MGLRU faces the following challenges:
+  *
+-- 
+2.39.3 (Apple Git-146)
 
-[ ... ]
-
-> +		sigbus_record_only =3D 1;
-> +		err =3D variant->inject(self, addr);
-> +		sigbus_record_only =3D 0;
-> +		ASSERT_EQ(err, 0);
-
-[Severity: Low]
-Can ASSERT_EQ(err, 0) fail with EBUSY when the default hugepage size does n=
-ot
-support runtime dissolution?
-
-On systems booted with preallocated gigantic hugepages where
-hstate_is_gigantic_no_runtime(h) is true, memory_failure() -> me_huge_page()
--> dissolve_free_hugetlb_folio() returns -EBUSY, so me_huge_page() reports
-MF_FAILED and madvise(MADV_HWPOISON) fails with EBUSY.
-
-Skipping on unsupported configurations instead of asserting err =3D=3D 0 wo=
-uld
-avoid false failures on those setups.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212000759.1879=
-770-1-jiaqiyan@google.com?part=3D2
 
