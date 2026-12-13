@@ -1,104 +1,98 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id AED73606A338
-	for <linux-mm@archiver.kernel.org>; Sun, 13 Dec 2026 20:16:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 65776606A32D
+	for <linux-mm@archiver.kernel.org>; Sun, 13 Dec 2026 20:16:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mailfence.com header.i=brianwitte@mailfence.com header.a=rsa-sha256 header.s=20240605-akrp header.b=bc8NiSYg
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LdZD3VzM
 Received: by kanga.kvack.org (Postfix)
-	id CDD066B05B9; Sun, 13 Dec 2026 15:16:37 -0500 (EST)
+	id 7FC506B05BB; Sun, 13 Dec 2026 15:16:57 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id C67CE6B05BA; Sun, 13 Dec 2026 15:16:37 -0500 (EST)
+	id 7AD0D6B05BC; Sun, 13 Dec 2026 15:16:57 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id B2EA86B05BB; Sun, 13 Dec 2026 15:16:37 -0500 (EST)
+	id 69D3A6B05BD; Sun, 13 Dec 2026 15:16:57 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 8F2656B05B9
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 15:16:37 -0500 (EST)
-Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id E9570C0155
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 20:16:36 +0000 (UTC)
-X-FDA: 85540067592.02.E3623A3
-Received: from mailout-l3b-97.contactoffice.com (mailout-l3b-97.contactoffice.com [212.3.242.97])
-	by imf18.hostedemail.com (Postfix) with ESMTP id DFD551C000F
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 20:16:34 +0000 (UTC)
-Authentication-Results: imf18.hostedemail.com;
-	dkim=pass header.d=mailfence.com header.s=20240605-akrp header.b=bc8NiSYg;
-	dmarc=pass (policy=reject) header.from=mailfence.com;
-	spf=pass (imf18.hostedemail.com: domain of brianwitte@mailfence.com designates 212.3.242.97 as permitted sender) smtp.mailfrom=brianwitte@mailfence.com
+	by kanga.kvack.org (Postfix) with ESMTP id 421036B05BB
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 15:16:57 -0500 (EST)
+Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id B813EC0196
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 20:16:56 +0000 (UTC)
+X-FDA: 85540068432.27.66C99FC
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf27.hostedemail.com (Postfix) with ESMTP id 1BC5B40005
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 20:16:54 +0000 (UTC)
+Authentication-Results: imf27.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=LdZD3VzM;
+	spf=pass (imf27.hostedemail.com: domain of will@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=will@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797192995;
-	b=GDbyiVKmUg5HE7sRIipN5DNGyVfJLBjXKK+NxaYc9HmgcH8iy3kczGezV1FaowyHCmkK4R
-	3SeWoZOsLpHtNnzfMM4ZdwPH2H7dGhEf5oNwlfNTl6AMJHXltsyWWuopzAhEpYKpszoFgD
-	SMEQ0do8ww3WHueRijsF9fa3lNJ0PzM=
+	t=1797193015;
+	b=Bnol51EuNg/E+S/6CZ1to+YhdstAaw1if9v1N9ma5ev/tQXg1PbkausiwjFrmJJ8L/GSWL
+	06LS10TNS1Tm5KqpQxg0WgZ+DDZWNpfft/cBeXVr7e2HmeJuw1eE3tiD6S/cA/MVS8/FZK
+	oPpTZ4LBhM4uEeJvCvVUDBmLzlEQ/Sc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797192995;
+	s=arc-20220608; t=1797193015;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=KFJk3XMLf4d44U0/jOHxr6Si+vX8zmmjiUXwh97g6A0=;
-	b=EoKWOcvPP+JTL1sD/aZAFiDUjCFZOqODWPvExRkWog0Ctj6ve6Vs4+pFrMx3r4bDjs0K40
-	ghDPzVq+lNFYR3ynu9lhfW55FUjl4H73dZl3jH2mOm5qH+EQcuOe5b9fFlVncLTvXuhGLV
-	+2IvJ0uahj0PAgDzjCjbhzkjEez27cc=
+	bh=Gm2Us4Mh18rKdIbCrpyiu8dY3Z7oQx4Gj8dIcYEy9LA=;
+	b=vK6KHJqr+cPRwsDSTQlPybFiXXS7Eb48htPrZLBwy8D7aHoPBKTFY0UIO5+NWWuPaB1QWP
+	DdajWGqx004QEBqwi1yDji4a/TZ1L8NWSjZ3wVJRAxwLyMiAyUvzS7CN+A1mmnDCiigtus
+	xpRAv6gqfOGu9A3WeMctR31nvk4Lq4A=
 ARC-Authentication-Results: i=1;
-	imf18.hostedemail.com;
-	dkim=pass header.d=mailfence.com header.s=20240605-akrp header.b=bc8NiSYg;
-	dmarc=pass (policy=reject) header.from=mailfence.com;
-	spf=pass (imf18.hostedemail.com: domain of brianwitte@mailfence.com designates 212.3.242.97 as permitted sender) smtp.mailfrom=brianwitte@mailfence.com
-Received: from smtpauth2.co-bxl (smtpauth2.co-bxl [10.2.0.24])
-	by mailout-l3b-97.contactoffice.com (Postfix) with ESMTP id 3A51029BF;
-	Sun, 13 Dec 2026 21:16:33 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; t=1797192991;
-	s=20240605-akrp; d=mailfence.com; i=brianwitte@mailfence.com;
-	h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From;
-	bh=KFJk3XMLf4d44U0/jOHxr6Si+vX8zmmjiUXwh97g6A0=;
-	b=bc8NiSYgyt5KSntFqmfWgjolTipSmShkrdpelJjQ8nnsjPhUvioPn6Ohe79KyfRh
-	epUOwFnnS4fJpK35mKW0RbbLC/jBwqZ1BI9vCokj+91iOlzI/xxsQkNzAPGhh7i4mJc
-	qVW+d5XHC+rUqplcuBXj+FIb1AK+WpAAv/7QeHY9xDKlKDQdJOSavi5DteGKPsD/+QU
-	IHD7Ql8QYaDFvzj+egWiVVwk9IMVoqYcMjgsHJFS6vOk9ObjtFY0j7TbKUMmlgE/B1Q
-	KZXTedbLY4vR5/ExNuMB0db6CwDUov7o3H16JPAcmNu9H8CQKPuPJLt5EkfV+i41caS
-	eIvn+kYCkA==
-Received: by smtp.mailfence.com with ESMTPSA ; Sun, 13 Dec 2026 21:16:30 +0100 (CET)
-From: Brian Witte <brianwitte@mailfence.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: Kees Cook <kees@kernel.org>,
-	Rik van Riel <riel@surriel.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Christian Brauner <brauner@kernel.org>,
-	Jan Kara <jack@suse.cz>,
+	imf27.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=LdZD3VzM;
+	spf=pass (imf27.hostedemail.com: domain of will@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=will@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 5A46741E5C;
+	Sun, 13 Dec 2026 20:16:54 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD96E1F01563;
+	Sun, 13 Dec 2026 20:16:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797193014;
+	bh=Gm2Us4Mh18rKdIbCrpyiu8dY3Z7oQx4Gj8dIcYEy9LA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=LdZD3VzMlCByFFi0RbgmTnnbJtVsPUWMytjJ2JNqNvNuICM5hMA8vEBYp+4rnb+c9
+	 XkeQvg98WGxHiyy6FAQ5R2UF8KTVxX4XD1yUQwFVmR3EN/uDnGeX5PbYQfPpQjQ4ni
+	 i4bkS/lBsMp5K5UkohByDEz/zQNduPoBcO3wovnii1+SDlbEvbwShekVULzORjdb4z
+	 emlV+GRFr8S6D3TYaSZdHk9cq+YHzCr75WSoEvRueaq5/Byqt/jzzAo4wpVRt4UQ+0
+	 m/SYnKUGWMV6U/PxbLNma5wHKJBSNXOuSnuEQDiveAeDH7xWNW7lbx6HS4ZATNPBI1
+	 WslDgVGbuMXcQ==
+Date: Sun, 13 Dec 2026 20:16:48 +0000
+From: Will Deacon <will@kernel.org>
+To: Anshuman Khandual <anshuman.khandual@arm.com>
+Cc: linux-arm-kernel@lists.infradead.org, catalin.marinas@arm.com,
+	Ryan Roberts <ryan.roberts@arm.com>,
+	Mark Rutland <mark.rutland@arm.com>,
 	Lorenzo Stoakes <ljs@kernel.org>,
-	Jann Horn <jannh@google.com>,
-	Helge Deller <deller@gmx.de>,
-	Justin Stitt <justinstitt@google.com>,
-	Daniel Micay <danielmicay@gmail.com>,
-	Shuah Khan <shuah@kernel.org>,
-	linux-fsdevel@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-hardening@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 1/3] selftests/exec: add an address randomization test
-Date: Sun, 13 Dec 2026 21:16:31 +0100 (CET)
-Message-ID: <20261213201612.113812-1-brianwitte@mailfence.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <sashiko-outbox-258087@kernel.org>
-References: <20261208060257.644536-1-brianwitte@mailfence.com> <20261208060257.644536-2-brianwitte@mailfence.com> <sashiko-outbox-258087@kernel.org>
+	Andrew Morton <akpm@linux-foundation.org>,
+	David Hildenbrand <david@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Linu Cherian <linu.cherian@arm.com>, linux-kernel@vger.kernel.org,
+	linux-mm@kvack.org, kasan-dev@googlegroups.com
+Subject: Re: [PATCH V5 1/4] arm64/mm: Use pmdp_get() for PMD accesses
+Message-ID: <ax79MEQT5E0VDNCm@willie-the-truck>
+References: <20261117012758.3814093-1-anshuman.khandual@arm.com>
+ <20261117012758.3814093-2-anshuman.khandual@arm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CO-INDEX: iuisH7UHdKxY6azihV8HfAkbXxEpPSNabXWeu/j8XHA=
-X-Rspamd-Server: rspam04
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261117012758.3814093-2-anshuman.khandual@arm.com>
+X-Stat-Signature: axf5w39xuihyrwccgo4u81q1jrkfq3bi
 X-Rspam-User:
-X-Rspamd-Queue-Id: DFD551C000F
-X-Stat-Signature: fuhn9tuss6geksmqc7dnmd4q6fgachj4
-X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DIET_1,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797192994-673738
-X-HE-Meta: U2FsdGVkX1/riJbKWrG0IUS9U1R3Owh97YGJsR0qMUV/gCD6fYuoweA8ClcSsas8kUueTurU3NCpgO9nsZ7EJOPmqKH4VAAy6GDif6txen95UvpkL1Vy544Jyc8a/6e9rkj+V8CyrN0Kf4oUmbsFKSSJB6rF9Ibkv7u4NN/hff/USyJp4o4OFOjfARJ6YefzwvupsVkxN4a0e/MFo6a4AjxmPBYop6Eu/eC7x5Pwa1IKD3v6jWBoClkmvkAm+JbbIOs29GlaKqQ+YNywWcOC61AJL/WAW4bKFEOEtObl7O+o9nD+LlXNYl2f04z+06ImdsACphUpeY1GjdCTaL3Kwv9P8a0XWJQitzEoIbJdOjXgfaCBXm1zUAr+73dDkNhxadPITnAMJPV95IXv+0J5CPWH6asS0IiZOiQRP2cCm0y5Zt79qtBif/wIMTPcCIxIVG4GiPipeRhSd2YqyCT28J2KPAfDKmIQ3Rmr6+nH6veTdMxUnNgLdoGOAPsNfIFxXkjw7a55pwvL6mRWdOuZZ+aCNLj2usBE+bQKWqAnWEaXjtaKDNXMuDQtzpEaWvyBgtN3kbsjv3xj9zuozjtB7nYPXM4w4Qrk6vJl/EPxgRx671PdyVTCsD5kWs8Y2Y9cFqH41mce8hnBMDdKM3eu/p/sBC4dN1k5wdAJl5Jug+/WdweVwGt+Db5sKkmnsW2fCQogn9cUIBxxfXUxLWZ7GGsw3Rwl5mUiZdJVyY+GS626xU5kYPen0aQRJJ0S7rJlU5MdR2r3zxxlRTnBYN8j5q78oV1V9+H0zL6R1KbGEx3c970/Blbz/FFubDCUOSkOcPElKuH6ewtPQhFrgT8mbHnZqqyVRNorY31xTVgpONKEo3papguNzTpFVaVqCu1qK42R1gYsRWzVica/Rqlvl0nWJnchilKm+BoWF+pacLzs8+SWK3RkA69M1/G14UFNhILxKJnBy5Ci7cMp0R6
- iEYE8+yF
- KjccTVpZ2c2oBziBDcYCA0RM5grP+EN3vM0fHTI28qhvrjUtGwY+mb9LkIe7BPfhT8DiH6pZzIvOJxl0TrbiDJrcY8xnbmDZRT2LTiKb1MjPB3clGqzpvni//DYCYHpLcQoqmzyIBWal8LGXpsCR15aGG8Gd65wPhbEjswV5HWSGXoppIi4JPx2GBCBV6ppds/3GSILjwVf4nXsU7KhqqlK85Ra85wAuyCcPI9ARlvuWGMNQIj55k6RtxyFzyBuSwdSVmaBGOxl8TDgekYUMGBDkJjuC0qz7zAhh1wj2okIbwAhlRtBNEiWr29/EQ1k6YXUWg29SOXHaAXyTc2XlWGuwUXtowGP8rAxjfy2dFeRHCthTP9v/e00Ood6co+qiWW4l5xNQ6XIJp79mugFQSdbbVqisc6iOLy39mrMeTin3jeVc=
+X-Rspamd-Queue-Id: 1BC5B40005
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1797193014-503987
+X-HE-Meta: U2FsdGVkX19dTte2abFhcUqdbHo65VuwroRp8KblGvTXv1NPS2x5CZd97Glxxgb63ZEaWbVr/wIXfNd050lhdHOwX8EibeojzcKAFH+lwBFjGcCEpMSFUZkCNMKBGcj6+XAZL+VsfWwVHtw4nH8XGj7i/RQzCT9Ibfre7GH8Iyvx3tmXncwAMR7FXpQ43rbB5QqioTFTeyusTg/ZVYDmAj3X+zIHFN1XXICVAVW8n0aiP9IAqTTJoM/gvnlwtc+EQcuCl3PKzIfzvrwXb9d5XYUoUuadsLAJ+SgcBN3Y61VBF1dN2su7CwpvMiCGJB/q+Dvz5DWQxkViP06HZVAsw344y0xfPwSlsgCvXkIv5QqrV9PJKaW30qFFeI9Ps0S90+q/6VKAQcAsYZrZBU1uWPyaXRIRL2LNdGyzH55fwGNj83IfjAFTdBaLqKQe+Dvh0Rju41FuYCXarleiaed0KVueJccRpQIin2BCGFK1/29dh4m5rg+giE5EWJyX63aQHRQ6XqnvTEjIsYBwPZDkEW22l9h5OGr9LCD1HGZzdMPnlnRkoijbVfkzEtLgLauz53Xpp4KM4xbg03rwud5n/gKAuUU/1v+K9YKTGsWGEI80c7HIOtjfgIjOiE4QS+G4Zvs7h95W4olzD6JDH0z575kcuOpZAoIS1gl0AvaOMqnbY4NY5diXhs6PvRsMeq/pTBIdxpAx0HAPPRkGevRMb/x5jV+7gnB8rEDIVbLfyQpJmPadVqI3t07Ecqp17PqsvW4pjbOZsAv2gOWw7Xuw/Yaij5H6MRgppoCVs3MSVkbebWSupwgzUUWt3OpkQfdzUbWxegFnNo4InCYD+LzHB6tBbEJg3cRsdwhgruYM/dQDmv50eRsj//lwh1lH1fzz5CbFHr7J/zYfR9NkiJCRfCY+dj20vcgXvEXi62Lj4rErSClsRI8M2Jm6exCjlbeh/5yUh/VYMb9+c6XeCm9
+ NQOdco3D
+ 5ppOSevcc37wv0/3dZCcEeNE5fOJh9AdarUsl6nOEjKBtup4kJsnsCjbyqMIjzUwJjqw0XM9rrs+GXHrlITYbrrsL6ZixOEC81hc+vwbCXcHmvg29nYOoooECKc5Kd7fm8Zu1iJbv9Ghw7aXFuRLM679DzRo5yFg+vWnKcXYv66cM6Y7zShwARE46tNjVQHqmpNJ2ua8FWoDfsESvqDr0u+Cgsm7reit5UwQ0NUh3ULRbQYiWa8wpkMjvoe7ndKf6ZGNRDiKnHdqK1gcmdmNDf5B3xwdz746bChBo7iHiwVgGNwb/heJiwptSjv116beyP8BaOnBWm287PUlUL/zQP8c1gCyU8m4VyHagewQp48mCjAFzwvCfoEllHxkWUv/JdYqHpTfWMkDS+PSbymbv1TVLVWL0uvSe32J2HvZskMjsUJR4qs0N2K0/RAXvP9oVvQN0YFE59dgcWuz42hKJMLj2JivW0p5sMlph1bb8A89+y3Q5ko4mp878dN7MvO27NNcULsvJD4rCM6uPSels5tCVzQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -107,78 +101,37 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-v3 will fix six of the seven; the timeout one depends on the target.
+On Tue, Nov 17, 2026 at 06:57:55AM +0530, Anshuman Khandual wrote:
+> Replace READ_ONCE() with pmdp_get() for PMD accesses in preparation for
+> supporting both D64 and D128 translation table formats.
+> 
+> READ_ONCE() cannot currently be used for 128-bit page table entries on
+> arm64 because it does not provide the required 128-bit single-copy
+> atomicity, causing builds to fail for accesses wider than 64 bits.
+> 
+> Although LDP/STP provide the required atomicity when FEAT_LSE is
+> available (as required by FEAT_D128), extending READ_ONCE() to support
+> 128-bit accesses is undesirable. READ_ONCE() is a general-purpose API,
+> so doing so could encourage other 128-bit users that would either fail
+> to build in configurations without D128 support or, if D128 becomes a
+> runtime option, silently permit tearing on systems without the required
+> hardware support.
 
-> Does RANDOM_MIN account for PT_LOAD alignment masking on 32-bit ARM and
-> MIPS?
+I'm not entirely sure I buy this argument. How is it different from a
+32-bit architecture without single-copy-atomic 64-bit access doing a
+READ_ONCE() on a 64-bit scalar? It sounds pretty similar to me, and we
+allow that so why should this be any different?
 
-It does not. With 8 bits of mmap_rnd_bits, 4K pages and a 64K p_align,
-load_bias has 16 possible values. Chance of a false failure in 64
-samples:
+In fact, why not have architectures opt-in to 128-bit atomics? You'll
+need to do some homework to figure out what the set of atomics looks
+like, but we already have cmpxchg128 so that's a start. If an
+architecture supports cmpxchg128, that's a pretty good hint that you
+probably want READ_ONCE() to work (i.e. not fail to build). You could
+even help s390 out by removing READ_ONCE_ALIGNED_128().
 
-  RANDOM_MIN   false failure
-  16 (v2)      23.5%
-   8 (for v3)  1e-19
+Making this all specific to page-tables seems to miss opportunities to
+use larger atomics for other purposes which, frankly, is a lot more
+interesting than wasting more memory on page-tables right now.
 
-v3 will lower RANDOM_MIN to 8 and fix the comment, which only counts
-mmap_rnd_bits. In QEMU (multi_v7), 1000 execs gave exactly 16
-placements; the v2 check failed 7 of 40 runs, RANDOM_MIN 8 none.
-
-> Can this compile-time check distinguish native x86 from User Mode Linux
-> (ARCH=um)?
-
-No. arch/um does not select ARCH_HAS_ELF_RANDOMIZE, and the test is the
-same x86 binary on both. Under UML the executable never moved in 1000
-execs and v2 fails 6 cases; v3 will look for "User Mode Linux" in
-/proc/cpuinfo and skip them.
-
-> Can waitpid() fail here and leave status uninitialized?
-
-Yes, v3 will check the return value as have_userns() does.
-
-> Could this fork+execve fan-out hit runner.sh's 45-second timeout on
-> slower targets?
-
-On a debug kernel under emulation, yes. Whole binary, worst of 5 or 10
-runs:
-
-  Cortex-A720                                 1.1 s
-  Cortex-A520                                 1.8 s
-  arm64, QEMU TCG                             9.9 s
-  arm32, QEMU TCG                             9.0 s
-  arm64, QEMU TCG, KASAN + UBSAN + lockdep     65 s
-
-(Cortex: a phone's 7.3 distribution kernel; QEMU: 7.4-rc6 with this
-series; all with the test as changed above.)
-
-runner.sh kills the last at 45 s; that is what --override-timeout is
-for, or exec/settings with timeout=180 if the default should cover it.
-
-Teardown still runs after that kill: each case has its own process
-group, so the case in flight finishes, and no aslr-tmp.* remained. Only
-the harness's 30 s per-case kill would skip it; the slowest case there
-took 2.2 s.
-
-I would keep one region per case: skips are per region (the heap at
-randomize_va_space=1, the ELF regions on UML), and shared samples would
-fold them into one result.
-
-> Will this skip message blame randomize_va_space when the architecture
-> lacks ARCH_HAS_ELF_RANDOMIZE?
-
-Yes, v3 will say which of the two is missing.
-
-> Should setid_ignores_addr_no_randomize also skip when no_new_privs is
-> already set in the test environment?
-
-Yes, v3 will skip it when PR_GET_NO_NEW_PRIVS returns 1.
-
-> Can these two tests silently pass on a nosuid mount without exercising
-> no_new_privs or user-namespace mapping checks?
-
-Yes: bprm_fill_uid() returns at mnt_may_suid() first, so from a nosuid
-/tmp both pass. v3 will skip them on a nosuid mount, and skip the
-fixed-placement tests when the region is not randomized at all.
-
-Brian
+Will
 
