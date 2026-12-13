@@ -1,70 +1,70 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id AA9C6606A31D
-	for <linux-mm@archiver.kernel.org>; Sun, 13 Dec 2026 11:28:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9DA16606A329
+	for <linux-mm@archiver.kernel.org>; Sun, 13 Dec 2026 11:28:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CzRvN7yr
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uiwq3zoD
 Received: by kanga.kvack.org (Postfix)
-	id F13A96B05B4; Sun, 13 Dec 2026 06:28:19 -0500 (EST)
+	id 379B66B05B5; Sun, 13 Dec 2026 06:28:21 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E9C166B05B5; Sun, 13 Dec 2026 06:28:19 -0500 (EST)
+	id 32A606B05B7; Sun, 13 Dec 2026 06:28:21 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D3C8C6B05B6; Sun, 13 Dec 2026 06:28:19 -0500 (EST)
+	id 1CAFD6B05B8; Sun, 13 Dec 2026 06:28:21 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 7182C6B05B4
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 06:28:19 -0500 (EST)
+	by kanga.kvack.org (Postfix) with ESMTP id B30E46B05B5
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 06:28:20 -0500 (EST)
 Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id D58D1140650
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 11:28:18 +0000 (UTC)
-X-FDA: 85538736276.20.AA6973A
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 4EAC1A8CB1
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 11:28:20 +0000 (UTC)
+X-FDA: 85538736360.20.70FDF0B
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf29.hostedemail.com (Postfix) with ESMTP id 3AFD3120005
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 11:28:17 +0000 (UTC)
-Authentication-Results: imf29.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=CzRvN7yr;
-	spf=pass (imf29.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	by imf24.hostedemail.com (Postfix) with ESMTP id AAC77180010
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 11:28:18 +0000 (UTC)
+Authentication-Results: imf24.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Uiwq3zoD;
+	spf=pass (imf24.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797161297;
-	b=2SSNHy+xsMuKZqmJpQKSmiJHA3WQyIj2UpUho/Vf3Ot04Qt9F5IIILf4NVGzcXWucQIgUb
-	6s7EDCcM3WXr3jMiO5XLgYL0/P56H7DNq03HKvD4IZAc7bhC5dlK0Uiz6bOsta9ATmvqMP
-	eazo4IzRBQmn4AlX2X/Qs6IbG3Fxgdo=
+	t=1797161298;
+	b=QXpirbj3p7nZvyhdw3p1DX0ycXQs/CTAJWU2cihLgSz5xVxp2ABZIUyRnOtkDqH0f6BDq4
+	tLx765q9Ww6Y1duDBKDYm2yoh7b2a54cnWCjjRBNYz20CsKE5saqMnbjN2ZE/lPJM7PGeL
+	Nyc9sSxRKALPJoPsXKzRuXXmoxvi2gs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797161297;
+	s=arc-20220608; t=1797161298;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=HA2NKpgKyz+lXRgVJvZRV+jtPC2HJEQ4eSM6m9jclwg=;
-	b=E1iQfi3yFj/fhWDdwaZaBCjALFBZ3eIWjN+8S2aozG6VOhphKA0rQ3UfLNO7O5NI0Ler+L
-	mSAmCWgjlQ8D8akEepkXwXrcUyJ/HT7nANs3DZaxVf+y8qb8FggF7/BvBgbvxxYmy6wwEA
-	DYGLvwki6LAuv3hZ+Dhpq5pea5Cd6ck=
+	bh=iGMgnauYTMvtGwbktue/O51gV0kpe0EgcLX42hSSorE=;
+	b=DExhf5rUabKt7hxICSTsFL1VLCG1YqL30BvwhP/LK9B/mlgtK5+9mVITfQgyMALVPIIva5
+	Jv9yHPHF4kNaa+mcgpNnzusGaMkURxViI1lRf9OOph+YwW110uQwQiE3o1JAkLLT8pA7U1
+	WUUkyw2oM/JpmIBXQz1f+hthMikrLK4=
 ARC-Authentication-Results: i=1;
-	imf29.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=CzRvN7yr;
-	spf=pass (imf29.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	imf24.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Uiwq3zoD;
+	spf=pass (imf24.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 956DD44DFA;
+	by sea.source.kernel.org (Postfix) with ESMTP id 0D69D44F82;
+	Sun, 13 Dec 2026 11:28:18 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBB101F01567;
 	Sun, 13 Dec 2026 11:28:16 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7700D1F01568;
-	Sun, 13 Dec 2026 11:28:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797161296;
-	bh=HA2NKpgKyz+lXRgVJvZRV+jtPC2HJEQ4eSM6m9jclwg=;
+	s=k20260515; t=1797161297;
+	bh=iGMgnauYTMvtGwbktue/O51gV0kpe0EgcLX42hSSorE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CzRvN7yrMtIF8FF9QDvg85jjExS60OXYTVlbaFDed2myveqVO8Zlv7GmtRvogjsYz
-	 T1zQLpVKTMXJOwRDCUPuAXi4qJR/ywUVkX1oDxl/Ct3ZrFP1jtw6YaOlBYt90I3MvS
-	 F7CZT4K8Qd8Y/0wG0zEkcwsXHf79wGyrU/wun+wsRNPYQ1Dwp/kcNt4GjIX+luhZxI
-	 mQQKnjz0IQ04lRWzA8ItSLaf4I9QjCcr8ZXO17ZNo8cJxChe+24DabCvn9qyxZ2OoX
-	 o1jMFbi/5wow8Ot7SuRXTDXkHv1pIboWPNUO4Ab4ueF6xQCoj3Nc7BXWGlLWyvJH26
-	 0eeknP2NQGD7g==
-Message-ID: <sashiko-outbox-266687@kernel.org>
+	b=Uiwq3zoDN+c/0cl0MOAGYl/9rM7fIvWrfrNaVjSzIcPSCweOuUg4cjCeuJwH70Mv0
+	 cfq3lULV2De5Nf+CSBjLl1brRVevin9y3h8Ie+hYrqFqCILwJhMiHkJFACDISfCO1W
+	 MaO+4qAf70kaL3I1VtKgfX+UYi91+oYuI5PS15nPyoMpwmhC37hStcY0VlguCqgNxm
+	 1Jztr8+LuXre8RkN4lZ/2WUprh9hyjNGgnJx1ld2nm7qmSBr4atjkxA1xtYke1ONLV
+	 SZTn+ScG9hJxWkRI6QsVSO6OkbXdEKYwdluO8urqY6he1D3j04s2z6hGPT4L78CydX
+	 YSI87F2l20ZFA==
+Message-ID: <sashiko-outbox-266690@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 19/23] nitro_enclaves: Build the boot-time CPU pool
- once the CPUs are online
+Subject: Re: [PATCH v3 22/23] nitro_enclaves: Index CPU pool cores by
+ sibling mask
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Alexander Graf" <graf@amazon.com>, "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Arnd
  Bergmann" <arnd@arndb.de>
@@ -76,26 +76,26 @@ Cc: "The AWS Nitro Enclaves Team" <aws-nitro-enclaves-devel@amazon.com>, "Paolo
  Corbet" <corbet@lwn.net>, "Shuah Khan" <skhan@linuxfoundation.org>, "Randy
  Dunlap" <rdunlap@infradead.org>, diapop@amazon.com, mancio@amazon.com, mknaust@amazon.com, nh-open-source@amazon.com, kvm@vger.kernel.org, virtualization@lists.linux.dev, linux-mm@kvack.org, "Michael
  S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <a1ec35a8542a56ada49384016db5904b20323973.1797067714.git.graf@amazon.com>
+In-Reply-To: <b77689a09de1617ce43260708b80474499a36663.1797067714.git.graf@amazon.com>
 References: <cover.1797062400.git.graf@amazon.com>
- <a1ec35a8542a56ada49384016db5904b20323973.1797067714.git.graf@amazon.com>
+ <b77689a09de1617ce43260708b80474499a36663.1797067714.git.graf@amazon.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 11:28:15 +0000
+Date: Sun, 13 Dec 2026 11:28:16 +0000
 X-Rspam-User:
-X-Rspamd-Queue-Id: 3AFD3120005
-X-Rspamd-Server: rspam03
-X-Stat-Signature: 77gmu9ocih86p3b8rha9i65yxb6itgtm
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: AAC77180010
+X-Stat-Signature: s6usymydjengu1gamdz3n65tod6agntq
+X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797161297-853292
-X-HE-Meta: U2FsdGVkX19g/gIzItGK1hPha+sM01+aDrjYIdatvNYmntjU3Wk85OYs6EmQ7p0WImFBneY+MauiBS9JhE9s1KgL43g55cN4Pu+hEkZVlNtp0gSz1ZcqbBEkR1rKBJzklWYqWT//hwO+BKVPnWep9LmN/0YV0eua7kueUIK+Kv4M5DoNu1wfEbOO2hMD5Wz2vunbF5JJF7lCtYTpkV126Sp13IoK+UWHIDcffQGqZ3Y6dTdW8qzeJncOUvPadrX7yxuM8TJRv0NjpHaACpoJJf2Md5u6CDJ2utqzhCGpACJbSSakAcWx2RZzY6D+A6G25pLW45WvxFvUItnGitzL8PJvPi6QLCNbdvompwszAzSeqExAWJEmaOFR54DfWyHWRIGoh2dA33+TEpO2Adlt8A0zl+TuT7rsY22/z7DDR5o8zw7GmbyijIXza11i0jDHcDPCpTxsQN4Vzz6aPLoQkdc3JlbtrVCVCzEMeD0XZ8GdhGHm5XLfmAuXzK7EfNXrR1ueZnY7NU3a4k40Otrx1Z/yT79p7Rc5TDpbdK+oZ2FSs8TDJZnWw9ZoMLVN5M7vAPvONcnPuoJRVuN/7vWuWQPCzIQI9ZHnPxuFmEW7x7P1KBuVghsgU+hkpGy9uBRPZD4in6yLT+vz8zAr+ER+SYaMENK8UUJjy+haosgIifBKErZMv0FqGiwrG8Y00VNPnv54GDfH2sxjlTrhDCQe8sLXKY3V7l8kPuEM3hw1Kj3uWFZY1c9a1Rv/nK3IIOuTGNNsJWrZlczLu6RXWa8UVDrkDG0WbCn8H0Ul+bk+wSReY1mjrTNf9W3XW+B9NpbecJhj65Ci6RsM0EMOQQWDKOWqOhDe98tN1lrXtARCv7yQDPyOyKGBIyezxIXvKcwW6K7ZuB6qiR+6F7SuyC8Ugai5dmnI5yXHiaQqPiSmerK6oyIm4xCucFdXxu9hatU3OOfryVzLrrUKSyKQcww
- WSLQkgKC
- qRMuoLN8Q8juaYYi8qnPMAOoG0L87m+7eqgsFm8xPN713mAwRVexn3QqxJUNjCPC9oDnQTvbOv0UaTL+yLuDJwvMJVWfV1wX/h+jsqy/XCcWlMv94iBd+izfoFvLU9TSwmuegah3Ye5pw0XbZgE2xn+D2AjSjcaldtHWKwavseagmCJLjSWarolfBRoUx8Q5CB4wacmitYWfjJiI7TM1UitSrqF7YP5l32dqq8KrJtZqBigxUSH0jNudliXdNeB7/T8Kp7UlXHyxJJ3/9ReRO5wRMgMuQESm6JDFSBYzuT5uYZqt5Rbd1CGYPkxv8HLhV6rnqyRPWZhBVk//0hFGG9jQT+pfCBiKkUgR0EcpI3uDxp+nEj6XJLCCeymtayNb5Oua/8WeZUOn/DvIj0PydsXeZnPCLppMMBIkgxxjx926udmvoJYWITCdm+UnHZUY6aTQgXcSAhPOHOEo50G1rzM15fq4lwqePi5Y5Z5sNf3dqNpYyyGZESUu0EO0UEEA5JH4I1g/nHLZpQ+cQ9Vc3b+Hb3CfUCTQjMy39TmDW5EbFUX7sThN7zs7XnwRID8ZknFzNHpdmILq6W4s7A+gq39ngJ6wSI/O4M4C/ypqQwPqOA8T8lPncL9HbLQkiGEQj2GFhtO8wG2yeLZyJLYDdzTa5P2i8eE6WQ/hDZWEiUADqnFAyLCPoAppBTEMS/ZvQOc9BZCT9ECl6s1Zfgs8DRv5rPGEuH8jFBCZe8f2fOQSSWneOQwBc1WxfbmlD8SDDztkMouU7c7jzeW9RNeIZPJy5U/dLyKcl7EQSBdrtbV/G3om5ebHUoz00/baMQg8mAK9m
+X-HE-Tag: 1797161298-885324
+X-HE-Meta: U2FsdGVkX1+uddC8iN2fCTumrQtx3F2jxmnVOg9M+PF2I5/vItNs5RBFNm0QoBj7oaj6jHTsJAxvfo9m+bCqCgbfW5vI9sFtw5U+QzJVXSqbIt2pOi4Qvrq+croie7qVyQfKiJv0rWXnVb7JVM2IiiyUZ318uTlhj5hfGzu3n96ltT9PVnWnJBMMEi0KObLesAlAgQncxlLdd1LCH3XkWJkEbQ7UhkIs8v4Tmc/Uvde2e8UvtasOilYjAo8Nt26cMY5hhagTuUC8mHNrAKawHDfBTbWVXO4tQ1haAC2WfiT64sEprYTml57Fx+EKoOH3ILSo+BZpspzyn7Y+5N/hkEl3NgrpS1tEs3CVRHv4V7xjyq/pfqlwE09M0RzY2mOL+woBheY/DYWOEZ27iNf7i+Sqb17Yo/wqFBRy7D8etCrmmIMT1LJTHD+ySexK/ukYWMMpQ5Vg7m9Dm7BQTJEK4SXMlGlI2cM+yrSomWyaiDfgHReO4vususVSTBOQHuuQwPwx27IvU/L9/MoCuLX2GdHKZYXuybyFNzKQICkQyUw3g/slFKKNXO07G06ELhOk8szHTv3IsjJ2jFBn4zfQ5VRDAKM/pJ+YxKTwiFUiFU2oDmTBXigRxwCc+Li7LWmgT8N6AWF4sjN/CnbmkXliKzCI2cSfqmaTkxxMLXrAF6xYSpptgqHZNGoIybhnpUVEXTKUaXbImjfxJqJM7L/uYPGFvmlcSLBneqp311T3gT9aVefg46SsJhOGRnqjHrieKIo/GmUDFkoBbe+xr4DF0W2EGhX9uVocggTRtlxI47r9/5r6b3iGNgV75FvjInGdZJ2iuOaSxAuzKLJcFn0K2q9inrwstrB2tkHmJzyIyxZhRhIMBb3TRBSo0Q4xxurxmuompXPfo+1hqPPkg8ETmsUjaAp5TkDjehk2K0XbQO3ziqVv/ODOOKOn3gzqkEizdI8jo6kYR7bezIcs9Wj
+ w6lqHSSA
+ ooB1sxCdjR/R+KLfWKhAege7csifxzhgMQkIGG2/Zqq7Bx9Q4U9K2ZgoZWrLgu3TgqdNgCuJoH/QbDKANn0JJVmRzwX7sXBqqhf9Kx9NdrJU2NtOgu7nkfmwLiSeCKNFyR/nCoytLBo1ugAW4n1CCQ73Z8vD3vZaTSoHi0lXn93K2w+b2cAO22p1Wz9yjFTixc4gc6xXBp53L6Xj9eiOXzMKzc/+vrhk3KiqUswWr17kETvwZWd5jRHbUKrn7V6FQHHuiowuvb/OOiDnqPVhgM/pHkR4rMR/GBd2QodrRpVIoodSa0+jsQgp4oXzenLygpa6I1hqHkSTgUX3frStT/aks9vwJvNejWcSTxFKf6njQmvecOlUrEBJCNCL5jYWOxOagYh3SQWpSXWNV2WBuD352ME/xS7gTzJ+n+ZpOZzLujfq/GCsBaggXbfur9g2xqK/n5IPooBlGczhxPofmNr6lmiHUE8rRAEbCEpYfC9wd6Rqz0wsyUBLvEf8NPm2yMZxj0ZZz8Z2USIrYIOUwKw2K+qlCX+B49n6RZ/oFKvIZRVECzOzteTjFJ4E79xhtf4tNTTJZk+u4qnlnY0+osqly2Dxgz+Y2vSDjAS6lunDhTW0XFhWiiADe7NoPu/ozRTlbtK4Q/Ar5S1TM4JTEDGFwb/P9YuvnnBb5pHJm+nVZJahReRgCcY2zZa14+Ak+poZW0cqI8DV+3CPBIf1eYqB9einm0SEnEPJHMLnSvvR4GpTxrfreASy563DZhcPg1IiWf7JfMoMzjjzr1tXHqlvHSv/NXtJ7IKwdjTq/Io1OYrL3xIbU0Laz1R6qRbmaSwpk
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -104,141 +104,38 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Low] nitro_enclaves: boot-time ne_cpus deferral duplicates
-  device_param_cb()
-- [Low] nitro_enclaves: ne_init() leaves stale ne_cpus on PCI
-  registration failure
-- [Low] nitro_enclaves: ne_init() silently ignores empty boot-time
-  ne_cpus parameter
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] nitro_enclaves: commit message misstates old NE_ADD_VCPU vcpu_id
+  bound
 --
 
-commit 6b9536c6de7c21b42da138bef5088bc09db58e51
+commit 2c708f277f0afa98c9f60dd58d80c8e8263cf7e9
 Author: Alexander Graf <graf@amazon.com>
 
-nitro_enclaves: Build the boot-time CPU pool once the CPUs are online
+nitro_enclaves: Index CPU pool cores by sibling mask
 
-This commit defers building the Nitro Enclaves CPU pool from a
-command-line nitro_enclaves.ne_cpus=3D value until ne_init() runs, so
-built-in drivers have the page allocator and secondary CPUs available.
+This patch indexes Nitro Enclaves CPU pool core slots by walking each pool
+CPU's sibling mask instead of using topology_core_id(), and updates
+NE_ADD_VCPU to bound vcpu_id by nr_cpu_ids.
 
-> diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.c b/drivers/virt/nit=
-ro_enclaves/ne_misc_dev.c
-> index 1c701fd859402..b132abda3aaa1 100644
-> --- a/drivers/virt/nitro_enclaves/ne_misc_dev.c
-> +++ b/drivers/virt/nitro_enclaves/ne_misc_dev.c
-
-[ ... ]
-
-> @@ -593,6 +598,39 @@ static int ne_set_kernel_param(const char *val, cons=
-t struct kernel_param *kp)
->  	return rc;
->  }
-> =20
-> +/**
-> + * ne_set_kernel_param() - Set the NE CPU pool value via the NE kernel p=
-arameter.
-> + * @val:	NE CPU pool string value.
-> + * @kp :	NE kernel parameter associated with the NE CPU pool.
-> + *
-> + * Context: Process context.
-> + * Return:
-> + * * 0 on success.
-> + * * Negative return value on failure.
-> + */
-> +static int ne_set_kernel_param(const char *val, const struct kernel_para=
-m *kp)
-> +{
-> +	if (!capable(CAP_SYS_ADMIN))
-> +		return -EPERM;
-> +
-> +	/*
-> +	 * A value on the kernel command line reaches this from the parse_args()
-> +	 * call in start_kernel(), which runs before mm_core_init() has brought
-> +	 * up the allocator a cpumask comes from and long before smp_init() has
-> +	 * brought online the CPUs a pool is built out of. Keep the value and
-> +	 * leave the pool to ne_init(), which runs from do_basic_setup() with
-> +	 * both of those behind it. A value from modprobe or from sysfs arrives
-> +	 * with the system already up and is applied here.
-> +	 */
-> +	if (system_state =3D=3D SYSTEM_BOOTING) {
-> +		ne_cpus_kp =3D kp;
-> +
-> +		return param_set_copystring(val, kp);
-> +	}
-> +
-> +	return ne_replace_cpu_pool(val, kp);
-> +}
+> NE_ADD_VCPU now bounds vcpu_id by nr_cpu_ids instead of the thread count
+> of the pool, so an id above the old bound that the pool does not hold
+> answers NE_ERR_VCPU_NOT_IN_CPU_POOL instead of NE_ERR_INVALID_VCPU.
 
 [Severity: Low]
-Could ne_cpus use device_param_cb() instead of deferring boot-time parsing
-manually?
+Is this description of the previous NE_ADD_VCPU upper bound accurate?
 
-device_param_cb() registers the parameter at initcall level 6, so
-do_initcall_level() evaluates it after memory and SMP initialization and
-right before ne_init(), while load_module() still parses it normally for
-modular builds.
+Before this patch, ne_setup_cpu_pool() set nr_parent_vm_cores to
+nr_cpu_ids / nr_threads_per_core, so ne_enclave_do_ioctl() bounded vcpu_id
+by (nr_cpu_ids / nr_threads_per_core) * nr_threads_per_core rather than the
+thread count of the CPU pool.
 
-That would drop ne_cpus_kp, the SYSTEM_BOOTING branch, and the replay in
-ne_init(), while running the boot-time setter under kernel_param_lock()
-and avoiding a stale ne_cpus string if ne_init() is skipped.
-
-[ ... ]
-
-> @@ -2020,8 +2058,27 @@ static long ne_ioctl(struct file *file, unsigned i=
-nt cmd, unsigned long arg)
-> =20
->  static int __init ne_init(void)
->  {
-> +	static char cpu_list[NE_CPUS_SIZE] __initdata;
->  	int rc;
-> =20
-> +	/*
-> +	 * Build the pool of a CPU list that came from the kernel command line,
-> +	 * which the setter only kept. The value is taken out of the parameter
-> +	 * string first, because building the pool writes that string. A list
-> +	 * the build rejects is taken out of the parameter too, so ne_cpus does
-> +	 * not name a pool that was never built.
-> +	 */
-> +	if (ne_cpus_kp && ne_cpus[0]) {
-> +		memcpy(cpu_list, ne_cpus, sizeof(cpu_list));
-> +
-> +		if (ne_replace_cpu_pool(cpu_list, ne_cpus_kp) < 0) {
-> +			param_set_copystring("", ne_cpus_kp);
-> +
-> +			pr_err("%s: No CPU pool from nitro_enclaves.ne_cpus=3D%s\n",
-> +			       ne_misc_dev.name, cpu_list);
-> +		}
-> +	}
-
-[Severity: Low]
-Does the ne_cpus[0] check cause ne_init() to silently ignore an empty
-nitro_enclaves.ne_cpus=3D parameter?
-
-With nitro_enclaves.ne_cpus=3D on the command line, ne_set_kernel_param()
-sets ne_cpus_kp and stores "" in ne_cpus, so ne_init() skips
-ne_replace_cpu_pool() without logging an error.  By contrast, modprobe and
-sysfs writes of "" fail in ne_setup_cpu_pool() with -EINVAL and log why.
-
-> =20
->  	rc =3D pci_register_driver(&ne_pci_driver);
->  	if (rc < 0)
->  		ne_teardown_cpu_pool();
-
-[Severity: Low]
-Does this error path leave ne_cpus naming a CPU pool that
-ne_teardown_cpu_pool() just tore down?
-
-For a built-in driver, param_sysfs_builtin_init() still exposes
-/sys/module/nitro_enclaves/parameters/ne_cpus when ne_init() fails.  If
-pci_register_driver() fails after ne_replace_cpu_pool() succeeds,
-ne_teardown_cpu_pool() frees the pool without clearing ne_cpus.
-
-Clearing ne_cpus here when ne_cpus_kp is set (or registering the PCI
-driver before building the pool) would keep the parameter consistent.
+When nr_cpu_ids is a multiple of nr_threads_per_core, the old bound already
+equaled nr_cpu_ids regardless of pool size, and the error code only changes
+for remainder ids below nr_cpu_ids when it is not.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797062400.gi=
-t.graf@amazon.com?part=3D19
+t.graf@amazon.com?part=3D22
 
