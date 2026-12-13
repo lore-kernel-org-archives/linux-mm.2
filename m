@@ -1,128 +1,108 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A54C5606A329
-	for <linux-mm@archiver.kernel.org>; Sun, 13 Dec 2026 10:55:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id AC354606A31D
+	for <linux-mm@archiver.kernel.org>; Sun, 13 Dec 2026 11:01:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QEkaCLQd
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=It9ZAKIc
 Received: by kanga.kvack.org (Postfix)
-	id C9FD76B00EF; Sun, 13 Dec 2026 05:55:32 -0500 (EST)
+	id A188A6B05B2; Sun, 13 Dec 2026 06:01:54 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id C77376B05B1; Sun, 13 Dec 2026 05:55:32 -0500 (EST)
+	id 9A1906B05B3; Sun, 13 Dec 2026 06:01:54 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id BB3996B05B3; Sun, 13 Dec 2026 05:55:32 -0500 (EST)
+	id 868C86B05B4; Sun, 13 Dec 2026 06:01:54 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 9C16A6B00EF
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 05:55:32 -0500 (EST)
-Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 2E4271C47CD
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 10:55:32 +0000 (UTC)
-X-FDA: 85538653704.19.7BE6CC2
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
-	by imf02.hostedemail.com (Postfix) with ESMTP id 427198000C
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 10:55:30 +0000 (UTC)
-Authentication-Results: imf02.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=QEkaCLQd;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf02.hostedemail.com: domain of azpijr@gmail.com designates 209.85.128.52 as permitted sender) smtp.mailfrom=azpijr@gmail.com
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 03C036B05B2
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 06:01:53 -0500 (EST)
+Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 7EF2B1A0CFC
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 11:01:53 +0000 (UTC)
+X-FDA: 85538669706.28.0A91B8E
+Received: from mta0.migadu.com (out-48.mta0.migadu.com [91.218.175.48])
+	by imf15.hostedemail.com (Postfix) with ESMTP id F3108A0019
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 11:01:49 +0000 (UTC)
+Authentication-Results: imf15.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=It9ZAKIc;
+	spf=pass (imf15.hostedemail.com: domain of muchun.song@linux.dev designates 91.218.175.48 as permitted sender) smtp.mailfrom=muchun.song@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797159330;
-	b=LyujU/v2mWmQgTOcUtB73Rx3Gwfjajgsyy7oxkHy1KznoX3gi9mQFUEWe4uxIwQ6uk5ZVC
-	uFdpkTH4dCUJLCMIIGHE0AozgGIOEHhaqCtMXp20r+IBSmUdFyMklPL0Aah6jHXRa1prCq
-	rBxY8/niF+nmiP8LPRKKYfOl5jBqDG4=
+	t=1797159710;
+	b=5PxVLeqPA69PlvNgSvZVvczPUteHtbZEFzgOECb50PMOYGUFeseFpAh1Xp50No/vWz0DPg
+	iJEnPu01VlRxBvspFaoIjIWO0oX1IuexvBXEazR6bQ8yYA8wMACGGSWmzg/f1IEOCyTENM
+	5Ijban94IQNWOWuPwoGYsx0U+w5+Twg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797159330;
+	s=arc-20220608; t=1797159710;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=/Wm0QyRIEPjakic7mUN7sGizzmy3C4v/Uzhhlceu2gw=;
-	b=wzggVa0FIF36zOmp4ggKJmWVHaVM5nIW9obGlXbjW3jFzyHhrl6Kpow50muA86988cZ3Rs
-	sgLsLgSQPn39Qpevte26OKGkDOueRzECbgdlsP4btFIKnPSjnlzj1nyFJADTxVdMLiCLjf
-	oZBtXzzT0KixwGY4l5QNIgizbX+Em/Y=
+	bh=KPudmkiCYEVswdiQsrzXv59S5GinkfGRlXT44MXSbUs=;
+	b=cIePHO+9giQFcPjrNY4NWaOa9XoiN4sIURu5jtaV0tUi7Twd0VeXJgnn7RoDKDWN/HqeUf
+	BF8Ea1U6kup3sJMgWO/mp0cYGq6TxrDceydd4BfwJMgci9qqnQWr/6FWlwLljhX4THbv9s
+	Sxv0J/JdnCLXVehmTiMcEH+qdXbaHgQ=
 ARC-Authentication-Results: i=1;
-	imf02.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=QEkaCLQd;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf02.hostedemail.com: domain of azpijr@gmail.com designates 209.85.128.52 as permitted sender) smtp.mailfrom=azpijr@gmail.com
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bd81927addso188985e9.2
-        for <linux-mm@kvack.org>; Sun, 13 Dec 2026 02:55:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797159329; x=1797764129; darn=kvack.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/Wm0QyRIEPjakic7mUN7sGizzmy3C4v/Uzhhlceu2gw=;
-        b=QEkaCLQdyeNbyisVU3wJyTPaiF0O2BjWtL+i+C2ioxZY2qi9t/00gBGvy/hjd+zgax
-         CXWYSIKscVnUu+zlYR8XP+Jhw/erUhcqR9Bw7EFdrAlr/94/Ys+T7U59OSGMFpdCkp+7
-         oWxJdG0BB9ho/LxL0dABgxU6yY2Bi4Y0UO0dVtt21vo8CwmZUj9utggUpnro31OddVPH
-         PQgq/7NK7Z8Jb9dm06x6MC35JO2z4ULZ4z0wjOrE+6g3DjUzd9CnRcswyV+llRYcj7oI
-         +9yKSK6bK7qQ0sC6YiZIBMOQ2mSHMB7gAe3Rftvpc5On1jhm8pZJn71+gSukkiH/hm9/
-         iy+w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797159329; x=1797764129;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/Wm0QyRIEPjakic7mUN7sGizzmy3C4v/Uzhhlceu2gw=;
-        b=vTtiTiFZpkLpYvO1/LNRPWa4L3cr5ocJ5JxR38qk9WfoaTznEialvfPl/+j6R9PQ5m
-         QPqT5Pzq6KkKHgudEyZiakVxUik7Jm7kmIt4vpziIudegF5yj91Gam+1cx5sPr3V7nFQ
-         1UKjLlo8kNbgR8Z3hnhrPNyZUaeMfWK6HdCkj3x+4Q4qzF31apvN67HZCyg6neZoJqUo
-         5L5fzI6WioGUlPUCiWObWWv0Y2EZK/gzwgsOUxZuwatyU7R6uo2UeJoPoC5lFSNkFcUZ
-         CorOobyGnI0FHF2OKQE6briS/sYyp9/5253Jbuy9ZUsO38KGE/N5AsMgoCq2Z+ZP9xgF
-         BPIg==
-X-Forwarded-Encrypted: i=1; AL+hErGshIOaq43HsoaGcyMnCjmUQ+3lTLqevIFCt42kUJYOCW1gJGD6Ooa3TgF4KEB2RRAe2BxtLWR5mg==@kvack.org
-X-Gm-Message-State: APuU4Z+kQS6W9SFrKWyAoiWyUNwUpl/aO4mhJCMlT07gYV2Eh4JCf2+f
-	IxyKnYda5eZkwE/qEqP7DlDVF/qVpKfkgjk0p/p49DA/75NxQE4NCCMU
-X-Gm-Gg: AZFdTZfMEgcmYrfSFfVhdApYYfByZZc7NDZa87WiQaWEu+n7IsA2Yby1gtIP7EcWbJe
-	rNkEGbLZ/46gPAXL4+AvaYVBQjaQeygwFxY+SRQYkSfyBwAyrhc7iqsXfR5tkLO6QbdMX9TfyFe
-	98gcOF+WFw5chm1E+W3ZoK/1k9PfrQqiR7X9oWnVifSmU8xqbcHbQZ6qqiSSzulKUTdUi05++m8
-	omzNEu9OBYdux4aI4IEWjH2tiJbZct0VotHU8vpdm0gTyJggtJ1PYWq8/epccF2eWbFPH/lhG6F
-	ySM+UvBpNkRdV6O8TXYReAchnq+J/518h9MUQq1oWTSVmTJX/vgWcBxhdX/lSj8Q/yY0SwPsWEn
-	GOS9SOJUoPzQ3YGpbDPgIcw7Dl4odtobnWXl4esSACupIndogdMHPgoG8OguAE78mhu+vj1y35i
-	Pj7XP6L3yYmPfvd+tF+LQk7SHbNurr16ZaZSOULKemJIcOALrvgZORzHpwF7XOItrUISl7oxvUH
-	lVNsnwx656/oJiTQ/Pys3pOS+QkMcikbsvmCe2k1Db+6zxCItAilozFPFuraTe2lzwBz/WSS8Jy
-	+6Q4QfDoF4xOy6dQjD2Hmfk8t/Vq9Pb8ckgiOVhnVkyB3ybDfaXRIkXZ
-X-Received: by 2002:a05:600c:800e:b0:4bc:67b9:d1f2 with SMTP id 5b1f17b1804b1-4bc67b9d3a0mr30743365e9.1.1797159328587;
-        Sun, 13 Dec 2026 02:55:28 -0800 (PST)
-Received: from [192.168.1.22] ([83.231.69.9])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64cc9cdf9sm3187880f8f.39.2026.12.13.02.55.27
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 13 Dec 2026 02:55:28 -0800 (PST)
-Message-ID: <79f90f1a-7fd1-4720-b677-3f7fb09cbf47@gmail.com>
-Date: Sun, 13 Dec 2026 11:55:27 +0100
+	imf15.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=It9ZAKIc;
+	spf=pass (imf15.hostedemail.com: domain of muchun.song@linux.dev designates 91.218.175.48 as permitted sender) smtp.mailfrom=muchun.song@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=lZK4MUv95FLQ5qpIdamA4Y1IoTqdVBlhfPdmarC6P04=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797159708; v=1; x=1797764508;
+ b=It9ZAKIcQpw6BmzSdrM6gHLdH+3imooijjBzrlCT3Ko7h0PnNaA7RIeVeJgYUqcHzBPMhIhv
+ NWLEifar7kWpLYDllHnJtWaHPZxgtFqex+uM4hteen8tsKPNP2ZfS1lskH52b52fqfEkX5p3NZs
+ NwxXsGExYSF8EdnQTgiH4HoM=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id 0de7f98d22ebcf8c;
+	Sun, 13 Dec 2026 11:01:48 +0000
+X-Mizu-Trace-ID: 0de7f98d22ebcf8c
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain;
+	charset=us-ascii
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/2] userfaultfd: UFFDIO_MOVE fixes
-To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>,
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH v2 0/7] mm: Generalize HVO vmemmap population
+From: Muchun Song <muchun.song@linux.dev>
+In-Reply-To: <pkv5twp6.ritesh.list@gmail.com>
+Date: Sun, 13 Dec 2026 19:01:28 +0800
+Cc: Muchun Song <muchun.song@linux.dev>,
  Andrew Morton <akpm@linux-foundation.org>,
- David Hildenbrand <david@kernel.org>
-Cc: Peter Xu <peterx@redhat.com>, Suren Baghdasaryan <surenb@google.com>,
- linux-kernel@vger.kernel.org, linux-mm@kvack.org,
- Sashiko <sashiko-bot@kernel.org>
-References: <20261213-fixes-uffd-move-v1-0-41bf8de56e45@kernel.org>
-Content-Language: en-US
-From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-In-Reply-To: <20261213-fixes-uffd-move-v1-0-41bf8de56e45@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam11
+ Muchun Song <songmuchun@bytedance.com>,
+ Mike Rapoport <rppt@kernel.org>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>,
+ David Hildenbrand <david@kernel.org>,
+ Michael Ellerman <mpe@ellerman.id.au>,
+ "Aneesh Kumar K . V" <aneesh.kumar@linux.ibm.com>,
+ Pavithra Prakash <pavrampu@linux.ibm.com>,
+ Lance Yang <lance.yang@linux.dev>,
+ Qi Zheng <qi.zheng@linux.dev>,
+ linux-mm@kvack.org,
+ linuxppc-dev@lists.ozlabs.org,
+ Chris Down <chris@chrisdown.name>,
+ Alison Schofield <alison.schofield@intel.com>
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <7F416D95-2BA9-4150-85DF-21FA3DD5C256@linux.dev>
+References: <20261205032627.4745-1-songmuchun@bytedance.com>
+ <20261209215512.dab363645ef8b957c52b845f@linux-foundation.org>
+ <5wx1v9aj.ritesh.list@gmail.com>
+ <1E705344-0E1D-41C5-8A95-6D7A658C1959@linux.dev>
+ <qzfluc4f.ritesh.list@gmail.com> <pkv5twp6.ritesh.list@gmail.com>
+To: "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
 X-Rspam-User:
-X-Stat-Signature: wir5bckx6bixkqa7yfxbqpmxfeh4d53k
-X-Spam-Status: No, score=-9.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 427198000C
-X-HE-Tag: 1797159330-778022
-X-HE-Meta: U2FsdGVkX19T6KNy5woDc/KXfR2dojYthYCMDJnUJMt2vBRoCtg06Kj/61RoN3FmGWrQNHj0fvk+Vf2hvjCKNq7OCOlJIG9XvdVG9dfNk6Fk6AK4+rciFllkf6knK3Df3Ai5Xthue5FS5KG4LAmpOHvWtU9rmUWFLtB3qL8WKNf5GGg6Jb9Wt0E87AG1j88sR4c3RAtAvHmeqgZZD/lgQkJWD3GcY1iMl8wCPDeCJs42rIcB0IK67/GJ1bN0qcucdAIkPOwrIcxhtvTZGAXV6uWegUdtoMk6T9xMdwYbnQD1y+UPgW1RtVwQWNdaJeB+RgoFuG6RKt+8rWHy6DW8JsqY9Ca7nnguL/k78XcH3sqVR5hd4agahrZ+PXGw0PwMx7PlNRTKCFOr/AR8/MGl0RnFUyBAsewl2jX5JAQg4AVeYuzQ3X42UAZzh1yT1+ay/jHByk4+lASgvercXMERqdMQ8LPfYGN3K3GXYE9BnZFeLxTcMN9t+OBQ0LRA4QqDHf9SD+fK3p9nVz0k8NzvleFSah20Zv6imqQZr2M+KxnoVqLPgacePbUwUBWmHZx4GLqHidnLI27eruux6RK4VtUVHjxjFxRV7T2JPd4EzX8wOhIBOTAuZT/zMFFE4juJbRIE+aaFx8n28IXw1LAnQ5qk8DNAGlNBXaDmRCqFKX0SGRDpRD2IQFNR2xqW11kDH546XPX1xNZSSxQr3+FUv26ymsWqB5J4lSPOCFBqpZQiL96h9Got6iL2c0Vng77IRSwldMypch95xaB4BlAzgqNz1DUyWDUPg+5Qx5PwIi0D+HGsFheMDr8jxi2p4UEquNZ0CzRlCWauaQwMirgZjun84ivnz1xkV37feOYuSlqRsi+kZGccALc1C0Bw3EfHHgkNh/usyWFIbT2xk2MS6bHv4pA1z8EpX2le4hNBgau2zGHf1OvIPxvQCjDHbQMfL1nHU/zIckv7HIwtrfl
- YWN8XHqe
- SM5D6FkcVOKvzyjaiylP316D0YeS0l6Y+emukd4FK0npk05hxHaWxSH3CszxRU1CmKR+BKBub3VVThZE4Ska2YP6P0Xy7KpGKx/OZvGKhJwHJ+VIO3kVV1S1PR3PokfXWOLCu/b9wRSJv0tGMC4iOm2iM4mk/nqvWRgAa2gRO4G9kuS60xp0HDA+BIfkaJbdp3bhJGvnMxcHiQfH9Y64sFoNgW/qS7ysovLRG2Zi0lHcOp3BY9I81tbDy0sYCv9qFeX/Z418ZC9sg1FOVmVzQLuUe6IrkxrA/MyEhH4XiFsIBOHGmS7cwUwOelSxXtxtWwJ8V750C0WBrzVg8fKuRH6NtM97nDUPcSSgSfXMAXUkM55O411U0Dlr24ZSa4f0mgIZwnA8TlLTLFHw2W/Db74/MiiQLB6FAKaldAgbr5zX3EyPStQvIN8vwSYhkTDNJ1SZ6Z4Tu75KQFccPtCdYKkWwAX98EIQaFphYWZsJ3cCoXFHT/Z3nFD+lBWWma1xs3xNMPLTYTyheyMjywdvBoWhiSiWUW9g/xi7/nA1cWm2610CLAXi43QrclFpO7gjckS9DGrhKJtuea6PIkjOE1/12IrFBW5c8kgJS5qdPaLB50TUeL2YfzMs1rGHLMz6+EysfOnFaaPBRBLxbc/dmDm501nvnWSiwikNM6hGyUcsPWyc2Z2R1zUcBhPu5Ec8DZRtr7VQsjpBUR1WqrBdsVOyhniVpy/U0Y+9X+rZjOtGIp/q1Or0FPGlNbg==
+X-Rspamd-Queue-Id: F3108A0019
+X-Rspamd-Server: rspam03
+X-Stat-Signature: bpswhqokgqugqtoeyjgtjw3wzqr4tynh
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1797159709-995042
+X-HE-Meta: U2FsdGVkX18C7mctLzZHWCMJpwrIF4jfuckeJMc7XCTBdcQJyK5Cu5C51qipZH5r67dh+f5cfQusuaGEwQbRgQEB/xCX6tx4QpBjZDHye2GHE3nZeAO+Fdo09Nw79So1ZXpJGVqkTA4XCAtW/d0YjVxHndp9wu2iaI9UUCMXu1MQek7hX33Py/aXzMOIOMwikCOQ1GFUHng3R1mF0rvGJLiH7qzCfq89P1iqbJWxi+UxmW9a3/3/LRJpDb5eSqV6v2ask4n9LcVhJ9ngeIM3Hqow1M8LP+986iRNAd4qj3KZLD4zZ7NgtYxdxwJUy7CX33dJKyHU+2BpkgqoOHmL8BWcoaxktottQ9kKrhH89sCDi03FvDHXWnBOGJ4c9hE8h/B02sa2TRKOzEnSIrXZxWeJeB+6Hh5CPEgtmi50LQb5oVqCiMbUJKEUyGzLCwFHMqe8zhj0vSZKs7s731VGBhcvNSgAodlwwhFwD5ofB7Pe0JI+22WwI7whHeyX0oCuarwJfKif0NQlGbuyCGYJOGFu5CkIWucoK29VtUtBda/3QRoMfKcOBQ/5gWpYLvu9RL/tbRDzFWjd6a0scqbcKpWvy36TiYy1suVWZC3hMJAQ8XZ3mpwSuPAKetERIPhin1MCu2+puQhsOAWpkhvPuiWiFkq8MwvAlAoTeBsZZOg7P0GWl36sRFndWrr04gJCyfWV2cMZoPHOgp1Q7K5ctkymDS/2/0WDpDWm1E5GwzlGnZvG4bgmDjOkkNQaJ1gIxj9KF2yg8K+t5A/8VC7F6js0GgiIAx4wsN9RopIGTzwz6zESRxjoW0nzn4b/fyChV2Nr4zO6d3l/OT8qpLx/qlhH9cJe7NKWdUMMs+jV133Ds//xvOUd0QLWwloSL31NyXmfHFU2WaTBtoiyzy5Pd+v5mkfGdhlYADkfpMc2kcYq5KBEFydp7Kk2hc/vlv3MW6CuiCjr18ZUcnNPk8b
+ eCtKgtSH
+ AhAnDcJv6qzrh21kjeD/RoZrpJBhhjkrf95aC/s1OZDHid9RqLcI9WCC5C83NQ5NSbH5U58ZCjp443b1IEhw5ZGrcLWdpxDXNFtCBbBYEZHFTOmeD3ZIK2aHWHow89254X502QMv4HWqxrwy57ZLZgF1Cb94AAnlH/WDZ6FX64yf2rhxwLMEkp5/yM2O58hIaih5quZQO9yskOfHQ8mQ5ZxAE76zBPmoGGwTSR7wITlNeXPjR/dkz5vu3FJmwRLfPjfAJKFSxlipeIIR4cFJPq+vlKzmlG4Pa+8PVVmbuORhX+9XemIiIJVW53j6yeFMJ3MT01x5EqfbhVT6VrvmsXBdN0kQM1HeY5mLE/BzJLhoTXvA9hXNcMLUkmx6p1of9inMzsjgIJ7T9XXoXtmt/FVXgV9htElQSONnHvoU1XtE6NOhj5OXJNV2xId+E/0ikky3d+7GPN4UBZpa2fMtTjTeSwYY8QifC+GzDelWdSsUoQmkfaughKBrFHEiZRKOaC7XP0jHC/GrdC3lbgM90qUjfAu88X9hO2rqsTwDlpsj5a1xCM+JhVtLQ13gr5+den9n/fTKkTX6ZbMkECOmmuM8VTL/JCZ7A6U6IWKiuGnKrkx0h3cRfuEbWHQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -131,31 +111,224 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/13/26 10:39 AM, Mike Rapoport (Microsoft) wrote:
-> These are fixes for two UFFDIO_MOVE bugs reported by sashiko.
-> 
-> The first patch stops marking moved THPs dirty, so a THP freed with
-> MADV_FREE stays lazyfree after the move.
-> 
-> The second makes UFFDIO_MOVE treat uffd-wp markers in empty PTEs as
-> holes, so moving a write-protected range with holes doesn't fail with
-> -EFAULT.
-> 
-> Both fall into the category of
-> 
-> - Doctor, it hurts when I do this
-> - Then don't do that
-> 
-> but since they fix something userspace could trigger and the fixes are
-> simple, I think it's worth taking them.
-> 
-> Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 
-LGTM:
 
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+> On Dec 13, 2026, at 16:24, Ritesh Harjani (IBM) =
+<ritesh.list@gmail.com> wrote:
+>=20
+> Ritesh Harjani (IBM) <ritesh.list@gmail.com> writes:
+>=20
+>>=20
+>> BTW, the only remaining part as I see of this series on powerpc is, =
+to
+>> find an appropriate backport fix for patch-6 for <=3D7.3 kernels.
+>>=20
+>> I am working on that backportable fix as we discussed.
+>=20
+> Hi Muchun,
 
--- 
-cheers,
-jose a. p-a
+Hi,
+
+>=20
+> If this looks to you - I will share an official patch for the same for
+> only stable kernels to pick this up. Could you please take a look?
+>=20
+
+Go ahead.
+
+>=20
+>=20
+> [PATCH 7.3] powerpc/64s/radix: don't optimise vmemmap that is already =
+mapped by a PMD leaf
+>=20
+> This is a stable-only fix. The same problem is fixed in upstream by
+>=20
+>  commit e8845fa4230f ("powerpc/mm: fix uninitialized ZONE_DEVICE =
+struct pages with PMDs")
+>=20
+> which cannot be backported because it clears the per-section compound
+> order and that only exists since the section based vmemmap =
+optimisation
+> rework in 7.4. This patch gets the same result without that state.
+>=20
+> On radix one vmemmap PMD leaf holds the struct pages for 2G of memory
+> with 64K base pagesize i.e.
+>=20
+> vmemmap entry  vmemmap size  struct pages  memory described  sections
+> -------------  ------------  ------------  ----------------  --------
+> 1 PTE          64 KiB        1024          64 MiB            4
+> 1 PMD leaf     2 MiB         32768         2 GiB             128
+>=20
+> This means say for a RAM of size 0-3G, a pmd leaf would cover memory
+> range for 2G-4G, even though there is nothing yet in the region from
+> 3G-4G. So, when when a 1G aligned device DAX namespace is added in =
+such
+
+s/when when/when/g
+
+> a range, the populate step and the later struct page initialisation =
+step
+> both assume its vmemmap is optimised, because that decision only looks
+> at the altmap and the compound page size. Populate finds the leaf, =
+skips
+> it and reports success, so the head/tail layout is never built. The
+> initialisation step then sets up only the first few struct pages of =
+each
+> compound page and leaves the rest of the tail struct pages untouched.
+>=20
+> With CONFIG_DEBUG_VM those struct pages still hold the poison pattern
+> and the namespace probe crashes in the pageblock initialisation. For
+> e.g. this is reproducible even on v7.3 kernels with -m 3G:
+>=20
+> [   14.180930][    T1] radix-mmu: Mapped =
+0x00000000c0000000-0x00000001c0000000 with 2.00 MiB pages
+> [   14.203965][    T1] BUG: Kernel NULL pointer dereference on read at =
+0x00001580
+> [   14.204530][    T1] Faulting instruction address: =
+0xc00000000069266c
+> cpu 0x3: Vector: 300 (Data Access) at [c0000000077b6ae0]
+>    pc: c00000000069266c: =
+__set_pfnblock_flags_mask.constprop.0+0x34/0x180
+>    lr: c00000000060f44c: =
+pageblock_migratetype_init_range.constprop.0+0xc8/0x128
+>    sp: c0000000077b6d80
+>   msr: 8000000002009033
+>   dar: 1580
+> dsisr: 80000
+>  current =3D 0xc00000000777cc00
+>  paca    =3D 0xc0000000bfffcb00   irqmask: 0x03   irq_happened: 0x09
+>    pid   =3D 1, comm =3D swapper/0
+> Linux version 7.3.0 (powerpc64le-linux-gnu-gcc (Debian 12.2.0-14) =
+12.2.0, GNU ld (GNU Binutils for Debian) 2.40) #144 SMP PREEMPT Sun Dec =
+13 11:41:12 IST 2026
+> enter ? for help
+> pageblock_migratetype_init_range.constprop.0+0xc8/0x128
+> pageblock_migratetype_init_range.constprop.0+0xec/0x128 (unreliable)
+> memmap_init_zone_device+0x220/0x31c
+> memremap_pages+0x434/0x9f4
+> devm_memremap_pages+0x3c/0xa4
+> dev_dax_probe+0x264/0x3d0
+> dax_bus_probe+0xcc/0x13c
+> <...>
+>=20
+> Upstream fixes this by clearing a per-section compound order when a =
+leaf
+> is reused and the initialization step read this later. Older kernels
+> have no such per-section state, so the upstream fix cannot be =
+backported
+> as is.
+>=20
+> Since both steps (populate and page initialization) already ask the =
+same
+> "can this be optimised?" question by calling vmemmap_can_optimize(), =
+so
+
+s/so//g
+
+> make that helper take the pfn range and let powerpc answer it from the
+> page table i.e. if a PMD leaf already maps the vmemmap of the compound
+> pages in the range, do not optimise.
+> With that, both steps get the same answer for the same range. Under
+> a leaf, populate takes the ordinary path and reuses the leaf as for =
+any
+> other section and for page initialisation, seeing the range as not
+> optimised, it also initialises every struct page of the compound page.
+>=20
+> Fixes: f2b79c0d7968 ("powerpc/book3s64/radix: add support for vmemmap =
+optimization for radix")
+> Cc: stable@vger.kernel.org # 6.6+
+> Reported-by: Pavithra <pavrampu@linux.ibm.com>
+> Closes: =
+https://lore.kernel.org/r/97f85592bb78a273be8519e6897e7f9b9bd31469.1793070=
+429.git.ritesh.list@gmail.com
+> Signed-off-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+
+This is the exact solution I was expecting. LGTM.
+
+Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+
+>=20
+> diff --git a/arch/powerpc/include/asm/book3s/64/radix.h =
+b/arch/powerpc/include/asm/book3s/64/radix.h
+> index da954e779744..669e88bc4f67 100644
+> --- a/arch/powerpc/include/asm/book3s/64/radix.h
+> +++ b/arch/powerpc/include/asm/book3s/64/radix.h
+> @@ -354,7 +354,8 @@ int radix__remove_section_mapping(unsigned long =
+start, unsigned long end);
+>=20
+> #ifdef CONFIG_ARCH_WANT_OPTIMIZE_DAX_VMEMMAP
+> #define vmemmap_can_optimize vmemmap_can_optimize
+> -bool vmemmap_can_optimize(struct vmem_altmap *altmap, struct =
+dev_pagemap *pgmap);
+> +bool vmemmap_can_optimize(struct vmem_altmap *altmap, struct =
+dev_pagemap *pgmap,
+> +  unsigned long pfn, unsigned long nr_pages);
+> #endif
+>=20
+> #define vmemmap_populate_compound_pages =
+vmemmap_populate_compound_pages
+> diff --git a/arch/powerpc/mm/book3s64/radix_pgtable.c =
+b/arch/powerpc/mm/book3s64/radix_pgtable.c
+> index bea62546a8c7..84d99825cd2d 100644
+> --- a/arch/powerpc/mm/book3s64/radix_pgtable.c
+> +++ b/arch/powerpc/mm/book3s64/radix_pgtable.c
+> @@ -978,13 +978,51 @@ int __meminit =
+radix__vmemmap_create_mapping(unsigned long start,
+> }
+>=20
+> #ifdef CONFIG_ARCH_WANT_OPTIMIZE_DAX_VMEMMAP
+> -bool vmemmap_can_optimize(struct vmem_altmap *altmap, struct =
+dev_pagemap *pgmap)
+> +/*
+> + * Without an altmap, radix__vmemmap_populate() backs the vmemmap =
+with PMD
+> + * leaves. A leaf holds the struct pages of many sections and stays =
+until the
+> + * last of them is removed. Return true if one maps any part of =
+[start, end).
+> + */
+> +static bool vmemmap_has_pmd_leaf(unsigned long start, unsigned long =
+end)
+> {
+> - 	if (radix_enabled())
+> - 		return __vmemmap_can_optimize(altmap, pgmap);
+> + 	unsigned long addr, next;
+> + 	p4d_t *p4d;
+> + 	pud_t *pud;
+>=20
+> + 	for (addr =3D start; addr < end; addr =3D next) {
+> + 		next =3D pmd_addr_end(addr, end);
+> +
+> + 		p4d =3D p4d_offset(pgd_offset_k(addr), addr);
+> + 		if (p4d_none(READ_ONCE(*p4d)))
+> + 			continue;
+> + 		pud =3D pud_offset(p4d, addr);
+> + 		if (pud_none(READ_ONCE(*pud)))
+> + 			continue;
+> + 		if (pmd_leaf(READ_ONCE(*pmd_offset(pud, addr))))
+> + 			return true;
+> + 	}
+> 	return false;
+> }
+> +
+> +bool vmemmap_can_optimize(struct vmem_altmap *altmap, struct =
+dev_pagemap *pgmap,
+> +			   unsigned long pfn, unsigned long nr_pages)
+> +{
+> + 	unsigned long nr, start, end;
+> +
+> + 	if (!radix_enabled() || !__vmemmap_can_optimize(altmap, pgmap))
+> + 		return false;
+> +
+> + 	/*
+> +	 * check whole compoung pages so that populate
+
+s/compoung/compound/g
+
+> +	 * (__populate_section_memmap) and memmap init =
+(compound_nr_pages())
+> +	 * agrees.
+
+s/agrees/agree/g
+
 
