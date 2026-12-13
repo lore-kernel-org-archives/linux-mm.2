@@ -1,91 +1,140 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 65A69606A31D
-	for <linux-mm@archiver.kernel.org>; Sun, 13 Dec 2026 00:56:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 35D75606A325
+	for <linux-mm@archiver.kernel.org>; Sun, 13 Dec 2026 00:57:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BE9muQoI
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TocwMnMc
 Received: by kanga.kvack.org (Postfix)
-	id 4EDE56B05B1; Sat, 12 Dec 2026 19:56:16 -0500 (EST)
+	id 3E0E16B05B3; Sat, 12 Dec 2026 19:57:44 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 49ED16B05B2; Sat, 12 Dec 2026 19:56:16 -0500 (EST)
+	id 3B8446B05B4; Sat, 12 Dec 2026 19:57:44 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 38E346B05B3; Sat, 12 Dec 2026 19:56:16 -0500 (EST)
+	id 2CDB86B05B5; Sat, 12 Dec 2026 19:57:44 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 045056B05B1
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 19:56:15 -0500 (EST)
-Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 80696C0D6E
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 00:56:15 +0000 (UTC)
-X-FDA: 85537143510.08.4B2874B
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf13.hostedemail.com (Postfix) with ESMTP id CABD420004
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 00:56:13 +0000 (UTC)
-Authentication-Results: imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=BE9muQoI;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf13.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797123374;
-	b=Vvrq0zaeK8s+UAuX1l6/QceaYgJDoWgCWd7hMIsjdzLQstpDhscejs0gCGcsc5+jfYGQB4
-	Pc/NXHdALcI/N49KKkaFP50C80vJpbU6rh0ZRIyfoFBVIYGwtDm/A7HK6XnDua9OBtJCdP
-	FqTOlkOy5QzqrvnZ9xstuQbyHFQP758=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797123374;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id F23516B05B3
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 19:57:43 -0500 (EST)
+Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id D8DB6A8ACD
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 00:57:42 +0000 (UTC)
+X-FDA: 85537147164.16.7A37548
+Received: from mail-pj2-f11.google.com (mail-pj2-f11.google.com [74.125.227.139])
+	by imf19.hostedemail.com (Postfix) with ESMTP id E83851A000B
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 00:57:40 +0000 (UTC)
+Authentication-Results: imf19.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=TocwMnMc;
+	spf=pass (imf19.hostedemail.com: domain of pavee.zheng@gmail.com designates 74.125.227.139 as permitted sender) smtp.mailfrom=pavee.zheng@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1797123461;
+	b=4eaDAZOpst4ABDw/uVmoR8MziUfQJ9pkQRhGHrzAKOzyu/rZzPhH2LW0haXsiBMZC+fk+J
+	vlU4ePs+WRKjSTisqSNR1rdBS7+yvRrL0Tkdvl8o2Ao5j1eGmFJ7lqi6Df89Qamw3LEKS1
+	wlPw0fk1DzpCUDEDBMad6X8P262lG/0=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1797123461;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=dvMZ+Wj6oIYH9nidakwIIjwKyAFSjMAOkNkdx73e6es=;
-	b=If01eT5oWZoNimbZ3aLwhObdWCa5Eon8dSQIeEKVbVesSVsxXMkd/OuBQMJrop8P1+zN09
-	ZdBArg7FInQ7WRjNVIsHzo+jwDAxFVwnpmwwM7qVGaT8DwAYX8FAIMXRavk6/mbQfLkhmU
-	rb1/8he3YTNAe+TUXEVdf/w82Gum3QI=
-ARC-Authentication-Results: i=1;
-	imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=BE9muQoI;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf13.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id BE19042443;
-	Sun, 13 Dec 2026 00:56:12 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B283D1F00936;
-	Sun, 13 Dec 2026 00:56:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797123372;
-	bh=dvMZ+Wj6oIYH9nidakwIIjwKyAFSjMAOkNkdx73e6es=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BE9muQoI3rgPiR92vj4/gmKNHo//b+L9MvujNk6cACiCVuE4xStYbr6hsdeyxo01T
-	 skCLGjKvhyufkyc09rTISt23jCSX60nd545Bs5NfeobURlqmbqiFmeqjZKCCQ0DmmV
-	 M2++S4PGDzJXtq8snbTa6u+MNdrEmsnbP5s9wAmrnXRQrYXbD0j3GVtYiyXVZgHTnV
-	 pEl1vIqg5zO1essOLFxZ149Lz1o0d+qq7nJlCpWcwAyDNoN1EEnqdQgd7Dr7UUEO13
-	 yiQ5vrwS4HUxRebZDYIf795AJ8srkgkfpXhBLx30eR/ON+qZEd0p/fLQSkEgc3Hy1+
-	 V2pvw4ZogPWLQ==
-Message-ID: <sashiko-outbox-266146@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] mm/mglru: reparent without aging the parent memcg
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?QmFycnkgU29uZyAoWGlhb21pKQ==?= <baohua@kernel.org>, akpm@linux-foundation.org, kasong@tencent.com, david@kernel.org, hannes@cmpxchg.org, roman.gushchin@linux.dev
-Cc: mason@kernel.org, qi.zheng@linux.dev, shakeel.butt@linux.dev, axelrasmussen@google.com, yuanchu@google.com, weixugc@google.com, baoquan.he@linux.dev, baolin.wang@linux.alibaba.com, liam@infradead.org, vbabka@kernel.org, rppt@kernel.org, mhocko@suse.com, muchun.song@linux.dev, harry@kernel.org, linux-mm@kvack.org, tj@kernel.org, mkoutny@suse.com
-In-Reply-To: <20261213002133.71858-1-baohua@kernel.org>
-References: <20261213002133.71858-1-baohua@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	bh=vTetItOCxcpKnPRmA7RLB5BUcLQ0WCdHERQo9oVdX8A=;
+	b=i5bU2iaXozQzzu9p6WR4pPGyTOK62mqrB9oPIrjkmg0yqt5QriGYV57CQv3ghgxD27VScV
+	k/W7a94neciGCSbH3WYWGfEfUp7uKe7Snjx8kXbOhkC+g1Du8em7kOkQfW09gEC7c9GO/x
+	1Fi253+BoEB+JNbjCEXY2A8/1CY7xtw=
+ARC-Authentication-Results: i=2;
+	imf19.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=TocwMnMc;
+	spf=pass (imf19.hostedemail.com: domain of pavee.zheng@gmail.com designates 74.125.227.139 as permitted sender) smtp.mailfrom=pavee.zheng@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+Received: by mail-pj2-f11.google.com with SMTP id d9443c01a7336-2efb7c0225bso5770355ad.1
+        for <linux-mm@kvack.org>; Sat, 12 Dec 2026 16:57:40 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797123460; cv=none;
+        d=google.com; s=arc-20260327;
+        b=l0ogftVPknPWv+pPPRueah/unhkEzXHa1cZyrC+CY9GoQ9z8C0FG9ayGimX3iSi6ck
+         CQIzIw2RqndBGqR59zHy2Dqr6XJ0LGgsL62+WHri8mKTXJjEoYK28OszejoXtPv/6Ksa
+         oJ+RVvgWQw6N+67EErMLChIisBZy7EEvM4MYGdyTnLjNoPkj1+PuuLJTZrKSl5q0Gpec
+         ZOkte+qhekDNJWTih3vDKBAU1UHwIC0mu03H9U37XH9xByj1LsqRx7PI4xrpwa991y0J
+         53piqsdftBKPsKmaTldWZFl+IZTuV+rLr6Yf1cNjdaErPp376gUl/ol9v7sJA2EnrbOK
+         937Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=vTetItOCxcpKnPRmA7RLB5BUcLQ0WCdHERQo9oVdX8A=;
+        fh=Os/hrju/T0wk7yNPnb5Hi/5sD0xpvOYdE74woL7gDi8=;
+        b=C+c9QTKTBzunLcHNqL9c0/N0y1KXUDivh8M+QKj8kLeGXEMV6pcRzRWSE1ftGDnPIV
+         ocyUY7ySjR8z85qWblurC2CxGIPpNJLxPGXyycAlNRFg1k+9Y8MfCL66TnWWdqZ3fe7J
+         LqIg3O7e3OhGaeVsHVQld8jm2RjqsbGfphKsUAXXUpYIn02bbGbG6ChDsJGFiDzQA3pb
+         vtOu0BNgoOheT1UrGW7gNd0fP+jteK4d190hEyRH3HscxFGtTOa70gizh5YF1OS2Z4yu
+         7FMD/NQwmtpmVnmUfiB/IbEP5T48+ZUyVXmF9X/uXWiLSBsLbq92grtcvNY8k2GpM1x6
+         2WwQ==;
+        darn=kvack.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797123460; x=1797728260; darn=kvack.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=vTetItOCxcpKnPRmA7RLB5BUcLQ0WCdHERQo9oVdX8A=;
+        b=TocwMnMcH3ZlTDzC5vqOJCvNoxMdg4OwgssDbSSsI/S4YZZ0jwf3oB9oGJDWvX7uwF
+         aXhRowL3fUKItnpHbwKWzJWG5ZAk8d2OoHOfbewOf4v/TZag813Hu9ci5sFkhJO/5SEu
+         RwX/IJ+CGY9FPbhPa/GP7Dq8WFybwakaaTZYAiLuvAIHSfRM0Njv2z1NbCbBurQN947X
+         V++jEoIl6zUExp0d7uu6WzujAGqyV1hSuKluv//FJCXKxX0DDPfaNg8jaC9uZ6r0e1uo
+         RQHU8tWVBJ5veXQi4AtfuW8jyKnBfnzyiM9tlZRLXH9cjlZxI8bSOa3hZ+k1aRGay/7u
+         p9vQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797123460; x=1797728260;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=vTetItOCxcpKnPRmA7RLB5BUcLQ0WCdHERQo9oVdX8A=;
+        b=upGqyXTMEdJ4N7YGnJPe0HZUltvoQvbQ1bmqxYDOganlgD14iIQfrpnki4Ggyk+Gu0
+         cuz2XSeEuQXG71//KvUkvPczquqQ22j2RRmCcEQGLtRnSOuNzSTfKamUIGCb2TemTqSc
+         wxMXgEi/OXQQqupoKt/FxeWd9Dp+E+UIe+eVf6AdWR/pYEHgjl03gXYDXfb7ExqsKSJz
+         evNfQrXYdbzCgh+su6oeXS03pRd+biNG2Cx3ghAgvrBFRIJSiKANW/GLPICbrtqcJ1TH
+         eRBLCgkQxTBDo6HnXuJCZXRWhCIYQR1oFVs+b3yQqJnXGzEiD0SGMKjUXimR9KTDmGfs
+         6dpw==
+X-Forwarded-Encrypted: i=1; AL+hErFS+YpxSGZw88IVEoIokIluItMo9hV0d5Al5oKmjG3rYsl/LXv33igHZajJ5gK1JmOmzRYXcpgqsQ==@kvack.org
+X-Gm-Message-State: AB4q+uHzESVamZTw3o573zJ+IPbr+mLCjRsJ3/+am4uz1cODsed8AtRy
+	4JbRI2iRDdu7yWALlU5OHlO4kT0A92DI6shlPKYJvpxopL9EqBhijMbJ+RUTHRfg+bNywNKS3St
+	5KpcuP+SOu0ch3arFZ6aUkJTPIB6+jKI=
+X-Gm-Gg: AZFdTZe5by3fEK+lLSYdSWgxq7jvMnI4tv5l1z+5SfHWcNNhiR1lactEQYNKU8485mP
+	EZgFyoQGGNRcgRNGd9PlGlBsO/nVtuj/Xnn2VnZrG5Uz4Zgp8lJyNsKB7CV77B69mMDl9irr8cG
+	9MEqDyE/V5G+0TaZaumIX8vhUc4AMBW47yGlkzdZlblfrWG4Oq9P7YkQS0A5QCEoO0L1gZdusQO
+	XX2KMQweJ7TWIzz/xVsyi/3YrTLKPiGtJM5iXGdEY3JVwYHNdiw4qtscNrtXTtChBI1AcK8Nz8g
+	UC+rMmsZuiT7pMW4u9oPyvvuGtXc+8SnOJAPL7e8zVq4E51sZkKjs4YI8VzuGGr4GO/WhrvYRM7
+	70ivKZGm5sdmXB4lYligUBlmZoYEvvvp4OALH9AMVrkEUfUFh2u2asvuq+Fm0B8jiNhWB/jk=
+X-Received: by 2002:a17:903:1a85:b0:2f1:6721:18a2 with SMTP id
+ d9443c01a7336-2f49aca4088mr22057405ad.22.1797123459653; Sat, 12 Dec 2026
+ 16:57:39 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 00:56:11 +0000
-X-Stat-Signature: iuqpwyftf64ykfs7qhs9p9m8ie9e66gf
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+References: <20261212-patch-fix-mm3-slub-defer-free-irqwork-v1-1-2ee9185b0454@gmail.com>
+ <DNIWLAOJNZ58.2JUA8Q6WI2WKF@gmail.com>
+In-Reply-To: <DNIWLAOJNZ58.2JUA8Q6WI2WKF@gmail.com>
+From: Pavee <pavee.zheng@gmail.com>
+Date: Sun, 13 Dec 2026 08:57:27 +0800
+X-Gm-Features: Aa3M54rFWpVzWKVvQbjIBo4Am2oUnQfloSOgE36M8aVfEiDgzjWcKpaj9vGZiPs
+Message-ID: <CA+razEOOZQ32c=715zAobozT2zK-wm-bP-p_hVssX-7DDb4KCQ@mail.gmail.com>
+Subject: Re: [PATCH] mm/slab: always queue irq_work in defer_free() and defer_kfree_rcu()
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
+Cc: Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, Hao Li <hao.li@linux.dev>, 
+	Christoph Lameter <cl@gentwo.org>, David Rientjes <rientjes@google.com>, 
+	Roman Gushchin <roman.gushchin@linux.dev>, Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: E83851A000B
 X-Rspam-User:
-X-Rspamd-Queue-Id: CABD420004
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1797123373-203816
-X-HE-Meta: U2FsdGVkX1/9ykdjyIDus5MukcGOZG5xNMGdJIVTJsYEK9K4UxDY9+40xgrmBpFoN0UssY8Fv5OHEsv40j1atNgYy/9Ymft/I3gXVLESTM6RXK1muz0J5f4XI47R0my6DWjCjHBAiIBaDNDhgETVCtiprL73HuyPMEn7Jg+RMSyGGUaC6pp+gPOn1xudEVH7hoBxKzWVMpZd6dYObmKdUXOyAZpsYqBdaOPDhuDhiKHqP8Ztov4j56nQb0pAEVaHBDbvZfDexnAB2HqPJkkhlyPif4jZH0vISrZafd0o5L9DOxY6ddwnWi0la4G+0TxDnDWi9IUx+cWD6K9ewac1BcWwBbqEDQE8mWEQYFQ+xooh2KWEESH5eIGHO9j1Nc58ijy2XUKkS5Q2iJ3tP1J06EHDOwPvPPN+R0DcVbGH0in3KCe23venspG8dfyLFISpwaa/MDl/o1GHIk/lL/Q2T+DaPrx7/mr4kg23pEgAAIIv20WBUPxxDvoWlSsbfdUi8d2F5vZWQL53rUwuSI6oIbFRszCK9FmnjLBRKp5sEbmzujbd2IDvuqxuNDRFso+3SjWMqihzD1zAuM5yt8+IUGnJA4byLhu4mBmcMb6FzuIjOgLnBPtVEOUxe9nFY6di7HGeR5LpG6E4ozmydJc9XUYTPQ5fS6SQWU/e067eyIBxH6CzFlIt12j2kPQ+gtKwFms/zvRJowfyKrbsFd5/67Jydz9C40NXLviaI2cvFoqWS8kBkVjv84FirR6IyGgC1zbKx5p9IslUAseeHzt0UHdIiTYimmWcKe1JhxPbYn6zqppGFbAfd8gh5cwPp7++qjapEEqrmGCTgKVkgnX8piTlmQcyGvzYIp0rqRBf4hYd13gQxy3zO4IvChUqm1FAcQy6dDzAOwkaqSrvg5t2Zb4RtHTC3aq8QiNOwltr/ydxvKgnqlSCzhJcwjAdWghhInPpMp91nge40pe0PkU
- 7k6gkW8M
- y5+X2kd2KVTqw8hzIus9qy6haGIJbeNKmtKAWtS8annOKb9kFEzjPjeZueQ1AXlPz5wZv/XPEeNFlcIm+TG2Cgub6TY+3Gt+q1e3kxRlOXB87aW3Fj956SwknHA9xhI8DZEj/mWYgPZdQP4potC+mcLiieOzVYQemEd4VGiU3pss4YcpIF3cV77nAtmJoviWmjXYXb0XiRs8G0cCBdmMZDFcEvpTzixtE9YuTCDS29lWshneuSfMJiMNQ3ChGMdrRKGOSi/wED0xd2svI1NwcPUyFjDz69EI9kXJ0TQ1MHN7/h8uSFH6iE6HgZ0XQDfVR2tPSagEQCjPVQOMjX9WSoP39cAjxhRWY361lByFgMbhKWAEWtpsQIRmh0SSOdzgLQCv1fm8PtlBha1afLjU+y3vD0CPV+NOcO6tK5h1UGiN8ZM3EG3BnvFpQP8mvv0dPUQh9ZsJjxs8X9ZiCRTx9Usgwo7yYlyISCXX0OpOXMdcSaRLI3FskiaLEocO9ZqTLcUpaxDTFYW6jdhT2yNqzleNWeb8QifsfN5AiEagbXW7A3R7yLDfgViCRKjUF4hdVsdgkDXyoaXvEj4BsdYUbmHcJ9I3i+lYSdaZIDurwaUrH3KLUnxMKeIcLgwxM4PASyrppKG9c9vIn+ajnRFDi6T/JlgY8hDFmRYIP9iqcBRdU2WdCiHjo/yQ8kZsbafn0FTVGEYGaeBXdoUUZHuvX4oReYvGPhO5IsmTodX6gBKVY8WoFG5s2AMNZVvWpbi3X2+jy1e/xeCo3p7CSNN0WCe9KWLWViNPFbwOzXPDJG2xMt38MS5jqJqsG1A==
+X-Stat-Signature: nx4ygf95q8bcy6zwnbwbd4ezpheiw651
+X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1797123460-37290
+X-HE-Meta: U2FsdGVkX1/2PczfUe2UyY2iBnR8t3k46HBMGeejHBdmt0kAlF3RnleHQ0wK5Qzs9a1+bfyR+cr8+G+PIKfqXDNdQWmBQbBTUE+uUTyL2oOFZtuLoQ5IfR4Hs8LWBgklQ1f25V9ejk39LWAN7z/QlB42DG7tgkprzz50OyDiTctmwIZciKkQezMz3H1HSJ9RzZTj3lAV6w32h2kpllbE/BZGpXqPjch9mK8wtvydeJMvtLyHGNylZQv6jj06tEm+V6XFg3hh7oZPHvWJreo7dLRZVJtBf30Qyh5V0tTY7A7BrHxetwTLihl0ihul4c0nWm2QXHc3VGZcZWdNiiXP/ZBSB5sQhmYIPpNVgXD/JTFFikpNOCzcNQ0kwolbZvcxwi0D4dszKGo4ln6xbIGWUWmJ9oWjmKSlYBKQ6i1chP74KoEpAfO1NHnGSai13lMXlHVQrY1jGZ6U3W2Xd5yuHoNaeHbKXGVc++GNvgSzj8xZUbQGJwHJas17K8PjmP6rBMP4jqcNa3TFXXC1UoC3vdRyohBzlnLiUzN+AiTAAp4YcJlnNKr+hDCGoPWYsXtDMYk9SEVylH2uNNhrJTSEh1nrH5CEtrQM41Ubigkd/Xn6gAOk4XRC0fzdc24oQdaZl7Cvf/DY/wqjWx9wI08aGx4YqUou7uE36lOgCKxxdNba37bksM/0LWy62uZlm/jBvwylCAtceeOyGSVU8GltET9IIHrZfKMaYGs7F++d5myUHinQhfefyF9fbvFwnyT+JaNIq+lai+CUUsiPpNURt0rQRxU1P6HNzQGeuWf9rBM4TXORwEJxZnxC06HYmUs+ROh15N2GptXa29euxnNRECkbDG4jpnKnrCBY1GV1v8XV+yvRGOsOrJPFjHZ1KKKVGs+AfVeEAO8H5MFEp9mouSl2+P0XOF/3geXA05SKAo36kIVjzrF8dJRZME9xV421/FOciQqE6rJrqii4dsP
+ dRenqHFT
+ 19ZyEkzrm8euys4tbuOtjQYSLiGk+cnEOgeh2pTpcK2/0qCBh+iExm5uf2BSzh0ZJK+7drqULvQxEAbiMQLkcNr7IxW/VDRYKy3IK1Y+qMMz3Ho0sJ2fiHFs6fOKzsIgum9smqWBzJUx2brO26EymYJkRcf2ZD3VHe5gycsXRDjpjHWp7akMuSK5xTtuq7GQp4fYtUSMIg9nPuQtPY4/qzAKtgW5WpknazmoJpdg0Oug2trC8trgdGZBMo3sSlq7gBcW06NgkXFh3sTtr++5xLKxQxIZu14jgKGbDVN/UkIO80G75hRHpU+jk68+vobHvzps4sNnj/CTr3K+qyyFfUxQHUdSV+y8S5PT/IjvQ0wIo9UBMAjUQ9lk0Vyye4MsHbCAKWf07nE9e+wRFlN/h1NygsapKsRvS//oIUwe4yaHQ6HUtXzd/5E+CgfzaK5rg02eIGHzVHYyF71aZAPhbFr+7vsuXYe0LJC5BBMmhIwzRD+nbrVvC9I0vf74KqVmsyEzrCoCHR9crnwKXN6cL5ahCWKCXUAkP2q5uctmnEea4mJSDpyOOt5XQmXUIOOkmJ7GQFS2giYnPH0RJqvM2CNd66en8jB4p0mD7iTzyhgnqBHxdvXj7p35Fmrjjz3cFxUM3Ns3Wj4aKaIvTCjKr2v3SKQqxqXpuKtO5lE45vS3U085TRpI5ASbRl2FjIJKFsjp6heH++/aYKlV6ZdGmZgoaGZItpmmCh3MmISmnWZb3mJIc4cQTbLFyvLg7FMsLMDFQPx02IB7c6ew=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -94,132 +143,13 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] mm/mglru: reparented folios stall reclaim under swappiness 1 or
-  200
-- [Medium] mm/mglru: inc_max_seq() resets reparented gen timestamps,
-  risking OOM
-- [Low] mm: stale MAX_NR_GENS parent comment above
-  __lru_gen_reparent_memcg()
-- [Low] mm: lru_gen_seq_show() hides reparented folios outside [min_seq,
-  max_seq]
---
+Understood, thank you for the review. Double-checking the tree confirms
+that defer_free() only handles immortal kmalloc caches and
+e_rcu_nolock() currently has no non-test callers, so this is not
+reachable in-tree.
 
-commit f9588881e71228b0df8c94ddec850a75b8979fe6
-Author: Chris Mason <mason@kernel.org>
+I will drop this patch.
 
-mm/mglru: reparent without aging the parent memcg
-
-This patch removes max_lru_gen_memcg(), recheck_lru_gen_max_memcg(), and
-the retry loop in memcg_reparent_objcgs() so child folios are spliced into
-the parent without first aging the parent to MAX_NR_GENS generations.
-
-> diff --git a/mm/memcontrol.c b/mm/memcontrol.c
-> index bb6d5e27d0e6d..f077e59a339fb 100644
-> --- a/mm/memcontrol.c
-> +++ b/mm/memcontrol.c
-> @@ -297,18 +297,9 @@ static void memcg_reparent_objcgs(struct mem_cgroup =
-*memcg)
->  	int nid;
-> =20
->  	for_each_node(nid) {
-> -retry:
-> -		if (lru_gen_enabled())
-> -			max_lru_gen_memcg(parent, nid);
-> -
->  		reparent_locks(memcg, parent, nid);
-> =20
->  		if (lru_gen_enabled()) {
-> -			if (!recheck_lru_gen_max_memcg(parent, nid)) {
-> -				reparent_unlocks(memcg, parent, nid);
-> -				cond_resched();
-> -				goto retry;
-> -			}
->  			lru_gen_reparent_memcg(memcg, parent, nid);
->  		} else {
->  			lru_reparent_memcg(memcg, parent, nid);
-
-[Severity: High]
-Can skipping parent aging stall reclaim or cause premature OOM when
-swappiness is 1 or 200?
-
-Under swappiness 1, steady file reclaim leaves the parent with 4 anon
-generations and 3 file generations (min_seq[ANON] =3D max_seq - 3,
-min_seq[FILE] =3D max_seq - 2).  Reparenting a child then splices file
-folios into the max_seq + 1 slot, outside [min_seq[FILE], max_seq].
-
-In try_to_shrink_lruvec(), allow_drained_age is false for swappiness 1
-and 200.  Once the in-range file generations drain, should_run_aging()
-sees evictable_min_seq() pinned at max_seq - 3 by anon and calls
-lru_gen_imbalanced(), which only checks [min_seq[type], max_seq].
-
-Because youngest and old are both 0, max_seq never advances.  Reclaim
-stalls down to AGING_PRIORITY while running shrink_slab() and then swaps
-anon pages despite clean reparented file cache.
-
-Under GFP_NOIO with low swapcache, can_reclaim_anon_pages() is false so
-the lagging anon generation is never drained even at priority 0, risking
-reclaim failure or premature OOM.  Swappiness 200 hits the symmetric
-problem for anon folios.
-
-[Severity: Medium]
-When min_ttl_ms is enabled, can deferring parent aging reset the
-timestamp of old reparented folios and trigger premature OOM?
-
-Previously, max_lru_gen_memcg() stamped lrugen->timestamps[next] at
-cgroup offline time.  Without it, reparented folios sit in the
-max_seq + 1 slot until later reclaim calls inc_max_seq(), which
-unconditionally overwrites timestamps[next] with current jiffies.
-
-Once kswapd advances min_seq to that generation, lruvec_is_reclaimable()
-reads the freshly reset timestamp and treats old reparented cache as
-younger than min_ttl.  If no other memcg on the node passes the min_ttl
-check, lru_gen_age_node() calls out_of_memory() despite old clean
-reparented cache being available.
-
-[Severity: Low]
-Does lru_gen_seq_show() now hide or mislabel reparented folios that land
-outside [min_seq, max_seq]?
-
-For /sys/kernel/debug/lru_gen, lru_gen_seq_show() only iterates from
-evictable_min_seq() to max_seq, omitting reparented pages in other slots
-until aging catches up.  For /sys/kernel/debug/lru_gen_full, those live
-generations have seq < min_seq[type] and are marked with the 'x' suffix.
-
-> diff --git a/mm/vmscan.c b/mm/vmscan.c
-> index e504acfed3f68..490d11418098b 100644
-> --- a/mm/vmscan.c
-> +++ b/mm/vmscan.c
-> @@ -4852,68 +4852,6 @@ void lru_gen_release_memcg(struct mem_cgroup *memc=
-g)
->  	}
->  }
-> =20
-[ ... ]
-> -void max_lru_gen_memcg(struct mem_cgroup *memcg, int nid)
-> -{
-> -	struct lruvec *lruvec =3D mem_cgroup_lruvec(memcg, NODE_DATA(nid));
-> -	int type;
-> -
-> -	for (type =3D 0; type < ANON_AND_FILE; type++) {
-> -		while (get_nr_gens(lruvec, type) < MAX_NR_GENS) {
-> -			try_to_inc_max_seq_nowalk(memcg, lruvec);
-> -			cond_resched();
-> -		}
-> -	}
-> -}
-> -
->  /*
->   * Compared to traditional LRU, MGLRU faces the following challenges:
->   *
-
-[Severity: Low]
-The comment above __lru_gen_reparent_memcg() still says "The parent has
-MAX_NR_GENS gens here, so every index is valid in it."  Should it be
-updated now that the parent is no longer forced to MAX_NR_GENS?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213002133.7185=
-8-1-baohua@kernel.org?part=3D1
+Best regards,
+Pavee
 
