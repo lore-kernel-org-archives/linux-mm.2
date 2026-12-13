@@ -1,103 +1,113 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 55EA9606A31D
-	for <linux-mm@archiver.kernel.org>; Sun, 13 Dec 2026 02:21:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8AEED606A327
+	for <linux-mm@archiver.kernel.org>; Sun, 13 Dec 2026 02:22:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BsLLVH57
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tevsqhuz
 Received: by kanga.kvack.org (Postfix)
-	id 81F966B05B2; Sat, 12 Dec 2026 21:21:16 -0500 (EST)
+	id 8BEA96B05B6; Sat, 12 Dec 2026 21:22:15 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7CF486B05B3; Sat, 12 Dec 2026 21:21:16 -0500 (EST)
+	id 8950A6B05B7; Sat, 12 Dec 2026 21:22:15 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 6BFE66B05B4; Sat, 12 Dec 2026 21:21:16 -0500 (EST)
+	id 784696B05B8; Sat, 12 Dec 2026 21:22:15 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 7F3A36B05B2
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 21:21:15 -0500 (EST)
-Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 3FE9C160BB2
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 02:21:14 +0000 (UTC)
-X-FDA: 85537357668.19.56FC277
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf15.hostedemail.com (Postfix) with ESMTP id 8B792A000C
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 02:21:12 +0000 (UTC)
-Authentication-Results: imf15.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=BsLLVH57;
-	spf=pass (imf15.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 4C01E6B05B6
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 21:22:15 -0500 (EST)
+Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id BDB7FA8B00
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 02:22:14 +0000 (UTC)
+X-FDA: 85537360188.16.DBB30EA
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
+	by imf24.hostedemail.com (Postfix) with ESMTP id 1ACAA180002
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 02:22:12 +0000 (UTC)
+Authentication-Results: imf24.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=tevsqhuz;
+	spf=pass (imf24.hostedemail.com: domain of ritesh.list@gmail.com designates 74.125.82.176 as permitted sender) smtp.mailfrom=ritesh.list@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797128472;
-	b=J5A8pKtLbq/TbDibT14Or+QJV2WjUtqZqVFKKgVmLtTBXSgKQx6njO4apH5T4mxGuWFkwh
-	gX3onu/bXVcnuDsbYSCIZS3ac6cx8+XJGtNWZouqkKxaX8BJzqwvWPmEJj4K64R7vQXmT8
-	+3jxidPuzkwKU5QaqYPk1qoBdHI+YCo=
+	t=1797128533;
+	b=jscLEeR6a6SXpO8pw+NTJjnpdoiYsq5SebtNwZZw6imN3FHuEMtMgN/0G7fKJkd3AeMg5x
+	q7iC+qZRBN+YrqXRhsfVyRtfZDqQlNQTBAD5jjrvEGWprYZitjQf37ioJZ97wSJ8/Bnl2q
+	i3Y5hK554WdPlExyONS8om3+7G1g98k=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797128472;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=uLDVD3chPEh7GPbhtUSy907mRPAyutfdEX547CJkF4w=;
-	b=WUnLaNwrMVEQXUxgb2XX/Y7DzrErdqy88Q637umPxlzoV2HPtSzcKSM3sVlZ7r3SHejMS5
-	EhyY3JzYwjy/RLB68mnJlC3hzntzAeSCW7DINZXbwd+rNsJ3FoVRzoGbYA0moVBoXqbXjT
-	PR63w9+FCkSIuxgbfuo1ielc3e+A+d0=
+	s=arc-20220608; t=1797128533;
+	h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:in-reply-to:
+	 references:references:dkim-signature;
+	bh=Ro3g6m4EtqMpzY6cwcWP+xZFoCgWs/RzUM6zGFcw5jI=;
+	b=Z2WAHTG7WjT1Znj4NcOBLAI1ysZBAdBkmyA5alR4dGMV8brtOlNvb9bpmQXOqVetxzJaDj
+	bqTuZ9SaZDwI6D7LL766LgTGHuXpdKov/YYSYJWqya/qX0gxAQa+Iji1wPAgiFpoUJ2CLO
+	1dkwjAlO5ucj4JWcn8lR6FwkW3ztMkg=
 ARC-Authentication-Results: i=1;
-	imf15.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=BsLLVH57;
-	spf=pass (imf15.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 7F88843C9B;
-	Sun, 13 Dec 2026 02:21:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50B231F00936;
-	Sun, 13 Dec 2026 02:21:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797128471;
-	bh=uLDVD3chPEh7GPbhtUSy907mRPAyutfdEX547CJkF4w=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BsLLVH573hC9ToXMtYxI36JfuHWXfo+vTNoTXb+8jHgFvBJGrpKznQnh6Q8GMrk7M
-	 YhbfGfcFLFj4PMACBPdI3thhrpxXvQI2W69t3ok/hZoscmVuQAC1GVXhxuEJR5Xqey
-	 1d4enpwG70ocd0rXTP2e61iwZakITgpFDjJmrgN1uzeNCc//3SrG3fOKMAQVB8iomJ
-	 JhCxe7goPRmtwImvyyE+3eTrh6IJrN1yY9TqmyyQcAEmQ9UsL2EJ6O2fj1v6yPsHRV
-	 P66WQm2SYyFZ0sWCAox6vD60iA3NdavkZPMo/Dm7vKPsWV16Gyr8172KiBApnsc5cn
-	 sB56xdlgx3l/Q==
-Message-ID: <sashiko-outbox-266216@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v6 4/4] mm: swap: allow reclaim for synchronous
- multi-page swapin
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Nanzhe Zhao" <nzzhao.sigma@gmail.com>, "Andrew Morton" <akpm@linux-foundation.org>
-Cc: "Nanzhe Zhao" <zhaonanzhe@xiaomi.com>, linux-mm@kvack.org, "Jens Axboe" <axboe@kernel.dk>, "Sergey
- Senozhatsky" <senozhatsky@chromium.org>, "Minchan Kim" <minchan@kernel.org>, "Kairui
- Song" <kasong@tencent.com>, "Johannes Weiner" <hannes@cmpxchg.org>, "Nhat
- Pham" <nphamcs@gmail.com>, "Usama Arif" <usama.arif@linux.dev>, "Yosry
- Ahmed" <yosry@kernel.org>, "Chengming Zhou" <chengming.zhou@linux.dev>, "Chris
- Li" <chrisl@kernel.org>, "David Hildenbrand" <david@kernel.org>, "Shakeel
- Butt" <shakeel.butt@linux.dev>, "Suren Baghdasaryan" <surenb@google.com>, "Ryan
- Roberts" <ryan.roberts@arm.com>, "Kanchana P Sridhar" <kanchana.p.sridhar@intel.com>, "Wajdi
- K Feghali" <wajdi.k.feghali@intel.com>, "Bala Seshasayee" <bala.seshasayee@linux.intel.com>, "Nick
- Terrell" <terrelln@fb.com>, "Barry Song" <baohua@kernel.org>, "Tangquan
- Zheng" <zhengtangquan@oppo.com>, "Bo Zhang" <zhangbo56@xiaomi.com>
-In-Reply-To: <20261212110548.2540976-5-nzzhao.sigma@gmail.com>
-References: <20261212110548.2540976-1-nzzhao.sigma@gmail.com>
- <20261212110548.2540976-5-nzzhao.sigma@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 02:21:09 +0000
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 8B792A000C
+	imf24.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=tevsqhuz;
+	spf=pass (imf24.hostedemail.com: domain of ritesh.list@gmail.com designates 74.125.82.176 as permitted sender) smtp.mailfrom=ritesh.list@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-3869f03af6aso2328540eec.1
+        for <linux-mm@kvack.org>; Sat, 12 Dec 2026 18:22:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797128532; x=1797733332; darn=kvack.org;
+        h=references:message-id:date:in-reply-to:subject:cc:to:from:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=Ro3g6m4EtqMpzY6cwcWP+xZFoCgWs/RzUM6zGFcw5jI=;
+        b=tevsqhuzXKeXriZwHVMnLZkyFOhHVKfJdMCkc4jWZSn6xdXR3JXtYIGEcOrLMqYL/t
+         S+A/NXOJe00I0qu/kdX45xgaKNv7LmeNT7gyWS9wSFU71DGlBvSozLd+yGuZ71VVlMKN
+         SwwhRBVF5mQMDwcqjqwAoQnnDtFOQHRdUgscfbaoZSKF0rDEYhK5+w2F+hvNxrqQY3ps
+         6PzhyNtf5WPtwf0zw9lJYSC3Y/OcvXNo7RARNeTx4fh8k5ATYlDtjc2xy58rFeZSECxQ
+         r3CIG0JlMesi+CR92uNHA3yO4iTAJzR6XY3s9YPNVJrbRA1jBelxv2o4kIGFNncWtDt7
+         PrCw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797128532; x=1797733332;
+        h=references:message-id:date:in-reply-to:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Ro3g6m4EtqMpzY6cwcWP+xZFoCgWs/RzUM6zGFcw5jI=;
+        b=CDq+EAn6ESIeiV/uGKFqRskGcbbbSRA3/LsVjSy6M3VvoN+YsKj6IxHxSgX6wqKkEU
+         E116DazWGnMy8ys74piD9kCqDcDf7hOgKvN5mK22xOcHzP/XymYLDq0SvGHHJ47/lL/M
+         MvNS74KXV5QVhWhKO5LY5lr7AFoH4FWzXtX+59gz+8/t7l9NyaKh9fL5FTQA+wi9sI1N
+         XZg6A6uJu7d/42ol4sQS6DjrhoWaVXhkN87hSickG/LG0BmPM4oNe+MbujXNejxvFu5O
+         15q9bvVAY0f3D4vSzRo+PU/7KLWCd1MipOcN+3q/NEbImFt8MAQkVpiNQczEIo7f0gIj
+         OgEQ==
+X-Forwarded-Encrypted: i=1; AL+hErF/UqFFSfYoCeCAJGqbvUMwCDPYbrO6d/lt3zV20MUdQcwLaJC3jekS8LEDvscXrJrvTpZX/dpS7Q==@kvack.org
+X-Gm-Message-State: AB4q+uEsw7DShBwakG5aaZHVakxiWfXRSxiQ1IyRfDsNUUdLOrGRphU1
+	UA81qRk0cQseYiyU9lG7vyERyN7/8PsD7H174w1bP42QY7IX1NtiQ7sZ
+X-Gm-Gg: AZFdTZdtYt+P3c9NfkrhIKpgiBRWE+XTAeH39qpDfGMfUvSXIq3JvdCwknyEAW15/B6
+	eCbAIZDzKPX0seUYlFAj/DbUOROVFQ2Jdc5cNGB1i2uvUTa/kjNC/L/96vPdjv5RcXkfpHmVs9/
+	L3yWuf7kWg/DdrsQ20ZwN7TLLSDDwx6xwBrZhaId7yFpLIUyaz5URVrqbWIzwIDq+eiGM9M1jKn
+	6FZUMrZjo3QHHKeenbMPUF6N5oPEBD7WC5g6dW7HDyz7q1jAycixQnri4OuefCQlCUkVsft94GL
+	8CaNAgmFwJJl+aRDZddsUSrKre63Sw+o1g2sCDmP3xNbiEBHEY3RK+LmAY6G8mHDJQWf+BX8LJ1
+	mYDrG2dzCl4SdeWOeFxskStYUPmWeCV79htq6RfEfL3CPVW9d46IjOKckezi0EJZjiG+sHKILiv
+	QHqxDAef3FbDlAjIo6XSf6zPIClbwTKd30q7YeBItHJ7u2tZCArUln56guRGLJNi5YW7zLFcwi2
+	Ac1hvXuK4OmsIyMyhURmYMszKxDHJpR24hiPZc/NMHma7R+IQ+d1S1/S97AMvkqs+z+6saVVsMI
+	h6/tPv+UR7vmORq6SF9U4XCnMLc=
+X-Received: by 2002:a05:693c:63d0:b0:386:bd8:7abb with SMTP id 5a478bee46e88-389f48c2426mr2450960eec.11.1797128531743;
+        Sat, 12 Dec 2026 18:22:11 -0800 (PST)
+Received: from pve-server ([49.205.216.49])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76ab3f0sm12354022eec.11.2026.12.12.18.22.05
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 18:22:10 -0800 (PST)
+From: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+To: Muchun Song <songmuchun@bytedance.com>, Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, Madhavan Srinivasan <maddy@linux.ibm.com>
+Cc: Muchun Song <muchun.song@linux.dev>, David Hildenbrand <david@kernel.org>, Michael Ellerman <mpe@ellerman.id.au>, "Aneesh Kumar K . V" <aneesh.kumar@linux.ibm.com>, Pavithra Prakash <pavrampu@linux.ibm.com>, Lance Yang <lance.yang@linux.dev>, Qi Zheng <qi.zheng@linux.dev>, linux-mm@kvack.org, linuxppc-dev@lists.ozlabs.org, Muchun Song <songmuchun@bytedance.com>, Chris Down <chris@chrisdown.name>
+Subject: Re: [PATCH v2 4/7] mm/sparse-vmemmap: support PMD mappings spanning sections
+In-Reply-To: <20261205032627.4745-5-songmuchun@bytedance.com>
+Date: Sun, 13 Dec 2026 07:36:56 +0530
+Message-ID: <zeuaszlr.ritesh.list@gmail.com>
+References: <20261205032627.4745-1-songmuchun@bytedance.com> <20261205032627.4745-5-songmuchun@bytedance.com>
 X-Rspam-User:
-X-Stat-Signature: gj3wbbwfa1m5q3pm848e31doa8x6k86p
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797128472-39014
-X-HE-Meta: U2FsdGVkX1+Q1cZJGEFlVSA1iuYWzIgA7YpTE7ad72wFTFmb4/zVNIx9125XAEJEC6zIa/pe41oX23vfMjF/CzQNyfibSB0Bi3KD3uE8NKxqwS5iNtwooInQuD/PUOQvUtUq6GzYB1g42u1fyNKLh4ylVgkkVvMuAiAcbZ5nZFRVGhEUYGQFDJt1X80c0hevToZK6AzOfzfEiXywY9g7FW7lPvF7IqqTUXKqvMR/VHELPgKFhLOcOtnYt85Ko68LL5EDFtOjiup8aycYbIgAo0a3G/PUZ8+pwdTHDQTipt3bAAP3qKI15Jij4UlHEFto2hF96JmekJT3fAWgXzuJMAZ2uSEXS0+yvQPjZ7CiFB8Zd55EkGhufwKqSNOsd1dY06wV+J92ZlOWgX4YRhfdMCijwGel0FAPnHZ9YtQ/y46dpZ7pMyuzbrO2Y1aSMGLqFHlZ2Q/xrNlQ7HfjV4z0VMP+HKxilSccsEiNjTWlMGQs4JelIbesJ0wQ8r94etFL+D98LAWexhRTzK2gFpVe6cPadp7lMoNAcToj8d3kuWb43QXkhett5cuijt0Ks6JxoaZLDJLKJWJsxv3AkFkQ/msA8uhkF424BoZ20VuNln5IQLqmJJ16hlsHTOF6NbMl0xYFWUvBqrW/SrlnFZilrPOjMFb7L++yW+KmkyKxRTHeLBOCk/FN+p9tYGd6NDbRlgbwOdcwDsBPhQZW4sozFidXiiFbv2fSo0MoZtyvXMGByqO4zRdbcGkzKOBTIGv/vkSn2h2aLSgRK6loBiJPHPToftCF0SVdAmJbJTEDT875TPzO9NzbectG7xScQvrKy+MUFKLBxgJd+QI+EjittMYF3Kp/Hxzp3ZCQhl1eLuzP4H3fN+HQh96xhS5tFU4gYzhb3sdH35UxiuRQT6253qK/eo4jvWVhITLGmulYm+iUE2TvnHEtwPpnY0Oey/nXZerkTQdGM1H4LjVQKWB
- GFHHyDFo
- VNl/CS/iNULOh65E2keq0f06OMU0Fv9OAETHZMwG65H5vZ7rdnj6Z5e/S54LmDylLkgH4BYGivra1U7MMY79wZ3qVNJBaakhODAw4xx90rxtSMb7+NrYs+ujHM7Gd4rKNIK5KgU2SeFZ8PmbpTcXwC8hSVtzy6WGHwWRPbmUc7lEHkDnc0Du2yyHyfK+wtI2WSrKl8jX+HTSmX8ZFocNvj9GxyqxVK5WRNAzRyoL+8IjlckrpLqqGyTzFtGGmjLBCZVhLQhCMxf0EwsPHwWAwOOqK2FLWoHJ1ckv0sP6ApYp/Jj9J2agCZuYCHyZMeOBHmTnk9pK5RTfFzBi6mPYmRfi+lItU1US1ZI4rI82eGDGJ3vZKf+Sz4vQYPOhazaH/+mYWzqIfwy/agv0+XndgBmjYQICKsowqatW9CUlbeu4v/7UKgz5wkLUMp3qX9kvCB/x0vy537r1BK/3iVqL4ryBSG08miK+q3WZvTEfnkuUW4uFdF30ynrxPkqNPnYhyhmQAgMShoS87Pgss56kKpHCO/GsxQHYpi5J96FyBBX77meeYsWd1t/56uZlv6Im70AOdNt0CUasg4RkhII7qLcN5yGxSqeW6PJoHJG/J/U/n5112UJ14K3Du+ZrmEvEw9WKcbY6HDsG9yS1sr3Id3CAlciMtOpA/theGpDne3PleBCYjSTpNP9mH+ofGvtvlZfhZlSp70fOoNmvwGMrmscsHiQMI8C0AkdEvTlXkO2HM5Ta35NbPUpCJg6YQ5/4gaWb9subD5eS9BItsyNuCC/wkA2bdCFQrDyzIPhiy0jfQXwPSzMmjMhqF3MysWMZdO2KR0fD6COjD4ciJPf6Xei2FtrKIEdnQLl0ifs2I7Wk+D+mh+5En/DBFHg==
+X-Rspamd-Queue-Id: 1ACAA180002
+X-Rspamd-Server: rspam03
+X-Stat-Signature: c86comwnu1uxf8sok6oi596quyxgnuw7
+X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1797128532-694840
+X-HE-Meta: U2FsdGVkX19ebEBORXVgTWMt5Tt0lcSW4mQ3l8UtxppQ2vUrDKizlCTAUfRd6kL3b/b1xVe//6rCWfa1WPTd9iMgcCxuSKBP6ulC7C9UV/KnbJW8ZaMPsy2bh27A00v8iIL5m0MFY8v0aJzk30dYkqmRMSHCqnYjj2FSczMaa4DkRpmFmIamLe2/VUMkgAAZrffqez7zVxc7i1uNyz0z6NPYoR/tJpvrNFWXJCyx9dD+99iz2XTokkjIcrOW9p13iJwL9qaQUqlPvKnnOztB4OQgRqlyv3JJ4Ye3Xgp8KaqDsARGIADvAG/0qFFMsRLSs2qvsx05duIagKATVAKzEqVcRd8JH9J7sHaqq/NLnrMwfnEQ3cJsLSQwkj4tVyyKPBdh2SOCegSNf3d4fOoGpq1KqaNvT7I2xS6JAPz5uYZlmdhy4KUQHlZNlJ4h3mcN4dBf7QFTaN8MsdZiSWR8rwPmcEUfKojU1A2U0GCg2aiWi+t05oZ/Scwmd9altA99/3qU+gLqOPDYRJHG5euK6xxzu5ynMIpZw+jPyn9V0SKOmY4tIfSdCFFc2LjCmOhcZtUYkF4+GaHfrO8Oiwviw89IuK2VcjIOyF9fgTw7xy88sar0V5luB4Sc5+jO+HF+t79SmGj2WEpF+yML+VAV3gb83pngcZSRWTOHfwhrB0ET4yUb8P9pI4RRi9vwr4kDJF+HEfcT54vodY50Rj18N/wDDCtMlijCj+eIdiu6D+XwpSLhd8CsBh2s9pN3Jn47w2qQlGGoLilvRdvgP9sF6vq7A+WhbtDTbrDERhFq6lTTQ4e6DOAPUEPfpyCfkTTSkshJDxHRyCHoC27Qwj3CgYxyb0OiwMntqPUHQ9UG74IiIlNXjlGyWOzkJAVZKdIY0f0thp2Mz2eoaUroxguNZdIKomMPAq2e4BRDJKrPDI4qyGTzb3nHIGWLCw/axCb7h5rCV0xvOWKvpt4bSBR
+ UVmQKWHj
+ A9DSwmJblvreJuJnuZgQdL7yDvlkIKUzLIvzAZ2cpxdTfcS2G+w7/+PA3+XlPTNbqMr9O6IVjrT4TsQJeLXjju8cgFFZakZYpY0lOksTfrfLgVqsZxBUOmIBDMseayfvCv1z/wCYgFSSp8ajU+/yU/TeR636SnB3AaEwbPLmgdUHFk50H1aRMRijfES88Nfz/+zvcXVEFIJAvhOuW/0Xkhcw6miJfPIyYIPy0OiUO+bexlVlboZTWW2h243FcTbsjPDsMlMN+rEhsZkdrIDjHaWnkK+GiBTQnezaL0yDtEhUHh47Z7OSp7ZS85dCkp4vji2GUJuAOIrHvyRIuUAQmKndiKY1PWSY6MRrgb57anbedIKhxUBL4wha5Zd+a+CwQedIqMDMT9U1n4ppdS87jJFDmNC7rE9JRI6L3Przv/d1prX8DHxhD7vzP0RAM2me6goUEkPQeMBTMc/2YkIHIplpAgPD898YFWV771eMboeEP8omTHYcYrClwfZIwF+9UlhStoZ+orLj13sWcvGlMnJOX7uqdkmYEakutGrME7oH54hTpVGs8BBi1KnDGUcbs12h4QoSRJVhIBCI7kJHOe3zzHNhZSnnSGUNYUZqYeIX2NxN/bFspdwGOaBtQXnsKeF7J0Xq3pA3KWChdxltCkHjzF+/6JlZS/A+EKOJpj0lIA4btzFB7iZKe5lZ92ei471MevKuQN6bk1/0GUL3ak7ZIGDFjY/im7/2rSvJkcjL1Q5HLP7fZpTgq4g==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -105,100 +115,49 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] mm: __swap_cache_alloc() __GFP_RECLAIM can trigger premature
-  OOM kills
-- [Medium] mm: __swap_cache_alloc() applies __GFP_RECLAIM to shmem on
-  !CONFIG_NUMA
-- [Medium] mm: __swap_cache_alloc() overrides THP defrag policy for all
-  sync swap
---
+Muchun Song <songmuchun@bytedance.com> writes:
 
-commit b3710a3b9423b62d51979b17bb47cfb66055c91e
-Author: Nanzhe Zhao <zhaonanzhe@xiaomi.com>
+> Some architectures can use a PMD-sized vmemmap mapping that covers the
+> vmemmap space for more than one sparsemem section.  When such a mapping
+> is created for one section, a later HVO-capable section covered by the
+> same PMD can find the PMD mapping already populated.
+>
+> That PMD entry is ordinary vmemmap backing, not an HVO-specific mapping
+> for this section.  So mark the section as not HVO-enabled.
+>
 
-mm: swap: allow reclaim for synchronous multi-page swapin
+That is correct. As mentioned previously on powerpc, a 2MB PMD leaf with
+64K base pagesize describes 2GB of memory and 128 sections.
 
-This commit sets __GFP_RECLAIM in __swap_cache_alloc() for orders up to
-PAGE_ALLOC_COSTLY_ORDER when allocating via vma_alloc_folio(), so that
-multi-page synchronous swap-in allocations can reclaim memory instead of
-falling back to order-0.
+So that means if 0-1G is ordinary RAM, it's vmemmap is backed by 1 PMD
+leaf and that leaf also holds struct pages for 1G-2G, whether or not
+anything is there yet.
 
-> diff --git a/mm/swap_state.c b/mm/swap_state.c
-> index 886b58bea86ba..cc55089c59a98 100644
-> --- a/mm/swap_state.c
-> +++ b/mm/swap_state.c
-> @@ -462,6 +462,17 @@ static struct folio *__swap_cache_alloc(struct swap_=
-cluster_info *ci,
->  	if (mpol || !vmf) {
->  		folio =3D folio_alloc_mpol(gfp, order, mpol, ilx, numa_node_id());
->  	} else {
-> +		/*
-> +		 * zsmalloc can store a compressed block in up to
-> +		 * PAGE_ALLOC_COSTLY_ORDER pages.  Allow reclaim for
-> +		 * those orders so the block is swapped in as a whole,
-> +		 * rather than falling back to a partial read.
-> +		 *
-> +		 * This only applies to anonymous memory.  Shmem keeps the
-> +		 * THP gfp mask and is left unchanged.
-> +		 */
+So, when the pmem is added 1G-2G which is HVO capable, it would need
+individual PTEs (instead of a PMD leaf), in order to share the tail
+range. Since that is not possible in this case -hence we need a way to
+mark the section as NOT-HVO-ENABLED.
 
-[Severity: Medium]
-Can shmem page faults still reach this else branch on !CONFIG_NUMA kernels?
+This is the same issue which we fixed earlier on powerpc as described
+here[1]. We need this method in generic path as well, to switch powerpc
+to use the generic path.
 
-During a shmem fault, shmem_fault() -> shmem_swap_alloc_folio() calls
-swapin_sync() with a non-NULL vmf and mpol from shmem_get_pgoff_policy().
-When CONFIG_NUMA is disabled, shmem_get_pgoff_policy() unconditionally
-returns NULL, so (!mpol && vmf) is true and shmem enters the else branch.
+[1]: https://lore.kernel.org/all/97f85592bb78a273be8519e6897e7f9b9bd31469.1793070429.git.ritesh.list@gmail.com/
 
-As a result, shmem multi-page swap-in on !CONFIG_NUMA gets __GFP_RECLAIM
-set, bypassing thp_shmem_limit_gfp_mask() reclaim limiting and diverging
-from CONFIG_NUMA builds.
 
-> +		if (order <=3D PAGE_ALLOC_COSTLY_ORDER)
-> +			gfp |=3D __GFP_RECLAIM;
->  		address =3D round_down(vmf->address, PAGE_SIZE << order);
->  		folio =3D vma_alloc_folio(gfp, order, vmf->vma, address);
->  	}
+> An existing PMD mapping can be reused only if it came from ordinary
+> vmemmap population for a neighboring section in the same PMD-sized
+> vmemmap range.  If the naturally aligned HVO-capable compound page spans
+> that whole range, the mapping must have been left behind by an earlier
+> removal path, so warn and fail instead.
+>
+> Signed-off-by: Muchun Song <songmuchun@bytedance.com>
+> Reviewed-by: Chris Down <chris@chrisdown.name>
+> Reviewed-by: Lance Yang <lance.yang@linux.dev>
 
-[Severity: High]
-Can adding __GFP_RECLAIM without __GFP_NORETRY or __GFP_RETRY_MAYFAIL
-trigger premature OOM kills instead of falling back to order-0?
+LGTM. Feel free to add:
+Reviewed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
 
-Under the default defrag=3Dmadvise policy, vma_thp_gfp_mask() returns
-GFP_TRANSHUGE_LIGHT for non-MADV_HUGEPAGE VMAs, which omits both
-__GFP_NORETRY and __GFP_RETRY_MAYFAIL.
-
-With __GFP_RECLAIM added for orders up to PAGE_ALLOC_COSTLY_ORDER,
-__alloc_pages_slowpath() loops through direct reclaim and enters
-__alloc_pages_may_oom() under fragmentation instead of returning NULL for
-order-0 fallback.
-
-Because gfp is modified in place, the same mask is passed to
-mem_cgroup_swapin_charge_folio().  When a cgroup near memory.max has room
-for an order-0 page but not a multi-page folio, try_charge_memcg() invokes
-mem_cgroup_oom() instead of failing the charge and falling back.
-
-Adding __GFP_NORETRY or __GFP_RETRY_MAYFAIL would let both page allocation
-and memcg charging fall back to order-0 instead of invoking OOM.
-
-[Severity: Medium]
-Should this override /sys/kernel/mm/transparent_hugepage/defrag for all
-synchronous swap devices and orders?
-
-Unconditionally setting __GFP_RECLAIM after vma_thp_gfp_mask() bypasses
-defrag=3Dnever, defer, and madvise, introducing synchronous direct reclaim
-stalls on page faults even when the administrator configured THP not to
-stall.
-
-do_swap_page() routes every SWP_SYNCHRONOUS_IO device into swapin_sync(),
-including single-page zram (CONFIG_ZRAM_MULTI_PAGES=3Dn), brd, and pmem.
-Even with CONFIG_ZRAM_MULTI_PAGES enabled, ZSMALLOC_MULTI_PAGES_ORDER
-defaults to 2, whereas PAGE_ALLOC_COSTLY_ORDER is 3.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212110548.2540=
-976-1-nzzhao.sigma@gmail.com?part=3D4
 
