@@ -1,93 +1,129 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 89D3E606A31D
-	for <linux-mm@archiver.kernel.org>; Sun, 13 Dec 2026 18:55:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 88A4B606A32D
+	for <linux-mm@archiver.kernel.org>; Sun, 13 Dec 2026 19:27:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JQ0gCarJ
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=BmkP9OFX
 Received: by kanga.kvack.org (Postfix)
-	id B36AA6B00EF; Sun, 13 Dec 2026 13:55:28 -0500 (EST)
+	id 935936B00EF; Sun, 13 Dec 2026 14:27:00 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id AE7706B05B1; Sun, 13 Dec 2026 13:55:28 -0500 (EST)
+	id 8E5C86B05B1; Sun, 13 Dec 2026 14:27:00 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 9FDF76B05B2; Sun, 13 Dec 2026 13:55:28 -0500 (EST)
+	id 7AD2C6B05B2; Sun, 13 Dec 2026 14:27:00 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 7D81D6B00EF
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 13:55:28 -0500 (EST)
-Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id EE038160151
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 18:55:27 +0000 (UTC)
-X-FDA: 85539863094.20.454AEF6
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf04.hostedemail.com (Postfix) with ESMTP id 5706D40006
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 18:55:26 +0000 (UTC)
-Authentication-Results: imf04.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=JQ0gCarJ;
-	spf=pass (imf04.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 0736F6B00EF
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 14:26:59 -0500 (EST)
+Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 748CD40187
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 19:26:59 +0000 (UTC)
+X-FDA: 85539942558.01.5A1DE1E
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	by imf30.hostedemail.com (Postfix) with ESMTP id 8016180002
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 19:26:56 +0000 (UTC)
+Authentication-Results: imf30.hostedemail.com;
+	dkim=pass header.d=chrisdown.name header.s=google header.b=BmkP9OFX;
+	spf=pass (imf30.hostedemail.com: domain of chris@chrisdown.name designates 209.85.128.47 as permitted sender) smtp.mailfrom=chris@chrisdown.name;
+	dmarc=pass (policy=quarantine) header.from=chrisdown.name
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797188126;
-	b=D9jSrxnxr1asDrbcnKtyU4SCdzgwZhqwKV1XCaeYbchwuLey7xg5wLDnQCD1FWg0JL8Cx3
-	VxEkdOtuWAqssELAT0rtUJEs6oGywnbeI6Xr8J9gWmNUSG1SBKRg3ElkT0wNM8RbItj/Is
-	sxbWEFEq50U/ZXZSUQMazkIT8fUMgqw=
+	t=1797190016;
+	b=PdJMJCQFNHO8jkGnoltxsJFml/6AAv0MamkSTesfi9epmT5cuTCcw6ER866TvusaPpqDLD
+	+xD2kainH5AWD+dhGlDTPPwb9ZCXvf6lB6Q/lrChnig8kqO7mSggBQgBCCR1G3v4u0qMVs
+	fKhpWlaNd6Su2NdBBqVQY+xARqSctkk=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797188126;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797190016;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=c3HpoFy/AglQ/zkU0fRDwA9vWToNbbRKxTvSTKp6oqg=;
-	b=oW8iDk2PKGMrlakHLJc9w9J1gYY/EDPDNoqjDhfv4WZ7DXVUsJg/T4UrYVRJS8FTrapfHp
-	i4AW4tfbK3ggGF3lqnnt9yB/XBEZp1T054NbH9bQDe06+S1Z712enkL4JTtKzWIh0lzOI5
-	WgZDCBzi2E0HcJ6GVq432dyU28vBjnA=
+	 content-type:content-type:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=q5RNeSlOfp4XEBGontPr+zZBRPt436jvN9WOnyMcPpw=;
+	b=V07kGEj0p9rVJ7OfiCQUnvtmKtvyh3uVb+RPtVduym9yP7sAC1T3Pt2z7gvaaAc/zNP7qY
+	leoUIsTogPrEGSguQCCyiow0fbRNFwsRiOXgM1T2h2TG2Tb6yl1GAy8dyTsButI5qntI4u
+	OWtZ6q6Nt4dxCOlOvUi4hGIkJ1VBMP8=
 ARC-Authentication-Results: i=1;
-	imf04.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=JQ0gCarJ;
-	spf=pass (imf04.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 8BC9144693;
-	Sun, 13 Dec 2026 18:55:25 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F2D11F01562;
-	Sun, 13 Dec 2026 18:55:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797188125;
-	bh=c3HpoFy/AglQ/zkU0fRDwA9vWToNbbRKxTvSTKp6oqg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JQ0gCarJGJ3Z9i9y3pOhplPY9Mr0yU6hDcgd6f1XBT5dFtBgEu6xeieS/hIL1kbsL
-	 cGgF3ltsYGIGHaVps1IgfOuw8K/ud1gDTa7Dxy5CgAa2NhMChkaSu9LbOewk1QH80m
-	 AAs5gV0sTvXxL7b2scnPyHJFZ54lwLz84bXWZ3HkQKnzn2V/BcWo01gn6V9pj0mG+V
-	 Q0Y6tjJn1NeCm5fp0EhGPcqYk7tf0byGx897HFSLcTOEYeqVjzYJOi5gRw4zKH+Vjk
-	 3zLlqX7NF22mXJDhaYANjppbnB9z+/6HvZ80lOj97O3sGSVJvNLqtgcLTMCfVnVNeF
-	 yxLN/mdMj4DsA==
-Message-ID: <sashiko-outbox-267152@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] mm/vmalloc: Fix __GFP_NOFAIL retry after mapping
- failure
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?VWxhZHppc2xhdSBSZXpraSAoU29ueSk=?= <urezki@gmail.com>, linux-mm@kvack.org, "Andrew
- Morton" <akpm@linux-foundation.org>
-Cc: "Baoquan He" <baoquan.he@linux.dev>, "David Hildenbrand" <david@kernel.org>
-In-Reply-To: <20261213181635.2596444-1-urezki@gmail.com>
-References: <20261213181635.2596444-1-urezki@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	imf30.hostedemail.com;
+	dkim=pass header.d=chrisdown.name header.s=google header.b=BmkP9OFX;
+	spf=pass (imf30.hostedemail.com: domain of chris@chrisdown.name designates 209.85.128.47 as permitted sender) smtp.mailfrom=chris@chrisdown.name;
+	dmarc=pass (policy=quarantine) header.from=chrisdown.name
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so22435205e9.2
+        for <linux-mm@kvack.org>; Sun, 13 Dec 2026 11:26:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chrisdown.name; s=google; t=1797190015; x=1797794815; darn=kvack.org;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:message-id:date:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=q5RNeSlOfp4XEBGontPr+zZBRPt436jvN9WOnyMcPpw=;
+        b=BmkP9OFXwNZoNzynhhKd1f01I1qJIny801FlKMD6+ePcp5Hj/eE8VcxUG/wtUPhG+O
+         iZfAkiHOvNeREuthcDEYo+ulfyVyPTgK3N1NCVZ6OyWE3ncPKzdNgj7VQVmPMPZnLGh4
+         wPu4rSEreESfmuhxkh2RFAnv/07dfgP0jBiWA=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797190015; x=1797794815;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:message-id:date:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=q5RNeSlOfp4XEBGontPr+zZBRPt436jvN9WOnyMcPpw=;
+        b=fpfSb1sJBsYCyv5JVO71IeLpyHwpXxTXXnox5f5cvxXpoNFrrr+V33AGl1bT/Ax9hX
+         DISIU7N586mlr+ito5HhnVlT9xFT9HA8O6ofBJWsTbW7P+MWuOEw2Ag2jW2jab9IQH9T
+         PkcwK7LAm8IBWPz8u9Bx4APKlpxCmwcxBXmu8iwADHZFOx34DjZpvVq2fru76IbSk0j0
+         v56Iozq8amJRDE1aHJ3/5ZtBdAQ4wdODqf0pe88mOyacz8csh3B2OImpOgjlUHhLHrkL
+         F+OqPrXisOJosoaPhL1M9OCMVOeW84fSnbqqOyXbmR87JLF6yPHeN4MJfRHBcAWNlz5N
+         iMCg==
+X-Forwarded-Encrypted: i=1; AL+hErFt1Dja5yiTpDXXwUlItqvrl80B5XFkVf6G1RsbrR9U8OLBjXvv/bCT/ybsJ/ISsS+BjTemQMmxUQ==@kvack.org
+X-Gm-Message-State: APuU4Z8mByXdv6PoBlXti7YA/gJEG07pybPlVq+zYVgtW8CJjfzW1KLX
+	fSSr7hR7weoofnYp4LVF6xggXYrn1iq41VxkR1jm3zAgBdtoYSO5xRqcDaVn28z+hzs=
+X-Gm-Gg: AZFdTZfTADM85qCpn1aJyc4o1Qx17Gn7ArTxbDp9cJTr2n6QNRM1l2GuAjjF7eCrPDe
+	sdLQAbOGGtUYqy1A9AhL8eeFTgW/bN/j0GPfzI1M1d1VTKiDFislY+ilzAKW5CxTyfczx9zeUVf
+	8XUmm9X1PPmGLMxbU5hrxAiIAFiJvKbp7cGdAgDwqTz8eVbkGR39ZzhTtg9RBT86duMdcRe3+8n
+	5NUcs1M38aXOXBSvgc/N8eua79UrP+jvabnGzRTQ8dUIUiuE4Fuvfrm9nhYVt2MBUQnA/8nWMTA
+	oPTnRXIgxeGdGbKZvd6XCrOBttZUU3dbQjpI0wGpbLqy0VMfxmkNfHeN65itXkLtwS20CyeFPRD
+	lWFGOqb22cxDzhWPw12CypEgYVCP4czDR2mpA5hJUI/yZUDVyQoSfYgQROdUN5zwq2FXJQIk9ZI
+	G3oGWsJwQFUc/PRTrGcWSAEW/KYMMH6UxlNOOLkZTu6kx2F5a0qMAy1aR2blXnjjBemC7A7US7/
+	KxY5draDlI90dzV63+44NhRQplF14SJNnSR0l752MrPNQoatmKP+JHZ1pLEKFKArnKdUgLoZHpL
+	wfC12MOr+fPOndfRWcl9lGFuX6b4PT4JsISiINDpIAX0eSQprND5e6cGk4r0F4xZFxyZV8NxcFg
+	slI6YtstHGH/xnlFRlys9u2QbVEmMzu0oPw1WVrotuEhzogQ7w9ms2y6MzkPsQFh7jHBhCWPL9X
+	b2VFIC1QFVPG4Mct3x9U9FtphEQD5/CgHpXNgBLT9KIH23ARKPdhCYpwQ=
+X-Received: by 2002:a05:600c:4e45:b0:4bc:1355:47d9 with SMTP id 5b1f17b1804b1-4bc3689f47dmr76036305e9.26.1797190014858;
+        Sun, 13 Dec 2026 11:26:54 -0800 (PST)
+Received: from localhost ([169.150.197.53])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a4960absm291227205e9.8.2026.12.13.11.26.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 11:26:54 -0800 (PST)
+Date: Sun, 13 Dec 2026 20:26:52 +0100
+Message-ID: <801e4a5faf956d31f851f91f11804f0f85534c93.1797189982.git.chris@chrisdown.name>
+From: Chris Down <chris@chrisdown.name>
+Subject: [PATCH] memcg: mark the CSS_DYING read in memcg_is_dying() as a data
+ race
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: Johannes Weiner <hannes@cmpxchg.org>,
+    Michal Hocko <mhocko@kernel.org>,
+    Roman Gushchin <roman.gushchin@linux.dev>,
+    Shakeel Butt <shakeel.butt@linux.dev>,
+    Muchun Song <muchun.song@linux.dev>,
+    "Harry Yoo (Meta)" <harry@kernel.org>,
+    cgroups@vger.kernel.org,
+    linux-mm@kvack.org,
+    linux-kernel@vger.kernel.org,
+    Tejun Heo <tj@kernel.org>,
+    Michal Koutný <mkoutny@suse.com>,
+    Hui Zhu <hui.zhu@linux.dev>,
+    kernel-team@meta.com
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 18:55:24 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 X-Rspam-User:
-X-Rspamd-Queue-Id: 5706D40006
+X-Rspamd-Queue-Id: 8016180002
 X-Rspamd-Server: rspam03
-X-Stat-Signature: 1m43e7pmpyohzg75hewp5xxezi64rizf
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797188126-506736
-X-HE-Meta: U2FsdGVkX1/WsOUGXPBVDt7jI49WvtffooCFUKfloZmUqaQlFIBk6vkN4ht3TDVYBEuIVDVMkYhReRJqb+5d+EsGiv7xANiEbJtmOp6t6vzAAdxXQqP255lv24sRCU8x5BxASxr+e9pboGqtao9eji2LllNMSDba8McR6XT6yK3rqaLpbQ9y85zqupqTDkDok2S+mt2JLig5OLJTlJ6IDu91/fXrHibAeJwHCRzPlFqChVMhPIDUoeKVlBIXmCEGRJIVxy+8joI7S3ySzpt+s+ley0VD1MgOJzisT4287BwPhbcfkGIpvvWjmPv+2VZ7Fn9trHwuBRtF/okq7BQzJiMZG1bS5zE/ysbwwHCZRHOil6M3aQL2vPcocxy+2CwzcG3Jo0sf2hFx3Rqnss5qbNCEGOQr47aIJ/wnvvkH1Eiy0I6U4grl4x0N7nfkY06CTa5B0e4K0HMyl30bHoy9fGu6DlXdUR1nadluG/5OlyqmkYxXY6rBEFZIS/k8NPwdB2BNYVY2pA8+x8DBv4cVsrzdlHUxd9y3z6PrhhVr7GD5xu6PfR+RenRV3v4d8D3ovM4WsyMjAMdAa2hpx5J7+VekSHiJ0X4VtVJFgR6ygfc6ZZTeYo7PV/5sbbhTQ/1VN2NHlTKbeZXJdSDvBb9mf/EMUPsAQpn+4VcHntbBCqpO15Nak9HcIaY01nWRYgNj//3pzx/nD3NDoeZX3DA7Az167SwFLrG+Lh8a5ou+/FOt88W1vQA+hGAtEMRywyIYcitESCoHIjLHlJyerln3hFlZAVxSrfYPEH4565d/usRTy5MesjC7RxTKz8DunW5HxhAUS/FArPv8Eo+HFpeC/GZboZYdDd+2cZvYesNqlHyTC5ZMLTXAO2hlDj07h7XLsociASbum/saimwesrMp6WYaFmu70abHM2Jw6WbxwjrlHWNL8tWKEblvKZi2xew5L1qDC+rmP/+CNWXDKRI
- YJEsVeAt
- Ltmwck8A+/9D1GI+45Jpm2AVbO/Tm8Gz/gmEvipKrOXUyqy094MC6pt+/5BEXnNtJvmhq2pWjv1/TU11QzmjoBMA4uTSN0w1qMTy8mfzw9A30FdF+3hefpV6hzIvOHPiZ/CjCBAOS1ywJIvuGVx75f4QLzUjCw/wxstVFruSOVtXTSIj9q1RO/7+DEipBAz6ZZIWDKWp8T+QkzOKx5o3FauhMRn1JL/kl7uq1iGd8mY/fVbxTG3FVvPLseeONWLCTy1dABuhykXGP/JdSVsOEwUhNtcy3tB/octJmTPUifN7gHE3mUqQ/edWJPRUsZ0QfreHgiRUa83N6qJx9f4spPKN+CiMxMZpRhJngjgOIdvUrYCRZ+49xv2yRod1wbze5uRIL0vzJeXFru1+uODWPGt6rQOay9+1ENPznJQAgTqB/E4HTxOKPY2mDCjxbxguZZpFIrXo2uxFaYA2eC3NtmqfDB+Mm3z0uETDfTw7ZHcBXd+UCvr30JXhyxK6qk+/DWZVoHi7btyz2kAGrISViwQGDNM8BiogRQTnE4n69ClMfDE/pkn+ZuVoCMubfF8hvUsr5LwLGQv4+qQwv/rGwQCZAXp9DS7vu05OdoGKYpHR1ZL3btfr1Sav+A4AlfETcNK908ZLw10/K4bke1TYHhuNHO0zCgy085ygWu0yf5VJn+rDq5k1aMGxyat4aDgQp/yZg/DmiplyBoC6PJSBObg6I9GgWrnbgUeLUKzqJCnEAVhnGozRp5TJI7DgpWkaAIoCYJynqqCBidSJyqg2cj7BM6AOsCDx9HiBJMGhVlBEwbv37a5PxhY6kMxrsok+zvqUSQBbTVbf7g7naQv+FwMOtRLPQpsVbqfYa
+X-Stat-Signature: zbwmwzg1qudn9cjun4m1dkkhcjeizz1i
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
+X-HE-Tag: 1797190016-142446
+X-HE-Meta: U2FsdGVkX1927aCzaLd2/MjsZYQecDNhvu+RsqukrIk44JfFrP6iVZDRn5QhX3Nq0tX3727v++j3TwGijyvGYG9kdag2WzuKI9ex6cPdY8AECsa0R7Pj/DATNL0XYAxg1El3770Ud280Pyx/GAE+W9ZbxtIr7G5Z6WSrhLzsKSLgQ5OEKanSVDC36DhGaZcv2TIsCxrrM/bVuhQPUlXBzKSUqoQAnZtdLJQhaser4Mr1KMrWcm0s01tYw6seBBWL1Ly/DS6Lvz6R8lnzPILgTJ8SaZIJPAej0Uer6orJR3RkE3V6PZOwP7xEE3ypX0TBao/ZQvktra5NQ45QYBH7LfwVicTSgFz0S7sLxkYM+pSedsxLt6NOGwNT/xxi82T80Un1LQXgaOkgKUi6SvuwfpPDI/rOBuN6msF1k+5a9x8RamTtFT77hbRdQbI6tLMtqfc1wa2+U6TP0fgPogNl1j3cVtvE8tsAev+VBkoqExj+i1o5RvaOmJufYss4tGfk01NgPMydO6MuvnIm5YdVooi9YGZK66U4SBdDd+o/hntdv8HSYOONRIETteqNUlcnxlwIEg9NYvScVLMnuTtKysdEPrIEliLS2iP45PkJQOAdJLR4U9Abm9oXpVqUH7qY72Bqpm9r7VbIeFcql3ScGICIM5pVVclm9OEBdqUrn/Jx17OF+Y6ecmtg4rn2b5+g6NTN+FiMRjLEhTWxydnA57HNw2RxyWmXDr83yVTle1YFPgGOthrVB+Qq9YEjUPTcaFiPB/1+50vpGxampqtGUdhvGR9X6SaWVdA5oS4pVGLWRKLzjGn18NCZETsgByoVYG5TMKRJvk16wYlrVgCBvuxHb+HQl2c+RRNnNCSH6js8nfpRQnoR2PJjIUeZfpJn4to0aUST8mmnlhKY+Xe5tz7s1uM/ip4XjvvsvFJimGU+O4G1nXu4mlfDOzu0ud7d4K1bu2n2TtLB9RtHA8r
+ rW6eeGsN
+ z/aT5EIiiWWBOQCbCTorI7UNwpdAwT2DMIXJfrTMB8q8DHTCyU7qFAmUN/J3OD7ACRNBbgbWbpOyl5AJg9chKbTdUllT+5xxaWsjCRoyQsLadqVtSu5nPaTF1BedA7vU8VWTQLcDJFX8fctHtTmkL/cmHF8/+kSCaQtRB2vynrvMR0Ir+NM9paLz5/xZLltDsgtwh3rEGAPJPiPXOmrxIj/AvzkLsty8g7l6NbPu5DqJc3pAv7rlPyUYydyaTnzhlKmOgYy1Y9gJHTEzjCpQtv1ODjMAyTVvgmEQpqcxlhdRs/aalEDnVxlOxWfMSARjr5lWLba5GcarCfn1rd9QVIO1obonuyFcEvaHPA77fI27vNcXeS6ZK+gkA7cfM8E146BVgUjtAAG4kT5HSoTu+mh1E3aphkAYMJX36ucJA26N+M/J+YjikdmCZwj+4o4O8XT23hEvlDLNDrDXmxJH0PJhL0qPtjr00yOTIEXmVH7R4+JZLw/2V3reZ+JBb/O6l8qV8qGjjvP66INB5qb/29W5Y5nUiZyssI9fEHo7d0XCS0e+nALpfEJvD8hCUWrLhNGixI/OYZwFGEgT55mnF5XZtPkBDxFK+CjpkE45FRQ9V67+OyJ4vdu3hTD5w0TgqfYm1lKXEwoqG3hc8w1upQdMOgs5nHNcMCLF1V78BZUsxF7mKTF4CtVQRGFo+Wje8U2wbO5AgpsszXJay7JGaPam75wnakgewfVUMPVzw7iviq24=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,58 +132,54 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] mm: unconditional vunmap_range() on __GFP_NOFAIL retry causes
-  TLB IPI storms
---
+While working on another patch series I found that freeing memory
+charged to a memcg while it goes offline can
 
-commit b9d1603083b337bbcc7556648ddc86e8b6a6847c
-Author: Uladzislau Rezki (Sony) <urezki@gmail.com>
+    BUG: KCSAN: data-race in css_killed_work_fn / mod_memcg_state.part.0
 
-mm/vmalloc: Fix __GFP_NOFAIL retry after mapping failure
+    write to 0xffff8ab1c029df4c of 4 bytes by task 87 on cpu 0:
+     css_killed_work_fn+0x76/0x320
+     process_one_work+0x59c/0xc50
 
-This commit adds a vunmap_range() call in __vmalloc_area_node() before
-retrying __vmap_pages_range() on __GFP_NOFAIL allocations so partially
-installed PTEs are cleared before the next attempt.
+    read to 0xffff8ab1c029df4c of 4 bytes by task 161 on cpu 1:
+     mod_memcg_state.part.0+0x66/0x460
+     uncharge_batch+0x17d/0x2d0
+     __mem_cgroup_uncharge+0x64/0x90
+     __folio_put+0x12f/0x220
+     anon_pipe_put_page+0x15e/0x170
+     anon_pipe_read+0x2b6/0x6c0
 
-> diff --git a/mm/vmalloc.c b/mm/vmalloc.c
-> index ad519419664b4..03ebac479ce77 100644
-> --- a/mm/vmalloc.c
-> +++ b/mm/vmalloc.c
-> @@ -4153,8 +4153,11 @@ static void *__vmalloc_area_node(struct vm_struct =
-*area, gfp_t gfp_mask,
->  	do {
->  		ret =3D __vmap_pages_range(addr, addr + size, prot, area->pages,
->  				page_shift, nested_gfp);
-> -		if (nofail && (ret < 0))
-> +		if (nofail && (ret < 0)) {
-> +			/* Remove PTEs before next repeat. */
-> +			vunmap_range(addr, addr + size);
->  			schedule_timeout_uninterruptible(1);
-> +		}
->  	} while (nofail && (ret < 0));
+    value changed: 0x00000012 -> 0x00000014
 
-[Severity: Medium]
-Can this unconditional vunmap_range() on every 1-jiffy retry cause TLB
-shootdown IPI storms under memory pressure?
+get_non_dying_memcg_start() and __lruvec_get_live() check it under
+rcu_read_lock(), and CSS_DYING is set at least a grace period before the
+memcg is reparented, so that doesn't matter.
 
-For GFP_NOFS | __GFP_NOFAIL or GFP_NOIO | __GFP_NOFAIL callers, page-table
-allocations in __vmap_pages_range() can repeatedly return -ENOMEM while
-reclaim is in progress, even before any PTE is installed.  vunmap_range()
-still walks the full range and calls flush_tlb_kernel_range().
+Other callers only use it to stop retrying a limit write, reclaim, etc
+once the cgroup is being removed so it doesn't matter.
 
-On x86 without INVLPGB, flush_tlb_kernel_range() sends a synchronous IPI to
-all CPUs (escalating to kernel_tlb_flush_all() above 132 KiB) up to HZ times
-per second per retrying task.  When mapping fails partway through a large
-allocation, clearing all installed PTEs also forces every retry to redo the=
-m.
+Signed-off-by: Chris Down <chris@chrisdown.name>
+---
+ include/linux/memcontrol.h | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Tracking mapping progress to resume from the failed address, or skipping
-vunmap_range() when nothing was mapped and unmapping only the mapped prefix,
-would avoid these TLB shootdowns and repeated rework.
+diff --git a/include/linux/memcontrol.h b/include/linux/memcontrol.h
+index 968789451035..e58506977552 100644
+--- a/include/linux/memcontrol.h
++++ b/include/linux/memcontrol.h
+@@ -571,7 +571,8 @@ static inline bool mem_cgroup_disabled(void)
+ 
+ static inline bool memcg_is_dying(struct mem_cgroup *memcg)
+ {
+-	return memcg ? css_is_dying(&memcg->css) : false;
++	/* lockless, callers must be able to cope with seeing CSS_DYING late */
++	return memcg ? data_race(css_is_dying(&memcg->css)) : false;
+ }
+ 
+ static inline void mem_cgroup_protection(const struct mem_cgroup *root,
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213181635.2596=
-444-1-urezki@gmail.com?part=3D1
+base-commit: 91c799b464eac06d46db68f7c03fa1d05ee49e72
+-- 
+2.56.1
+
 
