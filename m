@@ -1,109 +1,153 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CBC14606A31A
-	for <linux-mm@archiver.kernel.org>; Sun, 13 Dec 2026 00:21:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4C6D5606A31A
+	for <linux-mm@archiver.kernel.org>; Sun, 13 Dec 2026 00:36:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VlalPJ2j
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jIu2P8b6
 Received: by kanga.kvack.org (Postfix)
-	id E8A9F6B00EF; Sat, 12 Dec 2026 19:21:49 -0500 (EST)
+	id 5D34B6B05B1; Sat, 12 Dec 2026 19:36:42 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E62866B05B1; Sat, 12 Dec 2026 19:21:49 -0500 (EST)
+	id 5AA656B05B2; Sat, 12 Dec 2026 19:36:42 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D7F416B05B2; Sat, 12 Dec 2026 19:21:49 -0500 (EST)
+	id 4723E6B05B3; Sat, 12 Dec 2026 19:36:42 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id AFFCF6B00EF
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 19:21:49 -0500 (EST)
-Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 370D2A0DD9
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 00:21:49 +0000 (UTC)
-X-FDA: 85537056738.14.B95A8D5
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf08.hostedemail.com (Postfix) with ESMTP id A919C160006
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 00:21:47 +0000 (UTC)
-Authentication-Results: imf08.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=VlalPJ2j;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf08.hostedemail.com: domain of baohua@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=baohua@kernel.org
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id B74F66B05B1
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 19:36:41 -0500 (EST)
+Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id B5A8FC0BE2
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 00:36:39 +0000 (UTC)
+X-FDA: 85537094118.24.B1D8FEF
+Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
+	by imf25.hostedemail.com (Postfix) with ESMTP id D4F1AA0010
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 00:36:37 +0000 (UTC)
+Authentication-Results: imf25.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=jIu2P8b6;
+	spf=pass (imf25.hostedemail.com: domain of dingf3ng@gmail.com designates 209.85.214.171 as permitted sender) smtp.mailfrom=dingf3ng@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797121307;
-	b=4Vkyqs3gCn7W+VTfJ7/x8MLjOi3g12jivUQGJ5VQ+mQPwkbQDsJ6SvjVXPm5wJb8Flazpb
-	DmUFzrNuskHcJGVYJYCJOuYiSemO8NjX8//+zFea0ZVrH2dtESR9R6O6KbLZcqnWtR6CpQ
-	TDyAzk7tpQvjwnFfiRyVYkXsMjpLAaQ=
+	t=1797122198;
+	b=VS1PEhwacCQg8NyakgRVWKggKb4Wpbk7oLxFprv/N7hhDWVUg8ulUaqvHqGDDKid6WSmbO
+	3gaZKnw9dJ6gODEe+JUiytIQ7y4mqfym64J6jEuHRh8PSBSkKV9eq//DYIOUHYNErYgGAN
+	8sRuzO6kJafVbUH0iLuF8HnEjHlc7U0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797121307;
+	s=arc-20220608; t=1797122198;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=MTdepLd/wJ9EsdjmWnVHRFG1Dc+SgwFWFLh9/EKoU2g=;
-	b=VXkxWwRzU1jRTQq8S3F3LMM1S/3qsHbN28ZSSj6FzctbZXneBQ1wE7MKg+cP0E/Mmu/hEp
-	WYnHbrbOMWwvRfTWdFCtkHuvdhGsKxD6rtveK6iDtwt+fOh3iSvu5oWA2lGOVscRRsjXI/
-	UCltl6IS5lnxl1xZFw6vlNGfq/4jCp0=
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=J8+p12TFv8chuublNVfJDgBlLhnAOAIcnmPr9T3WguU=;
+	b=7PYNpG+0B5HOW8/dKWeRsa63Azid9YS4kUtuxecEq6jBz8zrlxcmEJKRXJnoRnUMypzqDH
+	BrOWQaOh0s0uQpeN+V4JcMEABPnWXtdn4i61ncV7xVIlH9f6RFZogyUL7nHkfQlZedNzOc
+	OfMnE84UAcn/+nb1IgDvKsRTvzPrPNY=
 ARC-Authentication-Results: i=1;
-	imf08.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=VlalPJ2j;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf08.hostedemail.com: domain of baohua@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=baohua@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 3216C60D68;
-	Sun, 13 Dec 2026 00:21:47 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 146171F01562;
-	Sun, 13 Dec 2026 00:21:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797121306;
-	bh=MTdepLd/wJ9EsdjmWnVHRFG1Dc+SgwFWFLh9/EKoU2g=;
-	h=From:To:Cc:Subject:Date;
-	b=VlalPJ2jTnvFtV0nKibWQZQ8m/gl8bOemlcZAqZyEiNHzjCsQr/hptt9Sx8LRrVOf
-	 guzKkdU2YSOJZFl/9CMPFs8V0d+Ryvxy8VEoVQPD/PgqIP17ceCGyhPXZFhIxfm9EG
-	 AUfdVdV0G90/Bvh0ONNKagYJdWj8kbdQVNamutYaVYl3HWEzlQxsczLpxhgWKNPePq
-	 ZsTeWMAiRSXrXgrkjGYxGB+3HVNLJePTdvjOUTw8kAulXpBNlTX01RHaDfM0pWAHlO
-	 p03wmhjRfz/oTgcQQVe6Le3mOfATopklYmhpOUpGthYs/ue5ndjWbnxSsx75Kf80fg
-	 F/70rSWD0S0mQ==
-From: "Barry Song (Xiaomi)" <baohua@kernel.org>
-To: akpm@linux-foundation.org,
-	kasong@tencent.com,
-	david@kernel.org,
-	hannes@cmpxchg.org,
-	roman.gushchin@linux.dev
-Cc: mason@kernel.org,
-	qi.zheng@linux.dev,
-	shakeel.butt@linux.dev,
-	axelrasmussen@google.com,
-	yuanchu@google.com,
-	weixugc@google.com,
-	baoquan.he@linux.dev,
-	baolin.wang@linux.alibaba.com,
-	liam@infradead.org,
-	vbabka@kernel.org,
-	rppt@kernel.org,
-	mhocko@suse.com,
-	muchun.song@linux.dev,
-	harry@kernel.org,
+	imf25.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=jIu2P8b6;
+	spf=pass (imf25.hostedemail.com: domain of dingf3ng@gmail.com designates 209.85.214.171 as permitted sender) smtp.mailfrom=dingf3ng@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f04e3bf46dso18134145ad.2
+        for <linux-mm@kvack.org>; Sat, 12 Dec 2026 16:36:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797122196; x=1797726996; darn=kvack.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=J8+p12TFv8chuublNVfJDgBlLhnAOAIcnmPr9T3WguU=;
+        b=jIu2P8b6kmJWYe5Eapv8Jz+dipQPrfcppX0ccBFJof8yupgjFh6hF8beYv9HEnbILt
+         zAHs0apR0detCoaaN0SRsciSE8AKdU3jhPuNRDSSgRK1sdu74zeB3d1sTdZlNbkzoMnJ
+         ng1eY+8SCRY0UmJi2b6PCE7kKaZNGtJHZCY/5dEe+UW2PCa8wiWkox+3lXtAj422pxT3
+         SNw47FTAHQ+UZt27iB0Q4TruNBdmWrbJLYzWBlM2VtJSNr36DK2hQjHP11COp/Fs4sRz
+         dvrZ2HJLYcYn7sveiI4PeVkv+3HF0DkCZ5RdeVQ6UosMDx7M9/flZdCTtZ5BiOEVKrSP
+         68tQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797122196; x=1797726996;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=J8+p12TFv8chuublNVfJDgBlLhnAOAIcnmPr9T3WguU=;
+        b=a1mXhhL9O8E1p9vTQtTsx4VLY9zv1MZ7NFjwHscvf/jXDUF3Tu4Cm4Mz+s7ku4vRLg
+         df7+FDIcx9zvVz8DUr45Ja+jbWq5MljJhfxuku24tNHohdC33W2pWQ9tUxtluAgJd7mh
+         6X95raULk31kKK3vAhRDbBAWHK9/iCN35u1i+FbXHV9Emsb9XLh1sA2ZDecWVKhdpri/
+         e/1CdVHB7AiiDn73a3LvOxRbdYBowB8xhUj87Cdac65fv+l+6B2TXBcu0ab1L5hVVMs1
+         MEBnEPPch+ljBhqblDLzzXoCJFWovMjzWJsRQpbCU9ak0XEg7FB0zgdh5Kdnd0R0q47N
+         ZdRA==
+X-Forwarded-Encrypted: i=1; AL+hErHBeycc/N2Jgo3fYcgkQvWxM7/PrQFLEWI/sQBtow71SyKuQXyseaDQ3V2C+ESlO6UL2ifKyBK9iQ==@kvack.org
+X-Gm-Message-State: AB4q+uGD/uXLqXY1a85ngMTVSqad8u9AREyGjsf92fockV1tGUxfSNxx
+	8E4K5r7TSulC9iG1RBpvVr4dOGHhK9qPfA1w48uIkxpkkSgPAyuEaOG0
+X-Gm-Gg: AZFdTZd1q4fTXt9+i64eORTAzb+k8Sdhbz4dlq9cx7zqHjMJ/pWAulLBXe3vcy8y7dy
+	Nj1oTp7L6uOibnP0StuamY9E9Tx17tfNZEXouo/oF4C3h7gnHeQGn6Jbi2TyHZfjORJddCMXuNH
+	5qdRactEIvIXIrT8sbKjTxpgS5t/h8XrpHukB+6hAvENOyfsm/OvbPmBDMM6vAEz86IoDlgS68E
+	PMgvAsLhiCHGmNb2tT0ALBLUxQ7Z7KmztgyPpTbPsNNkZUXldERPnOpwR3fC70er9HHczvfXLr1
+	S2R0hTjGx0Gzgtrz30v1wyBpf62WGJHfZP3Gxk5Yl+Y7/FRzEBimeGnChTZHVUjYrTUPoE+OAde
+	7DjdnCW43FiIbRf1lVwieNYB6CKQyM1QctLrkW2lHkzjEY0jNc6lLWdWjZzknsxqF94g2S9W3bx
+	GsTbMWSUG5fbiekpMGtKC2+rc3oc3VVGE1mCzAMynCaUoWYM9ZCokqfjV3jFMrjTTAJfMy9wi8e
+	HeVkaa1TkmRGHxYwnLHI7l1/cFNhWbh3KwOh5hdmvcNBAlDQj1zNq7oztaZ8ci8+QL1l/ih6A1R
+	kuAbCAbRihxZp6vwerwR3CrCEGG/LfOf2EXQBYeonG65fCyzi/o=
+X-Received: by 2002:a17:902:d548:b0:2f4:9703:a118 with SMTP id d9443c01a7336-2f4a93e8df3mr16571885ad.18.1797122196483;
+        Sat, 12 Dec 2026 16:36:36 -0800 (PST)
+Received: from localhost.localdomain ([2a09:bac5:55f0:18be::277:27])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3b9c04dsm9360165ad.62.2026.12.12.16.36.21
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sat, 12 Dec 2026 16:36:36 -0800 (PST)
+From: Ding Feng <dingf3ng@gmail.com>
+To: Jeff Layton <jlayton@kernel.org>
+Cc: linux-fsdevel@vger.kernel.org,
+	NeilBrown <neil@brown.name>,
+	Christian Brauner <brauner@kernel.org>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Jan Kara <jack@suse.cz>,
+	Matthew Wilcox <willy@infradead.org>,
+	Jens Axboe <axboe@kernel.dk>,
+	Benjamin LaHaise <bcrl@kvack.org>,
+	Trond Myklebust <trondmy@kernel.org>,
+	Anna Schumaker <anna@kernel.org>,
+	Chuck Lever <cel@kernel.org>,
+	Miklos Szeredi <miklos@szeredi.hu>,
+	Amir Goldstein <amir73il@gmail.com>,
+	Tyler Hicks <code@tyhicks.com>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Jan Harkes <jaharkes@cs.cmu.edu>,
+	Dan Williams <djbw@kernel.org>,
+	Vishal Verma <vishal.l.verma@intel.com>,
+	Dave Jiang <dave.jiang@intel.com>,
+	Alison Schofield <alison.schofield@intel.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	"Liam R . Howlett" <liam@infradead.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	linux-nfs@vger.kernel.org,
+	linux-unionfs@vger.kernel.org,
+	ecryptfs@vger.kernel.org,
+	linux-cifs@vger.kernel.org,
+	codalist@coda.cs.cmu.edu,
+	linux-block@vger.kernel.org,
+	io-uring@vger.kernel.org,
+	linux-aio@kvack.org,
 	linux-mm@kvack.org,
-	cgroups@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Barry Song <baohua@kernel.org>
-Subject: [PATCH] mm/mglru: reparent without aging the parent memcg
-Date: Sun, 13 Dec 2026 08:21:33 +0800
-Message-Id: <20261213002133.71858-1-baohua@kernel.org>
-X-Mailer: git-send-email 2.39.3 (Apple Git-146)
+	nvdimm@lists.linux.dev,
+	linux-doc@vger.kernel.org,
+	linux-ext4@vger.kernel.org
+Subject: Re: [RFC PATCH] fs: report writeback errors to fsync after a synchronous write
+Date: Sun, 13 Dec 2026 08:36:11 +0800
+Message-ID: <20261213003611.85837-1-dingf3ng@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <9be145a514f2d784195d978bd2e28ed2613c1fd5.camel@kernel.org>
+References: <20261212150819.32498-1-dingf3ng@gmail.com> <9be145a514f2d784195d978bd2e28ed2613c1fd5.camel@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: 6d5tjdpouesq5qs4qugimfx3dztongax
-X-Spam-Status: No, score=-24.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: D4F1AA0010
 X-Rspam-User:
-X-Rspamd-Queue-Id: A919C160006
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1797121307-261319
-X-HE-Meta: U2FsdGVkX1/VQN62FBUHa/yaOg5cvYn2vu+gqwmLgHMd9wAEfmiawYpcBXKDaeOv9IN6ES50km6HpQS1sQZg0P7MttidJFEwLbmqQ1MaQbJNkoNTsG/KS6ZqWUC8iUm0SiOJG2tQLYlg6Rs2XbN3iRm/xUe2hQ87w+V1FCnh9m3Lc1KuFWM/CRnS+A32oqI8jxjg6R4nKPiYZLdKOcZg+W4mTojGLsrPXzIxfQZXc031O2tQ5vD5yptAVCyNF1qtu2qNjX0EIWcfOVupEHRVFx+dDnbOILB5tdNQwWoVBNtINjXFTKEVePEc+gE27TV8FpuKukk4y8/dgCAAMvbRTwVRdJLL9ufH29YXnFNIlsOZeFaLJtDXz5nUs3SGT0N216+Rv2MnbLa45MJ9hT0AGqhKw5JvB4I1KjKivZyKfmQVHgYgpeTcDElElkEbPf4Lea5c8pB7wVP/71bg8cJzFGmEeUje81+aBTMKS40EdDdP3lXxJNWU4HOfCaX3ez/YSB+/7EV523ptgABxXybnJ00O/WVjdXZt3GDzIJeeKg0t99dTMJO6SbUzHHlJ3USwOy06g+3zNtVeLDiGsieJT0sfgNvJzJ5fdJi43IoOoTSK2B52r3Ovgvd4X74vlyjdeJN/Cp5JkFsj8VVTzWNt2kHVXj97bbdSxLyJEL0zKm55SheEXdhfBQTG9uIx4erkkIs2GdBAMi7gSi1iwxFdDlQTg4kRDCD0Eqn6rPt7eUrVeZuic+4OamFpxiZGdoG37vPndygK0W+e8NEINDckQ2nMPQxz59tDCjgD6CL7cClFlgC4YBPSIfL7/2eK37K8oyID2/n0+brKxlxZlzT4Cr6zfLoB1xHZ24+xP3OxSVLKko/3qNFBQObJwRzn3rt45VKwNPwKVaiNy2KQpPdYteT6+rkZRTknJRKOdlce6T9HY05+oCT37roYO5yBY/X5xmalO6FbR+pZkArVL/X
- 9gyWrlfJ
- 6r8ttmyqwdUFv8slyUEg2GaNYU1glhEoBYoZi/oQ23O1xnCWta5lSMotAXS3gHhf84TFIrdEHhcYd/GbvsqGv8FehauouFAfBivmu1NdM02iAWtOJo6Gv44Ug2bbDGYnzOHr2cDnuPmV7TXlJjVzBd8BiH/cHUKvy7bqmeOWEXUS256HiMEHj5fimzwdGjD7AtIB0CgGuXisiexzs6MiMd7fZUNvsBgadAeJ6go1GlXa086Aukfp2p0Y4yg32vz2p74z4Y3KINzd8Sri9EbXc4qT0jS9VSIRd0L/ayhZqTyk7NueKoPVBsr9tW7wUE0tcoeMvKoxX4fp6QB27DFh79uNs4DvGW/EZmnKy1wdn/2KKWN9PYMxJ1Ny+9XdSqeMNQRxG/DVQm/O/Dk4QX2cysTfcNZY0Q1ImdjHi56CIu7Ejn/ZYzyT5gvD1msPozY18H35MxZS5bsgwsj1pHCTQ4F6Z82y80+roe7CNuSYmZzSOyPkgetVP/jGa+pNiE0rvrR+Vfj++9Qrgf5o=
+X-Stat-Signature: 7dcqax3pkqqaarc4nmxudwkswiis1rou
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1797122197-783071
+X-HE-Meta: U2FsdGVkX1/6scW7uq3DhiW1bFl4WiSg1xK7FsNrWZ2nkUXYGZG27WzPFKOKDoX//mZrvp6bZ8URJaaeSnn1bwwZVCfxIRXUb5paS+m8FtWu676l3NFpQjtEipF447SdyghAnBXMMxn45K69gITW7AyBv5Fl0bCE7+vzAJGR/RbEU2W+T31XCl1nJl8HULhx9ZCLpX1F25fcix6u/3qhl4RTt7Azv8+UliY880g9QyxB98qeKaFfmLMSOkk0LmyHsHvaEKRsnjiHfX3Du2UQOwSUFcMd8s80AqQeY0J/qr+kkGdmEcoHLy7+eAExLcBZxxe91AvOOwwNWizW/jIBWF0sFagS2ZFwY8ih9ViJcHNIRoVhMzhUEgndnPH/Vs4rilR1WiIpSQa0dlKl8BcY4EDQrMau6SXU16WblTNfXX0hJPgv+o6VKQUWi0K0vuUCxK0RdvczP0jl/D17KUxFds/FZu2xZSOSFVtQNZFdicCi5TAQwMwMP5ooeqw9WxkeiQtCUCMzOzCCMkzEHO/RovBFHoTyl8bxR6MNOZptpXvKazI0V+PnEGftf/BPE4FE+FQGylaTMZwP6nkcNZ8FS1Yjgo1ZysVin2KXNDkLrzYZGcA2F+k2w5LGZARmdVc7+fdOS5jqTafKcAaxQa6Mrur7TBC7L2KoSIgX0aNNuHXF96LU0ewUEPpHnCoRBiOBiG4CTRHKOHEG0Mxjd5ESO181NkuKZRqOcjuUH7FkNs9CSXKW1bwEejsnqNM3va81e/Rdawtrm0QDEoIvfB3dCksZSlga7atOVEKMR9oH9a+3P6lI6vZoeJViQVEFFfzTN6m9rAo6fBL+Cuz1jDsUkvHIrQBiiQLN8AcJA9V9mKz+fn9FamcirWwMi8qCSJZBVrPc9NFQuV0td7OZGxjzmQNuySV1RvabkqQcj98+wXC2tDliu6vQN8dhVt8w4H/+d4UvgsXj1TFq/EBKrU8
+ dELfRCeG
+ mqssebWAlNZ+hzMnLVwplDXyHwtvRDWX/i1z2+oyYg+kXRI+zFH1SLjqEWQg7GqvLW5ZLQqOJhe1IJOByfdjspA3w34eriBizYettDMk8zgLC07eIIVBrlXgQHy2tn4HUk9G/Lx9bETVRJbRi3ILfbYarBzRQhK/rzZqRZHpEc8I5ydw444if81T5yB+NfG4m5kqvQzJohc+4NoHnQQhG5n5Yvqv6fRzLYzymE0wRabNlngDknkfDhT6ZyL8rJHLZBDqecSiVdBRN8HOhwhKbHc++6AyaYcLskqaamcFMIPOOWWzaSPi/Q0CDMWr7alu0cYXjPFdfMy6J6JQcj3HqCbw9S8shy6Lgp0nmVWn1fpgjVnIDu/FNohjtoXx6VnCkXZKCK83c68QMTGlXHtBM75dHqQ2V/rmsqW/APx/zLKK89IYqulSnqGRHX0W9KCIW6VFUO1bFO+2oc3FJxp5/HKzwWgg7RLVv5IGF+P2dgqQTDAoNMavDVslWl/Ww0zRm/joM3IoC8ePyeL4iPhxJ+V9ZYnIhzstVzkvz4bOPQDDxQW9aSNrw/H9f4ZepO8AJrfnSiRNtB6/uoambFWiUeuR7VjSTI249++rsOYVrGyqiR1YkBImWK3IgozyvIhFc7B7m97nDd9cFqXckulSxTi3wtA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -112,232 +156,36 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Chris Mason <mason@kernel.org>
+On Sat, 2026-12-12, Jeff Layton wrote:
+> I don't think you want a separate errseq_t for this.
+>
+> What we should do instead is just take a sample of the inode's errseq_t
+> before doing the synchronous write and then check for errors vs. that
+> sample after doing the writeback.
 
-With MGLRU, steady reclaim from a parent memcg can livelock the
-offlining of a child and stall other cgroup operations behind
-cgroup_mutex.
+That's better, struct file stays as it is. I'll do that in v2.
 
-Reparenting splices each list of the child onto the same gen of the
-parent, so the parent needs MAX_NR_GENS generations.
-memcg_reparent_objcgs() runs under cgroup_mutex, ages the parent before
-it takes the lru_locks, and starts over if the parent has fewer
-generations once they are held. Nothing bounds that, and the aging
-itself lets evict_folios() drop empty old generations again:
+I think the sample has to be advanced, though. If nobody has seen an older
+error yet, errseq_sample() returns 0, and errseq_check() against 0 would fail
+every synchronous write until somebody calls fsync(). With
+errseq_check_and_advance() on the local sample, only the first one fails.
+fsync() still returns the error, because f_wb_err has not moved.
 
-    memcg_reparent_objcgs()             evict_folios()
-    =======================             ==============
-    retry:
-    max_lru_gen_memcg(parent)
-      nr_gens == MAX_NR_GENS
-                                        lruvec_lock_irq(parent)
-                                        try_to_inc_min_seq()
-                                          nr_gens < MAX_NR_GENS
-                                        lruvec_unlock_irq(parent)
-    reparent_locks()
-    recheck_lru_gen_max_memcg(parent)
-      fails
-    reparent_unlocks()
-    goto retry
+> The main difficulty is that the vfs_fsync_range() call in
+> generic_write_sync needs a mechanism to tell the ->fsync() op not to
+> check_and_advance because you plan to do it yourself for that case.
 
-With commit 9436a736a148 ("mm: mglru: splice all generations when
-reparenting a memcg"), all generations are spliced regardless of
-min_seq and max_seq. In addition, lruvec_evictable_size() now accounts
-for all generations [1].
+Would a flag in the datasync argument be OK? It already reaches every
+->fsync(), and the filesystems could pass it on to
+file_write_and_wait_range() and file_check_and_advance_wb_err(), which have
+about 35 callers. But many filesystems test datasync as a bool, so they
+would have to mask the flag, or an O_SYNC write would turn into O_DSYNC
+there. Or do you have something else in mind?
 
-There is therefore no need to force the parent to have MAX_NR_GENS
-generations before reparenting.
+By the way, QEMU can hit this bug. Since 10.0, with aio=io_uring and
+cache=writeback, it sends plain writes, RWF_DSYNC writes and fsync on the
+same open file. When I made a plain write fail in writeback, the next
+RWF_DSYNC write returned EIO, its retry worked, and the fsync returned 0.
 
-Although some reparented folios may initially reside outside the
-parent's [min_seq, max_seq] range, they are still accounted for as
-evictable pages and will become eligible for reclaim as subsequent
-aging advances max_seq.
-
-Remove the forced aging and the associated retry loop.
-
-With the help of ChatGPT, Barry developed a stress test [2] that
-creates a three-level memcg hierarchy (a -> b -> c). Each memcg
-is populated with both anonymous and file-backed folios and is
-subject to a memory limit.
-
-~/reparent # ./reparent 10000
-MGLRU memcg reparent stress test
-Root: /sys/fs/cgroup/mglru-reparent-76
-Loops: 10000
-Anon per worker: 8 MB
-File per worker: 8 MB
-Memory limit per memcg: 10 MB
-
-Iteration 1:
-  a: current=10004 KB, swap=23744 KB, anon=832 KB, file=8208 KB
-  b: current=9640 KB, swap=15620 KB, anon=764 KB, file=8196 KB
-  c: current=9084 KB, swap=7700 KB, anon=492 KB, file=8192 KB
-  Reparenting c -> b ...
-  Reparenting b -> a ...
-  c -> b: 13.608 ms, b -> a: 4.758 ms, a -> root: 4.564 ms
-  pgscan_anon:  7059
-  pgscan_file:  8431
-  pgsteal_anon: 6052
-  pgsteal_file: 4475
-  Max latency: 13.608 / 4.758 / 4.564 ms
-...
-
-The test repeatedly exercises multi-level memcg reparenting under
-concurrent reclaim. No issues have been observed after running
-many iterations.
-
-[1] https://lore.kernel.org/linux-mm/20261129143759.96221-2-baohua@kernel.org/
-[2] https://github.com/21cnbao/mglru_testcases/blob/main/reparent.c
-
-Fixes: f1cf8d2f36dc ("mm: memcontrol: eliminate the problem of dying memory cgroup for LRU folios")
-Signed-off-by: Chris Mason <mason@kernel.org>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-Co-developed-by: Barry Song (Xiaomi) <baohua@kernel.org>
-Signed-off-by: Barry Song (Xiaomi) <baohua@kernel.org>
----
-The patch was originally proposed by Chris and passed on to Kairui
-and Barry by David. Barry then reworked the patch based on recent
-MGLRU changes in mm-new:
-- Drop the requirement for the parent to have MAX_NR_GENS generations
-  instead of moving min_seq backwards as in Chris's original patch.
-- Update the commit message accordingly.
-- Develop a stress test with the help of ChatGPT to exercise
-  repeated multi-level memcg reparenting under concurrent reclaim.
-  The test creates a three-level memcg hierarchy (a -> b -> c),
-  with both anonymous and file-backed folios in each memcg and
-  memory limits imposed at all three levels.
-
- include/linux/mmzone.h | 11 --------
- mm/memcontrol.c        |  9 ------
- mm/vmscan.c            | 62 ------------------------------------------
- 3 files changed, 82 deletions(-)
-
-diff --git a/include/linux/mmzone.h b/include/linux/mmzone.h
-index 3ce98bb398da..e78a95096e1d 100644
---- a/include/linux/mmzone.h
-+++ b/include/linux/mmzone.h
-@@ -733,8 +733,6 @@ void lru_gen_init_memcg(struct mem_cgroup *memcg);
- void lru_gen_exit_memcg(struct mem_cgroup *memcg);
- void lru_gen_online_memcg(struct mem_cgroup *memcg);
- void lru_gen_release_memcg(struct mem_cgroup *memcg);
--void max_lru_gen_memcg(struct mem_cgroup *memcg, int nid);
--bool recheck_lru_gen_max_memcg(struct mem_cgroup *memcg, int nid);
- void lru_gen_reparent_memcg(struct mem_cgroup *memcg, struct mem_cgroup *parent, int nid);
- 
- #else /* !CONFIG_LRU_GEN */
-@@ -769,15 +767,6 @@ static inline void lru_gen_release_memcg(struct mem_cgroup *memcg)
- {
- }
- 
--static inline void max_lru_gen_memcg(struct mem_cgroup *memcg, int nid)
--{
--}
--
--static inline bool recheck_lru_gen_max_memcg(struct mem_cgroup *memcg, int nid)
--{
--	return true;
--}
--
- static inline
- void lru_gen_reparent_memcg(struct mem_cgroup *memcg, struct mem_cgroup *parent, int nid)
- {
-diff --git a/mm/memcontrol.c b/mm/memcontrol.c
-index 3db9a0084198..1b740f7c7b89 100644
---- a/mm/memcontrol.c
-+++ b/mm/memcontrol.c
-@@ -297,18 +297,9 @@ static void memcg_reparent_objcgs(struct mem_cgroup *memcg)
- 	int nid;
- 
- 	for_each_node(nid) {
--retry:
--		if (lru_gen_enabled())
--			max_lru_gen_memcg(parent, nid);
--
- 		reparent_locks(memcg, parent, nid);
- 
- 		if (lru_gen_enabled()) {
--			if (!recheck_lru_gen_max_memcg(parent, nid)) {
--				reparent_unlocks(memcg, parent, nid);
--				cond_resched();
--				goto retry;
--			}
- 			lru_gen_reparent_memcg(memcg, parent, nid);
- 		} else {
- 			lru_reparent_memcg(memcg, parent, nid);
-diff --git a/mm/vmscan.c b/mm/vmscan.c
-index 73ec56bdc4eb..41777583a353 100644
---- a/mm/vmscan.c
-+++ b/mm/vmscan.c
-@@ -4862,68 +4862,6 @@ void lru_gen_release_memcg(struct mem_cgroup *memcg)
- 	}
- }
- 
--bool recheck_lru_gen_max_memcg(struct mem_cgroup *memcg, int nid)
--{
--	struct lruvec *lruvec = mem_cgroup_lruvec(memcg, NODE_DATA(nid));
--	int type;
--
--	for (type = 0; type < ANON_AND_FILE; type++) {
--		if (get_nr_gens(lruvec, type) != MAX_NR_GENS)
--			return false;
--	}
--
--	return true;
--}
--
--static void try_to_inc_max_seq_nowalk(struct mem_cgroup *memcg,
--				      struct lruvec *lruvec)
--{
--	struct lru_gen_mm_list *mm_list = get_mm_list(memcg);
--	struct lru_gen_mm_state *mm_state = get_mm_state(lruvec);
--	int swappiness = mem_cgroup_swappiness(memcg);
--	DEFINE_MAX_SEQ(lruvec);
--	bool success = false;
--
--	/*
--	 * We are not iterating the mm_list here, updating mm_state->seq is just
--	 * to make mm walkers work properly.
--	 */
--	if (mm_state) {
--		spin_lock(&mm_list->lock);
--		VM_WARN_ON_ONCE(mm_state->seq + 1 < max_seq);
--		if (max_seq > mm_state->seq) {
--			mm_state->head = NULL;
--			mm_state->tail = NULL;
--			WRITE_ONCE(mm_state->seq, mm_state->seq + 1);
--			success = true;
--		}
--		spin_unlock(&mm_list->lock);
--	} else {
--		success = true;
--	}
--
--	if (success)
--		inc_max_seq(lruvec, max_seq, swappiness);
--}
--
--/*
-- * We need to ensure that the folios of child memcg can be reparented to the
-- * same gen of the parent memcg, so the gens of the parent memcg needed be
-- * incremented to the MAX_NR_GENS before reparenting.
-- */
--void max_lru_gen_memcg(struct mem_cgroup *memcg, int nid)
--{
--	struct lruvec *lruvec = mem_cgroup_lruvec(memcg, NODE_DATA(nid));
--	int type;
--
--	for (type = 0; type < ANON_AND_FILE; type++) {
--		while (get_nr_gens(lruvec, type) < MAX_NR_GENS) {
--			try_to_inc_max_seq_nowalk(memcg, lruvec);
--			cond_resched();
--		}
--	}
--}
--
- /*
-  * Compared to traditional LRU, MGLRU faces the following challenges:
-  *
--- 
-2.39.3 (Apple Git-146)
-
+Ding Feng
 
