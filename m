@@ -1,102 +1,102 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9A1B2606A325
-	for <linux-mm@archiver.kernel.org>; Sun, 13 Dec 2026 01:12:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 42237606A31A
+	for <linux-mm@archiver.kernel.org>; Sun, 13 Dec 2026 01:29:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rw+9isCL
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hcS17tAS
 Received: by kanga.kvack.org (Postfix)
-	id 931216B05B4; Sat, 12 Dec 2026 20:12:48 -0500 (EST)
+	id 699656B00EF; Sat, 12 Dec 2026 20:29:53 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 8E2696B05B5; Sat, 12 Dec 2026 20:12:48 -0500 (EST)
+	id 64A426B05B1; Sat, 12 Dec 2026 20:29:53 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 75DFF6B05B7; Sat, 12 Dec 2026 20:12:48 -0500 (EST)
+	id 538F06B05B2; Sat, 12 Dec 2026 20:29:53 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 474456B05B4
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 20:12:48 -0500 (EST)
-Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 2DD614084B
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 01:12:46 +0000 (UTC)
-X-FDA: 85537185132.22.30160F5
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf20.hostedemail.com (Postfix) with ESMTP id 7598C1C000D
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 01:12:44 +0000 (UTC)
-Authentication-Results: imf20.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Rw+9isCL;
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 294516B00EF
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 20:29:53 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 06F70140D59
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 01:29:46 +0000 (UTC)
+X-FDA: 85537227972.12.35A8C2A
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf13.hostedemail.com (Postfix) with ESMTP id 600D920004
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 01:29:44 +0000 (UTC)
+Authentication-Results: imf13.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=hcS17tAS;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf20.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf13.hostedemail.com: domain of harry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=harry@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797124364;
-	b=Bt5WlThQie4/q+2IDI70pPgYx6pDPjJDxqW+c59183IMaZkUZwAvtuP8l7WMpVhRBJOusY
-	d8UAb5BhEeEB881XIvq+90a8QvKygbZMT1s6ZdJ24uMi1u2lN/w/J+seNF50Y+533YSlTe
-	TiV7hEJ1LD7HBQVhMjf9gyKH98aJKq0=
+	t=1797125384;
+	b=ToF8YLlELjdf6uH7HCyvySpbDWClqJ/TncMdG30GeEOhTIHBy+X6ZxXkrS071Tdr0OtSFN
+	miKhU1i6qO08LHA0U94B1h1RyMaAR56Re+xcC8m3wlAm4/Md9iaF4kESvWpruYFIyQlvXk
+	BElsbZNMGtpYfbLrwhOzCJiAXXF60EU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797124364;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797125384;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=VwowCNyrGJNo4t4wJei3VJ9+1jluN11Vtv95DRtx/yU=;
-	b=qViGi3QUjvoW1N+Mr/MgfjZ6sC3q69bp35G+kaCunYZvpKkbg2lzfugnraLJq3n+cLHRJW
-	WS/lLZ9Zd1qbDzF65A1ASAX5igjVEEGNnT46jSW2rG9/e9Cyc/+f+n0iCohH3p5CaVPWXV
-	mdWfgK8UNlq7/ACrtFuEDcILvpAPzt8=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=aaNV41XyELhyoQyAya2yik+Y7hsEuc0HTKoIwIM570o=;
+	b=OG/AVpbGAcSSTY1goAn3WzWjnWpkL30GRWomWHmoA2+EQKykZ9RF/hfCQEsCNrxRkwF4lq
+	ioZQncXXrEsWa9TJA3sHxGc8/komuGjWlABkKcbml+MqW+IVbiq5QFpVfC2QcDQF4Xjz5O
+	HcbHW5haGoeU+ALKxZ4wCu8m4yIKF3E=
 ARC-Authentication-Results: i=1;
-	imf20.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Rw+9isCL;
+	imf13.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=hcS17tAS;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf20.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf13.hostedemail.com: domain of harry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=harry@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 0115760D43;
-	Sun, 13 Dec 2026 01:12:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B163E1F00936;
-	Sun, 13 Dec 2026 01:12:41 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 84D3242D99;
+	Sun, 13 Dec 2026 01:29:43 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1C0E1F00936;
+	Sun, 13 Dec 2026 01:29:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797124362;
-	bh=VwowCNyrGJNo4t4wJei3VJ9+1jluN11Vtv95DRtx/yU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Rw+9isCLjnV/iy/rcdahJAYT4rtC0ycG3zfhb8uXTQdHEk6r9zIvhItrgP2kwauyp
-	 UzxHVgDPjpvC4QAf51mU7Y3lDw1tZVFr4BYwLoeS9nuT8mKWHjJZGHpkSGg5xfGyub
-	 bkqFmlU/ODu9Zxzspb/ZD1JBkg/OHyFIk8GiVk+Bf+vL1mb1UZTx5+2CMX+17TwpRE
-	 eOajXUib++dju8c68N2o1ICR9gz8uFUH86niUkDXb0RQMazZ3QLY9jhBOxqJsabioK
-	 9wDvvrUMi6QZ279uFBZkwZ2eeg1mqxHCsmr7IN7hMTXFUHroUv850SwDOfe0mDBykx
-	 mwLQ/EtWEldfw==
-Message-ID: <sashiko-outbox-266167@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC net-next 6/8] net: netdev_dma: reclaim orphaned pages
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Naman Gulati" <namangulati@google.com>
-Cc: linux-mm@kvack.org, "Jesper Dangaard Brouer" <hawk@kernel.org>, "Ilias
- Apalodimas" <ilias.apalodimas@linaro.org>, "David S . Miller" <davem@davemloft.net>, "Eric
- Dumazet" <edumazet@kernel.org>, "Jakub Kicinski" <kuba@kernel.org>, "Paolo
- Abeni" <pabeni@redhat.com>, "Simon Horman" <horms@kernel.org>, "Andrew
- Morton" <akpm@linux-foundation.org>, "David Hildenbrand" <david@kernel.org>, "Johannes
- Weiner" <hannes@cmpxchg.org>, "Lorenzo Stoakes" <ljs@kernel.org>, "Liam R .
- Howlett" <liam@infradead.org>, "Vlastimil Babka" <vbabka@kernel.org>, "Mike
- Rapoport" <rppt@kernel.org>, "Suren Baghdasaryan" <surenb@google.com>, "Michal
- Hocko" <mhocko@suse.com>, "Brendan Jackman" <brendan.jackman@linux.dev>, "Zi
- Yan" <ziy@nvidia.com>, "Mina Almasry" <almasrymina@google.com>, "Willem de
- Bruijn" <willemb@google.com>, "Luigi Rizzo" <lrizzo@google.com>
-In-Reply-To: <20261212010810.3436586-7-namangulati@google.com>
-References: <20261212010810.3436586-1-namangulati@google.com>
- <20261212010810.3436586-7-namangulati@google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797125383;
+	bh=aaNV41XyELhyoQyAya2yik+Y7hsEuc0HTKoIwIM570o=;
+	h=From:To:Cc:Subject:Date;
+	b=hcS17tASyCAOtKDICfLduEbUlTxN/TILV4O9hK0PrO1oMS4oGSpYC58rLU1K2V0OE
+	 EE9beM7P/M9yWrEZuEWFsoclJxKv7CZDXuyfLzMIQFPKyKVKoeDig6KnM9VlYlpduT
+	 Vi1CFBKG0fpCJwq/AoS+LGO49CasWXVkDsrLS5wHQWEAyaN3IYQ1siwY8XH6zD8WV6
+	 k2RYeCTEYHhYzOGvq0kSIoA83wEwm6GOMQXdOWmGuhCGC+GM/mnpw+6f4EiUp2dmqh
+	 PxHuvQBf+AKx2nfd98lv3kdTDO1IPZUMvjIjYdAmdfe1uHRJCbA7sKkP7YJ8YyUOuT
+	 HzJH4OzoCE7kA==
+From: "Harry Yoo (Meta)" <harry@kernel.org>
+To: David Hildenbrand <david@kernel.org>
+Cc: kernel-team@meta.com,
+	Harry Yoo <harry@kernel.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Hao Li <hao.li@linux.dev>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Breno Leitao <leitao@debian.org>,
+	Chris Mason <mason@kernel.org>,
+	Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>,
+	Nickolai Zeldovich <nickolai@csail.mit.edu>,
+	Puranjay Mohan <puranjay@kernel.org>,
+	Sang-Heon Jeon <ekffu200098@gmail.com>,
+	Tiezhu Yang <yangtiezhu@loongson.cn>,
+	Xuewen Wang <wangxuewen@kylinos.cn>,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org
+Subject: [GIT PULL] slab updates for 7.5
+Date: Sun, 13 Dec 2026 01:29:36 +0000
+Message-ID: <20261213012939.124500-1-harry@kernel.org>
+X-Mailer: git-send-email 2.54.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 01:12:41 +0000
-X-Rspamd-Server: rspam04
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 600D920004
+X-Stat-Signature: 7pfq4smhxzpdmnuq5p74thzimfdq1iqy
 X-Rspam-User:
-X-Rspamd-Queue-Id: 7598C1C000D
-X-Stat-Signature: q5axka541npsqihzwraxci85subk133n
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-24.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797124364-281128
-X-HE-Meta: U2FsdGVkX1+FFa70JJ93YLKTF8idXt+P0Kz7JyZ1jZHhC9KzSNyKqmBoQN/sVf3sOhZpHkvlJK1ydhe8lB/xBiAUQsaI4eS0mxq9ddC5+rLDZQdw8cP4U9Gvt55MfGMSti/qE+jMFno7xjU2VPB3XnBqAvFdq1m4yZ3jV0xKmfKhzBCYIdJkBi4ccTtp/0Fwsk1jAhNXENr/Bge4Pyy+Oc/8AzlquGYSPUz737O1uaubCUNxXWgZKqJOhUPfkr1cNM46g1Tfj+aEO8qOJsLwSZqakJrngLwruSH1/i+bm5bMjuftXYB4+kFnZFGP0AnqIvhDJ0GI1+J9oPz7yNGZo/Pw921R2fdPiE5VRCpqBDtVAGNcp/BRONnKrvv39FLgFdpgZDUI/bnj7+egyogu+kYhWT4iu5qxc/b/fwZE0kUKZexOVbs66HfD+R6q1qRrcORT2SiDnGWzrEf7oE1cVy0TYTck7zooRs+vnArfXlpcwRvbW6XJo/jJP2GBxN6VshjEsBQmroFILrLdoMFp6syBFSJ+uqNKwmJ37HMLc/JhG2zTQ0REqyTC5hlrgbYTr4pwxF7qQARzYQpVQXAr/laVkJTxRLqZDaSt5GaAF2x2dDNERcTGfYEaV5WvM9WyTUahMuy5uVy5zsKIPO8ysXSDuoNcmx+xObgQ10p9Z2HULjVqyb9zraUNY6k9/g/dMMbUfvacb8PFT/30v3SDS0LlnENRCwpl2JHhqOZpPaDK64/QIkz7MAe7wL5yGky3tKMFI2uvVdYDV8JyuET93rMYA4LQmZMjubuThFTvPfl4Brd5L90AFA1D++UxSr7rMMIGlejNvd23Y4aAQiwxAMOlj/TtE+9E3333YDd48E/m3gTmhVE6Ghgwc7xy75gCVwIIGv9vtiQGUqUE3cQYPiiWoonSGD1w8eYYuajAY7POiIkPXa0PKCJbDVui+0fUHYVlDexQn9+4uM163Zi
- rWvAZHIv
- z0C5tDHs08dxx5VnjQxhVKZ2QlfLbv4DVBHyIfm6hUMmlEbPMZM7Jc3/Hgkkl31aluglk86MxTxFOsdp0lqa66uhjDG6k94vKXurVyrFV7cHgt/Tf/yE8UNlPqff0lQaUBESaRD0sGKrQM/lXDEAWQmcKmWrEaLfAtwgQ08Z/OLBrtbqt6ZHPzDUyojpALNKcyIedrKXU415XfxDQf6qW9JP9DSX2p1cKxeRozBUQl1eCQG1UBJ+X9Maer/EAC5tR6eyweAjCMoDj2GLHvxwPnSEwVAUlG2o1qrkzC1rgKU7F1nKqV6TCzgdULRIDeCdpInSKnchjrjrSq7TeBTqJ/O+3+//Z43HlIu3WHrno404UqhvMZ+FrBkljHPdUi6RZO7I60L0jFqqoaRmk5c/GOuUuuwB4DWjLiVoK20jeJU7qneg1qxlNzSPm08bjrK0ym1Mbytz+K7TMgjh2qovB2cxEokOATLb86N5ZpzIdpQ9BKVbQNARwjpNvhokJ9aPeItRNa04tD2UvQmY/PNgGdY+uGSRqX74iQPiET98iUlzwvaIZFr01emwYIeulRNJ4p4JxbvOpMSUlZldgcc5+PlETZI+bz3/PvhuEOlVM5MwbcDSv0tl+U648PQGa9aw721/egqa3IhQq9OCsPrmh9fz3a5V30MfV2aXrpmwB/0MxjWJ+KRx19DSN2ihSB8dR0eqrKOy6fWtY7TY0Rmlih1YHwanTgEmkgJFPtUBa90lkZRvcTIFNelmlUmdVxnNrMrfCqFk5RGGDkA2WoWIZ0zKiXmXMt5sfZ39Sh4Lf5qTGdUxIaDsOFlXMvLMrSXWugiab
+	INCLUDES_PATCH,INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1797125384-865349
+X-HE-Meta: U2FsdGVkX18RH4Ft24/P5kdiowFG2FFvjxFb+OyjqzpPl8D7B6Kwf010UUHXI6Cdnw+iFsoso680Yy/erxwlVdEkR7RKvsrITAdkUsbLYGNBKueoIu8uGkSQZ80BjBtQnOE5u2aAJ+DAdEPi90T8wP6yFH9EcOyH/Ar7bBFJKpuEfP8zo0O+DryhnfCP5C3Q035i2yCmcQW18Qca9ZGlYub6POARkZZ3AC85QEBAOM6dt9CtOoAzqSW3qHmH4yFD+cJ/VVGVxKc3J9NcBau8WusEYoko0indW08xOCY3ktDcCQM8p9bKaz3VKzzBj9EkwQl3GpdMAmgZhDgYyl4+5gUS9FTm/yJ9ZKhGhG/XX9/FJijP9/1uUufXQAtUXV6dnfy8pVQ8+a4QhX9gQsFOHzHW4GGn8VB1WI88RYuzPjUe98EN/Y245XeZ5qGp+v2SEWDx+HXUs0bevAboph8umCP4ONH0z4F+PaN1C9v7C0+J7yxvZu2iVC799nHqdeyzsWh6oO7M61OwWD+Q+QPAJD/dmWWShkqSg0wZAncPVltDOfo9XBgfZb1yFBO7Cqow3mrk5jy2I/9kE0oPZGaWlEkmOsfl1EkD+vTbyMFAIl+B0PomQOC4dCNwHW/TiMBw3AFeS6RX+YZUlPRXDtBfI1VI9k1A0D4CQqD+kkMseYeFAes+Ng2TTDwiROBLRzFfUG14IkxRWbymWXeHoriB0sroCOwAnCdchupyvfH/gYusR76zmhJWHKyvYRQ5z2V+gRzGpIRwzOSR20AkAeOCn7UxvmmOlRzQ4AzkQufCcDeDdH6GpgzqkrDmVNYV/EjOYOfGpkM/Iaao5fBxKsHIPkvyReIBrkxTl8TZpCR+g9Mj1owRpvZ+cwjUyAK/B3fzt3+GAfdF/Q178HIcZCxVKqIXOqF6WfWJSIYgMV9cyYBIMiv/vVcdOuu7Ublfd9WAR29+r7rBuDl/6kFUYRP
+ 7y8ZDDHS
+ sXXIg3dajzHHCYdXIWLtqOzzV8Ujhcwu8dd7IW30neuG1qFGC8j747A4yTwhJ0DruQNGl1y5AlQAdqmKhhD1hZZ5vnveoO5gOGWX8zb6BQbDXFHp9TgKlDTgS8J/NJu/944IrPZEBjiAWUUlYA5h6CC2+nPhWVSm9xu6P0o7LGrv25oVjAGOEYqcrnw4QuZjd9p11LsF5UImPxsnQtDCqzpSka+l3GkQBCh4TsGzBvV82cmcTFMcgro9QJDNVzF1Obf6c/s0fExhAJpQi0TBkOyusY3+kO1RYY39dFNyep9CsZ1pAto2XdL2/nbsIrm6bNKOYinZW8oEsbuHOH9EtfHil+AAzmjkGsPITF9szxtzgqa3uqJMyaJiWBjKCz8lBXCas96aua6Tw3RUh3yA1Zw9yDgg8v1d5jejfotibNrx8jMGHR7Yrgq/zG9sLiBYq2rjBzBKriZ58E2BguXL1D5EswZjvkIX/qT4Ba5Xj3dvvjDWZ9w4oMMHvAiqGxkaPF9V6hjRYIAr8NAGbPBT2Oa1KrnDlTdy2q6uX
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -105,138 +105,158 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] net: netdev_dma: netdev_dma_reclaim_orphans() collapses
-  refill batching
-- [Medium] net: netdev_dma_reclaim_orphans() lacks backoff during
-  fallback refills
---
+From: Harry Yoo <harry@kernel.org>
 
-commit 500952530a962efa6026e292aa6f51d58cf72594
-Author: Naman Gulati <namangulati@google.com>
+Hi David,
 
-net: netdev_dma: reclaim orphaned pages
+please pull the latest slab updates from:
 
-This patch tracks orphaned pages per chunk and links chunks with orphans on=
-to
-a list in netdev_dma_priv.  When priv->partial is empty,
-netdev_dma_pop_free_pages() scans up to eight orphaned chunks under priv->l=
-ock
-to reclaim pages whose refcount has dropped back to one.
+  git://git.kernel.org/pub/scm/linux/kernel/git/mm/slab.git tags/slab-for-7.5
 
-> diff --git a/net/core/netdev_dma.c b/net/core/netdev_dma.c
-> index 28ea6b8b3a9d8..3d3cea1e8f0dc 100644
-> --- a/net/core/netdev_dma.c
-> +++ b/net/core/netdev_dma.c
 
-[ ... ]
+Note that the kmalloc_nolock topic branch is based on d866d5bafc5e to
+avoid a conflict with e212c463eee9 ("mm/kasan: detect double-free
+involving kfree_rcu_sheaf()").
 
-> @@ -242,7 +252,53 @@ static void netdev_dma_put_free_page(struct netdev_d=
-ma_priv *priv,
->  		list_add(&chunk->list, &priv->partial);
->  }
-> =20
-> -/* Take up to @nr free pages, using up the first chunk on @partial first=
- */
-> +/*
-> + * Reclaim orphans that only the provider still references. Scan a few c=
-hunks
-> + * with orphans and stop at the first one that gives a page back.
-> + */
-> +static noinline void netdev_dma_reclaim_orphans(struct netdev_dma_priv *=
-priv)
-> +{
-> +	struct netdev_dma_chunk *chunk, *first =3D NULL;
-> +	bool reclaimed =3D false;
-> +	unsigned int i, idx;
-> +	struct page *page;
-> +
-> +	lockdep_assert_held(&priv->lock);
-> +	/*
-> +	 * Go around the list: a chunk that was looked at moves to the tail, so
-> +	 * the next pass starts after it, and this pass ends when it is back at
-> +	 * its first chunk.
-> +	 */
-> +	for (i =3D 0; i < NETDEV_DMA_RECLAIM_MAX && !reclaimed; i++) {
-> +		chunk =3D list_first_entry_or_null(&priv->orphaned,
-> +						 struct netdev_dma_chunk,
-> +						 orphan_list);
-> +		if (!chunk || chunk =3D=3D first)
-> +			break;
-> +		if (!first)
-> +			first =3D chunk;
-> +		list_move_tail(&chunk->orphan_list, &priv->orphaned);
-> +		if (!chunk->mapped)
-> +			continue;
-> +		for_each_set_bit(idx, chunk->orphan,
-> +				 netdev_dma_chunk_pages(chunk)) {
-> +			page =3D netdev_dma_chunk_page(chunk, idx);
-> +			if (page_ref_count(page) !=3D 1)
-> +				continue;
-> +			__clear_bit(idx, chunk->orphan);
-> +			chunk->nr_orphans--;
-> +			netdev_dma_put_free_page(priv, chunk, idx);
-> +			reclaimed =3D true;
-> +		}
-> +		if (!chunk->nr_orphans)
-> +			list_del_init(&chunk->orphan_list);
-> +	}
-> +}
+Thanks,
+Harry
 
-[Severity: Medium]
-Can stopping netdev_dma_reclaim_orphans() at the first chunk that yields a
-page collapse the PP_ALLOC_CACHE_REFILL batching down to a single page?
+======================================
 
-When priv->partial is empty and the first scanned chunk on priv->orphaned h=
-as
-only one reclaimable orphan, netdev_dma_pop_free_pages() pops that page and
-returns n =3D 1, leaving priv->partial empty again.
+- Rework CONFIG_SLUB_TINY into a boot parameter (slab_tiny=) and
+  deprecate the Kconfig option. This allows trading SMP scalability for
+  a smaller memory footprint without building a separate kernel, e.g.
+  when kdump uses the same kernel as production. The new slab_debug=N
+  (No-Op) only disables percpu object caching, without any actual
+  debugging. (Vlastimil Babka)
 
-netdev_dma_get_pages() returns on any non-zero n without calling
-netdev_dma_add_chunk(), and netdev_dma_alloc_netmems() consumes that page
-right away, leaving pool->alloc.count at 0.
+- Make kmemleak cheaper by allowing sheaves for its SLAB_NOLEAKTRACE
+  metadata cache, and stop kmemleak from reporting rcu sheaves as leaks.
+  (Breno Leitao, Nguyen Ngoc Thang)
 
-The next RX allocation then re-acquires priv->lock and rescans priv->orphan=
-ed,
-multiplying contention with remote CPUs in netdev_dma_release_netmem().
-Passing nr into netdev_dma_reclaim_orphans() and reclaiming across chunks up
-to NETDEV_DMA_RECLAIM_MAX until nr pages are free would preserve batching.
+- Fixes for kmalloc_nolock() and kfree_nolock(): (Harry Yoo)
+  - Fix a deadlock on memcg charge failure.
+  - Fix a deadlock in obj_cgroup release.
+  - Fix a deadlock in the cpuset check.
+  - Fix a possible hang in deferred_work_barrier().
 
-[ ... ]
+- Stable fixes:
+  - Fix __GFP_NOFAIL handling when refilling sheaves. (Vlastimil Babka)
+  - Fix kmem_cache_prefill_sheaf() returning NULL for an OOM victim
+    despite __GFP_NOFAIL. (Chris Mason)
+  - Fix slab_debug=O creating duplicate ids in /sys/kernel/slab and
+    placing slabobj_ext out of bounds. (Chris Mason)
+  - Fix kvrealloc() with __GFP_ZERO leaving non-zero bytes beyond the
+    previously requested size with slab_debug=U. (Sang-Heon Jeon)
+  - Make kmem_buckets provide the kmalloc alignment. (Vlastimil Babka)
+  - Fix a duplicate trace_kmalloc() for large kmalloc. (Hao Li)
 
-> @@ -253,6 +309,8 @@ static unsigned int netdev_dma_pop_free_pages(struct =
-netdev_dma_priv *priv,
->  	dma_addr_t dma;
-> =20
->  	lockdep_assert_held(&priv->lock);
-> +	if (unlikely(list_empty(&priv->partial)))
-> +		netdev_dma_reclaim_orphans(priv);
->  	while (n < nr && !list_empty(&priv->partial)) {
+- mempool fixes:
+  - Fix min_nr exceeding the elements array after concurrent resizes.
+    (Nickolai Zeldovich)
+  - Fix missing allocation tags in mempool_resize(). (Chris Mason)
+  - Account the element array to the caller instead of mm/mempool.c.
+    (David Hildenbrand)
 
-[Severity: Medium]
-Should netdev_dma_reclaim_orphans() back off after an unsuccessful scan when
-chunk allocation is falling back to the slow path?
+- Various misc fixes and cleanups. (Hao Li, Puranjay Mohan,
+  Sang-Heon Jeon, Tiezhu Yang, Xuewen Wang)
 
-Under memory fragmentation, netdev_dma_create_chunk() fails immediately
-because its order-9 allocation omits reclaim and compaction, so
-netdev_dma_alloc_netmems() falls back to __page_pool_alloc_netmems_slow()
-while priv->partial remains empty.
+----------------------------------------------------------------
+The following changes since commit d866d5bafc5e1417032255002e95f8ec3121754b:
 
-With no cooldown or backoff, every subsequent slow-path refill re-enters
-netdev_dma_reclaim_orphans() and scans up to NETDEV_DMA_RECLAIM_MAX chunks
-under spin_lock_bh(&priv->lock).
+  Merge tag 'mm-hotfixes-stable-2026-11-17-19-55' of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm (2026-11-18 09:01:16 -0800)
 
-For high-order pools (pool->p.order > 0), __page_pool_alloc_netmems_slow()
-returns one page via __page_pool_alloc_page_order() without refilling
-pool->alloc.cache, repeating the 8-chunk scan on every slow-path allocation.
+are available in the Git repository at:
 
-That causes NAPI latency spikes and priv->lock contention with remote CPUs =
-in
-netdev_dma_release_netmem().  Adding a backoff or cooldown after an empty
-reclaim pass would avoid rescanning on every fallback allocation.
+  git://git.kernel.org/pub/scm/linux/kernel/git/mm/slab.git tags/slab-for-7.5
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212010810.3436=
-586-1-namangulati@google.com?part=3D6
+for you to fetch changes up to 203c05046b917ccff1f9a702ec9ec7260be91c3f:
+
+  Merge branch 'slab/for-7.5/slab_tiny' into slab/for-next (2026-12-12 15:01:36 +0000)
+
+----------------------------------------------------------------
+slab changes for 7.5
+
+----------------------------------------------------------------
+Breno Leitao (1):
+      slab: allow sheaves for SLAB_NOLEAKTRACE caches
+
+Chris Mason (4):
+      mempool: fix missing alloc tagging in mempool_resize()
+      mm/slab: keep caches that drop debug flags unmergeable
+      mm/slab: clear stale layout values in calculate_sizes()
+      mm/slab: keep __GFP_NOFAIL in alloc_empty_sheaf()
+
+David Hildenbrand (Arm) (1):
+      mempool: account the element array to the caller
+
+Hao Li (2):
+      mm/slab: don't set SLAB_MAY_ACCOUNT for KMALLOC_PARTITION_CACHES
+      slub: avoid duplicate trace_kmalloc() in __do_kmalloc_node()
+
+Harry Yoo (Meta) (11):
+      mm/memcontrol: defer obj_cgroup_release() to irq_work
+      mm/slab: pass free_flags to slab_free_hook()
+      mm/slab: handle SLAB_FREE_NOLOCK in slab_free_hook() instead of open coding
+      mm/slab: fix a deadlock in memcg_alloc_abort_single()
+      mm/slab: serialize deferred_work_barrier()
+      mm/slab: refactor free_to_pcs()
+      mm/slab: call debug_locks and KCSAN checks in kfree_nolock()
+      mm/slab: do not check the cpuset if !allow_spin in get_from_any_partial()
+      Merge branch 'slab/for-7.5/slabinfo' into slab/for-next
+      Merge branch 'slab/for-7.5/kmalloc_nolock' into slab/for-next
+      Merge branch 'slab/for-7.5/slab_tiny' into slab/for-next
+
+Nguyen Ngoc Thang (1):
+      mm/slub: don't let kmemleak report rcu sheaves
+
+Nickolai Zeldovich (1):
+      mempool: fix min_nr exceeding the elements array after concurrent resizes
+
+Puranjay Mohan (1):
+      mm/slab: Call call_rcu() directly from __kfree_rcu_sheaf() in any context
+
+Sang-Heon Jeon (2):
+      mm/slab: remove outdated comment in create_kmalloc_caches()
+      mm/slub: copy only the requested size in kvrealloc()
+
+Tiezhu Yang (1):
+      mm/slub: Genericize x86-specific cmpxchg16b comment
+
+Vlastimil Babka (SUSE) (13):
+      slab, kunit: pin test slabs by an extra allocation
+      kasan, kunit: pin test slabs by an extra allocation
+      mm, slab: refactor slab_min/max_order handling
+      mm, slab: introduce slab_debug=N
+      mm, slab: rework KMALLOC_RECLAIM handling of SLUB_TINY
+      mm, slab: make SLUB_TINY handling dynamic for sizing decisions
+      mm, slab: convert CONFIG_SLUB_TINY checks to kmem_cache_debug()
+      mm, slab: remove remaining compile-time checks for CONFIG_SLUB_TINY
+      mm, slab: add slab_tiny boot param
+      mm, slab: deprecate CONFIG_SLUB_TINY and reduce its Kconfig effects
+      mm/slab: drop __GFP_NOFAIL when refilling sheaves
+      mm/slab: handle __GFP_NOFAIL better with prefilled sheaves
+      mm, slab: guarantee kmalloc alignment for kmem_buckets_alloc()
+
+Xuewen Wang (2):
+      tools/mm: slabinfo: fix inverted numeric sorting
+      tools/mm: slabinfo: preserve the average partial object count
+
+ Documentation/admin-guide/kernel-parameters.txt |   4 +
+ Documentation/admin-guide/mm/slab.rst           |  18 +-
+ include/linux/memcontrol.h                      |   2 +
+ include/linux/mempool.h                         |   7 +-
+ include/linux/slab.h                            |  17 +-
+ lib/Kconfig.kasan                               |   2 +-
+ lib/tests/slub_kunit.c                          |  36 +-
+ mm/Kconfig                                      |  16 +-
+ mm/Kconfig.debug                                |   2 +-
+ mm/kasan/kasan_test_c.c                         |  25 +-
+ mm/memcontrol.c                                 |  27 +-
+ mm/mempool.c                                    |  27 +-
+ mm/slab.h                                       |  47 +-
+ mm/slab_common.c                                |  80 +--
+ mm/slub.c                                       | 622 +++++++++++++-----------
+ tools/mm/slabinfo.c                             |   9 +-
+ 16 files changed, 561 insertions(+), 380 deletions(-)
 
