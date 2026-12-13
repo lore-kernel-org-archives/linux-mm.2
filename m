@@ -1,101 +1,130 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 74741606A31D
-	for <linux-mm@archiver.kernel.org>; Sun, 13 Dec 2026 05:43:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6AD34606A31D
+	for <linux-mm@archiver.kernel.org>; Sun, 13 Dec 2026 06:03:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=BM7FKiOv
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JYKxaAGB
 Received: by kanga.kvack.org (Postfix)
-	id 2B7D86B05B2; Sun, 13 Dec 2026 00:43:20 -0500 (EST)
+	id 705C66B00EF; Sun, 13 Dec 2026 01:03:48 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 268356B05B3; Sun, 13 Dec 2026 00:43:20 -0500 (EST)
+	id 6B79C6B05B1; Sun, 13 Dec 2026 01:03:48 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 10A796B05B4; Sun, 13 Dec 2026 00:43:20 -0500 (EST)
+	id 580816B05B2; Sun, 13 Dec 2026 01:03:48 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id C28656B05B2
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 00:43:19 -0500 (EST)
-Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id E1734160C45
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 05:43:18 +0000 (UTC)
-X-FDA: 85537866876.24.1F8132C
-Received: from mta1.migadu.com (out-26.mta1.migadu.com [95.215.58.26])
-	by imf30.hostedemail.com (Postfix) with ESMTP id AE01D80002
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 05:43:16 +0000 (UTC)
-Authentication-Results: imf30.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=BM7FKiOv;
-	spf=pass (imf30.hostedemail.com: domain of muchun.song@linux.dev designates 95.215.58.26 as permitted sender) smtp.mailfrom=muchun.song@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id E71816B00EF
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 01:03:47 -0500 (EST)
+Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 747CE120D3F
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 06:03:47 +0000 (UTC)
+X-FDA: 85537918494.01.811C405
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf15.hostedemail.com (Postfix) with ESMTP id D2957A000B
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 06:03:45 +0000 (UTC)
+Authentication-Results: imf15.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=JYKxaAGB;
+	spf=pass (imf15.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797140597;
-	b=7v5d4aFwGVr3sG0OGr2JwhMG3ad8+BKQosLJt5Ko17C/k6xt1gBLxmBpVAZn41Hc2OcoP4
-	o847aSvhXzOfcr/4GioW26mMII6n9ieD4WYz8YMOYdd4hcjsyTfdKSGeJFPCVGaxCU/5zJ
-	VYyyLEX+6rEGayjeQbmW2vnh2Pj1Mtw=
+	t=1797141826;
+	b=4NQ+3ra5yKET23g8QSMhLYfTOVeZPWuVWVeXLVngxEnAK3nXGfYpHVLnFw5An/ZxmaOkhW
+	vCSeOt4IF8ahtlB4bFD75raZ/SRbqvvp9myBkvWHwyj/0qgn5ZeOuJ4bk9hqixuPPdgVyl
+	d7G89RkPGSvuKIgg1rFPQ2KUhJ4oJPQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797140597;
+	s=arc-20220608; t=1797141826;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Thlqa1lUdLx5fr+70kLAGmcww4iQdWNMbpkjqTb8c0Y=;
-	b=x6Vuw8k9bv88287uaPLCdxRmZ0vN10JmYlH0bi2X/5WdNsJWi6zXaivHOqnO0t1Y9XmiHi
-	jD2/vQtBobOoOHWnQ6stMjBOKeVlUw1ljZy4iXqZvelNQbbFp/iKoAsTn/t/5W+V787c/z
-	T38lwmgnUR+BXJHDnIkOs5RFrM7sh34=
+	bh=rAvwSMfU59v0UskX4PSwUfvMdZIGlYHIYT+9Gfhogsk=;
+	b=RgHJ+0xFr4lR7jI10J9stRkYctYBoudglt8SLk5+ipGqgP8/jGYRmNlLgdybGv9+lwDp7F
+	ECEYoBYDMrWgEDR1nyCh968g6rl762cIt3tZhHZheVgLub4MUPjclVFBnV2gDTbYEFw0aF
+	vHe0J39ewUii9kaFOufHwbXRi53AdTA=
 ARC-Authentication-Results: i=1;
-	imf30.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=BM7FKiOv;
-	spf=pass (imf30.hostedemail.com: domain of muchun.song@linux.dev designates 95.215.58.26 as permitted sender) smtp.mailfrom=muchun.song@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=QJhXBcRM9qvYz7yK293ukl7FDvvAIRq3pMg8a92Ngrc=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797140595; v=1; x=1797745395;
- b=BM7FKiOvCPAqldEmdCGRGk1ld5N5jg2KD4Pv7fNv25PFKvtGg6AacRMmNx+TYKHPYndE/xWE
- imHSEU0D73fjBU02MdulCZbj2k85R/qVtTbmx8A7O+n9LNuOCOZXf6y9kkPgdGkqSao8q7Fd2x4
- ZwTXS6Xw6Bye8eW1AXz7X+0E=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id f3a48334a52af11f;
-	Sun, 13 Dec 2026 05:43:14 +0000
-X-Mizu-Trace-ID: f3a48334a52af11f
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=utf-8
+	imf15.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=JYKxaAGB;
+	spf=pass (imf15.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id D92E040E26;
+	Sun, 13 Dec 2026 06:03:44 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4EB341F00936;
+	Sun, 13 Dec 2026 06:03:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797141824;
+	bh=rAvwSMfU59v0UskX4PSwUfvMdZIGlYHIYT+9Gfhogsk=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=JYKxaAGBWn9q5hVesmAtG+P9mydKdfpkE1HU0XPmp6tWwi1m+HQHhSlB5FGShMdXj
+	 mMEimcnmsURFHnYKYkmSWPRaEnHA8e1AHxR8IOvKYxszvuVNsNPq6GaYdIkS4pT1+F
+	 ybw9NuyE1YBvSi0hWMG8nozZpb2aBrSRuOinCREFv5MiBHF09W+4QcUBpFMPkTS1nG
+	 9rV5jd9uEiCbKfEvaVFtR9mJyhCnxAtTVOA+AML5La3HiWqR1clqKmhF/AViW6+TY7
+	 wuqFYXLA9/43T7qkT+QiTdpqneuX830qym4tKzFG8D6NxvcQKFJVKWYMfGoFg7KjEn
+	 VbPhI8BkYdATQ==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Borislav Petkov <bp@alien8.de>
+Cc: linux-coco@lists.linux.dev,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Joerg Roedel <joro@8bytes.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Will Deacon <will@kernel.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-media@vger.kernel.org, linux-mm@kvack.org,
+	kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v11 07/23] x86/mm: Clear memory after successful
+ decryption transitions
+In-Reply-To: <20261209160359.GAaxl774VMtTFOAMH-@fat_crate.local>
+References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+ <20261202095446.2029567-8-aneesh.kumar@kernel.org>
+ <20261209064954.GHaxj6ErRX06c_GdtI@fat_crate.local>
+ <yq5a1p7qud3z.fsf@kernel.org>
+ <20261209160359.GAaxl774VMtTFOAMH-@fat_crate.local>
+Date: Sun, 13 Dec 2026 11:33:28 +0530
+Message-ID: <yq5acxr5ra33.fsf@kernel.org>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH 3/3] Documentation/mm: generalize vmemmap optimization
- documentation
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <sashiko-outbox-266282@kernel.org>
-Date: Sun, 13 Dec 2026 13:42:56 +0800
-Cc: Muchun Song <muchun.song@linux.dev>,
- Muchun Song <songmuchun@bytedance.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- Oscar Salvador <osalvador@suse.de>,
- linux-mm@kvack.org,
- Jonathan Corbet <corbet@lwn.net>,
- David Hildenbrand <david@kernel.org>,
- Lance Yang <lance.yang@linux.dev>,
- Qi Zheng <qi.zheng@linux.dev>
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <47C0D991-E597-487D-B307-F06C22007403@linux.dev>
-References: <20261213040601.93822-1-songmuchun@bytedance.com>
- <20261213040601.93822-4-songmuchun@bytedance.com>
- <sashiko-outbox-266282@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: AE01D80002
+MIME-Version: 1.0
+Content-Type: text/plain
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: D2957A000B
 X-Rspam-User:
-X-Stat-Signature: oumc4h1bffxpi7cwj37pzt1ddju64aos
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+X-Stat-Signature: b1yfhfzq73h5wgmo6aickbbf9eex5hgj
+X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797140596-530388
-X-HE-Meta: U2FsdGVkX182CmVZF2jTj5atcm+/AiY7EwgEJLNA5R3NHT0DLdu9FH3J/vsxR4T21ayvQrWFcChf4PYwFnXXoppRW3EvuVv2RwQBNHk6785+h/3P9BSpccRduPJsT8GyXhVhYg/PYeqYndZIOdl3jJVtS1GDshOnA08fn0a0j6HYRWx1G9zJj0/+rqhwzAdLnOOnRTVZlFylq7OPgbvN2e0Y/SuEu5H1+RBQ7syTzW7yrau7LROEV7jj3Q425/I0HEChvGtVgbSL2vy0WJoLWQ8SrsQ4Vdc9dS2sxCD9+uQVyuj7JXyBtHdAf0gCdXcJnwfSIXaGxaerHbBLYx7Z6rJfU1NWYM7cbZnIUkeHBDTnU9w9jtLztarbyYwSghTz69KbwGtEG+ZUFiEh6aNkDSv1tqj/1ubyYvW8jBA2IfOFQbUVWf7SMQd9uqE2k5Qc5ZxQcgwdnEAveqcwuiWmB/v632LC/I0o3MpT6qeHbGVYoaOnuaKbiZHUZBSDteR5IBFw6rOaoUTPLocBAiJ+0MIO+q4ajcA9AhXCr7DAc/ni3TnEexNT4cQvFIEMExHgvOpma0M4ty3y7uthDC+FACZlSvhunpegl56313BJJIcJzA8Qceft48kqF/kCz23aKL5vjMvHNYIQ8mAhiK0/Ho13np/t7k2zOWRv52IhyAFzwFp8Ru3r+iSSJDP1EceNgO7nXQplX0MiosbWgbqbfE4h5OSkbnzWEuKPmx8VDTDyZkB4RiDbvJ4s7vnWoMiOtAGJoqM+47SmeL+WRfBJ06MogBTjC2FNKTXD3RXeZPBZUyHRnLhFeVJHvkydlyei9Kusz4oYKIt+TSPoV6QcvTSI1qwIjbBON9z+0uNimQvamTdrLT+zdKl5dePvG4kuzEWllCS0E8qLFr1N7Z5LVm0iIQLrwHdc8zN6L/Q9uokx5BR38wgdoFj5DkNdC/9Ek7bi8p8002WgtOOaCID
- e55ss54S
- 1v9Waocm1mRD8Ww3ZQAL+qUp4wXY5QvAe9PYjhpzHnzsBSpylKh8HNbSUHPGLTEAq9bmFBUDVca0xZbX5hLev01JUHa8cyjHITfgsm0GbqKpl2PxWgrS0hQscWqCmhJ7GIvBK4UF0Gk6Wm/1AcJCZ4+RtzwpjMIwFFvzxiBxOlc0W9Hb4Lgu7Lwe1wZKQ4m8SaBUktrsbBnfrXdqs1HckH/HFORFId03vNuAtMWXGGjcTL/Qv0EXw09uRWyvAWGmY2ysWxAVw/0DUqSuRrzduDAHatyUPv7C+HQKnBiREyvnzmCe7YYwY4ctpGIVcOyqE3/VvAUlpv1BAWoHUQMI6jmFB1GdGJTuOAoX5ISfDj5kbKUWmoxZmSe+cG87ZUwqar282T2+UGUIandwzcVbSKiI0kV4tO9fndnmopvGSGQv9Rj+id6WD0++H+q97tfiR/AS7seqipMSkBgSpmXEXMTgdJwLTjCoPdLpEC8Y5icp96X7/h1/o9ekhvPoDKmaRipbAQ9QA19ax8IlSwr3zRvoRNrX/NE+ihtd7yER5hYPUkI+CqRi6FnM3gMvEM3RRgqsNjD4F2WWltTo=
+X-HE-Tag: 1797141825-768935
+X-HE-Meta: U2FsdGVkX1/bvUXpHljiiXEBKE9SSQeYUTAuWhb3wo2mH9v1lZrbzfp5NSmxNx5mflpx5xzAhC9vkRZsDS4Lms+HKBAW49n4hJnXuX7b7beFHnbHWQZIpNp21yqE0K2CVWdSIeRrCjK1LPKs4C7Z7r+PoDrb5uOOYwEwYQru3mGm3aZHv9Jc9+WxLBz1qQpKZSpOn+O4RMtPycbNnxrna5MeyYXPLxE08cPAj3c+f4mhWH2nHZ/b7RiF2St2Lj7+rg65yf3+oeAS9syaL5Jh59NI14DPlV2+dxIwnfjrJIBtvX4OymFtYtRepJiLqZxvhGLeuSrg0mgQs/ObNY2awvrQ+eVJqtFgUBf2cSv+E/4hR715jk8GeypKXjA89/foa7m6ec7JWn1xYiU8oGwBfGA1B2aGbATr6KXojLb48Kggka/pMsrLa3rP2752jMdEu1ipNv1j6l0OMZrcF2n2FqrFK3oNVfoh11owfh7S1ho8KBRS3+DWD06aCjyULvthwdGXjuMMCoj41dTYyU8gUEtYQWAjpqRi5fg8SSTuegMSzeHawWgPj02rFX277eCMHsy7Bv5XhKxyXYo+J3+5yxHqwEiiB2vdwq3Jbb/J+9rjB5wuO8cIdcwMdy7EheKJhB3Z9bdL+xRwGxtxE29+qgFlugZd4DH7PAQtfq5wJ9MTk99y5PvQwB1CUWYlV9iKHsLZQ929lTlxCqI1tZYNhuhYNvmDiZ3LD0v5/MhqRvWS/67KqLL4Rf2TXJk+W0+3633Sk2WabfpKkFwOx5J1/ySnMCLAz1GmYZ45igUpqVryPXoGdYXX0j/tWi1xcA/PRkz800cLEf3wlzXP13gxcbplO3m3DI/9iC95yKQIA5J+NyiVZQ9VRwhcQmEqVUiY0Cn37tIytzkRR7nexNcVYAZg2nIfNhsaovqtSl4XrvZADC7woUUXYM7qJEMHOChmmZHorVrfkesrQNcCG2M
+ SlsgCv7B
+ LdU8HVG+ElvHvacS/olAD1dcxZdIhCANJI2ft1PXb8zJ4Z/CZBKyXwBc/M5iPDhHMjfGql2jiFkjKDfcP0UUbueeTLCPEsqeFg1OBCa0y9YLOAGnNAq2mHTue2YpI8jVQ9lH22gexrf8sl0/Mcq6fBFYCrej0BjlNsqorLptsZ8Xm3s+L/WrRYLVxa90of2/G9AIT4G7DfdfvH8pudQlhRhwV7sg/hSGPYSTrhfRGgjs3bdpafdKJSCjK6NxqREPXe2bv3hjv6/1PD+7Uy4cNxF7E1Fwj0EqV7ctbQqO1x7sO6dSsHSEFLxOc39mldwwg7X0HTFRcBsXUyP/wvvQ1S9PWOGf83VE5IjYqgGhuKnSiUlnbug0WPRBsnQRDSsyZP5wkgt2AOIgtkWrVb9/WGOq1qPGptE3/4IqIdFswI0YOT4zfs/URB6mOJfSFdHtRbSspvZiuK/FNyaj8DflyTcrY89PhW+NmB5JXkz8p0IrT/EdYSubzNSFePyBAflUmNDDykKI3kwjC9Y+RH2IBGf1IaG983jk5G95y3IWzysW9GI8FaS6nzwewp4BJZejlpkHpn0l9C3nYsoNsVktpIkhbnj5xhYVRRnEm
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -104,76 +133,55 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Borislav Petkov <bp@alien8.de> writes:
+
+> On Wed, Dec 09, 2026 at 12:58:32PM +0530, Aneesh Kumar K.V wrote:
+>> For x86, clearing after __set_memory_enc_dec() succeeds ensures that the
+>> final shared mapping contains zeros.
+>
+> Sounds to me like something you decided. And you're changing the behavior of
+> an interface which might not need to zero the memory. Instead of adding the
+> *choice* for callers of that interface to make and not touch existing users.
+>
+> Or better yet do explicit clearing calls where it is absolutely needed.
+>
+> So no, not what you're doing now.
+>
+
+We discussed this previously. The zeroing is an intentional API contract
+change based on that discussion.
+
+I initially tried making zeroing caller-selectable with CC_SHARED_ZERO,
+passing the flag through cc_make_shared() to set_memory_decrypted() [1]:
+
+set_memory_decrypted((unsigned long)addr, size >> PAGE_SHIFT, flags);
+
+The followup discussion suggsted always zeroing in the backend as the
+simpler approach, with a separate API for content-preserving sharing if
+needed. No in-tree caller requiring preservation was identified in that
+discussion [2][3]. We can add a separate API to cover that requirement
+when a caller needs it [4].
+
+You would also notice that, by the end of the series, we have very few
+code paths calling set_memory_decrypted() directly, as we move
+allocation callers to the higher-level alloc_cc_shared() API, which
+zeroes memory by default.
+
+Having an agreed contract at the API level lets us remove redundant
+clears. Otherwise, callers needing zeroed shared memory can end up
+doing:
+
+alloc_pages(... | __GFP_ZERO, ...);
+set_memory_decrypted(...);
+memset(...);
+
+[1] https://lore.kernel.org/all/yq5aa4p82sqt.fsf@kernel.org/
+[2] https://lore.kernel.org/all/arOspFxWZ1DjgcAr@arm.com/
+[3] https://lore.kernel.org/all/20261116140259.GL2532299@ziepe.ca/
+[4] https://lore.kernel.org/all/CA+EHjTywWTaKLtM6OPF_0ETv29-m8JsHdvF3BeW9Xa=h713eEg@mail.gmail.com/
 
 
-> On Dec 13, 2026, at 12:36, sashiko-bot@kernel.org wrote:
->=20
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] mm: wrong vmemmap_remap_rwsem and deferred TLB flush rules in
->  docs
-> --
->=20
-> commit c3c4df5613b2a277a9aac991017c9b659a0aeeb8
-> Author: Muchun Song <muchun.song@linux.dev>
->=20
-> Documentation/mm: generalize vmemmap optimization documentation
->=20
-> This commit replaces Documentation/mm/vmemmap_dedup.rst with a common
-> vmemmap optimization document covering the HVO design, section-based =
-and
-> folio-based interfaces, and architecture requirements, and updates
-> references in MAINTAINERS and the code.
->=20
->> diff --git a/Documentation/mm/vmemmap-optimization.rst =
-b/Documentation/mm/vmemmap-optimization.rst
->> new file mode 100644
->> index 0000000000000..6b51a7b6f6b2e
->> --- /dev/null
->> +++ b/Documentation/mm/vmemmap-optimization.rst
->=20
-> [ ... ]
->=20
->> +Remap operations are serialized with ``vmemmap_remap_rwsem``.
->> +``vmemmap_pteify_folio()`` requires the write lock,
->> +``vmemmap_optimize_folio()`` requires the lock to be held, and
->> +``vmemmap_restore_folio()`` takes the lock internally. TLB flushing =
-can be
->> +deferred with ``VMEMMAP_DEFER_TLB_FLUSH``; in that case the caller =
-must flush
->> +the TLB after all remap operations are complete and before releasing =
-the lock.
->=20
-> [Severity: Low]
-> Does this deferred TLB flush rule match vmemmap_restore_folio() and
-> vmemmap_pteify_folio()?
->=20
+-aneesh
 
-OK. I will rewrite the text here to make it more detailed and accurate.
-
-> vmemmap_restore_folio() acquires and releases vmemmap_remap_rwsem
-> internally, so callers like hugetlb_vmemmap_restore_folios() flush the =
-TLB
-> without holding the lock.  Holding vmemmap_remap_rwsem across it to =
-flush
-> before unlocking would deadlock on a write lock or a recursive =
-down_read().
->=20
-> For vmemmap_pteify_folio() with VMEMMAP_DEFER_TLB_FLUSH, the caller =
-must
-> flush the TLB after pteify and before remapping starts, while still =
-holding
-> the write lock.  Flushing only after remapping allows overlapping PMD =
-and
-> PTE TLB entries to map different physical addresses.
->=20
-> Stating the locking and deferred TLB flush rules separately for =
-pteify,
-> optimize, and restore would match the code.
->=20
-> --=20
-> Sashiko AI review =C2=B7 =
-https://sashiko.dev/#/patchset/20261213040601.93822-1-songmuchun@bytedance=
-.com?part=3D3
 
 
