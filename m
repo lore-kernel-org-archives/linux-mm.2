@@ -1,93 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E23BA606A31D
-	for <linux-mm@archiver.kernel.org>; Sun, 13 Dec 2026 08:54:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3471A606A338
+	for <linux-mm@archiver.kernel.org>; Sun, 13 Dec 2026 08:54:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=d0AZVa6c
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=K3Lg0fBW
 Received: by kanga.kvack.org (Postfix)
-	id 035426B05B4; Sun, 13 Dec 2026 03:54:31 -0500 (EST)
+	id 518D56B05B5; Sun, 13 Dec 2026 03:54:41 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 00E106B05B5; Sun, 13 Dec 2026 03:54:30 -0500 (EST)
+	id 4F0A36B05B6; Sun, 13 Dec 2026 03:54:41 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E66DF6B05B6; Sun, 13 Dec 2026 03:54:30 -0500 (EST)
+	id 3E3A36B05B7; Sun, 13 Dec 2026 03:54:41 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 758B56B05B4
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 03:54:30 -0500 (EST)
-Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 16AFDA0E07
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 08:54:30 +0000 (UTC)
-X-FDA: 85538348700.22.57B266D
-Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com [209.85.215.172])
-	by imf01.hostedemail.com (Postfix) with ESMTP id 6E35340009
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 08:54:27 +0000 (UTC)
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 7972F6B05B5
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 03:54:40 -0500 (EST)
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 146491C481D
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 08:54:40 +0000 (UTC)
+X-FDA: 85538349120.07.0EA5739
+Received: from mail-pg1-f178.google.com (mail-pg1-f178.google.com [209.85.215.178])
+	by imf01.hostedemail.com (Postfix) with ESMTP id 3A1BF40003
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 08:54:36 +0000 (UTC)
 Authentication-Results: imf01.hostedemail.com;
-	dkim=pass header.d=bytedance.com header.s=google header.b=d0AZVa6c;
-	spf=pass (imf01.hostedemail.com: domain of songmuchun@bytedance.com designates 209.85.215.172 as permitted sender) smtp.mailfrom=songmuchun@bytedance.com;
+	dkim=pass header.d=bytedance.com header.s=google header.b=K3Lg0fBW;
+	spf=pass (imf01.hostedemail.com: domain of songmuchun@bytedance.com designates 209.85.215.178 as permitted sender) smtp.mailfrom=songmuchun@bytedance.com;
 	dmarc=pass (policy=quarantine) header.from=bytedance.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797152068;
-	b=FJ6R1/rhcT8aeMCNfubjK37gmvR94kifSMNdHbx9P18RO8oK0kBAPgLwc3RJpNYas6IHJA
-	rAj2mFbXZA9nvNjmAXsJ4Som9qQdLAMqOgJ7bFFUJEiwGY9tSkLVqIU806D5a19AKFKhR6
-	pWhVl/cbq//U9XtkD2bhzeT4i9lF4iI=
+	t=1797152078;
+	b=JmYpcK8/eydn1mtr+LldjVqyCzqZzQWOLoeZwt9XhADeB569VEfEWah7d1DPyrpNTG4O7P
+	lP6N6p7mtSdlysV6CAoMhLf62t8CXkuntF484bvyYoCvnqTNR5lGkq1raTwqviwhdfhcsN
+	eKtdbPiVWeR/QLT+lZEgoQDNrnHFNLs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797152068;
+	s=arc-20220608; t=1797152078;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=9Y0+CqGNccdYvZ5saJWBe6Keza853oLO1uwxJjP9EDM=;
-	b=bLXni/7RBsNxbcLXwLwxFPzb2HLTnTj7PcKTsO/OOQDFx8zX7Tzr4o+/+hUSbvNShOsr//
-	0SsX5A8hrGLDKk/dpdGJZPhyAn9EjRaZCMnYX1KWuJ7Vypg3PX+Gn6W1l/532wndr0e9SI
-	CNZFQpnxpZyM9GOERIW+3WG10ybInaQ=
+	bh=O+gpeMHvWS+3H9WNQ/9atb6f8F0HFVk20SQnbUMxjFg=;
+	b=5CKoTVJp2xIUkmBmWsl4HK10MZhrnOGHPVpuKoU/kx2quqE06QtXEfilQAYEqXIlAJepos
+	84Bm+Ln8oQXJc4+Yd0GPwuGDK0n/T7x939DjS3rtjI5vuCLZ1MaW3nplBfyh/xYW3hEjIf
+	Yy1TlujzuBfSCsOSnEpeRC6sHiH9msE=
 ARC-Authentication-Results: i=1;
 	imf01.hostedemail.com;
-	dkim=pass header.d=bytedance.com header.s=google header.b=d0AZVa6c;
-	spf=pass (imf01.hostedemail.com: domain of songmuchun@bytedance.com designates 209.85.215.172 as permitted sender) smtp.mailfrom=songmuchun@bytedance.com;
+	dkim=pass header.d=bytedance.com header.s=google header.b=K3Lg0fBW;
+	spf=pass (imf01.hostedemail.com: domain of songmuchun@bytedance.com designates 209.85.215.178 as permitted sender) smtp.mailfrom=songmuchun@bytedance.com;
 	dmarc=pass (policy=quarantine) header.from=bytedance.com
-Received: by mail-pg1-f172.google.com with SMTP id 41be03b00d2f7-ce1a8387e58so535253a12.0
-        for <linux-mm@kvack.org>; Sun, 13 Dec 2026 00:54:27 -0800 (PST)
+Received: by mail-pg1-f178.google.com with SMTP id 41be03b00d2f7-cc758830601so1756953a12.2
+        for <linux-mm@kvack.org>; Sun, 13 Dec 2026 00:54:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1797152066; x=1797756866; darn=kvack.org;
+        d=bytedance.com; s=google; t=1797152073; x=1797756873; darn=kvack.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=9Y0+CqGNccdYvZ5saJWBe6Keza853oLO1uwxJjP9EDM=;
-        b=d0AZVa6ckov/YvVjaEABrRUr9531gpGzyyBbY0GaOtQQcoezOJfPxCb82hruEtAyBL
-         FOsdvkLNBRlQ22eR+ThdA44hcF9VPYoJpX0kNt6Wh0ryUq3Yn2yWFvpf6jV9cgq51pvi
-         wvfl+MHJxIVYypxgc/kCHBgEFYWyqOttMSPM/hWQrG9jN2yBi7JmK60Lq1T7KlocOdiC
-         PVhNdWshO+cxCeA6ptfxITYDQyvCvoG/zJ93Mvxq14hDWKmC0+nm0ZT+gGBx0q2cD5xi
-         0A5Z49yPwzbTgIE69BBdWpz8/sVwp7veZGx1r6XZlZbTt5w/+4leMMdiE5+bgcejWTO1
-         aSrQ==
+        bh=O+gpeMHvWS+3H9WNQ/9atb6f8F0HFVk20SQnbUMxjFg=;
+        b=K3Lg0fBWJhCYAlU68ojDn1UNBGo5UX7KuuN14mUUuGo3j2mrGTdxkCRQdz0a8d5db4
+         m/Vw/D06R5Pwf0/Q7yUYHGjD5DYtlelRnErvRMMX+5cwfFbj9SmI2KU6eHhIOcGPrO7h
+         Wo1hAj/yiREBJS9560sBA8vpGW9H73ly/wRunS45sjtVlb6PWgi7tKLXzOd0zEr0SwSf
+         1OvwU57VFASVyTjK4qwvmpO5PCgSkH2WknlsKuITSgNU6FCFZ4afsjVe2BLV03jtzZQi
+         CAqM155h244lvE2rRHwt7kths204Omt6qEYrM8YO2AIWVxX+Em+ZBQF76WZyeBYaUBnh
+         PEsg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797152066; x=1797756866;
+        d=1e100.net; s=20260707; t=1797152073; x=1797756873;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9Y0+CqGNccdYvZ5saJWBe6Keza853oLO1uwxJjP9EDM=;
-        b=ORZEu+QF38eDN3lKtj2vMHTbYj7mnZ+XqNvK5O5Abde09Afh2W2lOY96Vv9ZvRF/3x
-         J5Lgu6Qu71D4gn4dx3a/Kpy34hqqI5dQQXU/+rIMAUhR/W35XhMmn5QZjgmUpd3MTyts
-         XLnmBxcQQI0UKa+wWVbZPpHijEryTWSqYjQWFSh64LWpwzmGZ86Knoa59HAOknw0vxEH
-         ITSHIgHEZ0amP3bMUlFUwhJSYM83Ni6IKEAEHv4LV5jK5pUut9IFyOLyx0CBxUit7Rxr
-         HPX98QwXSZ4+bi1vl+PK4mRgSj6NI3vpADNCW7gYH3YHEZ+0og+3ZFKgKXxI3oidX9SD
-         fj2A==
-X-Gm-Message-State: APuU4Z+QY56M1cCTRALKPwZWyA+KOF7weyaik2wa6eWhhO5PP0u23f8+
-	xv5oCN2epY5eaNu9i1mKh3BN86PWXJxX/1BfxEE4cfmL6HQ19KljNLPKDHK/mxFds7Q=
-X-Gm-Gg: AZFdTZfKH1SZ3/OIdZKRO3MkLQGCKu+tc8PbH1HMz2hujB6nkv8Y64fGDA7GvCLSbtJ
-	SmblA5G/EjrTzKayVZLDHu2Q+d5V94PjqKq/p/g+EztHlt1m0ayCC4wf5qITJiSGbw60A+4Lqlo
-	bEmZ2fKV2V9kmhM3Mp1NAwiLAmaLH2H4smqKMtGpQupM+ubmHDv6t4w6rsPP4u8O2N9Zi4X0Nnh
-	tSCz8mCNme1PtxfXRc3ARbJKuvGIdRyWcJb0rnjC/n3PAY7FlSxmBIPL5ALQmFH+1Y5huQb43gW
-	TYvHNlCZY9YQ53jseOFSa/eDSxP00WfzB5bI7hQWhv05nxEqVQ7psC2ibhPF2euuO4f5IrSzuVa
-	pSVK+GcMIgE38+jeKaiLr+xya26X+fglg4fvF9PLZeqQCPniufxNT5rq5IpecTSlnapUCvjHyd2
-	eU7RI7DFWowgs6ar5tsJ5IOn2DsH5TL6ZrunUowQO0srbCERk8jDMHunF29WwoY5zVxyUl3Q9bF
-	zO5O1HLAziZZLS1Q09/a0npnLlszGpmRjHXrfxqdVGcV7owDsJPmHx/2A6+PlgeKG4HoMt47Lby
-	LzlZXgAedNVneiWFVMonM8lHH5rKfzlqQrmtHSyP6XDaduSggFtqL8DMIzwt
-X-Received: by 2002:a05:6a20:3d19:b0:423:8c6f:1ddf with SMTP id adf61e73a8af0-4238c6f212amr2022529637.21.1797152066160;
-        Sun, 13 Dec 2026 00:54:26 -0800 (PST)
+        bh=O+gpeMHvWS+3H9WNQ/9atb6f8F0HFVk20SQnbUMxjFg=;
+        b=iRlVNhETuExrt60YAAIOUV59o/WQoqUrHZmk5yahQ1EiW/KL2ahjhrNchhJhn3REwa
+         QIqOvadqiN8E2tRBojWoGzjnlRPDeU22VcbyPc2Nwz9VPijYEHmnY+9643R2n3pti0jK
+         dM8GwxHY3cY2OPZHHdc6MrE+yP7bnVuhXQRXbDRXAa7LJNgxhgSgJ5CmtAXOhvK+UgYL
+         MoxRaaSeXag0DepUe+0h80TQuQ3xw7RsxNjxv9AGDpYZvZQw4Dh3VxT7FrVxFNKVBj0T
+         veehEU+LK451YDAOkt6oNkyZ7gf/y2GkMUIQ+c+Kh6Vgs18RrhpOeboVr7oBtzAQyS4Q
+         7nGg==
+X-Gm-Message-State: APuU4Z9P9E+vKCqKp6tR2fnQ638gDTcxaqm3WFZRvfuJDeflRaRMdkCm
+	5z5VTy38/hNkGQ3LOa73fPz5fl899gZmS4Dtm8vUHtqd+75yLBkedhWPr38smG88/58=
+X-Gm-Gg: AZFdTZcZkjlH7pGAmUjZUMqVOhkfHwspE6qr+9axiTgubZC9udCEl2X67xzrJOUEGVV
+	YRBOyiZGxwh6FojcjJG7xaq6V2rHs3quRLHuP8E+6BTruMpPNGgyqsfOK3UYtGbSAof7vxwtkZc
+	znSc1GhzXVNW84T5UrqHuav82wnDuT2gdfGdMsn/2UWcEdJJaF/6N5XUy3ANBPA8scvJKROJBk1
+	P7jyBTDq6VCP0LGXHWDt8+o5ZUaDfdkNN1QbhP52T/pBR+PH4kHazlgY/JsSgwkmw+CmBYrrocS
+	1D8nBPIwwP04KMbw2KZIIIVFcBo/Oy4PSZax0hk2sA3XvmrNnq/K6xj2oj4mjxWQMcFtitbli9P
+	txxqQI05jW4a+JQWZhMvKU9mrDiwg7qLEQ9DsMyf6JMOXMUL+iK4urxaRiwQYP1OQdhGc7SDa5x
+	dKqAxTkfoKwOcfps9QCekn8jJvQA1E3xGqrEEzXtsi7XAOC3FGpV7UYPfvjE8M+7nncNsYOQ9VD
+	Zs9toK/7Xxjsycax1G0po8u8AhA5yyTrwEhH1OjHMDG5/c5XWB0WbS1aWLU/MJRAaR9/8+bcj9e
+	s0L90UxqHlgiwlTCV+4GHMewipwPbRdN56/0R7NIZ5gy1+DAw+ZPZILTBAOI
+X-Received: by 2002:a05:6a21:328a:b0:424:ab04:7c64 with SMTP id adf61e73a8af0-424ab047d3bmr322559637.5.1797152073157;
+        Sun, 13 Dec 2026 00:54:33 -0800 (PST)
 Received: from G6L4RL2QG9 ([2409:8a00:1832:bc00:ad4b:597b:c231:2a99])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1bbc0064csm704374a12.28.2026.12.13.00.54.21
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1bbc0064csm704374a12.28.2026.12.13.00.54.26
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 13 Dec 2026 00:54:25 -0800 (PST)
+        Sun, 13 Dec 2026 00:54:32 -0800 (PST)
 From: Muchun Song <songmuchun@bytedance.com>
 To: Andrew Morton <akpm@linux-foundation.org>,
 	Muchun Song <muchun.song@linux.dev>,
@@ -101,27 +101,28 @@ Cc: linux-mm@kvack.org,
 	linuxppc-dev@lists.ozlabs.org,
 	linux-kernel@vger.kernel.org,
 	Muchun Song <songmuchun@bytedance.com>
-Subject: [PATCH v2 1/3] mm/vmemmap-optimization: redefine HVO as Hugepage Vmemmap Optimization
-Date: Sun, 13 Dec 2026 16:53:59 +0800
-Message-ID: <20261213085404.18807-2-songmuchun@bytedance.com>
+Subject: [PATCH v2 2/3] Documentation/arch/powerpc: drop the vmemmap_dedup.rst document
+Date: Sun, 13 Dec 2026 16:54:00 +0800
+Message-ID: <20261213085404.18807-3-songmuchun@bytedance.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261213085404.18807-1-songmuchun@bytedance.com>
 References: <20261213085404.18807-1-songmuchun@bytedance.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 6E35340009
 X-Rspam-User:
-X-Stat-Signature: ku8x4yahc4kcy6gpjb5rnw6i8cfptpor
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 3A1BF40003
+X-Stat-Signature: 5qdzmzmeza1xxwj79e3o33ynogc4s81e
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797152067-116722
-X-HE-Meta: U2FsdGVkX1/7e2xWPeQOE/1eV/CKzE+Xu0D7LC8p23Z0v3AoLUE67RvQYSuZDmFWlcC3RNBdmaVmMy85F2oT8adib+tRqquDg4BctZ+B2CkRCYD1ra3pB0r1ktBz2Oflz/FJ61eJqPrDSa0C+N7PM22+zUWfi148jjgMNECTDlRpId0yK69vuDbl99AVv6AKn0x4He4t/mSglcfaq0lET68/jktdc+zUl6GU2dO3/+KuTqDAm4EztmxgZUHKBOygpxkO6a1pnAEDWkMeEyYODC241z47JhjSprELZ5Lj/T/du8rzXEbekxLhbsFOG2wRxHe5tT8Byx4NO7EfLpfwLNPB6ujV/oWDTHX5WDcZ7Tskm/5GwzaLNHj1N52lwrt6kBq6gAjzms5eo5i93d73ujFylh59ccyHT8CJ4ZrjHY+u2EhzdQT9kSkTiWUXOGG9Vsrx9wbMG4XOnc8kxNElh6PSosGbRy3mG3E3X1Q9Vm7NBwwiLtw0r0HVKheFxcD0z4zNioYB/HBkOT9NGybEwtu7SzcAo3O0Mc1Fj37YqjbzONlPmoTBFaKJAysuCmLAYCHe51RULl2OdpQ+FKPTGRRa0TnAHMUfiOgfJskergHcJqnuvYmdTZ3IoPE2TolrMPdQF+sdFx2bXJvuVjW1I2pQDaZ1RaNbn3E4Hv2O3540bLV6aGFja5yjYYkwqicwoH7HHavXZoAz40l40r5Ae80ppqszWTMQgHni5OHUeDTSOc672CCKwgX/9AFMnsMcNWtbYIIm/riNrrTQhO71IbHHhOgASNX5YCRrfPEo2seGOmKJozLSHoGV0tODwKFr0WvPMsh9/SA7cCcmg1olRuVvczBV3Fcrrt00+tTrDGMOsSw7ILL8n4ubiCLW3soSW9ujhxdZOd7vudWt+ZCgmrn5oqb99f9d/vgllm9/ZtAfIKjxbcivv/iEKWjJ1Tk5hu+3fb88sH56OsdjOlS
- DQcWqhHB
- msw6yz6TITLeOBTx0y08XUaEXgvZVEw+gE413WuUUfNE7lEaib6Ah7Ru821aiihIxsvMLJipSrx4HvZgs2vOXLOf8Fi3kFCrcoV4yC0WZL4fABSHxXlbgoUE2hn7SztfkKDD6+ODOS0GUc23bGPjuqqGYAgQt1OY+9mpR0mpGa2YvpTEwixrf/Ze/waI3aPoxcez9DxxjjzGhEPAYODvu/91dfqT8/cWyH7kVIBZS9DFOwaLQ8dvyVSi9X8ztkbAbszaKa69x4KWaREIRLKK2csc14ucYEvErmobi/zRVnj6IIgoqNyLnwgIvg1LSSBctPKxbQK92BhisN2iWpY6erGs5YAHcp2FM7NGEgETOWNQol16XCxMk7lEWXme3fEDAMXb9nL1t+8hV0/43ZmOa/K9mxcguCM1hMumpiXzSmnEElh5/8Nsm6OqHC2lGaMHE4DqStTllCWjNZnWSC8i4UQr2jVZOpBYDfQy2wjN+Yut3vu+Eh3g/ygiuF1q/8Lv3jQIhclTDGM6K1w+0BlLWl8bPfbxXQx5FaLaXac28S3vDE3ZLO0k0NwhWwFk7EOecmUm3
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
+X-HE-Tag: 1797152076-299212
+X-HE-Meta: U2FsdGVkX19Pl33B6/eLKTBfgQ618K9HarTwon+fUOS0zVbgv/yUDJDNUb7SHCGk2LNLYFoyRIKdjoMP0f0hobpWbV+agfQLjIQjOqKgGD0bpohQNo3RTF3JD0uU0vt8+v9XwvxhXBMV13/cSlziScmnRjsqP+XXXbkhrN9B9SSmV4Dic39ikxenJwyyiBn/VkA+0Tn2cs4EZAo/JuvD220mpNNIQPbwTyU6/NQUt4QzKwFElRvm4ej91TmTDKQmRu2f0C0Qyo2zQjUtavICB4hkpHAHoD9sbfNWMILJXY0ZhieBaIbkFwzXi6SsymE9MbbxZ4IzrDQIQK99CUXnimNTJWZAFmLvBTiCC9pplGm/UAvND1txJI4YL6DBaBoe2qqzPuvZ20fcggCSEIkKWofkdOCk/bofYzWOXGYByNVADTRpacPlWWQL8igPKJ3HAFRcZOQ15QX1AAdUXODJJLV2V/dIs+v8u1IyvFJPl9DN3ra3hC1axTgwUU9dned7rBa4pMqhW5xupjcRDsvixQUNGgCOTk9VV6aAyIrxcm+B8nmMf2WnghnF26j2qI9LxglOlECzIOAaoLsaSnUyHff1CVfn4s+c/plBROt+0+Uui3cRLtLZZRS7ceVqd5d3u60wEOofNdI0NnWHR4QABnXa6t9GFc7Jxd1FQwkSUpFWXWjeWXkhZfP99MutGhlaqB//91l7LsIVJtZ25GGvBWgsDFoEf/qAmaqxkcePrl8YLvMJgZWQRQC3ZeniBGDNpo36F30TTRxlU8W9NtjCNDEWBLHDSUwW1TNGB9B/yXxRgsRnlefu6N3N8k0IhihE8srGmchhGL/tSoe61Ki6Ycbxk+sP0neJjtCZ2M93uJk6DKgJsPnU00YHTQQL42tFxTiaPM+8ZNv9lkRjRQ8MeIgm1UYwWsYGZYaNLu46h3W974edUVskl2oCESIzZtmplPGM6U8VDV+Z2asYvGo
+ Zk5FDAu+
+ GsFUfk7GuUhRFGE6SHbpvt7gOIaE6FSyNMwX7sKFUfKSl5XS3xzZ+w+mrFNFTu6+1XDFa+KeZ/yW27ItJ1eb5ZtDMWaVH1fCsdw4QekJm6KD6gCB9p2gwcyNt9vjVbIt3WP27DRhWo+xazVNJFHDtTDdRJipScJEe/i4YeDRJ02e6QCI3R4DRj8nL0+5Lv9177d4Maat854JHHhPoI93ZStfVdoLIi6d4WIYLU5EZT4UIbzeju61WdOLt2q5dzdaENl4npwH8TiIgtOTVzLtTFvtgc4ZfGOM0THIaE/raLb2EIhKKhemc2QRFwg8KF8BHcqLhc/KvKTN+TMtVforZhIIpBX0ZWZw7/2VKpiWq4r9ZLvdWglpiRCiTWGxNxK9UHZp0BpLPeQ4zjLshvc9KZ/q+bE5+DbuBqJn4IWjiisCIktN9YvNnCKVXYr3Gf+pVKBingQw8YKreC+lA6zcGfdy7gi1NnO5HAu0sS/ahRUCjb5V6WNWfvX/6vOHEClEKAFqQcixIRHjDEWP6q+l2sbJpv2lfG+12dbBUgyryyZocxVudcDvn3MNiQC6hZjTGTYKWx8GbC9k+wCe2ugbODmFtzQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -130,159 +131,111 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-HVO no longer refers only to HugeTLB vmemmap optimization. The same
-optimization is now used more broadly for large compound-page mappings,
-so the old expansion is too narrow.
-
-Redefine HVO as Hugepage Vmemmap Optimization and update the generic
-documentation, Kconfig text, and comments accordingly.
+PowerPC now uses the generic vmemmap optimization interface, so its
+architecture-specific document is redundant. Remove it.
 
 Signed-off-by: Muchun Song <songmuchun@bytedance.com>
-Reviewed-by: Qi Zheng <qi.zheng@linux.dev>
 ---
 v2:
-- Collect Reviewed-by from Qi Zheng
+- Drop the stale powerpc/vmemmap_dedup entry from
+  Documentation/.renames.txt (suggested by Sashiko)
 ---
- Documentation/admin-guide/kernel-parameters.txt | 2 +-
- Documentation/admin-guide/mm/hugetlbpage.rst    | 4 ++--
- Documentation/admin-guide/mm/memory-hotplug.rst | 2 +-
- Documentation/admin-guide/sysctl/vm.rst         | 3 ++-
- Documentation/mm/vmemmap_dedup.rst              | 3 ++-
- fs/Kconfig                                      | 9 +++++----
- mm/Kconfig                                      | 2 +-
- mm/hugetlb_vmemmap.c                            | 2 +-
- mm/hugetlb_vmemmap.h                            | 2 +-
- 9 files changed, 16 insertions(+), 13 deletions(-)
+ Documentation/.renames.txt                   |  1 -
+ Documentation/arch/powerpc/index.rst         |  1 -
+ Documentation/arch/powerpc/vmemmap_dedup.rst | 47 --------------------
+ Documentation/mm/vmemmap_dedup.rst           |  1 -
+ 4 files changed, 50 deletions(-)
+ delete mode 100644 Documentation/arch/powerpc/vmemmap_dedup.rst
 
-diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index 62868c746143..4a5450f01d40 100644
---- a/Documentation/admin-guide/kernel-parameters.txt
-+++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -2097,7 +2097,7 @@ Kernel parameters
- 	hugetlb_free_vmemmap=
- 			[KNL] Requires CONFIG_HUGETLB_PAGE_OPTIMIZE_VMEMMAP
- 			enabled.
--			Control if HugeTLB Vmemmap Optimization (HVO) is enabled.
-+			Control if Hugepage Vmemmap Optimization (HVO) for HugeTLB is enabled.
- 			Allows heavy hugetlb users to free up some more
- 			memory (7 * PAGE_SIZE for each 2MB hugetlb page).
- 			Format: { on | off (default) }
-diff --git a/Documentation/admin-guide/mm/hugetlbpage.rst b/Documentation/admin-guide/mm/hugetlbpage.rst
-index 282bc420d97b..146923502d04 100644
---- a/Documentation/admin-guide/mm/hugetlbpage.rst
-+++ b/Documentation/admin-guide/mm/hugetlbpage.rst
-@@ -175,8 +175,8 @@ default_hugepagesz
- 	will all result in 256 2M huge pages being allocated.  Valid default
- 	huge page size is architecture dependent.
- hugetlb_free_vmemmap
--	When CONFIG_HUGETLB_PAGE_OPTIMIZE_VMEMMAP is set, this enables HugeTLB
--	Vmemmap Optimization (HVO).
-+	When CONFIG_HUGETLB_PAGE_OPTIMIZE_VMEMMAP is set, this enables Hugepage
-+	Vmemmap Optimization (HVO) for HugeTLB.
+diff --git a/Documentation/.renames.txt b/Documentation/.renames.txt
+index aa7e5aa4a81b..d729cea34a70 100644
+--- a/Documentation/.renames.txt
++++ b/Documentation/.renames.txt
+@@ -901,7 +901,6 @@ powerpc/transactional_memory arch/powerpc/transactional_memory
+ powerpc/ultravisor arch/powerpc/ultravisor
+ powerpc/vas-api arch/powerpc/vas-api
+ powerpc/vcpudispatch_stats arch/powerpc/vcpudispatch_stats
+-powerpc/vmemmap_dedup arch/powerpc/vmemmap_dedup
+ process/clang-format dev-tools/clang-format
+ process/magic-number staging/magic-number
+ process/unaligned-memory-access core-api/unaligned-memory-access
+diff --git a/Documentation/arch/powerpc/index.rst b/Documentation/arch/powerpc/index.rst
+index 40419bea8e10..4dcf6b0f218c 100644
+--- a/Documentation/arch/powerpc/index.rst
++++ b/Documentation/arch/powerpc/index.rst
+@@ -36,7 +36,6 @@ powerpc
+     ultravisor
+     vas-api
+     vcpudispatch_stats
+-    vmemmap_dedup
+     vpa-dtl
  
- When multiple huge page sizes are supported, ``/proc/sys/vm/nr_hugepages``
- indicates the current number of pre-allocated huge pages of the default size.
-diff --git a/Documentation/admin-guide/mm/memory-hotplug.rst b/Documentation/admin-guide/mm/memory-hotplug.rst
-index 0207f8725142..d5e350607baa 100644
---- a/Documentation/admin-guide/mm/memory-hotplug.rst
-+++ b/Documentation/admin-guide/mm/memory-hotplug.rst
-@@ -682,7 +682,7 @@ block might fail:
-   ZONE_MOVABLE for increasing the reliability of gigantic page allocation
-   against the potential loss of hot-unplug reliability.
- 
--- Out of memory when dissolving huge pages, especially when HugeTLB Vmemmap
-+- Out of memory when dissolving huge pages, especially when Hugepage Vmemmap
-   Optimization (HVO) is enabled.
- 
-   Offlining code may be able to migrate huge page contents, but may not be able
-diff --git a/Documentation/admin-guide/sysctl/vm.rst b/Documentation/admin-guide/sysctl/vm.rst
-index 3cb0138e850c..321b574a3a03 100644
---- a/Documentation/admin-guide/sysctl/vm.rst
-+++ b/Documentation/admin-guide/sysctl/vm.rst
-@@ -670,7 +670,8 @@ This knob is not available when the size of 'struct page' (a structure defined
- in include/linux/mm_types.h) is not power of two (an unusual system config could
- result in this).
- 
--Enable (set to 1) or disable (set to 0) HugeTLB Vmemmap Optimization (HVO).
-+Enable (set to 1) or disable (set to 0) Hugepage Vmemmap Optimization (HVO) for
-+HugeTLB.
- 
- Once enabled, the vmemmap pages of subsequent allocation of HugeTLB pages from
- buddy allocator will be optimized (7 pages per 2MB HugeTLB page and 4095 pages
+     features
+diff --git a/Documentation/arch/powerpc/vmemmap_dedup.rst b/Documentation/arch/powerpc/vmemmap_dedup.rst
+deleted file mode 100644
+index 8286acbca9bc..000000000000
+--- a/Documentation/arch/powerpc/vmemmap_dedup.rst
++++ /dev/null
+@@ -1,47 +0,0 @@
+-.. SPDX-License-Identifier: GPL-2.0
+-
+-==========
+-Device DAX
+-==========
+-
+-The device-dax interface uses the tail deduplication technique explained in
+-Documentation/mm/vmemmap_dedup.rst
+-
+-On powerpc, vmemmap deduplication is only used with radix MMU translation. Also
+-with a 64K page size, only the devdax namespace with 1G alignment uses vmemmap
+-deduplication.
+-
+-With 2M PMD level mapping, we require 32 struct pages and a single 64K vmemmap
+-page can contain 1024 struct pages (64K/sizeof(struct page)). Hence there is no
+-vmemmap deduplication possible.
+-
+-With 1G PUD level mapping, we require 16384 struct pages and a single 64K
+-vmemmap page can contain 1024 struct pages (64K/sizeof(struct page)). Hence we
+-require 16 64K pages in vmemmap to map the struct page for 1G PUD level mapping.
+-
+-With 4K page size, 2M PMD level mapping requires 512 struct pages and a single
+-4K vmemmap page contains 64 struct pages(4K/sizeof(struct page)). Hence we
+-require 8 4K pages in vmemmap to map the struct page for 2M pmd level mapping.
+-
+-Here's how things look on device-dax after vmemmap-optimized sections are
+-populated. ``N`` is the number of vmemmap pages required by the DAX mapping
+-above::
+-
+-  Device DAX                  vmemmap pages (N pages)         backing page frames
+- +-----------+ ---virt_to_page---> +-----------+   mapping to   +-------------+
+- |           |                     |     0     | -------------> |      0      |
+- |           |                     +-----------+                +-------------+
+- |           |                     |     1     | ------+
+- |           |                     +-----------+       |
+- |           |                     |     2     | ------+
+- |           |                     +-----------+       |
+- |           |                     |     .     | ------+        +-------------+
+- |  PMD/PUD  |                     +-----------+       |        | A single,   |
+- |   level   |                     |     .     | ------+------> | per-zone    |
+- |  mapping  |                     +-----------+       |        | shared tail |
+- |           |                     |   N - 1   | ------+        | page        |
+- |           |                     +-----------+                +-------------+
+- |           |
+- |           |
+- |           |
+- +-----------+
 diff --git a/Documentation/mm/vmemmap_dedup.rst b/Documentation/mm/vmemmap_dedup.rst
-index 9a7b4b9ac6d9..2e0e12b2f442 100644
+index 2e0e12b2f442..55af722b3607 100644
 --- a/Documentation/mm/vmemmap_dedup.rst
 +++ b/Documentation/mm/vmemmap_dedup.rst
-@@ -7,7 +7,8 @@ A vmemmap diet for HugeTLB and Device DAX
- HugeTLB
- =======
+@@ -194,7 +194,6 @@ the device (altmap).
  
--This section is to explain how HugeTLB Vmemmap Optimization (HVO) works.
-+This section is to explain how Hugepage Vmemmap Optimization (HVO) for HugeTLB
-+works.
+ The following page sizes are supported in DAX: PAGE_SIZE (4K on x86_64),
+ PMD_SIZE (2M on x86_64) and PUD_SIZE (1G on x86_64).
+-For powerpc equivalent details see Documentation/arch/powerpc/vmemmap_dedup.rst
  
- The ``struct page`` structures are used to describe a physical page frame. By
- default, there is a one-to-one mapping from a page frame to its corresponding
-diff --git a/fs/Kconfig b/fs/Kconfig
-index 70a1d0760d28..a3c87ca7d830 100644
---- a/fs/Kconfig
-+++ b/fs/Kconfig
-@@ -261,13 +261,14 @@ menuconfig HUGETLBFS
+ The differences with HugeTLB are relatively minor.
  
- if HUGETLBFS
- config HUGETLB_PAGE_OPTIMIZE_VMEMMAP_DEFAULT_ON
--	bool "HugeTLB Vmemmap Optimization (HVO) defaults to on"
-+	bool "Hugepage Vmemmap Optimization (HVO) for HugeTLB defaults to on"
- 	default n
- 	depends on HUGETLB_PAGE_OPTIMIZE_VMEMMAP
- 	help
--	  The HugeTLB Vmemmap Optimization (HVO) defaults to off. Say Y here to
--	  enable HVO by default. It can be disabled via hugetlb_free_vmemmap=off
--	  (boot command line) or hugetlb_optimize_vmemmap (sysctl).
-+	  The Hugepage Vmemmap Optimization (HVO) for HugeTLB defaults to off.
-+	  Say Y here to enable HVO by default. It can be disabled via
-+	  hugetlb_free_vmemmap=off (boot command line) or
-+	  hugetlb_optimize_vmemmap (sysctl).
- endif # HUGETLBFS
- 
- config HUGETLB_PAGE
-diff --git a/mm/Kconfig b/mm/Kconfig
-index 18925ccb4adc..b0b8bbf8d9b6 100644
---- a/mm/Kconfig
-+++ b/mm/Kconfig
-@@ -458,7 +458,7 @@ config VMEMMAP_OPTIMIZATION
- 
- #
- # Select this config option from the architecture Kconfig, if it is preferred
--# to enable the feature of HugeTLB/dev_dax vmemmap optimization.
-+# to enable the feature of HVO.
- #
- config ARCH_WANT_OPTIMIZE_DAX_VMEMMAP
- 	bool
-diff --git a/mm/hugetlb_vmemmap.c b/mm/hugetlb_vmemmap.c
-index 92dd407a60a7..5cf9c1ed970e 100644
---- a/mm/hugetlb_vmemmap.c
-+++ b/mm/hugetlb_vmemmap.c
-@@ -1,6 +1,6 @@
- // SPDX-License-Identifier: GPL-2.0
- /*
-- * HugeTLB Vmemmap Optimization (HVO)
-+ * Hugepage Vmemmap Optimization (HVO) for HugeTLB
-  *
-  * Copyright (c) 2020, ByteDance. All rights reserved.
-  *
-diff --git a/mm/hugetlb_vmemmap.h b/mm/hugetlb_vmemmap.h
-index 376790a1564c..9a794cdb0433 100644
---- a/mm/hugetlb_vmemmap.h
-+++ b/mm/hugetlb_vmemmap.h
-@@ -1,6 +1,6 @@
- // SPDX-License-Identifier: GPL-2.0
- /*
-- * HugeTLB Vmemmap Optimization (HVO)
-+ * Hugepage Vmemmap Optimization (HVO) for HugeTLB
-  *
-  * Copyright (c) 2020, ByteDance. All rights reserved.
-  *
 -- 
 2.54.0
 
