@@ -1,102 +1,114 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 42237606A31A
-	for <linux-mm@archiver.kernel.org>; Sun, 13 Dec 2026 01:29:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id AEFC6606A31A
+	for <linux-mm@archiver.kernel.org>; Sun, 13 Dec 2026 01:49:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hcS17tAS
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Dm6pwsMd
 Received: by kanga.kvack.org (Postfix)
-	id 699656B00EF; Sat, 12 Dec 2026 20:29:53 -0500 (EST)
+	id B10F56B00EF; Sat, 12 Dec 2026 20:49:03 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 64A426B05B1; Sat, 12 Dec 2026 20:29:53 -0500 (EST)
+	id ABB8B6B05B1; Sat, 12 Dec 2026 20:49:03 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 538F06B05B2; Sat, 12 Dec 2026 20:29:53 -0500 (EST)
+	id 9A9646B05B2; Sat, 12 Dec 2026 20:49:03 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 294516B00EF
-	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 20:29:53 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 06F70140D59
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 01:29:46 +0000 (UTC)
-X-FDA: 85537227972.12.35A8C2A
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf13.hostedemail.com (Postfix) with ESMTP id 600D920004
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 01:29:44 +0000 (UTC)
-Authentication-Results: imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=hcS17tAS;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf13.hostedemail.com: domain of harry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=harry@kernel.org
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 6C1C46B00EF
+	for <linux-mm@kvack.org>; Sat, 12 Dec 2026 20:49:03 -0500 (EST)
+Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id D2E3A1204DA
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 01:49:02 +0000 (UTC)
+X-FDA: 85537276524.14.684426D
+Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
+	by imf20.hostedemail.com (Postfix) with ESMTP id 29BFD1C0008
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 01:49:01 +0000 (UTC)
+Authentication-Results: imf20.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=Dm6pwsMd;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf20.hostedemail.com: domain of ritesh.list@gmail.com designates 74.125.82.48 as permitted sender) smtp.mailfrom=ritesh.list@gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797125384;
-	b=ToF8YLlELjdf6uH7HCyvySpbDWClqJ/TncMdG30GeEOhTIHBy+X6ZxXkrS071Tdr0OtSFN
-	miKhU1i6qO08LHA0U94B1h1RyMaAR56Re+xcC8m3wlAm4/Md9iaF4kESvWpruYFIyQlvXk
-	BElsbZNMGtpYfbLrwhOzCJiAXXF60EU=
+	t=1797126541;
+	b=cuwAN0Y/8RLEXiY8Wr9tFBu5BChUI48IACLxtERhL39bmoOjsLXRmsxpPug4qd9+vxIG9m
+	3cl/eAdJxb/RA+LUnozDC4nFFdfWGKa5JaVXjH6NUcgV+GlvDhtSuwQuzFPrzW/TejiHkJ
+	yTIJa1oqhzvThajkm5XU/vvz7gmJesk=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797125384;
+	s=arc-20220608; t=1797126541;
 	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=aaNV41XyELhyoQyAya2yik+Y7hsEuc0HTKoIwIM570o=;
-	b=OG/AVpbGAcSSTY1goAn3WzWjnWpkL30GRWomWHmoA2+EQKykZ9RF/hfCQEsCNrxRkwF4lq
-	ioZQncXXrEsWa9TJA3sHxGc8/komuGjWlABkKcbml+MqW+IVbiq5QFpVfC2QcDQF4Xjz5O
-	HcbHW5haGoeU+ALKxZ4wCu8m4yIKF3E=
+	 message-id:message-id:to:to:cc:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:in-reply-to:
+	 references:references:dkim-signature;
+	bh=qsd2mEGYNQdkm1ExKvZ1azSpkzynS2LvbOBOtCW2w5s=;
+	b=qpANuilUO8hkTtTBLJTIKx7UCIJUcM6Ne0d2m2FNnBS24v9JE82MQoRyAsyuQOrc26cx0n
+	XBOe+D2sk1U9vZQ9boc1IoRVVK2zH7dh5h3poYMznONpp/UnioGB8q9T2yKnTSjV/hxHQJ
+	JZEy+sybI2Jlgdnvtru9ZM8G6Je5BOc=
 ARC-Authentication-Results: i=1;
-	imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=hcS17tAS;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf13.hostedemail.com: domain of harry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=harry@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 84D3242D99;
-	Sun, 13 Dec 2026 01:29:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1C0E1F00936;
-	Sun, 13 Dec 2026 01:29:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797125383;
-	bh=aaNV41XyELhyoQyAya2yik+Y7hsEuc0HTKoIwIM570o=;
-	h=From:To:Cc:Subject:Date;
-	b=hcS17tASyCAOtKDICfLduEbUlTxN/TILV4O9hK0PrO1oMS4oGSpYC58rLU1K2V0OE
-	 EE9beM7P/M9yWrEZuEWFsoclJxKv7CZDXuyfLzMIQFPKyKVKoeDig6KnM9VlYlpduT
-	 Vi1CFBKG0fpCJwq/AoS+LGO49CasWXVkDsrLS5wHQWEAyaN3IYQ1siwY8XH6zD8WV6
-	 k2RYeCTEYHhYzOGvq0kSIoA83wEwm6GOMQXdOWmGuhCGC+GM/mnpw+6f4EiUp2dmqh
-	 PxHuvQBf+AKx2nfd98lv3kdTDO1IPZUMvjIjYdAmdfe1uHRJCbA7sKkP7YJ8YyUOuT
-	 HzJH4OzoCE7kA==
-From: "Harry Yoo (Meta)" <harry@kernel.org>
-To: David Hildenbrand <david@kernel.org>
-Cc: kernel-team@meta.com,
-	Harry Yoo <harry@kernel.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Hao Li <hao.li@linux.dev>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Breno Leitao <leitao@debian.org>,
-	Chris Mason <mason@kernel.org>,
-	Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>,
-	Nickolai Zeldovich <nickolai@csail.mit.edu>,
-	Puranjay Mohan <puranjay@kernel.org>,
-	Sang-Heon Jeon <ekffu200098@gmail.com>,
-	Tiezhu Yang <yangtiezhu@loongson.cn>,
-	Xuewen Wang <wangxuewen@kylinos.cn>,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org
-Subject: [GIT PULL] slab updates for 7.5
-Date: Sun, 13 Dec 2026 01:29:36 +0000
-Message-ID: <20261213012939.124500-1-harry@kernel.org>
-X-Mailer: git-send-email 2.54.0
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 600D920004
-X-Stat-Signature: 7pfq4smhxzpdmnuq5p74thzimfdq1iqy
+	imf20.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=Dm6pwsMd;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf20.hostedemail.com: domain of ritesh.list@gmail.com designates 74.125.82.48 as permitted sender) smtp.mailfrom=ritesh.list@gmail.com
+Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so4061371c88.1
+        for <linux-mm@kvack.org>; Sat, 12 Dec 2026 17:49:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797126540; x=1797731340; darn=kvack.org;
+        h=references:message-id:date:in-reply-to:subject:cc:to:from:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=qsd2mEGYNQdkm1ExKvZ1azSpkzynS2LvbOBOtCW2w5s=;
+        b=Dm6pwsMdmouwd11WegcfOK0m/+2DzBmzJ25mOA4YFeUSTAmEBqF9Ipv8J9wAvw2QVW
+         kS0DVoyVilxPh/s4PRUIoxkVw5v8GIgdk9DMeR2t5T7BaSusJm56z6XcqbVk4myuBcFi
+         fLwv7ZLOv5RNqJ5jr0RMiQlgcNSb+fhifqpxaNz+gdb0EeEC7Bk4ncK76mPJQlj60x1+
+         eVg9L5bzc5AJbKFGGKNsgzoFA0gE4gTgPxkT8nJHaGONJTWT3sqks+gJbcUN7DsjD1+b
+         KRIB3Tw1pYbFqLmrrsJUzman/UmaHsauXsd+kGHgRq01kZJ8eYEDX7tJ8uPful1stN4x
+         CvKA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797126540; x=1797731340;
+        h=references:message-id:date:in-reply-to:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qsd2mEGYNQdkm1ExKvZ1azSpkzynS2LvbOBOtCW2w5s=;
+        b=mksCssGjBWSZKQ/1QMcN0QNrQXN3cJfyOIgsI/2xEhDnp1FK8HatXcqGSMzp0n4AXd
+         zZUJ/MuVMMuhR1/Ex1TinaCVRxQ8szQChTkfesLFANFLWxnKfeCOz/spUtdvpE8P1Oom
+         sDL3VPPcWjb3BxZtQq60IX7nb0dW0FF/1pOGn7ImJxSo+HjulFi1h/A+B9UhTuhrwARj
+         rdP+Js9NzsE848eOLhXoeWsfAViEU2Dyj6cF0cevYEnLWKMq0kxTC/C6MsDD3SFaIgPZ
+         Dw2L7ptwRTLaYoGd4imFNSo5fTBQFdAqznQHK4Z9OhGC/n57aI8WcgGAMmPiAmXuKjNH
+         Cl/A==
+X-Forwarded-Encrypted: i=1; AL+hErF/cDKuqpcD+mwGGKhiB/C15PNUmCJgCqZI5iBuIcgcf/uj2+UW0n3d1KPlgDke0AkeqIsIRWdZ1Q==@kvack.org
+X-Gm-Message-State: APuU4Z94DyFBKaOBB1Z3ayf1Yej9ki4Ie5P6Msx129eNR/gTXnjvT43P
+	Wj4gXSSZYzPF28DWSKDPVg19eb3LGWKM3SUbRIoJPqO9nEIMKLUhWD9s
+X-Gm-Gg: AZFdTZecQQyGZr5oTe4JpNerS2gJJ8MahFYjpjcIk6GsnMnMj3m0Qwd2PGQfp68kePR
+	CIkNrhajWChLyrXXZqI33DWKAmU/xQxKONHMshOtFcDyxZ1mvPQDRkSu+PHX0LSAwjwsRAkQyhu
+	LdbNOI6h/ArCL629+Ztskn+afnAvmvZSL+84kBOOksTe5BOavt2qbjFALE/NGCq2OQz+pSJp2Rr
+	56ZHbvSVMPVJkZfcXEzV2JesP5UGUxEIgV9diWYoV4qhaaDa5256QGzJVw7pYIHH2AZS+xPMa7N
+	Nuv4Wn/wZEAOS7I9x6sd8IaYh/rVQiP7Hrh01pe1vjyg7Deta1rkEdCxDTK/qhB2vv6tiOAzTWH
+	KR5gEQaHN6hZAPZOwb3GoIEux1lgH03HZbRp1XJrC1dQIguBViEZ8vEkXK7arC8oE79PNHOb5yq
+	WtT20/J29sneEQJyE+V+oEhLCVL07Ho2IZrfZoJ3wLVnprZQDh9w3RUpD2xULHCNEvL4iNj9Dwe
+	GwOL5pGbuMIFVHE2LgIOdUT+0ErXM5uiNSjPALXQmhMQCeBuvFmyjD31jIuMZok3GBpyj+/Z5fF
+	p5243VNdk6vN+Wux2bDflXdcn8I=
+X-Received: by 2002:a05:7023:cde:10b0:1b5:888a:a1a4 with SMTP id a92af1059eb24-1b62529eaaamr1453711c88.19.1797126539690;
+        Sat, 12 Dec 2026 17:48:59 -0800 (PST)
+Received: from pve-server ([49.205.216.49])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b62215cbbbsm10144570c88.12.2026.12.12.17.48.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 17:48:58 -0800 (PST)
+From: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+To: Muchun Song <songmuchun@bytedance.com>, Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, Madhavan Srinivasan <maddy@linux.ibm.com>
+Cc: Muchun Song <muchun.song@linux.dev>, David Hildenbrand <david@kernel.org>, Michael Ellerman <mpe@ellerman.id.au>, "Aneesh Kumar K . V" <aneesh.kumar@linux.ibm.com>, Pavithra Prakash <pavrampu@linux.ibm.com>, Lance Yang <lance.yang@linux.dev>, Qi Zheng <qi.zheng@linux.dev>, linux-mm@kvack.org, linuxppc-dev@lists.ozlabs.org, Muchun Song <songmuchun@bytedance.com>, Chris Down <chris@chrisdown.name>
+Subject: Re: [PATCH v2 1/7] mm/sparse-vmemmap: use page-table constructors for runtime tables
+In-Reply-To: <20261205032627.4745-2-songmuchun@bytedance.com>
+Date: Sun, 13 Dec 2026 06:52:25 +0530
+Message-ID: <4iciug8e.ritesh.list@gmail.com>
+References: <20261205032627.4745-1-songmuchun@bytedance.com> <20261205032627.4745-2-songmuchun@bytedance.com>
+X-Stat-Signature: rrjsrtii1gghnaay18by1tn34bqu7pkm
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Spam-Status: No, score=-24.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1797125384-865349
-X-HE-Meta: U2FsdGVkX18RH4Ft24/P5kdiowFG2FFvjxFb+OyjqzpPl8D7B6Kwf010UUHXI6Cdnw+iFsoso680Yy/erxwlVdEkR7RKvsrITAdkUsbLYGNBKueoIu8uGkSQZ80BjBtQnOE5u2aAJ+DAdEPi90T8wP6yFH9EcOyH/Ar7bBFJKpuEfP8zo0O+DryhnfCP5C3Q035i2yCmcQW18Qca9ZGlYub6POARkZZ3AC85QEBAOM6dt9CtOoAzqSW3qHmH4yFD+cJ/VVGVxKc3J9NcBau8WusEYoko0indW08xOCY3ktDcCQM8p9bKaz3VKzzBj9EkwQl3GpdMAmgZhDgYyl4+5gUS9FTm/yJ9ZKhGhG/XX9/FJijP9/1uUufXQAtUXV6dnfy8pVQ8+a4QhX9gQsFOHzHW4GGn8VB1WI88RYuzPjUe98EN/Y245XeZ5qGp+v2SEWDx+HXUs0bevAboph8umCP4ONH0z4F+PaN1C9v7C0+J7yxvZu2iVC799nHqdeyzsWh6oO7M61OwWD+Q+QPAJD/dmWWShkqSg0wZAncPVltDOfo9XBgfZb1yFBO7Cqow3mrk5jy2I/9kE0oPZGaWlEkmOsfl1EkD+vTbyMFAIl+B0PomQOC4dCNwHW/TiMBw3AFeS6RX+YZUlPRXDtBfI1VI9k1A0D4CQqD+kkMseYeFAes+Ng2TTDwiROBLRzFfUG14IkxRWbymWXeHoriB0sroCOwAnCdchupyvfH/gYusR76zmhJWHKyvYRQ5z2V+gRzGpIRwzOSR20AkAeOCn7UxvmmOlRzQ4AzkQufCcDeDdH6GpgzqkrDmVNYV/EjOYOfGpkM/Iaao5fBxKsHIPkvyReIBrkxTl8TZpCR+g9Mj1owRpvZ+cwjUyAK/B3fzt3+GAfdF/Q178HIcZCxVKqIXOqF6WfWJSIYgMV9cyYBIMiv/vVcdOuu7Ublfd9WAR29+r7rBuDl/6kFUYRP
- 7y8ZDDHS
- sXXIg3dajzHHCYdXIWLtqOzzV8Ujhcwu8dd7IW30neuG1qFGC8j747A4yTwhJ0DruQNGl1y5AlQAdqmKhhD1hZZ5vnveoO5gOGWX8zb6BQbDXFHp9TgKlDTgS8J/NJu/944IrPZEBjiAWUUlYA5h6CC2+nPhWVSm9xu6P0o7LGrv25oVjAGOEYqcrnw4QuZjd9p11LsF5UImPxsnQtDCqzpSka+l3GkQBCh4TsGzBvV82cmcTFMcgro9QJDNVzF1Obf6c/s0fExhAJpQi0TBkOyusY3+kO1RYY39dFNyep9CsZ1pAto2XdL2/nbsIrm6bNKOYinZW8oEsbuHOH9EtfHil+AAzmjkGsPITF9szxtzgqa3uqJMyaJiWBjKCz8lBXCas96aua6Tw3RUh3yA1Zw9yDgg8v1d5jejfotibNrx8jMGHR7Yrgq/zG9sLiBYq2rjBzBKriZ58E2BguXL1D5EswZjvkIX/qT4Ba5Xj3dvvjDWZ9w4oMMHvAiqGxkaPF9V6hjRYIAr8NAGbPBT2Oa1KrnDlTdy2q6uX
+X-Rspamd-Queue-Id: 29BFD1C0008
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1797126541-455273
+X-HE-Meta: U2FsdGVkX18gltVxH0d5qOcE3H6GYSEF1DxnzH7gsHDB0Yj2DYQ5lhXo9mgLIqS1VdilSRb59uz6I3sos+gtL5kFM6ByCeuVps+lg+2ME3eQnjFOWPSdJ2m+zZcZsMXe05HKHN+1HWdEFVqxAKs5rkQKk7xpe8L0JPAoYMpWMnsU11/Ad6gmGcd7rWWeE6I7zU5d8Y2cM6k6ff1vT8F9/YVigQQzWLs54FmCvhrK3cgiCnH5N+9ZPvtFo6XHXQe0eyU9ruYzcUeKLlXMH9rh+p65+PbJTJH6t2CsbmjN9w1T/U+k7mtQsqPufdWjQEP45NoK3l8JX5s17jH6/UTF28mc4oWgqiMoa8n4BBy9+ZO8ynbkvG+4WOPVM+LybN2FR7xEzIqD38a8fOC6KPbQlQPbxCcJqjFWl3hR512jDdPuGqD8foMSVdwnUE+BrQKiXZKOYEheyUAUtIxRDRBz0mWfjUfu30GV9P/ncfdbQZ3GAcFtU4Zc0P4xhpzOW/0IWPUtgbGhGj/mhm0VTsAdzx2mkefWlmKdrpq1Qs0ZaVUpTgAo+aUkweG8CLmnmWRA0rwWYI2hAzty/U8CvVVYPTxDtt0tnBBuehYpw0QnYf4hGBhpzylqve/NWVAqft/1pz4e+vWYI/xoheyBC57X0bmHl8muSuSSMlBMkCifl/WEk6pfm8/2Hi5UajeUx3nxPTtXiu+5czh6h3tyrVp0+wk60IDu+INyYLeuOaveLxmWK1VtmbhMUvRBDSY4dZ00D9Ur6dWw7wbdx8VlYvSd27+P3I8VD9JtaAbAm4jKX2LXzknjdCpd0B7qfl6D4q2Mk8GLdScOG1MWcNFu7O93jOoxTiekVkVqy9Z8Sw3VZ+Ot4JF8rL26azGS5gs2iWUunCa38dLXDVDzqcvauCM38DkS+ZwlfTy8wgrZU438L+1ihBlif2W0KPyLed/Kigpz2TjjNd7HA5DgE1YNbe8
+ Qt+4g/XE
+ f8Svp86Y76b0i+vaG35EZ/jTuBAgqDkeVGCYlhSux5KRO7W19QMgjIJe38SnhozgVNz4CVPoc+vOPhbYA//ceJgjaFGTgXXzZU89WIibNw+LXuotW4Z4e2J5lpepaVwykGLjnazcOUEv38q+A3Shf3Svnnr+8teIF4HESLmGAyJiB9b+sS+cKUjTGtXf6Ve7HVKc0EBWtw04Qg7Ue5l5u97Yl7RR3zx0aVnG45WJ5gxcw2b/U+MzouJBg97XHQafMM0TmwDZG56gABm2X7YzdTfZztHTvusnpVKAsG9Hivj/IBqW5sYYByqzYrGxy0kfk+O2XW2ciXnxtReMNTPjuYCf2TJuy1dKZp2Ocf6XpVTjTICobkp2MM5fjmnnlLdYkO9ZVPEQLrCOKlk/xjRjCXkwJ/Gsjj2u7RIYe7ZFXufXKlyzzJPmSC79xxB3YBPYmz51B+rJzui3lG1A8XzziW7huK9e52/15gcUbYFF0imT9zJbPDfvhWVyb3Y2oOTlxrMlWwmAgaVMJN4QaNqaSvoIvU05b/z6FpSsarfgLg9q2Xgkg2FL3ghLpbOnByh8QiPJmY3Gc2fOBuXbtO+hQQYw9gcTWK7/VFSc3pQm1XyRNsO+RRz+4LupcugurBjuiraNAkfWC/ki6NKbFVlyU/GqLYxo0k6bqS9BHo4J6kI5IU9sm1nc0uPBfvr8qIyjcfM2BND9dzlc86s4Bu5aylToHYcZlmQ9Kn16F
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -104,159 +116,38 @@ List-ID: <linux-mm.kvack.org>
 List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-From: Harry Yoo <harry@kernel.org>
+Muchun Song <songmuchun@bytedance.com> writes:
 
-Hi David,
+> Runtime page-table pages are expected to pass through matching
+> constructors and destructors. The generic sparse-vmemmap path instead
+> allocates intermediate tables with vmemmap_alloc_block(), leaving even
+> runtime tables constructor-free.
 
-please pull the latest slab updates from:
+Right this is also a pre-requisite for Radix to move to generic path,
+since it's runtime PTE/PMD page tables uses fragments.
 
-  git://git.kernel.org/pub/scm/linux/kernel/git/mm/slab.git tags/slab-for-7.5
+>
+> This mixed lifecycle has already required NR_PAGETABLE teardown fixes on
+> x86-64, arm64, and RISC-V. Use the standard page-table allocators once
+> slab is available, while retaining memblock allocation for early tables.
+>
+> Signed-off-by: Muchun Song <songmuchun@bytedance.com>
+> Reviewed-by: Lance Yang <lance.yang@linux.dev>
+> Reviewed-by: Chris Down <chris@chrisdown.name>
+> Tested-by: Chris Down <chris@chrisdown.name>
+> ---
+> v2:
+> - Use memblock_alloc_try_nid() to zero the page table and drop the
+>   explicit memset() (suggested by Lance Yang)
+> - Collect Reviewed-by from Lance Yang and Chris Down
+> - Collect Tested-by from Chris Down
+> ---
+>  mm/sparse-vmemmap.c | 89 ++++++++++++++++++++++++++++++---------------
+>  1 file changed, 59 insertions(+), 30 deletions(-)
 
+LGTM. Please feel free to add:
 
-Note that the kmalloc_nolock topic branch is based on d866d5bafc5e to
-avoid a conflict with e212c463eee9 ("mm/kasan: detect double-free
-involving kfree_rcu_sheaf()").
-
-Thanks,
-Harry
-
-======================================
-
-- Rework CONFIG_SLUB_TINY into a boot parameter (slab_tiny=) and
-  deprecate the Kconfig option. This allows trading SMP scalability for
-  a smaller memory footprint without building a separate kernel, e.g.
-  when kdump uses the same kernel as production. The new slab_debug=N
-  (No-Op) only disables percpu object caching, without any actual
-  debugging. (Vlastimil Babka)
-
-- Make kmemleak cheaper by allowing sheaves for its SLAB_NOLEAKTRACE
-  metadata cache, and stop kmemleak from reporting rcu sheaves as leaks.
-  (Breno Leitao, Nguyen Ngoc Thang)
-
-- Fixes for kmalloc_nolock() and kfree_nolock(): (Harry Yoo)
-  - Fix a deadlock on memcg charge failure.
-  - Fix a deadlock in obj_cgroup release.
-  - Fix a deadlock in the cpuset check.
-  - Fix a possible hang in deferred_work_barrier().
-
-- Stable fixes:
-  - Fix __GFP_NOFAIL handling when refilling sheaves. (Vlastimil Babka)
-  - Fix kmem_cache_prefill_sheaf() returning NULL for an OOM victim
-    despite __GFP_NOFAIL. (Chris Mason)
-  - Fix slab_debug=O creating duplicate ids in /sys/kernel/slab and
-    placing slabobj_ext out of bounds. (Chris Mason)
-  - Fix kvrealloc() with __GFP_ZERO leaving non-zero bytes beyond the
-    previously requested size with slab_debug=U. (Sang-Heon Jeon)
-  - Make kmem_buckets provide the kmalloc alignment. (Vlastimil Babka)
-  - Fix a duplicate trace_kmalloc() for large kmalloc. (Hao Li)
-
-- mempool fixes:
-  - Fix min_nr exceeding the elements array after concurrent resizes.
-    (Nickolai Zeldovich)
-  - Fix missing allocation tags in mempool_resize(). (Chris Mason)
-  - Account the element array to the caller instead of mm/mempool.c.
-    (David Hildenbrand)
-
-- Various misc fixes and cleanups. (Hao Li, Puranjay Mohan,
-  Sang-Heon Jeon, Tiezhu Yang, Xuewen Wang)
-
-----------------------------------------------------------------
-The following changes since commit d866d5bafc5e1417032255002e95f8ec3121754b:
-
-  Merge tag 'mm-hotfixes-stable-2026-11-17-19-55' of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm (2026-11-18 09:01:16 -0800)
-
-are available in the Git repository at:
-
-  git://git.kernel.org/pub/scm/linux/kernel/git/mm/slab.git tags/slab-for-7.5
-
-for you to fetch changes up to 203c05046b917ccff1f9a702ec9ec7260be91c3f:
-
-  Merge branch 'slab/for-7.5/slab_tiny' into slab/for-next (2026-12-12 15:01:36 +0000)
-
-----------------------------------------------------------------
-slab changes for 7.5
-
-----------------------------------------------------------------
-Breno Leitao (1):
-      slab: allow sheaves for SLAB_NOLEAKTRACE caches
-
-Chris Mason (4):
-      mempool: fix missing alloc tagging in mempool_resize()
-      mm/slab: keep caches that drop debug flags unmergeable
-      mm/slab: clear stale layout values in calculate_sizes()
-      mm/slab: keep __GFP_NOFAIL in alloc_empty_sheaf()
-
-David Hildenbrand (Arm) (1):
-      mempool: account the element array to the caller
-
-Hao Li (2):
-      mm/slab: don't set SLAB_MAY_ACCOUNT for KMALLOC_PARTITION_CACHES
-      slub: avoid duplicate trace_kmalloc() in __do_kmalloc_node()
-
-Harry Yoo (Meta) (11):
-      mm/memcontrol: defer obj_cgroup_release() to irq_work
-      mm/slab: pass free_flags to slab_free_hook()
-      mm/slab: handle SLAB_FREE_NOLOCK in slab_free_hook() instead of open coding
-      mm/slab: fix a deadlock in memcg_alloc_abort_single()
-      mm/slab: serialize deferred_work_barrier()
-      mm/slab: refactor free_to_pcs()
-      mm/slab: call debug_locks and KCSAN checks in kfree_nolock()
-      mm/slab: do not check the cpuset if !allow_spin in get_from_any_partial()
-      Merge branch 'slab/for-7.5/slabinfo' into slab/for-next
-      Merge branch 'slab/for-7.5/kmalloc_nolock' into slab/for-next
-      Merge branch 'slab/for-7.5/slab_tiny' into slab/for-next
-
-Nguyen Ngoc Thang (1):
-      mm/slub: don't let kmemleak report rcu sheaves
-
-Nickolai Zeldovich (1):
-      mempool: fix min_nr exceeding the elements array after concurrent resizes
-
-Puranjay Mohan (1):
-      mm/slab: Call call_rcu() directly from __kfree_rcu_sheaf() in any context
-
-Sang-Heon Jeon (2):
-      mm/slab: remove outdated comment in create_kmalloc_caches()
-      mm/slub: copy only the requested size in kvrealloc()
-
-Tiezhu Yang (1):
-      mm/slub: Genericize x86-specific cmpxchg16b comment
-
-Vlastimil Babka (SUSE) (13):
-      slab, kunit: pin test slabs by an extra allocation
-      kasan, kunit: pin test slabs by an extra allocation
-      mm, slab: refactor slab_min/max_order handling
-      mm, slab: introduce slab_debug=N
-      mm, slab: rework KMALLOC_RECLAIM handling of SLUB_TINY
-      mm, slab: make SLUB_TINY handling dynamic for sizing decisions
-      mm, slab: convert CONFIG_SLUB_TINY checks to kmem_cache_debug()
-      mm, slab: remove remaining compile-time checks for CONFIG_SLUB_TINY
-      mm, slab: add slab_tiny boot param
-      mm, slab: deprecate CONFIG_SLUB_TINY and reduce its Kconfig effects
-      mm/slab: drop __GFP_NOFAIL when refilling sheaves
-      mm/slab: handle __GFP_NOFAIL better with prefilled sheaves
-      mm, slab: guarantee kmalloc alignment for kmem_buckets_alloc()
-
-Xuewen Wang (2):
-      tools/mm: slabinfo: fix inverted numeric sorting
-      tools/mm: slabinfo: preserve the average partial object count
-
- Documentation/admin-guide/kernel-parameters.txt |   4 +
- Documentation/admin-guide/mm/slab.rst           |  18 +-
- include/linux/memcontrol.h                      |   2 +
- include/linux/mempool.h                         |   7 +-
- include/linux/slab.h                            |  17 +-
- lib/Kconfig.kasan                               |   2 +-
- lib/tests/slub_kunit.c                          |  36 +-
- mm/Kconfig                                      |  16 +-
- mm/Kconfig.debug                                |   2 +-
- mm/kasan/kasan_test_c.c                         |  25 +-
- mm/memcontrol.c                                 |  27 +-
- mm/mempool.c                                    |  27 +-
- mm/slab.h                                       |  47 +-
- mm/slab_common.c                                |  80 +--
- mm/slub.c                                       | 622 +++++++++++++-----------
- tools/mm/slabinfo.c                             |   9 +-
- 16 files changed, 561 insertions(+), 380 deletions(-)
+Reviewed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
 
