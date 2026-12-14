@@ -1,108 +1,78 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D33B2606A31D
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 19:58:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 67ADD606A31D
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 19:59:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dqRZcW7H
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NTeKlUGU
 Received: by kanga.kvack.org (Postfix)
-	id E57EC6B00EF; Mon, 14 Dec 2026 14:58:53 -0500 (EST)
+	id 8B9B46B05B9; Mon, 14 Dec 2026 14:59:14 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E2E9F6B05B2; Mon, 14 Dec 2026 14:58:53 -0500 (EST)
+	id 889D76B05BA; Mon, 14 Dec 2026 14:59:14 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D44A16B05B9; Mon, 14 Dec 2026 14:58:53 -0500 (EST)
+	id 79F906B05BB; Mon, 14 Dec 2026 14:59:14 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id AA9FA6B00EF
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 14:58:53 -0500 (EST)
-Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 3438F16051E
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 19:58:53 +0000 (UTC)
-X-FDA: 85543651746.04.E90DA8C
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 6333F6B05B9
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 14:59:14 -0500 (EST)
+Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id E72E9140E65
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 19:59:13 +0000 (UTC)
+X-FDA: 85543652586.13.2F0D8F4
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf02.hostedemail.com (Postfix) with ESMTP id 716AC80012
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 19:58:51 +0000 (UTC)
-Authentication-Results: imf02.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=dqRZcW7H;
+	by imf18.hostedemail.com (Postfix) with ESMTP id 18E571C000F
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 19:59:11 +0000 (UTC)
+Authentication-Results: imf18.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=NTeKlUGU;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf02.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf18.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797278331;
-	b=5LwrAJSOE1efW3ClejOPn0Y7V1zIilfUywYUqPr6BtYbyYNJFw9mBsaKugAWx+2OCezyxD
-	KxA4gkuhhGBEaf914hE7vbiSZLokl1zef7fcJE6c5vGehHIMVeZFZp2PQZBzsUv2YBoXX3
-	zwCYmRK/55dPn0cMcK6O38zE0KQzLQ8=
+	t=1797278352;
+	b=1DwYPQlqgh5/6JbrQ1r2M1jQVdgLs5x+5beavFAJ7iQuzC8p6SdtwCb4rIitZqFrTW1JYX
+	BtpaltKXbg73VlQBFskEacGjzMMAQEGhvPTmpWREAsrNGzLM6ZAa+mYDCkjmz5FoYVeLJW
+	4QNGEnh0KcwCxGMxmry2Q3o3GHetsgI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797278331;
+	s=arc-20220608; t=1797278352;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=5IYw404ir0nWwglI4ljCgrl1hWN0Zm4O+kH4u/QXzww=;
-	b=UAHJ9EytmTUw4YtGTH3+pW498dGSaQGu+ahNOJnPdlrNZ7k5rr8Qcz8LBLUpQxop3/Ff+k
-	aU1EImo4i+EjwPAsoNgHzNj16lbSmZm2askEayJXBn/fPjO0rBikF3LGiwICtS1HSLjpWk
-	pPdJ5G4cPcQaDDualtwz8FrA3OT1JRc=
+	bh=wDKT09z63/0MphWMR2tmdv5s+SgHGs8oNKxny3EAJSc=;
+	b=KquCLOhnIpGV29gCygP5Xijp64LGwU1L9FZ3uPiQX8z/KuvB+Slz2gSjrAfR2km3/KQzK8
+	I2m8j/jhi7cwNy537+7kMxIji9WVHhlQD6NFQzCVJT9q/NnW/cM8Vj6IZ6H6efE+/QdT6F
+	GrOeqemnAQpOBHUXali6SX94ZJ8348o=
 ARC-Authentication-Results: i=1;
-	imf02.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=dqRZcW7H;
+	imf18.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=NTeKlUGU;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf02.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf18.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id A20B9452A2;
-	Mon, 14 Dec 2026 19:58:50 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94E031F00936;
-	Mon, 14 Dec 2026 19:58:35 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 6788F40948;
+	Mon, 14 Dec 2026 19:59:11 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AF861F00936;
+	Mon, 14 Dec 2026 19:59:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797278330;
-	bh=5IYw404ir0nWwglI4ljCgrl1hWN0Zm4O+kH4u/QXzww=;
+	s=k20260515; t=1797278351;
+	bh=wDKT09z63/0MphWMR2tmdv5s+SgHGs8oNKxny3EAJSc=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=dqRZcW7HvSwTBfyHGQue59yMSaEMFFktSBTi+CBHhyCh/jhk8hCSuEbmt3cL8gloG
-	 PmPSgFqTy/K4v7v0sx0RrRmvoLFTEWbS5MUIgGSbXYhxsqpMWPOdGejYhdOvBVQLlO
-	 UUm/5zVA4SKVKsCqDgKvGr64rgpmIL+LhCuyjtexnyAVzaG1472ul6vB1zk3ZomPmE
-	 +xLwjYQh2sE152UCtnv+SPMLOKIA/zK1QDfo4Ao9BqfycMG3SL1g+VsR20P5agaLHb
-	 nWuri+/VFMpsIWsZFpzI5XPaMwA1q922ndp0q4tdwDWUaqB6Q3bhJkz8+CEYEptbGu
-	 iprf+tg5ix2uw==
-Message-ID: <25a5eda4-2793-4e50-9e9d-729790478af0@kernel.org>
-Date: Mon, 14 Dec 2026 20:58:32 +0100
+	b=NTeKlUGUj/pZZbO+cwPeStvUhG0x9m/by/NZarJPqbDqGvnNHSHG1dJEJYOdqVBye
+	 mqylSG0ER8BDrYO8gFaZAM4W2u98f0mBLkgH/jkF7wY8guXVkdqX7XPAZXQqJEr2YH
+	 kC9358ww7vk0eUWWywD7PDcW/SL0ePnl3yVhl4nSESU94DwCmj+CCJB4MBGGq5zEK9
+	 fJ9LTLcvJCD0vXYaZxanarnMfNV54kAmUqfJg39V+OWvHcVMhHbr2kq1EHObyBAg4j
+	 STrWejNCWfRJ9nS1c9NgP8t0w4z5RgeeyBalqFJ8eg2jsFv6TZVOAVAJLKOx1XkRNs
+	 +hH2SHvBhj96A==
+Message-ID: <7b8bb333-422d-4c21-8a19-5e650ea108ca@kernel.org>
+Date: Mon, 14 Dec 2026 20:59:07 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 09/13] MAINTAINERS: remove inactive zswap reviewer
-To: Johannes Weiner <hannes@cmpxchg.org>
-Cc: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>, Miaohe Lin
- <linmiaohe@huawei.com>, Naoya Horiguchi <nao.horiguchi@gmail.com>,
- Mike Rapoport <rppt@kernel.org>, Pasha Tatashin <pasha.tatashin@soleen.com>,
- Pratyush Yadav <pratyush@kernel.org>, Alexander Graf <graf@amazon.com>,
- John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>,
- Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
- Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>,
- Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>,
- Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>,
- Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>,
- Baolin Wang <baolin.wang@linux.alibaba.com>, Zi Yan <ziy@nvidia.com>,
- Matthew Brost <matthew.brost@intel.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
- Gregory Price <gourry@gourry.net>, Ying Huang
- <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
- Michal Hocko <mhocko@kernel.org>, David Rientjes <rientjes@google.com>,
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
- Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>,
- Roman Gushchin <roman.gushchin@linux.dev>, Chris Li <chrisl@kernel.org>,
- Nhat Pham <nphamcs@gmail.com>, Youngjun Park <youngjun.park@lge.com>,
- "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>,
- Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
- Kiryl Shutsemau <kas@kernel.org>, Dennis Zhou <dennis@kernel.org>,
- Tejun Heo <tj@kernel.org>, Yosry Ahmed <yosry@kernel.org>,
- Muchun Song <muchun.song@linux.dev>, Suren Baghdasaryan <surenb@google.com>,
- Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>,
- Rik van Riel <riel@surriel.com>, Jason Gunthorpe <jgg@ziepe.ca>,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org
-References: <20261214-cleanup-inactive-mm-maintainers-v2-0-01225afefe67@kernel.org>
- <20261214-cleanup-inactive-mm-maintainers-v2-9-01225afefe67@kernel.org>
- <ayAC7-5MFPK4wEyk@cmpxchg.org> <ayAS-KtHz67wcL-3@gremlin>
- <ba689d57-ead6-437b-a807-9fe896747bf0@kernel.org>
- <ayAgcJRaH1a0eI_T@cmpxchg.org>
+Subject: Re: [PATCH] MAINTAINERS: add tree for execmem, secretmem and
+ userfaultfd
+To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: Peter Xu <peterx@redhat.com>, linux-kernel@vger.kernel.org,
+ linux-mm@kvack.org
+References: <20261214-weirdos-v1-1-699b26b65b3f@kernel.org>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -149,21 +119,21 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <ayAgcJRaH1a0eI_T@cmpxchg.org>
+In-Reply-To: <20261214-weirdos-v1-1-699b26b65b3f@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam04
-X-Rspam-User:
-X-Rspamd-Queue-Id: 716AC80012
-X-Stat-Signature: bbjowyacpf6wz9s4tnr8s8f5bx1u891k
-X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: ijpbjj3to7otpxnc4du6thpfi5p55ck8
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797278331-580401
-X-HE-Meta: U2FsdGVkX18D55sOZw5IWm6QT7NhrkdjiudX91qCef9Oh0etj+aHW1ob626GZR1K3AuFD11+n6Fo066RL7GtrdnkuYPP6EU5zGmn6WdPCFZt5JLwVtC0dnwCxVU1erxi1/gv356+iEqknDXE/ubub14OiOrmVr7ffvpl4Bm3Z2SGd9YF2yiZ40fZkd+/iK5esVxzyy6F/qKDxyu6oBD4blGB7oEoZPMQiw+q4bo0zjtxbyenhpANFeR7pequlymdBmyE07JBdREKg1V090o1h4Bb1qECdWaGvb1tJckz+R6NZcY7ttUBXJC6B4D2sBLtBLZzlJkFfG04Ovd+nKOaai1LnpdJLA4z1I5Ytr1tlkL4S/dHGJ5Jm7p9vHemnwr2s2A/m7VZwduV7WhgugDOCOQuK5T8+zhdkYrL8GTTHXfjNdYmYWhgSWrOuKComkuatq/7UTTcYI6UaeIc5WXqzfxafHh8g+Ug5vikpoD5J+EZFpv62N0vjwa5jUEiJShfhVwhfK2/G1QFPTpUfot8/OhtBGlJKwFRG/VMBRzSC8b2rzoxkEToNKir4+BmbQTFkPhUX0vUqnETuggGx1AyEv8DrXSgGC7i+MgRQ6B834Q/q7spwRvPzkuxeff1SQivdEuZYOZwkJ5peeKIgp7pWX8a+RllxnFEGqPRXXFlL+CLyPgBjVTPZ+26/V7IhYle47lCphxzgH9pQDoVdQYFdRFL36v+4/hd2RMMQZctWJCcGcp0rKtaTtErEYJA4krPJrki9SQpFq3233w2emsvkM1MrMTXCv6/GUw27Ej2MBNd0XqqdXU4vyL1LHc3E8OvijN/WLnC43ppXTa/rcUKRd9txrhU9blNaNTz4bpqhEDos2Jc/e0dVZWdxVSDSKHkXHaoDbLDAQpuXLSrK6StQs4ckHNCNjW3Hs0evBiWmLlgxHP+zikTn1Pp2RGF8O8fbiPQN/xNUYSMwDZCSa9
- UOO0/Ldt
- tuf5NV+zxVkWVLG8e0yxpr4oYGRBGjTzFWrLk16mbkdblHvuBd0cgHVuuxq2wV1wcqQHbG9jfBNEDtvfuXDlmT3R18mUMyZxgXRVEg5UevYN0hWQGIFdOhNI6AgRv5R39/Iu7YhprLiWdZ6sOKk8crXhgNXH1PfjOiJ79f4j3VjHQm8g857NSuTtTrOGmUKjXbKaqM0Y39ZTi7jUPYLDeu+poV3H1C2RSslvjzmNTrD4Ha7EzqORqO+lBQAtncRyCgf9mU5Ua28mbuM/eqkQnmvPJ6lMlN1AwguhfO2ZYozTwj58ZKDvHXXWNFBf9BwkLd+iFMBFAM/zIpPB+Kp+wv4MfxxM7x8Bi1yXTWckaDNLp816fFDfjJyckpXC3nU4fAEjvXUq73N6ORgD9Aq67kth6TkfQ0QUwEIQZnRhd7SPVPWyGdVqoB1DoLpq4xNl+1kAij1nhm+gUZUgREd9H7/rjUwyjgFzbNQZYJRUIrreOhoGJhki8XezVyulujw3imLuGPglFKmjrN2o16Tob0YcATYKWF9GxwenwX3ow9qbEQy6ljszK7+g3kA==
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-Rspam-User:
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 18E571C000F
+X-HE-Tag: 1797278351-410086
+X-HE-Meta: U2FsdGVkX19t0ssCsSIhTzeeUokSItM5XsBtNZIo4XNJa67r8X961jWGDCzX2Wq/18euki4fNUrxApVMDVT9Movy01FC1PEYOJl3N7yjMlJYev1RbAbILYDIKUBObaULC15V8wStH7WdMgbLyJ8U8z7XjJd/nJtxtZs5/80B29196oZCXPKndtk/JviJ/nG6D6LgSC1IEZZNgtdS7zzgTjIDES35xG+ecmE3bXb5x6d7dgFhY2JwMkFfO01LUKbDSrUTMyQel1w8cBuApIjGQGn+dNQEQqxA2iZye18RPdXQazx861Ggnr98RfEV8K5lVODw6VSgJV/b/Suwvqg2Ri4XaESnMsm9kyGcmxXd4i7HRWvV2VPiIIKnmli549VZfkICojiTIDNgx2XcpgCQ1/rGb4lLLkbzMJKCp8LBBwtS0jrem/ibp8pTIpeVfcgx53Pp1KkAJr+Ms85gjEjMVAXFrwN16nXRDki5dYxLxoBYrAUKByYqGIcDwVyjZgXzTrsBN4h1Jbpy1fJGVP+kTeFZCRub61iWugHETidm0OBdxJKz2t7dc3wKuKRAcotsQ00NhWAw4MlU/t9dyUH7AV2V9JEcy9XvWpt+iu4a3kXAxMj6G8Zb23Oz0Z11gXJ8oZxoltqlt358CC/MYWuPB+9hWI/QkhY/Bpw+K/InGr2KOL40roF83h2/eSypyDaB3/pLMwxGqcJm+SxMeqVDAJrOuQr/WcJ/+h0wPVx28bE6brGRkdpQuDeWWAwuSLiiCrAvf1gb2LplZvXSjoWBTvNkWbAcdELkmw83PYhSV4QUubui112MzTtPSuk0IfjpQWNxIpM9dWm8in60cEBuAD2Po96q5jjgTudFHK/VBk5mshgSisZPN10r2qiKdE9kWGXreGDGTousapxzZNoEigQbUIgn5VdGdLxQKPyr+uSizlHHCos4osJuTxOi2F/e0MlrDEUiJ72Kyd0o4md
+ CpZCP8fx
+ TlycIa9WpBofQFr/pJALxl97jm2zYuwWVlqvn0HjPslFTdYp5ZcRFx5AUWKUMj2+0ZknnCFRZmunxR+rffe14nxSn4uYtf3hKc7IElVf79cR+qJ6dZEFqrA1eStgCavdMz0kmQCiGTnNV+j+hCgaGhpplk+nVHFgZI2FceUzKk/BqseN/N3UoseEXFI0i8s1pjeZ5PF5XFoBrNxbAgh5QwKE06p02qyfAhn++yFsj48CMNJNCS6FsSTxnvrwt0ZeRkEUXApwnanM2UzPYTwneUAeMmSb393LonCWcZNVB46MTJUWfhkW2tBEAqCli/0YPkHepQkcVWaFBRzBQE6FEukbwCxcOqElXDiD/DY+3ypp+8AeyvGxC7Hej6pow40vl7FPgGoGqEYKJ1EPqtF5mcC4LaJiahqy7SAVxM7/mrgkCLYhkaqgidxt5fL1rlyqmKKSrWNgVqUC3XpegGZXh7MjtGDPG7twsztsZt8t70jH7dOnrSXQi9ui5RLQlKBfXJ6Fk
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -172,26 +142,25 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/14/26 17:59, Johannes Weiner wrote:
-> On Mon, Dec 14, 2026 at 05:45:32PM +0100, David Hildenbrand (Arm) wrote:
->> On 12/14/26 17:07, Lorenzo Stoakes (ARM) wrote:
+On 12/14/26 13:27, Mike Rapoport (Microsoft) wrote:
+> I'm going to start picking patches for these components. They really don't
+> belong to memblock or anywhere else for that matter, but having a separate
+> tree per each is too much.
 > 
-> Sorry, let me elaborate. I know this isn't about judgement.
+> Let's put them all in a special tree in the mm/ namespace.
 > 
->> I don't understand why "that's not a risk".
+> Suggested-by: David Hildenbrand <david@kernel.org>
+> Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+> ---
+> Andrew,
 > 
-> There are multiple people on the zswap CC list. The risk of a patch
-> going completely unanswered because one person on that list is
-> low-bandwidth (right now?) is very small. The cost of keeping them is
-> small.
-> 
-> The cost of removing them is potentially missing out on the odd chime
-> in from somebody who is very qualified and competent. (Plus the
-> social/motivational cost, as per Liam's email on this.)
-> 
-> I don't quite get that tradeoff.
+> Here's the MAINTAINERS update for the shared execmem, secretmem and
+> userfaultfd tree.
 
-Let's see if they manage to even look at this email :)
+
+Lovely
+
+Acked-by: David Hildenbrand (Arm) <david@kernel.org>
 
 -- 
 Cheers,
