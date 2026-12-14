@@ -1,126 +1,99 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0CD03606A33C
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 14:32:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1013B606A699
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 14:45:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RkWKqnqC
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SeXgn66o
 Received: by kanga.kvack.org (Postfix)
-	id 227EE6B05BA; Mon, 14 Dec 2026 09:32:25 -0500 (EST)
+	id 21DAC6B05B1; Mon, 14 Dec 2026 09:45:51 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 1D8AA6B05BB; Mon, 14 Dec 2026 09:32:25 -0500 (EST)
+	id 1CE846B05B2; Mon, 14 Dec 2026 09:45:51 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 0C7D26B05BD; Mon, 14 Dec 2026 09:32:25 -0500 (EST)
+	id 0E4AF6B05B3; Mon, 14 Dec 2026 09:45:51 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id DEB416B05BA
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 09:32:24 -0500 (EST)
-Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 143631C47C2
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 14:32:24 +0000 (UTC)
-X-FDA: 85542829008.14.2C41F9A
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 99DFF6B05B1
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 09:45:50 -0500 (EST)
+Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 25E3A40AAA
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 14:45:50 +0000 (UTC)
+X-FDA: 85542862860.23.55F2D1E
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf27.hostedemail.com (Postfix) with ESMTP id 079B740015
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 14:32:21 +0000 (UTC)
-Authentication-Results: imf27.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=RkWKqnqC;
-	spf=pass (imf27.hostedemail.com: domain of mason@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=mason@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by imf31.hostedemail.com (Postfix) with ESMTP id 5CD5A20014
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 14:45:48 +0000 (UTC)
+Authentication-Results: imf31.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=SeXgn66o;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf31.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797258742;
-	b=xzA7ig92wjLIalvpqao6RDvx4nxyY5v+xiyusXlqbBhFKFOxwznxfekAXuhXYwJXeEHeMc
-	5vsfx/iqtnMNM+hJT0BO/vzVThRdCVXsY7/lidbJL8QDwFNp5gXXqHNlCjF3QbeapoOqsW
-	HVppI836ObueWTobxvQ3x217hWhMe0E=
+	t=1797259548;
+	b=zjTSN8i6mzwBra5cJbaypnh3+DEsaPS4WLKGNr0xdgJ67m53vcp8y3XIjEXIS0kr2mlnRk
+	94HGl8HSuaDpOYsUnf2QPRYVI7dHHpHpAWofifCjoZvn34GAYKDrULQhvU2i308jOpJuVi
+	Ni4OFU580i/U6n3P/DwnU3Frg7Mretc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797258742;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797259548;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=EjsYw814ZEFzzZ8FSRFEUr2t5Nijs3aD905a3ao/bp8=;
-	b=ZvBwRZdHjnIMWiX5239Xw2Up7nDnB6+VIOUOHhEMqCbLjemeVh5AkyFJfu5IrZBbAvScdw
-	kpMEMOZBqblQQIJ6dVA7Vy87qAlSrf57szk4Wmxemi6NP6hxM8Y6accBrTNI3aDz7qmohy
-	PZlTwYW/Mw2L+j4K0+xQqCwVEKL5Bhc=
+	bh=DqTMmfKUNRDnstfBU0jEkD5DRRlz8q0jKpYGf0ENvwM=;
+	b=P2B4E/GoLPRDw41nzB4TVnDt1QWr6ml6RTbi0KZDA3YbtodsvFEIXr51l1MgbKOxTnWSEX
+	Al1SuJwHbHcgx8wa6fhZ+vRLcRJj0GXe6KXhDAVOJ+HFV4yAGon9I0tPjMIvFThK5yP5b1
+	zoyu7/uv7DVxNXibJcBH2Qxb4Xm1LU8=
 ARC-Authentication-Results: i=1;
-	imf27.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=RkWKqnqC;
-	spf=pass (imf27.hostedemail.com: domain of mason@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=mason@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf31.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=SeXgn66o;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf31.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 932C760D5C
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 14:32:21 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B2671F01565;
-	Mon, 14 Dec 2026 14:32:21 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id D1A23621E8;
+	Mon, 14 Dec 2026 14:45:47 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D56141F01563;
+	Mon, 14 Dec 2026 14:45:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797258741;
-	bh=EjsYw814ZEFzzZ8FSRFEUr2t5Nijs3aD905a3ao/bp8=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=RkWKqnqCCUCPqbThUQtWDiPyOqNpUqS/MVMMOHBg6ZcDUzal2LVRBGJ0fQgqgYjqh
-	 fN2YHnZQsSYEA3YOExprqBoelbRFpRwZ3un+pllJFK0rKWPSAqgvN0OdvRLpel26Ix
-	 YXxNsyi69+cHB91xzEMoOkAhG63Z2CNPogXY/ahVj/49jnm++oGsjScM9S/5ib17Uy
-	 fHRHCFaxitC3Ygr6++y+t19cln3XfOqsBU2FkYFlIog2XcciEmF9PFpKaIU5/X0b+Q
-	 X+DP/Z+ki7E2u0h6VbLVD73elYXJSbtff0XFCgM/HQ2FyA4lYQOR/8c/tqtmUU7kYj
-	 n2ofXnwENck6w==
-Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfauth.stl.internal (Postfix) with ESMTP id 9F0C0780043;
-	Mon, 14 Dec 2026 09:32:20 -0500 (EST)
-Received: from stl-imap-13 ([10.204.2.104])
-  by stl-compute-04.internal (MEProxy); Mon, 14 Dec 2026 09:32:20 -0500
-X-ME-Sender: <xms:9P0fazCf8oC6HMowl_PZ7xl-zX2qZiZHbgFet2GBckdC-ENFsVANoA>
-    <xme:9P0fa0W7IR7z4msEcTzNjRKiYoPI0N2wayMw30E9H052axUk_YNyL7kRebB2p4Kqo
-    VC68EGfmNEf0_5qt0droDCo0Ib9OgOzWxCKLV3Cce8Fqf_OeMADOQMyXw>
-X-ME-Proxy-Cause: dmFkZTGr48qwaKQ5m/icIHgmZo82UkzBFNYTmplzjRb5A92GZB7BXi7hp+hoL8TlZRQSls
-    MqysUJtxfcuP9vjxepKoIMVvzk49+0QwfqdBU+gJNPJmq/jdQrI6cw+8sjdMdwn/vPYuAP
-    +LI4t+kFBme4J7MbrWxNKD69FH/C9y+BMvW8396rrHak0k9TF4P3UaDe3wSsTZy2PYlzG/
-    C/B88rV4V/CRx2LP940miWPzddOKTQUEQB7mUAt5EEMGycJfEp/g6JMl9Ymfn/1cPpI5/q
-    /0IDb/r0Nf1nGoBn9y6ZUwEkK8O2nmfkXdMhc+dqkFlNRUWOw2ULUPsP/XuJOnWhK8nXk6
-    yfNTRGjrNNIeQXwEhjBS4hpVEtqG+TYE7m9URL1SUV+3FXfoau5WEHT6QDB1I1S+AQdHof
-    +fY2iU+L6yZ+k1gBSFdVppP6YZLgYV8bPi0ZE+byynJQGc2K3wWMBJg7kM0/eU8TeWhWUQ
-    zglAz1ForpOzg40Ky2DaDQcSwwJ3aklQxrbMf1L1I9zWKwstFclzpEOdKB0FSNruzkhmbg
-    Ylo70cdOZ3hH9UVIrI7mYBRmOsYwoUI3fjFFAOrSAsHnpCmVpo9Jo+/YXswfoBJn/tTcJ6
-    0K8XlBHR9BSupkNZ1ALQLUu8RISAwphmxMHeoIGgi9Emj+1LyQduRoANuvqg
-X-ME-Proxy: <xmx:9P0fa47_lAn8PNoAcELgHXuF8SjdwT9EYfLzTjfYxPc2qhjKSoIRiw>
-    <xmx:9P0fayA18df3flWN4prdO2ydeBSYPHbWsDUpgUeVUQAyBWo7IdHHdA>
-    <xmx:9P0fa29shypaE82IOx-3JR4l9117uIGLvdJULrUGOMneNeE-IJlAIg>
-    <xmx:9P0fa9Fj01GZzmoCkfdjQ8ZqNwRONI8PDGEpOSQIN4Y5oAXbinVWVg>
-    <xmx:9P0fa4RnS4KU2JGw-M3msyNrjLZkVM599AwLPLYloXWpfkfzZIOhg8pP>
-Feedback-ID: iccae4b50:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id 73A46F6008B; Mon, 14 Dec 2026 09:32:20 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	s=k20260515; t=1797259547;
+	bh=DqTMmfKUNRDnstfBU0jEkD5DRRlz8q0jKpYGf0ENvwM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=SeXgn66oyjCT0w5t23tSO7h8vZxDmtJFwoBYyu038CZqPyVBEdM0TnLIlo8EVuJ2I
+	 C/dhowkuLGLQ54R8R2yL1h8uZrmPpbED/fOxajQkcmfKIyvb+Abp0s4avdtQiA8jY4
+	 PQd7cw7UJQj+Gv3bV1nYKtXgK5fYSm4UaNPP5ygSVD9l7ZGhevgqHoh02TMiWV6pJS
+	 OX5TyFUeXmdwwidEGg0jsnM9OJdrwt7ivYyRUQGiNYojPYsjSDRyhWiCn0iu5UbDhF
+	 wNcz96ql9hyz6KIeD8LjpBbMxBLP8mJHT7zIrCXdUZl8dzHtyE6IlcVl470vqdZQXd
+	 BV9xvu5Fw43Cg==
+Message-ID: <sashiko-outbox-268748@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net-next v3 3/3] net: multicast: account device records
+ created by sockets to memcg
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Yingjie Wang" <x-professor@outlook.com>
+Cc: "David Ahern" <dsahern@kernel.org>, "Ido Schimmel" <idosch@nvidia.com>, "David
+ S. Miller" <davem@davemloft.net>, "Eric Dumazet" <edumazet@kernel.org>, "Jakub
+ Kicinski" <kuba@kernel.org>, "Paolo Abeni" <pabeni@redhat.com>, "Willem de
+ Bruijn" <willemb@google.com>, "Simon Horman" <horms@kernel.org>, "Johannes
+ Weiner" <hannes@cmpxchg.org>, "Michal Hocko" <mhocko@kernel.org>, "Roman
+ Gushchin" <roman.gushchin@linux.dev>, "Shakeel Butt" <shakeel.butt@linux.dev>, "Muchun
+ Song" <muchun.song@linux.dev>, =?utf-8?b?bGludXgtbW1Aa3ZhY2sub3Jn?= <linux-mm@kvack.org>, tj@kernel.org, mkoutny@suse.com
+In-Reply-To: <20261213144523.2577371-4-x-professor@outlook.com>
+References: <20261213144523.2577371-1-x-professor@outlook.com>
+ <20261213144523.2577371-4-x-professor@outlook.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-ThreadId: AnGefZkeHgAJ
-Date: Mon, 14 Dec 2026 09:32:00 -0500
-From: "Chris Mason" <mason@kernel.org>
-To: "Christoph Hellwig" <hch@lst.de>
-Cc: "John Hubbard" <jhubbard@nvidia.com>, "Carlos Maiolino" <cem@kernel.org>,
- linux-xfs@vger.kernel.org, "Darrick J. Wong" <djwong@kernel.org>,
- "Dave Chinner" <david@fromorbit.com>, linux-fsdevel@vger.kernel.org,
- "Jason Gunthorpe" <jgg@ziepe.ca>, "Mike Rapoport" <rppt@kernel.org>,
- "David Hildenbrand" <david@kernel.org>, "Peter Xu" <peterx@redhat.com>,
- linux-mm@kvack.org
-Message-Id: <1797240275.4.3102.0@kernel.org>
-In-Reply-To: <20261214065427.GB7743@lst.de>
-References: <20261210190441.31702-1-mason@kernel.org>
- <20261210190441.31702-2-mason@kernel.org> <20261211065803.GA27134@lst.de>
- <9603d0b4-ef29-4b14-a2e3-7f25a6a3462c@nvidia.com>
- <1797043635.1.22966.0@kernel.org> <20261214065427.GB7743@lst.de>
-Subject: Re: [PATCH 1/2] xfs: don't retry unaligned dio on every -EAGAIN
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Date: Mon, 14 Dec 2026 14:45:46 +0000
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Rspamd-Queue-Id: 079B740015
-X-Rspamd-Server: rspam03
-X-Stat-Signature: 9t6rowm5e91yh9ir43u3k9wozrmjjbm6
-X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Queue-Id: 5CD5A20014
+X-Stat-Signature: ymfxdnyuqfwxkzt6g49t4cfhwmywx8hq
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797258741-17123
-X-HE-Meta: U2FsdGVkX18Z6o3CMaq6AJ5LIh5BP7YYMT20M/44X1vtHpTutzRu1SErqeuLTEzWaQszKE8HQRea+8O8IbkUfw7zAVKo8ireZko8jQr93Nazq83siwviB+s7taASW1d7cnQctALqNqTbYO80zd9lAygmCQ133M4d1bekJsHRKB1kqLLhWFPF0mI87vh7J/3pLGXwgS5/Fs2T1HWkET9j32AqPb+46AzCOpI7y2QL9n4riHTilKACAdtlaHSv0mhwHW0HqWpCT+6pyY5c3LDnaASR8QEi0lkYkdIIiUMU/YFiFw1BfX8AZEXPTc4JadlTGC1lRG60XLNPbk3T6DhbdkqYxF8ee00upZAAIgl8crJupk5Aol7xgroP345A0msLrIPAUYG4+AzybHmWMRrt0cuD1LuwhYFliNwGx+877+zrvhyNtHy6+lXoVQNKrDKegUutn0uNq6m/IQf4AX3ZdV28hXT87AlKEDBCgL7AzqGpo+euAm3N8V8jBsEsLnK9p4az1w0LxK35HUkGWdiCLSYmq0LTKoQJJ4GYL1t3eg3lZq7Pnjtq7HC2UJ41Hr5hEnyvJZuTIe8Rycd09Lw4o26CX2ntRgnHo691aJSXF+Er9ALsa0OYbwDAbUNXnlzjooV6a55DahwoBmAdVQco8on/z1BMmR0PSmUY3jv0P6/ph2dv3V5vz63WajT6P90tGygT3N5tbbUIxlEmJei6A2i42RTKiS/XpXJvmuxQOqK/0dHcCX1Fbcjh1orJcaKmM0QU1OwIfmOOn9xFgl3umtM+aJ3JoVTtpk3y7ysR8AWroUsu46WXGPxjQ6v2nz/ISj9OPHoZvcjUCm2KvCEAhVErK2hJh0S8DBBpYdDseikbVYo42VZ7SRvMXjsE32+yVbqB2TAxci8BwuOqI5cpahhtpd3+0Pbw9rAEkJC67oLd0rnLHV0pGJA8E5vcegivreW3Fq8Mmtj2DkrguTe
- rABL/2Xo
- cZRd9PnyADNNyJB8eeMsqRcmXdEdX4nh6Jb3UnTTSEYezmTfJKLB2J78F1J+ZSUZG1GmY6b4nstyZaBeFkX/JLCxDe87pio5ND9xrVjdrUg3fPtq+VBU1QMZV+vLsLXhkwGQJ/hftTKFRCyHPIXEB9QxOpHsmIFbadU5jobWlH1q3hVWG7xKDnKFXpmfJ2kqwHnyfX0Jq3smhd5UHnD1dgQi5YVxQjgdR42QJauUez75WOpOYG3uOpFRR9ElFoPsMoWbqBVGKJeWc32o6S4+h1FczWX+3urMHyeHs5NvdW/T38psJrZ1klrrwc6pdt7NxS3KhGNHZrbexMhdlqYENemUVjTM/TwmVIV5lir2GNiClMXlrnJGTIZWASNj1V6xKsmFKejZEia/7kV/pjt8sSSOnaPWmjlSoWLThjg8A7MKPCSo3fYnOsA75IdQyCc4+pFlGga7EcwKV9mzxsHfY4FXq962TyUj7JzWm+rJSay5skKRsP1+z82wL0vUlsQVMpkTLF1xT1EZD5KkxfbsFWmpMi+12YV2fpZU2hBD5+Q1Y0Qw=
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	TVD_PH_BODY_ACCOUNTS_PRE autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1797259548-363947
+X-HE-Meta: U2FsdGVkX1/L+yBxvEgymz+jFhr2+PgrV5VMIf37lYW89H6Y6EMeVB0br5MeRSMM31GlqdY5AnD3/pmUIlhh22eLsnPf/VbmNFSVk5yZ4qQ4MM40I3rX7wUdxNVIg6GMi/KK1W4w74kvPKEKXp07g0aLeyvn+Np+2IIUAIjNwdQati0w+Zhh99NZ86Hycn+ECFV2DZMLcpKD/z6iW6eaWma2P/PHMmtmzpfJnD1/qe+TCcw4WSpHPn+8pCwekgZbn4hctG72Dj/tjShQ/UetwbvBZl4tA3uesxRP/Tw8e6c/k5NnAyE8otuzBXWAegw/zR2qFly6M9Ww0ajam3FKNsPZqYczdardSfQ0YBlJcGgyyeWxcJSD54SYgNxlOrFlOUxXh9I8vh+dvcNc/1HxFcD7cCYU8oWqtlTuxl6AJHT/8dxNaOmhlm/vd0FDKCZ9ZRsDldrpoZCclqC9P8dtLmi8Wa0fI3r1QvrcSjeflSBDLMLN5jfyrBiF07H2DBWk7lcQRnIgGBBfqOW4yYfkADSHDZz1MNbNfbmk3QenpjII4xneb2kDU7dYmiOhoQSJjqx+UdAyYd6ZVgHqjhxOQ6iZ7a2N0RQKNYUGNQqLMtHnluQmEMmsc/Wu/5lJedXHRJRBrnZ9gEm+V+SLa2s6fWXsia8XHz9JiRPilqY4i01OUNBa/78TSJ08+CgMAkgI88cjOGcj/gHsunNqXQViU8y0qH2GS0i0iXSeSHnwNm6/0FXk5rmA4HLimAYjXrvbSXkrkJGHNhQFPD8nUbDC6g/vsKUYQMed3H6NQHKN5pzqRqRYnsEHXOvFUQb62GN3Oe8pgHo0Lm8peLT8zPfV1kGwPdIQTYU9Zrw/pwQpmPzYN+jIWmd+A94a7c7zDvX0NPdwkz8N0j8Zd70gCDjemdgT23eATn6mBCtoYhlpwRgypC1dj+M9z/9sr2Mc7UqtNqWOGLr2kQhku5fuwsA
+ 4OGuxcrL
+ gb71AP44Z4W7e4fIneZRLNw42/DyO0NQdKi4U9wD5EmzD8WVMzh95B+St6Xd0RpPTPP31zAM1cnoqZeY3ktetC3xhWIpDUodYRaW0Et0sXTWxrP3gf8iYDvMnfMzdMKDcBi6NZNJoIcbV7T7xZXtrfzv8IkcRqz8z3TfZDPzhnecP0EwI1GYhXE8oxPK5hLufJqgmUux+XpN8l09vuR0b6u5s/0d930Zl3nOE7MOrQ+E319rpCePH8w+ML0MnSrtKW2w8UgVeRCNwUgVJlBeoMwcdbN1Wilh2P3ye20mry7V6azQEZGmxBkROH9bJBHkF2PWWml/4eSIBUv22R8cfzP6fIOfQ2yWYVgA/Ys3jXyGqHP/XswwEJRlVjuU/cwdbjSujiR/+RuWNMFpFejMkigoj013dPWYqq0BzW6kM1Rksd35U64vu7kl7mtASmJY1Monc4kSioNkzGrHVbDTVeyMs2CTPIJfih2+Y3APZKrMROz5A/1myZe0UfGtbTysEr0tvcIEPtEqzWAMds4Wd5x8Pj7vxJv2bsm35PVajHxZ49a3qTENHgjSO5aaC7EWKZqMeOIw3YYc2oe06X8YwPEilWQkNXf2Q1T4RWJYNtUYThGO7Y/pqRoG7sPvQrYAU+yYYsDvAbrPBQXfcW7jr4K9HKcvqiiVBvapoph+lGRGa//4K1FaPO1+q2pTfwZA2zRg1Pp+syLjYimCjSWYkRhI+ESkhtc9ZBj4gYZ/R+MaOIhngmnS8VoGLDTDdBzEriDjtn7H3AHzqludOLet4iLufEJY7wX6Vgphsdmw+xAS6D02urjFWN+s6hlGJv8ml5Sva6Fi7cgLLR0qMxMvrMpHzRC3RnuJ5JVaC
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -129,42 +102,155 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 14, 2026, at 1:54 AM, Christoph Hellwig wrote:
->> XFS still needs its own fix, since
->> a ublk server can return -EAGAIN too.
->
-> You mean a BLK_STS_AGAIN return on bio completion?  That's actually
-> not valid - the block layer only allows that when REQ_NOWAIT is set,
-> and xfs only sets this through the iomap simple read path which
-> should handle that fine.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] net: multicast: device-down tombstones bypass memcg in
+  ip/ipv6_mc_down()
+- [High] net: igmp: blocking memcg pre-allocation loop in
+  ip_mc_add_src() under RTNL
+- [Medium] ipv6: mcast: GFP_KERNEL_ACCOUNT loop under mc_lock in
+  ip6_mc_msfilter()
+--
 
-Yeah, but nothing enforces that today.  ublk hands its server's errno
-straight to errno_to_blk_status(), and loop does the same when its
-backing file fails a read or write.  This patch makes it an I/O error
-for bios without REQ_NOWAIT:
+commit ef309eeee6606b81cf89a79c8d9f56fc450dc184
+Author: Yingjie Wang <x-professor@outlook.com>
 
-https://lore.kernel.org/all/20261214091556.2677-1-mason@kernel.org/
+net: multicast: account device records created by sockets to memcg
 
-And here's the GUP change as a patch:
+This commit charges socket-created IPv4 and IPv6 multicast device group
+records, source entries, and deleted-record tombstones to the caller's
+memcg using GFP_KERNEL_ACCOUNT and GFP_NOWAIT | __GFP_ACCOUNT.  It also
+preallocates IPv4 source entries outside pmc->lock and propagates group
+allocation failures from ____ip_mc_inc_group().
 
-https://lore.kernel.org/all/20261214091555.2661-1-mason@kernel.org/
-
-In the bots' tests, those two fix the v7.4-rc6 regression without any
-change to XFS.
+> diff --git a/net/ipv4/igmp.c b/net/ipv4/igmp.c
+> index 27ba0cdcc3424..20ac35e8b3fbe 100644
+> --- a/net/ipv4/igmp.c
+> +++ b/net/ipv4/igmp.c
 
 [ ... ]
 
->>  	switch (error) {
->>  	case 0:
->>  	case -EAGAIN:
->> +	case -EINTR:
->>  	case -ENOTBLK:
->
-> Yes.  Can you send that as a separate patch?
+> @@ -2265,14 +2268,25 @@ static int sf_setstate(struct ip_mc_list *pmc)
+>   * Add multicast source filter list to the interface list
+>   */
+>  static int ip_mc_add_src(struct in_device *in_dev, __be32 *pmca, int sfm=
+ode,
+> -			 int sfcount, __be32 *psfsrc, int delta)
+> +			 int sfcount, __be32 *psfsrc, int delta, gfp_t gfp)
+>  {
+> +	struct ip_sf_list *new, *spare =3D NULL;
+>  	struct ip_mc_list *pmc;
+>  	int	isexclude;
+>  	int	i, err;
+> =20
+>  	if (!in_dev)
+>  		return -ENODEV;
+> +	/* new source entries are linked in under pmc->lock */
+> +	for (i =3D 0; i < sfcount; i++) {
+> +		new =3D kzalloc_obj(*new, gfp);
+> +		if (!new) {
+> +			err =3D -ENOBUFS;
+> +			goto out_free;
+> +		}
+> +		RCU_INIT_POINTER(new->sf_next, spare);
+> +		spare =3D new;
+> +	}
 
-Sure:
+[Severity: High]
+Can this GFP_KERNEL_ACCOUNT loop stall host-wide rtnl_lock() in memcg
+reclaim and throttling?
 
-https://lore.kernel.org/all/20261214091555.2643-1-mason@kernel.org/
+ip_mc_msfilter() calls ip_mc_add_src() with GFP_KERNEL_ACCOUNT while
+do_ip_setsockopt() holds rtnl_lock().  In a user and network namespace, an
+unprivileged user can raise per-netns net.ipv4.igmp_max_msf and
+net.core.optmem_max, then pass a large source list to
+setsockopt(IP_MSFILTER) from a cgroup over memory.high.  Once charges cross
+MEMCG_CHARGE_BATCH (64 pages), try_charge_memcg() synchronously runs direct
+reclaim and schedule_timeout_killable() for up to 2 * HZ per batch while
+holding rtnl_lock(), freezing network management across the host for seconds
+to minutes per call.
 
--chris
+Because this loop also allocates all sfcount entries before checking whether
+pmc exists or whether the sources are already in pmc->sources (and
+ip_mc_msfilter() calls ip_mc_add_src() before ip_mc_del_src()), repeated
+filter updates on existing sources allocate, charge, and immediately free
+sfcount entries under rtnl_lock().  That lets an attacker repeat the stall
+with zero net memory growth and can trigger spurious -ENOBUFS or OOM kills
+near memory.max when no new device entries are needed.
+
+[ ... ]
+
+> diff --git a/net/ipv6/mcast.c b/net/ipv6/mcast.c
+> index a9f2e474fad05..0dcc4501df177 100644
+> --- a/net/ipv6/mcast.c
+> +++ b/net/ipv6/mcast.c
+
+[ ... ]
+
+> @@ -574,7 +576,8 @@ int ip6_mc_msfilter(struct sock *sk, struct group_fil=
+ter *gsf,
+>  		}
+> =20
+>  		err =3D ip6_mc_add_src(idev, group, gsf->gf_fmode,
+> -				     newpsl->sl_count, newpsl->sl_addr, 0);
+> +				     newpsl->sl_count, newpsl->sl_addr, 0,
+> +				     GFP_KERNEL_ACCOUNT);
+
+[Severity: Medium]
+Should ip6_mc_msfilter() avoid blocking GFP_KERNEL_ACCOUNT allocations in
+ip6_mc_add_src() while holding idev->mc_lock?
+
+ip6_mc_msfilter() holds idev->mc_lock across ip6_mc_add_src() ->
+ip6_mc_add1_src(), which allocates a struct ip6_sf_list with gfp for each
+missing source.  If net.ipv6.mld_max_msf and net.core.optmem_max are raised
+above defaults, a task in a cgroup over memory.high calling
+setsockopt(MCAST_MSFILTER) with thousands of distinct new sources crosses
+MEMCG_CHARGE_BATCH and sleeps in try_charge_memcg() ->
+__mem_cgroup_handle_over_high() for up to 2 * HZ per batch while holding
+idev->mc_lock.  Any concurrent rtnl_lock() holder calling ipv6_mc_down() or
+ipv6_mc_destroy_dev() on that interface then blocks on idev->mc_lock,
+stalling host-wide rtnl_lock().
+
+Preallocating newpsl and the needed ip6_sf_list entries before taking
+idev->mc_lock would avoid sleeping in memcg throttling under the mutex.
+
+[ ... ]
+
+> @@ -2811,7 +2822,7 @@ void ipv6_mc_unmap(struct inet6_dev *idev)
+> =20
+>  	mutex_lock(&idev->mc_lock);
+>  	for_each_mc_mclock(idev, i)
+> -		igmp6_group_dropped(i);
+> +		igmp6_group_dropped(i, GFP_KERNEL);
+>  	mutex_unlock(&idev->mc_lock);
+>  }
+> =20
+> @@ -2828,7 +2839,7 @@ void ipv6_mc_down(struct inet6_dev *idev)
+>  	mutex_lock(&idev->mc_lock);
+>  	/* Withdraw multicast list */
+>  	for_each_mc_mclock(idev, i)
+> -		igmp6_group_dropped(i);
+> +		igmp6_group_dropped(i, GFP_KERNEL);
+>  	mutex_unlock(&idev->mc_lock);
+
+[Severity: High]
+Does passing uncharged GFP_KERNEL here allow an unprivileged user to pin
+unbounded tombstone records outside memory.max?
+
+In a user and network namespace, an unprivileged user can bring an interface
+up, join multicast groups within memory.max, and bring the interface down.
+ipv6_mc_down() calls igmp6_group_dropped(i, GFP_KERNEL) -> mld_add_delrec(),
+allocating an uncharged struct ifmcaddr6 tombstone for each group in
+idev->mc_tomb, and then stops mc_ifc_work without clearing mc_tomb.  Closing
+the socket frees the charged records, and toggling the interface up and down
+again before the second report firing leaves the orphaned tombstones pinned
+in mc_tomb with zero cgroup charge until device destruction.
+
+ip_mc_down() -> igmp_group_dropped() -> __igmp_group_dropped(im, GFP_KERNEL)
+in net/ipv4/igmp.c has the same uncharged path for in_dev->mc_tomb, as do
+ipv6_mc_unmap() and ip_mc_unmap().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213144523.2577=
+371-1-x-professor@outlook.com?part=3D3
 
