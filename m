@@ -1,96 +1,100 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 92147606A334
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 12:27:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 88BBE606A32D
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 12:41:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oJTZog3c
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WXSTDedL
 Received: by kanga.kvack.org (Postfix)
-	id B1F366B05B2; Mon, 14 Dec 2026 07:27:34 -0500 (EST)
+	id 8F5B96B00EF; Mon, 14 Dec 2026 07:41:51 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id AD0626B05B3; Mon, 14 Dec 2026 07:27:34 -0500 (EST)
+	id 8A6536B05B1; Mon, 14 Dec 2026 07:41:51 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 9E61E6B05B4; Mon, 14 Dec 2026 07:27:34 -0500 (EST)
+	id 794B96B05B2; Mon, 14 Dec 2026 07:41:51 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 80A6B6B05B2
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 07:27:34 -0500 (EST)
-Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 9B53B160366
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 12:27:32 +0000 (UTC)
-X-FDA: 85542514344.02.E128748
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id EC8CC6B00EF
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 07:41:50 -0500 (EST)
+Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id E8E76A84FB
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 12:41:48 +0000 (UTC)
+X-FDA: 85542550296.22.767566B
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf06.hostedemail.com (Postfix) with ESMTP id E1AD618000F
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 12:27:30 +0000 (UTC)
-Authentication-Results: imf06.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=oJTZog3c;
-	spf=pass (imf06.hostedemail.com: domain of rppt@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=rppt@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by imf21.hostedemail.com (Postfix) with ESMTP id 4D5C51C0013
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 12:41:47 +0000 (UTC)
+Authentication-Results: imf21.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=WXSTDedL;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf21.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797251251;
-	b=IMAb8XWTYSd7eVfK1kTBG8ft/1P8LzfHcdN1PvIqaPbEv3c66teSawUcFOibKY14S7VsCC
-	3mNxkYS+DRjbk7i0icOr0unxVpkoy8g/Fpbwlyy5m/4G2JKqqI8DaPFVuMaUKr55LukVBc
-	w3r/ZKWRzZoB6ixZvj7pLxiqJWVwyLM=
+	t=1797252107;
+	b=1zx+HR3jV3t8dwc9aq5SNNH2JyaOtZs9KkwqGVanXkCThTmRZy59BHct1lbhldJoveUFVu
+	/MFlVouwSuZpcHBeIwRIwoG4YX69r9x4uGdKBWhlHkE0OO5uKrYMnpTFgpHwEDBwP/s8mI
+	9Qyi7UbMi/Bdoz+aZJvXfR0hnnEHo7g=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797251251;
+	s=arc-20220608; t=1797252107;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=134rk8LjDx8Rc7VVPI2mrQQAZEKEV7L7CVr7SST6gdw=;
-	b=7EdWlzWvatD6uZkm2LV0WvL3jdq6i+TUSzX9KQGVjpzT/RpvKIx+NMmQC3K/2bBz/YWc/5
-	VXsVZkql5/GIAfj43j9JXhx6UGczbF3RT1IVGpMja8ZDPdd2UK60oVsi55N06e8Lrj1qXR
-	p67axa2uGWbhwSyfJwAFKmuCAl37HEw=
+	 content-type:content-type:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=MIUv2WSBPKEQ7SnQg4ie8P/TtmUhnGIr4u8XP6WbGHQ=;
+	b=SEIoWSIJkl9DBumWCI4ker9+rj2gy+5oI0KECNBEZdbeW5x/WPPKWzQ8cYFln826qBngNK
+	X+ua9oTQJhEUee43KvgHZDQeOgXCJP6T8J+Och3BobPWnjXdOZpIu6upybNkQz7n8YVBXa
+	TEht6UjahGyRQMgDqwu3cJU4XG+JHbM=
 ARC-Authentication-Results: i=1;
-	imf06.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=oJTZog3c;
-	spf=pass (imf06.hostedemail.com: domain of rppt@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=rppt@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf21.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=WXSTDedL;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf21.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 15D88605ED;
-	Mon, 14 Dec 2026 12:27:30 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A2BB1F00936;
-	Mon, 14 Dec 2026 12:27:28 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id C597860234;
+	Mon, 14 Dec 2026 12:41:46 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 801B61F00936;
+	Mon, 14 Dec 2026 12:41:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797251249;
-	bh=134rk8LjDx8Rc7VVPI2mrQQAZEKEV7L7CVr7SST6gdw=;
-	h=From:Date:Subject:To:Cc;
-	b=oJTZog3cHpKSeTho5ZSYRwrXomYIqpKHutQpzQIrffyxniDvndb1CxQNADjsz89uA
-	 Ga9NOGrRE51NGe0jKvrSHaNoKTIvFp55pZ+RgfZf9wR9Uxhmp86usxYYSnookbLLVF
-	 mFbn8Qtl5E+peLQzlkGdPKDMkIiaWNYfKQcCL85MynC6oDSlKNdFqwcF3V2jh8OXCO
-	 CfdHEUfNLejxgwjufM7EMFMLyrOoj1kEORDxgQ/VEsgF8gDs9rYhcZaKeweBD5D4mw
-	 uahqZqWw0e8IWpJPwCRbG6rpFPc7R9zJ3l9fRgM0COxKOMaPMzvqoF5x6M8uUS8KJu
-	 Y6t0C3Q7+UkEw==
-From: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
-Date: Mon, 14 Dec 2026 14:27:25 +0200
-Subject: [PATCH] MAINTAINERS: add tree for execmem, secretmem and
- userfaultfd
+	s=k20260515; t=1797252106;
+	bh=MIUv2WSBPKEQ7SnQg4ie8P/TtmUhnGIr4u8XP6WbGHQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=WXSTDedLYjb5b2B8tVJFpCP3p0+Q7+0VHhx5Gx+LBYAShioasLZ1SywRJfSnz6doq
+	 RoviTy8dBSNNw0ko5L6CagqrOt6qeZTWjO2W+rtZ5Sj+eUG9KNX5hDz8DQxfdILlmt
+	 VVU6hV4qLRzcIYTViVEYtMpQtFlENHKfYFLNIOPRwroJ9BmZVaXGNeiS3eVn0r7Eql
+	 18+QN29OKtDXVL1hxivDvEYg5geYW8wUGlnAHZiutMmGsagwovSuDWATrfOy6sIWow
+	 j3YPMU2ABk/kbC09WVsBBcUbLO5PYNVlfm+b/nr+7yzfWg6vET1swqmRnEmrLju+ho
+	 I56b6d6DI5Uqw==
+Date: Mon, 14 Dec 2026 12:41:36 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Suren Baghdasaryan <surenb@google.com>
+Cc: akpm@linux-foundation.org, david@kernel.org, liam@infradead.org, 
+	vbabka@kernel.org, shakeel.butt@linux.dev, pfalcato@suse.de, jannh@google.com, 
+	rppt@kernel.org, mhocko@suse.com, hanchuanhua802@gmail.com, baohua@kernel.org, 
+	wangzicheng@honor.com, ast@kernel.org, song@kernel.org, jolsa@kernel.org, 
+	ihor.solodrai@linux.dev, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, 
+	memxor@gmail.com, martin.lau@linux.dev, yonghong.song@linux.dev, 
+	emil@etsalapatis.com, brauner@kernel.org, jack@suse.cz, adobriyan@gmail.com, 
+	corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org, 
+	linux-mm@kvack.org, linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-fsdevel@vger.kernel.org, bpf@vger.kernel.org
+Subject: Re: [PATCH 1/4] mm/vma: do not drop the RCU read lock in
+ vma_start_read()
+Message-ID: <ax_iNXG7NLCezZ9v@gremlin>
+References: <20261214022125.150073-1-surenb@google.com>
+ <20261214022125.150073-2-surenb@google.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-weirdos-v1-1-699b26b65b3f@kernel.org>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWM0QrCMBAEf6Xcs0ETRdFfkT5cktWekFRy1Qql/
- 26ij7PM7EKKIlC6dAsVvEVlzBXspqMwcL7DSKxMbueO1tmDmSEljmosomM+nYE9U7WfBTf5/J6
- u/Z/15R8IU8ub4VlhfOEchjalNE5pm5LJmGldvxF+0M6KAAAA
-X-Change-ID: 20261214-weirdos-1ed2aa79ee3a
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, 
- David Hildenbrand <david@kernel.org>, linux-kernel@vger.kernel.org, 
- linux-mm@kvack.org
-X-Mailer: b4 0.16.1-dev
-X-Stat-Signature: 4ie46r81pbanbgs6kdinmhm6aascknhx
-X-Rspam-User:
-X-Spam-Status: No, score=-25.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261214022125.150073-2-surenb@google.com>
+X-Stat-Signature: tai56qsocjotouy618newkqky4i6us9g
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: E1AD618000F
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1797251250-350640
-X-HE-Meta: U2FsdGVkX1+kDPK+9qTlgkSmIvkYj6F0k7meOZqpUf0MfSFgSrabCZwMYBUix+AhI6mF6jT5/eO1slqabBmG91qeN30jfI8Ung1QSj82nCVZPRFPNJHqqPI4OSiG/QOeD9aQP0sNRdkZMYbgUn5USrx0FzaBA5cYyTUqKin7cjyHGg6xqtvAHqAY6hakE1u2x//PaBAcA//v5dk9tnx8ocoHi0OhSZep8KoQpb8XUd28rkbT+kxYV1fqN0HTvt9ZxCJ2jsahbzS4032ieH5HU/nRGZdkfx9zN6tATIn2TCLBk5FHuserNpWFvtlbNWyLOiMSEoHfb5Gr1ohogEmrQr/UAhH72T4HmknWQrbpTZMgPlGSsKBxJlch9iD06X8dypAUvTHCXSVYdkp1WccdlzIzgToCNgtB/k2Xu0pm3EIWPiYaecUg133xX7JxPNtWhx0MSv/6Da0qV1ZBvVJgcxdwIkbuLz60t8kwDXOL4Gls8dC/7MeQlqFQoDB5f5QeykEjt8G7jmQ9EQZStP7WuC7cOS2Cgf9mXeqeU+OVYNK0iO7/iNFAXzpvfcL/UJgvQAFRoQXTk21dc7sSxI71nuJCzRry9sQlpkbf5pxurOTuTqrjCG6JoPMMOGJgQeiMYmbCiJTqqx6AuiK2fvv9p6zXvUVcey1jqxr3/Pds/RNzFp82nZ5N3pxVfU2uddbikqCYhnJpCp8+5QmvuRcHRDqe3CAiZ/QsKuseM+27FBD6dM06nVbonLXL4pXb/lis47HBMURn1WjryPI2kdC172UN8xIRDW8roYjono4XytZ8BSWlS+/4qDUzLuwo2T3XxpH5AiHJRwzOQMO71h+b/3AEOBTIfER7tjJtdLdV9hY3bYPvGGP4FCh53r08EHy887HIEGPQrmi/u8VmEkwetcf+bSvM7wXOxuys6q+zXWlXmKaUOSGxZedItjoQKgXAOjZv6z7joQzNjwZ1l6l
- SX/kqm+d
- DNp2kPb6q1LvOvPBfGlFGCpXq/a/Xk2G+E/pLYeR1pzRDUhrXcLSxZSZs2Mc3cnduvmFPkmSLIkY+wByqTIbFtN5vROAhOmjen7EMBEeCsdOFmqMmosv+JiSbf9AL1Se6XQEvm1WYFHVateVn6lD87jGZL6HS01lgj4hdxarF20CWi9xEbi1tmOFgeYH5inrXhPEVjPjPeNH+oJFngrjFxtwGRrm0oXU0Ap8axvgDTJsCEMg8XTaq6QjnDNqfmn+yRXlgzZ3PuV7FhMNvZ5SmVEPpxMtyyIllwrmL0oZwmLe01NGoBambrYHaQZph4x8Jq0mCX1xk290dGHnkL4UrXHYz/mrK3BqdKV5kiTfXVya0dfMTZekT4VVuh94oxspwlQTYmuxVRpmb4KoRzBo9DinscTSc4IuTq5bdgmWoLKn6eaH6RKvUVUccYgQBDnak2x/jwayqIx53wZ4LzQP/96gkruwAXnXZlHKS5V5PbFb87aaxYqbXZZgpfnC6f/XtctXvlxogc7rf1bSMh2a1wbkOVXYKE2hm+XtSEAJT7j61kDZXmxY8MS2Xk/71jrleHIRAvnVnT4s2Z2iSfON6Zqie/2TEPbXAr2rI
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Rspam-User:
+X-Rspamd-Queue-Id: 4D5C51C0013
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1797252107-561492
+X-HE-Meta: U2FsdGVkX1//d5DBf6x7DADDxZOjqzm1UoOeaU9BYOdeG8N4ze/v/ak+DcWqiU2tk3qZbmMiMYclZcAAukxSltmxNHxqYONP/xq0OI0DrAfXL8Bseru1eueS3n2GzywVKTxmc+ZfT6qezyjzgO0s/HKCwzH98KWd+WR3z2HmJIABlHmjvFXk6u1YNxphfX3CGAL8Beo0gJtIWMffumpejAD7xMraLZ0Pe25Q2ELchCgNiH5cFfBOcM9TmsFo+ensVzcVxNAYiekZqM3sLYe9a1GpC1D3rHm3vGOz+Au1DWCJMzS9kVTKlLxpVrGlhwxRpYREPhiM13OPfilNO5WE0xTu59UgOWwNH3UYhUpndjuIItj3KCPvW4x33+4s57x3RNdJggkCUZ1rxtueLsqVLge17EOCejk2/tUGEB5w9/MRmGAdTbhAqD2PppZFv950/5uS03liw01AJP7GogQiuaeB++ZZwj8fRBpJB7NgSU3b0DW2XjD/0VAqI2RISFufxcfDtwhIzqX/3LG3TwYPPhOdTKHimGkjjZdqCWnX7uIF9kGdJkKpTMsDo0yeooiLfw7mFhhHc4ArJxBt7jNFncmbTNt2mrlCmnM5NcmgihPH5RoT2gT3CJwNtS8IobxYIBU1NRvj+xpmeeUFsSliyLQelwn6l4BmE43Ai+5jZTIBWIQHiVkTWNbEsMHZH+3TQsKaMoZlWeCtsYvZvjDtN3uI3K1DXMRDUDWoclvTCk+N1x9T/Ki0+WcZzQCe3w5LWtxzLHN///j9jWvqFcwsOhsAQPagEV2z4fl/qS4tWHZp6I5r3TWUslkBWT5205/OtZ7SKf3xeOsnFQDVn0VWLzIdJbXWm6EylXNDryfHLEkX/rZw8lf//Q3K+7OM/73WQDSEEnUhPnkWt5WEClbR3HXq5iBzbpa97G5GDACfl+C/uHl3t+uwRhYGAJu4AzUY1gUbhBIQQj9bXTD4UIh
+ yZKkhSW+
+ dW1jeuZx2Ge/ROeiR86Uuy6oQFUrd2gchFedugf9vrr9gpuEnKKiv7VTL+xodkw3rWwbL5YCgt/u6w07irSpvzvvavNwn5FGqHsLSUPJRfD6PfrIIxZdEFu/RdUjq85rF/7edFV2QJv9LSe2D73k0RJ7n+C0aP4PYa4rKMnn+fC1s3n14M4yGyEvmOBWiBflXe7l5O46ZT/8H+o7Y2uxxmD9dtYoWf4rimwsGPqjnYVszIPFM2fUHsOQNR73plpy1P3l/xBJDTRHpnrVqDJTdsFQUqvABLR6weIclyigrR4GzNPvRamWpdDS3oBYUzOUF7T6EEKodE7gWq6N4pl0OesZSpCSQWYlEbhpv3yy8K1evpW68g306+yL3hMZixy97qsbyOx78yWpweqN4FqevqXpk08cjDUv2jg2mYYPutDFXzbJoAU1/gvG+JiTpCpdjvPh6R5ix4W4uS0kGn/81Otj+K2hY2dBks4QXVGiJrHulGHMLXD5fi5XDZuvtQo4FcawwxtI8icR/k3i8/LSU+WxT5NsYL4w0kJ4p1k7TNqVwk0ONKtgTOcZwVYcODYpxL4hYH0GFXsLtr8SY/5ENPE564O3vkJtaYQmE
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -99,58 +103,186 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-I'm going to start picking patches for these components. They really don't
-belong to memblock or anywhere else for that matter, but having a separate
-tree per each is too much.
+On Sun, Dec 13, 2026 at 06:21:22PM -0800, Suren Baghdasaryan wrote:
+> vma_start_read() must be called with the RCU read lock held, but it
+> releases that lock if it fails to lock the VMA. Callers therefore
+> have to track whether they are still inside an RCU read-side critical
+> section depending on the return value, and the two callers compensate
+> in different ways: lock_vma_under_rcu() drops the RCU lock only on
+> success, while lock_next_vma() has to re-acquire it before retrying a
+> detached VMA.
+>
+> The RCU lock was dropped on failure by commit 0b16f8bed19c ("mm: change
+> vma_start_read() to drop RCU lock on failure") because mmdrop() had to be
+> called outside of the RCU read-side critical section. In the current
+> code, the mm is dropped via mmdrop_async(), so this is no longer needed.
+>
+> Make vma_start_read() always keep the RCU read lock locked. This makes
+> the locking simpler. Simplify its users.
+>
+> No functional change intended.
+>
+> Signed-off-by: Suren Baghdasaryan <surenb@google.com>
 
-Let's put them all in a special tree in the mm/ namespace.
+LGTM, so:
 
-Suggested-by: David Hildenbrand <david@kernel.org>
-Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
----
-Andrew,
+Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 
-Here's the MAINTAINERS update for the shared execmem, secretmem and
-userfaultfd tree.
----
- MAINTAINERS | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/MAINTAINERS b/MAINTAINERS
-index b40ae4f070d0d..c35dec167c388 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -17561,6 +17561,7 @@ M:	Andrew Morton <akpm@linux-foundation.org>
- M:	Mike Rapoport <rppt@kernel.org>
- L:	linux-mm@kvack.org
- S:	Maintained
-+T:	git https://git.kernel.org/pub/scm/linux/kernel/git/mm/weirdos.git
- F:	include/linux/execmem.h
- F:	mm/execmem.c
- 
-@@ -17842,6 +17843,7 @@ M:	Andrew Morton <akpm@linux-foundation.org>
- M:	Mike Rapoport <rppt@kernel.org>
- L:	linux-mm@kvack.org
- S:	Maintained
-+T:	git https://git.kernel.org/pub/scm/linux/kernel/git/mm/weirdos.git
- F:	include/linux/secretmem.h
- F:	mm/secretmem.c
- 
-@@ -17952,6 +17954,7 @@ M:	Mike Rapoport <rppt@kernel.org>
- R:	Peter Xu <peterx@redhat.com>
- L:	linux-mm@kvack.org
- S:	Maintained
-+T:	git https://git.kernel.org/pub/scm/linux/kernel/git/mm/weirdos.git
- F:	Documentation/admin-guide/mm/userfaultfd.rst
- F:	include/asm-generic/pgtable_uffd.h
- F:	include/linux/userfaultfd_k.h
-
----
-base-commit: c27a2b8918178edbb28c3ae5ed0317f10ce80295
-change-id: 20261214-weirdos-1ed2aa79ee3a
+> ---
+>  mm/mmap_lock.c | 49 ++++++++++++++++++-------------------------------
+>  1 file changed, 18 insertions(+), 31 deletions(-)
+>
+> diff --git a/mm/mmap_lock.c b/mm/mmap_lock.c
+> index cadd85b304ea..e2651ebfd689 100644
+> --- a/mm/mmap_lock.c
+> +++ b/mm/mmap_lock.c
+> @@ -220,8 +220,7 @@ static bool vma_seqcount_is_write_locked(unsigned int vma_seq, unsigned int mm_s
+>   * Returns the vma on success, NULL on failure to lock and EAGAIN if vma got
+>   * detached.
+>   *
+> - * IMPORTANT: RCU lock must be held upon entering the function, but upon error
+> - *            IT IS RELEASED. The caller must handle this correctly.
+> + * The RCU read lock must be held by the caller.
+>   */
+>  static struct vm_area_struct *vma_start_read(struct mm_struct *mm,
+>  					     struct vm_area_struct *vma)
+> @@ -241,10 +240,8 @@ static struct vm_area_struct *vma_start_read(struct mm_struct *mm,
+>  	 */
+>  	vma_seq = READ_ONCE(vma->vm_lock_seq);
+>  	mm_seq = READ_ONCE(mm->mm_lock_seq.sequence);
+> -	if (vma_seqcount_is_write_locked(vma_seq, mm_seq)) {
+> -		vma = NULL;
+> -		goto err;
+> -	}
+> +	if (vma_seqcount_is_write_locked(vma_seq, mm_seq))
+> +		return NULL;
+>
+>  	/*
+>  	 * If VM_REFCNT_EXCLUDE_READERS_FLAG is set,
+> @@ -257,8 +254,7 @@ static struct vm_area_struct *vma_start_read(struct mm_struct *mm,
+>  	if (unlikely(!__refcount_inc_not_zero_limited_acquire(&vma->vm_refcnt, &oldcnt,
+>  							      VM_REFCNT_LIMIT))) {
+>  		/* return EAGAIN if vma got detached from under us */
+> -		vma = oldcnt ? NULL : ERR_PTR(-EAGAIN);
+> -		goto err;
+> +		return oldcnt ? NULL : ERR_PTR(-EAGAIN);
+>  	}
+>
+>  	__vma_lockdep_acquire_read(vma);
+> @@ -288,14 +284,9 @@ static struct vm_area_struct *vma_start_read(struct mm_struct *mm,
+>  	mm_seq = raw_read_seqcount(&mm->mm_lock_seq);
+>  	if (unlikely(vma_seqcount_is_write_locked(vma_seq, mm_seq))) {
+>  		vma_refcount_put(vma);
+> -		vma = NULL;
+> -		goto err;
+> +		return NULL;
+>  	}
+>
+> -	return vma;
+> -err:
+> -	rcu_read_unlock();
+> -
+>  	return vma;
+>  err_unstable:
+>  	/*
+> @@ -309,7 +300,6 @@ static struct vm_area_struct *vma_start_read(struct mm_struct *mm,
+>  	mmgrab(other_mm);
+>  	vma_refcount_put(vma);
+>  	mmdrop_async(other_mm);
+> -	rcu_read_unlock();
+>
+>  	return NULL;
+>  }
+> @@ -328,14 +318,13 @@ struct vm_area_struct *lock_vma_under_rcu(struct mm_struct *mm,
+>  	if (!IS_ENABLED(CONFIG_MMU))
+>  		return NULL;
+>  retry:
+> +	/* RCU is only required for the lookup and the lock attempt. */
+>  	rcu_read_lock();
+>  	vma = mas_walk(&mas);
+> -	if (!vma) {
+> -		rcu_read_unlock();
+> -		goto inval;
+> -	}
+> +	if (vma)
+> +		vma = vma_start_read(mm, vma);
+> +	rcu_read_unlock();
+>
+> -	vma = vma_start_read(mm, vma);
+>  	if (IS_ERR_OR_NULL(vma)) {
+>  		/* Check if the VMA got isolated after we found it */
+>  		if (PTR_ERR(vma) == -EAGAIN) {
+> @@ -345,18 +334,18 @@ struct vm_area_struct *lock_vma_under_rcu(struct mm_struct *mm,
+>  			goto retry;
+>  		}
+>
+> -		/* Failed to lock the VMA */
+> +		/* No VMA at this address, or we failed to lock it */
+>  		goto inval;
+>  	}
+> +
+>  	/*
+>  	 * At this point, we have a stable reference to a VMA: The VMA is
+>  	 * locked and we know it hasn't already been isolated.
+>  	 * From here on, we can access the VMA without worrying about which
+>  	 * fields are accessible for RCU readers.
+> +	 *
+> +	 * Check if the vma we locked is the right one.
+>  	 */
+> -	rcu_read_unlock();
+> -
+> -	/* Check if the vma we locked is the right one. */
+>  	if (unlikely(address < vma->vm_start || address >= vma->vm_end)) {
+>  		vma_end_read(vma);
+>  		goto inval;
+> @@ -473,7 +462,6 @@ struct vm_area_struct *lock_next_vma(struct vma_rcu_iter *rvmi,
+>  		if (!vma_rcu_iter_may_have_skipped(rvmi, from_addr, ULONG_MAX))
+>  			return NULL;
+>
+> -		rcu_read_unlock();
+>  		goto fallback;
+>  	}
+>
+> @@ -486,7 +474,6 @@ struct vm_area_struct *lock_next_vma(struct vma_rcu_iter *rvmi,
+>  		 */
+>  		if (PTR_ERR(vma) == -EAGAIN) {
+>  			/* reset to search from the last address */
+> -			rcu_read_lock();
+>  			vma_iter_set(vmi, from_addr);
+>  			goto retry;
+>  		}
+> @@ -496,7 +483,7 @@ struct vm_area_struct *lock_next_vma(struct vma_rcu_iter *rvmi,
+>
+>  	/* Verify the vma is not behind the last search position. */
+>  	if (unlikely(from_addr >= vma->vm_end))
+> -		goto fallback_unlock;
+> +		goto fallback;
+>
+>  	/*
+>  	 * vma can be ahead of the last search position but we need to verify
+> @@ -506,14 +493,14 @@ struct vm_area_struct *lock_next_vma(struct vma_rcu_iter *rvmi,
+>  	 */
+>  	if (from_addr < vma->vm_start &&
+>  	    vma_rcu_iter_may_have_skipped(rvmi, from_addr, vma->vm_start - 1))
+> -		goto fallback_unlock;
+> +		goto fallback;
+>
+>  	return vma;
+>
+> -fallback_unlock:
+> -	rcu_read_unlock();
+> -	vma_end_read(vma);
+>  fallback:
+> +	rcu_read_unlock();
+> +	if (!IS_ERR_OR_NULL(vma))
+> +		vma_end_read(vma);
+>  	vma = lock_next_vma_under_mmap_lock(mm, vmi, from_addr);
+>  	rcu_read_lock();
+>  	/* Reinitialize the iterator after re-entering rcu read section */
+> --
+> 2.56.1.987.g2ec0ab4260-goog
+>
 
 --
-Sincerely yours,
-Mike.
-
+Cheers, Lorenzo
 
