@@ -1,89 +1,94 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5E173606A685
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 01:18:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 751E6606A338
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 02:02:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=m4nvcNp1
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=bWKXlp7J
 Received: by kanga.kvack.org (Postfix)
-	id E1CCF6B05C0; Sun, 13 Dec 2026 20:18:02 -0500 (EST)
+	id 6E23B6B00EF; Sun, 13 Dec 2026 21:02:34 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id DCC9C6B05C1; Sun, 13 Dec 2026 20:18:02 -0500 (EST)
+	id 66AD66B05B1; Sun, 13 Dec 2026 21:02:34 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id CE2646B05C2; Sun, 13 Dec 2026 20:18:02 -0500 (EST)
+	id 532E76B05B2; Sun, 13 Dec 2026 21:02:34 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id ADBCE6B05C0
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 20:18:02 -0500 (EST)
-Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 41942A01EE
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 01:18:02 +0000 (UTC)
-X-FDA: 85540827204.07.48D9225
-Received: from mta1.migadu.com (out-38.mta1.migadu.com [95.215.58.38])
-	by imf15.hostedemail.com (Postfix) with ESMTP id 0092EA0012
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 01:17:59 +0000 (UTC)
-Authentication-Results: imf15.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=m4nvcNp1;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf15.hostedemail.com: domain of baoquan.he@linux.dev designates 95.215.58.38 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id DCDC66B00EF
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 21:02:33 -0500 (EST)
+Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 50CDD1601FA
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 02:02:33 +0000 (UTC)
+X-FDA: 85540939386.17.7495996
+Received: from mta1.migadu.com (out-79.mta1.migadu.com [95.215.58.79])
+	by imf25.hostedemail.com (Postfix) with ESMTP id 4F92DA0012
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 02:02:31 +0000 (UTC)
+Authentication-Results: imf25.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=bWKXlp7J;
+	spf=pass (imf25.hostedemail.com: domain of baoquan.he@linux.dev designates 95.215.58.79 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797211080;
-	b=8lDeavCPKV9jPuvl92HEVciosFpUpe52SKa4m3c+C1VxMQxait/Zrt9I51tQvNmh7srRum
-	8adInftGdSlnhLEjP6PVDaFvSJy+uYKDWwxjI8Aerf9PN5YJFh9+IyXF04Eq1aPIJDPyVf
-	EaFiKLRHBjGi10F7ixM3DYZ4mxJEaOs=
+	t=1797213751;
+	b=1i+NcuKNHRQlYKzbljnQRqy9Ib8J3wGhxdRhnPWVu7Q93FELYR3KtYp+gFMl4FhYXBxCKL
+	gBOiC96cwmLdjCfzRJdaZqMb3f0foPeB3bbyteTJW96/Bj8P3z8HYeEx/+byFIiePBcaNQ
+	fRkrfqBkJnA3dUkd+a3JPTfylYS5MKs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797211080;
+	s=arc-20220608; t=1797213751;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=6kVxcibCh4JrrgQQK8PL2HyUtScOJQ1v8cS3Qduhit8=;
-	b=A0J98d/2xl5fB1wo+E1FEvOHihriEAvYxvQPBbBPOt+Ifo4d0OdQfX2P0X7haTWl7gHxJ2
-	ro0X5kuBcqevxjadSOUl/pBvBt78/OdLHbVPEuXYcXUMtTO5efR2BbhyuiMZdmYN1tKZTC
-	ZelOQVCiXM5/8wgWxo/9RKiI0mTSLNA=
+	bh=3FU2Oh1nMSodPLTbeNlwOc1jRcaxPUq2s7CJTRYU/Gg=;
+	b=p0aD7wttuEFVC9vbY2dxkGoDn5P/fZblQt7PyUAXdbl+rXDKm7dCMAt4sYXFMrNaYgbOM0
+	WEaiXCJITkSwLONUohSLlhX0lDIViMC1YncOE60ygFjokXU87WhKvenO8bo6vzEYkOLZ0w
+	Fe9K3fC+q0sQ/HPfAxyBwLI2kGG/NoM=
 ARC-Authentication-Results: i=1;
-	imf15.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=m4nvcNp1;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf15.hostedemail.com: domain of baoquan.he@linux.dev designates 95.215.58.38 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev
+	imf25.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=bWKXlp7J;
+	spf=pass (imf25.hostedemail.com: domain of baoquan.he@linux.dev designates 95.215.58.79 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
 X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=9hKx/wXjgdZZymuvlvYdxUHZdjjFEearcH+E55f8lyc=;
+DKIM-Signature: a=rsa-sha256; bh=kwAzKZ3JieD4eiSFaYtOdQIHuu48mfmVxKEoxAarzlo=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797211078; v=1; x=1797815878;
- b=m4nvcNp1qa+ODISJ17b0EmdY6Rqdj2uljBFGYycIGDFizF3hsZrVCRKAEIehet581LPmy+y5
- iMQGTQRLe9I8Av/0f6fkUeLHJnwIUoSBA/1grqzFjiu0HtPBmy4G10P+27cd1t9sFOj4wkrFtSq
- JKbkYaJbBeE9wgL08QfEniaY=
+ t=1797213749; v=1; x=1797818549;
+ b=bWKXlp7JiTEBM8OzLT8uGDW+OW63iizn9Hh/drGCoHoZ3uYkq2Nvgu2y6WNWlpvmvzVUKpHe
+ Vcg/VFhTZJSg4EgTR/jRpyZWhd0q4LEiTriHz74ZQoQ4gUjtyh2JvdL0aY4be/5PwlM+VysjuLZ
+ HH9iuE3kkcbJZL9ZywV1Rd8A=
 X-Envelope-To: linux-mm@kvack.org
-Received: by mta10.migadu.com with ESMTPS id e8f4def157297cff;
-	Mon, 14 Dec 2026 01:17:58 +0000
-X-Mizu-Trace-ID: e8f4def157297cff
+Received: by mta11.migadu.com with ESMTPS id 3f6f354c67aa7df2;
+	Mon, 14 Dec 2026 02:02:29 +0000
+X-Mizu-Trace-ID: 3f6f354c67aa7df2
 X-Migadu-Flow: FLOW_OUT
-Date: Mon, 14 Dec 2026 09:17:46 +0800
+Date: Mon, 14 Dec 2026 10:02:26 +0800
 From: Baoquan He <baoquan.he@linux.dev>
-To: "Uladzislau Rezki (Sony)" <urezki@gmail.com>
-Cc: linux-mm@kvack.org, Andrew Morton <akpm@linux-foundation.org>,
-	LKML <linux-kernel@vger.kernel.org>,
-	David Hildenbrand <david@kernel.org>
-Subject: Re: [PATCH] mm/vmalloc: Fix __GFP_NOFAIL retry after mapping failure
-Message-ID: <ax9DujFbczWnX76S@fedora>
-References: <20261213181635.2596444-1-urezki@gmail.com>
+To: "Barry Song (Xiaomi)" <baohua@kernel.org>
+Cc: akpm@linux-foundation.org, kasong@tencent.com, david@kernel.org,
+	hannes@cmpxchg.org, mhocko@kernel.org, qi.zheng@linux.dev,
+	shakeel.butt@linux.dev, axelrasmussen@google.com,
+	yuanchu@google.com, weixugc@google.com,
+	baolin.wang@linux.alibaba.com, yuzhao@google.com,
+	kaleshsingh@google.com, mason@kernel.org, stable@vger.kernel.org,
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] mm/mglru: reset the Bloom filter under mm_list->lock to
+ avoid a memory leak
+Message-ID: <ax9OJTwVmc21Gg4-@fedora>
+References: <20261212091933.58467-1-baohua@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261213181635.2596444-1-urezki@gmail.com>
-X-Stat-Signature: wogg3drsx8pcbcmad5q5df94kah3bxz9
+In-Reply-To: <20261212091933.58467-1-baohua@kernel.org>
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 4F92DA0012
+X-Rspam-User:
+X-Stat-Signature: 4pgaw5rm9i83wetza6ri64zmjdrrm9xb
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 0092EA0012
-X-HE-Tag: 1797211079-712800
-X-HE-Meta: U2FsdGVkX19GLk7NKuWD1vHoG3sChijXIaQ/8p7gUwHGGipzrn/mB+wNK/Wcu5+zfSh4z0XiqpOearJLPc97F7npH7G8Kc6QJ3WkWvDn2FJN2voxVid/ZApc/dGaHB/2eJPBu0JAQY686WLjIe0g2pv8Jo2iIaNxOmaeZIQin6HbDVzMueypx67jm+GM7/mSEP3ypgpR5ZoiFgjqFPQEIlXdUnaRWcPDm2Fa7GX2hHmAQbZMNl1MeZA+JcpmxAdAWFnt+tMVErP6OvhnUSea7wqkUmNcchvXiWxPH8g3ukUnp0ff2gdXiLePHGG1wAB80wvdryX49GBx3EWiGlIKi+OGsqqQYXVkUtWiBAYnLjSEaq17DRma45dQygJDbYcFoIBy166+VzuTUpTrCDacHjs7u0MdN0KA4Dkd4S3sKeGdNoEmBEt5mazoFlG8tHtwOFmdQLkN971+rekHcWP6I5FTnq5of6sloR3Zbi09fFz2iVy3edlfbQLzsbT/XTCPXzBU5nXxud6TKRleMlrwEeEl6qC31fBt7cULDH7RPsNZ/xe26BUnDmgt/8xVcYQ4/FKJmf1hd00+XYdW1uxEAJYTs7T6Fv7AQruJ8cKYZkczJSCiDBuNYVDcXwy7ZNJUx8VqhKtpStlFGaH6AontbrjoHboz/96rxmmv+y0d13SzY4w2N2Hhn/ueXfwVles6O+7E/mgsLHti5j8FvTl6/+dP59KAMXvN6OQk8ofGiUgJ3T+PWuq9rLumop+PDmvmAc3Fc+BU3PIRWwr+IaVFzMvgc+a+au6pUp7IdwTREu+FOYQM0h/NPsaaBVURQRwXU+PquAZZWrz/RAp1uTBa2ATqtgtEm1BK9Tktp0or9BJbg6V+WvOt65J6XVk+dCCo/svcbyFId/IKXyRgKvula0cep9GSBy7CYz6fhoe6mNeHS4BYvnvlKsFuauKHJzgz2gLH7AVvUhJqh5WjuDq
- pFY7AjcC
- Vz/Uk4jPCXU4oHtEM+B+4oF8Ozr1Zyoxsl+WCdf1Oh5omVvCXdCQZ2V46krVuqjCpfgPQyI/Hf2W7K3vXzYMALw2jyMtArzxrYZs7euY4mSbRNqVP6KMVUGJaqVNfIU48Z5Dj2Ie1i9Y/dTDa6PURL75Ia+b1o8XvaxTF79RV+oM7YnB4Nww7NutYxgDpGNYXfvvujBOP0zAaQNZzAn6/W7xQFDTHJCtNt3uTW51dotSEWSOS+OUOco1bJHMcKMYUofaaL4kCGW5eQtJF7FRmVdniVwK2LcdeAzvhPlSykKW8qb13YnhBVyJyaPF3xBPzIUo8ILgPOgl3uPsWtK0vvN8Q5gHhtKGBX3jnWCE9Bx1/eyZKeuFPC6Z7Oi7Riz3CJtXvjBOT/0evqHes/YzanrNVGimb4dxgf0CyewG3IaGEq2wB5kvXGJyZ6Z5vpO22MEHOn82eR9G7EJ6KY9LFrJoMhq1LInqmo8Oyb8KNSp51/WdPHXlr2Q2aBUWRXIlyW+1msIddT+cjCq55o+DjH7lO+/lI0SmmjSZn/0huGiAIuzVOWPKjk/Of+9N3R51AC05Q
+X-HE-Tag: 1797213751-483093
+X-HE-Meta: U2FsdGVkX1/xqS4yYD8cnxpfstGTrG4kGcc+5oZAZ/1eRsP2s1o2qPRLf6gMXUj5DQv1hTLvOJxZAJvGj8CTAH4c9I8wrdkE6pRAYFL78BnPaJQqNObh7hrMUnRCakkSp+kv7KkVqdckcDTU6/cIkAqPv2mv5+b5+7OnkGgAmzCgDrF8FMCL77nFrOQuuZTdjeNE4/hWX5hw0rD3DsjTbT4UJS3sLbdm9jwVPUX2qY6caPIjLPZ/b3NS1BcLnIHQm3youhtisyf73Hjokq/qZvUutDkaFK2gSp3xfZkRGXG8JLtlqqSsf/TEjODoMWhB6nd8owtG1rHpvg8mhCRzDL8Vm4uz+wot1ZKni1s9j9iDaKtvDRVk2tgIXLesyph9mWaHvqBhWWmrh2n+PamjOyaqAu3SK5hOGHMVP0IR63kcN77ev3H+C0vaDIWjDs55djC15mkKoeD5nhJeB8303W1Y0gJwCppH9CnmVNGnQAVE7n+bBsz6XIAzaALKmwVkcLWQ1gVPV8Nbs64fgg1a8Gpuvkg57AMzC0iZaOYDivweXjL/b+QDOpEWf6i3ptI6spHGtLs7fzMnM6zw5uoMUy3A2d/WTLhIiC4JW5kLlRLp8emzJO+zXltWjpqeJTkV/ZgAzI7zesEd20sB2EN2hdzHbRMG61YExiAJ24IoSvqBgbhmVGQ2rLVN12AyjXhr3U25HLLDBcWmVhPI/OxUDlLKI6An4BaaaOgFqQEgwlxkpBx8tqR4Hr9rFo4ys7wXIPvYIT5zxNITeYlb0XrSCSzyis8CwMwCG0Jqy5Vu0Sb+w3DgY87+UlwlhSR36+KqqVuH9axQUBi3/D7nVlhn4TuwGkagFMtTTLwCMmr5FUy3CRapyu38iVfGpenETt9Pb+H3PT5gq6emDYe2jXYKW/iUriKOtMsNt8UY9CKcAldtBIgoqnU5RwcHWgFyTAacDh3qcaH9VubGIkBOrp9
+ 05TZKmy6
+ JWHrGk5+g3h9g5mju7MRnLl+Z0j+do73ecPSehP7GUxlTdjAHtsN1VKY15v3+MZqwPdrxir3BpDzAYifzW1rtYehW/Q1PzU5NFpZrOuDJZC3z3Nx9aYcBdjW37PbfAjt06rq7CSRaQ7MSmoY2ocRjmVfzjRYS7eYp16q5d8OTbF6NbuCASlx8yl0GKvJPdIKiW5HL2dxE+VhW9g+IuX9rhiKUW5AlIdQkG9drDT3fCqKH4nfaZQ4Gfh07xYsNVKnAm5xtj6bGmo9LPNX0wZzxBR3/8l3ODoFUYunD2o5lZ6HrhX1xUTluOzldGgPDAgJ6MreP/j8QT2h92S9R8RWlJRMSaI5biWJqYAPA5Ht2UAWnX4gyw/ncK2dnonlrFtoQ6t6J54QoNrpSNMuvjuUTwG6Ih6aEoMwLtxcz3KutngzLvErOtNqbjK/z3tE+hkylACP6ET5kRREqOdOOdxuNKSL/G6T1/UzBUVqg+z/Ve6WgooRBj1EI7V8kCs8NkUwZmFTIOJOIM6G8Ym9m8KHaRDcsld5l9EkDZrCftIq1OlLSS4XZpdrYWY1a2iUi1HceW8kxDeJOJgdk3pNo7QzrqnKyZA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -92,61 +97,77 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/13/26 at 07:16pm, Uladzislau Rezki (Sony) wrote:
-> __vmap_pages_range() may fail during installing PTEs. When
-> __GFP_NOFAIL is specified, the attempt is retried without
-> clearing the PTEs left in the previous attempt.
+On 12/12/26 at 05:19pm, Barry Song (Xiaomi) wrote:
+> From: Chris Mason <mason@kernel.org>
 > 
-> The problem is that, next attempt will trigger a kernel splat
-> if PTEs have been partially installed within the mapping range,
-> the __vmap_pages_range() fails and the retry loop never makes
-> progress.
+> reset_bloom_filter() leaks a Bloom filter if two page table walkers race
+> to allocate it for the same lruvec.
 > 
-> This can be reproduced with a map fault injection:
+> iterate_mm_list() picks the first walker of an iteration under
+> mm_list->lock, but that walker calls reset_bloom_filter() after dropping
+> the lock. lru_gen_del_mm() can move mm_state->head back to &mm_list->fifo
+> in between, which makes the next walker the first one too:
+
+The gap is really tiny, while does exist.
+
 > 
-> <snip>
-> ...
-> WARNING: mm/vmalloc.c:586 at vmap_pages_range_noflush_walk
-> CPU: 33 PID: 2091 Comm: vmalloc_test/36
-> ...
-> <snip>
+>     walker 1                          walker 2
+>     ========                          ========
+>     iterate_mm_list()
+>       spin_lock(&mm_list->lock)
+>       first = true
+>       spin_unlock(&mm_list->lock)
+>       reset_bloom_filter()
+>         filters[gen] == NULL
+>                                       iterate_mm_list()
+>                                         first = true
+>                                         reset_bloom_filter()
+>                                           filters[gen] == NULL
+>                                           filters[gen] = bitmap_zalloc()
+>         filters[gen] = bitmap_zalloc()
 > 
-> Fix this by calling vunmap_range() to clear the mapping, flush
-> the caches and TLB before retrying.
+> Nothing points to walker 2's filter after that, so it is never freed.
 > 
-> Cc: David Hildenbrand <david@kernel.org>
-> Fixes: 9376130c390a ("mm/vmalloc: add support for __GFP_NOFAIL")
-> Signed-off-by: Uladzislau Rezki (Sony) <urezki@gmail.com>
+> The fix used here is to call reset_bloom_filter() before dropping
+> mm_list->lock.
+> 
+> Fixes: 7f63cf2d9b9b ("mm: Multi-gen LRU: remove wait_event_killable()")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> [Barry: Clarify the patch title to highlight the memory leak]
+> Signed-off-by: Barry Song (Xiaomi) <baohua@kernel.org>
 > ---
->  mm/vmalloc.c | 5 ++++-
->  1 file changed, 4 insertions(+), 1 deletion(-)
+>  The patch was originally proposed by Chris and passed on to
+>  Kairui and Barry by David.
 > 
-> diff --git a/mm/vmalloc.c b/mm/vmalloc.c
-> index aeb1cd4a5385..ff04b4581dc4 100644
-> --- a/mm/vmalloc.c
-> +++ b/mm/vmalloc.c
-> @@ -4153,8 +4153,11 @@ static void *__vmalloc_area_node(struct vm_struct *area, gfp_t gfp_mask,
->  	do {
->  		ret = __vmap_pages_range(addr, addr + size, prot, area->pages,
->  				page_shift, nested_gfp);
-> -		if (nofail && (ret < 0))
-> +		if (nofail && (ret < 0)) {
-> +			/* Remove PTEs before next repeat. */
-> +			vunmap_range(addr, addr + size);
+>  mm/vmscan.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
 
-
-This is rarely happen, and fixing it with simple but available code
-looks good to me. We don't need to spend much effort to optimize the
-code on how to rollback.
+LGTM,
 
 Reviewed-by: Baoquan He <baoquan.he@linux.dev>
 
->  			schedule_timeout_uninterruptible(1);
-> +		}
->  	} while (nofail && (ret < 0));
->  	memalloc_restore_scope(flags);
+> 
+> diff --git a/mm/vmscan.c b/mm/vmscan.c
+> index 5f95176f7969..73ec56bdc4eb 100644
+> --- a/mm/vmscan.c
+> +++ b/mm/vmscan.c
+> @@ -3428,11 +3428,11 @@ static bool iterate_mm_list(struct lru_gen_mm_walk *walk, struct mm_struct **ite
+>  	if (*iter || last)
+>  		reset_mm_stats(walk, last);
+>  
+> -	spin_unlock(&mm_list->lock);
+> -
+>  	if (mm && first)
+>  		reset_bloom_filter(mm_state, walk->seq + 1);
+>  
+> +	spin_unlock(&mm_list->lock);
+> +
+>  	if (*iter)
+>  		mmdrop(*iter);
 >  
 > -- 
-> 2.47.3
+> 2.39.3 (Apple Git-146)
 > 
 
