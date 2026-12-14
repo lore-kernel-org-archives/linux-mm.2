@@ -1,95 +1,90 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 03061606A31D
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 15:48:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BF3E1606A31D
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 15:50:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X9H1XwUS
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DlUN5et+
 Received: by kanga.kvack.org (Postfix)
-	id 176696B00EF; Mon, 14 Dec 2026 10:48:14 -0500 (EST)
+	id 944B76B05B2; Mon, 14 Dec 2026 10:50:43 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 1294F6B05B1; Mon, 14 Dec 2026 10:48:14 -0500 (EST)
+	id 8F60E6B05B5; Mon, 14 Dec 2026 10:50:43 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 03DA56B05B2; Mon, 14 Dec 2026 10:48:13 -0500 (EST)
+	id 831AA6B05B6; Mon, 14 Dec 2026 10:50:43 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id CC6A76B00EF
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 10:48:13 -0500 (EST)
-Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 88207A03E3
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 15:48:11 +0000 (UTC)
-X-FDA: 85543019982.20.8825056
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf27.hostedemail.com (Postfix) with ESMTP id D9E2D4000E
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 15:48:09 +0000 (UTC)
-Authentication-Results: imf27.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=X9H1XwUS;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf27.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 659AC6B05B2
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 10:50:43 -0500 (EST)
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 7F1AF802B3
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 15:50:41 +0000 (UTC)
+X-FDA: 85543026282.07.2B86BED
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf12.hostedemail.com (Postfix) with ESMTP id D94D74000E
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 15:50:39 +0000 (UTC)
+Authentication-Results: imf12.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=DlUN5et+;
+	spf=pass (imf12.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797263290;
-	b=HL+udbW+XNto4fpGpUj9AqIDTrrpkaftt0bUgppd2pp1Zrrvh45HjiBWc7WuwUIYsW/NJG
-	mIIxAlVlmy3MPEBYC4fRkm6cI4jDGv4aSxrTCND4mPIc1WtvRZXUhsdrjBT2loyxw8X2Sn
-	Z/M1jGHg8IBMHLMb4vuEFi95zZsozSg=
+	t=1797263440;
+	b=grSfwO8Mo+giF5fhPI+XuzQGtyZAw+N2kP2hHiIf5ujI4ibM/V58R8H5WZLOznLuVYkSjH
+	+akmLSWPL5J7pgZs2Hj1AFCcRKg6/QLfBGEWGwk8l7Z7F3oT9iYKB5tIZxfix15DEIqJq5
+	LEIr06uSrdr50ySe9VbbxMtLehxe/qM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797263290;
+	s=arc-20220608; t=1797263440;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=BCNsfe8yXTNNMVgOx4BDTO9YqqVqrEwslfruaX1sd/I=;
-	b=fUBEs/fW3xN2EHTCVwz9mqTiVpvV29NsiWLxVtkPGEOhU+0uGNLhqsQxNkq45VK2/P8iIf
-	EfDqOWOBo/xn31WMAZeccMLDyNXEST1F6SKobN40pzpTN7lV2EtMPm82wN5EJk5kSHLqfE
-	kL/askh45OLBVV1SwqqZh1MsCSuFhuQ=
+	bh=0U8QSUdrY8Nt6rokjTAAQ/xlqeZcHD+5leOqVr6w7uw=;
+	b=x0fcbawNNBmCGy1n1IHa4V2JpSrOGGd03SDynlIwxLApj7Gco2vr913OFMb8biOI6+4CQ/
+	lzzJm2KSWVUIDDOwYEnYn+QKJ0KpSW55OVO1nXa+cZEG+oqSm4JF77G05ohM7Vn4c38O13
+	H5rkWrXnxoezi05WjJOG3BwTyH1Pu1c=
 ARC-Authentication-Results: i=1;
-	imf27.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=X9H1XwUS;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf27.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org
+	imf12.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=DlUN5et+;
+	spf=pass (imf12.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 6B4D860F1A;
-	Mon, 14 Dec 2026 15:48:09 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4D871F01564;
-	Mon, 14 Dec 2026 15:48:08 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id CD3EB4386A;
+	Mon, 14 Dec 2026 15:50:38 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF8921F00936;
+	Mon, 14 Dec 2026 15:50:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797263289;
-	bh=BCNsfe8yXTNNMVgOx4BDTO9YqqVqrEwslfruaX1sd/I=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=X9H1XwUS43YhxNHyoUwmvZovWXzr+/d6yGumnq3znN0LKy00bYS7zizWj2enpvz4y
-	 7UnA02OGZvKwJFA82qgx7PXCxjpDvvsHb6zdf2c3a4ptMdHH/HOiyBmUQLCj4UMM6V
-	 aXkf21a3Ai3i1ckK4HTu9sWDvdeKMtAu0t3RvH3jRzdDYVC9Uks17RwVNNF3kJOOn0
-	 ulXXnS9MGAs9G9HS0H/cH2G/rS3R4uUf2cBhaiPsnUJ2D98Zf1rA8fYhFlvAi0uXcb
-	 uhlDHqUrjD/4Ay7EfHeOcSe6mxUbk43A49p9OzfLYJKwGhqiFjB+PU5EdBnVqUYeOT
-	 lIruFSUAaIvBw==
-From: SJ Park <sj@kernel.org>
-To: liujinlong176@163.com
-Cc: SJ Park <sj@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	damon@lists.linux.dev,
-	linux-mm@kvack.org,
-	Enze Li <enze.li@linux.dev>,
-	Aveline Noir <jm5905938@gmail.com>,
-	liujinlong <liujinlong@kylinos.cn>
-Subject: Re: [PATCH v4 0/5] mm/damon/core: fix 32-bit overflow in monitoring calculations
-Date: Mon, 14 Dec 2026 07:48:01 -0800
-Message-ID: <20261214154801.98979-1-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261214081643.3788770-1-liujinlong176@163.com>
-References: 
+	s=k20260515; t=1797263438;
+	bh=0U8QSUdrY8Nt6rokjTAAQ/xlqeZcHD+5leOqVr6w7uw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=DlUN5et+2S6qTWFZ5sGbMgS8Bclj/pqteH4RLZyu5K2H1WtwHHKriibq760NmpB3j
+	 tL5m/+k9eh2i+wE/xGR5yeWu/KnRfu4b/D7RmcKcvhjIicNG018lv4z5TxsFnPmEfx
+	 rHWlopLF0YvZM2UeMTlQmmFzmJsgDazdMO6p1l1XJwQ4HdNqPd1LtDYFA8fC4PVGp6
+	 hQ3kVpEJsRrFWaVpXCRF7ku8xOQJ0gecpeKqE/CLYZGwGCRCcCH1qXZwNCQTfRIyQG
+	 NWCq3XN4TA6yS79xIaWbslt6ydxfDaZx5ErLjPbwY91I/ujNZLe25XxfhFtDYLiIqS
+	 vBm+BJPh2OZzA==
+Date: Mon, 14 Dec 2026 17:50:33 +0200
+From: Mike Rapoport <rppt@kernel.org>
+To: Gyokhan Kochmarla <gyokhan@amazon.de>
+Cc: stable@vger.kernel.org, Andrew Morton <akpm@linux-foundation.org>,
+	Uladzislau Rezki <urezki@gmail.com>, linux-mm@kvack.org
+Subject: Re: [PATCH 7.3.y 0/2] mm/execmem: keep the ROX cache huge-page only
+Message-ID: <ayAQSUMuGCka6DRn@kernel.org>
+References: <20261120174745.3785179-1-gyokhan@amazon.de>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam02
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261120174745.3785179-1-gyokhan@amazon.de>
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: D94D74000E
 X-Rspam-User:
-X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: upa8pgzoaajpqsiq6da53oqtd8s8rw14
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: afiqk4rqpr9d1aju8cfnqdc58k7ucysk
-X-Rspamd-Queue-Id: D9E2D4000E
-X-HE-Tag: 1797263289-718429
-X-HE-Meta: U2FsdGVkX19hDNcsspn3UB43P5lBLnP+d8E1HbzrDB0FZQhqBVA3g/noOhz4yrHUd/CCAkxIbgxToEG+9lmJzvAePOczLzFTyXlU3O3LofQNLNJDCX85DMMW3oWJJ2ZiXu0kHgwPwCyAGVHndNpVqFW084kireA1Ngn2nnWkJjgkB/RWXG32unb2LkZz6jrNeMb7Jhk/jcaMSq8F3g/egAyvI+UwCR2CCd84QaKfEmsD4L5Ybxpp+FNYZckWBHCeDok7YRq2NZ+s9ahQz1TBV4e3ibd9YhggW4Ytcxfuyj0gec+44ZaN3/2Lygqj6bpYa6sJ7e/H3fc5T9sXjdzow/tkrvPT2LuzoIlrZIUd6bw33x0C1ANH52QesN+CPQykb3FW+18SYZr2X2Ti2Xlb/VA6Xi7VMeVoy7D/UnmmFsrTLtgE2G/qGM0hMNqRUVwtgFjoZa3mU1AVBaM8Ml+qUVIPTTYIqXha/zCLJPklo93cQ/irOOgidfc/JvwsNQOdGbO5G6rG4nManW0RNCPTXqjD9HCjK5VFGdBUi6yXph5B0fhWDocv4kGDfwtMjJPqTTMgC6xR2K/WQCnVAs9bpNTlIH+YFMhUIhEVOizR4lj0K5ct7yljgWBIhRIab4h4GZydIqNrNsApm096LupELL0/DMmZZeSpgr28+k09xgxBH9rc4dSZMccBbmXz/jEEQbfFAKDad/RtodcAueHG2vLzwAWb5lPHZiDU8hszomYG7KlkKUQbVJZn0tJy+gEOb+12NjY2m8ViilWgTytE++serWbur3yaEHuZivn6v3UAf0tp4bcegNK9+3zdoH06dynatnlQP6p32+5MeuJmsBg8Npmo2QhwluGHxBD9nDDpE0BDP4koDTsiu1zz0yVSGfIKQm9VrDfSuISV03VQal69UQ6OPEvxWdjXr3F4OvHodYyLCOYdDPt33S7ZQNdNc1qQFYJ6G19rllg06lt
- wwa+uGnY
- wh1YRObZdL4gFmtyPy+FTDNZuaOKT08aFpyCpIJfBIfiVfvQOPcW6qJ/ORjgPo3NMq6ZjgVVs9qGJ43G/gzPa534wzVB6QKhY02Hoy6gDyQeK2RNOPfWjDYhHeBv+aafmoswiVK3uQo+lDzvEi5EdR0wwIW0hjNBd32lfr5vcbcuQpFopgrRSa0D6BRe1jm8zPn8KomBZMh5uAxKa3INEMov8xvMl/bQRRYkJobv55nT/w0ogQQq5q70T3dLLP+EnbnBY/T4BiQmZ8cGlO2DjnYN3/RtP/UT/r0pZGtcMNeJyu7vvTS+seCowkI9lcqIrWFKi5IMA1VqE4v0P0iymUDOR9Aj4S7kY6EL3DGIvtRn3Fj8RixfGojvspaD82YPvsAP1ENSj5teBeVwafxEF79phQDfPfe/4nNqVUAtII+kgCahecfnrG9+nlyxI0y3EkSN79zJ6QO1pu6vZu0vhWBAYd7JvUnVl2Xrh4Tip4TaqKgWq7c6IYlsAG55PYJJNC+01
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1797263439-487974
+X-HE-Meta: U2FsdGVkX19EFsjyNEO1+vf2wkf1ZHrpDVfjBPIjbjIrO61Vn4UmJrhpm2/xkMCl/GBguGVkdFyOC2Zkhlwm2RjR3b7WnM5CaLjzQ5ZYvRZgIUl+gTEx5ZDIaoxnm2nMSBaRRye97L+3XX+2UCtUTu8NHJaEPcRi8FuaMGgKrv3NNI7UJwfnKlPOXTUshLrlwNvgO4BkqsecQMXKV1dee9SDHgNAKxdMs2B3vFwKhFWe/DSPqxjBUhvfAmgxux9I+2joxtKvENEOOChe7zGeZWl1gXhgtuCtA6rg3K8UNqOjIxt2YUMqw8dtUq7GddcHHNNNlzK6ZJMZxHXpd/doShr5XimsDCLV7LDCh42yVILBIwEOCyVOgg6KFYMRQxnUO3dj9AwEtaqdVUyXEUeuA2D/wG+EzwH1O5vPRzvWuqZA3DR/Y0ignXPigcrjTXX4soVE1wUgsXzr3Cbkc9h+KdF61Cpgt0wip9TaaIdTHS/k7FXx1o17s5mvJp/kaKhlPSDW1rxsvLH/8QPmyAZY7f35TD3TRfPFOkqHpjsbXCOxzLpBRjmodRvufVPnMdKbayiGkpRvPbA/35D66NbxmTDIzoJ7zQ5lhQeeiAT2QvmIWLtUIIfhdhfftXX0v7EZJdRvxN0GsMjLt4X68joVI4/EM8wAv29vF14tZUQgJczb26YGWgfsUug89GW7S4R5uobvoQGeDcZJQmL1P5UgQGgKF//tQbkq7AEff/nkR+cH/jR9I1fhrRzs4xperB2qOTV5/PpFxkDw+NxLs96eLNXLTuhXTHrtrvET3a5B3n2JofKKXSPhjd60BFKZJBXsnzMWfxi18svUHBCBxjZbN1jYbxTRaerO64qj/b9+MzZLVDpI/KRvcwb3DAtvlIP3Yj40+ekbID60fy4wCeIMLiexMSrWoMEW4DCyxgsvvm08C92ol+IhyqS3fVCkghRYbaAG3l5pdSbG0m9PV9v
+ gMW+QlNR
+ fY9E/VM7bC7VGmXsMbT4XnKBGnKMp7Caj6iAnTVvrZEWJeZwx/vuegaEukrHKl1c6MIF2KumEQWroN5IT4qZZ5SSDrWcScjjukeDouuCDuLHHYCNkK5wvn3zx+GEtiSqbSQvKe47gkkhyc9/Q0fRoQiq/UmKKPHHexjuA0AA5HYqe8aH63ZZuzMl8y9gsa4UD7nSTZq0WUwEjYnrd1jmZFucLdThN39rMoye+pkJtVrF4mqB0vsDrmyyA+2HXKGC78qxMCcvwKZ5JRGVmWTdwi6EI/htNdorggGq981dcADL26g9J5fdWu+htJlNCJa7juTiQBwP8izPDQglbl13CCSaeE6WPpCBSH6JSgG6LIK/uKXbvy76o7NEYZgg3/25l89HgMpYTbb4SmM9A0INIdHH9Q9bqAZqBkVISnXdg36RbCYDeQioThvzgGaWojC8iiN4ygcLNM224YVYEL/v+ZBfZMq+t1SA1TPg4ngugByWrjt2+Tq55yw5hmw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -98,68 +93,47 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello liujinlong,
-
-On Mon, 14 Dec 2026 16:16:38 +0800 liujinlong176@163.com wrote:
-
-> From: liujinlong <liujinlong@kylinos.cn>
+On Fri, Nov 20, 2026 at 05:47:43PM +0000, Gyokhan Kochmarla wrote:
+> Hi,
 > 
-> Several monitoring calculations in mm/damon/core.c multiply values in
-> unsigned long, which is 32 bits on 32-bit architectures.  The products
-> overflow with the default parameters, producing incorrect results for
-> region age tracking, interval auto-tuning, and the weighted averages
-> computed when merging regions.
+> Please consider these two mainline commits for 7.3.y:
 > 
-> The five fixes are independent, but address the same class of 32-bit
-> overflow.  The divisions use div64_u64() and div64_u64_rem(), which
-> 32-bit builds can link, and the intervals score is calculated in the way
-> mult_frac() does, so that no intermediate product needs to exceed 64
-> bits on both 32-bit and 64-bit builds.
+>   d80773cedde2 ("mm/execmem: handle potential allocation errors in the maple tree")
+>   569db54d8b7a ("mm/execmem: make sure ROX cache always contains multiples of PMD_SIZE")
 > 
-> liujinlong (5):
->   mm/damon/core: fix 32-bit overflow in age conversion
->   mm/damon/core: fix 32-bit overflow in intervals score
->   mm/damon/core: fix 32-bit overflow in nr_accesses weighted average
->   mm/damon/core: fix 32-bit overflow in age weighted average
->   mm/damon/core: fix 32-bit overflow in probe_hits weighted average
+> 7.3.y does not have 4c4b2ed5b783 ("mm/execmem: use
+> VM_FLUSH_RESET_PERMS for ROX cache allocations"), so both patches keep
+> the existing execmem_set_direct_map_valid() handling for cache chunks.
+> The uncached fallback is freed with plain vfree(), so it uses
+> VM_FLUSH_RESET_PERMS like the non-ROX path. Each patch documents the
+> change in a [ 7.3: ] note. Mike, if you would rather have 4c4b2ed5b783
+> backported as well, I can send that version instead.
+
+There's not need to backport 4c4b2ed5b783, it would pull in set_direct_map
+API changes in all architectures and execmem_set_direct_map_valid() does
+the job.
+ 
+> Gyokhan
 > 
->  mm/damon/core.c | 35 +++++++++++++++++++++++------------
->  1 file changed, 23 insertions(+), 12 deletions(-)
+> Mike Rapoport (Microsoft) (2):
+>   mm/execmem: handle potential allocation errors in the maple tree
+>   mm/execmem: make sure ROX cache always contains multiples of PMD_SIZE
+
+Acked-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+
 > 
-> ---
+>  include/linux/vmalloc.h |   1 +
+>  mm/execmem.c            | 109 +++++++++++++++++++++++++---------------
+>  mm/vmalloc.c            |  15 +++++-
+>  3 files changed, 84 insertions(+), 41 deletions(-)
 > 
-> Changes in v4:
-> - Fix the two 64-bit overflows in the intervals score that Sashiko and
->   Aveline Noir reported.  The target access events and the score are
->   calculated in the way mult_frac() does, by splitting the division into
->   the quotient and the remainder, so that neither
->   max_access_events * goal_bp nor access_events * 10000 is calculated.
-> - Add the changelogs of all previous revisions.
 > 
-> Changes in v3:
-> - Rebase onto the latest mm-new, as Enze Li and SeongJae Park asked.  The
->   region merge patch now follows the damon_for_each_probe() loop.
-> - Split the series into one patch per overflow.
-> - Use div64_u64() instead of mul_u64_u64_div_u64(), which can raise a
->   #DE on x86_64, as Sashiko reported.
+> base-commit: 988117cc1bb17338c586a4e21ade88b5397eac33
+> -- 
+> 2.50.1
+> 
 
-Thank you for this series.  However, you didn't reply to my comments on v3.
-You ignored my reposting sequence suggestion that I replied to v2.  If you do
-so again from the next time, I will IGNORE the patch series.
-
-Patches look good to me.  For the series,
-
-Reviewed-by: SJ Park <sj@kernel.org>
-
-I will add this patch to damon.git for-next tree [1] after 7.5-rc1 release.  I
-might make a few minor commit messges if it looks needed.  So, no action from
-your side is needed for now.
-
-[1] https://origin.kernel.org/doc/html/next/mm/damon/maintainer-profile.html#key-cycle-dates
-
-
-Thanks,
-SJ
-
-[...]
+-- 
+Sincerely yours,
+Mike.
 
