@@ -1,146 +1,151 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B7DE6606A31F
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 18:16:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C3942606A322
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 18:18:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eyVTc5Sf
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ihtVAnTx
 Received: by kanga.kvack.org (Postfix)
-	id 845156B00EF; Mon, 14 Dec 2026 13:16:43 -0500 (EST)
+	id C914A6B05B2; Mon, 14 Dec 2026 13:18:30 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7F73F6B05B1; Mon, 14 Dec 2026 13:16:43 -0500 (EST)
+	id C1A116B05B3; Mon, 14 Dec 2026 13:18:30 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 6E4D96B05B2; Mon, 14 Dec 2026 13:16:43 -0500 (EST)
+	id AD2856B05B4; Mon, 14 Dec 2026 13:18:30 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id BC0866B00EF
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 13:16:42 -0500 (EST)
-Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 5136240E84
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 18:16:42 +0000 (UTC)
-X-FDA: 85543394244.05.3E82E24
-Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
-	by imf03.hostedemail.com (Postfix) with ESMTP id 33DA820017
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 18:16:40 +0000 (UTC)
-Authentication-Results: imf03.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=eyVTc5Sf;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf03.hostedemail.com: domain of ryncsn@gmail.com designates 209.85.210.171 as permitted sender) smtp.mailfrom=ryncsn@gmail.com;
-	arc=pass ("google.com:s=arc-20260327:i=1")
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 699E06B05B2
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 13:18:30 -0500 (EST)
+Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id D4CE5A04B4
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 18:18:29 +0000 (UTC)
+X-FDA: 85543398738.15.174315E
+Received: from mail-qt1-f177.google.com (mail-qt1-f177.google.com [209.85.160.177])
+	by imf31.hostedemail.com (Postfix) with ESMTP id BBF4C20006
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 18:18:27 +0000 (UTC)
+Authentication-Results: imf31.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=ihtVAnTx;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	spf=pass (imf31.hostedemail.com: domain of souravpanda@google.com designates 209.85.160.177 as permitted sender) smtp.mailfrom=souravpanda@google.com;
+	dmarc=pass (policy=reject) header.from=google.com
 ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1797272200;
-	b=Qj2PEQUBPL2BHutYqGlmcfLTzeQkL/S3Xpkw/WYQbnvlfKV9eMptFbzC7dXNDiNjI1Q1CK
-	viVTJ9JzCCGXvqiEZ/qstAE0qESnazuNOLQYCeuDZ0y+C5Z1I7azve4UI/cYaKSGsc3PfB
-	k7juWza7Adn11WflORbfEwdb+h9vYUc=
+	t=1797272307;
+	b=KMxfBjMyGV0vxQ/y0VXDn2dwfPlXHOKLKKyYj2IeIC+59THbZnG7AkYgK2EuIZv1mOKKCw
+	bLTiGi9Ne4p9qoP7V0pkpHdPLsrd7FqJxLG5Qqgl2xQBanv/09xzKNa8SxedjRZL2XM7G+
+	1/ZrfW454Okt0zw6PUBoIuG3kEylXdQ=
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797272200;
+	s=arc-20220608; t=1797272307;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=RVxW0nmSmdNW+gjQJoYxvv4EgRU45aU3TMqXyjiHUM0=;
-	b=XN9rxB9rdF+D6xaFxF0/zF+dBPF9m1D53EoH/ANoJX709vMZ5T2/NmJy98yXlx7DM26LEI
-	a5ie93D8FeqeIaiLwGHrm0NBeX3pV8tDLaonLbQTgZ/0z2sVyFm5+4UUA9mt7u6rMEPYn2
-	AmXJMJq2s221JKcSUMiNjmy2M5Ifho4=
+	bh=NRTQZSdQMiLv84qB85COD0/p6qwBWlwCSL+Lb4Ke2X0=;
+	b=fWbpi9s3pJtNzi4iIYR2sXB6pNFb7DCsI9KuTg7d/fZs+s/vk8krUdvTxdGpmcoEE6ubUF
+	9pVDAGRAWMUjVHHikQjE2BMBYaozRpDoa6lxv7UwK4iqihUFKlaiWIrWDpd7wQPUFGS3Zs
+	7uXWqDAPXfkAcUACCXYWSx+JxKB+KJE=
 ARC-Authentication-Results: i=2;
-	imf03.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=eyVTc5Sf;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf03.hostedemail.com: domain of ryncsn@gmail.com designates 209.85.210.171 as permitted sender) smtp.mailfrom=ryncsn@gmail.com;
-	arc=pass ("google.com:s=arc-20260327:i=1")
-Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8b2382bf051so1749163b3a.3
-        for <linux-mm@kvack.org>; Mon, 14 Dec 2026 10:16:39 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797272199; cv=none;
+	imf31.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=ihtVAnTx;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	spf=pass (imf31.hostedemail.com: domain of souravpanda@google.com designates 209.85.160.177 as permitted sender) smtp.mailfrom=souravpanda@google.com;
+	dmarc=pass (policy=reject) header.from=google.com
+Received: by mail-qt1-f177.google.com with SMTP id d75a77b69052e-55c7445cf85so10501cf.1
+        for <linux-mm@kvack.org>; Mon, 14 Dec 2026 10:18:27 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797272307; cv=none;
         d=google.com; s=arc-20260327;
-        b=DceQ+Ob/pQA87dbmsQ8QCWT0SUY3Vyk9ERDImL0pmjYEebRyS53ZaTl+HyvlUWX+ZW
-         WngjZgLD/tn2h9mltJTlMfHhoQ7trkiKlsE/UNQ8vLBHAePKLMwYwtQ32PEDE4NGYg1v
-         yCs3DxRdHQS4dY5cesev09HI8I19zkQrUKoRLwkYVLvbkdTnWmuANEfr4pfYJbDJpH38
-         DyW31ES9wKA3Ju/ziSIwkF3bR75BaGQiMc1maxS/CQMAKp5D6a3kAViwOoZXqCPQCzgg
-         +7rINr+IRu5ug0mGn7+fNrRr9Vb1HzW91TdNlNsqzbno9SHEMDxlKZNs/TRc+j3dKVfJ
-         J/Qg==
+        b=GeCyFrNKYfHkv+qjdE+MxpV5XDHYTdedneU+N3sDLlqpxcaDtvJX3HBrbYDKK/5cvt
+         IhQijBkurJsXyYEuX5FhcAtq2FKfgrv4yWp8Z1YbHtjgK4Sav9z3CuAOaqw0/Oki0KXB
+         TesTaxJPnhA0p5Bt52oLOI48WjAfVHPI1oWA22PCKqAqzKMUiJ7Eo4MxBmdPn/fCPGD9
+         clfaTMYcd4XZ9V0dOb00HXrspb3ijuI2gKUd2XAagv30FIl0hE4qdwvWPYA+1N26r/y2
+         KjHOGBNUzJEJ5jQxA4g0cccj4fYZUSjWc/C+auOkXnRVCSwD6QEc/ppqRspXDLdLEwNj
+         A/Vw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=RVxW0nmSmdNW+gjQJoYxvv4EgRU45aU3TMqXyjiHUM0=;
-        fh=PQN/WEyp6q9pvhsLyVuuqdRwDcnLZzi8aS7iFvRZBv4=;
-        b=XafPrBmNU81au4dFdvw187EykrGaCGopk0DR1YYQRI3kKGahizFdxfPbyeBRSQY7ko
-         Hd8VpwoMYY6ZPhAhghC/mFrYaT+Z6OOwtjHfWMHrACSMH3sFYPqy1nHOMwa5GoJAWOMU
-         K3tVMdG2AR1oCFA37r3ZQ5LTpbXeHIEDgGFmECgO7wlS3jw0K2DqIwmj/FVnwU7GcJnu
-         urmvGNsu8NEQ6FVxIsnSciph4zmbr8SICoQHcOrusYtU4eViniUjf7ubUdMd4z0+R1f6
-         tlCAxHwP3hq9DBJbX+fxd3hQO0V95hbNotC7qJsTPGHnEDEg50o5Na13mDUuCyzqxB41
-         1L4g==;
+        bh=NRTQZSdQMiLv84qB85COD0/p6qwBWlwCSL+Lb4Ke2X0=;
+        fh=Mu32A2PjCyORSNLWGfSfirOzrbvQdL2NJcstTf6rXU8=;
+        b=g0jiLD0+nCyfzm9zVYQamrb5SSunY6Ql/7teacgPkcN4PoZwFECLP6h6W4e63jb1mG
+         rZPuoeKY4MJm/4iqrbe2VRqz8BW09/MC+sfQ0KAHB3rNan1+ZCOomu86rVcogJ/5EpDJ
+         JCxKmLlEParrquDEsxZHNYEcVkLCvbAkwr4Gqx8Zb3jJPO0BAXGZVWjOU/qhKyoI1J4h
+         Dp+jDdWkfScIn0u9FlPjNmVlcnqnx+HIaHVU/OMc1+L1O319FG1UO2yqdJG6CfDKMNOp
+         u+eZR1xQNEikVjSmmTb9BKHHFm49A6AP1FGK2TZ+HWIXohjoKJi3UJvkHVeH10thGyf+
+         GeaQ==;
         darn=kvack.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797272199; x=1797876999; darn=kvack.org;
+        d=google.com; s=20260707; t=1797272307; x=1797877107; darn=kvack.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=RVxW0nmSmdNW+gjQJoYxvv4EgRU45aU3TMqXyjiHUM0=;
-        b=eyVTc5SfMbtkBMY0agGAgjnBadWQHzttW3BxUVP8vDk+tItwXgjunV2vVRCjXHkGVS
-         15mh+TMRgXaRAparECwoOx2Eyz1YYwWCq4RQsTXw12iGujFmiwq1JYsoxA414jV/fHvb
-         sSiDhZ6MrT/S6po0T1HHddnETgFHWNcuzOVwWdkuByty9iWeFlMmhhYL7+0hIgoxRJ/B
-         xfxOXkVAW7y8VBD9oQ3nh6H2rUBlgc/dH/hI6M//FoTnP/Atg1lwKhZVFfnnVMKMkC5D
-         k+CZFOOBWVKF2jhjM3Jm4PNa9TvD+qXle20BC36zZGKpQZPmDp++WAQvNfTD/kDI18Ny
-         FZ+g==
+        bh=NRTQZSdQMiLv84qB85COD0/p6qwBWlwCSL+Lb4Ke2X0=;
+        b=ihtVAnTxmUNUYORQIXbnqn82AxHBlxkNlfSvYql/mIfHZzzgL7fN+k/FUEc5Rwyj29
+         gL1TPkkY8iDxhPS877BHa5fdx+wn4NF4BsTA342AR0uuZsicRiAJZZ0UGE3inmshUb8n
+         WpUQfhuvoBzEuoR6N+WNgOVje+S4wn9f8RD668b9rI15liRQzopDEPxpVADlABbiAxYR
+         1Gr/ynDBRvzzeYCkCiMKTMyg/v2DRLsDYGlbopGODwwx9m0ssDNVZwARcmk+vrXBxmSE
+         nPdmtCQ23DQuXQdF1cDEImAVstuB5DFz9BYQRQ6vVYhuJ9UvgxnrTwkivDbSBf0nNyR0
+         gkqg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797272199; x=1797876999;
+        d=1e100.net; s=20260707; t=1797272307; x=1797877107;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=RVxW0nmSmdNW+gjQJoYxvv4EgRU45aU3TMqXyjiHUM0=;
-        b=ZgQ29kyqE4pu4XG9Vdn6Tmu1p8UvBaWsBUZ7rl4vmZM9Ze+cLAxbQjx7/5A6JIY8xH
-         DYJA0+2S1VLZFisQJqD7mKvQFiCExHK7q7VWLWopzGsQZPcTc3KBdr22u2xmFPwao0X2
-         RFmG23jnERBNvtrKhjJQr7bBUVIKTiiqQU9bLJDFAN1oEC+JA/2QYNodpGR1bPOAwB6K
-         zu1iC64ZeWK1XwO9LcCUffV4gwGPFcnyi94f90lWp+BtN1+djtYoRds4EYp+HqkyyxNA
-         raBgAWZXRsfTiO7ortcr+5yZLADJXLBocJhDvY1N3mLUEJcyU9JtYQ/qhVn/4ToLGtn6
-         mEiA==
-X-Forwarded-Encrypted: i=1; AL+hErFKH3q62VYbiHIdkQjGoI0pMvgUjS2OXIpZ8XOz/351upMysCRtOUrfjinpNb58lmlUkhF19s+Mzg==@kvack.org
-X-Gm-Message-State: AB4q+uH5i35XGsnNzBUE7+mLpcrd32cdszCQ+54ejt5ZeMdwEUpZq6au
-	zcHYqDhUeTUU8qozTZrm28dkHGjOgAcNSlNA71Vif3Irtzm0zTXXP0Jm+fnj9rRgTo4iNVfh5ef
-	S19MEBc5UV3ENuYMGrJCRVg0l31+c/sM=
-X-Gm-Gg: AZFdTZdxv7PEFDgYSioeL4D8lVm/uIHc6AXUapkbjs5VEatWPcxWvnHd9FXo1rqp9K8
-	rzvIJpjWuZd+163vZ0pEktfE09gdRZ6CwCNaSZWDtgL5ShPeQ1lv3rjkEYDvYvhyAsHUD0o4gqe
-	t+WqNnv0aujaRIMoeld48O2532RH/piIts3nqzZtNUd8MEAZgFgl2bY/itCKNjKwns2rlWaXgZC
-	i4/dy/D76YG8Kw/XNlYhSspKzNsOGmesEO6kJKnmhaYi94C8t/Cb0b+GKmbkI6v0ZhzFHtiRXYR
-	Gxwab9wXAwFexvT+cJdouA1TOm+Qx0QDCMD1DI0IzWL6SJB4CtIG+mZdp7YlRQj4Mf8aGcZS5oJ
-	VZfr6y6MZcupNpiYUyyASDmduCZHyJ4lRSZfUR8aNyvVmPuBWwNtpKnIQ2GLo0q8yhWW1YQ==
-X-Received: by 2002:a05:6a00:32cf:b0:8e3:c62:3f05 with SMTP id
- d2e1a72fcca58-8e9ebf6679dmr5562531b3a.57.1797272198689; Mon, 14 Dec 2026
- 10:16:38 -0800 (PST)
+        bh=NRTQZSdQMiLv84qB85COD0/p6qwBWlwCSL+Lb4Ke2X0=;
+        b=TKkOcbatEKsgR0HeyellncgxD+KtjsxsBSqU3LuxV4vzQc2xxHMxuF/kMZio57qAU5
+         C3E/0BoW7vHNDsL8kOSbxr3CxyurDPBgSr5p8nbEleOqhrze3dpCflKM21Wqp/5+rgH9
+         96BS1udwv67wXdfxLAdEwdMiFkIn8wA+Toj+dhfN88wu0QYhEOjdGctmFc1/p1vq3nyB
+         nA3yGQT1SF6yZzxvUIMxmMQh7RnhoFkkl24pxwc3jzGPkfaF3ewxjAg6kXiNEYjZRKx7
+         47grbHOlMZEd0VItkwaQ86yxiahq+t6BI6zS7mpBQ6MJITnWolvAGDf5MT0TMYzSV6GD
+         1pOQ==
+X-Forwarded-Encrypted: i=1; AL+hErGGjJSSS2pq6AeZwHlDqJqLe0kQmVgVjGSZddT+MdJU+fdO8jQKg2A+VPj9N4Zhpf8O84Md+NYYGw==@kvack.org
+X-Gm-Message-State: APuU4Z9PCWl/rJY8jKsPTrCTcFeqyGrUl0aFMFiCeFmUJgUUd+YX9pJO
+	s4cgp7UaZ74SSAqBZcoMt5E0RamL+n+G6DE4Q0PKR55SuD2RqMPk+aDhwonplyIVMg+N7V/eXlo
+	cAH+VVA8KHPF6mEGF4RV7jSnCKIPz0/EiBE6JDLFY
+X-Gm-Gg: AZFdTZdrRNkZoIXpwxispcpXkxPW6QmclwkhlxAJaDpJ/sK3YupEz+dvOxZGIsXxu/m
+	6gRjDU/F2Yt2HXq+sznRymh22yB6D7yiXA5ciSqgaLTaiTb7yp/sVUZbAxok4PF2/f71y0R9etM
+	EPdAWAXRUCC56NuCaXzXFhXM5zj5qjrCCWXSgu1jPjIeoQ/50xwcdlwCCONjoAxR771JKHcpOD5
+	xrZC+9lHaKJKxPV0o92ArO6kyWi816cwi/JqJ1kAQUKNsjgLuHsn/s8ixYsFiXcjRnM799/pZ7k
+	f4nhhUST9V26jyAM4sKZno7ks4jQCHKYH9LLuaokbq4t56FPEHGKxgRCveQRYmCBQa098WDCGvJ
+	YuuPdvmcNSRc1tNgVm3zFz/ANM8SQdkkt8vNOa6lHJVvfhk1jp+umL0bKU6mDjg19/5BhV+4mw1
+	RHg0bGk5cDrDF5KnedOrPWL3Snbo0TH4ImRJ8HgmkgwfbWpcE=
+X-Received: by 2002:a05:622a:2516:b0:534:313:9b4e with SMTP id
+ d75a77b69052e-5602f37f410mr121191cf.5.1797272306312; Mon, 14 Dec 2026
+ 10:18:26 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261209193504.737094-1-shakeel.butt@linux.dev>
-In-Reply-To: <20261209193504.737094-1-shakeel.butt@linux.dev>
-From: Kairui Song <ryncsn@gmail.com>
-Date: Tue, 15 Dec 2026 02:16:00 +0800
-X-Gm-Features: Aa3M54rPP-G5WmiabEKXIG-sMMkHPHnjjSh0bidUgNlx5im4D0CpsOA6_yy_ghU
-Message-ID: <CAMgjq7BRTdtLZ5LEEA6vj7qu8jntt9DEuthjpViiiZCgwKEX=g@mail.gmail.com>
-Subject: Re: [PATCH v2 0/4] mm, memcg: stop orphaned swap cache from using up
- memcg IDs
-To: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, 
-	David Hildenbrand <david@kernel.org>, Michal Hocko <mhocko@kernel.org>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Muchun Song <muchun.song@linux.dev>, 
-	Qi Zheng <qi.zheng@linux.dev>, Zi Yan <ziy@nvidia.com>, Lorenzo Stoakes <ljs@kernel.org>, 
-	Vlastimil Babka <vbabka@kernel.org>, Nhat Pham <nphamcs@gmail.com>, Usama Arif <usama.arif@linux.dev>, 
-	Hugh Dickins <hughd@google.com>, Meta kernel team <kernel-team@meta.com>, linux-mm@kvack.org, 
+References: <20261130012354.1894611-1-souravpanda@google.com>
+ <20261130012354.1894611-4-souravpanda@google.com> <n46owf63uad6fg6bk5c7c4vgshp53lef4axpffr2u25zzq34rw@ktwndrysdldi>
+ <CANruzcTZZhrkmczVD_gEG89odJ7ahBBOZEr_nsd+R+2vyvPJLA@mail.gmail.com> <20261214-punkrock-befruchten-wahlgang-bd0d71b822a2@brauner>
+In-Reply-To: <20261214-punkrock-befruchten-wahlgang-bd0d71b822a2@brauner>
+From: Sourav Panda <souravpanda@google.com>
+Date: Mon, 14 Dec 2026 10:18:15 -0800
+X-Gm-Features: Aa3M54qU0SJax-iiARVMTNrJ95TjJzyWW9RUB9VjDdMaG4o3iqsgPsjUC90ay74
+Message-ID: <CANruzcRKnGVyHQ+A_hKrvOSstpTALKveT0Z+-_R7=pLREQAyTA@mail.gmail.com>
+Subject: Re: [RFC PATCH 3/5] vfs: allow fallocate() on character devices
+ implementing ->fallocate()
+To: Christian Brauner <brauner@kernel.org>
+Cc: Jan Kara <jack@suse.cz>, djbw@kernel.org, vishal.l.verma@intel.com, 
+	dave.jiang@intel.com, alison.schofield@intel.com, 
+	pankaj.gupta.linux@gmail.com, mst@redhat.com, jasowangio@gmail.com, 
+	eperezma@redhat.com, viro@zeniv.linux.org.uk, iweiny@kernel.org, 
+	xuanzhuo@linux.alibaba.com, shuah@kernel.org, david@kernel.org, 
+	nvdimm@lists.linux.dev, linux-cxl@vger.kernel.org, 
+	virtualization@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, linux-mm@kvack.org, 
 	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
-X-Stat-Signature: eudtr6bnm3uoc89szbwjno8bqow91ph6
-X-Rspamd-Queue-Id: 33DA820017
-X-HE-Tag: 1797272200-439066
-X-HE-Meta: U2FsdGVkX18setz3Xf7EOku/cOgqV37Yprcmiq529HsdES7eYpvkLQyO3BRm1IwayKuHu6w/v39O0pN86DA29Jie4O6kv8/f+vqsW54JMl59ucVuqFwF37IFpgVbqJQrtchsKi9JG5I5xjigWii/S2GT3wNtHjsSbDb+WMlOyFl1Ll1oM5A7MeDM2AvgcTwq87DXOJAB+9AG1cbyw8AUiLuLejhrPEaQeHUwy8ss9CL3M2vy127mpkh22raKxa9uZleIYS7Z7UA/p0we5yH5YjtKhl2oWmb9QGyDQ3e/Blc/n9wEN6BbJWhrqWpHbHBNJ0m5V3NWru0J5t1pelipCC0JKgD6U3BG7FHVltkzKAMQElzoJb+dcIiivDP7YpTfrierlje7f1K2lQ8CPyV8AB/+q8lN8FNrdhaWdNlhU+vQpWj/nb38zrNBr3TtTBIehftZkxdtPh6t5t79It92BXBtWBAJQPm2IV0aeifKekJ06oYU4Fjlf4LLGrF0r4HM7x4eQCLUQAftJqI1FejSWaTvX5WOgywiRWSsy+bXMM/mtnMOUjgRKGCrDznkbYjNmTpBCZdSbFTLbSIS5VIn7SZuEJ48W6UoxTJlo9Db1cGHtHlEQC9YiZ1sAB8AS4kU7l0ni3O0VWlqTH+2Q40/yoOnf7LM+B6KSIPH/4xGudoxfyztyiwFYwjN7HHvKHL9a1tvIQ9MWd3HXmWFGMAf07oTt1xh9izvBZe+hQVoCsiN9pWryi2QNxPtzQO0Xucy2rIv9YFaBX+TZ/lFzDLLRdvv515orn7PMrGvTMQDVF0YOHiYFyY1NaSzzIchIons8kU9CJT9IvFGl9avy/fo0rmExi37vAjAmWhG9CusPC4K0W05T51Lt9GAzTS33qFFDbmodVjF17TKBXryWb8Nim9lP87JT6kjm//GzJ+sne9huATmo0NIYvDZZ6yxHxnBxG+yhRHPCACNDTu3Yup
- o3W4H5b+
- csTmDQv+UC2FBboWd+bFcIwl0RyJfJkkIGHO5FFd77PF8n+UltP8Wbq8UEyefq6JfmCm7GYPnNYyPnDdp3VFZUkq0EprGPpKzB1UGiQrSCsR0S6JPitDU4o1S1u4Ceat7P6s4pnga7jVXWaZdwPT8V/A/GrSMpQuaAYWxGXn8OjZcQ1yOgYnv0hJxbQSX88o39gnNW9w5OuoMKNQG3ZG9JMIEuA8NCS+W9mAHT0F5QMbe5njN5GTw8f0tPkNIM/JSCaIQrU6DRO4pkHBh5uYWeZPI2BaZeNk7irFzpONcQJfQUk8PzY/s1GSCKEWnqm2zG9bo2IIoNyCutjeEvRHaGAXtExACemcRmEbqwwh4J/vjRuifuOuPOfOqklvCYbuvT2kLWSvSr+mXIW+BIhVfQwfZbacCRFtXBTjEhYRhE6bKgWaBcApaR+7P78xUd2ocmOE2XWTSDWOT/u9gLJjM2+35AEVMF1FtvOKTpG2spJ83w8Pnk9TBEdTSecSEaqO4yuh4n3iD1G2U9/05XBa5UI66EAp5jyxRLxHmnjVzysbvdW0Kfn9BcA9OarwzAKdPg8ZTeP7oUyxwF6oMdLeXjAJrI/cAsY6uGvK1KcqAR0CJ5ZDDysZ/y7zZk0F86tiVKLMJ2l6utOKyrXQqECb4eb9VA8K3SvWDFl7elIUHCEeL5kU=
+X-Rspamd-Queue-Id: BBF4C20006
+X-Rspamd-Server: rspam03
+X-Stat-Signature: ehf6j31zcahyjkrga18y5dfeyzwoyjzr
+X-Spam-Status: No, score=-13.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_IN_DEF_DKIM_WL
+	autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1797272307-640820
+X-HE-Meta: U2FsdGVkX1/PrWZJl2m0xf4mlObSTRMSVSClIylEOLxkU+UG5FKeSBG8ZEZdd3u/uUjMuJqJiGyDtC97jJ3bFwsR9AU9CcBbm7JtCU5KrPYykZUmV9Bg6XWnyab7fqkdQkMWRXl9SKoNdtvRAl15q+w2UN78yLU3mc3Jen7Zj3J3afEhxRqcPpifX/hmMXS6KjJcmZD57GfRul4SrhSMOEq1SrpDmCBlt0X7GDn2bOwT4G0WYEgY2tBCNrCQH7DuDVjmujkSW3QdtQRCkRR7L9RIl8+v61zx90LIGillMNIDy8K1ePXUQr8JNjHDN1jsQFd7A5X09ko86345d2+hZ1Hum6XgZ7u1SABgw51pd0RvOIXoq4O1Cf/QEviqmzMtaULPpiUWBsumeen7IpUvLZRW40C6h3Jsv+zLflYQ9HzqbbtGfJzd2B3D58dRdv8GVFSji1Mx/RbIrVN9fOUGSWLIHkKyFnJrjPJ2xyVXIna5ZNxdXWEWhiA+qAufC6oIVoUdHUWq8gxCd7vgG6hc/P/SD4EfDghqMqgf3FNAw1gdH0Sj7x/yjShhCWg3y9SvYvdleO7iNUmk/HG3lo0lp/EM15F0Fy1jgRPKTtPDGp+Edci3fcB0lCRG4VsiRdLHtKs9vLeOcFx3xuMD/jpWwGcw7M++SMEo459nCmGfvrNCnQKiRAB7umWzXekVlM73Cv+mPn4fQsL6eRFIDQ1JbIS5rIJxvFKZGm5xUIkQ/AJPGplTWQMbBDvdC8Xak6nCwkKvo2PAUqiiDAcciuouyPavYWyfqpH8AqgYAEDbDDA1AbOLsdRI/ut062AJCQMW/fZZaU1vEZNj8xGWxI+0wHIbXhs10N3dD1LaNJLrh22e/S781E91bxkBjaLIGPxcUtv5zyUMDOSDNFmo3Z0b8YCvS+csSOy1jCUiQkoBU/V/va1inislltzl1fMe6XWzyJCfhJ3ReGCD21f3Z23
+ VeQBmqHg
+ MLeHhHJTHtTVWqzNmiHFxH9Xc9/kGFRwlKzPVBCO/dwtRfSLufHgieo0jDInZ2HG8pXVhf/A7b1LUzRFO2eAHx++9ddMnRKKY0rm0B//ZUA5YC/zx9DOgr8bTgcXWmQUnD85KCMe8tDMIe1LgR0aPR32+kgQoyGQXLJNTK3RHULJeiDC8KacWvFv8HZiuXHUP0VFLSIQyML9VYHDcRBoUrskBavMM5orvNJDTtUy0ktZdQ1fTqE9PIpGyejmK3FPMnRodvk21ZLV1FDyljH2SOvjRq/9fu+Lh/M4rVZv4zRfh2NQFmWHAyT8WGr/zuOyVMOEM/nLWub00qHBhaPA6r1T7S81UGUUB5EVTWyUo1k58vLQ8CYSK//b2CTRlWn99Zudn1sFLTpBB8Byk1ZgWedSuGXtN2b2ewR4pCog6403M2/+uVWOkF7xuDT1ChCBmAoaIBodv809hAa2Gom5V5/Vp2w5Yd2ePoE1j8UDP7ZP2tpCkarIXZLWB5Y5Vl7Dak3mC9gv9Tv6pxftaXOQ2het4APDYWGevpmNnryyCzYA0rcx92imaSTOOr6PAkMaXROfCymYPksjhT9uGL+kPuY9DlA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -149,121 +154,20 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 10, 2026 at 3:36=E2=80=AFAM Shakeel Butt <shakeel.butt@linux.de=
-v> wrote:
+On Mon, Dec 14, 2026 at 3:38=E2=80=AFAM Christian Brauner <brauner@kernel.o=
+rg> wrote:
 >
-> On Meta hosts that run many short-lived cgroups, about 13,000 new ones
-> per hour, creating a memory cgroup started to fail with -EBUSY. All
-> 65,535 memcg IDs were in use, nearly all by deleted cgroups, so systemd
-> could not start units and container setup failed. drgn showed what held
-> the IDs:
+> On Mon, Nov 30, 2026 at 10:08:28AM -0800, Sourav Panda wrote:
+> > I was trying to keep the errno unchanged for existing character
+> > devices, but being consistent with block devices makes more sense.
+>
+> I'd keep what you had. I'd rather not change the error for all other
+> character devices. EOPNOTSUPP might cause userspace to "emulate it" and
+> that makes no sense for e.g., a tty.
 
-Hello Shakeel,
+Gotcha! I just posted v1 yesterday; it diverges from your comment
+here, so I will fix that in v2.
 
->
-> - a 7.1 host: 58,431 IDs in use; 57,803 of the 57,806 dead ones held
->   only by orphaned swap cache, 262K slots (1 GB)
-> - a 6.16 host: 22,777 IDs in use; all 22,284 dead ones held only by
->   orphaned swap cache, 1M slots (4 GB)
-
-We had a similiar problem but with a different source, we are seening
-that swapped out shmem pins the ID. And they can't be reclaimed, until
-umount or swapoff, so I think the root fix should be something like:
-https://lore.kernel.org/linux-mm/20261209-b4-objcg-map-v1-0-a896dc7ca970@te=
-ncent.com/
-
-Not saying I'm agains your fix :-D, actually I agree with fixing it
-first. And orphaned swap cache is a problem, and we have another
-related report and fix attempt here:
-https://lore.kernel.org/linux-mm/20261014090821.227366-1-jiayuan.chen@linux=
-.dev/
-
->
-> An orphan is a swap cache folio that nothing maps and whose swap slots
-> have no references. It can never be swapped back in, but it keeps its
-> memory and its slots until LRU reclaim frees it. Each slot records the
-> ID of its memcg, and the ID stays allocated while any slot records it,
-> even after the cgroup is deleted.
->
-> On these hosts, reclaim did not free the orphans for days. memory.low
-> protects the parent cgroups, and since LRU reparenting (f1cf8d2f36dc)
-> the deleted cgroups no longer hold the folios, so reclaim of those
-> cgroups does not find them either. That makes orphans pile up faster on
-> 7.1 than on 6.16, but both leak.
->
-> On 7.1, the leak still shows up in nr_dying_subsys_memory in
-> cgroup.stat, because a deleted memcg stays around while its ID is held.
-> Since commit 8290f45995f5 ("memcg: move memcg private ID refcount to
-> objcg") in 7.4, the memcg is freed and only its ID stays, so that count
-> can be 0 while the IDs run out. Then the only sign the kernel gives is
-> the warning from "memcg: warn when memory cgroup IDs run out", which is
-> already in mm-unstable.
->
-> The kernel normally removes such a folio from the swap cache when the
-> last reference to its slots, or its last mapping, goes away. Each patch
-> fixes a case where that does not happen:
->
-> - Patch 1: the folio is locked or under writeback at that moment. Retry
->   from a delayed work, and sweep all swap clusters if the retry queue
->   overflows.
-> - Patch 2: the process exits while the folio is unmapped for migration
->   or a split, or a split hands back an orphan.
-> - Patch 3: do_swap_page() maps a KSM copy and drops the last swap
->   reference of the original.
-> - Patch 4: reclaim gives swap to a folio whose process has already
->   exited. This was the largest source in a VM test.
-
-Hmm, will this cover all paths that can leave orphaned swap cache?
-Seem not and this is best-effort?
-
-What about reclaiming from the swap-cluster side instead? The existing
-per-device reclaim worker could be extended from full_clusters to sweep
-in-use clusters with cache, just an idea though.
-
-> Swap slots can also outlive their cgroup for reasons that are not bugs,
-> for example a tmpfs file left behind. This series does not change that.
->
-> The series is based on mm-everything-2026-12-09-17-42, which already has
-> two related patches: "memcg: free the private ID of a memcg that never
-> comes online" [1] and "memcg: warn when memory cgroup IDs run out" [2].
->
-> Testing in a VM with 8 CPUs, 4 GB of memory and 8 GB of swap:
->
-> - 1,200 short-lived cgroups, 8 at a time, that each swap under
->   memory.high and exit, under global memory pressure and with
->   memory.low on their parent. Dead memcg IDs left at the end:
->
->                                  without the series   with it
->     v7.4-rc3                     132, 27, 21, 39,     0 in 5 runs
->                                  15, 108
->     mm-everything-2026-11-30     51, 17               0 in 5 runs
->     mm-everything-2026-12-09     26, 62, 2            0 in 5 runs
->
-
-Thanks, nice result! I'll take a deeper look later.
-
->
-> Shakeel
->
-> Shakeel Butt (4):
->   mm/swap: free orphaned swap cache instead of leaving it to reclaim
->   mm: free swap cache that migration or a split leaves unmapped
->   mm/memory: free the swap cache folio that a KSM copy leaves behind
->   mm/vmscan: don't give swap to an anon folio that nothing maps
->
->  mm/huge_memory.c |  10 +-
->  mm/memory.c      |   6 ++
->  mm/migrate.c     |   9 ++
->  mm/swap.h        |  17 +++
->  mm/swap_state.c  |  12 ++-
->  mm/swapfile.c    | 263 ++++++++++++++++++++++++++++++++++++++++++++++-
->  mm/vmscan.c      |  35 +++++++
->  7 files changed, 343 insertions(+), 9 deletions(-)
->
->
-> base-commit: 19fa4df9d8ae762bdf939dae7c9aa72793a59737
-> --
-> 2.53.1-Meta
->
->
+https://lore.kernel.org/linux-mm/20261214030448.2826328-6-souravpanda@googl=
+e.com/
 
