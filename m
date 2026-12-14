@@ -1,92 +1,92 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6966B606A327
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 03:05:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7A3E4606A329
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 03:05:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gMpLTXQK
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dzDO0xp9
 Received: by kanga.kvack.org (Postfix)
-	id 463FA6B05E5; Sun, 13 Dec 2026 22:05:00 -0500 (EST)
+	id 749026B05E6; Sun, 13 Dec 2026 22:05:01 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 4136B6B05E6; Sun, 13 Dec 2026 22:05:00 -0500 (EST)
+	id 721416B05E7; Sun, 13 Dec 2026 22:05:01 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 2DB6C6B05E8; Sun, 13 Dec 2026 22:05:00 -0500 (EST)
+	id 59AB16B05E8; Sun, 13 Dec 2026 22:05:01 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id F2C5C6B05E5
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 22:04:59 -0500 (EST)
-Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 77E59C0239
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 03:04:59 +0000 (UTC)
-X-FDA: 85541096718.09.3BB9D51
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 1C19D6B05E6
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 22:05:01 -0500 (EST)
+Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 9D566A01AC
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 03:05:00 +0000 (UTC)
+X-FDA: 85541096760.21.4728199
 Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
-	by imf04.hostedemail.com (Postfix) with ESMTP id B152240008
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 03:04:57 +0000 (UTC)
-Authentication-Results: imf04.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=gMpLTXQK;
+	by imf31.hostedemail.com (Postfix) with ESMTP id DB5F220006
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 03:04:58 +0000 (UTC)
+Authentication-Results: imf31.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=dzDO0xp9;
 	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf04.hostedemail.com: domain of 311wfawsKCG4eagdMhbMZPMSaaSXQ.OaYXUZgj-YYWhMOW.adS@flex--souravpanda.bounces.google.com designates 209.85.167.198 as permitted sender) smtp.mailfrom=311wfawsKCG4eagdMhbMZPMSaaSXQ.OaYXUZgj-YYWhMOW.adS@flex--souravpanda.bounces.google.com
+	spf=pass (imf31.hostedemail.com: domain of 32VwfawsKCHAgcifOjdObROUccUZS.QcaZWbil-aaYjOQY.cfU@flex--souravpanda.bounces.google.com designates 209.85.167.198 as permitted sender) smtp.mailfrom=32VwfawsKCHAgcifOjdObROUccUZS.QcaZWbil-aaYjOQY.cfU@flex--souravpanda.bounces.google.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797217497;
-	b=zFFHFNGIQ3kziqecEwYYpJ0D/lAfvkf7sCUkhTdjJmp3ixNhPBZUMmlGORDSYok/QBoDQu
-	yHYqKkTRUM+7jm4b4LqOsEorpk7aSiea909TQYoLJqlA+LT8Eku0+mu0mItQfD6pQXj3ue
-	joBqv6ai7LktAFCKcLa2YhMivLtfJXo=
+	t=1797217499;
+	b=dhtYS+yu77rCGSlNtZL1eVyp5zWjzPuIomHVFegi7cYob7/H9/2Po5WK4LluXD2+pj9gNG
+	pl8avf6esgBhpfFUUMg6sIaIGF8FOItD80R50UCh6ErJjV65+GOHitHnpS3CQzaLmlZPBr
+	0PEZynQOA0TEv231G39nEJxY6iyLb+I=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797217497;
+	s=arc-20220608; t=1797217499;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=nOgoDnWS0MuYL/gPPqiIEOpfqPzT11+pS+mtPa67KyE=;
-	b=vzsnyFPzxea4atFCmWkjnjAaXOg+PpobktkArcnOQEKKzDqyn7pfcqVTkJwDQ88TxfXUlK
-	hdaejDA1UJVCRjXwIxAUgkKIQkp0BzEQLIxrTvmEn33ZqQggpKYw7rFj2s8juPjf6jz45F
-	3lZhPqWCyiOlLSa/SIlMG8TPq3ffK60=
+	bh=l1Mi/trJcruFRBZnh+K2uWrf69lzZjTjKAN3d5bWGo4=;
+	b=VIzDCBvjIJVe296gBsXhWHQKEGtqPsbhjOekSIOS+1nazrLCYukATRGEJiHR1BDldzjK1B
+	EJeMpk6+oWPWcQj3EjSTk0nAei6H6NG1Qa8Xz1jVSGNXyEibBYN/nBrUJPETXLwAE4LzmJ
+	bPVkAyS81uFQaW7wXxD4SnF4Mtc/PDQ=
 ARC-Authentication-Results: i=1;
-	imf04.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=gMpLTXQK;
+	imf31.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=dzDO0xp9;
 	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf04.hostedemail.com: domain of 311wfawsKCG4eagdMhbMZPMSaaSXQ.OaYXUZgj-YYWhMOW.adS@flex--souravpanda.bounces.google.com designates 209.85.167.198 as permitted sender) smtp.mailfrom=311wfawsKCG4eagdMhbMZPMSaaSXQ.OaYXUZgj-YYWhMOW.adS@flex--souravpanda.bounces.google.com
-Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-57489477aabso3605673b6e.1
-        for <linux-mm@kvack.org>; Sun, 13 Dec 2026 19:04:57 -0800 (PST)
+	spf=pass (imf31.hostedemail.com: domain of 32VwfawsKCHAgcifOjdObROUccUZS.QcaZWbil-aaYjOQY.cfU@flex--souravpanda.bounces.google.com designates 209.85.167.198 as permitted sender) smtp.mailfrom=32VwfawsKCHAgcifOjdObROUccUZS.QcaZWbil-aaYjOQY.cfU@flex--souravpanda.bounces.google.com
+Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-4cbf700ddccso2200394b6e.0
+        for <linux-mm@kvack.org>; Sun, 13 Dec 2026 19:04:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797217496; x=1797822296; darn=kvack.org;
+        d=google.com; s=20260707; t=1797217498; x=1797822298; darn=kvack.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=nOgoDnWS0MuYL/gPPqiIEOpfqPzT11+pS+mtPa67KyE=;
-        b=gMpLTXQKtWsTPcbU9+unZpxtcSMj9702ecQqKBS0ucQ/TBHb+1E9LZteSjKd8tY/ta
-         t3jefh5sk7J00mWwlvjYU0cGhQxExgk/ilaHXCpIjl5tYEpdjbq7Dr8oCnDLQiUWtHCP
-         rrFYGvB2PO+merst6zCAsGhd0z3ofjs5KOC4exk8BTlgf8f/d8WLEdW0kSM1ybCS835g
-         3RoU9/8pJP94nwY56LMFniiY7C3sFqnCJP108FMQwo+1M98wynTGg8cQSTyQiQ3QAdHj
-         vrN4WXdI0qXZgygz40LMApX+YlmiC65jWGA2pah+OPeNA6J4BJszSNeZRQt31cmBZj/K
-         wWUw==
+        bh=l1Mi/trJcruFRBZnh+K2uWrf69lzZjTjKAN3d5bWGo4=;
+        b=dzDO0xp9R61PkL+VDPsl9gbhfC6RI2jeScuxi/LK8Jt0HocM2UfHU8DT+hQd5ZpEOD
+         7EyIqh1j1p0HemAiXJlpnLlilD6xWLDQY8dTdpxBHMfLTLg6gR9K77rP5GQeuGs1kJKE
+         NzFYdEW9YyWj2OXOCSo9BsdoaTNXSmFc0wYU657TqXwCKW6VDb2X3WoG/coh6qFShw2B
+         X9xSjaAjSNSwHBM29NeiTH60oNEb2TrViCvuQaunqxIyVQ9FBEznt6/W9HsWKaMsYHLz
+         FE9fYCH101wLy6GrxJFhrTFwi4pSx4ms83ehmZVko3SNoum/toOeXkeSYgCT5+pBSPun
+         /yGw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797217496; x=1797822296;
+        d=1e100.net; s=20260707; t=1797217498; x=1797822298;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=nOgoDnWS0MuYL/gPPqiIEOpfqPzT11+pS+mtPa67KyE=;
-        b=aNiA/CiNFiO8IIBUAlD70iR8ziEtxJ3+pzUB2QSiFhXlzokCWeHSG8EzeAUMAleAwM
-         ale2Fay/pAc+TJSvVCHJYdyUaF+PkdyG6P303zATJ2n3aWRAE6pDuCiliKyVkHmmEwTr
-         YcTfw2tmmvKuqzqVALN6B90heFKdQ00OoIOBDSJTKmIseKngXS1ANiF25Z/li7/fWMX2
-         cbfM+qUu0GoBpvhbKlwlYK8fJLlQU5R04rbsPQZe+ZgUnirtZhVaJYteQXJ5G1CGPA/L
-         4xKSLj8xGL9GTDGMWOyFK6c6mwHNVd5nblPLr2gvmC4f6hKJT9lUtILI9dzbe3rfvMBX
-         ZjcA==
-X-Forwarded-Encrypted: i=1; AL+hErEXeQUZ6OUCcoMe65GH+kGJ1v2ABGd2OUF1A4KjfS67+M09ikvCDtMDsztFRzFD84rHsqs8NR1S8w==@kvack.org
-X-Gm-Message-State: APuU4Z/CYnWPw0SlMjCt6kWC+jcIuhOCoZhPyZLGFVCYpO8Ua5XCQhKQ
-	8EUMs+hW6Rl4bIhXkD2cWKzhNMqpRf6rMy8UMScLkNRZT37/m/2oHP0b+jCPX7kHsCYAHs1yvb7
-	AhActlE4vzpPuvBcDyWRpaqDbxw==
-X-Received: from jabkc9.prod.google.com ([2002:a05:6638:a509:b0:601:e61d:c88c])
+        bh=l1Mi/trJcruFRBZnh+K2uWrf69lzZjTjKAN3d5bWGo4=;
+        b=kFlLwyYdU9TMboBfvJ847OC6NI5+qV7AUnTLZGyJJixwoYoeaj9SSR1dDKYTuoxm6b
+         zzR08KC2IrWTaEuH/x1WtwEhGt3Oy/oBFjJARSu3K3oVw64FwWQAH3TutRrbc9BpHU21
+         JNG5FuGNO9V18mxR0QOfv8MuiTMkttE29SakvDyGEHdb8ZOGk2UyxtHn1hfMTzxwUiJW
+         69/uePgOhN86KJ83c2PDBv+P6x7eZFik5zRd47+2fEfgJ/BR+uGRrSKGIrGfl5ui1hWr
+         KtTvEtRK0Lmj/UeiykpAOGmER6bTqNH7HEhwATL8UVVrfaBmdO+9xwb4G2qpzBMECZUO
+         cbHg==
+X-Forwarded-Encrypted: i=1; AL+hErHpiQIj755Hj3V7sRfeURfEDm/xwYmnrY9jGhls4l0sVOv4Wkv8jaPuWkTXSUvurEpJmhGwNMl2Pw==@kvack.org
+X-Gm-Message-State: APuU4Z8wTgVzUl7qOYb5vVrMISB3C64xMOxEnVvuIwLxaW9asj5zKvXo
+	jq0a5a0PQRbhlSGD5dxT9GyIg45M9UAzVdS8micP08tc58i/aTHIk37e6y5BqFzxKbCWz8FgFqg
+	VYsAxx9lo4EOhyHQHfiyVe2nkng==
+X-Received: from oicuy6-n1.prod.google.com ([2002:a05:6809:20c6:10b0:580:10d5:eda7])
  (user=souravpanda job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6820:81e:b0:71a:e1a9:4b74 with SMTP id 006d021491bc7-71c6250a296mr5071792eaf.72.1797217495488;
- Sun, 13 Dec 2026 19:04:55 -0800 (PST)
-Date: Mon, 14 Dec 2026 03:04:45 +0000
+ 2002:a05:6808:6d95:b0:504:5fe1:c8d4 with SMTP id 5614622812f47-57fedcc85ccmr6244969b6e.59.1797217497676;
+ Sun, 13 Dec 2026 19:04:57 -0800 (PST)
+Date: Mon, 14 Dec 2026 03:04:47 +0000
 In-Reply-To: <20261214030448.2826328-1-souravpanda@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261214030448.2826328-1-souravpanda@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261214030448.2826328-5-souravpanda@google.com>
-Subject: [PATCH 4/7] virtio_pmem: add VIRTIO_PMEM_F_DISCARD
+Message-ID: <20261214030448.2826328-7-souravpanda@google.com>
+Subject: [PATCH 6/7] dax/device: add fallocate() discard support
 From: Sourav Panda <souravpanda@google.com>
 To: djbw@kernel.org, vishal.l.verma@intel.com, dave.jiang@intel.com, 
 	alison.schofield@intel.com, pankaj.gupta.linux@gmail.com, mst@redhat.com, 
@@ -99,19 +99,19 @@ Cc: iweiny@kernel.org, jack@suse.cz, xuanzhuo@linux.alibaba.com,
 	linux-api@vger.kernel.org, linux-kselftest@vger.kernel.org, 
 	linux-mm@kvack.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-X-Stat-Signature: udma87x7b456jzckog3778hci3mdm33t
+X-Rspamd-Server: rspam04
+X-Rspam-User:
+X-Rspamd-Queue-Id: DB5F220006
+X-Stat-Signature: 11638sjsucd8ontb663wbm8gyapzbcmb
 X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: B152240008
-X-HE-Tag: 1797217497-115593
-X-HE-Meta: U2FsdGVkX19AiyElR5OdScf9kWBU+X4mHZmD5oE8aTQDywte1xBltZK549kmyKgwK1Y7HPXG/JeZliTJduolPgpn0HDLzOCoF7lf0HhMHHYwcMSRfNHJMKI0GB2M7LlhSVOsIg5C3kJWhFAaTvPQCRrDE7+R9APApRJdPBQ3lH0ToiX04kQb2elrx5pmc5s2w5Bkq20BLehGG3kfjc6NXk2h5bd0aCayHOk/lyyyY46Y+QUdxOs//jgETKwjH3oLp8KGflSmJ0a3QxAHSpzXopE2OHUAHB6/JM4w50wpbcxRVQlGBP5ynwGBBjCQ0Vwv+S3BSQPQMUrsAM4VLqq+tOZHbO7AZSGTf1K/U+yorU8tKAK2IMxC3Ur0OVA0vllE/wNSal985YPGcE8Qt+FWD15S0mc4eU01nIN4RGOsdHodVCwsI241zNzBtlI7ysY3AgVaynVYtbtKNswzGYDDR6S1u16nVDjqu62wY6Hi5Hu1ZdQKJoFwXSqZAjBVM9QUPIINsD1leY5I7XTlnntk+JM9G9NoP0iEJkU+2LlhBG3aC/vKu1P7de6jySmMn3oxbqct8jdM8oyyZgwjYzjI6kNI1Do5igDusRNq9qNiClZ4TDK0IZV0CwAyx6P3nipx0cVnnhkyTlhBd8owPCreMaQX6snPVADPWZG1n6VUCjUlNd2trL4PxmDSoxECjYQt5DYwyvRKfT8td2BjBULISZ8VT9DIV3easBZNV9cYQlftnn9Bp3S+Ga5B4k4ZD6tVowA7ssH9S1ic90QE2ni8CXe4x6OPjs6zMKVDSXjrlhE0FEzy2PCiHGevi5CX9C70FAXXgM9muR6doM8soZ5gjkcReN8xCg0IfX7kd9WZIJY5Bw10h3PZnkT/2PYoRUFgLGxn16eMDj4efVbF154ABzFsnuxCBS+xfxDa6Wuw+H9G/QUvEN2lcZVdS+GPSn9iOAK7dVvB9QxPWCIVkfE
- 8ixRxgu2
- zkK7A/3AHyT+tR9GXwMyqa1asQ3sSUKZg3B1OH4O6NPsNwAMzANEwTofgtDotYf7+YISAtoZbnWBNwhvVBodH2Z+9tWEOjSgG5cUun59I92BlFR1OJt7Lg5dESnIxYkahG6Y01S96tMkiTpCZVlEa/GjZ5rFoVuIlrVjPN8ZuEIB84kVx4pQsSzT46hZxBa8fGkS+gfOUfaVPa73LjATANh5xAy9YmfWwIilF+b3fp57GhL7K79cW13hUqPpmikux7+rE4ZrAOmKHOCMb+BvhnBHW6aW9h1fwAaqFx1QK7fZ9QPGuoDJp+O1iz1H/b2VOuWdQ6W4Y3oauELXchmx6Dtuo0ot+uoqg3TUWTCf/bW4cUxMsOFttu/AxH532+8u57YdvEoX8prP4LdffTx1jZ3u74bpVdW8yk/oawWb/AHYUE2dJMdklrk0ULus+QvwlXT+CyvNIlYOzxDKCD7mjD/3P4yauz53mfmYZP4WamIQBi6D4UfOlNaWffE45qCkJKAIgOGVPNje9xd5ibINnm3rydvGRFFS8GscqwRsLoY8e/m7T9hFVcUsDw5Ds8NZp+WRVi8PXp1ugAjltVlmgJUbK7lJ7b1SC8BSEg/NT70MgK5/zFMFZqUgdHjQaFLEfqCfKnBTUEKDdjByDqFOZ8drng5P7PYhEg1ZbAqMDB8mTPOIsiGAD+RhZ92IlAj7aYkesN4WnaH7s+Jtf38iiFl8MtMLuzqdAH58G6s9FCdQGXkXuE3mjG7FIItmcfKuXFnqr7OLJy7WJV/6ohak89yjoOA7mYFvkZa+h4IocdOAeXMPElcqmSFHIbMc10Fx1FWuZs/He/nr6XI0cepGuoWzgAL1FGMsEA6z+deXmrBoWg1nDBV1zvBiqwt/tU56fTBjUj735FERcVxAl6sSl2yvXj0Vj1uVl4Gc0eUrMWzpo/NI=
+X-HE-Tag: 1797217498-944674
+X-HE-Meta: U2FsdGVkX1+/YOW725fhT4bYMqGtVI7Y2tF/RfIP2PZkEHSn8OcWSvfKjLlVD0hkevTVNXEihpNq9FwwjUNhqK5mz3G7nq/m6xJZtPfc6Hs/qK9hiHhoyEdWwVt5/gVvceSkKvPhNJgn6j/lyZ2Br3lIW2Eaoz5dbHMUzMe+buvu/SXhQNk6nyN7rUig3KwZeCgjJyO91YDsNOIAskec4giLa31ttGEOJXMIC9dk2+UkMlZ97pkYZJFBrsnD91XzCX7Bj24BiYdtAZ+W2pHN4vve/0hxrNQ41fteXdjdkuxFXjiq9cUfd/KVv2J+9pAPW1Bn3ujm9U9mUoTZ2bEeBjgpTJxJ4cuvBxBiQftxDzGEydvrXunsAiTn/SEezcTY/piFKX52SL6ZWKX2Hm3buBJ6sWCmzNz2f11FYeTKMJNCLIaYHpdaWTtJmXcimM2cDsvVUoG8JabOLNeyQA3WZUOsUIOAP7K28+7XPxWxw5NOHeOFcgXwNrOODOKz5hfbuQaLi/9P+YUW4slRRHCa13APMnhrSGQnsExKX0kYeN9t876LaK384in43NLhqBlcAIVN0m+wg7xXG+OT56yLGldb5pkY6/L5CCX9C6PfGievJcMrPy7ZuvLtzVv891O/FAiyMRg75rUdY0GQWT44eRsqMyxnNOE/fo9SU0BhzMt8N40WKx5732rDTb/76J7+KnS87E4XMUAC0w3fL0fMi4heC8AQWIdk7EQsRilc5iTBMhee9jUkjr5rtbXe2+6LL1LlebxkLEoytwxJwJvwWLXiUSTW5l7V12wO1yzkz0jtoyYeBRElG1ZPMdTqxshp1Yb7ui+9tF9bgA9umguyELvfyGSlnBYt44KE0nqAixzUSS5/xOxwhONhZ52b0fwUO3I3qirwRr9gt4ynHvTR3s/OajRUkY9Q3x4ojpie2gsvgDTogAxVJY3M0UBJLG7p2Agljcatl1BTUlbcXhE
+ 37Qu34tc
+ zhBIx0V3iPKGSsd0vdzCmyffNvIHGgaugqSlpPlEHA2d5a63UQM8EZUOJIRagqPnvNiu98bOnECJ6G31CfCYygEdgyOCTJ41OlruKvJRZEt3fYULA/Wvnyd+e+FaS5zErVXDXUYSWvpO2+Oy9wvGNWqVe/mqRhzHBG2ECPVYucO6WVTDx2XfLBJnfr6tPgWohttKGnP/n04KhmkBpaRqq6cv5zYCOp8CfjajcB9g7BH+UTrR/Vq/lCYeWuP9ASpb4hMzrEphnf9QFazbjKc/xgnFHFbcKdmnVWNKfFyOPhdltXo9NPqN8VKarceNSbbylxV0DhKbO6zolzlsSjt6HO0OCfFbBTTXdDk93QKxtGcuBAYW1dir5LP2ex/4+D6EYlX/7eQWZKySKF6N8xRuu6NViZUFQAK7I9vitnU8mb2Y73Kx+83GVPse4UCmrTmcZxGPUBFsJ9jEHnOEcGmvJR+KDfbrbOgU55HgLg58s7Gh/KItBWO8+11/RsRUGYNXnIn9/jPwcVeGwsYICjWykgR5oCaOXjvmY2pOfE9vmoS5/JE9I0+2+B8zVX5BVe8P/qflynhhkS326it1wDainRdyDQblVOXRbW9aTKhAvHB2YP+eDwSnhbe646KfgXBm0JfYvOIuL8KXy1e1YN8o75QbRb9ejEdiIy0FGd6qYckzp1jLPww9IRpZvmsnhmhZErI7vOU/aAglHbZCulyyQxKAC6irJMrizLDMkmLvS0DqIywjJboB3NNizICLAbc67boHDS68FwR62PGOenIEMQ3n7ZqUPhqePrhZrnO4m2BvybldzdvyW3Lj+QE718HYS866QAqHd2ZPmeJ4oATbsedhkgJSHWTNmX8odVVBzG+gE74w2FXUQR3iNdYbcTaGQcilW64VGa71vfuLSQQi/xCN2KxqBtwn71DDO6qOWWbTEH8LpTTTBLRCFVQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -120,328 +120,510 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A virtio-pmem guest can ask the host to flush the region, but it cannot
-tell the host that part of the region is no longer needed.  The host has
-to preserve every page the guest ever touched for as long as the device
-exists.
+Memory handed out through a device-dax instance cannot be given back.
+A process can stop using part of the device, but nothing tells the
+provider, so a host backing the device for a guest keeps every page the
+guest has touched.
 
-Add a discard request, negotiated with a new feature bit
-VIRTIO_PMEM_F_DISCARD.  The device advertises two config fields:
-discard_granularity, the alignment in bytes that offsets and lengths
-must respect, and max_discard_extents, the number of extents it accepts
-per request.  A request carries a count followed by {offset, len}
-extents relative to the start of the region.  The device validates every
-extent before it releases anything and completes the request once all
-of them are released, after which the guest reads zeroes from those
-ranges.  The status word, so far only zero or non-zero, gets named
-values so the device can tell an invalid request from an I/O error.
+Implement ->fallocate() for FALLOC_FL_PUNCH_HOLE | FALLOC_FL_KEEP_SIZE.
+When the dax_region has a discard callback, punching a hole releases the
+backing of the range and it reads back as zeroes.  dax_pmem installs the
+callback if the nd_region provides one, which virtio-pmem does once
+VIRTIO_PMEM_F_DISCARD is negotiated.  madvise(MADV_REMOVE) ends up in
+the same place.
 
-The driver does not trust the advertised values.  A granularity that is
-not a power of two or is smaller than PAGE_SIZE, or an extent count of
-zero, turns the feature off, both when features are validated and when
-the config is read again in probe.  A discard status the driver does not
-know is treated as -EIO.  Flush is unchanged and still turns any non-zero
-status into -EIO.
+Offset and length must be multiples of the provider's granularity, which
+has nothing to do with dev_dax->align.  It is exported in a new
+read-only discard_granularity attribute; 0 means the device cannot
+discard, and fallocate() then fails with -EOPNOTSUPP.
 
-Discard requests go through virtio_pmem_submit() like flushes and are
-serialized with them by flush_lock.  A call with more ranges than the
-device accepts is split into several requests, so a failure part way
-through leaves the earlier requests applied.
+Before the provider is called the range has to be unreachable:
 
-The request is installed as the discard operation of the nd_region, so
-device-dax can use it in a later patch without knowing about virtio.
+ - Mappings are removed with unmap_mapping_range() over the range
+   rounded out to dev_dax->align.  Device-dax only installs entries of
+   that size, so a 2M discard inside a 1G mapping zaps the 1G entry and
+   the next access faults it back in at 1G.  Nothing is split.
+
+ - Faults must not repopulate the range while it is being released.  A
+   per-device percpu rw-semaphore is held for write across the unmap and
+   the discard, and dev_dax_huge_fault() takes it for read.  The
+   mapping's invalidate_lock would work as well, but with a shared rwsem
+   in the fault path 16 processes faulting on one device lost up to 64%
+   of their throughput to cache line contention in a fault-heavy
+   microbenchmark.  With the percpu lock they match an unpatched kernel.
+   The cost moves to the write side: an isolated discard waits for an
+   RCU grace period (about 4ms instead of 0.3ms in the same setup),
+   while back-to-back discards do not.  A misaligned request is rejected
+   before the lock is taken, and devices that cannot discard do not take
+   it at all.
+
+ - Pages can still be referenced without being mapped, for example when
+   pinned for DMA or sitting in a pipe after vmsplice().  After the
+   unmap an idle folio has a refcount of one, so a higher count fails
+   the call with -EBUSY before any range is released.
+
+A file opened under device_dax can outlive the driver binding, and by
+then another dax driver may have marked the dax_device alive again.
+dax_fallocate() therefore also checks that device_dax is still the bound
+driver and returns -ENODEV if it is not.
 
 Signed-off-by: Sourav Panda <souravpanda@google.com>
 ---
- drivers/nvdimm/nd_virtio.c       | 81 +++++++++++++++++++++++++++++++-
- drivers/nvdimm/virtio_pmem.c     | 31 ++++++++++++
- drivers/nvdimm/virtio_pmem.h     |  5 ++
- include/uapi/linux/virtio_pmem.h | 49 ++++++++++++++++++-
- 4 files changed, 163 insertions(+), 3 deletions(-)
+ Documentation/ABI/testing/sysfs-bus-dax |  10 ++
+ drivers/dax/bus.c                       |  42 ++++++
+ drivers/dax/bus.h                       |   5 +
+ drivers/dax/dax-private.h               |  17 +++
+ drivers/dax/device.c                    | 175 +++++++++++++++++++++++-
+ drivers/dax/pmem.c                      |  15 ++
+ 6 files changed, 263 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/nvdimm/nd_virtio.c b/drivers/nvdimm/nd_virtio.c
-index b99679611f5c8..1b13d68f2ca0c 100644
---- a/drivers/nvdimm/nd_virtio.c
-+++ b/drivers/nvdimm/nd_virtio.c
-@@ -38,7 +38,7 @@ static bool virtio_pmem_req_done(struct virtio_pmem_request *req)
- 
- static void virtio_pmem_complete_err(struct virtio_pmem_request *req)
- {
--	req->resp.ret = cpu_to_le32(1);
-+	req->resp.ret = cpu_to_le32(VIRTIO_PMEM_RESP_TYPE_EIO);
- 	virtio_pmem_signal_done(req);
+diff --git a/Documentation/ABI/testing/sysfs-bus-dax b/Documentation/ABI/testing/sysfs-bus-dax
+index 60703fffa99e0..503a3de532f60 100644
+--- a/Documentation/ABI/testing/sysfs-bus-dax
++++ b/Documentation/ABI/testing/sysfs-bus-dax
+@@ -175,3 +175,13 @@ Description:
+ 		A device can only be onlined from the "unplugged" state, so a
+ 		device must be returned to "unplugged" before it can be onlined
+ 		into a different state.
++
++What:		/sys/bus/dax/devices/daxX.Y/discard_granularity
++Date:		December, 2026
++KernelVersion:	v7.5
++Contact:	nvdimm@lists.linux.dev
++Description:
++		(RO) The alignment in bytes required of the offset and length
++		of fallocate(FALLOC_FL_PUNCH_HOLE | FALLOC_FL_KEEP_SIZE) and
++		madvise(MADV_REMOVE) on this device, a power of two no smaller
++		than the page size.  0 if the device cannot discard.
+diff --git a/drivers/dax/bus.c b/drivers/dax/bus.c
+index e40c25401cf06..5fa3886ce77fa 100644
+--- a/drivers/dax/bus.c
++++ b/drivers/dax/bus.c
+@@ -690,6 +690,29 @@ struct dax_region *alloc_dax_region(struct device *parent, int region_id,
  }
+ EXPORT_SYMBOL_GPL(alloc_dax_region);
  
-@@ -128,7 +128,7 @@ void virtio_pmem_host_ack(struct virtqueue *vq)
- 	while ((req_data = virtqueue_get_buf(vq, &len)) != NULL) {
- 		virtio_pmem_clear_inflight(vpmem, req_data);
- 		virtio_pmem_wake_one_waiter(vpmem);
--		if (READ_ONCE(vpmem->broken))
-+		if (READ_ONCE(vpmem->broken) || len < sizeof(req_data->resp))
- 			virtio_pmem_complete_err(req_data);
- 		else
- 			virtio_pmem_signal_done(req_data);
-@@ -138,6 +138,22 @@ void virtio_pmem_host_ack(struct virtqueue *vq)
- }
- EXPORT_SYMBOL_GPL(virtio_pmem_host_ack);
- 
-+/* Translate a VIRTIO_PMEM_RESP_TYPE_* wire status into an errno. */
-+static int virtio_pmem_resp_to_errno(u32 ret)
++/**
++ * dax_region_set_discard - let the devices of a region discard ranges
++ * @dax_region: region whose devices gain fallocate() hole punching
++ * @discard: releases the backing of physical ranges
++ * @granularity: alignment in bytes that @discard requires, a power of two
++ *               no smaller than PAGE_SIZE
++ *
++ * Must be called before any dev_dax is created in @dax_region.
++ */
++void dax_region_set_discard(struct dax_region *dax_region,
++			    int (*discard)(struct dax_region *dax_region,
++					   const struct range *ranges,
++					   unsigned int nr),
++			    u64 granularity)
 +{
-+	switch (ret) {
-+	case VIRTIO_PMEM_RESP_TYPE_OK:
-+		return 0;
-+	case VIRTIO_PMEM_RESP_TYPE_EINVAL:
-+		return -EINVAL;
-+	case VIRTIO_PMEM_RESP_TYPE_ENOTSUP:
-+		return -EOPNOTSUPP;
-+	case VIRTIO_PMEM_RESP_TYPE_EIO:
-+	default:
-+		return -EIO;
++	if (!discard || granularity < PAGE_SIZE ||
++	    (granularity & (granularity - 1)))
++		return;
++	dax_region->discard = discard;
++	dax_region->discard_granularity = granularity;
++}
++EXPORT_SYMBOL_GPL(dax_region_set_discard);
++
+ static void dax_mapping_release(struct device *dev)
+ {
+ 	struct dax_mapping *mapping = to_dax_mapping(dev);
+@@ -1377,6 +1400,16 @@ static ssize_t memmap_on_memory_store(struct device *dev,
+ }
+ static DEVICE_ATTR_RW(memmap_on_memory);
+ 
++static ssize_t discard_granularity_show(struct device *dev,
++					struct device_attribute *attr,
++					char *buf)
++{
++	struct dev_dax *dev_dax = to_dev_dax(dev);
++
++	return sysfs_emit(buf, "%llu\n", dev_dax->discard_granularity);
++}
++static DEVICE_ATTR_RO(discard_granularity);
++
+ static umode_t dev_dax_visible(struct kobject *kobj, struct attribute *a, int n)
+ {
+ 	struct device *dev = container_of(kobj, struct device, kobj);
+@@ -1404,6 +1437,7 @@ static struct attribute *dev_dax_attributes[] = {
+ 	&dev_attr_resource.attr,
+ 	&dev_attr_numa_node.attr,
+ 	&dev_attr_memmap_on_memory.attr,
++	&dev_attr_discard_granularity.attr,
+ 	NULL,
+ };
+ 
+@@ -1425,6 +1459,7 @@ static void dev_dax_release(struct device *dev)
+ 	put_dax(dax_dev);
+ 	free_dev_dax_id(dev_dax);
+ 	kfree(dev_dax->pgmap);
++	percpu_free_rwsem(&dev_dax->discard_rwsem);
+ 	kfree(dev_dax);
+ }
+ 
+@@ -1468,6 +1503,12 @@ static struct dev_dax *__devm_create_dev_dax(struct dev_dax_data *data)
+ 		return ERR_PTR(-ENOMEM);
+ 
+ 	dev_dax->region = dax_region;
++	if (dax_region->discard) {
++		rc = percpu_init_rwsem(&dev_dax->discard_rwsem);
++		if (rc)
++			goto err_id;
++		dev_dax->discard_granularity = dax_region->discard_granularity;
 +	}
+ 	if (is_static(dax_region)) {
+ 		if (dev_WARN_ONCE(parent, data->id < 0,
+ 				"dynamic id specified to static region\n")) {
+@@ -1564,6 +1605,7 @@ static struct dev_dax *__devm_create_dev_dax(struct dev_dax_data *data)
+ err_range:
+ 	free_dev_dax_id(dev_dax);
+ err_id:
++	percpu_free_rwsem(&dev_dax->discard_rwsem);
+ 	kfree(dev_dax);
+ 
+ 	return ERR_PTR(rc);
+diff --git a/drivers/dax/bus.h b/drivers/dax/bus.h
+index bfc31923f3ff4..aa6a607ebdf22 100644
+--- a/drivers/dax/bus.h
++++ b/drivers/dax/bus.h
+@@ -31,6 +31,11 @@ struct dev_dax_data {
+ };
+ 
+ struct dev_dax *devm_create_dev_dax(struct dev_dax_data *data);
++void dax_region_set_discard(struct dax_region *dax_region,
++			    int (*discard)(struct dax_region *dax_region,
++					   const struct range *ranges,
++					   unsigned int nr),
++			    u64 granularity);
+ 
+ enum dax_driver_type {
+ 	DAXDRV_KMEM_TYPE,
+diff --git a/drivers/dax/dax-private.h b/drivers/dax/dax-private.h
+index 607a53a91f58b..acaf7d7158bca 100644
+--- a/drivers/dax/dax-private.h
++++ b/drivers/dax/dax-private.h
+@@ -8,6 +8,7 @@
+ #include <linux/device.h>
+ #include <linux/cdev.h>
+ #include <linux/idr.h>
++#include <linux/percpu-rwsem.h>
+ 
+ /* private routines between core files */
+ struct dax_device;
+@@ -27,6 +28,9 @@ void dax_bus_exit(void);
+  * @res: resource tree to track instance allocations
+  * @seed: allow userspace to find the first unbound seed device
+  * @youngest: allow userspace to find the most recently created device
++ * @discard: optional provider hook that releases the backing of physical
++ *           ranges, see dax_fallocate()
++ * @discard_granularity: alignment in bytes that @discard requires
+  */
+ struct dax_region {
+ 	int id;
+@@ -38,6 +42,9 @@ struct dax_region {
+ 	struct resource res;
+ 	struct device *seed;
+ 	struct device *youngest;
++	int (*discard)(struct dax_region *dax_region, const struct range *ranges,
++		       unsigned int nr);
++	u64 discard_granularity;
+ };
+ 
+ /**
+@@ -80,6 +87,13 @@ struct dev_dax_range {
+  * @memmap_on_memory: allow kmem to put the memmap in the memory
+  * @nr_range: size of @ranges
+  * @ranges: range tuples of memory used
++ * @device_dax_bound: device_dax is the bound driver (see dev_dax_probe())
++ * @discard_granularity: the region's discard granularity, 0 if it cannot
++ *                       discard; a copy because @region may be freed
++ *                       while the dev_dax is still open
++ * @discard_rwsem: taken for read by page faults and for write by
++ *                 dax_fallocate(); only initialized when
++ *                 @discard_granularity is non-zero
+  */
+ struct dev_dax {
+ 	struct dax_region *region;
+@@ -95,6 +109,9 @@ struct dev_dax {
+ 	bool memmap_on_memory;
+ 	int nr_range;
+ 	struct dev_dax_range *ranges;
++	bool device_dax_bound;
++	u64 discard_granularity;
++	struct percpu_rw_semaphore discard_rwsem;
+ };
+ 
+ /*
+diff --git a/drivers/dax/device.c b/drivers/dax/device.c
+index 9c956085d9122..9bc96b842c0d6 100644
+--- a/drivers/dax/device.c
++++ b/drivers/dax/device.c
+@@ -10,6 +10,7 @@
+ #include <linux/fs.h>
+ #include <linux/mm.h>
+ #include <linux/mman.h>
++#include <linux/falloc.h>
+ #include "dax-private.h"
+ #include "bus.h"
+ 
+@@ -226,11 +227,15 @@ static vm_fault_t dev_dax_huge_fault(struct vm_fault *vmf, unsigned int order)
+ 	vm_fault_t rc = VM_FAULT_SIGBUS;
+ 	int id;
+ 	struct dev_dax *dev_dax = filp->private_data;
++	/* Only a device that can discard has to exclude dax_fallocate() */
++	bool discard = dev_dax->discard_granularity;
+ 
+ 	dev_dbg(&dev_dax->dev, "%s: op=%s addr=%#lx order=%d\n", current->comm,
+ 		(vmf->flags & FAULT_FLAG_WRITE) ? "write" : "read",
+ 		vmf->address & ~((1UL << (order + PAGE_SHIFT)) - 1), order);
+ 
++	if (discard)
++		percpu_down_read(&dev_dax->discard_rwsem);
+ 	id = dax_read_lock();
+ 	if (order == 0)
+ 		rc = __dev_dax_pte_fault(dev_dax, vmf);
+@@ -242,6 +247,8 @@ static vm_fault_t dev_dax_huge_fault(struct vm_fault *vmf, unsigned int order)
+ 		rc = VM_FAULT_SIGBUS;
+ 
+ 	dax_read_unlock(id);
++	if (discard)
++		percpu_up_read(&dev_dax->discard_rwsem);
+ 
+ 	return rc;
+ }
+@@ -276,6 +283,167 @@ static const struct vm_operations_struct dax_vm_ops = {
+ 	.pagesize = dev_dax_pagesize,
+ };
+ 
++/*
++ * Discard: fallocate(FALLOC_FL_PUNCH_HOLE | FALLOC_FL_KEEP_SIZE) and
++ * madvise(MADV_REMOVE) release the backing of a range through the region's
++ * discard hook, after which it reads back as zeroes.  The range is aligned
++ * to the provider's granularity, which is independent of dev_dax->align.
++ */
++
++#define DEV_DAX_DISCARD_BATCH	16
++
++static u64 dev_dax_bytes(struct dev_dax *dev_dax)
++{
++	u64 size = 0;
++	int i;
++
++	for (i = 0; i < dev_dax->nr_range; i++)
++		size += range_len(&dev_dax->ranges[i].range);
++	return size;
 +}
 +
- /*
-  * Submit one request buffer to the device and wait for the host to complete
-  * it.  Takes ownership of @req_data and drops the caller's kref before
-@@ -282,6 +298,67 @@ static int virtio_pmem_flush(struct nd_region *nd_region)
- 	return status ? -EIO : 0;
- }
- 
-+struct virtio_pmem_discard_request {
-+	struct virtio_pmem_request base;
-+	struct virtio_pmem_discard_req dreq;
-+};
-+
-+/* virtio_pmem_req_release() frees the allocation through &base */
-+static_assert(offsetof(struct virtio_pmem_discard_request, base) == 0);
-+
-+/**
-+ * virtio_pmem_discard - ask the host to release the backing of ranges
-+ * @nd_region: region created by virtio_pmem_probe()
-+ * @ranges: physical address ranges (inclusive end), validated by
-+ *          nvdimm_discard()
-+ * @nr: number of ranges
-+ *
-+ * Sends the ranges in requests of at most vpmem->max_discard_extents
-+ * extents.  The host releases all extents of a request, or none if it
-+ * rejects one, before completing it; the ranges then read back as zeroes.
-+ * A failure leaves the requests sent before it applied.
-+ *
-+ * Return: 0 on success, -ENOMEM, or the error reported by the host.
-+ */
-+int virtio_pmem_discard(struct nd_region *nd_region, const struct range *ranges,
-+			unsigned int nr)
++static bool dax_range_busy(const struct range *r)
 +{
-+	struct virtio_device *vdev = nd_region->provider_data;
-+	struct virtio_pmem *vpmem = vdev->priv;
-+	struct virtio_pmem_discard_request *vreq;
-+	unsigned int i, chunk;
-+	u32 status;
-+	int err;
++	unsigned long pfn = PHYS_PFN(r->start);
++	unsigned long end_pfn = PHYS_PFN(r->end) + 1;
++	unsigned long iter = 0;
 +
-+	for (; nr; ranges += chunk, nr -= chunk) {
-+		chunk = min(nr, vpmem->max_discard_extents);
-+		vreq = kzalloc(struct_size(vreq, dreq.extents, chunk),
-+			       GFP_NOIO);
-+		if (!vreq)
-+			return -ENOMEM;
++	/*
++	 * After unmap_mapping_range() with discard_rwsem held for write, an
++	 * unreferenced MEMORY_DEVICE_GENERIC folio has refcount == 1.  Any
++	 * higher refcount indicates an active FOLL_PIN (DMA/GUP) or FOLL_GET
++	 * (e.g. vmsplice pipe) reference.  A folio only partly covered by the
++	 * range is conservatively checked as a whole.
++	 */
++	while (pfn < end_pfn) {
++		struct folio *folio = pfn_folio(pfn);
 +
-+		vreq->dreq.type = cpu_to_le32(VIRTIO_PMEM_REQ_TYPE_DISCARD);
-+		vreq->dreq.count = cpu_to_le16(chunk);
-+		for (i = 0; i < chunk; i++) {
-+			vreq->dreq.extents[i].offset =
-+				cpu_to_le64(ranges[i].start - vpmem->start);
-+			vreq->dreq.extents[i].len =
-+				cpu_to_le64(range_len(&ranges[i]));
-+		}
-+
-+		err = virtio_pmem_submit(vpmem, &vreq->base, &vreq->dreq,
-+					 struct_size(&vreq->dreq, extents,
-+						     chunk), &status);
-+		if (err)
-+			return err;
-+		err = virtio_pmem_resp_to_errno(status);
-+		if (err)
-+			return err;
++		if (folio_ref_count(folio) > 1)
++			return true;
++		pfn = folio_pfn(folio) + folio_nr_pages(folio);
++		if ((++iter & 1023) == 0)
++			cond_resched();
 +	}
++	return false;
++}
++
++/*
++ * Clip @dax_range to the device byte range [cur, end).  The ranges of a
++ * device are contiguous and in offset order, so the one that holds @cur
++ * starts at or before it; anything else is left for the caller to reject.
++ */
++static bool dax_intersect_range(const struct dev_dax_range *dax_range,
++				u64 cur, u64 end, struct range *r, u64 *next)
++{
++	u64 rstart = (u64)dax_range->pgoff << PAGE_SHIFT;
++	u64 rend = rstart + range_len(&dax_range->range);
++
++	if (rstart > cur || rend <= cur)
++		return false;
++	rend = min(end, rend);
++	r->start = dax_range->range.start + (cur - rstart);
++	r->end = dax_range->range.start + (rend - rstart) - 1;
++	*next = rend;
++	return true;
++}
++
++/*
++ * Discard the device byte range [start, end).  The caller holds
++ * discard_rwsem for write and dax_read_lock() and has unmapped the range.
++ * Every part of the range is checked before any of it is discarded.
++ */
++static int dax_discard_range(struct dev_dax *dev_dax, u64 start, u64 end,
++			     u64 gran)
++{
++	struct dax_region *dax_region = dev_dax->region;
++	struct range batch[DEV_DAX_DISCARD_BATCH];
++	unsigned int nr = 0;
++	u64 cur = start;
++	int i, rc;
++
++	for (i = 0; i < dev_dax->nr_range && cur < end; i++) {
++		struct range r;
++
++		if (!dax_intersect_range(&dev_dax->ranges[i], cur, end, &r, &cur))
++			continue;
++		if (!IS_ALIGNED(r.start - dax_region->res.start, gran) ||
++		    !IS_ALIGNED(range_len(&r), gran))
++			return -EINVAL;
++		if (dax_range_busy(&r))
++			return -EBUSY;
++	}
++	if (cur < end)
++		return -EINVAL;
++
++	cur = start;
++	for (i = 0; i < dev_dax->nr_range && cur < end; i++) {
++		if (!dax_intersect_range(&dev_dax->ranges[i], cur, end,
++					 &batch[nr], &cur))
++			continue;
++		if (++nr == ARRAY_SIZE(batch)) {
++			rc = dax_region->discard(dax_region, batch, nr);
++			if (rc)
++				return rc;
++			nr = 0;
++		}
++	}
++	if (nr)
++		return dax_region->discard(dax_region, batch, nr);
 +	return 0;
 +}
-+EXPORT_SYMBOL_GPL(virtio_pmem_discard);
 +
- static void virtio_pmem_flush_work(struct work_struct *work)
- {
- 	struct virtio_pmem_flush_work *flush;
-diff --git a/drivers/nvdimm/virtio_pmem.c b/drivers/nvdimm/virtio_pmem.c
-index 3e06ff34c4afc..f654c4b0af283 100644
---- a/drivers/nvdimm/virtio_pmem.c
-+++ b/drivers/nvdimm/virtio_pmem.c
-@@ -45,9 +45,22 @@ static void virtio_pmem_del_vqs(struct virtio_pmem *vpmem)
- 	vpmem->req_vq = NULL;
- }
- 
-+/* Read the discard parameters; false if the device advertises unusable ones */
-+static bool virtio_pmem_discard_config(struct virtio_device *vdev,
-+				       u64 *granularity, u32 *max_extents)
++/*
++ * A file opened under device_dax can outlive the driver binding, and another
++ * dax driver (e.g. fsdev_dax) may mark the dax_device alive again after a
++ * rebind.  Only discard while device_dax still owns the device.  Caller holds
++ * dax_read_lock(): dev_dax_kill() clears device_dax_bound before kill_dax()
++ * waits for all readers, so a reader that starts afterwards sees it cleared.
++ */
++static bool dev_dax_discard_allowed(struct dev_dax *dev_dax)
 +{
-+	virtio_cread_le(vdev, struct virtio_pmem_config, discard_granularity,
-+			granularity);
-+	virtio_cread_le(vdev, struct virtio_pmem_config, max_discard_extents,
-+			max_extents);
-+	return nvdimm_discard_granularity_valid(*granularity) && *max_extents;
++	return dax_alive(dev_dax->dax_dev) &&
++	       READ_ONCE(dev_dax->device_dax_bound);
 +}
 +
- static int virtio_pmem_validate(struct virtio_device *vdev)
- {
- 	struct virtio_shm_region shm_reg;
-+	u64 granularity;
-+	u32 max_extents;
- 
- 	if (virtio_has_feature(vdev, VIRTIO_PMEM_F_SHMEM_REGION) &&
- 		!virtio_get_shm_region(vdev, &shm_reg, (u8)VIRTIO_PMEM_SHMEM_REGION_ID)
-@@ -56,6 +69,13 @@ static int virtio_pmem_validate(struct virtio_device *vdev)
- 				VIRTIO_PMEM_SHMEM_REGION_ID);
- 		__virtio_clear_bit(vdev, VIRTIO_PMEM_F_SHMEM_REGION);
- 	}
-+	if (virtio_has_feature(vdev, VIRTIO_PMEM_F_DISCARD) &&
-+	    (!vdev->config->get ||
-+	     !virtio_pmem_discard_config(vdev, &granularity, &max_extents))) {
-+		dev_notice(&vdev->dev,
-+			   "invalid discard config, disabling discard\n");
-+		__virtio_clear_bit(vdev, VIRTIO_PMEM_F_DISCARD);
++static long dax_fallocate(struct file *filp, int mode, loff_t offset,
++			  loff_t len)
++{
++	struct dev_dax *dev_dax = filp->private_data;
++	u64 gran = dev_dax->discard_granularity;
++	u64 start = offset, end = start + len;
++	u64 unmap_start, unmap_end;
++	int rc, id;
++
++	if (mode != (FALLOC_FL_PUNCH_HOLE | FALLOC_FL_KEEP_SIZE) || !gran)
++		return -EOPNOTSUPP;
++	/*
++	 * vfs_fallocate() has rejected negative and overflowing ranges.  Check
++	 * the alignment before taking discard_rwsem for write, which stalls
++	 * page faults and can wait for an RCU grace period: a page-sized
++	 * MADV_REMOVE should not cost that.
++	 */
++	if (!IS_ALIGNED(start | end, gran))
++		return -EINVAL;
++
++	percpu_down_write(&dev_dax->discard_rwsem);
++	id = dax_read_lock();
++	if (!dev_dax_discard_allowed(dev_dax)) {
++		rc = -ENODEV;
++	} else if (end > dev_dax_bytes(dev_dax)) {
++		rc = -EINVAL;
++	} else {
++		/* Zap whole entries; they fault back in at dev_dax->align */
++		unmap_start = round_down(start, dev_dax->align);
++		unmap_end = round_up(end, dev_dax->align);
++		unmap_mapping_range(filp->f_mapping, unmap_start,
++				    unmap_end - unmap_start, 1);
++		rc = dax_discard_range(dev_dax, start, end, gran);
 +	}
- 	return 0;
++	dax_read_unlock(id);
++	percpu_up_write(&dev_dax->discard_rwsem);
++	return rc;
++}
++
+ static int dax_mmap_prepare(struct vm_area_desc *desc)
+ {
+ 	struct file *filp = desc->file;
+@@ -370,6 +538,7 @@ static const struct file_operations dax_fops = {
+ 	.release = dax_release,
+ 	.get_unmapped_area = dax_get_unmapped_area,
+ 	.mmap_prepare = dax_mmap_prepare,
++	.fallocate = dax_fallocate,
+ 	.fop_flags = FOP_MMAP_SYNC,
+ };
+ 
+@@ -378,8 +547,11 @@ static void dev_dax_cdev_del(void *cdev)
+ 	cdev_del(cdev);
  }
  
-@@ -66,6 +86,8 @@ static int virtio_pmem_probe(struct virtio_device *vdev)
- 	struct virtio_pmem *vpmem;
- 	struct resource res;
- 	struct virtio_shm_region shm_reg;
-+	u64 granularity;
-+	u32 max_extents;
- 	int err = 0;
- 
- 	if (!vdev->config->get) {
-@@ -133,6 +155,14 @@ static int virtio_pmem_probe(struct virtio_device *vdev)
- 	}
- 
- 	ndr_desc.flush = async_pmem_flush;
-+	/* The config is read again here, so it is checked again */
-+	if (virtio_has_feature(vdev, VIRTIO_PMEM_F_DISCARD) &&
-+	    virtio_pmem_discard_config(vdev, &granularity, &max_extents)) {
-+		vpmem->max_discard_extents =
-+			min_t(u32, max_extents, ND_DISCARD_MAX_RANGES);
-+		ndr_desc.discard = virtio_pmem_discard;
-+		ndr_desc.discard_granularity = granularity;
-+	}
- 	ndr_desc.provider_data = vdev;
- 	set_bit(ND_REGION_PAGEMAP, &ndr_desc.flags);
- 	set_bit(ND_REGION_ASYNC, &ndr_desc.flags);
-@@ -219,6 +249,7 @@ static int virtio_pmem_restore(struct virtio_device *vdev)
- 
- static unsigned int features[] = {
- 	VIRTIO_PMEM_F_SHMEM_REGION,
-+	VIRTIO_PMEM_F_DISCARD,
- };
- 
- static struct virtio_driver virtio_pmem_driver = {
-diff --git a/drivers/nvdimm/virtio_pmem.h b/drivers/nvdimm/virtio_pmem.h
-index 81082a4a215b3..82377a1ffe902 100644
---- a/drivers/nvdimm/virtio_pmem.h
-+++ b/drivers/nvdimm/virtio_pmem.h
-@@ -68,10 +68,15 @@ struct virtio_pmem {
- 	/* Memory region information */
- 	__u64 start;
- 	__u64 size;
+-static void dev_dax_kill(void *dev_dax)
++static void dev_dax_kill(void *data)
+ {
++	struct dev_dax *dev_dax = data;
 +
-+	/* Extents per discard request, set if VIRTIO_PMEM_F_DISCARD is used */
-+	u32 max_discard_extents;
- };
++	WRITE_ONCE(dev_dax->device_dax_bound, false);
+ 	kill_dev_dax(dev_dax);
+ }
  
- void virtio_pmem_host_ack(struct virtqueue *vq);
- void virtio_pmem_mark_broken(struct virtio_pmem *vpmem);
- void virtio_pmem_drain(struct virtio_pmem *vpmem);
- int async_pmem_flush(struct nd_region *nd_region, struct bio *bio);
-+int virtio_pmem_discard(struct nd_region *nd_region, const struct range *ranges,
-+			unsigned int nr);
- #endif
-diff --git a/include/uapi/linux/virtio_pmem.h b/include/uapi/linux/virtio_pmem.h
-index ede4f3564977d..2698f7a7410a2 100644
---- a/include/uapi/linux/virtio_pmem.h
-+++ b/include/uapi/linux/virtio_pmem.h
-@@ -17,6 +17,11 @@
- /* Feature bits */
- /* guest physical address range will be indicated as shared memory region 0 */
- #define VIRTIO_PMEM_F_SHMEM_REGION 0
-+/*
-+ * Device supports VIRTIO_PMEM_REQ_TYPE_DISCARD: the guest can ask the host
-+ * to release the backing store of ranges of the pmem region.
-+ */
-+#define VIRTIO_PMEM_F_DISCARD 1
+@@ -454,6 +626,7 @@ static int dev_dax_probe(struct dev_dax *dev_dax)
+ 	if (rc)
+ 		return rc;
  
- /* shmid of the shared memory region corresponding to the pmem */
- #define VIRTIO_PMEM_SHMEM_REGION_ID 0
-@@ -24,12 +29,29 @@
- struct virtio_pmem_config {
- 	__le64 start;
- 	__le64 size;
-+	/*
-+	 * Valid when VIRTIO_PMEM_F_DISCARD is negotiated:
-+	 * @discard_granularity: power-of-2 byte alignment (>= PAGE_SIZE) for
-+	 *   discard extent offsets and lengths.
-+	 * @max_discard_extents: maximum number of extents per discard request,
-+	 *   1..65535 (virtio_pmem_discard_req.count is 16 bits wide).
-+	 */
-+	__le64 discard_granularity;
-+	__le32 max_discard_extents;
-+	__le32 reserved;
- };
++	WRITE_ONCE(dev_dax->device_dax_bound, true);
+ 	run_dax(dax_dev);
+ 	return devm_add_action_or_reset(dev, dev_dax_kill, dev_dax);
+ }
+diff --git a/drivers/dax/pmem.c b/drivers/dax/pmem.c
+index bee93066a8497..3f12f2924bb58 100644
+--- a/drivers/dax/pmem.c
++++ b/drivers/dax/pmem.c
+@@ -4,8 +4,18 @@
+ #include <linux/module.h>
+ #include "../nvdimm/pfn.h"
+ #include "../nvdimm/nd.h"
++#include "dax-private.h"
+ #include "bus.h"
  
- #define VIRTIO_PMEM_REQ_TYPE_FLUSH      0
-+#define VIRTIO_PMEM_REQ_TYPE_DISCARD    1
++/* Forward a dev_dax discard to the nd_region provider (e.g. virtio-pmem) */
++static int dax_pmem_discard(struct dax_region *dax_region,
++			    const struct range *ranges, unsigned int nr)
++{
++	struct nd_region *nd_region = to_nd_region(dax_region->dev->parent);
 +
-+/* Host return status (struct virtio_pmem_resp.ret) */
-+#define VIRTIO_PMEM_RESP_TYPE_OK	0
-+#define VIRTIO_PMEM_RESP_TYPE_EIO	1
-+#define VIRTIO_PMEM_RESP_TYPE_EINVAL	2
-+#define VIRTIO_PMEM_RESP_TYPE_ENOTSUP	3
- 
- struct virtio_pmem_resp {
--	/* Host return status corresponding to flush request */
-+	/* Host return status corresponding to the request */
- 	__le32 ret;
- };
- 
-@@ -38,4 +60,29 @@ struct virtio_pmem_req {
- 	__le32 type;
- };
- 
-+struct virtio_pmem_discard_extent {
-+	/* byte offset relative to the start of the pmem region */
-+	__le64 offset;
-+	/* number of bytes, non-zero */
-+	__le64 len;
-+};
++	return nvdimm_discard(nd_region, ranges, nr);
++}
 +
-+/*
-+ * VIRTIO_PMEM_REQ_TYPE_DISCARD request.  Offsets and lengths must be
-+ * multiples of virtio_pmem_config.discard_granularity, and @count must be
-+ * in 1..virtio_pmem_config.max_discard_extents.  The device validates every
-+ * extent before releasing any backing store (e.g. fallocate(FALLOC_FL_PUNCH_HOLE)
-+ * on the host file) and only completes the request once all extents have
-+ * been released; subsequent guest reads of the ranges return zeroes.
-+ */
-+struct virtio_pmem_discard_req {
-+	/* VIRTIO_PMEM_REQ_TYPE_DISCARD */
-+	__le32 type;
-+	/* reserved, must be zero */
-+	__le16 flags;
-+	/* number of valid entries in @extents */
-+	__le16 count;
-+	struct virtio_pmem_discard_extent extents[];
-+};
-+
- #endif
+ static struct dev_dax *__dax_pmem_probe(struct device *dev)
+ {
+ 	struct range range;
+@@ -56,6 +66,11 @@ static struct dev_dax *__dax_pmem_probe(struct device *dev)
+ 			IORESOURCE_DAX_STATIC);
+ 	if (!dax_region)
+ 		return ERR_PTR(-ENOMEM);
++	if (nd_region->discard &&
++	    IS_ALIGNED(range.start - nd_region->ndr_start,
++		       nd_region->discard_granularity))
++		dax_region_set_discard(dax_region, dax_pmem_discard,
++				       nd_region->discard_granularity);
+ 
+ 	data = (struct dev_dax_data) {
+ 		.dax_region = dax_region,
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
