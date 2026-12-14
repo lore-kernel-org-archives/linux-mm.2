@@ -1,88 +1,122 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 81EE0606A32D
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 12:49:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D660D606A31D
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 12:49:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=Lys6kbxf
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bgj3nJHm
 Received: by kanga.kvack.org (Postfix)
-	id 9C88D6B00EF; Mon, 14 Dec 2026 07:49:20 -0500 (EST)
+	id 07AF96B05B2; Mon, 14 Dec 2026 07:49:46 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 979AB6B05B1; Mon, 14 Dec 2026 07:49:20 -0500 (EST)
+	id 052BC6B05B3; Mon, 14 Dec 2026 07:49:46 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 88FB46B05B2; Mon, 14 Dec 2026 07:49:20 -0500 (EST)
+	id E84126B05B4; Mon, 14 Dec 2026 07:49:45 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 6AA2D6B00EF
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 07:49:20 -0500 (EST)
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id C47466B05B2
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 07:49:45 -0500 (EST)
 Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 03AC0A753B
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 12:49:19 +0000 (UTC)
-X-FDA: 85542569280.11.1770280
-Received: from va-2-112.ptr.blmpb.com (va-2-112.ptr.blmpb.com [209.127.231.112])
-	by imf23.hostedemail.com (Postfix) with ESMTP id 2264014000F
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 12:49:15 +0000 (UTC)
-Authentication-Results: imf23.hostedemail.com;
-	dkim=pass header.d=bytedance.com header.s=2212171451 header.b=Lys6kbxf;
-	dmarc=pass (policy=quarantine) header.from=bytedance.com;
-	spf=pass (imf23.hostedemail.com: domain of zhujia.zj@bytedance.com designates 209.127.231.112 as permitted sender) smtp.mailfrom=zhujia.zj@bytedance.com
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 5F0471A038D
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 12:49:45 +0000 (UTC)
+X-FDA: 85542570330.11.2F002D6
+Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
+	by imf21.hostedemail.com (Postfix) with ESMTP id A8EA21C0014
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 12:49:43 +0000 (UTC)
+Authentication-Results: imf21.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=bgj3nJHm;
+	spf=pass (imf21.hostedemail.com: domain of wujianyue000@gmail.com designates 209.85.210.180 as permitted sender) smtp.mailfrom=wujianyue000@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797252558;
-	b=khEdXCswNs8sTq2fTYNfrORXUHdsMpF3ayAYn3W8DhpjTwRt/qkgsnOwB1HCA8cD7Lf3us
-	lvk9qCfENZ1wl6i5gVjfBTnMq9Ubn3QWQX06i0BUDV+SYLlwt+nOM1K3THTqIGM0tFJT4s
-	LkMnpe7ITkgh8d/xwjGgpEYAUko/x9k=
+	t=1797252583;
+	b=2D0lyeHeCFKuTxQjMUam1w0/NqznUg3ptWD2yts3U7L0q8b9EaH90OaZWngGj4FUNZQA1e
+	q2IZMbHOoz8me4et0oBIJwnKqrYTe3gDXV6MML6kSnp9XhqJZOdKgbeIVfv8eUkBqcqksm
+	F3idOeyUSTyNlp0hLub8Cnu/e+xxHYs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797252558;
+	s=arc-20220608; t=1797252583;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=C5+xXPbsUHCXHfGNyDMjT37yLZoo6XFh83uu25G1hO4=;
-	b=kdvETwDBnwtzeOvZOTAdxaLmmAtASwa1n2iqn84GWntTyC1DRLdxRl0rD4tybHCD6oweRY
-	ALohZb5xHX+rjgLYOyl+AOcBxkAijWoAdyR98Gat64vyRmtbEpKX7WTtoxVToqnatMXaiC
-	KMrt17lPeDBDvQZOsenv/wrsaCl2LU8=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=mYZa7LOIogBNA78GIFbV+8tzKMYt0HjD5BSb6Tam+nA=;
+	b=UuNtHKp5grwveSiqeOejGiomcHSOdkXigWW30/51bb6VrNgcvLpja4dYuI3nlMPfPHvVTt
+	z1D1+Mbk9U6W2fwJPKIxZQJIn4pcUDu4KoxCBYuO+wsT05hcxm8YKpdSYtK+2F0zvVuZbB
+	Vy03DB3gdXDDImNTCuoUq7IGTCn59dk=
 ARC-Authentication-Results: i=1;
-	imf23.hostedemail.com;
-	dkim=pass header.d=bytedance.com header.s=2212171451 header.b=Lys6kbxf;
-	dmarc=pass (policy=quarantine) header.from=bytedance.com;
-	spf=pass (imf23.hostedemail.com: domain of zhujia.zj@bytedance.com designates 209.127.231.112 as permitted sender) smtp.mailfrom=zhujia.zj@bytedance.com
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1797252551; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=C5+xXPbsUHCXHfGNyDMjT37yLZoo6XFh83uu25G1hO4=;
- b=Lys6kbxfy8lyz+YFxgfb6ol/h1foWRlCUWGOzMvqjump29t2cS6xwuckmYI5NUrU2o6f4e
- tYcGZgTjOIMPx5NKaMWtNf9a43drSorgvlp+R+ZygLB1zhwN4VA7rP2DrCS0TLSQP3A6wX
- 3kXoT5G51nKNzGis2EqH8hoOiewBwRtUzpqxKO5oNNhb9LZmlGxaAOVuIS3hzZwdE/6BxQ
- kuBCaEg24SWYmhuQDDPL65YpmV6sYnv017GoDUznFcyBzFTC9yygctgIWNM9TZcRaAtbfL
- Z3Q5c/R4XUyZsPcOqKz/TSNLS+48VfPFALLWGDd0Me0UBKQ7MKbycXcOtaQ/pw==
-Content-Transfer-Encoding: 7bit
-X-Lms-Return-Path: <lba+26b1fe5c5+8ca416+kvack.org+zhujia.zj@bytedance.com>
-To: "Christian Brauner" <brauner@kernel.org>, "Jan Kara" <jack@suse.cz>, 
-	"Tejun Heo" <tj@kernel.org>, "Alexander Viro" <viro@zeniv.linux.org.uk>
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
-Content-Type: text/plain; charset=UTF-8
-Subject: [PATCH] writeback: yield wb_switch_rwsem in process_inode_switch_wbs()
-X-Original-From: Jia Zhu <zhujia.zj@bytedance.com>
-Date: Mon, 14 Dec 2026 20:49:06 +0800
-Message-Id: <20261214124906.60735-1-zhujia.zj@bytedance.com>
+	imf21.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=bgj3nJHm;
+	spf=pass (imf21.hostedemail.com: domain of wujianyue000@gmail.com designates 209.85.210.180 as permitted sender) smtp.mailfrom=wujianyue000@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-8b2f59de176so2362072b3a.2
+        for <linux-mm@kvack.org>; Mon, 14 Dec 2026 04:49:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797252582; x=1797857382; darn=kvack.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=mYZa7LOIogBNA78GIFbV+8tzKMYt0HjD5BSb6Tam+nA=;
+        b=bgj3nJHmXqEhdp8KqTD6pE5ZR9hQAgEAjK0k0qigmB7UXYwW7GggIPrSKD+IYW6jXa
+         lo5SN3BRy4T6qWPIwsV3UJjbPpGICbBW7bpC7UyNG+g+JAd3ib0XfGZZoVwRYbXmf1ys
+         M33UyvwvRlZnE5SJJNhj/ftlrFmOz2pdcFnhHDyZmg7VyajgvZBfLKDQk7cCFNAJNAz0
+         LYmjEyXXJKquvZnLe+dwK8L1ZhvRnCcwgBrenYpwARI3ceHyThS1n9hUo5DPJnN0MSNN
+         5n6mucCHsrh1uBn/Lw7Tov1vY7PWWXJnzQax7FR7zgsp9hy3ny0BXHSl1hTVpo73i7Vh
+         50nQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797252582; x=1797857382;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=mYZa7LOIogBNA78GIFbV+8tzKMYt0HjD5BSb6Tam+nA=;
+        b=tvMYZf1l30/1uiveLvUWdCmXq8ZXpTGn+Qz1oQneRuQjaaSyJz1dWqbcGsZfWiKucJ
+         uDryDP2/ONEKBlOp16IDKyAZQL+siYy9u71yRCBZodT4d1jxe2gg6BBrDAcPKTomBK+7
+         ZKzsDDbV+7jFQMyAsmxMpKbiiJPPaOLphntg9tEMW/MofLS5QZW+2Dz1XgU60rFRtx5W
+         oMCEyUunevtIxzej+Vi7hFOIH9bp2khbL2XGbaoIzRPtGSZwM1O/vFwjP/mdCfygtl5I
+         jSkeWYdihju4mrHrQ/XJuVwS/nPXCe9Y46syNalYxbykzw8UGa4a0PmVJrStj1kg82Vh
+         Wv3Q==
+X-Gm-Message-State: AB4q+uG43PoDeLvnGWyD8n1zZDjY46iR5BFPIR21Z13f9hW4hr5qfhdJ
+	1k6aEUYUaAhN7EYssWkxIWt4Kaoh2diyajt16hVe6WkGdzmRTgDIRI4J01+k9X15
+X-Gm-Gg: AZFdTZfyN3PMEkfxriafcTAQcF37F76lbN/C77rRuaFVqDkFBunf0g0zn/638ujKfG2
+	UIll+dUO+dO/aN+3v14kJT+/ksx598GQX/X+RoAWVBS8+jAqLWag5TlClRleE678xE8cb2OiaqU
+	8jwlW2CANVSxBVXAb3CS3vV5qvjcXS03Vi6XAEMZxnaGtypib1CHR+kZ/h70/Fz2CGGzgf54lyA
+	zrTm/lfLQz3hBPtohOev86X3/AIi/jwtO7XMoacT8Y6Ln67dOHGXbArctjBcBG03Wy8jb0t08Mb
+	Dn2gljKlI3195BsfJCfnFbPGFV5R52R63rTY+JEZs2rpRsp5EChaXnmNtpOmaQGZYsZ7ie71DRW
+	rCT0hwAdQgpMcCSHWjY6NMUGLN5Mlw2H0KOnCjtgXJReIiOgbn9odYXH38eW8c8djTCLYCbvtuh
+	v+ZMqtZ72FPaOA/rHGzGaALrCJfKCSgYbWjrRJeRA9O2FJOGzEkxY7VREO9zTVhXgr53UeWF9dY
+	ykZrij2lIy2aUA6zd6vqiSeE2TjegecL0ueAKw4Zow2n135WBTdBlcN0M1KUv6e4Ts70C9qKxpH
+	30IBoptfUA14f0RRtaUV4y2MmRTJbHx56jytCdFDrExKjv+0Qo4IFZzPIqjw41aDd8kTazW1qJd
+	pEnBHyOOnjkA+YJgQjB41
+X-Received: by 2002:a05:6a00:2d29:b0:8e1:bab1:bb7 with SMTP id d2e1a72fcca58-8e9eb49846emr4579793b3a.46.1797252582422;
+        Mon, 14 Dec 2026 04:49:42 -0800 (PST)
+Received: from NV-J4GCB44.nvidia.com ([203.18.50.8])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea4564a883sm3540255b3a.47.2026.12.14.04.49.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 04:49:41 -0800 (PST)
+From: Jianyue Wu <wujianyue000@gmail.com>
+To: linux-mm@kvack.org
+Cc: akpm@linux-foundation.org,
+	muchun.song@linux.dev,
+	osalvador@suse.de,
+	david@kernel.org,
+	Jianyue Wu <wujianyue000@gmail.com>,
+	Sashiko <sashiko-bot@kernel.org>,
+	stable@vger.kernel.org
+Subject: [PATCH] mm/hugetlb: fix HPAGE_RESV_UNMAPPED race during fork
+Date: Mon, 14 Dec 2026 20:49:38 +0800
+Message-ID: <20261214124938.10926-1-wujianyue000@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Cc: <linux-fsdevel@vger.kernel.org>, <cgroups@vger.kernel.org>, 
-	<linux-mm@kvack.org>, <linux-kernel@vger.kernel.org>, 
-	"Jia Zhu" <zhujia.zj@bytedance.com>
-From: "Jia Zhu" <zhujia.zj@bytedance.com>
-X-Stat-Signature: rffonm3ne1ftfx8m3ff5w454rg5b4qsz
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: A8EA21C0014
 X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 2264014000F
-X-HE-Tag: 1797252555-594438
-X-HE-Meta: U2FsdGVkX1+u5ZEscJMNtkJYpTwN40MbmaT1xx7tnO6Xy1f2F5O5fB7ocLoilub2ayR9fLqrZ3yq/kmn/+PXK6LTBfOnLcEFuI1Pme1qHTq2atfvN/gymQStTwTg10ABmL1ewnE+SZpkSsx/iKcxjVEvvdjYh4p16BJwl3yUQ04rmlTyYpzsILtDHwzGkReCc8/AFHO660VFkB3jDPiZDKpTmHpJ64YtIkSy4cg3MJJCSQDewrtFPsW+5D6CXSzpBUiYBpdp7eggQnipf8RGuergg3WZt1z3XfuuFJU5Pp4plx2TM9T4QuP5TdY4XUxwqGiJvu/3TuudfXAvvF5rJ6YxJZJEKll3Zrf9mnCJN4LOzTf7Dm9pnhPPvYqMvj5AvJp7TRl31fiRYEfo7YYFGq2reXmFuOH8MM2qNKXREAnACq39BrSvf05S+UKSVrbAwYICS2b6vSZ2xNPYHVkXCUajTDkIcHsSpadozNsmjbdzEkKTrqEFyBK4mJf76eSx5B5dJ7Y1MobpiNssqvew3L6TuBERznpAzc0VhCK1U3LvviQ6/sy6QicjfZ3onA7bsfL6FsA0G1TnKyHug1UZ5J0LHs4H7MKedQZsrwj9B7RxmM+Nq0WbqPsmSRiAlMJH7n+7iQeSf0yKOvrJyVNUdYVrJ/TTxY3Cuqda6MjBEOZmfRXbzKUmMBhduPpfE5F8ipxKt5otW5ZUSHsqFVutp0w4JPGmPB7OwK5rg4NN5WYiTRxe5cD58I9zj6Dqecge/Sc3Pv826e05PImfBmEe6sUn/he04s04IXP/8d+t7wFdbAlP2YkuzPu9oiFSNZIjj+DDyeoROxvSYkMAWLSf3O6KtfN2O5+mS4PzlPQNv4EeJDyhCpc6u7wIkw5czhBE/PI8NhyvBytFKpDe0CjuMI/YUNCAO6LPoOJGBfTR7OH032xHhe6Ziy3uNKRP+OgUMeSTjcIhzqjMiErE/EZ
- EW3zN52H
- MfUr4WICHa1CME3PT1XX/T7NQUH6bzcNZYqmAXdsVEEpHuWECrcYN8Qqnu8yfBDl7t63eI9folhrYnHYiAUuEdIikHcjMseyyKuDfzT3sm/uFDRTeAUBCCaBAK4bBIEJBYOgWiKxdTDlLJhOWgXMt8NLfB0w8E///TG/LcxbNr5I0ccxvrhVhnFWCnb07G9AtSyVrdKId0XnUHhu734orV0JRB/EJj3MyfV1TymwoOQexunfZC2h9Wim6uKffY4lM4WoN3jyk/4phDApsmx6qtxD1NnbspO7TwOW8EEkRPK4s+emv8KQGT0jTavMBWmQqikigAn/funj4mXSopOFRlnrC9lUkhPzmzMk0ampsmL2nev51AZYju46jiLbyYqd6+EnHqsGnqnRif7lcM4KUK8Z7T1ewMzSEgMydbYxEltImFOJGrUFdidDgeuiqZiz/2Oeoh4gNa5PaviT31fugtRmOyU9d6IyYpC1cNx4EsqUBBpsf31BIUT27wg==
+X-Stat-Signature: ucjsypfx4xyop5fgy8eomeeokke4wzpf
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1797252583-6522
+X-HE-Meta: U2FsdGVkX1/0qd3zzhJcy1pyoTD5gyBwU3li1wlJ8gNL7WOkFYZT4DhO2Fzseog2gLIqVfhW+sxrNvvoMOJ0yZKrSRteE70rREcS8Ca6dHhTZvIXI+IcXU25XZs3Ww+qIMTgetzY8fV2CjlSrMflcFDyuHOmt/zLXmNnpqj//2LQArakrOb58+6LbPdyng8gj9q9i42RmTkcVZlDg3ucVu1yq6CL4BMnAUk48s/M0SR4hQSJY8NChMNPzxQQjZqpTe6lkxTVdkrEdzlqxsAJJXli6saCTSYVdSuUryMaCBHVetuhaGbNrCMgAd6xNI9HemHgPBMzJsSL8lf+uyw6FCmsXkEzWagbq0icJxeQ8QJTVLRBStFKRJZngTDHsyuyhCYXhanw8KAVDh/eO404xGxHuwUVW7h+wforYOcfpYz8nuiCi3SkunvRCzH62W75FAx+CnCB9mpFCfvcwT33o3QPxIGaL1lMnEJU82ATty+nSDLx88dURHTLDtj6g5gRHwrEEykABAZpYyjnsHjPQvE3UVfNWTA4S2owSnonWucJzI7rMJa4rB+rc06QCmPkvuk3sy+ODdqNozIMKYuS9Owonrxex7baaHTqoZAYCGAQz7Kcji8mj0JYNuACpLTKIEAJPbr+YO+diPnLn9zy+GmCOf3Yw6y8X1Ye7W+ryXqGmfCekzERTlAS8lo7/iWzAKAOm5Zwml6PhkgStYvssZNYbGFTACOabeBfEbjVnXiP4Y3aEyyvuhSsatkiMStAEzAlbmJakDkzZGVL3JLGvE+zByFJc6ViVfeXEeyV7oJlJw8ugDo7PpCAufqs2zcVCn1k1NxjVqKm/6YMZrHjyCviKY1gxEFVXCmqSuinOWtocHVXYuPxtH+zmYmMzOFf8zWDlNXUPqpQRFSYlbxWrIhHp/1U99FXk9+IQjL0qfFvGgvS+E4xMP2BygyBT+vjfk+6U2PSdVXfe9Ny7vi
+ 16GRbL9R
+ IoRhm4JhfpheAXesPk1ca6txKXuw1SoUCjntXXhunXRdJyZk8ol9nDDubOGEtZ91HXbjHG2dlpLVyuPMRJGSe8sUw+6EoMecNOJGi7e3YFQmvh0RFnFp0ZEp7Vrhi+HVZhwd+nUJeoGl+JhpjjC0GlIpgguGnB1cXc5NmXYvbLDgTWzKZPyiLI0ctKAhbneG7ZpwMD9fl00VN/v2+hwljWQxjzWdJPWMqop5JGQF6rqhnXzARrjZfWat6VyWmyqfiQTxV/Q5RCGSYwRnSjQ6g4nfxGYouotXSJNAYo42DaSQ4G2/Pb1L4NdFl+fggEXXpeb7n0VHQKeGleUADrrTIS39waIAfd5rbQ7KvqA6gXY/PE14MdflSi7DfhUHHsTN1AfFShghCSIASPts+osmuZSALFoQWjJvObaWRmer1Gixsvp9nZUvt9p8xjys+UXdlgeWqqRK921bKvypP/hyVu4Cl08hdU8S3tzCa0aiNqnCjlM1VLY6KtxZVYUZapsYd3EAS3a8ebDBJ4EwOO6Recvw+MoHilkyQQPIZvHreU3NkvQ9jybUEj2uE4pKptP+HofnoUdsJK61u1fu8VVYbsiY7FIyAPBplTywt5twMGc2Gzkw4sIOhcYeppHkN2ZFIKj3CmlZ6jEd76SlHeOFA9K/ZaBu1mM++4J4QnA3ZWStCMCUj67P4Mi/qOFfgzk3kG1bapICDtmneHf07gX2rBpNqrZA31dT6zUev5frF1jdu1eovga5cilf8BqAPSsSkVdgvbS6e5ju3/qoaKr87QqKsqQf7+lHJLUPs
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -91,121 +125,82 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-process_inode_switch_wbs() holds bdi->wb_switch_rwsem for read across an
-entire isw batch, keeping it held across mid-loop cond_resched() and any
-preemption between unlocking the wb list_locks and up_read().
+When a reservation owner fails to allocate a HugeTLB CoW folio, it
+unmaps that folio from other private VMAs and sets HPAGE_RESV_UNMAPPED
+on them so later faults fail with SIGBUS.
 
-On busy storage/container colocation and short-lived container hosts, a
-batch of up to 126 inodes with many dirty folios can be rescheduled or
-preempted repeatedly while scanning i_pages. The accumulated runqueue
-delays keep wb_switch_rwsem held for seconds, or even trigger hung-task
-warnings under heavy CPU contention, stalling sync_inodes_sb() writers,
-subsequent switch workers, and cgroup_writeback_umount().
+A concurrent fork() in a non-owner process can cause silent data loss
+in userspace: the child VMA is left without HPAGE_RESV_UNMAPPED, so
+instead of receiving SIGBUS on a page unmapped after an earlier write,
+the child silently faults in a zeroed or page-cache folio and continues
+running with lost data.
 
-When need_resched() is set with inodes remaining, break out of the loop,
-drop both list_locks and wb_switch_rwsem under preempt_disable(),
-finalize the processed chunk, and cond_resched() before resuming.
+Fork copies HPAGE_RESV_UNMAPPED when it duplicates the VMA, before it
+links the child VMA into the file rmap tree and copies the PTEs. If the
+owner unmaps the folio in that interval, it cannot mark the child VMA
+while it is absent from the rmap tree or its PTE is still empty. Fork
+then skips the cleared source PTE and leaves the child VMA without the
+flag.
 
-4-vCPU KVM (PREEMPT_LAZY, 8 ms dm-delay, 8 CPU hogs, 10 ms syncfs):
+Propagate HPAGE_RESV_UNMAPPED under the file rmap write lock after
+copying the page tables and releasing the PTE locks. Because
+unmap_ref_private() takes the same lock, an unmap either sets the
+source flag before the check or observes the child mapping afterward.
 
-                                        Before           After
-  sched_switch holding read lock            49               0
-  wb_switch_rwsem hold p99/max   5.9 / 12.8 ms    0.7 / 1.6 ms
-  sync_inodes_sb() wait p99/max  3.0 / 17.3 ms        3 / 3 us
+Tests with widened race windows reproduced the bug in both fork
+windows: without the patch the child read zeroed data instead of
+receiving SIGBUS, and with the patch the fault delivered SIGBUS.
 
-Signed-off-by: Jia Zhu <zhujia.zj@bytedance.com>
+Fixes: 04f2cbe35699 ("hugetlb: guarantee that COW faults for a process that called mmap(MAP_PRIVATE) on hugetlbfs will succeed")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/bug/linux-8d49b487-32a2-4224-a715-3a64aecb3fdb
+Cc: stable@vger.kernel.org
+Signed-off-by: Jianyue Wu <wujianyue000@gmail.com>
 ---
- fs/fs-writeback.c | 44 ++++++++++++++++++++++++++------------------
- 1 file changed, 26 insertions(+), 18 deletions(-)
+Tested on akpm/mm-unstable (06d5d02207fc) with and without the patch.
+Both versions built and booted. The hugetlb-mmap, hugetlb-shm,
+hugetlb-madvise and hugetlb-mremap selftests passed on both versions.
+The mm/cow results were unchanged, including the existing HugeTLB
+vmsplice XFAILs. The basic HugeTLB CoW after fork tests passed.
 
-diff --git a/fs/fs-writeback.c b/fs/fs-writeback.c
-index 15260cf2a29b0..1f6da3b9eeaed 100644
---- a/fs/fs-writeback.c
-+++ b/fs/fs-writeback.c
-@@ -524,17 +524,14 @@ static void process_inode_switch_wbs(struct bdi_writeback *new_wb,
- {
- 	struct backing_dev_info *bdi = inode_to_bdi(isw->inodes[0]);
- 	struct bdi_writeback *old_wb = isw->inodes[0]->i_wb;
--	unsigned long nr_switched = 0;
--	struct inode **inodep;
-+	struct inode **inodep = isw->inodes;
-+	struct inode **donep = isw->inodes;
-+	unsigned long nr_switched;
+The widened race tests instrument fork with a 500 ms delay in the two
+windows. Without the patch, the child read zeroed data in both windows
+(10/10 race cases). With the patch, the child received SIGBUS in both
+windows (10/10 race cases). The intact-data controls always read the
+original value (10/10), so data loss appeared only in the race cases.
+
+ mm/hugetlb.c | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+
+diff --git a/mm/hugetlb.c b/mm/hugetlb.c
+index 1247da08a90f..2bbba957b10c 100644
+--- a/mm/hugetlb.c
++++ b/mm/hugetlb.c
+@@ -5312,6 +5312,21 @@ int copy_hugetlb_page_range(struct mm_struct *dst, struct mm_struct *src,
+ 		hugetlb_vma_unlock_read(src_vma);
+ 	}
  
- 	/*
- 	 * If @inode switches cgwb membership while sync_inodes_sb() is
- 	 * being issued, sync_inodes_sb() might miss it.  Synchronize.
--	 */
--	down_read(&bdi->wb_switch_rwsem);
--
--	inodep = isw->inodes;
--	/*
-+	 *
- 	 * By the time control reaches here, RCU grace period has passed
- 	 * since I_WB_SWITCH assertion and all wb stat update transactions
- 	 * between unlocked_inode_to_wb_begin/end() are guaranteed to be
-@@ -544,7 +541,10 @@ static void process_inode_switch_wbs(struct bdi_writeback *new_wb,
- 	 * gives us exclusion against all wb related operations on @inode
- 	 * including IO list manipulations and stat updates.
- 	 */
--relock:
-+again:
-+	nr_switched = 0;
-+	down_read(&bdi->wb_switch_rwsem);
++	if (!ret && !vma_test(src_vma, VMA_MAYSHARE_BIT)) {
++		struct address_space *mapping = src_vma->vm_file->f_mapping;
 +
- 	if (old_wb < new_wb) {
- 		spin_lock(&old_wb->list_lock);
- 		spin_lock_nested(&new_wb->list_lock, SINGLE_DEPTH_NESTING);
-@@ -558,31 +558,39 @@ static void process_inode_switch_wbs(struct bdi_writeback *new_wb,
- 		if (inode_do_switch_wbs(*inodep, old_wb, new_wb))
- 			nr_switched++;
- 		inodep++;
--		if (*inodep && need_resched()) {
--			spin_unlock(&new_wb->list_lock);
--			spin_unlock(&old_wb->list_lock);
--			cond_resched();
--			goto relock;
--		}
-+		if (*inodep && need_resched())
-+			break;
- 	}
- 
- 	wb_io_lists_depopulated(old_wb);
-+	/*
-+	 * Release wb_switch_rwsem before enabling preemption so a pending
-+	 * reschedule on spin_unlock() does not preempt us with the read lock
-+	 * still held.
-+	 */
-+	preempt_disable();
- 	spin_unlock(&new_wb->list_lock);
- 	spin_unlock(&old_wb->list_lock);
--
- 	up_read(&bdi->wb_switch_rwsem);
-+	preempt_enable();
- 
- 	if (nr_switched) {
- 		wb_wakeup(new_wb);
- 		wb_put_many(old_wb, nr_switched);
- 	}
- 
--	for (inodep = isw->inodes; *inodep; inodep++) {
--		struct super_block *sb = (*inodep)->i_sb;
-+	for (; donep < inodep; donep++) {
-+		struct super_block *sb = (*donep)->i_sb;
- 
--		iput(*inodep);
-+		iput(*donep);
- 		cgroup_writeback_unpin(sb);
- 	}
-+
-+	if (*inodep) {
-+		cond_resched();
-+		goto again;
++		/*
++		 * The reservation owner can unmap a source folio after
++		 * hugetlb_dup_vma_private() and before the child PTE is
++		 * installed, leaving the child VMA without the flag that
++		 * makes faults fail.
++		 */
++		i_mmap_lock_write(mapping);
++		if (is_vma_resv_set(src_vma, HPAGE_RESV_UNMAPPED))
++			set_vma_resv_flags(dst_vma, HPAGE_RESV_UNMAPPED);
++		i_mmap_unlock_write(mapping);
 +	}
 +
- 	wb_put(new_wb);
- 	kfree(isw);
- 	atomic_dec(&isw_nr_in_flight);
+ 	return ret;
+ }
+ 
+
+base-commit: 06d5d02207fc94884d7412056f4ae1e685d0d886
 -- 
-2.39.5 (Apple Git-154)
+2.43.0
+
 
