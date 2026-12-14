@@ -1,72 +1,72 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 79FFA60A2608
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 01:16:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3C7C660A6F52
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 01:17:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CDVBX7zn
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TKb6Xj6W
 Received: by kanga.kvack.org (Postfix)
-	id F038D6B05B2; Sun, 13 Dec 2026 20:16:49 -0500 (EST)
+	id 7B1786B05B5; Sun, 13 Dec 2026 20:16:53 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id EB4636B05B3; Sun, 13 Dec 2026 20:16:49 -0500 (EST)
+	id 788146B05B4; Sun, 13 Dec 2026 20:16:53 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id DA2D86B05B4; Sun, 13 Dec 2026 20:16:49 -0500 (EST)
+	id 69E1E6B05B7; Sun, 13 Dec 2026 20:16:53 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 834066B05B2
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 20:16:49 -0500 (EST)
-Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id B6C6C1A021D
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 01:16:48 +0000 (UTC)
-X-FDA: 85540824096.27.CB21C4D
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf13.hostedemail.com (Postfix) with ESMTP id 0C51620004
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 01:16:46 +0000 (UTC)
-Authentication-Results: imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=CDVBX7zn;
-	spf=pass (imf13.hostedemail.com: domain of tatashin@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=tatashin@kernel.org;
+	by kanga.kvack.org (Postfix) with ESMTP id 0C2356B05B4
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 20:16:53 -0500 (EST)
+Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 0C5904021B
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 01:16:51 +0000 (UTC)
+X-FDA: 85540824222.22.154C250
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf26.hostedemail.com (Postfix) with ESMTP id 40A21140004
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 01:16:49 +0000 (UTC)
+Authentication-Results: imf26.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=TKb6Xj6W;
+	spf=pass (imf26.hostedemail.com: domain of tatashin@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=tatashin@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797211007;
-	b=rM+bMd2TxvlIEYh1jXL+VqeEVXnPbxrJCvmyjGZpMR9La7Dp64b7tCgdA2Nc4/HnFH+HvX
-	UEYWJaQGf6VGwRaSbzODCQf1COpjx8XuLdesMzLPli/9AA1GE6J0ujxzmJ6Xs+CYrn1v40
-	TeKcDoTGW9nGqYPnsGKmklUjBbWZl1Y=
+	t=1797211009;
+	b=Kkkyhug7T2jR3I8zMg6X/xnPcFiIMDOfNEMDks2wBAzALzPJrCfwiqUWI0KpxF2MYIyEgr
+	jtsEMWIrOeTnTrCmfwmn9tO7Gmr8U2d+akn/w2jP9bCxE4TiBNysqreW7NI8OF5610Yt9J
+	FVLP0PLF9fVb1P4W9KnePjPxZT1Cnp4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797211007;
+	s=arc-20220608; t=1797211009;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=CZj6QAh2L2/LJRg8YWhRhxcJx7MpIvex1zx4dWoHcEs=;
-	b=EaolZBu2duNRBkWW7qY7Mcey/YW0bD2Fg6Ol9KM835PtcQhGqIOHzXh4+9doMS2mAnBEh7
-	2Fj7YFAAiuDOjnJmYkygQds0/HUlWa2/XG7iOrFaCH5TYllb+a7LbYTL2Y4tB4vZmNXasW
-	rMmQG2JkPT9cERvz38XHgJrCIW/SouI=
+	bh=0+PZoYCAAMlV8IwjQF8wFYI5MKF/H727lE1uUK9oXWs=;
+	b=fBBrlCnu1Glw9R3gON53ijxu1VAoPleiLVLR4QmE+/r5Z9B3vx4ble/LZoig/au2fWHVDV
+	Hux0ClSix3IbkreVK9iwawbH8S5LGrFvhbJJpbwvg+EzZfA/UDXh1T4I+gEmtQhylKS1aU
+	kN/B14KkZiUpDuTTN7hO9rZSpf/Wsf8=
 ARC-Authentication-Results: i=1;
-	imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=CDVBX7zn;
-	spf=pass (imf13.hostedemail.com: domain of tatashin@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=tatashin@kernel.org;
+	imf26.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=TKb6Xj6W;
+	spf=pass (imf26.hostedemail.com: domain of tatashin@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=tatashin@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 929BE60CD9;
+	by sea.source.kernel.org (Postfix) with ESMTP id 36D7744886;
+	Mon, 14 Dec 2026 01:16:48 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C23D1F0156D;
 	Mon, 14 Dec 2026 01:16:46 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1E091F0156A;
-	Mon, 14 Dec 2026 01:16:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797211006;
-	bh=CZj6QAh2L2/LJRg8YWhRhxcJx7MpIvex1zx4dWoHcEs=;
+	s=k20260515; t=1797211008;
+	bh=0+PZoYCAAMlV8IwjQF8wFYI5MKF/H727lE1uUK9oXWs=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=CDVBX7zndYpU1Swz1gLJxMwJzv4U+RcWS13639fUqa3sPFPKdW2GS5P3kVfU09kpW
-	 +fDCMdXLUhFn9yhivS0+3P1Q6+Lm3O3QtZmPepqfl1wIX+tC4ABFr+NpGd2hzvpKZ3
-	 5PRzl5pCROvB+Ydo+763shseFpw1LLhejVxhpAnDGMQjTsUt4YUNVJcTeJ9/oB1g8J
-	 re9hxc17f2ylcR7yfaVxBXDkAmpHtygqe1yoJy9EzX74d7jeq5s6YreygDnsnwh3g2
-	 9kXJJfycFN+2NJWDNaMxY87U83Qw5LZZEAuGSDZ+DLY4ycvvEJta9mIehwsriU9LSR
-	 rjXmeuJ5nCC3Q==
+	b=TKb6Xj6WS11bFuqObGoxyKz1rshg/DEmqfMPgHZfHdbwnsbU6q+1Hjz2TRmD9AI0C
+	 XFk8z9yJz245iA1o9iOHhxg5Z9/A3lpulTLITjDzymSYeJ6iU1tqkpX52/XQBFADvZ
+	 Fg/JyKUCqGK+nJn21odmhYUKh1uMTgnoCVgM5ve75HW/GU45duL9JNwXAFKTp4+R53
+	 2PUj2Fz4/uRojlyvHoI3f0kXtOMytKPmYOXWg6Sz94VfXl3tZ/j1ZJoTpEq49zeXWl
+	 ExFvWLqpE4hExVyO7/dvReqL7qDlhKaXNV8GYnxlpMiG7lv94rotSq95Cqtvvu90KR
+	 jqwTd9Pok5TOg==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v5 08/18] liveupdate: Let file handlers retrieve into
- an existing file
+Subject: Re: [PATCH v5 13/18] selftests/liveupdate: Test which tmpfs files
+ can be preserved
 From: Pasha Tatashin <tatashin@kernel.org>
 To: David Matlack <dmatlack@google.com>
 Cc: kexec@lists.infradead.org, linux-doc@vger.kernel.org, 
@@ -84,41 +84,40 @@ Cc: kexec@lists.infradead.org, linux-doc@vger.kernel.org,
  Shuah Khan <skhan@linuxfoundation.org>, 
  Suren Baghdasaryan <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
  Pasha Tatashin <tatashin@kernel.org>
-In-Reply-To: <20261123233924.3970932-9-dmatlack@google.com>
+In-Reply-To: <20261123233924.3970932-14-dmatlack@google.com>
 References: <20261123233924.3970932-1-dmatlack@google.com>
- <20261123233924.3970932-9-dmatlack@google.com>
+ <20261123233924.3970932-14-dmatlack@google.com>
 Date: Sun, 13 Dec 2026 20:16:34 -0500
-Message-Id: <179721099443.2127881.4028783343218975948.b4-review@b4>
+Message-Id: <179721099444.2127881.15814238055796055059.b4-review@b4>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=7612; i=tatashin@kernel.org;
- h=from:subject:message-id; bh=GVTOpwg7+LaFYgqPNktmuHQtgM+SrQu3JK3+IINjjps=;
- b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrH0N1n0HSnH2sXT0Mm0ov4GpumW871H1AS/KmJ
- onPJY2r/MCJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCax9DdQAKCRC7dyhM23N6
- 3nZTEACozf6xzyIcxDTBellS3zJQXZh8yK6niSTx1AWPJaN+q7avxuKOwGzLqp8pWoaYyQqEtdy
- FLsFZXSb3RaMg/ObeW8rbIx2lzyVxZsJST5mQOzotGIexwFgC0fHtSj0CJXlGFAdPCR3OSU4sy6
- 8Z4CBW+DyRHFH/WOxyEsG0mJes7yUmiu562rPoIe0MPZ8jWbJ+Y+trm+u3faE4kDBUA4S7a232y
- 1xRpn1IG4o7ClWilhrBpn5SmNK9lwV5ENfrgxa2gSLqaTCRa9Un5FGvN8fvXd7t3j0vd/AlAtbG
- Nb5KifzPVvAZZjJU3+mdVWhY0P4DSgCi9hHwqJRHUrHKMku6q6K0H3zFiHvcs9zotE9I5NW6EAn
- SfC6kSfS6IMaArHdmPT5UKpeCGqvF3XZtS7VvjO7sM6mYKE588n1eKqmyFOoL53ZTkcfj34fL7H
- bJwNoTsdnMNgQqd/dsXuK0jB3zrwMKGRIPXM+UdseUUldLZhW7zVyId926sUJors5/CW+ANm006
- qM3/4KRAhq2gjFYMpsLsjUqwHZcWurqe+3qVnoteCpg0GkDIZc3jBpJog5TcpsYeUATUgMvOtro
- x7ZsTQQS0wldxJjlEo+5TtqOf0LvPU2Y+2ne7zjRm9P2AIJBLKWniUPehw07iCjuz+IZMQtJA5E
- OpFjjdtiqMp6xXQ==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=721; i=tatashin@kernel.org;
+ h=from:subject:message-id; bh=hW7VJKW4HnLFl8Fb5Hb7UjthweZRcM0BA/2x4IxmSfQ=;
+ b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrH0N1174ub5BrjZfuA+RqPtc1Du0mqPKw9qZFS
+ LyulJdVYrCJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCax9DdQAKCRC7dyhM23N6
+ 3sIBD/42F0dorX7ZOzwXB3uQi32rbh6xYerWK6iSD8QOml/kPjPSBwFWSVf0cLEs88XdYBqpU1O
+ RsZ6VnYQY0pu6A4KaGYxl4lcEBlwhlqzFfux3hp5iMnRs9fxra+MIYWLBtKc0AfLhyA5He8GUOw
+ rmTWIhTpGLAtfZSgSMezc52rsJkjZJYWH0uGcIRnoofbpuhImIcsNzo6qHumBVpuXm8yTwc5HO/
+ QrnQVAcp7MXpeqENuo6TOlesP5wA61mDUy/q31+90YPGdQGvPifmfv03T39yUjayhkHodMG/u+O
+ rCatvP6SVeHrqyG5qoZ5eVbqoM5haJI0eqqQ2c8/O5H97/ZaJwsQn3EPWwDTCDeQYjX78hsMzSt
+ 8XZV0e4HuclDnykT3qvLLwxHO+FmxW639mvzrpcB1fo/+sFs0FxArdMOO7YAOH9HGjn2bRyhXNO
+ +5bIFODEGdJ5umsu/Lx0yBYM/xSFUAFTBBG9wAlBO9jOOpIArB88D0Fp5MYur8Rzfu+64P7V3yn
+ E3mpOx/EyZc84BaOnX1fk776kPndqY9Jn6hEncEvh/hKx9JHA1W3FxXgaiYyMF4CftPe08TXMXj
+ G/MGQ8Cc6sNuaqdeD3HAnTdZkf4HvZKBgE+E+H/H6mkMG3s6mh+IF+VLmOI0XgaSq5i6W4bNCTg
+ Yh+6Vefik/QRtBA==
 X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
  fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 0C51620004
+X-Stat-Signature: 76s17uuiroaappk1f69m5waeqe8s8q5w
 X-Rspam-User:
-X-Stat-Signature: q4bwc569y6zkzjhcmgm3wy4mriums88c
-X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Queue-Id: 40A21140004
+X-Rspamd-Server: rspam09
+X-Spam-Status: No, score=-15.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
-X-HE-Tag: 1797211006-562373
-X-HE-Meta: U2FsdGVkX18rIAWgqaFDyvkQNP8NICzb+pJI1eZFwqx26Nu+giOFElVop6FQznQhMpvKGDXA3YrpMC5//emucnGTPmW+cOT6+57Y6XG1qHd9dYWRR6Cpkn9h42GzM5CeynzgQEt41zkEaZSALbjgbe6meUGvk1GBC/3FaAqG2wmqkEwABKc0xSNcBf8NVJaeq9+oo16/UN56p1W2uXuONp79npHh0ZiuOVejvqti57epB9flZvaKOAwLY5QYzifw+kdhMl/RCV9CoTuUm10oDZ35A55ZWIE5tw7J+4x1Yp32XBgIsUErpdciNlhaDD8qGOLVQp3hZUC45RvJtB+DVY2ErvVD7cUzAXC3xZpXIdRZN7bXOakRscdnjLJQz50A0endFJhCbhEKqQguxcO4imjWUot2p30Qt4rn3tLLRUScODQQ04xTP0+o3/B3NhveLGpT4telQlGa3ouJZTZCqU/nE8q+v/XdgxbxFQXqMUbTVMK2tSm03wZ6uOWTaSzP7gg1Fhy+bXV0xgc8/5fC29t1Lk4NnbqoTyaknWPhQp7Q5hbae5IkWpMrRX0ZHSs+qTpjU7s6BWrE1nh4sPmhKT/5CyfFgbthnI59MbNin/65ad6W+H4apITwWyXIVMWNve1/r8T8keY49X7iBjAPFyJsAFb10upkysBQ9539Ep1GPwA7/e5nb9gZJBJHe0evAGO9AiidUUitATzrjH0EbbfV7MjU8djFzJIyZoSTAs6iyvWkpMrSogRZC6pJF+leDqPsR+RlBVQkE/FegYwnyr+r422TDN6ZgIsdHdtZLed12Mns7xLzct9FenWRamFkW1nxgfUGyID1kJMpxvu+UCF4ULHOi2gGPzC7RgvLsnh9tT298d502RxSJr+6GLwQhjTS9TUhJ08uWvXNy3LmvYXqa0JUWhMaRRvT+4xat+bbv9V4eD0AXWc3V+zc6mdANd1KIBIyePp1iNr5TTm
- KkxmgHxt
- gX5ixfFlmqacURVI/k2UKD1cr8MZqb9xnqwu7MJSNgYBuIrmT9aAQjiPs7Tw33+gRka9T37lWYs6Tsc5FV62xgmq22CNGWhUFc7b6f49p36cYwiPYY4mY2D4hBoZuiN8Qhtp3lxcUpQoqWcyFC7xEpLxSC4KqioPTlT1GmWuTpIEe1tPSUVdFO0BSNSC+9YeigOElXu4f6jgqDYKRzxvn+f1XTDoDPg1Hp7GNIt04x3IqjOWM3ieiGJy5VGR8F+CbOGXvLtjqlMYQZ+75N63vEruHSA6U7IYloW+R6s+vO4eSnqRPgVRVGX9xmC0aVKzif20igv0/fMmkHuVvh4KXu/r6hZpR+mKZ5tLGYTJ3QE+mGzgBkw3Rn+vDYW3AkAXygBUc4eRUPReOA0Q+8paBRch221jllmHOYyD/v3K8JZ0ZOt0wlCOhRVZWjua91jOgfS7LKniP7aI1tfFcI3hQweiR8Q==
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+X-HE-Tag: 1797211009-230375
+X-HE-Meta: U2FsdGVkX1+POiA0hkimq/eL7wo9afuNzqGS1JtGZplrpIDROERNE9FjFyoIs7iugzLAgkUOp62cxhyIPkcYY89tdW+50wOoMCazNT8jpJ8kFZwBu+rMGvBWLZ2rTBF2B6THTNRJEBo6vGIrv+ARQEU8F7RE+CVGPZWmECAVk7AVHePdMOaHLiidCytr4wnza0RGnyuzBS8sYe8vMzaxwlOlD0U8NX3qQ1mpzKOklfdA+F3dfu5w8a+0bFmYMwgMgj5cWD9nPAaQwCRkFtM3YEGsEFMBqxrHLezDmOu9fRaXJMf1cNOY9UG48qgbRkhkNEXV6XNL43bfiLyXalrsPNFbLff+sQSyDTtbITMETwRKwR1qvHNa1jX/hyBqkIfdIzbJFJp91nLlQjmNAxwY9UUwIJKp5U1k9YyqnEKewZ4keX+Wgp8kX+dsCTP4myUPO1pjoVP9OrzKnewh9LBFDOyllfOd8ll/yR7t9dJXepv/q2RFjRd3lxML/tr8nyvb1DqDNoJyLCpulckN8Za4uUNOAGlK7flUEMKX7b0Qugs1O7XUE0oQkROyihYwXUnEwENUIk0opaHh2n2sBEF2AmL+Po0opusPR8fSfstQjs4wZNlz7EmiJo06WAF7YoX1PrsxqR+lXAO4+nZteQXkYjx0kwhOauqTGkGrFi8TkdpB1CHj7Wqpstmc0rArAkjr803UzXHE96lBK41/SbaaXu9VmuV9RQ461zq/Wlz8R9SFQEuSgFW4r4jdvuPtyxULCGkWa/htq9eYq0Xr9CeMmwMgWlfg0nil7frEm5+e4O7XlDT3zYZB4jfSs7PtrjLif2Fm/h9hS01oxUBPvOFx/ley60g32a7F+0t82jhKgt8wIocxfE2LigA0R7Phi+YFasns2rSVWEDjNFHBc7SinGsxwlIf9S4+3ZnA4D6HwJ0vW1CrkeD1dJgLdpUh3YDqQACdNoojuUj44V7RbYS
+ SoZUZ4cF
+ 78BwuY7GF2Si+MmlFyz45Bdj4H5RIzaRMCExiGAH5J5DMjQjVIfmFvM14asAvymhzJGNrC8bB4vueEpzugmA8Wt20ptqrxP466dhrOLp+9Nicy7yYke7FrPQtKVu6HPPNA2qvTztXreCtWvXtsTFKRyjxF/zX/iLIhSTqfNuq/UCwUH1kCG5WjmPhPNOgEHJtqzP9ZHnaVwTkTuRpyNRAwXeXjfgU0izWM9Bc5d0arZtXa5SdFYGi9AQRCf2nc/bAC1W1JafikJ61QsXLsf8NnnBO0J+qD+pZ4CjwZJqNJSdglAxXpN6F04aVIvCBS+urF/o/iXQGOBHIccbtoMpc57EtxorK6HroblzslXceAW4QH1SlhpdEw7PbXbfl0r9b1dJMWM2BOMw5p+ip5VnmxN8nEN664WwpRVaoatDNASc0vuQZ9zfh9+pUFCfCXjVAwlLyBt/AGJwVS0ikLefxvr0SZfhWdZzDzgoHRYHXMB4tG78=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -127,196 +126,19 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> Add liveupdate_claim_file() and liveupdate_unclaim_file(), which a file
-> handler's .retrieve() callback can use to make LUO manage a file before
-> restoring the preserved state into it.
+On Mon, 23 Nov 2026 23:39:18 +0000, David Matlack <dmatlack@google.com> wrote:
+> Add tests to liveupdate.c for the checks done when preserving a tmpfs
+> file: A file can be preserved through a read-only fd, but not a
+> write-only fd. Preserving it requires permission to write to it, except
+> for the owner of an immutable file or of a file on a read-only
+> superblock. Append-only files can't be preserved, and files can be
+> preserved through a read-only mount. Also check that operations that
+> would change the size of a preserved file fail with -EPERM until the
+> file is unpreserved, while reads and writes within the file work.
 > 
-> LUO starts managing a retrieved file after .retrieve() returns it, and
-> fails the retrieve if it already manages the file. That works for new
-> files. The shmem file handler will restore tmpfs files into an existing
-> file, though, and such a handler has to know that LUO accepts the file
-> before it modifies it, not after the preserved state is consumed.
-> Otherwise, it could restore into a file that is preserved in an outgoing
-> session, or into a file that was already retrieved. Since preserve also
-> makes LUO manage the file before calling the handler, claiming the file
-> also keeps a concurrent preserve of the same file from racing with the
-> retrieve.
-> 
-> If .retrieve() claimed the file it returns, LUO doesn't track it again.
-> A callback that fails after claiming a file must unclaim it.
-> 
-> Signed-off-by: David Matlack <dmatlack@google.com>
-> ---
->  include/linux/liveupdate.h   | 20 +++++++++++
->  kernel/liveupdate/luo_file.c | 67 ++++++++++++++++++++++++++++++++++--
->  2 files changed, 85 insertions(+), 2 deletions(-)
->
-> diff --git a/include/linux/liveupdate.h b/include/linux/liveupdate.h
-> index e4ad0bf78a5c..03ac06a2b24a 100644
-> --- a/include/linux/liveupdate.h
-> +++ b/include/linux/liveupdate.h
-> @@ -79,6 +79,8 @@ struct liveupdate_arg_spec {
->   *                    to the handler's expected argument size with any trailing
->   *                    bytes beyond the user-supplied size zero-filled. Valid
->   *                    only for the duration of the callback.
-> + * @claimed:          For .retrieve(): Set while the callback has claimed a file
-> + *                    with liveupdate_claim_file(). Private to LUO.
->   *
->   * This structure bundles all parameters for the file operation callbacks.
->   * The 'data' and 'file' fields are used for both input and output.
-> @@ -92,6 +94,7 @@ struct liveupdate_file_op_args {
->  	u64 serialized_data;
->  	void *private_data;
->  	const void *arg;
-> +	bool claimed;
+> [...]
 
-Let's rename this to file_tracked, see below.
-
->  };
->  
->  /**
-> @@ -306,6 +309,12 @@ int liveupdate_get_file_incoming(struct liveupdate_session *s, u64 token,
->  int liveupdate_get_token_outgoing(struct liveupdate_session *s,
->  				  struct file *file, u64 *tokenp);
->  
-> +/* For .retrieve() callbacks that restore into an existing file */
-> +int liveupdate_claim_file(struct liveupdate_file_op_args *args,
-> +			  struct file *file);
-> +void liveupdate_unclaim_file(struct liveupdate_file_op_args *args,
-> +			     struct file *file);
-> +
-
-These are global LUO functions, and their names don't make it clear that 
-they are only for .retrieve() callbacks. Also, matching the internal 
-luo_track_file()/luo_untrack_file() helpers from the previous patch is 
-clearer (and avoids "unclaim"). How about:
-
-int liveupdate_retrieve_track_file(struct liveupdate_file_op_args *args,
-                   struct file *file);
-void liveupdate_retrieve_untrack_file(struct liveupdate_file_op_args *args);
-
-If liveupdate_retrieve_track_file() also sets args->file = get_file(file),
-then:
-- the handler doesn't have to set args->file separately or pass @file
-  again when untracking,
-- we can't accidentally track one file and return another in args->file,
-- luo_retrieve_file() can safely clean up if a failing handler forgets to
-  untrack.
-
->  #else /* CONFIG_LIVEUPDATE */
->  
->  static inline bool liveupdate_enabled(void)
-> @@ -370,5 +379,16 @@ static inline int liveupdate_get_token_outgoing(struct liveupdate_session *s,
->  	return -EOPNOTSUPP;
->  }
->  
-> +static inline int liveupdate_claim_file(struct liveupdate_file_op_args *args,
-> +					struct file *file)
-> +{
-> +	return -EOPNOTSUPP;
-> +}
-> +
-> +static inline void liveupdate_unclaim_file(struct liveupdate_file_op_args *args,
-> +					   struct file *file)
-> +{
-> +}
-> +
->  #endif /* CONFIG_LIVEUPDATE */
->  #endif /* _LINUX_LIVEUPDATE_H */
-> diff --git a/kernel/liveupdate/luo_file.c b/kernel/liveupdate/luo_file.c
-> index d51bd75723fa..82ec05c7d3ce 100644
-> --- a/kernel/liveupdate/luo_file.c
-> +++ b/kernel/liveupdate/luo_file.c
-> @@ -676,6 +676,9 @@ int luo_retrieve_file(struct luo_file_set *file_set, u64 token,
->  	err = luo_file->fh->ops->retrieve(&args);
->  	kfree(args.arg);
->  	if (err) {
-> +		/* A handler that fails must unclaim the file it claimed. */
-> +		WARN_ON_ONCE(args.claimed);
-> +
->  		/*
->  		 * Keep the error code for later use unless the handler marked
->  		 * the failure as retryable (e.g. invalid user argument before
-> @@ -686,9 +689,14 @@ int luo_retrieve_file(struct luo_file_set *file_set, u64 token,
->  		return err;
->  	}
->  
-> -	err = luo_track_file(luo_file->fh, args.file);
-> +	/* A file that the handler claimed is already tracked. */
-> +	if (!args.claimed)
-> +		err = luo_track_file(luo_file->fh, args.file);
->  	if (err) {
-> -		/* A retrieved file is new, so it can't be tracked already. */
-> +		/*
-> +		 * A retrieved file that the handler didn't claim is new, so it
-> +		 * can't be tracked already.
-> +		 */
->  		WARN_ON_ONCE(err == -EBUSY);
->  
->  		/*
-> @@ -1093,3 +1101,58 @@ int liveupdate_get_file_incoming(struct liveupdate_session *s, u64 token,
->  				 token, NULL, filep);
->  }
->  EXPORT_SYMBOL_GPL(liveupdate_get_file_incoming);
-> +
-> +/**
-> + * liveupdate_claim_file - Claim the file that the preserved state is restored
-> + *                         into.
-> + * @args: The arguments of the .retrieve() callback.
-> + * @file: The existing file that the callback restores the preserved state into.
-> + *
-> + * LUO starts managing the file that .retrieve() returns after the callback,
-> + * and a file can only be managed once. A handler that restores the preserved
-> + * state into an existing file, instead of a new one, must call this before
-> + * modifying @file, so that a file that LUO already manages is rejected before
-> + * the preserved state is consumed. For example, @file could be preserved in an
-> + * outgoing session, or be another retrieved file.
-> + *
-> + * After a successful claim, the callback must either return @file in
-> + * @args->file, or call liveupdate_unclaim_file() and fail.
-> + *
-> + * Context: Can only be called from a .retrieve() callback.
-> + * Return: 0 on success, -EBUSY if LUO already manages @file, or another
-> + *         negative errno on failure.
-> + */
-> +int liveupdate_claim_file(struct liveupdate_file_op_args *args,
-> +			  struct file *file)
-> +{
-> +	int err;
-> +
-> +	if (WARN_ON_ONCE(args->claimed))
-If we set args->file, here we can also add:
-	if (WARN_ON_ONCE(!file || args->file || args->file_tracked))
-> +		return -EINVAL;
-> +
-> +	err = luo_track_file(args->handler, file);
-> +	if (err)
-> +		return err;
-> +
-
-args->file = get_file(file);
-
-> +	args->claimed = true;
-> +	return 0;
-> +}
-> +EXPORT_SYMBOL_GPL(liveupdate_claim_file);
-> +
-> +/**
-> + * liveupdate_unclaim_file - Undo liveupdate_claim_file().
-> + * @args: The arguments of the .retrieve() callback.
-> + * @file: The file that was claimed.
-> + *
-> + * Context: Can only be called from a .retrieve() callback.
-> + */
-> +void liveupdate_unclaim_file(struct liveupdate_file_op_args *args,
-> +			     struct file *file)
-> +{
-> +	if (WARN_ON_ONCE(!args->claimed))
-> +		return;
-> +
-> +	luo_untrack_file(args->handler, file);
-
-args->file = NULL;
+Acked-by: Pasha Tatashin <tatashin@kernel.org>
 
 -- 
 Pasha
