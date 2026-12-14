@@ -1,65 +1,65 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 319D6606A324
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 22:35:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9C62A606A31D
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 22:35:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OplU1G3G
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iXI3o9iL
 Received: by kanga.kvack.org (Postfix)
-	id AAAE76B05B8; Mon, 14 Dec 2026 17:34:57 -0500 (EST)
+	id 8B14A6B05BC; Mon, 14 Dec 2026 17:35:33 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A830C6B05B9; Mon, 14 Dec 2026 17:34:57 -0500 (EST)
+	id 886AB6B05BD; Mon, 14 Dec 2026 17:35:33 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 9BEC66B05BA; Mon, 14 Dec 2026 17:34:57 -0500 (EST)
+	id 7C3D36B05BE; Mon, 14 Dec 2026 17:35:33 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 1CCD36B05B8
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 17:34:57 -0500 (EST)
-Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 856A3C01E0
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 22:34:56 +0000 (UTC)
-X-FDA: 85544044992.26.3D520F4
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 537C96B05BC
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 17:35:33 -0500 (EST)
+Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id B7DF9A85FB
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 22:35:32 +0000 (UTC)
+X-FDA: 85544046504.08.E6A8F3E
 Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
-	by imf12.hostedemail.com (Postfix) with ESMTP id 75C8340003
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 22:34:54 +0000 (UTC)
-Authentication-Results: imf12.hostedemail.com;
-	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b=OplU1G3G;
-	spf=pass (imf12.hostedemail.com: domain of liam@infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=liam@infradead.org;
-	dmarc=pass (policy=none) header.from=infradead.org
+	by imf28.hostedemail.com (Postfix) with ESMTP id 968CBC0018
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 22:35:30 +0000 (UTC)
+Authentication-Results: imf28.hostedemail.com;
+	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b=iXI3o9iL;
+	dmarc=pass (policy=none) header.from=infradead.org;
+	spf=pass (imf28.hostedemail.com: domain of liam@infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=liam@infradead.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797287695;
-	b=4Lu2ir6GvPj0+QXngCfo8HbKzA89VOyawDAUwWvKOZvzC470yiw4+w2dVOFBilKKhwxpAJ
-	tyPvbFjx00/68zmdNanfMd8i/BLJE5MfTdZY0EsBPO5BOnR9PCPKjzFgKUt6s3op7vNY7A
-	WFh5aV0KzTs6KrqVZlmnWp97Fx8KPhc=
+	t=1797287730;
+	b=WugTRsnzsBggqLkd8WCA0vLdTTCeRaOXVknAgxqpoRmkEltS+BojBB7+iMSsbtAWtkl4ma
+	h5YqJgkoSP/HIv+MO5wPSNyKJcTm5A8VL0DesBNT0+00b7QfOZAdgZ0yYx0uqIiXrKoBWs
+	X4SPmgtQ2iTNwgHXYQInaMR71be36IU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797287695;
+	s=arc-20220608; t=1797287730;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=/VdQA5ZCPzM2VAHaov0tHzb61O//bJB/7cS8PQNdxhU=;
-	b=GxEYRv/xsV1gJodHlva5gR/S6ZIaxMigkWBfxg046d6joUtU9CQxRqu5YRK0ZT/rX3w9k0
-	LqYhMQN4UCcvoSGGjXp+bsmB3cN5lXx9v65hrbPWyJRxNZI46PTNl5Nf60W+wezcp2p81U
-	MiIcs23KZXg+FAgtCYe25ftRXeECTBw=
+	bh=GKv/GuUTUHJGesynyWd13l6FZCRq80KgP/8chA+f1j0=;
+	b=ddiwRbjqroHf0jGpdTuOi4PCi+0Oaiii2VKjDTLu1V4TI7QyHsgLpBQZYNd1RBIMr+ACvV
+	6v4GjOFyC642SQ25X2iuCoHYprM3uV3n31WeDS0zbNh3FbxtI+lXJqdUaV2CLKWOnF/j4m
+	PJ4Sj/ApytjOJSIJBnc1gxjpDhBkay0=
 ARC-Authentication-Results: i=1;
-	imf12.hostedemail.com;
-	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b=OplU1G3G;
-	spf=pass (imf12.hostedemail.com: domain of liam@infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=liam@infradead.org;
-	dmarc=pass (policy=none) header.from=infradead.org
+	imf28.hostedemail.com;
+	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b=iXI3o9iL;
+	dmarc=pass (policy=none) header.from=infradead.org;
+	spf=pass (imf28.hostedemail.com: domain of liam@infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=liam@infradead.org
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
 	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=/VdQA5ZCPzM2VAHaov0tHzb61O//bJB/7cS8PQNdxhU=; b=OplU1G3GhsxD3XLV5/vSPJe2Cb
-	vvgzCZ+BQCI9XgKig1qXNuvByIKxqCglF89S/vS5gBUE+elDz6zyqOFMs7t9Zl9UU2FiZaJZ9jN2z
-	FxJoL/WQosGa2z7fZ/ZQepB1UyZVj36KJvh+Pl+jeAzFVTBh85KUcNIX4cZOvihezC+TbblKZgaUl
-	f2DLthW2iuAYoOvyJDfzFKMiEPP9A3jWfJcEeCy4H7uokZDYI0O+4qGvbWSYfSZbur/JB609vli7m
-	xd6yWIQYiw//WDsrz40fqAVM8vTA0uURnK8gkiNwbfJ4BXSFaxBZfWVT1F4r9ppdXNK3svJPOui4B
-	Gh/woFmA==;
+	bh=GKv/GuUTUHJGesynyWd13l6FZCRq80KgP/8chA+f1j0=; b=iXI3o9iLaausrSD+B0FtqlQ3Rw
+	H0yhvlm8TPkJPWGwU/0Nt5kYg47bhDMRI9kGZWlFQ0KP4My9DOhBb3PB8sfkEXgLfiz+B9+/SQWHi
+	MN0s6UrZpWKPipmwInv/L1cezzV4sfs2FXNW2N083+EaUe5ZZVi855T2VPD0uGVU2DlFMdMTVYcMn
+	TbXHN7DKDXPpOm7ZcfH4kR5ROsS6LZFZl1o9sfLeeFRpRne27Ezhvb1RcKyZBPV1Vb+os6Bb5txxf
+	pnDg8ufJljfrwJgIQjgwo8IwDLs5r0Opncmq+SuXoangYBl+jF6eiiaT1nK1UwoQeRCWYS1cBbJPw
+	9g6rS7ZQ==;
 Received: from [38.23.173.19] (helo=localhost)
 	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdEdA-000000094LI-0Xsc;
-	Mon, 14 Dec 2026 22:34:52 +0000
-Date: Mon, 14 Dec 2026 17:34:48 -0500
+	id 1xdEdk-000000094YS-44dv;
+	Mon, 14 Dec 2026 22:35:29 +0000
+Date: Mon, 14 Dec 2026 17:35:26 -0500
 From: "Liam R. Howlett" <liam@infradead.org>
 To: Sang-Heon Jeon <ekffu200098@gmail.com>
 Cc: Andrew Morton <akpm@linux-foundation.org>, 
@@ -69,27 +69,27 @@ Cc: Andrew Morton <akpm@linux-foundation.org>,
 	Jiri Bohac <jbohac@suse.cz>, kexec@lists.infradead.org, linux-kernel@vger.kernel.org, 
 	linux-mm@kvack.org, Michal Hocko <mhocko@suse.com>, 
 	Vlastimil Babka <vbabka@kernel.org>
-Subject: Re: [PATCH 1/2] mm/cma: fix wrong reserved CMA size in log message
-Message-ID: <nfaw35qd6zjnk7defy664ecr5avjpyznoxy6vccacmjvb2vb7r@l6jc32bpdg32>
+Subject: Re: [PATCH 2/2] crash: fix wrong reserved CMA size in log message
+Message-ID: <s7gizxnhnemalm6oam7ymm6nmwavjmykceq6v76mjg32dvtqbx@gl4ychxpujrv>
 References: <20261214174009.95841-1-ekffu200098@gmail.com>
- <20261214174009.95841-2-ekffu200098@gmail.com>
+ <20261214174009.95841-3-ekffu200098@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261214174009.95841-2-ekffu200098@gmail.com>
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 75C8340003
+In-Reply-To: <20261214174009.95841-3-ekffu200098@gmail.com>
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Stat-Signature: 31ygqkiati6os3dii1appdqsqo8yunoz
+X-Stat-Signature: s1jspmjewzuaad4tx3bquqw8ixt3dkng
 X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
 	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
 	autolearn=unavailable autolearn_force=no version=4.0.1
-X-HE-Tag: 1797287694-855952
-X-HE-Meta: U2FsdGVkX19ELLn80rPbETb0PntJiCEOlJCtrho41i6fvRfxk18DxnHzmzTXk6TfnfWT33LtZj3kdLnE172gZ8BdSHxBMOjxZerRYwKvffvAX3kzIPnS6oMYDwIABZuloN2WvPVkpUYyuIN/0oHLCWXcQF3EhQGUF3EqVs+UTxMkN+Lrj9PNgEqjEcP0SNi0kq1RmujPeIdJjlil6CYahwRnnqsraVn9L3UJOohsKIm3WOv8N89Dsl+ixfEzLxGVq96aEiN0hQFgIvuhfJYz6pDQDv7wJHe93b9rLgz47o6YIAKxNxKeilq2ohQPC+P2knU4GOXptnX61gN6Cs5FSf0vBnD+rba7JKxU5ODQ4cVrARpyXmockoF5F5ffV2qxhhMddPauFQFwFG7gf1Fgd9BV5I8F9uvAcWd7JwiXoEkGcJtMLCeKmz0Kuy+sidxDQcosBfOFZlCsuobtpYXKypNrL7wsjO1N6OpBjHclnoDhrd2Zr8xZKfEJgr+afIGPP15MF5fVlEXlsDOIBuVxZ0LvACzvuT8PsK529LrMd1b30/fRmYc2FjPmROFTgGfrB0uQIKVcpn37hgKqVGznKzOblj0wf2Vws7VldfOsDaq+CheX0IgokvtSSe/RTmV4+KGIF457M6TEasLZYlibho02gjhwXANWdq0kijXuS3VPY3AuTkg6HM0OFEqDcLPyptwkTww60hSYj2YF+607W5oKagXbUUJIFCKyxaaYiz1J7oD93XvRiyDKd/g1lgDWyCud70J23sdpej0QJJ5EgcY5x0KfzkLjuKvztZsYw6ws1O2o4402QURhOr+2rcQm8E1sk9lR7vpo+kIPnM1vYmnxgDaXiAOrcPwsNym2qAl3PRK3bloKmGQhOw6cn3lOS5AZ7I8ph8NDy6RyLk5OmTKaibvAvnA1+mxeSt3GwCkK3CTcMkQTTNXSBaz2rhRrdZBPr0zwRJlXUdQSqi4
- NkbZyxis
- IPwbISlY6ocVh2tLMqvk72/QWWFPiV6tm7bOC6zHE3DTWUNdq+ng6/2l5sCN0L1mZxbrR7nY4pvbeJslH+4NUYQSGlu99t4c4fMlOYHMzTk3HQhQdq3qTGoV7tkWkxabYU8pNOdxjcBNPmZ7x0edDmDrTPQJz0+lu1ZtWaM0vhIFTaC8NKdo23nS5fA8uvPa6bh4Efi0TFuWdtwxCzSd6DaXDQzPOVbCd7m4Rbn8Pivpj7oW4PGz8cw37Yel73sJel4luX+WgHs3O8V3Y1BOEUAlwcXWD+c+uN46GBsUGJK8tci4OYNEmEsjfs3kbsNYWm5cGe+iFSAm4bPVQRIjtyCMySvSHNDY6dd/tsC7YHMJvBPXXVImwK+edkn1dto04paMCVrHh5UXk0gCm3JGUS3J4adw3Ax7qhagOslh6o1TTxaGLjwXZ1I1Dwo6DkBZpqPxiuG14rIg8A/5TZQ8rygr5loytzZqY6Y95PGQYMdUJ+OQVDDcbzF2wor0O2Pgt2UQJy8OZzQrRCJ8=
+X-Rspamd-Queue-Id: 968CBC0018
+X-HE-Tag: 1797287730-995079
+X-HE-Meta: U2FsdGVkX1/Tl7J/ywQm5YLb79nCns65uh5T/hA5ynAfzfGq7apuDQeK6clS/u2MgHu/VxXA6S2r8qGt1hbbWedRUYNIzrWikuBvPNOXOnAuktbzYks84xrfJQSzQrklISdq4FU1AB+g31WfpO/lYFKDwWqYEw1XVC9u+drdWaqd8FYHCdQoTKvS2mOEHjHA1/Tzd32BO7R03QZoUgn00wLJBjLkdMo80f8HaJnoEE19MFHIE/yjOou35fGSHxHdhr67n1q1x1QRi2StkpfEJmuh+8KTtbsMNxA9aek6RbqYuwnxz2DOdfyNKYwvdHI6FbVnnLZ4EvGcSNv1nyE+xJFTV0Ew0yQJ2AZ9N+mTlFaurjaepKV7mwvHf+JLJWw2dg0Faf8xE91O8FT/yTbUEh4b5GFm4an84vzgFeKYsI5GAq5oSAWH90a5619eDMaV8scjcKqspriprNz8VANbNf/+u/CPSGUi2HGD8UVicCSFMZgyo6/KmmnORKR1oVp+48qc+faZWMI/MdNxhqEj7Zz3h9zVIipKVUxb1F23szPb7z+PH4k2ruccdHMabTrXhBxl6mT9P3DlFDdvEOBm8n9QDv7vG/ESSTybkKSLzhwrvULNA387PZgVCVvjUHPDylu+tevo8PTKLmJN01WK3PJoU3OPcim8g0+4WM2cq/2nChG2Lpx6sjUhaCxpbDANvPKNxq0s0BV7rIqZkk/nbbOuMOKL/aIcj7kdpUy1tKLE9vPY652eHs9OFf9f1pvu817UMqW+sDDlvt057AsmNn1P3xGSwqshCL05uyBSMD88jO/wZOwP+IZj57OpOF7kKSKB8y63zoZIJjrcotcrlZNSGkebaCzh50Hrdpa9Vr4Vjgmz/+5FziD3L/PLOJaBVadiLVmdV/JfilAF4eVNKBv4+5WsST268UzxA7TfH3Vp1STjnr6ZO6XQVcL+fiSFyF/ukakRwSpYPHsqkwl
+ wz0iqFoM
+ JIGf1mjsRxzNMNeE+SGjBiTFQeVQtP47+pJTE6reMy0lIuko6mipfrUm8DgBRUiU8lYS7uwd8uTdaRACjRbNcrZMjb5sLfUpsDRVidjT1AHitipxearN9AbBTi6oqeUKgz5m1+Maup7Kfd0TsNH+npAfWFDKUcOxEa+X2maHeirTA+KUKNsCZ0MSVrTh+W8t384myw0MA8r+Q2rcrEoh+VPMNEcu71HHZbqu+qqFuYN1idp3CXLf5FC6/TC1WFFD/cgm4xPUbAHAaSXBMLKAS275P+LBGCOXapKJD6lgCZgAZjUX73YIrpyTVTsgvgjmWXUOCPBZ9H3JLahHH91fAU3ue1qbKpxLZxhwpOznG+mY3gtRCgHHo0jVnU5hWEvDkKEzVb1JRLDQp8eZgT5243VHOS49lZ9YXMLvhuYayk4c/CCZ5zjJdgKW3ppCTRhw/6r1/sWVRHNKw0kA=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -99,38 +99,38 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 26/12/15 02:39AM, Sang-Heon Jeon wrote:
-> cma_declare_contiguous_nid() prints the requested size, but the
-> reserved area is rounded up to CMA_MIN_ALIGNMENT_BYTES.
+> reserve_crashkernel_cma() prints the requested size, but the reserved
+> area is rounded up to CMA_MIN_ALIGNMENT_BYTES.
 > 
-> For example, cma=128M on arm64 with 64K pages prints "Reserved 128 MiB"
-> but reserves 512 MiB.
+> For example, crashkernel=128M,cma on arm64 with 64K pages prints
+> "crashkernel CMA reserved: 128 MB in 1 ranges" but reserves 512 MB.
 > 
 > So print the size of the reserved area instead of the requested size.
 > 
-> Fixes: c009da4258f9 ("mm, cma: support multiple contiguous ranges, if requested")
+> Fixes: ab475510e042 ("kdump: implement reserve_crashkernel_cma")
 > Signed-off-by: Sang-Heon Jeon <ekffu200098@gmail.com>
 
-Reviewed-by: Liam R. Howlett (Google) <liam@infradead.org>
+This just for a backport?
+
+I think this conflicts on mm-new?
 
 > ---
->  mm/cma.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
+>  kernel/crash_reserve.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
 > 
-> diff --git a/mm/cma.c b/mm/cma.c
-> index de35cfc02340..a380df91417b 100644
-> --- a/mm/cma.c
-> +++ b/mm/cma.c
-> @@ -678,8 +678,8 @@ int __init cma_declare_contiguous_nid(phys_addr_t base,
->  		pr_err("Failed to reserve %ld MiB\n",
->  				(unsigned long)size / SZ_1M);
->  	else
-> -		pr_info("Reserved %ld MiB at %pa\n",
-> -				(unsigned long)size / SZ_1M, &base);
-> +		pr_info("Reserved %lu MiB at %pa\n",
-> +			cma_get_size(*res_cma) / SZ_1M, &base);
+> diff --git a/kernel/crash_reserve.c b/kernel/crash_reserve.c
+> index eee37a11380c..84b8d31cfc55 100644
+> --- a/kernel/crash_reserve.c
+> +++ b/kernel/crash_reserve.c
+> @@ -500,7 +500,7 @@ void __init reserve_crashkernel_cma(unsigned long long cma_size)
+>  			crashk_cma_ranges[crashk_cma_cnt].start +
+>  			cma_get_size(res) - 1;
+>  		++crashk_cma_cnt;
+> -		reserved_size += request_size;
+> +		reserved_size += cma_get_size(res);
+>  	}
 >  
->  	return ret;
->  }
+>  	if (cma_size > reserved_size)
 > -- 
 > 2.53.0
 > 
