@@ -1,112 +1,111 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 31234606A338
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 13:06:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 34CBA606A327
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 13:16:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=LdA9153M
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=fCEhJZeQ
 Received: by kanga.kvack.org (Postfix)
-	id 582AC6B05B1; Mon, 14 Dec 2026 08:06:09 -0500 (EST)
+	id 5980C6B05B1; Mon, 14 Dec 2026 08:16:16 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 55A236B05B2; Mon, 14 Dec 2026 08:06:09 -0500 (EST)
+	id 56FD36B05B2; Mon, 14 Dec 2026 08:16:16 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 46EEA6B05B3; Mon, 14 Dec 2026 08:06:09 -0500 (EST)
+	id 4AC7C6B05B3; Mon, 14 Dec 2026 08:16:16 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 288CF6B05B1
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 08:06:09 -0500 (EST)
-Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 92F001C3ADB
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 13:06:08 +0000 (UTC)
-X-FDA: 85542611616.14.6A66698
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	by imf23.hostedemail.com (Postfix) with ESMTP id 5B4A614001B
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 13:06:06 +0000 (UTC)
-Authentication-Results: imf23.hostedemail.com;
-	dkim=pass header.d=redhat.com header.s=mimecast20190719 header.b=LdA9153M;
-	dmarc=pass (policy=quarantine) header.from=redhat.com;
-	spf=pass (imf23.hostedemail.com: domain of oleg@redhat.com designates 170.10.133.124 as permitted sender) smtp.mailfrom=oleg@redhat.com
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 241BE6B05B1
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 08:16:15 -0500 (EST)
+Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 6010280394
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 13:16:15 +0000 (UTC)
+X-FDA: 85542637110.16.9FFFEE4
+Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
+	by imf14.hostedemail.com (Postfix) with ESMTP id 7A930100012
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 13:16:13 +0000 (UTC)
+Authentication-Results: imf14.hostedemail.com;
+	dkim=pass header.d=ideasonboard.com header.s=mail header.b=fCEhJZeQ;
+	spf=pass (imf14.hostedemail.com: domain of dan.scally@ideasonboard.com designates 213.167.242.64 as permitted sender) smtp.mailfrom=dan.scally@ideasonboard.com;
+	dmarc=pass (policy=none) header.from=ideasonboard.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797253566;
-	b=ph/4mp158FqUit2xerzjhUUQyM1n/CTxIP2zFkpAkRZM6F8Q8dDcKB9qJxd19sExIlTBkz
-	QthWFVs2iGwQf9hIniznpv3L0GSegsuip26s7YhCvCjQ6S+kmKXXNiW4w+pgN+Tqfmd6Id
-	expnj4o6AFwT4V4uOPDSmHEDz0xZoyg=
+	t=1797254173;
+	b=HVQZAidkBwIfdjS7wHA6ees+A70EhvttfvdW4oDuWlW0uw3ARs70yPFewYGYXJrkjCLb9j
+	m971tucB/LtFiOUSzn+gYeyg7jAgjexdUl5TqynI8jHudx4bYR1DI7Y7uum9N10Sn/h2Nq
+	6d35pwgoDRFnXSK/TzAW9L8c8Dr1Ceo=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797253566;
+	s=arc-20220608; t=1797254173;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=+KhKsgKRLjvqHqsEEQ1att8fNLgdStabWZYUGuiiLLM=;
-	b=qZMx9CuMWRoWuH76VADw79wDMdHh4+ZQToVdFj5BWZcdSo4Pt5FS1NDgQOtGj144cMyhpd
-	vqgCXCYe3xsMeCMzSKAhgNrHi3uHiysycqWdTekwp/xYAcxutDi0QQQV6XezLI4bfhsXGK
-	0GqtXHynGMSgBm7UTl5r4+uxRx7xjTs=
+	bh=/kDAkAibVhbDmzWH/6IL7LGJ9p73XoM7v2o2umB15AQ=;
+	b=7eMZdgNaONWKetMU63+FzToDyL80YKxqyX8coTbwNxtBhfBNq7xMjtNlNLocWf9yyAdl5A
+	yrj32tyy1QQMJc2HLpYmMLYgmkpqb/mvY8tyvzj57vD4e3JnnsY7d0ZIzLHr3RjlFg8CcA
+	Hey3dlBCbjmh0mXWHXLh3hyMawwdVp4=
 ARC-Authentication-Results: i=1;
-	imf23.hostedemail.com;
-	dkim=pass header.d=redhat.com header.s=mimecast20190719 header.b=LdA9153M;
-	dmarc=pass (policy=quarantine) header.from=redhat.com;
-	spf=pass (imf23.hostedemail.com: domain of oleg@redhat.com designates 170.10.133.124 as permitted sender) smtp.mailfrom=oleg@redhat.com
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797253565;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=+KhKsgKRLjvqHqsEEQ1att8fNLgdStabWZYUGuiiLLM=;
-	b=LdA9153MCOmL1RM1pZV2n6eInrKTdcXoliXf0k4sMEPyf2k2+1ETc5U3C9tRzbt/5uAwOC
-	SkSfzzkoOoRLTch/sgFi5YGtEo8/ZGDQnqCGxL7rBznFo/W8Ha2PdSwmACVu2FryL5xjR6
-	hn3u6TRx20DBEmXONm8NRvYuTqNBBRQ=
-X-MC-Rep: binary re single
-Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-132-YDLs5WVRNaqxM1OCYRuMCg-1; Mon,
- 14 Dec 2026 13:06:01 +0000
-X-MC-Unique: YDLs5WVRNaqxM1OCYRuMCg-1
-X-Mimecast-MFC-AGG-ID: YDLs5WVRNaqxM1OCYRuMCg_1797253560
-Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 4D798195608F;
-	Mon, 14 Dec 2026 13:05:59 +0000 (UTC)
-Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id 479B830002D3;
-	Mon, 14 Dec 2026 13:05:55 +0000 (UTC)
-Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
-	oleg@redhat.com; Mon, 14 Dec 2026 14:05:58 +0100 (CET)
-Date: Mon, 14 Dec 2026 14:05:54 +0100
-From: Oleg Nesterov <oleg@redhat.com>
-To: Tejun Heo <tj@kernel.org>
-Cc: Johannes Weiner <hannes@cmpxchg.org>,
-	Michal =?iso-8859-1?Q?Koutn=FD?= <mkoutny@suse.com>,
-	cgroups@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org, bpf@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	Zhan Xusheng <zhanxusheng@xiaomi.com>
-Subject: Re: [PATCH 01/13] sched/signal: Add helpers for using signal_struct
- to refer to a process
-Message-ID: <ax_psgvWUO5g8MqB@redhat.com>
-References: <20261212013028.2105011-1-tj@kernel.org>
- <20261212013028.2105011-2-tj@kernel.org>
+	imf14.hostedemail.com;
+	dkim=pass header.d=ideasonboard.com header.s=mail header.b=fCEhJZeQ;
+	spf=pass (imf14.hostedemail.com: domain of dan.scally@ideasonboard.com designates 213.167.242.64 as permitted sender) smtp.mailfrom=dan.scally@ideasonboard.com;
+	dmarc=pass (policy=none) header.from=ideasonboard.com
+Received: from [127.0.1.1] (chfd-03-b2-v4wan-176392-cust229.vm15.cable.virginm.net [82.19.20.230])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 136A3C64;
+	Mon, 14 Dec 2026 14:13:20 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1797254000;
+	bh=CQh4UaxVFqUpoINrihIeOTIu2tjPwOukhtH/5kZd0j0=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
+	b=fCEhJZeQoPtZyM+Ihp5oC0qxo3YGzDGA2o1DBwJnOkilkqaBx396NAbGzaKFe0Ftl
+	 8KjQ5z/rAuseswBiRS1OsT1SwcM5Q0+M3/12AKeCvzC6e++FEvk1zinn8sZ1JEXNvF
+	 +NgeLa69iv7AnBAwUX+nMtqN/tOw6ebFic4CEvIk=
+From: Daniel Scally <dan.scally@ideasonboard.com>
+Date: Mon, 14 Dec 2026 13:15:53 +0000
+Subject: [PATCH v2 2/2] mm: cma: Pass ACR_FLAGS_LAZY to
+ alloc_contig_frozen_range()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-In-Reply-To: <20261212013028.2105011-2-tj@kernel.org>
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
-X-Mimecast-MFC-PROC-ID: qpTklKG8Vf67pVZh2yb127pc6Hbr3vuglRmTEnRdbx0_1797253560
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-X-Stat-Signature: 7kqtxgc7w5fkmagrqujokiowkynjbabi
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261214-lazy-cma-allocation-v2-2-699b2f27708e@ideasonboard.com>
+References: <20261214-lazy-cma-allocation-v2-0-699b2f27708e@ideasonboard.com>
+In-Reply-To: <20261214-lazy-cma-allocation-v2-0-699b2f27708e@ideasonboard.com>
+To: Vlastimil Babka <vbabka@kernel.org>, 
+ Johannes Weiner <hannes@cmpxchg.org>, 
+ Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
+ Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, 
+ David Hildenbrand <david@kernel.org>, 
+ "Liam R. Howlett" <liam@infradead.org>, Mike Rapoport <rppt@kernel.org>, 
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: linux-mm@kvack.org, hughd@google.com, kieran.bingham@ideasonboard.com, 
+ Daniel Scally <dan.scally@ideasonboard.com>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2240;
+ i=dan.scally@ideasonboard.com; h=from:subject:message-id;
+ bh=CQh4UaxVFqUpoINrihIeOTIu2tjPwOukhtH/5kZd0j0=;
+ b=owEBbQKS/ZANAwAKAchJV3psRXUyAcsmYgBrH+wVvSBuRHcnNJbE7O1cUog7FHQ3rvqJq8N5w
+ PBw18MHHoeJAjMEAAEKAB0WIQQqyuwyDnZdb+mxmm/ISVd6bEV1MgUCax/sFQAKCRDISVd6bEV1
+ Ms6VD/wKGkW99xcu6BpbzApEZAbLxRlVHSERRUkdqu+o/1CLUufL+l3wY+83NhXBtFbu/qMIoXC
+ /tEbzzkmUnYtO5vhvCxyn8nlAAhR/PBdNJs4EoEqZu04AiiCoSv8SRkaZCa0KmNG2KIOVTBRQfu
+ +rV1gq4PPEaprrfhfhMcchvtZF6hxOoEFSd0MxTA8h3pW91QYullZn5cm+YTKYb3y3lvGquwRtD
+ YBCubGyT2m/9IfyqvjZEXWSndc0xVYInuqjbc+RQUPan85fI8TSrJ7gk3e0vNJr69SBELXye5Cl
+ OcF/CUz9Ya2wgGDIZ8iEJqbO7G0XZRLnSq8QZb93/i+0piqG/McgyL/uTfwojse+qkiiTbvg0Ch
+ +eMSSs4wVuia8VoidBQ1eBsZquubaEZk64Wvso3+57O54CB713i+BDB/PUxSyoc6Wqy6seHHFQL
+ 3ixKecN7/vb8lztXpqFmhxCh5d395yO/3DQUk3O0vUiON6QXqf6uFV+Lrc7KDPvwhK+Zw55zzcy
+ AKUYD6VH00RjT8NuO0YUGHfePq80LoNeBgW4H0LzWhuDa18dxHIZGf5aaqNkCMDixDOm/8MbSzc
+ EdqZ/9bAKPXQAnqBIvWfnYlsPJ3ZBtQmP2nyxYUvj+7dom8uaH9SFRpC7SpoOggY8+4uMo0Kj9W
+ gRr5Q/+fAUiX4SA==
+X-Developer-Key: i=dan.scally@ideasonboard.com; a=openpgp;
+ fpr=EEC699ACA1B7CB5D31330C0BBD501C2A3546CCF6
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 7A930100012
 X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 5B4A614001B
-X-HE-Tag: 1797253566-518779
-X-HE-Meta: U2FsdGVkX1+m+knwfwtvighrk9KUPgZrl5tbtNB/UDNgd4s118/eJ2y7X39qwrNVir+Sju/6Ail8HxCMRvbkUf6j1KPl861WkJQVhShk8wn/JreGb8X6hF1VDe1r5CmwlBDwJ13Br/8fdt7NFPuADDVo6KF9xkekt+n2nQ+j0He1SRhQgDoCXkwLWslSEthTT7cSsB78SJoYG5N6Zcpr+Y4i8Tl65GI1gOjZZIiQ5mRghcXyb0mE4982hI38olGedGdz65yXUVh509ygJxvGqvLUFh6G+qQY0/n2IUcuXRwQQ5w/UT8rFcxzwoIPRzAg5bTXs/LGnxFniX5hMUOQEySp1fQ07Q5yNsqkgDe+m28o+CCz2cgGYDj5ZMA2MUzEt7gOwjJ1+xc23FSt3RyskVgl26Yxeul5f31oa0YwCHdCWxamkvuhLRSN69CNAvOs5Zwyc2UaDnp+N4ZwhD0dIqSUoD+wff1eJp9ahwviEc8fAD3vymdY5LYfiFCCoElIt6z5ClxlKU7YSmh5sILP8UVzdH2DrBla3dDxTJuL4QwdBxBAYW0OUjA3TqV4pnzUE8AyWvFCfla4JkfUs2aCZ6lauKreyIXkB4ElIPoxmHkdmQdg2SRqvp2aoXGEg13aIy9tFZFqRpQAvHYIQDKElw/N9KDSMTAfVikH+CuCJX2L05B66bwC33om4Jhu6io+acN5mhOCdM4KOtwv89xjpXpVCfnIXeVRA+Zk1fbZAwySfj14VBHJMlk6BAOgWVxyyP4+nfOxx+6WEfqA/J0GzKpdLwBIfh6ZTmOkpJQoSyIHKWjL7wi2asVS3irQdQT94zZvgL/RmCNPyJIAFzWOpGxUGS+9jWDR4qX9B7QckfVPYHxe0lpt2ecRwnG5mtShr5h1ObZjhdqj3cQXnbIWwCyHgtu7EDFRrTFU4S5FZEW8AE0kuw0thU6MI4JziutqbXYtRP+rtrLiMZu0CBR
- pTEmv+EC
- T+Wlu3sFziDesclyursKPIV+Y3gdFWGR3NJPHC04MTCAE79+/RioZ/SYrOP+cDtlvNZhxp13oYuFW0/c2RDErA0tr0lMjIuYehetVV+PTQD1fme5X0DnJNezQSS5endnj1Vm3YAQQIwCZ47VmK+ggUp94VUDSas3I5BfOxY7d0ITHEXvJLiouj0NvVPwatYWOJcFeCnbFpf6sTT6AoeUZ7cFtJVhsXIakvLUMivjc3L0hdoOX/f2N+yYlTRM712zqNgjPqkLTQMQbPV9BpquNb76vHGJXfYIJ3RFo1AQgvmr76I0hByOapsRzeyDsh84oa4LNaSauKb84ic4o0+VVYxTbqgr+hLraKFqxk0liGb5tfMwdcotTvg6nzNlkaUqyrENyx6Tn/EF0d4TtmRDOSqWiJ90/D1IzHRdEMdxAQAP1cyZnKnZ73YCSGSqeRqwbG5COmprSDeYDqU0FAlDf2Emyng8/8NanHP8sMStBr9uUArFj2ODzvr+YHifg129sUvXXg8JwWzhGmducdlE0hHCOe4EP1qDIqpVBgBGwtkWbpY9eYBkTewT7PB3AfH8O772jxQBLM7Pl+OWbE2kNJLxD5arC67ZqYpSndJuCjrJWeTTxucL6aLDGEn8LvDr15ho9rCX8SqDQ8SpKvmar3937gtr7RZaVpKObnoKSytsYfvU=
+X-Stat-Signature: 4ohf5yxzi6tmiwoxtc4nk7ixde4193yr
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1797254173-139755
+X-HE-Meta: U2FsdGVkX1+rq17ABm7pOhnKwlHIzNfnUjsl38+4XVCMaZyMQ88UxIe/XYhdUcwxChpgdQg1IdbnosQGk/DrjclgxwqUfvyFvCe4AX1ZVSp2Mwi8036eVQyQ3OZ4tqJVvY+zL1xR40W/2rGoFxtx9CLcDBwLdDeFUsd5/zXglbFi071OmoHIeW0zG+EIXDK9KxHte9B2EKbToBHrA65m8NLGLEpOBoJCyh+Et0MD6gYaJWBrSrIe/hL6wOMizTgMifB7+HWebZ9YpF3EPpX1crP2yiZTV1EvtqfK5IlPQq9uIMu4lI47JK+8ylGXJIby3BBvmnf0QLftNxMoqfimQvonkEyOsMG2U6AqKu12wo0sjwUwRkIaXC99DrbTK4zW1nWgHuhw+O3FJkCTd88ujwXyK7VNhDVMVKcE4OES5cfFgd/VRLPAzKugQyfxuQ9H07Rkjm+5LOsvz6LBXzTW9hgtQCpsH6pHpteW+k0PvXa7pOyIvwdrU0f+Xa/i2zKu0YFDCHopHWNYmIEYcuLhIJet7vr6h2uxoBRI0o8H29L0HilsAuKkUcA6OoG5rUwv6YPz5g3i2MsXfxpTHJrLD2LH0FEHSOasa1pDlZJ54GsYUaSHLEfKYlyY5Ay2MQgzuFQVCFWVbPK7TSvNcNaRSJQub3ei/N3J56iiECPOQSsp36EjTfWiPgsYESHJpn3sWLZCEzVuE2TupYjBgkAz2MmiKhgcZLEy+Xc6lmGlBNPfqWACux7XFwBq8w9zOmhVeIAfFuEFbaZKXSsqpBN1J1AB3QhEKYeJxbJkmr1UNSUn8hWAXx8NLxRqmlWpUY4ylazN/6pwjLJdE02CTtk1ntWfvgK9Qf6Ep3GJJhtd54FeFYV04dR36iPRt1MODkxhDuWdTvDY7kDrbGMxo5srQDiSKGTwoBqQIk8rfonvfaBnE34HyP/fBmqgoNtATcv/m3QkNfSPyiXYBhDv1sx
+ doYUToGE
+ 6bKC3AhycRqGobtZxbx92GvSuom6UaPCR5tcmKlJznQubJ3rQWLvvU/x+ci+U2t5PDJJSwnpAO4RGJHzZgz/7/KUUMyWkEpwnYTm8NCvhTS/02g6GSMKMRazRefeTtlBAwm21mgRvI1MQWOpw+GcC3V7h56ZqSZl87bbyc8M3yhOgaaDrrKtIzVbWMOHgwnNeFtpcZ5ExIgkUYqJRooyFADqJ9ZLb5CR45peuCrVrhNIWwc4NnBi2H/4giVLbMBQG+9RhlCStrEyT15kIaeh8XC6cZZRQ25tsEwReDplotjyKsg3g7ped/Tskz3wJGxx6QIe6Ws8G87x1EU5AS4KNY5f/tVL7J/EaLOros7UplYR2X96dftY8Rw1JbEmhnthdxN7ErkyC4MNOVxsICtqrJ/l45T6GKUaJeiN/w5J9AmLvMbumU1UKO/ge5vHfnieuPJiU9ZZ+izGYUO0RAnMVPr8I1o1O5LKNXVVimepl1gkiBvsbGThVGhyI1A==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -115,46 +114,73 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/11, Tejun Heo wrote:
->
-> signal_struct is shared by all threads of a process and lasts as long as the
-> thread group does, but nothing uses it to refer to a process. Only the tasks
-> of the thread group hold references on it, put_signal_struct() is static to
-> fork.c, and there is no way to get from one to the leader.
->
-> cgroup is going to track which cgroup a process is in through its
-> signal_struct and walk the processes of a cgroup through them. Prepare for
-> it by adding the helpers it needs.
->
-> - get_signal_struct() and put_signal_struct(), now available outside fork.c,
->   to pin the signal_struct a walk is at.
->
-> - signal_get_leader() for the leader with a reference, or NULL if it was
->   reaped.
->
-> Signed-off-by: Tejun Heo <tj@kernel.org>
-> Cc: Oleg Nesterov <oleg@redhat.com>
+Re-work cma_range_alloc() so that two passes are performed; once
+with the new ACR_FLAGS_LAZY to try to get a successful allocation
+as quickly as possible, and if no free block is found a second pass
+without the flag to try the more likely to succeed but slower path.
 
-Tejun, this is the only patch in this series I can understand ;)
-And it looks obviously fine to me.
+Signed-off-by: Daniel Scally <dan.scally@ideasonboard.com>
 
-Acked-by: Oleg Nesterov <oleg@redhat.com>
+---
 
+Changes in v2:
 
-> +static inline struct task_struct *signal_get_leader(struct signal_struct *sig)
-> +{
-> +	struct task_struct *leader;
-> +
-> +	guard(rcu)();
-> +	leader = pid_task(sig->pids[PIDTYPE_TGID], PIDTYPE_TGID);
-> +	if (leader)
-> +		get_task_struct(leader);
-> +	return leader;
+	- None
+---
+ mm/cma.c | 24 ++++++++++++++++++++----
+ 1 file changed, 20 insertions(+), 4 deletions(-)
 
-Or simply
+diff --git a/mm/cma.c b/mm/cma.c
+index de35cfc0234045184d55ed902c05e48ff18f3b1c..596ae03d05e0244e734202614fa3b415a8853c5e 100644
+--- a/mm/cma.c
++++ b/mm/cma.c
+@@ -711,9 +711,10 @@ static void cma_debug_show_areas(struct cma *cma)
+ 	spin_unlock_irq(&cma->lock);
+ }
+ 
+-static int cma_range_alloc(struct cma *cma, struct cma_memrange *cmr,
+-				unsigned long count, unsigned int align,
+-				struct page **pagep, gfp_t gfp)
++static int __cma_range_alloc(struct cma *cma, struct cma_memrange *cmr,
++			     unsigned long count, unsigned int align,
++			     struct page **pagep, gfp_t gfp,
++			     acr_flags_t alloc_flags)
+ {
+ 	unsigned long bitmap_maxno, bitmap_no, bitmap_count;
+ 	unsigned long start, pfn, mask, offset;
+@@ -771,7 +772,7 @@ static int cma_range_alloc(struct cma *cma, struct cma_memrange *cmr,
+ 		spin_unlock_irq(&cma->lock);
+ 
+ 		mutex_lock(&cma->alloc_mutex);
+-		ret = alloc_contig_frozen_range(pfn, pfn + count, ACR_FLAGS_CMA, gfp);
++		ret = alloc_contig_frozen_range(pfn, pfn + count, alloc_flags, gfp);
+ 		mutex_unlock(&cma->alloc_mutex);
+ 		if (!ret)
+ 			break;
+@@ -791,6 +792,21 @@ static int cma_range_alloc(struct cma *cma, struct cma_memrange *cmr,
+ 	return ret;
+ }
+ 
++static int cma_range_alloc(struct cma *cma, struct cma_memrange *cmr,
++			   unsigned long count, unsigned int align,
++			   struct page **pagep, gfp_t gfp)
++{
++	int ret;
++
++	ret = __cma_range_alloc(cma, cmr, count, align, pagep, gfp,
++				ACR_FLAGS_CMA | ACR_FLAGS_LAZY);
++	if (ret == -EBUSY)
++		ret = __cma_range_alloc(cma, cmr, count, align, pagep, gfp,
++					ACR_FLAGS_CMA);
++
++	return ret;
++}
++
+ static struct page *__cma_alloc_frozen(struct cma *cma,
+ 		unsigned long count, unsigned int align, gfp_t gfp)
+ {
 
-	return get_pid_task(sig->pids[PIDTYPE_TGID], PIDTYPE_TGID);
-
-Oleg.
+-- 
+2.43.0
 
 
