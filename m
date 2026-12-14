@@ -1,94 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E58EB606A32C
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 08:30:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A3288606A31D
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 08:31:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E8ih0Ne8
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ow1VnGbf
 Received: by kanga.kvack.org (Postfix)
-	id BF61A6B05B7; Mon, 14 Dec 2026 03:30:24 -0500 (EST)
+	id C95036B05BB; Mon, 14 Dec 2026 03:31:54 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id BA61D6B05B8; Mon, 14 Dec 2026 03:30:24 -0500 (EST)
+	id C6D516B05BC; Mon, 14 Dec 2026 03:31:54 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id ABE956B05B9; Mon, 14 Dec 2026 03:30:24 -0500 (EST)
+	id B830E6B05BD; Mon, 14 Dec 2026 03:31:54 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 8CAFD6B05B7
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 03:30:24 -0500 (EST)
-Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 2FAF4A8805
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 08:30:24 +0000 (UTC)
-X-FDA: 85541916768.17.1EE29D2
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf14.hostedemail.com (Postfix) with ESMTP id 86C80100016
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 08:30:22 +0000 (UTC)
-Authentication-Results: imf14.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=E8ih0Ne8;
-	spf=pass (imf14.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id A07676B05BB
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 03:31:54 -0500 (EST)
+Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id A7C8C1C4291
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 08:31:53 +0000 (UTC)
+X-FDA: 85541920506.24.D95F753
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf15.hostedemail.com (Postfix) with ESMTP id D0BCDA0007
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 08:31:51 +0000 (UTC)
+Authentication-Results: imf15.hostedemail.com;
+	dkim=pass header.d=linuxfoundation.org header.s=korg header.b=Ow1VnGbf;
+	spf=pass (imf15.hostedemail.com: domain of gregkh@linuxfoundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=gregkh@linuxfoundation.org;
+	dmarc=pass (policy=quarantine) header.from=linuxfoundation.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797237022;
-	b=4fM2bm/KkLnQt+JoObVpWqrm2UxJsyS1dD6Jx2tG8U926cEMDNPV2f1j4DAKsyz/DItxkO
-	nv5i/n6GBPV4AYfPI5C3uNxy/UoMhVqxDzDOlNXV8VaRyqjgA0KtsbkF1ZpNC5h8X5GlM/
-	0ZeVJgAyUTr2OQIXcHKxN4MJ6IDsfdw=
+	t=1797237112;
+	b=1F+9C2VxGy2BDWKGqO0Qz2tBaQLwq2Woc60uzuoCm1d5HoTZxbmSnrAh5rJ9VbkxGeDxT+
+	7QzojStXae1VxtU6xbVSNk72uVTrZ5QQj+VPUUSGkfyKKZEA6xtk6rj0NvIGKahQzGYiRU
+	Zvv9td8Yav4/GbUtfBQP66fmkUzFKzs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797237022;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797237112;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=vnfIRmMCms1kgkIXoud0oobpIUvlNZ/PDGYeTWiDA0o=;
-	b=mx1h2zPVngK3rbWO9LrcjVg3s06xrWRpEQnPe92LkCkiPbPL0v2leUqcXlhJGhBaEYRqcg
-	/ckp6H1z3ZkyqrAEtxxXuohqICMNvpMVzxymrv8aYs9Bi0GGCUTtmHKxO91F/a9y4X/nPJ
-	vtYDxRKRKreht4trIc+nTiaTT+OApao=
+	bh=qDczyYUMqXCs8jM0KgcRM7ANwEr0CmH4qRv7xxFC45A=;
+	b=ukDpI4j3IBp2cVIWfrVCwjHxrWFHeEbwwdKivZn9GGBfRYxTB+JMH2G+Ug9gRwuT6apQOR
+	wSItmI7dvnAN89hFiVd6b41iZ4/Q+sULeBlxPlupimChgoFbEVuzsInDE0kn/4ge1rZmZE
+	TPIG71K5P0VBo2es2d9j9Jl/DIMV8mM=
 ARC-Authentication-Results: i=1;
-	imf14.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=E8ih0Ne8;
-	spf=pass (imf14.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf15.hostedemail.com;
+	dkim=pass header.d=linuxfoundation.org header.s=korg header.b=Ow1VnGbf;
+	spf=pass (imf15.hostedemail.com: domain of gregkh@linuxfoundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=gregkh@linuxfoundation.org;
+	dmarc=pass (policy=quarantine) header.from=linuxfoundation.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id E3B9B61EE2;
-	Mon, 14 Dec 2026 08:30:21 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 456AA1F00936;
-	Mon, 14 Dec 2026 08:30:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797237021;
-	bh=vnfIRmMCms1kgkIXoud0oobpIUvlNZ/PDGYeTWiDA0o=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=E8ih0Ne8LeoUljTQ8sKpiRqWWTVGw+2g5SZsRIPCSL+2baABKxaXRvBiQ88Ceyhr2
-	 WEgJ1WrLoAaQOH958Jsog1kUIJBo3zpPWkWnym6H99SNPl5JxeNPwi2+KBcVuX4gau
-	 Ci4txHmFCtZF2jPuLdCJtz4btnedYmw4oL+qphRbpxOSSp/KvqtS2ihdQAqxSJu7uz
-	 C7hv8+I2mzM1mN9Joaog1F26M2JaaLZAO76637XBlLYC11Nj9DkhADv4HPol2B4wSv
-	 HjiMbuUcVzJ8NiomxZAWAOitXAvtkNKwYuQ+SSiyTgNqKK9snG3ylei1rW272G+O/K
-	 nt106mtevopwQ==
-Message-ID: <sashiko-outbox-268106@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 2/5] mm/damon/core: fix 32-bit overflow in intervals
- score
-Reply-To: sashiko-reviews@lists.linux.dev
-To: liujinlong176@163.com, "SeongJae Park" <sj@kernel.org>
-Cc: "Andrew Morton" <akpm@linux-foundation.org>, damon@lists.linux.dev, linux-mm@kvack.org, "Enze
- Li" <enze.li@linux.dev>, "Aveline Noir" <jm5905938@gmail.com>, liujinlong <liujinlong@kylinos.cn>
-In-Reply-To: <20261214081643.3788770-3-liujinlong176@163.com>
-References: <20261214081643.3788770-1-liujinlong176@163.com>
- <20261214081643.3788770-3-liujinlong176@163.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by sea.source.kernel.org (Postfix) with ESMTP id EE28E41242;
+	Mon, 14 Dec 2026 08:31:50 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56B5F1F01566;
+	Mon, 14 Dec 2026 08:31:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797237110;
+	bh=qDczyYUMqXCs8jM0KgcRM7ANwEr0CmH4qRv7xxFC45A=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Ow1VnGbfnz/g5a8UDXz9v5T+DL7Kv1EPp/srHwILcodxtghGKgmDQ8L/LVtYdr0Ba
+	 5s8eqJ6RHu5fKwGmDWSE17POVlamSaCU5JP4ygp8314twZkA/sDTwm+EULMUju1zcU
+	 VUPHrC0mjshwb9JN/BmM+SW3F940F2MWMTGUFtr8=
+Date: Mon, 14 Dec 2026 09:29:27 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: SJ Park <sj@kernel.org>
+Cc: stable@vger.kernel.org, Sasha Levin <sashal@kernel.org>,
+	"Liam R. Howlett" <Liam.Howlett@oracle.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Lorenzo Stoakes <lorenzo.stoakes@oracle.com>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Vlastimil Babka <vbabka@suse.cz>, linux-kernel@vger.kernel.org,
+	linux-mm@kvack.org
+Subject: Re: [PATCH 6.18.y v2] mm/internal: define mmdrop_async() out of
+ CONFIG_MMU guard
+Message-ID: <2026121412-degraded-substance-228a@gregkh>
+References: <20261212202418.664587-1-sj@kernel.org>
+ <20261213220142.7760-1-sj@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 08:30:20 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261213220142.7760-1-sj@kernel.org>
+X-Stat-Signature: kwbbpphw1o5qab74o31k3dfmjcdrra3h
 X-Rspam-User:
-X-Rspamd-Queue-Id: 86C80100016
-X-Rspamd-Server: rspam03
-X-Stat-Signature: ghre39d3cwk6s38wgz81afsknju1hrgm
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797237022-411541
-X-HE-Meta: U2FsdGVkX1+sqMOz1cMgdXWJvcGS0zjkA4lV/Gk5GWFtbfAIMNpPYuouGHU2d0zRAi+I5waDq3It4Er/FjHK4taHVd4vMHSFlgK0Ey2e36CT8e6LZVenzD4z2gMcfayDnEdc+F3od6qZBBXfKFIPJZPM81EDe23wBV7c+mq3u0v3bPvEYfRQOKj/Q4fU0HK7mYbO9EEbC2cZPQkvKZlX2pVa4y64WRbh0robxcIFkCrxk6hwar9NTXiJq9lb8xCSorTl6PU00qYRtQZJUFgTUgyTLt/BwPTMB19znPuQs+zPhuFCViwgn3DxTdawrIAEFunRfByAeBgVPYE3druBssAwJpCdjyokL6S0rrwxFnU1NB95oZkPQr0BkHNUa5nZl/SnfLbJFgZqrFW3U1w4Gy3xj4ybymP4F1Suv07CCF5LuvcayN9Vi15Xg3KUJlEAVVBAx+HeuBeIuBYZiIEhootLuEu/bPphRG8hRnxeVoB+FE6t1wdtOpy1vJpe//F+zUeB3iZiBZPFTT3J+4dOeRiYud/0LRYROvrgV5LppnewQMLBGuQ6vHl34c3NPGwtkCuZRHsAT3Yhtt2EApilzsX9vBNJClgTDOQRusY24UWJ9NeneEcaK0nYo0R4HTPt5Bm9FESgcJuwogJyg2OKseLtNuyAUSPZ6lJjhjl3jGi+6IBBq3SeaSkt48ILeck9yy9Mqv53rCZIAu2nwJzEtHnbKHhuw8ZGdoIergWVWCcfxLq7jwJ1WTW8mpBXUU3MTp2+sJfUel0UU4cojblqRLw6T7AQC5Eg6b/Cee7j8sZ2BZ4lB6PHq11iNQpe5ycSphQimm5YKZZQQ8JpQUNV6Fwt7sJy+0boYKxofzAqvCyYo846i+ClblFWJwLOETS1kAESz0q9Pm/275qodnC4VhlQCkulaY4MC5icvTTKoi23JxczavrRnoViWKyZS26AtXE82BomjYPtHlJi0OP
- +Bvu2Kn0
- Mm+zkuhs6DqK8jbOHn/JvFwQarWWB7vGME7qWaCTPe4HJ0Z3VFBOyTfMtNoVuNUryLLF0hQkYoCIbSLfmODVbJ5KCwyeyUkvtVFi+cFbotpP22bwpoiHNvZ876+0euZis4acMBtdbFaD0BP9GYMYzPJ74RtCy6NAsQOLQwECfSa8TtcQOqiU4yajFdE0XaTYaoAEGJcaCfv+Wbs5SdrhwENWtjMwYTCUIxIMcJOqtZidLqlQzAOG5OFoYem0V3ZHjg+/Z/5kKPVHdQfHVYQdQxeVG4tOTY0QcJgNmycOH+HcGKwVDSDtLQ9Hs8QXiiSFMrZhOH/l3X8r+1JxyPo/RiIM2GhYnevO3DF0XTQNX62QrTC/K+ewC17Jjbq6lrngfHbEk9LBXf04KEm4mK8AIpRTlLnWJ5dTHTYgQB7h2L0HGobEoUCFmHcDFitaS6N2aJBTlyDtE982cR8CfBrpoO6JVs4ubQgLu1/48BIK+hIK8mZR8W2RzhVW9SwZK5icjYBUmzS0fZRKvtSHrE8gSqMTyPyzrRM48MD+hawROP4RTOf3lumGC754HtTmEREatTCcGrkmZiGXcLRLuepWxjtL4HSvYtqHS7CRXl7P4UgUlMDtilVebFCnVsJ5IF66l5DAY6YOrNRKOyXnMPTAf+EOkho918PBeX773uShgScNxwg6wXNygQSj9JBxY6Jr+gZHyvqKABXHOQt7Sggze85/nXSIOj2G7lNpzE7lIg4TP72/kR/3VBG1QNXDfSwKgWClCog3OFjm5AKY=
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: D0BCDA0007
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1797237111-867932
+X-HE-Meta: U2FsdGVkX1/++0n1Ykvjh0wENL8/o8HMszqY583U8nb19IFFTOVwyjNLw1A10INfv/uYtOyg+1TTOY+jtpVA3IXjaYYdRQ4OtWrFLlYdK52bD0XDpT5dOvFo68Z75OvYTfMCAqXqHDYCKX8GGgv9U6I0NaxhaARjB6BN4gs3ZnxFGTQFThItF47KeoUVaISLYqTSodT/QgT0bL67qnPd5O8RjUut5TnWYsd03y4TBUe++utpXDIcDZhrf4QJjmk3bkPJGvrsR6TNyH+yg3IHrzgNHsxu/Rm4SXdwrmkfzjKv2/d7xEKpKrYK8pvSjmSj8QQgZ/N+Op8EaUdXdJxnovE+hDeaHXgcpSHPT9/00ep26+7w1MITZg+CCACcyp91RZtptnYvpo/zLC4CBphV4YXJ+mm9z5HRho8bcxREAZHetyR5oghY0d2mcIM/vKScUq29XvPVDJ41AbSwG6vqEaadNW34aL3Io/EiZkWuAzq/uWZ6cFEod4IMateVJb18EkaEkGUMqTgqTGWZpcbxI50pNBS4vJjJLUapR3M1c7ahNBuiRVQFvqbjHRA7nNd1ypv7zurrZ82T0FuQE6cCZnsTAJMjZ0sxfO2IBVKYb0vDN0qz1y2VgHAO7dYc2dlFpgNoMVHpcq5Rsv7/XeDsDEUvTky6lhTx/ROFvrQswSus0YzVC8i8roZZYEN+gImZoKU3NUj8fsR60pQRkjqU0ftuAv+iJ0GPptw4pIvyC329YH0yYQWLTFKSn27/H3FzAWJdvInbDR+dFilbVDvDi0j+3AU5RUsSLfaggJojL55mR5Lfmi4Oc4DPkZM+cJXM5iPlPWFOwLUTvIPSAPlQYRT/uMfWNOpCHUlf/xCCn8Ln1WmUV5o0aeDbyn6840BTr6VI/EnLRVetg3c8TWN+GDfvHresve0j7z7Py9xuOHb9QwyUNajzTeBo1bXMRSGN37fjXf3uUy6PMlhXUWm
+ I285m0CI
+ SpMA86qnvdxS2Sijt5qcByianSxB7qwZQLaf9htYuC3CtlGn/WHt4RzrS9IlHsRWDNFFIRAKADVo0jKzIqg/zaBSj9L2CtOmDcSFcoufXXHSSOFoaEDvtReiOwe+ZwWH8q4G4gzouoJgJKTsTHSLL0aTBuXX/j1k+J3T69GSg3XaRSD5yk4Q8LMOa1dRACytoKfbfCAV93ED8D13DP8zZfvM8mskIATwcUvf70Xa41f0jcLj3TfCh+yMbTKKRaRdGLFLo7Edk1K7OeAuhd9HWCLv6OXw4IOtaEOrGTjKu9+vVKh29tRw70MeswDIkox7G05M6SX27vc6k/NtXG/RiKjRzgo1ydGB7hiL8cZApP6Mi30GBtkUuEhA+6waAPG38NERhHDPlkZNfJZeIHzwzkofxFJtmvTq9sq6VKvFEi3va6DTYYR2JwEXa0dN0Dey076LmVVgcakwfQgxXAC8mUp9x45dpEFWl6yKtYXXoA8Z15FfwHkvdOoOh6PXxhikNC+Dx34g+EjFjf+Z0b/AESWskJdznf/QvzyPmxFXwLL30cvHZPJVfjBjE83bkH9RzQ01kKY+fKAr3p9c8ZeReXbwmHQb+/LWtM/jmtvai3VUc6Jw8ohFglMAfRA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -97,70 +98,22 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] mm/damon: score overflow and 32-bit truncation in
-  damon_get_intervals_score()
---
+On Sun, Dec 13, 2026 at 02:01:41PM -0800, SJ Park wrote:
+> Commit 05ba2b7861c2 ("mm/vma: drop mm asynchronously in
+> vma_start_read()") on linux-stable-rc.git fails build when CONFIG_MMU is
+> unset, like below:
+> 
+>     kernel/fork.o: In function `__put_task_struct':
+>     fork.c:(.text+0x7e2): undefined reference to `mmdrop_async'
+> 
+> Fix by putting the definition out of the CONFIG_MMU ifdef scope.
+> 
+> Signed-off-by: SJ Park <sj@kernel.org>
+> ---
+>  mm/mmap_lock.c | 2 ++
+>  1 file changed, 2 insertions(+)
 
-commit 7132fc4a565b450e68efb81283fc00139a132444
-Author: liujinlong <liujinlong@kylinos.cn>
+Thanks, I've reworked the commit log text a bit and applied this now.
 
-mm/damon/core: fix 32-bit overflow in intervals score
-
-This commit changes damon_get_intervals_score() to accumulate region
-access events in u64 and compute target_access_events and the returned
-score using div64_u64_rem() and div64_u64().
-
-> diff --git a/mm/damon/core.c b/mm/damon/core.c
-> index dc0d62ee7c05d..b476b56bd49de 100644
-> --- a/mm/damon/core.c
-> +++ b/mm/damon/core.c
-> @@ -2815,20 +2815,29 @@ static unsigned long damon_get_intervals_score(st=
-ruct damon_ctx *c)
->  {
->  	struct damon_target *t;
->  	struct damon_region *r;
-> -	unsigned long sz_region, max_access_events =3D 0, access_events =3D 0;
-> -	unsigned long target_access_events;
-> +	unsigned long sz_region;
-> +	u64 max_access_events =3D 0, access_events =3D 0;
-> +	u64 target_access_events, score, quotient, remainder;
->  	unsigned long goal_bp =3D c->attrs.intervals_goal.access_bp;
-
-[ ... ]
-
->  	target_access_events =3D target_access_events ? : 1;
-> -	return mult_frac(access_events, 10000, target_access_events);
-> +	score =3D div64_u64_rem(access_events, target_access_events,
-> +			      &remainder);
-> +	quotient =3D div64_u64_rem(remainder * 100, target_access_events,
-> +				 &remainder);
-> +	return score * 10000 + quotient * 100 +
-> +		div64_u64(remainder * 100, target_access_events);
->  }
-
-[Severity: Medium]
-Can the return expression overflow u64 in score * 10000 or truncate when
-narrowed to 32-bit unsigned long?
-
-When intervals_goal.access_bp is 0 (the sysfs default, accepted by
-damon_valid_intervals_goal()), target_access_events is clamped to 1 and
-score equals access_events.  On 32-bit systems, a 256 MiB region accessed
-once makes score * 10000 wrap to 0 when narrowed to unsigned long.
-
-damon_get_intervals_adaptation_bp() passes this score to
-damon_feed_loop_next_input(), which saturates at score >=3D 20000 to halve
-sample_interval.  When truncation wraps the score below 20000, the loop
-increases sample_interval instead of decreasing it.
-
-On 64-bit systems, score * 10000 also overflows u64 when
-target_access_events is 1 and access_events exceeds U64_MAX / 10000.
-
-Returning 20000 early once score >=3D 2 avoids both the 32-bit truncation
-and the 64-bit overflow.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214081643.3788=
-770-1-liujinlong176@163.com?part=3D2
+greg k-h
 
