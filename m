@@ -1,107 +1,144 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9895D606A31D
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 19:53:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2FD83606A33A
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 19:54:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j0B5rhbN
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oBF/vmOB
 Received: by kanga.kvack.org (Postfix)
-	id 3C39A6B05B4; Mon, 14 Dec 2026 14:53:23 -0500 (EST)
+	id 4157B6B05B6; Mon, 14 Dec 2026 14:54:24 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 39B4C6B05B5; Mon, 14 Dec 2026 14:53:23 -0500 (EST)
+	id 3EAD36B05B7; Mon, 14 Dec 2026 14:54:24 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 2B1596B05B6; Mon, 14 Dec 2026 14:53:23 -0500 (EST)
+	id 301CC6B05B8; Mon, 14 Dec 2026 14:54:24 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 8DB2A6B05B4
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 14:53:22 -0500 (EST)
-Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 5E526120365
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 19:53:20 +0000 (UTC)
-X-FDA: 85543637760.06.2B7D93C
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf25.hostedemail.com (Postfix) with ESMTP id 8081DA000E
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 19:53:18 +0000 (UTC)
-Authentication-Results: imf25.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=j0B5rhbN;
-	spf=pass (imf25.hostedemail.com: domain of "SRS0=/YZm=KB=paulmck-ThinkPad-P17-Gen-1.home=paulmck@kernel.org" designates 172.234.252.31 as permitted sender) smtp.mailfrom="SRS0=/YZm=KB=paulmck-ThinkPad-P17-Gen-1.home=paulmck@kernel.org";
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797277998;
-	b=3QGPx9DkGU/gdh5xpgZxhLo37XZuNJeFzzA7GmP2eVdolNzk30a3wCxl7pRRQffhkXNfig
-	Mm73TDAkE/WdUfEENpuCxLpBLGh6u9zTJMgSHdAorWu8TmBqJl1MFYIHU5p39i38VVvZvF
-	gI+1MBqql/gt93GUELPrlA9VtnS3raI=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797277998;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	by kanga.kvack.org (Postfix) with ESMTP id E9E4B6B05B6
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 14:54:23 -0500 (EST)
+Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 7112A120365
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 19:54:23 +0000 (UTC)
+X-FDA: 85543640406.21.E77255C
+Received: from mail-oa1-f54.google.com (mail-oa1-f54.google.com [209.85.160.54])
+	by imf18.hostedemail.com (Postfix) with ESMTP id 776911C0013
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 19:54:21 +0000 (UTC)
+Authentication-Results: imf18.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b="oBF/vmOB";
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	spf=pass (imf18.hostedemail.com: domain of pankaj.gupta.linux@gmail.com designates 209.85.160.54 as permitted sender) smtp.mailfrom=pankaj.gupta.linux@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1797278061;
+	b=IJNUmVczaDyczNdL02ZleZ/hqIlFkloLNjLPl2wa3aV/X7vxuzeIBm1gyaw73o69qRCLxP
+	yCSHzffJT99sTSS7hRdWBFu2SPsTtTq7PHcEmVWj6v2dtMgIYeFtr9CH8xfoj/Vm/KY6Hf
+	AgdL6VQAdJswZrcHFNR+na8EYyK4xs4=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1797278061;
+	h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=UjRBlAbQsPsedtWuzfopa+G47yRwEY24JulMRmmQj1s=;
-	b=eLEmckmBuJUdxXaBtSKz0BlZY8QGZDjn39MI/2NoDk97z2ej914qvz/IQ0UabZmV7Cl69r
-	kLSZ+0sJNrIc1w4fwF9opvE6CE1yzurs957QZneKDK773oOKEVg8+pMNlqxqYijHLc10H7
-	nuVaWuwoLhZ//M8ml2JI8w7y5NBdYok=
-ARC-Authentication-Results: i=1;
-	imf25.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=j0B5rhbN;
-	spf=pass (imf25.hostedemail.com: domain of "SRS0=/YZm=KB=paulmck-ThinkPad-P17-Gen-1.home=paulmck@kernel.org" designates 172.234.252.31 as permitted sender) smtp.mailfrom="SRS0=/YZm=KB=paulmck-ThinkPad-P17-Gen-1.home=paulmck@kernel.org";
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 925FC4554F;
-	Mon, 14 Dec 2026 19:53:17 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 704051F01565;
-	Mon, 14 Dec 2026 19:53:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797277997;
-	bh=UjRBlAbQsPsedtWuzfopa+G47yRwEY24JulMRmmQj1s=;
-	h=Date:From:To:Subject:Reply-To:References:In-Reply-To;
-	b=j0B5rhbNz0JeK3HSx+TSTfH3R3dz+McjZnOYf9yey+woagNjUYe3NfHwtS4UgeY8Z
-	 xb0xESHB/2LtZmf8GBELF3/vCkUd9xUy/WV3ZBt+lWq7iE3MWhbwIJ66m2N7pJFAZM
-	 c75unycvsHuJzLPqYUzgEZ+ugUv5Nve5sqX/sUnZKitkXeeEb3DpwHhxVCeJwElFQy
-	 9mOru3HJuotD0eU46fueN7UB1ldgD/ruB2GbK3r/IKJiMfLYWfiaZ5x+WcQLD3OhIC
-	 P2YpMUCs/SSQoVt/8hvqEif/6v7UhJ5Crk08ulQ/7WLkNyvmq7g/nz+rP4fgLnsV9e
-	 7dI/j9QbWcl5g==
-Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
-	id 2B52BCE08E8; Mon, 14 Dec 2026 11:53:17 -0800 (PST)
-Date: Mon, 14 Dec 2026 11:53:17 -0800
-From: "Paul E. McKenney" <paulmck@kernel.org>
-To: Michal Hocko <mhocko@suse.com>, sashiko-reviews@lists.linux.dev,
-	David Hildenbrand <david@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
-	David Rientjes <rientjes@google.com>,
-	Ben Gardon <bgardon@google.com>,
-	Johannes Weiner <hannes@cmpxchg.org>, linux-mm@kvack.org,
-	Chris Mason <mason@kernel.org>
-Subject: Re: [PATCH v3] mm, oom: move MMF_OOM_SKIP after page table releasing
- in exit_mmap
-Message-ID: <1f639f5e-802e-41ae-b07e-cff29a499a0c@paulmck-laptop>
-Reply-To: paulmck@kernel.org
-References: <20261202212147.379270-1-mhocko@kernel.org>
- <20261204090827.568530-1-mhocko@kernel.org>
- <sashiko-outbox-251335@kernel.org>
- <axbF1lkAO8Fo8bq-@tiehlicka>
- <4dcd0d1a-808b-4822-8fab-411fcbae8d67@paulmck-laptop>
- <axqbXhKs7_IlQuqb@tiehlicka>
- <dc25a189-620b-4a4b-99de-320fc705c56e@paulmck-laptop>
+	bh=hiMbe0dgQghv+fbolMPLE8i701qvGBzVn3bFZuCx0xo=;
+	b=uz4fz9U+n2OFs3WzE2iaTsS1Zc2S1VqtaBIMcyjRU6abuHbuS63AG9c9CkkrO9ytoiTQf3
+	p3TCcvkaf0RXcs3hd/X2P4AS54CZCeYdcCwSFHwmvd8vbMbEZHUvDE1a88wQUOtNkNN4Ub
+	5j9mUi+dsYKCfHgAIfkAIH8XIOGwdaE=
+ARC-Authentication-Results: i=2;
+	imf18.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b="oBF/vmOB";
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	spf=pass (imf18.hostedemail.com: domain of pankaj.gupta.linux@gmail.com designates 209.85.160.54 as permitted sender) smtp.mailfrom=pankaj.gupta.linux@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-oa1-f54.google.com with SMTP id 586e51a60fabf-4d113bb814eso387568fac.0
+        for <linux-mm@kvack.org>; Mon, 14 Dec 2026 11:54:21 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797278060; cv=none;
+        d=google.com; s=arc-20260327;
+        b=ImWafbhmS6zHzej2IGPlBLXcOMNX0vWtzQyqoEEMovizEqBQccnypiCXqgYu2T3YSB
+         lBcUgbf3SykCMEtMVoEAQSm2Jxzq3K4jvjwmcM2V5gmXBdU507R/7Cdu2dV9n8L/6hB5
+         hpxIA0mNQZsHRHgfQ1daT0rmfTdbehtk62g+UX8UB2/K9PAHeW724OK+pq1nP+FKdM6P
+         Y/qXYtwyV5MaxmRifOMTyJ/vBwIzvPKciiI2hT56yqLPwFqCF9tCbGoCeixkZDfF52Cf
+         jNZCdubYAHSEEKarrhuETCwEiShWcxWBamswQ8FCV/0cp5JhtlP13GOUz8OMagluWA7Y
+         ZfoA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=hiMbe0dgQghv+fbolMPLE8i701qvGBzVn3bFZuCx0xo=;
+        fh=387B6pI7WNMNKLJW4Dg0rTuBl3p2vTA8vbrn4F5Naug=;
+        b=ixNNzJWGwv/IuFpMYPOt8yaDFk1ziyOretXJZ2RkSf2KUQty/h0B6B65TBeG5St//I
+         +qlKGGmPwbK2p/qhNVYjh46uNShwzbiVBgHVpII0c88mjSw72XBUHXD0hIJcuD1WvUOl
+         4BKtukFernEegYS/a7QxYoO3tqXw9AQ1d1FwIqNTqy6qEGGva/qykuM1wbYmne0CALlp
+         S4xyLgTwFsVf7ult4UI4nk6T2frmA8UXppshv4/O6jQuTzRtYuxHf2G5yHX+x+OVBrrz
+         lSwToDBI/BTy11xXooUcSdr1I7zD1btC2ki7eo9pdx1Pp2je7NZIJA2i4jekp9LTK3AU
+         RpBQ==;
+        darn=kvack.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797278060; x=1797882860; darn=kvack.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=hiMbe0dgQghv+fbolMPLE8i701qvGBzVn3bFZuCx0xo=;
+        b=oBF/vmOB5kOwJJ0r59v5MnPfUcEAzihTcfjTgtlrtZZjlO74Lt/X8mxLEpv+CGCMsP
+         Z5BDd3pM0H/8Bj0Xu3vbVP7VupzWNaq5gq7PpSLq7hKK745CO9tJdHvQmW3LK8zKRsP4
+         l4UUxgBz5aAW9nh2UwajPeF+3d+4uP24zaeRH3XMpu73eUtg1dcMta/FiqjSj5kUiv/Q
+         4ycC83gMXDN+zvb+DHwVNPaqhUOomul4laBRfebCO5YmbYltyQeoKYaJlW3URZ5Zpwm7
+         g9GVYWqnFwfXJ/WAQBudvXKWzu98d8lTou/6LfHE1LEdtfLFIZqe2uwrTFV5cD+louTo
+         JIIg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797278060; x=1797882860;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=hiMbe0dgQghv+fbolMPLE8i701qvGBzVn3bFZuCx0xo=;
+        b=WOMpCOk6uaFQLz/iZ6EpjRFdDRrdlJhKvkEdqVjS9MsSwgVFVxMXGfDjZFWKRLatGp
+         eNV1xJipFcvs5E3u/d5nkKCab2Lb8eVkR1F2GUMoebTCsqXU1cFNj+re56EOI5YGZm7g
+         UX/bYSNgbZ2Qvt5kLmvunheE0KhxYnUzTnHSpZTk0uG8qpjb4DUMbNe5/mRXkfeIlS6H
+         6gC1I/BNfh1oElnfP0XvatGWESv9RXhv8lMkPb5C7o+KcLq3028D24vs9MLo1fINpzM7
+         cM5rZcrjYGn/rKRP6JgxdnbvaSbKm+ojC8mjjEe74YqstUUmulNwBy2ayvaXzK9zt5o2
+         5Qpg==
+X-Forwarded-Encrypted: i=1; AL+hErG4vgnxTAX1RvOMAYwoTbAydjBNf5fZ1MXwfbugm+yMtxJgqGjVl0S5Lgko4sKU/rbf6kcDGZeNmg==@kvack.org
+X-Gm-Message-State: AB4q+uFamKdnpiUqAMDf5Iu7E8+/mYOtIAt7pdRikKmmcs/sgKK06/Av
+	cxEC678fkMmgkRrwIr3RdfvC8pKjUu54BX8vgJw6km8tQa4I8X+QEw2AsQbN3DMT0u2AAS+u6L4
+	mWAZLzLFgdI0KcaahKmmx/N8KRYkeQ04=
+X-Gm-Gg: AZFdTZdqZfSmPZRl8QzlGUf8/571mPZKlLbZp4UruRuSzxjQ8Zd5H0S6FeWg0wTPoR5
+	U2xiH6YWtMF7TZj2qXSL0d0Cu3/i84jM28FJSVqGCWKUtxuiGq3GeWlyZccNMZwJ7tTpa3IToiv
+	hCovaAL/FfcvWyRGrEEnGc94ZyygbR2kx6VZcyuovgao+H/ePZTyMHgRTegYv3cioNtIsoGcK07
+	uGfvO6ebeF9OCe/+Y2JtSYyueXLuI4DGNs2DtUAM50Wgl3KyCpx3VSXZhbQE/q53T6E05rh+jqm
+	+Bhlhqqs/AUZ0mMrCZDbevqEeBLjrkLToE5xv28pGy3g+7Yj4r1YNfoo6FCSo8ZxOIH5Bj6SRGZ
+	6tY4+KOkBCKSDqo7Qd6BaqIDHihzhjizC5jx+PxXQ
+X-Received: by 2002:a05:6870:610a:b0:4a7:1eed:e440 with SMTP id
+ 586e51a60fabf-5064d71934bmr13216fac.42.1797278060406; Mon, 14 Dec 2026
+ 11:54:20 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <dc25a189-620b-4a4b-99de-320fc705c56e@paulmck-laptop>
+References: <20261214030448.2826328-1-souravpanda@google.com>
+In-Reply-To: <20261214030448.2826328-1-souravpanda@google.com>
+From: Pankaj Gupta <pankaj.gupta.linux@gmail.com>
+Date: Mon, 14 Dec 2026 20:54:08 +0100
+X-Gm-Features: Aa3M54q96tM2bYagFaWSFPwtIA8JkImyBarIzKcm17Wo_qKB19kEuUnbEOx4u6E
+Message-ID: <CAM9Jb+hB97Z6Rr2seusZKAw1it-MnqW0Jg_8VaHX7oOonaYWHg@mail.gmail.com>
+Subject: Re: [PATCH 0/7] virtio-pmem & device-dax: host-backed range discard
+ via fallocate() / MADV_REMOVE
+To: Sourav Panda <souravpanda@google.com>
+Cc: djbw@kernel.org, vishal.l.verma@intel.com, dave.jiang@intel.com, 
+	alison.schofield@intel.com, mst@redhat.com, jasowangio@gmail.com, 
+	eperezma@redhat.com, viro@zeniv.linux.org.uk, brauner@kernel.org, 
+	iweiny@kernel.org, jack@suse.cz, xuanzhuo@linux.alibaba.com, shuah@kernel.org, 
+	david@kernel.org, nvdimm@lists.linux.dev, linux-cxl@vger.kernel.org, 
+	virtualization@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
+	linux-api@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+X-Stat-Signature: g38gw6j3oksjebdutue8kjx14jw4oid1
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 8081DA000E
-X-Stat-Signature: ytkd7xxpeibx3pq6mkdojc9tpc76x5kc
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797277998-610733
-X-HE-Meta: U2FsdGVkX19CJ7UBUGOnbrqv/Y+zU0/AE49MJ8qukIxh+YFg8Jc5nOuHa8XGLPWFx0oMbLF2r/L+g2gBNW4gtn/d2eB4CerdtqREMiFIVGWhaF5/3/KOKblCfU2pJvdoX5x5W3KLBjVDIa6zHVcmXGY4V2RNCyP633PfAYtadhWOfkughPa53xyNRFzSLX5ONnmDm3vu0voS5+N69sYqYPJA1o8fJW1bY1iS3743PRlfmY5k4BYsXUf4U8p8jk/7Ff5lRjUH1Is31IA0CeunMEEV39TSjPkDx0bHUA326k+MhntBnTU+Hn32/XvuX0V8NZhT83JjYJn1t4CtLM/bug3ya6ua/9I/bXUM5HblkZsnEsCj7jkn6FoQMZjBeLONef/wQ0fSby+EJ3NJyGkKDwuyXYZz2dVBHl/2U+bDPhZYefMvlbI+ErutYehK2WuQsIeV8z7e7L9S1+A/P4bAMvVG+mLOhZ+rHIn20mBikHfELhXoSZwnbZjJUn0XVu1eT+x7Pqhc2uUetIGXdeJ4Lq8igCiPni1YDtSFHK7DXA/h97ZCsm5WGDZWS32VZtOk4wWQEnHuEKcfYdcP8NxQZntw3Edh98Rme+7qQuqLQoKDRgLDsxT3huMalms62tLFg+rw9e4HxvzlcUGV0cUxXacybYy3Sm0CbqbE8exOCY4ApXeL+xcnlNsUzMGnQVdjbxvomOJdVlaxY/2Ui6bmnftOf999kGdoT7TDDR6/AM1kQKLwcOf6v/Pxl2pczofPPBOQte6TdbbAykn+x4Dk17cG/pXEDPjS/ppUbhPJ4LNw1sscQ03UC6bzE8IhzVxqEfcYO/sIPyPx8RzB8d1GMy8xYabcKti0zpNwguwPtv20oqQlAfOUkzJP8qS9fs8p4MKupGEk+nbHiPcD2qujKsqi7vu1F+Ld1WW3difakUfG18oS4GPDcdQzNMQifQPPEvJdKINakmTVAW2GAK3
- S9zCIIxT
- 9EeQU4/xki2ZTbRoF1X+mPmtOgjx09IjqzaohRdigU2qiZraWpBIBeNy7A5x0xR6RjVbN7l6FfSg18Ui7SWxfix2k2VAoxb89XvYm5BmwXGMLdQ5h8EaAlSzkbQJOncuO30PXOig0eBVAiyyh44edBwAXxWfC2OjFVx9376P7RMxXvulJVD5Tktwioxh95Gc64gHcsv2Y52Jlk4ImqHHP2CqANdVFXq8gDP8HJBHcnLPhDtDzcYqZSS0fmM+WNfO/1UZb5141Xis61oSI/+mNejoCt89hTfG93oROMMmLXMGcLCfDLC8CN5jrEPSZUW3u203i3vRAFZ+0MYEn1lO8YTM3/slAgL+M//96E1h9ICnWVDNYISA466gCSLf/orzc3+RDxgQgwtFlRLVBgE0xIQl5o74V6w7CGVkGew+BS9eHzMkkykpT+nNXAPXn1I79zJed5FBejiL7tbBptuPOSS797Zs2aagZ+3KDBMzvfXaz2BgW0u6l62X93ccyKbKBocQjxt7EQHXPZ4CyTrzZuy7tXe3kgm4NgyExFETuIQMg/ewFi2b2p+Gni2GBWrdSrN6ilMU3My3Pu9WGzSqVjg4pIof3s8EszIDjXErhARBjwX7tOsEpJWc8epF9yF+SZixFqjJ4RpH+iyhIGo48/pUkiTdfrMXNPJ4Y6QH2Jgo/PINsoYu7XySpac7dvFVBiYwi7KHEmvVVzZhw7UOC3HFz7W9xvwo0h8toUzYdwfES2zEU+GUMxKxYs23+JSXJYNPB8skzVmsXPCn7zCgmP/kbxWTtRj/swSoSrKCkDEUKIkX6ophm926dWNA5H+6x1JmVbPHvilZWW60a8u35WS0i/2xIWRVmI8aUcmvgrX15xphQg45xtsWW7VBrLPh6xkUWultGXK+IT31bkKmoNMwKiRbtq2AV2JtY8C0t80ltvU2A0Nryd1usQJK/JW822MkChuM8ROa+Vgk3uZgSPYYXwCMp
- 1k+iTip2
- xaErnD2bYNpmchqFq7BgOMkIqbzWkNQp
+X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 776911C0013
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1797278061-879541
+X-HE-Meta: U2FsdGVkX1/7D8wPTsM5p/g/NWs5WK6hQz8EAZNUiFUSrNYPZ5zS86MdKPNJHRLrDdEAmNoUzbv8z+OHJyu5Cb2MMIqpLcJ7AwYVRnUdha8Tt3aRfpt3daHQXs95Rgr2tzNJHFg73LOoy2dtHAz1UkmGJafQZkci5o0ABwEuKg2qVnAxtTnUks6oZsi4DyOBKlCsFvDMxhsofck7bZR7vYYj2KfSUXo3K6xNC3zdFe2HG5k7XXpdCCrqJa8LLysGpOzbgpw35qzRugp0brNCNqzMYXUbwGssGx/z4QZ6u8IVZ18zgt2x6cej5+8pPLQ87+dH9eZegxVVf41CXtaP/wmNbJoLwUXDGHOHuD4kwTz/w2MzhetlbJE8kNiRwXETXR7Zn26ObMyfPwKcZlr0LDcIKQtOJ1SfZUhzETPA7ezs/i/hrSkE/NwWenvZKhGJBNjvFc0MxahVBgKzS/ACIqc6PfwirLCZi7yYFov4nMadOCmIzQ/9TuEtml+5xJGm4/2eCUjn667stXRqEMCka6fAWd2Y/Jlug2gqnh3NuwsR+/eZ/OumcPwTsOsldUDzWS1bOfH47aFRUdgn53NkFcKNUyA2ojNZjZK6epbzi4sn2qyWr4A1ZSHzCu8FLfoKLeNngJT5bXV8IerwUqQMJtrAJZvuYGL9PtJLAVhHMHLQcPg+/+zVQQS47JLvU33B0sFSpGjZv63LaLkF8+8hwQRdTXvj5GU5+GWSpBLBq8L06xwTV2LCA87d9CCVZIWbpxu87Rz+TDPvq3Nmns1B17Rq1OF582VDXSWadjz31q94V0soyNf2ZLO/Q9ne1+OG2sX2X/P/FrNl0ql1ub0XC26rk+7cr6XB0rLiuLgPOogRdaw8DjjIT9xMoFb2Vl0LQ8nwYLarHjNZKZvQgwq2fB9Vii+7q0xfa98wEPsCB6zLm7fb+QtMgs5KKaYvdZSTIXSLNg4ZnyLXBHU4wze
+ HAT+vq4L
+ +WFogV/S5U55sCtF3JIPE8245yQF0V40Z0AsExqmExL7N5nuncWbhy/CuxkPVtDKKG/OcHylvPiZOWoDinHrBg/ue2a9k5Ks1bRkBzi0r2L1a+BrGGiz+gvpUzE9/tIIGiNn13c1tgxkM4K33VwH4X0xHOCQDpdaNijj82mHXVdene3ff+qFCXNbfC3SixmphtNkDvV2j+4ntBwSBKrvdo3IYI3X5xsnb6dYY2pCsFNTgyBoNz++i6uybkYW7Oyk6ygd9DLpytwuqRhh5s8kpKtGZmUGTKEq/zz3tUxgyysxeJDKr/QjOHnSCODJgr2dq+s/yU1V/AQENnyA9nxLxRdXEL6sZm0A+CKpJ+JsKCEi4uEoJDu6QM2ZJBdMiVOdR/ykO31szwcnr5X3LPZFoqJK1ns/ogwvRj8oMq7w/Y5DbQS01nP5ade93PNUXpL93uK1Q4IW58TvRPhQkVBCcxu1KeHXnGKHj+2R71SrGmR4igqoT7iNBIEWTkZssybKwm3o+FKUVMdzZYVHqJXJVxoLC4rZfOCIM8FPoJxeW5b55gqWHgqg+GgLiBiEzlMzmUxrJzzD1vpgiUFethgbW2AooBkTc5BgI55sGcI2rJ0jOBdWFLXq0LX4TBzQDQ5BTxJ6qit5otyUWLQOfR0aHh4Q/0mBOx0Vvkz6oNS8fax3LWORE8fHEv0T8G7xfcpz+qVaiBsHoE8aNxKzLBTXDrMUVESLFmS8bHFHZu3YvPzSrUdMXeHNx2NI2MA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -110,227 +147,127 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 10, 2026 at 09:34:46AM -0800, Paul E. McKenney wrote:
-> On Thu, Dec 10, 2026 at 01:30:22PM +0100, Michal Hocko wrote:
-> > On Mon 07-12-26 09:38:48, Paul E. McKenney wrote:
-> > > On Mon, Dec 07, 2026 at 03:42:30PM +0100, Michal Hocko wrote:
-> > > > Let me add Paul, see the question at the end please. I am leaving the
-> > > > full report for more context.
-> > > > 
-> > > > On Sat 05-12-26 09:08:49, sashiko-bot@kernel.org wrote:
-> > > > > Thank you for your contribution! Sashiko AI review found 1 potential
-> > > > > issue to consider:
-> > > > > - [Medium] mm: unconditional rcu_barrier() in exit_mmap() causes
-> > > > >   host-wide IPI fan-out
-> > > > > --
-> > > > > 
-> > > > > commit 9787fa5ac768ab0418163ad0ad5fc79777504b21
-> > > > > Author: Michal Hocko <mhocko@suse.com>
-> > > > > 
-> > > > > mm, oom: move MMF_OOM_SKIP after page table releasing in exit_mmap
-> > > > > 
-> > > > > This commit moves mm_flags_set(MMF_OOM_SKIP, mm) in exit_mmap() to run
-> > > > > after free_pgtables() and tlb_finish_mmu(), adding an rcu_barrier() for
-> > > > > OOM victims before setting MMF_OOM_SKIP.
-> > > > > 
-> > > > > > diff --git a/mm/mmap.c b/mm/mmap.c
-> > > > > > index 43e2a1ede9b84..754e3efa73666 100644
-> > > > > > --- a/mm/mmap.c
-> > > > > > +++ b/mm/mmap.c
-> > > > > 
-> > > > > [ ... ]
-> > > > > 
-> > > > > > @@ -1334,6 +1326,14 @@ void exit_mmap(struct mm_struct *mm)
-> > > > > >  	free_pgtables(&tlb, &unmap);
-> > > > > >  	tlb_finish_mmu(&tlb);
-> > > > > >  
-> > > > > > +	/*
-> > > > > > +	 * Free the memory before marking MMF_OOM_SKIP so a re-triggered OOM
-> > > > > > +	 * killer will only skip this mm if it's already freed all it can.
-> > > > > > +	 */
-> > > > > > +	if (mm_is_oom_victim(mm))
-> > > > > > +		rcu_barrier();
-> > > > > > +	mm_flags_set(MMF_OOM_SKIP, mm);
-> > > > > 
-> > > > > [Severity: Medium]
-> > > > > Can calling rcu_barrier() unconditionally here cause host-wide IPI storms
-> > > > > under memcg OOMs?
-> > > > > 
-> > > > > rcu_barrier() serializes on the global rcu_state.barrier_mutex, sends a
-> > > > > synchronous cross-CPU IPI to every online CPU with pending callbacks
-> > > > > (including nohz_full and rcu_nocbs CPUs), and flushes bypass queues,
-> > > > > hurrying CONFIG_RCU_LAZY callbacks host-wide.
-> > > > > 
-> > > > > Because memcg OOM kills are not rate-limited and mark_oom_victim() sets
-> > > > > MMF_OOM_VICTIM on every victim, an unprivileged workload in a
-> > > > > memory-limited cgroup (especially with memory.oom.group=1) can trigger
-> > > > > repeated host-wide rcu_barrier() waves as tasks exit.
-> > > > 
-> > > > Yes, this is quite possible.
-> > > 
-> > > True, although concurrent rcu_barrier() calls will share a
-> > > single underlying rcu_barrier() operation.  See the use of
-> > > rcu_state.barrier_sequence for more information on how this is done.
-> > > 
-> > > But to your point, an unprivileged user-level workload could cause a
-> > > continuous back-to-back series of underlying rcu_barrier() operations.
-> > > Which would not be such a good thing.
-> > 
-> > It is not like unlimited run but a group of thousands tasks being group
-> > killed might exercise rcu_barrier synchronization and this is avoidable.
-> > At least that is my understanding of the Sashiko concern. How much of a
-> > real deal this really is I cannot really judge TBH.
-> 
-> If a thousand rcu_barrier() calls happened at exactly the same time,
-> with high probability there would be a handful (maybe as few as two)
-> internal rcu_barrier() operations that would satisfy all the requests.
-> Very large systems might see contention on rcu_state.barrier_mutex,
-> but similar setups have passed muster on 1000-CPU PowerPC systems, so we
-> have some reason for optimism.  (I am setting up rcuscale.c to test this.)
-> 
-> Oddly enough, the most stressful situation is where there are zero
-> RCU callbacks queued, because in this case each internal rcu_barrier()
-> operation completes quickly, reducing the number of requests that each
-> such operation services.
-> 
-> > > > > This also runs when MMF_OOM_SKIP is already set (such as by
-> > > > > oom_reap_task())
-> > > > 
-> > > > Yes, I will add the test. Adding a barrier when the oom_reaper wins the
-> > > > race is pointless.
-> > > > 
-> > > > > or when free_pgtables() queued no RCU-deferred page-table
-> > > > > frees.  Skipping rcu_barrier() in those cases, or using
-> > > > > rcu_barrier_throttled(), would avoid unnecessary global barriers.
-> > > > 
-> > > > Paul, is using rcu_barrier_throttled generally recommended.
-> > > > Documentation is not really explicit about that but talks mostly about
-> > > > tests...
-> > > 
-> > > In another thread, there was concern about rcu_barrier() latency, and
-> > > rcu_barrier() can be invoked directly from rcu_barrier_throttled().
-> > 
-> > Yes, that was latency (resp no fwd progress guarantee) in the oom
-> > reaper. Here we are in the exit_mmap path which is not critical (for oom
-> > victims) from that perspective. 
-> 
-> Very good!
-> 
-> > > But you are already invoking rcu_barrier() directly here, so presumably
-> > > this is OK.
-> > 
-> > Yes.
-> > 
-> > > Also, please look carefully at the rcu_barrier_throttled() function.
-> > > Is its brand of throttling really what you want in this case?  What
-> > > it does is:
-> > > 
-> > > o	Loop until it has been 1/16th of a second since the last start
-> > > 	of a throttled rcu_barrier() and this task successfully updated
-> > > 	the start-of-throttled-rcu_barrier() time.
-> > > 
-> > > o	Each pass through the loop waits 1/16th of a second, then checks
-> > > 	to see if some other call to rcu_barrier_throttled() invoked and
-> > > 	completed rcu_barrier() in the meantime.  If this check passes,
-> > > 	the rcu_barrier_throttled() does an early exit.
-> > > 
-> > > o	Upon exit from the loop, rcu_barrier_throttled() invokes
-> > > 	rcu_barrier() and returns.
-> > 
-> > OK, thanks for the clarification. It seems to be overdoing for what I
-> > really need here. Especially for the group kill I would be more than
-> > fine to wait for the first batch of rcu callbacks. This should free up
-> > just enough to not worry about delayed frees anymore. The problem is
-> > that I have not enough information to make that decision at that time.
-> > 
-> > So is plain rcu_barrier acceptable considering that in a group kill
-> > situation it might hit many tasks at the same time?
-> 
-> It should be fine.
-> 
-> And if we do hit scalability problems, we can apply the same techniques
-> that we currently use for synchronize_rcu() scalability.
+> Device-dax on top of virtio-pmem is a cheap way to give an application
+> in a guest a large heap.  With 1G alignment the guest spends about 4K
+> of struct page per GiB instead of 16M, the mappings are PUD entries, and
 
-For example, if you do run into rcu_barrier() scalability trouble, the
-commit below might help.  My testing indicates that rcu_barrier() is
-most at risk on large systems having absolutely no RCU callbacks queued.
-In other cases, the increased rcu_barrier() latency reduces contention.
+This is interesting use case.
 
-Of course, your mileage may vary.  And if it varies in the wrong
-direction, you know where to find me.
+Is there host side code (QEMU or another VMM) to try this with?
 
-							Thanx, Paul
+The RFC said the virtio side needs a spec change that would be sent
+separately. Has that been posted somewhere?
 
-------------------------------------------------------------------------
+Thanks,
+Pankaj
 
-commit aa6c34da52db6cedfdd29dd56de4d70a178dff73
-Author: Paul E. McKenney <paulmck@kernel.org>
-Date:   Fri Dec 11 15:36:16 2026 -0800
-
-    rcu: Add limited exponential backoff to rcu_barrier() mutex acquisition
-    
-    Running an rcu_barrier() throughput test on more than a couple hundred
-    threads on a 300-CPU x86 system results in excessive delays due to
-    contention on rcu_state.barrier_mutex.  This commit therefore applies
-    limited exponential backoff to this mutex acquisition, but also checking
-    to see if someone else did the needed underlying rcu_barrier() operation.
-    If the backoff would exceed a full second, fall back to unconditional
-    acquisition.
-    
-    If limited exponential backoff proves insufficient, another instance of
-    funnel locking can be put into service.
-    
-    Signed-off-by: Paul E. McKenney <paulmck@kernel.org>
-
-diff --git a/include/trace/events/rcu.h b/include/trace/events/rcu.h
-index 991fd6f41e4b0..747dc4ca39fcd 100644
---- a/include/trace/events/rcu.h
-+++ b/include/trace/events/rcu.h
-@@ -788,6 +788,7 @@ TRACE_EVENT_RCU(rcu_torture_read,
-  *	"Begin": rcu_barrier() started.
-  *	"CB": An rcu_barrier_callback() invoked a callback, not the last.
-  *	"EarlyExit": rcu_barrier() piggybacked, thus early exit.
-+ *	"EarlyExitNoMutex": rcu_barrier() piggybacked without acquiring mutex.
-  *	"Inc1": rcu_barrier() piggyback check counter incremented.
-  *	"Inc2": rcu_barrier() piggyback check counter incremented.
-  *	"IRQ": An rcu_barrier_callback() callback posted on remote CPU.
-diff --git a/kernel/rcu/tree.c b/kernel/rcu/tree.c
-index b55907f4bac12..58fabb945a77a 100644
---- a/kernel/rcu/tree.c
-+++ b/kernel/rcu/tree.c
-@@ -4028,6 +4028,7 @@ static void rcu_barrier_handler(void *cpu_in)
- void rcu_barrier(void)
- {
- 	uintptr_t cpu;
-+	int div = HZ;
- 	unsigned long flags;
- 	unsigned long gseq;
- 	struct rcu_data *rdp;
-@@ -4039,8 +4040,24 @@ void rcu_barrier(void)
- 	s = rcu_seq_snap(&rcu_state.barrier_sequence);
- 	rcu_barrier_trace(TPS("Begin"), -1, s);
- 
--	/* Take mutex to serialize concurrent rcu_barrier() requests. */
--	mutex_lock(&rcu_state.barrier_mutex);
-+	// Take mutex to serialize concurrent rcu_barrier() requests.
-+	// Use exponential backoff for high contention.  If this proves
-+	// insufficient, there is always funnel locking.
-+	for (;;) {
-+		if (mutex_trylock(&rcu_state.barrier_mutex))
-+			break;
-+		schedule_timeout_uninterruptible(HZ / div);
-+		if (rcu_seq_done(&rcu_state.barrier_sequence, s)) {
-+			rcu_barrier_trace(TPS("EarlyExitNoMutex"), -1, rcu_state.barrier_sequence);
-+			smp_mb(); /* caller's subsequent code after above check. */
-+			return;
-+		}
-+		if (div <= 0) {
-+			mutex_lock(&rcu_state.barrier_mutex);
-+			break;
-+		}
-+		div = div / 2;
-+	}
- 
- 	/* Did someone else do our work for us? */
- 	if (rcu_seq_done(&rcu_state.barrier_sequence, s)) {
+> the guest physical layout never changes.  What it cannot do is give
+> memory back: fallocate() on /dev/daxX.Y fails with -ENODEV, so once the
+> application has touched a page the host backs it until the device goes
+> away.
+>
+> This series lets userspace punch holes in a device-dax instance, with
+> fallocate(FALLOC_FL_PUNCH_HOLE | FALLOC_FL_KEEP_SIZE) or
+> madvise(MADV_REMOVE), and passes them to the host through a new
+> virtio-pmem discard request.  The host frees the backing, for example by
+> punching a hole in the backing file, and the range reads back as zeroes.
+>
+>   Guest
+>   userspace     fallocate(PUNCH_HOLE) / madvise(MADV_REMOVE)
+>        |
+>        v
+>   vfs           vfs_fallocate()                              [patch 5]
+>        |
+>        v
+>   device-dax    dax_fallocate()                              [patch 6]
+>        |          1. block page faults on the device
+>        |          2. zap the align-sized mappings covering the range
+>        |          3. -EBUSY if any page is still referenced
+>        v
+>   libnvdimm     nvdimm_discard() -> nd_region->discard()     [patch 2]
+>        |
+>        v
+>   virtio-pmem   VIRTIO_PMEM_REQ_TYPE_DISCARD {offset, len}   [patch 4]
+>   =====|==============================================================
+>        v
+>   Host VMM      punch a hole in the backing file
+>
+> The granularity of a discard is whatever the host can free, 2M for a
+> hugetlbfs-backed region say, and has nothing to do with the size of the
+> guest mappings.  Device-dax only has mappings of dev_dax->align, so a
+> discard zaps the entries that cover it and lets them fault back in at
+> full size.  Guest mappings are never split:
+>
+>   guest mapping   |<------------------ 1 GiB ----------------->|
+>   host backing    | 2M | 2M | 2M | .. | 2M | 2M | .. | 2M | 2M |
+>                                         ^^
+>                     released to the host; zero-filled on next touch
+>
+> Patch 1 fixes an existing bug in the mmap() offset check.  Patches 2
+> to 4 add a ->discard() hook to the nd_region and the virtio-pmem request
+> behind it, patch 5 lets a character device implement ->fallocate(),
+> patch 6 is the device-dax side and patch 7 a selftest.
+>
+> Changes since the RFC:
+>
+>  - Patch 5: let every character device through instead of only those
+>    that implement ->fallocate().  One without it now gets -EOPNOTSUPP
+>    instead of -ENODEV.  (Jan Kara)
+>
+>  - Patch 7: the selftest no longer defaults to /dev/dax0.0.  It
+>    overwrites device data, so it now skips unless DAXDEV names the
+>    device.  (Sashiko)
+>
+>  - Patches 2 to 4 were one patch.  It is now split into the nd_region
+>    hook, a refactor of the request path and the new feature.  The
+>    ranges are checked in one place, nvdimm_discard(), which also
+>    refuses a read-only region.
+>
+>  - Patch 6: reject misaligned requests before taking the per-device
+>    lock for write, clear the device_dax binding flag before waiting
+>    for readers on unbind, and fail a request that the ranges of the
+>    device do not cover contiguously.
+>
+>  - Patch 7: use 64-bit file offsets on 32-bit builds, and skip on a
+>    device that is too small.
+>
+>  - Rebased on current mainline.
+>
+> RFC: https://lore.kernel.org/linux-mm/20261130012354.1894611-1-souravpanda@google.com/
+>
+> Sourav Panda (7):
+>   dax/device: validate mmap offset alignment against dev_dax->align
+>   libnvdimm: add a discard operation to nd_region
+>   virtio_pmem: factor request submission out of virtio_pmem_flush()
+>   virtio_pmem: add VIRTIO_PMEM_F_DISCARD
+>   vfs: allow fallocate() on character devices
+>   dax/device: add fallocate() discard support
+>   selftests/dax: add devdax_discard tests
+>
+>  Documentation/ABI/testing/sysfs-bus-dax      |  10 +
+>  drivers/dax/bus.c                            |  42 +++
+>  drivers/dax/bus.h                            |   5 +
+>  drivers/dax/dax-private.h                    |  17 ++
+>  drivers/dax/device.c                         | 195 +++++++++++++-
+>  drivers/dax/pmem.c                           |  15 ++
+>  drivers/nvdimm/nd.h                          |   3 +
+>  drivers/nvdimm/nd_virtio.c                   | 153 +++++++++--
+>  drivers/nvdimm/region_devs.c                 |  45 ++++
+>  drivers/nvdimm/virtio_pmem.c                 |  31 +++
+>  drivers/nvdimm/virtio_pmem.h                 |   7 +-
+>  fs/open.c                                    |   3 +-
+>  include/linux/libnvdimm.h                    |  19 ++
+>  include/uapi/linux/virtio_pmem.h             |  49 +++-
+>  tools/testing/selftests/dax/.gitignore       |   2 +
+>  tools/testing/selftests/dax/Makefile         |   3 +-
+>  tools/testing/selftests/dax/devdax_discard.c | 259 +++++++++++++++++++
+>  17 files changed, 818 insertions(+), 40 deletions(-)
+>  create mode 100644 tools/testing/selftests/dax/.gitignore
+>  create mode 100644 tools/testing/selftests/dax/devdax_discard.c
+>
+>
+> base-commit: 368c8aaaef5e76664339c54d364cd65e0a1970b0
+> --
+> 2.98.0.rc1.278.g4ba0cf19fe-goog
+>
 
