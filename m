@@ -1,88 +1,123 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2EFB0606A327
-	for <linux-mm@archiver.kernel.org>; Sun, 13 Dec 2026 23:40:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 32E78606A685
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 01:16:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JFN+3sm4
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R6HSDrXh
 Received: by kanga.kvack.org (Postfix)
-	id BBDFE6B05B4; Sun, 13 Dec 2026 18:40:54 -0500 (EST)
+	id 121176B05B1; Sun, 13 Dec 2026 20:16:48 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B6D836B05B5; Sun, 13 Dec 2026 18:40:54 -0500 (EST)
+	id 083086B05B2; Sun, 13 Dec 2026 20:16:47 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id AAA596B05B6; Sun, 13 Dec 2026 18:40:54 -0500 (EST)
+	id E8D3C6B05B3; Sun, 13 Dec 2026 20:16:47 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 7ABC06B05B4
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 18:40:54 -0500 (EST)
-Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id CFF5D1C3E48
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 23:40:53 +0000 (UTC)
-X-FDA: 85540582386.23.5C7592C
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf19.hostedemail.com (Postfix) with ESMTP id 2EC831A000D
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 23:40:52 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=JFN+3sm4;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf19.hostedemail.com: domain of bot+bpf-ci@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=bot+bpf-ci@kernel.org
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 847F26B05B1
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 20:16:47 -0500 (EST)
+Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id D7C8EC0228
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 01:16:46 +0000 (UTC)
+X-FDA: 85540824012.06.B9B35A6
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf15.hostedemail.com (Postfix) with ESMTP id 22DBEA0003
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 01:16:44 +0000 (UTC)
+Authentication-Results: imf15.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=R6HSDrXh;
+	spf=pass (imf15.hostedemail.com: domain of tatashin@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=tatashin@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797205252;
-	b=tJ7+Zaj/F49qPSX/HiDsntdK3yjhRLWbgKs3N2BRMwGuOREXZt5r4+edrb8Bfj+6DcVol6
-	QzWyrJAceQLoVqW456cLmvFLhFLKgHJTQ1rt5XEiubNywx4+N3j1rXRkoO552QH1XUuwe7
-	lzdJ1Hykyb1ql9BgnW163AnLqT9OfHI=
+	t=1797211005;
+	b=Vntftqgu/rRjEQGzRqDF+ratJPqURYNxSFHxD/vSVlJGoxkoYFXHl9GgdbdlgGR7xwxIb8
+	mAajLl22m9z/lv2/47CPq3pw5mgGX9z7lDTsuABh4V8x2gwWCKvpTSwyUAf82VajS+jAHl
+	37EPnCiWT3ZCJcLSk1Hw2B9NML8s7Y0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797205252;
+	s=arc-20220608; t=1797211005;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=frRVHmS10WbRIzfNgKW4Q0SOUBFPe70Ipo7wkYSbKxc=;
-	b=An+8+v+HmQYniZ9jHrXTrkso7+LPcm04WCwZIiJM6Yd0G0mO0y7OzNzm5KuqTMya5W0DIh
-	yCKd9z4tHIzDgJ77HjxTbsmizv9F7kbONh09Gro/LeO/hhk0MsEtQ9at842RC+4Gkvbh+u
-	P5th5sr1YQNlKkzwWGu4MqcYP0Zr908=
+	bh=LZv+yMHHiipm0QDKlAaHz6RmzpcoNbdiAdRmArKAnM8=;
+	b=vdomaWH4OvHqsan9h0zm+Ouf5AVbfbhhNdEIqrTyCa0my/zlwViz23r9tQ+DAi3IANviKs
+	kVgki303HgEZJjtln6754CkaoDpxX7t0CvaGg1+IXCbIOKiEUY6iXVrAgheG1f3hwMcMUY
+	78WHZ9pdwB0Pyh0q+atp5H/f2nFIFyI=
 ARC-Authentication-Results: i=1;
-	imf19.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=JFN+3sm4;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf19.hostedemail.com: domain of bot+bpf-ci@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=bot+bpf-ci@kernel.org
+	imf15.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=R6HSDrXh;
+	spf=pass (imf15.hostedemail.com: domain of tatashin@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=tatashin@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 7604F400EB;
-	Sun, 13 Dec 2026 23:40:51 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1648A1F00936;
-	Sun, 13 Dec 2026 23:40:48 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id BAAB460267;
+	Mon, 14 Dec 2026 01:16:44 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C83401F01564;
+	Mon, 14 Dec 2026 01:16:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797205251;
-	bh=frRVHmS10WbRIzfNgKW4Q0SOUBFPe70Ipo7wkYSbKxc=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=JFN+3sm45zRwqQY80LGuKgzhadh1pXQaJ4BjXUhYqT++HZjpVln+oJUG4mJgOmexm
-	 b4JKyIwUxTyzhzFohhjVo34mvDpbT4pRnE8hcuILUxuNRdegj+ILCuu7BcM3y7jkub
-	 uRKVp1zKXaadl34sRTm+J9Gdf1paI301KDLdozHZvWNmSEdTAe1unCADj6GP5mNtJZ
-	 zClv5Xy3ziZlW8/iXRoplxiAXs9yyAd/Wl8Cs1H/5X9DyyTPr1Bw2QVHa7sJJv79JH
-	 tevivdU7lLEln1y+JDUmIJKdwJHQmBuIPVoesGKkNOLqwSEscc8Y2TkvKtHjz+SD5l
-	 8oCTAxUYO1vNQ==
-Content-Type: multipart/mixed; boundary="===============5999653936722224670=="
+	s=k20260515; t=1797211004;
+	bh=LZv+yMHHiipm0QDKlAaHz6RmzpcoNbdiAdRmArKAnM8=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=R6HSDrXhwL06jmZG4r/XsJ77BwKR7bycVJdwggfwcZ15ftufOS2DY9agO0M63X3lL
+	 4mHQQwO0CkUDsSkWODUdjCbI1fk98nSdbUKhniuyLUbcCtdNKfWumC+jQmchcsuhTd
+	 oI0ub1PoNvObf/757TSZdRd4KLHWeZ9wSVJ+8sDM0CTjpbcpbkh7FECJdpbh+D7Z6G
+	 yPLFvPpCuF6pRRC5AeTRkahxPGAK8i+nuDo7sfScfJ5zs0/GFjIuWHrwGPvrEe9BIZ
+	 GEINPQ1TqXEvbGKjKWb+eIlhJ+h0jWiJxzOS2qr3hjG9VEnzsuputIUCxn0EjP1s9i
+	 B5S45HoCVNs/w==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <353ba4914f38e41d37154dfc248dd13af47dc81a53aae8c43a515584613fe92f@mail.kernel.org>
-In-Reply-To: <20261213-kasan-sparse-shadow-v1-1-9d0de5194925@enzoventuri.com>
-References: <20261213-kasan-sparse-shadow-v1-1-9d0de5194925@enzoventuri.com>
-Subject: Re: [PATCH 1/4] kasan: support shared vmalloc shadow pages
-From: bot+bpf-ci@kernel.org
-To: rx@enzoventuri.com,ryabinin.a.a@gmail.com,glider@google.com,andreyknvl@gmail.com,dvyukov@google.com,vincenzo.frascino@arm.com,akpm@linux-foundation.org,corbet@lwn.net,rdunlap@infradead.org,urezki@gmail.com,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,shuah@kernel.org
-Cc: kasan-dev@googlegroups.com,linux-mm@kvack.org,linux-doc@vger.kernel.org,linux-kernel@vger.kernel.org,bpf@vger.kernel.org,linux-kselftest@vger.kernel.org,rx@enzoventuri.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Sun, 13 Dec 2026 23:40:48 +0000 (UTC)
-X-Stat-Signature: kanpu7c8d9qypa91eejzcnuytitaqz7o
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v5 07/18] liveupdate: Add helpers to track the files
+ that LUO manages
+From: Pasha Tatashin <tatashin@kernel.org>
+To: David Matlack <dmatlack@google.com>
+Cc: kexec@lists.infradead.org, linux-doc@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+ linux-mm@kvack.org, Alexander Graf <graf@amazon.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Christian Brauner <brauner@kernel.org>, 
+ David Hildenbrand <david@kernel.org>, Hugh Dickins <hughd@google.com>, 
+ Jonathan Corbet <corbet@lwn.net>, "Liam R. Howlett" <liam@infradead.org>, 
+ Lorenzo Stoakes <ljs@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+ Mike Rapoport <rppt@kernel.org>, Pasha Tatashin <pasha.tatashin@soleen.com>, 
+ Pratyush Yadav <pratyush@kernel.org>, Randy Dunlap <rdunlap@infradead.org>, 
+ Samiullah Khawaja <skhawaja@google.com>, 
+ Shuah Khan <skhan@linuxfoundation.org>, 
+ Suren Baghdasaryan <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
+ Pasha Tatashin <tatashin@kernel.org>
+In-Reply-To: <20261123233924.3970932-8-dmatlack@google.com>
+References: <20261123233924.3970932-1-dmatlack@google.com>
+ <20261123233924.3970932-8-dmatlack@google.com>
+Date: Sun, 13 Dec 2026 20:16:34 -0500
+Message-Id: <179721099443.2127881.14459294735711277437.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=571; i=tatashin@kernel.org;
+ h=from:subject:message-id; bh=DKwyLSK/EiZHI1PSK86BOe3n0uxOlJksqMh8wo5r3+o=;
+ b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrH0N1zdlMnuOkmIZjGxXSK6U86JWRKK526fgiF
+ jmxiF4NmHiJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCax9DdQAKCRC7dyhM23N6
+ 3kVBD/0YUd16ct1WiXRMPODEm03UnJm6CAv/E5VvB9YXVWQhBalUTZ/cPs8nSFcYrcXLNVsx7y6
+ Ss94lShj5G18UUmQwxnXgE8v1U99Zmiyw1c3Ah2he9UBTFlyKFHV9560iU2Ixb8FM49wFNrubqb
+ 9lOiLnt8jMytpKUM2LwMe4cpot1zfHPFz2PGuULyj6WkoP43PYf9GIRC2qgRkn9ZrDoRQ7Y7Zhy
+ 9+YIujOPHKVoNVLZFHT9YMwfhrnPR2/qivNO1uj089HFpJly0Ft6ed0ud/Q88Pze0KIbN/TeZdT
+ UoxHQLPbwyxLxMRmcvFQ67DQgGrZq5p3YM032SYdZTEzDrOhXM3F+pXaisRNCmvpVtg/HJa9jdk
+ s76RuvGlqQ8gVn7s7KC9hFsTOJXiBDEwVyIpf7GvHSQQwKvawR0LCgaIxI+CIsFZqPaMUEmpgFl
+ WOynvLlCGDRwFqlXajbE9+mI3t3Nb9A/zzcuKYP/RE2tNJ3TK5dSSa4nRKKPxeu96SIkk1pueC1
+ zIO2OalnirPH22/tSIAdM9B3wPFIbkJngJH2D3r6cafxsjhadp6UYBYVrkE01xWfaXinNq+nwD2
+ ad5kKLo3u906wDqEodjZgRBn7eb+3e+257+zcGozLA5J91flYbHP/4XXDBnw9fCAdjuDU0CdWCj
+ gF8Q8dRSy33VaTA==
+X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
+ fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
 X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 2EC831A000D
-X-HE-Tag: 1797205252-251774
-X-HE-Meta: U2FsdGVkX1+DuLErpj4bXQIq06Hgj0A1vmy57UAFsR5W2pa4l3nt5L9JBOJkvEIaVqpSCjW+gM6/DCVOeOf1W/1b383Mr8ScGppbAvY7HnTboGzuXbfHIWzgVOOU6Nk7Wfo1X0y928lMkeT4qlwxirNmRdHMSq2wEviPOwZtq7Uo7gLFEi1kNH4LaJKFqKfxt4D9aT1vZe8fW2GVVWVtxEmB4Uka5mKpC1f+wOIL/JNbIpfI4752Ef0eyeLq60oJmWlPDMdGZrdl2rmJ7yIqeJ/YDyTDIL13gMkIE6WV0BXeIgwfdytL7NY3RWVz7LYQB0SKAGlb3d64wUjmGBflMeoggOD11QWFA36/mF6bh4hCEpbx116hePXq1vonAInBJx+4p5uU+6OaGBxprPllSaaSyZ15v4PwpnSrz7u6le/e6HPt5WSqbK0mkf7JsnoBTcDLLk4mEYWCUqMYSy0qehmi+rBp3EB5o8HOQuWa2RT942o5C4LhF9OcIR+nor05B2ZCB15HHADDf6Qq3I9ny7rFCLifuFA1W02j4ggsFXqPdxVhQWqX/u+yB8tM7p3Zr4QLANyj/JZqgdlH5j7wIPSD2AnEskB6lu5iUaoso4T+PynhsVB6FRIspPTUp80LmU8k/o/1DBtY9OttSeXvBLPdJAVJ2cLN92jO3T0lcJkmaiyiZTykwaxCY8a/5KsxIYbeSebC2ZtAQstevVSAj+GMzvAu2ROASCp6N07TKpvBVdkAZq/gWNBWu+RuAOhxVODVY3oa2QhYpdbKwGrqTrEZoNnvV9TuCE6vEzVbi8e30u4uBkk7OxPvT/ZicnxDQmPr8f2AFJ7vcGveH6Udyz9gStQuYCfsDyS8XSeAadcTYgoWr61tRTFVZYiQgP6QJoqLjrMFmntdtwbSZqe0WhmX3J/X9rtZ1VonwC+yyPAQ/NQ38/Gsr14EjZH6NaMWQ4LMyT2VJdMaXJl02XM
- 2L2A+6Q+
- ZckjT1Jiz/5lzaxHNYMDiZImD+qT2p0hA9+wFdHMYdaJN//MxGz03uOqyLoVsvyePQk/aPM3JolPZtzOXuq3xYLyQpoAwEQrin/SBHT/k7RLo8qH0cOJKgqSHELbyvwYWwt/FwXM1jpzSulC84WTJK8Nuc6CHP09ZqH5ThSksDKQ/Lg7M/AFN4mHRqX2QBEV7ZGbPvITNAOFZ3DLFpe6ksGDzB7ufRSXNwyinApsd73Bw//6ujh0fbnXKDAB21xd6ghzsSg2tFDybapVTJKx9ZgSE4EOIe60OLtOE5qNPrm/3WlruCTrTvV47xoeqa0I6f53rppzUpcoT8Ou+qYDq3FxWI62ub5j9urtoJ9lO4WFF6BsQV0zVJUSB5C9vLmfVD5oU1uXsyr4vlixe68CXtZ9bYLHS1kcytrIWEmQ9R/jOiA1lJYtkhsOUH6f6bmRFhluwfAXaP2tXKWczFudqjwObGEtR8Lc62Y5lVmyn+TVYuOSxhue5kfeVTr9uGdW+SouRiZhdXyQKCCizBzeo2N8ejZ+N/AewUz7vWWq4gN9sy3bZL7pjbcbNe9Skce9vcWAwiDGcA14ZUZ6BIFh+j7A7LaUI92Z0HS7bVqju9d7WBHHOeXMVnBUR8IeuCld9SVxduaOfdL4oTgCsqOPGWdkSl6GIDMz0kN/oPCDtiJ7tIkjismZKRn/FgeKHNGDxq+pzTlvkqLrVAvPPu2CI9C6bOQ==
+X-Rspamd-Queue-Id: 22DBEA0003
+X-Rspamd-Server: rspam03
+X-Stat-Signature: 88jo6i3stxthgt85rq7wiws7qsigfm96
+X-Spam-Status: No, score=-15.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+X-HE-Tag: 1797211004-258015
+X-HE-Meta: U2FsdGVkX1/pGekHi+WrE6G0W3QepFQQvlhX2ibXZfi6/CsXnrV8g0DHs7MbE3hRr7M7BlhG9F3T5Yzkfb8QQgs1iB1ugdEMd8k8Xhrx0qdJguD2BvDPMXbTh5JIwqcCHHEcJFVj9x6oaaUMWa8X2Pri9X30+eQUwW+oG/ccQcxNgI0Yr55nrjrOG26yNNCQEQxkvRsFHcLT4jBbUy0KUAs4Bt38GSBmg8NOFx2N5hRph0TqWters8vfy/IUN7TUS2qr44Ox+Ssr2mGEbapE3W4awTSXu8Y3pb4UAb1uZHTQWqVQRm6G0e0AjXYXy9rLBZhNEOi3m9FZgyKvodH/jz5gp+1M6pm6UyI8UmYeK/TXd/gUQtldvHjk8LGsWzMpJeTUIVL62RuD5iaAQjLFBoLgpsit4SQkvh9n47800qKyuRJoj7kATDpX/NLEY7s5NXrYQSe5qyFN6AHggf7a0/5Km3z7AP+rIDCOjWoqJ1eorVWd74Mj/8q5oXf7F6Sv/O1rEMl/V1YQkaKe5XUF8mgc/KMPzIrWeO5j3bpURQ4iwAxcd50DUlKpqzty+GwYxq/c0WjkoP5OHuPvoNEVnyRIIVwai0h6Oa7rd8sBPMCEylrp0qU7Gj1eB3gZlCYLNSk+xE/rFiczPkJCjvTrXupb0pbA1p33QYAuEhWzA0evxTfQGZF7hK0m9jpMEVfFeexIh/tuIwqbTzIgmbk0GqceMyyyDRJKn3/RfBmiYP1GXZbEZJ9Pem+XrGZC1t6TPCHYq4POJORFHNvqQnDcfAF8tpSKe97/SDMiMaZLKbS7Ku9LCiv/89JSPuHFBkF9WsG9+djvi1XreL/C38jZZKB+NbKjf6aGsogsaJkKe/jeA9PFRRI9+zcX3gJXMc1OA2aAvJAugSB/CP8KXVPgU8ir4UL+8uuHNl7w82vIlC87fHknm+ZNd3v5VHlOJVi8wPTRXz2uNMcY14gLIrI
+ VgUaaXyW
+ vXF41tGRkV+vJrwOoRC+yBRNITJ0yImSHGez6V0wvY2GyoY2oPDJVLoM+hQXI5RU+dv8sYL7xbbzlMBd57PesPVz6Xp18WCNEyZTWoOt2vWDx5qmJE5RvAFUhcdXTGjw8iQb643JLaVtLWin/uUwFdEJBN4qy4tiYm8ZS0o00vJCtaLJTkbgB08WtFmF84JJyg/fzM4+dJarB2Wq43o6nKQdNPq1F4WpIPCdjnP8L4WMSGyfGVtEPN9GUQUVWxtvuhIh/nkf0P0bwTYsdR42U2X0EvkUwcmdBRxj4EXIhBV0mQV2hXtpdX4mjl7YlY7GlmR48O6aQ6u0WyeYqPsHJhsOaNfVkcbEXtXbcWMvOn/ZJvTMVv5vuZsd/2DwDc5zMuNnL6L2slrfnbNrxtqz91KSuw8Ln1WGA4Bggsbon/DXeAxSobPsYFQeuupg3TNDqOVv2gTIWZ/otRX29BtlxxOT0AXqm4XryjqBn/hk0nQ9Ip6A=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -91,63 +126,21 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============5999653936722224670==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+On Mon, 23 Nov 2026 23:39:12 +0000, David Matlack <dmatlack@google.com> wrote:
+> Add luo_track_file() and luo_untrack_file(), which add a file to and
+> remove it from luo_preserved_files, and use them instead of open-coding
+> xa_insert() and xa_erase() with luo_get_id() for preserved and retrieved
+> files.
+> 
+> The next commit lets file handlers make LUO track the file they retrieve
+> into, which adds more users. The helpers keep the key and the -EBUSY
+> behavior in one place.
+> 
+> [...]
 
-> kasan: support shared vmalloc shadow pages
+Reviewed-by: Pasha Tatashin <tatashin@kernel.org>
 
-TL;DR: Nit only: the address-wrap checks in kasan_vmalloc_shared_interior()
-may be unnecessary for vmalloc/module addresses, along with the unused 'end'
-variable; they could possibly be removed.
+-- 
+Pasha
 
-> diff --git a/mm/kasan/shadow.c b/mm/kasan/shadow.c
-> index d286e0a04543..d2781e540591 100644
-> --- a/mm/kasan/shadow.c
-> +++ b/mm/kasan/shadow.c
-
-[ ... ]
-
-> @@ -480,14 +487,198 @@ static int kasan_depopulate_vmalloc_pte(pte_t *ptep, unsigned long addr,
-
-[ ... ]
-
-> +static bool kasan_vmalloc_shared_interior(unsigned long addr,
-> +					  unsigned long size,
-> +					  unsigned long requested_size,
-> +					  unsigned long *shared_start,
-> +					  unsigned long *shared_end)
-> +{
-> +	unsigned long end, req_end, start;
-> +
-> +	if (!requested_size || requested_size > size)
-> +		return false;
-> +
-> +	if (check_add_overflow(addr, size, &end))
-> +		return false;
-> +
-> +	req_end = addr + requested_size;
-> +	start = ALIGN(addr, KASAN_MEMORY_PER_SHADOW_PAGE);
-> +	if (start < addr)
-> +		return false;
-
-This isn't a bug, but can these two wrap checks fail for a vmalloc or
-module address?
-
-All three callers run is_vmalloc_or_module_addr() on addr first, and the
-sizes come from alloc_vmap_area() or the vm_struct.  The neighbouring
-__kasan_populate_vmalloc() and __kasan_release_vmalloc() do the same
-addr + size and ALIGN() arithmetic without wrap checks.
-
-If they cannot fail, could they go, along with the 'end' variable that
-is never read after check_add_overflow()?
-
-
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
-
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/49177752880
---===============5999653936722224670==--
 
