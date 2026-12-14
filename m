@@ -1,108 +1,110 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 693EA606A31D
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 22:29:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E7404606A31F
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 22:29:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JYHejMfK
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UxO6NNmd
 Received: by kanga.kvack.org (Postfix)
-	id 67DBE6B05B1; Mon, 14 Dec 2026 17:29:00 -0500 (EST)
+	id EE1DA6B05B2; Mon, 14 Dec 2026 17:29:26 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 62DC16B05B2; Mon, 14 Dec 2026 17:29:00 -0500 (EST)
+	id EBF0E6B05B4; Mon, 14 Dec 2026 17:29:26 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 5435A6B05B4; Mon, 14 Dec 2026 17:29:00 -0500 (EST)
+	id DCF906B05B5; Mon, 14 Dec 2026 17:29:26 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 232FD6B05B1
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 17:29:00 -0500 (EST)
-Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 84E8F1A053D
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 22:28:59 +0000 (UTC)
-X-FDA: 85544029998.15.97D1B0C
-Received: from mail-ot1-f71.google.com (mail-ot1-f71.google.com [209.85.210.71])
-	by imf03.hostedemail.com (Postfix) with ESMTP id C3AD42000E
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 22:28:57 +0000 (UTC)
-Authentication-Results: imf03.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=JYHejMfK;
-	spf=pass (imf03.hostedemail.com: domain of 3qG0gawgKCGUVNKDZDMDJRRJOH.FRPOLQXa-PPNYDFN.RUJ@flex--skhawaja.bounces.google.com designates 209.85.210.71 as permitted sender) smtp.mailfrom=3qG0gawgKCGUVNKDZDMDJRRJOH.FRPOLQXa-PPNYDFN.RUJ@flex--skhawaja.bounces.google.com;
-	dmarc=pass (policy=reject) header.from=google.com
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 89C936B05B2
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 17:29:25 -0500 (EST)
+Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 9DD671402B4
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 22:29:24 +0000 (UTC)
+X-FDA: 85544031048.14.972A309
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf24.hostedemail.com (Postfix) with ESMTP id BC199180010
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 22:29:22 +0000 (UTC)
+Authentication-Results: imf24.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=UxO6NNmd;
+	spf=pass (imf24.hostedemail.com: domain of baohua@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=baohua@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797287337;
-	b=WeSxodUD3y8Ja5PtKay8irb3QzgaTcoitmoXJhKqUFSGkAbHSv7mTm1kT9GqnE7qUk+ut2
-	1ZtaVLbcSGL3bwrzrjGTRrPRlYJVIGIxq0Z9rxwQaUlJL0AtXEz+9eFy9ZxWqtBd++xdkr
-	RVMGy+I4Lyj+mfMLwqNKW/tjYofEEPc=
+	t=1797287362;
+	b=13qsh74bRa7FbWOFFj9yfgB+B9ioPN0P/9PLkYIZ0R3O71WGslGmkvSKgiCAEagSHo15kq
+	YmykxZTWo15sdhJ2FgdTSNblwap2DiJpBfVzU5aqy+3MZgA+28yGHa9SJCgrr9IY/5kOfQ
+	ghJAqBYV+7Y0aOU4YGfK/UshfOYhO9w=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797287337;
+	s=arc-20220608; t=1797287362;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=oAcEQuwDl8fPmtKbEBfxLSLMhozmuOUPV1YGCG1NpHA=;
-	b=VKmp5lyMj0N0DfGGN30Rbe7MtEI7/splPg+swOzP7bn1xQ9lr9g0y3aVMsVAEY37OorbjT
-	zTNiC9uLO3JlxktEgJKcjyfCcGsxGZwrco59MLW/8Yi5QFrooDgYsua1M7yVOQ+LvA+q2h
-	m+AsH/5uBZ7tvhySMS1MPTIqUNFsNIc=
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=jZI80+xjycIrkt2fTq7YcibMt/LuGgregSItjza9+p4=;
+	b=mWF/aWMcYLJ5MqV2NA3JiKKEJGvtap4n9sEINNn9hA1C8kzCsZNfrnStL1vQAFIg9qPomf
+	9DaMhQbfMlWb3Cf8PhI9zTnitEkS4OHtFTKFVfmvEF9YE25Pvzi51WrFZW+xZzVYgNmxuY
+	vgqtgSz7ZVskBzRiR+UXnYZxCNOIH8Y=
 ARC-Authentication-Results: i=1;
-	imf03.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=JYHejMfK;
-	spf=pass (imf03.hostedemail.com: domain of 3qG0gawgKCGUVNKDZDMDJRRJOH.FRPOLQXa-PPNYDFN.RUJ@flex--skhawaja.bounces.google.com designates 209.85.210.71 as permitted sender) smtp.mailfrom=3qG0gawgKCGUVNKDZDMDJRRJOH.FRPOLQXa-PPNYDFN.RUJ@flex--skhawaja.bounces.google.com;
-	dmarc=pass (policy=reject) header.from=google.com
-Received: by mail-ot1-f71.google.com with SMTP id 46e09a7af769-862b952fb06so16437a34.0
-        for <linux-mm@kvack.org>; Mon, 14 Dec 2026 14:28:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797287337; x=1797892137; darn=kvack.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=oAcEQuwDl8fPmtKbEBfxLSLMhozmuOUPV1YGCG1NpHA=;
-        b=JYHejMfKgmIVPv4HGNVG6HbmZsKwi+HVut9fQcaUb993FmRMjIdWPbXEnI187AhuOX
-         eTNjyBk9GtAzWqdR1v0BEcsnBetsV8wQoJoIrhyBm21rM3O2YJdAxMOK8DHJTejMfSU2
-         3grRInwIhbYGwJEAtZvy4QMCwnoiDZtIt4Sy+HawGYa+vwwwPgiGgIoRMzubdypKYyHt
-         ebaG73tCmuRcQJkr36vAb6AcPqYM51XVWCzAaOnLNKJnKrcNEfSjtPzYgEf6JBdFN7Gd
-         tO898fCiT6vMv2Qfh/4gR3yfEElP495U3pJ0o0KGxbvRmcUjyBD8qifymzSuuMpJ9u2o
-         jzuw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797287337; x=1797892137;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=oAcEQuwDl8fPmtKbEBfxLSLMhozmuOUPV1YGCG1NpHA=;
-        b=RnD55tgk3sXAG4eHTEOCJJ5/1fwIG9CioNmJPanGo1EYm8ph62KrwfvDIbHA98K/YI
-         uag+ADZ7HL1m3rzX4OtQjZAVl4y9hhLZa5zdkufvu0mApAf2ISKBLIasdOHJ+FdY7QQD
-         DDxzUxmzTRDSI4UFZMTSkB+23eJl/77wIY3DYeIPjN5OLzADr9IV+4ig1rqMVrYF3Vsl
-         88I1GHgZrv6xe9NMNbpNvlYadkT5Qkds+gGofSIeFTLFVuHwE7cp4EzmKQFvXHtTUJDw
-         wMg3SSBgXhsKeTgHQzWumS89EukLT8TtXMMEIjmsDm5JFd5+alk8jViaDuUpJjk7ErZF
-         4cPQ==
-X-Forwarded-Encrypted: i=1; AL+hErGJKD/gi5165tETCmOmqBgnQWPOVowEr4WDtqUZOKXRQAO1oxhNcAKUlOzi996HCtRo2jNkqcYO9g==@kvack.org
-X-Gm-Message-State: APuU4Z/Ro04tiASBToBnH28xpO0g5pyOIxbg6qiiRr37s64Y4k880k3n
-	aJsXaZP8fD8WkF15IzOkeLr8uTwVJ919v1DcWbxwV8801xOSgcpohmw4hsUK+ZLk/zK43/xTTwE
-	brQo2QYJSQ4UzzA==
-X-Received: from iocny17-n2.prod.google.com ([2002:a05:6602:c751:20b0:9ea:2162:c663])
- (user=skhawaja job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6820:1993:b0:6de:aeea:5c90 with SMTP id 006d021491bc7-71c62364bf7mr6629113eaf.26.1797287336653;
- Mon, 14 Dec 2026 14:28:56 -0800 (PST)
-Date: Mon, 14 Dec 2026 22:28:54 +0000
+	imf24.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=UxO6NNmd;
+	spf=pass (imf24.hostedemail.com: domain of baohua@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=baohua@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 78C4D61DFF
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 22:29:21 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 288C41F01564
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 22:29:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797287361;
+	bh=jZI80+xjycIrkt2fTq7YcibMt/LuGgregSItjza9+p4=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=UxO6NNmdka79On4Kty0FaMuxgukQV7v440T73I/qMqObQFz3MsnaWR3VqHrr3z9/4
+	 Hm8RsO+v6WYQr9EHJe0JWCAibOx2ewIZXuq+NXWtmkc9VY/+AWHFsGeGQPVnB9JElF
+	 MWOw6pOMMCsZQie36ulXRSoIK4LUmah2tbB3oswRWj8CmKkPlvAoIs7UEHlIXJeb+W
+	 AwJBnZ1is4jhjEpJt4zOE7UwzK6VupNCdO2I4BZ5YeBJO6cfcFteAj/CCeQcba/1H0
+	 Wxrr/Wpc8WL7l/ttK95B5F6f3LasdhqpWEGj7FLCbpjxsIkOrs0enh11YLXt7cqd53
+	 Ll7z+zy74QQDw==
+Received: by mail-qk1-f173.google.com with SMTP id af79cd13be357-93f20c3aaa5so11405385a.2
+        for <linux-mm@kvack.org>; Mon, 14 Dec 2026 14:29:21 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFs603hfez4Rg5Et9SQBdk+BVzHrUFg4Jf7ivX5Pabtr/D+ffVRNAyoWmT8smlitNNSger6qs5a1g==@kvack.org
+X-Gm-Message-State: APuU4Z8d1hyX+RsWHKy8uL/1eCO+eOb1VXVfCYIYZQ7ZjUQHPn/SM7IL
+	jTYaZJwejscDisXp8Ysklkf4hPWHdr3MoY1xJ/HKX82PLoFlWXRkQyYVbFg0T1I2YktD2NKpYSn
+	c570NIkpRclO6iEt9/QPCO81ZB+wFMmE=
+X-Received: by 2002:a05:620a:2313:20b0:93c:c96c:a5a8 with SMTP id
+ af79cd13be357-94caea1ffc9mr29725885a.53.1797287360474; Mon, 14 Dec 2026
+ 14:29:20 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261214222854.2845225-1-skhawaja@google.com>
-Subject: [PATCH] mm/gup: recheck i_size under the folio lock in memfd_pin_folios()
-From: Samiullah Khawaja <skhawaja@google.com>
-To: Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand <david@kernel.org>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>, 
-	Vivek Kasireddy <vivek.kasireddy@intel.com>, Gerd Hoffmann <kraxel@redhat.com>, 
-	Dave Airlie <airlied@redhat.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	Samiullah Khawaja <skhawaja@google.com>
+MIME-Version: 1.0
+References: <20261211072047.1868714-1-chenhongfeng0212@gmail.com> <20261211072047.1868714-2-chenhongfeng0212@gmail.com>
+In-Reply-To: <20261211072047.1868714-2-chenhongfeng0212@gmail.com>
+From: Barry Song <baohua@kernel.org>
+Date: Tue, 15 Dec 2026 06:29:07 +0800
+X-Gmail-Original-Message-ID: <CAGsJ_4wZFARtw3rNtqCbN7dzt=vPUeM3sWeLfLz-hGTg4+Q18Q@mail.gmail.com>
+X-Gm-Features: Aa3M54q7TRsB9ybuDw9p-NpfLrOiI2oE0FV4XE7ssExUSJrxN4Pbh0CoQD2Zr8k
+Message-ID: <CAGsJ_4wZFARtw3rNtqCbN7dzt=vPUeM3sWeLfLz-hGTg4+Q18Q@mail.gmail.com>
+Subject: Re: [RFC PATCH 1/4] mm/zsmalloc: add zs_free_batch()
+To: Hongfeng Chen <chenhongfeng0212@gmail.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Chengming Zhou <chengming.zhou@linux.dev>, 
+	Jens Axboe <axboe@kernel.dk>, Johannes Weiner <hannes@cmpxchg.org>, Minchan Kim <minchan@kernel.org>, 
+	Nhat Pham <nphamcs@gmail.com>, Sergey Senozhatsky <senozhatsky@chromium.org>, 
+	Yosry Ahmed <yosry@kernel.org>, Wenchao Hao <haowenchao@xiaomi.com>, 
+	Wenchao Hao <haowenchao22@gmail.com>, Hongfeng Chen <hongfengchen@xiaomi.com>, 
+	Chris Li <chrisl@kernel.org>, Kairui Song <kasong@tencent.com>, 
+	Kemeng Shi <shikemeng@huaweicloud.com>, Baoquan He <baoquan.he@linux.dev>, 
+	Youngjun Park <youngjun.park@lge.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	linux-block@vger.kernel.org, Catalin Marinas <catalin.marinas@arm.com>, 
+	Will Deacon <will@kernel.org>, linux-arm-kernel@lists.infradead.org
 Content-Type: text/plain; charset="UTF-8"
-X-Stat-Signature: 4oeskrji6ui9ej6pbgjgio9xzmes96h4
+Content-Transfer-Encoding: quoted-printable
 X-Rspam-User:
-X-Rspamd-Queue-Id: C3AD42000E
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: BC199180010
+X-Stat-Signature: wjewsqtaiugg3wtm1z548h55x4cd8s3x
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797287337-578739
-X-HE-Meta: U2FsdGVkX193x0VvplPdBpz/FTqnt5xWM4RkSMj6DTIynNnNm6zHmzxP7V6JGs3x8kHg/U5O55I47XfnhxF9zcvtcJygFjtpnwlxMOj36KESJPip8RaCW8EnPvfoDUJSy9LgqiuSZAN2vNtDdAsI+JFELCHeEEQqkxk2yxQ8VWmicBEGLK1dyFIOOj74gVve05Ge8AcMaH2HF4JQZBotVNzpD+jqOLSkRJpVBv7Ytw5tx8t++qRoISfy4ra0MCcJxfuJrx2a22R0ubtCIpKlfoJMpgNcXbqFaINg72bbQ3Y1BnmQcuMyOzLiC9P8DIWgDvrkH4bxSFBSuGauh3B73A2fDx4IX1p5UD5373r4YMcd75smuZgcsYqy17K0RvlR0V7gguoaDCmQ89yaIjQwii0sgLNosqC5e2Au/nL7zD9/IDQR0Xu4LfWUULfgoHtCY67kIB0Z+JYyCbem3/o8dQon9kryh3a493nDwHSh8vAnHrJkS2A5hTF+Kim5BTeA3cg7xKF7Ag/nVNXIMkFO7aAKPhcSfPn934pqgNXFj57qoKwg0AxQnejmxh8hNxlG44Hj1ieQRNY80K+nwku1/XnDDvV7p+ArXubDz3/+e0i1yuysQTfNUZXHoHTXQq7xFnm+HOqesLaT1/k+DFgQD9AjQ/dETWgfgGOe+k9oCroLmeFWI/j9CioyXEOccPxDwzn2opWLsfU1ZxRR9NQjHFhFghDPt9J1daqlM7ZD4M4N1vYzLZiCKpnwJ7Bcfa2p/KPvXu74urrlHShYuds+VcyVv/PHgg0woTn6D/e1gPW653xRQroDrtd3Ymtp3/F5CORYEDy3aOq05kI6R2Fmxvznm+rWnViSaj4JWsR4MKYq8ux7n4/rnKB/3PbFU2uqnS6SPWPwaKFba9DO49XFCTxG8ov448hOMxhXPwszweYMLZpExaFwhlEtuhjhWnJvrU3ThfIPHS4h1oWzXfc
- MJCANNM+
- Tvh6j5xZwclZLvjDfp9WRJ3LM+j8NFDipj7pfG9BM6N5xVPHJZpe7JsIVOfBPn6G00pgfKTNZ1GWttYpiIWjUp6wkpCMwbL3oYjZ27HVti/LnD1LzFtGnn1AgJH7UcAejBkxWC/jeeNxgRrwWo4eips+e3Yd3SDwBSDdKQ1vssdJJ93I8wbRiBYk6m1P20nufKrlsYuGaBhuwNadlmOOr/ESOyRTpSBTnlXeYhxfwtIRMAQdqFBvAHYfHvkYyD6gTZMDmve8q5fXaDJOeuFjJzUXQwJurTlg8+yd2SEF+gQMBPYmrUN2B65vPlv1noO4ChF+tfsE96NfQxvW5IStYlAQCx8I6CeWccwrW0W7BBnioeudDyBCAscXIYIDhEoyUlf1uExSwCsO2NDhKavO1Xgg9cENkgYSHTaLkzzmKCeJhYlOxq6YvAz8YArNM7ixahUKVg/wDH7jKB6A6TUpV+nS7/s0EJwTPZjeFIA2N7XMIiBe325SIAj0wjFNVx7S5bvzy0UEkyT2cnSfyevErcJeQkAUAMFwrsx/aBxW2XQ8RSGe/kGyUiHndFHFou1OUrNNRNjQxj3wqDqChsYrukS/XzpJXM+v7LtzAwoiaIkQpLo4ZxQL5/p69T1UZzh1d1OMTUp51OKLucMrcwxe87avlB2nj+a/uJ6zfmwWIPpDO4JYty7ziUJ+v8xdkpgskE1aRJYih97J7uKPOKVU4CXdVQ6iKnuuvsngcRlfS5SgK+EpXPmAdhubBRZnf2vkl+/Xp+LxNfoUZ/3COJa9yWmrlUvi5YsPcuIlgx7nNPPpkjk2WEbCrWxn6824XnMJbP2nL5/tI1Io3Qjk=
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1797287362-597123
+X-HE-Meta: U2FsdGVkX1+0Tx60A8/Vc4JtxE2qHdj6HJEL9c3KDXmp6ad1DFtO2h8VLFVm1Bt+ePlPQCn4DLrxsHuizBHkQFuRk6bJvjS5k8lUM40RNWTPd3NbL33Qv8wUHbMv8K9m9ylMQrMHdckV2x7emc7CH2gu9Wu4qzPE7da1c8z47wFwz7mHHv5GX4WPWO2VV18If8XQ19Wcv1g49BtyhVkCtz8xOxGxlg+UXbU20yCN0qGoloXG1IbK4XW9EcOfhuvekZSLVcthCJ1iYfIobSctQKne2WOR8V4zW1+ng8Y5LCIBXS0LqENesqlaYd1h3dJNxLwvQwZZR2T6ettUsMYTQD5hkD4CBjGjhH9bSYJrrhq3tIDeLpMUm+MYUp6270o/0x2fxNmQna++g9b7ygVQzcv7mYZYWyvtG/P4Veq5y5Zm01UAXM3cCekWdcFW7m4dBoV1/O/dui47E+KBdVZlEWsO6t3M9E/zI9QntqbEJr9gf8RNc63xyoRbNbzlurx2LivnQVOIw6tsx0nSdtKV+0hEVYAl7f/tVqJtpT+s45mlQIx6BCJEtBXvAnEfy4Nz7759E1Eq//Yz7q+tvquyRVf7wwNHwVLRFQyEERUgdbgJEUOIaEYagUwpFziqTtnvTIfZvtQr455C/o4snnoCOF4tqfkmHkh7kpRfRiMwvesMEMdFr0VPW5os7FewzDOfSJlRuKlYT35SmYP96WxV9qWFobT10D7q+m144tj3/jGUYAioCwiG5pL/WQkTphb/9haGNAZ0FGEJMf0JH1ckVMCovUiLuxi4WbFAfKapGyIE7AXSXWyothaIuNAEG/AgfFjFcD6hKpCvrY8QHKz2e3N7pfJqRWa42qun9wZTVkW/aNergUG4t93olsApn5fRYfAwIVXDLPcGjFphQBhj74MdvKkKLsMqAcqKMv8snt1wcVqPjP1Wi96PP0R09fMZvfczD7seOpSChY5xjYi
+ mfrYjfZO
+ M3M0xYhu7e2bAfpGeS7p7Cw13QmQ/XTlOHo2cDhcRc5Ua82LuAwIJa0bQj4bQuJZ/aOKBHl5MatPaZ68KIKJZSIsp2hOC2ki1Z+kzclYbYsFDdP3PZD3Vc2Qkky3f2KZIP8Ax64ZkotGgQzeRCpRhlYt1EhbvjeSaJvw+NbKqn3hg+95T35i3+9H9TyyRuTcViSVDej6rzrs992B1RnpWI/JoaOse4NvzBJ98zjQHykV7Xs/cLQxZbcuInzZAvTTkxVRkxZ5nZsRJ0SqG0+al/pWbZRk66Sd+3nXtvq/dw2tGKdP9Y8aIsAOTaOGTLQtlM9bcBSbMSByGcTs0EdIPr1xkY5auSxV/CvuhBD0XveM96+O02xxdJZbbZp+TYTSg+qHPAZx75Qq0lAw5soNp/AX7uRqGNGAjnbwAsojWbZ2Zs/mCST/BxDhgIyJXXQL14e6sXVeuH0p93Ui9f/VWw9sqEanbwDsTctY71vu/tBVmX3oETCEne8wTnCHqm7GnW1ycHLSOsvnjVeNsbXlGyWgnNSWx7/0AltZzmPdab9EvrQkVwSW4GlkXHplIEfYp+e1rDxfH4sSCnyR1XF+LnWkMBnNJhCKdJe1c1AgeMZlikIgXqosLjfuQcA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -111,51 +113,65 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-memfd_pin_folios() checks the requested range against i_size once at
-entry and then walks the page cache without looking at i_size again. If
-the memfd is truncated and the same range is filled again with
-fallocate(FALLOC_FL_KEEP_SIZE) while the pin is in progress, the lookup
-finds folios past EOF and pins them.
+On Fri, Dec 11, 2026 at 3:21=E2=80=AFPM Hongfeng Chen
+<chenhongfeng0212@gmail.com> wrote:
+>
+> From: Hongfeng Chen <hongfengchen@xiaomi.com>
+>
+> When munmap() unmaps the swapped-out pages, their swap slots are freed
+> as contiguous ranges:
+>
+>   zap_nonpresent_ptes()                /* contiguous swap PTEs */
+>     swap_put_entries_direct()          /* contiguous slots */
+>       swap_put_entries_cluster()       /* contiguous slots, one cluster *=
+/
+>         __swap_cluster_free_entries()  /* contiguous freeable slots */
+>           swap_range_free()            /* (offset, nr) */
+>
+> swap_range_free() then notifies zram one slot at a time, and zram
+> calls zs_free() for each slot.  Each zs_free() that empties a zspage
+> frees it and updates pool->pages_allocated on its own.
+>
+> Add zs_free_batch() to free up to ZS_FREE_BATCH_MAX (64) handles in one
+> call.  Empty zspages are freed together after the last class lock is
+> dropped, with one pool->pages_allocated update.
+>
+> Move freeing one object into __zs_free_one(), shared by zs_free() and
+> zs_free_batch().
+>
+> Signed-off-by: Hongfeng Chen <hongfengchen@xiaomi.com>
+[...]
 
-Check the folio position against i_size under the folio lock, next to
-the folio->mapping recheck, and fail the pin if the folio is past EOF.
+> +#if ZS_OBJ_CLASS_BITS > 0
+> +static __always_inline void zs_prefetch_obj(struct zs_pool *pool,
+> +                                           const struct zs_handle *handl=
+e)
+> +{
+> +       unsigned long obj =3D handle_to_obj(handle);
+> +       struct size_class *class =3D pool->size_class[obj_to_class_idx(ob=
+j)];
+> +       struct zpdesc *zpdesc;
+> +       unsigned int idx;
+> +
+> +       obj_to_location(obj, &zpdesc, &idx);
+> +       prefetch(zpdesc);
+> +       prefetchw(page_address(zpdesc_page(zpdesc)) +
+> +                 offset_in_page(class->size * idx));
+> +}
+> +#else
+> +static inline void zs_prefetch_obj(struct zs_pool *pool,
+> +                                  const struct zs_handle *handle) { }
+> +#endif
 
-Tested with a reproducer that truncates the tail of a memfd and fills it
-again with fallocate(FALLOC_FL_KEEP_SIZE) while IOMMU_IOAS_MAP_FILE maps
-it into an iommufd mock domain. Without this patch 121 of 2000 maps
-pinned folios past EOF, with it none did. The iommufd selftests show no
-change.
+Please avoid this kind of microarchitectural optimization unless you
+have separate performance data to justify it. If it does provide a
+measurable benefit, it should be a separate patch.
 
-Fixes: 89c1905d9c14 ("mm/gup: introduce memfd_pin_folios() for pinning memfd folios")
-Signed-off-by: Samiullah Khawaja <skhawaja@google.com>
----
- mm/gup.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+If we drop the prefetch optimization from this patch, does Yosry's
+patchset [1] already cover all the remaining optimizations?
 
-diff --git a/mm/gup.c b/mm/gup.c
-index ace9e6832a39..4561089261a0 100644
---- a/mm/gup.c
-+++ b/mm/gup.c
-@@ -3702,6 +3702,18 @@ long memfd_pin_folios(struct file *memfd, loff_t start, loff_t end,
- 					break;
- 				}
- 
-+				/*
-+				 * The memfd might have been truncated after the
-+				 * i_size check above.
-+				 */
-+				if (unlikely(folio_pos(folio) >=
-+					     i_size_read(file_inode(memfd)))) {
-+					folio_unlock(folio);
-+					folio_batch_release(&fbatch);
-+					ret = -EINVAL;
-+					goto err;
-+				}
-+
- 				ret = try_grab_folio(folio, 1, FOLL_PIN);
- 				if (ret) {
- 					folio_unlock(folio);
--- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
+[1] https://lore.kernel.org/all/20261211163954.2782889-1-yosry@kernel.org/
 
+Thanks,
+Barry
 
