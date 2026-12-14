@@ -1,104 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7FBA2606A31D
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 22:57:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A4714606A31D
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 22:58:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HAkCYEyT
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PIYnmdUH
 Received: by kanga.kvack.org (Postfix)
-	id 9A66D6B05C2; Mon, 14 Dec 2026 17:57:16 -0500 (EST)
+	id 7370F6B05C3; Mon, 14 Dec 2026 17:58:22 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 97E786B05C3; Mon, 14 Dec 2026 17:57:16 -0500 (EST)
+	id 6E8506B05C5; Mon, 14 Dec 2026 17:58:22 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 895B86B05C4; Mon, 14 Dec 2026 17:57:16 -0500 (EST)
+	id 6266E6B05C6; Mon, 14 Dec 2026 17:58:22 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 5CCA96B05C2
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 17:57:16 -0500 (EST)
-Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id D3CFB1202EB
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 22:57:15 +0000 (UTC)
-X-FDA: 85544101230.30.6E4EF35
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf06.hostedemail.com (Postfix) with ESMTP id E2B89180006
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 22:57:13 +0000 (UTC)
-Authentication-Results: imf06.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=HAkCYEyT;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf06.hostedemail.com: domain of yosry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=yosry@kernel.org
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 3F1C26B05C3
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 17:58:22 -0500 (EST)
+Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id BBB21A8656
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 22:58:21 +0000 (UTC)
+X-FDA: 85544104002.13.E30E601
+Received: from mta0.migadu.com (out-62.mta0.migadu.com [91.218.175.62])
+	by imf18.hostedemail.com (Postfix) with ESMTP id AE8851C000E
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 22:58:19 +0000 (UTC)
+Authentication-Results: imf18.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=PIYnmdUH;
+	spf=pass (imf18.hostedemail.com: domain of shakeel.butt@linux.dev designates 91.218.175.62 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797289034;
-	b=f7ImZGDwuwxuxOeDc8w/8TJpTsSRFu0J7y9c4nK73myoKxr49uuuj+JsPP097u3JfZdbfE
-	KUS8A7dADcns0rkWtoU/JB89tQvnPus+K5ABgAE40tPMuhWS+CqeDlOWGPfF/7KBxj5c1N
-	F0Hyv8u1ZlUkUcT7IAxgD5Yh6Ls3LBs=
+	t=1797289100;
+	b=Tmb9XUq4mC3eXFx+Zj4KcZu7m68QuYxeg8cjSKc0Qi1ik1j4M+iuP2leogvqmdqRBts0vA
+	O8+/AXfEDdtxD6TM3ocEXsch3OXRZdNkR2WnUwKv2I4o1N0r0Y16FTYnoTIVmnR7+JuUY8
+	fJQW9c+e/pJokqmJw5d4ug1Nz6OuTwM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797289034;
+	s=arc-20220608; t=1797289100;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Kd+kYCGo9lFewPGoEyvL4mvdfi+tC8wEdWvZxYz96K8=;
-	b=rPdyjB634BN4lkC5k5fvSj4taxAmDv5iW4gYumJ8diZCKXMwT+GjiriY1Tto9T6Ckj83iE
-	CE93ujeAOWaeneI2Ark3hJVlZFqhEouc4av/scJqi4FnkpWpDLkOSi7w7jYUX8rJmRD7s2
-	lkh8EqSRqgv/QkufviCwex6P2HwnnhA=
+	bh=9N2LQDAGHryv86tTbIZa8fuyRHnwZv4BaX6jVv+UxQg=;
+	b=vpcycEiSKe85hROpkpnb7IkkSuyMFikC7B1PxOXe69vW0wMInhiJrOil9zTYCc78dV1/dI
+	odVF92BkVghtoG6iTLJORKzERMveIwCb7jBe+sLb35kOOHBVsUu72bJpOS0eDFsvXLK8Zh
+	Dwj3mo/gRdu+q2Y432C3tGGtOCyM/Mo=
 ARC-Authentication-Results: i=1;
-	imf06.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=HAkCYEyT;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf06.hostedemail.com: domain of yosry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=yosry@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 449D34343C
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 22:57:13 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 20CE51F0156D
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 22:57:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797289033;
-	bh=Kd+kYCGo9lFewPGoEyvL4mvdfi+tC8wEdWvZxYz96K8=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=HAkCYEyTD/VmRJXXyMe5Cyjckgx6uAI86xRylmOfEtfcEz65z620kwoGdeHFiyNHD
-	 mSuMst52yfSbNYhhDWLGziDC5kOib1wP0IMnJWzWjpcNpq6y7wZnlwP9lieMfIS+sn
-	 3njs72QqnQKU5MxlE8vaWi46TFNNkUEivcRmpm5aBkaYwzCbbWXIMq/MNg3ecQ+IvW
-	 pON/G5ZJxi4TBB73V9/HDp0ybDEJ46/tq36TvyOJj9L2ymoZ+ehhik8yvWbmWgmMVc
-	 7tHKpzz8NsZZOCH6Q1txl8LU429SNnTLTEh8pSe0KecdW0H64AKqsTLLMLmtejJ1Dx
-	 xfQZbMA7xO3Sw==
-Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c521de65d01so30921166b.1
-        for <linux-mm@kvack.org>; Mon, 14 Dec 2026 14:57:13 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFf4b6D6afgKb2SXwqNrt4OHBhF7Zmbwbh5M1Py1hqmGbR9YXnz0LbA+ho1HvNTFCWgJ2qGNTKg9w==@kvack.org
-X-Gm-Message-State: AB4q+uGedvbAPm38y7++Ati75YYThUQ+SUwBzQjpzdvxyl4TDx4NFVME
-	PuHgmJ9eqxnVBj/YtybMFvkJHm7yKEy+i7pS45oTumAyjAUL8/YNEf7G9vmHFWRZt2RxdKQSQdT
-	9nxw9djrYhsXJBoCX/zPAuVJtKl2bzFM=
-X-Received: by 2002:a17:907:3f0a:b0:c51:40e:847a with SMTP id
- a640c23a62f3a-c564ae9ec85mr33988766b.0.1797289032091; Mon, 14 Dec 2026
- 14:57:12 -0800 (PST)
+	imf18.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=PIYnmdUH;
+	spf=pass (imf18.hostedemail.com: domain of shakeel.butt@linux.dev designates 91.218.175.62 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=J7NbHbIpbn7k7lpMZUhGvEefWdVlYql6QS7fVHB0y3Y=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797289098; v=1; x=1797893898;
+ b=PIYnmdUHl4sMWbMtzs9c5KRcaWrXSzQ8OgNcuNOxCf7CwccAH8+keryZ7kRWgmcM99TNLj6P
+ RvlsLzrM4JL0+UDYVegh8yTOuyh6eS2C9SN3jrv9EVl/XDqhdRTQ6gEVe+Yoeu5whXnvuaxih5D
+ jBhihKc96M9QiZlaE/+3grwQ=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id 0f75c8c925c9ce32;
+	Mon, 14 Dec 2026 22:58:18 +0000
+X-Mizu-Trace-ID: 0f75c8c925c9ce32
+X-Migadu-Flow: FLOW_OUT
+Date: Mon, 14 Dec 2026 14:58:16 -0800
+From: Shakeel Butt <shakeel.butt@linux.dev>
+To: Chris Down <chris@chrisdown.name>
+Cc: sashiko-reviews@lists.linux.dev, 
+	Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Muchun Song <muchun.song@linux.dev>, "Harry Yoo (Meta)" <harry@kernel.org>, linux-mm@kvack.org, 
+	Tejun Heo <tj@kernel.org>, Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>, 
+	Hui Zhu <hui.zhu@linux.dev>, kernel-team@meta.com
+Subject: Re: [PATCH] memcg: mark the CSS_DYING read in memcg_is_dying() as a
+ data race
+Message-ID: <ayBznxHMi6BUPFsh@linux.dev>
+References: <801e4a5faf956d31f851f91f11804f0f85534c93.1797189982.git.chris@chrisdown.name>
+ <sashiko-outbox-269358@kernel.org>
+ <ayBZyjb15ml0JZ2j@chrisdown.name>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261211163954.2782889-1-yosry@kernel.org> <20261211163954.2782889-10-yosry@kernel.org>
- <CAGsJ_4w2AfZzszZ65fnSJbXmt9bCDLnv6zxn2MTa7ug923MMcw@mail.gmail.com>
-In-Reply-To: <CAGsJ_4w2AfZzszZ65fnSJbXmt9bCDLnv6zxn2MTa7ug923MMcw@mail.gmail.com>
-From: Yosry Ahmed <yosry@kernel.org>
-Date: Mon, 14 Dec 2026 14:56:59 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zNCy_y3mHQyjbEumHJHj5amrPceLHEdQAh2HOfpoec4zA@mail.gmail.com>
-X-Gm-Features: Aa3M54qk4MSssCWN7gjdOon8jzgCjrX0GO4u7GJX71srHo6tB4o09YWSH_uIqM0
-Message-ID: <CAO9r8zNCy_y3mHQyjbEumHJHj5amrPceLHEdQAh2HOfpoec4zA@mail.gmail.com>
-Subject: Re: [RFC PATCH 09/10] mm: zsmalloc: batch size class locking when freeing
-To: Barry Song <baohua@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Nhat Pham <nphamcs@gmail.com>, Minchan Kim <minchan@kernel.org>, 
-	Sergey Senozhatsky <senozhatsky@chromium.org>, Hongfeng Chen <hongfengchen@xiaomi.com>, 
-	Hongfeng Chen <chenhongfeng0212@gmail.com>, Chengming Zhou <chengming.zhou@linux.dev>, 
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-X-Rspamd-Server: rspam04
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayBZyjb15ml0JZ2j@chrisdown.name>
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: AE8851C000E
 X-Rspam-User:
-X-Rspamd-Queue-Id: E2B89180006
-X-Stat-Signature: x39576ut9hwq8zzb9jkztje94af6acjg
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+X-Stat-Signature: rwi4hwwrhbegf5ahdcdeix5ygzciiqa4
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797289033-246886
-X-HE-Meta: U2FsdGVkX1+tZEh6K6wNjF0s7mtsQD7BBPYNsOslcpDO/v38GZC8LG4u6PBnI4jXgc2ipZLHpKjYX8qjJHa0l/t3cc3jWNYwivJ+oAQ0Mlzz0zO4+sZ7HEdeXfmnllM9y/4DKB2I6dkwvf72nWT1Nt5nQLVqAMJs14qi606LUNJd9iLIpehODjruiZ7SFoP902ORcoIQCQ2j/Hme1vl1dBvdiDf5+rg5ZVFJSlRP8vew6uYsacPf+fB0IcPDnldSDhN2RmHVqsVg2oxOqUD66ZJ6ufXkD48jEtQVuvwm4GEX3glPBiqpWk6KIcpVVxJY6FbMcnEV7GDzpclbizSCaJPlYfeV4cn3c2VigVmmw22ieN3RZnwbJhL4HzK7cR9z3uH5tXXLtnTikgb7Ipl/SLQ8DMIqqJiLlnEaXjTCbR4Fy/MyFBj49a2wQ0O8Y1LjfO/yx09yrSJC1WZzwFKjr7Da8A0TiiM/7+vRv+xMMl1AlEejo+jzJQiD6KduMhdA9QLkDVmGeaVPEePxUgxYGZ0HQRibq7nYVqm1dhiDvEWyxEv1fcS/zp7yKhZclan2AqFt69+0Nce53ksqsq+uIns5JqJ0+WxI6FswPinvk1XaU8DOQL+Iqrsaq0fD7+P3vO334xAD04YvIC7Kqjb4gNgBZmv3AIK2OC3W40qA5TY5uAqCSpb42Ub6oqS+zItehkqNDgLPsl8RUMgqpSj26Ah1NT3vdyO/pjsPrudUBvN6O3VT80R+qeK82ifqkclWbtWnoE+NAJ4CVDQPX10sCkL1uMl/2AZqabDjIGr23qqBt4OAi26RwOESfO+AyPwbIlo20uKBDkjcJYHnwXqA17IuUVZ0LS7xrcQW6OZjzk+QcPEscXMyDiK2+rwTpoIwX6q3HYLs29Skxq0ANZXq5AgiENSo+tkHE3hK1tqqeDrdTNFuBccM7jN3TK0OP5SGG94vhJrofbFwYU2c7ik
- Q0qRLZOM
- 09LdQccS6pZrP31UQ0wEmKd3uXAMU0b0/3/Q3VJWL6iYoIeqoJIVdJXTbR1/gK7MRGo+r2/hLhOuZ4L3oHqTIaRv+9BtVEyEq0BOtbmXtTp5mB4xXFZWiwKnkcwY6eErDpYXf+nFqXPlD2Hui9leg5s6Z2FlvjyKQx4LBoRsi6VUQf72LsjDnf1K/8oLt754/cqjh2um991KyItykcG33aryQ73fIB4B/6qFVPpw6gAKg4c7PSxzjblJtNA3k9/09Py9WojcZXROgKutNdTf71KBiXAp7jVqLAMdSXBl22saGUwJhjD0yBHzRwWHNWjG6EhHifCDejbgBKKBDYmpnMiTxUeJuRXpje+oERdmG3vPObPrZxFGxHZcmYneczRkl5izWAvyXONGu1BlekpUnBKvXpIOJAbQ/2NRm6N5vo68dZY1OFlJ0KSGIDK36BFSExaxuURq186dQUY1EeKowk+l6iBhaET3+IZNFEWot0DKIdBuT/B2VXX/Z926Njr3azZ1u
+X-HE-Tag: 1797289099-741473
+X-HE-Meta: U2FsdGVkX1+MukWInUh0xxzlbgrPHq7zAB8CquKdxhqB5KOHLlRAzElP6BRv7ixhNC4Vi5RkQG5iHkxbWKXw/gpYGc4xzJpkomLVkt9aeOiddLuNRQMrzgkVlUwKVp56+CTdALZM756AbwCpmLVhJ2nXdt+ujudZG/1DOtwZqTaGN80TaxuXckuXXSO6ZRbVaX6BwiOx4vkFmPSLQNvBFRtCwBJyqo9GLUaKYelte4FOizrd8SzLGOwBsnOl34Avnw44SS3x+hLzCP0m4qzNKaDT5gQ9MTgXegGAtKVjLATDcOm9c4yvUqn3HOWlM3liMvifYgYBemKE8ORLV5X2akIz0ykkqZZeh8F6iz95Ga+W5b3C7XiBnk7usOG0S7S98jbIXpz8bXFuZ8LDyb4vpSMh6b/PE8M0IMCV/P681gkgzNo6/oGv3eC/nRPVWDT7IJlpPDVsY3PZLrIAmGWFgiHInu70txMPzZfmlrDd2CiEu1xoTE6VJVDGdEiF6RuunKJYOsJYEaJ4vivb8LED6bzXGrjVgDcGPFJChlRccYxjkKKutj8az1jcbeTqpUmgjwsT3isd35w9ZAemJtdSSCH2vwaXenMJYEpDGd41yreOmKX6l0CFNjYj+HofVWJHqIt5uE2DetTBXXgMFRcRPVvEjpzbebMRugi5HA3NosF9PIdLDRU+FvUf0gQC+m9X55outJu7ChRV5HbczKkuLIXRXxt23NMJUJob1hhdJk8HLK5IQGNN70KVmu5pidUQGbp2jAZP8V5VMIEhkyf0Tah0q4wJFjzsEMYTzOKRm2p17XCK8TOtxqITM2n+KSamHgCWPmhZto2HBxaKARdSPDN2H5oReIMaGz8pM2GeK5IShUPC/mnrwX+iXTmiiVSDuAM19RBT1XuabRktNwW7N4dfVw4G5b9zjjTZILYBG62aWP1xklQRdlQHnCXerFbPD4xJ9sNIxZAixg8hodk
+ sVj3HNig
+ Bgh5UYBwfG2OPlI1y3brqadZ5wrthkztDcgMAReuZUL9wCODzV7ojo9FzDlkfpVW6d6YGQ0At/m2OqJBZb0sHDoKRskEN/VsPIUxOKu5xrU1b/73NeOBytPE3dAj8Z631ENLnlUbibl9dw7Lxcynjph9KThV6hPXHOovZPD+ytWfs3o03XxMT3UjtsB3GZlyMzin2VV9IJsYjSaJGJilD+VD1j82jsukqMKtGzmuOhMHlIExUIEc/Tgw/Ia5TirdnHGOvnvUH0kMqBXREXXT/9XPfvRoP6silDC6oTDzbRyLiM7q4ONL1HLJW7sMLa4BOF0gBNU7JoqxMuTCGsrij/hdhXPyuosIMhYhNvwSMc+MVlVeUm4vNPh62V239Z18D7EQl3QeoQ1F2DuZithELHZP57g/qSnmrHWlkLtBdqt7SrfeMXEnMwFpkIN9eFmnhcXFeU0qlNrJDhCcB+Uv5X1x0y2huEO3JU8yh24D/3z7AQGvhogt4EEYvdgh2Dnijv6UlGcflPH32RQheHaVIDFTcrclLR0OB7b0lHhKbMJ3E5Uc=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -107,78 +98,45 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> Hi Yosry,
-
-Hi Barry, thanks for taking a look!
-
->
-> Hongfeng and I actually discussed this approach offline quite a few
-> times, but eventually gave up on it. The benefit could be highly
-> dependent on the actual distribution of size classes.
-
-I was aware this might be controversial, and this patch is a large
-part of the reason why this series is an RFC.
-
-> In practice, we can have more than 250 size classes, and I'm not sure
-> how often we would have meaningful opportunities for batching. If
-> the objects in a batch are spread across many different size classes,
-> we might end up hurting performance due to the sorting overhead.
-
-The sorting overhead wasn't too large in my measurements, but I
-admittedly didn't measure the worst case where every single object is
-in a different class.
-
-> Besides the approach you've implemented here, we also discussed a
-> mechanism similar to the lock batching we do in the LRU code:
->
-> /* Don't lock again iff folio's lruvec locked */
-> static inline void folio_lruvec_relock_irqsave(const struct folio *folio,
-> struct lruvec **lruvecp, unsigned long *flags)
-> {
->       if (*lruvecp) {
->             if (folio_matches_lruvec(folio, *lruvecp))
->                  return;
->
->        lruvec_unlock_irqrestore(*lruvecp, *flags);
->       }
->
->       *lruvecp = folio_lruvec_lock_irqsave(folio, flags);
-> }
->
-> But I wasn't convinced that this would be worthwhile either. For
-> LRU batching, we tend to have good locality, so consecutive folios
-> in a batch are likely to belong to the same lruvec. For zsmalloc
-> objects, however, we don't have much empirical evidence that
-> consecutive objects tend to belong to the same size class.
-
-Yeah I reached the same conclusion. Without sorting, I don't think
-holding the lock for consecutive objects makes a lot of sense tbh.
-
-> That said, I'd be happy to see performance data from real-world
-> workloads demonstrating the benefits of this optimization.
-
-Unfortunately, I don't have any, and I don't think I can easily
-collect them. This wasn't motivated by a performance issue in our
-fleet, but rather while doing some performance measurements on
-batching the store path I noticed that there's room for improvement on
-the freeing path. If people don't think this is worth it I will
-happily drop the class->lock optimization, or even all the zsmalloc
-stuff.
-
-If people are interested in testing this to check if it actually
-matters in real-world workloads, that would be great of course :)
-
-> It would be interesting to see how many distinct size classes we
-> typically have in a batch of 32 objects in real-world workloads.
-
-Would that be something that can easily be collected on Android by any chance?
-
->
-> > ---
-> >  mm/zsmalloc.c | 128 +++++++++++++++++++++++++++++++++++++++++---------
-> >  1 file changed, 105 insertions(+), 23 deletions(-)
+On Mon, Dec 14, 2026 at 09:04:10PM +0000, Chris Down wrote:
+> Sashiko's reports are all fine and don't require action, this is still fine
+> to merge.
+> 
+> sashiko-bot@kernel.org writes:
+> >Should css->flags be marked with READ_ONCE() and WRITE_ONCE() in cgroup
+> >core instead of wrapping memcg_is_dying() in bare data_race()?
 > >
->
-> Thanks,
-> Barry
+> >Bare data_race() only suppresses KCSAN without preventing compiler
+> >optimizations, which is intended for diagnostics or heuristics.  Callers
+> >like get_non_dying_memcg_start() and __lruvec_get_live() rely on
+> >memcg_is_dying() under RCU for stat redirection and live lruvec lookup.
+> 
+> CSS_DYING is set at least a grace period before the memcg is reparented.
+> There's also no repeated load for READ_ONCE() to protect. So this is fine.
+> 
+> >The underlying race comes from plain read-modify-write updates to
+> >css->flags in offline_css() and kill_css_sync() racing with plain reads
+> >in css_is_dying().  Wrapping only memcg_is_dying() leaves direct lockless
+> >callers like __memcg_list_lru_alloc() and css_update_populated() unfixed.
+> 
+> Those don't go through memcg_is_dying(), so they're separate from this.
+> css_update_populated() is smp_mb()ed. The list_lru one can be marked
+> separately in the same way but it doesn't block this series.
+> 
+> >Using READ_ONCE(css->flags) in css_is_dying() (and sibling predicates)
+> >paired with WRITE_ONCE() on css->flags mutations in kernel/cgroup/cgroup.c
+> >would properly mark the concurrent accesses for all callers.
+> 
+> Every css->flags update is done under cgroup_mutex. Also see previous
+> discussion of this here [0].
+> 
+> [0]: https://lore.kernel.org/r/bb111514d227930662791327906e8d6d@kernel.org
+
+One thing I noticed is that if you include your reasoning in the commit message
+or the comment then AI / sashiko usually don't complain about it. It definitely
+cross checks the reasoning though.
+
+So, here if why READ_ONCE/WRITE_ONCE are not needed is in the commit message or
+comment then I think sashiko would not complain (unless it finds holes in the
+reasoning).
 
