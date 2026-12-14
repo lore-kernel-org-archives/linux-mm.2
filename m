@@ -1,94 +1,96 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 15FF3606A336
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 08:41:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C1219606A327
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 08:52:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ZQXjGjW3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=apRrrPa4
 Received: by kanga.kvack.org (Postfix)
-	id 35C326B05B2; Mon, 14 Dec 2026 03:41:18 -0500 (EST)
+	id B168B6B00EF; Mon, 14 Dec 2026 03:52:24 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 30C916B05B3; Mon, 14 Dec 2026 03:41:18 -0500 (EST)
+	id AC7026B05B1; Mon, 14 Dec 2026 03:52:24 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 2496F6B05B6; Mon, 14 Dec 2026 03:41:18 -0500 (EST)
+	id 9DE086B05B2; Mon, 14 Dec 2026 03:52:24 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 006116B05B2
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 03:41:17 -0500 (EST)
-Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 08EC3802C8
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 08:41:17 +0000 (UTC)
-X-FDA: 85541944194.03.E85845F
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf01.hostedemail.com (Postfix) with ESMTP id 32CF440007
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 08:41:15 +0000 (UTC)
-Authentication-Results: imf01.hostedemail.com;
-	dkim=pass header.d=linux-foundation.org header.s=korg header.b=ZQXjGjW3;
-	dmarc=none;
-	spf=pass (imf01.hostedemail.com: domain of akpm@linux-foundation.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 80A5A6B00EF
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 03:52:24 -0500 (EST)
+Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id EA813C0257
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 08:52:23 +0000 (UTC)
+X-FDA: 85541972166.16.643AC33
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf11.hostedemail.com (Postfix) with ESMTP id 5D5A24000C
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 08:52:22 +0000 (UTC)
+Authentication-Results: imf11.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=apRrrPa4;
+	spf=pass (imf11.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797237675;
-	b=IwXWbSw0C9kpZa7cg1u3pmD/CMnaPD3D/opgz+yeXXYjMn9q/cals3ExEnU2NJt8nQQ8tq
-	eO1+C9j3X2BBM+P2Eo0BspeNNdgNCOgr3VMc0CSxT4OvHGKA+hyy9bePjkCw7ZKHjbTFZk
-	pI6E2uWpgROHvdi0/FLl8ERU/XaBzws=
+	t=1797238342;
+	b=DPL+UFp23TEFvkSfb6It/qMhpy+gT7oF5y+vupfCt5gVvX0fwIPQUa7ay6kBGAZ9VqUaWU
+	w0tdv3H2slPxKjZubD5nZYurwnD+anhm8K95Q1YafXu3eI0TX/039IFhIV+eV4aCqGWypV
+	4Bpkf9YT9nl1v2mphGxyhaY8sV+h3Ww=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797237675;
+	s=arc-20220608; t=1797238342;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=FcoLlgcaQ6fJOwmvvEFwuxqPjsbWM0cTenEXmPlpipA=;
-	b=wjkCLeEdz2+ycat2OtXSOCkqR926eeq5rfTpohMS3e8cBgHO1Bdqxo9Gpz71vC9z473k5K
-	ZJWf6dW/R8oIIsiATSZYGISTX+m+UIKp8sAiaAIV/ljgeWPrH4TxmJhNJkRko+7CM08XKf
-	W3sMBaMt5ssF92iID58QraKtDeLj17U=
+	bh=j0rCrVZe+xMNhsd6yJgzaOmGHyoNXFpvdnC1J56IT3M=;
+	b=Cyt/DCFpUIDjm0WjdZ9davTgh/WcxjHDkos5a1S130GaxToxvSjBP8+PoUjsFGVo90o7Ep
+	PTazXgqxUWWtt+q/7GhzNTmC08xgbk8Q4BNBNXOuO1+GchCBbPFmH51jXHsHKy2LcCkQvP
+	un+KsU472vpnZ61Z/d0O4xd7n5FfJvI=
 ARC-Authentication-Results: i=1;
-	imf01.hostedemail.com;
-	dkim=pass header.d=linux-foundation.org header.s=korg header.b=ZQXjGjW3;
-	dmarc=none;
-	spf=pass (imf01.hostedemail.com: domain of akpm@linux-foundation.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
+	imf11.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=apRrrPa4;
+	spf=pass (imf11.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 9962B61D4A;
-	Mon, 14 Dec 2026 08:41:14 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C6CB1F00936;
-	Mon, 14 Dec 2026 08:41:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797237674;
-	bh=FcoLlgcaQ6fJOwmvvEFwuxqPjsbWM0cTenEXmPlpipA=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=ZQXjGjW3ePg0k23K97vd1hvYuerrPyUDojh+WHUztwy7GhDZyG5toGyRfMxcRRZIg
-	 ttx+KZT9hE8houhkJvDm3BXXM3f+2D+0zUUjjBdux38f+xGW36DvKds82MtMoRL6gK
-	 LrlIBr/60FgYCqp0CEBAYbeTqBt4qieAOI1OniGU=
-Date: Mon, 14 Dec 2026 00:41:13 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: Mike Rapoport <rppt@kernel.org>
-Cc: linux-mm@kvack.org, Peter Xu <peterx@redhat.com>, David Hildenbrand
- <david@kernel.org>, Kiryl Shutsemau <kas@kernel.org>, Lorenzo Stoakes
- <ljs@kernel.org>, "Pavel V. Panteleev" <panteleev_p@mcst.ru>, Shuah Khan
- <shuah@kernel.org>, "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-Subject: Re: [PATCH 5/5] userfaultfd: let UFFDIO_ZEROPAGE fill a uffd-wp
- marker
-Message-Id: <20261214004113.5c061188834cc70ac5f18661@linux-foundation.org>
-In-Reply-To: <ax-lkTE08MmYm8Mm@kernel.org>
-References: <0fc41fa96449475ba93e5606298fa1a9.0@linux-foundation.org>
-	<0fc41fa96449475ba93e5606298fa1a9.5@linux-foundation.org>
-	<ax-lkTE08MmYm8Mm@kernel.org>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	by sea.source.kernel.org (Postfix) with ESMTP id E2F3C4194F;
+	Mon, 14 Dec 2026 08:52:20 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52E331F01563;
+	Mon, 14 Dec 2026 08:52:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797238340;
+	bh=j0rCrVZe+xMNhsd6yJgzaOmGHyoNXFpvdnC1J56IT3M=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=apRrrPa4KjZJOU5kBjIMw0eFk/QUKv9QKX3bkRl5OxnWr6u4WFNp1DygCM9cOpLeQ
+	 zXuA/rRvftrdp2QVvfDU6cTCWVtvSl7PPuMVtx4SD3V3OQNNMA0YjOIP9T8rkZoscZ
+	 NhSVCFbORpXy8GV9l2lf8jrIpBLbJQt6UHBiRVWxNRYhxCvzTL8IX959SEpZaC/r/1
+	 0p0pDZwQjA66wWrLNbxFECQuaaFqR+VEyYY4bpyaRwUnHC7Ikagf5luHTrnI0MVC+B
+	 oaiFex6HxtnL19AZjLJY3mebaN8q1pAU0omsoavW8RFbGxQfpayKIKDKzX0XKQcpWf
+	 y6swzWI/yxomw==
+Date: Mon, 14 Dec 2026 10:52:14 +0200
+From: Mike Rapoport <rppt@kernel.org>
+To: "longwei (I)" <longwei27@huawei.com>
+Cc: pasha.tatashin@soleen.com, pratyush@kernel.org, shuah@kernel.org,
+	akpm@linux-foundation.org, linux-mm@kvack.org,
+	kexec@lists.infradead.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, hewenliang4@huawei.com
+Subject: Re: [PATCH v2 1/2] mm: memfd_luo: pick up seals added after preserve
+ at freeze
+Message-ID: <ax-uPmVcmqiNYUeP@kernel.org>
+References: <20261130023247.2728481-1-longwei27@huawei.com>
+ <20261130023247.2728481-2-longwei27@huawei.com>
+ <179716038181.3624414.4279812146678345240.b4-review@b4>
+ <268789a4-4305-445a-991f-33c36ec09c1f@huawei.com>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam04
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <268789a4-4305-445a-991f-33c36ec09c1f@huawei.com>
+X-Stat-Signature: zx79qyzooa963yewtwyjhaybtgbz7ue6
 X-Rspam-User:
-X-Rspamd-Queue-Id: 32CF440007
-X-Stat-Signature: qacb63hzhgz53idw8sy6d8t6oyqhwegy
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,NICE_REPLY_A,
-	SPF_HELO_PASS,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797237675-948427
-X-HE-Meta: U2FsdGVkX19pmy/CRu1FlK19GN04YvQNX0YhGB2zrsVAYh46a4kISHcG4PrdGYNmMdBQAfcdoJZ+Auf/EcQPfmordq+uLLRO4WG32x2s39PzJOyh0xdoMSFfWbCXixosQF7G0L5xzxgf0CgxFBQ4kU002jikHu6F9xUxA/osEYDCv6gbC3fu001uspRzxLWwcxexLUiIgQi6orP05/MUJtkk+dh/JBg3NNsq9NDU2XadpWgKdFJV6AqFJomSdBVo3MmNTbdzUJJfTmXW6ycNIrgCDZ8JEP2iZTluP8+m3Gg03cL3QO5jLozJJxYyMKHEHKDm50YjKEcwrBvtWNxaeJY+kShbAnxLESToTA+sr7TZ/mQzzEZlqbBrem6qoOVS/qEKrQ4XszlHeTlMepK7Dy8lU/76TUopCP92LUKGqzBq1DEo9m4S7OMIt/l/EfBd4Qo6PC0nYvJ6Hplbm4oJdXzp7wQNu4IRTd+r+nDU0R2SRYoqsBo8pbWH/WjzxnPmGojSRtG1Ee2gzRO0roY6dvqm1T5NRfvIktqJp7BbsKS9HDXjcNmfd9ky19doQHzU6T9pxpobcFLKfLTCGF90xugccirSsnAQ4jHmj0ftkCQq8pttvLiMImC11zUhXNv3whDR3UKJHr9W2tWJsNqNuRzwIsk+dgpy8et3LghFvnFg612G3FG4qNdhDniKfpk/M8HQPzjHWp3ASON/1YYX/64mrUJTZDx47LIaK/sC4I6eQvDnlCXpBE/3S/1Gz48tJf0cBSUJVMdW7sMrCwFl6Gil3pPI88FW6QT0thQxjqB2NGzG+M8wmFeKX21UrJHHksKcnYek29OuN2eZfaJE/5Slura822nzMvwCcu2Ffu2OPxGMUDwiW3RaAtaZN7kMqkPNksOBMA+c8suZggf5OOmOR3aN0KkxUGM0TldF+7SRLksDy51eB5wJnlcVyKgS2Q+QXoB9IrERYJYkYuy
- Ag52hbvD
- SGsPzvQXDKsZcaMpRXJ7cp5K1lRqSHz565Gygha+W6JH9Qa/HwXq4xyDiX2N+vIa6lfMPkv+JBrjoW25sclj4uUi5q7dMciHJhd3iAqUFQJhp7/2hSPTClQaTnWlStu5gDE0BaciYGcu/zW1kFQJMjEoHZKQ/ToD1phCq/9UM6OrWaifzYWHRKD4/hF03bEo2QZhBpgVXZ2Ul4qFjaNI3oil+RmnPsSQf14AQNGZAG8jFQTAhMWHVUYY6hpLSFIqoQbXpeWOaiAnWfRh2DCkjrMod6f1UAPz+cVEU9lX/mKksP/wuDiPkVWCOfgcvzR5mg2EEm/px11rn1MARH9KGMHzFoVjDal3E8dZUSV5exAFxhvcriV2+JCdEHYarDHIiJM4h2o+1upteSvDU0O7fwcmijnMYw3oSOHYD3wcKpnnDChIpq9aNMu5nIapfIHjXXTYgpuF6cO1ortlQQYEAQtmA+RMVEZ1spSMFYacjqI/OsYFJSGCmnrbZcK16CqN6NAZQeYIMsN5Qp3VLHX0nLbrmyx9NQdq1mO4E5qGkYFjShb51YegIMBYXpw==
+X-Rspamd-Queue-Id: 5D5A24000C
+X-Rspamd-Server: rspam09
+X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1797238342-30924
+X-HE-Meta: U2FsdGVkX1+O/iBxJRJsthSe2Qw11q4z6RzJfNlqlKsI2yG9KnEYlLUA0pUxtWxv/kcCEdgNrX7t38EpEM8ofn1AHfV2JDKC14ukMMk6k7AdQaHbcAP9eGLpesQuEtfbMX8Lq1RAAtO47pW7lhP0GpL6xrc3+ryVmeSeBfrAO3bv5AFSdpiFk0wQNuYMjE7rL7JEbNsU5qPc6fpzVsuGXHjP45rDMIweJmRjdoPYeLPIwDNp/4Mtan3IXuJ6PvRJNWKUJKLTHqTLlhXJ8rxnwnI5G6kvBT+BQfY2zLyYepmTuhHsVI4MhEg93rZXCoT3mDEFSE+BxHUWYIHpEA5COZanEiQNPJSInfOrjY3nH56npifIE7xw98Vuu1zLaOjJZQQqsMFcZL9NTNuIhwu/jMKJT7TcbnPAn9AUPSpFs7GqvI9jNq9TWsbyLfA2+K3iePkaPgTt/5nSi0kWoCfTM8FayutdKqHZa9zRZxdwAIbmLf15+uwl+OwdjI2t5+PrMRlwOtvDvSOkSRlR/Myhhx38HYI7d17aHdn08Qf+q2KnDIjnKvnQryMPJv9ZrLa79wiml2N9xVxJtmpLfGmmCIhJn4NfffmlHZMG2UXZvAxPVJ1Sl/Xtv7JBqvfnHO4FoqdbGWlzURuf6moSRIR7oqQI8L+gsvT/CFZ9Dukg+aR8lJ41+DNyIQHWfT7tZ7Eu6/hvc61alVSMWhfUZ6iDybpFbUOyDQRnAvUmrLvYU0dscem/nmUZoWE3djbQZY1kvHl4mMil4KFPtSkJDOVea8itI4QrMlrOi+5xX/VYy34PJ9xNgBLsXrwdJzzdgbQWpwHywRT4E0qGKQ+GUBjdkhaUg6aM1kssIisLQvQDG191Dr4cTZmUM4cdFGqmfpdWGaIbvzg+jzscJXn1+KLqSOHZe8wJy/pVdNWk75LuktaX+70E6EDQcHmhCLUUCPQP2tJldf82mAlUtlN4lxP
+ yYCbT382
+ bgtEVt+QZyC6AZI0UtSrvZ5RzqmqTA/Ecl7VfPm51kM3hdBipS7amZvZoXl1WgdF8wxl4xLRR0I8EzD44fCtdvmGi1A2hUcmRlS3wyINVjEB+GN5LsvjJrvfaJRWzPAJ+DCFlysOke/v6v6Db1G/b4CydgESKkvA3PKJFIyPtJOEbwe/VYX6w1t9BBDfTft4IS66t23x26IIstjuua/jKfmxWsu3r1VlhsWvid4Lr4369dTot2OGJAHs/pQaXdLct3B6efnTRD1M/AhjycDnanLvQLjc61KcvqQEe/46at7+jrfb7mvDaOKPvnkwxSQHKTY8VD1wEz7/eol47d8UEI3ntTq/0ECu0DhWQdGkcei2DlXzlnIyYYPx3XZe23wIpf31vnKFjaJ8d+r4vKf8zsYIMEMR2ZYP8M2dQtGmQBGr8cYQPW+EefD8r073otN6TS2rz6+RO5I+Qlw4j50bVw1w5/W+Qp+lxnXaPJ2RT+vrPcunnp4GHFXUTJ5ihZwCtS0Pw2y4ct3KdfmTe/zQg1y+wsw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -97,61 +99,24 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 14 Dec 2026 10:15:13 +0200 Mike Rapoport <rppt@kernel.org> wrote:
-
-> > does, so a later write is still reported.  Test pte_none() first, so
-> > the common case does not pay for decoding a marker.
-> > 
-> > Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+On Mon, Dec 14, 2026 at 02:37:35PM +0800, longwei (I) wrote:
+> Hi Mike,
 > 
-> Acked-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
-
-thanks.
-
-> with a nit below
+> Thanks for the review. I agree with your points below and will address
+> them if we keep the freeze-time re-sampling approach.
 > 
-> >  mm/userfaultfd.c |   12 +++++++++---
-> >  1 file changed, 9 insertions(+), 3 deletions(-)
-> > 
-> > --- a/mm/userfaultfd.c~userfaultfd-let-uffdio_zeropage-fill-a-uffd-wp-marker
-> > +++ a/mm/userfaultfd.c
-> > @@ -618,7 +618,7 @@ static int mfill_atomic_pte_zeropage(str
-> >  	struct vm_area_struct *dst_vma = state->vma;
-> >  	unsigned long dst_addr = state->dst_addr;
-> >  	pmd_t *dst_pmd = state->pmd;
-> > -	pte_t _dst_pte, *dst_pte;
-> > +	pte_t _dst_pte, *dst_pte, dst_ptep;
-> 
-> ptep usually means a pointer to a PTE and here it's the old value.
-> Maybe just name it so: old_dst_pte?
+> However, Pasha suggested a different direction: disallow altering a memfd
+> (including F_ADD_SEALS) once it is preserved, which would make the
+> freeze-time re-sampling unnecessary and remove this class of corner cases
+> altogether. I've replied to him separately to clarify the exact scope and
+> errno. If we go that way, this patch would be replaced, and the points
+> below about the freeze path would no longer apply. I'll wait for your and
+> Pasha's input before respinning.
 
-np.
+I agree with the direction Pasha suggested, let's continue the discussion
+on that subthread.
 
---- a/mm/userfaultfd.c~userfaultfd-let-uffdio_zeropage-fill-a-uffd-wp-marker-fix
-+++ a/mm/userfaultfd.c
-@@ -618,7 +618,7 @@ static int mfill_atomic_pte_zeropage(str
- 	struct vm_area_struct *dst_vma = state->vma;
- 	unsigned long dst_addr = state->dst_addr;
- 	pmd_t *dst_pmd = state->pmd;
--	pte_t _dst_pte, *dst_pte, dst_ptep;
-+	pte_t _dst_pte, *dst_pte, old_dst_pte;
- 	spinlock_t *ptl;
- 	int ret;
- 
-@@ -637,10 +637,10 @@ static int mfill_atomic_pte_zeropage(str
- 		goto out_unlock;
- 	}
- 	ret = -EEXIST;
--	dst_ptep = ptep_get(dst_pte);
-+	old_dst_pte = ptep_get(dst_pte);
- 	/* A uffd-wp marker holds no data, only the protection: keep that */
--	if (unlikely(!pte_none(dst_ptep))) {
--		if (pte_is_uffd_wp_marker(dst_ptep))
-+	if (unlikely(!pte_none(old_dst_pte))) {
-+		if (pte_is_uffd_wp_marker(old_dst_pte))
- 			_dst_pte = pte_mkuffd(_dst_pte);
- 		else
- 			goto out_unlock;
-_
-
+-- 
+Sincerely yours,
+Mike.
 
