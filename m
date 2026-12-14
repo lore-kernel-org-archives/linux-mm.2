@@ -1,119 +1,94 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9EBE2606A31D
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 14:27:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BC89E606A33A
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 14:29:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ff/kmZQA
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hzk0ajBY
 Received: by kanga.kvack.org (Postfix)
-	id B6BEC6B05B4; Mon, 14 Dec 2026 09:27:41 -0500 (EST)
+	id EA3566B05B7; Mon, 14 Dec 2026 09:28:58 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B43196B05B8; Mon, 14 Dec 2026 09:27:41 -0500 (EST)
+	id E7A876B05B8; Mon, 14 Dec 2026 09:28:58 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id A59386B05B9; Mon, 14 Dec 2026 09:27:41 -0500 (EST)
+	id D907F6B05B9; Mon, 14 Dec 2026 09:28:58 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 7DF9A6B05B4
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 09:27:41 -0500 (EST)
-Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 081F2A03DB
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 14:27:37 +0000 (UTC)
-X-FDA: 85542816954.05.188CD07
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id B552A6B05B7
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 09:28:58 -0500 (EST)
+Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 4DB0BA8D18
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 14:28:58 +0000 (UTC)
+X-FDA: 85542820356.20.FC0D4F5
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf26.hostedemail.com (Postfix) with ESMTP id EF09D140018
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 14:27:34 +0000 (UTC)
-Authentication-Results: imf26.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="ff/kmZQA";
-	spf=pass (imf26.hostedemail.com: domain of mason@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=mason@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by imf28.hostedemail.com (Postfix) with ESMTP id 864DDC0017
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 14:28:56 +0000 (UTC)
+Authentication-Results: imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Hzk0ajBY;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf28.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797258455;
-	b=QONbmsgaoWgPM/I5A0WkHf0vF8sW166Biu8WDt4cGzlO03cS2JmsTMZg0He9rtog7ArYwS
-	Bq2bKRn1/KY0ULMouPTuUjAtZLKcQrsmXmJJy5fl2t+61iIP3YVaEcPU4D6sHgz3ktAXbN
-	dFNKcWARWDnxITT0Jif8ob3RCf9tCw4=
+	t=1797258536;
+	b=RjpCMpVd17jKFais8knhLdemgTNfV39SP9EdRE0Lb/8bzP7nDhRnkXSXLsXCR82t3N0h2d
+	xlPRNzav3+r/uHwlXstkOQGIBb8DdIKAc/CY5Q6tulUu/oaKpzoW47m3CPcHH745LbRbii
+	Xpnxi43sp6ac6melJtb4CjiTAYuoqS8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797258455;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797258536;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=HaBwu2HWo5CPOlmXbMYYD/4o8xjSSE5jqinnAEjlLVA=;
-	b=xpOo5rHhZjtMlIOGggGjiRaQrTWYCHvU4WMsbl5c7wMOmq+Cx+uYrZE8rW5q2q2jz9V8fn
-	mCLXN3P7syzLFiSu5D/nrTWP0oqfJaXKclANrG+nFc7kfVMzO91o2vcn3xFE6C2McqOow8
-	E2XkPfx/Xxn5IFv0L+xcgqHDUDlCWwY=
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=YBBvSEUAVACNLeurEb95Opu/o3NrCoOwj6aboNHBIOc=;
+	b=RhI3ufdnWUOPd0AAzFNAEAwqUQGqHX8jYvfLyhlu7yU0zlldlJNkMu04aH2RILccykOa2i
+	0fItkUcCb7mw1ugOQujLp0IHzHho45SbO3LV8CjapU3X8zm1sHmqL7cZd+uVxsBIp4+oUq
+	n+plj5/KDP5F8Wqb60Y+0YXqr89Ypns=
 ARC-Authentication-Results: i=1;
-	imf26.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="ff/kmZQA";
-	spf=pass (imf26.hostedemail.com: domain of mason@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=mason@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Hzk0ajBY;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf28.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 51666432C1;
-	Mon, 14 Dec 2026 14:27:33 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12AD11F00936;
-	Mon, 14 Dec 2026 14:27:33 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id A40EF452A0;
+	Mon, 14 Dec 2026 14:28:55 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0727E1F01564;
+	Mon, 14 Dec 2026 14:28:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797258453;
-	bh=HaBwu2HWo5CPOlmXbMYYD/4o8xjSSE5jqinnAEjlLVA=;
-	h=Date:From:To:Cc:Subject;
-	b=ff/kmZQAo9dCxv2ZxcDLqzKezblhDdRzE77IZvlFIk1bmCF+z5Z47/Q3RlNRkH7ti
-	 Zlg7gA5UDhAsfoifJcUx9hfN/nJd/NkXS25ku/U/WQF2Kw4vnpTZ9cSIVZVhJzxP8I
-	 c8MWO1zqKGOeVtxNzjKghbCbVXgfUTbe5YBBNSoSXpuFZqCG7I3Baggu0tqhY5U5Fu
-	 40DU90s2MJHsdhuzYWqY4tZIVbW37T/58bpnReuJYaxJbmC6Ltfov6kL2YrOOoAXzr
-	 V2t6HBYrbbOygkUvp2KnmEyGkwjq7mrcc+7jfFz1Ftv1lmR70JPNFP6z0XAvb45/EI
-	 O0diXRoEoh7uw==
-Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfauth.stl.internal (Postfix) with ESMTP id 9FD31780043;
-	Mon, 14 Dec 2026 09:27:32 -0500 (EST)
-Received: from stl-imap-13 ([10.204.2.104])
-  by stl-compute-04.internal (MEProxy); Mon, 14 Dec 2026 09:27:32 -0500
-X-ME-Sender: <xms:1Pwfa3iwpLvOXFWxwqElngCKJ0udYPuPVQJMR-Uxg2l0EQI7-t6aSw>
-    <xme:1Pwfa-3G2XWEkAoq-BmjZeanfAyAMZ1mFoIq82B5PZ3rFc43N-kgWGj6_8FD0E-wU
-    K_wlIT4m1G2yJ-PW7mPSu2Mrv-HqmLN97DUztBExd2OLiYlz2wtbLfQ>
-X-ME-Proxy-Cause: dmFkZTEnE0q5Xd3wdHETPtFZ3SmSGjQIMgvXU8cGzA3YRZsnNGkSY9EdoVUvMuGSgh6HsQ
-    l0qFq68vZHBp27i5s3kfTrlo/9CJzLvvenBky5nf7LQSENNKniKGVBTMSeCEsk12OjMz2F
-    uPOy9TpgWqI3D8y0qky0+8JVw1slfE4tJf0s6j/8ud0w2ab7TyyLTltr0AYssmDWSBrtvp
-    cS0psriRW2eF49OGSuA+qKEH9y97wPxKObpUPdjMnsLJ1P0siF7kKIZzBGhs9aP2BspLOp
-    kChLFr7LyiZykMCzGpLrzPtsUU5/lmNdm8npCvb0JCGg2HbVo6eOPUKn5M8M9TUzjGIrMl
-    exslb4VAtoSe7cQYxpdmQA9Cq5/0rkO7q9Lima3gIkkrRxTh5Eg1cUhviKrph9VNpYXGdZ
-    KqPaWa/kbICcVIZNHIbJYzWZrc2GN1RFjVht5jMJMNfbqe+T0DVXoJB24evmsmIxxNm1G8
-    bpIvZswhM66KIrnZefwT/Wj3aevtArLUsM6ejyw98teiYQwru8sf5X/uEAsSUwCM4pKM8S
-    tysQUuUk3S+TaDKY64ZYHDpjxO3W6UUp+wR8UhYDclB+5NNHpkpxtoh4f2e0DI5f7RB+G6
-    MqBbOioVwsPSHQOqTHIItMw6suSkn89sCuo7gEi6iDODHuCf0cGxNPBOGYiQ
-X-ME-Proxy: <xmx:1Pwfa1E8ox-JTosKnLUJTKAWBvzFwD95AxLeFjAZ_IC42Qezvfwy-g>
-    <xmx:1Pwfa2NHQvB_RYaQA4ho1CClJtuzOGwUT-i6e9VjfLt3NunnKIQtag>
-    <xmx:1Pwfa0JyalFaTHqHwTXxYGgQfOT00BQg7t5hFJP0wG_YqgII41cRXg>
-    <xmx:1Pwfa_9cA5tkVbiuTz52efqNN5rBPZmFBoCNi0r8f42EJPFSHfAl2Q>
-    <xmx:1PwfawHsYKshhkiyXORv7uldi7GWDkAVIFR50mL0JR0Sj0Z_-jHoo2on>
-Feedback-ID: iccae4b50:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id 6B47BF6008B; Mon, 14 Dec 2026 09:27:32 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	s=k20260515; t=1797258535;
+	bh=YBBvSEUAVACNLeurEb95Opu/o3NrCoOwj6aboNHBIOc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Hzk0ajBYU+wY0PStGmi3ZN0tSQgu1zTW+j+LKOw77nU2KJDSh9zYYGIH/J9kT+NQ/
+	 vD/gwYmXCCRCB1KkLJhOFmvdnxhKC33Hk2oLtlhUtNVP9Ze8xLtQN0Bm7LOb92T6Jv
+	 itYsjOo9zplKpGKEbkJC6NC9JiGdPR6yaFghXvqAPgkFOJgQCajxJe4dzkX7L1XOA8
+	 c8J/RygRAQj9jEOJUD16D4tBwZ1Gpb4+T+9bQYd/LRyVtOETbIhnwYwBHim2vVJWnr
+	 uS4ma+LlNeugL4x+/WA9pQIlGdcU9XG0/venFrEwrTrm6aY/yCN9AuAVkL0MHaqlMs
+	 sYgWvqsU6OyRg==
+Message-ID: <sashiko-outbox-268693@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH RFC] userfaultfd: drop the temporary hugetlb folio from
+ UFFDIO_COPY
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?TWlrZSBSYXBvcG9ydCAoTWljcm9zb2Z0KQ==?= <rppt@kernel.org>, "Andrew
+ Morton" <akpm@linux-foundation.org>, "David Hildenbrand" <david@kernel.org>
+Cc: "Muchun Song" <muchun.song@linux.dev>, "Oscar Salvador" <osalvador@suse.de>, "Peter
+ Xu" <peterx@redhat.com>, linux-mm@kvack.org
+In-Reply-To: <20261213-uffd-hugetlb-fault-in-v1-1-11c2f8393dff@kernel.org>
+References: <20261213-uffd-hugetlb-fault-in-v1-1-11c2f8393dff@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-ThreadId: AvVVN66ni9b3
-Date: Mon, 14 Dec 2026 09:27:12 -0500
-From: "Chris Mason" <mason@kernel.org>
-To: "David Hildenbrand" <david@kernel.org>, linux-mm@kvack.org
-Cc: "Andrew Morton" <akpm@linux-foundation.org>,
- "John Hubbard" <jhubbard@nvidia.com>, "Jason Gunthorpe" <jgg@nvidia.com>,
- "Peter Xu" <peterx@redhat.com>, "Mike Rapoport" <rppt@kernel.org>,
- "Christoph Hellwig" <hch@lst.de>, "Carlos Maiolino" <cem@kernel.org>,
- linux-xfs@vger.kernel.org, linux-fsdevel@vger.kernel.org
-Message-Id: <20261214091555.2661-1-mason@kernel.org>
-Subject: [PATCH] mm/gup: don't return -EAGAIN to a killed task
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: EF09D140018
-X-Rspam-User:
-X-Stat-Signature: arqrzzshow5snyq54jdifph3dwtykdk9
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+Date: Mon, 14 Dec 2026 14:28:54 +0000
+X-Stat-Signature: mkjp5d74dqzzyfzjggb1rpiqd1bg7sdx
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797258454-932492
-X-HE-Meta: U2FsdGVkX1+dpzaTkPpS5SKGA+t6OWIR9KPR+QmFRCa/mVN8r75uPR85CX60DXsRFastOr/CXaq9HR8zYT01LsX+SS8/eYoOj8VFpYWmDczz7URf+DFYCR0CINe4RRATpu1+6aXDKbxhbHBBP7Qfx04DVwny5q5UxMHXi7fPGGBzN7WmY9+HqAEwKGeDw4nPRW63ZBaqdptKoleolz9/NpC+shTzLlDXRZFivh3+tdcV+83Xg6CQT4CIflu0uYW85fWfQYYz5iDQM31g9+TxmfRBQssx+SLGaionj8NWEYCRlQWtRh9zuU5hi2gOZBP9ZZ488soex9/w4Rcn+UsF6XAE+l/CjYYH6STJHELOdP7MvguSTVlsBSuEPOJJLwz0b1Y0FL54933ilJUavEEWkXrjr69h31bpuE4GqFj8DQ4kDRFQxAAU8e/Sn6/u25GqXny1jZFam36dtzOjVahdHISEOjpWMv8ZKFBMBuZsdI3r9h4DGwtNaTXL5rlfodjc0dK7H1IxuXDRo9iCINa3GLLKtNU7LQpFx4lTOwU+/LDslUPcDsIjLlft+k2Q9g68MixbQrko4GYAwl44ewCtpJ88+mlF9SXG8AEUI9kTgxuP17EfI8Bd6QWlOr799MmXb1UlH9qox/bHFNRSmA289aqv1/bdbfPKiPLhVwLBuHchUdCJFxzyvWk3D0OLXZRaW4oksZdVsumtnqDHJoo66JKaFWXSRwk2XBOGgtxndk68GmTwRTTiFitSHDs0uJiZ2ixwKHRLnLvRknY3kyWT7tuu8lbZ8fr3zVuSANJ1FOy0kvz1D/0ktnHloDpocZDmRr2lFvrOeUk5W9kcd0rWPKzDRhb2LNh3TXf8tmrQ2ShbCVF+qFLy5jXpzHlxPbf7bc/sGf/iNJWhGu3w1H+kl4QznD77yIJeybT9Y3aSGQACOgAuainicj/v1B5MmFuacW7Q2MIMgjqR1dfR/uk
- Y510lKQG
- 1OB2CXSLdI9b0uVnCO97NVEMTf+pemJHU92aier2/kx8ylal8UVsdZOjFHjKgNhnZaSI2RMN/41ZOYf0vj1Ya3NsiO4gEi67T6OVHCLnPO1ZclQjBmQ+KbGpqukRwDz8sojH5spnoDeZlQxn//4MsTqV60ScNVNGDoWpJjhKVsrfhuOEFxm9qHtnQIFYTvzC0GjzpEPRiYQGAmnYdJfhVs6IUK2K7mk5pdWqIb33FcxqkjGc5ag3Xf8JJdP8jAfe8ez3RMCylxIx6rYVPWO4zsrzQDpLrpQjR3UFIb2DBUqRQXTA/TpXqNmBZIiGO9yfDx6vLd/TqG01wSQP4J6ATln4K9efI2vIgk+9OpQoElEboPvmfhvb6bPsulqzD2a5IEQ8f9VfN72XAhOUF/ilJTEDbGW5+tHvaua5M+hLEBzQ1wzn5e6Eem+olaiLkp2R57dSyKBd+i/zkDwsoHmFM9+wn6tsJjmLSJQGYVfSSFR9gdPqIrfR64QgFzo4AbPHxdxMM
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspam-User:
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 864DDC0017
+X-HE-Tag: 1797258536-26048
+X-HE-Meta: U2FsdGVkX19Pu5lrbxUuG2Tfj1+59nIy1glEufXobryZoTnyV2GAZTSQO/MSU208qyILrNQBBNvuwcssYLpoLZYQwdwU0f9cYdgDElt7Zx+yCv0lW35fDjgCEMdJyrYbiG6H0USHO9e3AU/5n39gPwTkEV15dd9DeEkoTHE57tCZ7eoz8YdwG3RxqCDaCj/u1YYnq+DU8oAprEqlEXWmHdmB56gf6tXgC6HeKogKofZSkyfnPGjxM+8Q48symciBC4+FeVigjAM26BwSjfwH42oeqeWyxoHtywoAzp72aQQY93jmV19WhoZf4oMYeeXXa9LGlfUoP8qkslNNPGCvUQcfd2pA2f+gweZe1DWGyZHIRxrPcvA7XWa0OlUJRj3NctrDDnAIMiEejgVa7UVteTZe4LBFSN+k7QiY4KhofNNTuJuPY+U/MtEIL5NTpvOtIiWsXRvPLcojZ77zXYrsbeFC+t3IfBnvf2VtjdIZiqfP0YeU2rOkO8paoZffhijpMnJPdyQLa2s4Dubu8nLyPrf4LdR5sTZ3m2FvESnA6Jpbwi2q2WpLSRnJ6DrsHdjW2Q2s5hCOBN65l2PSnLJyi2ajUREJtRmbA3Pj/ha+i40cCp0T2pXhX/AzGErOFnYAh0xLf9DDhm9Elw+ns+0q3oCBMxwwXQnCK7xUbcMSObLZN0wkd8AwBoFUpfFgM2+io77MRHCPD7IJVeCJJulqk59XiU/Z6PpY8j0YrPtXXHiVQh7rRL6NCmbqvPeLUH23XS0Ud9UAH7nFgspkJFm/eT1cF1rZ+qdoQSZYczts6onpvEsFocHrhtaNzRJIoxF9AbF7StCa7tfhHVcuwIXeyxoJ1N2a0AgJpaQwCDK3tzAtC/RPqQOmQDn/lw0QOpIcUag2B6NO5CJzDw+d+kkSCWoyqTeGODJu4dG1I+7vb5zWr9dsEgndRtpw0q0UUwxQVVOmGhEAcyuiiOXuNhF
+ K74akviJ
+ PtNaoFozOopykLJilqF67L7C8/ASmnwvkMFemMd9WlsjuxjpBG7upqDQQ9sO+Ezo21drUap69JNuuT4giv5PaVGsx05R2aZbt0Q3dG0DD8GJAfsLQXuTfobYyqcPuokdRjBMTMOy/q6aNmyf3OHHt9s3fFRrrji90nMs1S+ecQssbdOyxiCNTAd7xqUMoooxaxfnkHznl9AafR/RBEDUkTNNavAyIY9N4GF9KnGuk6bvwjiGAqwbsNFw4iGjV+qXcJ2aQgRkqVyIe8v9YbhjXmtoPgvyVywTCYBv8SdsyjP4BUdwlY1nrKJtTgxXN6ERzg0MkZQdsvvV5mScgEfttsylW42V3z1brJ4AYG2JUg5M9871UnBsVccwwhFdOh/MfHPWhH/XlACCos7BxwKFuYpoUANPJajXJjqw4Gfs92IRcDWRiGvKtk1NPDKg+6L0pqosyTzGIBhXePLMAvonov5Yz8GEE7Ds/xjEG+Dnb9QjRBeaQ0+BIR7RxUxrdyNMklSFEh1Cue3t2D9OQhQZaBJINFqOcRvhK0aNelB8z57x43haWNAulcTkC++6BdtXV19ntD/DiIqxmyKGm25/xZjuPzpUJt+18dwSf+gZXJ2g6rtm6YS9QqhtQjAvKyy+NZQrpRTkDbsjdiEmT7IGmz7lLZQ8NSRjVqHc7RxOpsJL1FO+D3tVE5AhzD6NodqHrRJiOCBahlbGJhCFAjq4Dv+JwjAr32U5dFAahzS3spq7JniaWKlN3fXnP5lJRK5weZhZiVSBIwNttPG86sPFNHjDK9bZk3qGMwnXEKlRSDWelRx61NBkYWlALEMe4EC4/yiQxVMrkLLOWkHq9Azg23iJ6KCUPH83sImd9
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -122,65 +97,161 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-XFS writes data to the wrong offset or spins a CPU if a task is killed
-while its direct write waits for the mmap_lock.
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [Medium] mm/userfaultfd: UFFDIO_COPY fails with -ENOMEM on hugepage
+  source retries
+- [Medium] mm/userfaultfd: fault_in_readable() misses sub-page faults
+  like arm64 MTE
+- [Medium] mm/userfaultfd: unbounded non-preemptible fault_in_readable()
+  on huge pages
+- [Low] mm: hugetlb: orphaned comment left above
+  hugetlb_mfill_atomic_pte()
+- [Low] mm: dead allow_pagefault parameter left in
+  copy_folio_from_user()
+--
 
-__get_user_pages_locked() returns -EAGAIN if a fatal signal interrupts
-its initial wait for the lock. XFS retries a blocking write on -EAGAIN,
-so it spins while another task holds the lock. If part of the buffer was
-already written and GUP-fast can now pin the rest, the retry puts the
-rest at the original file offset.
+commit 5121b9a9293b87d9b07b005877e30661a70b7cbb
+Author: Mike Rapoport (Microsoft) <rppt@kernel.org>
 
-The fix used here is to return -EINTR, as GUP does elsewhere for a fatal
-signal.
+userfaultfd: drop the temporary hugetlb folio from UFFDIO_COPY
 
-Without "iomap: don't report -EINTR from direct I/O to fserror", iomap
-reports this -EINTR to fanotify, as it already does with GUP's others.
+This commit removes the temporary hugetlb folio used by UFFDIO_COPY when
+copying with page faults disabled fails.  Instead, mfill_atomic_hugetlb()
+drops locks, faults in the source range with fault_in_readable(), and
+retries the copy up to MFILL_HUGETLB_MAX_RETRIES times before failing with
+-ENOMEM.
 
-Fixes: b2a72dff85fa ("mm/gup: have internal functions get the mmap_read_lock()")
-Suggested-by: Christoph Hellwig <hch@lst.de>
-Suggested-by: John Hubbard <jhubbard@nvidia.com>
-Signed-off-by: Chris Mason <mason@kernel.org>
----
-This is an AI generated fix, on top of v7.4-rc7.  John sketched the same
-change here:
-https://lore.kernel.org/all/9603d0b4-ef29-4b14-a2e3-7f25a6a3462c@nvidia.com/
+> diff --git a/mm/hugetlb.c b/mm/hugetlb.c
+> index 1247da08a90fb..b0c81b6ba275c 100644
+> --- a/mm/hugetlb.c
+> +++ b/mm/hugetlb.c
+> @@ -6559,29 +6559,6 @@ vm_fault_t hugetlb_fault(struct mm_struct *mm, str=
+uct vm_area_struct *vma,
+>  /*
+>   * Can probably be eliminated, but still used by hugetlb_mfill_atomic_pt=
+e().
+>   */
+> -static struct folio *alloc_hugetlb_folio_vma(struct hstate *h,
+> -		struct vm_area_struct *vma, unsigned long address)
 
-XFS used to only retry unaligned writes like this, but since v7.4-rc6 it
-retries aligned ones too.
+[ ... ]
 
-It looks like no caller needs the -EAGAIN.  For example, KVM handles
-both errors the same way, and io_uring now fails the request instead of
-queueing it again.
+> -	return folio;
+> -}
+> -
+>  /*
+>   * Used by userfaultfd UFFDIO_* ioctls. Based on userfaultfd's mfill_ato=
+mic_pte
+>   * with modifications for hugetlb pages.
 
-The iomap patch is here:
-https://lore.kernel.org/all/20261214091555.2643-1-mason@kernel.org/
+[Severity: Low]
+This leaves the old alloc_hugetlb_folio_vma() comment orphaned right above
+hugetlb_mfill_atomic_pte().  Should it be removed as well?
 
- mm/gup.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+[ ... ]
 
-diff --git a/mm/gup.c b/mm/gup.c
-index 7605da0e06d8d..b87bfbd1a634c 100644
---- a/mm/gup.c
-+++ b/mm/gup.c
-@@ -1679,7 +1679,7 @@ static __always_inline long __get_user_pages_locked(struct mm_struct *mm,
- 	 */
- 	if (!*locked) {
- 		if (mmap_read_lock_killable(mm))
--			return -EAGAIN;
-+			return -EINTR;
- 		must_unlock = true;
- 		*locked = 1;
- 	}
-@@ -2013,7 +2013,7 @@ static long __get_user_pages_locked(struct mm_struct *mm, unsigned long start,
- 	 */
- 	if (!*locked) {
- 		if (mmap_read_lock_killable(mm))
--			return -EAGAIN;
-+			return -EINTR;
- 		must_unlock = true;
- 		*locked = 1;
- 	}
+> @@ -6670,7 +6642,7 @@ int hugetlb_mfill_atomic_pte(pte_t *dst_pte,
+>  			goto out;
+>  		}
+> =20
+> -		/* fallback to copy_from_user outside mmap_lock */
+> +		/* Let the caller fault in the source outside mmap_lock */
+>  		if (unlikely(copy_folio_from_user(folio, (const void __user *)src_addr=
+, false))) {
+>  			ret =3D -ENOENT;
 
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+[Severity: Low]
+With the allow_pagefault =3D true call removed from mfill_atomic_hugetlb(),
+this is now the only caller of copy_folio_from_user() in the tree and it
+always passes false.  Can the allow_pagefault parameter and its conditional
+guards in mm/memory.c:copy_folio_from_user() be dropped?
+
+> diff --git a/mm/userfaultfd.c b/mm/userfaultfd.c
+> index d445749f97430..604ca09617aec 100644
+> --- a/mm/userfaultfd.c
+> +++ b/mm/userfaultfd.c
+
+[ ... ]
+
+> @@ -858,23 +863,27 @@ static __always_inline ssize_t mfill_atomic_hugetlb(
+>  		cond_resched();
+> =20
+>  		if (unlikely(err =3D=3D -ENOENT)) {
+> +			size_t left;
+> +
+>  			up_read(&ctx->map_changing_lock);
+>  			uffd_mfill_unlock(dst_vma);
+> -			VM_WARN_ON_ONCE(!folio);
+> =20
+> -			err =3D copy_folio_from_user(folio,
+> -						   (const void __user *)src_addr, true);
+> -			if (unlikely(err)) {
+> -				err =3D -EFAULT;
+> +			err =3D -ENOMEM;
+> +			if (++retries > MFILL_HUGETLB_MAX_RETRIES)
+> +				goto out;
+
+[Severity: Medium]
+Can capping retries at 3 cause UFFDIO_COPY to fail with fatal -ENOMEM even
+when the source fits in memory?
+
+On a 1GB gigantic page (262,144 base pages), any single transiently
+invalidated PTE during copy_folio_from_user(), such as from an AutoNUMA
+PROT_NONE hinting scan or page migration, discards all progress and
+restarts from offset 0.
+
+If that happens on three consecutive attempts, userspace gets -ENOMEM
+instead of making progress or seeing a retryable -EAGAIN, in addition to
+the regression for sources that cannot stay fully resident at once.
+
+> +
+> +			err =3D -EFAULT;
+> +			left =3D fault_in_readable((const char __user *)src_addr,
+> +						 vma_hpagesize);
+> +			if (left)
+>  				goto out;
+
+[Severity: Medium]
+Does fault_in_readable() miss sub-page faults such as arm64 MTE tag
+mismatches, causing UFFDIO_COPY to return -ENOMEM instead of -EFAULT?
+
+fault_in_readable() only probes byte 0 of each PAGE_SIZE page:
+
+mm/gup.c:fault_in_readable() {
+    ...
+	for (cur =3D start; cur && cur < end; cur =3D PAGE_ALIGN_DOWN(cur + PAGE_S=
+IZE))
+		unsafe_get_user(c, (const char __user *)cur, out);
+    ...
+}
+
+If a PROT_MTE source page has a matching tag at byte 0 and a mismatched tag
+at a later 16-byte granule, copy_folio_from_user() fails and
+hugetlb_mfill_atomic_pte() discards the failing offset and returns -ENOENT.
+
+fault_in_readable() then succeeds without faulting, so
+mfill_atomic_hugetlb() loops until retries run out and returns -ENOMEM
+instead of -EFAULT.
+
+[Severity: Medium]
+Can passing the full vma_hpagesize to fault_in_readable() cause long
+non-preemptible CPU stalls on gigantic hugetlb pages?
+
+Unlike the previous copy_folio_from_user() fallback, which called
+cond_resched() on every base page, fault_in_readable() loops PAGE_SIZE at a
+time inside user_read_access_begin()/user_read_access_end() with no
+reschedule or signal checks.
+
+For a 1GB or 16GB gigantic page (262,144 to 4,194,304 iterations), kernels
+with CONFIG_PREEMPT_NONE, or CONFIG_PREEMPT_VOLUNTARY when pages are
+already resident, can stall a CPU for hundreds of milliseconds to seconds
+and delay fatal signals.
+
+Chunking fault_in_readable() into bounded batches with cond_resched() and
+fatal_signal_pending() checks between chunks would avoid this.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-uffd-huget=
+lb-fault-in-v1-1-11c2f8393dff@kernel.org?part=3D1
 
