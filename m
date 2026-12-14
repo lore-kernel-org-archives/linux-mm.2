@@ -1,144 +1,141 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C8D10606A31D
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 16:20:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BDD9E606A32F
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 16:27:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tOoclMp8
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YSr77sST
 Received: by kanga.kvack.org (Postfix)
-	id 914696B05B4; Mon, 14 Dec 2026 11:20:58 -0500 (EST)
+	id D6A9D6B00EF; Mon, 14 Dec 2026 11:27:54 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 8EC1F6B05B5; Mon, 14 Dec 2026 11:20:58 -0500 (EST)
+	id D1B676B05B1; Mon, 14 Dec 2026 11:27:54 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 801E16B05B7; Mon, 14 Dec 2026 11:20:58 -0500 (EST)
+	id BE1F66B05B2; Mon, 14 Dec 2026 11:27:54 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 5478D6B05B4
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 11:20:58 -0500 (EST)
-Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id DEAFA14024F
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 16:20:57 +0000 (UTC)
-X-FDA: 85543102554.05.505CA6A
-Received: from mail-lj1-f170.google.com (mail-lj1-f170.google.com [209.85.208.170])
-	by imf19.hostedemail.com (Postfix) with ESMTP id E38691A001A
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 16:20:55 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=tOoclMp8;
-	spf=pass (imf19.hostedemail.com: domain of gserdar734@gmail.com designates 209.85.208.170 as permitted sender) smtp.mailfrom=gserdar734@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	arc=pass ("google.com:s=arc-20260327:i=1")
-ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1797265256;
-	b=q4qp9VnlSjhUyvIqMUvF1dNMYBgedEs397c7cErK/bYB/3uTYZOTnUuTYUgKk5SUbZWhzB
-	vRiGowxvwuslDvMM7vzJOJZ8Cnp/qbUelml7arIVJE+r95lxXuj61jsonwyxUz7SwgSl1+
-	6Oaz6oEwtTfn0AkIFmZX1402lEpQUQ0=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797265256;
+	by kanga.kvack.org (Postfix) with ESMTP id 9885A6B00EF
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 11:27:54 -0500 (EST)
+Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 22393803BE
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 16:27:54 +0000 (UTC)
+X-FDA: 85543120068.25.C856171
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf28.hostedemail.com (Postfix) with ESMTP id 43139C0002
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 16:27:52 +0000 (UTC)
+Authentication-Results: imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=YSr77sST;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf28.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
+	t=1797265672;
+	b=TqEnlbtQbgfcBPZR5batN9A+c0ymdNbo0ps4PBUwc5RNTgnyyDnOD0OSGP0ugWL3tYGwL5
+	wQVou0RT51f1yAUhQ6P+NLqcy9Z2IF0Zc5+kJbw6U8gpZdOa1IuWgdAVo6fURc/4ccjr6e
+	deBAYWWDhKAFSTsLfB/k5Rf0RRvRTgY=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1797265672;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=bAU42g02SJz0nk28FmrzTxRCmZOXE3CxyM6X4fTU6IU=;
-	b=e33lMDCN/NtJ7dchR/P6IlBtZF7LnX8PdgRIufIkQ8Kgf+fQf6XWbpj5qNM7Vmn8VEridu
-	6pQ3Ra3oPZL1+WiKxntASCjREK00TcVZ/qxLEb5UoeaNyGb74fRH7+0IITe/2Oe0P+ABY1
-	d5aT1zRmp6cqs0XMrGAH3Qdw4obYJn8=
-ARC-Authentication-Results: i=2;
-	imf19.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=tOoclMp8;
-	spf=pass (imf19.hostedemail.com: domain of gserdar734@gmail.com designates 209.85.208.170 as permitted sender) smtp.mailfrom=gserdar734@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	arc=pass ("google.com:s=arc-20260327:i=1")
-Received: by mail-lj1-f170.google.com with SMTP id 38308e7fff4ca-3b0323f5ac2so2352201fa.0
-        for <linux-mm@kvack.org>; Mon, 14 Dec 2026 08:20:55 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797265254; cv=none;
-        d=google.com; s=arc-20260327;
-        b=m4AVQ6RMA/nVFoKJJO8zDHcwaeUDS8tKVddnmPF+iQGTD5OV7BK8ryt1iexk9prQ3S
-         eVn4nWNaLFTBRerwN78RMyCvTrP2/kCgXZPqh2HM6PY2SYjvfF2h6h4Z762JjAjmlSW/
-         TzVGTjm7WOSVTFKwMaRGJ1r4qF+3De1WDhjUI/yUeVAqtn+c1urEoPxW2lr0mHMvH0U4
-         tXmVVOpUQQTzzOgrHjlCWBzyqCKd67t4G/aswxxfFpklBxShXFVddXJNDU67tIK2pwBD
-         4hodkGQAdGH89JpRWZlH7mIvTkymXFistsIYnHFpx1BpdY6G36zY3JOjsXzthZ8N5aUY
-         ZOiQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=bAU42g02SJz0nk28FmrzTxRCmZOXE3CxyM6X4fTU6IU=;
-        fh=VVTD+oYb6TBlT9xc+d6pdRu2aU7vd9w0FLLKN0L4PuQ=;
-        b=T3giqItzEAbtKgueO6fk+HbZFLkD2alg4o5b08To9fvPNdmoCx3/KVxZDx/aGKaI9C
-         E3+1C1e+naUQxEk+9SGlbZDgjNPc3TSKWcdDyCl0gfAgA0U1deXu38QNWKONeziqRE7F
-         zSTpfaWmmJ5d9oEiRFkWsfo38f4M68iB5xJx6y+pkahE/CuFGKnSsTsOZ4LKqvD8VDjR
-         shE1rVqJzF0Wj5BL0P/jurIsxr1plOmpzGBMo+qsB207dZfjJxGqsSwtnJrKOX+BncZK
-         mUXNypWdaxQNym0Q2GO7T71va5GhlGJx+UvU6HLBGplhwACxEfu26YhT6OmMdhLkHuUy
-         dOUA==;
-        darn=kvack.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797265254; x=1797870054; darn=kvack.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=bAU42g02SJz0nk28FmrzTxRCmZOXE3CxyM6X4fTU6IU=;
-        b=tOoclMp8z/IjJ6RRaE3aWBmXxjHAFIO4r550kON95++3xn49BvJyKOrVbcppaSIs3i
-         Q6PTS4Gh/9p5222ie515959bbuq1cptsQnPXjNEYHWgBdq+q6JRNZ3TNkut6LO73p3tn
-         HJJqSJddDc4hY92DikQKaeijjqUapRSLS3Ht1AMLGDTfc2XRItesuODB4wtBN/vtuYF5
-         V/40sk4d9dkkJn7AQOmlY937JKt+qOvwoumyCbtmzFjczAAWWq4sxqLPy4sUpiV1LUkN
-         oth1H0mNnTiRSUObKh8GOnA/RLb2JbPV1qbnCYPAAHtTbnDsOl40dj27lOpp8s7Y7CKa
-         Rc5w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797265254; x=1797870054;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=bAU42g02SJz0nk28FmrzTxRCmZOXE3CxyM6X4fTU6IU=;
-        b=ZNtl/MVFM4juD5vpXtc+dUQV84u5k/iSKZAqjiqj03zt+gzRV4OQx3Xn24XN3zi63Y
-         ocqvpngF1hqgBcZFfHMmMPcuiUfz9y64oX4KjPJ0jZp1uA6no6ydBDyf0H8HHR95+mtR
-         WtmoQThb4Eejd3WSrqbd2oxk+1rmofTiCUjcVtAaiS2ZC/N34v0rG69P5lhuOcMnDeCR
-         QaWD9Q8zb/SU8EptUTqbbQNLcnkQ0jbCDPbzZKk/JV9eq8SvfLsoWZ7Q+WiKp/079jJD
-         mn7fd2DdjRslWm2Q41gt0Xig50adhaDQ5/DWEfFxPFGz/FobDUSYzfE4WL9lPhsYPUfw
-         Iaww==
-X-Forwarded-Encrypted: i=1; AL+hErHkoPYP5dY4LIu1R+EkS3/iv1l53TIlxbroCIIPsGp/GW26igGmgM6hc83q93bqzoAY5JGmIWrvsQ==@kvack.org
-X-Gm-Message-State: AB4q+uFzLNYJhYpM9Bx4Fo5ayQQujlW2jwzLmAQwteqGduyodHQ3zqM8
-	jQCkQKTtIo7iFKS+jAL7ZBVXIJWxog5bwfi/KHt42i90vdRGzhoayot1sAmch13vuUHvEfxXkbi
-	jy0V7UoQ4k9ZYI8R9iVehHiNOWbU2kNc=
-X-Gm-Gg: AZFdTZd0xzmvIq5/dxQA1ecuCP//cjhUFvKgHs1ZP2abPJef1OmSQC1QfQQyy2dqEMx
-	hefLcEnwTC0hT424lYg4JAkCupl4Y0Y6Pst7ahwXZKB6Djel0y8PDoU5X7akdR5zPCf1oqYwbfM
-	FptdvqFeXjMXV2fg8UOWayNIv4AvNH6LvBclhYkGxKKOOHVXEzDeT6myI77gTZgjZnhwsc2Pfdk
-	BHIHVeEo2JZiMyXXTqxlSVE1UPhd7Bns++I7lbdBcI6zHYCpM9UdyP3ur2nbArG4BWzb8PRBXhe
-	GqdPZP10yFS6WRrgv812f2OB42iTbSRWGxSECPyhCY1rg7PF23N5jbIu3QokM93FuNrWL5Qc/zX
-	pXz9ArtyC2MvqCCQsms4fUdwgGxQF0p2edSoetg==
-X-Received: by 2002:a05:651c:984:b0:3ad:fc9d:3b94 with SMTP id
- 38308e7fff4ca-3b81e8254cdmr1788231fa.2.1797265253795; Mon, 14 Dec 2026
- 08:20:53 -0800 (PST)
+	bh=BAZ00hkyXxy/dweG0xz49lG1mhu9rjnZTS1j1jd2TmA=;
+	b=WE4mLK4YRaeFnTE3OElWC09I1eZm1C3SZgM/kt2mhPypNx0cvgAbhwRREVyLsq+n46P42x
+	inOqly3yKL+CEbQeKgZd7V8Zwf11esSfmxaH1e/K/dXKlfEqrZc4zE3bp/Ed5J4pfdI1NL
+	RGBJj3Ky6QWVnqD3btRVkN3fyLGPKKk=
+ARC-Authentication-Results: i=1;
+	imf28.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=YSr77sST;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf28.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 655BD41F95;
+	Mon, 14 Dec 2026 16:27:51 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 521181F00936;
+	Mon, 14 Dec 2026 16:27:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797265671;
+	bh=BAZ00hkyXxy/dweG0xz49lG1mhu9rjnZTS1j1jd2TmA=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=YSr77sSTZNPt6dT93TLML010LyBfdcTFHDQxEa9R6UKov1YDpQ1FqMS96h0vykZYF
+	 YYbMMWRWHNSsW3eP9Oi9D/b9WNG/IBlvU3vM6e/Jw+HZ/LYyhEeIOKIzs1+YKGFhhp
+	 RJId9g6h/wxz98DcZ6vbpLnr0W9V4K0X64IiWmp5XBKtBzGgHFaS4zuaosthNQRLbh
+	 SfYThwOp7fWVVkIPnb4PihWINe2tWobuIorbiLuPv/E9vw7DW2VgCKLkJm7s+u6s1F
+	 v5R0JuhDgQmOeopFeYj2RDsK6L4If/vCKy0EdFMlnAMm/X7FgQQR/lMAzmkcpA4fgX
+	 YPLs3Mqqp4w+w==
+Message-ID: <6745666e-0015-4e97-a3f1-b68b60278450@kernel.org>
+Date: Mon, 14 Dec 2026 17:27:45 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261214160709.347134-1-gserdar734@gmail.com> <ayAUugSWiKD7eD8Y@gremlin>
-In-Reply-To: <ayAUugSWiKD7eD8Y@gremlin>
-From: Serdar Gultekin <gserdar734@gmail.com>
-Date: Mon, 14 Dec 2026 19:20:41 +0300
-X-Gm-Features: Aa3M54q1SBRWTO7KJ2Ss8Z5uvdtL2KfvpUNQIVaPEGMy__-zSh1nLZ7iVROl_j8
-Message-ID: <CAE6xtyqKdi1wtseZR6M-AXWDS=Ye0y5G3g=ySyhCJzOmyDj8pA@mail.gmail.com>
-Subject: Re: [PATCH] mm: vma: split only the boundary huge leaf in __split_vma()
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand <david@kernel.org>, Zi Yan <ziy@nvidia.com>, 
-	Suren Baghdasaryan <surenb@google.com>, linux-mm@kvack.org, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, "Liam R . Howlett" <liam@infradead.org>, 
-	Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
-	Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
-	Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
-	Vlastimil Babka <vbabka@kernel.org>, Shakeel Butt <shakeel.butt@linux.dev>, 
-	Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>
-Content-Type: multipart/alternative; boundary="0000000000000510fa06629a6d37"
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: E38691A001A
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] mm/gup: don't return -EAGAIN to a killed task
+To: Matthew Wilcox <willy@infradead.org>, Chris Mason <mason@kernel.org>
+Cc: linux-mm@kvack.org, Andrew Morton <akpm@linux-foundation.org>,
+ John Hubbard <jhubbard@nvidia.com>, Jason Gunthorpe <jgg@nvidia.com>,
+ Peter Xu <peterx@redhat.com>, Mike Rapoport <rppt@kernel.org>,
+ Christoph Hellwig <hch@lst.de>, Carlos Maiolino <cem@kernel.org>,
+ linux-xfs@vger.kernel.org, linux-fsdevel@vger.kernel.org
+References: <20261214091555.2661-1-mason@kernel.org>
+ <ayAUTgW7CfRllsxI@casper.infradead.org>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <ayAUTgW7CfRllsxI@casper.infradead.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: ox5ay6d58fmqf49z7fazh9c45w5eygbx
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Stat-Signature: xj5rzttiqnsi4ppqgo7xayusxzt5ebgz
-X-Spam-Status: No, score=-10.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797265255-760220
-X-HE-Meta: U2FsdGVkX1/xdMgSnx6YbR29iuLm2RkqXVGqBTsU6y70Dlrwg2p4Mw5zEdinpu/l2Pi537QUkkyHNJtEpo4BGgDHKhtzy8mlNzaMr9Xf7Y+XCYtG6oQWm15+50UdHts4MQ0Ze9V1zgSOfaKh/3AOyzfpEHreDDL4cEt0h/dPphTqHTcWxzQJJJQxPfZokEqh91b8xaNeQnUi1yCu4jq/Z7E24/OyHwAYeTkohFjgnmby+wAZKegtTWTd/tbvcjtlC3mvQPM1xSOMWg2bUvsnlonX7ePBqswDBhHztiYMgV/HcwEsx0kafF/DBMihG5194UjFSwI1TZYm2Xz5bPrmA5W/QYffNZU3DH/2s0J+C+BuzHHAZOtKf9LICMUX67uEUrJ3mDCdlEYhElVGATQs9EMv7EDofkeBEW4+3hfhjEleJhGYFAXF1QKTCoWAygUeCTlyeuKoPoHhTkvkDaWn3QBDB51sVnleopWu2jp9/z6iXParu+V1jdi460W69szTCw7AeZPglP5Jc9I8OFXYcOfdKiwqmjUFaIzbgsJ9FtNxo92kIc8MhhRuV21rg6Q6OYJZhsKR4NMw0V+7FSx+0BCSN6sbkY7VBvhw6JiJAx97tpQrim/LNBWrLaP2X9ELoQS9oKz/sPqBSH9CumK2ILHgcVPAIN/OgrxqK5GD/jbIAYtYjyGzuA1BzwOqpjokewzNXptthaCIArIwuF7nf5mVGqutXnQAz+XcagKOGs7J1ohUkei4gUcHon74vTa+csaPaAIDxO7D68hnrg/U6nbma09febtaS0btU9GZCddZWPueCdyPGa+GOybN1ubZkaNSGAotQPHtcYwyhJdbNdRQste+NbRfnztH+ns3ovSsqNcwwDAd7RElNvom/gvloA/53qC+3c9D0VHvOosyokvFEDTuZUdz1snFkPCz0s2vunjKhRHzt0rKCFOI3JJ1/tw73gX2EnBMEIFBtKZ
- kn0wofZ+
- OlBqLePpF1iMdfGb+W8nvcGmPZxjF3OAY3hILQQoRUDwAN9uKlIoWRceuP2MeksS/4HG6Bvka9u0apUJbWtLoueeGEnN+Sw6HzdMug9T2wupYJ1/8vNsT/vK0gFvO1MAhE59ktNKcYER21UTAU8vrA6S+iGHO54v4WPNN/bwHehd3cIGdoygHzm3GiU9/lETa2kogCZa9xHLhzvOD782CuKvIoPlJJlTN5dV3lr3uJR2IrdoU98rxRfIcLPIOZmJCxbBh3qzwQsp/5Exyd7rcQGDGnSBwmDNklWR8jnCligKXJUueOvi7B4t0b8O3KVXXsiiyPS31tuihxBIvaspGbP4ML1CbVH47mCOI7YCYPuQXZQpivmVheBQLWnKwoOoRktV1vsptPEasdv7e4a7egrlyLzDepIAeaWjfhr3GHQET7SyqHswQ1rBhFtnHLMzQXJS29C9OYVzpir9QvIdZoDQ18fyW88uj8jvZO3UX63U0xJIO1wDXEYD1zFQRwB9eQuzCelvSFTuz0LpcLutg1SH3+sf+PthhLz06CS1EWOi7XCTSfNuVspP07HyuR9sipAaWxMMrkks/6u0U5kABGM0ouRdPgImp4WgZDcgmKsaqQDwAH/xrCoHQiH1Q660y8HrV4+Nh1wkIOY8qK0os5N5oYjCVQWiBFPK6CRNmxYnuz6iOwA2FiPvfY5NtvL0icjiRROmKdbPsq89WMGfJhDOqGGe0D3twLxPAq9HanyhB9tJgoUpO98nqVpExOgZvew8pUDegW974z+P+mt6Iq12bylEcBJImJqY2iZHq306CC+AWXm+cCZ3Q+kc646i8BZ8W
+X-Rspamd-Queue-Id: 43139C0002
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1797265672-558984
+X-HE-Meta: U2FsdGVkX18CVC/E0CxetzI1gdyGtGWD+l1AnrkKC1ID+BvAw9ob+nu7LU398G/Ja6APnIhd0nTESAyVS7b3/tt/YLhpBfKSyTLibEF49iSnVwje/wDlDrSdnh7pLTOb5DF5svo0oi9SmG1CMyuxDCrPeQZI7sp8S1bCRNcza+sQmNk8QOCaEa/erN9s6NR0zeEijgv8bHW5+92fNQ2E8cqPwWG/rf9jtO+jsUfVC6QaoyNcXR5MUjZAmoQGbximyS+b6v4Fd3g7mpjP79bgQgB4ZEnvEifsEdd6m2088Q9vX3BuCtVDtmLlFPIhZ/k75liAxiSbW62BAkyIkJgNHjdPD82R9dfBCUtSGgZyzcjvvg0tJW1B6AeBgN9yLcC/gP2D9l+ZCnU8kwfaufnKO/R5KJQgv5NR2yRoBQYNPMPrX4/j9tA8sWkJPUR71nj93+9B/Q3LhO83GEbjyx6Jw4qOhye3wjHTL2yDT3wyJEhQofre2R4q7CSH4cr5NZ4aQNeOBOTb3vguNzlt8CeSqls3VpDBRfsBdJTfwm/L3UnV7GC1TotWWOTxGOFSmRP0loZQY9HMrR18a31/Toj1V4ysUyinNW8d9BNE4WpEjof+7Jpb9GbOAn8+kd8H3v1alhj6qQQrrZpVeI5CPWM+Wm5OFC0tlTVZOKp5DIHsIdFaU5ZV1uq+dISaVN3XcSqTW0FaZnK0kz68B8zqomslV3GXmud5OVfrmrhyJ/s7j6dHQwuDxnnpJadLmg/OIfhLa8OWJ4wMgQdcVMqLGPIqjVSk2PDcPXn9mDTJsuj+I5uEnz1xlVDJxy+0HQo1zeS9oTD2YugbRgatF7x7n7Ec2lGSENqzpPwPxZRtpLlqEre/0qiB39VXG0vpTSZyxhU7CAOPkofaJD7izzzWTUf2Ywf3B34xfIZI5a0nJBYX22PeV0iq2oARPP1huwOjsf3KGmP1hSk4rEWDxe+4NBu
+ DIV126ZP
+ FQwsoSdtPQNnQq6yJKpzZh9So4K5j2KGdPoS9+qNkL+gFwDm4+HCVnzdFJt0v/0vtgUyBhGK7pV9ZlMknA0bRFKB5Py8dFwtDfRY4/gC05k9NyD+bD555cf07axAenmIiEMXgI1n/y0YoNW+t538/s+lBfoeYerUR3bUQt3YkoJ/FCi9YpPcfAH5K6LPHXDuxv8TOmcETD4dXIEBFBKuxDRRKFBGhdMWdyxvhV0HLQd6oGiOv0GITGp91K/RaL1xzARIIytZwtUkdQiSF+rxISndz9fg1ELZV1COBBWo6aaJ2mFVARO27JCiHDWA+ba+UQAxoOIuQf9YFbn3vGvWLSHNsNn79a2Upp/XxK4DjVWSPi0ISVKHmD0k2AlLaX+t/zhHJsNmSjpmmoBw94W4eGDEKPiME1grA1qJDQEw6ObDq+dWm2tkoNzmPsGyKILLlh5lAXiFkFp8yhGzESATceC8u68fl/Pu0FpC0U9CITFPw1F3bbsyQ33NGsRrFhrd6zqDG
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -147,279 +144,34 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---0000000000000510fa06629a6d37
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+On 12/14/26 17:07, Matthew Wilcox wrote:
+> On Mon, Dec 14, 2026 at 09:27:12AM -0500, Chris Mason wrote:
+>> @@ -1679,7 +1679,7 @@ static __always_inline long __get_user_pages_locked(struct mm_struct *mm,
+>>  	 */
+>>  	if (!*locked) {
+>>  		if (mmap_read_lock_killable(mm))
+>> -			return -EAGAIN;
+>> +			return -EINTR;
+>>  		must_unlock = true;
+>>  		*locked = 1;
+>>  	}
+> 
+> This is a perfectly good fix, but it was written this way because we
+> return a different errno from EINTR.  It would (I think) be more
+> idiomatic to do:
+> 
+>  	if (!*locked) {
+> -		if (mmap_read_lock_killable(mm))
+> -			return -EAGAIN;
+> +		ret = mmap_read_lock_killable(mm);
+> +		if (ret)
+> +			return ret;
+> 		must_unlock = true;
 
-Hi Lorenzo,
+Ack.
 
-Makes sense =E2=80=94 I didn't have a real workload hitting this, and I mis=
-sed
-the rule about mm/vma.h only declaring symbols from mm/vma*.c.
+-- 
+Cheers,
 
-Thanks for taking the time to review and explain. Please drop this patch.
-
-Best,
-Yusuf
-
-Lorenzo Stoakes (ARM) <ljs@kernel.org>, 14 Ara 2026 Pzt, 19:16 tarihinde
-=C5=9Funu yazd=C4=B1:
-
-> On Mon, Dec 14, 2026 at 07:07:09PM +0300, Yusuf G=C3=B6deo=C4=9Flu wrote:
-> > __split_vma() only splits at addr, so calling vma_adjust_trans_huge()
-> > unnecessarily checks vma->vm_start as well. Rename split_huge_leaf() to
-> > vma_split_huge_leaf() and call it directly for addr.
->
-> What workload made this an issue?
->
-> This does a very basic check in [pmd,pud]_split_required(), and it doesn'=
-t
-> really make sense to export complexity to route around this?
->
-> >
-> > Signed-off-by: Yusuf G=C3=B6deo=C4=9Flu <gserdar734@gmail.com>
-> > ---
-> >  mm/huge_memory.c | 9 ++++-----
-> >  mm/vma.c         | 2 +-
-> >  mm/vma.h         | 9 +++++++++
-> >  3 files changed, 14 insertions(+), 6 deletions(-)
-> >
-> > diff --git a/mm/huge_memory.c b/mm/huge_memory.c
-> > index d065b26a9..01dc8ca88 100644
-> > --- a/mm/huge_memory.c
-> > +++ b/mm/huge_memory.c
-> > @@ -3567,8 +3567,7 @@ static bool pmd_split_required(const struct
-> vm_area_struct *vma,
-> >                           ALIGN(address, HPAGE_PMD_SIZE));
-> >  }
-> >
-> > -static void split_huge_leaf(struct vm_area_struct *vma,
-> > -             unsigned long address)
-> > +void vma_split_huge_leaf(struct vm_area_struct *vma, unsigned long
-> address)
->
-> This now exports an internal function... (I also don't understand the
-> rename).
->
-> I don't think it's worth it.
->
-> >  {
-> >       const bool split_pud =3D pud_split_required(vma, address);
-> >       const bool split_pmd =3D pmd_split_required(vma, address);
-> > @@ -3608,14 +3607,14 @@ void vma_adjust_trans_huge(struct vm_area_struc=
-t
-> *vma,
-> >                          struct vm_area_struct *next)
-> >  {
-> >       /* Check if we need to split start first. */
-> > -     split_huge_leaf(vma, start);
-> > +     vma_split_huge_leaf(vma, start);
-> >
-> >       /* Check if we need to split end next. */
-> > -     split_huge_leaf(vma, end);
-> > +     vma_split_huge_leaf(vma, end);
-> >
-> >       /* If we're incrementing next->vm_start, we might need to split
-> it. */
-> >       if (next)
-> > -             split_huge_leaf(next, end);
-> > +             vma_split_huge_leaf(next, end);
-> >  }
-> >
-> >  /*
-> > diff --git a/mm/vma.c b/mm/vma.c
-> > index c82e9306b..eca95238a 100644
-> > --- a/mm/vma.c
-> > +++ b/mm/vma.c
-> > @@ -588,7 +588,7 @@ __split_vma(struct vma_iterator *vmi, struct
-> vm_area_struct *vma,
-> >        * Get rid of huge pages and shared page tables straddling the
-> split
-> >        * boundary.
-> >        */
-> > -     vma_adjust_trans_huge(vma, vma->vm_start, addr, NULL);
-> > +     vma_split_huge_leaf(vma, addr);
-> >       if (vma_is_hugetlb(vma))
-> >               hugetlb_split(vma, addr);
-> >
-> > diff --git a/mm/vma.h b/mm/vma.h
-> > index 3fc3b47a9..1cfce0760 100644
-> > --- a/mm/vma.h
-> > +++ b/mm/vma.h
-> > @@ -589,6 +589,15 @@ int split_vma(struct vma_iterator *vmi, struct
-> vm_area_struct *vma,
-> >             unsigned long addr, int new_below);
-> >  #endif
-> >
-> > +#ifdef CONFIG_TRANSPARENT_HUGEPAGE
-> > +void vma_split_huge_leaf(struct vm_area_struct *vma, unsigned long
-> address);
->
-> You don't put stuff in vma.h that's defined anywhere but vma*.c :) The
-> comment at
-> the top (maybe not entirely clearly) basically says this.
->
-> > +#else
-> > +static inline void vma_split_huge_leaf(struct vm_area_struct *vma,
-> > +                                   unsigned long address)
-> > +{
-> > +}
-> > +#endif
-> > +
-> >  static inline bool vma_wants_manual_pte_write_upgrade(struct
-> vm_area_struct *vma)
-> >  {
-> >       /*
-> > --
-> > 2.56.1
-> >
->
-> --
-> Cheers, Lorenzo
->
-
---0000000000000510fa06629a6d37
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr">Hi Lorenzo,<br><br>Makes sense =E2=80=94 I didn&#39;t have=
- a real workload hitting this, and I missed<br>the rule about mm/vma.h only=
- declaring symbols from mm/vma*.c.<br><br>Thanks for taking the time to rev=
-iew and explain. Please drop this patch.<br><br>Best,<br>Yusuf</div><br><di=
-v class=3D"gmail_quote gmail_quote_container"><div dir=3D"ltr" class=3D"gma=
-il_attr">Lorenzo Stoakes (ARM) &lt;<a href=3D"mailto:ljs@kernel.org">ljs@ke=
-rnel.org</a>&gt;, 14 Ara 2026 Pzt, 19:16 tarihinde =C5=9Funu yazd=C4=B1:<br=
-></div><blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;=
-border-left:1px solid rgb(204,204,204);padding-left:1ex">On Mon, Dec 14, 20=
-26 at 07:07:09PM +0300, Yusuf G=C3=B6deo=C4=9Flu wrote:<br>
-&gt; __split_vma() only splits at addr, so calling vma_adjust_trans_huge()<=
-br>
-&gt; unnecessarily checks vma-&gt;vm_start as well. Rename split_huge_leaf(=
-) to<br>
-&gt; vma_split_huge_leaf() and call it directly for addr.<br>
-<br>
-What workload made this an issue?<br>
-<br>
-This does a very basic check in [pmd,pud]_split_required(), and it doesn&#3=
-9;t<br>
-really make sense to export complexity to route around this?<br>
-<br>
-&gt;<br>
-&gt; Signed-off-by: Yusuf G=C3=B6deo=C4=9Flu &lt;<a href=3D"mailto:gserdar7=
-34@gmail.com" target=3D"_blank">gserdar734@gmail.com</a>&gt;<br>
-&gt; ---<br>
-&gt;=C2=A0 mm/huge_memory.c | 9 ++++-----<br>
-&gt;=C2=A0 mm/vma.c=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0| 2 +-<br>
-&gt;=C2=A0 mm/vma.h=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0| 9 +++++++++<br>
-&gt;=C2=A0 3 files changed, 14 insertions(+), 6 deletions(-)<br>
-&gt;<br>
-&gt; diff --git a/mm/huge_memory.c b/mm/huge_memory.c<br>
-&gt; index d065b26a9..01dc8ca88 100644<br>
-&gt; --- a/mm/huge_memory.c<br>
-&gt; +++ b/mm/huge_memory.c<br>
-&gt; @@ -3567,8 +3567,7 @@ static bool pmd_split_required(const struct vm_a=
-rea_struct *vma,<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 =C2=A0ALIGN(address, HPAGE_PMD_SIZE));<br>
-&gt;=C2=A0 }<br>
-&gt;<br>
-&gt; -static void split_huge_leaf(struct vm_area_struct *vma,<br>
-&gt; -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0unsigned long address=
-)<br>
-&gt; +void vma_split_huge_leaf(struct vm_area_struct *vma, unsigned long ad=
-dress)<br>
-<br>
-This now exports an internal function... (I also don&#39;t understand the r=
-ename).<br>
-<br>
-I don&#39;t think it&#39;s worth it.<br>
-<br>
-&gt;=C2=A0 {<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0const bool split_pud =3D pud_split_required(=
-vma, address);<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0const bool split_pmd =3D pmd_split_required(=
-vma, address);<br>
-&gt; @@ -3608,14 +3607,14 @@ void vma_adjust_trans_huge(struct vm_area_stru=
-ct *vma,<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 struct vm_area_struct *next)<br>
-&gt;=C2=A0 {<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0/* Check if we need to split start first. */=
-<br>
-&gt; -=C2=A0 =C2=A0 =C2=A0split_huge_leaf(vma, start);<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0vma_split_huge_leaf(vma, start);<br>
-&gt;<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0/* Check if we need to split end next. */<br=
->
-&gt; -=C2=A0 =C2=A0 =C2=A0split_huge_leaf(vma, end);<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0vma_split_huge_leaf(vma, end);<br>
-&gt;<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0/* If we&#39;re incrementing next-&gt;vm_sta=
-rt, we might need to split it. */<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0if (next)<br>
-&gt; -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0split_huge_leaf(next,=
- end);<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0vma_split_huge_leaf(n=
-ext, end);<br>
-&gt;=C2=A0 }<br>
-&gt;<br>
-&gt;=C2=A0 /*<br>
-&gt; diff --git a/mm/vma.c b/mm/vma.c<br>
-&gt; index c82e9306b..eca95238a 100644<br>
-&gt; --- a/mm/vma.c<br>
-&gt; +++ b/mm/vma.c<br>
-&gt; @@ -588,7 +588,7 @@ __split_vma(struct vma_iterator *vmi, struct vm_ar=
-ea_struct *vma,<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 * Get rid of huge pages and shared page tab=
-les straddling the split<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 * boundary.<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 */<br>
-&gt; -=C2=A0 =C2=A0 =C2=A0vma_adjust_trans_huge(vma, vma-&gt;vm_start, addr=
-, NULL);<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0vma_split_huge_leaf(vma, addr);<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0if (vma_is_hugetlb(vma))<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0hugetlb_split(vm=
-a, addr);<br>
-&gt;<br>
-&gt; diff --git a/mm/vma.h b/mm/vma.h<br>
-&gt; index 3fc3b47a9..1cfce0760 100644<br>
-&gt; --- a/mm/vma.h<br>
-&gt; +++ b/mm/vma.h<br>
-&gt; @@ -589,6 +589,15 @@ int split_vma(struct vma_iterator *vmi, struct vm=
-_area_struct *vma,<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0unsigned long addr, int=
- new_below);<br>
-&gt;=C2=A0 #endif<br>
-&gt;<br>
-&gt; +#ifdef CONFIG_TRANSPARENT_HUGEPAGE<br>
-&gt; +void vma_split_huge_leaf(struct vm_area_struct *vma, unsigned long ad=
-dress);<br>
-<br>
-You don&#39;t put stuff in vma.h that&#39;s defined anywhere but vma*.c :) =
-The comment at<br>
-the top (maybe not entirely clearly) basically says this.<br>
-<br>
-&gt; +#else<br>
-&gt; +static inline void vma_split_huge_leaf(struct vm_area_struct *vma,<br=
->
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
- =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0unsigned long addre=
-ss)<br>
-&gt; +{<br>
-&gt; +}<br>
-&gt; +#endif<br>
-&gt; +<br>
-&gt;=C2=A0 static inline bool vma_wants_manual_pte_write_upgrade(struct vm_=
-area_struct *vma)<br>
-&gt;=C2=A0 {<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0/*<br>
-&gt; --<br>
-&gt; 2.56.1<br>
-&gt;<br>
-<br>
---<br>
-Cheers, Lorenzo<br>
-</blockquote></div>
-
---0000000000000510fa06629a6d37--
+David
 
