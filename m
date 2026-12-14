@@ -1,104 +1,103 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D65F3606A327
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 16:43:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id CE0B8606A32D
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 16:45:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ceVsaZEX
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MgM27eyK
 Received: by kanga.kvack.org (Postfix)
-	id 944BF6B05C8; Mon, 14 Dec 2026 11:42:54 -0500 (EST)
+	id CF4936B05CB; Mon, 14 Dec 2026 11:45:31 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 91CFA6B05C9; Mon, 14 Dec 2026 11:42:54 -0500 (EST)
+	id CCC186B05CC; Mon, 14 Dec 2026 11:45:31 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 834CA6B05CA; Mon, 14 Dec 2026 11:42:54 -0500 (EST)
+	id BE4856B05CD; Mon, 14 Dec 2026 11:45:31 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 5FECC6B05C8
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 11:42:54 -0500 (EST)
-Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id DBE1C14044B
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 16:42:53 +0000 (UTC)
-X-FDA: 85543157826.26.C06D591
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by imf20.hostedemail.com (Postfix) with ESMTP id 385481C0015
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 16:42:52 +0000 (UTC)
-Authentication-Results: imf20.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b=ceVsaZEX;
-	dmarc=pass (policy=none) header.from=arm.com;
-	spf=pass (imf20.hostedemail.com: domain of ryan.roberts@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=ryan.roberts@arm.com
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 995496B05CB
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 11:45:31 -0500 (EST)
+Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 2E6C2C048B
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 16:45:31 +0000 (UTC)
+X-FDA: 85543164462.22.81F08D2
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf01.hostedemail.com (Postfix) with ESMTP id 552544000D
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 16:45:29 +0000 (UTC)
+Authentication-Results: imf01.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=MgM27eyK;
+	spf=pass (imf01.hostedemail.com: domain of "SRS0=/YZm=KB=paulmck-ThinkPad-P17-Gen-1.home=paulmck@kernel.org" designates 172.234.252.31 as permitted sender) smtp.mailfrom="SRS0=/YZm=KB=paulmck-ThinkPad-P17-Gen-1.home=paulmck@kernel.org";
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797266572;
-	b=K8wApPM1FIpMrvD2l68/bH7mCrW9L1G+xMaatZpSqlohpUj9Zqy0R6hmvkQmJ3k3fTg9kZ
-	ZzlAgELSJL/FFZJdJpoFlmczPpZmGToqZoqciQu3kOrrg348sDlJPXtHVk7NYE1HX5Kpvp
-	M+yZn2Dk7TPkk6G/+T9swEYzyPpO5jA=
+	t=1797266729;
+	b=jV1vJx0iIdBb5NwPgzIYVOOieDWDNq6B9XkkMUPhE0nUv/mVmHfqaX5mqa0EBIzxRPkhPD
+	Af60YSf3rBm2RH9uGL5CQ2Mb6iwI3Ll+eHuPWyXhIGV24HBcqmifRIJROdNRqrOvaFaf+O
+	Q4BzPg2Yf8XXnVzEsCAHYAoMmi58iso=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797266572;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797266729;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=oJlQRMadyPtRC8tt82YmNP45U8YAO2twrGPVexxlvbo=;
-	b=hLcQWFZDUJlDfgoGXPzKw6+lxZwBIsHcUemNDIQvVGhLZZ/FjuVrZItsEkFNdW0k4VeCM3
-	H9zM15F6+bRTOx8Wrt/XFVKPNAp8OuREdVxBjp0xxYbu6oLZXD+Ydm8zhKRIlxCDdBfI3z
-	3Ds0K5lvmjMfWW0iUzf+PRAXmb4Da+U=
+	bh=GFeBcfe/PFGIFDtUcGJHYMBS8uBgTBEqIFsqDNv0fOE=;
+	b=Mb3Ijuywzt/DyKCE078mUQwUMPG+ttSFjSjuTR7p9UuTLTttXtpZsmoxStj8iVmROLd7GO
+	RrIHiKsPKQeWGJFDDyPHbtzqPzhNuzh5xcrbm0XUPPMbaStn8/4+mKnhzoSVNvFrS2qD8M
+	oC/yJOpRUZOWjVYWUmbFYigOqPKvNxQ=
 ARC-Authentication-Results: i=1;
-	imf20.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b=ceVsaZEX;
-	dmarc=pass (policy=none) header.from=arm.com;
-	spf=pass (imf20.hostedemail.com: domain of ryan.roberts@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=ryan.roberts@arm.com
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 7F09A143D;
-	Mon, 14 Dec 2026 08:42:48 -0800 (PST)
-Received: from e144440.cambridge.arm.com (e144440.arm.com [10.2.199.104])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id BFF8D3F628;
-	Mon, 14 Dec 2026 08:42:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797266571; bh=CH7QQV+4oEjtP6x4GcgEJ5Mp+vfI4AojVNNNuTzd94M=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=ceVsaZEX4Pq2WvfpbAdpDbDBMZm7wXIygShL8dE/GEyTEgQxotqkxDWeHIM0On+Ul
-	 1+ddnCgfnH17mhjYa0I8oyz4xJWUiMLnttgOQc8rAFbnNtfmbQXPuZeIy0op/E3D0v
-	 JyTrIiE0qGXYiYoAogc9iX9NMJfhevENn7CyL3BI=
-From: Ryan Roberts <ryan.roberts@arm.com>
-To: Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+	imf01.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=MgM27eyK;
+	spf=pass (imf01.hostedemail.com: domain of "SRS0=/YZm=KB=paulmck-ThinkPad-P17-Gen-1.home=paulmck@kernel.org" designates 172.234.252.31 as permitted sender) smtp.mailfrom="SRS0=/YZm=KB=paulmck-ThinkPad-P17-Gen-1.home=paulmck@kernel.org";
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 9E9B74117F;
+	Mon, 14 Dec 2026 16:45:27 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BF1F1F01564;
+	Mon, 14 Dec 2026 16:45:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797266727;
+	bh=GFeBcfe/PFGIFDtUcGJHYMBS8uBgTBEqIFsqDNv0fOE=;
+	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
+	b=MgM27eyKIsRWAwq+DwboNVqcuhLcExiX5cMeWzf4mAZxUwRqJsDnj2mGuzXSM0RMY
+	 L5tNpC/fVLaWuw5V+CA4H+nPRyPEDf0R3l3yhD0iQPG6vZuFtkfPt6HMm3IndWEPn4
+	 KpWn+wUraOXieiZLvHrPgT6i70ZjUgk4d5cpphflUZU4JUnbLDTELYx0WZURjA/uUi
+	 hAbpzhiUcA/sPZ1IqyhbucChmFVoe2DPbinU4JnjqIWJ7OB8bhnTPK/21hsmbK9If6
+	 o+/recHbnBR3WfZE7bVBVzXVXdEAYIxPI4TCOvQHW1MSeREMxdehBSJ8IX+66Dug1B
+	 ShiJgvBhsdrxA==
+Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
+	id 397F2CE0A73; Mon, 14 Dec 2026 08:45:27 -0800 (PST)
+Date: Mon, 14 Dec 2026 08:45:27 -0800
+From: "Paul E. McKenney" <paulmck@kernel.org>
+To: Michal Hocko <mhocko@kernel.org>
+Cc: David Hildenbrand <david@kernel.org>,
 	Andrew Morton <akpm@linux-foundation.org>,
-	Nick Piggin <npiggin@gmail.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	David Hildenbrand <david@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Michal Hocko <mhocko@suse.com>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Dev Jain <dev.jain@arm.com>,
-	Linu Cherian <linu.cherian@arm.com>
-Cc: Ryan Roberts <ryan.roberts@arm.com>,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mm@kvack.org
-Subject: [PATCH v1 14/14] arm64: Skip redundant BBM flushes for full-range protection commits
-Date: Mon, 14 Dec 2026 16:41:54 +0000
-Message-ID: <20261214164156.176202-15-ryan.roberts@arm.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261214164156.176202-1-ryan.roberts@arm.com>
-References: <20261214164156.176202-1-ryan.roberts@arm.com>
+	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+	David Rientjes <rientjes@google.com>,
+	Ben Gardon <bgardon@google.com>,
+	Johannes Weiner <hannes@cmpxchg.org>, linux-mm@kvack.org,
+	LKML <linux-kernel@vger.kernel.org>, Michal Hocko <mhocko@suse.com>,
+	Chris Mason <mason@kernel.org>
+Subject: Re: [PATCH v4] mm, oom: move MMF_OOM_SKIP after page table releasing
+ in exit_mmap
+Message-ID: <ed0c3747-1cd8-4dd3-8761-1634329d33d9@paulmck-laptop>
+Reply-To: paulmck@kernel.org
+References: <dc25a189-620b-4a4b-99de-320fc705c56e@paulmck-laptop>
+ <20261214134257.37706-1-mhocko@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Stat-Signature: r5xuc7jaekcbu31b3q3itwhi654uo8u7
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261214134257.37706-1-mhocko@kernel.org>
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 552544000D
 X-Rspam-User:
-X-Rspamd-Queue-Id: 385481C0015
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1797266572-642474
-X-HE-Meta: U2FsdGVkX1/K90sHKj+PQKaYOErhYeNQxP16FNin+CytCqhjaBr42I9NDwHUl/gEHXryVV3ogLEHclq0wbZU//VcVEamqTl4quwepmv7QcE8bDTWftwJ5F4kxNWiyZ/xJ+ocM33E4OzyUBGaGbFfJtprnXawJFOq1xMGAzUL1wxT972ptorubjJq0pTOi/O2YpoI1Vd8Q58jSm3Lq2hBL8sXxS1gnwYa0X6k7l4uHxewCbt8o90HmRZwLKSVU02b7stVAKXoQxKWBHRWnSjXoe291iNhoDchY0j5/xYyW2nba1/PMvvLYx9Qty1wJos0WKKizizh1H3Y+jjsYMnpRgLfca1Uzv48oj1QibMbnjhVtsp17GUTt3RGZMOGSBWTQjKkj2piEgfRUi51r3h4EM4nNl5+96/R8je/WVWYiJIevMvtSKPQy+uewQX7l4K2ilk6TIVejXuLH52qKNmaFjL+C4Kl1vTdMrHwPrxMcfy/55bb236K8GL9uHNIJ69dk4YDtbZOuSfk0UV/5BWiT6PifXy/+J5b2py9WBsmHU7rsAZ6ZCXdevD0zaTg3/Rv54Y9mo7GbBOn6/bouZ0E10KWLID15fUdshwegMWxjJATixTt9F5Re0l7s+evbi3ayUR4uXTmWsdlBPCwV904fPTxoikLGrOupmvTH6vicm+CPmYLxNzfw9AHcLsvKebtTJ+RdD0zQQ/UjAtHpm/oTkTnfjPLa5ov/NYmYhgKu7fHiz0Lq2WuaSi8X0MaD2z9JUZDdLvzXaAHF2XS/QMvkXsZewJQuv2QfwggZ2K9+H1crIuoJpAJVeF6q3TNzTRI2gSs9Rmic/cHWdf7XfAS/kbIb2yGct1CCl03X4LTbyLUQeBCTxyvXeN/49WiGYR1vOr25BYvLevmIqoKVfkTTVA5MQATro7gR2DpKe2XCoVo15zG3uEvpUjtbaRdj4Fipg3j61b59/yFeH/b6aG
- YIdVoFbM
- Wz/UPNLSkhbXWXyQ+8I9WRZ8Xs2Lx2r0yd7jamUwGC48BoAwjJxAKPp61AcceZ3+uGKzE/7QgduYHLKGre54WXooW1iujeQddIfeOToyEwuZKuESuDVigsGQ3qkZY3zgbMAkekqBnVjw9itdXPJ4HMFsXG4X64JDiv9t/7ztwpEFHHaxDRdhL0/bFCyk1vyxdPmPtNoL+CqtEkhtn5om8/FKd1SyAJdMwbRmr46qqu81+xfYeLSFs/z8bxtlb/ndX55qjjjhD/4ET71sP8sKoI5X/yBkQ2n72E8PMFdF7No8U2D+C5G1GNprlQZbbLIJ1m5PggV77yv2fHlfNC7BU8q0RbNdt/a/xFwe98k3WM69fUZ6Kr3gnAxJ361G4bf1qWey83bKXgf56Adm4G4rXKsI3Rir3llvZMcuCBm5menY4EsaOdgtRgzxU4jeZ4Yn+6fPKbdHmtb1X+zsbCP6sbKJuJLMLyB45Yd2N
+X-Stat-Signature: rjed5w91ap57tforo6ue9k6amo9h9be3
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1797266729-365275
+X-HE-Meta: U2FsdGVkX1+oZpWMQrBMwW4652NJCYKB5twolg+ZvtAu0u/6ATqaLSIjIl/sKHwEKl/ldI+xNF4sybGOT4cKzqIL5xuiiQwh9VFwKjrOLiOJJeFTuK1KagzlQuBbkLTx0QdnpbywnxZZbsnluCAtFYPqWg6mqH5jOWkDlHTEbq0eTM8jPr5V6B1bWF3SOe382iy3YJ5h/b0p6YXvha67YmNIF8brL1WQXD/aFsfckjCT46BkrNxU4wCRCNfEhGw9XSvXrTBVn4+K01nRYwdP/mtbJWFDelHgYHXpuYcP4eYLoeXXoI9lOHLOrAOFb897TfekKWmZZYmPZcB/T5vjUNRbIhItIHGJ3KrJ5sjIMgfpcHBwsooFiThr/WGz7W0AyX9ZQGWDsVnCrPDuAzPnJUmiJ8UpaqkvqjahFe1rv+sC62nCJPwYNu7dAH2i9aVc4LXmalHSLjiGS1Z0hOcLNQE3BA2L2P3dDXdM+d7nxvCbsktj6w3qAmi2PHMTNbWUbP1bxl4eWuBWle+LFARzisrz6VhhSv45psmU35ZdEh+Ln8v9ThEPZhpaZiC21kCTC5YHsUKgJTwGUTFfdq2v4nj+Q8R57z+yIMbRPoQn4/RxzoSMjZIUPuBHlBsntokG/v+UuS4E4qeF960Vtm3Q/L45WCfIz6eE98Wzy9pgk5FUbcNW8KnOTesUHBh8EMbqpUjvOITZenjssIFzZY8vilqUVsQFvY6/uNgYhpjGAbr0hRqz93CutORja7C1EvPpBzQkIBrqiYBM5hJve1dCE6eFMANcduUaw2KceNyQg3Ka2hRvSepdllxXi8lACmvv4bN3vBBrvii3lf7hC+wzfpOSfpW628VI+q+mRzC0q5Qa97E/iXwIur5IVsLZksVEu8HkQSo7hnnf+bNz7N86UHDWtaONzHMJG3Bl6VEARWaOXYHKEZrXedaJGwqcAtSV/dik+JQ7iqwwS8vBfuY
+ A9FUVjCs
+ c34tjfsQAwfy1RhLMNUTO4XvTJG25jYwndGOL/sNGZ3tYCjkiI/gQxT2uTLJOMyTNXCurGLi8vIAGjPNmDaecFmadjS98pzz4pkbm2wmRT15pFsy4kkOP0zZTJe1M9pDd1FmE4pwZ5bRlmcBVaGPr8Uj9J25gZEXkMdT9VTNMD91jqQRYg9kMz7hiOiZD8hwqgcH5mWThep8N+EWrUwDzOBI3FK8A09GVK+ArUwD7N9//A14xbvC8P8Brn2OAFEOg6agPrqnnA8K2jzc8QgkDDZMLGi1BlO7aj80C6CMGKHuUNI1sSP0jK3sx83wrd7XWD5gXpYwT3FsNTiOv993m4CuMZCI+IsxjQwn4uOEh7/2kblyI511NYso/zz8OLI973mOoGcxlniCQhQJcgqCOdowh6lYDd0k93721oe7vTPbrMG1fh9dPS8m3Lxk/Tu+tPpB4aVNfLSAYbCPnZvK+zyDiujP+KkIAAXNkNDoAr72OYWy/gTSqC+YmyeBa87gcdP5aIKkKko2HZGSWrBZIPEj/kymKQtkh07RoeJZVKhWKESsrycDtzknD7tBZsYk6Dv7lxX24j4C7KHGSmbpHGKqFUGJgaxMd+dt5YaRLefcQ+rG2uxcE6N/A4QiWzKwskKDWNafsuWwwYyCknxPk9rGuy9JL6Bu6QYVysqONiW6NdWk2B3tThpJhKNKo7lsAeQD6NyV0CEhMSxX5DaOD0kwI3t1DUGsBEq4/UzkZQXhYubHlXxJ5ji4TeVqUvvoI3NoXgd7qBi8updLmeGsWcSdnthAIu/JuJqsrr3lC5zIuhXy6QsSKKmOOar8lBsJnuNTrJX329Csdnn2a0BRi1/jdE5saflaLZ4gut6mQSHYQkFmwiTSyEQ8tv3HGB/DxDYIW8DUsphAd0ehWVsmcU/sbQpIq16cXDpeT2S2vahkSfwNH73Q25B2CMRwH9SojVeXgBj27CCoqQyB68zeb0zNrI2yR
+ vljTqEqM
+ xU3B4/hA3ZC4B2+q8i0y4A==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -107,161 +106,111 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The protection start path already unfolds partial contiguous blocks and
-invalidates their translations where BBM requires it. A commit covering
-the same range preserves the resulting layout, so flushing its edges
-again is redundant.
+On Mon, Dec 14, 2026 at 02:42:57PM +0100, Michal Hocko wrote:
+> From: Michal Hocko <mhocko@suse.com>
+> 
+> OOM victim could have consumed quite a lot of memory through page tables
+> and those are currently released after we set MMF_OOM_SKIP in the
+> exit_mmap path. If the memory consumed through the address space is not
+> sufficient to recover from the OOM (e.g. most of it is shared memory
+> etc.) then we could go after another oom victim even though page tables
+> could have released enough memory to prevent from that.
+> 
+> Move MMF_OOM_SKIP in exit_mmap path after page tables freeing to capture
+> as much memory as possible to be released. We need to wait for RCU
+> callbacks to see that memory freed.
+> 
+> In order to prevent oom reaper or process_mrelease to stumble over freed
+> page tables they are checking MMF_OOM_SKIP under mmap_lock for read
+> which is synchronized with MMF_OOM_SKIP set under exclusive lock after
+> page tables are freed.
+> 
+> The move is safe from the forward progress POV too because oom_reaper
+> will run concurrently in case the exit path gets stuck and also if RCU
+> callbacks are not making forward progress for whatever reason and it
+> will bail out by setting MMF_OOM_SKIP. Up until exit_mmap takes the
+> exclusive mmap_lock they will cooperate in releasing the address space.
+> We are going to see less memory freed by the oom reaper because it
+> cannot tear down page tables directly but that should be acceptable.
+> Please note that the reaper execution is delayed so the freeing should
+> be typically done the exit path.
+> 
+> Reported-by: Chris Mason <mason@kernel.org>
+> Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+> Signed-off-by: Michal Hocko <mhocko@suse.com>
 
-Pass a full_range flag to modify_prot_commit_ptes() and skip the extra
-flush when it is set. Keep the edge flush for subrange commits, which
-can split a contiguous block that the start path cleared in full.
+From an RCU viewpoint:
 
-Signed-off-by: Ryan Roberts <ryan.roberts@arm.com>
----
- arch/arm64/include/asm/pgtable.h |  2 +-
- arch/arm64/mm/mmu.c              |  6 +++---
- include/linux/pgtable.h          |  3 ++-
- mm/mprotect.c                    | 18 +++++++++++-------
- 4 files changed, 17 insertions(+), 12 deletions(-)
+Reviewed-by: Paul E. McKenney <paulmck@kernel.org>
 
-diff --git a/arch/arm64/include/asm/pgtable.h b/arch/arm64/include/asm/pgtable.h
-index c3f4cf827295..6b98df76e699 100644
---- a/arch/arm64/include/asm/pgtable.h
-+++ b/arch/arm64/include/asm/pgtable.h
-@@ -1572,7 +1572,7 @@ extern pte_t modify_prot_start_ptes(struct vm_area_struct *vma,
- #define modify_prot_commit_ptes modify_prot_commit_ptes
- extern void modify_prot_commit_ptes(struct vm_area_struct *vma, unsigned long addr,
- 				    pte_t *ptep, pte_t old_pte, pte_t pte,
--				    unsigned int nr);
-+				    unsigned int nr, bool full_range);
- 
- #ifdef CONFIG_ARM64_CONTPTE
- 
-diff --git a/arch/arm64/mm/mmu.c b/arch/arm64/mm/mmu.c
-index e30c01edfc7f..e1a66cd7f124 100644
---- a/arch/arm64/mm/mmu.c
-+++ b/arch/arm64/mm/mmu.c
-@@ -2334,7 +2334,7 @@ pte_t ptep_modify_prot_start(struct vm_area_struct *vma, unsigned long addr, pte
- 
- void modify_prot_commit_ptes(struct vm_area_struct *vma, unsigned long addr,
- 			     pte_t *ptep, pte_t old_pte, pte_t pte,
--			     unsigned int nr)
-+			     unsigned int nr, bool full_range)
- {
- #ifdef CONFIG_ARM64_CONTPTE
- 	VM_WARN_ON(pte_cont(old_pte) != pte_cont(pte));
-@@ -2348,7 +2348,7 @@ void modify_prot_commit_ptes(struct vm_area_struct *vma, unsigned long addr,
- 		 * addresses which may be transitioning contpte -> !contpte
- 		 * before installing their PTEs.
- 		 */
--		if (!IS_ALIGNED(addr | end, CONT_PTE_SIZE) &&
-+		if (!full_range && !IS_ALIGNED(addr | end, CONT_PTE_SIZE) &&
- 		    !system_supports_bbml3()) {
- 			unsigned long head_end = ALIGN(addr, CONT_PTE_SIZE);
- 			unsigned long tail_start = ALIGN_DOWN(end, CONT_PTE_SIZE);
-@@ -2376,7 +2376,7 @@ void modify_prot_commit_ptes(struct vm_area_struct *vma, unsigned long addr,
- void ptep_modify_prot_commit(struct vm_area_struct *vma, unsigned long addr, pte_t *ptep,
- 			     pte_t old_pte, pte_t pte)
- {
--	modify_prot_commit_ptes(vma, addr, ptep, old_pte, pte, 1);
-+	modify_prot_commit_ptes(vma, addr, ptep, old_pte, pte, 1, true);
- }
- 
- /*
-diff --git a/include/linux/pgtable.h b/include/linux/pgtable.h
-index 7193790f4362..23af89310498 100644
---- a/include/linux/pgtable.h
-+++ b/include/linux/pgtable.h
-@@ -1764,6 +1764,7 @@ static inline pte_t modify_prot_start_ptes(struct vm_area_struct *vma,
-  * @old_pte: Old page table entry (for the first entry) which is now cleared.
-  * @pte: New page table entry to be set.
-  * @nr: Number of entries.
-+ * @full_range: True if same range covered by matching modify_prot_start_ptes().
-  *
-  * May be overridden by the architecture; otherwise, implemented as a simple
-  * loop over ptep_modify_prot_commit().
-@@ -1776,7 +1777,7 @@ static inline pte_t modify_prot_start_ptes(struct vm_area_struct *vma,
-  */
- #ifndef modify_prot_commit_ptes
- static inline void modify_prot_commit_ptes(struct vm_area_struct *vma, unsigned long addr,
--		pte_t *ptep, pte_t old_pte, pte_t pte, unsigned int nr)
-+		pte_t *ptep, pte_t old_pte, pte_t pte, unsigned int nr, bool full_range)
- {
- 	int i;
- 
-diff --git a/mm/mprotect.c b/mm/mprotect.c
-index 0c25c15aabb3..aa3724f6cfc8 100644
---- a/mm/mprotect.c
-+++ b/mm/mprotect.c
-@@ -119,7 +119,8 @@ static int mprotect_folio_pte_batch(struct folio *folio, pte_t *ptep,
- /* Set nr_ptes number of ptes, starting from idx */
- static __always_inline void prot_commit_flush_ptes(struct vm_area_struct *vma,
- 		unsigned long addr, pte_t *ptep, pte_t oldpte, pte_t ptent,
--		int nr_ptes, int idx, bool set_write, struct mmu_gather *tlb)
-+		int nr_ptes, int idx, bool set_write, bool full_range,
-+		struct mmu_gather *tlb)
- {
- 	/*
- 	 * Advance the position in the batch by idx; note that if idx > 0,
-@@ -133,7 +134,7 @@ static __always_inline void prot_commit_flush_ptes(struct vm_area_struct *vma,
- 	if (set_write)
- 		ptent = pte_mkwrite(ptent, vma);
- 
--	modify_prot_commit_ptes(vma, addr, ptep, oldpte, ptent, nr_ptes);
-+	modify_prot_commit_ptes(vma, addr, ptep, oldpte, ptent, nr_ptes, full_range);
- 	if (pte_needs_flush(oldpte, ptent))
- 		tlb_flush_pte_range(tlb, addr, nr_ptes * PAGE_SIZE);
- }
-@@ -173,7 +174,7 @@ static __always_inline void commit_anon_folio_batch(struct vm_area_struct *vma,
- 		struct folio *folio, struct page *first_page, unsigned long addr, pte_t *ptep,
- 		pte_t oldpte, pte_t ptent, int nr_ptes, struct mmu_gather *tlb)
- {
--	bool expected_anon_exclusive;
-+	bool expected_anon_exclusive, full_range;
- 	int batch_idx = 0;
- 	int len;
- 
-@@ -181,8 +182,10 @@ static __always_inline void commit_anon_folio_batch(struct vm_area_struct *vma,
- 		expected_anon_exclusive = PageAnonExclusive(first_page + batch_idx);
- 		len = page_anon_exclusive_batch(batch_idx, nr_ptes,
- 					first_page, expected_anon_exclusive);
-+		full_range = !batch_idx && len == nr_ptes;
- 		prot_commit_flush_ptes(vma, addr, ptep, oldpte, ptent, len,
--				       batch_idx, expected_anon_exclusive, tlb);
-+				       batch_idx, expected_anon_exclusive,
-+				       full_range, tlb);
- 		batch_idx += len;
- 		nr_ptes -= len;
- 	}
-@@ -197,7 +200,7 @@ static __always_inline void set_write_prot_commit_flush_ptes(struct vm_area_stru
- 	if (vma_test(vma, VMA_SHARED_BIT)) {
- 		set_write = can_change_shared_pte_writable(vma, ptent);
- 		prot_commit_flush_ptes(vma, addr, ptep, oldpte, ptent, nr_ptes,
--				       /* idx = */ 0, set_write, tlb);
-+				       /* idx = */ 0, set_write, true, tlb);
- 		return;
- 	}
- 
-@@ -205,7 +208,7 @@ static __always_inline void set_write_prot_commit_flush_ptes(struct vm_area_stru
- 		    (folio && folio_test_anon(folio));
- 	if (!set_write) {
- 		prot_commit_flush_ptes(vma, addr, ptep, oldpte, ptent, nr_ptes,
--				       /* idx = */ 0, set_write, tlb);
-+				       /* idx = */ 0, set_write, true, tlb);
- 		return;
- 	}
- 	commit_anon_folio_batch(vma, folio, page, addr, ptep, oldpte, ptent, nr_ptes, tlb);
-@@ -320,7 +323,8 @@ static __always_inline void change_present_ptes(struct mmu_gather *tlb,
- 			addr, ptep, oldpte, ptent, nr_ptes, tlb);
- 	else
- 		prot_commit_flush_ptes(vma, addr, ptep, oldpte, ptent,
--			nr_ptes, /* idx = */ 0, /* set_write = */ false, tlb);
-+				nr_ptes, /* idx = */ 0, /* set_write = */ false,
-+				/* full_range = */ true, tlb);
- }
- 
- static long change_pte_range(struct mmu_gather *tlb,
--- 
-2.43.0
-
+> ---
+> Changes
+> since v1
+>         - restore tlb_flush_mmu after unmap_vmas
+> since v2
+>         - dropped rcu_barrier from the oom_reaper path as there might be
+>           an obscure case when RCU grace period might allocate
+>           https://lore.kernel.org/all/ed6c5f64-7afe-45a2-8d18-e4e1c0052840@paulmck-laptop/T/#u
+>         - set MMF_OOM_SKIP unconditionally in exit_mmap path
+>         - reworded the changelog to better describe the actual problem
+>           and explain the coordination and synchronization between exit,
+>           process_mrelease and oom_reaper
+> since v3
+> 	- do not rcu_barrier if MMF_OOM_SKIP is already set to prevent
+> 	  pointless barrier (sashiko)
+> 
+> Lorenzo, I have preserved your r-b because the last change is trivial
+> and my crystal ball tells me you would agree. But please let me know
+> if you feel otherwise.
+> I believe this is the last version of the patch. We have concluded with
+> Paul that rcu_barrier is ok(ish) even if sashiko thinks otherwise[1].
+> 
+> [1] https://lore.kernel.org/all/dc25a189-620b-4a4b-99de-320fc705c56e@paulmck-laptop/T/#u
+> 
+>  mm/mmap.c | 18 +++++++++---------
+>  1 file changed, 9 insertions(+), 9 deletions(-)
+> 
+> diff --git a/mm/mmap.c b/mm/mmap.c
+> index 4cb18b217048..982d50690997 100644
+> --- a/mm/mmap.c
+> +++ b/mm/mmap.c
+> @@ -1314,19 +1314,11 @@ void exit_mmap(struct mm_struct *mm)
+>  	/* Use ULONG_MAX here to ensure all VMAs in the mm are unmapped */
+>  	unmap_vmas(&tlb, &unmap);
+>  
+> -	/*
+> -	 * Free the memory before marking MMF_OOM_SKIP so a re-triggered OOM
+> -	 * killer will only skip this mm if it's already freed all it can.
+> -	 */
+> +	/* Free batched pages during unmap_vmas ASAP for oom victims */
+>  	if (mm_is_oom_victim(mm))
+>  		tlb_flush_mmu(&tlb);
+>  	mmap_read_unlock(mm);
+>  
+> -	/*
+> -	 * Set MMF_OOM_SKIP to hide this task from the oom killer/reaper
+> -	 * because the memory has been already unmapped.
+> -	 */
+> -	mm_flags_set(MMF_OOM_SKIP, mm);
+>  	mmap_write_lock(mm);
+>  	unmap.mm_wr_locked = true;
+>  	mt_clear_in_rcu(&mm->mm_mt);
+> @@ -1334,6 +1326,14 @@ void exit_mmap(struct mm_struct *mm)
+>  	free_pgtables(&tlb, &unmap);
+>  	tlb_finish_mmu(&tlb);
+>  
+> +	/*
+> +	 * Free the memory before marking MMF_OOM_SKIP so a re-triggered OOM
+> +	 * killer will only skip this mm if it's already freed all it can.
+> +	 */
+> +	if (mm_is_oom_victim(mm) && !mm_flags_test(MMF_OOM_SKIP, mm))
+> +		rcu_barrier();
+> +	mm_flags_set(MMF_OOM_SKIP, mm);
+> +
+>  	/*
+>  	 * Walk the list again, actually closing and freeing it, with preemption
+>  	 * enabled, without holding any MM locks besides the unreachable
+> -- 
+> 2.56.1
+> 
 
