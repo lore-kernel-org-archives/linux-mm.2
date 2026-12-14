@@ -1,68 +1,68 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7AA98606A32C
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 07:39:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 770E1606A33F
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 07:40:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=j/VyIksa
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xp/YUDMX
 Received: by kanga.kvack.org (Postfix)
-	id 9635A6B05B8; Mon, 14 Dec 2026 02:39:26 -0500 (EST)
+	id 8C7D06B05BA; Mon, 14 Dec 2026 02:40:05 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 93B4B6B05B9; Mon, 14 Dec 2026 02:39:26 -0500 (EST)
+	id 89F1E6B05BB; Mon, 14 Dec 2026 02:40:05 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 8777A6B05BA; Mon, 14 Dec 2026 02:39:26 -0500 (EST)
+	id 7DC4A6B05BC; Mon, 14 Dec 2026 02:40:05 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 64AEE6B05B8
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 02:39:26 -0500 (EST)
-Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id D57B5802A3
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 07:39:25 +0000 (UTC)
-X-FDA: 85541788290.25.03B7BA3
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id F3A466B05BA
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 02:40:04 -0500 (EST)
+Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 81EAC40274
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 07:40:04 +0000 (UTC)
+X-FDA: 85541789928.28.B6DE401
 Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
-	by imf06.hostedemail.com (Postfix) with ESMTP id A7802180006
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 07:39:23 +0000 (UTC)
-Authentication-Results: imf06.hostedemail.com;
-	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b="j/VyIksa";
-	spf=pass (imf06.hostedemail.com: domain of BATV+46e539ee2d0d9d48474c+8513+infradead.org+hch@bombadil.srs.infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=BATV+46e539ee2d0d9d48474c+8513+infradead.org+hch@bombadil.srs.infradead.org;
+	by imf16.hostedemail.com (Postfix) with ESMTP id A914518000F
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 07:40:02 +0000 (UTC)
+Authentication-Results: imf16.hostedemail.com;
+	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b="xp/YUDMX";
+	spf=pass (imf16.hostedemail.com: domain of BATV+46e539ee2d0d9d48474c+8513+infradead.org+hch@bombadil.srs.infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=BATV+46e539ee2d0d9d48474c+8513+infradead.org+hch@bombadil.srs.infradead.org;
 	dmarc=pass (policy=none) header.from=infradead.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797233964;
-	b=2pNulLWfBgxC80zpNE4gVWs73Rj1NsDXQx/bc3sVPZz6zB9NW0ujEtMlVTusNJOGWisk9c
-	Q+lfRbz7xQk8FSV9/pCp928liPCgXBA3M9E0JYvlyjNUNpO7ywh129YRBjHymE2iaJZUIU
-	XgHNeEOM2gfR2P2rChUamleq0w6re5k=
+	t=1797234002;
+	b=pG9ZEunQ8KXGl2cquVd843IU6Rg6VR4IZEOlE6O6ueOb01FFhXkBCMgaxGl3w5hboEF9mJ
+	Kje5sZWs+YT2laG8tFOUWntmWyHx4p/p+qEadLay5DRdISP8SQiBi2EGRBEccGFJY8l/HB
+	s0fLGUbjhnwOIjiptUtvLCYD4Fb/p3w=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797233964;
+	s=arc-20220608; t=1797234002;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=0XHcLkVX20DyYrN1PY0M7VvynH8ncLHO2ULjwk/WkKc=;
-	b=aV46+M/2PCla3q2KX3nMD4VaYK7rEaQXOoTXlHUJmqFnNyf56iF/ugwgsv6cFu/KiIiMwn
-	OLAiIs+wUtF1Om+vXO4QzltmN0WdgifuN4q8LDPQQipd32D/7E5tJykCi25bSd8Fi1PV4t
-	W0gJ+5wDwW8S42qyNdYDiSvue3PaJOE=
+	bh=MqIhkBIUZlfrHe4v7XdrxU0pOrS3oIEs68W+PrjNlZc=;
+	b=D9xnUlnyLDILSG0JRBbWxdsba1yD+hEPMPJ5o7DzatO4r6e0pJcrgLjNrdoCPXsAHnc4PE
+	5ZVcDLkdFBKh/tM7eAx3xB5KuOhxaqaB2mblEOlFwVnbEUo2Oca6n5FmydeFXZ2SDrla+H
+	vgnFR5wLLYqGJXX7XYiLXQ31c2Cswf0=
 ARC-Authentication-Results: i=1;
-	imf06.hostedemail.com;
-	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b="j/VyIksa";
-	spf=pass (imf06.hostedemail.com: domain of BATV+46e539ee2d0d9d48474c+8513+infradead.org+hch@bombadil.srs.infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=BATV+46e539ee2d0d9d48474c+8513+infradead.org+hch@bombadil.srs.infradead.org;
+	imf16.hostedemail.com;
+	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b="xp/YUDMX";
+	spf=pass (imf16.hostedemail.com: domain of BATV+46e539ee2d0d9d48474c+8513+infradead.org+hch@bombadil.srs.infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=BATV+46e539ee2d0d9d48474c+8513+infradead.org+hch@bombadil.srs.infradead.org;
 	dmarc=pass (policy=none) header.from=infradead.org
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
 	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=0XHcLkVX20DyYrN1PY0M7VvynH8ncLHO2ULjwk/WkKc=; b=j/VyIksanSmtELiTeVvssJhb1a
-	P2Ye+t5EYjudpiIQe15oTYFzSPq4za3ZKmktvepSkouCd07SynpqSFWciO8tJWjqLohDIs5+o97x2
-	smpqe9CtNV3oLUSekOkyiRg7eA5mQswo5j/L8BbBDovRStGB1qeVjbbwsrURlYEvlLuHiBr6qZ4oW
-	mPWqhuqBS3FhReTClTpsD24/SkwNRTAdJGq01AKKv8orCVUq4He1mQK/U6vY6josZPw9r+CwTmPbP
-	VpVuHiYnP14yt/k0olTJ1CdkSUyV8GLJwCxwinrxgMmGmK0COXP3kKbztGozGPB69jhphNf5ao2de
-	wmADRnzQ==;
+	bh=MqIhkBIUZlfrHe4v7XdrxU0pOrS3oIEs68W+PrjNlZc=; b=xp/YUDMX+yMznt+CkRfRvlpBjQ
+	2bIztKTWIE87bPMfWp/iaGNb+AJceK9b+GHI0npiZjpf1iGESzJrEdFj+AVdMlTkapyfrFJ3qWF+T
+	Hssr5IAFtveKhQXuGBALgP8opIVK0xG6bwLwS7WbDDPo6rTYz/xx9CCgRC5cdVC2FuN+RVyl95aNO
+	8kN1JDBNCdFSAhkvRUV8iakM7YwNIiOBuHbzwOBVpqkO7zQpssPmA5J3VBWz8QH8hLj744HRSap22
+	pFveAsd4MixwuzN2thw7JUdLFsUhk4G43wuMJ8nIutwXWCj9oRnCb5aLhx3+oVwTkzxe3XW0nEWQy
+	+CXfJPhg==;
 Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd0eT-00000006Wf9-0Izb;
-	Mon, 14 Dec 2026 07:39:17 +0000
-Date: Sun, 13 Dec 2026 23:39:17 -0800
+	id 1xd0f8-00000006Whq-3Z4f;
+	Mon, 14 Dec 2026 07:39:58 +0000
+Date: Sun, 13 Dec 2026 23:39:58 -0800
 From: Christoph Hellwig <hch@infradead.org>
-To: clusk@northecho.dev
-Cc: Christian Brauner <brauner@kernel.org>, Theodore Ts'o <tytso@mit.edu>,
-	Namjae Jeon <linkinjeon@kernel.org>,
+To: Christopher Lusk <clusk@northecho.dev>
+Cc: sashiko-reviews@lists.linux.dev, Christian Brauner <brauner@kernel.org>,
+	Theodore Ts'o <tytso@mit.edu>, Namjae Jeon <linkinjeon@kernel.org>,
 	Hyunchul Lee <hyc.lee@gmail.com>,
 	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
 	Christoph Hellwig <hch@infradead.org>,
@@ -77,30 +77,32 @@ Cc: Christian Brauner <brauner@kernel.org>, Theodore Ts'o <tytso@mit.edu>,
 	Yuezhang Mo <yuezhang.mo@sony.com>,
 	Zhan Xusheng <zhanxusheng1024@gmail.com>,
 	linux-ext4@vger.kernel.org, linux-xfs@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org, linux-mm@kvack.org,
-	gfs2@lists.linux.dev, ntfs3@lists.linux.dev, ntfs@lists.linux.dev,
-	exfat@lists.linux.dev
+	linux-mm@kvack.org, gfs2@lists.linux.dev, ntfs@lists.linux.dev,
+	exfat@lists.linux.dev, linux-fsdevel@vger.kernel.org,
+	ntfs3@lists.linux.dev
 Subject: Re: [PATCH RFC v4 3/3] iomap: don't stop zeroing for a fatal signal
-Message-ID: <ax-dJcuiyVYcDcsm@infradead.org>
+Message-ID: <ax-dTsRJog1QOGzu@infradead.org>
 References: <20261212-b4-ext4-eintr-v4-0-08bf52277046@northecho.dev>
  <20261212-b4-ext4-eintr-v4-3-08bf52277046@northecho.dev>
+ <sashiko-outbox-266837@kernel.org>
+ <CALgo1C8bp-fQrjqdJ-WUecztyA7T86N_+cuWwji1AdmzBeT3gw@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261212-b4-ext4-eintr-v4-3-08bf52277046@northecho.dev>
+In-Reply-To: <CALgo1C8bp-fQrjqdJ-WUecztyA7T86N_+cuWwji1AdmzBeT3gw@mail.gmail.com>
 X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
 X-Rspam-User:
 X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: A7802180006
-X-Stat-Signature: g9orknsm5myezb3ie5mpybgn8gaqji3d
+X-Rspamd-Queue-Id: A914518000F
+X-Stat-Signature: 3qtfs3dcfwmref6brdkc8os83dn3sq8d
 X-Spam-Status: No, score=-3.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
 	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
 	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1797233963-998238
-X-HE-Meta: U2FsdGVkX1/qoqF0Elwfrll3rhJc/Cyd6tu4WInb8lPY5wA70jHt0d1D9HnFDEYL9sLNSn989RhND6W6BKXe30oDMntmyx5Afzl63dlfZIWTfAzk51Wj4xRVp5Dq8M1Wssq2FuUAvsi+jQlZoIj8cuf+MuqRm9xDl6OzjqPVo7idO9n5FdDk3NoIRXBVGh3HVWqdZjPOx8DOJ+9C6uAoEg708enhinrK1z+FiDWZzKSjDOtkZthecG99p5P8EGkzzpiUT3/+PRXSlIt/f2XqaLtmTnobZq99Uas0q+BH2NmBK61+ZWNuNjWdsVob9C5UrCoqioh4npSID4BaFKy42ldv9qAsB9dyt752MWcfKq9FcQzM+nHjPBRWvDrQoNK5E01NzuXjKszvMBZl+AwOMRyTxfBYCCUQbm2vfOj2KDDMVxJa+aZ/jeCMyysIe1eFRxKQ9Xizd4VuZDn9twylPcn1IxceOolU6Du1VjqKguH9NiiqHtsPFO2DkVJZlPrlT3UHovngfw5F8H+EhsvXbae4lADJfy7xiuqgQG+Kbk7StOciXRM+EE19rWGhMzYLe1/HeLUWVQUZS1yVUYUokYKDxyNXOIVCDkAPhEHXO7kSh0hTkZNwHf8twYblq5bnvgjg+JiIbvuQw2KglgsarkKIO5C5DMBv1AM00YsqBf1EvexRfKQPjdor9UbwCoaMcXgk27v43Sp+yqE09eukX079hxbbP1/FhK4+jx+625cq2MnJmnwzgaxRHM4ncmlPTAE7+kriBxYEpuoxuyIPs2bmj9Q4jJTIL4J+t73JPHz0Mu9Tre2Q//nhfRNitLKw4nuKp/YFcrbRSRanLCggEHZSAwtYi1ytLcjazG44RCMWXdLkVNOtJy+mLfAyNBK202L7zpNTyX0ve31nmgEISicKHv1J6qLMshw+OapnMSnZxqQLJTG398dGe3DWkwmrjkiQ8mwLVsAgv7dcVAD
- utvry9Ll
- U9ubi/m/gXYq1tp2ZgvqmPeB8SO3/a0twEN8DwtJ4Cx+vFH9IZ/InXqLxD35Lby8euujy8AsP6IJUj2OOoNG3ivFFwtuYf++yflboFiRP1mKmQmCZcEVnStoiLJs6YN8jn1hXtqPx206D4fv0CbkEUCKIrfOP//LD2o2mpGnNyebA5uF0f6a5rnZnEQ6IEThCY60EKdG9nlCQagVWKxxwePPjqG5J1OXU8WEu2fBxw3Nx4OUPMhJT3XxwC4fN78J00gneePnMJZcd0ifVFM1nW0zNNHGMlZqx7wWDOnXY7a3hNNWy5Yrs9EL5r4Cp2tnWsZgZLeZpW9K6O2iFcm6Y7OEdwhhP5iOOnnZaj4G8jZi3clTqi9945A2P43hL9hI+di5F/T5268abG11pE9ah0+NTIPex/5Nbr1rF9FxfNJAeOniMrQlEoQO2vJ30ygWqXz30Oon+aE9JOPkQfUUUypE5dH2j5PNT0BnZTxR+B9MsmnqADyAaD/1515QzKgfy4jXrxneWvVBUS1mVvNdcegJAWfm4DluVtHzusYEIajUIRya+rZ0YPDbinetdAF4Y2fx7GBmz3yTjFJ1CRPH3zsyAs6Vm1jMt7Za1M9Xs/7TxR4kno0gW3i6wzIAiG11LZtawwacNRungefH8ck+sgXLqoMnhFliKx/JPL4c0qI3c15YeW8wJk+f343Zb27ZdGKC14UWIMn7e28ICwapOFpIb1r13a6DWk7y33R0fovubK4HrvmdSCz58I6oC5SHmjOnicKNPC4wh4OVemSZ6VudLRw==
+X-HE-Tag: 1797234002-695046
+X-HE-Meta: U2FsdGVkX19Q5qgu41KtT7YB4l0GZKCLsJ5+OjgfIcY8Gs7DZ+DITxCMa5rJ7QgubO5kv4q14yMOrTuNMwLA4NPoErha9Er2TqqnGk0lyP6Vkotd691a/vYy9SwIbVuJdpVzTbDHeKZzovURRfhha1G/bhG5wOwcBX4WnsQJ0J2FNByfHHW/wlkeEZHuFwZenFdfrRdG4IBGmigFGZ6dkpdV1u3gCMnV5jY8/HvU39wUw9hwFjoaOZZcJ5F+fV20a7b5ThyXuYB0qc+mO5li1b2GeQNlxbovNSR+8l5h+e6ThIZqftTHf7N/My1s8dAg6GDcrrmlgYoAKqMoDaillhNJ+oXaMI42cYSN9AyHbzSVpg7PPmV1/Pgqy0Kc64mNLrqGBwzUNmxP5+E0P1SrJsL1YQTL/xETAOk5rBhZs6AmfPwRth77Wq0g31kghmdei4ESiLb4vtu1rNZ6n0zvxzvdOokv2U1mCCUThmhzELmfbQwvYn4Xo/3U1O23efl7zB/Q5MPov4Es8KVielK0IRn6ZiQ0unw3b9RrArrdyimAr5XGyQOedXXLw9I4MW6h9ImPnzW9IdTQpKm2dHCNqzAz7klvhKQEU13ewE0jIGoAQj6X/xl9KWf1yJjV2JD55Q1i/nRDC3dHZLBbPmsYFQF5nmZphFKFvTYuhnuuPiAv4YqabZdEwh638Bh8+DhG1RC5lofvQgGS6T2mwzQpHkPSQuz769ZfgsaCbU9zblE+UFE2c30msGOSFSQhItwrQS6/I9dv9zg2pYTG49j4d1a+HLC4IAtYReVSdMN2PVRBRbF+FVUw/lN4n6shOgN9qy1znA+wV1epjjmHX62EBRmKVFn2Dk15YS+mqa0kK4rJsLMQwUoszcw6dUsV80lKzqqKxoAWwxCt2YWkzoMb6kEP5KXE4GDrAS1e7CnAdQKy94fxqUYfGNjVaiutoeVMvyuvSRh1OB5VBsiCltz
+ LegGkxso
+ Nsk5g1iQA98CtnKkdezZaYhMFksb929E09nnHpwhcVUN3ecNE7iV4Aldfc8ctATeBy3kz+L3jIpf4CIMPYZJI6ogJmicUgQzjpORpPgxG2IuX49LPsW3vrXUc1LU6wQYWKtnZ4N9Dsf1awiSoIOLxXzySZLL+39XjHDzNSuaNNkvq2c6Qb+6uuxODSX/vp06RV76lRSCBt8Nn6dnUZMalUopwCvNL6l7Hc0z6/ICDLp/0SPVTnLdKderb2gjJNIzR1A7Bz0biAtI4xYThFL0f6J80KEEl6vszymwDiatVtijI6hHosOdRwaR2tJIyIfQQ7JUJQUDoQgVZw0RqgAMa6tTKLCKzIryb3kZ6VmYEIlPrWJ4YJXeF418UDui//WZQ1Az75D0JgwuZAMaapjbc+yIGeCTJmrNZj4PtGx5K/2YEhND0bVzak0KsGE0u9OMEPPnnZknJV2TR8BoS0jJY5qXlTnML6TxC9x+SpyOmYvNHdkbP6Q/OasWu65iqyXMmltUxl3aqruOa4GViXe7on9K+shSiIGZJpuDKaEbUYMVmP9VHbIuJn4bevc9enWOCGiGYWdJ0viAT6wc9gFW866u9bHFJ7F2/qTZKGgtssopajKjYVU047uP+iCGH2lIMyvsBbfjFyOP8CB3ispfRMQ0i2kXl8JP9pErrQdkezfCeohOmRRJqG/Ji4QYXBlmjd2xWawVH0bGvQYxPUyKcVjZD33XSQNRyNHgSxSbwg6WVuA41HUYbXkv4L0DsN8lfiRpby2E8PK6SNK3LKGWuncGoLQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -109,15 +111,9 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, Dec 12, 2026 at 08:58:05AM -0500, Christopher Lusk via B4 Relay wrote:
-> +	/*
-> +	 * Zeroing is often one step of a truncate or hole punch that can't
-> +	 * back out, so only stop it if the caller asked for that.
-> +	 */
-> +	if (fatal_signal_pending(current) &&
-> +	    (!(iter->flags & IOMAP_ZERO) || (iter->flags & IOMAP_KILLABLE)))
+On Sun, Dec 13, 2026 at 10:25:17AM -0500, Christopher Lusk wrote:
+> Carlos, Christoph: do you want that zeroing to stay killable?
 
-Let's simplify the check by always passing IOMAP_KILLABLE or write and
-unshare so that you can drop the IOMAP_ZERO special casing.
+I'd rather not have it killable at least for now.
 
 
