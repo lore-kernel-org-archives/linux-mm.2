@@ -1,135 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 51A6F606A31D
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 16:07:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BCD20606A692
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 16:07:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BExw+wbz
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=Wr9pXVeJ
 Received: by kanga.kvack.org (Postfix)
-	id 5E8EE6B05B6; Mon, 14 Dec 2026 11:07:32 -0500 (EST)
+	id 96BD16B05BA; Mon, 14 Dec 2026 11:07:47 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 572676B05B7; Mon, 14 Dec 2026 11:07:32 -0500 (EST)
+	id 8F5D26B05BB; Mon, 14 Dec 2026 11:07:47 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 439536B05BA; Mon, 14 Dec 2026 11:07:32 -0500 (EST)
+	id 7E5D36B05BC; Mon, 14 Dec 2026 11:07:47 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id C7E1B6B05B6
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 11:07:31 -0500 (EST)
-Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 25FC0160419
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 16:07:31 +0000 (UTC)
-X-FDA: 85543068702.28.A164694
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
-	by imf28.hostedemail.com (Postfix) with ESMTP id 695FFC0016
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 16:07:29 +0000 (UTC)
-Authentication-Results: imf28.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=BExw+wbz;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf28.hostedemail.com: domain of gserdar734@gmail.com designates 209.85.221.45 as permitted sender) smtp.mailfrom=gserdar734@gmail.com
+	by kanga.kvack.org (Postfix) with ESMTP id 59F1A6B05BA
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 11:07:47 -0500 (EST)
+Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id F25D81C48C2
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 16:07:46 +0000 (UTC)
+X-FDA: 85543069332.20.3AEDBBC
+Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
+	by imf01.hostedemail.com (Postfix) with ESMTP id 9485140013
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 16:07:44 +0000 (UTC)
+Authentication-Results: imf01.hostedemail.com;
+	dkim=pass header.d=infradead.org header.s=casper.20170209 header.b=Wr9pXVeJ;
+	dmarc=pass (policy=none) header.from=infradead.org;
+	spf=pass (imf01.hostedemail.com: domain of willy@infradead.org designates 90.155.50.34 as permitted sender) smtp.mailfrom=willy@infradead.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797264449;
-	b=hjaCNovm+i4+Dp92aVCtdSiqAzW2Py3lRyQONo1Xgp+o/CzcdJrZDpNFgRG8pHCdZrWeDE
-	hE0H86fzT9ucJW5PnqYw8WQeGFtbfMHH4TCeWoSiM2ChlZG5+41WyMBAvdoKkfAS/V6DK3
-	/Ffe9Akn5qtcSotsOQEu2ADdfO35Xgc=
+	t=1797264465;
+	b=2e8XLMWApK88u349Utu2OYibgOkuXWHan0FCGF+KE+NSegr+X1txk40VCfN0+w8YXGqJ6D
+	Eji0WTriPnV9Y6yHq6nHYamoVqBCpH4IvBvVLZKd0pDt0/os9DIPy74BgFmvHXLBq63E3n
+	kUX0QXvI1PdL1vov0DvB45i1Bv8sfPA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797264449;
+	s=arc-20220608; t=1797264465;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=ih/cCP1+njbXQiSwAcaXc26HgiepLKTu1cLy5HWGqWM=;
-	b=w7TnW1uq2YiPamn9Wk4gI3CCHFofOeGx/hiojYDB/TSSpHK7awoU/qz4O2hkITgfSMGbkG
-	OFe8pQUKEDD2YTIwYR0rA0nt9xkFNnRWBKEWihjPIGxsvO1fmF7BZNMa/yPP+0kp8bDsaZ
-	qGOZmEBvgputT37f5Ay1FlUeKbOUvSQ=
+	 content-type:content-type:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=1FPLqqqrcOddwfxfUPOHJOS1pdsEyu+iak4KaVvQLFs=;
+	b=ramQTLs4dxxU8O06l3K5ljXdaUkVhe66K6fo/ZNJBmvbHgUHVu+e2vM4d6Y34kNZxLaTJw
+	PiFwCx2f3OQAUBqToIQr8eVE4Cl4b9IHsfJSnpvj/vg8yKG74tuaDpOQd7ToVYM8QpDlke
+	LgT9GOAFtg0wYKAWl8QFIEYeapHWkJc=
 ARC-Authentication-Results: i=1;
-	imf28.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=BExw+wbz;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf28.hostedemail.com: domain of gserdar734@gmail.com designates 209.85.221.45 as permitted sender) smtp.mailfrom=gserdar734@gmail.com
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-492fcbfaa88so2122038f8f.3
-        for <linux-mm@kvack.org>; Mon, 14 Dec 2026 08:07:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797264448; x=1797869248; darn=kvack.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ih/cCP1+njbXQiSwAcaXc26HgiepLKTu1cLy5HWGqWM=;
-        b=BExw+wbztqQSQqjZyKRdLNqFEpCWXjWFOF1V40oFPq3WpZl+T4P2qnhcs1wfU6xzaN
-         BMvkGSes0EUONS4xlOU14LQF0Hajd75HbFa1ZALHvJikWWpdffz18XslU6QRxOUXW0Vi
-         zf9HJulPRdK3hLjEvvkjUBUFAVn3Wd4lw8V1i/jBJZLetfRbTBX7p3VYZ0R2A9+2pdUD
-         aHb8mHaARGbI4dLxsDL2fzwIpdsLKiLPIUm6GPdCgSb6OWyEK44xJUfYLo3NsWkCeFRH
-         i2pDDq7nwa/k/pbG5KG9VMZn/lSqCseb+GNAvc5e9GzOdzZ/AmTd3ekConjD/KkEVBsi
-         eUmw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797264448; x=1797869248;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ih/cCP1+njbXQiSwAcaXc26HgiepLKTu1cLy5HWGqWM=;
-        b=H0EMVuMrMSlyjoBJOarkd5gevipScoctvAIhNpMRTpwsZnTpuL4NfCoAWyh13MCELT
-         bwgrS/jOztVIOSo9YR51fPj29Dwh6z+rLBhf6vqGR4AxlmcooBx2s/0MJRqqawMOpa+X
-         sYAiynaQKlYSButlBTqy+VGlDeDd8ZBgq+c0i/YidFCqZUA7LbQCwWT7tv2nf7cKYSJQ
-         JoC9WDf1E6fw1gzxUhas5Bh4II/Fo5on4w3+plFl8mcZ0NQma+HbtwBXbn81yY5PH7X8
-         QKjgvyCiWOLxbmSmW8Lo+TLXtZ/vUlVObCSvO+zIE2wi7el0chNRV/JIoL72FL1qs3to
-         1Scg==
-X-Gm-Message-State: AB4q+uEgqhO7FNeMzonznFktUgD34CivX0YDBoHCDoMhMItNvUbaFrCI
-	cr+qbrLAAFh+b/rZpc0PnILBwSGwkPH2jX1RJaZVzr4nnvHUxmoslyuo
-X-Gm-Gg: AZFdTZeeVYp0WLpSp6SenAdAaEWjF5XhdmmGtZeQaStNyqil7seWXvhXS+4g98sG+Gu
-	uaolzZPl3qrdAo9fUWn2z2XOO1ui2iwxNIUPYmzb0tsV69UfuFooBSb4VfMGG6BHG3R5Fb2ukV0
-	VCbbZVfucZQVYiMR6Th8jKR4uiMYAYVPugH6gojv4xEiUPxA6W7v+YNzrwx1zxlBwbviT4odWK3
-	1Y+4PIjE2t+OMEoP2+Oy/9nhN1OdJh5SaZo2q3t1g7hNRCA8ssNDTNthF5qbnntU0oL6Xt3wrR6
-	gfPeNwvnbO0WZw41leeuJFD5JIC5qALVkTeOSLgXFvwIT+QKhofldpsWYAWbatAasXXzoZTb+vC
-	V9A94pQdBuRq3ysiBJ5RHjmZefGDPswX8JFcispPNcv3vvby2S3BchdSf5uj9w8GuOnJ2/Q8rN9
-	XfwswRo7dNYjMj3rJJpVMpkvpiiPMc7YVU0WWVexRMjizXv2U+lLLNOFqxsSv2QNqeL06TpipmN
-	8QUk9B16BPx3NEj/sc8j7VcAkQHnLyEK9puig3gpcGCyXF5kPLS8Nh+pxz6ic+98WVhC3H8yGD7
-	Qx6Dfn38JafVdM1hp1LOOmh61QRt2TSubQ==
-X-Received: by 2002:a05:6000:2dc9:b0:4e3:f3d6:8e9b with SMTP id ffacd0b85a97d-4e5587fc6d6mr11304979f8f.37.1797264447674;
-        Mon, 14 Dec 2026 08:07:27 -0800 (PST)
-Received: from cachyos-x8664 ([2a02:e0:e207:4b00:f195:ca02:644d:a7a1])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c209b4asm11126567f8f.16.2026.12.14.08.07.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 08:07:27 -0800 (PST)
-From: =?UTF-8?q?Yusuf=20G=C3=B6deo=C4=9Flu?= <gserdar734@gmail.com>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	David Hildenbrand <david@kernel.org>,
-	Zi Yan <ziy@nvidia.com>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>
-Cc: linux-mm@kvack.org,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	"Liam R . Howlett" <liam@infradead.org>,
-	Nico Pache <nico.pache@linux.dev>,
-	Ryan Roberts <ryan.roberts@arm.com>,
-	Dev Jain <dev.jain@arm.com>,
-	Barry Song <baohua@kernel.org>,
-	Lance Yang <lance.yang@linux.dev>,
-	Usama Arif <usama.arif@linux.dev>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Pedro Falcato <pfalcato@suse.de>,
-	Jann Horn <jannh@google.com>,
-	=?UTF-8?q?Yusuf=20G=C3=B6deo=C4=9Flu?= <gserdar734@gmail.com>
-Subject: [PATCH] mm: vma: split only the boundary huge leaf in __split_vma()
-Date: Mon, 14 Dec 2026 19:07:09 +0300
-Message-ID: <20261214160709.347134-1-gserdar734@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	imf01.hostedemail.com;
+	dkim=pass header.d=infradead.org header.s=casper.20170209 header.b=Wr9pXVeJ;
+	dmarc=pass (policy=none) header.from=infradead.org;
+	spf=pass (imf01.hostedemail.com: domain of willy@infradead.org designates 90.155.50.34 as permitted sender) smtp.mailfrom=willy@infradead.org
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=casper.20170209; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=1FPLqqqrcOddwfxfUPOHJOS1pdsEyu+iak4KaVvQLFs=; b=Wr9pXVeJMLIZnqMwDxUkg3sPww
+	TtJZesmmaqk+QLqYYMEXL8fc9kHnievuWXkL1/KpNI0pOC6v5mLcOtTwKfc90O15YDPpHgF+Ys9Hv
+	Xgeiay6mTdtYczE9KN738lGt+7MxI+ZHPb75xvXbYrsBb3LNSkH9G6nMuCpsc4KeafZNnEIWasNm3
+	ZJ73O+10I4/RgQr0UiQ0dMipINDtDe9VPrmO9og9kLNCFHz38qz1LeMoQ3VFvi6NUQfaKS5ocrHgA
+	lg+rrdWjm2/0hq+QHcaTcDJejfh/B/3oaahbnZ86uJBRGVLqdhxtW++mg5bTBXH9Wix7/7ZECPzBm
+	BnuBGfRg==;
+Received: from willy by casper.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xd8aU-0000000608P-31Lt;
+	Mon, 14 Dec 2026 16:07:42 +0000
+Date: Mon, 14 Dec 2026 16:07:42 +0000
+From: Matthew Wilcox <willy@infradead.org>
+To: Chris Mason <mason@kernel.org>
+Cc: David Hildenbrand <david@kernel.org>, linux-mm@kvack.org,
+	Andrew Morton <akpm@linux-foundation.org>,
+	John Hubbard <jhubbard@nvidia.com>,
+	Jason Gunthorpe <jgg@nvidia.com>, Peter Xu <peterx@redhat.com>,
+	Mike Rapoport <rppt@kernel.org>, Christoph Hellwig <hch@lst.de>,
+	Carlos Maiolino <cem@kernel.org>, linux-xfs@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org
+Subject: Re: [PATCH] mm/gup: don't return -EAGAIN to a killed task
+Message-ID: <ayAUTgW7CfRllsxI@casper.infradead.org>
+References: <20261214091555.2661-1-mason@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261214091555.2661-1-mason@kernel.org>
 X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Stat-Signature: b47ah6pz47urewineobc5nngrpbpkz7s
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+X-Stat-Signature: 65y54kizwguasbnxc3sf818uq3krmct3
+X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 695FFC0016
-X-HE-Tag: 1797264449-933263
-X-HE-Meta: U2FsdGVkX1/CDZpITpUVuKAGeM+vPH1kG4thMVcGg8MdtZ7nPaju6z0t/MyHyDYn9TrLLuILdMeel3JftgKzVooZCdwVI+UQVVnHCXBFSrO6yZnNq0lVPKCUUby1FPodK4Fwny8F9ou8SjBwvUqKSOlNzY+An0NS8887PPHEGRN6pYbMm8aiPkWCB6EUr9jC2BBa4Fsz8dhKPuP26VASb7Wk4XxMJD5utHjR6dZkxBGXnEGFFUemVTL7FlsyZfDwg+RAfoiPDwjcinqR5TohFlsQqkbb9T1nh2lvcV5zBkBuZvCKR0KqNTZixzuFO0P5YGUwKBy9UtbARlw+mpnteTwnebT/9mi33QXFAZNXVEOboRrCW2BunipqWCjiaVfGboWG8jDt1w2IUb9+6SG6+sEzk1MHH230hYNfcKkQo9IvA6Q6UJBKQ74t/v8vjPlX9q539UmnpCxc555IBP5c3HB8UAfj+eONbn9fOeDa56KisuqWGhmdrHSHSU9GIy5hx3UgZh3QD8rOv5N6nk3mHKHIwi1xqTqudL65Jpz0VLHZppOk9VONZ+NxtgBQEJxJnxlNtOXF32zN8N3i0X9n5jmP9Ds95CMhCWKd90cBbPTSK894hvu+vqXvjAX9YKzeHbyN7bbPhI7HDSPyg2uR/O0W0MDMSkKNeveDAl98wkeKg2y4d5gLHziA/YS/l9U5sgcDpFdbNbMqfdLB1aoJ3qmSCx8pHwUyJItHFAITxwZj9pwGvUY5kGRSf58p6fYoMHRGIwAzkP0EPAXShvrpskDLFCzRj/jWzsro28U5AddHMYJ17dk+0xcea1uD3pln5h9JOiI574aopERt3h2W41K981XACb2ihfENb5VdEEZBxzKEmmdKt5VsHVIL1MZpAwLHhPlk6/2JPGbMpeD8GmigODKt9B7vygsX/PADyRTdxkoL09GFSFB5/z4FlmaF8OSEH6DFqWjFz/bwqUP
- 20myVwe5
- R4ZtPqAptE4VN27E/xysog7OXYyhLIrq9UmjYLIEP9xqyRExyNkzyVSrj2lkkWOxM+Q5yMmW9evFJ4ZoH3l6JiUDmnFWifyobPIUjP10VlZiFBHAsyYVCeKkhg18aKUu0qK0VpQ9yiR4HS44J7sc4CGkOidavaZRM3C1MPmsBXwtv6cwWErAjOMof8EpzZ7EiRkz3i49v+Smy+yrO8oUgcbK7542Zfwi+EzWd8232BXpSefSXtARf8j3AD3m346j0RiaT6Z4VHIuBaRGAIckOUUc9XY8NomcAfYxgrvscN1tJH5113L3rObAUxeWCA1/5w03bnTtY451gBd/iZgDsyGZ7abPR1wOUGgtpluKNsDhKH2scuELb6OaeDS5OEMvA15emhHl9vpWQKrzdCVPR8GawSlcE0PdX5pg8inb9zAf6RV2Pb0P/b+8Lzy8XVKlc3pX/dlZr6cYhFDGKQCM/Z5Po6MB5hunUCJoAYSIpEbThoKcNXEm6zrKdpFApIR5qmf8kyQYIUvSrzulHu/qETZu2thCttAz7ZVkdTi47GArB3HASm9/OG76mIBqzf+QzoUViFKQuCHh2gaO+WRlXcMnrxUJYRnv7FkjsX64SUefGZxqNN16aJRl6X4/DfIE9JFIJMltTMa0D5U2Tvvs9cErRn+YIzesISk1E1vl2CHlQhnQYsuQu2mGNab5MknwTjB2ZFEnB8VWVz2C89MvZgjAuBeYauZ9x+HAScDvyeSMWVhlI4/U5MGbRBQ==
+X-Rspamd-Queue-Id: 9485140013
+X-HE-Tag: 1797264464-979366
+X-HE-Meta: U2FsdGVkX1837IAwc/Yi/l75FkR/IIBnIgk8NvWhTnax5xL/ZXwhxQByDXg98+ACx5SPfnZwcrt5eEUexYAjZT1k/5XXcBoq0A1LmLoZXQmyVL0TEvYNlbpwR7R4eHo3QQL5QBfDu4d+2d3jk9z3L8lPfGU4pTDnea6UyRCZkvweKoqv4gSd8YiZMzWDiCk8Jwo0hQGvQ1hI5wRRLNZ1o6SwRAnkrCwAuOhJh6abMvq90tnhje3TpI0ZRo8CBfsB/gRy/kKpn559dCQjdhwvWzue9EHi6ar8Q8GbqRPxgnAYqX2A9vbJIPZifZam4GKsxUuitT19iCiM4xmHnex3rQUYsn3Ypb9RDbCYJ8cAUM97uXMKZbdwIrWD8Ewyx/SOF1DZ71iD+Tvbg9frslNpE6gFzXBfvXysV6RbESPNm5y4bWcQLtyNqK9xoogQl02ySqZbrb7ZfypankhO76I3gQI6YCTcT+T0NTPuD8KXJqX6odT4ZnpspK/+1esNakUex8/wasrCNYBGaqIZBuG2su3RVaAXtzYe8HQoxG3ptQ6B+D1yXc6XBAGqEWGw7TR/aGAyZi6b+M0zwzTzFYcJ2VsoFVqd6B4E5xya/5VcQwIbCK/r+D6TPS9ku9OXa/SKR5vau8Ij6ClJBqoZjJ8xqtT3/5eKRLJybafm4eBwxljVPdsUm1dpbe9oBKlVx9esBSJGhq0irIJSoDiUvCc8oIAMEjE6IHcJBNX+hpNOmQ+O+4GrtysmbSs3BDEAXjYod3onOJRyTiY4m+Y8o06JWn9rjlM3Ajt83LrNCJw5RVIAsdpvVFhnmBRrNhEYfPSmzUOTiiv9FqgZ7b7XF+y+6Kkl/KaeC+nsSpIul+ITEuviIf7FzaNzkLZzjilgwb7ZfO7qlx+/A/r5ilHx4LD/v6biSkVReU3wAtWn1ikeKDp83zkg1nv/OnIFG288xHTokubnNIfh0CXZ98mW+Tf
+ xdIgR7zy
+ jLuAoA00CO48n9dxweiNlNlzCjDfb8OmOeuj9ei3reeMMK4tLhYnGJkT93YkkmPAwpS4eNwzgAU4jq08SuHgirExAjTJlHi2ItCB0ESzEuAtVcKvcoZTBrgurDrhbyw5fS444fQaOEy/Zb4pTORowP5bzv/uIL5cyRQPdpdJZGkGq+7ftq1JYWwqCNEyeTpk/hxIBu+nSHft5YgYM67nTMQ0xaIZTMqGFr8/qEkC144SJL1LIhamzPuPPzqSjRFdQ2om15bhDUvw41no1juvNVS21xov6N4BzH9iiAvAGllsNVk1zuPXv8EtuqfhQBv/s5TO9vUGjZ1OsHiompMPPWOEzHnGQ80Vq/3l0kutW++QnrUZe/aijJEHOalDfnks1TMSuihHWmrURbpgp4c36RFIKcPuibwykdWD+hDPbwoxZXK0=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -138,83 +96,36 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-__split_vma() only splits at addr, so calling vma_adjust_trans_huge()
-unnecessarily checks vma->vm_start as well. Rename split_huge_leaf() to
-vma_split_huge_leaf() and call it directly for addr.
+On Mon, Dec 14, 2026 at 09:27:12AM -0500, Chris Mason wrote:
+> @@ -1679,7 +1679,7 @@ static __always_inline long __get_user_pages_locked(struct mm_struct *mm,
+>  	 */
+>  	if (!*locked) {
+>  		if (mmap_read_lock_killable(mm))
+> -			return -EAGAIN;
+> +			return -EINTR;
+>  		must_unlock = true;
+>  		*locked = 1;
+>  	}
 
-Signed-off-by: Yusuf Gödeoğlu <gserdar734@gmail.com>
----
- mm/huge_memory.c | 9 ++++-----
- mm/vma.c         | 2 +-
- mm/vma.h         | 9 +++++++++
- 3 files changed, 14 insertions(+), 6 deletions(-)
+This is a perfectly good fix, but it was written this way because we
+return a different errno from EINTR.  It would (I think) be more
+idiomatic to do:
 
-diff --git a/mm/huge_memory.c b/mm/huge_memory.c
-index d065b26a9..01dc8ca88 100644
---- a/mm/huge_memory.c
-+++ b/mm/huge_memory.c
-@@ -3567,8 +3567,7 @@ static bool pmd_split_required(const struct vm_area_struct *vma,
- 			    ALIGN(address, HPAGE_PMD_SIZE));
- }
- 
--static void split_huge_leaf(struct vm_area_struct *vma,
--		unsigned long address)
-+void vma_split_huge_leaf(struct vm_area_struct *vma, unsigned long address)
- {
- 	const bool split_pud = pud_split_required(vma, address);
- 	const bool split_pmd = pmd_split_required(vma, address);
-@@ -3608,14 +3607,14 @@ void vma_adjust_trans_huge(struct vm_area_struct *vma,
- 			   struct vm_area_struct *next)
- {
- 	/* Check if we need to split start first. */
--	split_huge_leaf(vma, start);
-+	vma_split_huge_leaf(vma, start);
- 
- 	/* Check if we need to split end next. */
--	split_huge_leaf(vma, end);
-+	vma_split_huge_leaf(vma, end);
- 
- 	/* If we're incrementing next->vm_start, we might need to split it. */
- 	if (next)
--		split_huge_leaf(next, end);
-+		vma_split_huge_leaf(next, end);
- }
- 
- /*
-diff --git a/mm/vma.c b/mm/vma.c
-index c82e9306b..eca95238a 100644
---- a/mm/vma.c
-+++ b/mm/vma.c
-@@ -588,7 +588,7 @@ __split_vma(struct vma_iterator *vmi, struct vm_area_struct *vma,
- 	 * Get rid of huge pages and shared page tables straddling the split
- 	 * boundary.
- 	 */
--	vma_adjust_trans_huge(vma, vma->vm_start, addr, NULL);
-+	vma_split_huge_leaf(vma, addr);
- 	if (vma_is_hugetlb(vma))
- 		hugetlb_split(vma, addr);
- 
-diff --git a/mm/vma.h b/mm/vma.h
-index 3fc3b47a9..1cfce0760 100644
---- a/mm/vma.h
-+++ b/mm/vma.h
-@@ -589,6 +589,15 @@ int split_vma(struct vma_iterator *vmi, struct vm_area_struct *vma,
- 	      unsigned long addr, int new_below);
- #endif
- 
-+#ifdef CONFIG_TRANSPARENT_HUGEPAGE
-+void vma_split_huge_leaf(struct vm_area_struct *vma, unsigned long address);
-+#else
-+static inline void vma_split_huge_leaf(struct vm_area_struct *vma,
-+				      unsigned long address)
-+{
-+}
-+#endif
-+
- static inline bool vma_wants_manual_pte_write_upgrade(struct vm_area_struct *vma)
- {
- 	/*
--- 
-2.56.1
+ 	if (!*locked) {
+-		if (mmap_read_lock_killable(mm))
+-			return -EAGAIN;
++		ret = mmap_read_lock_killable(mm);
++		if (ret)
++			return ret;
+		must_unlock = true;
 
+> @@ -2013,7 +2013,7 @@ static long __get_user_pages_locked(struct mm_struct *mm, unsigned long start,
+>  	 */
+>  	if (!*locked) {
+>  		if (mmap_read_lock_killable(mm))
+> -			return -EAGAIN;
+> +			return -EINTR;
+>  		must_unlock = true;
+
+(ditto)
 
