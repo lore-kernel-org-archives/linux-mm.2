@@ -1,94 +1,144 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 446B7606A31D
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 18:44:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 93382606A31D
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 18:47:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NIIRnzLo
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=lzOaOG+e
 Received: by kanga.kvack.org (Postfix)
-	id 26A5A6B05B4; Mon, 14 Dec 2026 13:44:29 -0500 (EST)
+	id B291B6B00EF; Mon, 14 Dec 2026 13:47:34 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 1CCD66B05B5; Mon, 14 Dec 2026 13:44:29 -0500 (EST)
+	id AD3866B05B1; Mon, 14 Dec 2026 13:47:34 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 0966E6B05BA; Mon, 14 Dec 2026 13:44:29 -0500 (EST)
+	id 9C1CE6B05B2; Mon, 14 Dec 2026 13:47:34 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id D46176B05B4
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 13:44:28 -0500 (EST)
-Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 5079C401B6
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 18:44:28 +0000 (UTC)
-X-FDA: 85543464216.20.95A1F7E
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf12.hostedemail.com (Postfix) with ESMTP id 9E8AD40010
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 18:44:26 +0000 (UTC)
-Authentication-Results: imf12.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=NIIRnzLo;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf12.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 76CCE6B00EF
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 13:47:34 -0500 (EST)
+Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 1511880328
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 18:47:34 +0000 (UTC)
+X-FDA: 85543472028.03.E74DC3F
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	by imf20.hostedemail.com (Postfix) with ESMTP id B56B11C001A
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 18:47:31 +0000 (UTC)
+Authentication-Results: imf20.hostedemail.com;
+	dkim=pass header.d=ibm.com header.s=pp1 header.b=lzOaOG+e;
+	spf=pass (imf20.hostedemail.com: domain of hca@linux.ibm.com designates 148.163.158.5 as permitted sender) smtp.mailfrom=hca@linux.ibm.com;
+	dmarc=pass (policy=none) header.from=ibm.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797273866;
-	b=xHfkrHQ+DnkJQFm5iJbBjNJbaZIZ30+2ESKVM7Fp6dJjHy1Bs5WBKfgQ15RkTRPmhDALNn
-	QpRGZcnxJW5aWtXaBfBepiQP2MbxrlRo6DO6EOMicsoDSeiNl8uVappg3YMzns9M3GWPmO
-	SQmXXtc6VdZv+0rPyUdmUrO8NCMnFSY=
+	t=1797274051;
+	b=KYew/6gBFX5PAjsEYOx/73p5vCL+XrzI0OkhWukbjW0iL5o3pF38KDZRLJmXPxDpONCcNC
+	rk88MYJ3CRThR6nup1ZIb57HYPtNcskyBuHuYY8P+h8zy44mntTmXjQF6FX95L2vyLW8Cx
+	5YpNl78MSXEIDZD763xz5CTY2yymVvs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797273866;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797274051;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=CwnKyh2pmHvjs0ieQ5Fs9fZqyRQTS2b4iVouic90tLg=;
-	b=jU6KHz+BkR4f82NMs6G1YJ7ROsVaxRsus47UusYsiwtgR7oYr+PLvo0zKbndWAyzlG8Fc6
-	srSft16YdlHD6J50nxzJlxoG+7YbBv9TKOvIKvqW9PGxcbrAEvmnOfS6lFFZdzimL4kGWR
-	QCH/RkZzrdR3o8MA2CnBWAZpwTu0rlo=
+	bh=iTNrPdk+BGtd0XFZQ34tgHGY8iR51KmaX/gET7iHJKU=;
+	b=LRPJogdoGvZHmro2yNFbE6c/+/1PPC+bJC0J6mpETKdRaHh+oFDyyZeT+Iq3zmh9rtqdvn
+	rpFu+Jqkb2TBldCamSZa9DTdJlWcYdPAC6t3sVGlkGH7/cT/zAchrYb5DULFm0uglFdZJ3
+	sPwqUDuGasCEQpPGdxdAopQk736Wv2w=
 ARC-Authentication-Results: i=1;
-	imf12.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=NIIRnzLo;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf12.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id C991F435F1;
-	Mon, 14 Dec 2026 18:44:25 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5DC301F00936;
-	Mon, 14 Dec 2026 18:44:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797273865;
-	bh=CwnKyh2pmHvjs0ieQ5Fs9fZqyRQTS2b4iVouic90tLg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NIIRnzLoy2gsQZHQ1A83Znt1qMh8ongpjbvN8gu04tPXbHUn0lZNa8GrBQ80HF23T
-	 Z/1+7e5LIs9iNCm8vjzBjHvoqbI6dJCBcb1n1Yp1kwTznOYbPRlq089CUmVuWPG6Lw
-	 NIpHx8h7HgMabv82harf0tjI0reE4LfozgtrmM88nW2C9nLcT8zD1u099Vbso9r458
-	 96omgmCYVMDpCzv94dKrSb0b8Ul+su7gAAOXRa4FI3LqRWLk3A3npeMnjrGyWIGt29
-	 6Vnicg4NNcBad1iV++FMd6rndOnEAHUjxpmwz8kPzQLOFYV77dNrcrQJHyI4UhZ+8j
-	 fB4+tI0RRJTOA==
-Message-ID: <sashiko-outbox-269282@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH linux-next] alloc_tag: let procfs copy the argument of
- ALLOCINFO_IOC_TOGGLE_TRACE
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Sasha Levin" <sashal@kernel.org>, "Mark Brown" <broonie@kernel.org>
-Cc: "Christian Brauner" <brauner@kernel.org>, "Abhishek Bapat" <abhishekbapat@google.com>, "Suren
- Baghdasaryan" <surenb@google.com>, "Andrew Morton" <akpm@linux-foundation.org>, "Hao
- Ge" <hao.ge@linux.dev>, linux-mm@kvack.org
-In-Reply-To: <20261213184407.1714862-1-sashal@kernel.org>
-References: <20261213184407.1714862-1-sashal@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	imf20.hostedemail.com;
+	dkim=pass header.d=ibm.com header.s=pp1 header.b=lzOaOG+e;
+	spf=pass (imf20.hostedemail.com: domain of hca@linux.ibm.com designates 148.163.158.5 as permitted sender) smtp.mailfrom=hca@linux.ibm.com;
+	dmarc=pass (policy=none) header.from=ibm.com
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEGUJD8860117;
+	Mon, 14 Dec 2026 18:33:36 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pp1; bh=iTNrPdk+BGtd0XFZQ34tgHGY8iR51K
+	maX/gET7iHJKU=; b=lzOaOG+ewv1Ugau0NWtq0JjFD8gWsPRi3fHofJnuniGe2p
+	ST1F6PFKpKemHwSlbhcUlZ9w2pY6Xgnc103GliCquww40A8yp2vUt6aJ/hKUFBey
+	S5O+ia7PcQBVsBwL9H0R0pPXG5SYtafELPBJt2YBZXHpGd5gDwQz947/GXmRSojq
+	3CjFvSjucJRJfRPfPpThfcG6QnICvsRv7lslk5wBoL0DKVKoaX9knydmIeJyvOy8
+	F/HpVLds/5WDD+p4DwgPSmlLY5w3pcYjwK0JCr6E2hdLiKeVAko//t1Fnz7uLFQQ
+	Wh/85v5AcLyMTVDjFIeYrwSEBDRygTAMxTT6jNVg==
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgygfjc1a-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 14 Dec 2026 18:33:35 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEGJYoh2587903;
+	Mon, 14 Dec 2026 18:33:35 GMT
+Received: from smtprelay02.dal12v.mail.ibm.com ([172.16.1.4])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jhhkjp51a-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 14 Dec 2026 18:33:35 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
+	by smtprelay02.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BEIXXOp30409378
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 14 Dec 2026 18:33:34 GMT
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id DCF315805D;
+	Mon, 14 Dec 2026 18:33:33 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 1747758057;
+	Mon, 14 Dec 2026 18:33:32 +0000 (GMT)
+Received: from osiris (unknown [9.111.82.64])
+	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTPS;
+	Mon, 14 Dec 2026 18:33:31 +0000 (GMT)
+Date: Mon, 14 Dec 2026 19:33:29 +0100
+From: Heiko Carstens <hca@linux.ibm.com>
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+        David Hildenbrand <david@kernel.org>,
+        Uladzislau Rezki <urezki@gmail.com>, Mike Rapoport <rppt@kernel.org>,
+        Alexander Gordeev <agordeev@linux.ibm.com>,
+        Vasily Gorbik <gor@linux.ibm.com>,
+        Gerald Schaefer <gerald.schaefer@linux.ibm.com>, linux-mm@kvack.org,
+        linux-kernel@vger.kernel.org, linux-s390@vger.kernel.org
+Subject: Re: [PATCH] mm/vmalloc: Acquire init_mm write lock in vread_iter()
+Message-ID: <20261214183329.13377B7a-hca@linux.ibm.com>
+References: <20261207103311.3071224-1-hca@linux.ibm.com>
+ <ax_YMWOA9qWFuaB2@gremlin>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 18:44:25 +0000
-X-Rspamd-Queue-Id: 9E8AD40010
-X-Stat-Signature: oymm63u5dttpmzzupr9ebsrcqysntetf
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ax_YMWOA9qWFuaB2@gremlin>
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-ORIG-GUID: zes99qj94JdwuGLdgur2CNniCKOymM_9
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA3MyBTYWx0ZWRfX3wJlVyedZzlp
+ DGo3OyNKWe9EAGEfFuxmBsQPyTj3bcf10GHyldcCRHq2Fz2I58J/pnOFaVwmPATtu/QYMN2tavq
+ /aAeqUJHgGexSVHUMbVy+JXjgyYxpzE=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA3MyBTYWx0ZWRfX9FDd2SCbhWOq
+ ZDokxXoJ9lybPgHcJYf0bq2QGcMxHPEMYDNrIZzqscFIRlCjIzDXp69NictEXEDfyFLf9afhKsk
+ N2QnHj9QaG7XDhGTQp3wR+Vt4MBp+6uv28178DdO6j8eiuBT3ZfAB4dWX7b6zy/thX5JfRzyfBh
+ ZIRxiNpaudJSV0xrbMmvzsQ+VuYg9Ba4ZCSOGGJKUxDbWivcNCEOQeUBklDc7613TKb2y3NHbde
+ yFsTTCrILJKD1AKoXpRB4uKdrNWqUVcMlNUgJiKQoRVs9iBQ9gjAIB7CB0FSn5w+hL5OAU+a5Am
+ ZL+9LFcRVBL1atlaOeT0jMJzcydn3u8j6TjupiePTKqUsJdFxcDRs8B4z9KGAS96EAJl0TUGZOY
+ u09s82I4A0D6gQsMb6/3t5Du0lgrKcs92Comw0DphEFO+O2NrsKZqmbckOotd8a4UBfXHZN9w5K
+ +VBxjBEJ6PPPyuClVnA==
+X-Authority-Analysis: v=2.4 cv=PdVqFShd c=1 sm=1 tr=0 ts=6b203680 cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=kfp7skU0hB_CW_0KSGQA:9
+ a=CjuIK1q_8ugA:10 a=zZCYzV9kfG8A:10
+X-Proofpoint-GUID: tSTCXNiBPp2_H-TLkjGqLo26ATNdHhv_
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-14_04,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 phishscore=0 malwarescore=0 priorityscore=1501 spamscore=0
+ lowpriorityscore=0 suspectscore=0 clxscore=1015 bulkscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140073
 X-Rspam-User:
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1797273866-150116
-X-HE-Meta: U2FsdGVkX1+MKyxkyOE8zY/d1h/oWpP6MfoSIipKrSYV7nseCJaMmMIQoA+3//ZgvHm0as2+5VlwVVEqpD9AeIlZNbpU6rmVNRoFYEyia7R3zKrTOX72XLO7lWiry1d68zMjpM9xJ5JpzKFDoqwElLucUZ3HAF+jrUz7uMnHEbjUq1qO4le4ojV+p63JKTbC91J0BiIODF0Jj8qmMCvUSZR8xM5ImgbGXJJTC4H9XYsCweTLAmpQBB5v3gzV+n98FvGnpf8PKikDBD47M/XX7iBIde/qgaSiWvIMiiigA5fwnQN3TUCfHHMHIP0+PPiRAYv+aaueWhqiCWmoYC2911bi+1RjU9DA3HjgPj5CQDMJyc47+n6KD9am0ub3Tg6RJ9B8doxqFO31SS8KYxjkcVOkkOQmaL+6XNSz2dWLbNEaHZzvKpwQeyYHViTm35sFEwNAqjidz5mR2YiOIoqKEgHli4lAlYuHuvX/3jiHZoW2LCXFfswNVkBn9vNgM67nKzXT3hWK3qr+lEobzaP1dTWOdWqLFYDEP/oIHyx6e2WRPGv5UZ3d/XVJb6Jrkiso1Yb2jZaSK2de0ILwOzsefAugVfeT27pf0qs+b8hR/FxA8trJgZmlzk1YgtR8Y7mbYVi/XNJDvvWBez+7tIHJhA4AdZODpCY7bmqPEKGC6S/543gfphtoVAXKZd3eLfsiQimZ/zgZnDZeI8z9OV11+YtZ2zA7jOp4d9BzFpphppbvp81fmwn5xdZK3TMgBr/M6k5iilp6FiQuhFYeSh5P41LHtAsCPBim33f2DbJLZp1QjSxn8cQk7noOvkWV1Kvar0ojtnxo/5INjxijnvMvB8s19jYEwLPlnwY5JpiGXb077c+affRI41IcS5PWaQUduAu6NDJDn/RER88EmUrjABrx978IOKRr4SFuSonHyTCW58bxZZvqXkYhrZOoQCGVsgOpo3Y6K1jeaQ/ipDP
- 3H1g/Vev
- Vg4yDyxAag6Pyx8TXWXa/Aq9fcT2F4iwd2WYsmV0Yh3tweYLJyT23RUrLMvkif51ocDtox5KErm6Qp70zPWuAD8s51MuXXc+bRjTJjDcTxf1beF9MdFo/Z/6Q7mpW8Ld1uETmuGUpxVQ+rSMvQt1zDDDnoWZoVsEQgMFoFBzv/xBkfRkvEftDN1WQWj/CmoHJdIlON6HzpAuJyQjWT1mqopc2ukC7fkNCa8FTzfNMTEsKmuzLxVeegcuAFYverg2cBm5XN7k21V5GTbD07udZK3bPJMiGHr40Tcs7XkSEENZw578CvFkZ4VOiq2DTbmHdFnknGRECrBm+j6xwWMUcO+S+1dVRoXc9mZN9dOKzlNKsqGwZ9RT1Kfzroo9mhz5OLmX6H6utj5zMsXbNZdZIsLdZRJYQkXGA1AtIXWO1JBQFpiM8WGRq6/sW8P+QZhgij6O+XJZlau2W7t5nMcR1KXrbNzwS1xMIK8GFNN5Uq8btfuzFIfWtBRQIBbXJQnG0PKcS1EEgK6q9OVRbZiylzH/bYtdEyQkwebD6D88auoodkEqts5QSgnUBJBL9K8C/3BDllrcGEmFpIp2OCQsT9ZAAmyKn3Q2J3lenAcUH6iikbmd/q6rHh5QG6B6wKFIgiZkk2b/R0L9tBWtUVCan3xSWXSkodv/NlEg2g2WZcfQ+7TUMw9pmSoaBEGtt53VZu7RurXmFqdkY5PAB0PcpRn7J7TKgN7kH7OunYFsXwIHeJ0rK3CRuaDuHj8HhpXiRH8pfWqYYkyz7KL1E0pJjU/69F0YhL3crBGf5g+LGrK0Roc40KK8tfLIG6fo9AxexSjM2
+X-Rspamd-Queue-Id: B56B11C001A
+X-Rspamd-Server: rspam03
+X-Stat-Signature: 5kywpf93niuxeb8j5qwqwqrxpmdmf4hf
+X-Spam-Status: No, score=-4.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1797274051-973054
+X-HE-Meta: U2FsdGVkX19v8rr5/3FezKHmBgPpJE7dcqyW6+Zs69ioy6R13ewR+hM0ZG4FChwhjZHPXd2qDM6ETfGBqHp9aBJrJIbBdoRBFa3ollrHIDiTRrujuHyxVB35xSgg5BKGGOq6ab/kS+CCIrFjP0fbQ6f+fZLubO0NL+Px2vK+0ejIR2pqaIylxboguuUB75ToKyZUlMjuaDUPtZtroQYDWxnqF7mvp4o/IzJ43q/JeKy9dPJR8vCHfBYXLSmTRY8tUz0HDNTPlf2ETyhuF/DViEOJSjpbn9F+Jvr2MlUaYqIQBmOlBDnWxzAhLgtIb48O20UI9wnUX8T2viaXTvt5hsgcQ3WzB4s4xgd9aCoN1RbvE8X9I3EHnXrnPo87cPI2J8N6t96KD4kK5PrKG1hzOrjyBeyMlEQd2HQbK9AqreY+RW29B2X1jDkVR+eozJlR/ohGznzeqXczdsbGF1/ZMgumF+ps6A5kjPbVgOY4+jB1VNJwvn5AKaH/Bxiw9AR5lnL+uFQv1QXjQDKNSEqvfRWtuiL8vwzVbM5dcHwVE8bNZnbSwALrmqf68wieSCt2K+ocpFoocb/64NDoy7UpBrYI6VwZ3i+xNGWWnDqTHrj85Tm27iH7tLR3cjT4h/YlbbSW0C1mLkgcN/dGmTMjerEcc3MXuVVU1HopGSf5D5F4iJvFs+vUKLDawZ/zfBXjkq3CUuWiJUEswFW8VYNp1jqVAldinlHRMlWjfhu8jo+wTi4JJ53eGqq4zbH1bZX6rWjlSjAyzsLvguFkcT//JAQz7sj+M30gx+wh8psE2J0PK3l6QPdpnpwYu7BeXxNKaZxjKu+2383KkEB/amNTihpDmHlodW1XGdN3LEwUv5uBas6+RbvbNHy3wGXozzIQtxdTI8vtVpVe35EhwsRXu9VZ5duQi5K1moHMTS8o8h+DJtl1fLjbLDtBzFLFdaHIRxzIBcxyh3Hb8O/sZpT
+ cDjuhxYD
+ CRrbL3IpeDuosp4RUJrXECkKecMC8wKOuE/ICTZMrGH7w+HfHpBrmHT7M+Kp4o6C/wPmUYWizprzHMkDgjeTqgiUnqIvYT35/61p3k4EEbkmxNG3NoIhu/anggzhG0iLMmWYgkfe1Ef3tSLL2bsUyzYdvEyDlMfyL0yEh9SI4A4tvKxzpCP4PtPspOggEyiH963ku1zaIguIO80pO+xfsFlv+BYl0pLgAb/zMEU7CTFjdX1Y38YvXOV4YhylRnQOQekG1igpIww1EHEbp3YZzWL50+U1kAQq1wPu/0b45ydf1ecgcySlVKqjBh+UVrXx+gHz1tFq1dHZGi1i27wlo9NU/C/rU+Wkivvn+2jrRSuZBf4nqfTGcKHR8MrylmKft/xVkA4tXhGZ8+9Fdf0593GG0G4smVsaHR1kdR0TjrogRtq4b55Lej6XuOMCXu8qIuCJUUKlOer72YWMS7c46SFd0y8tW7Xj0tJi1IpJ7AHiGbUqTydEgIgThonEZoDEM6Z8719h0GQ0y84c=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -97,48 +147,29 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] mm: Fixes trailer references ephemeral linux-next merge commit
-  cbb1481c37ce
---
+On Mon, Dec 14, 2026 at 11:53:17AM +0000, Lorenzo Stoakes (ARM) wrote:
+> On Mon, Dec 07, 2026 at 11:33:11AM +0100, Heiko Carstens wrote:
+> > Reading /proc/kcore calls vread_iter(), which walks kernel page tables
+> > via vmalloc_to_page() -> __vmalloc_to_page() without holding any lock.
+> >
+> > Concurrent page table modifications, e.g. via set_memory(), can lead to
+> > use-after-free races when page tables are collapsed / freed.
+...
+> > Fixes: 26444eb71465 ("mm/vmalloc: acquire init_mm lock on huge vmap to avoid ptdump UAF")
+> 
+> What Mike said :) 41d88484c71c please.
 
-commit f928857c6eb3ecc5f0324ec23f81cc9e0a52599f
-Author: Sasha Levin <sashal@kernel.org>
+Ok.
 
-> alloc_tag: let procfs copy the argument of ALLOCINFO_IOC_TOGGLE_TRACE
->
-> Commit d7c2fa638f96 ("alloc_tag: let procfs copy the ioctl arguments
-> of /proc/allocinfo") in the vfs tree moved the /proc/allocinfo ioctls
-> to ->proc_ioctl_buf(): procfs looks the command up in
-> allocinfo_ioctl_args, copies the argument in and passes the handler a
-> kernel buffer.
->
-> "alloc_tag: introduce IOCTLs to toggle allocation tracepoints" in
-> mm-unstable adds ALLOCINFO_IOC_TOGGLE_TRACE the old way. mm/alloc_tag.c
-> merges without a conflict, but the new command is not in the table, so
-> pde_ioctl_buf() returns -ENOTTY for it, and the handler would call
-> copy_from_user() on the kernel buffer if it were reached:
->
->   # Failed to toggle tracing
->   not ok 2 test_tracing_toggle_and_filter
->
-> Add the command to the table and read the argument from the buffer.
->
-> Fixes: cbb1481c37ce ("Merge branch 'fs-next' of linux-next")
-> Signed-off-by: Sasha Levin <sashal@kernel.org>
+> > +	/*
+> > +	 * Avoid use-after-free by concurrent kernel page table
+> > +	 * modifications, e.g. page table collapsing.
+> > +	 */
+> > +	guard(mmap_write_lock)(&init_mm);
+> 
+> You don't need a write lock here, a read lock suffices.
 
-[Severity: Low]
-Should the Fixes tag be dropped or updated?  Commit cbb1481c37ce ("Merge
-branch 'fs-next' of linux-next") is a daily linux-next integration merge
-commit that is recreated on each release and will never exist in mainline
-git history.
+I'll send a v2. Andrew also asked to change this to a read lock.
 
-If this fix is folded into the merge resolution, the Fixes tag can be
-dropped; if applied separately after both trees merge, it should reference
-the mainline merge commit instead.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213184407.1714=
-862-1-sashal@kernel.org?part=3D1
+Mike, given the locking change, I won't add your Reviewed-by tag.
 
