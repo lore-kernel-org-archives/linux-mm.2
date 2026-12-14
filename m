@@ -1,117 +1,97 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BFE17606A31D
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 03:05:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3EAEE606A31D
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 03:27:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AAdJyx9i
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mSLUKp6f
 Received: by kanga.kvack.org (Postfix)
-	id A570D6B05E7; Sun, 13 Dec 2026 22:05:02 -0500 (EST)
+	id 002576B05B2; Sun, 13 Dec 2026 22:27:39 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A2F2E6B05E8; Sun, 13 Dec 2026 22:05:02 -0500 (EST)
+	id F1A866B05B4; Sun, 13 Dec 2026 22:27:38 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 944656B05E9; Sun, 13 Dec 2026 22:05:02 -0500 (EST)
+	id E57A46B05B5; Sun, 13 Dec 2026 22:27:38 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 519036B05E7
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 22:05:02 -0500 (EST)
-Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id C1A26160242
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 03:05:01 +0000 (UTC)
-X-FDA: 85541096802.21.9D5A537
-Received: from mail-oo1-f70.google.com (mail-oo1-f70.google.com [209.85.161.70])
-	by imf15.hostedemail.com (Postfix) with ESMTP id 02A08A0003
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 03:04:59 +0000 (UTC)
-Authentication-Results: imf15.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=AAdJyx9i;
-	spf=pass (imf15.hostedemail.com: domain of 32lwfawsKCHEhdjgPkePcSPVddVaT.RdbaXcjm-bbZkPRZ.dgV@flex--souravpanda.bounces.google.com designates 209.85.161.70 as permitted sender) smtp.mailfrom=32lwfawsKCHEhdjgPkePcSPVddVaT.RdbaXcjm-bbZkPRZ.dgV@flex--souravpanda.bounces.google.com;
-	dmarc=pass (policy=reject) header.from=google.com
+	by kanga.kvack.org (Postfix) with ESMTP id B25AC6B05B2
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 22:27:38 -0500 (EST)
+Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 1D260160195
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 03:27:38 +0000 (UTC)
+X-FDA: 85541153796.30.89564AD
+Received: from mta0.migadu.com (out-82.mta0.migadu.com [91.218.175.82])
+	by imf19.hostedemail.com (Postfix) with ESMTP id E2F261A000D
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 03:27:35 +0000 (UTC)
+Authentication-Results: imf19.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=mSLUKp6f;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf19.hostedemail.com: domain of qi.zheng@linux.dev designates 91.218.175.82 as permitted sender) smtp.mailfrom=qi.zheng@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797217500;
-	b=jPMhIcnE9+PtOdYJfhSaFCTwMG3qWKIuSng3Sw0F1fIztRok4m2kck9b63FwrPfZ92tkl2
-	OOYntHgi8yxJAp9m8GhRZsm8QyBDQRSmJvb6/mX2A/pu6CJxHQ8rJfQsj4eYtPxsWssgp/
-	ZrJNLwlg+dHdwCDpi7E3uNCYDmRGcLw=
+	t=1797218856;
+	b=VEaFieKAEL1pYfzDiyExvrTw0+ykzXyma3MHpYV5AwzHaTu3L0qpw+dI1enJOiOUhMzMBR
+	uLvNCGfgTBfNz9+COyttGu/rdgVWWXRNAckJhbccFy/+Qp0CRc/N1dXl917zUxoFBOOxY3
+	x5lcNK/+JYRMe/RB036DvlF7hak1deo=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797217500;
+	s=arc-20220608; t=1797218856;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=O/ddfc0P32atjTMFLobnUqgHqXx9l5erdVH7ln2K8rk=;
-	b=WyOVoW0nBnFWmmd1RT9oFGvzfIMKjbXCvyHdoUdFSNlxp3uH/NtcaSWCKHrq7neM0QBw1c
-	qGgACc7GKdjcIruYVKOYb0iGev1ZsYDkxwg4xNcJQA/Y8yhJxFF9/EXBDl3jsnQrFWtij/
-	X8LvvkYk4zPmqrGRMjqQ+GLc948O3D0=
+	bh=3gUhFpaWC7EMVUO8bCYjK/wNGTW85X63EPiMnrs7Rf0=;
+	b=aB6ttunLT5gziVd0sjPPbZ6MWyjFAWtx8MDDaYXIBcg6K7Oc3CUKf63EtrWaNDnga8qHcI
+	lUw33BmyCiyf81VoseAH2A4KSIl/xNv05NzjpYiDxtqoOiBJYMX2Pvzyk6fYR4uZ7JVkk2
+	0D6FOdhzJm6KNe0peivBO2WqnwXx4ig=
 ARC-Authentication-Results: i=1;
-	imf15.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=AAdJyx9i;
-	spf=pass (imf15.hostedemail.com: domain of 32lwfawsKCHEhdjgPkePcSPVddVaT.RdbaXcjm-bbZkPRZ.dgV@flex--souravpanda.bounces.google.com designates 209.85.161.70 as permitted sender) smtp.mailfrom=32lwfawsKCHEhdjgPkePcSPVddVaT.RdbaXcjm-bbZkPRZ.dgV@flex--souravpanda.bounces.google.com;
-	dmarc=pass (policy=reject) header.from=google.com
-Received: by mail-oo1-f70.google.com with SMTP id 006d021491bc7-7044b48537dso2575459eaf.2
-        for <linux-mm@kvack.org>; Sun, 13 Dec 2026 19:04:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797217499; x=1797822299; darn=kvack.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=O/ddfc0P32atjTMFLobnUqgHqXx9l5erdVH7ln2K8rk=;
-        b=AAdJyx9iMQHHBiYLqYX0LctQBaBf0VzDYpjsBumVpLD0zwUnyBH+ZADgQr74oNnrdm
-         pxwCEQd9+r7uCiamZYNRntEHAeB5uWFlJ7XzuCBY5OgHGbZW9plJN9aBTlxF5PI18pLL
-         APT1KP3kS5lHAVkFF6jVgRedOWXiys3msD0o2HOt8NTj2iRjc3bxomUTedV4ziwwsV5S
-         GC8e2aMT0AIJ0ZbS2Qvr6LpDRWYdAYr9DvY/cT3qnOxeaO5zvHJnN3VC6TeiH9+ADwJI
-         rMdYMU1qn46gZbK+AkM0hwqIiTgfrcdk1BQxhFbyAjc8wSeNMWgpCBy6W6cejq9OZ4BG
-         27xw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797217499; x=1797822299;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=O/ddfc0P32atjTMFLobnUqgHqXx9l5erdVH7ln2K8rk=;
-        b=ZI5iYbDQnteAvoXFqFEO4lrLtTpArIgo2iQk1CrjQxjr1V+de7tRAMUcprdgtWB0AY
-         HQ+6A5hIu5QA7imCjweGsUV8wOJ70Yf00KbK04o/4HRcushW/kXEUTHHEBajgcdBq8L4
-         QHm2hg8Q3IAaBwfuoeL2fIBW7643+eEtZ7PIzBQ5H18USbO0o8Vb4SSG++AP9Mkvgb+8
-         og+U/5MvdEAW0ldVWiTVxnIVDk78mMsLQNjv1zqAeKzoPlxjZJrPUgyUfeoBvmrwsDmB
-         jBHOXBHZvbz0T2D1zOYKFOKRCyMdLZui5K8XEEUZ2CZdE4Tr/LpKVg5f8Fd0SP+QYWvf
-         kcIA==
-X-Forwarded-Encrypted: i=1; AL+hErEVEsq6sC4mzMUYh86uH3AhMNUmt7Kz3GAHva2+5wpu1GvaSJrLZ2diSal5x3Rw8VlkjDuSJMiO/w==@kvack.org
-X-Gm-Message-State: APuU4Z/VvoUAX2FeAj5aJJnWQ7IyDeE53l5D4DrJIPA9dkOLqz1rKZr9
-	lEHyzIlhN+zOb/tIE3MYwsIQHMwLWq6OSehQAOejr/e2ggKMTNbbh3K+i9L9VwEcuvlUOpu634l
-	rBFCd97xmTPXb2SMDI44Ev6w5tQ==
-X-Received: from iofi19-n2.prod.google.com ([2002:a05:6602:7053:20b0:9e9:e318:2af9])
- (user=souravpanda job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6820:308c:b0:71a:df61:2f8 with SMTP id 006d021491bc7-71c5fc6444fmr5503794eaf.85.1797217498925;
- Sun, 13 Dec 2026 19:04:58 -0800 (PST)
-Date: Mon, 14 Dec 2026 03:04:48 +0000
-In-Reply-To: <20261214030448.2826328-1-souravpanda@google.com>
+	imf19.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=mSLUKp6f;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf19.hostedemail.com: domain of qi.zheng@linux.dev designates 91.218.175.82 as permitted sender) smtp.mailfrom=qi.zheng@linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=EvepCEsvt1fVsRAVkvAkG8IlMHWQerpZ/yG6nZM1y6E=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797218854; v=1; x=1797823654;
+ b=mSLUKp6fkFOdVNCpH+xat9vHj/GEMCpWZLVzrNCEoWbx94LTpDSVGrF9S17ikkGVbwrI/fq8
+ O4EUEAoWeoD2EnehKTXhH6FAu8kS1iWKIR2d0nq8iNiPStUjV1q+E4AudX6gyI+LSUmMecVBNTY
+ mdcAUgWkRS6Rks+MTlHfT0+w=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id e5f8be65b9fa4115;
+	Mon, 14 Dec 2026 03:27:34 +0000
+X-Mizu-Trace-ID: e5f8be65b9fa4115
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <33242199-e948-433e-98f3-df1282aae31b@linux.dev>
+Date: Mon, 14 Dec 2026 11:27:24 +0800
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-References: <20261214030448.2826328-1-souravpanda@google.com>
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261214030448.2826328-8-souravpanda@google.com>
-Subject: [PATCH 7/7] selftests/dax: add devdax_discard tests
-From: Sourav Panda <souravpanda@google.com>
-To: djbw@kernel.org, vishal.l.verma@intel.com, dave.jiang@intel.com, 
-	alison.schofield@intel.com, pankaj.gupta.linux@gmail.com, mst@redhat.com, 
-	jasowangio@gmail.com, eperezma@redhat.com, viro@zeniv.linux.org.uk, 
-	brauner@kernel.org
-Cc: iweiny@kernel.org, jack@suse.cz, xuanzhuo@linux.alibaba.com, 
-	shuah@kernel.org, david@kernel.org, souravpanda@google.com, 
-	nvdimm@lists.linux.dev, linux-cxl@vger.kernel.org, 
-	virtualization@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
-	linux-api@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 02A08A0003
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] mm/mglru: reparent without aging the parent memcg
+To: "Barry Song (Xiaomi)" <baohua@kernel.org>, akpm@linux-foundation.org,
+ david@kernel.org, kasong@tencent.com
+Cc: axelrasmussen@google.com, baolin.wang@linux.alibaba.com,
+ baoquan.he@linux.dev, hannes@cmpxchg.org, harry@kernel.org,
+ liam@infradead.org, linux-mm@kvack.org, mason@kernel.org, mhocko@suse.com,
+ mkoutny@suse.com, muchun.song@linux.dev, roman.gushchin@linux.dev,
+ rppt@kernel.org, shakeel.butt@linux.dev, tj@kernel.org, vbabka@kernel.org,
+ weixugc@google.com, yuanchu@google.com, ridong.chen@linux.dev,
+ kunwu.chan@gmail.com
+References: <20261213223658.36553-1-baohua@kernel.org>
+From: Qi Zheng <qi.zheng@linux.dev>
+In-Reply-To: <20261213223658.36553-1-baohua@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Stat-Signature: xpiyy4odhzzcwaa49dqgt15u8tytmp59
-X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797217499-947468
-X-HE-Meta: U2FsdGVkX19TJmD1hu8TxnbIhLL7k4VAQzn2M7Jw1fIvK9oYL18cRW9RH1EzzQ+qGG+DmPjx6Rux5TpCQHzcshm5KYhPzKEWHiCx29SR/vlwNSD6ld/645nU5FdeqiQvs1q88aL/AkmmjwUYD3W0vPLK5tWpEI+PFyGdSZNdwBCupISOSNClgdRoasgFh26IAX47lfWmoh7k4CANFOLSQFUZ0L0SK7pvuGGJM7R1KFUgiITKJJMmXNye+Pr+XyZ8r/RsWuN3QRZwSjBT09VPfME4B92EPKmlGgrnCpym8QUuHtIcnVzzsxU4/cwWtBeJar4E98qvBH1IHq5KjWZNB0fMA4YEBsk5Z7dU6a5iD2a9xHy4kETthqV+zPLvtYAvIC0Av4TVZtZEJsnrIac2mEm3TZzIE2KWvvw/Exh+mLLzhxmOBFWCiCpeJxUPYIhEa76sGYtFxITcwJA9QLmwFvLCC/3RzRi0+3C7Md0GDB3EwQmlMN/zSN6Eh3wyCxNIbS6puQi/1j8RWBi96Grq8I1wbDkS0I9PmSOHmkDexL49zTwYWgTt9uPKncjouxaBr04FRJF71UyC8TAfT0+D6nW/2K1N6NafQDfynoMXhbki1/VOxJJIbG2KQkzvl8OPLh9ZDc9YVnMIJTMsaB/ZtwUmmatQGf0CPzH2APBPakuqI7/px7MVbF6kLlhcrCDJqrphXJX63ghdRB34xb2RDnK9MqWkb4u8BQimYT9xocjg/lxrgkdMogAqIDqPN/YdxQBrHr8NHLLdl3ai380t4xqUBV1PpZTIbsMfYuVcnkYfZYjFcZ9D3rKyL0ccxQiCmS+OxpB4ZRaSHotMh/TZLD+p7jp26cx0NlbjoQM4t7iMFRG82CnSWVmBL8KmQkl5pohzwZFQPuKnp+0nJa891idHH1rMpaIz5w6togcDMy1c2S88y8zHVaWFnGlOiq2NJUWQhPncHaPPjnJpVm2
- 8trtDyKW
- uo0pVwTlSEO6ubwTOi+6gyvDD8zjZpHdb1uwHOfXw2WhkDnVzaXOzEvTrv+pG15rHn4CNmX4LL0C/jQjcc2R1dXPFajAEFqbJrGoRAJjImGmE9h7vm1vUFl9sa/tgnKTz4q8Si1jPTX04nh1AMPLHPCaq2T3aTZb2QxDPfpn23ZY5w/moxqWn8aOoHBda9P+5HDPrGFnSLmbtnc1fSpMtTMoVe/frB3616Vp6LuLr74ZrP2bijyEk5RXX97ZY1U9YHSIzMmQtFiAg5//Kdw5Y6vPL6nnN87pP9wkcDMwt8ZZwsgiYnHGEj5pB22KoOZnVkcYpiNz8xaQyzxG7LIUfTseKgMXYh8XOS49AFjv0lNcD0+OHi9LzqaZnzG9eLdNWN+psR9YUcYf7Fmj0C30vfDNy4UEV/f3p+c9k0knAGuz/9U+DUcKwKdmMyBQuE+dUsy4EiUO3ppAOAk4TGhKI18HT1VP6t1Ijum85XHTdS4UAeb1mZIhvstep3nXEW7PIbNiCRF6XbTe/qpLPWt8cJfP2qcenuO+uy3Z87fMLRsKVPpJvcltIOJG8digdnQjaiLpyMBaS4utuy+OASRuBfCfjnJkHTvf5zTYDvEAk9uAAGAxc++AnLYv73cUglmBg7QgMu0h0kjpIbHLeap95UlZDJyjGfXAjw2Iu1hgaRsK6eMBhQ6AExX8NSbtIeiS1pG6S6lNZOsRZZ+cByapcEPFwwXyaC2RPs7wgOrxDGdlEBkFK5UQStpn7iqTdWmPF3d2I2OpALhXPh4KQI2YrhQiiP9e8//+m6zQEJ97Cj7a+7nPGxj5Hqa3+hZG83bCHh1yqQtoEGAk0t5BG8Di0ZOtrWX02awNgQXraXWzDSOMlToNTHtwdwE1zeYEGQlQi+avKn8XuvWzfsiBN9nCdmy22gs9c0XtLK8nslsLGG9vslD0=
+X-Spam-Status: No, score=-22.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
+X-Stat-Signature: str8ybhqgcdytjzcfhutaoaeg6gpoigz
+X-Rspamd-Queue-Id: E2F261A000D
+X-HE-Tag: 1797218855-888797
+X-HE-Meta: U2FsdGVkX19NV9akOxiKOtjDPvLqJBMtSjlYowFw2yOhXYl897ZVybbkaJHBdjpGndoo8FTHCdMSic1/LLCGe+QLoATSceLKZiOUAYy2Kwe9ydERNgdLyX2EnnlYRaWzu29dJx74LtBDXurm5pFviaI8VlLQ8XWzlRB9Wp62HKJzZ1Zz5KDPvuXC4iO6I3/mvDD/UmMFrTaw3J5x5lVbLJpLrDRYD045BsLqge6J2Dxc+DWaM/9nvOpChwcRS4pnM/S4lswqh7hzXu5nhH5467/yZbUT1KsrILa39XsRg2GCxnvntzdXuFZcRQMhGKEkSN/UbnD7ASwPvJOJnXL3kujz1Euo7xOLNROS1vu8EvbUyyPsUSAndNUvfLRACAUxEH9hEMQmZxPY8QbGzOXQWnT20cZaNa+cIZ2Dynb81BYC7XVIRILwGjRy3KBAHk4W3geQlmtyBNZ+RzixKdiWnekR0nlexZ9GEOsfNGoe3LP2l2auA1HBLFHyQeaNZk/Dt++sfvpIiAyJ+AHOq3gCy6JCTYj3hoaaNflfkbQ4WMvtmjLImNpq/Hvj2BWEWYZvn78MTypRJPZOtVISkg3852mYXKRPWPSNuVQOKdDTAdop7l50Mo+UoE8kRwvrC2mO7kM2KmzHi0AvAfWJAySI1bbth0aSfph8XiYF8mMxZLJ87tdQrqjZAgWSEjzJ6hZ45+z21xeaS9jteN5EsrCrjWheVKvVW0wKJYOsuQnHSRkoeAgiMJG6LOv3oogcD80+Kmnayu7a9zRvEOdxc1kFDTIv4f0daop5vz3zEbqsbdw1yDg2yJJzK12rbrJoiai0CCL5i5b9pJRF2gPdJa4sS1kC8NYh/kSjc4lXQmrcJBiC3KQ+UhJrfiGudkSPTjjE5AY2+yIIVcxgyLkf6PXz7YYDLjr1DD8jRDXehp4982gq9wukgRZBfZLaBrEIJr5spBCbdj+HnCMNRZIxPmP
+ Yeqf5woe
+ hh0F8AYIWNmqBN9M1q0UBX7Z/p1Bg3NezgsPc/ug1UwdlgtjTj5iYabwEEe7yTH5E7wqYWlDp0uzPvCHXO0EhCR2xY0kFGn7SC9cftFQZlMKVESEZR1lrGakpz0pgxHJjlJ/nzpjI9bKXqHPuJkZcsMMGCJxy/t97HCpjZ3OvFQCXi+IOTbmM7JF7uuoWjs1W3rkbxW1PRjXnp7lY7SBxWmDRDXgElqMa0pqKtVgEEsu5W3I2NWU5+czj8CDVyK07jCDwGi8Mw2g+xHJDGRju5KVkD+KAsIrida9CwGzNyTp1WyyaDqZFWwP6yxCnxb8JfqLlFuyNww7FLbLvDg9XLOAdWervrNraq2BVuD5RXbv+Qz9LMu3HlE+vdeChJTtTmJBlA6IOhiTRY8wH/8NX8fzux2eQpmQbwg+bCNJ8nVafUrU3T6KCkI1pu8xhk6FEqzQJO4mQsOVQbgKa4LRXYgiSRnE2n5VlYW/ZadETiM0fS0IQ5xIQGf36/Io1KjTTekMzgVjkWOCN5GtCOoaCVs7hmpu/DR834XSkMj7xQ19RYbuGjB0LFQzZhb/kGme4xaU8S+Iylak5epNguE42KA+E/cRoDUq55QRfxguZH4p8KuCG+nOKEcIB8G03tgzvc8VvTKa6YPX2KOXK1s7Y1v0RyUSTCTdS7Ye13+siOhmE1RYS8SCYoq9V7Q==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -120,316 +100,139 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add a kselftest for hole punching on device-dax.  It needs a device
-whose provider supports discard.
 
-The test overwrites and discards data at the start of the device, so it
-only runs when the device is named with DAXDEV=/dev/daxX.Y.  Without
-DAXDEV it skips, as it does when the device cannot discard.
 
-The test checks that bad arguments are rejected (unaligned or
-out-of-range offsets and lengths, and modes other than PUNCH_HOLE |
-KEEP_SIZE), that mmap() refuses an offset that is not aligned to the
-device, that fallocate() and madvise(MADV_REMOVE) zero exactly the
-requested range and leave its neighbours alone, and that data survives
-close() and munmap().
+On 12/14/26 6:36 AM, Barry Song (Xiaomi) wrote:
+> From: Chris Mason <mason@kernel.org>
+> 
+> With MGLRU, steady reclaim from a parent memcg can livelock the
+> offlining of a child and stall other cgroup operations behind
+> cgroup_mutex.
+> 
+> Reparenting splices each list of the child onto the same gen of the
+> parent, so the parent needs MAX_NR_GENS generations.
+> memcg_reparent_objcgs() runs under cgroup_mutex, ages the parent before
+> it takes the lru_locks, and starts over if the parent has fewer
+> generations once they are held. Nothing bounds that, and the aging
+> itself lets evict_folios() drop empty old generations again:
+> 
+>      memcg_reparent_objcgs()             evict_folios()
+>      =======================             ==============
+>      retry:
+>      max_lru_gen_memcg(parent)
+>        nr_gens == MAX_NR_GENS
+>                                          lruvec_lock_irq(parent)
+>                                          try_to_inc_min_seq()
+>                                            nr_gens < MAX_NR_GENS
+>                                          lruvec_unlock_irq(parent)
+>      reparent_locks()
+>      recheck_lru_gen_max_memcg(parent)
+>        fails
+>      reparent_unlocks()
+>      goto retry
+> 
+> With commit 9436a736a148 ("mm: mglru: splice all generations when
+> reparenting a memcg"), all generations are spliced regardless of
+> min_seq and max_seq. In addition, lruvec_evictable_size() now accounts
+> for all generations [1].
+> 
+> There is therefore no need to force the parent to have MAX_NR_GENS
+> generations before reparenting.
 
-Signed-off-by: Sourav Panda <souravpanda@google.com>
----
- tools/testing/selftests/dax/.gitignore       |   2 +
- tools/testing/selftests/dax/Makefile         |   3 +-
- tools/testing/selftests/dax/devdax_discard.c | 259 +++++++++++++++++++
- 3 files changed, 263 insertions(+), 1 deletion(-)
- create mode 100644 tools/testing/selftests/dax/.gitignore
- create mode 100644 tools/testing/selftests/dax/devdax_discard.c
+Good news!
 
-diff --git a/tools/testing/selftests/dax/.gitignore b/tools/testing/selftests/dax/.gitignore
-new file mode 100644
-index 0000000000000..33e329fbff967
---- /dev/null
-+++ b/tools/testing/selftests/dax/.gitignore
-@@ -0,0 +1,2 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+devdax_discard
-diff --git a/tools/testing/selftests/dax/Makefile b/tools/testing/selftests/dax/Makefile
-index 25a4f3d73a5ba..e218839319319 100644
---- a/tools/testing/selftests/dax/Makefile
-+++ b/tools/testing/selftests/dax/Makefile
-@@ -1,6 +1,7 @@
- # SPDX-License-Identifier: GPL-2.0
--all:
-+CFLAGS += -Wall -O2 $(KHDR_INCLUDES)
- 
- TEST_PROGS := dax-kmem-hotplug.sh
-+TEST_GEN_PROGS := devdax_discard
- 
- include ../lib.mk
-diff --git a/tools/testing/selftests/dax/devdax_discard.c b/tools/testing/selftests/dax/devdax_discard.c
-new file mode 100644
-index 0000000000000..42ce10663bb76
---- /dev/null
-+++ b/tools/testing/selftests/dax/devdax_discard.c
-@@ -0,0 +1,259 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Selftests for device-dax fallocate() discard (drivers/dax/device.c).
-+ *
-+ * Requires a discard-capable device-dax instance (for example, a virtio-pmem
-+ * backed device-dax instance with VIRTIO_PMEM_F_DISCARD negotiated).
-+ *
-+ * The tests overwrite and discard data at the start of the device, so they
-+ * only run when the device is named explicitly with DAXDEV=/dev/daxX.Y.  They
-+ * skip when DAXDEV is unset, when the device cannot be opened, or when it
-+ * reports discard_granularity == 0.
-+ *
-+ * Semantics under test:
-+ *   fallocate(fd, PUNCH_HOLE|KEEP_SIZE, off, len)  discard
-+ *   madvise(MADV_REMOVE)                           discard through a mapping
-+ *   close() / munmap()                             preserves data (PMEM)
-+ */
-+#define _GNU_SOURCE
-+#define _FILE_OFFSET_BITS 64
-+#include <errno.h>
-+#include <fcntl.h>
-+#include <linux/falloc.h>
-+#include <stdint.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <sys/mman.h>
-+#include <sys/stat.h>
-+#include <sys/sysmacros.h>
-+#include <unistd.h>
-+
-+#include "../kselftest_harness.h"
-+
-+#define DISCARD		(FALLOC_FL_PUNCH_HOLE | FALLOC_FL_KEEP_SIZE)
-+
-+static const char *daxdev(void)
-+{
-+	const char *p = getenv("DAXDEV");
-+
-+	return p && *p ? p : NULL;
-+}
-+
-+static int sysfs_read(int fd, const char *attr, char *buf, size_t len)
-+{
-+	struct stat st;
-+	char path[256];
-+	ssize_t n;
-+	int sfd;
-+
-+	if (fstat(fd, &st) || !S_ISCHR(st.st_mode))
-+		return -1;
-+	snprintf(path, sizeof(path), "/sys/dev/char/%u:%u/%s",
-+		 major(st.st_rdev), minor(st.st_rdev), attr);
-+	sfd = open(path, O_RDONLY);
-+	if (sfd < 0)
-+		return -1;
-+	n = read(sfd, buf, len - 1);
-+	close(sfd);
-+	if (n < 0)
-+		return -1;
-+	buf[n] = '\0';
-+	return 0;
-+}
-+
-+static long long sysfs_num(int fd, const char *attr)
-+{
-+	char buf[64];
-+
-+	if (sysfs_read(fd, attr, buf, sizeof(buf)))
-+		return -1;
-+	return strtoll(buf, NULL, 0);
-+}
-+
-+static int open_dev(void)
-+{
-+	return open(daxdev(), O_RDWR | O_CLOEXEC);
-+}
-+
-+static int all_bytes(const unsigned char *p, size_t len, unsigned char v)
-+{
-+	size_t page = (size_t)sysconf(_SC_PAGESIZE);
-+	size_t i;
-+
-+	for (i = 0; i < len; i += page)
-+		if (p[i] != v || p[i + page - 1] != v)
-+			return 0;
-+	return 1;
-+}
-+
-+FIXTURE(dax)
-+{
-+	int fd;
-+	uint64_t size;		/* device size */
-+	size_t align;		/* device mapping alignment */
-+	size_t granularity;	/* provider discard granularity */
-+	size_t region;		/* test window: >= align and >= 4 * granularity */
-+};
-+
-+FIXTURE_SETUP(dax)
-+{
-+	long long gran, sz, al;
-+	uint64_t region;
-+
-+	if (!daxdev())
-+		SKIP(return, "set DAXDEV=/dev/daxX.Y to opt in (overwrites device data)");
-+	self->fd = open_dev();
-+	if (self->fd < 0)
-+		SKIP(return, "cannot open %s: %s", daxdev(), strerror(errno));
-+	gran = sysfs_num(self->fd, "discard_granularity");
-+	if (gran <= 0)
-+		SKIP(return, "%s: discard_granularity <= 0", daxdev());
-+	sz = sysfs_num(self->fd, "size");
-+	al = sysfs_num(self->fd, "align");
-+	ASSERT_GT(sz, 0LL);
-+	ASSERT_GT(al, 0LL);
-+	self->size = (uint64_t)sz;
-+	if ((uint64_t)gran > self->size / 4 || (uint64_t)al > self->size)
-+		SKIP(return, "%s: device too small for the test", daxdev());
-+	region = 4 * (uint64_t)gran;
-+	if (region < (uint64_t)al)
-+		region = al;
-+	region = (region + al - 1) / al * al;
-+	if (region > self->size || (size_t)region != region)
-+		SKIP(return, "%s: device too small for the test", daxdev());
-+	self->granularity = (size_t)gran;
-+	self->align = (size_t)al;
-+	self->region = (size_t)region;
-+}
-+
-+FIXTURE_TEARDOWN(dax)
-+{
-+	if (self->fd >= 0) {
-+		close(self->fd);
-+		self->fd = -1;
-+	}
-+}
-+
-+TEST_F(dax, invalid_arguments)
-+{
-+	size_t g = self->granularity;
-+	size_t page = (size_t)sysconf(_SC_PAGESIZE);
-+
-+	EXPECT_EQ(fallocate(self->fd, 0, 0, g), -1);
-+	EXPECT_EQ(errno, EOPNOTSUPP);
-+	if (g > page) {
-+		EXPECT_EQ(fallocate(self->fd, DISCARD, page, g), -1);
-+		EXPECT_EQ(errno, EINVAL);
-+		EXPECT_EQ(fallocate(self->fd, DISCARD, 0, g + page), -1);
-+		EXPECT_EQ(errno, EINVAL);
-+	}
-+	EXPECT_EQ(fallocate(self->fd, DISCARD, self->size, g), -1);
-+	EXPECT_EQ(errno, EINVAL);
-+	EXPECT_EQ(fallocate(self->fd, DISCARD, self->size - g, 2 * g), -1);
-+	EXPECT_EQ(errno, EINVAL);
-+	EXPECT_EQ(fallocate(self->fd, FALLOC_FL_ZERO_RANGE, 0, g), -1);
-+	EXPECT_EQ(errno, EOPNOTSUPP);
-+	EXPECT_EQ(fallocate(self->fd, FALLOC_FL_PUNCH_HOLE, 0, g), -1);
-+	EXPECT_EQ(errno, EOPNOTSUPP);
-+}
-+
-+TEST_F(dax, mmap_rejects_unaligned_offset)
-+{
-+	size_t page = (size_t)sysconf(_SC_PAGESIZE);
-+	void *res, *hint, *p;
-+
-+	if (self->align <= page || self->size < self->align + self->granularity)
-+		SKIP(return, "device align/size too small for unaligned offset test");
-+
-+	/* Obtain an align-aligned VA hint without relying on kernel placement. */
-+	res = mmap(NULL, 2 * self->align, PROT_NONE,
-+		   MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-+	ASSERT_NE(res, MAP_FAILED);
-+	hint = (void *)(((uintptr_t)res + self->align - 1) &
-+			~(self->align - 1));
-+	ASSERT_EQ(munmap(res, 2 * self->align), 0);
-+
-+	/* Page-aligned but sub-align offset must fail even with aligned VA. */
-+	p = mmap(hint, self->align, PROT_READ | PROT_WRITE, MAP_SHARED,
-+		 self->fd, page);
-+	EXPECT_EQ(p, MAP_FAILED);
-+	EXPECT_EQ(errno, EINVAL);
-+	if (p != MAP_FAILED)
-+		munmap(p, self->align);
-+
-+	/*
-+	 * On align > granularity (e.g. 1 GiB align with 2 MiB discard),
-+	 * a granularity-aligned offset is still unaligned for the device's
-+	 * compound folio size and must fail.
-+	 */
-+	if (self->align > self->granularity) {
-+		p = mmap(hint, self->align, PROT_READ | PROT_WRITE, MAP_SHARED,
-+			 self->fd, self->granularity);
-+		EXPECT_EQ(p, MAP_FAILED);
-+		EXPECT_EQ(errno, EINVAL);
-+		if (p != MAP_FAILED)
-+			munmap(p, self->align);
-+	}
-+}
-+
-+TEST_F(dax, discard_reads_zero)
-+{
-+	size_t g = self->granularity;
-+	unsigned char *p;
-+
-+	p = mmap(NULL, self->region, PROT_READ | PROT_WRITE, MAP_SHARED,
-+		 self->fd, 0);
-+	ASSERT_NE(p, MAP_FAILED);
-+
-+	memset(p, 0xa5, 3 * g);
-+	ASSERT_TRUE(all_bytes(p, 3 * g, 0xa5));
-+
-+	/* explicit discard of the first granularity unit */
-+	ASSERT_EQ(fallocate(self->fd, DISCARD, 0, g), 0);
-+	EXPECT_TRUE(all_bytes(p, g, 0));
-+	EXPECT_TRUE(all_bytes(p + g, 2 * g, 0xa5));
-+
-+	/* madvise(MADV_REMOVE) of the second unit goes through the same path */
-+	ASSERT_EQ(madvise(p + g, g, MADV_REMOVE), 0);
-+	EXPECT_TRUE(all_bytes(p + g, g, 0));
-+	EXPECT_TRUE(all_bytes(p + 2 * g, g, 0xa5));
-+
-+	/* the discarded range is still usable afterwards */
-+	memset(p, 0x3c, g);
-+	EXPECT_TRUE(all_bytes(p, g, 0x3c));
-+
-+	EXPECT_EQ(munmap(p, self->region), 0);
-+}
-+
-+TEST_F(dax, close_preserves_data)
-+{
-+	size_t g = self->granularity;
-+	unsigned char *p;
-+	int fd2;
-+
-+	p = mmap(NULL, self->region, PROT_READ | PROT_WRITE, MAP_SHARED,
-+		 self->fd, 0);
-+	ASSERT_NE(p, MAP_FAILED);
-+	memset(p + 2 * g, 0xee, g);
-+
-+	ASSERT_EQ(munmap(p, self->region), 0);
-+	ASSERT_EQ(close(self->fd), 0);
-+	self->fd = -1;
-+
-+	/* Reopening must observe previously written data until discarded. */
-+	fd2 = open_dev();
-+	ASSERT_GE(fd2, 0);
-+	p = mmap(NULL, self->region, PROT_READ | PROT_WRITE, MAP_SHARED, fd2,
-+		 0);
-+	ASSERT_NE(p, MAP_FAILED);
-+	EXPECT_TRUE(all_bytes(p + 2 * g, g, 0xee));
-+
-+	/* Clean up with an explicit discard. */
-+	EXPECT_EQ(fallocate(fd2, DISCARD, 2 * g, g), 0);
-+	EXPECT_TRUE(all_bytes(p + 2 * g, g, 0));
-+	EXPECT_EQ(munmap(p, self->region), 0);
-+	EXPECT_EQ(close(fd2), 0);
-+}
-+
-+TEST_HARNESS_MAIN
--- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
+> 
+> Although some reparented folios may initially reside outside the
+> parent's [min_seq, max_seq] range, they are still accounted for as
+> evictable pages and will become eligible for reclaim as subsequent
+> aging advances max_seq.
+
+Got it, and that seems acceptable.
+
+> 
+> Remove the forced aging and the associated retry loop. lru_gen_seq_show()
+
+Nice.
+
+> may occasionally fail to reflect folios outside [min_seq, max_seq],
+> but this is a pre-existing issue with reparenting. There is no need
+> for debugfs to always reflect the instantaneous state of the LRU
+> generations, as aging is inherently dynamic.
+> 
+> Adjust lru_gen_imbalanced() to also account for folios reparented
+> into generations beyond max_seq. This allows aging to correct the
+> hotness of reparented folios when necessary and avoids potentially
+> undercounting folios in the parent memcg after reparenting.
+> 
+> With the help of ChatGPT, Barry developed a stress test [2] that
+> creates a three-level memcg hierarchy (a -> b -> c). Each memcg
+> is populated with both anonymous and file-backed folios and is
+> subject to a memory limit.
+> 
+> ~/reparent # ./reparent 10000
+> MGLRU memcg reparent stress test
+> Root: /sys/fs/cgroup/mglru-reparent-76
+> Loops: 10000
+> Anon per worker: 8 MB
+> File per worker: 8 MB
+> Memory limit per memcg: 10 MB
+> 
+> Iteration 1:
+>    a: current=10004 KB, swap=23744 KB, anon=832 KB, file=8208 KB
+>    b: current=9640 KB, swap=15620 KB, anon=764 KB, file=8196 KB
+>    c: current=9084 KB, swap=7700 KB, anon=492 KB, file=8192 KB
+>    Reparenting c -> b ...
+>    Reparenting b -> a ...
+>    c -> b: 13.608 ms, b -> a: 4.758 ms, a -> root: 4.564 ms
+>    pgscan_anon:  7059
+>    pgscan_file:  8431
+>    pgsteal_anon: 6052
+>    pgsteal_file: 4475
+>    Max latency: 13.608 / 4.758 / 4.564 ms
+> ...
+> 
+> The test repeatedly exercises multi-level memcg reparenting under
+> concurrent reclaim. No issues have been observed after running
+> many iterations.
+> 
+> [1] https://lore.kernel.org/linux-mm/20261129143759.96221-2-baohua@kernel.org/
+> [2] https://github.com/21cnbao/mglru_testcases/blob/main/reparent.c
+> 
+> Fixes: f1cf8d2f36dc ("mm: memcontrol: eliminate the problem of dying memory cgroup for LRU folios")
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> Co-developed-by: Barry Song (Xiaomi) <baohua@kernel.org>
+> Signed-off-by: Barry Song (Xiaomi) <baohua@kernel.org>
+> ---
+> v1 -> v2:
+> - Adjust lru_gen_imbalanced() to facilitate aging after reparenting
+> - Drop an outdated comment as pointed out by Sashiko
+> v1 link:
+> https://lore.kernel.org/all/20261213002133.71858-1-baohua@kernel.org/
+> 
+> The patch was originally proposed by Chris and passed on to Kairui
+> and Barry by David. Barry then reworked the patch based on recent
+> MGLRU changes in mm-new:
+> - Drop the requirement for the parent to have MAX_NR_GENS generations
+>    instead of moving min_seq backwards as in Chris's original patch.
+> - Update the commit message accordingly.
+> - Develop a stress test with the help of ChatGPT to exercise
+>    repeated multi-level memcg reparenting under concurrent reclaim.
+>    The test creates a three-level memcg hierarchy (a -> b -> c),
+>    with both anonymous and file-backed folios in each memcg and
+>    memory limits imposed at all three levels.
+> 
+>   include/linux/mmzone.h | 11 -----
+>   mm/memcontrol.c        |  9 -----
+>   mm/vmscan.c            | 91 +++++++-----------------------------------
+>   3 files changed, 14 insertions(+), 97 deletions(-)
+> 
+
+LGTM.
+
+Acked-by: Qi Zheng <qi.zheng@linux.dev>
+
+Thanks,
+Qi
 
 
