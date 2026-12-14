@@ -1,93 +1,114 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BCD20606A692
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 16:07:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C2ACB606A32D
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 16:07:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=Wr9pXVeJ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I4UmSkGj
 Received: by kanga.kvack.org (Postfix)
-	id 96BD16B05BA; Mon, 14 Dec 2026 11:07:47 -0500 (EST)
+	id E00BE6B05BB; Mon, 14 Dec 2026 11:07:52 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 8F5D26B05BB; Mon, 14 Dec 2026 11:07:47 -0500 (EST)
+	id DB1316B05BC; Mon, 14 Dec 2026 11:07:52 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 7E5D36B05BC; Mon, 14 Dec 2026 11:07:47 -0500 (EST)
+	id CA0A36B05BD; Mon, 14 Dec 2026 11:07:52 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 59F1A6B05BA
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 11:07:47 -0500 (EST)
-Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id F25D81C48C2
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 16:07:46 +0000 (UTC)
-X-FDA: 85543069332.20.3AEDBBC
-Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
-	by imf01.hostedemail.com (Postfix) with ESMTP id 9485140013
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 16:07:44 +0000 (UTC)
-Authentication-Results: imf01.hostedemail.com;
-	dkim=pass header.d=infradead.org header.s=casper.20170209 header.b=Wr9pXVeJ;
-	dmarc=pass (policy=none) header.from=infradead.org;
-	spf=pass (imf01.hostedemail.com: domain of willy@infradead.org designates 90.155.50.34 as permitted sender) smtp.mailfrom=willy@infradead.org
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 88B016B05BB
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 11:07:52 -0500 (EST)
+Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 1593114042B
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 16:07:52 +0000 (UTC)
+X-FDA: 85543069584.08.963E7AA
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf29.hostedemail.com (Postfix) with ESMTP id 4E1B8120013
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 16:07:50 +0000 (UTC)
+Authentication-Results: imf29.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=I4UmSkGj;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf29.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797264465;
-	b=2e8XLMWApK88u349Utu2OYibgOkuXWHan0FCGF+KE+NSegr+X1txk40VCfN0+w8YXGqJ6D
-	Eji0WTriPnV9Y6yHq6nHYamoVqBCpH4IvBvVLZKd0pDt0/os9DIPy74BgFmvHXLBq63E3n
-	kUX0QXvI1PdL1vov0DvB45i1Bv8sfPA=
+	t=1797264470;
+	b=qSVC9SnLbGKlz3w6oiVwMw6tm7WnNCVbKBUBNasmxZoR1w9D836kqbeZKaA5UQCi6uOXmj
+	q3ZnfHZvAUmpmM0FY5ah/O+5qYSipUnMWb7x0vsvZyBXhf8oKxjBx9L4jqteM4cpE9aFq2
+	SK4CyDNtAVpq7+xWwMT+oCUyedj7SRs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797264465;
+	s=arc-20220608; t=1797264470;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=1FPLqqqrcOddwfxfUPOHJOS1pdsEyu+iak4KaVvQLFs=;
-	b=ramQTLs4dxxU8O06l3K5ljXdaUkVhe66K6fo/ZNJBmvbHgUHVu+e2vM4d6Y34kNZxLaTJw
-	PiFwCx2f3OQAUBqToIQr8eVE4Cl4b9IHsfJSnpvj/vg8yKG74tuaDpOQd7ToVYM8QpDlke
-	LgT9GOAFtg0wYKAWl8QFIEYeapHWkJc=
+	bh=6M+ResI0MWFVKGNfbuCfmUZIQOh9upi9WNkDBeDurb0=;
+	b=FFwDy9aDDb54I1V8lGh86cGq/MGt2OhcFnAeU+FUHmJnMp+DuSzMT/NKHmpoJBwnFLJUDS
+	UIwoe8JGxeIrpTErXfbsZ8GSJ/vmiwc0uxE7NAbWH0m0bZZijFcexZ0R2yu3w/XbF7ljKz
+	RzQWHsY2epn8Q84PFanPpP3jKHKX7RU=
 ARC-Authentication-Results: i=1;
-	imf01.hostedemail.com;
-	dkim=pass header.d=infradead.org header.s=casper.20170209 header.b=Wr9pXVeJ;
-	dmarc=pass (policy=none) header.from=infradead.org;
-	spf=pass (imf01.hostedemail.com: domain of willy@infradead.org designates 90.155.50.34 as permitted sender) smtp.mailfrom=willy@infradead.org
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=1FPLqqqrcOddwfxfUPOHJOS1pdsEyu+iak4KaVvQLFs=; b=Wr9pXVeJMLIZnqMwDxUkg3sPww
-	TtJZesmmaqk+QLqYYMEXL8fc9kHnievuWXkL1/KpNI0pOC6v5mLcOtTwKfc90O15YDPpHgF+Ys9Hv
-	Xgeiay6mTdtYczE9KN738lGt+7MxI+ZHPb75xvXbYrsBb3LNSkH9G6nMuCpsc4KeafZNnEIWasNm3
-	ZJ73O+10I4/RgQr0UiQ0dMipINDtDe9VPrmO9og9kLNCFHz38qz1LeMoQ3VFvi6NUQfaKS5ocrHgA
-	lg+rrdWjm2/0hq+QHcaTcDJejfh/B/3oaahbnZ86uJBRGVLqdhxtW++mg5bTBXH9Wix7/7ZECPzBm
-	BnuBGfRg==;
-Received: from willy by casper.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd8aU-0000000608P-31Lt;
-	Mon, 14 Dec 2026 16:07:42 +0000
-Date: Mon, 14 Dec 2026 16:07:42 +0000
-From: Matthew Wilcox <willy@infradead.org>
-To: Chris Mason <mason@kernel.org>
-Cc: David Hildenbrand <david@kernel.org>, linux-mm@kvack.org,
-	Andrew Morton <akpm@linux-foundation.org>,
-	John Hubbard <jhubbard@nvidia.com>,
-	Jason Gunthorpe <jgg@nvidia.com>, Peter Xu <peterx@redhat.com>,
-	Mike Rapoport <rppt@kernel.org>, Christoph Hellwig <hch@lst.de>,
-	Carlos Maiolino <cem@kernel.org>, linux-xfs@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org
-Subject: Re: [PATCH] mm/gup: don't return -EAGAIN to a killed task
-Message-ID: <ayAUTgW7CfRllsxI@casper.infradead.org>
-References: <20261214091555.2661-1-mason@kernel.org>
+	imf29.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=I4UmSkGj;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf29.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 5330A43887;
+	Mon, 14 Dec 2026 16:07:49 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21A781F01564;
+	Mon, 14 Dec 2026 16:07:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797264469;
+	bh=6M+ResI0MWFVKGNfbuCfmUZIQOh9upi9WNkDBeDurb0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=I4UmSkGjTr3jpOYxnuZq43X/drgzLCbjOBNDNPjhlHcnRX5PNwPucs1vp5HWw+Kcz
+	 2DvBw2FJJJ25xlQ244wVnmlP34we6WkO3/cvk9f5+6rf3u43oLWaiRYqWQfo0gnr+x
+	 9O746pTMsu0gjDz9soX9Vp9yonw1IWHBzap7bRTBnBwGLryPjPHdf3z5iaAsTWgNdo
+	 cHAU5z8X42hE4132aoNhFIgSiE7tT+nYvmbPzOPSAiGiABZs6HelEv7BEw44zDzPLB
+	 akbQUQo37nPKUyLbiY747oIIUm/TR/4JFUSyn6hC3nmKLr7iK48enPUp5e8cryQrOt
+	 Lw9zD6xsR5mfQ==
+Date: Mon, 14 Dec 2026 16:07:35 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+	Miaohe Lin <linmiaohe@huawei.com>, Naoya Horiguchi <nao.horiguchi@gmail.com>, 
+	Mike Rapoport <rppt@kernel.org>, Pasha Tatashin <pasha.tatashin@soleen.com>, 
+	Pratyush Yadav <pratyush@kernel.org>, Alexander Graf <graf@amazon.com>, 
+	David Hildenbrand <david@kernel.org>, John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>, 
+	Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>, 
+	Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
+	Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
+	Gregory Price <gourry@gourry.net>, Ying Huang <ying.huang@linux.alibaba.com>, 
+	Alistair Popple <apopple@nvidia.com>, Michal Hocko <mhocko@kernel.org>, 
+	David Rientjes <rientjes@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
+	Harry Yoo <harry@kernel.org>, Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
+	Roman Gushchin <roman.gushchin@linux.dev>, Chris Li <chrisl@kernel.org>, Nhat Pham <nphamcs@gmail.com>, 
+	Youngjun Park <youngjun.park@lge.com>, "Liam R. Howlett" <liam@infradead.org>, 
+	Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
+	Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
+	Kiryl Shutsemau <kas@kernel.org>, Dennis Zhou <dennis@kernel.org>, Tejun Heo <tj@kernel.org>, 
+	Yosry Ahmed <yosry@kernel.org>, Muchun Song <muchun.song@linux.dev>, 
+	Suren Baghdasaryan <surenb@google.com>, Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
+	Rik van Riel <riel@surriel.com>, Jason Gunthorpe <jgg@ziepe.ca>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 09/13] MAINTAINERS: remove inactive zswap reviewer
+Message-ID: <ayAS-KtHz67wcL-3@gremlin>
+References: <20261214-cleanup-inactive-mm-maintainers-v2-0-01225afefe67@kernel.org>
+ <20261214-cleanup-inactive-mm-maintainers-v2-9-01225afefe67@kernel.org>
+ <ayAC7-5MFPK4wEyk@cmpxchg.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261214091555.2661-1-mason@kernel.org>
-X-Rspamd-Server: rspam11
+In-Reply-To: <ayAC7-5MFPK4wEyk@cmpxchg.org>
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Stat-Signature: 65y54kizwguasbnxc3sf818uq3krmct3
-X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 9485140013
-X-HE-Tag: 1797264464-979366
-X-HE-Meta: U2FsdGVkX1837IAwc/Yi/l75FkR/IIBnIgk8NvWhTnax5xL/ZXwhxQByDXg98+ACx5SPfnZwcrt5eEUexYAjZT1k/5XXcBoq0A1LmLoZXQmyVL0TEvYNlbpwR7R4eHo3QQL5QBfDu4d+2d3jk9z3L8lPfGU4pTDnea6UyRCZkvweKoqv4gSd8YiZMzWDiCk8Jwo0hQGvQ1hI5wRRLNZ1o6SwRAnkrCwAuOhJh6abMvq90tnhje3TpI0ZRo8CBfsB/gRy/kKpn559dCQjdhwvWzue9EHi6ar8Q8GbqRPxgnAYqX2A9vbJIPZifZam4GKsxUuitT19iCiM4xmHnex3rQUYsn3Ypb9RDbCYJ8cAUM97uXMKZbdwIrWD8Ewyx/SOF1DZ71iD+Tvbg9frslNpE6gFzXBfvXysV6RbESPNm5y4bWcQLtyNqK9xoogQl02ySqZbrb7ZfypankhO76I3gQI6YCTcT+T0NTPuD8KXJqX6odT4ZnpspK/+1esNakUex8/wasrCNYBGaqIZBuG2su3RVaAXtzYe8HQoxG3ptQ6B+D1yXc6XBAGqEWGw7TR/aGAyZi6b+M0zwzTzFYcJ2VsoFVqd6B4E5xya/5VcQwIbCK/r+D6TPS9ku9OXa/SKR5vau8Ij6ClJBqoZjJ8xqtT3/5eKRLJybafm4eBwxljVPdsUm1dpbe9oBKlVx9esBSJGhq0irIJSoDiUvCc8oIAMEjE6IHcJBNX+hpNOmQ+O+4GrtysmbSs3BDEAXjYod3onOJRyTiY4m+Y8o06JWn9rjlM3Ajt83LrNCJw5RVIAsdpvVFhnmBRrNhEYfPSmzUOTiiv9FqgZ7b7XF+y+6Kkl/KaeC+nsSpIul+ITEuviIf7FzaNzkLZzjilgwb7ZfO7qlx+/A/r5ilHx4LD/v6biSkVReU3wAtWn1ikeKDp83zkg1nv/OnIFG288xHTokubnNIfh0CXZ98mW+Tf
- xdIgR7zy
- jLuAoA00CO48n9dxweiNlNlzCjDfb8OmOeuj9ei3reeMMK4tLhYnGJkT93YkkmPAwpS4eNwzgAU4jq08SuHgirExAjTJlHi2ItCB0ESzEuAtVcKvcoZTBrgurDrhbyw5fS444fQaOEy/Zb4pTORowP5bzv/uIL5cyRQPdpdJZGkGq+7ftq1JYWwqCNEyeTpk/hxIBu+nSHft5YgYM67nTMQ0xaIZTMqGFr8/qEkC144SJL1LIhamzPuPPzqSjRFdQ2om15bhDUvw41no1juvNVS21xov6N4BzH9iiAvAGllsNVk1zuPXv8EtuqfhQBv/s5TO9vUGjZ1OsHiompMPPWOEzHnGQ80Vq/3l0kutW++QnrUZe/aijJEHOalDfnks1TMSuihHWmrURbpgp4c36RFIKcPuibwykdWD+hDPbwoxZXK0=
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-Stat-Signature: yypwfcoiih34ymspy9drzme5s3urnqrd
+X-Rspamd-Queue-Id: 4E1B8120013
+X-HE-Tag: 1797264470-410496
+X-HE-Meta: U2FsdGVkX1+S8To7MrCR4LM1J2vRlhtLcYMOcJgqMOL9mGNqhuUl50Ys10PymKiBEACUoNmJKMJoWehQZU86iuh+R8ZibSuubzR37k05lL7YMytu8audQnS2F01u5aiBOrkHkjlfUvMHspCn05xFAxbDzjGJ9nT9USMs1S3hUfaQCYPVzNlpsThiLcz5A9nrtgho70iKiI1dCAoZp9mhejFMekuLPn62VAuc3IUfgM17qQhUfRbAH67vt6gxlsRm9rjvj8HWQTUI0BP7IoFA9851M6c1uW52fc4xc3S/5KgBz0jJVhCkhIsn8R0texyvu/lk1+NEL9HzhdQ+5DQi0zKankdGCKZyD0jDoMowTUZQMey+WnN3YaiUfQDD73S6AO8yUVCe76hkZx87pt6NNLP12D6uBal8r0ZZKWbY7Q9x6PudMqMSYXn1x/AHa3wCCj8KsjeetE2KK6ooYfiVUWVqyEtc055woC3wGVfQpyVCXhmcwG0miY+tzFvA7bD1Gl3+kSQKso7UWKxkjz65petRKaw2obSD3lejWttu2jvUYCKSkekUlj/vdK0Nxjva876N/Z+nWu7l5SzTWN8xM0UXs0LOYxMsvoHMhi7ap9O9/DUOtOv/bNb/OSxGJzpjdg9VDGfy8+0W1WAF4R06Ir4QqmMYgf9GMVa0ZVE3cn7YtmcDDUjWlANbDLcfxPDB32L+ISf4CgWt7dOCqnr9mlJ8XAi60JJQfYhLPy/btwdONxpF1R60iq1V2hg/MabqNdR+Ukdka7MOu0HbMZFJ2sIWyMT1bMktld5lPmKGZdFEUbyWsrOpI/stR9fAFERAkanavFHGQ+EbBUosHy57097u5ZxrB3QQRCm3gBklUc+Mr8mWiyvnwLTYDehQcxwOT+XJd8MlSSr12ks/A3j0uuZ+Q970nefgienRy+l/JgfHW1bFQSDaHk/LQrkDvI5SmdT86l5GNJAttpIzETT
+ DYwM1BL7
+ vx0PUtLOb5oPkzxgmHFr9n16y8Z7jU5xGAB7LXVq2O1lV6nuYgWXVROAX6DBuD2kmat9CO0y4MGwHsIvXrqfsYzasLgik5qjFREH1AgNVHP8bwyF6LmJnq+nrqBPaRS3zONR8XV30G6lH5OubCymNaA2IBd9FCQ3pDx32uz9bSMDe68bWF2d9jWE7mCrVOrWxd2ah7d6GAqCEJc7JRnKEEgEefcklHjoIdPSW9iRF3EV7zEn7KV5tOVVjG+xYcIZ+/uI5oe3aZnaF9Tukq43ksonW8cblWS8Xq66cy7Vz3AThh5CLpQkrTcrAHhIB+XaPpY2RHoebTzTt0Kzr53D+hsd8cs/WVpJSlB0t1syKf6c8QD7BAkXTlxnUJfXSFCoXYfEgv9rzJJxnzJrnO6t5hRAt9MYrALhXZpc3ZuUVCR7N3N+6DZ/WUwT3EPXXFkWEdVMNCzxzGlgfk8Jnxo6Wz4O6fJxhYIM3UqKZv/hD0JmlZplAz4OlqFkqnmh5KNKspHLQjQL26gE47wpfUNLkB64hM5U0UBiishRUFJ3VhhxfVn/QYZX9bzfYyhjvpNOlifZkjscDvwA9s1M=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,36 +117,33 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 14, 2026 at 09:27:12AM -0500, Chris Mason wrote:
-> @@ -1679,7 +1679,7 @@ static __always_inline long __get_user_pages_locked(struct mm_struct *mm,
->  	 */
->  	if (!*locked) {
->  		if (mmap_read_lock_killable(mm))
-> -			return -EAGAIN;
-> +			return -EINTR;
->  		must_unlock = true;
->  		*locked = 1;
->  	}
+On Mon, Dec 14, 2026 at 09:53:35AM -0500, Johannes Weiner wrote:
+> On Mon, Dec 14, 2026 at 10:13:17AM +0000, Lorenzo Stoakes (ARM) wrote:
+> > Over the past 12 months 189 series touched the zswap entry, drawing 893
+> > replies.
+> >
+> > Chengming Zhou - 2 replies.
+> >
+> > Remove them as a reviewer.
+> >
+> > Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+>
+> Chengming is very good. My understanding is that this is to prevent
+> the situation where people send patches that go unanswered. Since that
+> is no risk here, I would prefer to keep him on for a bit longer.
 
-This is a perfectly good fix, but it was written this way because we
-return a different errno from EINTR.  It would (I think) be more
-idiomatic to do:
+To be clear, none of this is a judgement on people's suitability, it's purely
+about reflecting available bandwidth.
 
- 	if (!*locked) {
--		if (mmap_read_lock_killable(mm))
--			return -EAGAIN;
-+		ret = mmap_read_lock_killable(mm);
-+		if (ret)
-+			return ret;
-		must_unlock = true;
+And while it is about ensuring MAINTAINERS is up to date, I think it's only fair
+to set expectations equally for everybody.
 
-> @@ -2013,7 +2013,7 @@ static long __get_user_pages_locked(struct mm_struct *mm, unsigned long start,
->  	 */
->  	if (!*locked) {
->  		if (mmap_read_lock_killable(mm))
-> -			return -EAGAIN;
-> +			return -EINTR;
->  		must_unlock = true;
+Obviously though, as mentioned in the v1 thread, this is all open to discussion
+in the community :)
 
-(ditto)
+Chengming - do you feel you're likely to have more bandwidth for zswap moving
+forwards? Do you feel this patch makes sense?
+
+--
+Cheers, Lorenzo
 
