@@ -1,132 +1,117 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EC991606A327
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 13:37:49 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Lk6AjE7U
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 942DE606A31D
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 13:43:11 +0000 (UTC)
 Received: by kanga.kvack.org (Postfix)
-	id DE03D6B05B6; Mon, 14 Dec 2026 08:37:48 -0500 (EST)
+	id BA18B6B05B5; Mon, 14 Dec 2026 08:43:10 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id DB7636B05B7; Mon, 14 Dec 2026 08:37:48 -0500 (EST)
+	id B794C6B05B7; Mon, 14 Dec 2026 08:43:10 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id CCCF96B05B8; Mon, 14 Dec 2026 08:37:48 -0500 (EST)
+	id A677B6B05B9; Mon, 14 Dec 2026 08:43:10 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 5C7436B05B6
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 08:37:48 -0500 (EST)
-Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id A5ADCC0391
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 13:37:47 +0000 (UTC)
-X-FDA: 85542691374.15.1F5B26E
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
-	by imf14.hostedemail.com (Postfix) with ESMTP id 8B9A710001B
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 13:37:45 +0000 (UTC)
-Authentication-Results: imf14.hostedemail.com;
-	dkim=pass header.d=suse.com header.s=google header.b=Lk6AjE7U;
-	dmarc=pass (policy=quarantine) header.from=suse.com;
-	spf=pass (imf14.hostedemail.com: domain of mhocko@suse.com designates 209.85.221.52 as permitted sender) smtp.mailfrom=mhocko@suse.com
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 786106B05B5
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 08:43:10 -0500 (EST)
+Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 483DC1C3B7B
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 13:43:08 +0000 (UTC)
+X-FDA: 85542704856.06.F25249D
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	by imf06.hostedemail.com (Postfix) with ESMTP id 58822180009
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 13:43:06 +0000 (UTC)
+Authentication-Results: imf06.hostedemail.com;
+	dkim=none;
+	dmarc=fail reason="SPF not aligned (relaxed)" header.from=kernel.org (policy=quarantine);
+	spf=pass (imf06.hostedemail.com: domain of mstsxfx@gmail.com designates 209.85.128.41 as permitted sender) smtp.mailfrom=mstsxfx@gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797255465;
-	b=7nOjb5qsN+bvNq2T1kAvcUlHgB21dKMpB5dA+DGVuEkLXiHWNsfCr8LoVdvE9mVKYD0A0S
-	HD3+R1jbS8DqyhLIaHoudurVPsAsCHPKctTqA7g09J+3kgRiABqhNp8CCtbRjmYJMF5R7H
-	tRbk+i7izZL9JaSc1YKQCYYG++cMy2Y=
+	t=1797255786;
+	b=0Fy3bdWEqaa+PZcL4Ixko5890NhWJKVuyu3U/9kxT2KgA/AroLCXfJxeS0BrVsJeUpWSa4
+	RwM2UsdonrnTdRFg8Nw/Hl6M/LthFjrgAiP1hONJ5dvG4U4GM4ZU7ycd7IL5GC+AYsClUG
+	QSe3AZR9qM9QChrtg2/DarSLD3m3m6E=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797255465;
+	s=arc-20220608; t=1797255786;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=RQWuwQLiMs3u/Q7tUmue5iAVCFrogcZdTxbOP+r8zj8=;
-	b=IryuY2r1PqhVEw1GVvbPTj8qn6SDrSvfvFRWUDlnWcXFCZHaZQQIThsC0odBnyiKqJqMKW
-	+C+gvoloCdDsBHh1vipDlhy5DJOB8WfWYye68KmCvoMC3kWi59OfO+xFje6tMHO8a1pcOA
-	IfyL2+1SG+0XD7k6eAWJ7wcMnzIXDrQ=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Sfm9LHxCXPhhgeL63YgJtxR2MxjWFts1xjgU2112wMg=;
+	b=eOYIayy++04cYHw8udGOAInwp+OKKQ+F+/7mPgI6iBhuCZ9O4VtbpVI9R+jtzQ+plUN+OC
+	vDNaQcmmHeYU8MO51Y2z4pqahi76VMRr1qgj1TJzJW3/DAanPwEXi0YRXXp+cAcfHTG31w
+	g4lJeTxxJzHOyJVslaJ2hVKbkcveRKU=
 ARC-Authentication-Results: i=1;
-	imf14.hostedemail.com;
-	dkim=pass header.d=suse.com header.s=google header.b=Lk6AjE7U;
-	dmarc=pass (policy=quarantine) header.from=suse.com;
-	spf=pass (imf14.hostedemail.com: domain of mhocko@suse.com designates 209.85.221.52 as permitted sender) smtp.mailfrom=mhocko@suse.com
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4a7b8abe209so2460255f8f.0
-        for <linux-mm@kvack.org>; Mon, 14 Dec 2026 05:37:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1797255464; x=1797860264; darn=kvack.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=RQWuwQLiMs3u/Q7tUmue5iAVCFrogcZdTxbOP+r8zj8=;
-        b=Lk6AjE7U/oHXBJrMPs6BActiurBhps66PJRXnw4om6oAhQx8IhRaMNXva2FYD5qETu
-         jfZ9OYNinTLlvl/l7L908b14QWnaZSZGjkvMTettwJhSEJabnwTpuKnYvAQUQIfIWN8b
-         2cl3eOdlRJXeBLVb9dw2gA0lDXIrwW7CNyu0sbnDgMp/0RVwi1JrarOa/LuE1hpUcq29
-         jb/bP0vYVpK9mmfUyziNqBL5ofaFFrrOXAmQjQAbxeB1siP9xZF2QaBYqkEaeAJoWFg1
-         nTtgLHSzwcOri9N5OfrbB97BW+b/il5YlrYbvb1/sj6ixx5vWEc6JRnxcmUuBGo4/Nmd
-         IviA==
+	imf06.hostedemail.com;
+	dkim=none;
+	dmarc=fail reason="SPF not aligned (relaxed)" header.from=kernel.org (policy=quarantine);
+	spf=pass (imf06.hostedemail.com: domain of mstsxfx@gmail.com designates 209.85.128.41 as permitted sender) smtp.mailfrom=mstsxfx@gmail.com
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so34474675e9.2
+        for <linux-mm@kvack.org>; Mon, 14 Dec 2026 05:43:06 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797255464; x=1797860264;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=RQWuwQLiMs3u/Q7tUmue5iAVCFrogcZdTxbOP+r8zj8=;
-        b=k9bpDorRfuMoRIYCsVfCUsLBBZAQBaFLVdqxAfJnmYLB3yO5Sd+bPoYBd9+AE5lJNs
-         kWPssslY4VDagTlocfA4DPR3yPM7mf+agBeGcCPnL5Zb2LPwRPJrmAa3LqO7WW9GUV6U
-         6k3KbCWtACecGRK6Qx+fe3Xe9FQ0kxzF8u14f48PZZ5eZWLSA2XqQ5I58YT29aYV4KZN
-         rBRfgMHn1mn5npRs1oeIdz69RPMFjcHPprvDc1qTWN92HpO+5PbSwwl4HCuDTQ5XERcz
-         xt5SxUfZbEW7gORicil+GejsmlH5akcawjpVUer6xW2mWbt7LEO7W2w0tHkulnoQbGs3
-         6AkQ==
-X-Forwarded-Encrypted: i=1; AL+hErEX3f/kPTvZ5bpKpWWYFAkl+IUxsrdqiocNpzt4DcF2VgKwbToBJWz+dP0bIM6w8vWu85g+fXVl5A==@kvack.org
-X-Gm-Message-State: AB4q+uGpoQzPQsq62Hh3RVrT/YQABez1wxKZKnz3HzkSmQZan1SN4Wrg
-	k/19ldqHY9kSTLQqjnxWBNEfoQpZehcBfIfCEJIv5t5aJ8yjZYG3Ef53rEX6Nyar6vM=
-X-Gm-Gg: AZFdTZc5rvfN3eqrSy0eRxkMsYvbOP+ka51dQyniUYrW9sUne60AdfIvUz2JrJ9cOVa
-	OenfZnSt7giCihVz3E5aY7GxHeCMpXAAbooWk5oKnNbc8JIaZMhkWexYQA7RAMujCdwaYFVTfVa
-	qJhZeXip0nnKlguw/AGtj43v2ojPxVocbGvTihar88I56Aw/zYyJho/ao07cKAvuwDYQ0903NT1
-	ShWEqkhfu27jDw5Fh7HX/GjVk6ZcZeeApic/AWQ9AtgU1cNye2EGMJ8s3iGbwylC6pfW3RL6BeA
-	uepXUQiR2c9ym6qMu/aawTu58tasPae5ITIWIRyu36slkILX8bF8q8akRx38jxYydeXTetH+0KT
-	TWNzIlgiDHup6QzhK1ZNoi+vR12Nahfb6G4T5OTDy0QDIWkOexXN46CAzJLTSy99ibjN99ag0Ay
-	5b/ziLBvmDPFD1UymDlkZh67ve5CqL3maoAbo35/VBi64f1kZsTKwKo+h4fB5qY4HN6iz2iJblZ
-	z40UCVWadIva/oa4dumT20wVFUEhdd1hHUUx3HLrGZJYf1Gb5+gwBG+N+LSHATK5j5/LfwsMPS0
-	/KHmlU7/Kssa96zUzV59S7n8uQ6eR7S6b4VKqrd7HvkP
-X-Received: by 2002:a5d:5885:0:b0:48e:3767:d885 with SMTP id ffacd0b85a97d-4e4e884b32amr10791003f8f.53.1797255463920;
-        Mon, 14 Dec 2026 05:37:43 -0800 (PST)
-Received: from localhost (109-81-27-207.rct.o2.cz. [109.81.27.207])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64d643d9dsm9811464f8f.55.2026.12.14.05.37.43
+        d=1e100.net; s=20260707; t=1797255785; x=1797860585;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Sfm9LHxCXPhhgeL63YgJtxR2MxjWFts1xjgU2112wMg=;
+        b=HIdIGEyb96bJqdosAor6l780U8xnvnMHcJAuG08lt3sb0YIsdGidTajOdNhlAa2NnE
+         36ozDbmbZ65mczmCJzNocmK25qdPFmTdn4HK8rHpQn7yIPrp9oLSQA+cTR4+SyzM/2W5
+         ii+AOZ1zilb5UilJ2LEiu3yyDm0p0VFbMVhS5cpSLNDkhph5319XlFQq5Ft0JdCvkoki
+         0LLTUgHx6xP86WXCoWOil6HTFXj0jcspUTq88PGBT7BIggvLRonlNIdgDMmy8UAZyAd7
+         lWMZLho5XUc1aAyMJKLRfom8ghUeTu2AF04mrEGVJWFcMQ9xNaORnum6pB9gG2/Li96V
+         j3xg==
+X-Forwarded-Encrypted: i=1; AL+hErFfcWP6Uy7zr5HYJbq3r81XTiExDWJN9OAx88UJj59sDuZA+1wmza4rlnbFVuVw9UCRpxhd3jdFbA==@kvack.org
+X-Gm-Message-State: APuU4Z+JWhmo/tt4RPTiIELc/Fy6l+Y4YGHJTVXFHErytK/prI24rlD0
+	CsF4kQ3z609BILJwlqT3hHL/8G++df+nmMQuMHQp7xX1eSAKzGW1leYY
+X-Gm-Gg: AZFdTZdc41v5TMWnxLRvT0QUzyGpF6hvZXiHb2MHLrCSMEpSVRMdoNMXF4vRrp7emhl
+	rStMrKcbsPWVdVmyXmr/IJQbecqZ0PDbnFbPLSc2Up3J26Rhw5wLIepFNxvzr4nshmpsM1WRue8
+	v0DbwzQkUFTXpVBI9RUovwbNWVgDZqrEYqZCAjcQznGyfcVBqTlWGzTDzbqUUnLuAUgyFwS+YeV
+	tL4iNfdMFIUyyzy0s+NJ484k54XEevP0tZKq0Xhj04ysBdTK9SWLyOEvi7xs3GKBwfXMms3rMeH
+	8phIf/AZbzAFCA+GQb3LsOYfXRDsXrTK1RfjwyoWcXYLvTsySnXnHB3nYzC3o+wmNnq4M6foJbF
+	Z72vH8ym8Hm6At14+b1CmkYn6GGgWxD4wTZPjvFWkKo0ZTRqq+gtVEbdYlNoxLWynmxBZ/8khVU
+	/rdDY5iI0Pye2HxP6M8vjVSvWmvqDS0FYMCMwb7vi7ZaqsBW/cDgnSSlNlOoY0JcyDZ4OV7HOcG
+	6F1NQ7A1K2KPruMJhsqoBbeMgai0xNhV37Aw1Ax16H3dtdUIU8mq6Mmadf9xLNYCcokQQabeT3y
+	vZmnJyGiOAgB0DxtjTBkjbFhnAnSbcBJK3YVgJDW9+/esQ==
+X-Received: by 2002:a05:600c:350c:b0:4bb:6a5a:7839 with SMTP id 5b1f17b1804b1-4bc368cb0f6mr114615235e9.34.1797255784521;
+        Mon, 14 Dec 2026 05:43:04 -0800 (PST)
+Received: from tiehlicka (109-81-27-207.rct.o2.cz. [109.81.27.207])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc28af70b3sm258498395e9.5.2026.12.14.05.43.03
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 05:37:43 -0800 (PST)
-Date: Mon, 14 Dec 2026 14:37:42 +0100
-From: Michal Hocko <mhocko@suse.com>
-To: "Paul E. McKenney" <paulmck@kernel.org>
-Cc: sashiko-reviews@lists.linux.dev, David Hildenbrand <david@kernel.org>,
+        Mon, 14 Dec 2026 05:43:04 -0800 (PST)
+From: Michal Hocko <mhocko@kernel.org>
+To: David Hildenbrand <david@kernel.org>,
 	Andrew Morton <akpm@linux-foundation.org>,
-	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
-	David Rientjes <rientjes@google.com>,
+	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: David Rientjes <rientjes@google.com>,
 	Ben Gardon <bgardon@google.com>,
-	Johannes Weiner <hannes@cmpxchg.org>, linux-mm@kvack.org,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	<linux-mm@kvack.org>,
+	LKML <linux-kernel@vger.kernel.org>,
+	"Paul E . McKenney" <paulmck@kernel.org>,
+	Michal Hocko <mhocko@suse.com>,
 	Chris Mason <mason@kernel.org>
-Subject: Re: [PATCH v3] mm, oom: move MMF_OOM_SKIP after page table releasing
- in exit_mmap
-Message-ID: <ax_xJnHLUyv84FSp@tiehlicka>
-References: <20261202212147.379270-1-mhocko@kernel.org>
- <20261204090827.568530-1-mhocko@kernel.org>
- <sashiko-outbox-251335@kernel.org>
- <axbF1lkAO8Fo8bq-@tiehlicka>
- <4dcd0d1a-808b-4822-8fab-411fcbae8d67@paulmck-laptop>
- <axqbXhKs7_IlQuqb@tiehlicka>
- <dc25a189-620b-4a4b-99de-320fc705c56e@paulmck-laptop>
+Subject: [PATCH v4] mm, oom: move MMF_OOM_SKIP after page table releasing in exit_mmap
+Date: Mon, 14 Dec 2026 14:42:57 +0100
+Message-ID: <20261214134257.37706-1-mhocko@kernel.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <dc25a189-620b-4a4b-99de-320fc705c56e@paulmck-laptop>
+References: <dc25a189-620b-4a4b-99de-320fc705c56e@paulmck-laptop>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <dc25a189-620b-4a4b-99de-320fc705c56e@paulmck-laptop>
-X-Rspamd-Queue-Id: 8B9A710001B
-X-Stat-Signature: h11sg3hi17o97mfsmhadk5akxs5kmmn8
-X-Rspam-User:
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+Content-Transfer-Encoding: 8bit
+X-Stat-Signature: o4yeuw64rcazrgjzsfu87n9kga6g3xsa
+X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1797255465-809813
-X-HE-Meta: U2FsdGVkX1/swx8IEWOYd1+o9i/jFwCPLfSZ5efkjIXiOw41sxytnSUuwdRPjwQyenWGjJdb6HeeBCLN0hl4No3qBjEGGudcsA0QoD2N6mA8MbiIPcQjdagzbfqcXO3u4Am3qlplY4PaO3UMgcJIVL1dKQ2to8I7+ggaB/H6qkrzrlJa+jSHP/nsREs95CMJvJMkDI0ibceBS36VtJ0qY8Aoa+FZVJ4yUT9FC8QujQMpzdZ1vZvOB/gxf9B+uvAkeQa72anqzd6xyD0NTyB902TswUHTi5C/VBw0QT4VF+iY1tQkc4ldjXlLi5draTZSw2CZ+5G/YkcIKOIwryDo7E+ftxoNOvnvCHqdDPsonMFVtfiKLMbANzwt121a+JUbdhv1thgho+UOqJ80KSZ2at1tlFgAnm0Y51mtzLLjGct/5UkQCP4l0EJQtSd0IJQivf02p9kH6targHXPN5u39uPvgBQbKbDn0h7kqUO5VspiUwcEd2akyZKnv19rNTh4CyJw8KyCebqkPu6ep15K5FxMSHjKc6OIbtpUl9eF0UaFwWDHw3nCvXWpbBUmRg0ilOFz1L17NaE5nZ2IePnJ2UV1sNbjA69+4oHKi8YkPPrrYNhyCIyiw1Pnogr+RsMx9NuT1U+ZJUgzxe9CFG+Bq3LLfDp3WKBvc8GtO29vSxiVgjUaQGso+KWmm80fKh5vMgld22QbmsqxU+IwX5pwZvPvhF66MjybFHAnafK3xThuAwL2AICOgrplL98WjWDGqbW7MBiDlXkFO3nEwXTBTPKlocReXvhJRdNoAQWKW9HtFVL39SZVb+GNTcUwcPi1882ORYVpv7tjMeEGWCJ+NYCdegT/JmqVm4Nc5oteMhEtLyzqMVyT2tnxw+d+wWYg5lSf+CzDusE0kyojFiGpfMUA1UyJVkA4M2fof1q/4TdEYbE+JxTee0/x+i4zbV34eG9960fBSbvJm1Za2gr
- gYSejJ05
- x4l8FTmYQQ07qWcX4jv4U2Pje5QbleQ8u4QUuaovPp8n9dFZivhXNzitou+CDyt2ySwNO5pTINNKaSs9YkhmEgKHdsA9lbuy+P6XW4kQNctYnYU1RMbASiajvWz+gw8u8LxqvDSLnDphIuan1BAChG2+6wSdSrGebfI4yBR0D2onAfdVX137XD7KqErc1v/Oa3dtoLtvegiGtgLOeb/cXx6EeyQRWFsfpEa8GeyvUu8/x1f/9Gj981MPWw9NvOSmdy4dWa5/hiNhXShWvIzULNTi4vk2MQWDa8KctmvNfQwlsTvxiuyNFfHm3X2lk7D7mnFQqe41g4sWJk8GVg5eVspK/g6vOkOVoQlgNj3AQK9ksyW2PA97hzhJ+yZGQp4kbB2ewJipu9/ygoR/pEDSEpEeKSlmCCdmh6cA6n08VVpjIUe4slTGkXk6zZxSmrGfLxuYt13zGLIoZS/0MAUcr2ef0ylIqVt2g0slLdTfi8dUVccCJ4AbopW/fq78z/8sGWZFCi1H9ULQqcgZpygEG4fUHsCvmIuXFjGiu/5GSgPXIiG36MbbaHamu+lOR0XWGjRQCMySwsRy3lkz/gyfjH3WOA39CZcphuU96FJwnM+87eCH78PJPCPjwFg==
+X-Rspam-User:
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 58822180009
+X-Rspamd-Pre-Result: action=add header;
+	module=dmarc;
+	Action set by DMARC
+X-Rspam: Yes
+X-HE-Tag: 1797255786-115280
+X-HE-Meta: U2FsdGVkX18v5rs8Adz96cuvuYM6ei9R/MxAb4IB0aOhKigjUQm/Vv4EA/yPBI7UBQ8Vm7J0jy3vUP0iDe12Wy5Hbq2TAlrK8FJRl4lfXnIqtv1oHyT0ve0fM4HUELILkzGvfN/gNN8PP0P1R5+5j3uImNH7O44vLKltXmGtFYx4AS5ozC0wm6WFObJKD8u6/+MzaQcvRZCJAr9CRY/rcF2J6uNXlveg2L6YWO/3hOgbChg+YsrvukKzXND8JJYd6n8xkXp355gPiKXbd412jZF55Ief4ipSKXs1IIfPBUl0cVDTenuSO7sstr2DNrYMf7VqL/CMnJnSalMkqXzPy/lAKrn9DPSidMy2hXfaQCe9aUokhZYNKHbAqyqM+/udsn7nweyQ+bP5SYE65uvtajuZhHtonxUnu4IsKmf5lgLdXeVmxS7cNHmaJg5Gs5j5NfPupdyZj4Cv2AVlodTu7nLZ0Ds8ig4VAJJp94j4QEOKwA/Z70iWA4i0F1ZuARJ3OIXefsUxmfaVF+0rLsYn4ZTQrkvuNJpdkF76KZ2E8l9f6GL1MVHTW7/G00iSht9TOjVOwoajNZcLg3iBUZZoe4/H409lFbk956iWxUyBTRlgkHAWZQAgFOLbT2MDQfS94Oue+0DrMfMhMym4KAl6kVHjj83QePRCsYDFvQzeTjsoho2rFI8cL3hekzn2Ice422AN2onkHwyg2gNkkZwT4oRcf+XQnwBHtgfsazcAYf1FyFNXAtRDIx5H6uAIR//r4zZkZXtDba2ZKa9OrUyP5Idno66qVk1rL3Lj+k0jMO8bwpmQjdcWlxJrk3k1oOmK4lTO2f2POnQ/FiY3ghmZEqbpwayuvHGAX89hDCIl1FXxuUCRDq7anqwdc13mdLX2Yyu4u+wmO8LnUXKyHx3tpLvDg14rNTAyX/UuVD6CPUtOdpP5dEVPGkJWGQBID97Kiq8hnC0k2pS1bh/LmxE
+ SdBLS3Ej
+ 15DeqM68T8FG+kPPmsh+PDW9MOXivPngY6AY514b8E4t0ScU3zLF/wr9C6rUL7IhO1WOhtJCnrqKL6fQx9VV++fqqMGiKLCA0n+jaKnncVnHDQ/GNXtcH3WdcVEtUzOJFqUMwBw6fr5Sldoqrb8XswTiCrl+bYgyebdYf+h237cOAbGvACZ8175iz/p0sRIkQ7hl/ww4K+lnfda2szi8ylhCt+52F7KZW7W35aSEw8poGrCkXreRjMwVd+OMO9Bj6nWi/Jy/Pfw2KBpLx26YHpxxgXdFtF0p08eenfiyWaagtx03D7MPYXBWR3HmH00ypUCrko5mfqOn81FIYitUAk0yiSWUGyaV5c6KnDu5WJdWPRx9kKADWiZo+3sifYeg7jhQsWi0QGmZJ5ut15rsEF70HfW8ymTzsKF6Ryc6WAVZMbTpsuDw3z/3sqXFd6uEen4PBtFoSG9QKyI2NICegGNljtmy0hh32vamnHIJq+XtgKob+HAWeGajUNUI2e3BDUcYdhbKCkA0BTS0wkQGseH1MZO9TLyeWj82U7jURDf9NdlCiEu2hWASrKDytT6isZ++MCZtNUlmNj8MxH1XEgO97i+LvIAuZzXl5TzMx6p8zCQE=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -135,40 +120,105 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu 10-12-26 09:34:46, Paul E. McKenney wrote:
-[...]
-> > > Also, please look carefully at the rcu_barrier_throttled() function.
-> > > Is its brand of throttling really what you want in this case?  What
-> > > it does is:
-> > > 
-> > > o	Loop until it has been 1/16th of a second since the last start
-> > > 	of a throttled rcu_barrier() and this task successfully updated
-> > > 	the start-of-throttled-rcu_barrier() time.
-> > > 
-> > > o	Each pass through the loop waits 1/16th of a second, then checks
-> > > 	to see if some other call to rcu_barrier_throttled() invoked and
-> > > 	completed rcu_barrier() in the meantime.  If this check passes,
-> > > 	the rcu_barrier_throttled() does an early exit.
-> > > 
-> > > o	Upon exit from the loop, rcu_barrier_throttled() invokes
-> > > 	rcu_barrier() and returns.
-> > 
-> > OK, thanks for the clarification. It seems to be overdoing for what I
-> > really need here. Especially for the group kill I would be more than
-> > fine to wait for the first batch of rcu callbacks. This should free up
-> > just enough to not worry about delayed frees anymore. The problem is
-> > that I have not enough information to make that decision at that time.
-> > 
-> > So is plain rcu_barrier acceptable considering that in a group kill
-> > situation it might hit many tasks at the same time?
-> 
-> It should be fine.
-> 
-> And if we do hit scalability problems, we can apply the same techniques
-> that we currently use for synchronize_rcu() scalability.
+From: Michal Hocko <mhocko@suse.com>
 
-Thanks a lot Paul, I will use rcu_barrier then.
+OOM victim could have consumed quite a lot of memory through page tables
+and those are currently released after we set MMF_OOM_SKIP in the
+exit_mmap path. If the memory consumed through the address space is not
+sufficient to recover from the OOM (e.g. most of it is shared memory
+etc.) then we could go after another oom victim even though page tables
+could have released enough memory to prevent from that.
+
+Move MMF_OOM_SKIP in exit_mmap path after page tables freeing to capture
+as much memory as possible to be released. We need to wait for RCU
+callbacks to see that memory freed.
+
+In order to prevent oom reaper or process_mrelease to stumble over freed
+page tables they are checking MMF_OOM_SKIP under mmap_lock for read
+which is synchronized with MMF_OOM_SKIP set under exclusive lock after
+page tables are freed.
+
+The move is safe from the forward progress POV too because oom_reaper
+will run concurrently in case the exit path gets stuck and also if RCU
+callbacks are not making forward progress for whatever reason and it
+will bail out by setting MMF_OOM_SKIP. Up until exit_mmap takes the
+exclusive mmap_lock they will cooperate in releasing the address space.
+We are going to see less memory freed by the oom reaper because it
+cannot tear down page tables directly but that should be acceptable.
+Please note that the reaper execution is delayed so the freeing should
+be typically done the exit path.
+
+Reported-by: Chris Mason <mason@kernel.org>
+Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Signed-off-by: Michal Hocko <mhocko@suse.com>
+---
+Changes
+since v1
+        - restore tlb_flush_mmu after unmap_vmas
+since v2
+        - dropped rcu_barrier from the oom_reaper path as there might be
+          an obscure case when RCU grace period might allocate
+          https://lore.kernel.org/all/ed6c5f64-7afe-45a2-8d18-e4e1c0052840@paulmck-laptop/T/#u
+        - set MMF_OOM_SKIP unconditionally in exit_mmap path
+        - reworded the changelog to better describe the actual problem
+          and explain the coordination and synchronization between exit,
+          process_mrelease and oom_reaper
+since v3
+	- do not rcu_barrier if MMF_OOM_SKIP is already set to prevent
+	  pointless barrier (sashiko)
+
+Lorenzo, I have preserved your r-b because the last change is trivial
+and my crystal ball tells me you would agree. But please let me know
+if you feel otherwise.
+I believe this is the last version of the patch. We have concluded with
+Paul that rcu_barrier is ok(ish) even if sashiko thinks otherwise[1].
+
+[1] https://lore.kernel.org/all/dc25a189-620b-4a4b-99de-320fc705c56e@paulmck-laptop/T/#u
+
+ mm/mmap.c | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
+
+diff --git a/mm/mmap.c b/mm/mmap.c
+index 4cb18b217048..982d50690997 100644
+--- a/mm/mmap.c
++++ b/mm/mmap.c
+@@ -1314,19 +1314,11 @@ void exit_mmap(struct mm_struct *mm)
+ 	/* Use ULONG_MAX here to ensure all VMAs in the mm are unmapped */
+ 	unmap_vmas(&tlb, &unmap);
+ 
+-	/*
+-	 * Free the memory before marking MMF_OOM_SKIP so a re-triggered OOM
+-	 * killer will only skip this mm if it's already freed all it can.
+-	 */
++	/* Free batched pages during unmap_vmas ASAP for oom victims */
+ 	if (mm_is_oom_victim(mm))
+ 		tlb_flush_mmu(&tlb);
+ 	mmap_read_unlock(mm);
+ 
+-	/*
+-	 * Set MMF_OOM_SKIP to hide this task from the oom killer/reaper
+-	 * because the memory has been already unmapped.
+-	 */
+-	mm_flags_set(MMF_OOM_SKIP, mm);
+ 	mmap_write_lock(mm);
+ 	unmap.mm_wr_locked = true;
+ 	mt_clear_in_rcu(&mm->mm_mt);
+@@ -1334,6 +1326,14 @@ void exit_mmap(struct mm_struct *mm)
+ 	free_pgtables(&tlb, &unmap);
+ 	tlb_finish_mmu(&tlb);
+ 
++	/*
++	 * Free the memory before marking MMF_OOM_SKIP so a re-triggered OOM
++	 * killer will only skip this mm if it's already freed all it can.
++	 */
++	if (mm_is_oom_victim(mm) && !mm_flags_test(MMF_OOM_SKIP, mm))
++		rcu_barrier();
++	mm_flags_set(MMF_OOM_SKIP, mm);
++
+ 	/*
+ 	 * Walk the list again, actually closing and freeing it, with preemption
+ 	 * enabled, without holding any MM locks besides the unreachable
 -- 
-Michal Hocko
-SUSE Labs
+2.56.1
+
 
