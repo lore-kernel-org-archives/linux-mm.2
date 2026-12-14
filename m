@@ -1,110 +1,131 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E7404606A31F
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 22:29:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9E6E9606A33A
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 22:34:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UxO6NNmd
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=KHgL9lOR
 Received: by kanga.kvack.org (Postfix)
-	id EE1DA6B05B2; Mon, 14 Dec 2026 17:29:26 -0500 (EST)
+	id B45696B05B6; Mon, 14 Dec 2026 17:34:54 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id EBF0E6B05B4; Mon, 14 Dec 2026 17:29:26 -0500 (EST)
+	id AF6E86B05B7; Mon, 14 Dec 2026 17:34:54 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id DCF906B05B5; Mon, 14 Dec 2026 17:29:26 -0500 (EST)
+	id A0BFC6B05B8; Mon, 14 Dec 2026 17:34:54 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 89C936B05B2
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 17:29:25 -0500 (EST)
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 750BE6B05B6
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 17:34:54 -0500 (EST)
 Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 9DD671402B4
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 22:29:24 +0000 (UTC)
-X-FDA: 85544031048.14.972A309
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf24.hostedemail.com (Postfix) with ESMTP id BC199180010
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 22:29:22 +0000 (UTC)
-Authentication-Results: imf24.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=UxO6NNmd;
-	spf=pass (imf24.hostedemail.com: domain of baohua@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=baohua@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 7835812023E
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 22:34:53 +0000 (UTC)
+X-FDA: 85544044866.14.2F05AD3
+Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
+	by imf09.hostedemail.com (Postfix) with ESMTP id 3AB0E140004
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 22:34:51 +0000 (UTC)
+Authentication-Results: imf09.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=google header.b=KHgL9lOR;
+	dmarc=none;
+	spf=pass (imf09.hostedemail.com: domain of torvalds@linuxfoundation.org designates 209.85.218.48 as permitted sender) smtp.mailfrom=torvalds@linuxfoundation.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797287362;
-	b=13qsh74bRa7FbWOFFj9yfgB+B9ioPN0P/9PLkYIZ0R3O71WGslGmkvSKgiCAEagSHo15kq
-	YmykxZTWo15sdhJ2FgdTSNblwap2DiJpBfVzU5aqy+3MZgA+28yGHa9SJCgrr9IY/5kOfQ
-	ghJAqBYV+7Y0aOU4YGfK/UshfOYhO9w=
+	t=1797287691;
+	b=Lh7VIhhigVa7VRqIh+/Fi6N8rOBYdVlb6Zy/VDyX8cI1WQq4VY1oWuIEA7ooFRaeQv4ywo
+	+mzcg63+n4XYH/kJ51DeAUCShiIYgpvoyRGiC5cVhZUq6UK5LnOdItlRs5wDIy/bIYUIPv
+	/0PEretGrs/S6/sz9VUhAiNoHjNW57E=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797287362;
+	s=arc-20220608; t=1797287691;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=jZI80+xjycIrkt2fTq7YcibMt/LuGgregSItjza9+p4=;
-	b=mWF/aWMcYLJ5MqV2NA3JiKKEJGvtap4n9sEINNn9hA1C8kzCsZNfrnStL1vQAFIg9qPomf
-	9DaMhQbfMlWb3Cf8PhI9zTnitEkS4OHtFTKFVfmvEF9YE25Pvzi51WrFZW+xZzVYgNmxuY
-	vgqtgSz7ZVskBzRiR+UXnYZxCNOIH8Y=
+	bh=yBKZAptKUODIjJYOvXC6O5xqVwdK6ebWvCsU2khR/U4=;
+	b=VQ33JEmxmU3YTc/RdhXbbBwWSjxpSZCbRMCvAHWGMTp9lk69F6jYO4+ha2g2RH3s8MawSw
+	8fNarmi9MlHeCZ/AkWJnb+uktA3PATJUL3OiEoMl8SIyqERqmOIsFren/Iux4W8uwQEUgI
+	HVaFruwXzMmoM/J3PjqRVMjD9LU2siM=
 ARC-Authentication-Results: i=1;
-	imf24.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=UxO6NNmd;
-	spf=pass (imf24.hostedemail.com: domain of baohua@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=baohua@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 78C4D61DFF
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 22:29:21 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 288C41F01564
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 22:29:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797287361;
-	bh=jZI80+xjycIrkt2fTq7YcibMt/LuGgregSItjza9+p4=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=UxO6NNmdka79On4Kty0FaMuxgukQV7v440T73I/qMqObQFz3MsnaWR3VqHrr3z9/4
-	 Hm8RsO+v6WYQr9EHJe0JWCAibOx2ewIZXuq+NXWtmkc9VY/+AWHFsGeGQPVnB9JElF
-	 MWOw6pOMMCsZQie36ulXRSoIK4LUmah2tbB3oswRWj8CmKkPlvAoIs7UEHlIXJeb+W
-	 AwJBnZ1is4jhjEpJt4zOE7UwzK6VupNCdO2I4BZ5YeBJO6cfcFteAj/CCeQcba/1H0
-	 Wxrr/Wpc8WL7l/ttK95B5F6f3LasdhqpWEGj7FLCbpjxsIkOrs0enh11YLXt7cqd53
-	 Ll7z+zy74QQDw==
-Received: by mail-qk1-f173.google.com with SMTP id af79cd13be357-93f20c3aaa5so11405385a.2
-        for <linux-mm@kvack.org>; Mon, 14 Dec 2026 14:29:21 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFs603hfez4Rg5Et9SQBdk+BVzHrUFg4Jf7ivX5Pabtr/D+ffVRNAyoWmT8smlitNNSger6qs5a1g==@kvack.org
-X-Gm-Message-State: APuU4Z8d1hyX+RsWHKy8uL/1eCO+eOb1VXVfCYIYZQ7ZjUQHPn/SM7IL
-	jTYaZJwejscDisXp8Ysklkf4hPWHdr3MoY1xJ/HKX82PLoFlWXRkQyYVbFg0T1I2YktD2NKpYSn
-	c570NIkpRclO6iEt9/QPCO81ZB+wFMmE=
-X-Received: by 2002:a05:620a:2313:20b0:93c:c96c:a5a8 with SMTP id
- af79cd13be357-94caea1ffc9mr29725885a.53.1797287360474; Mon, 14 Dec 2026
- 14:29:20 -0800 (PST)
+	imf09.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=google header.b=KHgL9lOR;
+	dmarc=none;
+	spf=pass (imf09.hostedemail.com: domain of torvalds@linuxfoundation.org designates 209.85.218.48 as permitted sender) smtp.mailfrom=torvalds@linuxfoundation.org
+Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c525b413cceso23951466b.1
+        for <linux-mm@kvack.org>; Mon, 14 Dec 2026 14:34:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linux-foundation.org; s=google; t=1797287690; x=1797892490; darn=kvack.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=yBKZAptKUODIjJYOvXC6O5xqVwdK6ebWvCsU2khR/U4=;
+        b=KHgL9lORqyFnrouvRtG51guOoOgqqn9ZJmDKfgeVPVCPsXkWsEHvzKLhQMS+MPT9EH
+         xpGt+WDY47XGo7glRMuI6avKRLX2f1kfc0Nt6FLZld4D2AdVPod9T/BKQwCNC0/qMnK2
+         3ZBG3Bgw/ll6N/yovt4bwouF8p6XDXdlq0rV0=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797287690; x=1797892490;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=yBKZAptKUODIjJYOvXC6O5xqVwdK6ebWvCsU2khR/U4=;
+        b=igyzY/ISFTzxMY0YlUolX9MAHaBm8aADAguS/eafUhfzTZvo76ojAZrEbKeHn6D5GC
+         D7P0TbD1ApMR6h9odN0Z78Gs4+DCHITfpNmFYoCWnH7b015cjGLzPNnTI+uEiKyKcZ1T
+         qlFM4NiQnfLczRV5I9ISBbebo7wirSpZhLZ0ELJFODBrmSlR21v+JjnkMRhEyw6ioiLz
+         UniCIlc7eSSCk5k9XnlR+e/M0SkGMJuyz67tIqzc4CaYcTbKmH+8AuYpOwPLLhzXMtj1
+         1Q5+gtEj9LVphocR/2L8TKcc+J/7rrj7pEJSaiByrAz20BagEpjyxL8NGq/Vj1oZ1H5n
+         G0jg==
+X-Forwarded-Encrypted: i=1; AL+hErFFiFlZpO6HchRQKcAL5+CIFqX0NLPi1vkhgRDnnb2GNPWg5Di6xOSJAeFqfsH7gKjaWLMsEcOppA==@kvack.org
+X-Gm-Message-State: AB4q+uFaR8ofOkDINueq4e0UwOAJsZRySMUWHYMSnBuCrxMd9ZHhAL61
+	qe6SuW7W41mZJJbzXYAtUSB+3t41IL6hjWczt18hkVgQiNTflyIIpnpPBBhCF+ykxg8iE+/q+eb
+	zeYshy9I=
+X-Gm-Gg: AZFdTZdL4Qe8X+5TIb3WjTa/a0yuyCehNhI1zko9izxAMTn16QPLNEs2RWxAEROqxB9
+	X8/BsRwfIEc1X1oL2AzYMgkXfjiNMqYd6nD/lw23WpDiUSRgE4O8VLqcN42XM9XPOkiuFGx++Dz
+	eNnE24V+kO2s+42UpsfBsaUba3SeS2Bawu3NfPFW6HpwznjKra2LSUuaqr4uZPQu+oRsMxIq2w8
+	aJvjGLYdMosSdB8rRP7EN8Y8Y/nT1r+k/7d/NbP/pWz4RwlewZ2V5pxZHe+nGfFtFTO6PQfnAWZ
+	yrI57R4vOZK2Hr5TKfjj086sJzC2LGYD1l3kCqtg/os1pIYELodQyf+sS2r7NSO8DVltkaAJsbc
+	YJ3m52iV/8KW7blSrCkOo7P8bOmwJHPS1zSnUZuBjrSI56AFuR3QEAJBl+VnMJz6M5u2nndo1WQ
+	NDzbo+jMnmQZzvBL0JlTGUMpIokb0jGYOlB6jt5NfcYAcQtOfAxNyk6q3Bk8wX3+VDeexDkARvG
+	bFY5TiTidl+799I0Ulnvg6I2djlMu173XdcaEYQv/YlmakhZKiIhd/DrlRNx0hFSj8CPhwwxmQf
+	H1xpNO6twxrCHWGDJ6A7w3P/VVqtQ7Oyw58VdLIY8YwdvOqNXiO+JSRomhy/No04SQpT6tE1UKp
+	9N0A=
+X-Received: by 2002:a17:907:3f0a:b0:c55:8c17:3798 with SMTP id a640c23a62f3a-c564b36ac22mr25595566b.33.1797287689559;
+        Mon, 14 Dec 2026 14:34:49 -0800 (PST)
+Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com. [209.85.218.52])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c564f3021d1sm1195866b.3.2026.12.14.14.34.49
+        for <linux-mm@kvack.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 14:34:49 -0800 (PST)
+Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c55d67e5a29so24341866b.3
+        for <linux-mm@kvack.org>; Mon, 14 Dec 2026 14:34:49 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEhRxuQlaZXENUIICjD3/WyLa/gGFgrk3Kxb4iYxpzNaosrAYbp015NT+6UZHIq3BEFY2WgVZXYJg==@kvack.org
+X-Received: by 2002:a05:6402:1951:b0:6bd:304b:8cbe with SMTP id
+ 4fb4d7f45d1cf-6c7fa0b31a9mr33197a12.22.1797287219724; Mon, 14 Dec 2026
+ 14:26:59 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261211072047.1868714-1-chenhongfeng0212@gmail.com> <20261211072047.1868714-2-chenhongfeng0212@gmail.com>
-In-Reply-To: <20261211072047.1868714-2-chenhongfeng0212@gmail.com>
-From: Barry Song <baohua@kernel.org>
-Date: Tue, 15 Dec 2026 06:29:07 +0800
-X-Gmail-Original-Message-ID: <CAGsJ_4wZFARtw3rNtqCbN7dzt=vPUeM3sWeLfLz-hGTg4+Q18Q@mail.gmail.com>
-X-Gm-Features: Aa3M54q7TRsB9ybuDw9p-NpfLrOiI2oE0FV4XE7ssExUSJrxN4Pbh0CoQD2Zr8k
-Message-ID: <CAGsJ_4wZFARtw3rNtqCbN7dzt=vPUeM3sWeLfLz-hGTg4+Q18Q@mail.gmail.com>
-Subject: Re: [RFC PATCH 1/4] mm/zsmalloc: add zs_free_batch()
-To: Hongfeng Chen <chenhongfeng0212@gmail.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Chengming Zhou <chengming.zhou@linux.dev>, 
-	Jens Axboe <axboe@kernel.dk>, Johannes Weiner <hannes@cmpxchg.org>, Minchan Kim <minchan@kernel.org>, 
-	Nhat Pham <nphamcs@gmail.com>, Sergey Senozhatsky <senozhatsky@chromium.org>, 
-	Yosry Ahmed <yosry@kernel.org>, Wenchao Hao <haowenchao@xiaomi.com>, 
-	Wenchao Hao <haowenchao22@gmail.com>, Hongfeng Chen <hongfengchen@xiaomi.com>, 
-	Chris Li <chrisl@kernel.org>, Kairui Song <kasong@tencent.com>, 
-	Kemeng Shi <shikemeng@huaweicloud.com>, Baoquan He <baoquan.he@linux.dev>, 
-	Youngjun Park <youngjun.park@lge.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	linux-block@vger.kernel.org, Catalin Marinas <catalin.marinas@arm.com>, 
-	Will Deacon <will@kernel.org>, linux-arm-kernel@lists.infradead.org
+References: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
+ <CAHk-=wiQFc7A=Eyzr0Ua82mPoDkdvh=j_PwbXp1dy+45NpUixg@mail.gmail.com> <20261214-relikt-mahlt-entzug-3b9aa0297eaf@brauner>
+In-Reply-To: <20261214-relikt-mahlt-entzug-3b9aa0297eaf@brauner>
+From: Linus Torvalds <torvalds@linux-foundation.org>
+Date: Mon, 14 Dec 2026 14:26:43 -0800
+X-Gmail-Original-Message-ID: <CAHk-=whAPMSs+1E=q4YWuek9JNNgh-ECNT3uV_dve9BuKetqaA@mail.gmail.com>
+X-Gm-Features: Aa3M54pZPBhSkGwSiRWJA-OiIimz5LoQfy7cPs-pdhNU1cGf-yN56xeBODGFOg0
+Message-ID: <CAHk-=whAPMSs+1E=q4YWuek9JNNgh-ECNT3uV_dve9BuKetqaA@mail.gmail.com>
+Subject: Re: [PATCH RFC 00/10] lockdep: don't allow page faults under marked locks
+To: Christian Brauner <brauner@kernel.org>
+Cc: Peter Zijlstra <peterz@infradead.org>, Jan Kara <jack@suse.cz>, linux-fsdevel@vger.kernel.org, 
+	Josef Bacik <josef@toxicpanda.com>, Chris Mason <mason@kernel.org>, linux-kernel@vger.kernel.org, 
+	Thomas Gleixner <tglx@kernel.org>, x86@kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-riscv@lists.infradead.org, linux-mm@kvack.org, 
+	linux-rt-devel@lists.linux.dev, David Hildenbrand <david@kernel.org>, 
+	Michal Hocko <mhocko@suse.com>, Alexander Viro <viro@zeniv.linux.org.uk>, bpf@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: BC199180010
-X-Stat-Signature: wjewsqtaiugg3wtm1z548h55x4cd8s3x
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797287362-597123
-X-HE-Meta: U2FsdGVkX1+0Tx60A8/Vc4JtxE2qHdj6HJEL9c3KDXmp6ad1DFtO2h8VLFVm1Bt+ePlPQCn4DLrxsHuizBHkQFuRk6bJvjS5k8lUM40RNWTPd3NbL33Qv8wUHbMv8K9m9ylMQrMHdckV2x7emc7CH2gu9Wu4qzPE7da1c8z47wFwz7mHHv5GX4WPWO2VV18If8XQ19Wcv1g49BtyhVkCtz8xOxGxlg+UXbU20yCN0qGoloXG1IbK4XW9EcOfhuvekZSLVcthCJ1iYfIobSctQKne2WOR8V4zW1+ng8Y5LCIBXS0LqENesqlaYd1h3dJNxLwvQwZZR2T6ettUsMYTQD5hkD4CBjGjhH9bSYJrrhq3tIDeLpMUm+MYUp6270o/0x2fxNmQna++g9b7ygVQzcv7mYZYWyvtG/P4Veq5y5Zm01UAXM3cCekWdcFW7m4dBoV1/O/dui47E+KBdVZlEWsO6t3M9E/zI9QntqbEJr9gf8RNc63xyoRbNbzlurx2LivnQVOIw6tsx0nSdtKV+0hEVYAl7f/tVqJtpT+s45mlQIx6BCJEtBXvAnEfy4Nz7759E1Eq//Yz7q+tvquyRVf7wwNHwVLRFQyEERUgdbgJEUOIaEYagUwpFziqTtnvTIfZvtQr455C/o4snnoCOF4tqfkmHkh7kpRfRiMwvesMEMdFr0VPW5os7FewzDOfSJlRuKlYT35SmYP96WxV9qWFobT10D7q+m144tj3/jGUYAioCwiG5pL/WQkTphb/9haGNAZ0FGEJMf0JH1ckVMCovUiLuxi4WbFAfKapGyIE7AXSXWyothaIuNAEG/AgfFjFcD6hKpCvrY8QHKz2e3N7pfJqRWa42qun9wZTVkW/aNergUG4t93olsApn5fRYfAwIVXDLPcGjFphQBhj74MdvKkKLsMqAcqKMv8snt1wcVqPjP1Wi96PP0R09fMZvfczD7seOpSChY5xjYi
- mfrYjfZO
- M3M0xYhu7e2bAfpGeS7p7Cw13QmQ/XTlOHo2cDhcRc5Ua82LuAwIJa0bQj4bQuJZ/aOKBHl5MatPaZ68KIKJZSIsp2hOC2ki1Z+kzclYbYsFDdP3PZD3Vc2Qkky3f2KZIP8Ax64ZkotGgQzeRCpRhlYt1EhbvjeSaJvw+NbKqn3hg+95T35i3+9H9TyyRuTcViSVDej6rzrs992B1RnpWI/JoaOse4NvzBJ98zjQHykV7Xs/cLQxZbcuInzZAvTTkxVRkxZ5nZsRJ0SqG0+al/pWbZRk66Sd+3nXtvq/dw2tGKdP9Y8aIsAOTaOGTLQtlM9bcBSbMSByGcTs0EdIPr1xkY5auSxV/CvuhBD0XveM96+O02xxdJZbbZp+TYTSg+qHPAZx75Qq0lAw5soNp/AX7uRqGNGAjnbwAsojWbZ2Zs/mCST/BxDhgIyJXXQL14e6sXVeuH0p93Ui9f/VWw9sqEanbwDsTctY71vu/tBVmX3oETCEne8wTnCHqm7GnW1ycHLSOsvnjVeNsbXlGyWgnNSWx7/0AltZzmPdab9EvrQkVwSW4GlkXHplIEfYp+e1rDxfH4sSCnyR1XF+LnWkMBnNJhCKdJe1c1AgeMZlikIgXqosLjfuQcA==
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-Stat-Signature: 3hiekzkne9w3xuybymzrcynorajm8ycf
+X-Rspamd-Queue-Id: 3AB0E140004
+X-HE-Tag: 1797287691-341457
+X-HE-Meta: U2FsdGVkX18UpD7I1vkGAv7WNQgVGox1FCrODnFM99sYRQzGmmUaqMcdMwR9VB7uCeHwmBZfaKuT5WiM62jaCQdW8t201BhN4krJB5alfwheMuhaOEMUxYCeOGDm5UhCjt/0G/Ey38dLt2uHC+dlNf8n6p2bsAKeo5AJQLGOXADPZ5qRttJqKD9eqANHpkyMaiIBw1kDB/SqMQpSYq4kdl9pwRVSk79xje5oCl4j0T5cMKTyhAp7MMOSPCLWeuQA45FdGc/kpyJS16wyhVrsFTJZiPo03I2oDLD8oMinI+liQoNfgZlxIXAOkN33zHHbbs2lFx/0GpR+HBJMcv+O3dBI/JCJ/t7aY0R6aFAvn4lloSFwr2CEDnV19uNnopmRhw/FILPdz5bNtRBo32lwYfuQ2ZO3MywiaE6PNE6FS+aWfINJZGEQFe7lWfB/sBzeI7jVPLFX7ANeSmZEmh8wfJ/q6+ml1erl/yTLcnom19kRrHk32QFp9c6zsw16hHJ5zqlTDlGbu4UGBSOY13D42ZryFv4gql1b61hv/YPzkq3RAwurQdEoQy0008GMRH6YCW76jzj8b/jlreQw/ZLGNIwSgCz0+IaeYW71FFqBDPAh33OGCQnVfgu4RkwRD1vMwvQqjKlbY7SjkjlHcywtWAEw+VbTRFqXfcNYKKAtSe4x5+zDusbDTemRldrnAm3AI3uHVKGUB1GSx+GMvJUnPLbvrvSg6BxDx/0jtZM74TGA/mIZHCWNAkav+SNzDDrtdkfcv/yFdPkN8VWouIfhzOdIYasNDdaR6b6xfL1t7AgANNW29/mUPScWaF3TIOAW/msmYgq8N6IsdfgWj8WSLHPVq5DafRiAaBWfkHJPtGKDIIg30OU552si10oVT74EoyR/vcPfBPG2iNBj7qYmxjDfuetOVUvLZimzmtXnnVR4o7UNGedzWrsHG+Q+iHgucBiS6vjs08Z1N3pOSFV
+ Ztnez2JH
+ YIoLGblTMXyoeGTCYLRUNWqrEcoItw3MQiILeMGrBaEsmFLrW3YrrVZSR0dJhDOtEeDNPlazr2pZdD2MdIphYYOl6jvkBIuYXFs0IX/sn1drkDS9HGktm7UUYecW5TaR7wp0TJcuk4AeSYyJYIv0si0vObh/3L0XXVFmO03luCAnkupm3iqCAReYjmhH3O0vUyyPnyk6zMpJeoLC3RtN/K4g01Bw1hNORv80plHuB1wSbm7AgfbJdVx7dG+pv4qiXc5Cc8vgl9mIHZmVSJHjM6W0Flizzyu5kCaChJiyb/axMdNuNQthumqDv3jI6uGgPyDtQjXWaU79XnzK07p6/lBevxJY3JgGsJZoNcviG9i0LVGwFBZ5/qSMunt6EzMk0rPHviJwy12SyVnnGQcBFgsF/hs+JY79uLM6PScJ9XNWimTIfffGSB7pdImW82+pKDnsevdLocRVHjiQHzx1AdodzInGI4QFfzED/LolrYRyf1/9kTHRC550lg8BidEb9gnfXMHKyhjOs5BpIseR0UJAux+x2gT5CGDzjQTawQwjZMzkRTIwPxXHo9asKMwnFJHAMyxgdqWDyrFqOPZLGYLDyLgikhwGGaVtUetdvK+TQOXlHOewCl8EqXbz/r6BUdtGwuSn7ohN2ioyYdplA6hu86X2h45ehvvak08Xjipy8CTg/hd+csvaUB+7XbhLGH5NKafEDCgZ4n0vYXZ7fsFV7BOIOKzrNz97WLlwSftdU46l0FGo7qEgpQw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -113,65 +134,29 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 11, 2026 at 3:21=E2=80=AFPM Hongfeng Chen
-<chenhongfeng0212@gmail.com> wrote:
+On Mon, 14 Dec 2026 at 12:53, Christian Brauner <brauner@kernel.org> wrote:
 >
-> From: Hongfeng Chen <hongfengchen@xiaomi.com>
->
-> When munmap() unmaps the swapped-out pages, their swap slots are freed
-> as contiguous ranges:
->
->   zap_nonpresent_ptes()                /* contiguous swap PTEs */
->     swap_put_entries_direct()          /* contiguous slots */
->       swap_put_entries_cluster()       /* contiguous slots, one cluster *=
-/
->         __swap_cluster_free_entries()  /* contiguous freeable slots */
->           swap_range_free()            /* (offset, nr) */
->
-> swap_range_free() then notifies zram one slot at a time, and zram
-> calls zs_free() for each slot.  Each zs_free() that empties a zspage
-> frees it and updates pool->pages_allocated on its own.
->
-> Add zs_free_batch() to free up to ZS_FREE_BATCH_MAX (64) handles in one
-> call.  Empty zspages are freed together after the last class lock is
-> dropped, with one pool->pages_allocated update.
->
-> Move freeing one object into __zs_free_one(), shared by zs_free() and
-> zs_free_batch().
->
-> Signed-off-by: Hongfeng Chen <hongfengchen@xiaomi.com>
-[...]
+> It would be great if we could get this. But I have zero idea how likely
+> it is that this gets done in a workable state in a reasonable amount of
+> time and I'm swamped enough as it is.
 
-> +#if ZS_OBJ_CLASS_BITS > 0
-> +static __always_inline void zs_prefetch_obj(struct zs_pool *pool,
-> +                                           const struct zs_handle *handl=
-e)
-> +{
-> +       unsigned long obj =3D handle_to_obj(handle);
-> +       struct size_class *class =3D pool->size_class[obj_to_class_idx(ob=
-j)];
-> +       struct zpdesc *zpdesc;
-> +       unsigned int idx;
-> +
-> +       obj_to_location(obj, &zpdesc, &idx);
-> +       prefetch(zpdesc);
-> +       prefetchw(page_address(zpdesc_page(zpdesc)) +
-> +                 offset_in_page(class->size * idx));
-> +}
-> +#else
-> +static inline void zs_prefetch_obj(struct zs_pool *pool,
-> +                                  const struct zs_handle *handle) { }
-> +#endif
+I've wanted a "specialized cscope for the kernel that knows to follow
+indirect branches" anyway.
 
-Please avoid this kind of microarchitectural optimization unless you
-have separate performance data to justify it. If it does provide a
-measurable benefit, it should be a separate patch.
+Something that is more of a text grepping tool than a compiler, so
+that it generates call chain graphs that are independent of
+architecture and config options.
 
-If we drop the prefetch optimization from this patch, does Yosry's
-patchset [1] already cover all the remaining optimizations?
+I asked claude to prototype something, with your "user copies under
+namespace_sem" as a first hacky trial.
 
-[1] https://lore.kernel.org/all/20261211163954.2782889-1-yosry@kernel.org/
+I'm expressly limiting it to our normal "operation structures" kind of
+model for indirect branches: not trying to do anything truly generic,
+but something that recognizes our common "VFS function pointer" kind
+of patterns.
 
-Thanks,
-Barry
+No guarantees. But I feel this is the perfect kind of thing for our
+automated overlords to help with before they kill us all.
+
+           Linus
 
