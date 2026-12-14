@@ -1,104 +1,104 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A0AB5606A31D
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 02:57:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0324C606A329
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 02:57:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HAium89d
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UxLuuqU6
 Received: by kanga.kvack.org (Postfix)
-	id 827CD6B05BA; Sun, 13 Dec 2026 21:56:22 -0500 (EST)
+	id AE6516B05B8; Sun, 13 Dec 2026 21:56:22 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7D0B46B05BD; Sun, 13 Dec 2026 21:56:22 -0500 (EST)
+	id A69CC6B05BD; Sun, 13 Dec 2026 21:56:22 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 650A46B05B8; Sun, 13 Dec 2026 21:56:22 -0500 (EST)
+	id 826F46B05B8; Sun, 13 Dec 2026 21:56:22 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 21DB66B05B8
+	by kanga.kvack.org (Postfix) with ESMTP id 380AF6B05BA
 	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 21:56:22 -0500 (EST)
-Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 2FF10120230
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 02:56:20 +0000 (UTC)
-X-FDA: 85541074920.27.028752F
+Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id A6397A8113
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 02:56:21 +0000 (UTC)
+X-FDA: 85541074962.22.C101094
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf22.hostedemail.com (Postfix) with ESMTP id 2DE7AC000C
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 02:56:18 +0000 (UTC)
-Authentication-Results: imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=HAium89d;
+	by imf09.hostedemail.com (Postfix) with ESMTP id 99D24140005
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 02:56:19 +0000 (UTC)
+Authentication-Results: imf09.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=UxLuuqU6;
 	arc=pass ("kernel.org:s=arc20260519:i=1");
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf22.hostedemail.com: domain of devnull+ackerleytng.google.com@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=devnull+ackerleytng.google.com@kernel.org
+	spf=pass (imf09.hostedemail.com: domain of devnull+ackerleytng.google.com@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=devnull+ackerleytng.google.com@kernel.org
 ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1797216978;
-	b=BueKBmBDbnuZeN0pAC8bBchwVk7UUo4XZ29b5lTEeC4sYx8z9/zKtjZxBMXVWxcqpur9S5
-	m/nZeCY42BtanHhmd8/fCmtLPhVvhpm3k60uE3PrshO51PrxV5UGg8rS1tLM9i0jrD4NSW
-	kO9ZpUEnIFjiOfn3cHSiv2nHcQ+DwWM=
+	t=1797216979;
+	b=7aXRquq/mTwHdj+LJ2ljvA1LubPagvjBqKCQGb6GztKFtK6Q/0pXA2tTJv5AXCZf0xAM0p
+	yCtZLya4Vo8GsAZxkXsnqAfUjvawflYeh/5gN1JNEqjYJ6zMDLFCrKFWGfJLEJJmF6qtF9
+	1Llx4KkHp+JaeAF5Zr9B+iXxT6rf3p4=
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797216978;
+	s=arc-20220608; t=1797216979;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=erEXf9kdjkF2csIL/T21VR4GYRpxvFTJGzoAMKJU3uM=;
-	b=pZmak/6X2sv2uIYjnireNi1Zudvyb1myy0t7/LE0nXNqgnqPH/7pVOdfFMVVEfiOuDfPPB
-	8evpeWPdSRJsl1BwVDYjYX6aHKk5PrUJeskDy8Kk+lcW31DoXM/klA++Yin5940Bv9kVno
-	0le6dhBMukhTTwFkuJnTivHiXAef+yo=
+	bh=+pgFatmFjy4oPPPd5xn6TQ5y8cTQMpBYlR2Rq/jNwEw=;
+	b=mcxw4sf9MGpxvwUnfp44W2F+OE3M0H3R5TuXQu8jrOBPBp6dRpchht+NnAhE69acNFkbVV
+	f815m2/6WrGHRGsgeqwD44vQ9yQDfaR5SvFZHabKaZ84L7IzLapEg9tz9uFXftnpEyQJTN
+	S1E6rVFoaX5ZP1yKiZZIxpPWCoKh93E=
 ARC-Authentication-Results: i=2;
-	imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=HAium89d;
+	imf09.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=UxLuuqU6;
 	arc=pass ("kernel.org:s=arc20260519:i=1");
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf22.hostedemail.com: domain of devnull+ackerleytng.google.com@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=devnull+ackerleytng.google.com@kernel.org
+	spf=pass (imf09.hostedemail.com: domain of devnull+ackerleytng.google.com@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=devnull+ackerleytng.google.com@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id C4A0961B22;
-	Mon, 14 Dec 2026 02:56:17 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 6CEB461915;
+	Mon, 14 Dec 2026 02:56:19 +0000 (UTC)
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797216977;
-	b=pvp7jMD6DPawIUvIIncbKAxyRdpb7AERFKp265WfLPpE3jilezj354fj2mkqlmc9+X2L
-	 SJwuH240Sfs3irF7hQw92lzWaj7okTeROwORiglHC/qka55k1ZWuvr/8oK51H5kfc7nPS
-	 UlQyavk+BMFexM7H4MfL3Yb3+WlYi6KFHJjUxiER1TDYuThdT6oCZymK5RvsOtRCUQ8mf
-	 H99RWqdsFz7EEn9RNZjS9XImbGnJCtWJ+8re0lwk6rQtOMmtOpE4tL/6t81lfkPkl0Sdr
-	 vvMV4myiE1vdgM56469YmPIqi3Id81wPlNcUs10iACyYppbc73+CYMgF2idkPHQJk3w==
+	t=1797216979;
+	b=p6gqfHxGgji/qXpg2AvFO6EgdmD55qKn/acxqzFtWLb4wJRNb71wiJx6eqwwnqLQrquQ
+	 lsjkAk0cszXxJWR8y90bWAFlQiujoyqlBbmQkDWRKjg9+bwBUMOgMseGlnIGe1TYC8vDL
+	 sDUvP/pViOYW6dzr1ctDrqJjc6I5a1aXQe6D98y1jmVIhBh3L+vnbzqBnDd+iBlXmpqmk
+	 848pTtz+0Q/GaD8qtNleXkFJh2ujE7qPxdR6gBTwsXlaay/Ziacj0O9Tbtsi/odHJhUTo
+	 qulGvd2cPl50/kg0NXy1WD7209kovxQYKWjK6yTFHrt/flPlb+Fhel8wKvdIjfpW1fQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797216977;
+	c=relaxed/relaxed; t=1797216979;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=erEXf9kdjkF2csIL/T21VR4GYRpxvFTJGzoAMKJU3uM=;
-	b=bz+pISLKaXXxg3ZjSp7svZ1iQC+zOc/Nzf1mThvRnVCKX19Y2cVa4aA58z60aPpbPYyx
-	 r4slm0NKr/m1fHm5goNqdr2eaJfL8AV3dbBbkm2hNd1OHHrXVVicU10YldvARChujUsbG
-	 vf3nQZ371tjT/t1AJkrTNyLoPJkgmL9qkEhY63CYpd1wszD/Vo9V55VKLjRNMMiAEPgwP
-	 s8o2btvZHNHiWVnNgMuhGGuGeXG8HWMdYCi76Eb/V5fhtPRnnmgC09ZTDUF2PdgXLEaSM
-	 HC7nX4x3T1Ypmp9UV1I9GbvkTU+F12qR3ZZKiuVgebjWWSqWYpuybUPZIV/FHPHJM2g==
+	bh=+pgFatmFjy4oPPPd5xn6TQ5y8cTQMpBYlR2Rq/jNwEw=;
+	b=n+YAOC+gX2X4ht0VVFjVS/+XLDPamLP/c0zFH+JlaDC7qW0OeovB4ElYYyhfPxp2NajI
+	 9xNUOCon8/Og4dGGN4tz+UT4t03lM3BLazGQD8x+TIFjIyCNXMEB2mrIXcy2LLAAFf/Lw
+	 teosMWtHbWWygTYUymC5vkTEt28nK34Gm9SpNdOg6/4J5FgMWuhOW3EZt6nuf7WJwpvzy
+	 FIF9SOKXDqomBQbAwm3m7eJJszjBLLTV+d/wTSWtcsDUPNZrG2g/iKwvzmn5kEiiQgMVT
+	 1TU50/abavqArbm8oWIslqTDjXQlWou+IyyGcoy8iXO4GN4wPenTNZvABmoG6HuKfIw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 85D531F01569;
+	by smtp.kernel.org (Postfix) with ESMTPS id C15661F0157A;
 	Mon, 14 Dec 2026 02:56:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797216977;
-	bh=erEXf9kdjkF2csIL/T21VR4GYRpxvFTJGzoAMKJU3uM=;
+	s=k20260515; t=1797216979;
+	bh=+pgFatmFjy4oPPPd5xn6TQ5y8cTQMpBYlR2Rq/jNwEw=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=HAium89d8Qu7W69kQg3ElxgNvpPA0nAibzd+v0310map1/kVua0W1k7N7xVH6/Nbe
-	 UdNzQmC6ZfJMNXxKQGXKYjjdjs3opguOxz+HkPR3/fxeh1eDCgxQtd24VebO1V+NST
-	 L8FqsHF8DGuDjAmu5cD8STdymVZvkCsv3kLksoZZPUeW07nK8CeAeq91k9QFvTUPFq
-	 +hgW2U8doBBQW3aNrJYjyJk4aQMevH3fPvhcgcFkGVbsyBTfstDq5Jv42b1j2/fP1H
-	 dC7a21AZ9+0rjCIWNmT2SsVOUb6jrmJ80sk747PiIPzAqvUIv8BYdvsfqslp0QDttr
-	 wpliWMqygPLjw==
+	b=UxLuuqU6/VftNx589cFAEFpDpyGgR3J13obdjcCpeSsmMEl7h86kzyijMSV/Z9HOM
+	 PeYQD2DGMO8ORf39iK98CMYuR1BFVEZDVOXjyppk3DaQXLzSWkfb1ccT+l5pVloPUy
+	 2QGfj+zO6b8F/WB+HTgSGQRJdXQMP43o89LW85P6T6M3q5I8i5KmnBCPxdEbQ1ZNMJ
+	 9BGSpXfCoQ2G+sCyDOgZo0qgAVBhNkl/JHuvNeEpdMT1U8fmOqJq5T0xPonHyHCYXI
+	 sGjXcXEzYFnqEoPSebWeOfEWppZV7VjhCuNC5aAKKgqbbgFuG118FXHv46S/UisFv+
+	 RPjrL4njBVFww==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 530EF538AE;
-	Mon, 14 Dec 2026 02:56:13 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 019A4538B8;
+	Mon, 14 Dec 2026 02:56:14 +0000 (UTC)
 From: Ackerley Tng via B4 Relay <devnull+ackerleytng.google.com@kernel.org>
-Date: Sun, 13 Dec 2026 18:56:12 -0800
-Subject: [PATCH RFC 11/21] selftests/mm: add unreserved allocation above
- floor HugeTLB test
+Date: Sun, 13 Dec 2026 18:56:15 -0800
+Subject: [PATCH RFC 14/21] selftests/mm: add global-OOM unreserved
+ allocation HugeTLB test
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-hugetlb-accounting-v1-11-643564f4f9c6@google.com>
+Message-Id: <20261213-hugetlb-accounting-v1-14-643564f4f9c6@google.com>
 References: <20261213-hugetlb-accounting-v1-0-643564f4f9c6@google.com>
 In-Reply-To: <20261213-hugetlb-accounting-v1-0-643564f4f9c6@google.com>
 To: Andrew Morton <akpm@linux-foundation.org>, 
@@ -121,11 +121,11 @@ Cc: linux-mm@kvack.org, linux-kselftest@vger.kernel.org,
  Usama Arif <usama.arif@linux.dev>, Wupeng Ma <mawupeng1@huawei.com>, 
  Zhao Li <enderaoelyther@gmail.com>, Ackerley Tng <ackerleytng@google.com>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797216969; l=2575;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797216969; l=4339;
  i=ackerleytng@google.com; s=20260225; h=from:subject:message-id;
- bh=OeZB0M4+sJ0Vh4uGu1s10ASo3dNnDyc6w3g2XGplXkk=;
- b=JPxrf0uhxLYYWvXoa9n7N19L6TL9HZ+DF7301EZ8o0na7kYBPZIqxPL9e5UpnKWYmdp8vbfZ1
- cwrUiGzQwvKCIw4mjky8KEr7mCh4qBuZ65OLk8b1q0RvxijWxPt/sUT
+ bh=47CShkJE2l+XlrYCkkv6Zol4tLDUH1XeecNFJdU0tq0=;
+ b=R0Sp24tZ/5QThG8swEgamEXfzNM5dluGZJsOQBQN0f5FXh3TqMn165Ke1HzRsE9L5O91TKwd+
+ CtiEpXjcmQQDOCSp4Hp6KabpqX3fKqAHqS3+E3T87DoqSAHoc3QdV1V
 X-Developer-Key: i=ackerleytng@google.com; a=ed25519;
  pk=sAZDYXdm6Iz8FHitpHeFlCMXwabodTm7p8/3/8xUxuU=
 X-Endpoint-Received: by B4 Relay for ackerleytng@google.com/20260225 with
@@ -133,18 +133,18 @@ X-Endpoint-Received: by B4 Relay for ackerleytng@google.com/20260225 with
 X-Original-From: Ackerley Tng <ackerleytng@google.com>
 Reply-To: ackerleytng@google.com
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Queue-Id: 2DE7AC000C
-X-Stat-Signature: 6j8m4wx4bfuwwjs5u5szc7c1ptyuewdu
-X-Rspam-User:
+X-Stat-Signature: 6t9jdh3yssjkpiss3e4esmse9nc8biwt
 X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1797216978-595248
-X-HE-Meta: U2FsdGVkX19TbeVWpNBBx0f1VChv4e94mG3W1w6GymFA9qz2bWb8owq7ba6Vgoq18k8WGCx9O3y+Jwo/7a+UtEMi09zg476CtrsKhQV2THi6OsfvrawEJyxIweh+wKPIb0surnmTsSJm/JiU0J6Au6O3mxNWq4bdux/j+RtspuT9P4Bd08M/8rUTi5H6Z8s8/Tw7obpg1J/HEj1GxIhdwUk1uS283KPJZxIK8zqPeGCaUXzfBxVzQVnz3hxwSciai5G+J7DZ4d3d/BnUu2vae9DxwpuTNCBMX/4H3oNNNhVX11RXw1nHY0PYDKYKbXqea3XrbdeC/KDbD+pAmM+EE8wqKnFc8eAWTyXAXB3q5PnxEKA6pgQOsJeHD59nwKJLJDqSXbEfkLpbOw5TdLBB5Umqd3WXFw/LQ99MZbc00H6knyNidmLTP0VUKIpGfyKngk5AVWk3rhBGeMWaW7o491OoetbRrg9MoIVjSauZW70rEBi/ffhuQFOBayx8qIgRL8kYdO07kQ4wCFq42SLYKVHnlKwyHQkmbte0YAgpriiTb38dH7FZFS+GlneOZXi9Rd3GnQ2Nc1RE2vf827gJ6nV8yQ/DzllQv+q2tSYH+LqPrPoGvGGdnl4UTzMTVAI2HemhEFEWtXwmfe03+BxHmso2KVT9PSSMqXm2dboNaeq7gqzDlxOf2aR/C5LCDEqVpwbOxg/cfLe5RHJr0F1139C/kCc1BHL1RGTXICrbN8EoDI+Tso91v0/4e7C+87EPtGWpAmsFqVqaqq/DQf8wxF/jN++U2Rb67Jz/TTSI4635cQrHLPwNmF40ov6zWYoDwpS25RPoINPbD+ZTKL80m2tkHFRMdP1hBS6R7Qkqg0Bh80VGpGcnDEmdh0etGJEzThNxac/bHmCk8+whj/c+Ba3XlQvsmfNBOh32bt6SpFujxDAXKxir99m/TQ5tfsY7fPr1IEDw5o+982h4SDT
- AY46wYch
- 5TBPI4/5YxjpqfZx3eOIyrMncSRR93V9ZsDFSUL6IHmuD9I6Ft5ZX5jWiV43Xnv5Ft6tzTTHELyl2oIKFlGCCEarzd+0D6VmS7GDfYw67dRh5hMa8GwPC5uFXyuy16udbEjVfHLTI/j0oY/dI3IzDjFl6F/SlFhVU+Cx1zPYbu4xi7ak7OHiFzqa1sfs/T+UacaxO3eoulLg0oZPwaDLRAStU5GV1GzoaUhSjkHG1twiAR9Ed02wkNgfCJWjBNdGRJ6ACjSMY4VDBeohD++tddubyEeAb64Jh6FIrKRsKez6SJaFQlwB7lDuSoqWpUVTW8HdNBmQNRkezyeiX4aqIfCi+D4KmzXS6rWx0JWMXwEbdhy+jWjgZbIxan6BzoxsqJiqTD/DXicCbyWT1Imtou3qx2DyLYCe+OcM4SzDP/IzsoXnwu3OD+iSxRW2tPWsN7bfkIXmnj+ngXc6slK76BVox/x4IgGwGDcKBuruGuxA4YfRqMzoIjHttxKvz6ezlH1N65RhixMyoO6nqmp2zfSUxwlOmkKAFbbOHuoqtMTGALNg81ZUi7pKGISmJhc73V94xH7i6trG3KabUJR54FWqHeifTP2dBu9b9vZ8LHVnHqkcRdEPUzmiM3Vne0cy8M1xjGJFYhayT5+bnimdeMBL+UCfEnyxUuLVNkbtIKx2f8PATAMKABSib24MeK0s03a5JfjQ4bKqgPPuU2myjAJHe6GQg7f5mCooZ0IaNW230N/KtQHpjveNFQU566/3WYvwjYdgt2apl7Hqy4T7g+GlAPxCmJbEeVuTD
+X-Rspam-User:
+X-Rspamd-Queue-Id: 99D24140005
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1797216979-58340
+X-HE-Meta: U2FsdGVkX1+IRmXFmP7Bzkrskf/PTTRw1FfQ0EAUejGA6dpoktZ/Jaq6O2qJoyFj8GeYERUFbxPfrwA2D2zHzBY3SxJiH8guBB8WW09NNNOSYolLeU2mDjaCpcKK8FvPsHTv2keBp1SUHpbhbtVBxq6F2hZzxOBYmZxl0kvpzQ5QRqLiKvkwWtT4t4G1/hyBZUi5J25UWVHBekpR/w+nnQ7TXCVpxRz+slCUJ/qBjzWBoMTlsALp7+3eUc++yuU/dqs7W1pti4xmYqLY2R2huX+IKylhW9fUwqy7WTu2SfbmTP11tIRrjQKkmEMUOuYvTRQOZab4t9qtvYr6IMN6/g0kFhm0YVYpOpuUAKYeM4wGCWOQdO9iVJSVHkXMlY7no3gu78GkKUZ+48pOjKTF1uqdxJkn+06Z3TTitaljfNiR67G7yvOkJb71w+3JuACtTVXXQpDfvExI64OVH7lmbggkP3x2FOB3Ob44oi5n3Oy+nuwvySk9lM6asnO/dxlX2zPKKqYuF4bU2dy2ZaGV7xti3G+Z1aHapvaDAIMqaH+vGQ47FhnkLQT/HHq170mt0dzbH6eWHDRSq6erJNJQo0dPkBEkXmUMFpAGQBsVkSD4U0TnZizQP+jerKQnPU++2Iz863JDhPkrByx1DrYL2VJBtkEwEXkibJurvgJ9BdMpj6CaPwrnV+mfx7kyhwDRxyhr4KwmKgD567LsxPssNaaxOODr4tu8xYSkUFBvMSJhZrN/4caZpkO83NYDS5vv3rpukswMNgjNxn2RfkiQsj9nFG/eM1nZJxVq8Iy/RtjEY/zVqEV/Uo948TEUrL73H6BQuED6oRZ1oAUPFigOm655Dji2bpWkzeg10+exDJaxtzrnc5mtHaSPaIgbfPZmxkcclTGVwldYx1UGDrWK5i+0o3dxsQ9AZTaNnR7KTKJs4HC345DdwxEChISHNze0kjBG0Cnew+V9xA7kQhd
+ hjr9Sxx7
+ qnXSYtuJfW4VNW0ooFeR09XOUYuF5GwOHRBIZ2RH9i0yKGcBpsVtbtZ8EzNQUzeYxzkp4L2VwP5E5ZsV3a4QvGgglKSJepfzZJ8MSUNiuAAV+9MF/xLCEhuQkWpc0RcdwwxJyT2o92uM6ZD/kiM1jk8lnJIdBinHgOgRzkkH+NaYzAt1afB6GkCS6WusZqSuKrCBRvXZvggE1cqVq8rPHx0DPr6fmhcy94H3j3CEUCXkZCDI3I3A+pvtmAMgLpvWN1UI3ZQqemtIRaZKhKMVoxMtsTCE63MQkfSstJZsWPQqNkBuH51D63WJgl3Mjm4ea5D1A2Dk17/wiOkMsi1ZIGutJRnGEcSh0cgGSRJpMY/ipWblGb7edA1FzwbDzVPBxRzqCfaCSLgIjAr9RDi4zgA/MzgqjNrkcUfGJ3r0F+MOP51YeHE9iWmHuLlsfaoM8Kt8tjCzlOEYNUVexKUDChcGzO07b/W3CtVzdSLNLDQAyt+3XrOT+z/XBgVp+taL8fFBAq+VCv2uK3DD4g7flF09+oJ7oUM2JXQaoYSllYwcF8XCSokHWFy/TvPoOWXIebVOHZt7ftqpUdlnKSFegqMZt3xqIMw0J/e35AKm3OFGpaBu/ZowTMg2nh6tBQ52A12swGGxb/1rwPi/EwNMEx60gTG7/r8rVIGUPmteGW6DnE1HpuDPWy3AogN86FDWrlbso8WAaVYygh5xmi4FAV7WxlQiJegllMN6tKO0hmJgASJlEug/WdTE7UGxgCJro9ivXxFjKOH5YcPozIH8/pj90cq9ypcpptuqA
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -155,32 +155,63 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Ackerley Tng <ackerleytng@google.com>
 
-Verify unreserved allocation that crosses above a partially depleted
-subpool minimum-size floor and restores the full floor when freed.
+When an unreserved allocation runs on a subpool with a maximum size
+limit and no remaining minimum-size reserves, the subpool usage count
+is incremented before attempting global hugepage allocation. If the
+global pool is exhausted and allocation fails, the error path skips
+returning that subpool usage charge, leaking subpool quota on every
+failed allocation.
 
-When a subpool reserve is only partially consumed, a subsequent unreserved
-allocation must drain the remaining subpool reserve before charging
-global availability, and freeing all pages must refill the floor.
+The existing unreserved OOM test only fills up to the smaller of the
+subpool ceiling and the global pool, so subpools with a maximum limit
+below the global pool size fail at the subpool check and never reach
+the global allocation failure path.
 
+Add a test across all five subpool variants that drains any subpool
+minimum reserve floor, exhausts all remaining global hugepages outside
+the subpool while keeping subpool usage below its maximum limit, and
+verifies that a failing unreserved allocation leaves subpool quota and
+global accounting unchanged.
+
+Suggested-by: Zhao Li <enderaoelyther@gmail.com>
+Suggested-by: David Carlier <devnexen@gmail.com>
 Signed-off-by: Ackerley Tng <ackerleytng@google.com>
+Cc: Karl Mehltretter <kmehltretter@gmail.com>
+Link: https://lore.kernel.org/all/20260428113037.88766-2-enderaoelyther@gmail.com/
+Link: https://lore.kernel.org/all/20260515202902.461539-1-devnexen@gmail.com/
 ---
- .../testing/selftests/mm/hugetlb_accounting_test.c | 40 ++++++++++++++++++++++
- 1 file changed, 40 insertions(+)
+ .../testing/selftests/mm/hugetlb_accounting_test.c | 63 ++++++++++++++++++++++
+ 1 file changed, 63 insertions(+)
 
 diff --git a/tools/testing/selftests/mm/hugetlb_accounting_test.c b/tools/testing/selftests/mm/hugetlb_accounting_test.c
-index dda0f9104d750..fd9b29389ed79 100644
+index 45ec8d4890c9a..4ed0f4b184e92 100644
 --- a/tools/testing/selftests/mm/hugetlb_accounting_test.c
 +++ b/tools/testing/selftests/mm/hugetlb_accounting_test.c
-@@ -536,4 +536,44 @@ TEST_F(accounting, unreserved_alloc_and_free)
+@@ -12,6 +12,7 @@
+ #include <stddef.h>
+ #include <stdlib.h>
+ #include <string.h>
++#include <sys/mman.h>
+ #include <sys/stat.h>
+ #include <sys/vfs.h>
+ #include <unistd.h>
+@@ -662,4 +663,66 @@ TEST_F(accounting, unreserved_alloc_oom)
  	ASSERT_KERNEL_MATCHES_MODEL();
  }
  
 +/*
-+ * Test unreserved allocation crossing above a partially depleted subpool
-+ * minimum-size floor and restoring the full floor when freed.
++ * Test unreserved allocation failing due to global HugeTLB exhaustion while
++ * the subpool still has quota available (used_hpages < max_hpages) and its
++ * minimum reserve floor is already drained. On failure, alloc_hugetlb_folio()
++ * must undo the subpool usage charge taken before global allocation failed.
 + */
-+TEST_F(accounting, unreserved_alloc_above_floor_and_free)
++TEST_F(accounting, unreserved_alloc_global_oom)
 +{
++	long floor = variant->min_hpages > 0 ? variant->min_hpages : 0;
++	long outside_pages = TEST_NR_HUGEPAGES - floor;
++	size_t outside_len;
++	void *outside;
++
 +	ASSERT_EQ(kernel_mount_subpool(&self->ksys, variant->min_hpages,
 +				       variant->max_hpages), 0);
 +	ASSERT_EQ(action_create_subpool(&self->sys, variant->min_hpages,
@@ -191,20 +222,35 @@ index dda0f9104d750..fd9b29389ed79 100644
 +	ASSERT_EQ(action_create_resv_map(&self->sys), 0);
 +	ASSERT_KERNEL_MATCHES_MODEL();
 +
-+	/* Allocate 1 page unreserved (within floor when min_hpages == 2). */
-+	ASSERT_EQ(kernel_allocate_unreserved_pages(&self->ksys, 1), 0);
-+	ASSERT_EQ(action_allocate_unreserved_pages(&self->sys, 1), 0);
++	/* Drain subpool min_size reserves so the next alloc needs global. */
++	if (floor > 0) {
++		ASSERT_EQ(kernel_allocate_unreserved_pages(&self->ksys, floor),
++			  0);
++		ASSERT_EQ(action_allocate_unreserved_pages(&self->sys, floor),
++			  0);
++		ASSERT_KERNEL_MATCHES_MODEL();
++	}
++
++	/* Exhaust all remaining global hugepages outside the subpool. */
++	outside_len = (size_t)outside_pages * self->hpage_size;
++	outside = mmap(NULL, outside_len, PROT_READ | PROT_WRITE,
++		       MAP_PRIVATE | MAP_ANONYMOUS | MAP_HUGETLB, -1, 0);
++	ASSERT_NE(outside, MAP_FAILED);
++
++	/*
++	 * Subpool quota still has room (used_hpages < max_hpages), so
++	 * hugepage_subpool_get_pages() succeeds and global allocation fails.
++	 */
++	ASSERT_EQ(kernel_allocate_unreserved_pages(&self->ksys, 1), -ENOSPC);
++
++	ASSERT_EQ(munmap(outside, outside_len), 0);
 +	ASSERT_KERNEL_MATCHES_MODEL();
 +
-+	/* Allocate 2 more pages unreserved (3 total: crosses above floor). */
-+	ASSERT_EQ(kernel_allocate_unreserved_pages(&self->ksys, 2), 0);
-+	ASSERT_EQ(action_allocate_unreserved_pages(&self->sys, 2), 0);
-+	ASSERT_KERNEL_MATCHES_MODEL();
-+
-+	/* Free all 3 allocated pages: restores the full subpool floor. */
-+	ASSERT_EQ(kernel_free_pages(&self->ksys, 3), 0);
-+	ASSERT_EQ(action_free_pages(&self->sys, 3), 0);
-+	ASSERT_KERNEL_MATCHES_MODEL();
++	if (floor > 0) {
++		ASSERT_EQ(kernel_free_pages(&self->ksys, floor), 0);
++		ASSERT_EQ(action_free_pages(&self->sys, floor), 0);
++		ASSERT_KERNEL_MATCHES_MODEL();
++	}
 +
 +	ASSERT_EQ(kernel_destroy_resv_map(&self->ksys), 0);
 +	ASSERT_EQ(action_destroy_resv_map(&self->sys), 0);
