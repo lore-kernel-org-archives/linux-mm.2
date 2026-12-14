@@ -1,62 +1,62 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7D71D606A32D
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 16:43:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D65F3606A327
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 16:43:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=blsysGHn
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ceVsaZEX
 Received: by kanga.kvack.org (Postfix)
-	id B1A246B05C7; Mon, 14 Dec 2026 11:42:51 -0500 (EST)
+	id 944BF6B05C8; Mon, 14 Dec 2026 11:42:54 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id AF2206B05C8; Mon, 14 Dec 2026 11:42:51 -0500 (EST)
+	id 91CFA6B05C9; Mon, 14 Dec 2026 11:42:54 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 9E0046B05C9; Mon, 14 Dec 2026 11:42:51 -0500 (EST)
+	id 834CA6B05CA; Mon, 14 Dec 2026 11:42:54 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 7A5136B05C7
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 11:42:51 -0500 (EST)
-Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 13FAF1A0896
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 16:42:51 +0000 (UTC)
-X-FDA: 85543157742.10.54FBE47
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 5FECC6B05C8
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 11:42:54 -0500 (EST)
+Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id DBE1C14044B
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 16:42:53 +0000 (UTC)
+X-FDA: 85543157826.26.C06D591
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by imf14.hostedemail.com (Postfix) with ESMTP id 6B0DA100012
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 16:42:49 +0000 (UTC)
-Authentication-Results: imf14.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b=blsysGHn;
+	by imf20.hostedemail.com (Postfix) with ESMTP id 385481C0015
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 16:42:52 +0000 (UTC)
+Authentication-Results: imf20.hostedemail.com;
+	dkim=pass header.d=arm.com header.s=foss header.b=ceVsaZEX;
 	dmarc=pass (policy=none) header.from=arm.com;
-	spf=pass (imf14.hostedemail.com: domain of ryan.roberts@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=ryan.roberts@arm.com
+	spf=pass (imf20.hostedemail.com: domain of ryan.roberts@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=ryan.roberts@arm.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797266569;
-	b=SPjcFLuQH7lSR2PyB53A0QGfF1OOTBjdz4CKUgmoOPa2r3pdYZRtxPwrWyuQ2MuIeBH6FL
-	/zr47STaWG1M+EjTpEjbNI7J/qIaV+LtW4lA84kzFdvE+JHKuCDmwB/nHHc6xE29N+Kl+n
-	i2ZPlWgWRd7RcWpC2Kjo0om4NO/7mVQ=
+	t=1797266572;
+	b=K8wApPM1FIpMrvD2l68/bH7mCrW9L1G+xMaatZpSqlohpUj9Zqy0R6hmvkQmJ3k3fTg9kZ
+	ZzlAgELSJL/FFZJdJpoFlmczPpZmGToqZoqciQu3kOrrg348sDlJPXtHVk7NYE1HX5Kpvp
+	M+yZn2Dk7TPkk6G/+T9swEYzyPpO5jA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797266569;
+	s=arc-20220608; t=1797266572;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=p4hI9ITDnSWdYctlJTNURO8mgtHYy68kWmoZjQ59Djo=;
-	b=yiTqzJtsCb8Mz1arezov7Qag7VlapsZ9ISp7Iv02k74ZYYu92pzweBGacztgkPMJXPl3BC
-	qcnNCkQE8j6R58/mEx9Vw5uavBHE4M6FHtKZB/VAY4zxD4rD901XicEItwEaheIxGc3Ksg
-	VwXeh4E11ABpq+2p0d7pGFPWZWM9m6U=
+	bh=oJlQRMadyPtRC8tt82YmNP45U8YAO2twrGPVexxlvbo=;
+	b=hLcQWFZDUJlDfgoGXPzKw6+lxZwBIsHcUemNDIQvVGhLZZ/FjuVrZItsEkFNdW0k4VeCM3
+	H9zM15F6+bRTOx8Wrt/XFVKPNAp8OuREdVxBjp0xxYbu6oLZXD+Ydm8zhKRIlxCDdBfI3z
+	3Ds0K5lvmjMfWW0iUzf+PRAXmb4Da+U=
 ARC-Authentication-Results: i=1;
-	imf14.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b=blsysGHn;
+	imf20.hostedemail.com;
+	dkim=pass header.d=arm.com header.s=foss header.b=ceVsaZEX;
 	dmarc=pass (policy=none) header.from=arm.com;
-	spf=pass (imf14.hostedemail.com: domain of ryan.roberts@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=ryan.roberts@arm.com
+	spf=pass (imf20.hostedemail.com: domain of ryan.roberts@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=ryan.roberts@arm.com
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id C1FCE1476;
-	Mon, 14 Dec 2026 08:42:45 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 7F09A143D;
+	Mon, 14 Dec 2026 08:42:48 -0800 (PST)
 Received: from e144440.cambridge.arm.com (e144440.arm.com [10.2.199.104])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 0F5113F628;
-	Mon, 14 Dec 2026 08:42:45 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id BFF8D3F628;
+	Mon, 14 Dec 2026 08:42:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797266568; bh=i2cltmateJWSW0NaoNqPzlOOtq3O8T/JzYtR8BfXnDo=;
+	t=1797266571; bh=CH7QQV+4oEjtP6x4GcgEJ5Mp+vfI4AojVNNNuTzd94M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=blsysGHnP8vJrz0PSXqcC1t6RUQxeoohdnTMVypprb26Vy2hAaZMHydXhzag36FGE
-	 g6mOWIR+2UuzniR2zSaGHBzl5JptmW0ZXtsQnN0FHdY9yPvH0DmpbWwyB4Nf8xEB/J
-	 MFzzZrzfFf5YXGWxMT2G6bZE3r8ZjQXYo8Q0bcTw=
+	b=ceVsaZEX4Pq2WvfpbAdpDbDBMZm7wXIygShL8dE/GEyTEgQxotqkxDWeHIM0On+Ul
+	 1+ddnCgfnH17mhjYa0I8oyz4xJWUiMLnttgOQc8rAFbnNtfmbQXPuZeIy0op/E3D0v
+	 JyTrIiE0qGXYiYoAogc9iX9NMJfhevENn7CyL3BI=
 From: Ryan Roberts <ryan.roberts@arm.com>
 To: Catalin Marinas <catalin.marinas@arm.com>,
 	Will Deacon <will@kernel.org>,
@@ -77,28 +77,28 @@ Cc: Ryan Roberts <ryan.roberts@arm.com>,
 	linux-kernel@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-mm@kvack.org
-Subject: [PATCH v1 13/14] mm: Document the TLB invalidation requirement for set_ptes()
-Date: Mon, 14 Dec 2026 16:41:53 +0000
-Message-ID: <20261214164156.176202-14-ryan.roberts@arm.com>
+Subject: [PATCH v1 14/14] arm64: Skip redundant BBM flushes for full-range protection commits
+Date: Mon, 14 Dec 2026 16:41:54 +0000
+Message-ID: <20261214164156.176202-15-ryan.roberts@arm.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261214164156.176202-1-ryan.roberts@arm.com>
 References: <20261214164156.176202-1-ryan.roberts@arm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: pn3hbxg1ej1y5e67omz4p9bqbbjfmw6b
+X-Stat-Signature: r5xuc7jaekcbu31b3q3itwhi654uo8u7
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
 	version=4.0.1
 X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 6B0DA100012
-X-HE-Tag: 1797266569-5549
-X-HE-Meta: U2FsdGVkX18+P/N2L+hohjo8Jffumvkn/lVq00ceICq9tEe2ImzdVGqLmHnlZSEYvelOZciecBrWSggCZMbi7toupP7W1MNeupwS0Aazfosk7I9zHobI/zAgNhQshpIhkIuGsFKZKQR67F0EE2Rjoorg+ghV2Wlx03HjfYpHpxHGLQOk8tOIcAvw8ZAL6/lw/n4w7ARpalGu6WOPu2XQx+pVcJ2FB08TytU57Q5e78hX8cUDlCqkcmGX+iFNZnCO7rpphjqul4vAv0QLkRIVrt2l40z4Nkz7c91F4ZJaw3qBJOfovJ3PNPrFhlA47GFiszQzpOP5/XjkfbXNZtVRJUIltksB4YqfhfkPZiONsUMnM764abRTOrL4D5v/dnw4YbkfqtDYItUauMqVKiWhMfxC+L0dVacTncwkpBC9+WmVl2lciVa5MI27x0EFLgl8b3vtVDcillzhnSfqfO6NEY2YaLqVlrxRaa+MKBmeBjbW9SF17lOvfmoOYx29XbhNYIJJ17Y4HyyJadjTDxDjV5/2HzwXsD4dMXHzQxCvFi+Ts2OHM6IQcYY4eV0encKiuXUGkLVmNPCdAAE0tuGvyb5HFMTi6AxnMOBk+cQ6AGDFzHASKh2jtVClmT8bA0AFqYCovGd5pwE96Yj0u2X/2mioojHxQPstJR3+23orcHJm2m0N+hXHPwrx/J2d21nCJLlP7xEAtV0HSSGta8Q2/g2JZiNoTxNDqbl7PRgAfTJTL5razO2l4zq6y6g85MvzI+q0Vi5LM7lWYu9yMzoUdfnwCGP7nBITmRXKnGRYmg5wqb27vGvDBlKX4z2CSpmSXNRf2gPNRc6b8kaosFjQMlsKwLuMRFI19wyLSD89QtBTVsDq1wk2HwHVfwY3JqXuAzKkSOGyE0KsTCr86vcyqECWEgM9wAIN12gQktkfQBmt1bIVwFvWQZ7ypKi/bcKBdIC9FDnw60sb7ZfRaZq
- KlwFRtKp
- Ua2VOtVH+yRsgwp0cwpJtWEH3ndYlQ0+5WUflCcYF3wQxWumHixh6QWbG2MUrqh8aeNJnQl2JBQm0uWGknnZAAuxGAnQ0Z69bfTQyHmQfbHc9Z23cBREIL0CRi5pgJutpovgwBA3HP/4GzEhg5p87pqGW1AVaI1HHSCw3Zze2EaVNHSQt6nBDOcahfMztGSQqRxkRisH/hEVCTgvaHBcoOUeLK4jPoLSWuz7GbJYycIyIFmW22WF8tVceTps0ZYsBHnKOZjAYSnFcOsP0fcs/Yj4EpyYBblKw3eyzy62k3gOKCD+af9FvjwDPw4TieRLrXha42Jlos9nNjPX89xMzh3tjq/5ipCAq8WhNUTbYu+4/d8ZC4Ka8Ajx2bNRafa2+WBlQ0Bo8XGNweysClrRuAWnGwg3oc5WLL+yZcrXxtn3oQMwmRnBvzpl1wN0l7NxLDLcTaMNJWRfVdS+OxyuIclMTL8BLS/XRlZ2L8sVJw+MemziYuZ+Qotdpq5hsadqzEBnuemeT/AQq9RM=
+X-Rspamd-Queue-Id: 385481C0015
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1797266572-642474
+X-HE-Meta: U2FsdGVkX1/K90sHKj+PQKaYOErhYeNQxP16FNin+CytCqhjaBr42I9NDwHUl/gEHXryVV3ogLEHclq0wbZU//VcVEamqTl4quwepmv7QcE8bDTWftwJ5F4kxNWiyZ/xJ+ocM33E4OzyUBGaGbFfJtprnXawJFOq1xMGAzUL1wxT972ptorubjJq0pTOi/O2YpoI1Vd8Q58jSm3Lq2hBL8sXxS1gnwYa0X6k7l4uHxewCbt8o90HmRZwLKSVU02b7stVAKXoQxKWBHRWnSjXoe291iNhoDchY0j5/xYyW2nba1/PMvvLYx9Qty1wJos0WKKizizh1H3Y+jjsYMnpRgLfca1Uzv48oj1QibMbnjhVtsp17GUTt3RGZMOGSBWTQjKkj2piEgfRUi51r3h4EM4nNl5+96/R8je/WVWYiJIevMvtSKPQy+uewQX7l4K2ilk6TIVejXuLH52qKNmaFjL+C4Kl1vTdMrHwPrxMcfy/55bb236K8GL9uHNIJ69dk4YDtbZOuSfk0UV/5BWiT6PifXy/+J5b2py9WBsmHU7rsAZ6ZCXdevD0zaTg3/Rv54Y9mo7GbBOn6/bouZ0E10KWLID15fUdshwegMWxjJATixTt9F5Re0l7s+evbi3ayUR4uXTmWsdlBPCwV904fPTxoikLGrOupmvTH6vicm+CPmYLxNzfw9AHcLsvKebtTJ+RdD0zQQ/UjAtHpm/oTkTnfjPLa5ov/NYmYhgKu7fHiz0Lq2WuaSi8X0MaD2z9JUZDdLvzXaAHF2XS/QMvkXsZewJQuv2QfwggZ2K9+H1crIuoJpAJVeF6q3TNzTRI2gSs9Rmic/cHWdf7XfAS/kbIb2yGct1CCl03X4LTbyLUQeBCTxyvXeN/49WiGYR1vOr25BYvLevmIqoKVfkTTVA5MQATro7gR2DpKe2XCoVo15zG3uEvpUjtbaRdj4Fipg3j61b59/yFeH/b6aG
+ YIdVoFbM
+ Wz/UPNLSkhbXWXyQ+8I9WRZ8Xs2Lx2r0yd7jamUwGC48BoAwjJxAKPp61AcceZ3+uGKzE/7QgduYHLKGre54WXooW1iujeQddIfeOToyEwuZKuESuDVigsGQ3qkZY3zgbMAkekqBnVjw9itdXPJ4HMFsXG4X64JDiv9t/7ztwpEFHHaxDRdhL0/bFCyk1vyxdPmPtNoL+CqtEkhtn5om8/FKd1SyAJdMwbRmr46qqu81+xfYeLSFs/z8bxtlb/ndX55qjjjhD/4ET71sP8sKoI5X/yBkQ2n72E8PMFdF7No8U2D+C5G1GNprlQZbbLIJ1m5PggV77yv2fHlfNC7BU8q0RbNdt/a/xFwe98k3WM69fUZ6Kr3gnAxJ361G4bf1qWey83bKXgf56Adm4G4rXKsI3Rir3llvZMcuCBm5menY4EsaOdgtRgzxU4jeZ4Yn+6fPKbdHmtb1X+zsbCP6sbKJuJLMLyB45Yd2N
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -107,48 +107,160 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Non-present entries can still have cached translations. Document the
-caller's responsibility to complete the required TLB invalidation before
-installing a replacement on architectures that require
-break-before-make.
+The protection start path already unfolds partial contiguous blocks and
+invalidates their translations where BBM requires it. A commit covering
+the same range preserves the resulting layout, so flushing its edges
+again is redundant.
+
+Pass a full_range flag to modify_prot_commit_ptes() and skip the extra
+flush when it is set. Keep the edge flush for subrange commits, which
+can split a contiguous block that the start path cleared in full.
 
 Signed-off-by: Ryan Roberts <ryan.roberts@arm.com>
 ---
- arch/arm64/mm/contpte.c | 5 ++---
- include/linux/pgtable.h | 4 +++-
- 2 files changed, 5 insertions(+), 4 deletions(-)
+ arch/arm64/include/asm/pgtable.h |  2 +-
+ arch/arm64/mm/mmu.c              |  6 +++---
+ include/linux/pgtable.h          |  3 ++-
+ mm/mprotect.c                    | 18 +++++++++++-------
+ 4 files changed, 17 insertions(+), 12 deletions(-)
 
-diff --git a/arch/arm64/mm/contpte.c b/arch/arm64/mm/contpte.c
-index fc5ee8c0dd04..bf31c5a03b85 100644
---- a/arch/arm64/mm/contpte.c
-+++ b/arch/arm64/mm/contpte.c
-@@ -453,9 +453,8 @@ void contpte_set_ptes(struct mm_struct *mm, unsigned long addr,
- 	pgprot_t prot;
+diff --git a/arch/arm64/include/asm/pgtable.h b/arch/arm64/include/asm/pgtable.h
+index c3f4cf827295..6b98df76e699 100644
+--- a/arch/arm64/include/asm/pgtable.h
++++ b/arch/arm64/include/asm/pgtable.h
+@@ -1572,7 +1572,7 @@ extern pte_t modify_prot_start_ptes(struct vm_area_struct *vma,
+ #define modify_prot_commit_ptes modify_prot_commit_ptes
+ extern void modify_prot_commit_ptes(struct vm_area_struct *vma, unsigned long addr,
+ 				    pte_t *ptep, pte_t old_pte, pte_t pte,
+-				    unsigned int nr);
++				    unsigned int nr, bool full_range);
  
- 	/*
--	 * The set_ptes() spec guarantees that when nr > 1, the initial state of
--	 * all ptes is not-present. Therefore we never need to unfold or
--	 * otherwise invalidate a range before we set the new ptes.
-+	 * The destination PTEs must be non-present. The caller handles any
-+	 * TLB invalidation required before installing the new layout.
- 	 *
- 	 * For present-invalid PTEs, preserve PTE_CONT for whole blocks so later
- 	 * updates can invalidate any stale contiguous TLB entries. Create new
+ #ifdef CONFIG_ARM64_CONTPTE
+ 
+diff --git a/arch/arm64/mm/mmu.c b/arch/arm64/mm/mmu.c
+index e30c01edfc7f..e1a66cd7f124 100644
+--- a/arch/arm64/mm/mmu.c
++++ b/arch/arm64/mm/mmu.c
+@@ -2334,7 +2334,7 @@ pte_t ptep_modify_prot_start(struct vm_area_struct *vma, unsigned long addr, pte
+ 
+ void modify_prot_commit_ptes(struct vm_area_struct *vma, unsigned long addr,
+ 			     pte_t *ptep, pte_t old_pte, pte_t pte,
+-			     unsigned int nr)
++			     unsigned int nr, bool full_range)
+ {
+ #ifdef CONFIG_ARM64_CONTPTE
+ 	VM_WARN_ON(pte_cont(old_pte) != pte_cont(pte));
+@@ -2348,7 +2348,7 @@ void modify_prot_commit_ptes(struct vm_area_struct *vma, unsigned long addr,
+ 		 * addresses which may be transitioning contpte -> !contpte
+ 		 * before installing their PTEs.
+ 		 */
+-		if (!IS_ALIGNED(addr | end, CONT_PTE_SIZE) &&
++		if (!full_range && !IS_ALIGNED(addr | end, CONT_PTE_SIZE) &&
+ 		    !system_supports_bbml3()) {
+ 			unsigned long head_end = ALIGN(addr, CONT_PTE_SIZE);
+ 			unsigned long tail_start = ALIGN_DOWN(end, CONT_PTE_SIZE);
+@@ -2376,7 +2376,7 @@ void modify_prot_commit_ptes(struct vm_area_struct *vma, unsigned long addr,
+ void ptep_modify_prot_commit(struct vm_area_struct *vma, unsigned long addr, pte_t *ptep,
+ 			     pte_t old_pte, pte_t pte)
+ {
+-	modify_prot_commit_ptes(vma, addr, ptep, old_pte, pte, 1);
++	modify_prot_commit_ptes(vma, addr, ptep, old_pte, pte, 1, true);
+ }
+ 
+ /*
 diff --git a/include/linux/pgtable.h b/include/linux/pgtable.h
-index 231567806650..7193790f4362 100644
+index 7193790f4362..23af89310498 100644
 --- a/include/linux/pgtable.h
 +++ b/include/linux/pgtable.h
-@@ -450,7 +450,9 @@ static inline pte_t pte_advance_pfn(pte_t pte, unsigned long nr)
+@@ -1764,6 +1764,7 @@ static inline pte_t modify_prot_start_ptes(struct vm_area_struct *vma,
+  * @old_pte: Old page table entry (for the first entry) which is now cleared.
+  * @pte: New page table entry to be set.
+  * @nr: Number of entries.
++ * @full_range: True if same range covered by matching modify_prot_start_ptes().
   *
-  * When nr==1, initial state of pte may be present or not present, and new state
-  * may be present or not present. When nr>1, initial state of all ptes must be
-- * not present, and new state must be present.
-+ * not present, and new state must be present. On architectures that require
-+ * break-before-make, the caller must ensure that any TLB invalidation required
-+ * for the replacement has completed before calling set_ptes().
-  *
-  * May be overridden by the architecture, or the architecture can define
-  * set_pte() and PFN_PTE_SHIFT.
+  * May be overridden by the architecture; otherwise, implemented as a simple
+  * loop over ptep_modify_prot_commit().
+@@ -1776,7 +1777,7 @@ static inline pte_t modify_prot_start_ptes(struct vm_area_struct *vma,
+  */
+ #ifndef modify_prot_commit_ptes
+ static inline void modify_prot_commit_ptes(struct vm_area_struct *vma, unsigned long addr,
+-		pte_t *ptep, pte_t old_pte, pte_t pte, unsigned int nr)
++		pte_t *ptep, pte_t old_pte, pte_t pte, unsigned int nr, bool full_range)
+ {
+ 	int i;
+ 
+diff --git a/mm/mprotect.c b/mm/mprotect.c
+index 0c25c15aabb3..aa3724f6cfc8 100644
+--- a/mm/mprotect.c
++++ b/mm/mprotect.c
+@@ -119,7 +119,8 @@ static int mprotect_folio_pte_batch(struct folio *folio, pte_t *ptep,
+ /* Set nr_ptes number of ptes, starting from idx */
+ static __always_inline void prot_commit_flush_ptes(struct vm_area_struct *vma,
+ 		unsigned long addr, pte_t *ptep, pte_t oldpte, pte_t ptent,
+-		int nr_ptes, int idx, bool set_write, struct mmu_gather *tlb)
++		int nr_ptes, int idx, bool set_write, bool full_range,
++		struct mmu_gather *tlb)
+ {
+ 	/*
+ 	 * Advance the position in the batch by idx; note that if idx > 0,
+@@ -133,7 +134,7 @@ static __always_inline void prot_commit_flush_ptes(struct vm_area_struct *vma,
+ 	if (set_write)
+ 		ptent = pte_mkwrite(ptent, vma);
+ 
+-	modify_prot_commit_ptes(vma, addr, ptep, oldpte, ptent, nr_ptes);
++	modify_prot_commit_ptes(vma, addr, ptep, oldpte, ptent, nr_ptes, full_range);
+ 	if (pte_needs_flush(oldpte, ptent))
+ 		tlb_flush_pte_range(tlb, addr, nr_ptes * PAGE_SIZE);
+ }
+@@ -173,7 +174,7 @@ static __always_inline void commit_anon_folio_batch(struct vm_area_struct *vma,
+ 		struct folio *folio, struct page *first_page, unsigned long addr, pte_t *ptep,
+ 		pte_t oldpte, pte_t ptent, int nr_ptes, struct mmu_gather *tlb)
+ {
+-	bool expected_anon_exclusive;
++	bool expected_anon_exclusive, full_range;
+ 	int batch_idx = 0;
+ 	int len;
+ 
+@@ -181,8 +182,10 @@ static __always_inline void commit_anon_folio_batch(struct vm_area_struct *vma,
+ 		expected_anon_exclusive = PageAnonExclusive(first_page + batch_idx);
+ 		len = page_anon_exclusive_batch(batch_idx, nr_ptes,
+ 					first_page, expected_anon_exclusive);
++		full_range = !batch_idx && len == nr_ptes;
+ 		prot_commit_flush_ptes(vma, addr, ptep, oldpte, ptent, len,
+-				       batch_idx, expected_anon_exclusive, tlb);
++				       batch_idx, expected_anon_exclusive,
++				       full_range, tlb);
+ 		batch_idx += len;
+ 		nr_ptes -= len;
+ 	}
+@@ -197,7 +200,7 @@ static __always_inline void set_write_prot_commit_flush_ptes(struct vm_area_stru
+ 	if (vma_test(vma, VMA_SHARED_BIT)) {
+ 		set_write = can_change_shared_pte_writable(vma, ptent);
+ 		prot_commit_flush_ptes(vma, addr, ptep, oldpte, ptent, nr_ptes,
+-				       /* idx = */ 0, set_write, tlb);
++				       /* idx = */ 0, set_write, true, tlb);
+ 		return;
+ 	}
+ 
+@@ -205,7 +208,7 @@ static __always_inline void set_write_prot_commit_flush_ptes(struct vm_area_stru
+ 		    (folio && folio_test_anon(folio));
+ 	if (!set_write) {
+ 		prot_commit_flush_ptes(vma, addr, ptep, oldpte, ptent, nr_ptes,
+-				       /* idx = */ 0, set_write, tlb);
++				       /* idx = */ 0, set_write, true, tlb);
+ 		return;
+ 	}
+ 	commit_anon_folio_batch(vma, folio, page, addr, ptep, oldpte, ptent, nr_ptes, tlb);
+@@ -320,7 +323,8 @@ static __always_inline void change_present_ptes(struct mmu_gather *tlb,
+ 			addr, ptep, oldpte, ptent, nr_ptes, tlb);
+ 	else
+ 		prot_commit_flush_ptes(vma, addr, ptep, oldpte, ptent,
+-			nr_ptes, /* idx = */ 0, /* set_write = */ false, tlb);
++				nr_ptes, /* idx = */ 0, /* set_write = */ false,
++				/* full_range = */ true, tlb);
+ }
+ 
+ static long change_pte_range(struct mmu_gather *tlb,
 -- 
 2.43.0
 
