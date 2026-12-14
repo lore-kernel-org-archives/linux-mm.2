@@ -1,97 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 34B15606A691
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 11:58:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 92266606A31D
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 12:00:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=SaU0emuq
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OyLnGYmy
 Received: by kanga.kvack.org (Postfix)
-	id 55E916B05B2; Mon, 14 Dec 2026 06:58:33 -0500 (EST)
+	id B09DE6B05B4; Mon, 14 Dec 2026 07:00:52 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 50EB16B05B3; Mon, 14 Dec 2026 06:58:33 -0500 (EST)
+	id ABBB96B05B5; Mon, 14 Dec 2026 07:00:52 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 425146B05B4; Mon, 14 Dec 2026 06:58:33 -0500 (EST)
+	id 9CF6D6B05B6; Mon, 14 Dec 2026 07:00:52 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 233416B05B2
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 06:58:33 -0500 (EST)
-Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id A1EC0A032D
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 11:58:32 +0000 (UTC)
-X-FDA: 85542441264.03.88C39E9
-Received: from mta0.migadu.com (out-238.mta0.migadu.com [91.218.175.238])
-	by imf11.hostedemail.com (Postfix) with ESMTP id 6CCAF40009
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 11:58:30 +0000 (UTC)
-Authentication-Results: imf11.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=SaU0emuq;
-	spf=pass (imf11.hostedemail.com: domain of hui.zhu@linux.dev designates 91.218.175.238 as permitted sender) smtp.mailfrom=hui.zhu@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 7E0266B05B4
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 07:00:52 -0500 (EST)
+Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id EC26B120346
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 12:00:51 +0000 (UTC)
+X-FDA: 85542447102.04.816925B
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf02.hostedemail.com (Postfix) with ESMTP id 2071380016
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 12:00:49 +0000 (UTC)
+Authentication-Results: imf02.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=OyLnGYmy;
+	spf=pass (imf02.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797249510;
-	b=ND1WaXBTL7kOY5NceoBI1XYVS6+HW9L/I1F0oTO+dDfqjYjWbAylXbiP9c/jqzCMe4ACF7
-	RE2zMC3PXD6cGkBud13nEBh5SSTu58d6suy97D2MyJdrXVhxry2XVWIAfn8m1KT2ZA2WyG
-	b6v2WTopDfgyOXDNKoOj9ZFk4XDIvK0=
+	t=1797249650;
+	b=Yf/Cc7UcC/JhUO+e01EcrgrQlXPMUKJy9QGXeKhm93iyN6vaB0ED34V3dcvkGFlleCsQsv
+	fdqTFyi3xjPtgOXsP6+sjoywzYzC3IPYMGm5DM+Q75TMDw2jOMmaiDc++3oLH+ePLZLBZC
+	KAbYAikIrO6uPE2sebhGOieytRWE8AQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797249510;
+	s=arc-20220608; t=1797249650;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=cajPuOExQmeF+7FEsJYP3FOUdsle+J5Rxb3+UW/T3MM=;
-	b=z0WFU9WdPZLlLZpBP6uQMSpCb15DhVnlMttPbJwDFHym+4fGehHCG0qs2mOJ5wxsTCLily
-	jc1f9NmxMxV23cl/OOM3EuYA6QTgfZXEV2B10kkESBLWVM96SebC6lv50DyeCVcnnzesOM
-	FRIb9RGZQHMxPBBMfA2Zp02nxVHGdnQ=
+	bh=9AO+L/LM7vmNGosJa5dkwGZixF4yZtwZrIQV7dGCGrY=;
+	b=IVMEQVtYMmQynarn4G/rc84JMG4AhcRssOEKfrb3m3+C+Rb8LX3Qp02C0YH1oE+eh5fMNs
+	H3RtUxCrAKbGDRaIG4/sdP7Eju/eyeyMbnaNxUUKiO56jhXZ9PmC+7HXdNlaO4EgQC/Bh8
+	1ytbJ5J/jMGX2KpZIz/K3F3dx0caSl4=
 ARC-Authentication-Results: i=1;
-	imf11.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=SaU0emuq;
-	spf=pass (imf11.hostedemail.com: domain of hui.zhu@linux.dev designates 91.218.175.238 as permitted sender) smtp.mailfrom=hui.zhu@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=7mflA0nPhBUrJoQBr1vMdP5Si/DJ9KK7atRo4OeTgWc=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797249508; v=1; x=1797854308;
- b=SaU0emuq84Dbo3vZJihUwaHNwCzZtU/fErae6T4d8LjAiF0d6FEXHRwaDqrd2s75VVeZ44Q/
- uVrYV9HppX2+OCxFfHXCa2vX0JJMddl9ocL1E0D9wPyAvbG0JDzT5hZVDC2YAFFOyxRiMzPMvbp
- +FKdHapHgvyOH1i1d8rEta5A=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id ff17543c1cbb7540;
-	Mon, 14 Dec 2026 11:58:28 +0000
-X-Mizu-Trace-ID: ff17543c1cbb7540
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <a2c87ad1-7efc-41ee-8587-7cfbc01befce@linux.dev>
-Date: Mon, 14 Dec 2026 19:58:20 +0800
+	imf02.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=OyLnGYmy;
+	spf=pass (imf02.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 4BEEA43782;
+	Mon, 14 Dec 2026 12:00:49 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86C191F00936;
+	Mon, 14 Dec 2026 12:00:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797249649;
+	bh=9AO+L/LM7vmNGosJa5dkwGZixF4yZtwZrIQV7dGCGrY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=OyLnGYmyILzujeds03vBQDmF9des/Xz5BlwVVGNV0B5cxmly4lhElJYz9TKnV2hvQ
+	 4CTioyaneq9veWQSg/sD13fOX4T1ZmF5JPMxnmle9BMZY8gjNmZ0oigV40Z/CvMuLu
+	 EiGYYFTem8t6c8+t/Pb39E6CnajnAkHxifH3H+22rBuIWjl9jBsoWQc0FEV8djjrWK
+	 tohIFkYIFEzMDIF4idXAlscwge2PaSv+NWBrPWMUMz42zK8/nQIo4eAhfPLoSxGGd9
+	 uDUedRw5wcwCe6N2pvWspq53gMKUjSlnFBAb2cftp5ucmxHpK7TfXX8r9jEYkq2Vk8
+	 dIjsvrYPEdEGw==
+Date: Mon, 14 Dec 2026 12:00:45 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: kernel test robot <lkp@intel.com>, oe-kbuild-all@lists.linux.dev, 
+	David Hildenbrand <david@kernel.org>, Linux Memory Management List <linux-mm@kvack.org>, 
+	mm-commits@vger.kernel.org, "Liam R. Howlett (Google)" <liam@infradead.org>, 
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+Subject: Re: [akpm-mm:mm-unstable 20/170] include/linux/mm.h:1047:2: error:
+ too few arguments provided to function-like macro invocation
+Message-ID: <ax_ZTYsurypxpHOv@gremlin>
+References: <20261213001713.BWsSofH1-lkp@intel.com>
+ <20261212160002.4473643405b8b7618ddac49e@linux-foundation.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Betterbird (macOS/Intel)
-Subject: Re: [PATCH] memcg: mark the CSS_DYING read in memcg_is_dying() as a
- data race
-To: Chris Down <chris@chrisdown.name>,
- Andrew Morton <akpm@linux-foundation.org>
-Cc: Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>,
- Roman Gushchin <roman.gushchin@linux.dev>,
- Shakeel Butt <shakeel.butt@linux.dev>, Muchun Song <muchun.song@linux.dev>,
- "Harry Yoo (Meta)" <harry@kernel.org>, cgroups@vger.kernel.org,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org, Tejun Heo <tj@kernel.org>,
- =?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, kernel-team@meta.com
-References: <801e4a5faf956d31f851f91f11804f0f85534c93.1797189982.git.chris@chrisdown.name>
-Content-Language: en-US
-From: Hui Zhu <hui.zhu@linux.dev>
-In-Reply-To: <801e4a5faf956d31f851f91f11804f0f85534c93.1797189982.git.chris@chrisdown.name>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261212160002.4473643405b8b7618ddac49e@linux-foundation.org>
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 2071380016
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 6CCAF40009
-X-Stat-Signature: 3wht7hip1t4gbcubkpe7mus4x6enodbs
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797249510-688079
-X-HE-Meta: U2FsdGVkX1+ymQ/0zgZRXEtyOA190snAenFEMa15hgtzFKi5nY5qZw26XqnSKJxcMYX+oLxLIjP+CBzuyE8njMazWNxK9YmftJBh5My/l3MUGdfW4hgsqmB6rR+6sBNDH/kcK3+gpEr1J/Rj1dUO4UXK79tgvTI7PXXISB1yAgIDEktP8FUy4zirnGTZlKrPYZzX1eG9GlsXFqI08Y+ICMo2KLxL0lR3C7GcjU+mDR02ZCH3T59ExctYaBu4xkZmD795J4d3OruAGhRI0UMr6AzcYXTm8+4EFYPSjkp8BwI1QJj9gC/rloLZ+xm7VPXd9snAIzrLzTkyHY7+e6PPo10ZkTCodCHM7M4d6kM2SvYvh2lhizVvsYmfzTncuCz+BCrZSQQ09Uy+6/vEJviso8nfm0vwLuSFhOCbfOs3XKt/PbWBK4F9L65kcIhPjdo7FdVUlVyZkjJl1jvlutwWhGFL6D+KuTJ0ZbYCTSZRzx2NzNbqCLzUD51C4kO39iKlBnHEhbW0liSejwaQjP4jSIXtZnbXGi5dZJSqqP4BVKRIAAkZfj/5PEDLHkA50C31yApiDMBzcUiAycgCoSDa3XIftD5AYuXCxsMqk69TF6bKwQzJgzwU2xeaubUE5KCuGmDlNNZqs37zEexLr/iRMWkr61IEBXVtUuXf+W3QB1RD4bZnpL0evccMuNHrAeWBSEsPIrXPolAwY/h6Yr5SJJEPm6O4V7ZF0zo2xVFAPCJoVFyLvFGDz21u5m0OR8wpob/148HivfNDeok8v1cvvdGqGuTArbMqccPZWSSwbQ5E52eTrYVKaqEBPCyEWCeQH+w/4wK1b9dDNDm6C3zczT/+KUQ70xsz8XIceH6JVKF7EHloRAzNxZG1CRtKu/pSUXChKfg9VGepjCVAgXsXfDvgceAbLAb4mdC72ofZkXSO4LLuSPIXNTn9YUx9mM2UafYNMFL3y/Hbj4xuIvi
- JCjju5pY
- f/tDyqeaSacNaV/KdyYF0J3T4W2XRlHwpfAIjcYvahOCBRM/WnSPVYTIRNg16eoH1No+VVdmtbwhl+IDqKedEHyYeDkcIVUv2wSbhd/hCgEsIp+WzwE9PEcVyzjdMJyc0oK2wGequBrB4kuoxXXXXRUio+2PXU0/ANy6gExIHlXT6oAheG5cTjyEdWrteQVLC0meH1aVc8sEDtd3Z+jdaIULYbQGfI7ciU/iQ6xte08Pg3EHbvmHUjzF0zFq7T0J9T+msdNru9VuawniFiRxw8FFXEx0BezNu0H/hfzY6jsk06z9vPYzZ8lsopErt0qLADn7X0MOQqkVzlDSHI0cEWMau5eaO+tjQiKc/IwPQpdB3DYANtPBX3sbHvPFReN3UTHL3+R3ANU1J8LcHiepvPs6Gt1P0rnOlbx+nbeucl4q+tqhoCxTUEaFZKtedRTeyGeeO7t1o07YaI1fX2oGeOaA1nJQfpa9jGOaTU+KGV+sQix1jlClM/8TBTuh530AwdLtRcHBefRCg0u+FxJ4E2LK6CTotRWFg+UiJ
+X-Stat-Signature: omwbneccszcjukgjumtrph6oyqcp4j5d
+X-Spam-Status: No, score=-22.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1797249649-324063
+X-HE-Meta: U2FsdGVkX1/QWHHLnwQQ8tUEiQugzc5denHnQOHyo8Pc8Vik4WJZ5m3Nf+tdcflTsjFJ8Z0jITA3acuI9CwSYIAAXGjgmpleil4ZhMQwGTOLqtTdd465OfmGOneofvQNYWg/H763VdEMZFkMIm8W+/Om5j6LdOW8oHtsMSfx5ykCN8CQOryS3cQlAe/PpKjP3gbFvdLmA5/U5Wip9T8jYCgdEfF0ts4K41WnS+sdrn6450YLLO9QYZLqUBEXhuugBQDQUxN4+ahsjLNfiVs3zcFNdHon4/8wtvDEimjU/Lc6HDU86/4bsZlfjEtVevGBalOLmPWawx0tqkpaEFgEAzuNC0wr1jSYq+zZ+VQcJF/9L/j4RM88Jat3ZWdMwbk/6lwwos7/c1NBnkKCxcNQ62C/VShnqFhI/2n6xlASm54VnQeVSVjTow41EcR/9l7xKC/hcdUKmA5ABsn1x76IzI+voNf3zdYsd3xBNn5rPiv+YHZky0k/oix8gi4UYejABLbBNKD6hjK3mopDeOnLaF97rM/c1s+OCYPqZn/DgCESVMV0I+49pGUE347tZ18T0VwtqCsET6GNz8Sn7iY7KAauCPPWl85X0j9HtqldhvL60x1gLVeEyQCyTYBl0pSxOjPJGogGfuCjoDpUf7eBka0wX7ErPvjzwtltUIiTIFf3+HHUREIs/FJIYdEROgYK2adydHh44mY8M9mRKCq1FT3baXc/67kvdqFiYGqeP++Km510KNNhKLTtmNUti0y62MgbkdwZltCZwnO+1TWQDP2BbwKbCZ7ul8Zf6bCzAwLqzMsnQlGjNJTrK3go/7BvuIyJErk6xTJJbtiVFGLD0XUwXXStQXtp55edjYgoJZfLwDCnY8Q3dIFnTCVQ0GJkUS9VlA8La0OnBjp6XKxmY9kR6PXy4A7t7WRhi9LVw/KIOlM3hNEDWGBTGPIaSuw0DplZ/gGC+klWCTCGj6J
+ AktwpAVO
+ oqEcOEm7Rvhgj4xCa2B4QuuZixGjW6Co/bu2PBAofe4GfaYvkUOCRMfNgj44WzGYaDv52CGHcJopbbl2I/wIiE0rYlpzs3Jds8PIQOa2d2BFhVtuEJHulMhd7QL1PruF68SD+/EPA/e3NbhVKvJhQOz138/D/XtMn5l95WqsKKnO7RVviWkCvHrpgqhYFIm99PB0wLHTLg+/j6bB+yEhDAy5x7zb1nWOXEEQ6pPtMWhn+HUTE9TJ8CqCehiLS42T/Ff7RqV5bMVAxTWczEvkNpv4k0GHzvf+mCo7/Q3spRsTPFidiqSSzAebF+HMenaYGSUlGTd/uG9zdqUNKSVfCfVfp280YLGo2l5pEp7HC5BvfsS9GIWpaVzKEgS2S0xVsMYIaVDVi0Rd6Zar62LF7QsvQ1RtZEYMZYHf7UAJbzj1EzmtfLGlXzWSvsrldPt9P/RXs6aYPBTatAa6bGCb7X7iRGWIkszB795ZGjW2ls+f/4tpJLt2/VyvMAxnnpUjD2r+387XdrWGQb2Is14rwtfIYJbTtBw+jMC/LBxet2LSwE4SgNlTaR2VkTaUgLoS34vawPHvB8j9cQnkBa/OmlR9TfyLgJ1C+At56gkhI8ETzhqFLJr48fEGOUOEuUepACBTglhYvr/Q2RwMdeZZl2Wmlv6wsOkY/EldU6/iCiWnjqGWKmXk1ZMB+9yP02vuzyCjI0An7A+Sxlp8JOs7NjiGLCiG3mg/GPqs6l9ROfdeASOorflCiVUVJww==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -100,59 +98,99 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Sat, Dec 12, 2026 at 04:00:02PM -0800, Andrew Morton wrote:
+> On Sun, 13 Dec 2026 00:21:32 +0100 kernel test robot <lkp@intel.com> wrote:
+>
+> > tree:   https://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm.git mm-unstable
+> > head:   9598e09f9bf4e5985ec8d079b505fb1de7b47ef0
+> > commit: 0337db80fce487a8bfc2bc5fec807995ba3efbda [20/170] mm/vma: fix mk_vma_flags() failing to constant-fold
+> > config: mips-randconfig-r2309-20261212 (https://download.01.org/0day-ci/archive/20261213/20261213001713.BWsSofH1-lkp@intel.com/config)
+> > compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
+> > sparse: v0.6.5-rc1-360-g56b9aef7
+> > reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261213/20261213001713.BWsSofH1-lkp@intel.com/reproduce)
+> >
+> > If you fix the issue in a separate patch/commit (i.e. not just a new version of
+> > the same patch/commit), kindly add following tags
+> > | Reported-by: kernel test robot <lkp@intel.com>
+> > | Closes: https://lore.kernel.org/oe-kbuild-all/20261213001713.BWsSofH1-lkp@intel.com/
+> >
+> > All errors (new ones prefixed by >>):
+> >
+> >    In file included from arch/mips/txx9/generic/setup.c:39:
+> >    In file included from arch/mips/include/asm/txx9/pci.h:9:
+> >    In file included from include/linux/pci.h:2308:
+> >    In file included from arch/mips/include/asm/pci.h:9:
+> > >> include/linux/mm.h:1047:2: error: too few arguments provided to function-like macro invocation
+> >     1047 |         unrolled_full
+> >          |         ^
+>
+> bah, mips already had an unroll[_full].
 
-2026/12/14 03:26, Chris Down:
-> While working on another patch series I found that freeing memory
-> charged to a memcg while it goes offline can
->
->      BUG: KCSAN: data-race in css_killed_work_fn / mod_memcg_state.part.0
->
->      write to 0xffff8ab1c029df4c of 4 bytes by task 87 on cpu 0:
->       css_killed_work_fn+0x76/0x320
->       process_one_work+0x59c/0xc50
->
->      read to 0xffff8ab1c029df4c of 4 bytes by task 161 on cpu 1:
->       mod_memcg_state.part.0+0x66/0x460
->       uncharge_batch+0x17d/0x2d0
->       __mem_cgroup_uncharge+0x64/0x90
->       __folio_put+0x12f/0x220
->       anon_pipe_put_page+0x15e/0x170
->       anon_pipe_read+0x2b6/0x6c0
->
->      value changed: 0x00000012 -> 0x00000014
->
-> get_non_dying_memcg_start() and __lruvec_get_live() check it under
-> rcu_read_lock(), and CSS_DYING is set at least a grace period before the
-> memcg is reparented, so that doesn't matter.
->
-> Other callers only use it to stop retrying a limit write, reclaim, etc
-> once the cgroup is being removed so it doesn't matter.
->
-> Signed-off-by: Chris Down <chris@chrisdown.name>
-> ---
->   include/linux/memcontrol.h | 3 ++-
->   1 file changed, 2 insertions(+), 1 deletion(-)
->
-> diff --git a/include/linux/memcontrol.h b/include/linux/memcontrol.h
-> index 968789451035..e58506977552 100644
-> --- a/include/linux/memcontrol.h
-> +++ b/include/linux/memcontrol.h
-> @@ -571,7 +571,8 @@ static inline bool mem_cgroup_disabled(void)
->   
->   static inline bool memcg_is_dying(struct mem_cgroup *memcg)
->   {
-> -	return memcg ? css_is_dying(&memcg->css) : false;
-> +	/* lockless, callers must be able to cope with seeing CSS_DYING late */
-> +	return memcg ? data_race(css_is_dying(&memcg->css)) : false;
->   }
->   
->   static inline void mem_cgroup_protection(const struct mem_cgroup *root,
->
-> base-commit: 91c799b464eac06d46db68f7c03fa1d05ee49e72
+Ugh, damn!
 
-Reviewed-by: Hui Zhu <zhuhu@kylinos.cn>
+>
+> I'll slip this in immediately ahead of Lorenzo's collision-causing
+> 2-patch series "mm/vma: ensure VMA flag operations are
+> constant-folded".
+>
+>
+> From: Andrew Morton <akpm@linux-foundation.org>
+> Subject: mips: rename unroll() to avoid a Clang loop pragma collision
+> Date: Sat, 12 Dec 2026 15:52:40 -0800
+>
+> The mm/vma constant-folding change uses unrolled_full in
+> include/linux/mm.h.  With Clang this expands to a pragma containing "clang
+> loop unroll(full)".  When a MIPS translation unit has included
+> asm/unroll.h, Clang interprets unroll(full) as an invocation of the MIPS
+> unroll(times, fn, ...) macro and rejects it for having too few arguments.
+>
+> Give the MIPS cache-operation helper a MIPS-specific name.  It has only
+> one caller, in r4kcache.h.  This leaves the loop pragma in place and does
+> not change the generated cache-operation sequence.
+>
+> Fixes: 0337db80fce4 ("mm/vma: fix mk_vma_flags() failing to constant-fold")
+> Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 
-Thanks.
-Hui
+Thanks, LGTM so:
 
+Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+
+> Reported-by: kernel test robot <lkp@intel.com>
+> Closes: https://lore.kernel.org/oe-kbuild-all/20261213001713.BWsSofH1-lkp@intel.com/
+> Cc: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+> Cc: Liam R. Howlett (Google) <liam@infradead.org>
+> Cc: Suren Baghdasaryan <surenb@google.com>
+> Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+>
+>  arch/mips/include/asm/r4kcache.h |    2 +-
+>  arch/mips/include/asm/unroll.h   |    2 +-
+>  2 files changed, 2 insertions(+), 2 deletions(-)
+>
+> --- a/arch/mips/include/asm/r4kcache.h~mips-rename-unroll-to-avoid-clang-pragma-collision
+> +++ a/arch/mips/include/asm/r4kcache.h
+> @@ -194,7 +194,7 @@ static inline void invalidate_tcache_pag
+>
+>  #define cache_unroll(times, insn, op, addr, lsize) do {			\
+>  	int i = 0;							\
+> -	unroll(times, _cache_op, insn, op, (addr) + (i++ * (lsize)));	\
+> +	mips_unroll(times, _cache_op, insn, op, (addr) + (i++ * (lsize)));	\
+>  } while (0)
+>
+>  /* build blast_xxx, blast_xxx_page, blast_xxx_page_indexed */
+> --- a/arch/mips/include/asm/unroll.h~mips-rename-unroll-to-avoid-clang-pragma-collision
+> +++ a/arch/mips/include/asm/unroll.h
+> @@ -13,7 +13,7 @@
+>   * compiling our string functions. -funroll-all-loops leads to massive code
+>   * bloat, even if only applied to the string functions.
+>   */
+> -#define unroll(times, fn, ...) do {				\
+> +#define mips_unroll(times, fn, ...) do {			\
+>  	extern void bad_unroll(void)				\
+>  		__compiletime_error("Unsupported unroll");	\
+>  								\
+> _
+>
+
+--
+Cheers, Lorenzo
 
