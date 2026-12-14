@@ -1,124 +1,92 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2C92C606A31D
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 02:13:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id ED08B606A31D
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 02:14:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bZDHSk++
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=P0GiCP+c
 Received: by kanga.kvack.org (Postfix)
-	id 304BD6B05B4; Sun, 13 Dec 2026 21:13:51 -0500 (EST)
+	id D40C96B05B6; Sun, 13 Dec 2026 21:14:52 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 2B4736B05B5; Sun, 13 Dec 2026 21:13:51 -0500 (EST)
+	id D188C6B05B7; Sun, 13 Dec 2026 21:14:52 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 1A4DE6B05B6; Sun, 13 Dec 2026 21:13:51 -0500 (EST)
+	id C2D926B05B8; Sun, 13 Dec 2026 21:14:52 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id EAF496B05B4
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 21:13:50 -0500 (EST)
-Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 7306D1C283B
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 02:13:50 +0000 (UTC)
-X-FDA: 85540967820.23.6CC5E5D
-Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
-	by imf08.hostedemail.com (Postfix) with ESMTP id BEF51160009
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 02:13:48 +0000 (UTC)
-Authentication-Results: imf08.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=bZDHSk++;
-	spf=pass (imf08.hostedemail.com: domain of adrianhuang0701@gmail.com designates 209.85.216.52 as permitted sender) smtp.mailfrom=adrianhuang0701@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 9C6B36B05B6
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 21:14:52 -0500 (EST)
+Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 0A1F61201F5
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 02:14:52 +0000 (UTC)
+X-FDA: 85540970424.13.5D3A373
+Received: from mta1.migadu.com (out-226.mta1.migadu.com [95.215.58.226])
+	by imf01.hostedemail.com (Postfix) with ESMTP id D02274000B
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 02:14:49 +0000 (UTC)
+Authentication-Results: imf01.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=P0GiCP+c;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf01.hostedemail.com: domain of xu.xin@linux.dev designates 95.215.58.226 as permitted sender) smtp.mailfrom=xu.xin@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797214428;
-	b=yow5hLcqW3+AQg+e/GM9TyDPK+Oiw9dNJceu/N5a52Ev+6ZQtRmnyoQ53grHxLyav3t0bK
-	fensq2geAPPMRmivrgjC1Lo48ZZH/KsZbMQpB0H9Ei8wz12Kb3s+ONzLFdeywfKqeBOcdw
-	gfA8y3FxxjrL0eV7yIxgCECB57iylMA=
+	t=1797214490;
+	b=04vYWwoR0OuxLxjyBZphpqnVH/ODKRKglTqIdr2DeSyqXikzEIByLpP3tSIaIYE+yGCJc+
+	qF4J3z5dCOEOEG4NUHxLoCjdEYzJbORO7yMag8OtnLgjDi+rsa+WvaNhM+kPjnX6dBQ/I9
+	+EfwQhvaTpGeF8TmUUR+ezt2+nt7HnA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797214428;
+	s=arc-20220608; t=1797214490;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=NSVqUzDrbdvRJ+YgEoPO0xKXvJvTJR0mwrs7hiwUj4Y=;
-	b=4YjQJ9nS+1N9166M0VK2u8/oiQmLKWarUlXNfgT6mnO56bfeCsbbrUBtFN/Y9wXcTTNHMA
-	131tovUSFU7JTk+hOnn+kEBA0nzeKarNXXYRxbO2OwyilUxwgoZzRi+uxE7GUdiVxC7Kwt
-	I5MPUSkT3aCqgS+tXmHR1KYEeXh7MKE=
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=5y1nrJ86/SRArltmJq8WnigT7c62yhBafQzIqxP3IiQ=;
+	b=1gCI1yF1SPdtK/zEPcT/7YXtxTNgFQMkfRFQNyR1ZL6n0I6+xK0tLNmeKFKPZeG3WfTa1w
+	AcCsB2edmuG2elqgR1fNeRvV8qngi8uhrMMUgU7ePjKP29kdggpL9ufm5z9b/OyXJZf0IE
+	MJwEDUfC6fwOoCCKP0IV9vyITpLjqrw=
 ARC-Authentication-Results: i=1;
-	imf08.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=bZDHSk++;
-	spf=pass (imf08.hostedemail.com: domain of adrianhuang0701@gmail.com designates 209.85.216.52 as permitted sender) smtp.mailfrom=adrianhuang0701@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
-Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3b5e015ce05so1942550a91.0
-        for <linux-mm@kvack.org>; Sun, 13 Dec 2026 18:13:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797214427; x=1797819227; darn=kvack.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NSVqUzDrbdvRJ+YgEoPO0xKXvJvTJR0mwrs7hiwUj4Y=;
-        b=bZDHSk++vXH3vDf4YdcI5Y7VcyCKoPCpMTcgdGZoM796ORScPOeiJ9eCc34MRjiDRi
-         10KOB24vRXWjPVa2WD0tOg5P3pdOQLdQYAaJ84XJdCncYMCzp7H5t0Rv2erquBuV7iQs
-         kb7BCzSzYHolh8LoBPORHlAv/gj5atPqiYg/OWszAvUe9CBdMwg1G/vQgi5PE/Uy1DMl
-         I7+FkC+5NcSk53YWM8YZR0aLnUZOlUaR4bCBflyZc83tbny5uPSw7UPacOR0HUN3JRgl
-         tJvIyy6BM+SSI6sXftfy0VXkUXv1PrRDQxcanyIqx7IUtbwHUmMqgJYNLpk54XCGoPtH
-         7Khg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797214427; x=1797819227;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=NSVqUzDrbdvRJ+YgEoPO0xKXvJvTJR0mwrs7hiwUj4Y=;
-        b=pAJUnC+E4IimdoICz+t2bjGn78+g0i7tP+cloNl52SHeUtImWnzHUMtB+OyiR3DyDh
-         8D3wqlZWAhyV1kZuKzvKhxiq4sdKfoJt3h5D0uhkjkZ2An5V7VlMk1Tgdjk8igxCgVRE
-         EX9ucs1CFRg3yOLQzAO39fflwWytfn9OvG/gPVArOCtQ1YEqpkJKh8UwydC1/EuhWUI0
-         kCJsasiqbS+W3BPdT93FjDaTV+baz0lKEXOT8Yf9yMPuYlIqXLMu0hNja2lYyF1ZaH8E
-         bPFnPAxqxd8NkSaUqO8BYCCrdsK2abv/uDVLhCoCriKb6Z3uqRxJjew7X/Vj0DdicXwR
-         yeQA==
-X-Forwarded-Encrypted: i=1; AL+hErHHk4yJp17TOMivELCBSrzfxm3HjiDa1Dm1VFh6ZE8X9dQxBrVvv5HaEF7LKhJVYdFIVLfwcz5bwA==@kvack.org
-X-Gm-Message-State: AB4q+uHYNpPvlC16/MIiYEkFcQPTPdoaWPydCT6sXTpMzp0/v7zgMThy
-	IGDLJol5oT5lEQYaUnBqvmSD7YL/EbMBTJdgkcJX/5xifPiO27uJ4AhE
-X-Gm-Gg: AZFdTZcB7v7WmovtT7nxWgqdmMCWAOpTWFVJACafMuAC6DBRfLOCz9zc/kEWgUF9Txr
-	kUKSrVRez7TuMH+i2vfQVC8/nVczE8dyVnzWDNdM9ZT89b0wLyjZIpOjnVBFA2hxsna0W4MxC3L
-	8GtPDpwWShBqz2ssESVE208e+eP8x351qgavR4cO5cScaMzSgDP4W9RJSo9pWbWA3rPQGg69Ak1
-	lwItR6JVospBK63EcoOEchUhnSNsn9hQ2UDpoEUFEn7ttDtz1AetuNc4o7E9XL5OGat+DXIunLT
-	TIwp7CD+Zku6YCuoTXYqZH1P7kiYpedDSfwTLiGo/UR6xr9Z2t0F+tikzwvuOSgrZAXuvHALRUu
-	UwoKtrHgsR6OL8PGd9YOHKvTtd82Gd/8DQB4ahk2fvI+Ea0wzqGGNlvj4vsf07ucRHfFMSsdkLp
-	sAq2k2Vvz0ALJMHy+WeDhcyMdjpLxumXPqap8jDEF7RTSNLpWLnJeyQmPzyM7hHmwNW6HIXRDb+
-	Vvrr+jyCYhgp1DIuUPGRwohNmhU6qwIZh+iSa2lkqIBmVnCuYXm51Tx4TtgpwF5whohYubyX7ik
-	JLRiJx5gN7c+J4s3V1vSsbvHxDF0XX8dTeJKkQrA7ol3B1bsoH0OgW6C5LnDGw4oXYHhpK14fKB
-	e+/IUGXzmW/Uo/DOkC0yHouEKTYAol6bTPGsNkRCh6DVg+w==
-X-Received: by 2002:a17:90b:3f43:b0:3b1:96fe:f5d2 with SMTP id 98e67ed59e1d1-3b8ea0301a5mr3762323a91.65.1797214427554;
-        Sun, 13 Dec 2026 18:13:47 -0800 (PST)
-Received: from AHUANG12-3ZHH9X.lenovo.com (static-ip-4-78-56-61.rev.dyxnet.com. [61.56.78.4])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf08f04asm13915090a91.12.2026.12.13.18.13.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 18:13:47 -0800 (PST)
-From: "Adrian Huang (Lenovo)" <adrianhuang0701@gmail.com>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: David Hildenbrand <david@kernel.org>,
-	"Liam R . Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Michal Hocko <mhocko@suse.com>,
+	imf01.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=P0GiCP+c;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf01.hostedemail.com: domain of xu.xin@linux.dev designates 95.215.58.226 as permitted sender) smtp.mailfrom=xu.xin@linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=miH5aNzd6bB41ZdcYcwdpSLSMSn+WkLwa3Pa4SOd2Co=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797214488; v=1; x=1797819288;
+ b=P0GiCP+csIwLe4KDL1q3yQQNZuW5n/Zz4D4IrjdajNba5HcVLxEAAu/uxwg0MFSBS6WLi0TI
+ 4yIxDFbE6G+weeen0hsu+27y7QCEl3PPBYGWnHTPzKYeXPiRAftRlySAAW9gHjIFYgZGlkmVE0y
+ qnAivsrhnNMlfcrPNbapMYAM=
+X-Envelope-To: linux-mm@kvack.org
+Received: by mta12.migadu.com with ESMTPS id 0fecc63825987ad7;
+	Mon, 14 Dec 2026 02:14:48 +0000
+X-Mizu-Trace-ID: 0fecc63825987ad7
+X-Migadu-Flow: FLOW_OUT
+From: xu.xin@linux.dev
+To: david@kernel.org,
+	pedrodemargomes@gmail.com
+Cc: akpm@linux-foundation.org,
+	chengming.zhou@linux.dev,
+	linux-kernel@vger.kernel.org,
 	linux-mm@kvack.org,
-	ahuang12@lenovo.com,
-	"Adrian Huang (Lenovo)" <adrianhuang0701@gmail.com>
-Subject: [PATCH 1/1] mm/early_ioremap: remove unnecessary KERN_WARNING
-Date: Mon, 14 Dec 2026 10:13:20 +0800
-Message-Id: <20261214021320.315-1-adrianhuang0701@gmail.com>
-X-Mailer: git-send-email 2.25.1
+	xu.xin@linux.dev
+Subject: Re: [RFC PATCH] mm/ksm: use checksum to speed up page comparison
+Date: Mon, 14 Dec 2026 10:14:39 +0800
+Message-Id: <20261214021439.204482-1-xu.xin@linux.dev>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <89e64c5d-f317-413e-9fa3-9b7e0a7f0f5f@kernel.org>
+References: <89e64c5d-f317-413e-9fa3-9b7e0a7f0f5f@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: BEF51160009
-X-Rspam-User:
-X-Stat-Signature: 6wj98cora7t3oxihqiamisa86iqniykc
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+X-Stat-Signature: m4h7wxpkcrnyqc8xbyyq7qpgp96qg5jj
+X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797214428-380485
-X-HE-Meta: U2FsdGVkX1+kRsCsU6nAz5uhejGM3YBvD44QVZjkFD9lkF/22kaQxKZTfdkxiwOmvCTz4xdHrAcfeEWvUvv9HHXGZHh+eKYgRfIPOS27bOh9apna950NyaY8pZkz5kQ4nSvHgPTwHEHQSFvJc7Ylp/4kXf1hdMDbf+bi7o72k5YoYzD8h9m2QKqntVwPhBS1NOZUzclEVbzVTu9UQDnsZEbJY/q6Zwc3b7uqnftldP7phenXqsvVvPfIzFCrzOYdMTfx+uW0okUb8VCQQvp7sIY4yqF2QFuxQ7V7H842klRPqbPHizI5ctVG9ovah4IDd9Sbn+0U+gFThAUbShMOBLvNDiHueU+thcqpjg0owT61WJUtnW+Rgc7+vPvImyHIbbk24RR10PPycVJVStUAB6t7RoJ+udVmHS4VMlYdUSLWE3HjAw9Keke6+KfKyi5x2uzwsHXV2JcaUSamPCZBwiwPjgzHQ+dQtaKNe3b/ZlNE+087ic4l4/KSD4BFRD2L/6iGVVwbZ67ipytJBkURkTyS+TSE1LXF2002Hq1E2JCcH9foCyj4fdT/f71HyWF0icI/7TdSJY27pzIHyDxCVmnQWJMddzc48uIDFa90hTrwOeeleYJcb8EsjXOfoH5fSRHuF2InYPNecgmGi1y0rfsl8rjPzKSnvpAHmPIqfSmO8WD97FG8FkHzgGQ6JImfeZ7J1bDmz0pzgGhf8iyWo2BWATPplGoA/DHbDwtnnjTszd532s7fB+/Vj/3jJMuw7oEGZZB5wuR7AZMWyrOXRi6nnudCWmk2UYEeGhLx5u3NYtcSQqU2/gIKGnIcymrfonlriwaITM5yWLsLOehRcaeGlW3HgKwi1zKGSYr239Qb1DwsGscOPYUR0/8qq8+r6ESXBKa/cqMmayWf5c9P6CvOGqDlDL6ZRaWTvAIF8w57III9ZOX+8b4WrJvtozVcXDnDellBfebjXmP73AT
- ylutO+JE
- VOaR1VWKnCYNZoO2JkLMiSfybpEU3EWCafoU7r9w8QWuT6KcBz8y3frw7iI6JaI18xYwoZso8XqeN3+DKBlNO3KRqZJ0d2VuNgIo1ghi9V/u5Rqodxc6zMFw+FmLD3WqUZH1IrZdf7y8zHNa7nymAi8Svq4StV/G/l8G/NmDSV8x6jbrl/fPUmSj0QCQgRAGxSe5hEVWowknT1kqSjmtdASUjw8eex14K8fz44nq9TAzGjAmngINlpXvL552phnb1sPwxdgdYDjFOIhyyiSrAUOIbZinlQH8ZsQf6Vuo8uxr3hjMplOWolrj7nsmhbCIbKRaH+1EYk9PLTlWt4b5KZ8hszCbyYLd0p9DPxCRs2A/ZJ5rKwYWzV67BjHqtutaH+G4oOEDXoF4BKZVB4U1W9CpPLWPpL8opqAertWxp1SQpQrSFicWcJluc/NRuuqq1vSywbQZXxyED+Wd71phRD0NNlLuE9t7tjR7OFeHjfKumU2WbuUMPNZa0xhEiVARO2HbloTRMXfVfzjql8Ld6gn6fsC4Fo5otVjDNQ9KRlkXV5ggQZ6QdfjEabaA0BY4DlY7IQHMWSm50PDMY5hfRRpKi50SHt90TkcyM8PitkrN0GCgcp4T7hrrjGebSCRcvgRKk5XKuRWxrJ1tpyNoPADiThaQc6zETL/cBL2gX3osIduo=
+X-Rspam-User:
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: D02274000B
+X-HE-Tag: 1797214489-46009
+X-HE-Meta: U2FsdGVkX1/950Heqio+5GEnYHk7FUbC2h69ebXj9nE6Axab1FFIDR2pXg0hIXEK6uctQQTRAzAmQzX3HuBcWo1PhE9G0HTD9MTvX50b/zJ96Z34OJDiqvdVQ7CC817499GgqAkYmNbq0veCp7tOisf6/sygfFXOyGg4YGlwC2zKq0bSb8oR9tMQnzMUK66JREQ/0+1RD7TSNVvJ7ZyPmN35AjCyAOAo1oUyJQZWgrmrWYOFvU74zz9jCH4Qvjg9DaZFJucdZrQZ3N0DwNAVff0Tcg5tshpXthctDz9xhnhs/1T1RNcp9heuzG9o0R4DSWd2ISQrWeP/WpDgRy+MZ7w5LJaIcIYwp26KdP2faahU7JB7+UtMCHVmpBdNFmPLkKDO478AK3oMB9bIw+ofB5Bn5OWP7x3RXK7v8pWYlh9Pi5be2jaPgMnEQ8N3ylI7hTpEYdwdbZSrQdmOVa7fWLTaZmlskaORwmPKSmYmlMT/27VUKclLRH3BbndAUhNhJK7ORjNuzpXrLq2BvQQgt5UAy5R9knYyXTTXYY/W+gi5dR9bsmQFb/U7I0YYJy+YdndlrMwqVFasKuMOLPp2m5IJEuc9ggcAjdPVQNAbihtD+H83DBkbzl5k2N6erSOqFiOYXIu7GC3Nq4xqxdvTk3JpCwqcMVVBgK2/kLVM7NPq7iH6WXqihba9W5kqZSddAYhoMiQbzj1U+b0vBtj7axOFTLbRF+GxDppRCK1XMQvOQiwo4iRli2vi+OawrXl1M5o2ECxXlVgiuoM9NMSqkNrgkWrUVuaUoDiYJjwQ4tCg+6mT1Jdr82yQpPkkcI1O3Rexypk+DW4y9Cvipd5VAacWWY7KU7yEqvsvcmOgOC1mglAd4LAEuEh+3txqQRcAADIgXLa4AwYzLGZqAX0R0caTdFjZLQiblSPqFNkYE3VitXetdxGAwpNNVxAEdoHpPyR/zYXCTun+2yQDcHm
+ DZJNm+YO
+ /6M6BvLzve8qemV9vqpuX1Ybd8Uv5CHvHS2qigSO0+uPH0gP33ipb0vlcN3MeQCd7tpHMgZ7Ww7dLS3PeMAeh+DW7Flsy+OMVbPNL3of59hdySeQkAsNjmpz6hppTEPo1VZhCTS5x7BbcoX0Cyea9iFsTwphkq6IbGUTwTdSos3aYgAbNB6+rZkiuI6bDgkEZSQ3JsVdhoH3p1+xukc/STZoyWT3k7ObAooEdYGMUXnrKGcLMzzwqo9ggnrO9U2sWomTtB05DvI71Frzf9sARG8HXGe4HUUFjnbfeBmlfOhl0rSjSh8cEu+0jbM6rXzwfR5ZAIywxSbk/tvQU6tz37YamoJCcOszAsCvxhJCY2ipbRKcA0f6jPPjtHsg6FDQGd+qcs+5ff5WedPp2TOvhgYa+uoNaeaskcfQ9gZWrmsMSOJV+xRHlgabmDg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -127,30 +95,83 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-WARN() already handles the warning log level, so explicitly
-specifying KERN_WARNING is unnecessary.
+> >>> Configuration:
+> >>>
+> >>> echo never >  /sys/kernel/mm/transparent_hugepage/enabled
+> >>> echo 1 >  /sys/kernel/mm/ksm/sleep_millisecs
+> >>> echo 100000 >  /sys/kernel/mm/ksm/pages_to_scan
+> >>
+> >> Given that the default is 100, and sleep_millisecs is 200 ... and it is known
+> >> that frequent scanning is harmful for performance, what is the real world impact
+> >> in common setups?
+> >>
+> >> IOW, do we even notice / care?
+> >>
+> > 
+> > As described in the KSM admin guide [1], the default values for pages_to_scan
+> > and sleep_millisecs are intended for demonstration purposes rather than
+> > production use.
+> 
+> Well, I argue that
+> 
+> 	echo 1 >  /sys/kernel/mm/ksm/sleep_millisecs
+> 	echo 100000 >  /sys/kernel/mm/ksm/pages_to_scan
+> 
+> is not for production use either?
+> 
+> > 
+> > At LPC 2023, Stefan Roesch described the use of KSM in a production workload at
+> > Meta [2] and presented optimizations such as Smart Scan and Advisor Mode, both
+> > of which have since been merged to reduce KSM's scanning overhead.
+> > 
+> > This RFC proposes a complementary optimization. KSM already computes a checksum
+> > for every scanned page to identify frequently changing pages and avoid
+> > unnecessary stable and unstable tree lookups. Reusing that checksum as an index
+> > into those trees can further reduce lookup costs, lowering CPU usage without
+> > changing KSM's behavior.
+> 
+> Yes, but the change is not completely trivial, so we better make sure that the
+> change is actually worth it in practice.
 
-Remove the redundant KERN_WARNING argument.
+In our small embedded device use cases, we actually configure KSM in a similar way.
+The goal is to finish 2 full scan rounds as quickly as possible and then stop ksmd.
+On embedded devices, we generally don't want ksmd running continuously in the background;
+instead, we trigger it during specific windows (such as off-peak hours) and expect it to
+finish scanning rapidly (e.g., within 1 second). Therefore, this patch has strong
+practical value for us.
 
-Signed-off-by: Adrian Huang (Lenovo) <adrianhuang0701@gmail.com>
----
- mm/early_ioremap.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+As for the patch itself, my main concern is whether the union overlap between the
+checksum field and struct list_head list is completely safe.
 
-diff --git a/mm/early_ioremap.c b/mm/early_ioremap.c
-index 6215b90dfef3..70d63b7a0c18 100644
---- a/mm/early_ioremap.c
-+++ b/mm/early_ioremap.c
-@@ -99,7 +99,7 @@ static int __init check_early_ioremap_leak(void)
- 		if (prev_map[i])
- 			count++;
- 
--	if (WARN(count, KERN_WARNING
-+	if (WARN(count,
- 		 "Debug warning: early ioremap leak of %d areas detected.\n"
- 		 "please boot with early_ioremap_debug and report the dmesg.\n",
- 		 count))
--- 
-2.43.0
+> pedro@fedora:~/tmp/linux$ pahole -C ksm_stable_node ./vmlinux
+> struct ksm_stable_node {
+> 	union {
+> 		struct {
+> 			struct rb_node node __attribute__((__aligned__(8))); /*     0    24 */
+> 			unsigned int checksum;           /*    24     4 */
+> 		} __attribute__((__aligned__(8))) __attribute__((__aligned__(8)));       /*     0    32 */
+> 		struct {
+> 			struct list_head * head;         /*     0     8 */
+> 			struct {
+> 				struct hlist_node hlist_dup; /*     8    16 */
+> 				struct list_head list;   /*    24    16 */
+> 			};                               /*     8    32 */
+> 		};                                       /*     0    40 */
+> 	} __attribute__((__aligned__(8)));               /*     0    40 */
+> 	struct hlist_head          hlist;                /*    40     8 */
+> 	union {
+> 		long unsigned int  kpfn;                 /*    48     8 */
+> 		long unsigned int  chain_prune_time;     /*    48     8 */
+> 	};                                               /*    48     8 */
+> 	int                        rmap_hlist_len;       /*    56     4 */
+> 	int                        nid;                  /*    60     4 */
+> 
+> 	/* size: 64, cachelines: 1, members: 5 */
+> 	/* forced alignments: 1 */
+> } __attribute__((__aligned__(8)));
 
+To Pedro:
+
+Could you provide a deeper analysis on the safety of this overlap? I will also
+take a closer look on my side.
 
