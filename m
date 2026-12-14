@@ -1,128 +1,140 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 34D1A606A31D
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 15:19:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7BD3C606A31D
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 15:21:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MK+8nG3u
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vhbrQpOI
 Received: by kanga.kvack.org (Postfix)
-	id 4B5706B05B2; Mon, 14 Dec 2026 10:19:11 -0500 (EST)
+	id 861A76B05B5; Mon, 14 Dec 2026 10:21:21 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 48CAF6B05B4; Mon, 14 Dec 2026 10:19:11 -0500 (EST)
+	id 8123F6B05B6; Mon, 14 Dec 2026 10:21:21 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 3A1BA6B05B5; Mon, 14 Dec 2026 10:19:11 -0500 (EST)
+	id 701186B05B7; Mon, 14 Dec 2026 10:21:21 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id B441C6B05B2
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 10:19:10 -0500 (EST)
-Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 3DF53140E30
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 15:19:10 +0000 (UTC)
-X-FDA: 85542946860.30.AD49948
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
-	by imf11.hostedemail.com (Postfix) with ESMTP id 5C95B40013
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 15:19:08 +0000 (UTC)
-Authentication-Results: imf11.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=MK+8nG3u;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf11.hostedemail.com: domain of gserdar734@gmail.com designates 209.85.128.46 as permitted sender) smtp.mailfrom=gserdar734@gmail.com
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797261548;
-	b=nQR4tKsMso35t5KQ4Nx6ZYXUs3lGaNvimIf3/zkdF7//ekoJr6Tp/7SxlGbu2GX6R6QnlU
-	t+mGyt61rdW7pWx50cuvsqNTBZ4WMKLtlGIi1jcoZaEez3iqX4dPmKYU/kr/D12FwF4PwR
-	tpDFlPDZNdD/eyMwurtSqxYoKm8nFjI=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797261548;
+	by kanga.kvack.org (Postfix) with ESMTP id 450D66B05B5
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 10:21:21 -0500 (EST)
+Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id D5B2080CA7
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 15:21:20 +0000 (UTC)
+X-FDA: 85542952320.13.BA3F3A2
+Received: from mail-lf1-f42.google.com (mail-lf1-f42.google.com [209.85.167.42])
+	by imf27.hostedemail.com (Postfix) with ESMTP id E9E3B40005
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 15:21:18 +0000 (UTC)
+Authentication-Results: imf27.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=vhbrQpOI;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	spf=pass (imf27.hostedemail.com: domain of gserdar734@gmail.com designates 209.85.167.42 as permitted sender) smtp.mailfrom=gserdar734@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1797261679;
+	b=fo6DwDjZmmJJZWMapEBVUX9lFdrNgqZV7QY5LwGgnMXVNDjQe3LbpEyeSyPx4Ai6FocheX
+	9M/FLtajXKevtQ2nrmHoVIMOe//xo+pz/J0MSgS7PCRBxJ+77j1xyatTObHhQls7J7UWFQ
+	532W2PM0N7OxWRc59ueNlDje4EwdM3A=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1797261679;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=IxM8ywHjHoMsUsMY52XBFAjW8ckDqUCNX2+3H4m5pMo=;
-	b=apG+cpdl7IvM2UTmO9sd+wwBjgKA8pED8joGd00KywQAEPzE/aKC3xu59gRMgtgFU/g/zB
-	J2Koj8VhLXmdbg9dZrA5L9kJLGg+ZIRIojIL41sl42NKxNXTLX4Yvho/2gtEy7W6TAxXi1
-	1JwrQwtTbaS2RLH6n0JHGiWNNnVuMbQ=
-ARC-Authentication-Results: i=1;
-	imf11.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=MK+8nG3u;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf11.hostedemail.com: domain of gserdar734@gmail.com designates 209.85.128.46 as permitted sender) smtp.mailfrom=gserdar734@gmail.com
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bc2f602ac1so22384155e9.2
-        for <linux-mm@kvack.org>; Mon, 14 Dec 2026 07:19:08 -0800 (PST)
+	 content-type:content-type:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=bp7o+shcPBc+mjfoUH3BBMCYbBI9N9tOIs4L2ntut+w=;
+	b=ifnFPAvroQJZcuVUpYuFm5V7bTVUnnaaaoFcVAWMlLKPwOrZYLH4zecPyYDsjJZV/W4IBE
+	5yMBEAsy17GZoayjzmLnLv5tiymHbXW3/I5JiR8cmAmGAcFwLtQSd+EImpfBkN6xelVakz
+	tT1T08VbaI5CbQZtv7PORNbND524mA4=
+ARC-Authentication-Results: i=2;
+	imf27.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=vhbrQpOI;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	spf=pass (imf27.hostedemail.com: domain of gserdar734@gmail.com designates 209.85.167.42 as permitted sender) smtp.mailfrom=gserdar734@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5c0a520df2eso2403194e87.0
+        for <linux-mm@kvack.org>; Mon, 14 Dec 2026 07:21:18 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797261677; cv=none;
+        d=google.com; s=arc-20260327;
+        b=RZlZ0qO6lVHGbdXZg7Fn8LkmufLugzkDYMPMOTIVn+1fMO5pkHA6sTqtwVoarxfrrY
+         FXzSJGfceNEuSYUK/AVfqE5FwbZ/JXe6xvOESpV3+levwKt9jWFjsiQFWnZZdIohnDO+
+         Yd7iOU7uCSMMS4t0rwzuxA98kcr9yWbCdY+cjKhjjCQBoLfKPkm4phGEgEP5935TKn/H
+         CB+PGszULf4HoNcyEVVbvch7ILUB51mo+S1M+7dPgEUmu7lg76ZssTm1Fk/2WIiFyv2a
+         4tMpBq5BiUYJkNXfYDYPTkWU6OVMs+wUvjMBSGtwihEmAhXXjTGbWxGagf6Cjag66GZw
+         yI7A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=bp7o+shcPBc+mjfoUH3BBMCYbBI9N9tOIs4L2ntut+w=;
+        fh=ePaN0TBHeOaNTMz8b96Ujc7mp1D1+N96BAC+EJRD+Ac=;
+        b=ho8weQig6gEchkDB0kUpO1lZeSAcps2Hztdw0/3R2viLviQoZjjY86hPm2+5YbFj3j
+         nSi4PdY8ROLirI2MMTQ04ngH0wRGPMlJqp9fXJHYvJBSZtIMuyNna+U0A565L7toYaSt
+         ar4z3CrEq5f3+zcMvJFkaIruVSuR1rO37Jo/pK/z/BTguQBpCWBTNGvcueZjCkFRG6Fs
+         M8IZw7tHLM7j451cKFrR/ANCXGCi21dyVmvvSWIDllm3lA1uLy+3+NYjAhSnaKTBzH88
+         i2vbKgj3/YXZ611+VSgrCMQHNwU5QPxAi0vTPnoPmWP9k1pzbus2BtBFfezzCWChquH6
+         dBvA==;
+        darn=kvack.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797261547; x=1797866347; darn=kvack.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IxM8ywHjHoMsUsMY52XBFAjW8ckDqUCNX2+3H4m5pMo=;
-        b=MK+8nG3uDKV28JJRBxnnGo4JNWYqkllKgcE32vZc5Afhv32nSdgXgpc/couzXQ9PNr
-         MxWxCotzaTPsyoUz22QRqx5DrLrqs2PziSTqNtEkI3lBYKATa/uBmiaj1oVQs81ApTW+
-         HoraUxailR5+ilIGnIAdTUMDqROG3bRorjaba2IPHROxfWeV9Nr+TtqhCCM1mTkCQShh
-         tKD7MbqCQyplnBEBb6VQnXV/xI6+GDGy92h9/Z/obnEX3jqq3/kHIU209nBjkJQAGzqj
-         myTvqzLBAtLf4TuJ9exEG89EqnGYzOrN800HO6aUy+E+cYlasyy0eqiAAWQaG8iZZe32
-         5OOA==
+        d=gmail.com; s=20260707; t=1797261677; x=1797866477; darn=kvack.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=bp7o+shcPBc+mjfoUH3BBMCYbBI9N9tOIs4L2ntut+w=;
+        b=vhbrQpOIpDzHEZhzo0pevlgEUoGWcDqzNti3rzKeqPTuvpUVCt0a02QNl0fjfUPfz5
+         oxqEvU5950+GC/bMekqZJA0gGcYHKME/G/Sm8lMUrzql8NFXiwSNmCI3V/SH2kRa2SBU
+         bEm1RFzwWKzzJsQZljOYnQ5VH1x2Vq187DrQIjm31SdeYUe+XLdDe4p542E5/zLxGaWr
+         ZMOINTEOUZpudao0rajy55Dxb6b+70UHAsSkhJ1Dhoq5iMdWAJwvvzRdUB5zMaw6n6XN
+         b7gT0UNo1m+dmNgPFJOb54ibxdbugcQ5JI923ddImRWW8O/mWIyHpx2/63HX6DiDmG2b
+         diPA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797261547; x=1797866347;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=IxM8ywHjHoMsUsMY52XBFAjW8ckDqUCNX2+3H4m5pMo=;
-        b=Ho8EkJgDncj9I28jMS/COGEYmTNNYteLaQFI4gDsdwuZBcYe5CSo0H6DgXB8/MD/15
-         72tqi8w4raHs1gtInZ2I5hfrD5oMfu7EBjSdZmGKWT0saPzU3gWCwoD5Y6BIKHj2PbXp
-         EAMTgB/FKNiyNqA3BzdyUlvTrVZcTK7oFN6bom0WctUZfELuoor9nMU0tC1/ExY8dLiW
-         QTROVEYf+n8phK0kXEodY75OCaoYScNsZmB0nq5O28LC+oVT2s4usDQqcRvXr3eoye5b
-         dMV5C8MonZouOqPLpnyC0EX1G9fAAX/ekOkRSRYRe9kMPWoA18LOOnVcF2j+3L17AVjz
-         pKHw==
-X-Forwarded-Encrypted: i=1; AL+hErFb/MKXkKrjPErdKkQd6SC4zYC6hkYzo3ezXr0pC77Y+e3ZdWaT3ydiaIu9vs7yJzKTMRewJ00/Xw==@kvack.org
-X-Gm-Message-State: APuU4Z+fgkmsIfEQ2BHWQzGW0fUrCcDJ/kLtdyJ7AxK8cMuk6dNeECv/
-	H8sTeZ3yOyQ9uaE+pDPmvraqaEt4TEPbg06rktdtyT/cOSsyHtcSJaJ0
-X-Gm-Gg: AZFdTZeJtyKPUVrQdIZVIBIdqTJ3faVEPm6bfRx10vr/Of40q/3bl/7vwlygYY21zs4
-	rGdbt7FYRH1I+b3sB2Ss4vXDJIUd+ANyuP8612nJbD74H5kEQdRynrZhp42ThjzpPfRbnvKx7tJ
-	XKRCf3c7n68UnS9/wQbqV+fo/zaa+EB7U55DVp6V388sURZWv0lxIuGTZBqrvliDyMjVHEXCGGj
-	1RNxlqg3RIq53uRlTD9k2DdGZBF8++gHUwCbEqZfJllFRqa/Puscp8aizamIyaAdfWlF5Zxfrsh
-	92vGNqhXzR9/wOB7VbbGAcY1matUfgkb1adU2kL0QSUHp62cmp8Qb+8lhZwppHJkR7UZQqI0HTc
-	zLaC//Wl7O0t6072vh3lxQuuUr2BNtIrYf0d957j/MDHEyLLA5nt98+unwkotovkd4/1z6lqvtN
-	vqziS5T7tHnAWWWEpBvUnFDWUrMNnrdMGwLU8Xf8okRc4ZRRe3CT6pwWdWoAXFhfdrzQSssqYin
-	1pTwL3ShrIcSABadSePRU4194dbyMVNYFb+ss1auNBFzUl6eAhqQFsDC9a+VkrF5ZE3N21fu06E
-	csJJNILzd0BH5rs4df+24seH4CxHIytQMg==
-X-Received: by 2002:a05:600c:c0c8:b0:4bc:36a1:e30e with SMTP id 5b1f17b1804b1-4bc36a1e6c9mr89700295e9.31.1797261546646;
-        Mon, 14 Dec 2026 07:19:06 -0800 (PST)
-Received: from cachyos-x8664 ([2a02:e0:e207:4b00:f195:ca02:644d:a7a1])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd88439372sm16449515e9.1.2026.12.14.07.19.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 07:19:06 -0800 (PST)
-From: Offihito <gserdar734@gmail.com>
-To: david@kernel.org,
-	akpm@linux-foundation.org
-Cc: Offihito <gserdar734@gmail.com>,
-	linux-mm@kvack.org,
-	Zi Yan <ziy@nvidia.com>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Nico Pache <nico.pache@linux.dev>,
-	Ryan Roberts <ryan.roberts@arm.com>,
-	Dev Jain <dev.jain@arm.com>,
-	Barry Song <baohua@kernel.org>,
-	Lance Yang <lance.yang@linux.dev>,
-	Usama Arif <usama.arif@linux.dev>,
-	Kiryl Shutsemau <kas@kernel.org>
-Subject: [RFC PATCH] mm/huge_memory: skip huge leaf check at unchanged VMA start
-Date: Mon, 14 Dec 2026 18:18:43 +0300
-Message-ID: <20261214151843.292318-1-gserdar734@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        d=1e100.net; s=20260707; t=1797261677; x=1797866477;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=bp7o+shcPBc+mjfoUH3BBMCYbBI9N9tOIs4L2ntut+w=;
+        b=MuI6BumXxwQw/ZeVHJ9gD0hSuIaRH1/aVuXKoybWcL96GuuRkrDK3cKa1124LkpWmi
+         KlS2nyb3771rq/wwWqOaZx7LS9fszoVi0MGURTaR8M/c+7xuYX1iqm90k5sL+8CPJO+W
+         juxouf7NWeM7zDLvZny7Auy/2IAUUqnh2kbB+kwNJeFmEXH8I4e/JqkgoIvpRgfdMp5I
+         xPF4FDQoPD7qgW0t7hnppOYIiTRxqJxHQ8w0Kep0MFUnygWpA9HMc3Cj6jka/f3Zvewc
+         4x69pzyRV+mh0cHhmW23PHqd7szkCHtMMg0SLxCnN+N7eEUfk/AmPNbn+JucjO8LtgXP
+         lhpA==
+X-Gm-Message-State: AB4q+uEkdPgRpmm/vSScC76NgQAKzmS6DBVpt8Oktr/Sfx4sdppEiolp
+	E3kwh6nu0mgFAxnTlM6Wj8Rejx8gv/AvL5cZMq0AsOqwSOgV8XBb20O7kT6a+8omQMjxSu24tYC
+	zzuJWwTlkShsP539LuGHIxXj56CtMMtw=
+X-Gm-Gg: AZFdTZc8oQXAuQ5OK99qhGvTuI1XJREGAlw0kq+JzVzrWu8+itiI/3s8z16AY2uFO6b
+	YFPZ9ZgyAtsxUT0xE2RUgtz3PpiXxCwwaIg0hI2StRIa52t64iZ15EgcEryanf/7/GGYtxT0CKY
+	9VO7JbZJq9VetvtshbJscmYUpdN1cIi2gnDB9xLrPoOz+tzCUCkAJDd5S/uvi27ZJvCKf7aAyw5
+	vsk8ZEGebSeyYRRkSJwdFfZdYwsGx56nLYQ+uQG40ue9oxOC9kuSmGMbSJwUFHj0VcVt33piNKp
+	HI2ElY5+44DOb8FFVBSGSSqF9/2U+eMdciYN/P+k0Xz+Ff5KqlddweX8tkxKPFbTEBw6cl/CmD9
+	GVVD4eFaivSDMuU0aXxBVljJgGko8KMjTIDcZ9WiiHzu5oIUE8FCsvWdwCA491eLzCsAU
+X-Received: by 2002:a05:6512:a87:b0:5c1:ac31:b13b with SMTP id
+ 2adb3069b0e04-5c51894fc5cmr1599481e87.32.1797261676691; Mon, 14 Dec 2026
+ 07:21:16 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam04
+References: <20261214151843.292318-1-gserdar734@gmail.com>
+In-Reply-To: <20261214151843.292318-1-gserdar734@gmail.com>
+From: Serdar Gultekin <gserdar734@gmail.com>
+Date: Mon, 14 Dec 2026 18:21:05 +0300
+X-Gm-Features: Aa3M54qklmGlzNSmDzCz06RjJgTIe3GNDgp9DR5z2BFQVWSwb56_vI7RPt1t6hc
+Message-ID: <CAE6xtyq69mg_uO+Q5e56VCLFbJSyu4nD+m6vKdGm+ZdAw969gA@mail.gmail.com>
+Subject: Re: [RFC PATCH] mm/huge_memory: skip huge leaf check at unchanged VMA start
+To: david@kernel.org, akpm@linux-foundation.org
+Cc: linux-mm@kvack.org, Zi Yan <ziy@nvidia.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, "Liam R. Howlett" <liam@infradead.org>, 
+	Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
+	Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
+	Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>
+Content-Type: multipart/alternative; boundary="000000000000cec6bd0662999775"
 X-Rspam-User:
-X-Rspamd-Queue-Id: 5C95B40013
-X-Stat-Signature: eu8tj8r6x7sqjj5wcj3zz6bdtyjntjb6
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Rspamd-Queue-Id: E9E3B40005
+X-Rspamd-Server: rspam03
+X-Stat-Signature: ck8nkzxtmcdayt5njp9ogbt1kbkqa7ny
+X-Spam-Status: No, score=-10.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797261548-590416
-X-HE-Meta: U2FsdGVkX1/MkqvS8VwLVDd1U5MxmCUaqBAYPNl5ge6k8oGERopnveCgHa5Ec1tneRMnbJ5WIvq2dYo1CVXgdXriSEhGpk0LHAR6U1zm2FQO+nl1hxJgHw3K8TI52nghgtmZVZ1zyW2hJ82S84jkc9TE8zNHpLrbKReQdtlHe958OPg/RZtpOCOWRuL3+JPJRf56HGSeHUZ+LcbgXrGCFEqSafw+sbDuMwmMfTSpCTVF8rRNXqKsZFCd75ir63aBjpQYGBnTRDpxyYpWbGx0hOAXvQt141Fo00fNyzsuFpLrb3R9ywrvCNcy1CnzZuK2SZ2q/AM3TyJyKHEyqtvHsuwhlShDOw6s0TZXFAdASWDWpZDHtbEqyipk5wbUNJngSc5vmGSY70HFNLctRsrYC5FhXB7VxZX9rXKaJ9XDRIZvT2joO+ny5VfHrzEFygetFNSIzSsg0SS4Cs46T8BmpUEo2W+6QhdeZdfGqzXXYWx1KkUJkCEktNiF6M3VuvcMOCZsq35kRO/wyI3NEaEnahfDSEbIQdKj3kJRhA4lZ1cB95CUGlTv9KExLeUEjhgeHqJK/pr79SVXuPRwZ+uoZKIqf9m8o/5Sw+XJe4ev8Hur1p/18HWu/RlNbFMa5MhHXSTnI1jGvbnt8YVRAWo3pkmsuz8y+ymBzbeyZX1bCCOLPvvvDC8F9lhOfx1fK/ckFASCgkrdEAFw2FbntYmUmzckJyucIfwiDGnJxc75Nd93xQl5dzeuAj0qPxFG1vgNMo6ESYQsymtNoX5fB3YYkY9IOvSCAqqTx81JYQlCGoBlimVkGfu2D0aP/0T59nkgzmw80EcGExpvQbQzpWFIpECSVPM4xfGU9W1x3TqYXXVqejm3tUZqOZ0t/tZH787tOpC6SZ4CmFfrkmeY3K5XTKWmdSkcuYoOd2t9dS2QvtMG3Kr8VA3q7WQTBZjgsVvE78UoEmrWllfPWR2Jl+9
- AEvQJNQ4
- QxUzulzrhTw1Fcz+9FNex5XMLzGrLArbnu4WZjwBsOsCJET1907tshhH6nMNbaTnDC1x/qqpIm04gKSQRWVNVpjBMiKxPmqfflrLbMAtMbWWt/4tdR45fiog7KK7mNExrjvAANq2uCEbxQE/lRXmoMYXI3G2Kidoxo0iPOgX0i4ss7iAJp8gxcM6SIwRaMXqmNruOHIMOoMe5LLMT2sYhLUBwXXuaSr+laWnnKxYIHVAWixul5WM/bYjazcdsakD+7k1dY/XX5EjA5j/EJlyhPps0YDhvDIfo5siMhowN5uzYxgAdHk+EbuJ0eCDsbOO/2RbuuLR7QsZS89kDEQ7iWMphjFz3zE1V65pJLYI9HZ/seRa7CUQujEvcK4L/Jtig8Ro2yj2Ue6QQuBJ8kTO43fdGLXdy+SY8Yqh6PmNXLFQhqUvSKQ91tz/e26h4cw2EPH7NTKujUa4mPR4RNs8OCeKR2bQe2suacLuN6lzjpbHGCoSgrlG2eeNoCln4Kc4uGsxTOV9B9QH22RnlSIPeVa9CF4OYVj+eYDW7Gr3mgolZT09+EbnZBWVzugAJ5jN3A4yyM8oRMpdCQz9K6+2P8tDRpoohRtWWeOC4yRRqEmoCuUtkDKmns7fi1uKGc8yd82eIPbnXMZhmkTD9W+saFYU1hZzeCzXV6A/ye3frggsDN/mqu9RcSCKa5Q==
+X-HE-Tag: 1797261678-568231
+X-HE-Meta: U2FsdGVkX1+J741XpToAWvHzsPFNQLWtgP4tsuR4dAe28U7Y5yLBvxL1uyh5/hbkiy/wVbsDONy2ywHWmjuB87dXm3X6gHrxRcunfXXfCtFkiwmm9dnwbySml+J9B31yPs26FHinZQGwHT7Es9+dovefslv1lBJxvRE2wLbcRDR0+uEkw3VJc8DU4yYmiheViTPs45XQli/kwF8K33omKzXAGjb5XVZK5TLu/R+Y3aKRM25Q/VF0XRW1RfycM6xTHanUTaTUzJrIfpmcWoxoHafBJ0ZJNxbR6CeFFbSS8Oae36TxVLaSwQsV71jaUhmaxsI/ogD+PU2atEzxVijCUCwktoEGIWZ+TldW7ADrN9xUcnVPgov0wUaYm/F+sMdadYx8qnrMBNIuSGEc1Q9tbu8o4rEID2eya9N+shN7gnAIO157fv0c22GLRgztOsLbDA+ADO4i+srox86TA9bT2v1GMf08yRXBFAYrpxyQkPN6sq73+kBUZbYtxEeIXyrbCR82oO2dqe3kUvsktqaCv3jjRNA6sMLeD/VLTulM9ZE20bmWsTpnyoI0UKAq+qCpc7fmkLOiy7UPKJktK89AyuWiUlUOulV3qQGrK/9zzxG06dMKJ+T52an2Tkq4kqBDaCVnKKOKFHn1WIe7YLsS71ngRvENK2V+zXJEsytk/D07wQ1UDxzS5w1NFOL7GSr5ta0nq//dkUUJ+RQ05kwmPGi8oxH3FQks4bQxGCZvSWCzRorh1GYZ50APa+TPfjYgSyQgp4iCDpUFPfv57NOmmLUFtywJ9PqPoC38TsyWnLXXkXXPUn4J9VAIbfLzHDELl3wMh2xuS0ubp79FlKbeFNcWys5YofwaW+BxA1+FAsbCyWFapQ3WbsFNJ/L7dmn49BW6filcmas1uWZIOYJkwr34OqZrNR9XpXQzGecqka/22SnNyAzTuoTbl0AasA8SPSGd0d/S5USjEWvtQTm
+ NL5rwl1p
+ +eVKwOu3JsMi02myl/pogl0Fb5XucGh8fGz15poXTP/Jz+ztwygOf3KcY8zt3TdWpiHiEgFQTfQ43xW6kVpZW7FFAxNQlnTwVCQ4L+1ZdV6fH/qUfJVv5uFyfewlXj5iR28He7N21zXgmaWjC5ra/+pkax1DwWiVJ6kA4PGRqPfowIuFisHjB5EQQGhT96KV/oDPJVYWCxf214f8/DDHecW4GIAbDZsVJPCPe7JNud1wEN8GFwm+/UjqDfpy5jlPyeOCbnj1LOfmVZ/hE5Cyigl9fx7hh96qmDGAC7KfuSoQwj6rHiq7Ahz0aaNUE68882MKJuTtIF9S5c7mb65/qYCWv6hoDx/RPn6lgvOWC+OTfjSU4DSy6XAZsk73h1wGFLK7KPKJcSZs70XgGAZzS7ThOdVXPkMd5Auxd1yWPnXmGtp68bAuJgIibVsBT6Myc7ksoyFsh2kWmOUeYHKsAoe7HOTDmdQ957IWRKG+4y6ToB63hgsgEUxoLKiwAc1yKmG/wFoRHqbF82GdIpHUmiDIfLsOtGECZUuR8P2jr/PJOaXBY1FcvGacMvCv64CHMxXTAreqfo+xNuMc4eRCZaTAPDvQvYc1BouQy4nnb7BsMrxkPqtJ1g6gx+KWAtknrkpc/chmgXp5wTeYXUb3PZrQ/d0+CuBGF/X63pjX23EnB1iyj8S3hu40S83H2GFf273esWhkiT5+xcw5encMAJGSWmtRAWF0RtO8BALVoSGSN1+iyumgdc1jDpEOv0kgUIwuZEzxyjmH4wVw9lal7Dvta+Ycq+LSajRMeQek3m1JOB5U=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -131,63 +143,163 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-vma_adjust_trans_huge() checks the start boundary even when the caller
-passes the original vm_start, as __split_vma() and vma_shrink() do.
+--000000000000cec6bd0662999775
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-For a PMD or PUD leaf to need splitting, the boundary must be unaligned
-and the full aligned range containing it must fit in the old VMA. If
-the boundary is at or before vm_start, its aligned range would start
-below vm_start. Skip the call in this case. Keep the checks for the end
-boundary and for the next VMA.
+Please consider this RFC withdrawn. The benchmark results don=E2=80=99t est=
+ablish a
+repeatable performance improvement. Thanks for your time.
 
-I tested an anonymous mmap/munmap loop on a Ryzen 5 7600 in QEMU/KVM
-with 1 GiB RAM and two vCPUs pinned to separate physical cores. Each
-iteration maps and unmaps two 64 KiB read-only ranges. The ranges are
-either separated by a guard gap or adjacent so that the first munmap
-splits a merged VMA. I used the same config and thp_anon=64K:never
-for both images, with boot order baseline/patched/patched/baseline.
+Offihito <gserdar734@gmail.com>, 14 Ara 2026 Pzt, 18:19 tarihinde =C5=9Funu
+yazd=C4=B1:
 
-Median throughput over four runs per case, in iterations/s:
+> vma_adjust_trans_huge() checks the start boundary even when the caller
+> passes the original vm_start, as __split_vma() and vma_shrink() do.
+>
+> For a PMD or PUD leaf to need splitting, the boundary must be unaligned
+> and the full aligned range containing it must fit in the old VMA. If
+> the boundary is at or before vm_start, its aligned range would start
+> below vm_start. Skip the call in this case. Keep the checks for the end
+> boundary and for the next VMA.
+>
+> I tested an anonymous mmap/munmap loop on a Ryzen 5 7600 in QEMU/KVM
+> with 1 GiB RAM and two vCPUs pinned to separate physical cores. Each
+> iteration maps and unmaps two 64 KiB read-only ranges. The ranges are
+> either separated by a guard gap or adjacent so that the first munmap
+> splits a merged VMA. I used the same config and thp_anon=3D64K:never
+> for both images, with boot order baseline/patched/patched/baseline.
+>
+> Median throughput over four runs per case, in iterations/s:
+>
+>   Case                  Baseline      Patched     Change
+>   Whole VMA, 1 worker    340,976      337,343      -1.1%
+>   Whole VMA, 2 workers   441,588      389,202     -11.9%
+>   VMA split, 1 worker    240,459      248,703      +3.4%
+>   VMA split, 2 workers   277,678      218,476     -21.3%
+>
+> The one-worker split case improved in both adjacent boot pairs
+> (+2.7%, +4.7%). The two-worker split pairs moved in opposite
+> directions (-47.6%, +20.8%). I cannot distinguish the effect of the
+> patch from run-to-run variation under contention.
+>
+> Both kernels passed partial unmaps of the first, middle, and last
+> base page of an anonymous mapping backed by a 2 MiB THP. The test
+> checked that the hole was unmapped and the remaining data survived.
+>
+> Would this shortcut be useful as a cleanup, or would you prefer
+> stronger performance evidence before considering the change?
+>
+> Signed-off-by: Offihito <gserdar734@gmail.com>
+> ---
+>  mm/huge_memory.c | 5 +++--
+>  1 file changed, 3 insertions(+), 2 deletions(-)
+>
+> diff --git a/mm/huge_memory.c b/mm/huge_memory.c
+> index d065b26a9..cb3ba35fd 100644
+> --- a/mm/huge_memory.c
+> +++ b/mm/huge_memory.c
+> @@ -3607,8 +3607,9 @@ void vma_adjust_trans_huge(struct vm_area_struct
+> *vma,
+>                            unsigned long end,
+>                            struct vm_area_struct *next)
+>  {
+> -       /* Check if we need to split start first. */
+> -       split_huge_leaf(vma, start);
+> +       /* A huge leaf crossing start must begin within the old VMA. */
+> +       if (start > vma->vm_start)
+> +               split_huge_leaf(vma, start);
+>
+>         /* Check if we need to split end next. */
+>         split_huge_leaf(vma, end);
+>
+> base-commit: 09a36f3815fa2b8b490d085bd52abe1817fe9b25
+>
 
-  Case                  Baseline      Patched     Change
-  Whole VMA, 1 worker    340,976      337,343      -1.1%
-  Whole VMA, 2 workers   441,588      389,202     -11.9%
-  VMA split, 1 worker    240,459      248,703      +3.4%
-  VMA split, 2 workers   277,678      218,476     -21.3%
+--000000000000cec6bd0662999775
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-The one-worker split case improved in both adjacent boot pairs
-(+2.7%, +4.7%). The two-worker split pairs moved in opposite
-directions (-47.6%, +20.8%). I cannot distinguish the effect of the
-patch from run-to-run variation under contention.
+<div dir=3D"ltr">Please consider this RFC withdrawn. The benchmark results =
+don=E2=80=99t establish a repeatable performance improvement. Thanks for yo=
+ur time.</div><br><div class=3D"gmail_quote gmail_quote_container"><div dir=
+=3D"ltr" class=3D"gmail_attr">Offihito &lt;<a href=3D"mailto:gserdar734@gma=
+il.com">gserdar734@gmail.com</a>&gt;, 14 Ara 2026 Pzt, 18:19 tarihinde =C5=
+=9Funu yazd=C4=B1:<br></div><blockquote class=3D"gmail_quote" style=3D"marg=
+in:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1e=
+x">vma_adjust_trans_huge() checks the start boundary even when the caller<b=
+r>
+passes the original vm_start, as __split_vma() and vma_shrink() do.<br>
+<br>
+For a PMD or PUD leaf to need splitting, the boundary must be unaligned<br>
+and the full aligned range containing it must fit in the old VMA. If<br>
+the boundary is at or before vm_start, its aligned range would start<br>
+below vm_start. Skip the call in this case. Keep the checks for the end<br>
+boundary and for the next VMA.<br>
+<br>
+I tested an anonymous mmap/munmap loop on a Ryzen 5 7600 in QEMU/KVM<br>
+with 1 GiB RAM and two vCPUs pinned to separate physical cores. Each<br>
+iteration maps and unmaps two 64 KiB read-only ranges. The ranges are<br>
+either separated by a guard gap or adjacent so that the first munmap<br>
+splits a merged VMA. I used the same config and thp_anon=3D64K:never<br>
+for both images, with boot order baseline/patched/patched/baseline.<br>
+<br>
+Median throughput over four runs per case, in iterations/s:<br>
+<br>
+=C2=A0 Case=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 B=
+aseline=C2=A0 =C2=A0 =C2=A0 Patched=C2=A0 =C2=A0 =C2=A0Change<br>
+=C2=A0 Whole VMA, 1 worker=C2=A0 =C2=A0 340,976=C2=A0 =C2=A0 =C2=A0 337,343=
+=C2=A0 =C2=A0 =C2=A0 -1.1%<br>
+=C2=A0 Whole VMA, 2 workers=C2=A0 =C2=A0441,588=C2=A0 =C2=A0 =C2=A0 389,202=
+=C2=A0 =C2=A0 =C2=A0-11.9%<br>
+=C2=A0 VMA split, 1 worker=C2=A0 =C2=A0 240,459=C2=A0 =C2=A0 =C2=A0 248,703=
+=C2=A0 =C2=A0 =C2=A0 +3.4%<br>
+=C2=A0 VMA split, 2 workers=C2=A0 =C2=A0277,678=C2=A0 =C2=A0 =C2=A0 218,476=
+=C2=A0 =C2=A0 =C2=A0-21.3%<br>
+<br>
+The one-worker split case improved in both adjacent boot pairs<br>
+(+2.7%, +4.7%). The two-worker split pairs moved in opposite<br>
+directions (-47.6%, +20.8%). I cannot distinguish the effect of the<br>
+patch from run-to-run variation under contention.<br>
+<br>
+Both kernels passed partial unmaps of the first, middle, and last<br>
+base page of an anonymous mapping backed by a 2 MiB THP. The test<br>
+checked that the hole was unmapped and the remaining data survived.<br>
+<br>
+Would this shortcut be useful as a cleanup, or would you prefer<br>
+stronger performance evidence before considering the change?<br>
+<br>
+Signed-off-by: Offihito &lt;<a href=3D"mailto:gserdar734@gmail.com" target=
+=3D"_blank">gserdar734@gmail.com</a>&gt;<br>
+---<br>
+=C2=A0mm/huge_memory.c | 5 +++--<br>
+=C2=A01 file changed, 3 insertions(+), 2 deletions(-)<br>
+<br>
+diff --git a/mm/huge_memory.c b/mm/huge_memory.c<br>
+index d065b26a9..cb3ba35fd 100644<br>
+--- a/mm/huge_memory.c<br>
++++ b/mm/huge_memory.c<br>
+@@ -3607,8 +3607,9 @@ void vma_adjust_trans_huge(struct vm_area_struct *vma=
+,<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0unsigned long end,<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0struct vm_area_struct *next)<br>
+=C2=A0{<br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0/* Check if we need to split start first. */<br=
+>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0split_huge_leaf(vma, start);<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0/* A huge leaf crossing start must begin within=
+ the old VMA. */<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0if (start &gt; vma-&gt;vm_start)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0split_huge_leaf(vma=
+, start);<br>
+<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 /* Check if we need to split end next. */<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 split_huge_leaf(vma, end);<br>
+<br>
+base-commit: 09a36f3815fa2b8b490d085bd52abe1817fe9b25<br>
+</blockquote></div>
 
-Both kernels passed partial unmaps of the first, middle, and last
-base page of an anonymous mapping backed by a 2 MiB THP. The test
-checked that the hole was unmapped and the remaining data survived.
-
-Would this shortcut be useful as a cleanup, or would you prefer
-stronger performance evidence before considering the change?
-
-Signed-off-by: Offihito <gserdar734@gmail.com>
----
- mm/huge_memory.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/mm/huge_memory.c b/mm/huge_memory.c
-index d065b26a9..cb3ba35fd 100644
---- a/mm/huge_memory.c
-+++ b/mm/huge_memory.c
-@@ -3607,8 +3607,9 @@ void vma_adjust_trans_huge(struct vm_area_struct *vma,
- 			   unsigned long end,
- 			   struct vm_area_struct *next)
- {
--	/* Check if we need to split start first. */
--	split_huge_leaf(vma, start);
-+	/* A huge leaf crossing start must begin within the old VMA. */
-+	if (start > vma->vm_start)
-+		split_huge_leaf(vma, start);
- 
- 	/* Check if we need to split end next. */
- 	split_huge_leaf(vma, end);
-
-base-commit: 09a36f3815fa2b8b490d085bd52abe1817fe9b25
+--000000000000cec6bd0662999775--
 
