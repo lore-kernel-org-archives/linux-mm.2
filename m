@@ -1,73 +1,72 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 292B4606A31D
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 13:16:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 65597606A31D
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 13:16:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=ulCPKR2u
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=WIlyaO16
 Received: by kanga.kvack.org (Postfix)
-	id 3C32D6B00EF; Mon, 14 Dec 2026 08:16:13 -0500 (EST)
+	id CEB1E6B05B3; Mon, 14 Dec 2026 08:16:18 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 39BBA6B05B1; Mon, 14 Dec 2026 08:16:13 -0500 (EST)
+	id C9C2F6B05B4; Mon, 14 Dec 2026 08:16:18 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 2D7B06B05B2; Mon, 14 Dec 2026 08:16:13 -0500 (EST)
+	id B8A196B05B5; Mon, 14 Dec 2026 08:16:18 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 066996B00EF
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 08:16:12 -0500 (EST)
-Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 96101A0377
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 13:16:12 +0000 (UTC)
-X-FDA: 85542636984.10.43F6048
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 7BF1A6B05B3
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 08:16:18 -0500 (EST)
+Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 12F82A7AFB
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 13:16:13 +0000 (UTC)
+X-FDA: 85542637026.22.EEA85C2
 Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
-	by imf10.hostedemail.com (Postfix) with ESMTP id 6E037C0019
+	by imf08.hostedemail.com (Postfix) with ESMTP id EF48A160009
 	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 13:16:10 +0000 (UTC)
-Authentication-Results: imf10.hostedemail.com;
-	dkim=pass header.d=ideasonboard.com header.s=mail header.b=ulCPKR2u;
-	spf=pass (imf10.hostedemail.com: domain of dan.scally@ideasonboard.com designates 213.167.242.64 as permitted sender) smtp.mailfrom=dan.scally@ideasonboard.com;
-	dmarc=pass (policy=none) header.from=ideasonboard.com
+Authentication-Results: imf08.hostedemail.com;
+	dkim=pass header.d=ideasonboard.com header.s=mail header.b=WIlyaO16;
+	dmarc=pass (policy=none) header.from=ideasonboard.com;
+	spf=pass (imf08.hostedemail.com: domain of dan.scally@ideasonboard.com designates 213.167.242.64 as permitted sender) smtp.mailfrom=dan.scally@ideasonboard.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
 	t=1797254171;
-	b=LPWB7xu2SkZlOo4gRtoR04gYf0rWQVOJ8BbTplSz6Z0pFUb2HnLtEiv89HEOKHMp+4Ahbc
-	ZwymCpUcXuxR45mxwC9Eu2D3GoB6/U6nsw5UI4jR0zfT1znihfuK/yJOb4kJcVktdML48F
-	Xz1lMAo2jK0BAeArNTysYKEf84Td1CA=
+	b=bis50ul1n9Yikhh1k5+cC3D8g7adKt8G/klO8fPZA3S0DW0m8w9deo0hG+n6cxAkcbrF/+
+	NT0XxGqNZckjLKm70A6Uj/lEP1nRSin26pOnyU+qJ2ty7u4mLaKPZ00KJY9mp+FBmFrHy6
+	UjQyq+Tr+cpFdY/+7uG17AdVA+/hJpY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
 	s=arc-20220608; t=1797254171;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=WkqZmmoRsrCyr5SjiRHWvSQb7k7ZFSOaRrZ4bN6VkYM=;
-	b=mrSOvrvUo52A0OwLswNxZyctZrBcL89hMqHC7jR+ofkFiCTJ5hF04SbXeE5vuczKEW28ct
-	KfgMaLwV2C2y7dTQjkPJWq0XWmUpfAPdkuQ1Ka/brMx8z1/TaEsishdKT1gfRWXASXVyzI
-	JlEI7yai5mqvY0rLzkHfznMskRa5dVM=
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=nFMY870J47pKiyYTqkTaUd02EbtYW7DxN74TDqyEFpA=;
+	b=TphiWFpWw/N97QqE29vO2njNV1DspITPyepZzUI4ZR3nLG/sqOP/PMH6LeGuK0uLbxueet
+	DuszqLV8mv9C5jXIxaTKAEbvVru0/dNtCqclIH5K9cuOHDTzvllUdVfb++IKAYlPVnJ+w8
+	49+t6UcU7vYLi9Os7HR7r71LJ9d53Ps=
 ARC-Authentication-Results: i=1;
-	imf10.hostedemail.com;
-	dkim=pass header.d=ideasonboard.com header.s=mail header.b=ulCPKR2u;
-	spf=pass (imf10.hostedemail.com: domain of dan.scally@ideasonboard.com designates 213.167.242.64 as permitted sender) smtp.mailfrom=dan.scally@ideasonboard.com;
-	dmarc=pass (policy=none) header.from=ideasonboard.com
+	imf08.hostedemail.com;
+	dkim=pass header.d=ideasonboard.com header.s=mail header.b=WIlyaO16;
+	dmarc=pass (policy=none) header.from=ideasonboard.com;
+	spf=pass (imf08.hostedemail.com: domain of dan.scally@ideasonboard.com designates 213.167.242.64 as permitted sender) smtp.mailfrom=dan.scally@ideasonboard.com
 Received: from [127.0.1.1] (chfd-03-b2-v4wan-176392-cust229.vm15.cable.virginm.net [82.19.20.230])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id C2F41177;
-	Mon, 14 Dec 2026 14:13:18 +0100 (CET)
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 6F2A3C59;
+	Mon, 14 Dec 2026 14:13:19 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
 	s=mail; t=1797253999;
-	bh=vyEAXY2yiz5rTSVfl1aaCyl6PDqphYRB8RuMIgffYJM=;
-	h=From:Subject:Date:To:Cc:From;
-	b=ulCPKR2uDfPHnByjnRQUX9XlsY0kFBqaCgOf/4vfDtvc9UdGv7mkegxDNUZU2awef
-	 q0ktn/e6EwbmQH+jdvaN7Y5479NDoVJcbokQAO4ZA0/xY2K+yiOP+l66qitX0D1j1a
-	 m6Cxf69HXhZNzPsUovLkVnihBs6jfpjHwJnlufK4=
+	bh=yOP0Vx1NeXfQ+abM2cSFgGzpP0i/MEFCQPY1W+HVxEY=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
+	b=WIlyaO16Ct9l+yAb6NjSzjsfGTcyV14R16EPmTclQHt5u+2wDgfpsXJiskgZ8mE7g
+	 +G+JvfFAxPVY7Z4HgqGQeD2XIFq7hHAsghS8coO3DHz9+HBV9511Ty3qYfOxcf/Mzq
+	 aREodmxEcXz6lj2QfLeDqPO+AXRKgXsJbugrIaXo=
 From: Daniel Scally <dan.scally@ideasonboard.com>
-Subject: [PATCH v2 0/2] Add ACR_FLAGS_LAZY and use it in cma_range_alloc()
-Date: Mon, 14 Dec 2026 13:15:51 +0000
-Message-Id: <20261214-lazy-cma-allocation-v2-0-699b2f27708e@ideasonboard.com>
+Date: Mon, 14 Dec 2026 13:15:52 +0000
+Subject: [PATCH v2 1/2] mm: page_alloc: Add a "lazy" flag and use it to
+ skip page migration
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAfsH2sC/32NTQ6CMBCFr0Jm7ZhS1KAr72FYTNupTFKoaQkRC
- Xe3cgA3L/le3s8KmZNwhlu1QuJZssSxgD5UYHsan4ziCoNW+lIXwUCfBe1ASCFES1PJozo7Msa
- 0fPUeSvOV2Mt7X310hXvJU0zLfjLXP/f/3lyjQvKnRvtWN964uzimHEcTKbmjjQN027Z9AcDno
- Wq9AAAA
-X-Change-ID: 20261202-lazy-cma-allocation-05dabbb8e9ff
+Message-Id: <20261214-lazy-cma-allocation-v2-1-699b2f27708e@ideasonboard.com>
+References: <20261214-lazy-cma-allocation-v2-0-699b2f27708e@ideasonboard.com>
+In-Reply-To: <20261214-lazy-cma-allocation-v2-0-699b2f27708e@ideasonboard.com>
 To: Vlastimil Babka <vbabka@kernel.org>, 
  Johannes Weiner <hannes@cmpxchg.org>, 
  Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
@@ -78,35 +77,35 @@ To: Vlastimil Babka <vbabka@kernel.org>,
 Cc: linux-mm@kvack.org, hughd@google.com, kieran.bingham@ideasonboard.com, 
  Daniel Scally <dan.scally@ideasonboard.com>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3234;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4423;
  i=dan.scally@ideasonboard.com; h=from:subject:message-id;
- bh=vyEAXY2yiz5rTSVfl1aaCyl6PDqphYRB8RuMIgffYJM=;
- b=owEBbQKS/ZANAwAKAchJV3psRXUyAcsmYgBrH+wV3Mclf7GIMqXEt87X4oNjo8OMo6oZU8nJK
- mEUUsBaZiCJAjMEAAEKAB0WIQQqyuwyDnZdb+mxmm/ISVd6bEV1MgUCax/sFQAKCRDISVd6bEV1
- Mkl1D/4j3sBDmxclKj1bhI6Rp8kbpMyV3mlYuFX51MGcs32EYx3/uOuCmIfKklibgRITrGGHVVy
- 5GDUJPWAhHZoFJSH3P/V/PETTfGp9uA8d/eOnHzEEpOLz7bYnuAZ2umt2JDlWrQwPYrSHeINlNH
- qaigax1dDHWgj8y7F6vwFib4P3Rg+80ACFwndTWjgDBLuk6ms0MFr/3rQ2/A+w4+2nf9ySaeKXR
- actmvwuVNur7lsRzVE8Indbq8m2eA7W2zEw/wgBEjZ5pu73Wf2TR2ILHvo5p3NYmQNMLk28MpI2
- iMZe7mhDfwUvfObNa3hJM1in6QSDBEWvz5CKAqnmR3vmiejE1IJ6trEvr5nfHsC8CT8JAweQhy6
- LKTjyHa86c87j6TPC1pIo3cThKsueHOxTHDCC3J+TeFxud4qWW/mY5lSiv2OeSzDYUXn2EGec+I
- a2fQdJOhcfqWBT5PQt5lS3BEZhLss6SXRV+lHCln2brJhp9x4i38kbAKA4wdgq8oO8t/J5tS5Nb
- xy0AxF0gCL7eBfuEka5yB0vd0bZjAaER0gHaPcXYyJkvBo0jy+4rgO/To1GUu/oyOl5gPLqzHLM
- V1MbzW/p4KgAVB6pvObh6jkwdw6FKaFf3rdK5SZXP9uyZJ54SYIjqE0acrrz+znqpSoC/eelCkB
- q5PEPeYdjbg3UQQ==
+ bh=yOP0Vx1NeXfQ+abM2cSFgGzpP0i/MEFCQPY1W+HVxEY=;
+ b=owEBbQKS/ZANAwAKAchJV3psRXUyAcsmYgBrH+wVQVgMOzh/YmKAPEtg60BXvrzXIy7IcNRC6
+ y7IfU/Q4aGJAjMEAAEKAB0WIQQqyuwyDnZdb+mxmm/ISVd6bEV1MgUCax/sFQAKCRDISVd6bEV1
+ MpksD/0WJ+L2kwBg0X7/1P12NJy1CSOgwmgJBSh4o04PReH400fR7hFprZcpj4jE3H6rbhPYf0F
+ uiBiYjicRdn2t0yZSJ8h7fZo+Zd8WOTLNxCTZoHpHVWrfkeVdP+VkGqXjsKFWyM5h6mJulzgGGR
+ go7dy3x8Qqvs7MelDovizJDjWc69RGtyePS7jUUqoD+HiJ2/peCRCMAxAU2xuKB6virprPwmIpH
+ Pi1PGpPtYiMJXSJ8RrIEYs8vzFulr+OJBwN5VwCWMoU7LMUvmrpXhqJi1GAtpLZNRlk+10QTkZK
+ zi1SkoSzRfYQy2x21pbbkqzDLt43fuYHz2cS8CrYyye2dMAWTvoRVWYnbEGeD3aEow0hzPAM8Vz
+ EH91XVX+9hVerTGt6rYpnwpTP1t5IoSxOOv2TjvIksC6Tqi4/ODfay2yFtXGQSZ2gWKbZK+TWND
+ ybH1+ZvnzhHs/FV+LWVAWDDU9QhZByzk80dAg3hP0jzgCB7HpFlb9+jo/v8aMcyrF+D3D/rLHuX
+ i6ncNr2QCQFlOnZhF4+s3wCU8umoiu5zrwaDCZxdfyv9l+O92CrZtk+i37TtUDUF4Mq5jhKQ66P
+ 7H2SirQYh/uQgH1x+w+C9lub8xy8XGhXftva7PB0WgdeeVazK31sW+K//78q3mWPQLRMfIMsiOZ
+ uTW+gBrd7dSs8xQ==
 X-Developer-Key: i=dan.scally@ideasonboard.com; a=openpgp;
  fpr=EEC699ACA1B7CB5D31330C0BBD501C2A3546CCF6
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Rspamd-Queue-Id: 6E037C0019
-X-Rspamd-Server: rspam03
-X-Stat-Signature: 8mzyc5u8qkumhgpiaps7jc8njumbasjf
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797254170-959698
-X-HE-Meta: U2FsdGVkX19c7PDBfyCVpcFd6jf+T0Q4hD0C/pQtWH7DnzTbYIN87Kgi+7raMXyxrYGjyvFGRaeCiQAMX3aRyPZhZN3Xs9XP/T2tKg+uL7unQvCu8kEVGcocSsttIQgyZg7+g2rLrFfbmEBL7B5A0cnZPHEpy6D3/Q0jcxsASic4WicQjTQ2CTrZGcOEGrON3UkkyrvRIAJI7FppEHp6ZfTtE3GdHeseYG22M2kC+4bULMCaiOBQG3ZXg71WsNNuWiTJ0rN7Yx9gDHwHKLrfuiO5uuBUUwSkkORV/pTAt20mkWXbs36ag3yWH3DDhCiVochsej8fPQ3BePLXHeqOOWW9tqnYm0qKnTKTfusv89Fs5AiZ4m4LPCaOF3+caqQyXmuVTNNmVIh/+mdV0j4JTY4afTCdgBt0S1NaAQOvNWZKNsrK+c6ykd3CkuEmk/K/KlddZuU47cr/AgCWAQ98xq07DFhEGHXOEBWvckL39k3UzRfSoe5miWZdUk/E7aIaiu1WCqiLcZ1gk349ZoxVjB+mhJ/+WlG2vCJK/ia6b+e7DCZH91nneoR/zddJXC7Z9MFS0NnLmYwWiB6wWGLhXiAY1lODBb6n7sYUOPHVq1OTGVBy+DGfHRwxFU9dCOh2N48IKWgGUm95Sgki3Y6yCTQlekUuoeRyLZjMSGSwhyzlIlEEhpveEF8/t/pM1Nyy5E4zArOCy1XbAmG1hE7z26FF8+yqyWFOGc8P87RYo1+ajYha2hNjhysEQM/nBktueJlM/ivHXfo9PmbfGQSScaBMj9N9ZaF2/Ot8q4peH2o9uUsOxhSqhq7DfJcl+jGwpE8N0ssPl9OEDEg1+7VUAq40CShai3jWrKpuT5qB4TGHxPx+W4oyoYeWd/7UFCPIHFQI+KC54cghjtCbZ8bMcixZoCJk+yMXWGSUEs9fKvtX1mcTqXGIJ5llKaqEa5uwXJsYoNyunNOvLfvO+Qx
- WVs19b1G
- 8l8qQwuQ0EKUozKWSQkw3Aqg3HSiJDOHnTxk82VLGWRiLOXvlUNc+lpXmGSLDL61spojO6oAt0MKzFR0LVOXur1cJYmkqXwmnWS8qd6WQzB/amOQyrZ4ICMMkwbbgQGXDT40TcmHcPrXyeBathZ9ypT98yoROTWwA2pHCSsl3hiuiA5pigkVtQYRHPkK2h27jcsPxpPqSAaINmArr70jryPYhaKBeSF+CNknoQV2Coo/hLjyXhS8m/tGLetxt3oj3d+uKcXpEbWwA3LzWyP44Zzm/5g9Bk8hEPbLwar/CoWO3a7X5JuCASk5KEEebFk6QuwjtvBbkiamYabLncmb5XilKiukwH98rHRnCfsmtBSE9qCM8R1HcQoJewqSf54m8e8hgVTVeJpWIXtm86nMrZa5R3QtnGpg+cLGcvHh/RCNgBiOlL1yYGpwLL7dHLYLJVHiwd1G5koO1ac6lGoIDClGjyBV9MHlty7TacX1sswFdStr+3IjC515+jOZdq5p/46UkqePV0QrSOD66y3wz/G7+mUKQFkUf9JiKu8jKVDO2C4NVZw/W7h/zp+CZFIlKAQuFQInv6oOgG7XXElBPGEIMU02GZtTzN93l
+X-Stat-Signature: 3scuj9qmb5ajeibe76o188qw1ita7rz9
+X-Rspamd-Queue-Id: EF48A160009
+X-HE-Tag: 1797254170-779227
+X-HE-Meta: U2FsdGVkX19NxP3juUU6dmpYmwiWr9/jIOP0bCnyUgyCc0OsaPhylkqsPPqE1epQ5VyFcCNRkoenweO7dvXfHdSS6JbzIULf4Zx1R7hQ2NYsPm1v4aJS3SM4pffcDnZou9x8DeiE0rHTxu48HV+DDwkW2cQZrkrAkq0SvY6YbzBcMB6cH/lcBPATg4KFullECrJcIKz5bfByaYJKtUbbYo+fFTJ59oBG/WA+pvjtuZaQwEhFCHfdNolgR2vffw0+l1rQyakqBqhrvT033XIiwOWNqwkpJSBvdD7D8AIr0zMn9msZIdd1V/ztvOmRoaa80BEydKjw0JQlX44ZhvN5g0b/3UjC+7pYOrLVsh6ygTMJ/NWHFWnI3WPpadkSFk3Kkka8Ou1Z9ROdiE1xiZ/pF3khQFp/LGYtpYrJ4AWl72zwHwJRY0Exo+Poo9mwSldMXTPbpVYuLDXMdpaJY+98vdDSu3fVh4RtI6Sj79qjjpTr7sn18wcs7SsKtONtco+HVGjDJr+lWCC5gla+0dji5XtauZqqbaZHkoWgV2f9jenKkqlv2Mm7xAwlJS4M+/iiYZJ4meKf9iG1+fPvYRX+s6q2L9OR8oWbOcTPcFZr4ybzo4jky5V3PNiR0yFh9WPBAUCfodmgDQjlhfZ+1v4ETKHeU9Od4iXKRzvjtEyP3tYYCZCydN0eNFQWW6IPMKxlAYEXw5hYoHo26Q94teqVG09HcUFFbrcC8jlKTTYg8J7KC94dNQrZddeHb83O6VB9/2Ms460/AL5We6quQ/9tZkdJyuqAAJEPpASiMq+Tx7MHvvLVfOY2a3DSEDU5X/o1nolHc7Iwu37O7ytViYX+tiCvgcEyLudU60Fvz4Pqw7yo8MTPzMWeXOjgqAZdKIYuXTX0N7eNlxsc344YdVfI619xuJqQzVo0gIQTO7qbM8S/GD7SmmPfgpmicm8EeqHj4GvTJfAL/lZrRqqCF3h
+ zjPhRSdX
+ nNwZ4+rNmGHB9ZExzPFqnc1mrCgwvqbIVQpsQriJAiSstj2TkAsRTIWuHkc0wPPXlthGUI3z1wds1jzvxVusQs0TZyeNjrEqAN/gFTLYVGoXFn1iTWYDbdxqviRDVvZv5ljJUMLD3vgJPa64P4SkZ2OeoPU4HqyX62QaWrYteUS3LqC08iQNNCotzIK89thBHlKMiu2XQ1uAN7FZnfaCycDIFHTHOA3TEqayWO0Y4lDFptINPfgsa7GThr1PzoAPHMv18mR/TgByXpJwLL9BbI33ZirzAuHPb1uGp5X/5bpousIhQl/HqHaArTV23oMaEaJtJ9MAgyh78+OJqH6ZVddQXQcF0cJ/GtXLIC1WG0M5DKhwD0tb1d4xMpzbCWj/hnDvwM48+rKY2KoNcuCQwVEqVo6mRfFFzOFL5IK28Dzo+32TDDTmwTSfsCpunfLmS/gu/T6IKSTis+Kv+YXXUcR1XSnQ4Asr4oNxclm4rh8Vub3ANQ7WuSizgrJMJW03QZ+YVxmyCbw5Bmgd26cBc/F+EHQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -115,77 +114,107 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello all
+The lru_cache_disable() call in __alloc_contig_migrate_range() can
+cause a performance hit. If we can successfully allocate without it
+that would be preferable. Add a new ACR_FLAGS_LAZY to tell functions
+to take a lazy path for allocation (I.E. prefer fast-failure over
+slow-success), and use it to avoid the page migration step within
+alloc_contig_frozen_range_noprof() entirely. This will mean that
+allocation becomes much more likely to fail in a busy CMA pool
+because no pages will be migrated at all, but will allow a successful
+allocation of an already-empty range more quickly.
 
-I feel I should mention at the top that I think that this change is
-ok and that it fixes a problem that we've been having, but I won't
-pretend any expertise (or even experience) in mm/ so there may be
-potential downsides for the change that I have not appreciated.
-
-I'm working with an i.MX8MP board which has a dewarper device to
-who's driver userspace queues memory buffers ultimately allocated
-by the kernel calling cma_range_alloc(), which itself calls
-alloc_contig_frozen_range() for different page ranges until it
-manages to allocate the space it needs (or fails).
-
-We're finding that the call to lru_cache_disable() within
-__alloc_contig_migrate_range() comes with a severe performance hit on
-a PREEMPT_RT kernel, and so we'd like to avoid it. This proposal adds
-a new "lazy" flag, which alloc_contig_frozen_range_noprof() will
-treat as an instruction to skip the page migration step.
-
-My understanding is that the impact of this would be that an
-allocation that could have succeeded if busy pages were migrated will
-now fail with -EBUSY. In an attempt to get the best of both worlds my
-intent was that the caller (in my case cma_range_alloc()) would try
-to allocate with the "lazy" flag and hopefully succeed in finding a
-range that is completely empty and needs no page migration. If not
-the expectation would be for the caller to try again without the flag
-so that the migration was performed as before. This should mean that:
-
-1. A successful allocation that did not need to migrate any pages
-   is faster
-2. A successful allocation that DID need to migrate pages would be
-   slower.
-3. A failure to allocate would be slower.
-
-We did also come across Hugh's series [2] which removes the
-lru_cache_disable() and lru_cache_enable() calls (and so fixes the
-slowness we experience), but the changes are much more extensive, so
-we preferred investigating a standalone mechanism to avoid the slow
-path. Sashisko sent back a problem with my original effort in v1
-which is linked below. I'm not sure if this is still worth merging
-given Hugh's series will likely replace it, but the work is done so
-I thought I'd send it in case it was thought helpful.
-
-Thanks
-Dan
-
-[1] https://www.kernel.org/doc/html/v4.9/media/uapi/v4l/vidioc-reqbufs.html
-[2] https://lore.kernel.org/lkml/e28f9a94-4339-f8ac-8301-6be3c9b5b7ce@google.com/
+The caller of alloc_contig_frozen_range_noprof() would be expected to
+re-try the allocation without ACR_FLAGS_LAZY in the event that it can
+not meet with success through the lazy route.
 
 Signed-off-by: Daniel Scally <dan.scally@ideasonboard.com>
 ---
 Changes in v2:
-- Patch 1 skips the entire migration step rather than just the calls
-  to lru_cache_disable()
-- Link to v1: https://lore.kernel.org/r/20261202-lazy-cma-allocation-v1-0-af432f823fbd@ideasonboard.com
 
+	- Skipped __alloc_contig_migrate_range() entirely when the
+	  ACR_FLAGS_LAZY bit is set rather than just the calls to
+	  lru_cache_disable() within it.
 ---
-Daniel Scally (2):
-      mm: page_alloc: Add a "lazy" flag and use it to skip page migration
-      mm: cma: Pass ACR_FLAGS_LAZY to alloc_contig_frozen_range()
-
  include/linux/gfp.h |  1 +
- mm/cma.c            | 24 ++++++++++++++++++++----
  mm/page_alloc.c     | 50 ++++++++++++++++++++++++++------------------------
- 3 files changed, 47 insertions(+), 28 deletions(-)
----
-base-commit: c27a2b8918178edbb28c3ae5ed0317f10ce80295
-change-id: 20261202-lazy-cma-allocation-05dabbb8e9ff
+ 2 files changed, 27 insertions(+), 24 deletions(-)
 
-Best regards,
+diff --git a/include/linux/gfp.h b/include/linux/gfp.h
+index 63a7654c725fcc8854159130ebc106e611c15b23..b0d53ad7885ec726857379eb8a9b999e2350bdb9 100644
+--- a/include/linux/gfp.h
++++ b/include/linux/gfp.h
+@@ -386,6 +386,7 @@ extern gfp_t vma_thp_gfp_mask(struct vm_area_struct *vma);
+ typedef unsigned int __bitwise acr_flags_t;
+ #define ACR_FLAGS_NONE ((__force acr_flags_t)0) // ordinary allocation request
+ #define ACR_FLAGS_CMA ((__force acr_flags_t)BIT(0)) // allocate for CMA
++#define ACR_FLAGS_LAZY ((__force acr_flags_t)BIT(1)) // take the lazy path
+ 
+ /* The below functions must be run on a range from a single zone. */
+ int alloc_contig_frozen_range_noprof(unsigned long start, unsigned long end,
+diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+index aa1ed599c7c6b7ed697e9015b5e024c46b16c28c..f62480b0faaa92c99dd3c1235b1ee2f437d53175 100644
+--- a/mm/page_alloc.c
++++ b/mm/page_alloc.c
+@@ -7407,30 +7407,32 @@ int alloc_contig_frozen_range_noprof(unsigned long start, unsigned long end,
+ 
+ 	drain_all_pages(cc.zone);
+ 
+-	/*
+-	 * In case of -EBUSY, we'd like to know which page causes problem.
+-	 * So, just fall through. test_pages_isolated() has a tracepoint
+-	 * which will report the busy page.
+-	 *
+-	 * It is possible that busy pages could become available before
+-	 * the call to test_pages_isolated, and the range will actually be
+-	 * allocated.  So, if we fall through be sure to clear ret so that
+-	 * -EBUSY is not accidentally used or returned to caller.
+-	 */
+-	ret = __alloc_contig_migrate_range(&cc, start, end);
+-	if (ret && ret != -EBUSY)
+-		goto done;
+-
+-	/*
+-	 * When in-use hugetlb pages are migrated, they may simply be released
+-	 * back into the free hugepage pool instead of being returned to the
+-	 * buddy system.  After the migration of in-use huge pages is completed,
+-	 * we will invoke replace_free_hugepage_folios() to ensure that these
+-	 * hugepages are properly released to the buddy system.
+-	 */
+-	ret = replace_free_hugepage_folios(start, end);
+-	if (ret)
+-		goto done;
++	if (!(alloc_flags & ACR_FLAGS_LAZY)) {
++		/*
++		 * In case of -EBUSY, we'd like to know which page causes problem.
++		 * So, just fall through. test_pages_isolated() has a tracepoint
++		 * which will report the busy page.
++		 *
++		 * It is possible that busy pages could become available before
++		 * the call to test_pages_isolated, and the range will actually
++		 * be allocated.  So, if we fall through be sure to clear ret so
++		 * that -EBUSY is not accidentally used or returned to caller.
++		 */
++		ret = __alloc_contig_migrate_range(&cc, start, end);
++		if (ret && ret != -EBUSY)
++			goto done;
++		/*
++		 * When in-use hugetlb pages are migrated, they may simply be
++		 * released back into the free hugepage pool instead of being
++		 * returned to the buddy system.  After the migration of in-use
++		 * huge pages is completed, we will invoke
++		 * replace_free_hugepage_folios() to ensure that these hugepages
++		 * are properly released to the buddy system.
++		 */
++		ret = replace_free_hugepage_folios(start, end);
++		if (ret)
++			goto done;
++	}
+ 
+ 	/*
+ 	 * Pages from [start, end) are within a pageblock_nr_pages
+
 -- 
-Daniel Scally <dan.scally@ideasonboard.com>
+2.43.0
 
 
