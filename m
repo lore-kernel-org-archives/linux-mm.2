@@ -1,117 +1,132 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BE8E4606A682
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 04:19:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id AB633606A33A
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 04:19:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rpy9D8bi
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uNTEJN88
 Received: by kanga.kvack.org (Postfix)
-	id BC5676B05B4; Sun, 13 Dec 2026 23:19:35 -0500 (EST)
+	id 7A0A96B05B5; Sun, 13 Dec 2026 23:19:38 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B6FBF6B05B5; Sun, 13 Dec 2026 23:19:35 -0500 (EST)
+	id 729846B05B6; Sun, 13 Dec 2026 23:19:38 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id A84AB6B05B6; Sun, 13 Dec 2026 23:19:35 -0500 (EST)
+	id 5F11A6B05B7; Sun, 13 Dec 2026 23:19:38 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 16A936B05B4
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 23:19:34 -0500 (EST)
-Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 5DFE98024A
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 04:19:34 +0000 (UTC)
-X-FDA: 85541284668.07.B33D937
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf09.hostedemail.com (Postfix) with ESMTP id 98D42140006
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 04:19:32 +0000 (UTC)
-Authentication-Results: imf09.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Rpy9D8bi;
-	spf=pass (imf09.hostedemail.com: domain of tatashin@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=tatashin@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 310066B05B5
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 23:19:38 -0500 (EST)
+Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 97FE8C0238
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 04:19:37 +0000 (UTC)
+X-FDA: 85541284794.18.D8B8114
+Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
+	by imf21.hostedemail.com (Postfix) with ESMTP id D22BC1C0010
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 04:19:35 +0000 (UTC)
+Authentication-Results: imf21.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=uNTEJN88;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf21.hostedemail.com: domain of adityamerchant08@gmail.com designates 209.85.214.173 as permitted sender) smtp.mailfrom=adityamerchant08@gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797221972;
-	b=SRHZFfXT10CT1u4MRNL8YCUoPuM58i+kx4AAOYw76nbafshBbdYwnLAkQqYpj/8Hq0isHl
-	bBd7dncaNP4lsUNTp0oJYMf0ZzGB3gWuGK2WnHJodrE5jazlVaeNHfHVRo+zYDdwzxjEn6
-	gEqr5xP0rzWXqIHod23EDI5oSR6C9M4=
+	t=1797221975;
+	b=orERK90FVSy5ULCuoT7bdQW4LcIBmRTl2j6FDCPsWAk9s99NjUkEdTviohwC7eaSTxhxrx
+	N5s82uD2cAwiDk03fiL/6+KZc9BHxlnBkJXDrBb19OT1jAS9yzDrx6tzw+b7lhoIWdibGC
+	87riyqGCuNf8Q4MtyJneLisCjcx4Xcg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797221972;
+	s=arc-20220608; t=1797221975;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=A8aw+edrewsj8FCGj+yytUABreRiH4ZbA43m3SKsqn4=;
-	b=Q73u+SIsqQIhqdHRXuZ1hHhaKR5rocAbR3wnDJKpee/90rCcIH9sYQi+gpFaFbB8E0nxHz
-	q5Z3LF8yPrXNbnifqEuUO45UzhAnmVsIeHx1bMwA0EsZxVhx3MISjb4yRucs7NyzTqWZSv
-	Y0T6VR/jwJ/OjJcynt59nzpmRIwmiUs=
+	bh=ccLJkgV4OcKczkyHzeZmrfz6PmpmGIll9ufA1Po/9P8=;
+	b=aluEzFCDU6mw/55MuUPPq/3XE2OfmWTcychEtOFtYdiapgrG6uFbirh3xZWsTahpbsFXiG
+	nQdzG+aBzR2q/P6N11zUH9om/BD1B8VjjHteMzOltTZMYbqr6s5QfhDb1OXySeKNQkdNx9
+	Pktw8XhetGBEVxXVXlKX6UC4dvHHVIA=
 ARC-Authentication-Results: i=1;
-	imf09.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Rpy9D8bi;
-	spf=pass (imf09.hostedemail.com: domain of tatashin@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=tatashin@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 1793461273;
-	Mon, 14 Dec 2026 04:19:32 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B991D1F01567;
-	Mon, 14 Dec 2026 04:19:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797221971;
-	bh=A8aw+edrewsj8FCGj+yytUABreRiH4ZbA43m3SKsqn4=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=Rpy9D8bibSA/atcepCqsBheiYPC339RvxnQ0nLYLwPMTRWs8Q974qd0gX8ds9uEpn
-	 zKzoX2QycQIAfEJSnwGU4b4TJ7Ppcb21KEC7a3qvdzRpc5qnzFNOV7zlSR+w8Y1qip
-	 VLV+2RmTLYemVzeUxxyASb7GMCw8jU9xbHhRxuzEbljfIOyEnJvT9FpiIGFYfnc7Ap
-	 mmSbJZP1OGjMlbYvyTnKODsKei/COYhgCTjDhF1PzWPENzfGzT0KZV2dN/gP08Nek0
-	 Ix1BUP/6sVUWfmohHllrSqelshdWE6tI1zm50VP3K7Is5DkSOhIpf81LDNL2tp+sDt
-	 ffOkBMNsREFiA==
+	imf21.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=uNTEJN88;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf21.hostedemail.com: domain of adityamerchant08@gmail.com designates 209.85.214.173 as permitted sender) smtp.mailfrom=adityamerchant08@gmail.com
+Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f04e3bf46dso23897665ad.2
+        for <linux-mm@kvack.org>; Sun, 13 Dec 2026 20:19:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797221975; x=1797826775; darn=kvack.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ccLJkgV4OcKczkyHzeZmrfz6PmpmGIll9ufA1Po/9P8=;
+        b=uNTEJN88q1jNG6wYRlr7vyb1z0B9LSoVwi1q0KGXes6OJnMzMhESy1J5ksBJZqpizk
+         OyjCYUXMoTw98EmkeqwL24wUuju8lXH6vPz3Yo2HTRGd++qC6DVLrgFOrSS2hIxWraum
+         nWLTn1Q/9IUxRWAjKTFCF+51vNffSoJP98TEXwIyG/iTzSXVQMdaizidEbCKHjqeh4tL
+         MfDwAvJW4+OSwWkM+XV/G+jIVZ3qMAaNwoiJstU6BkbRULhY7op1fj7l8WVbQZ4CRUx5
+         O53ZHMtMWiCWk+lkVCcGhahYe12WL3kuwzztDOGWObpPTQQvb7KhziZV3JRAYhPEMgQc
+         GS5g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797221975; x=1797826775;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ccLJkgV4OcKczkyHzeZmrfz6PmpmGIll9ufA1Po/9P8=;
+        b=bdRTM2hxkWYaadx/gbY8aP7ES0pmtbCiJCqhRzGDcwi7VAMoeUbVpwLm3Ty1301PBY
+         if4z4TbkDqfpD4XqqskSFQAAk0p3ldskhvIllchTTnAH1nf1EHtQ4sI+ATBIdUVdPdEB
+         XPbP2CvGgKM5iTiV2zpnaWAA98LxpBuCc8zGxS8uR4//FjBiOONlWWYTXPK8m6ysFzON
+         dEGY6A2U4mOxptl15UpDg78zO82gWZrhnu6OiFB6Su/chZBEzF1PF4SQBYnrUwqDDbiR
+         x8VibIlw/eey8U+Lj5R/Nmh16kyxDGxhY+wJMX58+Wt9m6GcORbCpodxILkOt4HGZ2rz
+         HJhg==
+X-Forwarded-Encrypted: i=1; AL+hErGhmYGdE9TZJnatIypHtujCLtxIyRftTcyDM6eEfsig33TCpHfaYFhRY/zQrhnmddUihozs6mqoYQ==@kvack.org
+X-Gm-Message-State: AB4q+uEavOrOIu9ALNaSiXafBQinu+Cipve3RwallL+qtEs0NWuLXcQX
+	oeW8mU8LV+QbV2SvqP4EVNaZ/ieoXGoGJcFxNP0beLm/axp3yAemt3b+4E1UDxFtHDA=
+X-Gm-Gg: AZFdTZe1g1uALvoEmX9RUvpuiHeDXlN1K+fgiKt5hiwAwlkHVXTije7jHPiHaDsrJbN
+	KY9KjSh0Q4++5bHQUQEYjmpLr4xr9uD1MLwICapSyODDN6gWDqHEYihPH0CuVqqtWJrK0+BaASi
+	GjXTIPDBK4ZrKaT7hFwwvtPj35aUPzlkxfyK5axywWcab0Evkrm24c+mBymd2T2IQEe71cFG0U8
+	zTh/FXdpmGRmARYAiSJ0xKhsP24jFf9qGu5TNh67TDyJ/hTeuCXxFaW1/c5WOsqi8Wj/FicHI8h
+	s1uChzyEgRPred+ol2nRVK/CUdQJAmoz2AMwVZitpjSveHjy1I13cU2DnIuKh0Vjh8+zf/eSt9c
+	Qf4WMYyDX8fgbC5WexItA1lzEn0LHd/FBM26MIskhRt2orZHnKakanKrqJ2Zc+3Y6YLjpWlsn0/
+	FG6FskPmmAnzApkOBz+uEOqT5cFRSrbPaje8xmSkXOCo2u0/Rbk44/qL+8c7oLmdShJq+PT9KKI
+	Cs9U42geAvYEQbND6uV4CSnjO+g+vH2DmZAW8ndLE5ElCjUlF11h71uyJoh3UnSRS+rHbUAgvts
+	doF7Qr8pQK1XAfJQRrgwLuFJwr0Rcdemd2y9uZoe9KslmuzggLQ/wx1tiVmRdgYWJjjkFS8Aj/R
+	a4lzJ7qaKWEK+dkWq3RrdnSrrerCmUrsloQa8IXKjnoUX37oJaW7zHwjb8I/YXXN+jw==
+X-Received: by 2002:a17:902:d510:b0:2ef:ee74:792 with SMTP id d9443c01a7336-2f4a973bd5amr38981745ad.41.1797221974529;
+        Sun, 13 Dec 2026 20:19:34 -0800 (PST)
+Received: from localhost ([137.23.55.188])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3bb9398sm29031815ad.73.2026.12.13.20.19.28
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 13 Dec 2026 20:19:34 -0800 (PST)
+From: Aditya Merchant <adityamerchant08@gmail.com>
+To: Ilya Dryomov <idryomov@gmail.com>,
+	Alex Markuze <amarkuze@redhat.com>,
+	Xiubo Li <xiubo.li@clyso.com>,
+	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
+	Jan Kara <jack@suse.cz>
+Cc: Viacheslav Dubeyko <slava@dubeyko.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Tal Zussman <tz2294@columbia.edu>,
+	David Howells <dhowells@redhat.com>,
+	ceph-devel@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 1/2] libceph: use alloc_page() for ceph_pagelist pages
+Date: Mon, 14 Dec 2026 09:49:16 +0530
+Message-ID: <20261214041917.2370-2-adityamerchant08@gmail.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261214041917.2370-1-adityamerchant08@gmail.com>
+References: <20261214041917.2370-1-adityamerchant08@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2 2/7] liveupdate: Make failed retrieves
- distinguishable from dropped files
-From: Pasha Tatashin <tatashin@kernel.org>
-To: Chris Down <chris@chrisdown.name>
-Cc: Pasha Tatashin <pasha.tatashin@soleen.com>, 
- Mike Rapoport <rppt@kernel.org>, Pratyush Yadav <pratyush@kernel.org>, 
- Alexander Graf <graf@amazon.com>, Baoquan He <baoquan.he@linux.dev>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- kexec@lists.infradead.org, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
- linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org, 
- kernel-team@meta.com, Breno Leitao <leitao@debian.org>, 
- sashiko-bot@kernel.org, Pasha Tatashin <tatashin@kernel.org>
-In-Reply-To: <796edd4ceaa5cf5a28403dab816c04c47754c4df.1795857773.git.chris@chrisdown.name>
-References: <cover.1795857773.git.chris@chrisdown.name>
- <796edd4ceaa5cf5a28403dab816c04c47754c4df.1795857773.git.chris@chrisdown.name>
-Date: Sun, 13 Dec 2026 23:19:28 -0500
-Message-Id: <179722196802.970686.8301377917650347244.b4-review@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2739; i=tatashin@kernel.org;
- h=from:subject:message-id; bh=hgfFNF6ewE6wZ7tVDGsSGOc+jWLiWze4BO8MOSjoggw=;
- b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrH25RnaxkZb9ZjD0jOjE2Adluh+3ainvBoK+lP
- eLUaaInb92JAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCax9uUQAKCRC7dyhM23N6
- 3numD/4xEh30U/9e2JRHe4yzRtBw4dIn2eApP2UprOtpIozsGHDxoD54MDrecDWPlHW7Kayvy65
- b/GBkfonq9k3+W99jfQDBRKooh823Hqqs9K7TCPH5V1i7oWzg4rxL01ze3usIDkq1jZrSYMFKHI
- Rp6QflWbKzNR+hzTsL4f75ZEembrMI6/GyohUR9mZk6QMSl9MruRTqXmw1aiFktegI2Pe9dIYwc
- Yrd18g1YvsiAQEiqq6n2hppywa13xQYZjsyjndouO0h6bW3IGnrecsapcSnJXgTcPs/bByyDoje
- de2gogkRMtOa2xyLKBM6hduSBNtZpJaJVuh1QZ1WWZSBGRpC1SzoimYXxMLfURsakpTbClgEpMr
- 9YFV6n9mTVImAYp4I2TGxpsETE4bUVhgGANIWPLMEiqnXS3WcXkJQh1pGaqDcxjXxoHaE5sHfXK
- 7VNyA2KQgRap1RTAas5fvBOiQZ8284G86JkyyctrNz07jHMI17VovRTJMoQfpyaFbaZ95P9Sh+N
- h+toBiLo8iK8V0Hxkr01RqHfOTzPcgnO9emJeIgUJqiT3HeJzopk4JqwLiYJcalM7mAMWmdK785
- TYgvIco7IY+fSnYKd6lAyWyfGm+nXrbtJcZQ0P8WwPeAGHcDBnQslXXU8qxlyKaN3ozd1/018UZ
- g0mAMuLRZhaP4gA==
-X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
- fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
-X-Stat-Signature: cfqywcujndr9smwpdci16h9obo619tot
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
-X-Rspamd-Queue-Id: 98D42140006
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1797221972-351639
-X-HE-Meta: U2FsdGVkX19R9WKWpm1PxGkrIQTEWcFRiBSeQxMFSN6FYY4ZQqx+5bHGOasDzn2gKNhORPchum2Eb74Ky1IramqTWKIl9Jl1lUNVvqEb/2qSLQAW9e/1gAzmXU+B3aq7P1F8BZM0Cad0zoFCeo5ERXUMXjW95O5bzs2iXgH9OfsaSDMfwSLQKaIhStIH3L+eV4XPXh0DGLyNKyMDNlNRkENDVwjjCdCWQyerOhgU1az9bhVi4+3MQcpUQim+IjXs86AkI0NwRB2Pc2K4F/8V4Ld5WDXIKW98udSkcJHzH30bjacaSkE4qgP5BkgONB//sVpjnZWpPNwWvsXQVgget75me3/uDapoumhI90xMw3zlbJ9B0N6oCzsQpqhfbm9nHUPqhdahbOOFWDSG7Z3gSA7dp58jj85Ve4tUBGWmgBX6OG7KJaN5mcMh2DR2vZvMWLfRyYt4wByZZxQIOk0kIraN4QKxUsnHGue1YVimgPnLlFLyDF0BAcWCDU/PekrtK+a5bJS1EPNlPGRVR4r8KdkCqgXcdY7rGpeMyJ3OYmPTs8N0CJnejFrRz22oI5sn4Xcd+SjvoQsoLUqQLuScZKNTAYOfrYRq7b4uJhS1bg5l2B9Ddu1uUKIlnJuBUknNZoiHRD5CR2NqKLEP6ANxTn7LVCCCF/rxL3tppDM7CgZlQAmtdl/f7X6QRpjRS+iEtPAuqjzhB55MsGtH8LROmjHBNJIV6E549QUBQjjm6Wx8HERQC5GbRXHjyCB5Mau9ILdRrIBUMFC6dFOngljU74dx0BcuBNE4KjSWOoZRk8ELku9+KnDtARKISHA+BO7UqesLVrwywDbmImqeK1Gn+vkrLgif5XizqphpPZO4lretrdXagZypZrGTcMeVRO0YWUDRlw5gEUxwg89RrUJ+k2njkAN/TeEBDfI0UDgM4JAjIl612atRTPhpwRpn+MVt5VAbkcONKyjvpDuIvjs
- TMlpoGf4
- JAGlKixgK2KznRvL+t49vt0PNzofaOf8L67iRq9Qj8/PJY8ryN27J/CZMFNH7UMjcXcjgHHe8QgbH0wKQK9+LsBM/7zVnhcb3aY7Zs5uNQ8xXWswhDMjNqQqFA9dBPErepIGInB3Ezg/wg2XaWXHbsH65F/3gm6B2pc9w4GgJubt2c3rXEaix7q5in7ntKZiLxtRpa/bPKVX9jJyWljdITXq9iej9lnxYaf8kUS4i/eQ9HDP0/cWLs6oYJ56K5W/8Ion+lVVTV7UMxKLb7UjiwZC/ZBgw2ZXAhQBstRiQPUZqARV8BZVo4w+LgIB6fbzemPkupGMXleYBiFvsUS+6+Ywz9J7/SPnOjT0ndnQlnYn3NxWkWAthhn6SFS+5qAy+ALhUMpMtnzmgXOlzTIpmt8N2s3z2j5TrBB0aQw8NoO5UfWLBQ2hHsbFXNe+67s5FtUnXf/dwMVBkE14bpFXd+7tunqCntF8HqdAFBdU2fJ2JKst4ZaYYdOKwDQ==
+X-Rspamd-Queue-Id: D22BC1C0010
+X-Stat-Signature: gxz4napy77qoch4dz7d8izjmowczojcd
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1797221975-83942
+X-HE-Meta: U2FsdGVkX1+PJClFx7fFrRI2B47l75lbu59Tr92pUsvLsmlyUse+pHVyueXRckJ1nGLcElT6WVp01pC+9NpXKI7buXl/Pgxya11P6k/IRpmQNMXXx8RAlmWQIOv5hNqsw3suvy1O8Gec7SSQqg/TenL3h7Crz9I7uwYo/d9COhncI7dO46DZJwiJS8QLi5Kz8gjYho2mIDBAaFZGfJ0c6eGpXF8jW+n47mRrbYnAUwrfNY+DkAcwQS8mkpxLGYgoNXjiChZ0KLQQH+Q1UXVJ6/oIwdskW3aWnwjoSPjEMgArPiREYK/KKA1rPoLcowloYCIPqc/3Uky/TSxGdFQ969nIc1vlA8qdiqjYhBRoAqRE3gqt/6O7gZiGRNidLffRsYf/mgERWMMLEik1RVWy3NuW3tHhKe0atYqehpDktvZGqt2KLhJHlUzeYiDiXe5O4TFVlVCAVVvZ/j0wlM8ZnG0MlL1R8t41XVNjJ7jg14DcFiLy5Z2x6dOCiW8HtM9HrIb7/apu2aQj92pR6kCj/07KwyG8etjuAC97LpQEVQjt35VbBVMUxHnkiMb8GNypAgVjMypjtCYFwyvGcRTOjOQbF8yRAO3w3Fbe13PTITxI85FnT1PwSwuyBhjvtbQJ3zw/dLXmtwFzgUNsCdL+sIxQIqm3mIFdHz07SuYwvzlhlbDmJan7h4dXGi6ZSLmkYUWo/4lfYeq3/QJR74DE/vTGP/JNMS3NP2199YxiESbkTHZgUel23Z04Y4KF1O3xKT83w2t+DVDTpagfsOUmMu8yOtXfy0LtGLQ5XjFO68r55bHnZjANfIy421ZzNlXthgYi4gfvsd/mg2sIt7TyQ7g8TEhZIa+2IeEfot0ZsltppOtbY+s8P43TkfwYej1LwEflr9zt6pJ+mW0GaMqEwUDJUB7OvXoK8YGu92VqW4d3EtUkioS3/4FdiSuWw8B2jQeyYtHkQ6nW2DS0ktY
+ hX5dUCsB
+ jKW+pjPY6jY+6bqbgCYZevSZkcuu3Xz7AHLGAzsIzM+9nKBOGMLUFy89r8wyx3RpxAQLgJBHQJ+MF0cxl6wtkXd/DLcX6COoVyZhvTzJFlRVVKKjJRREvdMTi/thB9zAyNbsyDI5Nu9BRXkBAh6Xvbqomh8ASkH8NRCfFvFxBxyQHjBwp8oCsriO41KE9TApwB+L9jQXqZC51dOlj2CJ2atff+VpF85RZBFj6F/HFdvKTrQhwSgoAbdMmGDrPkaH76q8qTGVhLOUlp6MeYj+AIADWqkCyvWmDF7NvVeZdHD8MgCaCOmjTXkocT6LekLXb/qGQXQWH9j1pXCBnkWJn6FMqFwA0jA0CrPXoUHfKSfbeyngHiHTi7KUec3M/N811mYgeV+HLu73TFRBdM6pUW0w9wopufSegiOWwOtayZCoDtYiPW62oqOyF+QN8V8GUh+OckxIkFmc9NmEkfSHX1/HippA8nbiQ7nwD58AxKmA1uIMPl9NS6rpL06m6jTGRUA6G9aQ33Cs1W3YpYRB5rEa+Xu902vpmigAbOpkyev+t/LvPuAvuBZpjABBlZFQa8/gJZDCPVGbNPNl1RGp7na9kJGaYGmdMY/8CH3ijdPfpk0unPx/NXbljNdvHxmEwrVlCsxzHnwiE7kF86VywrIkIY4fYH/H9P/oCeIl9evKHSGjNiDK0wjLdkX7CLu/1y0Jz/Af6jp0IeyO02PRtMB9ZPL/avRRruZBt+z6k2ciyRUsmWCoJxjXjFQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -120,66 +135,65 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> At Meta, we want to use live update to upgrade hypervisors in place and
-> preserve service fd stores across systemctl kexec. Our kernel rollout
-> stops automatically when host health checks fail.
-> 
-> We need it to stop if the new kernel can't give back state that a VMM or
-> service handed over. We also want to track files that userspace never
-> asks for.
-> 
-> Today the process that tries a retrieve sees its error, but a fleet
-> collector can't see that error or tell whether a session went unclaimed.
-> Opening /dev/liveupdate to check would itself trigger deserialisation on
-> the first open and can get in the way of the real restorer because the
-> device is exclusive-open. The collector polls procfs and sysfs, so it
-> needs a result it can read after the event.
-> 
-> Let's expose the incoming deserialisation state and aggregate session
-> and file counts under /sys/class/misc/liveupdate/incoming/. A collector
-> can stop the rollout on state=failed or files_failed > 0, and track
-> files that were dropped or are still held. The session owner already
-> knows which VM or service it belongs to, so there is no need to expose
-> session names.
-> 
-> Signed-off-by: Chris Down <chris@chrisdown.name>
-> ---
->  .../ABI/testing/sysfs-class-misc-liveupdate   | 44 ++++++++++++++++
->  Documentation/userspace-api/liveupdate.rst    |  7 +++
->  MAINTAINERS                                   |  1 +
->  kernel/liveupdate/luo_core.c                  | 50 +++++++++++++++++++
->  kernel/liveupdate/luo_file.c                  | 16 +++++-
->  kernel/liveupdate/luo_internal.h              | 34 +++++++++++++
->  kernel/liveupdate/luo_session.c               |  6 +++
->  7 files changed, 156 insertions(+), 2 deletions(-)
->  create mode 100644 Documentation/ABI/testing/sysfs-class-misc-liveupdate
->
-> diff --git a/Documentation/ABI/testing/sysfs-class-misc-liveupdate b/Documentation/ABI/testing/sysfs-class-misc-liveupdate
-> new file mode 100644
-> index 000000000000..25e3b49d7aeb
-> --- /dev/null
-> +++ b/Documentation/ABI/testing/sysfs-class-misc-liveupdate
-> @@ -0,0 +1,44 @@
-> +What:		/sys/class/misc/liveupdate/incoming/
+ceph_pagelist_addpage() and ceph_pagelist_reserve() allocate the pages
+of a pagelist with __page_cache_alloc(). These pages never enter the
+page cache: they are kept on the pagelist through page->lru, mapped
+with kmap() and freed with __free_page(). They do not need the cpuset
+memory spread policy that __page_cache_alloc() applies, and
+__page_cache_alloc() is slated for removal [1]. Use alloc_page()
+instead, as commit f97509aff515 ("libceph: use alloc_page() in
+ceph_alloc_page_vector()") did for page vectors.
 
-I would also prefer /sys/kernel/liveupdate/
+This also fixes how the pages are accounted with
+CONFIG_MEM_ALLOC_PROFILING. __page_cache_alloc() is an inline function
+in pagemap.h that allocates through the alloc_hooks() macro
+filemap_alloc_folio(), so the allocation tag belongs to the line in the
+header, and the two call sites in pagelist.c share it. /proc/allocinfo
+with five pagelist pages allocated:
 
-> +Date:		Nov 2026
-> +Contact:	kexec@lists.infradead.org
-> +Description:
-> +		Incoming Live Update Orchestrator (LUO) state and counters.
-> +		Present when live update is enabled. Each attribute is read
-> +		independently.
-> +Users:		system monitoring
-> +
-> +What:		/sys/class/misc/liveupdate/incoming/state
-> +Date:		Nov 2026
-> +Contact:	kexec@lists.infradead.org
+     20480        5 include/linux/pagemap.h:664 func:__page_cache_alloc
 
-When you send the new version addressing Mike's comments, please also
-use the new live update mailing list: liveupdate@lists.linux.dev.
+and with this patch:
 
+     12288        3 net/ceph/pagelist.c:110 func:ceph_pagelist_reserve
+      8192        2 net/ceph/pagelist.c:59 func:ceph_pagelist_addpage
+
+The numbers are from x86_64 defconfig with CEPH_LIB and
+MEM_ALLOC_PROFILING, booted in QEMU, and a small test module that
+reserves three pages on one pagelist, appends 6144 bytes to another,
+reads them back and releases both. Not tested against a Ceph cluster.
+
+Fixes: b951aaff5035 ("mm: enable page allocation tagging")
+Link: https://lore.kernel.org/20260913-ceph-alloc-page-v1-0-c436f2f4c068@columbia.edu [1]
+Assisted-by: Claude:mythos-5.2
+Signed-off-by: Aditya Merchant <adityamerchant08@gmail.com>
+---
+ net/ceph/pagelist.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/net/ceph/pagelist.c b/net/ceph/pagelist.c
+index 40847d873cff..f848dfcf60cc 100644
+--- a/net/ceph/pagelist.c
++++ b/net/ceph/pagelist.c
+@@ -56,7 +56,7 @@ static int ceph_pagelist_addpage(struct ceph_pagelist *pl)
+ 	struct page *page;
+ 
+ 	if (!pl->num_pages_free) {
+-		page = __page_cache_alloc(GFP_NOFS);
++		page = alloc_page(GFP_NOFS);
+ 	} else {
+ 		page = list_first_entry(&pl->free_list, struct page, lru);
+ 		list_del(&page->lru);
+@@ -107,7 +107,7 @@ int ceph_pagelist_reserve(struct ceph_pagelist *pl, size_t space)
+ 	space = (space + PAGE_SIZE - 1) >> PAGE_SHIFT;   /* conv to num pages */
+ 
+ 	while (space > pl->num_pages_free) {
+-		struct page *page = __page_cache_alloc(GFP_NOFS);
++		struct page *page = alloc_page(GFP_NOFS);
+ 		if (!page)
+ 			return -ENOMEM;
+ 		list_add_tail(&page->lru, &pl->free_list);
 -- 
-Pasha
+2.53.0
 
 
