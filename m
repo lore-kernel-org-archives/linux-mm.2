@@ -1,104 +1,104 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BB013606A31D
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 02:57:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1ADF1606A329
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 02:57:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ee52q17D
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TFzmR7f5
 Received: by kanga.kvack.org (Postfix)
-	id 11A4F6B05C2; Sun, 13 Dec 2026 21:56:25 -0500 (EST)
+	id 3671E6B05C4; Sun, 13 Dec 2026 21:56:26 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 054836B05C3; Sun, 13 Dec 2026 21:56:24 -0500 (EST)
+	id 316166B05C6; Sun, 13 Dec 2026 21:56:26 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id DEBB66B05C3; Sun, 13 Dec 2026 21:56:24 -0500 (EST)
+	id 1947C6B05C5; Sun, 13 Dec 2026 21:56:26 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 8C6B06B05C1
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 21:56:24 -0500 (EST)
-Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id DBA37160111
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 02:56:23 +0000 (UTC)
-X-FDA: 85541075046.07.202C614
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf09.hostedemail.com (Postfix) with ESMTP id CCCB4140005
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 02:56:21 +0000 (UTC)
-Authentication-Results: imf09.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Ee52q17D;
+	by kanga.kvack.org (Postfix) with ESMTP id 8CE0C6B05C3
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 21:56:25 -0500 (EST)
+Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id E99B3160111
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 02:56:24 +0000 (UTC)
+X-FDA: 85541075088.08.47BF2C5
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf12.hostedemail.com (Postfix) with ESMTP id AB0224000A
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 02:56:22 +0000 (UTC)
+Authentication-Results: imf12.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=TFzmR7f5;
 	arc=pass ("kernel.org:s=arc20260519:i=1");
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf09.hostedemail.com: domain of devnull+ackerleytng.google.com@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=devnull+ackerleytng.google.com@kernel.org
+	spf=pass (imf12.hostedemail.com: domain of devnull+ackerleytng.google.com@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=devnull+ackerleytng.google.com@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1797216981;
-	b=gDssUOUjQSQcWgAyq2p3gyBBUpZGFc1trRpEz3qwAaOf/q8hWAYGRSYI3BW23X49gaxTOP
-	sqHrHpfBi0i3/XniwpljfZSHQQMwNpE9Bhem+fYUIrkOYSIYjQw0cWeAFI7zVOgJJUeU94
-	FVjO3X4a/cHD65rnLsd7+c2idmhJUMQ=
+	t=1797216982;
+	b=qXT6BdecNAXsmS+wkGM433NVq40aKzO5wF2UyoEYSI0e80rj3RcQsBGyzcfR9EUtbXxYTK
+	/zLd9jvCTs6eG2IKN//h0hRgZ2oUqCA7h4LuaIHGXH11sOXqDKnDD9FNWZvKU7+YhazxWb
+	awbtag+CSn+6wgBVJCnvBXrYICGN4Fs=
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797216981;
+	s=arc-20220608; t=1797216982;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=0r5nDDioY86AH8iuoBqJ35tGbXgYnwktJeusy41295E=;
-	b=BFXmF1uWf1gy+zHf3V3h6EixXFiN8ofb/3xbcTEF8grrLhl8mjn6MFUunWn7gIu/xi4DZ6
-	oUGI/TreVoceN36EM8NIFgCDQNk963q8Ltnb6nFX2Id8K0uqY/SknIAnWv96lGugQFI++V
-	4atg+mrlLlCv3YnIiov7eE7aY6qiT10=
+	bh=tqZmiGIXyJ9HoSHA9gq3UrouLds6pFq5Lh2coeYPzmg=;
+	b=Xwrv2/M8nuF5DujjZJQORHRSlG+VxfxMMVl8lL6gcRLHc6JquUneILuQUFXoClJBi6MiFf
+	HXKVzvO3oPa/4Mvq7VZrg/3QQrWkawzCjJmbkJkX8mc3eucf+ge6p2aRIZwRF5kbtngYT0
+	5uFm4A8Wc6qPBVvyNyxV+KErXo57Iow=
 ARC-Authentication-Results: i=2;
-	imf09.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Ee52q17D;
+	imf12.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=TFzmR7f5;
 	arc=pass ("kernel.org:s=arc20260519:i=1");
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf09.hostedemail.com: domain of devnull+ackerleytng.google.com@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=devnull+ackerleytng.google.com@kernel.org
+	spf=pass (imf12.hostedemail.com: domain of devnull+ackerleytng.google.com@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=devnull+ackerleytng.google.com@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 8F06E61CED;
-	Mon, 14 Dec 2026 02:56:21 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 00A8843935;
+	Mon, 14 Dec 2026 02:56:22 +0000 (UTC)
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797216981;
-	b=mf4wQItDpI8UQV1alq8HDCQgxoGGjO8BfqTMl0ZJkb97of5uF2Uo4AwTkIkY8brJ25XK
-	 5ehkQ2ZMsFbqNOoJhpNYxWTm2Ar8H0GJraRlWE5ShX235zpTsj5Y8PbYeLB47sxDqGenL
-	 jz6hUAXY0PSLnQFuy8mn7OS6gbWPv+Vry/0TDHjLp9ubUQ0myaqZxQRLY3QvsPldTcFwB
-	 u3AskLHXRfeT5zDc4wDmq39KJYbyOJpIZ0gJUnceywOkLSFeAUVbz4v/K947sEDJnf1HL
-	 1FwniyqDgNtwPsrmidvmpLK+LvtCifDB++bqBEAyjAKqJVqcV7PgXYX8uxNPOsjrleA==
+	b=zK7SPMPYE5FOHj9qtsfT4qcdAo21KWOGJ+DhJMIY3CRKNQxfwEjesW9VTmbQ8fW09oi7
+	 GEk9Q74xWSqg6vrx2wtwiplIKiMMlDKLzCvtmEVkDrpLr77qo7+UwJkrZLfh2sO3xOOhT
+	 kzwF0gw65dq4QwtwHpTtF239BW7OuYLwpqCRDyYiM1TYf2nf2EIMnNmg1Y7TxAlSEd2DF
+	 58qsXhC+rWj4GXSmDR0YlCRlIXpGigvizujrSUOySQEMDprCKF/2EFhq7a6tB4xR4SYmK
+	 fkubodrcPqNr+2ERc9GJMXCDFghEovszLvb6GRvAGV8wABzJ0iNcLlECjTR2M84asqA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797216981;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=0r5nDDioY86AH8iuoBqJ35tGbXgYnwktJeusy41295E=;
-	b=SSWsJnqT1/cJKxpYzST12FAipFG+/+ZOx5bNRNrnApbxyh4KUrcQcuGFu0ezJwqQI4IV
-	 hG4vQeBOO/q3nL+GtSf25/y8SE4l3BRakAnl0AhwPxVwocXq/jiyP4uNT6tz0jPnCM1TZ
-	 6wSreZS9KX0yE0efQyulIykNPET2YV0tft5DjI8rzUnAF/F5ANS03L+Mx2omeFsuSQnNj
-	 Fn8C00tBUiq7ziTs/RyHzDVPgKPyi/WuPKoMoLMPy0aHvMmJTyI0T9w5LDDaHPiAwjEBk
-	 JfW5MSCe4ooXaUqJGSzhC1kfvVtMR8OcJDs4j8CkifI0uPlSrV0bDLD41dyCovf6RXQ==
+	bh=tqZmiGIXyJ9HoSHA9gq3UrouLds6pFq5Lh2coeYPzmg=;
+	b=3cLdCtW3UOhzCzNQwlaWm3W4CNAeXPZV3rrMALLVTXP81B9oa4rI+C8oDNCRTuM96GwO
+	 wNW0b2g+LHUormzMnT3hje8NpgNXohExD7y8Lie98vExuO5bJ0K8OLJYXyQvcrc4Q2Dpf
+	 lSRscLlaImCfLDZ+A/1uY7wO8my56a8kwt/oM7B/XmayXi5U2bCjthLfzHzD3qCPnRYTz
+	 BKrPcDhS6YKz/vVkIBnrM06wc2gAwz6aG2OsxfRgm04RKMN8czvprYbqZpv9Hr3kxssmm
+	 7UXwVLgEnB1QS6uNsvbyPd9aBnZtwZLnsJCIvzwVsZ6iJA7ulLtictE5+xnETHfbwmw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 308FF1F01568;
+	by smtp.kernel.org (Postfix) with ESMTPS id C8FD81F0180B;
 	Mon, 14 Dec 2026 02:56:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797216981;
-	bh=0r5nDDioY86AH8iuoBqJ35tGbXgYnwktJeusy41295E=;
+	bh=tqZmiGIXyJ9HoSHA9gq3UrouLds6pFq5Lh2coeYPzmg=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Ee52q17DGB1+lYBZWXACiKZLxmzyH/ixQszkh17K50uhgdDHyrqVBZ1hJjUGEPBey
-	 UT9WxSWUryZ0Uz4orLzAElYJ62qygTZr15nIE/vg3uxR/U13/1jZlyaLo5TEel7eqs
-	 yahZSJbdUxjmD+oQZPpcEG5gLyphcDTqqHyzyQ463OzlIrwF1eMyV7gdqe0ylZkHUL
-	 ddeau0t+5VdEGYWXWQpZCpF/P6T9DYAKS6p/ZcmF4M6K/l6vSEWNEWLwR3Zd2eRal7
-	 CK1Ta53DilotEBfgjSJVjnm+V2c351B+aRzpYGWP3Mk1Dx/35G6kHzVIxU47IyfwuP
-	 VimuJOKoxRSDA==
+	b=TFzmR7f5wLBDDiMO3JndGB0H5XS2PW7R0uRX80PWNYR+aYYVoYFcPplOA5d7gfSov
+	 R9egTBfKRBC5l+LwHFdhoPP1x3vy3CrXURfKOxkAwdYeLtudsyUBZL2w/IEEvog29I
+	 LeWUmrGMPKzlCnSdlZ4IHPUHXWNtEaVxYQek70kCEJ9U9dqN2qeCqqOApJoISsAFS/
+	 6aXEW0bbfR1vWCt2+dWOiRzhI9u8yiRFB0VpwB/ea5V/qU3Uw/JVofCQ2KRzG865kY
+	 1AFbhW4qUfVmLlr/aui3H+mf9xG9jwGntrq28z0YpZISVgifKm+KnWMVCDgdCF04sR
+	 wJABvEvUtZxIQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 33D00538BC;
+	by lkml.kernel.org (Postfix) with ESMTP id D0C19538C6;
 	Mon, 14 Dec 2026 02:56:14 +0000 (UTC)
 From: Ackerley Tng via B4 Relay <devnull+ackerleytng.google.com@kernel.org>
-Date: Sun, 13 Dec 2026 18:56:16 -0800
-Subject: [PATCH RFC 15/21] selftests/mm: add basic HugeTLB page pin and
- unpin test
+Date: Sun, 13 Dec 2026 18:56:19 -0800
+Subject: [PATCH RFC 18/21] selftests/mm: add unallocate-to-reserve HugeTLB
+ test
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-hugetlb-accounting-v1-15-643564f4f9c6@google.com>
+Message-Id: <20261213-hugetlb-accounting-v1-18-643564f4f9c6@google.com>
 References: <20261213-hugetlb-accounting-v1-0-643564f4f9c6@google.com>
 In-Reply-To: <20261213-hugetlb-accounting-v1-0-643564f4f9c6@google.com>
 To: Andrew Morton <akpm@linux-foundation.org>, 
@@ -121,11 +121,11 @@ Cc: linux-mm@kvack.org, linux-kselftest@vger.kernel.org,
  Usama Arif <usama.arif@linux.dev>, Wupeng Ma <mawupeng1@huawei.com>, 
  Zhao Li <enderaoelyther@gmail.com>, Ackerley Tng <ackerleytng@google.com>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797216969; l=9018;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797216969; l=11105;
  i=ackerleytng@google.com; s=20260225; h=from:subject:message-id;
- bh=X60n77c3414LXgxdjh4HPpDBO8ygvnT3FdJOn9WVSoQ=;
- b=DNaX46oRYPOHdVdCYK8Aba9VVIknJJ9p3WnIQ7G2req+3Q+/VROhoX4TXt0Konl1+6J9OH/fN
- KjclyiFS+3IBPiaXqcSfR3Ow2w/d/szXjgqSqdT8UnL6hC7ipLHRJLJ
+ bh=CkatTWVeaWLQkojLxazLVzSg6zU1TvRkaXvcO6+8Rb8=;
+ b=4GEjTYNMW8yLeTss9wB78yEhpBpsmdpKYlb4ZaZeUL2cO4nzx6vDR/udJGj53+eycqWbjIqTP
+ P7UbCzk8P//BQkP+tpn4ibvTRDR7Vu/mL2JFq+E/+znifxhrW6eP3t+
 X-Developer-Key: i=ackerleytng@google.com; a=ed25519;
  pk=sAZDYXdm6Iz8FHitpHeFlCMXwabodTm7p8/3/8xUxuU=
 X-Endpoint-Received: by B4 Relay for ackerleytng@google.com/20260225 with
@@ -133,18 +133,18 @@ X-Endpoint-Received: by B4 Relay for ackerleytng@google.com/20260225 with
 X-Original-From: Ackerley Tng <ackerleytng@google.com>
 Reply-To: ackerleytng@google.com
 Content-Transfer-Encoding: 7bit
-X-Stat-Signature: p7md3xjtrc351f7rrk6tauypanfx4nmz
+X-Stat-Signature: bi65t37g7iiim8uhrc9syhfahb1dc7wf
+X-Rspam-User:
 X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-Rspamd-Queue-Id: CCCB4140005
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1797216981-569123
-X-HE-Meta: U2FsdGVkX18a0BFknr4Fui18QPsJvkC7+4Rz2FE5EhnsEg9J0lOIgFbxZFwR2LQOiCH70YOAyFe0ppOYaMa/snK9ORCvzNGz0dRc8by9bCASp2U6usZYUWrgpKuRM6zxa2gkpu1ICdLHac+5zyp3/zmqWjFgBhydhX1uDtQnwJwNk3obQYSaH/Sirbj8tnLSWOI7J2RQD9+HOCLOeapUlggVZuiYn/ZLyTiUBullFw/krsJ8MPgLyBhmOWnt+ZUdg5hAMhrHTxFwKUigfpwfXFVJOvwkXmUjVQCS6QfFNLcZdplyjHC9bKOUJY9nZ1JnjSknxca3veFcTp7PUCVyFG78d7DKwOa6uWyvWaeQWoqAbLRIcJ1qWMbxPf92tSG+/i3mMsLyYHplaND9jAMobxqb3mY8XpyiWriI7pXnwbytgW6+SoBtrm1d+5J86vfwfX+zw3RSdg6f/MdaILhAwPaHhcrQQEseBj2l8AfM3AkieBDfixe6XAaHgXGtC2M7f2Cc2kBcyMOLifws/2MfhD7fszCRHBQ12ehTS5ZxVBMQPWTGvni9OEUcRYEuCR36pkoGvurybEoaWoFnVT3/3c9fTncorcN2X4rwv0w6ORlnJ3MNEnpW7ImYCbk+cX+NXnLj1DqAXCu63COZYPRhE5KowuPphJRygS4k2v0GcrR2zn61xvWoJjx094UPPqdF3ymqFlfzXNTJjgS1OhH2VbiTyuY2+NrkjipETnRxUGXn16G49yeTPW345nUx7mEYB59gU8NKMOJ6YYL6Q/Q9vANm4i/B4/BiidbXwNVPUVt9Ve0a0dymlpDCzYl1nHq2cGHnD8475KA3LnK1Pe0pHo0939kfEYKgxMKlSbILiyyR6AK2plPL9/mhvuQV1Wd2iSRvyVnzwtCmFgd/keqapktIFP4LVpaa7Aq5v7Mf7ehn0/z8VguR3sWRFvc84GYORbJyHtVJCTFs9aFS85V
- nNTmEf6q
- jzkpulxXyuIn7aiKoZ+MvRWoEa+Pcr4QSlB+lwPfbGNnroLdBxKrv1pYMS4StpneyT3Wbs6mrY52rpOlUCc0HE6Ecny+DH++EH4IM+/GcO293VDS/ARD21zpiwtqckDoUrO+tAYekJ1v6mY5GPp2aVQ1gCrh6ObUXNqmeZE0ow1hb0X/Cf7k8Q5Ni3XgXMaEizwcIBbsxLfTP5Bc2gKvKe8Lxe958bk3R+j8mTtiKsdeMdHUriRw6POEgL6+pvGmDTGEUI2FqRleGQwprFO7/jxN8Nh2tVHCvHTnLYYMKueeJE9/DfB2YsJ/33hsqknkVRyEbMGivHRbac4e2iWm5V2JeLBhO5QZz6lzsB9XPhql7I/64cZ073wN/kf/4AKl1K2AYHsS0cwpyzUduc7QjkVkHj2dpHXnmrTp6gyQdeSbVCJTiFarJMlcT4+jTdP4sSRf8GWimfj8mAKc1qR7DKwtsskDAiy12B9+xlYg5hY9/jvUlotmDoYv+8/rHu6ttOsHJw+nEr0dzpG+i3TbN5HgU1mZVREL/n7c1yHj+x7GyNBOF2xIYrgIGhe365TM4jsjnGmCYTxN3xiNOeT7eBrnPl8rEAYuXrfHXWYOJXSsNfi15/HWWyAZqFa3iVrNfeKPIv0bL0ZexsvMiH6YVz9GUpCf8MpPMRV5PqpITR2Nrfk9BhX4gRBWoMODgOACt+PzjbumSCak5zDbExcKrPk5ICxo7G0zC+IQimHBWdWg2OCxUCQeAZluFqctmDNW3iVbpjojK2L8Iy/AQpcHDy/TBcVvXYi/KHjlZ
+X-Rspamd-Queue-Id: AB0224000A
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1797216982-735703
+X-HE-Meta: U2FsdGVkX1+ZE5tMrI/KH2Ls3wgCj+Hsqd/K7GYKUwMKANMY+doUq66Px1JBqJ2EYi3tQsdrtBb5vJ3hSeNtBS9gCG79NnXojfdOoTBdcDtrpfM8ZkqkKZe/11BX7DOu2AD8xQkf3JJavjQTVsV21kkLj243YfJ1Ny8bAWzffv9aZFGIWjUIxCLGbxIkRU2fN+VIyIUEJl6zwekOPR2un8wSgMgGhvqWA+vcbEUHhp/CEEPX2VoExTDDz6u/abgHXDgFlgrWz9DCcOoh62E2oMf7T97Ud4wnWTheLkqtqIYEbDnDY7Zph75WYsRwm24o5zqe0x1BaquM2XiJGZ6wDlGxwvoEkpnQae2WVaGyuccnrL4L9HvyrrnxDwxxTG0wqYhVArjIqyXIuAVALgzGHBzKKKnIjp7NMBDluQkX/YcCMnSFeQ7rbJ8mOkRXx98OUPOEGgmAOpo96cN4dWb9KEe6dgCYRaszktUXQ1iPeYYXa8W3Gvwowi7NoQ4voDbuvU6epGG78YDGM0FUm+g+AVklzsX2QBFtpSAtw1eAdvbWg8nc0jbt4KxQ32l8AkiiHDgpqMzKxc28JdiGH9OOXfprN6BfxWWyQnJRmB5VusaF1RSsVLmiKFpA9KdjIYNpIDgRTgQ6u98Xf5fEbkSGf6cpI24kve62LkLfv7Al+kRxt4USB/5/47ZZQeripvR7hnQPupqbSJ2Y9H7jIJfoM+kxUAM9qeKRxG10dPNKT9nJR4jEcZOj/xOndHZ0zDCWIyV+5UPXx8hyMNjP/rafKsoKlLeqnzUobqyMRNZxmCFFOW89krnaPTbVB8lU3dFMWt6b32OtMsCHzNs/JbJ6PRSqRAgsdr+R3UgGAG2eggoWkotcLfNVTI58xd5RppbVJfHPPGIahSMRfsk3pbL09WIVnkZ4KR4C3OuqnccGSfpkOReTHi4JvuTNau3o+JI08WjRPgEtkE4Lc9J3sVo
+ qhk0aCT7
+ 2c+d8wJvNMK7cVWy12gWNrZYf0ySKnXIs6WehAFnTOBYCumfQ+iWyy3vzCEEynmqPOOn/FtEwDYSvEtY+9NbSLw1qWy/0d76WNtrTP3lgDohYMg10uJMBIfuASgcEQlJqf/88q46hNDKl//77lV2D2kfR8p+Hf2M82Mtn7D32kTbghQzYmap/6KiPqXvwc+fvZOqE8RmQIu5l7elm++fyiADXCNrQG385hdzYPiiDd8malNfIdAk5jDZkj4trZTnRK23NDEmvbCblgVakEqtnawCg0GUDmViMaqMuxfhwY821Jn2fZeqS3fv4WOf69slF3PLlDCG2WdMwRffAXipBWpM7BrfpZSeSg09RST38iKmhl25TjOyhFc2ltEVsgZF+ccYJxJ2UabtzGQPJi9vGFsHkIKWEGfsFQJ7Nv0Rf3UTBQCaUGn9TFMA/Qgo/GmCVgkpReSwmsM08CiMZYg7EuMJ2kPHLhWdXouMPMCz3dcVzcPSjvSKz+zRrvP2C/iFTnm9sALnkXWI99LX4AaQ6KYkmtRGR6aoIy02L/lQSC0deTjnnayPnHtCLwZWECiog1kjtZ8dzW13xP91oG8qe9euztEENC2xxVnwe9WtXCHtgQ9EnGO5yYHUryhfuPcWPvDHZmF0dqnu6/Fect45+soXK7V/YKl+PJwycUcQBm5yINFoY3nXVzeMyWuOw+DprMvvz9WjKrUaSdsQsWRZ1saperJ9EVRMsdFO6tNpdI8lHzcdcmPa/Up+gKLTHpLDEEBBnAz7pJTYDqbc=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -155,247 +155,272 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Ackerley Tng <ackerleytng@google.com>
 
-Add open-mapping page pinning and unpinning support to the reference
-model and kernel helpers so tests can verify that pinning a faulted
-shared HugeTLB folio prevents premature freeing without altering
-reservation or allocation counters.
+Distinguish shared and private mappings in the reference model and
+kernel helpers, and support unallocating private pages back into
+mapping reservations.
 
-Add a test across all five subpool variants that reserves, faults,
-pins, and unpins a page while the mapping remains open.
+Add a test across all five subpool variants verifying that
+unallocating an unpinned private folio restores its reservation back
+into the mapping, allows re-faulting from that restored reservation,
+and releases the restored reservation cleanly on mapping teardown.
 
+Suggested-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Ackerley Tng <ackerleytng@google.com>
+Link: https://lore.kernel.org/all/20261116-fixes_hugetlb-v2-14-4dd9e94ea9ac@kernel.org/
 ---
- .../selftests/mm/hugetlb_accounting_kernel.c       | 84 +++++++++++++++++++++-
- .../selftests/mm/hugetlb_accounting_kernel.h       |  6 ++
- .../selftests/mm/hugetlb_accounting_model.h        | 34 +++++++++
- .../testing/selftests/mm/hugetlb_accounting_test.c | 42 +++++++++++
- 4 files changed, 165 insertions(+), 1 deletion(-)
+ .../selftests/mm/hugetlb_accounting_kernel.c       | 71 ++++++++++++++++++----
+ .../selftests/mm/hugetlb_accounting_kernel.h       |  4 ++
+ .../selftests/mm/hugetlb_accounting_model.h        | 46 +++++++++++++-
+ .../testing/selftests/mm/hugetlb_accounting_test.c | 50 ++++++++++++++-
+ 4 files changed, 156 insertions(+), 15 deletions(-)
 
 diff --git a/tools/testing/selftests/mm/hugetlb_accounting_kernel.c b/tools/testing/selftests/mm/hugetlb_accounting_kernel.c
-index 92faf5e8d3cbb..3c357ed3ef1b6 100644
+index ec57a9fae0733..4c31e35e8d4ad 100644
 --- a/tools/testing/selftests/mm/hugetlb_accounting_kernel.c
 +++ b/tools/testing/selftests/mm/hugetlb_accounting_kernel.c
-@@ -13,6 +13,7 @@
- #include <string.h>
- #include <sys/mman.h>
- #include <sys/mount.h>
-+#include <sys/uio.h>
- #include <unistd.h>
- 
- #include "hugetlb_accounting_kernel.h"
-@@ -68,10 +69,41 @@ int kernel_init_system_state(struct kernel_system_state *ksys,
+@@ -198,26 +198,31 @@ int kernel_umount_subpool(struct kernel_system_state *ksys)
  	return 0;
  }
  
-+static void init_pin_pipes(int pipes[MAX_PIN_PAGES][2])
-+{
-+	int i;
-+
-+	for (i = 0; i < MAX_PIN_PAGES; i++) {
-+		pipes[i][0] = -1;
-+		pipes[i][1] = -1;
-+	}
-+}
-+
-+static void close_pin_pipes(int pipes[MAX_PIN_PAGES][2], long *count,
-+			    long nr_pages)
-+{
-+	long i;
-+
-+	for (i = 0; i < nr_pages; i++) {
-+		int *p = pipes[*count - 1 - i];
-+
-+		if (p[0] >= 0)
-+			close(p[0]);
-+		if (p[1] >= 0)
-+			close(p[1]);
-+		p[0] = -1;
-+		p[1] = -1;
-+	}
-+	*count -= nr_pages;
-+}
-+
- void kernel_cleanup_system_state(struct kernel_system_state *ksys)
+-int kernel_create_resv_map(struct kernel_system_state *ksys)
++static int __kernel_create_resv_map(struct kernel_system_state *ksys,
++				    bool shared)
  {
--	if (ksys->rm)
-+	if (ksys->rm) {
-+		if (ksys->rm->pinned_pages > 0)
-+			kernel_unpin_pages(ksys, ksys->rm->pinned_pages);
- 		kernel_destroy_resv_map(ksys);
-+	}
- 	if (ksys->spool)
- 		kernel_umount_subpool(ksys);
- 	free(ksys->h);
-@@ -152,6 +184,7 @@ int kernel_create_resv_map(struct kernel_system_state *ksys)
+ 	struct kernel_resv_map *rm;
+ 
+-	if (!ksys->spool || !ksys->spool->mounted || ksys->rm)
++	if (ksys->rm || (shared && (!ksys->spool || !ksys->spool->mounted)))
+ 		return -EINVAL;
+ 
  	rm = calloc(1, sizeof(*rm));
  	if (!rm)
  		return -ENOMEM;
-+	init_pin_pipes(rm->pin_pipes);
- 
- 	snprintf(rm->file_path, sizeof(rm->file_path), "%s/testfile",
- 		 ksys->spool->mount_dir);
-@@ -347,3 +380,52 @@ int kernel_free_pages(struct kernel_system_state *ksys, long nr_pages)
- 	rm->allocated_pages -= nr_pages;
- 	return 0;
- }
+ 	init_pin_pipes(rm->pin_pipes);
++	rm->shared = shared;
++	rm->fd = -1;
 +
-+int kernel_pin_pages(struct kernel_system_state *ksys, long nr_pages)
-+{
-+	long base_page_size = sysconf(_SC_PAGESIZE);
-+	struct kernel_resv_map *rm = ksys->rm;
-+	long i;
-+
-+	if (!ksys->h || !rm || rm->mapped_addr == MAP_FAILED || nr_pages < 0)
-+		return -EINVAL;
-+	if (nr_pages > rm->allocated_pages - rm->pinned_pages)
-+		return -EINVAL;
-+	if (rm->pinned_pages + nr_pages > MAX_PIN_PAGES)
-+		return -ENOSPC;
-+
-+	for (i = 0; i < nr_pages; i++) {
-+		size_t off = (rm->pinned_pages + i) * ksys->h->hpage_size;
-+		struct iovec iov = {
-+			.iov_base = (char *)rm->mapped_addr + off,
-+			.iov_len = (size_t)base_page_size,
-+		};
-+		int *p = rm->pin_pipes[rm->pinned_pages + i];
-+
-+		if (pipe(p) < 0)
-+			return -errno;
-+		if (vmsplice(p[1], &iov, 1, 0) < 0) {
++	if (ksys->spool && ksys->spool->mounted) {
++		snprintf(rm->file_path, sizeof(rm->file_path), "%s/testfile",
++			 ksys->spool->mount_dir);
++		rm->fd = open(rm->file_path, O_CREAT | O_RDWR, 0600);
++		if (rm->fd < 0) {
 +			int err = -errno;
-+
-+			close(p[0]);
-+			close(p[1]);
-+			p[0] = -1;
-+			p[1] = -1;
+ 
+-	snprintf(rm->file_path, sizeof(rm->file_path), "%s/testfile",
+-		 ksys->spool->mount_dir);
+-	rm->fd = open(rm->file_path, O_CREAT | O_RDWR, 0600);
+-	if (rm->fd < 0) {
+-		int err = -errno;
+-
+-		free(rm);
+-		return err;
++			free(rm);
 +			return err;
 +		}
-+	}
-+
-+	rm->pinned_pages += nr_pages;
-+	return 0;
-+}
-+
-+int kernel_unpin_pages(struct kernel_system_state *ksys, long nr_pages)
+ 	}
+ 
+ 	rm->mapped_addr = MAP_FAILED;
+@@ -225,6 +230,16 @@ int kernel_create_resv_map(struct kernel_system_state *ksys)
+ 	return 0;
+ }
+ 
++int kernel_create_resv_map(struct kernel_system_state *ksys)
 +{
-+	struct kernel_resv_map *rm = ksys->rm;
-+
-+	if (!rm || nr_pages < 0 || nr_pages > rm->pinned_pages)
-+		return -EINVAL;
-+
-+	close_pin_pipes(rm->pin_pipes, &rm->pinned_pages, nr_pages);
-+	return 0;
++	return __kernel_create_resv_map(ksys, true);
 +}
-diff --git a/tools/testing/selftests/mm/hugetlb_accounting_kernel.h b/tools/testing/selftests/mm/hugetlb_accounting_kernel.h
-index a6ba479b06ae0..99d2593622596 100644
---- a/tools/testing/selftests/mm/hugetlb_accounting_kernel.h
-+++ b/tools/testing/selftests/mm/hugetlb_accounting_kernel.h
-@@ -5,14 +5,18 @@
- #include <stdbool.h>
- #include <stddef.h>
- 
-+#define MAX_PIN_PAGES 8
 +
- struct kernel_subpool {
- 	char mount_dir[64];
- 	bool mounted;
- };
++int kernel_create_resv_map_private(struct kernel_system_state *ksys)
++{
++	return __kernel_create_resv_map(ksys, false);
++}
++
+ int kernel_destroy_resv_map(struct kernel_system_state *ksys)
+ {
+ 	struct kernel_resv_map *rm = ksys->rm;
+@@ -276,15 +291,19 @@ int kernel_reserve_pages(struct kernel_system_state *ksys, long nr_pages)
+ 	struct kernel_resv_map *rm = ksys->rm;
+ 	size_t new_size;
+ 	void *addr;
++	int flags;
  
- struct kernel_resv_map {
-+	int pin_pipes[MAX_PIN_PAGES][2];
- 	char file_path[128];
- 	long allocated_pages;
-+	long pinned_pages;
- 	size_t mapped_size;
- 	size_t file_size;
- 	void *mapped_addr;
-@@ -52,5 +56,7 @@ int kernel_allocate_reserved_pages(struct kernel_system_state *ksys,
- int kernel_allocate_unreserved_pages(struct kernel_system_state *ksys,
- 				     long nr_pages);
- int kernel_free_pages(struct kernel_system_state *ksys, long nr_pages);
-+int kernel_pin_pages(struct kernel_system_state *ksys, long nr_pages);
-+int kernel_unpin_pages(struct kernel_system_state *ksys, long nr_pages);
- 
- #endif /* _HUGETLB_ACCOUNTING_KERNEL_H */
-diff --git a/tools/testing/selftests/mm/hugetlb_accounting_model.h b/tools/testing/selftests/mm/hugetlb_accounting_model.h
-index a7c7449de17a2..fcaba5612b319 100644
---- a/tools/testing/selftests/mm/hugetlb_accounting_model.h
-+++ b/tools/testing/selftests/mm/hugetlb_accounting_model.h
-@@ -48,6 +48,8 @@ struct model_resv_map {
- 	long available;
- 	/* Allocated folios currently owned by this mapping/file. */
- 	long allocated;
-+	/* Subset of allocated folios pinned via get_user_pages / vmsplice. */
-+	long pinned;
- };
- 
- struct model_hstate {
-@@ -121,6 +123,8 @@ static inline void assert_model_invariants(struct __test_metadata *_metadata,
- 	if (sys->rm) {
- 		ASSERT_GE(sys->rm->available, 0L);
- 		ASSERT_GE(sys->rm->allocated, 0L);
-+		ASSERT_GE(sys->rm->pinned, 0L);
-+		ASSERT_LE(sys->rm->pinned, sys->rm->allocated);
- 		ASSERT_EQ(sys->rm->allocated, h->allocated);
- 	} else {
- 		ASSERT_EQ(h->allocated, 0L);
-@@ -391,6 +395,8 @@ static inline int action_free_pages(struct model_system_state *sys,
- 
- 	if (!rm || nr_pages < 0 || nr_pages > rm->allocated)
+-	if (!ksys->h || !rm || rm->fd < 0 || nr_pages < 0)
++	if (!ksys->h || !rm || (rm->shared && rm->fd < 0) || nr_pages < 0)
  		return -EINVAL;
-+	if (nr_pages > rm->allocated - rm->pinned)
-+		return -EBUSY;
  	if (nr_pages == 0)
  		return 0;
  
-@@ -447,4 +453,32 @@ static inline int action_allocate_unreserved_pages(struct model_system_state *sy
++	flags = rm->shared ? MAP_SHARED : MAP_PRIVATE;
++	if (rm->fd < 0)
++		flags |= MAP_ANONYMOUS | MAP_HUGETLB;
++
+ 	new_size = rm->file_size + (size_t)nr_pages * ksys->h->hpage_size;
+-	addr = mmap(NULL, new_size, PROT_READ | PROT_WRITE, MAP_SHARED,
+-		    rm->fd, 0);
++	addr = mmap(NULL, new_size, PROT_READ | PROT_WRITE, flags, rm->fd, 0);
+ 	if (addr == MAP_FAILED)
+ 		return -errno;
+ 
+@@ -492,3 +511,29 @@ int kernel_unpin_detached_pages(struct kernel_system_state *ksys, long nr_pages)
+ 
+ 	return 0;
+ }
++
++int kernel_unallocate_to_reserve(struct kernel_system_state *ksys,
++				 long nr_pages)
++{
++	struct kernel_resv_map *rm = ksys->rm;
++	long unpinned;
++	long release;
++	size_t len;
++	size_t off;
++
++	if (!ksys->h || !rm || rm->shared || rm->mapped_addr == MAP_FAILED ||
++	    nr_pages < 0 || nr_pages > rm->allocated_pages)
++		return -EINVAL;
++	if (nr_pages == 0)
++		return 0;
++
++	off = (size_t)(rm->allocated_pages - nr_pages) * ksys->h->hpage_size;
++	len = (size_t)nr_pages * ksys->h->hpage_size;
++	if (madvise((char *)rm->mapped_addr + off, len, MADV_DONTNEED) < 0)
++		return -errno;
++
++	unpinned = rm->allocated_pages - rm->pinned_pages;
++	release = nr_pages < unpinned ? nr_pages : unpinned;
++	rm->allocated_pages -= release;
++	return 0;
++}
+diff --git a/tools/testing/selftests/mm/hugetlb_accounting_kernel.h b/tools/testing/selftests/mm/hugetlb_accounting_kernel.h
+index 111fbed82e5a7..31021d689d71b 100644
+--- a/tools/testing/selftests/mm/hugetlb_accounting_kernel.h
++++ b/tools/testing/selftests/mm/hugetlb_accounting_kernel.h
+@@ -22,6 +22,7 @@ struct kernel_resv_map {
+ 	size_t mapped_size;
+ 	size_t file_size;
+ 	void *mapped_addr;
++	bool shared;
+ 	int fd;
+ };
+ 
+@@ -51,6 +52,7 @@ int kernel_mount_subpool(struct kernel_system_state *ksys,
+ int kernel_umount_subpool(struct kernel_system_state *ksys);
+ 
+ int kernel_create_resv_map(struct kernel_system_state *ksys);
++int kernel_create_resv_map_private(struct kernel_system_state *ksys);
+ int kernel_destroy_resv_map(struct kernel_system_state *ksys);
+ 
+ int kernel_reserve_pages(struct kernel_system_state *ksys, long nr_pages);
+@@ -64,5 +66,7 @@ int kernel_pin_pages(struct kernel_system_state *ksys, long nr_pages);
+ int kernel_unpin_pages(struct kernel_system_state *ksys, long nr_pages);
+ int kernel_unpin_detached_pages(struct kernel_system_state *ksys,
+ 				long nr_pages);
++int kernel_unallocate_to_reserve(struct kernel_system_state *ksys,
++				 long nr_pages);
+ 
+ #endif /* _HUGETLB_ACCOUNTING_KERNEL_H */
+diff --git a/tools/testing/selftests/mm/hugetlb_accounting_model.h b/tools/testing/selftests/mm/hugetlb_accounting_model.h
+index 58bbdea76d014..f0ee9e00038da 100644
+--- a/tools/testing/selftests/mm/hugetlb_accounting_model.h
++++ b/tools/testing/selftests/mm/hugetlb_accounting_model.h
+@@ -54,6 +54,8 @@ struct model_resv_map {
+ 	long allocated;
+ 	/* Subset of allocated folios pinned via get_user_pages / vmsplice. */
+ 	long pinned;
++	/* True for MAP_SHARED / file mappings, false for MAP_PRIVATE. */
++	bool shared;
+ };
+ 
+ struct model_hstate {
+@@ -295,7 +297,8 @@ static inline int action_remove_subpool(struct model_system_state *sys)
+ }
+ 
+ /* Mirrors opening a hugetlbfs file or creating a resv_map in VMA. */
+-static inline int action_create_resv_map(struct model_system_state *sys)
++static inline int __action_create_resv_map(struct model_system_state *sys,
++					   bool shared)
+ {
+ 	struct model_resv_map *rm;
+ 
+@@ -306,10 +309,21 @@ static inline int action_create_resv_map(struct model_system_state *sys)
+ 	if (!rm)
+ 		return -ENOMEM;
+ 
++	rm->shared = shared;
+ 	sys->rm = rm;
  	return 0;
  }
  
-+/* Mirrors pinning @nr_pages allocated folios via vmsplice / GUP. */
-+static inline int action_pin_pages(struct model_system_state *sys,
-+				   long nr_pages)
++static inline int action_create_resv_map(struct model_system_state *sys)
 +{
-+	struct model_resv_map *rm = sys->rm;
-+
-+	if (!rm || nr_pages < 0)
-+		return -EINVAL;
-+	if (nr_pages > rm->allocated - rm->pinned)
-+		return -EINVAL;
-+
-+	rm->pinned += nr_pages;
-+	return 0;
++	return __action_create_resv_map(sys, true);
 +}
 +
-+/* Mirrors releasing @nr_pages pins while the mapping is still open. */
-+static inline int action_unpin_pages(struct model_system_state *sys,
-+				     long nr_pages)
++static inline int action_create_resv_map_private(struct model_system_state *sys)
++{
++	return __action_create_resv_map(sys, false);
++}
++
+ /*
+  * Mirrors evict_inode() or hugetlb_vm_op_close(): frees allocated folios and
+  * releases unconsumed reservations upward.
+@@ -546,4 +560,34 @@ static inline int action_unpin_detached_pages(struct model_system_state *sys,
+ 	return 0;
+ }
+ 
++/*
++ * Unallocates folios from a MAP_PRIVATE mapping back into @sys->rm (mirroring
++ * MADV_DONTNEED): unpinned folios are freed and restore their reservation back
++ * into @sys->rm; pinned folios are detached without restoring reservations.
++ */
++static inline int action_unallocate_to_reserve(struct model_system_state *sys,
++					       long nr_pages)
 +{
 +	struct model_resv_map *rm = sys->rm;
++	long unpinned;
++	long release;
 +
-+	if (!rm || nr_pages < 0 || nr_pages > rm->pinned)
++	if (!rm || rm->shared || nr_pages < 0 || nr_pages > rm->allocated)
 +		return -EINVAL;
++	if (nr_pages == 0)
++		return 0;
 +
-+	rm->pinned -= nr_pages;
++	unpinned = rm->allocated - rm->pinned;
++	release = min(nr_pages, unpinned);
++	if (release > 0) {
++		rm->allocated -= release;
++		sys->h->allocated -= release;
++		if (sys->spool)
++			sys->spool->allocated -= release;
++		rm->available += release;
++	}
++
 +	return 0;
 +}
 +
  #endif /* _HUGETLB_ACCOUNTING_MODEL_H */
 diff --git a/tools/testing/selftests/mm/hugetlb_accounting_test.c b/tools/testing/selftests/mm/hugetlb_accounting_test.c
-index 4ed0f4b184e92..1ee54cbceb951 100644
+index 5e5cf51ac4d75..c32bdef856419 100644
 --- a/tools/testing/selftests/mm/hugetlb_accounting_test.c
 +++ b/tools/testing/selftests/mm/hugetlb_accounting_test.c
-@@ -725,4 +725,46 @@ TEST_F(accounting, unreserved_alloc_global_oom)
+@@ -116,7 +116,7 @@ static void assert_kernel_matches_model(struct __test_metadata *_metadata,
+ 		}
+ 	}
+ 
+-	if (ksys->rm && ksys->rm->fd >= 0 && sys->rm) {
++	if (ksys->rm && ksys->rm->fd >= 0 && sys->rm && sys->rm->shared) {
+ 		struct stat st;
+ 
+ 		ASSERT_EQ(fstat(ksys->rm->fd, &st), 0);
+@@ -858,4 +858,52 @@ TEST_F(accounting, shared_pin_outlives_umount)
  	ASSERT_KERNEL_MATCHES_MODEL();
  }
  
 +/*
-+ * Test basic open-mapping pinning and unpinning of a faulted shared
-+ * folio: reserve, fault, pin, and unpin 1 page while the mapping is
-+ * open without altering reservation or allocation counters.
++ * Test unallocating an unpinned private folio back into its mapping
++ * reservation, verifying that the restored reservation can be re-faulted
++ * and that mapping teardown releases a restored reservation cleanly.
 + */
-+TEST_F(accounting, shared_pin_and_unpin)
++TEST_F(accounting, unallocate_to_reserve)
 +{
 +	ASSERT_EQ(kernel_mount_subpool(&self->ksys, variant->min_hpages,
 +				       variant->max_hpages), 0);
@@ -403,30 +428,36 @@ index 4ed0f4b184e92..1ee54cbceb951 100644
 +					variant->max_hpages), 0);
 +	ASSERT_KERNEL_MATCHES_MODEL();
 +
-+	ASSERT_EQ(kernel_create_resv_map(&self->ksys), 0);
-+	ASSERT_EQ(action_create_resv_map(&self->sys), 0);
++	ASSERT_EQ(kernel_create_resv_map_private(&self->ksys), 0);
++	ASSERT_EQ(action_create_resv_map_private(&self->sys), 0);
 +	ASSERT_KERNEL_MATCHES_MODEL();
 +
 +	ASSERT_EQ(kernel_reserve_pages(&self->ksys, 1), 0);
 +	ASSERT_EQ(action_reserve_pages(&self->sys, 1), 0);
 +	ASSERT_KERNEL_MATCHES_MODEL();
-+
 +	ASSERT_EQ(kernel_allocate_reserved_pages(&self->ksys, 1), 0);
 +	ASSERT_EQ(action_allocate_reserved_pages(&self->sys, 1), 0);
 +	ASSERT_KERNEL_MATCHES_MODEL();
 +
-+	ASSERT_EQ(kernel_pin_pages(&self->ksys, 1), 0);
-+	ASSERT_EQ(action_pin_pages(&self->sys, 1), 0);
++	/* Unpinned unallocate-to-reserve restores reservation to resv_map. */
++	ASSERT_EQ(kernel_unallocate_to_reserve(&self->ksys, 1), 0);
++	ASSERT_EQ(action_unallocate_to_reserve(&self->sys, 1), 0);
 +	ASSERT_KERNEL_MATCHES_MODEL();
 +
-+	ASSERT_EQ(kernel_unpin_pages(&self->ksys, 1), 0);
-+	ASSERT_EQ(action_unpin_pages(&self->sys, 1), 0);
++	/*
++	 * Re-fault from the restored reservation and unallocate again so
++	 * teardown directly tests releasing a restored reservation.
++	 */
++	ASSERT_EQ(kernel_allocate_reserved_pages(&self->ksys, 1), 0);
++	ASSERT_EQ(action_allocate_reserved_pages(&self->sys, 1), 0);
++	ASSERT_KERNEL_MATCHES_MODEL();
++	ASSERT_EQ(kernel_unallocate_to_reserve(&self->ksys, 1), 0);
++	ASSERT_EQ(action_unallocate_to_reserve(&self->sys, 1), 0);
 +	ASSERT_KERNEL_MATCHES_MODEL();
 +
 +	ASSERT_EQ(kernel_destroy_resv_map(&self->ksys), 0);
 +	ASSERT_EQ(action_destroy_resv_map(&self->sys), 0);
 +	ASSERT_KERNEL_MATCHES_MODEL();
-+
 +	ASSERT_EQ(kernel_umount_subpool(&self->ksys), 0);
 +	ASSERT_EQ(action_remove_subpool(&self->sys), 0);
 +	ASSERT_KERNEL_MATCHES_MODEL();
