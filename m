@@ -1,100 +1,163 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1D4E4606A32F
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 09:30:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E883A606A32C
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 09:40:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=RZ8xExRq
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rnwpNcAE
 Received: by kanga.kvack.org (Postfix)
-	id 3F1736B00EF; Mon, 14 Dec 2026 04:30:43 -0500 (EST)
+	id EB3256B00EF; Mon, 14 Dec 2026 04:40:19 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 37E336B05B1; Mon, 14 Dec 2026 04:30:43 -0500 (EST)
+	id E643A6B05B1; Mon, 14 Dec 2026 04:40:19 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 2432E6B05B2; Mon, 14 Dec 2026 04:30:43 -0500 (EST)
+	id D04E06B05B2; Mon, 14 Dec 2026 04:40:19 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id F25A86B00EF
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 04:30:42 -0500 (EST)
-Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 82C3E1402CB
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 09:30:42 +0000 (UTC)
-X-FDA: 85542068724.25.82D2DB6
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by imf29.hostedemail.com (Postfix) with ESMTP id 6CCFB120012
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 09:30:40 +0000 (UTC)
-Authentication-Results: imf29.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b=RZ8xExRq;
-	spf=pass (imf29.hostedemail.com: domain of dev.jain@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=dev.jain@arm.com;
-	dmarc=pass (policy=none) header.from=arm.com
+	by kanga.kvack.org (Postfix) with ESMTP id A3A3F6B00EF
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 04:40:19 -0500 (EST)
+Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 090EC1402C3
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 09:40:19 +0000 (UTC)
+X-FDA: 85542092958.14.8BF6123
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	by imf16.hostedemail.com (Postfix) with ESMTP id 24348180005
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 09:40:17 +0000 (UTC)
+Authentication-Results: imf16.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=rnwpNcAE;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf16.hostedemail.com: domain of olsajiri@gmail.com designates 209.85.221.50 as permitted sender) smtp.mailfrom=olsajiri@gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797240640;
-	b=034kwL4EErIAExKH1fBR8lLY/elsneefwyZKbx+xx4NFWJYkwJmBQuz4UYo3U6EUcHkxjm
-	gyUC89Rs5MAxJLd53aV1cN9cMcxua4pg0ebidDQCBOZb0c/DDRucqx2Iz+I2qY5J+p9hDo
-	AohLPP9AL7m0Dzs9CBF35UL/F0I2790=
+	t=1797241217;
+	b=XDTNHlgWK3EimlzzFB9aw7z/OEb1QEW0xbueiUBU5ZCfusW4SwF8Z2pr1OwOwaF3nFd1gf
+	K/q09doCqMEcOUsXcGbScEmv4kghpCQydDpqR3EvoGwHbvnKlib7I8pfSKzMHHiXkS+HLM
+	lNCeYK2s4k1ovsmrjxAy7RKELTnTN+Y=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797240640;
+	s=arc-20220608; t=1797241217;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=XdsQo4rr6sBkCiEkDbJNpv74N3PS7/RjyAxcEUcXd7M=;
-	b=wYjGF+b20GmfiG5aY2+/D7zjgCd7Ctrc8iJrlsKbNzbObfDTQ24wKH7YJyD6l+3yBbH5aa
-	TYmDAOeAS/A1h6aJcVp+YVSZuK6YxncdhqYRSEIbSQ7EmwiscksbbzREHZKP4iAh57GuJp
-	OoIcwloRCYyGe2MLtrpMsIg5kstwvAg=
+	bh=3vLBYcY7ojIJYjWsY1IZuPmHkzjQHXyv3vShLSTsO5s=;
+	b=AnU8kycxIfuiVUQSGtqwOzCs31qGz+TLjStaS7ODZFY6+muIIUhQwPztVYOHg7wb23O6XH
+	iKduvpMn7Zxb8nFFLLJPiQzk580M9xx5Kd7hVgV0rWM7+/5CM90VbYpk4sOx/XAjhjfeua
+	pyfJH4MEz7J0+rNAwh4iV3+tRXQis4M=
 ARC-Authentication-Results: i=1;
-	imf29.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b=RZ8xExRq;
-	spf=pass (imf29.hostedemail.com: domain of dev.jain@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=dev.jain@arm.com;
-	dmarc=pass (policy=none) header.from=arm.com
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 8B85A1476;
-	Mon, 14 Dec 2026 01:30:36 -0800 (PST)
-Received: from [10.164.19.72] (unknown [10.164.19.72])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 226D43F632;
-	Mon, 14 Dec 2026 01:30:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797240639; bh=NNNawiWCIHi41Jlrg7mJzZ3y5S2mfuiM6a2gTy3A98Y=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=RZ8xExRqM1wbShzXQ0TaN6BpwEfgVy8NQVreLaGhOms0XoqBWAacMvL8fG1sLdZmO
-	 HvpKfKnQBwCqayS+/6Uee78O5gD5KS2VLyOTXP/9zPPPQ0fcJ0bFAN2mX+uexwcRHR
-	 svHpj0ol+w5Z4NZ2bWVJPEhzvLLFGRQP+Ucf7z2A=
-Message-ID: <bc12a70b-9ca6-4f44-bfd6-4b5e385d6186@arm.com>
-Date: Mon, 14 Dec 2026 15:00:30 +0530
+	imf16.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=rnwpNcAE;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf16.hostedemail.com: domain of olsajiri@gmail.com designates 209.85.221.50 as permitted sender) smtp.mailfrom=olsajiri@gmail.com
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4a358881793so1863417f8f.0
+        for <linux-mm@kvack.org>; Mon, 14 Dec 2026 01:40:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797241216; x=1797846016; darn=kvack.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=3vLBYcY7ojIJYjWsY1IZuPmHkzjQHXyv3vShLSTsO5s=;
+        b=rnwpNcAExEarBVJHzQWUWaLCAqSv558I/vg15lwghgyIGwUKg/AQNQOowLpAJ1QTjs
+         39jlIfI1OqFLQip3AfJ8VrkzbDZcP2i/cTM4o6Wyfgcp/2ZTkI5n5OvmCIZEC3tzA4x6
+         Q3QvKH3vFHX109snEXh7iUai3sxXQddwzBjiaFYtdmQp5zpiiZWanrkpZtlJRddy6CiU
+         YMtv6hmSJJCGrwvppDHbhZp0ppTgT9TDoD8hnYx+iyhZzYxQGiQhSDwf6JQk1nwDGKCQ
+         mFZl4fr9wdkWjWN5mpCM5KqESBuFa7Mn6MInbVJqw2AEib+iTbTi91VjFU2xD8I3BrT0
+         XuQQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797241216; x=1797846016;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3vLBYcY7ojIJYjWsY1IZuPmHkzjQHXyv3vShLSTsO5s=;
+        b=b06gDEqBf785HIkp6XcvbZsjj1J3b9KDeLSAY1sCoIjHYGJs6/vcRsCfcr6C5V9MPx
+         MGNyQCt2fZMGBNRTW6zQLo2o6qEUM2dTUsmigxZDWEiqngAixkCFUBA8O6HhH26Hui2Z
+         cV8X+sQn2fel+HcIgaMkFkKR+/cOQ6UgJFh8yxEdOz2Ak+Ojl+ntOHTPah1+txCjm5T/
+         F/A5/VbnaZ5kGR97Je5H7H9vV5JrqB9dIq76ClblLLkMywvIWzkzRWg64ZjE/0SDTX8z
+         MWAaB8M1tibLv16SAUSll14VkWiF0Hli1IaW41ABahMopSqS9P3ntAWTZE8BBLCab81v
+         ml/Q==
+X-Forwarded-Encrypted: i=1; AL+hErHCZk8+nfyuqbVIEbSjJf2jq59F3LLftH7OzZ+JRq+oWZ38FT3V9Zr/DZg9PrSzVB9liybZ6ML6MA==@kvack.org
+X-Gm-Message-State: AB4q+uHPe7NPgjPQ/qUqAme+1K/90KUB6YmtHv779IW5U8RXFpmpr9cN
+	Vm3rasOQ+z3r34NgGXD6RZySLjSzOywpmlPuk6XYyRJOGTB3FEg8mnsE
+X-Gm-Gg: AZFdTZdZJpVKFlICioBIrFKxIrwhVzYzKXzB2kFzFZIjzaxmZiBPLZA+kDO7nlL+lct
+	bu2DGU2WgcnaLKkj8keJgg8cBVm0UpDAqMdYmKi0ff0nvNMmgC8myzTzpWrSvvwsseyY2aZrRsG
+	fNyYjeBpjfsY//Rt167QtgjX1kLree1kdC0vysUr1PwL9HOaQ79l1XU6v/EbF9wCwkqbiSl53iX
+	Q2f80Y4xmqqdRwf6u8OPZSld0MmkPJov486MLuP8z4+AOLJCdNXICv8e2TZrZAO/H16PrYoIlmd
+	VqQ0Sk00k8Xsgcs5oiJs1A+8RSHtAOvpyJVlZGzx43zmtveLY58Bm7ZJ8hM0WFfPusbsH3K3sYt
+	ACdVPXS0qzygbgSPDT2w5z6acGZU1RVe/Cu9kU3CWgXvUJgxIzwWpUPPmcFV0mFmVQCBEWjYsie
+	YUNn7likZrN2KwOZdlEBBuWmTRPpJhlQOAqjhJubokRoKVqH8XgNTWV0OoLQtKC0s12GAV4ulJu
+	Uuc6XD1bbkBYsoTF8NRG/f4sKnRaTxL2I3LXKCaAnoy6AZqwWKwzuGtWhvnBc+N/L+bB+yRAis0
+	4g==
+X-Received: by 2002:a5d:5c81:0:b0:492:20e0:f200 with SMTP id ffacd0b85a97d-4e4e472a57fmr9512794f8f.14.1797241215436;
+        Mon, 14 Dec 2026 01:40:15 -0800 (PST)
+Received: from krava ([2a02:8308:a00c:e200::25dc])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64d261772sm9237747f8f.51.2026.12.14.01.40.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 01:40:15 -0800 (PST)
+From: Jiri Olsa <olsajiri@gmail.com>
+X-Google-Original-From: Jiri Olsa <jolsa@kernel.org>
+Date: Mon, 14 Dec 2026 10:40:11 +0100
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: Chris Down <chris@chrisdown.name>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"Liam R. Howlett" <liam@infradead.org>, Jeff Xu <jeffxu@google.com>,
+	David Hildenbrand <david@kernel.org>,
+	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>,
+	Pedro Falcato <pfalcato@suse.de>, Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
+	Andrey Vagin <avagin@gmail.com>,
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
+	Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Vincenzo Frascino <vincenzo.frascino@arm.com>,
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org,
+	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org, x86@kernel.org,
+	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
+	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
+	linux-kernel@vger.kernel.org, kernel-team@meta.com,
+	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
+Subject: Re: [PATCH v4 1/4] uprobes/x86: Don't warn if the new trampoline
+ can't be unmapped
+Message-ID: <ax-5e60hEViZVZSn@krava>
+References: <cover.1796862702.git.chris@chrisdown.name>
+ <f6373a87b56071441bcae1febb9649f9a96c5da0.1796862702.git.chris@chrisdown.name>
+ <axrwVvcMM0ROzTFG@gremlin>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm: fix excessive TLB flush for spurious PMD faults
-To: Jinjiang Tu <tujinjiang@huawei.com>,
- Anshuman Khandual <anshuman.khandual@arm.com>
-Cc: ying.huang@linux.alibaba.com, catalin.marinas@arm.com, will@kernel.org,
- mark.rutland@arm.com, david@kernel.org, liam@infradead.org,
- vbabka@kernel.org, rppt@kernel.org, mhocko@suse.com,
- akpm@linux-foundation.org, ryan.roberts@arm.com,
- andrew+kernel@donnellan.id.au, rmclure@linux.ibm.com,
- baolin.wang@linux.alibaba.com, kevin.brodsky@arm.com, tj@kernel.org,
- kas@kernel.org, linu.cherian@arm.com, linux-arm-kernel@lists.infradead.org,
- linux-mm@kvack.org, wangkefeng.wang@huawei.com, sunnanyong@huawei.com
-References: <20261214064307.465223-1-tujinjiang@huawei.com>
- <mpbznkmqz5hmmpn53ihuh2v4zbxvlt7qcfz62u2op2uojsfz2p@h2ha3ezh4jni>
- <ca9e9cb5-1a85-4a08-9889-7d653aef335b@huawei.com>
-Content-Language: en-US
-From: Dev Jain <dev.jain@arm.com>
-In-Reply-To: <ca9e9cb5-1a85-4a08-9889-7d653aef335b@huawei.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 6CCFB120012
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axrwVvcMM0ROzTFG@gremlin>
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Stat-Signature: 8j8wkdoopuj7dw4a5kxk3yhjedq4n7rk
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
-X-HE-Tag: 1797240640-23508
-X-HE-Meta: U2FsdGVkX1+D3qytSKPlu6eGKYQoCCNsrKefyVe717uOlifaEdIyWCQ5rC6wXaT3e8QBmnKy21fB8gav3ISWYL0vP9x1HyNnmNsSdMneNGl2iwUu/2bRX7j544ROxltLfLJLll7wcB6lw8mbfFPbiUtslAjv5K3R7D2smAvkajC93b+bHPGQlaY44+Zi4Kfmg6SAffBu2t6pCB/a41A31B9uGZEgt9UEJIG3qH454NTpU+1f9DdlTpzn7Bvt6C9R4GitOQM2ZISenF5Snc3AmUVFU25hHxPqMaqvB5pa3hZHxgaQ3i6V/Ii69eUqUCbLn9M//5bChKO+UF2fu7wYQADk5DMDtePTHo4/8GV6u81XnVS8tdyrvKKbZaftNH6724pdSXvKAGMkpV0XZe70rttep7difuyQmC6E4ErvtwjJJlBZbM9sQ2p/QuMKj8BvCbVxttcTx0iwJiBbRBXcp1MvRWjupmFsNJh/m5VU6mH2EYN3fVUTNKlcuoRc/0DPt4gNesig/Eg3AN7Y1BqK5CuodAAZSU6+IkSHt6luTM+NtiXRn1GIGm4QRaPYfkRkZ+NFAsdnxIn0UxW+KgUhuX/AgVzWSYrTykK8uz6YE4dXPUKrf4FC61tvNiuqnPgwn7uKo4an3pGVV6XFk20weSyKCiHD6OgW5PBua3UdDrhmYCIn92gnYN4itKL6knQYvrwcsYazhT+xqkK1soX8z5I5X7foScwKmiE3WPTbnlN1KNWp0sVGMoDNbKmsuU9gD4zBI7z0XANNJfIunbtZTfxuxXq3j9fBOaeEihB3b3dUlOFqhqpZIn17vjO74aZBmc6duyg/ECGf6Un2rlc0+tDHZ1YYkKkOQ+jxTAwWgcpghXNxi34Lgu/UQ5zoYvWUIeCEcsMizPzBA63UEqBKY/sfTl3I9GnTT183pMOK/kH6RgIDQcUtd7MvNeP/zwAsg5TRfzlxQRMIzKNKBsN
- Np6au4d1
- Xlh7Jkk5gOGsfJY/evz/wJh2Q5B3C0U5TpdkP5iBQ7W4H01Vo0+w/amd7kPEVLPIRPyoO7YUQwKdizVpoHbEEfJPiim835n6qXFHW+Oyf7Ks7i9UZFVxXa8iZEcOoZAFrbuO5Wmk+HfY8QOatm8uQzhxf4IQ3B8pxD1HJOve8e/sK+3yspKXcP/aImgwjgqr6+M26hGEOxHvMge3ulIMvHw0We/BMqCjZRWeMZHu/Pg8UUMxpaWo+2mJSUHiMSL/OdVzEtSwV3KUbGL2PnOBC828YkhPfh4hhw6eVq7wdOg7GCiDUfvCQrJdcCrtoQBJGtsKELVK4ZbZXXvxmU6grB1xIs8RFcnh6tJsnObPo01MHsge8gTgiCrtwXtXEfTMLprArtsyD3GBH/SFmgwjCZbo2996SWPYP4vEuelEDYMwp5VLBrTEkLS2WDrsfBq0PlNzmp5Z0uy8PatVJyjXCG8wRkBUNNlrijlJ+aIjl6GHvlCb1QVxSi7oGMeIP2BhyY8CxG1naANrGYKrkhu3ZQ+MYxYTJ1SHC498k0WPHLHTsL7s=
+X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Stat-Signature: 1qhrfppotpf1s556ib8349u16yn85jrk
+X-Rspamd-Queue-Id: 24348180005
+X-HE-Tag: 1797241217-614762
+X-HE-Meta: U2FsdGVkX1+tBdng1VTj31maHc2sEKU0rViZGMZUiFbt+j0A3Y1rmNdcdPkYyGKr5qGFKdtnzmNQ+EXCeav3PgwNb6dHm4w0j0fxHX1K8uje7EV3Mz8QZy1tMErA7ukWfjPY2b+PEh/g34lISRNgw2g87+vkTm9J7yt8TxvliX2ZgTFvZjmFyXIHSSnzMrwlU4MA8+TzOiIpJC0PVibMSn02nIc/wo+qNM0tRCgsECpAWQ+uEBOREvuROz1ItPMntUlnqMv7spdrf082Ws984TVj2XM8E1Fo55GnwpRe5eefahN215nv0JRQLpNJenTgNfQT+zgFHrKkxiikJbAXb9IM56jsrg7hUgNZG44jrmNCuGrBEHDhRP/aAvUtHYANNznTUV4qG4fml9gofB0RQ+NoG1l0Oz8FIftmcYgvvQBkR46sfSku/jRVkN6pUCLZkiTfW/WNthVRHmHHPmGn9HGZ/WlFvbMu49JHVYD9SBZYBbWzCgW/5pw1W43hyYnaqhsdnQJlD499wTPNa7LbxFCA+hmILu4MkWG9CrqWq4hTZcTcqhNOlG64/poB4Pkrm8R+NIw6qbB/3Ehw0MkUJdNvkwHqUP39/N4XXvmHQwI/KGVh8wn53qeHda3IYygGqD8jZabW2rHHe+rEbdeXiD6GVt9wl+QWfICEWhjBa3RT0tgJqiWeuTP7IjJiQ62Tqb+GidR9OFdZpfFdOXS79kftdNfMLNsC1hvlvWmGxstRbQYDv1G4Tr7IQNZmMFXPzLp4id3lkAkxfB//tQZ7I9lvQlWYeKvELt4mIL0NAcdxEqnE7Igpg+5PaqvTtRWDcJjaKGJuuNjcsdg1W3lSz4eHoLoJBi8cALlWjaI2LgTXVlBk3R7LXwlrwhCMr9VOW3Hzvovxk1n5Kcu0d/oBo+JoVnIDyLn6f49T+PD2RcQwSGIaz/u5gWTK98ewbq89QUF1xXb2/4xpMiaBhV3
+ KtXqVJxy
+ He6/HNMer5MIY5gnxwJaEd+tVlRG2u0rLrTmn6hwFIfb6CzJ59W0m9vbn2VcAnocrJynVOSgX1OmocXeXeVaUYLPlQcLUH3z/p74CO4jaJoh1VHWmBSxp4GnuBE5kHCwgm9Mz/FygRfa4AB5uEvz600mKrzytkY4HFjSfLAyihh0RkFFz/0xBA+eKbkI82JGUBohY+oE2HlJMdKE6Omnl+fxgrUOZ964Q1wUyZzcfb5+kc6x7+Gmae79v9tdWl4/yc/syNNNRigA2jBUXD/TFYM9XFnurkKrm1omHjbZ0sX2HOsrnihMQLRbvXKF/3wypAb+FvISsTDX8DTWPpZu0yjCjKVc5JMDKrvIQVgPmAiCksd4uSLDub8fVHMRh949dcc/JvCB0e5zs+1MlvjuJIbnsNoMMiJQwqmHDYX4wwrQ1SL1Co9M6HHBRSZljhqUI5dCaiOPy8XN5mTpg36hPx99q4bkSsQX4C7vmEgVRRCnSqd2yuI8zb3XNiWPdEZRMNFaTO47KGWox6Q1uJZh7Pvf+mzTsRMCsI5tMgcszhZaJUeQI8gdZp3B6NVccURaMOmnOxKaBuqnLgHN2A2EYveCH1K5YO/hKrXD6edBdI5BwvopePHT95i+OVqOcnA/89r+VKpqeHXTR2EC36SN27OY9Ce69B/x/daoVNBNKi7iGuFh2eaFSpq6K1yFscWGwgRzrJFRHLx2g1iHkIEHySJ4sMw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -103,76 +166,71 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-
-
-On 14/12/26 2:33 pm, Jinjiang Tu wrote:
+On Thu, Dec 10, 2026 at 06:39:47PM +0000, Lorenzo Stoakes (ARM) wrote:
+> On Wed, Dec 09, 2026 at 07:32:54PM -0500, Chris Down wrote:
+> > If swbp_optimize() fails, __arch_uprobe_optimize() unmaps the
+> > trampoline it has just created. The next patch seals all special
+> > mappings when CONFIG_MSEAL_SYSTEM_MAPPINGS is enabled, which includes
+> > uprobe trampolines, and then this do_munmap() would fail with -EPERM
+> > and warn a second time.
+> >
+> > Nothing is really leaked if the trampoline stays mapped, since
 > 
-> 在 2026/12/14 16:28, Anshuman Khandual 写道:
->> On Mon, Dec 14, 2026 at 02:43:07PM +0800, Jinjiang Tu wrote:
->>> On arm64, flush_tlb_fix_spurious_fault_pmd() is meant to flush the TLB for
->>> the PMD containing vmf->address, but it may actually flush the TLB of the
->>> nearby PMD as well.
->>>
->>> vmf->address is guaranteed to be PAGE-aligned, but not necessarily
->>> PMD-aligned. flush_tlb_fix_spurious_fault_pmd() flushes
->>> [address, address + PMD_SIZE) with PMD_SIZE stride. __flush_tlb_range()
->>> rounds the start down and rounds the end up to the stride, so the flush
->>> covers two PMDs whenever the address is not PMD-aligned.
->>>
->>> Pass vmf->address & PMD_MASK to flush_tlb_fix_spurious_fault_pmd() instead,
->>> so the flush covers only the PMD that contains the faulting address.
->>>
->>> Fixes: 752a0d1d483e ("arm64: mm: Provide level hint for flush_tlb_page()")
->>> Signed-off-by: Jinjiang Tu <tujinjiang@huawei.com>
->>> ---
->>>   arch/arm64/include/asm/pgtable.h | 2 +-
->>>   mm/memory.c                      | 2 +-
->>>   2 files changed, 2 insertions(+), 2 deletions(-)
->>>
->>> diff --git a/arch/arm64/include/asm/pgtable.h b/arch/arm64/include/asm/pgtable.h
->>> index a474c9fb485a..5e2abdb2f370 100644
->>> --- a/arch/arm64/include/asm/pgtable.h
->>> +++ b/arch/arm64/include/asm/pgtable.h
->>> @@ -104,7 +104,7 @@ static inline void arch_leave_lazy_mmu_mode(void)
->>>       __flush_tlb_page(vma, address, TLBF_NOBROADCAST | TLBF_NONOTIFY)
->>>     #define flush_tlb_fix_spurious_fault_pmd(vma, address, pmdp)            \
->>> -    __flush_tlb_range(vma, address, address + PMD_SIZE, PMD_SIZE, 2,    \
->>> +    __flush_tlb_range(vma, address, (address) + PMD_SIZE, PMD_SIZE, 2,    \
->> What is achieved with this change if the caller has already ensured
->> to pass down a PMD aligned address ?
+> Really? The commit that established the WARN_ON_ONCE() is commit 07c308eb2bcf
+> ("uprobes/x86: Do not leak trampoline vma mapping on optimization failure")
+> whose whole raison d'etre was to eliminate a leak.
 > 
->     start = round_down(start, stride);
->     end = round_up(end, stride);
+> And this seems contradictory to the documented requirement of mseal sysmap (even
+> though it's already incorrect in practice) that you're not allowed to remap or
+> unmap special mappings over their lifetime, but here you now are in fact doing
+> that and just hiding the error?
 > 
-> [start, end) will be exactly the PMD that contains the faulting address, thus
-> only flushing the PMD.
+> That seems broken?
+> 
+> > get_uprobe_trampoline() reuses any existing trampoline which is in
+> > reach of the probe. The failed optimisation has already warned as
+> > well, so let's just drop the warning on do_munmap().
+> 
+> But the warning is now a direct product of this not being sealed?
+> 
+> This feels like a lazy fix - honestly I think the series must actually establish
+> the invariant that mseal sysmaps was supposed to have, i.e. figure out a way not
+> to unmap if you really want something sealed, or if it's sensible to unmap, then
+> don't seal.
 
-What Anshuman is asking is that has the caller already ensured PMD alignment?
+ok, I think it's better to keep unmapping the trampoline when the
+optimization fails.. is there a way we could seal the mapping only
+after the optimization succeeds? from that point on it needs to
+stay mapped anyway
 
-I don't think it is being ensured: handle_mm_fault() only does page alignment.
+jirka
 
 
 > 
->>
->>>                 TLBF_NOBROADCAST | TLBF_NONOTIFY | TLBF_NOWALKCACHE)
->>>     #ifdef CONFIG_ARM64_PA_BITS_52
->>> diff --git a/mm/memory.c b/mm/memory.c
->>> index 7d09749c2676..981265266eaa 100644
->>> --- a/mm/memory.c
->>> +++ b/mm/memory.c
->>> @@ -6625,7 +6625,7 @@ static void fix_spurious_fault(struct vm_fault *vmf,
->>>               flush_tlb_fix_spurious_fault(vmf->vma, vmf->address,
->>>                                vmf->pte);
->>>           else
->>> -            flush_tlb_fix_spurious_fault_pmd(vmf->vma, vmf->address,
->>> +            flush_tlb_fix_spurious_fault_pmd(vmf->vma, vmf->address & PMD_MASK,
->>>                                vmf->pmd);
->>>       }
->>>   }
->>> -- 
->>> 2.43.0
->>>
->>>
+> >
+> > Reviewed-by: Jeff Xu <jeffxu@google.com>
+> > Signed-off-by: Chris Down <chris@chrisdown.name>
+> > ---
+> >  arch/x86/kernel/uprobes.c | 2 +-
+> >  1 file changed, 1 insertion(+), 1 deletion(-)
+> >
+> > diff --git a/arch/x86/kernel/uprobes.c b/arch/x86/kernel/uprobes.c
+> > index fc07bcd0f462..f3e99ec2c635 100644
+> > --- a/arch/x86/kernel/uprobes.c
+> > +++ b/arch/x86/kernel/uprobes.c
+> > @@ -1184,7 +1184,7 @@ static int __arch_uprobe_optimize(struct arch_uprobe *auprobe, struct mm_struct
+> >  		return PTR_ERR(tramp);
+> >  	ret = swbp_optimize(auprobe, vma, vaddr, tramp->vm_start);
+> >  	if (WARN_ON_ONCE(ret) && new_mapping)
+> > -		WARN_ON_ONCE(do_munmap(mm, tramp->vm_start, PAGE_SIZE, NULL));
+> > +		do_munmap(mm, tramp->vm_start, PAGE_SIZE, NULL);
+> >  	return ret;
+> >  }
+> >
+> > --
+> > 2.56.1
+> >
 > 
-
+> --
+> Cheers, Lorenzo
 
