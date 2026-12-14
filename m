@@ -1,93 +1,81 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 39B11606A31D
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 06:46:31 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JcvfeDel
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EF00A606A329
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 06:54:35 +0000 (UTC)
 Received: by kanga.kvack.org (Postfix)
-	id 431776B00EF; Mon, 14 Dec 2026 01:46:30 -0500 (EST)
+	id 94C5A6B05B2; Mon, 14 Dec 2026 01:54:34 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 4094A6B05B2; Mon, 14 Dec 2026 01:46:30 -0500 (EST)
+	id 8FC186B05B3; Mon, 14 Dec 2026 01:54:34 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 346086B05B4; Mon, 14 Dec 2026 01:46:30 -0500 (EST)
+	id 7EB896B05B6; Mon, 14 Dec 2026 01:54:34 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 13E026B00EF
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 01:46:30 -0500 (EST)
-Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 92F46160270
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 06:46:29 +0000 (UTC)
-X-FDA: 85541654898.25.8AF6AFE
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf16.hostedemail.com (Postfix) with ESMTP id 060D6180008
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 06:46:27 +0000 (UTC)
-Authentication-Results: imf16.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=JcvfeDel;
-	spf=pass (imf16.hostedemail.com: domain of rppt@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=rppt@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 5BF026B05B2
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 01:54:34 -0500 (EST)
+Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id EB1D71A02CA
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 06:54:33 +0000 (UTC)
+X-FDA: 85541675226.02.5D74A3B
+Received: from verein.lst.de (verein.lst.de [213.95.11.211])
+	by imf08.hostedemail.com (Postfix) with ESMTP id 0D6A7160009
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 06:54:31 +0000 (UTC)
+Authentication-Results: imf08.hostedemail.com;
+	dkim=none;
+	dmarc=pass (policy=none) header.from=lst.de;
+	spf=pass (imf08.hostedemail.com: domain of hch@lst.de designates 213.95.11.211 as permitted sender) smtp.mailfrom=hch@lst.de
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797230788;
-	b=56FdyqnlefoXFJ8buDEGo7912LT+g7dBQ/ilxfUG/B4+wpmG4qffpUeTTr5aCbCuy0kWul
-	hGku81MssvI2bsYAc7lyldqD8/Chsr4l78lLroTZcjDtUUUK3JzScdd9wTh76z+/W9+67D
-	9tDrDdW5pe4msUsCHJwGbkn3bTGZQdc=
+	t=1797231272;
+	b=ZYgxE8Kj2/1i1igMqv0388Gsm3ENb7j0pNzRizRBRWFjRU4d1+8CL3+tTu98GZc3KgoOF2
+	s2ObRwFgt6VzXwJNL7z8lM7pEpoQv71trDWWe9eu2TyqVjQMZ5nFeGofm39leAfn/VB9Vr
+	cDtHtCWPVN1jIgpsutXMxlKMDwesqr0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797230788;
+	s=arc-20220608; t=1797231272;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=f1fOn93zoE5jLGubC8y5K8B4fu9vJ1PZKFHFWWMyS9E=;
-	b=utewJHI5lqjFDorISdhNsY9I3jCD5zvNiON0Va/sgaRGp7lSlVT1aaqFaMvFEvqWZH5eDj
-	CcW9aqHdspc/B0LzDi5TvcJbGfDvMrEyWjSrql+ATBgm/a5tWsgOOR0x+3BHVDfVs6QvzL
-	2+XqauqK7k+lE0NqsSkOgbNavPvl2Vw=
+	 in-reply-to:in-reply-to:references:references;
+	bh=y6ovvD2ikwfGdEfxmuN3ulbEJvvT1bX0XTPhhUPNk5U=;
+	b=Lfmack/97wHbj9Plrx2subfA1TSJIbff+aOKqzBn5kQp9sEk+mdYUY8eykexdMF6UT6giU
+	OxNw5/pZ7pxvhMmDksgVGgzCAADCJBGSSR6afBd36MxJz3UMqoJZ0vlQkA5bJErOezW/ev
+	x0HgQwbGtgbWpt+JEiGHM/b4EUpWbkE=
 ARC-Authentication-Results: i=1;
-	imf16.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=JcvfeDel;
-	spf=pass (imf16.hostedemail.com: domain of rppt@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=rppt@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 30BB861133;
-	Mon, 14 Dec 2026 06:46:27 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B2491F00936;
-	Mon, 14 Dec 2026 06:46:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797230786;
-	bh=f1fOn93zoE5jLGubC8y5K8B4fu9vJ1PZKFHFWWMyS9E=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=JcvfeDelay21NSHgYj7NFAofVG/lxwprDzMlPQZg8toCfXSxwda4nRNZi4xVMTtIT
-	 fDl2NdzOTDj8cNn9j9WqbMLATL8gZmwQg/Y/IpAq15MX9AzbK9gkLd8UinoN7xsMPU
-	 YrSTVAmLhW+1q6VVUJ6GYbFAs5HtKFQokVlwbnkhtxb4+NEJx5aFyNA7wt88mctyGc
-	 Baylk577lRAfHSegTwV16LU5pecLvV81sqDBS/8DJY2NgRguSn20Ebeun2eu5qCaja
-	 rscxqszm25nW6NI38/gpicI9AbkAsLqaaX2gKSxOpozvuJXxXhjWxzMhTZj6GNOyx8
-	 /W3rK4MYy+/RA==
-Date: Mon, 14 Dec 2026 08:46:20 +0200
-From: Mike Rapoport <rppt@kernel.org>
-To: "Adrian Huang (Lenovo)" <adrianhuang0701@gmail.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	David Hildenbrand <david@kernel.org>,
-	"Liam R . Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>,
-	linux-mm@kvack.org, ahuang12@lenovo.com
-Subject: Re: [PATCH 1/1] mm/early_ioremap: remove unnecessary KERN_WARNING
-Message-ID: <ax-QvJsRH78OFJ24@kernel.org>
-References: <20261214021320.315-1-adrianhuang0701@gmail.com>
+	imf08.hostedemail.com;
+	dkim=none;
+	dmarc=pass (policy=none) header.from=lst.de;
+	spf=pass (imf08.hostedemail.com: domain of hch@lst.de designates 213.95.11.211 as permitted sender) smtp.mailfrom=hch@lst.de
+Received: by verein.lst.de (Postfix, from userid 2407)
+	id 5AC5E68BEB; Mon, 14 Dec 2026 07:54:27 +0100 (CET)
+Date: Mon, 14 Dec 2026 07:54:27 +0100
+From: Christoph Hellwig <hch@lst.de>
+To: Chris Mason <mason@kernel.org>
+Cc: John Hubbard <jhubbard@nvidia.com>, Christoph Hellwig <hch@lst.de>,
+	Carlos Maiolino <cem@kernel.org>, linux-xfs@vger.kernel.org,
+	"Darrick J. Wong" <djwong@kernel.org>,
+	Dave Chinner <david@fromorbit.com>, linux-fsdevel@vger.kernel.org,
+	Jason Gunthorpe <jgg@ziepe.ca>, Mike Rapoport <rppt@kernel.org>,
+	David Hildenbrand <david@kernel.org>, Peter Xu <peterx@redhat.com>,
+	linux-mm@kvack.org
+Subject: Re: [PATCH 1/2] xfs: don't retry unaligned dio on every -EAGAIN
+Message-ID: <20261214065427.GB7743@lst.de>
+References: <20261210190441.31702-1-mason@kernel.org> <20261210190441.31702-2-mason@kernel.org> <20261211065803.GA27134@lst.de> <9603d0b4-ef29-4b14-a2e3-7f25a6a3462c@nvidia.com> <1797043635.1.22966.0@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261214021320.315-1-adrianhuang0701@gmail.com>
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 060D6180008
+In-Reply-To: <1797043635.1.22966.0@kernel.org>
+User-Agent: Mutt/1.5.17 (2007-11-01)
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Stat-Signature: driwztcn4uq8snicejuk8upgp8woa4kf
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797230787-903271
-X-HE-Meta: U2FsdGVkX180WJi79UM7B7+jQq9OpZottpCQAaToK2VPn7odOt5C6KVKGlbD2Anp6glHxBvrSZAfB41XMMhIoSJ/L309YUljd4ote5+zBL55Dblc2JSn9E+ik75Ku7qTmVqisMDRlqiHubymus8m9YfW1dRVUDA99BGQ/eAv+7gVui6rUUV2PbOwv3j5AzWVCXSZX9agCjdXkCi3ki4qpVq2FA2f+QDt+f0OOnREt/Nlf/yg5iNTBFFV8jyYdygvSk02RlhKJt9K+R1YgV6VCAw7jSyLwi5PM4oSah8YoH4TnaDLOzvq+HjZ+o/wRbUhCWxUnMv6wsplCTw8emO4fHrw3zXFZ1vXhpemD7kSf0kR0U/I6edNVoG5IuC9VAcTOJm7KQ/HkHmUOSQwE/JcumttNlH5oFmkNGdX8W+p7+MIXwG8DPQBPhYQNxK3mR26IWmXwQZ5p5q4sLDMZxLJpr6oYaiJelUM/H4wGx2cPx1+Hn/xzP+ReMtc91uM2UkGRpXesdpiDw96m0pNMtvj8Q1NnhXU9gQKPIo7bt+dRGboV+lkDfZtb+7uqTNK3nPEoT7H3CtyNJk672H2dC8qd9Hfwpy+S2dwhzg8wUok0Bqg7D5NwOBpqC/PLwOqGlPZl4qQBN0wwX6js39oIdRE+rRjCzCtw32d9pMFurirbJBhH80/aSnUHN4WGAQt0qPwHkQQ0qnJHwTP2oM0lRS2P66bpsJqqwiIDH4tOU/BtxbvRyzhvW+gKdOOj1/xUPEQHXa3tarGzbqHb4voA82eAbiIwNd9QNE3G8fZt/T5c59iMtXO/TYu76YqQXZ75xcbYod1mjZ8IMQx09IX6nThD0mMLLNvLCfpbRH1RGYvVxCBYRE4B2wGJuc+e/5SwbB2PgKdF60yIq48cBICh9sHXSNGkXOX8m/4/xBn+Tq3p9rMBl+v2MB39o7rNJ7WCXAb419AenMMEGZhIRdHm19
- 3Zdg/0DN
- SfDBf2rpwYGCKI6cc9DdUROYUbWgmlybhojlzeHoSkStZDyfT26Uj58Iuou3SZTErXTSTA5WAc6MWY/MnVuEu1QC27y2VW5d1rq889FA2A2GJZW1ubwiKxddZVlq8g7V4BI2kqFbjX78rZVHTNHte+eJcqgnfUu9KCyygVm1qs62ukwdSL8VT4mt2lGFs2KjgfS2tiz8H+fJFh6QRh2TTdGa9KnoCKJDeGe0SFxqnDormsnz/OTjvJGLM3r7YGIJs/faTsuKTTye0mWvB2Vg+mpLu424zi+Zw50Vm8Sfst0aFLNTIOBdZ2DpFB9KEy0RI4bRAxG7qa69+JH488Ia2AJbzBxKwNXTKD8UdW5KqyniwVECyHupSlyUk7noGZZk4K5hv5QC6zi+4/MjxAzeAUIScVuqaOZW7U5g3zL1Udm7JYK4NUbawGhP7gX7rXdPQFTDk7CAtNYyvSW5/S+JmfX1QpDa5qrDDCeLndjYf8WJRogc418A1P+XiuJIHqzBgnP4V8hHdJf73lupvC+q2/KAvI9AHEQLnbd4AUzyZm8sqbEzRHpg5NPAaSTtd9QAxD7Ur
+X-Stat-Signature: 1wxq7w1i6tcwbpn7brk9m49bst9cr9ga
+X-Spam-Status: No, score=-5.5 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
+	version=4.0.1
+X-Rspamd-Queue-Id: 0D6A7160009
+X-HE-Tag: 1797231271-461662
+X-HE-Meta: U2FsdGVkX19RBpT0/+piBWz8q3F5KVEqi+OZg+GtiVAjOLkscU42vFM6Fn9kf3ZK93XOcllM+UXpP2gNH24mAJ5UvSO1bjfBu1GVx12RiHiN6D8ZDw8UR0KZ4lD0o16mf64T93HUu0+RWf+z5AZ6J+3KRUYZhP/FrX48EpaO9wkki6NCr+w/7+r1ccjWwqUrr08p+x76tJeXUjqiJ/WTiIrGhNPK9s/M1sTqaWLgNdhgg9U2tFsPFtHPyP50K5XamnWli0LjTd/lHEVKzCxYkbpS3fYmEQH9XoocER+9NKbeWutDeTM8gaCcQShYL1hi9TMaJYB6GS/zDji4j0U8fIp2o5xATSdeW9Tzg9iZCttg500+5L6cUDT59rZaXZA1nk5uy4OHXULYETtzqM9VS4uI0NpCX7kQVSqWtl/rA/Nms5rLAGi6gbkv+0dpNxALjeKaHBerNlEDp+1VtD1KiBxzcszf92Ao2sJMWEXwMVKzeZaXyq4UnM+/0oqZjG4dKOqKV9dmJ8nOuteNEU2XVng+iC4vesbXwpVAVgWHrtvkm6wLFqpK8YodrL0yd0wWoK0KfZkXUfUEX8ctKIiyLqsZiaNTfPmkI7I61NsWVKiQwBYbJ1lAaA0ZFDKhtfnpTFgbUmZxwoXNGHkGi6XGuI1y0VpbFQC4AsZLzVDJlJzbvQOZgIaeVgNzDKFBYOhrLZeN32024fDPt1nySPCEns9oxLpBxNFsN4O0yiz26IEj0ry3MMAofOuHKHNsIAikvTx2+SlOxNQgmNyF6/CWZ8YSW26Jaj2u3H9831oxxY/rSeQma6ue5CJpC3rA6vyRRSWRioyMG0ywAsI4P20UktbZSKBlsZJyj7LiLYx3hQ8/4OY1C8nzEg0OB2c1FZDHdC0OveXPqIzcK3Dqm4Oy3W2FC1TxGTK3S+ZW9zm7oyXnkrtaE0NYrQDQggW158azfCZyPrWTdIlEPp9lAS8
+ I+F76iLB
+ bBjFKwK3NVW27+CPk7Q82Wr8f56fzA7ujxDKUhH/dxHKm+ULPgOW1e0ycDe9W4QAE+n2jOVfMf87+McvncXrjErM/w2D1jzyHhOjEG145aSa3h8YkSTU1KkG0L7kF/HfG9SgV
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,38 +84,41 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 14, 2026 at 10:13:20AM +0800, Adrian Huang (Lenovo) wrote:
-> WARN() already handles the warning log level, so explicitly
-> specifying KERN_WARNING is unnecessary.
+On Sat, Dec 12, 2026 at 07:57:11AM -0500, Chris Mason wrote:
+> On Fri, Dec 11, 2026, at 9:17 PM, John Hubbard wrote:
+> > Thinking about this, I agree: it seems to me that using -EAGAIN, instead
+> > of letting the -EINTR flow back organically and naturally, was in fact a
+> > design mistake. Because it introduces an inconsistent, and I think wrong
+> > return value for killed tasks.
+> >
+> > In other words, something like this seems like the right thing to do:
 > 
-> Remove the redundant KERN_WARNING argument.
+> [ ... ]
 > 
-> Signed-off-by: Adrian Huang (Lenovo) <adrianhuang0701@gmail.com>
+> Thanks John.  The bots tested returning -EINTR there, and it keeps a
+> killed writer from spinning in XFS.
 
-Acked-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+Cool!
 
-> ---
->  mm/early_ioremap.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/mm/early_ioremap.c b/mm/early_ioremap.c
-> index 6215b90dfef3..70d63b7a0c18 100644
-> --- a/mm/early_ioremap.c
-> +++ b/mm/early_ioremap.c
-> @@ -99,7 +99,7 @@ static int __init check_early_ioremap_leak(void)
->  		if (prev_map[i])
->  			count++;
->  
-> -	if (WARN(count, KERN_WARNING
-> +	if (WARN(count,
->  		 "Debug warning: early ioremap leak of %d areas detected.\n"
->  		 "please boot with early_ioremap_debug and report the dmesg.\n",
->  		 count))
-> -- 
-> 2.43.0
-> 
+> XFS still needs its own fix, since
+> a ublk server can return -EAGAIN too.
 
--- 
-Sincerely yours,
-Mike.
+You mean a BLK_STS_AGAIN return on bio completion?  That's actually
+not valid - the block layer only allows that when REQ_NOWAIT is set,
+and xfs only sets this through the iomap simple read path which
+should handle that fine.
+
+> There's one side effect.  iomap_dio_complete() ignores -EAGAIN, but it
+> already reports -EINTR to fanotify as a filesystem error.  So a task
+> that's killed while waiting for the mmap_lock now raises a false error
+> event.  This fixes it in should_report_dio_fserror():
+> 
+>  	switch (error) {
+>  	case 0:
+>  	case -EAGAIN:
+> +	case -EINTR:
+>  	case -ENOTBLK:
+
+Yes.  Can you send that as a separate patch?
+
 
