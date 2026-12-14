@@ -1,88 +1,129 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B88C7606A31D
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 10:38:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5E6C7606A32D
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 10:38:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=m/UIwbMv
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=PCMsA7kR
 Received: by kanga.kvack.org (Postfix)
-	id 7B8446B05B3; Mon, 14 Dec 2026 05:38:38 -0500 (EST)
+	id 4393C6B05B5; Mon, 14 Dec 2026 05:38:51 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 78FB76B05B4; Mon, 14 Dec 2026 05:38:38 -0500 (EST)
+	id 40D886B05B6; Mon, 14 Dec 2026 05:38:51 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 6CD6D6B05B5; Mon, 14 Dec 2026 05:38:38 -0500 (EST)
+	id 324806B05B7; Mon, 14 Dec 2026 05:38:51 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 462436B05B3
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 05:38:38 -0500 (EST)
-Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id BFAAD1202EB
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 10:38:37 +0000 (UTC)
-X-FDA: 85542239874.15.C864350
-Received: from mta0.migadu.com (out-28.mta0.migadu.com [91.218.175.28])
-	by imf09.hostedemail.com (Postfix) with ESMTP id 93686140006
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 10:38:35 +0000 (UTC)
-Authentication-Results: imf09.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b="m/UIwbMv";
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf09.hostedemail.com: domain of xu.xin@linux.dev designates 91.218.175.28 as permitted sender) smtp.mailfrom=xu.xin@linux.dev
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 0DD9A6B05B5
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 05:38:51 -0500 (EST)
+Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id A733716031D
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 10:38:50 +0000 (UTC)
+X-FDA: 85542240420.20.A3629A9
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	by imf31.hostedemail.com (Postfix) with ESMTP id 8700E20006
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 10:38:48 +0000 (UTC)
+Authentication-Results: imf31.hostedemail.com;
+	dkim=pass header.d=suse.com header.s=google header.b=PCMsA7kR;
+	spf=pass (imf31.hostedemail.com: domain of mhocko@suse.com designates 209.85.221.54 as permitted sender) smtp.mailfrom=mhocko@suse.com;
+	dmarc=pass (policy=quarantine) header.from=suse.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797244716;
-	b=siacDSRe3HqZELzkrmOUvoF4EL32C7h+WqwYm49a/WymRdeZ1UQ4/jOMMx8P5ZLF3CFn5n
-	H3mN8WclSchTy1KD/o5TltKchX1Wx89aQXi25fQ+j+xmbWjqofO402QO/gQ8RFStKChAZR
-	xEMUQXOeoNA0pNYWJ+/Au7kkTtiVnRE=
+	t=1797244729;
+	b=DGW0Aihm0vZ7mR/YXkITAFsL0Tzsz22z3yvkewU43epqFfeppoWJ0YYSV7K9wSRGWH/eLy
+	1Drv6yQVN073gC135rv74736coWfcWb8Ak36Jxc7C1sqSHfJ3SD4+LrqzRptGxo28wiWsE
+	y2bPqs5MZ8MV491isMwljiiwP3zU/VM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797244716;
+	s=arc-20220608; t=1797244729;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=blhDM11OgguDJbWz5CEHt9D6Gyj1A3JiV4OThJWz/DU=;
-	b=pit7hG9iXl/YRrEeRQNV2pFuNFykHKCEFrAbCAS1Biv9r1kLNsCu5FG2xEokUzAkdnO3oP
-	eF2Wst9kV9AAO65LmpUlfqUE64ZTdIunzSe0H6C1YG2F4yrlnCNHiI0LIgzvRJyRHvkSKw
-	50qrs7TgsJS9qr9+3UUpUuY/49MNNBM=
+	 content-type:content-type:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=EZE/F4KjoC3T8BW7jFHFbgofy8NMZqOjItVChFV4O7s=;
+	b=X5ih/5dsSDSg7h748/jEbaLPVQQi8h6hptMcFgfgHn/lCy3cFJeGpF5tO3w3bL7zxt/Sds
+	eAfF3MTpsApURZHdYNNwYzsLlfwS9OQ/ha7fHnb4foRVttKz6pfWfci/faaQKyDJR61QMf
+	6DNkNwraYIG2ZDHqufrNDBW4u5R7YU0=
 ARC-Authentication-Results: i=1;
-	imf09.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b="m/UIwbMv";
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf09.hostedemail.com: domain of xu.xin@linux.dev designates 91.218.175.28 as permitted sender) smtp.mailfrom=xu.xin@linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=kgxphSL2XpD/k6v2/UjZ+kwBqNUrSx0ArXajyEuAjQQ=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797244713; v=1; x=1797849513;
- b=m/UIwbMvFkGX0rWoMa7Q73QAAemi2LyeCLIxl0Qqsvq7LeotRATBLSs8dGTFj4MgToZKOSE6
- q8F3tY+L/p1UjHcaxRRZYd+f9lXXje7SCZ5or6KRskJc3PMByjjyOBg9U9jiDTXC3EIQB/9vxZK
- RH9nmD63T1WiDD+IfAtbfxGw=
-X-Envelope-To: linux-mm@kvack.org
-Received: by mta11.migadu.com with ESMTPS id a5383349cc3b7834;
-	Mon, 14 Dec 2026 10:38:33 +0000
-X-Mizu-Trace-ID: a5383349cc3b7834
-X-Migadu-Flow: FLOW_OUT
-From: xu.xin@linux.dev
-To: david@kernel.org
-Cc: chengming.zhou@linux.dev,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	"Xu Xin (vivo)" <xu.xin@linux.dev>
-Subject: [PATCH v3 0/6] ksm: add only_merge_zero_pages
-Date: Mon, 14 Dec 2026 18:38:17 +0800
-Message-Id: <20261214103817.402352-1-xu.xin@linux.dev>
-X-Mailer: git-send-email 2.34.1
+	imf31.hostedemail.com;
+	dkim=pass header.d=suse.com header.s=google header.b=PCMsA7kR;
+	spf=pass (imf31.hostedemail.com: domain of mhocko@suse.com designates 209.85.221.54 as permitted sender) smtp.mailfrom=mhocko@suse.com;
+	dmarc=pass (policy=quarantine) header.from=suse.com
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-492fcbfaa88so1865885f8f.3
+        for <linux-mm@kvack.org>; Mon, 14 Dec 2026 02:38:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1797244727; x=1797849527; darn=kvack.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=EZE/F4KjoC3T8BW7jFHFbgofy8NMZqOjItVChFV4O7s=;
+        b=PCMsA7kRDpDC10fLwi1I8xzKY2qkn/4NsBaxD+s6SLRCdus0ijcQAkqjthOXrL4EMe
+         AXTZGZtNYh23ayrMiOF+2b3N9Erzn4P3ulufXlxrftzHsTzg9G0oEQnOoFsO1JnVpQCe
+         DP6EwuwzWDdDclTc9uE6LMPEmeq3BAm2GuyKva3N8hnWPglCt25Zr7OgmXmaZ9CLeIwg
+         w2qGli0MwW9Wm0uibG1sVIOcuHszGl2WwRFzqn0lYF7unqyPXEsaqlhGUUkcyLdFB1aR
+         /WOLPykb7nxeQ2S4MLSb1PNZc8XfcF9PpvJ6MBf0dXa1ux5xIN3vpdvJfpQCC8Y16+8n
+         hE0w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797244727; x=1797849527;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=EZE/F4KjoC3T8BW7jFHFbgofy8NMZqOjItVChFV4O7s=;
+        b=HbKlWBVvYiKi/mXDRxznsUYM3fzBZG9DGrKrO6TJoplkrydYEMLcSZyRwiEDDf4gYs
+         8QJVrjumHhxgISBh9f2urTzpNUJGJYWnYHpBZjV28qzF/sPwbmHxjVe6XdEXRau1oD7f
+         YueXnZeZfE7QpzK/opVZiHdf5l+wR8sTAvhmo0YD6EaxzxVBtujbwthACFZUl0Qo8I5L
+         4CCGvFYGCnlTMfq+pL7NFohykzOaBz3oILehxtqme0XkbtWUVmplftwSVc2wMIx47xdn
+         m/etOiwCL2x1j7vu/lGpZGElOe5oC0ZHG5C/50DiIBRvl3bTvGSOboIWn5pWQRuiXXkq
+         Y0kA==
+X-Forwarded-Encrypted: i=1; AL+hErHwHpylhCZJ60DbVBu8mEirdkm2G9VuatcwTHXre0eBkt6Ls0K5Uh+9xB2LmRuWckToPHTKtvWXRw==@kvack.org
+X-Gm-Message-State: AB4q+uGvJSr5P8RE4Fbw5pdk5AfUeapGHYlC8g9x4th4rXTnbPWjtrj5
+	syXndJbbiQJTkLA0o4KqhdPp3M5IDGAMknKGBrM+PXTpnKW19aBqwtJctfPGA3qXL0U=
+X-Gm-Gg: AZFdTZfv2jK2aLVRd3+bfqX0LcrLef2++8enuwd4OvPxfO3sdqL0yYng/cVaI/7yB0g
+	Yso2BNxm1qZqjDQIsJ8c0ba5GnLgNn3nFhi5tLhu+fOW9O8nvFURj8JpGwnA7DjoNQ35oBjPSDH
+	BEVIwJv2LR/yHksGej9sVYT1GA86dMnSnLyXGWD9A3ugxXKkfblM5kyRJPQzxMgopyajtQLHbVf
+	seJReGSDEQ3mcBHy+c2iFL47nrH+vfqegNao6qDuh/MTqKo12qSkUJ4v15zpmhtLSJPowpc3bou
+	wZ10WvjJU5ICss4U8HGMevjckB5McRisH+TvlB6VNcZG2QjzsOFl2UFWOV4E/jGc8RXrNtvjeTW
+	s8ZpY4ryIcm5kIKEGNIclB38VvN62PUNh5D6veTGzKdHLO7ieoDtqC48eonntdxRQA57CbbbRV9
+	zVNQKPkjv+6XYmPfZb39qYr9GewBKSitqLi9bUgZg4QQX565jlP30zCQFFs33P3Uc29Qjp02YYS
+	4ptnPRujKJIfvuH4xM+xygKQBWx9b3vJNBLMPn/8KokfSAUayFIyQO5UXVvsQE2fzxq/RyMFWWF
+	UkWHMXIQZApIbuPSTNL7B58sLgOJmCwzSupU94NrP1Y=
+X-Received: by 2002:a05:6000:40cd:b0:4df:5f43:cdec with SMTP id ffacd0b85a97d-4e5590ce6camr9064529f8f.55.1797244726620;
+        Mon, 14 Dec 2026 02:38:46 -0800 (PST)
+Received: from localhost (109-81-27-207.rct.o2.cz. [109.81.27.207])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e873ca1ed7sm161992f8f.19.2026.12.14.02.38.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 02:38:46 -0800 (PST)
+Date: Mon, 14 Dec 2026 11:38:45 +0100
+From: Michal Hocko <mhocko@suse.com>
+To: Chris Down <chris@chrisdown.name>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Muchun Song <muchun.song@linux.dev>,
+	"Harry Yoo (Meta)" <harry@kernel.org>, cgroups@vger.kernel.org,
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+	Tejun Heo <tj@kernel.org>,
+	Michal =?iso-8859-1?Q?Koutn=FD?= <mkoutny@suse.com>,
+	Hui Zhu <hui.zhu@linux.dev>, kernel-team@meta.com
+Subject: Re: [PATCH] memcg: mark the CSS_DYING read in memcg_is_dying() as a
+ data race
+Message-ID: <ax_HNeXnGLGd-sa_@tiehlicka>
+References: <801e4a5faf956d31f851f91f11804f0f85534c93.1797189982.git.chris@chrisdown.name>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam11
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <801e4a5faf956d31f851f91f11804f0f85534c93.1797189982.git.chris@chrisdown.name>
+X-Stat-Signature: n6wx7ntf6bg1hrordpk7zqrenbn84xdu
 X-Rspam-User:
-X-Stat-Signature: eoq3nbz6rzbum39uhfa69ctpsu18anss
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 93686140006
-X-HE-Tag: 1797244715-380205
-X-HE-Meta: U2FsdGVkX195ABlczjlhCut+DrJIi7lP5R/WLcWG8ivyerP7IMpXHwq9Li8xVuQ/XdxqFPp00/yfglYAr0reujvgFp7nz/WHPjleELeidQcuj+a7LjdUBpyVTsVpEvfvzLPw8OqAvlTfhqbbmRpWKUXduP5nHK55C9jrxwwBoOZimfx6C7SIiR1Y66zWNEdlmv2UhMfFOdjmuv2G8+nQzJO7qPvQq3fAkww30GEruIEyXC8I3zsmnjRiq/UxNFh842RHVgtxGQ6BageiIzuSQaHN5snmyUyD5zdtB5kBgYTbOCwNX/W8f98I9Zlb+zeWEnDJCCo+1UUz75Lo3TXoqVMO9cAtTFOH7p3dr77bstwQrqOFZYUuMp21QXVBX0AwIXsEaC2fRgqRGvC7HclZdKokrTc+vmQbUCAnueS03qHXQDXZWIUP53KMmG9A4cUKl2xHXN0Eegvv3v/Y/QDKBuZtP7RE3UCiDma+0sOPj/yHeKwid/G89Rh9hJl5KHlcvGs0n8PiTJPc0hTnj9KJdQKcDSdnkZjS03VqaIrRcMCK5O2t3Y2GQHyokbqzCnQzsiOF9sM7sCnG4zzoBHIBEBsxlh18yzxsJI+lPl/iQZMC5LVskIkSqmbu4U2cFF9Kvmh9oEfH/njC3qwonDEy6zirKzSpzFFDyo6wK7RzPjuXvqPceLcmOq9xhfpSAVvY898+MQFMjwhPphrp/waa+OoXtp8lU9nZmus3lXuTxLDtgg/hEfSoD9kulXvwcYpJ9PyDiZQBCq4W3eH8sIzsEVR7Zwj/dx83siY4UCqX/SAyxYyFy7kJM5jtobM/h/U0gVFidXc+m3TFaMFlWK8odIw3dcmcbnm3a12k3y0VLSzqOcLhaMfa/K3xFA4p+qbnM1Qpk3trqubFyvmihEqgVe34JHZROnQMEEFE+mlT51fEtRX5fZ/KX8fQx9p9pi9SlqhzO9Sp8oIVvhiPgXE
- WGpXF9lK
- /R09n+Mt2pTpBEnBNqGkwq45qTut0qTLfOj1oI9dG87MvzIQ3cDo3oK3sh5vThxARokFRyGQtuQfaDgORJOnaK0mpM3I9Ecd+KX6ehhSQm9AWu3STBhk0IHjyVjQ0ZA6SihvZCK/K9UgSdTAaskq0cfelL0dTOfuLyJUh3bshnJvZiV23jwIS/W4TjA37gpaW3b3DexhIunmeVAn2+iTrbMP9jdoMIuHwef2LiPSJxEsIcQO/G+HI3XcRhrDKbn9tB+BBq/jNLMOVCHFIoeNl6Gp1v1mncmn7buRH9Kh7luuubhuewDC8amwEx7XCT6xbcgDT9ycF8Fml/F0FdBaSbJlvlodfSxk/eq44gujMdoeKjr0PcFzFllSZHES3hlifsdEdwcZjSURdpwa3OCgzI2hdeR+yoOjJBvXLa8MBoSTkvbV2A8YZjN34Q39CUw+O1cmgUbSj6R/Y27Xh/3kQCx1MEt3DsGyFYjVbqNi19mPrLO2Lv7ShWxpNm0NVr5BAENXmb+WSabCDxUiEu8OgrxB9dw==
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 8700E20006
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1797244728-9909
+X-HE-Meta: U2FsdGVkX18PPgg+YlbxisJjiCciei315FSiBtX3NgP+aZrvYi8txOv+ZCagzghjK2dCqX3aMCHhSCIhOkWXBpV+1j1Q3exfaqXVdfywfxXnLrIOlDIpedq2wWzkKoGix1OBdktCqc/cN/OD2HjibfDWj9kzrQLG74jcOb1E6d4cviMORA2z9yVzyT6jaMC74/1HND9tf2w7o9jgGt4SebCpFiaOgdvT7jjmqCxvxSDUXSX8M7NVY7DwQ+WZfqMJLUioOydgIwU+/18S3S06VrykasNCx1vKpRzvdzsYElY5mx1JD44c+m7IeWCRoyOTFm8mI+s/U+mWMAt1yaJLFfRrZmMraiErAHUY9PFwZ0o99GIrxmv3svS0oxVde/eMeHOkMo1+2tdFHGFAHjnIjDcXJGGcKlBLgi7UiBaMu8C/fLEyEpvVKjvESFDNAXMQ9HMd0+TTe6gJaC6smP1w0lw7AgRBMOEWnICN5mBq+87ejFypTQTOrZnlStaaVg54yLGVUgI3EY/vi4ZhbWQmncA1HYLyBBzKjwSx7Nycr63hu9FW2at6FCXIYqsd9aOvRIMfJCBk6DVycLS/AqICnnlbZynx9GmF4sFUkMHufQk3Y0lsPMNTZle6Wzg3OM3K+to8VW9EY6o8eVzRYvH8i4ZsagNBmRG4+GBLg/sFc/p6vPFOawKKK1qW6ze1ZIPaIq8xH8prZYgTFEwsY3bLKW6iAy/O6aDcueuDYoCLariZcHAfin5CIu1+2qH+mlz4ozi602rC84Wi9DF7v1ksvXsF9PahPnCX6LczD8t1aDqHsfQcEomLqxXCZOEaI/JVt35qM5Ovcs67KD8sYbsAdMO7Tc6xv3Nt/6nu6mMw+TKd2ouw6jO7fmO4+uaFLonAwcZx7cliVfN8FvnM7tJ4xszq1luPB0CLrao5seyPPoQzIECL9sz+drP7/1JuMbQC1BmxNeifrVSz4wTrV5r
+ ady1oran
+ Gezy33edMM5LQLOwuYfxnpyK/FnoD5B4I1cSZgqE6Sl6WhHcv3+UWikhYTTpI5LRDeKG371YfWzkE4n8dbb/IGMsgmtWbinHprdhhabvb/fOn96uW6EzU+yuHLkFx4g/XvEsOO0moj/wCX+Gk0Uw4/ZdoJM4MvHYNMosp3p+SB/bwJqfNrS6zJfRKpm/3I6Ta6TS2QZI6vZAq0Il9R5F5ng7qFZsi6vFcVHcZaP2U3Q3zcBvdyYKDpYnntssDoMRmGqRMcvitkwahNWG1hIy3Enay0zzMb5sB36VNiUjVcIYnVSikgT7uLKiE11iJvrmJ7+fh3/w/PiCqUt4sDc7NviNHOeYkT8yitVKaI+eyOhts5KW97V/XwkQj1GSZjBqij234WJ7WSI/nL08Y8Px/l11ydmbGE0z/k6qZ1l4BOO+TFOPlKbosp8wJHCs6f/aY8PkazgiIeki/frELfkWmkGBCu+Wq7z4FpPo1gnKR9lUuvDrI47MgQ/yvxXu5qWQcNQEcljywEHc+kZYZefC+mxotPGqlkScKDOaGLD41jvvMISr7RLlCmE4bshhV4ZpC/KROGkZTTjCKw0GzJwcjNLrJH8xnebBuqk193r0gLRX6HBvLukno9KlncVAaXU6zuDkHtY6PsPmuqddWt3lGPCPcEGNlAsaBnwOTnsTFGk28+T8=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -91,114 +132,62 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: "Xu Xin (vivo)" <xu.xin@linux.dev>
+On Sun 13-12-26 20:26:52, Chris Down wrote:
+> While working on another patch series I found that freeing memory
+> charged to a memcg while it goes offline can
+> 
+>     BUG: KCSAN: data-race in css_killed_work_fn / mod_memcg_state.part.0
+> 
+>     write to 0xffff8ab1c029df4c of 4 bytes by task 87 on cpu 0:
+>      css_killed_work_fn+0x76/0x320
+>      process_one_work+0x59c/0xc50
+> 
+>     read to 0xffff8ab1c029df4c of 4 bytes by task 161 on cpu 1:
+>      mod_memcg_state.part.0+0x66/0x460
+>      uncharge_batch+0x17d/0x2d0
+>      __mem_cgroup_uncharge+0x64/0x90
+>      __folio_put+0x12f/0x220
+>      anon_pipe_put_page+0x15e/0x170
+>      anon_pipe_read+0x2b6/0x6c0
+> 
+>     value changed: 0x00000012 -> 0x00000014
+> 
+> get_non_dying_memcg_start() and __lruvec_get_live() check it under
+> rcu_read_lock(), and CSS_DYING is set at least a grace period before the
+> memcg is reparented, so that doesn't matter.
+> 
+> Other callers only use it to stop retrying a limit write, reclaim, etc
+> once the cgroup is being removed so it doesn't matter.
+> 
+> Signed-off-by: Chris Down <chris@chrisdown.name>
 
-This series adds a new KSM sysfs attribute, only_merge_zero_pages, which
-makes ksmd merge only empty (zeroed) anonymous pages with the kernel
-zero page and skip the stable/unstable trees entirely for pages that
-carry data.
+Acked-by: Michal Hocko <mhocko@suse.com>
+Thanks!
 
-Patches 1-3 are pure preparations with no functional change: they
-factor the page-table walk, the mm-slot advance/cleanup and the
-scan-cycle check out of scan_get_next_rmap_item(), so that the new scan
-path added by patch 4 can reuse them and both scan paths stay
-structurally identical.
-
-Patch 4 adds the attribute. In this mode ksmd follows a dedicated scan
-path (scan_get_next_page()) that returns candidate pages without ever
-allocating an rmap_item: zero pages are merged directly with the kernel
-zero page, data pages are only inspected and skipped, and the
-stable/unstable trees are never touched.  Every inspected page counts
-towards pages_to_scan, so the scan budget keeps bounding ksmd in this
-mode as well.  The mode is latched at the start of each scan cycle, so
-a mid-cycle write to the attribute never hands the shared ksm_scan
-cursor between the two scan paths; the resulting cycle-boundary
-semantics are documented in the only_merge_zero_pages sysfs entry.
-
-The attribute requires use_zero_pages to be 1; the two are kept
-consistent by symmetric constraints (-EINVAL when enabling it without
-use_zero_pages, -EBUSY when turning use_zero_pages off while it is
-active), with both store handlers serialized by ksm_thread_mutex.
-
-Patch 5 consolidates the ksm_stat readers in the selftest into a single
-ksm_get_self_stat() helper (pure refactor), and patch 6 adds a
-functional test for the new mode to ksm_functional_tests.
-
-The mode was functionally tested in QEMU across the full state space:
-sysfs constraint semantics, zero-page merging with untouched data
-pages, pages_to_scan bounding, mode switches in both directions
-(previously skipped pages re-entering the normal scan, tree-merged
-pages passing through a zero-mode window), and COW of merged pages
-followed by re-merging, with content-integrity and pagemap checks
-after each phase.  The functional test in patch 6 caught a real bug
-during development: without lru_add_drain_all() at the start of each
-scan cycle (which scan_get_next_rmap_item() already does), pages
-lingering in the per-CPU LRU cache keep a raised refcount that makes
-write_protect_page() fail on them indefinitely, so they could never be
-merged in this mode.
-
-A real-world use case from Huawei's MySQL workload (700+ GB anon memory,
-~15 GB zero-heavy hashtables):
-https://lore.kernel.org/all/2a642af6-b97a-4f24-9889-1844812de4cc@huawei.com/
-
-Previous versions:
-v2: https://lore.kernel.org/all/20261110074312.219847-1-xu.xin@linux.dev/
-v1: https://lore.kernel.org/all/20261106034841.233085-1-xu.xin@linux.dev/
-
-Changelog
-=========
-
-v2 -> v3:
-
-- Restructured the core of the feature patch: instead of hooking
-  should_skip_non_zero_page() into scan_get_next_rmap_item() and
-  reporting skipped pages back as ERR_PTR(-EAGAIN), zero-only mode now
-  uses a dedicated scan_get_next_page() path that never allocates
-  rmap_items at all.  This supersedes the old patch 2 and removes the
-  ERR_PTR protocol entirely.
-
-- Fixed pages_to_scan being ineffective in zero-only mode: pages that
-  carry data are now returned to ksm_do_scan() one by one and counted
-  against the budget.  In v2, a process without any zero page could
-  keep ksmd scanning without the budget ever being consumed.
-
-- The mode is now latched into ksm_scan_zero_mode at the start of each
-  scan cycle, and the documentation states that a change of the
-  attribute only takes effect at the next full scan cycle.
-
-- The new scan path now calls lru_add_drain_all() at the start of each
-  scan cycle like the rmap path does; without it, pages hanging around
-  in the per-CPU LRU cache (with a raised page count) could never be
-  merged, because write_protect_page() keeps failing on them.  Found
-  by the new functional selftest.
-
-- New patches 1-3 factor ksm_scan_vma_next_page(),
-  ksm_scan_to_next_mm_slot() and scan_should_start_new_cycle() out of
-  scan_get_next_rmap_item() (no functional change); the new scan path
-  reuses all three.
-
-- The vm_util.c ksm_get_self_stat() consolidation and the functional
-  selftest from v2 are kept in this series, updated for the new scan
-  path.
-
-Xu Xin (vivo) (6):
-  mm/ksm: factor out ksm_scan_vma_next_page() from
-    scan_get_next_rmap_item()
-  mm/ksm: factor out ksm_scan_to_next_mm_slot() from
-    scan_get_next_rmap_item()
-  mm/ksm: use the helper scan_should_start_new_cycle()
-  ksm: add only_merge_zero_pages to merge only empty anonymous pages
-  selftests/ksm: consolidate ksm_stat readers into ksm_get_self_stat()
-  selftests/ksm: add test for only_merge_zero_pages
-
- Documentation/admin-guide/mm/ksm.rst          |  33 +-
- mm/ksm.c                                      | 315 ++++++++++++++----
- .../selftests/mm/ksm_functional_tests.c       | 101 +++++-
- tools/testing/selftests/mm/vm_util.c          |  48 ++-
- tools/testing/selftests/mm/vm_util.h          |   3 +-
- 5 files changed, 397 insertions(+), 103 deletions(-)
+> ---
+>  include/linux/memcontrol.h | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
+> 
+> diff --git a/include/linux/memcontrol.h b/include/linux/memcontrol.h
+> index 968789451035..e58506977552 100644
+> --- a/include/linux/memcontrol.h
+> +++ b/include/linux/memcontrol.h
+> @@ -571,7 +571,8 @@ static inline bool mem_cgroup_disabled(void)
+>  
+>  static inline bool memcg_is_dying(struct mem_cgroup *memcg)
+>  {
+> -	return memcg ? css_is_dying(&memcg->css) : false;
+> +	/* lockless, callers must be able to cope with seeing CSS_DYING late */
+> +	return memcg ? data_race(css_is_dying(&memcg->css)) : false;
+>  }
+>  
+>  static inline void mem_cgroup_protection(const struct mem_cgroup *root,
+> 
+> base-commit: 91c799b464eac06d46db68f7c03fa1d05ee49e72
+> -- 
+> 2.56.1
 
 -- 
-2.34.1
-
+Michal Hocko
+SUSE Labs
 
