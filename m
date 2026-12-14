@@ -1,65 +1,65 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E35EF606A330
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 06:19:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6AF46606A329
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 06:28:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PpF/CSo1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TzNdyNKl
 Received: by kanga.kvack.org (Postfix)
-	id BE4F76B05B3; Mon, 14 Dec 2026 01:19:23 -0500 (EST)
+	id 73C7C6B05B1; Mon, 14 Dec 2026 01:28:07 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B967B6B05B4; Mon, 14 Dec 2026 01:19:23 -0500 (EST)
+	id 6C68B6B05B2; Mon, 14 Dec 2026 01:28:07 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id A5D0A6B05B5; Mon, 14 Dec 2026 01:19:23 -0500 (EST)
+	id 58F4D6B05B4; Mon, 14 Dec 2026 01:28:07 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 81E746B05B3
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 01:19:23 -0500 (EST)
-Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id DBAC3120170
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 06:19:22 +0000 (UTC)
-X-FDA: 85541586564.08.97B7954
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf30.hostedemail.com (Postfix) with ESMTP id 4E08480002
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 06:19:21 +0000 (UTC)
-Authentication-Results: imf30.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="PpF/CSo1";
-	spf=pass (imf30.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org;
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 330906B05B1
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 01:28:07 -0500 (EST)
+Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id D2DB2A0259
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 06:28:05 +0000 (UTC)
+X-FDA: 85541608530.02.7943678
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf14.hostedemail.com (Postfix) with ESMTP id 37A3F100012
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 06:28:04 +0000 (UTC)
+Authentication-Results: imf14.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=TzNdyNKl;
+	spf=pass (imf14.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797229161;
-	b=MUWdjI0E2n5QjhwyAedLw4bf2g8Pgthsv5XuuNo+OxBEFBPodGdMVx8gsuwdcHugi9GqVJ
-	3HZQ6sy0tNvmqjeQuuzzj50BX8cAN/Twcn+SDNlVSMODynzrLQnHR/XaBPEnQsDmasWXtk
-	Wxy4KyBLAr1r6oGBJ1fXhCpLdVfh5xE=
+	t=1797229684;
+	b=HdRTAgk3/O9ITaohOnCjZCdla0uVRVqkce92UpaYS8IOaVTCJy69nVGHkDzkjHlMTxd9Oi
+	E77ghEMQVpq4PE7l7xKxq22bygQvvSIxnc9NquA7pHa0+aTTDvLTCXPXdt70JUYYk0SMVI
+	tSfQlapgUtz9UJaxEIeQCj8Py9C+ttQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797229161;
+	s=arc-20220608; t=1797229684;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=SjfAfSbii90j18EW+KknD+qoIrhPvrWq4PjiWjjLfRU=;
-	b=ZaMomCv6dE+jErLXI9TRQuN/PiKlKvzu6Ip2SB0hvZx6hmdUx6mIxs2n7s74mzoVmqiD9T
-	+zf/c7fEFA7QWWeG8snKT1CAMlQKnTwQVBQERL6GekA2JnkkufawMv4ADbv+LavmgnJSPt
-	xutHLxZ0EwDoNOpLnZjdBbGCXTpCjEQ=
+	bh=msuuqmLzU5CSMRSOKWrT5GK+e7zQeLrmNupKgH6rDmE=;
+	b=muOseK43RL+dBVT/UdJwvO7q29SQX1yV+rTGYQW/RfsGcXk7QHOIoqSQ8uP7Q4HsP3pOgB
+	1KBvVviRBBKIRlrZL5gqN4c1F1oWnXToqiAGpVNFZuI1BWA2/E3MylYzgqAQVgEbGjkdqd
+	OCxd+XSsStxPyEVr/K+cySTZGlyXRto=
 ARC-Authentication-Results: i=1;
-	imf30.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="PpF/CSo1";
-	spf=pass (imf30.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org;
+	imf14.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=TzNdyNKl;
+	spf=pass (imf14.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 2E399437C2;
-	Mon, 14 Dec 2026 06:19:20 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A93331F01564;
-	Mon, 14 Dec 2026 06:19:06 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id E58CC611E3;
+	Mon, 14 Dec 2026 06:28:02 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E94C1F01563;
+	Mon, 14 Dec 2026 06:27:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797229160;
-	bh=SjfAfSbii90j18EW+KknD+qoIrhPvrWq4PjiWjjLfRU=;
+	s=k20260515; t=1797229682;
+	bh=msuuqmLzU5CSMRSOKWrT5GK+e7zQeLrmNupKgH6rDmE=;
 	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=PpF/CSo1yHeplSWDjkPJdMgqUnUv8lhx1qN9xKAPP5el5VehAHnOswXaTnlXkuWGe
-	 V+qb0IVoQjB/uMVcYnp+eEU39KtOQz45rRD2rKPzi/oIGn30QgkjXuwYEXv/81zKJp
-	 3bTARvAhu4Eftu1j1SkbaIjmd2IkGHCuUgi52aybGjkFVcObe5O0KOVBOFOR18dz2Z
-	 vsMef95HVH4MEbRQzKdRclH4Gz26k27HKV8ByG/cs9XQ8RDPz/5652ht6PRlvpwyhJ
-	 uTfoB79JtnkzcudphzYKHMtHhTMSgFghVuamqFUPb+Pfx+siRnrr0C+AcZPswtvgpL
-	 05BUcOBAk707g==
+	b=TzNdyNKluGJlgg228N8iy3BlQLBSl5WLqw0BMuSctaO8eXqDn0nAFQOFcROqdht1v
+	 SL6gJHvDYJLOiIuSPEh7/6MlK2MeZO6P+sgGAEyH//FvsiASA0+cqa1P02Jcj/n0TW
+	 OCkHqVwjKIoV2YeqDZW39BPX2QA49xu83Qn9Hvrfq7Tw0RmdEy1+T+UpiArGa70BxE
+	 XW5/HCn3j6ra+XfPXTWdU4Y4ZkJK4Gw6XE+R7qA8owBESuivyyCIgrulnZbSciNB45
+	 qJc5eIaETgunJ4LFQ13oNnT1jyzdQ/C2rX10HMspP4g4y9tDElQDYYvuLk38K+gq3J
+	 oNJOYr1pPRYKg==
 X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
 From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
 To: Borislav Petkov <bp@alien8.de>
@@ -114,23 +114,23 @@ References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
  <20261213221307.GKax8YczYovPlxZEIw@fat_crate.local>
  <yq5ase00344m.fsf@kernel.org>
  <20261214061158.GAax-IripWzjPJIycu@fat_crate.local>
-Date: Mon, 14 Dec 2026 11:49:03 +0530
-Message-ID: <yq5ao6ao2xm0.fsf@kernel.org>
+Date: Mon, 14 Dec 2026 11:57:45 +0530
+Message-ID: <yq5ald5s2x7i.fsf@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 4E08480002
+X-Stat-Signature: trd5rqkwcfczi4cnfa9x8oy8g4tzrmwu
 X-Rspam-User:
-X-Stat-Signature: zw5a7qj4m9js4cjmy9ggk5qmwd9xxt1x
+X-Rspamd-Queue-Id: 37A3F100012
+X-Rspamd-Server: rspam09
 X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797229161-605946
-X-HE-Meta: U2FsdGVkX1/zTY1QrtD5JtqEbnFBXWDmHKGnEDB+hj6XKqEtComntDPqx2zTD8kN+Mlf70cZ3J4bANdGtAJqU4aweXWA0OzbS53hkSlaa8mKCvooNS2xraktfPXAia9ZhNvD25EL1HD01SYJ0HJBr9LpXjLk3m7jH+SqPcUJCM20ecc967XiqwQsnipdWLOtJ+o4q/08Fpj37YnBA//pkpkQz9OoDRaYWU3if8OP8QXlJ+vGgUPwDq2Z+xAzl9PrbzY2Yk/am7LXhHeWdUA2ZcKTb1R1C/WZKCTOsc+yL+xZdAooahPpt7bHaY9Ge2c1uUxYSMfDQW8ZlpF7+GPX5WvS5eAKHIDxgKpAHlypFinWfOD4zF59zeQD1uPUIBHyA1wijOtkXGMtiLb1yUvnF3hAZujLL0k8pukY3sBeJJuSewqp9BBOieDbSzH/DQDdSvWoMjwz7y9vEvndBF8zGRDVAoH4qfJ5/PGRjzTlOWeCRYcK7KxhcQ08LUpD7d+/vkGPcvtbbwL3ngZjU7b6nMApDqiWUvGjnsw7ndz+wu3JQ0cRICy2yLz2gue/lzGNzevXr2uijqioFOApF6cBGd7Wg6zZtsJLD5Zxue0esndRKUziErlN1Zn2ICPXPxe5e+FzgpknWqxs+R8N9AfXlDNCNbSlVdDDle73SGN8WjCZRfmm4oqI5iB2WQTdjm3nOsChjQGtM1eSBIR8966LrCSe36+crtJeJr3WmiZ95xIgB9jpNn26Q5sukbtmn7f43LtOnTdjQ6nRE0XS+mut0omJjkhhhxoWRbjra+eYl+cjj3XRjR5WHTauPk8VYjZjMqrPSxlI7DJgrQSjWLx25sZbCkNhhJrrvylPmZv+BSlN4/yCRr6B+UrFFufuD/K/PBLy5PdQQam9MxDWtvFrFbMLRcnFYFS25OQqqqVC+SR7Z0A610phL8cxZ2FaSNc/p3jk/jO2w9s1FIvZyRd
- 5S7zOOCd
- gQhTrdKkfjNqCyWsLIbqfvvS+M8+mllmTKJ6DrlXgTRq9XVw0JcPkfsxioI+3k1ZEwbQWxIaGzs8C30Pr8+yb8imaoThtvVcS9KqN44ZIIUh+BNvTqzyO8UUSuKLximy1PDl/mjSV2zTrc2zrP/Fpasg3pYegNCORNvMh+8eyHNKrxLXQhI1LG0hLFOfr4feLyqi/h5cl1T9u4B9dogc6Pa9i9lPU22eWXUEKu2Rice4ENXVPVwgnqWpzzpgMCiS2VYJcoCMr9/sxODPAhPGPbBxWKAws9ryVdx3nL2/sul+415IsevdqldvfaBe2hMfU4M3JSQEe+2bkLlVkEN1EMb6/gxJvcPYiJEVbQU0zxUbaH/IFVozdVXtnHbvrM2dcbsg0vFmhtC1qxHVmYrrABe0h684TNQ9v+/VOGFpgC8aWOc5X4k18eUSCgw==
+X-HE-Tag: 1797229684-780598
+X-HE-Meta: U2FsdGVkX19gfCG0HQk3hl3q1XvIoCb/kW3f4jVQeigOECwtQupiAEOhXJ85Xtv4ZG6mqL3EFrTNUME+mXSumkdtVkS8zx7+/LSyCHWV1ERqzVb80OklL06uvt/wHBe/Rr82/wQnRMjGDAgY4tKP/xXS/4xisLPKR5Z82TkaTvCbgP8C6OSqSl0rzYbOg68wr6gvwsCKNpp1cUT50nQ28b77hReRDsL5xz3yNCp6JdgB/1L0uBUsucJuVqT7nknMEptlIddy3so1+o169jOyUsf7kPCB88KBs5QVPR7jAnR1npkbHN3uw3eb6bC7gNPIZej9Z6/6na1RlFLZ95KhqGJhYQFvG6HyQGxbpu0crbyE6RxwKj5kUv7l8t3wEW6E5L29C2KzRshyEniKpRXjgaUZI11q/+bkfAs16GzKz2J3WzXXszrbS+JiWteP1N2eOzwJtUMrWq8t3n1lb1RZwGhPCuc3KHs+ICVtqL+KhZxNJ3U19bDJwBF9M5mtfjO7ns+zFXhfp9YgNmLRbRtKe+w+4WvfGk0gHPEYIOIeYHeF3OMM0nS/Y9KQp+L1QDnV/eeVKUVx6KtK+m46IdZtLSFx9LxuTRIKMrohWgd8+0tb+RREU2nqETq8+zTUX2+bnfMD0ATtDn0fiwSxwQ3wNA2ZhUtUkMGkfcVfgsJqLID4nQCHZKWHoJBedORc+Vm7s0xpewLhYtPee6QPh6Sfl23+iK6KYOV1AwnsrfhvitcuYNMbgkvpz0dHMFSCf0SFUuWPxeHwIU6IQyRwS1jQfI9Ri2arD7+su7Qb6HJtSpijjwFjDWS/qL2Fd5YPpk2LYjnkGAp4NlIXFKnFJHB/6s8X6CF6TW1gBIKyzpr3lDvM5KZGa+HGNLomlpEGdt6T+nUODgCSHDZYFAGh8rp0jDzKsyrCFzm9NsL7fH4cpXDGCcy4CcgDEDCsIn3G0CpiRQeSM9GT0ezHDCld6ve
+ o8Ji/r9n
+ BN+rIMLyRrsPsV4HOQ9gSRvLmCKU2dJYDuUSFWzo5XjfOD0+MiTXKBTycOGrtrLKH9JgNo4pS7bnWsV8x9vwT6DLt/6D90CTdvcUzrFFCTFiNOfL/d57bGpJV1WExYn8t4vOFd3m+gJQgphIH8tNMhKByEIjdsmZNdUKyDGofKYkMWGNQ8vz3cqh6U9Br1tquAzS3RjKLwcC9IIWiDKPHK0ckCvPdTaN2uSjDD/K01LXwjYaq3BwVYe4VPaPBqxquQJVIzK1y6u2k1n6w+KfgTzcVZmnIyQ8H2gav+9oZ823CqQlaiN1w3xurGaZALAdIPFfoFdOBHO05Hd7PH34P+8cljqHwUqLedvQLq0aEeuUlu1RD2Cg13yh95MafDKT+rUlfvj5gvwidun2zJPa/XTQhdk3ECqiaBCVCLEC9YtMJez0n4RXkVM2gIA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -142,18 +142,35 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 Borislav Petkov <bp@alien8.de> writes:
 
 > On Mon, Dec 14, 2026 at 09:28:17AM +0530, Aneesh Kumar K.V wrote:
-
- [ ... 25 lines skipped ... ] 
-
+>> I took another look at the arch/x86 callers and identified additional
+>> users that do not need zeroing. I am updating the series to preserve
+>> their existing behavior by switching them to the x86-only
+>> set_memory_decrypted_nozero() helper.
 >
-> But I'll take a look at the whole set applied to get a better idea of what
-> you're trying to do.
+> I think your whole API design is backwards.
+>
+> The function is called set_memory_decrypted() and not
+> set_memory_decrypted_and_clear_memory().
+>
+> If you want to have a function which does both, then you should call it
+> something like:
+>
+> cc_decrypt_memory()
+>
+> or so, which does
+>
+> 	set_memory_decrypted()
+> 	memset()
+>
+> and not redefine existing interfaces, like I've been trying to explain for
+> a while now.
 >
 
-I have v12 ready to post. It splits the changes more finely and includes
-some of the x86-specific changes I discussed in my previous email. Would
-you prefer to review that version, or should I wait for your feedback on
-this series before posting it?
+The reason I avoided that approach is that we would need to add the new
+helper to all supported architectures, and there would be no users of
+set_memory_decrypted() outside x86 afterward. If you feel strongly about
+this, I can use arch_make_cc_shared() as the architecture helper and
+update the series accordingly.
 
 -aneesh
 
