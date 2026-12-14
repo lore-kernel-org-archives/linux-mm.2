@@ -1,94 +1,97 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BC89E606A33A
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 14:29:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5B91F606A327
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 14:29:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hzk0ajBY
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LSi31LIY
 Received: by kanga.kvack.org (Postfix)
-	id EA3566B05B7; Mon, 14 Dec 2026 09:28:58 -0500 (EST)
+	id 7C5B86B05B8; Mon, 14 Dec 2026 09:29:06 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E7A876B05B8; Mon, 14 Dec 2026 09:28:58 -0500 (EST)
+	id 79CE66B05B9; Mon, 14 Dec 2026 09:29:06 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D907F6B05B9; Mon, 14 Dec 2026 09:28:58 -0500 (EST)
+	id 6B4016B05BA; Mon, 14 Dec 2026 09:29:06 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id B552A6B05B7
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 09:28:58 -0500 (EST)
-Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 4DB0BA8D18
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 14:28:58 +0000 (UTC)
-X-FDA: 85542820356.20.FC0D4F5
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf28.hostedemail.com (Postfix) with ESMTP id 864DDC0017
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 14:28:56 +0000 (UTC)
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 0C64D6B05B8
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 09:29:06 -0500 (EST)
+Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 5B106A78BD
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 14:29:05 +0000 (UTC)
+X-FDA: 85542820650.05.BF92567
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf28.hostedemail.com (Postfix) with ESMTP id B8912C001A
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 14:29:03 +0000 (UTC)
 Authentication-Results: imf28.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Hzk0ajBY;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=LSi31LIY;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf28.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf28.hostedemail.com: domain of brauner@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=brauner@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797258536;
-	b=RjpCMpVd17jKFais8knhLdemgTNfV39SP9EdRE0Lb/8bzP7nDhRnkXSXLsXCR82t3N0h2d
-	xlPRNzav3+r/uHwlXstkOQGIBb8DdIKAc/CY5Q6tulUu/oaKpzoW47m3CPcHH745LbRbii
-	Xpnxi43sp6ac6melJtb4CjiTAYuoqS8=
+	t=1797258543;
+	b=YYoU/FYlCdFcmTLlDJCVByHBL0c8w1fV1F1U5VIEDaxSy8dDrZOeT6+AYrr+BVZuvea1p0
+	o810n5SCvrxuh5VHbNTAeOOj+hLBqyg7dcGWgtvxQcx03DrUTi3l0FDDyMPPOH89PuaAUE
+	gDZ9ilxy4iuJrVTCYsmbsn84yaLsoKs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797258536;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797258543;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=YBBvSEUAVACNLeurEb95Opu/o3NrCoOwj6aboNHBIOc=;
-	b=RhI3ufdnWUOPd0AAzFNAEAwqUQGqHX8jYvfLyhlu7yU0zlldlJNkMu04aH2RILccykOa2i
-	0fItkUcCb7mw1ugOQujLp0IHzHho45SbO3LV8CjapU3X8zm1sHmqL7cZd+uVxsBIp4+oUq
-	n+plj5/KDP5F8Wqb60Y+0YXqr89Ypns=
+	bh=Dr73e+60MZOEhOzzXbX+fAr1/5RHpjSaQvawx4epJnE=;
+	b=5l0s25XhGY85QJMmLDqo7phUUJpACKqmZXJd0AQbfInBrXCRc0MiQ9ydPenD4a8EAxUD+R
+	MVk7xDpxRonLCl6UAZD5nlJfNXDlOc49iIFaM4K2Yh6pZU3xzra+pnlSySSSqCPdli6VRX
+	9a84OOrdFeBeYE88RFHUhht3cALFMyU=
 ARC-Authentication-Results: i=1;
 	imf28.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Hzk0ajBY;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=LSi31LIY;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf28.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf28.hostedemail.com: domain of brauner@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=brauner@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id A40EF452A0;
-	Mon, 14 Dec 2026 14:28:55 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0727E1F01564;
-	Mon, 14 Dec 2026 14:28:54 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 3C1B961D39;
+	Mon, 14 Dec 2026 14:29:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 895F71F01565;
+	Mon, 14 Dec 2026 14:28:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797258535;
-	bh=YBBvSEUAVACNLeurEb95Opu/o3NrCoOwj6aboNHBIOc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Hzk0ajBYU+wY0PStGmi3ZN0tSQgu1zTW+j+LKOw77nU2KJDSh9zYYGIH/J9kT+NQ/
-	 vD/gwYmXCCRCB1KkLJhOFmvdnxhKC33Hk2oLtlhUtNVP9Ze8xLtQN0Bm7LOb92T6Jv
-	 itYsjOo9zplKpGKEbkJC6NC9JiGdPR6yaFghXvqAPgkFOJgQCajxJe4dzkX7L1XOA8
-	 c8J/RygRAQj9jEOJUD16D4tBwZ1Gpb4+T+9bQYd/LRyVtOETbIhnwYwBHim2vVJWnr
-	 uS4ma+LlNeugL4x+/WA9pQIlGdcU9XG0/venFrEwrTrm6aY/yCN9AuAVkL0MHaqlMs
-	 sYgWvqsU6OyRg==
-Message-ID: <sashiko-outbox-268693@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC] userfaultfd: drop the temporary hugetlb folio from
- UFFDIO_COPY
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?TWlrZSBSYXBvcG9ydCAoTWljcm9zb2Z0KQ==?= <rppt@kernel.org>, "Andrew
- Morton" <akpm@linux-foundation.org>, "David Hildenbrand" <david@kernel.org>
-Cc: "Muchun Song" <muchun.song@linux.dev>, "Oscar Salvador" <osalvador@suse.de>, "Peter
- Xu" <peterx@redhat.com>, linux-mm@kvack.org
-In-Reply-To: <20261213-uffd-hugetlb-fault-in-v1-1-11c2f8393dff@kernel.org>
-References: <20261213-uffd-hugetlb-fault-in-v1-1-11c2f8393dff@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797258542;
+	bh=Dr73e+60MZOEhOzzXbX+fAr1/5RHpjSaQvawx4epJnE=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=LSi31LIYlVorxe7ExEx8fiNmETEn3OGgePUcBBFiruO1dvkwDIpTelNbeFYcxA+Au
+	 j24w1CsLSMFaCEFoB2pIso6S69JVj1hHaQDdSj26j+Vx2su5Eil5lxbBB6bfp32fvT
+	 Anat3166gitcicxnZoYlAQCpQyqDctYpvpIRFoEmW7prop8/y0E/Q6CPN02M0sh0G0
+	 e2cwrOweTg4Kl81ODLSao2Q6Q3btqyYTwc0d0z9/RhhYD1lFoj67q5ow+jSY1v3s+T
+	 UUCzFHxT/OMrAJS+OZNSpmkzZ7R0xW7u8HRtG5QYnd9K4dv67AMjRfBjXBUQg5Sxhm
+	 7YXLuS0ZmvR9w==
+From: Christian Brauner <brauner@kernel.org>
+To: hch@lst.de, david@kernel.org, axboe@kernel.dk, 
+ akpm@linux-foundation.org, viro@zeniv.linux.org.uk, 
+ Naman Jain <namjain@linux.microsoft.com>
+Cc: osalvador@suse.de, logang@deltatee.com, leon@kernel.org, 
+ kbusch@kernel.org, ssengar@linux.microsoft.com, linux-block@vger.kernel.org, 
+ linux-mm@kvack.org, linux-cxl@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org, stable@vger.kernel.org
+In-Reply-To: <20261203084315.3776182-1-namjain@linux.microsoft.com>
+References: <20261203084315.3776182-1-namjain@linux.microsoft.com>
+Subject: Re: [PATCH v2] iov_iter: Allow DMA-compatible device pages in bvec
+ extraction
+Message-Id: <20261214-altglas-stock-erzfeind-2ceb222d4c2e@brauner>
+Date: Mon, 14 Dec 2026 15:28:57 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 14:28:54 +0000
-X-Stat-Signature: mkjp5d74dqzzyfzjggb1rpiqd1bg7sdx
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev-79e7b
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 864DDC0017
-X-HE-Tag: 1797258536-26048
-X-HE-Meta: U2FsdGVkX19Pu5lrbxUuG2Tfj1+59nIy1glEufXobryZoTnyV2GAZTSQO/MSU208qyILrNQBBNvuwcssYLpoLZYQwdwU0f9cYdgDElt7Zx+yCv0lW35fDjgCEMdJyrYbiG6H0USHO9e3AU/5n39gPwTkEV15dd9DeEkoTHE57tCZ7eoz8YdwG3RxqCDaCj/u1YYnq+DU8oAprEqlEXWmHdmB56gf6tXgC6HeKogKofZSkyfnPGjxM+8Q48symciBC4+FeVigjAM26BwSjfwH42oeqeWyxoHtywoAzp72aQQY93jmV19WhoZf4oMYeeXXa9LGlfUoP8qkslNNPGCvUQcfd2pA2f+gweZe1DWGyZHIRxrPcvA7XWa0OlUJRj3NctrDDnAIMiEejgVa7UVteTZe4LBFSN+k7QiY4KhofNNTuJuPY+U/MtEIL5NTpvOtIiWsXRvPLcojZ77zXYrsbeFC+t3IfBnvf2VtjdIZiqfP0YeU2rOkO8paoZffhijpMnJPdyQLa2s4Dubu8nLyPrf4LdR5sTZ3m2FvESnA6Jpbwi2q2WpLSRnJ6DrsHdjW2Q2s5hCOBN65l2PSnLJyi2ajUREJtRmbA3Pj/ha+i40cCp0T2pXhX/AzGErOFnYAh0xLf9DDhm9Elw+ns+0q3oCBMxwwXQnCK7xUbcMSObLZN0wkd8AwBoFUpfFgM2+io77MRHCPD7IJVeCJJulqk59XiU/Z6PpY8j0YrPtXXHiVQh7rRL6NCmbqvPeLUH23XS0Ud9UAH7nFgspkJFm/eT1cF1rZ+qdoQSZYczts6onpvEsFocHrhtaNzRJIoxF9AbF7StCa7tfhHVcuwIXeyxoJ1N2a0AgJpaQwCDK3tzAtC/RPqQOmQDn/lw0QOpIcUag2B6NO5CJzDw+d+kkSCWoyqTeGODJu4dG1I+7vb5zWr9dsEgndRtpw0q0UUwxQVVOmGhEAcyuiiOXuNhF
- K74akviJ
- PtNaoFozOopykLJilqF67L7C8/ASmnwvkMFemMd9WlsjuxjpBG7upqDQQ9sO+Ezo21drUap69JNuuT4giv5PaVGsx05R2aZbt0Q3dG0DD8GJAfsLQXuTfobYyqcPuokdRjBMTMOy/q6aNmyf3OHHt9s3fFRrrji90nMs1S+ecQssbdOyxiCNTAd7xqUMoooxaxfnkHznl9AafR/RBEDUkTNNavAyIY9N4GF9KnGuk6bvwjiGAqwbsNFw4iGjV+qXcJ2aQgRkqVyIe8v9YbhjXmtoPgvyVywTCYBv8SdsyjP4BUdwlY1nrKJtTgxXN6ERzg0MkZQdsvvV5mScgEfttsylW42V3z1brJ4AYG2JUg5M9871UnBsVccwwhFdOh/MfHPWhH/XlACCos7BxwKFuYpoUANPJajXJjqw4Gfs92IRcDWRiGvKtk1NPDKg+6L0pqosyTzGIBhXePLMAvonov5Yz8GEE7Ds/xjEG+Dnb9QjRBeaQ0+BIR7RxUxrdyNMklSFEh1Cue3t2D9OQhQZaBJINFqOcRvhK0aNelB8z57x43haWNAulcTkC++6BdtXV19ntD/DiIqxmyKGm25/xZjuPzpUJt+18dwSf+gZXJ2g6rtm6YS9QqhtQjAvKyy+NZQrpRTkDbsjdiEmT7IGmz7lLZQ8NSRjVqHc7RxOpsJL1FO+D3tVE5AhzD6NodqHrRJiOCBahlbGJhCFAjq4Dv+JwjAr32U5dFAahzS3spq7JniaWKlN3fXnP5lJRK5weZhZiVSBIwNttPG86sPFNHjDK9bZk3qGMwnXEKlRSDWelRx61NBkYWlALEMe4EC4/yiQxVMrkLLOWkHq9Azg23iJ6KCUPH83sImd9
+X-Spam-Status: No, score=-15.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Stat-Signature: 8rqmg6pxb3c7o5zd54pe946qawtcyb4i
+X-Rspamd-Queue-Id: B8912C001A
+X-HE-Tag: 1797258543-809635
+X-HE-Meta: U2FsdGVkX19FAVzPb0NQjeY1jpb0uLfAa0IBXH1460lFwN2K9zl+wUBmzoVHQj2UK70HnPKguFuM8kAdrSYsP2BP2vfLe0J/r3AlAOSYj98neJd/rJ1QEmtjoYk8Lcx13cGurwvstnRWPCygdXSXFbu8Do8c9DINXCH6pA8999reSbxvWwHExI5gWPyHzmRyp1f4jvKIaYYDcmYgF6XApnnrhYXdsV0mut0tp88nYMZpvYKUqYoVur4huVLieSXqX1znRctSbpJT4ueiBXDrlYuZ3UEnKKBHZawMbZ6VDOs14MjcExa08fDr4FFg6Xojf80bzlVqf2fEHRkYDp2CP5u8EpMKy5QSOf5PnsjaJHGkfhEKYZYvKVO2aEtEzCRYiHMrIPyvbDF4yswRwM9HmPjR6VwC3UnDSKtMtwJLmH0ALjTpzDAtZGFaN8x0uK8sfEvXi84gm3qJVEriGlOJOf9nlIdl7u7PdxcIpmsWt2Ssm0aTg6jcamdu64N03LvuDBmCTAK4fV622CP2Z90/IJEHN7fM9QdwmHD3qv2F+W2dy86XmII4dcZ2WO+As78SSPm8EI2mKkWBlNN/mYJq/OJ9oKIsAb0gj1620dU/gczuE1D9uSfZ7RBy1zvgj0QY5NO8DwsHPNgYoPPW2DzZkCpbKWpLxePSJwigN5cMc9wVJ1uQXsaoqVuDL2tYKa2XZGg0U3otG7IXZ3PgtrPc3VSvLbTKqTZq9agpoEU7Yp9w41Qnm9ytquV49oK6vCkrp0Cub4lP0irssfz54OxobPbGuxMsa3Kon0jROkBrW701qMRXd7soG85JjaExD1U9rKGUSivv/UtrHmFUKDyi0w2wbDPgQH5S67U3Gnn1fcAvZRJ586Ckah0ZaEGThg4D+DokoD3vMllE4WF34l71PbE8g1EjG6bcvABnWYMn6JV+EOez/sCVnIg4O3qyPM+Qaa6rxCMnBX6pXJj/Ql6
+ XSDkTNx6
+ DGcn6yG0LqUHUypiOa6efCgQnGZhDLC8FYZqnlSVdDf1zJlbAK4fB9BKMwQcVqm4c3JpKs9CpDxaT+CgWn6pyZrYh2s8LbVfObllw4T15WY9ZnUcrlQgYrRIN3vSOAMQwgwirlZ2h1DK+SYdllPqSUQqdTuyJyl8CWtOxplpaK4T6dWj6Iz3X1Lv28FRBJvJr2dKq+9LlcUOCrprfwXKGKf0YOgK2gMsEiqBxP675VFr3MKS31NyIhqMkL4OpK9rlGvjNd+Ollo1vg7zWlpX89tJFbEU5ip0Sq297LIWB73O2KtYJlRpdJh1duz0jZ2YxSIA+NoxawVqH5EOGvIsrJyWLLIaIrOkBIo264C3/XYJcA73jBpXaOcAB6q3ft9FCaHMdJZgW9KT+vVR1X/zZ48lQnSuL9u3e6HKMJbBbkBk/bCjVffsP+LePGF8kqCfbAGcXrgxk48a4BSW6RMDCe/JANMUzJJiwphaREl/C+A3JMjUiDuvOrEc7XcL0w1ghQBk2xhqkhrFF7PQzn7c5CdVNg1zkO8/HJ7BTymElUT890BaXa7CGHucT2w==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -97,161 +100,36 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] mm/userfaultfd: UFFDIO_COPY fails with -ENOMEM on hugepage
-  source retries
-- [Medium] mm/userfaultfd: fault_in_readable() misses sub-page faults
-  like arm64 MTE
-- [Medium] mm/userfaultfd: unbounded non-preemptible fault_in_readable()
-  on huge pages
-- [Low] mm: hugetlb: orphaned comment left above
-  hugetlb_mfill_atomic_pte()
-- [Low] mm: dead allow_pagefault parameter left in
-  copy_folio_from_user()
---
+On Thu, 03 Dec 2026 08:43:15 +0000, Naman Jain wrote:
+> Commit 38446014648c ("block: don't merge different kinds of P2P transfers
+> in a single bio") made bio_add_page() reject pages from different
+> dev_pagemaps. This was needed for PCI P2PDMA, but also rejected pages
+> with compatible DMA mapping requirements.
+> 
+> Commit 41c665aae2b5 ("block: relax pgmap check in bio_add_page for
+> compatible zone device pages") allows these pages in separate bvecs.
+> Commit 13920e4b7b784 ("block: add pgmap check to biovec_phys_mergeable")
+> prevents physically contiguous bvecs from different pgmaps from being
+> merged into one segment.
+> 
+> [...]
 
-commit 5121b9a9293b87d9b07b005877e30661a70b7cbb
-Author: Mike Rapoport (Microsoft) <rppt@kernel.org>
+Applied to the vfs-7.5.misc branch of the vfs/vfs.git tree.
+Patches in the vfs-7.5.misc branch should appear in linux-next soon.
 
-userfaultfd: drop the temporary hugetlb folio from UFFDIO_COPY
+Please report any outstanding bugs that were missed during review in a
+new review to the original patch series allowing us to drop it.
 
-This commit removes the temporary hugetlb folio used by UFFDIO_COPY when
-copying with page faults disabled fails.  Instead, mfill_atomic_hugetlb()
-drops locks, faults in the source range with fault_in_readable(), and
-retries the copy up to MFILL_HUGETLB_MAX_RETRIES times before failing with
--ENOMEM.
+It's encouraged to provide Acked-bys and Reviewed-bys even though the
+patch has now been applied. If possible patch trailers will be updated.
 
-> diff --git a/mm/hugetlb.c b/mm/hugetlb.c
-> index 1247da08a90fb..b0c81b6ba275c 100644
-> --- a/mm/hugetlb.c
-> +++ b/mm/hugetlb.c
-> @@ -6559,29 +6559,6 @@ vm_fault_t hugetlb_fault(struct mm_struct *mm, str=
-uct vm_area_struct *vma,
->  /*
->   * Can probably be eliminated, but still used by hugetlb_mfill_atomic_pt=
-e().
->   */
-> -static struct folio *alloc_hugetlb_folio_vma(struct hstate *h,
-> -		struct vm_area_struct *vma, unsigned long address)
+Note that commit hashes shown below are subject to change due to rebase,
+trailer updates or similar. If in doubt, please check the listed branch.
 
-[ ... ]
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
+branch: vfs-7.5.misc
 
-> -	return folio;
-> -}
-> -
->  /*
->   * Used by userfaultfd UFFDIO_* ioctls. Based on userfaultfd's mfill_ato=
-mic_pte
->   * with modifications for hugetlb pages.
+[1/1] iov_iter: Allow DMA-compatible device pages in bvec extraction
+      https://git.kernel.org/vfs/vfs/c/f66bc2d09e4f
 
-[Severity: Low]
-This leaves the old alloc_hugetlb_folio_vma() comment orphaned right above
-hugetlb_mfill_atomic_pte().  Should it be removed as well?
-
-[ ... ]
-
-> @@ -6670,7 +6642,7 @@ int hugetlb_mfill_atomic_pte(pte_t *dst_pte,
->  			goto out;
->  		}
-> =20
-> -		/* fallback to copy_from_user outside mmap_lock */
-> +		/* Let the caller fault in the source outside mmap_lock */
->  		if (unlikely(copy_folio_from_user(folio, (const void __user *)src_addr=
-, false))) {
->  			ret =3D -ENOENT;
-
-[Severity: Low]
-With the allow_pagefault =3D true call removed from mfill_atomic_hugetlb(),
-this is now the only caller of copy_folio_from_user() in the tree and it
-always passes false.  Can the allow_pagefault parameter and its conditional
-guards in mm/memory.c:copy_folio_from_user() be dropped?
-
-> diff --git a/mm/userfaultfd.c b/mm/userfaultfd.c
-> index d445749f97430..604ca09617aec 100644
-> --- a/mm/userfaultfd.c
-> +++ b/mm/userfaultfd.c
-
-[ ... ]
-
-> @@ -858,23 +863,27 @@ static __always_inline ssize_t mfill_atomic_hugetlb(
->  		cond_resched();
-> =20
->  		if (unlikely(err =3D=3D -ENOENT)) {
-> +			size_t left;
-> +
->  			up_read(&ctx->map_changing_lock);
->  			uffd_mfill_unlock(dst_vma);
-> -			VM_WARN_ON_ONCE(!folio);
-> =20
-> -			err =3D copy_folio_from_user(folio,
-> -						   (const void __user *)src_addr, true);
-> -			if (unlikely(err)) {
-> -				err =3D -EFAULT;
-> +			err =3D -ENOMEM;
-> +			if (++retries > MFILL_HUGETLB_MAX_RETRIES)
-> +				goto out;
-
-[Severity: Medium]
-Can capping retries at 3 cause UFFDIO_COPY to fail with fatal -ENOMEM even
-when the source fits in memory?
-
-On a 1GB gigantic page (262,144 base pages), any single transiently
-invalidated PTE during copy_folio_from_user(), such as from an AutoNUMA
-PROT_NONE hinting scan or page migration, discards all progress and
-restarts from offset 0.
-
-If that happens on three consecutive attempts, userspace gets -ENOMEM
-instead of making progress or seeing a retryable -EAGAIN, in addition to
-the regression for sources that cannot stay fully resident at once.
-
-> +
-> +			err =3D -EFAULT;
-> +			left =3D fault_in_readable((const char __user *)src_addr,
-> +						 vma_hpagesize);
-> +			if (left)
->  				goto out;
-
-[Severity: Medium]
-Does fault_in_readable() miss sub-page faults such as arm64 MTE tag
-mismatches, causing UFFDIO_COPY to return -ENOMEM instead of -EFAULT?
-
-fault_in_readable() only probes byte 0 of each PAGE_SIZE page:
-
-mm/gup.c:fault_in_readable() {
-    ...
-	for (cur =3D start; cur && cur < end; cur =3D PAGE_ALIGN_DOWN(cur + PAGE_S=
-IZE))
-		unsafe_get_user(c, (const char __user *)cur, out);
-    ...
-}
-
-If a PROT_MTE source page has a matching tag at byte 0 and a mismatched tag
-at a later 16-byte granule, copy_folio_from_user() fails and
-hugetlb_mfill_atomic_pte() discards the failing offset and returns -ENOENT.
-
-fault_in_readable() then succeeds without faulting, so
-mfill_atomic_hugetlb() loops until retries run out and returns -ENOMEM
-instead of -EFAULT.
-
-[Severity: Medium]
-Can passing the full vma_hpagesize to fault_in_readable() cause long
-non-preemptible CPU stalls on gigantic hugetlb pages?
-
-Unlike the previous copy_folio_from_user() fallback, which called
-cond_resched() on every base page, fault_in_readable() loops PAGE_SIZE at a
-time inside user_read_access_begin()/user_read_access_end() with no
-reschedule or signal checks.
-
-For a 1GB or 16GB gigantic page (262,144 to 4,194,304 iterations), kernels
-with CONFIG_PREEMPT_NONE, or CONFIG_PREEMPT_VOLUNTARY when pages are
-already resident, can stall a CPU for hundreds of milliseconds to seconds
-and delay fatal signals.
-
-Chunking fault_in_readable() into bounded batches with cond_resched() and
-fatal_signal_pending() checks between chunks would avoid this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-uffd-huget=
-lb-fault-in-v1-1-11c2f8393dff@kernel.org?part=3D1
 
