@@ -1,99 +1,191 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1013B606A699
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 14:45:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 836FE606AB57
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 14:46:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SeXgn66o
+	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=QQ9sEUl6
 Received: by kanga.kvack.org (Postfix)
-	id 21DAC6B05B1; Mon, 14 Dec 2026 09:45:51 -0500 (EST)
+	id 906016B05B2; Mon, 14 Dec 2026 09:46:17 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 1CE846B05B2; Mon, 14 Dec 2026 09:45:51 -0500 (EST)
+	id 886636B05B3; Mon, 14 Dec 2026 09:46:17 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 0E4AF6B05B3; Mon, 14 Dec 2026 09:45:51 -0500 (EST)
+	id 74F326B05B4; Mon, 14 Dec 2026 09:46:17 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 99DFF6B05B1
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 09:45:50 -0500 (EST)
-Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 25E3A40AAA
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 14:45:50 +0000 (UTC)
-X-FDA: 85542862860.23.55F2D1E
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf31.hostedemail.com (Postfix) with ESMTP id 5CD5A20014
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 14:45:48 +0000 (UTC)
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 284BA6B05B2
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 09:46:17 -0500 (EST)
+Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 492C41407CE
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 14:46:16 +0000 (UTC)
+X-FDA: 85542863952.16.6B62BC4
+Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazolkn19013043.outbound.protection.outlook.com [52.103.14.43])
+	by imf31.hostedemail.com (Postfix) with ESMTP id 62BDB2000D
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 14:46:13 +0000 (UTC)
 Authentication-Results: imf31.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=SeXgn66o;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf31.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797259548;
-	b=zjTSN8i6mzwBra5cJbaypnh3+DEsaPS4WLKGNr0xdgJ67m53vcp8y3XIjEXIS0kr2mlnRk
-	94HGl8HSuaDpOYsUnf2QPRYVI7dHHpHpAWofifCjoZvn34GAYKDrULQhvU2i308jOpJuVi
-	Ni4OFU580i/U6n3P/DwnU3Frg7Mretc=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797259548;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	dkim=pass header.d=outlook.com header.s=selector1 header.b=QQ9sEUl6;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1");
+	dmarc=pass (policy=none) header.from=outlook.com;
+	spf=pass (imf31.hostedemail.com: domain of NicoleBarnes6102@outlook.com designates 52.103.14.43 as permitted sender) smtp.mailfrom=NicoleBarnes6102@outlook.com
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1797259573;
+	b=dMGnE8Ei9I+8Nm6K5aZy7cy6u9JXnsYl9QuvmRFFz7CkjqUJ+MG8krMYo1V5BcxY9scFMa
+	Bs4caEQeGo0lp1tAR4O4UZuv6ymMKyAJToNnSPGNtZfe/B5j/JmgMGck08IuKvFKvR/Mv4
+	hP8tttc5OzxQMvEYKOlvaj6nGgxXwb4=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1797259573;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=DqTMmfKUNRDnstfBU0jEkD5DRRlz8q0jKpYGf0ENvwM=;
-	b=P2B4E/GoLPRDw41nzB4TVnDt1QWr6ml6RTbi0KZDA3YbtodsvFEIXr51l1MgbKOxTnWSEX
-	Al1SuJwHbHcgx8wa6fhZ+vRLcRJj0GXe6KXhDAVOJ+HFV4yAGon9I0tPjMIvFThK5yP5b1
-	zoyu7/uv7DVxNXibJcBH2Qxb4Xm1LU8=
-ARC-Authentication-Results: i=1;
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=49xgkkGvq3l5Bac/l8+15AyQOfVUZtD3CccmmmvPCyM=;
+	b=s5j9QABFabXIjCocOFl+JmfbsxnaY9tDzf59FOHNAZJMYmryHikszQTsMx3eRsZcWC3Inh
+	0yt2pIb4M5vK1i3HIAQTy82UcpLyAtuzipFdDKSFGbdOdFXog0fBM2WY68vV9Jdbc+UTPW
+	O0SZaojST1kln/dQ8ahGFpSqUbDtS34=
+ARC-Authentication-Results: i=2;
 	imf31.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=SeXgn66o;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf31.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id D1A23621E8;
-	Mon, 14 Dec 2026 14:45:47 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D56141F01563;
-	Mon, 14 Dec 2026 14:45:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797259547;
-	bh=DqTMmfKUNRDnstfBU0jEkD5DRRlz8q0jKpYGf0ENvwM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=SeXgn66oyjCT0w5t23tSO7h8vZxDmtJFwoBYyu038CZqPyVBEdM0TnLIlo8EVuJ2I
-	 C/dhowkuLGLQ54R8R2yL1h8uZrmPpbED/fOxajQkcmfKIyvb+Abp0s4avdtQiA8jY4
-	 PQd7cw7UJQj+Gv3bV1nYKtXgK5fYSm4UaNPP5ygSVD9l7ZGhevgqHoh02TMiWV6pJS
-	 OX5TyFUeXmdwwidEGg0jsnM9OJdrwt7ivYyRUQGiNYojPYsjSDRyhWiCn0iu5UbDhF
-	 wNcz96ql9hyz6KIeD8LjpBbMxBLP8mJHT7zIrCXdUZl8dzHtyE6IlcVl470vqdZQXd
-	 BV9xvu5Fw43Cg==
-Message-ID: <sashiko-outbox-268748@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v3 3/3] net: multicast: account device records
- created by sockets to memcg
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yingjie Wang" <x-professor@outlook.com>
-Cc: "David Ahern" <dsahern@kernel.org>, "Ido Schimmel" <idosch@nvidia.com>, "David
- S. Miller" <davem@davemloft.net>, "Eric Dumazet" <edumazet@kernel.org>, "Jakub
- Kicinski" <kuba@kernel.org>, "Paolo Abeni" <pabeni@redhat.com>, "Willem de
- Bruijn" <willemb@google.com>, "Simon Horman" <horms@kernel.org>, "Johannes
- Weiner" <hannes@cmpxchg.org>, "Michal Hocko" <mhocko@kernel.org>, "Roman
- Gushchin" <roman.gushchin@linux.dev>, "Shakeel Butt" <shakeel.butt@linux.dev>, "Muchun
- Song" <muchun.song@linux.dev>, =?utf-8?b?bGludXgtbW1Aa3ZhY2sub3Jn?= <linux-mm@kvack.org>, tj@kernel.org, mkoutny@suse.com
-In-Reply-To: <20261213144523.2577371-4-x-professor@outlook.com>
-References: <20261213144523.2577371-1-x-professor@outlook.com>
- <20261213144523.2577371-4-x-professor@outlook.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass header.d=outlook.com header.s=selector1 header.b=QQ9sEUl6;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1");
+	dmarc=pass (policy=none) header.from=outlook.com;
+	spf=pass (imf31.hostedemail.com: domain of NicoleBarnes6102@outlook.com designates 52.103.14.43 as permitted sender) smtp.mailfrom=NicoleBarnes6102@outlook.com
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=w+HS37ggOzGSjWbGmMb0Ftl7/GbnIAHtKQVYdGSEYRU2L07Nua0NZZ22RdNsDuGGKqYNFfapDylzC2vHnZNBzlfYBw5jKuZvy6Ezryge3qu5rkDVYHGF/t3hfdxaBJ7Wgm6niHtzpvv2hY+kRnt1Ldoj6EIYuyfVfXuPg/QMPveL2URiQxQU1vLsdGrmSx0HMO/JTPx/QJNHZkRw1qsaMBkVBmLEjR+YZa/T4gFtiNcZjHR7haoeOarTHYrJCGAhRAhOSkgWRNNEItgZxlCpFtbjSvZQgKoJxrWzjT37kKn9PpcWX4k2mXwyQJpm7g+HE1El/2PTgqxzbuHCAOm6pQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=49xgkkGvq3l5Bac/l8+15AyQOfVUZtD3CccmmmvPCyM=;
+ b=dI3Tkw3lhaxWZEYZWqtMx6wiJtIMZOP5FQPrq3FRYA+IGYR42aiTz3XblcmISqNX+HGCEW8tfdR9Fch0gJLFb6v85fNlO6kcGiTI0/h2jhFUs/eZ5+VYZ55DhGirrrrCmwk+8+jHsgeMWOUz2S4FRUNtx3PIOMcqUfemvg76gcyzuUw33pI43qK/TqfrpBxA5bpvaLHCfW/XsU2OrSYAY+9zszWAr4CJSWPF80x7Xiqsn4hw6LK+01XoYxa2NXITBg1JGgZZZdMs653DrU4GHVKOSCx99Xr2I4RlDkqq8/pGR5PZWKGIawdr4EGiHRSqsJ1hWmRmOl0Ts0UjA+34TA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=49xgkkGvq3l5Bac/l8+15AyQOfVUZtD3CccmmmvPCyM=;
+ b=QQ9sEUl6ms97ppVUJXeGRoSLwRxK2AOi4W/a5zoc2YCkdsH3iNRln4fW45OnpJ1f7aCcJKiknV/H2qBZnw3gpCUAha/4mU5IQU/SNjx5wBI6wvl+FTZ0KCObiJMEda8sBvwg1ZQTf3+7i5I9yQvFWn4uiUmBLrOGgN4B3vu2BNxtn67Bmmk77I4eU+xEkb7smTQ0RsoTz8oAmV/moIlKpufrmyv4It8t0pENHC+OCpgv5IneUxHF/VcF4O7yS7bfUo2eUt4a9JPQbaRrFfSxrpBPNbK8xaTussk/JFqkqUj/SMG3nJtmTXZ7W6FyPrLM6reEtxxf8ogHPhS7yxbY9Q==
+Received: from DM5PR20MB2134.namprd20.prod.outlook.com (2603:10b6:4:b1::39) by
+ CH4PR20MB187194.namprd20.prod.outlook.com (2603:10b6:610:522::18) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Mon, 14 Dec
+ 2026 14:46:10 +0000
+Received: from DM5PR20MB2134.namprd20.prod.outlook.com
+ ([fe80::e2cb:726e:b28:262f]) by DM5PR20MB2134.namprd20.prod.outlook.com
+ ([fe80::e2cb:726e:b28:262f%5]) with mapi id 15.21.0709.005; Mon, 14 Dec 2026
+ 14:46:10 +0000
+From: lite luna <NicoleBarnes6102@outlook.com>
+To: "akpm@linux-foundation.org" <akpm@linux-foundation.org>,
+	"david@kernel.org" <david@kernel.org>, "liam@infradead.org"
+	<liam@infradead.org>, "vbabka@kernel.org" <vbabka@kernel.org>,
+	"rppt@kernel.org" <rppt@kernel.org>, "mhocko@suse.com" <mhocko@suse.com>
+CC: "linux-mm@kvack.org" <linux-mm@kvack.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>
+Subject: [PATCH] mm/cma_debug: use debugfs_create_u32() for order_per_bit
+Thread-Topic: [PATCH] mm/cma_debug: use debugfs_create_u32() for order_per_bit
+Thread-Index: AQHdi9moqYwz5zq3pkqUfr5hg9c4rw==
+Date: Mon, 14 Dec 2026 14:46:10 +0000
+Message-ID:
+ <DM5PR20MB2134364ACAA973A2A7A1899ED2502@DM5PR20MB2134.namprd20.prod.outlook.com>
+Accept-Language: zh-CN, en-US
+Content-Language: zh-CN
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: DM5PR20MB2134:EE_|CH4PR20MB187194:EE_
+x-ms-office365-filtering-correlation-id: 03532b94-8bfc-4692-a75f-08df59f0fe95
+x-microsoft-antispam:
+ BCL:0;ARA:14566002|19101099003|25010399006|4140399003|19110799012|39105399006|8060799015|8062599012|31061999003|24121999003|20031999006|22091999003|15030799006|15080799012|24071999003|12091999003|40105399003|260806224601699006|26121999007|102099032|440099028|3412199025;
+x-microsoft-antispam-message-info:
+ =?gb2312?B?cG5ZMkw4L25xQUdXNkkzWkNZc1RqRTNaUTk2QmZaaEpFVTlqaGxsbmxESHl6?=
+ =?gb2312?B?WDE4SjdNUGwvN2MySk9VdGpvVmlSV3FsbEFha3FwNGRFUTY3d3JxU1N6anJ6?=
+ =?gb2312?B?QmlXSXlPOTJoRG9WMVFrUUUxMGEyQ0t2a1lrQVlrV0lWdFVBVFE1WVhqL0JI?=
+ =?gb2312?B?M1lzc1hkbzk3bWpkOHB2TU8xTzlPaXlpZlBDS0lWNEFOVzRTWDJBVkNWVTdj?=
+ =?gb2312?B?RExnSUxVbGpQTzJ0d1NhMzNwZjZiZWNHdHBtTHlZTWFRSXJVYVdIYUdzNCtw?=
+ =?gb2312?B?REF3Q2l2NWFyVk1rSDJCL3UxQXAyd09ZQmFNOFBxQWJKSEd0TmZEOTVHUnRl?=
+ =?gb2312?B?TnYxMmR0QVpaSHJhYW01d29WeUF6OTlGYmNKMXpWb1pyck44a1U5WWtiK2k5?=
+ =?gb2312?B?cWVxS2VLdzdURjc3WURPTzVEK2FDTkhwZDc4MXIvc2Nlamc5cDRFayt6V2FB?=
+ =?gb2312?B?ZEcra0YzTUJSSDRNL21BTXEyeXVLZFVCYWxuQkwwdW5tNXhZZEJ6S3I0OWpa?=
+ =?gb2312?B?SnJjaTVOVlFoSlhzZjF2R3h6T3hESC9qVXBJcXc4UDhZb3JRa1RzOGVqK2ky?=
+ =?gb2312?B?aFF2a3ZLaElNdWNzc2EwdG11ZjRWc0lqSHBaWFh1NUlsN0hqUEFOUU0vRkdn?=
+ =?gb2312?B?ZkFBUkpWdnB3dmJ3cU9Gak9nZkNtODMzT0t5MlVCUHlpSHhyZEZZRkNUWHpp?=
+ =?gb2312?B?L1hlSmNTYlZJNVZ6a25Xd3JqMTBGTWV2dzF0L1h0Zy96OEE0emFWYzBqQW04?=
+ =?gb2312?B?NzZLZGEzZ3A5U1JwbkY3RUw4cVVNaUVkaGlEUmFUTkQ4elRQSXlzTmFyUDIw?=
+ =?gb2312?B?NWV4eU9tcmczUFNTSktoN1pkdU9YNnJGVlZEVFRaanJEcnBpTjRVa0RGK0Z3?=
+ =?gb2312?B?WVJCY20rR0trK0xZbm01SUZEREhId2NKZnZQbUhLSXdxKzhSRGtockNpMjJG?=
+ =?gb2312?B?WTRLaE1ieEc1ekVvbk52a05IeGpNcWozb1hsemc5VlNpTHRTQTFDNzI2U2VP?=
+ =?gb2312?B?WjFMVGN3QXZzVlp1dDhaOHBPNTAxdzVMU3htMSs0NWExNFI3R1MyRzNYbWMw?=
+ =?gb2312?B?OHpORm1MSm9nWVJOZVNweWYzdGg3Qk1SMGE3NEdySWFzVWhkWHZ6QmlUL3Fy?=
+ =?gb2312?B?cWdRRk5rSEYxVkphWTV2MDZWbWk5UE1HYWFyM0FHa2F0U2xWeTlyN0ZGOWcz?=
+ =?gb2312?B?dElzV2U3UHlHVUg2S0MvV1N3alY1U09QZVZObnlCTzNPcXUyb3VVRTR5dTgw?=
+ =?gb2312?B?T3NQVE13ZWROa2pQdHh4Ymt4TXhVSDNtcmM2MHBtQkRkdktPNDJNK0RiSzBn?=
+ =?gb2312?B?RzZjYnBqSW9mWGt0aWI5VVhoTzR3RnZtZUxMRW9YemIvck9rSEcwa0VtMkZr?=
+ =?gb2312?B?eTVFeW0xSVpGbzhoS3pIVXJ6L3FoQXhYaytFeFArNnNZcm9PWFFOQ0s5SGtR?=
+ =?gb2312?B?Q2RxWTEwLzNYelZ0WTV3bTVCbkNWaDVHeGU5V2kwMitTOG9VWFh2UEJVVkRv?=
+ =?gb2312?B?MDEvQnVRMjdTWlN5Q3FnNHQrQ1ZJSGZMUXdqYjdCZ3k2NXo3dGlaR1FvVXBL?=
+ =?gb2312?B?VFhGZFA1OFcwTFloT2NyMUlMdGFJaFVkUVJYVURzRjE4clRUQmxsVkJYSUJm?=
+ =?gb2312?B?MTJicllzMytkeVZCR1V2ODl2NXFwZUE9PQ==?=
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?gb2312?B?RHdXdncvbjNyaEl4ZGJDQS9pRkJBd21Ma3RHOURwOGtrb1hDemtnS3Fxb3pZ?=
+ =?gb2312?B?ZU83K2ZZOGdOblNYQk4wMHFpVUVFdlVxUWpDUVorRlE5bGhkUVhORWg1NnB6?=
+ =?gb2312?B?R1JoZ2F1NVp2ZlBPVTdNVU9ieWVjUU5BZDhrS3JMdmVrTlZGWng5ZkZTRnlC?=
+ =?gb2312?B?Q2dIM3QxR0dKaG9ZRGdEOE9PZVNGZWdIQ29tNmFJekJpMlp4Qmg4VWRYTS8x?=
+ =?gb2312?B?OTNzUHJHT3pRei9sT3ZSZHpodDEyRWMzdDQ0Q2hEbnBzanFFN2JGc1ZSZjZu?=
+ =?gb2312?B?Ymt6VXE1b04vR2RXQm44UVlYckUrUmRPbzVhYU9oNmNNWGY1MnV0T205UlA1?=
+ =?gb2312?B?YUJEaElNN3dPbW84WDMrK3J1WjhZZThvTGxnbGRCR2EyYk9jV1dxY2VzTzF2?=
+ =?gb2312?B?dWZ3NEE1cXNCSlBOeEV3WGlMdUZpRjI0ZEJEY1BHZUJvL2FZZU1OWVBnVUs5?=
+ =?gb2312?B?ZVVyM3VLYUN5NGlkUWNzaTd4bmE1K1Y1S2RqRFRtL1REUm4vOGpKci9jRndT?=
+ =?gb2312?B?K2tkcVk5eUtjdkU1K0FiQ0I0ckdaUFoxakRDcUd1cHl6ekFqYVI1K3EzbnFq?=
+ =?gb2312?B?UUV4TTlwRkJUOUxidGdDYjZRbWlMZ0FuSks4Z0tkZjNxTEI1S1hjS3FLejY5?=
+ =?gb2312?B?ZHZOTTIyZUg3eTRnRnM3ME1KanJOblRDTXB1anBRbHhLV3MrNHQyQmpxT2Nq?=
+ =?gb2312?B?eTEyam5JNzZMMzBmTytWeDhxUC9LUUhEdTRkdmlxbHpQK0E0T2trZFd4OTlp?=
+ =?gb2312?B?UDBVTERzZmJJV3hrRWRvSFhlV0NYUFhReVFkSkFIaEQrVVBsc1hNVEVxSG94?=
+ =?gb2312?B?WEFSRkNSNWlWSk1NcTlCeXVzbGozRnJ3VXZzMDFyNzk0VFV3S1RheTE2YU5o?=
+ =?gb2312?B?WXlzdHU0ai9tOW5qckJDQW9GVEp5UXh6Ny9XUERKa2gxallLVnpsOVVDSlRu?=
+ =?gb2312?B?THViUDdHd0dVU2RIQ0U1eWxxSzlrR2dZZ1RKckYzZ3ltM2ZjY2w2S3RrVmdi?=
+ =?gb2312?B?c2k3N1FoelI2M2h1cGx5cmhPb1JtVC82VThlMk41VHVvU3BuR2lGQ3NDMmJD?=
+ =?gb2312?B?Z3k1ZXJjZURKbnlGMzQzZzc0eGRoaFJ0L0ZDcGlFZ1ZEcElvT2RONUk0TnVS?=
+ =?gb2312?B?aENkSFBQcm1NRUo5VHFsUFdUeHhrMzRHdUpiUy9DVCtCNiswcERRcUZGSEM5?=
+ =?gb2312?B?Qm1qL0RGeHZGQ2dZUWs4UVZ4L2V3WlM3UWdidUZBMHFpbnZWV0owbk45bThq?=
+ =?gb2312?B?TmVpb09qOFQzK0wrbTNBTEwrTE9UVDhWY2NIaW5TZ1lnS3U4ZzUySVdxdU9P?=
+ =?gb2312?B?bW1STWJwUVZMb1BDOVZ3SlM1U2l5VzdmRjZGY2trRWNUNFFWRGJOOTdYQ2E2?=
+ =?gb2312?B?QnJMZ1QxY09Vb0w5YXZuTUVQTHFJamFITytic0dOMHIwb1N1LzNYdldkcDdL?=
+ =?gb2312?B?SWNkMWxXYWxQS1pMSUZ0QWtSdDJ4MkVYTG5hV2lyOXoyQW1Dbk02aCtFem1C?=
+ =?gb2312?B?aitsbmx6aHdVMjVOSHIwdzRQNEFpNkNnb043bVVsd3RxVk44Smo4Sm9ISyta?=
+ =?gb2312?B?NnJua0pGNm55ODI1N2FsUDhncW04TXRSa1F4dVk0TmttMHhjbFdZN3k2azhx?=
+ =?gb2312?B?c1VaWmdxOGYyTjhCN3R3d3gvaDdETTVzUFJGdFRNWjAyUHArekNndjFkSGdK?=
+ =?gb2312?B?aGJ1V05xV21jOWt0WEVnMDRxbGZxWFFBY0hlMElMTkdBV2x2MWt3WGk4cHM4?=
+ =?gb2312?B?MkVpWlFnZS92Y21mK2p5QkRPdzVLR24xejBlZzNJbnZKd2syMGdnQ0lzSU5x?=
+ =?gb2312?B?S0RTc3R2MU9SVUE0bnBiR2dPZWxsQUYxMnB6MGhlS2RUY1N1MmR2eXVKWDBr?=
+ =?gb2312?Q?Y9osD5s6COsGI?=
+Content-Type: text/plain; charset="gb2312"
+Content-Transfer-Encoding: base64
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 14:45:46 +0000
-X-Rspamd-Server: rspam04
+X-OriginatorOrg: outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: DM5PR20MB2134.namprd20.prod.outlook.com
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-CrossTenant-Network-Message-Id: 03532b94-8bfc-4692-a75f-08df59f0fe95
+X-MS-Exchange-CrossTenant-originalarrivaltime: 14 Dec 2026 14:46:10.7916
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH4PR20MB187194
+X-Stat-Signature: uxafuxo84ut4siyeej1brghg19g5yemp
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Rspamd-Queue-Id: 5CD5A20014
-X-Stat-Signature: ymfxdnyuqfwxkzt6g49t4cfhwmywx8hq
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	TVD_PH_BODY_ACCOUNTS_PRE autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797259548-363947
-X-HE-Meta: U2FsdGVkX1/L+yBxvEgymz+jFhr2+PgrV5VMIf37lYW89H6Y6EMeVB0br5MeRSMM31GlqdY5AnD3/pmUIlhh22eLsnPf/VbmNFSVk5yZ4qQ4MM40I3rX7wUdxNVIg6GMi/KK1W4w74kvPKEKXp07g0aLeyvn+Np+2IIUAIjNwdQati0w+Zhh99NZ86Hycn+ECFV2DZMLcpKD/z6iW6eaWma2P/PHMmtmzpfJnD1/qe+TCcw4WSpHPn+8pCwekgZbn4hctG72Dj/tjShQ/UetwbvBZl4tA3uesxRP/Tw8e6c/k5NnAyE8otuzBXWAegw/zR2qFly6M9Ww0ajam3FKNsPZqYczdardSfQ0YBlJcGgyyeWxcJSD54SYgNxlOrFlOUxXh9I8vh+dvcNc/1HxFcD7cCYU8oWqtlTuxl6AJHT/8dxNaOmhlm/vd0FDKCZ9ZRsDldrpoZCclqC9P8dtLmi8Wa0fI3r1QvrcSjeflSBDLMLN5jfyrBiF07H2DBWk7lcQRnIgGBBfqOW4yYfkADSHDZz1MNbNfbmk3QenpjII4xneb2kDU7dYmiOhoQSJjqx+UdAyYd6ZVgHqjhxOQ6iZ7a2N0RQKNYUGNQqLMtHnluQmEMmsc/Wu/5lJedXHRJRBrnZ9gEm+V+SLa2s6fWXsia8XHz9JiRPilqY4i01OUNBa/78TSJ08+CgMAkgI88cjOGcj/gHsunNqXQViU8y0qH2GS0i0iXSeSHnwNm6/0FXk5rmA4HLimAYjXrvbSXkrkJGHNhQFPD8nUbDC6g/vsKUYQMed3H6NQHKN5pzqRqRYnsEHXOvFUQb62GN3Oe8pgHo0Lm8peLT8zPfV1kGwPdIQTYU9Zrw/pwQpmPzYN+jIWmd+A94a7c7zDvX0NPdwkz8N0j8Zd70gCDjemdgT23eATn6mBCtoYhlpwRgypC1dj+M9z/9sr2Mc7UqtNqWOGLr2kQhku5fuwsA
- 4OGuxcrL
- gb71AP44Z4W7e4fIneZRLNw42/DyO0NQdKi4U9wD5EmzD8WVMzh95B+St6Xd0RpPTPP31zAM1cnoqZeY3ktetC3xhWIpDUodYRaW0Et0sXTWxrP3gf8iYDvMnfMzdMKDcBi6NZNJoIcbV7T7xZXtrfzv8IkcRqz8z3TfZDPzhnecP0EwI1GYhXE8oxPK5hLufJqgmUux+XpN8l09vuR0b6u5s/0d930Zl3nOE7MOrQ+E319rpCePH8w+ML0MnSrtKW2w8UgVeRCNwUgVJlBeoMwcdbN1Wilh2P3ye20mry7V6azQEZGmxBkROH9bJBHkF2PWWml/4eSIBUv22R8cfzP6fIOfQ2yWYVgA/Ys3jXyGqHP/XswwEJRlVjuU/cwdbjSujiR/+RuWNMFpFejMkigoj013dPWYqq0BzW6kM1Rksd35U64vu7kl7mtASmJY1Monc4kSioNkzGrHVbDTVeyMs2CTPIJfih2+Y3APZKrMROz5A/1myZe0UfGtbTysEr0tvcIEPtEqzWAMds4Wd5x8Pj7vxJv2bsm35PVajHxZ49a3qTENHgjSO5aaC7EWKZqMeOIw3YYc2oe06X8YwPEilWQkNXf2Q1T4RWJYNtUYThGO7Y/pqRoG7sPvQrYAU+yYYsDvAbrPBQXfcW7jr4K9HKcvqiiVBvapoph+lGRGa//4K1FaPO1+q2pTfwZA2zRg1Pp+syLjYimCjSWYkRhI+ESkhtc9ZBj4gYZ/R+MaOIhngmnS8VoGLDTDdBzEriDjtn7H3AHzqludOLet4iLufEJY7wX6Vgphsdmw+xAS6D02urjFWN+s6hlGJv8ml5Sva6Fi7cgLLR0qMxMvrMpHzRC3RnuJ5JVaC
+X-Rspamd-Queue-Id: 62BDB2000D
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1797259573-908754
+X-HE-Meta: U2FsdGVkX18FychsgOJ4DBkD9wb7YNKZ994giolz6X8hKw5dJMnomf6AgOyXVr6Eg8M2PVVVia3qhpmPtSOKY9FF+vykt7aHSn+pc+BCINyh9q5Ib/R6HKOwSOSESb5suz503MSiCc7tfFO5l8OaAUXLIiE0TfWBQMPbZgktCD6SDVpCA93WfXSFPl2rAg0CencfWeugn66Ut7b9MNK3rWen8payDQKpLM4l0SushYIgIhFGFkxalB61PLgBqTE/K66LGQG3dt5VewbDz+dmnzmJvooFd7rivu77TuAOWe7+UEpx9LYV0VDfT5wdiBM64LORsplXsYiu6hz9JTA1YkFVQe5MjKzekk7X0/7Rpzuq2cpMQkVbV/eHaIbipTOuIOEB7MlWY3RE4WFb6+BWorWlgbEjlTmzsOPIIihfaRuwWpUDS1trCtlEBWPuY/oNOI9xE7ocHCVOJ9lzKDxzqIiTrtJb22wvgev2inBrtPiH+0cxzH8oehNUe6J8dzFgshrxIWyGqaohr2Lp9GuNOjv/kQhA2VxDJWO/9duuDg+boRnLOlAXfl9vER79CuyWPtCka+8oNWl4+dBXyf57DoEcKlbmI31dpQzXt2wHWTuPRG9MQgS8FiGZaOByEdN4nueV3jx1tIufGbANW5O8OpYuO/LFg5tyPqwTs/FBBi6Zw2U62xQlM3Pr/YDWWB1ACP6zOQ2dG9Kt57mf2Zo155bvpSUJWYiTynxsUuIa4VYTET+kF7vEaXyyW/cbyQPSX132axPPUfiwHXd/5/OjvVs2yjdU1YHReWuO0cNokhvYb4cGC07XNDNVRm7I5TUL1mwu78AtTQsMU9WnRf8Tas+OeLpDGW35lEPL+RVm+3jvUXRWXg0gdmOwp6hv8h1n48Txcfr0Ju6UaM4cLjAlqXjjOaBcFHtNI9QjmlCwj42l0yUqkXWPVRjYFgBULvNNtlHjLYehAAxlDHrTXOk
+ nulTM5w4
+ UapoGidPxBWRSSipE8mhpWWwrqNFg4EigvIvm8LjDErh2yHdRvR8jxU5dtXbOVg8O9xFZSTPpUVUPQBenuS8/MOAIqRo2kOs/a/5N/L/c7rxZpBYl27i1UQ+9J6JixA3bPZgnnCNX/b03mopV0+sFSZlqGGNHjfYYNo3m3C/BlhGL9UxjUcQ0xKBTdNAm3RpLcf4sjq7b58Is7t/HwuVcIr3Suyctaq0rTvNf1ddcscoy9Y0LL+CnAlvY5GxuG+xmFJNSOVsexPg/mBuqEIBu64fq5Hp/XDvOZVflxpcXiDLIfR1agiQc4P0Ss7ZlfCtBAu+vBwfpxozNw+5fZB/O+Jm2+U8EMTlNGhKDZbaJnn7hlgNo8CcrRGPS61PidHEbqlaMsw0KT9C3ilYZqtvGTLdE0IWpPgKGgY/J9q1Zj9cuTxB7ZUwqZDo7hII/a+Upy7vrzNIVCJdGsj0JRjzmaOhOcE+Cx07UACrimLIxt5NSXR/Z9Pg/q6EbhFZ1+GMnGe76ryJt+hFpkGwYhBuUOMT5PW7L05WAfcI225aiye5y6UXm10mbNSpO/ILRVgZfJs5RQhD6+HrgtO1IBAPgUxdGYqIIR+33At19C+BVoMmvwdyc5gRPHLXoYuUPZs+JgudGKT9PWDdYWuhl9EiWnguEzXE/MjFHCzQ84zatDO3dawBtXxuguz/HEXHOsWh2hi1ZmT8jExkIxRYZKePcXO2L5Ut+GJqYHkAWHyi/Mj/ztyRHuxK5vB9xFs2kAYQ4GxfcdlNtHh8X/Q8++qiiIN/UZ7w2jzoeROu4taI49Mb2qgYYhIk6vEUn62Ccf8I6JL/wa7eOkQ5Ur4ywt6fHEORHDjkD0AZnulkGSBhuOxcZ11ghdM9viMcWMWM8vl+40U9UBvlVmUBw8OZKuLqnHyB83rHD6FOPmYQ+0A/YNwdwCrcrF+lde0WDOqtcDT/GZuwrthAvmo8Mb66VG2hC6GmBPn95
+ Zs/zGjD7
+ Rk4IvJShOhYlk4KeolADBvRrqOyjGEYP
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -102,155 +194,37 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] net: multicast: device-down tombstones bypass memcg in
-  ip/ipv6_mc_down()
-- [High] net: igmp: blocking memcg pre-allocation loop in
-  ip_mc_add_src() under RTNL
-- [Medium] ipv6: mcast: GFP_KERNEL_ACCOUNT loop under mc_lock in
-  ip6_mc_msfilter()
---
-
-commit ef309eeee6606b81cf89a79c8d9f56fc450dc184
-Author: Yingjie Wang <x-professor@outlook.com>
-
-net: multicast: account device records created by sockets to memcg
-
-This commit charges socket-created IPv4 and IPv6 multicast device group
-records, source entries, and deleted-record tombstones to the caller's
-memcg using GFP_KERNEL_ACCOUNT and GFP_NOWAIT | __GFP_ACCOUNT.  It also
-preallocates IPv4 source entries outside pmc->lock and propagates group
-allocation failures from ____ip_mc_inc_group().
-
-> diff --git a/net/ipv4/igmp.c b/net/ipv4/igmp.c
-> index 27ba0cdcc3424..20ac35e8b3fbe 100644
-> --- a/net/ipv4/igmp.c
-> +++ b/net/ipv4/igmp.c
-
-[ ... ]
-
-> @@ -2265,14 +2268,25 @@ static int sf_setstate(struct ip_mc_list *pmc)
->   * Add multicast source filter list to the interface list
->   */
->  static int ip_mc_add_src(struct in_device *in_dev, __be32 *pmca, int sfm=
-ode,
-> -			 int sfcount, __be32 *psfsrc, int delta)
-> +			 int sfcount, __be32 *psfsrc, int delta, gfp_t gfp)
->  {
-> +	struct ip_sf_list *new, *spare =3D NULL;
->  	struct ip_mc_list *pmc;
->  	int	isexclude;
->  	int	i, err;
-> =20
->  	if (!in_dev)
->  		return -ENODEV;
-> +	/* new source entries are linked in under pmc->lock */
-> +	for (i =3D 0; i < sfcount; i++) {
-> +		new =3D kzalloc_obj(*new, gfp);
-> +		if (!new) {
-> +			err =3D -ENOBUFS;
-> +			goto out_free;
-> +		}
-> +		RCU_INIT_POINTER(new->sf_next, spare);
-> +		spare =3D new;
-> +	}
-
-[Severity: High]
-Can this GFP_KERNEL_ACCOUNT loop stall host-wide rtnl_lock() in memcg
-reclaim and throttling?
-
-ip_mc_msfilter() calls ip_mc_add_src() with GFP_KERNEL_ACCOUNT while
-do_ip_setsockopt() holds rtnl_lock().  In a user and network namespace, an
-unprivileged user can raise per-netns net.ipv4.igmp_max_msf and
-net.core.optmem_max, then pass a large source list to
-setsockopt(IP_MSFILTER) from a cgroup over memory.high.  Once charges cross
-MEMCG_CHARGE_BATCH (64 pages), try_charge_memcg() synchronously runs direct
-reclaim and schedule_timeout_killable() for up to 2 * HZ per batch while
-holding rtnl_lock(), freezing network management across the host for seconds
-to minutes per call.
-
-Because this loop also allocates all sfcount entries before checking whether
-pmc exists or whether the sources are already in pmc->sources (and
-ip_mc_msfilter() calls ip_mc_add_src() before ip_mc_del_src()), repeated
-filter updates on existing sources allocate, charge, and immediately free
-sfcount entries under rtnl_lock().  That lets an attacker repeat the stall
-with zero net memory growth and can trigger spurious -ENOBUFS or OOM kills
-near memory.max when no new device entries are needed.
-
-[ ... ]
-
-> diff --git a/net/ipv6/mcast.c b/net/ipv6/mcast.c
-> index a9f2e474fad05..0dcc4501df177 100644
-> --- a/net/ipv6/mcast.c
-> +++ b/net/ipv6/mcast.c
-
-[ ... ]
-
-> @@ -574,7 +576,8 @@ int ip6_mc_msfilter(struct sock *sk, struct group_fil=
-ter *gsf,
->  		}
-> =20
->  		err =3D ip6_mc_add_src(idev, group, gsf->gf_fmode,
-> -				     newpsl->sl_count, newpsl->sl_addr, 0);
-> +				     newpsl->sl_count, newpsl->sl_addr, 0,
-> +				     GFP_KERNEL_ACCOUNT);
-
-[Severity: Medium]
-Should ip6_mc_msfilter() avoid blocking GFP_KERNEL_ACCOUNT allocations in
-ip6_mc_add_src() while holding idev->mc_lock?
-
-ip6_mc_msfilter() holds idev->mc_lock across ip6_mc_add_src() ->
-ip6_mc_add1_src(), which allocates a struct ip6_sf_list with gfp for each
-missing source.  If net.ipv6.mld_max_msf and net.core.optmem_max are raised
-above defaults, a task in a cgroup over memory.high calling
-setsockopt(MCAST_MSFILTER) with thousands of distinct new sources crosses
-MEMCG_CHARGE_BATCH and sleeps in try_charge_memcg() ->
-__mem_cgroup_handle_over_high() for up to 2 * HZ per batch while holding
-idev->mc_lock.  Any concurrent rtnl_lock() holder calling ipv6_mc_down() or
-ipv6_mc_destroy_dev() on that interface then blocks on idev->mc_lock,
-stalling host-wide rtnl_lock().
-
-Preallocating newpsl and the needed ip6_sf_list entries before taking
-idev->mc_lock would avoid sleeping in memcg throttling under the mutex.
-
-[ ... ]
-
-> @@ -2811,7 +2822,7 @@ void ipv6_mc_unmap(struct inet6_dev *idev)
-> =20
->  	mutex_lock(&idev->mc_lock);
->  	for_each_mc_mclock(idev, i)
-> -		igmp6_group_dropped(i);
-> +		igmp6_group_dropped(i, GFP_KERNEL);
->  	mutex_unlock(&idev->mc_lock);
->  }
-> =20
-> @@ -2828,7 +2839,7 @@ void ipv6_mc_down(struct inet6_dev *idev)
->  	mutex_lock(&idev->mc_lock);
->  	/* Withdraw multicast list */
->  	for_each_mc_mclock(idev, i)
-> -		igmp6_group_dropped(i);
-> +		igmp6_group_dropped(i, GFP_KERNEL);
->  	mutex_unlock(&idev->mc_lock);
-
-[Severity: High]
-Does passing uncharged GFP_KERNEL here allow an unprivileged user to pin
-unbounded tombstone records outside memory.max?
-
-In a user and network namespace, an unprivileged user can bring an interface
-up, join multicast groups within memory.max, and bring the interface down.
-ipv6_mc_down() calls igmp6_group_dropped(i, GFP_KERNEL) -> mld_add_delrec(),
-allocating an uncharged struct ifmcaddr6 tombstone for each group in
-idev->mc_tomb, and then stops mc_ifc_work without clearing mc_tomb.  Closing
-the socket frees the charged records, and toggling the interface up and down
-again before the second report firing leaves the orphaned tombstones pinned
-in mc_tomb with zero cgroup charge until device destruction.
-
-ip_mc_down() -> igmp_group_dropped() -> __igmp_group_dropped(im, GFP_KERNEL)
-in net/ipv4/igmp.c has the same uncharged path for in_dev->mc_tomb, as do
-ipv6_mc_unmap() and ip_mc_unmap().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213144523.2577=
-371-1-x-professor@outlook.com?part=3D3
+RnJvbTogbHVuYSBsaXRlIDxuaWNvbGViYXJuZXM2MTAyQG91dGxvb2suY29tPgoKY21hX2RlYnVn
+ZnNfYWRkX29uZSgpIHJlZ2lzdGVycyB0aGUgb3JkZXJfcGVyX2JpdCBkZWJ1Z2ZzIGZpbGUgd2l0
+aApjbWFfZGVidWdmc19mb3BzIGFuZCBwYXNzZXMgJmNtYS0+b3JkZXJfcGVyX2JpdCBhcyBwcml2
+YXRlIGRhdGEuCmNtYV9kZWJ1Z2ZzX2dldCgpIGNhc3RzIHRoYXQgcG9pbnRlciB0byB1bnNpZ25l
+ZCBsb25nICogYW5kIHJlYWRzIGFuCnVuc2lnbmVkIGxvbmcsIHdoaWxlIHN0cnVjdCBjbWEgZGVm
+aW5lcyBvcmRlcl9wZXJfYml0IGFzIHVuc2lnbmVkIGludC4KCk9uIDY0LWJpdCBhcmNoaXRlY3R1
+cmVzLCByZWFkaW5nIG9yZGVyX3Blcl9iaXQgcGVyZm9ybXMgYW4gOC1ieXRlIGxvYWQKZnJvbSBh
+IDQtYnl0ZSBmaWVsZCBhbmQgcmVhZHMgNCBieXRlcyBwYXN0IG9yZGVyX3Blcl9iaXQgaW50byB0
+aGUKYWRqYWNlbnQgc3BpbmxvY2tfdCBsb2NrLiBVc2Vyc3BhY2Ugc2VlcyBjb3JydXB0ZWQgbm9u
+LXplcm8gdmFsdWVzIHRoYXQKY2hhbmdlIGFmdGVyIGxvY2sgYWNxdWlzaXRpb25zIG9uIHRoYXQg
+Q01BIGFyZWEuCgpVc2UgZGVidWdmc19jcmVhdGVfdTMyKCkgZm9yIG9yZGVyX3Blcl9iaXQgc28g
+ZGVidWdmcyBwZXJmb3JtcyBhIDMyLWJpdApyZWFkIGFuZCBrZWVwcyB0aGUgc2FtZSBkZWNpbWFs
+IG91dHB1dCBmb3JtYXQuCgpGaXhlczogMjhiMjRjMWZjOGMyICgibW06IGNtYTogZGVidWdmcyBp
+bnRlcmZhY2UiKQpTaWduZWQtb2ZmLWJ5OiBsdW5hIGxpdGUgPG5pY29sZWJhcm5lczYxMDJAb3V0
+bG9vay5jb20+Ci0tLQpUZXN0ZWQgb24gUklTQy1WIDY0LWJpdCBRRU1VIHZpcnQgd2l0aCBjbWE9
+MTZNLCBDT05GSUdfS0FTQU49eSwgYW5kCkNPTkZJR19ERUJVR19TUElOTE9DSz1uIGJ5IHJlYWRp
+bmcgb3JkZXJfcGVyX2JpdCBhY3Jvc3MgQ01BIGRlYnVnZnMKdXNlZCwgbWF4Y2h1bmssIGFsbG9j
+LCBhbmQgZnJlZSBvcGVyYXRpb25zLgoKIG1tL2NtYV9kZWJ1Zy5jIHwgMyArLS0KIDEgZmlsZSBj
+aGFuZ2VkLCAxIGluc2VydGlvbigrKSwgMiBkZWxldGlvbnMoLSkKCmRpZmYgLS1naXQgYS9tbS9j
+bWFfZGVidWcuYyBiL21tL2NtYV9kZWJ1Zy5jCmluZGV4IDUyM2JhNGEwZi4uYzI1ZWQ0OTVjIDEw
+MDY0NAotLS0gYS9tbS9jbWFfZGVidWcuYworKysgYi9tbS9jbWFfZGVidWcuYwpAQCAtMTcwLDgg
+KzE3MCw3IEBAIHN0YXRpYyB2b2lkIGNtYV9kZWJ1Z2ZzX2FkZF9vbmUoc3RydWN0IGNtYSAqY21h
+LCBzdHJ1Y3QgZGVudHJ5ICpyb290X2RlbnRyeSkKIAlkZWJ1Z2ZzX2NyZWF0ZV9maWxlKCJhbGxv
+YyIsIDAyMDAsIHRtcCwgY21hLCAmY21hX2FsbG9jX2ZvcHMpOwogCWRlYnVnZnNfY3JlYXRlX2Zp
+bGUoImZyZWUiLCAwMjAwLCB0bXAsIGNtYSwgJmNtYV9mcmVlX2ZvcHMpOwogCWRlYnVnZnNfY3Jl
+YXRlX2ZpbGUoImNvdW50IiwgMDQ0NCwgdG1wLCAmY21hLT5jb3VudCwgJmNtYV9kZWJ1Z2ZzX2Zv
+cHMpOwotCWRlYnVnZnNfY3JlYXRlX2ZpbGUoIm9yZGVyX3Blcl9iaXQiLCAwNDQ0LCB0bXAsCi0J
+CQkgICAgJmNtYS0+b3JkZXJfcGVyX2JpdCwgJmNtYV9kZWJ1Z2ZzX2ZvcHMpOworCWRlYnVnZnNf
+Y3JlYXRlX3UzMigib3JkZXJfcGVyX2JpdCIsIDA0NDQsIHRtcCwgJmNtYS0+b3JkZXJfcGVyX2Jp
+dCk7CiAJZGVidWdmc19jcmVhdGVfZmlsZSgidXNlZCIsIDA0NDQsIHRtcCwgY21hLCAmY21hX3Vz
+ZWRfZm9wcyk7CiAJZGVidWdmc19jcmVhdGVfZmlsZSgibWF4Y2h1bmsiLCAwNDQ0LCB0bXAsIGNt
+YSwgJmNtYV9tYXhjaHVua19mb3BzKTsKIAoKYmFzZS1jb21taXQ6IDBjMmJjN2U3N2Y4YTQ2MTI1
+ZDZkYTM3YTA0ODYxMmZlN2RkNGJlMjQK
 
