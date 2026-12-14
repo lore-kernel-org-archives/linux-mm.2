@@ -1,148 +1,135 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D5A59606A327
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 16:05:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 51A6F606A31D
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 16:07:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=l096m+mD
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BExw+wbz
 Received: by kanga.kvack.org (Postfix)
-	id 6CCA56B00EF; Mon, 14 Dec 2026 11:05:05 -0500 (EST)
+	id 5E8EE6B05B6; Mon, 14 Dec 2026 11:07:32 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 67D296B05B2; Mon, 14 Dec 2026 11:05:05 -0500 (EST)
+	id 572676B05B7; Mon, 14 Dec 2026 11:07:32 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 5934C6B05BA; Mon, 14 Dec 2026 11:05:05 -0500 (EST)
+	id 439536B05BA; Mon, 14 Dec 2026 11:07:32 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id D1B1D6B00EF
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 11:05:04 -0500 (EST)
-Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 72D55A8D4E
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 16:05:04 +0000 (UTC)
-X-FDA: 85543062528.22.721E8F1
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
-	by imf23.hostedemail.com (Postfix) with ESMTP id 157C514000F
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 16:05:01 +0000 (UTC)
-Authentication-Results: imf23.hostedemail.com;
-	dkim=pass header.d=ibm.com header.s=pp1 header.b=l096m+mD;
-	spf=pass (imf23.hostedemail.com: domain of hca@linux.ibm.com designates 148.163.158.5 as permitted sender) smtp.mailfrom=hca@linux.ibm.com;
-	dmarc=pass (policy=none) header.from=ibm.com
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id C7E1B6B05B6
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 11:07:31 -0500 (EST)
+Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 25FC0160419
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 16:07:31 +0000 (UTC)
+X-FDA: 85543068702.28.A164694
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	by imf28.hostedemail.com (Postfix) with ESMTP id 695FFC0016
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 16:07:29 +0000 (UTC)
+Authentication-Results: imf28.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=BExw+wbz;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf28.hostedemail.com: domain of gserdar734@gmail.com designates 209.85.221.45 as permitted sender) smtp.mailfrom=gserdar734@gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797264302;
-	b=ekM1BYgA4Bo7MP+qa9AVzgHSK1TuDRV5TEOkCXCOtbD781v+6/EjN8omsiTPEAYoO79m4T
-	gqa6/zv8Ppb4i5A22NK+cS+9ym1HQfWxC5RIJwH53pZZ1I9NuCRwbvXiJn+DStWxHz9woa
-	P+6mwEUtYd5InFjytZ92E9IGyoZsuO8=
+	t=1797264449;
+	b=hjaCNovm+i4+Dp92aVCtdSiqAzW2Py3lRyQONo1Xgp+o/CzcdJrZDpNFgRG8pHCdZrWeDE
+	hE0H86fzT9ucJW5PnqYw8WQeGFtbfMHH4TCeWoSiM2ChlZG5+41WyMBAvdoKkfAS/V6DK3
+	/Ffe9Akn5qtcSotsOQEu2ADdfO35Xgc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797264302;
+	s=arc-20220608; t=1797264449;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=unZ0AqTjE6bWiH5PCwyqKV8nGyLfBso+gnEmz5Uck4w=;
-	b=FfJ9Pjjyg3AQzAF2FNeifMwSgxd+hkkRBXxLKdAlLYu9CUqCAodQioYLAURDzLc7AmkFSA
-	ph2vjnJDR4lOqJ1wwcTC9OY+uxtrAFR6XmYUAQVnTtz72wBf7m67hoEPIIYt5Rn5stgqr1
-	l8xPFiWKFa+62XhPgJ0TaESwK5Rl2+0=
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=ih/cCP1+njbXQiSwAcaXc26HgiepLKTu1cLy5HWGqWM=;
+	b=w7TnW1uq2YiPamn9Wk4gI3CCHFofOeGx/hiojYDB/TSSpHK7awoU/qz4O2hkITgfSMGbkG
+	OFe8pQUKEDD2YTIwYR0rA0nt9xkFNnRWBKEWihjPIGxsvO1fmF7BZNMa/yPP+0kp8bDsaZ
+	qGOZmEBvgputT37f5Ay1FlUeKbOUvSQ=
 ARC-Authentication-Results: i=1;
-	imf23.hostedemail.com;
-	dkim=pass header.d=ibm.com header.s=pp1 header.b=l096m+mD;
-	spf=pass (imf23.hostedemail.com: domain of hca@linux.ibm.com designates 148.163.158.5 as permitted sender) smtp.mailfrom=hca@linux.ibm.com;
-	dmarc=pass (policy=none) header.from=ibm.com
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEE0EI51782146;
-	Mon, 14 Dec 2026 16:04:49 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pp1; bh=unZ0AqTjE6bWiH5PCwyqKV8nGyLfBs
-	o+gnEmz5Uck4w=; b=l096m+mDSKVmj6tA+amHRGfJQ6zn161ALT8dxyQLK7QsqS
-	JwR2Gh4u2qf+BYmuqjlJ6t+EG2RShJMGpixkcs8cKZAFYNUiujLr1D/r8Vkbm16Z
-	DfouQpYxbqxqOcwxnkpqOZST3vPEh6CQmaszT/nkWTpKfTO0ljN7IroX3OKN3phy
-	l3f4htftFs53U19K4J7LLHPb0xtAV7pr5MKqWGoQgLEqM5CiuFDD526ovz1gkaIN
-	P9cMQwgLcjr+RcO3P5zzi+z/J7+0EIGKBM4PFgzO5DGQ4tz42+Q3zoXlUoqzN/i5
-	iW9qcsh5qJXb+Yfcw0fYkt3n0krd/aWiuxMP3i/w==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyjb9pw1-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 14 Dec 2026 16:04:48 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEDnJsY976187;
-	Mon, 14 Dec 2026 16:04:48 GMT
-Received: from smtprelay05.wdc07v.mail.ibm.com ([172.16.1.72])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jhk9ydat5-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 14 Dec 2026 16:04:48 +0000 (GMT)
-Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com [10.241.53.102])
-	by smtprelay05.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BEG4kdH4194978
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 14 Dec 2026 16:04:47 GMT
-Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 6002C58056;
-	Mon, 14 Dec 2026 16:04:46 +0000 (GMT)
-Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 1AE2058063;
-	Mon, 14 Dec 2026 16:04:44 +0000 (GMT)
-Received: from osiris (unknown [9.111.82.64])
-	by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTPS;
-	Mon, 14 Dec 2026 16:04:43 +0000 (GMT)
-Date: Mon, 14 Dec 2026 17:04:41 +0100
-From: Heiko Carstens <hca@linux.ibm.com>
-To: Muchun Song <muchun.song@linux.dev>
-Cc: Muchun Song <songmuchun@bytedance.com>, Vasily Gorbik <gor@linux.ibm.com>,
-        Alexander Gordeev <agordeev@linux.ibm.com>, linux-s390@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-mm@kvack.org,
-        Luiz Capitulino <luiz.capitulino@linux.dev>,
-        Christian Borntraeger <borntraeger@linux.ibm.com>,
-        Sven Schnelle <svens@linux.ibm.com>,
-        Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-        David Hildenbrand <david@kernel.org>, Mike Rapoport <rppt@kernel.org>,
-        stable@vger.kernel.org
-Subject: Re: [PATCH] s390/mm: fix vmemmap for memory above ident_map_size
-Message-ID: <20261214160441.13377A02-hca@linux.ibm.com>
-References: <20261210115613.2684136-1-hca@linux.ibm.com>
- <20261213033405.3936029-1-songmuchun@bytedance.com>
- <20261213174714.10198B51-hca@linux.ibm.com>
- <23864DA4-A3E5-4AD0-88EE-2A424EB28341@linux.dev>
+	imf28.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=BExw+wbz;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf28.hostedemail.com: domain of gserdar734@gmail.com designates 209.85.221.45 as permitted sender) smtp.mailfrom=gserdar734@gmail.com
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-492fcbfaa88so2122038f8f.3
+        for <linux-mm@kvack.org>; Mon, 14 Dec 2026 08:07:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797264448; x=1797869248; darn=kvack.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ih/cCP1+njbXQiSwAcaXc26HgiepLKTu1cLy5HWGqWM=;
+        b=BExw+wbztqQSQqjZyKRdLNqFEpCWXjWFOF1V40oFPq3WpZl+T4P2qnhcs1wfU6xzaN
+         BMvkGSes0EUONS4xlOU14LQF0Hajd75HbFa1ZALHvJikWWpdffz18XslU6QRxOUXW0Vi
+         zf9HJulPRdK3hLjEvvkjUBUFAVn3Wd4lw8V1i/jBJZLetfRbTBX7p3VYZ0R2A9+2pdUD
+         aHb8mHaARGbI4dLxsDL2fzwIpdsLKiLPIUm6GPdCgSb6OWyEK44xJUfYLo3NsWkCeFRH
+         i2pDDq7nwa/k/pbG5KG9VMZn/lSqCseb+GNAvc5e9GzOdzZ/AmTd3ekConjD/KkEVBsi
+         eUmw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797264448; x=1797869248;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ih/cCP1+njbXQiSwAcaXc26HgiepLKTu1cLy5HWGqWM=;
+        b=H0EMVuMrMSlyjoBJOarkd5gevipScoctvAIhNpMRTpwsZnTpuL4NfCoAWyh13MCELT
+         bwgrS/jOztVIOSo9YR51fPj29Dwh6z+rLBhf6vqGR4AxlmcooBx2s/0MJRqqawMOpa+X
+         sYAiynaQKlYSButlBTqy+VGlDeDd8ZBgq+c0i/YidFCqZUA7LbQCwWT7tv2nf7cKYSJQ
+         JoC9WDf1E6fw1gzxUhas5Bh4II/Fo5on4w3+plFl8mcZ0NQma+HbtwBXbn81yY5PH7X8
+         QKjgvyCiWOLxbmSmW8Lo+TLXtZ/vUlVObCSvO+zIE2wi7el0chNRV/JIoL72FL1qs3to
+         1Scg==
+X-Gm-Message-State: AB4q+uEgqhO7FNeMzonznFktUgD34CivX0YDBoHCDoMhMItNvUbaFrCI
+	cr+qbrLAAFh+b/rZpc0PnILBwSGwkPH2jX1RJaZVzr4nnvHUxmoslyuo
+X-Gm-Gg: AZFdTZeeVYp0WLpSp6SenAdAaEWjF5XhdmmGtZeQaStNyqil7seWXvhXS+4g98sG+Gu
+	uaolzZPl3qrdAo9fUWn2z2XOO1ui2iwxNIUPYmzb0tsV69UfuFooBSb4VfMGG6BHG3R5Fb2ukV0
+	VCbbZVfucZQVYiMR6Th8jKR4uiMYAYVPugH6gojv4xEiUPxA6W7v+YNzrwx1zxlBwbviT4odWK3
+	1Y+4PIjE2t+OMEoP2+Oy/9nhN1OdJh5SaZo2q3t1g7hNRCA8ssNDTNthF5qbnntU0oL6Xt3wrR6
+	gfPeNwvnbO0WZw41leeuJFD5JIC5qALVkTeOSLgXFvwIT+QKhofldpsWYAWbatAasXXzoZTb+vC
+	V9A94pQdBuRq3ysiBJ5RHjmZefGDPswX8JFcispPNcv3vvby2S3BchdSf5uj9w8GuOnJ2/Q8rN9
+	XfwswRo7dNYjMj3rJJpVMpkvpiiPMc7YVU0WWVexRMjizXv2U+lLLNOFqxsSv2QNqeL06TpipmN
+	8QUk9B16BPx3NEj/sc8j7VcAkQHnLyEK9puig3gpcGCyXF5kPLS8Nh+pxz6ic+98WVhC3H8yGD7
+	Qx6Dfn38JafVdM1hp1LOOmh61QRt2TSubQ==
+X-Received: by 2002:a05:6000:2dc9:b0:4e3:f3d6:8e9b with SMTP id ffacd0b85a97d-4e5587fc6d6mr11304979f8f.37.1797264447674;
+        Mon, 14 Dec 2026 08:07:27 -0800 (PST)
+Received: from cachyos-x8664 ([2a02:e0:e207:4b00:f195:ca02:644d:a7a1])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c209b4asm11126567f8f.16.2026.12.14.08.07.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 08:07:27 -0800 (PST)
+From: =?UTF-8?q?Yusuf=20G=C3=B6deo=C4=9Flu?= <gserdar734@gmail.com>
+To: Andrew Morton <akpm@linux-foundation.org>,
+	David Hildenbrand <david@kernel.org>,
+	Zi Yan <ziy@nvidia.com>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>
+Cc: linux-mm@kvack.org,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	"Liam R . Howlett" <liam@infradead.org>,
+	Nico Pache <nico.pache@linux.dev>,
+	Ryan Roberts <ryan.roberts@arm.com>,
+	Dev Jain <dev.jain@arm.com>,
+	Barry Song <baohua@kernel.org>,
+	Lance Yang <lance.yang@linux.dev>,
+	Usama Arif <usama.arif@linux.dev>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Pedro Falcato <pfalcato@suse.de>,
+	Jann Horn <jannh@google.com>,
+	=?UTF-8?q?Yusuf=20G=C3=B6deo=C4=9Flu?= <gserdar734@gmail.com>
+Subject: [PATCH] mm: vma: split only the boundary huge leaf in __split_vma()
+Date: Mon, 14 Dec 2026 19:07:09 +0300
+Message-ID: <20261214160709.347134-1-gserdar734@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <23864DA4-A3E5-4AD0-88EE-2A424EB28341@linux.dev>
-X-TM-AS-GCONF: 00
-X-Proofpoint-ORIG-GUID: txzWkemwYwULhlPAFwOq08QX05BX_iga
-X-Authority-Analysis: v=2.4 cv=aJZlOr9m c=1 sm=1 tr=0 ts=6b2013a0 cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=dUeycqnbWBjLxPCKCkMA:9
- a=CjuIK1q_8ugA:10
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA2MyBTYWx0ZWRfX3bZ3KcmUGZaO
- kg2HcKb0JovDpxGZl74Id9Aeanzy7M4lvvmxeKtqqXMhmSXX32dLpuVjLkImhuwiHMZlPtLrNDT
- LBs6SHZjpATyWsmU9MjFyMU3vgycEf7ioBd0tyImJLTsZJUHsB2lrcgsKAYYP8ANYCXzB5ZVnUd
- 5SDkz2HyRQEhLHOnVP8TfT+tPH7MgjNcQMRnsiOzMfJ95vk6X+82lsGmaw8ojcCa5jx9w1V/zhZ
- 1ei6ZJvJBOW739SZzGlKtlienqEEM6FKVwbzGlJPK2zevzaHmw4oxBjrDgnVUesxUvgyAMCNoS5
- hzWgm6rn3m6Y7pvwDqrckcAh3usfKXqCBDyO0cpx5Cs9gJ8FCMKNCaevoCHhT1MxWyuq309hdfQ
- uH54E4ihgDjUd2sWgRZjGrDwpJg4Exnm51KyoM1sQq2qpeo2HsjSOX2gBR+m9JyNpRWK7cddFCw
- /TO8JOHAsP2X5DEmOMA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA2MyBTYWx0ZWRfX5EgG6j33l9ky
- Ch72sWkMF/xRMFoHJiuNdK8VXH3y2405nnSPD3Ha8Lc/W4lUUaRxEA5mzluO+Opyd7B5kJ8LTA5
- G4F2gw/uFK4GPdGk09n5PRV+lMrEQf0=
-X-Proofpoint-GUID: txzWkemwYwULhlPAFwOq08QX05BX_iga
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-14_03,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 clxscore=1015 lowpriorityscore=0 adultscore=0 phishscore=0
- priorityscore=1501 malwarescore=0 spamscore=0 impostorscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140063
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 157C514000F
-X-Stat-Signature: abaz5oqu4rgqsptphrze7hycpoapiqku
-X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+X-Stat-Signature: b47ah6pz47urewineobc5nngrpbpkz7s
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797264301-102204
-X-HE-Meta: U2FsdGVkX1/nYrUdEVvfSLMs21PSn4lMJWy186y/+DcZJ/2Xl6gNtHqgV/qx4ll0LqDMq4dN0IsoSaCjNyXnNoHJWVSYkOw6O1sijdnfGYUjpX8siNlgaL62KxcU/c/p6FNFbzI/nnve0PoS3g0Nzs8xnUlVfnfSZVuz4k4JSGVmRSqLJXWZgFqZxV6y2SYQtM40lM7ZHUKeM4nDBhGLAcEqrw6hjQuCiMp5GgW5j9NluJ7PbGL3P736jaMNSeunX+NFJGt614791ofnnkzIZohQySJfuoJDDzQz7mhWoMu56ymJUp2fk5ba6/8Uj0Qs9siUtWmmbj8D2HxLc1Ek+u675MHQn1TcUj0qx2fZB4x0el2yp+qtcL3UyOXZkeNb5tS1Nt1sXwvDsKnEHJpl90eLgEkCKvVsCOhauVP0FmxAeb65AizNgTNn1lbdqOGvcov7mHo9apr8arybCwOLqpHSQw8nyNq12ha1fDPihDTV347sN1bbBre4pYvxH2PFjrwaiZP3H2+7TsREaHbz6xjJAGtDDPQP/0IHRX8SI/2zBOxUg4b4kS2hiqPPRxWV1Gn6mk1iAe60Uj8tB+sXEuLmxENCv2+0zC8hIGVoTn9siHKHjO4rgeMVRbWSSqBquNEAi590OaglNVD88JgA2ulRLZsvZsxsrkCeVRYoPSo/5zpyNRXErkJOoL6PGmwLxWrTmuihXfxSdLaxoJdsRqdG8WhCJdx0pKmOoQbGZH9BscDakv/0+XHCwzsR2+ZZUwk75CZUIAYwMbO1owQDmHjwQP+9fszv883iZdJ2TFAfXYLrhkqrKQSSzjeY5YtpTlPGgJhc4VDs8e62QwNzIlDp9cTxg1lfwpmSa2vZHswXcKqc0L76bkLEnmreSZyaGnyHHvFoIqd/b/4q1ngEa9aYHqCSK79OpsH8K193l1J4Di/uQsswa9qRT2uEzwEmFfh8TMqyWdioc24NRWe
- nrjgpfIX
- pTQkCWhkH8+UF7sHrMBUsQE5uyzqXdwHWl+0fxLDKF/HH5vX8U65mBW+86WG+hI9mAy/B256hO9ZORrdGzOsjvrXvIwE/T9KCt1xwL0Fq13QcERcPkVUdrmgw3l/i9eENNHRazHZNqBQapA1zpSFW2aanChr9weTSyzIMaiZ9twdh2wnLX/N/SmwSY3FkZTmBFx+X44WSrlNINtdaFZMaHVKaUVu27+E9bX9WTJAgVh0Qj/RDQwTIcckhHK9f34K56wrke6TGiUYUfj3OPeAEk5AofK88NxcVIbDMcGQJadxNaE8YtNjRQBV3VscB4aSVxi5+UtHltmf6/gFBfsQU1zgZlp7M+os0cx3+G8TZLg26Q6vT9c9IxhuQMLbGfR0GZFZW6hVdwM2rMHSd73Fe8X8PMxDCD9wrCIPbuZfj7AhGYLxOBIb2CN0F0Pm3zIIW+/31ozo24+RX5kwi0IoUnNnpXpHeY7P0U6kaJb9m6jHhMCuj7TqjihoiG1Mwk09rmLctFwM0p/Y2+CWOvXt9Ln00BxV3w+3U6XUUv0KMQeGlRZSvE18I7J2PGVbOB6IiKfeTevn8M0x2b5c=
+X-Rspamd-Queue-Id: 695FFC0016
+X-HE-Tag: 1797264449-933263
+X-HE-Meta: U2FsdGVkX1/CDZpITpUVuKAGeM+vPH1kG4thMVcGg8MdtZ7nPaju6z0t/MyHyDYn9TrLLuILdMeel3JftgKzVooZCdwVI+UQVVnHCXBFSrO6yZnNq0lVPKCUUby1FPodK4Fwny8F9ou8SjBwvUqKSOlNzY+An0NS8887PPHEGRN6pYbMm8aiPkWCB6EUr9jC2BBa4Fsz8dhKPuP26VASb7Wk4XxMJD5utHjR6dZkxBGXnEGFFUemVTL7FlsyZfDwg+RAfoiPDwjcinqR5TohFlsQqkbb9T1nh2lvcV5zBkBuZvCKR0KqNTZixzuFO0P5YGUwKBy9UtbARlw+mpnteTwnebT/9mi33QXFAZNXVEOboRrCW2BunipqWCjiaVfGboWG8jDt1w2IUb9+6SG6+sEzk1MHH230hYNfcKkQo9IvA6Q6UJBKQ74t/v8vjPlX9q539UmnpCxc555IBP5c3HB8UAfj+eONbn9fOeDa56KisuqWGhmdrHSHSU9GIy5hx3UgZh3QD8rOv5N6nk3mHKHIwi1xqTqudL65Jpz0VLHZppOk9VONZ+NxtgBQEJxJnxlNtOXF32zN8N3i0X9n5jmP9Ds95CMhCWKd90cBbPTSK894hvu+vqXvjAX9YKzeHbyN7bbPhI7HDSPyg2uR/O0W0MDMSkKNeveDAl98wkeKg2y4d5gLHziA/YS/l9U5sgcDpFdbNbMqfdLB1aoJ3qmSCx8pHwUyJItHFAITxwZj9pwGvUY5kGRSf58p6fYoMHRGIwAzkP0EPAXShvrpskDLFCzRj/jWzsro28U5AddHMYJ17dk+0xcea1uD3pln5h9JOiI574aopERt3h2W41K981XACb2ihfENb5VdEEZBxzKEmmdKt5VsHVIL1MZpAwLHhPlk6/2JPGbMpeD8GmigODKt9B7vygsX/PADyRTdxkoL09GFSFB5/z4FlmaF8OSEH6DFqWjFz/bwqUP
+ 20myVwe5
+ R4ZtPqAptE4VN27E/xysog7OXYyhLIrq9UmjYLIEP9xqyRExyNkzyVSrj2lkkWOxM+Q5yMmW9evFJ4ZoH3l6JiUDmnFWifyobPIUjP10VlZiFBHAsyYVCeKkhg18aKUu0qK0VpQ9yiR4HS44J7sc4CGkOidavaZRM3C1MPmsBXwtv6cwWErAjOMof8EpzZ7EiRkz3i49v+Smy+yrO8oUgcbK7542Zfwi+EzWd8232BXpSefSXtARf8j3AD3m346j0RiaT6Z4VHIuBaRGAIckOUUc9XY8NomcAfYxgrvscN1tJH5113L3rObAUxeWCA1/5w03bnTtY451gBd/iZgDsyGZ7abPR1wOUGgtpluKNsDhKH2scuELb6OaeDS5OEMvA15emhHl9vpWQKrzdCVPR8GawSlcE0PdX5pg8inb9zAf6RV2Pb0P/b+8Lzy8XVKlc3pX/dlZr6cYhFDGKQCM/Z5Po6MB5hunUCJoAYSIpEbThoKcNXEm6zrKdpFApIR5qmf8kyQYIUvSrzulHu/qETZu2thCttAz7ZVkdTi47GArB3HASm9/OG76mIBqzf+QzoUViFKQuCHh2gaO+WRlXcMnrxUJYRnv7FkjsX64SUefGZxqNN16aJRl6X4/DfIE9JFIJMltTMa0D5U2Tvvs9cErRn+YIzesISk1E1vl2CHlQhnQYsuQu2mGNab5MknwTjB2ZFEnB8VWVz2C89MvZgjAuBeYauZ9x+HAScDvyeSMWVhlI4/U5MGbRBQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -151,28 +138,83 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 14, 2026 at 04:33:08PM +0800, Muchun Song wrote:
-> >> diff --git a/arch/s390/include/asm/page.h b/arch/s390/include/asm/page.h
-> >> index 56da819a79e6..32a13d6d4358 100644
-> >> --- a/arch/s390/include/asm/page.h
-> >> +++ b/arch/s390/include/asm/page.h
-> >> @@ -203,6 +203,12 @@ extern struct vm_layout vm_layout;
-> >> #endif
-> >> #define ident_map_size vm_layout.identity_size
-> >> 
-> >> +/*
-> >> + * The identity mapping and the vmemmap only cover ident_map_size.  This is
-> >> + * the maximum physical address for which the kernel can create struct pages.
-> >> + */
-> >> +#define DIRECT_MAP_PHYSMEM_END (ident_map_size - 1)
-> >> +
-> > 
-> > Ah, just replied to the other thread. But I think this should be
-> > max_mappable instead. Guess Alexander can adjust this.
-> 
-> I honestly don't know much about the S390 at all, so I'm going to leave this issue
-> with you. Does that work for you?
+__split_vma() only splits at addr, so calling vma_adjust_trans_huge()
+unnecessarily checks vma->vm_start as well. Rename split_huge_leaf() to
+vma_split_huge_leaf() and call it directly for addr.
 
-Perfectly fine, nobody expects to fix s390 breakage from you. That's up to us.
-Thanks a lot for your help!
+Signed-off-by: Yusuf Gödeoğlu <gserdar734@gmail.com>
+---
+ mm/huge_memory.c | 9 ++++-----
+ mm/vma.c         | 2 +-
+ mm/vma.h         | 9 +++++++++
+ 3 files changed, 14 insertions(+), 6 deletions(-)
+
+diff --git a/mm/huge_memory.c b/mm/huge_memory.c
+index d065b26a9..01dc8ca88 100644
+--- a/mm/huge_memory.c
++++ b/mm/huge_memory.c
+@@ -3567,8 +3567,7 @@ static bool pmd_split_required(const struct vm_area_struct *vma,
+ 			    ALIGN(address, HPAGE_PMD_SIZE));
+ }
+ 
+-static void split_huge_leaf(struct vm_area_struct *vma,
+-		unsigned long address)
++void vma_split_huge_leaf(struct vm_area_struct *vma, unsigned long address)
+ {
+ 	const bool split_pud = pud_split_required(vma, address);
+ 	const bool split_pmd = pmd_split_required(vma, address);
+@@ -3608,14 +3607,14 @@ void vma_adjust_trans_huge(struct vm_area_struct *vma,
+ 			   struct vm_area_struct *next)
+ {
+ 	/* Check if we need to split start first. */
+-	split_huge_leaf(vma, start);
++	vma_split_huge_leaf(vma, start);
+ 
+ 	/* Check if we need to split end next. */
+-	split_huge_leaf(vma, end);
++	vma_split_huge_leaf(vma, end);
+ 
+ 	/* If we're incrementing next->vm_start, we might need to split it. */
+ 	if (next)
+-		split_huge_leaf(next, end);
++		vma_split_huge_leaf(next, end);
+ }
+ 
+ /*
+diff --git a/mm/vma.c b/mm/vma.c
+index c82e9306b..eca95238a 100644
+--- a/mm/vma.c
++++ b/mm/vma.c
+@@ -588,7 +588,7 @@ __split_vma(struct vma_iterator *vmi, struct vm_area_struct *vma,
+ 	 * Get rid of huge pages and shared page tables straddling the split
+ 	 * boundary.
+ 	 */
+-	vma_adjust_trans_huge(vma, vma->vm_start, addr, NULL);
++	vma_split_huge_leaf(vma, addr);
+ 	if (vma_is_hugetlb(vma))
+ 		hugetlb_split(vma, addr);
+ 
+diff --git a/mm/vma.h b/mm/vma.h
+index 3fc3b47a9..1cfce0760 100644
+--- a/mm/vma.h
++++ b/mm/vma.h
+@@ -589,6 +589,15 @@ int split_vma(struct vma_iterator *vmi, struct vm_area_struct *vma,
+ 	      unsigned long addr, int new_below);
+ #endif
+ 
++#ifdef CONFIG_TRANSPARENT_HUGEPAGE
++void vma_split_huge_leaf(struct vm_area_struct *vma, unsigned long address);
++#else
++static inline void vma_split_huge_leaf(struct vm_area_struct *vma,
++				      unsigned long address)
++{
++}
++#endif
++
+ static inline bool vma_wants_manual_pte_write_upgrade(struct vm_area_struct *vma)
+ {
+ 	/*
+-- 
+2.56.1
+
 
