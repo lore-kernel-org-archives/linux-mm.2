@@ -1,74 +1,74 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D5217606A324
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 22:56:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6AAC7606A31D
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 22:57:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GKtaDTDX
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eCu6F9QM
 Received: by kanga.kvack.org (Postfix)
-	id 671126B05BB; Mon, 14 Dec 2026 17:56:49 -0500 (EST)
+	id 6BF656B05BC; Mon, 14 Dec 2026 17:56:55 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 647E76B05BC; Mon, 14 Dec 2026 17:56:49 -0500 (EST)
+	id 670696B05BD; Mon, 14 Dec 2026 17:56:55 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 4C3336B05BD; Mon, 14 Dec 2026 17:56:49 -0500 (EST)
+	id 4C4856B05BE; Mon, 14 Dec 2026 17:56:55 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 926B56B05BB
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 17:56:48 -0500 (EST)
-Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id ED8C540504
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 22:56:47 +0000 (UTC)
-X-FDA: 85544100054.02.5000AAB
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id E44B56B05BC
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 17:56:54 -0500 (EST)
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 57015C01FF
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 22:56:54 +0000 (UTC)
+X-FDA: 85544100348.07.2D54193
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf15.hostedemail.com (Postfix) with ESMTP id 31596A0013
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 22:56:46 +0000 (UTC)
-Authentication-Results: imf15.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=GKtaDTDX;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf15.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org
+	by imf09.hostedemail.com (Postfix) with ESMTP id 5885314000F
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 22:56:52 +0000 (UTC)
+Authentication-Results: imf09.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=eCu6F9QM;
+	spf=pass (imf09.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797289006;
-	b=yqcb/X3WgYbk6dsVH/vB1EOUyYYpnYnxDsuOWjNGGOjak9El98aX1+BAmtq/YXGfk1JWjV
-	8tu+m6fXWOT8z9hTlKCtdFOfj/2MRKORWeLZ0LvPNyjAZFFcI3o73dNlIkauMToJlWwYp1
-	USJmFK8TD76RoypUJkIOCmhDQ6Z0naQ=
+	t=1797289012;
+	b=eZFok0+PzjUQrtLKW431Wjyq99gFWZz3bhq8k6ScE8L/r5zaYd9EAJ0ideR90VPWKqz4Te
+	J4la4MwjcSOcXJtT4E54IROnqvfHoJhk2SKpVvFrVq1ot4l7jDNwR+CKXyYvWO3yCmdiwQ
+	hL200ZtZoYRqiWWzIloZcH43EWHGfxA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797289006;
+	s=arc-20220608; t=1797289012;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Dugl+iZOWMh3lysclTmw4qddy4+qTClapiuBY3aHMhM=;
-	b=GftcGcmlUJjuwsgSlN7pYtfb+nz36896oEhgA+pCV+ghWCTbLPw8W6iBlF6M18N+JxvhdY
-	T11YSn2zxxLtg8E1QWHeGEcz9PeUUByaTcdd1pFH3RZSno3yJmiluCwO3bfp29HtHZLwu7
-	r29bBv7EWOFLxCyotC0kaS++a4Tpz4g=
+	bh=t2agdcwSiaPpy8UkJcBPM8DljwcH1jbZLQ3qUsbexdg=;
+	b=HU5L020Mhz62Ul5m/vnH8QjdOCb4ljWC1IIufQdLpgEwZzbHcZ09PTxlQYg6btuMLX7U5i
+	5BAtLuBNmb7J9UxtYC6ByiZnGcdpxxtYpu4//LpqhkNjImqiVOadYeienWtX25cXxa8ze2
+	5/AQ5LldJM1Tj2wB89Ua3CiezbTL8qM=
 ARC-Authentication-Results: i=1;
-	imf15.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=GKtaDTDX;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf15.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org
+	imf09.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=eCu6F9QM;
+	spf=pass (imf09.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 817E1434A7;
-	Mon, 14 Dec 2026 22:56:45 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4DE41F0156A;
-	Mon, 14 Dec 2026 22:56:42 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id A032A45546;
+	Mon, 14 Dec 2026 22:56:51 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D598B1F01566;
+	Mon, 14 Dec 2026 22:56:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797289005;
-	bh=Dugl+iZOWMh3lysclTmw4qddy4+qTClapiuBY3aHMhM=;
+	s=k20260515; t=1797289011;
+	bh=t2agdcwSiaPpy8UkJcBPM8DljwcH1jbZLQ3qUsbexdg=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=GKtaDTDXlpE2GdLrcoMToROq3UYUqSEdmhEL2S9GWtyS22OOxFTnP3TjdNMJ3mCn2
-	 FCnPF9cM+z8I3f25miZ/isKk0JdyJMfQEXRrd8aYiAwMrNfZzrpgRNaOpqBzsFkJIU
-	 VHNgM32VeFLqD7uBaJ1tvpPL0YymQdM4faWhT5XV0ic5FsTcPDWFL6SH0XqEVqVlF+
-	 btv2fDyxqQnkYtagWdScDWtScA/skq10NGXeiXgn4KGwmxwT3kwLkiyUHUMPkpN74D
-	 HPA5UJD44iuzrAjsRPAZX3m1QpGDmw5k4J7Rr3yD8eB5eoQCtQAbT+Cfc0zcIQJOKz
-	 cphn1kKNP/0bw==
+	b=eCu6F9QMylUs6WnZpk/leaVhcYwII2lvY9tAg6L8QLVu+ab1huT/Z844Hn1Y1vW6T
+	 LwwR/HM9KuzZ5TnjDDeBhSdCu7I7VEOFhiiboyRyTZL9nc3gHmeo988J1TeRkh6Rdz
+	 2qF1riLC+RdW7FW7+8oLKmatrd6mwIAbqktToBJTM0/Fzsmkm8qtNAlopX2De0lL/c
+	 eYFh0ZVZcyQxAm9h2jblUI6FYGR/QXzpcL2GSm8kxnj1ZBo1wMr4TMAfmH11cUFNqg
+	 dUnsEH8E8j4nsu8ZwxSvV23a5FBGf/2e5kTv6gPJTrZYGmbJJ8xc7uFOwYxYzZsTpA
+	 lYqPuJ/sxJErw==
 From: Christian Brauner <brauner@kernel.org>
-Date: Mon, 14 Dec 2026 23:56:08 +0100
-Subject: [PATCH 4/6] block: move FMODE_HAS_METADATA to fop_flags
+Date: Mon, 14 Dec 2026 23:56:10 +0100
+Subject: [PATCH 6/6] mm: move FMODE_RANDOM and FMODE_NOREUSE into f_ra
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-work-fmode-cleanups-v1-4-5ca8e0129dc6@kernel.org>
+Message-Id: <20261214-work-fmode-cleanups-v1-6-5ca8e0129dc6@kernel.org>
 References: <20261214-work-fmode-cleanups-v1-0-5ca8e0129dc6@kernel.org>
 In-Reply-To: <20261214-work-fmode-cleanups-v1-0-5ca8e0129dc6@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -80,34 +80,34 @@ Cc: Christoph Hellwig <hch@lst.de>, Jan Kara <jack@suse.cz>,
  Linus Torvalds <torvalds@linux-foundation.org>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-79e7b
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4445; i=brauner@kernel.org;
- h=from:subject:message-id; bh=JaHk+Xp/kABIfoDrRYFCZCEX3h6Wx47Q0zPGrCC1f6Y=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrIHQWs7ML/DqjuvRJV6hBzZy03waa/47g/6hlS
- 8J90HNB1wGJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayB0FgAKCRCOsFbVPuyx
- LcbGD/9HrykAmE9kwnc7yUltx8loQoPmL42tcfR3lFxNAdUmRy7eDS5RdSk1WQ0jZ5tSiOya5FL
- 0C7hUyp6QJbfLerIzjHi+GGAnytltw/niVczwt3j9x8F6p7ECNwl58gSF3fLqI1gayJYIo6txgg
- n9+2gsY3bfcQvqBcnTOe86KGg+4WfCFPI8ReGGYcvz3zenvVcCOAWTjZgISHY5+LQjO9qazbUDu
- is1IWTURakUlJjZTbpSGxoLO/iCT1gbzoNfVDm7qeUR0Jv9jKSJGAtccrRJ2RAHuJ3vbMT+Uagn
- KTYgx2EH1PTZNd23gpLeKYktPfHioMH1wtmW4VCRpZeb6b2rxP1NiKUZqwJ9PwI6Uf64b/WFzBh
- 2BZbT+ghJKpmDM4Ls2r4L4D9BMsyw+s7LF9XVKBYRLOeM765x37qzSJH7GXC1rB7nUKFZLkLcBJ
- rL4SzsxG/gjqGRYt6AD8xm3SABMiW40P22SuE51P2MYchqpd3nwbLT8sGRuzNHHE1tNKDTf1vqr
- vFe1f7FzJc1oBkn/ZGSCfWNv7RdJw51X3wPexuL730KcLvdo/XT7xFDLROkY+pi9m4cxK/q35mo
- fmMSCK1sy5ptm4SgJYeuWP66TbIMmt0oa5pIt8R+wTlxYvmLADKXKMlAEvwVSajP4r1tbDGZVdq
- 5HYFKw5vItimbHw==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=7933; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=8+cbnZabCIpcZ4SqDAS+4nQ5YMe1fQP0itq17BM8PVE=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrIHQZvJdgEBLNIGLlMImtXMBGnXu/TulQYeTVa
+ cC4md7Wtn2JAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayB0GQAKCRCOsFbVPuyx
+ LewsEADO7z4dm+eSK2+doGSiSsoepe2bvPwGI023izX5NrGHHDHzwck3o2PrOPZzi6h6M3gMDJF
+ l74goituH2YwDco25ZxLHCg1UNzlkTVPjbTdZFeCVtBYTL5pLyfqwj4J44fAO5vxK4irTwC4t++
+ InV9jojwPr1gv3lW59qrCZoskC9SAY8fuVxATuzgdiEg7zw7cIv7GxxM9a0pa0AEWXR767Zi/7i
+ m4K/ldd2vF6Fz5d4Z3R+b+CYW+/i21uh3GUL+XXO7io7W7CcTl10kTliVOoGOH53+9S9UGwoAbf
+ P6lle5Kn/jxR+voWH+eKjMXzTHHMURrpGWinVFkTZ8t7+sm/qgDX2zbhuLtssPP3LDwASnxxOeK
+ Ck9zfmu4Ypemo56FyLBgEpzOZLOH7wOQ8AzmeRK8WT+jTbnnnL0GLaK/Nct8l5kJ4OPwiQI3cVL
+ v1WKim1R/Zz5ovZjrwTyp8HTfpBDDnEfMHdosTiL8ZpG1QDwXkTJOB8G19lePyRTxbQFwP6nxEo
+ jdsxHO1tDRohfLEzJB8e+qVBVI9oqk73SKeMpH4SfkJFbtPH8DsTGU66QQd3Kj5QuLxIO/XHVLf
+ id3CJSv5b+H2fYKzUiw2CBwPx76dIONnEzk7XHcuo7eVGuH8SD8l5o1y77Gr2gvHgttB/hwZmtE
+ MbqiuwpsVPV8Jgw==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
-X-Rspamd-Queue-Id: 31596A0013
-X-Stat-Signature: zy95g7ynj3xsbuqgc3oxiqa1dadg4kto
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 5885314000F
 X-Rspam-User:
+X-Stat-Signature: mjjcikusb1p65e6opi513rgr9wb157im
 X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1797289006-469090
-X-HE-Meta: U2FsdGVkX1+pDemNgVS0SNAo9vrEdZ6kIqSiOVKWqY2FwJPKpN76kZIXrug9uEOm2ERBwnaAeaa/wkXtv4eF9f7X9RGlWN2BlsUjsdR3sQqDv1Pnley/MSqfClmI2oC2XYR5PVuJkundlfXjOimI8MxemxXAhKHC9+E2MEmOA9NqhY11aOOtOYKWmEd2AMO/CNUNG85NlIt4Mk7RXAvDyliKYZX9+kjApruhAMeJgJSGQ6iLnx5VEzx8+ZH3wxQFYsvJbpBIcdcHVrOK7mt4ZThrhc3iDI0H5bC3MT7cgOMAHRtsFKzalJoG291FlnFTaEVo+NYxd+Dew1M2N0BB21t1H2rRlp8vxacZjfa6lHQYAqPb96u+ViHomKPVpAawLYXGEXkdvkegXscysbVJGLYfSFOy7dKlXodSGmL3MLn2XSsioXm4wWAOR5KMoYi5REahHYJrQz7cbxNh/zL1/39vX7cYvxSlKY4DzuXaKwOZ+JVQ4SP2jv5759o/waMscwXxC7O+G57EQIbVPepOpBOIZze0/aKorcQWWZvKvZuN9//AsvmIBPk0CKx+PKXjjZYjpN5L6zWWQPGXFp030GWrqMvW0Ie5ydbQ0w7s8DPSbRkVgEMjEfls8QZ1vANfeZ0MeAigO/etF2LqztgLgoOD2rwDRBw7gpfpWZk3CKXhAge0aSgcIM+IFkod9N0TFvnZqTWrXIlUR+pRoOBnbsr3kBdhuim/K3HdxZu5RqoNXQKhWY3BIV1PUwjNM5oYNDT1YqY5xVvxFqUYj86RMuorTqo/NHx+YPmxRaQJR61UCyP21NfJSIr4iP5ftnqvFJDam5HMSHJQQa0jbHdw0JJiYnUhB/7Lxs1doyFnl6g+ZzsL1FO5FiOU9SsNu+KfuTlZz3Xgc0Ftag4rMldHvweeHjEkKAu0U85lWN5nKz2b0yxEHxoB0g+98Ruk6o4XNygy91bp4JbSms10q/A
- OtP1/Ebh
- rBO0SOK5E3MaKUCmSDF9HTELGtBhryCQ3r3LV8iFd+Ri0gvaBnjETx5Zuo29PXHh6hVvns/dMuzLbuMaqBpPm03tTbjxH1v+tqibgbDGoGYbmAFhngdsGzs78deru1L3rnl3Nq5x/h8RrhgwUH4OBnXHC3SRwOeUi+F70m2jVtv6TULqU+KnvLFcimPnR6dc5w9oKUFuPn6HbCecacV490w5vFZteMkJLrgxJ0PWIMjRiThwromFBhnl1CU1mEtcGGsSNiaJuwWGuegVDdpNy/bb4tba3wcVQFrtC43snNE8ZigektJTx0ca2e3Tm7+92qAihZGL653zKpKTqe+OFftug1+ZxVJ31b9deasNhORwoNbL5XQ4/lxZlov7YtmJggGiqS4Zm3i3vE9tRMKJ2svpzmLkuiDPdpUifl6Yi5k+7I8u8fWPwTXKDRc29GQzOUR0kNa4Dbu96qD6cj7uIC3l8sbqLx/pJZlCImtqxWuu2+rALCPOk7od0n/1ryioqZuRj/N9ss8u+Zu8=
+X-HE-Tag: 1797289012-727529
+X-HE-Meta: U2FsdGVkX1+FbktRNpOI7XWC6pN/9mjMG55foKDXQmVgYUDzGsjgS+/aIZ71JUL5IUakyRvXTGktFJXz0giVNHiFhq6pYwu34fcOOaYWK43OrBjyNoA4F4q4dA+ue1W6vbCIpgSfADFMfb1V8LFgAazTOESpOPvg8EAh30GUrgWu7Xp+Yn8idHXKt5FSVpt8PE8esMdyif54oy5Jt0SrI7I9OI6eaOoM4p9dYe6jT96vd6evSx9KPFuMaiYqZQPxeSrWi9s72B7epqLayMfl5NgMc75HJbljqqXE69v1ERkIEU07OZBHvAO33iBozSl6TJsO2m9h0jK2h/4memtcb7syT2tgDqp35YpDyI/8/XttpR5yoQufJUCylE2y1mozr/86WHSf2tVV3CFT9Uz5eIExiDGYZ8JH2MNIAqvDCOWZd4SYf/8e8tFafC7FX680l+gk8Cz4JhcGlTJPangjZY2/sGGy0N6g/AZzuQPaO9wxPmhl0ORyQfb9/9JDFY3efM04OA87KXQ1os8qaA5GAZExIqEaRQd/9Hn0RzOHqw8WoRLN61/BBGYo6isJ+Jtd2hEsV59MRWeO5U6nxqS+iW/JAeoX/27aAfXFeBTbSSgOvZPXngkG9al6ymwswE30DWd5K0/0s5RzzMF6DcVFWQEqB0O+MwVT1Zi6zXiZLZt6w7kgiLSOSDrFoSXPJNqKu1qoXalbyfelLCj9/WNYdn9DulW8btOd+SAu6saJV14acga/ETMmWBQtqzSeGRD/LBSt4dqBGazFlrNMpmMQdfDS4lm4HsAdEMeRHBQU4fMU1plzjaXDshoHkFd9nZ49ehHoB0Luc+qz3U3V7f4aUKkOmCbT3YlSutAHFW1g8N0WArJ+heYbgsG+XO/V0WxsIAHnYwXf+yb/1yK/XuGwpeRrJ+egvboSgpVsJvG3pBPdLM71Jz+CCgNbo6cGZwKUVLhk+8y3BA1oo5CrmZB
+ rsySM8gw
+ zbjmMf+YqTELXrbn4iIIo+JZlVMJboKcZgWxpQTuiBkOEUpx2MYxZDoWErgjDkNGGbQZW8leLZY+wH2fJDSSWDFHsxDpQfesgyyofy/paUplODMChD1E8HLgnRTyk7i10Rwno2fbUxGe0soTRouvagpftWhbQQppOxF6tlTM70MAkg/SCHtZkmr83RIhl5e4DrErPhBKbkfJ5jtXBkHHLhPuAspo6aQ2OjDBOq8FeYJHl5BJjXe7vfobKHWW6RlEoFsb6jmTEB2Flm+9K4tBjn+6eMqGWPYB1qd4cMQVYL4dlDrFwrC4KSY0fKYaMQlREq9P1St2UlFA/VF1OKS74Kf+nNABREkiGl6dKmuBezKD498GbzJaOJFjndqM/uPAvf+buz2djaFrcCBUbzV+lei1RNYsFjWsbIt/cLE0ynm1y3r8KpPfTDnJv+90ZC4dzem58cpF4Y3pGXYLpebdp+lAWrqgTT1VuH96WEfe8+XOYIkrs/YE2y9fgDwAEiZ72wzLcZEsiovoQCFY=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -116,114 +116,206 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-blkdev_open() raises FMODE_HAS_METADATA if the disk has an integrity
-profile and io_uring checks it before it passes IOCB_HAS_METADATA and a
-uio_meta down to ->read_iter() and ->write_iter(). What io_uring really
-needs to know is whether those methods understand IOCB_HAS_METADATA at
-all. That's a property of def_blk_fops and doesn't need to use up an
-FMODE_* bit. Move it to ->fop_flags and free up FMODE_* bit 13.
-def_blk_fops only raises FOP_HAS_METADATA with CONFIG_BLK_DEV_INTEGRITY
-so nothing changes without it.
+FMODE_RANDOM and FMODE_NOREUSE are raised by fadvise(), f2fs and ksmbd
+and only readahead, ceph and vma_has_recency() look at them. The VFS
+doesn't care about them at all. They change after the file has been
+opened, the writers already take f_lock for them, and the same fadvise()
+calls already update f_ra.ra_pages.
 
-Whether the disk has an integrity profile is now checked for each I/O.
-blkdev_read_iter() and blkdev_write_iter() fail metadata I/O for a disk
-without one with -EINVAL before doing anything else.
-bio_integrity_map_iter() would fail it too but only after we've updated
-the timestamps and invalidated the page cache.
+So move them into struct file_ra_state. There's no hole in there so the
+order of the most recent readahead becomes a u8 and the new flags member
+takes the other byte. A folio order always fits into a u8. Both struct
+file_ra_state and struct file keep their size. init_file() does a
+memset() of f_ra so the flags start out unset like the FMODE_* bits did.
+page_cache_sync_ra() keeps looking at the file and not at ractl->ra so
+nothing changes for callers that pass their own readahead state.
 
-Note that a disk that gets an integrity profile after it was opened now
-accepts metadata I/O without having to be reopened. And without O_DIRECT
-io_uring now fails metadata I/O for a disk without an integrity profile
-with -EOPNOTSUPP instead of -EINVAL as it doesn't know about the disk
-anymore. That's meaningless as the I/O fails either way.
+This frees up FMODE_* bits 12 and 23.
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- block/fops.c       | 12 +++++++++---
- include/linux/fs.h |  5 +++--
- io_uring/rw.c      |  2 +-
- 3 files changed, 13 insertions(+), 6 deletions(-)
+ Documentation/filesystems/vfs.rst |  3 +++
+ fs/ceph/addr.c                    |  2 +-
+ fs/f2fs/file.c                    |  2 +-
+ fs/smb/server/vfs.c               |  4 ++--
+ include/linux/fs.h                | 16 ++++++++++------
+ include/linux/mm_inline.h         |  2 +-
+ mm/fadvise.c                      |  8 ++++----
+ mm/readahead.c                    |  3 ++-
+ 8 files changed, 24 insertions(+), 16 deletions(-)
 
-diff --git a/block/fops.c b/block/fops.c
-index 084379778413..1fb25c873aae 100644
---- a/block/fops.c
-+++ b/block/fops.c
-@@ -676,8 +676,6 @@ static int blkdev_open(struct inode *inode, struct file *filp)
+diff --git a/Documentation/filesystems/vfs.rst b/Documentation/filesystems/vfs.rst
+index 5c5df3e74cd6..4c23d9d1006f 100644
+--- a/Documentation/filesystems/vfs.rst
++++ b/Documentation/filesystems/vfs.rst
+@@ -1238,6 +1238,9 @@ new one go through these questions in order:
+ 5. Is the flag per open file and set or tested by the VFS?  Only then
+    does it belong in ``f_mode``.
  
- 	if (bdev_can_atomic_write(bdev))
- 		filp->f_mode |= FMODE_CAN_ATOMIC_WRITE;
--	if (blk_get_integrity(bdev->bd_disk))
--		filp->f_mode |= FMODE_HAS_METADATA;
- 
- 	ret = bdev_open(bdev, mode, filp->private_data, NULL, filp);
- 	if (ret)
-@@ -756,6 +754,9 @@ static ssize_t blkdev_write_iter(struct kiocb *iocb, struct iov_iter *from)
- 	bool need_sync = false;
- 	ssize_t ret;
- 
-+	if ((iocb->ki_flags & IOCB_HAS_METADATA) && !bdev_get_integrity(bdev))
-+		return -EINVAL;
++Hints about the access pattern that only the page cache looks at, like
++POSIX_FADV_RANDOM and POSIX_FADV_NOREUSE, are kept in ``f_ra``.
 +
- 	if (bdev_read_only(bdev))
- 		return -EPERM;
+ That leaves flags that are per open file and passed between other
+ subsystems without the VFS ever looking at them, e.g., set by a
+ filesystem and tested by io_uring.  None of the above fits those.
+diff --git a/fs/ceph/addr.c b/fs/ceph/addr.c
+index 01f62683a0b2..a9bf7b814d0d 100644
+--- a/fs/ceph/addr.c
++++ b/fs/ceph/addr.c
+@@ -509,7 +509,7 @@ static int ceph_init_request(struct netfs_io_request *rreq, struct file *file)
+ 		struct ceph_file_info *fi = file->private_data;
  
-@@ -842,6 +843,9 @@ static ssize_t blkdev_read_iter(struct kiocb *iocb, struct iov_iter *to)
- 	ssize_t ret = 0;
- 	size_t count;
+ 		priv->file_ra_pages = file->f_ra.ra_pages;
+-		priv->file_ra_disabled = file->f_mode & FMODE_RANDOM;
++		priv->file_ra_disabled = file->f_ra.flags & FILE_RA_RANDOM;
  
-+	if ((iocb->ki_flags & IOCB_HAS_METADATA) && !bdev_get_integrity(bdev))
-+		return -EINVAL;
-+
- 	if (unlikely(pos + iov_iter_count(to) > size)) {
- 		if (pos >= size)
- 			return 0;
-@@ -1034,7 +1038,9 @@ const struct file_operations def_blk_fops = {
- 	.splice_write	= iter_file_splice_write,
- 	.fallocate	= blkdev_fallocate,
- 	.uring_cmd	= blkdev_uring_cmd,
--	.fop_flags	= FOP_BUFFER_RASYNC | FOP_DONTCACHE,
-+	.fop_flags	= FOP_BUFFER_RASYNC | FOP_DONTCACHE |
-+			  (IS_ENABLED(CONFIG_BLK_DEV_INTEGRITY) ?
-+			   FOP_HAS_METADATA : 0),
- 	.init_dma_buf_io_ctx = blkdev_init_dma_buf_io_ctx,
- };
- 
+ 		rw_ctx = ceph_find_rw_context(fi);
+ 		if (rw_ctx) {
+diff --git a/fs/f2fs/file.c b/fs/f2fs/file.c
+index cf095978fad4..896ac7c75426 100644
+--- a/fs/f2fs/file.c
++++ b/fs/f2fs/file.c
+@@ -5768,7 +5768,7 @@ static int f2fs_file_fadvise(struct file *filp, loff_t offset, loff_t len,
+ 		filp->f_ra.ra_pages = bdi->ra_pages *
+ 			F2FS_I_SB(inode)->seq_file_ra_mul;
+ 		spin_lock(&filp->f_lock);
+-		filp->f_mode &= ~FMODE_RANDOM;
++		filp->f_ra.flags &= ~FILE_RA_RANDOM;
+ 		spin_unlock(&filp->f_lock);
+ 		return 0;
+ 	} else if (advice == POSIX_FADV_WILLNEED && offset == 0) {
+diff --git a/fs/smb/server/vfs.c b/fs/smb/server/vfs.c
+index 0c95d4668370..6a1957139b19 100644
+--- a/fs/smb/server/vfs.c
++++ b/fs/smb/server/vfs.c
+@@ -1004,11 +1004,11 @@ void ksmbd_vfs_set_fadvise(struct file *filp, __le32 option)
+ 	} else if (option & FILE_SEQUENTIAL_ONLY_LE) {
+ 		filp->f_ra.ra_pages = inode_to_bdi(mapping->host)->ra_pages * 2;
+ 		spin_lock(&filp->f_lock);
+-		filp->f_mode &= ~FMODE_RANDOM;
++		filp->f_ra.flags &= ~FILE_RA_RANDOM;
+ 		spin_unlock(&filp->f_lock);
+ 	} else if (option & FILE_RANDOM_ACCESS_LE) {
+ 		spin_lock(&filp->f_lock);
+-		filp->f_mode |= FMODE_RANDOM;
++		filp->f_ra.flags |= FILE_RA_RANDOM;
+ 		spin_unlock(&filp->f_lock);
+ 	}
+ }
 diff --git a/include/linux/fs.h b/include/linux/fs.h
-index 687c609b0086..07a260bf9293 100644
+index 07a260bf9293..8b8889b33dc3 100644
 --- a/include/linux/fs.h
 +++ b/include/linux/fs.h
-@@ -141,8 +141,7 @@ typedef int (dio_iodone_t)(struct kiocb *iocb, loff_t offset,
- /* Expect random access pattern */
- #define FMODE_RANDOM		((__force fmode_t)(1 << 12))
+@@ -138,10 +138,7 @@ typedef int (dio_iodone_t)(struct kiocb *iocb, loff_t offset,
+  */
+ #define FMODE_NOCMTIME		((__force fmode_t)(1 << 11))
  
--/* Supports IOCB_HAS_METADATA */
--#define FMODE_HAS_METADATA	((__force fmode_t)(1 << 13))
-+/* FMODE_* bit 13 */
+-/* Expect random access pattern */
+-#define FMODE_RANDOM		((__force fmode_t)(1 << 12))
+-
+-/* FMODE_* bit 13 */
++/* FMODE_* bits 12 to 13 */
  
  /* File is opened with O_PATH; almost nothing can be done with it */
  #define FMODE_PATH		((__force fmode_t)(1 << 14))
-@@ -1999,6 +1998,8 @@ struct file_operations {
- #define FOP_DIR_EOF		((__force fop_flags_t)(1 << 9))
- /* Directory: parked at LLONG_MAX for callers that take 63-bit positions */
- #define FOP_DIR_EOF64		((__force fop_flags_t)(1 << 10))
-+/* Supports IOCB_HAS_METADATA, ->read_iter/->write_iter validate it */
-+#define FOP_HAS_METADATA	((__force fop_flags_t)(1 << 11))
+@@ -164,7 +161,7 @@ typedef int (dio_iodone_t)(struct kiocb *iocb, loff_t offset,
+ /* File supports DIRECT IO */
+ #define	FMODE_CAN_ODIRECT	((__force fmode_t)(1 << 22))
  
- /* Wrap a directory iterator that needs exclusive inode access */
- int wrap_directory_iterator(struct file *, struct dir_context *,
-diff --git a/io_uring/rw.c b/io_uring/rw.c
-index fc6de4e25ceb..92e02524bd43 100644
---- a/io_uring/rw.c
-+++ b/io_uring/rw.c
-@@ -881,7 +881,7 @@ static int io_rw_init_file(struct io_kiocb *req, fmode_t mode, int rw_type)
- 	if (req->flags & REQ_F_HAS_METADATA) {
- 		struct io_async_rw *io = req->async_data;
+-#define	FMODE_NOREUSE		((__force fmode_t)(1 << 23))
++/* FMODE_* bit 23 */
  
--		if (!(file->f_mode & FMODE_HAS_METADATA))
-+		if (!(file->f_op->fop_flags & FOP_HAS_METADATA))
- 			return -EINVAL;
+ /* File is embedded in backing_file object */
+ #define FMODE_BACKING		((__force fmode_t)(1 << 24))
+@@ -1206,6 +1203,7 @@ struct fown_struct {
+  *      the first of these pages is accessed.
+  * @ra_pages: Maximum size of a readahead request, copied from the bdi.
+  * @order: Preferred folio order used for most recent readahead.
++ * @flags: FILE_RA_* access hints, changed under file->f_lock.
+  * @mmap_miss: How many mmap accesses missed in the page cache.
+  * @prev_pos: The last byte in the most recent read request.
+  *
+@@ -1217,11 +1215,17 @@ struct file_ra_state {
+ 	unsigned int size;
+ 	unsigned int async_size;
+ 	unsigned int ra_pages;
+-	unsigned short order;
++	u8 order;
++	u8 flags;
+ 	unsigned short mmap_miss;
+ 	loff_t prev_pos;
+ };
  
- 		/*
++/* Expect random access pattern */
++#define FILE_RA_RANDOM		(1 << 0)
++/* Data will be accessed only once */
++#define FILE_RA_NOREUSE		(1 << 1)
++
+ /*
+  * Check if @index falls in the readahead windows.
+  */
+diff --git a/include/linux/mm_inline.h b/include/linux/mm_inline.h
+index ab69b9930893..a58566f2ef49 100644
+--- a/include/linux/mm_inline.h
++++ b/include/linux/mm_inline.h
+@@ -660,7 +660,7 @@ static inline bool vma_has_recency(const struct vm_area_struct *vma)
+ 	if (vma->vm_flags & (VM_SEQ_READ | VM_RAND_READ))
+ 		return false;
+ 
+-	if (vma->vm_file && (vma->vm_file->f_mode & FMODE_NOREUSE))
++	if (vma->vm_file && (vma->vm_file->f_ra.flags & FILE_RA_NOREUSE))
+ 		return false;
+ 
+ 	return true;
+diff --git a/mm/fadvise.c b/mm/fadvise.c
+index b63fe21416ff..c3b4bdcc573f 100644
+--- a/mm/fadvise.c
++++ b/mm/fadvise.c
+@@ -79,18 +79,18 @@ int generic_fadvise(struct file *file, loff_t offset, loff_t len, int advice)
+ 	case POSIX_FADV_NORMAL:
+ 		file->f_ra.ra_pages = bdi->ra_pages;
+ 		spin_lock(&file->f_lock);
+-		file->f_mode &= ~(FMODE_RANDOM | FMODE_NOREUSE);
++		file->f_ra.flags &= ~(FILE_RA_RANDOM | FILE_RA_NOREUSE);
+ 		spin_unlock(&file->f_lock);
+ 		break;
+ 	case POSIX_FADV_RANDOM:
+ 		spin_lock(&file->f_lock);
+-		file->f_mode |= FMODE_RANDOM;
++		file->f_ra.flags |= FILE_RA_RANDOM;
+ 		spin_unlock(&file->f_lock);
+ 		break;
+ 	case POSIX_FADV_SEQUENTIAL:
+ 		file->f_ra.ra_pages = bdi->ra_pages * 2;
+ 		spin_lock(&file->f_lock);
+-		file->f_mode &= ~FMODE_RANDOM;
++		file->f_ra.flags &= ~FILE_RA_RANDOM;
+ 		spin_unlock(&file->f_lock);
+ 		break;
+ 	case POSIX_FADV_WILLNEED:
+@@ -107,7 +107,7 @@ int generic_fadvise(struct file *file, loff_t offset, loff_t len, int advice)
+ 		break;
+ 	case POSIX_FADV_NOREUSE:
+ 		spin_lock(&file->f_lock);
+-		file->f_mode |= FMODE_NOREUSE;
++		file->f_ra.flags |= FILE_RA_NOREUSE;
+ 		spin_unlock(&file->f_lock);
+ 		break;
+ 	case POSIX_FADV_DONTNEED:
+diff --git a/mm/readahead.c b/mm/readahead.c
+index 6e5563290287..2621e5bd90e1 100644
+--- a/mm/readahead.c
++++ b/mm/readahead.c
+@@ -578,7 +578,8 @@ void page_cache_sync_ra(struct readahead_control *ractl,
+ 		unsigned long req_count)
+ {
+ 	pgoff_t index = readahead_index(ractl);
+-	bool do_forced_ra = ractl->file && (ractl->file->f_mode & FMODE_RANDOM);
++	bool do_forced_ra = ractl->file &&
++			    (ractl->file->f_ra.flags & FILE_RA_RANDOM);
+ 	struct file_ra_state *ra = ractl->ra;
+ 	unsigned long max_pages, contig_count;
+ 	pgoff_t prev_index, miss;
 
 -- 
 2.53.0
