@@ -1,91 +1,90 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C95EA606A327
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 10:42:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A1381606A33A
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 10:43:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Yb9+F3/N
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Xbr9hveU
 Received: by kanga.kvack.org (Postfix)
-	id 6AF696B05BB; Mon, 14 Dec 2026 05:42:35 -0500 (EST)
+	id 52B276B05BC; Mon, 14 Dec 2026 05:43:04 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 687B26B05BC; Mon, 14 Dec 2026 05:42:35 -0500 (EST)
+	id 501926B05BD; Mon, 14 Dec 2026 05:43:04 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 5C5816B05BD; Mon, 14 Dec 2026 05:42:35 -0500 (EST)
+	id 4410B6B05BE; Mon, 14 Dec 2026 05:43:04 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 351426B05BB
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 05:42:35 -0500 (EST)
-Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 8216E1202EB
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 10:42:34 +0000 (UTC)
-X-FDA: 85542249828.18.7D81A44
-Received: from mta1.migadu.com (out-205.mta1.migadu.com [95.215.58.205])
-	by imf15.hostedemail.com (Postfix) with ESMTP id 6FA65A000B
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 10:42:32 +0000 (UTC)
-Authentication-Results: imf15.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b="Yb9+F3/N";
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 0B5356B05BC
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 05:43:03 -0500 (EST)
+Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 871CD802EB
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 10:43:03 +0000 (UTC)
+X-FDA: 85542251046.22.E00FD27
+Received: from mta1.migadu.com (out-220.mta1.migadu.com [95.215.58.220])
+	by imf10.hostedemail.com (Postfix) with ESMTP id 7EA60C0002
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 10:43:01 +0000 (UTC)
+Authentication-Results: imf10.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=Xbr9hveU;
 	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf15.hostedemail.com: domain of xu.xin@linux.dev designates 95.215.58.205 as permitted sender) smtp.mailfrom=xu.xin@linux.dev
+	spf=pass (imf10.hostedemail.com: domain of xu.xin@linux.dev designates 95.215.58.220 as permitted sender) smtp.mailfrom=xu.xin@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797244952;
-	b=cvXuiT7++DcCSojxLsrf+xun6xx+lH+wtiyMJC1PMIjdnQT6EbPRAgULc83J4DRI3wfyN1
-	AGfkKL6dTpekVnQLpnEQa9o8GZki2wVI4gsfbN2ErOaAwm5KLUkSyp3WMP0qU4rv79NcIG
-	HxjyzqTzQuoIVvyzSyh/LYzpnHLnVYw=
+	t=1797244981;
+	b=F0TSU52zsHhCMQygbyORvZv6crbjnBy8Kj97igiuFGTGEmtLsT4M8LJSHijMnjP3HYhfUV
+	+m0zGXvFNROdIQ9ig4UOzL+zFTGIiZo2n977ReBs3qj9WWNGp8f8He/OV4XvKbF0zs/dfB
+	FeWzwnOyDIiaPzyuK+l37Z6RDsFJlK8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797244952;
+	s=arc-20220608; t=1797244981;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=wqtDytkmrhWX83FtUeOzr/h6PTCK9Er++gcCzfRH6RY=;
-	b=cZ9yXD7xxkjqFCqPIcr0JfPIu0osQs89TdubpXK8TYC+engmE6cdyHbjZGV+UbCebasrmK
-	PQQc8yttc+jrAWSsog3Mg/ozr2FnIxzguG8BrWW1S3kJANlynU6WJf/qggSWkb/JfMrj+V
-	N0DLcoXvnImJW/IUaWKBjaJOnAtLA8E=
+	bh=jyvVS2z1BDBXw3vwEGSHhly6/5M8m2x++WMQmsPc0rI=;
+	b=0PNLFlQO5JAXT+GkKrLiqvqhtkbCdbV6Vojn6K54OUFg06zPZ47fE19hzzAf+cpUwSyFky
+	hZxJsoXDrttans6MJxFZqLwlTj/tYIkQa7EltlrfMhI4qBq33bFtaNhSHP7HQTiyXtxFD2
+	RnPU40dGdwBihmdh35UhlthUHOpybPc=
 ARC-Authentication-Results: i=1;
-	imf15.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b="Yb9+F3/N";
+	imf10.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=Xbr9hveU;
 	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf15.hostedemail.com: domain of xu.xin@linux.dev designates 95.215.58.205 as permitted sender) smtp.mailfrom=xu.xin@linux.dev
+	spf=pass (imf10.hostedemail.com: domain of xu.xin@linux.dev designates 95.215.58.220 as permitted sender) smtp.mailfrom=xu.xin@linux.dev
 X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=t5K6DdlJMPVxwqu+fHG1ucFDEqlhiQkNhBNytGDcUMc=;
+DKIM-Signature: a=rsa-sha256; bh=pGojXbyrUtF+uNgbWJP2VTmEr/E4HlOrcaTAYxCbUOQ=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797244951; v=1; x=1797849751;
- b=Yb9+F3/NtQjP9FsifAgKW6F8nHaHeOMYDSaGzFu2XLgoPqaYTj62/QCZ6RgFRjkB0PAE5++0
- z71qTI0G8PrZN2C82HIfdx1ITxpLFb+9fPQxLrP/G1Q3XqrzYsDyl4ilC1YDFfJ8o/pVjvpPVcs
- 2LzJTxLwCTq294pnZ/r901eA=
+ t=1797244979; v=1; x=1797849779;
+ b=Xbr9hveUba92o9g3Yrausf+Adgo3LZzPw3874iWoRT8OAboQZQXjt0RQoRVoGcyLUeqMCZFN
+ uaAVCtbe50RpOs5XBszrtLlALniIDj5bVuW/aVf7GQG11p4iCARPTCUgb74GX0P8Tt2DUieUJ+c
+ LvWGoWG+0aZ7IqLXd45NvoQg=
 X-Envelope-To: linux-mm@kvack.org
-Received: by mta11.migadu.com with ESMTPS id 006b31ffcb68ed01;
-	Mon, 14 Dec 2026 10:42:30 +0000
-X-Mizu-Trace-ID: 006b31ffcb68ed01
+Received: by mta11.migadu.com with ESMTPS id eb39892432482547;
+	Mon, 14 Dec 2026 10:42:59 +0000
+X-Mizu-Trace-ID: eb39892432482547
 X-Migadu-Flow: FLOW_OUT
 From: xu.xin@linux.dev
 To: xu.xin@linux.dev
 Cc: chengming.zhou@linux.dev,
 	david@kernel.org,
 	linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org,
-	Jinjiang Tu <tujinjiang@huawei.com>
-Subject: [PATCH v3 4/6] ksm: add only_merge_zero_pages to merge only empty anonymous pages
-Date: Mon, 14 Dec 2026 18:42:19 +0800
-Message-Id: <20261214104219.403744-1-xu.xin@linux.dev>
+	linux-mm@kvack.org
+Subject: [PATCH v3 5/6] selftests/ksm: consolidate ksm_stat readers into ksm_get_self_stat()
+Date: Mon, 14 Dec 2026 18:42:49 +0800
+Message-Id: <20261214104249.403873-1-xu.xin@linux.dev>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261214103817.402352-1-xu.xin@linux.dev>
 References: <20261214103817.402352-1-xu.xin@linux.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam02
-X-Rspam-User:
+X-Stat-Signature: ddx6trj6wyowjp147bf7gdny4ssfspax
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: 7jwyt9oucq5mcm5r1q595br8bptmdggj
-X-Rspamd-Queue-Id: 6FA65A000B
-X-HE-Tag: 1797244952-790588
-X-HE-Meta: U2FsdGVkX1/una+lva+k8/hu9Q4oT4j9ssLRO9UW/G17tYjYbyMITtbTButCgnLuh518hFxFsgeAWglF3IGwyBPAgxGco9qFhUX5gx4tixeu4cxlv+xJcgBYeSJLIZXkB7WXO+SbIQ4fTobjcbHjFa/ooPsND2Sf3xXk+fWqW3asulZIR7b+hC6Fbirr+PZGddhzLPHzNqvb13bXMIU19Qkb/K0Mpz7Rl24//c5j5knQMM0JL9Jc0UlnqnFvDtKuaLXaefNYUfRx0ygRs21/GBBDsy8QlB47LsHikMu6mf3m3ambC8kedUxsqk7dS64vx/a7KEMoa6mMWSQ0O3wVpO3ZpojvNJIa+rs//lKg0G9MX2NPM4a0+903TmA9OCOD1vewGhEB4CNzWEwlck7X54y01mlx5JJ0rfIrD2aMI/CPRg+H29Z8p98amq+TWeW2BbD3mb8w0AdWY+8wX7VLPWIEChOR0LxmEqLiwOIgQF8jVc2PR+GJBl/y/7Gmhg/C62rHnG0g+yQCdcX1LB35iZqomXF1kyRKukeMTHnOmSyTHf8y7oH5t5kZ/OuPpUwFBr2KoognbgvnlP/kSHoF62BF0UTKk505wnb/4xkg3Wi6KMecJSU/uMgMvgxR0evvJW+UZVTYOQ0yc9CCN7HSS+qa8LKAT7GJ2eBco36JJNDvTA4z1Ex3oOETT0gziXNw4LVJmt7q5xRZfffb0jznTKgtHXjOH7qOvJtsEn9Q045iSYfrh8B7paDISm7HZUVi4ED0KZOa8Fq9S9RXiyqxkhbT0S5oNKH7RepZPCA02/9pm3drQEu6Svwhg8DUoKP+oCF3hFQ7L2kPVfhJd0XO3zRLiYkbfvgSVwcpnBDXCZP89DSEOz5XkIdfTLdk1YIK4+lLySPl14IdlmcSonqAaFIqprKaauzYQeHSU8lRdLP+PJCUcKDbDDjgK0tJ1wNRkiZJGn5WFVxnn05M91A
- a2L1M/3d
- +8VlLIk3uxxzfj+xVB5EHhdLxkPsHtNRVZxofpqWNpPdxuKs6tFzn5q6kwdQ4lWByV9PBKveKtkfY4fQTxCAhdsMj7nHpFQK7j1jqzCyiWKUufBcJuNelln6Xw2WZIOMQD6EWqfGby4cSH5IhTHpDC3Dh/kbeczU1rgPSoKBMuxcrxkpviUikPR2SeCLnNpr0iFL8brEpVzwJRmar6fi8faI9cyIpimy6alrqP8N4TOBGZFeH1F4+n//84UbgQrh7UK+dJSER5evcbnPHXpGKrie5GX97+WJqIOUNuywqk0LEO6lSTWy08iJpVdmgnRMOYfykGU8wAhG3mL6fHwrIW+Os68FNlCfzTkilDgwLz1r59a/vPbDQRwW0uzU3tHipmYLKB7VlVjGDNiTXe4bw4NUNZyaa/pM9/1Il6i2+KIXUPcFri4Hs8T9GU3ygrJdvJxvuK6/23LZjKGHVGDiA/WgherJ363MXEc4cg8pWCEAWdej3DlWRVJp7N4PmdmsasKR+
+X-Rspam-User:
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 7EA60C0002
+X-HE-Tag: 1797244981-457404
+X-HE-Meta: U2FsdGVkX1/tfLGyjp4IaBYWaxSVyD342l2jTDR5QjKLUxaK190RfezW4RGa3LK4chBlb81TQavkghyHp8X2WEpl2lMtAIu/JG6NhAWm3lz6ePpj078IRofySLXc2nKpS3M1DzuTUPSf5SmwSZo1s+WCw3M2c445WQpLC0SGELaXFzxOQqa+KYiZAiy4XH2kt4CWqH0MouaOY7FsxfQfqc4Y6LvCSbKkkknwNLrHAxDQtAfqUjAlu0lw3vWfZarH03gjHClCBSVZqw18hYEsabk4F/HVc8Zr/mQbSUourbCwFsK72X6WmZuUN6UmeUChUlASmaTL6yInmwOM+KxG7aUGR274aZfPByBuyXICvr/c5mzCH9TZ7jbncAsRBqQWOTNeY5D6SFm8G2gXL9vsXIxe2exl5VVC2AdH92o3qJWhqs1cGjaL/g5P0C7osm6xjx+BFGSkDojW8gF4aqTLB8enOBO6Ono7ziATG7b9H7m74vYdqLy6dx8EKZ44MNWduaQoJ9p26sQiNLJFSYF4HZi0NXPJoWM1Ys7R5dfFjf2ZNULA/oEFh2t0rNrpjL/KiwpQzWXudbwsoWTKscowhAjuTYsDg98EAmbrJ+KjFST4W08CrdcfGKqWQtZkDUl4ciuZk6yljRmu3U8n126cHWA7RSdtH80GFi/0RB8gDKmfBlmTMCYhDNSGWueXK4HwK4kHBw+lU2SlmGEV7STUvnrh11XdaPmBZpEIWeY5oyeXxPRC0w7Wsk2uC37hTvZ3B8wYkIh3gHH56TI9bWqKFWVLzqUwqRO9POCkeO5IbBOJ23M2JJSEH7DzY0rvEYcaKz5VIgy7nh73IcWcBE13hiZ5D31qXdiKtDYCUoDxm60KXMwYJ4yW4Va179ePGp7oc5mzaTaqwf5ehk0w7MqUlp8ma/11lQBVR/42fv6G4Qaya2iNQa423jKm7laXvYIpQyia0Y2kfSTullxgDoj
+ 1sDI3/jq
+ cITDU6yTSOB7NKr8LHfAZutYWNTbf8wUQQ/akoZ3RXb5QggzyDHjAQXx26lY/G0jgh48XDokQuB6ZVnwNHSebt432xmfBVXpNlh5QmBmzIgVhnD5n2gMDO5Eq7uDObanjPNta2JlZMFVqvcDxr+yp39/NS1OzERvTO7qttwiNcZm9Y119RUT+7iAvT0Jbt80xz+7sqzPAGSUN6hXzGOhHN5BKo9fHJdEUFjI5Iw9taUzNMrUzqN4NlB3fTAsWX8ZyxrMGN35P6yOnNxMzCAQ7wCYaieP4eDYjep5V4mHN/vj12WI1GAPQP9LFN71B5s3YoS7TQp+bE0iJHzCp+ze9inA89GgzeunTMEKsliB5/U4IXU3xMHw7I7nSWQntzlbcZm3MPD6tdiKzdBYPaldcf9DRyUPKFHx/gjokU9ymY+sQ3oJJ4y+j4IyWREmDmER5nSIMLqAt6gBWe2FCOIbi7/W3sl8oF57lwVuCjuvc1TilKdE=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,326 +95,213 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: "Xu Xin (vivo)" <xu.xin@linux.dev>
 
-Add a new sysfs attribute, /sys/kernel/mm/ksm/only_merge_zero_pages,
-which, when enabled, makes ksmd merge only empty (zeroed) anonymous
-pages with the kernel zero page and skip the stable and unstable trees
-entirely for pages that carry data.
+ksm_get_self_zero_pages() and ksm_get_self_merging_pages() both read
+per-mm KSM counters, but from two different places: the former parses
+/proc/self/ksm_stat while the latter reads the separate
+/proc/self/ksm_merging_pages file. All three counters (ksm_zero_pages,
+ksm_merging_pages and ksm_rmap_items) are already reported together in
+/proc/self/ksm_stat, so consolidate the two readers into a single
+ksm_get_self_stat(key) that parses that one file.
 
-The attribute requires use_zero_pages to be 1, and the two are kept
-consistent by symmetric constraints: it cannot be enabled while
-use_zero_pages is 0 (-EINVAL), and use_zero_pages cannot be turned off
-while it is active (-EBUSY). Both store handlers take ksm_thread_mutex
-around their check-and-set so that a concurrent write to the two
-attributes cannot leave use_zero_pages=0 and only_merge_zero_pages=1,
-a state in which ksmd would scan and checksum pages but never merge
-any. The new attribute can be changed at any time, but the new mode
-only takes effect at the start of the next scan cycle: the scan
-cycle in progress continues merging under the previous mode.
+The key is validated against the set of counters the selftest actually
+uses, so a typo cannot silently read the wrong line.
 
-This is aimed at memory-constrained systems such as Android and
-embedded devices, where zero-filled anonymous pages are the largest
-source of duplicate anonymous memory. Merging them with the kernel
-zero page frees a significant amount of physical memory, and skipping
-the tree operations for data-bearing pages reduces both the CPU time
-and the rhashtable memory footprint of ksmd. It also shrinks the KSM
-side-channel attack surface, since only zero pages are ever merged.
+No functional change intended.
 
 Signed-off-by: Xu Xin (vivo) <xu.xin@linux.dev>
-Co-developed-by: Jinjiang Tu <tujinjiang@huawei.com>
-Signed-off-by: Jinjiang Tu <tujinjiang@huawei.com>
 ---
- Documentation/admin-guide/mm/ksm.rst |  33 ++++-
- mm/ksm.c                             | 185 ++++++++++++++++++++++++++-
- 2 files changed, 212 insertions(+), 6 deletions(-)
+ .../selftests/mm/ksm_functional_tests.c       | 26 +++++-----
+ tools/testing/selftests/mm/vm_util.c          | 48 ++++++++-----------
+ tools/testing/selftests/mm/vm_util.h          |  3 +-
+ 3 files changed, 34 insertions(+), 43 deletions(-)
 
-diff --git a/Documentation/admin-guide/mm/ksm.rst b/Documentation/admin-guide/mm/ksm.rst
-index 079db28bfc5b..80d058034897 100644
---- a/Documentation/admin-guide/mm/ksm.rst
-+++ b/Documentation/admin-guide/mm/ksm.rst
-@@ -131,10 +131,41 @@ use_zero_pages
-         KSM for some workloads, for example if the checksums of pages
-         candidate for merging match the checksum of an empty
-         page. This setting can be changed at any time, it is only
--        effective for pages merged after the change.
-+        effective for pages merged after the change. Turning this off
-+        while ``only_merge_zero_pages`` is enabled fails with EBUSY;
-+        clear ``only_merge_zero_pages`` first.
- 
-         Default: 0 (normal KSM behaviour as in earlier releases)
- 
-+only_merge_zero_pages
-+        specifies whether ksmd should only merge empty (zeroed)
-+        anonymous pages, with the kernel zero page, and skip the stable
-+        and unstable trees entirely for pages that carry data. This
-+        requires ``use_zero_pages`` to be 1; it cannot be enabled while
-+        ``use_zero_pages`` is 0, and ``use_zero_pages`` cannot be turned
-+        off while it is enabled (the write fails with EBUSY).
-+
-+        This is useful on memory-constrained systems (e.g. Android and
-+        embedded devices) where the main source of duplicate anonymous
-+        memory is zero-filled pages produced by userspace allocators
-+        (for example the zeroing of freshly allocated Java objects and
-+        buffers in the ART heap, ``calloc``/``memset`` in native code,
-+        and pre-allocated media buffers). Merging only those pages
-+        avoids the per-page cost of searching and inserting into the
-+        stable and unstable trees for data-bearing pages, which reduces
-+        the CPU and memory overhead of ksmd. It also shrinks the KSM
-+        side-channel attack surface, since only zero pages are ever
-+        merged and the sharing state of data-bearing pages is no longer
-+        observable through KSM.
-+
-+        This setting can be changed at any time, though it only takes
-+        effect at the start of the next full scan cycle. Pages scanned
-+        during the remainder of the current cycle will continue to be
-+        processed under the previous mode (so non-zero pages may still
-+        be merged until the next cycle begins).
-+
-+        Default: 0 (normal KSM behaviour)
-+
- max_page_sharing
-         Maximum sharing allowed for each KSM page. This enforces a
-         deduplication limit to avoid high latency for virtual memory
-diff --git a/mm/ksm.c b/mm/ksm.c
-index bf8ef2df1d04..db05db980314 100644
---- a/mm/ksm.c
-+++ b/mm/ksm.c
-@@ -297,6 +297,13 @@ static unsigned int zero_checksum __read_mostly;
- /* Whether to merge empty (zeroed) pages with actual zero pages */
- static bool ksm_use_zero_pages __read_mostly;
- 
-+/*
-+ * When set, ksmd only merges empty (zeroed) anonymous pages with the kernel
-+ * zero page and skips the stable/unstable tree entirely for pages that carry
-+ * data. This requires ksm_use_zero_pages to be enabled.
-+ */
-+static bool ksm_only_merge_zero_pages __read_mostly;
-+
- /* Skip pages that couldn't be de-duplicated previously */
- /* Default to true at least temporarily, for testing */
- static bool ksm_smart_scan = true;
-@@ -1657,6 +1664,23 @@ static int try_to_merge_with_zero_page(struct ksm_rmap_item *rmap_item,
- 	return err;
- }
- 
-+static void direct_merge_with_zero_page(struct mm_struct *mm,
-+					 unsigned long addr,
-+					 struct page *page)
-+{
-+	struct vm_area_struct *vma;
-+
-+	mmap_read_lock(mm);
-+	vma = find_mergeable_vma(mm, addr);
-+	if (vma) {
-+		int err = try_to_merge_one_page(vma, addr, page,
-+					    ZERO_PAGE(addr));
-+		trace_ksm_merge_one_page(page_to_pfn(ZERO_PAGE(addr)),
-+					 NULL, mm, err);
-+	}
-+	mmap_read_unlock(mm);
-+}
-+
- /*
-  * try_to_merge_with_ksm_page - like try_to_merge_two_pages,
-  * but no new kernel page is allocated: kpage must already be a ksm page.
-@@ -2941,6 +2965,98 @@ static struct ksm_rmap_item *scan_get_next_rmap_item(struct page **page)
- 	return NULL;
- }
- 
-+static struct page *scan_get_next_page(struct mm_struct **mm,
-+				       unsigned long *addr)
-+{
-+	struct ksm_mm_slot *mm_slot;
-+	struct mm_slot *slot;
-+	struct vm_area_struct *vma;
-+	struct vma_iterator vmi;
-+
-+	if (list_empty(&ksm_mm_head.slot.mm_node))
-+		return NULL;
-+
-+	mm_slot = ksm_scan.mm_slot;
-+	if (scan_should_start_new_cycle()) {
-+		advisor_start_scan();
-+		trace_ksm_start_scan(ksm_scan.seqnr, ksm_rmap_items);
-+
-+		/*
-+		 * A number of pages can hang around indefinitely in per-cpu
-+		 * LRU cache, raised page count preventing write_protect_page
-+		 * from merging them: drain them here as
-+		 * scan_get_next_rmap_item() does.
-+		 */
-+		lru_add_drain_all();
-+
-+		mm_slot = scan_get_first_mm();
-+		if (!mm_slot)
-+			return NULL;
-+next_mm:
-+		ksm_scan.address = 0;
-+	}
-+
-+	slot = &mm_slot->slot;
-+	*mm = slot->mm;
-+	vma_iter_init(&vmi, *mm, ksm_scan.address);
-+
-+	mmap_read_lock(*mm);
-+	if (ksm_test_exit(*mm))
-+		goto no_vmas;
-+
-+	for_each_vma(vmi, vma) {
-+		if (!vma_test(vma, VMA_MERGEABLE_BIT))
-+			continue;
-+		if (ksm_scan.address < vma->vm_start)
-+			ksm_scan.address = vma->vm_start;
-+		if (!vma_has_anon_rmap(vma))
-+			ksm_scan.address = vma->vm_end;
-+
-+		while (ksm_scan.address < vma->vm_end) {
-+			struct page *tmp_page;
-+			struct folio *folio;
-+
-+			if (ksm_test_exit(*mm))
-+				goto no_vmas;
-+
-+			tmp_page = ksm_scan_vma_next_page(vma, ksm_scan.address,
-+							  &ksm_scan.address,
-+							  &folio);
-+			if (tmp_page) {
-+				flush_anon_page(vma, tmp_page, ksm_scan.address);
-+				flush_dcache_page(tmp_page);
-+
-+				*addr = ksm_scan.address;
-+				ksm_scan.address += PAGE_SIZE;
-+				mmap_read_unlock(*mm);
-+				return tmp_page;
-+			}
-+			ksm_scan.address += PAGE_SIZE;
-+			cond_resched();
-+		}
-+	}
-+
-+	if (ksm_test_exit(*mm)) {
-+no_vmas:
-+		ksm_scan.address = 0;
-+	}
-+
-+	ksm_scan_to_next_mm_slot(mm_slot, *mm, ksm_scan.address == 0);
-+
-+	/* Repeat until we've completed scanning the whole list */
-+	mm_slot = ksm_scan.mm_slot;
-+	if (!scan_should_start_new_cycle())
-+		goto next_mm;
-+
-+	advisor_stop_scan();
-+
-+	trace_ksm_stop_scan(ksm_scan.seqnr, ksm_rmap_items);
-+	ksm_scan.seqnr++;
-+	return NULL;
-+}
-+
-+static bool ksm_scan_zero_mode;
-+
- /**
-  * ksm_do_scan  - the ksm scanner main worker function.
-  * @scan_npages:  number of pages we want to scan before we return.
-@@ -2948,15 +3064,32 @@ static struct ksm_rmap_item *scan_get_next_rmap_item(struct page **page)
- static void ksm_do_scan(unsigned int scan_npages)
- {
- 	struct ksm_rmap_item *rmap_item;
-+	struct mm_struct *mm;
-+	unsigned long addr;
- 	struct page *page;
- 
- 	while (scan_npages-- && likely(!freezing(current))) {
- 		cond_resched();
--		rmap_item = scan_get_next_rmap_item(&page);
--		if (!rmap_item)
--			return;
--		cmp_and_merge_page(page, rmap_item);
--		put_page(page);
-+
-+		/* It's safe to switch scanning-mode only at the start of cycle */
-+		if (scan_should_start_new_cycle())
-+			ksm_scan_zero_mode = ksm_only_merge_zero_pages;
-+
-+		if (ksm_scan_zero_mode) {
-+			page = scan_get_next_page(&mm, &addr);
-+			if (!page)
-+				return;
-+			if (pages_identical(page, ZERO_PAGE(addr)))
-+				direct_merge_with_zero_page(mm, addr, page);
-+			put_page(page);
-+		} else {
-+			rmap_item = scan_get_next_rmap_item(&page);
-+			if (!rmap_item)
-+				return;
-+			cmp_and_merge_page(page, rmap_item);
-+			put_page(page);
-+		}
-+
- 		ksm_pages_scanned++;
+diff --git a/tools/testing/selftests/mm/ksm_functional_tests.c b/tools/testing/selftests/mm/ksm_functional_tests.c
+index b60b9af82959..1a4489972ce9 100644
+--- a/tools/testing/selftests/mm/ksm_functional_tests.c
++++ b/tools/testing/selftests/mm/ksm_functional_tests.c
+@@ -85,7 +85,7 @@ static char *__mmap_and_merge_range(char val, unsigned long size, int prot,
+ 		return err_map;
  	}
+ 
+-	if (ksm_get_self_merging_pages() > 0) {
++	if (ksm_get_self_stat("ksm_merging_pages") > 0) {
+ 		ksft_print_msg("Still pages merged\n");
+ 		return err_map;
+ 	}
+@@ -144,7 +144,7 @@ static char *__mmap_and_merge_range(char val, unsigned long size, int prot,
+ 	 * Check if anything was merged at all. Ignore the zero page that is
+ 	 * accounted differently (depending on kernel support).
+ 	 */
+-	if (val && !ksm_get_self_merging_pages()) {
++	if (val && !ksm_get_self_stat("ksm_merging_pages")) {
+ 		ksft_print_msg("No pages got merged\n");
+ 		goto unmap;
+ 	}
+@@ -204,7 +204,7 @@ static void test_unmerge_zero_pages(void)
+ 
+ 	ksft_print_msg("[RUN] %s\n", __func__);
+ 
+-	if (ksm_get_self_zero_pages() < 0) {
++	if (ksm_get_self_stat("ksm_zero_pages") < 0) {
+ 		ksft_test_result_skip("accessing \"/proc/self/ksm_stat\" failed\n");
+ 		return;
+ 	}
+@@ -221,7 +221,7 @@ static void test_unmerge_zero_pages(void)
+ 
+ 	/* Check if ksm_zero_pages is updated correctly after KSM merging */
+ 	pages_expected = size / pagesize;
+-	if (pages_expected != ksm_get_self_zero_pages()) {
++	if (pages_expected != ksm_get_self_stat("ksm_zero_pages")) {
+ 		ksft_test_result_fail("'ksm_zero_pages' updated after merging\n");
+ 		goto unmap;
+ 	}
+@@ -234,7 +234,7 @@ static void test_unmerge_zero_pages(void)
+ 
+ 	/* Check if ksm_zero_pages is updated correctly after unmerging */
+ 	pages_expected /= 2;
+-	if (pages_expected != ksm_get_self_zero_pages()) {
++	if (pages_expected != ksm_get_self_stat("ksm_zero_pages")) {
+ 		ksft_test_result_fail("'ksm_zero_pages' updated after unmerging\n");
+ 		goto unmap;
+ 	}
+@@ -244,7 +244,7 @@ static void test_unmerge_zero_pages(void)
+ 		*((unsigned int *)&map[offs]) = offs;
+ 
+ 	/* Now we should have no zeropages remaining. */
+-	if (ksm_get_self_zero_pages()) {
++	if (ksm_get_self_stat("ksm_zero_pages")) {
+ 		ksft_test_result_fail("'ksm_zero_pages' updated after write fault\n");
+ 		goto unmap;
+ 	}
+@@ -683,8 +683,8 @@ static void test_fork_ksm_counters(void)
+ 	if (zero_map == MAP_FAILED)
+ 		goto unmap;
+ 
+-	merging_pages = ksm_get_self_merging_pages();
+-	zero_pages = ksm_get_self_zero_pages();
++	merging_pages = ksm_get_self_stat("ksm_merging_pages");
++	zero_pages = ksm_get_self_stat("ksm_zero_pages");
+ 	if (merging_pages < 0 || zero_pages < 0) {
+ 		ksft_test_result_skip("Reading KSM counters failed\n");
+ 		goto unmap;
+@@ -702,8 +702,8 @@ static void test_fork_ksm_counters(void)
+ 
+ 	child_pid = fork();
+ 	if (!child_pid) {
+-		merging_pages = ksm_get_self_merging_pages();
+-		zero_pages = ksm_get_self_zero_pages();
++		merging_pages = ksm_get_self_stat("ksm_merging_pages");
++		zero_pages = ksm_get_self_stat("ksm_zero_pages");
+ 		exit(merging_pages != 0 || zero_pages != 0);
+ 	} else if (child_pid < 0) {
+ 		ksft_test_result_fail("fork() failed\n");
+@@ -806,7 +806,7 @@ static void test_merge_aged_pairs(void)
+ 		goto unmap;
+ 	}
+ 
+-	ksft_test_result(ksm_get_self_merging_pages() == 2 * pairs,
++	ksft_test_result(ksm_get_self_stat("ksm_merging_pages") == 2 * pairs,
+ 			 "Pages aged by smart scan got merged\n");
+ unmap:
+ 	ksm_stop();
+@@ -828,8 +828,8 @@ static void init_global_file_handles(void)
+ 	pagemap_fd = open("/proc/self/pagemap", O_RDONLY);
+ 	if (pagemap_fd < 0)
+ 		ksft_exit_skip("open(\"/proc/self/pagemap\") failed\n");
+-	if (ksm_get_self_merging_pages() < 0)
+-		ksft_exit_skip("accessing \"/proc/self/ksm_merging_pages\") failed\n");
++	if (ksm_get_self_stat("ksm_merging_pages") < 0)
++		ksft_exit_skip("accessing \"/proc/self/ksm_stat\" failed\n");
+ 
+ 	pages_to_scan_fd = open("/sys/kernel/mm/ksm/pages_to_scan", O_RDWR);
+ 	if (pages_to_scan_fd < 0)
+diff --git a/tools/testing/selftests/mm/vm_util.c b/tools/testing/selftests/mm/vm_util.c
+index 8b245fb65780..daf831e3b75f 100644
+--- a/tools/testing/selftests/mm/vm_util.c
++++ b/tools/testing/selftests/mm/vm_util.c
+@@ -961,13 +961,27 @@ bool detect_huge_zeropage(void)
+ 	return enabled;
  }
-@@ -3837,12 +3970,53 @@ static ssize_t use_zero_pages_store(struct kobject *kobj,
- 	if (err)
- 		return -EINVAL;
  
-+	mutex_lock(&ksm_thread_mutex);
-+	if (!value && ksm_only_merge_zero_pages) {
-+		mutex_unlock(&ksm_thread_mutex);
-+		return -EBUSY;
-+	}
- 	ksm_use_zero_pages = value;
-+	mutex_unlock(&ksm_thread_mutex);
- 
- 	return count;
- }
- KSM_ATTR(use_zero_pages);
- 
-+static ssize_t only_merge_zero_pages_show(struct kobject *kobj,
-+					  struct kobj_attribute *attr, char *buf)
-+{
-+	return sysfs_emit(buf, "%u\n", ksm_only_merge_zero_pages);
-+}
-+static ssize_t only_merge_zero_pages_store(struct kobject *kobj,
-+					   struct kobj_attribute *attr,
-+					   const char *buf, size_t count)
-+{
-+	int err;
-+	bool value;
+-long ksm_get_self_zero_pages(void)
++static const char * const ksm_stat_keys[] = {
++	"ksm_zero_pages",
++	"ksm_merging_pages",
++	"ksm_rmap_items",
++};
 +
-+	err = kstrtobool(buf, &value);
-+	if (err)
-+		return -EINVAL;
-+
-+	/*
-+	 * Take ksm_thread_mutex so that this check-and-set is serialized
-+	 * against use_zero_pages_store(), which reads ksm_only_merge_zero_pages
-+	 * under the same lock.
-+	 */
-+	mutex_lock(&ksm_thread_mutex);
-+	if (value && !ksm_use_zero_pages) {
-+		mutex_unlock(&ksm_thread_mutex);
-+		pr_warn_once("ksm: only_merge_zero_pages can only be enabled "
-+			     "when use_zero_pages is 1\n");
-+		return -EINVAL;
-+	}
-+	ksm_only_merge_zero_pages = value;
-+	mutex_unlock(&ksm_thread_mutex);
-+
-+	return count;
-+}
-+KSM_ATTR(only_merge_zero_pages);
-+
- static ssize_t max_page_sharing_show(struct kobject *kobj,
- 				     struct kobj_attribute *attr, char *buf)
++long ksm_get_self_stat(const char *key)
  {
-@@ -4168,6 +4342,7 @@ static struct attribute *ksm_attrs[] = {
- 	&stable_node_dups_attr.attr,
- 	&stable_node_chains_prune_millisecs_attr.attr,
- 	&use_zero_pages_attr.attr,
-+	&only_merge_zero_pages_attr.attr,
- 	&general_profit_attr.attr,
- 	&smart_scan_attr.attr,
- 	&advisor_mode_attr.attr,
+ 	int proc_self_ksm_stat_fd;
+ 	char buf[200];
+-	char *substr_ksm_zero;
++	char *substr;
+ 	size_t value_pos;
+ 	ssize_t read_size;
++	unsigned int i;
++
++	for (i = 0; i < ARRAY_SIZE(ksm_stat_keys); i++) {
++		if (!strcmp(key, ksm_stat_keys[i]))
++			break;
++	}
++	if (i == ARRAY_SIZE(ksm_stat_keys))
++		return -EINVAL;
+ 
+ 	proc_self_ksm_stat_fd = open("/proc/self/ksm_stat", O_RDONLY);
+ 	if (proc_self_ksm_stat_fd < 0)
+@@ -982,34 +996,12 @@ long ksm_get_self_zero_pages(void)
+ 
+ 	buf[read_size] = 0;
+ 
+-	substr_ksm_zero = strstr(buf, "ksm_zero_pages");
+-	if (!substr_ksm_zero)
++	substr = strstr(buf, key);
++	if (!substr)
+ 		return 0;
+ 
+-	value_pos = strcspn(substr_ksm_zero, "0123456789");
+-	return strtol(substr_ksm_zero + value_pos, NULL, 10);
+-}
+-
+-long ksm_get_self_merging_pages(void)
+-{
+-	int proc_self_ksm_merging_pages_fd;
+-	char buf[10];
+-	ssize_t ret;
+-
+-	proc_self_ksm_merging_pages_fd = open("/proc/self/ksm_merging_pages",
+-						O_RDONLY);
+-	if (proc_self_ksm_merging_pages_fd < 0)
+-		return -errno;
+-
+-	ret = pread(proc_self_ksm_merging_pages_fd, buf, sizeof(buf) - 1, 0);
+-	close(proc_self_ksm_merging_pages_fd);
+-	if (ret < 0)
+-		return -errno;
+-	if (!ret)
+-		return -EIO;
+-	buf[ret] = 0;
+-
+-	return strtol(buf, NULL, 10);
++	value_pos = strcspn(substr, "0123456789");
++	return strtol(substr + value_pos, NULL, 10);
+ }
+ 
+ long ksm_get_full_scans(void)
+diff --git a/tools/testing/selftests/mm/vm_util.h b/tools/testing/selftests/mm/vm_util.h
+index 3c30188fccc4..8cd78a8cc7c1 100644
+--- a/tools/testing/selftests/mm/vm_util.h
++++ b/tools/testing/selftests/mm/vm_util.h
+@@ -195,8 +195,7 @@ static inline uint64_t size_to_shift(uint64_t size)
+ void *sys_mremap(void *old_address, unsigned long old_size,
+ 		 unsigned long new_size, int flags, void *new_address);
+ 
+-long ksm_get_self_zero_pages(void);
+-long ksm_get_self_merging_pages(void);
++long ksm_get_self_stat(const char *key);
+ long ksm_get_full_scans(void);
+ int ksm_wait_full_scans(long nr);
+ int ksm_get_smart_scan(void);
 -- 
 2.34.1
 
