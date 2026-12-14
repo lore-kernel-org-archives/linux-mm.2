@@ -1,97 +1,98 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CDF74606A336
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 20:10:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 251EE606A31D
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 20:12:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bdUARzLT
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RitQ8xca
 Received: by kanga.kvack.org (Postfix)
-	id 157906B05BC; Mon, 14 Dec 2026 15:10:29 -0500 (EST)
+	id 39F996B05BE; Mon, 14 Dec 2026 15:12:25 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 128D46B05BD; Mon, 14 Dec 2026 15:10:29 -0500 (EST)
+	id 34FBC6B05BF; Mon, 14 Dec 2026 15:12:25 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 017286B05BE; Mon, 14 Dec 2026 15:10:28 -0500 (EST)
+	id 23F466B05C0; Mon, 14 Dec 2026 15:12:25 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 80BA56B05BD
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 15:10:28 -0500 (EST)
-Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 13F9AA0525
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 20:10:28 +0000 (UTC)
-X-FDA: 85543680936.02.278F42A
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf30.hostedemail.com (Postfix) with ESMTP id 6260080015
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 20:10:26 +0000 (UTC)
-Authentication-Results: imf30.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=bdUARzLT;
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 011A26B05BE
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 15:12:24 -0500 (EST)
+Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 85C98140E5F
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 20:12:24 +0000 (UTC)
+X-FDA: 85543685808.04.848A0ED
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf22.hostedemail.com (Postfix) with ESMTP id DD4AEC0009
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 20:12:22 +0000 (UTC)
+Authentication-Results: imf22.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=RitQ8xca;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf30.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf22.hostedemail.com: domain of roman@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=roman@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797279026;
-	b=r5O9I7wNUCbTWAtMWUrhBa3Kzzvl44UDis4zvxpPrFff/7pmHwg7kp7eaan6BOV9VgeIvT
-	l37UxnclROQy8IO6OjjSMlAbtoLl4Tuqy3u3d2H46b2LNuXs4u8RzWSg3PZQsb3NaCb1mf
-	oqIgSRk1kZNXlFHwOTs1Mbpj3SWtWaw=
+	t=1797279143;
+	b=Nv7zXWTPTAxWtERE1aywsQ5Q62TepOR+bIhyhADXp8Jo8viUmSA1FN7nPFVNNZf/Gx3xcJ
+	KSV/r8ACYYmugEThb9Mv0IEC9BKwi05N40Fw42/BwyzyoXRxNMozdeyiLAnzcQS19s+9tf
+	jFVYZhpwctiDjh8U+mZKmxXshy9YR24=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797279026;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797279143;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=pNd5uNr3bC9ap1PdZ+PHkrXpz3nJaGUccv+R3THPtWw=;
-	b=HEs8J7q2vEtEL57U4N5wHkNrD38lCKsRwnhrvwPy/uHk2CeQdLyhG47F9kjT+h+PHSv8J+
-	il0n2hP6ZLY2pH4HaEBh5rH5F1srTPo8Y3/l/0CFJcAyqnV9cwTqjJv+4kUk753PXWGfzw
-	oRnRPh7dOijqCFj0XWVuUVvma4q1tqQ=
+	bh=6JStc3U9ngoXe/eQqeMdy6m3TisDZotmdvYldk8I3Vc=;
+	b=RfiRz+3tw2ni/A9u0+hPncVR+g1h8haND7H5LCDU4gl6aq6V5hGA8MNbiHflRBUSMPXjM9
+	LyKwRsTyr/+gm//yLR3dLNGpEq2as+MavE5QA+JJNRw1ZcxXXvtRh2vbBAswHnOln1Gw8d
+	jBm53d/RVfvvahw7ope7N05ifsIjkzM=
 ARC-Authentication-Results: i=1;
-	imf30.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=bdUARzLT;
+	imf22.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=RitQ8xca;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf30.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf22.hostedemail.com: domain of roman@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=roman@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 0B54B61D0A;
-	Mon, 14 Dec 2026 20:10:26 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 484951F00936;
-	Mon, 14 Dec 2026 20:10:25 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 0DBAC434BC;
+	Mon, 14 Dec 2026 20:12:22 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FF661F00936;
+	Mon, 14 Dec 2026 20:12:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797279025;
-	bh=pNd5uNr3bC9ap1PdZ+PHkrXpz3nJaGUccv+R3THPtWw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=bdUARzLTXHRcgeGobYzfduLu3Pph5LX4h3T+XhmLBIqE250zxio2KwH0xK3rcQ28g
-	 YP6cAjRU3QOAsehdhgaTVm1zzCDXQSiUuN4Vu75Y4VK8E4DmabcqHK1qzZtFJ8MSpG
-	 41ORYq0dET/dNQhVfxLJc6zB9HsE63fT0gzoVh+8qAtz4HWHTpB9j8NmhZdSyCRa/2
-	 MYIZuk7U072WGe0W1yepPs6plYSi6D9W+Za9h6F6GXN2IaS+xmdurEd9eQ0O33Ro+/
-	 GMFBw5ueW9M8l0lkZpAnt5ibK2h+8q5ntVsAeh5DB76XmQY2e19GpXGOMUHazaHQf+
-	 hyvesfrKBCbLg==
-Message-ID: <sashiko-outbox-269414@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 5/5] userfaultfd: let UFFDIO_ZEROPAGE fill a uffd-wp
- marker
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Andrew Morton" <akpm@linux-foundation.org>, "Mike Rapoport" <rppt@kernel.org>
-Cc: linux-mm@kvack.org, "Peter Xu" <peterx@redhat.com>, "David Hildenbrand" <david@kernel.org>, "Kiryl
- Shutsemau" <kas@kernel.org>, "Lorenzo Stoakes" <ljs@kernel.org>, "Pavel V.
- Panteleev" <panteleev_p@mcst.ru>, "Shuah Khan" <shuah@kernel.org>, "Jose A.
- Perez de Azpillaga" <azpijr@gmail.com>
-In-Reply-To: <0fc41fa96449475ba93e5606298fa1a9.5@linux-foundation.org>
-References: <0fc41fa96449475ba93e5606298fa1a9.0@linux-foundation.org>
- <0fc41fa96449475ba93e5606298fa1a9.5@linux-foundation.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797279141;
+	bh=6JStc3U9ngoXe/eQqeMdy6m3TisDZotmdvYldk8I3Vc=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=RitQ8xcaZOborjopAOiaYN++ppqM+8oBwBJLgNHr67zMQKbHtFcN6rRxVJhWo6yYC
+	 utX5fYocdf/081ICH3dfhhFruRjD0Kd0UJYZghdO++1TG7dBIowVjjsDL6fv8HwmAT
+	 4fsNHQZxUTYuz6cYQNuSTMyMXtECkyN4u1appuTEt/4NZdxlLC4fjfbty7wz5kfUX8
+	 yBhD8TTJJ+uH2aFJXB2cDrejvr1FH0KG5o4iWMJ4bsEcV4izstdR+R4kRwttZF3sN/
+	 RkquhF0M+C8w3fdaQeT6ubp5D4XsSpy2xiKyhnIm8oGcg44lort7lyZku5HrxlNLmF
+	 JPsysfLuVYF4g==
+From: Roman Gushchin <roman@kernel.org>
+To: Chris Down <chris@chrisdown.name>
+Cc: Andrew Morton <akpm@linux-foundation.org>,  Johannes Weiner
+ <hannes@cmpxchg.org>,  Michal Hocko <mhocko@kernel.org>,  Roman Gushchin
+ <roman.gushchin@linux.dev>,  Shakeel Butt <shakeel.butt@linux.dev>,
+  Muchun Song <muchun.song@linux.dev>,  "Harry Yoo (Meta)"
+ <harry@kernel.org>,  cgroups@vger.kernel.org,  linux-mm@kvack.org,
+  linux-kernel@vger.kernel.org,  Tejun Heo <tj@kernel.org>,
+  mkoutny@suse.com,  Hui Zhu <hui.zhu@linux.dev>,
+  kernel-team@meta.com
+Subject: Re: [PATCH] memcg: mark the CSS_DYING read in memcg_is_dying() as a
+ data race
+In-Reply-To: <801e4a5faf956d31f851f91f11804f0f85534c93.1797189982.git.chris@chrisdown.name>
+	(Chris Down's message of "Sun, 13 Dec 2026 20:26:52 +0100")
+References: <801e4a5faf956d31f851f91f11804f0f85534c93.1797189982.git.chris@chrisdown.name>
+User-Agent: mu4e 1.12.15; emacs 30.2
+Date: Mon, 14 Dec 2026 20:12:21 +0000
+Message-ID: <7ia4h5gf7hay.fsf@castle.c.googlers.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 20:10:24 +0000
-X-Stat-Signature: fquf8gfwkdsxf6dis4yj9tdi7y8c179f
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+Content-Type: text/plain
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Rspamd-Queue-Id: 6260080015
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1797279026-870845
-X-HE-Meta: U2FsdGVkX1/GT7jbEk7ml9UDBCphYu9Pe6JKRH8aIDWi+485wIfpjS0j+3NxOfz2a+baMcJUNaR3c8xKATmdvI29JFXqESeO2cS6dn1Yok+ASH8OBWtp0ZumOD/AAeFNIHX8v85cl280kAoYa8YYCXYadsQHopAvs+7lY3NXJU7ku7fSMAy70x19StyAKMWcNpd4gAZ+bYE6Ftol3mG8K3Lxepin7DtSs7FbYq50NN7am2QrkRQIDPKzqPOa7Nz1GqtiWOx4BXREwPfpJYv7dbd5X2YeGPAKfnoDxs61g/DAWWtcLrCuSyUfmBDBw8EmGnhsZvQfb9aWhMo6z6LDZ9lCO/zMYu+1NYHfHu/4UUu+Wvtd86m69yRC6k5FBe+CXNmixWnvFLhUqCI1FMk4dI5q1pv2UZk3WSwZlA/1duWHxXuXe523cydgdJwPKUZ6b9unnyBM52KhyYJtJwDrF/FCmVa7G+qfmjUGj9BF0+P+dbXUft4/40yb7nCm9Flu6xJFgjJJlJ7ELSSs7alet8kuyaqa/ma/DxLxLp31aDwlMLNwTjKaE6BLfu+N7S/eKBGhfQzXKMVg8GLwa3ncs84+Es7zOx7TcqlCiImdL8dcU197ZEqR/+JIWZisid3J29y11547dgxuzHUUiJ3NSk3l/4qt6HcdfiNAZs1qcHHV+IdAV18sKjOz1iPYJkgK+6XpLXeuvjD2/k3KR+aEI4B2e2aTI/U0C5qU8Up+m5Hiz2+ySo5Y7nsG6QBX8n41+MIkfrJuCpYlGcgMJerJQRkHwf+gunWM1onbcUvM7qP/AlT7k92Rr1ynjF8IxEIMw5vb7HFI88p/g/p9nON8NMOarQqBx16OeQngOy3Kgg+U3f2StwdOZIHPN08Bm+bXldg/AC1de2IW8JAZ3OsqZzhbwWyluYxWqX2h1U1wP9cGdqOWM2w5KYppfXA/ay48Rmq82mzrXpFIXApZcY5
- uhB8BFGG
- vydpd2/OPzhdBuFUhHI9dVfbyOgjzyg5/Scg3UK7plZpfu/vclJBu3CpDd3shjltbNVHEIXPkPytOmO8hcQ7Z6347GTWSK1R5wnS92Ww8vevqL8/154N7BECLehEs6xs4QVvchlZyaJtvXq1YSpQEZ8cSscCCaYsRdSAVmXQ6QY3XX+k0jei3w+KDFu1HB5iE1b3mKqWq9ocQd1FYAEeWNPOeMgQe00VxN6UT/TjFE2sSqA5NKXlW1UIcpTf7G5kq3F1F9IHcgcxxP1xMwFbDvfjcZQxsZwphJK2nOd/q+BmD43IuZoXWdrc+ulOHVKthBf/UqEPKOFqDjSyneK3xfxHHB3q947QsKBDLlcQMJPA5x/Rff6DKLsCN9BTrbqDzZfqYfzlub4RcZXBt5brn2dPH4S6JtZ14l7C9OSO6spN3vb3vOnyXPW4rIC0Ltp0EOPw062rx9kWqaq8HNPscZCsZ+OvuoUrPyyoIkW+waNHltkFJIpZMjVG6x9XRjEcoti3lsS76sx+XVcwXeNNTlwzXfqJiJ1QRTOPfKICA5tafr7zKVf/6LzSZaTcd/e24KwRwpPXXrRMP7svJZ/nB9wwh+7SB1uTEJgIPI9ApZ7U/ZJPSDdYOTP8xhZEke7KMtq2Aw52xyBvYs+y0gVm3yA+fqy+JJs1ulkw9aivcklErqIZz/B43Pnq+uSw3qLwwa5nFav8tzsgCA1GRSFQmvQ2JonHJhXPBrdYk7Wy0AFP0hW2LwZlFdgwbGyRGmerrq6U7bE9YM1aNzZio6Fy/NNbVCB28ATa6o/koWfBH3qQVNXgvyvewrpX3b9JIHfBifnf84uDs8ZOCvBTgv3kPh4u0slg2lNUG6Cc3OHqRA9NQGvfEqn3uBw6YGpAn0d94vKhYbqKUgYlvhJrqBzqolQCyDtD9Ckv2hMZPgs24D+N1maM5GHzyGy9y0fq4UOiWlkwu8GZMFBGirORPn4y5d5VhA9m1
- hvFIeHDh
+X-Rspamd-Queue-Id: DD4AEC0009
+X-Stat-Signature: s46ys3kjhxy4de6chkgp788stweutwto
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1797279142-232360
+X-HE-Meta: U2FsdGVkX1+FAe4S9AKCPOMxONdjpufNEs67iApo4FCwWhiDkPkmI8HuiZ80ZMOE3ZPPxVDciti+K3hNSAuOtsJtRKjSyVz/YPYBTlv0xk7r4UN/IPGNcyQe25Cl4vtdlyP2cbdGTOWlqx1zhzpSJBP4M3OOterEv6ZpNjFMwfvfQKGuNNvaFcrODesJzjr4jyeyfsrWPAPwdA88Nno/a3Rfj0oOyeh1/Qrr/R9dYvsOQ7LhAygtfM4ezT2Dz14uMdKrNAVjXwXud/RmJNjVuUGHAybNFdrfVcoCwpyKezASVR3Sf8j7RB4lClUGwS5ZPy6unMIUDtxbpoduuFLwq5gkrx8EK7S2PDrchkxRZObxbcArcGWuzSDfCZe8pqvA8G0rqhPpy+9St/kJOw+kiqPySb3YHxmslHK9NARb6IXxfZtWdDgqT0jHfxTRlvlZ+qHPhtY7lDxJsNNj5pGJJSQGQCa8GG5kK5o4fR40jz95xNwfH3vzKuB+RkhAfwB14v3J5oA0jfQ00HdQjb02/dBknzoTRwqNqMiWBsJJXTyKEftzlQC6lLIzOiKqYjngxOrUAD4AViR+t3pbcmXs3ze/ydJ2xKi8dJv9vD2aHjDi+LOtSPJ88bT1rXuxEpIF22krgjaQ/7J52JoUuI+oB6KMHvLIADjLwHPak/H1AsfUUXL2NNfqlg4qvXjydykBIf5WF5kts/hiqSDRLD9/S0U8cOfa0wVNP4beh6x1DYJny3Kzlwupe3X6OvP9uUr997tjY4vvow3c2D47aq9gfV+Y6Khbr/El+aKjHcdNWpSpqVXM881NSfXjYoHEyzaMkSM2jZZkaYAxwIJD06DjrS0l20L53TOxkwd8f8ESG7eVzrE2m4n0wd/o0KYpO2ryHjSpCV38IUelGkwSuSCyWgFZS7UK7KSRKkJQQr93GzqyNRRVsLZtN6bxQtMLOx5BITyC/EAY4XCmwdmv8j+
+ gpib2Xcl
+ /5F5O5c6PU49CnhZMalIPR9ftG5babyiYrLfuqArHBj1idF5GXhnUfnV/fHFQLcbdTOl4jL4ECskHAbpsI4/w39OZxxUyDW+k1H/B/p5PQy8KdjHgzbKAF5uRi6d+Mq3sewttvMu4ANW1hUn1zLOTDtHT/6cSsJlTVg+r7Hal1vZ4bm2HXp9v0Vm9Cxo/lGpmZbLWP9kutN1PfnfpSc/Pp2FBTUho9QWmqRNSmb/H330D97zOIoefkk+5rzrQG/L2/QeurZN7A80m85jvSlwYm3O3jukmNjqjpYTUmc72JmO8ApkmitMaseo6ZXyHTI1ZjBslD6Zwbb5pMCyppGrn6dody+E63R35XuIS6m2G2dae3rDLDODyTBkpvfb+Rjp/EZ6MHVRFfZHQeTHJxEK+8TO2HhyTr7ku+e/3WXye7N6klKZTmWNQ6JD7LVF/X7dP8xEQYfw7/xG6q2GrtNU9frcpEw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -100,68 +101,57 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] mm/userfaultfd: missing Fixes trailers for uffd-wp marker
-  handling bug fix
---
+Chris Down <chris@chrisdown.name> writes:
 
-commit 88675730f714b4ce42b364ecf5c28a33a15c71fa
-Author: Andrew Morton <akpm@linux-foundation.org>
+> While working on another patch series I found that freeing memory
+> charged to a memcg while it goes offline can
+>
+>     BUG: KCSAN: data-race in css_killed_work_fn / mod_memcg_state.part.0
+>
+>     write to 0xffff8ab1c029df4c of 4 bytes by task 87 on cpu 0:
+>      css_killed_work_fn+0x76/0x320
+>      process_one_work+0x59c/0xc50
+>
+>     read to 0xffff8ab1c029df4c of 4 bytes by task 161 on cpu 1:
+>      mod_memcg_state.part.0+0x66/0x460
+>      uncharge_batch+0x17d/0x2d0
+>      __mem_cgroup_uncharge+0x64/0x90
+>      __folio_put+0x12f/0x220
+>      anon_pipe_put_page+0x15e/0x170
+>      anon_pipe_read+0x2b6/0x6c0
+>
+>     value changed: 0x00000012 -> 0x00000014
+>
+> get_non_dying_memcg_start() and __lruvec_get_live() check it under
+> rcu_read_lock(), and CSS_DYING is set at least a grace period before the
+> memcg is reparented, so that doesn't matter.
+>
+> Other callers only use it to stop retrying a limit write, reclaim, etc
+> once the cgroup is being removed so it doesn't matter.
+>
+> Signed-off-by: Chris Down <chris@chrisdown.name>
+> ---
+>  include/linux/memcontrol.h | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
+>
+> diff --git a/include/linux/memcontrol.h b/include/linux/memcontrol.h
+> index 968789451035..e58506977552 100644
+> --- a/include/linux/memcontrol.h
+> +++ b/include/linux/memcontrol.h
+> @@ -571,7 +571,8 @@ static inline bool mem_cgroup_disabled(void)
+>  
+>  static inline bool memcg_is_dying(struct mem_cgroup *memcg)
+>  {
+> -	return memcg ? css_is_dying(&memcg->css) : false;
+> +	/* lockless, callers must be able to cope with seeing CSS_DYING late */
+> +	return memcg ? data_race(css_is_dying(&memcg->css)) : false;
+>  }
+>  
+>  static inline void mem_cgroup_protection(const struct mem_cgroup *root,
+>
+> base-commit: 91c799b464eac06d46db68f7c03fa1d05ee49e72
 
-> userfaultfd: let UFFDIO_ZEROPAGE fill a uffd-wp marker
->
-> UFFDIO_ZEROPAGE fails with -EEXIST on an address whose missing fault it is
-> meant to resolve, when a uffd-wp marker sits in the PTE.  The faulting
-> thread is not woken.  A monitor which takes -EEXIST to mean "already
-> filled" and does UFFDIO_WAKE sends the thread round the same fault
-> forever.
->
-> That happens for a range registered MISSING|WP in two cases:
->
-> - a MAP_PRIVATE shmem or file mapping: UFFDIO_WRITEPROTECT on a none
->   PTE installs a marker, and UFFDIO_ZEROPAGE on a private mapping goes
->   to mfill_atomic_pte_zeropage()
->
-> - an anonymous mapping with UFFD_FEATURE_WP_UNPOPULATED
->
-> A read of the marked address goes handle_pte_marker() -> do_pte_missing()
-> and reports a VM_UFFD_MISSING fault.  mfill_atomic_pte_zeropage() then
-> refuses anything but pte_none().  mfill_atomic_install_pte(), which
-> UFFDIO_COPY uses, already accepts a marker for this reason.
->
-> Then userfaultfd(2) manpage tells users that with
-> UFFDIO_REGISTER_MODE_MISSING the faulting thread stays stopped until the
-> fault is resolved by either UFFDIO_COPY or UFFDIO_ZEROPAGE.  The kernel
-> does report a missing fault on an address which holds a uffd-wp marker,
-> and UFFDIO_COPY resolves it, but UFFDIO_ZEROPAGE fails with -EEXIST and
-> leaves the thread stopped.
->
-> Accept a uffd-wp marker in mfill_atomic_pte_zeropage() too, and keep the
-> write protection it held on the zero page PTE, as do_anonymous_page()
-> does, so a later write is still reported.  Test pte_none() first, so
-> the common case does not pay for decoding a marker.
->
-> Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-> Cc: Mike Rapoport <rppt@kernel.org>
-> Cc: Peter Xu <peterx@redhat.com>
-> Cc: David Hildenbrand <david@kernel.org>
-> Cc: Kiryl Shutsemau <kas@kernel.org>
-> Cc: Lorenzo Stoakes <ljs@kernel.org>
-> Cc: Pavel V. Panteleev <panteleev_p@mcst.ru>
-> Cc: Shuah Khan <shuah@kernel.org>
-> Cc: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+Acked-by: Roman Gushchin <roman@kernel.org>
 
-[Severity: Low]
-This fixes a bug where UFFDIO_ZEROPAGE returns -EEXIST on uffd-wp PTE
-markers introduced for file-backed mappings and for anonymous mappings
-with UFFD_FEATURE_WP_UNPOPULATED.  Should this include:
-
-  Fixes: fe2567eb5521 ("mm/shmem: allow uffd wr-protect none pte for file-b=
-acked mem")
-  Fixes: 2bad466cc9d9 ("mm/uffd: UFFD_FEATURE_WP_UNPOPULATED")
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/0fc41fa96449475ba93=
-e5606298fa1a9.0@linux-foundation.org?part=3D5
+Thanks
 
