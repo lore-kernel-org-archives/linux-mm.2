@@ -1,107 +1,106 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 522A160A3822
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 02:56:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 01C82606A69A
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 02:56:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N0Uzkvnk
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mBhM34S9
 Received: by kanga.kvack.org (Postfix)
-	id 7FBDA6B05B4; Sun, 13 Dec 2026 21:56:17 -0500 (EST)
+	id A1C506B05B2; Sun, 13 Dec 2026 21:56:17 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 784CF6B05B5; Sun, 13 Dec 2026 21:56:17 -0500 (EST)
+	id 9CD7D6B05B6; Sun, 13 Dec 2026 21:56:17 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 64AAC6B05B6; Sun, 13 Dec 2026 21:56:17 -0500 (EST)
+	id 7F77E6B05B2; Sun, 13 Dec 2026 21:56:17 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 17CBD6B05B2
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 3CDB46B05B4
 	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 21:56:17 -0500 (EST)
-Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id C7A771A01D2
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 02:56:15 +0000 (UTC)
-X-FDA: 85541074710.16.38F44BC
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf07.hostedemail.com (Postfix) with ESMTP id A441840010
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 02:56:13 +0000 (UTC)
-Authentication-Results: imf07.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=N0Uzkvnk;
-	spf=pass (imf07.hostedemail.com: domain of devnull+ackerleytng.google.com@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=devnull+ackerleytng.google.com@kernel.org;
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 9C03780201
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 02:56:16 +0000 (UTC)
+X-FDA: 85541074752.07.5D8836B
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf18.hostedemail.com (Postfix) with ESMTP id 956B21C0009
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 02:56:14 +0000 (UTC)
+Authentication-Results: imf18.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=mBhM34S9;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf18.hostedemail.com: domain of devnull+ackerleytng.google.com@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=devnull+ackerleytng.google.com@kernel.org;
 	arc=pass ("kernel.org:s=arc20260519:i=1")
 ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1797216973;
-	b=UgcJNt6fdeCQXY0pRca9GKeTsvW9L3QtLylt17EWj8bbf9byFJDp6dD69ynZ4HFIEImvKt
-	Z4MsCPgbh4k9Xf5/E3YubECGj3EuzshGjKMAjKqpDpDC+FfOUD5Xs5iUaR3Qtv9R/Kwu6Z
-	sMfUEitStaWSyklyxQhBd2hMPnM5iac=
+	t=1797216974;
+	b=AWNq5kRqjUI5o7UID66utcTBgvY1fg47cxRvOfNvi9DdcLZEXK19GwkBAdqgcP74y1hw2A
+	lPLogTXHI7C/jSFX/8wUkmizDrdkv9O/yN+BCuf4y1iXxt9WKc0rmeZfFvi2tOr88+uCP2
+	nVUGfpJAPsfKtkS8QhceeLAmcmd352c=
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797216973;
+	s=arc-20220608; t=1797216974;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=AZf8KcPBH0sRT7CgD5ZKbDYWLvgnp1mQoqG98F5j28U=;
-	b=NSgzCJuoGPYgMJI5fdIr4+mki2qyhT9mJmK2a+neF4vVHIXRRhQmv2h7WofbAZKofmpeU6
-	JDq7+rQR+gCMlmvQl8qoaiB5D+QJhmWELBL4n/zSDkUAgHWDX4kWBcCA0CVsRVbId08Eyt
-	BZJYwdRXv/7q+AsfmSz396cVk7Ka0E0=
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=1NsrvFyPCwco3H8IF7+/JVvBmgc62WwVe6YgPhR1ho8=;
+	b=Cxzl85MLIFw/PSiRaDuLtDbyqkqi61njby9X2eSvPW+ld5c+uRQ3iv3k5Ol749ILJw4Ooj
+	dBJX8uQfWHFYTwILc64xTlLeLL9nhpLv9GKh0C3LhtJfjOGxa9bB54ywNqKBW5+KK1/Ty0
+	GyRketpZ9gx2E4fTTwa/f7je2AJXD/I=
 ARC-Authentication-Results: i=2;
-	imf07.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=N0Uzkvnk;
-	spf=pass (imf07.hostedemail.com: domain of devnull+ackerleytng.google.com@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=devnull+ackerleytng.google.com@kernel.org;
+	imf18.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=mBhM34S9;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf18.hostedemail.com: domain of devnull+ackerleytng.google.com@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=devnull+ackerleytng.google.com@kernel.org;
 	arc=pass ("kernel.org:s=arc20260519:i=1")
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 74BCF40F63;
-	Mon, 14 Dec 2026 02:56:12 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id C96D961386;
+	Mon, 14 Dec 2026 02:56:13 +0000 (UTC)
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797216972;
-	b=ypyHoIkU+jtj3l7pVKKKDGhxVGdyaGIn5XNfn8zEkSeBad4GNzk/ycx0T4GtiHSSEyhY
-	 +TJe7bRnwFI6dHL6HJ3H7nYP5wHTl0zdsB02n7u+4Iu5HlE6cJcyd7gf5NGKzyxnbtoWX
-	 PsnnQYQLynvtP1sSNcj98fA2TUraxfDvG3ZztupqA0jDwz7d7P2XFKE6dRGNZBpBY0XM6
-	 ZipJQoSiwyeu3FIZzoGnPXoJ71emeux6eG+v3uopFmpDL/YdQsIiaddPIxzgrOLaQKxL3
-	 0uJzkIL61uGbBJ3sLt5qQU75pLEWFY8D4/FRRQ0q1ppvzUs6PPKKWKGTo2gMHdBxBrw==
+	t=1797216973;
+	b=YTx0K8Xw026bXSDCGyNoEwLm2KgWN2uU6QnvhOXXy54WLIWin/92DOEKxKB+AZhQ2TFd
+	 6DkJ2027+kODLfM4PP051skcd2zeIteuYonP5SVPB9+LYfBcWv7+vQdjVBkzXlf8XATN1
+	 +GsGckzh0Y8HLWQ1y9ia494Zy0uQr4ukSyuRZhKi9Pl/qsafMxwM+l9bYCaNEMWT2c0Ml
+	 OTv3jrTh6xhBKDb1SA1UanS5ZgxqfRo5xhA7QM5AB5QWUU30UFdTWA/tjqaVysKmN6Kb3
+	 V6feqNJ97+OQISjNpskjgQGJ8lkCxbYg1O0LLf7YW4QkNRpTK7pz+3s9z9YXgmTGYdw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797216972;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=AZf8KcPBH0sRT7CgD5ZKbDYWLvgnp1mQoqG98F5j28U=;
-	b=rRsuP0aJHdOSAWKCVS1mQ0t/PZpvwlY7hI5a91+ItNHqwv5wT4Udn4LlInMHZ1mZeqCz
-	 8fTmTxhF4B302BMm+P4Pxto9fL+xxBFuHBtAgAuASpDKbJw7ZwqcN2UDrCBZp76XrpX+J
-	 zAQP+YH0LHvCAcxEwN1CbBcXT7ej44v+tFdUrp7Haj+PbUWhXgvBtLGzP8/QQTaaZRyvu
-	 3sDMwXjLyrpLTFylbnkyvZLvPue9INnuCAsG+c1w7mroocZv6jbz42g2xbl7WbzdBbdKT
-	 odPEmI1CV9jgdgxsqyHqq5dwfl3f8EPwLjovvnIfeR3gtqLEO/hjLa6HFbeVl7uraHA==
+	c=relaxed/relaxed; t=1797216973;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=1NsrvFyPCwco3H8IF7+/JVvBmgc62WwVe6YgPhR1ho8=;
+	b=O0DKB+qyLT4KlKiwew/76jnduG2urBVvP5PqueeWtlhTMoCuuyQZDfn00+sc3Y1cUmRF
+	 fNYsLfcbzftKq6qPALmj/mwi+9YGSfPhbsr42JYRpclWpSoltMiGSEV3zALEQR0cQel/r
+	 bBimgPHE80PjfxMftBBw8y43ZxvkTPS52hKaQpP2C/P8jpI++fedyBq4eRk1VDm57721v
+	 UZNO0bYV7HX+Jmqyc+NyHButm1Hz6v7r1gv+fxfk4ZVckPaIHTSDzVWowSLRhkvJf0aT7
+	 CcMi1VVKRpIiLY4WaVcqY0JvpfOvKWztgEZ82zg6m6SNC3VBw0+Hy9N2g7UILD1V0fQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 73A7F1F00936;
-	Mon, 14 Dec 2026 02:56:11 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 577BF1F01566;
+	Mon, 14 Dec 2026 02:56:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797216972;
-	bh=AZf8KcPBH0sRT7CgD5ZKbDYWLvgnp1mQoqG98F5j28U=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=N0UzkvnkTJuyYIwGQQWIgwSm5vUfpWzajVk9adbBfYVAK+KOVSvkqgITHife/bDED
-	 2CxQE/sSUTRVAKc3zfIJ3IOM7uEIeDFDICi+PGok1kInL+sf8CWxzgyeYzvBTM/Y7T
-	 8zMYy/puFPOYsphXT6gHfQ258PtPf4XjQKZjXAZqWJBOmXkx2PcIyIE9HReE0teWho
-	 En1Hyrpo469wVMFd30XCCwfBM4rBrpWQZZ2ZdIW77al40xOCyJGHrTzriAIoW5QAKs
-	 jaHvHQfkobHQvOMjxxCuEnRnJNcBErf1GDPin2XKRqRX4QdXHgkLywJDUslBK+d3tL
-	 cNHrSmnQPF7+g==
+	s=k20260515; t=1797216973;
+	bh=1NsrvFyPCwco3H8IF7+/JVvBmgc62WwVe6YgPhR1ho8=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=mBhM34S95jnzj/W/QptXCZ3InNTVim2pHblpKzqXa5toYf8+FaLNyUKJEUtngVRWP
+	 +nvVyTZQYRctFUCmzR9go2YdtuT+XIxQxG/N7ike5ut3rNFQBpHSdHgCtDCdviEzgN
+	 HFBWBBtrZX7YlKD5ZGqgq/xojsJwUqPu09zD5rfwWv1brLpFekf1gQY40TbSk9pfqy
+	 FOl3Ks5a7JpJU69zEHo8/phRA+bIgmiNP622dRgBo0po12lTxISrImCGz2PbrcOTnV
+	 Y9eBBU7zfdPMi+YWi8U7qhgtXJsveIPa2ttJUpuDAzyStrwxpi4lvnxle8yTHADjL/
+	 2nYtPSDAc0uYA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C8FDC53887;
-	Mon, 14 Dec 2026 02:56:10 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id D700353893;
+	Mon, 14 Dec 2026 02:56:11 +0000 (UTC)
 From: Ackerley Tng via B4 Relay <devnull+ackerleytng.google.com@kernel.org>
-Subject: [PATCH RFC 00/21] HugeTLB Accounting Selftests
-Date: Sun, 13 Dec 2026 18:56:01 -0800
-Message-Id: <20261213-hugetlb-accounting-v1-0-643564f4f9c6@google.com>
+Date: Sun, 13 Dec 2026 18:56:05 -0800
+Subject: [PATCH RFC 04/21] selftests/mm: add partial unreserve HugeTLB
+ accounting test
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAMFaH2sC/yWMzQrCMBAGX6V8ZwMmUhGvgg/gtXjIrmu6IqnkR
- 4TSd2/U4wzMzMiSVDKO3Ywkb806xQZ204FHH4MYvTWG27q9dXZnxhqkPMl45qnGojEYPjCReLL
- ierTwleSun990wOV8wvUvc6WHcPnusCwrbp6+KnsAAAA=
-X-Change-ID: 20261213-hugetlb-accounting-c8cbbeab1e25
+Message-Id: <20261213-hugetlb-accounting-v1-4-643564f4f9c6@google.com>
+References: <20261213-hugetlb-accounting-v1-0-643564f4f9c6@google.com>
+In-Reply-To: <20261213-hugetlb-accounting-v1-0-643564f4f9c6@google.com>
 To: Andrew Morton <akpm@linux-foundation.org>, 
  David Hildenbrand <david@kernel.org>, 
  "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
@@ -122,29 +121,30 @@ Cc: linux-mm@kvack.org, linux-kselftest@vger.kernel.org,
  Usama Arif <usama.arif@linux.dev>, Wupeng Ma <mawupeng1@huawei.com>, 
  Zhao Li <enderaoelyther@gmail.com>, Ackerley Tng <ackerleytng@google.com>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797216969; l=8136;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797216969; l=2932;
  i=ackerleytng@google.com; s=20260225; h=from:subject:message-id;
- bh=X4kickVjhNWiIib5dvuygtirwIe1sByoI2QNKDEcwXQ=;
- b=+vS7fUOofAuGqaOJJmt0nws/3gBDjGNJWQSmmBWnHunwtO1DZR0aEVsWuYiX3UCW+iAjY2Lri
- RTnVkult7fnCWWOPqK9TSeiLWEkZmfn4X5y+GmHmhiKwYcCQ9SQ2wWE
+ bh=PnJ3T7zU4neiwNF6j1ZP+opxmg+IvSUzxvVN79uSFdM=;
+ b=s/rIK9EC5uDRwxljuSpMpA2e2mWstZLRWQ+5lTZV6ggB0mZdkZFTG0+kzKqHsHVi+9x5pXwiP
+ epJAKTLDMV/Dj2ak+0fVPjbRmNVexv5mme5VBN1xEAJT5E8hrkndxXT
 X-Developer-Key: i=ackerleytng@google.com; a=ed25519;
  pk=sAZDYXdm6Iz8FHitpHeFlCMXwabodTm7p8/3/8xUxuU=
 X-Endpoint-Received: by B4 Relay for ackerleytng@google.com/20260225 with
  auth_id=649
 X-Original-From: Ackerley Tng <ackerleytng@google.com>
 Reply-To: ackerleytng@google.com
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: A441840010
-X-Rspam-User:
-X-Stat-Signature: 6rtmos5cnit31p671prdgi17t38mfzw1
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: cexh9jbj8ho5onywcpgrd6e1b377de3k
 X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797216973-127861
-X-HE-Meta: U2FsdGVkX185djm7u4lhrBGKcVo8xhTLurl0zvuKxxdQOumXDG/yEWLqnjmWj7FhFlxgS+gnuhzlqUmdhgNo8Hbj44B+ympXiL4GokvZWH30y4hITJ55OYOQbUI9CXuseGzHwbOjWmZIgnmBPweisHcEsIh8e+9QUIb49j+1AG//gZNcdM21QD3qGPlux0Aw8v8hr7JKED/grh2d6lGPHd8WVAkTt1CMAZm2c9UJMB/jud0soz08OY5WAmxhxjkFepn+XLmJx6AfdAjXqYCmU21tzaEJ+4js4/YfQGpywm8J1ZnUukfHm6IUbKZndIfa2n1Olw+rNEKgs6RdOVXnybgRJ2mjDLBvQl8Umdqucm0dLNiaLhBFxLZFNUKV4JO+PzyjaQpYzp3IvW5HiId37OZQY2dtAV4lTMxsFrVAP4ALmT2gRrGiC5ep/318W10BW/4pNaKKSzHWJyVOpcrhr9RcR8wodoveFEytHCqzkG55cO4tvxYf1sppEv1PlvCS2d74lerdXR7NyJ75mU8/qsg8rsqw2ReS8dSJQTYv0BIhkGfABAn/7V4uDkfX7TgVZs9LeQ72k+m8MMtO0xo+EoFGfpBLzUvfZTcq3jG8rMA/WQV0hfxz8kENWP2czZAtxqFQVFl5Tb4636CS1OL//qJYsM1xD8mpilJMM0D5o2FMuH9709DJQwWUim5TO2BGZCNcV+FWjuxr5QVAs7MLiqAw39F8r6iRMSCQ/PRgryvJ9Gw2zbzSQsb+jncBV6qcBvu/Q3LwWOw98jzSDF3exNwrPb9tidNlATYOaXddW4fqHG9W9oEKcUISYMEfDdAGfcmMbYTq0Z6ynejhKkdfrUGXQDZtybPsNC1e54fLSGxSXW0FobK1M0jiIhs2hfXW4nll6spjBE1udyif0wLOs8hDzvQxXFqaDggxKlR3XRfJCR0AMx2F+/BxlaLwzte09Nttzz2IeCty//Ao6gM
- 3VUT8P3w
- 6K9e/R8XPpte9aJwbHw7aeOGNZTNDlA1nnKGmFPnHfYeE6DELO+QOPQNGkSClHSyMS4YTWg9aATr+tvCzQFHuPHCeC4ZDdW6s/X7/Qquh1/FxG+fyMb0vHgBYQb8xPrZxNzEIPqb0zGbNK4D4UdjQmaDgwt+1bQDX33xb6aGcBMmJMxKi+mD8U8BSHMyMaNqLEQZFbtXpNvFFYlrakKk8/2rzySqo68uL4kFBrdVr7e0QXM27UJxIAHIRTo1LUUb52z//QOt41ayryM0tlWIemw0MtbqXxmbSJ/AT3ShpkHTVxiMMjlgtqkklZ0/fDZ9oZbgSg8531A8U7UP3a7Z++NNll5zGucFOA1Q6Mw1ASs9CsBBHHhhsfBtk33tzZwteJNIagM1X94uJ2Gs7T1HL7eC9GRVyFpZP/AnzOpq+JjdbmnNqbDcn4Gwy7ZpLUrErq4JeYN7l7JsZgeGEu1/upxxd9HvF51W3S9zc1k0Wpyu4EhsnFth8pRh7TcuaDmusjgwgGlKcD/+tNTNZPMkR39DPimRlWufVgn5DIzlLnAExJAI+qp63c61DoHPFXRgOdEyECBbFLStpwCL4VYfOFM7CapIGyXqIrwnoSWOKzfI2Nub+tsHaV57j+CGQRzOmoH3jDsVg2nrs0HEe26JNQWYqTbe3dW++m8IAJ4JkLT8LKGNQNDZzYB6D5tMoyLHD9iKVA4H9xhB2yJyVAMW4ItlGDQrbfgqq17X30OwbKltxcm24O3INMs2lHM18ABclPsCByp6vC3DcPF54+h9LYW5ePdw4DXsV3u22ma9nWG3+0/4=
+X-Rspam-User:
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 956B21C0009
+X-HE-Tag: 1797216974-595576
+X-HE-Meta: U2FsdGVkX186dLqPM0w0u9g5MVCUtYJgaYzq7tzRj0bLQXqRDa+5zjtUUqC50hH80kiaiFrfADuhkLh68jw4tH5y7OUKLTpfFEt83OJhxbHw6ahsoxXgXT9bRVXvA5Bvyjs4vctqPQ0AyrD7Cm1x6fZmOLhPPT9PUOOM1gjDrzu5W7/1DrcHxVMczie+yqS5X38CPs26be1w1oCBz4uuq2BSQ3AyLknJmUgCDDlc26h6ewObTh5nb0yFAZTE+LTLnUPUJQae44fpEDkc26pVr3gGiBGzSzocAQ7c5ltV7uQH4Yc/TZ3x96RfbBtagJhkltEoZztHKK1Y2ubt1HzV8m2owOcb30wHYjU+K4IY8RrFvzQtd6GkmhH3Ll+UxpTM8W1y8gYTdsf1blAEMPBcz2odFkDiF85kqjUx3k1dXJxCxlxDNeXAUzB4btt6DJjW0I0BcVvC+I23Ryfl6rUPgZOVZ57H/wtK6QQGck9nkxWrMlVzK3DX0mZIcvL8hdXSdJsAuGQcsKTMAbGqoSo/WwwP+zqw6BAe1UBFx9RWFKh8v6iGjyPWUxo2IHXSSSEUMIQCX8o+Amfa7UWDThxyPx6AEsh5ScZ2WUc3AjbblCsXD2+JpeGWL2H9tNfwXp0p/UvUyz7MQTAbuLuaFgpFyhav8iBeOTxWeWj24YBPTpsdbmYzrDQc9uwure8judMW1daj4crrlkSneyl8msBKPb9SfKMgHnwLFLraWRA59pYv+EuxEv0EqJbKckdgh630FVCsrlEivgoWi1VfVOwOaTIFXL+WNF1y5wiPFrgH8hTQ/ZUlC7WKPE+E+7tqXbBNDVEi4eTPSMpmWFNxCIA0exImnHF/90waTiXNh404nPQ9gfbRi2Yvd3jg8dbWRNVyoR8ohMNu+QXO4WY2Zlk/5VnGWmQNMiVGPs4eI4T23ZqyPn+w7bCON66Hp3LdVDNDVoyhpz2OynaWdavEfHP
+ SzFb4Lf/
+ GQh1IthkfUrcQoEsnOZvwBxCkwreXI9DWbTEL9blQt/ep1+cT18FNycMWkgThDMV6SH6b4c6J22JRKppEZ7NtNiJMPXVNxWDS9Vr6Y+oEU7iicsCIeUji48UjOvapgrwbfIA1rs7qEpNZ5eTHvGh7ssiwDCuQdDSSN+AkX1C5KTrcjY66MT2agT0oPK9Nmi96jCutOaVybLnw1DYefjo2yC6SeH8gtItmkCgTL3sNvqVExN3Riju0WC1Mk8F3EqeQ0UTvl/2MdojsIjKSI+oaix3RrfOLwVff5O1mqKvn4zxqmfBokJsL51t0aBJb5YrZoc2XUj/M4XKj7yCPqTTk83jReSGIZzl6eZsig+zUESk9Zzpn4lnOGFj+oJQo4PPVzSGNbynT3ZYjgTYFrjCgnCfBoGGVSbIuuxiQBWX00gAtj1PgjSFTOXM/4OPQFEzDak0FdmeKU8ve/DIY2qRUpEoSL1q3QOPWpg9bkUmV3ma8TLO2MNpIT+bNDT9d5xHhUI8S7D/GEST3f+uWPmsptFgiQqFgeZ0RVye7idOeB+CNOA8FRnHms8/BelDKVX60coGlfPSZpeKlpgGfr+0ziUe9YF/6igiSbIsfINjjp8KMv4neiXYNNSrfVWO2tbX32O9ZruEp1JKfdGOU5mJhi4UqMtuh888E2FLG5EJgSLo5W0Rm7QsI2xY3Qcp796a00oMQ57vuglvDBWVBcARPibRV4lCg2ydgEvSXVGC1MTvAvH44Wy0SwuF0eZMN0AesgocFUzkddkC74zX/bhO0gN547PcymsAd0e39SOlvgm96fvabvTcBJpY3ig==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -153,157 +153,76 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi!
+From: Ackerley Tng <ackerleytng@google.com>
 
-There is so much patching going on right now in HugeTLB accounting, and also a
-lot of patching stuff others have already patched and is on-list. :)
+Add a test covering partial unreservation across all five subpool mount
+configurations: reserving above the minimum-size floor and then dropping
+part of the reservation while some pages remain reserved.
 
-Not going to add on to the many patches, instead I think we need a bunch of
-tests, because:
+When a subpool has a non-zero minimum size, partially unreserving pages
+while other reservations remain must cap the subpool reserve refill to
+the remaining deficit below the floor instead of refilling up to the full
+minimum size and leaking global reservations.
 
-1. I'm concerned that the whack-a-mole patching might introduce regressions like
-   I did in [1], so it's better to have a nice test suite to cover what we
-   know. Thanks Karl Mehltretter for pointing out on [1] that there were
-   regressions!
-2. I think HugeTLB accounting might need some cleanup/refactoring (so it's more
-   understandable), and we should capture current use cases so the refactoring
-   going to come won't introduce regressions. The refactoring has to be done in
-   a way that would be bisectable anyway, so it's good to have a bunch of tests
-   to check that.
-
-This RFC is a proposal to collect use cases/code paths, and have them tested
-against all the variants of how subpools can be set up (no subpool, min_only,
-max_only, both, etc).
-
-In the patches, I've added Suggested-by:s, Link:s and CC:s to recent patches
-that inspired the tests.
-
-== Why introduce a userspace model for testing?
-
-A userspace model acts as an independent source of truth across all subpool
-variants so each test doesn't have to hand-calculate expected counters at every
-step.
-
-The model allows us to compute accounting based on the state (mounts, mappings,
-allocations, pins), and issues with racing/retries/rollbacks. We can let a race
-happen in the kernel and assert against the model once it settles, without
-needing the model itself to simulate the race.
-
-This series does not test HugeTLB accounting races yet though, so [6] from
-Aveline looks as if it doesn't patch anything. This series already ~20
-patches, I'm taking long enough and I would rather get feedback earlier and
-let this start being used to test patches so we could add the race tests
-later?
-
-The model also reframes reservations as availability buckets in different places
-(system, subpool, resv_map). It's kind of the mathematical complement but it is
-imo more understandable, and perhaps later during the kernel-side refactoring we
-could move to this?
-
-I can't promise I fully understand all of HugeTLB accounting, so please do
-challenge the model. :)
-
-== Test results
-
-Here's the current state of HugeTLB accounting and recent patches:
-
-* Good news: recent patching didn't introduce regressions.
-* Bad news: failing tests == bugs
-
-| Patch                                      | passes | failures | splats [8] | regressions |
-|--------------------------------------------|--------|----------|------------|-------------|
-| baseline                                   | 85     | 14       | 1          | -           |
-| + [2] (Chris: min_size= resv leak)         | 87 (1) | 12       | 1          | 0           |
-| + [3] (David: restore resv on race)        | 87 (2) | 12       | 1          | 0           |
-| + [4] (David: return resv to subpool)      | 88 (3) | 11       | 1          | 0           |
-| + [5] (Aveline: serialize subpool release) | 88 (2) | 11       | 1          | 0           |
-| + [6] (Aveline: exclude pending charges)   | 88 (2) | 11       | 1          | 0           |
-| + [7] (Aveline: fix alloc failure leak)    | 90 (4) | 9        | 1          | 0           |
-
-(1) Fixed min_only and min_and_max private_unreserved_alloc_rollback.
-(2) No tests fixed yet: these target race conditions (and atomic-context
-    folio_put() in [5]). If people like this testing approach, I can add race
-    tests in a follow-up.
-(3) Fixed min_and_max shared_unreserved_alloc_rollback.
-(4) Fixed max_only and min_and_max unreserved_alloc_global_oom.
-
-To run the tests quickly, boot with hugepagesz=2M hugepages=6 so the default
-hugepage pool matches the 6 hugepages used by the tests and avoids shrinking and
-regrowing the pool on every test. Enable CONFIG_USERFAULTFD=y to run
-shared_unreserved_alloc_rollback (it skips otherwise). Running this on an
-unpatched kernel hits the known subpool use-after-free splat/hang described at
-[8] and leaves leaked HugeTLB state on some failures, so run tests individually
-and reboot the test machine when state is dirty. :)
-
-== Going forward/asks
-
-Given that we're in a patching frenzy now, to make backporting to stable easier,
-I think we should go ahead with any fixes and smaller fixes first. My series [9]
-will fix some more failures and the splat, but that does involve some
-refactoring so if others get to it first, we should probably just patch whatever
-we can?
-
-What do people think of this testing setup (userspace model)? Keep going, or in
-some other direction?
-
-Patch 1 in this series is a cleanup to allow mm selftests to use min() and
-max(), and I think that can merge first.
-
-[1] https://lore.kernel.org/all/20260916-hugetlb-subpool-always-track-used-v3-0-38aae9b5ccdd@google.com/
-[2] https://lore.kernel.org/all/20261116-fixes_hugetlb-v2-13-4dd9e94ea9ac@kernel.org/
-[3] https://lore.kernel.org/all/20261208-hugetlb_fixes_2-v3-3-c58829b0625c@kernel.org/
-[4] https://lore.kernel.org/all/20261208-hugetlb_fixes_2-v3-4-c58829b0625c@kernel.org/
-[5] https://lore.kernel.org/all/20261125-hugetlb-subpool-release-v1-1-7398c24d09b0@gmail.com/
-[6] https://lore.kernel.org/all/20261214-mm-hugetlb-subpool-pending-v3-1-a44500af0852@gmail.com/
-[7] https://lore.kernel.org/all/20261214-mm-hugetlb-subpool-pending-v3-2-a44500af0852@gmail.com/
-[8] https://lore.kernel.org/all/566ddeb4.2ad04.1a202302fe1.Coremail.xuhx@hust.edu.cn/
-
+Suggested-by: Jinmeng Zhou <zhoujinmeng@bytedance.com>
 Signed-off-by: Ackerley Tng <ackerleytng@google.com>
+Cc: Joshua Hahn <joshua.hahnjy@gmail.com>
+Cc: Karl Mehltretter <kmehltretter@gmail.com>
+Link: https://lore.kernel.org/all/20260907132055.26696-1-zhoujinmeng@bytedance.com/
+Link: https://lore.kernel.org/all/20260916-hugetlb-subpool-always-track-used-v3-0-38aae9b5ccdd@google.com/
 ---
-Ackerley Tng (20):
-      selftests/mm: add basic HugeTLB reservation accounting test
-      selftests/mm: add HugeTLB reservation extension and teardown test
-      selftests/mm: add partial unreserve HugeTLB accounting test
-      selftests/mm: add subpool reservation OOM HugeTLB accounting test
-      selftests/mm: add basic reserved allocation and free HugeTLB test
-      selftests/mm: add reserved allocation above floor HugeTLB test
-      selftests/mm: add mixed allocated and reserved teardown HugeTLB test
-      selftests/mm: add partial truncate with allocated pages HugeTLB test
-      selftests/mm: add basic unreserved allocation and free HugeTLB test
-      selftests/mm: add unreserved allocation above floor HugeTLB test
-      selftests/mm: add partial free of unreserved HugeTLB allocation test
-      selftests/mm: add unreserved allocation OOM HugeTLB test
-      selftests/mm: add global-OOM unreserved allocation HugeTLB test
-      selftests/mm: add basic HugeTLB page pin and unpin test
-      selftests/mm: add HugeTLB page pin outliving file close test
-      selftests/mm: add page pinning outliving unmount HugeTLB test
-      selftests/mm: add unallocate-to-reserve HugeTLB test
-      selftests/mm: add pinned unallocate-to-reserve HugeTLB test
-      selftests/mm: add private unreserved allocation rollback HugeTLB test
-      selftests/mm: add shared unreserved allocation rollback HugeTLB test
+ .../testing/selftests/mm/hugetlb_accounting_test.c | 37 ++++++++++++++++++++++
+ 1 file changed, 37 insertions(+)
 
-Lisa Wang (1):
-      selftests/mm: add tools/include to CFLAGS and clean up pkey u64 types
+diff --git a/tools/testing/selftests/mm/hugetlb_accounting_test.c b/tools/testing/selftests/mm/hugetlb_accounting_test.c
+index 415ee4ccc4002..678b500788d90 100644
+--- a/tools/testing/selftests/mm/hugetlb_accounting_test.c
++++ b/tools/testing/selftests/mm/hugetlb_accounting_test.c
+@@ -258,4 +258,41 @@ TEST_F(accounting, reserve_extend_and_destroy)
+ 	ASSERT_KERNEL_MATCHES_MODEL();
+ }
+ 
++/*
++ * Test partial unreservation across all subpool variants. Dropping part of a
++ * reservation while pages remain reserved must cap subpool minimum-size
++ * refills to the remaining deficit rather than leaking global reservations.
++ */
++TEST_F(accounting, partial_unreserve)
++{
++	ASSERT_EQ(kernel_mount_subpool(&self->ksys, variant->min_hpages,
++				       variant->max_hpages), 0);
++	ASSERT_EQ(action_create_subpool(&self->sys, variant->min_hpages,
++					variant->max_hpages), 0);
++	ASSERT_KERNEL_MATCHES_MODEL();
++
++	ASSERT_EQ(kernel_create_resv_map(&self->ksys), 0);
++	ASSERT_EQ(action_create_resv_map(&self->sys), 0);
++	ASSERT_KERNEL_MATCHES_MODEL();
++
++	/* Reserve 3 pages (draws above min_size floor when min_hpages == 2). */
++	ASSERT_EQ(kernel_reserve_pages(&self->ksys, 3), 0);
++	ASSERT_EQ(action_reserve_pages(&self->sys, 3), 0);
++	ASSERT_KERNEL_MATCHES_MODEL();
++
++	/* Partial unreserve of 2 pages leaves 1 reserved and refills floor. */
++	ASSERT_EQ(kernel_unreserve_pages(&self->ksys, 2), 0);
++	ASSERT_EQ(action_unreserve_pages(&self->sys, 2), 0);
++	ASSERT_KERNEL_MATCHES_MODEL();
++
++	/* Destroying the resv_map releases the remaining reserved page. */
++	ASSERT_EQ(kernel_destroy_resv_map(&self->ksys), 0);
++	ASSERT_EQ(action_destroy_resv_map(&self->sys), 0);
++	ASSERT_KERNEL_MATCHES_MODEL();
++
++	ASSERT_EQ(kernel_umount_subpool(&self->ksys), 0);
++	ASSERT_EQ(action_remove_subpool(&self->sys), 0);
++	ASSERT_KERNEL_MATCHES_MODEL();
++}
++
+ TEST_HARNESS_MAIN
 
- tools/testing/selftests/mm/Makefile                |    6 +-
- .../selftests/mm/hugetlb_accounting_kernel.c       |  539 ++++++++++
- .../selftests/mm/hugetlb_accounting_kernel.h       |   72 ++
- .../selftests/mm/hugetlb_accounting_model.h        |  593 +++++++++++
- .../testing/selftests/mm/hugetlb_accounting_test.c | 1111 ++++++++++++++++++++
- tools/testing/selftests/mm/pkey-arm64.h            |    4 +-
- tools/testing/selftests/mm/pkey-helpers.h          |   15 +-
- tools/testing/selftests/mm/pkey-powerpc.h          |    4 +-
- tools/testing/selftests/mm/pkey-x86.h              |    2 +-
- tools/testing/selftests/mm/protection_keys.c       |   64 +-
- tools/testing/selftests/mm/run_vmtests.sh          |    1 +
- 11 files changed, 2363 insertions(+), 48 deletions(-)
----
-base-commit: c7e6e95444f8ce006354c276220cbcf1948d086a
-change-id: 20261213-hugetlb-accounting-c8cbbeab1e25
-
-Best regards,
---  
-Ackerley Tng <ackerleytng@google.com>
+-- 
+2.56.1.987.g2ec0ab4260-goog
 
 
 
