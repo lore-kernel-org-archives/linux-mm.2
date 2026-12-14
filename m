@@ -1,107 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id DEC01606A31D
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 08:16:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B92BA606A6A8
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 08:17:07 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Lt7gRNhZ
 Received: by kanga.kvack.org (Postfix)
-	id 4D8896B05BE; Mon, 14 Dec 2026 03:16:29 -0500 (EST)
+	id 0DC216B05C0; Mon, 14 Dec 2026 03:17:01 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 4A7AE6B05BF; Mon, 14 Dec 2026 03:16:29 -0500 (EST)
+	id 08B2A6B05C1; Mon, 14 Dec 2026 03:17:01 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 396CF6B05C0; Mon, 14 Dec 2026 03:16:29 -0500 (EST)
+	id EBBCA6B05C2; Mon, 14 Dec 2026 03:17:00 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 09AED6B05BE
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 03:16:29 -0500 (EST)
-Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 6469BA787C
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 08:16:28 +0000 (UTC)
-X-FDA: 85541881656.11.7B7D25F
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
-	by imf14.hostedemail.com (Postfix) with ESMTP id 2C1D9100013
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 08:16:24 +0000 (UTC)
-Authentication-Results: imf14.hostedemail.com;
-	dkim=none;
-	spf=pass (imf14.hostedemail.com: domain of lienze@kylinos.cn designates 124.126.103.232 as permitted sender) smtp.mailfrom=lienze@kylinos.cn;
-	dmarc=none
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id BDBCA6B05C0
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 03:17:00 -0500 (EST)
+Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 3E8FB402C7
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 08:17:00 +0000 (UTC)
+X-FDA: 85541883000.09.8C05E25
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	by imf17.hostedemail.com (Postfix) with ESMTP id BF1F14000E
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 08:16:54 +0000 (UTC)
+Authentication-Results: imf17.hostedemail.com;
+	dkim=pass header.d=163.com header.s=s110527 header.b=Lt7gRNhZ;
+	dmarc=pass (policy=none) header.from=163.com;
+	spf=pass (imf17.hostedemail.com: domain of liujinlong176@163.com designates 117.135.210.3 as permitted sender) smtp.mailfrom=liujinlong176@163.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797236186;
-	b=MusOX/Zm2JfEDxb/ZqTg4YTXSndj7KQ4Ee+vL2nJBJOmfVGVLS4VLhNgs7b0mPsEP07liV
-	5kTWHhOeSmRDF+dolr+ISEoDRb9Md1x2wpVGt2fQx/qV8gZRQfaPWEvspve1pCW/sUuCiV
-	GuUs9N/9GDlV9oan29g6Ae8OxQQgxDA=
+	t=1797236218;
+	b=FrtxJvAwUM7ZvrFqAulEVam6IE09Y15A/74TFuoFNTvGgYigZH57TkDIQM8vulda9WxouP
+	kkRJJytxhXGE4Z4GusmUusCYT4diLRex5uZ8+dgwSlS00o9FvnM0uW181sDFpsj35zZHFT
+	ZIBu46AOphi6fGTp8FKhzmvvAKvO0xU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797236186;
+	s=arc-20220608; t=1797236218;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references; bh=Wpdq8ra0SrvKwfE+fxl5p3UHgr2qa8HQiYlYhBXnyhM=;
-	b=RpdBWdJN2z4aQimJv4U7rM6sJgAbVbzO9EvZu7w1qjCWqOEyuC8ibsPD62pTJQ0bvClH+m
-	EAo3UJqBxKOlVwK5uIwX20wQ6vHoL+Fs6OlVywKxm/rzaDkC9+ZY2tH+yeZDkm2Qjt7N2x
-	A9xQG/wfwJOf0TD8sHt0fciGJ5aO76o=
+	 in-reply-to:references:dkim-signature;
+	bh=R6NDap8U7Eax4vSTnUzuNrCpmCMrvj4wp4mfrfWHeRA=;
+	b=oc3G+ZJknZyE04gRa6VzifICScL3z6/Faf6ebLVjJl5BkwH5+1d2eM3X5ZDLU9K22N5KwR
+	GCYoxruU4k5JA21YCz79xVLhWbn7FhhkbcCaxDdvQuSvc22PE6ADZzNjUcdGqueW6aB4v9
+	NVyvAhlnvYC1tcbZcMO2h140rhHGr0M=
 ARC-Authentication-Results: i=1;
-	imf14.hostedemail.com;
-	dkim=none;
-	spf=pass (imf14.hostedemail.com: domain of lienze@kylinos.cn designates 124.126.103.232 as permitted sender) smtp.mailfrom=lienze@kylinos.cn;
-	dmarc=none
-X-UUID: 9fef55f8f79611f19a56ed5b684f684d-20261214
-X-CTIC-Tags:
-	HR_CC_COUNT, HR_CC_DOMAIN_COUNT, HR_CC_NAME, HR_CC_NO_NAME, HR_CTE_8B
-	HR_CTT_MISS, HR_DATE_H, HR_DATE_WKD, HR_DATE_ZONE, HR_FROM_NAME
-	HR_SJ_DIGIT_LEN, HR_SJ_LANG, HR_SJ_LEN, HR_SJ_LETTER, HR_SJ_NOR_SYM
-	HR_SJ_PHRASE, HR_SJ_PHRASE_LEN, HR_SJ_WS, HR_TO_COUNT, HR_TO_DOMAIN_COUNT
-	HR_TO_NO_NAME, IP_TRUSTED, SRC_TRUSTED, SA_TRUSTED, SA_EXISTED
-	SN_TRUSTED, SN_EXISTED, SPF_NOPASS, DKIM_NOPASS, DMARC_NOPASS
-	UD_TRUSTED, CIE_BAD, CIE_GOOD_SPF, GTI_FG_BS, GTI_C_CI
-	GTI_FG_IT, GTI_RG_INFO, GTI_C_BU, AMN_T1, AMN_GOOD
-	ABX_MISS_RDNS
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:573bfbca-0260-4bd4-a194-568b43ee21bb,IP:10,
-	URL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
-	:release,TS:10
-X-CID-INFO: VERSION:1.3.19,REQID:573bfbca-0260-4bd4-a194-568b43ee21bb,IP:10,UR
-	L:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:r
-	elease,TS:10
-X-CID-META: VersionHash:7db8b62,CLOUDID:1c87ae86308c112564681856b37c9165,BulkI
-	D:26121416161520BV97TL,BulkQuantity:0,SF:17|19|38|66|78|102|127|136|153|85
-	0|865|898,TC:nil,Content:0|15|50|99,EDM:-3|-100,IP:-2,URL:99|1,File:nil,RT
-	:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP
-	:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_FAS,TF_CID_SPAM_FSD,TF_CID_SPAM_ULS
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 9fef55f8f79611f19a56ed5b684f684d-20261214
-X-User: lienze@kylinos.cn
-Received: from localhost.localdomain [(39.156.73.11)] by mailgw.kylinos.cn
-	(envelope-from <lienze@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 1967263073; Mon, 14 Dec 2026 16:16:12 +0800
-From: Enze Li <lienze@kylinos.cn>
-To: sj@kernel.org,
-	shuah@kernel.org,
-	akpm@linux-foundation.org
-Cc: damon@lists.linux.dev,
+	imf17.hostedemail.com;
+	dkim=pass header.d=163.com header.s=s110527 header.b=Lt7gRNhZ;
+	dmarc=pass (policy=none) header.from=163.com;
+	spf=pass (imf17.hostedemail.com: domain of liujinlong176@163.com designates 117.135.210.3 as permitted sender) smtp.mailfrom=liujinlong176@163.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=R6
+	NDap8U7Eax4vSTnUzuNrCpmCMrvj4wp4mfrfWHeRA=; b=Lt7gRNhZzxlAQv9OdF
+	xVJXOmfZ+SzA1cP0DuoGvP8c6uYgDCkU3YJBhlGAxet5TZWentFUjxS6NViXfEwU
+	og6np86tcLPYtnxyFq3QcHzNgwf/cWY7l7D9aUijQmSICWo5HbTKzQtMg6gqEIBF
+	vAfcnoLeuUMFARkP6oXPhZQ9s=
+Received: from localhost.localdomain (unknown [])
+	by gzsmtp4 (Coremail) with SMTP id PygvCgAX5pnrpR9r914XLw--.51307S2;
+	Mon, 14 Dec 2026 16:16:45 +0800 (CST)
+From: liujinlong176@163.com
+To: SeongJae Park <sj@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	damon@lists.linux.dev,
 	linux-mm@kvack.org,
-	linux-kselftest@vger.kernel.org,
-	Enze Li <lienze@kylinos.cn>
-Subject: [PATCH v2 0/2] selftests/damon: add support for 32-bit systems
-Date: Mon, 14 Dec 2026 16:15:29 +0800
-Message-Id: <20261214081531.501398-1-lienze@kylinos.cn>
+	Enze Li <enze.li@linux.dev>,
+	Aveline Noir <jm5905938@gmail.com>,
+	liujinlong <liujinlong@kylinos.cn>
+Subject: [PATCH v4 0/5] mm/damon/core: fix 32-bit overflow in monitoring calculations
+Date: Mon, 14 Dec 2026 16:16:38 +0800
+Message-Id: <20261214081643.3788770-1-liujinlong176@163.com>
 X-Mailer: git-send-email 2.25.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 2C1D9100013
+X-CM-TRANSID:PygvCgAX5pnrpR9r914XLw--.51307S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7WFy7KFW7Aw18WrWDJw13Arb_yoW8KF48pF
+	WfKrn8tr4DJ3W3X39avay7ZF1YyF95Ja1rWFZxK3yrAF4Yv3ZruFWI93WrCasrCr9rtF1S
+	qwnrX39ruayqq3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j773kUUUUU=
+X-CM-SenderInfo: xolxyxxqor0wqrxwqiywtou0bp/xtbC6A1HWmsfpe2Y0AAA3M
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Stat-Signature: xwme7rnwwug67bwi174cb3fnzz34fgme
-X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,
+X-Rspamd-Queue-Id: BF1F14000E
+X-Stat-Signature: 1gcdumqmamez8kpq83riwrqwf1jm19re
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
 	SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797236184-727091
-X-HE-Meta: U2FsdGVkX1+H6hUZcd0a4VTeMe6YTsxchE0bmSDKLK8E5LZx3FynBWgvcWIjdk0OL0iKhvIgfwnjbdVvaWSBBvbD38kMQXzBOS9YdcGfBwtN6ii6WmJ4Di+jG8ba4WNQYuAiMlVpjN6IaykmOvQfkGxRpnD7XNsPa3dLCJeI9KkyGbeKbXai8qMHgmzpN9w2Ucjc7ypXyV47NVmSxoLBMb+0RzFJ4Lbc3wImywDXXfcrQaMSDXAKanD5QKDe2fzIErdgPz+V2gi+3uEc3LYTRbyN/jAFwfC4+E5rzT2ejTn4t8aihBp8ViTdoA/uSzfwzmF/WB/v9vT0ogq5QSKbs0BpXG6NDN/yvvy0KKIpYP1bSEh41uN5F+f6WEjpkJyvFpyqH/OHO8U6F+2TO1xoCgZcCDZlmW7Q4bfOcyPyikGt+NaNC0rfixQ/9cktMPdoROM3wT91xilk/S+jDw/TrWcENPToIfht55Sa0kI39TH3uNgPYXOnalLblcFAiXouw1yz3yFSqwQypDzzVXF/gA1T1Ke4RrB24uXnw1FAubopLF1LhAi/MgzvjaxsS0gBE+reF/0/zyvGCEp6FuI6n4vC7Y4pTr3MP1mclSOWyGWO2nsoOzgODfbIJhkOLbevqQU/dVIoEb6jLAIjZlsxrNTFGzhQV04Cx9145yK9m9eSs29BJbzFpo13bnfTeMTNMiIjTMCjqJN0Gg7i/CUgITbkpsV/0qIezMsqReck+Y55x5AaEgVxA+FqipNPAOHwD39wFskkNWw5QNSOvqNa8OxX+5fc1RsDAxe0WKy0qTN1jiCeRdk50IJs/Y1uiFsmUhTYe/XXkccc/VUG7cUYZ+P2VYXOnEqQDZW8knzmhri5S+rY0H1M827P+h+OI3hs2IIAEtY8c7pcqmr7jxQRK55DM4l0sGxwpoWiSDsKAI804bcBp3ItB4Rc7EJTvRBbUG6R5n2YfkvLQuEsZtU
- ZkLBBRTW
- Wc6ep8qE9S3k2VC77go97omuQxJC3Zd+iGxVNdifTY3FYUWPC2EDr70iI0xXFTuSGvVz7rdm96qVHBsUQWC59lgayPdURZuqj+TtVF7WCZwahiTs=
+X-HE-Tag: 1797236214-92515
+X-HE-Meta: U2FsdGVkX1/AmiX9IozhHMG4bvz+KGXvDnslY4F41Po8CKdyC2j1QOvasm6usIBiSOFw2peUFR9FTpwmx2Bla0Cv3BYm+NyZdjdLB5m6lyxfwiRNLthtroaB9B5LT1h+2VdCBPYztqwcYxfhqCEXlmB7eCfSYXyetzwnkURRD7aVWsb1Mx7p9328GjKTHuh3Mfl58eIoCJbhH8iG9viTyoeNzLmRWupaZXZlHnXBCshVUpvJz4yfbc9uvik4+PPxH8imsvntwYPLmVuv/Sp9ezbe3XyZls9Bg7ds6lbEVtc2mdQhIQx1wpSIiM6skX6kQvwfEPjFvJzahllZrau9L+fxp6gnBHCQAvd971Ekg//B38aDl4W2L0cNKMm91tUKSo+MG3Hte5syJle8P7bYMSISGZc9USXxx8P+SOQC//LLarGb7zKVimYQXnILAozG3tt+/87RvVhtFmEuIEiwE7KmhVlZyYHDQD9jFwBxaS/bDDMRtAGJLWfQqctFaeWmDIzo6WyvFPV+Q5QIo0mPm3v4u/8TL6kX/aVwiU/seHioAc1V+zF3Mb1vlF5rTw5nGQ4fawcr38LopLnz5UYej9aXzQzl/6x4VjFGW2Xcq2ZdBVZLsdfonDAlCAr7ptw7FW2A6cXUw4iTyOHJrost/846WwEvkbF/4gPTlhe0ZxmFnBBfJfKYTeJAateVoXJhuDAZ1XTYmTsjgVdj961v6Q0FUoGLai0uBN/2LkpY+W9ix+a4UB6KxHw1zhoIE1VBcteqHMWqbyzX5JIvVW536hVrwEUepE0kKBZra57frUyGoC+mWo/ZKXSa18keIq73K4m/uuASpmiBXsUvUe/uioVwI1LR9Zw9t8pk2grnOUMASJ5oJjK3KhUkNBHRCVequw2f4G1uXmnFf57BSLY1pEhFhXPMJbGt3JVgYPrSteEDXTqbYw13FNLMakKMqrMKbHcFWcoNNpBHwWLUR1L
+ ZUW+S3z7
+ F6M1gIKL8cupRNhRsVtGxy1UvleI12t6fTlyzrek0AfBXY8m7uaGvu9Pp/2spQOFgQhr7DG8U5RxkYv9ZKUZhB5BkrIO10iha/xb/0SK6JJ65CNNA8zONoefxgjv2llD/ZJJXst5ulSOQSxsmxaUMQyicW8a5kPvLwlhej+xGcHEtYfPsKcQJJoWSuJcZflhQhpDVGKaF90SwBAXdDC5vT9f22rAvZRZAtAxCOkXAPBFA6vZhpgnFrpLQOybWmAvIjZbLr3vVyNMbqWJ9UKJf80ggb79hQZr3TPmrVf0/ogqp3fEHeMGlnpEm/9Q2FK1Q+qMc2mH53O6mI4Y2FreKCNoZjrdZf78KV7Bki6y9vPljNggnvYU/iAXYwc75iVF+iDKqfDgVMr7/eZ68Hd0NT+zhElEjVaLPTnzdlHEVic8h5WaBuWsagmVD7PyOfnPzaBMnBCKMXEMZGvMJNPzjB9eSgeBMPX1jlYrO5jruwQajuJ09wKS2sox9r0qc2PMw9Zpp
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -110,44 +96,56 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+From: liujinlong <liujinlong@kylinos.cn>
 
-The 32-bit overflow fix series [1] needs to be validated on a 32-bit
-system.  While reviewing that series and preparing the DAMON selftests
-for that run, I found the tests fail to start at all on 32-bit systems:
-the size and age maximums are written to sysfs as 2**64 - 1, which
-kstrtoul() rejects with -ERANGE.  kdamonds fails to start and the tests
-exit.
+Several monitoring calculations in mm/damon/core.c multiply values in
+unsigned long, which is 32 bits on 32-bit architectures.  The products
+overflow with the default parameters, producing incorrect results for
+region age tracking, interval auto-tuning, and the weighted averages
+computed when merging regions.
 
-Make the selftests work on 32-bit systems.  Patch 1 sets the default size
-maximum to ULONG_MAX in _damon_sysfs.py; patch 2 reuses it for the age
-maximum in three callers.
+The five fixes are independent, but address the same class of 32-bit
+overflow.  The divisions use div64_u64() and div64_u64_rem(), which
+32-bit builds can link, and the intervals score is calculated in the way
+mult_frac() does, so that no intermediate product needs to exceed 64
+bits on both 32-bit and 64-bit builds.
 
-Tested on both 32-bit and 64-bit systems, and all selftests passed.
+liujinlong (5):
+  mm/damon/core: fix 32-bit overflow in age conversion
+  mm/damon/core: fix 32-bit overflow in intervals score
+  mm/damon/core: fix 32-bit overflow in nr_accesses weighted average
+  mm/damon/core: fix 32-bit overflow in age weighted average
+  mm/damon/core: fix 32-bit overflow in probe_hits weighted average
 
-Thanks,
-Enze
+ mm/damon/core.c | 35 +++++++++++++++++++++++------------
+ 1 file changed, 23 insertions(+), 12 deletions(-)
 
-Changes in v2 [2]:
-- Use ULONG_MAX, obtained via ctypes.c_ulong(-1).value, instead of deriving
-  the value from the native pointer width, as suggested by SJ.
-- Add Fixes tags to both patches, as SJ suggested.
+---
 
-[1] https://lore.kernel.org/all/20261211030914.2026084-1-liujinlong176@163.com/
-[2] https://lore.kernel.org/all/20261212083126.596414-1-lienze@kylinos.cn/
+Changes in v4:
+- Fix the two 64-bit overflows in the intervals score that Sashiko and
+  Aveline Noir reported.  The target access events and the score are
+  calculated in the way mult_frac() does, by splitting the division into
+  the quotient and the remainder, so that neither
+  max_access_events * goal_bp nor access_events * 10000 is calculated.
+- Add the changelogs of all previous revisions.
 
-Enze Li (2):
-  selftests/damon/_damon_sysfs: support 32-bit systems for size range
-  selftests/damon: support 32-bit systems for access pattern age
+Changes in v3:
+- Rebase onto the latest mm-new, as Enze Li and SeongJae Park asked.  The
+  region merge patch now follows the damon_for_each_probe() loop.
+- Split the series into one patch per overflow.
+- Use div64_u64() instead of mul_u64_u64_div_u64(), which can raise a
+  #DE on x86_64, as Sashiko reported.
 
- tools/testing/selftests/damon/_damon_sysfs.py               | 4 +++-
- tools/testing/selftests/damon/damos_apply_interval.py       | 6 ++++--
- tools/testing/selftests/damon/damos_quota.py                | 3 ++-
- .../sysfs_update_schemes_tried_regions_wss_estimation.py    | 3 ++-
- 4 files changed, 11 insertions(+), 5 deletions(-)
+Changes in v2:
+- Use div_u64 and mul_u64_u64_div_u64 in damon_get_intervals_score()
+  instead of raw division and mult_frac to avoid 32-bit linking errors.
+- Add missing Fixes tag for the age calculation in patch 2.
 
+v3: https://lore.kernel.org/all/20261211030914.2026084-1-liujinlong176@163.com/
+v2: https://lore.kernel.org/all/20261210024934.1501204-1-liujinlong176@163.com/
+v1: https://lore.kernel.org/all/20261210015604.1486685-1-liujinlong176@163.com/
 
-base-commit: 2a1bf643e45aca29e09262f0dcf2bad226ecc664
 -- 
 2.25.1
 
