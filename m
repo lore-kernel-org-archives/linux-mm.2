@@ -1,100 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E069F606A32F
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 06:37:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 47F94606A31D
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 06:37:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=4pZ32J/q
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Ousy87vf
 Received: by kanga.kvack.org (Postfix)
-	id DE21F6B05B2; Mon, 14 Dec 2026 01:37:29 -0500 (EST)
+	id 494116B05B3; Mon, 14 Dec 2026 01:37:30 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id DBB476B05B6; Mon, 14 Dec 2026 01:37:29 -0500 (EST)
+	id 442C96B05B6; Mon, 14 Dec 2026 01:37:30 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id CFBE46B05B7; Mon, 14 Dec 2026 01:37:29 -0500 (EST)
+	id 37F776B05B7; Mon, 14 Dec 2026 01:37:30 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 9F9966B05B2
+	by kanga.kvack.org (Postfix) with ESMTP id CA2DA6B05B3
 	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 01:37:29 -0500 (EST)
-Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 103A0160289
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 06:37:29 +0000 (UTC)
-X-FDA: 85541632218.18.538E9F3
-Received: from canpmsgout03.his.huawei.com (canpmsgout03.his.huawei.com [113.46.200.218])
-	by imf05.hostedemail.com (Postfix) with ESMTP id AF254100004
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 06:37:24 +0000 (UTC)
-Authentication-Results: imf05.hostedemail.com;
-	dkim=pass header.d=huawei.com header.s=dkim header.b="4pZ32J/q";
-	spf=pass (imf05.hostedemail.com: domain of longwei27@huawei.com designates 113.46.200.218 as permitted sender) smtp.mailfrom=longwei27@huawei.com;
-	dmarc=pass (policy=quarantine) header.from=huawei.com
+Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 61E991C4354
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 06:37:28 +0000 (UTC)
+X-FDA: 85541632176.17.2D8DE23
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by imf18.hostedemail.com (Postfix) with ESMTP id 3829E1C0009
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 06:37:26 +0000 (UTC)
+Authentication-Results: imf18.hostedemail.com;
+	dkim=pass header.d=arm.com header.s=foss header.b=Ousy87vf;
+	dmarc=pass (policy=none) header.from=arm.com;
+	spf=pass (imf18.hostedemail.com: domain of dev.jain@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=dev.jain@arm.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797230247;
-	b=NwP4vT0ZBGxpDdK/O4+SGG4nSEI3YhhuKnIOjC33guF/gIGFMI+LmYWoIi4c/aUGfemgtK
-	CW7LUSbfztSesFy/qN0yOwMrQ1AXjelLPPWNGtVzFFAppXk8SFEU12S8v/onltnS+ii88O
-	XkKny3SrrfSiMs8p1hwgmkbAaxJFcjQ=
+	t=1797230246;
+	b=26nUjpP11tUHy/XKWpyJ+MTttjk78MG5I7WZslEfeP+cfX0zI7QMvU4WMVU7kw0t+aZNgJ
+	aOMYaJV67oFZ88ibY8roB57h5tigHxNWYqV8zmgw3wj0rYKdyjUSZAtVa/5xbDTgYlwFTC
+	aNsq+QQQDW4n/cs9diEWlFeJKOeIh2c=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797230247;
+	s=arc-20220608; t=1797230246;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=R6Xt1A4+J9udHwPTlvFGFAhshNi2a9jVm1ziZGDX/CU=;
-	b=Qsgt2+Uzrl65zCwCZ91XS8Tw65U+ukgkkUCL25XlSGCWJI61NOL6LHT06PTGYm0N/HolDd
-	p2Hn3JcslhBjtiKj4liKiXcmb2BlCQrhbRM5q7ByrFhFmq67u4tJ31+V8dOfUsxoUkRMtB
-	c8Cl3M2+u0srGx4V4XT09OZs/tAdYu0=
+	bh=7a7QTJxcgT7By1kCoqj2uF4IUh3BqxQtXbe4tZHMsWA=;
+	b=JSegO+nKmt8QCjmY9Jqiqk/i2E1J6Rc98KfYoetZYSW0kHNPnKLFJ5zPHN2QTAqo8un2Qx
+	FN8Lxqt2yHcODkWfp9yRhJV6kq1c4eCXJKnLv26F8Iw8jiF8FqGQ4IukE2+2uhDi1IVfRC
+	f1b6AcWmcP2bzbmmJtgIiw4fXaErzNU=
 ARC-Authentication-Results: i=1;
-	imf05.hostedemail.com;
-	dkim=pass header.d=huawei.com header.s=dkim header.b="4pZ32J/q";
-	spf=pass (imf05.hostedemail.com: domain of longwei27@huawei.com designates 113.46.200.218 as permitted sender) smtp.mailfrom=longwei27@huawei.com;
-	dmarc=pass (policy=quarantine) header.from=huawei.com
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=R6Xt1A4+J9udHwPTlvFGFAhshNi2a9jVm1ziZGDX/CU=;
-	b=4pZ32J/qa34UHOn6Uos/ianjQhSn+SYd7wvnis35sm2/NgMYeOHkp7opqdCgRrvDyRgNqd3+i
-	6urMLN0nHhULOs2sy/it+Rl3UpoPgWDMiOq17ar67R/spoLtI5JLqhSWxh4nvW9LpO+oU3Wti1K
-	OpJR1gyGIojrVE+TefFU67Q=
-Received: from mail.maildlp.com (unknown [172.19.162.144])
-	by canpmsgout03.his.huawei.com (SkyGuard) with ESMTPS id 4jnr6441whzpTKJ;
-	Mon, 14 Dec 2026 14:35:40 +0800 (CST)
-Received: from kwepemo200009.china.huawei.com (unknown [7.202.195.26])
-	by mail.maildlp.com (Postfix) with ESMTPS id 8A8974056E;
-	Mon, 14 Dec 2026 14:37:16 +0800 (CST)
-Received: from [10.174.185.4] (10.174.185.4) by kwepemo200009.china.huawei.com
- (7.202.195.26) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 14 Dec
- 2026 14:37:15 +0800
-Message-ID: <6e2e475d-6e95-4baf-a531-5b76d8e992b7@huawei.com>
-Date: Mon, 14 Dec 2026 14:37:14 +0800
+	imf18.hostedemail.com;
+	dkim=pass header.d=arm.com header.s=foss header.b=Ousy87vf;
+	dmarc=pass (policy=none) header.from=arm.com;
+	spf=pass (imf18.hostedemail.com: domain of dev.jain@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=dev.jain@arm.com
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 519F8143D;
+	Sun, 13 Dec 2026 22:37:22 -0800 (PST)
+Received: from [10.164.19.72] (unknown [10.164.19.72])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 908623F86F;
+	Sun, 13 Dec 2026 22:37:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797230245; bh=+2WsPDQx1RgmjZlnvPcvHINZUWU7NSgOdyV9G4xylws=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=Ousy87vfjwWi17g1xehfKDc0rc2Gpnd2TgLdpmMLAIiMhEwwI4f6lj7yd0dgA3SdT
+	 hkn+LhoymTXXn7ljgQ9NtdTJUJNnJHb1L/yzEJ593x2t0caZNL6DQg1PASSV1UbQ03
+	 Wmr57Xlo68D5bcek5KRwy3xeZ97h4G4Mpiglueuk=
+Message-ID: <3293b72a-fee0-4773-aa3d-acb961f92769@arm.com>
+Date: Mon, 14 Dec 2026 12:07:20 +0530
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 0/2] mm: memfd_luo: pick up seals added after preserve
- at freeze
-To: Pasha Tatashin <tatashin@kernel.org>
-CC: <rppt@kernel.org>, <pasha.tatashin@soleen.com>, <pratyush@kernel.org>,
-	<shuah@kernel.org>, <akpm@linux-foundation.org>, <linux-mm@kvack.org>,
-	<kexec@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
-	<linux-kselftest@vger.kernel.org>, <hewenliang4@huawei.com>
-References: <20261130023247.2728481-1-longwei27@huawei.com>
- <179721961025.2127881.7900370718141885444.b4-review@b4>
-From: "longwei (I)" <longwei27@huawei.com>
-In-Reply-To: <179721961025.2127881.7900370718141885444.b4-review@b4>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-ClientProxiedBy: kwepems500002.china.huawei.com (7.221.188.17) To
- kwepemo200009.china.huawei.com (7.202.195.26)
+Subject: Re: [PATCH v2 3/8] mm/vmalloc: fix misleading pr_warn in
+ alloc_vmap_area
+To: Ye Liu <ye.liu@linux.dev>, Andrew Morton <akpm@linux-foundation.org>,
+ Uladzislau Rezki <urezki@gmail.com>
+Cc: linux-mm@kvack.org, Ye Liu <liuye@kylinos.cn>
+References: <20261209-vmalloc_cleanup_1-v2-0-268ff3a99df7@linux.dev>
+ <20261209-vmalloc_cleanup_1-v2-3-268ff3a99df7@linux.dev>
+Content-Language: en-US
+From: Dev Jain <dev.jain@arm.com>
+In-Reply-To: <20261209-vmalloc_cleanup_1-v2-3-268ff3a99df7@linux.dev>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Queue-Id: 3829E1C0009
+X-Stat-Signature: 1be77mijehw6emc5zsc5ngrw7gaixco5
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: AF254100004
-X-Stat-Signature: 1dy8tnua9jam1qf9iw1u6yniup5a8mgj
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1797230244-457345
-X-HE-Meta: U2FsdGVkX18W95A2z5esjQUq0b1lrUArYr/PhDoXzZGYBsUITlC/EJm2y+lw9AP7TucDlPB3GjVtU7w90tyvmicuxK8sri5wit7Gw1oDmFHbeloxXGEomq34LcOG5eOP1NTuGmqLy4gHhQcUEOH8uLyZjQFUyDxLeCtTRO8zfYBCJ5Xpphp0miNilG4pD4CG+/G1UJ34bQUCYejQo+kzH6cKgUAeOGaIsRuvxGvV+6JKUrz+pf6VGlj71SMIkCqbhV+SOQpdfGKaOV+yro2nNzUQoS2ae4Vyl1BpEA9kckQSRKNzITexb7ibup8O1QkIKMupNdbptrkH/tvvM9/qtNiMKIwj6hC0YM3ftqFj9DTTKRJwFOZQMo5EHrHtSv2Sasv6iTJD5y3/bOf7zCyrJB/PddObP1mN5K0eFj8MokO6cla8yrx+Fe3k0xT9cfL4N4MsRtGw/rV+1bjc8WSB8gWnhWalSAkEzvI0TR7f14P5Tf6nSt6u5SjfaeO+QmSWuUcnTMIwYB3WOIruBPivDKfasc1jXamf52g5DpB3QruvEOE1F0Gp+85MIn7UokOc0I2poEUk1F42lJsQcCCDYt0Pq2daM2tIRN9v1LNb8UaLwUWQ++v/ZPWZAMQWgLriLmAdeFxGpNjowd3zd7lKM0+W9Wv6yfYPqbWXPTY+jdTa54uHsPL+MJkHeGLVO/nrPTd7jJ7wbOFUBOuTfdFUtlH14fNgHDybRJAqIZCMygpeItyc0vPJX2TMtILCWVhpBvzGtMtZzjuZQmEMnxBGrHJvPsbTDbMiayDEZLuFb81/17FwzlHRHahpTpXhPrkRFSHEApFi2xYQZz7PVhSJQfUSv0AREwpMHk3WRG2QivphtfAxaqcGVzpQJJy4C98fSOhraPWgeagj3K9vLggbMAf4JkWzjbRHCJ2nWaZUYIcnQPjajhJ0Ko5y96YkPhbKr8seE5FFJTpxW2yA2ES
- nRKTiuJE
- /O6dLdFS+FN3iE0ArXtuP3C265hG169Kpnr+xr+m6eF44k8+nur2mfy1IcC3OqYa/5zgQYvvnPcZUUns9POLKbz2qNgcn4IyXKb8nHa3MCgvMIbm3f9SILu0oAGUsxZuqC5rn0/xOP8JHNyhWdMWFI2aBB7gNlnvANGCBjAZnmP4KGbRg03ozquDNP/toosbqXWxsFZNkT/T1F9C3bGClieWqbQStzDLjeyjK42r7KSAjB03ul7NJPOGtudowd8ISIAatWlVCpOP7uAv2JkxN2V0Ir+r/u3M28QDr6wN6oeFbE8b6aO5BqCdHrej1blDbL6WCknXopePg81HNceF2l7pP0fgTs/A8YUNeQXjzmdO3CBwcuPgt43fJL5OOSVzGCn/qXXBnH9azC2TPsB04ydgHyiTD9V/Zm+I8cqxqt/ov7fq08+/X796FtQeB2CZxxNUhhd5dgOHED6LzdHjmjGX0tsDw7GIt/fz5PEIIJ5KAQ+7U6bzm2ERc2+UGljGLP9V4
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1797230246-969746
+X-HE-Meta: U2FsdGVkX1+IYCsFjTMuTMV3TqkfhPGMVS3UJwzfQVzRJ0hnYswCXXic8SY3PsFW8mvJqK3fDp1ecj4SyDnr/KAkv2M2v43Fk0536JbRlAQKb/VPnRaYIu2T4ZG1G+Dbv/nhVUbIdqihko9Dy5efPJC5NrJNquTCrLhaIM8uhSRzkmvhOK/kT2Xy2AUUaonYf63knGA/5Pu4zCeD9b5q/rFCQLFYRbF4c4brejO4F7UfNgfhrPfVvFVmmURaCVcfMuOZz/L9lmbxVIxawvQ/+9ggg7hclXACXPuudhLxkBfapZHlZVHNdogLRDIa9rgFl1tS3sRA49CP2t4xzvPJLEHZOw05FFdLN1TvR+ROHqkZFxiOw7YzMH9PWVZ/bUoXXvT7hIz4dxAOZBh/z6ADMPJlq2aiaxtLVUYzTv7TO1ZZiXVKBiclL7Cy8rr2Srplqc0kH48VNSK5/MQB2OA7Xxsv1IWOrrDPYnzp7rUcIy5V+s96n6A65HSAxsippV/S5GxpQdn1Qnt3bXzF9rL16QckePdYrN4082UiiwBEnlq6g4e98S4JhO4+yMAmmhvQDn0soGvrvjprGo3nsU9wvMH4PvwEjx9Afc3pv/iTz2c3JP6m997DeDugulHP5E5NxUKBH3kUJ3Eyz6hbhkvnndnAq3cQbUC0mJg83peRDZcr6P3lhZc8utnlKxbCIeIJ0gpagYWOGCL54iwicL5UrS+33liws6LZFfXDDmwW//FaFSXfIt9+B2ZLM6zbCqzkHYasu0RZY89qMPBZCdh24oSsNPM8s9wefaU/6g+lPsBzv6wI8qOZN7NB5ZAPdChZ6xc9A1Z5aKMuJbe5mke4vw5OaTAN5VAXcx5yzscs2Pi9l1RurgrJHp2FWPdao87gKDJH/sxdoG6pwG9qYDTgbapzJH8BI6CA0BwNwMVUWGnTq+rMNsXvib+85I6ZDC65HHwcuMkI4sjbPQ0iujC
+ LPMNHcgy
+ iniV6uGtIUd9GHO92O5drqnJhh0wULDeVXcoBdRri9rd6N+xzEfBt4fPfbeRV0/CzEfAeZJ8Kx4uT3jjCJuntvI+lRnk4PrYctQsEOK0fu9ssC+XEP7YYWsxPhpm0EFfIycBSOg/PvJ9+4WD5XO1h/1K548oZttl/Jc0P+79TJBuFoGk13bF36gYo4bieDbQL01Owhbp3CjQC5aL8jEyS7E/13lt/RuOGn+mUSRq5BhPXWnRxQDr1jPHUew+ER9roU/RxCYI9iIswOU4lr+Fb5cLJCfdvRfB/Ikbfr8jco+0Uxb4ib/RDBmsY2f1dStolHcReUlLuxNR/qgsq7px/oxIFKdvh7I64FP2+IH0LjlhEgzGyem2oUQpnLz0e/gBw+3f1WFyU/9tg7wLyiG4gPv5kEGV+AHbEj9q0ukeTIzdzHnbPZTKfvdgziS6OjNSx0InGH/64rmac29f4nEczlTfeMxMX0gutjIgiu/V3STNUzYY=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -103,78 +96,40 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Pasha,
 
-Thanks for the suggestion. I agree with the general direction: consistent=
-ly restricting what can be done to a preserved memfd would remove this cl=
-ass of corner cases altogether, instead of chasing each of them individua=
-lly.
 
-Looking at the current tree, much of this is already in place: SHMEM_F_MA=
-PPING_FROZEN (set at preserve, cleared at unpreserve or, across kexec, at=
- finish) already makes ftruncate, fallocate and writes past EOF fail with=
- -EPERM while a memfd is preserved. So the remaining gaps are seals added=
- after preserve, and in-range writes / writable mappings.
+On 09/12/26 2:56 pm, Ye Liu wrote:
+> From: Ye Liu <liuye@kylinos.cn>
+> 
+> The warning message referenced vmalloc_node_range but alloc_vmap_area
+> is a generic allocator called from multiple paths, not just
+> __vmalloc_node_range. Use __func__ and drop the inaccurate "Address
+> range restricted" phrasing.
+> 
+> Signed-off-by: Ye Liu <liuye@kylinos.cn>
+> ---
 
-Before I start on an implementation, a few points to confirm:
+Reviewed-by: Dev Jain <dev.jain@arm.com>
 
-Should in-range writes and writable mappings also be blocked while preser=
-ved, or stay allowed? The folios are already captured at preserve, so lat=
-er in-range writes would be carried over naturally; I want to know whethe=
-r the intended invariant covers content as well, or only properties like =
-size and seals.
 
-Should F_ADD_SEALS on a preserved memfd return -EPERM for all seals? Note=
- that adding F_SEAL_WRITE already fails today with -EBUSY because preserv=
-e holds references on the folios; if the frozen check comes first, that e=
-rrno becomes -EPERM. I'd lean toward -EPERM for consistency with the othe=
-r frozen-path failures, unless you prefer otherwise.
-
-Since the restriction rides on the same frozen flag, it would also apply =
-after retrieve() until finish(), like the existing restrictions. I assume=
- that interval is intended for seals too, and will make the selftest cove=
-r it; please confirm.
-
-For implementation I would put the check in memfd_add_seals() itself, key=
-ed on the shmem frozen flag (generic shmem state, so no LUO internals lea=
-k into mm/memfd.c). Any preference against that?
-
-Once the scope is clear, I'll replace the freeze-time re-sampling patch w=
-ith one that rejects these operations while preserved, and convert the se=
-lftest to a non-kexec case in liveupdate.c as you suggested.
-
-I've also replied to Mike's review of the current patches separately and =
-mentioned this direction.
-
-Thanks,
-Long Wei
-
-=E5=9C=A8 2026/12/14 11:40, Pasha Tatashin =E5=86=99=E9=81=93:
->> A seal added to a memfd after the memfd was preserved with a liveupdat=
-e
->> session is accepted without any error, but the seal is silently gone o=
-nce
->> the kexec handover is over: the retrieved memfd no longer has it.
->=20
-> Thanks for catching this!
->=20
-> I think the right approach is that once a memfd is preserved, we should=
-=20
-> not allow altering most of its properties or performing most file=20
-> operations, such as resizing and punching holes; adding seals should be=
-=20
-> disallowed as well.
->=20
-> There are many corner cases that become much easier if we consistently =
-
-> limit what can be done while a file is preserved (from=20
-> LIVEUPDATE_SESSION_PRESERVE_FD until FINISH after kexec or cancel on=20
-> unpreserve).
->=20
-> That also means the test doesn't need a new kexec selftest binary, we=20
-> can add a non-kexec test case in liveupdate.c verifying that F_ADD_SEAL=
-S=20
-> returns -EPERM while preserved and succeeds again after unpreserve.
->=20
+>  mm/vmalloc.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+> 
+> diff --git a/mm/vmalloc.c b/mm/vmalloc.c
+> index 2af533734ac3..715752f051bf 100644
+> --- a/mm/vmalloc.c
+> +++ b/mm/vmalloc.c
+> @@ -2211,8 +2211,8 @@ static struct vmap_area *alloc_vmap_area(unsigned long size,
+>  	}
+>  
+>  	if (!(gfp_mask & __GFP_NOWARN) && printk_ratelimit())
+> -		pr_warn("vmalloc_node_range for size %lu failed: Address range restricted to %#lx - %#lx\n",
+> -				size, vstart, vend);
+> +		pr_warn("%s: size %lu failed, range: [%#lx, %#lx)\n",
+> +				__func__, size, vstart, vend);
+>  
+>  out_free_va:
+>  	kmem_cache_free(vmap_area_cachep, va);
+> 
 
 
