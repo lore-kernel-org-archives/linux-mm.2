@@ -1,92 +1,92 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0D4A560A2630
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 03:04:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 017AD606A32E
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 03:05:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=p8SIys2F
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=p2nMeS2u
 Received: by kanga.kvack.org (Postfix)
-	id 8336B6B05B9; Sun, 13 Dec 2026 22:04:55 -0500 (EST)
+	id AA54D6B05E0; Sun, 13 Dec 2026 22:04:56 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7E6016B05E1; Sun, 13 Dec 2026 22:04:55 -0500 (EST)
+	id A7CBE6B05E1; Sun, 13 Dec 2026 22:04:56 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 610096B05B9; Sun, 13 Dec 2026 22:04:55 -0500 (EST)
+	id 945326B05E2; Sun, 13 Dec 2026 22:04:56 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 338626B05E1
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 22:04:55 -0500 (EST)
-Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id BB0C540231
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 6FA386B05E0
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 22:04:56 -0500 (EST)
+Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id F1C291C33E1
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 03:04:55 +0000 (UTC)
+X-FDA: 85541096550.10.0AC1612
+Received: from mail-oo1-f71.google.com (mail-oo1-f71.google.com [209.85.161.71])
+	by imf12.hostedemail.com (Postfix) with ESMTP id 365134000F
 	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 03:04:54 +0000 (UTC)
-X-FDA: 85541096508.30.E6471DA
-Received: from mail-ot1-f71.google.com (mail-ot1-f71.google.com [209.85.210.71])
-	by imf02.hostedemail.com (Postfix) with ESMTP id EE88980011
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 03:04:52 +0000 (UTC)
-Authentication-Results: imf02.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=p8SIys2F;
-	spf=pass (imf02.hostedemail.com: domain of 301wfawsKCGoaWcZIdXIVLIOWWOTM.KWUTQVcf-UUSdIKS.WZO@flex--souravpanda.bounces.google.com designates 209.85.210.71 as permitted sender) smtp.mailfrom=301wfawsKCGoaWcZIdXIVLIOWWOTM.KWUTQVcf-UUSdIKS.WZO@flex--souravpanda.bounces.google.com;
+Authentication-Results: imf12.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=p2nMeS2u;
+	spf=pass (imf12.hostedemail.com: domain of 31FwfawsKCGsbXdaJeYJWMJPXXPUN.LXVURWdg-VVTeJLT.XaP@flex--souravpanda.bounces.google.com designates 209.85.161.71 as permitted sender) smtp.mailfrom=31FwfawsKCGsbXdaJeYJWMJPXXPUN.LXVURWdg-VVTeJLT.XaP@flex--souravpanda.bounces.google.com;
 	dmarc=pass (policy=reject) header.from=google.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797217493;
-	b=WbLWu8OXSNGG0a7Xi+PbcXerL3OyR+HKB6HoN2ZfSSXPt6kFuAc18B3orpWmd9JTYyPJ53
-	Fy3dI5QXdgGzJJSb49JA4YbQpV2UbKa//miqksQji5asqnp+nGhj8pzK/yg6ySXqSH9kfT
-	sKGEqggxAtlTQQbOsb9G0LNRXTx3mdo=
+	t=1797217494;
+	b=v2HqEYuPQto+19C0RVsdSBRoSCHwAfBOSIb69c1JEwOR3z2/I8lgSV8NVPbJzLEYwgjf8o
+	kwhWNhPB23V7JVTJCJdwAoIY61pAMYr4JSsoGTfSWwwttHykNVYkfs8bt82pu/2VD56c2U
+	QXa73kkkX3lAvC/+klD7FYDUPRBqSSE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797217493;
+	s=arc-20220608; t=1797217494;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=cFZX/eiiSAhfoN840ahsJu0h8lzyFiThTx1ofl4LDvI=;
-	b=35gOWNMR1FFcYuJtLo7FBZEhkjMc/4hkLxhiLeAOvvnCRmPEzDQpBO4InC5F1hXWJrMYhA
-	HnRGevypsr2BIeO02EliMqPoiWPz1aCmlhoYFXoQ01WtIWgG3qFOZg+ucg05GyEv+wziXV
-	TJEAuuSg8871cgycATUCcYsNPVRLGtQ=
+	bh=cBbSQs64D/LySD5c9OlqmD+LDyihHaW5PZd80PnskOs=;
+	b=zt12BeZ2HkQs0NpTd1qEsNLi3B3ZoyC4tJkV2czjEjUIMVvbaLdjPLBUfNXrxmxccjokKR
+	kkphb2nE2qq4t8DFsP9Vx4Kyw7CeR2uFpWS0MlFuiXdLEYh0dzlrcFt1JtonBTWXaj8dX7
+	aMvoMsUv0F53L0TLGo6iTFgKb43SX3g=
 ARC-Authentication-Results: i=1;
-	imf02.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=p8SIys2F;
-	spf=pass (imf02.hostedemail.com: domain of 301wfawsKCGoaWcZIdXIVLIOWWOTM.KWUTQVcf-UUSdIKS.WZO@flex--souravpanda.bounces.google.com designates 209.85.210.71 as permitted sender) smtp.mailfrom=301wfawsKCGoaWcZIdXIVLIOWWOTM.KWUTQVcf-UUSdIKS.WZO@flex--souravpanda.bounces.google.com;
+	imf12.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=p2nMeS2u;
+	spf=pass (imf12.hostedemail.com: domain of 31FwfawsKCGsbXdaJeYJWMJPXXPUN.LXVURWdg-VVTeJLT.XaP@flex--souravpanda.bounces.google.com designates 209.85.161.71 as permitted sender) smtp.mailfrom=31FwfawsKCGsbXdaJeYJWMJPXXPUN.LXVURWdg-VVTeJLT.XaP@flex--souravpanda.bounces.google.com;
 	dmarc=pass (policy=reject) header.from=google.com
-Received: by mail-ot1-f71.google.com with SMTP id 46e09a7af769-862a5ad18d0so3131804a34.3
-        for <linux-mm@kvack.org>; Sun, 13 Dec 2026 19:04:52 -0800 (PST)
+Received: by mail-oo1-f71.google.com with SMTP id 006d021491bc7-71ade13044aso3165841eaf.0
+        for <linux-mm@kvack.org>; Sun, 13 Dec 2026 19:04:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797217492; x=1797822292; darn=kvack.org;
+        d=google.com; s=20260707; t=1797217493; x=1797822293; darn=kvack.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=cFZX/eiiSAhfoN840ahsJu0h8lzyFiThTx1ofl4LDvI=;
-        b=p8SIys2F6rFOnZqKd3vHkZ6lSZEnxTeykBWdb/kyMrdbNhirr0Gf2SIRv7ruqH5/lp
-         yW5L+cs9EZ1gXB2iLYMjMXMDWbrtN6sUMlOEFMbfeo6iqic+8PD7CqDfdUj6Zb0BeOKO
-         e3AOQ+y/AtWWYmDepk1pdzHaP+orlmjPm+yoFrf3DaB6K0yXEdRu5Y62nZ1NCaHtkQLw
-         ua7Bqvm1DGmw8YpagsnQJIkYql2Hh7mcW5Y38cQHgLpD27m9Ee0FNDg6ITpr/ibxr5zG
-         BR85av9orR7DeQGuUkF5ycElWfExF+0zcdKqKFHN3nIkA9bKWUtZmhKPBw+jVtwrtb/l
-         YzNQ==
+        bh=cBbSQs64D/LySD5c9OlqmD+LDyihHaW5PZd80PnskOs=;
+        b=p2nMeS2uIcx41BloasBl2mQKwv5EFWtb3aPE8wAncTrkRU/2pvLGxnOAu6O3l8I8pr
+         b633qgtAfCiFkKYeRRj9rDMRrUXLq/3LZxs75j+TdJ8ldGGmJRnOtCtum9tqeCpb7NlM
+         AQ8cO8Es+NQmAGdA0uf0rts582n1GV+ClEM7sLqUSLG/gXg3VH5iwEsep55dTLhNUerm
+         IrcVntVs7YSGCXAYqtwmreOj+WZh2fINhhHbKosvcOCxomlM79EFk8jWt0FVQhC/+oK6
+         5guZ4EUrhWc7v7/BiuPVB7iQ46qgE0KMOkSNThqoUK9JG4hII99JAzQBuFhknZs0b21T
+         W+Og==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797217492; x=1797822292;
+        d=1e100.net; s=20260707; t=1797217493; x=1797822293;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=cFZX/eiiSAhfoN840ahsJu0h8lzyFiThTx1ofl4LDvI=;
-        b=cq+mR73nl9KV1Jw+20Q6PdDCs9kuoHx7IrH34meTl0iADW0DZ3/Xs+ZZy0d6MRhwjn
-         sCp4hR5rAwjiYiOZQESwlttITQz+h13CeVxe43J8bLaTVIKU6ohS4crcd+pDqr4iBKJs
-         vzlyBrMJk29R7uwYKhpE0o5807zHM8bvSW8n3esUazUNY5ZJrd/f2qJ7rA1kTVS5E88K
-         ehn1FasqbE7gZ3pATjqkpWW9ySmpx64ZEa+sHPEioFxGSKyPqfv27pitXa3n0crcJ0Ek
-         GMN99j5GYxngjcclrbCSK1+1LKi8xMrWKwtBVLy79MnEbyJcfU9oiA/kMPDEmOasEQ/D
-         /h5w==
-X-Forwarded-Encrypted: i=1; AL+hErGM+0WLplqG04J985SujIYZF3w09chjujKYIIiJpxWAHKUYU/B6ltETiEAC6YxIG4kaPWvuglEHLw==@kvack.org
-X-Gm-Message-State: APuU4Z8q6e523NXF2ndRVKc4b/by/cYIIQ7NmGXV9M77ZkZMgGdXYtWR
-	5126hYM+yiCEU0iE19j2DuswsDTxK27YWdhuaXICTWYVwd2SrdDqOiY5tTER/lgATHLiEvukxP4
-	pRDaoWMZ5Iu2LmGtufpE5SdwydQ==
-X-Received: from jabgn16.prod.google.com ([2002:a05:6638:2c10:b0:620:1b60:b872])
+        bh=cBbSQs64D/LySD5c9OlqmD+LDyihHaW5PZd80PnskOs=;
+        b=stijKDYyoPN/Q7Zq41ngAkKcx/VB3BjB0+Dq19wQnHwPyZLg9ltXSrEBH72NN5JPES
+         8MBMB0G1endyoXn4yR9gwPsYKIi9V/QKpj5OCtYrYT+NS5ZJJJqegbKycpWTujoJhAZk
+         U7vBMcai2AIX9FArYxY/I3yXHeXwW3GNlcDX2zLAXqKAk2M+RWgcw6wiZ5f4ic+zVLrw
+         fhN2lSaTc0OWrPWqGaPBID9tNmf3Z84Pkwl65GENAqKG1QlMztZ3c/nZs2tvr5wMCvpN
+         03rZIUqLcei8quNPgDSry2oZMQPWyn5QVxu8G7ywwH5e0GaZymENngVFiz5von7/LHy7
+         v9/Q==
+X-Forwarded-Encrypted: i=1; AL+hErHJ9BquDApKB6A4UrUTgpkmZ7+Nxyw5SZYnEr5s4VhXK0jrheYPC3vhltOnuGhKpPltaRZ9/3unZg==@kvack.org
+X-Gm-Message-State: APuU4Z8IuDZe3XlueEE7Maf2nRZDtZpPDxCjlWuypah3HxNlMFd3KdqE
+	4BxcBE7S+GvbLUW1j6JJQlOcixD07Ph2jqfGcuwIOEJewQ2f6BZaZLLDPMOxxlvR8oqXdP/2qO3
+	mKLK54oZ2j504JHpnrLSNXO91Kw==
+X-Received: from iosq1.prod.google.com ([2002:a5d:87c1:0:b0:9ea:8efb:92f7])
  (user=souravpanda job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6820:1c84:b0:70b:af3d:2b4d with SMTP id 006d021491bc7-71c5fc15ff8mr5665179eaf.22.1797217491846;
- Sun, 13 Dec 2026 19:04:51 -0800 (PST)
-Date: Mon, 14 Dec 2026 03:04:42 +0000
+ 2002:a05:6820:c91:b0:71b:800d:8201 with SMTP id 006d021491bc7-71c5fc500damr4871975eaf.77.1797217492931;
+ Sun, 13 Dec 2026 19:04:52 -0800 (PST)
+Date: Mon, 14 Dec 2026 03:04:43 +0000
 In-Reply-To: <20261214030448.2826328-1-souravpanda@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261214030448.2826328-1-souravpanda@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261214030448.2826328-2-souravpanda@google.com>
-Subject: [PATCH 1/7] dax/device: validate mmap offset alignment against dev_dax->align
+Message-ID: <20261214030448.2826328-3-souravpanda@google.com>
+Subject: [PATCH 2/7] libnvdimm: add a discard operation to nd_region
 From: Sourav Panda <souravpanda@google.com>
 To: djbw@kernel.org, vishal.l.verma@intel.com, dave.jiang@intel.com, 
 	alison.schofield@intel.com, pankaj.gupta.linux@gmail.com, mst@redhat.com, 
@@ -99,19 +99,19 @@ Cc: iweiny@kernel.org, jack@suse.cz, xuanzhuo@linux.alibaba.com,
 	linux-api@vger.kernel.org, linux-kselftest@vger.kernel.org, 
 	linux-mm@kvack.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: EE88980011
+X-Stat-Signature: cyorhjjy9618zdm5f48thyp1pd3nwb7g
 X-Rspam-User:
-X-Stat-Signature: ioh4j3ti8uwumm9jeyp1zb95hut3jss7
 X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797217492-254180
-X-HE-Meta: U2FsdGVkX18ySyEYcBuw4TdKzLVDEbgESpQ1NQvcQjl5rs3Un+tZN3gHzUPTDeT7+Fz3HKPUVrDBTOYG5/G25v1CpWZ0Cg05NvYXRtSYaPkWXoC+Y4oUclfjhg6kRe3t3trMCyotr1tws51Zzndx48G7X7GKFMfrXj9Hd+khKVrkwskm/4g3yfN/kqz9Up3Sig8/YeZT4jUSVFpHt1V3MNcFGOWDKPfhcp9lm6X/3RKTBt3mJUdiaIZydROHaYTC9Rh1jvsMAsMEsibTo0o7S7Sbru7SVXPxEBHofCQRLGYCXHB7zWDRiokheAXl/lzkUAfjCHTvNVBcGeUgAolsHKhWoFz3e1fa4M/lhdyc4dykDDLv2xwAg07nVs/+keFwn99rKcCYJBtCdKaw1TxS9/e600YRDNmUPzx9QfH6f19iCkzVdybaxK3VE1ykNmppNzwKDM1s5sPjY/KHNsIu9YmNlpWNqyEkyShhcbCBSeuCVWXcYcY5lkHtmU0vEKujQqUcwFUEjQYpcgor01z6Z58+dhgOYdmc05jyFkbPXceC6/h1Z/+dkq5hZi0LWJQCeSlWjRNRjZol3Z8bHbPFauweMtrvsQ6smC0TXUsk44ULmVGcR1N3pPmAE+LwgOTx+ow1LWReUceJA0GLBPKmUowdaTcj9fkvBCif1QcBDpTFZPC004VCzntUoPgdYsfZm59TIHRsrTuAwyAhC3Wy95+ttRi3pnECv7xqNHpeKexRur1mOGo9J1XGzjUDLdH2KhMG3MTi6pDAsX9daOspBN2VSg41zMrjZxQ0WD2O++GxpkYr8w/RDnFoZdEv3aVviBSPfyd58s4Q1Kuu+WOWsbN9SuGhhwKqUAW0e8n3tDe07DsHstbvwL/2MjdsuGyN9k9Zbg9roEvTaabypXG1xXATgAhse6LydV71dg1JDnQsQfprTVGCBElECdasShWxqf+vXmpzn/AwAyBDI8x
- JIJ7tmca
- xsYDGXRhuTMM1JKycNbn8/PYOtwuvKd3MWPjXgd9iRcanmEhzwUv3mdm+PlYrFsjCLUhpsRF3Eps11thQqYo0M2cSZTJNnDulfeSkU0C/dtkjtg1MGB7NipD3rGykfyWprRvEJ2kec8meBOTZL6LrtLQ1aY3LoTNpuEEf9gzbnIKJpN79PjmQt5WDUr4nl4Lze+0qJzSdV56AVk4aB532qoTP6/oblNr7o5I5dm/tkqOhyr73APUFSUQ06kLg9fCJhmHbx3rPJnRknlHxr0G6ZdX/ZGEKovOcAVo/UjrOIwprP2C/0PhHvgebh6tn1fGrcVvxqzTMxKSiEPAr24VA8bvh0RdfetastQuDcBSlDmH564xOjnfQnBN1m7yT5PcyVosonTcx4Fe7A3DQsiOMv9TKF/3NR1f1vPg3ewc/wxkYYxjDFfh+hAod0u6jRycsSfTtBlKGANJvTD+UAW7UqnSjahzPpubMaK/lrjsbTPMe7QovQ4FYV0a0Z9o6u5SChKXr7rxOwf7mnSg1kQ0KtjWBYQE7x55Gv6fMaw20lgnDVkLSnKNnTp+HgrtoemD11jBEJKWJtE22cGfbgAe8cuvPB+mMWYmwINYW0nsDCCX47SqLTPfuFwyN16xI5DHESXZUj/owkuiAUComlOu/koDSmkABM0IkRwhVFw4gRA8Hk5mj7aHXF5V7wjxoAVvrxmdFg+yU7ZXFPm5NasXNwKeYVuNqww9eoLZ24gcyWrsEs0B+AFJO9x8BSpAzhIdga/bNSLi3bzlA8dqy/dLmU4n9GnXXNcU3rUopkIg8ZsrbO7DkS2gORBhykkpbExoLx0s8ew+/IweGTcTqY5OMX4Jfiniuwfl3Nm0xbvIncGjgTVjkHrGfyKb0bk//Iw27ojIA6pmKf8SFUjDyPu9bGsDFzbGdQb5j60w5NGqJjrEWHhU=
+X-Rspamd-Queue-Id: 365134000F
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1797217494-612390
+X-HE-Meta: U2FsdGVkX1+GcnD6aa/YlNUy4mw19F18iRhx2G1IiipXyMg1KxY9q4DOCIfD41v8g1lYzytdOZ100UouToLZpSYdWPeXMHOh4bA12JDUxXlXKAoFYcQWHuy+kKQaot+341/RPSWMpLzpE71DyZ9v/OseV5N1rLE3P59ga+zh0I4P6g9h8lR/loh06A+pA3kAf71Cn9PVhTbEDA8JAvf5As3vq+H4tW6mR3aB5CGsVHVAo2bayj3hPv9W0zoJAn9nIJdqAdkcXCU4QU7LN+G8kHqBYRht/IYg9iOAlGUMcybGL3/2BlZaEEiqMZ3uEo7AXAqeDNbWZOPsx2RRSAkYbrpchCHfsqi4nAXfwYKIymXTmiPvjLpCkSOqLwUPBW2q4jqqAetDbTmIiZ3eeyVivZ8PrXSDmKqwtKglgAOno2bMIQfF1jiWLHDLm4BjajFBi+szc/YX3qtpjH9Euv2J+R6NepGcoJiU1SYrYeDM9vSkdAJtmxN0LgL6npwZvwSn8yGf5aCnlnLHC6ulwaIFfKtSkcDWoqqNIaGgH1PjWSBEtCkfgTiiqd6L+pUUpxtZHLqpe+Mi+P1vnYWnNu6tG+fV8VVlYAOLdDx2fu+lth5Neqb50sVYZYMTH4/sVEBQ8lwoMZ/QN/Z95uaJK5Hg5PvWhZNBSClXkBwXLd9aoCXwjR9D1IWsnXk2f2Pra3Kpn5D9yyKMeMwoYKeZlZhoxxTrIQi4BeylFp+8wOqt+xP/Ex6HFD0WfctHwfIJXoNFN+rfS+J+p3s8i1ohgBI1GeLeQi1Md8sDGGmsm6Gxvo1QSQPQh8fGGEVYjBgZBABRJnc81ddwTl5zpLoQWvCPAhY57bjRwNcrBjhddkwdssD7avoRLLis5pYWARZi/TMGSfZBQazGUhnpHo7c1+kViJb595HM+GuHwVALkEv5/bUJl5uFrbUNz5bj4JpOW9DF06IJiorFrAh4j8C+zeO
+ FrXRq07r
+ Fi8gCQB681a2opT5zqW/cjqoa1rwZG4gOJ2POstSSzzE9cMxNQKmkyC6f+vjd5BCAuulabCjjgfusbbC8R37HjwLlWA0tIeXQN9XvqCgMXqc7vRCu186GxAW49tI3SmBw+oa/+pNwxztw7Vq0UCgyhM+IbMjCW3sBCRbdeLwFoCLbVggWXyRXqtZIDQLoZTWQkmclt8/4gHpf/DIiMrDnJOo9D4XWKTQsIIFB6w75IP4P3NWmIPrXoCdNxO+Q/529qNDt5U+uFuiWpEYRyMyysiqqljS2Cx5ekuSNRya4OAQDPLNFzultEJxAdVADVgBS5gYSKpMEnXr3enXdKz2eRjZEuEfSDXM7d5e8isWBVgB4xnx6qkBpwsaOm33Dp0Q9/XGUvy7RO4kiGhAJ6tNI8Mc/2WgCe58qW8bN7fVrI2I++KvPLjD/R2EhAzXa6m/+BFSFxuDrojtASo5UFMvWtlRUQnPHWrkRI2RGe/qxStr/B6dZxuI5uUOw4S2sj7EhhzWsjaeLdau4iksCEYtQlNn0kC1c4LlU0rtbLB5+GIWD154HvAiZG9XuDjyFky2Kqlp0Bidj3RmXuef6a/Wf/IBgaHPXbOKHjrNx+jwsxsfEi2+np2sAd9JljoJxew9Oxrb8R8TegPdKz0FmoXwxv26HLfhdluY+JQQl4SBFYv0cFkHfFTMTJ6ms8X7DNvcs2hn5X1DvasfXJFwLsb3UiDkPZYgQkp9PuQHyXKyFQrjKJ5gC8BOq3FoQ9DJwmodCveC8Thyk/2Pw/35HsowGq/HxF2sbeGLNZGFGaOx3ujPMw/69nSG8DuEA1j/TWZKaa09Lo5T4TY14REc8MtJtx3c5jeJJzvHaYoRdjYYZUPsEbRfcMSCHxzU9ycNgBQsEe0ByH2g9rEhvn6jsZZI1jbf4iZFCvFonkif6RvQRpYZfByU=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -120,90 +120,148 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-__check_vma() requires the start and end of a device-dax mapping to be
-aligned to dev_dax->align, but it never looks at the file offset.  A
-caller that supplies an aligned address, either as a hint that happens
-to be honoured or with MAP_FIXED, together with an offset that is only
-page aligned gets a mapping.  Its PMD and PUD faults then resolve to a
-physical address that is not aligned to the fault size.
+A pmem region has a flush callback that its provider fills in.  Add a
+discard callback next to it, for providers that can give the backing of
+part of the region back, together with the alignment that the provider
+requires of a discarded range.
 
-Reject offsets that are not a multiple of dev_dax->align at mmap() time.
-Also make the PMD and PUD fault handlers refuse to install an entry for
-an unaligned physical address, as a backstop in case an aligned offset
-still translates to one.
+Callers use nvdimm_discard().  It returns -EOPNOTSUPP for a region
+without the callback, and checks that every range lies inside the region
+and is aligned to the granularity before it calls the provider.  A
+discarded range reads back as zeroes.
 
-Fixes: dee410792419 ("/dev/dax, core: file operations and dax-mmap")
+virtio-pmem implements the callback in a later patch, and device-dax
+calls nvdimm_discard() after that.  pmem.c could use the same hook for
+REQ_OP_DISCARD.
+
 Signed-off-by: Sourav Panda <souravpanda@google.com>
 ---
- drivers/dax/device.c | 20 +++++++++++++-------
- 1 file changed, 13 insertions(+), 7 deletions(-)
+ drivers/nvdimm/nd.h          |  3 +++
+ drivers/nvdimm/region_devs.c | 45 ++++++++++++++++++++++++++++++++++++
+ include/linux/libnvdimm.h    | 19 +++++++++++++++
+ 3 files changed, 67 insertions(+)
 
-diff --git a/drivers/dax/device.c b/drivers/dax/device.c
-index e52f4886fbaa4..9c956085d9122 100644
---- a/drivers/dax/device.c
-+++ b/drivers/dax/device.c
-@@ -14,8 +14,8 @@
- #include "bus.h"
+diff --git a/drivers/nvdimm/nd.h b/drivers/nvdimm/nd.h
+index ed69dea5b75fd..8547b27f3f8d4 100644
+--- a/drivers/nvdimm/nd.h
++++ b/drivers/nvdimm/nd.h
+@@ -421,6 +421,9 @@ struct nd_region {
+ 	struct nd_interleave_set *nd_set;
+ 	struct nd_lane *lane;
+ 	int (*flush)(struct nd_region *nd_region, struct bio *bio);
++	int (*discard)(struct nd_region *nd_region, const struct range *ranges,
++		       unsigned int nr);
++	u64 discard_granularity;
+ 	struct nd_mapping mapping[] __counted_by(ndr_mappings);
+ };
  
- static int __check_vma(struct dev_dax *dev_dax, vma_flags_t flags,
--		       unsigned long start, unsigned long end, struct file *file,
--		       const char *func)
-+		       unsigned long start, unsigned long end, pgoff_t pgoff,
-+		       struct file *file, const char *func)
- {
- 	struct device *dev = &dev_dax->dev;
- 	unsigned long mask;
-@@ -39,6 +39,12 @@ static int __check_vma(struct dev_dax *dev_dax, vma_flags_t flags,
- 				mask);
- 		return -EINVAL;
- 	}
-+	if (pgoff & (mask >> PAGE_SHIFT)) {
-+		dev_info_ratelimited(dev,
-+				     "%s: %s: fail, unaligned offset (%#lx, %#lx)\n",
-+				     current->comm, func, pgoff, mask >> PAGE_SHIFT);
-+		return -EINVAL;
+diff --git a/drivers/nvdimm/region_devs.c b/drivers/nvdimm/region_devs.c
+index 09842ca681107..f248f1f61010a 100644
+--- a/drivers/nvdimm/region_devs.c
++++ b/drivers/nvdimm/region_devs.c
+@@ -1045,6 +1045,11 @@ static struct nd_region *nd_region_create(struct nvdimm_bus *nvdimm_bus,
+ 		nd_region->flush = ndr_desc->flush;
+ 	else
+ 		nd_region->flush = NULL;
++	if (ndr_desc->discard &&
++	    nvdimm_discard_granularity_valid(ndr_desc->discard_granularity)) {
++		nd_region->discard = ndr_desc->discard;
++		nd_region->discard_granularity = ndr_desc->discard_granularity;
 +	}
  
- 	if (!file_is_dax(file)) {
- 		dev_info_ratelimited(dev,
-@@ -54,7 +60,7 @@ static int check_vma(struct dev_dax *dev_dax, struct vm_area_struct *vma,
- 		     const char *func)
- {
- 	return __check_vma(dev_dax, vma->flags, vma->vm_start, vma->vm_end,
--			   vma->vm_file, func);
-+			   vma->vm_pgoff, vma->vm_file, func);
+ 	device_initialize(dev);
+ 	lockdep_set_class(&dev->mutex, &nvdimm_region_key);
+@@ -1173,6 +1178,46 @@ int nvdimm_has_flush(struct nd_region *nd_region)
  }
+ EXPORT_SYMBOL_GPL(nvdimm_has_flush);
  
- static void dax_set_mapping(struct vm_fault *vmf, unsigned long pfn,
-@@ -148,7 +154,7 @@ static vm_fault_t __dev_dax_pmd_fault(struct dev_dax *dev_dax,
++/**
++ * nvdimm_discard - return the backing store of physical ranges to the provider
++ * @nd_region: pmem region
++ * @ranges: physical address ranges (inclusive end), each inside the region
++ * @nr: number of ranges, 1..ND_DISCARD_MAX_RANGES
++ *
++ * Return: 0 on success, -EOPNOTSUPP if the provider cannot discard,
++ * -EPERM if the region is read-only, -EINVAL for a range that is outside
++ * the region or not aligned to nd_region->discard_granularity, or the
++ * provider's error.
++ */
++int nvdimm_discard(struct nd_region *nd_region, const struct range *ranges,
++		   unsigned int nr)
++{
++	struct range region = {
++		.start = nd_region->ndr_start,
++		.end = nd_region->ndr_start + nd_region->ndr_size - 1,
++	};
++	u64 gran = nd_region->discard_granularity;
++	unsigned int i;
++
++	if (!nd_region->discard)
++		return -EOPNOTSUPP;
++	if (nd_region->ro)
++		return -EPERM;
++	if (!nr || nr > ND_DISCARD_MAX_RANGES || !nd_region->ndr_size)
++		return -EINVAL;
++	for (i = 0; i < nr; i++) {
++		const struct range *r = &ranges[i];
++
++		if (r->start > r->end || !range_contains(&region, r) ||
++		    !IS_ALIGNED(r->start - region.start, gran) ||
++		    !IS_ALIGNED(range_len(r), gran))
++			return -EINVAL;
++	}
++
++	return nd_region->discard(nd_region, ranges, nr);
++}
++EXPORT_SYMBOL_GPL(nvdimm_discard);
++
+ int nvdimm_has_cache(struct nd_region *nd_region)
+ {
+ 	return is_nd_pmem(&nd_region->dev) &&
+diff --git a/include/linux/libnvdimm.h b/include/linux/libnvdimm.h
+index d929d83abf3be..9b54349d164b6 100644
+--- a/include/linux/libnvdimm.h
++++ b/include/linux/libnvdimm.h
+@@ -124,6 +124,7 @@ struct nd_mapping_desc {
+ };
  
- 	pgoff = linear_page_index(vmf->vma, pmd_addr);
- 	phys = dax_pgoff_to_phys(dev_dax, pgoff, PMD_SIZE);
--	if (phys == -1) {
-+	if (phys == -1 || !IS_ALIGNED(phys, fault_size)) {
- 		dev_dbg(dev, "pgoff_to_phys(%#lx) failed\n", pgoff);
- 		return VM_FAULT_SIGBUS;
- 	}
-@@ -194,7 +200,7 @@ static vm_fault_t __dev_dax_pud_fault(struct dev_dax *dev_dax,
+ struct bio;
++struct range;
+ struct resource;
+ struct nd_region;
  
- 	pgoff = linear_page_index(vmf->vma, pud_addr);
- 	phys = dax_pgoff_to_phys(dev_dax, pgoff, PUD_SIZE);
--	if (phys == -1) {
-+	if (phys == -1 || !IS_ALIGNED(phys, fault_size)) {
- 		dev_dbg(dev, "pgoff_to_phys(%#lx) failed\n", pgoff);
- 		return VM_FAULT_SIGBUS;
- 	}
-@@ -283,8 +289,8 @@ static int dax_mmap_prepare(struct vm_area_desc *desc)
- 	 * fault time.
- 	 */
- 	id = dax_read_lock();
--	rc = __check_vma(dev_dax, desc->vma_flags, desc->start, desc->end, filp,
--			 __func__);
-+	rc = __check_vma(dev_dax, desc->vma_flags, desc->start, desc->end,
-+			 desc->pgoff, filp, __func__);
- 	dax_read_unlock(id);
- 	if (rc)
- 		return rc;
+@@ -149,6 +150,15 @@ struct nd_region_desc {
+ 	int memregion;
+ 	struct device_node *of_node;
+ 	int (*flush)(struct nd_region *nd_region, struct bio *bio);
++	/*
++	 * Optional: return the backing store of @nr physical ranges to the
++	 * provider (e.g. a virtio-pmem host punches holes in the backing
++	 * file).  Subsequent reads of the ranges return zeroes.
++	 * @discard_granularity must be a power-of-2 byte alignment >= PAGE_SIZE.
++	 */
++	int (*discard)(struct nd_region *nd_region, const struct range *ranges,
++		       unsigned int nr);
++	u64 discard_granularity;
+ };
+ 
+ struct device;
+@@ -310,6 +320,15 @@ u64 nd_fletcher64(void *addr, size_t len, bool le);
+ int nvdimm_flush(struct nd_region *nd_region, struct bio *bio);
+ int generic_nvdimm_flush(struct nd_region *nd_region);
+ int nvdimm_has_flush(struct nd_region *nd_region);
++/* Maximum number of ranges accepted by one nvdimm_discard() call */
++#define ND_DISCARD_MAX_RANGES 64
++static inline bool nvdimm_discard_granularity_valid(u64 gran)
++{
++	return gran >= PAGE_SIZE && gran <= S64_MAX && !(gran & (gran - 1));
++}
++
++int nvdimm_discard(struct nd_region *nd_region, const struct range *ranges,
++		   unsigned int nr);
+ int nvdimm_has_cache(struct nd_region *nd_region);
+ int nvdimm_in_overwrite(struct nvdimm *nvdimm);
+ bool is_nvdimm_sync(struct nd_region *nd_region);
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
