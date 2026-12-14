@@ -1,95 +1,112 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3A63D606A682
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 15:27:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 18AC7606A329
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 15:32:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XaJBdlki
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dgRF6gBJ
 Received: by kanga.kvack.org (Postfix)
-	id 563ED6B05BB; Mon, 14 Dec 2026 10:27:17 -0500 (EST)
+	id BB1796B05B4; Mon, 14 Dec 2026 10:32:42 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 53A566B05BC; Mon, 14 Dec 2026 10:27:17 -0500 (EST)
+	id B88BC6B05B7; Mon, 14 Dec 2026 10:32:42 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 478DE6B05BD; Mon, 14 Dec 2026 10:27:17 -0500 (EST)
+	id A9FB36B05B8; Mon, 14 Dec 2026 10:32:42 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 1FA976B05BB
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 10:27:17 -0500 (EST)
-Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 2AF8B1C3E37
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 15:27:16 +0000 (UTC)
-X-FDA: 85542967272.30.4734D08
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf14.hostedemail.com (Postfix) with ESMTP id 822FB100010
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 15:27:14 +0000 (UTC)
-Authentication-Results: imf14.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=XaJBdlki;
-	spf=pass (imf14.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id 879896B05B4
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 10:32:42 -0500 (EST)
+Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 1D51A1C3EB9
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 15:32:42 +0000 (UTC)
+X-FDA: 85542980964.25.D4E2ED1
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	by imf03.hostedemail.com (Postfix) with ESMTP id DEB4E2001B
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 15:32:39 +0000 (UTC)
+Authentication-Results: imf03.hostedemail.com;
+	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b=dgRF6gBJ;
+	spf=pass (imf03.hostedemail.com: domain of liam@infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=liam@infradead.org;
+	dmarc=pass (policy=none) header.from=infradead.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797262034;
-	b=hu/T8uc9ooihFE8kvcwM3GHJJJedROmVtSOOXTKVhtn67BC3VK/QGrbrnvST2F9oFhOrOt
-	quwx7WTuxw369wVR4ZvqaMmUIUYdWRpN9DORB8sGMA+uGoHpj+ltIsnhzcdGAWaUoZc1Sc
-	zFHKhHMnhwfkVBcvrdBrfevcoT3BRf4=
+	t=1797262360;
+	b=k5tlKq5am57D7CFEcth09SVls8Yqo+SXtZN3wwrsYg5dJQD6bG2KJohZkxv6Scj+5PEDbC
+	lq6NCmCElIoFHbLLsrUmnMalDWedCktYbgUd1f4p9Yvhu+1KW9nCtqol0hGXqTYpLFSy36
+	lXDim3wtuFD88ooEEjOBxPBoDtTGofk=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797262034;
+	s=arc-20220608; t=1797262360;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=hKnXIsZi+j+WqXn3jbbaBJGKMd4jPCVz5pOrSAfz7zk=;
-	b=zFpkURPehNaqJtPJfB9CjMrykv/mP/zHXJZJBM6eRjpaPSTwXFdVUB/gx/9N8nETqUVAWJ
-	a3s08RwJ1aX6O+NAs+vVAoDjPKMJnxBMODliR6BWlWU9kub4+h14m6pXVZCGV+76bBcTrY
-	O70+EywVFOmRlryumV5vzNg2s0SH+bk=
+	bh=bCZ5e4BZF84ZJjGFmGBW0QqJ7dN1PDNM7sQ0zEPtzOI=;
+	b=uFT+SBExqfud9wXoFAQhoJCfuuUeg3uBDCDiR4ws7sJX03aypOPaWj4wW37fouZISeiboi
+	aE7SOm2diO4GPjWtCgJoMhvX/txEnEUtpCgtkrCeqTA2hwIjQScrpvI6pChqmbwTR+kl4l
+	j+gLEAlhAVb9thCxTbjfoJfT4Q7Cukk=
 ARC-Authentication-Results: i=1;
-	imf14.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=XaJBdlki;
-	spf=pass (imf14.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id B47D4419A5;
-	Mon, 14 Dec 2026 15:27:13 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A66481F01564;
-	Mon, 14 Dec 2026 15:27:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797262033;
-	bh=hKnXIsZi+j+WqXn3jbbaBJGKMd4jPCVz5pOrSAfz7zk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=XaJBdlki6QaBcdjF1OG0hCMXEbx/0dA2IpxfxW4th34eDMjS6BzWLDP5HGIfELQiJ
-	 5JWbuTb0ryHnE/fBmwDOU7dDWjd3NrxoU20/tNoKKh9l93e6W68Oix5J1eLxmcHz6g
-	 ItEfyZbhz5FEsIkBYLKHEviLGFmPCj52OrSeGmo5D6w5tAAue0kNNQ7biwLtGOBWHc
-	 Qh93SOldTxw33G9D4TO0mp6EWh4CF+VOfdSBf+ETzSYimPooSwNRbSEwRraRrJMjAM
-	 Dxeu8dKKm90tinOIeSI5KSbwFEpDnXbEoaX4ipgD31Jcpp2IPTmBAVe4X9F9elbhoB
-	 PohDkrBklzvSg==
-Date: Mon, 14 Dec 2026 15:27:06 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: "Liam R. Howlett (Google)" <liam@infradead.org>
-Cc: Hirotaka Yamagata <hiro@pisnp.net>, david@kernel.org, 
-	akpm@linux-foundation.org, linux-api@vger.kernel.org, chrisl@kernel.org, kasong@tencent.com, 
-	rostedt@goodmis.org, mhiramat@kernel.org, arnd@arndb.de, hannes@cmpxchg.org, 
-	mhocko@kernel.org, roman.gushchin@linux.dev, shakeel.butt@linux.dev, 
-	linux-kernel@vger.kernel.org, linux-mm@kvack.org, linux-fsdevel@vger.kernel.org, 
-	linux-trace-kernel@vger.kernel.org, linux-arch@vger.kernel.org, cgroups@vger.kernel.org, 
-	jstultz@google.com, minchan@kernel.org, raging@google.com, ishitatsuyuki@google.com
-Subject: Re: [RFC PATCH 0/5] mm/madvise: add MADV_UNFREE
-Message-ID: <ayAGSYq74ol43VN9@gremlin>
-References: <20261209183228.1312235-1-liam@infradead.org>
+	imf03.hostedemail.com;
+	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b=dgRF6gBJ;
+	spf=pass (imf03.hostedemail.com: domain of liam@infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=liam@infradead.org;
+	dmarc=pass (policy=none) header.from=infradead.org
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
+	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=bCZ5e4BZF84ZJjGFmGBW0QqJ7dN1PDNM7sQ0zEPtzOI=; b=dgRF6gBJJ8CXWNfGLt77QIgOK/
+	yuoWqaltV3aJJHsZcurE3mqCwGpx48H4VDpfsJlPI+F/D581gdTyMZtA3RWbjWmSytRkisdxe87qe
+	fpLC9qjvp9rYCPEDVP1Jzs1tX3yfbZtIlMZ6VX/zuTl9QbhzWDUo3anAdICoVSkv2L92oxcIZ3KcB
+	HewrDyCemIvJ5oeESWFDkmKKnU7A6dzqx7I/1NAO+eUpOliHg5uuYz3bkaKcU6qYkTUja3ULGtr4R
+	0b3YPKBHHazfpmZjVHvFgQFYywSZX6UcNXM4/TW0842COAYHBxKKQ4kMSif2C/9qkaqfdBU8vJSFu
+	KTG6HyqA==;
+Received: from [38.23.173.19] (helo=localhost)
+	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xd82K-000000084E6-01y1;
+	Mon, 14 Dec 2026 15:32:24 +0000
+Date: Mon, 14 Dec 2026 10:32:18 -0500
+From: "Liam R. Howlett" <liam@infradead.org>
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+	Miaohe Lin <linmiaohe@huawei.com>, Naoya Horiguchi <nao.horiguchi@gmail.com>, 
+	Mike Rapoport <rppt@kernel.org>, Pasha Tatashin <pasha.tatashin@soleen.com>, 
+	Pratyush Yadav <pratyush@kernel.org>, Alexander Graf <graf@amazon.com>, 
+	David Hildenbrand <david@kernel.org>, John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>, 
+	Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>, 
+	Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
+	Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
+	Gregory Price <gourry@gourry.net>, Ying Huang <ying.huang@linux.alibaba.com>, 
+	Alistair Popple <apopple@nvidia.com>, Michal Hocko <mhocko@kernel.org>, 
+	David Rientjes <rientjes@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
+	Harry Yoo <harry@kernel.org>, Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
+	Roman Gushchin <roman.gushchin@linux.dev>, Chris Li <chrisl@kernel.org>, Nhat Pham <nphamcs@gmail.com>, 
+	Youngjun Park <youngjun.park@lge.com>, Nico Pache <nico.pache@linux.dev>, 
+	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, Lance Yang <lance.yang@linux.dev>, 
+	Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
+	Dennis Zhou <dennis@kernel.org>, Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Yosry Ahmed <yosry@kernel.org>, Muchun Song <muchun.song@linux.dev>, 
+	Suren Baghdasaryan <surenb@google.com>, Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
+	Rik van Riel <riel@surriel.com>, Jason Gunthorpe <jgg@ziepe.ca>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 11/13] MAINTAINERS: remove inactive THP reviewers
+Message-ID: <af5uyxglt6ls3fmo5avl3apnlvjujkv3bto552x774euy27bv3@sfftc7bhglsb>
+References: <20261214-cleanup-inactive-mm-maintainers-v2-0-01225afefe67@kernel.org>
+ <20261214-cleanup-inactive-mm-maintainers-v2-11-01225afefe67@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261209183228.1312235-1-liam@infradead.org>
+In-Reply-To: <20261214-cleanup-inactive-mm-maintainers-v2-11-01225afefe67@kernel.org>
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 822FB100010
-X-Stat-Signature: 5t1dhwz1kearbthfak78e9njoggeaa6a
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Rspamd-Queue-Id: DEB4E2001B
+X-Rspamd-Server: rspam03
+X-Stat-Signature: nhbmkz8o13tswkqjf6q67yi8yki3pkcy
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797262034-101376
-X-HE-Meta: U2FsdGVkX18REP8UhIT732rZE6SfdrwByozTy4qTy+jGEtQOgRBISO2GH4Hmo4DNyQYWKvm59OHBxJ7Km8jTcUrJl2Bz6Bh+j0dFF+A1ArV808yVb52+SEnMmhBwK1LjqRKHslBmoy/kAeWeecxxdcEkuNo5aeEJs51yG3ONsWqNYNr3CYtYgoKXJ5V0CJOsZyiv9s14apqGoCmSMaQrLguLdSFqXz2bgjtQEyMzj+rxjLD58T2nLqbZ6tdiBg9ATPie+UsA8tm/3WNH1fno4guDEEeiOUDx9Eu/ZWr6Is05/TSrdsr8WcGcyOSwwpIIO4aP+WK3Yu2fjvuoMO5Z0Ep5pxCUP5R1Cp9ocIIrXL/xCvByxHyfVj8o3wupJtzgPBjBBtclVFHERRSEINj7nEqdoJ3gy2I08Eq8YSjQdkAk96zO5VRLQ60ihwj4mAgVg5KsWOOm5Snz9VlaMxgjwv372pvC0KBv3JbH8FzbAmmppmSxImKoqwSgtoxk+ZNA7ttkqmK4ciX5Uwzm8nEb/837FtVA8Lc2CicFxNr+8f7+kmJ76cBAGuS8ndxv9DEEsKcE609dO/7bQQJ0VVRLigf/FYASfQkPJ9a0UvQoMlbQIKdmhmO5IElbXw9i6yJfBf0h3xnAHwBtWAWv9hRl3cZ62pdY4u1Q9BhGaS9aXpBfu52oms6D0RSkawFsbjfDex2ApanYnS40aLMEGxu2o4hJUSxEJdEgFbqrIvKcilasSj1YF5IdnNISPsk8HK+5IZDvAVZgrVQNYT7eCH3j8FF1c9A5KfnvwgT8VRTmrnanQGnwsjw5CLjo9MbJN+hll7sB2/x/SBKU+vt9eGYj32kA5rxeriNvJjMTtbuz4uwHpG7GeWkBzjcP+XFfofemcLn+6weqB4D5z1/fiOCnXliITMY8x7Psrhvc7RJFO5ejitJwmooV6J+ruvmtVtEy0rTn5CKxhybcULmlVwf
- Hrr0Mvx2
- UCukq5eyaMJ3ScbXT0PnGITm8QnZeWvNTCJZRXgQvzxoWxhghRKDPxl1bisAgVG2yZ0wjYJ5V09I1HbW9VuTuPhTYAx5PxN5fKTTPVLNPWixXKFhVOc+p/Qvyi49WmswCYfV1Jx3wp2dI+fbsRnyFzWiGjQOU5Cn8yfMU4AF5Zzoh72QcHPPbcPjLMzRlVKLDYeaTFF9afb9YKrXhx9QymdXVZ3FM63frSHp+8wbyYvMxbaENpk3sAvIlo0yPtoWRfDPVTaoK/TL1Yul7RONJoKAn9gf6Jz5WqaSy9eZK4FFm5bWQVmqWLXDAR0LSiMADsSVyeYmZE2VoqOSbHzugkxpNeeU8KI7+g8hxCsxD4odtJfkIm49bWXiY78raM2kAWLDqBZBH9NY21+JCLMzshvQLv8adDGabnDB9ctoIvE7QFQM+zW1IMhuLmV67xDFmmCHPbrA/H88uPWC1H8FUclRkgrsxkEa6AkWP+azS5FysxzvMe0gMyahY9Q1J4EyLT3DkY0HQ9gDD5k9+Mw4199pdZRHHfrxu1drmh2Ezq7khTOid78+gTT4scGWZqW1rrOm7RRQ9ENyHCqCqnIBlJEYP25c888VCKk5+lZAKOGvDoEc=
+X-HE-Tag: 1797262359-908818
+X-HE-Meta: U2FsdGVkX18yA7JtbAF+sZViwUxjDF/a0/CeKOQLLoMnYbtzhH8pGIbE3cfnFPHOHJBM6CGBmsIaI0276X6vGG629rwwFLe2OCyP5la94ufv8tAqtb1KaCWDpunnRNUXjzSTBjzMGheRHVOYY0lJn9EKNTWGYoM4Qvxz7Lggo07BI4VC8GtjN9V7hMtghUi5dG6p9u77WbY9ohgSO2UrnRDqt/4dtqsb8CJRN1ofIavbrVYqqwgOux3XtTAFodjI32dWgtubKXa5wv1pdAEuxJr80/WSmFKodxGgECBUQ+dbb8eAY4ALG8g5koT+36c1swr7RpyhLVo8/vyA6sdl8oSej6pq8e4Hqi5iFKKXmTm1egH7V3tR40GtjhvmpT7WBArNzEawTK/OF+uNom/QdWB69b6WG5dUy5M3O8hEIv77em3ON7U5bXpFbJtAE1Ds+qMQYkqNRQuhvG1pIhrW+8lEqR+8rpjFYbKl69CK+mkIWRywEAmN23/TZdYS6lqiwtXD+FuIOdA9jBEEAlMj48onhhz8aqE+qVE2IpDmJ8PT3UqrpjLV5znWIyd7aNpcVE30jo+Syot7N24ol8pNS3bvdV8h6rPa+RJJW+Tx4E1NjusQ4b0IhAFDP7Thzm93L9ULx8coQV9r8lLBpzP97M/xvw5XtVqx0wSJGmKNhmtvVatB/VBEZzioKHGKU9NJ6tGQY9kGZhk4mMZUke9L5glFvs1pV9hQDIK9cimZZdfhubXUIIUxqhZn5aKFBVH1DLOwUDoYNr0mLm6dZgN92TOTQOqHtF0LEo6TIu0XsxAbyGGA6t+RxVnTNhHMESfYZrb/SN0y47T36VAk3tGR+7y8Wb7Xrlf2NpUgBZMAFJYM9H+rDLgQR8lSmLIFiUJ7FKnrx0KU3jet6m68R5cUORAsIOdaTEW16XENZ8fzleLy23sTqAjmlFkgC7029IFndAGhelV1NIrDhcbLQGB
+ 0CPyU5cK
+ SeKDYS3HSFiOZvIQhOVqzvw+zWX+tkE8J/NgEXD8bSf6AhNZvnjzfFXZ48H/UWFIno2tFul6bSmowgDXAZAW3jdAIV1urdRsvQe+trIGl1Nw/SDWQv7D9ZPxuUbDoqkqPh1fSAmc/7KbXpbh0jtMSotGiRsYPBV+ekgArv6Jzc2Ux7fxf237TuBXrkPpr4VzzolAi5TUPjMCGtwLBqDAvtMXa3ozXmpIshDx3vEsCoL21jYm6bNbQHHT+BD04u5WY9e699gWOvaKBuqnoxNeweCPsNbVTM71lGZSy3ARBuuet9qFbXfNHjGW/G8b3TeUJ0yT0AkYXy/wtsDp6q8gr1EodYV2x/fhd8JmtL9o2pjYIpV/NGGVzWHEsi4Wp8x4Dga5fpPsPcNoJ6gXGOqoWALWctNhOTTO5Z5N2EUUjOupb1NcesyuvjkQgHE/l+Rjqlq9BZ8SE2Y1nLlnAuHn1c9cJ3OZ38mI0koBy8ljn6NqWueRrEmH6HGkZmEZba1r1FxPWcXb82i3pmPbM5vRy6h8FtvHvrmSCdxXm7jBegkzSkY77qYY0SY6TkoMnapPcj8y5vfn3OYbbGlDvCrfNBdoaIl3HGMgzyv/RIiFKHI93QFrtSVYBJ2lZURRR+kT7TNW1weORh9hRnO2u+RgZnMt6kMgcGiaQtHg0N+slA/p+IMZXpSWu9Emvkl7bBeZPfqPi
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -98,103 +115,46 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 09, 2026 at 01:32:23PM -0500, Liam R. Howlett (Google) wrote:
-> The volatile ranges RFC [1] wants a cache to be able to give buffers up
-> to reclaim and take them back before use.  The replies pointed to
-> MAP_DROPPABLE, userfaultfd and MADV_FREE, but the only way to undo
-> MADV_FREE today is to write to every page.
->
-> This series adds MADV_UNFREE to keep whatever MADV_FREE has not freed
-> yet.  It marks the folios dirty, which reclaim already checks, so there
-> is no vma flag, no vma split or merge, no TLB flush and no change to
-> reclaim.  Pages that are already gone can be found with userfaultfd
-> missing faults.
+On 26/12/14 10:13AM, Lorenzo Stoakes (ARM) wrote:
+> Over the past 12 months 624 series touched the THP entry, drawing 3,696
+> replies.
+> 
+> Ryan Roberts - 7 replies.
+> Liam R. Howlett - 10 replies.
+> 
+> Remove both as reviewers.
+> 
 
-Hmm interesting approach.
+THP has a lot going on.  I'm still following along and periodically
+attending the meetings on the (many) plans, but there are plenty of
+reviewers listed and actively working on parts of this that can provide
+insight.
 
-I do find the whole lazyfree 'mark it once and hey maybe you get to reuse
-it again maybe not who knows bye' thing a bit weird, so having some means
-of undoing it isn't too crazy.
+For my entry:
+Acked-by: Liam R. Howlett (Google) <liam@infradead.org>
 
->
-> Patch 4 keeps the per-vma lock for MADV_FREE and MADV_UNFREE on a
-> userfaultfd range, unless UFFD_FEATURE_EVENT_REMOVE is in use.
->
-> Patch 5 is an optimisation to skip the folio lock in MADV_FREE for
-> exclusive folios.  The race with reclaim needs a close look.
->
-> Without tests, this is 199 lines added across 9 files.  Volatile ranges
-> is 550 lines across 23 files.
-
-Nice :)
-
->
-> Time in ns to give up and take back a buffer, with both in one kernel
-> (v7.3-rc1) on a 4 CPU VM, median of 3 runs:
->
->                                  folios   volatile   MADV_UNFREE
->   64K                                16       1035        481
->   16M                              4096      18288      61266
->   16M on 64K pages                  256          *      17139
->   16M on 2M pages                     8          *        550
->   64K, 3 threads in mmap/munmap      16      11981       1001
->   same, userfaultfd registered       16      13211       1007
->
->   * - not supported, volatile ranges only reclaims order-0 folios
-
-Also nice!
-
->
-> Volatile ranges splits and merges the vma on each call and walks every
-> pte to take the buffer back.  MADV_UNFREE does work on the folios so
-> there is a per-folio cost, which is faster for small buffers, when the
-> mmap lock is contended, and on large folios.  It does not operate as
-> well on many small folios.
->
-> Reclaim and the fault path were not benchmarked.  Tested on x86_64.
->
-> madvise(2) still needs an entry.
-
-Yup, the perennial follow-up... :)
-
->
-> [1] https://lore.kernel.org/linux-mm/20261130083407.2669584-1-hiro@pisnp.net/
->
-> Liam R. Howlett (Google) (5):
->   mm/madvise: add MADV_UNFREE to keep what is left after MADV_FREE
->   selftests/mm: add a test for MADV_UNFREE
->   docs/proc: say what MADV_UNFREE does to LazyFree in smaps
->   mm/madvise: keep the vma lock for MADV_FREE and MADV_UNFREE under
->     userfaultfd
->   mm/madvise: skip the folio lock for exclusive folios in MADV_FREE
->
->  Documentation/filesystems/proc.rst            |   4 +-
->  arch/alpha/include/uapi/asm/mman.h            |   1 +
->  arch/mips/include/uapi/asm/mman.h             |   1 +
->  arch/parisc/include/uapi/asm/mman.h           |   1 +
->  arch/xtensa/include/uapi/asm/mman.h           |   1 +
->  include/linux/userfaultfd_k.h                 |  18 ++
->  include/uapi/asm-generic/mman-common.h        |   1 +
->  mm/madvise.c                                  | 175 +++++++++-
->  tools/include/uapi/asm-generic/mman-common.h  |   1 +
->  tools/testing/selftests/mm/Makefile           |   2 +
->  .../testing/selftests/mm/ksft_madv_unfree.sh  |   4 +
->  tools/testing/selftests/mm/madv_unfree.c      | 303 ++++++++++++++++++
->  tools/testing/selftests/mm/run_vmtests.sh     |   5 +
->  13 files changed, 513 insertions(+), 4 deletions(-)
->  create mode 100755 tools/testing/selftests/mm/ksft_madv_unfree.sh
->  create mode 100644 tools/testing/selftests/mm/madv_unfree.c
->
->
-> base-commit: e685fdf67323bade713c5f81015eda5094b3261b
-> --
-> 2.47.3
->
-
-(Also I'd be inconsistent if I didn't ask for a new series to be sent as a
-separate mail :P replying in-thread kinda breaks b4 and other tooling +
-makes it easier to miss)
-
---
-Cheers, Lorenzo
+> Acked-by: Zi Yan <ziy@nvidia.com>
+> Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+> ---
+>  MAINTAINERS | 2 --
+>  1 file changed, 2 deletions(-)
+> 
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 2a4c25b31a9c..9a0fedd51f5f 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -17894,9 +17894,7 @@ MEMORY MANAGEMENT - THP (TRANSPARENT HUGE PAGE)
+>  M:	David Hildenbrand <david@kernel.org>
+>  M:	Zi Yan <ziy@nvidia.com>
+>  R:	Baolin Wang <baolin.wang@linux.alibaba.com>
+> -R:	Liam R. Howlett <liam@infradead.org>
+>  R:	Nico Pache <nico.pache@linux.dev>
+> -R:	Ryan Roberts <ryan.roberts@arm.com>
+>  R:	Dev Jain <dev.jain@arm.com>
+>  R:	Barry Song <baohua@kernel.org>
+>  R:	Lance Yang <lance.yang@linux.dev>
+> 
+> -- 
+> 2.56.1
+> 
 
