@@ -1,150 +1,107 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 599E9606A31D
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 19:51:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9895D606A31D
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 19:53:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VAwgmhkj
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j0B5rhbN
 Received: by kanga.kvack.org (Postfix)
-	id 631F36B05B1; Mon, 14 Dec 2026 14:51:53 -0500 (EST)
+	id 3C39A6B05B4; Mon, 14 Dec 2026 14:53:23 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 5E31B6B05B3; Mon, 14 Dec 2026 14:51:53 -0500 (EST)
+	id 39B4C6B05B5; Mon, 14 Dec 2026 14:53:23 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 4D0596B05B4; Mon, 14 Dec 2026 14:51:53 -0500 (EST)
+	id 2B1596B05B6; Mon, 14 Dec 2026 14:53:23 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id D21F26B05B1
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 14:51:52 -0500 (EST)
-Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 61FC41404E3
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 19:51:52 +0000 (UTC)
-X-FDA: 85543634064.29.9686A70
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf18.hostedemail.com (Postfix) with ESMTP id 997E81C0013
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 19:51:50 +0000 (UTC)
-Authentication-Results: imf18.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=VAwgmhkj;
-	spf=pass (imf18.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 8DB2A6B05B4
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 14:53:22 -0500 (EST)
+Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 5E526120365
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 19:53:20 +0000 (UTC)
+X-FDA: 85543637760.06.2B7D93C
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf25.hostedemail.com (Postfix) with ESMTP id 8081DA000E
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 19:53:18 +0000 (UTC)
+Authentication-Results: imf25.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=j0B5rhbN;
+	spf=pass (imf25.hostedemail.com: domain of "SRS0=/YZm=KB=paulmck-ThinkPad-P17-Gen-1.home=paulmck@kernel.org" designates 172.234.252.31 as permitted sender) smtp.mailfrom="SRS0=/YZm=KB=paulmck-ThinkPad-P17-Gen-1.home=paulmck@kernel.org";
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797277910;
-	b=3YatNV2HZbaoP/ffaoeSyZ8JrUNqZv+l2Gy/dCS/4p3zbMZQLrkxYiZZT17Ow+SCZBgC7t
-	Q8U4jcgs8lbYNehKhBw+cEzp+qMbpCbu5YfR/6iCp+xUIgR/jeuf2M+o2u3ShKY0TtgjZd
-	Aqp3dAI1xrfqHiht9m8FfQxJcX3bOhU=
+	t=1797277998;
+	b=3QGPx9DkGU/gdh5xpgZxhLo37XZuNJeFzzA7GmP2eVdolNzk30a3wCxl7pRRQffhkXNfig
+	Mm73TDAkE/WdUfEENpuCxLpBLGh6u9zTJMgSHdAorWu8TmBqJl1MFYIHU5p39i38VVvZvF
+	gI+1MBqql/gt93GUELPrlA9VtnS3raI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797277910;
-	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	s=arc-20220608; t=1797277998;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=0JhGjbyXyAvS3Vh34eiBHvakKIcEE6ruxpT458pS2ZE=;
-	b=VAzW9jJIbPZky+hQjrf4DkpTqlv7mAOtOnkFjs/FX5litsj/XDBc3FeoSBMpKB5/2tlRJX
-	cCEVE7r4oR9ZZyap8v8VAz1Cdt1t/W/98DEWYSUhx2vOBHi2l1cY27OZBQ3fi86alZMdVK
-	r0TGUFgowGcVyUIm42LIOjmxJ8qCfzk=
+	bh=UjRBlAbQsPsedtWuzfopa+G47yRwEY24JulMRmmQj1s=;
+	b=eLEmckmBuJUdxXaBtSKz0BlZY8QGZDjn39MI/2NoDk97z2ej914qvz/IQ0UabZmV7Cl69r
+	kLSZ+0sJNrIc1w4fwF9opvE6CE1yzurs957QZneKDK773oOKEVg8+pMNlqxqYijHLc10H7
+	nuVaWuwoLhZ//M8ml2JI8w7y5NBdYok=
 ARC-Authentication-Results: i=1;
-	imf18.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=VAwgmhkj;
-	spf=pass (imf18.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
+	imf25.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=j0B5rhbN;
+	spf=pass (imf25.hostedemail.com: domain of "SRS0=/YZm=KB=paulmck-ThinkPad-P17-Gen-1.home=paulmck@kernel.org" designates 172.234.252.31 as permitted sender) smtp.mailfrom="SRS0=/YZm=KB=paulmck-ThinkPad-P17-Gen-1.home=paulmck@kernel.org";
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 09B6B60237;
-	Mon, 14 Dec 2026 19:51:50 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 619111F00936;
-	Mon, 14 Dec 2026 19:51:45 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 925FC4554F;
+	Mon, 14 Dec 2026 19:53:17 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 704051F01565;
+	Mon, 14 Dec 2026 19:53:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797277909;
-	bh=0JhGjbyXyAvS3Vh34eiBHvakKIcEE6ruxpT458pS2ZE=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=VAwgmhkjoYZttYSVoOwdO2OKWzlb/Jxc4riI7J8vmnoH3iDLTXBzk1XSahGUyKwH/
-	 +3rxZdvG2cJ1arfulwnHBGg+p9zHlAYKyGNkC2n0E4Uoyv7gUflT1DNB66pHccJfnY
-	 em4yo8wk+CmhDaXzr4Ny9rDkuFTfanTMLS7uI1FFhDr6jQMrOWnyfAW/bPywJw7xwL
-	 v8k4hhqPIyshJvVr12ha5CbD1VOb/25RRiso+i/dkkdww7bTElcPBQoPenl9yttWxY
-	 H3qWxqQTX0iBPgWifdW/6ctZpufb0AiytBIRk0DHvxq9VcZ0P0KAASy3Q6VI5Nxst9
-	 4xGMY+UbYJbHA==
-Message-ID: <b1933fef-20ff-45da-bd64-469b4d8e8220@kernel.org>
-Date: Mon, 14 Dec 2026 20:51:42 +0100
+	s=k20260515; t=1797277997;
+	bh=UjRBlAbQsPsedtWuzfopa+G47yRwEY24JulMRmmQj1s=;
+	h=Date:From:To:Subject:Reply-To:References:In-Reply-To;
+	b=j0B5rhbNz0JeK3HSx+TSTfH3R3dz+McjZnOYf9yey+woagNjUYe3NfHwtS4UgeY8Z
+	 xb0xESHB/2LtZmf8GBELF3/vCkUd9xUy/WV3ZBt+lWq7iE3MWhbwIJ66m2N7pJFAZM
+	 c75unycvsHuJzLPqYUzgEZ+ugUv5Nve5sqX/sUnZKitkXeeEb3DpwHhxVCeJwElFQy
+	 9mOru3HJuotD0eU46fueN7UB1ldgD/ruB2GbK3r/IKJiMfLYWfiaZ5x+WcQLD3OhIC
+	 P2YpMUCs/SSQoVt/8hvqEif/6v7UhJ5Crk08ulQ/7WLkNyvmq7g/nz+rP4fgLnsV9e
+	 7dI/j9QbWcl5g==
+Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
+	id 2B52BCE08E8; Mon, 14 Dec 2026 11:53:17 -0800 (PST)
+Date: Mon, 14 Dec 2026 11:53:17 -0800
+From: "Paul E. McKenney" <paulmck@kernel.org>
+To: Michal Hocko <mhocko@suse.com>, sashiko-reviews@lists.linux.dev,
+	David Hildenbrand <david@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+	David Rientjes <rientjes@google.com>,
+	Ben Gardon <bgardon@google.com>,
+	Johannes Weiner <hannes@cmpxchg.org>, linux-mm@kvack.org,
+	Chris Mason <mason@kernel.org>
+Subject: Re: [PATCH v3] mm, oom: move MMF_OOM_SKIP after page table releasing
+ in exit_mmap
+Message-ID: <1f639f5e-802e-41ae-b07e-cff29a499a0c@paulmck-laptop>
+Reply-To: paulmck@kernel.org
+References: <20261202212147.379270-1-mhocko@kernel.org>
+ <20261204090827.568530-1-mhocko@kernel.org>
+ <sashiko-outbox-251335@kernel.org>
+ <axbF1lkAO8Fo8bq-@tiehlicka>
+ <4dcd0d1a-808b-4822-8fab-411fcbae8d67@paulmck-laptop>
+ <axqbXhKs7_IlQuqb@tiehlicka>
+ <dc25a189-620b-4a4b-99de-320fc705c56e@paulmck-laptop>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v1 02/14] mm/userfaultfd: flush pending reclaim batch
- before filling private shmem PTEs
-To: Ryan Roberts <ryan.roberts@arm.com>,
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
- Mark Rutland <mark.rutland@arm.com>,
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>, Nick Piggin <npiggin@gmail.com>,
- Peter Zijlstra <peterz@infradead.org>, "Liam R. Howlett"
- <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
- Lorenzo Stoakes <ljs@kernel.org>, Dev Jain <dev.jain@arm.com>,
- Linu Cherian <linu.cherian@arm.com>
-Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-mm@kvack.org, stable@vger.kernel.org
-References: <20261214164156.176202-1-ryan.roberts@arm.com>
- <20261214164156.176202-3-ryan.roberts@arm.com>
- <ec77db77-4f99-4565-9008-4ea7e1ad8a38@kernel.org>
- <64cfe338-9699-4900-9e12-99840fed2f5d@arm.com>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- xsFNBFXLn5EBEAC+zYvAFJxCBY9Tr1xZgcESmxVNI/0ffzE/ZQOiHJl6mGkmA1R7/uUpiCjJ
- dBrn+lhhOYjjNefFQou6478faXE6o2AhmebqT4KiQoUQFV4R7y1KMEKoSyy8hQaK1umALTdL
- QZLQMzNE74ap+GDK0wnacPQFpcG1AE9RMq3aeErY5tujekBS32jfC/7AnH7I0v1v1TbbK3Gp
- XNeiN4QroO+5qaSr0ID2sz5jtBLRb15RMre27E1ImpaIv2Jw8NJgW0k/D1RyKCwaTsgRdwuK
- Kx/Y91XuSBdz0uOyU/S8kM1+ag0wvsGlpBVxRR/xw/E8M7TEwuCZQArqqTCmkG6HGcXFT0V9
- PXFNNgV5jXMQRwU0O/ztJIQqsE5LsUomE//bLwzj9IVsaQpKDqW6TAPjcdBDPLHvriq7kGjt
- WhVhdl0qEYB8lkBEU7V2Yb+SYhmhpDrti9Fq1EsmhiHSkxJcGREoMK/63r9WLZYI3+4W2rAc
- UucZa4OT27U5ZISjNg3Ev0rxU5UH2/pT4wJCfxwocmqaRr6UYmrtZmND89X0KigoFD/XSeVv
- jwBRNjPAubK9/k5NoRrYqztM9W6sJqrH8+UWZ1Idd/DdmogJh0gNC0+N42Za9yBRURfIdKSb
- B3JfpUqcWwE7vUaYrHG1nw54pLUoPG6sAA7Mehl3nd4pZUALHwARAQABzS5EYXZpZCBIaWxk
- ZW5icmFuZCAoQ3VycmVudCkgPGRhdmlkQGtlcm5lbC5vcmc+wsGQBBMBCAA6AhsDBQkmWAik
- AgsJBBUKCQgCFgICHgUCF4AWIQQb2cqtc1xMOkYN/MpN3hD3AP+DWgUCaYJt/AIZAQAKCRBN
- 3hD3AP+DWriiD/9BLGEKG+N8L2AXhikJg6YmXom9ytRwPqDgpHpVg2xdhopoWdMRXjzOrIKD
- g4LSnFaKneQD0hZhoArEeamG5tyo32xoRsPwkbpIzL0OKSZ8G6mVbFGpjmyDLQCAxteXCLXz
- ZI0VbsuJKelYnKcXWOIndOrNRvE5eoOfTt2XfBnAapxMYY2IsV+qaUXlO63GgfIOg8RBaj7x
- 3NxkI3rV0SHhI4GU9K6jCvGghxeS1QX6L/XI9mfAYaIwGy5B68kF26piAVYv/QZDEVIpo3t7
- /fjSpxKT8plJH6rhhR0epy8dWRHk3qT5tk2P85twasdloWtkMZ7FsCJRKWscm1BLpsDn6EQ4
- jeMHECiY9kGKKi8dQpv3FRyo2QApZ49NNDbwcR0ZndK0XFo15iH708H5Qja/8TuXCwnPWAcJ
- DQoNIDFyaxe26Rx3ZwUkRALa3iPcVjE0//TrQ4KnFf+lMBSrS33xDDBfevW9+Dk6IISmDH1R
- HFq2jpkN+FX/PE8eVhV68B2DsAPZ5rUwyCKUXPTJ/irrCCmAAb5Jpv11S7hUSpqtM/6oVESC
- 3z/7CzrVtRODzLtNgV4r5EI+wAv/3PgJLlMwgJM90Fb3CB2IgbxhjvmB1WNdvXACVydx55V7
- LPPKodSTF29rlnQAf9HLgCphuuSrrPn5VQDaYZl4N/7zc2wcWM7BTQRVy5+RARAA59fefSDR
- 9nMGCb9LbMX+TFAoIQo/wgP5XPyzLYakO+94GrgfZjfhdaxPXMsl2+o8jhp/hlIzG56taNdt
- VZtPp3ih1AgbR8rHgXw1xwOpuAd5lE1qNd54ndHuADO9a9A0vPimIes78Hi1/yy+ZEEvRkHk
- /kDa6F3AtTc1m4rbbOk2fiKzzsE9YXweFjQvl9p+AMw6qd/iC4lUk9g0+FQXNdRs+o4o6Qvy
- iOQJfGQ4UcBuOy1IrkJrd8qq5jet1fcM2j4QvsW8CLDWZS1L7kZ5gT5EycMKxUWb8LuRjxzZ
- 3QY1aQH2kkzn6acigU3HLtgFyV1gBNV44ehjgvJpRY2cC8VhanTx0dZ9mj1YKIky5N+C0f21
- zvntBqcxV0+3p8MrxRRcgEtDZNav+xAoT3G0W4SahAaUTWXpsZoOecwtxi74CyneQNPTDjNg
- azHmvpdBVEfj7k3p4dmJp5i0U66Onmf6mMFpArvBRSMOKU9DlAzMi4IvhiNWjKVaIE2Se9BY
- FdKVAJaZq85P2y20ZBd08ILnKcj7XKZkLU5FkoA0udEBvQ0f9QLNyyy3DZMCQWcwRuj1m73D
- sq8DEFBdZ5eEkj1dCyx+t/ga6x2rHyc8Sl86oK1tvAkwBNsfKou3v+jP/l14a7DGBvrmlYjO
- 59o3t6inu6H7pt7OL6u6BQj7DoMAEQEAAcLBfAQYAQgAJgIbDBYhBBvZyq1zXEw6Rg38yk3e
- EPcA/4NaBQJonNqrBQkmWAihAAoJEE3eEPcA/4NaKtMQALAJ8PzprBEXbXcEXwDKQu+P/vts
- IfUb1UNMfMV76BicGa5NCZnJNQASDP/+bFg6O3gx5NbhHHPeaWz/VxlOmYHokHodOvtL0WCC
- 8A5PEP8tOk6029Z+J+xUcMrJClNVFpzVvOpb1lCbhjwAV465Hy+NUSbbUiRxdzNQtLtgZzOV
- Zw7jxUCs4UUZLQTCuBpFgb15bBxYZ/BL9MbzxPxvfUQIPbnzQMcqtpUs21CMK2PdfCh5c4gS
- sDci6D5/ZIBw94UQWmGpM/O1ilGXde2ZzzGYl64glmccD8e87OnEgKnH3FbnJnT4iJchtSvx
- yJNi1+t0+qDti4m88+/9IuPqCKb6Stl+s2dnLtJNrjXBGJtsQG/sRpqsJz5x1/2nPJSRMsx9
- 5YfqbdrJSOFXDzZ8/r82HgQEtUvlSXNaXCa95ez0UkOG7+bDm2b3s0XahBQeLVCH0mw3RAQg
- r7xDAYKIrAwfHHmMTnBQDPJwVqxJjVNr7yBic4yfzVWGCGNE4DnOW0vcIeoyhy9vnIa3w1uZ
- 3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
- CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
- qIws/H2t
-In-Reply-To: <64cfe338-9699-4900-9e12-99840fed2f5d@arm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <dc25a189-620b-4a4b-99de-320fc705c56e@paulmck-laptop>
 X-Rspam-User:
-X-Rspamd-Queue-Id: 997E81C0013
-X-Rspamd-Server: rspam03
-X-Stat-Signature: xherka68do99w1haazh4h8uzrk7pxken
-X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 8081DA000E
+X-Stat-Signature: ytkd7xxpeibx3pq6mkdojc9tpc76x5kc
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797277910-104501
-X-HE-Meta: U2FsdGVkX19/IZhIRnGWtCT/gy/6mvh8sJA2FszLdxr65e+EEgZcMRMSv7iuOycx3H3jGi4nc+oU5zZhZf2NPDkdOj1p26m9g+hsNbSf2xnNlN67zlm12rf7vQn/WAyDsJDTEu1irgG84U73TWpSCfwy+sgttmdANO39+nKij+dKMNC+RmkX02lfAo27NkjMs8Qqjs5WtGv7X4s8ciVPWaLtWVFKKHSM3/UKmOTgYkp+DCGcbVJtNdTfTXc1xH+MGti3c/qhA/YW4hOJ1sXy9qtb9uz3Q+k2r4bxuptZeDrlIbosaQuWVHTSQNHiTtRtZ4wQlK8mgR2wUmkQB9lZ+/WtieWjxJQzwE5KAXagCVjRkcY15tHg4mUjPGjX9IIl9DkL1DsMxlHJf0AX3jIaI7iY0esBmaIAWrmTWfokOgEYzAplC4PQieFgWXQc1kr3FD+Dej+RHBUvsPnUguydn+0FJgRY6/rs0aMgN5kt9TWQCM1Tj5bn6CTl2799csogV4sM81HABlro0rJi4XbEExKf9ujcPlCN5Ful5+Zf5uhF92T30imx45R5zDW+2UyZZJG2TVIASXzgzz3BYTX/6aPywekEiQkn3SdTeUfYzI+KsuRXqFJJWzrlXqGPVji9VWDypSX/oCOpvl8vKHtDsepT030uTDzROYSIxm1qliUmr94iCL+jcnTJNVBFCnrPy1Rd2zMl6h2wT74mr37DH5BjFrkKNBqId6TIwzk2J1skLe+IIVzGwZl26IZ0YZ9xT1DSPGhlJq6MXNYRgHvZD4qoesNWt8T8oU+9RXTEDpMM1gJetXuuz0m5SHELLejl3v2YVqP3J+bOZN1jf4crTdrJ3m1EG/ZNJgUoMDb1YC23S8cr1EPTgfp57fGqn7+gP88Y+ZRXBqM15vgs/13CNqOSm4wZ3DtdqV0x0eifaZ7xWNs/+yV6cGUjN8DVIwEJ0UuAnK9ZWj6Qv3/670a
- HYG+WDVh
- e6CY9NiB4ZLWzNyDpYcqTtBkZ6cVD0lbV4CO0+QAemFh4HZaqstuJF18cXNC92XB3bGay7VFJxGb4rHcB1h4T0u0s+vlRf12vhJMh1x7LMAwSCo03dZV1sp0rzOwHVklOoUJxRJT1LJEHHeCuxBOCwgVUpESNnaHx41W2rl6u6BE0iBijJ4J0ucx7ESwVKpuIPcc7Ve3E6DSkCbgM/oHbUZPCAyQgCVTZ4jCnjAwan27OXUNTqHdG/GvjkacQXFsyf+EjiNP5IIjWG1j1s+j6HsCxPUiYg1YURM6K6RG+RqJ73I4+ZS2kHYI27sYD9AquMoe8cx2ENW0n3xs7/2WSKzdXnW2jftR6r3QK+XreN9stq2gJqF5g/1mq+1LVvpTLmJP+iWDSPq5SZHWeunDW7hcoOIdt1HdsUnAquabLEl46plxpQh2g9QNGTAxlqpo/r9/eOBFPXaY3yn27lSa3dU/6VwwVngsKwXOEU7Us2IbjOXpjXcGIqMZsqlSEgTBdum9AmOrP0IICONs=
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1797277998-610733
+X-HE-Meta: U2FsdGVkX19CJ7UBUGOnbrqv/Y+zU0/AE49MJ8qukIxh+YFg8Jc5nOuHa8XGLPWFx0oMbLF2r/L+g2gBNW4gtn/d2eB4CerdtqREMiFIVGWhaF5/3/KOKblCfU2pJvdoX5x5W3KLBjVDIa6zHVcmXGY4V2RNCyP633PfAYtadhWOfkughPa53xyNRFzSLX5ONnmDm3vu0voS5+N69sYqYPJA1o8fJW1bY1iS3743PRlfmY5k4BYsXUf4U8p8jk/7Ff5lRjUH1Is31IA0CeunMEEV39TSjPkDx0bHUA326k+MhntBnTU+Hn32/XvuX0V8NZhT83JjYJn1t4CtLM/bug3ya6ua/9I/bXUM5HblkZsnEsCj7jkn6FoQMZjBeLONef/wQ0fSby+EJ3NJyGkKDwuyXYZz2dVBHl/2U+bDPhZYefMvlbI+ErutYehK2WuQsIeV8z7e7L9S1+A/P4bAMvVG+mLOhZ+rHIn20mBikHfELhXoSZwnbZjJUn0XVu1eT+x7Pqhc2uUetIGXdeJ4Lq8igCiPni1YDtSFHK7DXA/h97ZCsm5WGDZWS32VZtOk4wWQEnHuEKcfYdcP8NxQZntw3Edh98Rme+7qQuqLQoKDRgLDsxT3huMalms62tLFg+rw9e4HxvzlcUGV0cUxXacybYy3Sm0CbqbE8exOCY4ApXeL+xcnlNsUzMGnQVdjbxvomOJdVlaxY/2Ui6bmnftOf999kGdoT7TDDR6/AM1kQKLwcOf6v/Pxl2pczofPPBOQte6TdbbAykn+x4Dk17cG/pXEDPjS/ppUbhPJ4LNw1sscQ03UC6bzE8IhzVxqEfcYO/sIPyPx8RzB8d1GMy8xYabcKti0zpNwguwPtv20oqQlAfOUkzJP8qS9fs8p4MKupGEk+nbHiPcD2qujKsqi7vu1F+Ld1WW3difakUfG18oS4GPDcdQzNMQifQPPEvJdKINakmTVAW2GAK3
+ S9zCIIxT
+ 9EeQU4/xki2ZTbRoF1X+mPmtOgjx09IjqzaohRdigU2qiZraWpBIBeNy7A5x0xR6RjVbN7l6FfSg18Ui7SWxfix2k2VAoxb89XvYm5BmwXGMLdQ5h8EaAlSzkbQJOncuO30PXOig0eBVAiyyh44edBwAXxWfC2OjFVx9376P7RMxXvulJVD5Tktwioxh95Gc64gHcsv2Y52Jlk4ImqHHP2CqANdVFXq8gDP8HJBHcnLPhDtDzcYqZSS0fmM+WNfO/1UZb5141Xis61oSI/+mNejoCt89hTfG93oROMMmLXMGcLCfDLC8CN5jrEPSZUW3u203i3vRAFZ+0MYEn1lO8YTM3/slAgL+M//96E1h9ICnWVDNYISA466gCSLf/orzc3+RDxgQgwtFlRLVBgE0xIQl5o74V6w7CGVkGew+BS9eHzMkkykpT+nNXAPXn1I79zJed5FBejiL7tbBptuPOSS797Zs2aagZ+3KDBMzvfXaz2BgW0u6l62X93ccyKbKBocQjxt7EQHXPZ4CyTrzZuy7tXe3kgm4NgyExFETuIQMg/ewFi2b2p+Gni2GBWrdSrN6ilMU3My3Pu9WGzSqVjg4pIof3s8EszIDjXErhARBjwX7tOsEpJWc8epF9yF+SZixFqjJ4RpH+iyhIGo48/pUkiTdfrMXNPJ4Y6QH2Jgo/PINsoYu7XySpac7dvFVBiYwi7KHEmvVVzZhw7UOC3HFz7W9xvwo0h8toUzYdwfES2zEU+GUMxKxYs23+JSXJYNPB8skzVmsXPCn7zCgmP/kbxWTtRj/swSoSrKCkDEUKIkX6ophm926dWNA5H+6x1JmVbPHvilZWW60a8u35WS0i/2xIWRVmI8aUcmvgrX15xphQg45xtsWW7VBrLPh6xkUWultGXK+IT31bkKmoNMwKiRbtq2AV2JtY8C0t80ltvU2A0Nryd1usQJK/JW822MkChuM8ROa+Vgk3uZgSPYYXwCMp
+ 1k+iTip2
+ xaErnD2bYNpmchqFq7BgOMkIqbzWkNQp
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -153,65 +110,227 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/14/26 18:25, Ryan Roberts wrote:
-> On 14/12/2026 16:50, David Hildenbrand (Arm) wrote:
->> On 12/14/26 17:41, Ryan Roberts wrote:
->>> Reclaim can clear a read-only PTE mapping that maps a shmem folio and
->>> release the PTL while the TLB flush is still pending. For a MAP_PRIVATE
->>> mapping, UFFDIO_COPY can fill that empty PTE with an anonymous page
->>> containing data supplied by userspace. UFFDIO_ZEROPAGE can install the
->>> zero page. Neither operation needs the old shmem folio's lock, so either
->>> can complete before reclaim flushes the old translation.
->>>
->>> On x86 and arm64, a thread can therefore read the old shmem data even
->>> after the ioctl has returned and another thread sees the new contents.
->>> On arm64, installing the replacement PTE before the old translation has
->>> been invalidated can also violate break-before-make requirements.
->>>
->>> CPU 0 (reclaim)          CPU 1 (UFFD handler)     CPU 2 (reader)
->>> =======================  =======================  ======================
->>>                                                   Cache VA -> A (RO).
->>> Clear the PTE for A.
->>> Batch the TLB flush.
->>> Drop the PTL.
->>>                          UFFDIO_COPY takes PTL.
->>>                          Find the PTE empty.
->>>                          Install VA -> B.
->>>                          Drop PTL and return.
->>>                                                   Load VA through the
->>>                                                   cached mapping to A.
->>
->> I think I argued somewhere already why we don't really care about it, and why i
->> skipped this (and more similar things, like during UFFDIO_MOVE). In short:
->> that's not how UFFD is used. UFFD users either zap or never fault in in the
->> first place.
->>
->> Otherwise your UFFDIO_COPY / MOVE / ZEROPAGE will just fail unpredictably.
->>
->> So I don't think we have to worry about this in the context of this series.
+On Thu, Dec 10, 2026 at 09:34:46AM -0800, Paul E. McKenney wrote:
+> On Thu, Dec 10, 2026 at 01:30:22PM +0100, Michal Hocko wrote:
+> > On Mon 07-12-26 09:38:48, Paul E. McKenney wrote:
+> > > On Mon, Dec 07, 2026 at 03:42:30PM +0100, Michal Hocko wrote:
+> > > > Let me add Paul, see the question at the end please. I am leaving the
+> > > > full report for more context.
+> > > > 
+> > > > On Sat 05-12-26 09:08:49, sashiko-bot@kernel.org wrote:
+> > > > > Thank you for your contribution! Sashiko AI review found 1 potential
+> > > > > issue to consider:
+> > > > > - [Medium] mm: unconditional rcu_barrier() in exit_mmap() causes
+> > > > >   host-wide IPI fan-out
+> > > > > --
+> > > > > 
+> > > > > commit 9787fa5ac768ab0418163ad0ad5fc79777504b21
+> > > > > Author: Michal Hocko <mhocko@suse.com>
+> > > > > 
+> > > > > mm, oom: move MMF_OOM_SKIP after page table releasing in exit_mmap
+> > > > > 
+> > > > > This commit moves mm_flags_set(MMF_OOM_SKIP, mm) in exit_mmap() to run
+> > > > > after free_pgtables() and tlb_finish_mmu(), adding an rcu_barrier() for
+> > > > > OOM victims before setting MMF_OOM_SKIP.
+> > > > > 
+> > > > > > diff --git a/mm/mmap.c b/mm/mmap.c
+> > > > > > index 43e2a1ede9b84..754e3efa73666 100644
+> > > > > > --- a/mm/mmap.c
+> > > > > > +++ b/mm/mmap.c
+> > > > > 
+> > > > > [ ... ]
+> > > > > 
+> > > > > > @@ -1334,6 +1326,14 @@ void exit_mmap(struct mm_struct *mm)
+> > > > > >  	free_pgtables(&tlb, &unmap);
+> > > > > >  	tlb_finish_mmu(&tlb);
+> > > > > >  
+> > > > > > +	/*
+> > > > > > +	 * Free the memory before marking MMF_OOM_SKIP so a re-triggered OOM
+> > > > > > +	 * killer will only skip this mm if it's already freed all it can.
+> > > > > > +	 */
+> > > > > > +	if (mm_is_oom_victim(mm))
+> > > > > > +		rcu_barrier();
+> > > > > > +	mm_flags_set(MMF_OOM_SKIP, mm);
+> > > > > 
+> > > > > [Severity: Medium]
+> > > > > Can calling rcu_barrier() unconditionally here cause host-wide IPI storms
+> > > > > under memcg OOMs?
+> > > > > 
+> > > > > rcu_barrier() serializes on the global rcu_state.barrier_mutex, sends a
+> > > > > synchronous cross-CPU IPI to every online CPU with pending callbacks
+> > > > > (including nohz_full and rcu_nocbs CPUs), and flushes bypass queues,
+> > > > > hurrying CONFIG_RCU_LAZY callbacks host-wide.
+> > > > > 
+> > > > > Because memcg OOM kills are not rate-limited and mark_oom_victim() sets
+> > > > > MMF_OOM_VICTIM on every victim, an unprivileged workload in a
+> > > > > memory-limited cgroup (especially with memory.oom.group=1) can trigger
+> > > > > repeated host-wide rcu_barrier() waves as tasks exit.
+> > > > 
+> > > > Yes, this is quite possible.
+> > > 
+> > > True, although concurrent rcu_barrier() calls will share a
+> > > single underlying rcu_barrier() operation.  See the use of
+> > > rcu_state.barrier_sequence for more information on how this is done.
+> > > 
+> > > But to your point, an unprivileged user-level workload could cause a
+> > > continuous back-to-back series of underlying rcu_barrier() operations.
+> > > Which would not be such a good thing.
+> > 
+> > It is not like unlimited run but a group of thousands tasks being group
+> > killed might exercise rcu_barrier synchronization and this is avoidable.
+> > At least that is my understanding of the Sashiko concern. How much of a
+> > real deal this really is I cannot really judge TBH.
 > 
-> Hmm, I think you're saying that if user space does dumb stuff with the API, and
-> end up losing coherence, when we don't care? Dev has a reproducer that shows the
-> user definitely can do this.
+> If a thousand rcu_barrier() calls happened at exactly the same time,
+> with high probability there would be a handful (maybe as few as two)
+> internal rcu_barrier() operations that would satisfy all the requests.
+> Very large systems might see contention on rcu_state.barrier_mutex,
+> but similar setups have passed muster on 1000-CPU PowerPC systems, so we
+> have some reason for optimism.  (I am setting up rcuscale.c to test this.)
 > 
-> I guess on x86 the user is only hurting themself, but on arm64, this also
-
-Ah, yes, that's what I meant. "nobody cares" but in fact "arm64 cares for
-different reasons" :)
-
-> violates BBM requirement, so left unfixed, a rogue user could theoretically
-> force amalgamation in the TLB, which would be a security escape.
+> Oddly enough, the most stressful situation is where there are zero
+> RCU callbacks queued, because in this case each internal rcu_barrier()
+> operation completes quickly, reducing the number of requests that each
+> such operation services.
 > 
-> I can look into fixing it only for arm64 if that's preferred?
+> > > > > This also runs when MMF_OOM_SKIP is already set (such as by
+> > > > > oom_reap_task())
+> > > > 
+> > > > Yes, I will add the test. Adding a barrier when the oom_reaper wins the
+> > > > race is pointless.
+> > > > 
+> > > > > or when free_pgtables() queued no RCU-deferred page-table
+> > > > > frees.  Skipping rcu_barrier() in those cases, or using
+> > > > > rcu_barrier_throttled(), would avoid unnecessary global barriers.
+> > > > 
+> > > > Paul, is using rcu_barrier_throttled generally recommended.
+> > > > Documentation is not really explicit about that but talks mostly about
+> > > > tests...
+> > > 
+> > > In another thread, there was concern about rcu_barrier() latency, and
+> > > rcu_barrier() can be invoked directly from rcu_barrier_throttled().
+> > 
+> > Yes, that was latency (resp no fwd progress guarantee) in the oom
+> > reaper. Here we are in the exit_mmap path which is not critical (for oom
+> > victims) from that perspective. 
+> 
+> Very good!
+> 
+> > > But you are already invoking rcu_barrier() directly here, so presumably
+> > > this is OK.
+> > 
+> > Yes.
+> > 
+> > > Also, please look carefully at the rcu_barrier_throttled() function.
+> > > Is its brand of throttling really what you want in this case?  What
+> > > it does is:
+> > > 
+> > > o	Loop until it has been 1/16th of a second since the last start
+> > > 	of a throttled rcu_barrier() and this task successfully updated
+> > > 	the start-of-throttled-rcu_barrier() time.
+> > > 
+> > > o	Each pass through the loop waits 1/16th of a second, then checks
+> > > 	to see if some other call to rcu_barrier_throttled() invoked and
+> > > 	completed rcu_barrier() in the meantime.  If this check passes,
+> > > 	the rcu_barrier_throttled() does an early exit.
+> > > 
+> > > o	Upon exit from the loop, rcu_barrier_throttled() invokes
+> > > 	rcu_barrier() and returns.
+> > 
+> > OK, thanks for the clarification. It seems to be overdoing for what I
+> > really need here. Especially for the group kill I would be more than
+> > fine to wait for the first batch of rcu callbacks. This should free up
+> > just enough to not worry about delayed frees anymore. The problem is
+> > that I have not enough information to make that decision at that time.
+> > 
+> > So is plain rcu_barrier acceptable considering that in a group kill
+> > situation it might hit many tasks at the same time?
+> 
+> It should be fine.
+> 
+> And if we do hit scalability problems, we can apply the same techniques
+> that we currently use for synchronize_rcu() scalability.
 
-I guess we can fix this here for all. I was just confused for a second why we
-should care ...
+For example, if you do run into rcu_barrier() scalability trouble, the
+commit below might help.  My testing indicates that rcu_barrier() is
+most at risk on large systems having absolutely no RCU callbacks queued.
+In other cases, the increased rcu_barrier() latency reduces contention.
 
-Would it really hurt if we just unconditionally flush_tlb_batched_pending() and
-get rid of mfill_sync_tlb?
+Of course, your mileage may vary.  And if it varies in the wrong
+direction, you know where to find me.
 
--- 
-Cheers,
+							Thanx, Paul
 
-David
+------------------------------------------------------------------------
+
+commit aa6c34da52db6cedfdd29dd56de4d70a178dff73
+Author: Paul E. McKenney <paulmck@kernel.org>
+Date:   Fri Dec 11 15:36:16 2026 -0800
+
+    rcu: Add limited exponential backoff to rcu_barrier() mutex acquisition
+    
+    Running an rcu_barrier() throughput test on more than a couple hundred
+    threads on a 300-CPU x86 system results in excessive delays due to
+    contention on rcu_state.barrier_mutex.  This commit therefore applies
+    limited exponential backoff to this mutex acquisition, but also checking
+    to see if someone else did the needed underlying rcu_barrier() operation.
+    If the backoff would exceed a full second, fall back to unconditional
+    acquisition.
+    
+    If limited exponential backoff proves insufficient, another instance of
+    funnel locking can be put into service.
+    
+    Signed-off-by: Paul E. McKenney <paulmck@kernel.org>
+
+diff --git a/include/trace/events/rcu.h b/include/trace/events/rcu.h
+index 991fd6f41e4b0..747dc4ca39fcd 100644
+--- a/include/trace/events/rcu.h
++++ b/include/trace/events/rcu.h
+@@ -788,6 +788,7 @@ TRACE_EVENT_RCU(rcu_torture_read,
+  *	"Begin": rcu_barrier() started.
+  *	"CB": An rcu_barrier_callback() invoked a callback, not the last.
+  *	"EarlyExit": rcu_barrier() piggybacked, thus early exit.
++ *	"EarlyExitNoMutex": rcu_barrier() piggybacked without acquiring mutex.
+  *	"Inc1": rcu_barrier() piggyback check counter incremented.
+  *	"Inc2": rcu_barrier() piggyback check counter incremented.
+  *	"IRQ": An rcu_barrier_callback() callback posted on remote CPU.
+diff --git a/kernel/rcu/tree.c b/kernel/rcu/tree.c
+index b55907f4bac12..58fabb945a77a 100644
+--- a/kernel/rcu/tree.c
++++ b/kernel/rcu/tree.c
+@@ -4028,6 +4028,7 @@ static void rcu_barrier_handler(void *cpu_in)
+ void rcu_barrier(void)
+ {
+ 	uintptr_t cpu;
++	int div = HZ;
+ 	unsigned long flags;
+ 	unsigned long gseq;
+ 	struct rcu_data *rdp;
+@@ -4039,8 +4040,24 @@ void rcu_barrier(void)
+ 	s = rcu_seq_snap(&rcu_state.barrier_sequence);
+ 	rcu_barrier_trace(TPS("Begin"), -1, s);
+ 
+-	/* Take mutex to serialize concurrent rcu_barrier() requests. */
+-	mutex_lock(&rcu_state.barrier_mutex);
++	// Take mutex to serialize concurrent rcu_barrier() requests.
++	// Use exponential backoff for high contention.  If this proves
++	// insufficient, there is always funnel locking.
++	for (;;) {
++		if (mutex_trylock(&rcu_state.barrier_mutex))
++			break;
++		schedule_timeout_uninterruptible(HZ / div);
++		if (rcu_seq_done(&rcu_state.barrier_sequence, s)) {
++			rcu_barrier_trace(TPS("EarlyExitNoMutex"), -1, rcu_state.barrier_sequence);
++			smp_mb(); /* caller's subsequent code after above check. */
++			return;
++		}
++		if (div <= 0) {
++			mutex_lock(&rcu_state.barrier_mutex);
++			break;
++		}
++		div = div / 2;
++	}
+ 
+ 	/* Did someone else do our work for us? */
+ 	if (rcu_seq_done(&rcu_state.barrier_sequence, s)) {
 
