@@ -1,96 +1,105 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 77E9A606A31D
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 19:27:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id CBB89606A322
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 19:28:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AVlPkZpd
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HG+7ZWu5
 Received: by kanga.kvack.org (Postfix)
-	id 2EE4F6B05B1; Mon, 14 Dec 2026 14:27:17 -0500 (EST)
+	id C6B276B05B4; Mon, 14 Dec 2026 14:28:20 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 2C68C6B05B2; Mon, 14 Dec 2026 14:27:17 -0500 (EST)
+	id C3ED66B05B5; Mon, 14 Dec 2026 14:28:20 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 203176B05B3; Mon, 14 Dec 2026 14:27:17 -0500 (EST)
+	id B7C976B05B6; Mon, 14 Dec 2026 14:28:20 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id F2E8A6B05B1
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 14:27:16 -0500 (EST)
-Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 84149A04F2
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 19:27:16 +0000 (UTC)
-X-FDA: 85543572072.23.81732EE
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf08.hostedemail.com (Postfix) with ESMTP id B418A160009
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 19:27:14 +0000 (UTC)
-Authentication-Results: imf08.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=AVlPkZpd;
-	spf=pass (imf08.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 914FB6B05B4
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 14:28:20 -0500 (EST)
+Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 101EE1204C1
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 19:28:20 +0000 (UTC)
+X-FDA: 85543574760.25.7ECBDC3
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf15.hostedemail.com (Postfix) with ESMTP id 21938A000C
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 19:28:18 +0000 (UTC)
+Authentication-Results: imf15.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=HG+7ZWu5;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf15.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797276434;
-	b=g1EG3CRVACZeTrnjvElnX2WQxOCN2dMAZM4S4sMN/4J+W7+HSTJm09bziv3hniPkyRuOms
-	IOFkP1EmiBELAfzzOh9zTnMYCxu6ifK8ZZRWIRkmQ7KWaqR0B9XEFN+OUibPZN7/yBhgut
-	By8PgFtLz56nUYwtpsjDEtEzB0UrBMg=
+	t=1797276498;
+	b=4MbaNitwpLr2qBzlO5o0fFehewrrFebjELdfFmF1buHvYgWoCNogE4o0PhEwoiXekNtvYt
+	8NPLQ0untR9r8tWF/d0CC61SKkYoXLz4cnLNslrc9pGLrLvk3y80Muug896FhEX2sYoNyW
+	76yXG2cHyX666ik7TFsj5fftx8c29DA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797276434;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797276498;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=S0GQcrjX4ieJVf+L0m+APjAP/Bjhz/suiekY2EvaZ8U=;
-	b=RnxDlfDz5YhLrF3QY42MnWTC4q5HGMkUIqzs0RKldcoyJtMCdMos8LhScN0dSc/tcdFW8H
-	lEEAu+afPeL50j9fSBnb2tugtc9dcL6Qx3h/dltUsVHce+cK9IkUGNybZug0Qc5R7eSuCD
-	WLp5OuvhfyRRPVSo30wj0+yiS4vNSJs=
+	bh=V3p1W1Jn+W64uVSwC5v9m+P7DYrWE8EsqivNp20HNWc=;
+	b=au2VKQLtzHFYFuYCwuEPikBqsXi/VrhQSRcCMfJryIbu3QXs57TEaInWQ/mfznNRpwpnto
+	RjuCCMEn/BXYheug56tjNC4frlLW2e47RgunTqonjX4dX/JBMoiuFhakTDrDAL8upVR0Ev
+	IY66P+NIxBc8KOx8qrKJIc65Uv4R3TI=
 ARC-Authentication-Results: i=1;
-	imf08.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=AVlPkZpd;
-	spf=pass (imf08.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf15.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=HG+7ZWu5;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf15.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id CF07860626;
-	Mon, 14 Dec 2026 19:27:12 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01DED1F01564;
-	Mon, 14 Dec 2026 19:27:11 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 0005645403
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 19:28:16 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7D5C1F01565
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 19:28:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797276432;
-	bh=S0GQcrjX4ieJVf+L0m+APjAP/Bjhz/suiekY2EvaZ8U=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=AVlPkZpd1cPstpMWbMJT1mvA7kEvkDs9nWbqLrTkpxRGvSx3nZzD6ZWsYjJ8XnPB3
-	 o6aHiHZlF8I65in1etM/oMmap+F+GpN9VpyKL6O8gVPLlV6CIN7gsOxms/lxkGFf72
-	 GX5x3uXUY7lUNjVRXXhjzEi0CYDnIUIlhCWBO9ggETz0VHAGLVjijJ6bqr+cnQn1bb
-	 DD/M6Vei+UjfR1huP7z/Tn7NC/y80DPikdnYwtiJ+88N2IVhK9MxWDCVGkxMrw4rly
-	 +LRnYZBdzQukEVit5O9blSI4mena3EYrBNJf4VbEZobh8aFwA4DdghjuPEtEGDV2hV
-	 tbBadLuObRR8A==
-Message-ID: <sashiko-outbox-269358@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] memcg: mark the CSS_DYING read in memcg_is_dying() as a
- data race
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Chris Down" <chris@chrisdown.name>, "Andrew Morton" <akpm@linux-foundation.org>
-Cc: "Johannes Weiner" <hannes@cmpxchg.org>, "Michal Hocko" <mhocko@kernel.org>, "Roman
- Gushchin" <roman.gushchin@linux.dev>, "Shakeel Butt" <shakeel.butt@linux.dev>, "Muchun
- Song" <muchun.song@linux.dev>, =?utf-8?b?SGFycnkgWW9vIChNZXRhKQ==?= <harry@kernel.org>, linux-mm@kvack.org, "Tejun
- Heo" <tj@kernel.org>, =?utf-8?b?TWljaGFsIEtvdXRuw70=?= <mkoutny@suse.com>, "Hui
- Zhu" <hui.zhu@linux.dev>, kernel-team@meta.com
-In-Reply-To: <801e4a5faf956d31f851f91f11804f0f85534c93.1797189982.git.chris@chrisdown.name>
-References: <801e4a5faf956d31f851f91f11804f0f85534c93.1797189982.git.chris@chrisdown.name>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797276496;
+	bh=V3p1W1Jn+W64uVSwC5v9m+P7DYrWE8EsqivNp20HNWc=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=HG+7ZWu5CyjY+tcr7I0KnKP37h9rcDDQ95vvUawlkwGQDbkp32KnyxHAxZX5QpXVa
+	 rKpoNtjPiqjS5Eoq7epzApzDA34Q7Az0Lga4ooKh3n1AzRNfVwF5oGdXvfJB1hAJsK
+	 CPvfouff26jSc7dsAEDtjE9BN7WI8Z8Kzq7asDUtLAqjUGmwl6MaDBzUr9i3b5pBln
+	 GI+nPHjbBWdbE4c/VstMTAy5MSgGXSv0BfFPQNxKOEczQboirh3ZxF+aA0+xqBHRxe
+	 i+mx1DgaJaI8JTrzBZyE+0zUecX673Kr/CyF8z2hgRBtZVlUDiQXQjQkjLZ8f0aGOG
+	 Y0Cpby9Az2N5w==
+Received: by mail-qk1-f180.google.com with SMTP id af79cd13be357-94958650b09so358057885a.1
+        for <linux-mm@kvack.org>; Mon, 14 Dec 2026 11:28:16 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErH6/2vriMNGAB5jyqMesbpugg9nF2jxNkkRxaTTg2V0DOveadoZwfG72etLZZkQlivkRc1M+oiDlA==@kvack.org
+X-Gm-Message-State: APuU4Z/kLAPWrUPrKdtK9+p+uLuq091kdVmB0V6MfQSXNnd0piPhxkYv
+	joTaZ+xkuurrHFHF3PMuH0ZX/oesTTKyi+EJEcE8IGD7UmUljk71UEVQEcsDq/0zeQxcJUB9Mwe
+	9lFjoVuFehQtO1/F168x2RbRSD6KlAdQ=
+X-Received: by 2002:a05:620a:370a:b0:94a:bafb:feb1 with SMTP id
+ af79cd13be357-94afde4e8b2mr1467889685a.33.1797276496207; Mon, 14 Dec 2026
+ 11:28:16 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 19:27:11 +0000
+References: <20261213084417.36803-1-baohua@kernel.org> <ayAJ3e56VoCZgsyY@quatroqueijos.cascardo.eti.br>
+In-Reply-To: <ayAJ3e56VoCZgsyY@quatroqueijos.cascardo.eti.br>
+From: Barry Song <baohua@kernel.org>
+Date: Tue, 15 Dec 2026 03:28:05 +0800
+X-Gmail-Original-Message-ID: <CAGsJ_4yiGbVb_bSqkeZO-4ftAKnKw9KKgLCbMLU=hNy17SEf4w@mail.gmail.com>
+X-Gm-Features: Aa3M54pm7YzR_yWYWi09jeeevsEePTXQI31URWHCRl2YGBNy2QKxu4BvQZUv0WQ
+Message-ID: <CAGsJ_4yiGbVb_bSqkeZO-4ftAKnKw9KKgLCbMLU=hNy17SEf4w@mail.gmail.com>
+Subject: Re: [PATCH] tools/mm/thp_swap_allocator_test: Also print swapin counters
+To: Thadeu Lima de Souza Cascardo <cascardo@igalia.com>
+Cc: akpm@linux-foundation.org, alexghiti@meta.com, david@kernel.org, 
+	nphamcs@gmail.com, baoquan.he@linux.dev, chrisl@kernel.org, 
+	kasong@tencent.com, kernel-dev@igalia.com, liam@infradead.org, 
+	linux-mm@kvack.org, mhocko@suse.com, rppt@kernel.org, 
+	hanchuanhua802@gmail.com, vbabka@kernel.org, youngjun.park@lge.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Rspamd-Queue-Id: B418A160009
-X-Rspamd-Server: rspam03
-X-Stat-Signature: i3e3mgipjx44zrfiycfjx3frra7zrfd8
 X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797276434-210979
-X-HE-Meta: U2FsdGVkX1/mX/1zgfDtrCmojlqq/d+9JIxABl9oV1v0W48Q09IksT0o3+GxLnHlaubHIvjl9GzKi6u0oSV/Mub+7Zn/Q9xfMCapwfBNwfQPHg3XsEE+/I3vFx9Esl6iOWmBboQx19EsSYt5RE/BTvaKeP+Nr73J4L11KZAtV2INps5HchMlKSNlbqG391wJH5fNl5qKT3DRL8BayEWMEBL4aQ+EYYIbJNZv+gke8bATmc0P9oyN/KNIvU4scs0r+tt6Qe06aAbaeN3gaj10JpSAe/CS2lefkVCfDpIQxJuhtYuJQw6jzT6eiUvjMeMSt4uJRkea9LkpjMOxVh2SSQYae6jznaFyh+wg/Vr7zLjIH7dCsN5M2ftxe4HdYJMUaFOB8BsgooZ6CM4WA7wa5fsZaAwmM8nxnLRKb8w5zm70mHKin+UMGncMIfvEQDJhahS9RWwgsaJf0AyPqVsR6PRpTnCq8KOjTddvMMowp5l33RmLEPVOGnIV3kFQJRzGXY9lAMCJuqNrUojRqf6nDBdwOz/18CC01XrDPsFcUyKKocr5oKh5ewgcwxkR40h9lyNvQD10bAjw4TbkuU5im+yU92cSOiBTPmFfZlepXuGmhoVX3SPl0gdBt/I7ul+JPslGdi+4Tj2KiTWAfLojij2QGiSvaj+aITZyiSmZbRj+QBafU/Y99bb2irQWDM3A2E+9Cp/v5EqvadZtzCo+qXW0ePTHK1vkY8enR9pHRSM6fcA7oocVBbFAQ1cTocNwZEcoC7dfwVdeKdTjV0vMTiwRNRpDPmufoIn8MAWir5o0m0ziTigedOtFtigehz98Z6TKmFZLzPfho6t6sh/43aEK7vUNPHJiSBK0fZOezpSYdvEW8qb/xshFfi42xq0nGYsB1TA2FCkmnnuy5q/+y0ToxvYK59QAn9sbn6OsT7Rxg1wS6q54KjZZR88694tMAiWlLcdNbdzB/qhuIWQ
- CD3ZvkEM
- eRbJ6FIZtS/rbz8jbLqHyvIy9DTFid3qFVJ/QTq/ak8fS/y4zFrGUpILp1ofXT0xegkRgG0V7YlFNHiZeSYi7t800+RyCQHDsaYCJZF6f5IbxoMkEHNERwaylKmRVhaIyuwiusdTe7IDX3zzWHGIMNbb51pd5hYFnujGdTasRizTVNY2VlSCH86fRW4oWW/v/kxUWsazPmU1UByf5BHDXQ7Ho/gAE0uVW5OwaIu4F4ULRwa1pXwuWeSJug57/oLMnjtIkRYtlMqdnPCjzugpK12o8CZUL+m+b7O8l8Vd5x6bAisdzZTfOW18rcLO1mwtkfUw1W0x4UTn9feHnE5j4kXeC3rjJNQiReZ+oYEiH17LMRXgTGkQrPwQytwMItjX/QAjg5xBXaR1EgpMC4w1i4OBr4t3vrs1EkrYz2jgoqKU71yX0e9OFOr5Ujh6X0RquhvA+U6dwZVz7pPdpnzGH64d0ttFCZbfFhLjYDUhWL+yfti4KNTueWEz/ovUcn8F+IwspAcH6brNr69UAqSou5N8c7rXeanX99C1uNdha+6SBfUWbqnHGIupFZG/d5g7wF5XlMP+j0t1Q28lCfy43UC8mmSXCRUHnSLdIfz2mMXvj85YU/mOTH41/R2hCiXuB6L98ICBqk2Qh0uOqkPIXpLY8NrrWHiX5/objfyNbdKbFWHJTRVOhym3f+bHVcp3mXpqPmrhN1ccd9IRFKCulpbuLiPQy/V5PI+ZCwNmGD24pJho8spWlsWcS20utg/kMOxAxA0Tx13ERYxK1CvL+2eHNfkhYlo8DwJvw
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-Stat-Signature: wgkwrg5zhricor9zgjn8uetmju3x9dzz
+X-Rspamd-Queue-Id: 21938A000C
+X-HE-Tag: 1797276498-314469
+X-HE-Meta: U2FsdGVkX1/RNVMiXZGMmlSUTOpwt0KfLsEI1jkQqAFQhE5BSr3IQNtGk2U2YFY2e+hYUGfIqVPiAY9MszFSPHvghr1mBHabNMeSOcS7uJRLbmmACoLrW+IzbSJWegoHzTRy3ZSOvzg6Ayv0JX0S1TbQ1leCKmSkAtEjUV13jcmULJEXI+u8/MDR/19jNnFVedeeSaAgAOv48/a9hkySp1BJKUOuxngu74Vk8pVY5QViyRrtA4bc8XK86pJeFuc4DERwihUmMP8gPxnETH3oMc5O7URIGM3sojRv3HnBgH3KdQuhdYnFcCAIuPA6on+z5qSwCEY6Dg+A8W2ld19Cjzr02KIHGTrgZ8GwLzvBJKU1LBl7T8RGE2v74ASdXzNz9iVKkxDnrxbhbkaKmEvMbCw9hz6VxxEjpARjBfgOylwlMZ4fNFPdKWCYZ4BQJljnX69QFdh3X82ZCXwkmhEmaj16f4jzrfiQuLXNfJbxbFK5RE8vvbuvUCJ9klLrggpvHTJkZKzJQk9UTwTknrJQfkNreI5CIZ4lP3XHW7JBZ7ycd18kZgRMq8+jiUocbNTILAKZYZLP+EgYFbACqcK7Yc3BRY4vTNB4uU3tHguylJn6oAMLF1iTgEHUIU/KlT0FunpHVayWrU2M28bIXY04EUidTx7rZvEjGBXCuFB3LOqtWrA0wLLmPBrwrJdYqp+cvkmWaQsqpR3vjCnk7Oi27K2mjxitk9UyDGkk+Nb5ryxIyl0QpGLs/2oMeYBiPf0XmG5CNrNns49FxaDzR81TIxT/UeQa9EEeR0rLGi4H7yXyf5+6BMte7flMlBK5FDFDiUZ/H8CPfqVErLI3pKsTpw5lvXbCag9W3g4zm47L0zzdY67f2HrUJRof8uzA/EC3M2gDVQ303s8jEg23THfSKtTHPQNlZZhASjsDetyJuZtK0Wn+LUUxkkCOCD5lrtx5QsjQXmbP5lw5UsHAhZ0
+ vF65Iq3x
+ MbNEADqP4tTTfhTF1WUvJs8UwD3zrBnFGAwAY+mLcRnTL/L42QX/CP6FeDSmQuVDSHAYVNh4p0erVsDrNdyOudfpdLJJlO6tjcGFxa7T/h5rW+WBCoKslhMbi5/YOxpLKJQYV6MY7uzqSF2n4GLLj7M4/juNG8SeoIY63/brBWOe9WrItR+m56oDldT9jlhX+QDOJQrgeTtP+Z2cmnP8z7fyGhDJrg4K3ZvrIS+JGElugtxqMcbI+Yt8mqA3Emb3UzW+mTCwyVZAn2zp10W/Q4UuPumQcGA/uRvrs5wamqWBOfdU5iWHTL36PpfDPBptQbhMgNfJclXmHd6mDFtJ5aDKnJc2wKbt6GY8EYFBnXr5qeFwf1jpszQyLrOv/FsE5739FIIBcZiRRC6jf0mtp0efMLV52zn82DZvfr7L1RZaG18fiUN3DU4Tvh2kL2fg7V9ytFAtf5St+/a++qTTy3jxlChph39fSaHs1vTaTj41Phz2zZUobtRIKINEe5XD7c6sUuVQsAG7ibeOKHs/N+sDMioiZYp9BpdMGVG6iN7ytXo3IY6ijBmBBVq5/5lBLtqN5f7NsvUAdHSHZ1IJYyYtL5P8KP8JEkoxtMl+8O6PFxY2uBh3jvdvnfXJhcG7MuwqLxccAdYQCui8=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -99,53 +108,44 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] memcg: memcg_is_dying() uses bare data_race() instead of marking
-  css->flags
---
+On Mon, Dec 14, 2026 at 11:23=E2=80=AFPM Thadeu Lima de Souza Cascardo
+<cascardo@igalia.com> wrote:
+>
+> On Sun, Dec 13, 2026 at 04:44:17PM +0800, Barry Song (Xiaomi) wrote:
+> > A major benefit of thp_swap_allocator_test is that it can generate
+> > swap fragmentation in a very short time, whereas a real system might
+> > take an hour or more to reach a similar state. This makes it useful
+> > for quickly investigating swap-related issues.
+> >
+> > We recently encountered such an issue [1], and I used this tool to
+> > quickly verify whether large folio swap-in could still succeed with
+> > THP_SWAP disabled.
+> >
+> > Print swap-in counters as well to help debug such issues. To keep
+> > the code compact, also simplify the existing swap-out accounting
+> > by removing unnecessary intermediate variables.
+> >
+> > Also explicitly check that the system page size is 4KB, since the
+> > test assumes a 4KB base page size.
+> >
+> > [1] https://lore.kernel.org/all/20261212035142.88062-1-baohua@kernel.or=
+g/
+> > Signed-off-by: Barry Song (Xiaomi) <baohua@kernel.org>
+>
+> I have run this on different scenarios (different hugepages-*/enabled
+> settings) on a 32-bit X86 kernel with and without different patches to ma=
+ke
+> the swap out pick up slots in order when splitting large folios.
+>
+> I also tested it with THP_SWAP enabled.
+>
+> The code seems to work as expected.
+>
+> Tested-by: Thadeu Lima de Souza Cascardo <cascardo@igalia.com>
+>
 
-commit 73f045abbe9fe1ca67948191c73986aeda8b6d6e
-Author: Chris Down <chris@chrisdown.name>
+Thanks for the extensive testing! Much appreciated.
 
-memcg: mark the CSS_DYING read in memcg_is_dying() as a data race
-
-This patch wraps the css_is_dying() call in memcg_is_dying() with
-data_race() to silence KCSAN data-race reports when freeing memory
-charged to an offlining memcg.
-
-> diff --git a/include/linux/memcontrol.h b/include/linux/memcontrol.h
-> index 968789451035d..e585069775521 100644
-> --- a/include/linux/memcontrol.h
-> +++ b/include/linux/memcontrol.h
-> @@ -571,7 +571,8 @@ static inline bool mem_cgroup_disabled(void)
-> =20
->  static inline bool memcg_is_dying(struct mem_cgroup *memcg)
->  {
-> -	return memcg ? css_is_dying(&memcg->css) : false;
-> +	/* lockless, callers must be able to cope with seeing CSS_DYING late */
-> +	return memcg ? data_race(css_is_dying(&memcg->css)) : false;
->  }
-
-[Severity: Low]
-Should css->flags be marked with READ_ONCE() and WRITE_ONCE() in cgroup
-core instead of wrapping memcg_is_dying() in bare data_race()?
-
-Bare data_race() only suppresses KCSAN without preventing compiler
-optimizations, which is intended for diagnostics or heuristics.  Callers
-like get_non_dying_memcg_start() and __lruvec_get_live() rely on
-memcg_is_dying() under RCU for stat redirection and live lruvec lookup.
-
-The underlying race comes from plain read-modify-write updates to
-css->flags in offline_css() and kill_css_sync() racing with plain reads
-in css_is_dying().  Wrapping only memcg_is_dying() leaves direct lockless
-callers like __memcg_list_lru_alloc() and css_update_populated() unfixed.
-
-Using READ_ONCE(css->flags) in css_is_dying() (and sibling predicates)
-paired with WRITE_ONCE() on css->flags mutations in kernel/cgroup/cgroup.c
-would properly mark the concurrent accesses for all callers.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/801e4a5faf956d31f85=
-1f91f11804f0f85534c93.1797189982.git.chris@chrisdown.name?part=3D1
+Best,
+Barry
 
