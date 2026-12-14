@@ -1,123 +1,89 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 23818606A33A
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 01:17:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5E173606A685
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 01:18:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TSZZLk1i
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=m4nvcNp1
 Received: by kanga.kvack.org (Postfix)
-	id B81B96B05BB; Sun, 13 Dec 2026 20:17:01 -0500 (EST)
+	id E1CCF6B05C0; Sun, 13 Dec 2026 20:18:02 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B331B6B05BC; Sun, 13 Dec 2026 20:17:01 -0500 (EST)
+	id DCC9C6B05C1; Sun, 13 Dec 2026 20:18:02 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id A49386B05BD; Sun, 13 Dec 2026 20:17:01 -0500 (EST)
+	id CE2646B05C2; Sun, 13 Dec 2026 20:18:02 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 5C9DB6B05BB
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 20:17:01 -0500 (EST)
-Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id EE639120216
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 01:16:59 +0000 (UTC)
-X-FDA: 85540824558.06.32B00C4
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf09.hostedemail.com (Postfix) with ESMTP id 1E5E9140005
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 01:16:57 +0000 (UTC)
-Authentication-Results: imf09.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=TSZZLk1i;
-	spf=pass (imf09.hostedemail.com: domain of tatashin@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=tatashin@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id ADBCE6B05C0
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 20:18:02 -0500 (EST)
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 41942A01EE
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 01:18:02 +0000 (UTC)
+X-FDA: 85540827204.07.48D9225
+Received: from mta1.migadu.com (out-38.mta1.migadu.com [95.215.58.38])
+	by imf15.hostedemail.com (Postfix) with ESMTP id 0092EA0012
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 01:17:59 +0000 (UTC)
+Authentication-Results: imf15.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=m4nvcNp1;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf15.hostedemail.com: domain of baoquan.he@linux.dev designates 95.215.58.38 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797211018;
-	b=koYlrL71X2/c7T2D3/RuA+9d0gh055FWbR0FoKCNqBEMG6DJVajryyk1rAn40dGBOrb7dL
-	nhFX6wPlj8QtG7CnEmkR52yluglayzXbjWG+br5FrPgP5kx/MMpaS72FmxEYOC/6wKh3/5
-	lmHxjCH48OWA73IPXnUPbqbNMHC6flc=
+	t=1797211080;
+	b=8lDeavCPKV9jPuvl92HEVciosFpUpe52SKa4m3c+C1VxMQxait/Zrt9I51tQvNmh7srRum
+	8adInftGdSlnhLEjP6PVDaFvSJy+uYKDWwxjI8Aerf9PN5YJFh9+IyXF04Eq1aPIJDPyVf
+	EaFiKLRHBjGi10F7ixM3DYZ4mxJEaOs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797211018;
+	s=arc-20220608; t=1797211080;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=GmUmyK9eCBiGFTgigIrt4qfSxrXmSIxODONbc/7coYo=;
-	b=hd5327TcTg4P7X4katp4r1WnWrObc3wmqvxfda9ypcGhX2izlr0BqT6BiKtj6iT/oadd/t
-	9zYclsYy2Ws5ZTgrlbe9B7oIQOAB93GUMj+r2ln9UHCEHnyVOVJkf3BZsEdyZBCdJEExNE
-	C9iGUzoL34L26FJqAMlpQ5EaHphRJAQ=
+	bh=6kVxcibCh4JrrgQQK8PL2HyUtScOJQ1v8cS3Qduhit8=;
+	b=A0J98d/2xl5fB1wo+E1FEvOHihriEAvYxvQPBbBPOt+Ifo4d0OdQfX2P0X7haTWl7gHxJ2
+	ro0X5kuBcqevxjadSOUl/pBvBt78/OdLHbVPEuXYcXUMtTO5efR2BbhyuiMZdmYN1tKZTC
+	ZelOQVCiXM5/8wgWxo/9RKiI0mTSLNA=
 ARC-Authentication-Results: i=1;
-	imf09.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=TSZZLk1i;
-	spf=pass (imf09.hostedemail.com: domain of tatashin@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=tatashin@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 6A137443B8;
-	Mon, 14 Dec 2026 01:16:57 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ACB041F01806;
-	Mon, 14 Dec 2026 01:16:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797211017;
-	bh=GmUmyK9eCBiGFTgigIrt4qfSxrXmSIxODONbc/7coYo=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=TSZZLk1i/nRcFLDQYgBHCt0e87hz1X9DT4UPn5W/S9EzVTAx0OaK768UyMK3idXQA
-	 GKC6g1G3A3JM+kry65DNZRb2O0tCmDe59hCNebc/BwAhc9RciAKZIABXuN0zBKQtot
-	 M21Zo1WFim7anVrghzgj3R6XLY5Qu71O46wm/jvKBSSuDCC8eX2T+vqT5gtigO52Jg
-	 A7/AQ2z1LDKmzG8AJ5NOgqJj0wpyAohn/njUy7xK4jdjVfrdLa4Lfxyjd2xzzncrX+
-	 vxmllPToBZNfO6L2U/4pIaFUkI4pb9ylOgXU0VoZ0AYe238TLLNTbnemtKEULBx9N9
-	 GDEijfMopoMCA==
+	imf15.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=m4nvcNp1;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf15.hostedemail.com: domain of baoquan.he@linux.dev designates 95.215.58.38 as permitted sender) smtp.mailfrom=baoquan.he@linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=9hKx/wXjgdZZymuvlvYdxUHZdjjFEearcH+E55f8lyc=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797211078; v=1; x=1797815878;
+ b=m4nvcNp1qa+ODISJ17b0EmdY6Rqdj2uljBFGYycIGDFizF3hsZrVCRKAEIehet581LPmy+y5
+ iMQGTQRLe9I8Av/0f6fkUeLHJnwIUoSBA/1grqzFjiu0HtPBmy4G10P+27cd1t9sFOj4wkrFtSq
+ JKbkYaJbBeE9wgL08QfEniaY=
+X-Envelope-To: linux-mm@kvack.org
+Received: by mta10.migadu.com with ESMTPS id e8f4def157297cff;
+	Mon, 14 Dec 2026 01:17:58 +0000
+X-Mizu-Trace-ID: e8f4def157297cff
+X-Migadu-Flow: FLOW_OUT
+Date: Mon, 14 Dec 2026 09:17:46 +0800
+From: Baoquan He <baoquan.he@linux.dev>
+To: "Uladzislau Rezki (Sony)" <urezki@gmail.com>
+Cc: linux-mm@kvack.org, Andrew Morton <akpm@linux-foundation.org>,
+	LKML <linux-kernel@vger.kernel.org>,
+	David Hildenbrand <david@kernel.org>
+Subject: Re: [PATCH] mm/vmalloc: Fix __GFP_NOFAIL retry after mapping failure
+Message-ID: <ax9DujFbczWnX76S@fedora>
+References: <20261213181635.2596444-1-urezki@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v5 18/18] selftests/liveupdate: Test block accounting
- of retrieved tmpfs files
-From: Pasha Tatashin <tatashin@kernel.org>
-To: David Matlack <dmatlack@google.com>
-Cc: kexec@lists.infradead.org, linux-doc@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
- linux-mm@kvack.org, Alexander Graf <graf@amazon.com>, 
- Andrew Morton <akpm@linux-foundation.org>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Christian Brauner <brauner@kernel.org>, 
- David Hildenbrand <david@kernel.org>, Hugh Dickins <hughd@google.com>, 
- Jonathan Corbet <corbet@lwn.net>, "Liam R. Howlett" <liam@infradead.org>, 
- Lorenzo Stoakes <ljs@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- Mike Rapoport <rppt@kernel.org>, Pasha Tatashin <pasha.tatashin@soleen.com>, 
- Pratyush Yadav <pratyush@kernel.org>, Randy Dunlap <rdunlap@infradead.org>, 
- Samiullah Khawaja <skhawaja@google.com>, 
- Shuah Khan <skhan@linuxfoundation.org>, 
- Suren Baghdasaryan <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
- Pasha Tatashin <tatashin@kernel.org>
-In-Reply-To: <20261123233924.3970932-19-dmatlack@google.com>
-References: <20261123233924.3970932-1-dmatlack@google.com>
- <20261123233924.3970932-19-dmatlack@google.com>
-Date: Sun, 13 Dec 2026 20:16:34 -0500
-Message-Id: <179721099448.2127881.7186800300945049905.b4-review@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=566; i=tatashin@kernel.org;
- h=from:subject:message-id; bh=g6eMwohTfZcXtmK0RRQYkv+N9spxel+PS9ZgAMtJMnc=;
- b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrH0N3CQ2d9YRB1cdY+EoxDmXz0aXoOxwxZcGrt
- 7WOGHXEKVSJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCax9DdwAKCRC7dyhM23N6
- 3phaEACISyd/ImXFwRfbhtG1RgUc+KD/Sor6JcPXU57YiNGjfDc3t0yUNW1jecRvDlA01Eq/rt+
- /8wWxa5BILK8e4jiAR39HreWYje53vK10b2PHiEaZAtS0t5FOWzvNKPfjYoYi5iNa7t9Bt9cyoE
- mNYlpiMiOI3ULr0zx69Z5rH8aNMihAI+ZdH3Ju0GSSBRwygNuarIEv3rWzFfCm8AMYzYukGAhpe
- gcWLAoMhOD9gBUJ4QZ3ntoYt6zKd442JGCz0F5ieHIin88G6BaPMXSdhTaXayT7djnqKxM0OkSw
- /GMkT+vGY2ldgLC2t8XnTrp30Mq4P/HL+AKywN2BiwiYL4T6mTfeoxjNp/FV/ZNTKTf8W8mNRkf
- /z7XI30AC68wKb1zArv+OS3vvywIgX26031f/CY817aXoUHcpfzYmC7i+/5e/OZds/r+px/Prjx
- 2Nu71s3BxD30BrK4T8+UlS14VE/oLE05Y1Y0xCFcORDfLWFH4gSoLJt/NhgIRjUvj/00ZJJ171b
- 7tam8QPzqcv2xlbuA4cymsQin87PwRuy2eGNYm1DSqCQFDezb/f2KNz8LXeJdmgTm9x9YE3cXgo
- PDKgFs0fqIHRQOl2N+6m6KySqTpvWtefCpbXcZZqV1yD286hnEVYzmzF8rNa6Ys/Myx4ngzBPL9
- N2o4Ce2ue04aiVA==
-X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
- fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261213181635.2596444-1-urezki@gmail.com>
+X-Stat-Signature: wogg3drsx8pcbcmad5q5df94kah3bxz9
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Rspamd-Queue-Id: 1E5E9140005
-X-Rspamd-Server: rspam03
-X-Stat-Signature: 1owpn1edi7kug3hw4yhsc8ki8w1msbpr
-X-Spam-Status: No, score=-15.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
-X-HE-Tag: 1797211017-491315
-X-HE-Meta: U2FsdGVkX19UmPhK5utQZ3XAPhS8EaiiThUFjht2otZJM2Qlq3fhSqEvXyyWUZDF52i/Marl/C6aSz1mEWA+fp6x8UT8OUx5Gvy69D0U0CQg2cZmP1B1zUXRbNSCkVoxIponISMAkRDjEfNiZ8Omsm2QEjJ3TVflK1Kw5zYGC9iYQBIkhHceSLmQ6IN18SrOG+UUpl6jEcVS5zADEjpK9Zwf8LI/avBxjMUXbu+wVW+ny+N/5zjs8zJlNBpyxWy7nM9qjqOkC/utM6aCw0W5BZDfqGVs3S9gJRIgggnDOB7QoOnGfH9nNwD/tNzrIsH9X2j5iFyASWWykQj2uARONl2cQtdn5OnJ9pOkxVIjezEIKZ0R8qQE7NLUUPX/X96TzJiYR0IglyI2cDvSTDt1SaDOzFvHy3mUM7rCUwENbdDaXT97BQDKD4yuxqiPoKMD+vEc7KE2+zH8wV41L+I7VdmthYeT7CxZw8fKpB+p6TxK3osOUaDW0HhXZnJxSva22CITeavu5EdDZtUPE/5+uThQXBxGLfSKkntbeufEQjcbSxRejD4GK3nfxvbYgTYicIrwduGbsLypJszDNYTmefbyVQm4vZfNJ3h0SIUsqu/Vrff+bgmTsbSDCQSji90uNg0MQf1kxfeySgqahxO0nbQWqavQvqM7dUZzNC/g7mjAfBXhhzqQEGQkaZuKTzmfT2EbDvWnCL+LorDSpYVLbLQgde94fynhuTjZIfRwx67nIrDNwy2QfPBrRiAF4NsmVUHhmA+wDn0E55lbzNb0zGsF2PzABOIr4hU1JYfT1Xw3DxAbSys3gOqEF1AzUz+aKMC06TeKLbzVnHx0EiGkssyi1i0YQZt/9w5siNHGbsiSQMShvWmvkTaKEUVTJk/gnmG8g56HXCtZtGx9sHliGvV2okv60ApF6KfXkhtQWrEHDuCWifp59fznFI1ZSkv4cJyzwQjTcYEvLVwsyjG
- bGL/NihU
- 4K+lVXWY6m+Rl+qIM279wKdCMWpuTZJzlEuv3a4mFHecJV+4zf7+t3npbHIPqk5oipGDFhtyDywTbFOj18r/M6MjEeLQdG9I91/01NhNnxCrDXc7xrxsA7MhahVwLPhNVUOhSBCksfF+k5Fsyb2OxNeZOuwvP/1/SeQk2WKLguaBY7XP/gaS06+lDqgg3XLxlf9Hsi/KVIr1DCusEjLRwZE4Sr34BIgnnN0OcY+m5txec0HIzjrGoehBZe+vVLLpfCKf3oCpxnL3alh4KUSom0N3y+bW0WDBqOpRjyxS8BJdQk8keYXw+DYGEAAEIdTAEvPqYrgakKQ6TNuCvxTfxJikOAEpRGIPJ+fe5qh1CjY8yE43EgHB25NCJ7xUAZdmBsQsVm+NM+xrY+wCHERflUAWmQm732+5fjlccNC3B7U5XfLjIO489pqDwjXg1xBt8J8TlflU7QF5obvymEEZfMHRK8q/Zv0qdAUMJQxHfXHm1jHo=
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 0092EA0012
+X-HE-Tag: 1797211079-712800
+X-HE-Meta: U2FsdGVkX19GLk7NKuWD1vHoG3sChijXIaQ/8p7gUwHGGipzrn/mB+wNK/Wcu5+zfSh4z0XiqpOearJLPc97F7npH7G8Kc6QJ3WkWvDn2FJN2voxVid/ZApc/dGaHB/2eJPBu0JAQY686WLjIe0g2pv8Jo2iIaNxOmaeZIQin6HbDVzMueypx67jm+GM7/mSEP3ypgpR5ZoiFgjqFPQEIlXdUnaRWcPDm2Fa7GX2hHmAQbZMNl1MeZA+JcpmxAdAWFnt+tMVErP6OvhnUSea7wqkUmNcchvXiWxPH8g3ukUnp0ff2gdXiLePHGG1wAB80wvdryX49GBx3EWiGlIKi+OGsqqQYXVkUtWiBAYnLjSEaq17DRma45dQygJDbYcFoIBy166+VzuTUpTrCDacHjs7u0MdN0KA4Dkd4S3sKeGdNoEmBEt5mazoFlG8tHtwOFmdQLkN971+rekHcWP6I5FTnq5of6sloR3Zbi09fFz2iVy3edlfbQLzsbT/XTCPXzBU5nXxud6TKRleMlrwEeEl6qC31fBt7cULDH7RPsNZ/xe26BUnDmgt/8xVcYQ4/FKJmf1hd00+XYdW1uxEAJYTs7T6Fv7AQruJ8cKYZkczJSCiDBuNYVDcXwy7ZNJUx8VqhKtpStlFGaH6AontbrjoHboz/96rxmmv+y0d13SzY4w2N2Hhn/ueXfwVles6O+7E/mgsLHti5j8FvTl6/+dP59KAMXvN6OQk8ofGiUgJ3T+PWuq9rLumop+PDmvmAc3Fc+BU3PIRWwr+IaVFzMvgc+a+au6pUp7IdwTREu+FOYQM0h/NPsaaBVURQRwXU+PquAZZWrz/RAp1uTBa2ATqtgtEm1BK9Tktp0or9BJbg6V+WvOt65J6XVk+dCCo/svcbyFId/IKXyRgKvula0cep9GSBy7CYz6fhoe6mNeHS4BYvnvlKsFuauKHJzgz2gLH7AVvUhJqh5WjuDq
+ pFY7AjcC
+ Vz/Uk4jPCXU4oHtEM+B+4oF8Ozr1Zyoxsl+WCdf1Oh5omVvCXdCQZ2V46krVuqjCpfgPQyI/Hf2W7K3vXzYMALw2jyMtArzxrYZs7euY4mSbRNqVP6KMVUGJaqVNfIU48Z5Dj2Ie1i9Y/dTDa6PURL75Ia+b1o8XvaxTF79RV+oM7YnB4Nww7NutYxgDpGNYXfvvujBOP0zAaQNZzAn6/W7xQFDTHJCtNt3uTW51dotSEWSOS+OUOco1bJHMcKMYUofaaL4kCGW5eQtJF7FRmVdniVwK2LcdeAzvhPlSykKW8qb13YnhBVyJyaPF3xBPzIUo8ILgPOgl3uPsWtK0vvN8Q5gHhtKGBX3jnWCE9Bx1/eyZKeuFPC6Z7Oi7Riz3CJtXvjBOT/0evqHes/YzanrNVGimb4dxgf0CyewG3IaGEq2wB5kvXGJyZ6Z5vpO22MEHOn82eR9G7EJ6KY9LFrJoMhq1LInqmo8Oyb8KNSp51/WdPHXlr2Q2aBUWRXIlyW+1msIddT+cjCq55o+DjH7lO+/lI0SmmjSZn/0huGiAIuzVOWPKjk/Of+9N3R51AC05Q
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -126,19 +92,61 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 23 Nov 2026 23:39:23 +0000, David Matlack <dmatlack@google.com> wrote:
-> Add test cases to luo_tmpfs for how the blocks of a retrieved file are
-> charged: The file fits a mount of exactly its size, and a large folio
-> that extends past the end of the file is charged in full. Running out of
-> space on the mount, or hitting the memcg limit, fails permanently,
-> leaves the target empty and nothing charged to the mount or the memcg,
-> and the session can still be finished.
+On 12/13/26 at 07:16pm, Uladzislau Rezki (Sony) wrote:
+> __vmap_pages_range() may fail during installing PTEs. When
+> __GFP_NOFAIL is specified, the attempt is retried without
+> clearing the PTEs left in the previous attempt.
 > 
-> [...]
+> The problem is that, next attempt will trigger a kernel splat
+> if PTEs have been partially installed within the mapping range,
+> the __vmap_pages_range() fails and the retry loop never makes
+> progress.
+> 
+> This can be reproduced with a map fault injection:
+> 
+> <snip>
+> ...
+> WARNING: mm/vmalloc.c:586 at vmap_pages_range_noflush_walk
+> CPU: 33 PID: 2091 Comm: vmalloc_test/36
+> ...
+> <snip>
+> 
+> Fix this by calling vunmap_range() to clear the mapping, flush
+> the caches and TLB before retrying.
+> 
+> Cc: David Hildenbrand <david@kernel.org>
+> Fixes: 9376130c390a ("mm/vmalloc: add support for __GFP_NOFAIL")
+> Signed-off-by: Uladzislau Rezki (Sony) <urezki@gmail.com>
+> ---
+>  mm/vmalloc.c | 5 ++++-
+>  1 file changed, 4 insertions(+), 1 deletion(-)
+> 
+> diff --git a/mm/vmalloc.c b/mm/vmalloc.c
+> index aeb1cd4a5385..ff04b4581dc4 100644
+> --- a/mm/vmalloc.c
+> +++ b/mm/vmalloc.c
+> @@ -4153,8 +4153,11 @@ static void *__vmalloc_area_node(struct vm_struct *area, gfp_t gfp_mask,
+>  	do {
+>  		ret = __vmap_pages_range(addr, addr + size, prot, area->pages,
+>  				page_shift, nested_gfp);
+> -		if (nofail && (ret < 0))
+> +		if (nofail && (ret < 0)) {
+> +			/* Remove PTEs before next repeat. */
+> +			vunmap_range(addr, addr + size);
 
-Acked-by: Pasha Tatashin <tatashin@kernel.org>
 
--- 
-Pasha
+This is rarely happen, and fixing it with simple but available code
+looks good to me. We don't need to spend much effort to optimize the
+code on how to rollback.
 
+Reviewed-by: Baoquan He <baoquan.he@linux.dev>
+
+>  			schedule_timeout_uninterruptible(1);
+> +		}
+>  	} while (nofail && (ret < 0));
+>  	memalloc_restore_scope(flags);
+>  
+> -- 
+> 2.47.3
+> 
 
