@@ -1,100 +1,91 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 834BC606A33F
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 06:43:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 641FF606A327
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 06:44:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=lr1sh7eW
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cb0BB31e
 Received: by kanga.kvack.org (Postfix)
-	id 367156B05B1; Mon, 14 Dec 2026 01:43:16 -0500 (EST)
+	id 8736E6B05B5; Mon, 14 Dec 2026 01:44:19 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 33E366B05B3; Mon, 14 Dec 2026 01:43:16 -0500 (EST)
+	id 84B956B05BB; Mon, 14 Dec 2026 01:44:19 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 27B186B05B5; Mon, 14 Dec 2026 01:43:16 -0500 (EST)
+	id 785FF6B05BC; Mon, 14 Dec 2026 01:44:19 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id EB1546B05B1
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 01:43:15 -0500 (EST)
-Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 6D8A916028C
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 06:43:15 +0000 (UTC)
-X-FDA: 85541646750.15.4F40413
-Received: from canpmsgout02.his.huawei.com (canpmsgout02.his.huawei.com [113.46.200.217])
-	by imf19.hostedemail.com (Postfix) with ESMTP id 611441A000C
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 06:43:13 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=huawei.com header.s=dkim header.b=lr1sh7eW;
-	spf=pass (imf19.hostedemail.com: domain of tujinjiang@huawei.com designates 113.46.200.217 as permitted sender) smtp.mailfrom=tujinjiang@huawei.com;
-	dmarc=pass (policy=quarantine) header.from=huawei.com
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 4989F6B05B5
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 01:44:19 -0500 (EST)
+Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 8735C140277
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 06:44:18 +0000 (UTC)
+X-FDA: 85541649396.18.7D71383
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf13.hostedemail.com (Postfix) with ESMTP id D59202000D
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 06:44:16 +0000 (UTC)
+Authentication-Results: imf13.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Cb0BB31e;
+	spf=pass (imf13.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797230593;
-	b=xbXcwIcsoYIEfJFaxDC5O8DcyS32JN/Jo15xo+8YLdwktgCBfT7aBVWX1rr85/2GIljoxk
-	wVTGol/ddE7EpvPWA6Zr1zPH9NeACtar4c5wBpKGsJmPi/JryOz03q5Km2iwwZcVz80sMD
-	lmY4IU9WeqgodDp6KKZjSyj4cxw5I84=
+	t=1797230657;
+	b=kcOWvCP/dlD5A4hZKzOYmKtWdGxqEY0MkqNQwBJ1QNJwMTcVxevVGMcAwAh+irlOs+vPLz
+	ScDe5HRJmIXnImfIZejAjtEFceQgbLSOuVib39jmV94RuMKmGGdrZTd93/c/81XV2DesWT
+	MgbNK+LUZdAOGu0fBEnBkllaVSI1P3w=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797230593;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797230657;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=wUzpQImNPspW7x7iA6DSfysso4CkTYFNg3Kuc9n6GwU=;
-	b=jcAVxhbXOAFt2fSnUYXXw/zq2+OVGrYnorT/Z46f2giywpMRuJkJ6yJQ3LMx21w1H5kKeG
-	AWJDp7uMu64v9aI70OURB0qoIZ0AFAmXmQYIQr1q/jS9RwJHlAA9hjg2Jg16OANDpozWg9
-	uu9Z0Cjb4ZyGc3jkWq6TqYhdT52JQNw=
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=iqcfHgRNI+WSp18b52OYD7hP03w8T39F/r0uB7xe+xw=;
+	b=FHRC/X9Uz6N2cENFQLji69+EoS4X7kDfP5aNi3zCxhdfch0LBfdyvpRBUe1Ry4PS/X6g2k
+	5twV8VEU+ajzY7D8bWJJCotg8JBIy5Sb/5LFxwluwhxYqE/xNsMoU13ZFR6ol2fX5j0L1Y
+	GnVepl0qflMSkBwTHIRJ24186iB2ukY=
 ARC-Authentication-Results: i=1;
-	imf19.hostedemail.com;
-	dkim=pass header.d=huawei.com header.s=dkim header.b=lr1sh7eW;
-	spf=pass (imf19.hostedemail.com: domain of tujinjiang@huawei.com designates 113.46.200.217 as permitted sender) smtp.mailfrom=tujinjiang@huawei.com;
-	dmarc=pass (policy=quarantine) header.from=huawei.com
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=wUzpQImNPspW7x7iA6DSfysso4CkTYFNg3Kuc9n6GwU=;
-	b=lr1sh7eWSFt/d9oWFR7aH5gEvgT4uvwvRZl9pmcA05g5Sl6Y10o215eIDZN3pTpON2dKQoAuJ
-	XNZrGNmf3Ei13BBfeDibxru4qDO26stmm/+V408narW2NAgMADzOk1KZwfNSkpE6Sp82TdDNxNP
-	SCIKBAWTecILRYe9AjWRS4s=
-Received: from mail.maildlp.com (unknown [172.19.163.0])
-	by canpmsgout02.his.huawei.com (SkyGuard) with ESMTPS id 4jnrDm5SvDzcZyB;
-	Mon, 14 Dec 2026 14:41:28 +0800 (CST)
-Received: from kwepemr500001.china.huawei.com (unknown [7.202.194.229])
-	by mail.maildlp.com (Postfix) with ESMTPS id 190004058B;
-	Mon, 14 Dec 2026 14:43:09 +0800 (CST)
-Received: from huawei.com (10.50.85.135) by kwepemr500001.china.huawei.com
- (7.202.194.229) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 14 Dec
- 2026 14:43:08 +0800
-From: Jinjiang Tu <tujinjiang@huawei.com>
-To: <ying.huang@linux.alibaba.com>, <catalin.marinas@arm.com>,
-	<will@kernel.org>, <mark.rutland@arm.com>, <david@kernel.org>,
-	<liam@infradead.org>, <vbabka@kernel.org>, <rppt@kernel.org>,
-	<mhocko@suse.com>, <akpm@linux-foundation.org>, <ryan.roberts@arm.com>,
-	<andrew+kernel@donnellan.id.au>, <rmclure@linux.ibm.com>,
-	<baolin.wang@linux.alibaba.com>, <kevin.brodsky@arm.com>, <tj@kernel.org>,
-	<kas@kernel.org>, <anshuman.khandual@arm.com>, <linu.cherian@arm.com>,
-	<linux-arm-kernel@lists.infradead.org>, <linux-mm@kvack.org>
-CC: <wangkefeng.wang@huawei.com>, <sunnanyong@huawei.com>,
-	<tujinjiang@huawei.com>
-Subject: [PATCH] mm: fix excessive TLB flush for spurious PMD faults
-Date: Mon, 14 Dec 2026 14:43:07 +0800
-Message-ID: <20261214064307.465223-1-tujinjiang@huawei.com>
-X-Mailer: git-send-email 2.43.0
+	imf13.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Cb0BB31e;
+	spf=pass (imf13.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 4AC5A61597;
+	Mon, 14 Dec 2026 06:44:16 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EEDAB1F00936;
+	Mon, 14 Dec 2026 06:44:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797230656;
+	bh=iqcfHgRNI+WSp18b52OYD7hP03w8T39F/r0uB7xe+xw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Cb0BB31et0QWCrSRlOzXBez7OTc7Mb7KTIge3JFl6ReYoKA1SDhD16Ssb/m9xgvL3
+	 juD34YbyS8OCITUJQLWRb+MvekIncmY6MFlnm7mgCEjIR7AZvxFBIYD4I+ZapqGpkX
+	 u5nQDcBxwxkrz9TiAblJGm6rWs5cnAqtpwnKBq7brPdUuORnKhYz1LVmI9hOyvC7UK
+	 jGBQaunVwnaJaDxaRPacCBTR/7c3NyTsc9j7ruRwAxkfm7BFxnoE9rp4jT/jirD35K
+	 RNggjo89pBTfl6VdQTxUS6tIcIXlGbROtIAU3OqWtv/JfD0wwcu6SgNdRHROtaq8xl
+	 W0r4D9xcYXZmQ==
+Message-ID: <sashiko-outbox-267925@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] mm/mglru: reparent without aging the parent memcg
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?QmFycnkgU29uZyAoWGlhb21pKQ==?= <baohua@kernel.org>, akpm@linux-foundation.org, david@kernel.org, kasong@tencent.com
+Cc: axelrasmussen@google.com, baolin.wang@linux.alibaba.com, baoquan.he@linux.dev, hannes@cmpxchg.org, harry@kernel.org, liam@infradead.org, linux-mm@kvack.org, mason@kernel.org, mhocko@suse.com, mkoutny@suse.com, muchun.song@linux.dev, qi.zheng@linux.dev, roman.gushchin@linux.dev, rppt@kernel.org, shakeel.butt@linux.dev, tj@kernel.org, vbabka@kernel.org, weixugc@google.com, yuanchu@google.com, ridong.chen@linux.dev, kunwu.chan@gmail.com
+In-Reply-To: <20261213223658.36553-1-baohua@kernel.org>
+References: <20261213223658.36553-1-baohua@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: kwepems100002.china.huawei.com (7.221.188.206) To
- kwepemr500001.china.huawei.com (7.202.194.229)
+Date: Mon, 14 Dec 2026 06:44:14 +0000
+X-Stat-Signature: 5dag6s578c5kpork1qebtf1w5kt1eg6o
 X-Rspam-User:
-X-Rspamd-Queue-Id: 611441A000C
-X-Rspamd-Server: rspam03
-X-Stat-Signature: tk64tt14gq688tnut3691dkqxix4xgby
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797230593-639887
-X-HE-Meta: U2FsdGVkX1+QTQuRRT6c4W89tNCUk33IJWFOlxwV9B9x2aXvpPVM33jz1oRtQh2BRYWzMGdDNgt0vx1ciVT0sCt5E2/YbTI67RBcpHkeqvVaMfiHs/jCrJ834QwmQGOUd4VKGADBpA3pgTnvAujYXnl4uG9Gi80LADs9VGJsWIkG6WawidYMk215CK8gQYlN/0O2YlwVPSkMJ0zhbkBwfCGtpNHSeQXBO+RGSCOefubS7JwG62WaVHwhrxhvIH5r7NMfeHaDkrDqtSujIWkP+2JJAwpV6yFFs2YlNZYMCo+2dS267TJePFWW0Qh7TIe8m620I4M1BXgcCySMnjpPa8T+rsiPmp5OrPfDZiewB5KUAcvvhR/jwuRmEDb5pmsmd2mX6NRemE1zetOi7ZepsUKxHopnkETQi9+Z2rItCkTLSgGZqxCNlK/Zuf/Ujn0UJxnIhYuStq6OCx6EQaVUYCY9KChSQGmlOWmGd+Avb5aVd6iyTAGCktLf/ro64uhGCe+CA/uSlB6xeiCd15FsBjGhDPJTEqipfuPZUQ43/97ZKmpeXs1Z9xGmazSXXE3u5FAcqmUhkNujB+1MUhzET34vl0qglKqWzbul2rFwV7Q2D8NKNeHXO5nkk5MW8r95StaI10NhyQxE0b0uKnzA5BDD9gv4DwMJxjZHRyjfDvLVNf60UquQmBSMZlL0PqpMBYdrnSvB6Rp4AZMIwjjcYsPrMWHu2mMk9kApYeWV2MRbaPfu9bUf0xQwqJZfLwpI3VTmFBrIL4chvWKsJ8CGFjJ66gsIT8lbiX8+MOr6u/oQAk6werxY0hJ8F4uQnPRqbrzYzLX/9SFl0Jr9e36p8438s2WP4HEZsYLTKc+N4ni5J2y2h6q+8fL/agQSyy2fHQDvlO25T741MeGqXL6sX0FIfFDLzpYS+/AIMniHdq5U2obdWutWAVjw7iYorR8EZOI5U8mpKwUpqqVqQ8b
- iLivxL7D
- 5Ljf8O4oHuNfsySXNkovSG3ov4OswU51+tUai6xEcCYtKVwX0DSxhpq8E8CgxMs+6EBEEeTfRUmIJHTWyQ8CX8i6W4eL/FrW4l9TJewh8tQ15tuIT80IK24DV78JORIvK9HGWPtjTDz+Q1XubEjiVmZrgTnZB2sTpEbzYsobFQTEkMldt/RPUXbW40LR2p3yNkssQYTJPVoJA/Vx8WZqjpqyPtbGmgTvTN85b1LQwRhSRKlJneVZ4/QykJ2uexAw1+BiQx7OeOKTBo7sr3i74DvwXuzERiFJCTSgfTljdZV1kF4dlA39/a12ecqkAiqkYpgS/bXqcLR7psaNV6VxSrthNZPA8doMe0IsLrU9G3z0snZMc69MbRrI3ae9ZIEBrDgkPviMp5uC/BDzk2VxpnPqPZh/9qFKntfXOcMlrE0tyaAPQRv4w9wQtJ8T9JkuoQHySToPZrwWrHYGnTjgKH//IdGjjnZ7DTrTwos5pNkD7xh951jCbBShxSlXfiwD6YmUOnAn6ZQ+PdlSBXltW15A+VLbR0sxsoX/RuHmWVG5SH5s=
+X-Rspamd-Queue-Id: D59202000D
+X-Rspamd-Server: rspam09
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1797230656-616255
+X-HE-Meta: U2FsdGVkX18SABctyee8gfO6M16OjKHHB3GNLOq+vt9hmgJzIE+KO0radQM/G5wrWdTb1Fakm7KGQojF7bfGKOcPS2YtbrTpPOT6OK68TJjX0bw9DWf/KGj6852qsvHJBtB/SOfxrsouRCtsy3vAmhXH4V+jBmqKd5W4mBZi5U/8BR5FrOupRoPjs2ys+kO8mTJNUcnt3Lsaw16jpuYk9N3PuNkMzjM/GjsZrbG4/jrBvoyfaTwoacPAjRFLV7h3sQqjFF9z41vEM3U/ODvh18k+yO9l4Pq4ESX2e4aCWINR43/rLTT75ewu/8PEcZ+tychevPTjlMMnyKK5uYMMnX4Izgy8hwuiJbRDM4Jkz2mOjpU13qCpHs5YOHrADpuh4yZyfVfGSluN/7BAuDCOc96FjwpvboN/MQGfxEBZ3YOUbaDafo28uQrSKsCebJHg4DdvgJkEwoJgk1CQxvDT6eq22sVYZaiVrk1m2G6wfafm3dMPnqMJJ4NUHqOMhFT6R5TP2XyHijMO2IBv4twRfMu1+eijBwm2JmsxfQJCsXiPbFejYsbCTYNw9Rrabek1lLeyS6OsbLiPPrJg2H+Zp1tu2g++mD4HeyKi85x6Ay/VtyYT8MEwjsNDWJ+xBoSvCgU2S4+hYAETK1MDYiwmiF/lwQviOJRvTqKGdnnIvRcIc+XnKmEIA5MuCLCx31TSQZYlqCfYyQIH30NKMFCQsJVTfxonTeUxcDT/x1y2JfEGPsAsLuQCfVUThzI/lDpOOsFXqfwCQhe3XAB2V5fhtnASeT73vCWBNNMKseWEsLL7Gic7qnkkWPI97zhDdUpRf6oxJYA2JfWZRwLQD95ck8lD1ZZtMpGOZKu1wBnGTHQGVgytCRhxaTG4BflwN1kLPTPjEkwuH0qPRriVpMId45DtGJwNUuCi3iwUAO1wB1dZMoURaWBYOdhy4OZKIq7TObjWq1yHXil8M96y/Ba
+ wrVgNtOZ
+ JYrLTBOuI/pRca5wlsgykPDae/ecLnwS2WYzV2v+SS1UyBi0+vPnmH90RnNRLDlkXcppR/PXQIXyfLY/B5qD/D/ejuh5+kTB5uovsjVmTsi7usGnGmR1F3OlgIFnKUgCVumWr+mkeP1MYHWW0t/ZelmvXIuLYsnYsm/Ee4Lv5+OWTWLmCJAfNVRDJqEKjudJ0h64Q7BkI+a4rDcKf8x14Goj8XpnafTme33Pf6l8tL2bt8rimjmmL7ZiBc1793IkE8010y+6gLNvfWZpBRebag9cTcii5ZzIyhLkRj+4AUgTN+S2jymlGizJ3h8J36ObKw8YnK/iXy22fZPL4bQfQMsExT3h9U7+XEqA2ipx1B6SdYbp/jPQCG0geCEHFUKumbAShW7lCAV+FHtCnf5peqI/rI4aegPPWdX2jnCJRr+NeMF1XE+Vtfa7noJ/kw0J/2v1CWafcERXO/ZZfRWIq7j+fYm21jEMdLG+B4SSQU20M0axsB3y3hdczOIBQ5tIVbL0HfLBKAP319DqALE+LwlerfN/Rfx9SWxf+ZIm84F/M9vB4agEqT0QSta06FFbKoceBgbfWvS/U9eGfMA+OC8FoyLiYqyIsy6UK5pur+Mn2MWMjtAtg0Hf/q3dRihHImY8MAC9FksvxDfXXnAeWfS3G+WZOr1ftyj5MChVXAFcPSYYoHaJ/yD/WSj83yI7cqxLRPl4LzGBuzLYowrF0hw06j36yBK5h541tXMvH2WK/hcTEhbJPv6bijLToYOQJMt1hDIMY2/EZdtk5XZT1oQ+OD7wnrg0zQ/uurAZ2VRIqfBsJGQgcoCru01wUzKn+GspFvr5DlvGR/nmDlDzcyYs71J63W5rF1uecRjYovqNGaZmOKdCzCGj55Hd+r37dk+aI
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -103,53 +94,151 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On arm64, flush_tlb_fix_spurious_fault_pmd() is meant to flush the TLB for
-the PMD containing vmf->address, but it may actually flush the TLB of the
-nearby PMD as well.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] mm: lru_gen_imbalanced() misses reparented folios at extreme
+  swappiness
+- [Medium] mm/mglru: reparented file folios beyond max_seq stranded in
+  GFP_NOIO reclaim
+- [Medium] mm/mglru: inc_max_seq() resets reparented gen timestamps,
+  risking min_ttl OOM
+--
 
-vmf->address is guaranteed to be PAGE-aligned, but not necessarily
-PMD-aligned. flush_tlb_fix_spurious_fault_pmd() flushes
-[address, address + PMD_SIZE) with PMD_SIZE stride. __flush_tlb_range()
-rounds the start down and rounds the end up to the stride, so the flush
-covers two PMDs whenever the address is not PMD-aligned.
+commit ed8bb7a2dd2ac4bf93c1d0bbd7cdf7483b3fbd0e
+Author: Chris Mason <mason@kernel.org>
 
-Pass vmf->address & PMD_MASK to flush_tlb_fix_spurious_fault_pmd() instead,
-so the flush covers only the PMD that contains the faulting address.
+mm/mglru: reparent without aging the parent memcg
 
-Fixes: 752a0d1d483e ("arm64: mm: Provide level hint for flush_tlb_page()")
-Signed-off-by: Jinjiang Tu <tujinjiang@huawei.com>
----
- arch/arm64/include/asm/pgtable.h | 2 +-
- mm/memory.c                      | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+This commit removes the forced parent aging and retry loop in
+memcg_reparent_objcgs() so reparenting splices all child generations
+directly into the parent regardless of [min_seq, max_seq], and updates
+lru_gen_imbalanced() to include generations beyond max_seq.
 
-diff --git a/arch/arm64/include/asm/pgtable.h b/arch/arm64/include/asm/pgtable.h
-index a474c9fb485a..5e2abdb2f370 100644
---- a/arch/arm64/include/asm/pgtable.h
-+++ b/arch/arm64/include/asm/pgtable.h
-@@ -104,7 +104,7 @@ static inline void arch_leave_lazy_mmu_mode(void)
- 	__flush_tlb_page(vma, address, TLBF_NOBROADCAST | TLBF_NONOTIFY)
- 
- #define flush_tlb_fix_spurious_fault_pmd(vma, address, pmdp)			\
--	__flush_tlb_range(vma, address, address + PMD_SIZE, PMD_SIZE, 2,	\
-+	__flush_tlb_range(vma, address, (address) + PMD_SIZE, PMD_SIZE, 2,	\
- 			  TLBF_NOBROADCAST | TLBF_NONOTIFY | TLBF_NOWALKCACHE)
- 
- #ifdef CONFIG_ARM64_PA_BITS_52
-diff --git a/mm/memory.c b/mm/memory.c
-index 7d09749c2676..981265266eaa 100644
---- a/mm/memory.c
-+++ b/mm/memory.c
-@@ -6625,7 +6625,7 @@ static void fix_spurious_fault(struct vm_fault *vmf,
- 			flush_tlb_fix_spurious_fault(vmf->vma, vmf->address,
- 						     vmf->pte);
- 		else
--			flush_tlb_fix_spurious_fault_pmd(vmf->vma, vmf->address,
-+			flush_tlb_fix_spurious_fault_pmd(vmf->vma, vmf->address & PMD_MASK,
- 							 vmf->pmd);
- 	}
- }
--- 
-2.43.0
+> diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+> index bb6d5e27d0e6d..f077e59a339fb 100644
+> --- a/mm/memcontrol.c
+> +++ b/mm/memcontrol.c
+> @@ -297,18 +297,9 @@ static void memcg_reparent_objcgs(struct mem_cgroup =
+*memcg)
+>  	int nid;
+> =20
+>  	for_each_node(nid) {
+> -retry:
+> -		if (lru_gen_enabled())
+> -			max_lru_gen_memcg(parent, nid);
+> -
+>  		reparent_locks(memcg, parent, nid);
+> =20
+>  		if (lru_gen_enabled()) {
+> -			if (!recheck_lru_gen_max_memcg(parent, nid)) {
+> -				reparent_unlocks(memcg, parent, nid);
+> -				cond_resched();
+> -				goto retry;
+> -			}
+>  			lru_gen_reparent_memcg(memcg, parent, nid);
+>  		} else {
+>  			lru_reparent_memcg(memcg, parent, nid);
 
+[Severity: Medium]
+Can deferring parent aging until reclaim time cause inc_max_seq() to reset
+timestamps[] on old reparented folios and trigger a premature OOM when
+lru_gen_min_ttl is set?
+
+Previously max_lru_gen_memcg() stamped lrugen->timestamps[next] at cgroup
+offline time.  Now a child's folios can be spliced into parent slot
+(max_seq + 1) % MAX_NR_GENS while max_seq stays unchanged, and sit there
+until memory pressure wakes kswapd much later.
+
+When kswapd ages the parent, inc_max_seq() unconditionally overwrites
+lrugen->timestamps[next] with current jiffies before advancing max_seq.  On
+the next kswapd pass, once min_seq advances to that reparented generation,
+lruvec_is_reclaimable() sees a freshly stamped birth time younger than
+min_ttl and returns false.
+
+If no other memcg on the node is sizable and older than min_ttl,
+lru_gen_age_node() invokes out_of_memory() despite gigabytes of old
+reparented page cache.  Preserving an existing older timestamp in
+inc_max_seq() when the next slot already holds folios (or recording the
+child's timestamp during reparenting) would avoid resetting their age.
+
+> diff --git a/mm/vmscan.c b/mm/vmscan.c
+> index e504acfed3f68..f86a66cb89bfc 100644
+> --- a/mm/vmscan.c
+> +++ b/mm/vmscan.c
+
+[ ... ]
+
+> @@ -5444,13 +5376,18 @@ static bool lru_gen_imbalanced(struct lruvec *lru=
+vec, struct scan_control *sc,
+>  		swappiness =3D MAX_SWAPPINESS + 1;
+> =20
+>  	for_each_evictable_type(type, swappiness) {
+> -		unsigned long seq;
+> +		unsigned long seq =3D min_seq[type], end =3D seq + MAX_NR_GENS;
+> +
+> +		/* Reparenting may leave folios in generations beyond max_seq */
+> +		for (; seq < end; seq++) {
+> +			long size =3D lruvec_gen_size(lrugen, type, seq,
+> +					sc->reclaim_idx + 1);
+> =20
+> -		youngest +=3D lruvec_gen_size(lrugen, type, max_seq,
+> -					    sc->reclaim_idx + 1);
+> -		for (seq =3D min_seq[type]; seq < max_seq; seq++)
+> -			old +=3D lruvec_gen_size(lrugen, type, seq,
+> -					       sc->reclaim_idx + 1);
+> +			if (seq < max_seq)
+> +				old +=3D size;
+> +			else
+> +				youngest +=3D size;
+> +		}
+>  	}
+> =20
+>  	/* the vast majority of pages sit in the youngest gen */
+
+[Severity: High]
+At swappiness =3D=3D 1 or 200, can this loop still miss reparented folios
+beyond max_seq and leave them permanently unreachable to reclaim?
+
+Just above the loop, lru_gen_imbalanced() rounds swappiness 1 down to
+MIN_SWAPPINESS (file only) and 200 up to MAX_SWAPPINESS + 1 (anon only), so
+the non-preferred type is skipped.  At those same swappiness values,
+try_to_shrink_lruvec() disables allow_drained_age.
+
+For example, with swappiness =3D=3D 1, suppose the parent has max_seq =3D=
+=3D 3,
+min_seq[LRU_GEN_FILE] =3D=3D 0 pinned by a file folio in ZONE_MOVABLE, and
+min_seq[LRU_GEN_ANON] =3D=3D 1 clamped by try_to_inc_min_seq().  If a child=
+'s
+anon folios from gen 0 in ZONE_NORMAL are reparented into parent slot 0
+(seq =3D=3D max_seq + 1), a zone-constrained GFP_KERNEL reclaim only scans
+[min_seq, max_seq] in scan_folios(), returning 0 scanned.
+
+Because evictable_min_seq() stays at 0 (pinned by the ZONE_MOVABLE file
+folio), should_run_aging() falls through to lru_gen_imbalanced(), which
+ignores LRU_GEN_ANON and returns false.  Reclaim then fails across all
+priorities down to 0 and can trigger premature OOM kills despite abundant
+reclaimable reparented memory (and symmetrically for file folios at
+swappiness =3D=3D 200).
+
+[Severity: Medium]
+Even without a zone constraint, can GFP_NOIO reclaim at swappiness =3D=3D 2=
+00
+strand reparented file folios beyond max_seq?
+
+When swap space is available and swapcache is low, get_swappiness() still
+returns MAX_SWAPPINESS (200) under GFP_NOIO because it does not check
+can_reclaim_anon_pages().  In lru_gen_prepare_scan(), lruvec_evictable_size=
+()
+then zeroes nr[LRU_GEN_ANON] because reclaimable_anon_is_low() is true, so
+anon is never scanned and min_seq[LRU_GEN_ANON] stays pinned.
+
+Meanwhile, scan_folios() only scans file generations up to max_seq,
+allow_drained_age is disabled at MAX_SWAPPINESS, and lru_gen_imbalanced()
+rounds swappiness to MAX_SWAPPINESS + 1 and inspects only LRU_GEN_ANON.
+As a result, clean reparented file folios beyond max_seq are never aged
+into [min_seq, max_seq], causing GFP_NOIO allocation failures.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213223658.3655=
+3-1-baohua@kernel.org?part=3D1
 
