@@ -1,144 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5211A606A31D
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 10:55:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 23DA1606A32D
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 10:56:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b0ifoORs
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=uOCN523E
 Received: by kanga.kvack.org (Postfix)
-	id 2D4856B05BF; Mon, 14 Dec 2026 05:55:29 -0500 (EST)
+	id 40F4D6B05C1; Mon, 14 Dec 2026 05:56:00 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 285F06B05C0; Mon, 14 Dec 2026 05:55:29 -0500 (EST)
+	id 3E62A6B05C2; Mon, 14 Dec 2026 05:56:00 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 176136B05C1; Mon, 14 Dec 2026 05:55:29 -0500 (EST)
+	id 2FDB46B05C3; Mon, 14 Dec 2026 05:56:00 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id E46116B05BF
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 05:55:28 -0500 (EST)
-Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 760AF140303
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 10:55:28 +0000 (UTC)
-X-FDA: 85542282336.09.E2FA244
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf20.hostedemail.com (Postfix) with ESMTP id A12081C0011
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 10:55:26 +0000 (UTC)
-Authentication-Results: imf20.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=b0ifoORs;
-	spf=pass (imf20.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id EBB186B05C1
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 05:55:59 -0500 (EST)
+Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 7E1C91A02C3
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 10:55:59 +0000 (UTC)
+X-FDA: 85542283638.08.C7AC3B6
+Received: from mta1.migadu.com (out-50.mta1.migadu.com [95.215.58.50])
+	by imf09.hostedemail.com (Postfix) with ESMTP id 75B32140006
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 10:55:57 +0000 (UTC)
+Authentication-Results: imf09.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=uOCN523E;
+	spf=pass (imf09.hostedemail.com: domain of xu.xin@linux.dev designates 95.215.58.50 as permitted sender) smtp.mailfrom=xu.xin@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797245726;
-	b=TVfirxzHKm4HMi7wNbBh3Fn84Ev5EgmaHZ2783qfW+xfBCaT/VU3QzyjUuMA9ErwR2qqmy
-	k7KYUqFlQo8ijwyoouzXNAwO2XDFk4vOauOOgu2Hsag+jfNuyvA853RbdmqY0yPNXurXMv
-	pwIXUdzizzx0L0CimWzEKF9hOlCT2wo=
+	t=1797245757;
+	b=7oZsCixyJiJBBPNlS2bzhyg+ryUMjy/jPn0Do6DlxDe54UAM7fqRt7Ifvmcz8fUzoBPwTR
+	t0Sacl5rWc3gfWmNB28kNRx0g+KhC0/aaFuiQx6mqAQj4nzDC4fpelSrOt1xxhILyfLRLU
+	ogRX+Z496a+kckG4pbVbLrJfyRZ3S/0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797245726;
+	s=arc-20220608; t=1797245757;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=il2O3XasRp5rkpUZ3r0TJb6D6LGk1RTqGA2g82VJ2A0=;
-	b=l/nnpepueVsr4Lpq/JxvTHdLuCkqJBfN63ZBsnGruUtr/ra++SA30+7DOC84HFh7aXkNDS
-	F9xwor/5By+BkX4W4gWk/34VYOsmCBKNIIIuqrhjcLRf668TsBiCuZhp9PbYufY2rPATaZ
-	t5ylRp8BitiwdRoyxmFPrbR1YeEOkB0=
+	bh=Hq2RR30Ubm7vu0dDwIQaV2o8wuSOrJ54IDVVgrtTx90=;
+	b=CZMo3bu1aEGdL+x8WcGaw/KcNBNguoX71as0oTgOtA/0t6W+Xns0Oc1b5j3e7Nt7BR9ydo
+	Cii2iRiSbgcllRwlPgWz1ZBX7jTtMqbwfENFRiUQQdF3r+TKiUlMkeKdWNpJ8p30DrRkmC
+	WgjnDxUBakVrzYJcY0rj6V/MtpgPrek=
 ARC-Authentication-Results: i=1;
-	imf20.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=b0ifoORs;
-	spf=pass (imf20.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id EFE6643098;
-	Mon, 14 Dec 2026 10:55:25 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1E2B1F00936;
-	Mon, 14 Dec 2026 10:55:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797245725;
-	bh=il2O3XasRp5rkpUZ3r0TJb6D6LGk1RTqGA2g82VJ2A0=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=b0ifoORsM8yUTYwf0RXUEG/kMfowjgYMS1wLDjKmu5nY8iv0K1NTP9CyIgobiYZG+
-	 rF8jQvYFCmftS0fdLvMsOkse1eaRWap6FOtGxkdHvSyrUL0WbVo3N4kL8UQ81kITEC
-	 q/1mj2QIu4/DWaI/a8tYwtS/3byKKo6oWs6bMsoOSNrk+tVd+Ucnki22/teKKbWblB
-	 LAP2x5akEQEXn3Z/7i61dojKOmrSFgiW+vvPd8FOe2U92o/fZNh2rMK1FfOf+R6MQm
-	 h6aZUWpQTNyJBuyWfpjdQWmoH71eHopb2xGTQnHkPYHbhrRZr//9m6b0Do3k/5UeeV
-	 c3OtsYaGifzHQ==
-Message-ID: <a0022965-3481-42e1-86fe-7316025e8cd3@kernel.org>
-Date: Mon, 14 Dec 2026 11:55:16 +0100
+	imf09.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=uOCN523E;
+	spf=pass (imf09.hostedemail.com: domain of xu.xin@linux.dev designates 95.215.58.50 as permitted sender) smtp.mailfrom=xu.xin@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=9UMIRo7poVI7xMN3PIZW+bmQDPOskz307zFIaU2JDvI=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797245756; v=1; x=1797850556;
+ b=uOCN523E2j5A2oo7W1aFV9WPa73rV9BdVQkpdp1kUZLsBipeOcZXKm4QnwRPcOCC4vY8W90A
+ qVlmorqHmB+I+b0c+pwsPxXsLDwSAtvxOdE4uKSY7+zTtyiMwdJWrCdlJ15N1XFr+RngWIkPmN1
+ xjIXBAu5NPZ/Pa1YtDEBmt1Y=
+X-Envelope-To: linux-mm@kvack.org
+Received: by mta12.migadu.com with ESMTPS id 8b312b46e08f1722;
+	Mon, 14 Dec 2026 10:55:56 +0000
+X-Mizu-Trace-ID: 8b312b46e08f1722
+X-Migadu-Flow: FLOW_OUT
+From: xu.xin@linux.dev
+To: xu.xin@linux.dev,
+	david@kernel.org
+Cc: chengming.zhou@linux.dev,
+	linux-kernel@vger.kernel.org,
+	linux-mm@kvack.org,
+	tujinjiang@huawei.com
+Subject: Re: [PATCH v3 4/6] ksm: add only_merge_zero_pages to merge only empty anonymous pages
+Date: Mon, 14 Dec 2026 18:55:48 +0800
+Message-Id: <20261214105548.407350-1-xu.xin@linux.dev>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261214104219.403744-1-xu.xin@linux.dev>
+References: <20261214104219.403744-1-xu.xin@linux.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/4] mm: Zero anon THP tags together with data on fault
-To: Lance Yang <lance.yang@linux.dev>, ptosi@google.com
-Cc: ziy@nvidia.com, hughd@google.com, catalin.marinas@arm.com,
- ryan.roberts@arm.com, will@kernel.org, liam@infradead.org,
- vbabka@kernel.org, rppt@kernel.org, mhocko@suse.com,
- baolin.wang@linux.alibaba.com, nico.pache@linux.dev, dev.jain@arm.com,
- baohua@kernel.org, usama.arif@linux.dev, kas@kernel.org,
- akpm@linux-foundation.org, mark.rutland@arm.com, ljs@kernel.org,
- willy@infradead.org, mst@redhat.com, samridh@modal.com, linux-mm@kvack.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-References: <aed95796-af99-4691-b93d-3998ef04f8f4@kernel.org>
- <20261214024148.71062-1-lance.yang@linux.dev>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <20261214024148.71062-1-lance.yang@linux.dev>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=y
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: tyi6s9g4wm9f7q9zhgp5uz6jzwb1etho
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 75B32140006
 X-Rspam-User:
-X-Rspamd-Queue-Id: A12081C0011
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797245726-120451
-X-HE-Meta: U2FsdGVkX190mDhA6gdjIlAYusKFoguREiwcMo6p3EBmxD5U1PmpkSMscz5NJ/Zj6OFDendLz4aOas89XGq1idtVklWDYyXI5wK00/Bvy+mkaNG7CYZDzelmGUHaErpeV7/U/SPKhrOUVj9uEz2izuXjA/VuSicG/eB6ZVgaIYaptkMNJDoBAYTNbguGS6S6q5R0bXP9dS9473jsGI4He9UGcgvzRYS4tMiyOFDMAG70qr8sjgfTCESaTgJ1KwZRCF04saBBGV7dBFABTh64YgE12UBj96/kzkXRrh9y5Pqvql65TuLIFOpQZ79ExZbAerfmjSKqghwYJs58j60EdhM9CwegKEkonNhNWAFtLCT44EJ7jkTAa7cBolRUlQucRK1lNayXvL43LXUQuK2SKx2Ygfj8REsHm2JeTTJHW5y4VT0fLaHgGqTZt//lliX8WUQv+5iFtJX7XLfxNtG9JZQ0EELD5fk6hngTQIeqTmoxgQwEuYDTVmBM1Kn6qrnKHddI2A+6mg1L9jyFLocVy3kwdnkocdJTidoJgWftTV+s+0H6YkptgABqEu/SfLifiuCz4quE5Lmhv+l48KuJnqr7Q9mJ51czPU+zW96xzvv6k67uly91nNvGeC63VE3f/uuqjVpzfGF9JzE6zIoB6cJYIFGFkVSp89fLALGrqIvSQ1eiRddlUCwAM950OIwyGMFo4yplk1kt+slb/V2SYi+3GD3V+v4zUrJPkp80cejxG3hF0yT80BOZ2q1U4J7/LoG8AAGFSk91d6kRtbJd3Vcc8CZPaT1VJiHlGd2g0pqNFNIYI7oDyZ70Bwdn6JXwfqCLz2O5A2JPKaeFwYwTP8krqoNee3vFy7xdJP5IkiQV6/8aGTFK2FX1BbYQMqUeB+3L4WYXmYc6oUNMBRCVkk6lqdT9P91VkSaTfW4DAmmcQOVee7wYReP0VzHehztVx6Xrk/i79gbZ5AH0zpj
- k+039J7c
- Qdnyt9eAH41mp/ipt2s7PIqMqbm+FAgbMP6boXng9FMetUeoRLhmtYSFoOoPT92dLRw7PCBBGWjYBWJ47/XCA7e3OqH6sv6vz4GhJUS6iif0k6ubm442sI7896u6ntrFGOXQ8np4hP9Z3rzAr4dVFhM8d3AcfXspgqKF0oE+qBYEjmc/d8KzyctOdLsSzlI+JxGUudy3VNN5i8Ep6lI/UHL6Oc9UE+ntdtvv/60XTjaU0KOxUkZtD5/gkjeC382VxaY/hgVTvIRdn2hkcz19kWfncfZDi7HlEqpkN6uNwOAGWRZqCUvepUu7dDVSd0CN9h1Rx6RKWxKKT2OVVFLHO2Ho6c6AkHRQddgyX3vubIocvyWCxoD1RcIXwX+UcLKahP/4d8UMAPzzFLB/tJLgFltANTKqPekTa9O/cGBhrZFyKgMVzNTDooGz7Dvrs8ZZI2EW0TUkseOwE5S9ssdlkmmr7gBTYCOL9rQgWno+t+0HcuLHLldJHFClGc3wDlAm8oaBW
+X-Stat-Signature: 3ihpitgmuh6dx339u5cskxagnfzw198n
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1797245757-87309
+X-HE-Meta: U2FsdGVkX1/yLH2xS2bROSvXBXpbxqQ8R2eNbutxeXSGtePvWWyrXzJXnni3eYsXAIRxLVRrZCe74zP4H0+g3WvOwX/y13J5xf3qiC6LkSjlSAopP1pOomX+3jPkVqr5EvDoCNCexBp59/bmvKbcXwFoaCJqeua9eO4qq37UH9EfMHbFL2SKGZbOKi/+uJnz/066kXp4+WIhok2S8nBWFkXF0gfY14VnQ8QJK8lvsiZozqmkfvKMHo/1TX2vZ4dY59EpFxDkWraDIuIyiiUo1BvPzPetj0L1pEV3QZ5ofYxKeWVbDnM0KyKxUPbVS0xSmhFJoNpr5MknyApOf0Psl1kAuIMTHe/mbPFhUnjr2Ja32pkqmqcq1PCemGPX1uXHesJLge+rrpN2zUBAxp6OnMU4Q4CL2lNZBOqDHdUk8ubYdmgxAWqiyp2OjezdZ5METK4GBzDVrFBBVjRK1Lev6hMO0UoHZSsMgzNjXmqESLmR8kdETSzuRThvW2xv3SyShdx9qGxcl5cZvgy8dmAHw8PCNWiO5dCcl81nFRnS/G/DPGqWGYbybKxgCAXVFTi7r3fDiH8aX3hEWbGLzo8w5AZyph3fxLdRuZFfKfhAuo4/tzSJjhLAImaucpagg698Z54GTzDOoqm/O34v0c9uHztq1754hGpii2yO2neu7hw4qD+oZW7gzFoF62+TeBIjJ7qdpp8HI2sx0nWkBkmG77wZ0XJXqc1WQdX5rQl4gq5r2Ux7Yjoje0CUdX4gHkc5S48EzSQzXfpgWPNrb75TNUE5URJkQo/7NWs4z2fvugVANUOGnBXrFnYGyl1RtFSaAx8zas5PPhaA73xeZaJTDmmKojn+x9QkwjA7aLp7gl3fL/WVqYQV3ypZM9YnDH6tVnPD1nof7X7A2L7/r5t7zksdSt1oUdKRX8MfzQwt13UYiQ5CiIZv56SvfnEnkD3vp+NxRnUAU90WMqpN5lx
+ wrUBXw76
+ 2htzi2OE+Kna325H6gl1QM5uHouFwjaLZlyrGA6ionjBU3gwheMJExCBWxmEdFEc4IK8fYwdCeFZ/96aXGFxBAzCezigDTjBqXy4BsZHug3ojNW97pdzsOOfIx0YCwr5HFikxr39iTmZ/v/VlcVStxAfdLKsmlF8ye9RizvIBI8M9Rc8metfCUXZJ2WmspRux+JCXExM+2p5/PQENX1EZaN7LKgdD/IDYPNyZfIFYICki8/+FKb3AjIrkiijFpxjSCAJA6c9yi/jABKOZMa8KdG+YBSQdsfboiajcMl+yniBd8BTH7xQUdEo8vA4XXNO30QeGbILK4p8XWi4p8atzg+e0EzB3qHg8LBBeVQE8YkQ1ZWAMYw64SZj3p2PrqA3wPIO+4lNUGjmyUVOU1YcFrVwZNz+A1gbx9Ym8+g2zDmisgdJ6B1ZK/MEuFHbMQH0FjZKiaBKQJEsbPwIeBTsKO0o3ooG75c5J5LDi3cshCklCfN3tEb+VMDdTjzMlyrOvU79YjFVe1Rz4A/U=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -147,36 +96,231 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/14/26 03:41, Lance Yang wrote:
-> 
-> On Sat, Dec 12, 2026 at 04:57:10PM +0100, David Hildenbrand (Arm) wrote:
->> On 12/11/26 20:45, Pierre-Clément Tosi wrote:
->>> (Based on my series skipping user folio zeroing with init_on_free=1 [1])
->>>
->>
->> Sorry, way to many core-mm changes to optimize an arch feature. We have plenty
->> of that already, no thanks.
-> 
-> Agreed. Doing data and tags in one pass is nice, though pushing it into
-> vma_alloc_folio() gives up what folio_zero_user() buys us today ...
-> 
-> A few things come to mind:
-> 
-> 1) Zeroing after mem_cgroup_charge() succeeds, instead of clearing folios
->    we drop on charge failure (and repeating that across mTHP fallback
->    orders).
-> 
-> 2) cond_resched() on non-preemptible kernels (clear_contig_highpages()
->    yields, tag_clear_highpages() doesn't).
-> 
-> 3) Keeping the faulting page hot in cache by zeroing it last
->    (vma_alloc_folio() just zeroes in order from start to end).
+> diff --git a/mm/ksm.c b/mm/ksm.c
+> index bf8ef2df1d04..db05db980314 100644
+> --- a/mm/ksm.c
+> +++ b/mm/ksm.c
+> @@ -297,6 +297,13 @@ static unsigned int zero_checksum __read_mostly;
+>  /* Whether to merge empty (zeroed) pages with actual zero pages */
+>  static bool ksm_use_zero_pages __read_mostly;
+>  
+> +/*
+> + * When set, ksmd only merges empty (zeroed) anonymous pages with the kernel
+> + * zero page and skips the stable/unstable tree entirely for pages that carry
+> + * data. This requires ksm_use_zero_pages to be enabled.
+> + */
+> +static bool ksm_only_merge_zero_pages __read_mostly;
+> +
+>  /* Skip pages that couldn't be de-duplicated previously */
+>  /* Default to true at least temporarily, for testing */
+>  static bool ksm_smart_scan = true;
+> @@ -1657,6 +1664,23 @@ static int try_to_merge_with_zero_page(struct ksm_rmap_item *rmap_item,
+>  	return err;
+>  }
+>  
+> +static void direct_merge_with_zero_page(struct mm_struct *mm,
+> +					 unsigned long addr,
+> +					 struct page *page)
+> +{
+> +	struct vm_area_struct *vma;
+> +
+> +	mmap_read_lock(mm);
+> +	vma = find_mergeable_vma(mm, addr);
+> +	if (vma) {
+> +		int err = try_to_merge_one_page(vma, addr, page,
+> +					    ZERO_PAGE(addr));
+> +		trace_ksm_merge_one_page(page_to_pfn(ZERO_PAGE(addr)),
+> +					 NULL, mm, err);
+> +	}
+> +	mmap_read_unlock(mm);
+> +}
+> +
+>  /*
+>   * try_to_merge_with_ksm_page - like try_to_merge_two_pages,
+>   * but no new kernel page is allocated: kpage must already be a ksm page.
+> @@ -2941,6 +2965,98 @@ static struct ksm_rmap_item *scan_get_next_rmap_item(struct page **page)
+>  	return NULL;
+>  }
+>  
+> +static struct page *scan_get_next_page(struct mm_struct **mm,
+> +				       unsigned long *addr)
+> +{
+> +	struct ksm_mm_slot *mm_slot;
+> +	struct mm_slot *slot;
+> +	struct vm_area_struct *vma;
+> +	struct vma_iterator vmi;
+> +
+> +	if (list_empty(&ksm_mm_head.slot.mm_node))
+> +		return NULL;
+> +
+> +	mm_slot = ksm_scan.mm_slot;
+> +	if (scan_should_start_new_cycle()) {
+> +		advisor_start_scan();
+> +		trace_ksm_start_scan(ksm_scan.seqnr, ksm_rmap_items);
+> +
+> +		/*
+> +		 * A number of pages can hang around indefinitely in per-cpu
+> +		 * LRU cache, raised page count preventing write_protect_page
+> +		 * from merging them: drain them here as
+> +		 * scan_get_next_rmap_item() does.
+> +		 */
+> +		lru_add_drain_all();
+> +
+> +		mm_slot = scan_get_first_mm();
+> +		if (!mm_slot)
+> +			return NULL;
+> +next_mm:
+> +		ksm_scan.address = 0;
+> +	}
+> +
+> +	slot = &mm_slot->slot;
+> +	*mm = slot->mm;
+> +	vma_iter_init(&vmi, *mm, ksm_scan.address);
+> +
+> +	mmap_read_lock(*mm);
+> +	if (ksm_test_exit(*mm))
+> +		goto no_vmas;
+> +
+> +	for_each_vma(vmi, vma) {
+> +		if (!vma_test(vma, VMA_MERGEABLE_BIT))
+> +			continue;
+> +		if (ksm_scan.address < vma->vm_start)
+> +			ksm_scan.address = vma->vm_start;
+> +		if (!vma_has_anon_rmap(vma))
+> +			ksm_scan.address = vma->vm_end;
+> +
+> +		while (ksm_scan.address < vma->vm_end) {
+> +			struct page *tmp_page;
+> +			struct folio *folio;
+> +
+> +			if (ksm_test_exit(*mm))
+> +				goto no_vmas;
+> +
+> +			tmp_page = ksm_scan_vma_next_page(vma, ksm_scan.address,
+> +							  &ksm_scan.address,
+> +							  &folio);
+> +			if (tmp_page) {
+> +				flush_anon_page(vma, tmp_page, ksm_scan.address);
+> +				flush_dcache_page(tmp_page);
+> +
+> +				*addr = ksm_scan.address;
+> +				ksm_scan.address += PAGE_SIZE;
+> +				mmap_read_unlock(*mm);
+> +				return tmp_page;
+> +			}
+> +			ksm_scan.address += PAGE_SIZE;
+> +			cond_resched();
+> +		}
+> +	}
+> +
+> +	if (ksm_test_exit(*mm)) {
+> +no_vmas:
+> +		ksm_scan.address = 0;
+> +	}
+> +
+> +	ksm_scan_to_next_mm_slot(mm_slot, *mm, ksm_scan.address == 0);
+> +
+> +	/* Repeat until we've completed scanning the whole list */
+> +	mm_slot = ksm_scan.mm_slot;
+> +	if (!scan_should_start_new_cycle())
+> +		goto next_mm;
+> +
+> +	advisor_stop_scan();
+> +
+> +	trace_ksm_stop_scan(ksm_scan.seqnr, ksm_rmap_items);
+> +	ksm_scan.seqnr++;
+> +	return NULL;
+> +}
 
-Yeah. As I argued elsewhere, that's why e should have a single place to zero,
-using __GFP_ZERO, not hacking around it in buddy users.
+Hi David,
 
--- 
-Cheers,
+Following your feedback on v2, v3 completely isolates the merge-only-zero-pages path
+into a dedicated scanner (scan_get_next_page()) and a direct-to-zero-page merge helper
+(direct_merge_with_zero_page()), without touching cmp_and_merge_page() or the
+stable/unstable trees.
 
-David
+Two implementation details I would appreciate your thoughts on:
+
+1. Cycle-granularity mode latching:
+
+   Since both paths share the ksm_scan cursor, switching modes mid-cycle would
+   desynchronize scan_get_next_rmap_item()'s rmap_list bookkeeping from the cursor (e.g.,
+   rmap_items allocated earlier in the cycle would leak if the zero-page path later frees
+   the mm_slot without cleaning them up). Latching the mode at the start of each scan
+   cycle (what the patch series do now) keeps both paths completely independent and safe.
+
+2. Separate scanner (the current patches) vs. unified scanner ?
+
+   scan_get_next_page() still duplicates the mm_slot iteration, VMA walk, and cycle
+   handling from scan_get_next_rmap_item(). Do you think this split is acceptable for
+   clarity, or would you prefer unifying them into a single scanner? My concern is that a
+   unified scanner would reintroduce the same mode branching you disliked in v2, just in
+   a different place — though I'm happy to unify them in v4 if you think that's cleaner.
+
+Thanks,
+Xu Xin
+
+
+
+> +
+> +static bool ksm_scan_zero_mode;
+> +
+>  /**
+>   * ksm_do_scan  - the ksm scanner main worker function.
+>   * @scan_npages:  number of pages we want to scan before we return.
+> @@ -2948,15 +3064,32 @@ static struct ksm_rmap_item *scan_get_next_rmap_item(struct page **page)
+>  static void ksm_do_scan(unsigned int scan_npages)
+>  {
+>  	struct ksm_rmap_item *rmap_item;
+> +	struct mm_struct *mm;
+> +	unsigned long addr;
+>  	struct page *page;
+>  
+>  	while (scan_npages-- && likely(!freezing(current))) {
+>  		cond_resched();
+> -		rmap_item = scan_get_next_rmap_item(&page);
+> -		if (!rmap_item)
+> -			return;
+> -		cmp_and_merge_page(page, rmap_item);
+> -		put_page(page);
+> +
+> +		/* It's safe to switch scanning-mode only at the start of cycle */
+> +		if (scan_should_start_new_cycle())
+> +			ksm_scan_zero_mode = ksm_only_merge_zero_pages;
+> +
+> +		if (ksm_scan_zero_mode) {
+> +			page = scan_get_next_page(&mm, &addr);
+> +			if (!page)
+> +				return;
+> +			if (pages_identical(page, ZERO_PAGE(addr)))
+> +				direct_merge_with_zero_page(mm, addr, page);
+> +			put_page(page);
+> +		} else {
+> +			rmap_item = scan_get_next_rmap_item(&page);
+> +			if (!rmap_item)
+> +				return;
+> +			cmp_and_merge_page(page, rmap_item);
+> +			put_page(page);
+> +		}
+> +
+>  		ksm_pages_scanned++;
+>  	}
+>  }
+> @@ -3837,12 +3970,53 @@ static ssize_t use_zero_pages_store(struct kobject *kobj,
+>  	if (err)
+>  		return -EINVAL;
+>  
+> +	mutex_lock(&ksm_thread_mutex);
+> +	if (!value && ksm_only_merge_zero_pages) {
+> +		mutex_unlock(&ksm_thread_mutex);
+> +		return -EBUSY;
+> +	}
+>  	ksm_use_zero_pages = value;
+> +	mutex_unlock(&ksm_thread_mutex);
+>  
+>  	return count;
+>  }
+>  KSM_ATTR(use_zero_pages);
+
+
 
