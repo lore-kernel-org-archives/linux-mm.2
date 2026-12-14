@@ -1,50 +1,49 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6205D606A32D
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 03:00:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7CEE9606A32D
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 03:00:21 +0000 (UTC)
 Received: by kanga.kvack.org (Postfix)
-	id 9134B6B05DA; Sun, 13 Dec 2026 22:00:09 -0500 (EST)
+	id 284F26B05DC; Sun, 13 Dec 2026 22:00:11 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 8C34C6B05DC; Sun, 13 Dec 2026 22:00:09 -0500 (EST)
+	id 25B816B05DE; Sun, 13 Dec 2026 22:00:11 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 800426B05DD; Sun, 13 Dec 2026 22:00:09 -0500 (EST)
+	id 16E636B05DC; Sun, 13 Dec 2026 22:00:11 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 4B6706B05DA
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 22:00:09 -0500 (EST)
-Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id CAD2E80243
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id ABDA56B05DC
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 22:00:10 -0500 (EST)
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 0942D401F2
 	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 03:00:08 +0000 (UTC)
-X-FDA: 85541084496.16.DD1E317
+X-FDA: 85541084496.07.B52C0E0
 Received: from lgeamrelo03.lge.com (lgeamrelo03.lge.com [156.147.51.102])
-	by imf16.hostedemail.com (Postfix) with ESMTP id 003E6180006
+	by imf24.hostedemail.com (Postfix) with ESMTP id C7CF0180011
 	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 03:00:05 +0000 (UTC)
-Authentication-Results: imf16.hostedemail.com;
+Authentication-Results: imf24.hostedemail.com;
 	dkim=none;
-	spf=pass (imf16.hostedemail.com: domain of youngjun.park@lge.com designates 156.147.51.102 as permitted sender) smtp.mailfrom=youngjun.park@lge.com;
-	dmarc=pass (policy=none) header.from=lge.com
+	dmarc=pass (policy=none) header.from=lge.com;
+	spf=pass (imf24.hostedemail.com: domain of youngjun.park@lge.com designates 156.147.51.102 as permitted sender) smtp.mailfrom=youngjun.park@lge.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797217207;
-	b=W/z5ZxXLffH/frP6Ky8vzbS4RAA9y17d1S4uYMLOEbG0FvInW3tsPEEa14QaE/42Kc8wqP
-	X3b3bukm/1UIq+D+xnTwtdSZFITBPiJ8ttkvjTjBu8NfSOr4hUjaGMFcQUVBlVzHQf9Vqx
-	pZ4q+vpQaL8snyG7RZxbl51TbA1adTs=
+	t=1797217206;
+	b=E/HmhkX1ZvZXYQRcG634DrTVcuSgRWny2MCqPDWY6k2wLk4GJxYdd6i9KGpHnwUFIqZwqi
+	cKPmcm/47fa9+8GueddsWzL5v0MLqPann6uh+J8ll55hxjqL0qHS3/vU0+oWbbbTZsDwu3
+	e5wSGKCWLc7MYaKNP3VOaum9+I2+DNM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797217207;
+	s=arc-20220608; t=1797217206;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=hHa5UxWDbKnLwhakNkukfG/LyZOthioc8QuJXyNRt/w=;
-	b=6xGZFODvY5CLFyL2r5Hw67Tfm4BOSPRTcnnIvZX0Z2nwa3tmiAIWTTRt7XKQU5ffoO22wQ
-	7sxTUTt5bdNUGa08iVYIG+lnoF9xyqZ6SVurt+8R3CrWGQiMiU4weKG8X2S4YqsFwJSwvy
-	1hViXWigr5b8jccKwg/Lev6qXkUBcDQ=
+	 in-reply-to:references; bh=ONadrH24MekFR7De+3ttETVWw5DmakvQX3l25CYU1/o=;
+	b=E1BorSK34fP6pkL0cSbb6T4XYv2vYdLcvOTzfG5l4xe6EroCjFoiOOuFLsgW9yc+og979T
+	DoguHLhgl30POBLF4hwNtfcdGO44fkx9ftKmu9DoxQsXR9mIPX+PzyGbGYu8WVWFguYXg/
+	YTlezjviePTKt/IAHVm1wsDQWRZEIUA=
 ARC-Authentication-Results: i=1;
-	imf16.hostedemail.com;
+	imf24.hostedemail.com;
 	dkim=none;
-	spf=pass (imf16.hostedemail.com: domain of youngjun.park@lge.com designates 156.147.51.102 as permitted sender) smtp.mailfrom=youngjun.park@lge.com;
-	dmarc=pass (policy=none) header.from=lge.com
+	dmarc=pass (policy=none) header.from=lge.com;
+	spf=pass (imf24.hostedemail.com: domain of youngjun.park@lge.com designates 156.147.51.102 as permitted sender) smtp.mailfrom=youngjun.park@lge.com
 Received: from unknown (HELO yjaykim-PowerEdge-T330.lge.net) (10.177.112.156)
-	by 156.147.51.102 with ESMTP; 14 Dec 2026 12:00:02 +0900
+	by 156.147.51.102 with ESMTP; 14 Dec 2026 12:00:01 +0900
 X-Original-SENDERIP: 10.177.112.156
 X-Original-MAILFROM: youngjun.park@lge.com
 From: Youngjun Park <youngjun.park@lge.com>
@@ -61,27 +60,25 @@ Cc: Youngjun Park <youngjun.park@lge.com>,
 	Yosry Ahmed <yosry.ahmed@linux.dev>,
 	Lian Wang <lianux.mm@gmail.com>,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v13 1/2] mm: swap: skip swap devices above the memcg max swap priority
-Date: Mon, 14 Dec 2026 11:59:55 +0900
-Message-Id: <20261214025956.3098618-2-youngjun.park@lge.com>
+Subject: [PATCH v13 0/2] mm/swap: per-cgroup max swap priority via debugfs
+Date: Mon, 14 Dec 2026 11:59:54 +0900
+Message-Id: <20261214025956.3098618-1-youngjun.park@lge.com>
 X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261214025956.3098618-1-youngjun.park@lge.com>
-References: <20261214025956.3098618-1-youngjun.park@lge.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 003E6180006
-X-Stat-Signature: mqsu34thngq775ax1gn8ay6u7sntxfxu
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797217205-239445
-X-HE-Meta: U2FsdGVkX1/MjGk4B6RFWViYvhOvYvwGBKB4ftt0RjdlAVs1Cpgl9C8RNoJ08wSdeGB9KKQZA3UkTzhuDYNHkIru0iDMrTFuZKBlxVNt1NSUMx4y0spVK3rB+Q62zXX/VeHPj8HdtTLm/MkRUD7j46xhnMd9xOTp//sIKNGRBO1zgkus4ffoHR48JJoky/Nsfi2hDMXpY+muZi03uG6vpXLvFavNxdptAO7mrw1Uv0HkEFwU3qzahrmVcFACv7xefK7Bhls9xhT52G7oSTgJSRNmyQtBPrqsIncPaIZ2pdtFAPjw9gdbQoLYkiKZSPyYs3ngb7F2POSA1+4Gdt7S+bam7pFJn/kvQD24TY+FMG6vsklsYd9wCatsvbq9nvB/ZNWcSW0p8bkR9jTNJMcUmAaPACHwGe5oZ/hY9fQqH9Ue9eOx4LdJuqNP6MazMFrbxg2JHOlCDJq0EhZ6ddmGj6NIqtM+4CxSiRIrchRPqxFY9Fo9rajd+QdYd1hOdCFXP5bcU/eaSF0r6U+wayqESsheLimOf++iiuPXThx2xBYx9NJT/SmsagX4XZ/Cc4PTu+iS9jrYZbEJQmMjnGYhtXZrm/0fr10s68KcSDriCfrxUu63QfJHqlFePVvoHmXaPWvD2s36eQJ/8Sg7BfsJJfhMU7ZCqF1zP9BdZAoStHJpnLGAJD3ffnN+Tk1etUz8FaPGc724FQVkeOdxgYQdlaKMnW2IoAFSaw2GFHEj4nJt2OyblaGWoH3vLiVadwNgGAtRa1/bLtvThSXwY+4k4roeogqWo21K7ho8Or7BibCYS4RCnsXiXN5e6/aZn4WGWt5fzuqY8Yjr1WoMRJWY3+0d3vJlKeoOrhoew7UxCj1hIk4r52vAq5NG+GYqrAmi2ML4nUbQwEfPcPU3mu7tmdP9CGW+X9PO4uFjemb9UhuscZPOidj5+gepP4BWixNYDHylj7JH02iFG8i8I4K
- DUVdc4/D
- r+ivcfxGjYEiBbSWPbWT2QaPLOCfvrq+CWDZPM2r9AlmGpds1ODDxBAqQWPcLpZS2KRxBYg7NVR0nBjpU67d57gDAyEcV3HBrcvZKOxyU/rH7wPAMy4riI/ywjsqcRo545ccyztwdM6TQ6gHgh3THOs8gZ5EnH7t7gDnOnIgpF0RfPnepFDCtinKt24y4UBegDBMSEtIMAFKS9ePxD4KubZ7k51bnLr/mcKOLFeQMwgkGUZ5o4Iknw7nq30PWkrGqHVLYEmb1LUctWs7P5r/nofQlKkOXdaesKnwDV6YbwAf9CqipKYap1kfiY9aJ9YUDJchqCpz7/PiUpQA=
+X-Stat-Signature: rrid61is98dq6844uo7d16s3om97otyk
+X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
+X-Rspamd-Queue-Id: C7CF0180011
+X-HE-Tag: 1797217205-441900
+X-HE-Meta: U2FsdGVkX1+ktezr9gbuQgkYIdnNPl9rJmEDtDddEPuZ7kVkayCIqS/ZIq4PwV7WtMSPqJlAZyx6/X3uIMdS3ZxvM6z60feogjmQUJTOr2fYkH0slYnT7aNhbQRl0ISDVd10xlLQw6LO0dAJoJSN4Fom7ElgLAqfg+H3fgNXx8+pbD0CVjRbBPj0YsrvMFdeDhmHTF1XOaoNinaYmoIViKPcqxyPE+1L4AcVSd2m4B8hiTveIEav5Cf13DNd4nR0+2mO5tB9wvXynL0DzXosa2VJEjExB+MuBi2RPtsG+7XRTCX63SZueOXcmQspzDbkdFLvpIb5hMOgPWCm/cCovJWHO0jX0ux/yt2S8xdtvHXdXAMTzqBWqlH+llTg68QXXRC/35JMG82A+VokE8Pe2TRKP6oedFmaU9Qug4I3Ed+d22S67MmnblLP0tMpfapbW3I1OAwWrztLsPXl2SeIKzWs7vjcaqJgnXik8ZdEpHOqU0A/WyB/hkWjtS1k6apH8B1l8qPD+WZ6ioLbtuDgU77UBW5a44SfhUsrwEIcUDzApwrZuMhPW5/BSzhzClT5ErZHv7RL6HJzmhA92sqb+dUgG5wShQx0n6pqxjz6m7DOY3ZW5gW7qfnYM2G+zmvfxb8lesetyNGlmqNozCr56Gb8av7EoHYrhmdsREIC3sGmpUtQIuROSE7ZEeRAT85+/59r6CptRsXLbacGnObVf8RRpZkYjJexOky9t0LGTPdlAEl9Tcvn1RB6pu/tdXYn306ZHFhcEEo5ev7eFpQrhED5MYUKqnniVLN7tiSKqg7s5M+1U4CrI5EemFN76R4SN1r+oMV9bCpgTFMP5f57dERIID7WyEWcodbCSeBxXuNhbGnA0YIi/ALu5qqpgkBglehZ7kyINUP7uPX89+c7lT984ew935GkXnBqSb/96VGWK7pGSCkn/jx8duE0WvZ1V8SeZ1NWFCBq0VU2P4N
+ 2f0UW71Q
+ cS7eMEwa2p7Wx5GUul4wd4BkMwS+3RCoTRWky07QHj7Bi4cdYeAIsLR5zg+lU6q557i4wsh7eC1WVDSjtJpg1TF8w1FFe3p8G7QU/bD6V+OzTBm5bG0YiJWl0gc+6556AHlPHWaS76e2Xb65sFb3D9P5MamZ0bWO3ugcPShKtOWsgjnB/iZoO9/7xonre17OqKZZEsQFUKC/s8z5bMN4p8AOEDCe1Y+oEmenKt8fKy745gnvFlRRuBkYW2AQrycsVV8xlo6dzunPhzPIGZ2B1ajSxdFlMx6zUBhskXTdI0RopcJyvIhrnZ1HKJTrgRgfEuSIOaAtEURJslgrmXyjXnfibrgkpo7uqvH8A6tkAeQZdZM7my0y0JHMefmvibo9LiRnDDfDWYSZJTnvxiL4q2BJ+Z3mELl27A0nBzz0WiUe6ju8rnHtGa5KO6Q==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -90,150 +87,147 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-To allow per-cgroup swap device selection, make the allocation paths
-skip swap devices above a per-memcg maximum priority. The per-CPU cached
-cluster is shared by all memcgs, so the fast path uses it only if its
-device is within the limit.
+This is v13 of the series [1] that introduces swap tiers together with
+per-cgroup swap device selection. Following Barry's review [2], the tier
+part is dropped for now, and only the per-cgroup part, the actual use
+case, remains: a max swap priority per memory cgroup, set through
+debugfs.
 
-If no device within the limit has space, a large folio fails with
--ENOMEM instead of -E2BIG, as splitting it would not help.
+Motivation
+==========
 
-No limit can be set yet, so there is no functional change. The next
-patch adds the interface to set it.
+After the v10 discussion [3][4], I would like to first land the parts
+that do not affect users, before anything touches memcg, with two goals
+in mind.
 
-Signed-off-by: Youngjun Park <youngjun.park@lge.com>
----
- mm/swapfile.c | 48 ++++++++++++++++++++++++++++++++++++++++--------
- 1 file changed, 40 insertions(+), 8 deletions(-)
+- Make per-cgroup swap device selection possible.
+- Serve as a bridge that causes no trouble when the tier interface and
+  memcg support are introduced later.
 
-diff --git a/mm/swapfile.c b/mm/swapfile.c
-index bad1e45878cc..2f5674324b68 100644
---- a/mm/swapfile.c
-+++ b/mm/swapfile.c
-@@ -1427,11 +1427,19 @@ static bool get_swap_device_info(struct swap_info_struct *si)
- 	return true;
- }
- 
-+/* SWAP_PRIO_MAX, the highest swap priority, means no limit. */
-+#define SWAP_PRIO_MAX	SHRT_MAX
-+
-+static inline short folio_max_swap_prio(struct folio *folio)
-+{
-+	return SWAP_PRIO_MAX;
-+}
-+
- /*
-  * Fast path try to get swap entries with specified order from current
-  * CPU's swap entry pool (a cluster).
-  */
--static bool swap_alloc_fast(struct folio *folio)
-+static bool swap_alloc_fast(struct folio *folio, short max_prio)
- {
- 	unsigned int order = folio_order(folio);
- 	struct swap_cluster_info *ci;
-@@ -1441,10 +1449,11 @@ static bool swap_alloc_fast(struct folio *folio)
- 	/*
- 	 * Once allocated, swap_info_struct will never be completely freed,
- 	 * so checking it's liveness by get_swap_device_info is enough.
-+	 * The cluster is shared by all memcgs, so check the limit as well.
- 	 */
- 	si = this_cpu_read(percpu_swap_cluster.si[order]);
- 	offset = this_cpu_read(percpu_swap_cluster.offset[order]);
--	if (!si || !offset || !get_swap_device_info(si))
-+	if (!si || !offset || si->prio > max_prio || !get_swap_device_info(si))
- 		return false;
- 
- 	ci = swap_cluster_lock(si, offset);
-@@ -1461,13 +1470,15 @@ static bool swap_alloc_fast(struct folio *folio)
- }
- 
- /* Rotate the device and switch to a new cluster */
--static void swap_alloc_slow(struct folio *folio)
-+static void swap_alloc_slow(struct folio *folio, short max_prio)
- {
- 	struct swap_info_struct *si, *next;
- 
- 	spin_lock(&swap_avail_lock);
- start_over:
- 	plist_for_each_entry_safe(si, next, &swap_avail_head, avail_list) {
-+		if (si->prio > max_prio)
-+			continue;
- 		/* Rotate the device and switch to a new cluster */
- 		plist_requeue(&si->avail_list, &swap_avail_head);
- 		spin_unlock(&swap_avail_lock);
-@@ -1497,11 +1508,28 @@ static void swap_alloc_slow(struct folio *folio)
- 	spin_unlock(&swap_avail_lock);
- }
- 
-+static bool swap_avail_within(short max_prio)
-+{
-+	struct swap_info_struct *si;
-+	bool ret = false;
-+
-+	spin_lock(&swap_avail_lock);
-+	if (!plist_head_empty(&swap_avail_head)) {
-+		/* The last device has the lowest priority */
-+		si = plist_last_entry(&swap_avail_head, struct swap_info_struct,
-+				      avail_list);
-+		ret = si->prio <= max_prio;
-+	}
-+	spin_unlock(&swap_avail_lock);
-+
-+	return ret;
-+}
-+
- /*
-  * Discard pending clusters in a synchronized way when under high pressure.
-  * Return: true if any cluster is discarded.
-  */
--static bool swap_sync_discard(void)
-+static bool swap_sync_discard(short max_prio)
- {
- 	bool ret = false;
- 	struct swap_info_struct *si, *next;
-@@ -1509,7 +1537,7 @@ static bool swap_sync_discard(void)
- 	spin_lock(&swap_lock);
- start_over:
- 	plist_for_each_entry_safe(si, next, &swap_active_head, list) {
--		if (!(si->flags & SWP_PAGE_DISCARD))
-+		if (!(si->flags & SWP_PAGE_DISCARD) || si->prio > max_prio)
- 			continue;
- 		spin_unlock(&swap_lock);
- 		if (get_swap_device_info(si)) {
-@@ -1807,6 +1835,7 @@ int folio_alloc_swap(struct folio *folio)
- {
- 	unsigned int order = folio_order(folio);
- 	unsigned int size = 1 << order;
-+	short max_prio = folio_max_swap_prio(folio);
- 
- 	VM_BUG_ON_FOLIO(!folio_test_locked(folio), folio);
- 	VM_BUG_ON_FOLIO(!folio_test_uptodate(folio), folio);
-@@ -1831,12 +1860,12 @@ int folio_alloc_swap(struct folio *folio)
- 
- again:
- 	local_lock(&percpu_swap_cluster.lock);
--	if (!swap_alloc_fast(folio))
--		swap_alloc_slow(folio);
-+	if (!swap_alloc_fast(folio, max_prio))
-+		swap_alloc_slow(folio, max_prio);
- 	local_unlock(&percpu_swap_cluster.lock);
- 
- 	if (!order && unlikely(!folio_test_swapcache(folio))) {
--		if (swap_sync_discard())
-+		if (swap_sync_discard(max_prio))
- 			goto again;
- 	}
- 
-@@ -1856,6 +1885,9 @@ int folio_alloc_swap(struct folio *folio)
- 		return -ENOSPC;
- 	if (mem_cgroup_get_folio_swap_margin(folio) <= 0)
- 		return -ENOMEM;
-+	/* Splitting does not help if no device within the limit has space */
-+	if (order && max_prio != SWAP_PRIO_MAX && !swap_avail_within(max_prio))
-+		return -ENOMEM;
- 
- 	return order ? -E2BIG : -ENOMEM;
- }
+Swap priority already gives us a tier-like structure.
+
+- Devices with different priorities are used in priority order.
+- Devices with the same priority are used round-robin.
+
+So each distinct priority is one tier. v12 added this as a swap tier in
+the code, but v13 drops it following Barry's review [2]; it is
+introduced later, with the interface that needs it. This series only
+adds the per-cgroup max swap priority.
+
+Use case
+========
+
+Interactive groups should get the fast devices, and batch groups should
+be kept off them. A top-down priority limit is all this needs.
+
+Per-cgroup max swap priority in debugfs
+=======================================
+
+Johannes suggested [5] a per-cgroup swap priority limit. Based on that:
+
+- Patch 1 skips devices above a memcg limit in the allocation path.
+- Patch 2 sets the limit per cgroup through debugfs, by memcg ID as in
+  /sys/kernel/debug/lru_gen [6].
+
+The effective limit is the lowest one among the cgroup and its
+ancestors (parent 50, child 100 gives 50).
+
+  # swapon -p 100 /dev/nvme0n1p2
+  # swapon -p 50 /dev/sdb2
+  # id=$(stat -c %i /sys/fs/cgroup/batch)
+  # echo "$id 50" > /sys/kernel/debug/swap/memcg_prio_max
+
+/batch now uses only sdb2. "max" (or 32767) removes the limit. A removed
+cgroup is shown as [removed] until deleted by ID.
+
+Known limitations
+=================
+
+- Per-CPU cluster is shared by all memcgs, so an unlimited memcg on the
+  same CPU can use a lower priority cluster left by a limited one.
+  Lian's series [7] fixes this.
+- Limits are in a list walked on each allocation; slow only with many
+  entries. The memcg interface makes it a field check.
+- Reclaim and folio split ignore the limit (mem_cgroup_get_nr_swap_pages()
+  and mem_cgroup_get_folio_swap_margin()). folio_alloc_swap() checks the
+  devices itself for the split; both go to the memcg interface.
+- Only a max priority can be set, no min. So a cgroup cannot use the
+  middle tier while skipping others. will add it if a concrete use case appears.
+
+Future direction
+================
+
+- Introduce the swap tier concept, when a concrete need appears.
+- Move the debugfs limit to the memcg interface, as
+  memory.swap.prio.max.
+
+Testing
+=======
+
+QEMU (KASAN, lockdep, PROVE_RCU) with zram swap devices at priorities
+30, 20 and 10, and memcgs running anonymous memory hogs:
+
+- No limit: swap goes to priority 30 as before; 64K mTHP swap out whole.
+- With a limit: swap goes only to devices within it, falling to lower
+  ones when full. A limit below all devices stops swap-out without
+  hanging. A 64K mTHP with no space within the limit is not split.
+- Parent and child limits: the lowest one applies.
+- debugfs: set, update and remove a limit; bad input is rejected; a
+  removed cgroup is shown as [removed].
+- Stress: swapon/swapoff, swap-out, mkdir/rmdir and limit updates at the
+  same time.
+
+No WARNING/BUG/KASAN/lockdep/RCU reports.
+
+Tool-generated content
+======================
+
+Following Documentation/process/generated-content.rst: I used Claude
+Code (Claude Opus 5.5) and GitHub Copilot CLI (Claude Sonnet 5.5) to
+help write the code, the commit logs and this cover letter, and to run
+the QEMU tests. The design is mine, and I reviewed and tested the
+result.
+
+Change log
+==========
+
+v13
+- Dropped the swap tier abstraction; priorities are used directly [2].
+- debugfs takes a memcg ID like lru_gen, and is renamed to
+  memcg_prio_max, as Barry suggested [6]. Added his Suggested-by to
+  patch 2.
+- Fast path uses the per-CPU cluster if its device is within the limit
+  [8].
+- Sync discard stays within the limit, and a large folio fails with
+  -ENOMEM instead of -E2BIG when no device within the limit has space
+  [8].
+- A cgroup without its own memcg is rejected [9].
+- Writing "max" or 32767 (the highest priority, so no restriction)
+  removes the limit; removing a limit that is not set no longer returns
+  an error [9].
+- Rebased on mm-new 2a1bf643e45a.
+
+Changes up to v12 are in the v12 cover letter [1].
+
+[1] https://lore.kernel.org/linux-mm/20261202084826.2131931-1-youngjun.park@lge.com/
+[2] https://lore.kernel.org/linux-mm/CAGsJ_4x_2NZd84G2ymDmVunM-w0O4bTWNvFzTYonDGpcU937dg@mail.gmail.com/
+[3] https://lore.kernel.org/linux-mm/amDCIl51NoNPL7Op@cmpxchg.org/
+[4] https://lore.kernel.org/linux-mm/amIlqHQ40baRoz3O@cmpxchg.org/
+[5] https://lore.kernel.org/linux-mm/20260916200434.GA5784@cmpxchg.org/
+[6] https://lore.kernel.org/linux-mm/CAGsJ_4wp5Eiz57WOx1kLKTV7ba=mn8Xp0KVpbaH20NooUH1Dxw@mail.gmail.com/
+[7] https://lore.kernel.org/linux-mm/cover.1795439990.git.lianux.mm@gmail.com/
+[8] https://lore.kernel.org/linux-mm/sashiko-outbox-247384@kernel.org/
+[9] https://lore.kernel.org/linux-mm/sashiko-outbox-247385@kernel.org/
+
+Youngjun Park (2):
+  mm: swap: skip swap devices above the memcg max swap priority
+  mm: swap: add debugfs to set memcg max swap priority
+
+ mm/swapfile.c | 219 ++++++++++++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 211 insertions(+), 8 deletions(-)
+
+
+base-commit: 2a1bf643e45aca29e09262f0dcf2bad226ecc664
 -- 
 2.48.1
 
