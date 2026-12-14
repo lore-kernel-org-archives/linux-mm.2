@@ -1,75 +1,75 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0A405606A33A
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 18:39:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DCE0A606A681
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 18:39:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P31stlk+
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZLEUxeR4
 Received: by kanga.kvack.org (Postfix)
-	id CBD4A6B05C3; Mon, 14 Dec 2026 13:39:12 -0500 (EST)
+	id EE0A26B05C0; Mon, 14 Dec 2026 13:39:17 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id C950F6B05C4; Mon, 14 Dec 2026 13:39:12 -0500 (EST)
+	id EB8146B05C1; Mon, 14 Dec 2026 13:39:17 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id BAB156B05C5; Mon, 14 Dec 2026 13:39:12 -0500 (EST)
+	id D810E6B05C4; Mon, 14 Dec 2026 13:39:17 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 985A56B05C3
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 13:39:12 -0500 (EST)
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 29FE56B05C0
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 13:39:17 -0500 (EST)
 Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 0DCB7140490
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 18:39:12 +0000 (UTC)
-X-FDA: 85543450944.30.0C91437
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf03.hostedemail.com (Postfix) with ESMTP id 4FF0420011
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 18:39:10 +0000 (UTC)
-Authentication-Results: imf03.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=P31stlk+;
-	spf=pass (imf03.hostedemail.com: domain of brauner@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=brauner@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id A5A9AC04F8
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 18:39:16 +0000 (UTC)
+X-FDA: 85543451112.30.98B1DDA
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf05.hostedemail.com (Postfix) with ESMTP id E5CE710000D
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 18:39:14 +0000 (UTC)
+Authentication-Results: imf05.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ZLEUxeR4;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf05.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797273550;
-	b=hoYJpRFMTFs9hv9tf9X857bjKhO0D++F4tg6LjJWG8Lzjmb4EUhJYVv4TdDo/nuOk4foXz
-	qHo2ks5Id44ydMiaWnjmO/dKnBnmWWXsU1tl/j2LRfYJtuul9pE1flUayvoKKqOI9qOAMO
-	5CUTiQx7sXy+Ax/iX2JLJl7dtn13iPg=
+	t=1797273555;
+	b=fSx5USZII2BVhOt/tV2vzNMWnq8YsntfrVxve3WYe+E1G/RixUH2YU5YrXddIlxanF4Kvr
+	ZgauFQPNkIXhDzS6hgWv4KPA2VSXrbFoiECIyMXHX16VPMy3ssj5FhayPQNZoVkLDxvFll
+	m2AIKMZ7X7j/yi/wZtJAyuIAwHYPwOs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797273550;
+	s=arc-20220608; t=1797273555;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=mObAVQ2Arny2yyGFw/X9jaLGbIFWRkJIx2FDFHdxNME=;
-	b=QDYQcLiVdFLSWpS4jVxIUbMIHMdF3D34m03B5AWQ/RkxI7ju0fbqjEWpvJQW7iKSCELqQq
-	2JYDRUQBIIAmxXSstIFhy00VyNZZ6FXlZbaKUtBk3jjYQ1XMpHM0CuI8Ux+jc7JywI6hug
-	X3gXGlQokRCAVDRSG/kCihxLO4yu3rU=
+	bh=SiXZJu3suzvqC/N+z/wA7UigHFob8FjlH/RbhxYNh8k=;
+	b=KaHOXqE2BOLlbZN9uVz1sYx7s8bp8DreytevvNs4IStOFjGtzbqk5GvDfC+CuFONtygPiZ
+	pZzYpC513zaV9yZa7O+44IoFlei8tb2gM0vGzccekKhn+CoSYgq0ErAhaQRIXehQYYThaJ
+	36C/wvTRAztaW+iXUJXKolNJDYD9VLY=
 ARC-Authentication-Results: i=1;
-	imf03.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=P31stlk+;
-	spf=pass (imf03.hostedemail.com: domain of brauner@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=brauner@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf05.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ZLEUxeR4;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf05.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id DD9FB6135B;
+	by sea.source.kernel.org (Postfix) with ESMTP id 3C9C440FDB;
+	Mon, 14 Dec 2026 18:39:14 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1ABBA1F01564;
 	Mon, 14 Dec 2026 18:39:09 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63FD71F01568;
-	Mon, 14 Dec 2026 18:39:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797273549;
-	bh=mObAVQ2Arny2yyGFw/X9jaLGbIFWRkJIx2FDFHdxNME=;
+	s=k20260515; t=1797273554;
+	bh=SiXZJu3suzvqC/N+z/wA7UigHFob8FjlH/RbhxYNh8k=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=P31stlk+Hji6r0WZylGLTgMvD83GhXze8LDKw3nj5NZfI1vJ4rqThHPfM5oh3bXeb
-	 kDkUC065akXV/upJB8pX48qL3hJeIhIkFmPt8/whEC1dq4AsOXw6JK+LPaegG17n/9
-	 8wmCWrWwLXvTNZf9Bo4J0lxTuqKxtxwlE7jUwCdaKW/D9jy7vewyQXAi+3qzQjep/U
-	 b2A4yUxSeyUwuSk1Kc9eqhXOHypHD3Jt/k2IGqG2eNFiQzBmR9MslrmzUBi/mhJ4Ui
-	 44apzD0DQY5EPFhNOb51oA5DjydB1VOnS7kqnl102Yp4NNIZtX3F1y52UNV150bAFS
-	 FF3PK7/yNpmiQ==
+	b=ZLEUxeR4tlWhA1xidKAVAngz2ltsTyDzo4QCH3tGZPdW8cKNucgn82eo502OrmE1u
+	 3fMu7ySjG6o5yhWCors+ulGhv/ehDi5ORCkQiHP2ebijVMl2JaZqqkwkkBfJwXLWyY
+	 QasPaGT2aiKOnK54XFbi+rPUPQUCRP6RwlN3Dnqp4YX4LsvY/Xp46LZ9ZFc7MyAWlT
+	 GgCd+uD0DIIj+6VzHnOfF0vDRgCFwMjD7ZQpJHA1efxzuae3Fp9fhe2wuHKVGWCSXy
+	 k0lFLNjhdKC+bNnOs6/AokQn/ooCSxKHY+ZemO6SEjtMgszgt34M8EHG/9FztHlmwx
+	 ZZd3BppDTAGwA==
 From: Christian Brauner <brauner@kernel.org>
-Date: Mon, 14 Dec 2026 19:38:16 +0100
-Subject: [PATCH RFC 03/10] arm64: uaccess: add might_fault() to
+Date: Mon, 14 Dec 2026 19:38:17 +0100
+Subject: [PATCH RFC 04/10] riscv/uaccess: add might_fault() to
  user_access_begin()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-work-lockdep-nofault-v1-3-0c9180dc78a5@kernel.org>
+Message-Id: <20261214-work-lockdep-nofault-v1-4-0c9180dc78a5@kernel.org>
 References: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
 In-Reply-To: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
 To: Peter Zijlstra <peterz@infradead.org>, Jan Kara <jack@suse.cz>, 
@@ -83,34 +83,34 @@ Cc: Josef Bacik <josef@toxicpanda.com>, Chris Mason <mason@kernel.org>,
  bpf@vger.kernel.org, Linus Torvalds <torvalds@linux-foundation.org>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-79e7b
-X-Developer-Signature: v=1; a=openpgp-sha256; l=711; i=brauner@kernel.org;
- h=from:subject:message-id; bh=xm26giZi6WB0G3pLrq+J09zVAlJ0uC/sffZURLDenxY=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrIDet4U9FyjJkRcVMgkdeMNzGUrqfytGUJDapn
- CMZwS0eKaSJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayA3rQAKCRCOsFbVPuyx
- LT/rD/9XjdkAMkH5jlJh47Znv+P8Sg40ecozNsUOuhNraWvdvEwxWmVn1RlHh7owS1U8Lfs7091
- 6W25m/DldWrAFc1OrQ0ezZL4ht8JuhpGlpzNBj2CQjBykl+ZJdEq6oyhx2PBKXcn4YSW8dCn1f6
- DHGrUr9A52PndvlIyR5LgNG2DF6y7xaHvFKx/6P8eexSv5ZhSOIPHNvTEh7txhfXr5M3f0IR+RL
- 6uLygcyR1Hua+L13lToY7/3X8/ddHEARaQeU9HZ5dMQogVyAo+GKBEGTh4+zRPsx55GZ3sz8+Ib
- 2HR/S28PrX8emU1lCUwooQ2mkGrx/XcdDVI4txb5MHuxNuV0QhTcMpCuVy+XSqmWsqSx4Jl2FRW
- UwjOE9gnTeUi8aX+XK27v0Pk21LAS9tGQcYf8GbFgIWLdrv9++tgNIgIY5SVylEGxe8YYZ5G7JN
- 1/3Zn4vWd3T+CExLq9clGgeFOIIyw+lRXt7ZIGGN5GmgjWdOTIQ83xhIu0JbQluw7wAYtHA0YOd
- Eu7nJGOI32kpZLlWYdZdkZQkpD9OiYKdXmnq7vTQzvLVCDt5xsOxZTG28U+ewd3nBMsRPYIUWup
- 7kEHEs3VjAq3XOnJOBuI/oEycgEuzAuK7dPYcbUemoXon9oeCd8LHf722hThMq3piGMxXWX959w
- HaVF4LVJKd/Sn2w==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=712; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=RZ0O4wFzUSGvEQ+PWjCIXWxL3Gnqz4Opp++j4AM71Zw=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrIDevLBHcMlyaJgK+lW9TsTaZOSpHSWEnFxO6V
+ +pDXt6DSiGJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayA3rwAKCRCOsFbVPuyx
+ LXpKEADLi8AmQJnglhvuKTE5RRgMUHP37JcQ/zY1f1Wg46bCN9oYgDfybvagx5107kj/qe0urSJ
+ oCqjl50R/tLb/X3609MIkCpcZ1N1yoEhAyjWyp1teebOAQ/3cTK0C+0JSfoQkgJs9YZsyqzbIhU
+ AhPnSd4Jq8CvZsHP3kaXr3wOK7N7pGsp9SCHdiSNyMEi0KLzktu7n1qS/QlwYcBcYHb54gfLKdH
+ C6IjYOrdFsx7nejJ5n+TIOsc1fu8HtbDSeqlVdx8Hj1FtMJ2GifcQCoCX5xhxUMbcT600dLQ5Hg
+ 2X/VZvpN6CybpkKsMm60f6KuMUl0BpsWu34IZd8wZ5t0vBrS+XS9Np4IYqKTN9njepPFuUCRibo
+ lm371eafwDSzPNP2osKneNknACCYadpz9QprpXokWJOBenDy6ahCRXse29k4enzHadb1qzhyPnD
+ FNt8CALXlrXy6Z7aTfFUNc5zI2vFQrG8l03Cz5vF0nIWb4jCxh/oMbOAdpuDe6pB8jfxrtNNS+H
+ aXnE62p/5YgsWZPMnV7a+CrBvcYx/TlLQnzzkZGSN/7pxgVIgP/6/AR3TJalsE3dmQ9/rW8MroJ
+ kESNuh0tREEclA0LAW5shoUuGvfxdiRIi1jZu/oflhuBIOe0cQcgMSWDPYnDR1UguKLqSdSGUHb
+ Kqxk3kvLoZ45JLA==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
-X-Stat-Signature: 4exnyjggs74g6ud5qs367pti7rs9ppwb
+X-Rspamd-Server: rspam04
 X-Rspam-User:
+X-Rspamd-Queue-Id: E5CE710000D
+X-Stat-Signature: xnj1sun6x6swms3ncqau3bs16mi3jixm
 X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 4FF0420011
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1797273550-744151
-X-HE-Meta: U2FsdGVkX1/pv+0GdDrZkzXpoVQEJoY+8OnutOOX+GjqhbZjy+m8Lvq6nbiLsQGdxTJNfmu80jMT8btnDvftRfC4b80G4Rw2ACWxCQYc6JtLoORJe7KPMonVSzbLPdrTHNrv61ZjoOAP1D3uKKu4tL6h5tfutTxabxt1pfC3T7cj7fvMDEm+ey0PZwJRSfefySmJ93Oj8LrFx9YOY57//9KBItBJE2XvoGDGnxjv2m4Yl1GOYsLRekJCnnZzinaq//6pui8sfZwwZUiS02fJzXKIsod72vSqYy0pWCMT2fXttjC8PC4t+7u9DDlqS1uyfpnYM5E0qEOsC1ECOb3PGo8CoeVqHetxAdMaS5KnXVNtXUWmUod/z6Iq/AcPU6y1d+88kAFpeSkh2+kJ2hvVakw0NmPDPZxPpj9mjS4VEwPZC0mHrvb0FvdylFzqDhaCPeu3TX69iwi/VcyOWD2b4oRK+6DUu6zZjXZlIIf94VU670nDNT0Yea2VPp+jombx9JCas+gvQXcg3ZnyxP+e54vocSKwemffrTKVmCjq6f/SSqsmx4Wa7xMgKacTWaLbNR6W6RZKY4Wu5lm91wV7+gk/3eqZsrfpf07k6ZXP6KtyS6YcmEWgpiLBRnnTzunqZKzUwl8yUXB7nZwinKwj9ydYWpHD4c//ZWDSmdpCv5j5xd/y+eSTQ5L+zSURHP4NW1m0r1qp4JfMfTKo0O+xbfEcK/IAH4RcBmc9iXAsVIrHc+OL0VWQrLWdqf8B68QXAc0gFM/wSbG0VghY09f95RopZ2aV5F7xDQyjtflRskRFJ58LLZM+zeNCSkLANQ1w/Qpxfr71N5Ju1RoKEWrpSdpuq5ec4udBxLeb8C6WIP2GdZ1ds0fVBkp47Y2JOdNC21oDstRLWIDTyaRvbX15yy775MGsEo638D4v7MVRjoV9uWc3E9FlpIbcG5eg3iBdXcARQ1oS0oW1nesu+uV
- /szgw6vf
- HJqunCaKx+iZ+oG75stvMW87qYW0TSbCPwH22qqMDxf3hTtFWwsHFQQNB1TMJgSk6CxhkbVthzdFTe3+EwaV47chjRl7ADDolluR5eaH8Ci7nhQ5Db/dcKo0yCeESurvbdAxLDUheyF36S2RMyHsH1iQqvCO9eeij/jb+RWVKpkytpFpySX5V0WYH6SvEE/DsJF/1Cl1uYpRGVn1Fz/yhbTqoiA3J8AgcIv00uRi12e5VBs3zwn8j8gSn267zpTOcCZrnn40t2Se8oQ6vbyrxvFobBWg1fbtdDSEHA+02B/ZcPbPgEZBTt4MP5Wc8LUZuFfiibK96zAyWoRj7yswfUJ9LeNazjarXVpxLTWPRZHFdw7I6+0eMSOXTvultehQEBMVhGT/laa/y3eJ177fOiOLlwLDonCaHQa0C1y0Jv9/nUDKBg2RN1lTl+mpIR+6BVLfY6eELfJB0aQczA8dxN28TnQZyaEJJWmPJR3uxaLbMU3Nrjyh7jpawj70Ju99lBF5Si19K5mHYLco=
+X-HE-Tag: 1797273554-425321
+X-HE-Meta: U2FsdGVkX1/jYL2Vt2NYbFZf1gT96VVIs2NWK3q21ZsklRinPkRfPos2PfMfHUqdcYAYKf0IZPSvNE6PUG5IqWDzp3AhR3bE49DGUGkq/zE0GRQ3ROnEqTFRLHWufMcJPuIc8L3RX/17XfDeVJLWnWXah8OTot2jIMFntmdDxwsH/9Ea8eiXr0RT7gLqnG0qPkRLnhPY+x4aCzjBf0xMb9sz40Mz7I6rVH8Bxu+rlczzkK9ZQjpzO+qAlzdegGYCe8hZ2I/1+x8MT9uTmWeO6qRw9Ah1yXKRInQom3b+qMkvQXZ+VMd9gRFIC9Krs1+JcZIDSLhkAb8aVPO7TSB0Jm+OQYijKwmc3nsecnpITrhoxQQDV+D71KxawTvFDv6ybsGB0H6O6f9mnY8PHqvFYHg3FKd2aun9QRb9AzpjDB1PBPitZyraoAK/w9VZydU6KPhjwDWZswsrzYO1+gk9Kk5r0qBRr9aW3tjYNuvCER/8tYbqff0dhMlgLbAG7g6dcEau2SeZ6zkdSc09NXISK7gL89EMlEQmauMEPCdm8TihIZNCTwNCTfPYbl6PgL7tSN2PxxPPce0SrDwxNb+k0eBKzs3OMIa5CEBr7d6y3V9dUYKUvQYFbTSP3WSmlyvLgnCV5tgtgQqT3vTw+/TYbL5EbxtY1EyvxVjJUwR2jaHoMgFsryDHbIt9tbegpQtFuuGHjv1msSkKhGrMeH9PIPUqxPzaHhof7XzoIMiIpAg/pV5LsQjaXi2toW82Rp7vPU+eNnQsb9Y8RA0DQ/XfuzAHfMqIXkHNldagEoD7ZP04bzvFmZciFJRtkuB3+92QPG+mBuYRAYhcaTaZexucuDlI6q2tyAXg81lGg9gCMY/bECdyhbMxWOzLAPptDIYDxGHaREHdZDiLnstby9KisgcZl1PicIk+rE3jhYy1yEF1+A8g1dNKawzUwfsusx6f7XasIVrjjPLLzWBTs0g
+ 8NRTBtyC
+ 02HN8mGjd2WNszBsi9xOCt5elgrvG4yCEZ9L7XJkbTHV3W7BjRrM6zTf1YYCOFyZwUVuWnmmxOs9ma7E4GXG45LbS9joh+h2gvDXEK56rntL2ScqRKnoiq4Zw1ZU6Ha9DeYIoixsAKkWTL1UBiiFe7D9CoOhOyGNMafKW7sep25pQsG3KzqasO7acCvX+WdBlsojvEM0i3SEDHZbTm70Ydxi/5iogRPQQejbD2AsxYd4TUkSlSVIQFD4cG+qCpBBD3+Y5BoJk42CZxKsNDvqVqUmcASnpgZyR2+tApa8XFs1uQSAiVirrndqH7y/1bKCiXR3E4UuKfdaPBYr/+mQ6PqCbbEjInp9nzE1RZEMoqfoA5zegx4o8o5csAJpYxSu8hpjs6CcIEW16BHuUgpwHejRxOOFaA0a7txt4JQKicmpiJIFjSN/HGVlKYrnJNGs2pSkTcifLGk6nWqc0SCC1Wg9l/9RPHd3yqU7DwvnWisIg2ZcN+A9312WZlZyNfx1VwxWtztNufdBMsUA=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -124,19 +124,19 @@ accesses that are done with the unsafe accessors.
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- arch/arm64/include/asm/uaccess.h | 1 +
+ arch/riscv/include/asm/uaccess.h | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/arch/arm64/include/asm/uaccess.h b/arch/arm64/include/asm/uaccess.h
-index 9f5bd9c69c24..9f5472dd7e0c 100644
---- a/arch/arm64/include/asm/uaccess.h
-+++ b/arch/arm64/include/asm/uaccess.h
-@@ -415,6 +415,7 @@ static __must_check __always_inline bool user_access_begin(const void __user *pt
+diff --git a/arch/riscv/include/asm/uaccess.h b/arch/riscv/include/asm/uaccess.h
+index 5d4ec15584cf..914c82ce23d0 100644
+--- a/arch/riscv/include/asm/uaccess.h
++++ b/arch/riscv/include/asm/uaccess.h
+@@ -457,6 +457,7 @@ static __must_check __always_inline bool user_access_begin(const void __user *pt
  {
- 	if (unlikely(!access_ok(ptr,len)))
+ 	if (unlikely(!access_ok(ptr, len)))
  		return 0;
 +	might_fault();
- 	uaccess_ttbr0_enable();
+ 	__enable_user_access();
  	return 1;
  }
 
