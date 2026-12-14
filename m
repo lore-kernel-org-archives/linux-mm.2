@@ -1,94 +1,97 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0591B606A31D
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 18:57:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id AACE3606A31D
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 18:58:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=qPluA5B8
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ThtUyk6P
 Received: by kanga.kvack.org (Postfix)
-	id 1E9066B05B4; Mon, 14 Dec 2026 13:57:25 -0500 (EST)
+	id 742C56B05B3; Mon, 14 Dec 2026 13:58:08 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 1C1466B05BE; Mon, 14 Dec 2026 13:57:25 -0500 (EST)
+	id 7196B6B05BF; Mon, 14 Dec 2026 13:58:08 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 0FDA06B05BF; Mon, 14 Dec 2026 13:57:25 -0500 (EST)
+	id 647F46B05C0; Mon, 14 Dec 2026 13:58:08 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id E2FF66B05B4
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 13:57:24 -0500 (EST)
-Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 82F7CA04D6
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 18:57:24 +0000 (UTC)
-X-FDA: 85543496808.10.4AB86BB
+	by kanga.kvack.org (Postfix) with ESMTP id 3FAE86B05B3
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 13:58:08 -0500 (EST)
+Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 9AA2CA04B2
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 18:58:07 +0000 (UTC)
+X-FDA: 85543498614.23.2DE4732
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf12.hostedemail.com (Postfix) with ESMTP id 8C5324000E
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 18:57:22 +0000 (UTC)
-Authentication-Results: imf12.hostedemail.com;
-	dkim=pass header.d=linux-foundation.org header.s=korg header.b=qPluA5B8;
-	dmarc=none;
-	spf=pass (imf12.hostedemail.com: domain of akpm@linux-foundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
+	by imf05.hostedemail.com (Postfix) with ESMTP id D5FCF100008
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 18:58:05 +0000 (UTC)
+Authentication-Results: imf05.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ThtUyk6P;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf05.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797274642;
-	b=smbNOMC5ocTDzKOOcNPFo9k6RDJ9F3M0JhTRjBTnfLA9naXbOAIwLiEdm4nkFqvziUiJcj
-	jp95mgwvKFC1OwicVbbRiSxG46mxv1U/uC63qeI6muPEuXGfHoh9PWwZOVwGJo2rdpnTI8
-	S1/XxP++e+gwKSuta4agFg4o/uNVeY0=
+	t=1797274686;
+	b=s32AGD8w+N4Fl7YwbRbJHwXSfPDnp8thMafcYPrCQv2P+QYhhJEXEZpwST9jOzmf9WvXNL
+	DSCbrqA3i3rVuDCzJ/4unnzTxF0Q7wmeSFSrR3oE8Lw85gpga2dDtgYPYbNg/FEOC6YLXZ
+	0WVVLbuKrEEyjLGPceeTpcj57VCSocI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797274642;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797274686;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=R7TcJs5IyuNps+XU0R5cN8KLxkla2EDRjmz/WpWHgNc=;
-	b=ja8jv1qGwvw1n3KsLrfDV8Th0EX/l8qN6GJau4d0GyybKYWdzNx1BpWqWS4s3irYRroH0r
-	Ec1TBAK1jX02z5R1NRB1M6nctGfA0bFCP0NsE3ENvnx7+7LN4jLxngAgsznjxL3NAQ3uGG
-	FantB3LKIwotWi5EhfSECDjYGidxjK8=
+	bh=YFY0cpXqgOwztD+QbFUtMADZE8QSBAIlWjJzK0A9XAg=;
+	b=CMWrbGGhBbz6as3rBMb/T8YyoTQ6eAvw5axFez8rQxgAn7qRmEToR7J9zJQnNT/7KF5/Pc
+	aJSklZPp8mTo87bmx1YZyjZIm9QCqWs+6saMkDuzxddbe6gUdIG1aVP69ayKXW261vHvXM
+	26lgdRe0wcO5uTO449xnFNc3nP5qGBg=
 ARC-Authentication-Results: i=1;
-	imf12.hostedemail.com;
-	dkim=pass header.d=linux-foundation.org header.s=korg header.b=qPluA5B8;
-	dmarc=none;
-	spf=pass (imf12.hostedemail.com: domain of akpm@linux-foundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
+	imf05.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ThtUyk6P;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf05.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id B0C4641F3A;
-	Mon, 14 Dec 2026 18:57:21 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A6371F00936;
-	Mon, 14 Dec 2026 18:57:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797274641;
-	bh=R7TcJs5IyuNps+XU0R5cN8KLxkla2EDRjmz/WpWHgNc=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=qPluA5B8Bj5StW3EZtbPr/IEFqKANbnGhjmHhzqaeqM9yQew+zcAkMqCj4p7bVrX2
-	 hr0cUhP42bxz38QobDO+c6IBYhPybXWcO1yYT2hW8J1RA+uZbXnabYB9uVD1o71UN8
-	 B1P+3OJL/teyQDbDgRBTqeYLFkMnAA8tvybtO/wA=
-Date: Mon, 14 Dec 2026 10:57:20 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: Heiko Carstens <hca@linux.ibm.com>
-Cc: David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
- Uladzislau Rezki <urezki@gmail.com>, Mike Rapoport <rppt@kernel.org>,
- Alexander Gordeev <agordeev@linux.ibm.com>, Vasily Gorbik
- <gor@linux.ibm.com>, Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- linux-s390@vger.kernel.org
-Subject: Re: [PATCH v2] mm/vmalloc: Acquire init_mm read lock in
- vread_iter()
-Message-Id: <20261214105720.8bba26739b704f6482180ecd@linux-foundation.org>
-In-Reply-To: <20261214183458.976462-1-hca@linux.ibm.com>
-References: <20261214183458.976462-1-hca@linux.ibm.com>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	by sea.source.kernel.org (Postfix) with ESMTP id 319C541571;
+	Mon, 14 Dec 2026 18:58:05 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 601011F00936;
+	Mon, 14 Dec 2026 18:58:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797274685;
+	bh=YFY0cpXqgOwztD+QbFUtMADZE8QSBAIlWjJzK0A9XAg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ThtUyk6Pwzq5nev+/eTU9dzpjAUY6PB3QHz9wjBDBRK8tpIxt+D20DqvwM4SDG67X
+	 SIeHwIm1mASq9AS9ZM4tYW9A0gDWjmclvt1J2CssXCJukcfEN9gYsKBBtD81jEPaC4
+	 B/E8041DkSFYlm6ja6Br/5fD0TYCgUUwj2qIMoGMzl9r3WGPZQCnPMk65ri0Co6B+7
+	 35X8MGRDz2BN/1YyLnyakmXasfcYSIIXaO412b/BbNW6pwO8OiBPg5Ck+RtKg4Ht2B
+	 k2MknrUO9F8eqYSLta3BONlqNXDi0oKNme0v0sch0w1VTCRA4C1k0qZB4Rph5B56Xr
+	 Zx8zTzS6VO48w==
+Message-ID: <sashiko-outbox-269315@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH RFC 10/10] namespace: don't allow page faults under
+ namespace_sem
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Christian Brauner" <brauner@kernel.org>, "Peter Zijlstra" <peterz@infradead.org>, "Jan
+ Kara" <jack@suse.cz>
+Cc: "Josef Bacik" <josef@toxicpanda.com>, "Chris Mason" <mason@kernel.org>, "Thomas
+ Gleixner" <tglx@kernel.org>, x86@kernel.org, linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, "David
+ Hildenbrand" <david@kernel.org>, "Michal Hocko" <mhocko@suse.com>, "Alexander
+ Viro" <viro@zeniv.linux.org.uk>, bpf@vger.kernel.org, "Linus Torvalds" <torvalds@linux-foundation.org>, linux-kernel@vger.kernel.org
+In-Reply-To: <20261214-work-lockdep-nofault-v1-10-0c9180dc78a5@kernel.org>
+References: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
+ <20261214-work-lockdep-nofault-v1-10-0c9180dc78a5@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: gx7biqgp4j1384maa99er9jg8djqnm75
-X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,NICE_REPLY_A,SPF_HELO_PASS,SPF_PASS autolearn=no
+MIME-Version: 1.0
+Date: Mon, 14 Dec 2026 18:58:03 +0000
+X-Stat-Signature: g81y1rr36j3n1u68u68sdpk9mjq3rebf
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Rspam-User:
 X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 8C5324000E
-X-HE-Tag: 1797274642-74286
-X-HE-Meta: U2FsdGVkX1+tHKEkux1FV73pJvUBtDeXPGGb5GRfelFan8glBZUB3hTk5Ovxo/spRICh6M859p9YJSsOcRyxukTeCnFs5+tjBkbyVdtGRgD7bXQAifd+VWCkbevCXg0A4tPtqJZTHU3X7HYv5r5c5RL3ksBNOotVfrWymbDI4RiqQs5rpwwYKM7KIhw1WrjPM6WuBOx39gi1l8ucL/dw5iSfs3bBoWdXx2YbXBn7rdvp9QdKNx/MKr+hpsZfbNmtN0gr0ZZHmb5QZmnYLOFapNxDSIZLFdqddPivOePLAyY1ZHDIGWQc+qhhW7UOCpaCZkOUMsEa27AC5x7drAQM1oXnWKvwFzqgLginmK4x8qAipDl/mAVX9ENY7JvKWL/JcrQz2KcZDsJHuRLCVuEtddIJgDeaee66GQpkK+fYJAPytmCRPXk6g4/WdSlk4dCz7S0isT8FKRHFTLqGWE5vfooP7WxdPZdxf8Lqr8JwmnNgl9R1Mu9NHAu9Qj4YhuOc9dmsbxHFsg0HOdlCweuo+4QXqAZRZLBpIHwsuPHkKQC1QdDgIiTC9V08kEeyYmOV3aYnG1cLYLzwADCGIlfU9MvKPNqNPwMLgSI9L8GE5EMNWg2RamdJtyvivYBKRl0y+RS04yVTg/zThCQQzoHfadVkbNr6ArRLpcYDaDodFF9BnNLmTsB2cdbfQEiWmHPLsfdo8EJzGzq4w/EX5mDqqR+e4hlxchTNPeO+GPzERce72R+CpJ7gXbtAvgM2IpaHmjzqucbluwAMkD1vBXRFJtx4IPCqCsN/mWhRwWqM54xp9cvkAJdKhHQm2D5GwXgUEdxfjzneNZqn+SGI8mTs6xboykw1c1D9LgAf6PakB+oc/Az8ZNpO9b3Ux32SftlllYvmPn8uPkO39YLZzCGvM71c+jLHJYOuCjlx2gIXlq/mSVqmwLxyRGtA4bfxEAZFqBBPYNoBEG1hQmQdddo
- vOkpk+Nt
- aBOhpXB2BdbvvTA7dDVZMwIWWPSLEZ51ckGyTu+e1Uw301yqEiMi3Coin3FCkVpSF6Dewbi7i/fG1bQX9A7ly0O7eiFriI9Hy+h1sSQJCbdGM5NiB01AW4EoiA4dwn61KDA8LIYrhyAufzAN4xCsPCqJPF82o+rMwvyo6991Xs0ucghicSRtnEXxEau9YbAhO5TVNwY7pW6620NReTRZDSO2xOrvnaOg0oxLJWYqqdGQFzva6NNIaamAmbl4JLEZfvKfI23ZqL0TEHmwEEJRZHZKpH3kUGPFRBFpuejIVdLFvYyPobe/A+eCjqAq9DTyxNmg6AE6jqIFuodgLCtvf5Hvhi0C54Xzv38bhK/51/cn39pPclhX4FroP9TsGSg3WYcnkdAtcRvrc6ROe8x4dUoW1/tVwWnl/Og4gucYYGe3KyevhNIGRz9hpS1BAlxSIFrDZGEdfPsCP11pmxKZPszcVe5P6GcPH96u6roEgfiVf24ceRwr4cP35l/SujB142z5C9QuiRoe/uoz5bCIoN4mivQ==
+X-Rspamd-Queue-Id: D5FCF100008
+X-HE-Tag: 1797274685-686240
+X-HE-Meta: U2FsdGVkX18TIMwWX152IBzu/VKiuEP9qqFXoGQUc3eu/ADKOevkHXmiDfaxZrklKW7w/hX7EjegZMgtWxVfVaiUyecT2j9Mx3MyykW+APIZgBFYB12qbpdxt9iDOyau6BsrL6vmEeZLybOfta/Oxhvjgkwva6gTwqL9q8aMy9r/ekxIMZxgJrXT/NDYaK+Y1YouZH71I9XPIEPzFXroBY+3qXd9mnc1v/6RfF2Z158sx+nvJg2moIYG5Bd5ZjpSD9EP4bK/dBgEGvD2puxTlLj4jxt5y4NjYiI/Jnms63hDgtfJxfeDx9YNDVM3Pgn25o40lWvN8RJu7TAzhvpUvCH2YxU8alc2xg45IZhRI+EpM6xn9qH1DRaWOMSEG+uzCyy2W08GWPzjwuvLuv3WVfn2vU3cbWSlwEWd4jwf8oodDi6aGcwxg5i/jTiEhdXfyWaPQsMqb4GRejQQ2Uoqo1OuG5cUgHigPe3nrnu7QsZuoqk3AjLjI58d8ZUUFhxShVNIiYZYx42hn/EmWOkaUWBmLEX9+0nzgSpJ0V0tND77laXTQf0fBgs4PFxWcUUDBtMhr2in6+AKFZZwd9haOYPJRokHL8YhJoUV0+D+ok3ZeRj8HTnmkEvOvPq/wMefQLRmaWxxjEPWgk9opsdKgGSKIX4Dx5/NC7XqxZL6P0Mvi7A6o1AVxFg7MdKjt+rBkTPWy+7266WT7sw0i6ll8/bezgEknOXPS1yVVdvvXfRjy3hyghoG8cLlRgPK+6aFd7Z5c1Xk4Kvenjr1DYJ7E+357t/41iksVvmxHEOZSjYqKjiHJc75RMAp655abdGYGDWFpRZYgsSEY8uzEJ6eNASAnbI3lcwv7oSvNegIzamby9nSDXZjEMIupm9t3okVcYxIugMvnbnGeiE//4xgnP38wN0K+c82/sjCH7aehIO9OpaAJBjpSpMMHPhF+jqIBySO8bOWVTgqJy3GIGt
+ wK2z/QS6
+ b5K0BiuepRxI0fDx9t/Q92AYpsgeRmKdq1UV7b78oAtLQGmmyH6nFi/JyknyHLRMib8BSoC1ea+/5K9xoShKWZItOGftC+bJv82qDuiPx+9ve0HTS2p2cL5U2wowiFmzXHSiMhcnfN6LQhKgAh7NHSx3scxzol/HRbcyv1Lgh1gIBptPD618Gh3HeuGXZ67Hurgxb9LOYzm24LklJ92IHiKi/b+LVxnFZYbavtldh6yDPxuk4EmctqtgbWu1IbfPYP4o3x5p7vA3XNMQYqpG9b8p6NqJVAST1dsM1lcNb8VuRGn0zyQsRPECCgUG77jNlOoFWm4U65mwvdth/oPmPay5vtB5MYor78jeCU2yfWuZBSvmWw3Mk8UnOA+YwQZka6c4OyfWmYLqjuKK/l63Ye+ChQ+j1IIJvgtNOSqbZ9xhnQEOEyOAYJPopkZbudIKPze3vK3lw+R51xQ4IAgHa+l/sewxSaHJ8lVmIKdMUZ2SZ83WTKBKgDHDiBmLvNCnYUouw29O1YiL7UdOcYaqPnFiXwj8spHr9LYT/JADbG75mVOXuXtO171C/0gQG9PTmFqKsvU2hw1UqoSK+d7KmLkRolb0BkFrgFvJC/wSBTyVVaU0qXVftcVfdoczdXF3JPcKz/9QvWxRq3hjP4fIy52wXZvcEETiMzLDXoBN132BjPbFQD5s2CJXc4pq//BKq33pxr/u7S34AKtsfTQMhZbPyeq3zBDrNbkqPNl3z0oMJpB+a04rJiJ1sRuWXXzIhIxCbHMGNycTd5xQ4X3AbfRBUuwn1GfQ7hqwe/gczuGepGFG7xKMRtKe1eSI2RQwBrGa7
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -97,54 +100,76 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 14 Dec 2026 19:34:58 +0100 Heiko Carstens <hca@linux.ibm.com> wrote:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] fs/namespace: lockdep_set_nofault() splats on sleepable BPF
+  LSM hooks
+- [Low] fs/namespace: nofault namespace_sem splats on
+  btrfs_search_slot() tracing
+--
 
-> Reading /proc/kcore calls vread_iter(), which walks kernel page tables
-> via vmalloc_to_page() -> __vmalloc_to_page() without holding any lock.
-> 
-> Concurrent page table modifications, e.g. via set_memory(), can lead to
-> use-after-free races when page tables are collapsed / freed.
-> 
-> This was reported by Sashiko [1] on a patch series which enables large
-> vmalloc mappings for s390:
+commit 0631a39e9f5a74cd05766effda3cbfb6b80da3c2
+Author: Christian Brauner <brauner@kernel.org>
 
-Seems this also affects x86:
+namespace: don't allow page faults under namespace_sem
 
-"A race needs a concurrent set_memory_rox(), such as a BPF program pack
-or a module load, to collapse a vmalloc range while someone reads
-/proc/kcore"
+This commit marks namespace_sem with lockdep_set_nofault() in mnt_init()
+so lockdep catches page faults taken while namespace_sem is held.
 
+> diff --git a/fs/namespace.c b/fs/namespace.c
+> index 25e196c051263..7f15b4f206f4d 100644
+> --- a/fs/namespace.c
+> +++ b/fs/namespace.c
+> @@ -6481,6 +6481,8 @@ void __init mnt_init(void)
+>  {
+>  	int err;
+> =20
+> +	lockdep_set_nofault(&namespace_sem);
+> +
+>  	mnt_cache =3D kmem_cache_create("mnt_cache", sizeof(struct mount),
+>  			0, SLAB_HWCACHE_ALIGN|SLAB_PANIC|SLAB_ACCOUNT, NULL);
 
-> "
-> __set_memory() holds only init_mm.mmap_lock, while /proc/kcore reads
-> live vmalloc and module areas through read_kcore_iter() -> vread_iter()
-> -> aligned_vread_iter() -> vmalloc_to_page() without taking
-> init_mm.mmap_lock.  Live initialized areas such as BPF program packs
-> (alloc_new_pack()) call set_memory_rox() while visible to vread_iter().
-> 
-> CPU0 (set_memory_rox)              CPU1 (/proc/kcore)
-> __set_memory()                     read_kcore_iter() -> vread_iter()
->   mmap_write_lock(&init_mm)          aligned_vread_iter()
->   ...                                  __vmalloc_to_page()
->   collapse_pmd_page()                    pmd = pmd_offset(pud, addr)
->                                          ptep = pte_offset_kernel(pmd, addr)
->     pmdp_replace_kernel(pmdp, ...)
->     vmem_pte_free(pmd_deref(old))
->                                          pte = ptep_get(ptep)
->                                            <-- use-after-free
-> "
-> 
-> Address this by acquiring the mmap read lock of init_mm in vread_iter().
-> This pairs with the write lock held in the page table collapse paths (e.g.
-> cpa_collapse_large_pages()), similar to what x86 __text_poke() does via
-> poke_vmalloc_pages() when walking vmalloc pages.
-> 
-> [1] https://lore.kernel.org/all/sashiko-outbox-252751@kernel.org/
-> 
-> Fixes: 41d88484c71c ("x86/mm/pat: restore large ROX pages after fragmentation")
+[Severity: Medium]
+Will lockdep_set_nofault(&namespace_sem) trigger a lockdep splat on any
+sleepable bpf lsm program attached to sb_statfs or sb_show_options, even
+when the program does not read user memory?
 
-I'm thinking no cc:stable.  Race is tiny and /proc/kcore is 0400 and
-requires CAP_SYS_RAWIO.
+Both hooks remain in sleepable_lsm_hooks and run under namespace_sem,
+such as in do_statmount() -> security_sb_statfs().  On entry,
+__bpf_prog_enter_sleepable_recur() and __bpf_prog_enter_sleepable()
+unconditionally call might_fault() before running the program:
 
+kernel/bpf/trampoline.c:__bpf_prog_enter_sleepable_recur() {
+	...
+	rcu_read_lock_trace();
+	migrate_disable();
+	might_fault();
+	...
+}
 
+__might_fault() calls might_lock_read(&current->mm->mmap_lock), so even a
+sleepable program that never touches user memory will hit an invalid wait
+context splat and disable lockdep, contradicting the commit message.
+
+[Severity: Low]
+Can sleepable bpf tracing programs attached to btrfs_search_slot() also
+trigger a lockdep wait-context splat under namespace_sem?
+
+Reading /proc/<pid>/mounts or calling statmount() on a non-top-level
+btrfs subvolume holds namespace_sem across btrfs_show_options() ->
+btrfs_get_subvol_name_from_objectid() -> btrfs_search_backwards() ->
+btrfs_search_slot().
+
+Because btrfs_search_slot() is in the error-injection list and not in
+btf_non_sleepable_error_inject, check_attach_sleepable() allows sleepable
+tracing programs to attach to it.
+
+Entering the sleepable trampoline calls might_fault(), which triggers an
+invalid wait context splat and disables lockdep; those programs can also
+call faulting helpers like bpf_copy_from_user() while namespace_sem is
+held.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-work-lockd=
+ep-nofault-v1-0-0c9180dc78a5@kernel.org?part=3D10
 
