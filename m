@@ -1,74 +1,74 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 220C1606A31D
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 18:39:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0B2C0606A324
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 18:39:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k3z/ThcI
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Moio3WQu
 Received: by kanga.kvack.org (Postfix)
-	id 03C706B05CE; Mon, 14 Dec 2026 13:39:36 -0500 (EST)
+	id 9179D6B05D0; Mon, 14 Dec 2026 13:39:40 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 0135C6B05CF; Mon, 14 Dec 2026 13:39:35 -0500 (EST)
+	id 8C61B6B05D4; Mon, 14 Dec 2026 13:39:40 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E1F146B05D0; Mon, 14 Dec 2026 13:39:35 -0500 (EST)
+	id 78EE76B05D3; Mon, 14 Dec 2026 13:39:40 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id C688C6B05CE
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 13:39:35 -0500 (EST)
-Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 5ECCE1C3C65
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 18:39:35 +0000 (UTC)
-X-FDA: 85543451910.21.8A59F62
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf06.hostedemail.com (Postfix) with ESMTP id 8D3C218000E
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 18:39:33 +0000 (UTC)
-Authentication-Results: imf06.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="k3z/ThcI";
-	spf=pass (imf06.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id 07C7D6B05CF
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 13:39:39 -0500 (EST)
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 926AF1604A1
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 18:39:39 +0000 (UTC)
+X-FDA: 85543452078.07.3F18208
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf10.hostedemail.com (Postfix) with ESMTP id C05D8C0019
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 18:39:37 +0000 (UTC)
+Authentication-Results: imf10.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Moio3WQu;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf10.hostedemail.com: domain of brauner@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=brauner@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797273573;
-	b=dBhSPPxf2uZ8pTSm7lm493F7JsxbfFukrbdmdACjK3Be26SQQVU2rekxi6ckhUN2tjxMV3
-	iifFZVOZfG4wbtBOILoyBKQPDBTiJP6ZkybuqRBjgxLh9faUYSLX/YJ5a/pI4xqY1N7/iw
-	wHdf7F9wEQEgoodzBQk7z6c8PDUhoT0=
+	t=1797273577;
+	b=xfW4Ke21P9qLY8DHELZaLx2gwZ9dFTrvbHO0Rgnnw0lntAbNShyhYQeA1lAf6nL5oKlGj9
+	WCywG7PKyB9jtePsUV1xSTBb/1cPNLvnR9DOxPKHKaprKzPaXdgt16VQpCoXMeX8WWTAoi
+	LjryInwCpU5CfgmmRHTuZvm1subcApo=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797273573;
+	s=arc-20220608; t=1797273577;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=xQjxCMceSRQB0JNxkEqN916qTMK7NOQZmUaObf2xaMA=;
-	b=QAQ/Sp/rQ5e9+w3ir75WaOq5v8zzo1hgl4K1S3ZvAOWxZx2dOje4DCVGEQo3H+k9liBz2S
-	JLhjmRWeHy+tq9HFzF1gu/JI4pHPAPzJ3+bQNy9qiJ2LdoSy05ypwYuaib6IDMkJ+hN6yk
-	jW/kEDRJyowC2i8IHR4jCQIqyGmuKZc=
+	bh=eoLgawF6+9TCKCq03cFe5BeOw9mayPIUGtHYhMgFFbs=;
+	b=XrykRuaK/fMrTlEK63VMKJqo5a9AMz9Jro68dDIdJ/AXZPIfPcGTRGo/d78lYND/fOymaF
+	XNdn6mjGmMAlGjDin7sCQJyPOmWVC8fI8UMrlkjm9GP4CUMBHzGQb/zJVD1hGiNjp422UQ
+	49LsnZE15fQCdCg8Jea80tY6beHFZz4=
 ARC-Authentication-Results: i=1;
-	imf06.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="k3z/ThcI";
-	spf=pass (imf06.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf10.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Moio3WQu;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf10.hostedemail.com: domain of brauner@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=brauner@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id CFAE141290;
-	Mon, 14 Dec 2026 18:39:32 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3011B1F00936;
-	Mon, 14 Dec 2026 18:39:28 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 5EC7A62376;
+	Mon, 14 Dec 2026 18:39:37 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CB121F01569;
+	Mon, 14 Dec 2026 18:39:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797273572;
-	bh=xQjxCMceSRQB0JNxkEqN916qTMK7NOQZmUaObf2xaMA=;
+	s=k20260515; t=1797273577;
+	bh=eoLgawF6+9TCKCq03cFe5BeOw9mayPIUGtHYhMgFFbs=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=k3z/ThcItSbKQtVmYCPhzcfXk+uyhvBB++WhKUazRqbG33p5FeaP030JGIWX5wE0K
-	 aZAMwlzIJyCvIgeG4fea+VZW8pHaPDoz5oICC+XF+EdjceoykFv8uCCXmJ7Mm2TvHT
-	 zGpzG9Tb7D5LF+zMjjDBeXPYPgSDtrgUQx0KJwHp77CSDbIbbKIH6FD4yPFD88kDP/
-	 vMVlH66ju1WbY07qIO6EJx09C2sblNeJWw2FJ9Nuhkju4uUccnXgSb5CPxppmO5tWW
-	 Fq8QnY65h+n+KW2MxAl+zo62BW00sy6p39FGHjzLZwmXNqqUyKegv0bX+x8bqCD2EF
-	 KMCepJyLlEHnQ==
+	b=Moio3WQujCG5jqwZIQTiq7yMn6XQriRzMXZot31x2zC+yiAJ8YeoCFyWccNhLSrVs
+	 nXH4FR4qtZXqwPPkugL2lOV+y4ekG+LUluMARSSOG3+zUIN5AtrdCAds0ADMn8tzzA
+	 2jOPWYUx2ImWGDP4K5BpYauT/LIClBFbN+EZhyGIXJI1/Ql9ebx12IdwotlVSGmHTc
+	 mEPdDtre4FiIIdvVm1CC+hXSqT/7V+oyaDc9/jbcc1eAMxUA3lVrMyLPg0z8sG5bO/
+	 Q8ePJVMzIaeTJXVkY4HSIBPoFxRtpbLBKO1JW8L3vGSE1OQwA0vj67zQrI3IsetmG3
+	 2z/dqXZc38EUQ==
 From: Christian Brauner <brauner@kernel.org>
-Date: Mon, 14 Dec 2026 19:38:21 +0100
-Subject: [PATCH RFC 08/10] mm: give mmap_lock the page fault wait type
+Date: Mon, 14 Dec 2026 19:38:22 +0100
+Subject: [PATCH RFC 09/10] lockdep/selftests: test the page fault wait type
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-work-lockdep-nofault-v1-8-0c9180dc78a5@kernel.org>
+Message-Id: <20261214-work-lockdep-nofault-v1-9-0c9180dc78a5@kernel.org>
 References: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
 In-Reply-To: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
 To: Peter Zijlstra <peterz@infradead.org>, Jan Kara <jack@suse.cz>, 
@@ -82,34 +82,34 @@ Cc: Josef Bacik <josef@toxicpanda.com>, Chris Mason <mason@kernel.org>,
  bpf@vger.kernel.org, Linus Torvalds <torvalds@linux-foundation.org>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-79e7b
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1023; i=brauner@kernel.org;
- h=from:subject:message-id; bh=nkZtUlzQ7tVh4uMAJ7AnlOOhomRKTAeuInDhI9hnRcY=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrIDe1nEo8IBHx9+Hon962YPiNMP77bHlQoG+yv
- v643GGBUniJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayA3tQAKCRCOsFbVPuyx
- LV2tD/93t2ORdKSBvaUs1Q4AtmQEZJ0QyIAmEWOzAgbEhEyOyo1zz1ARlyT71b3uChm1NxYxnLY
- E7jEYfmXdUXtXnsoQAq1XcMeY2gY2/rRWTVC1XKFz2H0Wlfh3Z9FrcpAfDYOPhvbOhlvIErFJs6
- A0HP7BBdc+Tcf59i00SbxaaTNgzE3FBieOA6dZevaoWqUoZO7f9s9Xw32ZEhKPcOoAWI3aAg1bG
- YSqw2LXt2VAXhoJOHuAAbWPCiQ5HDeH3tF7a+bcDxQaHujuKp02zBGLOX4+M7AHfxzQr2m3+NmI
- xzyzixz6tTOc04usZq1aVmc6carGioX1hh4YuaZ2VYV1SXiadXCejNelujPqz9xuyzb+BWWDM04
- RjuyZsxaZyORKdMenWE8NARLzuENYg8pIGoPvLWkARTIeQoaj2n/C6Jk2QUX2RXgg0haq5QLb6Z
- cjooy70i6bwkpQjFkEikvibpklCxQ+xyUhWEeBhD3L6Jiq0Wh2LR84CSX60iA71kBzbQt4jwnwK
- GjJ81e++OZEUHkTVGl8WwVCHLe9oSspMoZoFVcoJ2lj1lt1Hf4rdB3ZVFoNHhkA4JssA1X7d+ZH
- h/C1y2IVjHhlNSb52OkzA4gRQCsVQZqcKoxJnVUr+XabPX5Fz9pt3b+1VTWJoSq+JV5u3uY6/Tn
- YhKSdtUEMvkjLkQ==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5448; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=mwtuXjxR2cY1oCiXWDtyDKLXGNtECM4d4HsJul8SIZ4=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrIDe3YNw4lFI2uslZY91JYcgsWzQY/XwSYXwT/
+ 20/lJpZWGuJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayA3twAKCRCOsFbVPuyx
+ LQ+OD/4s2tRYmWp4ltPFuVulJktjtA6BJmVuLWDF6jAJ3c3HzeVR1V3rhPeYr5p2Qg57Eg4zy5y
+ tt6VLWT0iOAuyQqvT/ZrVeLuYRJaq30YVbBxOfIHin9wcW5vWGL9mD/NL6KG+xTeR6wsiMgEjPv
+ XPVKfo/jPIh32sn9jKMs8MPcb9IhSf2Qk3LZOZ7LrEDF+5+d4wcLl+iEqf9bo5ei8kdx2HOuGYl
+ 43/dr6AQmFhMXj2jT2+bObm1m3SYdbj6UWCEdZekZWdwnVlpq66QESJz064f5A7CZjE8QozOryj
+ Hq+yhaZaAbeQcPhiasU1mxgCtZP4lJiWdvOA69+ANzIJLnXxahYI++cjydyr2HhKiVE1r9sL2mo
+ 9x+MbFlmsEL+HezqgSDz2Xozu3RO6Wy6c/j5pkJkYUCtTG95thye4o2eKL5wW+Bn3rriYWCk3UT
+ QhqEEZtne9WtoCYuDiLzVWAh2uC1oycLwZKFSbUjok8/NpAULNqy7ezEUNtJnn2cXd5eH/jSU/h
+ Vfh/Ho8vooo9AjrDnbvaQMhjQ1f1VQXK0LGzw/N2sCf45UtL7na7aZ62QAymVkFlN7IUJQExrpu
+ UGqBwT+0kE01AK6fDE/SSe2ltWD7YrYk1hvAKRTl5/0fZ6y2ivdTJK4wuqkL0vhtS1ps7zQzEM8
+ TAKRUMTxDuTppZw==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
-X-Stat-Signature: dmnw48xesp7cmf8msdibgqzkosgyk33s
+X-Rspamd-Queue-Id: C05D8C0019
+X-Stat-Signature: 1hkdji4stwi5b7rt5qys3bwrb7jc3smn
 X-Rspam-User:
-X-Rspamd-Queue-Id: 8D3C218000E
-X-Rspamd-Server: rspam09
 X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797273573-873543
-X-HE-Meta: U2FsdGVkX18W90cO0YC1KpzV7c2foGdCZK2xwzaw+JxOs+2o9JgHhGCwXrcG6cInIqpmOwc1QT/24+pfuZNzl7lVV3s0XFahYMWL5yf7swjn3pKi4yZnr4jY97EzudSDYvHFpHJmkD5mJ14QHfeWlF71prtPeXwCETii3Gox4ltGCWykiF7pLaROH6SW99frqWdPdNKDVuQ6fjxBra3bmlw8cyPAs0tPtnGXeQZyFvOfI5gNw75Yw0tGqZgEHwQxDI7jJZG+/LryF3OMAy0JTJC0WKszts5FdzKz5JOxRLMIIBGx5E7Gv+qvN2tXoe+gjFkWK+4ct+RBSH6LmdD4xlBgoHBKfA3M+YGhYuiCpOATtGbeGHqkb/X1AiPBXv8xgDza78/8mvikYJjY+GxOCmwRoq3UhMGrkgm4LF/hUpbzMXyu6QgPQ9Uce0bHoRuXhHemNjQ0pM1EAsOVOBj8HLjFEzlbk1f3fpqJYjFxwIoZCa7BepYFh1PvvkHHxOa5tMe308NTsLPNuRg6eeOnFxCwkFGaSBoz4CX69E5rIbJLSqibBF3pFR7hdY6yBFrdI4ulGMbTtMylGyVdrQIffqgdTnuRViSAcel4cYn/uuoGt8zjFqmpCptlZRJRqcUdQBiCj3uEQ2qOgGjkzqCcISVqCpdjAQx0fYoo0JtUQGvGaCO5z8mgeY1FKLaJmOykw6oFOIQ3ZOpMz/Y2SmnCK4OaNdbUXedowyIirWVX1TxqXd1WKNQLN5pLHL8xILGgyGxjJuLqLv/rKrCtPhPSXU7R1DhmTHVBS3kmnNWZHBHY5rSTzn1QPCh9oWmcSigwKNggIExJBAXFS/ikj3NefLHHQZas2CWXZtGBPC2Mx9Qdch0S1mlkIQksqoP2bDvgs1uTXHBLWxWG7dgLa57t9VxyS3M+TfdD120Xfz85YB4Ph9s/OrvgE21aTjWH0KQQopxNalXByWSC4TinMcD
- J8eB3pG3
- GMb0XJj2j6mynnG9llpJiKeG2xo9ELfqqzvMnuIgmQVG3wziqT3OFYBizaRIYZoMBYm5k0liiaubc7oTBUk4Z5tn2v3Rk2udT2YTgMHRbjwABuC0R/rPSToXRD/z/6Fjc1mOiqu9hjBYhmHb35nWByJi0ijekJAQ/rHx/+hH9B4+n+C7yFN1YLzSVHF0ysQcoAYh+BQzXteQsXILLC1CThjCM00DaZK3475ulj6HFCplW16YuhiqNNNSX4pW4mXCCBIyfCH8vLsrmKvIF3I/uCiljCwjaqTKcfRZNg1dmQ6skZ7/B+09asuR72dOWqJFWMQmCLlct9OMpK+M3wSfifFFeRwoVF4VtOFDqtY+Zs3msUTZW85sexPLr9kcKLtsI/BEnPhLNiQucygblrC3Q5i/iA2jg5Fv0sj9s8SshCjvSYUYyuvoJ7lkZeq2N8YtEHRbCAEvAHxobm9eJgoVMgGB5lJnzlPz07AtzH6nuQufecZ0LwEeK8khjRb8wdZZaOiVjEp9nxnyUcbg=
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1797273577-149739
+X-HE-Meta: U2FsdGVkX1+Fge1SBvN4bdYN1EBklYTVG50wfGPAbNjdM2nDu5PZDxTe8leshRqWkCRo6D4BCSyfb4XLEIDRvtrE6sJtp7feYXK4ssJpjT8Pd9tVnajV5EejEOx4S4vuucxH5VEwajoP+zYzTBntiSX4YAF5uu/JMP1bYizFNJiDzV9SnkSEFVxCledDYPiPET35oXMvEZhbkANb6HNvh2Pf3OksWETmXwK99I33ur67uXbz0lKqGDctmaR4LRTafUimhTEPy1n1dUS3apyC4SMKIdkzA3uiUuniCuVXhfvgW7VjV6cSck3p05tPUh+pUpwT0KuMYj3Roqq7cEzoDLPP5qSKBNOUopSEdTb6i/lL7cFOhUXIPErdKy0y4Yc0QOpexpOFnqh6fU5R7763HN6B0pV1zm9EnClZSSOwwlAhb1MJd1SQEwZ1LkjxOK21jhRyq+uIeSZFp2rGNh3dZmHf71LMZFm4MWQpiB3QP5kpRKB9UlbDC+py9hdTBamzRSQaJFbO/mocC4IeCJibNgNXlnHedHzQ5yfpeZ3YxMgglmAcmserZHumXfvJU99W0sjgEowAWemljbiOBZNS8Agfp5hEqCo6RzgOKwRjr+kXXrqbib+MyOBse20Q6CKpPpYY0OawD2ZtjuV0kqJZvCfAFCGutGejuD5Qnq5f5szw+tDI3mZ2hoGconkCjs4cWO1gMaCyc0HYaAAw9ZStXsu1Kp9EqIONa8r4TXFiBGg7+soE3Ux142GyI7NNghzun7k8YmUQMfLEhXq9Ps1sev8s06jVFeuRUN0oO2lqJ+xSHyKEKWbgngHA+tobpUsAPKUY/pmNJcSGy1XC0qpUrTCMqa04ytwWXvs2gz5hYhYPsS7ISseNTLzPL4Wg9fCfCocZmQ7EsdUkcNlUdCp+xJaKWwMWA99WH+/U6AdA4VQoNXixYUF8s/cJVjCR6aKyVBNQhh3IrIr8IdXwzQh
+ 6ZfYNILs
+ OygTNRcjJRH/EInQ1skb1+An/Os72TOceaq6oEKXsRF+EX58SAbnnO1qsaVCUokUSsTo679b0ZY9pqwLlEEb+yxHxOBM4Qz9CMwaZJIdDGmEAYb1AnuTjCWMxwSIWhNhMOP9LoEfiVn2teaBUq3yoS0uwBN/UJ8ObInADU/QwOlOsoMqNFF8mYAhwTqkqUkGFZsAkns/i5G8vLAP6rqbPXbkcDAE2YX4801Ov234Q9j2pAJkKffbdLf5w3Hjdt/qTUt9OJ4T7H0G4RnF8iet7BePW0CQbAdWERaUzWJGaluBwAzzzbmKEc9c5V2wr9jOrW4YTZbNfmhtJW7tt2tdaxOn+Q+vxF1eM1M7fLt6Yc1nT9k/7JrNekxS8yP1hya0Pl5rQlU0J01hoE7erw7JI7OAgv8AwqxWjvqa00koyIu1tpqjC2Rafmx4tNCe8JGlfu9C/aNxuliHnynk7gg4JeFVuyw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -118,32 +118,204 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-might_fault() takes mmap_lock for lockdep and so does everything else
-that may fault in user memory, e.g., gup. And whoever waits for
-mmap_lock may wait for as long as a page fault of another task takes.
+Make sure that a lock marked with lockdep_set_nofault() behaves like a
+sleeping lock that doesn't allow page faults:
 
-Give mmap_lock LD_WAIT_FAULT as its wait type. Lockdep now complains
-when mmap_lock is taken or might_fault() is called under a lock that
-was marked with lockdep_set_nofault().
+- it can be taken under a mutex but not under a spinlock
+- a mutex and another marked lock can be taken under it
+- a lock that needs LD_WAIT_FAULT can be taken under a mutex
+- but not under the marked lock, not with another mutex in between and
+  not when the marked lock was taken with a trylock
+- a trylock of a lock that needs LD_WAIT_FAULT is fine
+- marking a lock whose class is registered already works
+
+An rwsem with LD_WAIT_FAULT stands in for mmap_lock.
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- kernel/fork.c | 2 ++
- 1 file changed, 2 insertions(+)
+ lib/locking-selftest.c | 162 +++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 162 insertions(+)
 
-diff --git a/kernel/fork.c b/kernel/fork.c
-index 8b108ed37152..4ddea7118c6e 100644
---- a/kernel/fork.c
-+++ b/kernel/fork.c
-@@ -1083,6 +1083,8 @@ static void mm_init_uprobes_state(struct mm_struct *mm)
- static void mmap_init_lock(struct mm_struct *mm)
- {
- 	init_rwsem(&mm->mmap_lock);
-+	/* Waiting for mmap_lock can take as long as a page fault. */
-+	lockdep_set_wait_type(&mm->mmap_lock, LD_WAIT_FAULT);
- 	mm_lock_seqcount_init(mm);
- 	rcuwait_init(&mm->vma_writer_wait);
+diff --git a/lib/locking-selftest.c b/lib/locking-selftest.c
+index c3d976c801bb..a84b5b1a3dad 100644
+--- a/lib/locking-selftest.c
++++ b/lib/locking-selftest.c
+@@ -2643,6 +2643,166 @@ static void wait_context_tests(void)
+ 	pr_cont("\n");
  }
+ 
++/*
++ * A lock marked with lockdep_set_nofault() is a sleeping lock: it can be
++ * taken wherever a mutex can and other sleeping locks can be taken under it.
++ * A lock that needs LD_WAIT_FAULT can't. mutex_A is the marked lock, mutex_B
++ * is a plain mutex and rwsem_A stands in for mmap_lock. reset_locks() resets
++ * all three after each test.
++ */
++static void nofault_locks_init(void)
++{
++	lockdep_set_nofault(&mutex_A);
++	lockdep_set_wait_type(&rwsem_A, LD_WAIT_FAULT);
++}
++
++static void nofault_in_mutex(void)
++{
++	nofault_locks_init();
++	mutex_lock(&mutex_B);
++	mutex_lock(&mutex_A);
++	mutex_unlock(&mutex_A);
++	mutex_unlock(&mutex_B);
++}
++
++static void mutex_in_nofault(void)
++{
++	nofault_locks_init();
++	mutex_lock(&mutex_A);
++	mutex_lock(&mutex_B);
++	mutex_unlock(&mutex_B);
++	mutex_unlock(&mutex_A);
++}
++
++static void nofault_in_nofault(void)
++{
++	nofault_locks_init();
++	lockdep_set_nofault(&mutex_B);
++	mutex_lock(&mutex_A);
++	mutex_lock(&mutex_B);
++	mutex_unlock(&mutex_B);
++	mutex_unlock(&mutex_A);
++}
++
++static void nofault_in_spinlock(void)
++{
++	nofault_locks_init();
++	spin_lock(&lock_A);
++	mutex_lock(&mutex_A);
++	mutex_unlock(&mutex_A);
++	spin_unlock(&lock_A);
++}
++
++static void fault_in_mutex(void)
++{
++	nofault_locks_init();
++	mutex_lock(&mutex_B);
++	down_read(&rwsem_A);
++	up_read(&rwsem_A);
++	mutex_unlock(&mutex_B);
++}
++
++static void fault_in_nofault(void)
++{
++	nofault_locks_init();
++	mutex_lock(&mutex_A);
++	down_read(&rwsem_A);
++	up_read(&rwsem_A);
++	mutex_unlock(&mutex_A);
++}
++
++static void fault_in_mutex_in_nofault(void)
++{
++	nofault_locks_init();
++	mutex_lock(&mutex_A);
++	mutex_lock(&mutex_B);
++	down_read(&rwsem_A);
++	up_read(&rwsem_A);
++	mutex_unlock(&mutex_B);
++	mutex_unlock(&mutex_A);
++}
++
++static void fault_in_trylocked_nofault(void)
++{
++	nofault_locks_init();
++	if (mutex_trylock(&mutex_A)) {
++		down_read(&rwsem_A);
++		up_read(&rwsem_A);
++		mutex_unlock(&mutex_A);
++	}
++}
++
++static void fault_trylock_in_nofault(void)
++{
++	nofault_locks_init();
++	mutex_lock(&mutex_A);
++	if (down_read_trylock(&rwsem_A))
++		up_read(&rwsem_A);
++	mutex_unlock(&mutex_A);
++}
++
++static void nofault_after_use(void)
++{
++	lockdep_set_wait_type(&rwsem_A, LD_WAIT_FAULT);
++
++	/* Register the class before the lock is marked. */
++	mutex_lock(&mutex_A);
++	mutex_unlock(&mutex_A);
++	lockdep_set_nofault(&mutex_A);
++
++	mutex_lock(&mutex_A);
++	down_read(&rwsem_A);
++	up_read(&rwsem_A);
++	mutex_unlock(&mutex_A);
++}
++
++static void nofault_tests(void)
++{
++	printk("  --------------------------------------------------------------------------\n");
++	printk("  | page fault wait type tests |\n");
++	printk("  --------------------------------------------------------------------------\n");
++
++	print_testname("nofault mutex in mutex");
++	dotest(nofault_in_mutex, SUCCESS, LOCKTYPE_MUTEX);
++	pr_cont("\n");
++
++	print_testname("mutex in nofault mutex");
++	dotest(mutex_in_nofault, SUCCESS, LOCKTYPE_MUTEX);
++	pr_cont("\n");
++
++	print_testname("nofault mutex in nofault mutex");
++	dotest(nofault_in_nofault, SUCCESS, LOCKTYPE_MUTEX);
++	pr_cont("\n");
++
++	print_testname("nofault mutex in spinlock");
++	dotest(nofault_in_spinlock, FAILURE, LOCKTYPE_MUTEX);
++	pr_cont("\n");
++
++	print_testname("fault in mutex");
++	dotest(fault_in_mutex, SUCCESS, LOCKTYPE_MUTEX);
++	pr_cont("\n");
++
++	print_testname("fault in nofault mutex");
++	dotest(fault_in_nofault, FAILURE, LOCKTYPE_MUTEX);
++	pr_cont("\n");
++
++	print_testname("fault in mutex in nofault mutex");
++	dotest(fault_in_mutex_in_nofault, FAILURE, LOCKTYPE_MUTEX);
++	pr_cont("\n");
++
++	print_testname("fault in trylocked nofault mutex");
++	dotest(fault_in_trylocked_nofault, FAILURE, LOCKTYPE_MUTEX);
++	pr_cont("\n");
++
++	print_testname("fault trylock in nofault mutex");
++	dotest(fault_trylock_in_nofault, SUCCESS, LOCKTYPE_MUTEX);
++	pr_cont("\n");
++
++	print_testname("fault in mutex marked after use");
++	dotest(nofault_after_use, FAILURE, LOCKTYPE_MUTEX);
++	pr_cont("\n");
++}
++
+ static void local_lock_2(void)
+ {
+ 	local_lock(&local_A);	/* IRQ-ON */
+@@ -2950,6 +3110,8 @@ void locking_selftest(void)
+ 	if (IS_ENABLED(CONFIG_PROVE_RAW_LOCK_NESTING))
+ 		wait_context_tests();
+ 
++	nofault_tests();
++
+ 	local_lock_tests();
+ 
+ 	print_testname("hardirq_unsafe_softirq_safe");
 
 -- 
 2.53.0
