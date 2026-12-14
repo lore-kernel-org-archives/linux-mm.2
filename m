@@ -1,90 +1,90 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BF3E1606A31D
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 15:50:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3C6FB606A31D
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 15:51:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DlUN5et+
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LqKPuGUk
 Received: by kanga.kvack.org (Postfix)
-	id 944B76B05B2; Mon, 14 Dec 2026 10:50:43 -0500 (EST)
+	id 12F9E6B05B6; Mon, 14 Dec 2026 10:51:10 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 8F60E6B05B5; Mon, 14 Dec 2026 10:50:43 -0500 (EST)
+	id 1065C6B05B7; Mon, 14 Dec 2026 10:51:10 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 831AA6B05B6; Mon, 14 Dec 2026 10:50:43 -0500 (EST)
+	id 043CA6B05B8; Mon, 14 Dec 2026 10:51:09 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 659AC6B05B2
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 10:50:43 -0500 (EST)
-Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 7F1AF802B3
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 15:50:41 +0000 (UTC)
-X-FDA: 85543026282.07.2B86BED
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf12.hostedemail.com (Postfix) with ESMTP id D94D74000E
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 15:50:39 +0000 (UTC)
-Authentication-Results: imf12.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=DlUN5et+;
-	spf=pass (imf12.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 93A6C6B05B6
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 10:51:09 -0500 (EST)
+Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 1B18DA024A
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 15:51:09 +0000 (UTC)
+X-FDA: 85543027458.21.79900BF
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf18.hostedemail.com (Postfix) with ESMTP id 7EB7A1C000E
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 15:51:07 +0000 (UTC)
+Authentication-Results: imf18.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=LqKPuGUk;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf18.hostedemail.com: domain of rppt@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=rppt@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797263440;
-	b=grSfwO8Mo+giF5fhPI+XuzQGtyZAw+N2kP2hHiIf5ujI4ibM/V58R8H5WZLOznLuVYkSjH
-	+akmLSWPL5J7pgZs2Hj1AFCcRKg6/QLfBGEWGwk8l7Z7F3oT9iYKB5tIZxfix15DEIqJq5
-	LEIr06uSrdr50ySe9VbbxMtLehxe/qM=
+	t=1797263467;
+	b=yAvzh94CU313yIJzM9wac1NF+/wLcXh74gYMUu1ydxOu1/dvaSCBwMxlQFmhatyp9dKRO0
+	NNJJm/8eicl0XkMz+cLJ0aFVrucqpSrW22DtD5BWSFB3VmjWQ9bi7GVDpf0IaSMMajiQ8G
+	j0eaiQqpkwSlQK7DwwGt4mA53Lo5+Qs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797263440;
+	s=arc-20220608; t=1797263467;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=0U8QSUdrY8Nt6rokjTAAQ/xlqeZcHD+5leOqVr6w7uw=;
-	b=x0fcbawNNBmCGy1n1IHa4V2JpSrOGGd03SDynlIwxLApj7Gco2vr913OFMb8biOI6+4CQ/
-	lzzJm2KSWVUIDDOwYEnYn+QKJ0KpSW55OVO1nXa+cZEG+oqSm4JF77G05ohM7Vn4c38O13
-	H5rkWrXnxoezi05WjJOG3BwTyH1Pu1c=
+	bh=VR3c3s7uFW3zy1xBd8oNxy0VbJqJMkIBXUKpgrvxNKY=;
+	b=O6XgY+2X7+A+mCgJL7IPuDAs+18pU1ITcxQwD/7LUP2CBNPe3Uw0Mt3MYKxSnrwPeO9hLG
+	xzbnFZieL9MIWVNkumITSW+r2TkpH7+MOoQ/ZS7/5MRxZyoMBLoOZL9ArqctzKOyL7ZG6B
+	battV1uuJ3pKCFUm+TiILMfq3FiE2oY=
 ARC-Authentication-Results: i=1;
-	imf12.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=DlUN5et+;
-	spf=pass (imf12.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf18.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=LqKPuGUk;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf18.hostedemail.com: domain of rppt@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=rppt@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id CD3EB4386A;
-	Mon, 14 Dec 2026 15:50:38 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF8921F00936;
-	Mon, 14 Dec 2026 15:50:36 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id BE89B6226E;
+	Mon, 14 Dec 2026 15:51:06 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A7B31F00936;
+	Mon, 14 Dec 2026 15:51:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797263438;
-	bh=0U8QSUdrY8Nt6rokjTAAQ/xlqeZcHD+5leOqVr6w7uw=;
+	s=k20260515; t=1797263466;
+	bh=VR3c3s7uFW3zy1xBd8oNxy0VbJqJMkIBXUKpgrvxNKY=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=DlUN5et+2S6qTWFZ5sGbMgS8Bclj/pqteH4RLZyu5K2H1WtwHHKriibq760NmpB3j
-	 tL5m/+k9eh2i+wE/xGR5yeWu/KnRfu4b/D7RmcKcvhjIicNG018lv4z5TxsFnPmEfx
-	 rHWlopLF0YvZM2UeMTlQmmFzmJsgDazdMO6p1l1XJwQ4HdNqPd1LtDYFA8fC4PVGp6
-	 hQ3kVpEJsRrFWaVpXCRF7ku8xOQJ0gecpeKqE/CLYZGwGCRCcCH1qXZwNCQTfRIyQG
-	 NWCq3XN4TA6yS79xIaWbslt6ydxfDaZx5ErLjPbwY91I/ujNZLe25XxfhFtDYLiIqS
-	 vBm+BJPh2OZzA==
-Date: Mon, 14 Dec 2026 17:50:33 +0200
+	b=LqKPuGUkabSKOXZY8WR/fFQVaOFuoIOodpAmQXtqDJTPFIsTt2ae2Fe49J5Pg2t7x
+	 7V+9zqUvf30EAZlwX05+UY4mJHZjmG7zHBeNjlYg4LiaqASB5PUPfaPtitfuC4Uebm
+	 lwwDyqsRCNbkDXMB9R2FzWaaA0/KwYE5cNO0wmYdYg6S5JI8F0PkMtj3pxG+tIkCCw
+	 VXuYaNu9YeDpegiHPNrWdhimIOaYnKlRzKoW7PVpQxDFzGmGYQxaHHiUkmV4sOs9qr
+	 23Q4jD/iRWCbL7VEcyH7FqXBU7S2U2UyRlvKOoeV+V4Z9o0iyk1AWHSf6IAx4ShrPd
+	 aAF/5iZ4tkWfQ==
+Date: Mon, 14 Dec 2026 17:51:02 +0200
 From: Mike Rapoport <rppt@kernel.org>
 To: Gyokhan Kochmarla <gyokhan@amazon.de>
 Cc: stable@vger.kernel.org, Andrew Morton <akpm@linux-foundation.org>,
 	Uladzislau Rezki <urezki@gmail.com>, linux-mm@kvack.org
-Subject: Re: [PATCH 7.3.y 0/2] mm/execmem: keep the ROX cache huge-page only
-Message-ID: <ayAQSUMuGCka6DRn@kernel.org>
-References: <20261120174745.3785179-1-gyokhan@amazon.de>
+Subject: Re: [PATCH 6.18.y 0/2] mm/execmem: keep the ROX cache huge-page only
+Message-ID: <ayAQZp8EDf1S1dne@kernel.org>
+References: <20261120174919.3789837-1-gyokhan@amazon.de>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261120174745.3785179-1-gyokhan@amazon.de>
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: D94D74000E
+In-Reply-To: <20261120174919.3789837-1-gyokhan@amazon.de>
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Stat-Signature: upa8pgzoaajpqsiq6da53oqtd8s8rw14
 X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797263439-487974
-X-HE-Meta: U2FsdGVkX19EFsjyNEO1+vf2wkf1ZHrpDVfjBPIjbjIrO61Vn4UmJrhpm2/xkMCl/GBguGVkdFyOC2Zkhlwm2RjR3b7WnM5CaLjzQ5ZYvRZgIUl+gTEx5ZDIaoxnm2nMSBaRRye97L+3XX+2UCtUTu8NHJaEPcRi8FuaMGgKrv3NNI7UJwfnKlPOXTUshLrlwNvgO4BkqsecQMXKV1dee9SDHgNAKxdMs2B3vFwKhFWe/DSPqxjBUhvfAmgxux9I+2joxtKvENEOOChe7zGeZWl1gXhgtuCtA6rg3K8UNqOjIxt2YUMqw8dtUq7GddcHHNNNlzK6ZJMZxHXpd/doShr5XimsDCLV7LDCh42yVILBIwEOCyVOgg6KFYMRQxnUO3dj9AwEtaqdVUyXEUeuA2D/wG+EzwH1O5vPRzvWuqZA3DR/Y0ignXPigcrjTXX4soVE1wUgsXzr3Cbkc9h+KdF61Cpgt0wip9TaaIdTHS/k7FXx1o17s5mvJp/kaKhlPSDW1rxsvLH/8QPmyAZY7f35TD3TRfPFOkqHpjsbXCOxzLpBRjmodRvufVPnMdKbayiGkpRvPbA/35D66NbxmTDIzoJ7zQ5lhQeeiAT2QvmIWLtUIIfhdhfftXX0v7EZJdRvxN0GsMjLt4X68joVI4/EM8wAv29vF14tZUQgJczb26YGWgfsUug89GW7S4R5uobvoQGeDcZJQmL1P5UgQGgKF//tQbkq7AEff/nkR+cH/jR9I1fhrRzs4xperB2qOTV5/PpFxkDw+NxLs96eLNXLTuhXTHrtrvET3a5B3n2JofKKXSPhjd60BFKZJBXsnzMWfxi18svUHBCBxjZbN1jYbxTRaerO64qj/b9+MzZLVDpI/KRvcwb3DAtvlIP3Yj40+ekbID60fy4wCeIMLiexMSrWoMEW4DCyxgsvvm08C92ol+IhyqS3fVCkghRYbaAG3l5pdSbG0m9PV9v
- gMW+QlNR
- fY9E/VM7bC7VGmXsMbT4XnKBGnKMp7Caj6iAnTVvrZEWJeZwx/vuegaEukrHKl1c6MIF2KumEQWroN5IT4qZZ5SSDrWcScjjukeDouuCDuLHHYCNkK5wvn3zx+GEtiSqbSQvKe47gkkhyc9/Q0fRoQiq/UmKKPHHexjuA0AA5HYqe8aH63ZZuzMl8y9gsa4UD7nSTZq0WUwEjYnrd1jmZFucLdThN39rMoye+pkJtVrF4mqB0vsDrmyyA+2HXKGC78qxMCcvwKZ5JRGVmWTdwi6EI/htNdorggGq981dcADL26g9J5fdWu+htJlNCJa7juTiQBwP8izPDQglbl13CCSaeE6WPpCBSH6JSgG6LIK/uKXbvy76o7NEYZgg3/25l89HgMpYTbb4SmM9A0INIdHH9Q9bqAZqBkVISnXdg36RbCYDeQioThvzgGaWojC8iiN4ygcLNM224YVYEL/v+ZBfZMq+t1SA1TPg4ngugByWrjt2+Tq55yw5hmw==
+X-Stat-Signature: xana89so9trijc74fkqq71hrx8zzoooq
+X-Rspamd-Queue-Id: 7EB7A1C000E
+X-HE-Tag: 1797263467-64796
+X-HE-Meta: U2FsdGVkX19uFe5Dmpa9ic5MpV1aA16JalUf9MJaH1aRWUBjZUQ4l3sp70jT8UcwZOK8SMgEWJWTQxAmsOWpG3Sjyh43QEvvJX/FxmsQGQg+qq4+b6FSONblOtNkk04oN5/vh/v3BNUmrbzkDWOo+BYuYAUMdLvlzB9OFhmvi90WRWEy7Z5yEG6pGNnccyBNc/btosQR7KfDXF4VIeH2RzxlyhU+HNzGe858rU2fHUr3aUtJc5e1V43SB1DnmKvdGWMBgGRb4wvFcF9B2eiyR1h6L8q/TdxZCahV/xUNq71Y5g9uGDkGUMoVd63Ma5pGT2m6U5p4kNOOxTiw+JuXXFBVIQlqtyKGGr0S5RiWFLAqFU1Oa0KkCWpn+zsFpPp9a75auiX95X6Jyp4u1ws3NOLSsa0sTfK8WEEy2shx9lvi3tq9g4aER74Rny+Fm6HNUjo6czT4PqRv75ZtRkp+mqVzkziRYU62rub7wWdFRku6FPVWpnsj/wLfCccwsRdZuEw75GMKDUXSEthddgxv9ik8NHwrYZv0IMuQ1IZxZGahSF1KOQ7DcuXVxqUkvhxAVlQCdXgCdhRvQWwwZos3JeptbzRm5RddWJqzFe63a/KAk9isk1NQjrt5eCcLMB0QwqEWVHuY8VuBdmmN0VlxPC4kZYgnQY4H6QnAw7A8o5o8zBzDT8p5amkeo4a3BY2yeityHwjVNQamkhQtwImIadQA33xAaATv2XvQTGQj8URDi/QpOC4MqJLcx/Q54gjUK5JwdEo8LRvJoMTmc/Kh0cW5+iuQWsKIGFACT8wTrCTf4nlbxiLWzFCzeQywjDp2vLYCAggg7zEGwPm7JlDUU6x4Odo22xVQXQ3nRmcbdk1iIrHCAXxhIJ2g9aVt6NA4BhXCa0XmVBz2gzv6YEHOVsetxyjU8bz988SCErrLyDAVdaoZrFbBxxfBvBgZWm1lTBaLdKuCcfYYpw9YDV2
+ 2o4jolGl
+ KGuiaM03K9VIEmCxuhb8vdpu3ZiOerJl0cmxg75U3OroC/k70DUdFwXaw6GQwVccmlqvoq9QBoYsNfkH8ULNe/rxJkIqKpEMJ2Zjh2hMHFNwgX0V9Y0HCN4yyEd3mnF9dir313DkWEm8qIqLwZxNjjeVVGSmruF/+Zdwb1r6gudmWoV95hbGV+QD3ft0oNSETdsALo7lcABJNx/py3boDK3mcb4FiLQH9oqXq3pNyd0lF+1QRvDT0RKdbi/293S/uzLzM7lQVrtHiPjun7JH5bP+kUxhHjcuEbtOXF1iCHnmQN0Ko3g7u02XkupQfjDedlXYj8uyfCO1uTbjk6rQty/LHFFQxNQaQqWDM7qiBB68OmDyTQeIKiBzSELUr0ICoS8kN+95lLm2urSQN5k4Iv8xLZSk2CWikWN1Y0BqOVp9QlLtMY5nFrn6UdeNtJkH5qX5sfOSUP1DXLK+c/Mhah7CSHfWT6hCkUQyy/LHmgc22KEjlcTttkQvxhg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -93,26 +93,15 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Nov 20, 2026 at 05:47:43PM +0000, Gyokhan Kochmarla wrote:
+On Fri, Nov 20, 2026 at 05:49:17PM +0000, Gyokhan Kochmarla wrote:
 > Hi,
 > 
-> Please consider these two mainline commits for 7.3.y:
+> Please consider these two mainline commits for 6.18.y:
 > 
 >   d80773cedde2 ("mm/execmem: handle potential allocation errors in the maple tree")
 >   569db54d8b7a ("mm/execmem: make sure ROX cache always contains multiples of PMD_SIZE")
 > 
-> 7.3.y does not have 4c4b2ed5b783 ("mm/execmem: use
-> VM_FLUSH_RESET_PERMS for ROX cache allocations"), so both patches keep
-> the existing execmem_set_direct_map_valid() handling for cache chunks.
-> The uncached fallback is freed with plain vfree(), so it uses
-> VM_FLUSH_RESET_PERMS like the non-ROX path. Each patch documents the
-> change in a [ 7.3: ] note. Mike, if you would rather have 4c4b2ed5b783
-> backported as well, I can send that version instead.
-
-There's not need to backport 4c4b2ed5b783, it would pull in set_direct_map
-API changes in all architectures and execmem_set_direct_map_valid() does
-the job.
- 
+> 
 > Gyokhan
 > 
 > Mike Rapoport (Microsoft) (2):
@@ -121,14 +110,13 @@ the job.
 
 Acked-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 
-> 
 >  include/linux/vmalloc.h |   1 +
 >  mm/execmem.c            | 109 +++++++++++++++++++++++++---------------
 >  mm/vmalloc.c            |  15 +++++-
 >  3 files changed, 84 insertions(+), 41 deletions(-)
 > 
 > 
-> base-commit: 988117cc1bb17338c586a4e21ade88b5397eac33
+> base-commit: fd7cfd39c88596fec816639ad83cbf3e9d316372
 > -- 
 > 2.50.1
 > 
