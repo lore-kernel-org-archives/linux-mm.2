@@ -1,62 +1,62 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8C6DA606A31D
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 07:59:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 52DD6606A31D
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 07:59:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ccaTRlQY
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=iSH1Jcgu
 Received: by kanga.kvack.org (Postfix)
-	id B138C6B05B5; Mon, 14 Dec 2026 02:59:15 -0500 (EST)
+	id 807D96B05B6; Mon, 14 Dec 2026 02:59:20 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id AEADF6B05B6; Mon, 14 Dec 2026 02:59:15 -0500 (EST)
+	id 7B7846B05B7; Mon, 14 Dec 2026 02:59:20 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id A2AF56B05B7; Mon, 14 Dec 2026 02:59:15 -0500 (EST)
+	id 6A7D46B05B8; Mon, 14 Dec 2026 02:59:20 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 836B56B05B5
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 02:59:15 -0500 (EST)
-Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 1BBF240226
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 07:59:15 +0000 (UTC)
-X-FDA: 85541838270.09.FC9ED64
-Received: from mta1.migadu.com (out-69.mta1.migadu.com [95.215.58.69])
-	by imf04.hostedemail.com (Postfix) with ESMTP id 963BA40004
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 07:59:11 +0000 (UTC)
-Authentication-Results: imf04.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=ccaTRlQY;
-	spf=pass (imf04.hostedemail.com: domain of hui.zhu@linux.dev designates 95.215.58.69 as permitted sender) smtp.mailfrom=hui.zhu@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+	by kanga.kvack.org (Postfix) with ESMTP id 4E6116B05B6
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 02:59:20 -0500 (EST)
+Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id C61CE402CE
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 07:59:19 +0000 (UTC)
+X-FDA: 85541838438.13.1028F2C
+Received: from mta0.migadu.com (out-158.mta0.migadu.com [91.218.175.158])
+	by imf23.hostedemail.com (Postfix) with ESMTP id 6FF48140006
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 07:59:16 +0000 (UTC)
+Authentication-Results: imf23.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=iSH1Jcgu;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf23.hostedemail.com: domain of hui.zhu@linux.dev designates 91.218.175.158 as permitted sender) smtp.mailfrom=hui.zhu@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797235152;
-	b=QMTVN8nJytQOCyKOuZg0mw4qlqDsAEPO3LKTU9H9BjPErjowfZPmMh/rKQFAgrPEF/Ztud
-	U3km3u/8ulk5JEi5W7tjkb3lfIu8FVZdoqABNNB8CuZiKAJ6jT5xncpMALYwwmfAcSdp+U
-	Ge8kgsxSHbhQ99lMG26zw1/wGaUiEV4=
+	t=1797235157;
+	b=RPUyTTgvlyhgowlFhsg3mmXwvSqwGdltZ/wBGl5jXShgUWIlZQ9Fm6kigxAR0KjAebnTkD
+	fyVGDX/5qz4YIKuwAjuJBRLKdupQQywK++ebJI77nAziA6JQTxR52Cv8WExJUid9lfxqdT
+	HJV+T0ZI4YyysP6g40HGxFrUOVdYkq0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797235152;
+	s=arc-20220608; t=1797235157;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=OxaQkQHEaTurf2x+CMQjT930MCZfDR7UTyLuPqns6u4=;
-	b=heMks1WP3uSsDMjmcGJWxej77IBMF7zD0eYtrn8KsqcytjMyDmYXoqNvFbp7TNSuECFgS4
-	l+p88P61Ule+CJ/bEo2WMiB7z95BeJEfE9IHnJoE+Ce9JUfrRnawyUm8wyPAr+6HlI9wVW
-	7LbW31riWvYUD+f8TX3iXTtRpKAaMOE=
+	bh=v9h7L+muDDOy96EmFpmZCzCDrgtcW1QlTZPg8IKS6Hs=;
+	b=flKxhwopN7SOcSLkE2GnL9ANHShb4QbARcC4ltoULyZ4CW0pUDcANkluNVWsjmmkO1GFPp
+	bwEzrY7+salXyHI6g+PgcF/6r2t4JtKbS4LIrSlnE1hsAPOI8yxDSZH2gQFZm9HD/A7LhZ
+	oj7ZQY1Ge0cjZi+AgC/BTzEHla3H1GQ=
 ARC-Authentication-Results: i=1;
-	imf04.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=ccaTRlQY;
-	spf=pass (imf04.hostedemail.com: domain of hui.zhu@linux.dev designates 95.215.58.69 as permitted sender) smtp.mailfrom=hui.zhu@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+	imf23.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=iSH1Jcgu;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf23.hostedemail.com: domain of hui.zhu@linux.dev designates 91.218.175.158 as permitted sender) smtp.mailfrom=hui.zhu@linux.dev
 X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=DYZkk2DzTDSQhxYaN998kTwgu47ZAhlP+mnCmL/XzQ8=;
+DKIM-Signature: a=rsa-sha256; bh=yFjEAAyKDeOQyS3bPrj8pZqIjSep1B//f/g3aJaIqN8=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797235146; v=1; x=1797839946;
- b=ccaTRlQYpANzgAvH75M/29/tNXFT2ht7AP900veSxh4bVWLrwMCkZxw0GEz/IamI8+vc63a2
- B1xqXPvDDMhWtgkAPPohv5ViUW2dVu8PUU4dweL75solQDx6euZ5KVtnZjFgJg39UQzg3j/k0sB
- couNdIEpQj0RfVYJ/JA2Lpuw=
+ t=1797235155; v=1; x=1797839955;
+ b=iSH1Jcgu5iMH+Bre09xhcrwk14Cwh791u9QsLz+bY7VZGxgjdgV9rmIUw6EptEwwbKZmjqgu
+ yFc4G448Nz0Clvl4QZDc+9A5DBz4B6OUGB3yzBAAviFXSqPapmgIpM3xqwx5ZdKiFN+NOvi3xT/
+ F5hpY8eQYr9P43anytWhRx0w=
 X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id f9f5a2187c85de4d;
-	Mon, 14 Dec 2026 07:59:06 +0000
-X-Mizu-Trace-ID: f9f5a2187c85de4d
+Received: by smtp.migadu.com with ESMTPS id 149bd4f64ad9eb67;
+	Mon, 14 Dec 2026 07:59:14 +0000
+X-Mizu-Trace-ID: 149bd4f64ad9eb67
 X-Migadu-Flow: FLOW_OUT
 From: "Hui Zhu" <hui.zhu@linux.dev>
 To: Andrew Morton <akpm@linux-foundation.org>,
@@ -79,27 +79,27 @@ To: Andrew Morton <akpm@linux-foundation.org>,
 	Brian Geffon <bgeffon@google.com>,
 	linux-mm@kvack.org
 Cc: Hui Zhu <zhuhui@kylinos.cn>
-Subject: [PATCH v2 1/2] mm: vmscan: fix overflow in proportional reclaim protection
-Date: Mon, 14 Dec 2026 15:58:16 +0800
-Message-ID: <8529630fddf962544d9ad857739c293cc91cc85c.1797230276.git.zhuhui@kylinos.cn>
+Subject: [PATCH v2 2/2] mm: vmscan: honor the page budget in scan_folios()
+Date: Mon, 14 Dec 2026 15:58:17 +0800
+Message-ID: <c047b200200f7ace9cb14d7cd45d4ed5b684edc4.1797230276.git.zhuhui@kylinos.cn>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1797230276.git.zhuhui@kylinos.cn>
 References: <cover.1797230276.git.zhuhui@kylinos.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 963BA40004
-X-Stat-Signature: ckjt9xjipczpa35854x16ik36z51ncq5
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797235151-934909
-X-HE-Meta: U2FsdGVkX19gYQqFbWLMsvUC+JhHGyfYluTAQnT2abDh+3/E+MY09FnowVdSeZScj/KscHMMErsbZihSZM+ChAE+IU1rOwCBuLKEhn3La0fitT1OI4y2sWjuajPHD6ONl0yZAvYUJ9pHdD+TG2yd4shQ5nLft0/lKb70y1OEQcpjhW31Ixg1AtZM7Bq6brr12q/o0M5pZuuS2VYb+vFZC+3GEXs8KTaOvcwVczRPhj08wy0epvplWUZ4gr9cJ+KdoeMthvuxnVnzgbdOSiypdOiP/hPdyiC+er0u6hmW8k6tFzUIJZ2p11v1LR1FPpXLkMxt8TB6fg8Gby5usvNzSAy2j+QwJM87nQLCOQvLOjWQ00eft80cdvwqZjN5ZHfqWCFxE/csBLZoBOJqVIcivy8Tu6lgoZqx23UnrCVdHjzFHx9XMJ3ieErKdu8YnnMWzHfGrc9fEoU8lI7HnIsc3H10kDFmBvO1Xyc/yKE/LWEWDYCKDckfQ8vUsMKIKh5yslhE7pA0DSFTfKiweWvpm7C3reO9dFjXpio8Tl76fzQmgfNPyWN1LcJJJcT0M5QghZt21ioim38b1Ue1ydjiT9GwlKE7hU0XS6N+SLONRQjGpJ4HfdhMGfomlFTpigvXIyb+TTzL4fawckVOCg3Dipkv6sG+RdsOImi6X58JZsETymvj+dIS7mbrLaFDrnp320wxhohtx8IEQrArdTYnS7D3EzGM7MZs6cmHVLCX1ZrTa4KnCXKUHiFbu4uy3KLJjGFN1UD+MtXi15AcCe9sNhqFKEXUGMYchp2CLQgYNBsd5miIksub5RJFmGP5Wzq0TcqkB/cJ8hB/IiyQ8WnuVf4dfeMqh6QECNtApLca3HQH7jE40T7KBh8Jb5DttvgfatHzFGV3kLyZrH35E5NIxy6MnFCDNdz50POv+TG+ZtUJzXQVaO1SzCK1qN04PXXG27CEILjCtk6yMAFLVhw
- um1NNjH8
- DVL7liHk3DkhUhbXl/BOy0iGziRWDWzEqB5a213WwFw2P7Fa9SPfKXtaZL/mn+2iEywkxg0+i90Xk/MCriJN2ZdADG/DlImD7o6t5rAjEvdB8QMeVzKajyEK5Z9yaeeih3IBJmZzGCLOjzXFMZ7sVyKJAPKh92YErT3Z9OwmhWbC7u3MlapJziyCtAACyuNGWsrBneIHRAjzbeVPWvzLtIVaP4tL3FyGN9/moK6/ghgJP8Yu1eKR9sZiAKX2MUj0v9G2Xiqkh8U+CP7boV+d8ci29m0isOfQKA6c8tlAWmx6b1uU46Q8v8nf+HBvBYFOi5HT4u5WyDheghADOUWAvMbzJ/KpQJfdNzl0/FizZ7MN4GBb2EA6sRkoX34f1/cphJttFdkwn25Phd9tAAmb40kVFZw==
+X-Stat-Signature: 9x4hwwj6xwdwxtntr6fyfxadgk74d5a6
+X-Rspamd-Queue-Id: 6FF48140006
+X-HE-Tag: 1797235156-763954
+X-HE-Meta: U2FsdGVkX18WcyldGxiqweyTHrJQH+iO+qyAdW5+fDHWfGUe2OeWeK+JYQ6ZRrL/Q226w+AP8JeyAvRD1IVUtLM7zhf3cVOuYdqVjG/kRLTs6hDMtsi5a5/nY7SIxXEEGatZt0B1UtU+aOiTFSJFPQbj/Y9JV8eQsLTKUxVenRCH4wyrAPqy4WPA1t8C7APQQllJlPGLZ2YZxNBMVmv7Wj3Y4vnoJhI0+a4JpCp3uZ39IhCFQlwHIjPI8K9XqH13VXd3GXL0h9A3v1kFig9DvfWfVu3tQITbBPOvk6C/qZFr+LQtKzXaDa/xDFpGadMRMZBnKo+jpzLf4/DNgktu1UtdrjidQy5fF6u66wRUbqQC8AzwOXZ1cgPnWliG2GuB4pB/oqvFYF6KY0QzMvDrVJkx8MK1hngfYe4XXKDJK0xYGPJgvdbks1D5J4QHvNTZm0KqxeEzXP+ga0LHm0p7JcZADd9oYyqkL/eqWoRux5fo3jF8bt9FszzeDiSlW31uvqdVVoVfcpzW5KjW/0Uy1F/EaHE1uDG2XLQM4MZorKgS6nUptrlaP5bS2Dx+wMsf0xrr6GlSZUjMWcbQFAxbBvSPuVHTmEpRPUi0fkHPPpYK+gUUSn4JOWqB2XPndZCLszehkAWiV5X9m429hQ2GCsLdKRbGxtaMGAWT/HOfcWgBMqLDO3DO2fPaOdVkuz19Pbk4RIWZXYScoNhO+5vjdnZYIGz89afbj9UAM0v65XrcrBcEm0s9zCKwAdqqjW4QZb3EKxmOTMKtaHG++iDu00Z5UElrXDcsLdrKOHS7za28/VaOHEWV3+Jv9/kUaIceMxHhcby7HhJ7v0o/sP+KqTNfRImRxmXaWrgNCP5cbXV0Odaq3NuSoIwrVdu4Hqq6ipVf6/p5u+rL3lw1gs6s4Wu3trmtNVKIt5zu6r9iSKb2OgQBNaaA24Oockrl6BSF5L4qOt4k8Kt1wqBMgXO
+ 16rIFy/i
+ vRPPws1T5lpTVxiAZ6URH0i7XTVCPPobE+LmTpWTdbab60bWEIvwNRBu5RH///0pWty1B+9SnI2M99A28yNlu3yxLP1wl5e0ylYktqDAiIwIEeTZKXuYTLaUqtjR1maNxzz+hnVRWL5stOdiBWbIcsksY3Zji27/h/URaLvnmV/C+HMS7gvCTEYPtHaD0Qw0PE4FL6SYbdL9Y2at5k9ljEpx0B/tcL07ItBEz1CNqkgiZaduahRLUxN1/XyBW0OZl2EqnnmL1YGET1IhLLy51OXHTZhos8l5BNK8PmRmW9y9ABspL0JTB3nE1cwgDvdd6fSK5u6qThXl9SalEwicXSf4mKoTZVlnnSEeHrMPaKtnL8avFm4T3V1/SwkP1uU+ljMwpGfNshGaY3G77C9zaqIRz8+bx4rDLmVhrJ7ac4kdxYZXt3xcNBYsHT0ggxjlr5D+N
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -110,44 +110,69 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Hui Zhu <zhuhui@kylinos.cn>
 
-apply_proportional_protection() computes the scan deduction as
-scan * protection / (usage + 1) in unsigned long.  On 32-bit kernels the
-product wraps once it reaches 2^32, so raising protection can increase
-the scan budget instead of lowering it: with scan and usage both 131072
-pages, going from 32767 to 32768 pages of protection jumps the pre-shift
-budget from 98306 to 131072, while the correct value is 98305.
+scan_folios() decrements remaining once per folio while isolated and
+scanned count pages, so a batch can reclaim more pages than nr_to_scan
+allows: with one page of budget left, isolating a 4-page folio still
+reclaims all four, overshooting the debugfs lru_gen nr_to_reclaim limit.
 
-Use mul_u64_u64_div_u64() to keep the product wide.  Since protection <=
-usage, the deduction never exceeds scan and the result still fits in
-unsigned long.
+Count remaining in pages, deducting it only for sorted and isolated
+folios rather than for skipped ones.  Remove the "delta <= remaining"
+guard so that folios larger than the remaining budget can still be
+isolated instead of being permanently skipped.  Always return scanned
+so that callers correctly detect forward progress even when
+sort_folio() consumes the entire budget.
 
-Fixes: 9783aa9917f8 ("mm, memcg: proportional memory.{low,min} reclaim")
+Fixes: af827e090489 ("mm: vmscan: apply proportional reclaim pressure for memcg when MGLRU is enabled")
 Signed-off-by: Hui Zhu <zhuhui@kylinos.cn>
 ---
- mm/vmscan.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ mm/vmscan.c | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
 diff --git a/mm/vmscan.c b/mm/vmscan.c
-index d5dbc4785202..11c430ccc428 100644
+index 11c430ccc428..3a7c0b7dabf1 100644
 --- a/mm/vmscan.c
 +++ b/mm/vmscan.c
-@@ -17,6 +17,7 @@
- #include <linux/module.h>
- #include <linux/gfp.h>
- #include <linux/kernel_stat.h>
-+#include <linux/math64.h>
- #include <linux/swap.h>
- #include <linux/pagemap.h>
- #include <linux/init.h>
-@@ -2650,7 +2651,7 @@ static unsigned long apply_proportional_protection(struct mem_cgroup *memcg,
- 		/* Avoid TOCTOU with earlier protection check */
- 		usage = max(usage, protection);
+@@ -4858,7 +4858,7 @@ static int scan_folios(unsigned long nr_to_scan, struct lruvec *lruvec,
+ 	int scanned = 0;
+ 	int isolated = 0;
+ 	int skipped = 0;
+-	unsigned long remaining = nr_to_scan;
++	long remaining = nr_to_scan;
+ 	struct lru_gen_folio *lrugen = &lruvec->lrugen;
  
--		scan -= scan * protection / (usage + 1);
-+		scan -= mul_u64_u64_div_u64(scan, protection, usage + 1);
+ 	VM_WARN_ON_ONCE(nr_to_scan > MAX_LRU_BATCH);
+@@ -4886,17 +4886,19 @@ static int scan_folios(unsigned long nr_to_scan, struct lruvec *lruvec,
  
- 		/*
- 		 * Minimally target SWAP_CLUSTER_MAX pages to keep
+ 			scanned += delta;
+ 
+-			if (sort_folio(lruvec, folio, sc, tier))
++			if (sort_folio(lruvec, folio, sc, tier)) {
+ 				sorted += delta;
+-			else if (isolate_folio(lruvec, folio, sc)) {
++				remaining -= delta;
++			} else if (isolate_folio(lruvec, folio, sc)) {
+ 				list_add(&folio->lru, list);
+ 				isolated += delta;
++				remaining -= delta;
+ 			} else {
+ 				list_move(&folio->lru, &moved);
+ 				skipped_zone += delta;
+ 			}
+ 
+-			if (!--remaining || max(isolated, skipped_zone) >= MIN_LRU_BATCH)
++			if (remaining <= 0 || max(isolated, skipped_zone) >= MIN_LRU_BATCH)
+ 				break;
+ 		}
+ 
+@@ -4906,7 +4908,7 @@ static int scan_folios(unsigned long nr_to_scan, struct lruvec *lruvec,
+ 			skipped += skipped_zone;
+ 		}
+ 
+-		if (!remaining || isolated >= MIN_LRU_BATCH)
++		if (remaining <= 0 || isolated >= MIN_LRU_BATCH)
+ 			break;
+ 	}
+ 
 -- 
 2.53.0
 
