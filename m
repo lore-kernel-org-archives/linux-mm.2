@@ -1,87 +1,79 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BEA14606A33F
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 21:39:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 69E70606A33C
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 21:43:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZxOSfJRW
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aStGSPWA
 Received: by kanga.kvack.org (Postfix)
-	id 7E0756B05B1; Mon, 14 Dec 2026 16:38:58 -0500 (EST)
+	id 4090F6B00EF; Mon, 14 Dec 2026 16:43:06 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 78FB16B05B2; Mon, 14 Dec 2026 16:38:58 -0500 (EST)
+	id 3C8386B05B3; Mon, 14 Dec 2026 16:43:06 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 6805E6B05B3; Mon, 14 Dec 2026 16:38:58 -0500 (EST)
+	id 2B84B6B05B4; Mon, 14 Dec 2026 16:43:06 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 2E5736B05B1
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 16:38:58 -0500 (EST)
-Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 8BB06160BEB
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 21:38:57 +0000 (UTC)
-X-FDA: 85543903914.04.D52E333
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf24.hostedemail.com (Postfix) with ESMTP id C0F96180011
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 21:38:55 +0000 (UTC)
-Authentication-Results: imf24.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ZxOSfJRW;
-	spf=pass (imf24.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id ACFE16B00EF
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 16:43:05 -0500 (EST)
+Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id EC8B3C052A
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 21:43:04 +0000 (UTC)
+X-FDA: 85543914288.23.9D78082
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf18.hostedemail.com (Postfix) with ESMTP id 079B31C0012
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 21:43:02 +0000 (UTC)
+Authentication-Results: imf18.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=aStGSPWA;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf18.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797284335;
-	b=wX0sIZx+IdeBDqNRTq5krXEwTo20BnaKuHnBRJQsIKE5Uf8t7nxMiokANTk0lZx3pvi86w
-	T+6Od8NflfiDQncmuCfDaz2syjbYnKps8vIGehiDh/oUjIsD+pxzofCjWKdXN2VEk8W3p+
-	UhWeA7+78LO7dFenDanhiHfEq5UEC8M=
+	t=1797284583;
+	b=G0g7qigIL2TP5CuaFE4XWn/2zwCJbXDiiH8OLklh4t8Y/2pvBqVXjRWDIhAH/BIsdW+U6k
+	c9lNbaEmmw70ljCgInT+O2jlIHAki1S4KvmsdQf4vYzR3g67ut2SPKDbtasLHyiciBLjbq
+	zEoEHWHVKL9GuOYDtDjN+cLmBN0Vy6E=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797284335;
+	s=arc-20220608; t=1797284583;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=4PHfM+Nfnb4nX6Ihz4ePVln6sINoDIDLC6apVfnBC88=;
-	b=jrWWB/msVYrUf+P2GYgqi0PHda2lLa1Qtysh5tYGp3riE0i9Qw2wsRDiZHPLJRvsKXggWx
-	cUfyOoOjoiheXhB/7NOlQgCitbQgBKt95+rMc+QssYMh+ZjArARYYsOQtP4FSQCfY0an1z
-	geNknphoxeZb47qQ3EEg4aN95qO1UQM=
+	bh=5eJDFayXyVJMYTOAh0llPFrOQbnGOkydOiPwacqNnIg=;
+	b=8EI3Y7Z05aqFxpHK5ZPpkQGD4niS6WuhyFm396vyqAfY0Rjuk9Az6fjYHv6Ooyo/2NyKEk
+	DkgjpB2StXqQePVIICOfSynI+Ca8l6L0oDPh8n0FXHIA85NEvjM1nuagNQHQFon8B/xAnJ
+	PH0W+Zio3ahjSqt+FHfIdP5gia0Jf7w=
 ARC-Authentication-Results: i=1;
-	imf24.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ZxOSfJRW;
-	spf=pass (imf24.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf18.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=aStGSPWA;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf18.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 409FE61194;
-	Mon, 14 Dec 2026 21:38:55 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 792561F00936;
-	Mon, 14 Dec 2026 21:38:50 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id EB77A42B0E;
+	Mon, 14 Dec 2026 21:43:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E73751F00936;
+	Mon, 14 Dec 2026 21:42:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797284335;
-	bh=4PHfM+Nfnb4nX6Ihz4ePVln6sINoDIDLC6apVfnBC88=;
+	s=k20260515; t=1797284581;
+	bh=5eJDFayXyVJMYTOAh0llPFrOQbnGOkydOiPwacqNnIg=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=ZxOSfJRW4HbQfIClAxAozJiP/aNVx/By4Rq16COCDF3IQmKrhPfolq8VHF0UuyvOI
-	 /OJEzu5j+gUKZf6/2yAem9uboDaNQ8tPwhVGktuuIs+RWwg9PfMyrcGuUQi6C/0BRo
-	 Yu6C9QS7cTNFAoB+cmw/dyugiLaFfybWqaQ4PWOI3hMSVcBwAQPrkIP0sgH8yZZiw1
-	 u/OgCvWNXSMo7l6SDF7088YdU4HtIYIGtuLkJH32wRi0B3DzSWkHBNgCImuIhCu5+k
-	 c4dDNA0lu//EAMhv2Dlv5CMU6MQYZuhtDyYCGh4FvH3LyPGwkwJ56MqhlnpU0o6ehz
-	 8z2XEbIUFM4NQ==
-Message-ID: <7f872029-9f2c-482c-9848-3146f5aafe8c@kernel.org>
-Date: Mon, 14 Dec 2026 22:38:47 +0100
+	b=aStGSPWAaBbHgpGTGKC5hqCoC/y8zhP5yoScDoEmEtVOnrOSCQhck8J3tSlxfwiXo
+	 OM0oRlAEStrsSwF1BkNbeu8e7z7pZBILsbMlt3+shMUdQHV32ZWTtuzQls5Gk6TrRo
+	 jCiv+W3st4YjChulxGroUQmh07rgfaAeiN/WnPtQFsPwO0EFyezr4azmM3kL6oNbpF
+	 ZSaU8NyScQCzHFSomEFKYbrFpSc14WuZRJWA2KyyXeOR6SbtZdpdIHXZ2Y3f4rhPl6
+	 0oFqlLCRus/peM1EiiGfrNThkwYHVnKxKfkK2EBQMSQI5tqUqRMXmSI6DnTFrVnsdM
+	 nq4eibA4TmBqg==
+Message-ID: <814a668e-38b9-48da-be78-fe3cf2641633@kernel.org>
+Date: Mon, 14 Dec 2026 22:42:57 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v1 01/14] mm/migrate_device: flush the TLB before dropping
- the PTL to split a folio
-To: Ryan Roberts <ryan.roberts@arm.com>,
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
- Mark Rutland <mark.rutland@arm.com>,
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>, Nick Piggin <npiggin@gmail.com>,
- Peter Zijlstra <peterz@infradead.org>, "Liam R. Howlett"
- <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
- Lorenzo Stoakes <ljs@kernel.org>, Dev Jain <dev.jain@arm.com>,
- Linu Cherian <linu.cherian@arm.com>
-Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-mm@kvack.org, stable@vger.kernel.org
-References: <20261214164156.176202-1-ryan.roberts@arm.com>
- <20261214164156.176202-2-ryan.roberts@arm.com>
+Subject: Re: [PATCH 1/2] userfaultfd: keep clean THPs clean in UFFDIO_MOVE
+To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: Peter Xu <peterx@redhat.com>, Suren Baghdasaryan <surenb@google.com>,
+ linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+ Sashiko <sashiko-bot@kernel.org>
+References: <20261213-fixes-uffd-move-v1-0-41bf8de56e45@kernel.org>
+ <20261213-fixes-uffd-move-v1-1-41bf8de56e45@kernel.org>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -128,22 +120,22 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261214164156.176202-2-ryan.roberts@arm.com>
+In-Reply-To: <20261213-fixes-uffd-move-v1-1-41bf8de56e45@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: C0F96180011
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Stat-Signature: hb3r159kgs4uy753djij1kpzbjn38npt
+X-Stat-Signature: xnbtuztxgnsxciozox794cn9cnmsfc54
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
 	version=4.0.1
-X-HE-Tag: 1797284335-346110
-X-HE-Meta: U2FsdGVkX19dTJUkX26L/uqOsi/MPDfPNtGBZjP42PRP2mFSJW4jEZnPfTd/AF+mIKgM/zW5+430UN7YuQuVcHXTInoDg42TYmIfVB0eactKCmWPa0VgggoQDreTbqM1nDEGTVL0JZZIVp4gKqZEL7JXPzOnI60ztM+QtpZIUbOnE77O+/ZqkiExjAg24s8SEJIHNCyL6X6j2QR42RVA7nFuE0kJaGLzGcHvSvE05HXsfyosHqFeUOhAzgk84U1nRoNFOUE/din3AQHJBBEQwxTXVKeG2miE6Yd3l80D0UIYdVQo99RakTQip7CRxH8TCoR7qubSTUgixT3+txjlFZxqUro4Mc0q1p3YaRXWnpnm7Os1N8UVR7Ad9Na0V8vUG2r3EidJ/erb+2im7RRAy2nCelMG+71jv8Gb34phQKZFfDMqncg+4qRFNEaGF+5TvZVdNfiD3HJxgSY2ksgVmjwotRKz/cYsn162p3DUAeLq4MUgEuyfzNMxyIh4z3BU+slZSm23e3JcMxjYa8gz54zaAERDkyj78Zl2iL4sW6blGjEGaSdQllDhSVkybPhc+V7U7ZueOn5gTdF1pvs+Hsff2SmGV+ph/ahIZ9TkmMg+8Y4GHCuEccFSHmhP0U+ecRPMQBU38yXcfwmAs3lS9xPcmf3tWLSXhY4sMsZJhp5psGqJ3gKzYHosUrpMfyB07T8S07mSUChjV+WkPiARbC2tzFx5IfpyA3pz0IMiCEeHfVzGDjAy8Dmniz9Dsk1V8L5jSgiMbSWYchQXstVc0h0HkvMyKpHwoCx0a+hR0j/O2PdawNjWE7KphNheAKE1P9TFY+uVbA9SEAq5Q5hQG5TKfT21VyXYbj6FLlz7chRiaRNCXA4s3qtx604EjtzV7157PG9EF6RlbLOCYYRJH6MF8okMro0pK/OOlq5hUtcdNDwASpE7VT6x3+qa03mHuXuzPu2duDC483YA9dt
- iHXN5raN
- u+O4rxb9uC/gDHIRduwJxn86hDFowcf1FEvgnXuZYB8U/2hIOrAGqSOWiCMTCnhmUViCBQscGVguGklZij8Pj4s7pxNeOTnWKAL6d7M9l/C92fnqKot0TKFvFSta32Q0F4N0XX5VmmKxPKn0RGtaYiZWsM8DwGc/EMPeW8k2RHf8aVJgrFnYyd4Ps6dVAZgzciiEanSJmOO1fHPA78mCQ6DKfTx5TOAGIDist5uoTtoe+u5se4uAOeUfDPcyc6UNRCjNsayPmqYIbewz3ycbnvQ1BpKa5ruMx9qmDVtrCmvQxOFpsJ4FUY2SCj+fEMsLen4ipeeD8C5ZumvVjx8WoxHUrCRJjNlrpsryXoGVAsYJjDRdPnaCpNjfSsEhGRt391RFSApnHcgMGurrTiUY41esiN5k7SZr2NrtlNjgwbpEyWqKyFyTfihWBbkphwO96yOZ7yVw8m25t0fmvU9GZQZSHKOgd4cLKKOczsTQUIgNhrDJqdsUOEgy77xHNCVvd+M350ID/Lkg2IRUlBntbMsanDbuEUg1lAslfeZe3FexDV5XNkN4WY8hNVrzXESR8AP1GUJaWAmfYUCH8c+vlKhmJLSHxdeovkiboi6Gb18wx9bg=
+X-Rspamd-Queue-Id: 079B31C0012
+X-HE-Tag: 1797284582-141562
+X-HE-Meta: U2FsdGVkX19CAxP7Hosqgs8bqsuzJUR/LYkQ+4/yo72oDYNYvIlJTIDhCiswo7WqfzoS1byyJv1zcUgW0sROjbl/YQ0tiXVG/EHn5INBDXxhVVzWFJCiWJkEBZipBANPdtS9lE0fe6NvOoVIW9AaZcBJDUP71eUKcSY85MOYC8VSbSSNLz7CC+2WtPv09pYiKL45dK0Blg8KP37bdGsHemjqHuPLa98ZgbcTUFP+KBffhH6zFlgIGQ5uPQ8eZ1j3E+7tK9lr4zQOZvwWK9OAPdfZY6VeSlZPMFpnALrFbvstyrATaUbdmDhkSGXLAIMciJs8kdPXKnoASajrWd1qesFOhhujoTPBZQ51jetC5A8XGfKFP75boL6Qj3/HbSTVeMBVS9KBe376Ln7p7cVdkar+MU/fXxpQmTAO2I/83AF3b6JmF+AkuaOyLkE+ljC+64u6p1VgWk6aMln1r+PFFHzOFBin5DIH9l4GTgYlN3yMCHkzzbTIXDuwZyGfi2QETImc34NjuGaFO18rcNwHNwAiTfMozKGeGjMm47N+taaFCfl0mRq6Yhr5btQRk77QEhPo88YSRsa4Lxx+BKoDhQdyrM649IPvrDi6ENTw4hn4jK5Byyt60wDxv219JRTnSyKUuR095NBQ28bY87DmmXjeRXoiKdZFxaOTx68xMYJ70VcpmTgMaJtCdK4rrVU4Z8HO3nAbw2SV4fwmTaZosfykdOYANtkUvmKSUCuCYNuY2UGF1SjAmzxXidEBFQfiINi6LaVs3IZ4e1fc0Qsjyufj6G5sQJ3dLUgVD+lRnuf31YKJM5l60byKqDLwd2aVbnUIWQGWfSOzlbSKBDh0HgfiYGdeGjzmZHO2hNsXADehBrlT04gcwHx+9YTq98YA6QxUZ+ETa9V5z/hzQovroOnX9ITmtV8DCmq2bgkhLye7bTx1e5G19+A9s9KaMio8ghvjEGkaPHG6WEdadqM
+ 6QYaZu7U
+ hzKOfjWzcWxetGZQfDUISrrBtvnAA9JL++zk+FGXIu1Lu6+7Z//cZqmKp30XQCkixIRF9D2DBHNY+DccO394B0R0WSaJfKTJRoO9a5yVjSdOsSMcC5MHVEBx0mcxCAXmqlJNk6XZUQdzvmk5B0QFZrEonzjvfIxjXJx848Qa3rv6/FMxHalQXLwWlX0BwPisO+ji6EfJxUJdMlONnD7LtYVWBKwGZ95FU1klh4njF6DJ+v9BigJDOC8IaLIn8PjAALmlYphxKlQzzEEjA+WNhHkeXfMJwEZBmlpl52KC65W3OlgBqR/E00teK9/9nh+WCPznXa9xA27T5RnbyK+HMbLQ3+LTWYYG6qdZiIXZvAiFPDwP/4dZu5t/hKzP7oLSln4hEuo6UGjX2hHnnP/nr7DGDVqkk5LLc6w7x3O5BjspTVdjslBJNilDDz+6/DmRg/5zNVTAE7mciEx4Yv9r2Io7I3zmQa/NCrre+L0Ljaet0Qk/CywnE0BeuyGxLtwBzb91SVOpDhz5O5t6kufR43HSvo6TmO5asBrPQ45zUc8RL0mtpMxh/ypIUawYnINAzxckIZjqjNELiSzpZJHXTxJzsIqbq7zQ09/5aCMDJz8tDP/g=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -152,102 +144,47 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/14/26 17:41, Ryan Roberts wrote:
-> migrate_vma_collect_pmd() replaces present PTEs with migration entries
-> and batches the TLB flush across the PTEs it collects. Normally it
-> flushes before releasing the page-table lock. If the walk encounters a
-> large folio, however, it drops the lock to split that folio while a
-> flush for earlier PTEs can still be outstanding.
+On 12/13/26 10:39, Mike Rapoport (Microsoft) wrote:
+> Since commit 75cb1cca2c88 ("mm: userfaultfd: correct dirty flags set for
+> both present and swap pte") UFFDIO_MOVE keeps the dirty bit of moved PTEs,
+> but move_pages_huge_pmd() still marks every moved THP dirty. It follows a
+> comment about mremap() that is not true: move_huge_pmd() keeps the PMD as
+> is.
 > 
-> A concurrent zap can clear one of those migration entries without
-> waiting for the locked source folio. Since the entry is non-present,
-> clearing it does not itself require a TLB flush. A subsequent fault can
-> then map a different page at the same address while another CPU can
-> still read from the old page through its cached translation. This
-> effectively breaks coherency and applies to at least x86 and arm64,
-> (presumably all architectures are affected). Additionally, on arm64,
-> installing the new mapping can also violate the architecture's
-> break-before-make requirements.
+> A THP is clean after MADV_FREE. If it is moved before anybody writes to it,
+> the destination PMD becomes dirty and the THP is no longer lazyfree.
 > 
-> Flush the collected range under the PTL before dropping it in either
-> split path, as the normal exit already does. This ensures that a zap
-> taking the same lock can remove a migration entry only after the old
-> translation has been invalidated. On retry, start a new batch at the
-> address of the folio that required splitting.
+> Reclaim then swaps the THP out or keeps it instead of discarding it, and
+> smaps shows it as Private_Dirty rather than LazyFree.
 > 
-> CPU 0 (device migration)   CPU 1 (same mm)          CPU 2 (same mm)
-> ========================   ======================   ====================
->                                                     VA -> A cached
-> migrate_vma_collect_pmd()
->   Replace PTE for A with
->   a migration entry.
->   Drop PTL to split a
->   later folio. TLB flush
->   for VA still pending.
->                            madvise(MADV_DONTNEED)
->                              zap_nonpresent_ptes()
->                              Clear migration entry.
->                            Subsequent access faults:
->                              do_anonymous_page()
->                              Map VA -> B.
->                                                     Load VA using stale
->                                                     translation VA -> A.
->   Flush collected range.
+> Keep the dirty bit of the source PMD, like move_present_ptes() does for
+> PTEs.
 > 
-> Fixes: 022a12deda53 ("mm/migrate_device: handle partially mapped folios during collection")
-> Cc: <stable@vger.kernel.org>
-> Signed-off-by: Ryan Roberts <ryan.roberts@arm.com>
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://sashiko.dev/bug/linux-de372846-99e0-49f6-856e-afb1e25d81df
+> Fixes: adef440691ba ("userfaultfd: UFFDIO_MOVE uABI")
+> Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 > ---
->  mm/migrate_device.c | 28 ++++++++++++----------------
->  1 file changed, 12 insertions(+), 16 deletions(-)
+>  mm/huge_memory.c | 5 +++--
+>  1 file changed, 3 insertions(+), 2 deletions(-)
 > 
-> diff --git a/mm/migrate_device.c b/mm/migrate_device.c
-> index c2c5dbe603d8..dd03f6a6f667 100644
-> --- a/mm/migrate_device.c
-> +++ b/mm/migrate_device.c
-> @@ -256,18 +256,16 @@ static int migrate_vma_collect_pmd(pmd_t *pmdp,
+> diff --git a/mm/huge_memory.c b/mm/huge_memory.c
+> index 15acb509d3e46..5c5201d590188 100644
+> --- a/mm/huge_memory.c
+> +++ b/mm/huge_memory.c
+> @@ -2983,8 +2983,9 @@ int move_pages_huge_pmd(struct mm_struct *mm, pmd_t *dst_pmd, pmd_t *src_pmd, pm
+>  		src_folio->index = linear_anon_page_index(dst_vma, dst_addr);
 >  
->  		if (ret == -EAGAIN)
->  			goto again;
-> -		if (ret == 0) {
-> -			if (unmapped)
-> -				flush_tlb_range(walk->vma, start, end);
-> +		if (ret == 0)
->  			return 0;
-> -		}
->  	}
->  
-> -	ptep = pte_offset_map_lock(mm, pmdp, start, &ptl);
-> +	ptep = pte_offset_map_lock(mm, pmdp, addr, &ptl);
->  	if (!ptep)
->  		goto again;
->  	lazy_mmu_mode_enable();
-> -	ptep += (addr - start) / PAGE_SIZE;
-> +	start = addr;
-> +	unmapped = 0;
->  
->  	for (; addr < end; addr += PAGE_SIZE, ptep++) {
->  		struct dev_pagemap *pgmap;
-> @@ -312,16 +310,15 @@ static int migrate_vma_collect_pmd(pmd_t *pmdp,
->  				if (folio != fault_folio)
->  					folio_get(folio);
->  				lazy_mmu_mode_disable();
+>  		_dst_pmd = folio_mk_pmd(src_folio, dst_vma->vm_page_prot);
+> -		/* Follow mremap() behavior and treat the entry dirty after the move */
+> -		_dst_pmd = pmd_mkwrite(pmd_mkdirty(_dst_pmd), dst_vma);
+> +		if (pmd_dirty(src_pmdval))
+> +			_dst_pmd = pmd_mkdirty(_dst_pmd);
+> +		_dst_pmd = pmd_mkwrite(_dst_pmd, dst_vma);
 
-I have a very similar fix pending here. I don't have the hung above.
+Yeah, softdirty is handled correctly below
 
-In my variant, I set "unmapped = 0;" whenever we flushed the TLB, so we can skip
-the flush_tlb_range() later.
-
-> +				/* A zap and refault can replace our entries after unlock. */
-
-And here (and below) I have:
-
-+                               /*
-+                                * Once we drop the PTL, the migration entries
-+                                * can get zapped without a TLB flush.
-+                                */
-
-(I think this is clearer)
+Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
 
 -- 
 Cheers,
