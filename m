@@ -1,111 +1,120 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 65597606A31D
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 13:16:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6D3D5606A327
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 13:32:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=WIlyaO16
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oKsIVV1H
 Received: by kanga.kvack.org (Postfix)
-	id CEB1E6B05B3; Mon, 14 Dec 2026 08:16:18 -0500 (EST)
+	id 6F4BD6B05B1; Mon, 14 Dec 2026 08:32:07 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id C9C2F6B05B4; Mon, 14 Dec 2026 08:16:18 -0500 (EST)
+	id 6A6806B05B2; Mon, 14 Dec 2026 08:32:07 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id B8A196B05B5; Mon, 14 Dec 2026 08:16:18 -0500 (EST)
+	id 56CAA6B05B4; Mon, 14 Dec 2026 08:32:07 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 7BF1A6B05B3
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 08:16:18 -0500 (EST)
-Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 12F82A7AFB
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 13:16:13 +0000 (UTC)
-X-FDA: 85542637026.22.EEA85C2
-Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
-	by imf08.hostedemail.com (Postfix) with ESMTP id EF48A160009
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 13:16:10 +0000 (UTC)
-Authentication-Results: imf08.hostedemail.com;
-	dkim=pass header.d=ideasonboard.com header.s=mail header.b=WIlyaO16;
-	dmarc=pass (policy=none) header.from=ideasonboard.com;
-	spf=pass (imf08.hostedemail.com: domain of dan.scally@ideasonboard.com designates 213.167.242.64 as permitted sender) smtp.mailfrom=dan.scally@ideasonboard.com
+	by kanga.kvack.org (Postfix) with ESMTP id DD1AD6B05B1
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 08:32:06 -0500 (EST)
+Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 6A0B6803BD
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 13:32:06 +0000 (UTC)
+X-FDA: 85542677052.19.CA44EC0
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf13.hostedemail.com (Postfix) with ESMTP id A78BC20011
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 13:32:04 +0000 (UTC)
+Authentication-Results: imf13.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=oKsIVV1H;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf13.hostedemail.com: domain of brauner@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=brauner@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797254171;
-	b=bis50ul1n9Yikhh1k5+cC3D8g7adKt8G/klO8fPZA3S0DW0m8w9deo0hG+n6cxAkcbrF/+
-	NT0XxGqNZckjLKm70A6Uj/lEP1nRSin26pOnyU+qJ2ty7u4mLaKPZ00KJY9mp+FBmFrHy6
-	UjQyq+Tr+cpFdY/+7uG17AdVA+/hJpY=
+	t=1797255124;
+	b=u8UF06kwS3JvHabVQfSti2HXZLYeg17ET+jXHxVLZmAE19jU9yqNxnB0VoHnkivl2PmKoc
+	bbCbTh1YBpeUD8PKh/37Af25HWIcQNfcBP9u+lZiOiEjkVJfY36o5Npc3SA4ewgjeXks+C
+	MIEkJH5n+6OYRxZMBOasoau3UPWtqHQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797254171;
+	s=arc-20220608; t=1797255124;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=nFMY870J47pKiyYTqkTaUd02EbtYW7DxN74TDqyEFpA=;
-	b=TphiWFpWw/N97QqE29vO2njNV1DspITPyepZzUI4ZR3nLG/sqOP/PMH6LeGuK0uLbxueet
-	DuszqLV8mv9C5jXIxaTKAEbvVru0/dNtCqclIH5K9cuOHDTzvllUdVfb++IKAYlPVnJ+w8
-	49+t6UcU7vYLi9Os7HR7r71LJ9d53Ps=
+	bh=hoHl277v3ycqQCIojxRjY6yQ40CJdp029i0DY6bpP5w=;
+	b=7L7e0uQLpwOpi7CLFONUnYpWvMqmPvBYA9A/gEdxfQUpwTZMIoGpFgpbanRpKT1T3j6CUi
+	vLLtFEfUYA5BMG1Sd9OwLCydUZTeDKB7S3frN8pTlGhbyQEDinHxatvWgr+B/mVg59cDC1
+	fetgE3Q6AH+j0xKcSX1IVtOHBObK3ys=
 ARC-Authentication-Results: i=1;
-	imf08.hostedemail.com;
-	dkim=pass header.d=ideasonboard.com header.s=mail header.b=WIlyaO16;
-	dmarc=pass (policy=none) header.from=ideasonboard.com;
-	spf=pass (imf08.hostedemail.com: domain of dan.scally@ideasonboard.com designates 213.167.242.64 as permitted sender) smtp.mailfrom=dan.scally@ideasonboard.com
-Received: from [127.0.1.1] (chfd-03-b2-v4wan-176392-cust229.vm15.cable.virginm.net [82.19.20.230])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 6F2A3C59;
-	Mon, 14 Dec 2026 14:13:19 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1797253999;
-	bh=yOP0Vx1NeXfQ+abM2cSFgGzpP0i/MEFCQPY1W+HVxEY=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=WIlyaO16Ct9l+yAb6NjSzjsfGTcyV14R16EPmTclQHt5u+2wDgfpsXJiskgZ8mE7g
-	 +G+JvfFAxPVY7Z4HgqGQeD2XIFq7hHAsghS8coO3DHz9+HBV9511Ty3qYfOxcf/Mzq
-	 aREodmxEcXz6lj2QfLeDqPO+AXRKgXsJbugrIaXo=
-From: Daniel Scally <dan.scally@ideasonboard.com>
-Date: Mon, 14 Dec 2026 13:15:52 +0000
-Subject: [PATCH v2 1/2] mm: page_alloc: Add a "lazy" flag and use it to
- skip page migration
+	imf13.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=oKsIVV1H;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf13.hostedemail.com: domain of brauner@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=brauner@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id CCD2261F84;
+	Mon, 14 Dec 2026 13:32:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CFA81F00936;
+	Mon, 14 Dec 2026 13:31:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797255123;
+	bh=hoHl277v3ycqQCIojxRjY6yQ40CJdp029i0DY6bpP5w=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=oKsIVV1Hzl+7jvaU/XNzWz8SfkgfPLUzyZZf2g3yhICtuba/0mBOn2WVXdA+pGXLT
+	 NDfFLoZP94XAo93kwkjE9LDE7pVcsuEKAdUTP8Km9HN0THiQGeYMbsV8RAsfzkz3bz
+	 9ragDMGMA78zKhZuipilUfdBKRxYlE11ea/fHuoKDPNADZ+F9+tdTLKAqYg+N/zyV0
+	 hZcdEjcV6D9UME/kBSGZQBNvSE/BTi2xLINdstvzS+5iqVbWmjUR9Vu0lY48qst8NT
+	 tcEknCxSZhRvIVt6XuPmeUxImYV6viCILDc6V0N3B6pUG2UkkkCG/bqGx/3/58EyqK
+	 JslitVK0RamaA==
+From: Christian Brauner <brauner@kernel.org>
+To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	tglx@kernel.org,
+	peterz@infradead.org
+Cc: Christian Brauner <brauner@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	mingo@redhat.com,
+	juri.lelli@redhat.com,
+	vincent.guittot@linaro.org,
+	dietmar.eggemann@arm.com,
+	rostedt@goodmis.org,
+	bsegall@google.com,
+	mgorman@suse.de,
+	vschneid@redhat.com,
+	kprateek.nayak@amd.com,
+	paulmck@kernel.org,
+	boqun@kernel.org,
+	shuah@kernel.org,
+	kees@kernel.org,
+	viro@zeniv.linux.org.uk,
+	jack@suse.cz,
+	oleg@redhat.com,
+	bestswngs@gmail.com,
+	xmei5@asu.edu,
+	xujiakai24@mails.ucas.ac.cn,
+	linux-mm@kvack.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	kmehltretter@gmail.com,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2 01/13] sched/mmcid: Move the execve() hooks into exec_mmap()
+Date: Mon, 14 Dec 2026 14:31:51 +0100
+Message-ID: <20261214-kursrutsch-zeitweilig-betuchte-c948d0597b4e@brauner>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <be70a178db85ef74c1c8366e235ed43ecfeac546.1796169827.git.mathieu.desnoyers@efficios.com>
+References: <cover.1796169827.git.mathieu.desnoyers@efficios.com> <be70a178db85ef74c1c8366e235ed43ecfeac546.1796169827.git.mathieu.desnoyers@efficios.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-lazy-cma-allocation-v2-1-699b2f27708e@ideasonboard.com>
-References: <20261214-lazy-cma-allocation-v2-0-699b2f27708e@ideasonboard.com>
-In-Reply-To: <20261214-lazy-cma-allocation-v2-0-699b2f27708e@ideasonboard.com>
-To: Vlastimil Babka <vbabka@kernel.org>, 
- Johannes Weiner <hannes@cmpxchg.org>, 
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
- Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, 
- David Hildenbrand <david@kernel.org>, 
- "Liam R. Howlett" <liam@infradead.org>, Mike Rapoport <rppt@kernel.org>, 
- Andrew Morton <akpm@linux-foundation.org>
-Cc: linux-mm@kvack.org, hughd@google.com, kieran.bingham@ideasonboard.com, 
- Daniel Scally <dan.scally@ideasonboard.com>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4423;
- i=dan.scally@ideasonboard.com; h=from:subject:message-id;
- bh=yOP0Vx1NeXfQ+abM2cSFgGzpP0i/MEFCQPY1W+HVxEY=;
- b=owEBbQKS/ZANAwAKAchJV3psRXUyAcsmYgBrH+wVQVgMOzh/YmKAPEtg60BXvrzXIy7IcNRC6
- y7IfU/Q4aGJAjMEAAEKAB0WIQQqyuwyDnZdb+mxmm/ISVd6bEV1MgUCax/sFQAKCRDISVd6bEV1
- MpksD/0WJ+L2kwBg0X7/1P12NJy1CSOgwmgJBSh4o04PReH400fR7hFprZcpj4jE3H6rbhPYf0F
- uiBiYjicRdn2t0yZSJ8h7fZo+Zd8WOTLNxCTZoHpHVWrfkeVdP+VkGqXjsKFWyM5h6mJulzgGGR
- go7dy3x8Qqvs7MelDovizJDjWc69RGtyePS7jUUqoD+HiJ2/peCRCMAxAU2xuKB6virprPwmIpH
- Pi1PGpPtYiMJXSJ8RrIEYs8vzFulr+OJBwN5VwCWMoU7LMUvmrpXhqJi1GAtpLZNRlk+10QTkZK
- zi1SkoSzRfYQy2x21pbbkqzDLt43fuYHz2cS8CrYyye2dMAWTvoRVWYnbEGeD3aEow0hzPAM8Vz
- EH91XVX+9hVerTGt6rYpnwpTP1t5IoSxOOv2TjvIksC6Tqi4/ODfay2yFtXGQSZ2gWKbZK+TWND
- ybH1+ZvnzhHs/FV+LWVAWDDU9QhZByzk80dAg3hP0jzgCB7HpFlb9+jo/v8aMcyrF+D3D/rLHuX
- i6ncNr2QCQFlOnZhF4+s3wCU8umoiu5zrwaDCZxdfyv9l+O92CrZtk+i37TtUDUF4Mq5jhKQ66P
- 7H2SirQYh/uQgH1x+w+C9lub8xy8XGhXftva7PB0WgdeeVazK31sW+K//78q3mWPQLRMfIMsiOZ
- uTW+gBrd7dSs8xQ==
-X-Developer-Key: i=dan.scally@ideasonboard.com; a=openpgp;
- fpr=EEC699ACA1B7CB5D31330C0BBD501C2A3546CCF6
-X-Rspamd-Server: rspam02
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5443; i=brauner@kernel.org; h=from:subject:message-id; bh=LtmDoSF/6g4hz62WjLzCShbS5l1lY5j/FXmnxNnIrTo=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrH+/IVt93NTrA9T6Zrob/fPrp7bJZnnQrGiwXU HduzkpYNs+JAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCax/vyAAKCRCOsFbVPuyx LSvLD/kB6LNXsIhGKV785a/MUirkowv9HqUYeOFSpN5yqKBwrzLtjJdx2e1jAQT+6pyO/772Uzc NPcB4au/dPtQBiBG7BvUDDoy6PFsxX36yZArc0kVRe38vJvJxLyTIjxDeA2uRFvm8/xj1THYWY3 mPmguplBNrlcqjFWPsj+PBxhVjPilpzcvHmk4sg2YFnd8djc3vt/vIrle2bxO6Qmuvpr7F5Yl8r PGQqRaY2X8NQj6021JL5Y2ZUwXo9KZz4Dt78ArUjo/Pba/NH8AMgWH8+HC+feLc80nLntUScx5J /BYKkDfMijpModGBrjlPn6zixBe5ZMKWq8HeeIcEltBrCFgJM/sZEc/L+tOwZstJLejWNtPuOgL OWhYzDchwOwjmV1nqwHapigIKivNycGMA4BceDX7oez0BygjWbTgPqbnFBQM8p99ULRSOu8p19a NTl2L0/FL4i/1SO2Miu1y7GEuNyNYLoho1W1h6kxZYz6aWQxj3MV1Zi7Ob9fp/kXttihAUSBPcu DBWzOHYV9Bw8vAp9gzX9DUKuLDbeF4bKQim+ED0YrvStoltLIFYMq43vxkDiZwnTZoD5SKHlEMb ysAew2C3EgpMyl5jtHYa5y+6+YZV/+CMsXVwcuIeYogQxNrad3CpTYErsCNHW/Qs94Ck7NPkgY7 O7
+ MIAmJRxD
+ SgQ+g==
+X-Developer-Key: i=brauner@kernel.org; a=openpgp; fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Rspamd-Queue-Id: A78BC20011
+X-Stat-Signature: hmmhigchpmj8y74ydjnwnydeipp7zgba
+X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: 3scuj9qmb5ajeibe76o188qw1ita7rz9
-X-Rspamd-Queue-Id: EF48A160009
-X-HE-Tag: 1797254170-779227
-X-HE-Meta: U2FsdGVkX19NxP3juUU6dmpYmwiWr9/jIOP0bCnyUgyCc0OsaPhylkqsPPqE1epQ5VyFcCNRkoenweO7dvXfHdSS6JbzIULf4Zx1R7hQ2NYsPm1v4aJS3SM4pffcDnZou9x8DeiE0rHTxu48HV+DDwkW2cQZrkrAkq0SvY6YbzBcMB6cH/lcBPATg4KFullECrJcIKz5bfByaYJKtUbbYo+fFTJ59oBG/WA+pvjtuZaQwEhFCHfdNolgR2vffw0+l1rQyakqBqhrvT033XIiwOWNqwkpJSBvdD7D8AIr0zMn9msZIdd1V/ztvOmRoaa80BEydKjw0JQlX44ZhvN5g0b/3UjC+7pYOrLVsh6ygTMJ/NWHFWnI3WPpadkSFk3Kkka8Ou1Z9ROdiE1xiZ/pF3khQFp/LGYtpYrJ4AWl72zwHwJRY0Exo+Poo9mwSldMXTPbpVYuLDXMdpaJY+98vdDSu3fVh4RtI6Sj79qjjpTr7sn18wcs7SsKtONtco+HVGjDJr+lWCC5gla+0dji5XtauZqqbaZHkoWgV2f9jenKkqlv2Mm7xAwlJS4M+/iiYZJ4meKf9iG1+fPvYRX+s6q2L9OR8oWbOcTPcFZr4ybzo4jky5V3PNiR0yFh9WPBAUCfodmgDQjlhfZ+1v4ETKHeU9Od4iXKRzvjtEyP3tYYCZCydN0eNFQWW6IPMKxlAYEXw5hYoHo26Q94teqVG09HcUFFbrcC8jlKTTYg8J7KC94dNQrZddeHb83O6VB9/2Ms460/AL5We6quQ/9tZkdJyuqAAJEPpASiMq+Tx7MHvvLVfOY2a3DSEDU5X/o1nolHc7Iwu37O7ytViYX+tiCvgcEyLudU60Fvz4Pqw7yo8MTPzMWeXOjgqAZdKIYuXTX0N7eNlxsc344YdVfI619xuJqQzVo0gIQTO7qbM8S/GD7SmmPfgpmicm8EeqHj4GvTJfAL/lZrRqqCF3h
- zjPhRSdX
- nNwZ4+rNmGHB9ZExzPFqnc1mrCgwvqbIVQpsQriJAiSstj2TkAsRTIWuHkc0wPPXlthGUI3z1wds1jzvxVusQs0TZyeNjrEqAN/gFTLYVGoXFn1iTWYDbdxqviRDVvZv5ljJUMLD3vgJPa64P4SkZ2OeoPU4HqyX62QaWrYteUS3LqC08iQNNCotzIK89thBHlKMiu2XQ1uAN7FZnfaCycDIFHTHOA3TEqayWO0Y4lDFptINPfgsa7GThr1PzoAPHMv18mR/TgByXpJwLL9BbI33ZirzAuHPb1uGp5X/5bpousIhQl/HqHaArTV23oMaEaJtJ9MAgyh78+OJqH6ZVddQXQcF0cJ/GtXLIC1WG0M5DKhwD0tb1d4xMpzbCWj/hnDvwM48+rKY2KoNcuCQwVEqVo6mRfFFzOFL5IK28Dzo+32TDDTmwTSfsCpunfLmS/gu/T6IKSTis+Kv+YXXUcR1XSnQ4Asr4oNxclm4rh8Vub3ANQ7WuSizgrJMJW03QZ+YVxmyCbw5Bmgd26cBc/F+EHQ==
+X-HE-Tag: 1797255124-886652
+X-HE-Meta: U2FsdGVkX19i1OVuWYOnSUdfcMxd8k6/gByOCtIc1C8sA0VAzAJrZTpv5ku4ZDnTsUChQI0LV8UAxMN8JXgYKVtWq2lIBbJnrnRohlI9terPigb0aesDzB0xRatnwWpDOo6qqzesELVGiDAGHe8A4E0ggqJoSD/8O7qrBDnXxe/U8wZL+Hi9e9971r/An+2FmpELFEXW69l8TOWIMyXCRsL2b4wp2foAiypBzFSGIfaKFVsY6Nko7LbYk42z0w64Ucg/aXT7oa+o0eifvs2pYizJr/eKRJbNZC1TKkgF4HTvY2ApdyiBnlAgBKYQSF1f4OykskmV/w92iN2FVqmHdq0ep21lnEZ5EuI529lglkgxS3Re1yehkzyCj5f1Td8aX//n5wnZd+MQgX5slAoV/a60Sl8n/Ta3zdNS6NYuanWyvqVz8xmAjd+8CbRQ7G0PFCgfvzQY69R9Vtn/wByzFntKn5qo8J0Xcado0Baz83XSY7igYGji9cJFYBpLDgHtVuhO2fsP2KT9nTskW9asPdmXjnN23qUE7gJN9kIpTij5GgC/LuwK3kjrYGnhZcsEd+O7A9K/vbTCErv2xxjvKp5bLsA8vlzZA2/qZfJhV5449mlAV8lqJgynOtgEkzWUBkTdieHI5lfKCV+Im7h7BfHT52zpk9P5aWmE6UnjbPSerh4c1INKYQc2ZWbbkqTV6Ie7MtS/afNG1uOeFs15vktwgezcdCifis5YnqTjlXQA0Sn7k3gHYO87RAhk2gEs0z5F6fnYW5hFcqKxc1t2o7i/KxiA1sITSCKDzh6Da8cNe5B8ni89LVMyH8oPY/vpcWzvkGia9gjNP+03aDREefqToiA+4hrvnyNG4sND+0jftA2nndv22xQh5/yATwz+UFbjgXg+tUfBrS2JZ4+/7KNDXPpdx1hrArhbMF63ia0zFyEJLFmu4Sa1F0FRMmpNjZyqsh47Bz1t/USZkfu
+ 0ki+MSa5
+ t0xLSEe41GThsgPdzbrhk1+fe3GzrnQRYRmtQE2sAXx/ZGHaogGqNUQWMBkzDbLjBafLjbnN8ec/GJPZoxjbB+qPRurG1yJ7R/nruohgGpjMAvf0gKt/xF8yisr59T0MaPopq5zWZehJNiiBte4VgkniZSIgM4Ua8mxxnZqfLLLwXEqXXpk70X90q2VV4X6JgovGeEtqwQ7rwAtKV1Sd1PbcMZhpmb+EE/BaGCT0USduqr113uSVXzjBQUG1Aklhmn+gX9X9FQIs4cWg35tXVkJp8962zlL286JsxKy0uyHQVTOs/2IyVISsAyK3nMzURTLi465Zcjr29j6+h9uMJ8NDl0PKSuaswJm7iTlfx02hijvHXCzUSa83plCwkWbsEiDo21b5pbEyTyY0LnzWhuCET2vj3r2qFpTChGy1RH3ILIFnT//aC9RJt4yCGug50hwf4o8clR/NGs2ocDHoDdX7ZGM7LFU4ED4ynsw6j3/6seoCma6F+KCCyCEsCRGs/oZSpbGFr56RP50t1bkxsE/CF0XO0S8ZY9SYOBjFTYByW9HA=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -114,107 +123,142 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The lru_cache_disable() call in __alloc_contig_migrate_range() can
-cause a performance hit. If we can successfully allocate without it
-that would be preferable. Add a new ACR_FLAGS_LAZY to tell functions
-to take a lazy path for allocation (I.E. prefer fast-failure over
-slow-success), and use it to avoid the page migration step within
-alloc_contig_frozen_range_noprof() entirely. This will mean that
-allocation becomes much more likely to fail in a busy CMA pool
-because no pages will be migrated at all, but will allow a successful
-allocation of an already-empty range more quickly.
+On Tue, Dec 01, 2026 at 07:27:49PM -0500, Mathieu Desnoyers wrote:
+> @@ -908,6 +917,7 @@ static int exec_mmap(struct linux_binprm *bprm)
+>  	} else {
+>  		mmdrop_lazy_tlb(active_mm);
+>  	}
+> +	sched_mm_cid_after_execve(current);
+>  	futex_exec_done(tsk);
+>  	return 0;
+>  }
 
-The caller of alloc_contig_frozen_range_noprof() would be expected to
-re-try the allocation without ACR_FLAGS_LAZY in the event that it can
-not meet with success through the lazy route.
+Sorry for being late as this in tip already. The placement is fine but
+this now takes mm_cid.mutex of the new mm with exec_update_lock held for
+writing.
 
-Signed-off-by: Daniel Scally <dan.scally@ideasonboard.com>
+I have a series that moves most sleeping stuff out from under
+exec_update_lock (cf. [1]) and that I plan to merge for the next cycle.
+
+We've been piling work under that lock for a while and every reader in
+procfs, ptrace, perf and so on waits behind an exec that sleeps there.
+
+I know the mutex can't be contended at that point so this isn't a bug.
+But I'd really like to end up with no sleeping locks under
+exec_update_lock at all at some point so that we can keep it that way.
+
+The join doesn't need the mutex in the first place. A task can only join
+its own mm and the exec'ing task is the only one that has the new mm. It
+has no user yet. So there's no fork(), no exit() and no mm_cid_work_fn()
+it could race with.
+
+The first user doesn't switch the mode either so it never gets to the
+fixups. All that's left is pi_lock and mm_cid.lock for the affinity
+changes. So sm like the below on top of core/rseq?
+
+I don't care if it's done differently. I mostly care that there's no
+additional sleeping locks under exec_update_lock.
+
+-- >8 --
+From: Christian Brauner <brauner@kernel.org>
+Subject: [PATCH] sched/mmcid: join the new mm after execve() without
+ mm_cid.mutex
+
+Commit 0d47f7f041cc ("sched/mmcid: Move the execve() hooks into
+exec_mmap()") moved the join of the new mm into exec_mmap(). It is
+called right after the mm switch and so with exec_update_lock held for
+writing. The join goes through sched_mm_cid_fork() which takes the
+mm_cid.mutex of the new mm.
+
+The mutex is never contended there and exec doesn't need it. A task can
+only join the MM CID management of its own mm and the exec'ing task is
+the only task that has the new mm. The new mm doesn't have a user yet.
+So there's no fork(), no exit() and no deferred mode switch work that
+the join would have to be serialized against. The first user never
+switches the mode either. All the join needs is pi_lock and mm_cid.lock
+to protect against concurrent affinity changes.
+
+Add sched_mm_cid_add_first_user() and let sched_mm_cid_after_execve()
+call it with only pi_lock and mm_cid.lock held. The join stays where it
+is and no sleeping lock is taken under exec_update_lock anymore.
+
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
-Changes in v2:
+ kernel/sched/core.c | 40 ++++++++++++++++++++++++++++++++--------
+ 1 file changed, 32 insertions(+), 8 deletions(-)
 
-	- Skipped __alloc_contig_migrate_range() entirely when the
-	  ACR_FLAGS_LAZY bit is set rather than just the calls to
-	  lru_cache_disable() within it.
----
- include/linux/gfp.h |  1 +
- mm/page_alloc.c     | 50 ++++++++++++++++++++++++++------------------------
- 2 files changed, 27 insertions(+), 24 deletions(-)
-
-diff --git a/include/linux/gfp.h b/include/linux/gfp.h
-index 63a7654c725fcc8854159130ebc106e611c15b23..b0d53ad7885ec726857379eb8a9b999e2350bdb9 100644
---- a/include/linux/gfp.h
-+++ b/include/linux/gfp.h
-@@ -386,6 +386,7 @@ extern gfp_t vma_thp_gfp_mask(struct vm_area_struct *vma);
- typedef unsigned int __bitwise acr_flags_t;
- #define ACR_FLAGS_NONE ((__force acr_flags_t)0) // ordinary allocation request
- #define ACR_FLAGS_CMA ((__force acr_flags_t)BIT(0)) // allocate for CMA
-+#define ACR_FLAGS_LAZY ((__force acr_flags_t)BIT(1)) // take the lazy path
+diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+index fd441faade46..48b38dfc2515 100644
+--- a/kernel/sched/core.c
++++ b/kernel/sched/core.c
+@@ -10700,7 +10700,9 @@ void call_trace_sched_update_nr_running(struct rq *rq, int count)
+  *
+  * mm::mm_cid::mutex:	Serializes fork() and exit() and therefore
+  *			protects mm::mm_cid::users and mode switch
+- *			transitions
++ *			transitions. Not taken when execve() joins the new
++ *			MM as its first user because nothing else can get
++ *			at the MM CID state of that MM yet.
+  *
+  * mm::mm_cid::lock:	Serializes mm_update_max_cids() and
+  *			mm_update_cpus_allowed(). Nests in mm_cid::mutex
+@@ -11080,6 +11082,14 @@ static bool sched_mm_cid_add_user(struct task_struct *t, struct mm_struct *mm)
+ 	return mm_update_max_cids(mm);
+ }
  
- /* The below functions must be run on a range from a single zone. */
- int alloc_contig_frozen_range_noprof(unsigned long start, unsigned long end,
-diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index aa1ed599c7c6b7ed697e9015b5e024c46b16c28c..f62480b0faaa92c99dd3c1235b1ee2f437d53175 100644
---- a/mm/page_alloc.c
-+++ b/mm/page_alloc.c
-@@ -7407,30 +7407,32 @@ int alloc_contig_frozen_range_noprof(unsigned long start, unsigned long end,
++static void sched_mm_cid_add_first_user(struct task_struct *t, struct mm_struct *mm)
++{
++	sched_mm_cid_add_user(t, mm);
++	t->mm_cid.cid = mm_get_cid(mm);
++	/* Required for execve() as the task is running */
++	this_cpu_ptr(mm->mm_cid.pcpu)->cid = t->mm_cid.cid;
++}
++
+ static void sched_mm_cid_fork(struct task_struct *t)
+ {
+ 	struct mm_struct *mm = t->mm;
+@@ -11103,10 +11113,7 @@ static void sched_mm_cid_fork(struct task_struct *t)
  
- 	drain_all_pages(cc.zone);
+ 		/* First user ? */
+ 		if (!mm->mm_cid.users) {
+-			sched_mm_cid_add_user(t, mm);
+-			t->mm_cid.cid = mm_get_cid(mm);
+-			/* Required for execve() as the task is running */
+-			pcp->cid = t->mm_cid.cid;
++			sched_mm_cid_add_first_user(t, mm);
+ 			return;
+ 		}
  
--	/*
--	 * In case of -EBUSY, we'd like to know which page causes problem.
--	 * So, just fall through. test_pages_isolated() has a tracepoint
--	 * which will report the busy page.
--	 *
--	 * It is possible that busy pages could become available before
--	 * the call to test_pages_isolated, and the range will actually be
--	 * allocated.  So, if we fall through be sure to clear ret so that
--	 * -EBUSY is not accidentally used or returned to caller.
--	 */
--	ret = __alloc_contig_migrate_range(&cc, start, end);
--	if (ret && ret != -EBUSY)
--		goto done;
--
--	/*
--	 * When in-use hugetlb pages are migrated, they may simply be released
--	 * back into the free hugepage pool instead of being returned to the
--	 * buddy system.  After the migration of in-use huge pages is completed,
--	 * we will invoke replace_free_hugepage_folios() to ensure that these
--	 * hugepages are properly released to the buddy system.
--	 */
--	ret = replace_free_hugepage_folios(start, end);
--	if (ret)
--		goto done;
-+	if (!(alloc_flags & ACR_FLAGS_LAZY)) {
-+		/*
-+		 * In case of -EBUSY, we'd like to know which page causes problem.
-+		 * So, just fall through. test_pages_isolated() has a tracepoint
-+		 * which will report the busy page.
-+		 *
-+		 * It is possible that busy pages could become available before
-+		 * the call to test_pages_isolated, and the range will actually
-+		 * be allocated.  So, if we fall through be sure to clear ret so
-+		 * that -EBUSY is not accidentally used or returned to caller.
-+		 */
-+		ret = __alloc_contig_migrate_range(&cc, start, end);
-+		if (ret && ret != -EBUSY)
-+			goto done;
-+		/*
-+		 * When in-use hugetlb pages are migrated, they may simply be
-+		 * released back into the free hugepage pool instead of being
-+		 * returned to the buddy system.  After the migration of in-use
-+		 * huge pages is completed, we will invoke
-+		 * replace_free_hugepage_folios() to ensure that these hugepages
-+		 * are properly released to the buddy system.
-+		 */
-+		ret = replace_free_hugepage_folios(start, end);
-+		if (ret)
-+			goto done;
-+	}
+@@ -11234,11 +11241,28 @@ void sched_mm_cid_before_execve(struct task_struct *t)
+ 	sched_mm_cid_exit(t);
+ }
  
- 	/*
- 	 * Pages from [start, end) are within a pageblock_nr_pages
-
--- 
-2.43.0
-
+-/* Reactivate MM CID after execve() */
++/*
++ * Reactivate MM CID after execve() switched to the new MM.
++ *
++ * A task can only join the MM CID management of its own MM and the
++ * exec'ing task is the only task which has the new MM. The new MM has no
++ * user yet. So there is no fork(), no exit() and no deferred mode switch
++ * work to serialize against and mm_cid::mutex is not required. This is
++ * invoked with exec_update_lock held and therefore must not take a
++ * sleeping lock.
++ */
+ void sched_mm_cid_after_execve(struct task_struct *t)
+ {
+-	if (t->mm)
+-		sched_mm_cid_fork(t);
++	struct mm_struct *mm = t->mm;
++
++	WARN_ON_ONCE(t->mm_cid.cid != MM_CID_UNSET);
++
++	/* Protect against concurrent affinity changes */
++	guard(raw_spinlock_irq)(&t->pi_lock);
++	guard(raw_spinlock)(&mm->mm_cid.lock);
++
++	if (!WARN_ON_ONCE(mm->mm_cid.users))
++		sched_mm_cid_add_first_user(t, mm);
+ }
+ 
+ static void mm_cid_work_fn(struct work_struct *work)
 
