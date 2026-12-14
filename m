@@ -1,91 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 641FF606A327
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 06:44:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 39B11606A31D
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 06:46:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cb0BB31e
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JcvfeDel
 Received: by kanga.kvack.org (Postfix)
-	id 8736E6B05B5; Mon, 14 Dec 2026 01:44:19 -0500 (EST)
+	id 431776B00EF; Mon, 14 Dec 2026 01:46:30 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 84B956B05BB; Mon, 14 Dec 2026 01:44:19 -0500 (EST)
+	id 4094A6B05B2; Mon, 14 Dec 2026 01:46:30 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 785FF6B05BC; Mon, 14 Dec 2026 01:44:19 -0500 (EST)
+	id 346086B05B4; Mon, 14 Dec 2026 01:46:30 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 4989F6B05B5
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 01:44:19 -0500 (EST)
-Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 8735C140277
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 06:44:18 +0000 (UTC)
-X-FDA: 85541649396.18.7D71383
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 13E026B00EF
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 01:46:30 -0500 (EST)
+Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 92F46160270
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 06:46:29 +0000 (UTC)
+X-FDA: 85541654898.25.8AF6AFE
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf13.hostedemail.com (Postfix) with ESMTP id D59202000D
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 06:44:16 +0000 (UTC)
-Authentication-Results: imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Cb0BB31e;
-	spf=pass (imf13.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	by imf16.hostedemail.com (Postfix) with ESMTP id 060D6180008
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 06:46:27 +0000 (UTC)
+Authentication-Results: imf16.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=JcvfeDel;
+	spf=pass (imf16.hostedemail.com: domain of rppt@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=rppt@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797230657;
-	b=kcOWvCP/dlD5A4hZKzOYmKtWdGxqEY0MkqNQwBJ1QNJwMTcVxevVGMcAwAh+irlOs+vPLz
-	ScDe5HRJmIXnImfIZejAjtEFceQgbLSOuVib39jmV94RuMKmGGdrZTd93/c/81XV2DesWT
-	MgbNK+LUZdAOGu0fBEnBkllaVSI1P3w=
+	t=1797230788;
+	b=56FdyqnlefoXFJ8buDEGo7912LT+g7dBQ/ilxfUG/B4+wpmG4qffpUeTTr5aCbCuy0kWul
+	hGku81MssvI2bsYAc7lyldqD8/Chsr4l78lLroTZcjDtUUUK3JzScdd9wTh76z+/W9+67D
+	9tDrDdW5pe4msUsCHJwGbkn3bTGZQdc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797230657;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797230788;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=iqcfHgRNI+WSp18b52OYD7hP03w8T39F/r0uB7xe+xw=;
-	b=FHRC/X9Uz6N2cENFQLji69+EoS4X7kDfP5aNi3zCxhdfch0LBfdyvpRBUe1Ry4PS/X6g2k
-	5twV8VEU+ajzY7D8bWJJCotg8JBIy5Sb/5LFxwluwhxYqE/xNsMoU13ZFR6ol2fX5j0L1Y
-	GnVepl0qflMSkBwTHIRJ24186iB2ukY=
+	bh=f1fOn93zoE5jLGubC8y5K8B4fu9vJ1PZKFHFWWMyS9E=;
+	b=utewJHI5lqjFDorISdhNsY9I3jCD5zvNiON0Va/sgaRGp7lSlVT1aaqFaMvFEvqWZH5eDj
+	CcW9aqHdspc/B0LzDi5TvcJbGfDvMrEyWjSrql+ATBgm/a5tWsgOOR0x+3BHVDfVs6QvzL
+	2+XqauqK7k+lE0NqsSkOgbNavPvl2Vw=
 ARC-Authentication-Results: i=1;
-	imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Cb0BB31e;
-	spf=pass (imf13.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	imf16.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=JcvfeDel;
+	spf=pass (imf16.hostedemail.com: domain of rppt@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=rppt@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 4AC5A61597;
-	Mon, 14 Dec 2026 06:44:16 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EEDAB1F00936;
-	Mon, 14 Dec 2026 06:44:14 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 30BB861133;
+	Mon, 14 Dec 2026 06:46:27 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B2491F00936;
+	Mon, 14 Dec 2026 06:46:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797230656;
-	bh=iqcfHgRNI+WSp18b52OYD7hP03w8T39F/r0uB7xe+xw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Cb0BB31et0QWCrSRlOzXBez7OTc7Mb7KTIge3JFl6ReYoKA1SDhD16Ssb/m9xgvL3
-	 juD34YbyS8OCITUJQLWRb+MvekIncmY6MFlnm7mgCEjIR7AZvxFBIYD4I+ZapqGpkX
-	 u5nQDcBxwxkrz9TiAblJGm6rWs5cnAqtpwnKBq7brPdUuORnKhYz1LVmI9hOyvC7UK
-	 jGBQaunVwnaJaDxaRPacCBTR/7c3NyTsc9j7ruRwAxkfm7BFxnoE9rp4jT/jirD35K
-	 RNggjo89pBTfl6VdQTxUS6tIcIXlGbROtIAU3OqWtv/JfD0wwcu6SgNdRHROtaq8xl
-	 W0r4D9xcYXZmQ==
-Message-ID: <sashiko-outbox-267925@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] mm/mglru: reparent without aging the parent memcg
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?QmFycnkgU29uZyAoWGlhb21pKQ==?= <baohua@kernel.org>, akpm@linux-foundation.org, david@kernel.org, kasong@tencent.com
-Cc: axelrasmussen@google.com, baolin.wang@linux.alibaba.com, baoquan.he@linux.dev, hannes@cmpxchg.org, harry@kernel.org, liam@infradead.org, linux-mm@kvack.org, mason@kernel.org, mhocko@suse.com, mkoutny@suse.com, muchun.song@linux.dev, qi.zheng@linux.dev, roman.gushchin@linux.dev, rppt@kernel.org, shakeel.butt@linux.dev, tj@kernel.org, vbabka@kernel.org, weixugc@google.com, yuanchu@google.com, ridong.chen@linux.dev, kunwu.chan@gmail.com
-In-Reply-To: <20261213223658.36553-1-baohua@kernel.org>
-References: <20261213223658.36553-1-baohua@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797230786;
+	bh=f1fOn93zoE5jLGubC8y5K8B4fu9vJ1PZKFHFWWMyS9E=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=JcvfeDelay21NSHgYj7NFAofVG/lxwprDzMlPQZg8toCfXSxwda4nRNZi4xVMTtIT
+	 fDl2NdzOTDj8cNn9j9WqbMLATL8gZmwQg/Y/IpAq15MX9AzbK9gkLd8UinoN7xsMPU
+	 YrSTVAmLhW+1q6VVUJ6GYbFAs5HtKFQokVlwbnkhtxb4+NEJx5aFyNA7wt88mctyGc
+	 Baylk577lRAfHSegTwV16LU5pecLvV81sqDBS/8DJY2NgRguSn20Ebeun2eu5qCaja
+	 rscxqszm25nW6NI38/gpicI9AbkAsLqaaX2gKSxOpozvuJXxXhjWxzMhTZj6GNOyx8
+	 /W3rK4MYy+/RA==
+Date: Mon, 14 Dec 2026 08:46:20 +0200
+From: Mike Rapoport <rppt@kernel.org>
+To: "Adrian Huang (Lenovo)" <adrianhuang0701@gmail.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	David Hildenbrand <david@kernel.org>,
+	"Liam R . Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>,
+	linux-mm@kvack.org, ahuang12@lenovo.com
+Subject: Re: [PATCH 1/1] mm/early_ioremap: remove unnecessary KERN_WARNING
+Message-ID: <ax-QvJsRH78OFJ24@kernel.org>
+References: <20261214021320.315-1-adrianhuang0701@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 06:44:14 +0000
-X-Stat-Signature: 5dag6s578c5kpork1qebtf1w5kt1eg6o
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261214021320.315-1-adrianhuang0701@gmail.com>
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 060D6180008
 X-Rspam-User:
-X-Rspamd-Queue-Id: D59202000D
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: driwztcn4uq8snicejuk8upgp8woa4kf
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797230656-616255
-X-HE-Meta: U2FsdGVkX18SABctyee8gfO6M16OjKHHB3GNLOq+vt9hmgJzIE+KO0radQM/G5wrWdTb1Fakm7KGQojF7bfGKOcPS2YtbrTpPOT6OK68TJjX0bw9DWf/KGj6852qsvHJBtB/SOfxrsouRCtsy3vAmhXH4V+jBmqKd5W4mBZi5U/8BR5FrOupRoPjs2ys+kO8mTJNUcnt3Lsaw16jpuYk9N3PuNkMzjM/GjsZrbG4/jrBvoyfaTwoacPAjRFLV7h3sQqjFF9z41vEM3U/ODvh18k+yO9l4Pq4ESX2e4aCWINR43/rLTT75ewu/8PEcZ+tychevPTjlMMnyKK5uYMMnX4Izgy8hwuiJbRDM4Jkz2mOjpU13qCpHs5YOHrADpuh4yZyfVfGSluN/7BAuDCOc96FjwpvboN/MQGfxEBZ3YOUbaDafo28uQrSKsCebJHg4DdvgJkEwoJgk1CQxvDT6eq22sVYZaiVrk1m2G6wfafm3dMPnqMJJ4NUHqOMhFT6R5TP2XyHijMO2IBv4twRfMu1+eijBwm2JmsxfQJCsXiPbFejYsbCTYNw9Rrabek1lLeyS6OsbLiPPrJg2H+Zp1tu2g++mD4HeyKi85x6Ay/VtyYT8MEwjsNDWJ+xBoSvCgU2S4+hYAETK1MDYiwmiF/lwQviOJRvTqKGdnnIvRcIc+XnKmEIA5MuCLCx31TSQZYlqCfYyQIH30NKMFCQsJVTfxonTeUxcDT/x1y2JfEGPsAsLuQCfVUThzI/lDpOOsFXqfwCQhe3XAB2V5fhtnASeT73vCWBNNMKseWEsLL7Gic7qnkkWPI97zhDdUpRf6oxJYA2JfWZRwLQD95ck8lD1ZZtMpGOZKu1wBnGTHQGVgytCRhxaTG4BflwN1kLPTPjEkwuH0qPRriVpMId45DtGJwNUuCi3iwUAO1wB1dZMoURaWBYOdhy4OZKIq7TObjWq1yHXil8M96y/Ba
- wrVgNtOZ
- JYrLTBOuI/pRca5wlsgykPDae/ecLnwS2WYzV2v+SS1UyBi0+vPnmH90RnNRLDlkXcppR/PXQIXyfLY/B5qD/D/ejuh5+kTB5uovsjVmTsi7usGnGmR1F3OlgIFnKUgCVumWr+mkeP1MYHWW0t/ZelmvXIuLYsnYsm/Ee4Lv5+OWTWLmCJAfNVRDJqEKjudJ0h64Q7BkI+a4rDcKf8x14Goj8XpnafTme33Pf6l8tL2bt8rimjmmL7ZiBc1793IkE8010y+6gLNvfWZpBRebag9cTcii5ZzIyhLkRj+4AUgTN+S2jymlGizJ3h8J36ObKw8YnK/iXy22fZPL4bQfQMsExT3h9U7+XEqA2ipx1B6SdYbp/jPQCG0geCEHFUKumbAShW7lCAV+FHtCnf5peqI/rI4aegPPWdX2jnCJRr+NeMF1XE+Vtfa7noJ/kw0J/2v1CWafcERXO/ZZfRWIq7j+fYm21jEMdLG+B4SSQU20M0axsB3y3hdczOIBQ5tIVbL0HfLBKAP319DqALE+LwlerfN/Rfx9SWxf+ZIm84F/M9vB4agEqT0QSta06FFbKoceBgbfWvS/U9eGfMA+OC8FoyLiYqyIsy6UK5pur+Mn2MWMjtAtg0Hf/q3dRihHImY8MAC9FksvxDfXXnAeWfS3G+WZOr1ftyj5MChVXAFcPSYYoHaJ/yD/WSj83yI7cqxLRPl4LzGBuzLYowrF0hw06j36yBK5h541tXMvH2WK/hcTEhbJPv6bijLToYOQJMt1hDIMY2/EZdtk5XZT1oQ+OD7wnrg0zQ/uurAZ2VRIqfBsJGQgcoCru01wUzKn+GspFvr5DlvGR/nmDlDzcyYs71J63W5rF1uecRjYovqNGaZmOKdCzCGj55Hd+r37dk+aI
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1797230787-903271
+X-HE-Meta: U2FsdGVkX180WJi79UM7B7+jQq9OpZottpCQAaToK2VPn7odOt5C6KVKGlbD2Anp6glHxBvrSZAfB41XMMhIoSJ/L309YUljd4ote5+zBL55Dblc2JSn9E+ik75Ku7qTmVqisMDRlqiHubymus8m9YfW1dRVUDA99BGQ/eAv+7gVui6rUUV2PbOwv3j5AzWVCXSZX9agCjdXkCi3ki4qpVq2FA2f+QDt+f0OOnREt/Nlf/yg5iNTBFFV8jyYdygvSk02RlhKJt9K+R1YgV6VCAw7jSyLwi5PM4oSah8YoH4TnaDLOzvq+HjZ+o/wRbUhCWxUnMv6wsplCTw8emO4fHrw3zXFZ1vXhpemD7kSf0kR0U/I6edNVoG5IuC9VAcTOJm7KQ/HkHmUOSQwE/JcumttNlH5oFmkNGdX8W+p7+MIXwG8DPQBPhYQNxK3mR26IWmXwQZ5p5q4sLDMZxLJpr6oYaiJelUM/H4wGx2cPx1+Hn/xzP+ReMtc91uM2UkGRpXesdpiDw96m0pNMtvj8Q1NnhXU9gQKPIo7bt+dRGboV+lkDfZtb+7uqTNK3nPEoT7H3CtyNJk672H2dC8qd9Hfwpy+S2dwhzg8wUok0Bqg7D5NwOBpqC/PLwOqGlPZl4qQBN0wwX6js39oIdRE+rRjCzCtw32d9pMFurirbJBhH80/aSnUHN4WGAQt0qPwHkQQ0qnJHwTP2oM0lRS2P66bpsJqqwiIDH4tOU/BtxbvRyzhvW+gKdOOj1/xUPEQHXa3tarGzbqHb4voA82eAbiIwNd9QNE3G8fZt/T5c59iMtXO/TYu76YqQXZ75xcbYod1mjZ8IMQx09IX6nThD0mMLLNvLCfpbRH1RGYvVxCBYRE4B2wGJuc+e/5SwbB2PgKdF60yIq48cBICh9sHXSNGkXOX8m/4/xBn+Tq3p9rMBl+v2MB39o7rNJ7WCXAb419AenMMEGZhIRdHm19
+ 3Zdg/0DN
+ SfDBf2rpwYGCKI6cc9DdUROYUbWgmlybhojlzeHoSkStZDyfT26Uj58Iuou3SZTErXTSTA5WAc6MWY/MnVuEu1QC27y2VW5d1rq889FA2A2GJZW1ubwiKxddZVlq8g7V4BI2kqFbjX78rZVHTNHte+eJcqgnfUu9KCyygVm1qs62ukwdSL8VT4mt2lGFs2KjgfS2tiz8H+fJFh6QRh2TTdGa9KnoCKJDeGe0SFxqnDormsnz/OTjvJGLM3r7YGIJs/faTsuKTTye0mWvB2Vg+mpLu424zi+Zw50Vm8Sfst0aFLNTIOBdZ2DpFB9KEy0RI4bRAxG7qa69+JH488Ia2AJbzBxKwNXTKD8UdW5KqyniwVECyHupSlyUk7noGZZk4K5hv5QC6zi+4/MjxAzeAUIScVuqaOZW7U5g3zL1Udm7JYK4NUbawGhP7gX7rXdPQFTDk7CAtNYyvSW5/S+JmfX1QpDa5qrDDCeLndjYf8WJRogc418A1P+XiuJIHqzBgnP4V8hHdJf73lupvC+q2/KAvI9AHEQLnbd4AUzyZm8sqbEzRHpg5NPAaSTtd9QAxD7Ur
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -94,151 +96,38 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] mm: lru_gen_imbalanced() misses reparented folios at extreme
-  swappiness
-- [Medium] mm/mglru: reparented file folios beyond max_seq stranded in
-  GFP_NOIO reclaim
-- [Medium] mm/mglru: inc_max_seq() resets reparented gen timestamps,
-  risking min_ttl OOM
---
+On Mon, Dec 14, 2026 at 10:13:20AM +0800, Adrian Huang (Lenovo) wrote:
+> WARN() already handles the warning log level, so explicitly
+> specifying KERN_WARNING is unnecessary.
+> 
+> Remove the redundant KERN_WARNING argument.
+> 
+> Signed-off-by: Adrian Huang (Lenovo) <adrianhuang0701@gmail.com>
 
-commit ed8bb7a2dd2ac4bf93c1d0bbd7cdf7483b3fbd0e
-Author: Chris Mason <mason@kernel.org>
+Acked-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 
-mm/mglru: reparent without aging the parent memcg
+> ---
+>  mm/early_ioremap.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/mm/early_ioremap.c b/mm/early_ioremap.c
+> index 6215b90dfef3..70d63b7a0c18 100644
+> --- a/mm/early_ioremap.c
+> +++ b/mm/early_ioremap.c
+> @@ -99,7 +99,7 @@ static int __init check_early_ioremap_leak(void)
+>  		if (prev_map[i])
+>  			count++;
+>  
+> -	if (WARN(count, KERN_WARNING
+> +	if (WARN(count,
+>  		 "Debug warning: early ioremap leak of %d areas detected.\n"
+>  		 "please boot with early_ioremap_debug and report the dmesg.\n",
+>  		 count))
+> -- 
+> 2.43.0
+> 
 
-This commit removes the forced parent aging and retry loop in
-memcg_reparent_objcgs() so reparenting splices all child generations
-directly into the parent regardless of [min_seq, max_seq], and updates
-lru_gen_imbalanced() to include generations beyond max_seq.
-
-> diff --git a/mm/memcontrol.c b/mm/memcontrol.c
-> index bb6d5e27d0e6d..f077e59a339fb 100644
-> --- a/mm/memcontrol.c
-> +++ b/mm/memcontrol.c
-> @@ -297,18 +297,9 @@ static void memcg_reparent_objcgs(struct mem_cgroup =
-*memcg)
->  	int nid;
-> =20
->  	for_each_node(nid) {
-> -retry:
-> -		if (lru_gen_enabled())
-> -			max_lru_gen_memcg(parent, nid);
-> -
->  		reparent_locks(memcg, parent, nid);
-> =20
->  		if (lru_gen_enabled()) {
-> -			if (!recheck_lru_gen_max_memcg(parent, nid)) {
-> -				reparent_unlocks(memcg, parent, nid);
-> -				cond_resched();
-> -				goto retry;
-> -			}
->  			lru_gen_reparent_memcg(memcg, parent, nid);
->  		} else {
->  			lru_reparent_memcg(memcg, parent, nid);
-
-[Severity: Medium]
-Can deferring parent aging until reclaim time cause inc_max_seq() to reset
-timestamps[] on old reparented folios and trigger a premature OOM when
-lru_gen_min_ttl is set?
-
-Previously max_lru_gen_memcg() stamped lrugen->timestamps[next] at cgroup
-offline time.  Now a child's folios can be spliced into parent slot
-(max_seq + 1) % MAX_NR_GENS while max_seq stays unchanged, and sit there
-until memory pressure wakes kswapd much later.
-
-When kswapd ages the parent, inc_max_seq() unconditionally overwrites
-lrugen->timestamps[next] with current jiffies before advancing max_seq.  On
-the next kswapd pass, once min_seq advances to that reparented generation,
-lruvec_is_reclaimable() sees a freshly stamped birth time younger than
-min_ttl and returns false.
-
-If no other memcg on the node is sizable and older than min_ttl,
-lru_gen_age_node() invokes out_of_memory() despite gigabytes of old
-reparented page cache.  Preserving an existing older timestamp in
-inc_max_seq() when the next slot already holds folios (or recording the
-child's timestamp during reparenting) would avoid resetting their age.
-
-> diff --git a/mm/vmscan.c b/mm/vmscan.c
-> index e504acfed3f68..f86a66cb89bfc 100644
-> --- a/mm/vmscan.c
-> +++ b/mm/vmscan.c
-
-[ ... ]
-
-> @@ -5444,13 +5376,18 @@ static bool lru_gen_imbalanced(struct lruvec *lru=
-vec, struct scan_control *sc,
->  		swappiness =3D MAX_SWAPPINESS + 1;
-> =20
->  	for_each_evictable_type(type, swappiness) {
-> -		unsigned long seq;
-> +		unsigned long seq =3D min_seq[type], end =3D seq + MAX_NR_GENS;
-> +
-> +		/* Reparenting may leave folios in generations beyond max_seq */
-> +		for (; seq < end; seq++) {
-> +			long size =3D lruvec_gen_size(lrugen, type, seq,
-> +					sc->reclaim_idx + 1);
-> =20
-> -		youngest +=3D lruvec_gen_size(lrugen, type, max_seq,
-> -					    sc->reclaim_idx + 1);
-> -		for (seq =3D min_seq[type]; seq < max_seq; seq++)
-> -			old +=3D lruvec_gen_size(lrugen, type, seq,
-> -					       sc->reclaim_idx + 1);
-> +			if (seq < max_seq)
-> +				old +=3D size;
-> +			else
-> +				youngest +=3D size;
-> +		}
->  	}
-> =20
->  	/* the vast majority of pages sit in the youngest gen */
-
-[Severity: High]
-At swappiness =3D=3D 1 or 200, can this loop still miss reparented folios
-beyond max_seq and leave them permanently unreachable to reclaim?
-
-Just above the loop, lru_gen_imbalanced() rounds swappiness 1 down to
-MIN_SWAPPINESS (file only) and 200 up to MAX_SWAPPINESS + 1 (anon only), so
-the non-preferred type is skipped.  At those same swappiness values,
-try_to_shrink_lruvec() disables allow_drained_age.
-
-For example, with swappiness =3D=3D 1, suppose the parent has max_seq =3D=
-=3D 3,
-min_seq[LRU_GEN_FILE] =3D=3D 0 pinned by a file folio in ZONE_MOVABLE, and
-min_seq[LRU_GEN_ANON] =3D=3D 1 clamped by try_to_inc_min_seq().  If a child=
-'s
-anon folios from gen 0 in ZONE_NORMAL are reparented into parent slot 0
-(seq =3D=3D max_seq + 1), a zone-constrained GFP_KERNEL reclaim only scans
-[min_seq, max_seq] in scan_folios(), returning 0 scanned.
-
-Because evictable_min_seq() stays at 0 (pinned by the ZONE_MOVABLE file
-folio), should_run_aging() falls through to lru_gen_imbalanced(), which
-ignores LRU_GEN_ANON and returns false.  Reclaim then fails across all
-priorities down to 0 and can trigger premature OOM kills despite abundant
-reclaimable reparented memory (and symmetrically for file folios at
-swappiness =3D=3D 200).
-
-[Severity: Medium]
-Even without a zone constraint, can GFP_NOIO reclaim at swappiness =3D=3D 2=
-00
-strand reparented file folios beyond max_seq?
-
-When swap space is available and swapcache is low, get_swappiness() still
-returns MAX_SWAPPINESS (200) under GFP_NOIO because it does not check
-can_reclaim_anon_pages().  In lru_gen_prepare_scan(), lruvec_evictable_size=
-()
-then zeroes nr[LRU_GEN_ANON] because reclaimable_anon_is_low() is true, so
-anon is never scanned and min_seq[LRU_GEN_ANON] stays pinned.
-
-Meanwhile, scan_folios() only scans file generations up to max_seq,
-allow_drained_age is disabled at MAX_SWAPPINESS, and lru_gen_imbalanced()
-rounds swappiness to MAX_SWAPPINESS + 1 and inspects only LRU_GEN_ANON.
-As a result, clean reparented file folios beyond max_seq are never aged
-into [min_seq, max_seq], causing GFP_NOIO allocation failures.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213223658.3655=
-3-1-baohua@kernel.org?part=3D1
+-- 
+Sincerely yours,
+Mike.
 
