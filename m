@@ -1,119 +1,152 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D81DC606A31D
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 02:27:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2BE23606A32C
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 02:34:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ny10AZ50
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yfgEWB82
 Received: by kanga.kvack.org (Postfix)
-	id A28256B05B5; Sun, 13 Dec 2026 21:27:13 -0500 (EST)
+	id EF48F6B05B4; Sun, 13 Dec 2026 21:33:58 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 9B29E6B05BF; Sun, 13 Dec 2026 21:27:13 -0500 (EST)
+	id EA7AD6B05B6; Sun, 13 Dec 2026 21:33:58 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 87A556B05C0; Sun, 13 Dec 2026 21:27:13 -0500 (EST)
+	id D93986B05BA; Sun, 13 Dec 2026 21:33:58 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 54CCD6B05B5
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 21:27:13 -0500 (EST)
-Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id D7002A8805
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 02:27:12 +0000 (UTC)
-X-FDA: 85541001504.06.2A920B9
-Received: from mail-pg1-f198.google.com (mail-pg1-f198.google.com [209.85.215.198])
-	by imf27.hostedemail.com (Postfix) with ESMTP id 21CB54000C
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 02:27:11 +0000 (UTC)
-Authentication-Results: imf27.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=ny10AZ50;
-	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf27.hostedemail.com: domain of 3rFIfawYKCC8dfcPYMRZZRWP.NZXWTYfi-XXVgLNV.ZcR@flex--surenb.bounces.google.com designates 209.85.215.198 as permitted sender) smtp.mailfrom=3rFIfawYKCC8dfcPYMRZZRWP.NZXWTYfi-XXVgLNV.ZcR@flex--surenb.bounces.google.com
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797215231;
-	b=StVcqJW7HSODKYXLemagjPNhag06hQbILuEB3NMtTt1kcEm0lN9Bdnas9qRlA2VRDoxVq3
-	+D8/+I9RF36HWFR3aVokH7wQgeZ3AN6sy60ehwAQLxyaKIAwSPg/8kZIdxZYSe54fUIgqG
-	3VgKbBBemkf8NFQ/QM1mwlXhYKi0j2M=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797215231;
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 67E156B05B4
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 21:33:58 -0500 (EST)
+Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id E0D9A1A01FB
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 02:33:57 +0000 (UTC)
+X-FDA: 85541018514.03.4DD32ED
+Received: from mail-lf1-f52.google.com (mail-lf1-f52.google.com [209.85.167.52])
+	by imf24.hostedemail.com (Postfix) with ESMTP id EA990180002
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 02:33:55 +0000 (UTC)
+Authentication-Results: imf24.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=yfgEWB82;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf24.hostedemail.com: domain of hanchuanhua802@gmail.com designates 209.85.167.52 as permitted sender) smtp.mailfrom=hanchuanhua802@gmail.com;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1797215636;
+	b=Mk3Izazq6VDTXNXTYSiUJrDD2l0oQh7UEz2gluUreuIAj5MZaIkIBJSAHrqUZaSnQxESCN
+	JHWOHPojfQBDnejAwaUhqhdNESvBriHKSxH1XXdUdrCTQCXw0QP/bHFIdlZt96TJl0D0rb
+	IkQl03ZZPgpTfnXwCQ0rj5jBKq9K2K4=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1797215636;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=k9coxOw4f9teGvzjAa6ph0x1kXzOcLNdri2z0GKmx4M=;
-	b=0htq9suRFr6TxlFbYYKyJw1tvhkilu/dKAyeCOvbJtK6o7Elz7TyIK7edN4VQVpn/5po7A
-	DVfKjJRfKYZkHpQmcjok1b12iGRlPZSGv/TQBAItBBM2nmFoyudTRoAPcrE4ygsBwtY0ET
-	NcywH/zd7GxVfAYjFUyAL/ZmHLNBm7I=
-ARC-Authentication-Results: i=1;
-	imf27.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=ny10AZ50;
-	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf27.hostedemail.com: domain of 3rFIfawYKCC8dfcPYMRZZRWP.NZXWTYfi-XXVgLNV.ZcR@flex--surenb.bounces.google.com designates 209.85.215.198 as permitted sender) smtp.mailfrom=3rFIfawYKCC8dfcPYMRZZRWP.NZXWTYfi-XXVgLNV.ZcR@flex--surenb.bounces.google.com
-Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-cd66551e02cso2741311a12.2
-        for <linux-mm@kvack.org>; Sun, 13 Dec 2026 18:27:10 -0800 (PST)
+	bh=3TyfIg4H/6/0/sTxtqBubH4K6Ij4sodYKLCyqcKXvQM=;
+	b=Fc3NKWuU/y9f19LKex5aKIcB3wYREw3NxFmgWiBUFl5yjfhmCBtvU3/U2dX0PYmOWp9zkN
+	g/BID4VP+UP1WmVgiPnCc5uG1HGUaiOrDRLTFvGIFxZAzdSxrCoOFjuTFy/zb5IwZ3KPcR
+	tprnpmS0p8Q23U2ntqQkEQrncPYnrks=
+ARC-Authentication-Results: i=2;
+	imf24.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=yfgEWB82;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf24.hostedemail.com: domain of hanchuanhua802@gmail.com designates 209.85.167.52 as permitted sender) smtp.mailfrom=hanchuanhua802@gmail.com;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5c1ad0d0b72so250330e87.0
+        for <linux-mm@kvack.org>; Sun, 13 Dec 2026 18:33:55 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797215634; cv=none;
+        d=google.com; s=arc-20260327;
+        b=fD+cjTTvy412BQFiA+KLAG9mlmo8qW+yDWjVutt55Nb1To6wLpy3C6nyFie3QaAuvZ
+         ck1BmxHOn9wDUBpAUkfbkw6Jxd/ZUJ/zTgjrLtTyWcJ1YeZYCcC61bT5IJ3rfEeNNS+O
+         X6wsrsvuag/NfrP0+1Hzd+mS9StXV/FRojp5kqk7J0iXnspHtkzwrfkl0n2gKuGE1k1t
+         a6YagMDYzIpFdSlE4It5Cl/PwwRSSNUUZ2mR4CruYNT5sovbBqVUdyKRzfDUnSct9ace
+         hYmuiMokQu6RLPbQajD7AtMFckCwmOrraMK0l25KkGWq292ia81zCVmNpxwjaT7oyr1z
+         U7sA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=3TyfIg4H/6/0/sTxtqBubH4K6Ij4sodYKLCyqcKXvQM=;
+        fh=rGbaOUZ/88vkSW8+TCpHVn1BQlghK54hBOHHnYbyPt8=;
+        b=WPdeBv+tPMUjebP2rwRyXCr8ChWErMVjcJrA5nRLQmwRvJKgvOUmvn1ll/DcJUEb/K
+         oA+GrqDZTXgBXstFe+xkxkqyYp46oi5mJRiZ5r2J8IR5+dKy/60UmCkJIaQRmop7hDQQ
+         1BzzIrXD2kneTpSl+LRWsA43vpiqk1zfLnsJdPD8l9g+ELYGws8tTEeSWcpDvHR/eh+4
+         HHaWY39FC5b7qkx/h/mxUYXtWc/YsOSLb9Zp19RBQfYcoVn3T0+HRlrxeoE+h88/qybE
+         nbmpJVnY6G7fnSaUDdQU0WR7LpRXVVVkQhXv2xqHolttFuD+/6tu1Oud6U9K1ZuDfNJv
+         KRng==;
+        darn=kvack.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797215230; x=1797820030; darn=kvack.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=k9coxOw4f9teGvzjAa6ph0x1kXzOcLNdri2z0GKmx4M=;
-        b=ny10AZ50zcz159zLhIha/a7F3IlKaa1xxJhPGmVkxbsSk0txKYbMA2db/7QLAIGC5R
-         IYJ6/cZGBcbyLukNQgIMd76NdrjSxRBaKvsUQgS0qffLxtesfJ+s9Je/EEa/rIi4WSnO
-         YP7YGQEBlojYia3ZAwDziP6DcrHJGbR4v4wqaFDuKuWcRLs73CGi9sgjCTXyfV1Sf4PZ
-         cAN24Stf803cAJyf0xoYlqWK75yg0svx7VfcWWkgC5mFmm0PxSHDBOXlO3jhY5SnJDPt
-         NLJXJKeJSIQhRILN/IwmIjI0GAJSq5TvZiDTF3BEoV5hln5gQTLNeVI07uGXgT7Z8fa6
-         7FRw==
+        d=gmail.com; s=20260707; t=1797215634; x=1797820434; darn=kvack.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=3TyfIg4H/6/0/sTxtqBubH4K6Ij4sodYKLCyqcKXvQM=;
+        b=yfgEWB824OWfHUDbSW01Z4Y3x7B67QFoE4hIFXZPW8zR2Oyualsbd6SGoJRJJJnIYT
+         Smq65UNsyrjQsGK2x/r4cfgAHz+JQnjrAOR1wvRMd0jo19t7VK3oAJoRxTvg8qqWVFWT
+         ATndMK1HuL9eU4Y7nrkMESmLVg15ExSMrUFPzu/Cve81/UzVmpyAJDt7yGCfO5o0bAZu
+         vW+ssUOo6zjKXcOUBP3ABFphQJxh7rUCB8Gtn+ibeFDp/yNNCkYB6bfasdJHzFf2qsTX
+         3wzRlIlCX7SiGcchZ1V6zqKV8RUZLdWJ0T5P5Zo+7I/AWp9l/O3fU5fwP1e5B7hfiH9P
+         Z7JA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797215230; x=1797820030;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=k9coxOw4f9teGvzjAa6ph0x1kXzOcLNdri2z0GKmx4M=;
-        b=GjAiRlslV03sIZGEV0xIUxri5+Bx5Bo8Uguich76MmBn5C8c/ydhz/+CPo3ByhZ9ig
-         Zm0MXlHU9hOomhv1W89WVqCcrZGEb+SePxlhfU1tnRYZkYEc1UWZV0PYni6lpR+iLfan
-         PdIdmN/QAknvnNXQ1TSMnvJF2QJETbTaqvmbExQNA+d3/1nMaHQH5Bs1wweZnXcTyx0J
-         Q2/b0cTC2UR39s6xbQ4EFuiPrbviDNCTYVjkXahYbJSFEX0EqEOdrY2+lPow0eyVOgdb
-         eoj7KiL2IETNPcLjO6zV4zC26zl0Mru9JHDyXoZ7u0P01xvL8AoU5s3VSoO14qSBlDcX
-         VUeQ==
-X-Forwarded-Encrypted: i=1; AL+hErG0eJ41CeGhPdPEq98jxOGQ45KQDkL5Df6ae8QaH2+xDWubSfYLTMrIInvrYHcVmsKQ+fy5taSo3g==@kvack.org
-X-Gm-Message-State: APuU4Z+8eNn7BgCQMTg/5ccqmRvHrlwG2/U8ucsUTAfOutLLfsiH/TVu
-	GkeBYnnc7VJKtamrKpGSRDlr7pR4z31VTy6LoJ38xanT+1/3DVlSWR4e++WLkOv4ly6JwJdH/HZ
-	MWuR8qw==
-X-Received: from dlad28.prod.google.com ([2002:a05:701b:221c:b0:1b7:7751:f9])
- (user=surenb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:2391:b0:389:ae9d:d3dd
- with SMTP id 5a478bee46e88-389fc9a2c06mr6804009eec.40.1797214892966; Sun, 13
- Dec 2026 18:21:32 -0800 (PST)
-Date: Sun, 13 Dec 2026 18:21:23 -0800
-In-Reply-To: <20261214022125.150073-1-surenb@google.com>
+        d=1e100.net; s=20260707; t=1797215634; x=1797820434;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3TyfIg4H/6/0/sTxtqBubH4K6Ij4sodYKLCyqcKXvQM=;
+        b=klSqC7m2hokGrShK+EsUD7BBs100vJs2qAP1f3xBVozQT/QhJz0pZWnzB+n7tkr92l
+         /OSA3W4vSWIi3Kex8Xk1x//qpRq6VvSUIQz+prgJhdSW0uA+K/bYXKtYmfDaFMyUy92D
+         2JIDKHj1wLyl7kYw92V3eWAqrnc3UcHCsm8VRwOydsFHNpsjZ3BaF40QuvhFYQbinYa1
+         ++WFRtYFsOHURGzvC2BdesVw/4J/rNb+xyLtEOdzaWpLNZRCRdUcPYmm1XSglWQjZ1CA
+         CfPYFWBBmhU6YQl5ix9e6QzyDhQFUNeydCdqvQCZu38aVWEsmZ/RCcUTqk9ztMX7teF/
+         yG/Q==
+X-Forwarded-Encrypted: i=1; AL+hErGrIbUs709hVUUyqhviMMovWdDypfRQpGYo6G+vT9kEz+fTy39kYqF5BnCBQXnP0a63HHvWboQlAQ==@kvack.org
+X-Gm-Message-State: AB4q+uGVWPZZ/vCP5MIF74gullQOvAsylV1qGnx6fl0LkXAc8Zv0Fgxw
+	dGqnQH9SFTZ+yZ7pWDleQ/0npUpYWrQceYPSWGiKSdqXEY1ZmWpMu0sgJYXIUx4Xu0U63YjFHje
+	Fi1Euym+ECPohD2vVWzARasRaEW25Q9E=
+X-Gm-Gg: AZFdTZd03GCGGFsCrwTsbMDA39qRkPIqF1yZbnzHG3GhqSHfUgynbkzj9fyDMpG23So
+	6U5nyqfJoC52yRwuoyZv/MbCg3+cSSaIv/b0h+8rlLZjsLBW/p4bZp5+dtFvwyInTKLOdw6fu9f
+	93dZCD30/Zp4ZS311VvVl0EVCrv+feiIJ4rI3fZaEGXsK6pNTXDZd8zXgu1RiZHEANYtToPiNFM
+	GySzU3R39/9YrKMBI9Xz690LTHOt5qXju6Mi76a1CN3S6hi3rgw3+9IUkfmzO4G1uOpg3h5keff
+	fuxAKz6wAk0ecs19TYWyQb5NLN2XPhuBxunT2bIc4TgsAJyqTWK3tkuKxyQMA9vabmea30kJHR0
+	VlAfF0O47P6GjIq3b6fiBpc/qNNdMkd0uThA4vg==
+X-Received: by 2002:a05:6512:31cf:b0:5bf:cf6d:ef1 with SMTP id
+ 2adb3069b0e04-5c5120068d0mr1640352e87.0.1797215633928; Sun, 13 Dec 2026
+ 18:33:53 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-References: <20261214022125.150073-1-surenb@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214022125.150073-3-surenb@google.com>
-Subject: [PATCH 2/4] mm/vma: return distinct error codes from vma_start_read()
-From: Suren Baghdasaryan <surenb@google.com>
-To: akpm@linux-foundation.org
-Cc: david@kernel.org, ljs@kernel.org, liam@infradead.org, vbabka@kernel.org, 
-	shakeel.butt@linux.dev, pfalcato@suse.de, jannh@google.com, rppt@kernel.org, 
-	mhocko@suse.com, hanchuanhua802@gmail.com, baohua@kernel.org, 
-	wangzicheng@honor.com, ast@kernel.org, song@kernel.org, jolsa@kernel.org, 
-	ihor.solodrai@linux.dev, daniel@iogearbox.net, andrii@kernel.org, 
-	eddyz87@gmail.com, memxor@gmail.com, martin.lau@linux.dev, 
-	yonghong.song@linux.dev, emil@etsalapatis.com, brauner@kernel.org, 
-	jack@suse.cz, adobriyan@gmail.com, corbet@lwn.net, skhan@linuxfoundation.org, 
-	rdunlap@infradead.org, surenb@google.com, linux-mm@kvack.org, 
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, bpf@vger.kernel.org
+MIME-Version: 1.0
+References: <20261205033951.1811578-1-hanchuanhua802@gmail.com>
+ <CAJuCfpFJszXAKgoHiAVRGrfC5A1Gi3f-OqgqSdepgpArX3vqJw@mail.gmail.com>
+ <CAD0eUra-8mHoKF3H1EsKZfisyGN_4UvGpK0_twJXfCsmDkMsbQ@mail.gmail.com> <CAJuCfpECdVhtnyqXmKmWqYB1pxiiVL7qSV6ZgbMKwk45HY=agg@mail.gmail.com>
+In-Reply-To: <CAJuCfpECdVhtnyqXmKmWqYB1pxiiVL7qSV6ZgbMKwk45HY=agg@mail.gmail.com>
+From: chuanhua han <hanchuanhua802@gmail.com>
+Date: Mon, 14 Dec 2026 10:33:42 +0800
+X-Gm-Features: Aa3M54rkekpE5zNlQy1q9J-T0J5p3kN3FyUz3ebC0mfo-P9cCuXpkom9Ao39mbI
+Message-ID: <CAD0eUrbiU6JV8=VG1OsoxSQYUr0oT7wPMy6PUyw6b23tNAtmDQ@mail.gmail.com>
+Subject: Re: [RFC PATCH 0/2] mm: add try_lock_next_vma() and use it in the BPF
+ task_vma iterator
+To: Suren Baghdasaryan <surenb@google.com>
+Cc: Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, Yonghong Song <yonghong.song@linux.dev>, 
+	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Chuanhua Han <hanchuanhua@xiaomi.com>, 
+	Vlastimil Babka <vbabka@kernel.org>, Shakeel Butt <shakeel.butt@linux.dev>, 
+	Pedro Falcato <pfalcato@suse.de>, David Hildenbrand <david@kernel.org>, Jann Horn <jannh@google.com>, 
+	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
+	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
+	Barry Song <baohua@kernel.org>, linux-mm@kvack.org, bpf@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-X-Rspamd-Queue-Id: 21CB54000C
-X-Stat-Signature: y8wm67bj8hdh1ozjjhcdcy9zqxzjrfxe
+Content-Transfer-Encoding: quoted-printable
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1797215231-214895
-X-HE-Meta: U2FsdGVkX18wh9UQAYOoiTCUMh2w+n2sacKybU7MJKs2bUz0G0RGBXiPGH+aV8CmMblhix8EcvDj88Tdwi5oSh+gsTi6lf34tdIFC/CNFejWvONQs9bylA2aQB/hHyTNhwpLE/Eqqv7Tk5bxT45SZAmPOzrVaaQa+MOYHdgdll00GzUdqQrnALl7ir7WqGvSz8Lc9NEqDsgiuAp5W2EndLYOQWtRSYZD5f5eay7h1og2LRF3F27VwOM11lrBUj+ORrc6jaZGcyJ4Rvq1uO+/v3Vd8sabBvtujHTW/a3VO7AtdALE3o5fJSfljjR705knEuSfFdOHnqRAl4cTXICf6VtEJ5R5kw6DLotkmxryIUhVd91WdgyiLVNT5IgygcbigFvKaR/v5zWBmsyhqG9bVLIl3xV4Hgyt1t6MBCqN70U2pdFVEUJSRUUeuDv+tFB+e5yWzfDca0lJLiidLK2mUiNg4p2T4iCqOLuJJWIPAU2sSq7+MoK7ZLd/DXeOiFe4H5gs1XjKde64s4xkEwFsj26XKWb2Fc183LRHMR6UnNVjma8hofUrafXYDg6+760o3jVg1Iuj8v7V92nrfA/F1+pmETVQzvMTJ/ypfi+FBkkuCZe7NkQjljlwfJQ0pYPdhsbVUK+WmkL+bgEvds65E3MSDGype5Hu/zCLd+Jq5n1x0GvpDS9L96jludIFPg/xqV+6RSmorq0oymR1UkyVWgP7YuhERv4SIoITyUPbsEgbkDKgD9pXbf/O5Ch7ih0WHNNg2VvvyijdrxNcAN9ItBQN7oSNv5vcdh9AQq8GYO6JtSfIQSKXXPNSFyI46H2kxgALfw6FHFmsgQvUTOMHZsOBoaUz3CgRjcmO3GhEsih02SaYvAG9LXacIscjR6X/2raajjbtjENGFNuS4IIs5/0uJsk48eMQdyTXrXk6Ln1q9EFyoTzN63L2sew1dfwTym82xfTmzLEw2eybDKK
- rgd3v2wX
- fyTNdImeR0EqYpFUrGJPxATl5mg++hFCvMVlIm9FftL/jvGIkFHHgaCoGDyqM7scuN5VoAz4wI88wWA51vieYE09DqKdQVpqL9u9TzsXOGV7XfvGJAEFxpY11hTu/ikE18ltCOy1a5o8aHBHWFC+EUp+9eRxP9agTReku4OLTvTEPuaB65BQ+k7s7JMYAAzVJhKfA/lXWUAxkPpG2qH2OqfpD88crTEu5M6wJsBRx9jpuPTaV3c3qakKlE7/LsUT+/ebPIN2go5K6H/oKAuovywESCwkkRe+mIYnpwtNiWqY+IFmNlYFY8YoGxyO2GXuvApaKnppAGvWqy5PXoz8VgSLEhkCRcpdp/GGJae4GwCqTVDD0ghZoV60KZVC8kJLR2J8qp25UMf5KokRYFcDVB3oTAcXcZqCfzAsAupCs0x1pAzX8MZP6wbpreChR9C8csaCu5AmqAHkPS3tO8JGKs26CBcLRL7KhJ9i2jjy6P9PuAaGhKRSpDQipGUUTDp2/3uAmo4adMNkuYQ3dcWsdBF8FkwQCBQbwjhqyFbaXGarzk4jB29uOWahr61d06t77iXE/BYuUFNJtAxDWJX8vIEVZxSuiGEZoR+vggKQu3EquieXQqMJG/EcHUDnbMv8vXqMOLT5p86DqAnD/qaDZLHUZGye2AI8CR6w7d5PWVgMBDvDfjPo3Uh5F4Y/NrC2kjUaKXgk5Qgr0/Tu1NPbVTHTLS9mgPt7bk8+rHgIitcd1a4PvuAglZQ59TtHXa2CwhicUMb+Nqj3NmqRVkVRs3q++BDNaFG/nevA5UtShJkQA8pCuurjQSRSgaZUShEZbC+B+
+X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Stat-Signature: 6pj67asgaf6hywm9gq3zqsumurc3ian1
+X-Rspamd-Queue-Id: EA990180002
+X-HE-Tag: 1797215635-664950
+X-HE-Meta: U2FsdGVkX199A4FatvveuYYu9sqPTBYL+3f5HLbdQ+MQKJV54p7ruq5itWtsTZmukRO1p/FYOuUIJHR1HkMf0n2OLOUyRkQD7HMBpr2SdeBejga/7PntxECdt6CMC1jkZp67iPTgi+Sq+RlLAXq60dOMLkQgTJdlbFhik6TYMgjI2n1W2pJxmYKyN9CgkOq4jxrCRQtQT2o3iKkIa9AQzgXsLhOEajsyF9xEu+2YWn1kKeQJ1aeL0SO/0WGy7s+Bh0hoCRMpETjMOn7WpRpetpU8SmhtZa0GLoqfw3psrAOBp9H7goLNpMPCUWUrZeILd1jCWELy8AXNBj91Bu7SzS+U/yHGlvy5aCDjT/3N/8QKpSCdvxyFZX708wfDw9+tQvH42pIYVNqcZqmWMTmF/fdcYQhYwYwzC/Zy9TItpO5s8N3OqgSnpwBKeQRifRen3Y8HnISy+OmjODxGmC+2btUHQb7+WuP4MFvqXwHTL+tyTLKChE7HOPaNDFaTXhZX6a1pcmczq/9sDskF4IQLoBYedvGJjPGuEGd5gGjJdJPpbvYio+JR5K6MMmMYgVgvSt4O1ibEzF/ws4ia822PtoteMoKjDJ9ERbcu5QkBtC9G0AKRsMqFJv8p4qMfFJVV7SWcmXGVGUzMwijIZTmQa6Yv3JLVlMhC9PuVwj5VEbxc79whv7XBGO+LaN0z1gVzau5qnZxpwlbQ0ncPsjAV7Dv8ywYkJiXCkWOD7Ahz4tUbX/MC8E8z0XNvP/cx6NewcmA8NisTQ4My07aAzTPtjCeGk3x9IV5+9PQ8iguaoQA9zibeozhLwYUb81iKViHRWw2BWmpi7tHslPcjyPTVZ9ZlE/NDanhJnlTjOlnbmTXaPPka0Z5NMS5qnxBs5ykgq6QswlE9j69u0853LfSUWtxvKmK4algvv7pWqsDtC8DJR27H43ovmD/3LkH8SAFRd0VyLVMX+FEoAsMs8x7
+ vyb+5in8
+ UYPzodPmSYFkNE74jplwviEgPpW6LtnVTWjKw0tDFzlFBxbuawuZDg7Fz7aiFANkFm/wAdVdii4YGEVFy/R119EVJxrfKNvm0uiCF38O2r6/2qs7kXdjeciyTpbDYtbneHHyaA3Vlh4LwKTfjx9jpwImRjdcDXVmzb9yhwGJ8UkZtH4vWDpo1DFYntvIOcD97g8kIICbEog2VV7VgybWBEhz8nFcFUVz9Sln03pzzzRybB9LyB8qTJQ++mYPMP9pU91ZrPJgZv8oWT6O5K7HqqRqldWZnMJa++6vaDMTrmVAqW97fPR7ZB0/ikS+XSeKgII8T+LQElEb64zJu/EWgiAJxPhU2gNhAH4MRfeGJZwV/To9FmkMLkbYti8MNLFIUCbqK6yZh4RTEM4iJZPMjCrAZIIuLttFZx9g50ggGp/xmcoIkQVnkSQigdTQ34jkxBhHNBUXuxcNqKUeYGGuUEuWWS08Zy3HUTRR+Ugxwwla7RjmeYUb153ujhog9gTeGUDYLOs2WxZCxltq0VtJ8Lxkj5PLH+APz8hP1WUld6KeGBf53Je7Ks2pAGDVy1Rozl0IFcoRK+zqUOU97BLu5tapdl/C3jNEfBOpC4zbVCOl19G1y9FMy543JUZ0YVnDSwyFv/R2NDhAnyM/WvLOLlpNdDSiGaEB3Nj5TGwvD3YO/kMgqWNeWCxWVZME5DohJHk34NOzDTSu2P6OhR/l6nTP0iFgD83Fxy3e+H0/GJeUulrnsMK9/DX+JIxGhycydlDnJ
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -122,201 +155,35 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-vma_start_read() reports failure in two ways: ERR_PTR(-EAGAIN) if the VMA
-got detached, in which case the lookup should be repeated, and NULL for
-everything else. The latter lumps together a write-locked VMA, which is
-worth waiting for by taking the mmap lock, and a vm_refcnt overflow,
-which is not going to go away by retrying.
+On Mon, Dec 14, 2026 at 10:24=E2=80=AFAM Suren Baghdasaryan <surenb@google.=
+com> wrote:
+>
+> On Mon, Dec 7, 2026 at 10:14=E2=80=AFPM chuanhua han <hanchuanhua802@gmai=
+l.com> wrote:
+> >
+> > On Tue, Dec 8, 2026 at 11:20=E2=80=AFAM Suren Baghdasaryan <surenb@goog=
+le.com> wrote:
+> > >
+> > > Hi Chuanhua,
+> > > This is very much in line with my planned refactoring but there are a
+> > > couple of changes I want to get in first, which I think should make
+> > > these later changes cleaner. I started the refactoring over the
+> > > weekend and I think they've come out quite nicely. Let me clean them
+> > > up this week and I'll post the first version either late this week or
+> > > early next week. It will include try_lock_next_vma() function which I
+> > > think you will be able to use as is.
+> >
+> > Thanks, Suren, that's great to hear. I'll hold off on a v2 and wait
+> > for your series, and I'm happy to review and test it :)
+>
+> Hi Chuanhua,
+> I posted the cleanup at
+> https://lore.kernel.org/all/20261214022125.150073-1-surenb@google.com/
+> Please take a look. I think you can use trylock_next_vma() as is.
 
-Give each failure its own error code and stop returning NULL from
-vma_start_read():
+Thanks a lot, Suren, that's great! I'll take a look.
 
-  -EAGAIN     the VMA got detached, repeat the lookup;
-  -EBUSY      the VMA is, or appears to be, write-locked;
-  -EOVERFLOW  the VMA has too many readers.
-
-Use -EOVERFLOW for the vm_refcnt overflow reported by lock_next_vma() too
-and update its users in fs/proc/task_mmu.c accordingly.
-
-Signed-off-by: Suren Baghdasaryan <surenb@google.com>
----
- Documentation/mm/process_addrs.rst |  8 +++++---
- fs/proc/task_mmu.c                 |  4 ++--
- include/linux/mmap_lock.h          | 19 ++++++------------
- mm/mmap_lock.c                     | 32 +++++++++++++++++++++---------
- 4 files changed, 36 insertions(+), 27 deletions(-)
-
-diff --git a/Documentation/mm/process_addrs.rst b/Documentation/mm/process_addrs.rst
-index 04b649818cc1..e2f00cf3f12c 100644
---- a/Documentation/mm/process_addrs.rst
-+++ b/Documentation/mm/process_addrs.rst
-@@ -801,9 +801,11 @@ reference counter and sequence numbers belonging to the containing
- :c:struct:`!struct mm_struct` and the VMA.
- 
- Read locks are acquired via :c:func:`!vma_start_read`, which is an optimistic
--operation, i.e. it tries to acquire a read lock but returns false if it is
--unable to do so. At the end of the read operation, :c:func:`!vma_end_read` is
--called to release the VMA read lock.
-+operation, i.e. it tries to acquire a read lock but returns an error pointer if
-+it is unable to do so: ``-EAGAIN`` if the VMA got detached and the lookup should
-+be repeated, ``-EBUSY`` if the VMA is write-locked, or ``-EOVERFLOW`` if there
-+are too many readers. At the end of the read operation, :c:func:`!vma_end_read`
-+is called to release the VMA read lock.
- 
- Invoking :c:func:`!vma_start_read` requires that :c:func:`!rcu_read_lock` has
- been called first, establishing that we are in an RCU critical section upon VMA
-diff --git a/fs/proc/task_mmu.c b/fs/proc/task_mmu.c
-index 1a3e04c4fd78..c7394f80157e 100644
---- a/fs/proc/task_mmu.c
-+++ b/fs/proc/task_mmu.c
-@@ -219,7 +219,7 @@ static struct vm_area_struct *proc_get_vma(struct seq_file *m, loff_t *ppos)
- 	/* Store previous position to be able to restart if needed */
- 	priv->last_pos = *ppos;
- 	if (IS_ERR(vma)) {
--		if (PTR_ERR(vma) == -EAGAIN && fallback_to_mmap_lock(priv, *ppos))
-+		if (PTR_ERR(vma) == -EOVERFLOW && fallback_to_mmap_lock(priv, *ppos))
- 			goto retry;
- 
- 		/* Advance to avoid spurious buggy seq warning in dmesg */
-@@ -541,7 +541,7 @@ static struct vm_area_struct *query_vma_find_by_addr(struct proc_maps_locking_ct
- 		return vma;
- 	}
- 
--	if (PTR_ERR(vma) == -EAGAIN) {
-+	if (PTR_ERR(vma) == -EOVERFLOW) {
- 		/* Fallback to mmap_lock on vma->vm_refcnt overflow */
- 		mmap_read_lock(mm);
- 		vma = find_vma(mm, addr);
-diff --git a/include/linux/mmap_lock.h b/include/linux/mmap_lock.h
-index bada7a03ddf4..e42f391a8ab7 100644
---- a/include/linux/mmap_lock.h
-+++ b/include/linux/mmap_lock.h
-@@ -246,6 +246,8 @@ static inline void vma_refcount_put(struct vm_area_struct *vma)
-  * VMA can't be detached while we are holding mmap lock, therefore in practice this
-  * function can fail only when there are so many readers that vm_refcnt overflows.
-  * The failure case is very unlikely and is already annotated as such internally.
-+ *
-+ * Returns true if the vma is now read-locked, false on vm_refcnt overflow.
-  */
- static inline bool vma_start_read_locked_nested(struct vm_area_struct *vma, int subclass)
- {
-@@ -260,17 +262,7 @@ static inline bool vma_start_read_locked_nested(struct vm_area_struct *vma, int
- 	return true;
- }
- 
--/*
-- * Use only while holding mmap read lock which guarantees that vma lock is not
-- * contended (nobody can concurrently write-lock the vma). vma_start_read() need
-- * not be used in such cases, as the mmap lock already excludes VMA writers so
-- * its sequence number checks are redundant.
-- * This functionality is used to obtain vma read lock and drop the mmap read lock.
-- *
-- * VMA can't be detached while we are holding mmap lock, therefore in practice this
-- * function can fail only when there are so many readers that vm_refcnt overflows.
-- * The failure case is very unlikely and is already annotated as such internally.
-- */
-+/* See vma_start_read_locked_nested(). */
- static inline bool vma_start_read_locked(struct vm_area_struct *vma)
- {
- 	return vma_start_read_locked_nested(vma, 0);
-@@ -551,8 +543,9 @@ static inline void vma_rcu_iter_init(struct vma_rcu_iter *rvmi,
-  * Locks next vma pointed by the iterator. Confirms the locked vma has not
-  * been modified and will retry under mmap_lock protection if modification
-  * was detected. Should be called from read RCU section.
-- * Returns either a valid locked VMA, NULL if no more VMAs or -EINTR if the
-- * process was interrupted.
-+ * Returns either a valid locked VMA, NULL if no more VMAs, -EINTR if the
-+ * process was interrupted or -EOVERFLOW if the VMA has too many readers, in
-+ * which case the caller may fall back to using the mmap lock.
-  */
- struct vm_area_struct *lock_next_vma(struct vma_rcu_iter *rvmi,
- 				     unsigned long from_addr);
-diff --git a/mm/mmap_lock.c b/mm/mmap_lock.c
-index e2651ebfd689..83dda71b59c4 100644
---- a/mm/mmap_lock.c
-+++ b/mm/mmap_lock.c
-@@ -217,8 +217,16 @@ static bool vma_seqcount_is_write_locked(unsigned int vma_seq, unsigned int mm_s
-  * using mmap_lock. The function should never yield false unlocked result.
-  * False locked result is possible if vma gets reused and attached to a
-  * different mm before we lock it.
-- * Returns the vma on success, NULL on failure to lock and EAGAIN if vma got
-- * detached.
-+ *
-+ * Returns the read-locked vma on success, otherwise one of:
-+ *
-+ * ERR_PTR(-EAGAIN)    - The vma got detached from under us. The caller should
-+ *                       repeat the lookup, it will find a different vma or
-+ *                       none at all.
-+ * ERR_PTR(-EBUSY)     - The vma is write-locked. The caller may wait for the
-+ *                       writer by taking the mmap lock.
-+ * ERR_PTR(-EOVERFLOW) - There are too many readers. The caller may use the
-+ *                       mmap lock instead.
-  *
-  * The RCU read lock must be held by the caller.
-  */
-@@ -241,7 +249,7 @@ static struct vm_area_struct *vma_start_read(struct mm_struct *mm,
- 	vma_seq = READ_ONCE(vma->vm_lock_seq);
- 	mm_seq = READ_ONCE(mm->mm_lock_seq.sequence);
- 	if (vma_seqcount_is_write_locked(vma_seq, mm_seq))
--		return NULL;
-+		return ERR_PTR(-EBUSY);
- 
- 	/*
- 	 * If VM_REFCNT_EXCLUDE_READERS_FLAG is set,
-@@ -253,8 +261,14 @@ static struct vm_area_struct *vma_start_read(struct mm_struct *mm,
- 	 */
- 	if (unlikely(!__refcount_inc_not_zero_limited_acquire(&vma->vm_refcnt, &oldcnt,
- 							      VM_REFCNT_LIMIT))) {
--		/* return EAGAIN if vma got detached from under us */
--		return oldcnt ? NULL : ERR_PTR(-EAGAIN);
-+		/* The vma got detached from under us. */
-+		if (!oldcnt)
-+			return ERR_PTR(-EAGAIN);
-+		/* A writer is excluding readers. */
-+		if (oldcnt & VM_REFCNT_EXCLUDE_READERS_FLAG)
-+			return ERR_PTR(-EBUSY);
-+		/* Too many readers. */
-+		return ERR_PTR(-EOVERFLOW);
- 	}
- 
- 	__vma_lockdep_acquire_read(vma);
-@@ -284,7 +298,7 @@ static struct vm_area_struct *vma_start_read(struct mm_struct *mm,
- 	mm_seq = raw_read_seqcount(&mm->mm_lock_seq);
- 	if (unlikely(vma_seqcount_is_write_locked(vma_seq, mm_seq))) {
- 		vma_refcount_put(vma);
--		return NULL;
-+		return ERR_PTR(-EBUSY);
- 	}
- 
- 	return vma;
-@@ -301,7 +315,7 @@ static struct vm_area_struct *vma_start_read(struct mm_struct *mm,
- 	vma_refcount_put(vma);
- 	mmdrop_async(other_mm);
- 
--	return NULL;
-+	return ERR_PTR(-EBUSY);
- }
- 
- /*
-@@ -410,7 +424,7 @@ static struct vm_area_struct *lock_next_vma_under_mmap_lock(struct mm_struct *mm
- 	if (vma) {
- 		/* Very unlikely vma->vm_refcnt overflow case */
- 		if (unlikely(!vma_start_read_locked(vma)))
--			vma = ERR_PTR(-EAGAIN);
-+			vma = ERR_PTR(-EOVERFLOW);
- 	}
- 
- 	mmap_read_unlock(mm);
-@@ -466,7 +480,7 @@ struct vm_area_struct *lock_next_vma(struct vma_rcu_iter *rvmi,
- 	}
- 
- 	vma = vma_start_read(mm, vma);
--	if (IS_ERR_OR_NULL(vma)) {
-+	if (IS_ERR(vma)) {
- 		/*
- 		 * Retry immediately if the vma gets detached from under us.
- 		 * Infinite loop should not happen because the vma we find will
--- 
-2.56.1.987.g2ec0ab4260-goog
-
+--=20
+Thanks,
+Chuanhua
 
