@@ -1,102 +1,112 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D4E99606A31F
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 23:18:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 96D7F606A321
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 23:32:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O/DRDLTF
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=j6GsSQSZ
 Received: by kanga.kvack.org (Postfix)
-	id E67CA6B05CC; Mon, 14 Dec 2026 18:18:14 -0500 (EST)
+	id 81E5A6B05CE; Mon, 14 Dec 2026 18:32:11 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E40AD6B05CD; Mon, 14 Dec 2026 18:18:14 -0500 (EST)
+	id 7F5D56B05CF; Mon, 14 Dec 2026 18:32:11 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D56846B05CE; Mon, 14 Dec 2026 18:18:14 -0500 (EST)
+	id 733416B05D0; Mon, 14 Dec 2026 18:32:11 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 67D306B05CC
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 18:18:14 -0500 (EST)
-Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 04C081605A7
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 23:18:13 +0000 (UTC)
-X-FDA: 85544154108.03.3A03604
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf31.hostedemail.com (Postfix) with ESMTP id 5A24820006
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 23:18:12 +0000 (UTC)
-Authentication-Results: imf31.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="O/DRDLTF";
-	spf=pass (imf31.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 48D446B05CE
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 18:32:11 -0500 (EST)
+Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id D47211A03BB
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 23:32:10 +0000 (UTC)
+X-FDA: 85544189220.21.67247E3
+Received: from mail-ot1-f69.google.com (mail-ot1-f69.google.com [209.85.210.69])
+	by imf28.hostedemail.com (Postfix) with ESMTP id 2DF30C0017
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 23:32:09 +0000 (UTC)
+Authentication-Results: imf28.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=j6GsSQSZ;
+	dmarc=pass (policy=reject) header.from=google.com;
+	spf=pass (imf28.hostedemail.com: domain of 3d3wgawYKCFIuFu02708805y.w86527EH-664Fuw4.8B0@flex--avagin.bounces.google.com designates 209.85.210.69 as permitted sender) smtp.mailfrom=3d3wgawYKCFIuFu02708805y.w86527EH-664Fuw4.8B0@flex--avagin.bounces.google.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797290292;
-	b=ajR0LOpcGdTpNFUSPOE1IAlYVilQQSv/CkQYEXyoLrh9NoyO9S0cWWRhMNtex3HXkCdV/j
-	qt+kVWj4FPSqdVnoD9/EuHQHaYpUSzOO73wz0xJGZy+kSbEkd1fHjJz5F7Ei1Q/8xoqgxW
-	wvBM8XGI6u2UsphDHGaT2cbZxqH2MAU=
+	t=1797291129;
+	b=MRBsKtUVuU2iwD5HnMtAl0W3lkn8Rnc1XL58eLC06mlR6R4Fz3yall96ctKrPvEyKnek7T
+	F42C6JiXWM0qmS1218n5pQgkdIL1/7QaWJNu2nB5UnnyyZwv9f0qfdOiVRw/JnLmGePegQ
+	YDojBmd2bw2CiHytfb5yUgrDuYt68U8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797290292;
+	s=arc-20220608; t=1797291129;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=beOfE+VYEH9K6E9onpur8dNTGowFX3QtaKCbNowoF4o=;
-	b=Md0kuQ9djoUu2n6eU0SvGR0d1yc98tM9sW+13qsAYwBmI9awxeldCGAFqNAblDTkYdGkCD
-	0aNVDVwa1o4Lskz6MbqXT9dTOKhBsWVUlrrRUUvQAQ3XegknRulCMZ7ZzRasqGjzrWZjYL
-	1Lrgt5KGsaA+9/HvhJidEFur0rhoH/Q=
+	 content-type:content-type:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=5TyPFWOI9ILZP7baIt5X9Jhua0h4vHAbeZbY5TcGmjA=;
+	b=Ygf450EG7TAK4SwSLyZMPu0nzNTiJ8Pf+2ttF+efOtO6BxygR2IcHYrWMxhW5kQbymWF33
+	a4A42s2TRcFiq6mxS3+XRmcU3dhqQFwe3LaKWfnvt+iw41YPstlyc/8ooZIqw+rNakKVWA
+	7CU+EtUoWJv7uWpYhaZLHq8++LPsTj0=
 ARC-Authentication-Results: i=1;
-	imf31.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="O/DRDLTF";
-	spf=pass (imf31.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 8DEC64423A;
-	Mon, 14 Dec 2026 23:18:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C888E1F00936;
-	Mon, 14 Dec 2026 23:18:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797290291;
-	bh=beOfE+VYEH9K6E9onpur8dNTGowFX3QtaKCbNowoF4o=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=O/DRDLTFV8rJrtgBwntUU+CoWQex3zgLeIb/QP62n7stOYkG/R5XspR4W7F2I8HNh
-	 OJljT+CEB485u0pywf5kICX63tsK/yN17fHDZSvQ3sWQ/Kx04/oMqNVH2CGWH1TPVP
-	 vV5oxcKSO/X+RgG+rMrtG4vKiQ0zmduRBfhqzdcBcTP0iTGuAG9OxypjEw4Ct7mF+q
-	 4BmAT3inppEVppuhyJxRdrx3Qa2/RvuzOQr8IdqwLp1+e5NT70CrVCdbd8akL66obR
-	 Qn9LtikjTBfX5fpSiNePpBRJAyvI+S94VXaKUJJ5wOHTNgFSmSLzlqmu88qCSD72Rd
-	 Zow7Tzv+g92NQ==
-Date: Tue, 15 Dec 2026 00:18:05 +0100
-From: Christian Brauner <brauner@kernel.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: Peter Zijlstra <peterz@infradead.org>, Jan Kara <jack@suse.cz>, 
-	linux-fsdevel@vger.kernel.org, Josef Bacik <josef@toxicpanda.com>, 
-	Chris Mason <mason@kernel.org>, linux-kernel@vger.kernel.org, Thomas Gleixner <tglx@kernel.org>, 
-	x86@kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-riscv@lists.infradead.org, linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, 
-	David Hildenbrand <david@kernel.org>, Michal Hocko <mhocko@suse.com>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, bpf@vger.kernel.org
-Subject: Re: [PATCH RFC 00/10] lockdep: don't allow page faults under marked
- locks
-Message-ID: <20261215-decken-erzwingen-schmolzen-924408a3e1da@brauner>
-References: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
- <CAHk-=wiQFc7A=Eyzr0Ua82mPoDkdvh=j_PwbXp1dy+45NpUixg@mail.gmail.com>
- <20261214-relikt-mahlt-entzug-3b9aa0297eaf@brauner>
- <CAHk-=whAPMSs+1E=q4YWuek9JNNgh-ECNT3uV_dve9BuKetqaA@mail.gmail.com>
- <20261214-privat-gepard-beunruhigen-2b625f5924da@brauner>
- <CAHk-=whxFoJnzA8hTBxYnJ6DAQFz65JjunYQQe1r-rCTyJQzcg@mail.gmail.com>
- <20261215-viermal-tonfolgen-wertbrief-c74089a9b28a@brauner>
+	imf28.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=j6GsSQSZ;
+	dmarc=pass (policy=reject) header.from=google.com;
+	spf=pass (imf28.hostedemail.com: domain of 3d3wgawYKCFIuFu02708805y.w86527EH-664Fuw4.8B0@flex--avagin.bounces.google.com designates 209.85.210.69 as permitted sender) smtp.mailfrom=3d3wgawYKCFIuFu02708805y.w86527EH-664Fuw4.8B0@flex--avagin.bounces.google.com
+Received: by mail-ot1-f69.google.com with SMTP id 46e09a7af769-8651b60905fso69961a34.3
+        for <linux-mm@kvack.org>; Mon, 14 Dec 2026 15:32:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797291128; x=1797895928; darn=kvack.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=5TyPFWOI9ILZP7baIt5X9Jhua0h4vHAbeZbY5TcGmjA=;
+        b=j6GsSQSZwkOvJIRKb5HwJKAVpLQ8SU0IA1NsDXY7OT0ZHhnNPT0IAS5Cx3neJJeN0F
+         rYeib+IsVB0Nt79wfRHXG1bt4F8PFnFa4VSmdHXTqFumSS0VdUOiYJxyee5tOW8TdRqz
+         RkedFU8tLVYe0s9OMlUqlYpLxFaicGyX60oFpgE3AW36UXcx1EkjJVXQurRqFhnnZepp
+         lSCUI3RcT8ObJlkbIrC5sxkzxLv6mOQ8E/IOdg2BSv8hrIyAsGPk786KJS7wc/vBaj5J
+         wnLJ9tfGprr1T9Sh+aWxJRoOpVxZUu4ko0qkKrT3uvhFvo+JtPTX9vuF8iDJCzT8NP6E
+         jIAw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797291128; x=1797895928;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=5TyPFWOI9ILZP7baIt5X9Jhua0h4vHAbeZbY5TcGmjA=;
+        b=yYt/oddkYNx3/yBdcO4uXNxXyKVKq288QrEYk0j9sEX9fgvj7npXGbh5EfKuz+k+44
+         NGYOupDxPr25ic5lBTuPhisbz9ibDIyiBxSw8VN2wF3dSLSF2lXbxzVn/IcIAWL+IVVV
+         ysGpkgFpfEhBVqtpjzGUYyzS7zHDWu1dBWwxfhXTqDZMBHGxpsq8t5KODnv7TqM6cZfv
+         iFr5JUCWurrV1g3c1KV9y03zUEQpL7EM8UdjZQPaju3JWr8raafaQlpHdFFjwHIA8HO0
+         xudORsPWhwYqy8GKU+9HSe4oUp53qK0X4IaeDJ4IS9thIgPLK2vseUcPT/iPwy9DA2Sq
+         Al5w==
+X-Forwarded-Encrypted: i=1; AL+hErHy/FgxuXpmqcYGQF1lbEGn8BkEjbh4PfAd2jcArruWQ2FIujIlNpchQhGfbmqBWv3FCu/NDzAa2Q==@kvack.org
+X-Gm-Message-State: APuU4Z8c06bHo5FWAzmev9/iqQhEjp20US6X9Q8tyGKIlmlTth4WpKPz
+	KUf4NT0H3XYtb2XjtCPlieSjbbqSNvg3PPnQEyRLpjMyjeOnVbWfJzd9K1+jCHgCURniDYiYx6D
+	8CU4nQg==
+X-Received: from ilmz6.prod.google.com ([2002:a92:da06:0:b0:552:f0ad:7d64])
+ (user=avagin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:a756:10b0:716:caab:5347
+ with SMTP id 006d021491bc7-71dfa2037a1mr190037eaf.75.1797291127800; Mon, 14
+ Dec 2026 15:32:07 -0800 (PST)
+Date: Mon, 14 Dec 2026 23:31:55 +0000
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261215-viermal-tonfolgen-wertbrief-c74089a9b28a@brauner>
-X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 5A24820006
-X-Stat-Signature: t89q9zcaet5ysg6yz3wcgtnzzab3gkhk
-X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261214233158.1683994-1-avagin@google.com>
+Subject: [PATCH v2 0/3] selftests/mm: a few minor fixes in soft-dirty and
+ mremap tests
+From: Andrei Vagin <avagin@google.com>
+To: Shuah Khan <shuah@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
+	David Hildenbrand <david@kernel.org>
+Cc: linux-kernel@vger.kernel.org, Andrei Vagin <avagin@google.com>, 
+	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
+	Michal Hocko <mhocko@suse.com>, Lance Yang <lance.yang@linux.dev>, linux-mm@kvack.org, 
+	linux-kselftest@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+X-Stat-Signature: csubtpymfsunzf67nyr6x4m4zsidiq4x
+X-Spam-Status: No, score=-21.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797290292-524122
-X-HE-Meta: U2FsdGVkX18tQQ7T87jl/T7UTbvyF/BxLmQwXRtYsWU42xpnpNUHZoPm/IB9/ez8z4wqY+qwcQhBWueJXRpId39NYNi9i2eUVpwGOC+1oJzGN423fAC7XibnNLCN+qQkqG/WVCzS+NbSrSHpGpn+hcKVnUu91DoWLJ4PQTjBj0NTRYMVAWSMWdQ6YW4N8e2fAHCBS2aDjTRdA/EX9wCM24x1tlZKz5Q97BoDavEXFRVMHfoxyrtX6hdi3B1Sd2rAL2TIjiXDkN8OEWFIDWckSvPCbfTUiSSGowNDsB7xkgbeiwsX6iVsb96PK1n5AwaCTbGvd/BzcHxCCrjmhmuTKiM/Sku3wU5oZhhJM61z4EfwrFdAZjb51Nil2T/alO72BFB39Gy1G++NStbyfv/FuWP+QwGfLG/RtgGeYxWF/0IjstFFGOVuc9L/65Fjocx0kPyV7/7ghpfJl8jhHPppAi3RowkYTJnstRKlQyQC1ssv3qWw2LVnL74V5ffOi8UUVRpsLrUacaFqIWHqlGgc5h4zNZ7QLUWKoMbIJmCCdTQWjnPVJxQjA55zbZa4r8hlgdjtQT6e5UY1QVYUoqFMSW6J4itinkfeBkJVeLAugSuHPOHAgOB0rYgfuLImb63fR8nLsV43TO306ni74lDJYU7lFCf3MG36Ale8zCPCR4XVJE5xTrn/2wQQVkXgvwVa3lbeDA4b+LadBg891QusqQVG821FhCADGrV1oTjSOaUipxYY+qs1P75VxMON7AVCrSfUWjxDS+e1tlFnPS+e69rpZNRJBZy3GpqiZDEadU/pa48Kxr2JE4gW+/PHjVoOmd5yKfjkhkHxBejAGLmk4ZJrpzqpV8Ln+d0IRdlsC90n0FlDrR7zEvpKktkQG5hPuSZHD0cmSgQ7rL66l7soDoczACQi2CAbCfBCQKWxydhYiDsfmnX4yp2f9HMip9kXkwxDbhwnyP9XmsWkK6s
- KEFS7dyW
- 9lpDyw5tT1J5xMFaDwus9bJS3OYZpJX55jbhlYV1g5rwaFMkugaCdXLTu0zDDWp/lQ3ASCmbbVX4k3diW4bYLlyScu2jzgaOhFBwH6/OOHJoFBt40ncMXWwYgPufAzjj6sdUP86vdt2Er15hCQWUIT8xcnTGr9S0/09ibgQHKnVuHZ0BsV0vYKrKByljSlMue2PQ/kYiXfP0VEhAse31t6o7r3Zh1HG37v2OEK8EpaFCEJfWmkE2DWUGWPXX/E2ZlLPjcKYbfoKVjCfX1fXgqIQgdj+qZlD/u3qhjqj8br/fcapKBtqCtUoE9dN2BA6FIh5Nh03eqfr8/f2UL5CSSWPdLgbf5xf3MZHO9K949D8xGb3bV92ALu2riRVEXMKEw3wQArvWBSN7EV8c9ZSo49NF324h740JPdQjAwJY2GLb41SI6GUuSkPa1fRH/3zefc4LeFzgaNqbTQNuo4Xb+tZ+MF7Ezfw75W/j+h8hFgkUJPOAR6M3132gL9oJ7TN1ZWR3gO//7yQT4y6o40m6KPn5HOxuCvj1k7px+4b9nY6K63Q5UF/xTpWu7rLjLtoSCx8txilnF8GJC05idi1W0rKmGd566TMI+m6a/49k1zB4ZWO2fouV5qjjH081kuSm6Q/5Y
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
+	version=4.0.1
+X-Rspam-User:
+X-Rspamd-Queue-Id: 2DF30C0017
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1797291129-183821
+X-HE-Meta: U2FsdGVkX1/CNq+nYekMEoEPoCZu/4SyrawL4juY44yTzaq+D9aIo23KInLcJj97KF3aC1ZFt5gcZNx1/fPoZBVZ9pbin3dyV37Go+oxnj0tNh81v6LcLm6s4epMqhjdYUTHszFjja9BcTXlRk5Zf4VKEZl+QD8rhO751x6vqvL8upsQHqTRhXN5q0MFBcEOAxUkiTHmeJTeBJf7CmfRkS4F+C5hzdCabyXi4GOQ2e9bKJWDIy0vFo6O5sgG/td/eS4W6t2Ktknq0mjXKSKdjVbPXnTp30XjmYtehFaptuEosyAFdHWFG9ih8j933hUMMbQ/4SeszxBrmxu4Aqc7aeZj3SSCUPah17eljNsUE/jtXdumK+4frGFZMosONLtcc6FqwhZMLKirazwJwd63hrr0IkgZr1NF1v2m5jAWNYDMOkpIBpJQkl/eA9KahVmCXm56o9LrF3P0p+go/nCDwkSLU5B2EOKFmBE8g2J6jBxktaSvAUSLMMhF4XlV/NDmvUuVbz+DbYVggk6sn2VDOI0sAnTTjtJqM+ERxNVfjnYBczA29/ULldBb5ycyC0K6mwSMplN6b7M9T2Wze2OUWM0FR417XI6uTnXZE1SEz222untBBZs6ebtB6QGy/ZESyPh9BToUfSkfiCqpVE2D2zKE/tCuaoPIzaHzIqN8rzIGBM+9HbbsbBtkK6es4yYbJyOxUjO6Qc7b4cFLoq5n7gb0duxUHEcKdAzjOFvreMZxPKUBSXJEMAW6XYGyXj6jz5aV3uLd9F4Dv9hVc/df24ltVTaPaIBI8pj2dTmPeoGVa5dzqJmav7RiUYc1q2aNwF5Pa0/mc4bCMSd/UKG5hYpue9MXVqF3lkhJoGOTiL0MkC0QnIZDrpf8XTdMDts0TiEwNovg4vEIVv8At4R3PuJOLNj4iSWEdjs0h6YApPgVX6KKtJIn9ipvfcDQeklRkyd1oQK7tci+ic8NPGH
+ niJELW6G
+ xWSGEBeQIq249IqHMqJOP65aXjcq11/iIAIttI2+JxZr4T9mT/kwI3UsFNohQhkNPkbxdJCdy0qwx+88csqWtFaFmbjBDc07n9WHw1e50g2mCVaCmuxXVZOc68GlY1spgRwWIk+wg0/LnjwWD4IzjTmuVOHaELedRsLIwP3VNxvab+JOJMc1u7YOpM0OotWCRuGRw4Qz/jZaZPXNHw8mE6KW2xHYIUDthzoQyMwETdwF1YUx7MzMjNvE1pAEJ1v5a7xMapKqwW9iSdFEYqZ7G36CiwKA/W4TLzBOjzvOz9UV74YC4nlnSJRUcaL/rFuRZ5mzpiQbwHZfVS0StucYv1qVcfp6T4b4WQqA3Bck5B0R5diGAFlkzzRO6HMYLMDxrkSJIWcDsR1v8DEI7w9XwnUouN5STm9bohRG54Zcg9L6Edjw3HHaLv85hNbRDKXLGM4PlZgffo3u9yafOn3l1EhVsRoFOLnsBqp2U/39JoTBrmgYVgPKBcLaoqqAoHaA+d9uUV70ELUUcdbiG/vyOPpUIkpgX6PPp3x2Kva4spbb7EfvxLAQ/6siWuLDT33gwFW1vH3FvXGxHi9Dx0fyUU4Vz/2QfhlvBF0LTxRy287iBPxepJvfgs3fbkxs+pOXkqjP0B5d9NLJe+76aoFVns9uUgD1NgoW/hNI0/NXCLvI9T1pcob48hdoaQoSqITzbhUflj+udkYvhKlxab3Me6KlMbQVlQTQQoHUOCpnDIkYr/yPor6H4Sv5Zu+mL+UUkbD1BTpFXJB1FYEXpjhfMJDOEN4absCIFhTl+hSjOnGU+oA5OYYzLXmW5XvUrwfMz1fRXIJ2DpBG0kKhBjQiBZ9iWXe8ZYww+qbJG5GoQ24snfAQkJcQhKupy3LnENwOJQPKMSNU2B2MwieQNOfpcyWfNeNSY6DltIg+qS1l28/w7tX46cB9snGODYwrBouTHRAJG5JR5q1stfVIMymbgxwg172/h
+ 6QBzP/JI
+ h4rVihMuTzG7/uiFK0nbFfJztPL3bUAQMtl6fIQl6Qs=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -105,37 +115,50 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 15, 2026 at 12:13:32AM +0100, Christian Brauner wrote:
-> On Mon, Dec 14, 2026 at 03:08:56PM -0800, Linus Torvalds wrote:
-> > Look what it also points out based on reading your notes:
-> > 
-> >  - exec_update_lock: proc_ns_readlink() copies the name out with
-> > readlink_copy() while holding the target's exec_update_lock. name[] is
-> > already a stack buffer, so the fix is to move one line after
-> > up_read(). Christian's planned lockdep marking of this lock would
-> 
-> I already fixed that. This is part of my ongoing big exec_update_lock
-> rework in https://patch.msgid.link/20261209-work-exec-update_lock-v3-0-c581732d7247@kernel.org
-> You're Cced there as well afaict. In any case, after my pull request for
-> v7.5 land and the exec_update_lock work linked above lands for v7.6
-> nothing holds exec_update_lock over anything anymore that involves page
-> faults or other unbounded fs work such as closing or revalidation of
-> files. I can also pick it for v7.6 up to you.
+This series fixes three issues in the mm selftests:
 
-Oh, forgot:
+- __get_smap_entry() only matches VMAs that start at the given address,
+  so softdirty_supported() can fail to find the VmFlags of its test page
+  if the page is merged with an adjacent VMA.
 
-> >  - cred_guard_mutex, a regression from this year: 4a9b16541ad3 ("lsm:
-> > hold cred_guard_mutex for lsm_set_self_attr()", May 2026, Cc stable)
-> > wraps security_setselfattr() in the mutex "just as
-> > proc_pid_attr_write() already does". But security_setselfattr() does
-> > memdup_user() internally, while proc_pid_attr_write() copies before
-> > taking the mutex. So the locking was copied but not the order. This is
-> > exactly the "people keep reintroducing these" problem.
+- map_fixed_noreplace and mremap_test don't build with older glibc
+  (MAP_FIXED_NOREPLACE needs 2.28 and MREMAP_DONTUNMAP needs 2.32).
 
-That's a whole different beast. Basically we still hold cred_guard_mutex
-for ptrace around all of exec. It is the worst offender of all locks
-that exist in the kernel. It basically spleeps completely unbounded over
-everything including closing of files. It's not salvagable short of
-removing it and it has deadlocks with ptrace(). But the fact that it got
-new users is a cardinal sin.
+- madv_populate's test_softdirty() fails when THP is enabled and
+  transparent_hugepage/use_zero_page is 0.
+
+Changes in v2:
+- Reworked __get_smap_entry() to find the VMA containing the
+  given address instead of avoiding VMA merging in
+  softdirty_supported() (suggested by David Hildenbrand).
+
+v1: https://lore.kernel.org/all/20261208234322.886919-1-avagin@google.com/
+
+Cc: Andrew Morton <akpm@linux-foundation.org>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: "Liam R. Howlett" <liam@infradead.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: Shuah Khan <shuah@kernel.org>
+Cc: Lance Yang <lance.yang@linux.dev>
+Cc: linux-mm@kvack.org
+Cc: linux-kselftest@vger.kernel.org
+
+Andrei Vagin (3):
+  selftests/mm: find the VMA containing an address in __get_smap_entry()
+  selftests/mm: include linux/mman.h in map_fixed_noreplace and
+    mremap_test
+  selftests/mm: disable THP in madv_populate test_softdirty()
+
+ tools/testing/selftests/mm/madv_populate.c    |  7 +++
+ .../testing/selftests/mm/map_fixed_noreplace.c        |  1 +
+ tools/testing/selftests/mm/mremap_test.c      |  1 +
+ tools/testing/selftests/mm/vm_util.c          | 44 +++++++++++--------
+ 4 files changed, 34 insertions(+), 19 deletions(-)
+
+
+base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
+-- 
+2.56.1.987.g2ec0ab4260-goog
 
