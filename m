@@ -1,131 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D4AE3606A31D
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 10:16:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7BC2C606A329
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 10:19:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kD+o8Ch1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aboRRUjG
 Received: by kanga.kvack.org (Postfix)
-	id 0F6B46B05CE; Mon, 14 Dec 2026 05:16:13 -0500 (EST)
+	id A740D6B05B5; Mon, 14 Dec 2026 05:19:25 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 0CFDB6B05CF; Mon, 14 Dec 2026 05:16:13 -0500 (EST)
+	id A4B8A6B05B8; Mon, 14 Dec 2026 05:19:25 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id F26DA6B05D0; Mon, 14 Dec 2026 05:16:12 -0500 (EST)
+	id 960696B05BB; Mon, 14 Dec 2026 05:19:25 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id D620C6B05CE
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 05:16:12 -0500 (EST)
-Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 19B1BA8141
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 10:16:12 +0000 (UTC)
-X-FDA: 85542183384.13.3558D4B
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf27.hostedemail.com (Postfix) with ESMTP id 433324000C
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 10:16:10 +0000 (UTC)
-Authentication-Results: imf27.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=kD+o8Ch1;
-	spf=pass (imf27.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org;
+	by kanga.kvack.org (Postfix) with ESMTP id 75E566B05B5
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 05:19:25 -0500 (EST)
+Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id DA5E7A8A2F
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 10:19:24 +0000 (UTC)
+X-FDA: 85542191448.25.A12BC3E
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf18.hostedemail.com (Postfix) with ESMTP id 50F3C1C000E
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 10:19:23 +0000 (UTC)
+Authentication-Results: imf18.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=aboRRUjG;
+	spf=pass (imf18.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797243370;
-	b=jME/gBc4xXYJRXE/5PPDPj1CnAXeHtHrXim/YFFTM4cNk4a8x/5L/fqF8k3OsXJJ7HuGTJ
-	FuUQLqjDd++1cWOtAgaz1ai9w4DL7fICDMCONVUbOQFSKIQV7lA3Oe31TQqLfaiMkJHpIi
-	hr4iZ2bteptP1tKlvL6/Kf75G3WkV/o=
+	t=1797243563;
+	b=2OVtfDSamwk43BcGLSwFIalcddRVoRTHcq5IbtgBckxRcYVumKBKWcJQ6/AQtD8eZ6uJrK
+	D3s+Jv0yQ4sumzF9/VL3cPvos/DdWpVHEMyLkV+PNl0hBsJqdr7WnfAKLsTWUEmDDvqSOu
+	5sc/lScR0hH5YUFV1q75iypu5+HfPD8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797243370;
+	s=arc-20220608; t=1797243563;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=328Zrnfv8+OxG8mL1xBOYfaM7C9TcgyTQzIrxQXS3kQ=;
-	b=YIwvAOi5J3QzvqIj/eR5PyCxoOU6+l+SraKj/O81Z1iJbAF03rvGFyKQ+LgwgrJIuzn6HV
-	mKxHHtbrplALSaUTpVTH++Gf9zlFdtMuiIwb5K1fafjqKa1lUjER8HB5F+0R3PliPh4S9L
-	2TnreOzK0QzkPUbwHfLmktv564tQqcE=
+	bh=mZ97qRascjTon+Cg/w0GhXlKRB7/n26FFzXUQUFpVmw=;
+	b=n8XU7zuQoF6cv6OLIKukFG4Sy1n6smTTphHtQiyLN2OZlVu52sdG+s8RGTbdtW18xtyN4C
+	AMvZ85d7LZtc8zUt+bIoJc0fZQBdYITW8Lxa3Ft9p2oMLHVXl2In262bABb/WcY9aWwuoT
+	NmaTPDgVuN/0eMO/1+QnMjYCKcbbs/0=
 ARC-Authentication-Results: i=1;
-	imf27.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=kD+o8Ch1;
-	spf=pass (imf27.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org;
+	imf18.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=aboRRUjG;
+	spf=pass (imf18.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 7C8BA43D88;
-	Mon, 14 Dec 2026 10:16:09 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D23B81F00936;
-	Mon, 14 Dec 2026 10:15:57 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id A485E61CFA;
+	Mon, 14 Dec 2026 10:19:22 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DAF231F01563;
+	Mon, 14 Dec 2026 10:19:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797243369;
-	bh=328Zrnfv8+OxG8mL1xBOYfaM7C9TcgyTQzIrxQXS3kQ=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=kD+o8Ch1en/c3tjJiNPppQoKiHCc3OZ+aXUaG9E0XsLk2H5Rxngx2SkGjLn/OydeH
-	 xd8xQTfZpJTJhyU8r0faH5w9FRwJcnrqajQ6MgJNJV1OCUiDoTqU/YNRFu9yCYvBHj
-	 duVkuT8rz6Cl+TnPsUi0SCNwWnNEvDic+C1UUvBVO5SRUTOKrUqooZQNWY0zG3Q4jA
-	 Pb1zJbXsMt3QNV6Xrq7JF8d2Gr3X0LdzUxRAHlnVm6crdehe09Pvy1/ZyLkVDwJQqS
-	 8IK0Bti2nDi8RvVvJ+hXuNCtRblItayo/bG4LyTDDmCx8xDRjC0AEsE0Yv3tfxAkVP
-	 ZnmATFaxGoyYw==
+	s=k20260515; t=1797243562;
+	bh=mZ97qRascjTon+Cg/w0GhXlKRB7/n26FFzXUQUFpVmw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=aboRRUjGK4/Sh8Ex0o8VQKQMLApk8lntyGhR4id7/nP60P/xJZXFD3u8kPo7vCxQ4
+	 t5VqimZp9OjNGq4ixlCLIsKxwiJ10X9ddECCRXJ6+z/P9h3n1x+GQuGxRaBJdzbVIW
+	 4HGiaN1Lcu+Vl7TlO31KQqDpO8rSbT29Gh35LP5NagE8fI4HNuGsuzKZBZU4fkhZfD
+	 DI1RCHjQ0o9MCZQS5cL9SBHZOKXnULSU9d6X4M6IcewkAPpKWjka8PnuM0nZg6fjn6
+	 JsDiFfNNf1ZKdn7IB2R5ewXGeCQTMFMeBwc5wd+4l3gXuwu/zvJAG9AXKsaTiXcjvb
+	 1P3EMxT65fNmQ==
+Date: Mon, 14 Dec 2026 10:19:17 +0000
 From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Date: Mon, 14 Dec 2026 10:13:21 +0000
-Subject: [PATCH v2 13/13] MAINTAINERS: remove inactive rmap reviewer
+To: thamrinjonathan@gmail.com
+Cc: stable@vger.kernel.org, "Liam R. Howlett" <liam@infradead.org>, 
+	Vlastimil Babka <vbabka@kernel.org>, Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, Sasha Levin <sashal@kernel.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, linux-mm@kvack.org
+Subject: Re: [PATCH 6.12.y] mm/mmap: fix VMA iterator range after a failed
+ retry merge in __mmap_region()
+Message-ID: <ax_ABGlLnMbfTdoq@gremlin>
+References: <20261213-m1-mmap-retry-v1-1-9ed164569106@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-cleanup-inactive-mm-maintainers-v2-13-01225afefe67@kernel.org>
-References: <20261214-cleanup-inactive-mm-maintainers-v2-0-01225afefe67@kernel.org>
-In-Reply-To: <20261214-cleanup-inactive-mm-maintainers-v2-0-01225afefe67@kernel.org>
-To: Andrew Morton <akpm@linux-foundation.org>, 
- Miaohe Lin <linmiaohe@huawei.com>, 
- Naoya Horiguchi <nao.horiguchi@gmail.com>, Mike Rapoport <rppt@kernel.org>, 
- Pasha Tatashin <pasha.tatashin@soleen.com>, 
- Pratyush Yadav <pratyush@kernel.org>, Alexander Graf <graf@amazon.com>, 
- David Hildenbrand <david@kernel.org>, John Hubbard <jhubbard@nvidia.com>, 
- Peter Xu <peterx@redhat.com>, Xu Xin <xu.xin@linux.dev>, 
- Chengming Zhou <chengming.zhou@linux.dev>, Kairui Song <kasong@tencent.com>, 
- Barry Song <baohua@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
- Shakeel Butt <shakeel.butt@linux.dev>, 
- Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
- Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, Zi Yan <ziy@nvidia.com>, 
- Matthew Brost <matthew.brost@intel.com>, 
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
- Gregory Price <gourry@gourry.net>, 
- Ying Huang <ying.huang@linux.alibaba.com>, 
- Alistair Popple <apopple@nvidia.com>, Michal Hocko <mhocko@kernel.org>, 
- David Rientjes <rientjes@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
- Harry Yoo <harry@kernel.org>, Hao Li <hao.li@linux.dev>, 
- Christoph Lameter <cl@gentwo.org>, 
- Roman Gushchin <roman.gushchin@linux.dev>, Chris Li <chrisl@kernel.org>, 
- Nhat Pham <nphamcs@gmail.com>, Youngjun Park <youngjun.park@lge.com>, 
- "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, 
- Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
- Kiryl Shutsemau <kas@kernel.org>, Dennis Zhou <dennis@kernel.org>, 
- Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
- Yosry Ahmed <yosry@kernel.org>, Muchun Song <muchun.song@linux.dev>, 
- Suren Baghdasaryan <surenb@google.com>, Pedro Falcato <pfalcato@suse.de>, 
- Jann Horn <jannh@google.com>, Rik van Riel <riel@surriel.com>, 
- Jason Gunthorpe <jgg@ziepe.ca>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
- "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=680; i=ljs@kernel.org;
- h=from:subject:message-id; bh=pIirZeBXgrRTLkZFFUlzFYOVQ6Am1JWlFgTBqkl0lAA=;
- b=owGbwMvMwCV2fu7ZrsZH9SKMp9WSGLLlDzpk3D2n+ntG5zXJLw4t88RUMpd9/Nc1U+3v5jIx2
- 5p5C7dWdZSyMIhxMciKKbI8/yK+P0gkbF7nBX83mDmsTCBDGLg4BWAimnsY/nC+POchvOyRWpqT
- 9mH9Lf7lxyyuC934pF+3yKJHTSuu9AvD/1LBVRYzw+5aTfZZxcQr9rv3yLxC1h1Wlxi/bvwe0LB
- fnAUA
-X-Developer-Key: i=ljs@kernel.org; a=openpgp;
- fpr=E7F417BF5214569E89D04F46CF9DCD8A81E27F14
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 433324000C
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261213-m1-mmap-retry-v1-1-9ed164569106@gmail.com>
 X-Rspam-User:
-X-Stat-Signature: msab3wk1x1k3oubni1qgfzkyquxbs33j
-X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 50F3C1C000E
+X-Stat-Signature: idpg81umqjfz1mdkrcqs33rqnapkopjo
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797243370-828067
-X-HE-Meta: U2FsdGVkX1/Cn/r9z76q8BvJ+e8HLLLl1O0MNfIcHX5HdR347vljO8eP73Hvgxu+sj53haN+gJvlfqZVAsHt0sdi5BxGQqf1VQzq0RELCAXy5x4julWA9/98+H/+jIrpuMbj6GyN4k8aoYrThT1lIhW66oh1XzvZb6TRfsDXsuftAXplmWbc6SNkQ99Pu/33DT7WyVcWHMpvzHOIRQLUBcI/FSYKFjEWyGAo+5KPgq3XZiTy4zTMe4Zl1/OSSY5jndHOPjPqrIToPaJLruZa4cRntJPfNghQiP46qGbW8FGdFciBjwxgcUiKOEZi3qyeah/VuNAHNFlZxt8F7rupcqryhSXEr3N/DEwhO7vBA1gAjXeCuBLRCPCDreg0/ebtlOJFleSM5uJAUT+F4MiEd1a2TrbmDy5OpaqUc67cNO2bAcUjtLJuw5dO1IKn4o0Mffk3e1XyMzThcyTURpfzYBYR4g30KrmBfAzM31lOuJWCp5dLwlKI4ameWR5TTGmJC6i3Mu20VrGF3eQNRBkZxEkz0mC/iIEyKraQdyluUdhCuR4zxUS7FyS+ap40pd7MLQQoCfklSTCVVPHMa7U+FTk3Bz1vKqJrrsrr4r0Uqe8Co5c6pPxvAGTaK9JZTn37H2TFneQK6Rws9qvSnzcYj0JI7LUCwCF2TWPztSBkzBVhOlg31d4+vkZ9Sj9YEe7kYGm4PkhGgfvpLnEpAeh7EGs793fDuV1R0sokcQZVZJdIthCIfStfLwf5vsBV36CtXW9zuq4XNizv+vOuorux3mTqalO8vNTZF2waCDgltvYYpA22+N1fAEu2RQS2wj5e4Bjs1XaHtOqeJE7RF9gwvSpj3/f2Ggs9CzcfFuvfTsKdk/DRQdI5EIjkzhg/3UNkqSXXcCDVkd3yC3fweOyeT2D2ol/kU1F2ApLacW9/kcqUN+VxwFGul61p32UNtZiIFZA3K36D3CSUXRQKGt1
- MD5MxENr
- nxuaeloTl97X3mPjPCw604qjBXz2F1Qu0XCG9N6jVYeAEXMTZtJLlb7BFMFfoHNlLsacXknGQPQJEOWnDoMgRScauVl/ekubNMgsaIhjfahXguzNL2ozs/MEOYyNHhOlwbBgqP55mor6yd/VGjhn59llOvFOIJqeSN+2pq3aZQ+fq/es4JjApMjEYZaurmRjtywAbRjlZanzGzDbvSwJ04jNTJ87tgmD6cTeqgnWJ6gHSg0ad5YlYUj5Tf/byvk7K0EcXr+y5JsqkH7B3/uvMy8bAOJDmYRiKsB8klKCiZUSABMglPo/RGeGIZQyur/7ANY56tW/JPpVIe4FyTnnYvA9Stlf6JFc1tzpI92Ysfp3qwNjZ39LRJDDUsIL8JnnTIiMYxeMgtVR2I6zZZKt25BnE1QzSveoqijQ6IegG/RDEwYqI6l9HATpy/t7vbZApPZiaQ7HPdyIjDBLuDX+CTYfCu3Pa80Bud2YcCLraPLLWrmqsgqYb13h8+FWfmK9++r858c1BvC+T1HcYu6LmvQhTVg2iZfQymbuEAaK5c56gHa79LOdQXo1xiAzwXZ/U6KJSkE0wfAplVG6cFlkNVoTYnU9U49RWX26jWOWhpa/Yb8y0qlBE0UfgekBl4G47slZEfE/EI9lOYb+fqSgFKptWBmDVsPrNjB9FIwWbUzUQ6BDmDSCHj+r3J6jmIpmNrlJy9xzHH/yrgk8eY6vT89sOfdrtncCcOcf92WMjK0smghgA9gF1DD6Ysg==
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1797243563-7123
+X-HE-Meta: U2FsdGVkX1/PuxCPsCSh4Hn2bmj27iZ5JEat0xUlz1jOd++bTucoatG6btngEp2Ad67oQ8tcL5wou0itQ8b9XNU7rM98UiMTSYWakwx0yKBDVjR7uyqON5YswAMawIgkt549Zt8vKhe7/Hiy+XH/IggQYdyzuLgUWgFWpYq5xUP9p6IIIYpbyRF9cFqwcEBGyip3Qxkqj0XElBjgpG9pA2FDJQZ2YuBSQsCC0mlgNwV5ooJgp1ifNHk2CEcSlczJcNxtUAzD8uNmviHMRyFZyWBtVa+/aye0tC16qBbPemr2Y0Qz/+EsVBmNFOVHaQi7wOSrsmDPciqa1QVLWIUdl4nWkThyr1h7gqrEM/KZTPFk7sOSr1B5rNMvl3YfMwOntj01NydtDELjU7WwswuVCFP19XxKaKwOsAuPZSGFX+A4CCtOGanFdC6iBCKwB7/WG504+mrLT+QkeRibezupTS712RUP5R/0/Zox+Q4S03CEAHC+yU1UGwT4QF73iqWh6Jus8MXyf3WThUikoqeEuakhBGZLgsHXmHuZhAvCuS91rsmUzNT5Xx1UvxZ9ADIbw1CIAKEJuQVzEU35THUpKvZf8AMeuNbxOedypCDptFGJfSmWSt04/F1/F7mUA6b4z8jMS+slV1sXgSEN0d7fxVWXJ+Le1a6mkoAqhGZ+9dZ995n+IqmRS6o+vUgd8vS5Abdyv/Z3U17jXahHy9k4VK0EuFdzLtdPdM1U0Lmhi5zCNxdcsg5UMj2lY7PqA9g1SQqH49/Fp7DDGsRhmZKIqjhPFcnKTed53mZvD/tl0Ifix/0H6TCHtXvKity36V5o6IZPuwpQrv1EWgj1Ar00Eyyll8q7X/bzPmUFe8HF/V8Tb743pfsZfwuLS8M24q9rHO8uxz/jrJY6Vc74WCCZtBU1YuvMWECuJSz72FgzyHL+xjxCRA8lcTKJJ0L8Pj7kTdo3dEkjxcBIEMZmEaE
+ j5zYVUJu
+ qgsV09rNOX9rTHikWeoygRx9QWl5A9D33qWH8D0GnLXnc7D3IC7L3mrcMU4FNn8K9V0ibDc9XFOFPTZIrZ5Fz0u0rVYS9tidRwA0W2A/G+7zJgaVuE6929WfGNdSGaw3BM6f9mAMaG0MfshJV9NrQMYbjWk38Izs8r1P8ElZVO6iIOzEIf/SvHbsqh/u7ZIA1sOCIn+zlQxqrRyaPdgQ3PXTWOCCjWvSyqEoB9djahOauFLYVwrjvLD4ccmrgWV2IeoCZ3l9UKm71rEwKUgcM6fJGb7OcQK3s8t9PsrJGLc8eRtkbFPpTpwJZXLCbMtff0KMOJPb0FecfgG0hvCd0CoH2cVSb3XsbfWhk13gm+BGE+MuN62LZp0FIm47KdLWX7S7sK63eFKzvl5R+2MZaZthEbfmd2uY/w8bIjOxQGO/5klLi74rWDgzssjzcolarMqt61xULGU7bZbOXsLMbL37hWvlh50NsjVAPeRxfxK4VfHEo5xyKqhlWRA5OS39FQHidsXOyGeR1/011cOGWiKRiKmInIM+VFYQGkfgx6vCIccDwQxzD2V4Rr8ksPvAvt+td
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -134,32 +96,96 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Over the past 12 months 224 series touched the rmap entry, drawing 1,106
-replies.
+On Sun, Dec 13, 2026 at 04:51:27PM +0700, Jonathan Bastari Thamrin via B4 Relay wrote:
+> From: Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
+>
+> When ->mmap() changes the VMA flags, __mmap_region() retries the merge.
+> If that merge fails with -ENOMEM, it falls back to a __GFP_NOFAIL
+> mas_preallocate() so that the following vma_iter_store() cannot fail.
+> That preallocation relies on the iterator still describing [addr, end),
+> since commit 3cb721578ad9 ("mm/mmap: fix __mmap_region() error handling
+> in rare merge failure case") dropped the explicit vma_iter_config()
+> there.
+>
+> Since commit 97f295d2d436 ("mm/vma: update VMA iterator state on error
+> in new VMA merge") in 6.12.119, a failed merge that moved back to the
+> previous VMA restores the iterator with vma_iter_next_range(). This
+> leaves the iterator on the range after the previous VMA. That is the
+> gap, which can extend past end, or, for a MAP_FIXED mapping over
+> existing VMAs, the first old VMA, which is still in the tree at this
+> point. Before that commit, the iterator was left on the previous VMA,
+> which is not [addr, end) either.
+>
+> The NOFAIL preallocation is then done for the wrong range, and
+> vma_iter_store() writes the new VMA with a store type computed for that
+> range. In the MAP_FIXED case, old VMAs that should have been overwritten
+> stay in the tree after vms_complete_munmap_vmas() frees them. This leads
+> to a use-after-free of a vm_area_struct (for example in acct_collect()
+> at exit) and to bad page map reports.
+>
+> Set the iterator back to the new VMA's range before the NOFAIL
+> preallocation. This also covers a failed merge that did not move back,
+> where commit_merge() left the iterator on the merged range.
+>
+> This needs an allocation failure in the retry merge, so it is hard to
+> hit outside fault injection, which is how syzkaller found it. On
+> 6.12.121 with KASAN, the reproducer crashes the unpatched kernel and
+> runs clean with this patch while the injected failure still hits the
+> retry merge. The mm selftests map_fixed_noreplace, mremap_test,
+> mremap_dontunmap, mlock2-tests and madv_populate give the same results
+> before and after.
+>
+> This is a stable-only fix. The retry merge in __mmap_region() was
+> reworked upstream after v6.12 and mainline no longer has it there;
+> __mmap_new_vma() sets the iterator range right before preallocating. So
+> there is no upstream commit to backport.
+>
+> Fixes: 3cb721578ad9 ("mm/mmap: fix __mmap_region() error handling in rare merge failure case")
+> Fixes: 97f295d2d436 ("mm/vma: update VMA iterator state on error in new VMA merge")
+> Cc: stable@vger.kernel.org # 6.12.y
+> Signed-off-by: Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
 
-Jann Horn - 3 replies.
+Ahh damn yeah, it's the merge retry we got rid of in mainline.
 
-Remove them as a reviewer.
+LGTM so:
 
-Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
----
- MAINTAINERS | 1 -
- 1 file changed, 1 deletion(-)
+Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index baeb266423b5..691804a91ec9 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -17804,7 +17804,6 @@ R:	Rik van Riel <riel@surriel.com>
- R:	Liam R. Howlett <liam@infradead.org>
- R:	Vlastimil Babka <vbabka@kernel.org>
- R:	Harry Yoo <harry@kernel.org>
--R:	Jann Horn <jannh@google.com>
- R:	Lance Yang <lance.yang@linux.dev>
- L:	linux-mm@kvack.org
- S:	Maintained
+> ---
+> Stable-only fix for a 6.12.y regression; mainline does not have this
+> code path.
+> ---
+>  mm/mmap.c | 6 ++++++
+>  1 file changed, 6 insertions(+)
+>
+> diff --git a/mm/mmap.c b/mm/mmap.c
+> index e2c51c6ed8..a62c130ffd 100644
+> --- a/mm/mmap.c
+> +++ b/mm/mmap.c
+> @@ -1515,6 +1515,12 @@ static unsigned long __mmap_region(struct file *file, unsigned long addr,
+>  			 * ensure the allocation for the store succeeds.
+>  			 */
+>  			if (vmg_nomem(&vmg)) {
+> +				/*
+> +				 * The failed merge can leave the iterator on
+> +				 * another range, so point it back at the new
+> +				 * VMA's range before preallocating.
+> +				 */
+> +				vma_iter_config(&vmi, addr, end);
+>  				mas_preallocate(&vmi.mas, vma,
+>  						GFP_KERNEL|__GFP_NOFAIL);
+>  			}
+>
+> ---
+> base-commit: 9d1a0a88d90ae4f45ec1a123b0a20ffd35ae54e4
+> change-id: 20261213-m1-mmap-retry-ed089899ce7e
+>
+> Best regards,
+> --
+> Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
+>
+>
 
--- 
-2.56.1
-
+--
+Cheers, Lorenzo
 
