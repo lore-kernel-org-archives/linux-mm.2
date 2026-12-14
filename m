@@ -1,97 +1,149 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id AACE3606A31D
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 18:58:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1D83C606A31D
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 19:04:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ThtUyk6P
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=prX6Xt+0
 Received: by kanga.kvack.org (Postfix)
-	id 742C56B05B3; Mon, 14 Dec 2026 13:58:08 -0500 (EST)
+	id 220036B05B7; Mon, 14 Dec 2026 14:04:37 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7196B6B05BF; Mon, 14 Dec 2026 13:58:08 -0500 (EST)
+	id 1F75C6B05B8; Mon, 14 Dec 2026 14:04:37 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 647F46B05C0; Mon, 14 Dec 2026 13:58:08 -0500 (EST)
+	id 0E7776B05B9; Mon, 14 Dec 2026 14:04:37 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 3FAE86B05B3
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 13:58:08 -0500 (EST)
-Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 9AA2CA04B2
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 18:58:07 +0000 (UTC)
-X-FDA: 85543498614.23.2DE4732
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf05.hostedemail.com (Postfix) with ESMTP id D5FCF100008
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 18:58:05 +0000 (UTC)
-Authentication-Results: imf05.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ThtUyk6P;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf05.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797274686;
-	b=s32AGD8w+N4Fl7YwbRbJHwXSfPDnp8thMafcYPrCQv2P+QYhhJEXEZpwST9jOzmf9WvXNL
-	DSCbrqA3i3rVuDCzJ/4unnzTxF0Q7wmeSFSrR3oE8Lw85gpga2dDtgYPYbNg/FEOC6YLXZ
-	0WVVLbuKrEEyjLGPceeTpcj57VCSocI=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797274686;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id D6E8B6B05B7
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 14:04:36 -0500 (EST)
+Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 535B3402A2
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 19:04:36 +0000 (UTC)
+X-FDA: 85543514952.11.C8523EB
+Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
+	by imf08.hostedemail.com (Postfix) with ESMTP id 4FBF3160016
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 19:04:34 +0000 (UTC)
+Authentication-Results: imf08.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=prX6Xt+0;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf08.hostedemail.com: domain of ryncsn@gmail.com designates 209.85.210.176 as permitted sender) smtp.mailfrom=ryncsn@gmail.com;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1797275074;
+	b=XIAfFvYDCB3G5I/ysUqmMtguo5ZpasG2kDSdGf8HwWQTGZVxzrognToguDzOQ1gNPavK+E
+	Cf3LLg+auij/iop7yFSY6GSB0ALhUl2zwT6XMEyMr3Uyv4lKk7pS0y7LYrJRwi5Q6vQQxB
+	pePxX3/rHxOouYGjZRsP3BYVivfVFCs=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1797275074;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=YFY0cpXqgOwztD+QbFUtMADZE8QSBAIlWjJzK0A9XAg=;
-	b=CMWrbGGhBbz6as3rBMb/T8YyoTQ6eAvw5axFez8rQxgAn7qRmEToR7J9zJQnNT/7KF5/Pc
-	aJSklZPp8mTo87bmx1YZyjZIm9QCqWs+6saMkDuzxddbe6gUdIG1aVP69ayKXW261vHvXM
-	26lgdRe0wcO5uTO449xnFNc3nP5qGBg=
-ARC-Authentication-Results: i=1;
-	imf05.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ThtUyk6P;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf05.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 319C541571;
-	Mon, 14 Dec 2026 18:58:05 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 601011F00936;
-	Mon, 14 Dec 2026 18:58:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797274685;
-	bh=YFY0cpXqgOwztD+QbFUtMADZE8QSBAIlWjJzK0A9XAg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ThtUyk6Pwzq5nev+/eTU9dzpjAUY6PB3QHz9wjBDBRK8tpIxt+D20DqvwM4SDG67X
-	 SIeHwIm1mASq9AS9ZM4tYW9A0gDWjmclvt1J2CssXCJukcfEN9gYsKBBtD81jEPaC4
-	 B/E8041DkSFYlm6ja6Br/5fD0TYCgUUwj2qIMoGMzl9r3WGPZQCnPMk65ri0Co6B+7
-	 35X8MGRDz2BN/1YyLnyakmXasfcYSIIXaO412b/BbNW6pwO8OiBPg5Ck+RtKg4Ht2B
-	 k2MknrUO9F8eqYSLta3BONlqNXDi0oKNme0v0sch0w1VTCRA4C1k0qZB4Rph5B56Xr
-	 Zx8zTzS6VO48w==
-Message-ID: <sashiko-outbox-269315@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 10/10] namespace: don't allow page faults under
- namespace_sem
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Christian Brauner" <brauner@kernel.org>, "Peter Zijlstra" <peterz@infradead.org>, "Jan
- Kara" <jack@suse.cz>
-Cc: "Josef Bacik" <josef@toxicpanda.com>, "Chris Mason" <mason@kernel.org>, "Thomas
- Gleixner" <tglx@kernel.org>, x86@kernel.org, linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, "David
- Hildenbrand" <david@kernel.org>, "Michal Hocko" <mhocko@suse.com>, "Alexander
- Viro" <viro@zeniv.linux.org.uk>, bpf@vger.kernel.org, "Linus Torvalds" <torvalds@linux-foundation.org>, linux-kernel@vger.kernel.org
-In-Reply-To: <20261214-work-lockdep-nofault-v1-10-0c9180dc78a5@kernel.org>
-References: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
- <20261214-work-lockdep-nofault-v1-10-0c9180dc78a5@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	bh=tFtiG3sBPze0tshvXNy6ufL59HZCRrgvqzgK3cnf5IY=;
+	b=tCKvbaMa7H95lNJwlHfKczrsssjolT1V3eNw+5T9FhLwbxYpw2R/z+zPPstDgrF1tl8p36
+	l6HuX4jjP/gzzvRFGsIc9/tVnoCbIy28NUE7KQDLjE/bDCMV6IRk8YQMk/u2zv39PlLo0J
+	UKouLO9nG7grlJxo2apnkd5mSx1Urso=
+ARC-Authentication-Results: i=2;
+	imf08.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=prX6Xt+0;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf08.hostedemail.com: domain of ryncsn@gmail.com designates 209.85.210.176 as permitted sender) smtp.mailfrom=ryncsn@gmail.com;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8e1cd45e26dso2267414b3a.0
+        for <linux-mm@kvack.org>; Mon, 14 Dec 2026 11:04:34 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797275073; cv=none;
+        d=google.com; s=arc-20260327;
+        b=jKORKfP16utgW31odVF0E5bpGbEYUkZgpmx1NF+ktJ9FY5YTegMUVVyXI/GMrcCBq5
+         158DdfgbcawdjSqZyjTzBbgvBm44hX1zI3lTFZr7MjDk9EUrTBq2YRQghXune3ynlznB
+         An6AdevrkJaJYvH5JsI39mBRj0tQOcikMP3kq9OazMFVVl5G+IqEoZLJRVEzQrRPreHh
+         acQFTSjB/d+fmh1H+kQ7892LER77BrPmohIYjC4Df0DlEAQUQ6G2VKIID+GBPtF7DedB
+         tHw8kaV36XXhynQldLu6pkUsSW2azAGEO7HEYIGC09as2XgMLixwnvJXVZzD8orpGTxM
+         4W8A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=tFtiG3sBPze0tshvXNy6ufL59HZCRrgvqzgK3cnf5IY=;
+        fh=kCiplu7uA4eDtY5+2y2zsF1nQhvRSj79f9PVI476sRI=;
+        b=aZbOaDZSn+uh8nQrJIkgUqQwRAXqCzXfvZ87aQz42w3oi89We4qHnv6o2yZTO0+LI5
+         bNnE9IzzSpJ2yPCMiJV7irxL/YKUbFRDJ50W9u5NVEktX9kkSB/LmqpVHEG3qj6xPpog
+         E+MpDNPwHIUSSH7wNO+hSLtN/TYpDeAS1xX5DPxrlNnCCjjYZJrqb3mVAZQ9/sxx0epP
+         /NVmLRaTeGb7nFjb68iFwfzxqCNn6QBoZpAmhT0pG2ySvMNauoCHC7P53bx1LwtAw+rn
+         W7fbHUiCXYovu3p5GpitCCdqhUg9PNKAsHfDmXuxS1oW7OxLe2rLfr1K1QuSIgH3gROd
+         nQzw==;
+        darn=kvack.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797275073; x=1797879873; darn=kvack.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=tFtiG3sBPze0tshvXNy6ufL59HZCRrgvqzgK3cnf5IY=;
+        b=prX6Xt+00fk5UGXsr0L5COG9u6gqnx7cfbs9GJpcFiwkyb9Nvc8tti0z50l/ZwO+Ff
+         IDNx9iMMl8t8g8HgbMIwzSVkMo+E6mbg2kPinDDil3iJkwmflzgp+tjuRA1+HqyXWp33
+         EPMdF2GLpir3NgsB/EB/TTYds8cfRME66lnM4gY8bGtqNKdexi03ZeGvOwf3jw/NUyx9
+         AkXqt7qpJCg886v8bUj9N7YLLnpFa1NOIMf+v2p5Zw8inviOE6LfDrBf0EJu1vjnOvTq
+         4tTQhd1LCeK/T76MFP39iU64wV1Io+foEsXhNGWIPeqPPuU4g+ytwQtT+rU16uZV55Ly
+         mdCw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797275073; x=1797879873;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=tFtiG3sBPze0tshvXNy6ufL59HZCRrgvqzgK3cnf5IY=;
+        b=xNhrupTh/cBiy1niWlOfxaQ1Rt56nbmTSFmPXPUi0nXyKPcSkyUFWrUOP5bWeccSws
+         gmMiNSsF2LxLn1BDRUGTsaBKNUp3KBSxI+BNVX9IA8HTdzT4nhlC1vM6sStQ1w6GT4rg
+         jItkBrt98lgGO+me7iwfm5U0RLSsH3l+Tvmi13W9URDwEF39kuKvFb4/BTCam5nTlHn0
+         kWCGM2uunJ60tkXnNb239guhJWiinMRlQ4OH6RzCGeBA0/br7IBZQq4dH41tkyTMJDc0
+         mecZgq44nfO3OEoRfFQSpu7DkJo6j7BXuHcig+dYvtEIhC2IbGIxgmEVLHnqKdnqgCL6
+         icIQ==
+X-Forwarded-Encrypted: i=1; AL+hErEW0BPpnmr0oJVFsBsxyVjIt+ZVQqQ3bY1vJIT1vuRTj6LNoWZMFAxxWfnXr+ChM56VQpjyvHxNnA==@kvack.org
+X-Gm-Message-State: AB4q+uGogrwGC3l9oCHyNdRuySykEufxlLRaovNThqv/jKF94Ha8Mau7
+	ucZjTwRE0AHYgOTAQXs121dyOkmO9FQR3KEmeSRxD+rQ9YwDsA9lieCHk6QIe7Fd+l5vqvsYYe7
+	r+jt09s2Iso0mVtrAMPiHmQgWMMf5x2U=
+X-Gm-Gg: AZFdTZcNbxsJ1sdhWoG6eBx7uocYUWJZuDWrKt1yptpZGmRCpUcbIVCUYk626bfB4hN
+	Af7N/p5tx/2KmjIjIPO5/3LOAak8VlBHDdTvkSXRTB5dhu0EQTbjvQ0OQNz2bamD5sml3ja18Vl
+	3149m7rtkJ9n4i+4QUAvjitE/Ysb+kl671GZUpb71Q6/roPDhV8iwWLTew4e7Vn15qAA8Z8005Z
+	uXR2v8uGqnFcdaVSt/abQIbeyBIebz3X/em5DN24q6SeDMK6I4H2r3H9Da9bnyqRUexBMGYRFXs
+	S1kw5iMTiMCnymvLp665YWOL86LGn5q/iac+PRpd4excvHkpBb3cJ2gG/43UbbgCU1fP+9mlCGM
+	hpKESZXhTqPy3q4/qPHJXP1XM3fVeaIi+6zyQdvq4tYHx8jHbFIZtzR2MNUphpIxzt7hZ/uDCUO
+	ggN7ypWlq8GEQdtlc=
+X-Received: by 2002:a05:6a00:4f91:b0:892:e080:4edb with SMTP id
+ d2e1a72fcca58-8e9eaac264dmr5154988b3a.60.1797275072885; Mon, 14 Dec 2026
+ 11:04:32 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 18:58:03 +0000
-X-Stat-Signature: g81y1rr36j3n1u68u68sdpk9mjq3rebf
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+References: <20261211073611.3162162-1-ridong.chen@linux.dev>
+In-Reply-To: <20261211073611.3162162-1-ridong.chen@linux.dev>
+From: Kairui Song <ryncsn@gmail.com>
+Date: Tue, 15 Dec 2026 03:03:55 +0800
+X-Gm-Features: Aa3M54oL8v4kKITOVEUECDuCAKWSK8C92U2Uwv6rtw8OliucO4NKPVc7eNBEP-g
+Message-ID: <CAMgjq7CDbiFoVxCmrg0ek1Gf5yh9z=-+XCZYPRLb-uAcFg0-hQ@mail.gmail.com>
+Subject: Re: [PATCH] mm/mglru: account refaults regardless of the evicting memcg
+To: Ridong Chen <ridong.chen@linux.dev>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Barry Song <baohua@kernel.org>, Michal Hocko <mhocko@kernel.org>, 
+	David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, Shakeel Butt <shakeel.butt@linux.dev>, 
+	Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+	Baoquan He <baoquan.he@linux.dev>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
+	Yu Zhao <yuzhao@google.com>, Kalesh Singh <kaleshsingh@google.com>, 
+	Suren Baghdasaryan <surenb@google.com>, Charan Teja Kalla <quic_charante@quicinc.com>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org, Ridong Chen <chenridong@xiaomi.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Stat-Signature: dachr4sztn7r3eh1qsja7runng388iay
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Rspam-User:
 X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: D5FCF100008
-X-HE-Tag: 1797274685-686240
-X-HE-Meta: U2FsdGVkX18TIMwWX152IBzu/VKiuEP9qqFXoGQUc3eu/ADKOevkHXmiDfaxZrklKW7w/hX7EjegZMgtWxVfVaiUyecT2j9Mx3MyykW+APIZgBFYB12qbpdxt9iDOyau6BsrL6vmEeZLybOfta/Oxhvjgkwva6gTwqL9q8aMy9r/ekxIMZxgJrXT/NDYaK+Y1YouZH71I9XPIEPzFXroBY+3qXd9mnc1v/6RfF2Z158sx+nvJg2moIYG5Bd5ZjpSD9EP4bK/dBgEGvD2puxTlLj4jxt5y4NjYiI/Jnms63hDgtfJxfeDx9YNDVM3Pgn25o40lWvN8RJu7TAzhvpUvCH2YxU8alc2xg45IZhRI+EpM6xn9qH1DRaWOMSEG+uzCyy2W08GWPzjwuvLuv3WVfn2vU3cbWSlwEWd4jwf8oodDi6aGcwxg5i/jTiEhdXfyWaPQsMqb4GRejQQ2Uoqo1OuG5cUgHigPe3nrnu7QsZuoqk3AjLjI58d8ZUUFhxShVNIiYZYx42hn/EmWOkaUWBmLEX9+0nzgSpJ0V0tND77laXTQf0fBgs4PFxWcUUDBtMhr2in6+AKFZZwd9haOYPJRokHL8YhJoUV0+D+ok3ZeRj8HTnmkEvOvPq/wMefQLRmaWxxjEPWgk9opsdKgGSKIX4Dx5/NC7XqxZL6P0Mvi7A6o1AVxFg7MdKjt+rBkTPWy+7266WT7sw0i6ll8/bezgEknOXPS1yVVdvvXfRjy3hyghoG8cLlRgPK+6aFd7Z5c1Xk4Kvenjr1DYJ7E+357t/41iksVvmxHEOZSjYqKjiHJc75RMAp655abdGYGDWFpRZYgsSEY8uzEJ6eNASAnbI3lcwv7oSvNegIzamby9nSDXZjEMIupm9t3okVcYxIugMvnbnGeiE//4xgnP38wN0K+c82/sjCH7aehIO9OpaAJBjpSpMMHPhF+jqIBySO8bOWVTgqJy3GIGt
- wK2z/QS6
- b5K0BiuepRxI0fDx9t/Q92AYpsgeRmKdq1UV7b78oAtLQGmmyH6nFi/JyknyHLRMib8BSoC1ea+/5K9xoShKWZItOGftC+bJv82qDuiPx+9ve0HTS2p2cL5U2wowiFmzXHSiMhcnfN6LQhKgAh7NHSx3scxzol/HRbcyv1Lgh1gIBptPD618Gh3HeuGXZ67Hurgxb9LOYzm24LklJ92IHiKi/b+LVxnFZYbavtldh6yDPxuk4EmctqtgbWu1IbfPYP4o3x5p7vA3XNMQYqpG9b8p6NqJVAST1dsM1lcNb8VuRGn0zyQsRPECCgUG77jNlOoFWm4U65mwvdth/oPmPay5vtB5MYor78jeCU2yfWuZBSvmWw3Mk8UnOA+YwQZka6c4OyfWmYLqjuKK/l63Ye+ChQ+j1IIJvgtNOSqbZ9xhnQEOEyOAYJPopkZbudIKPze3vK3lw+R51xQ4IAgHa+l/sewxSaHJ8lVmIKdMUZ2SZ83WTKBKgDHDiBmLvNCnYUouw29O1YiL7UdOcYaqPnFiXwj8spHr9LYT/JADbG75mVOXuXtO171C/0gQG9PTmFqKsvU2hw1UqoSK+d7KmLkRolb0BkFrgFvJC/wSBTyVVaU0qXVftcVfdoczdXF3JPcKz/9QvWxRq3hjP4fIy52wXZvcEETiMzLDXoBN132BjPbFQD5s2CJXc4pq//BKq33pxr/u7S34AKtsfTQMhZbPyeq3zBDrNbkqPNl3z0oMJpB+a04rJiJ1sRuWXXzIhIxCbHMGNycTd5xQ4X3AbfRBUuwn1GfQ7hqwe/gczuGepGFG7xKMRtKe1eSI2RQwBrGa7
+X-Rspamd-Queue-Id: 4FBF3160016
+X-HE-Tag: 1797275074-4264
+X-HE-Meta: U2FsdGVkX1+IDNgl807AiUnfMat4EdMOf2pE4n/VyRIXrXSfAh82ZOuA1M1JACoeEDAXY7wvnKphyoA/kAsGwdLOkDhxeGyi+rh/wuhLK4NFmL6TYI0DysAU45TMrLpZkcnTpxAifI4NKBdD6c1vyRLbrOTSrgHjIpqTPvoyRiDFWmoaSEv0fRThmzpmBNKMvtLEqX45x4WquF7XxMYOX7SkGT4zvyyucjmEOT5S6TYHTAabARIlC1k1mPYca65kQUnehzmxrq8Je8pCzvA/MS476LOLga454HQfRQ5bnQhS6xN8YTCbhEMQkc+6yfZIUV1pCuLOQGuP4oqGxQwJZcswcE1DxfH6CCQJJQvbTrI4CNwV9l4ULQGw6UBlXC9p+WFY5rv0O48dGSu67fzbpQeiqJdwkKDEH/lJQJyTCWxALJ8Qw+he9n4VTOOBKx52fsX/IAQ4kpDt/60jKa3pT4aRvg/a6wFrez+wKXg0mE6Pogj6ydNq+hTXQqGEtbF5xfxzGf+0yAQnsZTNdcKoHu97IyOuuaBpSoNSd05g21TsKKvU15C4H7UDU/6Cik6GNrD2b6oaqBk7taRuvSgFZJl+yyWqNw66FbbEldyeRh17VMqrIFo/kujxF49fNC942jiB9OnGWZkaDOkjrbrhnmixGjv++JtDr/EeeWVv6DLUcwXotfOyKTJbBbE6XzVaVEcBBFceWVsTdAHFL0Vpu/Nrrj2ZDBJ+1/RkSqh0D2wR9K+EHfxdkCS94djVJYV2wqEd4Zz7caS0joUPpYK07oV8lZhNNdkhCMvYJU9UGjnOYv/ZVhQmvQnwmzu0MfPPsayPW1+d3q6axdPFCh7mMdm0pqLKN6dcQI1w4L01Mq7VNGEVZdRza30Bq7MPnWoDBOa3OhT9oPfVXEFG0zcJkms2MEvhN5q3tN2v9SManNjnE481LR7DH2KMbLHOwHzSOZbaYIa27+XKJRZmGJX
+ PirNDqkP
+ IaZtJEIiQpTTWu/WDry/yBVi1WhZyW2OCGZ3G3qBIeMq/UQoEId2wN/Qs4021lltUkHYZhVtFXh/3XWUDUXCr9FgbFDkZ5lVUMuIvjQKwbVtitDVCw79swG6TbZsMMvmoEjPMwdtOVntGzsahMP7rwuZ+9fQBTGvSJhfP93UbjqwjbzX8cGzyKxkD8kthZe44OK4ITZmQx32Rb/lXdI6jOrH9FjBEP9OJ9mcSHUPYscIlF8pHA5Hp1HFyrlEfXkomjh/Q0lpwW9fYWSySu5lTaOqF51bO/E5rMArNWHVzaB+edfgaubc9JfmQ732GkJUAQiqTXMo+pnKmCUlSqt04UbsPPubupB5QB6KsI3rEIMrj1QC2MNKkXtCssoENAg18j71a06UyPb70ETI5Ngx95jcZ4YD9VYkY34AG4cx1AeKnwJDpel793frCOriQsH4tju0mltOG387cwEzbg6KYXlckdrkHCNWbFZA5xskIucxnzlSsMPB23ezoentCMuZyQD1CORuxK6+jBFjceMOM73ZjAHNeVoRB78ti6P1uBkycYLj5UqUsINKYb9edSul+yVoiZfrhs6NPxalv6EKk/uK3Z1ifn9jhoqMfdfiVNw0suMSEVQLwgowt4LxUHMyK+PYlsWYqm8B3MyXKLU6WH2ry8kT1Z9ya31mMcl4GwrMs9Lo=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -100,76 +152,71 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] fs/namespace: lockdep_set_nofault() splats on sleepable BPF
-  LSM hooks
-- [Low] fs/namespace: nofault namespace_sem splats on
-  btrfs_search_slot() tracing
---
-
-commit 0631a39e9f5a74cd05766effda3cbfb6b80da3c2
-Author: Christian Brauner <brauner@kernel.org>
-
-namespace: don't allow page faults under namespace_sem
-
-This commit marks namespace_sem with lockdep_set_nofault() in mnt_init()
-so lockdep catches page faults taken while namespace_sem is held.
-
-> diff --git a/fs/namespace.c b/fs/namespace.c
-> index 25e196c051263..7f15b4f206f4d 100644
-> --- a/fs/namespace.c
-> +++ b/fs/namespace.c
-> @@ -6481,6 +6481,8 @@ void __init mnt_init(void)
->  {
->  	int err;
-> =20
-> +	lockdep_set_nofault(&namespace_sem);
+On Fri, Dec 11, 2026 at 3:36=E2=80=AFPM Ridong Chen <ridong.chen@linux.dev>=
+ wrote:
+>
+> From: Ridong Chen <chenridong@xiaomi.com>
+>
+> lru_gen_refault() only counts WORKINGSET_REFAULT when the lruvec
+> decoded from the shadow entry matches the lruvec of the refaulting
+> folio.  When a folio is evicted from one memcg and faulted back in from
+> another, the refault is dropped from the statistics entirely.  This
+> happens whenever file pages are shared between memcgs, and also when
+> the evicting memcg has been removed in the meantime: its private ID is
+> gone, so the shadow resolves to the root lruvec.
+>
+> The classic LRU accounts the refault to the memcg that owns the folio
+> now and only uses the shadow's memcg for the activation decision.
+> Reading a 200M file in memcg A, reclaiming it, then reading it again
+> from a sibling memcg B gives:
+>
+>                               workingset_refault_file
+>                            classic   MGLRU   MGLRU, patched
+>   A kept                    +48648      +0          +48643
+>   A removed                 +48648      +0          +48643
+>   read back in A            +48648  +48643          +48643
+>
+> Userspace that watches refaults to detect thrashing, such as Android's
+> LMKD, does not see these refaults.
+>
+> Account the refault to the folio's lruvec before looking at the shadow,
+> like workingset_refault() does.  The per-tier refault stats and the
+> workingset handling still require the lruvec the folio was evicted
+> from, since they feed that lruvec's PID controller together with its
+> eviction stats.
+>
+> Fixes: 3af0191a594d ("Multi-gen LRU: fix workingset accounting")
+> Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
+> ---
+>  mm/workingset.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+>
+> diff --git a/mm/workingset.c b/mm/workingset.c
+> index 1504f91cdca5..475b390977f2 100644
+> --- a/mm/workingset.c
+> +++ b/mm/workingset.c
+> @@ -302,12 +302,12 @@ static void lru_gen_refault(struct folio *folio, vo=
+id *shadow)
+>
+>         rcu_read_lock();
+>
+> +       mod_lruvec_state(folio_lruvec(folio), WORKINGSET_REFAULT_BASE + t=
+ype, delta);
 > +
->  	mnt_cache =3D kmem_cache_create("mnt_cache", sizeof(struct mount),
->  			0, SLAB_HWCACHE_ALIGN|SLAB_PANIC|SLAB_ACCOUNT, NULL);
+>         recent =3D lru_gen_test_recent(shadow, &lruvec, &token, &workings=
+et, type);
+>         if (lruvec !=3D folio_lruvec(folio))
+>                 goto unlock;
+>
+> -       mod_lruvec_state(lruvec, WORKINGSET_REFAULT_BASE + type, delta);
+> -
+>         if (!recent)
+>                 goto unlock;
+>
+> --
+> 2.34.1
 
-[Severity: Medium]
-Will lockdep_set_nofault(&namespace_sem) trigger a lockdep splat on any
-sleepable bpf lsm program attached to sb_statfs or sb_show_options, even
-when the program does not read user memory?
+Looks good, thanks!
 
-Both hooks remain in sleepable_lsm_hooks and run under namespace_sem,
-such as in do_statmount() -> security_sb_statfs().  On entry,
-__bpf_prog_enter_sleepable_recur() and __bpf_prog_enter_sleepable()
-unconditionally call might_fault() before running the program:
-
-kernel/bpf/trampoline.c:__bpf_prog_enter_sleepable_recur() {
-	...
-	rcu_read_lock_trace();
-	migrate_disable();
-	might_fault();
-	...
-}
-
-__might_fault() calls might_lock_read(&current->mm->mmap_lock), so even a
-sleepable program that never touches user memory will hit an invalid wait
-context splat and disable lockdep, contradicting the commit message.
-
-[Severity: Low]
-Can sleepable bpf tracing programs attached to btrfs_search_slot() also
-trigger a lockdep wait-context splat under namespace_sem?
-
-Reading /proc/<pid>/mounts or calling statmount() on a non-top-level
-btrfs subvolume holds namespace_sem across btrfs_show_options() ->
-btrfs_get_subvol_name_from_objectid() -> btrfs_search_backwards() ->
-btrfs_search_slot().
-
-Because btrfs_search_slot() is in the error-injection list and not in
-btf_non_sleepable_error_inject, check_attach_sleepable() allows sleepable
-tracing programs to attach to it.
-
-Entering the sleepable trampoline calls might_fault(), which triggers an
-invalid wait context splat and disables lockdep; those programs can also
-call faulting helpers like bpf_copy_from_user() while namespace_sem is
-held.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-work-lockd=
-ep-nofault-v1-0-0c9180dc78a5@kernel.org?part=3D10
+Acked-by: Kairui Song <kasong@tencent.com>
 
