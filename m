@@ -1,92 +1,106 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A9AC2606A327
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 07:33:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E1B65606A327
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 07:38:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=WebyWYS+
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=x8egGy9x
 Received: by kanga.kvack.org (Postfix)
-	id AB7536B05B4; Mon, 14 Dec 2026 02:33:09 -0500 (EST)
+	id 198886B05B6; Mon, 14 Dec 2026 02:38:28 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A8C2E6B05B5; Mon, 14 Dec 2026 02:33:09 -0500 (EST)
+	id 1495E6B05B7; Mon, 14 Dec 2026 02:38:28 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 9A2E66B05B6; Mon, 14 Dec 2026 02:33:09 -0500 (EST)
+	id 05E5F6B05B8; Mon, 14 Dec 2026 02:38:27 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 25D076B05B4
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 02:33:09 -0500 (EST)
-Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 8E963401AA
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 07:33:08 +0000 (UTC)
-X-FDA: 85541772456.11.E772CA7
-Received: from out30-119.freemail.mail.aliyun.com (out30-119.freemail.mail.aliyun.com [115.124.30.119])
-	by imf06.hostedemail.com (Postfix) with ESMTP id 9CED518000E
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 07:33:02 +0000 (UTC)
-Authentication-Results: imf06.hostedemail.com;
-	dkim=pass header.d=linux.alibaba.com header.s=default header.b=WebyWYS+;
-	spf=pass (imf06.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.119 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com;
-	dmarc=pass (policy=none) header.from=linux.alibaba.com
+	by kanga.kvack.org (Postfix) with ESMTP id DC47C6B05B6
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 02:38:27 -0500 (EST)
+Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 49A7C402D2
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 07:38:27 +0000 (UTC)
+X-FDA: 85541785854.29.92217F6
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	by imf02.hostedemail.com (Postfix) with ESMTP id BDBE880011
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 07:38:24 +0000 (UTC)
+Authentication-Results: imf02.hostedemail.com;
+	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b=x8egGy9x;
+	dmarc=pass (policy=none) header.from=infradead.org;
+	spf=pass (imf02.hostedemail.com: domain of BATV+46e539ee2d0d9d48474c+8513+infradead.org+hch@bombadil.srs.infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=BATV+46e539ee2d0d9d48474c+8513+infradead.org+hch@bombadil.srs.infradead.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797233585;
-	b=JGLNTUP1FSiHQoqhPEPEkPiQUO8szKRWB6x0d7vRlBqwQhhZkVlQj2t4WIPlgPqAdTGQJT
-	dJBiNh5rsIUFjZ0od1Piityz8z75Pzrw8xWyg8RiUOEw0IqgXnZmMWbWlUT9tLzvr0nWCo
-	aolvPBVO7OfdB9bCnU/mnCrfBYVNarc=
+	t=1797233905;
+	b=pHchkiMrqJAiUSs3YVvudSOuDhWAb9GdC/fCijv3i/a5vsbrYO3/FwIp/AGpJBFlg7XPPi
+	phg1iJV4C3S/hjQy4jQCDYIR3QlkPJqDpJV8TLOBU3iiOSdLoZ4Btx5UyR+Ixwga2gbzyL
+	+rklBcJgJH0sQEAeeBw+h/r+ZJKHkMo=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797233585;
+	s=arc-20220608; t=1797233905;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=cb/x4ip/++6YsT3s2y2lTxU7lX2q4C5N0fFXja91YBg=;
-	b=iU3p8kZq0I0eQ5LCtMd99g+bq+Co+DupNR2dgn1hwmu9yqQxh/znrZtpiHU37AelnJ5UmS
-	820z50DoxIOHSpNRFlbuOvt1bPrIfEI7uF6apiKNqNlG/gSO+aeE0T5YmtORsG/xf2zGj4
-	E2r2UoRlYDH4PPs6JONXCmvWN5JIOPo=
+	bh=r8FzoYSnIOGjqKEz9LnXco3AxK8+/8tFsfyHiz24eNs=;
+	b=r+zjZz1XkE9JxDcRRrXot2PVMBqSuF5IKtXSEKgkMbXTYxgf1Ge3MfaVCtfTG1tzwmuKTT
+	g/qJgwEu9iMIL/u9VBZOf4vd+caKPYoPj3AlAGgce4nTa30l/oqjFQ2dZImRKhwyKy9nkQ
+	RvIBp/KVNuzSHzxoxRS26rbG45EA7GI=
 ARC-Authentication-Results: i=1;
-	imf06.hostedemail.com;
-	dkim=pass header.d=linux.alibaba.com header.s=default header.b=WebyWYS+;
-	spf=pass (imf06.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.119 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com;
-	dmarc=pass (policy=none) header.from=linux.alibaba.com
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797233575; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=cb/x4ip/++6YsT3s2y2lTxU7lX2q4C5N0fFXja91YBg=;
-	b=WebyWYS+G1qLCDe9gX1KfJPkO9GyJDa3Fk1tNJKTC8wBlzRPzE4R2eZjiv6crxHIZMGtD4XJoKpIhxk0kyYlbnXgshce0YMiJc2HGJUy2vILW7R9QdSBcYbPDjZq/RfpeercyzpO8vSJOUYhecWmutafcfIBkIs3TJW4fZEQmqQ=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R131e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037033178;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=18;SR=0;TI=SMTPD_---0XH7D8wJ_1797233572;
-Received: from 30.74.144.164(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XH7D8wJ_1797233572 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Mon, 14 Dec 2026 15:32:53 +0800
-Message-ID: <433348fe-0aa6-4a5b-a3ae-b253bf82be69@linux.alibaba.com>
-Date: Mon, 14 Dec 2026 15:32:51 +0800
+	imf02.hostedemail.com;
+	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b=x8egGy9x;
+	dmarc=pass (policy=none) header.from=infradead.org;
+	spf=pass (imf02.hostedemail.com: domain of BATV+46e539ee2d0d9d48474c+8513+infradead.org+hch@bombadil.srs.infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=BATV+46e539ee2d0d9d48474c+8513+infradead.org+hch@bombadil.srs.infradead.org
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
+	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=r8FzoYSnIOGjqKEz9LnXco3AxK8+/8tFsfyHiz24eNs=; b=x8egGy9x98p6+Q8FZdXenrsBYU
+	3CA46oLEkyJBSB/NH+Ua6bNxWFthH3pbrbotCjz99AkuySVKujpijx0pju3nLgFY1hB9hY8yxMKzT
+	uOUSF9L+KVfrD2AkbnGitKTuZFA7ZMZrTZYXm1WPixNRTCauEU/grUvaYcAONyOzp7MN1MmKqsVEp
+	k3ER5gJ7u1ywfEqoa7g4mEx2ItJ/jgtu6D2zmByR2ASHPyCYBuMd9Jy7Ja9nxiPT1MOJdZy9vJ3/J
+	FcvhODaAHN83YEbrnFngNKd3seDeYE7cQOWRC1Cz5C1qakv4CDpvG1Jfn6YhevL95E/oQ3zSfLEgT
+	wpe7uHvQ==;
+Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xd0dR-00000006WcL-2fNV;
+	Mon, 14 Dec 2026 07:38:13 +0000
+Date: Sun, 13 Dec 2026 23:38:13 -0800
+From: Christoph Hellwig <hch@infradead.org>
+To: clusk@northecho.dev
+Cc: Christian Brauner <brauner@kernel.org>, Theodore Ts'o <tytso@mit.edu>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Hyunchul Lee <hyc.lee@gmail.com>,
+	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
+	Christoph Hellwig <hch@infradead.org>,
+	Michal Hocko <mhocko@suse.com>,
+	Andreas Dilger <adilger.kernel@dilger.ca>,
+	Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>,
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Zhang Yi <yi.zhang@huawei.com>, Carlos Maiolino <cem@kernel.org>,
+	Andreas Gruenbacher <agruenba@redhat.com>,
+	Sungjong Seo <sj1557.seo@samsung.com>,
+	Yuezhang Mo <yuezhang.mo@sony.com>,
+	Zhan Xusheng <zhanxusheng1024@gmail.com>,
+	linux-ext4@vger.kernel.org, linux-xfs@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org, linux-mm@kvack.org,
+	gfs2@lists.linux.dev, ntfs3@lists.linux.dev, ntfs@lists.linux.dev,
+	exfat@lists.linux.dev
+Subject: Re: [PATCH RFC v4 1/3] iomap: add iomap_zero_range_killable()
+Message-ID: <ax-c5cVS47CHB1_8@infradead.org>
+References: <20261212-b4-ext4-eintr-v4-0-08bf52277046@northecho.dev>
+ <20261212-b4-ext4-eintr-v4-1-08bf52277046@northecho.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm/mglru: reset the Bloom filter under mm_list->lock to
- avoid a memory leak
-To: "Barry Song (Xiaomi)" <baohua@kernel.org>, akpm@linux-foundation.org,
- kasong@tencent.com, david@kernel.org
-Cc: hannes@cmpxchg.org, mhocko@kernel.org, qi.zheng@linux.dev,
- shakeel.butt@linux.dev, axelrasmussen@google.com, yuanchu@google.com,
- weixugc@google.com, baoquan.he@linux.dev, yuzhao@google.com,
- kaleshsingh@google.com, mason@kernel.org, stable@vger.kernel.org,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org
-References: <20261212091933.58467-1-baohua@kernel.org>
-From: Baolin Wang <baolin.wang@linux.alibaba.com>
-In-Reply-To: <20261212091933.58467-1-baohua@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261212-b4-ext4-eintr-v4-1-08bf52277046@northecho.dev>
+X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
+X-Stat-Signature: ej6yt1iz7hup8jfbxzyg9wo3gci1rm4z
+X-Spam-Status: No, score=-3.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 9CED518000E
-X-Stat-Signature: 36ofz5abryrwr88ig8f84t3mduzchya7
-X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	UNPARSEABLE_RELAY,USER_AGENT_SANE_1,USER_IN_DEF_DKIM_WL autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797233582-941545
-X-HE-Meta: U2FsdGVkX180BA5eTPyJcl4zqcshy0v0m0zRIHslf9ZRFK/VPFgU3BwDQZTb1V5pEldwwZS9E6VAi9CJlUC8DuD/y+lFYSp/jV/mDOL4abhldxnPM0rnRAqCb1Bs3lbnrr3qHcxKtsDX8pB4sHiZRdwB6bGavDceczfcyfxuXqqKLUKskkheT2EAg0Xmy94Kz6+hbzACNtfeInxrOfbFrvEv/alRwxD9HXTYp0ON6lZZsQWjUibkuqzymb4Xax+PDP7PDTYghCX3NZ/NR0YnflrP2ZZcqeZloYqd4cjaoVM7LB8uSCZ0JzWyoUKzTnYN7n3rsK82bbeyJCR1eoCeh42tJ9Pf6VXivKcMtlnMXOVr26Z1t/dFeL6HP4bDLTH/4qiU5J/Z/MIAs4Za2H88acn8j0th7UMQVVo5j4rYCaGFnoNtHx+f7OW2vqHUmYrAvHXFyEsSpmdtg47NhjKNPvpnL86HwcHZQIeuw7FVV91E67eW1/NTaTSi/IOu9tvPo2SsI1uTU5QFScRnezgAMLSsJKQU31BKBfRBFRsFqwE/jRWvTHUDNb2WpbmA8PsXyKRQlPVaNM3B4QrT6xOdT8ZOQGO2sZSC525O2VhJ0dn+pflJyJRPdlkWvdeUjVqzGxSc5gBx1cAZUJx+7XYtUTkhHLGMEMySRXsdl0zR2DnTIjWchhllZ+Q5i/PGJex9lAFfSLxggUeC12c59BzNp5wtHYHPNu+mbOehjPG6JDR7BHsR5COI2ExTbSlvzpXvbr6L4JlI3EgvxQ6ym5ksk27uBqKWB4ADHae+/QmN17R8JPG9Q6Z6TGHPF+dRZg/V5DiHFZIbK+RZsuJa21qiPQWPi6WLNl5CWiUlMcnoJeLKiw4uOGtgzRWIF0ReF52fG3Z8luA1BKcbq1EplbA8B/M5AWgiVqL3pjZ1dQXSSirh+oZfWkVLI0nETTSObJic9cWelyvuF6eVB/29Q/F
- c/4ippQT
- SWATeh4ANfLpRj2WhRG+ACXEpcueK63uJ2Tb5YK3noaUYrxUkC2d0owUp4+EgL0SAYDQtFvqJ06XvfPQjdDtWjCheoA6XiwN9ZOc72qU02DSrjM4X4xn5kX9P50PjSoCNaTZN2uLr/oHDOs2m75K3R3j0Wn9HlGusZ3W9uMR4pG1iMU0E7gPjPHAMBwlG4nJgu3wjm0jSSwBPzbl9gMcA0rLaTt/XdO3JrSA2X7UYXA+7ZDpzYnf65DYKU7pv5SWY0OMRWYhlAlL816bO1VWmcmCfVHNg1urR+omOw7lWvH4J1ZpFQHqiYl3bfLZXadBgvVPANJ93LyCriu9NOou1HJH/2UPTKMNd7+3bRmBfcyaC7DVeYWlASf2iPmSGqpPIcO2F81gauBWgFHAXOHl8/xb/MYKDZBqtIwDrSKmjeezDaxFaABAbolbRdbM13hfZVEQyOJpKJViEpxePeLUM6YzySlkrLt9jVQ0Eigsjkj1MGq9vApfXytcQN8bCOX7pkphKD/AXWXkQamJdGDn7m3mW8ws7chyhPW2kxjYB9PBmjuc=
+X-Rspamd-Queue-Id: BDBE880011
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1797233904-975817
+X-HE-Meta: U2FsdGVkX1+gW1VtzP/NvMs8ylDMFL3Ej01fYwUNvKw6kbEPPoYef+GdAX7xTIniKFC4CpZgJGdz8Ii9eHQNedbhSuk2LNcYAu3a3fxc7u2QidBo/hWQUjNIv2bKgISJ9GD4QV7urGe1Ffu65eKREK5yz5R8z5efm4uDV7dgwe20Hc1hlKC13P0afRPFRw4jpPVSeS8dY7LoFr+F2jtYh25LPcXD8K4y+8IPJQ2OCevRiqVoyMwafTRfW5GJu69q4HWIVa41PVAQISAprmdWiTjTgKSawfM7Xhw3Vs4A31fsnmS/vLN5ibmFd6a1rGnHD5uo7TRU3RLxEd1mfjep5pvdvU4QDw0CY2IAjO8/QBa+vznk72+uNJ3nyUg4pTE1zEYPKGghXOVtmN76nIPMBUSE5zC1rjtQI3KVpj+y6+UcBFkNK7t0yHIGR6mPzkaYuv+HdYTcffe36AL4D6ZCWrOwSvayGveKQWtrNy31k9Dfk900bKtK865NGOAtRumERLOgswuw1fpEivowYICst4PdTZmlkrZagKMEeLjSdZeCnrW74+w6YD6ec9Jh0awy191dDHzTUsZxY1PU2/RETbJKKC8h97lYyZM97uXFlHkq+1SaBpiQ2UM8MI/IpcB3yTI6DSY+wR+Ko3DyjYCeIM2dxgU+vhfBHZEm4Q5lNEJUGgHBntkPcYqncdbMpplZVI31pYw4uJ7wUFR9bssBSrlUG11vI6+OEvWEZ/lakXE4uabMJBNBYIs5kZyMkZ1pmVRVw4UExFDH7mf+F3uOQW62XWE2LWgIEVnv/lzNPfYoyd7WVG1rI1lyZIV+CMvep1Z6cQw6+8yLAPQHkLkr8VutZ7Vbn+rO6AOKAfgtEzeFg/AOtWUXlOKMSxCggpvRE2fxeGeHLoIqT3qb7FWzxk/jZfi5TvxASRtCukn/fElwzdWrtfKSrGeuzLJ1w2TrJaemMlU8LTGDH8Ogyni
+ 4SdAgkNi
+ z6RHk3aNtDnS2S7ID+HCvUIB4Ls3xq0KxsvrqEo5P9XnQk6FBkfd5Vmjg1zQhC5prbHRrIot99gbFD4CDgjxGO51XF5AwgKMBTwi4YHPInGXVA5RJZxU3/Rs+F9elmYQoUOVDGL1nBtpQoAUwJrp1XgKGAKUO8/LtvsYLWEpAJB+eSC2+OQi7yHq6To0hg+zyzIfk9KjkBnDDvUIpEOhIyPwO5ZG3lkwuHmMnXF+3+zheW0FQt8dyuzTFuUjpMEPAGs9o1WIhxqv7GkkKS0WLBwCvWWMmP7vhDYG50HVUpZTIDdHGfIzzB0YzBzMKiPqfKBot+7bfLyYdDLbxumkYf/RA+m2h320Xi5sRvA1BahfAoJ8n8kpe7vT544aYr/JrlB1AkymzVBrmI0PIhpiFLqsa+X65I2o5EWiLa8pkePQAaYmJDNw1Rqlm5pfy5ys0EDWJ21wmxpiC8T8IubtuJXjxPVH7cy4xQGHCL22wrnVvGZJTJ/3RgsNZdc2SizThFbNVLXsRhrNiEcElec5lGTtWYXwJrRT0mZCesUVK4rsoo7TUBqQ76r6Y2Gv0A7ngukyYpQgc5wJDSmbuQwCtmAak+v2veKkRPf1PqXxf2Cjr1ASXlvnFB+WEbZr5RoeSiw0lOMqbSCGm3iaet2GttdpM02XIb7FqV5Gm3qr78EQYx4VtVn71GTeKkxQ1OJ/lV+1Os42bbrB4wqR/pvmmi7qVk2phAf9z4c8LrhwyoJyNaUsfrlQY983IfPEf/XNloDcirybwMoALHpfnU1WudTvOES5NWynJ6gc/5PeMfonwBIOrtZV4Tqg4QWqid4mSeU+d
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -95,49 +109,20 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Sat, Dec 12, 2026 at 08:58:03AM -0500, Christopher Lusk via B4 Relay wrote:
+> -int
+> -iomap_zero_range(struct inode *inode, loff_t pos, loff_t len, bool *did_zero,
+> -		iomap_iter_next_fn next,
+> -		const struct iomap_write_ops *write_ops, void *private)
+> +static int
+> +__iomap_zero_range(struct inode *inode, loff_t pos, loff_t len, bool *did_zero,
+> +		iomap_iter_next_fn next, const struct iomap_write_ops *write_ops,
+> +		void *private, unsigned int flags)
 
+Please just make this the new signture of __iomap_zero_range instead
+of adding wrappers.  And resplit the patches a bit - the initial
+patch just adds the flags argument, and then later we make the killing
+opt-in.  Also please add a WARN_ON_ONCE that checks for the allowed
+flags: initially none, then later the killable one.
 
-On 12/12/26 5:19 PM, Barry Song (Xiaomi) wrote:
-> From: Chris Mason <mason@kernel.org>
-> 
-> reset_bloom_filter() leaks a Bloom filter if two page table walkers race
-> to allocate it for the same lruvec.
-> 
-> iterate_mm_list() picks the first walker of an iteration under
-> mm_list->lock, but that walker calls reset_bloom_filter() after dropping
-> the lock. lru_gen_del_mm() can move mm_state->head back to &mm_list->fifo
-> in between, which makes the next walker the first one too:
-> 
->      walker 1                          walker 2
->      ========                          ========
->      iterate_mm_list()
->        spin_lock(&mm_list->lock)
->        first = true
->        spin_unlock(&mm_list->lock)
->        reset_bloom_filter()
->          filters[gen] == NULL
->                                        iterate_mm_list()
->                                          first = true
->                                          reset_bloom_filter()
->                                            filters[gen] == NULL
->                                            filters[gen] = bitmap_zalloc()
->          filters[gen] = bitmap_zalloc()
-> 
-> Nothing points to walker 2's filter after that, so it is never freed.
-> 
-> The fix used here is to call reset_bloom_filter() before dropping
-> mm_list->lock.
-> 
-> Fixes: 7f63cf2d9b9b ("mm: Multi-gen LRU: remove wait_event_killable()")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> [Barry: Clarify the patch title to highlight the memory leak]
-> Signed-off-by: Barry Song (Xiaomi) <baohua@kernel.org>
-> ---
-
-The allocation flags of bitmap_zalloc() don’t allow direct reclaim, so 
-this fix looks good to me.
-
-Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
 
