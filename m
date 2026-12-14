@@ -1,96 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4113E606A31D
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 08:10:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 79871606A693
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 08:11:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SZNZEpKJ
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=lrmAA1cw
 Received: by kanga.kvack.org (Postfix)
-	id 253916B00EF; Mon, 14 Dec 2026 03:10:03 -0500 (EST)
+	id 716D56B05B7; Mon, 14 Dec 2026 03:11:29 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 202816B05B1; Mon, 14 Dec 2026 03:10:03 -0500 (EST)
+	id 6C0226B05B8; Mon, 14 Dec 2026 03:11:29 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 0F1BC6B05B2; Mon, 14 Dec 2026 03:10:03 -0500 (EST)
+	id 5AFFE6B05B9; Mon, 14 Dec 2026 03:11:29 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id DF6126B00EF
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 03:10:02 -0500 (EST)
-Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 7AC4E1C4469
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 08:10:02 +0000 (UTC)
-X-FDA: 85541865444.23.4AB02F3
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf07.hostedemail.com (Postfix) with ESMTP id D2D5340010
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 08:10:00 +0000 (UTC)
-Authentication-Results: imf07.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=SZNZEpKJ;
-	spf=pass (imf07.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id 2808F6B05B7
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 03:11:29 -0500 (EST)
+Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 0AC361602AD
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 08:11:27 +0000 (UTC)
+X-FDA: 85541869014.24.470D421
+Received: from out30-131.freemail.mail.aliyun.com (out30-131.freemail.mail.aliyun.com [115.124.30.131])
+	by imf28.hostedemail.com (Postfix) with ESMTP id 5621EC0016
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 08:11:21 +0000 (UTC)
+Authentication-Results: imf28.hostedemail.com;
+	dkim=pass header.d=linux.alibaba.com header.s=default header.b=lrmAA1cw;
+	spf=pass (imf28.hostedemail.com: domain of ying.huang@linux.alibaba.com designates 115.124.30.131 as permitted sender) smtp.mailfrom=ying.huang@linux.alibaba.com;
+	dmarc=pass (policy=none) header.from=linux.alibaba.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797235801;
-	b=yYOF55WS95nO7NM3yevIYgNZ1H+fxsUaXlCfEkkZkG4epo3GSzXroUy6oY2Wb6ZlfhdOBI
-	5slcMF0KVYA/QfaZDXgeReuhL0lvYFlMpD1Z/g+lKGTGdSnTLJU3pFAms/Ig50NA8pgPjE
-	8KTwFxIVBxDTnbReOeXGVbOh5yhMs/E=
+	t=1797235885;
+	b=re30hy+USw1f4Cey+L4RsffwGOLOXVvtYORzSgRGjYR4M9QVVXVKJbjfTBSV64DlxxcW/g
+	tSWQqL4kSkXs8h6ZFuVFQm1GOH6w1a42jemNq5sDyv5Ttov5Hf32y5/JsH1y6VXtwkUDhS
+	B4dluzdCGbTwmWiKqiNANEzA3971Fec=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797235801;
+	s=arc-20220608; t=1797235885;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=mTFJ+J+ZyWivdZ43gW9pqjiaXipUZNrEBBifrTsaAms=;
-	b=1o2sQd8J6e4vteotRWgMTjS7P50bDnzdhj8HTEd4eb9k03rL79tMXKtSVBo1HartfP25cu
-	2e6auJrLKLb12qw6RNWs+9DW/rZEpb7246Nnc0qkTR1O1eXy2TymrxM8COnEjfZE+PKfE0
-	9tyEkvw8HpJ04h34QJjnW/z35QemjgU=
+	bh=wYVzSvBuIeeLQ756o4BOdMiOEaiiA4kri7B/tJeUJss=;
+	b=fUdkHWeeqIisb7kFaI3pn3Cm4RDOB2nxyO3MqX0xmegtUwk6+va6V0+Z2ZpIhJ2UB7da+6
+	XXtsk3ot8whvde+sv3P1YwtS+PdlLdBf3RGdHKta3qbjbcRosWtlzETmP+HCAnlyKm3tmd
+	t5whS9h9wDzBqp6vWOdI15DEMni2YCc=
 ARC-Authentication-Results: i=1;
-	imf07.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=SZNZEpKJ;
-	spf=pass (imf07.hostedemail.com: domain of rppt@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=rppt@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 00AA3405FC;
-	Mon, 14 Dec 2026 08:10:00 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1C071F00936;
-	Mon, 14 Dec 2026 08:09:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797235799;
-	bh=mTFJ+J+ZyWivdZ43gW9pqjiaXipUZNrEBBifrTsaAms=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=SZNZEpKJ61xS0IoaeeBqLoGU7hUhvh7humqmakwIChf4QGGVORpI+kypvQTSpGm0Q
-	 ZVEvCUovkX+UQD8lEVLzDfrv9fFMAezx2NPu42Asg69GYY88YPPl4AgdEXBpEUFgyR
-	 3L4NkXcH4c0/ytLZBMM2uFvo3Kki0Yc+1m89kKpPeMbfpylhzUQ26ZTLls6WYV/xD6
-	 QOAI6gBKu5kboC5ldh7uIHuo8j4w9DECX4LPhHM2QL/45Uw58469C8uBueaHjTTsNw
-	 epAmfdxjMX4lcKsYWXa794q9fN1j7bC6JFuvkKYhUh3yWSH7NngD3AzERXyfblFbvp
-	 ZLAjjOmOECEeA==
-Date: Mon, 14 Dec 2026 10:09:53 +0200
-From: Mike Rapoport <rppt@kernel.org>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: linux-mm@kvack.org, Peter Xu <peterx@redhat.com>,
-	David Hildenbrand <david@kernel.org>,
-	Kiryl Shutsemau <kas@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
-	Shuah Khan <shuah@kernel.org>,
-	"Pavel V. Panteleev" <panteleev_p@mcst.ru>,
-	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-Subject: Re: [PATCH 4/5] selftests/mm: test UFFDIO_ZEROPAGE on a uffd-wp
- marker
-Message-ID: <ax-kUZ8Jnem6zNZn@kernel.org>
-References: <0fc41fa96449475ba93e5606298fa1a9.0@linux-foundation.org>
- <0fc41fa96449475ba93e5606298fa1a9.4@linux-foundation.org>
+	imf28.hostedemail.com;
+	dkim=pass header.d=linux.alibaba.com header.s=default header.b=lrmAA1cw;
+	spf=pass (imf28.hostedemail.com: domain of ying.huang@linux.alibaba.com designates 115.124.30.131 as permitted sender) smtp.mailfrom=ying.huang@linux.alibaba.com;
+	dmarc=pass (policy=none) header.from=linux.alibaba.com
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1797235879; h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type;
+	bh=wYVzSvBuIeeLQ756o4BOdMiOEaiiA4kri7B/tJeUJss=;
+	b=lrmAA1cw1Z6k+jJ/MDIMmwTdV6jrvOeIKOkVhzgzR/ilTy4j+DTgJ6wbyJaXKuy1/L1wx/WbJPU4TnmJUWJlCwkiyjZT5B9YHeM5L9tRbD2YjwK4GTnbv8IuWZGMWvLqitNt7rJJFWNqGSUW0d51Eo9245iLWD+qeCne5DlCni0=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R931e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=ying.huang@linux.alibaba.com;NM=1;PH=DS;RN=23;SR=0;TI=SMTPD_---0XH8rVhb_1797235867;
+Received: from DESKTOP-5N7EMDA(mailfrom:ying.huang@linux.alibaba.com fp:SMTPD_---0XH8rVhb_1797235867 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Mon, 14 Dec 2026 16:11:15 +0800
+From: "Huang, Ying" <ying.huang@linux.alibaba.com>
+To: Jinjiang Tu <tujinjiang@huawei.com>
+Cc: <catalin.marinas@arm.com>,  <will@kernel.org>,  <mark.rutland@arm.com>,
+  <david@kernel.org>,  <liam@infradead.org>,  <vbabka@kernel.org>,
+  <rppt@kernel.org>,  <mhocko@suse.com>,  <akpm@linux-foundation.org>,
+  <ryan.roberts@arm.com>,  <andrew+kernel@donnellan.id.au>,
+  <rmclure@linux.ibm.com>,  <baolin.wang@linux.alibaba.com>,
+  <kevin.brodsky@arm.com>,  <tj@kernel.org>,  <kas@kernel.org>,
+  <anshuman.khandual@arm.com>,  <linu.cherian@arm.com>,
+  <linux-arm-kernel@lists.infradead.org>,  <linux-mm@kvack.org>,
+  <wangkefeng.wang@huawei.com>,  <sunnanyong@huawei.com>
+Subject: Re: [PATCH] mm: fix excessive TLB flush for spurious PMD faults
+In-Reply-To: <20261214064307.465223-1-tujinjiang@huawei.com> (Jinjiang Tu's
+	message of "Mon, 14 Dec 2026 14:43:07 +0800")
+References: <20261214064307.465223-1-tujinjiang@huawei.com>
+Date: Mon, 14 Dec 2026 16:11:06 +0800
+Message-ID: <87ik0wgu3p.fsf@DESKTOP-5N7EMDA>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <0fc41fa96449475ba93e5606298fa1a9.4@linux-foundation.org>
-X-Stat-Signature: dipktwtjjnfy3baid3ucfftssqydzrqd
+Content-Type: text/plain; charset=ascii
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 5621EC0016
 X-Rspam-User:
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+X-Stat-Signature: m8rhpbn3nbb8n1ga1ayg8uah6s6reowu
+X-Spam-Status: No, score=-25.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_1,USER_IN_DEF_DKIM_WL
 	autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: D2D5340010
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1797235800-135680
-X-HE-Meta: U2FsdGVkX18VZw9a1UD07IaZZF/wOmF4iRBI+EDwuvIhu8ALOaaV4hr+5Tf55n8i48o84IX12IYTSKWD9tpdTm/APHfdEk+LPWA/gSWVzDMeRWRnxGe4/6wC7F7Fa2T+7Opu9RPs7PcQpf8n7bjJwlV3CS/dzEfIEWc/C28qeVaW3swqF41rzBjS5PwXV/nrUhuL8jAf9dxqhJqCVGw6BXlbvRNhQoAOo/iVWWqTaLZjKGi0QQcSSFZTzwmGgd+4x4I7gR5mFHKeuKVt0nZ0hiItAbYiTIHIXoM8wOrSTDa1NW5FHYt1DEC+FY57ROFk8ZHzCQqKqmTYtS/qgLpoJXHlNoXqCS1wf9g6+vfpQpVCr5u7JGmOduWJ56drZ+n/zBk5JPQKwJ3JDoXtYNbR1x6+OFUjl1RBXc02rslFPb8Hsq6WHVR8XPlEIxvyyuQGg4+eCs/8DbBKERuu65HQUmbxXzb4IEsKPK9uAu7jRi6XOpsca6xD18P4rSdldBpyu7VE2J5gMA+pOxPnio/4DFKZvQdME9eZM8y80k1kEPcPdqKZ84zJCFcjNFg4O2scxntgwGDiOtSZJKMyXICUJMNt4qnzi7U0LRsQ9dU17J7rpWCIUfeF2EJdL3oXvH0WOQcXG3IOim3C2JXnJwYFsCin8DKH3RVRhs3EBvHlXZziRt5+oWjyIszbGwf5W5Pi1aZAp80FuRvJnE0ijbdoaYz/MptsDSZ26GoCmCII7ZrBEsWWotSJgqRwydvx9YZKVSMcEySJBNEzquXl7C3dMqlVioeE93CgUldXbZRoQ2WIsk3a8KZ6D9OucIQ8nRAtyH02b4XYCvBdLT+lqIE6ZEkotMzXKF2bB+SQ+iRUvvSg/XWGjtVyHRZaVNWb7g8+a47A5cW3gwYW9PSu7+2up2P14N7i0Eg1ku5gfPMsSdwePeUxBsEEqeu+h3yeoO/5zribHnKuDwnPd4a0uh2
- 2mZVBX/c
- rG/zTzKsUlxe57LPFqGMP4HSxADPMX49p8Fx+iW/jbhhUfslJ7K72Duk549TUAh3Vd3YPjaUMIicTS1W0UATqqa+TYLFM6O8vacH6cnUvt17ws7agAyXpkBMwJEMdsIgocGGWCs46jPvB28FK3jIfuJQKH0luqOsrAOrk8dtsqzHV++VlBkkZCizisLIeYNwCw7+g4iNRN5GlhWEqwx02akxu6eriK+kLm9wqPlSb/cMZx9HGgRvPA8d6cmU1hIyz61ioYo8mZYrmZRht7K27QFtJZnRWrPg2gCsp79loq7KCEA2gCvfdCy1pUUrmMrly7MeNqYXOakcsuiQab71yTusaIabMmh/r3y9+ohsVOoS3B7j5V3KT2ebP7meMI23bIT87KLsMILMqsdbOKQBzRXnjhFcMM/bvIIu98SgjVgDZRXoGDYq5Elx5JomyO+dZFfZS6+7pXdrPmbKdbztBz8KEifRbcOKZQdOD3Zc3Srq5R6WTeCwLsIFlXAZ0xwWR479MRKtFA0ta0NtXMOZvGA04hk2AYDskC5idjiQBh4cj8bRhI12dmqnNsM7PgcD27NbiYpFcLxq4MV2tnLt+ezd0Kil3GUv2oLHOeRnTRUHtVTc=
+X-HE-Tag: 1797235881-889266
+X-HE-Meta: U2FsdGVkX19NGQ6/eRjP/AZpyRFpCceDJejwo61Zl74Bs39ABa433twvxdmz7MHfcbHg2UR0mOKM9e/aIyv5mSQU97VVvcXB2ciXEP0K87ly/OYcpP6aVTiUQ/Erk41BPGfFhNX4jd7UgVviOKyhWfXKrikfF6jm1KrvnLazok3BuxL2dRpmyJrljwqESAdEMfPbH14MiVFMWLZA/hN6XfcDQ4AX8uk0+OoWYJLL83RraBOx4uss/go+hH9Rz4Xej21CrWnoP5st5jhhRFgiaRQE3+Dd6+xCjAK2a1agAlom9PXbGjNXOo0mGJ4+//TUjx8HxQPRwToolMJZ/yNHJDShPxQaz8aywFo73xlBrEGFgnfljHxgKKCZ26jKHH7gMIm0zn3FVlKLw1Mw476RdhKjtGaRMidg+PPnViS/ssBPKAEIcegjMjpy6aaIxW7pRkAB72zcf/GTW6ppPVZWqJuwoffB59myVO1NlBgazOh1z0OxjNbjtOstpM8eMYlkEv975jGCPSY7wFJsBG+ayoDZCh63jxChcE5l0t502oAR0bP3mLLismIzg0BxXIggO79FheJFcCtSYFYcki/1e/LVo0503JpjWURDtoXURJ90r4XfVseh4M30SrS11pKXlHu5LaE85iAmYSSydxt1LZU+7pXCNsXSKvfNRND4QA3461DOvy9m1WPDrEkNKmTDX4Z7gRQ1btlePpjBtdVrOezMtKGTc8E5DEZXpwfnyITbBLAtzTyVQyz0sIEZKGZ3pfyEanTixMWOUBcXHiiIbSxCsZjUu1hkvsrBEQ4eLsiQ5wRe9t1XuFF6/+lZ2KPz8NrwLvdQRh+Pr5Qh52bmu/rPlLPzQhHN8CrqUX3RVsAV8xwmsgHAD+p6ARmHAS0BCfpLpAAJWxrFpt4F5iJtukDfBM+/JREorAT7nqFIHBiNBFSOGfutHOoHCxQZumHGRNOZ8iO9E0+JLeyXYn8
+ FL8i2fsY
+ rLDPf+EJygqy8rUHNnOvFF7znjDMWSlEMJTrGr3WQXoZ5iQnsEuIJOweu+osf/u0Kx4BhfWFYQLS2/dxcTMdvYIIfs3hZ9F2jEgKXQ/F9IOk6o90cB++f5qUDSimM5wpMlERTGITs7btMHDodJK6/p4PIk4XCnwjt+axIpoxSITPvI7kJJ0xqcpNK8cazLgGIpWg9UANsRU0BTuNIx87ij+K15sKIr7cetszDxMvc1vbl6AsjOU0rwcsdInCuQO2fl8sptoS/lpbBeeOypfpAhSmMeYJFjQ+0fhqnufvZl7KwLgjxOLJdoP5WaJUXbsIhg0Sh8oDUn011hZcCy2geDzoL7HH1U8YRFwdKsYpckF8NWiqWA5lP/cnPbJ06gS5U/j1rOGZ4MvCNFGptUrBDXqRDGXH7seg27vxmkS/2RmYzMdBrFpvoLJ20aQ2e97RoOdPlR8IBP5fErcQEUJiOZC2q+5vaqpy5ZAKu6MjgkvAqvDuy1XnbkRRAxcoOWOW8h6CCk3O2IdNQHW6boZQgXqDuLt6K9uQ3S23tCh2vsFUR1DqKkooSL/DoZg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -99,25 +96,67 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, Dec 13, 2026 at 12:09:46PM -0800, Andrew Morton wrote:
-> Add wp-marker-zeropage to uffd-unit-tests.  On a range registered
-> MISSING|WP it write-protects an unpopulated page, which leaves a uffd-wp
-> marker, then resolves it with UFFDIO_ZEROPAGE as a monitor would for a
-> MISSING fault there.  The ioctl must succeed, the page must read as zero
-> and pagemap must still show it write-protected.
-> 
-> It runs on anonymous memory with UFFD_FEATURE_WP_UNPOPULATED.  Without
-> "userfaultfd: let UFFDIO_ZEROPAGE fill a uffd-wp marker" it fails with
-> -EEXIST.
+Hi, Jinjiang,
 
-Shouldn't "userfaultfd: let UFFDIO_ZEROPAGE fill a uffd-wp marker" come
-before this?
- 
-> Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Thanks for your patch!
 
-Acked-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+Jinjiang Tu <tujinjiang@huawei.com> writes:
 
--- 
-Sincerely yours,
-Mike.
+> On arm64, flush_tlb_fix_spurious_fault_pmd() is meant to flush the TLB for
+> the PMD containing vmf->address, but it may actually flush the TLB of the
+> nearby PMD as well.
+>
+> vmf->address is guaranteed to be PAGE-aligned, but not necessarily
+> PMD-aligned. flush_tlb_fix_spurious_fault_pmd() flushes
+> [address, address + PMD_SIZE) with PMD_SIZE stride. __flush_tlb_range()
+> rounds the start down and rounds the end up to the stride, so the flush
+> covers two PMDs whenever the address is not PMD-aligned.
+>
+> Pass vmf->address & PMD_MASK to flush_tlb_fix_spurious_fault_pmd() instead,
+> so the flush covers only the PMD that contains the faulting address.
+>
+> Fixes: 752a0d1d483e ("arm64: mm: Provide level hint for flush_tlb_page()")
+> Signed-off-by: Jinjiang Tu <tujinjiang@huawei.com>
+> ---
+>  arch/arm64/include/asm/pgtable.h | 2 +-
+>  mm/memory.c                      | 2 +-
+>  2 files changed, 2 insertions(+), 2 deletions(-)
+>
+> diff --git a/arch/arm64/include/asm/pgtable.h b/arch/arm64/include/asm/pgtable.h
+> index a474c9fb485a..5e2abdb2f370 100644
+> --- a/arch/arm64/include/asm/pgtable.h
+> +++ b/arch/arm64/include/asm/pgtable.h
+> @@ -104,7 +104,7 @@ static inline void arch_leave_lazy_mmu_mode(void)
+>  	__flush_tlb_page(vma, address, TLBF_NOBROADCAST | TLBF_NONOTIFY)
+>  
+>  #define flush_tlb_fix_spurious_fault_pmd(vma, address, pmdp)			\
+> -	__flush_tlb_range(vma, address, address + PMD_SIZE, PMD_SIZE, 2,	\
+> +	__flush_tlb_range(vma, address, (address) + PMD_SIZE, PMD_SIZE, 2,	\
+>  			  TLBF_NOBROADCAST | TLBF_NONOTIFY | TLBF_NOWALKCACHE)
+>  
+>  #ifdef CONFIG_ARM64_PA_BITS_52
+> diff --git a/mm/memory.c b/mm/memory.c
+> index 7d09749c2676..981265266eaa 100644
+> --- a/mm/memory.c
+> +++ b/mm/memory.c
+> @@ -6625,7 +6625,7 @@ static void fix_spurious_fault(struct vm_fault *vmf,
+>  			flush_tlb_fix_spurious_fault(vmf->vma, vmf->address,
+>  						     vmf->pte);
+>  		else
+> -			flush_tlb_fix_spurious_fault_pmd(vmf->vma, vmf->address,
+> +			flush_tlb_fix_spurious_fault_pmd(vmf->vma, vmf->address & PMD_MASK,
+>  							 vmf->pmd);
+>  	}
+>  }
+
+Is it better to restrict the change in arch/arm64?  That is, something
+like below,
+
+#define flush_tlb_fix_spurious_fault_pmd(vma, address, pmdp)			\
+	__flush_tlb_range(vma, (address) & PMD_MASK, ((address) + PMD_SIZE) & PMD_MASK, \
+                          PMD_SIZE, 2, TLBF_NOBROADCAST | TLBF_NONOTIFY | TLBF_NOWALKCACHE)
+
+---
+Best Regards,
+Huang, Ying
 
