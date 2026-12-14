@@ -1,93 +1,97 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2F476606A32D
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 11:53:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 34B15606A691
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 11:58:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j1aKYmOq
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=SaU0emuq
 Received: by kanga.kvack.org (Postfix)
-	id 52BAC6B00EF; Mon, 14 Dec 2026 06:53:25 -0500 (EST)
+	id 55E916B05B2; Mon, 14 Dec 2026 06:58:33 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 4DBED6B05B1; Mon, 14 Dec 2026 06:53:25 -0500 (EST)
+	id 50EB16B05B3; Mon, 14 Dec 2026 06:58:33 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 3F17C6B05B2; Mon, 14 Dec 2026 06:53:25 -0500 (EST)
+	id 425146B05B4; Mon, 14 Dec 2026 06:58:33 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 1E5AE6B00EF
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 06:53:25 -0500 (EST)
-Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id A41EA120335
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 11:53:24 +0000 (UTC)
-X-FDA: 85542428328.01.F76E0CE
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf25.hostedemail.com (Postfix) with ESMTP id 06E86A000E
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 11:53:22 +0000 (UTC)
-Authentication-Results: imf25.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=j1aKYmOq;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf25.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 233416B05B2
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 06:58:33 -0500 (EST)
+Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id A1EC0A032D
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 11:58:32 +0000 (UTC)
+X-FDA: 85542441264.03.88C39E9
+Received: from mta0.migadu.com (out-238.mta0.migadu.com [91.218.175.238])
+	by imf11.hostedemail.com (Postfix) with ESMTP id 6CCAF40009
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 11:58:30 +0000 (UTC)
+Authentication-Results: imf11.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=SaU0emuq;
+	spf=pass (imf11.hostedemail.com: domain of hui.zhu@linux.dev designates 91.218.175.238 as permitted sender) smtp.mailfrom=hui.zhu@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797249203;
-	b=ng83ZYyLoFtnk4H4Wj5d/hvTGDAZAAfKv1je40kTBhYUt3gUi45TkyiShco8AcXE8LNYSy
-	p86avQxqFTpRopB9P3CFvMCuNxF/8VI5f7uTnA+Ln4Vo0wulQv3rw+2cPMpUdcrdhEbUKK
-	Opn3a8YUJlP7xtj/LWhtzG/Z2eVqTOs=
+	t=1797249510;
+	b=ND1WaXBTL7kOY5NceoBI1XYVS6+HW9L/I1F0oTO+dDfqjYjWbAylXbiP9c/jqzCMe4ACF7
+	RE2zMC3PXD6cGkBud13nEBh5SSTu58d6suy97D2MyJdrXVhxry2XVWIAfn8m1KT2ZA2WyG
+	b6v2WTopDfgyOXDNKoOj9ZFk4XDIvK0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797249203;
+	s=arc-20220608; t=1797249510;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=TGdMS925WYW6zb5I0bxhbdiO+0eSVCcW+3N2nrclhTY=;
-	b=TQZIu9/IhlIj4nS08pnMJ1G/V4+/CZYSmYtdPEyrjzDqs38WqzT9R+DqI17ajoCmuFosHZ
-	ej/70P1HSmC/4sPcckLOhGzg94lsIv3VfI93Jzzz6E0KFSMTRsvZh60fdNcAfdYbKTS68Z
-	guh09/oofOy45/AFR8SsWGti/6cmsPs=
+	bh=cajPuOExQmeF+7FEsJYP3FOUdsle+J5Rxb3+UW/T3MM=;
+	b=z0WFU9WdPZLlLZpBP6uQMSpCb15DhVnlMttPbJwDFHym+4fGehHCG0qs2mOJ5wxsTCLily
+	jc1f9NmxMxV23cl/OOM3EuYA6QTgfZXEV2B10kkESBLWVM96SebC6lv50DyeCVcnnzesOM
+	FRIb9RGZQHMxPBBMfA2Zp02nxVHGdnQ=
 ARC-Authentication-Results: i=1;
-	imf25.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=j1aKYmOq;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf25.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 719D560ABF;
-	Mon, 14 Dec 2026 11:53:22 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 433F41F01563;
-	Mon, 14 Dec 2026 11:53:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797249202;
-	bh=TGdMS925WYW6zb5I0bxhbdiO+0eSVCcW+3N2nrclhTY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=j1aKYmOqI9VfwCuI+ZVgG/UdKXEvvfuuXJAYmTkYLUjLMAzqjeaPQgp6WHhafvJ9a
-	 xEH5O2mm/THT8YB3oksCi00brzzJN/7XbCb29XF9zqUdsG9NwFWP4HzwpMUh3A/j4C
-	 rKMs3+ZXBGAGCENV1FvnI+flTJq9/UoB9EHjAM+xekK6ScsI/dcYx2OSa7zF+Ip/Xv
-	 tPlcL2cpq9O0pDobeTJD7ZaNckDHd2h0Wggfz3LDCCQ5dIii9D/MXdGn0J1Gk9s6ZD
-	 Z277CclC41imlGxyOjOTWRZR3k3/YkzlBzH1PUxPdtZuoS1gCKOizazTKqX//KG0rO
-	 sBBXegctXebzg==
-Date: Mon, 14 Dec 2026 11:53:17 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Heiko Carstens <hca@linux.ibm.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	David Hildenbrand <david@kernel.org>, Uladzislau Rezki <urezki@gmail.com>, 
-	Mike Rapoport <rppt@kernel.org>, Alexander Gordeev <agordeev@linux.ibm.com>, 
-	Vasily Gorbik <gor@linux.ibm.com>, Gerald Schaefer <gerald.schaefer@linux.ibm.com>, 
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org, linux-s390@vger.kernel.org
-Subject: Re: [PATCH] mm/vmalloc: Acquire init_mm write lock in vread_iter()
-Message-ID: <ax_YMWOA9qWFuaB2@gremlin>
-References: <20261207103311.3071224-1-hca@linux.ibm.com>
+	imf11.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=SaU0emuq;
+	spf=pass (imf11.hostedemail.com: domain of hui.zhu@linux.dev designates 91.218.175.238 as permitted sender) smtp.mailfrom=hui.zhu@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=7mflA0nPhBUrJoQBr1vMdP5Si/DJ9KK7atRo4OeTgWc=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797249508; v=1; x=1797854308;
+ b=SaU0emuq84Dbo3vZJihUwaHNwCzZtU/fErae6T4d8LjAiF0d6FEXHRwaDqrd2s75VVeZ44Q/
+ uVrYV9HppX2+OCxFfHXCa2vX0JJMddl9ocL1E0D9wPyAvbG0JDzT5hZVDC2YAFFOyxRiMzPMvbp
+ +FKdHapHgvyOH1i1d8rEta5A=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id ff17543c1cbb7540;
+	Mon, 14 Dec 2026 11:58:28 +0000
+X-Mizu-Trace-ID: ff17543c1cbb7540
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <a2c87ad1-7efc-41ee-8587-7cfbc01befce@linux.dev>
+Date: Mon, 14 Dec 2026 19:58:20 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207103311.3071224-1-hca@linux.ibm.com>
-X-Rspamd-Queue-Id: 06E86A000E
-X-Stat-Signature: 4h4my7rxkraahqxjdsbwhde977pnqxoy
+User-Agent: Betterbird (macOS/Intel)
+Subject: Re: [PATCH] memcg: mark the CSS_DYING read in memcg_is_dying() as a
+ data race
+To: Chris Down <chris@chrisdown.name>,
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>,
+ Roman Gushchin <roman.gushchin@linux.dev>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Muchun Song <muchun.song@linux.dev>,
+ "Harry Yoo (Meta)" <harry@kernel.org>, cgroups@vger.kernel.org,
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org, Tejun Heo <tj@kernel.org>,
+ =?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, kernel-team@meta.com
+References: <801e4a5faf956d31f851f91f11804f0f85534c93.1797189982.git.chris@chrisdown.name>
+Content-Language: en-US
+From: Hui Zhu <hui.zhu@linux.dev>
+In-Reply-To: <801e4a5faf956d31f851f91f11804f0f85534c93.1797189982.git.chris@chrisdown.name>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-Rspam-User:
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 6CCAF40009
+X-Stat-Signature: 3wht7hip1t4gbcubkpe7mus4x6enodbs
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1797249202-219697
-X-HE-Meta: U2FsdGVkX18n6KBZKdbp5exvTk2EcKLGxUAH66UC0pb8yHeip/uVGg6LhuC0I4ERTDd0tZ4zf4Q1nT9cxxy+eEBn0+7q/RRzotLt12s1ZVbdS+c3ykPc4KhOmU1shlm+YGd/Frc8E9jFie8xlJt5/M7kT62z2t5sx2pJqLFMxWqCYYtlwM6U78Cnsj5XaaMrA8Sf2woGnN2n96AfRFk0ynxTL8COh0v3DwchByHUmf/QJz2k4yKFR0eKByw6KI6TOWqfrhqxtZWTt+i6xJLkMVjucCP3y3xe3DvKAPWCjsOjHPX8VzdtHqN+0RkQMRG+Y1OxK/8qareF0ZP6hvvLyMgpjPEjXQreh43DUUWEAuxNzSiW2jCFsokJwhOwv8slMTJ6U9GNrIC8oByapw18YtOYN/RivBuOQ+RhDnfJS7URMnhtseurhpMfLjWCDMEUP0ORoqs68XWXfsxedf6TYJZO8Havn/ZtK3OSLiZ89X0WxW67FDovasE4XmLn2LcTj9xtWQOjkBeWT5zrIobLOO+T8j+CSqv6JqFjsQwmuFlK4SDKwMYTlTF5L1Ev5JCNlRky4RnStb1ysZf/CBVQ4F4etqZ070EVvsM1laBAETpfs/B4J4gTTzcO+h9qv609XfD/2K4lxFqRgBHFRwfI1uzIwC9wLuO9P2aVnRZKSgEDkx7gFJfeI+4L5Nphuw+rpU4zXY0+nNi6CwipEZRVf3g/YfTUKnoPaHtPh5F4NgJJ5RIAuRvW/cnDUTq8Dc6ggNNup5LyCfEFgMTJLDukR76LzmTVWWre92gILm4XWVBCHj0Q4WXc5t+e47IyVCJqY1FcBTBPUkUmjWSruYCF7p+6d3M9OYnfbksicSPquxLgfxHUtPlXax2RIDt10rc3F1yjuEiMTKWkNe5ub8UY2B7GLkxKNlNBcXZ8FbruabjksRHLf/HnocweYTIx7erWqeUgiDz+i8+591RpzVh
- RXbX4Ckh
- 0tZNn2SEOI7et8zlMgPZN9icVzp/tNFQKLQyuGldm8YNSNbhSKth3CAczFqNUlG4Gco5R5kyPnJf8yFbJzcF/fkchMzAlEaUGXUD5vXrydoLh2q/N8PqxSfALmgsCa48G4Ys9ytaVjwYJiVcbuxsAn7GyMyLZP2EOS21IWM3oajLa3GL5+JBsIbMySOgMlPoTVZ7FgWjomsP2H8c4tNP4q2kTS7DYtPuUZuN7H5mrsSrr9MfHnYnIhXx0HpjjBV+S/t2nLN9UBaYk6YLGvrLcI4IOjUvo5bqw5+FOAPVIo/SaYqDNa6Fsd3lZlUGOSV7vret86RsNlxpbra1zxHUg9EBT3sNkl7biNWsBYGSpxCOg56MKwNsbWQD9VU2r+VVk8/KOloxDDoaNwiiFA+lo8U/EKlRlJS1CH6t0DJSQqBAqNc7v4PKZ6solzs6tFFxKZTWRrUggR7kV4D41AnU2TyZ8OzwEEFqgeFX42+RJaM4YoLP3A8U1vo5oFENM9NZHqeDcUUK3d+lj6Q1+zA1hiZLmxRMark9U9EaNlzzk3AcOOQVSXxDIBpijhjSO7Dy2RtlP
+X-HE-Tag: 1797249510-688079
+X-HE-Meta: U2FsdGVkX1+ymQ/0zgZRXEtyOA190snAenFEMa15hgtzFKi5nY5qZw26XqnSKJxcMYX+oLxLIjP+CBzuyE8njMazWNxK9YmftJBh5My/l3MUGdfW4hgsqmB6rR+6sBNDH/kcK3+gpEr1J/Rj1dUO4UXK79tgvTI7PXXISB1yAgIDEktP8FUy4zirnGTZlKrPYZzX1eG9GlsXFqI08Y+ICMo2KLxL0lR3C7GcjU+mDR02ZCH3T59ExctYaBu4xkZmD795J4d3OruAGhRI0UMr6AzcYXTm8+4EFYPSjkp8BwI1QJj9gC/rloLZ+xm7VPXd9snAIzrLzTkyHY7+e6PPo10ZkTCodCHM7M4d6kM2SvYvh2lhizVvsYmfzTncuCz+BCrZSQQ09Uy+6/vEJviso8nfm0vwLuSFhOCbfOs3XKt/PbWBK4F9L65kcIhPjdo7FdVUlVyZkjJl1jvlutwWhGFL6D+KuTJ0ZbYCTSZRzx2NzNbqCLzUD51C4kO39iKlBnHEhbW0liSejwaQjP4jSIXtZnbXGi5dZJSqqP4BVKRIAAkZfj/5PEDLHkA50C31yApiDMBzcUiAycgCoSDa3XIftD5AYuXCxsMqk69TF6bKwQzJgzwU2xeaubUE5KCuGmDlNNZqs37zEexLr/iRMWkr61IEBXVtUuXf+W3QB1RD4bZnpL0evccMuNHrAeWBSEsPIrXPolAwY/h6Yr5SJJEPm6O4V7ZF0zo2xVFAPCJoVFyLvFGDz21u5m0OR8wpob/148HivfNDeok8v1cvvdGqGuTArbMqccPZWSSwbQ5E52eTrYVKaqEBPCyEWCeQH+w/4wK1b9dDNDm6C3zczT/+KUQ70xsz8XIceH6JVKF7EHloRAzNxZG1CRtKu/pSUXChKfg9VGepjCVAgXsXfDvgceAbLAb4mdC72ofZkXSO4LLuSPIXNTn9YUx9mM2UafYNMFL3y/Hbj4xuIvi
+ JCjju5pY
+ f/tDyqeaSacNaV/KdyYF0J3T4W2XRlHwpfAIjcYvahOCBRM/WnSPVYTIRNg16eoH1No+VVdmtbwhl+IDqKedEHyYeDkcIVUv2wSbhd/hCgEsIp+WzwE9PEcVyzjdMJyc0oK2wGequBrB4kuoxXXXXRUio+2PXU0/ANy6gExIHlXT6oAheG5cTjyEdWrteQVLC0meH1aVc8sEDtd3Z+jdaIULYbQGfI7ciU/iQ6xte08Pg3EHbvmHUjzF0zFq7T0J9T+msdNru9VuawniFiRxw8FFXEx0BezNu0H/hfzY6jsk06z9vPYzZ8lsopErt0qLADn7X0MOQqkVzlDSHI0cEWMau5eaO+tjQiKc/IwPQpdB3DYANtPBX3sbHvPFReN3UTHL3+R3ANU1J8LcHiepvPs6Gt1P0rnOlbx+nbeucl4q+tqhoCxTUEaFZKtedRTeyGeeO7t1o07YaI1fX2oGeOaA1nJQfpa9jGOaTU+KGV+sQix1jlClM/8TBTuh530AwdLtRcHBefRCg0u+FxJ4E2LK6CTotRWFg+UiJ
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,81 +100,59 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 07, 2026 at 11:33:11AM +0100, Heiko Carstens wrote:
-> Reading /proc/kcore calls vread_iter(), which walks kernel page tables
-> via vmalloc_to_page() -> __vmalloc_to_page() without holding any lock.
->
-> Concurrent page table modifications, e.g. via set_memory(), can lead to
-> use-after-free races when page tables are collapsed / freed.
->
-> This was reported by Sashiko [1] on a patch series which enables large
-> vmalloc mappings for s390:
->
-> "
-> __set_memory() holds only init_mm.mmap_lock, while /proc/kcore reads
-> live vmalloc and module areas through read_kcore_iter() -> vread_iter()
-> -> aligned_vread_iter() -> vmalloc_to_page() without taking
-> init_mm.mmap_lock.  Live initialized areas such as BPF program packs
-> (alloc_new_pack()) call set_memory_rox() while visible to vread_iter().
->
-> CPU0 (set_memory_rox)              CPU1 (/proc/kcore)
-> __set_memory()                     read_kcore_iter() -> vread_iter()
->   mmap_write_lock(&init_mm)          aligned_vread_iter()
->   ...                                  __vmalloc_to_page()
->   collapse_pmd_page()                    pmd = pmd_offset(pud, addr)
->                                          ptep = pte_offset_kernel(pmd, addr)
->     pmdp_replace_kernel(pmdp, ...)
->     vmem_pte_free(pmd_deref(old))
->                                          pte = ptep_get(ptep)
->                                            <-- use-after-free
-> "
->
-> Address this by acquiring a write mm_lock of init_mm in vread_iter().
-> This is similar to a recent fix in mm/ptdump [2].
->
-> The "Fixes" commit introduced acquiring init_mm lock on huge vmap.
-> Therefore select that commit to make it more complete.
->
-> [1] https://lore.kernel.org/all/sashiko-outbox-252751@kernel.org/
-> [2] commit 27c32e553834 ("mm/ptdump: always stabilise against page table freeing using init_mm")
->
-> Fixes: 26444eb71465 ("mm/vmalloc: acquire init_mm lock on huge vmap to avoid ptdump UAF")
 
-What Mike said :) 41d88484c71c please.
-
-> Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
+2026/12/14 03:26, Chris Down:
+> While working on another patch series I found that freeing memory
+> charged to a memcg while it goes offline can
+>
+>      BUG: KCSAN: data-race in css_killed_work_fn / mod_memcg_state.part.0
+>
+>      write to 0xffff8ab1c029df4c of 4 bytes by task 87 on cpu 0:
+>       css_killed_work_fn+0x76/0x320
+>       process_one_work+0x59c/0xc50
+>
+>      read to 0xffff8ab1c029df4c of 4 bytes by task 161 on cpu 1:
+>       mod_memcg_state.part.0+0x66/0x460
+>       uncharge_batch+0x17d/0x2d0
+>       __mem_cgroup_uncharge+0x64/0x90
+>       __folio_put+0x12f/0x220
+>       anon_pipe_put_page+0x15e/0x170
+>       anon_pipe_read+0x2b6/0x6c0
+>
+>      value changed: 0x00000012 -> 0x00000014
+>
+> get_non_dying_memcg_start() and __lruvec_get_live() check it under
+> rcu_read_lock(), and CSS_DYING is set at least a grace period before the
+> memcg is reparented, so that doesn't matter.
+>
+> Other callers only use it to stop retrying a limit write, reclaim, etc
+> once the cgroup is being removed so it doesn't matter.
+>
+> Signed-off-by: Chris Down <chris@chrisdown.name>
 > ---
+>   include/linux/memcontrol.h | 3 ++-
+>   1 file changed, 2 insertions(+), 1 deletion(-)
 >
-> Based on linux-next 20261204.
-> base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
+> diff --git a/include/linux/memcontrol.h b/include/linux/memcontrol.h
+> index 968789451035..e58506977552 100644
+> --- a/include/linux/memcontrol.h
+> +++ b/include/linux/memcontrol.h
+> @@ -571,7 +571,8 @@ static inline bool mem_cgroup_disabled(void)
+>   
+>   static inline bool memcg_is_dying(struct mem_cgroup *memcg)
+>   {
+> -	return memcg ? css_is_dying(&memcg->css) : false;
+> +	/* lockless, callers must be able to cope with seeing CSS_DYING late */
+> +	return memcg ? data_race(css_is_dying(&memcg->css)) : false;
+>   }
+>   
+>   static inline void mem_cgroup_protection(const struct mem_cgroup *root,
 >
->  mm/vmalloc.c | 5 +++++
->  1 file changed, 5 insertions(+)
->
-> diff --git a/mm/vmalloc.c b/mm/vmalloc.c
-> index aeb1cd4a5385..873ca016bd79 100644
-> --- a/mm/vmalloc.c
-> +++ b/mm/vmalloc.c
-> @@ -4917,7 +4917,12 @@ long vread_iter(struct iov_iter *iter, const char *addr, size_t count)
->  	if ((unsigned long) addr + count < count)
->  		count = -(unsigned long) addr;
->
-> +	/*
-> +	 * Avoid use-after-free by concurrent kernel page table
-> +	 * modifications, e.g. page table collapsing.
-> +	 */
-> +	guard(mmap_write_lock)(&init_mm);
+> base-commit: 91c799b464eac06d46db68f7c03fa1d05ee49e72
 
-You don't need a write lock here, a read lock suffices.
+Reviewed-by: Hui Zhu <zhuhu@kylinos.cn>
 
->  	remains = count;
->
->  	vn = find_vmap_area_exceed_addr_lock((unsigned long) addr, &va);
->
-> --
-> 2.53.0
->
+Thanks.
+Hui
 
---
-Cheers, Lorenzo
 
