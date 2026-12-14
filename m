@@ -1,125 +1,105 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id F1E44606A31D
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 20:06:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D2DB3606A336
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 20:08:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IuIAROwF
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lx0zrbHu
 Received: by kanga.kvack.org (Postfix)
-	id 1E2D26B00EF; Mon, 14 Dec 2026 15:06:00 -0500 (EST)
+	id E46276B05B1; Mon, 14 Dec 2026 15:08:54 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 16D0A6B05B2; Mon, 14 Dec 2026 15:06:00 -0500 (EST)
+	id DCF646B05B3; Mon, 14 Dec 2026 15:08:54 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 05BF26B05B3; Mon, 14 Dec 2026 15:05:59 -0500 (EST)
+	id CC0C36B05B4; Mon, 14 Dec 2026 15:08:54 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id D2A466B00EF
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 15:05:59 -0500 (EST)
-Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 77A461C3D46
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 20:05:59 +0000 (UTC)
-X-FDA: 85543669638.16.1806214
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 5FDDC6B05B1
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 15:08:54 -0500 (EST)
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id A27FAA02C3
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 20:08:53 +0000 (UTC)
+X-FDA: 85543676946.07.C8FD9FA
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf25.hostedemail.com (Postfix) with ESMTP id 62285A0010
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 20:05:57 +0000 (UTC)
-Authentication-Results: imf25.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=IuIAROwF;
-	spf=pass (imf25.hostedemail.com: domain of mason@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=mason@kernel.org;
+	by imf01.hostedemail.com (Postfix) with ESMTP id 0EA1E4000F
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 20:08:51 +0000 (UTC)
+Authentication-Results: imf01.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lx0zrbHu;
+	spf=pass (imf01.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797278757;
-	b=bvLqy+9xaxmcqcOQ407XCfe3kwC02e6IwH8FSxsmDTxCbp0Soqs79jao+QKlAKLllMBUy3
-	SIVzH/fhzWuR/pEyjnw3V97uuM3NIUTpfGuIjbkp5jGIEd1lPB7U4nDAtwn1WHuM2loLok
-	mn3SOuzMlqjmLK7sOMwL88MOe+CUT8Q=
+	t=1797278932;
+	b=t2ultIqCSROlT6KsqVU2DVtQPePTTgS39/VydpBjzLYLceRVMcvMjL8bABNZE6bfyI1sWa
+	U3rsgjULlIim3E32TD/PiSA2ye6Pb51pPuH4/we3jxlmGlb2Q4UZBa/uHX0wiP8bXJDnqT
+	Bi8SQSB0JoWylKfSf1RgDn+SVaxWkcw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797278757;
+	s=arc-20220608; t=1797278932;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=nLwvEdnlPZylQl60KDalx79DigXEeYva6l2F0FDuZcg=;
-	b=O4I2l7NC9aLPjtvOb9qgircvcor+ChchvzbkmCJO4lSqcJClX8Hz5UW+yBA+w2yticatse
-	ByDWylN3WBtvKqdpf3iLt90er8KwAra7DAGIW49dvJpCtjuZ4j7vrFUiozBenQM5muFA79
-	C7B378ioMSCjIkSTPbs24FU1G/rkef0=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=euTUGYMCjb135h4utXpo8HfjpvQVaCIqYp/+RHoCFf8=;
+	b=7fBcylAij5cYVy3vLaY242QiAhpUZTn3SxJqAfKRWCPCw3cbHv0z3uPMjMAd6bhZBmQd4b
+	4oCmmXQVg4H53Hhz2hFt33m9b6ALvhM68yTYQ5oV8qlCytNx4kSBiJG1+Y4tDH9Rir3OUL
+	nD1K/+rL4Qgne8GKZGaw1KKt3WdVLoQ=
 ARC-Authentication-Results: i=1;
-	imf25.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=IuIAROwF;
-	spf=pass (imf25.hostedemail.com: domain of mason@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=mason@kernel.org;
+	imf01.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lx0zrbHu;
+	spf=pass (imf01.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 8B14E4491E;
-	Mon, 14 Dec 2026 20:05:56 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34D5D1F01566;
-	Mon, 14 Dec 2026 20:05:56 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 4BDA941870;
+	Mon, 14 Dec 2026 20:08:51 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFBCB1F00936;
+	Mon, 14 Dec 2026 20:08:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797278756;
-	bh=nLwvEdnlPZylQl60KDalx79DigXEeYva6l2F0FDuZcg=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=IuIAROwFh0YS64XsMMj6V+0b0C/LUdrSAsPy1Boxwz+LMftdoiHWqkMi0bWnzIRCB
-	 FjcgyUcqlldvPDyhwfR/MQMHT73c+ZdYrPRjmFLf7i5vQNC61W7TLdH7XmAWIc9IZo
-	 HvxUV72x1ri78yzopn/sJhWvyOQyhKfjP0dMaWllpq4eqxkbh0MdfTw39b3zIXTycf
-	 tgZkkp0wxK9Z2ZKhJr21u4P5FmigINIsX3d8oGwqDQiCUb8nL5/03UmnfSl9VrJbKU
-	 /9DoNga+l93SwAeCzcFdxI/0Mb7Twu2Z3rK0fu6Z+aLdAqbpoNAVTewfgsnMwgSuuV
-	 iEON4fw8I+2rA==
-Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfauth.stl.internal (Postfix) with ESMTP id A1C3B780043;
-	Mon, 14 Dec 2026 15:05:55 -0500 (EST)
-Received: from stl-imap-13 ([10.204.2.104])
-  by stl-compute-04.internal (MEProxy); Mon, 14 Dec 2026 15:05:55 -0500
-X-ME-Sender: <xms:I0wgawtd-2ol_7ozaJxMsKPs5hhPp9HbUN_Fd9Sc6FRaHvmqvpcLrA>
-    <xme:I0wga4RTUY7mjm5TInhmoPWpn8ZSStHgOsEUFx7oXoyfmKkG-UUwzl_tJ6-kxwXhM
-    q3-Un3O-IYtkgo38S2gybOD-l9oR8N9Meo67rlWGUt29NH1W_uiyt6g>
-X-ME-Proxy-Cause: dmFkZTEKeMfA4Bdq7/57lUNtoe6A5xwxfqoVRafp76YYZxT9bN/z4iORuQy3AIDnbbU+ON
-    r6UKeGycUMmSMrwf1CQMDo0OTjcgdufKDuMDA0kIcUE6qj6cJTAQH/M1KBMb46eDjXI2sm
-    TIUT2EQ0yYXWR3AvL+e8qLjZImPncS0AQ2QSQNmq0NU7pcovVDOS8o7NNquzr3uXfI4FnN
-    JpICi1luR8kjVJP/scVFlx0I7QFp7RhQ39IMEppBaiBS4iRT2rjA3zjjfHzo3GmlK2wUhh
-    9+eHHT88PASrOVCyMlO2j/QsbbpSwkZ9aLoZHrp7t7yzEeQW2+xA2pzDYqgkpD/GQ8jIJk
-    FeKhDsdlV6cFwFV96qaBAt8Xz+Wtokc+gVzjvoXNwRDwfNQVw2J8xTF/xSFUWNet8iJbRC
-    MtyVkzk81GGLFIm3h6EtJUDHJcypD62KynBHo8t9Niie4WUfagZOHgouZg2ZMkRCVhiRWU
-    LLfTZ5M7BTsGNm51o3+74vSlJ7E/GxnJGzr8BWZ29iMJItB2WgtQh8ATPkJpQPUaeRggA3
-    +svU0WJuIOP0w5yIne7GXQyeiDG0cEgyvERYefumcCbETPHDZnj811plrMSbIDMsChlGGl
-    WprX+X1N0ZDocbrfA52oyPYFKkDsOJBeJofXWReJmN5mIi9wHZCyD3P0K47Q
-X-ME-Proxy: <xmx:I0wga_HeI2IEz0e_h0D7V9BZb1v1bM_UnAUI-Oc8rJLevlDtBhljHw>
-    <xmx:I0wga0dEvbJvJyztORGzZ72ZKwG91KAndDr67QIakLcT628r3REImQ>
-    <xmx:I0wgawrq-nL5XiVgiX70JlMnRC0lfA2oTDuYiv4znGlT8fDkSbET0Q>
-    <xmx:I0wga9AgvSImWq5TYSuCvDArnwBgOnJBwizP4voYV9ZqKro-_k_-Cg>
-    <xmx:I0wgaxf6sdKcFS7qrCpl_VmHdxo5xR4XD2c2BKyoXG7L4eojE9T5LRkJ>
-Feedback-ID: iccae4b50:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id 71819F6008B; Mon, 14 Dec 2026 15:05:55 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	s=k20260515; t=1797278931;
+	bh=euTUGYMCjb135h4utXpo8HfjpvQVaCIqYp/+RHoCFf8=;
+	h=From:To:Cc:Subject:Date;
+	b=lx0zrbHuMvnmupi6OUw4KJUkW31+j2V3Otw3Bs2dvIVlb06Yi91y2ewiUwMv1TVMh
+	 hGeYIbccnc0aYVzdEl8E21r3mz7DIfxmBZ4dVQOCscfCEInbzq1L9Arpm5bKLVh87A
+	 GgY0lyStciSeUo91K1IvBn8QwcZ6ICoAtpXu8BM8dH9auKLZYhKRwSnTBSXzYYom1B
+	 cgPn2VLwePxGQDSJjXO/SEHnJpiGL1QuQLy3b6G2BNz33WTglBbmQTUoSLOJJ7+Mys
+	 Cy0YThj1eVIv9P1GeQBgjvb12JDhWy7Svi189TwEuWRpXXVFzDWuOlbeAyXfyKkeL2
+	 YffxyLR69T+Hg==
+From: "Barry Song (Xiaomi)" <baohua@kernel.org>
+To: akpm@linux-foundation.org,
+	david@kernel.org,
+	kasong@tencent.com
+Cc: baohua@kernel.org,
+	axelrasmussen@google.com,
+	baolin.wang@linux.alibaba.com,
+	baoquan.he@linux.dev,
+	hannes@cmpxchg.org,
+	kaleshsingh@google.com,
+	linux-kernel@vger.kernel.org,
+	linux-mm@kvack.org,
+	mason@kernel.org,
+	mhocko@kernel.org,
+	qi.zheng@linux.dev,
+	shakeel.butt@linux.dev,
+	stable@vger.kernel.org,
+	weixugc@google.com,
+	yuanchu@google.com,
+	yuzhao@google.com,
+	Kairui Song <ryncsn@gmail.com>
+Subject: [PATCH v2] mm/mglru: Fix a potential memory leak in reset_bloom_filter()
+Date: Tue, 15 Dec 2026 04:08:39 +0800
+Message-Id: <20261214200839.47372-1-baohua@kernel.org>
+X-Mailer: git-send-email 2.39.3 (Apple Git-146)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-ThreadId: AnGefZkeHgAJ
-Date: Mon, 14 Dec 2026 15:05:35 -0500
-From: "Chris Mason" <mason@kernel.org>
-To: "John Hubbard" <jhubbard@nvidia.com>
-Cc: "Christoph Hellwig" <hch@lst.de>, "Carlos Maiolino" <cem@kernel.org>,
- linux-xfs@vger.kernel.org, "Darrick J. Wong" <djwong@kernel.org>,
- "Dave Chinner" <david@fromorbit.com>, linux-fsdevel@vger.kernel.org,
- "Jason Gunthorpe" <jgg@ziepe.ca>, "Mike Rapoport" <rppt@kernel.org>,
- "David Hildenbrand" <david@kernel.org>, "Peter Xu" <peterx@redhat.com>,
- linux-mm@kvack.org
-Message-Id: <1797277056.1.20537.0@kernel.org>
-In-Reply-To: <9603d0b4-ef29-4b14-a2e3-7f25a6a3462c@nvidia.com>
-References: <20261210190441.31702-1-mason@kernel.org>
- <20261210190441.31702-2-mason@kernel.org> <20261211065803.GA27134@lst.de>
- <9603d0b4-ef29-4b14-a2e3-7f25a6a3462c@nvidia.com>
-Subject: Re: [PATCH 1/2] xfs: don't retry unaligned dio on every -EAGAIN
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: xj7dj5x9umgorcr8quo7bnmewedta76d
+Content-Transfer-Encoding: 8bit
 X-Rspam-User:
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Queue-Id: 0EA1E4000F
+X-Rspamd-Server: rspam03
+X-Stat-Signature: gxhzynpribtz8p8rs4foj5st988zzteh
+X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 62285A0010
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1797278757-672796
-X-HE-Meta: U2FsdGVkX18L1BmGAcHAzCVwEQfciwoglmSL8hc8YIsVCJWwAAlZafyFQ1oIn5hPsrIELNFmtDvcD5eliLfj2RZCNgPsEsR0WyebzR4Y7M8s0KLHD05Tk1Sd0bLGlf+NqaZTYMe2bc7ljVvhFXlIjy/YbxiyhME+ow8VV8iAnqkW5lDmPi5etDeki+H1n4qX03dSG5G7Bn7yNxwWRBFY96TAd9uOalFvxRfvIqlwJ/tX2s6ePruGRUJuFIS20DjdSXHAFI+SpOccCS84kbkH3apS8i8YGje2Lia4TL98/1trtLt2A8kw72w2Ayy9BnR/iYcmFdAJvrL5Ydbv+opv6Z3qWKY74wSkYT7KaTIN9Qm1wYx3YUIzD+/rNWL8lLCDP6/E1CZlAQxYOaw0BLSCSZH1Gyfr10RkICsheIp8AGOWNBfBMfMFnlbi37nyDnIaSDTDpHiTqfAdfofPV3eSBcdEsi6vBorTXW10kFSlSNa/8217R04VM+F8IrWgo4JvpVto7yWdiTuR7E+U1zpgXOpAgCNCstxnzopS0P0UCxN3Whm918HJexgsWvw+JyfEW9VNuj9RnjO3N/fRzPAgGCObXbXIIdho5NksWRneUiVC/8//Wa5P6Q2G62zW3CyjCt50X6AdVeT0QzzkI8kz+lXetR0GP0dAuCCIjItLoxcpvHkFfC3yafFFStBfCp05QFJGdHwU4zBd7TEB4W2gm1cFgxeas7DCTvBHnEURhQneptGaEbH7KhhmiuhrweWMqEIQh6tKeROFToy0EmqiedWfe7ah5MXack+EypW8QdCixvA1b9Q/q2OzAOK6TmOFqGqbyHSjdi9ZRDMs9Pq/+qiyK/JfiMTUTsgKWIkw9+enCgJ68R99Y12NLmEB+Vz8d2+kVrA2uYqyXwJAbEgrbAr2ojo3FEx5oWrbeRHlMSFGO/jG7Gg4K5YioLKc8sWyJaF/GkYELSwZ2EBlKTA
- gHSgQV7h
- RzOe7Qkm92kMJm9oY0o9d8+YpwzSdnEmnJi0rDhZaboFmyFfiefCGrYyAjuI/O9Lcv+4oy8JU6EecRUQOrseWIpN9vJIvVFcGG7veoNfaMvLyhAcSlZvxAWDlUCd83DLMx7Cy4Z3I4HlL4Wmcjsve1Gqvlh9TbQgl+yTFXIcya3rmWbOSSdFx0I1vFXadDpH1mTm9tZakK3Mw83T8q4yksH+H01asmS8iG0iYYyD+HKrpT6lvVpTUyYMj2oNn/af+PQcJZiIxyK/S/DRP/GDkgl7ELSb1zete/9f6UAYt41k5iZYajvG2yuutpPB00vuRyM/MQ37aPhAEXWe+RQQG6YMjOenPQeZ/xT/EYqoyXt4iL/Lz4xdOm7CoInrJ6abp9Eh1IppYPrzUPIqDBbfWymejAIP4DOTRn1ZBRsMYB32ziFR+/iZH1s30RDA9FuYTFMM8OHo9HbQx1c6/u6hB+bS/4yQgIkFvxTGpe/YrbTeZK2E=
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1797278931-241835
+X-HE-Meta: U2FsdGVkX1+N9J8OdXHBPj6f5p8HEcf+vhTKbF8fX+bjpo0QfaKdNcEVOcv99tV2HmcT5WQy8FBIEgSL3xmsNgM0Q9E+kauabEPnV3ylAg7jzFfCOpEr+rFujuOJG8kFYAF0SkYtF6ZY6dlN3rLNdWsRs5MZ7zzZiqHgSCU4kmdYUI3Zd8KE4QPvz3kHdc0UOGMlSVel5hqnvPPAsiepvf4wXosxvR5ky25pd5dikm2BQw3NUqC1VoDUaAW3l7PX3hln1wHPGX/rcrT7QrWWVmVnGdJ8N/xLrkezYr4L4UCaiYv1am08fEFtrvHQJf6mdUUGkcfCsYTe3O2jrIfyqf8aRTV37TzVBr20Vhq4T26rgEmrfd+3JE5Qm2cYCKUH1CcoKslVzBZ8Y0T7s9pAdYnCn2MXl4XUDGYNQ1BBIxacssTkBxsv/JA32Gakd+PodnbeQMibLtEx0ZqUffNsoUfAjTPRViYNJxWCU0CeKUCLNRQLRZHtpkeOItlKkmTdOc24OKjQA3tNos71TLVSPWdJ3ZM6WCuf6SI+T2FSn/jG9aXm9IhNWqQNWIXcPwHpXQoWJAiZ/7MpNdS1tudtA2Z+c6biabL6+Wizlj8ERPTuu5DI4umPBUu2TuZtyKzz1QBCJ1vDxn2HgWiPOk6iQDPUKs4RgMt/QXMZXuufB3Huja5ccGvqUpqfpw3mMVoQHJCtsw9A0LOjeMnlirfclF/oGjzhMB7zs7+xSa7Iren3aSb0KLanBZ1aySRLJ47kfA1u6p8ep6X59XnFseHxFLQ6jsvyOvyI2iZOY2k9H/+FRBmKb5Pc++B055n3Pl2KvJgKpbkhiJVMsl/5O2zCQCktXYcRGJ1gg86vjjCi/yFcoTj+s95NB3l8PwSXQzg20fPjxaiFtPIwjuBzd6NpD2sX+6Iu2/yItlJv1NH/L9Zs6Ky7QMlN/x5I7aw43TM9hd1x+6NsS2KCTSK/apN
+ gPH2/DDu
+ JyV2/oFpS2eB384zNfkFXcmDhiJLhS/6IK8uUr50YT/rzV5qYlWLXjR7m9SyV1vwZx+mt51cEzccP+N4/81bksahYgGw8ORo1UTS3FrUuZoT+woiftQg5R6lm0WWqPahzuWddsRrn6vMhu+duP+jfWvEwCjC+qdyyio2l3DSEc8+V+7nRPJD2XZB7LscJzZhAPh5LhrvJndNoC5RI5vNc12ZTdtUamSJk9QtM8L3ardeNsCF65aB48WKEuduZJzI2RRWpdiN4avXECFxINPi9Mxn8xCO7zC66SE6JYC2e8Dc5dE2GZBG2zujE/f1vW2mbMAlSmdYXvJh+2e4M9x8Qo8KGlaCL4r8he3RpX2Yu7tc2GjBfwEp6DYNu15gvyPJBz6QOt2FjQOVLzXTZR+znVC3EzNgdDjcbWeLnTqjBmaFWg5rN77H5vNCrh+2q3cJ7i87RapxP21y5Vj1THnPGScCyKr1XUwRaLOmxXBJZLfdQiyHS5hCTWyvcxBB82IsXHiijPj6T4lVFWKiHnlPJTD0p6w==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -128,41 +108,83 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 11, 2026, at 9:17 PM, John Hubbard wrote:
-> In other words, something like this seems like the right thing to do:
->
-> diff --git a/mm/gup.c b/mm/gup.c
-> index 7d43ce717b24..4dab311c9607 100644
-> --- a/mm/gup.c
-> +++ b/mm/gup.c
-> @@ -1664,8 +1664,9 @@ static __always_inline long __get_user_pages_locked(struct mm_struct *mm,
->          * lock must be released when this returns.
->          */
->         if (!*locked) {
-> -               if (mmap_read_lock_killable(mm))
-> -                       return -EAGAIN;
-> +               ret = mmap_read_lock_killable(mm);
-> +               if (ret)
-> +                       return ret;
->                 must_unlock = true;
->                 *locked = 1;
->         }
-> @@ -1998,8 +1999,9 @@ static long __get_user_pages_locked(struct mm_struct *mm, unsigned long start,
->          * lock must be released when this returns.
->          */
->         if (!*locked) {
-> -               if (mmap_read_lock_killable(mm))
-> -                       return -EAGAIN;
-> +               ret = mmap_read_lock_killable(mm);
-> +               if (ret)
-> +                       return ret;
->                 must_unlock = true;
->                 *locked = 1;
->         }
+From: Chris Mason <mason@kernel.org>
 
-Thanks John, if you want to go this way:
+reset_bloom_filter() leaks a Bloom filter if two page table walkers race
+to allocate it for the same lruvec.
 
-Reviewed-by: Chris Mason <mason@kernel.org>
+iterate_mm_list() picks the first walker of an iteration under
+mm_list->lock, but that walker calls reset_bloom_filter() after dropping
+the lock. lru_gen_del_mm() can move mm_state->head back to &mm_list->fifo
+in between, which makes the next walker the first one too:
 
--chris
+    walker 1                          walker 2
+    ========                          ========
+    iterate_mm_list()
+      spin_lock(&mm_list->lock)
+      first = true
+      spin_unlock(&mm_list->lock)
+      reset_bloom_filter()
+        filters[gen] == NULL
+                                      iterate_mm_list()
+                                        first = true
+                                        reset_bloom_filter()
+                                          filters[gen] == NULL
+                                          filters[gen] = bitmap_zalloc()
+        filters[gen] = bitmap_zalloc()
+
+Nothing points to walker 2's filter after that, so it is never freed.
+
+Fix the race by using cmpxchg() to install the newly allocated Bloom
+filter and bitmap_free() to free it if another walker has already
+installed one.
+
+Fixes: 7f63cf2d9b9b ("mm: Multi-gen LRU: remove wait_event_killable()")
+Cc: stable@vger.kernel.org
+Signed-off-by: Chris Mason <mason@kernel.org>
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Suggested-by: Kairui Song <ryncsn@gmail.com>
+[baohua@kernel.org: Changed the title and implemented Kairui's suggested
+ fix using cmpxchg() and bitmap_free()]
+Signed-off-by: Barry Song (Xiaomi) <baohua@kernel.org>
+---
+ The patch was originally proposed by Chris and passed on to
+ Kairui and Barry by David.
+
+ v1 -> v2:
+ - Use cmpxchg() and bitmap_free() instead of moving
+   reset_bloom_filter() under mm_list->lock, as suggested by Kairui.
+   This avoids a potential lock ordering inversion on PREEMPT_RT.
+ v1 link:
+ https://lore.kernel.org/all/20261212091933.58467-1-baohua@kernel.org/ 
+
+ mm/vmscan.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/mm/vmscan.c b/mm/vmscan.c
+index 5f95176f7969..e4847142b566 100644
+--- a/mm/vmscan.c
++++ b/mm/vmscan.c
+@@ -3180,7 +3180,7 @@ static void reset_bloom_filter(struct lru_gen_mm_state *mm_state, unsigned long
+ 	unsigned long *filter;
+ 	int gen = filter_gen_from_seq(seq);
+ 
+-	filter = mm_state->filters[gen];
++	filter = READ_ONCE(mm_state->filters[gen]);
+ 	if (filter) {
+ 		bitmap_clear(filter, 0, BIT(BLOOM_FILTER_SHIFT));
+ 		return;
+@@ -3188,7 +3188,8 @@ static void reset_bloom_filter(struct lru_gen_mm_state *mm_state, unsigned long
+ 
+ 	filter = bitmap_zalloc(BIT(BLOOM_FILTER_SHIFT),
+ 			       __GFP_HIGH | __GFP_NOMEMALLOC | __GFP_NOWARN);
+-	WRITE_ONCE(mm_state->filters[gen], filter);
++	if (filter && cmpxchg(&mm_state->filters[gen], NULL, filter))
++		bitmap_free(filter);
+ }
+ 
+ /******************************************************************************
+-- 
+2.39.3 (Apple Git-146)
+
 
