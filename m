@@ -1,72 +1,72 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 32E78606A685
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 01:16:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 26216606A689
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 01:16:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R6HSDrXh
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RnseeRcc
 Received: by kanga.kvack.org (Postfix)
-	id 121176B05B1; Sun, 13 Dec 2026 20:16:48 -0500 (EST)
+	id A025C6B00EF; Sun, 13 Dec 2026 20:16:46 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 083086B05B2; Sun, 13 Dec 2026 20:16:47 -0500 (EST)
+	id 9ABBB6B05B1; Sun, 13 Dec 2026 20:16:46 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E8D3C6B05B3; Sun, 13 Dec 2026 20:16:47 -0500 (EST)
+	id 89A146B05B2; Sun, 13 Dec 2026 20:16:46 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 847F26B05B1
-	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 20:16:47 -0500 (EST)
-Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id D7C8EC0228
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 01:16:46 +0000 (UTC)
-X-FDA: 85540824012.06.B9B35A6
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 69B9F6B00EF
+	for <linux-mm@kvack.org>; Sun, 13 Dec 2026 20:16:46 -0500 (EST)
+Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 714B41C4390
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 01:16:45 +0000 (UTC)
+X-FDA: 85540823970.26.AC88432
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf15.hostedemail.com (Postfix) with ESMTP id 22DBEA0003
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 01:16:44 +0000 (UTC)
-Authentication-Results: imf15.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=R6HSDrXh;
-	spf=pass (imf15.hostedemail.com: domain of tatashin@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=tatashin@kernel.org;
+	by imf12.hostedemail.com (Postfix) with ESMTP id A15F140009
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 01:16:43 +0000 (UTC)
+Authentication-Results: imf12.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=RnseeRcc;
+	spf=pass (imf12.hostedemail.com: domain of tatashin@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=tatashin@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797211005;
-	b=Vntftqgu/rRjEQGzRqDF+ratJPqURYNxSFHxD/vSVlJGoxkoYFXHl9GgdbdlgGR7xwxIb8
-	mAajLl22m9z/lv2/47CPq3pw5mgGX9z7lDTsuABh4V8x2gwWCKvpTSwyUAf82VajS+jAHl
-	37EPnCiWT3ZCJcLSk1Hw2B9NML8s7Y0=
+	t=1797211003;
+	b=o8+MpVdRM8sSW0KK2vfneFG7ggGSYiz1T4kadLaWIR32WA2n2ZeAocpWqjPx0dDLCUp32N
+	c3vLIUrd6XQyFwGz1z0qj/+ynr29dgVE2bx/Vp207HXmxhgRJcuwwD3xS4UmXXJx3dMal9
+	yn2K/RFkfmBhMXIGMEZOLhbrT0mGrII=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797211005;
+	s=arc-20220608; t=1797211003;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=LZv+yMHHiipm0QDKlAaHz6RmzpcoNbdiAdRmArKAnM8=;
-	b=vdomaWH4OvHqsan9h0zm+Ouf5AVbfbhhNdEIqrTyCa0my/zlwViz23r9tQ+DAi3IANviKs
-	kVgki303HgEZJjtln6754CkaoDpxX7t0CvaGg1+IXCbIOKiEUY6iXVrAgheG1f3hwMcMUY
-	78WHZ9pdwB0Pyh0q+atp5H/f2nFIFyI=
+	bh=Lq8nl1W63+lLTJRCA8nsdbISOSA18q304OBixvHi2MQ=;
+	b=wHT5sdyLiwH9jdBi0dJxEMeEqjEUT9LbcQGOXitMEm2loNCb0xw96JCe1FcARCFX/Nwobi
+	1drYIqgxZR4uUrelrVApUK9suR+VvsGG6FwS5J6dlPdoaQxDRSnkeryZ24XQXBf55nFHKW
+	hjC1ovqBh4C7whbCt69FQHLvaGNoBD8=
 ARC-Authentication-Results: i=1;
-	imf15.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=R6HSDrXh;
-	spf=pass (imf15.hostedemail.com: domain of tatashin@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=tatashin@kernel.org;
+	imf12.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=RnseeRcc;
+	spf=pass (imf12.hostedemail.com: domain of tatashin@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=tatashin@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id BAAB460267;
-	Mon, 14 Dec 2026 01:16:44 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C83401F01564;
+	by tor.source.kernel.org (Postfix) with ESMTP id DE0326014A;
 	Mon, 14 Dec 2026 01:16:42 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED21E1F00936;
+	Mon, 14 Dec 2026 01:16:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797211004;
-	bh=LZv+yMHHiipm0QDKlAaHz6RmzpcoNbdiAdRmArKAnM8=;
+	s=k20260515; t=1797211002;
+	bh=Lq8nl1W63+lLTJRCA8nsdbISOSA18q304OBixvHi2MQ=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=R6HSDrXhwL06jmZG4r/XsJ77BwKR7bycVJdwggfwcZ15ftufOS2DY9agO0M63X3lL
-	 4mHQQwO0CkUDsSkWODUdjCbI1fk98nSdbUKhniuyLUbcCtdNKfWumC+jQmchcsuhTd
-	 oI0ub1PoNvObf/757TSZdRd4KLHWeZ9wSVJ+8sDM0CTjpbcpbkh7FECJdpbh+D7Z6G
-	 yPLFvPpCuF6pRRC5AeTRkahxPGAK8i+nuDo7sfScfJ5zs0/GFjIuWHrwGPvrEe9BIZ
-	 GEINPQ1TqXEvbGKjKWb+eIlhJ+h0jWiJxzOS2qr3hjG9VEnzsuputIUCxn0EjP1s9i
-	 B5S45HoCVNs/w==
+	b=RnseeRccKMmAky+bFGyaz1u5VJOzClRc4xzaNCEJnPzs2cOQ8HG7R4e4WgfwQ5epC
+	 2iElkJVTY2l46lNpfHH0DLZHNuYOSRktslbszDvpuTzU/GBzdyRFAGwL5XO4yKo9eH
+	 on5d302kqfVVLUkQbmF9yU92ORx95ZgWBP3HUnT5U57uNsNzeaTWfUT3VdWwhgUVMl
+	 b7lqAGHO0Mx6xhR/YVCcDgXo3L8fQEFt6X+VE6vivKosC0Cp+eL6bYyVi+v1yRqLmC
+	 3B7EIin6V3BNqSk/ZR23q20YV6dTKf+3ClTKrZMHDLoYJ4HqEeu0DrLso68jURNBFq
+	 54dikErNw/YKA==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v5 07/18] liveupdate: Add helpers to track the files
- that LUO manages
+Subject: Re: [PATCH v5 01/18] liveupdate: Remove the list of steps from
+ luo_preserve_file()'s comment
 From: Pasha Tatashin <tatashin@kernel.org>
 To: David Matlack <dmatlack@google.com>
 Cc: kexec@lists.infradead.org, linux-doc@vger.kernel.org, 
@@ -84,40 +84,40 @@ Cc: kexec@lists.infradead.org, linux-doc@vger.kernel.org,
  Shuah Khan <skhan@linuxfoundation.org>, 
  Suren Baghdasaryan <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
  Pasha Tatashin <tatashin@kernel.org>
-In-Reply-To: <20261123233924.3970932-8-dmatlack@google.com>
+In-Reply-To: <20261123233924.3970932-2-dmatlack@google.com>
 References: <20261123233924.3970932-1-dmatlack@google.com>
- <20261123233924.3970932-8-dmatlack@google.com>
+ <20261123233924.3970932-2-dmatlack@google.com>
 Date: Sun, 13 Dec 2026 20:16:34 -0500
-Message-Id: <179721099443.2127881.14459294735711277437.b4-review@b4>
+Message-Id: <179721099442.2127881.12489286903798784475.b4-review@b4>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=571; i=tatashin@kernel.org;
- h=from:subject:message-id; bh=DKwyLSK/EiZHI1PSK86BOe3n0uxOlJksqMh8wo5r3+o=;
- b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrH0N1zdlMnuOkmIZjGxXSK6U86JWRKK526fgiF
- jmxiF4NmHiJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCax9DdQAKCRC7dyhM23N6
- 3kVBD/0YUd16ct1WiXRMPODEm03UnJm6CAv/E5VvB9YXVWQhBalUTZ/cPs8nSFcYrcXLNVsx7y6
- Ss94lShj5G18UUmQwxnXgE8v1U99Zmiyw1c3Ah2he9UBTFlyKFHV9560iU2Ixb8FM49wFNrubqb
- 9lOiLnt8jMytpKUM2LwMe4cpot1zfHPFz2PGuULyj6WkoP43PYf9GIRC2qgRkn9ZrDoRQ7Y7Zhy
- 9+YIujOPHKVoNVLZFHT9YMwfhrnPR2/qivNO1uj089HFpJly0Ft6ed0ud/Q88Pze0KIbN/TeZdT
- UoxHQLPbwyxLxMRmcvFQ67DQgGrZq5p3YM032SYdZTEzDrOhXM3F+pXaisRNCmvpVtg/HJa9jdk
- s76RuvGlqQ8gVn7s7KC9hFsTOJXiBDEwVyIpf7GvHSQQwKvawR0LCgaIxI+CIsFZqPaMUEmpgFl
- WOynvLlCGDRwFqlXajbE9+mI3t3Nb9A/zzcuKYP/RE2tNJ3TK5dSSa4nRKKPxeu96SIkk1pueC1
- zIO2OalnirPH22/tSIAdM9B3wPFIbkJngJH2D3r6cafxsjhadp6UYBYVrkE01xWfaXinNq+nwD2
- ad5kKLo3u906wDqEodjZgRBn7eb+3e+257+zcGozLA5J91flYbHP/4XXDBnw9fCAdjuDU0CdWCj
- gF8Q8dRSy33VaTA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=454; i=tatashin@kernel.org;
+ h=from:subject:message-id; bh=gt//gR4lzUHYV7PBUqP6IUdw6ngralHYzR+MVWCBplM=;
+ b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrH0N0/93P4EPUwU6LQ/v298ML8kJL4RM77hl7J
+ fBd/WeNnhuJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCax9DdAAKCRC7dyhM23N6
+ 3q9mD/0cJBt4uUmY46EMdNHI3zOrqlaGe+EnnyeXX6Rupp7n8pp83QPqLvR66CiwIzNWKrXCv9W
+ T6Bi4F3S/4O97oWTgjEbnZ1lhPVtIrJCyXHJvcUb1rLeXbp/DmQvkKJF5pTALFEZEJ1JtUgTXWA
+ ssAKH+98dvBd8F/aGpwnYT8kq7G8k0tab3GltlC4+KQP1jAb+kuDO6N/td7WeG9e7z29Q+QbMhg
+ zBeK20pNxUvUOCGprUSP1EaJw0cyZIMnKqXsn6aeCtO04BX1tc3mQUJzr99w65WaaP7Zmwy2oum
+ X78r9H9+fEpsKDikSFp/4SOOgAqpvcZ8jGRHs3K4hVRcMNtkTVQ4wAls3oUTQufu40q2k9ONUSi
+ mWwcCwojT8AnDP2Jba7f7pF8pTqqwHMTdNuX/UK0fXcaEI0gbpLZuo2fN8XtTuvs9rEqhnV/lf1
+ dHlHR4L8ENOtDWCKdPihQ7nHjqoim8qCk0cSKYWiQCN3NTBLe/fPIJIDFvbTO2W8srUAA8j1Hlt
+ hBI6Q4hLUnCHEm8xCGbJuqGZhBZpITeu5/kHse9dt3aKLg/J84r8H4S8bJIf2NIITzlcpnP5jQh
+ 39HrcbNdqdd3YpkeWPXduW5P3jTWLNrBwjzsRFxS8we0qC3Lvp7rFSZUEcO308rzrF3cu02U1xf
+ NyyFSYHZ5W3/9mg==
 X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
  fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: A15F140009
 X-Rspam-User:
-X-Rspamd-Queue-Id: 22DBEA0003
-X-Rspamd-Server: rspam03
-X-Stat-Signature: 88jo6i3stxthgt85rq7wiws7qsigfm96
+X-Stat-Signature: gqayjgupd6qzr87g1qaabweximymks1u
 X-Spam-Status: No, score=-15.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
 	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
-X-HE-Tag: 1797211004-258015
-X-HE-Meta: U2FsdGVkX1/pGekHi+WrE6G0W3QepFQQvlhX2ibXZfi6/CsXnrV8g0DHs7MbE3hRr7M7BlhG9F3T5Yzkfb8QQgs1iB1ugdEMd8k8Xhrx0qdJguD2BvDPMXbTh5JIwqcCHHEcJFVj9x6oaaUMWa8X2Pri9X30+eQUwW+oG/ccQcxNgI0Yr55nrjrOG26yNNCQEQxkvRsFHcLT4jBbUy0KUAs4Bt38GSBmg8NOFx2N5hRph0TqWters8vfy/IUN7TUS2qr44Ox+Ssr2mGEbapE3W4awTSXu8Y3pb4UAb1uZHTQWqVQRm6G0e0AjXYXy9rLBZhNEOi3m9FZgyKvodH/jz5gp+1M6pm6UyI8UmYeK/TXd/gUQtldvHjk8LGsWzMpJeTUIVL62RuD5iaAQjLFBoLgpsit4SQkvh9n47800qKyuRJoj7kATDpX/NLEY7s5NXrYQSe5qyFN6AHggf7a0/5Km3z7AP+rIDCOjWoqJ1eorVWd74Mj/8q5oXf7F6Sv/O1rEMl/V1YQkaKe5XUF8mgc/KMPzIrWeO5j3bpURQ4iwAxcd50DUlKpqzty+GwYxq/c0WjkoP5OHuPvoNEVnyRIIVwai0h6Oa7rd8sBPMCEylrp0qU7Gj1eB3gZlCYLNSk+xE/rFiczPkJCjvTrXupb0pbA1p33QYAuEhWzA0evxTfQGZF7hK0m9jpMEVfFeexIh/tuIwqbTzIgmbk0GqceMyyyDRJKn3/RfBmiYP1GXZbEZJ9Pem+XrGZC1t6TPCHYq4POJORFHNvqQnDcfAF8tpSKe97/SDMiMaZLKbS7Ku9LCiv/89JSPuHFBkF9WsG9+djvi1XreL/C38jZZKB+NbKjf6aGsogsaJkKe/jeA9PFRRI9+zcX3gJXMc1OA2aAvJAugSB/CP8KXVPgU8ir4UL+8uuHNl7w82vIlC87fHknm+ZNd3v5VHlOJVi8wPTRXz2uNMcY14gLIrI
- VgUaaXyW
- vXF41tGRkV+vJrwOoRC+yBRNITJ0yImSHGez6V0wvY2GyoY2oPDJVLoM+hQXI5RU+dv8sYL7xbbzlMBd57PesPVz6Xp18WCNEyZTWoOt2vWDx5qmJE5RvAFUhcdXTGjw8iQb643JLaVtLWin/uUwFdEJBN4qy4tiYm8ZS0o00vJCtaLJTkbgB08WtFmF84JJyg/fzM4+dJarB2Wq43o6nKQdNPq1F4WpIPCdjnP8L4WMSGyfGVtEPN9GUQUVWxtvuhIh/nkf0P0bwTYsdR42U2X0EvkUwcmdBRxj4EXIhBV0mQV2hXtpdX4mjl7YlY7GlmR48O6aQ6u0WyeYqPsHJhsOaNfVkcbEXtXbcWMvOn/ZJvTMVv5vuZsd/2DwDc5zMuNnL6L2slrfnbNrxtqz91KSuw8Ln1WGA4Bggsbon/DXeAxSobPsYFQeuupg3TNDqOVv2gTIWZ/otRX29BtlxxOT0AXqm4XryjqBn/hk0nQ9Ip6A=
+X-HE-Tag: 1797211003-142427
+X-HE-Meta: U2FsdGVkX19zckMBabmuaLGawx7TAAIWy63gxF4YYHXE9LPraCeihllYMsJy5JQyFCBpYseA49CynIwosANydrFgGXz1vAKerpmfdSQz5a/OO2wS7OidyQpXcAu6TkXOyUNnCGgROI+iHWUsN2vkf9P900bk/SL1CTH4sPnYuqoLfi1LNtZ57Jok205bBY2iCAM8xxcR64UDDP8kQ4DT9LazrQOV7hiBJQ+rmFBJBRv6z9mKTRzLcHwBR84f/5gOT6OEzTu9c9gRkWX+9FG2SLr2K6+8iYOpB5OCyJn+APQRQW+XTMpujA+G1rlwq34a1JlPIbsgjc+jsyP/COcB3lNyrrVJNZ6pmrCWWwMaek5niCHTNJODLmrjbZUz2D2/uWtkMZJzSf201O7AANPfE4nf2rEBOXLJ0Amv+xBPsvLkfln4fj2B5pE7DmztnYDSPSzkf+B5qJtbFVyyLFFjla1r8Ff5kLFxXsvgiLbg167gW+Nbfo0b42l+z5wdBTxoGZ/RbK0vjIGs+ueObNmwSq3lGyevQoa+1NQSDH5OhuUQNjZ7Y2vKadaPBK/Ii1Qy18jjnDYsvxZp5p8afgDYButQs2ad1tBrmfRCNaSTplNNEucPp180kgwIkVjCe5ZD6Xl1zoXtHp7d01Crf9ugqjq5rFFSSikbLc73yGpXwf5gjdR92IYHUGF7fVvck8vHm63Plv5yeFiNXYwJ2alzSD/7sV4CnJFnafA56L82OgHuq2c+B+EAOeEAU56tLCWgUHQgp42Lt0mfVF1mwhydGAjvyGckvm6zvAbKYQJEzxLOuPdnh9VaZsLTiU0JZzAouhYF2yXBTX/NRHzOVbokNStWV8DoZj3oWHcBfvkcb/LYIhE/r/3cK0Llf+S/D32WsZG7PVAPJaUeXLzsEufssBZKeg4v2EJeALBccpMqCUDk/E0YKL/BOw2Crcmt4+YJK7CwWpxmXRDlISbHb2m
+ Y7i/JAzD
+ ni5TslFn8llRMzqgKVvkgKXdEpa6W91rys83ZomyaP5qsS67RAITB/qt8pOobfK++He9XRbh/9e1mYpzPHL761F31OIlVYUhWiI5RuJ3EqUMrtPr9rUE3NQ3/zfgpeqYo7NmYqd5mkG1Gm9TlTeU8mMH1Jfn0CKnSBMYR9DGIaiuMBRyXSRH9IM6WxHml2fW/aHGx4JP/PpMW4AgtMmiVyQFjbBI+fBULWLNh0PEvuOVk6DelULyqeWff+30ape9QovTr73cbOD8PM4t9O0+jYR0jqIRZkJTHU6fhDCYmKsIWhIRJyb8Rj2+TDMxdPGFHtnI/KlboJKhNVNLhOh2fyf1Q46UhjxaqfNQwd5KOs0mnO1ZI624p3tnv49h84f0/MbBCnFLFx6qAPap6ejExq5OVhuNG++vfbFsvtAB9dG6kt1ZqXbc/Br6A2japYWB1bBZMC+dUPYSVFPqJWDMYitxuvbnlOt7BFUu7UwxbSrNkd9f0yyiq1tkT7ADFsFG0ccDYWohPqtxSDpF4WRnu5uYyzCbyinbOh89B
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -126,15 +126,13 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 23 Nov 2026 23:39:12 +0000, David Matlack <dmatlack@google.com> wrote:
-> Add luo_track_file() and luo_untrack_file(), which add a file to and
-> remove it from luo_preserved_files, and use them instead of open-coding
-> xa_insert() and xa_erase() with luo_get_id() for preserved and retrieved
-> files.
+On Mon, 23 Nov 2026 23:39:06 +0000, David Matlack <dmatlack@google.com> wrote:
+> Remove the numbered list of steps from the kernel-doc comment of
+> luo_preserve_file(), along with the sentence that introduces it, which
+> repeats the first sentence of the previous paragraph.
 > 
-> The next commit lets file handlers make LUO track the file they retrieve
-> into, which adds more users. The helpers keep the key and the -EBUSY
-> behavior in one place.
+> The list only restates what the code does, and goes stale whenever the
+> code changes.
 > 
 > [...]
 
