@@ -1,75 +1,75 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id DCE0A606A681
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 18:39:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 407D5606A332
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 18:39:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZLEUxeR4
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EDens+tw
 Received: by kanga.kvack.org (Postfix)
-	id EE0A26B05C0; Mon, 14 Dec 2026 13:39:17 -0500 (EST)
+	id A4D2A6B05BB; Mon, 14 Dec 2026 13:39:21 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id EB8146B05C1; Mon, 14 Dec 2026 13:39:17 -0500 (EST)
+	id A25B66B05BD; Mon, 14 Dec 2026 13:39:21 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D810E6B05C4; Mon, 14 Dec 2026 13:39:17 -0500 (EST)
+	id 9614B6B05C4; Mon, 14 Dec 2026 13:39:21 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 29FE56B05C0
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 13:39:17 -0500 (EST)
-Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id A5A9AC04F8
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 18:39:16 +0000 (UTC)
-X-FDA: 85543451112.30.98B1DDA
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf05.hostedemail.com (Postfix) with ESMTP id E5CE710000D
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 18:39:14 +0000 (UTC)
-Authentication-Results: imf05.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ZLEUxeR4;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf05.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 6D5066B05BB
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 13:39:21 -0500 (EST)
+Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id F22AF1A0495
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 18:39:20 +0000 (UTC)
+X-FDA: 85543451280.10.59A1F54
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf15.hostedemail.com (Postfix) with ESMTP id 47119A0013
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 18:39:19 +0000 (UTC)
+Authentication-Results: imf15.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=EDens+tw;
+	spf=pass (imf15.hostedemail.com: domain of brauner@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=brauner@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797273555;
-	b=fSx5USZII2BVhOt/tV2vzNMWnq8YsntfrVxve3WYe+E1G/RixUH2YU5YrXddIlxanF4Kvr
-	ZgauFQPNkIXhDzS6hgWv4KPA2VSXrbFoiECIyMXHX16VPMy3ssj5FhayPQNZoVkLDxvFll
-	m2AIKMZ7X7j/yi/wZtJAyuIAwHYPwOs=
+	t=1797273559;
+	b=BMFnwTqb8p9vf66aHFSVA8AjSaVwT5CX+Vu0hTEprwMFVskHfYlQwfxVCccg3qBpk4Y1lP
+	ah4u14ksBw8tIBT+UQVU+gJqRTNlshwqL2vPO1ovFFv7xkDXxJWky9updCtbdWYLD6P4kV
+	+oE1dGUrkwqaVmjb6mDQny1S5XY6K4w=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797273555;
+	s=arc-20220608; t=1797273559;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=SiXZJu3suzvqC/N+z/wA7UigHFob8FjlH/RbhxYNh8k=;
-	b=KaHOXqE2BOLlbZN9uVz1sYx7s8bp8DreytevvNs4IStOFjGtzbqk5GvDfC+CuFONtygPiZ
-	pZzYpC513zaV9yZa7O+44IoFlei8tb2gM0vGzccekKhn+CoSYgq0ErAhaQRIXehQYYThaJ
-	36C/wvTRAztaW+iXUJXKolNJDYD9VLY=
+	bh=YfeIwO5bXO6JO5yHntBInJoN88b/DxbDYBKY5uIvdWo=;
+	b=6GCCbG65KK2ah75WYurk8IHwkzSQaS/NbK4Xys82FGDRZzad1gkaOUdQuGtUPkxoc32RVX
+	b9LzJXu6T99N2HxQSi9o3+k3/xfV3br4ZnKo+KyQN+C+WydaWEt9whGx1giemRg6P82AUH
+	mv8yBmhxAxMxmUPOGrVLqzZIO+tOOOY=
 ARC-Authentication-Results: i=1;
-	imf05.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ZLEUxeR4;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf05.hostedemail.com: domain of brauner@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=brauner@kernel.org
+	imf15.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=EDens+tw;
+	spf=pass (imf15.hostedemail.com: domain of brauner@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=brauner@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 3C9C440FDB;
+	by tor.source.kernel.org (Postfix) with ESMTP id E570A6236B;
+	Mon, 14 Dec 2026 18:39:18 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D27F41F01564;
 	Mon, 14 Dec 2026 18:39:14 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1ABBA1F01564;
-	Mon, 14 Dec 2026 18:39:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797273554;
-	bh=SiXZJu3suzvqC/N+z/wA7UigHFob8FjlH/RbhxYNh8k=;
+	s=k20260515; t=1797273558;
+	bh=YfeIwO5bXO6JO5yHntBInJoN88b/DxbDYBKY5uIvdWo=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=ZLEUxeR4tlWhA1xidKAVAngz2ltsTyDzo4QCH3tGZPdW8cKNucgn82eo502OrmE1u
-	 3fMu7ySjG6o5yhWCors+ulGhv/ehDi5ORCkQiHP2ebijVMl2JaZqqkwkkBfJwXLWyY
-	 QasPaGT2aiKOnK54XFbi+rPUPQUCRP6RwlN3Dnqp4YX4LsvY/Xp46LZ9ZFc7MyAWlT
-	 GgCd+uD0DIIj+6VzHnOfF0vDRgCFwMjD7ZQpJHA1efxzuae3Fp9fhe2wuHKVGWCSXy
-	 k0lFLNjhdKC+bNnOs6/AokQn/ooCSxKHY+ZemO6SEjtMgszgt34M8EHG/9FztHlmwx
-	 ZZd3BppDTAGwA==
+	b=EDens+twraeSKivd9WFA6UQ9rux0wXmflRl/gvLv73aYv0WljOyEaV5U+jLJTPuJr
+	 Zyfg0SbLiy4x9Nw04zfEyPkp/9CGvChlnDm2e80EgFCgdRHOQ2P/dT9JZp6Qcwr4qG
+	 3fSeQX5DZCFV6Z8vYsqAxjLq5TuzDFILJlaPl3jf9rOwbuH48ehnOtqdpV0zxhfy0h
+	 oVqJXy3ioR/yoNYsm/bygzPLZAOnVk6TCDRKc9hglg8kxJxSGvNIzCKm6+Dzk14vgS
+	 6I4xL5vMTeAvjNsHfMn22aIx/vNNJZFcMM6bbKLrekukruuTZT1kp/jQ5HnKE8mF6y
+	 XylWTUHs2ysYg==
 From: Christian Brauner <brauner@kernel.org>
-Date: Mon, 14 Dec 2026 19:38:17 +0100
-Subject: [PATCH RFC 04/10] riscv/uaccess: add might_fault() to
- user_access_begin()
+Date: Mon, 14 Dec 2026 19:38:18 +0100
+Subject: [PATCH RFC 05/10] mm: tell lockdep about page faults in kernel
+ mode
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-work-lockdep-nofault-v1-4-0c9180dc78a5@kernel.org>
+Message-Id: <20261214-work-lockdep-nofault-v1-5-0c9180dc78a5@kernel.org>
 References: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
 In-Reply-To: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
 To: Peter Zijlstra <peterz@infradead.org>, Jan Kara <jack@suse.cz>, 
@@ -83,34 +83,34 @@ Cc: Josef Bacik <josef@toxicpanda.com>, Chris Mason <mason@kernel.org>,
  bpf@vger.kernel.org, Linus Torvalds <torvalds@linux-foundation.org>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-79e7b
-X-Developer-Signature: v=1; a=openpgp-sha256; l=712; i=brauner@kernel.org;
- h=from:subject:message-id; bh=RZ0O4wFzUSGvEQ+PWjCIXWxL3Gnqz4Opp++j4AM71Zw=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrIDevLBHcMlyaJgK+lW9TsTaZOSpHSWEnFxO6V
- +pDXt6DSiGJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayA3rwAKCRCOsFbVPuyx
- LXpKEADLi8AmQJnglhvuKTE5RRgMUHP37JcQ/zY1f1Wg46bCN9oYgDfybvagx5107kj/qe0urSJ
- oCqjl50R/tLb/X3609MIkCpcZ1N1yoEhAyjWyp1teebOAQ/3cTK0C+0JSfoQkgJs9YZsyqzbIhU
- AhPnSd4Jq8CvZsHP3kaXr3wOK7N7pGsp9SCHdiSNyMEi0KLzktu7n1qS/QlwYcBcYHb54gfLKdH
- C6IjYOrdFsx7nejJ5n+TIOsc1fu8HtbDSeqlVdx8Hj1FtMJ2GifcQCoCX5xhxUMbcT600dLQ5Hg
- 2X/VZvpN6CybpkKsMm60f6KuMUl0BpsWu34IZd8wZ5t0vBrS+XS9Np4IYqKTN9njepPFuUCRibo
- lm371eafwDSzPNP2osKneNknACCYadpz9QprpXokWJOBenDy6ahCRXse29k4enzHadb1qzhyPnD
- FNt8CALXlrXy6Z7aTfFUNc5zI2vFQrG8l03Cz5vF0nIWb4jCxh/oMbOAdpuDe6pB8jfxrtNNS+H
- aXnE62p/5YgsWZPMnV7a+CrBvcYx/TlLQnzzkZGSN/7pxgVIgP/6/AR3TJalsE3dmQ9/rW8MroJ
- kESNuh0tREEclA0LAW5shoUuGvfxdiRIi1jZu/oflhuBIOe0cQcgMSWDPYnDR1UguKLqSdSGUHb
- Kqxk3kvLoZ45JLA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1025; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=0aL8rSh3NOiY0eBE6fHth1MSZK3PtkSumkxHxZ0lEVM=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrIDewW+07tchxYsUhBn/efvHqPT8zGRvPJWqj0
+ sjiRxQurSGJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayA3sAAKCRCOsFbVPuyx
+ LQD5EADckWADTLg/qo3Bf8WpeP2bIrhTEVeJG7oEoAAQynBfz0CykUfZcqdtCXqCsJqKKuMLBx4
+ Kqyls7cIAY4UlwemMA5ytRfOuzPloaUd93+ucVWnK9vhv9zS8aMo0e1Frumzs3yGkF+XqBkBlf/
+ tXEs9RLmAhOs28gftZ5U4v47UO9NkJsTjEFSmu6TMSClP16esU26du/N9h8DON99eQF1xejDF7Y
+ 266xWyhCL8pDGgh44y8IF1VUvbbD9bltcMzW13uYuVRAsHVMdXowpFTkADj+lL+zN7L3NfFjGg7
+ qW3CuzbH+jBKV1vqjhkRkS0sPY7k3/OWcgHDfZ2E3PZO4pnQiDybuSaaZWpC6o/5swGBbzGkcpG
+ TLYzj+qHZRw7cNFigRDt69IJYJ1qn6w1hY5h64y5zON9Ntp7xqlCaVqc+Nli/1Trz8G1SiEo+BG
+ DOdCvFl0rcVa4YJYwlSV1LDzs/aBtq+zXvq+Bexq5vBh1kkXK1CubcZzNG3/NGR/Az6y7y72Dzv
+ eZOfpygQV1H7SP8imK9DJpYvJHS85JTa391t+E/ziMJtNcLZ+u5a8mwGZIeLR7HcfyKC1Uznwvc
+ 9HKnORL6/HRwzfWmQp7csSoz14vbmb4KhSOAwWEpVXijvga1vm8rINtC44w3D5FqLWhfNFwpK9f
+ 3eRrBy6WfiPJkXQ==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
-X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Rspamd-Queue-Id: E5CE710000D
-X-Stat-Signature: xnj1sun6x6swms3ncqau3bs16mi3jixm
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 47119A0013
+X-Stat-Signature: 87yxy4dm1oxaqdko5tpmekdctezfxbd8
 X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797273554-425321
-X-HE-Meta: U2FsdGVkX1/jYL2Vt2NYbFZf1gT96VVIs2NWK3q21ZsklRinPkRfPos2PfMfHUqdcYAYKf0IZPSvNE6PUG5IqWDzp3AhR3bE49DGUGkq/zE0GRQ3ROnEqTFRLHWufMcJPuIc8L3RX/17XfDeVJLWnWXah8OTot2jIMFntmdDxwsH/9Ea8eiXr0RT7gLqnG0qPkRLnhPY+x4aCzjBf0xMb9sz40Mz7I6rVH8Bxu+rlczzkK9ZQjpzO+qAlzdegGYCe8hZ2I/1+x8MT9uTmWeO6qRw9Ah1yXKRInQom3b+qMkvQXZ+VMd9gRFIC9Krs1+JcZIDSLhkAb8aVPO7TSB0Jm+OQYijKwmc3nsecnpITrhoxQQDV+D71KxawTvFDv6ybsGB0H6O6f9mnY8PHqvFYHg3FKd2aun9QRb9AzpjDB1PBPitZyraoAK/w9VZydU6KPhjwDWZswsrzYO1+gk9Kk5r0qBRr9aW3tjYNuvCER/8tYbqff0dhMlgLbAG7g6dcEau2SeZ6zkdSc09NXISK7gL89EMlEQmauMEPCdm8TihIZNCTwNCTfPYbl6PgL7tSN2PxxPPce0SrDwxNb+k0eBKzs3OMIa5CEBr7d6y3V9dUYKUvQYFbTSP3WSmlyvLgnCV5tgtgQqT3vTw+/TYbL5EbxtY1EyvxVjJUwR2jaHoMgFsryDHbIt9tbegpQtFuuGHjv1msSkKhGrMeH9PIPUqxPzaHhof7XzoIMiIpAg/pV5LsQjaXi2toW82Rp7vPU+eNnQsb9Y8RA0DQ/XfuzAHfMqIXkHNldagEoD7ZP04bzvFmZciFJRtkuB3+92QPG+mBuYRAYhcaTaZexucuDlI6q2tyAXg81lGg9gCMY/bECdyhbMxWOzLAPptDIYDxGHaREHdZDiLnstby9KisgcZl1PicIk+rE3jhYy1yEF1+A8g1dNKawzUwfsusx6f7XasIVrjjPLLzWBTs0g
- 8NRTBtyC
- 02HN8mGjd2WNszBsi9xOCt5elgrvG4yCEZ9L7XJkbTHV3W7BjRrM6zTf1YYCOFyZwUVuWnmmxOs9ma7E4GXG45LbS9joh+h2gvDXEK56rntL2ScqRKnoiq4Zw1ZU6Ha9DeYIoixsAKkWTL1UBiiFe7D9CoOhOyGNMafKW7sep25pQsG3KzqasO7acCvX+WdBlsojvEM0i3SEDHZbTm70Ydxi/5iogRPQQejbD2AsxYd4TUkSlSVIQFD4cG+qCpBBD3+Y5BoJk42CZxKsNDvqVqUmcASnpgZyR2+tApa8XFs1uQSAiVirrndqH7y/1bKCiXR3E4UuKfdaPBYr/+mQ6PqCbbEjInp9nzE1RZEMoqfoA5zegx4o8o5csAJpYxSu8hpjs6CcIEW16BHuUgpwHejRxOOFaA0a7txt4JQKicmpiJIFjSN/HGVlKYrnJNGs2pSkTcifLGk6nWqc0SCC1Wg9l/9RPHd3yqU7DwvnWisIg2ZcN+A9312WZlZyNfx1VwxWtztNufdBMsUA=
+X-HE-Tag: 1797273559-68509
+X-HE-Meta: U2FsdGVkX19iEh/18BjJ5OZHVEj/oshhXve3/YwPo63oCUsvjrIvWA6s7WklnPOUFO83zrvcZqgCOBGCxNK7g2K3we/4cCD/TFIkRm9lsPZbzUqsWEyV41YDVv2mz08TF3256wfs31JO78EbqaiiDTUkqUTDz/GaNebCALMFZ5efZkGg9+OQ9dhkn4QZIjHl+f3ovF5JW8h567XpTEFG+pLSuQ6PRgmIyb1DRtffvFWmD6sELaRLOs5ju53kT8ZWVWRZEy1dep7V2WiOcsGv42Oonvz/k0IP4WDSB0YDca8RABR72eSkhLakGxFsybvEh9I3C5MNAybmoTSbPEPhCbeYaoCFc8rMoeHWTedBUVrQ2UQZBXERYpGVvjTXNg85CLDivRYpYBZTiq5eDB5JkjsN1+/45W0jyaDRCjpkD82x3j5ph2RpbAw5ruhM9OMi+nLI+MMtLRY4/qpQuEBNnjsec/dg/VaFJfOR1H9rVPezpv8b8k4WqYcJyW+4ukyOxpuivcS7+3a+h0YqzY3904hsu04i1PFKeImKcPHs7sU1NaePK9GEoddzfFhiDT0eeG8/pJ/YT57yR0ExhbmJ0hhID6iapAC8WnXRJeaO3jkCDvPtnSQbU+sHCNYPeCMkI65FJQyjrMBDTieOL2Qz7ZrJUdsCj5YWsXbtrhASt2nBIl3ObZhknB5IIEM2MZSe0vV9zbJm+Fm0wc0J77jcS0AdeXmeyRG3XxquFV6DKrH1Fxip+n9Y8aq9UL5e/UfiGU7LYguMxXpxgEBwb/rmRWwmfSppkLu4EZB/3rvifbHPlxFmb7vKYlgF1RshDRk54nliKRl3j50O2DeFOd8GbQUpvAnSlIUTi247KduhDhJpTQx2zR18ABV+pejiz6XUpmOYixMTHWYyds8n/mxxkWvDKHeM/tlbRTdGDn9zwFFa1MX4Tntxb6iQU5EFHILdjCNwdmO3S8NpiWrzUn9
+ D8EtuuC+
+ kLIoR9135YfbC5NambCvLg6hoczNd8PiVATH276BfdmgOWy/hWOoYc0YCMzzKK6ABJGr36uM6yV9KerXEd8AxcJs9n2Cu5SHit4tosNKb5QuKLtlhZHkupY+8dF+Ig4lOJKkarK7hRSNjUMeUwwk9p+J3oD5CJ8t6UBhrwxwWIr0IEUd3nd6GOmDzlNOuPq8O5bf7FxCN9NF6K/85Owuk+D2Gu5aZ/sRG3VddJzIRmRieE943uwfbDj9AfzZLicD3B9DJwCAg3FrCfFP5eyEMifdFXyGg9yuQex035Dp975R0X7TOfuT7B27l3nNCDgyRkP9Bd0icurJe/0AniyrJhykocOuVhdbES/bfB7VHVs91KWegl0cZrTPaDAk3qeuaoOrF16Lnq3Y/y8qye91gkR9AiK4g/NmeixcSyeW1QZdqS2UxNW02mJa6J2XuswteczlwoQEQkpp9VOJyjwLhgUcn1Q==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -119,26 +119,35 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Call might_fault() in user_access_begin() so that lockdep sees the user
-accesses that are done with the unsafe accessors.
+A page fault in kernel mode takes mmap_lock with mmap_read_trylock()
+and only sleeps on it when that fails. Lockdep doesn't record a
+dependency for a trylock. So it only learns that the locks of the
+faulting task are held across mmap_lock when the fault happens to race
+with a writer.
+
+Use might_lock_read() before the trylock. The fault may sleep on
+mmap_lock after all.
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- arch/riscv/include/asm/uaccess.h | 1 +
- 1 file changed, 1 insertion(+)
+ mm/mmap_lock.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/arch/riscv/include/asm/uaccess.h b/arch/riscv/include/asm/uaccess.h
-index 5d4ec15584cf..914c82ce23d0 100644
---- a/arch/riscv/include/asm/uaccess.h
-+++ b/arch/riscv/include/asm/uaccess.h
-@@ -457,6 +457,7 @@ static __must_check __always_inline bool user_access_begin(const void __user *pt
+diff --git a/mm/mmap_lock.c b/mm/mmap_lock.c
+index 83b7d3ded0dc..9cf9706c872b 100644
+--- a/mm/mmap_lock.c
++++ b/mm/mmap_lock.c
+@@ -536,6 +536,10 @@ EXPORT_SYMBOL(__mm_reset_vma_seqcounts);
+ 
+ static inline bool get_mmap_lock_carefully(struct mm_struct *mm, struct pt_regs *regs)
  {
- 	if (unlikely(!access_ok(ptr, len)))
- 		return 0;
-+	might_fault();
- 	__enable_user_access();
- 	return 1;
- }
++	/* A fault in kernel mode sleeps on mmap_lock if the trylock fails. */
++	if (regs && !user_mode(regs))
++		might_lock_read(&mm->mmap_lock);
++
+ 	if (likely(mmap_read_trylock(mm)))
+ 		return true;
+ 
 
 -- 
 2.53.0
