@@ -1,166 +1,125 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1038F606A322
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 23:52:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A808D606A31D
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 23:56:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=FzKEQoJE;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=SXRrDV2v
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=gu4QJXDK
 Received: by kanga.kvack.org (Postfix)
-	id 27BE46B05B3; Mon, 14 Dec 2026 18:52:06 -0500 (EST)
+	id CBFED6B05B1; Mon, 14 Dec 2026 18:56:44 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 252176B05B5; Mon, 14 Dec 2026 18:52:06 -0500 (EST)
+	id C97976B05B4; Mon, 14 Dec 2026 18:56:44 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 168DC6B05B6; Mon, 14 Dec 2026 18:52:06 -0500 (EST)
+	id BAF366B05B6; Mon, 14 Dec 2026 18:56:44 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id E8DEA6B05B3
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 18:52:05 -0500 (EST)
-Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id E6AB7160474
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 23:52:04 +0000 (UTC)
-X-FDA: 85544239368.06.5E6CC2F
-Received: from flow-b6-smtp.messagingengine.com (flow-b6-smtp.messagingengine.com [202.12.124.141])
-	by imf11.hostedemail.com (Postfix) with ESMTP id 9ECDE4000A
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 23:52:02 +0000 (UTC)
-Authentication-Results: imf11.hostedemail.com;
-	dkim=pass header.d=shazbot.org header.s=fm3 header.b=FzKEQoJE;
-	dkim=pass header.d=messagingengine.com header.s=fm1 header.b="S XRrDV2";
-	spf=pass (imf11.hostedemail.com: domain of alex@shazbot.org designates 202.12.124.141 as permitted sender) smtp.mailfrom=alex@shazbot.org;
-	dmarc=pass (policy=none) header.from=shazbot.org
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 8FC736B05B1
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 18:56:44 -0500 (EST)
+Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 2D5E41A0265
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 23:56:44 +0000 (UTC)
+X-FDA: 85544251128.09.131B39A
+Received: from mail-pg1-f180.google.com (mail-pg1-f180.google.com [209.85.215.180])
+	by imf14.hostedemail.com (Postfix) with ESMTP id 12295100010
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 23:56:41 +0000 (UTC)
+Authentication-Results: imf14.hostedemail.com;
+	dkim=pass header.d=kernel.dk header.s=google header.b=gu4QJXDK;
+	spf=pass (imf14.hostedemail.com: domain of axboe@kernel.dk designates 209.85.215.180 as permitted sender) smtp.mailfrom=axboe@kernel.dk;
+	dmarc=pass (policy=none) header.from=kernel.dk
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797292322;
-	b=nMGrEUAfQ9cmhEmvWwUcJ4Bw8F3TEzWdUCObxh44VC8CjkOGfTuNYrRwsnA2v5Nv6RPGm8
-	Qvii8HEutAuBqdNs2BbY3LTok+4pq1LOD+Jwu4Ree0YrunJ37wZK+sRO523o3g4kgfqdrm
-	uVDuiRub5GJ1AzPiB6K8Tl13CUHvbP4=
+	t=1797292602;
+	b=MF38fpvx/4bA/Apf6mz+I8w/7pTNeKCOs4jLjtLZXdV29yOxNeF2BB9FtlOycxR2cqyz/J
+	GqAWZWylaEtVNzFAXXTRvVKWQyQ/DECAhOktL7x11bu4K/yY/YTO+Epw7ei/LD0wOg8Z7Y
+	0HDPzU0SiD+D/6O0VhahN0UApiEvfTs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797292322;
+	s=arc-20220608; t=1797292602;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=ifX9ubVAhvL2qQmPoy77vmTCjqgtKn07igk8exhiAlk=;
-	b=k1vmrKTwnWOPGToG9SfvsFihXQiA+//ORpT4O1yFUpE+jNuO+khZFUid+yH3hYKPzUI0a5
-	/j4YGojTyVjIXCbHzQM2nuFXwOC+J1OtMNmwZwuL+aC0pzYLE7t8ZorojaqGmB/oGcFaq1
-	XOeIJQdDNVRc6n0Ha05pfghJD5Du/yk=
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=MmFcMy/h0otG2xKbRGaD64TfUH9BmySykucL2oWzMGM=;
+	b=ftB5+HtEQ5SLViO9ZCmGAAKe8UoXOZw98qGjbtGkHtLODyjSuxHzUbipLK97K8X9EJfGWv
+	KH7X53vLx+eZiGWJfJnuxds3wjcf80nrh6iRnsMPhuOLHaJcoLkeMcST7C4DRo1YqHTmte
+	8HsPqYQieDFpq3HgFjngUcgUsMT4dVQ=
 ARC-Authentication-Results: i=1;
-	imf11.hostedemail.com;
-	dkim=pass header.d=shazbot.org header.s=fm3 header.b=FzKEQoJE;
-	dkim=pass header.d=messagingengine.com header.s=fm1 header.b="S XRrDV2";
-	spf=pass (imf11.hostedemail.com: domain of alex@shazbot.org designates 202.12.124.141 as permitted sender) smtp.mailfrom=alex@shazbot.org;
-	dmarc=pass (policy=none) header.from=shazbot.org
-Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
-	by mailflow.stl.internal (Postfix) with ESMTP id 10B6B1303854
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 18:52:02 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-03.internal (MEProxy); Mon, 14 Dec 2026 18:52:02 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=shazbot.org; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1797292314;
-	 x=1797299514; bh=ifX9ubVAhvL2qQmPoy77vmTCjqgtKn07igk8exhiAlk=; b=
-	FzKEQoJEynbjlG0bq9otD/MQraeDF4U0ttBJ/1ZEO5o/zrfCKeq4rxXdbCPfZD1V
-	loFsTCia7m4XF+uWYh+JW8++M4iCBWlZzOwUAMZuqA8TUNB4yQ/GJ0sr4NObSfn7
-	uzTwvNAo1DnNUk9zLHqolDN7wbP0o5gIZbAqeERCWbOBAvNbuXHsSH/s9FJaWYLu
-	1gbAFgUZ+033oELnoUlAiS615NRF18nJXO4SG7veQXUFoqqTNf2MPsubqcr2CNch
-	gxNnjKw7bhfwL/AA/O2ZL7veiBlDifn4jToCqBcD/oPcXAu388ajyv0wYqKdWB+y
-	uGrtbFrKucPsdqjiHfl8DA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797292314; x=
-	1797299514; bh=ifX9ubVAhvL2qQmPoy77vmTCjqgtKn07igk8exhiAlk=; b=S
-	XRrDV2vz3BR/llFKeIfBnQ23UvaV1F74QBP9Pdxnl1Duqa3WHNHyKUtot01KrYti
-	AlCqSRTcsD2kDD9XpDVJ+L7NRKPnUiaehzlAuBhwFd5GybCu8hAAfNApgnlSSPZj
-	m6wys8Si/YXlg8u/WMk4BvlK+hMqzbH03K9utcGbnLS7RFxa4hXy8RLoeno2EuZM
-	oLU5ZzBgm+3apJMGMtpNCyHsA9vkN7iVIVkTI0QuJegVD3PLHAMGFqGq7i5Rq3mh
-	ccyk35+cUKXI+P94Ht+S7d08O2V6k6p8/oD3/wJ2t5uHtNzyG49iW+nI+tVdnffB
-	Msjtn9sbUBWaRvMGon5dg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=shazbot.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797292314; d=shazbot.org;
-	mf=PGFsZXhAc2hhemJvdC5vcmc+; rt=PGxpbnV4LW1tQGt2YWNrLm9yZz4=;
-	s=fm3:rsa-sha256:ebFk1+tNhnGoHLZuI9gbKv63SnS6lDv71YLc/bS4zMV/SAU
-	iJRCAWH0VEVwviU4CUDsjhGLt57FxzzwAQ3sfL5orems96Ipyja1+gxB3Hmqg68Y
-	yENO6m8x8XgouKpGOvvwKSgd9EhUmj/df5zK0DqMgWfrhQpzyGeW4T/O/pgBuf+w
-	IN0JTFJrPqawsWeQTFksl2JTkpOB9dboV45JDt2ARZXj0MHRg9GF7zUX6C9HT2It
-	6Jx5tPiKBZGeJh9RHX5cB4els2zkDizwz8Hq+/jjKi9tqIU9Oro66QtolMi2Bfor
-	/d+mQFcHWloiRXPhkJ8EVRcO9iX8TzM5uXwPNfA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:+zCTrKbbg2CUSy0tg6nAG7L6lSpzBomaPvnQHaqIdDE=:uf+mhBWxWjTCWozdEyKGIzjPTPkVbkGzjSiMorMhPjo=;
-X-ME-Sender: <xms:GoEga48EINBuRn2O4PPOCwfw7waFMlwgqINcPD7MUXIpPr9mIC8yQg>
-    <xme:GoEga36waVoS4T9svywNv2pLrUx2tcAisRHVFcDfkQxobUZoIgZNKCFtL9HknpAEd
-    aUYIo52hKQbTdXzkIdidmoVoWOc0vGr4xRn3HT_FnIRhST7c6kmcg>
-X-ME-Received: <xmr:GoEgayZQGBRzoVhv0RevaUIafBcn5jx_NoTBAQgf7QXaKYO7O3QcHzDepTo_WQ>
-X-ME-Proxy-Cause: dmFkZTFP4QrNLD89jV+XBh/i6KtufxS4rVABawrmzsp61bgiuTVqXlLwPHISR2X2u0wCbA
-    F0v+SvEzHaT1wTYjLOGbijNIwSqlzdP0JDTTPsuvPXx91h/4dx1NNaLXtFIVX+Zo2AI5Ld
-    VEpSLzBvnGdFyT5qF0zk7EMLpjdv4Ax55mmTHK2Q2UzTGJpXCKQN+sIrPtQVqmAGl0BXzO
-    1L/DMshqm805euBC8aJvA3dDDzoWZ9HupoNZxfpitClimBAlI23WJK5LDSgtgSXyN3dTzY
-    ON3tagwoDiamBNkDd3PZBm0gNWmTi8+rmfqsRGRYPIdCNNkbM+bNNWkyVwAsB9yuwaTEoi
-    +JGkJnxOCMUglO3tU7q0zsYFhSktImZyP9zSFayw/KXZ7wjj6RddppSoLjNYe8ot0RDIj4
-    TLS+qSfPLq4cDp5W3gJjQ67/NAjUjsYr8+LGLS0xQjCY7KLmFgBW14wJo9pQIY+uzr6tSc
-    B28RhFDsgIQLhsEILnu/twD20/UkE4lQRIvM/6cUEPPYIZZl5BBNAH54CMg8xKPFb/9y8j
-    BMW9DJhv8MGKca4dE5FWQ1KnMbJO16LS6vqCgmpvPrUjyh4uPw/e/d5NLmhKxoFGRfPMZR
-    7d0JlXE/b1AhzrkijkLdM41I1l9Qw2lnUFf/iRPpHS5jFA14AlsTnCm5dNRQ
-X-ME-Proxy: <xmx:GoEgaxKu5lca48aGqAlt-K8ECRBeqlnA5bizKG5wos9POwVGbqnFNw>
-    <xmx:GoEga1jJYsIPKKhTd1--hUbpxiHkeruH7FhXKCMrvgOFlt-864RE2A>
-    <xmx:GoEga1wAo27vjrnaJfv3MontH9pGHEpcJ9uDgK9mHyKr1hlK8jmx7g>
-    <xmx:GoEga32g90mNLuJLs1X6NBjQtUZkZv9Noaz2FoosAkIgrP4aQTtL2A>
-    <xmx:GoEga9DGSFcTZHpKM2iaeT-ZZBCeV8To9tIEPEz2-vvWb-uZ2DGgqQhG>
-Feedback-ID: i03f14258:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 14 Dec 2026 18:51:51 -0500 (EST)
-Date: Mon, 14 Dec 2026 16:51:38 -0700
-From: Alex Williamson <alex@shazbot.org>
-To: "Danilo Krummrich" <dakr@kernel.org>
-Cc: "Simon Song" <xinmengs@nvidia.com>, <acourbot@nvidia.com>,
- <kvm@vger.kernel.org>, <rust-for-linux@vger.kernel.org>,
- <nova-gpu@lists.linux.dev>, <linux-pci@vger.kernel.org>, <jgg@nvidia.com>,
- <yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
- <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
- <alex.gaynor@gmail.com>, <boqun.feng@gmail.com>, <gary@garyguo.net>,
- <bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
- <aliceryhl@google.com>, <tmgross@umich.edu>, <jhubbard@nvidia.com>,
- <ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
- <kjaju@nvidia.com>, <alkumar@nvidia.com>, <ankita@nvidia.com>,
- <aniketa@nvidia.com>, <kwankhede@nvidia.com>, <targupta@nvidia.com>,
- <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
- <boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
- <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
- <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
- <peter@colberg.org>, "Liam R. Howlett" <liam@infradead.org>,
- <linux-mm@kvack.org>, "Lorenzo Stoakes" <ljs@kernel.org>, alex@shazbot.org
-Subject: Re: [PATCH v6 6/7] rust: vfio: add PCI variant driver abstractions
-Message-ID: <20261214165138.1eea88e0@shazbot.org>
-In-Reply-To: <DNHFDFAPNFQ3.A06BYZA8L3S4@kernel.org>
-References: <20261210154611.2648364-1-xinmengs@nvidia.com>
-	<20261210154611.2648364-7-xinmengs@nvidia.com>
-	<DNHFDFAPNFQ3.A06BYZA8L3S4@kernel.org>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	imf14.hostedemail.com;
+	dkim=pass header.d=kernel.dk header.s=google header.b=gu4QJXDK;
+	spf=pass (imf14.hostedemail.com: domain of axboe@kernel.dk designates 209.85.215.180 as permitted sender) smtp.mailfrom=axboe@kernel.dk;
+	dmarc=pass (policy=none) header.from=kernel.dk
+Received: by mail-pg1-f180.google.com with SMTP id 41be03b00d2f7-ce146f2b8f9so38977a12.2
+        for <linux-mm@kvack.org>; Mon, 14 Dec 2026 15:56:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernel.dk; s=google; t=1797292601; x=1797897401; darn=kvack.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=MmFcMy/h0otG2xKbRGaD64TfUH9BmySykucL2oWzMGM=;
+        b=gu4QJXDKRRFf/afE8NDMWri4n9s6GYah2uwgtJedu7L10OT5aaotQGqDjAY6rd3Sd8
+         kSk85gPRQanZK8KP7K9zJFGE8gXmPUK0Igm/oW4KSVHxC6MzUDl0qHHYWraDs5UbsGdU
+         opMSimrg0JOBv7wV9pC93UVAH8jLWqsD7NnVBTgHMiwu5sTGTo6iFsleTUdyfa5vf+D5
+         AxjXi73Q/ciU0EPgr5qqtr36EgQ6ICowtmuAsSZOh/qfFVD1ki9tlKnjOyUzhJEs4eeN
+         dvl4ADSAGH0OBynPKPlR92pUIfnJfxib9EIPm0ZCFYbeSbhChk4kZzBSutN+dbtKLtYA
+         DssQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797292601; x=1797897401;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=MmFcMy/h0otG2xKbRGaD64TfUH9BmySykucL2oWzMGM=;
+        b=Do6amk3I9oIjFxbRi31C45cNs+EgWwiMfqbOegOOROB0uMFg24YW4kvVenlz76gnyc
+         cN4erTTDDwkwZ/ef5hr/HuhQMYTVwTAnsurj3nbt6xTUgBPSN+YZI4PFe4MRFFP6/yJL
+         P04iSnOL8/QyZwrYVaImOh1puyYoRVF5ZWvYSTpAZJ10GIDlFU441sOBn49DVRmKaIiw
+         KdwFCDwyRrOoSXISgIMXoPjnxW93e4CiGoXTYbn8A2lsERMi1vw05nCftvD27S2zEcEH
+         Ctno6u03Y+9bQgdY86u6aygVFaW8rmAGrCN1IItyHH3q1G25EXXwBmOSp8ZHIToYdHAg
+         /G0w==
+X-Gm-Message-State: APuU4Z/IwYtnZ+BXEcs/eEqWTu7G+0YrKs76fKURFCXxmIaixWCIFFbA
+	jmyr2a7SACtWnncxENGCunW/aHdOQIf90MQkERVJp9z0lW59dNBAv2zVtKf/pURwZE0=
+X-Gm-Gg: AZFdTZd1MJ11Z6RPQu2cTZ8OtjtlB6VKqPcxUqKuDF41iWioN4VEFsF254QvOcdniUr
+	t4283ImKP+CTsl0N70cBLHiv1//Hen2kii4C02Cuz9w3ABz1PqlIpI0UNmPTAKkvv1ZTn2/c9/i
+	ueaCGq62EHJFihavy3J/kR6GDZvoE0fl4zixCF3q/xl8Ydut7hC9WFr6lH29Oubsc/8OIL4wuDd
+	9j6QT3pIfv6hafmrpxDqK2PwXwBoYC8Kt55wY0aHBiWjJzB0vXr64woh7T4VSNaY0trKm31h9FD
+	jTeQRuytkOi364sEmRukHTCOvjaQK42pEofFbAMjxjZ3FaGg/mvedgLJNsvsGOG3JgrV7Vt5AzM
+	xH7nqCY5Xdc9uHAO5AUdjHl04xFhnIcu6rIZXWe8HuIeHJ0cFLfUxXpgCivLNLx6QDsRWcry7sQ
+	7FYLBRszNfAfG7QoFh+KugOISWz4xO2IHMX2gQoiv4llbo+Xib6dOfAb37AJ9mlAh3Up950sGtb
+	9zRBSKPZKcZQ+q3bWuNmk7S3eXBSp6WFkJFx/YBWpAF3iC3CcCqev64YtPWu54pSO8hcg8Z1vIU
+	CRX+/+eSCyLddJmFvZKiRW7XZlowm6AbzzfdSnwQO2GfE8WyA6vhTK9hXj73H1mNUvoQlExVzsw
+	+rkuxrx1HcmThBLsL38l+blahhazQrc8JvFXtG97G9oteR2jm
+X-Received: by 2002:a05:6a20:c919:b0:3e2:7225:d14b with SMTP id adf61e73a8af0-423429f6beemr7171828637.72.1797292600548;
+        Mon, 14 Dec 2026 15:56:40 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3c5fa00ebsm149200a12.27.2026.12.14.15.56.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 15:56:40 -0800 (PST)
+From: Jens Axboe <axboe@kernel.dk>
+Date: Mon, 14 Dec 2026 16:56:40 -0700
+Subject: [PATCH v3] printk: Convert /dev/kmsg read to read_iter
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Stat-Signature: em99h5397cc753ef8s4gx3rsrrq7razz
+Message-Id: <20261214-nowait-printk-v3-1-e9662221de8a@kernel.dk>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WNyw6CMBQFf4V0bQ29IgVX/odx0cdVKqaQtlYN4
+ d9tcUNMXE5yZs5EPDqDnhyKiTiMxpvBJthtCqI6Ya9IjU5MoISaQcmpHZ7CBDo6Y0NPQUJZc8H
+ bmnGSnNHhxbyW3un8Zf+QN1QhR/KiMz4M7r0cRpZ3/9qRUUYVE2UDgkvdNscencX7VvcktyOs7
+ fbXhmQ3kilAXalK7df2PM8f8V/3C/oAAAA=
+X-Change-ID: 20261207-nowait-printk-2b2067a79617
+To: Petr Mladek <pmladek@suse.com>, John Ogness <john.ogness@linutronix.de>, 
+ Steven Rostedt <rostedt@goodmis.org>, 
+ Sergey Senozhatsky <senozhatsky@chromium.org>, 
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: linux-mm@kvack.org, Jens Axboe <axboe@kernel.dk>
+X-Mailer: b4 0.15.2
 X-Rspam-User:
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 12295100010
+X-Stat-Signature: eofqabsw9baowbio8m83w6xtwezor9pu
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_2 autolearn=ham autolearn_force=no
-	version=4.0.1
-X-Rspamd-Queue-Id: 9ECDE4000A
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1797292322-436405
-X-HE-Meta: U2FsdGVkX1/hIn94oG1euYh1l+I5dareAphTlggafo3ft4ajB0X6JANoJcibwu7x5EpFg+oaXEqCSWone2SV8FQopR+Xy8Jz4fWz0BiTa/3REVj3rMbWQaXAGm8tEIg/xfBW3Jsph2HLE8OsrQq4U5NgXomkOyoAOeM9rboJf49QN7E7+ap92fvPR7anmuWQZTW/EBtW+0BXNZUO2HAlUv6lhGRj1xxk7EIY96AnxCai7/4Mhq0aX3U/RzElzOKAwMITieR7VzxtRSfdZZWOnpwBVxXMOj9at+LxKWTcHV5utOMQkJEJ3vRph2uewtSfbWuglBnYMGhhfeBs1WXqKfMxyUb1ms3rP8FQowVmAP4xdd+M/rC9rjr13WvwHdoxiAyLJaAbR9zPhYSC1l4jFM7AXxdha8hjMaGro9gxhKwFSJuAFYgQDGzYK3T5l/yxEYjWHCn0nom7ZPIika+acruEZTLKKsXpqAGQaFO6S/9QQSUHmS1fqvIQeMKCbML0rJSFvk5hy0eEr321aYSBuGGtSqGcI5f4Xevj9ntoF09V0Qqc2gwnLbMCTpFSHmm6ue2xnEXkdJXRKQ2GvcTHsTovF6dPMUt3Xm8xqZHpXnlbo7F0i7sA557ykr+CsOmp1iJf6Ai0GeHKLJBVOJN1Pd5c94tZc/5btSmnd3m9F9S4qBbSYCsIaelNOLjbMDR8ftf7mjROhdkm4wFtHGpWXv2sOoxC30t+U0ZbVxU257QhIywpCad8kwLMuHl84XEadW9rLsGrQsVqqPPTtRv/Fkc/Ml/KCqIoSOZTIsA6X9PfBvXcYfAbOoQL7Sgc7WMs+6PCR5+lAZaG3tDAGjxdYGLBtLowW0tnv2ACd8dAnPUHvVRQpyO6vgGdRwHhbgNzDHF+qDUfTuTEi5rLn8zeJ22w5sF3RkCPR0QY7vdEm/dwhDMRF3a6JUKQ/ZZZsupz8qShJSlAD8Ob4Nl2DJR
- FSKqy4s/
- RotFx+a2cxEw8cSOeAYLxtmZbGaups0VOvnPNGRvww4bPmMLIIx9HqMvpB9wtyHO/EfrLoOsZPqvVbcQz8yYa5gK1j+KlOWd8k00Sn/+OTVbNbzLDGr15NJNYM0TakTJaMz/zL+xxllit1NACheFRuGjg4nKWP6xbp8Ch7mWrR3T8GPYqqgD/ByoGB4bhstSi32A2U2sXgNTJtjkbPsmh2waBSPJiaZqie7eL40gIVjd3T/otBa8BQ/QGb7ePZvSlGbglZWPosZzYduzDj7HH/tHG0HejXkAt5iBx/R6cWBbNxFwsjZHZVfhjfshXSvBy632pxWUgXK3RQ5WiiuSfDMdomSRRxi4+MYM1ls6km9c9nVE2mranZc8uKNQ2TN0CkrWryftz49sg0WwFKqVxOSUG0d80vXGvPheqtUjKlxSFZ5vhxmHYwGBHpU47ZfqxmPkyWP0Fk1tMfBIjN/LPCQ5qgAQ9WmHzNmX0to7xjDE1AWBr3zof//Z+Yk3JUakYo50C9wnTUAPnvXkb5daYfOHR8EDFErKZHaVwLsdcsNV28a3RQA8axfe7nqkEpiR5kKWxBo4xCJ5wS7fp0QiX8rxZ6/jXwZ6jwW519EdizPmqLQREfD4Iq1PQR/tXpoJQf3hhtN+DZun6XmQVEmN+C8VjhQJY6YKUMWO3K+JoKO9Uf4ik4RMMw4Wj1UqZk2P5LiGJI49f/4y0xmo=
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1797292601-839447
+X-HE-Meta: U2FsdGVkX1+yeVNIC4446GliNx60PghXXkhfBes6h22uw/2TwM7unkJeBTb3p0EtRCyXVvLA+UAKwp7Qh5jGH4hAf4WvGUBVwFgaCzB1cdexYFapSzT8pDmG4wdxxKSWQzvYZcmbB2374kBLS9DUbZO0h56nWkUvr99Wxy4lXwRQChC4B0l8LKqkMMWkQgbI1WqRD9XQxgc/pDXyG6qcCSLGuzioe+bCyy6IXY05tNhddZWnuVXma6Ii/F6JgJBTEAD75r/1SJsCMCbOu2QMNAO+4NLyRrP07dFSjLeOQl3ZZ2YkzjRb6vWOSZ1xLqruG3vz0RZc1HNQNlmDht9pjFNPQJXCQte5vaGBYXcxgqYSJzDoU/ANOcj2rujNRE062uL5X9O3ZhY5HBdxeLrySZcujQV9vD6weCKOCegKmvz5Tf369HbHer3drxliRGUk2CKmfVzbDVX90Z67cWmIo1Ttw216fcXQqKlKd06SLYpgzi7wsZAoRodW5600fU2/MD9z4LxE8ZtthIHQklbxMqbsE/n3qXQ+TPvxbzWe/tZa4hpESzaD2o/n3opszjUCOIEZ9Gt9YFpBZxWSIPwiu877Zg44R+JalxcMaWYETygkfzwVttZH1ecXV6tiDMCqnfuhj619M/d4CLZuYXeEQGsrfB1nPjRRNcUGFh6Ihi+0jVzgiHaTUwJ+t8jhFiIV6Npb/mzCrCu4fqU/f01LE9WnPOY9Cyk7DUNp4qlJeb/AxJCLCZpph4ypPWbxH38auhfLvX2dekg7cGta4W9o//IlMnvaARYd6pyoRKV0XrVfUHRC1qWf6URLhyxlUHsXe7zQwzCCvtzk6aIbV4wRMYmA8irPv1Ss3yxMGolyTi1S1md7+yg414aaPlUS/4DSHNzttFjfN/4BPd0hLE4anJKpwFDILykMgAA1PCK87TyA2DPy4IbQh2HHXWVtpfuZy99VTE66fnWX6sIcbxh
+ iDYzrAE/
+ 9iiN/jTxk57oE5SGuctoBwsGb18O9Umdy4K5NfkWZs850y3d+zOhOMPuemT3dsxPZkcMmyL7/nX7qicRT+9DztBZuHl48M2+zJO6MMe3jjrOQzEw2wRgyPk2mOwTGLcsLVGFwTa87+V1Yl9bBqS6mKzMV3zBK9YpIdtuj7WX6gnTLfQ4ylt58WNw2dPStO7cJy5Q+QkOPHyM9H/Q5gMYhCyugPkv7PlvYtbNeP16bNqKdCJMHzl9um69EnyrVs1ZLBoh7BUaOY2luCkdIbfuIfyVg2Jjk4iK5zm0ZYedxj9W6PciB7Mq+ktctMlZF2oIJUZvlHRmKIau8r1EtlKGr4UDJrSQfglS2TFwoHqx8F2Rpcwlv7LvCcZ/cgcQATStJDhd+I5a+9GU6u/s5KLNeuIJBaOULLuyxtvqOay4XBMmSqIMoYCdwtytgZVYB7fk+07HszqQxOYqV1D8rLnKUSCCeO0HaDoe1xHK7vqsqrCjJddMtEo+xHEByYcs95J0j8ncWpRmU165fNJdPjB4PXVGKMWWlnWce+zowz2v5NIv/asoOQHtjKgN95d4rz2YX8rQS34xNgm27zd3TiH+FJTfx8TkOkVA80DMSBWhkXF5ZMusZqO0CGUs+diJvypdOSJ1gpwEZu9v4hqDcRhII8lwHSEj02mBRnPBlzI+JRghDPdWdMG5Rk/ZlzTpZqT7B6Ak/+WPtBW1HH4SqA7rHMy28Q5VldrZKmAGadJiDM3edscBj+oEmPyKH4LHTF0YtXs7eYK6vX4e2wMtVb7YTKMKcUr7AWq6T2cFo9B65GeRkKoF6sPYTJqexyvRk6Ip0eoUDDnU98jS8FKyc4kpTRr7SUpExUmtGTfC1XKDBjO5uObv7bdQSoJKBxV6IR4XiOfHF
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -169,87 +128,184 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 11 Dec 2026 00:01:22 +0100
-"Danilo Krummrich" <dakr@kernel.org> wrote:
+/dev/kmsg reads go through ->read, which can't be told about
+IOCB_NOWAIT, so io_uring has to hand every read of a blocking /dev/kmsg
+fd to io-wq. Convert it to read_iter and treat IOCB_NOWAIT like
+O_NONBLOCK. The write side is already iter based.
 
-> On Thu Dec 10, 2026 at 4:46 PM CET, Simon Song wrote:
-> > +impl<'a, T: Operations> Registration<'a, T> {
-> > +    /// Allocate a VFIO PCI device for `pdev` and register it with its callback data.
-> > +    ///
-> > +    /// Initialization fails with [`EINVAL`] if the PCI driver bound to `pdev` does not manage
-> > +    /// DMA ownership, or if it provides an SR-IOV configuration callback, which this abstraction
-> > +    /// does not support.
-> > +    ///
-> > +    /// # Safety
-> > +    ///
-> > +    /// The returned initializer must be run with `pdev`'s device lock held on the current  
-> 
-> We can avoid this safety requirement, see below.
-> 
-> > +    /// thread. If initialization succeeds, the `Registration` must remain in the bus device
-> > +    /// private data of the driver bound to `pdev` and be dropped with that lock held, during
-> > +    /// unbind or probe failure. It must not be leaked. Discarding the initializer without
-> > +    /// running it is permitted.  
-> 
-> Please drop " Discarding the initializer without running it is permitted.", it
-> is not a safety requirement.
-> 
-> > +    pub unsafe fn new<E>(
-> > +        pdev: &'a pci::Device<device::Core<'_>>,  
-> 
-> If we name this lifetime we can use it to constrain the initializer.
-> 
-> > +        reg_data: impl PinInit<T::RegistrationData<'a>, E>,
-> > +    ) -> impl PinInit<Self, Error>
-> > +    where
-> > +        Error: From<E>,
-> > +    {
-> > +        // Capture the bound reference without retaining `Core`'s callback brand. Running the
-> > +        // initializer still requires the lock stated in the safety contract.
-> > +        let pdev: &'a pci::Device<device::Bound> = pdev;  
-> 
-> This is not needed, as we can capture the pci::Device<Core<'_>> in the
-> initializer.
-> 
-> With the diff below applied, this looks good to me!
-> 
-> diff --git a/rust/kernel/vfio/pci.rs b/rust/kernel/vfio/pci.rs
-> index 9da50b191a83..1915a482a3d2 100644
-> --- a/rust/kernel/vfio/pci.rs
-> +++ b/rust/kernel/vfio/pci.rs
-> @@ -853,22 +853,17 @@ impl<'a, T: Operations> Registration<'a, T> {
->      ///
->      /// # Safety
->      ///
-> -    /// The returned initializer must be run with `pdev`'s device lock held on the current
-> -    /// thread. If initialization succeeds, the `Registration` must remain in the bus device
-> -    /// private data of the driver bound to `pdev` and be dropped with that lock held, during
-> -    /// unbind or probe failure. It must not be leaked. Discarding the initializer without
-> -    /// running it is permitted.
-> -    pub unsafe fn new<E>(
-> -        pdev: &'a pci::Device<device::Core<'_>>,
-> -        reg_data: impl PinInit<T::RegistrationData<'a>, E>,
-> -    ) -> impl PinInit<Self, Error>
-> +    /// If initialization succeeds, the `Registration` must remain in the bus device private data of
-> +    /// the driver bound to `pdev` and be dropped with that lock held, during unbind or probe
-> +    /// failure. It must not be leaked.
-> +    pub unsafe fn new<'core, E, I>(
-> +        pdev: &'a pci::Device<device::Core<'core>>,
-> +        reg_data: I,
-> +    ) -> impl PinInit<Self, Error> + use<'a, 'core, E, I, T>
->      where
-> +        I: PinInit<T::RegistrationData<'a>, E>,
->          Error: From<E>,
->      {
-> -        // Capture the bound reference without retaining `Core`'s callback brand. Running the
-> -        // initializer still requires the lock stated in the safety contract.
-> -        let pdev: &'a pci::Device<device::Bound> = pdev;
-> -
->          try_pin_init!(Self {
->              dev: {
->                  if !pdev.driver_has_managed_dma() || pdev.driver_has_sriov_configure() {
+A blocking reader holds user->lock while it waits for the next record,
+so a nonblocking read of the same file waits behind it. Drop the lock
+before waiting and retake it once there's a record, like syslog_print()
+does. The lock is then only held while a record is formatted and copied.
 
-Preemptive for v7 with these changes:
+The record is copied to userspace with the lock held, and that copy can
+fault. Do the copy with page faults disabled, and if it comes up short,
+drop the lock, fault the buffer in and start over. A read that fails
+with -EFAULT no longer consumes the record.
 
-Acked-by: Alex Williamson <alex@shazbot.org>
+With that, the lock is never held while waiting for a record or over a
+page fault, and an IOCB_NOWAIT read takes it like any other read rather
+than failing with -EAGAIN if it's contended. poll doesn't know about
+the lock, so a read that fails on it would have nothing to wake it up
+again.
+
+Set FMODE_NOWAIT for /dev/kmsg in the mem device table, like /dev/random.
+
+Cc: Petr Mladek <pmladek@suse.com>
+Cc: John Ogness <john.ogness@linutronix.de>
+Cc: Steven Rostedt <rostedt@goodmis.org>
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>
+Cc: linux-mm@kvack.org
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
+---
+Changes in v3:
+- Take user->lock for IOCB_NOWAIT too, rather than trylock it and wake
+  log_wait on unlock. The lock is no longer held while waiting for a
+  record, and the copy of one is now done with page faults disabled,
+  so it's not held over a fault either (Sashiko)
+- Note that the last part goes beyond what I said in my reply to the v2
+  review, which was to just take the lock. A reader could still hold
+  it over a page fault for the copy, hence that's handled too
+- Link to v2: https://patch.msgid.link/20261209-nowait-printk-v2-1-8b1c2ed4c4c5@kernel.dk
+
+Changes in v2:
+- Don't hold user->lock while a blocking reader waits for a record
+- Only trylock for IOCB_NOWAIT, and have the lock holder wake log_wait if
+  a trylock failed, so -EAGAIN isn't left without a wakeup (Sashiko)
+- Link to v1: https://patch.msgid.link/20261207-nowait-printk-v1-1-c1a082a7bd98@kernel.dk
+---
+ kernel/printk/printk.c | 59 ++++++++++++++++++++++++++++++++++----------------
+ mm/char-mem.c          |  2 +-
+ 2 files changed, 41 insertions(+), 20 deletions(-)
+
+diff --git a/kernel/printk/printk.c b/kernel/printk/printk.c
+index 5dbcf8a9909b..9bf06197d27f 100644
+--- a/kernel/printk/printk.c
++++ b/kernel/printk/printk.c
+@@ -798,25 +798,36 @@ static ssize_t devkmsg_write(struct kiocb *iocb, struct iov_iter *from)
+ 	return ret;
+ }
+ 
+-static ssize_t devkmsg_read(struct file *file, char __user *buf,
+-			    size_t count, loff_t *ppos)
++static ssize_t devkmsg_read(struct kiocb *iocb, struct iov_iter *to)
+ {
++	struct file *file = iocb->ki_filp;
+ 	struct devkmsg_user *user = file->private_data;
+ 	char *outbuf = &user->pbufs.outbuf[0];
+ 	struct printk_message pmsg = {
+ 		.pbufs = &user->pbufs,
+ 	};
++	size_t copied;
+ 	ssize_t ret;
+ 
+-	ret = mutex_lock_interruptible(&user->lock);
+-	if (ret)
+-		return ret;
++again:
++	/*
++	 * IOCB_NOWAIT takes the lock as well. Nobody holds it while waiting
++	 * for a record, or over a page fault for the copy of one. Not
++	 * interruptibly, as pending task_work isn't a reason to fail a
++	 * nonblocking read.
++	 */
++	if (iocb->ki_flags & IOCB_NOWAIT) {
++		mutex_lock(&user->lock);
++	} else {
++		ret = mutex_lock_interruptible(&user->lock);
++		if (ret)
++			return ret;
++	}
+ 
+ 	if (!printk_get_next_message(&pmsg, atomic64_read(&user->seq), true, false)) {
+-		if (file->f_flags & O_NONBLOCK) {
+-			ret = -EAGAIN;
+-			goto out;
+-		}
++		mutex_unlock(&user->lock);
++		if (file->f_flags & O_NONBLOCK || iocb->ki_flags & IOCB_NOWAIT)
++			return -EAGAIN;
+ 
+ 		/*
+ 		 * Guarantee this task is visible on the waitqueue before
+@@ -829,10 +840,11 @@ static ssize_t devkmsg_read(struct file *file, char __user *buf,
+ 		 * This pairs with __wake_up_klogd:A.
+ 		 */
+ 		ret = wait_event_interruptible(log_wait,
+-				printk_get_next_message(&pmsg, atomic64_read(&user->seq), true,
+-							false)); /* LMM(devkmsg_read:A) */
++				prb_read_valid(prb, atomic64_read(&user->seq),
++					       NULL)); /* LMM(devkmsg_read:A) */
+ 		if (ret)
+-			goto out;
++			return ret;
++		goto again;
+ 	}
+ 
+ 	if (pmsg.dropped) {
+@@ -842,17 +854,26 @@ static ssize_t devkmsg_read(struct file *file, char __user *buf,
+ 		goto out;
+ 	}
+ 
+-	atomic64_set(&user->seq, pmsg.seq + 1);
+-
+-	if (pmsg.outbuf_len > count) {
++	if (pmsg.outbuf_len > iov_iter_count(to)) {
++		atomic64_set(&user->seq, pmsg.seq + 1);
+ 		ret = -EINVAL;
+ 		goto out;
+ 	}
+ 
+-	if (copy_to_user(buf, outbuf, pmsg.outbuf_len)) {
+-		ret = -EFAULT;
+-		goto out;
++	/* the lock is never held over a page fault */
++	pagefault_disable();
++	copied = copy_to_iter(outbuf, pmsg.outbuf_len, to);
++	pagefault_enable();
++	if (copied != pmsg.outbuf_len) {
++		iov_iter_revert(to, copied);
++		mutex_unlock(&user->lock);
++		/* fault the buffer in without the lock, and start over */
++		if (fault_in_iov_iter_writeable(to, pmsg.outbuf_len))
++			return -EFAULT;
++		goto again;
+ 	}
++
++	atomic64_set(&user->seq, pmsg.seq + 1);
+ 	ret = pmsg.outbuf_len;
+ out:
+ 	mutex_unlock(&user->lock);
+@@ -961,7 +982,7 @@ static int devkmsg_release(struct inode *inode, struct file *file)
+ 
+ const struct file_operations kmsg_fops = {
+ 	.open = devkmsg_open,
+-	.read = devkmsg_read,
++	.read_iter = devkmsg_read,
+ 	.write_iter = devkmsg_write,
+ 	.llseek = devkmsg_llseek,
+ 	.poll = devkmsg_poll,
+diff --git a/mm/char-mem.c b/mm/char-mem.c
+index 53ce0034a4c1..f761470939e5 100644
+--- a/mm/char-mem.c
++++ b/mm/char-mem.c
+@@ -701,7 +701,7 @@ static const struct memdev {
+ 	[8] = { "random", &random_fops, FMODE_NOWAIT, 0666 },
+ 	[9] = { "urandom", &urandom_fops, FMODE_NOWAIT, 0666 },
+ #ifdef CONFIG_PRINTK
+-	[11] = { "kmsg", &kmsg_fops, 0, 0644 },
++	[11] = { "kmsg", &kmsg_fops, FMODE_NOWAIT, 0644 },
+ #endif
+ };
+ 
+
+---
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+change-id: 20261207-nowait-printk-2b2067a79617
+
+Best regards,
+--  
+Jens Axboe
+
 
