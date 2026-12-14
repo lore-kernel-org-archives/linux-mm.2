@@ -1,151 +1,150 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id AB7CD606A321
-	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 19:35:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 75961606A31F
+	for <linux-mm@archiver.kernel.org>; Mon, 14 Dec 2026 19:36:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G07XwVA9
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QuUthg0b
 Received: by kanga.kvack.org (Postfix)
-	id 76C686B05B6; Mon, 14 Dec 2026 14:35:14 -0500 (EST)
+	id 378586B00EF; Mon, 14 Dec 2026 14:36:29 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7448A6B05B7; Mon, 14 Dec 2026 14:35:14 -0500 (EST)
+	id 34F756B05B1; Mon, 14 Dec 2026 14:36:29 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 65A476B05B8; Mon, 14 Dec 2026 14:35:14 -0500 (EST)
+	id 2664E6B05B2; Mon, 14 Dec 2026 14:36:29 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 8DE0E6B05B6
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 14:35:13 -0500 (EST)
-Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id F2CA9160E61
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 19:35:12 +0000 (UTC)
-X-FDA: 85543592064.24.10E1B47
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf05.hostedemail.com (Postfix) with ESMTP id 1AF4810000B
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 19:35:11 +0000 (UTC)
-Authentication-Results: imf05.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=G07XwVA9;
-	spf=pass (imf05.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797276911;
-	b=rXMoP8+6O3cbIsyjmTb9caBKGATEcO+7m9JZwPK27VuA0nv+HeyXT7VbmAkZjBr4svijlb
-	tHn/PiV4ftrnmRTjrXxuzqnOCySuN1qpvdXz2Q3xBleq0Yy0cCD4EbJbDF+/WpPVvns43N
-	Vjh5Aq/Pd8epCZWjGed3cDMwSoUBhes=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797276911;
+	by kanga.kvack.org (Postfix) with ESMTP id E75B26B00EF
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 14:36:28 -0500 (EST)
+Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 47EBD1C35C1
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 19:36:28 +0000 (UTC)
+X-FDA: 85543595256.03.D9DF072
+Received: from mail-ot1-f45.google.com (mail-ot1-f45.google.com [209.85.210.45])
+	by imf11.hostedemail.com (Postfix) with ESMTP id 3EEC54000D
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 19:36:26 +0000 (UTC)
+Authentication-Results: imf11.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=QuUthg0b;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf11.hostedemail.com: domain of ryabinin.a.a@gmail.com designates 209.85.210.45 as permitted sender) smtp.mailfrom=ryabinin.a.a@gmail.com
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1797276986;
+	b=F5NpZwjJE5j1p9O2ak1r2mmNNR7zqbDRMdedcQ4Mf2CUjb5zc7kb/CmMUYCqLpNwYVP2ri
+	wwc6eAZhgcu3WuzlBBIQGg1VssXFo5rHW7aDLnTbcxK5OcHtvpFgvzHguPdNztW4HY2wK4
+	PBECWFvkQckaYocp1v8GpikdOdzwLXM=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1797276986;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=LuRCviUNCrCBd/P5QAdE6L+W2g5CQBhzM57n0vec1Kw=;
-	b=D4w4yiiAcPLbHPU4tzxZ8BTOnfRxwGdi84YkjmZ0kN1qbJKCc/rHf7BuBeQKQ2WcoI+yx2
-	hnlphIgZjumc0Yh/JMo7aravr8U5PogDUwnf6qa0XMNInnYarvOkuGurmOMB+0sk6lK5tC
-	0yeIRjcR84N+3cTJ2T+FrocSreRnt14=
-ARC-Authentication-Results: i=1;
-	imf05.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=G07XwVA9;
-	spf=pass (imf05.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 5239D44171;
-	Mon, 14 Dec 2026 19:35:10 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5A7B1F01567;
-	Mon, 14 Dec 2026 19:35:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797276910;
-	bh=LuRCviUNCrCBd/P5QAdE6L+W2g5CQBhzM57n0vec1Kw=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=G07XwVA9fDo2n5xgDocgtVvjiBGs24+v97bSwgsFk/4+g52lUxdNjY82fNKQB1+i+
-	 T+P2cMJuN2eBgRHUDcx2x0Fe5DS1Vtz5VzFx0Wx15MENlHrvJdhExOvaLIC8UCbGRD
-	 paKYYPilL3224XTxW36ied/ZoUcRPC0mZRVg5r2LAz8KrPzyXLXt0Z5En3g1mGxuJu
-	 R6RlFGCHQn+ZizT5PWq9gur+kYizckghvpGo7TzQyFQ7YhixC5zD0gBM6OTGEk4Bc4
-	 rss/1Op90NFxaXBUHb5U5NeMpfvSQvPnWU+0vrHhmh2d3qmofVu3KDUjLzq9njt/ig
-	 hK/ycVnKMZGaw==
-Message-ID: <0f86e4c8-4c40-46f8-a161-ff0ec27b813e@kernel.org>
-Date: Mon, 14 Dec 2026 20:35:02 +0100
+	bh=R+kPIQQFkwRB7f8VEXj9CFPgNdkfPkABH+illACYKik=;
+	b=8j+R/DoBCbRpmonze/afQit4ANaYfHHfK+P4pjEnLxAqsHt53tqwPagRorahhefvFs32BO
+	FWDpkunW/TijPOQcW/ohK7X6IXGZzOavi8WSLZ2C3H18D8ZrRbzyRlK1UXS22yqb2dxx58
+	fdOSg7RSkwjTsrfKUDQY+WeQZMfD8mk=
+ARC-Authentication-Results: i=2;
+	imf11.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=QuUthg0b;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf11.hostedemail.com: domain of ryabinin.a.a@gmail.com designates 209.85.210.45 as permitted sender) smtp.mailfrom=ryabinin.a.a@gmail.com
+Received: by mail-ot1-f45.google.com with SMTP id 46e09a7af769-8643ef9bbc5so561144a34.0
+        for <linux-mm@kvack.org>; Mon, 14 Dec 2026 11:36:26 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797276985; cv=none;
+        d=google.com; s=arc-20260327;
+        b=bzafMF/evKCB7bi3k/DdvKjJqDXGLg0L+uLjLQHTr5GP4LRq5bPOeGjy/wyMw7x1h3
+         TG1LNd0zOKKvmRGAA6t3Oskgxr7vPeqprHXZFI6JZrwB0I8yy6QfskwvoTb71LZDW118
+         WdxyQ6vF2bpteVQsrkeyjDzmrul91OIC2GoQiSJE6QWI+MTKspPTiZJS6sAw3O4xZsL6
+         T3Fhz/np8CFkCT+MQ/pkET4kZlQ/jRNJZZhFPexePz5SrCYa6DIShmMDHa4dlhUh/1am
+         uPVUnMNttWfimoXZXcP+AYGCPh7AXIfi1Ul8qf9o/fvJQmfmB0B+rb6Wk9l7Ort8zU9d
+         OL1Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date
+         :mime-version:references:in-reply-to:from:dkim-signature;
+        bh=R+kPIQQFkwRB7f8VEXj9CFPgNdkfPkABH+illACYKik=;
+        fh=ROIhsU2efAZwGCvkm1A87ZitngjG3ud73cyJbKs3ae8=;
+        b=dQhgVIDNom773f4s0u14rbm4BJkIwkqfXpDP8eJRRpac9QUoQD62gT+TO3c3HJ5F7S
+         AlbmN2sJFRX5wgZNBDpW+W1towYf1QLSDFZBsE1NHrbRzJ22FBbab0cDPxVLnwX3CpIB
+         We7RTW7nqCoItlM7dWnVAshY+E19P8piwOx2lKiYYTbA9GfhzEMTu2rGN3hqsPZkwo4L
+         g5BY2ioDfiA1S25P6J/2vd8424tIyAFRpbBIgqyR6wlx2b2FIBprsm0hgoevih1RJ8r8
+         Q+qIqUU4YJu2h7W20EFkMo9mAgQzVIOB84lDnHiypSa56H26Npbfe66aIUY+LAVhGHsw
+         hayg==;
+        darn=kvack.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797276985; x=1797881785; darn=kvack.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:mime-version:references:in-reply-to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=R+kPIQQFkwRB7f8VEXj9CFPgNdkfPkABH+illACYKik=;
+        b=QuUthg0byX9mpP6UNMQL3CKE1j+Earq7Cot3QU1laV+3ATg6c+9mYOWbs0tWPAd2F0
+         8CV++ExXhfSxf2EnH7P0fM+5Nd63+6zWjfSus8tcs2YVEB6wRWoLArBIS3yLeNiehaFx
+         xPjitb6j/M2njPQrGuXa371X1SvSQz1JObGPrIeX3m3C6hZXE5EipeZLukWc0IQt2LoV
+         w9h9fadBPHlDkvZID0FGolU7OjW3jip+bo1RJeNhkPvbjDxaanMPedFTWi0cpAv4gpW7
+         kKP3SPDfdaoyp01GDB3TVG9ZIjv+Zb+A8EWaQnQZzKAZOTWCTMzPC3xEdugS7wG2n90T
+         9yow==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797276985; x=1797881785;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:mime-version:references:in-reply-to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=R+kPIQQFkwRB7f8VEXj9CFPgNdkfPkABH+illACYKik=;
+        b=urF05glMezVVysw+3v0U5UaqeTeuk+1xOsbIkjUUBbwHT7ErNBsCe+llfrY6URaC5x
+         jx5pnvg2POTAiyeHQSOjMmV5GIIh3K2e9JECGFpg5+pX2pBe62nrcx5kGyMY4SrQOjoo
+         6PrEkyc/iwWIl/KnxGPYkfu/LXS12M/kc6M8omYuVhYPyfA271qc0Pds4Y9CHjVVmpbS
+         9xEaE6PDM9muYCqAcZn/4ly2ppMydJ1LfIeGE9+CBEqzJzvhXNWeiv/EJlUCLDtXyOIx
+         3DGSz6thRe7pfBohllpM4CjF+MQJpf24+jO5WtAXeR3HSq5huoEJy0eY2MaRg9pEhnWC
+         Ed+A==
+X-Forwarded-Encrypted: i=1; AL+hErHBris/mv5uQmiBlZpcszuhPqiie82u/H0J6ia1ncNuASSBOjdsZ44kUhUzmN1fBsQ/8C0iSIxC8g==@kvack.org
+X-Gm-Message-State: APuU4Z8wH70T39kXZDbnHB8t7q6Lq0Qh5eN4R60MmQ2/zPJ/IcKL0KzT
+	nUN2w2ReojUqnbiQ2QniajAAno/2fMH/hvKv30f8JancTXGI4GxNAYgtoRJvv2af77NMJciPR5O
+	RYnpR6IgyY1Cnh6Zp+COluKeVHyaso5Y=
+X-Gm-Gg: AZFdTZdqZf+TBLGpNamRR8WTc/HR+wLvFKKfUBD/u2BZXYeRST7N4sAQLXkKKZDhCyI
+	nYsKxVmpivaxLoamJZsYaLJ237cy/2fuQGSECGaAPMPBGaNIxAjT8no4dFi1U603QbbzFScli+z
+	446flHMtAnOl83ILBFfKm+S9LSucUkwez9r7NLhp1qZGcd26h/HlCrRQjOoKNazxgIFaUbPLxyF
+	l3tLWlKYQzm5es0t5BYwGuIC6BaBpeKM91pLE7SVgygyknhqcDbwKkEA0rBWphixMx/5ReZqdXl
+	KS4FeGFH+o3Ukrxy7GPvPmN9CvlBjgtsRjgICwG0wBaVwnjV0sTDlGBm6yDvM2ipcq0JhPYSXbf
+	UesnAXJkbQs8pbDGq4qzk0VHuNfYLtdgikTaAGO4rauLOuo4hktJvgsqm
+X-Received: by 2002:a4a:d667:0:b0:71a:ef18:ef3 with SMTP id
+ 006d021491bc7-71c5b1142ecmr10269566eaf.0.1797276985058; Mon, 14 Dec 2026
+ 11:36:25 -0800 (PST)
+Received: from 95991385052 named unknown by gmailapi.google.com with HTTPREST;
+ Mon, 14 Dec 2026 11:36:23 -0800
+From: Andrey Ryabinin <ryabinin.a.a@gmail.com>
+In-Reply-To: <20261211-kasan-poison-pages-v2-2-8f41913b6705@google.com>
+References: <20261211-kasan-poison-pages-v2-0-8f41913b6705@google.com> <20261211-kasan-poison-pages-v2-2-8f41913b6705@google.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v1 03/14] mm: synchronize pending TLB flushes before
- installing page tables
-To: Ryan Roberts <ryan.roberts@arm.com>,
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
- Mark Rutland <mark.rutland@arm.com>,
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>, Nick Piggin <npiggin@gmail.com>,
- Peter Zijlstra <peterz@infradead.org>, "Liam R. Howlett"
- <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
- Lorenzo Stoakes <ljs@kernel.org>, Dev Jain <dev.jain@arm.com>,
- Linu Cherian <linu.cherian@arm.com>
-Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-mm@kvack.org, stable@vger.kernel.org
-References: <20261214164156.176202-1-ryan.roberts@arm.com>
- <20261214164156.176202-4-ryan.roberts@arm.com>
- <aa672b22-ca2e-433d-a162-f13361217184@kernel.org>
- <abac76c8-958a-45c0-948d-717501933bf7@arm.com>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <abac76c8-958a-45c0-948d-717501933bf7@arm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Date: Mon, 14 Dec 2026 11:36:23 -0800
+X-Gm-Features: Aa3M54o8v_CzWAGnZz1AJxmj79QpxLGzk0WoYEA4vJ882s7Vbs75xQ8PLLPF8SE
+Message-ID: <CAPAsAGyvbT0H2FuKG1atfNxiW2nHAET+YRcnSP_rv+sDrCGBGw@mail.gmail.com>
+Subject: Re: [PATCH v2 2/4] kasan: add page-granularity (un)poison helpers
+To: =?UTF-8?Q?Pierre=2DCl=C3=A9ment_Tosi?= <ptosi@google.com>, 
+	Alexander Potapenko <glider@google.com>, Andrey Konovalov <andreyknvl@gmail.com>, 
+	Dmitry Vyukov <dvyukov@google.com>, Vincenzo Frascino <vincenzo.frascino@arm.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
+	Brendan Jackman <brendan.jackman@linux.dev>, Johannes Weiner <hannes@cmpxchg.org>, Zi Yan <ziy@nvidia.com>, 
+	Harry Yoo <harry@kernel.org>
+Cc: Catalin Marinas <catalin.marinas@arm.com>, Dev Jain <dev.jain@arm.com>, 
+	Jeff Xu <jeffxu@chromium.org>, Ryan Roberts <ryan.roberts@arm.com>, kasan-dev@googlegroups.com, 
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Rspamd-Queue-Id: 3EEC54000D
+X-Stat-Signature: hpfj4adwikbqew1ee5wm5m78ft56bmnb
 X-Rspam-User:
-X-Rspamd-Queue-Id: 1AF4810000B
-X-Rspamd-Server: rspam03
-X-Stat-Signature: 4pg6tcauskgaso5adftuh5b7tonqzqt6
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
-X-HE-Tag: 1797276911-34381
-X-HE-Meta: U2FsdGVkX1/9Haf2nicfMgB/UguBWnAfQM3FMtMqM+kvWJcRkv37a0GOYYQYu2n1/bOWMjdBwXONW4CyVQ8mLHs1OWs6SrcncOmwG8O0YGU0n0KdIwDrXioF5uLkXlC2+IdBQl/2w0IDhTBSyxa0T7yCBMv78/jW71SVPDpeSLSi4uyyNk5Y44pO40Kgx7JF75C18+zj/KO0/K8+cdDY3X+hXjTMsBkT+SWwqYiQ12vvVvgVlmZ0NFy3dpRxzw/1Ts5yCefWj7hz7rTZzTvlws7a0N1XEZEhQKPlAc8WWP+kbnMJ/5jFXqFjv8KY1zlBq88f5VHgHrkbZm8oW/0B+tsZwx76Yu7FHqw5cHwog1e14ajfuRJH62NsBmFSsQIs4XsydDpcKjaCUguVc8M2a0RhT1aOSOq8fqYQgiIh5ppF+Q3euEJJk86h9uADcwYPwZYFXOhJqfqtysxqZjjSy9atY0qS9OKoBHtMRggM/lM2SSWp3ts/6sJWnPznSFTHEoS4aieh7DRLIKbLINCcXIIojXrI7D8Kj816p2imWRCfUKhtDlJXZ/V8DFB5SE0B46oNGA71jRhJrxwc7RaYfhSNQ+U6fxfJr8oqi+1+qVmqeAp+K1d1CAp4Ue70WZ4pZTGQ/SaQ8uUgf2PaP1h3Ib49K+fG+/+MhHUwIcnD+IfFh9D9ZgJuaP+lppGvAB81zNp/rsMEhhitjUCNDivveL7D4k6Wcd99nLQ2wGf5dbOJgRSFJyczm2FHWnCLmj7tiIxklDFisSX4YAEKH7XvFSQtFkQmRKBONO3Vn5oWbvZJZkybyZDQo9j0v571xOxIPwbCoU0DRWArNSWleny6XxECnaBzUsRH8vEcA9eIaJWwdZHWoVILatm+uipFXyIMNe0hd5cTxMfZ87VgBKFoFLcUkxmmk9Myu+y2/ewb515+tRpQsq92APgX50++NL+G7Bb1Xr4X1ackMnUvbDI
- 4GzZnist
- 4fI+EaOQscgkSF6M4JnNkZndP4yGRaWGWwrnE/LrOGQPQQbBnZsohoSE1vDNHmu+xpgQi6ikXXM08V3EHsqFKchxdddSOvzahfGsLhu0XFuCo74H7UDUC/WS96ukMaLpw0pC22MOTswHuOmrV/Cd6Z54ayIz8X3YTtdwVMNaz5MxtbAYR8sKR7wSLneDwkrt/HCgcQIEQy4i9+XM/Uea1nXFNi8mIbey/S9tSmIb/Xtfa7W6pPG51cKiDI8JrTpDu9FhdHGO44h48SauJ+xL6cwgT9dLQSO7GP/U157sBKyQ6HBtgZzMhAfa99NCTJziF5I9k4KSdSxsZtB6wOEh983ErMZrdQWrelFBu+E/RS4oJ0YBzh336YdC4Gx49BtvN+qURpSzjc36kRmW0zCCSfZ7fRAK6XWlwZHTPIVaFP2aOvzGJ/jMp2MfE29/RXjXv3itOiHIVgfn9Exv4u0PJhNcVOcrIIAKdPFFbaEiY1JVwZL/HwqPM1AlCi/w2dQeyOnq2CZgTAUR1M8zN4mTip7WwmsZR1F7TP6kj6TMG+VXkLX9pDfTUGqbCWCAyn0EwLImn
+X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1797276986-515866
+X-HE-Meta: U2FsdGVkX19UUxfja7HzPxrPT8YefRVJjZPDbV7by2WXG9r3M6sbfko8ke2hGNb8h9LLMDh7cPBUO462J9kfcXMcOLaUGpEDuIDqbEknQxg7hPBr3mMGAM6S+wr0WLy3iWw7SDFyRRu8ZoO/X7PsVXdrqsPD7kLRncfEOMjcM6jPYq5ckwNL/8Q4vgH4EfhtUXqwev2XgMYuUtC7/AjlL9WtWq3bcpmUf81a6KFxr4xPFwpFYFH2sJnzMmEPkcYUS1S3e7SF35BK1t7VeMrlG8mLGvukKIxTqlRIYya2aqPNdSUB/ZfvVYjTgYAC1cS0Qa8lrCY21E68XFnLUxSqC/UZ+EpLbPcgLaT8mH+/Iv2F742IjsvfRsXH1shUW7+zRGENhqNxd5N3us/BmDtRVlXoqZLLoPvP+9BQ+qUUCi4lxfqTQvVfm1xK4T6n1FpTN4KWi7IXkxc8nW+syPUIxSNnrhW0A3LoI8jSWruh2Tnb/7/Rh5s1KmfwaNrApuDc8Cg2Cv65Le2Gi5qZ5oU/rNL39P+M8Lu+iqDmxy0hEc+EB7PlLp5fDjsQqbdQBkQYW6nJ2IKPbtmrESle9HMJttIHPlQrv3zqvb6HDPqlajAcCWpWIrPHend9h8nJ9WUBf8rLJdf8Nhh6bzpPATvXtqhjjO/eUkI70Rn0KTR1JOfVRMHraTlDVcYMGIwRir/Gt8HDb/PbDDBHL3wAzYDaJZB9X7Rw84GTZoF11fBhPdTibUt5hOr3sFssHZW+Gj3HbJSDt+wgT60XK2zJHjYRB5EjOuAqc1W42jUIYBHC3zPQxJK//iX0tU8ke66ywjqopH8t2MZTPnXsc5haLqNFzOsDNUEvT94EO0TzR9peQr0PwHCsjl6R9a0rvCUidpSxl/L+L6S1RIWcQNm3Bllkt/PTjzCgnAk2mle/dXaxxSEXUyTbRquPqajm8O1BVHBbfH1A7FUPdSErz3h/Hzo
+ FaCMC1Bb
+ lWV6rqmsppKnW8yvoXaVdU2w/JoWazq/yts0PAJYfrIevpG52AMPkWZTaIOUBKyLwh/wiy88QvBmwHzCXjgoFPJsyPDKub45nvJPlJrpr3h38PRNre87PTRZKct3BtzLtHGoI+VFWMC2BECHMJJZxgDS5zehBkDNyhEvJFT0rDePQ2fyQtpIgcXKYbaatgAgnvU2SRZZ79EGiI2Ugv8qrxRKWoRKwW/+ntcDB2+dy5k7wGIekFf61dqQ51UhscVRQ3gm1feL1P2YvTS8RKZSrU7RK0t/TodscDYcZledfOSC5WDnoLC40E2ZHmvQYRD/I8oAlM+oywpRawusxGQ8aFd/slKGV9LAB2FOFrgEYX5HhnTtjnRPIBFiVqwfxDoh5lC+2OiVQx4BfV7o2Xqmh483yiqEysTZpJa7tudZLpMcFnhE0xBYfPVqkJHqr5l5qhSqfLXo8pGMKvbweA08mduhHpOCihAmGCplYLSzDG0bZppuYxLmfdBi2qU4d+mvUMx1/ZZqCMDQKN6/sl5V95nbVi1YdgDDKt8P0/MKThQYkZR5Cm6JsnzBSXYxjqTLyz0RmPMgS7KMto3z3lpN0NUsjn9lXBiKJvXa/Q57HuPmPfoESSoqlmDNUIgN3PKB4qxq4SEh6vulbI3UPaFXGvpJ4UyOwjUWVllR+L62OMo6s4g0bbbI5sc4NmMfNOQh0qfvVwF6/thaGC66VUNjEdqqIi1XQ0/7ocHIitqcMNTZCwC4=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -154,178 +153,125 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/14/26 18:17, Ryan Roberts wrote:
-> On 14/12/2026 16:57, David Hildenbrand (Arm) wrote:
->> On 12/14/26 17:41, Ryan Roberts wrote:
->>> A PMD may be none while translations through its previous entry are
->>> still cached. Zapping a huge PMD can leave its invalidation in an
->>> mmu_gather after dropping the PMD lock. Reclaiming an empty PTE table
->>> can similarly clear the PMD and defer the invalidation. Either way,
->>> pmd_install() can acquire the lock and link a new PTE table before the
->>> old translations have been invalidated.
->>>
->>> For most architectures, this is not a problem (actually in general it
->>> could lead to loss of coherency if different CPUs transiently translate
->>> the same VA to different PAs, but I think the only way this particular
->>> race can be triggered is via a syscall (e.g. MADV_DONTNEED) which
->>> doesn't guarantee coherency if user space concurrently accesses the
->>> memory the syscall is operating on).
->>>
->>> But arm64 requires break-before-make (BBM) here (see R_WHZWS, Arm ARM
->>> DDI 0487 M.c, D8.17.1).
->>>
->>> Introduce ARCH_NEEDS_TLB_FLUSH_FOR_BBM and sync_tlb_flush_for_bbm(). If
->>> the arch opts in, flush the mm if it has any pending tlb flushes when we
->>> install the table. Apply the same check when linking a PMD table on
->>> architectures that can zap a transparent huge PUD.
->>>
->>> This could have been done more optimally if pmd_install() had the VMA
->>> and VA, but it's a lot of churn to add those, so let's live with
->>> flushing the whole mm here, on the assumption that installing a PTE
->>> table is fairly rare, and racing a concurrent flush is even rarer.
->>>
->>> Fixes: af07484863e0 ("ARM64: mm: THP support.")
->>> Cc: <stable@vger.kernel.org>
->>> Signed-off-by: Ryan Roberts <ryan.roberts@arm.com>
->>> ---
->>>  arch/Kconfig              |  8 ++++++++
->>>  include/linux/mm_inline.h | 24 ++++++++++++++++++++++++
->>>  mm/memory.c               |  3 +++
->>>  3 files changed, 35 insertions(+)
->>>
->>> diff --git a/arch/Kconfig b/arch/Kconfig
->>> index 1163736de1f9..d06e2e264a05 100644
->>> --- a/arch/Kconfig
->>> +++ b/arch/Kconfig
->>> @@ -1110,6 +1110,14 @@ config HAVE_ARCH_HUGE_VMALLOC
->>>  	depends on HAVE_ARCH_HUGE_VMAP
->>>  	bool
->>>  
->>> +config ARCH_NEEDS_TLB_FLUSH_FOR_BBM
->>> +	bool
->>> +	help
->>> +	  For architectures like arm64, which require break-before-make
->>> +	  semantics when changing a page-table entry. This ensures any pending
->>> +	  TLB invalidation is completed before installing a replacement present
->>> +	  page-table entry.
->>> +
->>>  config ARCH_WANT_HUGE_PMD_SHARE
->>>  	bool
->>>  
->>> diff --git a/include/linux/mm_inline.h b/include/linux/mm_inline.h
->>> index 034575d7c5ea..7009d24f7e1b 100644
->>> --- a/include/linux/mm_inline.h
->>> +++ b/include/linux/mm_inline.h
->>> @@ -11,6 +11,10 @@
->>>  #include <linux/leafops.h>
->>>  #include <linux/page_idle.h>
->>>  
->>> +#ifdef CONFIG_ARCH_NEEDS_TLB_FLUSH_FOR_BBM
->>> +#include <asm/tlbflush.h>
->>> +#endif
->>> +
->>>  /**
->>>   * folio_is_file_lru - Should the folio be on a file LRU or anon LRU?
->>>   * @folio: The folio to test.
->>> @@ -821,6 +825,26 @@ static inline bool mm_tlb_flush_nested(const struct mm_struct *mm)
->>>  	return atomic_read(&mm->tlb_flush_pending) > 1;
->>>  }
->>>  
->>> +/**
->>> + * sync_tlb_flush_for_bbm() - Synchronize an address space for break-before-make
->>> + * @mm: Address space.
->>> + *
->>> + * A non-present page-table entry can still have a cached translation if the
->>> + * thread that cleared it dropped the page-table lock before flushing. On
->>> + * architectures requiring break-before-make, flush the whole mm before setting
->>> + * replacement ptes if the mm has a pending invalidation.
->>> + *
->>> + * Context: The caller must hold the page-table lock protecting the entries
->>> + * until the replacement is installed.
->>> + */
->>> +static inline void sync_tlb_flush_for_bbm(struct mm_struct *mm)
->>> +{
->>> +#ifdef CONFIG_ARCH_NEEDS_TLB_FLUSH_FOR_BBM
->>> +	if (unlikely(mm_tlb_flush_pending(mm)))
->>> +		flush_tlb_mm(mm);
->>> +#endif
->>> +}
->>> +
->>>  #ifdef CONFIG_MMU
->>>  /*
->>>   * Computes the pte marker to copy from the given source entry into dst_vma.
->>> diff --git a/mm/memory.c b/mm/memory.c
->>> index bf132a3bef2e..20a4b10a374e 100644
->>> --- a/mm/memory.c
->>> +++ b/mm/memory.c
->>> @@ -427,6 +427,7 @@ void pmd_install(struct mm_struct *mm, pmd_t *pmd, pgtable_t *pte)
->>>  	spinlock_t *ptl = pmd_lock(mm, pmd);
->>>  
->>>  	if (likely(pmd_none(*pmd))) {	/* Has another populated it ? */
->>> +		sync_tlb_flush_for_bbm(mm);
->>>  		mm_inc_nr_ptes(mm);
->>>  		/*
->>>  		 * Ensure all pte setup (eg. pte page lock and page clearing) are
->>> @@ -7181,6 +7182,8 @@ int __pmd_alloc(struct mm_struct *mm, pud_t *pud, unsigned long address)
->>>  
->>>  	ptl = pud_lock(mm, pud);
->>>  	if (!pud_present(*pud)) {
->>> +		if (IS_ENABLED(CONFIG_HAVE_ARCH_TRANSPARENT_HUGEPAGE_PUD))
->>> +			sync_tlb_flush_for_bbm(mm);
->>>  		mm_inc_nr_pmds(mm);
->>>  		smp_wmb(); /* See comment in pmd_install() */
->>>  		pud_populate(mm, pud, new);
->>
->> I don't enjoy us having to throw that in at magical places. Can't we somehow
->> have that closer to where the magic happens? (pud_populate etc)
-> 
-> pud_populate() is called from lots of places where the race can't happen and
-> given this path has to do a full mm flush (there is no VA), I thought that was
-> best avoided.
+"Pierre-Cl=C3=A9ment Tosi" <ptosi@google.com> writes:
 
-Hm. Maybe we need a new set of helpers that wrap this and clearly document why
-it is required, maybe?
+> Multiple KASAN callers deal with whole-page ranges, which they pass
+> directly into the byte-granularity kasan_[un]poison() API. However,
+> certain KASAN implementations such as MTE (HW_TAGS on arm64) already
+> provide optimized page-granularity routines, for tagged user memory.
+>
+> Therefore, introduce a KASAN abstraction for such arch APIs, which are
+> expected to perform better (purpose-built & I-cache resident if user MTE
+> is active) and lead to more compact KASAN code by replacing the inlined
+> arch_set_mem_tag_range() and its unnecessary head/tail handling code.
+>
+> Fall back to the byte-granularity API if this API isn't supported. For
+> now, that includes arm64 but a future change will switch it over.
+>
+> Convert whole-page users to the new API, slightly improving readability.
+>
+> Note that npages=3D=3D0 is short-circuited since there's nothing to do,
+> permitting arch_set_mem_tag_pages() to directly wrap arch routines that
+> assume a non-zero page count.
+>
 
-Right now it's really magic where we have to use it. And people will easily get
-this wrong.
+Instead of adding a second set of helpers and converting the callers one
+by one, couldn't the HW_TAGS kasan_poison()/kasan_unpoison() do this on
+their own? For a range of a page or more:
 
-> 
->>
->> Same applies to the other patches: Isn't set_pte_at etc the right place for that?
-> 
-> I don't love it either, but set_pte_at is defined as set_ptes(..., 1), and as
-> per my cover letter, putting it in set_ptes() has a number of drawbacks - the
-> main one being that it is circular; mprotect, mremap and split huge page, all
-> call set_ptes() while in an mmu_gather section which guarantees that we always
-> flush.
-> 
-> I tried special casing those call sites with set_ptes_bbm_safe() but that's
-> pretty ugly too, and still doesn't cover some cases in mremap.
+  1. tag the part up to the first page boundary the way we do now,
+  2. pass the whole pages to arch_set_mem_tag_pages(),
+  3. tag what is left.
 
-Its all pretty ugly.
+Something like this:
 
-> 
-> I can share that alternative implementation if you want to take a look?
-> 
-> From cover letter:
->   I initially tried burying this in arm64's set_ptes(), but it introduces
->   circular dependencies since there are a number of cases where set_ptes() is
->   called while inside a mmu_gather section. I tried working around that but
->   didn't manage to resolve all the performance regressions.
-> 
->   So I ended up introducing sync_tlb_flush_for_bbm[_range](). The upside is that
->   it removes the circular dependencies, we only do the check (and conditional
->   flush) on paths where it really is needed, and since it takes a vma, we can
->   optimize by tracking pending flushes per-vma. The downside is that the calls
->   need to be sprinkled through the core-mm.
-> 
-> If you have any better ideas, I'm all ears!
+---
+diff --git a/mm/kasan/hw_tags.c b/mm/kasan/hw_tags.c
+index a848eb2f9910..9700feb2147f 100644
+--- a/mm/kasan/hw_tags.c
++++ b/mm/kasan/hw_tags.c
+@@ -282,6 +282,28 @@ void __init kasan_init_hw_tags(void)
+ 		str_on_off(kasan_flag_write_only));
+ }
 
-Maybe also for the setting part we need some proper helper functions that wrap
-both operations, and clearly document when/how/why they are used?
++/*
++ * Tag the part up to the first page boundary, then the whole pages, then
++ * what is left. A step that has nothing to do tags nothing.
++ */
++void kasan_set_mem_tag(void *addr, size_t size, u8 tag, bool init)
++{
++	size_t head =3D min(size, offset_in_page(-(unsigned long)addr));
++	unsigned long nr_pages;
++
++	hw_set_mem_tag_range(addr, head, tag, init);
++	addr +=3D head;
++	size -=3D head;
++
++	nr_pages =3D size >> PAGE_SHIFT;
++	if (nr_pages) {
++		hw_set_mem_tag_pages(addr, nr_pages, tag, init);
++		addr +=3D nr_pages << PAGE_SHIFT;
++	}
++
++	hw_set_mem_tag_range(addr, offset_in_page(size), tag, init);
++}
++
+ #ifdef CONFIG_KASAN_VMALLOC
 
--- 
-Cheers,
+ static void unpoison_vmalloc_pages(const void *addr, u8 tag)
+diff --git a/mm/kasan/kasan.h b/mm/kasan/kasan.h
+index 43d608899544..f1fbc8b346e1 100644
+--- a/mm/kasan/kasan.h
++++ b/mm/kasan/kasan.h
+@@ -470,6 +470,17 @@ static inline const void
+*arch_kasan_set_tag(const void *addr, u8 tag)
+ #define hw_set_mem_tag_range(addr, size, tag, init) \
+ 			arch_set_mem_tag_range((addr), (size), (tag), (init))
 
-David
++/*
++ * An architecture may provide a faster routine for tagging whole pages:
++ * @addr is page-aligned and @npages is not zero.
++ */
++#ifndef arch_set_mem_tag_pages
++#define arch_set_mem_tag_pages(addr, npages, tag, init) \
++	arch_set_mem_tag_range((addr), (size_t)(npages) << PAGE_SHIFT, (tag), (in=
+it))
++#endif
++#define hw_set_mem_tag_pages(addr, npages, tag, init) \
++			arch_set_mem_tag_pages((addr), (npages), (tag), (init))
++
+ void kasan_enable_hw_tags(void);
+
+ #else /* CONFIG_KASAN_HW_TAGS */
+@@ -508,6 +519,8 @@ static inline u8 kasan_random_tag(void) { return 0; }
+
+ #ifdef CONFIG_KASAN_HW_TAGS
+
++void kasan_set_mem_tag(void *addr, size_t size, u8 tag, bool init);
++
+ static inline void kasan_poison(const void *addr, size_t size, u8
+value, bool init)
+ {
+ 	if (WARN_ON((unsigned long)addr & KASAN_GRANULE_MASK))
+@@ -515,7 +528,7 @@ static inline void kasan_poison(const void *addr,
+size_t size, u8 value, bool in
+ 	if (WARN_ON(size & KASAN_GRANULE_MASK))
+ 		return;
+
+-	hw_set_mem_tag_range(kasan_reset_tag(addr), size, value, init);
++	kasan_set_mem_tag(kasan_reset_tag(addr), size, value, init);
+ }
+
+ static inline void kasan_unpoison(const void *addr, size_t size, bool init=
+)
+@@ -526,7 +539,7 @@ static inline void kasan_unpoison(const void
+*addr, size_t size, bool init)
+ 		return;
+ 	size =3D round_up(size, KASAN_GRANULE_SIZE);
+
+-	hw_set_mem_tag_range(kasan_reset_tag(addr), size, tag, init);
++	kasan_set_mem_tag(kasan_reset_tag(addr), size, tag, init);
+ }
+
+ static inline bool kasan_byte_accessible(const void *addr)
 
