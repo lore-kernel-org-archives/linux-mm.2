@@ -1,92 +1,92 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0984D606A331
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 21:54:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 80B6C606A324
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 21:54:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pcdxtLjF
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=p1E/kfzC
 Received: by kanga.kvack.org (Postfix)
-	id 392CD6B05B7; Tue, 15 Dec 2026 16:54:21 -0500 (EST)
+	id 825746B05B9; Tue, 15 Dec 2026 16:54:23 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 369996B05B8; Tue, 15 Dec 2026 16:54:21 -0500 (EST)
+	id 7FCE16B05BA; Tue, 15 Dec 2026 16:54:23 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 257F46B05B9; Tue, 15 Dec 2026 16:54:21 -0500 (EST)
+	id 6C5AC6B05BB; Tue, 15 Dec 2026 16:54:23 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id C4C056B05B7
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 16:54:20 -0500 (EST)
-Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 0601E120830
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 13E796B05B9
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 16:54:23 -0500 (EST)
+Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 5808C40625
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 21:54:22 +0000 (UTC)
+X-FDA: 85547571564.11.EB4D951
+Received: from mail-ot1-f70.google.com (mail-ot1-f70.google.com [209.85.210.70])
+	by imf04.hostedemail.com (Postfix) with ESMTP id 8CFFC4000A
 	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 21:54:20 +0000 (UTC)
-X-FDA: 85547571480.02.563BAE1
-Received: from mail-oo1-f72.google.com (mail-oo1-f72.google.com [209.85.161.72])
-	by imf18.hostedemail.com (Postfix) with ESMTP id 2FF681C0018
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 21:54:18 +0000 (UTC)
-Authentication-Results: imf18.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=pcdxtLjF;
+Authentication-Results: imf04.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b="p1E/kfzC";
 	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf18.hostedemail.com: domain of 3CbchawgKCF49I6PH68GCKKCHA.8KIHEJQT-IIGR68G.KNC@flex--dmatlack.bounces.google.com designates 209.85.161.72 as permitted sender) smtp.mailfrom=3CbchawgKCF49I6PH68GCKKCHA.8KIHEJQT-IIGR68G.KNC@flex--dmatlack.bounces.google.com
+	spf=pass (imf04.hostedemail.com: domain of 3C7chawgKCGABK8RJ8AIEMMEJC.AMKJGLSV-KKIT8AI.MPE@flex--dmatlack.bounces.google.com designates 209.85.210.70 as permitted sender) smtp.mailfrom=3C7chawgKCGABK8RJ8AIEMMEJC.AMKJGLSV-KKIT8AI.MPE@flex--dmatlack.bounces.google.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797371658;
-	b=UQmIk1pfL21xNNZZu6UkvIb0ArKW5va0StuOKMxxIJ86zGZFCwAQQlHqKe3SpcWD4B9FGJ
-	4WLt49bbKFY2kbDPZJ2OcZKmzLcJZ17K8xTOPHn/rdFAjNaGYN6KWOB24aUyEQBo9a45l/
-	c7SPYQNufgY7O8A7SouimtvOptnFot8=
+	t=1797371660;
+	b=y7UwiNbNWxAaGLUUxt4P3JR2PwdyGJKm4DTyqhBAH2hxq6Mgz+5LU4IXyLP/VSxmPrlo0p
+	5iokurLh8opBBQJbt2aZhzfTU1atF69BZGQDIa/oI7X69RszXkhuZ0UE0dAMwYy3vqf7XK
+	0gGX5hrLMiRLyJRg3h6qYZ7o5lJ64xY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797371658;
+	s=arc-20220608; t=1797371660;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=nlNV8SRLowVAlZ6UIFAtHdsHShXow7FC3nbDLcd5oaI=;
-	b=R/OJOw5buSuw1mKnX/CAYMB8V2WPEr/hEhVsDIl3Cjh8CraWnWqn4y68ywpjfRbNVqtkYG
-	0f5iqItsNxZ7sB3sEZMT0DzIAi8Ff/xQHfDlGaZfI2957GmhY0vLkt5tIYFDW19Wnjn8qm
-	AfS+ujinLkp1ZjVnPyX2zdV07Nc8WlM=
+	bh=k2SgRDAlEJngUqG5GO8lGZjXdvd0VgL/0PWiXW3PX8Q=;
+	b=M2hV7t4g0SlYZiLO+HGeyCXmucNlMzHL4tUdHxtujfHN9f4F+omxS+SgvWcG4QGr+bKwI9
+	zfdJOnjQrmwXhFx7yzRHTFiBgetU3AJktrY8ZHQsLUlBQzrDYfO7JDgZdjTo+e2cM2NVUa
+	1invk1vjpBStJC2qWAa5rSOBQzx9Ock=
 ARC-Authentication-Results: i=1;
-	imf18.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=pcdxtLjF;
+	imf04.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b="p1E/kfzC";
 	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf18.hostedemail.com: domain of 3CbchawgKCF49I6PH68GCKKCHA.8KIHEJQT-IIGR68G.KNC@flex--dmatlack.bounces.google.com designates 209.85.161.72 as permitted sender) smtp.mailfrom=3CbchawgKCF49I6PH68GCKKCHA.8KIHEJQT-IIGR68G.KNC@flex--dmatlack.bounces.google.com
-Received: by mail-oo1-f72.google.com with SMTP id 006d021491bc7-71fbd0db145so135423eaf.1
-        for <linux-mm@kvack.org>; Tue, 15 Dec 2026 13:54:17 -0800 (PST)
+	spf=pass (imf04.hostedemail.com: domain of 3C7chawgKCGABK8RJ8AIEMMEJC.AMKJGLSV-KKIT8AI.MPE@flex--dmatlack.bounces.google.com designates 209.85.210.70 as permitted sender) smtp.mailfrom=3C7chawgKCGABK8RJ8AIEMMEJC.AMKJGLSV-KKIT8AI.MPE@flex--dmatlack.bounces.google.com
+Received: by mail-ot1-f70.google.com with SMTP id 46e09a7af769-847e2926d94so1395777a34.0
+        for <linux-mm@kvack.org>; Tue, 15 Dec 2026 13:54:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797371657; x=1797976457; darn=kvack.org;
+        d=google.com; s=20260707; t=1797371659; x=1797976459; darn=kvack.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=nlNV8SRLowVAlZ6UIFAtHdsHShXow7FC3nbDLcd5oaI=;
-        b=pcdxtLjFCEC2Es9YcQulHr3KXx4opkcHGSpEj+dP9oDZiJEahvPjTLjMJzviRx4ntq
-         oRisjTd5GW75JkiNjrbYzij6ZvFRIPNLX9lHSwblhelDYAuESy7rN8a50M0GFe0N6p5v
-         eoeL9NQ5Ylr1mw/treUOzvBndjU9w0+R9L0SiUuG7t/kkzlUXfwJPCaXXYTMKxjdXJzJ
-         wlVwLSzIZtTA7qa/MyOk/4TmfSXEbfFvDSFkFMDcsEmeOf9HMOky2rNfUO4iggOqKEC+
-         Mhv2ikXSqGBTQGdVToJegZz4rO/HE4710ZSANOdkFVvS/ZmYmrRzzeXBjeJeqGhoYxXz
-         AlUQ==
+        bh=k2SgRDAlEJngUqG5GO8lGZjXdvd0VgL/0PWiXW3PX8Q=;
+        b=p1E/kfzCndszromB3R+xuzmrqE4vQNpEne7TzjaxZiwGNMmU1PUDMYYJqNETkrmkW2
+         yPQLsbmzgqPJKMbLpn+4qwCmOqw76S/8YF6ngbDKXxlFBNtBqXXAESZ6RAV5cfPIbfzU
+         YUSv3RqNlAFIsYRIbUjZdR/rHpMYG/m4V0qScGmhHBDtiwjv1cf0SXjqLtunNxHnOaTU
+         A5tPNElYPytkg4wCnGLUSZ9mbH4+GfmdRgHMQaTel+cDWWjFJtMPFUhdlB9mC1jazl7Y
+         aiw2KBaaxTN/88YAiImZg2Af8sMOArxZ+Zghts6Q/EiSixFS/9WYVcr7JoigSpBS4Zx9
+         IVtQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797371657; x=1797976457;
+        d=1e100.net; s=20260707; t=1797371659; x=1797976459;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=nlNV8SRLowVAlZ6UIFAtHdsHShXow7FC3nbDLcd5oaI=;
-        b=1jeNKfbq+3t7ew6Bitr9MEami2WorbIkIDvdCp1NftxS6+31I+/FLrgPdypMUeEC4P
-         QzVX+ywGa4GCz3TqUjOEWBcSCGDPV1hJu5bniT63M1Tbbk+uhAxqmjRcAWC9526BCsF7
-         3Dc9VUJ5VBqp39Xbt0Opv+f7GRP1pFBbvlaR3YgBMLF0okMT3NgpgzmluTS/T0WiGCmv
-         y4KXXsvNo4ng99d6MtTDvd7ZGZogYKNQaWtl6B4DbzZtW8517YCKbX4pqBE2Swj6Myq9
-         ytn5tGgnM8bj19RHURZbpoTdyYOB5yf5Yflhp1G9dEpoycUKY7uEl0c3jrZkOyx3a5aO
-         m7Bw==
-X-Forwarded-Encrypted: i=1; AL+hErH/tC2Jo11kWkMH1eD3HiNeDXUYBKDnXO1GidBQ0J96eWeyjRQ8G77tmQx4kW0Q5uMHXGfvlIaPOA==@kvack.org
-X-Gm-Message-State: AB4q+uF+WfD8QXmpMpndyhFBpfAWIeXvA7G944QzIM0ciduExja6/Q2F
-	s8UpOEebPw+bMwAr9KE9+cMDQgMclFwgYszSnlG+QowWF2G0BCLLa7fB3AXb38oXugQXHXyXMkb
-	8FmYHpQ13EvBTzA==
-X-Received: from iohg7-n1.prod.google.com ([2002:a05:6602:a647:10b0:9ea:27fe:e46e])
+        bh=k2SgRDAlEJngUqG5GO8lGZjXdvd0VgL/0PWiXW3PX8Q=;
+        b=1Gb7CFava3cOxavyrSs247fnNy6i0igkkp4dFPg7cQWZYENnS3niVPdPCFjJFlmld5
+         TVNb3fqyCcVmVwvB675vPF/c7QLmkAqxMwLdmjMtzwp7dnJBXNiB5V4T+OmWPESPfCxK
+         q/R8TohzfvZNZwKfTwSiCc5+vSD5G9NwoKW2xliefSQD5deL0jsknOrQYjTbc1qRBTXn
+         Ah/MKGTSsNk/aHJbf4kNlB62g2OOOG3B+/m1QFlctzgj1cZrVcSRD5G8n7WaoDCjo6U8
+         vzc/Gb2iMWTrXghQDYOQxCA6GYIK3wAPC07f/WyZ8WTzxnss6PKtMjPh2SIBS4aKu9a9
+         azRA==
+X-Forwarded-Encrypted: i=1; AL+hErEuS5f0k3c1mwa4gofHiry5Tgx4oKLsKAmnNrztyprj3a13Kts1griMbxhWqd3iEa55y0sQrq3n7g==@kvack.org
+X-Gm-Message-State: AB4q+uHSHiLZ2PDx7ZdMOA6ZLtcfY9kYi0T1Ov9o1AQ9KbcixuOC1Res
+	AYjoU4NWoGS+2woJhn6k++ySHxDqBXWoTn9QCFBunBjgPPVVPYp5CW8YfIbRvNAIm60BC1lclqW
+	ET1BWxZHVrVSQgA==
+X-Received: from iocou32-n2.prod.google.com ([2002:a05:6602:c320:20b0:9e0:f302:3530])
  (user=dmatlack job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6820:7087:20b0:71b:1c49:5f21 with SMTP id 006d021491bc7-71f66622d97mr394362eaf.30.1797371657160;
- Tue, 15 Dec 2026 13:54:17 -0800 (PST)
-Date: Tue, 15 Dec 2026 21:53:53 +0000
+ 2002:a05:6820:4207:b0:71b:2e57:16ee with SMTP id 006d021491bc7-71f6d180e11mr404002eaf.64.1797371659346;
+ Tue, 15 Dec 2026 13:54:19 -0800 (PST)
+Date: Tue, 15 Dec 2026 21:53:55 +0000
 In-Reply-To: <20261215215406.985352-1-dmatlack@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261215215406.985352-1-dmatlack@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261215215406.985352-8-dmatlack@google.com>
-Subject: [PATCH v3 07/20] PCI: Save PCIe state in the saved config store
+Message-ID: <20261215215406.985352-10-dmatlack@google.com>
+Subject: [PATCH v3 09/20] PCI/ASPM: Save LTR state in the saved config store
 From: David Matlack <dmatlack@google.com>
 To: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
 	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
@@ -105,19 +105,19 @@ Cc: Alexander Graf <graf@amazon.com>, Alex Deucher <alexander.deucher@amd.com>,
 	Shuah Khan <skhan@linuxfoundation.org>, Simona Vetter <simona@ffwll.ch>, 
 	Sourabh Jain <sourabhjain@linux.ibm.com>, Vipin Sharma <vipinsh@google.com>
 Content-Type: text/plain; charset="UTF-8"
-X-Rspamd-Server: rspam11
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Stat-Signature: yjbd1zf4z7sk74siqtizzbqupsjq8i7e
+X-Rspamd-Queue-Id: 8CFFC4000A
+X-Stat-Signature: cdnenbigsdtobipm55x5c5z1xi7q6wro
 X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 2FF681C0018
-X-HE-Tag: 1797371658-286129
-X-HE-Meta: U2FsdGVkX1+VCr2YsijVGs65unUtm4cG3LY3y1VfKo0RGBLhIR/7BlRw29hmjEpc+t+cQthqWP34+LSVIvQh9LT2R3oBKflxOPJFupv/8SGZQZLMe97tngUxT/BMyTWcp1Tu02akyxWgWC5A6F0OfR6lTkHey65rFOOgOuXBieucLy6mqFV+5sJJhwf0BAM5jEJ0Th3Memfv/gw0iems0m7tXiCFRdUcl5wEobEyy2mXnCh0Mah0lBmKAsxhS7XlIbTg4A/Bw9SLdFGBBOzqthJFxa0Kgp4BA9fv2bDrVJHlRNxhXJbmQk7fHifCzHSYY5FTxHYAkWFkhMs2p8YKu4OLWgMgE25WEi+h2pB0D5pGU9bEpQANtgbSKRier2QSrE6W4QgSoqNGEgHoQnuCMXVRhhNnT0gNwKt1fDoNK9/wyc5f03rgC/a0wl3h2PT+OQvMKZRL7/oETXDx7migwOo4atngL+0Cz3FcRgi+ElP2zPyizE9NXK625WqfqVy2Ldm0vQ/VtlKTQvb3wRDtxbGoGyB1nuuuT0r/CdPWrUwktceBbvc+Rt1QNSs1+yuBT6hoZM//l5p1kU27er6Q4D9OCMZrsccvJ94E02GXJgmAPvYQ5GW6avXL5ogyjeess+sse2iJBBJCNnz75spwdNpFZuvaymUxGGi5AyJ+jCFcT0jUJRa0K5xoY5TMeOmJ5tyjfOsSKzs/zp3f0Dl8gjh5q//y2PBhANB3644VLr454QrDtB8EcsS8bgK+S4ANk3Y4CTgSzTv9jgqHNTYrS2I3mP+Ps65bDSentjCGl+8ROWTYYHiwAXvjZkuUIrOUKSO7DxdPq6x1STYuR9UoiWBIVdO+325hFgiGB9lm04vGDF4m64jfUEAidLy6lC4OOoWO3Tk/UrA/J93VMwx9lqyEnXsMbBOP4769opO+u6ppimb4q133FFwC9O4AyxALKXu1o/ewSmYtoUDs9xd
- 0ocvwBpi
- SCFwxmyiQZQMIUvMK1iGw//NCKX+XVT2NG+RVgdIRf6KNH2N18g6y5hDjdVvE99YIMKXscfF8IIUaBH1vur8DfYyNiYmey9JI3PgI/MUsD7ZX7A9J0XsN4CFYffi+2XzHF7gxZjO7aIvm4K7VdARcLU2unNIT6glZtswKkUbP+OvQglbynfXQzvvzF7GClCZioNnQI5BCghynSG+ndvc9TbLbIpGg0Qex/RgEaZwGGud4oliKjd0KRWTh6FiL4K0E+fdrcY9zc+l46x6ilZ/BGYIBeW7G/6cDnq869dGwFBJwBboYmC6nzJwrILL6BMGNGowqnvtpDUCor5Ex1vjqm2lYH5Fj/fofWD1PPS07fAD7faFNCNyhABd+WZ/8OJ8Z9mnmcGQTHfkRdadZ1QKbzEreBhxH7qkWjxar24U01bwkBtJtWUt2CUSgPb/JlnW/ss+gWyzsVQg8HjourpC18b6bjm27JcaVorDz/QeKrULouzfH9n8eu4r+pr/y7xAMsYXdraRaKg+WPOHZ1xKHU/nprfaxEZiyrJR7zwAYC4so2L1nDBif/+qkrQ7J7xu9k5pq4Xw9t0fDEw8fqWsE9OqOz+ovAlt2azwnTOmvW3vRnFh+hpL5l1XrXvrlWKQP+umCAf4tdbdFIdk09pDJ0iWagISnRO8w5pezRyldxtWG8dV+Nf1IBw0JqCn6nF7CoexWble9Yqglvw9zWRxEaJq4BbeFSFj24r2CFOePMD8/lNeTiyqaqFA0EQIdfrW0k3SNwenPJvR20QOncKSjJaGFug==
+X-HE-Tag: 1797371660-408336
+X-HE-Meta: U2FsdGVkX1+w4SxBivV29weqKpyYbCTijx4TJp1jeVpXY06KHBmo6RH/CbILTjvcWOvZQvzbBldNslWfA3c5MpMYU1SlX8xnL8Wj/LzldXdPi/b+/vKAEOWsdCgdJ8YJ/pQPGRIJ0H6K5hB3FXykf04K5RdWqjhZD3ZTDfAJxUdHZbHogcnukcxg11ERY9MkKHsxNnkFZCM3jyTZ1rOgPvDdIXUpkXSyV18fAcdErjxg09qAkZ+fhVoW4HprzUXVRw8c9QpA9PkDTo3X1cfCvXTkVjxuwOTgdIcxSK8Y28mofznmkFX04SI6kamrzmzCcacysJ0LROyu2i7G8bARzCjLgAaC2K54V/jZvMzXlsgXJg9zIYq7exL0ZQPlAm+oXOFbt3I3Jg7gUW0SKWGAaI9xCGyT4dRcGnrzHgLJ0EoC53QZu+Wohy5Yf6d9BO4o8vSuIW8vfOG+IwZxNBv6nTcNV7kBax02KwG/7WKDaawb0lYkGVBEIOA5mQSpTreM9aay9ajt9LPOCHCHFP2MU3FLvQe4FqxaXOXS1iQ4/tQ69ELboEt8+D06oIKv2pSPN8d1xqrxExRkeejiNPd8FEdAu42nwc8EvfO2ljhAhAT9ink6J+RG+kxAMS90yq1ktMTreOlY/7OqSj0sCGEFMlcpMKagcQxNmBKHgRaIXG7jTIDj8pank+oc2RlIfQZnfF57SHiaU542PceKWDIXGZ0D8STNqrAwBJTLj2pZH/bJMAiW5vOQatdpmhWPf49FORkJNP51n9dXP1o2I34NMtrHyLBQxTk3XQM55L4zYbMgEyjYu+x2aU2yDSbbK+w0/4Jta+/XSaLkE/7iqcjlS/ZCgHAoyySR95g8mFq8UagwOZPErf5r1kRoNtIALJ+hvk4kZPgB08momu+NhtJ5+LOsG1WfyHNCgATxyOiIbNd5mgORa+rbx953QguQFj8zLBod4oCrr07ZQUt1qzF
+ h1FAxjk0
+ o9I+r2hf2X8FUVNQ3gfR6ruZL62E4u2SP8j1a7o7+9kUqKWsUi84kLFi0nmTJk8TK7tFiqj1DR0ZcK1z97UNZ1unHHg6WGH/rM2ixqqtweWO4c0oMJzUozn9Kzw4QBjIeAwtxULFzBekctdqnmfOHzLGpGzKOcgmnzgkbfgLGH3IxFvnC546VZG0mMFltHLGg08DPAkuuLntr7bBOMaRqcrSstfbg6sTiPUMp3rx/JkkzIO8Pjeu5pDPebogYqL4MP/w9jQOk14tKSGnxOtzV1ehTDZbwYmU7SSQF5RVHj3zd8zRoWIXjkNE39N3EO5vGQWXOYQugxdT1++MngGcrY5GIxNSaB4LQemeKPxHJXxzjRcdp9+jumQDZzyzPC5PkhWKy03GoFjTUH/JEwqQfI+SbP3Sn0IwoblgIw7XqgXGh4j41p+CkmqlL7nQ9wwGKfpudk/bog3uKsM9AxIAv1DJPP/MD5mTBoAx0vXfvjx39z3QUNA73PxE8VnmfffW2+pdFkuuoJ3aowgCWZLkm6ldS39Y3owNOrzsop6Z7USqoBu91yDRDVwC0TXFiFNnmm83IEjXXQ9SVgXxlEQWTtui6yIhMymlmEv7uWufE1wr7mgPU7vfXiDadjEuwC5p9TtWZ175c9yXAY1qiESJ3uvhdoy29CQqfUwaDpeIOuh7liSGcDJAaAFbse13TGhMfJoAS1e4afo+2RuFDgAWhgYv5pMWnbFlR2UBcGXvElnY3A4adkXhp35noUnlqpa2sukKMcUY9k4G+4QyUN9ereYaGFg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -126,366 +126,114 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Save and restore the PCIe capability control registers through the
-per-device saved config store instead of a private pci_cap_saved_state
-buffer.
+Save and restore the LTR maximum latency registers through the per-device
+saved config store instead of a private pci_cap_saved_state buffer.
 
-Drop the save buffer that quirk_intel_qat_vf_cap() builds by hand. The
-quirk handles a device whose PCIe capability is missing from the
-capability list: it finds the capability and sets pdev->pcie_cap. The
-core allocated the PCIe save buffer only if
-pci_find_capability(PCI_CAP_ID_EXP) found the capability, which it never
-does on such a device, so the quirk had to build the buffer itself. The
-registers are now reserved based on pci_is_pcie() instead, which the
-quirk makes true, so the device gets saved state like any other PCIe
-device.
+Reserve the DWORD by its configuration space offset during device setup,
+in pci_reserve_ltr_state(), and keep accessing the registers a DWORD at
+a time because some devices only support DWORD access to them.
 
-The private buffer is an opaque array of u16s whose layout is a contract
-between pci_save_pcie_state() and pci_restore_pcie_state(). Anything
-else that needs to touch the saved state has to know that contract, e.g.
-pci_update_aspm_saved_state() hard-codes that cap[1] is LNKCTL, and
-pcie_update_saved_devctl() that DEVCTL comes first. Indexing the saved
-state by configuration space offset removes the coupling, so convert
-both to pci_saved_config_get_word() and pci_saved_config_set_word().
-
-Describe the registers in pcie_saved_regs[] and drive the reservation
-in pci_reserve_pcie_state() and the save and restore loops from it, so
-that all three agree on which registers are included.
-
-Keep using pcie_capability_read_word() and pcie_capability_write_word()
-to access the hardware. Reserve only the registers the device
-implements, which those accessors skipped anyway: the PCIe capability of
-a device that implements fewer registers, e.g. a version 1 capability,
-may be followed directly by another capability, whose registers must not
-be reserved as part of it. Make pcie_capability_reg_implemented()
-available to the rest of the PCI core for this. It does not cover
-PCI_EXP_SLTCTL2, so that register is still never saved or restored. Save
-and restore only the registers that were reserved, which also skips any
-whose reservation was refused.
-
-Likewise, skip pci_update_aspm_saved_state() unless the device
-implements the Link Control register. This also covers a device without
-a PCIe capability, whose pcie_cap of 0 would otherwise point into the
-saved header.
-
-Make pci_save_pcie_state() void, so pci_save_state() no longer fails with
--ENOMEM when the PCIe save buffer is missing. If the saved config store
-could not be allocated, which is reported once during device setup, skip
-the PCIe registers when saving, restoring, or updating the saved state.
-
-No other functional change intended.
+No functional change intended, other than dropping the per-capability
+error messages.
 
 Signed-off-by: David Matlack <dmatlack@google.com>
 ---
- drivers/pci/access.c    |   2 +-
- drivers/pci/pci.c       | 114 +++++++++++++++++++++++-----------------
- drivers/pci/pci.h       |   1 +
- drivers/pci/pcie/aspm.c |  16 +++---
- drivers/pci/quirks.c    |  30 +----------
- 5 files changed, 77 insertions(+), 86 deletions(-)
+ drivers/pci/pci.c       |  8 +-------
+ drivers/pci/pci.h       |  1 +
+ drivers/pci/pcie/aspm.c | 28 +++++++++++++---------------
+ 3 files changed, 15 insertions(+), 22 deletions(-)
 
-diff --git a/drivers/pci/access.c b/drivers/pci/access.c
-index b123da16b63b..f30fc9a04b9e 100644
---- a/drivers/pci/access.c
-+++ b/drivers/pci/access.c
-@@ -383,7 +383,7 @@ bool pcie_cap_has_rtctl(const struct pci_dev *dev)
- 	       type == PCI_EXP_TYPE_RC_EC;
- }
- 
--static bool pcie_capability_reg_implemented(struct pci_dev *dev, int pos)
-+bool pcie_capability_reg_implemented(struct pci_dev *dev, int pos)
- {
- 	if (!pci_is_pcie(dev))
- 		return false;
 diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
-index 83a0e412b173..1b4028de81c1 100644
+index c8884ce2d2f6..555f6fb9ffb2 100644
 --- a/drivers/pci/pci.c
 +++ b/drivers/pci/pci.c
-@@ -1816,7 +1816,22 @@ int pci_set_power_state_locked(struct pci_dev *dev, pci_power_t state)
- }
- EXPORT_SYMBOL(pci_set_power_state_locked);
- 
--#define PCI_EXP_SAVE_REGS	7
-+/*
-+ * PCIe capability registers saved and restored by the PCI core. Only the
-+ * registers a device implements are reserved, since the PCIe capability of a
-+ * device that implements fewer of them, e.g. a version 1 capability, may be
-+ * followed directly by another capability. Registers that are not reserved
-+ * are neither saved nor restored.
-+ */
-+static const u16 pcie_saved_regs[] = {
-+	PCI_EXP_DEVCTL,
-+	PCI_EXP_LNKCTL,
-+	PCI_EXP_SLTCTL,
-+	PCI_EXP_RTCTL,
-+	PCI_EXP_DEVCTL2,
-+	PCI_EXP_LNKCTL2,
-+	PCI_EXP_SLTCTL2,
-+};
- 
- static struct pci_cap_saved_state *_pci_find_saved_cap(struct pci_dev *pci_dev,
- 						       u16 cap, bool extended)
-@@ -1840,41 +1855,49 @@ struct pci_cap_saved_state *pci_find_saved_ext_cap(struct pci_dev *dev, u16 cap)
- 	return _pci_find_saved_cap(dev, cap, true);
- }
- 
--static int pci_save_pcie_state(struct pci_dev *dev)
-+static void pci_save_pcie_state(struct pci_dev *dev)
- {
--	int i = 0;
--	struct pci_cap_saved_state *save_state;
--	u16 *cap;
-+	unsigned int i;
-+	u16 val;
- 
- 	if (!pci_is_pcie(dev))
--		return 0;
-+		return;
- 
--	save_state = pci_find_saved_cap(dev, PCI_CAP_ID_EXP);
--	if (!save_state) {
--		pci_err(dev, "buffer not found in %s\n", __func__);
--		return -ENOMEM;
--	}
-+	for (i = 0; i < ARRAY_SIZE(pcie_saved_regs); i++) {
-+		u16 reg = pcie_saved_regs[i];
-+		int pos = dev->pcie_cap + reg;
- 
--	cap = (u16 *)&save_state->cap.data[0];
--	pcie_capability_read_word(dev, PCI_EXP_DEVCTL, &cap[i++]);
--	pcie_capability_read_word(dev, PCI_EXP_LNKCTL, &cap[i++]);
--	pcie_capability_read_word(dev, PCI_EXP_SLTCTL, &cap[i++]);
--	pcie_capability_read_word(dev, PCI_EXP_RTCTL,  &cap[i++]);
--	pcie_capability_read_word(dev, PCI_EXP_DEVCTL2, &cap[i++]);
--	pcie_capability_read_word(dev, PCI_EXP_LNKCTL2, &cap[i++]);
--	pcie_capability_read_word(dev, PCI_EXP_SLTCTL2, &cap[i++]);
-+		if (!pci_saved_config_reserved(dev, pos))
-+			continue;
-+
-+		pcie_capability_read_word(dev, reg, &val);
-+		pci_saved_config_set_word(dev, pos, val);
-+	}
- 
- 	pci_save_aspm_l1ss_state(dev);
- 	pci_save_ltr_state(dev);
-+}
- 
--	return 0;
-+static void pci_reserve_pcie_state(struct pci_dev *dev)
-+{
-+	unsigned int i;
-+
-+	if (!pci_is_pcie(dev))
-+		return;
-+
-+	for (i = 0; i < ARRAY_SIZE(pcie_saved_regs); i++) {
-+		u16 reg = pcie_saved_regs[i];
-+
-+		if (!pcie_capability_reg_implemented(dev, reg))
-+			continue;
-+
-+		pci_saved_config_reserve(dev, dev->pcie_cap + reg, sizeof(u16));
-+	}
- }
- 
- static void pci_restore_pcie_state(struct pci_dev *dev)
- {
--	int i = 0;
--	struct pci_cap_saved_state *save_state;
--	u16 *cap;
-+	unsigned int i;
- 
- 	/*
- 	 * Restore max latencies (in the LTR capability) before enabling
-@@ -1883,8 +1906,7 @@ static void pci_restore_pcie_state(struct pci_dev *dev)
- 	pci_restore_ltr_state(dev);
- 	pci_restore_aspm_l1ss_state(dev);
- 
--	save_state = pci_find_saved_cap(dev, PCI_CAP_ID_EXP);
--	if (!save_state)
-+	if (!pci_is_pcie(dev) || !pci_saved_config_available(dev))
- 		return;
- 
- 	/*
-@@ -1894,32 +1916,33 @@ static void pci_restore_pcie_state(struct pci_dev *dev)
- 	 */
- 	pci_bridge_reconfigure_ltr(dev);
- 
--	cap = (u16 *)&save_state->cap.data[0];
--	pcie_capability_write_word(dev, PCI_EXP_DEVCTL, cap[i++]);
--	pcie_capability_write_word(dev, PCI_EXP_LNKCTL, cap[i++]);
--	pcie_capability_write_word(dev, PCI_EXP_SLTCTL, cap[i++]);
--	pcie_capability_write_word(dev, PCI_EXP_RTCTL, cap[i++]);
--	pcie_capability_write_word(dev, PCI_EXP_DEVCTL2, cap[i++]);
--	pcie_capability_write_word(dev, PCI_EXP_LNKCTL2, cap[i++]);
--	pcie_capability_write_word(dev, PCI_EXP_SLTCTL2, cap[i++]);
-+	for (i = 0; i < ARRAY_SIZE(pcie_saved_regs); i++) {
-+		u16 reg = pcie_saved_regs[i];
-+		int pos = dev->pcie_cap + reg;
-+		u16 val;
-+
-+		if (!pci_saved_config_reserved(dev, pos))
-+			continue;
-+
-+		val = pci_saved_config_get_word(dev, pos);
-+		pcie_capability_write_word(dev, reg, val);
-+	}
- }
- 
- /*
-  * Update the saved copy of the Device Control register after changing it, so
-- * that pci_restore_state() doesn't put back a stale value.  Device Control is
-- * the first register saved by pci_save_pcie_state().
-+ * that pci_restore_state() doesn't put back a stale value.
+@@ -3779,15 +3779,9 @@ int pci_add_ext_cap_save_buffer(struct pci_dev *dev, u16 cap, unsigned int size)
   */
- static void pcie_update_saved_devctl(struct pci_dev *dev, u16 clear, u16 set)
+ void pci_allocate_cap_save_buffers(struct pci_dev *dev)
  {
--	struct pci_cap_saved_state *save_state;
--	u16 *devctl;
-+	int pos = dev->pcie_cap + PCI_EXP_DEVCTL;
-+	u16 devctl;
- 
--	save_state = pci_find_saved_cap(dev, PCI_CAP_ID_EXP);
--	if (!save_state)
-+	if (!pci_is_pcie(dev) || !pci_saved_config_available(dev))
- 		return;
- 
--	devctl = (u16 *)&save_state->cap.data[0];
--	*devctl = (*devctl & ~clear) | set;
-+	devctl = pci_saved_config_get_word(dev, pos);
-+	pci_saved_config_set_word(dev, pos, (devctl & ~clear) | set);
- }
- 
- static int pci_save_pcix_state(struct pci_dev *dev)
-@@ -1974,9 +1997,7 @@ int pci_save_state(struct pci_dev *dev)
- 	}
- 	dev->state_saved = true;
- 
--	i = pci_save_pcie_state(dev);
--	if (i != 0)
--		return i;
-+	pci_save_pcie_state(dev);
- 
- 	i = pci_save_pcix_state(dev);
- 	if (i != 0)
-@@ -3767,10 +3788,7 @@ void pci_allocate_cap_save_buffers(struct pci_dev *dev)
- {
- 	int error;
- 
--	error = pci_add_cap_save_buffer(dev, PCI_CAP_ID_EXP,
--					PCI_EXP_SAVE_REGS * sizeof(u16));
+-	int error;
+-
+ 	pci_reserve_pcie_state(dev);
+ 	pci_reserve_pcix_state(dev);
+-
+-	error = pci_add_ext_cap_save_buffer(dev, PCI_EXT_CAP_ID_LTR,
+-					    2 * sizeof(u16));
 -	if (error)
--		pci_err(dev, "unable to preallocate PCI Express save buffer\n");
-+	pci_reserve_pcie_state(dev);
+-		pci_err(dev, "unable to allocate suspend buffer for LTR\n");
++	pci_reserve_ltr_state(dev);
  
- 	error = pci_add_cap_save_buffer(dev, PCI_CAP_ID_PCIX, sizeof(u16));
- 	if (error)
+ 	pci_allocate_acs_save_buffer(dev);
+ 	pci_allocate_vc_save_buffers(dev);
 diff --git a/drivers/pci/pci.h b/drivers/pci/pci.h
-index 000ac60b8dfe..ad0ae5fd0f14 100644
+index ad0ae5fd0f14..df3ff5ea6e7d 100644
 --- a/drivers/pci/pci.h
 +++ b/drivers/pci/pci.h
-@@ -128,6 +128,7 @@ extern struct mutex pci_rescan_remove_lock;
- bool pcie_cap_has_lnkctl(const struct pci_dev *dev);
- bool pcie_cap_has_lnkctl2(const struct pci_dev *dev);
- bool pcie_cap_has_rtctl(const struct pci_dev *dev);
-+bool pcie_capability_reg_implemented(struct pci_dev *dev, int pos);
+@@ -1163,6 +1163,7 @@ int pcie_retrain_link(struct pci_dev *pdev, bool use_lt);
  
- /* Standard Capability finder */
- /**
+ /* ASPM-related functionality we need even without CONFIG_PCIEASPM */
+ void pci_save_ltr_state(struct pci_dev *dev);
++void pci_reserve_ltr_state(struct pci_dev *dev);
+ void pci_restore_ltr_state(struct pci_dev *dev);
+ void pci_configure_aspm_l1ss(struct pci_dev *dev);
+ void pci_save_aspm_l1ss_state(struct pci_dev *dev);
 diff --git a/drivers/pci/pcie/aspm.c b/drivers/pci/pcie/aspm.c
-index b039b57f8466..ba096fb4d5a6 100644
+index ba096fb4d5a6..02185642b1fc 100644
 --- a/drivers/pci/pcie/aspm.c
 +++ b/drivers/pci/pcie/aspm.c
-@@ -324,26 +324,24 @@ static int policy_to_clkpm_state(struct pcie_link_state *link)
- 
- static void pci_update_aspm_saved_state(struct pci_dev *dev)
+@@ -30,8 +30,6 @@
+ void pci_save_ltr_state(struct pci_dev *dev)
  {
+ 	int ltr;
 -	struct pci_cap_saved_state *save_state;
--	u16 *cap, lnkctl, aspm_ctl;
-+	u16 lnkctl, aspm_ctl;
+-	u32 *cap;
  
--	save_state = pci_find_saved_cap(dev, PCI_CAP_ID_EXP);
--	if (!save_state)
-+	if (!pcie_capability_reg_implemented(dev, PCI_EXP_LNKCTL) ||
-+	    !pci_saved_config_available(dev))
+ 	if (!pci_is_pcie(dev))
+ 		return;
+@@ -40,31 +38,31 @@ void pci_save_ltr_state(struct pci_dev *dev)
+ 	if (!ltr)
  		return;
  
- 	pcie_capability_read_word(dev, PCI_EXP_LNKCTL, &lnkctl);
+-	save_state = pci_find_saved_ext_cap(dev, PCI_EXT_CAP_ID_LTR);
+-	if (!save_state) {
+-		pci_err(dev, "no suspend buffer for LTR; ASPM issues possible after resume\n");
++	/* Some broken devices only support dword access to LTR */
++	pci_saved_config_save_dword(dev, ltr + PCI_LTR_MAX_SNOOP_LAT);
++}
++
++void pci_reserve_ltr_state(struct pci_dev *dev)
++{
++	int ltr;
++
++	ltr = pci_find_ext_capability(dev, PCI_EXT_CAP_ID_LTR);
++	if (!ltr)
+ 		return;
+-	}
  
- 	/*
--	 * Update ASPM and CLKREQ bits of LNKCTL in save_state. We only
-+	 * Update ASPM and CLKREQ bits of LNKCTL in the saved state. We only
- 	 * write PCI_EXP_LNKCTL_CCC during enumeration, so it shouldn't
--	 * change after being captured in save_state.
-+	 * change after being captured in the saved state.
- 	 */
- 	aspm_ctl = lnkctl & (PCI_EXP_LNKCTL_ASPMC | PCI_EXP_LNKCTL_CLKREQ_EN);
- 	lnkctl &= ~(PCI_EXP_LNKCTL_ASPMC | PCI_EXP_LNKCTL_CLKREQ_EN);
- 
--	/* Depends on pci_save_pcie_state(): cap[1] is LNKCTL */
--	cap = (u16 *)&save_state->cap.data[0];
--	cap[1] = lnkctl | aspm_ctl;
-+	pci_saved_config_set_word(dev, dev->pcie_cap + PCI_EXP_LNKCTL,
-+				  lnkctl | aspm_ctl);
+-	/* Some broken devices only support dword access to LTR */
+-	cap = &save_state->cap.data[0];
+-	pci_read_config_dword(dev, ltr + PCI_LTR_MAX_SNOOP_LAT, cap);
++	pci_saved_config_reserve(dev, ltr + PCI_LTR_MAX_SNOOP_LAT, sizeof(u32));
  }
  
- static void pcie_set_clkpm_nocheck(struct pcie_link_state *link, int enable)
-diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
-index fb3c5d517f91..191b722ab612 100644
---- a/drivers/pci/quirks.c
-+++ b/drivers/pci/quirks.c
-@@ -5665,10 +5665,9 @@ int pci_dev_specific_disable_acs_redir(struct pci_dev *dev)
-  */
- static void quirk_intel_qat_vf_cap(struct pci_dev *pdev)
+ void pci_restore_ltr_state(struct pci_dev *dev)
  {
--	int pos, i = 0, ret;
-+	int pos, ret;
- 	u8 next_cap;
--	u16 reg16, *cap;
--	struct pci_cap_saved_state *state;
-+	u16 reg16;
+-	struct pci_cap_saved_state *save_state;
+ 	int ltr;
+-	u32 *cap;
  
- 	/* Bail if the hardware bug is fixed */
- 	if (pdev->pcie_cap || pci_find_capability(pdev, PCI_CAP_ID_EXP))
-@@ -5699,10 +5698,6 @@ static void quirk_intel_qat_vf_cap(struct pci_dev *pdev)
- 	pci_read_config_word(pdev, pos, &reg16);
- 	if (reg16 == (0x0000 | PCI_CAP_ID_EXP)) {
- 		u32 status;
--#ifndef PCI_EXP_SAVE_REGS
--#define PCI_EXP_SAVE_REGS     7
--#endif
--		int size = PCI_EXP_SAVE_REGS * sizeof(u16);
+-	save_state = pci_find_saved_ext_cap(dev, PCI_EXT_CAP_ID_LTR);
+ 	ltr = pci_find_ext_capability(dev, PCI_EXT_CAP_ID_LTR);
+-	if (!save_state || !ltr)
++	if (!ltr)
+ 		return;
  
- 		pdev->pcie_cap = pos;
- 		pci_read_config_word(pdev, pos + PCI_EXP_FLAGS, &reg16);
-@@ -5714,27 +5709,6 @@ static void quirk_intel_qat_vf_cap(struct pci_dev *pdev)
- 		ret = pci_read_config_dword(pdev, PCI_CFG_SPACE_SIZE, &status);
- 		if ((ret != PCIBIOS_SUCCESSFUL) || (PCI_POSSIBLE_ERROR(status)))
- 			pdev->cfg_size = PCI_CFG_SPACE_SIZE;
--
--		if (pci_find_saved_cap(pdev, PCI_CAP_ID_EXP))
--			return;
--
--		/* Save PCIe cap */
--		state = kzalloc(sizeof(*state) + size, GFP_KERNEL);
--		if (!state)
--			return;
--
--		state->cap.cap_nr = PCI_CAP_ID_EXP;
--		state->cap.cap_extended = 0;
--		state->cap.size = size;
--		cap = (u16 *)&state->cap.data[0];
--		pcie_capability_read_word(pdev, PCI_EXP_DEVCTL, &cap[i++]);
--		pcie_capability_read_word(pdev, PCI_EXP_LNKCTL, &cap[i++]);
--		pcie_capability_read_word(pdev, PCI_EXP_SLTCTL, &cap[i++]);
--		pcie_capability_read_word(pdev, PCI_EXP_RTCTL,  &cap[i++]);
--		pcie_capability_read_word(pdev, PCI_EXP_DEVCTL2, &cap[i++]);
--		pcie_capability_read_word(pdev, PCI_EXP_LNKCTL2, &cap[i++]);
--		pcie_capability_read_word(pdev, PCI_EXP_SLTCTL2, &cap[i++]);
--		hlist_add_head(&state->next, &pdev->saved_cap_space);
- 	}
+ 	/* Some broken devices only support dword access to LTR */
+-	cap = &save_state->cap.data[0];
+-	pci_write_config_dword(dev, ltr + PCI_LTR_MAX_SNOOP_LAT, *cap);
++	pci_saved_config_restore_dword(dev, ltr + PCI_LTR_MAX_SNOOP_LAT);
  }
- DECLARE_PCI_FIXUP_EARLY(PCI_VENDOR_ID_INTEL, 0x443, quirk_intel_qat_vf_cap);
+ 
+ void pci_configure_aspm_l1ss(struct pci_dev *pdev)
 -- 
 2.98.0.rc1.299.g237ac43ce3-goog
 
