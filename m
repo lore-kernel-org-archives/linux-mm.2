@@ -1,35 +1,35 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 89B23606A31D
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 09:18:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 622DA606A31D
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 09:18:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WEXLqZDd
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FTbU2I4t
 Received: by kanga.kvack.org (Postfix)
-	id 926C46B05B1; Tue, 15 Dec 2026 04:18:49 -0500 (EST)
+	id A11136B05B2; Tue, 15 Dec 2026 04:18:50 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 8D7766B05B2; Tue, 15 Dec 2026 04:18:49 -0500 (EST)
+	id 972EB6B05B3; Tue, 15 Dec 2026 04:18:50 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 7C6D26B05B3; Tue, 15 Dec 2026 04:18:49 -0500 (EST)
+	id 814ED6B05B5; Tue, 15 Dec 2026 04:18:50 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 51A336B05B1
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id CE1C56B05B2
 	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 04:18:49 -0500 (EST)
-Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id A7ACDA068D
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 09:18:48 +0000 (UTC)
-X-FDA: 85545667536.22.0141F59
+Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 574C1A8F11
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 09:18:49 +0000 (UTC)
+X-FDA: 85545667578.21.E6B95E9
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf03.hostedemail.com (Postfix) with ESMTP id DE1E220015
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 09:18:46 +0000 (UTC)
-Authentication-Results: imf03.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=WEXLqZDd;
-	spf=pass (imf03.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	by imf20.hostedemail.com (Postfix) with ESMTP id A58641C0015
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 09:18:47 +0000 (UTC)
+Authentication-Results: imf20.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FTbU2I4t;
+	spf=pass (imf20.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
 	t=1797326327;
-	b=LMAdqVwgY1GO6POIZPNEjPIPUEElHf4lHEi8RKanQBFMCK/+Xyg0mDybVbz0lC/vgjea43
-	P0GB84XGJIWTHKidqBsL/2xUnzj466gSBNtYHoReJzTg9jHDQ1QJWVK5fByTmzNo7uVd0M
-	hP4q5sDnhXaeNU9Ow2RG5Xt1wRoBit4=
+	b=ImuvEkAQBPHwvlhTF9I3zT4AAMTJQR314xqCthPYF6is1mgzdDaumt2i7UDkkZHornl/5R
+	rizzNVazuXv4dYntIZyJpYNzW58Gpse3a+eLffoYew9QU4Cz4AoS7wYpusGWblKd0TfRAQ
+	UM5/4S1Q5cxgGIi0rznjwk/fhWMOfQg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
 	s=arc-20220608; t=1797326327;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
@@ -37,59 +37,59 @@ ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=i5zshbVF0/S6ZbjvhGRL3LYIK3nCohSq4iDQXDfGSUs=;
-	b=mLnauh3PBeXkLwQ79Ou6Ph6WsBDBZqaqs6THsy2GQmfECX7i2/rJkvG0NSmcXIsn699j98
-	INsnIaGCcK/iQ4VnfzZ0Iw8ZCTM6y44EL15RiG0iu8ailM96WIUl86/KagL3pJLf7bOt3O
-	9o2jJUFxYZoGQj37sd6XapnTjGCj2fk=
+	bh=O96CtUjmpeIE3J+v5Ly6hxrPQH1fTQKBB0H/T7GVd/I=;
+	b=UnzUKf2tAhTrMcIoDvxiXC6gkoZfI2EH4L9NTLAO6R5NluIyHMxwh3Ofkdk2d+48xL7lWu
+	3zmQJ3T4azpz845m8FYwf1MN8BAuevGtDrr/K9pyW3uaguF6/JLtGIUB+Ahp75S+yqfay2
+	GO6z0bPc3mh+wQUBLG8vZloW80rnuU8=
 ARC-Authentication-Results: i=1;
-	imf03.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=WEXLqZDd;
-	spf=pass (imf03.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	imf20.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FTbU2I4t;
+	spf=pass (imf20.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 1B30640A9D;
+	by sea.source.kernel.org (Postfix) with ESMTP id 04C464436C;
+	Tue, 15 Dec 2026 09:18:47 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 747A41F00936;
 	Tue, 15 Dec 2026 09:18:46 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83D4E1F00936;
-	Tue, 15 Dec 2026 09:18:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797326326;
-	bh=i5zshbVF0/S6ZbjvhGRL3LYIK3nCohSq4iDQXDfGSUs=;
+	bh=O96CtUjmpeIE3J+v5Ly6hxrPQH1fTQKBB0H/T7GVd/I=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WEXLqZDdQQeMEXqiKPamv9jUy+GoIFDJGjYKz6nNoDbgjbyrGPUWWlpz8UJGkqKaC
-	 NkVLknLSOeNMSwrZGYVwPnTnmAVR6WT6TAwjdktWAEPgQ3OTJiZiYv2EjSs/JshiUN
-	 YGYXqAn+NnMke7uu3AbZyKI47CQiAqdL1b68I2qr+zOAFDTAEB404Nx1QY9gvd50jz
-	 Cd/ZoPh0Mp+OuwDdSI7hLLdenjvcOXtMY5HHiFzomjTgqkdn7Fk/50LsEDDKYJM75u
-	 QkW58HlZRPQjkXEVhoFOap79CO0jj2W6I0ok34xXdtabwbyvryw/Iw3KE8f544CJCg
-	 6sFI3m1lGXanQ==
-Message-ID: <sashiko-outbox-270288@kernel.org>
+	b=FTbU2I4tIIpsYZ5tOgIynMMoOGZdx6XutcCEFPEQii0SqW0T2RSL2OX3/EwO2tEf1
+	 5hc4zvMuVPmlDMPBMs0oM91hmz3U16/gO0vyNd/JaH6axKfIPD8V8vXnCRdxeZZzM6
+	 +q1ZVZJyKyadCLwOXDGmc3TPDD3ubt1fPmBNI9vOEXMWc+smkweAc2PXWxIIMd05Ho
+	 f54G4xdUkAxdhhQRU4yoYnj7hxBO+TMDbFYR5YeHziW+zNh/kMZZJKu/dPd+dllRvK
+	 X66dOuSsDAZqktlCjybuhq82liXXl6q8YTRK3X8rlySpZG2yD27uhMNP9MUWl4nclN
+	 QcvuvYx540DVw==
+Message-ID: <sashiko-outbox-270290@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 4/6] block: move FMODE_HAS_METADATA to fop_flags
+Subject: Re: [PATCH 6/6] mm: move FMODE_RANDOM and FMODE_NOREUSE into f_ra
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Christian Brauner" <brauner@kernel.org>
 Cc: "Christoph Hellwig" <hch@lst.de>, "Jan Kara" <jack@suse.cz>, "Alexander
  Viro" <viro@zeniv.linux.org.uk>, "Amir Goldstein" <amir73il@gmail.com>, "Jeff
  Layton" <jlayton@kernel.org>, "Chuck Lever" <cel@kernel.org>, linux-mm@kvack.org, "Linus
  Torvalds" <torvalds@linux-foundation.org>, "Anna Schumaker" <anna@kernel.org>
-In-Reply-To: <20261214-work-fmode-cleanups-v1-4-5ca8e0129dc6@kernel.org>
+In-Reply-To: <20261214-work-fmode-cleanups-v1-6-5ca8e0129dc6@kernel.org>
 References: <20261214-work-fmode-cleanups-v1-0-5ca8e0129dc6@kernel.org>
- <20261214-work-fmode-cleanups-v1-4-5ca8e0129dc6@kernel.org>
+ <20261214-work-fmode-cleanups-v1-6-5ca8e0129dc6@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 09:18:45 +0000
+Date: Tue, 15 Dec 2026 09:18:46 +0000
+X-Stat-Signature: pseohhco8wmfuy9u5gq1sz8asztgxezy
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: DE1E220015
-X-Stat-Signature: tg8hkjb3ba4fts3mth6bi4yxrtue5jto
 X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797326326-168911
-X-HE-Meta: U2FsdGVkX18GFib4pbhJ+lWIRnjnGHK/rZR3zTaxO8dbKyr0bVn9EDut0u6AXNobgD3bMwQST/WmuysbJl/bYdPYH5nTdIvJJUoM1QHiigE3UWH4Qrxpt1KEyT6pRtTU8zE06GUmGlL9dWOJoOrB+2hbCci61J/v2D8wsvB5NoJZ6LK7TLB5Th1yCUnWmkwDEAh0EltKl3SIvlFl1Nz9WW78XOA1V6coliipQTjY9fbq33nT9Y+KBJnRDUIYKkbMklBnzFX65VOO4WPzGoBHZ3dIEIvzNpsAVIWcaN3W4TgJpegZ0xDrYfalYsOBU9pg2Wd/Yoa3hNk29bGWJAcifHG8SAXGnP9yl0wY2sj3NZLExBt7vI22BCQ0ZFvKzKJVfxfROPPP8wXeclyVw/fDgt/8dSJAa/82Bobtn8KV3exEnDVNH5W5xS0rUBZTZr3oCz2P23be1sHeN1k/sHnax6LMDmOpV985h++QD6hA8AzN5DCR0oRIeuOzcZvBMcxcUlKRA6LZmzAgsKjxY9nKH7y740blCvDPZ2grODGbcH7B/01WTcf/oYT64zoXFTNZzrY9tYFUti+gLto0g8dxwtwxsulgmP1cbySrQifLeIw4XPtKJnlTbbEyzX1ypZzFLbp0a57C0vKtXOutA/ghA+7Z28Dq0OvVFxKxlIGDJpVAqW5gH+LLPqdvPaYWYsyF6kwb/gR9sWtzrNnF7QGT7t0Oy0nYBLKRv8zckHVM520y4xblNL4nKAoSorTNdLZlT2avupR/oBISaa6ZwK6FkZU28cxw87N4ALQ+eaGmpwDgF7nhnJwHCKArsvCes5/fs6S6uJQNY5CWfhlzMdeXTseGLDNEe9icBTcxiZnNuphkk+CEWXIRnCjw5WIN6c2Xxc0403GcLqzC44/O4YzW/trvlWMXW/yoz6dYnRybLhcF7SWLQw9G8OAh7u9HvfvEE3531+q6yqmpl5lbLG4
- VbqCJ8T8
- LUXcapmJSb5AyXqb466poFYO+FDPps+o3W3cthde3ybWvJ4QOpadrYsfcI2J67TJh+jOZQQQYj7JeNd1H6RW0ldgFN53q2MW0hgwxPtGt+ZCSqf3IIC6EAAm5Mbb5IW+ya3k6PN+xndGQFJw4R6fc2XW8D/R+gE7M0PDKUNZfFgjEdsd4cPNyDOV4FXlWDRTd0Wa/RHF/Wl/26fPlwBNyvmkwDxTA5rAOGx0gkMYs1oRcwJ4PHFW+nahZzOF3qj2gyVMlE33N7yyD5zelVbsWPLNuwnUbi5sFIT6BD43d0Ym8MeVDXP8NjKD7URmcH80vezXDiqkhdtZdUAZGkBXOBtwQMuE2eT66y4NrQ/Uthqo8DkNzsvFT55hbW+PHidnh9PwAUD6IR5dABJ44/BvtIQgYh+vpW3KAyeoFpmRJQuna9ZRI75CNEtD+8rzEGeuFpxMAuAmtQ0kTX6TywXjzAXDaYFvmcVRdH8XGIyn0qhKFWIapjOk6IO286IgddoeCCMkUl+ADzq/epxKgwoNJBxRrriCIg08S/2dZuHjsvYJu5jDIKkJzCVdKQUNRLk0yxw+JhTKEp4slXHS/hadwfmtJ5i4LYosdyqgjx4kSiOqDozl0Co9/TPEi2hqD6WCKdSVE2IvG+MFU8OvtTOsBh4AaiZPXPdv6pT/3kG0TlozAhY+PuuCb0kGy1PYsjy5WSWlhUpM7fYKEBhjngdck9YXIXXJGmskJwWNYsqFyApjbSa91sBQbOiqkhTkQZl0MV1fuQP49h4pqKqs/TRWrtW4XxXPv25htnDOwcer8PL9MDQAMPbkpfJq+z5BsaeAhQbHr
+X-Rspamd-Queue-Id: A58641C0015
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1797326327-659506
+X-HE-Meta: U2FsdGVkX194bs9n4AkX/uvc2Hn2gwBUrchRt3zd3aW8dEPR8U18LikIMNdvtYVuMx7dyiyAQW2+DtMt5H8u6bceGHc5ZJTjd/tBkwh+pFD4sZiRzys9yuPEsaDKAR9Bo3Cm1lwoZ/qKNIQZ5IVg95JSx8X5QvFzkU6Cekotvv49cmckr3D3WHiZ1odqCJZpU0XgHUNftoCe44tKpAAoZFPTTE5pJurxhUHefW0WiGFtztgNdVDVvhPf89WuhAE5TwcAUZPlBeuPJDmZHnId10nviVZiY+OqKP4ZE+fD+qnYehcUwHqBWpgzCvE8qJz8T/HHN/rOM4xqiEmOfJH0JLUm3CmWWGGexm4w5TqH/TyDQGcvPk+TCjdQcPzUV3+VZO1QB8wLoCLtx2bn/At9CDDyInGXR3YZWX/c8O2RdOCHeOv5z80G0Mr8Vq4+FoWAiEvI180cSaQ91Ta7ILJf5C/sNAz1EPmYcrCJwrHdIht3j3R4ueXUcYxBFq1cqdztnYAVMhCIgtanJDOV8+esa162I1YpnkOOrfn00OYiI2hhPEXT8fzRNay55GJSSEr5wBHmtL8e0+liXrqKdRAJSZiweeflhmxtBDRLtjNz4CXwhZuBACnCZyq3NJN/3+ZKtzRiW3Ea84qQVOy6tq16ogjc7H2revEh6DTn45EFmmFpdUOBqAW07ujGl5sD+weS92rLMSfZkJnHXRoGfuVGM91D2no0T1JNl6mVJzfOVq76rh2Y6l9VPa+VHUyFOssiD2jLmWd4GY5Sn7yh/cepHPKgEFdh72YtfZq/ztoXRPMFj+HL4bMgkPVDC1CJAeEufHSfcoBhlqW0scRbF64Dd2EmFm2g+nvHWkqeihvyKJXomQ6B/4C8aYQlgijdDomc5Sl8P8KOM3VEYvDbocrsL+0Iq6dP/laJSgof8jhKdhAkNSgoSQi/7FD1Q2qobgPvzpydZos0J3qk09NFTDU
+ rJ6uCo5r
+ wGIMGL7oYqU7dUFD/6as/WD/YahgOznB5qCU/01z1/6Jd+rcjwMzOIigUet4iMmURx1uIF2IGrLlOEvGp3gNw1FtgdTRThFwz9bdgzf4kDXA2Me2bcJFVZ+fAdvh1CDq1O+bxrXQ7NZU+tWQHcb9LE+EWpn38zUa2pT5d60+wL5Nle1KO4YoyyzfCnXNvfI1GspGRJ1EEw+wvXLfd7ZLfs4m1yO9SuMlFK0keOcjUWtIhJcVbG/Ix3HKFbXsb5vdBp9NI9IIzukY9UcRKE48zuGnzc/Nl9MHjp7ExVcPkLkoHmmX+H3I1ylH7SsF9VctAblmEz4G2c3KSoT0RinRZpnAnzKf58pai52+cCMu5RSGnxD/JV1DIYpKecSQ540dJudzFg9+rzRJVeMQ5rpYr66ZbNkl+gOyL0bgXB/JFOGfYGtNaoYICNg8ho+Ip+mRfeR99E2E9HpcKOwBcYbOEEBaxnxdlFraQf2i4tTCHn6SU7J9NzlOVbq+cbJOZZYm4hO0il9FJXJhckY4tXndmDAxzPI3rAoRxuQwXQiyP4509hDlUxJrZsq9xOfUKC2auAdEPRaPqXqmmg3quVb4JaQWc7S5zbxDPLfbvgwN7d9KcHp17vJ9xzaECEGz5eAFQiKld+JDdlLlDNPalUT3EhYHoIGotkYWaioUEWrBMQxnBtZiF1IHrp9bQ6HMvDrRZ2NqXdWUrFivagrWcMwcriSwSUUEWAi774ZzRkZImWs9cJQSKXCzBUknajbccBJneE1ke6YlgtTysLF2mgb7JEDZeD+qOjMbyCYIYAhaJyUOwfJ2262xaon2CGbsZLz0j1Q8B
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -100,85 +100,51 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] block: unlocked integrity reads race with
-  queue_limits_commit_update()
+- [Medium] mm: cacheline false sharing in vma_has_recency() via
+  file->f_ra.flags
 --
 
-commit 4482e660fddd81f1fdf496d4ac57f9a5a3b4001c
+commit 72c6e742dabec324c8d8ecba711576c8b5b87688
 Author: Christian Brauner <brauner@kernel.org>
 
-block: move FMODE_HAS_METADATA to fop_flags
+mm: move FMODE_RANDOM and FMODE_NOREUSE into f_ra
 
-This commit replaces FMODE_HAS_METADATA with FOP_HAS_METADATA on
-def_blk_fops and moves the per-disk integrity profile check from
-blkdev_open() to blkdev_read_iter() and blkdev_write_iter().
-
-> diff --git a/block/fops.c b/block/fops.c
-> index 0843797784139..1fb25c873aae8 100644
-> --- a/block/fops.c
-> +++ b/block/fops.c
+This commit moves FMODE_RANDOM and FMODE_NOREUSE from struct file's
+f_mode into a new u8 flags field in struct file_ra_state, shrinking
+order from unsigned short to u8 to keep the struct sizes unchanged.
 
 [ ... ]
 
-> @@ -756,6 +754,9 @@ static ssize_t blkdev_write_iter(struct kiocb *iocb, =
-struct iov_iter *from)
->  	bool need_sync =3D false;
->  	ssize_t ret;
+> diff --git a/include/linux/mm_inline.h b/include/linux/mm_inline.h
+> index ab69b9930893f..a58566f2ef49e 100644
+> --- a/include/linux/mm_inline.h
+> +++ b/include/linux/mm_inline.h
+> @@ -660,7 +660,7 @@ static inline bool vma_has_recency(const struct vm_ar=
+ea_struct *vma)
+>  	if (vma->vm_flags & (VM_SEQ_READ | VM_RAND_READ))
+>  		return false;
 > =20
-> +	if ((iocb->ki_flags & IOCB_HAS_METADATA) && !bdev_get_integrity(bdev))
-> +		return -EINVAL;
-> +
->  	if (bdev_read_only(bdev))
->  		return -EPERM;
+> -	if (vma->vm_file && (vma->vm_file->f_mode & FMODE_NOREUSE))
+> +	if (vma->vm_file && (vma->vm_file->f_ra.flags & FILE_RA_NOREUSE))
+>  		return false;
 > =20
-> @@ -842,6 +843,9 @@ static ssize_t blkdev_read_iter(struct kiocb *iocb, s=
-truct iov_iter *to)
->  	ssize_t ret =3D 0;
->  	size_t count;
-> =20
-> +	if ((iocb->ki_flags & IOCB_HAS_METADATA) && !bdev_get_integrity(bdev))
-> +		return -EINVAL;
-> +
->  	if (unlikely(pos + iov_iter_count(to) > size)) {
->  		if (pos >=3D size)
->  			return 0;
+>  	return true;
 
 [Severity: Medium]
-Can these unlocked bdev_get_integrity() checks race with
-queue_limits_commit_update() when a disk dynamically gains an integrity
-profile?
+Can reading vma->vm_file->f_ra.flags here reintroduce cacheline false
+sharing with f_ref on hot page-fault and unmap paths?
 
-With the open-time FMODE_HAS_METADATA gate removed, an fd opened on a disk
-without an integrity profile can now submit IOCB_HAS_METADATA I/O while a
-reconfiguration such as NVMe namespace revalidation installs one:
+f_mode sits in read-mostly cacheline 0 of struct file, whereas f_ra.flags
+is in cacheline 2 next to f_ref and frequently written f_ra fields.
+Commit e249056c91a2 ("fs: place f_ref to 3rd cache line in struct file to
+resolve false sharing") specifically separated f_ref from f_mode.
 
-CPU0                                  CPU1
-----                                  ----
-                                      nvme_update_ns_info_block()
-                                        queue_limits_commit_update()
-                                          q->limits =3D *lim;
-                                            /* writes metadata_size */
-blkdev_write_iter()
-  bdev_get_integrity(bdev)
-    /* sees metadata_size !=3D 0 */
-  ...
-    bio_integrity_map_iter()
-      bio_integrity_bytes()
-        bio_integrity_intervals()
-          sectors >> (0 - 9)          <-- torn read: interval_exp =3D=3D 0
-                                            /* writes interval_exp */
-
-queue_limits_commit_update() copies q->limits under q->limits_lock and a
-queue freeze, which only gates I/O at bio_queue_enter() inside
-submit_bio().  It does not exclude blkdev_write_iter(), blkdev_read_iter(),
-or bio_integrity_map_iter().
-
-Because metadata_size and interval_exp are written by a plain struct copy
-and read unlocked, a torn read seeing non-zero metadata_size with
-interval_exp still 0 causes an out-of-bounds shift (sectors >> (0 - 9)) in
-bio_integrity_intervals() and corrupts integrity_bytes.
+vma_has_recency() runs on every file-backed fault via handle_mm_fault() ->
+lru_gen_enter_fault() under CONFIG_LRU_GEN, and in zap_present_folio_ptes()
+on unmap, which do not otherwise touch cacheline 2.  Concurrent f_ref or
+f_ra.prev_pos updates on a shared file will bounce that line across CPUs.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-work-fmode=
--cleanups-v1-0-5ca8e0129dc6@kernel.org?part=3D4
+-cleanups-v1-0-5ca8e0129dc6@kernel.org?part=3D6
 
