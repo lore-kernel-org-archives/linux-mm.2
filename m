@@ -1,92 +1,147 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B6744606A31D
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 07:32:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DAED8606A31F
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 07:37:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dFLuFA7h
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rKuWu6qr
 Received: by kanga.kvack.org (Postfix)
-	id C80B36B00EF; Tue, 15 Dec 2026 02:32:56 -0500 (EST)
+	id A969E6B05B2; Tue, 15 Dec 2026 02:37:12 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id C0B1E6B05B1; Tue, 15 Dec 2026 02:32:56 -0500 (EST)
+	id A186C6B05B3; Tue, 15 Dec 2026 02:37:12 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id AD4706B05B2; Tue, 15 Dec 2026 02:32:56 -0500 (EST)
+	id 8E0016B05B4; Tue, 15 Dec 2026 02:37:12 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 348426B00EF
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 02:32:56 -0500 (EST)
-Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id BBC3BA04C1
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 07:32:54 +0000 (UTC)
-X-FDA: 85545400668.28.C80BF9D
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf05.hostedemail.com (Postfix) with ESMTP id 1106310000F
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 07:32:52 +0000 (UTC)
-Authentication-Results: imf05.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=dFLuFA7h;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf05.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id A70336B05B2
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 02:37:11 -0500 (EST)
+Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 335C11C3F6E
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 07:37:11 +0000 (UTC)
+X-FDA: 85545411462.09.0B799A4
+Received: from mta1.migadu.com (out-65.mta1.migadu.com [95.215.58.65])
+	by imf03.hostedemail.com (Postfix) with ESMTP id 6D4C92000E
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 07:37:07 +0000 (UTC)
+Authentication-Results: imf03.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=rKuWu6qr;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf03.hostedemail.com: domain of chengming.zhou@linux.dev designates 95.215.58.65 as permitted sender) smtp.mailfrom=chengming.zhou@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797319973;
-	b=U3ZsPpPag0gIIYO9OsJXGJPCjKTM1bzR0UD43bQ8WGXmMegIV47ozE8ik4rre/Yt3GPoi2
-	sLykTa7jA7PKNHUJf/jkp1/cOnCPs+fDilsfCTEBPhghvN3DCrQ+N+fnomGO3GdCTI/VQI
-	KhiQeHkZFHeArD3gUGbpBv/R0SV5+Ro=
+	t=1797320229;
+	b=wehAjs6WoxDziqYIVFI2GB3jk0w6klEQBd99aV6664b8VKH9sFD1JRihtT9Lh20BuE4eX/
+	ESQg5CTLJEQTBtNXhaejP+b/5rDWrTi9sVmfMUK4KLplcJIjSxaMxVx+lv0dsKdq59u6Ia
+	vrkiq8qFQBRGJNRxA9DELDyvXCkcv2U=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797319973;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797320229;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=u8d8n9gzLVbCGa0BJ+nvrL/1/t9HPNhlHgVT5DLW8jQ=;
-	b=XiVFQz/bP3OO2YCXSn4+74+LtciXaNCBf57ku853paDiVchFT8FHgUdQkzufnTfT9aXtQ+
-	NybyOHNaE9Bs6lqM4Mgx9ZdB/xhOrUgh53XfbdYjMK+jl8xq6z+bJ1pLaNh5TREGmb7tvQ
-	mjlLx3JftwUJJG8mQjqTRQxqCxWqbGM=
+	bh=EeZisldwhYoss0+PggeVAVy+Zdebhcd4OhROxHYb8CE=;
+	b=esVKfvAHSh1apfd5YptcifpNdbI3udqV+jzaY7cfBh/LSr1bVqvn8srOpyM8cTsT3aNU1q
+	cW49DTKETwDdDwFiCrpoEBe+SjvDGcuCdvZYgQuKT8oCJyZ+mM27MGYwXeLQ6WWk2xnk5s
+	jCDOILb+rZEVfvbX57MvOze1Dca/+BU=
 ARC-Authentication-Results: i=1;
-	imf05.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=dFLuFA7h;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf05.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id D085343B01;
-	Tue, 15 Dec 2026 07:32:51 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B66771F00936;
-	Tue, 15 Dec 2026 07:32:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797319971;
-	bh=u8d8n9gzLVbCGa0BJ+nvrL/1/t9HPNhlHgVT5DLW8jQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dFLuFA7hN+If+LgNiVCdp8mW2P89H25RJmkpCpiPVqT4zF0OeXQDTX37Rbxr8YWt/
-	 YszJBIsjH/j6IAB682RZWcPZRZ8K3LkK/jq+e290DKyzd8RnENx833WCeAqfyoGAsr
-	 jbYPELM9fUf1kM0KWkPZJz9bFspWzBf3P2T7gIQfqqmwnS08PQmuqENPE0/WiEFbSC
-	 gn6GoSlFTks4/26JEqyr4NjEXxNKEsSYpTkgmplITRKlEJ9YNEq53XW1iMePC+LiVg
-	 fhOh9ufVEvvMD5XXYp91rpTKap2W7283Gk8rXvxNW8KaN6edsCdXn5w7dMuT73J1WP
-	 BZx2l2WLoIYGg==
-Message-ID: <sashiko-outbox-270131@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] mm/mglru: reparent without aging the parent memcg
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?QmFycnkgU29uZyAoWGlhb21pKQ==?= <baohua@kernel.org>
-Cc: akpm@linux-foundation.org, axelrasmussen@google.com, baolin.wang@linux.alibaba.com, baoquan.he@linux.dev, david@kernel.org, hannes@cmpxchg.org, harry@kernel.org, kasong@tencent.com, kunwu.chan@gmail.com, liam@infradead.org, linux-mm@kvack.org, mason@kernel.org, mhocko@suse.com, mkoutny@suse.com, muchun.song@linux.dev, qi.zheng@linux.dev, ridong.chen@linux.dev, roman.gushchin@linux.dev, rppt@kernel.org, shakeel.butt@linux.dev, tj@kernel.org, vbabka@kernel.org, weixugc@google.com, yuanchu@google.com
-In-Reply-To: <20261214073223.78788-1-baohua@kernel.org>
-References: <sashiko-outbox-267925@kernel.org>
- <20261214073223.78788-1-baohua@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	imf03.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=rKuWu6qr;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf03.hostedemail.com: domain of chengming.zhou@linux.dev designates 95.215.58.65 as permitted sender) smtp.mailfrom=chengming.zhou@linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=EeZisldwhYoss0+PggeVAVy+Zdebhcd4OhROxHYb8CE=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797320224; v=1; x=1797925024;
+ b=rKuWu6qr1LS7ZE9UrKqmNxeLoEiZ8/BMpK18or6BuAhBVHlhUqGR+uZvrWCZ2KR+oYZNuswk
+ 7sfEmcV/QYEUcdJWipKGyiLlc072hsBeDyKf+2SwY2IDubVpAr+SDurp53JJRcIscEg8aHO+ain
+ kzQSRFIMXfY/EK8jSYCtyMyM=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id b486e5f1a46399d5;
+	Tue, 15 Dec 2026 07:37:03 +0000
+X-Mizu-Trace-ID: b486e5f1a46399d5
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain;
+	charset=utf-8
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 07:32:50 +0000
-X-Stat-Signature: m1u9orxpg7x4ajhaw3zpc3zpfuc4pdjy
-X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.100.1.1.12\))
+Subject: Re: [PATCH v2 09/13] MAINTAINERS: remove inactive zswap reviewer
+From: Chengming Zhou <chengming.zhou@linux.dev>
+In-Reply-To: <ayAS-KtHz67wcL-3@gremlin>
+Date: Tue, 15 Dec 2026 15:36:37 +0800
+Cc: Johannes Weiner <hannes@cmpxchg.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Miaohe Lin <linmiaohe@huawei.com>,
+ Naoya Horiguchi <nao.horiguchi@gmail.com>,
+ Mike Rapoport <rppt@kernel.org>,
+ Pasha Tatashin <pasha.tatashin@soleen.com>,
+ Pratyush Yadav <pratyush@kernel.org>,
+ Alexander Graf <graf@amazon.com>,
+ David Hildenbrand <david@kernel.org>,
+ John Hubbard <jhubbard@nvidia.com>,
+ Peter Xu <peterx@redhat.com>,
+ Xu Xin <xu.xin@linux.dev>,
+ Kairui Song <kasong@tencent.com>,
+ Barry Song <baohua@kernel.org>,
+ Qi Zheng <qi.zheng@linux.dev>,
+ Shakeel Butt <shakeel.butt@linux.dev>,
+ Axel Rasmussen <axelrasmussen@google.com>,
+ Yuanchu Xie <yuanchu@google.com>,
+ Wei Xu <weixugc@google.com>,
+ Baoquan He <baoquan.he@linux.dev>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Zi Yan <ziy@nvidia.com>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>,
+ Byungchul Park <byungchul@sk.com>,
+ Gregory Price <gourry@gourry.net>,
+ Ying Huang <ying.huang@linux.alibaba.com>,
+ Alistair Popple <apopple@nvidia.com>,
+ Michal Hocko <mhocko@kernel.org>,
+ David Rientjes <rientjes@google.com>,
+ Vlastimil Babka <vbabka@kernel.org>,
+ Harry Yoo <harry@kernel.org>,
+ Hao Li <hao.li@linux.dev>,
+ Christoph Lameter <cl@gentwo.org>,
+ Roman Gushchin <roman.gushchin@linux.dev>,
+ Chris Li <chrisl@kernel.org>,
+ Nhat Pham <nphamcs@gmail.com>,
+ Youngjun Park <youngjun.park@lge.com>,
+ "Liam R. Howlett" <liam@infradead.org>,
+ Nico Pache <nico.pache@linux.dev>,
+ Ryan Roberts <ryan.roberts@arm.com>,
+ Dev Jain <dev.jain@arm.com>,
+ Lance Yang <lance.yang@linux.dev>,
+ Usama Arif <usama.arif@linux.dev>,
+ Kiryl Shutsemau <kas@kernel.org>,
+ Dennis Zhou <dennis@kernel.org>,
+ Tejun Heo <tj@kernel.org>,
+ Yosry Ahmed <yosry@kernel.org>,
+ Muchun Song <muchun.song@linux.dev>,
+ Suren Baghdasaryan <surenb@google.com>,
+ Pedro Falcato <pfalcato@suse.de>,
+ Jann Horn <jannh@google.com>,
+ Rik van Riel <riel@surriel.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>,
+ linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <7C282A0F-7BD3-48E8-B166-8554BFAE7FC7@linux.dev>
+References: <20261214-cleanup-inactive-mm-maintainers-v2-0-01225afefe67@kernel.org>
+ <20261214-cleanup-inactive-mm-maintainers-v2-9-01225afefe67@kernel.org>
+ <ayAC7-5MFPK4wEyk@cmpxchg.org> <ayAS-KtHz67wcL-3@gremlin>
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+X-Mailer: Apple Mail (2.3901.100.1.1.12)
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Rspamd-Queue-Id: 1106310000F
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1797319972-535586
-X-HE-Meta: U2FsdGVkX1/do99ZD3Q+oU56Fno62IvSNoZJKHK9cwqKIf+WAQyQq7NpiqN5UTA7tmzAHnVPqpEE8VgicTCmbj8m/Sol764RMrqLxpw1HgdFSuEzdHs9uuq2qL9V0EXsEMoj7INGcuBrc2ep3nppVgND83Y4AiLIMy/Sy5xBQfO/BQ8T5VcCoCV/07QTRIgnij1Kk0YuFVxVPCDeSKtlPsdFPTrK7Qy+qzaMKEH1ootU/TJPlMxC4yRrgsMTfMYCtNY0uEcGOoXqN99LOSMDTzibZQ2vmJiTOWo98dAQGGsD/jWs7Pc5ePMKOq/+HYzKe0qFqNppe2Nt1Pfry0BLFzr6JGoK8mHclCPoJsbFRT08RL11G8hotbjqHo+mSMGn12JoP5xTOSt6zTJjnHfDR5npyfYYlEbYLL0fvApD1chOCBqW214MTDDIKwSr7AOnlcnGFyMjMpJPKL72fCSbg8JtOZd7aBoX3+8Bz8s+sMmxu1dMjdlv3CNLBdnoV+O7ayTWlKZpbyPXWD8inedYzS1IdeXj2ImilnB7heaZLRNmKGdhZ5uzls/u330j8GByIrJvTKLsNv61JdNy4mn3GWL+1UsT2rBB5VVobLusNezFkBvMPo8WweBHFG/yuufEIcKmyls6+jpVuF0vCJKzs38VdAusMrWY1qLsq5Ej1us8JV8t5whemgnTL/ihW/+JNkTgANc5Bq7cV0mouP5VBZ5cq8xr5/+VTbFXVp3f2CvSy0e/dAZSlWsvvgd6rMSp8fzOJlfXw4yL7q9mEqeFWh/2lSnuJPWO77DhFyeVmqHAq/nc1OM0ulw2GKgiPhgEHhzKVpYsalYwnK4ICHAkO4u764VRWVTsgRz6BwAv8YzRRqUF8FEKBpUZN710U3WQ0/XvGEYUqURtuVhoGze/0qODPMTA4r2nLaAX1dbZAo4lQa5yIC9/fY4FisFk1mSXF5lveZXQmBxVIdJgNm+
- RYv/aykT
- bc4N3mqJdDJ9gwl2jFj/iWnup5gF7+/calBsN2CmSkcrHO8IcHcOTRZjLIaJmI0kzrM1SYQqYIlUEE9s93sAlmyC3b6FpimXxma5q6pGpSe3U7o0DblcNqHhvwc3Hn7q0UwMrdoO9pJ4rYQ0CGqsWZZiuFOYfZ0OC0l8/+4yORbUI0wRlQxdgZl7u3F1Mqi+DYJa/yNI1cZqlrnoTK0/9DJc4LR1+Ll9JwL2bH7Cf2ua3BMC+9ReI07lfYUvSfYTcBtSWpiWZ8rqQPXIdo7EavY9CutcsO9xGQRIRu5GGQndFAYkdCsTv0XXjwjufFh/e49VVUoPg4bAMowU9ol+j4UBbIcLGHfZsmrA7hysn7G+5koCX/j536ugVc3PcStU81N/3y1fovE8NpTkmdU3q+Uc4KsVom7GSwjwo+JH9EFo1O3tX3pM+n0/FW5T4CM+lQ3kcJk8TLL1U0cWBWi/3PtegwFlihSpb/2wbQyxvsjHwrYTr/y88qnjzCv79oEZKqunAwaZwGambDn3heYgyxI65nqtV9c5Bv5lS29pb1HnPo6VCy4Ien/95dDw2+5usVdGUvepqjyLMWzGCwytvjySJ7nU6fKTXq8yd4F2wLHSrMQfEi0Ut4U6Gl8LZOHjefxjIibvxFMqXesfw1o0PHxRxfI1+zpO4h0lspW7qMJN7VY1TkQW8lKdtsLAdCEtg3NLXxUjDCRi0fZQYn/trs03CgGPYKQc0qKK7+jlvIR3m+HS6Tg1OegTgV4ntmX9ZKtG5urGDp5fxVhZcCknUld8vU2dk3LdSKTD42ETYK/pbClwlXMM3lYCaWM3mq2feK9+Or4MCnWjKRcQ2LY/UNeVJZcVv0dfnzWwI4Ox0U6jzVq6LMSAdG73/83y4FpAasRxm
+X-Rspamd-Queue-Id: 6D4C92000E
+X-Stat-Signature: 53ancrw1wk3nepoakfe6ohwqo5heygki
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1797320227-823119
+X-HE-Meta: U2FsdGVkX1/nyP5M6H4ilCjIBEGgDl41KygowLd8J+su+b2i8kPzGzfe3bH2dzr+P1bYMBUyCyIZganFYkoiU22UgYn0/D94fsPtBeEzaH9a7GH6s5fGnfwGGMzLMnR5/FF97g2aXKWrSH+3+zjrDIYMB/M4uVaPO1+dQaWT6pV7JMNVxvvaNcwcnpGUVzGfRsV+eGerEj1kT3ki59hJlToeY/CKzj2zNmne8tdcmu1kW0WJVLCpdkRn2OFM4Jh/rDqzQKnm3p8cMxPsZ6wwShGd6RnjM798XizBGmo6MMa9oq8y5utWbySYZL7VDZn2hW+h3BRBxvIrdy0Y7YhdgtRND4vCsbWrAA/RZlNI8OSl0nggm5nS88Ls4OghdnfSYEk7mNZd3aCEbEEq8LzaxZy6aCwegsRCYiKRXeBHMcBnEeIa6H1kaXOsM3VzzWXnLYu2wPWdewt4XPPsrXtLhL+CeBKXSiAIBNyZUlD++2/mfhoZP5O0tHaul3/fBwcCyQxIJRChywZ2bSjxDks9HwOnhvxgUTjwMdGy8fyuNAvz19ym8pHG+544fBDxAQzDXuZBpwEGd0aT86ZF7ApzM+PGlswBXSWU97RaPBvYWPAx0HCB22bMe2ozlQvW8GiIMGHbe1yU0c2UiMcfvUjgPBDAwbRGQrdp7ceAJ13ay2GKTjPbiywN6XTexsRQNfu+LQIJYWi2XmqGAr8CZ/ZE2cKK1Ur5cOjUFXEGanDNhy8rE9f5Wkg6gtrOBtdoJ4HXylwlhCa8c7s6qdIBDHD1JnGLY0AmafSmswA8xaKHuK6p8IkdP5+HMH315BAF0JS7nmn6HJJ5Yhv/zPqOTC+oXdq4GRxZjfune3xyl12Nkwgib0M5AmOze4EqENq8xgo680HqQWoSwGPN8INj8g5o/kYDPD2M2hEJmtXh4lf84eoekCi8p+vEwra6tzNfagsY0nTELIeevL2tFyyzLvv
+ kI4x0Drn
+ +kpTtYfuf9L2+g2PPrEDRLbnL0E1fXCprF0AO6eaec+L40ZsRRNk96G6D95BtuGfOQErR8YeaqQXHV2JQOvgB8wgAQ8oUKLrDlHD84rYvfqfR3A4OPG1b8Tm6X3YW4KQj5101fb4qHM4iw4jKQlBVNgKWoDXJHBlrZfYmsk0N8engvnL+fudYy5CZGJoJL+/BhCxzURKtRq0imNHzb1My6JacGJNm8H1SzTlbN11XtivauNb3djG2g+mwvwo30AO0+jGCWEnios4uDiJLAkBCWWS7br6+gz0iSnKCxES8zeLBJji8gvdH6qkXVo52JhfVPvrMh3G7GyMtJlmuIWMk3Nb3Zb8BGAEFT1hB1ab05HXXN0iabdWnaiylmSCXcsFzgrVvHlUmWC6xVXnboTh55CPR6NRsKGlUIqkfw/T3KDUbuNnnY1fvxQHIIvn7U/fYpSOPibbkgd1ZQq81tdSRX/ii5ljxMlMTunefZwvirUJByAtFiHYNk9krVMYpBgsjwCBmZMx8Q3lU5nUI6iOL/AmNyLuJp16PjbMQ3wy9j7NRQtIA73s8S4MC8Y8Ax0x6X5Wu
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -95,91 +150,56 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] mm: drained aging in try_to_shrink_lruvec() leaves reparented
-  folios stranded
-- [Low] mm: commit message misstates swappiness and AGING_PRIORITY
-  threshold
---
+> On Dec 15, 2026, at 00:07, Lorenzo Stoakes (ARM) <ljs@kernel.org> =
+wrote:
+>=20
+> On Mon, Dec 14, 2026 at 09:53:35AM -0500, Johannes Weiner wrote:
+>> On Mon, Dec 14, 2026 at 10:13:17AM +0000, Lorenzo Stoakes (ARM) =
+wrote:
+>>> Over the past 12 months 189 series touched the zswap entry, drawing =
+893
+>>> replies.
+>>>=20
+>>> Chengming Zhou - 2 replies.
+>>>=20
+>>> Remove them as a reviewer.
+>>>=20
+>>> Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+>>=20
+>> Chengming is very good. My understanding is that this is to prevent
+>> the situation where people send patches that go unanswered. Since =
+that
+>> is no risk here, I would prefer to keep him on for a bit longer.
+>=20
+> To be clear, none of this is a judgement on people's suitability, it's =
+purely
+> about reflecting available bandwidth.
+>=20
+> And while it is about ensuring MAINTAINERS is up to date, I think it's =
+only fair
+> to set expectations equally for everybody.
+>=20
+> Obviously though, as mentioned in the v1 thread, this is all open to =
+discussion
+> in the community :)
+>=20
+> Chengming - do you feel you're likely to have more bandwidth for zswap =
+moving
+> forwards? Do you feel this patch makes sense?
 
-commit 3e66c99ac6700117537ca2cea37a9cab5e0090d7
-Author: Barry Song (Xiaomi) <baohua@kernel.org>
+Hi all,
 
-mm/mglru: reparent without aging the parent memcg
+Thanks for the cleanup. I agree with removing my zswap reviewer entry =
+from MAINTAINERS.
 
-This change allows drained aging in try_to_shrink_lruvec() at extreme
-swappiness values once sc->priority reaches AGING_PRIORITY or lower.
+My work has shifted to other priorities, and I no longer have the time =
+to review zswap patches.
+I=E2=80=99m so sorry I haven=E2=80=99t kept up with the mailing list for =
+so long and didn=E2=80=99t let you know sooner.
 
-> - At swappiness=3D0, a parent memcg with no file folios may receive file
->   folios through reparenting.
-> - At swappiness=3D200, GFP_NOIO reclaim may still have a scan budget for
->   file folios, but drained aging remains disabled.
->
-> Allow drained aging at extreme swappiness once reclaim priority drops
-> below AGING_PRIORITY.
+Thanks to everyone in the zswap community for your support. I=E2=80=99ve =
+really enjoyed working with you.
 
-[Severity: Low]
-Should this say swappiness=3D1 rather than swappiness=3D0, and "reaches
-AGING_PRIORITY or below" rather than "drops below AGING_PRIORITY"?
-
-At swappiness=3D0, evictable_min_seq() equals min_seq[LRU_GEN_FILE], so
-should_run_aging() already runs whenever fewer than MAX_NR_GENS file
-generations exist.  The case that misses aging is swappiness=3D1, where
-min_seq[LRU_GEN_ANON] holds evictable_min_seq() back.
-
-The diff also checks sc->priority <=3D AGING_PRIORITY rather than strictly
-below AGING_PRIORITY, which matters because set_initial_priority() can
-start reclaim directly at AGING_PRIORITY (DEF_PRIORITY / 2).
-
-> diff --git a/mm/vmscan.c b/mm/vmscan.c
-> index e504acfed3f68..5d8f661fae31d 100644
-> --- a/mm/vmscan.c
-> +++ b/mm/vmscan.c
-> @@ -5560,12 +5560,12 @@ static bool try_to_shrink_lruvec(struct lruvec *l=
-ruvec, struct scan_control *sc)
->  	bool need_rotate =3D false, should_age =3D false, retried =3D false;
->  	int swappiness =3D get_swappiness(lruvec, sc);
->  	struct mem_cgroup *memcg =3D lruvec_memcg(lruvec);
-> -	/*
-> -	 * Avoid aging the lagging, unpreferred type at extreme swappiness;
-> -	 * rely on imbalanced aging once priority reaches AGING_PRIORITY
-> -	 */
-> +	bool extreme_swappiness =3D swappiness <=3D MIN_SWAPPINESS + 1 ||
-> +				  swappiness >=3D MAX_SWAPPINESS;
-> +
-> +	/* Defer drained aging at extreme swappiness until pressure increases */
->  	bool allow_drained_age =3D sc->priority < DEF_PRIORITY &&
-> -		swappiness > MIN_SWAPPINESS + 1 && swappiness < MAX_SWAPPINESS;
-> +		(!extreme_swappiness || sc->priority <=3D AGING_PRIORITY);
-
-[Severity: Medium]
-Can clean reparented folios beyond max_seq still stay stranded even with
-allow_drained_age enabled?
-
-Drained aging only runs when evict_folio_lists() sets *drained =3D true,
-which requires evict_folios() to return scanned =3D=3D 0.
-
-Consider swappiness=3D200 under GFP_NOIO reclaim with swap available:
-get_swappiness() returns MAX_SWAPPINESS while can_reclaim_anon_pages() is
-false.  Suppose anon is balanced, clean reparented file folios sit beyond
-max_seq, and one dirty file folio sits in [min_seq[LRU_GEN_FILE], max_seq].
-
-Each evict_folios() pass isolates that dirty folio and returns
-scanned >=3D 1.  shrink_folio_list() skips writeback, and
-move_folios_to_lru() -> lru_gen_add_folio() clamps its putback generation
-to lrugen->max_seq, so *drained is never set down to sc->priority =3D=3D 0.
-
-Meanwhile, lru_gen_imbalanced() maps MAX_SWAPPINESS to MAX_SWAPPINESS + 1
-and ignores LRU_GEN_FILE, returning false because anon is balanced.  The
-same stranding occurs at swappiness=3D1 for reparented anon folios when an
-unreclaimable anon folio sits in [min_seq[LRU_GEN_ANON], max_seq].
-
-Reclaim then repeatedly rescans the unreclaimable folio without aging in
-the clean reparented folios, risking premature OOM or allocation failure
-despite available clean cache.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214073223.7878=
-8-1-baohua@kernel.org?part=3D1
+Best,
+Chengming Zhou=
 
