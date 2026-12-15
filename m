@@ -1,137 +1,104 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B0B39606A31D
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 23:10:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A8275606A31F
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 23:25:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=sCvfmI98
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=JC4/vVgb
 Received: by kanga.kvack.org (Postfix)
-	id C9E3D6B05B4; Tue, 15 Dec 2026 18:10:45 -0500 (EST)
+	id CE5E36B05B3; Tue, 15 Dec 2026 18:25:41 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id C75A76B05B5; Tue, 15 Dec 2026 18:10:45 -0500 (EST)
+	id C6F8A6B05B5; Tue, 15 Dec 2026 18:25:41 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id B64EA6B05B6; Tue, 15 Dec 2026 18:10:45 -0500 (EST)
+	id B36EC6B05B6; Tue, 15 Dec 2026 18:25:41 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 8E8C96B05B4
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 18:10:45 -0500 (EST)
-Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 25B4D40DA8
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 23:10:45 +0000 (UTC)
-X-FDA: 85547764050.18.88BC955
-Received: from mail-qv1-f47.google.com (mail-qv1-f47.google.com [209.85.219.47])
-	by imf28.hostedemail.com (Postfix) with ESMTP id 45733C000D
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 23:10:43 +0000 (UTC)
-Authentication-Results: imf28.hostedemail.com;
-	dkim=pass header.d=gourry.net header.s=google header.b=sCvfmI98;
-	dmarc=none;
-	spf=pass (imf28.hostedemail.com: domain of gourry@gourry.net designates 209.85.219.47 as permitted sender) smtp.mailfrom=gourry@gourry.net
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 84B576B05B3
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 18:25:41 -0500 (EST)
+Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 138781C4284
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 23:25:40 +0000 (UTC)
+X-FDA: 85547801640.03.B9E5596
+Received: from 011.lax.mailroute.net (011.lax.mailroute.net [199.89.1.14])
+	by imf16.hostedemail.com (Postfix) with ESMTP id F148F180006
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 23:25:36 +0000 (UTC)
+Authentication-Results: imf16.hostedemail.com;
+	dkim=pass header.d=acm.org header.s=mr01 header.b="J C4/vVg";
+	dmarc=pass (policy=reject) header.from=acm.org;
+	spf=pass (imf16.hostedemail.com: domain of bvanassche@acm.org designates 199.89.1.14 as permitted sender) smtp.mailfrom=bvanassche@acm.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797376243;
-	b=i8kc48PSxoA33aLb3G1ULaHByjIieWyECdjUlWpFvxVZcD20iIUqm06hUNBnKfZNkkMftK
-	UXobhyp0tWzDZQvCU5+uBRftiTCv00y0BPXNLND4udkB/wgfX8vv9BrHrrKO8VcxexFuBr
-	Frd+LN6+cViPE0NbHT2CzJ9rVQ03PgQ=
+	t=1797377137;
+	b=f+6nn6KfbCjAs59Gh6RuVl9fynt12EmV64yinjMWTuMirdRVUXzifBdpqfQdnCA7lmImT3
+	nAi37mxB0H+/3tga0nbIAsi5eidc0F5KTSwJhhNgGS+QdRCnUykgrvRbSLz6AY7+hHX3BJ
+	G9AaqjNHSsSsCDIZXZ2IuV93M39qsxQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797376243;
+	s=arc-20220608; t=1797377137;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=YuOoJ3jrhHVtnrivqhB5SpM0iVg7bCpDR6z2mGuVI24=;
-	b=q6bOG/GJBtKY/rbZpUVrEh11wKpPowWRyi3JYhIkwof4nxzYU1DK/eguMqqYixXseR3SUr
-	Bo2w9cW+R9CEaIjYt/5MvyOTeCcQjdk4vP/tTZfsSrGOKQIzAUPZjzHwNG2NfN6lE30jpY
-	7HBWgd8PMSpFTOCV4/ekEaas3qeKiXQ=
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=Lm6pjvKw+vfa2w6UlofaRXxlcyGtcpdx18/Pp2HHbzo=;
+	b=YwruNlk2mFS3ozQwKhll8OicIzhD6PYYTK9Q1/YB7kNLhZCiRz+VmZXMsiuljDfNG1aKbu
+	sJqnIc0JCykpHuFWsgngG0oW3H/AzaRP0OwJ3GhMuuQXFFjrKUOvoQEzUc4cXwbS7elZhB
+	VgSgKX4OUsmkm4+rtrw03L6nGNbk6aE=
 ARC-Authentication-Results: i=1;
-	imf28.hostedemail.com;
-	dkim=pass header.d=gourry.net header.s=google header.b=sCvfmI98;
-	dmarc=none;
-	spf=pass (imf28.hostedemail.com: domain of gourry@gourry.net designates 209.85.219.47 as permitted sender) smtp.mailfrom=gourry@gourry.net
-Received: by mail-qv1-f47.google.com with SMTP id 6a1803df08f44-9215934a14cso11859076d6.0
-        for <linux-mm@kvack.org>; Tue, 15 Dec 2026 15:10:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1797376242; x=1797981042; darn=kvack.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=YuOoJ3jrhHVtnrivqhB5SpM0iVg7bCpDR6z2mGuVI24=;
-        b=sCvfmI98WiPxfejrFkwAnhXkbJ88tgrZO3Vr6xs4JPk2kR9RlVTE16cKt1KWkeGSRy
-         IbaZ0m0z5aHO6tZG05M9wJ4dAx5s6pkyIwsSIHjGlOCDJ2KufpxzVzHQQ+w3y+4KBior
-         dA635fDGHzAjxl2wcT7VGurr34/s08JMEWnFaj9FxuwR32TbBQu3uwbmrb0Yz7l+NL+S
-         2gJIxYkuZ17EVOItCSTMS+YaNc5FQP/KBQlM1ZXrEqRJyu4g/yLH9yplXxuKkobRi1XQ
-         hoe9iVnYDl3kkMjCs7qSk7Mclo9/LCdvdSLgvmYgf52IfQo3Hx+16V6zO2kpwbfTS5zq
-         ovmQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797376242; x=1797981042;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=YuOoJ3jrhHVtnrivqhB5SpM0iVg7bCpDR6z2mGuVI24=;
-        b=fMq4dfhopBJx2XFN69MHvJ4Db32aAveKVk/g980cz0471CbOxdwx3sweHezdm/uftp
-         SfeUWbyM8yjyu+bhtD5PQoeNZrSrScKNjHFC1FRg637yLF39dG8jvTtnpQo3Gycu8Mdz
-         Ccw2aXWaB1oi75hGhN/RF+acVw/WHbLKN4Up0nyRpQ+1cpONRATJmtu6Rc6duEGgccmm
-         gaJb/c+TqFE1w27uDnjtPLfStNHmsCsG5nUqlNJQh7leiHlxhN553nDWr5reAs5+hAHq
-         QtIBqXwmx4WsJR5V76WmjPFgi5Ee17SlCAWc8IDC3MS/OkOWzALbEtLUT3DILF2tR521
-         yp6w==
-X-Forwarded-Encrypted: i=1; AL+hErHlYf7fBuQshL1quNxorZlp4pia58begXZVS4OKQAfiT4UQgYDzwrVxFHiJfD3WSz0uRY/sW0FZxQ==@kvack.org
-X-Gm-Message-State: AB4q+uFnQ+efk2Y02hTVA3H9vp5wOjFL4UnwSj8obUjZjOtuwc4OmwX/
-	+zJxDvgwd0INmQ7W1GLFW8IMh6/QkrCmgITKhLnYPUzmY7bcSzk4m1cRAATUTB/7/2I=
-X-Gm-Gg: AZFdTZe9NqrhXD8yb+fS87Iyhn5Ier8iBmI15MaBwWgoE464gKaWUqmmswJYXOW+bPB
-	k+kqhocAFZHg1cropZ6DilW3V8ci3tSHrashqx5oapL+HTrjNuFvyImFFPBh17M51dVaNVHOe+3
-	gDqhSJJoXkMTVZwAruUT3lADbvO9uiEnADP5Yn/1XCp9QI+mbJIC4HjKdF6PHt9OCiKCl0gfxyC
-	7Mqn1yaG4EwXRopQD2MF84NJjFQJuAFNTaAvP74SUAaud7FC7/YPtOPChyL5qJ6t6jppb855voY
-	5IZMkx/XgM5YyOFT+LKYT8mFcOSDPvuVUSzjN9ZoS+dOy6/Uwp8uaJ7dWuh/izdimQ7HAfAePdS
-	19JT+1T35WXTO+5+i45wAJZZDTlYquw7lWDJf+4dUIn+WoNxbzX00isCquzFoeuvrywuA3ZuId3
-	OAqWT5miRbbu+AduDISPBAxoJ5NF3ZSco3+Eu6nlQKYDJ9XcBfvLvsRckLuM0g88axnS9nJGnZu
-	n9rU0xcncwYx0lXNZrs5htYL+AihDVkdStqXzfU1gy1GluDKxVPWpZNnk2eElrEI8G3kjTwM/CN
-	Bz9y5csjryjqr9UQ2b0WI+fIDaVWsG0CoX/QqrdiDiHLKawi8TGWR0gIYXfccjr5n7gEZpHCGpp
-	nS8NMAw==
-X-Received: by 2002:a05:6214:46a0:b0:921:5577:a429 with SMTP id 6a1803df08f44-924364b1a28mr11177726d6.6.1797376242190;
-        Tue, 15 Dec 2026 15:10:42 -0800 (PST)
-Received: from [192.168.50.27] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924355be14csm5650586d6.3.2026.12.15.15.10.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 15:10:41 -0800 (PST)
+	imf16.hostedemail.com;
+	dkim=pass header.d=acm.org header.s=mr01 header.b="J C4/vVg";
+	dmarc=pass (policy=reject) header.from=acm.org;
+	spf=pass (imf16.hostedemail.com: domain of bvanassche@acm.org designates 199.89.1.14 as permitted sender) smtp.mailfrom=bvanassche@acm.org
+Received: from localhost (localhost [127.0.0.1])
+	by 011.lax.mailroute.net (Postfix) with ESMTP id 4jptSv6FZLz1XLX6n;
+	Tue, 15 Dec 2026 23:25:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
+	content-transfer-encoding:content-type:content-type:subject
+	:subject:from:from:content-language:user-agent:mime-version:date
+	:date:message-id:received:received; s=mr01; t=1797377129; x=
+	1799969130; bh=Lm6pjvKw+vfa2w6UlofaRXxlcyGtcpdx18/Pp2HHbzo=; b=J
+	C4/vVgbf2qsSL6fWKWKCWUYSU+U0GyUoCBF2yIxgEkTmUSJ4cuCBknrnVxLyJB0l
+	Ehjc4IA9VHS+ny6qmkJCvyiElWINvaIhZCEHuiiuwpn99KdDKCSWR5lG9ZwBlKHg
+	rf+5bZRpPCRrEy6T8qFxLaYMvTqb6nyyCGBHHVEDahOIz6xKUhzlV/Rg24/uSyZJ
+	7Sl4m28pELG0r0LFNjfOYF4ytgAKV9zH8d6AM8Ous/aaiWGaF90RSO2rxLHdbnbP
+	iwDI4JYObzHdnp/Crsssi5Sh1FsyDVRE749zKhV3DjWThO4w1uU+wChGzV38Iy6k
+	lpx3EsdMJWKEwPcyutFZA==
+X-Virus-Scanned: by MailRoute
+Received: from 011.lax.mailroute.net ([127.0.0.1])
+ by localhost (011.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
+ id C2Igkf9o3_2s; Tue, 15 Dec 2026 23:25:29 +0000 (UTC)
+Received: from [IPV6:2a00:79e0:2ed2:d:572e:9480:39b:1543] (unknown [104.135.182.43])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bvanassche@acm.org)
+	by 011.lax.mailroute.net (Postfix) with ESMTPSA id 4jptSn07yVz1XMYJp;
+	Tue, 15 Dec 2026 23:25:28 +0000 (UTC)
+Message-ID: <3666576e-e12f-4811-8ebe-8c501691d463@acm.org>
+Date: Tue, 15 Dec 2026 15:25:28 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Content-Language: en-US
+To: "lsf-pc@lists.linux-foundation.org" <lsf-pc@lists.linux-foundation.org>
+Cc: linux-fsdevel@vger.kernel.org, linux-mm@kvack.org,
+ linux-block@vger.kernel.org, linux-scsi@vger.kernel.org,
+ linux-ide@vger.kernel.org, linux-nvme@lists.infradead.org,
+ llvm@lists.linux.dev, Marco Elver <elver@google.com>,
+ Peter Zijlstra <peterz@infradead.org>
+From: Bart Van Assche <bvanassche@acm.org>
+Subject: [LSF/MM/BPF TOPIC] Advancing compile-time thread-safety analysis
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 1/4] mm: support PFN remap mmap actions on nommu
-From: "Gregory Price (Meta)" <gourry@gourry.net>
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: David Hildenbrand <david@kernel.org>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- Andrew Morton <akpm@linux-foundation.org>, Jason Gunthorpe <jgg@ziepe.ca>, 
- Suren Baghdasaryan <surenb@google.com>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
- Jann Horn <jannh@google.com>, James Houghton <jthoughton@google.com>, 
- Peter Xu <peterx@redhat.com>, 
- =?utf-8?q?Micha=C5=82_Miros=C5=82aw?= <mirq-linux@rere.qmqm.pl>, 
- Muhammad Usama Anjum <usama.anjum@arm.com>, Arnd Bergmann <arnd@arndb.de>, 
- Andrei Vagin <avagin@gmail.com>, Stephen Rothwell <sfr@canb.auug.org.au>, 
- Kiryl Shutsemau <kas@kernel.org>, Zi Yan <ziy@nvidia.com>, 
- Ying Huang <huang.ying.caritas@gmail.com>, linux-mm@kvack.org, 
- linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
- Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
-In-Reply-To: <20261215-sashiko-bug-fixups-v1-1-8973fe8293d6@kernel.org>
-References: <20261215-sashiko-bug-fixups-v1-0-8973fe8293d6@kernel.org>
- <20261215-sashiko-bug-fixups-v1-1-8973fe8293d6@kernel.org>
-Date: Tue, 15 Dec 2026 18:10:41 -0500
-Message-Id: <179737624109.1830275.8748936692473404601.b4-reply@b4>
-X-Mailer: b4 0.17-dev
-X-Rspamd-Server: rspam04
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Rspamd-Queue-Id: 45733C000D
-X-Stat-Signature: kccrbrq63wjhzcd46qnxxmu3nxs5bznd
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Stat-Signature: f3cyr1wqcj1e36fcgyyn4h6cwqmofm4d
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797376243-373384
-X-HE-Meta: U2FsdGVkX18q6mAA9+pIZ0FREWUcC43h/rDuzA8a4Pt9z0fqt0kbt90xlVx/liS7mL9lUIWB1XgLJZtFBY3Hz5jfiwsQWmctiZe0hBL7x1ZzJup2dG/0C3QwQAXY5pC+846zdrDsXt+/l8CpP/et0G21yltBRtivAPjBSRiF/QFlkuyxD5a/iTYUiyFwvVHPR7bVv8pQSdRiurelopoQUdGNpM50dspWQ01yrd60Infj8l8N6sxBS/POZm6rFVHfrjcjqB1szAoupsjOouQolH2zSFje+DdB8QLDvcOu2rpFri0eE6/jI7lAuSE7KEYX6rHZ8zSC3/isOHhYSsNPrM0QGVRsIIHFszwIAKCTBQpH1zJZpQ5pgikXxWS/YTrXuFDpswUkkHEUjWJOGwUWwe8arNP5lAjM7seSEYYCUcjecOzvNZNqX8jtOqyO39+4iPQU3G7Wj1RdLWQumLcVpoqe1XOEElmOIVXuH8hMsNrbpJOjDC8kScYrZoIHk4eOJpoR9Hb0Hb+P2hSVH+9f4rX2Im9GJo5c8/Js/hQd+bDFO/Br3vZeGnZDq/vLF9TgHUycx52H3d730ECZhn6ok0Hma4s1L23WRYbLx5cpcqDoCKszql9CoX2tHqLkoIt4w8X0RzRCOVD9U6A58lJtj8Ca1yxl6T7a9x6RsKFFWcLHrjtNjTVGBdx+fTb0AqOV90tOrC1cXu/gp1+3SABm+tpsyDDrqNSD5lUP7VlzylW8Um/Ib/FEMEpxHiLCOxwRhrzWrFnm64jkVxDL2NOfmMQZ6HRAG3h8zhVjM65OiSeroEl3KUfnByvmHkhAAx0GXNDXab/xelJ5dq4NSOpCTnNwKzNkyYtuuOZhKWzgdcuZERz5Xk5HFf09vYkIhTQJnwl/1BLo98YuczNKj4+eXmDhuvAx8GpuxIzRDX4T4+fy/kjZxyHV+g/fuA9xsjrt7gG3kTczpnB8q/e2htv
- z1v9YBIv
- Grt1WRQoBqf4IfLUGMTXH1+wB0Tc4b8E4huiZE5W0mL1lOXEJCuqNTESPO+26yKw1xbSdiaCCw0W+DzU4yD5RWV00hwBXUFDxG7TH1D10mmspAIHmqbra7Vtxv9s2ydaEnjDhHR7NM4ShFFb/aCLLn5+20Qg4k3wuKSFnvcLn1gywEz/q+BnAOXc64f0J34S7AY9qLXbydedKd8uDXhITl77poK8QYkZH8JDev/Rm4IQi+YousuluMv8Qqauh+QzKlHJpKh9DnmqFAO+p6Gd26JenKipCWvznuNnvuJ9qYS5+1MV+/OegOkXQrN+s9S3xemR4uAX72eNyATpv1XCgPTlR4+rFv//wBg+4YnfPUD09QYd6hcRw46fPu/OWJysWXa3HBOU2VTRZAVYyXXl6cR/FYryGBHGbtZK/pkx8XM7VofYIf1JXhZgLrQvD+K/YrfywVZJMrPHf3P8sXRjEIuFmPOUtibB/8yKGGwciOiA+CuX+JYDSpbZF4wnno7IpYfPUf503ewlPTWfiCixKoXR9orYCU4vWdYwuCUBhZTT1x+e0oe6WyxCkIiMKQr+gNERd95kMZvopawdRS/S2wS/Lgg==
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
+X-Rspamd-Queue-Id: F148F180006
+X-HE-Tag: 1797377136-434119
+X-HE-Meta: U2FsdGVkX19Kv/4VqG45FIK4SjOfu0zzYiGOFRsNwXtkweVyhv/cRbWpT3SNWXwVcRV2I+5EKn9wGT0fxpxPl04hkpdHdfJ9XB6srtcNeArhFCFSPRTMb/vieTIwR9A+HYY7VYnvXa9qO1JoviGl0BnFNyS/JYIp2Xj8neQL1ndNRixqSzdH1Yp69GQVztZx3IyF/fX/6tsJz2EQEBfj7MA1ZLAG5EON/MyadaYvZvjaeNqRGjtGrNjH0ApMvGRextwvDuqRO1SUTiw7mOeIMG//ddq15PV4uLNqkXvzWhdgeTJFqRPslmZUw3d8ZBw2wSV+Wid0TKjHdEk0Qf2dkkw8ZMD+wpLTA1HCpEOijhC6Q3rYPUziwWB0Ue5OnpLVmtdNyKucJNKw5YqqKl+lPHzEmZCkgS4uevcLV7a9aTk5fxkKAYR06YBsG/RwqVSaM55vOG2J8ISmBFI3YQUUa6T7LNuWx+hh8nHxCpUaDEXZ4eZX7Sv6iOTxpS2eWmQvsC1/eyg2yptFyhm8kN3NS+lVxkKEhtn6X3puajLDKNhdmHazP3j0267n2vEQQA17rUqInoUtAkgukGCOjLpKUoHyjFNBwvHe9GN67c3g2iVDWeecjMoNFns1CoA7B9CbEu+2erCeYyIKzvleaVJxcnaRDba573M8h8T/isLJzjNWgP/6NUzH127v69PUllNF6uIzixU7BTxPkv0+fm03HeFLVVJUW1y3ko5OYqTHqBgOeCq60p/ku3bM7+t5nE2OKdMgGpxzaZkcMVj4cOVHNIs8Yy3ifA0uIejn19NKs0UVtTF0Gh7sdhjJ+RoGyT9M9AjDLj0vlVI8Ut9uNrYCZQW070nIdsPRvFfJWRNqi6SnnY+DK+apvem0+7uH/biy6c32ZL6glfbe9Jt6gkFQQxlpkjwZmGGa1w+w4S6xIianPNPwBr/QX+BqY8buguaD64oBQVb+7WsK0LrgOyI
+ HO/XiRXZ
+ NfQ9AxAFkjuNAFBH1/3yKFxRwttYqxQz5NqEQMw3SgxfAJc5xPY1dBsdiF1jMMw5lXyRXqxKs+pOuR/tM0huDe88S/xyx04a5PdkX81tsgxWysQ96aZCLCA5nR+HQOkibl11g3YTy+fkvle8yu6PIvtNv6+u1sqFGiF6FpbLO6ZdznvD6voAOWiLGEJTPd0z+0H9WMXDmXvM6LSGwfe1uIhgBiF2/JJPIdxQ45D1Y6+K2UDn+m/UBDNy7Og3+PdA0wVvcBwEx68dDvcQPLBVPUFYZ+87CUsSYSi4FYdZpNlw/sAJ4IbgLgumHlbqznfzgaD/gCL45xbf2njJIlKhadaASYu2EoM0NMy//jHj7MIWe7K+FNvX8E56ofGtCOPpeDtwCvUI+QV/Pdys4/oMMRlxHIt1NG9JDFekxLtteih149bYuwvpjac1eSxw9tiekWLXgzU/1zmdLzuhiSI/9s1gxkabx6LuW6djpSHZqNXuUuwngwz4ZxIxlctd5LigPJkh11AuPqbqyHigsEd5AfoM/w8g19cU3IOlioUD9N6bAjoWBMqYuXxccSasu16lBNElY9+lyqUF51+Cehvuq0A24ZMEpFacvd2Yq36lmuHeSVD22mlnGt2B3SXmdd30s4yiG5U95HQcCNIzBOkcljfmN7AA+jZsDbY60YbyHnEgY7ni6ep7YamtQu5GvIZ4PMU9sD4fVfLL4Qzlx69Zo99gNpECkOlHWxsQQ
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -140,32 +107,110 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-12-15 14:22 +0000, Lorenzo Stoakes (ARM) wrote:
-> Commit ab04945f91bc ("mm: update mem char driver to use mmap_prepare")
-> converted /dev/mem to specify a PFN remap mmap action rather than invoking
-> remap_pfn_range() directly.
-> 
-> However, on nommu, mmap_action_prepare() and mmap_action_complete() treat
-> PFN remap actions as unsupported, issuing a warning and failing the mapping
-> with -EINVAL.
-> 
-> This is despite nommu providing remap_pfn_range(), which simply checks that
-> the address matches the PFN and sets the appropriate VMA flags.
-> 
-> As a result, mmap() of /dev/mem on nommu, which previously worked, now
-> fails.
-> 
-> Fix this by having the nommu mmap action handlers invoke remap_pfn_range()
-> and io_remap_pfn_range() for these actions.
-> 
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Fixes: ab04945f91bc ("mm: update mem char driver to use mmap_prepare")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+During the Linux 7.0 merge window compiler-based context and locking
+analysis was merged into Linus' master branch [1, 2]. That series
+replaced the Sparse context tracking with Clang's more advanced 
+capability analysis. In addition to the existing __acquires(),
+__releases() and __must_hold() annotations, __cond_acquires() has been
+improved significantly and __guarded_by() has been introduced to support
+capability analysis. Since my 2026 LSF/MM/BPF topic on this subject [3],
+adoption has grown from 7 Makefiles to more than 70, including block/,
+drivers/scsi/, drivers/ata/, drivers/nvme/host/, drivers/ufs/, and fs/ext2/.
 
-Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
+While Clang's capability analysis has already proven useful for
+finding locking bugs at compile time, experience with enabling it
+across more subsystems has revealed that several features considered
+essential by the Linux kernel community are still missing from Clang's
+thread-safety analysis. These features are:
+    * Annotating functions that return an ERR_PTR() value. ERR_PTR() error
+      values fall in the range [(unsigned long)-MAX_ERRNO, (unsigned 
+long)-1].
+      This is not yet supported by Clang. Today Clang only supports two 
+sets of
+      return values for conditional locking functions: zero and not zero.
+    * Supporting idiomatic return value checks such as
+      `if (mutex_lock_interruptible(&lock) < 0)` without having to
+      rewrite existing callers to test `!= 0`.
+    * Verifying that the implementation of a function annotated with
+      __cond_acquires() or __cond_acquires_shared() is consistent with
+      its annotation. Even with the latest development version of Clang,
+      annotating a function with __cond_acquires*() suppresses analysis of
+      the function body, just like when adding the __context_unsafe()
+      annotation.
+    * Expressing that a function requires that at least one of a set of
+      synchronization objects is held. Since Clang 23, __guarded_by() 
+accepts
+      multiple arguments for variables.
+      Reads require holding at least one listed lock (shared or exclusive),
+      while writes require holding all listed locks exclusively. By 
+contrast,
+      __must_hold(...) and __must_hold_shared(...) already accept multiple
+      arguments on functions with AND semantics; what is missing for 
+functions
+      is OR (disjunctive) semantics.
 
--- 
-Gregory Price (Meta) <gourry@gourry.net>
+To support the first three use cases, I am proposing to (a) modify Clang
+and (b) add support for two new thread-safety attributes and the 
+return_range
+attribute in Clang. A Clang prototype that verifies the consistency of
+conditional locking code with conditional locking annotations is 
+available in
+[4]. Additionally, I'm proposing to add the following Clang attributes:
+
+* try_acquire_capability_range(first, last, cap, ...) and
+     try_acquire_shared_capability_range(first, last, cap, ...)
+   Declare that the listed capability or capabilities are acquired
+   exclusively or shared if and only if the function's return value lies
+   in the closed range [first, last]. For example functions that return
+   an ERR_PTR() value can use [0, (unsigned long)-MAX_ERRNO - 1] so callers
+   checking IS_ERR() are analyzed accurately. Functions
+   returning non-negative values on success and -errno on failure can use
+   [0, INT_MAX].
+* return_range(first, last)
+   Declare that a function's integer or pointer return value is always 
+in the
+   closed range [first, last]. For example, combining 
+return_range(INT_MIN, 0)
+   with try_acquire_capability_range(0, 0, lock) on
+   mutex_lock_interruptible() tells the analyzer that positive return
+   values are impossible, so both `if (ret < 0)` and `if (ret != 0)`
+   work without modifying callers. A range cannot express that
+   mutex_lock_interruptible() only returns 0 or -EINTR, so callers that
+   test `ret == -EINTR` still have to be converted.
+
+During the session I would like to discuss:
+
+* The design and semantics of try_acquire_capability_range,
+   try_acquire_shared_capability_range, return_range, and a syntax for
+   expressing that a function requires holding at least one of a set
+   of synchronization objects.
+* Next steps toward broader adoption across storage, filesystems,
+   memory management, and eventually tree-wide checking.
+* Whether or not to introduce support for OR (disjunctive) semantics for
+   annotating functions.
+
+Linux kernel code annotated with try_acquire_capability_range*
+annotations is available in [5] (return_range() annotations have not yet
+been added).
+
+Thanks,
+
+Bart.
+
+References:
+[1] Marco Elver, [PATCH v5 00/36] Compiler-Based Context- and
+     Locking-Analysis, LKML, 2025-12-19
+  
+(https://lore.kernel.org/lkml/20251219154418.3592607-1-elver@google.com/).
+[2] Jonathan Corbet, Capability analysis for the kernel, LWN.net, 2025-03-10
+     (https://lwn.net/Articles/1012990/).
+[3] Bart Van Assche, [LSF/MM/BPF TOPIC] Compile-time thread-safety analysis
+     for C code, 2026-02-27
+  
+(https://lore.kernel.org/linux-block/d132a95f-8a24-4cea-b09f-68db804c137b@acm.org/).
+[4] [clang][ThreadSafety] Add try_acquire_capability_range, trylock body
+     verification, and return_range
+     (https://github.com/llvm/llvm-project/pull/250738)
+[5] Bart Van Assche, Linux kernel annotated with thread-safety attributes,
+     November 2026 (https://github.com/bvanassche/linux/tree/thread-safety).
 
