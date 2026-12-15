@@ -1,95 +1,98 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9DB7C606A31D
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 13:16:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6A1C3606A326
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 13:16:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=be0alBAN
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VDyRLk5E
 Received: by kanga.kvack.org (Postfix)
-	id A05546B05B3; Tue, 15 Dec 2026 08:16:27 -0500 (EST)
+	id 71D416B05B6; Tue, 15 Dec 2026 08:16:38 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 98BE46B05B5; Tue, 15 Dec 2026 08:16:27 -0500 (EST)
+	id 6A7946B05B7; Tue, 15 Dec 2026 08:16:38 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 854D66B05B6; Tue, 15 Dec 2026 08:16:27 -0500 (EST)
+	id 596626B05B8; Tue, 15 Dec 2026 08:16:38 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 5D4B16B05B3
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 08:16:27 -0500 (EST)
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id DE88F6B05B6
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 08:16:37 -0500 (EST)
 Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id C7D9A1A065E
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 13:16:26 +0000 (UTC)
-X-FDA: 85546266372.27.7C6C0B0
-Received: from va-1-114.ptr.blmpb.com (va-1-114.ptr.blmpb.com [209.127.230.114])
-	by imf10.hostedemail.com (Postfix) with ESMTP id A2212C001C
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 13:16:21 +0000 (UTC)
-Authentication-Results: imf10.hostedemail.com;
-	dkim=pass header.d=bytedance.com header.s=2212171451 header.b=be0alBAN;
-	dmarc=pass (policy=quarantine) header.from=bytedance.com;
-	spf=pass (imf10.hostedemail.com: domain of liuxiang.277@bytedance.com designates 209.127.230.114 as permitted sender) smtp.mailfrom=liuxiang.277@bytedance.com
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 685D7A03AE
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 13:16:37 +0000 (UTC)
+X-FDA: 85546266834.27.525E2E6
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf14.hostedemail.com (Postfix) with ESMTP id 9D8ED10001E
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 13:16:35 +0000 (UTC)
+Authentication-Results: imf14.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=VDyRLk5E;
+	spf=pass (imf14.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797340582;
-	b=hu11iCrzu7wjErasjjnewBMLp0bQmfIAdab4xTMzAaVkNa9B/ZRld6E4KNQMzc/0dlPiUF
-	w4TpC1PztevXbMOtGOgr83dCqcWzce8QrNiMfgIO5o/L/UGBr6zlz2LDsDqXqf50ZSO3o7
-	iZpo/84JzV1MEeoLFIebxxGBSbkX9Ok=
+	t=1797340595;
+	b=i0YsHRj7o8suSGcUH5tkT0BVidmnasXfSC8ck+IELqxGIzedIyUKpcBpR7qA+SDdRVQSeX
+	7izrkGPUdMFzR6TYhUgwbVF3Xwv3n4mcU1ucsDsQBKjoy6JADPJ4+NlKY7Vbkarg6/aQij
+	gviAUH6jLJLnQ1NtYfu1bmxTk59iL10=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797340582;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797340595;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=oax0ltW+gIxHnLvW6CMUNEv4aohrxyCB7poiE4wbUt8=;
-	b=OmbgQs5N7GoEg0f6uWHfCScQtGWee7LQlk0DwXvRI/tC9g9PDcLJf71tX11nFEn8Icym71
-	9WCegzZMJZQqAGZsw2CxIFw7ZRztn5GvqdkVD7ACAGcGIgzy0hCxXALqPXuRFDCui/8dAw
-	FMYyY9Fu2Q3SQugK+JwwRDwYRZmVqRo=
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=Z71nMC55Is0yjsdbbnw4qj3w+3bX8J/mjUfBTarnzWE=;
+	b=H3VhyL2HbkArfZ2wMq0QG+35qHXM1W6eBZM2nhYSmrKpA+opONvQj92CPqoPCnycfxco6m
+	gjfF+HD1tjEgLk2MDy3SlY4h2W4Qh3mWK8QYfLJMVStRykBcvlq/Axt4WjeQ9gKU4WfZgD
+	tFthNgPnlV67kvMu6OE20la9tCTZ3xY=
 ARC-Authentication-Results: i=1;
-	imf10.hostedemail.com;
-	dkim=pass header.d=bytedance.com header.s=2212171451 header.b=be0alBAN;
-	dmarc=pass (policy=quarantine) header.from=bytedance.com;
-	spf=pass (imf10.hostedemail.com: domain of liuxiang.277@bytedance.com designates 209.127.230.114 as permitted sender) smtp.mailfrom=liuxiang.277@bytedance.com
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1797340576; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=oax0ltW+gIxHnLvW6CMUNEv4aohrxyCB7poiE4wbUt8=;
- b=be0alBANSWJxJmNTS7T/Sni37vGKu0nfHR0vFBwXRnQZ4cBUnY2RpNxqWebxCRr4OMJxEN
- 6H8nLzFQczFHvLAFQZ1ZxEqp8S+ByB9JUe0TRhHW4P+Lew4hDMzjJC5gA0ubdRcIM7WiCB
- q903fL6GsrPS5R7GGxdElYxihNZSTelq58rPefPM5kqMUeqUfrmFzde5S3YiUCs147SlFZ
- qctT4Gm7m8UP+RWzq9MPqJgLiWqt/s6ToXtLEKunZKhSKZ6Ur8+GvOgOcBuqDBr0o3ndCd
- FqVO8QCuqJWOjikg/4bh66ImOsJO0yVIcA0LuzDf6o2EX4BN1oQPl2d1rbk0dA==
-Message-Id: <20261215131554.799168-1-liuxiang.277@bytedance.com>
-Content-Transfer-Encoding: 7bit
-X-Original-From: Xiang Liu <liuxiang.277@bytedance.com>
-X-Lms-Return-Path: <lba+26b213d9e+6963be+kvack.org+liuxiang.277@bytedance.com>
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 15 Dec 2026 21:15:51 +0800
+	imf14.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=VDyRLk5E;
+	spf=pass (imf14.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id CEC504057A;
+	Tue, 15 Dec 2026 13:16:34 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29BA71F00936;
+	Tue, 15 Dec 2026 13:16:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797340594;
+	bh=Z71nMC55Is0yjsdbbnw4qj3w+3bX8J/mjUfBTarnzWE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=VDyRLk5EkgD4E22vku6ug/SdxurmvJGDjqpK0TwvST+zhDK9MqRAfb227iaipoJQG
+	 21qa1FUJXJujz+bBI6T25bsLd6f9Q/7wl7xLKc+QNqUmRbD1LJpBDeze8Nxt4zzLZe
+	 n5Zp2EQiPj4KjS5wZP3Sb1DU7a8azKGqLxal5b1xxuUEZ1pe9Ytsk9ovgf+4BC161s
+	 ZN1Q9CDrbi8Mlh8jzITSg34WXYnuTg0w2DYdlc9pbSrm6TlIvLpMhUCzJ1EVLmoKoD
+	 Epl0gTOi/tkbqe20jFR4ZRITMBwT7zr9Sw9eJAMYTotudiVXjkq2xCWul+2ux/bZa7
+	 unkRYvsy0Rxdg==
+Message-ID: <sashiko-outbox-270653@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 1/2] mm: page_alloc: Add a "lazy" flag and use it to
+ skip page migration
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Daniel Scally" <dan.scally@ideasonboard.com>, "Vlastimil Babka" <vbabka@kernel.org>, "Johannes
+ Weiner" <hannes@cmpxchg.org>, "Suren Baghdasaryan" <surenb@google.com>, "Michal
+ Hocko" <mhocko@suse.com>, "Brendan Jackman" <brendan.jackman@linux.dev>, "Zi
+ Yan" <ziy@nvidia.com>, "David Hildenbrand" <david@kernel.org>, "Liam R.
+ Howlett" <liam@infradead.org>, "Mike Rapoport" <rppt@kernel.org>, "Andrew
+ Morton" <akpm@linux-foundation.org>
+Cc: linux-mm@kvack.org, hughd@google.com, kieran.bingham@ideasonboard.com
+In-Reply-To: <20261214-lazy-cma-allocation-v2-1-699b2f27708e@ideasonboard.com>
+References: <20261214-lazy-cma-allocation-v2-0-699b2f27708e@ideasonboard.com>
+ <20261214-lazy-cma-allocation-v2-1-699b2f27708e@ideasonboard.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.20.1
-To: "Andrew Morton" <akpm@linux-foundation.org>, 
-	"Kairui Song" <kasong@tencent.com>, "Barry Song" <baohua@kernel.org>, 
-	"Bo Zhang" <zhangbo56@xiaomi.com>
-Cc: "Johannes Weiner" <hannes@cmpxchg.org>, 
-	"Michal Hocko" <mhocko@kernel.org>, "Qi Zheng" <qi.zheng@linux.dev>, 
-	"Shakeel Butt" <shakeel.butt@linux.dev>, 
-	"Axel Rasmussen" <axelrasmussen@google.com>, 
-	"Yuanchu Xie" <yuanchu@google.com>, "Wei Xu" <weixugc@google.com>, 
-	"Baoquan He" <baoquan.he@linux.dev>, 
-	"Baolin Wang" <baolin.wang@linux.alibaba.com>, 
-	"Yu Zhao" <yuzhao@google.com>, "wang lian" <lianux.mm@gmail.com>, 
-	<linux-mm@kvack.org>, <linux-kernel@vger.kernel.org>
-From: "Xiang Liu" <liuxiang.277@bytedance.com>
-Subject: [PATCH v2 0/3] mm/mglru: fix premature OOM under min_ttl_ms
-X-Stat-Signature: ou5cfjswu6yxut4558p9sfimh63ku3k8
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+MIME-Version: 1.0
+Date: Tue, 15 Dec 2026 13:16:33 +0000
+X-Stat-Signature: ah6pqbch14wyio7g5xbjqikgg71xgaf1
 X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: A2212C001C
-X-HE-Tag: 1797340581-738900
-X-HE-Meta: U2FsdGVkX19flxdkbT4ogzhQqQOQsT7gg6ixAlVfKTxunsCARt/8no0qtthbpBuzPUsDHqv5t8UJbkYa+rVl9lpe8gQJTdqqbNcY5zttDj5uO29INdZZYgrkrZfnezZlvAQ3XqHGHDjcI4dc7Na5TgEhlSoEwCECM0b41eOoO+9MDA2y+Ag+7elwJ83mz9Cfmxt/MA+lIC+J7VNInfn8WbCxlv781HUjkWnYFhrYQDnccaMaxYf5AeynjrgCGbt5J4SMXCnqG+r6kD0Ab/lww3GYbEIpsQVxqJfi/IF7Xcy0pSOpQlBiRn+57B3PW0FaEi8UfgbDsYqGHiqIBH5iMnvFXMSTC+7xxKq1Qw9dCsvnazIyIEYcxgcjFXKb7AE3Fv2lMr1D+R8d3Hl/zdD6R1Y3lppSJQYPQXFLXRgOaD+PqWMtY4ItejjFp0vojj6RanWNm+4J+Ki/sJS5OP69Vgf330uaSPpM8Jj0jZL+807ogFlr5CwvC0c22b/buIGcF/+7+zHRvwTqY5Z45e5JMrq+Xl8VDWSZxV79XlsskiAuqWFal0FE8SkVQ47P5XNHHIuO2+PT1rPPJhdujC1wSLbHELU6D85chzRJs3BkTmtBloc8dCLppnAy7wH9kqhvKnWmdHrrcuU1tROaV9GUPvrrC52idD+BH0alMCKS1iOrn8+BrvU7ezT0DOcGaP/8/r2T9CioWjP8/RrDpuutk005tOqTCpfTu37NRQrg4AzpqVUc3vzJgMtBwHcOHUnc18kOvjRTs7pXPCTbjCYdAqO1bQPeQYgB/8zFy1OfOqarUlicF2IIFCs4m27c2cxwzsVMehiLZkgnjmveK6Qe9yVv88yHcJSWN2mRV2g1LIGvJ006JZVz8eq9NTgfTlOQkeRJrw78FXW4dFqedGDF7fpoARq3rD3okgswvvMrX6uke+2e1vde0rIv7EDQWFu/+OvmEMiw4rp453T3Jb3
- Q9y9bAqK
- yIB5g2jhfQ99zQLmQcGW50qKIMy0qHPLB6ciq4Lbztyr2LGBI1AkV/+/UCk4UDENzqEhQ53VSRayuDWeG7ua1YYhfWGbHxx/30GC+BSGa9nC9ouwYWU9eXxJMcVIN8T4Rfk2HrXmIfC49Z8Hh9YOcLOzYooo/h2U2dW89fBONtQzkDm597zm+0wEHidRGf2mbmj7yV9U1HyNZ7AyBJtGYHWJ7Dl1pH1a9ZLEJPDoF08bGwEKud6gs96/XznGnRwcyE8waGis8MeNmw25fJe8qvJwVJrxR1y68/jlO9mIE+FK8iSsn+sjdeA26/lNX9BL+iXo1H1MRzVgAK7sGIMOPf0wavw8fviE+VwHcF73djJ5TkKOoJXLVbk5nmLAjl1pEusU4vgcIkWdhvkbYqi8lV0rNIM5Qq7yBA6IQhDYneZEDcVwyQMAzjwR7H27bzLeecVFfkI8jY0O4jMDU9KonKpNKVlXpBxaxtYA3Qk17g58nZk/SSza/cOEyrTurIpAJn60Q9vPYxASsNm14syNrZmqLW8ymM9o6aH3MCn+4yii5PVEvSfRUzvlWXg==
+X-Rspamd-Queue-Id: 9D8ED10001E
+X-Rspamd-Server: rspam09
+X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1797340595-649782
+X-HE-Meta: U2FsdGVkX1/vcWEZLFu1k0+j+oWrl2Se4mld4hXYrDzAHedIvpY9QZ5xKxuCmwCJTPg5fcN5E2SNlgF7foivLCqSgH/WM75VxJrMgcK3PDTJMpQI8r1xT/P1abw+qnX0H3+1W5uLwWo/l12AunLirBBMP9tF+ZJlZB6BlZa3sTB1TJ/6Az2GZGGNLxqlAg/vWXS1vo38FfR8mLMBSzjPUs+g4gzDdZLOB/fOT3i6X0/U3xrnnnCpHdVbwbzjVIgMu5pyLl/6jp6ZeJ+7FIleeW1IfAy1VqZ86shYDKXfiD0/FiR6kgg/m5Ph9EZQWbXDPcUQafH6aI5Cd5kgt4jwNGffQUkT3Vb74GTUzMaHFlL/juGDXBFacbwHXZiXM1EVlW82K1ZtQN0UxIsFKnneXWXje/frgZuGMyo+8R1A9aLESxhds53iS1vFAW+pQrLlqrKSMZylo2RrFgQPOtaEr/p7CQGa0fMeary22ddU/xpXPxQabAheTZwDwX7BlIVS5CX7kdyhr3rPPcXhp1LXRupw3SAWoTblVtHeKoBdD/aWA+MMpYqN05R8QMFR/H0c+85lupUP+EGS8kjh43R4FcsVOC3sZRif81peIZWv/qWUA0d/MqiVF46k+DG0SkZIEWBA+4wYEdqbFCFW5lt0N1M1NI33tYxXq4aLtVjRoeRvr5JoUkHbXEGNwXVVjfPTrz42yFeZ2aQIWvGRJYD6gfuMBzrl78s4n5+YfjkmP2ezk40pdatHQPdIoCQeJ+sx12h0CaAZMHOIMqyrQ2CdyczR84j0WPS64oGnyQ2N2wXOO4fr3i5LVPYdv9dEPBM/+tN+Azl0oT1M5FFzu079BsZIpl8rkNBFn5bCHXWRWCoYb3Yw4oBJWllDVxZg5EryPx79W77Entu0MW9F4jgXWMzv8WuEOoZ/OWLIvRjnvd0rT1x2+PLGrvOetyK+5eDL/1+XFKMHangyl9jQWXf
+ Y7Vt59H1
+ tIGrBYGNnOsWkfv1BiqgXSGZ+9ZXEQq61/Xs/HcyDFKHY6cp1fLPFyJUgPAwB/P00wa8/MRw3vu/NtrQqN1oZKIptTUbDNUCvDzUMelje6hiBi7iiTDVfHzypqgIrEtdhZf0JqgKflwEhqhr5E8BvQ/cPDYWG8DTpfQeNpgd9KMIIvNGylkp9wX5SZTmdu7oKRq2xxJyFjJa25m76LsizTZZyiiWkZsw3U1aroAxrW1x7DweMmenVqh8Zf0ciGqUlL1eiwedZrQRfNwmh13PS0HKxxetR9+vI5JmpjUPNjZf4dxx8GpOZ/ijpamfjr/Wk77vP7tcSvOszCUQCVFyi3T1awpWYo1llqY62rAeYyOjajv6/ITH71w65w8O4Kw4iEs+2EYMY0Sx7+9YnB8TFIe9P3pYdrSO7KBbGDYlC3beE3zymPPbuhbffqeVieEe9jvfPUrNwnJftWM8he4y6jnt0nfv0DScA2e7bwky9T2/+QHAOQUMyVthNvMOlhW8YalpmPP6DExNLL7sGn4zEfSPSPYIcqHuPfkXe21+W4PzhwTp5spEce37nLojQdyQDk2g6R0uuIIYB58gRcA33oaO0v+aqI8T4hlXXi9FjMSMUAAtIs7oZobsghmprghc8KA3R6cu/sZk/LjdOCH0esbrwUo2+dt1olVaNe9QTG6jd/J4uXliqxlYlCrpa9dVBkmHxjO7zuOkvavWz2VOIOHXYT2J+7FA1nLre64YalYWkyUsHI/GIZheE/JXbC9FdYhJ2uDO5WQO96pb2XWGqSxHLoUtcc3vJ8NWnOKK3+lAf9ia1CzvN8uPD5MTNSHtf6CIqmCmvkhgr18hxoV4UveeR4nxfY1OjVJfyc535DK9tkmU8411uNlR2/wS/mODfQEBz
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -98,87 +101,127 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series fixes premature OOM kills in lru_gen_age_node() when
-min_ttl_ms is enabled, following the discussion with Barry Song and
-Bo Zhang [1] and review feedback on v1 [2].
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] mm: ACR_FLAGS_LAZY still drains all PCPs and isolates blocks
+  on busy misses
+--
 
-Overview:
+commit 81b79a6e74a503d8fad970c24d4d3b00f9225b6c
+Author: Daniel Scally <dan.scally@ideasonboard.com>
 
-- Patch 1 skips lru_gen_age_node() during boosted reclaim
-  (!sc->may_writepage || !sc->may_unmap), mirroring
-  lru_gen_shrink_node().  Otherwise, because sc->may_swap is cleared
-  during boosted reclaim, anon-heavy workloads with few file folios can
-  hit a false OOM even while the node is balanced above WMARK_HIGH.
-- Patch 2 removes the ineffective set_initial_priority() call from
-  lru_gen_age_node(), where sc->nr_to_reclaim is still 0 on the first
-  pass and where patch 3 caps priority at DEF_PRIORITY / 2 anyway.
-- Patch 3 caps the priority passed to lruvec_is_sizable() inside
-  lruvec_is_reclaimable() at min(sc->priority, DEF_PRIORITY / 2).  This
-  lowers the first-pass per-memcg floor from 16 MiB (1 << 12) to
-  256 KiB (1 << 6) to avoid premature OOM across many small memcgs,
-  while naturally avoiding Sashiko's 1-page residual issue and
-  preventing tiny idle cgroups from aggregating to suppress min_ttl OOM.
+mm: page_alloc: Add a "lazy" flag and use it to skip page migration
 
-Changes since v1 [2]:
-- Patch 1: carried Reviewed-by from Barry Song, added Sashiko
-  Reported-by/Closes tags, and quoted the relevant Sashiko bug report
-  description.
-- Swapped patches 2 and 3 per Barry Song's suggestion: patch 2 now
-  solely removes the ineffective set_initial_priority() call from
-  lru_gen_age_node().
-- Patch 3: switched from node-level summing (lruvec_reclaimable_size())
-  to capping priority at min(sc->priority, DEF_PRIORITY / 2) in
-  lruvec_is_reclaimable() as suggested by Barry Song, addressing
-  Sashiko's 1-page residual finding and keeping max_zone in
-  lruvec_is_sizable().  Added Sashiko Reported-by/Closes tags.
+This commit adds the ACR_FLAGS_LAZY flag and skips
+__alloc_contig_migrate_range() and replace_free_hugepage_folios() in
+alloc_contig_frozen_range_noprof() when it is set.
 
-Out of scope: per-memcg min_ttl enforcement during reclaim (the first
-issue noted in commit "mm/mglru: restrict eviction accounting to
-eligible zones") and high-order (sc->order != 0) OOM handling.
+> diff --git a/include/linux/gfp.h b/include/linux/gfp.h
+> index 63a7654c725fc..b0d53ad7885ec 100644
+> --- a/include/linux/gfp.h
+> +++ b/include/linux/gfp.h
+> @@ -386,6 +386,7 @@ extern gfp_t vma_thp_gfp_mask(struct vm_area_struct *=
+vma);
+>  typedef unsigned int __bitwise acr_flags_t;
+>  #define ACR_FLAGS_NONE ((__force acr_flags_t)0) // ordinary allocation r=
+equest
+>  #define ACR_FLAGS_CMA ((__force acr_flags_t)BIT(0)) // allocate for CMA
+> +#define ACR_FLAGS_LAZY ((__force acr_flags_t)BIT(1)) // take the lazy pa=
+th
+> diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+> index aa1ed599c7c6b..f62480b0faaa9 100644
+> --- a/mm/page_alloc.c
+> +++ b/mm/page_alloc.c
+> @@ -7407,30 +7407,32 @@ int alloc_contig_frozen_range_noprof(unsigned lon=
+g start, unsigned long end,
+> =20
+>  	drain_all_pages(cc.zone);
+> =20
+> -	/*
+> -	 * In case of -EBUSY, we'd like to know which page causes problem.
+> -	 * So, just fall through. test_pages_isolated() has a tracepoint
+> -	 * which will report the busy page.
+> -	 *
+> -	 * It is possible that busy pages could become available before
+> -	 * the call to test_pages_isolated, and the range will actually be
+> -	 * allocated.  So, if we fall through be sure to clear ret so that
+> -	 * -EBUSY is not accidentally used or returned to caller.
+> -	 */
+> -	ret =3D __alloc_contig_migrate_range(&cc, start, end);
+> -	if (ret && ret !=3D -EBUSY)
+> -		goto done;
+> -
+> -	/*
+> -	 * When in-use hugetlb pages are migrated, they may simply be released
+> -	 * back into the free hugepage pool instead of being returned to the
+> -	 * buddy system.  After the migration of in-use huge pages is completed,
+> -	 * we will invoke replace_free_hugepage_folios() to ensure that these
+> -	 * hugepages are properly released to the buddy system.
+> -	 */
+> -	ret =3D replace_free_hugepage_folios(start, end);
+> -	if (ret)
+> -		goto done;
+> +	if (!(alloc_flags & ACR_FLAGS_LAZY)) {
+> +		/*
+> +		 * In case of -EBUSY, we'd like to know which page causes problem.
+> +		 * So, just fall through. test_pages_isolated() has a tracepoint
+> +		 * which will report the busy page.
+> +		 *
+> +		 * It is possible that busy pages could become available before
+> +		 * the call to test_pages_isolated, and the range will actually
+> +		 * be allocated.  So, if we fall through be sure to clear ret so
+> +		 * that -EBUSY is not accidentally used or returned to caller.
+> +		 */
+> +		ret =3D __alloc_contig_migrate_range(&cc, start, end);
+> +		if (ret && ret !=3D -EBUSY)
+> +			goto done;
+> +		/*
+> +		 * When in-use hugetlb pages are migrated, they may simply be
+> +		 * released back into the free hugepage pool instead of being
+> +		 * returned to the buddy system.  After the migration of in-use
+> +		 * huge pages is completed, we will invoke
+> +		 * replace_free_hugepage_folios() to ensure that these hugepages
+> +		 * are properly released to the buddy system.
+> +		 */
+> +		ret =3D replace_free_hugepage_folios(start, end);
+> +		if (ret)
+> +			goto done;
+> +	}
 
-Testing (512 MiB QEMU VM, MGLRU enabled, plus W=1 builds with
-CONFIG_MEMCG=y/n and CONFIG_LRU_GEN=y/n):
+[Severity: Medium]
+Does skipping only __alloc_contig_migrate_range() and
+replace_free_hugepage_folios() defeat the fast-failure goal of
+ACR_FLAGS_LAZY on busy ranges?
 
-- Many small memcgs (72->176 memcgs, <= 4 MiB clean ext4 file cache
-  each, min_ttl_ms=1000, boost=0):
-    baseline: OOM-killed reader at group 110 (oom_kill=1)
-    patched:  completed all 176 groups, reclaimed 62,150 pages
-              (oom_kill=0)
-- Protected memcg (one memcg holding 160 MiB of expired file cache below
-  memory.min=220M, alongside an unprotected young pressure memcg,
-  min_ttl_ms=20000):
-    patched: kswapd OOM-killed the unprotected memcg while the 160 MiB
-    protected cache remained intact byte-for-byte
-- Boosted reclaim (512 MiB swap, ~270 MiB of expired anon pages,
-  < 64 file pages, ~172 MiB free well above the ~10 MiB high watermark,
-  ~6 MiB watermark boost, min_ttl_ms=10000):
-    without patch 1 (patches 2+3 only): kswapd OOM-killed the anon
-    workload during boost
-    with this series: 11 boosted rounds returned early without memcg
-    walk or OOM
-- 70 x 1-page expired memcgs (70 expired memcgs holding 1 file page
-  each -- 70 pages total >= MIN_LRU_BATCH, each below 64 pages --
-  alongside a young pressure memcg allocating anon memory,
-  min_ttl_ms=10000):
-    patched: kswapd still triggered OOM on the young pressure memcg
-- Empty/tiny expired memcgs (20 expired memcgs totaling 11 file pages,
-  or 20 empty expired memcgs, alongside a young pressure memcg,
-  min_ttl_ms=10000):
-    patched: kswapd triggered OOM as expected
+Before checking whether pages in the range are free,
+alloc_contig_frozen_range_noprof() still calls start_isolate_page_range()
+and undo_isolate_page_range(), taking zone->lock with IRQs disabled to
+move buddy pages in and out of MIGRATE_ISOLATE.
 
-[1] https://lore.kernel.org/linux-mm/20261203160122.1562883-1-liuxiang.277@bytedance.com/
-[2] https://lore.kernel.org/linux-mm/20261209143133.4163015-1-liuxiang.277@bytedance.com/
+It also calls drain_all_pages(), which blocks on pcpu_drain_mutex and
+drains every online CPU's PCP caches for the zone, and
+test_pages_isolated(), which flushes free_hpage_work via
+wait_for_freed_hugetlb_folios() and fires trace_test_pages_isolated().
 
-Xiang Liu (3):
-  mm/mglru: skip lru_gen_age_node() during boosted reclaim
-  mm/mglru: drop set_initial_priority() from lru_gen_age_node()
-  mm/mglru: cap priority in lruvec_is_reclaimable()
+On a busy range, a caller that retries without ACR_FLAGS_LAZY pays twice
+for this zone-wide work.  A caller scanning multiple busy candidate ranges
+in a populated CMA pool repeats the isolation, all-CPU PCP drains, and
+hugetlb flushes on every failed probe before falling back to migration.
 
- mm/vmscan.c | 23 ++++++++++++++++-------
- 1 file changed, 16 insertions(+), 7 deletions(-)
+Checking whether the isolated range is already free before calling
+__alloc_contig_migrate_range() would avoid tearing down isolation on a
+single-range retry, while multi-range callers would need busy ranges
+rejected before pageblock isolation and PCP draining.
 
+Separately, ACR_FLAGS_LAZY only says "take the lazy path" and its retry
+contract is undocumented on alloc_contig_frozen_range() and
+alloc_contig_range().
 
-base-commit: edb1ba61d5cb8543fbb3f23d745a5a87c0530ba3
--- 
-2.20.1
+The inline comments in alloc_contig_frozen_range_noprof() also still state
+that migration ran and all pages in [start, end) are free, which is no
+longer true when ACR_FLAGS_LAZY is set.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-lazy-cma-a=
+llocation-v2-0-699b2f27708e@ideasonboard.com?part=3D1
 
