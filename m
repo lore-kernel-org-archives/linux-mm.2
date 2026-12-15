@@ -1,104 +1,145 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 99865606A31D
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 19:13:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9DEA6606A321
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 19:14:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=jpE6PVe7
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hdVXCCOj
 Received: by kanga.kvack.org (Postfix)
-	id BA1C46B05B7; Tue, 15 Dec 2026 14:13:31 -0500 (EST)
+	id B7D796B05B9; Tue, 15 Dec 2026 14:14:22 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B782E6B05B8; Tue, 15 Dec 2026 14:13:31 -0500 (EST)
+	id B53FC6B05BA; Tue, 15 Dec 2026 14:14:22 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id AB6216B05B9; Tue, 15 Dec 2026 14:13:31 -0500 (EST)
+	id A6A536B05BB; Tue, 15 Dec 2026 14:14:22 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 4BC346B05B7
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 14:13:31 -0500 (EST)
-Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 97B23A0A52
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 19:13:30 +0000 (UTC)
-X-FDA: 85547166180.13.B455FBD
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by imf27.hostedemail.com (Postfix) with ESMTP id CC9AB40009
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 19:13:28 +0000 (UTC)
-Authentication-Results: imf27.hostedemail.com;
-	dkim=pass header.d=linux.microsoft.com header.s=default header.b=jpE6PVe7;
-	spf=pass (imf27.hostedemail.com: domain of ssengar@linux.microsoft.com designates 13.77.154.182 as permitted sender) smtp.mailfrom=ssengar@linux.microsoft.com;
-	dmarc=pass (policy=none) header.from=linux.microsoft.com
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 783FB6B05B9
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 14:14:22 -0500 (EST)
+Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id D98AB1207BF
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 19:14:20 +0000 (UTC)
+X-FDA: 85547168280.23.84BB7BF
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf07.hostedemail.com (Postfix) with ESMTP id 11E4440010
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 19:14:18 +0000 (UTC)
+Authentication-Results: imf07.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=hdVXCCOj;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf07.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797362009;
-	b=jjaGMsKl/r6r7HmDMVf7hKcHoVLkwxQjchCSdyFgiNs5cOPl6O4jXUELxHO2HWk/uzZUck
-	jGCuif1FCcepYxTOjMBmM/ak+FVQNpYf8qhocoDWuEsEt10zIroiT6pfxQCCy4QUosQ3+M
-	Pw8PL/hTmsFmIx7MfT5THHohrVc7bCk=
+	t=1797362059;
+	b=22fPraCBYm0h2GQ/pCxMh8kevdPwQifV6Vb32MliBeqhByGmDxmXFrt48Lq8T7Rf3hxOpF
+	HeEBdWOyVIIxV9uLjAs/RBNZ50eskHA/Za/60cXPvh/13yN3/gsCigfM1oqaJDe6eZwVNQ
+	qleyFs/JslnoRHzhuUcQYoSZZ0i47zA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797362009;
+	s=arc-20220608; t=1797362059;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=8NRE/HsRfxbvXDO5rn3UvgarUahNwicaID+ukkox3B8=;
-	b=Kj8M5HaHL0UN8CVyg7JIh+H66tG7cbrt5tkZZFD7ay4CPHUy+W1rhNDF+l16e3/GYpFbPA
-	eQlsnvx/hi5WCmR+43suJyMkuLGMd+aRks1GN2PffXvgk3sYPdIvTtiHtEUt0tvq50lchf
-	vD3LxWfB9BhOU/fm8d9Fgvj/WGBeWYo=
+	bh=CkrZ65T42od03TswiHILDpXiDqr9B0FsABB97CBjKsQ=;
+	b=zz4euI5oQObXO0hBzTAgYjHvqBHvJuVUWS4YqtXGgv+u1RY8bijxP8cWtQraFG+6o61yBo
+	9dEMP1NaGGJ+UxVzG67qK6RGH+4dnhEW8TDYOIiYEYnXQTJHKuj/+4abuFE8xhIne0gVX5
+	962hjeEFDcOZVi8qakrTya3v0CLkCN0=
 ARC-Authentication-Results: i=1;
-	imf27.hostedemail.com;
-	dkim=pass header.d=linux.microsoft.com header.s=default header.b=jpE6PVe7;
-	spf=pass (imf27.hostedemail.com: domain of ssengar@linux.microsoft.com designates 13.77.154.182 as permitted sender) smtp.mailfrom=ssengar@linux.microsoft.com;
-	dmarc=pass (policy=none) header.from=linux.microsoft.com
-Received: by linux.microsoft.com (Postfix, from userid 1127)
-	id 2067920B716C; Tue, 15 Dec 2026 11:13:21 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 2067920B716C
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1797362001;
-	bh=8NRE/HsRfxbvXDO5rn3UvgarUahNwicaID+ukkox3B8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=jpE6PVe7Uuur6Iqt3vsQeKeBynXd/9L2PnKL87XzC2pxVRvwRicwof1vBcOpXA0HQ
-	 yyq5LYPYVduRWwSsmd2yLrFcDKRTDagkd2TiomNGoXh2UUu/94d9KCPEtT0F8EDAkI
-	 ZCHMtudWl1mnONuZVD+Oqk5a2NEcf35hWnaNe8Rw=
-Date: Tue, 15 Dec 2026 11:13:21 -0800
-From: Saurabh Singh Sengar <ssengar@linux.microsoft.com>
-To: Pasha Tatashin <pasha.tatashin@soleen.com>
-Cc: kees@kernel.org, rppt@kernel.org, juri.lelli@redhat.com,
-	nik.borisov@suse.com, tglx@kernel.org, vschneid@redhat.com,
-	kprateek.nayak@amd.com, vincent.guittot@linaro.org, bp@alien8.de,
-	jpoimboe@kernel.org, cgroups@vger.kernel.org, tony.luck@intel.com,
-	david@kernel.org, mingo@redhat.com, akpm@linux-foundation.org,
-	linux-mm@kvack.org, seanjc@google.com, ljs@kernel.org,
-	zhangguopeng@kylinos.cn, dietmar.eggemann@arm.com, mhocko@suse.com,
-	vinicius.gomes@intel.com, vbabka@kernel.org,
-	linux-kernel@vger.kernel.org, peterz@infradead.org,
-	surenb@google.com, hpa@zytor.com, x86@kernel.org,
-	dmatlack@google.com, tim.c.chen@linux.intel.com,
-	kexec@lists.infradead.org, pratyush@kernel.org,
-	dave.hansen@linux.intel.com, rostedt@goodmis.org,
-	gmonaco@redhat.com, jgross@suse.com, mgorman@suse.de,
-	graf@amazon.com, linux-edac@vger.kernel.org, liam@infradead.org,
-	ridong.chen@linux.dev, blum@kernel.org, longman@redhat.com,
-	bsegall@google.com, srivatsa@csail.mit.edu,
-	jloeser@linux.microsoft.com
-Subject: Re: [PATCH v2 4/8] x86/cacheinfo, mtrr: Skip stop_machine rendezvous
- in cache_ap_online() when MTRRs match
-Message-ID: <ayGRUUBYSMetB4LM@linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net>
-References: <20261019011446.834487-1-pasha.tatashin@soleen.com>
- <20261019011446.834487-5-pasha.tatashin@soleen.com>
+	imf07.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=hdVXCCOj;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf07.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 4F111435EC;
+	Tue, 15 Dec 2026 19:14:18 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B7C01F00936;
+	Tue, 15 Dec 2026 19:14:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797362058;
+	bh=CkrZ65T42od03TswiHILDpXiDqr9B0FsABB97CBjKsQ=;
+	h=Date:Subject:From:To:Cc:References:In-Reply-To;
+	b=hdVXCCOjoY0tQSH3cLKeCOx5A0Ygxw56Kpx/a7lknHeidoyHupTztJyRCRJ8UOseM
+	 XSOfoGlcjHXnTzeTxi+ut66aQxyyrXyIWLgOayeZiKitQWasSbgVbJaZr7H+qSsS+H
+	 BwU9YwN/xL2X7RIM+ddU2iKidy7npTbNHuqMwAM7N1zr4DzzuqVtufMjV71oat68Pz
+	 i4w2QoCNHJiRNdNbR81P6+UZMxxSS42kBMWvVu2T4oEGR8rnnTi2HKvUgSNavDb4ay
+	 /bP++iKfLxdaPsP1OBpEx0YimFFrwlNWvFuPxtnZqwkGpdBbyQn5ODOfWw3UkRJvFe
+	 jzBCrCTk9e1ew==
+Message-ID: <77eecaa6-1a67-4f0f-a738-3566164415cd@kernel.org>
+Date: Tue, 15 Dec 2026 20:14:12 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha256;
-	protocol="application/pgp-signature"; boundary="s80DGtgJQ10uoz9g"
-Content-Disposition: inline
-In-Reply-To: <20261019011446.834487-5-pasha.tatashin@soleen.com>
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: CC9AB40009
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] mm/migrate: unqueue a freed THP before dropping it
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+To: Zi Yan <ziy@nvidia.com>, Chris Mason <mason@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
+ Kairui Song <kasong@tencent.com>, Yeoreum Yun <yeoreum.yun@arm.com>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
+ Gregory Price <gourry@gourry.net>, Ying Huang
+ <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
+ linux-kernel@vger.kernel.org
+References: <20261215141331.35341-1-mason@kernel.org>
+ <C1EEB0AA-4A31-45E2-87AE-8819DD5C0A3B@nvidia.com>
+ <fbad0e1e-3e9f-40a2-b5ce-0fd8eb253984@kernel.org>
+ <d64c4812-145b-4c67-9fed-778056d8c267@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <d64c4812-145b-4c67-9fed-778056d8c267@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: dc6qmbb7xgi11z4g7zrrhpdns7grunsi
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Stat-Signature: 14rs3u5whdpt7o193zx6sfs6378szgy4
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797362008-477209
-X-HE-Meta: U2FsdGVkX19QDmgUHRQNpwBEbDpTLquciIkT2tuQQvAQa0uw0OfhFdODD+bKL1EH+fC82E196sId0k8am2gRgjCGbUVWb5TxlALdmy3iWy3mO68FNDgCsgTQRoYDPyMIVlkBU4RTg2tVcRGREEjOMZORQDP6wd95aYVB+MFzMSHp8PHx4YxHW/Uh5GSIDKlXByz/86nOhcikcoeQbX1oCR4iOTCr4ZR/+CN9TeGZK2f5LU42UkA+Jvwjb+5rytIZjyrFGm0PaWth4j9CpTXCBjUONvX8YO4DCPtnKoKWYnv3s+UaQFlpXiHVegtktkFAzNkVpHdO8mCNSscT8nX2GRUynI+zi66mUJIklFuVJdE5286qSCShKxIDKYIZ3sksw4+Q0FvPktDPzwWKWEDLf7NqI1uml3lX9PmjO68SEj/uBLwWhaWeFn5XPsRHKslXrifhMv5307Gj+brznHv5yzMlcnodL3vZ1UfFqLru+2zH/uxEOoRX3HAsuVMjjXLa97X1lP7FXFOnvKq6xDEaQk2tYOLCjPTiVxmzfqx48ygiaHCwGujCpvQdl8Ioy+2TAoXFP1j5LKAl9TktthwZlnxJyPHU9i9OIK1VI6PZBRaJjE1WpD3cYVrV6zt/SGPMiQCKPvRSK7L6GOGFkoLjPSDAgQDZEhzBRznBc8T/nGI9Jg2Fg6YdDdQ2v5LqnXNkWrZSEtiPMWylcv4I0bKlxq+JVoqZgEuq93MwV8FMNYdrcXTHhXYvhJ/0zDo6VlD9aNMWFb2BhG4E6eAADb2Mq6oj7TL86V565hxQdQuCjo93O/dizpfm/I6rYMIglFCxtdQkDDXBGIOU0A287sqQxMYnpHK+sv1D5Ls/mtwzsyzdY+FkoZhD8aCKU7YkaS4kVGITZ1vmcJI6MpBub70ERoT/ebMmoJBomEU4W0nSim5I2j1IjZENaV4s2P4O4naHRqXDjlgKN7ElNZ9o60/
- 19xFJhif
- c+jP7PE7LhKfShUwNzeIrxeW6NPMf4U8LO+a3EZzJgX99r3/v8kTYosL4rY8d7yYG/cL5EvR/BShldlasrHptnu30sw0Apao9t5ZT8oU/2OcJKAakY+rsBRFZRM97OCFjE6K/H29ViRvYBKIJ+GFfxWPxKxFyPvmeNkVnp1x7BRSfs7lkhH20yfxA9UwOTvAbzi8teyrxUWAEy6fDTeVWMIPIwkjqnJDHN5pN969bESm3pu8nKSwbpe8og9k7DEdY/IgefwH6+clNpZV5kjYr6dlVUSp7ju6fdvfu3iciHD0o9AaZCAXCLdK3FcZZLUgsqm7Nt/SvjE4JHWlkfdVBzxsj/ZBE1db9a0bCdRXQrBI6KOlbqpy0fuSpBFEX5tXJMUg4txhRxtFCQMUmpryJsfhkLSvwWNLt3rYw7OxuRE1A+VlLFoI2WdXgrZT6X8yBKPN1Zn4gmgvZe9/IhSwrZK6cY6AYG8jYcFsz3tjuHOL0aoS84USDxpwTKuuafAn5lkk/kYPSxDAGl8i6T/LUmsDp9A==
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 11E4440010
+X-HE-Tag: 1797362058-456624
+X-HE-Meta: U2FsdGVkX1+wENzuly9aSP4TZBOFZfTEfh3zyCZ3cp1+m9d01xu8hpp8kWhCOmPg5VSho3b9FOhUX02VV77FFWlG1vMqO1qyoKkZAtzfGWK2TzmOyXob1ZcoRtY0GiNO7RGQofySS7ycEh67WOod9w0cw9ejARs57DQkImxpnH6LwRns1mUln2ZZQe3AEZhSRfBB60n8Zx8xn6M7lx9EotlKGH7v2Oy/6okH28cTgu0yEJdgIEU4db3uoTdlJnBY1rPJuouBDXeDg5C+aQanLdF0p2kWB9W3MbwQM+WWy1w4sL5SvZ9SJHlk86IMOm9GbeHTWXoRbJ6TkHvWo8CliQVMXmLXU9krJb3R4a7Jlq+bnFfY0UneO4uNtW/KATE4s0Z4LaEr3cMr0sL7vPTSAITtzvTXDS7eQo80ehV9BrzhThI5WuozjAjmXAGqKM1jjvcqsz7BRSDhNNXXcbuxFq5BNzKT9+x5PqXyE0LY0ytCsamlRiz0iPQZZuVl7z+h2EvVg3/Btv94NouXogD+BElKY5NYcAjljKzmXz4H8ywvyw9ns9R174EEpMdo9jv/gB5sKruySlJ2QkVww4UF7HrWZnwb9+pVzf2UaaYNexvzjfAzyUYouu+KUQ7IoX/pc6lyDqEDFIdFQUFii9VnhJHMIQH1WBwOImvTrbfV96QlT7EH0tLo1zzuKL1VqnKKffS0eDPAzGV0qaYmOy2muTOqsuZtS5p5R3oGB4f03TVsUgs5lQpkVWUNc4sxGGUE7HO+iGYloe2H2Uv//EJbOCu99IkxuazjXwAHwb2zqFFEix4o+Or7z+9BDxY/+9l7EimIMY/EsQ5PzCFFwvecqz4daBZa2jMePwsdxw87J9Hte38QF1CR/MiYTNiCmR0l9Pv/Z/4/Q7kls4SeaImR0LV6L9YpIw01DlUQLB+Cp3MWniGcaQE3Zw4rX/df1qxVx62SrCblhJXQ0zc8gor
+ 0D6bvtEg
+ kPqHvBSuXp9n9E9BckXybYpSTx22+3QsZ9ofelQaCBz9k+NXIaloPxNkdj1GUKipwHmi8scnHODsRTr9oRyZ89L/w7QOQzwqKCAr3qEJ1vIzdbPvImeFkuKNPhIoRrBQOQqp6Uazow40DdAjB2W2XuEFw+Lf8TrMFm+f4jBmUN6jdWQZDJsxxC6wsL0fGQWAdYlMlBjVyyuQlVgZuOL5TDbfSNgj6taJjrZ35swwRWOMIi81hePi8tc+qLA79Wpo9cl5oplz56uiB9MusSN3ds8ozkt1Rl/JMwxrFIcbYd6xCQYXqw8a0IW88/lozl9FuqWYOiwBXWs+Teytd0iZuNAeqDMKSlNA2Wzy7zv+Fa9fT2/niHEBnOFnJZYttyl5l0VSp02fJBu8j5MghZ1oQLrQ2tgncqQSPQFdNtpdK5uIq3+3od2MUVuYkuU+BfQllcrbAjJz+yGbZYRXAtv4jp8L5Nczivrg7AEGOrvj26sqOGdOiC38j7tShactOeaxZxPhZTo5v2PiVPNu4MztyZjuyLoha920me8k8PvQLj3epN2lhdTqnJXEBrA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -107,97 +148,69 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On 12/15/26 20:11, David Hildenbrand (Arm) wrote:
+> On 12/15/26 20:00, David Hildenbrand (Arm) wrote:
+>> On 12/15/26 19:58, Zi Yan wrote:
+>>>
+>>>
+>>> This freeze -> unfreeze -> folio_put() sequence still allows
+>>> speculative-gets after unfreeze, right?
+>>>
+>>>
+>>> Is it better to freeze here and use __folio_put() on the frozen folio
+>>> directly? And we will need to handle MR_MEMORY_FAILURE differently.
+>>
+>> I was about to comment the same, the freeze -> unfreeze -> put is quite nasty.
+>>
+> 
+> I was also wondering whether we can just handle that on the splitting side.
+> Either by detecting+handling that no longer on the LRU, or just detecting this
+> weird "we try to split something that's actually unused and splitting is
+> completely useless".
+> 
+> Something as simple as the following: (folio_split_unmapped() keeps on working)
+> 
+> diff --git a/mm/huge_memory.c b/mm/huge_memory.c
+> index 5cc21030aa6c1..2e45b54e7bae8 100644
+> --- a/mm/huge_memory.c
+> +++ b/mm/huge_memory.c
+> @@ -4507,6 +4507,12 @@ static int __folio_split(struct folio *folio, unsigned
+> int new_order,
+>                 goto out;
+>         }
+> 
+> +       /* We hold the only reference: the folio is about to be freed. */
+> +       if (folio_ref_count(folio) == 1) {
+> +               ret = -EBUSY;
+> +               goto out;
+> +       }
+> +
+>         if (is_anon)
+>                 ret = __folio_freeze_split_anon(folio, new_order, split_at,
+>                                                 true, list, split_type);
 
---s80DGtgJQ10uoz9g
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+(talking to myself) that would be racy ...
 
-On Sun, Oct 18, 2026 at 09:14:42PM -0400, Pasha Tatashin wrote:
-> During initial boot (cache_aps_init()) and across warm CPU offline/online
-> cycles, the AP's hardware MTRR MSRs have already been programmed to match
-> the saved mtrr_state. Stopping all online CPUs in stop_machine (and
-> flushing caches on the AP) when the AP's MTRRs already match mtrr_state
-> is unnecessary.
+diff --git a/mm/huge_memory.c b/mm/huge_memory.c
+index 5cc21030aa6c1..d16970e16191b 100644
+--- a/mm/huge_memory.c
++++ b/mm/huge_memory.c
+@@ -4218,6 +4218,13 @@ static int __folio_freeze_split_anon(struct folio *folio,
+                ret = unmap_folio(folio);
+                if (ret)
+                        goto out_unlock;
++       } else if (do_lru && !folio_test_swapcache(folio)) {
++               return -EBUSY;
+        }
 
-The same check can help at boot as well. Once all the CPUs are up,
-cache_aps_init() stops them all with stop_machine(), and each CPU sets
-up its MTRRs and PAT again in cache_cpu_init(). That takes
-cache_disable_lock, so the CPUs do it one at a time, and each one may
-flush its caches while the others wait. With 640 vCPUs that adds up to
-about 50 ms.
+        local_irq_disable();
 
-Since the MTRRs normally match already, all the CPUs can instead check
-them at the same time with mtrr_generic_state_matches() from this patch
-and just set up their PAT. The stop_machine() rendezvous is then only
-needed if a CPU doesn't match. Something like this on top of your
-patch:
 
---- a/arch/x86/kernel/cpu/cacheinfo.c
-+++ b/arch/x86/kernel/cpu/cacheinfo.c
-@@ -802,15 +802,41 @@ static int cache_ap_offline(unsigned int cpu)
- 	return 0;
- }
-=20
-+static void cache_check_mtrrs(void *info)
-+{
-+	atomic_t *mismatch =3D info;
-+
-+	if ((memory_caching_control & CACHE_MTRR) &&
-+	    !mtrr_generic_state_matches()) {
-+		atomic_inc(mismatch);
-+		return;
-+	}
-+
-+	if (memory_caching_control & CACHE_PAT)
-+		pat_cpu_init();
-+}
-+
- /*
-  * Delayed cache initialization for all AP's
-  */
- void cache_aps_init(void)
- {
-+	atomic_t mismatch =3D ATOMIC_INIT(0);
-+
- 	if (!memory_caching_control || !get_cache_aps_delayed_init())
- 		return;
-=20
--	stop_machine(cache_rendezvous_handler, NULL, cpu_online_mask);
-+	/*
-+	 * The firmware normally sets up the same MTRRs on all CPUs, so they
-+	 * already match mtrr_state, which was read from the boot CPU. Check
-+	 * all CPUs at the same time, and only stop them all if one of them
-+	 * differs: cache_cpu_init() runs on one CPU after the other and
-+	 * flushes the caches, which adds up with many CPUs.
-+	 */
-+	on_each_cpu(cache_check_mtrrs, &mismatch, 1);
-+	if (atomic_read(&mismatch))
-+		stop_machine(cache_rendezvous_handler, NULL, cpu_online_mask);
-+
- 	set_cache_aps_delayed_init(false);
- }
-=20
+Needs a proper thought, but maybe something into that direction where we just
+detect that splitting what we want to split doesn't make any sense.
 
-On a Hyper-V guest with 640 vCPUs (AMD EPYC 9965), smp_init() goes
-=66rom 837 ms to 780 ms with this on top of your patch (mean of 3 boots
-each). The boot logs show no new warnings, and after boot the PAT and
-the MTRRs read back the same on all 640 CPUs as without the change.
-If you think it fits your series, feel free to fold it in. Otherwise I
-can post it on top once yours is in.
+-- 
+Cheers,
 
-- Saurabh
-
---s80DGtgJQ10uoz9g
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYIAB0WIQSOqWrMiH3/c1LKmklbHLbp+maJpgUCayGRTAAKCRBbHLbp+maJ
-pnJJAP49ac6nQXs6MAa3/anR7zqn3JY4P18xO3qZLYAFLVy9YQEAtJ1cNOnlMU1s
-7OlNeNwj5ZyEYNuWa186PZjC4/KU4gk=
-=KdfD
------END PGP SIGNATURE-----
-
---s80DGtgJQ10uoz9g--
+David
 
