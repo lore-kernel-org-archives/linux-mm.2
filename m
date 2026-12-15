@@ -1,75 +1,75 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5EF96606A31F
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 14:24:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 21222606A33B
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 14:24:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YODeVGk0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NknQIFlN
 Received: by kanga.kvack.org (Postfix)
-	id 89EDB6B05C1; Tue, 15 Dec 2026 09:24:14 -0500 (EST)
+	id 2853A6B05C5; Tue, 15 Dec 2026 09:24:22 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 877586B05C4; Tue, 15 Dec 2026 09:24:14 -0500 (EST)
+	id 25D236B05C6; Tue, 15 Dec 2026 09:24:22 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 78E5D6B05C5; Tue, 15 Dec 2026 09:24:14 -0500 (EST)
+	id 1749D6B05C7; Tue, 15 Dec 2026 09:24:22 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 5393B6B05C1
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 09:24:14 -0500 (EST)
-Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id EBDD51C4027
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 14:24:13 +0000 (UTC)
-X-FDA: 85546437186.15.C02385D
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 9AE4B6B05C5
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 09:24:21 -0500 (EST)
+Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 26ACF40704
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 14:24:21 +0000 (UTC)
+X-FDA: 85546437522.02.159684D
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf15.hostedemail.com (Postfix) with ESMTP id 21326A0012
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 14:24:12 +0000 (UTC)
-Authentication-Results: imf15.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=YODeVGk0;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf15.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org
+	by imf21.hostedemail.com (Postfix) with ESMTP id 52BD91C0017
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 14:24:19 +0000 (UTC)
+Authentication-Results: imf21.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=NknQIFlN;
+	spf=pass (imf21.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797344652;
-	b=49C3oPkTuVHuawzVkVbltFCQzIaOZeFGI0gdF82EN8ReRrP0IrznTQYrvUGUagjA5hpwEC
-	+hREXaadAzJ8gN5ggZ+zxuFBbD+uJBWGixu70D4jTr9O8ymNxb31NYF9thGILbycY+YD4k
-	EoSE5vN89J7vY8M/2AiII1UiQy4CIRM=
+	t=1797344659;
+	b=Cn69S+EekfrZmblPUN+SX70WiAAs7HoN3izmsJnPcN9B7xyh0cksP7EiUhV8B/Pm6xopqb
+	GNDhnZ8pV+vv/PkKUDx7eKtoHFM3NJI0eTlodJgBIl1ex58UQoLMfAs4/7WUK+55MuIMC4
+	zJwZzq5cLrHcQ77S22pQNafDjNSzw6g=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797344652;
+	s=arc-20220608; t=1797344659;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=GhBLdxr57mVTIICaZbI29XCejiC1KJ33LyXDQy4Jqlk=;
-	b=Ytz1KuttHtqZsAU1hEK0LIJl6vLN4uqoo4l9WiIfX8BTFxw4aeRFn1nCgPDcptP+6dZwNf
-	Mj9lc3/q/HBVLo4sBMu2oKkCxuJzFFbLHjD7RayJhmbc5+jPEZk4OPdfhghVFTqYz3hJp/
-	/wvrNKbPfXQCbnrFsMcg0Ar0qqT+6gY=
+	bh=q3/5GSAEh19Cmb0aBXE6r60oVwGjR6PO0xNjcwKtGOM=;
+	b=u+BLvaNtC9wBVVLVeNg9/teLNileW1KuZaplxK45vH4uiJqoLwqL4P2APDRUGlqWsO+vb/
+	WzBcQQfOR7+nxdRbvPtT0OpDSD/HDd/6S1rH/XQWKZfLqMTBuPCaa0Zbn7ejz6/v14ksOg
+	rX60WGh2AO9QcVpjKnqBbui9hJMzhLk=
 ARC-Authentication-Results: i=1;
-	imf15.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=YODeVGk0;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf15.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org
+	imf21.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=NknQIFlN;
+	spf=pass (imf21.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 7086242B7C;
+	by sea.source.kernel.org (Postfix) with ESMTP id A767F40088;
+	Tue, 15 Dec 2026 14:24:18 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E86AF1F01564;
 	Tue, 15 Dec 2026 14:24:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97A8E1F01566;
-	Tue, 15 Dec 2026 14:24:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797344651;
-	bh=GhBLdxr57mVTIICaZbI29XCejiC1KJ33LyXDQy4Jqlk=;
+	s=k20260515; t=1797344658;
+	bh=q3/5GSAEh19Cmb0aBXE6r60oVwGjR6PO0xNjcwKtGOM=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=YODeVGk0QqK5fBFk1E3uNeNUqBwToily7N+KtB1DCDKS1/XgWyjgjUuSdfl3z++/p
-	 Y2DGwVTupiq92b+AHLPgMUuWARwo0HTBOTvouWq/zmopWtPIKnDSldutP4iu3T5OZu
-	 KpDg2RZvrpFw15Yw74o1CjcBn+T0Cao1Kj1yF9Lhe3qA0jbrQNrXuwJRtAIpUX9fCn
-	 8uxnAbHCpvZmcH6w/lmudq3ZPpdw9Xi6Ood5k1VFS+q1g3GAhO3uIRsSLMk0WfRCPb
-	 pQs4OK6vhyvbwxnuqp6K37omYemcPczteV1tL3wxXquDWwjOWfJwiMKLvoikZR+VLD
-	 LFIeEZO8FjVIA==
+	b=NknQIFlN2JbCnveEoNUWnWO3my0CJIggFlxagY/5h5QKYd+u7YJcv91vLcE4cYr/3
+	 BQUk/EqWTsyCLTSdtOArovObW/npwQvqDtKfNvkL4YAwaWAunmu+JCshrLQj6nihd9
+	 /3DuP2lbZyRHoRCWBoqbBhAwXNoml8dhnbkEtt5O/6yfAPo42Vd7krcTyURUcCzeek
+	 Gb/3KBT0690ZZQGxdgu4QLbNySy6akJUAKFEnNRf7o9eM0EdW0NzPksX+MfCAOJOmh
+	 pv2wm00O66vaFGQBHTfjNYsrpHA3kjgYpJLlyVA1A/0ArwiM6ktX+a7SiDaLJHpVSI
+	 Rq+DSmmW1PhGA==
 From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Date: Tue, 15 Dec 2026 14:22:48 +0000
-Subject: [PATCH 2/4] mm/mprotect: do not add error to page count on page
- table alloc failure
+Date: Tue, 15 Dec 2026 14:22:49 +0000
+Subject: [PATCH 3/4] fs/proc/task_mmu: stop PAGEMAP_SCAN walk on partial
+ hugetlb page
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-sashiko-bug-fixups-v1-2-8973fe8293d6@kernel.org>
+Message-Id: <20261215-sashiko-bug-fixups-v1-3-8973fe8293d6@kernel.org>
 References: <20261215-sashiko-bug-fixups-v1-0-8973fe8293d6@kernel.org>
 In-Reply-To: <20261215-sashiko-bug-fixups-v1-0-8973fe8293d6@kernel.org>
 To: David Hildenbrand <david@kernel.org>, 
@@ -89,26 +89,26 @@ Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
  linux-fsdevel@vger.kernel.org, "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, 
  Sashiko <sashiko-bot@kernel.org>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2363; i=ljs@kernel.org;
- h=from:subject:message-id; bh=Mw/xKepR85WRy1jh81mOyeQfSKf4kJRprk3wb1CK874=;
- b=owGbwMvMwCV2fu7ZrsZH9SKMp9WSGLIVfUtXVkfderbc03Rn8JlpisFbrT482aR1ve+PxT7bq
- e8lin6t7ChlYRDjYpAVU2R5/kV8f5BI2LzOC/5uMHNYmUCGMHBxCsBEuI8z/FNqqo0+saue8+TJ
- mMM6G7uilpdmOv84nzC5YcPrjV77SzQZGfaHW2l4MDZtlFr1f+vqyt83DW1FI4S81/74cHIWg7z
- kY14A
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1948; i=ljs@kernel.org;
+ h=from:subject:message-id; bh=Rb1NYV0aLsu7e2pMYazsegfniQLUhYDgq297Sp2GQq4=;
+ b=owGbwMvMwCV2fu7ZrsZH9SKMp9WSGLIVfUunr1/V+8n7+vuwiZ3XAnWdbxjL2/iKvss9Ne9Di
+ QK/ttqZjlIWBjEuBlkxRZbnX8T3B4mEzeu84O8GM4eVCWQIAxenAEwkzJORYbve/wmdWz3zov1W
+ WzP5XJXu38fzNvXKjykdmi8sXhS0lTP89+76eeHNO56Ir5MNJbUNjpo9uFlkKz4t8bHFLdZHVSH
+ szAA=
 X-Developer-Key: i=ljs@kernel.org; a=openpgp;
  fpr=E7F417BF5214569E89D04F46CF9DCD8A81E27F14
-X-Rspamd-Server: rspam11
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 52BD91C0017
 X-Rspam-User:
-X-Stat-Signature: rautt4hg7cgwdzedpac4cxqdh9chakgg
+X-Stat-Signature: atuc5krku1c8bttep8ctx5r6dqeharr1
 X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 21326A0012
-X-HE-Tag: 1797344652-679625
-X-HE-Meta: U2FsdGVkX1+jChlgrSMmICDNTMcbLFUoghCP7OQ8hZqSH1KNEXPxb3H/geLg2tElq58gb9yVKtsSgYaZ9yyTT7AROXhw7e9RLpkFPJFcHZu6HmZTNGV/3f+tPPdY/DVgtW97OjzLKKiOfWkSoKecOuYEbFW1DQPBHGbvVibxh/ZjwsbaPbj4UruNm1uOodKPqaRRyxS08SvFUfPgNAqmz49LA1p6W3/efMfC5Ixibh5ksioPpJ9Wk7+lssUmhte53/pGMHegXPncKd152LVJvNdJ9TmN9CQ65irsPydvYyX4Ewo0HLENAxsxRta+PaeFtSYkJ/kZL3O/0YdArCLyxhrsRxzZAOcU8QXjFl43clqblJJtdO24LscwyKZcHypTMh5eR1bp6k1QYPOkxL5hxO29AV0CjLtRENDKTR+E36GVSA1hPwktqjBBf67Obb5HYzRBqNXiOAVez0rys6S+S0StEKVJsQkIrzYuVTymF6fm/DWkGZp/HzZAB+pPNCb9iIoWk6wEFuYzDn4oltHAQoqcrfKN8fC0iA3/BiQ3R2MRbdEUwDcrFqVerMRGJbR0034NGzo29jPuLyMDkChLccOSnpvVNuSJEWdrH5T+XeFOiGnaNhLHzU6r1heI7Ub87XT5nYEDsTdmVrKyR6egZ1/+5QiHCpP0GzfqYZsOmgx2Adm4J+PjyZKovHodIK2D/g3bueZtFbMrV1zE0wsuPnUwShOhW8NNEd9vKjwbhqMKip2qPSqMqNiGmLsxfW22oQNUzo+RU5q82kN7BMew1EZ4L3/k1sXNYSkKgIdAI9BixOBbNdhsL/2r3hWVnNOC2HqNcDZvRbkreaokv4eJzn5rfjF/EKAC3JlIzIfT90d+BohB+GJ8T6uAMDcYwPuwTTy3OGs2iCAQqIqkKuzH6HuaR7sAE00QH0HjRdQbfwys6DAR+KVCiPcfyLCBO7I7byqvs0kTjFrwJj6ZkeA
- X03GENg9
- 58RIRZFjxvG1IXoqJsGmVGnvwgjLl6SGyNvgBfdbbJZrQVrd87Fv7QfXyGG/nsnWrREQE2zDuk2l2iJRkWmNkM5sJbp3UTnBwnC3oJhElCvIsjH15b9zWZuLrt88HdIYChSnQwH7NA0HEnL6nspQlG/EiIXMDt5T4PPMckyQr0+pMcySRioTkP3IeN8ZZiZaPQQN5pxtLSxY1RF2I5RpWrkLgX0NeYkYKV0yv5saBVDFP6XUyGB/3kpfa+2Wt7SxPxgCEehpIeKNq1A8lZ29bpTBN/AogKrwG669E+DbA7jUWOqVC5DGyCCA9ISMyZamjH1WAK53zTgJeTf4x53ZKo4BG0uj0A3RDcQ+PpdpY98ZdC7xb0vpC8DQaSYAJyt6aIFQa46yZFwK0c+bQ4XGwqAz0u/MvDWYvdMNiBN/DUkY7n4UKcCpYW055MCGghH3kXQxogXGUbEb0CyZU0gMMPeIw6g0A9owx19UchECsVXRiZvrGMWUcgSPQYp91yEYKcFjXbKFaRgTMO5eF5WbKwqwq9TPSsDRVsG0fCQwctD/rXBE=
+X-HE-Tag: 1797344659-122822
+X-HE-Meta: U2FsdGVkX1/MlixjohWTIOOjB+ovP5UDd64YMqB7QqO4cmx5a+ce9bhcZJACG4ojhBp8MLzyBz65MCYB5J/pJ4x6Ys8mg3whAmkvDhs1tAmRGry699NwCuVTbPeGAHUrinj4ZB+kVLIbYOHqVoQtR26Jp9FhfdW3SHIAeP148NrKOR0RL5aoMKA1O6Cq58DzztNAX3Wj/tzSXHPlywT6tAQ0QGyqlANTEa6BIDS/xj90eVnmNxYdMmLHH0wHkgWm04JEWD2s2BK+PU1zOFgRFqzIcmua9Yehgm1BaToNFCj9dZeU2Cu1UgQxj17wP5Djielu9oiGjd+nKyTPi/MVKV/IbW9CWhJJ2w+MEdH0epSFCSWFQ/e8I/waNJ5fZTxJGGugm45Q8iClDP2Wu752Rn8wTJiZ3auy7oLh8FVdxT3GyO1p4E9Is/Iy4OPMctrIqlu7875QH47ooFn2Kjn9G6fBepKFxWJtBcpJ7DDl5v60ytFscmKEv110djb5r/6KMVTliJ53O4c1907d+mm1tUFxgoH6OXQOzxx/FTBmZXBae+VueKUEJRLyJ88xekKTpWhE2KCRx7rKi2mzQ/X1OeRxwQGNdwNoYtbBKVnPSK+igSzbVVt3QCHsqubG/FLL3InL92+ycp3GPtoQFkEFpYEMTT2ZG7j7L/GgHBInufMAaMyORh0HJUs9ts4b5eG+pqDssNfSIeQd2+oupJx15OO7MmaflFLyMSxn/DTsT+Sy+v8xHi8giA+NxlkU2wS3Ppx4LRsXN+qANgCgQdkVQG1oSzQ31AUmGcmPmnsppnK5UVPubYNNJLzjbbIcdcj6dsZEosw280fIygKgKkqvvAA0HcSQ3gpUGlxaHhZYHtlKXpK9EavCSgAF9guIz86oPu25+tCalnbJqqXWHdgUkI1iO7Y5xHJX7m4jemM2M3WDdLTYPU1YNQkDKZHkFftkOF63okElh3Cj51u285Z
+ roEwFCsF
+ C95w9WgfhyGrM4naq14W91Q0xtXoSM8zkguRGl0rHlbbcrx8pcxs6MZ2W4Lc2n/FO0BgDEXLsn5iwPLmXgz9pHFlR3kSiu5Xh4pojSX37Sg10I23Z5AZrbY4g4ipGFS014YIn1L+jijcoE+vpxto8EELYUWRKpcTcTZMKUiooTFhVYujL+02vj1v5SiB3OOV/iuKt1Nj0mYxJOtMo0+AyRWDC3hImDD65eTdALRmec/Ok1JFnx0xiAruPnszj2taK0+oRI5GLWa42858o52pSJJ5RjuTi2Yu5FmhP8BseML2SR8KN4PvNuSFuRvIGR2E/F9tK5lOH2BGcn5iCck9UFneC5MdAsPthM12IwXZfZXXyRC+yh2e3L/EmrTXFYJL2X7ux+36ltE1hMa1XGeQva1OlVB/Uf0t/m+gFTQyVAxMzI/pp2s0UoTR9WPOoSeMVBv237bL+jWgWOFyxe8KAubLy+TWf/sB6ov13R6TDBm7MFN8234buXb+uf4l9kkBpAaeyRVUmSATtb1ODrhSVZLYkD4TlDb0MUl9A5sTUBSh6dHPSUlII/UwDmEGgLQAfOaQZZZTbmBje7WE00hScfB2WGg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -117,77 +117,56 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Since commit d1751118c886 ("mm/uffd: detect pgtable allocation failures"),
-change_pmd_range(), change_pud_range() and change_p4d_range() can return
--ENOMEM if a page table allocation fails when populating uffd-wp markers.
+When using the PAGEMAP_SCAN ioctl specifying PM_SCAN_WP_MATCHING, hugetlb
+pages cause a bit of a headache in do_pagemap_scan().
 
-However their callers add the returned value to the running page count and
-continue the walk.
+This ultimately calls (via the pagewalk API) pagemap_scan_hugetlb_entry(),
+and if a written hugetlb page does not fit within the remaining
+max_pages budget (i.e. a partial hugetlb page), it skips the range by
+resetting walk_end to the start of the page.
 
-This means that the error is either reported to userspace as a bogus error
-code or, if enough pages were otherwise updated for the sum to be
-non-negative, not reported at all, leaving part of the range without
-uffd-wp markers on apparent success.
+However, when it does this, it still returns 0, so the walk continues.
 
-Fix this by checking for an error at each level and propagating it.
+Subsequent smaller entries may still fit, meaning that pages beyond
+walk_end are reported and write-protected, and walk_end may then be
+overwritten such that the hugetlb page is skipped altogether.
+
+Fix this by returning -ENOSPC to stop the walk.
+
+Since the range was reset, do_pagemap_scan() would then retry from the
+same hugetlb page indefinitely, so also terminate the loop there if the
+walk made no progress.
 
 Reported-by: Sashiko <sashiko-bot@kernel.org>
-Fixes: d1751118c886 ("mm/uffd: detect pgtable allocation failures")
+Fixes: 52526ca7fdb9 ("fs/proc/task_mmu: implement IOCTL to get and optionally clear info about PTEs")
 Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 ---
- mm/mprotect.c | 25 +++++++++++++++++++------
- 1 file changed, 19 insertions(+), 6 deletions(-)
+ fs/proc/task_mmu.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/mm/mprotect.c b/mm/mprotect.c
-index e18d4e12fc34..f14edae98602 100644
---- a/mm/mprotect.c
-+++ b/mm/mprotect.c
-@@ -620,8 +620,13 @@ static inline long change_pud_range(struct mmu_gather *tlb,
- 			}
- 		}
+diff --git a/fs/proc/task_mmu.c b/fs/proc/task_mmu.c
+index e3d894ed2b91..4fb8f26985d2 100644
+--- a/fs/proc/task_mmu.c
++++ b/fs/proc/task_mmu.c
+@@ -2896,7 +2896,7 @@ static int pagemap_scan_hugetlb_entry(pte_t *ptep, unsigned long hmask,
+ 		/* Partial HugeTLB page WP isn't possible. */
+ 		pagemap_scan_backout_range(p, start, end);
+ 		p->arg.walk_end = start;
+-		ret = 0;
++		ret = -ENOSPC;
+ 		goto out_unlock;
+ 	}
  
--		pages += change_pmd_range(tlb, vma, pudp, addr, next, newprot,
--					  cp_flags);
-+		ret = change_pmd_range(tlb, vma, pudp, addr, next, newprot,
-+				cp_flags);
-+		if (ret < 0) {
-+			pages = ret;
-+			break;
-+		}
-+		pages += ret;
- 	} while (pudp++, addr = next, addr != end);
+@@ -3178,7 +3178,8 @@ static long do_pagemap_scan(struct mm_struct *mm, unsigned long uarg)
+ 		if (ret != -ENOSPC)
+ 			break;
  
- 	if (range.start)
-@@ -646,8 +651,11 @@ static inline long change_p4d_range(struct mmu_gather *tlb,
- 			return ret;
- 		if (p4d_none_or_clear_bad(p4d))
- 			continue;
--		pages += change_pud_range(tlb, vma, p4d, addr, next, newprot,
--					  cp_flags);
-+		ret = change_pud_range(tlb, vma, p4d, addr, next, newprot,
-+				cp_flags);
-+		if (ret < 0)
-+			return ret;
-+		pages += ret;
- 	} while (p4d++, addr = next, addr != end);
+-		if (p.arg.vec_len == 0 || p.found_pages == p.arg.max_pages)
++		if (p.arg.vec_len == 0 || p.found_pages == p.arg.max_pages ||
++		    p.arg.walk_end == walk_start)
+ 			break;
+ 	}
  
- 	return pages;
-@@ -674,8 +682,13 @@ static long change_protection_range(struct mmu_gather *tlb,
- 		}
- 		if (pgd_none_or_clear_bad(pgd))
- 			continue;
--		pages += change_p4d_range(tlb, vma, pgd, addr, next, newprot,
--					  cp_flags);
-+		ret = change_p4d_range(tlb, vma, pgd, addr, next, newprot,
-+				cp_flags);
-+		if (ret < 0) {
-+			pages = ret;
-+			break;
-+		}
-+		pages += ret;
- 	} while (pgd++, addr = next, addr != end);
- 
- 	tlb_end_vma(tlb, vma);
 
 -- 
 2.56.1
