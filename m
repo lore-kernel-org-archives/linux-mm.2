@@ -1,97 +1,121 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B5C59606A31D
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 08:57:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DF2CF606A688
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 08:58:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ppcNPl4h
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xoDh8/d0
 Received: by kanga.kvack.org (Postfix)
-	id D157F6B05BE; Tue, 15 Dec 2026 03:57:09 -0500 (EST)
+	id CCAB26B05BC; Tue, 15 Dec 2026 03:58:58 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id CEC0E6B05C3; Tue, 15 Dec 2026 03:57:09 -0500 (EST)
+	id C7B7B6B05C3; Tue, 15 Dec 2026 03:58:58 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id BB40C6B05C4; Tue, 15 Dec 2026 03:57:09 -0500 (EST)
+	id B1D3B6B05C4; Tue, 15 Dec 2026 03:58:58 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 928A06B05BE
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 03:57:09 -0500 (EST)
-Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 27681160E72
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 08:57:09 +0000 (UTC)
-X-FDA: 85545612978.08.FA9C6CE
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by imf11.hostedemail.com (Postfix) with ESMTP id 5389B4000C
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 08:57:07 +0000 (UTC)
-Authentication-Results: imf11.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b=ppcNPl4h;
-	dmarc=pass (policy=none) header.from=arm.com;
-	spf=pass (imf11.hostedemail.com: domain of linu.cherian@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=linu.cherian@arm.com
+	by kanga.kvack.org (Postfix) with ESMTP id 73E536B05BC
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 03:58:58 -0500 (EST)
+Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 796AC1C4923
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 08:58:57 +0000 (UTC)
+X-FDA: 85545617514.30.D4AF101
+Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
+	by imf22.hostedemail.com (Postfix) with ESMTP id CB925C0007
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 08:58:55 +0000 (UTC)
+Authentication-Results: imf22.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b="xoDh8/d0";
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf22.hostedemail.com: domain of xavier.qyxia@gmail.com designates 209.85.214.178 as permitted sender) smtp.mailfrom=xavier.qyxia@gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797325027;
-	b=Fb8ufom8x2137Z226Wzb/JxnicJpk0TgMBaBQFJD4g97fSm4fbBXOxRH9HBCmIw3RnHLWB
-	HPEUb8TIoxHRMqE3ZVrRwvs4qisRmt/K9OHRqmg8Poa3lMSt3Z22pifG/ZYiWHwu8Fs6Xt
-	eJqqiP1bvnLFwnH5xudNoxSGqzU0T28=
+	t=1797325135;
+	b=rMEtHyYm+nAngtw5oyP6PBB8l8FRMN+LoYpPr6+4475jDsw5+cqsYbrKjLl6169OOauZjJ
+	4LVLFxZtLMWUbGhDuMkHoxybJv/6yLxemZQ1+LQw0TremFWUrjkc3kQ1OSouO+ILU7xb66
+	ibNhfS+KLkXWp9hRK8Z5onMPTRCmX7k=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797325027;
+	s=arc-20220608; t=1797325135;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=CE1M+ez85m+Oa6g6MuzfNN8Fjq87gAqlNfJ9thaBn88=;
-	b=wdHUJ7XPzYvCNq0T25hBJ0I7y1ELAgGzcgBkT883B2Wcvwkutj5tSI2eERuzqlnKavk9tZ
-	0/E1z9oMj3gagAb8V9lx8PKhBbgkVJ2I/HFkcv5VtADNh1B2XADr6Nxy/7CY2bD/G6u0Yv
-	mplaea1eoJCMi02Ndbn6R7PON4XEPAc=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=BdCuevEraSKAV/9vVvWNtvh3l2Q6QjkGz2KYPdfn/+Q=;
+	b=1EewO+iFFSEM0CMyNKjbOS4R+QyG9epo/Y1ix/ntEKy53aYVnjxlqYEsDjFhg2oKp3YFwb
+	c8lcNcqkAszuIjVrMnQ/ycR/b0exb1rrJsCWtGeL8KnpymjgUMaUqLicWDepkLpw30wDd2
+	NmbSE94N9MIJn3PLMPCDLoC2EYnncGQ=
 ARC-Authentication-Results: i=1;
-	imf11.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b=ppcNPl4h;
-	dmarc=pass (policy=none) header.from=arm.com;
-	spf=pass (imf11.hostedemail.com: domain of linu.cherian@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=linu.cherian@arm.com
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 9F24B143D;
-	Tue, 15 Dec 2026 00:57:03 -0800 (PST)
-Received: from localhost (a079125.arm.com [10.164.21.43])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 922823F86F;
-	Tue, 15 Dec 2026 00:57:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797325026; bh=WmNMX4fkoaplSwAgxdIU0bzSxz3ARqd1lMkJsmqRbgM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=ppcNPl4hpoGulBHQGbrTtBRQfeVxC59xu0SW26QzeEt/TVCTlDQBki3EHD0aXuuZ3
-	 LM23/yaNZ1LEa9h5EwbHZc5nqiwP6o15LtsBdc9phlY5MJ1pG3WsU1wQFDZRxtaej7
-	 iA9R62gt95GpGsnUwhrp1suRVuBu8R5iABv5VAMI=
-Date: Tue, 15 Dec 2026 14:27:02 +0530
-From: Linu Cherian <linu.cherian@arm.com>
-To: Ryan Roberts <ryan.roberts@arm.com>
-Cc: David Hildenbrand <david@kernel.org>, 
-	Andrew Morton <akpm@linux-foundation.org>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
-	Kevin Brodsky <kevin.brodsky@arm.com>, Vlastimil Babka <vbabka@kernel.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
-	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>, Zi Yan <ziy@nvidia.com>, 
-	Cenk =?utf-8?Q?Y=C4=B1lmaz?= <cenk@deepfinresearch.com>, linux-mm@kvack.org, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 1/2] mm/memory: Use a level-agnostic TLB flush for arm64
- CoW faults
-Message-ID: <lx74omtfb6nrcggackwb5un5csaibyrineibiq7qxn6lunrvzz@2opjno7rjuhz>
-References: <20261215065636.3559103-1-linu.cherian@arm.com>
- <20261215065636.3559103-2-linu.cherian@arm.com>
- <44a3bfde-8269-4479-9789-78a4754e180d@arm.com>
- <dqj6iw55dlcptldo32bno74ky6ynwurxegs2rztqeawrolzucq@ab2mo5illpwg>
+	imf22.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b="xoDh8/d0";
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf22.hostedemail.com: domain of xavier.qyxia@gmail.com designates 209.85.214.178 as permitted sender) smtp.mailfrom=xavier.qyxia@gmail.com
+Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f0213202fdso3104945ad.3
+        for <linux-mm@kvack.org>; Tue, 15 Dec 2026 00:58:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797325135; x=1797929935; darn=kvack.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=BdCuevEraSKAV/9vVvWNtvh3l2Q6QjkGz2KYPdfn/+Q=;
+        b=xoDh8/d0cjX9nZAJU1QiwE7NdBkEWxRt7DFawsvVIXTVsVzmVpHz6FX4aR0h2s+8w3
+         01+kjAVOTCOIzPNyBrziABB47Q3sooedX0EGLCsKskD1l3GcSPPKuJ7bko3bjDKZQblr
+         vt4m+dfH3FGWaEBOkzqg1kYXqpSNY9pXEJG2uBO1TCPqcc+mMomnAAvT1FQt6sc+tQQN
+         4+FsGIDsgsAHkIWrMu4Ue1fD37Y5OgxGKXMFAUbFv9nJat3lp0r6jQHm02oDicyzFphz
+         lsQ593jW39h6vcKCkn2ukxSPfkTNfyxVrvrmhsQkLi5fw4xmORWISwBauVh323r5o3y3
+         bvGQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797325135; x=1797929935;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=BdCuevEraSKAV/9vVvWNtvh3l2Q6QjkGz2KYPdfn/+Q=;
+        b=uknfPMd/xsYg8Vmd8HRxHkOKx+mzZfURmhWv6UF9hVIQqm+AWPd+JkSuUYsIEh9yRd
+         mLoLaUQwOCzT6RLgtYK9a7BSvk+j7QUgVx2nd7ccjOe3HuIBy1Ss42MA19yCerRGAFi7
+         3jCyZ8kZkE3oKSFMbNFvbbQj6LHPaiTj2Bs+QQbERh48KgJpfjFmyEpS961Vd7pySVuJ
+         mLslD/M+dUpt2QZAvajWYqYIR32MAhDhGAq3T+5DJs70ytwlOGN7UObidtsd0wZIYntr
+         GK79yBEAx6ZU3SFl7tcFfQ9VpG2C0/3CrePgILDDqHpujVDUjJZEWrofUmGvvsUjKLx8
+         HUaQ==
+X-Gm-Message-State: AB4q+uHZSdk31lPLYfL//auiVese3GsUDTLvqsyCQ38owG1oH5+ramTh
+	0+2MegTpyqCe5C9sOYoFfZ5EKD+xuG9jP++eG14yRKIeK8B48cvtKDOJ
+X-Gm-Gg: AZFdTZedY9Ea+vKC7eDC8xnwZcodQyZ914Y2lrJc9AaGjhBTsQWFEebKysX0hqSJ/Sv
+	OLMpcOLo54pjheEgutlFNhuugT1oo8steiKveERROblATDaD7nWQQEbLHKZHTMEP7XFGRLqaIOe
+	Zz2wSriR/i/fxRUO5kOXw+DhuubVgPH0q//ZUV4uFYZ0niGa2c88qq7W+30DwUe00sXlpaHCzTG
+	EWp899tM2+AvZt/4WU2cz5f2p5fRxBEGko4b6CI9JQStgblyRIZEUj1T4tV59MCMb9I4G35EUaq
+	2ExrTcyWDi/qc/uNAnB2FNGKURhcd5BTqCCvGTg1BU0opEukxOsYnBjgmGNbmgeaBFGqzo7QH7C
+	Q8UE2+gE+1eZp281eTAq1x8e5BAEROFW3LySPYb47FK89SqGDPs6jNQk6bliBx85TtkNPt3gdsa
+	lHTDsOep06rpcHUx/phwPJA0NAyutoHYjGM+DhrUVHxUEpTxO2BOt1HPTennEZxvHtU3iDJn2gr
+	Kna6RSIxhPhEN4+kUnImYn4EjrLhTKoZHNxIC7GiyGdIxn/ilJlc0Ah3KZcbEWdulbXw6A2LnoI
+	FtuxUH4KR+QGfdTtF9AEY2UEitQCM4afVBKLA2MnWpIKcd/8+1GcruWiZNuN7X6Uhw==
+X-Received: by 2002:a17:903:3843:b0:2f0:4fa1:9661 with SMTP id d9443c01a7336-2f5045b883bmr15926275ad.18.1797325134581;
+        Tue, 15 Dec 2026 00:58:54 -0800 (PST)
+Received: from szth-acg-baixin10897724.szth.baidu.com ([120.72.52.140])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a29324sm12711485ad.14.2026.12.15.00.58.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 00:58:54 -0800 (PST)
+From: Xavier Xia <xavier.qyxia@gmail.com>
+To: akpm@linux-foundation.org
+Cc: linux-mm@kvack.org,
+	david@kernel.org,
+	liam@infradead.org,
+	vbabka@kernel.org,
+	rppt@kernel.org,
+	mhocko@suse.com,
+	nao.horiguchi@gmail.com
+Subject: [PATCH] tools/mm: page-types: scan each file to its end by default
+Date: Tue, 15 Dec 2026 16:56:00 +0800
+Message-ID: <20261215085600.3519070-1-xavier.qyxia@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <dqj6iw55dlcptldo32bno74ky6ynwurxegs2rztqeawrolzucq@ab2mo5illpwg>
-X-Rspamd-Queue-Id: 5389B4000C
-X-Stat-Signature: h67hgniodd9qo8kzyrm668cy8gk84sw7
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspam04
 X-Rspam-User:
+X-Rspamd-Queue-Id: CB925C0007
+X-Stat-Signature: zxxq7hjfjjuouqho9o3mkuqo9buqz5kf
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1797325027-588192
-X-HE-Meta: U2FsdGVkX1+3j5UMHZywIJfRe/8i7GlqpST4hULZBqzORM4TLzBjMcJFxFQ9ZLzOke/D8p1q3agIQf71zgCjoWe7S4WUoDxa4IPel03m10TPZFcV9B2Ez8DK0HC5gApUwOYihSOwlJQZ1v/eWBkmxLaVLoPMDhRPw0FkNQD/cLJ9c+fpwc7dd7vU7PSnXYhUq0/9AMI5/IO7dHNp+yuYHZ3WxYf+YAJVRCVLNa8z5Cz//dsFc/tOccnjymE9F0VTmuiPQ3b7GpLP+UqDMgz7DRClhjvMrI9ewavlm/sqHWzpkVRHEeihKlBBMcdXmgwtP7ktg3eNefAqFG1rnL9CDJ5rDLSF4C5dk8QVyf7gWSqEvOUBnGVXAxbXDsvAtXLtYp+t3tIJ8rPB9hKpxxRfD/g9JsRTw/PlHb4uHL6O04OAtA+YZfaOdT17BhdXiHRBtVj1ZRhM3Yv9ef7DaGVQjQWrXZAL+2CFjjN/yrQftuIBPYU6czNRsDl5HdtkMAdpJV+EJp9TzwGahAQiMSh6l5Vuo2kIF2lp5YIJdmebkTBBP5V9DTmIWUy/cw4ftMxKuD5QHMHHtYU3PJ1oCbSgIcuYemKfnayY+JgTXFQ+Vuf/k2fykOgVBh/WR/U3+KPmWoJWMN8QdI9AefUsDVR+0V32xQjFZzhWYOM4EPYiwKD6GfTLYLmsEDkWguuvAAuXVxwMjFF0Rw4eb3iXKUyZ94rMcWloWfAXGqyWRY0rWRiMRUwX+ClldSp9oC+z8vcI5xDOe+syLtI9SLmHR+vg2eHUi5bOPRmKA1QtHrQwdiBHtViSW8paoiO79/MlyJswvEluXSEUsi14K+nXf8D8kGvjtRjvMXPkClt8XOvWgNOp/hQlwIel/nBUBtO3yPq/NJ9a+ewLIAzSL4JQrVhByECB+hCIgPJvnvDeYtFtWQSZNlldg4tzSW+3fD1XpOE1a5t0oy3ifSeuABaJtTq
- M6rHsxOv
- Io1lSfcWTf32SaZ/S9XM2HMjTuDGt/L8LCaooAeXGsn9QXq5drrxvAmiweqOZDU65EYCWnoqmfZWKfRxRBELX2TuDhNnBL432m5362OZTOXlPO2+vhEzoydewIisT0IqysHjLPWRbEvfVY9LDzO0/aBCiorpqH76hHyl9bZSpJI1SoWdpg82/WMeX7eoiWchgyleTBZeetkx8Ktdv7CGzfFbjUHp9dhT/9A/oUSwKNJ8EXgfY/gL386hn1YdHJ5KhhY4Cbgsuzmd2J8g4mJ7pIUQjuyzhSR7tsJu6vkDHOlu1pAYPidq85FP7QYR0WiJL2NVBbtNuaMoJXBS2hjRO5NUaa8QWjznRliYPB6wvHyJhU6aMjl+O1zKTL61pVTcDi/fiJ0yLQFMERjVd2+7wdnzZELLmh9ysQbZFYiCWPy0on/9HcRM4f+P9ErSn8Y0r7/6W+ogXHqGxvdpm6/ORB7ZoFJpc9yCzPCXSK9QPxZkXYnKyek/EoZ2dkur6zuiBb08N/PKoAa3R4kUs4J+yak56rBS6XUgMQQZGEIdWLmBuvgmRS06jk66xib9RMenZHU+wUhPvgb/AvBytD3K2PsF/SA==
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1797325135-963460
+X-HE-Meta: U2FsdGVkX18+NJl8RnbTpxWLeQbLw4+VY77I1a4r4/DmJL5aW/8AkehzY3FT8d0xS/3BerN8c4cv7KOUcE9Ay5pByQb7Cr2L5b6sNfGyZVEkRopPuJfGzsqOSKcni7+Wfmjrsq/a2unDM/LKuufl+wYEu6ob55kPG2AVekomX4q1H1S1Y32wX2sfKheZRPiIZdaV+mRjRQCmCqz3nWybKCBnY+TMBbQF36VPoBnW6LKQeWsR4WXBIgIn2PIuJcCQWTzh9Giq2qCb70FFNfX2hdv9H9i2Va6NyFBu31EcGAsmVRCrPsNK8cL56z0aOKNwgFbdiYsvL4fRWKFkh50QEtWwYL2aXGgLdF5aoDyt/rsAl7RZR77ZEckRbdVNfXSyN5T070wYW0aoFPTBfeItjorCMBd41xgLbIL9G2gK8RPXepvjBetY0+T12wFZsneqjMCEh/MROY1435RYwhhdxeiBaNvPdyo/zXExZYv4gWvT0cmT129Lrw6HLifWp3dCIH33u3MkLK7heBPL1j8acdUf5q2d4vGm8SGWn6L0aMd4APnZ8x5OKs1cHurL9RkUMPe2hwwczxdl6ApVGBgTDihiDHu55aN2c62PHYarpaPw545UTH5iEu0JqQrbDseW0P2mGsyCeAd4wrSgb4/4KVyzRqaou3kbEjaKYs/Ue0sV27wXMuKDZDirs784YU5bJNtQhTBaoCNYdjwYWzjw8vcwfR+mBkhEaboh2hSqnLKxEIKglvQNmmGWUY9OBJhOp1THUw3XUB3y1DZl8hyoZVIeuTbC+iVQCljFbzrMkbnSpF6ur3EBxVcAheEKfcDrhDMIH3mc25MZtpdLTpCzyOgXVk3tw/Y1hXUA+4BEe4KforTzBBJ7jjfBlffFDpmlNJvf/siy+kL9KnY37Qxnu8fMLx80HEwIy2hlHBl7C6jWR6k3spOAG7jnrrKc2AwP+hC2sPLjgYDQ7LxuJJn
+ ci5LllyZ
+ rGr6ZLXzYcvdV/gQnPAW/l6mB2gFwJp3lZPnZ2vlgdQgv1Pyhyj4IPgbMyB3IQuv5yrcLL7f+4QHrDhETi2Xetymrplo07pBPVVFzpXthTX75JPX8XEtDyde+10JbfuYQg3R/5ujwAs7mzyz+0T2KMhSU5Pzj72b14Fsut9jgENgyKhU3nDsAoKWIXPdmlENe+rMgshbYAS7OMROOkjMkhDT3ZM9fYu4uU/FaBqwnBw9T5JAjq0zkt+L6zaDf+0BIoUjIH5ph+efJ+TLUPzHV04P9w2r1vc6AdMZjMggyQgKwnwtK5L7L8TvEiGZBQkV0MWOBcH+Az1EWNlI7f/QwfR4JoGx+FjM79PsNiIeGVZKSRVSKqDhV5UeMTYUq3zF5TJO9BpGNdcObgOGmbHtzfDnrURrM/9F7/VA+JPzgKg9BJ4Za2owYtJGCi6JxJau+b3V7lCTqzjsKkf9PbfaN2BbiuTdZNIdKO0304vVaKMjo+MZwp9ZI5ANMCKknLIkv1dy3BQCEadxoOMLaU/9C3w9ZutgAeIfA8VlxH7GbA1mYTz6oNQ70jUH7fuItl/6ONcMG7M88sfzefUaUmS+q10CdSilTI9Ewzjxyo8LdeUPCbzY1GajhKsHK0NlghqznFwXp6d63CwTNNaapFC14w2aBWle2aVjiuvhb2hpUhHl1toD2iOD3AXSTUZghv0/+HRxSB9UTgdU7fkI=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -100,108 +124,64 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 15, 2026 at 02:23:07PM +0530, Linu Cherian wrote:
-> Hi,
-> 
-> On Tue, Dec 15, 2026 at 08:12:59AM +0000, Ryan Roberts wrote:
-> > On 15/12/2026 06:56, Linu Cherian wrote:
-> > > Commit a643a82e27ee ("mm: flush stale TLB entries before installing a CoW'ed folio")
-> > > flushes pending TLB invalidations before installing a CoW folio, but
-> > > uses flush_tlb_page. On arm64, that issues an invalidation with
-> > > a level 3 TTL hint. This can go wrong if the old entry was at the L2
-> > > level (block mapped).
-> > > 
-> > > Use flush_tlb_page_any_level for this fault path, which defaults to
-> > > flush_tlb_page for other architectures and flush_tlb_range for arm64.
-> > 
-> > No; either flush_tlb_page() is correctly spec'ed for this job and arm64's
-> > implementation is wrong, or it is incorrectly spec'ed for this job and we must
-> > use flush_tlb_range() for all arches.
-> > 
-> > I was the one who added the optimisation to the arm64 implementation. From the
-> > generic docs at Documentation/core-api/cachetlb.rst:
-> > 
-> >   4) ``void flush_tlb_page(struct vm_area_struct *vma, unsigned long addr)``
-> > 
-> >         This time we need to remove the PAGE_SIZE sized translation from the
-> >         TLB...
-> > 
-> > So my interpretation is that we can only use flush_tlb_page() when we know the
-> > TLB translation is PAGE_SIZE. In this case we have no idea what might have been
-> > there previously because we dropped the PTL before flushing, so we have to use
-> > flush_tlb_range().
-> > 
-> > I vote for changing this to flush_tlb_range(). Alternatively, if others think
-> > I've misinterpreted the spec, then we should improve the spec and fix
-> > flush_tlb_page() to conform.
-> > 
-> > Thanks,
-> > Ryan
-> 
-> 
-> Would like to add some additional context why its done this way.
-> A possible regression on x86 was flagged during LLM review,
-> ie. flush_tlb_range is costly compared to flush_tlb_page on x86 for
-> single page invalidation and also that flush_tlb_page
-> would correctly invalidate the page address even if its part of large page.
-> Please correct me if iam wrong here.
+Without -a, walk_file() stores the first file's size in the global
+address range list. When walking a directory, subsequent files inherit
+that range. A short first file can therefore hide cached pages in
+longer files. An empty first file can suppress the entire scan.
 
-But then if this race is considered to be race, probably that doesnt
-matter as well.
+The default range also rounds the file size down to whole pages,
+skipping a resident partial page at EOF.
 
-> 
- > 
-> > > 
-> > > Fixes: a643a82e27ee ("mm: flush stale TLB entries before installing a CoW'ed folio")
-> > > Cc: stable@vger.kernel.org
-> > > Signed-off-by: Linu Cherian <linu.cherian@arm.com>
-> > > ---
-> > >  arch/arm64/include/asm/tlbflush.h | 3 +++
-> > >  include/linux/pgtable.h           | 4 ++++
-> > >  mm/memory.c                       | 2 +-
-> > >  3 files changed, 8 insertions(+), 1 deletion(-)
-> > > 
-> > > diff --git a/arch/arm64/include/asm/tlbflush.h b/arch/arm64/include/asm/tlbflush.h
-> > > index a05520d3a013..d318a1d4cf7b 100644
-> > > --- a/arch/arm64/include/asm/tlbflush.h
-> > > +++ b/arch/arm64/include/asm/tlbflush.h
-> > > @@ -66,6 +66,9 @@
-> > >  #define TLBI_TTL_TG_16K		2
-> > >  #define TLBI_TTL_TG_64K		3
-> > >  
-> > > +#define flush_tlb_page_any_level(vma, addr)			\
-> > > +	flush_tlb_range(vma, addr, addr + PAGE_SIZE)
-> > > +
-> > >  static inline unsigned long get_trans_granule(void)
-> > >  {
-> > >  	switch (PAGE_SIZE) {
-> > > diff --git a/include/linux/pgtable.h b/include/linux/pgtable.h
-> > > index b920984c4c4b..727967ce2613 100644
-> > > --- a/include/linux/pgtable.h
-> > > +++ b/include/linux/pgtable.h
-> > > @@ -1503,6 +1503,10 @@ static inline void arch_swap_restore(swp_entry_t entry, struct folio *folio)
-> > >  #define flush_tlb_fix_spurious_fault_pmd(vma, address, pmdp) do { } while (0)
-> > >  #endif
-> > >  
-> > > +#ifndef flush_tlb_page_any_level
-> > > +#define flush_tlb_page_any_level(vma, address)		flush_tlb_page(vma, address)
-> > > +#endif
-> > > +
-> > >  /*
-> > >   * When walking page tables, get the address of the next boundary,
-> > >   * or the end address of the range if that comes earlier.  Although no
-> > > diff --git a/mm/memory.c b/mm/memory.c
-> > > index 7a0ed3a9ed2d..b0d84acd5e22 100644
-> > > --- a/mm/memory.c
-> > > +++ b/mm/memory.c
-> > > @@ -5921,7 +5921,7 @@ void set_pte_range(struct vm_fault *vmf, struct folio *folio,
-> > >  		 * the TLB yet. Flush before installing a new folio.
-> > >  		 */
-> > >  		if (mm_tlb_flush_pending(vma->vm_mm))
-> > > -			flush_tlb_page(vma, addr);
-> > > +			flush_tlb_page_any_level(vma, addr);
-> > >  		folio_add_new_anon_rmap(folio, vma, addr, RMAP_EXCLUSIVE);
-> > >  		folio_add_lru_vma(folio, vma);
-> > >  	} else {
-> > 
+Pass the current file's byte size directly to walk_file_range() when
+no explicit range was requested. It already rounds up to a whole page.
+Use 64-bit byte offsets and limit the page count to PAGEMAP_BATCH
+before converting it to unsigned long, avoiding premature truncation
+on 32-bit systems.
+
+With a one-page file and a three-page file resident, reversing their
+traversal order changed the total from four pages to two. Both orders
+now report four pages. A resident file one byte larger than a page
+now reports two pages.
+
+Fixes: a62f5ecbfb70 ("tools/vm/page-types.c: make walk_file() aware of address range option")
+Assisted-by: Codex:GPT-6.3 Astra
+Signed-off-by: Xavier Xia <xavier.qyxia@gmail.com>
+---
+ tools/mm/page-types.c | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
+
+diff --git a/tools/mm/page-types.c b/tools/mm/page-types.c
+index 47e4781..573dfb8 100644
+--- a/tools/mm/page-types.c
++++ b/tools/mm/page-types.c
+@@ -968,7 +968,7 @@ static struct sigaction sigbus_action = {
+ };
+ 
+ static void walk_file_range(const char *name, int fd,
+-			    unsigned long off, unsigned long end)
++			    uint64_t off, uint64_t end)
+ {
+ 	uint8_t vec[PAGEMAP_BATCH];
+ 	uint64_t buf[PAGEMAP_BATCH], flags;
+@@ -980,9 +980,8 @@ static void walk_file_range(const char *name, int fd,
+ 	int first = 1;
+ 
+ 	for (; off < end; off += len) {
+-		nr_pages = (end - off + page_size - 1) / page_size;
+-		if (nr_pages > PAGEMAP_BATCH)
+-			nr_pages = PAGEMAP_BATCH;
++		nr_pages = min_t(uint64_t, (end - off + page_size - 1) / page_size,
++				 PAGEMAP_BATCH);
+ 		len = nr_pages * page_size;
+ 
+ 		ptr = mmap(NULL, len, PROT_READ, MAP_SHARED, fd, off);
+@@ -1049,7 +1048,7 @@ static void walk_file(const char *name, const struct stat *st)
+ 	fd = checked_open(name, O_RDONLY|O_NOATIME|O_NOFOLLOW);
+ 
+ 	if (!nr_addr_ranges)
+-		add_addr_range(0, st->st_size / page_size);
++		walk_file_range(name, fd, 0, st->st_size);
+ 
+ 	for (i = 0; i < nr_addr_ranges; i++)
+ 		walk_file_range(name, fd, opt_offset[i] * page_size,
 
