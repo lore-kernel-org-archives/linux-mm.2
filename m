@@ -1,145 +1,151 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 278DF606A31F
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 00:54:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1C5AA606A31D
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 00:57:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=bJQJXlLz
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IUXXyL7x
 Received: by kanga.kvack.org (Postfix)
-	id D40A36B05B6; Mon, 14 Dec 2026 19:54:53 -0500 (EST)
+	id E30916B05B8; Mon, 14 Dec 2026 19:57:01 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id CF1D26B05B7; Mon, 14 Dec 2026 19:54:53 -0500 (EST)
+	id DEA6B6B05B9; Mon, 14 Dec 2026 19:57:01 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id BF92F6B05B8; Mon, 14 Dec 2026 19:54:53 -0500 (EST)
+	id C83716B05BA; Mon, 14 Dec 2026 19:57:01 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 8FBCC6B05B6
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 19:54:53 -0500 (EST)
-Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id EF4E614055E
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 00:54:52 +0000 (UTC)
-X-FDA: 85544397624.09.E5177EC
-Received: from mail-qk1-f182.google.com (mail-qk1-f182.google.com [209.85.222.182])
-	by imf22.hostedemail.com (Postfix) with ESMTP id 11374C000B
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 00:54:50 +0000 (UTC)
-Authentication-Results: imf22.hostedemail.com;
-	dkim=pass header.d=gourry.net header.s=google header.b=bJQJXlLz;
-	spf=pass (imf22.hostedemail.com: domain of gourry@gourry.net designates 209.85.222.182 as permitted sender) smtp.mailfrom=gourry@gourry.net;
-	dmarc=none
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797296091;
-	b=jMA1+iQAF2Hj8f2W+ZSq4+X9cu84HQb+BaYS2IMN0vay4CEBDN9VnyAqQK2T9n8DDeaW0R
-	ZXW4mpU1WYMWTQrfYGeX70PIndwI2tuNzReVNxtmWftRjQUlgehS+QyTzRYg1NQYEL6GFp
-	NZFm6JI448JEpjXX6rtp+89zxRReB38=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797296091;
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 84BD96B05B8
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 19:57:01 -0500 (EST)
+Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id C7F4740257
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 00:57:00 +0000 (UTC)
+X-FDA: 85544403000.15.D79CBDF
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	by imf08.hostedemail.com (Postfix) with ESMTP id C5675160009
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 00:56:58 +0000 (UTC)
+Authentication-Results: imf08.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=IUXXyL7x;
+	spf=pass (imf08.hostedemail.com: domain of namangulati@google.com designates 209.85.128.42 as permitted sender) smtp.mailfrom=namangulati@google.com;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	dmarc=pass (policy=reject) header.from=google.com
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1797296218;
+	b=LVtt+PCOSJUqo2n+Qv68Yss+wZkGH9GqrkCnYF3QDxswmSBGljywj+7avbc8Cu4xxr8Q1e
+	zN1ZoH4bBR9l2BjnSFoJa97ixCpsyQ4MhkVYmz/a+51qEfoYctvYlz7/SvhybTG25d+nQc
+	kJ8dgcX7TQGY04IuTmtu2yo0lER0+xc=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1797296218;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=7eXyYIjAr5LMyTfQZWLnVDnW1J0WVp2HitFuHUul9n8=;
-	b=VjPGTi/R3PZRxkfFOiDykJ6TKXUM42p01iIOjs2P+Z6BgtZ/m089Z3kQ4GQ2+JYo1O5RH6
-	peBgXpFuHAZ6VzwfKWPpGU1gxdGn2/ailjG0whQXBjoeX49OhpSJfn3zyGjVHNU89PBVe+
-	MXVh7AMAL8UVhP0lvXmsdbx6l8Mciow=
-ARC-Authentication-Results: i=1;
-	imf22.hostedemail.com;
-	dkim=pass header.d=gourry.net header.s=google header.b=bJQJXlLz;
-	spf=pass (imf22.hostedemail.com: domain of gourry@gourry.net designates 209.85.222.182 as permitted sender) smtp.mailfrom=gourry@gourry.net;
-	dmarc=none
-Received: by mail-qk1-f182.google.com with SMTP id af79cd13be357-94cae523e11so20620185a.0
-        for <linux-mm@kvack.org>; Mon, 14 Dec 2026 16:54:50 -0800 (PST)
+	bh=BUGjV33tBl2X/BSgvPzWGSWbouBdQBImTYdv5pBgMPk=;
+	b=r2SuEqEojYqDTJd0g1CPcsvEGrPBu9lJFIQ7f7EW3o6p3o08XSiwh7W+BcE9+NzXHyi+Ov
+	fjGuOFjggqEk+5Uam0RSVI69nSJM8MNbeaS/lQVfMbMEoJbTzb8zknY1eu4Xk2UQselsdY
+	eoH2W6fVjsOkBOjBPm+EAak3T3EIUTU=
+ARC-Authentication-Results: i=2;
+	imf08.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=IUXXyL7x;
+	spf=pass (imf08.hostedemail.com: domain of namangulati@google.com designates 209.85.128.42 as permitted sender) smtp.mailfrom=namangulati@google.com;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	dmarc=pass (policy=reject) header.from=google.com
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bd7ee932ffso28025e9.0
+        for <linux-mm@kvack.org>; Mon, 14 Dec 2026 16:56:58 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797296217; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Tf53+sa4UIGa+ezj2bM+GzoEZpP6jIcAKVl9EFpHaSpwNytNSx1NDrWml3wqmcKn4o
+         h9O/QR6OoZRkA8u3bwmtZn+qODf3EIgNI8sxzhc+BvgXbms9XD3CeFpgMSCz2SdALkw5
+         CGezl0/mcVwY2bQlk5pYU40TAjzHxI+cL5g7zImnF9o5ScXy44uYh6PyBaxrxSdJdhih
+         SxYcX4OUpYYXWmvF6fuRkEi3tM5x1LUMswQN8AEF+3IKE4l98fU28ITkFU+AgZyLSlD6
+         /q0JGLf32NCEv/mSjC1daDyeuUfemOi8y05Xl1usaVay7Y0QIAWKOZNtQmBi7+3I9ngr
+         8Jkw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=BUGjV33tBl2X/BSgvPzWGSWbouBdQBImTYdv5pBgMPk=;
+        fh=IivwXvlNInGE4b3sI0ZCirKlDczFr4Or8J1J5m5mlxM=;
+        b=SWApFWq2/NtgrOqNOxpjDx+dSPylSPPPnDjaP6MDjbTsZ97BqiVdrSNtcFpCQ34yja
+         trPm2Oz539yKO6vDazOObYWsUX5TLYd0uYiH4O6v7CPqVT+u6r7cg03Ab3YLOKAqfI/D
+         FulVMm1Vxj7Z1LslwTc6R92XI00tzrNrfsBa667fvXaxkr9UTvTFE+6/YlQlC+Mkq+AG
+         iW3SHh49CeQvbpshxxn3JJ+5H9SXed/Irv+09EJ0jaM//LFklVPU6/GaPnT9NEZV8aID
+         Q66XMNFTIsx/4i+Ul5K7QFdTKMPmqg1w2dapZpUE388b1Nx3EbEQpHAl6VfxnEzZNmB9
+         Mdbg==;
+        darn=kvack.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1797296090; x=1797900890; darn=kvack.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=7eXyYIjAr5LMyTfQZWLnVDnW1J0WVp2HitFuHUul9n8=;
-        b=bJQJXlLzNKkG3VlK1exlW+NfYaqQIEylDQybkITJWlgqHAKP1tlF/D+mBAKxqHw2PS
-         aFvfY5SVPC0GkaUfTCuYclaWtuU9xX8qIocSJ7V/BYZecbK+vqDnJZKYjqVkJDAx5Abv
-         c5CKtwOm8Y4ak0Pq/ebGNQdTXx7JyHykadLhk4KnNP9pIamzuoliidHg13Uf39qPeDeH
-         HWNQvtFfperacrmCeRXuGp/vgtixz0IoUVOzLhlJuOV2ix7YZM4SUbT8gxDlVBRchIoV
-         keGOcWSucrK/BFtDvVBym4Y+LdqD8FyIq2KpzIGQg04SmPvHVezvEKILgBQv5akCRqmi
-         75Cw==
+        d=google.com; s=20260707; t=1797296217; x=1797901017; darn=kvack.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=BUGjV33tBl2X/BSgvPzWGSWbouBdQBImTYdv5pBgMPk=;
+        b=IUXXyL7x9BZnJh2audLRmip4kUxp+TOPL/PVYLI0J1xuw7gIZ1xB7MApbCmEt32EHs
+         EXmWRzM/HRDON7I/V1wn4ENWkem9EGFnYry8gB9+AcnfYk0DWaVjPoeUYxGSZi+fEQ+d
+         v1AlPEmWWFGLaJ/SDqmgVNKg8jvtFAtPniQE4A4Vd877f3Q0m0wxc7vquPlq0dLFvua6
+         OLRS2wS/EBaQha6vjmMSqp5v5/y56HgpZr3t/mzXemHjmIqSJrfV0jlykcrwJUdwcEOj
+         K8orBVAvIagLXQBANewQY1HYJ9/x27Z719/SNHvwYDbQZ6f2gvf2dOhbqWw4Ar4UpX0X
+         27UA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797296090; x=1797900890;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1797296217; x=1797901017;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=7eXyYIjAr5LMyTfQZWLnVDnW1J0WVp2HitFuHUul9n8=;
-        b=IdSK4kCJTwVOlZgq2fRHcMPmLZZXd4CHyYUAetjgMlL0kHa4gFxg5gD1t9wKPWN/KS
-         WDp5w3kfr/j9n97PlrXHasfveLMu3mvLa+AOddBBSr1XPIPglcHF0gB1GTN99JSChu9l
-         yEISajaTONEFobwAvh/lwshWhIxC8eL56ryX/dSdUG0cueciHBfgQRCIGo9YkX/zozZ6
-         13n8/O5e7QvIHevuziT9rgHYwgpucIcr5/aFH29JWrhVxsh/VVAjHG5v/mK/MKIZIJ2n
-         /+FfXXTZaALjsgGQe9qt5HncRqKCEOh9XbHG8/pFb4cNmIRtM1Hg3FqDr9tsqjTlFPBB
-         qHNg==
-X-Forwarded-Encrypted: i=1; AL+hErEioHZy9tNtLN2HOD5vRvCy8qn7GLU5tq/pHCegVaH2coBtEb1I/oed80mwlASR+h76RtYrZywCXg==@kvack.org
-X-Gm-Message-State: APuU4Z892ZblZFKcV/Z2b0JBHQLIfCGSPLt36p+kD2RgcpnaWVsS3xAU
-	Gjf4GLips5cZ41f6hpXf5QEE8hMZUhQeTt5CaKji7gerZtJagZOjlO8c09cEcr4/hZE=
-X-Gm-Gg: AZFdTZdI2/Rv2dEMYuQ0xN9DF+yJ6ep+dNSq8EY6iJ1MXPc5zQsimzmYxBlEvFClTxs
-	njc4/wNOUsRBaJlgfmayEz3QdXgGmz2F49m86yYkND1oI+kcO3tMr5j4HWtdyT9ABoYR/eFcjks
-	aLmqtAVTxnXb/IJb02RnbNwKxlfJ/bMULTm+5tiZqY9RWou5LrtchB7UT9Sfz0q+NVfUOyIhMw1
-	THbMC8sVFPixqf41wtJxuy2TWPJcYfP1IglUmv2CSQWMQAvNTJZgdCPPE//nNphQX/wLz17/CYR
-	euFTDeg5G8A4hDJZmeJMPr9f6lfn2Y8egbwA2sseKcLTpuzdcE3uHs4QeL1b8dzyYYD6abmU4tO
-	hRwn2fSc1vcwgCE0hhLsHxIiO1sudZ9LF6oKHxR6Pa3i6ns61RcxVL54fveZJEtQz+pBPC/rk/8
-	nIbe+9au2HFSxAFB4RGW0XHoKKkOkyomojUJh1AufVcB3A8fPwYC2mpHzOw6KezzXekn2LPTMbF
-	p2ETvbm7YeWO+k55HbSCagsoA2iCQh50688t1WRYgiaClDsRdweu2JOxm5siLK0Y2UN2o6wgJgf
-	v3bGx7vUWWJ1a4NPi+N6oC+GaEDpjTsOsRVmFgqzsQPBwOovNLTNZbzgFrz6Pouceg9l0JK5pNa
-	9zs7ozA==
-X-Received: by 2002:a05:620a:4553:b0:949:7b40:5678 with SMTP id af79cd13be357-94b002fd561mr1604915185a.53.1797296090276;
-        Mon, 14 Dec 2026 16:54:50 -0800 (PST)
-Received: from [192.168.50.27] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94cad757aa1sm49833385a.27.2026.12.14.16.54.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 16:54:49 -0800 (PST)
+        bh=BUGjV33tBl2X/BSgvPzWGSWbouBdQBImTYdv5pBgMPk=;
+        b=OUTxuBx+EXF+vsQ8m1Iau21P95ntx0ktjPRWeL3yyWPBZaPSNc18qcp1913N4wR3LE
+         tq99FrHuhwgj4npd6bhP9pYXLnXqjTdpsKuprgpxfyGRFQ6Mn2BT25KB8PPndr+XU4rp
+         shVHKSSQ4hbkEfXeWz9n7oO56GBWfIsf13LQB8GBa0u2Uf8MPg37oO/M9Lfx+srhmNXb
+         pZQqQl5iEWfL9mst9XG+/CJ2s4ie5wFGVCh74LKNPVqNeV6j9gsefQv5Ui2ZQNCg/MNW
+         jYGgeAKMxK58jjCJWrqhlBekDdlH+B6do/FRuQ5RYkm6fL9Khuw21hRY09fDgkjqWqw/
+         vY4A==
+X-Forwarded-Encrypted: i=1; AL+hErG1tx9JUL1Zoiz/Zor2ZVZIME8vzBvHc8pYOsgzwYEl+GnXwaO2Pc0cH4ZvOUF1Eh3i4vJ7KDHnQA==@kvack.org
+X-Gm-Message-State: APuU4Z8+8vBjD+BJUoLIvjI9vO7RtMzAhXjLbMScxIAoSfAjv3sw6Nxs
+	sTajemWutTL+gtL6aiBLwdC5pYExz1gWJIPuyEZGLQB16zFnFOLvh/q1r5vDfFK7EUm3169RO9R
+	AiIvLYzhJdqNYPHpitsTbVP/JJZcYlQNbD/b+HTBI
+X-Gm-Gg: AZFdTZcrdLwFlxHFEroznadoks3beYs8hlZTDPmvOAQA1YDuHK/bBO/QG15VFdEqrKL
+	P61PaNSYXnDmLE/tTXWEVBnqYxVmm++2KD4U7+FjQOJ4isZDrc+gKA8cU7tOG04zYHZyqYanMqZ
+	HikVoECLq3a+oVd48DdISpTPczv06zzu0Rvqt5royZcO0Iq74ul/YKZnY/LoDrzbUeXzUnDlkcA
+	8sSXblULOFlsopvy3sYz/EX/2UogfEKCGOqdkKfYdIvh2TUnI5rUM47+wZxGBXDifv/pkM1M9i9
+	370HbpWJ6ZiIBYUs6RRcTynk3J90noSKD7KJRUyvmKFZw0ERFIS8dJkpgFjd3nsBHYrvQnu5ndm
+	0LPnKpJPkfpBJMbKuXLqBd1ZzrNSZdiP2eu00c11HqW14XxeSnKtuiXq4evO8wz+ZShO3vyBGQK
+	rFAOM=
+X-Received: by 2002:a05:600c:630a:b0:4bb:ead8:fa5b with SMTP id
+ 5b1f17b1804b1-4bd8aeec096mr169865e9.19.1797296216790; Mon, 14 Dec 2026
+ 16:56:56 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] mailmap: map old mail addresses of active MM
- contributors
-From: "Gregory Price (Meta)" <gourry@gourry.net>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Alistair Popple <apopple@nvidia.com>, 
- Andrew Morton <akpm@linux-foundation.org>, 
- Andrey Ryabinin <ryabinin.a.a@gmail.com>, 
- Anshuman Khandual <anshuman.khandual@arm.com>, 
- Balbir Singh <balbirs@nvidia.com>, 
- Brendan Jackman <brendan.jackman@linux.dev>, 
- Breno Leitao <leitao@debian.org>, Chengming Zhou <chengming.zhou@linux.dev>, 
- Chris Mason <mason@kernel.org>, Christoph Hellwig <hch@lst.de>, 
- Christoph Lameter <cl@gentwo.org>, 
- Dave Hansen <dave.hansen@linux.intel.com>, 
- Davidlohr Bueso <dave@stgolabs.net>, Dennis Zhou <dennis@kernel.org>, 
- Gregory Price <gourry@gourry.net>, Harry Yoo <harry@kernel.org>, 
- Hugh Dickins <hughd@google.com>, Hui Zhu <zhuhui@kylinos.cn>, 
- Ingo Molnar <mingo@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
- Josef Bacik <josef@toxicpanda.com>, Kairui Song <kasong@tencent.com>, 
- Luiz Capitulino <luiz.capitulino@linux.dev>, Michal Hocko <mhocko@suse.com>, 
- Mike Rapoport <rppt@kernel.org>, Muhammad Usama Anjum <usama.anjum@arm.com>, 
- Oscar Salvador <osalvador@suse.de>, Pedro Falcato <pfalcato@suse.de>, 
- Peter Zijlstra <peterz@infradead.org>, Rik van Riel <riel@surriel.com>, 
- Ritesh Harjani <ritesh.list@gmail.com>, Usama Arif <usama.arif@linux.dev>, 
- Wei Yang <richard.weiyang@gmail.com>, Zi Yan <ziy@nvidia.com>, 
- Pasha Tatashin <tatashin@kernel.org>, linux-mm@kvack.org, 
- linux-kernel@vger.kernel.org, Dave Hansen <daveh@kernel.org>
-In-Reply-To: <20261212-b4-mailmap_mm-v1-1-b055c6e0c1c3@kernel.org>
-References: <20261212-b4-mailmap_mm-v1-1-b055c6e0c1c3@kernel.org>
-Date: Mon, 14 Dec 2026 19:54:48 -0500
-Message-Id: <179729608880.3801479.2711097374050691682.b4-reply@b4>
-X-Mailer: b4 0.17-dev
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 11374C000B
+References: <20261212010810.3436586-1-namangulati@google.com>
+ <20261212010810.3436586-5-namangulati@google.com> <DNIZ4DCVGJ33.3KHOBRO12NLOD@nvidia.com>
+In-Reply-To: <DNIZ4DCVGJ33.3KHOBRO12NLOD@nvidia.com>
+From: Naman Gulati <namangulati@google.com>
+Date: Mon, 14 Dec 2026 16:56:43 -0800
+X-Gm-Features: Aa3M54pbx3IQLwhWi9_F2LOja_AjWWUN3aapEEaHBkJZl39hlLdVIEWcCzQ9PyY
+Message-ID: <CAMP57yW1Z9y3LaC_XSdCkxKWe1Z2E-8iqXpb080DuiyYg=8-Yw@mail.gmail.com>
+Subject: Re: [RFC net-next 4/8] mm: add split_page_compound()
+To: Zi Yan <ziy@nvidia.com>
+Cc: netdev@vger.kernel.org, linux-mm@kvack.org, 
+	Jesper Dangaard Brouer <hawk@kernel.org>, Ilias Apalodimas <ilias.apalodimas@linaro.org>, 
+	"David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand <david@kernel.org>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Lorenzo Stoakes <ljs@kernel.org>, 
+	"Liam R . Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
+	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
+	Brendan Jackman <brendan.jackman@linux.dev>, Mina Almasry <almasrymina@google.com>, 
+	Willem de Bruijn <willemb@google.com>, Luigi Rizzo <lrizzo@google.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-Rspam-User:
-X-Stat-Signature: z4cw8op9jahowgdmyyp9ukoqz4ttdcgw
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797296090-849801
-X-HE-Meta: U2FsdGVkX1+iXCiUHQCvFAOgNKttQn/VADq77q9LiJWVFnroR12f7S0Gp549W+1SJb+9USQtE55LaG36RJupzan/oD/VZ7wZbu9FtjoM8tNbI/he9s9GtMpN+8dDN/71z9Gg5hrM9lFEsmm5cBk4F4KoOqJz5goLzTnNjn7c8Ce49d1ynXGJUXLE8Cq2/sO1bTUUt4KUvr7Wlf7kt2ykbaFw4OQ3OjtDtB4V2856sV+LFqkjm8l3NdRyjPQqA5fT/0PpjCfFfq1olKpnf7lcbGl5qaFWOJYafmKwoebZL0R39gn7yu1MKg94zaP+WoROzpYurF7Yzrsldtdb8TCUjrneblqODjNgkVFoBFDUqFim2sK5h4p+U5nQaUvCtrk23KlQjUJrRr/GwOleNKmM+5Xj4YpB6T8pIVNw6lfGoyRR54NwbBp0fd5QIN5cEK7zN9nDtVcbX2g8preqsvGh2U2dDfttWp9LtMmaVbExNgXBnEcvXA3v5RFh1ZA+Y+AEbdSrhJFiuC4L99FyPOI/NU2N3CFsmKPJyrVABzlsGzdtSJhl4eWP/JkjkDxtmIN/U75nLTSVeJcyiwT/Sllv2NgEbUZ008E06+1oI8WFzPZiVS7diGx+otSmbmDxWuGJbWF/uzW3ZOQVtbgWOykkqFuseupK/pwGzWys96NqcoqFY+AFllT6/Sqb7b7NMA3zI2FotPcr4eutqq69Qes0BTG88Rs0ailfK9pal4GZUBY02xs6inMloCkoei1jBJKkLN5cymJykqX82A1yEgWTrwoPM8JtohFYKRD4MXHxIxZurr9Xjtl/48mp3XUXhNIxG7BDLblW+pHGI4LnOsAQOiJ3YxQ+04UenCXiQzatijFu0EQuwr3ld2ag1A+FwKVv4W724VahDym30n1dNb1wRFg4SHpbE61vRyP9WUBcVBBhLVoSOcoeNM6i5PIwi3nClyX2YtSG3NJMHhpVPvw
- y57YXTsE
- 7nJKOCSSWkkZHx+TOnBbOJQOz54LMgUqCVp28IQAcG6d7XDThmZAUxQXVCrWrWWS2nhtuj+HN20LHRjT8Dp+ibprb6bs3MF2RJQk3bxA9bfK71P5qO3cKAMS+qOnxP5KEuhl7sM08X/7wtCjkYRPaN/skH6fPBm6SOaje6NcW476f6pTvmB7P0U6/8iABisT/xmNfywhfH03rTDjmZzWIUpfxYrQjENnsoRjl1FFAjuLq1Y1I5wTjWeE06cAQPoLJmF+apBNaPOyxM0UiG2MmhLCcYjxLSxP2ApF+fKk40CzkP5vcwmb5YFDZ5VRrr63FHy6Zo3fTlMoZcMk24x7lF3sDWKmfruDKmQpkSRRMHIPEEL6hLHf01S7ggJUrZc9xNQw6Ftge/TDmz5QdYjqKZhj2+zVRB7BXSjmJ/D9aj+VrDDKRbtb7MkLFnLZQWm9BNUZlo5xLUmUB1Bytd0iBLJTpuFePbZyRB8qWxvCctF6MxsdlZ8lucZ9Sx/fVnCpWRITUMObodVbnVjVW+kn7ntmRQVzg6ybF9QR9dq5zh4w2+GeUh9h/K5rMkG5r1fS21a7no47wXmMz6eUJcYwERjinXnP8tVBhrD2CiUZDobZi7DZxWPoH8n0PTiqXTC+ISydSiqWEmTzxoTudLkcnfE0QEEoD9bphsFcr+s1NIlyNZSWfClzJlJRf1c2j941JRRBB
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: C5675160009
+X-Stat-Signature: wn83bgmhjzm386yxytbs7ojadh3upkne
+X-Spam-Status: No, score=-23.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
+	version=4.0.1
+X-HE-Tag: 1797296218-16880
+X-HE-Meta: U2FsdGVkX1+lB0UFQgRmIND8d/70UCl3i0fpHJHSNKFKUUyJi0R3Cb7P9TsCOP4PqPDhoCD37QORPeR69TzAUHaTwx7JmKAsHvjWtUGOENxFYx1eEMDMOsUm80omGPJ/rJUo58/X1krRQlfhvRMHwbMVDVJhWasuZDjr81RnfTVGYU5NiMBNhqzQ6BK0ZlrOCKGs9ok+Ys588nzdMFhNg7iv3dXNQ/Gvknyg24ZS9+YuuNOTVHJHObuwooYAbmAemlY1jT5oAJ5i3Fmteul41TpWnYnZvSoO8rnLUM/4kbnz6GMtK5eDdiR8K1lV4DZQcScc61RXRX7glnKADSsrs4D0yCTzJyeLdEzTrbQpctyB1+A3NR9a94g4Nz/yyRb1ZrVf1R9YaC8ktZ4BbB6hxSxrX2yAgpmsYh3fqsodNcYEMI2AMe/U/vDP9nR9f75fWlzK0CUy5CFLQFvtN17+NyulcvQlids6CJ4QGb5NznHerNgYMs1amE1lXnkn5Lm0Nnr6QxpND06T74/BcRuC7E/bzuIFlv4Xx5qKTnI7l/kmRO5yI9UCGIME5pElyLXHZ2nQs7QrKEAyxPaA2kOJZZmf4+eDdjse00Gl6DE2oPQLX//eKghHksEGeOB3WZOb1ffck/TZ9HkWutbmqvz+1VHEZiZO/qqy2QLeIP847FHigE2m2ylGOiV5IY6boEzXSk3uFiOYrR6GGEi3B118VJ8JCZfXu5qu4lgsgqiiQ/7rV7oAxP50acW8xJOJnqWLSQKlLtTRUrSBxzSIU1DOhaBAjR5KguHiAFmvhmTBVWmP8Mp29iA/mBETkCKK0LTC39KmbVL/0Pmv1uSKqO7hzt7LRO/POyXtSwoMAc4OmOkipQvL5DeohwQ3Y6QeDgzfUU0QrxSO8hQ55F3svOzedGO0nJTK1xS1jYje6mnPhJig/cMJ+mhgjQefRqNSK51kl0cq5Pye6fFXvEDFSgq
+ rae7uNQ5
+ ZYBWumlQEv8zBFbV4i1HnOIs5B+6bRGGV1uPiBS0/HcJfYLOtZxicEh6LtI94HUW8jSIudlw79fSLFc9phhIpHKIiZMD8fQgGLOzylB2tBgba5y5CGIfiDI9dXdkZMw9UG4YXFtLe/7VKp1fJYugKNrR/GLENjKAUUFiuGWsC9EotYFID4v6r7Usf0ufGaYNCD8pO8gfI/PuvUDab7+zJq/B9WoUUhTMiRVNWy2OMYiD7S6x9W8Tiq0m5dSKc8sxfT4rfvi58DCYH4tvyqhMME0Gf9vhnXrbh7XC7qpjriTCrdEwXxEx+2RZuoMqLXwE0xTB36STcUaOrFytT494kUsiEXksZhLt4WyIk4LQnPP0U74jjSCK3bTY5ttiunp+v5Wsdy+4twZQvALEd/21crIgCOm65lamHHkpSPWRLxkFsKQKw4Z7ag7CMMP8qnDvgXNVL6Q4vcrYMNnbumQh6IiPHYJZAalTy6GBpuad6X1en0RENoKPl0z1fSo9BrSl5MB9HH4WiEiAD5PgR6uJGLwJjdTptjZkLh29OPkvrK8Le7M69MTbmHhRD61YUoN/eqdjEkU1fkJvMWO4=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -148,33 +154,201 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-12-12 18:47 +0100, David Hildenbrand (Arm) wrote:
-> We are missing a bunch of old mail addresses from active MM
-> contributors. So people get "surprises" when just using "b4 prep
-> --auto-to-cc"/get_maintainer.pl to get the initial set of people to CC.
-> 
-> This seems to be especially relevant when fixing decade old bugs ;)
-> 
-> So let's try to improve things and add some more translations.
-> 
-> While at it, fix up one of Harry's entries, which still maps to the old
-> Oracle address.
-> 
-> Acked-by: Dave Hansen <daveh@kernel.org>
-> Acked-by: Balbir Singh <balbirs@nvidia.com>
-> Acked-by: Alistair Popple <apopple@nvidia.com>
-> Acked-by: Luiz Capitulino (Red Hat) <luiz.capitulino@linux.dev>
-> Acked-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
-> Reviewed-by: Johannes Weiner <hannes@cmpxchg.org>
-> Acked-by: Usama Arif <usama.arif@linux.dev>
-> Acked-by: Harry Yoo (Meta) <harry@kernel.org>
-> Reviewed-by: Hui Zhu <zhuhui@kylinos.cn>
-> Reviewed-by: Pedro Falcato <pfalcato@suse.de>
-> Reviewed-by: Ritesh Harjani <ritesh.list@gmail.com>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+On Sat, Dec 12, 2026 at 10:42=E2=80=AFAM Zi Yan <ziy@nvidia.com> wrote:
+>
+> On Fri Dec 11, 2026 at 8:08 PM EST, Naman Gulati wrote:
+> > From: Luigi Rizzo <lrizzo@google.com>
+> >
+> > split_page() turns a non-compound high-order page into independent
+> > order-0 pages. There is no counterpart that splits such a page into
+> > smaller compound pages, which a caller needs when it allocates one larg=
+e,
+> > naturally aligned block and hands it out in pieces that get_page(),
+> > put_page() and friends must treat as independent compound pages.
+> >
+> > Add split_page_compound(), which splits an order-@old_order page into
+> > 1 << (@old_order - @new_order) compound pages of order @new_order, or
+> > into order-0 pages when @new_order is 0. All pieces are returned frozen=
+,
+> > with a zero refcount, so that the caller can keep them in a pool and
+> > publish each piece with page_ref_unfreeze() when it hands it out.
+> > Memcg-charged pages are rejected, and a page that someone else holds a
+> > reference to fails with -EBUSY.
+> >
+> > The page_pool memory provider added later in this series uses it to cut
+> > a 2 MiB block, which is DMA-mapped once, into compound pages of the
+> > order that a page pool asks for.
+> >
+> > Signed-off-by: Luigi Rizzo <lrizzo@google.com>
+> > Signed-off-by: Naman Gulati <namangulati@google.com>
+> > ---
+> >  include/linux/mm.h |  2 ++
+> >  mm/page_alloc.c    | 71 ++++++++++++++++++++++++++++++++++++++++++++++
+> >  2 files changed, 73 insertions(+)
+> >
+> > diff --git a/include/linux/mm.h b/include/linux/mm.h
+> > index 040cff64381bf..eef6543c03810 100644
+> > --- a/include/linux/mm.h
+> > +++ b/include/linux/mm.h
+> > @@ -2129,6 +2129,8 @@ static inline struct folio *virt_to_folio(const v=
+oid *x)
+> >  void __folio_put(struct folio *folio);
+> >
+> >  void split_page(struct page *page, unsigned int order);
+> > +int split_page_compound(struct page *page, unsigned int old_order,
+> > +                     unsigned int new_order);
+> >  void folio_copy(struct folio *dst, struct folio *src);
+> >  int folio_mc_copy(struct folio *dst, struct folio *src);
+> >
+> > diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+> > index 2fef4092c913c..c7cc8501d604e 100644
+> > --- a/mm/page_alloc.c
+> > +++ b/mm/page_alloc.c
+> > @@ -3138,6 +3138,77 @@ void split_page(struct page *page, unsigned int =
+order)
+> >  }
+> >  EXPORT_SYMBOL_GPL(split_page);
+> >
+> > +/**
+> > + * split_page_compound() - split a page into compound pages of a lower=
+ order
+> > + * @page: the page to split
+> > + * @old_order: the current order of @page
+> > + * @new_order: the order of the resulting pages
+> > + *
+> > + * Unlike split_page(), which produces order-0 pages, this produces
+> > + * 1 << (@old_order - @new_order) compound pages, each with its own he=
+ad.
+> > + * @page must not be compound, and the caller must hold the only refer=
+ence to
+> > + * it: the block is frozen while the new heads are built.
+> > + *
+> > + * All pieces (including @page at index 0) are returned frozen, with a=
+ zero
+> > + * refcount. Publish each piece with page_ref_unfreeze(piece, 1) befor=
+e
+> > + * handing it out: its release store orders the compound layout built =
+here
+> > + * against anyone who then observes the refcount. A relaxed set_page_c=
+ount()
+> > + * would not, and on a weakly ordered machine a PFN walker could see a=
+ live
+> > + * refcount on a head whose layout is not visible yet.
+> > + *
+> > + * Memcg-charged pages are rejected: the accounting helpers assume a s=
+plit
+> > + * produces order-0 pages and would mis-attribute the new compound hea=
+ds.
+> > + *
+> > + * Return: 0 on success, -EINVAL if @page cannot be split or if @new_o=
+rder is
+> > + * larger than @old_order, -EBUSY if anyone but the caller holds a ref=
+erence
+> > + * to it.
+> > + */
+> > +int split_page_compound(struct page *page, unsigned int old_order,
+> > +                     unsigned int new_order)
+> > +{
+>
+> This function is a complete hack. It will not work well.
+>
+> > +     unsigned int i, step =3D 1U << new_order, nr =3D 1U << old_order;
+> > +
+> > +     if (WARN_ON_ONCE(PageCompound(page) || !page_count(page)))
+> > +             return -EINVAL;
+> > +
+> > +     if (WARN_ON_ONCE(new_order > old_order))
+> > +             return -EINVAL;
+> > +
+> > +     if (WARN_ON_ONCE(folio_memcg_charged(page_folio(page))))
+> > +             return -EINVAL;
+> > +
+> > +     /*
+> > +      * Shape the new compound pages while the block is frozen, which =
+is
+> > +      * the order __alloc_pages_noprof() itself uses: prep_new_page()
+> > +      * builds the page with a zero refcount and the set_page_refcount=
+ed()
+> > +      * that follows is what makes it visible.
+> > +      *
+> > +      * Freezing stops a speculative PFN walker from resolving a compo=
+und
+> > +      * page that is only half built: get_page_unless_zero() fails for=
+ as
+> > +      * long as the layout below is being written.
+> > +      *
+> > +      * A failed freeze means that someone, in practice only the hwpoi=
+son
+> > +      * code, holds a speculative reference. That is not a bug, so ret=
+urn
+> > +      * -EBUSY without a warning and let the caller fall back.
+> > +      */
+> > +     if (!page_ref_freeze(page, 1))
+> > +             return -EBUSY;
+>
+> There are other sources of speculative references, e.g., GUP-fast. More
+> details on in [1].
+>
+> [1] https://lore.kernel.org/all/20261209-set_page_refcounted-v1-1-9608eeb=
+c4f7d@kernel.org/
 
-Acked-by: Gregory Price (Meta) <gourry@gourry.net>
+Right, thanks for the pointer.
 
--- 
-Gregory Price (Meta) <gourry@gourry.net>
+>
+> > +
+> > +     if (new_order < old_order) {
+> > +             split_page_owner(page, old_order, new_order);
+> > +             pgalloc_tag_split(page_folio(page), old_order, new_order)=
+;
+> > +     }
+>
+> pfmemalloc bit in page->lru.next is not adjusted. It seems that the next
+> patch is trying to fix it.
+>
+> > +
+> > +     /* Subpages of a non-compound block are already order-0 pages. */
+> > +     if (!new_order)
+> > +             return 0;
+> > +
+> > +     for (i =3D 0; i < nr; i +=3D step)
+> > +             prep_compound_page(page + i, new_order);
+> > +
+> > +     return 0;
+> > +}
+> > +
+> >  int __isolate_free_page(struct page *page, unsigned int order)
+> >  {
+> >       struct zone *zone =3D page_zone(page);
+>
+> Can you explain why not just allocate 2MB compound pages and manage sub
+> ranges in net layer? It seems that struct net_iov is supposed to be used
+> to achieve what you want to do. Is that true?
+
+net_iov in the network layer is used to represent memory that the
+kernel must not read and an skb carrying a net_iov is marked
+unreadable. My series looks to hand regular pages to the kernel
+network stack so it can read and manipulate them to hold and process
+data received from the NIC.
+
+The subregions of the hugepage must be individual pages themselves as
+that is the API that page_pool exposes to the driver and the network
+stack - which takes individual references on the buffers carved from
+the 2MB page. Allocating it as a single 2MB compound page would land
+each reference only on the head page.
+
+>
+> As a short term solution, the 2MB page should be allocated as frozen,
+> then be split into smaller compound ones. But that is just a better
+> hack.
+
+Allocating the 2MB as frozen makes sense to me, I guess the result
+would be to instead add a helper that allocates a frozen 2MB page, and
+splits it as needed before unfreezing and handing out the subpages? I
+can update accordingly in the next iteration.
+
+>
+> --
+> Best Regards,
+> Yan, Zi
+>
 
