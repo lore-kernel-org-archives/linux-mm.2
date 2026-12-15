@@ -1,132 +1,110 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 57DB2606A326
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 03:15:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 73CF4606A31D
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 03:18:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=ayxEvi2y
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kJ9Dmi0+
 Received: by kanga.kvack.org (Postfix)
-	id AFD4F6B05B8; Mon, 14 Dec 2026 22:15:10 -0500 (EST)
+	id E124F6B00EF; Mon, 14 Dec 2026 22:18:29 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id AD6036B05BD; Mon, 14 Dec 2026 22:15:10 -0500 (EST)
+	id DEA5C6B05B1; Mon, 14 Dec 2026 22:18:29 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 9EA556B05C0; Mon, 14 Dec 2026 22:15:10 -0500 (EST)
+	id CFF176B05B2; Mon, 14 Dec 2026 22:18:29 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 6D0466B05B8
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 22:15:10 -0500 (EST)
-Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 68BB9805BB
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 03:15:08 +0000 (UTC)
-X-FDA: 85544751096.09.88960EE
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
-	by imf26.hostedemail.com (Postfix) with ESMTP id 00924140004
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 03:15:05 +0000 (UTC)
-Authentication-Results: imf26.hostedemail.com;
-	dkim=pass header.d=clyso.com header.s=google header.b=ayxEvi2y;
-	spf=pass (imf26.hostedemail.com: domain of xiubo.li@clyso.com designates 209.85.128.45 as permitted sender) smtp.mailfrom=xiubo.li@clyso.com;
-	dmarc=pass (policy=quarantine) header.from=clyso.com
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 9BAD06B00EF
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 22:18:29 -0500 (EST)
+Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id B843C120603
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 03:18:26 +0000 (UTC)
+X-FDA: 85544759412.05.1B77B8F
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf05.hostedemail.com (Postfix) with ESMTP id D3EC8100004
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 03:18:24 +0000 (UTC)
+Authentication-Results: imf05.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=kJ9Dmi0+;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf05.hostedemail.com: domain of baohua@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=baohua@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797304506;
-	b=2OZIPbTFNSVlr/xlUAQPgWWldkh8A0+wDlF8tdlvgYEJh9EbDTuAElqXft9GbI3piY5yQT
-	z516B7dJ+vygezlPif7e3wnBbr1MTSCTlCB+bdfJIX10ET/aXocOEDMof7eyX6cFHvQh4e
-	Ymi+eEblQKF0j8HPU6gqqqRZgrfb754=
+	t=1797304705;
+	b=l24oplZ131ptSMEEeaV+RkeHDn+KumKT1ee3fFnOhG/eHEu0BzXA5ee2mNEBWZevj0grTU
+	jKDgKCtazMpTDGydvE6AxzJT1WfbmpjsRzFIO+ztq/QI8R65rg6ToRRdlJisByeii+p5Co
+	4HKERTZbZN/Asp5BVR/aSPBImXmdh34=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797304506;
+	s=arc-20220608; t=1797304704;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=rr/WpCGgEFtYjaAd+T4WvUmie4NiDKo4RWRcUM/q2eY=;
-	b=HzbkFa56xnQVjl+vVi174y8eif+piD4Eid4DUPIdZTcX47S2XuHdUxxedSgnhFA/aXa2iR
-	zmeAWKtiuL8QhM2FbgzKzPXREgKEFiatvzPUcPEZpk4D5DscNqHMdBOnWOf7ClbjXKm4jV
-	vMoxxpDTer25AApYBf1K6eBhhCG+IlA=
+	bh=FfQ4hDfQtGObOhBDFhI3U8TpKHVjopqyZUG/zxuNGfM=;
+	b=Jq+GXx2nFSKyh8YCPrOMOaeQpjLHmwhfTMCnjXmx4hEkm4UnATXOJXsybWe/t2nJAIXN2K
+	wI4q4LCWrCMIBBHsE8MBzPC0UC4+nVkCu9nhGXwRaF5eRTUKOPQ8jvmjMHUfqV97Dnz2/d
+	oO5DKIqK0Buv4lRobYjFe/o5Vu1Sm/Y=
 ARC-Authentication-Results: i=1;
-	imf26.hostedemail.com;
-	dkim=pass header.d=clyso.com header.s=google header.b=ayxEvi2y;
-	spf=pass (imf26.hostedemail.com: domain of xiubo.li@clyso.com designates 209.85.128.45 as permitted sender) smtp.mailfrom=xiubo.li@clyso.com;
-	dmarc=pass (policy=quarantine) header.from=clyso.com
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bc2a925194so2220735e9.3
-        for <linux-mm@kvack.org>; Mon, 14 Dec 2026 19:15:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1797304504; x=1797909304; darn=kvack.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=rr/WpCGgEFtYjaAd+T4WvUmie4NiDKo4RWRcUM/q2eY=;
-        b=ayxEvi2ykiTbOZyTKrQ7AYSJID7DdiUxSzvdouPCzX5vKst9SiWTOLlhNZoGWPQGSy
-         S9a9z7Qmyv1lV+bibMgiz67SJAWFw2dQ9bCVLmMugc1IasrH4nBhQ7aL1BnZliqDuF5z
-         mfTElNO718geU2hTHpKYUxq2k6zusgwTFA+RojwM+2qTLzAXDB5KHzP1T6wB2VNMMoF3
-         qMhYujeOAUnuOxzGjJx5Mse0cvf53w9Lxce3IDoiF1yTCw5nd+pAvs6czFLfWFvtBPuo
-         HxIlUNEe4mOgN1OjM3BTOuP+D7Co5RU+9mz6Qs6Itb51ONIKowTrNK4MHpAgtM25Da1q
-         8FQA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797304504; x=1797909304;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=rr/WpCGgEFtYjaAd+T4WvUmie4NiDKo4RWRcUM/q2eY=;
-        b=Pf53WY1Ddr3lQg9SNQLuSItZL3v77jSk008oLVtaS4R3oCHyeqeLi1rpowmqhshEmW
-         OBUReeXB/J4iGFiwRv1YSrJOJ6TMionlFaW4sNrC7EIaN91/MqDF9084CK90Aw560sNy
-         grD6wlIoAU9Ioit1YeXRAHIC8B/TH8z5/sj3qvq2qR0ShjyRzckUdAg/5UATPe13z53b
-         X51pV016FHp/2X+55OMVFD2xLD/2K2wpcbjFSkOvfcgZ27OIjCZ4LGxJU5Vej/S57f53
-         z0NSUjCPj8lTnGWAA8H3dgkYykKojJ3EVhxVjPmT81n5WGF4rvGKvqWSXI1eYRrmh/Io
-         faiQ==
-X-Forwarded-Encrypted: i=1; AL+hErHTvnCNweC7IejLH+I2zgyKC6FNtUDVvFw79Q+IbnkuO82b3bCdaaW9VAnqQZEbibkZDQXPKPMWPA==@kvack.org
-X-Gm-Message-State: APuU4Z8XcioNNTSTfPfgFsBz1FBZ+TNTXx0keb3oKfZFjAOhqyaoySd8
-	CfNG5xCAIaQ8zZJvA/MGBUomnd09UufcnyelGmjhTmPNWU9jK74dt7VqngJi6Px7U0s=
-X-Gm-Gg: AZFdTZdbJDl+GV63oSioISqPPfWLsr6EOymHQATKsrDXByLTbj4Zc9D7ybxcJb0EvdK
-	cAy9m37+TD+rN9cvdWH4AtfwslXtDXs4ZSIBNv+/Jcv0JKGwVR6YlszxYvOqcQ7oOmnden1XKeT
-	85flU6ATvkDATKQqEoemTry1GyP1yWrn5Q2rafZSQk5++6l6jcM8RPTP9ADt/R4O7i4hUxGcni7
-	MRlfoAlPXrYgcmKN0S+/2z5IEYha98Ij1/JJamMvJj7O2yauB10PAwaR0gcmFFI/IUgHfraN/BR
-	ybYrh7PefSQUSfokoXjnynwLV+M5NtrARvvMYfZIjSrFKDIgmb7s3q5sq1Y4VsuYgWchq0Zm4qY
-	qYh8bO9goSrQqV7ZDAAQvmzBzwJw5BeL4wNThFuDQzhip8cdaoTEMV1dqxt483aE7pHd+PZQ9TW
-	Bj7ed3AFsL05trJQk7ljwyPJP+H8fooyU+wOGvHmcwuDTy3acQ09GSH4Tia6dNGSbJ1W8Zo71rU
-	l3VV19DVLvbSBNXRezSdR1nUYFwL3cxSr070cpyiYdvxlsTE7jRbzTZdXVCKEAQ+Rz0oqt73KKZ
-	S2mezn0dwmFMmke4RlzEEYDDUeJOGkzTGIzAp3nLtiksGXy+YIjH9JLFcGPiLTMYQDDwp+cPr3P
-	POwZoMFXtQ4Vdpcsa2gM5hp0spgjaAyWbd5EQJN+TDJDZlMQ9t6SL5+1QW0T9wA==
-X-Received: by 2002:a05:600c:6387:b0:4bd:84ee:f6c7 with SMTP id 5b1f17b1804b1-4bd84eef79fmr65685185e9.29.1797304503919;
-        Mon, 14 Dec 2026 19:15:03 -0800 (PST)
-Received: from ?IPV6:2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce? ([2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934e34e1asm711847a91.2.2026.12.14.19.14.57
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 19:15:03 -0800 (PST)
-Message-ID: <1659c2d1-d80c-46ff-a13c-361ed547d01d@clyso.com>
-Date: Tue, 15 Dec 2026 04:14:56 +0100
+	imf05.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=kJ9Dmi0+;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf05.hostedemail.com: domain of baohua@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=baohua@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id D4D336204C
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 03:18:23 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7E7A1F0156D
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 03:18:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797304703;
+	bh=FfQ4hDfQtGObOhBDFhI3U8TpKHVjopqyZUG/zxuNGfM=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=kJ9Dmi0+KpYRu6HbHQaqq5JjUeVOnvMunDnQSSLXD3kCd+rl6cZZ8k3EfvLJSebcX
+	 8JebGYZ6lJeTDHvEMbF4poE0Y39uQcUEckXV/qFi2t1rerQR0FwzfPf8u4XCx4bueZ
+	 hOzbvb1taJ6u4REYcGt4yi3sAIrL7fUY0r7kOPoJMVUBWbafKNABTBNLmtljNNMhtA
+	 TA8opJRy3SEJE2EozCk9IigUpaepkBPbh68Qy/Sd4L/yjsybOqZ0eQmsyC9nML46NF
+	 K4ytCde20249ZVjvTPqXI/JozW2wH9t+iqoYSt2WyRoewl4szidRIjwZlNQo9p0QJ6
+	 rqUduFpNCkrPg==
+Received: by mail-qk1-f180.google.com with SMTP id af79cd13be357-93f3c616c84so23890485a.1
+        for <linux-mm@kvack.org>; Mon, 14 Dec 2026 19:18:23 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHhKd7IdsKn88krClmRvB4+tiO/5F+pq30OMt5XxPhbJqBEKtCx2dq0vAyvTorwJxVPgD6QPXuxZQ==@kvack.org
+X-Gm-Message-State: APuU4Z9ySJN/yVCk2q3jrCEVartrhmPOzNDAFkRDounKC3GSMgqdcWK7
+	AWbWacPbgzRRrTfsQF/3DQbbk1tUrYwjHrI4OGe1lBU3UqzjS4a10N9E1T9mcWUv/u6+JScOEkS
+	tcZ5AGCruQTu3XZ+QBXBJCwncx2OLiBQ=
+X-Received: by 2002:a05:620a:4552:b0:94a:9c0:c337 with SMTP id
+ af79cd13be357-94caea7d0d3mr164322485a.46.1797304702605; Mon, 14 Dec 2026
+ 19:18:22 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/2] libceph, mm: remove the last users of
- __page_cache_alloc()
-To: Aditya Merchant <adityamerchant08@gmail.com>,
- Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>,
- "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>
-Cc: Viacheslav Dubeyko <slava@dubeyko.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- Suren Baghdasaryan <surenb@google.com>, Tal Zussman <tz2294@columbia.edu>,
- David Howells <dhowells@redhat.com>, ceph-devel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org
-References: <20261214041917.2370-1-adityamerchant08@gmail.com>
-Content-Language: en-US
-From: Xiubo Li <xiubo.li@clyso.com>
-In-Reply-To: <20261214041917.2370-1-adityamerchant08@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 00924140004
+References: <20261211072047.1868714-1-chenhongfeng0212@gmail.com> <20261211072047.1868714-3-chenhongfeng0212@gmail.com>
+In-Reply-To: <20261211072047.1868714-3-chenhongfeng0212@gmail.com>
+From: Barry Song <baohua@kernel.org>
+Date: Tue, 15 Dec 2026 11:18:11 +0800
+X-Gmail-Original-Message-ID: <CAGsJ_4yEz_+6iJx8Y9C2WY-dwk56Djc=g6au1F19wk8DyUu6iw@mail.gmail.com>
+X-Gm-Features: Aa3M54opustLunxUvGt4PpI_k8yJlHK3ZrMPspbUzsk3adfiMn2TK-DUzvLUFqs
+Message-ID: <CAGsJ_4yEz_+6iJx8Y9C2WY-dwk56Djc=g6au1F19wk8DyUu6iw@mail.gmail.com>
+Subject: Re: [RFC PATCH 2/4] mm/swap, zram: pass the freed slot range to swap_slot_free_notify()
+To: Hongfeng Chen <chenhongfeng0212@gmail.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Chengming Zhou <chengming.zhou@linux.dev>, 
+	Jens Axboe <axboe@kernel.dk>, Johannes Weiner <hannes@cmpxchg.org>, Minchan Kim <minchan@kernel.org>, 
+	Nhat Pham <nphamcs@gmail.com>, Sergey Senozhatsky <senozhatsky@chromium.org>, 
+	Yosry Ahmed <yosry@kernel.org>, Wenchao Hao <haowenchao@xiaomi.com>, 
+	Wenchao Hao <haowenchao22@gmail.com>, Hongfeng Chen <hongfengchen@xiaomi.com>, 
+	Chris Li <chrisl@kernel.org>, Kairui Song <kasong@tencent.com>, 
+	Kemeng Shi <shikemeng@huaweicloud.com>, Baoquan He <baoquan.he@linux.dev>, 
+	Youngjun Park <youngjun.park@lge.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	linux-block@vger.kernel.org, Catalin Marinas <catalin.marinas@arm.com>, 
+	Will Deacon <will@kernel.org>, linux-arm-kernel@lists.infradead.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Stat-Signature: zn1ju9z1i5hk8iozk7xum3nwrbcw6wrp
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797304505-120628
-X-HE-Meta: U2FsdGVkX18AuDlxe5yJhk6OD13++mCJcI46du+sICR4weloejQ+ua2jWlCV6W/z7E9NBqVlQdg1eROQ0uTXXIYWCjRmnrHkEMd/+b79wbO26NNIWCjRrXb5WsgfBppJeS0QRwdtb56LNvxwDUGL481MDF//kpxpAWR4mBnkzbWPTBXY0gzBUyukwJOjzhZB2/3dLaode/lQSV9aDZPzl7lQUdPZDtbcfY1PvsJXEKs268kFSdcRb+1VHVt2Iipl176C1xsVgiTCTzvJTAPaYu3ELqXSWLKj55ydMcA19fW8ycwxICiDamcgRO573xWccZJyXXzhnG78KqfvWjRYwUnu8Nc1sXstXF5yI1Ab5YMlmE/ck7MT90t6SOWBNJxKwnNp7lIcfmBBt96eTYlBeejpm3ES6xzIhsywYs+c0wryKt9m2koAsIyrBfX5thoqaiNcK9i6N0+j9jglC5qgbjEu0y8kmabXbFmj8Msl1X6NiixPSXI6Rc8QHXQg3Z7dWTS2Ueo4J5ef8xnhlN6BP4oZamcFz9Ex4M/bKzm6+S8Iqpo2OQs9e6KWnRLTtfLLp4Je4di1+W4DBqDz0GJAo6dH1w+IIOvfdxWNihThPfuQNTtNdYBm7yctvoGYrEE1U3lsXqD837bdgbcxUIsONTTST7bUjNpUFH7M6WKIvM0INXryzkEh5d6sFcnflySKtjwAAk6JxVKde8bApSfFFJ0MXH19dYU0ORhOjaPfkd9td0E1l9Hw6/as1pACb4Mpryly7KCVUv8lZseiItmCbgpEm1Ii6j/HP1gpBOw1IV7qUo9llPxD1rPQZBr5p69XL6PbgavgxTEGmk2Okg/HZEAcaWptK8UtbY0mf8K7kJtlQ5L5SjmvgDzBqLqL2y/dzx8I2OgvZ39RflxH7b1Gm+ARHNsJXHk13biLGd1A5DZ5YOpiS6TySOmSq+IMl0UJPnO4CTm69S7wo/Ymaz8
- x5cXIeo3
- CGf3fTKPcP73g5q9teuOb9pEOa+cALjlRNhUxv8aVlah/V21c78l8JbSCGV2ifVL+jyEWjGYX9lbh2ztrDGMXv5Gb0MS2pxni3gsvmQe3cy74Won7D4aihUAdoz9EyqGR6pgAu3ORqcLjQBsdqEEcOqqpjhbXPHLD1KjF3AktiqckBN2ZAaHpPXraCMUBTVqFhw44Z0EOniH6GMkv6d0KtkOxe4debKA8MuCwEgGgQ/h7tqBIhuXfbJBT9lUA2GQBiwuFaZkkg5+XD+qLZkwa5uXtymxpqpUAAnOVvEI57BD5ximkv5tHyC0wILN8CExzYZ2t6ObqyOYCaVoaJwq+AV9Xvj5+JqRwDrkBSMor7xMfXallTrEtmRUDIjYmwt5K62SPFlRZW5J91VUianq02x3VMnZZu+0Exk6Qsfuw3QusjrxZJ8BfNdGRmh6mKTPV338tsy8V3nMjaYYAvSSoyx5PG9RHVwmLPuMz9YZNAPnbPXXX9xdCgQPRYBjsc8V/daanjg46ws4OElTqhnlTLUhvSznTg+CR1NomyaG6EcDW60u4BBnFJJoTrTDd+YIerl5ODfuuxniyRRih1ncti5kAXjpBwWYwhK1cVaWLLBM42ML3yGoADrpGNMvBaO0s3CEUBllTY2vPyEZQ9ToaT9UKtw==
+X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Stat-Signature: s4q4ctj4meuh4pxooqu9hp7pr7epbpib
+X-Rspamd-Queue-Id: D3EC8100004
+X-HE-Tag: 1797304704-154676
+X-HE-Meta: U2FsdGVkX1/Bbi17Ra7A9VFHV+eiUczbjaKwHBKOZ9yAkgG74IZaZAidLAjL5pLzZIAaQYaj80+0A/I+meAmGDcFnTcFltiAiBSzhCr1J9723xobMApbe2aR6XSpI2qzscYvKq7U3QgiJScuu4WmKhABXgTVFUznL33MFxcOa2iWRCK0ktzQscpWZHqP5NL5S83n0lYONcBd4tXaL20ct2WHQepp2j1BQiEFFlETrBKh0muIXf5aQtYRMOyukakdR4+Gj551MF+BcMeILiIR+8fvg+KnxOHS0oawZnA7dtXhxVX4xp8mFKtwKjHFk0S4SRRQbrRgv67wxCxx2Y9UjnJmiiHP/m2GoeqxCeSBisN5SHhdTzo9znL6kjqI9ABgnCru/diOlRnoJAO2+tF3pHscZF+oFTZvK073o3dKPBljgcCg4/4dXgJ59j/51A3xAU7Pv+EB2y/tuQr/TkQaPS7aUxPAhaW0D3eigosY1lmIvfCwtJFlouqAWw1GO8ORzX0XubKvpLZsV77lBRMSaBCgZkAtW6/MyA+bzArs8t7tOlXQLyvwQsmqA2+fMy2T12yK24p4K8iZB456O9kgDr7iIhPO9BBlZVxZ7bzphjg/0B11yIIcacqnHX2+SKml3J3dOXyoYnKuQoheJ0E/REJGr8lYM5iTfxVqhpMtcx61pZpJReoJZEDG3chmfp//nCXFBRh6ZCeSouGyIVFDJwI8I2qsfzMaVjVqhk4KR2HsV5Z7J0PYoudlNdPNR/04/dmHLYsuCFB101tfddgLhJey4REAeW6qUW661JzoCh7/mW0WrJ4auFhbNcAC9h65hwS7l60xx/TJ82eiKgpYfPbprJxc0myaUtRu/bgP1IUrzObg5C21GyTZm/3MzgDjVb946K+Zs4b9js5KzvZm6g9lPvcMwH0fhci2Eb36cXNLnpQK0AG07mC3D2+BW9jX/mPiKZcvJBsTN+Vf01L
+ 0dMUoNOz
+ s8Sj66X3hY/QsVNPCU2KmlQI0/3Qjczyv92zp9cx007bjxUDOFQNpLCD+IUxh9BotvHTQDK3f3wi4QIkNLLhuzFQLjRwDxZUoduwXzkwmS4yxs6TvcDsAXyjiGPn3iidtGAlbcVFFbwEg52SouIR2bd+HpwMAbi0ocRk3stI14ljNFdoZvJy7k8oM0FaIEqIcVkMb1M9h/WUWk3pFAVzBfuJAuiprzCmoGGPOHIWDWL3RAWH2FBr18LR/9/F3SuJMXxUs7GyPBPm+GsBGHm9uKjOqdXT/Hefhp6/BrUjgVOPACuGluQJScHqDJ1YFR8x8+gM3afCs2Og43L6IzePiuKH/tL5HZ9zCfMbnmXbD2h6Zv/keTDL/WqXHcfw9L4jxYMqDe6Iz71izvgLpYnylSWdkA6eT8wfRXQnJ1tzV8qt54diI4VOEddjqX3cq2NUXGR/dcUGuJiBkEI+9u+4AJbV7BKtffN5FdCCEokh+u/t3YcBbob59KBGK4VsIorD1ZqThJoAKIKXW2kTFo0UcTVkfjheU5+eT5fLuQHkaeXIDTtS6D3kN2aHRWyz9MO3md6DiHAjQGayJTvkKeGz0nLlzmjdJBaHmoRq3WHcANZty5SNtgtAIpBKDMg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -135,96 +113,240 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Aditya,
+On Fri, Dec 11, 2026 at 3:21=E2=80=AFPM Hongfeng Chen
+<chenhongfeng0212@gmail.com> wrote:
+>
+> From: Hongfeng Chen <hongfengchen@xiaomi.com>
+>
+> swap_range_free() already has the freed slots as one contiguous range,
+> so pass the whole range to swap_slot_free_notify() instead of calling
+> it for each slot.
+>
+> zram_slot_free_notify() still clears each slot under its slot lock.
+> Instead of freeing each handle right away, it collects the handles and
+> frees them with zs_free_batch(), up to ZS_FREE_BATCH_MAX at a time.
+>
+> Signed-off-by: Hongfeng Chen <hongfengchen@xiaomi.com>
+> ---
+>  drivers/block/zram/zram_drv.c | 58 ++++++++++++++++++++++++++++++++---
+>  include/linux/blkdev.h        |  3 +-
+>  mm/swapfile.c                 |  7 +++--
+>  3 files changed, 59 insertions(+), 9 deletions(-)
+>
+> diff --git a/drivers/block/zram/zram_drv.c b/drivers/block/zram/zram_drv.=
+c
+> index 6e1d25f51da6..3413ed45fcc4 100644
+> --- a/drivers/block/zram/zram_drv.c
+> +++ b/drivers/block/zram/zram_drv.c
+> @@ -2088,7 +2088,8 @@ static bool zram_meta_alloc(struct zram *zram, u64 =
+disksize)
+>         return true;
+>  }
+>
+> -static void slot_free(struct zram *zram, unsigned long index)
+> +static __always_inline struct zs_handle *
+> +__slot_free(struct zram *zram, unsigned long index)
+>  {
+>         struct zs_handle *handle;
+>
+> @@ -2129,16 +2130,26 @@ static void slot_free(struct zram *zram, unsigned=
+ long index)
+>
+>         handle =3D &zram->table[index].handle;
+>         if (!zs_handle_is_allocated(handle))
+> -               return;
+> -
+> -       zs_free(zram->mem_pool, handle);
+> +               return NULL;
+>
+>         zram_stat_sub(zram, ZRAM_STAT_COMPR_DATA_SIZE,
+>                       get_slot_size(zram, index));
+> +       zram_stat_sub(zram, ZRAM_STAT_PAGES_STORED, 1);
+> +       set_slot_size(zram, index, 0);
+> +       return handle;
+>  out:
+>         zram_stat_sub(zram, ZRAM_STAT_PAGES_STORED, 1);
+>         zram->table[index].element =3D 0;
+>         set_slot_size(zram, index, 0);
+> +       return NULL;
+> +}
+> +
+> +static void slot_free(struct zram *zram, unsigned long index)
+> +{
+> +       struct zs_handle *handle =3D __slot_free(zram, index);
+> +
+> +       if (handle)
+> +               zs_free(zram->mem_pool, handle);
+>  }
+>
+>  static int read_same_filled_page(struct zram *zram, struct page *page,
+> @@ -2860,13 +2871,50 @@ static void zram_submit_bio(struct bio *bio)
+>         }
+>  }
+>
+> +static noinline void zram_slot_free_range(struct zram *zram,
+> +                                         unsigned long offset, unsigned =
+int nr)
+> +{
+> +       struct zs_handle *handles[ZS_FREE_BATCH_MAX] __uninitialized;
+> +       unsigned int i, n =3D 0;
+> +
+> +       zram_stat_add(zram, ZRAM_STAT_NOTIFY_FREE, nr);
+> +       for (i =3D 0; i < nr; i++) {
+> +               unsigned long index =3D offset + i;
+> +               struct zs_handle *handle;
+> +
+> +               if (!slot_trylock(zram, index)) {
+> +                       atomic64_inc(&zram->stats.miss_free);
+> +                       continue;
+> +               }
+> +
+> +               handle =3D __slot_free(zram, index);
+> +               slot_unlock(zram, index);
+> +               if (!handle)
+> +                       continue;
+> +               handles[n++] =3D handle;
+> +               if (n =3D=3D ZS_FREE_BATCH_MAX) {
+> +                       zs_free_batch(zram->mem_pool, handles, n);
+> +                       n =3D 0;
+> +               }
+> +       }
+> +       if (n =3D=3D 1)
+> +               zs_free(zram->mem_pool, handles[0]);
+> +       else if (n)
+> +               zs_free_batch(zram->mem_pool, handles, n);
+> +}
 
-On Mon, Dec 14, 2026 at 09:49:15AM +0530, Aditya Merchant wrote:
- > Not tested: a Ceph cluster, other architectures, a whole allmodconfig
- > build.
+Please, no. We don't want a separate `zs_free_batch()` API alongside
+`zs_free()`. If `nr =3D=3D 1` really needs special handling, just provide
+a fast path within `zs_free()` itself. Yosry has already shown a good
+example of how to do this:
 
-Thanks for your patches, I tested it against a cluster.
+https://lore.kernel.org/all/20261211163954.2782889-11-yosry@kernel.org/
 
-The series applies cleanly to the ceph-client testing branch
-(27102e1331bc). I built that base and the base plus this series as
-x86_64 kernels with KASAN, MEM_ALLOC_PROFILING (with _DEBUG) and
-KMEMLEAK. I booted each in a VM against a vstart cluster (Ceph 20.2.3,
-1 MDS, 2 OSDs) with two kernel CephFS clients. To catch the pagelist
-pages while they are live, I stopped the MDS with SIGSTOP so the
-request stayed pending, then read /proc/allocinfo:
+We can simply do:
+zs_free(zram->mem_pool, handles, nr);
 
-- synchronous setxattr of a 45000-byte value (a setxattr from the
-   other client first took Xx away), which goes through
-   ceph_pagelist_addpage():
+And if `nr =3D=3D 1` really needs a fast path, please implement it
+within `zs_free()` rather than providing two separate APIs.
 
-   base:     49152  12 include/linux/pagemap.h:664 [libceph] 
-func:__page_cache_alloc
-   patched:  49152  12 net/ceph/pagelist.c:59 [libceph] 
-func:ceph_pagelist_addpage
 
-- create in a directory with a default POSIX ACL, which goes through
-   ceph_pre_init_acls() -> ceph_pagelist_reserve():
+For the below Sashiko issue:
 
-   base:      4096   1 include/linux/pagemap.h:664 [libceph] 
-func:__page_cache_alloc
-   patched:   4096   1 net/ceph/pagelist.c:110 [libceph] 
-func:ceph_pagelist_reserve
+- [High] zram: slot unlocked before deferred zs_free_batch() in
+  zram_slot_free_range()
 
-The counters were back to 0 at the next check point (a request can
-be put a little after its reply) and were 0 after umount. The patched
-kernel has no __page_cache_alloc line in /proc/allocinfo at all. I also 
-restarted the MDS while the client held
-200+ caps, a flock lock and a POSIX lock: the client reconnected, both
-locks were still held afterwards, and the data was intact. 300 xattr
-set/get round trips of up to 30000 bytes all returned the right
-lengths. KASAN, kmemleak and MEM_ALLOC_PROFILING_DEBUG reported nothing
-on either kernel.
+Perhaps we could do something like this conceptually:
 
-For rbd I used a vstart cluster of the Fedora 20.2.5 packages (1 MON,
-2 OSDs) and mapped a 256M image with exclusive-lock, object-map,
-fast-diff and deep-flatten through add_single_major:
+nr =3D lock_batch(...);
+zs_free(zram->mem_pool, handles, nr);
+unlock_batch(nr);
 
-- map while both OSDs were stopped with SIGSTOP, so the cls calls of
-   the image probe (osd_req_op_cls_init() pagelists) stayed pending:
+Also, you're calling `zs_free()` outside the slot locks, but we
+still need to hold those locks while freeing the objects.
 
-   base:      4096   1 include/linux/pagemap.h:664 [libceph] 
-func:__page_cache_alloc
-   patched:   4096   1 net/ceph/pagelist.c:59 [libceph] 
-func:ceph_pagelist_addpage
+Perhaps we could do something like this conceptually:
 
-- a write while a userspace librbd client held the exclusive lock and
-   was stopped with SIGSTOP: the kernel kept sending RequestLock
-   notifies (ceph_osdc_notify() request pagelist), and sampling
-   /proc/allocinfo for 15 seconds showed the same one page, at the same
-   line as above on each kernel. Once the owner's watch expired, the
-   kernel broke the header and object map locks, the write completed and
-   the data read back was intact.
+nr =3D lock_batch(...);
+zs_free(zram->mem_pool, handles, nr);
+unlock_batch(nr);
 
-On both kernels the map completed after SIGCONT, a 32M direct write
-read back intact, and the mapped device picked up an "rbd resize" (to
-512M) and an "rbd snap create" done from userspace. rmmod of rbd and
-libceph after the unmap printed no "allocated at module unload" line,
-and KASAN and kmemleak were clean.
+In `lock_batch()`, we could use `slot_trylock()` to acquire the
+locks one by one. If any attempt fails, simply stop and return
+the number of slot locks successfully acquired so far.
 
-An x86_64 allmodconfig build of the series also completes with no
-errors. The series also applies to next-20261214, which has no other
-__page_cache_alloc() user, and an x86_64 defconfig build of it (with
-CEPH_LIB, CEPH_FS and BLK_DEV_RBD as modules) completes; net/ceph/,
-fs/ceph/, rbd.o, mm/filemap.o and mm/readahead.o build without
-warnings with W=1.
+We have quite a few similar batching patterns in MM. For example,
+take a look at folio_referenced_one(), where we do:
 
-One optional nit for patch 1: net/ceph/pagelist.c includes
-<linux/pagemap.h> only for __page_cache_alloc(); the include came
-with the function in 3d14c5d2b6e1 ("ceph: factor out libceph from
-Ceph file system"). With this patch nothing in the file needs it
-any more, and pagelist.o builds without it with W=1 (x86_64, and
-i386 with HIGHMEM). You could drop it in the same patch, but I am fine
-either way.
+nr =3D folio_pte_batch(folio, pvmw.pte, pteval, max_nr);
 
-For the series:
+> +
+>  static void zram_slot_free_notify(struct block_device *bdev,
+> -                               unsigned long index)
+> +                                 unsigned long index, unsigned int nr)
+>  {
+>         struct zram *zram;
+>
+>         zram =3D bdev->bd_disk->private_data;
+>
+> +       if (nr > 1) {
+> +               zram_slot_free_range(zram, index, nr);
+> +               return;
+> +       }
 
-Reviewed-by: Xiubo Li <xiubo.li@clyso.com>
-Tested-by: Xiubo Li <xiubo.li@clyso.com>
+Again, I'd prefer not to have separate functions for the range
+and single-slot cases. Having both feels rather awkward.
+
+If `nr =3D=3D 1` really needs a fast path, please handle it internally
+within `zram_slot_free_range(zram, index, nr)`, or whatever we
+choose to call the unified function.
+
+> +
+>         zram_stat_add(zram, ZRAM_STAT_NOTIFY_FREE, 1);
+>         if (!slot_trylock(zram, index)) {
+>                 atomic64_inc(&zram->stats.miss_free);
+> diff --git a/include/linux/blkdev.h b/include/linux/blkdev.h
+> index 215753171cef..6e00ad2f2477 100644
+> --- a/include/linux/blkdev.h
+> +++ b/include/linux/blkdev.h
+> @@ -1589,7 +1589,8 @@ struct block_device_operations {
+>         int (*set_read_only)(struct block_device *bdev, bool ro);
+>         void (*free_disk)(struct gendisk *disk);
+>         /* this callback is with swap_lock and sometimes page table lock =
+held */
+> -       void (*swap_slot_free_notify) (struct block_device *, unsigned lo=
+ng);
+> +       void (*swap_slot_free_notify) (struct block_device *, unsigned lo=
+ng,
+> +                                      unsigned int);
+
+I'd prefer a separate preparatory patch that just adds the `nr`
+argument to `swap_slot_free_notify()` and passes 1 at all call sites,
+with no functional change.
+
+You can also update the documentation in the same patch to address
+Sashiko's comment:
+
+- [Low] docs: stale swap_slot_free_notify() prototype in locking.rst
+
+>         int (*report_zones)(struct gendisk *, sector_t sector,
+>                             unsigned int nr_zones,
+>                             struct blk_report_zones_args *args);
+> diff --git a/mm/swapfile.c b/mm/swapfile.c
+> index bad1e45878cc..fae4be6da633 100644
+> --- a/mm/swapfile.c
+> +++ b/mm/swapfile.c
+> @@ -1386,7 +1386,8 @@ static void swap_range_free(struct swap_info_struct=
+ *si, unsigned long offset,
+>                             unsigned int nr_entries)
+>  {
+>         unsigned long end =3D offset + nr_entries - 1;
+> -       void (*swap_slot_free_notify)(struct block_device *, unsigned lon=
+g);
+> +       void (*swap_slot_free_notify)(struct block_device *, unsigned lon=
+g,
+> +                                     unsigned int);
+>
+>         zswap_invalidate(si->type, offset, nr_entries);
+>
+> @@ -1395,10 +1396,10 @@ static void swap_range_free(struct swap_info_stru=
+ct *si, unsigned long offset,
+>                         si->bdev->bd_disk->fops->swap_slot_free_notify;
+>         else
+>                 swap_slot_free_notify =3D NULL;
+> +       if (swap_slot_free_notify)
+> +               swap_slot_free_notify(si->bdev, offset, nr_entries);
+>         while (offset <=3D end) {
+>                 arch_swap_invalidate_page(si->type, offset);
+> -               if (swap_slot_free_notify)
+> -                       swap_slot_free_notify(si->bdev, offset);
+>                 offset++;
+>         }
+>
+> --
+> 2.55.0
+>
 
 Thanks,
-Xiubo
-
+Barry
 
