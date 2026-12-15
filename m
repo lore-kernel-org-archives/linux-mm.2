@@ -1,126 +1,137 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7B2D9606A32D
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 11:17:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 003BD606A321
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 11:20:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=SkS/6mNh
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=F2qkf60H
 Received: by kanga.kvack.org (Postfix)
-	id 4D2146B00EF; Tue, 15 Dec 2026 06:17:18 -0500 (EST)
+	id 1A41A6B05B2; Tue, 15 Dec 2026 06:20:54 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 4A8F46B05B1; Tue, 15 Dec 2026 06:17:18 -0500 (EST)
+	id 155A56B05B3; Tue, 15 Dec 2026 06:20:54 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 3BE216B05B2; Tue, 15 Dec 2026 06:17:18 -0500 (EST)
+	id 0442D6B05B4; Tue, 15 Dec 2026 06:20:53 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 07C8E6B00EF
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 06:17:17 -0500 (EST)
-Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 15636A86BC
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 11:17:17 +0000 (UTC)
-X-FDA: 85545966114.16.58AAF1F
-Received: from mail-qk1-f180.google.com (mail-qk1-f180.google.com [209.85.222.180])
-	by imf15.hostedemail.com (Postfix) with ESMTP id 21AFEA0003
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 11:17:14 +0000 (UTC)
-Authentication-Results: imf15.hostedemail.com;
-	dkim=pass header.d=gourry.net header.s=google header.b="SkS/6mNh";
-	spf=pass (imf15.hostedemail.com: domain of gourry@gourry.net designates 209.85.222.180 as permitted sender) smtp.mailfrom=gourry@gourry.net;
-	dmarc=none
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id D1C1E6B05B2
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 06:20:53 -0500 (EST)
+Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id E05B8C06DB
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 11:20:50 +0000 (UTC)
+X-FDA: 85545975060.08.E5C5594
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	by imf21.hostedemail.com (Postfix) with ESMTP id 468571C0016
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 11:20:48 +0000 (UTC)
+Authentication-Results: imf21.hostedemail.com;
+	dkim=pass header.d=redhat.com header.s=mimecast20190719 header.b=F2qkf60H;
+	spf=pass (imf21.hostedemail.com: domain of mpilaniy@redhat.com designates 170.10.129.124 as permitted sender) smtp.mailfrom=mpilaniy@redhat.com;
+	dmarc=pass (policy=quarantine) header.from=redhat.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797333435;
-	b=TfCs1zb7S5wmgmaYvjLw349MqXKsH6POriqWjI1pF/EXkoNtAtKC+LzLeRTGUdI+vrXkHZ
-	ZU3w4jWukzwNkp2+bQc7e61tg8bwg5DFzvXNYccTdsVZ9yeDw4JftJD5oE/dL3+CDZnKEJ
-	e2/8edI+zKa26Z4A3H37b9wAqubyAOU=
+	t=1797333648;
+	b=OwEDiPNre/O7nyBzSW7ZkgHhPnUXkb1g3oSpGCENiy+GY8lKGYzgIqo1Nx6uN4EMw0/6gA
+	Eer/7hsZ4vRIgv7uyUJ8bSAzWgbVm75Hx26RzugEer66ggjSfRJQBnlWoQhzOJpqYVAmW1
+	3oYZUw6aKOkLygEm/4o1gEEUzidePho=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797333435;
+	s=arc-20220608; t=1797333648;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=N1/riwXDIuw6l8IPQt1C4MSO4wlQ5+5CqOBWMvjGHkA=;
-	b=uqJTxn1INOwyjcI88hakno/cOgRJ+ar3UgiDPSy89Vp9+rM5c5kFGD0ghEPtSA3JLzlK1d
-	7QPKPRqVYP9xuT1SBFoOWuMfuv638R1SP6OMUrjNHdaLPk1Z8oCY1qYw7SMCVJLmc0EtrO
-	mawZQdlbzAP1ZJKFsMPbDk0kkVfUyRg=
+	bh=4FBEUJWjTqa4kfL3rIV1w4iXML0O1tfA4jMyjshrpyY=;
+	b=p3JESPnHmc0JooAI7fnYH1HfIjzLcWDM+XUmtzQICpNj5vL3GR9kQ06BUgPPIYx1XTEaki
+	sm5Lx0VMKQJwint8oDoYkXTRaA2J2sbg8RHKMWkQiw9H3Ai2KrRoT1TK7/V/H9Yq8ZoQnJ
+	pKaJexgAwq5MqPCclivtVpgSyeJfH6E=
 ARC-Authentication-Results: i=1;
-	imf15.hostedemail.com;
-	dkim=pass header.d=gourry.net header.s=google header.b="SkS/6mNh";
-	spf=pass (imf15.hostedemail.com: domain of gourry@gourry.net designates 209.85.222.180 as permitted sender) smtp.mailfrom=gourry@gourry.net;
-	dmarc=none
-Received: by mail-qk1-f180.google.com with SMTP id af79cd13be357-9497a167a6aso113120985a.1
-        for <linux-mm@kvack.org>; Tue, 15 Dec 2026 03:17:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1797333434; x=1797938234; darn=kvack.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=N1/riwXDIuw6l8IPQt1C4MSO4wlQ5+5CqOBWMvjGHkA=;
-        b=SkS/6mNh4vPOmX6X8h4IIwdExKSMK1ivwSoSpPAFoaz7xnqPeq/znJB2/vca+H/nGd
-         +iGLd27Z7W9FngK4PQTa9KwoM0UKgexIc2usl3JKbhyMhrOnMJTBxmohmkVSBagU6MNH
-         DGNlfZX4KXY+9BknoTcw+CK6px+eng6OW9GkjKr3EvhAFcsp+YCpJbfUMOtN6YKKdoyn
-         pnJJDsnFW6vV7sOW3zdSY1bfC50VHoqBcCGYqgHb4DitfOGiWSfQ9vbxfkoa7RGvphd5
-         gFJusuNEuy3Pgw2X4ZlWADwh9k6+gJ2Mf+rkY0oCuLUpqOIu8HVBPiv8SPHavhpUbOLj
-         iYzA==
+	imf21.hostedemail.com;
+	dkim=pass header.d=redhat.com header.s=mimecast20190719 header.b=F2qkf60H;
+	spf=pass (imf21.hostedemail.com: domain of mpilaniy@redhat.com designates 170.10.129.124 as permitted sender) smtp.mailfrom=mpilaniy@redhat.com;
+	dmarc=pass (policy=quarantine) header.from=redhat.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797333647;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=4FBEUJWjTqa4kfL3rIV1w4iXML0O1tfA4jMyjshrpyY=;
+	b=F2qkf60HbLgP1Jjr+UzAnoYeVl//pt1wmFW3M8k/nHYcYOdmh+fai9g4ptFhSk+GhYszKk
+	/OVGf4KiGh3U/OVVeqHZDkubykzTjMzTo1YfBj1yympIDjHN1gQu/JPaKtzw0jqF/tfsou
+	0zI79lMz/MrWZZl8b50iV9r1TX4cy9A=
+Received: from mail-pg1-f200.google.com (mail-pg1-f200.google.com
+ [209.85.215.200]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-441-guOv9GoWOTSHtmT7jwOOKg-1; Tue, 15 Dec 2026 11:20:45 +0000
+X-MC-Unique: guOv9GoWOTSHtmT7jwOOKg-1
+X-Mimecast-MFC-AGG-ID: guOv9GoWOTSHtmT7jwOOKg_1797333645
+Received: by mail-pg1-f200.google.com with SMTP id 41be03b00d2f7-cdb86c39250so381427a12.2
+        for <linux-mm@kvack.org>; Tue, 15 Dec 2026 03:20:45 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797333434; x=1797938234;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=N1/riwXDIuw6l8IPQt1C4MSO4wlQ5+5CqOBWMvjGHkA=;
-        b=hoRcTadJ2dak8x33YdSEJCzqWTr5QX1Fa5GevtRg65JkJU2tIZE85hUrGuR3FCDoO4
-         eArlL2f2rCq96WFMV+ZIsgWI1Mkq9mSK2Wc2laVtC3tlqajJz7rcypwS6pwFzgnY36bJ
-         CyeMKwHfCr305+HzL55qDnUUCRLVTZ43HzoGt12FIs+nC1w9cRXd8Bs2mOg4sGEC3Gmp
-         PvvtIQ45kPQycSYjSg5f9v5NkHlD7ExtkLZ4qFbCdYJZOYdeBnF1//eoWYgrhrHwjlei
-         pMKq0vZVRKJYZCOOddXFiwk7H24PZFueMrW3JeZpoCaYYkExqAPVWnwmd5LViqH7aDMF
-         gy+Q==
-X-Forwarded-Encrypted: i=1; AL+hErGuwp01AhiVp7c2T0pJMhBch0l3gAzUszFFI3y0v5uO2ZMF2praaqoL6DGD06TglNKFJFt+SQ3T8Q==@kvack.org
-X-Gm-Message-State: AB4q+uG2QWE8R1tVU8LHTmMjJmDdSVrmIqOOhaX8CW0OCdG1/tYixEt7
-	9PS9I57YO7ZZ8o9p3srJclQx+8fn0CoiTDlLXIyX4ByHijIzCD6DUvKiwCeg6s60tUk=
-X-Gm-Gg: AZFdTZed2eWWHu0IYOr2v0zoIB79H0TOW5HFACP2EokrkkZPFQ5z0TXvdi9pKRIIdLe
-	m3bpyEdhpwlUZRarxQpTDk4X9aAB3gHwQy/32Qh6SBPic3frnGHc14dG6pbSmgHnp0VVGCEJHBx
-	eiSiVgFkCNBHx2vQPDFGwytiSnWZZQAY7bu/TCM0JC13QKNYkeIkwxk0FytREcu5CgdH9xZcDU1
-	UiO9feI/6djOZAuaS/MMqgpaKRZcsbBjTuJ+EyKvYGUdZRS9B8U1LbfVVJMG2x9Oa0tRqeocJ1h
-	66oCp7VFUYFFX+9r0xfVEylFHrUjH+wKkk+8yWBd/mXTDvB8Rg6yVkNK5hltrtS8XG3A3ANhqry
-	JPpRDxrDbw8lLhmF28Ylns4PKS5fu+SrDcWaj56km5hTxLR3Nw6uAEkXl4VBAWuc8+XBxxlv+Ju
-	m9EvePm9Welpvjr3Vf4QnbGTqwGVDXuYNwb4DnNndztoNKqEcvlGLvSzlDjP1cYnNDlqyZcsPmc
-	HWUAS4DSmP695mtFS5GFDYFBA3nHAEuq3fwEhLu7MPhxrfQkCaqxciFtt9TVXtj3SVabU9JVkaE
-	Y9EYRw9Sd5YfL7T5CghL33YsEVWythRUMxEDIXG029BOfP4XCeu2s223v4R1A+7UotIg4unR0hX
-	W35ZNyA==
-X-Received: by 2002:a05:620a:6cc1:b0:94c:4b62:e70 with SMTP id af79cd13be357-94cacbb0f56mr327603985a.0.1797333434206;
-        Tue, 15 Dec 2026 03:17:14 -0800 (PST)
-Received: from [192.168.50.27] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94cb3024a35sm90823185a.34.2026.12.15.03.17.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 03:17:13 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797333645; x=1797938445;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=4FBEUJWjTqa4kfL3rIV1w4iXML0O1tfA4jMyjshrpyY=;
+        b=VVfkYrc4zcdUY/JCADCGm+zkGiDOAW7S1CXbPaTt3mh/1rWZWM0YJslbR3OZ3/CVMQ
+         zxeIMBWD4SRW9/LWnTXRnc2yBEljlO8y2uhjQac3cG5W9iWHb6pAZmEFVel2DMLM66Ne
+         Hyw3vgMjRp/4hErMC0ERG3XvO1CjO/8oXJBb104GoAx68dI6ZoeAfJVlFXqUYzyengGP
+         UH+AqWSnYV31McaZfu7SV9RQqNDPW9eVZt2PcMBZnwm9sDIGWsBMqDV3YzX/MobyeW3A
+         OgOBthj5Q7iCwU2dMdcdSwO2Dq2MDAdvs6gsz/GouIoT+REoPxMiua9eEJg/7JXIKiDO
+         b8ZQ==
+X-Forwarded-Encrypted: i=1; AL+hErEntMi3MI8y6ORAndcp9GtuGaCTwAgFNp7/Y5TeVzcO5uwEvY4G8TlS2u1tBjbHdKNZF7l4Iwl/3A==@kvack.org
+X-Gm-Message-State: AB4q+uHBjICGZjorWKU4z5b4nNZu6Z4jl4CslnukuAYZajlRXA4LpV3e
+	E9MTkAbuCY8FZDdakuzRzkbcDQkK4w7fRIlOApIzRB1K9undS2TbsjsXbngkUYivdPtdOqU+lxh
+	37/iHSPCzLXjsN5tfvdaA0IsjtLGux+RWxzE63EThL6TOaBoZApDr
+X-Gm-Gg: AZFdTZcQ41J3hpap1BsRtJRqGOg95SfHgXrHnxzjZszk3L99JwJHgbn79Sbd96xtpIN
+	clHQmyjMVp3fM4uGJPHGvsGe6/C402aGyfiGPSaRH7R7UQqwtAjgyrnehtNP2dzIvnOpOB8Nqkf
+	oJwz//dchu30l1xd5VLEWE4PXRgCZckDtJPlZbvyabfp8coc1rJuh/lSs87XPh5jruEfhiOCgnV
+	iSYKUddwfAcwkGJkojhKs7vYh/+dy/LEqE6RMvi6Kyp7WdO7JO4dNnFsyFzd2/z+R2hpxJpsXcp
+	ttV/lB1QdYUeasmE4FVdDt2jh/jsmbPAwiRyRt8L/SIH2tqSFj+ve0eDfTkfqB/omE5PBgp0OCp
+	ANX43s3Tbalp+0uqAXOteEkEBZiy/4eTc/NBuK0fDrdVEwHguyC9qE1HgibUJuNSCPJVjRIqarZ
+	3FQ6enAjt/ggid+odP46jDCtHAAlajDHR/h/TTr5FtCo2lpeJIn2DQcOw=
+X-Received: by 2002:a17:902:e889:b0:2f1:2761:b2d4 with SMTP id d9443c01a7336-2f504420c0bmr18344115ad.1.1797333644749;
+        Tue, 15 Dec 2026 03:20:44 -0800 (PST)
+X-Received: by 2002:a17:902:e889:b0:2f1:2761:b2d4 with SMTP id d9443c01a7336-2f504420c0bmr18343895ad.1.1797333644265;
+        Tue, 15 Dec 2026 03:20:44 -0800 (PST)
+Received: from ?IPV6:2401:4900:1f29:b5c5:b0a4:46e7:3e87:8cb1? ([2401:4900:1f29:b5c5:b0a4:46e7:3e87:8cb1])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509b9adbdsm16100585ad.49.2026.12.15.03.20.39
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 15 Dec 2026 03:20:43 -0800 (PST)
+Message-ID: <f92620d2-8349-43e1-a1e5-8f5dd2a04ca4@redhat.com>
+Date: Tue, 15 Dec 2026 16:50:38 +0530
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] mm/memfd_luo: avoid invoking OOM killer when migrating
+ folios out of CMA
+To: Tarun Sahu <tarunsahu@google.com>,
+ Pasha Tatashin <pasha.tatashin@soleen.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ David Hildenbrand <david@kernel.org>, Pratyush Yadav <pratyush@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>
+Cc: kexec@lists.infradead.org, chris@chrisdown.name,
+ linux-kernel@vger.kernel.org, linux-mm@kvack.org
+References: <20261210074617.442306-1-tarunsahu@google.com>
+From: Mukesh Pilaniya <mpilaniy@redhat.com>
+In-Reply-To: <20261210074617.442306-1-tarunsahu@google.com>
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: VvJII_RqmugOIs29UHt35iept17tKj56zPjtXDRrNTo_1797333645
+X-Mimecast-Originator: redhat.com
+Content-Language: en-US
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Subject: Re: [RFC PATCH v0 0/4] pghot: Async batched hot page promotion
-From: "Gregory Price (Meta)" <gourry@gourry.net>
-To: Bharata B Rao <bharata@amd.com>
-Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org, jic23@kernel.org, 
- gourry@gourry.net, rientjes@google.com, weixugc@google.com, 
- ying.huang@linux.alibaba.com, dave@stgolabs.net, yiannis@zptcorp.com, 
- kinseyho@google.com, joshua.hahnjy@gmail.com, yuanchu@google.com, 
- linyongting@bytedance.com
-In-Reply-To: <20261207054318.416224-1-bharata@amd.com>
-References: <20261207054318.416224-1-bharata@amd.com>
-Date: Tue, 15 Dec 2026 06:17:13 -0500
-Message-Id: <179733343303.3044166.13805642985126622564.b4-reply@b4>
-X-Mailer: b4 0.17-dev
+X-Stat-Signature: cf3kx8jfi3ou943mm59ft9iyiefaohot
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 21AFEA0003
-X-Stat-Signature: rai9csjs4c5w1mahys69pc69gggbdxas
-X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797333434-485247
-X-HE-Meta: U2FsdGVkX19n8fPKxNe/C/4gGub6atV9mvyyDdUmi5h0EoVeiAH8LhyjPooQNA+PUBsfVFa1a7uUxp90mKc2BmcTOSX2YKTD0BjTvxPRxZYiEC1piWw0O6kbItG8YMBVYypoij/zPyKsxTsQCoWqLXkhS3n829sttHsFwUVvnenxK72XtMqr5JffiSJzUjHWTqG6TWmeMkWPRd6BSB2if4ctQQEGSPpYCpcMwpmB6NO9q4tkaoLD6vRXN2hlg2okczx7JQPtfNrdMnGaz/OQkh/yiQEOJbleESjXJHhuElz+PkQ/Tw7icZfflbNZwQdZaGeAbIHrwGfYNrBRDr24HSqaDjuri8Hbv7OkHtl7xTWyA0x2Flh4uYqGmNnox+O+8YyuwRFmqdYQGmGTX/gCQUG71r2FwzlKzHIQUwUbCfC/x7EGz7G9373mp2eUtsDKDLep9wb9jKvqqPS8jCgZJXeMdojxiB35LtBwWRe2UWRudICr+BVtNH7dy6xzJTxU3Zhmx73K2qObUvnzaj+bya+Ll6WfA/GmiKVB6PFyZqxs4y49F9iVt7CnzbzLCyWgBbdTW/ft90Oty1d/JxbMZ4I9C9aH4EOoOr/0eVZP+ogIoJW/sfWvjgjiOWY4YgvEW/tpyTXYiLa63EKuNsuynYFLLZVaG5kQl/UQSNH3NJ1ZiJg7JIQRCsOJ1UvL9oUv1TTsNtayWocKHV2UmC5tVojNH1PcVAddBOMg+bjRG2GkdjNO0ePIeD412GT8CQWUhADbYTXnZRV5vbLch1SSbQmJpXZK5yVp5lKPeYnsM3SO2Nj0vDmX3ANOEZXg8dM/8eF1gEk0+RsryaivR6bW50Hfk4UeGLOmHewehuCY3QYbqjJn4OcQresWg97lhYYf0O8OYEhUTmx0W80KLe51u3Ezi3cQaDepqNB9c5Iqb0tXxk9+wjWVQh5xugySfh/lmhjREY186FPFf7UwKAM
- 6KHwhvo+
- sLCMlvtei5bc2/cjwCmsjFn38fsRLf/fTaUGnDgFTrLOqM43ZWRY1s2SsSwUIIL315SEm3G/Cgqwsq0rNr0T7MonDgCXJ0sKmW3z62dk+hogvwWVwo73b4BZSWkFickZsHC/DWX0rWGDuA9/F3ckizhmV9Fk59SSI7RaBFFLRc+pZ5GXKA9E3cANEVWXIYctt3joYBPLYXLUcyq+8X/p+SS85GHzHMqXf1Hbc6inqC28JmdRLL3WKoav+8Qqo+qd1o67A9MarxtSpIUGeBGYQcXWpKHbtJN11w8UVg4NsZwu4vMmW4ngi+MYduoaD8ucxz1mjyYtxLo7Spg7CgJg9vDUs99COuUkULZXVGuBY6AkeCiF9cNjaeC0TU431WdzQ5MccHDJtcdofQGrwyD9XEnP6mRboCUtGhaKUiYESMYQr34mV91jRbYlj4vjVlbnhPy5QakTY8MVlTUOVwLZzd4mPMJ8mzFCdcvi+whcy+1E4tYvxy3CovsYGoYgcIFe8M2fxgFvWS+gbIkyGG87uIqKBMLUH3xTdF6dGY2SVpsSGY/uW+j7RPioThAaR5+mpR77l
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
+X-Rspamd-Queue-Id: 468571C0016
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1797333648-860610
+X-HE-Meta: U2FsdGVkX18zy+r1KhUp0uATKtpgOepSAtbJW3i8NVgKgaUbQVk/hYnicHN3fLXDi1XX3T0M1OIr6xbykbzglcVwTl78Y4nU8SNOtpYGeIzR+SqsNSPmOjcbaib/364BJXAxXahPbrGeFuXQPy7+VdfqSUoLQ8/sH+mdTPGPNa2tE43sLmnseSRssi3oj12CfnZG+Vqjk8A0DtyqlhkhxPBeho5MNWjE18tId3A/PyoMKFA28JfXxsO1nFFVjyw8Gka2w1vtfZV0IWSSRDAV/9zAueUqsGJYw4Adjqo/z9D7CakfqK3qlru8BsoS4BPSutsza8I53W45xujany9/QX3mmTBK9fGAvH/DiVwLU1XVebk9bv7LCJm5QHUlrgS0rlHK/NYSpG2ptGbkFOzwj4gpBSB+tcO63YLnzCvuCTvnnm2PyDn32xjzwAASxQZEPdnmDPNYhgxkzQ65+3fDd21RA7DBTuNbaTd6uYxD4AzNAn0NnhqAuLZmDo5tcPaggs7fdImYE9Xqw+e5nML2XZ1NTz9BMj+olb8WzfMlqDevFP46mA7whFxzHxkOHws4uvO0OcoYNU0ZgNC0m7i88MZcHM46XFVZcWPscCxJeXMPliOzE63MJkz+pOUzrXaVZ0B6BgaQcnYcZEljUbqs9AMc/WjUvccX57H935H7dcB7StInqmmaroxYbSNsq8Od+0m0eCGU6a9OstvUzJckas+3utMSogaNqX45KalCcmYGPu+IanRykDQf0dKJwpSYW0Fs1YNEdJmmJvw5iUFlRExru7ittGOz+UwQBs5GO2+HgGharuqamhWvI5+wvcj1AstBnr4n0iALQVp9GdlXabM8axGPDvIWfzJ0soeYiNQlJb0+kPs0o6CJSptnLVC6UkVZil8HoNiVciG0uiwayxqMhTfKRaOLIKxPaozI4hhn2+rUh1lOjCG2WYgy9VwjpwUNWZziIQRUhuI64nv
+ mRo18ABd
+ O991DN2Q9qcFfsY5ZMEjfblyGVy3CfPVD73AdZ9EI7d9dYYkDYWR08JCusN4YAy09s/V3JsYvSPZVg0gF9tDTLBqW5uBcC8V2yMi0CWAUWdJSCYiuklhiR1ufCDn3a281Nix6cGtzFjhEIVNMj1y9/rHB/nWKUKN9EWvjjCAPOaMgFB6a5eAqmREAQAMtpKWYRZQ2fqFRgRyaSNZUj5lz4ccGrB/juG+5H8EeShrPAJrhmu39TSAb/XggxmCwZG66nvvZ8DGIfVviCwrIyMtJnSKM//yYT9YbDDPdpczA6vgmpA75O92TUYIs/MbX6iex6Cyd2IoHrNKqHvdtC1imE39ZFEfhLpRTei91NUhsgGgGB05WU9udia50Uz/0uE+jkYrFItwxdjvmCucQ4FdS2HpHqJhk4ETvegx3lIcGgDstZDqcRHhVNmnAvYn0HWyquNX91mo/D//1vJMnjZwlTslnK6IOMtjQ2tHlBZQQ89JTjSDZoTXq2c8msdRnaQgMGjVAg6KJSrdNeYeyu5DRakB/sz+swleZxR2kVz0i6/bF1I475lTne+2eyjo0KejHSDEKKUAs9giW5+pNEkVqBvSxh/TGqf4gcwktnfsnojOZy3Rl+nEQF6cXZuqdJK56l+z4bHjqaGvzBJ4J743UTNXOwXPZMpLVlWHolC7bOF2FLuc=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -129,56 +140,87 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-12-07 11:13 +0530, Bharata B Rao wrote:
-> Test results summary
-> ====================
-> All runs are on an AMD EPYC system with two DRAM nodes and one CXL
-> node, comparing NUMAB2 on the base kernel (sync, migration in the
-> hint fault) against async-mig (kmigrated, default batch of 64).
-> Detailed results for each benchmark follow as separate replies.
+Hi Tarun,
+
+I read the patch against linux-next; I did not run it.  The flag looks
+right for the migration target, but the comment and changelog promise a
+bit more than the patch does.
+
+On 10/12/26 1:16 pm, Tarun Sahu wrote:
+> memfd_luo_migrate_folio() migrates existing folios out of ZONE_MOVABLE
+> and MIGRATE_CMA (including KHO bootmem) before preservation using
+> GFP_USER | __GFP_NOWARN.
 > 
-> - memcached (8 worker threads, 100K GET/s fixed, 69 GiB promoted):
->   While promotion is in progress, client p99.9 stays at 79-85us with
->   async compared to up to 198us with sync (4K). With THP, it stays at
->   90-104us compared to ~170us. This is at par or below the no-tiering
->   baseline. Async also reduces the total promotion work, from 59.3s spent
->   in faults to 17.3s in faults plus 22.6s in kmigrated.
+> Because neither __GFP_RETRY_MAYFAIL nor __GFP_NORETRY is set, an order-0
+> migration target allocation (including order-0 folios produced after
+> splitting a large folio) can enter __alloc_pages_may_oom() and invoke
+> the global OOM killer when non-CMA ZONE_NORMAL has no reclaimable pages
+> left.
 > 
-> - Redis (single-threaded, 100K GET/s fixed, 77 GiB promoted):
->   With async, during promotion, the client p99.9 drops from 170-359us
->   to 58-64us for 4K and from ~285us to ~61us for THP. This is close
->   to the no-tiering baseline.
+> Preservation is a recoverable control-plane operation. If non-CMA memory
+> cannot be freed through direct reclaim and compaction, failing
+> preservation with -ENOMEM allows userspace to handle the failure
+> gracefully instead of killing unrelated tasks.
+I think that is true for the migration target, not for preservation as
+a whole.  memfd_luo_get_folio() fills every hole with an order-0
+shmem_get_folio(..., SGP_CACHE) allocation; under PF_MEMALLOC_PIN it is
+GFP_HIGHUSER with direct reclaim and no __GFP_RETRY_MAYFAIL, so both
+OOM paths are still reachable.
+
+The vmalloc array/realloc and the KHO metadata allocations are
+GFP_KERNEL and OOM-eligible too.  If OOM picks the caller there,
+.preserve() never returns and a memfd that another task still has open
+stays frozen (SHMEM_F_MAPPING_FROZEN).  Could the changelog be narrowed
+to the migration target, or the other sites covered too?  Skipping holes
+with SGP_NOALLOC would also remove the biggest source.
+
+FWIW, migrate_longterm_unpinnable_folios() in mm/gup.c uses the same
+mask, and before that commit memfd_luo went through memfd_pin_folios(),
+so this was OOM-eligible before the Fixes commit too.
 > 
-> - Pointer-chase microbenchmark (32 threads, 2M promotions):
->   Time spent in page faults drops from 21.8s to 1.9s (mean fault latency
->   10.4us -> 0.9us) and kernel CPU spent on promotion from 23.3s to
->   6.8s, with no change in completion time. Batch size 64 costs about
->   40% less kmigrated CPU than batch size 1.
+> Add __GFP_RETRY_MAYFAIL to mtc.gfp_mask so the allocator still attempts
+> full direct reclaim, compaction, and retries, but skips the OOM killer
+> and returns -ENOMEM to the caller.
+-ENOMEM is right, since migrate_pages() failing does return it. But the
+comment makes reclaim sound more complete than it is;
+__GFP_RETRY_MAYFAIL just retries while reclaim is making progress.
+
 > 
-
-The results here seem compelling.  Overall less system time, with
-on-par results to Sync with lower P99+ fault times all seem like
-objective improvements.
-
-Just from a cursory scan, i didn't see anything addressing charging,
-so I will assume this all gets charged to root.
-
-I'm wondering whether that's acceptable or if we should find a way
-to charge the work.  It does seem like it's analagous to kswapd
-generating demotions, but it seems like one task could steal all
-the promotion time.
-
-Then again if there's sufficient hot data on the system to cause
-constant churn to the extent that this can happen - it means that
-warm/hot data likely exceeds the size of the hot tier, and tiering
-as a whole won't work well (e.g. turn it off is the right config
-
-I did see that the first two tests did not have memory pressure, so
-the promotion rate limit wasn't exercised.  I'm curious to see how that
-pans out.
-
-That said - these results are promising.
+> Fixes: db8da4fd667e ("mm/memfd_luo: don't use memfd_pin_folios()")
+> Signed-off-by: Tarun Sahu <tarunsahu@google.com>
+> ---
+>  mm/memfd_luo.c | 8 ++++++--
+>  1 file changed, 6 insertions(+), 2 deletions(-)
+> 
+> diff --git a/mm/memfd_luo.c b/mm/memfd_luo.c
+> index b8b995f65e8c..91aa938299b8 100644
+> --- a/mm/memfd_luo.c
+> +++ b/mm/memfd_luo.c
+> @@ -138,8 +138,12 @@ static int memfd_luo_migrate_folio(struct folio *folio)
+>  {
+>  	struct migration_target_control mtc = {
+>  		.nid = NUMA_NO_NODE,
+> -		/* Not movable, so the target is neither in ZONE_MOVABLE nor CMA. */
+> -		.gfp_mask = GFP_USER | __GFP_NOWARN,
+> +		/*
+> +		 * Not movable, so the target is neither in ZONE_MOVABLE nor
+> +		 * CMA. Exhaust reclaim and compaction, but fail with -ENOMEM
+> +		 * instead of invoking the OOM killer.
+> +		 */
+> +		.gfp_mask = GFP_USER | __GFP_NOWARN | __GFP_RETRY_MAYFAIL,
+For an order-0 source this holds.  For a large one,
+alloc_migration_target() swaps in GFP_TRANSHUGE, which carries
+__GFP_MOVABLE; the target stays out of ZONE_MOVABLE/CMA only because the
+memalloc_pin_save() scope in memfd_luo_preserve_folios() strips it.
+Could the comment say so?  The OOM part still holds
+(__GFP_RETRY_MAYFAIL is not in __GFP_RECLAIM), and moving the pin scope
+here would be worse: the hole allocations before it need the same scope.
+>  		.reason = MR_LONGTERM_PIN,
+>  	};
+>  	LIST_HEAD(source);
 
 -- 
-Gregory Price (Meta) <gourry@gourry.net>
+Regards,
+Mukesh Pilaniya
+
 
