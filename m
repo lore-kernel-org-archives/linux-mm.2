@@ -1,117 +1,100 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 45EF0606A31D
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 01:12:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EC300606A31D
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 01:16:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=ZnGBj1X9
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X6/vCBlx
 Received: by kanga.kvack.org (Postfix)
-	id 63EE86B05B4; Mon, 14 Dec 2026 20:12:32 -0500 (EST)
+	id 892736B05BA; Mon, 14 Dec 2026 20:16:54 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 6165F6B05B8; Mon, 14 Dec 2026 20:12:32 -0500 (EST)
+	id 870E16B05BB; Mon, 14 Dec 2026 20:16:54 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 52C456B05BA; Mon, 14 Dec 2026 20:12:32 -0500 (EST)
+	id 7A7D56B05BC; Mon, 14 Dec 2026 20:16:54 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 2799D6B05B4
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 20:12:32 -0500 (EST)
-Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id C1817405BC
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 01:12:31 +0000 (UTC)
-X-FDA: 85544442102.07.DD2D429
-Received: from outbound.mr.icloud.com (mr-2001d-snip4-3.eps.apple.com [57.103.68.76])
-	by imf23.hostedemail.com (Postfix) with ESMTP id E4C4D14000F
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 01:12:29 +0000 (UTC)
-Authentication-Results: imf23.hostedemail.com;
-	dkim=pass header.d=icloud.com header.s=1a1hai header.b=ZnGBj1X9;
-	spf=pass (imf23.hostedemail.com: domain of gero.portela@icloud.com designates 57.103.68.76 as permitted sender) smtp.mailfrom=gero.portela@icloud.com;
-	dmarc=pass (policy=quarantine) header.from=icloud.com
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id DB8A26B05BA
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 20:16:53 -0500 (EST)
+Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 84526C0E45
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 01:16:52 +0000 (UTC)
+X-FDA: 85544453064.11.19CCE29
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf05.hostedemail.com (Postfix) with ESMTP id C7A16100011
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 01:16:50 +0000 (UTC)
+Authentication-Results: imf05.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="X6/vCBlx";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf05.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797297150;
-	b=t7BFkUsebRZvMXXcmYBUbInSqP5NPsQxkhCuH7pIKLL4GQ9NS59odWj1B6/lNrO5myz//G
-	Hm4OHrgAuQ7ZvcvC2jPtZBGtx41/FqTojD15YtJnlA7ifgPlxc4XOu0Q09ujygxhywVaLI
-	Khr3ZkFHgkyBw1ffKStDG97GBdmkbXw=
+	t=1797297410;
+	b=dCWi/1GYAlWLHMDKIhvcL8jx7/gZFs1V7Rn5kpVmLkQ2w8AyAvE5VILimDrf/lFqPv3a9Y
+	1z2lf5QVWTQd4R060JvL2Weckzwt3mOC4TQHN5AaF8N7A9bjA4B+XihMmx0qWqmCDnw05M
+	rvVw4mMiAYm4ck8/BIOi+rsXCyifIpI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797297150;
+	s=arc-20220608; t=1797297410;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=eF6RLXF45O183ABFjVWnDCy8R7BnYrrcOEzQMaruntM=;
-	b=BQ7+pfwFW6LoXM96JkwKngaeMlvIekbz6y9YJcld65fR5vYsJHsluHx5j7ORfrT5f1Yo1m
-	OaxWjx4a1PLisRbIYL1KgZlG4PiLe9vZ1otQZnVwq/ZnKmbEsUidx2vdkV+lGSu7gvHTyQ
-	GuBGBC3PEZQIT84M8TYIdRigCGD3Qsc=
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=0yvQ4ii0JbKRwIoa1sizdYCGQxz4bNOtQOxIYc6ntGo=;
+	b=5eOWHBOJbkMtkxTW+1TJuIo9neWwoQh1DW1e0lWj31KDogaFKw0H+b9wQaxwA7oP/5YHlZ
+	nZbp0esBc4jdj3e2AQWfBIuKAZaP/sGKg4jLeDLz72XKNgLzpENEAhrvjUcTVbbI2e9off
+	rXRVukcTgXoQnoMSUPo3X03zGrR23eM=
 ARC-Authentication-Results: i=1;
-	imf23.hostedemail.com;
-	dkim=pass header.d=icloud.com header.s=1a1hai header.b=ZnGBj1X9;
-	spf=pass (imf23.hostedemail.com: domain of gero.portela@icloud.com designates 57.103.68.76 as permitted sender) smtp.mailfrom=gero.portela@icloud.com;
-	dmarc=pass (policy=quarantine) header.from=icloud.com
-Received: from outbound.mr.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-west-2a-60-percent-8 (Postfix) with ESMTPS id 984D3180009C;
-	Tue, 15 Dec 2026 01:12:27 +0000 (UTC)
-X-ICL-RepId: 01a27742-0e8f-750b-984e-29bb69c0aa27
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1797297148; x=1828833148; bh=eF6RLXF45O183ABFjVWnDCy8R7BnYrrcOEzQMaruntM=; h=Date:From:To:Message-ID:Subject:MIME-Version:Content-Type:x-icloud-hme; b=ZnGBj1X9yCmLMc8aUGcXmxWhgbPL31UvlItGWRqYBhVyYpwMQ/nkcTxIVVk2Tj750ZpQGuOUISAjvHh/4V8WJcLlggq7Hz8sM4kx1Wcfx708XpAVEHz1LmsA6soFxud7D4poI6fcjNLVZeYCnAicM3Kdp23fKGq2+CcjUGMzcNHo1P4KHQ2uRIv2M8A4LSIEX5CjL24teA/0r/pc2AdKBMe+vrAzC1XT67WrxU6Zrsf7Kfq/pKVTqjb6u0KbSi65QPeaboRbBI47NXw4GTzZFBfMXDGEuG/YDBawVDow0ILibhUlkExziR0Hd5wKoddoOOYU4ZVY+CV5iNcdUxjLfA==
-Received: from p00-mailws2-7fc9c78549-msd5f (unknown [100.81.44.153])
-	by p00-icloudmta-asmtp-us-west-2a-60-percent-8 (Postfix) with ESMTPSA id D85B118001BF;
-	Tue, 15 Dec 2026 01:12:26 +0000 (UTC)
-Date: Tue, 15 Dec 2026 01:12:26 +0000 (GMT)
-From: Gero Portela <gero.portela@icloud.com>
-To: minchan@kernel.org
-Cc: senozhatsky@chromium.org, linux-mm@kvack.org,
-	linux-block@vger.kernel.org
-Message-ID: <a1d4e7c9-ceef-4edf-8090-6961be9c88ce@me.com>
-Subject: Question about reviewing a ZRAM selftests improvement
+	imf05.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="X6/vCBlx";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf05.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 4D42F4042C;
+	Tue, 15 Dec 2026 01:16:49 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C848B1F00936;
+	Tue, 15 Dec 2026 01:16:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797297409;
+	bh=0yvQ4ii0JbKRwIoa1sizdYCGQxz4bNOtQOxIYc6ntGo=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=X6/vCBlxQ62BndjlesusXyDhCJQAPTs9IWhcKApO4Pw/OkVtYZo7TCyHxqDkwacJd
+	 MHX3EvYs1CTF1XFE1VyFbwCZNdahcbyHqsvi/tm9b/Clewq7KJwmg7pITV+0ngbupv
+	 oJBwgXfgplZQXLhwmbyfhVCcoO2O577HeawzhBb9EcfIIGF65FofmySL8GPfp4pWxG
+	 iO8TEXn1FBYINtImUPZUDGNkBjgKbS3SMo0ErJy4bC3Vj8dz7Wh6yZ9/qOmV15C+V9
+	 Fhn+uQtS5GsfBbfVzTmL0B1//BNNn2Xb3MKtV/HYS7kGC+GJ4rFXkLAFpDA349lALr
+	 SV/mSOb5HSynQ==
+From: SJ Park <sj@kernel.org>
+To: sashiko-bot@kernel.org
+Cc: SJ Park <sj@kernel.org>,
+	"Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
+	"Sasha Levin" <sashal@kernel.org>,
+	"Liam R. Howlett" <Liam.Howlett@oracle.com>,
+	"Andrew Morton" <akpm@linux-foundation.org>,
+	"Lorenzo Stoakes" <lorenzo.stoakes@oracle.com>,
+	"Shakeel Butt" <shakeel.butt@linux.dev>,
+	"Suren Baghdasaryan" <surenb@google.com>,
+	"Vlastimil Babka" <vbabka@suse.cz>,
+	linux-mm@kvack.org
+Subject: Re: [PATCH 6.18.y v2] mm/internal: define mmdrop_async() out of CONFIG_MMU guard
+Date: Mon, 14 Dec 2026 17:16:40 -0800
+Message-ID: <20261215011641.85958-1-sj@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <sashiko-outbox-269518@kernel.org>
+References: 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/alternative; 
-	boundary=Apple-Webmail-42--c0eef9d3-153d-472b-9dae-53d0a30e4ff0
-X-Mailer: iCloud MailClient2646Build54 MailServer2650B10
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAwNCBTYWx0ZWRfXy7z4EUYqIVXx
- 7Vi1k5WRxKxK/Qwla9gKcFKOtntIjHmyS2xTB7o62o7QLoK3aVCjTttxvjPXe/eewvMA3dGytIQ
- jW483VaUW9VIHtC8eMYgvjg5u6uacHo=
-X-Proofpoint-GUID: Im7XqsdWCpMLogAioCKcrmMUu3tHRao9
-X-Proofpoint-ORIG-GUID: Im7XqsdWCpMLogAioCKcrmMUu3tHRao9
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAwNCBTYWx0ZWRfXwyzDcT5Ot0g9
- 7TsEE7siE4grB4oqDXCUO2PAbf4aamfjK8Opm0eIt4+fOGv54xh8JzL/kak8anIZ4GKA4kcXJOQ
- CKcGLSkLNmp+xxkU2tBBzZYsXEepSJYMs+8ANqHgFrA8DCJ9NvKjM1SzSF9UgNzO8Y5Y+F7a7YD
- 7yivhQf6DPRW2ojUSgIpnhc26SiwycSbIOpAYmqJB90fXQGfGuDgXWu2Jn7vPH+iyPUXX0VZG5c
- YH0iGJh7d9e1vBjTS9f/gQ5lBLd7GZSsd2j3NBBZP4syPmrhdseOUbRgTqf5EB7HSSjXZp2MCIn
- X4hEtlF0di7sg1LkiiX9donm6/mZYlfebEGOZ8tgAX8FcJqaQHmUoaxTBF91aY=
-X-Authority-Info-Out: v=2.4 cv=IJCXmQvG c=1 sm=1 tr=0 ts=6b2093fc
- cx=c_apl:c_pps:t_out a=VIBvfxVZLSH+SK6saaFYJA==:117 a=pUM-KoujPXoA:10
- a=x7bEGLp0ZPQA:10 a=RdjXe6cOrfkA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=FseGFa0Ubrda8wqeEFuV:22 a=XGALQVQ-rAbCEoqNnscQ:22 a=FhLDKvmlkUbjWlP7Lk4A:9
- a=QEXdDO2ut3YA:10 a=1VTIe6yIBi-2ljbmN_IA:9 a=4jOc9uv-AOWK9pbZ:21
- a=_W_S_7VecoQA:10 a=zY0JdQc1-4EAyPf5TuXT:22
-X-JNJ: AAAAAAAB9HsEeP9l+/BxREfcJBbAksDyj6voKJ8YotXbkxULCtkr9mKJRY3czL1XSp0Jfh
- UdhvopwM5ObUnkvQTlgWTQ7TMDl9ymcV7KFTihQkHOoOknSEmcwLW0qnuvkZ0WxV9YGIkK
- dHH1JNpSWr1PENxTOjDhaVcG5Yq2kfRGwGoWPsJl/o1gjxM8wuNuLoGvrt7/KAoFAM+eye
- kZSloU8FrKO9/cHpkcqFXpMQPpwjrcuYGGLYllumqwsHsJyR0htcfghMobpwxT+SSZ7PWk
- sak6mqWwODjoyhu0H/nQcRVq9rMHnOWZSLmJ1LjvUXwMtm3v7kdcYOnAZkrc2iqieWTv6v
- RkJy5M9rkVC/En4iGKsXLCalgLFH2OcPwa0Q1R/osy5smEdypJfg9YKps0NqIgCESkx5hD
- 1hMNRhWaHqI3v5G6mJzDV43ZsStc4xf/X1ejF3HuMeQcTD29vvdCWMU/oOieoABD6YKNQt
- zUPR+kIZjOqB/734GIkhmX5apfgzgX2Ay/vY/APC7UcXS63+m44Z9mlHBdNr2KIOr0z72m
- /GYqMYmHwIDgcs9kNBDCL1GU1WoPDff+Fvwt2kVOVpdx4QuyNgTMKdvFc8Oqc4HMyeQNLL
- VbBVKz2O1Qoz09YsgNq6Cbi+07unTQ3MNYj9rbGblSAW6esffWZY76cUteoTV2KZhKkCCC
- kx+GMP+qGcEHKOEyUEk2y4nUM8rh4/35jJHUjbOA0yaq2qljA86oXyboNmdfdCYPR/RNWr
- hAdD1GN7BJPW1jwWwtDAhM4J7+FPPN4kCETdKz22/PuubAoqY7BGG5oVt2+sX9PYmEHJaJ
- YuvZwgDSNEVVbZ9zIBENIpTjqGiA9vnlz+qRc3e6jQsKA+jYoczjsQWsKMMhXaXBspD0V3
- V6t6J+cmYeBP3abpMCjepsdgBXw0XCWyoFLFtgF3L5fHwG7KxoSUwDInvO1hIlFKv/F1M1
- RLqMa4Nptqso/pTlFan1o+kZ7SIiLvlwNbqvUPEk9xWq+KPigE3Q8ppFfWqQYFKH6pdsYo
- 0cfwBdYmU5hTnYRapMw0PsBqD9/9Z436GoePLu3UiH5z/CCAbShU+6n09QHbtQxZEahi0G
- k2C0VbZZmSOm7/SY5ENyTzvo2I69b2Fd+/tWO0lXBv1rC6N6pfH1OBPVPjQP0YuEVv7w3Q
- EppZtmdxxm9gLkjVMzjEcA4OaY/3CkV4z95382lEzdbOGhaCM2q7V6HJ+IU81h/q9w5s39
- AhslFFOM2APO8zI5tQ3ViE2M/rjPm3TcPkRt3DSZ9QM=
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Stat-Signature: rtdn4um5yerg4rnkp9rc5tjnwqp5fzsi
+X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Rspamd-Queue-Id: E4C4D14000F
-X-Rspamd-Server: rspam03
-X-Stat-Signature: 1ztt89m7e3787o3h64a3wtszex8xyhs3
-X-Spam-Status: No, score=0.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1797297149-169396
-X-HE-Meta: U2FsdGVkX18Zil0hnKRAPXcXghlLrQRw1jKbu2KR8RmVjDgxzoY9+lK65UqyS8+TsYsQpRN7jm2m4KVD6CCHdqK8nVan074YwR7f/8pCkRSftK+g6JLMuKdk50em6lgrERJZ232DR7sDvym/9s2diYHoiHx6BZ7htMmzw13BoSZyeazkrq5bRTbLHOFYQSuQUN50xp6UGWY6kreBQWKFd8k/CkCYkgaKGFB9E2ziIlQkEdokTmO6M9M3u6GGPGVon6JxoAoLGSxYeeZKEoen5/a1+5PNN1TyT5BJe4hs1Mx/ymknLQw61DKmhLTO2DkZbXCCBzwUbAieOUrVilqybnfkLsx4/rvHglcOmenOHnTuPiLHMhNulSBOpOQ0R54jnPLeulREATM2qqo80wi2WfuFXGkXOEtWPjKq5uhobV81ptitDutaFaJC4kr9ruWNg2ekYFF0RcN4ObpZ9CDr4WsGw7hm/xfIP8RzHy+wezDTYMRhpkUiI6IVbWZeKKX6Q3UfAlPB2T1ofNz4Hy1xP8e0D7ff9eB+0iEnj4XyBjp+NWt5O3Pu10P3KxFit2g98cpVnZn2RpRFo5NREAYXBPvsL7K2Ubn8zZHXAHC23W3UW2gZimQ1nyPMHirl5Yf6iPnltA/Y3PF30c1ikTkfkO1AhKvtp5sZ6zl5YyPU3Jqd1W7BZrgIj7Cg/uevnFlbUUpfUPvuJVmgW52Ex56O9ekxG8Ano3VKz07d9FPI3lB34xd2421a2HRUEADipJygLJ47GHUPrjQEbiafIP0cctG9aCDH8Svt+iMlWzR07DfJD3y2Ce1BZobMSxJyYHHGzd4zbjv9tg9WReJjUalGc5BFJ1xMBzdF8rlQXFmlZQGgK1jst+ebahuoGeKcJsp0F/I94NiLYk6rXREXS7FMPzyNGklmlfU+JlJYeDkZLFoCKSHmHopm01JoAIhh7u+oopqXUzcG8ZHw8oaE3Y4
- ft++ilgZ
- aHFitfESUyuCDkY8VKyZV8BbcncEskujn+KJobhQQ0WILadeHPJevw/F7+oURcpElDb7oku5zW8CedcQhiifqxkSVVYVtPGc5dsHOvVoMs9/30U2cmPm1I7dTc7W8NVHfB7TMpBmuTSmcI0RFwqRHZBSM4+w7TYUp1Lkn+rDErE140+kIXUr5B5yK5SkL0cvIE0DV6DzIRhh2zPKZvsTTxMzF6BW3BJkyh7adpIPmmgOARFb28LMQOUKrf8sQJuKT0aDXX1HIoNEEUl3uY8Atj8WjhPvKg7Mteruhl924Gwbeye8ASTRPwcBziUOCoFiY+ZYEGzNF0W9j8sk9CneooLdJ9rGDD0kv6ft4Gte3+NoAKbfAKqzs6bYAFF1LE3SzdLZDKX0HalCWeGaT/lQBV8kf1htcmqy32X5GXSbrWuNiELN8zt7bci1PT1FkgWDyBRrGPOcfdcX4/H7UOfCRCNeSg2OyAyMWBpcNnCbWdJrxGJwc03qz+qXWTaBI5GVKY92YmRCyLF2zluwVnQHvAs3k1YpNbepXgGKq3eCX2AJOkWAQlmf1BniFk6QwD4W5lq+uz8t6L9tbTkqezRmktrmBOKKH2TJH0L6BYH2k9JsjHM+/atTstiCnB5w4Eq/npsWeXVR+yaiTU946+korS7+GG5kWh3+EwjkHhQvWAZlMskE=
+X-Rspamd-Queue-Id: C7A16100011
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1797297410-447810
+X-HE-Meta: U2FsdGVkX1+k0N02ikF/j89i6J0/T14tA40dBbHrkxHWkOUirwl4umUtHGq+zmsGODyLClJvQN5yT6/DqYfybaCVA7RWD70r4bVUiI67VgQBvkSeF7yHIJgS8byys8tXIIacqPHOw8tkXx4uBqCwVFMfPuJo64wmwMSFPAP9egLS6OtuTcjLDDyxzleNWFNCxncYJtTFQg3N4S5ZN568liob1gJcS684Wz0DfvU9F3X/6t7qmc8vahcc8tzID6Fv5gaaOyT3zf+UMqcMT3jAf5sVP5Zm/knFO+xWjvOW5YayJpAhdUDanMx5PJ8Ukc5SStlgxO3AQC1BXyAbuMkKYKCFHnqXKQBJ6NPup7sJY2cHjKFDIo4jc7owPdfGDufEHQMLGpfow+sFtDZ120gNorgCIy7TFLwXrCjYlPmVdwWjn9Hy8fU9BjvqCK+JQ8f1PxLHckQvbzka9H14OcI5CURYf7f5CKNXc80OjLGaRe2Gusu7szcQaOBixejN5YZkVNp/XlWco2E5QoB3NWDs5nFqM2MQVR79IlbtghNRBZ2D3kpQQbmBh5NrWyA8SmQzQn0IBC0zqsFdXqlCoNhBWzlB92yC0XeBS5gqxqdA2T3OmibiEzlTFS6AGri4uld+lOYxqayVeN69sjAFgXNv2Nu3AV3Ges3EY+E+193Wnp6MDmdR6QmuDNivntTSmgwENdWXINLjv6k17pPto6PWOiNwB/XjNthjBLPnVi10HgLcj7PTbRUI+h3TmUSjkF61dglkH4H3BdbAOFObv+3PtGAV4wLJ6l1xy7G5mNW+7Hzg41S22zM4A+DfeWTvrSf0t1Os6SwC7pCOcmPj2zaI7Yak/rjzq0BHBwUvVERMBkGg+GL0tvzJHpmotZnf397QboiLFbTmS+mfRJPSEGHm50GPVqIXytpUjQxzRPa9LFUuJIGqCbggkZp1Fp3eov6We7KsUroZD4U8MTAjYTW
+ 7PfHW412
+ oBrWwfKBLRfp+p8FMsCS1FZrGNnRkwhYHS50ksNA3bKETDpnoJLf2dX5LKjGHizk5/spFh6vwjj0qKTrDDySbEBjVMr9NUHwUJz2wLx331Y9EHVVfR+5fsQxc4QEgPYdhNTVMyiYgBtNB9BbbKPZp1giM98iogTMIlNDBBP4raS3ShgSxC7sRtYwZ/9XxXXaDgx6YiCT/zBxeliqS5CAPfy1a4l4iKetVTcVVxfirYu1h7yDqdrkj638xP9gFgvXo3Bqi0SX/08EmtezcxMIdwvaD6SBdTGrknhlVgEOuqlXYtT3vlN3JWHRYfaRKOU2VT8iNzwMdqqFHOVZPBxixxOrcsDyzc/unbT5PXjaB74LV/s5ZsYwaBrZdBuMMsZ+4g3S7ETXGiYs5SfPBy2aLC5pl19SE9+CQuwRovceUcvNJpSxHiXSC7/bo82qW5/STuG4A98xnR29Bl/bzJnk5abc3ua0HKTBxqX8DbTvhyQjHwTSwmiUloGEtutkT22zCC+EpErH2GvsDSKTomZmJbznOolIWuYJu5rj5qfg5DNs9LvVaxDFSOerncxa3HZrSLYkZ1n+FEirBmhHLoneO4+rQlDV0PaXldhWz
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -120,36 +103,78 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---Apple-Webmail-42--c0eef9d3-153d-472b-9dae-53d0a30e4ff0
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
+On Mon, 14 Dec 2026 22:01:59 +0000 sashiko-bot@kernel.org wrote:
 
-Hello, I'm a new contributor working on the Linux kernel ZRAM selftests. I'=
-ve prepared an improvement to tools/testing/selftests/zram/zram_lib.sh , fo=
-cused on preserving device state when cleanup operations fail. I noticed th=
-ere hasn't been much recent activity around this area, and I'd like to know=
- whether someone is currently reviewing ZRAM selftests changes. Could you p=
-oint me to the appropriate maintainer or reviewer? Thank you for your time.=
- Best regards, Ciberspar
---Apple-Webmail-42--c0eef9d3-153d-472b-9dae-53d0a30e4ff0
-Content-Type: multipart/related; type="text/html"; boundary=Apple-Webmail-86--c0eef9d3-153d-472b-9dae-53d0a30e4ff0
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Low] mm: missing Fixes trailer for commit 05ba2b7861c2
+> - [Low] mm: unnecessary CONFIG_MMU ifdef split around mmdrop_async()
+> --
+> 
+> commit e2fd07d69bc19566607b4cba606e9038703d3894
+> Author: SJ Park <sj@kernel.org>
+> 
+> > mm/internal: define mmdrop_async() out of CONFIG_MMU guard
+> >
+> > Commit 05ba2b7861c2 ("mm/vma: drop mm asynchronously in
+> > vma_start_read()") on linux-stable-rc.git fails build when CONFIG_MMU is
+> > unset, like below:
+> >
+> >     kernel/fork.o: In function `__put_task_struct':
+> >     fork.c:(.text+0x7e2): undefined reference to `mmdrop_async'
+> >
+> > Fix by putting the definition out of the CONFIG_MMU ifdef scope.
+> >
+> > Signed-off-by: SJ Park <sj@kernel.org>
+> 
+> [Severity: Low]
+> This fixes a build failure introduced by 05ba2b7861c2 ("mm/vma: drop mm
+> asynchronously in vma_start_read()").  Should this include:
+> 
+>   Fixes: 05ba2b7861c2 ("mm/vma: drop mm asynchronously in vma_start_read()")
+> 
+> or, if targeting mainline:
+> 
+>   Fixes: 44926897b6c2 ("mm/vma: drop mm asynchronously in vma_start_read()")
+> 
+> > diff --git a/mm/mmap_lock.c b/mm/mmap_lock.c
+> > index 2b2ea9507a63e..347380a2f835e 100644
+> > --- a/mm/mmap_lock.c
+> > +++ b/mm/mmap_lock.c
+> > @@ -454,6 +454,7 @@ void __mm_reset_vma_seqcounts(struct mm_struct *mm)
+> >  EXPORT_SYMBOL(__mm_reset_vma_seqcounts);
+> >  #endif /* CONFIG_PER_VMA_LOCK */
+> >  
+> > +#endif /* CONFIG_MMU */
+> >  static void mmdrop_async_fn(struct work_struct *work)
+> >  {
+> >  	struct mm_struct *mm;
+> > @@ -469,6 +470,7 @@ void mmdrop_async(struct mm_struct *mm)
+> >  		schedule_work(&mm->async_put_work);
+> >  	}
+> >  }
+> > +#ifdef CONFIG_MMU
+> >  
+> >  #ifdef CONFIG_LOCK_MM_AND_FIND_VMA
+> >  #include <linux/extable.h>
+> 
+> [Severity: Low]
+> Instead of splitting the single CONFIG_MMU block in mm/mmap_lock.c into
+> two #ifdef CONFIG_MMU sections, would it be cleaner to move
+> mmdrop_async_fn() and mmdrop_async() completely outside the #ifdef
+> CONFIG_MMU guard (for example, right after #endif /* CONFIG_TRACING */
+> or at the end of the file)?
 
---Apple-Webmail-86--c0eef9d3-153d-472b-9dae-53d0a30e4ff0
-Content-Type: text/html; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+For stable-only additional patches, the above two points can be ignored in my
+opinion.
 
-<html><body><p data-pm-slice=3D"1 1 []"><span>Hello,</span></p><p><span>I'm=
- a new contributor working on the Linux kernel ZRAM selftests.</span></p><p=
-><span>I've prepared an improvement to </span><code dir=3D"ltr"><span>tools=
-/testing/selftests/zram/zram_lib.sh</span></code><span>, focused on preserv=
-ing device state when cleanup operations fail.</span></p><p><span>I noticed=
- there hasn't been much recent activity around this area, and I'd like to k=
-now whether someone is currently reviewing ZRAM selftests changes.</span></=
-p><p><span>Could you point me to the appropriate maintainer or reviewer?</s=
-pan></p><p><span>Thank you for your time.</span></p><p><span>Best regards,<=
-/span><br><span>Ciberspar</span></p><div><br></div></body></html>
---Apple-Webmail-86--c0eef9d3-153d-472b-9dae-53d0a30e4ff0--
+> 
+> -- 
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261213220142.7760-1-sj@kernel.org?part=1
+> 
+> 
 
---Apple-Webmail-42--c0eef9d3-153d-472b-9dae-53d0a30e4ff0--
 
+Thanks,
+SJ
 
