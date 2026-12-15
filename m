@@ -1,74 +1,74 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5D174606A31D
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 15:48:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0737A606A31D
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 15:48:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TffQVxEm
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sq2wAo5n
 Received: by kanga.kvack.org (Postfix)
-	id 783FD6B05B5; Tue, 15 Dec 2026 10:48:06 -0500 (EST)
+	id 1B8566B05B7; Tue, 15 Dec 2026 10:48:15 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 734776B05B6; Tue, 15 Dec 2026 10:48:06 -0500 (EST)
+	id 18F8C6B05B8; Tue, 15 Dec 2026 10:48:15 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 64AB46B05B7; Tue, 15 Dec 2026 10:48:06 -0500 (EST)
+	id 0CCBC6B05B9; Tue, 15 Dec 2026 10:48:15 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 3BC646B05B5
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 10:48:06 -0500 (EST)
-Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 8CED3A07CB
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 15:48:05 +0000 (UTC)
-X-FDA: 85546648530.30.000BBF4
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id E1D9B6B05B7
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 10:48:14 -0500 (EST)
+Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id ECEFDA83D2
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 15:48:12 +0000 (UTC)
+X-FDA: 85546648824.13.E9BD3EA
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf19.hostedemail.com (Postfix) with ESMTP id B162B1A0012
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 15:48:03 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=TffQVxEm;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf19.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org
+	by imf16.hostedemail.com (Postfix) with ESMTP id 317CE180004
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 15:48:11 +0000 (UTC)
+Authentication-Results: imf16.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Sq2wAo5n;
+	spf=pass (imf16.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797349683;
-	b=w7ZG+BmSNl8jgffYB9cNRD4ItorzMJe54iXo/wYFXSELpZyMQpPqudR+UxStdIPRqKLKAB
-	vyUpNvxyGlfftPnIK02JKlfuriHT27Kmd1GHha9DKrLPrSOA5a2aEQ3sgh2c4aoOC7UD+T
-	nQzKKFaobmnrttRb5Mi2+z4+0JlAVGM=
+	t=1797349691;
+	b=xfdETcSWl8iydKls6L+RU0y3fgxZbzYxmNMDuZG+Nt6yNv3weE6vQ09/qaN1gzXjL4oevo
+	oxlKYqy/tnpAeLbmKe79WP2Ez2mdPB319R8QMuaDdmukAD/vsYYcApw92hwnUPsvLU81Kv
+	KXh/BwSRsZSmSBym6b0XrwiFrb1IVGg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797349683;
+	s=arc-20220608; t=1797349691;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=nxGpWquVMxvxlh6arzjwJpJMopzB6JyQ+UKSQCs9214=;
-	b=hn4wjdt40ftOJ+akLIWL6tvQPITAsdhcnuAXXZUK5IWxWrYMt+oj/VZFtT8Fki+GiZQeQU
-	sXlgL1p6NAjSOhBh9mr9gBkcrwAGLx82BwSXRgwi8VWCf7TgqABuaq7ff5b6OnSZWlUHEg
-	PfTpJo8fXVzeHO6KPIMQgrRJL/hRZ4g=
+	bh=3DIHN1+E5SwMhBEBCHmK8fxNgfO7Lu92nTEHQjdggw8=;
+	b=qQN5slZapTsBe5/Z5vf82yWlJ7JzCX1H2v+fBBKOXePZcXQw2zk/XdJg82H8adfY//YQqL
+	l63U4jVFViAwniRZXli/nImMWAaC7xfRoHChkI/51zWAEgWypBaUvNenwLQfsbnwcuiiCw
+	qfxZy//wae5vbHUo7MUgBvX/5MnMfWQ=
 ARC-Authentication-Results: i=1;
-	imf19.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=TffQVxEm;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf19.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org
+	imf16.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Sq2wAo5n;
+	spf=pass (imf16.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 14EE140580;
+	by sea.source.kernel.org (Postfix) with ESMTP id 7A1E2416EF;
+	Tue, 15 Dec 2026 15:48:10 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8EE551F00936;
 	Tue, 15 Dec 2026 15:48:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E0DE1F00936;
-	Tue, 15 Dec 2026 15:47:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797349683;
-	bh=nxGpWquVMxvxlh6arzjwJpJMopzB6JyQ+UKSQCs9214=;
+	s=k20260515; t=1797349690;
+	bh=3DIHN1+E5SwMhBEBCHmK8fxNgfO7Lu92nTEHQjdggw8=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=TffQVxEmhRByO7ivHZQ/0dzbFzAlbh6eizmKtkvQKDOwcAixzdDNuU0m1m3xp6foK
-	 oQXKGDJj4adwDFN/UZtoJmNCbfL2MR+SnuvNwuws3loTtqblPB7GgqImYa23lVl6Xd
-	 Pjn44CdkwzPSJSgkVM1Ri6wuYI+9siQJXzVU5d0JfaPG+zSwUE8i707TJS+huFKnVv
-	 Lo53hXdt4TUfz8kW4HPK16WRWrhS67Nm6x2V1dCXz1z5LBmrtYwuaSHYuD2WWUZ+EF
-	 r9Xdor/QvGkBtvWmkwwXJsJV+xL9oXV0J01Eqf6QMfDeC4bWFuJ4g34gpu/UpvWOdz
-	 ivFKwUCrCnVJg==
+	b=Sq2wAo5nfsK9iCs5pFs0xQ/sapqFFz/NAfOzwTpGxsQTyvTwEEUtl0hiYzxwfo1BE
+	 jyBs4ABVwxiD52mdFtepcLfpvTYlGANYZGmdVQoJDEW6f1qcMg7KoZocrChhE0l15/
+	 Jq3Dy1R+dCYl6GT5RDM9Tddk72j7Elv0SxCjepARgCXH2cJWiWnagx8ARYYKNa88ps
+	 zRVtngM/0ZSRuS3H6fY9vAK7fJ7tuM7AQN6xFU4/Lqiluz/n66/JzH0UFb4jAXgSHp
+	 dyEmlUFJPCO9byXD93wWkJ6LY2xoba0UJnSYsHR9O8LIk0hpDwk+uWN/ObTa8H8xr5
+	 SKdPiASk+7Ivg==
 From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Date: Tue, 15 Dec 2026 15:47:36 +0000
-Subject: [PATCH 2/4] mm/mlock: don't mlock ZONE_DEVICE folios
+Date: Tue, 15 Dec 2026 15:47:37 +0000
+Subject: [PATCH 3/4] mm/madvise: don't hold zapped pages over a uffd wait
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-some-more-ai-fixes-v1-2-e6449ef993cc@kernel.org>
+Message-Id: <20261215-some-more-ai-fixes-v1-3-e6449ef993cc@kernel.org>
 References: <20261215-some-more-ai-fixes-v1-0-e6449ef993cc@kernel.org>
 In-Reply-To: <20261215-some-more-ai-fixes-v1-0-e6449ef993cc@kernel.org>
 To: Andrew Morton <akpm@linux-foundation.org>, 
@@ -89,26 +89,26 @@ To: Andrew Morton <akpm@linux-foundation.org>,
 Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org, 
  "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1330; i=ljs@kernel.org;
- h=from:subject:message-id; bh=cc9uImXyIsw2Kxall6GRBZLSlipoRBW7gg/aYi6qoCU=;
- b=owGbwMvMwCV2fu7ZrsZH9SKMp9WSGLIVE2X2dS3RUrEIWccx2y+yQtLwXGa/SruBwdEo4fsfx
- JmcXRQ6SlkYxLgYZMUUWZ5/Ed8fJBI2r/OCvxvMHFYmkCEMXJwCMJEjGxkZ+p/f5zKYcqjxJpNE
- jOL5wI+Xz67Nfnum7aXv3B1G1xbN4mZkWGL8clG41vJvMS5bVugGxVe//deavMv5Rv/Mv5mPmE/
- f5QcA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1237; i=ljs@kernel.org;
+ h=from:subject:message-id; bh=b7kjpi7t8Th2wLPSNJtv1SV8VoalLhudDyVharliabs=;
+ b=owGbwMvMwCV2fu7ZrsZH9SKMp9WSGLIVE2Uj81ytmp+emO7kvm5b//1PXsrf37HP2pRmFljvW
+ hMUvPFvRykLgxgXg6yYIsvzL+L7g0TC5nVe8HeDmcPKBDKEgYtTACZy+z8jw8E1Gqusu8+f/rbL
+ NaCH4duClg+CT1IElAXkw95N33Kq9xwjw8JNvewGD86e3PfeT2j9OtNTC4ouzsipKrlaKcP8p4z
+ nNzcA
 X-Developer-Key: i=ljs@kernel.org; a=openpgp;
  fpr=E7F417BF5214569E89D04F46CF9DCD8A81E27F14
-X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Rspamd-Queue-Id: B162B1A0012
-X-Stat-Signature: hxscnqzihjted6hi4e4ib85tjznxteh6
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 317CE180004
+X-Stat-Signature: gqjnafmtcwdx77mxirmw7wk5bx1uawxa
 X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797349683-329060
-X-HE-Meta: U2FsdGVkX18im7LhN1Tquq0q1ftZr8v+llQfYc+TioUx5MoPyrFYyY6Zn05SgeKwvP6JFWR2JeobA3Su1+cCIuptOWmCBlAw/IjDzezPwR94YTwTG/b59N+IC0dWqHAc/3htQsU1BQx423EhWTR7rfiCKZehh7IIKJCtlyMspLhe8WTk3EmdhHpnCwZHPF5vlAoHkp+o/362O53oLp5T1QQtrVtjig+wMBxfgXywIrC9WhRoWxklsILm+N72luikUKHu8k3HAA4UgFoxAEzDJBPL4Q//E4N4CHgACDQkaYS6vn0QV9xPWR0XA0yZFOGyMbnaGHJ6javpBnSrsOQ4OLnZ4MjbAqrgdpdFKMCxtEuGrbS1JS1D4/0f0rQ7P+nPBViKMxmDoNEV+Sj+8Xjoc5o9OOEF13aq+8w4cD2Jq0UuHPWt9Asu2nNok5PHIV0fh+Xtd+pruedO+7Xf2ffIaemHEiQmA15Wde/wqLIZm6VpxmkdiSQ3CdHkdwH9o3TQTnSGJarv3A6RyqiGiI4uiGZMflbO7a/tCbs9E6Zxvx0O9YcLb++7e1hYjvPxwykiayiChmiLLxxvixWYcJmlA7KK7PfVmv42fmQtjhps9wkxylBhMArr1KfvzxNz2eML2G75/IH33Dl54GbOMdU7qoswBjXP8K7hugPM5YjjuwAmcyhpWIpCgW0RyAoxUBiJbhF0SBHfG7pHTaFgHAX/7/0bYc1Z/i2nANPO1MflOIt3lUxohjZnL36rfXMIEhK8ryRb15+g4EALfufX5urP0Q1iaIUSk5kYPJEpQFU27iuBwI+0FJxYRPs9cULciAo9e0tRNwlnEZ/LJqwVcWf09ZpnQ9nxCmhXy52zKNa626ZH9w1jWrlEJiBB+6hXRUyXOEFM2cEMWgAzvftg6HRFjey0aNLUV3GBh7iSlqxmjh6ky0MXcPbnxaET9jacAxkVODWJ6k22joC1bSpwnuO
- GPrpB/j8
- Bau2Fut3m6hmG2fbIPhTjkQJrE73c3+lSLAyrhCBiA493gSV1ti3FY2g/ypEAaG2TZN4ANP7lavVpsR+legxjtbO4PKSZEhmn4c/fx4JiK/3FuvWmEWNrN7bpgCREECqs+cekk0HaYFr4GbD/qCIByf0Kp6HxbZC/P4zaupCDh581yyldhv+UpRoTTAG1/ID3LoP7yDQONLfw9BK0pZJ3dgssb2HRHuxQSSb56SV//keIZhLBw3yBV4QkZjIWGmge1ktopUXHg2C+lM+tOEoqf2WCy1y5PxyWb5IRVtqNLvE6RK+HK+Kftj3udufGS1ketz5HVIdM/2mhkafTbtd14/WD0tla3QgRZvQzNipB6zbVNk3+B8tL+glc1ec0YiuFHOTntN4Y8Lyap3RDvO/xqz5Ql8wUnCjUCiOGKxpT9tVBJqKXq7BsRYSLm9rBaBNLMTWigrfHhL7TsaJiF3Gq7EXwethiAabXbJhFTdYB/nTPSItzdv7xZhAgxD+Voqvumr+dx4g+z70WYSM=
+X-HE-Tag: 1797349691-523493
+X-HE-Meta: U2FsdGVkX1+VcInzoLy4ASm4XyyYNq/yK9RsABmJsSmyXQLkSPvFuD+EkDxKRauOwwswCObqZMNus1YMYB55jspRamrTrOTjV+7C0k0xk+a7wbpBmugm3q+LmpOnpdafEw4Wj3si4jtqZgrB2jkdyPWxgivbt74s310jCKIFXL0legHx9Q161LCUGgLknagdjDd3VFRDVyQRsA0IkXDPAgCC1LZ7Jt08ZAHK+FGqLm2iTJzzdTKKWi2+9nDkfmdNXc9wA5Jcun1BtmOm1MHYf3vkAE7TuTc5fHdHRLCoatBM4xCd3aAl6AzJ0dYOTLHBtlTzPM8qoRGzlmgABVHgumZV5zkDexOEzTkyHTPf3gQTbe41YKgpwfM8F9PA3CYvd4YUnGkn3O81K8FnP4Xc0g0jJBWapJNjCDxsEF/Pp+SP4S6YbyFhjdgNr4sm+LMRtnU6XEUBqP0VsgDuQ/w3XunD1E8s5FxnjrumoDGU+k6DpZ6gaxHf7l8EkHJN+CenuJcLhlebFAacGuXSH3BMphNTLpFKANBh0koFizH9qJmMAzXlIEdpf3Qay8XJkMImfDhYz7pw7vSz+Bk0j6XKldYdP/E46uwnjy6HYRn90lOhxfyLWEbG1u6M5rBVcOQtWDgW8uaqx4lPvb42afvNtcXP1N31g3f9W04ELDIOsqE7yKlhP273Dv54bM1Odiw5/YTynys7u1drp/bSF2k1FbnrBr76u34SRc5CutYEy5XApiNTm07svnvWN6TRKi+hMc2vyIfTSqSSgKmnALVySKWpqalce4+tN8PYKRmI/Ch3WLu4ZJn/r8p93p9Q9TewY2DGilpaOdag0OFtSk9IS4YFlVf2cszQ2Lw1E2pV2x2sp3oivqnTt6WqJluFrCLAUAsqlHMGQS0/P8YY5AsV9mYm/qEZo1n7DGQ17gkDTK2hoW8LDznhH0ZkATDQGWCCUbwVeSEIs18g9avz4lF
+ M7CIfW4o
+ CxiwruE7tqYLkShvIQdtCEjoiBvudYx2iLzA+scpZvVviVnPpqEOXfBSXWDXc72HHPAkpAeoMWigD/XRQOFNeZIrt5FXt85xZSGotViUP1d8ggLhUGwqTqhfx6d2hEfFBdqQwBa3B5Y81baNv7j4w/YpcUW9VIlPxU+Ju6fa+ZEgkAyq9LfB/VPfz1mC/KmHQr+xKhGm/dvM4iYALW0f8MIp7mUd7fQygKNbKA/JeAmvuCgkCQHvu/Q9ePx7u94n0chiWPveQspgcyNBJxG1hkP6G8JQzhEEr9H/bd3VmTQGi0XQBQLAo+fBNhUumr8kPxeI50YKSnep0AlLza3Q3TS7oYlu8T2QLAsxm3dgDgEx3aQyd1Pvkl6taaE1VwHvWAEmp6PD2/ocFo349WfDBO6fZccSb+tK9m2fr0REzIyogE+5Ngz+ci8LRjmcWTPJtDDBo0LKkOl6rEQKJHFJRwHSyMyIJD0M3rirE
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -117,40 +117,36 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Chris Mason <mason@kernel.org>
+madvise() opens one mmu_gather for the whole call, so pages zapped from
+earlier VMAs can still be batched in it when MADV_DONTNEED or MADV_FREE
+reaches a VMA whose userfaultfd has UFFD_FEATURE_EVENT_REMOVE set.
 
-mlock_pte_range() skips device-private entries and ZONE_DEVICE folios
-for both mlock() and munlock(), but mlock_vma_folio() only checks
-VMA_LOCKED_BIT.
+userfaultfd_remove() then drops the mmap lock and sleeps until the
+monitor reads the event, and until then those pages are not freed.
 
-So when a folio in an mlocked VMA is migrated to device memory,
-remove_migration_pte() mlocks the device folio via rmap and nothing ever
-munlocks it, leaving NR_MLOCK too high.
+Flush the gather before calling userfaultfd_remove() on a uffd-armed VMA.
 
-Fix this by skipping ZONE_DEVICE folios in mlock_vma_folio() too.
-
-Fixes: a5430dda8a3a ("mm/migrate: support un-addressable ZONE_DEVICE page in migration")
-Fixes: 3218f8712d6b ("mm: handling Non-LRU pages returned by vm_normal_pages")
-Signed-off-by: Chris Mason <mason@kernel.org>
-[ ljs: drop documentation change, trim commit message ]
+Fixes: 43c4cfde7e37 ("mm/madvise: batch tlb flushes for MADV_DONTNEED[_LOCKED]")
+Reported-by: Chris Mason <mason@kernel.org>
 Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 ---
- mm/internal.h | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ mm/madvise.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/mm/internal.h b/mm/internal.h
-index 7f360bb2b6ab..823b35ab638c 100644
---- a/mm/internal.h
-+++ b/mm/internal.h
-@@ -1008,7 +1008,8 @@ void mlock_folio(struct folio *folio);
- static inline void mlock_vma_folio(struct folio *folio,
- 				struct vm_area_struct *vma)
- {
--	if (vma_test(vma, VMA_LOCKED_BIT))
-+	/* As with mlock_pte_range(), ZONE_DEVICE folios are never mlocked. */
-+	if (vma_test(vma, VMA_LOCKED_BIT) && !folio_is_zone_device(folio))
- 		mlock_folio(folio);
- }
+diff --git a/mm/madvise.c b/mm/madvise.c
+index ebb4ce7daf6c..d59d1ef7581c 100644
+--- a/mm/madvise.c
++++ b/mm/madvise.c
+@@ -929,6 +929,10 @@ static long madvise_dontneed_free(struct madvise_behavior *madv_behavior)
+ 	if (range->start == range->end)
+ 		return 0;
+ 
++	/* Don't hold on to zapped pages while waiting on the uffd monitor. */
++	if (userfaultfd_armed(madv_behavior->vma))
++		tlb_flush_mmu(madv_behavior->tlb);
++
+ 	if (!userfaultfd_remove(madv_behavior->vma, range->start, range->end)) {
+ 		struct vm_area_struct *vma;
  
 
 -- 
