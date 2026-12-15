@@ -1,104 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A8275606A31F
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 23:25:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 60CDD606A31D
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 23:32:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=JC4/vVgb
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lag2FPmh
 Received: by kanga.kvack.org (Postfix)
-	id CE5E36B05B3; Tue, 15 Dec 2026 18:25:41 -0500 (EST)
+	id DF8F46B00EF; Tue, 15 Dec 2026 18:32:42 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id C6F8A6B05B5; Tue, 15 Dec 2026 18:25:41 -0500 (EST)
+	id D91B66B05B1; Tue, 15 Dec 2026 18:32:42 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id B36EC6B05B6; Tue, 15 Dec 2026 18:25:41 -0500 (EST)
+	id CA8156B05B2; Tue, 15 Dec 2026 18:32:42 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 84B576B05B3
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 18:25:41 -0500 (EST)
-Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 138781C4284
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 23:25:40 +0000 (UTC)
-X-FDA: 85547801640.03.B9E5596
-Received: from 011.lax.mailroute.net (011.lax.mailroute.net [199.89.1.14])
-	by imf16.hostedemail.com (Postfix) with ESMTP id F148F180006
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 23:25:36 +0000 (UTC)
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 9BAA56B00EF
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 18:32:42 -0500 (EST)
+Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 5DB0BA0910
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 23:32:41 +0000 (UTC)
+X-FDA: 85547819322.10.37D5801
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf16.hostedemail.com (Postfix) with ESMTP id AA729180006
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 23:32:39 +0000 (UTC)
 Authentication-Results: imf16.hostedemail.com;
-	dkim=pass header.d=acm.org header.s=mr01 header.b="J C4/vVg";
-	dmarc=pass (policy=reject) header.from=acm.org;
-	spf=pass (imf16.hostedemail.com: domain of bvanassche@acm.org designates 199.89.1.14 as permitted sender) smtp.mailfrom=bvanassche@acm.org
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Lag2FPmh;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf16.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797377137;
-	b=f+6nn6KfbCjAs59Gh6RuVl9fynt12EmV64yinjMWTuMirdRVUXzifBdpqfQdnCA7lmImT3
-	nAi37mxB0H+/3tga0nbIAsi5eidc0F5KTSwJhhNgGS+QdRCnUykgrvRbSLz6AY7+hHX3BJ
-	G9AaqjNHSsSsCDIZXZ2IuV93M39qsxQ=
+	t=1797377559;
+	b=7fB92a8i0cocmahGFN+IqI/vXN2JFuzN1fY50Bd7vdlWPwWEEY/bCgH6dn3cLHVxotjKmA
+	rdaSQpkNJjdmJuRMzAFbe28QkKMSCN/Qw1ax0TstS+ZJxomi8lvofzT15WeCzGBK6o0BKo
+	agmBwC5x+8StNfzhh+42PlGp+rL//4s=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797377137;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797377559;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=Lm6pjvKw+vfa2w6UlofaRXxlcyGtcpdx18/Pp2HHbzo=;
-	b=YwruNlk2mFS3ozQwKhll8OicIzhD6PYYTK9Q1/YB7kNLhZCiRz+VmZXMsiuljDfNG1aKbu
-	sJqnIc0JCykpHuFWsgngG0oW3H/AzaRP0OwJ3GhMuuQXFFjrKUOvoQEzUc4cXwbS7elZhB
-	VgSgKX4OUsmkm4+rtrw03L6nGNbk6aE=
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=3yiDOAC0ibpLIop6QqDaa8ChU+w5dPZtDCiQDQvvw40=;
+	b=uce1G8sTVvqCmm5CstmfgH+bzXX2dEQJ2EN4HM/UiOzAZuoL/uPArOcJuTzsdYB8knlw8V
+	fiPtXklTIwvD/l9UeHJ9+I1UsDwtKQfG2RGoByb/wSTEaLs5YCEV4mRhbJ7UuqAhWVuGc/
+	CzgtuqqE57Ru7Ycte6TgWDaFYZ4pkro=
 ARC-Authentication-Results: i=1;
 	imf16.hostedemail.com;
-	dkim=pass header.d=acm.org header.s=mr01 header.b="J C4/vVg";
-	dmarc=pass (policy=reject) header.from=acm.org;
-	spf=pass (imf16.hostedemail.com: domain of bvanassche@acm.org designates 199.89.1.14 as permitted sender) smtp.mailfrom=bvanassche@acm.org
-Received: from localhost (localhost [127.0.0.1])
-	by 011.lax.mailroute.net (Postfix) with ESMTP id 4jptSv6FZLz1XLX6n;
-	Tue, 15 Dec 2026 23:25:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
-	content-transfer-encoding:content-type:content-type:subject
-	:subject:from:from:content-language:user-agent:mime-version:date
-	:date:message-id:received:received; s=mr01; t=1797377129; x=
-	1799969130; bh=Lm6pjvKw+vfa2w6UlofaRXxlcyGtcpdx18/Pp2HHbzo=; b=J
-	C4/vVgbf2qsSL6fWKWKCWUYSU+U0GyUoCBF2yIxgEkTmUSJ4cuCBknrnVxLyJB0l
-	Ehjc4IA9VHS+ny6qmkJCvyiElWINvaIhZCEHuiiuwpn99KdDKCSWR5lG9ZwBlKHg
-	rf+5bZRpPCRrEy6T8qFxLaYMvTqb6nyyCGBHHVEDahOIz6xKUhzlV/Rg24/uSyZJ
-	7Sl4m28pELG0r0LFNjfOYF4ytgAKV9zH8d6AM8Ous/aaiWGaF90RSO2rxLHdbnbP
-	iwDI4JYObzHdnp/Crsssi5Sh1FsyDVRE749zKhV3DjWThO4w1uU+wChGzV38Iy6k
-	lpx3EsdMJWKEwPcyutFZA==
-X-Virus-Scanned: by MailRoute
-Received: from 011.lax.mailroute.net ([127.0.0.1])
- by localhost (011.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
- id C2Igkf9o3_2s; Tue, 15 Dec 2026 23:25:29 +0000 (UTC)
-Received: from [IPV6:2a00:79e0:2ed2:d:572e:9480:39b:1543] (unknown [104.135.182.43])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: bvanassche@acm.org)
-	by 011.lax.mailroute.net (Postfix) with ESMTPSA id 4jptSn07yVz1XMYJp;
-	Tue, 15 Dec 2026 23:25:28 +0000 (UTC)
-Message-ID: <3666576e-e12f-4811-8ebe-8c501691d463@acm.org>
-Date: Tue, 15 Dec 2026 15:25:28 -0800
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Lag2FPmh;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf16.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 6BFBD6122C;
+	Tue, 15 Dec 2026 23:32:38 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B298B1F00936;
+	Tue, 15 Dec 2026 23:32:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797377558;
+	bh=3yiDOAC0ibpLIop6QqDaa8ChU+w5dPZtDCiQDQvvw40=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Lag2FPmhEXFVj18nG8guUYae4iX7yVEtZW02fBYIEUt75gNLnErj1p4A2iCjh0VIg
+	 tG3lw5ijMd6HgsRkfBRynkyjtlqkfKKYxm5oZnZyIPCQVbAfXoFC0xRMhJOXX+19O5
+	 tfax4r8t0MKI7pPvdXy1ld0JKDUh1Sbtl/KuB6ZlJjepH6pUtRhLtDWL+CVledGCJ5
+	 Fr/JmkWOS7JUIau3PRJagukVLcVM8Et0ZpHUtaW/RhDh7JgLGEvm6L50GIhWvDjZfJ
+	 aWswaAIkV0Kd3HkutcxmXrv8W3CSoXIDA3+CdOQvS5XS4dZ+H60znd9e399gTSRRL6
+	 cWiybXQ57Z1gw==
+Message-ID: <sashiko-outbox-271592@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/3] selftests/mm: find the VMA containing an address in
+ __get_smap_entry()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Andrei Vagin" <avagin@google.com>, "Shuah Khan" <shuah@kernel.org>, "Andrew
+ Morton" <akpm@linux-foundation.org>, "David Hildenbrand" <david@kernel.org>
+Cc: "Liam R. Howlett" <liam@infradead.org>, "Vlastimil Babka" <vbabka@kernel.org>, "Mike
+ Rapoport" <rppt@kernel.org>, "Michal Hocko" <mhocko@suse.com>, "Lance Yang" <lance.yang@linux.dev>, linux-mm@kvack.org
+In-Reply-To: <20261214233158.1683994-2-avagin@google.com>
+References: <20261214233158.1683994-1-avagin@google.com>
+ <20261214233158.1683994-2-avagin@google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Content-Language: en-US
-To: "lsf-pc@lists.linux-foundation.org" <lsf-pc@lists.linux-foundation.org>
-Cc: linux-fsdevel@vger.kernel.org, linux-mm@kvack.org,
- linux-block@vger.kernel.org, linux-scsi@vger.kernel.org,
- linux-ide@vger.kernel.org, linux-nvme@lists.infradead.org,
- llvm@lists.linux.dev, Marco Elver <elver@google.com>,
- Peter Zijlstra <peterz@infradead.org>
-From: Bart Van Assche <bvanassche@acm.org>
-Subject: [LSF/MM/BPF TOPIC] Advancing compile-time thread-safety analysis
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam11
+Date: Tue, 15 Dec 2026 23:32:37 +0000
+X-Stat-Signature: utr79epqgzy3emjrjigeis8qt871ekqi
+X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Stat-Signature: f3cyr1wqcj1e36fcgyyn4h6cwqmofm4d
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
-X-Rspamd-Queue-Id: F148F180006
-X-HE-Tag: 1797377136-434119
-X-HE-Meta: U2FsdGVkX19Kv/4VqG45FIK4SjOfu0zzYiGOFRsNwXtkweVyhv/cRbWpT3SNWXwVcRV2I+5EKn9wGT0fxpxPl04hkpdHdfJ9XB6srtcNeArhFCFSPRTMb/vieTIwR9A+HYY7VYnvXa9qO1JoviGl0BnFNyS/JYIp2Xj8neQL1ndNRixqSzdH1Yp69GQVztZx3IyF/fX/6tsJz2EQEBfj7MA1ZLAG5EON/MyadaYvZvjaeNqRGjtGrNjH0ApMvGRextwvDuqRO1SUTiw7mOeIMG//ddq15PV4uLNqkXvzWhdgeTJFqRPslmZUw3d8ZBw2wSV+Wid0TKjHdEk0Qf2dkkw8ZMD+wpLTA1HCpEOijhC6Q3rYPUziwWB0Ue5OnpLVmtdNyKucJNKw5YqqKl+lPHzEmZCkgS4uevcLV7a9aTk5fxkKAYR06YBsG/RwqVSaM55vOG2J8ISmBFI3YQUUa6T7LNuWx+hh8nHxCpUaDEXZ4eZX7Sv6iOTxpS2eWmQvsC1/eyg2yptFyhm8kN3NS+lVxkKEhtn6X3puajLDKNhdmHazP3j0267n2vEQQA17rUqInoUtAkgukGCOjLpKUoHyjFNBwvHe9GN67c3g2iVDWeecjMoNFns1CoA7B9CbEu+2erCeYyIKzvleaVJxcnaRDba573M8h8T/isLJzjNWgP/6NUzH127v69PUllNF6uIzixU7BTxPkv0+fm03HeFLVVJUW1y3ko5OYqTHqBgOeCq60p/ku3bM7+t5nE2OKdMgGpxzaZkcMVj4cOVHNIs8Yy3ifA0uIejn19NKs0UVtTF0Gh7sdhjJ+RoGyT9M9AjDLj0vlVI8Ut9uNrYCZQW070nIdsPRvFfJWRNqi6SnnY+DK+apvem0+7uH/biy6c32ZL6glfbe9Jt6gkFQQxlpkjwZmGGa1w+w4S6xIianPNPwBr/QX+BqY8buguaD64oBQVb+7WsK0LrgOyI
- HO/XiRXZ
- NfQ9AxAFkjuNAFBH1/3yKFxRwttYqxQz5NqEQMw3SgxfAJc5xPY1dBsdiF1jMMw5lXyRXqxKs+pOuR/tM0huDe88S/xyx04a5PdkX81tsgxWysQ96aZCLCA5nR+HQOkibl11g3YTy+fkvle8yu6PIvtNv6+u1sqFGiF6FpbLO6ZdznvD6voAOWiLGEJTPd0z+0H9WMXDmXvM6LSGwfe1uIhgBiF2/JJPIdxQ45D1Y6+K2UDn+m/UBDNy7Og3+PdA0wVvcBwEx68dDvcQPLBVPUFYZ+87CUsSYSi4FYdZpNlw/sAJ4IbgLgumHlbqznfzgaD/gCL45xbf2njJIlKhadaASYu2EoM0NMy//jHj7MIWe7K+FNvX8E56ofGtCOPpeDtwCvUI+QV/Pdys4/oMMRlxHIt1NG9JDFekxLtteih149bYuwvpjac1eSxw9tiekWLXgzU/1zmdLzuhiSI/9s1gxkabx6LuW6djpSHZqNXuUuwngwz4ZxIxlctd5LigPJkh11AuPqbqyHigsEd5AfoM/w8g19cU3IOlioUD9N6bAjoWBMqYuXxccSasu16lBNElY9+lyqUF51+Cehvuq0A24ZMEpFacvd2Yq36lmuHeSVD22mlnGt2B3SXmdd30s4yiG5U95HQcCNIzBOkcljfmN7AA+jZsDbY60YbyHnEgY7ni6ep7YamtQu5GvIZ4PMU9sD4fVfLL4Qzlx69Zo99gNpECkOlHWxsQQ
+X-Rspamd-Queue-Id: AA729180006
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1797377559-822856
+X-HE-Meta: U2FsdGVkX18N/NKXOixxN9dbiX9pkiCcn9rOvTrex9hLaHAqRENHEsnxPr+VTZ5nCphjZl45WGVuKwsvp0KJh2/upJ6Q1wt0P1omL9Fi4ANwX6CjvIkz9K4obvDtr0/8g1oi1ZWGArw5vsaHsNd+BsDw9+sU7o/c1vijiYn3cJy+o1ve44bMKhAyXKahQC11RTwbVweU0CVdsM5cJzLJp35UU91lRYIJ5slaFCjwhX/j1UjgLho+QJe9qy4lbWhzuya2tdErmdk2bJFc6xaOg206wyzAyIYjkK/K9Roc6WfCQowT8KOcUJ4ko5agT3qPN7rb/cyGResSPUYjSto50KYCLh2lcQJMCPJ9Y2Hfz9CK0/wj35wa6quJSUcfjsgzDLtK9XvJgW36Li6DHjWQc6XIizKKy8W/cOwnECNUxDdOzPY3Nkqm82oV4Ra+ddFv/uXjoXk0wjvEupvsPJ21Uy68oSTxIPyM5kb0soH1oMozTidO0l1VsPjBMFg5cefGxnCGqdd3QAVBroGEx843W7bcI3+4RJhgG6bRDOeMS170cT5C2wowPhPtayaAEOBADj18LoRv0f47OHUp4mzvht1czE35nm+ry1VJYFrlMvdo/HsSi+CJyleg3WvXgQ6IglDzve5pgjO0FUwDUF13AHryxrNq6psle4QgUN1ZhMjIVaFXyB6nvk0ZefA7lAD2HaU2AinBDXO7DeN7ABpNpgDEjSlaBT9E8dmZmuTAtm9mbFSJCOHnfSR4clLlMHvtezrGpNorJ33+vu3yBI+Rdef3E1oEHad5d/O9KLHISL8CjC7uvHpvIl82y+B39UoStfVUvhvbsnIWRkH85dKgdpkHC1KZj9am3atr66kot2at5S/Z2KwdN6pL7EW1f1WwAU5/pLh3TJdn93ujBsTV2jTicar+mlchf+aNGenZlwKgz2OquV3waxf9wueo48LiJ8I22qmDwOYzAns9gmo
+ QLbmba0S
+ e5gUrrWEkmx2mS57JxVMKK2W5uLGF8PBdEsP7s/2beKcHDMADUUiZWRcqeOVpy/AgQS0khhXFc6/N4be+LDlNS1kR+7LRNc1CDSZ9FSgAUNa/21b9KKE5UMWMTWd1WEbyfb44+ZL8tWXrFNehjEmmsGN/1oTEE+zzrcTxjj1Bm8J1UeEH8rSg3dRSdyL4pL3qnYgSOTqGwb/jlpViQtzXiWwHxgrgqjiiiOsJd51W6G7u733M3PORlvWhoDjCkt13E954HsUeO+C8y0Kdw0mqpZf/2C9OWZst3YPhU446mwgDHW6TxsAgd/RlFVB5iuSJqwjZuw6bHthd9WMlCj/2ZR5EyolslDOclqBF0RCzEUvpyLaFFtx9DdJs+SLGVCgEUgLug/27WHUjDTqBX73wx3WPVEWVIbACR21JcFipU527bvahENQ5lwMU4FBiAV3bVqMi5AEx45ROdFuy6FiUHz71EjyBM5Nd1r24NfCjnumi2MmQVdyPjptxlSy4fL2QKvFQhUC6pBdAYiuOgDdlAUli+sPC2c5qSpkb7R8V3J3LyiLjwTTbDUXE6Yi2YnoZ88gPt22qRcI3u/8pfDI7US1gBlywYG0aXtrSTIA89Jm/QBaURV9aXT0VL2h1n9x1PsfBVtGvSq+BFrU1zLyLkniYtKc6N0le8DOgSvxHKObkVwTBJfujQoHr6dbQb6NIPEH+gUrGt9VdZrSgzvB4lS3E/8v7YBje7hQ3Y3F6MoqgAeSUa4br6fw4G1mgjncfBwsHbxt6jXq4UYbJE8eYVCmzJuCPJfA8wxY+DzeK+l0NVT4TCdBsDZzs90nry8zQX/8N
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -107,110 +98,69 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-During the Linux 7.0 merge window compiler-based context and locking
-analysis was merged into Linus' master branch [1, 2]. That series
-replaced the Sparse context tracking with Clang's more advanced 
-capability analysis. In addition to the existing __acquires(),
-__releases() and __must_hold() annotations, __cond_acquires() has been
-improved significantly and __guarded_by() has been introduced to support
-capability analysis. Since my 2026 LSF/MM/BPF topic on this subject [3],
-adoption has grown from 7 Makefiles to more than 70, including block/,
-drivers/scsi/, drivers/ata/, drivers/nvme/host/, drivers/ufs/, and fs/ext2/.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] selftests/mm: __get_smap_entry() misparses split long smaps
+  lines
+--
 
-While Clang's capability analysis has already proven useful for
-finding locking bugs at compile time, experience with enabling it
-across more subsystems has revealed that several features considered
-essential by the Linux kernel community are still missing from Clang's
-thread-safety analysis. These features are:
-    * Annotating functions that return an ERR_PTR() value. ERR_PTR() error
-      values fall in the range [(unsigned long)-MAX_ERRNO, (unsigned 
-long)-1].
-      This is not yet supported by Clang. Today Clang only supports two 
-sets of
-      return values for conditional locking functions: zero and not zero.
-    * Supporting idiomatic return value checks such as
-      `if (mutex_lock_interruptible(&lock) < 0)` without having to
-      rewrite existing callers to test `!= 0`.
-    * Verifying that the implementation of a function annotated with
-      __cond_acquires() or __cond_acquires_shared() is consistent with
-      its annotation. Even with the latest development version of Clang,
-      annotating a function with __cond_acquires*() suppresses analysis of
-      the function body, just like when adding the __context_unsafe()
-      annotation.
-    * Expressing that a function requires that at least one of a set of
-      synchronization objects is held. Since Clang 23, __guarded_by() 
-accepts
-      multiple arguments for variables.
-      Reads require holding at least one listed lock (shared or exclusive),
-      while writes require holding all listed locks exclusively. By 
-contrast,
-      __must_hold(...) and __must_hold_shared(...) already accept multiple
-      arguments on functions with AND semantics; what is missing for 
-functions
-      is OR (disjunctive) semantics.
+commit 158074cff854aa79b1cf5a7c4a304c506d0c029d
+Author: Andrei Vagin <avagin@google.com>
 
-To support the first three use cases, I am proposing to (a) modify Clang
-and (b) add support for two new thread-safety attributes and the 
-return_range
-attribute in Clang. A Clang prototype that verifies the consistency of
-conditional locking code with conditional locking annotations is 
-available in
-[4]. Additionally, I'm proposing to add the following Clang attributes:
+selftests/mm: find the VMA containing an address in __get_smap_entry()
 
-* try_acquire_capability_range(first, last, cap, ...) and
-     try_acquire_shared_capability_range(first, last, cap, ...)
-   Declare that the listed capability or capabilities are acquired
-   exclusively or shared if and only if the function's return value lies
-   in the closed range [first, last]. For example functions that return
-   an ERR_PTR() value can use [0, (unsigned long)-MAX_ERRNO - 1] so callers
-   checking IS_ERR() are analyzed accurately. Functions
-   returning non-negative values on success and -errno on failure can use
-   [0, INT_MAX].
-* return_range(first, last)
-   Declare that a function's integer or pointer return value is always 
-in the
-   closed range [first, last]. For example, combining 
-return_range(INT_MIN, 0)
-   with try_acquire_capability_range(0, 0, lock) on
-   mutex_lock_interruptible() tells the analyzer that positive return
-   values are impossible, so both `if (ret < 0)` and `if (ret != 0)`
-   work without modifying callers. A range cannot express that
-   mutex_lock_interruptible() only returns 0 or -EINTR, so callers that
-   test `ret == -EINTR` still have to be converted.
+This commit reworks __get_smap_entry() to parse each VMA's address range
+from /proc/self/smaps so it finds the VMA containing a given address even
+when merged with an adjacent VMA, and stops searching at the end of that
+VMA.
 
-During the session I would like to discuss:
+> diff --git a/tools/testing/selftests/mm/vm_util.c b/tools/testing/selftes=
+ts/mm/vm_util.c
+> index 515031b8283da..1bf127058f2dd 100644
+> --- a/tools/testing/selftests/mm/vm_util.c
+> +++ b/tools/testing/selftests/mm/vm_util.c
+> @@ -316,37 +316,43 @@ int gather_folio_orders(char *vaddr_start, size_t l=
+en,
+[ ... ]
+>  char *__get_smap_entry(void *addr, const char *pattern, char *buf, size_=
+t len)
+>  {
+[ ... ]
+> +	while (fgets(buf, len, fp)) {
+> +		/* Each VMA block starts with a "start-end perms ..." line. */
+> +		if (sscanf(buf, "%lx-%lx ", &start, &end) =3D=3D 2) {
+> +			if (in_vma)
+> +				break;
+> +			in_vma =3D (unsigned long)addr >=3D start &&
+> +				 (unsigned long)addr < end;
+> +			continue;
+> +		}
+> =20
+> -	/* Fetch the pattern in the same block */
+> -	if (!check_for_pattern(fp, pattern, buf, len))
+> -		goto err_out;
+> +		if (!in_vma || strncmp(buf, pattern, strlen(pattern)))
+> +			continue;
 
-* The design and semantics of try_acquire_capability_range,
-   try_acquire_shared_capability_range, return_range, and a syntax for
-   expressing that a function requires holding at least one of a set
-   of synchronization objects.
-* Next steps toward broader adoption across storage, filesystems,
-   memory management, and eventually tree-wide checking.
-* Whether or not to introduce support for OR (disjunctive) semantics for
-   annotating functions.
+[Severity: Low]
+Can __get_smap_entry() misparse a VMA header line in /proc/self/smaps
+when the line is longer than len - 1 bytes?
 
-Linux kernel code annotated with try_acquire_capability_range*
-annotations is available in [5] (return_range() annotations have not yet
-been added).
+check_vmflag() passes a 500-byte (MAX_LINE_LENGTH) buffer, while a
+file-backed VMA header includes the full mapped file path and can exceed
+that length.  fgets() then splits the header across iterations without
+tracking line boundaries.
 
-Thanks,
+Because the trailing space in "%lx-%lx " matches zero or more spaces, a
+path continuation starting with two hex sequences separated by a hyphen
+makes sscanf() return 2.  On the target VMA, that breaks out of the loop
+before VmFlags: is read, so check_vmflag() aborts the test.
 
-Bart.
+Tracking whether the previous fgets() chunk ended with a newline to skip
+continuation chunks, and requiring the permissions field in sscanf() (as
+seek_to_smaps_entry() in mlock2.h does with getline()), would avoid this.
 
-References:
-[1] Marco Elver, [PATCH v5 00/36] Compiler-Based Context- and
-     Locking-Analysis, LKML, 2025-12-19
-  
-(https://lore.kernel.org/lkml/20251219154418.3592607-1-elver@google.com/).
-[2] Jonathan Corbet, Capability analysis for the kernel, LWN.net, 2025-03-10
-     (https://lwn.net/Articles/1012990/).
-[3] Bart Van Assche, [LSF/MM/BPF TOPIC] Compile-time thread-safety analysis
-     for C code, 2026-02-27
-  
-(https://lore.kernel.org/linux-block/d132a95f-8a24-4cea-b09f-68db804c137b@acm.org/).
-[4] [clang][ThreadSafety] Add try_acquire_capability_range, trylock body
-     verification, and return_range
-     (https://github.com/llvm/llvm-project/pull/250738)
-[5] Bart Van Assche, Linux kernel annotated with thread-safety attributes,
-     November 2026 (https://github.com/bvanassche/linux/tree/thread-safety).
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214233158.1683=
+994-1-avagin@google.com?part=3D1
 
