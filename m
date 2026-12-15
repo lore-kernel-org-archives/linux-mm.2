@@ -1,93 +1,91 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7C3B4606A31D
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 12:49:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A90A7606A31D
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 12:50:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fsvCdswR
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cylh34Mz
 Received: by kanga.kvack.org (Postfix)
-	id 7A2EC6B05B7; Tue, 15 Dec 2026 07:49:30 -0500 (EST)
+	id AB0D56B05BA; Tue, 15 Dec 2026 07:50:01 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 77B4B6B05B8; Tue, 15 Dec 2026 07:49:30 -0500 (EST)
+	id A61E26B05BB; Tue, 15 Dec 2026 07:50:01 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 669626B05B9; Tue, 15 Dec 2026 07:49:30 -0500 (EST)
+	id 950746B05BC; Tue, 15 Dec 2026 07:50:01 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 323BC6B05B7
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 07:49:30 -0500 (EST)
-Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 21C204069E
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 12:49:29 +0000 (UTC)
-X-FDA: 85546198458.01.9BDA85B
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf30.hostedemail.com (Postfix) with ESMTP id 77BCC8000E
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 12:49:27 +0000 (UTC)
-Authentication-Results: imf30.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=fsvCdswR;
-	spf=pass (imf30.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 2D85D6B05BA
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 07:50:01 -0500 (EST)
+Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id AE602C06CA
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 12:49:55 +0000 (UTC)
+X-FDA: 85546199550.29.263060D
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf21.hostedemail.com (Postfix) with ESMTP id 182881C0018
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 12:49:53 +0000 (UTC)
+Authentication-Results: imf21.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Cylh34Mz;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf21.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797338967;
-	b=VGUZbQCmeSIgNvDSFulhqRkW7XJfv+KMQJGu0K955F2UA22nemPqyB6mz2GAUSFbyzSqsN
-	XsImf0vNwAq59GCHhTPPva1SW359GLHykk7LQMJBQedkqOG4SWDiAsE676OBeiKq+Fc5RG
-	X8s4B1ftuqu9JwShmHVOIRtk6B/zVIk=
+	t=1797338994;
+	b=wiNv/3SllwfKlAQ8I8ePYAqQXbKZt+DTD4uY132WSrlCSuvwHB3z81PnUhsaW5hB+ZVoRx
+	T91JzZw/km8MfWQMgM2v9W222xmo11M4Ewsc3Wf1kIiXtgrG8MWP1EZABLXHLF+X0QjzoN
+	qlYJCVRwEietWXZc7RfwIEXUFTFK2s4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797338967;
+	s=arc-20220608; t=1797338994;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=uqejl9xJ7pt/SN7T/j0PohNnj2pavQn/+p5S6TtTZvk=;
-	b=Bar+eSBTDHeBcips4i/KwTNLdAYqSdBX9qbeb+yJv6ZRwM+XxWkzYXC2fkid1qcPjMl2D7
-	3B22NzcIbQuirP8MKkwb77pfa4AsYbR9J/CcpJBf0REuCHowmi6BmGRan9OsgGVXxQQZ7r
-	nURCuDEgs2RpzAC2UC6b5h1GKG+l9YA=
+	bh=bzzYRiSEUN+UpxvMo36JzgWsUGmM8VVsrHn8bEBgcfk=;
+	b=PxxzfIFDvG9tYphgvGqaFIi2b9RJGtXzfMJaHUgSl3zDobBSn6xVPVbRMfax7IoTTmFhPu
+	bHBHg5Ufysjw6beTpdt2ItM165I5psYkZGQBiu6Hn9AKLLkW5ELiJl037G5Yk0ppFrUnTY
+	R+iNo1EKXN+DlbX4ArDo3t6pYXWIaE4=
 ARC-Authentication-Results: i=1;
-	imf30.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=fsvCdswR;
-	spf=pass (imf30.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf21.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Cylh34Mz;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf21.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id EF6C360A7C;
-	Tue, 15 Dec 2026 12:49:26 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DB631F00936;
-	Tue, 15 Dec 2026 12:49:26 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 18BD744352;
+	Tue, 15 Dec 2026 12:49:53 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B392F1F00936;
+	Tue, 15 Dec 2026 12:49:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797338966;
-	bh=uqejl9xJ7pt/SN7T/j0PohNnj2pavQn/+p5S6TtTZvk=;
+	s=k20260515; t=1797338993;
+	bh=bzzYRiSEUN+UpxvMo36JzgWsUGmM8VVsrHn8bEBgcfk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=fsvCdswR8NZekmtL39WCTxQ/AXX1TfaGFhcLEnRNM56zL7P/JuqdgTJqhcf5bdcz8
-	 roMXpB1rqxNiOT9SOV/g//vXDCHMOAmvJiMmzQwzbHdsnjEidd8klgnJHcIgxdm9Y1
-	 O73K3XT1Wy9CqRBz9JgwoQL8khPE2KsxoloiUGaY24FmawZI6jOrTy0ZN/G+4Xhk03
-	 RuhcjEBwRAua1nRJp8wkWHVGHks0nyKu2bP2Ww+qb/+Mku50YYPcmHzq9ngqJtnR0d
-	 Hb9fCNX4FEMzdY6flWNizWd9uNFd8OSnwmwS23sE6E2lHuC3Fq3hrjmNV2+yasBnHK
-	 i2IsTqfvbkBzA==
-Message-ID: <sashiko-outbox-270612@kernel.org>
+	b=Cylh34MzdeW1C4kRLHBr5JBiHgHEDwlGLtoqQkx0Hn5rbjtJh96XyLICEmsA7taIt
+	 DAti93wVqP/ALa8hNkHTJN0LB3XYVYZdP/GKT0RtrG8J3ehSYADyWdskCFUJRfMPe9
+	 u8EzmpNWl/nNOj0E9k/voo3ZuBT75erxKpAx+xriIYxk/ZCbDlC6Z3zgVrPNc32lyy
+	 j546ui5o//6SlYVUFD1yokYFUpY5wpeQOXni63hLKHIrgtBoCqL8kXG6bJpJHPBwuy
+	 o4Ht6suUAoofaZ1F7wuHwIdbWIOFO1S3qEU+VQr7ZH6ADMopQcnderB0cgQq1fDNGH
+	 n+VwRsCEI+DVQ==
+Message-ID: <sashiko-outbox-270613@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] writeback: yield wb_switch_rwsem in
- process_inode_switch_wbs()
+Subject: Re: [PATCH] mm/hugetlb: fix HPAGE_RESV_UNMAPPED race during fork
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jia Zhu" <zhujia.zj@bytedance.com>, "Christian Brauner" <brauner@kernel.org>, "Jan
- Kara" <jack@suse.cz>, "Tejun Heo" <tj@kernel.org>, "Alexander Viro" <viro@zeniv.linux.org.uk>
-Cc: linux-mm@kvack.org, hannes@cmpxchg.org, mkoutny@suse.com
-In-Reply-To: <20261214124906.60735-1-zhujia.zj@bytedance.com>
-References: <20261214124906.60735-1-zhujia.zj@bytedance.com>
+To: "Jianyue Wu" <wujianyue000@gmail.com>, linux-mm@kvack.org
+Cc: akpm@linux-foundation.org, muchun.song@linux.dev, osalvador@suse.de, david@kernel.org
+In-Reply-To: <20261214124938.10926-1-wujianyue000@gmail.com>
+References: <20261214124938.10926-1-wujianyue000@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 12:49:25 +0000
-X-Stat-Signature: u5jxgwrnsut13nrz67ab9qddujidgqza
+Date: Tue, 15 Dec 2026 12:49:52 +0000
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Rspamd-Queue-Id: 77BCC8000E
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797338967-9498
-X-HE-Meta: U2FsdGVkX18FkQ4AG8/MDzLd8RXbd9mTGV8rjlwYNgIi5Wu1qIliIQoerxoUguSQw/tvBmiEO9WoHcbcOwn25YN91NfkUHjLEWv2vSWvIzIe0nfXVOJE9mhOzVnGPTWJUCa3EXfgflvT2fuqVuFETeT2tsDXxNHHuH/AKzf1VWXlRc8eH+/R23p5jkq3gNbja+9HHrsFYJKlWMO5tw2dGE8spDvB9F7n5Ig4oN4CkA0WaGWKQWKt1T3AFcpHvdNpx7SBm1lNysaOXK+XYqhdmPsavkrYu21ReRU7B/pnb4R1gyP2V9FqfrOc8bmhUyE9I5VIR5aG/vt4+rBq422avyK2HuhUwf8ElFy7/a/sNm2jB+58WQU0e2V+EGKmPyER7JIAYY96bbz9PcoI9w44mQnOdfdw3fluma7dvD5o/Qk5qCJq0IqDBWe3pqRCigLyKMEi5Rg3cRCE5wzxHjwfnAACkqed9ydub/G5iZwwGv9WQs7k96ZCwXxY1d41QhoJAauAW2JXAWN+yLQvsyZYXt4u5QBCndgxa/t6QnxUGX2kbHUEry4mcUPvXSSAjFBZnt0qvTM11+2t86MTm/JodQRF5jJ3eluGcg2WWYHpCZZ+bbc2+mw3nnyQl38v9+1BYaBxMCftn4YqYv12xKBtPCXYr+mDlPvk+ZGaQQv7tswuuD+lGm/b8zA7+VtnrmrgSSGE1lNc3VEHmOHL6fCJ9KyQVoVHx9dE81t7GOq6zJZpfgpejwkDAx+nvx+08/ljop44Jc4FMK94SioiIAEpq29jawLqIk4nbQgEcdJSHjDf4S17ki3gjIeRX5byvLfR1mDdwksjhji4e/KzrzMH2XkWCB8z2yQOuRVsHZReLT1zHGV8vKZIhRZcXMj9cvRGJ9RBwZUW41V7ij5P1OBvG08dqhRl9HF4b6nX3TRja0VmpEaVQfPYJfh+nFrw33xzhczw9Jg8A4hm6Hndi31
- mym01v40
- XNRJ7OEfUclcTAkjyoVGB1OKMIxsLaWZsil83S6WMT0aJyJzKyIuPXCznF6NtKpvo2kkUaSwDC5CZcV3hpziXox9msHMp0tNxSEwI/c0IDL4rZAFWbCtzELuAanACsIhQprARhbSTTcb7Leh8DxCSDVihGszOCpSI2s2zI+BoIPeMqf5zNr7Y715YWr8kXf9w3fuVyt20XYQWD5L0RzpF2sBZLWgETBHKet26pIut9Ss9UH45E3BkrNuxpQxxn+Zu2/MxL5yhHNABLxoXmccQe8KCSufTd0w1JDn8Y2Tdf214f0/BJt/ap3ElxZPS2+1iIzFGDN6QY3j7mNp+bi/2HVgr4R/JZuA5kEnyivY8B6dQQ1mf7pG4s/ejOEejSrh67zU+jC+4Xo4bRh7nrrCGt9+pBM6/6UZwEGaqjZl5xu7rx1fbio98Xj6VhZmb7kYi9jsOnREwy46SKr4w+/ocWP5puOY9YJ34KHQQtUJ66GqnbNE3asBWyYGYeImLpazBPneg29VbFj7cUXBzJdCHIH8A2SpzGqgcmPuD3tcOKm+ji1gaY7MpinpCBK9IOt86cMzcMy9kYkicY6exIRhSS1520Xv33mzT41Lk/PvzN5FhPfdmMYDJSrLiackz42zFUdHEfswb0as3dtirgxipVqy63XRkQeyTjh/9s+9bqCWYJIpC124EQPRXpVvULl+rPYJdAEl7kfvyHc1DFg+DSmc85gLG6CTAeqgAnp4iGcqJ77azt3a9NbjJMwRxpc2IdtrBROwfpL7vOYkW1/6QDrK4OfFloM2vG4aFopSlIEw6BQBJ4RLqh2x/hqt5CLqz4spn
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Stat-Signature: gb11me4cjb176xaxs9znrjaqcddasymz
+X-Rspamd-Queue-Id: 182881C0018
+X-HE-Tag: 1797338993-923327
+X-HE-Meta: U2FsdGVkX1+SompN/fUzl5JRnOecpHz8K0ks6a181Ok7ThskpE9Y/rkeu80rbcLe1ohFIa0u8iO+jmGK8SDRL6uhokHGrCp5dPrHvQu1wj4e20aIlHz92BbP1yZcHTVYL9hD+ZKakrP4wSbGZf+G+HsB96VcUScd5DoUFH0EdXbIS1w0HtX1fZUJQFFlDqAM0NCegQw+7vH3TKOwLiyIMZX7w4eTNryVZJ7Kyw3itnO8+rTmfeuGmvt74wwITaW4eWWV0uhUa4mYFKzez2pj7HzKA6C+/TQVyxxIzUwZVTz8KBK+8iawgTzsObiJ83u/bKbJMtggCZWGaDPYZGkxYw6Gtn3Q4ZwgGMUi0qSOQZ8PGXjCZ3FPcPUB+ZbiXGHINypn5Vh9KoGtIaxQW2LQJDUL8TD6bhvHx5SSPyBb9ZhE4egQSWyMy5DmckGaYfArYaT+QP6BfcfXvV3PHnGtPJVWYY6GYHwCcX1KH+pEb+QODSgLVB2L6/t/M7roSDQR+9q7A0KcVXBDSHo5HVqiMFR0KqpIicoLxlBvtwHetPbWNM7igEiaHfRwVkFlWo9jH0w+DKkd37djgN4YZIceZuBeJg6tWVnkYtT6VwUBy4aydqrn1g4RE+ON3O4WmKAzrG7yIHjfjKCrnSo3wZnIlXjDeL/3DhILzBjkhTCt7/x25hdvmX//SNyra4hh0QrZYBiE8ntlkdUH+KUvgKzlMmlWoaZx6w2vgwUcHnERYMYHIInKMW1Lj/keAsE9VNyZT3Iwj9RoCAhcN9kRcgytBJVW0VbJtrYougobko4p4Q9Jjzx0DxomBX3pSR5DWfh0nqQebsp5VuOZWejVL7+SQSNXMcUcjIGQB9bmrBxXF1mRf8qyNePK1+93HxmfZZJKp5GlOzzB8xiB3TacY5D3PYhlqTpb2tT60zW/cbflJq2h5PLtjTlkCIzFBmF0vtACvprNsZywISpm/20yb6c
+ Lby4TENZ
+ daxnHcJamQexz+VJPrdNHsIMP6vo9tP0IADDxPsFA9xtlp6WVRCj9yHWRuPeCLpkCB82HSvLY8ThwCIe6KePkdQPFpM1EjMO9vL5ptchVcVxZvHZJ8nFi/aue8VVfFOaI1pEHBOrscoOiS4vdcFovpnzLL86lwk33xRIh+dHKS9WnCJBjPfhRwuwQTHt8IEKY2+Kpgc0T2AYKjAq6oOgf3sSAjFljk9mnuTyDil4rbQyTh4TgFyniSKyLMPJphkvUJdJn7W/Ba03kdtqUA/oXd70c4DkLYhK5mrU9z6xagQIq6A9Iea9tu8j8OkYf5IPU5DmkEnbtsKfNgiZwoyE/MqIPibN68GeVepOiNcIOQ+Ae5G9QIw1VMuPbXwwJCexMq2PA0KR4SCWpP7/iuX7ixaryVGsvnYml4kkO49J77636Js8vnzVWdOU+SYwa3nY3uelZ4tBSHA8e5WaNVO9PlhElcF32oJAdECGQSEhgepvj+3hiALRPYmv1/OoHQYKrB9lKyA0H5xgC/QWYzNNXgNo8L5rvoVIHAzwsxz+YzkuJnh79P7ufR2H7I1qWy9M/c/o1eOHAFyzW2CyfA315dLkyECaZGLttbRnvc1olKNf69uE0k4neapHrXorw7CDZzbmcZncnA6ALal6B1YS41DjoA7gRfAdQWpnTuSM+l5Vf1kOOzKC2HFeA2Exie5Q/ePRhHH41AAha8RLHp/exkYzZtXUCQ3iVilnwiIQjJ0jGYu+v2uH9tRbNR/0JWFbWcpfqSkh65rMYb7DK1MBcAkqLsqx1fp0ZE99UisHjD8DCG4fcUgnrLkKm78ois0pHRKXA
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,145 +94,62 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] writeback: per-chunk wb_wakeup() and wb_put_many()
-  amplification
-- [Medium] writeback: mid-batch iput() prolongs I_WB_SWITCH and delays
-  reschedule
-- [Low] writeback: missing Fixes trailer for commit 66c14dccd810
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] mm/hugetlb: unnecessary exclusive i_mmap_lock_write() in fork
 --
 
-commit 90c4abd1a621cd70cb3d49a49a1d5cc808c085ba
-Author: Jia Zhu <zhujia.zj@bytedance.com>
+commit 4b46407c76d59949e284852fd48b9285adf0a0da
+Author: Jianyue Wu <wujianyue000@gmail.com>
 
-> writeback: yield wb_switch_rwsem in process_inode_switch_wbs()
->
-> process_inode_switch_wbs() holds bdi->wb_switch_rwsem for read across an
-> entire isw batch, keeping it held across mid-loop cond_resched() and any
-> preemption between unlocking the wb list_locks and up_read().
->
-> On busy storage/container colocation and short-lived container hosts, a
-> batch of up to 126 inodes with many dirty folios can be rescheduled or
-> preempted repeatedly while scanning i_pages. The accumulated runqueue
-> delays keep wb_switch_rwsem held for seconds, or even trigger hung-task
-> warnings under heavy CPU contention, stalling sync_inodes_sb() writers,
-> subsequent switch workers, and cgroup_writeback_umount().
->
-> When need_resched() is set with inodes remaining, break out of the loop,
-> drop both list_locks and wb_switch_rwsem under preempt_disable(),
-> finalize the processed chunk, and cond_resched() before resuming.
->
-> 4-vCPU KVM (PREEMPT_LAZY, 8 ms dm-delay, 8 CPU hogs, 10 ms syncfs):
->
->                                         Before           After
->   sched_switch holding read lock            49               0
->   wb_switch_rwsem hold p99/max   5.9 / 12.8 ms    0.7 / 1.6 ms
->   sync_inodes_sb() wait p99/max  3.0 / 17.3 ms        3 / 3 us
->
-> Signed-off-by: Jia Zhu <zhujia.zj@bytedance.com>
+mm/hugetlb: fix HPAGE_RESV_UNMAPPED race during fork
 
-[Severity: Low]
-Since this fixes holding wb_switch_rwsem across the mid-loop
-cond_resched() added by commit 66c14dccd810, should it include:
+This commit propagates HPAGE_RESV_UNMAPPED from src_vma to dst_vma under
+i_mmap_lock_write() at the end of copy_hugetlb_page_range() for private
+HugeTLB mappings.
 
-  Fixes: 66c14dccd810 ("writeback: Avoid softlockup when switching many ino=
-des")
-
-> diff --git a/fs/fs-writeback.c b/fs/fs-writeback.c
-> index 15260cf2a29b0..1f6da3b9eeaed 100644
-> --- a/fs/fs-writeback.c
-> +++ b/fs/fs-writeback.c
-
-[ ... ]
-
-> @@ -558,31 +558,39 @@ static void process_inode_switch_wbs(struct bdi_wri=
-teback *new_wb,
->  		if (inode_do_switch_wbs(*inodep, old_wb, new_wb))
->  			nr_switched++;
->  		inodep++;
-> -		if (*inodep && need_resched()) {
-> -			spin_unlock(&new_wb->list_lock);
-> -			spin_unlock(&old_wb->list_lock);
-> -			cond_resched();
-> -			goto relock;
-> -		}
-> +		if (*inodep && need_resched())
-> +			break;
+> diff --git a/mm/hugetlb.c b/mm/hugetlb.c
+> index 1247da08a90fb..2bbba957b10c2 100644
+> --- a/mm/hugetlb.c
+> +++ b/mm/hugetlb.c
+> @@ -5312,6 +5312,21 @@ int copy_hugetlb_page_range(struct mm_struct *dst,=
+ struct mm_struct *src,
+>  		hugetlb_vma_unlock_read(src_vma);
 >  	}
 > =20
->  	wb_io_lists_depopulated(old_wb);
-> +	/*
-> +	 * Release wb_switch_rwsem before enabling preemption so a pending
-> +	 * reschedule on spin_unlock() does not preempt us with the read lock
-> +	 * still held.
-> +	 */
-> +	preempt_disable();
->  	spin_unlock(&new_wb->list_lock);
->  	spin_unlock(&old_wb->list_lock);
-> -
->  	up_read(&bdi->wb_switch_rwsem);
-> +	preempt_enable();
-> =20
->  	if (nr_switched) {
->  		wb_wakeup(new_wb);
->  		wb_put_many(old_wb, nr_switched);
->  	}
-
-[Severity: Medium]
-Can running wb_wakeup() and wb_put_many() inside the again loop cause
-redundant flusher wakeups and lock contention under CPU contention?
-
-Multi-inode batches come from cleanup_offline_cgwb() for non-dirty
-offline cgwbs whose refcnt is already in atomic mode.  When
-need_resched() breaks the loop repeatedly across a 126-inode batch,
-each chunk re-runs both calls.
-
-That acquires new_wb->work_lock and re-queues new_wb->dwork on bdi_wq,
-driving redundant wb_workfn() runs that contend on new_wb->list_lock,
-and turns one batched wb_put_many() into up to 126 atomic updates on
-old_wb->refcnt.
-
-Accumulating nr_switched across chunks and calling wb_wakeup() and
-wb_put_many() once after the again loop would avoid this while still
-yielding wb_switch_rwsem.
-
-> -	for (inodep =3D isw->inodes; *inodep; inodep++) {
-> -		struct super_block *sb =3D (*inodep)->i_sb;
-> +	for (; donep < inodep; donep++) {
-> +		struct super_block *sb =3D (*donep)->i_sb;
-> =20
-> -		iput(*inodep);
-> +		iput(*donep);
->  		cgroup_writeback_unpin(sb);
->  	}
+> +	if (!ret && !vma_test(src_vma, VMA_MAYSHARE_BIT)) {
+> +		struct address_space *mapping =3D src_vma->vm_file->f_mapping;
 > +
-> +	if (*inodep) {
-> +		cond_resched();
-> +		goto again;
+> +		/*
+> +		 * The reservation owner can unmap a source folio after
+> +		 * hugetlb_dup_vma_private() and before the child PTE is
+> +		 * installed, leaving the child VMA without the flag that
+> +		 * makes faults fail.
+> +		 */
+> +		i_mmap_lock_write(mapping);
+> +		if (is_vma_resv_set(src_vma, HPAGE_RESV_UNMAPPED))
+> +			set_vma_resv_flags(dst_vma, HPAGE_RESV_UNMAPPED);
+> +		i_mmap_unlock_write(mapping);
 > +	}
+> +
+>  	return ret;
+>  }
 
 [Severity: Medium]
-Can running iput() mid-batch prolong I_WB_SWITCH on the remaining
-unswitched inodes and delay yielding?
+Does copy_hugetlb_page_range() need to take i_mmap_lock_write(mapping)
+unconditionally for every private HugeTLB VMA?
 
-If a completed inode drops its final reference, such as an unlinked file
-or an inode on an unmounting superblock, iput_final() can block on
-write_inode_now() and evict() I/O.  While it blocks, up to 125 remaining
-inodes keep I_WB_SWITCH set.
+unmap_ref_private() skips VMAs with HPAGE_RESV_OWNER set, which cannot
+change on src_vma under dup_mmap()'s mmap write lock.  Skipping the lock
+when src_vma has HPAGE_RESV_OWNER or dst_vma already has
+HPAGE_RESV_UNMAPPED avoids it in the common parent-fork case.
 
-Those unswitched inodes force concurrent pagecache accounting in
-unlocked_inode_to_wb_begin() onto the IRQ-disabling xa_lock_irqsave()
-slow path.
-
-On CONFIG_PREEMPT_NONE kernels, neither preempt_enable() nor
-might_sleep() inside iput() yields, so the chunk cleanup loop also
-delays cond_resched().
-
-Deferring the iput() and cgroup_writeback_unpin() loop until after the
-again loop finishes avoids both regressions.
+Even for non-owner private VMAs, unmap_ref_private() takes
+i_mmap_lock_write(mapping), so i_mmap_lock_read(mapping) suffices.
+Because dup_mmap() already takes i_mmap_lock_write(mapping) per VMA, this
+doubles exclusive traffic and blocks concurrent forks and huge_pmd_share().
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214124906.6073=
-5-1-zhujia.zj@bytedance.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214124938.1092=
+6-1-wujianyue000@gmail.com?part=3D1
 
