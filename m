@@ -1,62 +1,62 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id AC4A8606A6A9
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 11:21:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3940B606A327
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 11:21:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=gCdyJs7G
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=A1ehMqML
 Received: by kanga.kvack.org (Postfix)
-	id D64E76B05B5; Tue, 15 Dec 2026 06:21:21 -0500 (EST)
+	id 48B586B05B7; Tue, 15 Dec 2026 06:21:26 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D3D016B05B6; Tue, 15 Dec 2026 06:21:21 -0500 (EST)
+	id 43BEA6B05B9; Tue, 15 Dec 2026 06:21:26 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C539A6B05B7; Tue, 15 Dec 2026 06:21:21 -0500 (EST)
+	id 303BC6B05BA; Tue, 15 Dec 2026 06:21:26 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id A8E2C6B05B5
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 06:21:21 -0500 (EST)
-Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 4BB05405CB
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 01FFC6B05B7
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 06:21:25 -0500 (EST)
+Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id D7E75C06CA
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 11:21:24 +0000 (UTC)
+X-FDA: 85545976488.29.F979716
+Received: from mta1.migadu.com (out-25.mta1.migadu.com [95.215.58.25])
+	by imf09.hostedemail.com (Postfix) with ESMTP id 6124714000A
 	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 11:21:21 +0000 (UTC)
-X-FDA: 85545976362.07.47A2004
-Received: from mta0.migadu.com (out-83.mta0.migadu.com [91.218.175.83])
-	by imf14.hostedemail.com (Postfix) with ESMTP id 4DBA1100010
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 11:21:19 +0000 (UTC)
-Authentication-Results: imf14.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=gCdyJs7G;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf14.hostedemail.com: domain of bradley.morgan@linux.dev designates 91.218.175.83 as permitted sender) smtp.mailfrom=bradley.morgan@linux.dev
+Authentication-Results: imf09.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=A1ehMqML;
+	spf=pass (imf09.hostedemail.com: domain of bradley.morgan@linux.dev designates 95.215.58.25 as permitted sender) smtp.mailfrom=bradley.morgan@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797333679;
-	b=ifuOfEQlX6ph6ifHbMXRtAoHuTdLrgw/COvCwx4hqXknHM89N2ttKRbuMW2eWsFWz8VmOY
-	+2H92lRDAalrZG9rBW0lmWz1IcxY3L/igZSb42obppSDP5ucouI5xfCT5JFqZO4oOZhel1
-	nEuJGMu6pXB6t1eFxjz5t3S+RHSUW8o=
+	t=1797333683;
+	b=v4YDIglBiT5o7cJc2iYjGoy4QEdO6njchyxKA9r6iWRMfAbK2i4grQPd0ogbdJG/5v2xEl
+	clgbI+lmxJYAiB5Rb0yGBJFeymvlolmQkYDFu0e2TwssFFxrEWXRkYX1GwpyRrk8bPXRWV
+	JWin5MpI79KV64my3irUD80W478eRSs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797333679;
+	s=arc-20220608; t=1797333683;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=0TuLkkrfYjGTLLLQbDfb71O03zVChxJH/2POB+nX7+s=;
-	b=mf74o7R9G4jHMtlZ4KuXwkQQ9HssIxJGgRhxQHJGyvqQrMS0JR2wiFjKw41r8np7asviUV
-	+V+B0QMlgIj8Ei5JqHrYCUEqpV7FLUVDCqiP8Qj9AY/vFXNVfu/FufMHA0uYbbW5PS0b6a
-	MPzDHEt+2fitQLNq/fKfrupaLb6TOho=
+	bh=9vCzm43B2B5Vq3x3RLbILqiM9/OPC90ZLaK9AkatpjM=;
+	b=YxXxfx4ebT8XDYB3BB/APqMeHIAEeS8a2YMwc0FvHQ2KUWu1EtI6YT3H+lItXTTJwBbnRs
+	lpb9eO7VNwEIiW3EMP/g/VJPsK0gvTJEc/yQIjOxc9+iGxvaO6y0P/Xj843rS9ocqmmL8T
+	o9GHCT74cffGLG4suLJPxJ6xTwDigjE=
 ARC-Authentication-Results: i=1;
-	imf14.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=gCdyJs7G;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf14.hostedemail.com: domain of bradley.morgan@linux.dev designates 91.218.175.83 as permitted sender) smtp.mailfrom=bradley.morgan@linux.dev
+	imf09.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=A1ehMqML;
+	spf=pass (imf09.hostedemail.com: domain of bradley.morgan@linux.dev designates 95.215.58.25 as permitted sender) smtp.mailfrom=bradley.morgan@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
 X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=NcJQvsSXN6wY91wH5J3IG9h1GHBX2dwOWRPvWIL/gYM=;
+DKIM-Signature: a=rsa-sha256; bh=cCXZnkqYOYx0AqJwvEiOWipArlN/uIBA7vXrmJdks0A=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797333677; v=1; x=1797938477;
- b=gCdyJs7GSGCxCXDoXGqhlC0VSC16tf3fPgW+Mtfwv/Dfuqp8sQcSy5raFwmx81RD6lszku1C
- IazBiI9/eeq+AY3pB2zpr1RnzPQqiZWT26am7lb9bCZhCRk4pesOjc0lgZ1PxK5opnG1NguuuLJ
- eo9ZNsC03/4aggRZfP1AxzC4=
+ t=1797333680; v=1; x=1797938480;
+ b=A1ehMqMLwba23+NDtQ0bT4u2LDyl7ozQKFkHJ2MR6rg0QH/Ta7dMU87cqxFMkLxNKd1AtBlp
+ 11k6zL1WAPUS0JAIDXZYEL1k4h6Xf2AKaMan9rzzojq1AaCVCfwNDlJWCTvXqbpgRCGCe8A0VJu
+ xc8fgFvuZ9I4EwxY07K/bymU=
 X-Envelope-To: linux-mm@kvack.org
-Received: by mta11.migadu.com with ESMTPS id 942a3cfbec305c5f;
-	Tue, 15 Dec 2026 11:21:17 +0000
-X-Mizu-Trace-ID: 942a3cfbec305c5f
+Received: by mta12.migadu.com with ESMTPS id 42f136daa3b13cf2;
+	Tue, 15 Dec 2026 11:21:19 +0000
+X-Mizu-Trace-ID: 42f136daa3b13cf2
 X-Migadu-Flow: FLOW_OUT
 From: Bradley Morgan <bradley.morgan@linux.dev>
 To: Andrew Morton <akpm@linux-foundation.org>
@@ -70,27 +70,27 @@ Cc: linux-kernel@vger.kernel.org,
 	"Dr . Thomas Orgis" <thomas.orgis@uni-hamburg.de>,
 	Shuah Khan <shuah@kernel.org>,
 	Bradley Morgan <bradley.morgan@linux.dev>
-Subject: [RFC PATCH v2 1/3] taskstats: add TGID lifetime task counter, version 18
-Date: Tue, 15 Dec 2026 11:21:07 +0000
-Message-ID: <20261215112109.2101048-2-bradley.morgan@linux.dev>
+Subject: [RFC PATCH v2 2/3] taskstats: fill missing fields in TGID accounting
+Date: Tue, 15 Dec 2026 11:21:08 +0000
+Message-ID: <20261215112109.2101048-3-bradley.morgan@linux.dev>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261215112109.2101048-1-bradley.morgan@linux.dev>
 References: <20261215112109.2101048-1-bradley.morgan@linux.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4DBA1100010
-X-Stat-Signature: yibhg7q9q4zy15u61599cpfphwdmxdcp
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 6124714000A
 X-Rspam-User:
+X-Stat-Signature: okz46sdg1kup19ekfz6pfd3s5r9ofjts
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1797333679-16351
-X-HE-Meta: U2FsdGVkX1/X/SOXPcdbEkzfGoiJS3L4QeaWfzFKVJHs37BHeQ/msj8UY887yz0YPxzUTEIy9arnM0Z8bHUxJrHkuJXfZI0rMrtWhzIM8cyLqpP8KZX6Kz3+iAc7AIKB6YnFMa3jq3DqTtEXj3ROLg2DKs1pfVoPBg32XMyxIgNDXRRJngMAjxVfp9WBlZ726JTbjoR2LtJjC9V84c769ZxWmI88Cn+Lx5HLbVOulRUGE+/Y0yGr/y8R9FsfUNPgF9+GJ+yE9B10nDYryg/q4ULYg1hX0h/xyQyhW0/Tej3iuN90OwasvYht6jHpzklWlEqoUfzodwjBk6b8WkFkwpC1BqdO7wO/NnM7xoHMYd+D5Iyn56n1pRBaN8fhCs582rBhsfzjtSTPrGQMtpZNsLYQKN2EuWu5m7bA89sBdnfCm+M1Krz8I38SpPW52X1jkDCt5sJ+6S1yrBcSajkwZmDUPFFN4GPGgR9u0TVei0ZuM5/rexUq7SHy7DFbjAtxvgxdOoUgt43m9820vt3f5uJB03JZ4wTtvBJD32D5hPk91K78/vfAtKSXkwruYwrWKmDza0JpzMFTOjPhQ8A/3LU88R34ovuvrfGzyO32xoGGSqJlYXnW/VqrqYKMv7W/rqY2J5rUf/96JPROncJEtSsqNX/jqzAii0+3RgDNXoiGSsI3SWlNzzAfIF7Qt6JaQDr2eqv6c5qP/43Dr8w0aBw7of9lAfeUVxX9j1YG8grcmzZ9Z/WFcc3p18Yk5EKVAY2JBnmcIhZFLRNQWp76r92bdUtolmn9ZW8reIhnA2iwc4St+naz8pGWTig0G4L3zD1l2ZPZTrOmbAOoGl9e8a1zvqyEyahHcpz9qM5cbwTI7wfn/Uiw0AcrRx9tIHUZSyN2TQVZsEcL0PMy9kMhDwaV2lRBPtKB84Sf9IgamIbPoUPRL7xnJROIi9YazmhBTktEK+jh8zyX7SAnFJi
- tuaTK2Hw
- 0uHXLTk0ek3S/1+iolfo6FSJDcSfqPZ870vyWU6yrtkHvB/12U19TTQSZmP2n/yhJtkH/S7JWwjtHqDFy5KtLyO9aD1xbuoXO6ODHiSPRi43UHuHDNLESZ77R7OraC+oEUKadl+al6S3TqxffRi9c+97oTnSvqwzs+sUA4KNAu47yxmF9dUjYISiYX6TCGU2/oWUzVB2u3QcAbt1yOcqJ6g6azzBvW2rfzKkmDvBYLKSvkSwndLtbUnWWAzZDC9a60QQTew9X69RW28HUl2AWmcDs1ENrXPfWEnia/+/gC8owUc0F+qxYmeGHwdX81hnhcRcXfNNSMca7z/Md0YaRFdH1REcOPXfWkiyY6jWPdem8a3FOLhggKGvT3meSAw2MHaZvn6BvVuguuoGDJIPQ9eBkNAHd/GLtbcgoA5fXMaqM/ddKD8h8zaCk30ALsoSpoNWPSC0JqoiAqCa9ZbonGfc1wevPGippNMaq4mSy49UYvU8=
+X-HE-Tag: 1797333681-149693
+X-HE-Meta: U2FsdGVkX1+bhd4waG2sKPJuXRlQ3qt59RNOmm2RkvJJBfd6jC3PDo8mpd38+IFM6eafGAqi2QRcnXNNzI8lqZ6pLetNJfR1usvI9eI9XWm/I1RnfFycUb1fLg/M5jRC3lvf4BW1+7GakzKSZDX/xrICh5Rod1VPCtFBkmERhabsT1QWZNpOuky4gHGZ62WZ6XmshU8qytHFDA+Og8+A9uPxAPBoRSDcX2cYv837jardgn2LGqrdg5w3Y9VBATSksZoUUpFol1d0iyx9vEvRa+/oYmKkxDpA9uhfpsxy54u52ihPrlUZX9MHd+J7cZyRV4zZV4lfGO5H0pqPOfGJsLNJ+EhQiULgqcQVM7MtfNDydQhavdKrTjHWQpdWW2oxkPMXI3C4t6Rbbr9IfFDaJExDU7vPKG3ar9R+wbjaRCaiW4HPF6vGLNTqj1w9MbekD27yZ6HF04MCvOU3tyVOnKX3JqSwJt6o3/kTwG7Xgr6uFqEKq3limyKVkPfQcIZDZyQAxCW0BfPGm0z8nCEVqNhi1vG1ALy0yF743hYd0biQoOWpVPIh2RJa2c1QqFg5ofqr2pKLEBk93B0r3TGocPkS/HTp6Ay30TeKe1gjovGaQ0SlzPP+w2M8x8HvmVdy4UEtcYOG26ZvuRaIjMXl9pVcq5MJKlhvuxaz9W3XyLer0SeKSg2fini7zrCj98ssBzMWvFIXAHC+Pg3D80s/LZ4KfOwhkChr4F2VCicZIsXYlMw381s2GB54K9MdT5imqYTg72dqZAP9PFgczMRcP1HUqw/SdMLQY0zClKc/r1j6vGS9/Bxpg1CAGTBsOumIZL0IuarMOUowRq2O/6H99URXUBa/yn2pAjHwrx1QrjuhqBte+Vp/Dj4S9/kXxvEHC2lfUTX3bdhRJUmAz54fgkkA96x3oMl2lClCwJ/ge5Wtkl58G4zaCYbsbbsnP8SgRQmSFkhCUqq73CurCq3
+ kdx5BkEE
+ FZNg8RkBv+6n54fC+WjRPVRsJjvvXcTIvQgQ4ZiG86XGNw2DSDT7ZbF68zE96ajwF5Cges5hTyHoYcwwEI6iXD5lSognG7ETHQANdWPSDd3VxwuaQTJjLMYW+V2kt2h6FvFjZueYfQfKCu9mQNRscF09LUkqmtbD7amWHnBfigBsfRSQ0qs+8ebBzKJ+ddwb3mpZQaZ68lx+AV+qhI3ed/Yt9N8073U42xdaP6WR8rIoRz34q33N5ZZDIu+xlBf+6JbABAQfMAbXXdIO9viW59EvCXKkc9lzCvAowaBulkFnMfI/HlDSLyK5W6xUm6r5+UHbT+R7xzkvmkGNaofYD/6pnmBlgbozez/kjmQQqdVCZw9Xz2eOY9cwIuSZboGM1QwN5ed/nVGdLpAb/Gm3ye0NvSDltMXNLvfCRz0kgsn/TGT8CNvbFdOyE8ggEaZj1wkvJgscaiNB/RdOv9HpZLaPiN7EMKBzqDr5UgNJxDHA9H8slytYmXMlt4cgjX7f57GhR
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -99,74 +99,254 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thomas asked for a counter for total tasks over the group
-lifetime, so he can get tasks per process from a TGID exit dataset
-alone instead of counting every thread himself. There is no such
-field right now. TASKSTATS_VERSION is 17 and the TGID record has
-nothing that says how many threads a group ever had, e.g, some
-counter you could read on exit and be done with it.
+The TGID record is still thin. tgid_stats_add_task() only
+accumulates delay accounting plus ac_etime, ac_utime, ac_stime,
+nvcsw and nivcsw, and everything else in the record stays zero.
+Thomas has to count every thread himself to get the rest, which
+is the exact overhead he wanted rid of.
 
-Add __u64 ac_tgid_tasks at the end of struct taskstats and bump
-TASKSTATS_VERSION to 18. It goes at the end, per the rules in the
-header comment, so old user space keeps working. The tools copy
-of the header is identical to the kernel one, so it gets the same
-change.
+You cant just call bacct_add_tsk() and xacct_add_tsk() here, they
+assign instead of adding, and bacct sets per task identity fields
+that make no sense summed across a group. So this adds an accumulate
+version of the extended accounting in tsacct.c, xacct_add_tgid_tsk(),
+and does the rest in tgid_stats_add_task() itself.
 
-This patch adds the field only. Nothing fills it in yet, that is
-the next patch.
+Sums across the group, ac_minflt, ac_majflt, the scaled times,
+coremem, virtmem and the read and write stats. Max, not sum, for
+hiwater_rss and hiwater_vm, a sum would be nonsense. Group walltime
+in ac_tgetime, set from the group leader, not summed. Well, the
+counter bit is a edge case within itself, dead threads counted once
+at exit, live threads counted on each query, the live scan is never
+written back so a thread is never counted twice..
+
+Hiwater and exe are sampled once per group, outside the siglock.
+Yiyang pointed out every thread shares one mm, so reading it per
+thread just bounces mm_users for the same numbers, and sashiko
+flagged get_task_mm() and get_task_exe_file() taking alloc_lock
+under siglock with IRQs off, mmput() can sleep in there. So the
+query path picks one live thread under the sighand lock, drops
+the lock, then samples that thread. The exit path samples the
+exiting thread before taking siglock, taskstats runs before
+exit_mm() so the mm is still there. A failed sample leaves the
+stored exe alone instead of clobbering it with zeroes when the
+leader is already going away.
 
 Link: https://lkml.indiana.edu/2603.3/10973.html
+Link: https://lkml.indiana.edu/2603.3/13249.html
 Signed-off-by: Bradley Morgan <bradley.morgan@linux.dev>
 ---
- include/uapi/linux/taskstats.h       | 5 ++++-
- tools/include/uapi/linux/taskstats.h | 5 ++++-
- 2 files changed, 8 insertions(+), 2 deletions(-)
+ include/linux/tsacct_kern.h |  3 ++
+ kernel/taskstats.c          | 92 ++++++++++++++++++++++++++++++++++++-
+ kernel/tsacct.c             | 23 ++++++++++
+ 3 files changed, 116 insertions(+), 2 deletions(-)
 
-diff --git a/include/uapi/linux/taskstats.h b/include/uapi/linux/taskstats.h
-index 3ae25f3ce..97c343598 100644
---- a/include/uapi/linux/taskstats.h
-+++ b/include/uapi/linux/taskstats.h
-@@ -35,7 +35,7 @@
-  */
+diff --git a/include/linux/tsacct_kern.h b/include/linux/tsacct_kern.h
+index d8ddce26e..01f06f331 100644
+--- a/include/linux/tsacct_kern.h
++++ b/include/linux/tsacct_kern.h
+@@ -23,12 +23,15 @@ static inline void bacct_add_tsk(struct user_namespace *user_ns,
  
+ #ifdef CONFIG_TASK_XACCT
+ extern void xacct_add_tsk(struct taskstats *stats, struct task_struct *p);
++extern void xacct_add_tgid_tsk(struct taskstats *stats, struct task_struct *p);
+ extern void acct_update_integrals(struct task_struct *tsk);
+ extern void acct_account_cputime(struct task_struct *tsk);
+ extern void acct_clear_integrals(struct task_struct *tsk);
+ #else
+ static inline void xacct_add_tsk(struct taskstats *stats, struct task_struct *p)
+ {}
++static inline void xacct_add_tgid_tsk(struct taskstats *stats, struct task_struct *p)
++{}
+ static inline void acct_update_integrals(struct task_struct *tsk)
+ {}
+ static inline void acct_account_cputime(struct task_struct *tsk)
+diff --git a/kernel/taskstats.c b/kernel/taskstats.c
+index bf517788b..a5d5e88b8 100644
+--- a/kernel/taskstats.c
++++ b/kernel/taskstats.c
+@@ -22,6 +22,8 @@
+ #include <net/genetlink.h>
+ #include <linux/atomic.h>
+ #include <linux/sched/cputime.h>
++#include <linux/sched/mm.h>
++#include <linux/mm.h>
  
--#define TASKSTATS_VERSION	17
-+#define TASKSTATS_VERSION	18
- #define TS_COMM_LEN		32	/* should be >= TASK_COMM_LEN
- 					 * in linux/sched.h */
+ /*
+  * Maximum length of a cpumask that can be specified in
+@@ -212,7 +214,7 @@ static int fill_stats_for_pid(pid_t pid, struct taskstats *stats)
+ static void tgid_stats_add_task(struct taskstats *stats,
+ 				struct task_struct *tsk, u64 now_ns)
+ {
+-	u64 delta, utime, stime;
++	u64 delta, utime, stime, utimescaled, stimescaled;
  
-@@ -241,6 +241,9 @@ struct taskstats {
- 	struct __kernel_timespec compact_delay_max_ts;
- 	struct __kernel_timespec wpcopy_delay_max_ts;
- 	struct __kernel_timespec irq_delay_max_ts;
+ 	/*
+ 	 * Each accounting subsystem calls its functions here to
+@@ -228,17 +230,88 @@ static void tgid_stats_add_task(struct taskstats *stats,
+ 	do_div(delta, NSEC_PER_USEC);
+ 	stats->ac_etime += delta;
+ 
++	/* group walltime, same for every thread, set not summed */
++	delta = now_ns - tsk->group_leader->start_time;
++	do_div(delta, NSEC_PER_USEC);
++	stats->ac_tgetime = delta;
 +
-+	/* v18: total tasks over the group lifetime */
-+	__u64	ac_tgid_tasks;	/* total tasks ever in the thread group */
- };
+ 	task_cputime(tsk, &utime, &stime);
+ 	stats->ac_utime += div_u64(utime, NSEC_PER_USEC);
+ 	stats->ac_stime += div_u64(stime, NSEC_PER_USEC);
  
- 
-diff --git a/tools/include/uapi/linux/taskstats.h b/tools/include/uapi/linux/taskstats.h
-index 3ae25f3ce..97c343598 100644
---- a/tools/include/uapi/linux/taskstats.h
-+++ b/tools/include/uapi/linux/taskstats.h
-@@ -35,7 +35,7 @@
-  */
- 
- 
--#define TASKSTATS_VERSION	17
-+#define TASKSTATS_VERSION	18
- #define TS_COMM_LEN		32	/* should be >= TASK_COMM_LEN
- 					 * in linux/sched.h */
- 
-@@ -241,6 +241,9 @@ struct taskstats {
- 	struct __kernel_timespec compact_delay_max_ts;
- 	struct __kernel_timespec wpcopy_delay_max_ts;
- 	struct __kernel_timespec irq_delay_max_ts;
++	task_cputime_scaled(tsk, &utimescaled, &stimescaled);
++	stats->ac_utimescaled += div_u64(utimescaled, NSEC_PER_USEC);
++	stats->ac_stimescaled += div_u64(stimescaled, NSEC_PER_USEC);
 +
-+	/* v18: total tasks over the group lifetime */
-+	__u64	ac_tgid_tasks;	/* total tasks ever in the thread group */
- };
+ 	stats->nvcsw += tsk->nvcsw;
+ 	stats->nivcsw += tsk->nivcsw;
++
++	stats->ac_minflt += tsk->min_flt;
++	stats->ac_majflt += tsk->maj_flt;
++
++	/* total tasks over the group lifetime, one per thread */
++	stats->ac_tgid_tasks++;
++
++	/* extended accounting, summed, hiwater sampled once outside */
++	xacct_add_tgid_tsk(stats, tsk);
++}
++
++struct tgid_mm_sample {
++	u64 hiwater_rss;
++	u64 hiwater_vm;
++	u64 exe_dev;
++	u64 exe_inode;
++	bool have_mm;
++	bool have_exe;
++};
++
++/* Every thread shares one mm, sample it once, no siglock held. */
++static void sample_tgid_mm(struct task_struct *tsk,
++			   struct tgid_mm_sample *sample)
++{
++	struct file *exe_file;
++	struct mm_struct *mm;
++
++	memset(sample, 0, sizeof(*sample));
++	mm = get_task_mm(tsk);
++	if (mm) {
++		sample->hiwater_rss =
++			get_mm_hiwater_rss(mm) * PAGE_SIZE / 1024;
++		sample->hiwater_vm =
++			get_mm_hiwater_vm(mm) * PAGE_SIZE / 1024;
++		sample->have_mm = true;
++		mmput(mm);
++	}
++	exe_file = get_task_exe_file(tsk);
++	if (exe_file) {
++		sample->exe_dev =
++			huge_encode_dev(exe_file->f_inode->i_sb->s_dev);
++		sample->exe_inode = exe_file->f_inode->i_ino;
++		sample->have_exe = true;
++		fput(exe_file);
++	}
++}
++
++/* A failed sample leaves the stored values alone, no clobber. */
++static void apply_tgid_mm_sample(struct taskstats *stats,
++				 const struct tgid_mm_sample *sample)
++{
++	if (sample->have_mm) {
++		if (sample->hiwater_rss > stats->hiwater_rss)
++			stats->hiwater_rss = sample->hiwater_rss;
++		if (sample->hiwater_vm > stats->hiwater_vm)
++			stats->hiwater_vm = sample->hiwater_vm;
++	}
++	if (sample->have_exe) {
++		stats->ac_exe_dev = sample->exe_dev;
++		stats->ac_exe_inode = sample->exe_inode;
++	}
+ }
  
+ static int fill_stats_for_tgid(pid_t tgid, struct taskstats *stats)
+ {
+-	struct task_struct *tsk, *first;
++	struct task_struct *tsk, *first, *live = NULL;
++	struct tgid_mm_sample sample;
+ 	unsigned long flags;
+ 	int rc = -ESRCH;
+ 	u64 now_ns;
+@@ -263,10 +336,19 @@ static int fill_stats_for_tgid(pid_t tgid, struct taskstats *stats)
+ 		if (tsk->exit_state)
+ 			continue;
+ 
++		if (!live) {
++			get_task_struct(tsk);
++			live = tsk;
++		}
+ 		tgid_stats_add_task(stats, tsk, now_ns);
+ 	}
+ 
+ 	unlock_task_sighand(first, &flags);
++	if (live) {
++		sample_tgid_mm(live, &sample);
++		apply_tgid_mm_sample(stats, &sample);
++		put_task_struct(live);
++	}
+ 	rc = 0;
+ out:
+ 	rcu_read_unlock();
+@@ -281,15 +363,21 @@ static int fill_stats_for_tgid(pid_t tgid, struct taskstats *stats)
+ 
+ static void fill_tgid_exit(struct task_struct *tsk)
+ {
++	struct tgid_mm_sample sample;
+ 	unsigned long flags;
+ 	u64 now_ns;
+ 
++	if (!READ_ONCE(tsk->signal->stats))
++		return;
++
++	sample_tgid_mm(tsk, &sample);
+ 	spin_lock_irqsave(&tsk->sighand->siglock, flags);
+ 	if (!tsk->signal->stats)
+ 		goto ret;
+ 
+ 	now_ns = ktime_get_ns();
+ 	tgid_stats_add_task(tsk->signal->stats, tsk, now_ns);
++	apply_tgid_mm_sample(tsk->signal->stats, &sample);
+ ret:
+ 	spin_unlock_irqrestore(&tsk->sighand->siglock, flags);
+ 	return;
+diff --git a/kernel/tsacct.c b/kernel/tsacct.c
+index 48320684c..8b8c4fac1 100644
+--- a/kernel/tsacct.c
++++ b/kernel/tsacct.c
+@@ -119,6 +119,29 @@ void xacct_add_tsk(struct taskstats *stats, struct task_struct *p)
+ 	stats->cancelled_write_bytes = 0;
+ #endif
+ }
++
++/* Same math as xacct_add_tsk(), summed. Hiwater is sampled once. */
++void xacct_add_tgid_tsk(struct taskstats *stats, struct task_struct *p)
++{
++	u64 coremem, virtmem;
++
++	/* convert pages-nsec/1024 to Mbyte-usec, see __acct_update_integrals */
++	coremem = p->acct_rss_mem1 * PAGE_SIZE;
++	do_div(coremem, 1000 * KB);
++	stats->coremem += coremem;
++	virtmem = p->acct_vm_mem1 * PAGE_SIZE;
++	do_div(virtmem, 1000 * KB);
++	stats->virtmem += virtmem;
++	stats->read_char += p->ioac.rchar & KB_MASK;
++	stats->write_char += p->ioac.wchar & KB_MASK;
++	stats->read_syscalls += p->ioac.syscr & KB_MASK;
++	stats->write_syscalls += p->ioac.syscw & KB_MASK;
++#ifdef CONFIG_TASK_IO_ACCOUNTING
++	stats->read_bytes += p->ioac.read_bytes & KB_MASK;
++	stats->write_bytes += p->ioac.write_bytes & KB_MASK;
++	stats->cancelled_write_bytes += p->ioac.cancelled_write_bytes & KB_MASK;
++#endif
++}
+ #undef KB
+ #undef MB
  
 -- 
 2.43.0
