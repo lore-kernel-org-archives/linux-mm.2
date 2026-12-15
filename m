@@ -1,70 +1,70 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B358C606A31D
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 16:43:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BEBC2606A31D
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 16:44:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m4RLpBSz
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y2mAq9jO
 Received: by kanga.kvack.org (Postfix)
-	id C22106B05B5; Tue, 15 Dec 2026 11:43:48 -0500 (EST)
+	id 740286B05B6; Tue, 15 Dec 2026 11:43:49 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id BD6196B05B6; Tue, 15 Dec 2026 11:43:48 -0500 (EST)
+	id 6F1206B05B7; Tue, 15 Dec 2026 11:43:49 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id B10016B05B7; Tue, 15 Dec 2026 11:43:48 -0500 (EST)
+	id 62DC46B05B8; Tue, 15 Dec 2026 11:43:49 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 7D71C6B05B5
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 11:43:48 -0500 (EST)
-Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id CD55E14065B
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 16:43:47 +0000 (UTC)
-X-FDA: 85546788894.06.EF84F1C
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf10.hostedemail.com (Postfix) with ESMTP id 1799BC0017
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 16:43:45 +0000 (UTC)
-Authentication-Results: imf10.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=m4RLpBSz;
-	spf=pass (imf10.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 33C996B05B6
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 11:43:49 -0500 (EST)
+Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id A5E911C18B0
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 16:43:48 +0000 (UTC)
+X-FDA: 85546788936.02.7A8BE92
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf29.hostedemail.com (Postfix) with ESMTP id EFFA7120015
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 16:43:46 +0000 (UTC)
+Authentication-Results: imf29.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Y2mAq9jO;
+	spf=pass (imf29.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797353026;
-	b=zp47gsyADoVlqrLEybv06ck592mEozMBpQSyfxi2ENQ9Y+OcBlLEUlmwS/V9oRcarSC65O
-	jmnKqblkVVWHJkYvbt5ftmjS/Zg+8jQoQSp9ZJnEW10a7IBlsJ9y64IO7NkAL8MjCwq+j1
-	hc3ULr13iOMuGBzYMwDnM2e/AlBfQ50=
+	t=1797353027;
+	b=hjZYtZobmvoG1Sp28sbEL0PYk2vNHUQ0Mrv7dIxZsNni9NGK9TSuFN/MHDBAjs3okZmFSM
+	KUTUoLXNfAR5NSOZ8DJX6cTPnqXaANFeFLP8BagKerw2Wf3CVVw0lQ30rskGEgATmSq84X
+	NQhpWhXTREH+X+6bzdTtz7KiO4ochJM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797353026;
+	s=arc-20220608; t=1797353027;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=PG5G9UwF3jVVeG0KHm1iZzJFXTYTySVIhDWXUUAXEUk=;
-	b=J2VJv+yy3nGeD8HpSOibJqlYMPtn/Jw2GW+7G9WJEwE5tUbciE9rsfxvXQY5G5tPacqUIN
-	HvxQvv6qs8NOPDwHZZpatYCilsNUBTEklV+HlZLUOyPvskYYl/lCRsxXFRMSX5L+pAxOPr
-	n/TQrXMntMXJ+yvqC9L8cTrGxhVmj3s=
+	bh=bOC8YoNL0E8ci58ugGYsQTlZF8wU9oP/zHCUiyoqBPU=;
+	b=W0tlP7BM7bnowhIzpk/OHATcKqDxr8cyBNiPS41XTKCyr1mJ7wTzPO1F+G3HuKpsPYRLZ5
+	PScKKdob8FOtApxmDvKngbi44RGR3NXzfvG9rjVwDGAwwN86SqYiLF+4WVHdsR03FAVVHq
+	OIsGPnCWwCyBOaNHr34Na/w4sYxpFWg=
 ARC-Authentication-Results: i=1;
-	imf10.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=m4RLpBSz;
-	spf=pass (imf10.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	imf29.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Y2mAq9jO;
+	spf=pass (imf29.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 3AD8144335;
+	by tor.source.kernel.org (Postfix) with ESMTP id 9328461357;
+	Tue, 15 Dec 2026 16:43:46 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 91F391F00936;
 	Tue, 15 Dec 2026 16:43:45 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C9371F00936;
-	Tue, 15 Dec 2026 16:43:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797353025;
-	bh=PG5G9UwF3jVVeG0KHm1iZzJFXTYTySVIhDWXUUAXEUk=;
+	s=k20260515; t=1797353026;
+	bh=bOC8YoNL0E8ci58ugGYsQTlZF8wU9oP/zHCUiyoqBPU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=m4RLpBSzUBcdqItNuVVa5rNbhjpGCYJcz0A2kf8tDeXwrPmO7kyIFZ2+YpJRODhmP
-	 npVmAZT5Uat8NxHUy08n5cuNNyk2k5ROikmLbWnyNPlJKcj+SZJuy6hDa5wk01Ypby
-	 /N0WRxpd3J8xEwcoh/fLTULa+wYRzBmL2hp81crIQ3t6l2qyrcvpE8wyBnXuwls0Tw
-	 GPrBM5b1OLwHzGkyqv0Cs3JMSyX0M4ZwnmIb/IruTLx7omOqgMgsHyjk+HNVf5V6sw
-	 7nQ1M3VwioEjCtChPFSBfuj8wy+6zzYd9DVchT38BK/EK1RrFdYmr1chGCmhRNqVN7
-	 zKYTJevX1U89A==
-Message-ID: <sashiko-outbox-271095@kernel.org>
+	b=Y2mAq9jOKTcF8ZYiKTBgJMtZwv40CUomIOL/xBJbY3Pp6EVnc6jMLM2+xY4UaQEef
+	 KbQZmF+O3L3FnHnThHMtkW+uTmnNceHuH5FGMAAe+fqKcbgEoZ0tE24u6gluZI8ARH
+	 3uLvDz+yjYIjgti28MIDXQclH2AENvgqRWyTeSDPuKU0W5kzAldhROML+bIW+e6kMb
+	 NVPumqVDJ8kTk2A7umm7seyo894n3SnIFERphH7g/E08YRSyTrvPLmz67dGgIhPxn7
+	 d1NPEQMxcTxzHPO06pC1W9ULS08gJTc6ZVX9AOmCqKZrHsEjnjkUol02HbZBWRY474
+	 Sw4TgigvMIL8Q==
+Message-ID: <sashiko-outbox-271096@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v1 03/14] mm: synchronize pending TLB flushes before
- installing page tables
+Subject: Re: [PATCH v1 04/14] mm: synchronize pending TLB flushes before
+ installing fault mappings
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ryan Roberts" <ryan.roberts@arm.com>, "Catalin Marinas" <catalin.marinas@arm.com>, "Will
  Deacon" <will@kernel.org>, "Mark Rutland" <mark.rutland@arm.com>, "Aneesh
@@ -75,26 +75,26 @@ To: "Ryan Roberts" <ryan.roberts@arm.com>, "Catalin Marinas" <catalin.marinas@ar
  Hocko" <mhocko@suse.com>, "Lorenzo Stoakes" <ljs@kernel.org>, "Dev Jain" <dev.jain@arm.com>, "Linu
  Cherian" <linu.cherian@arm.com>
 Cc: linux-mm@kvack.org
-In-Reply-To: <20261214164156.176202-4-ryan.roberts@arm.com>
+In-Reply-To: <20261214164156.176202-5-ryan.roberts@arm.com>
 References: <20261214164156.176202-1-ryan.roberts@arm.com>
- <20261214164156.176202-4-ryan.roberts@arm.com>
+ <20261214164156.176202-5-ryan.roberts@arm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 16:43:44 +0000
+Date: Tue, 15 Dec 2026 16:43:45 +0000
+X-Stat-Signature: juefmbb8ridch4gpdcph843e8bcf1d8p
 X-Rspam-User:
-X-Rspamd-Queue-Id: 1799BC0017
-X-Rspamd-Server: rspam03
-X-Stat-Signature: 6ngah7yt1s97exm6tna8h465k1zwa63b
 X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797353025-386425
-X-HE-Meta: U2FsdGVkX19/yhKhaPUH8RRBs4XbRS0Pz4bgdmv36CAcAeO1z4+xQljJOYjrT+LYiRFus+pID7rdpBAtJbw5l03MKnxRJq1CNhEdoldYf1mE/y+5j4/ZHDD9pbHdLm5O4PKP7mJjwBV/KzCvawnOItCAg5oy66qMXYMXxMjNj5gks5CvKixUDLwwnu4UOv2iWMQZRV1Kpy538P5KcYXqqJNK8cxqE6BZVTVuokLWqQ75pEaYQljVaAnE1zDjGC0924eVT9H9LXex1VZt5va35rnPsqdbmng7U83UZIhDZHTrUrDK1j1OgD3V7Iz1Zo29MMtF/juuUeFUCgUm1qdp/+UWfojXTvHzTizmGjvGRQzvUUvMISeGMO4NmEqiMjcFPNtuo37UaTGpBdEaoGKtTTKfhsS9FRVuUvS97EleBo6bVaZ2XZ3kb5OFXbokazyvTf9Kpjqp23PxfemQRG4rUllrWE1rEG34Xya3sRtRdVZeqGFP4Eeee26qnQ1DgCSlOpEyq4JNYQEhZ//CLR65cNVMZEf5V9Pm9mruHVeeT3CbUp+s9ml532esTBULlFfx6BLXE34+7BVJDUmj3OnkKsfAe5mr+JTUaOSbJ3nYnDzgrjdaIv9xVs5rkWWAZhOYkGOFeysmE5Y656/jmHLFMb3kLL3nyOulffezU/ifjSAu9WaLPMqtgcdIgACqwi1wZnuVLgA8yR7MFYQXfFcqPFHlYaXf0fvJOPvDyaHFmVWOPx+ZO0y9ef3KYltXbKLLqawvSgL+eppNAceMWMArCt0P+rov4cFLpjprhKIpfIlkZvhtF5K5NTCQNWsUxH4rNU8kmMb6sn+XMh7r+yV6QAO6UXQZRplANyDGGBM7FQYeLBsQTLkCGobex4dri7oWkfcL1mR68gkGgDVebdkMniLiIMGUIVrb/bJ0OACBi8LQU2djBc3eorOqUzqxYDJoMKchCNyxvdQARxUuRtl
- ul5pb/td
- QMPjjwTimpQV4idmRbv+WCoEBX1FI2TfaH3i+zIbFzgNYVwVml+OvTPN7wlxmq7+CPm1CAnTItvvzOQ7LscQzUM7F9DEUApNBv0r9o4bRgmqN9X7uMLw4r7cAtTpmCRgteuSIjzq5svuVEcBvWUMtFiCDI/DiX/YfHbazHKa9eYnER7Yt2tr55a2rxyWIFHjV9BS4DqBgfuLuR502S+052dWih4YV+OKGx89YFsFg9yrh5PtFAQjNiJluwHCRtd9Bz2/JS+ESVAF8q+QKy9PYPSD/IcHxpDgvLd7DT88LcYUKJ3zCNf2RXSkONFbo4XyLPQyAUk7znHz2Cf9r52KJRQqkzYBIm0yOhSOB0skXG45nq0lKVNZMAyH8zKLSkT4X3+A0KVZ9B+1/RiWQjnNT+m2Mt3OPE/3XJrg8JuW9AXS98zYEDDM95JICejKFtpNovHgPeT8ckLj8asZ4b6Df0igixRyDuXSxPjoJ6vUYLqzItatmkVGsezfDGyfaNLgUmpiahBsY3NS82DWX0fRrmryZBux1G9DhYapTAcliD3IpJ6WXdARNPO+v6p6LlbKObzfwXXpmHFegSkd8tR2mJKuJkADVjkUamwvrSGUdfH6NYTcBuQtsJ3qAN4qYmKvB51gacpsyKE/iG6bGj8dOqBSYrnPV6Vs49C8AE90+h6AZmOHzGTIc/dw3n1FAnxaHYlLY9PAxfBEgQw8xgxAJkp/eJrLMrki3A+2GL3Vfz9Un6Ah6SXfGGHljS5wb+3a848s/m6zwdyUeCPhyuw04ExLaWmYD4brEdtA+wDIq41YID/ERWa+3J2LOrg==
+X-Rspamd-Queue-Id: EFFA7120015
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1797353026-485709
+X-HE-Meta: U2FsdGVkX18f/JrAvIc78i3XDT/Oshac0KHoUSd5+r/UnXGrN+6uo2xg9eLGdybxa/EW/uFml0ruXXbTBi+4pwoOSRWYJiZzEzyagnBShzxCMPUztvF6RHwNUXXyOl/Ayoc7ORqvFSF9w4g5jIYb5HhhSPk4GRKXawN1UUy7xONLkXD7zHVTgBxINdz34avT4yuW7VvZgKaid5hvYtFO1fPm9qYv/7aXeem1C6jNnb4/Q5DhXIq5G3VV1Qf8dDw+WLvIKUEb/zfnFuMhXu6FbEwQW5asl+f9c9cZ51RSL+E91ZZwkf2LlwhGyE8JuzkFuCa9iLvFTmAAnmBdGrAAmfWrl+X9maXX/mME6zXl+MRehj4RCdWyRK72rILT4WKj/RRB/BrNDGZ9xdsTYUXMqyTR9FGMKgvJW5qUgHQiyjIHW5ts8W3Q8uvcqDa6E7yhkIezCp4wROl2LvmnxDK2Hffg6smEal/shPgnLPK0emMjSFNtNjRs0iSuJtNgfdyFfNbUll2FPWMyh5kYbKRZJMok+bNis0vJGU2R/ek/kVMIF7koqyNimHO+8wbFmgYxYFBjmS7BUk5nWz0nCowKaRM8C5IflBuiSg8wjTGx00IXB12Eb/SKOe13OYsFmA+bKZjHDOSxB3ngU8EDs7+jE5wATtQOWfJ5K6pz4hYA3/5qOxY7P4h7gTH5x7gFq9dbI0V0pf/+iDRBWqzFHg7vQ7p3tRgGbgXWo6hnNDNn/RUOwr6d2QRPwXYdYspy4mmJDllvw5IK9jAAQIiIQLa20ImI4Yl9LClt5n2UX6+Jhvl9ZSx/UKmhCcgdzW2Uyn60wg8KmIIZ+WMulcxeb/+Yb99rQcqqpRCCwi+DgaH6wpyW+HZLGeYBXrjq4N+YqhhPGoaKoIbBaPBdDWZPmSsmDPEKfvhZMNTDAwj14g6BOd63QWaH8yn3khkCU66TVuvTjdph5Z1ZazrDMFdmO5I
+ PhFMgZup
+ BahwNadx0v+1u2FTPUyUwUmqN5apWMpqLZ1vKxgUw2+gbHgc7qRFxGqoZyIJCVt4MTT+KIRRETOS2WQ+iChDIxDMCHi2iOoy/ebpzpvBuVJaxe2x3+WoENuM+qshkkF7eF1M3M1wGbH3S/d0VkaJjkCASxYXt57L1K9suVObv82Nh+xFO4pWGKTS2goNHK2ezycMwYu6MHHZDMrZagkM5GoM9HRfcfSCfQlAksdBQ/ypozJnJY3cfNHL3q8cS+hlWT58Q0NrxTd2pAfdPKmrXKvE3IOPiDE86LSCPxyhRL4eO5CxadVqFlT5Cu3uGQQoRtx+Ls65LY+GM19R0AGblu9aX0/Uid5LDjgdOwzBCyz6uQzwG4ggebPmt0Zq+AUtX5r/S63em7AsR8N4E+LzL7YzvsPvJVlCwIEAtajyf9fs9s/9v3cTB5KMSll3OCHc6zt5tgQZLk2ZM4VFRKnKU4L1ODNp/JvaynzSyJEQMxvCSKpX5TZdnKouquPMx+uK+D+obAhfDVPMkBXnYTDBSso+PclpoGFgGWlCG0Wp8FaNNz9EfQbl5DhpomPddvu7BtTKdIvojoYJGOCJPjZ3qdLGB+c0aT/Zrc/974f1mze7j54D7gniMpFx97OF/PMay9Mf4K6TBI2bCu8ZLh2p5a5zDjR/51Eus/ryX1fZgHIJNlJ+yxq/U0To/Xl/5XLI/fU3I0HJeqgZm2NBXZvbEwLc6adNT8gHnugm6F9hF/ROz4FNms7cUOalaKize9jSKM5O5x66sh6bxuWHikva+5ij+4TCdTaXweHaJ3AJ4q6mUkHLSJUgPlDa0mA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -103,85 +103,130 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] mm: repeated whole-mm TLB flushes under PTL in
-  sync_tlb_flush_for_bbm()
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] mm: unbatched BBM TLB flushes inside insert_pages() and
+  filemap_map_pages()
+- [Low] mm: sync_tlb_flush_for_bbm_range() uses non-leaf
+  flush_tlb_range() on PTEs
 --
 
-commit 6bb05e2a48635ce4d7721883a099aafff5920b2c
+commit befffc4cd540a18d4f0610425c9730f874a63a92
 Author: Ryan Roberts <ryan.roberts@arm.com>
 
-mm: synchronize pending TLB flushes before installing page tables
+mm: synchronize pending TLB flushes before installing fault mappings
 
-This commit introduces CONFIG_ARCH_NEEDS_TLB_FLUSH_FOR_BBM and
-sync_tlb_flush_for_bbm() to flush the mm when mm_tlb_flush_pending() is
-non-zero, and calls it from pmd_install() and __pmd_alloc() before populati=
-ng
-a page table entry.
+This commit adds sync_tlb_flush_for_bbm_range() and calls it before
+installing PTE, PMD, and PUD fault mappings when a pending TLB flush is
+active on architectures requiring break-before-make.
 
 > diff --git a/include/linux/mm_inline.h b/include/linux/mm_inline.h
-> index 034575d7c5ead..7009d24f7e1b4 100644
+> index 7009d24f7e1b4..89b54b880f203 100644
 > --- a/include/linux/mm_inline.h
 > +++ b/include/linux/mm_inline.h
 
 [ ... ]
 
-> @@ -821,6 +825,26 @@ static inline bool mm_tlb_flush_nested(const struct =
-mm_struct *mm)
->  	return atomic_read(&mm->tlb_flush_pending) > 1;
+> @@ -845,6 +848,29 @@ static inline void sync_tlb_flush_for_bbm(struct mm_=
+struct *mm)
+>  #endif
 >  }
 > =20
 > +/**
-> + * sync_tlb_flush_for_bbm() - Synchronize an address space for break-bef=
-ore-make
-> + * @mm: Address space.
+> + * sync_tlb_flush_for_bbm_range() - Synchronize a range for break-before=
+-make
+> + * @vma: VMA containing the range.
+> + * @start: First virtual address in the range.
+> + * @size: Size of the range in bytes.
 > + *
 > + * A non-present page-table entry can still have a cached translation if=
  the
 > + * thread that cleared it dropped the page-table lock before flushing. On
-> + * architectures requiring break-before-make, flush the whole mm before =
-setting
-> + * replacement ptes if the mm has a pending invalidation.
+> + * architectures requiring break-before-make, flush the range before set=
+ting
+> + * replacement ptes if the vma has a pending invalidation.
 > + *
 > + * Context: The caller must hold the page-table lock protecting the entr=
 ies
 > + * until the replacement is installed.
 > + */
-> +static inline void sync_tlb_flush_for_bbm(struct mm_struct *mm)
+> +static inline void sync_tlb_flush_for_bbm_range(struct vm_area_struct *v=
+ma,
+> +						unsigned long start, unsigned long size)
 > +{
 > +#ifdef CONFIG_ARCH_NEEDS_TLB_FLUSH_FOR_BBM
-> +	if (unlikely(mm_tlb_flush_pending(mm)))
-> +		flush_tlb_mm(mm);
+> +	if (unlikely(mm_tlb_flush_pending(vma->vm_mm)))
+> +		flush_tlb_range(vma, start, start + size);
 > +#endif
 > +}
 
+[Severity: Low]
+Should sync_tlb_flush_for_bbm_range() use flush_tlb_page() when size is
+PAGE_SIZE?
+
+On arm64, flush_tlb_range() passes TLBI_TTL_UNKNOWN without
+TLBF_NOWALKCACHE, broadcasting non-leaf invalidations (vae1is/rvae1is) that
+evict L0/L1/L2 walk caches across all CPUs.  flush_tlb_page() instead emits
+leaf-only vale1is with TTL=3D3 and TLBF_NOWALKCACHE, preserving walk caches.
+
+As set_pte_range() notes, flush_tlb_page() already covers BBM for single-PTE
+installs.  Dispatching size =3D=3D PAGE_SIZE to flush_tlb_page() (and using=
+ a
+leaf-only level-3 flush for multi-PTE installs where available) would avoid
+unnecessary walk-cache eviction during concurrent PTE faults.
+
+[ ... ]
+
+> diff --git a/mm/memory.c b/mm/memory.c
+> index aa60c45884a66..d45a7311c7cc8 100644
+> --- a/mm/memory.c
+> +++ b/mm/memory.c
+> @@ -2548,6 +2548,7 @@ static int insert_page_into_pte_locked(struct vm_ar=
+ea_struct *vma, pte_t *pte,
+>  		inc_mm_counter(vma->vm_mm, mm_counter_file(folio));
+>  		folio_add_file_rmap_pte(folio, page, vma);
+>  	}
+> +	sync_tlb_flush_for_bbm_range(vma, addr, PAGE_SIZE);
+>  	set_pte_at(vma->vm_mm, addr, pte, pteval);
+>  	return 0;
+>  }
+
+[ ... ]
+
+> @@ -5935,10 +5939,10 @@ void set_pte_range(struct vm_fault *vmf, struct f=
+olio *folio,
+>  		folio_add_lru_vma(folio, vma);
+>  	} else {
+>  		folio_add_file_rmap_ptes(folio, page, nr, vma);
+> +		sync_tlb_flush_for_bbm_range(vma, addr, nr * PAGE_SIZE);
+>  	}
+> -	set_ptes(vma->vm_mm, addr, vmf->pte, entry, nr);
+> =20
+> -	/* no need to invalidate: a not-present page won't be cached */
+> +	set_ptes(vma->vm_mm, addr, vmf->pte, entry, nr);
+>  	update_mmu_cache_range(vmf, vma, addr, vmf->pte, nr);
+>  }
+
 [Severity: Medium]
-Can calling flush_tlb_mm() here cause repeated whole-mm TLB shootdowns while
-holding a page-table lock?
+Can calling sync_tlb_flush_for_bbm_range() in insert_page_into_pte_locked()
+and set_pte_range() amplify TLB shootdowns in batched callers?
 
-mm->tlb_flush_pending stays non-zero for the entire tlb_gather_mmu() to
-tlb_finish_mmu() window during concurrent operations such as MADV_DONTNEED =
-or
-MADV_FREE, which run under a per-VMA read lock.
+insert_pages() holds the PTE lock across a batch of up to 8 pages and calls
+insert_page_in_batch_locked() -> insert_page_into_pte_locked() per page.
+With a pending flush on the VMA, each PTE triggers a separate synchronous
+broadcast TLB flush under the PTL instead of one flush for the whole batch.
 
-Even when those operations only clear leaf PTEs, every concurrent 2MB fault
-reaching pmd_install() in unrelated VMAs sees mm_tlb_flush_pending() still =
-set
-and repeats flush_tlb_mm() under pmd_lock().  __pmd_alloc() similarly calls=
- it
-under pud_lock() (mm->page_table_lock) despite already having the address.
+Similarly, filemap_map_pages() holds vmf->ptl across the entire fault-around
+window (default 16 order-0 folios, up to PTRS_PER_PTE) and calls
+set_pte_range() per folio via filemap_map_order0_folio() or per sub-range
+via filemap_map_folio_range().
 
-On arm64, flush_tlb_mm() broadcasts tlbi aside1is, syncs, and invalidates
-secondary TLBs for the whole mm.  With an ARM SMMUv3 SVA device attached,
-that busy-polls arm_smmu_cmdq_poll_until_sync() with IRQs disabled while
-holding the page-table spinlock.
-
-Tracking pending PMD/PUD clears separately from leaf PTE flushes, or scoping
-the flush to the target range or VMA, would avoid false triggers from
-unrelated leaf invalidations.
+On arm64, each flush executes a broadcast TLBI, secondary-TLB notifier
+invalidation, and dsb(ish) while holding the PTL.  Hoisting a single range
+flush to insert_pages() and filemap_map_pages() after acquiring the PTL
+would avoid multiplying shootdowns and PTL hold time.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214164156.1762=
-02-1-ryan.roberts@arm.com?part=3D3
+02-1-ryan.roberts@arm.com?part=3D4
 
