@@ -1,155 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B165F606A322
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 02:23:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4474B606A68B
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 02:26:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y8mPdeHi
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=JScg+7oD
 Received: by kanga.kvack.org (Postfix)
-	id 8176C6B05B1; Mon, 14 Dec 2026 21:23:50 -0500 (EST)
+	id 511F06B05B4; Mon, 14 Dec 2026 21:26:57 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7EF436B05B2; Mon, 14 Dec 2026 21:23:50 -0500 (EST)
+	id 4C38D6B05B5; Mon, 14 Dec 2026 21:26:57 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 705AC6B05B4; Mon, 14 Dec 2026 21:23:50 -0500 (EST)
+	id 3D9BB6B05B6; Mon, 14 Dec 2026 21:26:57 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 46EC36B05B1
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 21:23:50 -0500 (EST)
-Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id CBDF71C3B74
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 02:23:49 +0000 (UTC)
-X-FDA: 85544621778.04.A2E01E0
-Received: from mail-lj1-f173.google.com (mail-lj1-f173.google.com [209.85.208.173])
-	by imf27.hostedemail.com (Postfix) with ESMTP id DAA8D40009
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 02:23:47 +0000 (UTC)
-Authentication-Results: imf27.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=Y8mPdeHi;
-	spf=pass (imf27.hostedemail.com: domain of miguel.ojeda.sandonis@gmail.com designates 209.85.208.173 as permitted sender) smtp.mailfrom=miguel.ojeda.sandonis@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	arc=pass ("google.com:s=arc-20260327:i=1")
-ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1797301428;
-	b=DyZ+YjsCIgW4QOPGAYES6TzksckHj3HBkincusNtH/5tkofiY9oaBonklWAlpz0b5P+QAy
-	ECCrhYBvT7ZSNt2JwHCEC9JCXwSQzXVCzoI4/mj6P13kxW8oGN3JuZWNCWfb0NysbULJJo
-	gPoBYR/imUzemmjCmGeY8dXiukqsuhU=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797301428;
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 11AEE6B05B4
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 21:26:57 -0500 (EST)
+Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 1D82EC03AD
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 02:26:56 +0000 (UTC)
+X-FDA: 85544629632.11.C8CB08A
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf16.hostedemail.com (Postfix) with ESMTP id 53DE3180003
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 02:26:54 +0000 (UTC)
+Authentication-Results: imf16.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=korg header.b=JScg+7oD;
+	dmarc=none;
+	spf=pass (imf16.hostedemail.com: domain of akpm@linux-foundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
+ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
+	t=1797301614;
+	b=xhMsWatKsnQRjPXK+OO0BtZm31IYjtLPXsZLLs/I63Oj4snTPHosNOC88H0F6eu+EIn5gK
+	WtA9IQjEVGttP+GNzmU4x5un6i01RyC0ukrhHnhV5p2mwL63jGs1G4rjhw6QuZ7jZdD/q4
+	cJ33D+xPCDxRbjdQWKUsmrxjcpWoyWs=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1797301614;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=KDUBsNtcTk+iwx4WBXTCI77v7XxyR6Ixflx/9I7OhPw=;
-	b=nhq5wI/e5dTNt1RjxYLb7c8+MKYXP8lsGT64ab65Ss6n7mJzp3BnCGQCupI/3cJXhL4V3W
-	FzDNBvSjHMIqVerN0aA8TL3OqZAnPMEma/TbtCSWLRCic/4o7zrGLDhw6sw2RnSUWa9dfC
-	n+8Dm+jz34qTBWNUJQA93W9nDwww0Z8=
-ARC-Authentication-Results: i=2;
-	imf27.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=Y8mPdeHi;
-	spf=pass (imf27.hostedemail.com: domain of miguel.ojeda.sandonis@gmail.com designates 209.85.208.173 as permitted sender) smtp.mailfrom=miguel.ojeda.sandonis@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	arc=pass ("google.com:s=arc-20260327:i=1")
-Received: by mail-lj1-f173.google.com with SMTP id 38308e7fff4ca-3adfe7a31dfso212061fa.3
-        for <linux-mm@kvack.org>; Mon, 14 Dec 2026 18:23:47 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797301426; cv=none;
-        d=google.com; s=arc-20260327;
-        b=eCcrmDexbK1Irr1vDxwp5wpF2OB35Fv3bAUJrt0xomZ7ExJLWo7kDw6jgQN+l3T0iM
-         BwOtXUAJ+Z28wTVlYm6CS181tPfbeHKsBWkxxOGWQSrIM3ufHnpTS0uH5HYSFbawrZYM
-         RaivrH8NQX9Wqdd/zHf+WNjt6q3llC0nQMdoHFr25zk/6/WoVROissmcojN5fNC5zpMK
-         J4q09pWq8D/RFI3yAvHbxecxKJfJ13YtdFbg2+nBAY48BJhIWM4+ndqVWPeGyV30CAnn
-         ExuKJlzFcNrcZn3p4/RLGmZkmgPn9WPJ0fWDXFMXLJcR6fVaZhV6at9ApPl1LuCCJi+p
-         fX3g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=KDUBsNtcTk+iwx4WBXTCI77v7XxyR6Ixflx/9I7OhPw=;
-        fh=evGZ8QcRPKsPvxQ6EuKtC+2RcrkmXAgjEI6Jw9DOlAM=;
-        b=jQZa+nEjAWHxX1EvN1aRcEsAY7z+oJQL+N8hmayDNfnc4HUDtggwryxq0lxTZUpP9Z
-         xgq1smHRikH7rArrtqZuWUsq2sLr8phqiZNLRsyRp5Lbp0hSAwnkooKzISEEyiwI0c40
-         AEll/WypsTtI8pL2my6LBCQOdpp6Y5PJsDmkGPBvy28ZjPCnkZlJMI0Or0usYT6jhHzD
-         02od5Ox3FUQAX3AMOTig2L0ZhRGTvLRsBtSmtLcgYRrzTNMV+xnjGMXpeXE4RnDMQUOB
-         XbTB3Nxh7fT+Qc7hYszIoh5Olui6tw4tHgrc1Jk0dovWg4iGvjlOQnzrXZcolTzLh/gr
-         mxRQ==;
-        darn=kvack.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	bh=vRdqHV4+7+GifLKe4t0W1cT8VY5NqOByXzKdjxCAacg=;
+	b=WQzGg3LZM42WFnIM0NTX+Oc/5le+uMmroXhfHXmEvw+tcxeT1lGR3Us9aBa4XfkCKqJVKX
+	zPxSYSXJbOMZVNDaSPD5uQLI/W/TAwOSmue1PfrXFCrl9Ub/oQE97k9zFLXZGt68Wg/VRV
+	26bXi3pfU3fKlS7zJV+VPP/iln+IqEk=
+ARC-Authentication-Results: i=1;
+	imf16.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=korg header.b=JScg+7oD;
+	dmarc=none;
+	spf=pass (imf16.hostedemail.com: domain of akpm@linux-foundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 3CA4244195;
+	Tue, 15 Dec 2026 02:26:53 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CCBD81F00936;
+	Tue, 15 Dec 2026 02:26:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797301426; x=1797906226; darn=kvack.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=KDUBsNtcTk+iwx4WBXTCI77v7XxyR6Ixflx/9I7OhPw=;
-        b=Y8mPdeHia7lbS93vn2jDAjUR6PyAErgdppls19bVMHh167DAvXYBysTXW/RpvwBe59
-         3MZThvCArZ0Z1/qqEDe0d3v1sS/66Ri+UM5GQ17d113niQz2fbfwbDP0L9Z0fAz6Bm2p
-         GCVEey6fj1YE8kGaFpTCF6yyMSD829ttIsDeGAgLGNUBI7yGmZ53+Tj2cr/lvoLQlOgx
-         YgEym/Yf5u0oj7/jsnF1Fy0lENYDCrczcKOPMy2bzFkk/FC4W9ag1BZu1dO/qGCztyWt
-         xuXJM+XfjAdw8ZYSJjnN+qVdhuWMjegobX08xS3YV6m41j52ivBtAeqRB/UtXzDZWo3s
-         gXnQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797301426; x=1797906226;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KDUBsNtcTk+iwx4WBXTCI77v7XxyR6Ixflx/9I7OhPw=;
-        b=EZPm+Y8Y13CFL07mJ39Uma54VkNYrXhRG8eQf9Np4MAkfcj7CMThzA+QKnPYpAijxb
-         9XhCIs/rzvcI83GNXBUpouw7bx8AHtpDPEUw0ChqRRTKgYfGUo13sVmse1A2VDQk2GPJ
-         24YAF0mBLQwe5P/OHKljiM/R+qRuI2iY1Z4zyLOUNq9HrUuPLSTdOomG4yUDHTo4wQ2k
-         bpDz7XNRK6SkbC3aKqWKArFMkAVX6JNmY076GGoBRXrA7TyB1y9fdpqKdhQysdsV9GE9
-         n23gOZhqkH0HtrwmZhmngfYl+/8iOfkrm4aYt0972sdFlbWUvLx8+tjX3/5Ild8Q4uoP
-         EgzQ==
-X-Forwarded-Encrypted: i=1; AL+hErHYjM8aYkPlmNOXavLe5H4njsGJUlwSecgVHMOzvgFJqpfVtg+wSosEdQ/1g/IOAbHFR2676/atWQ==@kvack.org
-X-Gm-Message-State: AB4q+uHRsHvLkkyeO/fcTjxQt0UBkoEEw8JIgi0Kk7LdTwgpkGphLgJO
-	iI6wiH4/oS3WmtLSNTlXqsgZ5Dlr5OtbVbOxI9bubF4sAEKxgCYPefskOFZ5mFy3IFf39hgyvxM
-	qlxO30c97z4F5bLweQDtOV+i6KnGVFbk=
-X-Gm-Gg: AZFdTZe2L3GHZYmLt4f3e9GGe7guzJVYpgPFeedqx9OTrETlLrEcSXO3l2VVc6Z+fg3
-	BWnDq5oJ/XUxVrSrk9ZxPD/7h4i9mA29tTIPt4GxbAkZ50JfaGUnxvEM2hi+6vg4l25R0WwDDy2
-	mHUKgtpZKxyZhbLewRIXRf/UvK9taj88vMLVwT7BOivl0NqXqcwnLiHoi0KQahhvduRTU3Plm3N
-	0RN/PfPHfpaLEjtTNjGrjj2OOWffQbGktbh8BDxZ0iov32DEINSleQZbqvpRdZjVCKUt6zVhXNs
-	hxVs217zsDqdqEnXFzbc0bk0z6Sc4qb5UQ6Ed+SzIC8WS6LIAQmgcWr6tUAUNiLSD+UPnRzgl+u
-	178McxTNC/z73JCOXhrA1SyvoHRQiiMjqVlWi7GXHXNMvs7VwF+SkMoBOC/UjFZnr6mVQq6zqfp
-	ngSphM2RuMvaFR4QN8b7bHRXtkH3ankcp+ElLM41+ei9cu1HAqkmsq9Vfd/JAfX1YD8H/sgKJeq
-	VB51DZjhhwBmBwjyMJH+V9h7iS7nk1aQLEuWt55vMWUKkL1XMe+U/yqGBFaPBQeFBsUTkX5
-X-Received: by 2002:a05:6512:ba1:b0:5bf:fab6:c41a with SMTP id
- 2adb3069b0e04-5c53ef9ea6cmr284354e87.3.1797301425896; Mon, 14 Dec 2026
- 18:23:45 -0800 (PST)
+	d=linux-foundation.org; s=korg; t=1797301613;
+	bh=vRdqHV4+7+GifLKe4t0W1cT8VY5NqOByXzKdjxCAacg=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=JScg+7oDGsyqSSZu46FSiiQvPdWv0DIl6WW0eh/Av7o3Kep134ezXUOIBz68DA7La
+	 h68ZiLBqzd7pf9ZMuZwpRXWC6ucsiMPzk7O3I+6rh2yLRdd/uR5ah6Tr1Zl+9Lrk5j
+	 OAGw3p+SJqp4N6RGNAfD9a1Wc6lziLBHhmM1F+VQ=
+Date: Mon, 14 Dec 2026 18:26:52 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: sashiko-bot@kernel.org, Adrian Huang (Lenovo)
+ <adrianhuang0701@gmail.com>, "David Hildenbrand" <david@kernel.org>,
+ "Liam R . Howlett" <liam@infradead.org>, "Vlastimil Babka"
+ <vbabka@kernel.org>, "Mike Rapoport" <rppt@kernel.org>, "Michal Hocko"
+ <mhocko@suse.com>, linux-mm@kvack.org, ahuang12@lenovo.com
+Subject: Re: [PATCH 1/1] mm/early_ioremap: remove unnecessary KERN_WARNING
+Message-Id: <20261214182652.42592ea3f0505094046cdd33@linux-foundation.org>
+In-Reply-To: <sashiko-outbox-269815@kernel.org>
+References: <20261214021320.315-1-adrianhuang0701@gmail.com>
+	<sashiko-outbox-269815@kernel.org>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-References: <20261112185748.8877-1-da.gomez@kernel.org> <a9955f1f-83d0-4447-b757-05458ed6fd4d@kernel.org>
- <CANiq72mMjSgSDCZRTRayyjbvvxQg9WrEPnks5ksiOzqvXbfcjw@mail.gmail.com>
- <FyyLORpcMX9rWTuMA7yLQobeqAQKngY6JJ7kajb2Oz8lo60mvFtdOn86Jn9e0GxT-Eg4ulA0UkLs81L_VyhOEA==@protonmail.internalid>
- <20261210155852.GD1855835@ziepe.ca> <874ickoy9f.fsf@t14s.mail-host-address-is-not-set>
-In-Reply-To: <874ickoy9f.fsf@t14s.mail-host-address-is-not-set>
-From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
-Date: Tue, 15 Dec 2026 03:23:34 +0100
-X-Gm-Features: Aa3M54ozmGFXyGNNvzMBkBYdbxp2OF-n9oUNeH-CY_EI64TmBoqra8Of9XNAwd8
-Message-ID: <CANiq72n4ja2UunPrM7z8W7PGozNGHe5=MNWyxNJOoKNu=yoqaw@mail.gmail.com>
-Subject: Re: [GIT PULL] Rust XArray for v7.5
-To: Andreas Hindborg <a.hindborg@kernel.org>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>, Daniel Gomez <da.gomez@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, 
-	Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
-	=?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
-	Benno Lossin <lossin@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
-	Trevor Gross <tmgross@umich.edu>, Danilo Krummrich <dakr@kernel.org>, 
-	Daniel Almeida <daniel.almeida@collabora.com>, Tamir Duberstein <tamird@kernel.org>, 
-	Alexandre Courbot <acourbot@nvidia.com>, =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
-	Andrew Morton <akpm@linux-foundation.org>, Julia Lawall <Julia.Lawall@inria.fr>, 
-	Corinn Tiffany <corinn.tiffany@inria.fr>, "Liam R. Howlett" <liam@infradead.org>, 
-	Philipp Stanner <pstanner@redhat.com>, linux-fsdevel@vger.kernel.org, linux-mm@kvack.org, 
-	rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Samsung GOST <gost.dev@samsung.com>, "Matthew Wilcox (Oracle)" <willy@infradead.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: DAA8D40009
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Stat-Signature: 3r1sa8xscc9nmwh4nckwwprjrityfk7i
-X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1797301427-697004
-X-HE-Meta: U2FsdGVkX196uypxaiUXRLabQoADG+5+u/yptUGWkehDZ6ATFMqB+5WX+NQwne9v+2n4CRoX7awsFx/h98skYldrhHRAvJ6ab6VSdraNnyOg1QdfFBc4zOCY8fSJcdnSc4pffdMhF/ye/oYUC67WHqYQuoZzc258F19EpyLRwBciw2UxU80ixIAvpxuybpvfwJuy9HQe5i5tNC9Dy6Ud5Tq7Q8A+70q3Mnx/xfVOqvL8Gcgaxk6k0Og2qtomE3XmRTMuTj+0jbCpjCrwI72O3B11pO1ZVl8iu95o25TAkvgH049/l5L4q1+hWbp39mvrw6k6kg727U0CpoM+wICc48XXd04sHUtV/THrb/+af29v8N/EfU45i2MNGj1G3IE5woMx8N5ck2N4hRsPDrCfIDPup50u91/U2N5pDBkT2ffGhOwxXalvGbOi2W9ZDnwpDDnvClFMNeeFQoMAT/ZbuR83Y25j0YlHHZW0ljkCKtfLe80COs1ma15i2VUN1uBtSkeRq8FkhU3YR2jBAMEZLidIv2XxxWUijn4ujFgcxdUeCgZ7ZLmsz0MDO4uimJ4l6n8sX98Z98f+LFdG+iMRCx0GRjTHnLGfD8pIeGuYxDxsxs+l1vkWTq0xb+E4pRgPyle19kyO+XNNgWUclBea6MQxpPdXFk/A0nWKBt42yH0DRSZSX4Nncr0Cb5UxovR38Iq7D6vzX89O8ca2TdMfLhXWraXoqkrvkrD+lbF1dNmiYggPyG7/j0f7Z/FjVb8WQN2XYGuzXRWbk7OeyS5GSyhuyzxjOAYtVWf5rijzqfooAFQ+08sm2ggyOKTYTdb3Zm8dd+TefddQjUtFO8q6oOmxEgD2H99WXAKRZTOBPtuprHNXsZ5nCeTxZYraZzaiYouuOx0l85J4OhpgnEqOyyoKs+Kz6L32z4281RKG5g6Rv0kOtKoii9LxpPbchJmlQ+k84AnHgZ2RRv5doeI
- Cb/hEKIH
- l6y9GzylHJSQspe9mTd3uvGDY2SpQ7ysTYSOlT+hTc0uFOTBMQbRbWrkTE5UqlNfL60NBdHrvyk41hSBfEXOzDZcWpogw0QA9ACuNzlqLll2nt3NY90rEubSpGjilzckXAI525arghEa8QKH1XcEiHBY5HJ4TEpQxccPSsoWT424midhEPHNq9D7vnTTT6iIEdBJZtLEv4XwLXgP1m6lRkxjLhBBgI7KKvrT3nhxaY7zheh9NSUnyNMEIHVuiGN1Zzzj1Q80wy69Der2Lu9/2XxhTcIr3SN9KAMOE/8STwpiDZUZ7oRMOqeTs5g36AegWqqdyfyINGFrKuDIzS5Xcirb3azoFGQXfkyWtaPzwgEUUuMm9nSBUAimYg9Gc113vfGTM0I5IrgwnS8xr49wBl29B5hTyFC5FT/qh0oh/tgM8ACZEf5jx0Ny/ri2caIUu7d+cDsPkFa19fxCjVi1w5k7YDV+fay5/V+HZP/dP9i27RxKmYmWJofpNatpER9OqmzfInPOKgMfiYY/7DwLftAlF+fDIcco5mDLiQt8pUUbKEg/CCuVd5ajWM02eerCz8gPVreeAyiG+4Rnv7ciDRu1PIKZ1GYLzlWs7AQZL9Jq/BCGe1afm6Nse9zfcA92N3w2RHnQti64iZ7Pfg7u24PRsE7Iak3VkSLiGZzVS+83LfEnsySQ2GzXt+mO88w3zJAKS9HcDk5Kb5tY=
+X-Rspamd-Queue-Id: 53DE3180003
+X-Stat-Signature: kfo14qu6i4e1oayg9914k9banxut3sf7
+X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,NICE_REPLY_A,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1797301614-592918
+X-HE-Meta: U2FsdGVkX19VumCd9jVi8zRUta+DTibFJg5eOsvYpg1+MXX/OXGusw5oMcyzly6M49szQF0ahdA/q1om/p4Ltl5vYnP7o3mMTIG/phDKyDx6mAi8BUhx86omHfs+gRlQ3GTwNbtw/HS9d+IvNXHRYqoxYzSNbqZaKFeHAhJC7oDnGaiO8L3pzn7XV0DUe/TuG0EgtRXRGisAgKu4NuLD17QLEvjB+WGymVJIAkvdOeob6StZncMfaFMmpQEfKiiIu7S9NgeKtOoKhZNLUFgr4IelqDNbY94W0aHRS6MCsHt44DXal17QDKDlX/sli8VKkBVo/QybML+W2tkHA6wVCBnYFEH4Ec+zjLHVxwg/TP/BEWT2lqFiYu04b+VNMTgz54Y4MhuWBmnGVKaMTaiFvDfnd2pDzdYyWk8NWmGdY0He/bDnIKw+zQJAe4n9G7sbfeICKdAogbSW2d6hL+MHMwLMIFCuA7PvjVldBqXDgsZXrBJrcOZucbr1ajUQxgvDFP30cWOkzqX5kWU2k7/h1KqWOPPmnS0y6H3xf9CNF3VEw/s23Ndt0GADOQd8iESF7FOsSwJKTkhgyNgOJXHfovfBFhXkNgeiMxylqzuzBXGpNwoHfJbHLJtH/Q2lFujaCgVIcIYKN9JypjwFEzNNagoAPQWdIjTuKuUVBRUTknPRiy6aapwtjc1P81FMPtNx7js14dp1qPfQ4Ocsa2zY0vrBdH0cvaSCRjY+u6vmOH/hqPqRJtDkrFviGG7wGTCOtYwlc7uSwgfS86ks/MirhY05YCf2SRWN0bPi9nkkU51CxhW48ij7ZtX0uWpdIcqFirpmfs9fjdp7vW9Cm+EQRX3NgBPAidJB2apV9ibu4fp0hVOSIV1EVpEfrCgdxFJij4k0VaPIg9p4zFkxLU1F6l4X8Kg6Zcr0kjvHajYMMR9k/1rAIVe4MNL0MFgaF4/6qMIeLKncmw9ry/onQE3
+ bs/jKAPa
+ d7KLWoOUfnyhJYcPfKyTcWYr2/UK3KtZOKaCsCtq9shiBYfVyNUVrimdCjWisS+VR7mzGLlgYIFBrO/paIwoWxR8s+M8i3WRIEKDSbXp4omdCMdFxMDdPwb6IJYpMcCrW3yzAG5982RguQljqxE799y9uVLKX+Oj5RNMoiUpxlfzyCKAkaCGuLVMrodQTxAbrRw5jvHzN4VbkSvD91Mjr098TWBp1WCgZPxOj/SfnX43FCo1xeKc6AmLTm3zHPfes3gE6d+XCL4K7s2sl7L8ljEE0PS257pey5t3967zktMFbgOCLq2uSubeGX2R0k3+GNggucAnE2wVpu4BTAlDjWYF8eyp146KhufgN986m/3MEecYXT3mQBTfe6VpGCuyDe1Is5Ha3YjT1WbWwG1Uq+r7h3w9uThRcBmWYx3HS8nuCHNTLUTaTR5pa20EM7VJFCVuRvD4pJvCVvEtuzC6yt1mB8jEdjlLY5eAm5qCGPzSyBSw7hZTQ5lzEQLgts/CTI7V9oGgpPUhvXuupwUxCPS6+3A==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -158,18 +96,53 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 11, 2026 at 12:25=E2=80=AFPM Andreas Hindborg <a.hindborg@kerne=
-l.org> wrote:
->
-> I agree with the naming. We probably should rename the types in this PR
-> from XArray to RXArray to avoid confusion.
+On Tue, 15 Dec 2026 02:14:01 +0000 sashiko-bot@kernel.org wrote:
 
-Alright, so I am understanding this as happening in a future cycle,
-and that overall we are all OK with having this added to experiment
-with it.
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] mm: check_early_ioremap_leak() WARN() loses KERN_WARNING log
+>   level
 
-I will pick it up.
+yes, "Low".
 
-Cheers,
-Miguel
+> 
+> commit c9d9b751ff43478bc7ac322ecb2a5272b5f6429a
+> Author: Adrian Huang (Lenovo) <adrianhuang0701@gmail.com>
+> 
+> mm/early_ioremap: remove unnecessary KERN_WARNING
+> 
+> This patch removes the KERN_WARNING prefix from the WARN() call in
+> check_early_ioremap_leak().
+> 
+> > diff --git a/mm/early_ioremap.c b/mm/early_ioremap.c
+> > index 6215b90dfef3b..70d63b7a0c18b 100644
+> > --- a/mm/early_ioremap.c
+> > +++ b/mm/early_ioremap.c
+> > @@ -99,7 +99,7 @@ static int __init check_early_ioremap_leak(void)
+> >  		if (prev_map[i])
+> >  			count++;
+> >  
+> > -	if (WARN(count, KERN_WARNING
+> > +	if (WARN(count,
+> >  		 "Debug warning: early ioremap leak of %d areas detected.\n"
+> >  		 "please boot with early_ioremap_debug and report the dmesg.\n",
+> >  		 count))
+> 
+> [Severity: Low]
+> Does removing KERN_WARNING here drop the warning log level on this message?
+> 
+> WARN() prints its banner with pr_warn(), but passes the caller's format
+> string directly to vprintk() via __warn_printk(), __warn(), or
+> __warn_printf() without prepending KERN_WARNING.  Without an explicit
+> prefix, vprintk_store() falls back to default_message_loglevel.
+> 
+> On kernels built with CONFIG_MESSAGE_LOGLEVEL_DEFAULT higher than 4, the
+> leak message is emitted below warning priority and can be filtered from
+> consoles or warning-level log monitors.  If matching unprefixed WARN()
+> callers is intentional, the commit message should describe that change.
+
+hp2:/usr/src/mm> git grep "WARN(.*KERN_WARNING" | wc -l
+19
+
+There's some fun for someone.
 
