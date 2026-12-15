@@ -1,125 +1,92 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7AE38606A31D
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 03:05:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B320D606A336
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 03:05:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EsiOiAxG
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZDSvhfrU
 Received: by kanga.kvack.org (Postfix)
-	id 3E2EF6B05CF; Mon, 14 Dec 2026 22:05:29 -0500 (EST)
+	id C49856B05D1; Mon, 14 Dec 2026 22:05:44 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 3B9656B05D0; Mon, 14 Dec 2026 22:05:29 -0500 (EST)
+	id C1ECF6B05D2; Mon, 14 Dec 2026 22:05:44 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 2F6C26B05D1; Mon, 14 Dec 2026 22:05:29 -0500 (EST)
+	id B5C7F6B05D3; Mon, 14 Dec 2026 22:05:44 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 124166B05CF
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 22:05:29 -0500 (EST)
-Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 8FC3EA022B
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 03:05:28 +0000 (UTC)
-X-FDA: 85544726736.16.03681C3
-Received: from mail-qt1-f174.google.com (mail-qt1-f174.google.com [209.85.160.174])
-	by imf18.hostedemail.com (Postfix) with ESMTP id B85531C000E
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 03:05:26 +0000 (UTC)
-Authentication-Results: imf18.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=EsiOiAxG;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf18.hostedemail.com: domain of ndokutovich@gmail.com designates 209.85.160.174 as permitted sender) smtp.mailfrom=ndokutovich@gmail.com
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 981AB6B05D1
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 22:05:44 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 351461605EF
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 03:05:44 +0000 (UTC)
+X-FDA: 85544727408.12.B513551
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf12.hostedemail.com (Postfix) with ESMTP id 86EF14000E
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 03:05:42 +0000 (UTC)
+Authentication-Results: imf12.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ZDSvhfrU;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf12.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797303926;
-	b=x0pmCUXim/XuCs1MMmdnJsaAMdHAdUspsEXZVidYcRrDskl7iY+AoZ2amkWJaSw8OA/hf7
-	2xYiVy6z1rG2LHHbqEm5g0kg2lJhZOdDmJYqceW5HUbd4hUp08jbS4A76+1a5VKKzBZ1BC
-	v04w3vVSELhEIGyETnSOEv+7JGQv0ZY=
+	t=1797303942;
+	b=J4lAuq+OjM/VL6oW6VdIB0lqpEsP4WE2nAdImIfcfC6nStlhfROc66FqT/ScoVTYxE9P+v
+	6B3AdNcqmFWIvGUMI+VvIGtCixIhjIvT+ppEq/tOt8RqZdaJt1xYj5J0FmUFVSyFJNef3R
+	KVV5EpCSmgvyLiHKpmeA6KhCd3CO9yo=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797303926;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797303942;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=r1MBl2MT1qPzGq3AbwgsqDNc/m4QyfOLSpy4x6xNp4s=;
-	b=x80M1eA3uqJ9NzaGUOkiSgsjfBMZIgucH6lXvckSSS3xJE3vbrJ6LTzEz5EQRFYmyX3SRp
-	sfcBd+YjU2aZQGGZj7Rq5aZnC5BCaahRWDPEK7dhFfnHhUh4Fw60hlfqrkzAks8gShh9a7
-	6b2y4tBr6s50XxBZA9F3G9GT3GWKxuY=
+	bh=/Zd2Xpv93vKukCrtAx08YCR9lraHDqh9s9nBK8od4Qc=;
+	b=qECJ9pHAoxU4Kv9EMg0hMYe/i/gRcF815e+YQu1utLZi5YE+6lSURsYVpFHH+Go91bDAZU
+	fMyvg3jbE1IU+vb9EXkwm2E6xWGzxT44pzICAB22gseuXfIN34dPtaz6h0jlWSnhGEChnq
+	+quBTeHewVb3RLgQrE5vjLSBZ4tS3ZQ=
 ARC-Authentication-Results: i=1;
-	imf18.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=EsiOiAxG;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf18.hostedemail.com: domain of ndokutovich@gmail.com designates 209.85.160.174 as permitted sender) smtp.mailfrom=ndokutovich@gmail.com
-Received: by mail-qt1-f174.google.com with SMTP id d75a77b69052e-55eafee7931so2337681cf.3
-        for <linux-mm@kvack.org>; Mon, 14 Dec 2026 19:05:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797303926; x=1797908726; darn=kvack.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:subject:cc:to:from:message-id:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=r1MBl2MT1qPzGq3AbwgsqDNc/m4QyfOLSpy4x6xNp4s=;
-        b=EsiOiAxGzv9zF3DKWWvdNdO4PRIzieZeGHe5uZQOFlnWhqi7Nvjhb32U2LU3EhxB7S
-         WJcN0aaSy+kX7zq+nHd1+cLtmf0rQ+tta4w2tukZ5SWoBXOd9/rSYBTiEa1GucR8J1ba
-         yDcDFFtzfgh747j0NB0PS4OY5rcmDVPFQCYfYY/r+dRTiljQe+67iCRv4LrNK62U/nSL
-         TOeQCMhOM/Vd+BDzzLN7+2rEZHTy3SupskrkeEU/aP6+dseXHwo/dO0aJLGfZ3lXMyyw
-         kHBvCYArgJjghLBeOCbdDnlAO+CLZqXka8NnvbeMNGoGHFSlRKbFng4kBLWIPOQoBEso
-         NRiw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797303926; x=1797908726;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:subject:cc:to:from:message-id:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=r1MBl2MT1qPzGq3AbwgsqDNc/m4QyfOLSpy4x6xNp4s=;
-        b=RWRIbK8eX/ACShGglK7FsQVJL0ftKwLOL4tNP+ebMDTJcR7HJA2m4xXxmYXQi1hksR
-         X0YoZtrP50ADKwcXgRYkNDMDufyPAiN1wFt4izFhh4jS15IjM89jukTixXsivGcdaBtD
-         QnNEeghc/NHSDEwcRiiSht5fvxrih1i/mvm5dtE2OSibezSVnqnLonWsZPYATkWsoGjG
-         pOwcyCTEefmRO/5Psc42LQq41Kk7XLNhYhAzkGOcS0RroyzTVN6yRyq0TbjTSDZWW8qX
-         mQIqmowf9jhfpSlgsffaCeasp1yAs+P+r+jYPlBRoAH+oN0woZCuI5jqqLfu0Xria3MB
-         gN+g==
-X-Forwarded-Encrypted: i=1; AL+hErGKiUn2594OwCC12pQOqwE1azzsdB9O9GFXF5rCYR2ixxzhNvZpZQhQMw6gSxfyvSged0gbZoY09w==@kvack.org
-X-Gm-Message-State: APuU4Z+O2cNY3UzaiBzwN309tx6LmH75ujJj0Z4nrqMpkdX4IJbb/ZIZ
-	8L0WGru/jYtWg64j3LtzJycG4XLEbJTJsGRWTyJ0hj/pJumXJno8hkpG
-X-Gm-Gg: AZFdTZdy/GfcNMBMSV2DipANjum0WeEGEC/BeOkw+huPVW3AFmYDaMVuNJmwJplGbt/
-	/J5ptUMuU17fL42QEUmk6iObEKNptjQ3rYLIa7tB7CO6yoWIwPAdP6YVyfpLRJD+emTMTQakdpW
-	DLyiKEYEffOzvles5YJ5lHLzkuHq5yhr+qNw/1JTThCuB/HyOtxFSCwKnB+UOajDXj6sa/GCWb+
-	KceNdscnLPZjjX5w/17LSCdedHBYKK8MZZxnfz1TLtgd/Ntmi2qmK+QHG3W3Uk/YGntTTrdJCZl
-	guRhDKjPIsE0tiPUsc6l8zkjcciUvmNJExN0YHqxJhpVyMT1+/84XoxL03IVb7KsWzsEUiq8yQx
-	/NopXZarklsXwxjGVw6c9Ej2vrohiRIvYxffgX0RtJjsRLpGnM9a4b9RPuW0VbNOOAMQ6uFgpmA
-	1uhQDVzCo+RAVfHR7iUmMJu2sm6FwLKKYyDJh9k3DGCVZbxe5AiPJStufVZymB6rzDTVrlayc6S
-	vry3As59YMmClyZrtPj9y5rYDWP16DtajbloDUu+wYXGeRVCegO4mkC+XHXNKDXo3oSEnpL0wLP
-	JosJY5iUoURlMz8vdS9deZQUM4z8g3rz/L/tXM+s0y1grQomBPiFcG5g1BpngZSPhDhEXM1MYEa
-	1CtPcGVIweXlRxIZGSPXmV2G6Xw==
-X-Received: by 2002:a05:622a:191e:b0:535:a5f8:a5c4 with SMTP id d75a77b69052e-55eab5e2adbmr158956861cf.68.1797303925701;
-        Mon, 14 Dec 2026 19:05:25 -0800 (PST)
-Received: from localhost ([138.197.109.108])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924269d64acsm1422976d6.10.2026.12.14.19.05.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 19:05:25 -0800 (PST)
-Date: Tue, 15 Dec 2026 06:05:23 +0300
-Message-ID: <966c1926b1819425381fcc851459e828.ndokutovich@gmail.com>
-From: Nikolai Dokutovich <ndokutovich@gmail.com>
-To: David Hildenbrand <david@kernel.org>, Oscar Salvador <osalvador@suse.de>
-Cc: Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
- linux-cxl@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v2] mm/memory_hotplug: add kernel-doc summary for
- try_offline_node()
-In-Reply-To: <c25c2c76-5d0e-44f3-b29a-4a5da90b3b1b@kernel.org>
-References: <20261212201536.20-1-ndokutovich@gmail.com>
- <c25c2c76-5d0e-44f3-b29a-4a5da90b3b1b@kernel.org>
+	imf12.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ZDSvhfrU;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf12.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id F022961D26;
+	Tue, 15 Dec 2026 03:05:41 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D99A91F01564;
+	Tue, 15 Dec 2026 03:05:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797303941;
+	bh=/Zd2Xpv93vKukCrtAx08YCR9lraHDqh9s9nBK8od4Qc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ZDSvhfrUGABeZUPJiK6MBix50Sd/1prZEWdHqaHpvWigFFh9A0dK7q/UHrbMrSUOl
+	 cWvdDkzoWktMHGc9NX0sk+76fAvddmvLcW8KXwosFjEcMFS0Rg4Zj763jJD3j+QQPM
+	 nFLs8hB44FRGNGstU5nFML+esmLe6z7uUyq0st3qU0ZRQvXPqy9oIeDtKLbVdFF5/5
+	 /LJIR50FwUFuehVmHhOiBKbN/Q8HLQwl0Tf9Jn3lKPfNKswP5HnSBkfxh++YkHd8Ku
+	 wighbVgkNjAz4/XNKifFUW1g1joiI8m+zWS7HmPXSILpPQTWdd+dSFO+droy9QSvps
+	 kILJJ567kuG/A==
+Message-ID: <sashiko-outbox-269886@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/7] libnvdimm: add a discard operation to nd_region
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Sourav Panda" <souravpanda@google.com>, djbw@kernel.org, vishal.l.verma@intel.com, dave.jiang@intel.com, alison.schofield@intel.com, pankaj.gupta.linux@gmail.com, mst@redhat.com, jasowangio@gmail.com, eperezma@redhat.com, viro@zeniv.linux.org.uk, brauner@kernel.org
+Cc: iweiny@kernel.org, jack@suse.cz, xuanzhuo@linux.alibaba.com, shuah@kernel.org, david@kernel.org, nvdimm@lists.linux.dev, linux-cxl@vger.kernel.org, virtualization@lists.linux.dev, linux-mm@kvack.org
+In-Reply-To: <20261214030448.2826328-3-souravpanda@google.com>
+References: <20261214030448.2826328-1-souravpanda@google.com>
+ <20261214030448.2826328-3-souravpanda@google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+Date: Tue, 15 Dec 2026 03:05:40 +0000
 X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Rspamd-Queue-Id: B85531C000E
-X-Stat-Signature: jkkfakyyzqbgscq7tpxidmaoyeyg9ek7
-X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+X-Rspamd-Queue-Id: 86EF14000E
+X-Stat-Signature: d6eo74y4ztzmthtbx1pzfmznxdr5btaa
+X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797303926-637117
-X-HE-Meta: U2FsdGVkX1/+m82rGLBnk59t+HUsUeMRvjfvXsV8Db5fB8yAIJxy4XIOt8UWteXmdwMgbXZ3uD6CBd2eUWfhvZYCV0VfFfAL1Trkh/KXM6Ij6jD8EdwdAeVOFz5gUN5yVi1oa7+Ds80QJHFimwCpsVeH6kPx7DFbQN29iil8xA474kpHLGV0+LMPDkPnc/gqoIlJIOVeUMZO2hwL7wLn2l2ZL3pJOPBBkLH/yGcdOml9hxu0iJWvaZOR09uJSJrdQYBsWZLSpBqRZjhFejsfeOpz80eh2pMJiKSz4pAvv06pnZyIx8Pu1aXH2Xi1dTIRcjee4UatZe8jP+LL9YohdywN8BIcVf7P53hsNuRrLBKm7d6QQ3VW3vIls8F5ciN53GkPakc12yFJLa/Mtrv244Goe6Eccr3Y52LgH0q2VfGv+xpreQEzV4PaabPhNH2nPH+yUDWZpiQJsfCKU5fngtfKxakhLlW+uHgTHJETIcEI+3UiB7OM4cZTdfxoHtrx7HN/IZ7AmznwHIDEgf9wTwqaR2rlPiF1VWVl9lgxm9E4oaUd9XOkGt4lZp12ITud0SIylAqA61RVau0aJfcQANtC1MHXOwuB/JHBDgzyQ4RANT6u4B8I4Zv8QBj8+LrGWHVrwFa4/CL8zhNZCm0UMF9cIvwiN4o7Y7Ww2AwxZBN1WwWjs8QDYf67woC4MTxweGK2zi9Gdu+CD0lacOR5syk29CzMyZL3vxEnzgt1oRacJ1+ZG5kgGqqliC+qCczSVdptGVpT5anTkaN2rIn7j1fDBSBcJ9iroHPUWWp6frIqZ219NGRg5WGrnoBD9AItA4PR7lKQKbnzQThK/zCICMtOzGQWmKP/KtEkHRpLOZLAvW59GItbETNSAr6f0td5Ta5lnk0PHgzeyVcKfBXJjmhBuON4d/H7z6UXtAXpGBlbgQcfvpmAYCSU2amsJZf5TWq0GpiUNePCiNjK31N
- s1YhxDJP
- 3G9TvkiaE3rxpFJC//dOf/5+D1wHZCraZ+Apt50zAfTFuOZ7JHRh81W4O7Fq46/POV8F93ilSt5pQyBTKlxgkgBYOZrDCAe/PEKUnBUremDTpIqJh9Gx4d+Ql/DfClHtcH6dFJ9JhY48qWeEwxVES/pe1XzcBo8kf3VZFQ2mhX/8LtZ5CrqFeI3+q7BCGLlbRkcJPCtE2zSFx9AN+3SYaLeS8fzZTWi/fT7qHKFteE6TZzCZ1uuKEnDqR1gxWFLoIT81NQnkcCzmVUH0LtdZiSMANFu+qIl7NR2k4Jj6nD8KRPURh/7AFVsmgH7uQ+9Rn1xFjDoBke0zA7bmjletqKwlPDqFSWYy7/H8JuHyft9hV587L+ZgTGyE5nHfLv3E6YxXnTDRyd4/uQKhGoqsTYQ5ZqkfcY+60kdr3Mbk8MB+lpgykddMhHPXzTt90JRCgpQr0t+BRhg+wrr1uRuj+psD0F9QtadWIP25sb144VOuq1MU1taJaVPc81X4OIcKarkkGqC5PCEmCLunTst2SD+whByWWptuTBHl0LiLkTLmOMUsyw/eE/wKkkhUG1u8vPwxVGxZyB2x98s2/ayrvMVZVQNcjpwSsf+NtPGAm+i+Ltv85+Yv8UivJie6/Ih+tpg9fjpouD7foa+D3FYsJ9/jc5jliVdWhhytNjhQJ9INnEYOMqJVWofzB6S1UzJlxC7wxg0lJuQio3NTC9h5mX0HCuQE03dD1FumRxTc9oyjEEWgGRtLkE861CipzT/wD0rQa3xEv+IshzBQ=
+X-HE-Tag: 1797303942-75888
+X-HE-Meta: U2FsdGVkX187GxoD7nkUVVs02a+seSvUMA9us9BOadK5WxglfiuNn5P2TsEMLtOs14KIrojCx6WhQGEyJE3Z/cj98Y+f8V3fFSF2yfKzNkisn8s6SYucdGrJ+BLZmRHCLuuegwDiQaLWn22mwoxh19Jl0USteOu8r86pXFBxpN/aDNAx0LW1nz36/G4mmB5+z9F0viGDmNNqJfYo1CvUP7/1TXHw05uL8x2wlWTqWjv0ES/8gzgp57FfahXI78MPdyCrYubF/sDVfqDdtuoamPng9MhJQl4p9YmiOewKY6krUNR72Ki7WAHyQYTkNtg+zYZyzKkJfyh3fF5aQRcL8PMLXFPqCj6scX/TkrDpepsYXmOExG14vRAdvflNrLUcyeZXC8G6YfFhD+P/caiOULMsvzxi676OsoSdCadfX132EDE1Z6UgUAQrKrKIfBUM6UnxPtcuNUGnWgq2jlAk8AC1fwSSlpIKHezV6m5wPkaHOnQ17kQxX39YfQwBjbpSxS12CwlL3S0Z628k57p3W57j/FIERvK3bljN89EpbCLhg6c8/Oql3SLUFTXnWcHylQq/aTCymqm/7Mse9vPIt43SkMVNnEmisDkkyfu3O5EXKcLmpKcSEcvf+FNtlzJmn/RxJbJlnSc3Qo1T5i0obF1Rw6AQpTm6htpOKHddNdVbBD4uCznZFhFMqf7wv8CZ2j4Bsd8SWG9l+CLioqb7qX6clUWnGF8B4PCj0BKZRL4orLeqxcExCiuG1fngVHerBkKNkrO7SJ9rYz4pCrod2sc4aMfmpuHaeoBmKXH8XHNQolzZvsnCJeu/xfjQ9I0w+SJ1mOjDfTZCqysDr8hYNWDjP81/1RTfkdxHgOCBonr1VxbQdOOlnTHcf+DK721VTtWsx4XBDyuasgV5gh8mcykrFV7cqsA/5/Xq1N/VDI3LcXF+cwW4MYk/py841rICB86KTLAe2vy2uTt20FH
+ PEpS1W9j
+ i4I8jldzbT4XkSYNYyMfmdr8n8CYgNXLL9od1EF4DRwVtj439p7fgQ6cCFdmRlB+AsDE6F5JiB+BhiTom58dXLX7JMZsU2xAS/GBloxn9n/jlydtRKLT791ns2VUXVa5mvpNSJbiU7w0k/DVUr10a8W8f91HoO4pTQSTi0FUdiYujygzQ2p3FfHkrvfltLA9XidzhZ1D+yg4elYp9an3V6taBUhmT4Yuu5p/Hc76t1n9Xgs2mFEwucVWF31X5om1rZMAkE34KIvo7eRZvlhex9AJuYq1sKFX95Sq5FpzKpk7oSrWXClm3ccpn+YJuTLwcEaL/ebBMPUL+kEkMcHbk0z30WDGpDbYjR39+uxI+Y7yfiSJ2YWSaDYkhNyFU/BxIS0lLWLaL2KsGWlLpDm5S2r0CqqdXNNOggmOBld5b/ug3j5fMdZONfyWaYymjTtp5uJKpH/8TY/NuFGIsm5SoKC5kpR1iT/4Z7fy9moO45mUgW9FYHscL/YFp1kbHLyncV4h1M74dQwuRcOguai4bl9NeMEqYDFKE5AzLnPJaWqPmmQCccxA0amoIeFWRTxpFldg5WMU++CkywXVzg5s4E7cFcvTZHNVvyPLT67rBvveSFfpi4on/xcOqKlXc5BxpAyHG5Tskgg+gSQEKUR6rXX4z3dfWIXp3+tqeRbT1lapaTkGvoPMfuaSHUOO27u/YXvseqk49aTfzHW4a8Agcu3UszSOpLuFhmBYD2E4TPJjEEMyimz6PtfsjOsugaSubUzXx+jPZEIG8AXtHdV2315YKp2BvhyHkfT7GPmFOoeAMsDC99nx/Se7mfFpp6PvT/tncpu69PEjgZYgu0j1PHBiSPzkSjU+OR0xvnlLBiQpaApckjb9Hu9q3w96V5p+xq++HwyqRig/rh80=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -128,33 +95,86 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-kernel-doc -Wall reports a missing initial short description for
-try_offline_node() (mm/memory_hotplug.c:2249): the comment starts with
-the bare function name and has no "function - description" summary.
-Add one so the generated MM API documentation has a summary for the
-function.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] libnvdimm: unlocked data race and TOCTOU on nd_region->ro in
+  nvdimm_discard()
+--
 
-Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
----
-v2: reword the short description as suggested by David Hildenbrand.
+commit daa9f2828153e1920f49ccd3e19d91e2d21b10d7
+Author: Sourav Panda <souravpanda@google.com>
 
- mm/memory_hotplug.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+libnvdimm: add a discard operation to nd_region
 
-diff --git a/mm/memory_hotplug.c b/mm/memory_hotplug.c
-index b9f02bc6ed0d..b64b0f586343 100644
---- a/mm/memory_hotplug.c
-+++ b/mm/memory_hotplug.c
-@@ -2247,7 +2247,7 @@ static int check_cpu_on_node(int nid)
- }
- 
- /**
-- * try_offline_node
-+ * try_offline_node - offline a node with no present memory and CPUs
-  * @nid: the node ID
-  *
-  * Offline a node if all memory sections and cpus of the node are removed.
--- 
-2.43.0
+This commit adds a discard callback and discard_granularity field to
+nd_region_desc and nd_region, along with the nvdimm_discard() helper to
+validate ranges and invoke the provider's discard callback.
 
+> diff --git a/drivers/nvdimm/region_devs.c b/drivers/nvdimm/region_devs.c
+> index 09842ca681107..f248f1f61010a 100644
+> --- a/drivers/nvdimm/region_devs.c
+> +++ b/drivers/nvdimm/region_devs.c
+
+[ ... ]
+
+> @@ -1173,6 +1178,46 @@ int nvdimm_has_flush(struct nd_region *nd_region)
+
+[ ... ]
+
+> +int nvdimm_discard(struct nd_region *nd_region, const struct range *rang=
+es,
+> +		   unsigned int nr)
+> +{
+> +	struct range region =3D {
+> +		.start =3D nd_region->ndr_start,
+> +		.end =3D nd_region->ndr_start + nd_region->ndr_size - 1,
+> +	};
+> +	u64 gran =3D nd_region->discard_granularity;
+> +	unsigned int i;
+> +
+> +	if (!nd_region->discard)
+> +		return -EOPNOTSUPP;
+> +	if (nd_region->ro)
+> +		return -EPERM;
+> +	if (!nr || nr > ND_DISCARD_MAX_RANGES || !nd_region->ndr_size)
+> +		return -EINVAL;
+> +	for (i =3D 0; i < nr; i++) {
+> +		const struct range *r =3D &ranges[i];
+> +
+> +		if (r->start > r->end || !range_contains(&region, r) ||
+> +		    !IS_ALIGNED(r->start - region.start, gran) ||
+> +		    !IS_ALIGNED(range_len(r), gran))
+> +			return -EINVAL;
+> +	}
+> +
+> +	return nd_region->discard(nd_region, ranges, nr);
+
+[Severity: Medium]
+Can nvdimm_discard() race with read_only_store() and discard ranges on a
+read-only region?
+
+CPU0                                 CPU1
+nvdimm_discard()
+  if (nd_region->ro) /* 0 */
+  ...
+                                     read_only_store()
+                                       nd_region->ro =3D 1
+                                       device_for_each_child(...,
+                                         revalidate_read_only)
+                                       return len
+  nd_region->discard(...)  <-- discards read-only region
+
+read_only_store() updates nd_region->ro and notifies children without
+synchronizing against active nvdimm_discard() calls.  Because
+dax_pmem_driver does not implement a notify callback for
+NVDIMM_REVALIDATE_REGION, nvdimm_discard() is the only read-only gate for
+device-dax discards, so an in-flight discard can still zero backing storage
+after sysfs marks the region read-only and returns success.
+
+The plain unlocked load of nd_region->ro here and plain store in
+read_only_store() are also a data race.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214030448.2826=
+328-1-souravpanda@google.com?part=3D2
 
