@@ -1,112 +1,97 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B84CE606A31D
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 06:17:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 35B82606A31F
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 06:36:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hbUYHu+H
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=No9Lkh61
 Received: by kanga.kvack.org (Postfix)
-	id A2C446B05B2; Tue, 15 Dec 2026 01:17:09 -0500 (EST)
+	id 2B72B6B00EF; Tue, 15 Dec 2026 01:36:58 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 9DE2E6B05B3; Tue, 15 Dec 2026 01:17:09 -0500 (EST)
+	id 268926B05B1; Tue, 15 Dec 2026 01:36:58 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 8A5306B05B4; Tue, 15 Dec 2026 01:17:09 -0500 (EST)
+	id 156DF6B05B2; Tue, 15 Dec 2026 01:36:58 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 5A77B6B05B2
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 01:17:09 -0500 (EST)
-Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id ACA14C0E27
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 06:17:08 +0000 (UTC)
-X-FDA: 85545209736.26.7D2DA8D
-Received: from mta0.migadu.com (out-215.mta0.migadu.com [91.218.175.215])
-	by imf03.hostedemail.com (Postfix) with ESMTP id 7B40820005
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 06:17:06 +0000 (UTC)
-Authentication-Results: imf03.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=hbUYHu+H;
-	spf=pass (imf03.hostedemail.com: domain of muchun.song@linux.dev designates 91.218.175.215 as permitted sender) smtp.mailfrom=muchun.song@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 995A56B00EF
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 01:36:57 -0500 (EST)
+Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 2BA07A80F4
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 06:36:57 +0000 (UTC)
+X-FDA: 85545259674.03.21FFDB4
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by imf24.hostedemail.com (Postfix) with ESMTP id 27654180002
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 06:36:54 +0000 (UTC)
+Authentication-Results: imf24.hostedemail.com;
+	dkim=pass header.d=arm.com header.s=foss header.b=No9Lkh61;
+	spf=pass (imf24.hostedemail.com: domain of anshuman.khandual@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=anshuman.khandual@arm.com;
+	dmarc=pass (policy=none) header.from=arm.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797315427;
-	b=C8Iy9NTCkULxdy3eBaehfoEKTol8O+W9RXf7h+qw49CcgzcmWpW6BB1ARTCv2KfIHo7RYv
-	mQ5weIBEnJpGFxLiMGng2QxRaSSqInX4aXz29kOWzDNJU/f3v8REZAuh5hDx8dANe3+o7o
-	YxNscIGjacY8SiQWVHyKsn5+WIXJW44=
+	t=1797316615;
+	b=hKtWdyPmYptdGOlp/j9PruDqPp0ZWBTqYZo1QISb9dwjpMg2lU3VkxSzt6zEdhsPyJUaxa
+	eufyL788+dCIoxDLDf+AHqbEdIIFKcNYjOKwu+8mH3a1oJsj9oURgL748WUw5i9CJrNwjL
+	7bRzgIadbNw2ghpYhBtjI1Wwrag2u+M=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797315427;
+	s=arc-20220608; t=1797316615;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=43nBZIsN1ZTHRfLcyZd8JuQ67AyfJ78p0hblBGGjsN0=;
-	b=IvpTEOZ+ChnOrqFzx4dkS1n+BWba1K0ETTzi/042k6jClgqZWnDqgyMbGaumlvYw9RXj14
-	NQDBLKgn6NotIyul4FopYeg7ix3qx95Eeyo7/Hg7E48s/+09xW1gTQpgB9uQN08v48FBEP
-	Y1Oi/yioerj04P7pTEnWdq3W+J3duXw=
+	bh=hlREFEL3JP+J/i58KbdKD8oOdMuAjItYdatcIvzuR+A=;
+	b=GPDq6KEt+KmkLU1paykO2s/WOSJkFyhMWqz/umUo1pzgf601ZTc6zeT+k3GgziLK5BEcrq
+	dPPFqEpptHC75FzKffCegGyBs9zax1d+3XVtsg4rxnZiBvjn6Kxv1levC2o9cAs6yVf3MJ
+	aaehc6dN/qJqG5M/plbBxZu8Ut7c2Rw=
 ARC-Authentication-Results: i=1;
-	imf03.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=hbUYHu+H;
-	spf=pass (imf03.hostedemail.com: domain of muchun.song@linux.dev designates 91.218.175.215 as permitted sender) smtp.mailfrom=muchun.song@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=43nBZIsN1ZTHRfLcyZd8JuQ67AyfJ78p0hblBGGjsN0=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797315422; v=1; x=1797920222;
- b=hbUYHu+H9FQ+6ereg0vvVVqCILjbpPBr/orzlR3jykGNMdkijq3JgA4RL+7TfmdMYbEeF80K
- gRvhXwiLFbt6vb3x0klkSZEOl9c3pQLz/6DR6hUDdUzYxmNyEbMpbWXNQ75ZWZdJH/z6m2suqD+
- AQD4ZY0frJGpT43PXLCzORVo=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 760f51d0004b8bf3;
-	Tue, 15 Dec 2026 06:17:01 +0000
-X-Mizu-Trace-ID: 760f51d0004b8bf3
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=utf-8
+	imf24.hostedemail.com;
+	dkim=pass header.d=arm.com header.s=foss header.b=No9Lkh61;
+	spf=pass (imf24.hostedemail.com: domain of anshuman.khandual@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=anshuman.khandual@arm.com;
+	dmarc=pass (policy=none) header.from=arm.com
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 3EF641477;
+	Mon, 14 Dec 2026 22:36:51 -0800 (PST)
+Received: from localhost (a085714.arm.com [10.164.19.28])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 30C153F86F;
+	Mon, 14 Dec 2026 22:36:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797316613; bh=L3lOemFSr00hGnRb1l2hjdeUtbtSz+gAiqoS2tOwVfU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=No9Lkh61vfe3OuXXPjvgDXD/7sXZsKuocUyoF4rimHcwRIUPJLtg/jGktJLtWc32p
+	 yO5RooduJtfcZAhhFp/Nwgq+PFE2g6xE04MbW/KQp6H4ECtRyq/AsO88DfNCyUBN1F
+	 ONZufdEuXpGdB6drLU82eRYomuUZFuIc9tt9joDQ=
+Date: Tue, 15 Dec 2026 12:06:50 +0530
+From: Anshuman Khandual <anshuman.khandual@arm.com>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Ryan Roberts <ryan.roberts@arm.com>, 
+	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, Nick Piggin <npiggin@gmail.com>, 
+	Peter Zijlstra <peterz@infradead.org>, "Liam R. Howlett" <liam@infradead.org>, 
+	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+	Lorenzo Stoakes <ljs@kernel.org>, Dev Jain <dev.jain@arm.com>, Linu Cherian <linu.cherian@arm.com>, 
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mm@kvack.org, 
+	stable@vger.kernel.org
+Subject: Re: [PATCH v1 01/14] mm/migrate_device: flush the TLB before
+ dropping the PTL to split a folio
+Message-ID: <h6dxp2m6532vm4kzhvmxubwp4krpqwzb4svkyv6beqm56gbvyp@luki2ddizdi6>
+References: <20261214164156.176202-1-ryan.roberts@arm.com>
+ <20261214164156.176202-2-ryan.roberts@arm.com>
+ <7f872029-9f2c-482c-9848-3146f5aafe8c@kernel.org>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH v5 00/18] Another attempt at HVO support on arm64
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <CADrL8HWV5TnZEa8BDNKS5eU-Frx8Wm+dO6iHCp2+LRTA=K+KpQ@mail.gmail.com>
-Date: Tue, 15 Dec 2026 14:16:47 +0800
-Cc: Muchun Song <muchun.song@linux.dev>,
- Will Deacon <will@kernel.org>,
- Catalin Marinas <catalin.marinas@arm.com>,
- Oscar Salvador <osalvador@suse.de>,
- Andrew Morton <akpm@linux-foundation.org>,
- Kefeng Wang <wangkefeng.wang@huawei.com>,
- Nikos Nikoleris <nikos.nikoleris@arm.com>,
- Linu Cherian <linu.cherian@arm.com>,
- Mark Rutland <mark.rutland@arm.com>,
- David Hildenbrand <david@kernel.org>,
- Ryan Roberts <ryan.roberts@arm.com>,
- Nanyong Sun <sunnanyong@huawei.com>,
- Yu Zhao <yuzhao@google.com>,
- Frank van der Linden <fvdl@google.com>,
- David Rientjes <rientjes@google.com>,
- linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org,
- linux-mm@kvack.org
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <80ECD6C5-1B8F-4E4D-B83B-4118444A80D5@linux.dev>
-References: <20261210032427.1373164-1-jthoughton@google.com>
- <92036D1B-FCE1-4DDC-A775-50CFD9831899@linux.dev>
- <1EA16D12-B744-401A-9DEF-20FD36B8CF53@linux.dev>
- <CADrL8HWK=tHZqZb034eOYas4DEV+PRczeW0bZN2thgg262GcUQ@mail.gmail.com>
- <AD346DF6-403E-42EB-A4ED-1AB11DD5C182@linux.dev>
- <CADrL8HWV5TnZEa8BDNKS5eU-Frx8Wm+dO6iHCp2+LRTA=K+KpQ@mail.gmail.com>
-To: James Houghton <jthoughton@google.com>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 7B40820005
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <7f872029-9f2c-482c-9848-3146f5aafe8c@kernel.org>
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 27654180002
 X-Rspam-User:
-X-Stat-Signature: x8dngssjphgg47qb59omq4kxq4ikur6m
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Stat-Signature: 4aspkaqzm76hieu6now3gcwdgdndi3of
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797315426-214465
-X-HE-Meta: U2FsdGVkX1+ViBssMUG/akxeu44ekG7cdm4O19bk9TK/dXX7wEbh23h2dfLhOV/6L4r5o5Et99W02/qrSOcd4invux+gVuGkQimKgFxS7cW+vyqxJ1PhYXZYgvuLKWbuvRLm0TBm4gBzuARGjf2GeJVPzJTodiN8mKszco9/p2jFQcSiifGELJpfHMplcfA6j3QTLi4wjvNH+qL67cXqOjMA4fhU3EQGYS/9xtip4yYpCa8aftvXTiAr0iPn5zq8ThuNzSmyxgoxRKDgoW1iIx0y6RGlu3pZCcMpbRRUVfDKBOcbSux7TPGJ7aopcBXqP50qVfgDodOafggEFzRn0i2UyRX5ye9rXWRvBvU4I96lJebtmCvElO6btVyU/LjZEZntf2Ywwo3LBvS+iOIoYzo/vTWbkEcOszomFXV7pu4+IQa9u5BqxXOj1tu/fUah2WKJKpX6Kzd7zeO3nrIHImufxMueJiIl2hJ0Hahc+cLlU0MEIX5N7+ziHkBQwf2+dQ+CHmIZMQrTK0zG/8RqtCvsnPX57hyyQ1grNy/vtxvvetI8F7WAtWaRxLwujuUV6oHRcz3mdP5drEawA6ghtAbchc9NLfzplYWch0lUlYYRpj0bN5XtvgTsDi4HAWvplh6dsQ9ueDmXhtdV2AoBl+XiN1yYKcQChdVheqZsRBNQ5Eo98I+0RI0wNlHDYnZTAe7t+xe2X0Cdp/2yhdkFGsENnIe1Y46rdqpXQ2WgaC4FIArFgj/99q+S1cANEWqDAMlFyALwXCz736Rl8ulZLHeRlhhtUYWzjYoLtIPhLa3zSWJvDmINO26Z2zwb88rlOiauN7fjffiBBru8lQ6l+BiNem6/73nP2cH9gHvFYU3DBGVLeHtBhaJGNzRLN35EWsmDHIKhd6RHU5l470sLOax+yS41EQjCYEm434vwHj6TNb5C+2LQxPVoMd8uWl4EzmsQWFtYx/m20LSxe9k
- F0pt1OK+
- WNnWzdyxyniIfeFpcQACewjzbuB9lZVu1+bqrGn53jrYZ0udHsS5FVr1sCFnuj0v5T7E5QaomMHOZ5Evxgi0HogQsIN1PSGMKbIaE+72tLTcbW8XHvL+QbwHxM+erbtL7IKjx5mUTcm8z8jfED3AYQEunrCtRgbnmJCqNzwhUHySlo5HQ/ynmbn9m33qfm/bOZybXHWqUEiUQF5gwum24JW4c1R8HLB/IRu89PAejcshsLmzoE8EzB/piLQRN5jN4ON7A2waXybP443JfZBkOsz985RuMlBIAiwnrw6v3gFLQ/PiS+H6GpC7lS872JnRn7YrxEOzGWX2cqHLqMwDZgrZA2ez1UP4BsNst4GARrbLvNwgpj7/H5xQiqXsdCvbKbuw3A8yLIIqMQFwzmNyh8+H8X9TpZ+ahnxkKQ/ez9vSnWIeeJnu9yBkbaxm+ZRg5UEBMUdELLJtpF3QsPZ9i2xKPR+7akGRsc9JZ6H2LZZ7mPMN9K8n8PyrsnQ==
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1797316614-339975
+X-HE-Meta: U2FsdGVkX1+p32IiKFGizQ1ihHwva7QhKyebEz42c8UWXcccV8qiejmwO937sNCkzem3EnGL3bStWc14Ac3VdPoADVZLIaQCK2JrrGDHILBEgWZTkDlYGY6Hbft8XAYMg+qAq/96hXISJGknqg1InmX1+XCv+mXLs5mGtsYiye1QAmfS6h6dfXWrTJv78WE6ZjorKEziLUsa/zrqiEvo7Zfqt8vzo0LfGyVL7a3IET5nIphfe6wDoXWu4dPmInJKUaLwIUtpgLwTy62endAr/dStR7OhI4+t+ZmeUwamPGzxle4yl+bEp/xvhJKrAbPhh+uwkfoMbgnQjdXMGt11TOza051E4CZUYGzvxPgZPRPRMuufwn4srUAIUVF7YzzlSgdyWRi08CH66iHZs221ApFGBaOTH4ecfZtZx/vWp7T/ZL2kgFyQRaU/iO/7Rkedf6678GHKGfUqZH0hLUBSW85biQ9Fmqyc3sfgmHnFIUnF4VP8ggcjBvIDesPpwnKGPKHx1pIZQMLrEgY+SSEHGOjjs0rUZHd6jA1Qw9XEULSQNwl6kXbbcjRzkb3ZrrUoIxKU/7rwiuJS+WBaZ9pHbf3sLDuJnUQ17qMAtvVM/MAeAFfwZS74SUnnCpDk7o1MCJjqExavNer6IhI6sMTwfRnktsfE4R2beyRBrTOUdrdj4nqeH+FJyH7D0pWHnRVFsauptPMvk5dgiBF7IuqhDPVyDLrIMXH+/qs21FGnFtFY32BxUW+oYfpg9XdLQZVf9MG7OKKG6GGyGyUfA7MXHn8rmVF4INN7s8C4vV050gz3TvmiWHToTq3ISQiXn31qFEHAPEbW6Y5IC3eYO+xQOzmKpmjc4wni5zNl08S8illCp7zpvb026P3zjgh3dDusy9GJ1JddvUygGggVh/kqsm6rDQjVsT6uyUDpMwIp9x5IDDEex6m53QS+g2NRiJg2i3L9hl19GmiwPK+tCla
+ yCXbV0Co
+ UFlx/oeYa5Yl92ABwvqT1Ra+YF/DAbK3XisBf3+vcIdcfg7fF8/sO7/2oI7HnxuT78MqZaoh+zJj3w5UlREsVo55d1KSmtcJSxVf9aQ9G/GVs2OMOqcmpn65D2UU0LTUUFpxz1pURNDSd/E8Ky8rRaUw0LwkTur7TeWbvsGg0KFtc66YXntbJLftLxOy2SMaRPafd7sF5icol6I8/9txA7mW0DYrXH59AzZb3lGPZ0bWw2kvJYxg+/oNnuNfz05ofFL97Qyb70FDZ8jy37Ly7xx9PJrURs405wP2SN3ILCf5kiYZYEOSqDEpi7IHP6DbrUPOyrX/A5zXeAeTZTaxqZaf8EkuWVYJuHD/lE/TwAsKC7fwYKwL+tTwyhH4I3sGQtIeiGyqFeEiHP1C7t+kwkAGVfanh9Yc5hV5CSPb3VgStvys3Dl5JNpp3OKwFPUHugPdtXeNZTclp3jOhVkwbn5Az6ToSMWlTE+dAnMDAxRbFExyZATkoqgVxR0jfnksqlltsU1GZPVRZjxTak7tTZ+xNpSmX5l6I+6qP+pBH37h3SXPQUB+3owUtIwPEhTGdqDjjdhZzNCVtm1h3r3ACpnkOgJMYFn9Nj7kPhs1tPCdZEdjCcOGJri3ktZxVgkEloBFf
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -115,187 +100,111 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Mon, Dec 14, 2026 at 10:38:47PM +0100, David Hildenbrand (Arm) wrote:
+> On 12/14/26 17:41, Ryan Roberts wrote:
+> > migrate_vma_collect_pmd() replaces present PTEs with migration entries
+> > and batches the TLB flush across the PTEs it collects. Normally it
+> > flushes before releasing the page-table lock. If the walk encounters a
+> > large folio, however, it drops the lock to split that folio while a
+> > flush for earlier PTEs can still be outstanding.
+> > 
+> > A concurrent zap can clear one of those migration entries without
+> > waiting for the locked source folio. Since the entry is non-present,
+> > clearing it does not itself require a TLB flush. A subsequent fault can
+> > then map a different page at the same address while another CPU can
+> > still read from the old page through its cached translation. This
+> > effectively breaks coherency and applies to at least x86 and arm64,
+> > (presumably all architectures are affected). Additionally, on arm64,
+> > installing the new mapping can also violate the architecture's
+> > break-before-make requirements.
+> > 
+> > Flush the collected range under the PTL before dropping it in either
+> > split path, as the normal exit already does. This ensures that a zap
+> > taking the same lock can remove a migration entry only after the old
+> > translation has been invalidated. On retry, start a new batch at the
+> > address of the folio that required splitting.
+> > 
+> > CPU 0 (device migration)   CPU 1 (same mm)          CPU 2 (same mm)
+> > ========================   ======================   ====================
+> >                                                     VA -> A cached
+> > migrate_vma_collect_pmd()
+> >   Replace PTE for A with
+> >   a migration entry.
+> >   Drop PTL to split a
+> >   later folio. TLB flush
+> >   for VA still pending.
+> >                            madvise(MADV_DONTNEED)
+> >                              zap_nonpresent_ptes()
+> >                              Clear migration entry.
+> >                            Subsequent access faults:
+> >                              do_anonymous_page()
+> >                              Map VA -> B.
+> >                                                     Load VA using stale
+> >                                                     translation VA -> A.
+> >   Flush collected range.
+> > 
+> > Fixes: 022a12deda53 ("mm/migrate_device: handle partially mapped folios during collection")
+> > Cc: <stable@vger.kernel.org>
+> > Signed-off-by: Ryan Roberts <ryan.roberts@arm.com>
+> > ---
+> >  mm/migrate_device.c | 28 ++++++++++++----------------
+> >  1 file changed, 12 insertions(+), 16 deletions(-)
+> > 
+> > diff --git a/mm/migrate_device.c b/mm/migrate_device.c
+> > index c2c5dbe603d8..dd03f6a6f667 100644
+> > --- a/mm/migrate_device.c
+> > +++ b/mm/migrate_device.c
+> > @@ -256,18 +256,16 @@ static int migrate_vma_collect_pmd(pmd_t *pmdp,
+> >  
+> >  		if (ret == -EAGAIN)
+> >  			goto again;
+> > -		if (ret == 0) {
+> > -			if (unmapped)
+> > -				flush_tlb_range(walk->vma, start, end);
+> > +		if (ret == 0)
+> >  			return 0;
+> > -		}
+> >  	}
+> >  
+> > -	ptep = pte_offset_map_lock(mm, pmdp, start, &ptl);
+> > +	ptep = pte_offset_map_lock(mm, pmdp, addr, &ptl);
+> >  	if (!ptep)
+> >  		goto again;
+> >  	lazy_mmu_mode_enable();
+> > -	ptep += (addr - start) / PAGE_SIZE;
+> > +	start = addr;
+> > +	unmapped = 0;
+> >  
+> >  	for (; addr < end; addr += PAGE_SIZE, ptep++) {
+> >  		struct dev_pagemap *pgmap;
+> > @@ -312,16 +310,15 @@ static int migrate_vma_collect_pmd(pmd_t *pmdp,
+> >  				if (folio != fault_folio)
+> >  					folio_get(folio);
+> >  				lazy_mmu_mode_disable();
+> 
+> I have a very similar fix pending here. I don't have the hung above.
+> 
+> In my variant, I set "unmapped = 0;" whenever we flushed the TLB, so we can skip
+> the flush_tlb_range() later.
+> 
+> > +				/* A zap and refault can replace our entries after unlock. */
+> 
+> And here (and below) I have:
+> 
+> +                               /*
+> +                                * Once we drop the PTL, the migration entries
+> +                                * can get zapped without a TLB flush.
+> +                                */
+> 
+> (I think this is clearer)
 
+Seems like migrate_vma_collect_pmd() probably should be factorized into
+some helpers along with some comments in order to make these TLB flush,
+pgtable unlock ordering requirement bit more evident ?
 
-> On Dec 14, 2026, at 22:26, James Houghton <jthoughton@google.com> =
-wrote:
->=20
-> On Sat, Dec 12, 2026 at 4:45=E2=80=AFAM Muchun Song =
-<muchun.song@linux.dev> wrote:
->>> On Dec 12, 2026, at 00:16, James Houghton <jthoughton@google.com> =
-wrote:
->>>=20
->>> On Fri, Dec 11, 2026 at 7:02=E2=80=AFAM Muchun Song =
-<muchun.song@linux.dev> wrote:
->>>>> On Dec 11, 2026, at 17:08, Muchun Song <muchun.song@linux.dev> =
-wrote:
->>>>> Hi James,
->>>>>=20
->>>>> I've been going through the v5 series and would like to propose a =
-different
->>>>> alternative for the boot-time decision on arm64. The idea is to =
-decide
->>>>> once, from the boot CPU, whether HVO can be used, and to let the =
-existing
->>>>> section-based vmemmap optimization optimize bootmem gigantic pages =
-instead
->>>>> of optimizing them later with the per-folio path.
->>>>>=20
->>>>> Current structure:
->>>>>=20
->>>>> v5 disables the section-based optimization in arm64's
->>>>> vmemmap_populate() because arch_supports_vmemmap_remap() is only =
-known
->>>>> after the cpufeature framework is initialized, which is after the =
-vmemmap
->>>>> has been populated. Bootmem gigantic pages are then optimized in
->>>>> gather_bootmem_prealloc() with the per-folio path, which requires =
-the
->>>>> dynamic "false early, true later" hook contract and the
->>>>> skip-already-optimized logic in hugetlb_vmemmap_optimize_folios().
->>>>>=20
->>>>> The BBM-through-AF capability is =
-ARM64_CPUCAP_EARLY_LOCAL_CPU_FEATURE, so
->>>>> a boot-time secondary CPU that lacks the feature clears the =
-capability and
->>>>> HVO is disabled; only CPUs onlined after the capabilities are =
-finalized are
->>>>> rejected.
->>>>>=20
->>>>> Proposed alternative
->>>>>=20
->>>>> - In setup_arch(), after parse_early_param() and before
->>>>> mm_core_init_early(), check the boot CPU's raw feature registers:
->>>>> ID_AA64MMFR1_EL1.HAFDBS >=3D AF, BBML3, CONFIG_ARM64_HW_AFDBM, and
->>>>> whether HVO was requested with hugetlb_free_vmemmap=3D.
->>>>>=20
->>>>> - Store the result in a stable vmemmap_remap_supported flag;
->>>>> arch_supports_vmemmap_remap() returns it.
->>>>>=20
->>>>> - If true, hugetlb_vmemmap_optimize_bootmem_page() records the =
-section
->>>>> compound order and the generic section-based path maps bootmem =
-gigantic
->>>>> pages to the shared tail page while the vmemmap is being =
-populated.
->>>>> There is no late per-folio optimization for bootmem, so the =
-"Optimize
->>>>> bootmem folios that were not pre-HVOed" patch and the skip logic =
-in
->>>>> hugetlb_vmemmap_optimize_folios() go away.
->>>>>=20
->>>>> - Model BBM-through-AF as ARM64_CPUCAP_BOOT_CPU_FEATURE: the boot =
-CPU
->>>>> decides, and any secondary CPU that lacks HW AF/BBML3 is rejected. =
-If
->>>>> HVO is off, or the boot CPU lacks the feature, the capability is =
-not
->>>>> enabled and no CPU is penalized.
->>>>>=20
->>>>> - arm64's vmemmap_populate() no longer calls
->>>>> section_vmemmap_optimization_disable(); it is identical to the =
-base.
->>>>> Altmap-backed vmemmap is still disabled by the generic
->>>>> __populate_section_memmap().
->>>>>=20
->>>>> - Device DAX does not need in-place remapping, so the hook is
->>>>> HVO-specific and does not gate DAX's section-based optimization.
->>>>> arm64's vmemmap_free() already drops the per-PTE references to the
->>>>> shared tail page with __free_pages(), so the teardown works.
->>>>>=20
->>>>> Open questions
->>>>>=20
->>>>> - Is rejecting a secondary CPU that lacks HW AF/BBML3 acceptable =
-when
->>>>> HVO is enabled at boot?
->>>>>=20
->>>>> This is the main policy question. I think rejecting the CPU is =
-acceptable
->>>>> because HVO is a boot-time opt-in, and the sysctl is read-only; =
-the user
->>>>> can boot with removing hugetlb_free_vmemmap to keep all CPUs. The =
-kernel
->>>>> should log the conflict clearly. The trade-off is explicit: =
-current keeps
->>>>> the CPU and gives up pre-HVO; this proposal keeps pre-HVO and =
-rejects the
->>>>> CPU. The benefit is that the section-based path never allocates =
-the tail
->>>>> vmemmap pages of bootmem gigantic pages (the late path allocates =
-them and
->>>>> frees them at gather time), which lowers the boot-time memory peak =
-and
->>>>> leaves more memory available for gigantic huge page reservations; =
-it also
->>>>> drops the late per-folio path and the dynamic hook.
->>>>>=20
->>>>> What is your thoughts?
->>>=20
->>> Muchun, thank you!! I really like this suggestion. I've applied your
->>> diff (with a few tweaks).
->>>=20
->>>> If we also make CONFIG_HUGETLB_PAGE_OPTIMIZE_VMEMMAP_DEFAULT_ON =
-unavailable
->>>> on architectures that select =
-ARCH_HUGETLB_VMEMMAP_OPTIMIZATION_SYSCTL_RO, the
->>>> policy handling becomes simpler: HVO can then only be enabled =
-explicitly with
->>>> hugetlb_free_vmemmap=3Don, so the arm64 early_param handler can set =
-the vmemmap-remap
->>>> support flag directly from the parsed value and the boot CPU's raw =
-feature
->>>> registers, without a separate init step after parse_early_param(). =
-That also
->>>> makes the CPU-rejection policy an explicit opt-in: it only applies =
-when the
->>>> user has asked for HVO.
->>>>=20
->>>> This seems like a natural fit for the boot-time-only model; I'd be =
-interested in
->>>> whether you think it's worth folding into the series.
->>>=20
->>> Selfishly, I'd rather keep DEFAULT_ON available. It's easier for
->>> me/Google to enable this in our production fleet (where we know =
-there
->>> won't be mismatched HW AF support) this way.
->>=20
->> We still need to configure the number of hugepages via the command =
-line, right?
->> Why can't we just add hugetlb_free_vmemmap=3Don to enable HVO while =
-we're at it?
->> DEFAULT_ON only saves that one token.
->=20
-> Right, but it means I'll have to go and change the command line
-> configurations we have in the fleet (or carry a downstream patch). A
-> minor inconvenience, heh.
->=20
->>=20
->> Moreover, regarding DEFAULT_ON: I don't think most distributions will =
-enable it.
->> Since it only makes sense when the user already knows the hardware =
-supports HW AF,
->> DEFAULT_ON seems tailored for customized/private kernels rather than =
-general-purpose
->> distribution kernels.
->>=20
->>>=20
->>> How about this: I'll make DEFAULT_ON `depends on
->>> !ARCH_HUGETLB_VMEMMAP_OPTIMIZATION_SYSCTL_RO || EXPERT` (with a =
-small
->>> comment). Does that sound reasonable to you?
->>=20
->> Therefore, I'm not convinced this change is beneficial.
->=20
-> I'll just get rid of DEFAULT_ON for
-> ARCH_HUGETLB_VMEMMAP_OPTIMIZATION_SYSCTL_RO, that's fine.
-
-Sounds good to me. Happy holidays.
-
->=20
-> Thanks Muchun! I'll most likely post v6 in early January, and I'll be
-> a little slow responding to your feedback if you have some more.
->=20
-> James
-
-
+> 
+> -- 
+> Cheers,
+> 
+> David
 
