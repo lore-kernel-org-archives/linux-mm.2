@@ -1,82 +1,81 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0A2C4606A326
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 19:00:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A38AF606A31D
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 19:02:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hravz4zb
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jmFOHQ4B
 Received: by kanga.kvack.org (Postfix)
-	id E689B6B05B2; Tue, 15 Dec 2026 14:00:18 -0500 (EST)
+	id AC4356B05B3; Tue, 15 Dec 2026 14:02:32 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id DF15F6B05B3; Tue, 15 Dec 2026 14:00:18 -0500 (EST)
+	id A4D926B05B4; Tue, 15 Dec 2026 14:02:32 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C6AC26B05B4; Tue, 15 Dec 2026 14:00:18 -0500 (EST)
+	id 93CED6B05B5; Tue, 15 Dec 2026 14:02:32 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 92E946B05B2
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 14:00:18 -0500 (EST)
-Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 0F62E160417
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 19:00:18 +0000 (UTC)
-X-FDA: 85547132916.03.1F10372
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 669716B05B3
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 14:02:32 -0500 (EST)
+Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id C4BF6A0A32
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 19:02:31 +0000 (UTC)
+X-FDA: 85547138502.09.6F8EED3
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf25.hostedemail.com (Postfix) with ESMTP id 3A0D1A0014
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 19:00:16 +0000 (UTC)
-Authentication-Results: imf25.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Hravz4zb;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf25.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+	by imf27.hostedemail.com (Postfix) with ESMTP id D328F40011
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 19:02:29 +0000 (UTC)
+Authentication-Results: imf27.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=jmFOHQ4B;
+	spf=pass (imf27.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797361216;
-	b=hJkhz5EOhSszTWTLLinrzO6YGJsYvfHlwg8O9vNDxMe89dKUPcsv8i5YmzXleFh5ozJ4c8
-	hxaBTKXe5g6Jb+wtulTUWIIM40IJkcch6CEQGKoGTunTZONjBtHEE6shbucyp7+RkYRtCg
-	eDh+KBRn795WrAeIu3DXtE/ogygULn4=
+	t=1797361350;
+	b=x1jyQOo947U8i4qBEF4n4gslDcwWpCVRQMZuPTw9NBdYlV7oiS5Pphy8bLnn+5mTyD5jTX
+	j4bnm8YnVKHX+v95hY/j/VyqI/bhi2fQwgN/WvwNRVlcbNnJjEyLjC+L+RXqEtEwRdBF7j
+	WLDao04vIgT/EHfDGZpcTuMUjA2i49c=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797361216;
+	s=arc-20220608; t=1797361350;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Jn6GHP3VXSJ/VdFVXo3eSc6Q9kKsrnhsUWWcUfXuQzM=;
-	b=E6uyFGHjz0wBrFmJVyQ0g+lzkDOlWCvjIO9DfzCE0SPNdyfdga6rLhH0osi5ANlUp9y8DL
-	UYRK1sS+zXgpe56TSuPb3I0WPzyckcomH2BV1wRp+OBcFt4tQqvizpl6f8qH6CPY3Wt+oS
-	Z8qFZlTeYAxJwAfdW4MpzsgSRd0y66s=
+	bh=mBa/UmdN/UKkC1rMT8zSZpqYycca7qOEUmeiAMhyfwU=;
+	b=UJNdouVfhF+Hzf2Ypx9AeXfBBs1uAKr/jwBVIzPviFWBuG+szFkMo/k6QSmZCE8x3ultJL
+	iOnILr8XtlIKehB0Ey+EruLhPcoDTAGTEFuumpraqzlpqB4d4Vlc/I5ENbxabFldgkzv2K
+	oMioSxzuqKXCtn/A2D5IvVou6vvySN8=
 ARC-Authentication-Results: i=1;
-	imf25.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Hravz4zb;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf25.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+	imf27.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=jmFOHQ4B;
+	spf=pass (imf27.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 0CD8A41936;
-	Tue, 15 Dec 2026 19:00:15 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 618AB1F00936;
-	Tue, 15 Dec 2026 19:00:11 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id F085240020;
+	Tue, 15 Dec 2026 19:02:28 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67CD01F00936;
+	Tue, 15 Dec 2026 19:02:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797361214;
-	bh=Jn6GHP3VXSJ/VdFVXo3eSc6Q9kKsrnhsUWWcUfXuQzM=;
+	s=k20260515; t=1797361348;
+	bh=mBa/UmdN/UKkC1rMT8zSZpqYycca7qOEUmeiAMhyfwU=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Hravz4zbpy1GBDnAi3HY4H0fQ9v54QpJPf6ia630JKFl1MQPJ9L1wn5gIH8KdbtNb
-	 FNbCLM2GmvZZBGzMrb5VHlk5IXuN32lxzMtUKnvdMdK4VaJ8EHSKMh8HGrRjusZU2E
-	 88A6KA3HmSGD1V1RTMLobbJajCaECvKc18DIav8IWXzP50/CuxXhSVhZJl7uB/ZwSF
-	 IYRmBQzHxKK2ua+yK/TeXcS5hE1Hr6068vigNeLRoXzHqpOU2JAWzVm8GPWlpQBlv4
-	 MTJQqMbeD+PmG0IsnRP6khZljbQfo79PYefOemQHPDXAaAhRDvIxe2wgkOC4qAhBeU
-	 BgvZiT7qcEZlA==
-Message-ID: <fbad0e1e-3e9f-40a2-b5ce-0fd8eb253984@kernel.org>
-Date: Tue, 15 Dec 2026 20:00:07 +0100
+	b=jmFOHQ4BANNwjEsn3ZvypQ2PBo9BvK76ThedzLg6CUq1F+UokG3fZFqpk9jH/b8ns
+	 0tLsCLr/7M3YOQZnapi2crTPUnTOzVRz/9ipQ5g0OFu+R4AYIpx1JFF0+Qk42iGv8F
+	 Otx7rC4m0yp0sd8t7Bx37L/uqiW8gx+ACPRxxk0d5fW1puUGzdiuMp9gwkKq1epT4+
+	 vglZmAEEaBHcsA55QX4vvX5DD8YzGQ/+f6IfDEOWtT2KdqpfYUnVn5ayrJkq0s+Uj0
+	 t8I9WR+XnsUhl71T0JJV5mZcTaKj8sSWo5AS8xtPOURHGQ54bDx3oWhUUnMbvJrxnv
+	 PTgLIpK6JYcEg==
+Message-ID: <237b298f-c55a-4b28-b4c7-de532875fb77@kernel.org>
+Date: Tue, 15 Dec 2026 20:02:22 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 Subject: Re: [PATCH] mm/migrate: unqueue a freed THP before dropping it
-To: Zi Yan <ziy@nvidia.com>, Chris Mason <mason@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
- Kairui Song <kasong@tencent.com>, Yeoreum Yun <yeoreum.yun@arm.com>,
- Matthew Brost <matthew.brost@intel.com>,
+To: Chris Mason <mason@kernel.org>, Andrew Morton
+ <akpm@linux-foundation.org>, linux-mm@kvack.org
+Cc: Kairui Song <kasong@tencent.com>, Zi Yan <ziy@nvidia.com>,
+ Yeoreum Yun <yeoreum.yun@arm.com>, Matthew Brost <matthew.brost@intel.com>,
  Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
  Gregory Price <gourry@gourry.net>, Ying Huang
  <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
- linux-kernel@vger.kernel.org
+ linux-kernel@vger.kernel.org, Linus Torvalds <torvalds@linux-foundation.org>
 References: <20261215141331.35341-1-mason@kernel.org>
- <C1EEB0AA-4A31-45E2-87AE-8819DD5C0A3B@nvidia.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -123,22 +122,21 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <C1EEB0AA-4A31-45E2-87AE-8819DD5C0A3B@nvidia.com>
+In-Reply-To: <20261215141331.35341-1-mason@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam11
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: D328F40011
 X-Rspam-User:
-X-Stat-Signature: n338zhcro7y4siwoytjsfo47mkkm3ofs
-X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: zha3ouq34gqqggphr8a8uxf6xhk8bmua
+X-Spam-Status: No, score=-9.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
-X-Rspamd-Queue-Id: 3A0D1A0014
-X-HE-Tag: 1797361216-814660
-X-HE-Meta: U2FsdGVkX19wOgpFdzvngBReO1s010cP489Fs6/LtdYhV98jOazuG6ypbdMhCiRdDZcl3+k83XtXzFE7ZstlsejJJ2E2Y8X9G2diiaFCFTVQ3Wb7yS40HhPPmgfmz8VmTMOmIULeM7voGmDt4gDQHftVCyY0Cw4Z4kLZQD9vC9wfiRLavfPkZxPysMsOoYiWQ2/WIB3QwCeVGNz7ALNJr9sP1veH3mWqZJgg7Y48QWD9hd7mTuarYqGgBpbFFaEBk3m4mBUV+pDjH7LYhlgfKkgzlCbzmyfGu+p8DoFBjl7nl0InowQY0jErAEYAbUBXOt4r6S9YnMb90TzSvnF7mPyhSJogW8qzZiVr6InJhrmQMvKV9tfsssTeYEDaWlgSoRJhUCiE5XNYvENx8bTn2dkW2ynpc3HjUObCs1NnONzAqLmyqWSuvpLnlJjTOCgT79Vy0xFAqNJEiGis2dcpJTclb6+nHM0Sbs1LSDLK0t6sBH4/RG9rMEG8jWcCseBw/JrOV+rM/4WK93EJ4CvbaeDyGjZ1OIgD5XRAhk3+v9LpGC/A012hTfx/8lLcpO1adFSpkG0vkx/GIo/Gt45NS0/MZIFRka6BMpdSrKw3LHzzYlaeux5lUbzWHOy2fq+Wow9aL+g7PL3ZnuRcHKAdPP6V0sRGzuVrbbGu6k73bEW4mKSmX1/tcddD4W04/4fyqcAZc4wTMNL395cPNQMxVscTVRtrTfbyibrvW8oLn5YT62DR6C6OMhFBCnY6O7mm/wguPsInLKsR5ViYIhvzEqevJj0WTwqkOYs+oQ8EXVjNDWM797hGeSQoOyy0M4i46NSUMZhcjzOrfreoBjZm1nGjhxuug0NYFvX5MGdyYc0StMRHDr7s7GA32iq3Y7aicj7WsRM4XYeIu5JFyNqGxl7UVXticaEIXKwAO8JEg9JQMkCMFVqdDQFoixx5reuKszdcPFJOIsJiIqNvJKL
- f/w/GUTn
- YxbB+AfGJixUD8i5I6eoLfZ0kdZed+qVChOX9b63JDQlRH+lc/NVnysmlg9kPK0SxJ/XchWa464NVrRQqSo/Z0C4jxVINXZqpTB6NoPIPMvIGqFCO0BgPZ9KMl6PotyltFbzgPe572aXWlOfqt7zeg4bQZwOzoWb99/LDP59Q6w5gP4q297h/9e9yAbWi01XKxCAbtbxDZdcDs8JMml4GlweVofW3f91IhvHOAaqaH7mFeEbjxKFGKsjD1dsZ7H3+PI3uZ+8POd9Xdc4imamL3OK1b9GFvvteuLxjw0hDpXPtZREqNz8x3SWEn4xlWSj9qZiUo08NyTWs6lD24gy2vh6NQGMptEOuXX4eDuK2gok/YlXQdlcWjGRm+fABZ7w82ymzj0iTXMPCg6QxJD8LQzqh/IdhvQGU99IhtEokJi7QjcAqEu0H2rrSiZswX5fVG+DwfWQokQWX9uJzGQT0OK8l7U09K9m5zezZA0hn/jYLTHj+SpYj1eUiTP+dAQ5Tb2CvvZYgSm47pEY60ncDltPozYCnXjBlPIcHqQ3Tk1zhoZ2w+/y7a4OEzvIjGIkTXGJZ8xSMTVytHgI=
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1797361349-362928
+X-HE-Meta: U2FsdGVkX197PQwmNf20CNkESVmi8U53Uymg3kQfQCqJyQpv2w1F01blapsBAT7Xr0m2VuOQYLHwuzTNlv/eelLoW0nTuDqFsMXucPqN3Tm1WiQMqotSzvv4s6H2DaZmBqrE0XAgVPfk33hO+rXs2URN6jRdGikaRhdvIKxbfaPxx3lDDiXyTke/Mk/l5faOZjqYWu9mbUz7irUlz+WknlNmtJy34l7WFfhmHjLN8f41l4whcQFd10nUg+yqSezGH+Qqm6EjuK2xWSqYFzGi2nFzswYmr+HzqEGScClbMNGQM4HsT+ZqZwtDPlz4gs8kPD5a57XVrDnOuLF6X4QvT+cfZ1Tj80TnUmb1qtgDLb+tPHubseDUWzEDTQbsdLam5RaEixLUdpArvYFqFeihm1ucb4toV8W23dPpMS0Z7+6iepXXv86naBabxvFasiAYDmfVETH94BO+zi6kZ8D3NuPHJkuTrCa0wEK5kDNwEmwBK3t1Ijk8ZnW8T7r2XeddbxGbbYMC7r4PQlh1cRD71XNBjRtF8MXx0GbD2khrc9l0VyyDdrgBMiHMuU55AMoLpypJqEqf1VH3CcYnnHwqQjZb5C4ciMEAat7nn5UF1oCJyySXNhyh2CE/vA0rosw4AtpeMdmA0eBc7YdCl4E4VRkGFJIEXXNYcgKHKGKtnJf/tVAd4Q+nt8J2EGRFMNAbvh15d9LzEcH9Ec9LXI3FktcPcj33u6+JSpoRC9mFNXIY8YwY4CotXKKFvwXO8G+9zL//LTVrPXK6RE/XaQ9GvfdeMVGGLcwEYYJhf7Hzt7mZyY+8eCgSTlcAyondp6R1kcl/EL2w2yAhILkPhgmKD47jxRbWkpBe5xzzqQ3983VwXgDlRJxSLtLZOQYBo0ybPUViIPvb+GmHPClIVTQ3jlAUwH6P5m2mpY8kQMy9vzZ0U8u408em4SjfLe807VCeFz/tvKcqWJMdSF35u1S
+ vu1Twzf+
+ uteQHJIDFV/8/1j+6UdZhAAkqxLE7aNXOc1Zpg0AbNV9Qs+XUCVJOIRvs3FRp5dsHE7acp5LPJDQyHVh83oPe/BdcM3Lwelaj5CckidG+1mDUBJwsZW/KOcnBvZgbax8t/1K9Ny5wjPK+quDdp7td2aepZ/Wc9Mf7DB1jJ1cL6HMjfIegRWrKsnIbvKL2JnsMYSBv+cpSgpH0oEbuN25YijmzJ8/oAi63ZraZSs/lRvXAA1yhOZytHUepn6eyzqNfg3LpkHMLVTA74JBWw/cUqHmLMeKkQRMEHMbTxvSdlfa/1mIJQ17aWGrueWfsMqu5qe5nnXOBXx0RVerwLo0H4GKh0+ugNbZ9pw8oCdWxpiy7FHU8uu07D22UJJj7ggeUVlE5KULhF5V+xOj2o8lcSrc9zeKKv830dooPD7KHr9QB/kuLGRdcUHz3ocGlEsqCZPDCLgNiAX5swf3vs4YRq9b67etwwb8tIlYZeRpHWBGRtpVXG3sl8VaueIvkCozZlbg35vPOm1Eu0TeAQNrUFnJPN/rdnMnMGHwKejab6J2g9MOgVKaxiTgihw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -147,92 +145,42 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/15/26 19:58, Zi Yan wrote:
-> On 15 Dec 2026, at 9:50, Chris Mason wrote:
+On 12/15/26 15:50, Chris Mason wrote:
+> The deferred split shrinker oopses if it races with the migration of an
+> unmapped anonymous THP.
 > 
->> The deferred split shrinker oopses if it races with the migration of an
->> unmapped anonymous THP.
->>
->> A THP stays on the deferred split queue when it's isolated, unless
->> migration manages to split it. If the process races in with an unmap,
->> migration sees a refcount of 1, and drops the THP without putting it
->> back on the LRU. A shrinker that grabs the THP in between is left
->> with the last reference, and splits the THP as if it were on the LRU:
->>
->>   migrate_pages_batch()         deferred_split_scan()
->>     folio_ref_count() == 1
->>                                   folio_try_get()
->>     list_del(&folio->lru)
->>     migrate_folio_done()
->>       folio_put() // 2 -> 1
->>                                   split_folio()
->>                                     folio_ref_freeze() // succeeds
->>                                     lru_add_split_folio()
->>                                       // oops on poisoned folio->lru
->>
->> This race was harmless until commit fea0f0ed65e8 ("mm/huge_memory: move
->> anon_vma handling into the anon split helper") allowed splitting an
->> unmapped anonymous THP.
->>
->> The fix used here is to test a large folio's refcount by freezing it,
->> and to take the folio off the deferred split queue while it is frozen.
->>
->> Fixes: fea0f0ed65e8 ("mm/huge_memory: move anon_vma handling into the anon split helper")
->> Signed-off-by: Chris Mason <mason@kernel.org>
->> ---
->> This is an AI generated fix for a regression in v7.4-rc1.
->>
->> I do have a repro for this one, happy to send if needed.
->>
->>  mm/migrate.c | 22 +++++++++++++++++++++-
->>  1 file changed, 21 insertions(+), 1 deletion(-)
->>
->> diff --git a/mm/migrate.c b/mm/migrate.c
->> index 7841968dd1f52..7a6d2115b1c53 100644
->> --- a/mm/migrate.c
->> +++ b/mm/migrate.c
->> @@ -1829,6 +1829,26 @@ static void migrate_folios_undo_unused(struct list_head *pending_folios,
->>  	list_splice(pending_folios, from);
->>  }
->>
->> +/*
->> + * Returns true if we hold the last reference to an isolated folio, and may
->> + * drop it without putting the folio back on the LRU.
->> + *
->> + * A large folio has to leave the deferred split queue for that. Otherwise
->> + * deferred_split_scan() could still take a reference, and split the folio as
->> + * if it were on the LRU.
->> + */
->> +static bool folio_unqueue_if_last_ref(struct folio *folio)
->> +{
->> +	if (!folio_test_large(folio))
->> +		return folio_ref_count(folio) == 1;
->> +
->> +	if (!folio_ref_freeze(folio, 1))
->> +		return false;
->> +	folio_unqueue_deferred_split(folio);
->> +	folio_ref_unfreeze(folio, 1);
+> A THP stays on the deferred split queue when it's isolated, unless
+> migration manages to split it. If the process races in with an unmap,
+> migration sees a refcount of 1, and drops the THP without putting it
+> back on the LRU. A shrinker that grabs the THP in between is left
+> with the last reference, and splits the THP as if it were on the LRU:
 > 
-> This freeze -> unfreeze -> folio_put() sequence still allows
-> speculative-gets after unfreeze, right?
+>   migrate_pages_batch()         deferred_split_scan()
+>     folio_ref_count() == 1
+>                                   folio_try_get()
+>     list_del(&folio->lru)
+>     migrate_folio_done()
+>       folio_put() // 2 -> 1
+>                                   split_folio()
+>                                     folio_ref_freeze() // succeeds
+>                                     lru_add_split_folio()
+>                                       // oops on poisoned folio->lru
 > 
->> +	return true;
->> +}
->> +
->>  /*
->>   * migrate_pages_batch() first unmaps folios in the from list as many as
->>   * possible, then move the unmapped folios.
->> @@ -1943,7 +1963,7 @@ static int migrate_pages_batch(struct list_head *from,
->>  			 * was freed from under us, so just drop our reference.
->>  			 */
->>  			if (likely(!page_has_movable_ops(&folio->page)) &&
->> -			    folio_ref_count(folio) == 1) {
->> +			    folio_unqueue_if_last_ref(folio)) {
+> This race was harmless until commit fea0f0ed65e8 ("mm/huge_memory: move
+> anon_vma handling into the anon split helper") allowed splitting an
+> unmapped anonymous THP.
 > 
-> Is it better to freeze here and use __folio_put() on the frozen folio
-> directly? And we will need to handle MR_MEMORY_FAILURE differently.
+> The fix used here is to test a large folio's refcount by freezing it,
+> and to take the folio off the deferred split queue while it is frozen.
+> 
+> Fixes: fea0f0ed65e8 ("mm/huge_memory: move anon_vma handling into the anon split helper")
 
-I was about to comment the same, the freeze -> unfreeze -> put is quite nasty.
+Okay, that's would be a 7.4 fix .... we're quite late and the fix need a proper
+thought.
+
+
+I'll CC Linus, but likely we want to fix this cleanly and likely after 7.4, to
+then backport to the fix to stable.
 
 -- 
 Cheers,
