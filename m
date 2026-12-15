@@ -1,110 +1,99 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 26418606A32C
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 13:17:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 00EDA606A321
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 13:17:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HsQGnQx7
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=l8pgEz66
 Received: by kanga.kvack.org (Postfix)
-	id 438396B05BC; Tue, 15 Dec 2026 08:17:09 -0500 (EST)
+	id 0DD986B05B1; Tue, 15 Dec 2026 08:17:13 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 3C1A86B05BE; Tue, 15 Dec 2026 08:17:09 -0500 (EST)
+	id 065606B05BE; Tue, 15 Dec 2026 08:17:12 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 264AF6B05BF; Tue, 15 Dec 2026 08:17:09 -0500 (EST)
+	id E72706B05BF; Tue, 15 Dec 2026 08:17:12 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id B51E96B05BC
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 08:17:08 -0500 (EST)
-Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 3949AC06FA
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 13:17:08 +0000 (UTC)
-X-FDA: 85546268136.18.7216EA7
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf06.hostedemail.com (Postfix) with ESMTP id 862B6180016
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 13:17:06 +0000 (UTC)
-Authentication-Results: imf06.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=HsQGnQx7;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf06.hostedemail.com: domain of frederic@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=frederic@kernel.org
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id BB8346B05B1
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 08:17:12 -0500 (EST)
+Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 5C832A0336
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 13:17:12 +0000 (UTC)
+X-FDA: 85546268304.16.5CC10E3
+Received: from va-1-113.ptr.blmpb.com (va-1-113.ptr.blmpb.com [209.127.230.113])
+	by imf09.hostedemail.com (Postfix) with ESMTP id 1E2C4140010
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 13:17:09 +0000 (UTC)
+Authentication-Results: imf09.hostedemail.com;
+	dkim=pass header.d=bytedance.com header.s=2212171451 header.b=l8pgEz66;
+	dmarc=pass (policy=quarantine) header.from=bytedance.com;
+	spf=pass (imf09.hostedemail.com: domain of liuxiang.277@bytedance.com designates 209.127.230.113 as permitted sender) smtp.mailfrom=liuxiang.277@bytedance.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797340626;
-	b=qozhl76Ws1froFGJrTmpo7RsyQRND9/uSGouYAYJWublSgEBia/s7Zfkwkf9P1hhEFirxT
-	3YbtceXNRxNvWdSQpZSJ/AFOSRmJh4alVgCnRNDOYzi8/WRZUDYuvI5Z/hgSwTcE/Y3gAS
-	LY/sDWqtrR8DKzvTQBcxUHDZDJ3XUf0=
+	t=1797340630;
+	b=SUYDGUZK7fyTRKVyijygiLR3pogrPHtrTA96ccq7pE3+Ke84JYTOjlF7VYA9UBPXWk2UWP
+	zEUf2bg4UnZwTLzk3YjwxP8F1ZPJWV0lvu1g9Uqt30yjCr0lDCG5rzGR3LpeM4JRM1sr3/
+	Ojz3PFinj2wkVWjzIdgYUumlmNzgIYs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797340626;
+	s=arc-20220608; t=1797340630;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=WRbh0o/+UkeB6iUebF3/5nsVK4/Vy5Je7WwwM4/FMQI=;
-	b=7TALRG3JbP1qV3p4BXHFPBXQ+qXZtyWGpqX95cF3p2Tw7MI1ObHlxlj4i78R4E+nVRtpK9
-	7F/WyMJjiG08PPTL7ScvlBaTqfVUd5xDddfIPKmX8f40fR6axatxqgNQ0Sg9MEUpT2d+c5
-	hLrYMOoXejc1kUAC7ijBXKvpN0W9nfc=
+	bh=7uZspwX5h6TP13/v39SdM3Jpfa2uoJKQ48qBqQg+kUw=;
+	b=JeBkSaItxfrNNPKuzxzlC5NPEbdvdPlVa2Kx5Z6v0HbAETDDY4FRcy0nHVUUfdoJMF5M5/
+	NaZ/RF4RdsjjLEBULRhcrkAGZH74xk1DJ1dfDyrBHcq74i2EBK/lZxFPGqKH4DGf7KBDyc
+	KsTC4VEMB7fRhiMqFsa3bcMuD8AWEBQ=
 ARC-Authentication-Results: i=1;
-	imf06.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=HsQGnQx7;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf06.hostedemail.com: domain of frederic@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=frederic@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 8B6A345719;
-	Tue, 15 Dec 2026 13:17:05 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAE3D1F0156C;
-	Tue, 15 Dec 2026 13:17:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797340625;
-	bh=WRbh0o/+UkeB6iUebF3/5nsVK4/Vy5Je7WwwM4/FMQI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=HsQGnQx7PUjQaN8atNzKHvYQT+VvE+N/b2sEckpR5wjHj29gVKjyT38ezJszEd53k
-	 1McpCkm7EGfPcYMtamF6y00xiJe4Gks22DaF+wSgFtUVKI/hfthxSpTmWQaJMMLTiW
-	 YQACYrJTLAzR1q8GPyi3leF0BZiYQVoTJ0DMRVvGW8qaD1xo5Az+r2a+CpbR6UFuZA
-	 NVodCc59cYTJi/AQ4+uhrz4L0nj+ho90nvk8b9oDaziLvdujQPUitjZFmOFRv4x+5k
-	 WAUKKHKQWt2oHk3NtHk8LOlWmEE/iMXVlZy18c4C8WL1UI3EkzLfkX48+EElf4DqpF
-	 WqMieveye2nBg==
-Date: Tue, 15 Dec 2026 14:17:02 +0100
-From: Frederic Weisbecker <frederic@kernel.org>
-To: Keisuke Nishimura <keisuke.nishimura@inria.fr>
-Cc: David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	Wanpeng Li <wanpeng.li@hotmail.com>,
-	Thomas Gleixner <tglx@kernel.org>, Rik van Riel <riel@redhat.com>,
-	Frederic Weisbecker <fweisbec@gmail.com>, linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] sched/cputime: Fix leaked and duplicated vtime at switch
- and fork
-Message-ID: <ayE9zh6vO4_Kd-4l@localhost.localdomain>
-References: <20261210144948.361872-1-keisuke.nishimura@inria.fr>
+	imf09.hostedemail.com;
+	dkim=pass header.d=bytedance.com header.s=2212171451 header.b=l8pgEz66;
+	dmarc=pass (policy=quarantine) header.from=bytedance.com;
+	spf=pass (imf09.hostedemail.com: domain of liuxiang.277@bytedance.com designates 209.127.230.113 as permitted sender) smtp.mailfrom=liuxiang.277@bytedance.com
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1797340625; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=7uZspwX5h6TP13/v39SdM3Jpfa2uoJKQ48qBqQg+kUw=;
+ b=l8pgEz66AnsZrXhJsGrJeTjbMIACT4LCPbChkHjKpFguJOD8bBcp29Tf+fdvaB6Za+spzg
+ /4Il5+KVRKAMS4CuuL/cS7dS4QigMKr4WK5vVyzDWwzYVq8pI2vaFo1HKF4gO8JvvFyiux
+ dicWl9gxLiORjLq0h95K0rAW92w2/9Ff81V7sWZuixsYGLKB472Dy+jyvT6j1+MZcD3zNY
+ h6YExR6cqJ0rcbfOBIs4Kfyze9vtDCeDpiHMOFlv4V/AD3ZRFEwNm2bJ+JcqO3OQRt360t
+ yBkKy4DThjZoeFEJV/m3Qpse4n3C7TaCnfl7vVIx43mGAc7LYrjkbDvncsa7OA==
+Content-Type: text/plain; charset=UTF-8
+From: "Xiang Liu" <liuxiang.277@bytedance.com>
+Subject: [PATCH v2 3/3] mm/mglru: cap priority in lruvec_is_reclaimable()
+Message-Id: <20261215131554.799168-4-liuxiang.277@bytedance.com>
+In-Reply-To: <20261215131554.799168-1-liuxiang.277@bytedance.com>
+Content-Transfer-Encoding: 7bit
+X-Mailer: git-send-email 2.20.1
+Date: Tue, 15 Dec 2026 21:15:54 +0800
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261210144948.361872-1-keisuke.nishimura@inria.fr>
-X-Rspamd-Server: rspam11
+Mime-Version: 1.0
+X-Lms-Return-Path: <lba+26b213dcf+73829b+kvack.org+liuxiang.277@bytedance.com>
+Cc: "Johannes Weiner" <hannes@cmpxchg.org>, 
+	"Michal Hocko" <mhocko@kernel.org>, "Qi Zheng" <qi.zheng@linux.dev>, 
+	"Shakeel Butt" <shakeel.butt@linux.dev>, 
+	"Axel Rasmussen" <axelrasmussen@google.com>, 
+	"Yuanchu Xie" <yuanchu@google.com>, "Wei Xu" <weixugc@google.com>, 
+	"Baoquan He" <baoquan.he@linux.dev>, 
+	"Baolin Wang" <baolin.wang@linux.alibaba.com>, 
+	"Yu Zhao" <yuzhao@google.com>, "wang lian" <lianux.mm@gmail.com>, 
+	<linux-mm@kvack.org>, <linux-kernel@vger.kernel.org>, 
+	"Sashiko" <sashiko-bot@kernel.org>
+X-Original-From: Xiang Liu <liuxiang.277@bytedance.com>
+To: "Andrew Morton" <akpm@linux-foundation.org>, 
+	"Kairui Song" <kasong@tencent.com>, "Barry Song" <baohua@kernel.org>, 
+	"Bo Zhang" <zhangbo56@xiaomi.com>
+References: <20261215131554.799168-1-liuxiang.277@bytedance.com>
+X-Rspamd-Queue-Id: 1E2C4140010
+X-Stat-Signature: 6e6xmxghar36azurqet5zo8fmfo8hrcd
 X-Rspam-User:
-X-Stat-Signature: d5dpcoxqj7ot8phpaw61t5z3jsyi9714
-X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 862B6180016
-X-HE-Tag: 1797340626-536078
-X-HE-Meta: U2FsdGVkX19+ai4tzrny1nMoVXW88r1+ljUj5aK8/33IypS7KSx78d6VWIduM8uVDDZugr4o7rIEThNK+IMzvzGVbkmOBRzESPRrHhksXrckdE8EmTp4X2lthqwQQwsOCpxwsi1QPz2PIEhfpRyePYZGnnx+aRstUXUVko1l9WRJCPMLQSNaIVgaA3nHDmzchB5k9xY8/7+jWnxTeSPRmfU5qr/iORyIr5V/xFV+RPMc1Jo/T93FIrXGTsMJpEYMrARfEwHGiGfpYwsTWYj8VS3DGUbCXPa+HFm4e7tryB8yFB3saNtxL0755FP2kbX/yVROVLcjjJexlBCW4Q0DfDM6A+LWdQRHxkYaYhjgdZBNk4ogcaa2eOqQno3NTDLFajsHq6cfh2/LPiakQzaLFht6t3VlUoWa6kGrHZRmYnM/ezBTTdiohPAh2qvILfoISRDIy9DwMZxls7qmH7XsiGcY+z4GJJBhgVjIaskX58r2FwEkhvLq9U5YRtaV0Rvr3Ukj0eSLheUnhj7K1fBaXcIPTLK/jWXWBcUuSYKFhqm/whV82R0RKtLO9Zk3tCdQFb0L14lGsTcxQRxndb+LwbHxxNjQf5R1JBBlkwdLnUWCRXvoKb0ryRn7gpUfmyRKlpbHr0zzsQKx4VcyZ+obIeJOvBl0Qm944nGHYQsexU3FoU8L+QH0I+kDu5AyiRFEcJp0gSYF7LQdqwftrzmP13Jz5vHM7R7laTISQYyWra8PMQtocVYoc2OQQlD0L4YUbRjc02OewsRzG3m1eeFLDelV6y0lNDjZUG8wRu67SOsaIVuoOAVEIVcA7lRqyD5vXZTZUj6YwEIFXqp53wf6lxISfAN8RGdWR8QfeY7p3xX9EEJq1yjjVJEmmGTaKMwM1BzvPw4+/3rr9NM5zIYQpqWa/YjTreyXnfccWFyKXeSOJr+wGXr2taLQM3pzEO/C2OcOpl4/dvcBcXDXtQT
- 7AVtW4Hb
- 9/iPqRg7uDZv/vCriHoea+THNzd2WlvMKmEEpCIic7YR16gbad4F6uZpB+Mwyf5ay8rJTWlkXAeNcCwzbTggV2mQhWrzsuc59zJaDmiteHd6rF6/FIr19IVdGL79KUhanNQ46KJ/pIl2txjZiKZrT3AUGd7xnvopC1JN1Qg5+EnbVL97UDw1NIareoloiQhyeu8uTMLCeREdSsWyYjouxuvbtQzcEoJ85P0nXKVjFgDBiKpTUrbc4yZw6qn4FcltMKdW4aWVPzu2/3PdyBhbvPug3gFjgb6LRaGdvNEOpJp0voSFLhNo1d4nRuUIc3b6/KKie8w41nRhH9yYCPs2+Ia+B4RQ9k5uKxrSnVt0xUzgyG3TVRDB7Y0hdRxQohg9eccbbpB6k7wjxh2YQux4+/S/ZIuHKDRKZjzCxIDi5NXcHzLP6X68lwAeKZDsKCSETqwPONMWs3HjOFvG2KUAt3l+p0gS9FQlpYuxZW7h4JBHdKkMb18YL9ObIqTCTC7B0kh//6pKa6AAirMjI42KPlSuyyP58JxAmU/hR4P35U8SZHhY=
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1797340629-539847
+X-HE-Meta: U2FsdGVkX1/n5z3MabZd1nz85Vub1oHDV1L+cBVh1PASHW7T6bFpQ3El4Nm3HQiLhbtyYkNW/iD/+JB/LLYkV/5TO7aC6BG6XRy2329SWAu9YvIVukWTrRKcZ5JZEJgzIpK7gyG+0rXs83iGFqGDwmQsF9QEvv6zpyloV6s7WH6VV1p2OrkU2puUGO+Z7joP1f88GPzjCO8ExFG0qBzLyHzla9PAgIofuevtYAqq3AQNhuPG8kvM+gWsHVACiiUkwTe+19Dp0l92WfT0qb8I2hT/AagH7y6kowqe1koS0ODgL5sL9cILwNkLpsS4GM/LmGtjFp3Mn3yJaUwm4lQ720cxPVHQuqZE9BYmR/kNmTVcPdg+OqNd7KAZo2KewJzb4Hb3NT4cPY7CnJ++ulL5YcD/e64NN2GcIIZFRPu3zrrrJkJH7q4Vvk1Tgju7/2Rh+Eamzlum0xo4HqNSyeo9rTSzHYWe/hN4n2kNF4J8HKn6wkDwYx64FqALesidRwpogaBjQOqc1wKlfCovnhhxNMYE3QJfsvLTGtQB7MJdcbHMHHR8q1pUP0TpOwDip6ssv2u0ORYYXCIHUixuZCDa8FqEDKdyLQhGo5KfLC/LQglm0FpDGjeTvopChrwVKRAaBQjJm3lFw3fYCvM3N2eUvjaabaoie/cYTxks0yyqoZ0hVOln/HKnwc0LCoNsv0R1ElOY3GUmAHnEAUTL7gso6TC76TUshzROmvmI6YM5EkHOHT9wpexwxApha13YjPpyZdV/WQYdQNOwoBvqCM2JNgLBJLuEAVyYeSna3gi/8jUjg04pr6d7iP92hHdKJpsGWAN3hLbnJlFtvd8g+FnPLncOoSMTavdQJIYTL6kgmFP/tuzbsqPzUyDPzVtL/ayoA3xRa/s6b7O3CRkgZuNhboDEgV0oKeHbwifl9nHbKTSdCWJaNsVw5C+KBDOGH8Jf2iJZDXDhMQozjxGbxui
+ ePVpE3zl
+ S+s79/QZbIqFBURkVZUgF5fTr368AsKuBGa7dJv/KqA0uBxp3Mimbd0PqJHH0wnDIoeCjYDoQa1jrJ3Qori3ooOiJkbg2d1CL3PlheiThxzOdbuXvyMdGOqH30K5o+oSrCaIlYQR5ESgmVznnm5QzLzLZ/yjCzePVhEl8Ri029tysIf4mDQEFZh3SdejyP9BhlBeXuQMJdJcuwy5FLo4/tzDt5nymxPpFUDZawcfTLXlvDt4fja7bR86eWSPBNEU60Dw9lBLXfqq5eFj9oOafrGP83BGRg2TP6QBRtx1vt/32BK76Gy1ZtlblgbRAHbb2hxR+Mis+B8xzjfb/Fnw1Y4hj5n4yy4eE4s7N+6KyX8xaOmJE84w+IhivF7ZiHn10VY+a3zidfJCKx+bvQfpfYwV4tZs70bu8SFnMLJd9xj9TvHc7uyqyA6sjwpN/vYAZiaCJEJhIEN/yUbwApVKO2iPKGVQGg08MIN06udKoit50RJvy6ryl4YgUiXUKbglTgzWrw7PM58pzjQUaNsn5hwRDskwM05S8vXS+o4HuyNUbizg5/h9c6LG8kww/zp2+z/61zOTeWStDvs7iPnK0PzGUN7lt+kFjWBXRk0TxTkggUZsZrjcV3SGdWHcWMOM4eFmRSeTG56m+Opq112IckmNm1anPaHDyefQ3ZO87CpbVNRg19/SF0bUtXqGKzhLL4XcI
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -113,108 +102,123 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Keisuke,
+lruvec_is_reclaimable() currently evaluates lruvec_is_sizable() using
+total >> sc->priority.  On the first pass, sc->priority is DEF_PRIORITY
+(12), which requires a single memcg to hold at least 4,096 evictable
+pages (16 MiB with 4 KiB pages) to be considered sizable.
 
-Le Thu, Dec 10, 2026 at 03:49:49PM +0100, Keisuke Nishimura a écrit :
-> With generic vtime, CPU time below TICK_NSEC stays pending in
-> task_struct->vtime. A forked child inherits the parent's pending vtime,
-> which is then accounted twice. As pointed out in a previous discussion
-> [1], prev's pending vtime is not accounted to the CPU's kcpustat at
-> context switch, and it is discarded at exit. The duplication at fork and
-> the loss at exit have opposite effects and can partly cancel out.
+While per-memcg (total >> sc->priority) works progressively in
+shrink_one() -- skipping small memcgs first and scanning them later as
+balance_pgdat() lowers sc->priority -- reusing it at DEF_PRIORITY in
+lru_gen_age_node() turns it into an irreversible first-pass OOM gate.
+On a system with many small memcgs (for example, 100 memcgs each
+holding fewer than 16 MiB of expired cold page cache), every memcg
+fails lruvec_is_sizable() on the first pass and kswapd triggers a
+premature OOM even though hundreds of megabytes of expired cache are
+available to reclaim.
 
-Those are two different issues, can you split fork/exit fixes in two patches?
+Pass an explicit priority parameter to lruvec_is_sizable(), and cap it
+in lruvec_is_reclaimable() at DEF_PRIORITY / 2 (6, matching the lower
+bound of set_initial_priority()).  This provides three benefits while
+preserving the existing loose min_ttl semantics:
 
-> 
-> If the accounted system time is zero (e.g., the pending vtime was
-> discarded), cputime_adjust() counts all runtime as user time. With many
-> short-lived children, this biases the children's times towards user
-> time.
-> 
-> Flush pending vtime when switching a task out. All CPU time accumulated
-> during its execution is accounted before it becomes inactive. Also,
-> clear the pending vtime of a new task.
-> 
-> To measure the effect, I ran UnixBench (spawn and shell1) and the GNU
-> coreutils 9.5 test suite ("make -j1 check-TESTS") on tmpfs in a QEMU/KVM
-> guest. The workloads ran on a nohz_full vCPU in an isolated cgroup v2
-> cpuset partition. UnixBench throughput is in loops per second (lps) for
-> spawn and loops per minute (lpm) for shell1. For coreutils, the last
-> column is the wall time of the test suite. The table shows the mean of
-> five runs.
-> 
->                     GNU time        cgroup v2 cpu.stat
-> Workload  Kernel    user      sys      user    system   Throughput/Wall
-> spawn     Before  21.30s    8.69s     6.91s    23.09s         12701 lps
->           Patch    6.85s   23.14s     6.84s    23.16s         12391 lps
-> shell1    Before  46.84s   13.15s    30.06s    29.94s         13166 lpm
->           Patch   29.93s   30.06s    29.93s    30.07s         13248 lpm
-> coreutils Before  36.48s   16.72s    24.55s    29.64s            88.22s
->           Patch   24.27s   28.67s    24.66s    29.26s            87.99s
-> 
-> In GNU time, user+sys is about the same on both kernels. Before the
-> patch, much of the system time is counted as user time. With the patch,
-> GNU time matches cgroup v2.
-> 
-> This bug was found with the help of verification and random testing. I
-> used coding agents to help write this patch.
-> 
-> Fixes: 2a42eb9594a1 ("sched/cputime: Accumulate vtime on top of nsec clocksource")
-> Link: https://lore.kernel.org/all/YzQB8afi2rCPvuC1@hirez.programming.kicks-ass.net/ [1]
-> Signed-off-by: Keisuke Nishimura <keisuke.nishimura@inria.fr>
-> ---
->  kernel/fork.c          |  1 +
->  kernel/sched/cputime.c | 12 ++++++++++++
->  2 files changed, 13 insertions(+)
-> 
-> diff --git a/kernel/fork.c b/kernel/fork.c
-> index 5efceb8d58a7..ebf5efa58423 100644
-> --- a/kernel/fork.c
-> +++ b/kernel/fork.c
-> @@ -2229,6 +2229,7 @@ __latent_entropy struct task_struct *copy_process(
->  	seqcount_init(&p->vtime.seqcount);
->  	p->vtime.starttime = 0;
->  	p->vtime.state = VTIME_INACTIVE;
-> +	p->vtime.utime = p->vtime.stime = p->vtime.gtime = 0;
->  #endif
->  
->  #ifdef CONFIG_IO_URING
-> diff --git a/kernel/sched/cputime.c b/kernel/sched/cputime.c
-> index 17f3cbd5d403..035b483d44f7 100644
-> --- a/kernel/sched/cputime.c
-> +++ b/kernel/sched/cputime.c
-> @@ -1001,6 +1001,18 @@ void vtime_task_switch_generic(struct task_struct *prev)
->  		__vtime_account_idle(vtime);
->  	else
->  		__vtime_account_kernel(prev, vtime);
-> +	if (vtime->utime) {
-> +		account_user_time(prev, vtime->utime);
-> +		vtime->utime = 0;
-> +	}
-> +	if (vtime->stime) {
-> +		account_system_index_time(prev, vtime->stime, CPUTIME_SYSTEM);
-> +		vtime->stime = 0;
-> +	}
-> +	if (vtime->gtime) {
-> +		account_guest_time(prev, vtime->gtime);
-> +		vtime->gtime = 0;
-> +	}
+- For sc->priority in [DEF_PRIORITY / 2, DEF_PRIORITY], each memcg only
+  needs at least 64 evictable pages (256 KiB) to defer OOM, avoiding
+  premature OOM across many small memcgs without being affected by
+  set_initial_priority().
+- Empty memcgs (whose timestamps are never aged) and tiny idle system
+  cgroups (< 256 KiB) still evaluate to 0 and cannot aggregate to
+  suppress min_ttl OOM while shrink_one() does not enforce per-memcg
+  min_ttl.
+- Below DEF_PRIORITY / 2, it continues to track balance_pgdat()'s
+  priority decay down to sc->priority == 1, where 1-page residual
+  memcgs still evaluate to 1 >> 1 == 0 and cannot permanently suppress
+  OOM.
 
-task_cputime()/task_gtime() already handles the pending utime/stime/gtime
-that is fed to cputime_adjusted(). It seems that we only lose the pending
-time on exit. So how about doing the above flush only when prev->state ==
-TASK_DEAD ?
+Verified in a 512 MiB QEMU VM with MGLRU enabled:
+- Many small memcgs (72 prefilled + up to 176 total memcgs, <= 4 MiB
+  clean ext4 file cache each, min_ttl_ms=1000): baseline OOM-killed the
+  reader at group 110 (oom_kill=1), while patched completed all 176
+  groups and reclaimed 62,150 pages via kswapd (oom_kill=0).
+- Protected memcg (one memcg holding 160 MiB of expired file cache below
+  memory.min=220M, alongside an unprotected young pressure memcg,
+  min_ttl_ms=20000): kswapd OOM-killed the unprotected memcg while
+  keeping the 160 MiB protected cache completely intact.
+- 70 x 1-page expired memcgs (70 expired memcgs holding 1 file page
+  each -- 70 pages total >= MIN_LRU_BATCH, each below the 64-page
+  per-memcg floor -- alongside a young pressure memcg allocating anon
+  memory, min_ttl_ms=10000): kswapd still triggered OOM on the young
+  pressure memcg, confirming 1-page and sub-256 KiB expired memcgs
+  cannot aggregate to suppress min_ttl OOM.
+- Empty/tiny expired memcgs (20 expired memcgs totaling 11 file pages,
+  or 20 empty expired memcgs, alongside a young pressure memcg,
+  min_ttl_ms=10000): kswapd triggered OOM as expected.
 
-Thanks.
+Fixes: 7348cc91821b ("mm: multi-gen LRU: remove aging fairness safeguard")
+Reported-by: Barry Song <baohua@kernel.org>
+Closes: https://patch.msgid.link/20261114200803.23129-13-baohua@kernel.org
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/bug/linux-bb7f3c07-5870-4b5b-b75a-4316b8d441a0
+Suggested-by: Barry Song <baohua@kernel.org>
+Link: https://lore.kernel.org/linux-mm/20261203160122.1562883-1-liuxiang.277@bytedance.com/
+Signed-off-by: Xiang Liu <liuxiang.277@bytedance.com>
+---
+ mm/vmscan.c | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
->  	vtime->state = VTIME_INACTIVE;
->  	vtime->cpu = -1;
->  	write_seqcount_end(&vtime->seqcount);
-> -- 
-> 2.34.1
-> 
-
+diff --git a/mm/vmscan.c b/mm/vmscan.c
+index 79cd1f5ab723..6bc40a3c8ce6 100644
+--- a/mm/vmscan.c
++++ b/mm/vmscan.c
+@@ -4512,7 +4512,7 @@ static void lruvec_evictable_size(struct lruvec *lruvec, struct scan_control *sc
+ }
+ 
+ static bool lruvec_is_sizable(struct lruvec *lruvec, struct scan_control *sc,
+-		int max_zone)
++			      int max_zone, int priority)
+ {
+ 	unsigned long total, sizes[ANON_AND_FILE];
+ 	int swappiness = get_swappiness(lruvec, sc);
+@@ -4521,13 +4521,13 @@ static bool lruvec_is_sizable(struct lruvec *lruvec, struct scan_control *sc,
+ 	total = sizes[LRU_GEN_ANON] + sizes[LRU_GEN_FILE];
+ 
+ 	/* whether the size is big enough to be helpful */
+-	return total >> sc->priority;
++	return total >> priority;
+ }
+ 
+ static bool lruvec_is_reclaimable(struct lruvec *lruvec, struct scan_control *sc,
+ 				  unsigned long min_ttl)
+ {
+-	int gen;
++	int gen, priority;
+ 	unsigned long birth;
+ 	int swappiness = get_swappiness(lruvec, sc);
+ 	struct mem_cgroup *memcg = lruvec_memcg(lruvec);
+@@ -4536,8 +4536,12 @@ static bool lruvec_is_reclaimable(struct lruvec *lruvec, struct scan_control *sc
+ 	if (mem_cgroup_below_min(NULL, memcg))
+ 		return false;
+ 
+-	/* counting all zones to avoid premature OOM */
+-	if (!lruvec_is_sizable(lruvec, sc, MAX_NR_ZONES))
++	/*
++	 * Count all zones and cap the priority to avoid premature OOM
++	 * when small memcgs have a zero scan budget at high priorities.
++	 */
++	priority = min(sc->priority, DEF_PRIORITY / 2);
++	if (!lruvec_is_sizable(lruvec, sc, MAX_NR_ZONES, priority))
+ 		return false;
+ 
+ 	gen = lru_gen_from_seq(evictable_min_seq(min_seq, swappiness));
+@@ -5674,7 +5678,7 @@ static int shrink_one(struct lruvec *lruvec, struct scan_control *sc)
+ 	if (need_rotate)
+ 		return MEMCG_LRU_YOUNG;
+ 
+-	if (lruvec_is_sizable(lruvec, sc, sc->reclaim_idx + 1))
++	if (lruvec_is_sizable(lruvec, sc, sc->reclaim_idx + 1, sc->priority))
+ 		return 0;
+ 
+ 	/* one retry if too small */
 -- 
-Frederic Weisbecker
-SUSE Labs
+2.20.1
 
