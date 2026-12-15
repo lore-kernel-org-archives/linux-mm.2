@@ -1,93 +1,150 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 06E49606A31D
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 01:29:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 26BBE606A321
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 01:32:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dbOBqNrm
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DO9Ab8BD
 Received: by kanga.kvack.org (Postfix)
-	id 072586B05C7; Mon, 14 Dec 2026 20:29:30 -0500 (EST)
+	id 01A446B05BC; Mon, 14 Dec 2026 20:32:00 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 0238A6B05C8; Mon, 14 Dec 2026 20:29:29 -0500 (EST)
+	id F1C846B05BD; Mon, 14 Dec 2026 20:31:59 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id EA2516B05C9; Mon, 14 Dec 2026 20:29:29 -0500 (EST)
+	id E32BF6B05C9; Mon, 14 Dec 2026 20:31:59 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id C5D076B05C7
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 20:29:29 -0500 (EST)
-Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 42480C05E1
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 01:29:29 +0000 (UTC)
-X-FDA: 85544484858.27.A813F42
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf03.hostedemail.com (Postfix) with ESMTP id 8B43F20005
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 01:29:27 +0000 (UTC)
-Authentication-Results: imf03.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=dbOBqNrm;
-	spf=pass (imf03.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797298167;
-	b=LEyQ5YxIGHZVINtz8iZw+NtY8MQtRVW1cnXZlJ8+9kochwe5b+86cahBFRspSBtZT0O2JK
-	rEteTYQQ4gLLvF7pN3qJnD2NUO96spr0jJCGCx2Nrn6Dr4Yrh7P4pmUWaUwnh5lh+uVDWa
-	/N/BaYv/ojs8Vcdj9krFN6OSgpbecAA=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797298167;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id A71A56B05BC
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 20:31:59 -0500 (EST)
+Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 2987E1A0D5D
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 01:31:59 +0000 (UTC)
+X-FDA: 85544491158.17.43A3830
+Received: from mail-lj1-f173.google.com (mail-lj1-f173.google.com [209.85.208.173])
+	by imf04.hostedemail.com (Postfix) with ESMTP id 2F16C40006
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 01:31:57 +0000 (UTC)
+Authentication-Results: imf04.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=DO9Ab8BD;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	spf=pass (imf04.hostedemail.com: domain of hanchuanhua802@gmail.com designates 209.85.208.173 as permitted sender) smtp.mailfrom=hanchuanhua802@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1797298317;
+	b=XgB4oSk3NWJUM2q+F9HlQfqMl6xWGFoC5WNqSx1MYb5ln9rRszdxiautq8A4nFzWF3nEWA
+	0J24YBkBhe2WneKqb7ziqaS+NDsWJqn8WT6THL5mZR011H72EJ+Cav6iwI8M72eb74jA91
+	ebHAufHY10IhNFG4tSUnAFwV1ipBMNQ=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1797298317;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=qPHE/Xpt6+BG5NRcOjNn9oF3KmGvf++/Aloe2HAcrlk=;
-	b=oqJHpWamj4qIZH5+EYlvRTihnt6FhjBc1WVVpgFBfkw5B7pWLSB4PpFgY7kSfukWSMYz0b
-	gpd5txRAPMFphn8RhTVREp3BI8dWkbEVLFomDdTFsvg1lP/XfaHBc1DIA7sjKpS3fOjKzI
-	DAJO2yCdP5XuBaxKpiaeE0SY3u5tMBA=
-ARC-Authentication-Results: i=1;
-	imf03.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=dbOBqNrm;
-	spf=pass (imf03.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id C2D4540146;
-	Tue, 15 Dec 2026 01:29:26 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 767A21F00936;
-	Tue, 15 Dec 2026 01:29:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797298166;
-	bh=qPHE/Xpt6+BG5NRcOjNn9oF3KmGvf++/Aloe2HAcrlk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dbOBqNrmpFQ8nbcFQ7YaF2Im2fE5DgCiZYpmKJsnoSMy4YAXp2JPAnqVEFJllC7iO
-	 oIek+SErXOrx8e5r/neQkjp0MGs6JeaIh1SRfKi3vHQHzHSpdfuC0rZMOUTnmO4cti
-	 Vuwet7Iwbxp5XrquX7HKaXYVgE2qCm2RVlzOGoiEmH8S3tBD6/3IGL4Mh2V1F99FbW
-	 xlfY3e59dbWUK//eDdyPiB+ONEBHDacIDWyf9HRIq0P67MPJ/lJVX8WyfyGk8TVbfH
-	 45+EtdNZXuhQRxMMJpj9Jt/Wpq6cPiMBvnfGC7azUPIuZQJcG+jj11xOG7aloHCcq1
-	 weGo8wxQBoPNA==
-Message-ID: <sashiko-outbox-269779@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] mm/page-writeback: avoid 32-bit overflow in
- node_dirty_limit()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jingyi Sun" <1045704958@qq.com>, "Andrew Morton" <akpm@linux-foundation.org>, "Jan
- Kara" <jack@suse.cz>, "Matthew Wilcox" <willy@infradead.org>
-Cc: linux-mm@kvack.org
-In-Reply-To: <tencent_66672DB6A7D1EE57BA0D15B642CFF0456808@qq.com>
-References: <tencent_66672DB6A7D1EE57BA0D15B642CFF0456808@qq.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	bh=4+tqRszh5DR+IRKRTZTdqFWJM0DfrrNJwzYq6D4qrZw=;
+	b=OGIysLRHjYFyQLrKibnOMH3ClPTfo7NQPkWPwnhlqRnayto0774QPCFmsytpYogFXZZv0T
+	Eh/ldoDpJS+l0BDRaRIT66DonoA4FxypkM51PWKWSCalKRgN7qYUhs70F/RfDWDbtCYxGk
+	+ME+DcODvKBPbK9q/xmQbxyW77ek/Qg=
+ARC-Authentication-Results: i=2;
+	imf04.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=DO9Ab8BD;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	spf=pass (imf04.hostedemail.com: domain of hanchuanhua802@gmail.com designates 209.85.208.173 as permitted sender) smtp.mailfrom=hanchuanhua802@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-lj1-f173.google.com with SMTP id 38308e7fff4ca-3b5feca18a3so275061fa.2
+        for <linux-mm@kvack.org>; Mon, 14 Dec 2026 17:31:56 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797298315; cv=none;
+        d=google.com; s=arc-20260327;
+        b=FVXJld+kU1SPlxEnMBLdMsd9TxlIr+CkS0tVMchfSw+V93Fr1P+HNKtueru+ggewCh
+         NqB9hV1QHcQb0gVWNH3zz30cBhLW2DnAGciZ+ZU0T4nmnm5qCOvYrSVUfJcxDgCmxuXV
+         7qEPkpJ0rHA40JQf5RfucRqCMb2IShotOmQDZ3j2nHzehbio7d4BszisNnCrwXAzpBXT
+         h0zRcNQ7e3AggTFXNYOwMghbkm1rgbNJJNMg53ZE948Rp+RJbrvsExT2YjjIK1+BiiVd
+         k+ysaakzp3F/eyOXzV3G4IMXvtzp7ewkziC1TjXZVrhzc25S5XklKlU5pjqDEm3dkZnL
+         vvGg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=4+tqRszh5DR+IRKRTZTdqFWJM0DfrrNJwzYq6D4qrZw=;
+        fh=Dkt/gfdDzXQ6K5dWNuScJRxIV5yEnJsou5VAv6OWpgA=;
+        b=Zt/u1DpmZNOfXCfLXyxrwwyOQWAmIBppC1RZLkKa/p5iaeoU5LK6e0jqmGGTuuR+o9
+         rkhJNXGtsXV3PByfaY+Gqx7ALuPcrP7m63RiMpV5o/MRltTzlK7bG3w5WEi6fwQTlZu6
+         vrJug9CbvFirEVd2+hdu5Ea5UvUWneu3h9iTu2E0xL6JPCaKThTLZ40in1mdQFTZ5hTs
+         7mANJhxf6MLmjkOvih53IOY5EAeS0uH1SUeYMEZKq93dy2NDMXK768shducpRiKOfBuE
+         kLcZID68Abch45qNpSSfjuSyMTwBewj6zjHJtK4MDGRLisv+ovBM36YpiUuN0xrTujYM
+         NtcQ==;
+        darn=kvack.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797298315; x=1797903115; darn=kvack.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=4+tqRszh5DR+IRKRTZTdqFWJM0DfrrNJwzYq6D4qrZw=;
+        b=DO9Ab8BDBrSjmO/SoyswlAAxbPy+TEcNVAfIhaRqUKOvUt/uN/CGot+Wt0j8WlCs+w
+         dSaaYfZrz9deYKh/71Cz0LhyDWwKaYcEYJ6+2Q5kayKERsfkRScLnl6WXqGdqQiefa16
+         5Vypsuc1aQT5towvdCvACEFqpO/aeQpu8pd63NuGAUImIvOixuRmWzuv97ZPPDsr/Tgy
+         vLlyE1XY48o7zXNYONv6SjXBF5QUfotXJ7P3XxyAvzQnd06C15kaXuZ/6/ISIz0WaaV9
+         vTIquDEHNoyhowpu28kKLqhXWkWfTMgMJTEZoYtWVu1JRjxJeVRsw0pNqnMoVg6RhDxP
+         RuHg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797298315; x=1797903115;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=4+tqRszh5DR+IRKRTZTdqFWJM0DfrrNJwzYq6D4qrZw=;
+        b=A8CwO028r8X8tKL0fRjuaRCyj13WP2pVY/sh39/yUd8vioMxmbB4etomyzGIBIl16E
+         PMHlJn9L/tY7tyg0Px7sqid+ov9g6OvA0IV67Oobd5e+YRKPunomu/paVu6EiOLJK5Bx
+         Sw3MaX6vExAN6bgrJx9ZT34SuT58ItH7wW/A3DfjTrK4OfDd40b5hVu+FRIOoGrlHIIJ
+         syKmVQ8IqegFNdA4b9iaGoxZBnTFZDSs331HB3bf4FgcmqDAe2mpBvVaWL0Wd+tAa5Ut
+         8juG21PD0eWPj+ctW4BbGWDJt+ofrH3Ah4P3NWOY4yj2md0M/smfchVPPlqRjSY9WAPK
+         1DAg==
+X-Forwarded-Encrypted: i=1; AL+hErGk/2ihlNIbPQrIb6zNN144p8H5i4TRtJrGhLfjlyJPpY7v9AjcJjnmzPcmCvKRAC3YtxepRlfmtQ==@kvack.org
+X-Gm-Message-State: AB4q+uGX6EW1nk2y8hHY2v1L9FJJjCOJF8F52BD9ZVbwqwqPlbJrarol
+	3c1TeXcbxaz7cvq/fQ60rGTEflmw8aUxU2jt8Gc6VBTaw1jfFKcYzBh5SVqbcZr1Z5wuOi6Td8v
+	k1N6tVDF4BXtCxrlA/Y/HTfbaGun7rTA=
+X-Gm-Gg: AZFdTZdCQYJPWqHCczdQwZgyAS+xgB87R31v1omV2sshl+a4hq9cGBwurMlRu/Gl45e
+	lgiu7HY7vcjAFxIEW25KThci7PtHvy7FfC/fC/ZtLkWh6VhvsxJ6WLUmKZSvJPFLgXOV6rOlmna
+	wfyySt2RVCP76yz8xIQs3T0h2m4JBXyMvP4tGyuH8SoG+FTSZ+PS0pX4A5yVk/ouY9HaJ0fBHZl
+	/I5re+F45jj3Ry2WIhiM/NT6g+a41DO6cqzUyRYJkOg0adItDJzKcofuclPFJhJGk02XY+v+RU8
+	bYJEWnXpCNAu0JxMjE7+pUvGZKzpP1rG7eWqfh7lCIHD+5TfH0EQGyK3CIG+3NEG9/4NRmelwVt
+	ymeVxZ1LNhDPhepCrbsdf/nuJo6mi+dp9txioeA==
+X-Received: by 2002:a05:6512:3095:b0:5c3:9015:772e with SMTP id
+ 2adb3069b0e04-5c53f0574f8mr238454e87.1.1797298315346; Mon, 14 Dec 2026
+ 17:31:55 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 01:29:26 +0000
-X-Stat-Signature: 5xmhkfty6uuh3j8yehixmxnu71b61kr5
+References: <20261214022125.150073-1-surenb@google.com> <20261214022125.150073-2-surenb@google.com>
+ <381ad59f-fe30-4889-8267-13d25af2d0fa@kernel.org>
+In-Reply-To: <381ad59f-fe30-4889-8267-13d25af2d0fa@kernel.org>
+From: chuanhua han <hanchuanhua802@gmail.com>
+Date: Tue, 15 Dec 2026 09:31:43 +0800
+X-Gm-Features: Aa3M54plAiferpeTGJtkio0UpF_LWJOZEWFjh-E--CHrI3KB3yRCWEg1JnHKtx4
+Message-ID: <CAD0eUrYGm9KGx5j6wa2-phnp9TBNwrebnM7dVp8GD_i2Am-cSg@mail.gmail.com>
+Subject: Re: [PATCH 1/4] mm/vma: do not drop the RCU read lock in vma_start_read()
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Suren Baghdasaryan <surenb@google.com>, akpm@linux-foundation.org, ljs@kernel.org, 
+	liam@infradead.org, vbabka@kernel.org, shakeel.butt@linux.dev, 
+	pfalcato@suse.de, jannh@google.com, rppt@kernel.org, mhocko@suse.com, 
+	baohua@kernel.org, wangzicheng@honor.com, ast@kernel.org, song@kernel.org, 
+	jolsa@kernel.org, ihor.solodrai@linux.dev, daniel@iogearbox.net, 
+	andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, martin.lau@linux.dev, 
+	yonghong.song@linux.dev, emil@etsalapatis.com, brauner@kernel.org, 
+	jack@suse.cz, adobriyan@gmail.com, corbet@lwn.net, skhan@linuxfoundation.org, 
+	rdunlap@infradead.org, linux-mm@kvack.org, linux-doc@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	bpf@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-Rspam-User:
-X-Rspamd-Queue-Id: 8B43F20005
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797298167-564184
-X-HE-Meta: U2FsdGVkX1+pYPT03y6LhCV011YeGbQjWk2oQanW9gzDYTo0u9t2FfwRb0WwPe+84C+H/GNBSP24wZhucd1Ig1m2hNkQL3QxFvgrDPO89DnjXCp8W3uyrFEw2YyJAoKXBc4Fi8zQrxGQUlGRZPe4Vwz/kKigNvJM+XB/orSWo45fkmbCeslWIw68oQXt5X2l2RBYRaG8/Y294OWLzNYQ6PLvwoVmLV+OphdOIa2Hdf7qqMq6ogtXPYMwYxnXs0QmAgKaJ+S3sWnRgCWLWRDWL5QSx+YhZS8pTJqg8RtDJOpILQ/u0Yidfwh+2ZzdPAaemGOdNIiyiXt6Gc8dcwwz97JgJC/Nuv/uGC6BDhpyiUDLdTmiLn4ZLWwLIshPbWKyPwhp+Z7QeqI+NHKaGZ9ooBzNm9T+fVuC9BzxPoUcphQ3t+R05POUK9cTxvTkAPun6Iea4DRvQmftGw09ogGdHOymTOOrcBp4LrF16liyCLyrV5cB1I8e1Zb8/M11YP4JvBa88bp6FaJcp7XjXVuMyRoAR96zCP8a43iL4rW4smDagd/AkOmB9X+wzCF3pxFKhB+Sk35LmIcSDmbwBfQv/MQJSj1x0eyQHweCanlYtubCoSymfcOsV4Yxrfcv7Aya5uPzMv9qQtguXvgfgDFd5rV7vwogmxxCKyZ9kXKeFAFczvTO0lKi0bT16lB3CKuxeNCrqFX/odLhtqVyhFi6D6qYmeJW5Qqbnc1Ipdaz0EfiVgRR/Q341cYiuq4UCV5JDnMyTnmw6vbA0KrMYXogLwxJzY/fY+l7Cesrd4cYrH7chXMWdgUeu8e/velNepheLPmUlWgDUuZvWQt+8kbEA2DG/BbruQ/w1VhGtHn4q2PcOAjFsvq0Oy/UwU+hmXL1oXy0xpso++KIusMRtpRvLePTHUB1QY+ijfkq5pHrYvNqJ+fb7bLNDpjVAFXHBeGw9Q16skmj360oXlzK4Un
- sFtA/y9t
- 5aQ8aA+sCznfoDAnFck4NngdOHzE0dJa6cnpp8+M0s2+G89tyabsUWicZTuim8MFgy8zXCRzMku9FXp1jhWVtTZBmLC75BKLy213LIi7N+5/LdE0098JorAW2A7TQo/21/PicMpdlAj0MzH2mTZFP8UB3GYjOdpGAtSDAR0m8T6hOcsaKF2D451NSaoS1FRksiyS5SZePBEYPWIIAp0JKo32DEVt8d3kEBxkluSnW4mQ2UqOvzPjGFO1ivtv0TmgkKoRO49doSRZwJM5r4sr0ggAts8Co70w8WhG7Vnq3VWEzg7xZj6gB5eqy3yLNMhy333qMtpaeO+G3QdUXPTaOu2gfy3EVtT+qo00GPvm7X9KyHop1DASireIMz2p5NDvl8qdenrvYgee1j7iwqGvZeZpDHIoF3A/9wtgQD+p9mvn/ZvBwyJ0xr+C2EUrwHhAWMZMK4iuQP1VD/5rX4cUIE5jPCJYWj/bV2TLa0Od+9Gk71C7OhPMHGssw9LR1Xgz/Yp0IcZOhHa6QGEa4tt9TAZfvWZK7cCLjPUBmoIaPS2dLAPClJ8PeUYfTU++XBVPxaTFUaPSKPiaucYvEi8LpanJ+pDsHAOSp6wuJZ9lCuoYGiT2UVmCCrsC/ICSmA3rT7STIEF54C2qrJpxPGicjE0jiBWL0G8OyxH6cNNaWJ1azKl8s3t+ZtbLlvxIHgLMcJ6wckM/cwha/dl3as3oOZHEFfemhQxJTk/MEqlqhyY1xNhQaYcAM55DdQdE1BbDjkzGVcVbTgdWhIkZBQfwkqABcQhrXcmxULYp/7O08MikWXQ9Oz9HcdyySQReUnuqNiDzV
+X-Rspamd-Queue-Id: 2F16C40006
+X-Rspamd-Server: rspam03
+X-Stat-Signature: zzwi38qawgdosxgqt8ptasw3pmebewkm
+X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1797298317-710025
+X-HE-Meta: U2FsdGVkX18H8XSozIDn/TQO+6h5SOCCWU7ZG/IJf/coSmrWEJ7I9wqBPWbHXZ9d0dDNXTT5rzUEL/X68Z3Y8DnwLQ8eEkQfu59U31wrY8VBFUGDBUAVUmlhyiiON59Z5vzb1rFZCB4Jk8ETihctmVOgC2Mfsc1ASHR87vom8SIBSx5W05j+gyq1FojvJqIXmJqNJ5/GJXNpeQ2uxpbu9UKgcqdK5I/zo74jzgdTC3V72Bo8J1M37Dap9rJwxE8NpCyRJLb076hL0bNN9XyP7Xi/7QhqCtKamPrOUDICtws30UOSV6uwWiaueL0/0Lg7MIjcmwsOgtM2NtfvfZMXfywbEibCMLxUxZXx+UUk+xigYxvyqJMpfFRO6dfChFUmj/suuXT9pqztiY8MtYL7HAijr8tcedolj+uTa7c0Yppj1B/d1f8Bf4KGJyTHKXp5mSqMa3UmjZsJBezgWAV/lFORD6FbLq3sBjTB8uUJjqhZzTpvZ00QwGmptd2Wkvjs/ZlovgD8WWcHCSecsKRNk/nvQKAY3VmeUNkpG6iocorr8L2EAFt44iinAmLnHTvC+gWF7pa3ZTfC4yqWIAVWT6siO+muKIaHd1GtjydiJOeuGSeohLWwOHJogLg/ZX4n0vp4QPECF0+M2VAX+cvbRuOOnfZvIqgmDAH4bBtLDD4RTOhoMomk9DxpsuA0uC6EaGB5Nm9Zctu0hIhFxgHZrqeKrLGw7aukNSrCPFIJT+ShoDcsnSNZHIT8Qd57ln/uDtnDAet4Qalp8ixqA5dndarRl7hM4GzYFPg1Plcx17FLZkDm61NnNacVV7wOxbtOLIZWzF4dX3llSqitSj7zbXTecEXQoVUeLWtlwUf/5WX/CDFfTTgwZ+X3PSu/jr1lSUotY8aEpE5BX6R3E40GICa40TxBq4uPySsu/hWqJfuCwcaYJcpew0+PNMRmQ8rO/0VDqkktGpHONbzvh1D
+ 7SqTyFbN
+ H162slVMcDiiSN0vDkcnBFNXEIJhH2nY9EvwekCJ+uSpUzoqnFZwrVrLFKkq7nnbx1Z6Kp7aRzlZlJkdBdZ9NU3cIZDz6JptVUvKM737uBA0n/mtI2HfwJOhrg5zr+i8gKj5TfUHXW7fPTbuqygxv9imBf57UizmLfULan9RVxADP7JTXdhJokHbnzBsoVhD8SIWaeqqBHdXJ3J6ndhVy/4i6a6YV+g5dm2a4dx++zVI/2lZQmMqT1qqQCAirj3vZsHkFCG+HlMDhZrUG9reH5OS4++WY8HhCJG2o2UnhS5ffj8TzlK0w9KcovD4qFTsp4wzPfeMkEUXzQpL7H6xz+6N5SFBv6e4wwBkwiRc+fGlBA1z/BmZVf2OOTemMplfY4uXakt6HGFgd7z33iwBxn4Nt6fLnqRjTE/wtkpsqIHZ3scIImFyiKkuvvXpAd9f3KNhWYLI8nkm4inYKe+q4qNOuIL8SvBRW6uZYFDDLYukvFRKhrWB2DnLUMN22pGUYYQHpdneB5n20/tHtDTWPZv8bxNISPzrSomidqe6dvmClUKSyI0SC2FkN1ts5E6SLtQxyrPwhmRN/Hhn51OcdBjZfxeQ+b5eykJc97LzefPiaZt6GXT4i0+95QhOeKOFfk5MpYWX0wczzx3oseg2aSI7ovUdNlL2jSLGw0QlRI2qqZmRL2Xeunq7ya8s5jvf9Of4lIVKpgEZtlL6tLbwJsn3l+6jqn2xHWzm/rRdOqOuyYn5cO+8CtuEGGThk+XNWvVImHWTQAyBft7Szj6yXnxmK+/roatJu3FFS
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,71 +153,46 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] mm: x86_64 #DE divide error in node_dirty_limit() via
-  mul_u64_u64_div_u64()
-- [Medium] mm: 32-bit truncation of u64 result and RT boost in
-  node_dirty_limit()
+On Tue, Dec 15, 2026 at 12:37=E2=80=AFAM David Hildenbrand (Arm)
+<david@kernel.org> wrote:
+>
+> On 12/14/26 03:21, Suren Baghdasaryan wrote:
+> > vma_start_read() must be called with the RCU read lock held, but it
+> > releases that lock if it fails to lock the VMA. Callers therefore
+> > have to track whether they are still inside an RCU read-side critical
+> > section depending on the return value, and the two callers compensate
+> > in different ways: lock_vma_under_rcu() drops the RCU lock only on
+> > success, while lock_next_vma() has to re-acquire it before retrying a
+> > detached VMA.
+> >
+> > The RCU lock was dropped on failure by commit 0b16f8bed19c ("mm: change
+> > vma_start_read() to drop RCU lock on failure") because mmdrop() had to =
+be
+> > called outside of the RCU read-side critical section. In the current
+> > code, the mm is dropped via mmdrop_async(), so this is no longer needed=
+.
+> >
+> > Make vma_start_read() always keep the RCU read lock locked. This makes
+> > the locking simpler. Simplify its users.
+> >
+> > No functional change intended.
+> >
+> > Signed-off-by: Suren Baghdasaryan <surenb@google.com>
+> > ---
+>
+> Acked-by: David Hildenbrand (Arm) <david@kernel.org>
+>
+> --
+> Cheers,
+>
+> David
+
+LGTM.
+
+Reviewed-by: Chuanhua Han <hanchuanhua@xiaomi.com>
+
+
 --
-
-commit 4d8b8d03addb7425ea96432a8c467f27ec8a411a
-Author: Jingyi Sun <1045704958@qq.com>
-
-mm/page-writeback: avoid 32-bit overflow in node_dirty_limit()
-
-This commit replaces the unsigned long multiply-and-divide in
-node_dirty_limit() with mul_u64_u64_div_u64() to avoid intermediate
-overflow when vm_dirty_bytes is set.
-
-> diff --git a/mm/page-writeback.c b/mm/page-writeback.c
-> index 5e3e70f2f560e..036601d4c5cb5 100644
-> --- a/mm/page-writeback.c
-> +++ b/mm/page-writeback.c
-> @@ -441,8 +441,8 @@ static unsigned long node_dirty_limit(struct pglist_d=
-ata *pgdat)
->  	unsigned long dirty;
-> =20
->  	if (vm_dirty_bytes)
-> -		dirty =3D DIV_ROUND_UP(vm_dirty_bytes, PAGE_SIZE) *
-> -			node_memory / global_dirtyable_memory();
-> +		dirty =3D mul_u64_u64_div_u64(DIV_ROUND_UP(vm_dirty_bytes, PAGE_SIZE),
-> +					    node_memory, global_dirtyable_memory());
-
-[Severity: Medium]
-Can mul_u64_u64_div_u64() trigger a kernel divide error (#DE) on x86_64?
-
-On x86_64, mul_u64_add_u64_div_u64() runs mulq followed by divq with no
-overflow check, so a quotient above U64_MAX traps in kernel mode.
-Because global_dirtyable_memory() subtracts totalreserve_pages across
-all nodes, it can drop to 1 while node_memory remains large.
-
-In addition, vm.dirty_bytes has no .extra2 bound, so
-dirty_bytes_handler() stores values up to ULONG_MAX in vm_dirty_bytes
-before checking > UINT_MAX and rolling back.  A concurrent
-node_dirty_limit() call can then overflow divq and crash the kernel.
-
-Clamping node_memory to global_dirtyable_memory() before calling
-mul_u64_u64_div_u64() keeps the quotient bounded and avoids the trap.
-
-[Severity: Medium]
-Does storing the u64 return value of mul_u64_u64_div_u64() into unsigned
-long dirty silently truncate on 32-bit architectures?
-
-On 32-bit CONFIG_HIGHMEM systems with vm_highmem_is_dirtyable disabled,
-node_dirtyable_memory() includes highmem while global_dirtyable_memory()
-subtracts it.  Under lowmem pressure, node_memory can greatly exceed
-global_dirtyable_memory() and produce a quotient >=3D 2^32.
-
-That value truncates modulo 2^32 when assigned to unsigned long dirty
-before the UINT_MAX clamp, which can collapse the limit to 0 and make
-get_page_from_freelist() skip the node for __GFP_WRITE allocations.
-
-For the same reason, the RT/DL boost (dirty +=3D dirty / 4) can also wrap
-32-bit unsigned long before clamping.  Using u64 for dirty and
-min_t(u64, dirty, UINT_MAX) avoids both.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/tencent_66672DB6A7D=
-1EE57BA0D15B642CFF0456808@qq.com?part=3D1
+Thanks,
+Chuanhua
 
