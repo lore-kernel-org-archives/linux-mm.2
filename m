@@ -1,62 +1,62 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8BDB460A2604
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 11:21:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id AC4A8606A6A9
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 11:21:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=r7MKmNF4
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=gCdyJs7G
 Received: by kanga.kvack.org (Postfix)
-	id 6D5C76B05B4; Tue, 15 Dec 2026 06:21:17 -0500 (EST)
+	id D64E76B05B5; Tue, 15 Dec 2026 06:21:21 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 686066B05B5; Tue, 15 Dec 2026 06:21:17 -0500 (EST)
+	id D3D016B05B6; Tue, 15 Dec 2026 06:21:21 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 59C6E6B05B6; Tue, 15 Dec 2026 06:21:17 -0500 (EST)
+	id C539A6B05B7; Tue, 15 Dec 2026 06:21:21 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 31D136B05B4
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 06:21:17 -0500 (EST)
-Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id A6931A81D0
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 11:21:16 +0000 (UTC)
-X-FDA: 85545976152.19.D7AE7F4
-Received: from mta0.migadu.com (out-77.mta0.migadu.com [91.218.175.77])
-	by imf25.hostedemail.com (Postfix) with ESMTP id 3327EA000F
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 11:21:12 +0000 (UTC)
-Authentication-Results: imf25.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=r7MKmNF4;
-	spf=pass (imf25.hostedemail.com: domain of bradley.morgan@linux.dev designates 91.218.175.77 as permitted sender) smtp.mailfrom=bradley.morgan@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id A8E2C6B05B5
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 06:21:21 -0500 (EST)
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 4BB05405CB
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 11:21:21 +0000 (UTC)
+X-FDA: 85545976362.07.47A2004
+Received: from mta0.migadu.com (out-83.mta0.migadu.com [91.218.175.83])
+	by imf14.hostedemail.com (Postfix) with ESMTP id 4DBA1100010
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 11:21:19 +0000 (UTC)
+Authentication-Results: imf14.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=gCdyJs7G;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf14.hostedemail.com: domain of bradley.morgan@linux.dev designates 91.218.175.83 as permitted sender) smtp.mailfrom=bradley.morgan@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797333675;
-	b=RlmsZOuaAxxHYeqng45UHD/qluG6Idm1HTqGNmpEjodWIr5adYpFpkmNNYJpx/+bHmdfp4
-	p500Yk+DbfvcpcS9q25f+GmGNKPg8Up2EmpzJIvK8818lqfYkrLrGEJqZToL04X+prcMsq
-	Px3ZdKPbV2wMCq8u/Kq4m3kXNQyFWVU=
+	t=1797333679;
+	b=ifuOfEQlX6ph6ifHbMXRtAoHuTdLrgw/COvCwx4hqXknHM89N2ttKRbuMW2eWsFWz8VmOY
+	+2H92lRDAalrZG9rBW0lmWz1IcxY3L/igZSb42obppSDP5ucouI5xfCT5JFqZO4oOZhel1
+	nEuJGMu6pXB6t1eFxjz5t3S+RHSUW8o=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797333675;
+	s=arc-20220608; t=1797333679;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=fPm8A5Gw4cwSY45Hhpv7qy4IIhN+HxNCq4bD2TRj5Zc=;
-	b=siQDkW+r1RaJzcDdSM0aQerBWZM7pJdjsqfPDe05ciq9s+qhOBTg56VVvDfiDQwp7EI60K
-	4vH1COWe7gbKDfiMnPlMKK4d9GXZ8ElrxahKX5KonpjPEeu9vaRF56f2pV1bz7emIckn5i
-	qrmQY9Xs7gKgVmTvj1XqHGZPzbIIa10=
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=0TuLkkrfYjGTLLLQbDfb71O03zVChxJH/2POB+nX7+s=;
+	b=mf74o7R9G4jHMtlZ4KuXwkQQ9HssIxJGgRhxQHJGyvqQrMS0JR2wiFjKw41r8np7asviUV
+	+V+B0QMlgIj8Ei5JqHrYCUEqpV7FLUVDCqiP8Qj9AY/vFXNVfu/FufMHA0uYbbW5PS0b6a
+	MPzDHEt+2fitQLNq/fKfrupaLb6TOho=
 ARC-Authentication-Results: i=1;
-	imf25.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=r7MKmNF4;
-	spf=pass (imf25.hostedemail.com: domain of bradley.morgan@linux.dev designates 91.218.175.77 as permitted sender) smtp.mailfrom=bradley.morgan@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+	imf14.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=gCdyJs7G;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf14.hostedemail.com: domain of bradley.morgan@linux.dev designates 91.218.175.83 as permitted sender) smtp.mailfrom=bradley.morgan@linux.dev
 X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=FU9japItzURIOH5Xu9AAqs5AXaBl6drDlDfPRHCoFXU=;
+DKIM-Signature: a=rsa-sha256; bh=NcJQvsSXN6wY91wH5J3IG9h1GHBX2dwOWRPvWIL/gYM=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797333671; v=1; x=1797938471;
- b=r7MKmNF4XSsGY5pcBwiqt5lMhphQ1vdAL7+at5hGY0zx7TsYtBHYTACqzS5CGjeANdmymTQd
- Obs5lU7xTD1GRPQICmTwDnrbRqOd2OOeZGYGNHs/EXzLy8anjiEpCmfM+zpE97X/3BdewF8mqHL
- m9c4h2hyI87TByDuhO9H6nA8=
+ t=1797333677; v=1; x=1797938477;
+ b=gCdyJs7GSGCxCXDoXGqhlC0VSC16tf3fPgW+Mtfwv/Dfuqp8sQcSy5raFwmx81RD6lszku1C
+ IazBiI9/eeq+AY3pB2zpr1RnzPQqiZWT26am7lb9bCZhCRk4pesOjc0lgZ1PxK5opnG1NguuuLJ
+ eo9ZNsC03/4aggRZfP1AxzC4=
 X-Envelope-To: linux-mm@kvack.org
-Received: by mta12.migadu.com with ESMTPS id 04c9716dcc03a873;
-	Tue, 15 Dec 2026 11:21:11 +0000
-X-Mizu-Trace-ID: 04c9716dcc03a873
+Received: by mta11.migadu.com with ESMTPS id 942a3cfbec305c5f;
+	Tue, 15 Dec 2026 11:21:17 +0000
+X-Mizu-Trace-ID: 942a3cfbec305c5f
 X-Migadu-Flow: FLOW_OUT
 From: Bradley Morgan <bradley.morgan@linux.dev>
 To: Andrew Morton <akpm@linux-foundation.org>
@@ -70,25 +70,27 @@ Cc: linux-kernel@vger.kernel.org,
 	"Dr . Thomas Orgis" <thomas.orgis@uni-hamburg.de>,
 	Shuah Khan <shuah@kernel.org>,
 	Bradley Morgan <bradley.morgan@linux.dev>
-Subject: [RFC PATCH v2 0/3] taskstats: complete TGID accounting and a lifetime task counter, v18
-Date: Tue, 15 Dec 2026 11:21:06 +0000
-Message-ID: <20261215112109.2101048-1-bradley.morgan@linux.dev>
+Subject: [RFC PATCH v2 1/3] taskstats: add TGID lifetime task counter, version 18
+Date: Tue, 15 Dec 2026 11:21:07 +0000
+Message-ID: <20261215112109.2101048-2-bradley.morgan@linux.dev>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261215112109.2101048-1-bradley.morgan@linux.dev>
+References: <20261215112109.2101048-1-bradley.morgan@linux.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 3327EA000F
+X-Rspamd-Queue-Id: 4DBA1100010
+X-Stat-Signature: yibhg7q9q4zy15u61599cpfphwdmxdcp
 X-Rspam-User:
-X-Stat-Signature: 9s79zqat946e8r3x9c7pdfheew593f1s
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797333672-655614
-X-HE-Meta: U2FsdGVkX1/QjG0BFy8RjGtkfNTE5kyRGuHWT/f183RdVrSVOsn54WQSb4b9WnnEyVhsOY0Q8FhKK83Sz5wq+pQiXyfy72D3tX85ipiJgUSwL86/+IBkhxnYft6VlwYETfPRWEWa5Om7MBLmfhXTbDz0mt8VNl41f96lRW7AB7kHPTiKhriM/h3nCM7l/c47TgDbINgisswUUakeoWLeI7VdkNWxGQu6OVIds9XF0JuRYwOeQRHuqh4ivTao+XDC0duRGKSDDz0OldFEoyH09fY8hWnHnccXA45wB4j9/pXq89fAI5JUjQ6qYxn07bNFwtSZZr6lCaZr/w2eKZx1WOanhWpcjvR5MZZaYzKmf/7yctyd0LDoMY1dyRo0qMjo1bvkbZfXUwyXWarpxqdUxLLKbUwC/8OPWpGlLcslvMEPjY5DtyEeMtEYRxbIMHenyeV3CcQ4UBWmg2gBNmsMspmH70q8E8emwPp0kjk2U5kgk0kw51t3esSSnD7FeDboGhH5iuf7++JChzsVF2fHi9+ui+oVN0q6iuLUD6pmXjVA2hUUaM+AyrocxVzs19vLXo/mx0iCNkA8ZSD2TmjiJZ7XfsRfXvt2+Ty94wUlulH1sYv3WgZKIKuKN0DZH9I25DDkOO/l+rOlGE/15YqBB+aypHAJHB86UZiIMj9xmAU0lRReoh4bOwUOrTbIYk/dUi07yuIlEBjYss67kPl3wfsZDHWsUgq3Te6EEK2RaSTejqAEOujYcsluCvwPHEFf8PLNDU1dW9LIyxG5enXOExOkvDuxS8Pbef/vOIDVRYnY1J3o+hLAslpwKJ8EFjoa5vHskllg+qvWfGCni1NMEWOnZ+Q/gohreb0CUqkBaKSGoIwdEd6PRhilHiyFP+Vi0Y8yscqypeUwzq0qQXXgkv4fCUJSvap2op49SO3KsEDnkglmQvxpJYVvl+oDtFqWmwN3lUSUeXOHVXN4m8p
- EfuxoChP
- ZYYeqZMMmoKcdhGyvgMkprmI2Pd5Ht4mFzfAN4ABAs4Wnt1veU0gT5W1hpVXmhvZB+cRcvFTpex0pSR3USdRbJX4MSnaKpIcR5cbMyb+z8lJsKdTYDALzJspwe/6tFW5RgVidzu9ff3A8OsnOZoxur8HZcesrED7Cy1DjTGzMB8gSXYbIWXd5TUAh5gX0M5PZKC2I0a8ooYwUWfLATc6fU9oVPoeljIgPo+4cGr9Im8At3llpDOgFLO78eEnatP+5s/wYeM7HbD7FGBPE6wwvkchppSrhSRz8hZsNCYQ04xwY5bqWxBquqCvMbiAAOfNlylK3SeWntf8ElXa6JItMqxORYgPHCM4lJ7trrRu8sRBBGZF0fmq0S6beIf9jdEqX77TUUhsiWIfz2+SLVWIu1gekXLSSS43bU1ljQvskFfdnu+LFuioS1BrkpjO21fwdMIKn
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1797333679-16351
+X-HE-Meta: U2FsdGVkX1/X/SOXPcdbEkzfGoiJS3L4QeaWfzFKVJHs37BHeQ/msj8UY887yz0YPxzUTEIy9arnM0Z8bHUxJrHkuJXfZI0rMrtWhzIM8cyLqpP8KZX6Kz3+iAc7AIKB6YnFMa3jq3DqTtEXj3ROLg2DKs1pfVoPBg32XMyxIgNDXRRJngMAjxVfp9WBlZ726JTbjoR2LtJjC9V84c769ZxWmI88Cn+Lx5HLbVOulRUGE+/Y0yGr/y8R9FsfUNPgF9+GJ+yE9B10nDYryg/q4ULYg1hX0h/xyQyhW0/Tej3iuN90OwasvYht6jHpzklWlEqoUfzodwjBk6b8WkFkwpC1BqdO7wO/NnM7xoHMYd+D5Iyn56n1pRBaN8fhCs582rBhsfzjtSTPrGQMtpZNsLYQKN2EuWu5m7bA89sBdnfCm+M1Krz8I38SpPW52X1jkDCt5sJ+6S1yrBcSajkwZmDUPFFN4GPGgR9u0TVei0ZuM5/rexUq7SHy7DFbjAtxvgxdOoUgt43m9820vt3f5uJB03JZ4wTtvBJD32D5hPk91K78/vfAtKSXkwruYwrWKmDza0JpzMFTOjPhQ8A/3LU88R34ovuvrfGzyO32xoGGSqJlYXnW/VqrqYKMv7W/rqY2J5rUf/96JPROncJEtSsqNX/jqzAii0+3RgDNXoiGSsI3SWlNzzAfIF7Qt6JaQDr2eqv6c5qP/43Dr8w0aBw7of9lAfeUVxX9j1YG8grcmzZ9Z/WFcc3p18Yk5EKVAY2JBnmcIhZFLRNQWp76r92bdUtolmn9ZW8reIhnA2iwc4St+naz8pGWTig0G4L3zD1l2ZPZTrOmbAOoGl9e8a1zvqyEyahHcpz9qM5cbwTI7wfn/Uiw0AcrRx9tIHUZSyN2TQVZsEcL0PMy9kMhDwaV2lRBPtKB84Sf9IgamIbPoUPRL7xnJROIi9YazmhBTktEK+jh8zyX7SAnFJi
+ tuaTK2Hw
+ 0uHXLTk0ek3S/1+iolfo6FSJDcSfqPZ870vyWU6yrtkHvB/12U19TTQSZmP2n/yhJtkH/S7JWwjtHqDFy5KtLyO9aD1xbuoXO6ODHiSPRi43UHuHDNLESZ77R7OraC+oEUKadl+al6S3TqxffRi9c+97oTnSvqwzs+sUA4KNAu47yxmF9dUjYISiYX6TCGU2/oWUzVB2u3QcAbt1yOcqJ6g6azzBvW2rfzKkmDvBYLKSvkSwndLtbUnWWAzZDC9a60QQTew9X69RW28HUl2AWmcDs1ENrXPfWEnia/+/gC8owUc0F+qxYmeGHwdX81hnhcRcXfNNSMca7z/Md0YaRFdH1REcOPXfWkiyY6jWPdem8a3FOLhggKGvT3meSAw2MHaZvn6BvVuguuoGDJIPQ9eBkNAHd/GLtbcgoA5fXMaqM/ddKD8h8zaCk30ALsoSpoNWPSC0JqoiAqCa9ZbonGfc1wevPGippNMaq4mSy49UYvU8=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -97,57 +99,75 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-akpm, Balbir, Yiyang,
+Thomas asked for a counter for total tasks over the group
+lifetime, so he can get tasks per process from a TGID exit dataset
+alone instead of counting every thread himself. There is no such
+field right now. TASKSTATS_VERSION is 17 and the TGID record has
+nothing that says how many threads a group ever had, e.g, some
+counter you could read on exit and be done with it.
 
-V2, accounting for the review on V1.
+Add __u64 ac_tgid_tasks at the end of struct taskstats and bump
+TASKSTATS_VERSION to 18. It goes at the end, per the rules in the
+header comment, so old user space keeps working. The tools copy
+of the header is identical to the kernel one, so it gets the same
+change.
 
-Balbir asked how threads that already exited the group get
-accounted in the remaining _tgid fields. Dead threads are counted
-once at exit into signal stats, live threads are added on query
-into a copy, the live scan is never written back. So nothing is
-counted twice and nothing dead goes missing, same shape as the
-CPU fields already there. Counter is threads ever created, not
-threads exited, thats the number Thomas asked for. Hiwater is a
-max across the group, coremem, virtmem and the IO stats are sums,
-group walltime in ac_tgetime is set from the leader, not summed.
+This patch adds the field only. Nothing fills it in yet, that is
+the next patch.
 
-Yiyang and sashiko both flagged the mm reads in V1. Every thread
-shares one mm, so sampling hiwater and exe per thread under
-siglock was wrong twice over, it bounces mm_users for the same
-numbers and get_task_mm() takes alloc_lock with IRQs off,
-mmput() can sleep in there. V2 samples once per group outside
-the lock. Query path picks one live thread, drops the sighand
-lock, samples that. Exit path samples the exiting thread before
-siglock, taskstats runs before exit_mm() so the mm is still
-there. A failed sample leaves the stored exe alone, V1 could
-clobber it with zeroes when the leader was already going away.
-
-Selftest fixes too, Makefile header includes folded in so it
-builds against the tree headers, memcpy clamped to the attribute
-length, plan set after the skip checks, counter check polls
-after join instead of flaking on exit timing.
-
-Identity fields still left out on purpose, ac_uid, ac_gid,
-ac_pid, ac_ppid, ac_comm, ac_btime. If you want any of those in
-the TGID record too, say so and I will add them.
-
-Bradley Morgan (3):
-  taskstats: add TGID lifetime task counter, version 18
-  taskstats: fill missing fields in TGID accounting
-  selftests/acct: cover TGID v18 fields in the retention test
-
- include/linux/tsacct_kern.h                   |  3 +
- include/uapi/linux/taskstats.h                |  5 +-
- kernel/taskstats.c                            | 92 ++++++++++++++++++-
- kernel/tsacct.c                               | 23 +++++
- tools/include/uapi/linux/taskstats.h          |  5 +-
- tools/testing/selftests/acct/Makefile         |  2 +
- .../acct/taskstats_fill_stats_tgid.c          | 42 +++++++--
- 7 files changed, 158 insertions(+), 14 deletions(-)
-
+Link: https://lkml.indiana.edu/2603.3/10973.html
+Signed-off-by: Bradley Morgan <bradley.morgan@linux.dev>
 ---
-Thanks!
+ include/uapi/linux/taskstats.h       | 5 ++++-
+ tools/include/uapi/linux/taskstats.h | 5 ++++-
+ 2 files changed, 8 insertions(+), 2 deletions(-)
 
+diff --git a/include/uapi/linux/taskstats.h b/include/uapi/linux/taskstats.h
+index 3ae25f3ce..97c343598 100644
+--- a/include/uapi/linux/taskstats.h
++++ b/include/uapi/linux/taskstats.h
+@@ -35,7 +35,7 @@
+  */
+ 
+ 
+-#define TASKSTATS_VERSION	17
++#define TASKSTATS_VERSION	18
+ #define TS_COMM_LEN		32	/* should be >= TASK_COMM_LEN
+ 					 * in linux/sched.h */
+ 
+@@ -241,6 +241,9 @@ struct taskstats {
+ 	struct __kernel_timespec compact_delay_max_ts;
+ 	struct __kernel_timespec wpcopy_delay_max_ts;
+ 	struct __kernel_timespec irq_delay_max_ts;
++
++	/* v18: total tasks over the group lifetime */
++	__u64	ac_tgid_tasks;	/* total tasks ever in the thread group */
+ };
+ 
+ 
+diff --git a/tools/include/uapi/linux/taskstats.h b/tools/include/uapi/linux/taskstats.h
+index 3ae25f3ce..97c343598 100644
+--- a/tools/include/uapi/linux/taskstats.h
++++ b/tools/include/uapi/linux/taskstats.h
+@@ -35,7 +35,7 @@
+  */
+ 
+ 
+-#define TASKSTATS_VERSION	17
++#define TASKSTATS_VERSION	18
+ #define TS_COMM_LEN		32	/* should be >= TASK_COMM_LEN
+ 					 * in linux/sched.h */
+ 
+@@ -241,6 +241,9 @@ struct taskstats {
+ 	struct __kernel_timespec compact_delay_max_ts;
+ 	struct __kernel_timespec wpcopy_delay_max_ts;
+ 	struct __kernel_timespec irq_delay_max_ts;
++
++	/* v18: total tasks over the group lifetime */
++	__u64	ac_tgid_tasks;	/* total tasks ever in the thread group */
+ };
+ 
+ 
 -- 
 2.43.0
 
