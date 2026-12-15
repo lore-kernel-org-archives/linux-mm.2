@@ -1,92 +1,84 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 765C4606A31D
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 13:05:05 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=EmRqFvi9
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id F41B5606A326
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 13:09:38 +0000 (UTC)
 Received: by kanga.kvack.org (Postfix)
-	id 63FE46B00EF; Tue, 15 Dec 2026 08:05:04 -0500 (EST)
+	id 22C9F6B05B2; Tue, 15 Dec 2026 08:09:38 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 5F0036B05B1; Tue, 15 Dec 2026 08:05:04 -0500 (EST)
+	id 1B5A26B05B3; Tue, 15 Dec 2026 08:09:38 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 506446B05B2; Tue, 15 Dec 2026 08:05:04 -0500 (EST)
+	id 0CBEB6B05B4; Tue, 15 Dec 2026 08:09:38 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 3135C6B00EF
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 08:05:04 -0500 (EST)
-Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id C63D91C4946
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 13:05:03 +0000 (UTC)
-X-FDA: 85546237686.21.E5FA48E
-Received: from va-2-115.ptr.blmpb.com (va-2-115.ptr.blmpb.com [209.127.231.115])
-	by imf06.hostedemail.com (Postfix) with ESMTP id 0B010180019
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 13:04:59 +0000 (UTC)
-Authentication-Results: imf06.hostedemail.com;
-	dkim=pass header.d=bytedance.com header.s=2212171451 header.b=EmRqFvi9;
-	dmarc=pass (policy=quarantine) header.from=bytedance.com;
-	spf=pass (imf06.hostedemail.com: domain of hezhongkun.hzk@bytedance.com designates 209.127.231.115 as permitted sender) smtp.mailfrom=hezhongkun.hzk@bytedance.com
+	by kanga.kvack.org (Postfix) with ESMTP id E3E3F6B05B2
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 08:09:37 -0500 (EST)
+Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 9CC021C4014
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 13:09:37 +0000 (UTC)
+X-FDA: 85546249194.20.BA0D814
+Received: from outboundhk.mxmail.xiaomi.com (outboundhk.mxmail.xiaomi.com [207.226.244.123])
+	by imf02.hostedemail.com (Postfix) with ESMTP id 6BE4C80012
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 13:09:34 +0000 (UTC)
+Authentication-Results: imf02.hostedemail.com;
+	dkim=none;
+	dmarc=pass (policy=quarantine) header.from=xiaomi.com;
+	spf=pass (imf02.hostedemail.com: domain of donghui@xiaomi.com designates 207.226.244.123 as permitted sender) smtp.mailfrom=donghui@xiaomi.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797339902;
-	b=IM/1mvfkebu0ehFdtfLDeoDMirQQn8NhEH5/qgBbFUj75fDWUZX3k3lk6SmsX7KbxuwdIM
-	WvS+yA3OhdGcRzCAkvurarMZbatayJ+dMi0l+ONP4mUU/6ljG+ig6Oy7xkAv6j8BtTRTV2
-	r/hRJo9GAdeqNKf3zi2kw2M1RV9/efc=
+	t=1797340175;
+	b=orLikCZSeLGw2PDPNCDiGzPmkMysf/dVsbswX9vhomcwFvU6J4g8L3379AXiXBfFJanpSS
+	CrHLQcmJ1CfSXOqAXdUYdr2va0tquHgmMDh3hVMFz/6x4sKx0+wSDVCrHmABKq6wisind4
+	wlP+ezALV8qTBnvpCWKOrU1k5wmJArs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797339902;
+	s=arc-20220608; t=1797340175;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=8qW796IYFqjoC3rPWZd0c4P4oVmSEf0qreeqctu4eh0=;
-	b=uKuksS4gvk2rnMCYDcZdsNJf5Vif3fmNubj4KA7fqFx1vPzavNM5n2HRWPcQUE6Ro0A1kh
-	N6SsOSxu6tcD16xn1Qwp6VmIrVzh2csiLuph+Gyhaezas2cvHVDvoIx4NN4WwAWjM5dOMh
-	TXX89qKuG9L/YxvQVV/YhHXtd/XU8iA=
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=cKfyTEqs8qVFU+q9AbjEUUEX2D8+lhxVMdxyfxTGhGE=;
+	b=fDoC2ijT66T5W+/iuZZww5hvAgo6Svg5+/d30jWPYlpYOq7NlYY0eAr3lSqYvD5BzveYWy
+	r5A+bzpdwNNjjnCNFRiWGRa6DkRX2xqvWHhd3zcnyWUa8dZ6s66QVVc1A0OfHv4OYXkdNW
+	dHx+KbT5aXaVLH08dFZl9pO3TRgs+Bs=
 ARC-Authentication-Results: i=1;
-	imf06.hostedemail.com;
-	dkim=pass header.d=bytedance.com header.s=2212171451 header.b=EmRqFvi9;
-	dmarc=pass (policy=quarantine) header.from=bytedance.com;
-	spf=pass (imf06.hostedemail.com: domain of hezhongkun.hzk@bytedance.com designates 209.127.231.115 as permitted sender) smtp.mailfrom=hezhongkun.hzk@bytedance.com
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1797339895; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=8qW796IYFqjoC3rPWZd0c4P4oVmSEf0qreeqctu4eh0=;
- b=EmRqFvi9kNnsMuiDS6hg4+h6rRQL2rMUlWHvibo/aavA6rUL/J7PtKxXLz4YfilMhxBZob
- Q7nVMHo3gZ8lLb4j2SvleK3TkDHAVKSThY13OnIexOvKgLiIUcVYxahtA5fUibRrr5jH5Q
- Pr4aFbF8puPx1HiR8po0x9JSKmXAe5gl093u5bo8jyn/uLwIpn4tz4OgGsCx0J2othx7+p
- TVWfJobCriwJnIFAsFkLKGPB9Rj/QSOmPw6QDwY6ieP5iktpCCvm7Ff/MNAnn2Yjyw6E48
- 0kPZsEXmvVWnlESKBNbbl9voQArABz4QtaCcozaOZRmhwvJ4t3ktkQwwEFRlZg==
-To: "Andrew Morton" <akpm@linux-foundation.org>, 
-	"Kairui Song" <kasong@tencent.com>, 
-	"Johannes Weiner" <hannes@cmpxchg.org>, 
-	"Muchun Song" <muchun.song@linux.dev>
-Subject: [PATCH] mm/mglru: skip tier lookup for already promoted folios
+	imf02.hostedemail.com;
+	dkim=none;
+	dmarc=pass (policy=quarantine) header.from=xiaomi.com;
+	spf=pass (imf02.hostedemail.com: domain of donghui@xiaomi.com designates 207.226.244.123 as permitted sender) smtp.mailfrom=donghui@xiaomi.com
+X-CSE-ConnectionGUID: n+FubUSxTuuX/b2oSKJlqA==
+X-CSE-MsgGUID: 41fc/bctQge4A+y3UFWExQ==
+X-IronPort-AV: E=Sophos;i="6.29,103,1794844800"; 
+   d="scan'208";a="199215118"
+From: Hui Dong <donghui@xiaomi.com>
+To: <linux-rt-devel@lists.linux.dev>, Matthew Wilcox <willy@infradead.org>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+CC: <linux-mm@kvack.org>, Andrew Morton <akpm@linux-foundation.org>,
+	<linux-kernel@vger.kernel.org>, <sashiko-bot@kernel.org>,
+	<sashiko-reviews@lists.linux.dev>, <tianxiaobin@xiaomi.com>,
+	<xiaoyaoli@xiaomi.com>, <ningzuobin@xiaomi.com>, <ningbo1@xiaomi.com>
+Subject: [RFC PATCH v4 0/1] mm/filemap: wait for the xarray lock instead of spinning on a frozen folio on PREEMPT_RT
+Date: Tue, 15 Dec 2026 21:09:26 +0800
+Message-ID: <20261215130927.1586-1-donghui@xiaomi.com>
+X-Mailer: git-send-email 2.53.0.windows.2
+In-Reply-To: <sashiko-outbox-263293@kernel.org>
+References: <20261210114352.2936-1-donghui@xiaomi.com> <sashiko-outbox-263293@kernel.org>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-From: "Zhongkun He" <hezhongkun.hzk@bytedance.com>
-Date: Tue, 15 Dec 2026 21:04:33 +0800
-X-Mailer: git-send-email 2.50.1
-Message-Id: <20261215130433.41482-1-hezhongkun.hzk@bytedance.com>
-X-Lms-Return-Path: <lba+26b213af5+69d7ec+kvack.org+hezhongkun.hzk@bytedance.com>
-X-Original-From: Zhongkun He <hezhongkun.hzk@bytedance.com>
-Content-Type: text/plain; charset=UTF-8
-Cc: "Qi Zheng" <qi.zheng@linux.dev>, "Shakeel Butt" <shakeel.butt@linux.dev>, 
-	"Barry Song" <baohua@kernel.org>, 
-	"Axel Rasmussen" <axelrasmussen@google.com>, <linux-mm@kvack.org>, 
-	<linux-kernel@vger.kernel.org>, 
-	"Zhongkun He" <hezhongkun.hzk@bytedance.com>
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam04
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: bj-mbx09.mioffice.cn (10.237.8.129) To YZ-MBX13.mioffice.cn
+ (10.237.88.133)
+X-Stat-Signature: y4hrgi131pf8gjjkty6ufjmg3sg9s3rs
+X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Rspam-User:
-X-Rspamd-Queue-Id: 0B010180019
-X-Stat-Signature: h6iqw4r1m91die53umxtr7x7aw6e81un
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797339899-640792
-X-HE-Meta: U2FsdGVkX1/SnHIqqQbynQfZYSGQt9XlENuvDLQDFSXzjFMpUbQ/v6CtGhHupNEVWWWMEp/QYinRYs5J2p55aR5Tpp9G3vRhvMwTwH013Sy0W7iAV1VHHePkQRJkG7Gw3yONB6Ju2HHYgpuqcWYEEk8cBqJ2Q4HXTvnzg0pHc3yyylp61IxsubDOfwb6z+uV05lsh8zgx0TKxzHQe8P59eC7IoRx5hB+oIijDkmRPu9YsbNcliCDQprD9KKCXGbQmuuzVE0AUF+JpmD+pcXiJcxmk38ZivH0cmoItAsz6JoN4CzzQd8TFDQ/FdQrBApg4Y6cFJfHJyGVFQD58AX0EtjOWLh+iu19o88ebgB7sTckH+8yuqAj/eFYtqpKGVBuW5gJNckE+qiIFn0UFNTKELRUJcBMLZV/HlOLtG5qgPZ28K7rM07GkSb/2abC80+oZOxR08bSdqZkC/Ro3mx2jVss23QWS+EXf2IY9kN2XPridGgEYty8GkgH3s7Jdocv3gB7tgAR6ahly07hWf9v1GVVXhPDdnRGwpmsZjxu++Rsi+DL/PRU0rodp6cBgUe2YYdr6wuPkuGVGFFKLkB6GyrIQ299fNaPBMd4SaQp+OVWc0djn4vIBViHtRa+l5CTLEc/it2z2MlqxjCN/Ydlda0DIu/Kf6i8zSxUq6IAvIkzxTmJ3TbD7G3a2aSxmzpA8Hnli8PsafnSlO3TKUWQ+TPcv1xruHU9fkqbf8rz6xhe9iLr4vgQffVGOWdLDUp6tKdawh8r92QKpZ6X63BPnUb+84v4GyqucBLWP5IsjYnv4Hk3sh/PKNM7MozL1P1NtvOIKjMCmc2/PNo18OueR7DT08Nmtkkbv0Y+61/F+iGlR0qA7THrL3P31MsGwswvKvYa4alAT2MYyyPx+nXIjSoqJRd9zopcpKerHz7V4HcwckX3DscX9SwRdjrCGMIJdo/ZxtVKQtPODKcMm66
- 1HgQ/zGT
- /7szUlRbpJGrkljj1eeGs3PPX9mdSBgbacIFeqghWFXu4GK09t8tC1XEwNsiE6YI6/lGscv7APFZhU31umf13ZI1gWLDFqp5x4uNqypCdY1AY3zH0V8OgSG1RRFCWSJEj65pmcChnBrBKpQMrPUF8o8pJK2KPWwHooxHbO6Ebb+v1c6ThBcFmXvi4L9JiLiG9EFrDbIIA5B9tEgYKvMg/BtlJ/Uuxgh6wMl/eHEHY+J8cnJrjuCjwJBD9HKe3DiM5GZJjvWhyI6s8TsogCTloY83Td+rrrGiVV0PVoDunjpPAgiaVO6/paLZ0278JA8n16pi7DoVEbdbXsU3iQbjqGh6oMDBEuBuVn/5yzBZS3s7fyoAZpnLmms3JAkABU19UD7D0PHlinXcV+Mgkv6eZglpxaJxRF7TxUg8y
+X-Rspamd-Queue-Id: 6BE4C80012
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1797340174-554544
+X-HE-Meta: U2FsdGVkX1/L+SQh9DQngPXRq9DSJSh5bjT2gecTEmE9ob2qcdclPPnTOEZ4VZcZYUYJIfHGkViPs1DvEk4uuwS6bgPCyG+rAsP/5HpsG5H5sK3tWaMDXNxmaqIobbygbNDH3g+YG1GjNtAwM5ekSaaaZwkqaHNBBpf2Ef5MNfxQmDqllMi5yDGbk5EXWl3XSgjBVsP35hh6dhNAb7Sn2UxJ+OjDrtDNmZaDY2eEcwBBssEDNXl5aHxuTsYAERYUfYhvX+hOTvin8p74lBOX/ApI1KFLnQ5tEImbsYRxvCRUxbXwmeLhgsiO58h3J3LFOhd1cEq3oTmdZaJv7OnkBH7cuM9qcSQRtVgWgMO9E/+YnPAvC8Vw3iv2bSRXhHhgTWCQPpOfHht+EjIAtteBUnquudMc64ZBcA3m6ez8fLO1g1x715KTrXpthDpPr4sjM1tcgHnMtlRVAPvhsEBtRxsiL8b0VNMNXBKIOuNZ7ZmD3U6gIN0GwWEMXSZTDgW/7nLEKuXUsosaECYxx6I5L1POTdKJmihWFQexk2In7BWOl9ce8TJRp+/Z0x5topeAp/YFmX5tyWT1mweeh3bFUTAyp16g7jgpZRFXw6BNkKc05/nVU+EwEkpfwlqnfwUukwk7Rl40XI3bmvYX73f29LV4fXC0iwqRnVr+vhrMkmlMWOt6K5DXKtfCa4eggIbypwb6z31WyDFI9QKwc8NJc5VdDv7gyVPnseTx+o9sLMqd5Wa+8+mPYA0+91JGJ85GQXy0QZl0uqZpnrhEALTAAVo0JPBG1YU+OnledfkgTyfDeDBQL7sSxf6PCPJI9thxZXB9th+EqtXXgi96IpuDV5doem/9TAcPFmmSeyjCXnDVNJL6c+N09rkSSUBNwgsJh/vflSq4++AvkX4iRgnl5msl76IRHIHs/NH6VqaLQXXr2iMq5iZ7SPqa5mPmVvTKAw01AfreEYpbP+gNyBd
+ lVnp/E2N
+ yM4Zt4aTJeGjRY2LGeNVnOdLPUxuiIVMSecQpu6t610qGOBaOJHBwrpDrihe2D4b+Fj7aOGWIS7lke6KbHM4eD2hoI/I4QaYfoMl1o7ToL2MmY7rYOyJrpSK7BDJgdy55E9WsKjzGyEwhdj0tVQQrdZ2UI+vPNIAl6WzIr9ROOmSCgI5xlhcShdI8yV6iDO0hFUqn7jCIfcJe3fu88q8BNub9GQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -95,56 +87,104 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Page table walks can promote mapped folios without moving them off
-the oldest generation's list. When reclaim scans a large, hot mmap
-region, sort_folio() can end up computing a tier for nearly every
-folio under the LRU lock only to move it based on its generation.
+This is v4, a single patch.  A review of v3 raised three issues with the
+locking approach; I verified each against the tree and they are real.
+They all come from the v3 shape, which dropped the preemptible() wrapper
+and made might_lock() unconditional: that assumes a lookup loop is never
+reached from a non-preemptible context, and the in-tree BPF page cache
+readers prove otherwise.  v4 fixes the three points and is posted below.
+Here is what changed, why, and what I deliberately left alone.
 
-Defer reading the access count and workingset bit and computing the
-tier until the folio is known to be evictable and still in the
-oldest generation.
+1) Sleep / self-deadlock in atomic callers (High)
 
-In a test, aging promoted a 224 MiB mapped region of a
-256 MiB file. Reclaiming 8 MiB then scanned 59,392 pages, of which
-57,344 had already been promoted. Time spent scanning under the LRU
-lock fell by 12.9% compared with the unmodified kernel (mean of two
-per-boot medians per kernel, 12 samples per boot).
+Confirmed.  Two in-tree paths reach filemap_get_entry() in atomic context.
+bpf_dynptr_from_file() calls make_file_dynptr() with may_sleep=false, so the
+later bpf_dynptr_read()/bpf_dynptr_data() of that dynptr runs in the same
+non-sleepable context; build_id_parse_nofault() is called from the BPF
+stackmap (bpf_get_stackid) in NMI/IRQ.  Both end up in freader_get_folio()
+-> filemap_get_folio() -> filemap_get_entry().
 
-Signed-off-by: Zhongkun He <hezhongkun.hzk@bytedance.com>
----
- mm/vmscan.c | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+Fixed by gating the wait on exactly the condition that makes sleeping legal:
 
-diff --git a/mm/vmscan.c b/mm/vmscan.c
-index a44cdbb30569..341708f508f8 100644
---- a/mm/vmscan.c
-+++ b/mm/vmscan.c
-@@ -4831,9 +4831,8 @@ static bool sort_folio(struct lruvec *lruvec, struct folio *folio, struct scan_c
- 	int type = folio_is_file_lru(folio);
- 	int zone = folio_zonenum(folio);
- 	int delta = folio_nr_pages(folio);
--	int refs = folio_lru_refs(folio);
--	bool workingset = folio_test_workingset(folio);
--	int tier = lru_tier_from_refs(refs, workingset);
-+	int refs, tier;
-+	bool workingset;
- 	struct lru_gen_folio *lrugen = &lruvec->lrugen;
- 
- 	VM_WARN_ON_ONCE_FOLIO(gen >= MAX_NR_GENS, folio);
-@@ -4848,6 +4847,11 @@ static bool sort_folio(struct lruvec *lruvec, struct folio *folio, struct scan_c
- 		return true;
- 	}
- 
-+	/* Already-promoted folios do not need the tier decision. */
-+	refs = folio_lru_refs(folio);
-+	workingset = folio_test_workingset(folio);
-+	tier = lru_tier_from_refs(refs, workingset);
-+
- 	/* protected */
- 	if (tier > tier_idx || refs + workingset == BIT(LRU_REFS_WIDTH) + 1) {
- 		gen = folio_inc_gen(lruvec, folio);
+	static inline void filemap_lock_xa_lock(struct xa_state *xas)
+	{
+		if (IS_ENABLED(CONFIG_PREEMPT_RT) && preemptible()) {
+			xas_lock_irq(xas);
+			xas_unlock_irq(xas);
+		}
+	}
 
-base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
+An atomic caller therefore keeps retrying, exactly as it does without this
+patch.  I did not make that retry bounded and return NULL on failure: a
+frozen folio is either on its way out or about to be replaced by migration,
+so returning NULL would turn a transient freeze into a spurious page cache
+miss, and sleeping is not an option.  So the atomic case is intentionally
+unchanged from the unpatched kernel; only callers that may sleep take the
+wait path.
+
+One point I left out of this patch: the tracepoint re-entry self-deadlock (a
+probe on mm_filemap_delete_from_page_cache doing another page cache lookup on
+the same mapping while xa_lock is held).  On PREEMPT_RT the rt_mutex does not
+raise preempt_count, so preemptible() cannot see that the lock is already
+held, and there is no cheap "am I holding this lock" test to branch on.  This
+is already a self-livelock without this patch -- the probe spins on the same
+frozen folio -- so it is not a regression.  My instinct is that it is the probe
+author's to avoid rather than something to handle here, and for the same reason
+the unconditional might_lock() of v3 could still report recursive locking
+there.  But if you think it belongs in this patch, or know of a cheap way to
+detect the re-entrancy, I would like to hear your view.
+
+2) IRQ-state splat on non-RT (Medium)
+
+Confirmed: __folio_end_writeback() takes the same xarray lock from bio
+completion with interrupts off, so a might_lock() from process context marks
+the class used with interrupts enabled and trips the inconsistent-lock-state
+check.
+
+Fixed by firing the annotation under exactly the same condition as the lock
+above: CONFIG_PREEMPT_RT and preemptible().  On non-RT the lock is compiled
+out entirely, so the lookup never takes it and there is no ordering to prove
+-- an annotation there would assert a dependency the code never creates, and
+as the review shows it would not be harmless either.
+
+I did not take the lock_map_sync() suggestion.  lock_sync() is documented as
+an annotation for synchronize_{s,}rcu()-like APIs, used to wait for one or
+more existing critical sections; it says "I wait for those sections", not "I
+may acquire this lock".  might_lock() (acquire+release) is the right
+annotation for the latter, and gating it to when the acquisition actually
+happens solves the IRQ-state problem without lying to lockdep about what the
+code does.  For comparison, mnt_get_write_access() does use an unconditional
+might_lock() on mount_lock, and it does not splat -- because mount_lock is
+never taken in IRQ context.  Our xarray lock is.
+
+3) might_lock() per entry inside rcu_read_lock() (Low)
+
+Confirmed and fixed: the annotation moved out of find_get_entry() to its five
+callers (find_get_entries(), find_lock_entries(), filemap_get_folios_tag(),
+filemap_get_folios_dirty(), mapping_seek_hole_data()), once each and ahead of
+rcu_read_lock(), which is also where the other three lookup loops put theirs.
+
+Both helpers fire only where the lock is actually taken -- an atomic caller
+never sleeps, and a non-RT build takes no lock and claims none.
+
+v4 in short: two helpers, filemap_lock_xa_lock() for the wait and
+filemap_lock_annotate_xa_lock() for the lockdep annotation, both gated on
+CONFIG_PREEMPT_RT and preemptible(); four call sites of the wait on the
+folio_try_get() failure path; eight call sites of the annotation (three loops
+directly plus the five find_get_entry() callers).  Tested with a
+deterministic in-kernel reproducer: all four loops take the wait path with no
+reader spinning, longest wait 100 us; a 7.4 hour run under continuous reclaim
+with no stall and no warning; and a PROVE_LOCKING kernel that took the wait
+path several hundred thousand times with no lock-order report.
+
+Hui Dong (1):
+  mm/filemap: wait for the xarray lock instead of spinning on a frozen
+    folio on PREEMPT_RT
+
+ mm/filemap.c | 64 ++++++++++++++++++++++++++++++++++++++++++++++++----
+ 1 file changed, 60 insertions(+), 4 deletions(-)
+
+base-commit: b83b037f934ea2bca81cc159e11e6814bb435ac7
 -- 
-2.39.5
+2.25.1
 
