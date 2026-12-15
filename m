@@ -1,103 +1,103 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D845F606A31D
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 14:04:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 71D77606A31F
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 14:06:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KkhikUH5
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=f4t244YR
 Received: by kanga.kvack.org (Postfix)
-	id C43C86B05BA; Tue, 15 Dec 2026 09:04:13 -0500 (EST)
+	id 84FF16B05BF; Tue, 15 Dec 2026 09:06:09 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id BF5EA6B05BB; Tue, 15 Dec 2026 09:04:13 -0500 (EST)
+	id 8012C6B05C0; Tue, 15 Dec 2026 09:06:09 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id B32AD6B05BC; Tue, 15 Dec 2026 09:04:13 -0500 (EST)
+	id 716246B05C1; Tue, 15 Dec 2026 09:06:09 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 8D6A36B05BA
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 09:04:13 -0500 (EST)
-Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 1DD86A8459
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 14:04:08 +0000 (UTC)
-X-FDA: 85546386576.23.B90CE15
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf24.hostedemail.com (Postfix) with ESMTP id 64303180017
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 14:04:06 +0000 (UTC)
-Authentication-Results: imf24.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=KkhikUH5;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf24.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 510146B05BF
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 09:06:09 -0500 (EST)
+Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id DFB771A06D6
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 14:06:08 +0000 (UTC)
+X-FDA: 85546391616.28.DAD6F85
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by imf26.hostedemail.com (Postfix) with ESMTP id AB639140003
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 14:06:06 +0000 (UTC)
+Authentication-Results: imf26.hostedemail.com;
+	dkim=pass header.d=arm.com header.s=foss header.b=f4t244YR;
+	dmarc=pass (policy=none) header.from=arm.com;
+	spf=pass (imf26.hostedemail.com: domain of ryan.roberts@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=ryan.roberts@arm.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797343446;
-	b=BLS0i53bLnmDH6rePNo/CYxwcS0z1SySMv8WgNEl2s1CACN/PcSPzTRTP6zAyyDgoLrY9O
-	OaTnS2aRqAkknwpSFL5jjFBYyF+SYcdwatMLcHCNtC586mbIyBcwrbUoRllCfBmQ7LDS12
-	B04cVqsSF3OWN1AUQWObFlkvJmIOb7s=
+	t=1797343567;
+	b=q9U7pOSmOiQWbdMaVgCF3hrzr8vYdm92/l0dQEgyjurkNWp+1qVy2tXbMbOdfOffHXAs8i
+	H7n2NlBRx637XWrRcAGqFVfxYedRTCZp+OAcbWCjBW8VE3K0lxyFmiJvbTfxTmLqV9f40A
+	0zY0xm34SkxkZHFmZ1XIU+8YmerpaVM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797343446;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797343567;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=NIV1Ng1ot88oi0obtXI+T+ZDkxjXlqkQhtCM1BF1as4=;
-	b=vDsw91fKF7zfs7LXSl4rx9q1LYhUXujstoxLVBfNO/WMa3Dfcx7d0XLCwKxroETvRCgDRQ
-	c0OCq4Mwuse6xD3fW1k1DtCtP5stQbplVwR4ialwlhdWtHIN3W48hnXCrP0nRbQpl16Lw/
-	z4bz+W1VCi1/ddEvUGlTznhJRHGCdfE=
+	bh=uDlnPfSzFlFZk8NtQ7t1drnD0s/j0qp+G9vq3ELQR2w=;
+	b=wT8w956VklhSMMFuSMw/gjP5ktSBM9gc6rYzYHVaiEU2aOiIiuRifHRRpriP5kUAlcraBi
+	v9bRqufkh8GeHvjjhZLi7zvIvFFblxvu4tcBQMwKOS4QYCTSaT91iCARpBpfHZmZxh56Tx
+	LLM/HhpRTiyY2zbh5D0VLONioVpNdyo=
 ARC-Authentication-Results: i=1;
-	imf24.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=KkhikUH5;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf24.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 9B61F45874;
-	Tue, 15 Dec 2026 14:04:05 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F0281F01565;
-	Tue, 15 Dec 2026 14:04:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797343445;
-	bh=NIV1Ng1ot88oi0obtXI+T+ZDkxjXlqkQhtCM1BF1as4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KkhikUH5KVJ2U9fFV0uJ6xs3ajVuLhGaRVqRrJncpLiFI1BuHtJrtSGcuWc5LWglM
-	 xgoGOH7YdrO83mu4r6weClww8lgg3G63AIe+GGzBVEeBMvzuVVrNHfIg89yZ4EJ3vW
-	 JdIIrEbkQyyhdsCIxBrNVI7J13oU3+WldkfO2xZrPt16m/klFUU6hSHrwoCEYjNpVS
-	 VDup7nVClACrDWyrEulU4znnxSxfotRY6Zptjwjfw/XXeL3yWxoJ4Z74cm7Q0L+j6D
-	 1hIZOu4A5Nvk57Q3f+//HGvCiDOEgGarlfoOXc9FWgPz4oVzvgqurytCLpzgh5d58E
-	 k0+fWk2QKUwGg==
-Message-ID: <sashiko-outbox-270758@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v12 10/11] virtio_balloon: add DEVICE_INIT_REPORTED
- feature
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Michael S. Tsirkin" <mst@redhat.com>
-Cc: "Andrew Morton" <akpm@linux-foundation.org>, "David Hildenbrand" <david@kernel.org>, "Vlastimil
- Babka" <vbabka@kernel.org>, "Brendan Jackman" <jackmanb@google.com>, "Michal
- Hocko" <mhocko@suse.com>, "Suren Baghdasaryan" <surenb@google.com>, "Jason
- Wang" <jasowang@redhat.com>, "Andrea Arcangeli" <aarcange@redhat.com>, "Dev
- Jain" <dev.jain@arm.com>, "Geert Uytterhoeven" <geert@linux-m68k.org>, "Greg
- Ungerer" <gerg@linux-m68k.org>, "Gregory Price" <gourry@gourry.net>,
- =?utf-8?b?SHVhbmcsIFlpbmc=?= <ying.huang@linux.alibaba.com>, "Lance Yang" <lance.yang@linux.dev>, "Lorenzo
- Stoakes" <ljs@kernel.org>, "Magnus Lindholm" <linmag7@gmail.com>, "Matthew
- Wilcox" <willy@infradead.org>, "Miaohe Lin" <linmiaohe@huawei.com>, "Zi Yan" <ziy@nvidia.com>, linux-mm@kvack.org, virtualization@lists.linux.dev, "Jason
- Wang" <jasowangio@gmail.com>, =?utf-8?b?RXVnZW5pbyBQw6lyZXo=?= <eperezma@redhat.com>, "Xuan
- Zhuo" <xuanzhuo@linux.alibaba.com>
-In-Reply-To: <c5be31e888c7ddf1269e08f78d742bac969cdfd2.1797256779.git.mst@redhat.com>
-References: <3865fc6f563e6cab30e216b472be00003630fe9a.1797256779.git.mst@redhat.com>
- <c5be31e888c7ddf1269e08f78d742bac969cdfd2.1797256779.git.mst@redhat.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	imf26.hostedemail.com;
+	dkim=pass header.d=arm.com header.s=foss header.b=f4t244YR;
+	dmarc=pass (policy=none) header.from=arm.com;
+	spf=pass (imf26.hostedemail.com: domain of ryan.roberts@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=ryan.roberts@arm.com
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id CB64A497;
+	Tue, 15 Dec 2026 06:06:02 -0800 (PST)
+Received: from [10.0.138.98] (LRYFGMQP07.cambridge.arm.com [10.0.138.98])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id A1B8A3F628;
+	Tue, 15 Dec 2026 06:06:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797343565; bh=vsJLYauaUJT6JdeZgSwTgrLEmzkHXlIIJXs8mBt6gfI=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=f4t244YRAThZzvpsou01EbuzscV4m/bAQipJlZHZ8EEFnC9UdZ9k7Z8Oowxm6AvOQ
+	 W6MILNUVbBcDzMITT3qyvYRyI+nmoeyvriTrRsj8/29/nSj3OkemO/U2goGhDlGH89
+	 p1btQ4lc4f6W6/eRhIR9qAtxeoNkqDHNt/UKeyho=
+Message-ID: <93e2a779-e525-4b67-ab3c-265ee3069a89@arm.com>
+Date: Tue, 15 Dec 2026 14:06:01 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 14:04:04 +0000
-X-Rspamd-Queue-Id: 64303180017
-X-Stat-Signature: w3ss1p9yp994cgngc4y5jmnwu9xe5gjt
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] mm/memory: Use a level-agnostic TLB flush for arm64
+ CoW faults
+To: "David Hildenbrand (Arm)" <david@kernel.org>, Dev Jain
+ <dev.jain@arm.com>, Linu Cherian <linu.cherian@arm.com>,
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
+ Mark Rutland <mark.rutland@arm.com>, Kevin Brodsky <kevin.brodsky@arm.com>,
+ Vlastimil Babka <vbabka@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ "Jose A. Perez de Azpillaga" <azpijr@gmail.com>, Zi Yan <ziy@nvidia.com>,
+ =?UTF-8?Q?Cenk_Y=C4=B1lmaz?= <cenk@deepfinresearch.com>, linux-mm@kvack.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+References: <20261215065636.3559103-1-linu.cherian@arm.com>
+ <20261215065636.3559103-2-linu.cherian@arm.com>
+ <44a3bfde-8269-4479-9789-78a4754e180d@arm.com>
+ <eb7e1ff8-c9e1-44c7-87e3-976ecbe333f1@arm.com>
+ <0e35f308-31e0-47fc-b2d2-45601d46209f@kernel.org>
+From: Ryan Roberts <ryan.roberts@arm.com>
+Content-Language: en-GB
+In-Reply-To: <0e35f308-31e0-47fc-b2d2-45601d46209f@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1797343446-995462
-X-HE-Meta: U2FsdGVkX18Hyw6rB6wQmsdnSTqSBkXKiR2XJV5EXYyytS1HL92WeSjNDFuWPCmEDNr+Wj6oUnJUGconOiOu6pdlJTN5gRkTrQcTg5k4t0VpzkKwdsIHL2qS5TJFz9WYK/XlUNjhDHGEaZJ7KXfL2Thd6EMs7cGRVI131jr8IkTikyPPTAzHN2lmQnMvtTh6yGtxS8do7hMoJw+B4AO+IwmrR8lRCSJDeTKmVphdyz1kpTu1BZSqbuRO5NtvXb8le0TBIcXM/Dgzm+fHbMGQMEe46bZTuywP4lFtkYUIYesOJ8K/8VQibczNWcsS8zf/kUJ8m+SHj8D5owO4LNphCp43bK1VrJR1YcK3kbDQCpynDIRGwq4L9jHvvokMIhKbf8+XGpIGN66UY6h/T9XHV8c9Ndg43/u5WDDd+YZJkVmUZGYP+GvKQD7H7hwFmtuW4ZxPI9M0ODvhTyIaFY1oFskWkHqPyvAYClGY8M1ZlXeCdH0OoBeaEy7BVUUowBYTmr5V4IuoqY4fKb9PNoglgJAFBN31HAJKQKXIBXHscNr/+jZlX/Sj2tRpr3fpcFVEIXFbCc3yHc0KWEacXRUAjRDzDyRVJBq4QJMaj1e4LMh9fbW9mwwOEKf6WinMAiZMH5URYH5FCmQ151qM/qesGtR90Tsb1nfUQR8qpZYv5EFECUx+opWPW4p/eRW8anM8Hx5Kf2zH98+mcF8a/NjgbfISbPDvSbsMceehJi+jrcwImjpt8FgyZEkBWhg59398u3NpCUQAqBK7cxc0qdnFm6LJ7Q9bltvG9emcq2gTFJSDJdAlgeWrLF5BXvSgtUVNlvCcGti6U2QU1cfvh91oDwrsMDiLjed+P+2KttEXUfdj41aMD2x65UPXENp2PndvpO8K56PUWAkiDXNPmMt00FsO7x8mm1ovv2dqoGBDYoHt4Ah8vUojxQhSCOGR0Slt7g2pGRfsDisQ/DM+CnK
- 6kt20BKP
- nYip3Ob2cZBI/7z/cdoND+w1emQVIRKADlVHjy2nlXyfmZFcsT9lVuHFZ8NseFkWAlBIwA7zNs9NexHRWNTOETldlrkugZ2Rmh2+yhONyWS0VcblTs6C8QQ9QxYuhoj0fNvPD37jZ/yv8Hh+gGan3K4ELeYwV0GC97230kmgeYGjZGxDlcowKc+DHXpI/063NpH0iLl8hnpt0vxRkwvgTexWZr6ESsLIdE0uL8QNKPxK2wfF1W4txCnF5lrVpKIcgwzMQPNhsBGoiixQOpLwPKBYDtwEzMOICZ7CB95xZcFL38soVvRE9UNX9CSR9NDbFwYK7RP3s2BJAcXoPEJQG6+nOBXFag+N+EM1fhmHg16btgseMbwxohIcfmNN/BVoHLzi4l7S2KM4BwlwRzLsRZkbEmML0q7YDEgAUWmsR/lcIl0AzcguUZpdZifh1/PuxZNO3tdKjOjHEHVE0TYsSf6Ki+x9AmpZ6wOtnDyFJfMcRVZG0n3PL+e33hzYO0gi6AE7ZbGVoT4tD+cdS3NGpo1V6aHb0CmCfPNqKLavQ6yvRrtwo9yh70WkMgiX3P6Vec7TOwutrXuxLWHXClTN2frhHEyaiafraXZBrYqLjL5jcf96tPamYPpjjKpfeS8qGtSDOYEPqMOwiTIehsiKV00r4Kz6WbmcfxaiHh/BFKLxrQAw0WeDeKGRsxyCZgaZ2XmmuyL+qenrSbZZypm4naEJZBGteQLqg3VQcYyaSkZfDWwnC0Okp3kPJKamSrORgJdodbFXmMwCw+eimT0RPzbA+ciVGTAq7ElWiCrqPaOcOXaLt0IjkTIHO2JrSLHqHoO4z
+X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
+X-Stat-Signature: fze18zh7xw8swc13rbcuyfdhqafrx68e
+X-Rspamd-Queue-Id: AB639140003
+X-HE-Tag: 1797343566-684112
+X-HE-Meta: U2FsdGVkX18Fv8X2qSOPO66LGvvNRApxDd84vgCplsk6y9HSHmjMbiR5RsAH7ICFzw+Vtvw+U2oR4qbucaBTdqe8EnS+GzKO0hRUktASdfSvZvN9fS+cWSzSbHXEs8JFth4+YBXeVUXMvB9p16VE3l3+/simI4YU3F4wgR4luN/rEooYO+UFrTY5lGbUtLDHXvN5aTGchMIuOCjDybrtk1EH9CMR7SRXVP204BChuKHJ3sR26Vu7TJIPnqSoNuZ5C9Ce+Jumtw2A/+/RrQthypxi95SM1okqA5dfUjcoHZcio52ZSJ4QrImBdVKBQ8h1xmGDW1ngbVkzvUAsxoo6HGZGD9847ChIX61MpymMbTNg+Juz9hRdRz9MmBBCPtO4+HKXEk9yom6ZfFqtgGaG5Y7mk13eS2sSOXA9172/iLZ0uSj0vmDG/aeZI1FUBuHnpJzmq8268dr/ugULuJ0P4dJxcr5FQWhAyQxGlWKVHKKW6HAjdwHRT04eDYmVUMvroek143Zi9Xp6tiuu+95KW3r7Xtn/peuRCsJbFWBBFNgraRQVMH5fadtYLeaNjWl36AdmhwyWR+6HyJvaWrpPEBLbyHWgW7jVV/F4/fj/Zhjbw9aKyw2x2xT/ddT3NAw8KCj2GZnfS3kO26m1mbodCXZjfAv4M2t2WxdLo4M6Nv4G231tdj/5rExEonx3lJ+YHuCSQoDd9/WQU2iOtUP7P7XLZtz9jKyf6osuasMy4awPyePUnMjUh036NUwv/oumDmVxxYB6fRuzJs618li4vyK0wctfwv27VVImEm+afgClDUxgwnL/QqAOjcclAwUW3Q14yw9cp/BUlyMEUrKVf2vGKUOnDc8FuDmc+9017AfPH7CxV6dE9Hu1BCeQ4CIzUSbB1H45i1ttscQUFIXJgCL65ezsz6djVdeH3q9mum/PRq0MLlO3rLSLbU/LyrIaKC8PMh3bN4rf5t6L9zA
+ 0srzqA0b
+ v+pl2LSmnfh7878Edmwa1E6sb16B+U0Th/Ya5Lr5r5KjCfMCUFrNiT1ViaAAuUSdxygajlcDq5aYjWlqkNPJP0vkgEtuG0VoaUlGrxa7EpGBTOfDjqYCQPS3xL7pNrOc55ay61gMBEAE0emYJHeNtZeCLa8TDU3niANTQmWywyxVbjw9HH654efTUMr00jIGARCy4/BsOQCXK97fV/lhjZzll750+66tbLLxY2cbsCn/tnbVFvKO265zDX6TENDdtWwZXdqppqpqweQCVJ1w54RIXWWl8oCxu9rD2w232mFVDDVsPfCmN3WQgOd/mTzG6mCItwPUfiiTxfEfsWNA4RjX+KRq89lsJvJ22CAoKYsiUBxIUOjv6lXre+f+qK4bzWBvDKx52J/Vp5iR8l7oxTjZP4HnXDotEkQnwMtfyBLr2JAqMd5+a0Xkz1SkYhmHPH+TV+WaCIEoDXD7rM0QblbcgYw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -106,97 +106,68 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] virtio_balloon: init_on_free broken on -EIO in
-  virtballoon_free_page_report()
-- [Medium] virtio_balloon: single length mismatch aborts page reporting
-  and churns
---
+On 15/12/2026 12:11, David Hildenbrand (Arm) wrote:
+> On 12/15/26 11:07, Dev Jain wrote:
+>>
+>>
+>> On 15/12/26 1:42 pm, Ryan Roberts wrote:
+>>> On 15/12/2026 06:56, Linu Cherian wrote:
+>>>> Commit a643a82e27ee ("mm: flush stale TLB entries before installing a CoW'ed folio")
+>>>> flushes pending TLB invalidations before installing a CoW folio, but
+>>>> uses flush_tlb_page. On arm64, that issues an invalidation with
+>>>> a level 3 TTL hint. This can go wrong if the old entry was at the L2
+>>>> level (block mapped).
+>>>>
+>>>> Use flush_tlb_page_any_level for this fault path, which defaults to
+>>>> flush_tlb_page for other architectures and flush_tlb_range for arm64.
+>>>
+>>> No; either flush_tlb_page() is correctly spec'ed for this job and arm64's
+>>> implementation is wrong, or it is incorrectly spec'ed for this job and we must
+>>> use flush_tlb_range() for all arches.
+>>>
+>>> I was the one who added the optimisation to the arm64 implementation. From the
+>>> generic docs at Documentation/core-api/cachetlb.rst:
+>>>
+>>>   4) ``void flush_tlb_page(struct vm_area_struct *vma, unsigned long addr)``
+>>>
+>>>         This time we need to remove the PAGE_SIZE sized translation from the
+>>>         TLB...
+>>>
+>>> So my interpretation is that we can only use flush_tlb_page() when we know the
+>>> TLB translation is PAGE_SIZE. In this case we have no idea what might have been
+>>> there previously because we dropped the PTL before flushing, so we have to use
+>>> flush_tlb_range().
+>>>
+>>> I vote for changing this to flush_tlb_range(). Alternatively, if others think
+>>> I've misinterpreted the spec, then we should improve the spec and fix
+>>> flush_tlb_page() to conform.
+>>
+>> A PMD-sized pagecache folio can be mapped with a PMD-leaf when we read from a
+>> private-file mapping. A concurrent zap can come, then we write on this mapping,
+>> CoW will install a PTE mapped page.
+>>
+>> So we should use flush_tlb_range().
+> 
+> That's not a scalable approach. What if we had PUD-sized folios, should we zap a
+> PUD range?
+> 
+> Simply because of a corner case scenario?
+> 
+> There must be a better way ;)
 
-commit 710013769ecb4f4cb9fb96dc703c1ddde183c2b7
-Author: Michael S. Tsirkin <mst@redhat.com>
+I'm not suggesting the range has to cover the entire PMD/PUD. You only need to
+specify the PAGE_SIZE range, because that's the only bit you need to guarantee
+to clear:
 
-virtio_balloon: add DEVICE_INIT_REPORTED feature
+flush_tlb_range() spec:
+  ...after running, there will be no entries in the TLB for 'mm' for virtual
+  addresses in the range 'start' to 'end-1'...
 
-This commit adds the VIRTIO_BALLOON_F_DEVICE_INIT_REPORTED feature bit to
-indicate that the host zeroes reported pages, allows reporting under
-init_on_free without PAGE_POISON, and checks that each completed reporting
-buffer was consumed in full.
+flush_tlb_page() spec:
+  This time we need to remove the PAGE_SIZE sized translation from the TLB.
 
-> diff --git a/drivers/virtio/virtio_balloon.c b/drivers/virtio/virtio_ball=
-oon.c
-> index eb84ed9d93cb5..142f11394b6fc 100644
-> --- a/drivers/virtio/virtio_balloon.c
-> +++ b/drivers/virtio/virtio_balloon.c
-
-[ ... ]
-
-> @@ -237,8 +237,12 @@ static int virtballoon_free_page_report(struct page_=
-reporting_dev_info *pr_dev_i
->  		wait_event(vb->acked, ({
->  			for (;;) {
->  				virtqueue_disable_cb(vq);
-> -				while (virtqueue_get_buf(vq, &unused))
-> +				while ((completed =3D virtqueue_get_buf(vq, &len))) {
->  					i++;
-> +					if (pr_dev_info->host_zeroes_pages &&
-> +					    len !=3D completed->length)
-> +						err =3D -EIO;
-> +				}
-
-[Severity: Medium]
-Does collapsing any single length mismatch into a batch-wide -EIO abort
-page reporting across all zones and cause repeated retry churn?
-
-If the host skips discarding even one range (for example, a pinned or
-non-discardable range returning len =3D=3D 0), page_reporting_cycle() passes
-!err to page_reporting_drain(), dropping both PG_reported and PG_zeroed
-for every page in the batch.
-
-page_reporting_process_zone() and page_reporting_process() then abort all
-remaining migratetypes, higher orders, and zones.  Since PG_reported is
-never set on the offending page, each later reporting wakeup repeats the
-same isolation, virtqueue_kick(), and -EIO abort.
-
-[ ... ]
-
-> @@ -1229,9 +1241,13 @@ static int virtballoon_validate(struct virtio_devi=
-ce *vdev)
->  	 */
->  	if (!want_init_on_free() && !page_poisoning_enabled_static())
->  		__virtio_clear_bit(vdev, VIRTIO_BALLOON_F_PAGE_POISON);
-> -	else if (!virtio_has_feature(vdev, VIRTIO_BALLOON_F_PAGE_POISON))
-> +	else if (!virtio_has_feature(vdev, VIRTIO_BALLOON_F_PAGE_POISON) &&
-> +		 !virtio_has_feature(vdev, VIRTIO_BALLOON_F_DEVICE_INIT_REPORTED))
->  		__virtio_clear_bit(vdev, VIRTIO_BALLOON_F_REPORTING);
-
-[Severity: Medium]
-Can keeping VIRTIO_BALLOON_F_REPORTING enabled under want_init_on_free()
-without VIRTIO_BALLOON_F_PAGE_POISON return unzeroed pages to the buddy
-freelist on -EIO?
-
-If the host modifies a reported page without zeroing it in full and
-returns len !=3D completed->length, virtballoon_free_page_report() returns
--EIO without re-zeroing the page.  page_reporting_drain() then skips
-__SetPageZeroed() and calls __putback_isolated_page() directly.
-
-Under want_init_on_free(), omitting PG_zeroed does not trigger
-allocation-time zeroing:
-
-mm/page_alloc.c:post_alloc_hook() {
-    ...
-	bool init =3D !want_init_on_free() && want_init_on_alloc(gfp_flags) &&
-			!should_skip_init(gfp_flags) && !PageZeroed(page);
-    ...
-}
-
-Subsequent __GFP_ZERO kernel and userspace anonymous page allocations
-will then receive non-zero memory.  When want_init_on_free() is active,
-should the -EIO mismatch path re-zero affected pages before returning
-them to the freelist?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796055726.gi=
-t.mst@redhat.com?part=3D10
+I've optimised the arm64 implementation of flush_tlb_page() on the basis that it
+only needs to target PAGE_SIZE translations, and is therefore different from
+flush_tlb_range(addr, PAGE_SIZE), which invalidates translations of any size
+that intersect the page sized region.
 
