@@ -1,145 +1,176 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7CEBC606A321
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 19:12:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 90CED606A31D
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 19:12:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P3CG68NO
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=s2RwVUfO
 Received: by kanga.kvack.org (Postfix)
-	id 4C04A6B05B2; Tue, 15 Dec 2026 14:12:07 -0500 (EST)
+	id BC52E6B05B5; Tue, 15 Dec 2026 14:12:18 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 497F36B05B4; Tue, 15 Dec 2026 14:12:07 -0500 (EST)
+	id B76726B05B6; Tue, 15 Dec 2026 14:12:18 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 386A56B05B5; Tue, 15 Dec 2026 14:12:07 -0500 (EST)
+	id A65316B05B7; Tue, 15 Dec 2026 14:12:18 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id BD0FA6B05B2
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 14:12:06 -0500 (EST)
-Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 3720580695
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 19:12:06 +0000 (UTC)
-X-FDA: 85547162652.09.D85E0B4
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf08.hostedemail.com (Postfix) with ESMTP id 72B2B160009
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 19:12:04 +0000 (UTC)
-Authentication-Results: imf08.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=P3CG68NO;
-	spf=pass (imf08.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797361924;
-	b=bgALHfUFHS7lxhlkQCz94+0nsIyYPK1oUAylgrHkwyAtOHj+EDavaqcfxSmZuOuhugn4OR
-	JFmlvKV4VXhoy0qyENuHphuS1GCx/ylcxvNq/DLXMNpD4vLNkLtq0r+EKpqCEoS52uryGU
-	acPMp2AJggLEa/7HMVYJxKyrEoXd1V8=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797361924;
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 7FD776B05B5
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 14:12:18 -0500 (EST)
+Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 16B27A09A9
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 19:12:18 +0000 (UTC)
+X-FDA: 85547163156.27.BB3FF3B
+Received: from DM1PR04CU001.outbound.protection.outlook.com (mail-centralusazon11010062.outbound.protection.outlook.com [52.101.61.62])
+	by imf30.hostedemail.com (Postfix) with ESMTP id 285458000C
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 19:12:14 +0000 (UTC)
+Authentication-Results: imf30.hostedemail.com;
+	dkim=pass header.d=nvidia.com header.s=selector2 header.b=s2RwVUfO;
+	dmarc=pass (policy=reject) header.from=nvidia.com;
+	spf=pass (imf30.hostedemail.com: domain of ziy@nvidia.com designates 52.101.61.62 as permitted sender) smtp.mailfrom=ziy@nvidia.com;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1")
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1797361935;
+	b=2uw/QV8HwmlFzZQ5jN6+Stlpfpurrfk7BKtw1K0k5zR/ijAvjVhMMri3IznD/vp/t2a2PT
+	ibrM0ZQ0fii8nKNZRE/4Chen+wq+dCQJDfcLK2V2PwxDiWXlZodmcP67LcqhVbeCWc2EmY
+	3yyGgnrtdIGr5gr2TVVA7tuFVHoDZbo=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1797361935;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=GFPhSGAOCVABCoB1HBqToiX25RzgiBkxCLGhUNSD/zc=;
-	b=m52p1VFe7UfOiD1nlHzyNwRufN1RVuCk2aPMbo/YE8RUE0DDxGNpr3b/frDmCyiJ4b5wNH
-	H7lVOiil+zx0sra3maD1PXjnuFw74F+EC3DeHbgPZ0ELu1NWisCnq6PpPyOlYZnkUsZl/Y
-	T+yzPwj5dq1bFvbGuzavhxnTApsd5/E=
-ARC-Authentication-Results: i=1;
-	imf08.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=P3CG68NO;
-	spf=pass (imf08.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 6AA4461897;
-	Tue, 15 Dec 2026 19:12:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F316C1F00936;
-	Tue, 15 Dec 2026 19:11:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797361923;
-	bh=GFPhSGAOCVABCoB1HBqToiX25RzgiBkxCLGhUNSD/zc=;
-	h=Date:Subject:From:To:Cc:References:In-Reply-To;
-	b=P3CG68NOkpVbouZC9NN5FmpfWQimb7Kst5or1OF/7Qenv+1ggdnkUuMqQITw2Zs3v
-	 Jmjqz974qWrW7eZf+jFJ2jisIE3SXDTqwG52aPMMRni/7vDAXG/Nx3ZPpYUAPkK4oU
-	 HC1QwHBgfBiMNvueaXf2mWIglUcA2x1rkEoOjSt+EecDm5hSKzgcg7lvKvYtx1MmfR
-	 AUsELm9HoBVr9rl1NVjg/LwzQznBj14s1SPFJu8BMKpQ7+COSr0SaXwLRy3gDpw4XJ
-	 TH4ZVk4M21C5hRmQCL65D3ulOs7duvq/yLbZ7qQAELBwrZ6zuW26GhKZe7FdZs88fz
-	 vDp4gWtimNgTg==
-Message-ID: <d64c4812-145b-4c67-9fed-778056d8c267@kernel.org>
-Date: Tue, 15 Dec 2026 20:11:56 +0100
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
+	bh=7WBAlAskyFTEiKtZiP1gHEFwOFzPr7dRd9Tn6dVkZeU=;
+	b=MZIVsrwDvaaViQ5fueDQXWR8BRMR8qKCoppQStjDEopgqE+06r7bmF0mGwUYIul+kSBjpx
+	pIaRFdLvVu/S0TZ1+ulsDGCAYCDKVsNPWmXIcHPoqvPi0eUUdbVViHWhIQOQVPPqAEZjyS
+	Wx3RfL2PkgKds4pQ/JUhPnWaOIeMwVI=
+ARC-Authentication-Results: i=2;
+	imf30.hostedemail.com;
+	dkim=pass header.d=nvidia.com header.s=selector2 header.b=s2RwVUfO;
+	dmarc=pass (policy=reject) header.from=nvidia.com;
+	spf=pass (imf30.hostedemail.com: domain of ziy@nvidia.com designates 52.101.61.62 as permitted sender) smtp.mailfrom=ziy@nvidia.com;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1")
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=l0kMsTBk3IxXYk2ipYVLZkONU4DofkPLm2s+Pz8VtMn4uaHy3TM5QDcfbA2QTqyepc4HEJq2fj1G+QOidm4kM1iSKjb1Fv/n+u0QSw8PDeUK2+awajteCOVU21OyojUGLnY1KKMuFFLrn9B0ifkgtvsv9Y0MrUftNLiHgJijQfy26OEqFe7DnUyEjhiuUxNZ4SlN1oUocv45OYVTAx4dkQLh1TKYWlwh2lW/bk8z5ODgWtaUEDZ0eOby8Ggdt3mQ4ecV+NnvxBUnwWoGn3oW9KA4KzAm9npA1LcW+JMaffjivKRY6Ue+5PhC5Wa8FlehsN0/e41hbbpT5XlAOwmQxA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=7WBAlAskyFTEiKtZiP1gHEFwOFzPr7dRd9Tn6dVkZeU=;
+ b=Glt0z8QPvmDT/mPkaJYij7XwmskPYJ/kP5d31uPndSllNH7aFcTwh/lVmV2nn7nOSr9s8EyO/L7ejWrAW2ClmMupIbZ53LmsWIOeTnPR5eJjqxFqBIHr1FOFFKS/34XCQMl2l0f26SUWU6kP4xScLunHiICCFl1Rg4XGsP4aHl/bDwfiTDsAUVR0rcZeaGQOtea1TQKruAeg6/RxFyDOZM9fD6rsn93KSUzditE5V8UZIJQH0NF5SbowfG5xHMmojqtrrOpk6HWcBaPO4mRd9nAbAUkQT5Ld21zALYiySU3KRHLgKHI8EypmZerXobvOzcI7LxXoEVkuYTl3G4VQSA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=7WBAlAskyFTEiKtZiP1gHEFwOFzPr7dRd9Tn6dVkZeU=;
+ b=s2RwVUfOvQ5krJYBEXDT905n9UUMadK9s7QbmqwLI0WQbLxYSznQZfCxT0DfdxzJYCKFOJUw0l/SBH5uJLm0kuNCQ6ccoXJZS+4WkptUgipx3urivebNN24tIc7IyW/BF8MNR5Wlg6FEK04aZzSB1vssrE8DGp6idHvovs7MPBdRNZSkPryyyuH/tosCvchd5ZunfYkJjVoUtDbuBgAywe6yhNWL7l0O4dcNxvneZuLjHjUy1AFHSJq/EbLKhT/YoC2wXfmbed6B1l9q7BgdtMNQe6AM0TLth0h8dyBLdjZCoH/ucIy6vSExvebtO4jug8Krhx8yc78HGvW9AVt0xg==
+Received: from IA0PR12MB8374.namprd12.prod.outlook.com (2603:10b6:208:40e::7)
+ by DM4PR12MB6088.namprd12.prod.outlook.com (2603:10b6:8:af::18) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Tue, 15 Dec
+ 2026 19:12:10 +0000
+Received: from IA0PR12MB8374.namprd12.prod.outlook.com
+ ([fe80::d85f:4c87:ae84:3f16]) by IA0PR12MB8374.namprd12.prod.outlook.com
+ ([fe80::d85f:4c87:ae84:3f16%4]) with mapi id 15.21.0709.009; Tue, 15 Dec 2026
+ 19:12:09 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 15 Dec 2026 14:12:08 -0500
+Message-Id: <DNLJMN2IQUJY.YZ0WJGJ504VY@nvidia.com>
+To: "David Hildenbrand (Arm)" <david@kernel.org>, "Chris Mason"
+ <mason@kernel.org>
+From: "Zi Yan" <ziy@nvidia.com>
 Subject: Re: [PATCH] mm/migrate: unqueue a freed THP before dropping it
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-To: Zi Yan <ziy@nvidia.com>, Chris Mason <mason@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
- Kairui Song <kasong@tencent.com>, Yeoreum Yun <yeoreum.yun@arm.com>,
- Matthew Brost <matthew.brost@intel.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
- Gregory Price <gourry@gourry.net>, Ying Huang
- <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
- linux-kernel@vger.kernel.org
+Cc: "Andrew Morton" <akpm@linux-foundation.org>, <linux-mm@kvack.org>,
+ "Kairui Song" <kasong@tencent.com>, "Yeoreum Yun" <yeoreum.yun@arm.com>,
+ "Matthew Brost" <matthew.brost@intel.com>, "Joshua Hahn"
+ <joshua.hahnjy@gmail.com>, "Byungchul Park" <byungchul@sk.com>, "Gregory
+ Price" <gourry@gourry.net>, "Ying Huang" <ying.huang@linux.alibaba.com>,
+ "Alistair Popple" <apopple@nvidia.com>, <linux-kernel@vger.kernel.org>
+X-Mailer: aerc 0.22.0
 References: <20261215141331.35341-1-mason@kernel.org>
  <C1EEB0AA-4A31-45E2-87AE-8819DD5C0A3B@nvidia.com>
  <fbad0e1e-3e9f-40a2-b5ce-0fd8eb253984@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
 In-Reply-To: <fbad0e1e-3e9f-40a2-b5ce-0fd8eb253984@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: BL8PEPF000000AC.NAMP221.PROD.OUTLOOK.COM
+ (2603:10b6:20f:fc04::6e4) To IA0PR12MB8374.namprd12.prod.outlook.com
+ (2603:10b6:208:40e::7)
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: IA0PR12MB8374:EE_|DM4PR12MB6088:EE_
+X-MS-Office365-Filtering-Correlation-Id: d0e43d1d-b9bd-4c95-4e4f-08df5adf50f7
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|7416014|18002099003|22082099003|10067099003|261102123227099003|261009223027099003|261009221227099003|261022105027099003|261028144727099003|261021121427099003|261021123027099003|261026121527099003|261026140227099003|56012099006|5023799004|4143699003|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	reBu1wPZp8is0L485JE/5n+x+uYXgIzd+IJDqMBQ7GOYbM8/dJxOHTbX/c59xVaPLFG/6mPtyl11sh95pfM8V1/c42ZvOpuiYJQFukqCDp/4fskYt8McYvbsJdqnqiM/X2QMUVZlJVWS69loe6j2vIlqd60EXGTKV6pImI00gwS7xTeHWZAstRmbXHmHn02wKmPgGAqKe0QEdLQyP+ZIIUcilmQZUGx1D5hc+yDa0Cd5SzITSfZu26pVzslGdL2pimqGtqUPceztwnbIrX8LJNSWPgCjQAH84Uj6JfjrRjh7NDPZfLkXv+KVxc+gVB4TW6yJoxkkL9SHXY91P6fSW3TqPqtF017zg04TbFnuITm+eOgFaCl+NpmTDT2JXyCTrhkJ/JgpBS4YuGHNZsGFVhKmVbzcZ4Sxw/wTZ6ZsWE50yO1RYdVbA9isLE+pEakgskzFRvxUC5f6KBKaFMm2JvznV7DRFpksxclOka4n1yb9hTPg8Ry5bbflNwrfDjX9iRpqGrOz4Nh29QDXlqfOWikfU392+eyfSwIkEKIRSkgF09sPiuaK8tTZhr28zEy+31M5BPTaJrQ6B2Gr4eTHvbKyiChvqU6j8wM/IdrKmxS88oq4+hNVYVhtbuOSZYjsLLVr+axgb9UePbwniRTVnEEgNM5SI3IP6KOOJd7/oX0=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA0PR12MB8374.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(18002099003)(22082099003)(10067099003)(261102123227099003)(261009223027099003)(261009221227099003)(261022105027099003)(261028144727099003)(261021121427099003)(261021123027099003)(261026121527099003)(261026140227099003)(56012099006)(5023799004)(4143699003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?Nm9XNTJlOW5FUTd3RHppUkluRGpSMFQ1Rmk1UkJtaXZrSStNSkgwbzlQTTIv?=
+ =?utf-8?B?ektod2NTU0JIdVpVcjU2cVB6NFU4SHVrVWpxajdzYndFaEtVbm1DYU54NFIw?=
+ =?utf-8?B?QW5hdVBvTW16aXBUcUxTVVU2VkFSUHp1ekVxbHVtUU1WcmdLdlY1cEt3dmlR?=
+ =?utf-8?B?T0lXWlZ4S290ZytIRGlZOUZwWlZGYTYvTHlTR3lMS3N0ZkRxLzdEWjZ0aDlO?=
+ =?utf-8?B?eHZRZzBWUWJ2NUdkVThJZUo0ZUR3dy9admpvejJWVUNHSDNMREtnNGpwK2R0?=
+ =?utf-8?B?VGxPRUNFSnNLWE9peFNORDQxZ2pUWUpZS2tFTmNleGRQYmIwdVk5MnR5WHBD?=
+ =?utf-8?B?cEZqYTU2UEdZT2NWNDN5UmJjMEdBYjg4S05Wc3hNV0FsdG9lVHNHRWdBc29r?=
+ =?utf-8?B?dE5WS2hacGNxc3RvOWNtbDMyNlloODNod1EydkVHSXp1VHhKRHV0OW84YXZF?=
+ =?utf-8?B?RmtiVENUb3lTMFVRMUZWSC9PZS9BSUxUdzhkTXVsbVBzZGkwS2RjZ0xnT242?=
+ =?utf-8?B?aGorZGV2bFJmeFpkM2NWVkhDT2h5bjdWVUxWeU5tU3c4ckJWOU52Z2dPQzZq?=
+ =?utf-8?B?QmdaT2s0dmNpek1VTEZPekNjMHFEalR0VDdvWHBJTGZuK1Izc2RHK21GMGlJ?=
+ =?utf-8?B?UVllUjV5cHhqVlZWelcyT21UdGVnR2M2STkrMUVEMHN4SllyK1VOSjRUdHQw?=
+ =?utf-8?B?aFkzaGp3elI3R2Q3YVVCbXNNM1BYZkpFSjd4LzBtUXl6djBnZ1U4NDJHMk9o?=
+ =?utf-8?B?MmlPQk9UMDlsNWh1dms0RDdrYWZGR0RUVmxTYkhIVjFMbFRjWmMwVllFTWpF?=
+ =?utf-8?B?enhMMitFWmMvS1owenkzcWFldjlGYlNXWGZoKzRlMituVmdqM3NVSDdOYW1T?=
+ =?utf-8?B?Slh2bHdFbk42SVBORDBoT3VvQTVQSWJFODh5UVB1RjNydy9MNHNpU1pWMW5j?=
+ =?utf-8?B?MWlyMWJrd1dNV0YxK3dxYVg0YlFqajlzWnp2OVRzUVZVZXZZbzk1V0k5d3oz?=
+ =?utf-8?B?ZjhmcjNnUlVwdWQ5MlVXMDQ1K1ZOa2U2VlYwS0w5d1UvTXhKdE9RWjBWTGda?=
+ =?utf-8?B?ZjRvbEJPTEZFNUZJN3IzQkhkakdrclFUVnJXalJJcVJNR0l2SE95WnZDREZD?=
+ =?utf-8?B?a3pKOVB4N3hMdUtMV1BlZnZsTXpJcSt0Vnh2TkkrS0czbkF3YTd0SW12MmxJ?=
+ =?utf-8?B?WUJQd09NQnhjUy9HYW13aGZzQWVKTXhYSjZLSjNqVmxiY1BsdVhQN2dxV1RO?=
+ =?utf-8?B?U1pEcjVlcCtDcnZGakJXVHhkOWVjeCtVSzZWeVVORnNBeHNvTVd5NjR1cmlS?=
+ =?utf-8?B?MzZZMGVhVll6VEwzejR6MWlKVEU4L0l1Zk0vR2tpSytjdzl6Q3d4dWpXMTN1?=
+ =?utf-8?B?UzhmcnNCVGdEaVFITGxEM2F6SmFMMmo4clhaU2VjMlRSMlpZTFFQZHVNYjZk?=
+ =?utf-8?B?ejJ0TGRxQWZnaVMwVlRpdDBTcFYyNlJyWk96SVRXNVRtWHg5SWcrRlBvalhn?=
+ =?utf-8?B?WDVucWdsWWNVNElpK2c3N3JsZDl4TU5VRTlWS3dsTTgxaVJvZkxIZ2dkVHZM?=
+ =?utf-8?B?anVQT0hpSGZwSS9PL1paQVFXVFVtZTY3SlRiU1lhUXBmUEVra0pSVkE4cUMr?=
+ =?utf-8?B?QTF0TXBTUVhzclM4VkViVjc4cVhGOGppbVluQjJIOWpPaXlzdEJxQituQWg2?=
+ =?utf-8?B?VnRlYmJPL2srMi9IT0dsdERtZW1qd0dreTIxbWFuRnFMTURjOTZZanpNTHVX?=
+ =?utf-8?B?VTI3Q1dtRXZvek44ZWhTL1RXUDVzY1ZwQnF0T05RMUQ4Z04vbis4QlpJUDJI?=
+ =?utf-8?B?TmdxWEM0OGJPZ2kyMTlTVGVLVkM1WlpFM21zZ2RPQkswOFJtR3VqVUhOUy9l?=
+ =?utf-8?B?Sm1rakJYZEFvdGNnc2doYmFDSzdHaUJxMmNEamxROTdXNWFBOCtzdG8zL0tT?=
+ =?utf-8?B?ZDJSV29NZWZyNDZnNUsveWxaN0VMMXFlQUUzbHM5R0t5Q093RGtMTThYZ3FF?=
+ =?utf-8?B?SytJOFhUMitacm81SnlqTEhjWVhJTGVac0tmNVJLRHl6blE1bk9RRDdrNTFl?=
+ =?utf-8?B?ZzdJcFhQZzhkdWJHRTc2SHUraTVMQ3hjcklhSUVIb2dVOTlIUTBBUDlJNm9m?=
+ =?utf-8?B?MlI2U1NuRm9wWjFXUFZnSEFCNkIwaHVLMll5clpLSCs4OGJZL1hUaG42ekdF?=
+ =?utf-8?B?Snozbkc2YzBRZEthalZ5M2pNbzBlL0xMV25sdjEwcFZpajh0MDZEbFlXYURT?=
+ =?utf-8?B?YzhjY0RrcW5zVmd4ZW1ZZHRFNVRIUnVYWlVMRURFZGhOaFBOVStCMzlOWWdW?=
+ =?utf-8?Q?cgt0ksZGVyQK3nDD+T?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: d0e43d1d-b9bd-4c95-4e4f-08df5adf50f7
+X-MS-Exchange-CrossTenant-AuthSource: IA0PR12MB8374.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 19:12:09.6275
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: BT7k35vyWEJaBfTdRnippcVGasulCEM2CoWbGSnfC/ZzZAsb+kKUqOoebK8iqOs8
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR12MB6088
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Rspamd-Queue-Id: 72B2B160009
-X-Rspamd-Server: rspam03
-X-Stat-Signature: bub6foynrqeym4scdy9wo8fxssutdit9
-X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: f8mqax9fehdnpz1cj9qbgs9yi31b3eso
+X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
-X-HE-Tag: 1797361924-353388
-X-HE-Meta: U2FsdGVkX19F4/vueAkJO/CSyUq/UebXIs3Fr6lbOJoEujm2z3PwvyJ/2PFLDhVQ29jAs0FmWt72OxhiJ8HGh7cEqhwPTDg9tPc2X9gPYn4qfuOZg1nynlTMdr6TIa2alOrPGTXuGh3GZMYWupUJIxC/45hQFzNs3ErUB2lY0pNtiTEXc6mFeNkdnQge2HXcFiy2ibY570KFAZzyar/rvK0qAPuR+C4oOlRMd54cDrDNOUaRagYurILgS8bh3cotu8jiFm2OXk7FrMKYgif8d7KZ1zKHt/IUpyUU/aVb7o5xhqaEPeutcJ4A9wKSHXwHMMXLIzV1Vc7AZRetVMBfnVZAOGTQ7miH03ZD3E5/uyisaWd0HcjMKVKc9pwPBzHQuIjEkAf1gNfF1sXrmT1yDVPUMfa2JQQaYxoFyT0pu6hyswDfJNqL8oiD/gRhnVvJh8rwySRv7GMDWd0dQKRvQ+Pu9/d/mPs6mNfj4c0MDFwZXoc3k2aDMCjAcDZGK+NFDKJJL9EmKb3ywaDTui3ZzZDbtBGkeV/VrfDnQ9qNNChtHVZlJnaUCzZLWzXcqBtuLeDrZssmls1t9xJlnyuZoY0mlsnKawqoxYg9ijxJk1Ly8lJaqAM6WW62Nh8GGQCHtz6IkLhO2PZpUjtoWlkWSFVUB8mv1c3H5V/SIYFrP/YnzbyX/2Lkv7xhv1Gtg33zTyscKPnSFPln9wQfMrAGXSFT7m+gKmhEQuHJTSCdVKqMfkijTqBFMXuOQbtVWTkjRgV+/Q9PlIVdaX0SfJYikeLjOFnVXrrkDivb+kOaFYfc3QPC3/FTwYmtA0OMcUL8dzogdxQx50qWl4qGI4ht9TvRASt6EW6rKynrUpAM3d1VW7xdzSPa46QnoDE2tga9XOGBK0S8UaPfS46RxqjoNni9CNYSSSpUutVk32X56xiz1hd9rowXqrUddSjJtmlQtFSHG8U2yIXQjBirhBE
- egi3ti6t
- b4eDG52oGo1Rbll5/ys3ydq0ZTSJv3j5B7SgvcZqzS39GiAzGA1mlbM22Y74f8UnqrxJ59QNRUPmmYxEN2GFQMpRb+1FToyYfNouTkV60awgFlugHIoVfk8JhUHx8kQIlKIMS/BWxLCkWKUkml0wfQTl/bSezVdzp889r46PcgyU6cbmbvnHre0sYEv6Yjwz/2JfrocGz/9q8UkPx8dM7+WGkcw+3ue+xg3q3bhBf7i1se7hx99hsCeoM9M291J/5lI4xc41awy6P8X+llChsjQmPNFtFDSz8HzTLdBNUHi1kTmW6JvU+DN5Z3exuGVB/+xa6/nPpdKsJxp5e69TbA9GAH2H1e9y2/B+8nai6wr8VzUmGVbRvN2WyhBNl9E9LVigcwK6Ec4MKCU3scfRTEcx5DqWqaRrZn7DNFQdeAIvgsxfIqOWPOJlwyGYar2/y0Sq9nS71/Or72E9cjJ9Hm7EtWLYcec0Jd9VjE8TnWJUoZDDadnYbA/8XrhihUhu8NJpq47WaKiU6cVD7dAsQADLlYqUnG0fswWupHV7VL5+/cdBpsOlcUmUTpPgKGkfWlPXX1oRtEamOIJg=
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 285458000C
+X-HE-Tag: 1797361934-852861
+X-HE-Meta: U2FsdGVkX183tgn71+uwtnJ8U3Sti0D6SQWv99HfUVG+OxPAJWFQqXDrz6EqMUpveS/EBxfK/NTSb4tVnPfRNxgSUsdqYsnn8dQOqOLoLG6PdIXc4d8EgWafnuqzQmW4pED/WfnEUu6y/Nnfr86mVJFK7A0kMjFbhksUt8b6g91KwsnTmjkvX6ddZRZJuua1webLgBVetOg2WUrlx8FanBCACV2rd90wdGcWyLC2bmsfi2hrHCs5/zIoX72h3JR6vlGm7vmx6xzb+MN6ZurjLsdGPPLddYM7L0mb5cS04Qe1WtulA9axZsMh6yfXWDjH5zfs9tUY8x9ZD9hXsHcqxtpAWUYFi2PT1gYNxUkipr6BFa6LOGN1mmImtlmspOFcC83KXNakd0+6PNEEheFKxBu7YjBkqjBhzj5vbj4CQImJ5NW+sNdx79GryKy88hzoE2cSb/wexaZl7BtPowUUcYuDU2qbAE1EsOc+/KfSiQ+VSvJU1iQVSFSSzUZ/LcIc6RHz1UCXe3elONi6o9tbx6Nd1wb0cXguvjYQqCzLOuUUUynf1Lj6e3HPMMIQEsX/CwGKsnGjf26Rs2YWofOD5lmS+Psibopj4OEFr7wmfeeWutJBAKPv92fyb3Y+nbFvn+a/TWKu5vGGXgdfaO71jnCv93ozGrT5SxInOtXPELXaYb969OzdDQGnETgCXiVGBbAbdLIP8/nsG1ebfC6eL2pUG6arHagL+VPBI16eyzzG5pR8fSLdGXrGE9zYPCKtxge+pwWZMtxof5qeXTGz1Pi6tszLscMX2kVXRJNR1xB0/0A4hY2EMTybo/myk4XpDUMzNZni6W0RyBrz+uzM7k0xZcTSdW7X2ftd1igRUDNjY6Av78dCRpOOZSJEa6NPXwnjLKTA0kwjCrwj8shnkUvcUWPPkYqwhlb+/Hoqf4TJKoHcSqubEhbjPVG9uQhIS1OHbVBm6FoM8ISAbIW
+ SPLcqZnr
+ I45VYLbfiGb0uYqZRzsJFb/KTW3LojhcocksI7lAHt2B4NtIM0Iu5gOOQ5NTqAb/K3yYYBuiygq14umO62C7F8DKaR4K5sLFRVA2qQPSERxCXeA1qX/JIWCOlm3qN0LZtr3iUqJOQRlJOzn0dTgy0d3oal+UOpsWqjr8svpimKcvKIgz3euPDpLAvPxVbcNGLzwfnPYo622AxeW1XeEQBjARAwOKwDU55u1cf7INMHRVhy5fqssr7Ll0+rBM1Y+Usb15Vt51LCrM/APiius/AkSNqgq7QXGbqnqS+SmXGj84556EMIgvbhvAo+Uzd3vRQhD0uzxAeEj9ZNV5Yf/khjzpm1jh3wswbf1Rb658LP3/ueEoIwCqHXmvhPA2stI5RdkXvp9WJ29c2IHLu6Z4eMKAM7Joi+3+vHeo9bltzwr1RPF4SsQ2oSkK5QxpBnqk4ETBRWooMOQxMv0VvjlJKxi4Zo6ymAG+GajEa42K5PbS2FAWidAKD70VmuwelJ/9pfsHyEa4KteSFnnv4hZQtcjKvqa92duj+8sRGtpElkaD6UTHya+VlIff3JDJXFqSGHTtdOdKqvwyiX/VzRKYS4Vt9Lu1Rs9NN0p3B36w29k90CnJr3hrhLYCK1XGampRIsVmJ5huzryM5Dxbay1x6XGPwDKePSzos2f4d27do5MD+tSecQNgtQF5MPMpBxHZiXJ/Vz66loefItzA/D75X/WnRfinEkY0atoMLUxD9XcaDSNk+kqPjdUMklBZUij4eEAWs9c3sH9+djO64kWKK9D1ReTfhwgVP190+
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -148,10 +179,10 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/15/26 20:00, David Hildenbrand (Arm) wrote:
+On Tue Dec 15, 2026 at 2:00 PM EST, David Hildenbrand (Arm) wrote:
 > On 12/15/26 19:58, Zi Yan wrote:
 >> On 15 Dec 2026, at 9:50, Chris Mason wrote:
->>
+>>=20
 >>> The deferred split shrinker oopses if it races with the migration of an
 >>> unmapped anonymous THP.
 >>>
@@ -162,7 +193,7 @@ On 12/15/26 20:00, David Hildenbrand (Arm) wrote:
 >>> with the last reference, and splits the THP as if it were on the LRU:
 >>>
 >>>   migrate_pages_batch()         deferred_split_scan()
->>>     folio_ref_count() == 1
+>>>     folio_ref_count() =3D=3D 1
 >>>                                   folio_try_get()
 >>>     list_del(&folio->lru)
 >>>     migrate_folio_done()
@@ -179,7 +210,8 @@ On 12/15/26 20:00, David Hildenbrand (Arm) wrote:
 >>> The fix used here is to test a large folio's refcount by freezing it,
 >>> and to take the folio off the deferred split queue while it is frozen.
 >>>
->>> Fixes: fea0f0ed65e8 ("mm/huge_memory: move anon_vma handling into the anon split helper")
+>>> Fixes: fea0f0ed65e8 ("mm/huge_memory: move anon_vma handling into the a=
+non split helper")
 >>> Signed-off-by: Chris Mason <mason@kernel.org>
 >>> ---
 >>> This is an AI generated fix for a regression in v7.4-rc1.
@@ -193,78 +225,133 @@ On 12/15/26 20:00, David Hildenbrand (Arm) wrote:
 >>> index 7841968dd1f52..7a6d2115b1c53 100644
 >>> --- a/mm/migrate.c
 >>> +++ b/mm/migrate.c
->>> @@ -1829,6 +1829,26 @@ static void migrate_folios_undo_unused(struct list_head *pending_folios,
+>>> @@ -1829,6 +1829,26 @@ static void migrate_folios_undo_unused(struct li=
+st_head *pending_folios,
 >>>  	list_splice(pending_folios, from);
 >>>  }
 >>>
 >>> +/*
->>> + * Returns true if we hold the last reference to an isolated folio, and may
+>>> + * Returns true if we hold the last reference to an isolated folio, an=
+d may
 >>> + * drop it without putting the folio back on the LRU.
 >>> + *
->>> + * A large folio has to leave the deferred split queue for that. Otherwise
->>> + * deferred_split_scan() could still take a reference, and split the folio as
+>>> + * A large folio has to leave the deferred split queue for that. Other=
+wise
+>>> + * deferred_split_scan() could still take a reference, and split the f=
+olio as
 >>> + * if it were on the LRU.
 >>> + */
 >>> +static bool folio_unqueue_if_last_ref(struct folio *folio)
 >>> +{
 >>> +	if (!folio_test_large(folio))
->>> +		return folio_ref_count(folio) == 1;
+>>> +		return folio_ref_count(folio) =3D=3D 1;
 >>> +
 >>> +	if (!folio_ref_freeze(folio, 1))
 >>> +		return false;
 >>> +	folio_unqueue_deferred_split(folio);
 >>> +	folio_ref_unfreeze(folio, 1);
->>
+>>=20
 >> This freeze -> unfreeze -> folio_put() sequence still allows
 >> speculative-gets after unfreeze, right?
->>
+>>=20
 >>> +	return true;
 >>> +}
 >>> +
 >>>  /*
->>>   * migrate_pages_batch() first unmaps folios in the from list as many as
+>>>   * migrate_pages_batch() first unmaps folios in the from list as many =
+as
 >>>   * possible, then move the unmapped folios.
->>> @@ -1943,7 +1963,7 @@ static int migrate_pages_batch(struct list_head *from,
+>>> @@ -1943,7 +1963,7 @@ static int migrate_pages_batch(struct list_head *=
+from,
 >>>  			 * was freed from under us, so just drop our reference.
 >>>  			 */
 >>>  			if (likely(!page_has_movable_ops(&folio->page)) &&
->>> -			    folio_ref_count(folio) == 1) {
+>>> -			    folio_ref_count(folio) =3D=3D 1) {
 >>> +			    folio_unqueue_if_last_ref(folio)) {
->>
+>>=20
 >> Is it better to freeze here and use __folio_put() on the frozen folio
 >> directly? And we will need to handle MR_MEMORY_FAILURE differently.
-> 
-> I was about to comment the same, the freeze -> unfreeze -> put is quite nasty.
-> 
+>
+> I was about to comment the same, the freeze -> unfreeze -> put is quite n=
+asty.
 
-I was also wondering whether we can just handle that on the splitting side.
-Either by detecting+handling that no longer on the LRU, or just detecting this
-weird "we try to split something that's actually unused and splitting is
-completely useless".
+This is what I come up with after several rounds of disucssion with
+LLMs. It keeps MR_MEMORY_FAILURE handling within migrate_folio_done().
 
-Something as simple as the following: (folio_split_unmapped() keeps on working)
+diff --git a/mm/migrate.c b/mm/migrate.c
+index da41c092b19ae..14a888d2c96b3 100644
+--- a/mm/migrate.c
++++ b/mm/migrate.c
+@@ -1252,15 +1252,22 @@ static void migrate_folio_undo_dst(struct folio *ds=
+t, bool locked,
+=20
+ /* Cleanup src folio upon migration success */
+ static void migrate_folio_done(struct folio *src,
+-			       enum migrate_reason reason)
++			       enum migrate_reason reason, bool frozen)
+ {
+ 	if (likely(!page_has_movable_ops(&src->page)) && reason !=3D MR_DEMOTION)
+ 		mod_node_page_state(folio_pgdat(src), NR_ISOLATED_ANON +
+ 				    folio_is_file_lru(src), -folio_nr_pages(src));
+=20
+-	if (reason !=3D MR_MEMORY_FAILURE)
++	if (reason !=3D MR_MEMORY_FAILURE) {
+ 		/* We release the page in page_handle_poison. */
+-		folio_put(src);
++		if (frozen)
++			__folio_put(src);
++		else
++			folio_put(src);
++	} else if (frozen) {
++		folio_unqueue_deferred_split(src);
++		folio_ref_unfreeze(src, 1);
++	}
+ }
+=20
+ static bool migrate_try_lock_folio(struct folio *folio, enum migrate_mode =
+mode)
+@@ -1485,7 +1492,7 @@ static int migrate_folio_move(free_folio_t put_new_fo=
+lio, unsigned long private,
+ 	if (anon_vma)
+ 		put_anon_vma(anon_vma);
+ 	folio_unlock(src);
+-	migrate_folio_done(src, reason);
++	migrate_folio_done(src, reason, false);
+=20
+ 	return rc;
+ out:
+@@ -1973,14 +1980,20 @@ static int migrate_pages_batch(struct list_head *fr=
+om,
+=20
+ 			/*
+ 			 * If we are holding the last folio reference, the folio
+-			 * was freed from under us, so just drop our reference.
++			 * was freed from under us, so freeze it and free it
++			 * directly instead of putting it back on the LRU.
++			 * Freezing prevents a concurrent speculative getter
++			 * (such as deferred_split_scan()) from being left with
++			 * the last reference to an off-LRU folio with a
++			 * poisoned ->lru list.
+ 			 */
+ 			if (likely(!page_has_movable_ops(&folio->page)) &&
+-			    folio_ref_count(folio) =3D=3D 1) {
++			    folio_ref_count(folio) =3D=3D 1 &&
++			    folio_ref_freeze(folio, 1)) {
+ 				folio_clear_active(folio);
+ 				folio_clear_unevictable(folio);
+ 				list_del(&folio->lru);
+-				migrate_folio_done(folio, reason);
++				migrate_folio_done(folio, reason, true);
+ 				stats->nr_succeeded +=3D nr_pages;
+ 				stats->nr_thp_succeeded +=3D is_thp;
+ 				continue;
+--=20
+2.53.0
 
-diff --git a/mm/huge_memory.c b/mm/huge_memory.c
-index 5cc21030aa6c1..2e45b54e7bae8 100644
---- a/mm/huge_memory.c
-+++ b/mm/huge_memory.c
-@@ -4507,6 +4507,12 @@ static int __folio_split(struct folio *folio, unsigned
-int new_order,
-                goto out;
-        }
 
-+       /* We hold the only reference: the folio is about to be freed. */
-+       if (folio_ref_count(folio) == 1) {
-+               ret = -EBUSY;
-+               goto out;
-+       }
-+
-        if (is_anon)
-                ret = __folio_freeze_split_anon(folio, new_order, split_at,
-                                                true, list, split_type);
 
--- 
-Cheers,
+--=20
+Best Regards,
+Yan, Zi
 
-David
 
