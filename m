@@ -1,99 +1,98 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 00EDA606A321
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 13:17:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B2320606A324
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 13:42:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=l8pgEz66
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ItXnWMho
 Received: by kanga.kvack.org (Postfix)
-	id 0DD986B05B1; Tue, 15 Dec 2026 08:17:13 -0500 (EST)
+	id 4E5146B00EF; Tue, 15 Dec 2026 08:42:06 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 065606B05BE; Tue, 15 Dec 2026 08:17:12 -0500 (EST)
+	id 496996B05B1; Tue, 15 Dec 2026 08:42:06 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E72706B05BF; Tue, 15 Dec 2026 08:17:12 -0500 (EST)
+	id 385E06B05B2; Tue, 15 Dec 2026 08:42:06 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id BB8346B05B1
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 08:17:12 -0500 (EST)
-Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 5C832A0336
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 13:17:12 +0000 (UTC)
-X-FDA: 85546268304.16.5CC10E3
-Received: from va-1-113.ptr.blmpb.com (va-1-113.ptr.blmpb.com [209.127.230.113])
-	by imf09.hostedemail.com (Postfix) with ESMTP id 1E2C4140010
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 13:17:09 +0000 (UTC)
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id C95F46B00EF
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 08:42:05 -0500 (EST)
+Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 5A14F1206DC
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 13:42:00 +0000 (UTC)
+X-FDA: 85546330800.05.6C7A33E
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf09.hostedemail.com (Postfix) with ESMTP id B23B214000F
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 13:41:58 +0000 (UTC)
 Authentication-Results: imf09.hostedemail.com;
-	dkim=pass header.d=bytedance.com header.s=2212171451 header.b=l8pgEz66;
-	dmarc=pass (policy=quarantine) header.from=bytedance.com;
-	spf=pass (imf09.hostedemail.com: domain of liuxiang.277@bytedance.com designates 209.127.230.113 as permitted sender) smtp.mailfrom=liuxiang.277@bytedance.com
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ItXnWMho;
+	spf=pass (imf09.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797340630;
-	b=SUYDGUZK7fyTRKVyijygiLR3pogrPHtrTA96ccq7pE3+Ke84JYTOjlF7VYA9UBPXWk2UWP
-	zEUf2bg4UnZwTLzk3YjwxP8F1ZPJWV0lvu1g9Uqt30yjCr0lDCG5rzGR3LpeM4JRM1sr3/
-	Ojz3PFinj2wkVWjzIdgYUumlmNzgIYs=
+	t=1797342118;
+	b=tEMZufnbRSdb7kqlZvZSnnevTlZLSFPQL4T6wGj+6LnSwP60TeaD3FEyD/SXPPYZPzcduR
+	0tIXCUfeqKu1GbUJftiXlwCfd+kYalVKNfqDxzfJaWfyNTskBQ+Daq7OUrH38WaskqMxT5
+	SyNJBCU17aLEFkLgbK8PFsgp9zshTXU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797340630;
+	s=arc-20220608; t=1797342118;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=7uZspwX5h6TP13/v39SdM3Jpfa2uoJKQ48qBqQg+kUw=;
-	b=JeBkSaItxfrNNPKuzxzlC5NPEbdvdPlVa2Kx5Z6v0HbAETDDY4FRcy0nHVUUfdoJMF5M5/
-	NaZ/RF4RdsjjLEBULRhcrkAGZH74xk1DJ1dfDyrBHcq74i2EBK/lZxFPGqKH4DGf7KBDyc
-	KsTC4VEMB7fRhiMqFsa3bcMuD8AWEBQ=
+	bh=OAzzWF/1usjQ84J42uMbnmEmycp1cZ87SRQrs4jt2xE=;
+	b=p4N4rDB/h5Q/8L327JSNQ15HWdHB3woC4z6P6JIvv8UQb7xAKp/+UneZg20otWPJDBeVc4
+	qFAuBUcRWjm1DfGIARARexWijnF8RxXvWt0ZMDkBJ2UyEwJKXueQ1c5HeN94ohb+RSdJbJ
+	GP492v9fGjhb72HlpjeFdfGKtbCbfAA=
 ARC-Authentication-Results: i=1;
 	imf09.hostedemail.com;
-	dkim=pass header.d=bytedance.com header.s=2212171451 header.b=l8pgEz66;
-	dmarc=pass (policy=quarantine) header.from=bytedance.com;
-	spf=pass (imf09.hostedemail.com: domain of liuxiang.277@bytedance.com designates 209.127.230.113 as permitted sender) smtp.mailfrom=liuxiang.277@bytedance.com
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1797340625; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=7uZspwX5h6TP13/v39SdM3Jpfa2uoJKQ48qBqQg+kUw=;
- b=l8pgEz66AnsZrXhJsGrJeTjbMIACT4LCPbChkHjKpFguJOD8bBcp29Tf+fdvaB6Za+spzg
- /4Il5+KVRKAMS4CuuL/cS7dS4QigMKr4WK5vVyzDWwzYVq8pI2vaFo1HKF4gO8JvvFyiux
- dicWl9gxLiORjLq0h95K0rAW92w2/9Ff81V7sWZuixsYGLKB472Dy+jyvT6j1+MZcD3zNY
- h6YExR6cqJ0rcbfOBIs4Kfyze9vtDCeDpiHMOFlv4V/AD3ZRFEwNm2bJ+JcqO3OQRt360t
- yBkKy4DThjZoeFEJV/m3Qpse4n3C7TaCnfl7vVIx43mGAc7LYrjkbDvncsa7OA==
-Content-Type: text/plain; charset=UTF-8
-From: "Xiang Liu" <liuxiang.277@bytedance.com>
-Subject: [PATCH v2 3/3] mm/mglru: cap priority in lruvec_is_reclaimable()
-Message-Id: <20261215131554.799168-4-liuxiang.277@bytedance.com>
-In-Reply-To: <20261215131554.799168-1-liuxiang.277@bytedance.com>
-Content-Transfer-Encoding: 7bit
-X-Mailer: git-send-email 2.20.1
-Date: Tue, 15 Dec 2026 21:15:54 +0800
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ItXnWMho;
+	spf=pass (imf09.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id E2A6861883;
+	Tue, 15 Dec 2026 13:41:57 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9BBB91F01564;
+	Tue, 15 Dec 2026 13:41:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797342117;
+	bh=OAzzWF/1usjQ84J42uMbnmEmycp1cZ87SRQrs4jt2xE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ItXnWMhoTEFcmXQKml4jsE5TDZUPmtrLSaCBhTczFVeaxNpaeKUF33REyA2w7PW94
+	 Rwi0yLMH/8RNBM6vYh7N90n3G5J4JE/aDroLC26aGB2p+M+POQaajL1cnPvIc+cpWz
+	 WFT4dx+le2o98pHe992VSQWQVD951MEF+oDamybr7ajiNob3FK0JdqDeFh0AalfJ7+
+	 eCZM1cZpPBFhZxkRS8Ul/VCtwCJHEHcwHovRcGRiLbiFSWCKCHCEtzARJmtO5gfuLR
+	 3dadDMht2CITM6YSnPRTnGZzv6UrDrjaFTbapPolNK747ww3I8PSL2n4vmth+qPTRZ
+	 OETK/mq2eVaoA==
+Date: Tue, 15 Dec 2026 13:41:49 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Christian Brauner <brauner@kernel.org>
+Cc: Peter Zijlstra <peterz@infradead.org>, Jan Kara <jack@suse.cz>, 
+	linux-fsdevel@vger.kernel.org, Josef Bacik <josef@toxicpanda.com>, 
+	Chris Mason <mason@kernel.org>, linux-kernel@vger.kernel.org, Thomas Gleixner <tglx@kernel.org>, 
+	x86@kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-riscv@lists.infradead.org, linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, 
+	David Hildenbrand <david@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, bpf@vger.kernel.org, 
+	Linus Torvalds <torvalds@linux-foundation.org>
+Subject: Re: [PATCH RFC 08/10] mm: give mmap_lock the page fault wait type
+Message-ID: <ayE53ie-R8kvX1Sq@gremlin>
+References: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
+ <20261214-work-lockdep-nofault-v1-8-0c9180dc78a5@kernel.org>
+ <ayE141yVBHzTEt52@gremlin>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-X-Lms-Return-Path: <lba+26b213dcf+73829b+kvack.org+liuxiang.277@bytedance.com>
-Cc: "Johannes Weiner" <hannes@cmpxchg.org>, 
-	"Michal Hocko" <mhocko@kernel.org>, "Qi Zheng" <qi.zheng@linux.dev>, 
-	"Shakeel Butt" <shakeel.butt@linux.dev>, 
-	"Axel Rasmussen" <axelrasmussen@google.com>, 
-	"Yuanchu Xie" <yuanchu@google.com>, "Wei Xu" <weixugc@google.com>, 
-	"Baoquan He" <baoquan.he@linux.dev>, 
-	"Baolin Wang" <baolin.wang@linux.alibaba.com>, 
-	"Yu Zhao" <yuzhao@google.com>, "wang lian" <lianux.mm@gmail.com>, 
-	<linux-mm@kvack.org>, <linux-kernel@vger.kernel.org>, 
-	"Sashiko" <sashiko-bot@kernel.org>
-X-Original-From: Xiang Liu <liuxiang.277@bytedance.com>
-To: "Andrew Morton" <akpm@linux-foundation.org>, 
-	"Kairui Song" <kasong@tencent.com>, "Barry Song" <baohua@kernel.org>, 
-	"Bo Zhang" <zhangbo56@xiaomi.com>
-References: <20261215131554.799168-1-liuxiang.277@bytedance.com>
-X-Rspamd-Queue-Id: 1E2C4140010
-X-Stat-Signature: 6e6xmxghar36azurqet5zo8fmfo8hrcd
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayE141yVBHzTEt52@gremlin>
 X-Rspam-User:
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1797340629-539847
-X-HE-Meta: U2FsdGVkX1/n5z3MabZd1nz85Vub1oHDV1L+cBVh1PASHW7T6bFpQ3El4Nm3HQiLhbtyYkNW/iD/+JB/LLYkV/5TO7aC6BG6XRy2329SWAu9YvIVukWTrRKcZ5JZEJgzIpK7gyG+0rXs83iGFqGDwmQsF9QEvv6zpyloV6s7WH6VV1p2OrkU2puUGO+Z7joP1f88GPzjCO8ExFG0qBzLyHzla9PAgIofuevtYAqq3AQNhuPG8kvM+gWsHVACiiUkwTe+19Dp0l92WfT0qb8I2hT/AagH7y6kowqe1koS0ODgL5sL9cILwNkLpsS4GM/LmGtjFp3Mn3yJaUwm4lQ720cxPVHQuqZE9BYmR/kNmTVcPdg+OqNd7KAZo2KewJzb4Hb3NT4cPY7CnJ++ulL5YcD/e64NN2GcIIZFRPu3zrrrJkJH7q4Vvk1Tgju7/2Rh+Eamzlum0xo4HqNSyeo9rTSzHYWe/hN4n2kNF4J8HKn6wkDwYx64FqALesidRwpogaBjQOqc1wKlfCovnhhxNMYE3QJfsvLTGtQB7MJdcbHMHHR8q1pUP0TpOwDip6ssv2u0ORYYXCIHUixuZCDa8FqEDKdyLQhGo5KfLC/LQglm0FpDGjeTvopChrwVKRAaBQjJm3lFw3fYCvM3N2eUvjaabaoie/cYTxks0yyqoZ0hVOln/HKnwc0LCoNsv0R1ElOY3GUmAHnEAUTL7gso6TC76TUshzROmvmI6YM5EkHOHT9wpexwxApha13YjPpyZdV/WQYdQNOwoBvqCM2JNgLBJLuEAVyYeSna3gi/8jUjg04pr6d7iP92hHdKJpsGWAN3hLbnJlFtvd8g+FnPLncOoSMTavdQJIYTL6kgmFP/tuzbsqPzUyDPzVtL/ayoA3xRa/s6b7O3CRkgZuNhboDEgV0oKeHbwifl9nHbKTSdCWJaNsVw5C+KBDOGH8Jf2iJZDXDhMQozjxGbxui
- ePVpE3zl
- S+s79/QZbIqFBURkVZUgF5fTr368AsKuBGa7dJv/KqA0uBxp3Mimbd0PqJHH0wnDIoeCjYDoQa1jrJ3Qori3ooOiJkbg2d1CL3PlheiThxzOdbuXvyMdGOqH30K5o+oSrCaIlYQR5ESgmVznnm5QzLzLZ/yjCzePVhEl8Ri029tysIf4mDQEFZh3SdejyP9BhlBeXuQMJdJcuwy5FLo4/tzDt5nymxPpFUDZawcfTLXlvDt4fja7bR86eWSPBNEU60Dw9lBLXfqq5eFj9oOafrGP83BGRg2TP6QBRtx1vt/32BK76Gy1ZtlblgbRAHbb2hxR+Mis+B8xzjfb/Fnw1Y4hj5n4yy4eE4s7N+6KyX8xaOmJE84w+IhivF7ZiHn10VY+a3zidfJCKx+bvQfpfYwV4tZs70bu8SFnMLJd9xj9TvHc7uyqyA6sjwpN/vYAZiaCJEJhIEN/yUbwApVKO2iPKGVQGg08MIN06udKoit50RJvy6ryl4YgUiXUKbglTgzWrw7PM58pzjQUaNsn5hwRDskwM05S8vXS+o4HuyNUbizg5/h9c6LG8kww/zp2+z/61zOTeWStDvs7iPnK0PzGUN7lt+kFjWBXRk0TxTkggUZsZrjcV3SGdWHcWMOM4eFmRSeTG56m+Opq112IckmNm1anPaHDyefQ3ZO87CpbVNRg19/SF0bUtXqGKzhLL4XcI
+X-Rspamd-Queue-Id: B23B214000F
+X-Rspamd-Server: rspam03
+X-Stat-Signature: yzu5m4ifsz6a7hi14kaoqmk89nc7qtgg
+X-Spam-Status: No, score=-7.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1797342118-848443
+X-HE-Meta: U2FsdGVkX19fpnI1vjh2IZlcWp2aLb4xBnZ8gwHi09fOK9Ed+tZgQXO/ZYqamyyyb5Lhv5MQWJK3D/nVosI7o1Vw2gHvzx6iNAOlGdGCIhaRDHoXWyieLd6cycNlDbVSifN3MDlwEuYNwgo8gf+s8tjSHGOZLEoXgVj6iYqi6dm997mc3T2c65tdJO9jT+B0HMt4evKjt0rT3HlKzYEt3uv9b7IqbiAwflOz6OVgI5dAfevtbjOaUIGIfuG7QVEQlOjia0s/Te8Qx0ne30ZOmJvvhP90dMhidLCdwXK91UE5uS+67p9V0g3WFjOCVHvbKapZMRO3nNzRadtpMwzltZCdX0y9JAGnwkPPaj2LiG16KhBH1kcvhV0jeIJz2nnnvd15MRS2TGo0yxBdrRLjdda7K22XSxwJCNQiTbH/6rpbPcWPKPHqKIpFvTuu16cicJOqAL7ATdn2d+Z9IIFi7LbGKcTydf+/QO5X6D1ldruEgNgHEK3nrevQ+LZTyxDyKiyagNJeKKvax8zVaQv4W9loIkyAUiz/RFh7U62mtZ3dzizzs787fQYr3ZSru1DrW46gPUvE61tnSUKspIjn4KD3sXd7saEdN60ySoBycxepMnBNZQ5AXyaY6wYz1FfqsoRV93TaeLWvx7evWWN56eG8DpUT0PLy8tMe6e9stbmcN5cawi/SndXQxMQl08opeB8+83FJp93fO3v4nh4Uz4pt2B/czHkovF+anGweDSfmREKVo7asJ3YiXuzQmkBwi9kUxIqoLYmyp/nMkjUTW6L1ZueH6EcAeScdl8Nbyt5mDXdnAO+eUPjiWpOuGfUnrZBvgaFOYYuI73KDAMa9ByVvBf+usAOhBfuWDapc5aHulRlRKSwafh6E2l/EDQvUTz0le5DkFdhjZsSuDoUPOgNB5ROScp5UWqldJfe01TYX1cdTPNZDndB+/7oHpXwBD+bRR0QgykPVWAJ+SMF
+ te1Fhoq5
+ ijxsPl+ozf6DdVFwN5FfXX77wpDColioFQH4WokjYS8Y39YH98RtLStBHzEj5r9nU3zKDWo1MBnCo+9joOe7RrpG/nkMhHMhtSC4+afXcbr/I3jlxU9PKUqEu+EbFV1lRi97X/QZCW0bi4w+pEru+enD1Fp+svM4d3OZpBXD2LvbmPxKQ0yxPh9gMJ/ZznKX4pVUfaZ2zXjepqLheCdqlBRQCW2hI3Q881qA0ZqUz+7EPT6iL04b/zLk9P1B4AbkQWaCTBj2p6T1v+CeLcIZbIovuSGWmz4ltF8oP2WzjbojhxOKtVfczUmOb30lyPoNH2H3jW3wTJyLGpBqalxi6pjgP/2SOSBNp40H84H1IfK5kzja5KtpyJVsTLbKykzcZ12Iiyyq3+owaFLMTWCxrhgG5bSIEom0IpVI1B8N/pTBuMaon9yT0WMx3M8fi60KzKm8XeCtUJR2IGQ5WDz2zKqL128K1X2eSjdQUrsse421Bty73WKWhzZ/19QnZHLtgNpZrCJYVHQ6CK2HLbNOEGwsh+g==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -102,123 +101,70 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-lruvec_is_reclaimable() currently evaluates lruvec_is_sizable() using
-total >> sc->priority.  On the first pass, sc->priority is DEF_PRIORITY
-(12), which requires a single memcg to hold at least 4,096 evictable
-pages (16 MiB with 4 KiB pages) to be considered sizable.
+On Tue, Dec 15, 2026 at 12:54:50PM +0000, Lorenzo Stoakes (ARM) wrote:
+> On Mon, Dec 14, 2026 at 07:38:21PM +0100, Christian Brauner wrote:
+> > might_fault() takes mmap_lock for lockdep and so does everything else
+> > that may fault in user memory, e.g., gup. And whoever waits for
+>
+> I think 'takes mmap_lock for lockdep' isn't really quite accurate, and you
+> _really_ have to mention VMA locks here, as it's what most modern systems are
+> using for userland page faults now.
+>
+> might_fault() -> __might_fault() does:
+>
+> 	if (current->mm)
+> 		might_lock_read(&current->mm->mmap_lock);
+>
+> Which all the userland faulting should call ahead of taking _either_ the VMA
+> lock or mmap lock.
 
-While per-memcg (total >> sc->priority) works progressively in
-shrink_one() -- skipping small memcgs first and scanning them later as
-balance_pgdat() lowers sc->priority -- reusing it at DEF_PRIORITY in
-lru_gen_age_node() turns it into an irreversible first-pass OOM gate.
-On a system with many small memcgs (for example, 100 memcgs each
-holding fewer than 16 MiB of expired cold page cache), every memcg
-fails lruvec_is_sizable() on the first pass and kswapd triggers a
-premature OOM even though hundreds of megabytes of expired cache are
-available to reclaim.
+Oops, no, wrong :) my fault for not checking, only for the kernel.
 
-Pass an explicit priority parameter to lruvec_is_sizable(), and cap it
-in lruvec_is_reclaimable() at DEF_PRIORITY / 2 (6, matching the lower
-bound of set_initial_priority()).  This provides three benefits while
-preserving the existing loose min_ttl semantics:
+>
+> And slow GUP fallback for GUP-fast in gup_fast_fallback() does:
+>
+> 	if (!(gup_flags & FOLL_FAST_ONLY))
+> 		might_lock_read(&current->mm->mmap_lock);
+>
+> So really just needs clarifying that the mmap_lock covers both cases :)
+>
+> Actually VMA locks do some lockdep stuff themselves, but the read locks are
+> all trylocks (and the canonical way of ENSURING a VMA read lock is to take
+> an mmap read lock first then drop it after acquiring the VMA lock, and VMA
+> write locks require mmap write lock, so I think the VMA lock-specific
+> lockdep stuff can be left alone here.
 
-- For sc->priority in [DEF_PRIORITY / 2, DEF_PRIORITY], each memcg only
-  needs at least 64 evictable pages (256 KiB) to defer OOM, avoiding
-  premature OOM across many small memcgs without being affected by
-  set_initial_priority().
-- Empty memcgs (whose timestamps are never aged) and tiny idle system
-  cgroups (< 256 KiB) still evaluate to 0 and cannot aggregate to
-  suppress min_ttl OOM while shrink_one() does not enforce per-memcg
-  min_ttl.
-- Below DEF_PRIORITY / 2, it continues to track balance_pgdat()'s
-  priority decay down to sc->priority == 1, where 1-page residual
-  memcgs still evaluate to 1 >> 1 == 0 and cannot permanently suppress
-  OOM.
+OK so the series is about kernel locks, but I think VMA locks remain
+pertinent in that it's both about 'will the lock holder fault' and 'will I
+have to wait for somebody else's fault' and the latter is where they come
+into play.
 
-Verified in a 512 MiB QEMU VM with MGLRU enabled:
-- Many small memcgs (72 prefilled + up to 176 total memcgs, <= 4 MiB
-  clean ext4 file cache each, min_ttl_ms=1000): baseline OOM-killed the
-  reader at group 110 (oom_kill=1), while patched completed all 176
-  groups and reclaimed 62,150 pages via kswapd (oom_kill=0).
-- Protected memcg (one memcg holding 160 MiB of expired file cache below
-  memory.min=220M, alongside an unprotected young pressure memcg,
-  min_ttl_ms=20000): kswapd OOM-killed the unprotected memcg while
-  keeping the 160 MiB protected cache completely intact.
-- 70 x 1-page expired memcgs (70 expired memcgs holding 1 file page
-  each -- 70 pages total >= MIN_LRU_BATCH, each below the 64-page
-  per-memcg floor -- alongside a young pressure memcg allocating anon
-  memory, min_ttl_ms=10000): kswapd still triggered OOM on the young
-  pressure memcg, confirming 1-page and sub-256 KiB expired memcgs
-  cannot aggregate to suppress min_ttl OOM.
-- Empty/tiny expired memcgs (20 expired memcgs totaling 11 file pages,
-  or 20 empty expired memcgs, alongside a young pressure memcg,
-  min_ttl_ms=10000): kswapd triggered OOM as expected.
+You'll wait if you're a reader waiting for a writer, or a writer waiting
+for a reader.
 
-Fixes: 7348cc91821b ("mm: multi-gen LRU: remove aging fairness safeguard")
-Reported-by: Barry Song <baohua@kernel.org>
-Closes: https://patch.msgid.link/20261114200803.23129-13-baohua@kernel.org
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-bb7f3c07-5870-4b5b-b75a-4316b8d441a0
-Suggested-by: Barry Song <baohua@kernel.org>
-Link: https://lore.kernel.org/linux-mm/20261203160122.1562883-1-liuxiang.277@bytedance.com/
-Signed-off-by: Xiang Liu <liuxiang.277@bytedance.com>
----
- mm/vmscan.c | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+And in this case we're considering only kernel-side so it's:
 
-diff --git a/mm/vmscan.c b/mm/vmscan.c
-index 79cd1f5ab723..6bc40a3c8ce6 100644
---- a/mm/vmscan.c
-+++ b/mm/vmscan.c
-@@ -4512,7 +4512,7 @@ static void lruvec_evictable_size(struct lruvec *lruvec, struct scan_control *sc
- }
- 
- static bool lruvec_is_sizable(struct lruvec *lruvec, struct scan_control *sc,
--		int max_zone)
-+			      int max_zone, int priority)
- {
- 	unsigned long total, sizes[ANON_AND_FILE];
- 	int swappiness = get_swappiness(lruvec, sc);
-@@ -4521,13 +4521,13 @@ static bool lruvec_is_sizable(struct lruvec *lruvec, struct scan_control *sc,
- 	total = sizes[LRU_GEN_ANON] + sizes[LRU_GEN_FILE];
- 
- 	/* whether the size is big enough to be helpful */
--	return total >> sc->priority;
-+	return total >> priority;
- }
- 
- static bool lruvec_is_reclaimable(struct lruvec *lruvec, struct scan_control *sc,
- 				  unsigned long min_ttl)
- {
--	int gen;
-+	int gen, priority;
- 	unsigned long birth;
- 	int swappiness = get_swappiness(lruvec, sc);
- 	struct mem_cgroup *memcg = lruvec_memcg(lruvec);
-@@ -4536,8 +4536,12 @@ static bool lruvec_is_reclaimable(struct lruvec *lruvec, struct scan_control *sc
- 	if (mem_cgroup_below_min(NULL, memcg))
- 		return false;
- 
--	/* counting all zones to avoid premature OOM */
--	if (!lruvec_is_sizable(lruvec, sc, MAX_NR_ZONES))
-+	/*
-+	 * Count all zones and cap the priority to avoid premature OOM
-+	 * when small memcgs have a zero scan budget at high priorities.
-+	 */
-+	priority = min(sc->priority, DEF_PRIORITY / 2);
-+	if (!lruvec_is_sizable(lruvec, sc, MAX_NR_ZONES, priority))
- 		return false;
- 
- 	gen = lru_gen_from_seq(evictable_min_seq(min_seq, swappiness));
-@@ -5674,7 +5678,7 @@ static int shrink_one(struct lruvec *lruvec, struct scan_control *sc)
- 	if (need_rotate)
- 		return MEMCG_LRU_YOUNG;
- 
--	if (lruvec_is_sizable(lruvec, sc, sc->reclaim_idx + 1))
-+	if (lruvec_is_sizable(lruvec, sc, sc->reclaim_idx + 1, sc->priority))
- 		return 0;
- 
- 	/* one retry if too small */
--- 
-2.20.1
+	| Our lock   | Their lock | Have to wait? |
+	|============|============|===============|
+	| mmap read  | mmap read  | No, mostly*   |
+	| mmap read  | VMA read   | No            |
+	| mmap read  | mmap write | Yes           |
+	| mmap read  | VMA write  | Yes           |
+	| mmap write | VMA read   | No, but yes** |
+	| mmap write | mmap write | Yes           |
+	| mmap write | mmap read  | Yes           |
+	| mmap write | VMA write  | Yes           |
+	|============|============|===============|
+
+* If there's a queued writer the reader will typically have to wait for
+  that.
+
+** But the kernel will then have to acquire a VMA write lock to operate on
+   the VMA which _will_ need to wait.
+
+So I think TL;DR this approach is valid for both from a kernel perspective,
+actually.
+
+--
+Cheers, Lorenzo
 
