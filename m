@@ -1,97 +1,140 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 04134606A322
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 14:25:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 363A6606A322
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 14:28:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=nFX/Ezd6
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WtaHMSVR
 Received: by kanga.kvack.org (Postfix)
-	id DD2616B00EF; Tue, 15 Dec 2026 09:25:24 -0500 (EST)
+	id EEB396B05B3; Tue, 15 Dec 2026 09:28:21 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id DAB0F6B05B7; Tue, 15 Dec 2026 09:25:24 -0500 (EST)
+	id E9B886B05BE; Tue, 15 Dec 2026 09:28:21 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id CC1756B05C8; Tue, 15 Dec 2026 09:25:24 -0500 (EST)
+	id D89946B05C5; Tue, 15 Dec 2026 09:28:21 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 699016B00EF
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 09:25:24 -0500 (EST)
-Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id E7A7CC06B4
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 14:25:23 +0000 (UTC)
-X-FDA: 85546440126.21.FBB4B37
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by imf24.hostedemail.com (Postfix) with ESMTP id 35F62180018
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 14:25:22 +0000 (UTC)
-Authentication-Results: imf24.hostedemail.com;
-	dkim=pass header.d=linux.microsoft.com header.s=default header.b="nFX/Ezd6";
-	dmarc=pass (policy=none) header.from=linux.microsoft.com;
-	spf=pass (imf24.hostedemail.com: domain of ssengar@linux.microsoft.com designates 13.77.154.182 as permitted sender) smtp.mailfrom=ssengar@linux.microsoft.com
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797344722;
-	b=ddPqC+HU+Mn3R04xB6AXEt6qPTx+JMztH76BWRLvGKFrURfz1HBKNfX5Y093x0FUwYdcMG
-	FSIYZPlInJS2pZ4PShMb1hsbiZ/tkuDh+RbX6ZGKsb3ahwjvB4kiX20FsNUwDmxtLN44yK
-	8GtO6POKDnjzgEHPbSUl30pjvo2fv+0=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797344722;
+	by kanga.kvack.org (Postfix) with ESMTP id 65B626B05B3
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 09:28:21 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id EE059C08F9
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 14:28:20 +0000 (UTC)
+X-FDA: 85546447560.12.61C4B70
+Received: from mail-lf1-f42.google.com (mail-lf1-f42.google.com [209.85.167.42])
+	by imf15.hostedemail.com (Postfix) with ESMTP id 0FBBAA0013
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 14:28:18 +0000 (UTC)
+Authentication-Results: imf15.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=WtaHMSVR;
+	spf=pass (imf15.hostedemail.com: domain of gserdar734@gmail.com designates 209.85.167.42 as permitted sender) smtp.mailfrom=gserdar734@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1797344899;
+	b=Ga9yRh0xlbrW2k3W2VLN0YbcZGa4GdDFZh+svPPUXqlSVGtQPnqVA5KXX/nymOBaQ/0/5d
+	wkcfWWoJsWHfI5TW3gYOjTgfkkYU8SCyo2q+lxcPGQghlwUoGEDaZZuckA/JR+MXywwTzE
+	vKQGPjEV1n/rk3FBFCOAGA1VWtaetJ4=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1797344899;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=bt+MKqH/s9+PYAxkzghVF8PtjC/ocZjeCZf+s9U2KQ4=;
-	b=a389M1qscEUMA3uWgwHoBSmiyoOozEIGieXmiLqCK+BBFyGmY8JGLpK7LKmqoQkNF/Nkaq
-	e8FcHCS+v7oa36SMM3vAeEyTx7ObQ6+cKmmKREQI/uVi/YCi+l9cfaMDUdkvANIcWjCFYv
-	/u84z88wPVOg1X6KoLTwSysON0gQv6E=
-ARC-Authentication-Results: i=1;
-	imf24.hostedemail.com;
-	dkim=pass header.d=linux.microsoft.com header.s=default header.b="nFX/Ezd6";
-	dmarc=pass (policy=none) header.from=linux.microsoft.com;
-	spf=pass (imf24.hostedemail.com: domain of ssengar@linux.microsoft.com designates 13.77.154.182 as permitted sender) smtp.mailfrom=ssengar@linux.microsoft.com
-Received: by linux.microsoft.com (Postfix, from userid 1127)
-	id C610320B716C; Tue, 15 Dec 2026 06:25:14 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com C610320B716C
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1797344714;
-	bh=bt+MKqH/s9+PYAxkzghVF8PtjC/ocZjeCZf+s9U2KQ4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=nFX/Ezd6wZYu4z3+9Vqu272HgcOHalqbamU965W9zKFQltUsgkaO2YCrsqrAls/b2
-	 TqHNESC899V4RKXUef1EEr/qZ9D2NRFgJ5Q+I04FMs0kgI6R8pVcrqCz0kCTJYLLDe
-	 d0zewo9IRwg2Qn+v1KuY/dcFc6UXATYLpV46ZbXc=
-Date: Tue, 15 Dec 2026 06:25:14 -0800
-From: Saurabh Singh Sengar <ssengar@linux.microsoft.com>
-To: Joshua Hahn <joshua.hahnjy@gmail.com>
-Cc: Evangelos Petrongonas <epetron@amazon.de>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Huang Ying <ying.huang@linux.alibaba.com>,
-	Harry Yoo <harry@kernel.org>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>, nh-open-source@amazon.com,
-	Brendan Jackman <brendan.jackman@linux.dev>,
-	Michal Hocko <mhocko@suse.com>,
-	Suren Baghdasaryan <surenb@google.com>, Zi Yan <ziy@nvidia.com>,
-	linux-mm@kvack.org
-Subject: Re: [PATCH] mm/page_alloc: only take the pcp lock when
- PCPF_FREE_HIGH_BATCH changes
-Message-ID: <ayFNytgu5iwYzmfT@linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net>
-References: <20261209140603.75745-1-epetron@amazon.de>
- <20261209175947.3155944-10-joshua.hahnjy@gmail.com>
+	bh=1+La24TIYftPOIY+d8gsyEdRyQezLE1/oBtX4Xe2PZI=;
+	b=iMHsecXyCmk5rxRKwbTBxD1MVxGyIZn5dVrhUGAzb5x0m1JwNcV5xLBfAFGRRjpBQvGjgM
+	Gl8QKIWjw7xiFbaRWV9+2uNmiCS1GUT5cuyLG4DYSzA4Bu6NXfq4XjESNikzsb6KF3zfgS
+	v8+IFVG7hSVRk12cXPm1Pgik3cREsbY=
+ARC-Authentication-Results: i=2;
+	imf15.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=WtaHMSVR;
+	spf=pass (imf15.hostedemail.com: domain of gserdar734@gmail.com designates 209.85.167.42 as permitted sender) smtp.mailfrom=gserdar734@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5c39f13dde3so476334e87.1
+        for <linux-mm@kvack.org>; Tue, 15 Dec 2026 06:28:18 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797344897; cv=none;
+        d=google.com; s=arc-20260327;
+        b=nD5iJtIrSeCJn+VDETvcpyZwIcEdFSUEhZmKSCo7LDwWmMIL/FzKOLoDft2yi5pp80
+         UICnmZW2MS8Gjgf9a1PxqeusoX9e/GJvDx0GRAI2akAupcw+TjqvP6/hPUmzZeW+0EMk
+         JC6nQT2aLxYPbN2C4MGdytclEOzBBOvFrOChnAUAjuMpATypC5w5Oexl00BQGUMbGW7v
+         1VpApxqJ2OFXEtrEm4bVV6nbvK/4TRxEhEwc/NLE+QI5gDguIzPGsLsqq8QOP32+6Ba+
+         UHx7GefFbgbYA2elbIQIb/o1UHL5pUTncRMAZEWUF/eZ92nNpNzdGpF3lXGcKhnCCtpN
+         qmfA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=1+La24TIYftPOIY+d8gsyEdRyQezLE1/oBtX4Xe2PZI=;
+        fh=5QzX4SWlH2hpTIO2rQwPK4cT55tWv++BLGLDXfnxrR4=;
+        b=AfjWT6HaJGQOvUc6FQRszFZRjmvmDbnYn9ldoRN0SOWjNSebBEDrR0LCTEYGiZuife
+         e1ArA5N9XHh6VM7uY/ZrR3J2QZ1A4BRaSrvVoPDiREPvETETWf3oa/PKJGWN0LyAjVLm
+         RsxP2KE3quDyMvmFTXKVvMW9hrddXqu0kwcpmPniODNQmGybcNjgObVjpO7XhIeNrWba
+         Kd1lsYepj/2T8yqzdy3eVrJ5t+gGAYJomhJIpUUS4v4i3wTASOjxnugnPw35m2iZNRCL
+         J1op1AWy9YuQMuGucjd+chEw8WSALy0x6/M11ZZdQpLFqSrVGwaHA3BGsMouWc6eMbtR
+         kGxg==;
+        darn=kvack.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797344897; x=1797949697; darn=kvack.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1+La24TIYftPOIY+d8gsyEdRyQezLE1/oBtX4Xe2PZI=;
+        b=WtaHMSVRMshK4l66/oSYbXVvorbFUqO+y+s0weKoIqZPWV8dlBU9TDT1obREDLOe9W
+         wGh5J4vCQLxvOmzSA3UUGAdmSy2irZZx6nRXIMZwET2ipVaOAWc0dM1g/xOM+4doZ7bh
+         YzyOh0LkPMx8uZDI5OEkjCTPDllxYHJQhi274Ub9fENv8WRzbhs4klrG/mNOE89iPsPL
+         gSwTgQ/xfFV12OrOS3nmHlvlBeIsW0ZPQygC5Hpkf5PmYWeEnoXzZK54LtUQ79E5eB/s
+         4nSByKoQElfdm8WOkPtOuZxEiSMtF8fx/cU8hpbY/vq9trZuthTnduzTZ5PiUO+j2BAs
+         YRzw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797344897; x=1797949697;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=1+La24TIYftPOIY+d8gsyEdRyQezLE1/oBtX4Xe2PZI=;
+        b=BBdHr3IwSdha8oJ3g66sK5FWCGLcwhU+SCNgrcDFrYtIFunjQ16FZgqUTIWWbB/81a
+         TIccaHtkwg6bCxsxAcB39jKUEJZB5qdzd6LrPPcqZPH0er5W1FdAt6jb/m3/l1J5+sG2
+         3uPJ40v2J/XG2tVMHHmImGWdQUxUiDeXU2N/UlY/sTIWtBtrlbzlc8A36ejMQ1f4OvRU
+         Sc0qIJl4hjtJMI5p34HNv4emGLJPb4zxbBiqD2gVjO3r3YKdIkZ+YEGn+5Sus2QAn1jC
+         c4S6/kN9vRhCNpBwu2sUeH3KErP/6X3pKiVKHhu/JiwL0P+xzMAyUPcsaVAuvGdJVrGT
+         MemQ==
+X-Gm-Message-State: AB4q+uE2VYslyxL64ZUPQKEztZbJRhUTPZewABSdi+H0wrRtuWvuXf+I
+	b8rfMGjOKDUAkqSRm+Z3CkC1IsP0y5SZCPCZfU+w7pti88xEW75lOmQ5GwYS+gSJ5pce7neZFff
+	xaRGEST7Lij5eeKkpKGtR0VFNhnE4T5o=
+X-Gm-Gg: AZFdTZfSG+eLErH3/qdvfFDGcZ5vQzuWjFb2cRA54f0uiSeS0UjYjwmEtt9q7IFmfH7
+	g2RS/H6VdWG7nl1OUSZp9hfRLhmg1HEuG4u34USKPKSYzlWsrj943EbekG+Ej3kf1GaG7pM7AJM
+	BwZNeBwt+Zawy2mgI3eU8SG8b6/aMMyJex1Ss1Zz88Sn3XiRbrS6lEcETrwFeEBDTwU+RRAVlQh
+	kxkHXOXQUJBlIklCRkgMQOGmrUVxp3TWuy4qvJncIZ6PFBqHFmtjLMvCzm1QZ4rhp3A93/0up5s
+	xxI/c/KcrHHgpf2VrSE60Opuz5V25oHJnPwzHW9Zeu59YL5Q9AKw9JrBN/LIsqUWrpOLM5yNdKU
+	UcDlVR1p7WARHYUyffHaJyHV0ozZll3jTuhWFu6aGG7UCFMp+vB9O5fWMHvU=
+X-Received: by 2002:a05:6512:3b93:b0:5c3:a0f1:c37 with SMTP id
+ 2adb3069b0e04-5c53f096f9emr905338e87.50.1797344896973; Tue, 15 Dec 2026
+ 06:28:16 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha256;
-	protocol="application/pgp-signature"; boundary="QD7VrcliLnwGwVHV"
-Content-Disposition: inline
-In-Reply-To: <20261209175947.3155944-10-joshua.hahnjy@gmail.com>
-X-Rspamd-Server: rspam11
+References: <20261214151843.292318-1-gserdar734@gmail.com> <49371b6c-60ce-4893-b566-e8bc32031c1b@linux.dev>
+In-Reply-To: <49371b6c-60ce-4893-b566-e8bc32031c1b@linux.dev>
+From: Serdar Gultekin <gserdar734@gmail.com>
+Date: Tue, 15 Dec 2026 17:28:03 +0300
+X-Gm-Features: Aa3M54ro9J3AITT6DGDHJxyD-4_6Xb-Cafb_wMHtWrXL2RZ9AvprcPPvDjnzd0w
+Message-ID: <CAE6xtyp5Zo8uOPhht4xw=_jh5nYQ1h_qZRUj2-=5HfQJgEyjhA@mail.gmail.com>
+Subject: Re: [RFC PATCH] mm/huge_memory: skip huge leaf check at unchanged VMA start
+To: Lance Yang <lance.yang@linux.dev>
+Cc: linux-mm@kvack.org, Zi Yan <ziy@nvidia.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, "Liam R. Howlett" <liam@infradead.org>, 
+	Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, akpm@linux-foundation.org, 
+	Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, Usama Arif <usama.arif@linux.dev>, 
+	Kiryl Shutsemau <kas@kernel.org>, david@kernel.org
+Content-Type: multipart/alternative; boundary="0000000000001f80360662acf837"
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 0FBBAA0013
 X-Rspam-User:
-X-Stat-Signature: sks9g4aoxo5wrtjdtystrfiu9apni6hc
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 35F62180018
-X-HE-Tag: 1797344722-30324
-X-HE-Meta: U2FsdGVkX1+XmZEShVDPUghkNmli8Mw2SsfB/4busBuMNbuyNsdPQuOaZ0OITN27KCaOblhXl921F3/tg+9JG7HAIflsAJ0OjXUzUS/ey2qwTFOGYzfNGWimxVEkAsv4pIZMAUTFwwjRURTx4RHq/j5BXjlvOzLCN/Yid+jE9Mqhe/4QI/k/Lkd2VEEjJ68iyZ8q+g0QX+AkrWU7sdOeMx49bdZeUDTrJuRjU04sGnq6a5hVpT19lNYuzU313s5zvcq5syuPf8QLrVuw2pV0P7P1Iaofgp9aKc8JRiMt26V5b7K9hzhi4y0CDrjaZNggcFUjLP7l1SIfHjvd3toQpcF0DeKJ0FidEcRLhKvloL7I2gyo9Va2QfE6BYjaFA8agwamDVikc3iZIZaMo34W4AjLupIrgr9csZpNThYPAxBndkly27dTe50y6GS6DesEEKprx9mJ5wegZiRzCuAUrvc2LtsGxjmRBd5MbLtOrxMWq8OHOJAmN1liCcYkner4fHdkgHNnpmecfS8+8bNDiTt/yQditPsidXwSGd4nqyUQfGW+y0UnuoGe+S/vuOUgraCqXliepFDBqBSf73m6kEnKsGTSYxzRs8MrtCL+jKqwTpnX/8nT5rWG3mPpANoeWBUQ8FUZLWhkHYVtIe7AkkK/ALpbMP85SEp6OaRvJVgFPCMDhUXp3rzUF0lA12snjgvcw8U5SIttH98aZcrMwqfRaqaC2Ku36nwao6ins7x4sGRoEmTROPHMIRbSl8hpv+nq93yXRUiLvCRYTpjbxI4v7EwtDle/Qrvo5+G/T0/Z1YLQcR6unuH/ixqKMvspsjsfFrIXufutzgJvEApD54gxQJ0xHli7WmNgBMgDprFfkSH7JTzPWTjdtJ1zQ01n5/FmY3vZVvRj7P0Ly9o+keALg7pvHVmjhZteaWJfQsz9UjmlYTLWW+f7HZr9xmrgk4g3dHRHMBuAT+iuUDA
- 8KMb/K+G
- i0JyG/jUIbrKa8OtnWPYzanYykdm/CoUMrVsdsdOzs14/X+yKKOHBn9XI9uQZw9MkkRWIMzrslOrcwWysG32/ekiHtM83gDNJKqTjhbjPLuOcwrbZ68Uuin2bq33i8K4MOy3ZrL5VkzD9IQ2edMBxCTquC3650z1GLMlrkJ701oBNhUY++k5cRm+W0nYSMk3oEwcB28UzBqd9AWIzyMbhwc9VzXY9K5AaiYL7r3Kdg50us49l5HKoNcNW8VEdrY7HfiAzIdToKajaeLWeEKz5N80SISGyz3oN7ngwuKzrQeqo2wyi0QpDpkRhRu8DMH/zK+HB9NGY4NHZdEoOXTSxcgAk6VQM8LOKQqxjx6+OXpT4kI59xkQHZwoDH+FtCSDpHRIRkUIpBtAKXImqGiw7NCtZkr1XJX9pqOFX8UB0SVY/3mIw5bYJQWPju26FGrF8bLxFrqCO5aeX7stMymdQ7SZnFpORzygUWTYm6MFYtWtVLZUUIWrWyrdi2eEnCU48PBzBsH/l3zQ7AWD7MG7BAqBkajRKStfgyBNl707aPftMGERQBK0dhDs/Zl4Ie3U8YqnVjoeFEV4LQAbgAZ7XaEZQ8Q9fMIcCN+D04PDW8RrL3wIHJ8mDqU7ledb5q47k/hUDGJ7kqd1vkIBxrZK0NVdElg==
+X-Stat-Signature: i65w65syy8io1oqfj5e3mx3soq88yy53
+X-Spam-Status: No, score=-5.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1797344898-695973
+X-HE-Meta: U2FsdGVkX1+UgNYaJfc+dwg6Zw45+2JjxtC5EhNPPylyADxC/oGH4uqRCMtITs6QNBgCV5WLS0DT2Bi9uZzKa7kJeXf8bzPYgIRR+1iyLSQDPfktOXDaz39XL0aAVbsnqbb/sDuyYY9C0QX2iB+tosg67IGHFCNdTgn6AYHIji47qYILnYsUwO/b+XTQfIeRo8Y8qQNZdWRpzt1osQzC2g0jM771ipNNpoYC+ocAIteNA8oao1mkTCi2oh2S6XSvJae7encoo58iXOmA2acUQ5yiqkOEFz4UpMEZrkq3Tr+0ItUWfhKudhtPU/9roeMoBmTfEl3yTr/FnQIDlbuelKE9WevtHHvlWUOMAKmgQOIGiurDy8tbIe4dH5Iuz1i+mKUjEonPBanxmt4+eYHmse5RTcU4Qsb1wpVLJRg0PmqUgbO4ABWUmw+WblfoLhqm6BY82Zy3tA7TrwOcGQ5kiwfvR9ouZo/030Km5RkT27kIKvaAlaZcOjuGjZshneu9wdPspO7Meyg3IBCTCOCrn0gzeQyJb2YOfDaRB+SuBMuZJYHXVMUwXPYI6Qf/lJAT52RrtM7635imqCgs2pe7ACogRki4j7lKFGJ4wKTFBa2gJnchGNS23hgbhnjtzNf2XYLrYXOxoGHSypWhG6Fwfm3j9Pvb/OVMjPiVTtPZwp7mPMEJd4SNYtoSp/hyRw2IggfxjNj8U26xwxo3Y9kmVkDbpuN+v2mZoCgSagAFFcKkeGwezIs7XkMb8s9ep4oN8U+VyJwPz9mHd8lQ0wJler/0QYPnogRmvTw5eGaMvcfz9g6U7doGUtnfmbv0cKPglyKXuD6cA4zDaO621w+CBHcCs/gP3ln7/klDVCTGC/s/gzaoR8RkxgM7FpsvKr4N7UrslHW3zpl5nJi4yYkCI7FeYErxNPqB0HMM31Egzo60bjns+WnsjJdytD1y4GJVsytdU7JTUwjTVgE27J+
+ CMFpRLD0
+ Nbt1bF8rBqYIvTeXTe/kaUJk9Mo7tPMm/ezUwuwofiCO53W0bhg9aHOMyEU03XCjcG0nXDGrgG5/gQ2/Ff31cAHE1Ym+yKuouKUhT97jy9IPNYnAIXRhkzKfUcaF5a61kCchqfO6n1vXZ/0Qzfa69YoTFfsedmXVwH1e5HRv55n2MgkemHTy7fF5zyAHFaLjmf21l08+uo3UqFbKZnfGZGNP5O+YUgvAjWer0vLznUlnc0pDnFm4nw7kCGSJ1pj7nzqQbQJzoJg7oItEzTNRyhk7bD7zyc7R+s3T2VlHty2ojoGlhq8q7CNqnSrCWtyHz02Qi2Z1I4tnlKN3nXSEl7OSgPyOMl66cwr0SCRKgIlGg1MlssGuYlbKfnSm3CR0anD5Lm2amlKG+qOznYunBqcQSq87YVmoWvixXagOrvKjjmRrOEdHAcuEKG/8Htf24iulXGp3bKEBJCzz8H2UPTzZckgaCoSoXC6fiEnBi2/aRC3QS5VQuhwbfJ+eAg3ch6LMZ+txMrI9q0CUx486J23f9zU0JVvT2/G9R6ifTAmN2kn9wHqsTRGV6cxDgTozXcH0mVjA/9tUcqSaWkuodUVg1Gwvfaat1yfksivI5wh2TNPxNwVdtYffGmnHIR+1OwChi/DgNjLuQlvlD+W8hp5TXsD+WIWSJMU7LEef2vK1j6+As7whegoQp/SnEnC5GLXlQf4bs8RsNAAlKJ2/w0FAuc4TF7KbEsMMLCgoQS2ONyfs8+d34NHVOrM5KtwkzDeXY+r+qI2tAKZ4UOTHVBI3eD4qSZQm9S9TW
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -100,96 +143,43 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-
---QD7VrcliLnwGwVHV
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+--0000000000001f80360662acf837
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 09, 2026 at 10:02:18AM -0800, Joshua Hahn wrote:
-> On Wed, Dec 09, 2026 at 02:06:00PM +0000, Evangelos Petrongonas wrote:
-> > When a CPU comes online, cacheinfo recomputes the data cache slice of
-> > every CPU sharing its last level cache and calls setup_pcp_cacheinfo()
-> > for each of them. That takes the pcp lock of every populated zone of
-> > every sibling, mostly to set PCPF_FREE_HIGH_BATCH to the value it
-> > already has. With Z populated zones, onlining the W CPUs of one last
-> > level cache one by one takes these locks Z * W * (W + 1) / 2 times.
-> >=20
-> > Commit 5cec4eb7fad6 ("mm and cache_info: remove unnecessary CPU cache
-> > info update") limited the walk to the siblings. To avoid the locks as
-> > well, compute the flag first and take the lock only when the flag has
-> > to change.
-> >=20
-> > zone_pcp_update_cacheinfo() is the only writer of the flag after
-> > pageset setup. Its callers never run concurrently: CPU up and down hold
-> > the CPU hotplug lock for write, and the state setup holds it for read
-> > plus cpuhp_state_mutex. The free path changes only
-> > PCPF_PREV_FREE_HIGH_ORDER, under the pcp lock, so the flag can be
-> > tested without it. pcp->batch is not written under that lock, so
-> > reading it first changes nothing.
-> >=20
-> > Also add a lockdep assertion for the CPU hotplug lock.
-> >=20
-> > Signed-off-by: Evangelos Petrongonas <epetron@amazon.de>
-> > ---
-> > On two 193-CPU arm64 hosts, each onlining 192 CPUs one by one after
-> > boot, cacheinfo_cpu_online() goes from 36 us to 31 us per CPU (median).
-> > That is 6.9 ms to 5.9 ms per pass of 192 CPUs, based on the cpuhp
-> > tracepoint times.
->=20
-> Hi Evangelos,
->=20
-> Thanks for the patch! Just out of curiosity, I was wondering how you
-> discovered this optimization opportunity / if there was a concrete
-> usecase where this would be super impactful.
->=20
-> It seems like we shave 5us per CPU onlining, and in your analysis for
-> 192 CPUs that's 1ms saved per boot, which could be saving...
+I will next time :)
 
+Lance Yang <lance.yang@linux.dev>, 15 Ara 2026 Sal, 14:48 tarihinde =C5=9Fu=
+nu
+yazd=C4=B1:
 
-On bigger x86 systems this costs a lot more than 1 ms. I ran into the
-same code while looking at boot time on a Hyper-V guest with 640 vCPUs
-(AMD EPYC 9965, 20 L3 caches with 32 CPUs each, 12 populated zones).
-With this patch on a v7.3 based kernel, cacheinfo_sysfs_init()
-on that guest goes from 298 ms to 285 ms (mean of 3 boots each), so
-it saves about 13 ms there.
+>
+>
+> On 2026/12/14 23:18, Offihito wrote:
+> [...]
+> > Signed-off-by: Offihito <gserdar734@gmail.com>
+>
+> SoB needs a real name. Please don=E2=80=99t forget next time :D
+>
 
-For the boot case, I went at it from the cacheinfo side. While
-cacheinfo_sysfs_init() adds the CPUs, it skips the sibling updates,
-and once all CPUs have been added it updates the slice size and PCPs
-of each online CPU once, with memory hotplug kept out. That leaves
-640 * 12 =3D 7680 round trips. It does the same for the scheduler's LLC
-size, which cacheinfo_cpu_online() also recomputes for all the
-siblings. On that guest, cacheinfo_sysfs_init() goes from 298 ms to
-245 ms. I'll post it as a separate patch.
+--0000000000001f80360662acf837
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-That doesn't help the case Evangelos is after, though. When CPUs are
-onlined one by one after boot, the shared_cpu_map of every sibling
-grows each time, so the siblings are still updated as before, and his
-patch helps there. The two changes don't depend on each other.
+<div dir=3D"ltr">I will next time :)</div><br><div class=3D"gmail_quote gma=
+il_quote_container"><div dir=3D"ltr" class=3D"gmail_attr">Lance Yang &lt;<a=
+ href=3D"mailto:lance.yang@linux.dev">lance.yang@linux.dev</a>&gt;, 15 Ara =
+2026 Sal, 14:48 tarihinde =C5=9Funu yazd=C4=B1:<br></div><blockquote class=
+=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rg=
+b(204,204,204);padding-left:1ex"><br>
+<br>
+On 2026/12/14 23:18, Offihito wrote:<br>
+[...]<br>
+&gt; Signed-off-by: Offihito &lt;<a href=3D"mailto:gserdar734@gmail.com" ta=
+rget=3D"_blank">gserdar734@gmail.com</a>&gt;<br>
+<br>
+SoB needs a real name. Please don=E2=80=99t forget next time :D<br>
+</blockquote></div>
 
-Tested-by: Saurabh Sengar <ssengar@linux.microsoft.com>
-
-
-On a separate effort I also tried to parallelize cacheinfo_sysfs_init()
-in this [1] RFC which bring down the cacheinfo_sysfs_init() timing by
-75 ms.
-
-[1] https://lore.kernel.org/all/20261212124607.1623011-15-ssengar@linux.mic=
-rosoft.com/
-
-- Saurabh
-
---QD7VrcliLnwGwVHV
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYIAB0WIQSOqWrMiH3/c1LKmklbHLbp+maJpgUCayFNxgAKCRBbHLbp+maJ
-piiXAPwKXyUTM7QNdBtfm1P3Qz3VOsR6vPUDyh9iPs9mSUZWcgD+K9QEWT5BjKq4
-QY1T9EKZxB48k5nR2odTvNIbsvaARg0=
-=W0wJ
------END PGP SIGNATURE-----
-
---QD7VrcliLnwGwVHV--
+--0000000000001f80360662acf837--
 
