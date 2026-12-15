@@ -1,102 +1,99 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 715D5606A31F
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 06:57:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 46B23606A31D
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 07:05:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Gip5/maO
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=JUS/S3G0
 Received: by kanga.kvack.org (Postfix)
-	id 88A2C6B05B4; Tue, 15 Dec 2026 01:57:12 -0500 (EST)
+	id 605846B00EF; Tue, 15 Dec 2026 02:05:21 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 862286B05B5; Tue, 15 Dec 2026 01:57:12 -0500 (EST)
+	id 5B44B6B05B1; Tue, 15 Dec 2026 02:05:21 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 79F7C6B05B6; Tue, 15 Dec 2026 01:57:12 -0500 (EST)
+	id 4A2DD6B05B2; Tue, 15 Dec 2026 02:05:21 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 58DA36B05B4
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 01:57:12 -0500 (EST)
-Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id E15D9A85F1
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 06:57:11 +0000 (UTC)
-X-FDA: 85545310662.21.52B3C32
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 2C29C6B00EF
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 02:05:21 -0500 (EST)
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 89613C096E
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 07:05:20 +0000 (UTC)
+X-FDA: 85545331200.07.5BA58C5
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by imf14.hostedemail.com (Postfix) with ESMTP id 49480100012
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 06:57:09 +0000 (UTC)
-Authentication-Results: imf14.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b="Gip5/maO";
-	spf=pass (imf14.hostedemail.com: domain of linu.cherian@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=linu.cherian@arm.com;
-	dmarc=pass (policy=none) header.from=arm.com
+	by imf25.hostedemail.com (Postfix) with ESMTP id A58F2A000E
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 07:05:18 +0000 (UTC)
+Authentication-Results: imf25.hostedemail.com;
+	dkim=pass header.d=arm.com header.s=foss header.b="JUS/S3G0";
+	dmarc=pass (policy=none) header.from=arm.com;
+	spf=pass (imf25.hostedemail.com: domain of anshuman.khandual@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=anshuman.khandual@arm.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797317829;
-	b=XJiA/p/1ndMf1vdEYp/8hLQhbC3t2XqNge7oGm3l/dBlRBQSjDBOOB14LTAeJSYrGeemhP
-	G/3YRmiPHbQTKuDtMGSMXvol3pHUggCKSdkd876ByOfhiCG21oJMVcyfq/bXXYKq/9C6tc
-	5yak2Q41nxzoDk4LIAR3K+QSYck8mGU=
+	t=1797318319;
+	b=GC5viKNB0whO+wANRDIJf5mqFagj89DW5zpPVfqqa4ITw8oDA2f3R1SI6GZsoDMtMmALvJ
+	J7U0YcNgcs/97pnxw/ypHu/Otuks+vd//vDZD+rx9w1zCI7MTt+CE2F3f8ken0Bfjj84OX
+	AKIBxVK720gN0o/DZxuE62OWyqKQPHY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797317829;
+	s=arc-20220608; t=1797318319;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=b3NSr+cQQVG4wk2g43in8T1NEWlKrCrWI5pUOqh14gM=;
-	b=aOdZwvG4fvOq2bupYNT+TScr1KecvRHIsjqKkxQcJNNGwSsKfUFdzEZZl5qL+2LqznAlsY
-	CpftwMw3qY8AzOpH33K3coQdpwz7qqgZWljT8DFlED1rw0tGT/rDm5tjizk6wt3Zx8uVCK
-	0vJqO3Pp4wwW6APuKuhYAbPNQ2v3Pb0=
+	bh=UHQ7mbRwbvaFe8VBC+3Z/ZssQWS7tXz66Zyfz+v9WxE=;
+	b=4NbYTfclq3kjptPo9h1PE+PhxffOqi0O6WVsNcF+lfaP1VU0OxZBNFXpT+80T9sXgjJifT
+	k5shcID1SXK4gBEjAEfFRhcMeqG/GyfXQKFRbc8HRDv78BjCUYLvz1Cnky8Us0Bbf6zRo/
+	jO8DSHf8EJLSlbQFJWNKNkJppaD6JCw=
 ARC-Authentication-Results: i=1;
-	imf14.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b="Gip5/maO";
-	spf=pass (imf14.hostedemail.com: domain of linu.cherian@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=linu.cherian@arm.com;
-	dmarc=pass (policy=none) header.from=arm.com
+	imf25.hostedemail.com;
+	dkim=pass header.d=arm.com header.s=foss header.b="JUS/S3G0";
+	dmarc=pass (policy=none) header.from=arm.com;
+	spf=pass (imf25.hostedemail.com: domain of anshuman.khandual@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=anshuman.khandual@arm.com
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 93A061692;
-	Mon, 14 Dec 2026 22:57:05 -0800 (PST)
-Received: from a079125.blr.arm.com (a079125.arm.com [10.164.21.43])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 7F3B63F86F;
-	Mon, 14 Dec 2026 22:57:03 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 199B21477;
+	Mon, 14 Dec 2026 23:05:15 -0800 (PST)
+Received: from localhost (a085714.arm.com [10.164.19.28])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 0D9033F632;
+	Mon, 14 Dec 2026 23:05:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797317828; bh=fgryoeXxMQIqy0EA6G2N2ZK6jwwPj4nroC6kRMD3iXc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=Gip5/maOPCUWxWiWjLBHlS/SvEs2uzMculYBFQIDZmMFjB+lwBe/17a6u/eaY1Ipf
-	 VvE0M5k+qu2nSt2yYx4DEaIghczNbg5YpnrIbATwfogmrmCP7T8udPweeM6BAaF4q3
-	 cF508cWj9FLcTh/wdHxWa8Rv1g3eCfDC0x05SCLw=
-From: Linu Cherian <linu.cherian@arm.com>
-To: David Hildenbrand <david@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>
-Cc: Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Ryan Roberts <ryan.roberts@arm.com>,
-	Kevin Brodsky <kevin.brodsky@arm.com>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Michal Hocko <mhocko@suse.com>,
-	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>,
-	Zi Yan <ziy@nvidia.com>,
-	=?UTF-8?q?Cenk=20Y=C4=B1lmaz?= <cenk@deepfinresearch.com>,
-	linux-mm@kvack.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Linu Cherian <linu.cherian@arm.com>
-Subject: [PATCH 2/2] mm/memory: Flush stale TLB entries before installing file folios
-Date: Tue, 15 Dec 2026 12:26:36 +0530
-Message-ID: <20261215065636.3559103-3-linu.cherian@arm.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261215065636.3559103-1-linu.cherian@arm.com>
-References: <20261215065636.3559103-1-linu.cherian@arm.com>
+	t=1797318317; bh=7hXSKO2rfrD5puDAgg32ufcZSMP1smcMA7oAmo8q5Yo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=JUS/S3G0qgure8nyQP6gfxoT/eTcjHzOnD3YGoNZd8L7fVRT969KApAWbAq16KWG5
+	 O7Nw4AqsgARtWN4AGZZwJ3OFlbZEm9qGOELOP595c+JKYOin9QJ4jxJvGJASAQta0Z
+	 lcokEG/EdgOroswY74BAqWAyCxSWqFErkCkDfeZU=
+Date: Tue, 15 Dec 2026 12:35:14 +0530
+From: Anshuman Khandual <anshuman.khandual@arm.com>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Ryan Roberts <ryan.roberts@arm.com>, 
+	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, Nick Piggin <npiggin@gmail.com>, 
+	Peter Zijlstra <peterz@infradead.org>, "Liam R. Howlett" <liam@infradead.org>, 
+	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+	Lorenzo Stoakes <ljs@kernel.org>, Dev Jain <dev.jain@arm.com>, Linu Cherian <linu.cherian@arm.com>, 
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mm@kvack.org, 
+	stable@vger.kernel.org
+Subject: Re: [PATCH v1 02/14] mm/userfaultfd: flush pending reclaim batch
+ before filling private shmem PTEs
+Message-ID: <rd6x7nxo354u24ztw7sv3xorbtttfyqnwatowstssvy3xzkle7@7anatdssmv3p>
+References: <20261214164156.176202-1-ryan.roberts@arm.com>
+ <20261214164156.176202-3-ryan.roberts@arm.com>
+ <ec77db77-4f99-4565-9008-4ea7e1ad8a38@kernel.org>
+ <64cfe338-9699-4900-9e12-99840fed2f5d@arm.com>
+ <b1933fef-20ff-45da-bd64-469b4d8e8220@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 49480100012
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <b1933fef-20ff-45da-bd64-469b4d8e8220@kernel.org>
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Stat-Signature: fwm5byuikuzc47c76bkn9ux85cgcmfe7
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Rspamd-Queue-Id: A58F2A000E
+X-Stat-Signature: 567dm7knke9auzbg6rjmhdpnpji3srty
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797317829-683456
-X-HE-Meta: U2FsdGVkX19cbIfCuJ1p0zrqob2NFf+sWcWmi8Zuyw2sbMM8G1QGPJ5CjtELhJ77mh+zRXZkGROfF2MJKPiSHTg/VuReI6TMdocGBwIuE30IHhm3am0N6xx+SgesWbwPG0b0Yfy1LqQEfgD2GnZkMqKQ+OVLLGEs+5nbhdV7ieKZ/sbTaT+nQmH5CmF7xHQfxsW8wmhU/GSzY1aX+WtjyGbQuPFwyglNtNTJMqBvDGe5Hw6OCX6g8lX9mAibWk3G1FmjUqLhBuBbozi08bqJHZgDj9gw9L7NDpmF+cJUHnJ/zWFP+Y9absSNGBLqYMBp6d0NT8w4DMc9Ue4kkgncCUbCIv5qU0NDsk1M6aQXo16b7l9Nf4ZlnwsjfkYGejt2CCavLaBYudZBpBzGwHnBX7pBQDN5ubkqrdTjdbd7PmBUgxbn6wbXH8yO4U9qX1lvf9BCmFPASqZTv0FzIZM4luc07mNtggFkkw3LvfeYwEBNuoVdtD/XCkrOxLjaS46PBe/3td9FP4ZpFFHANOgRjbYo0o2M0AsMnyFwIchaGfMo8xpKk5lL5MNzs7T37xWYMijj3snVEGHtX37M+JUlZGLKjm5DVo3gCmc7cQL9fYRwg+w3grpKDaATmZ2j86wf/bA+kAdjjguQHMYm5trs8TcbCWxJRDwq8ENov2A+mievEdvvhX9MLI2MUUR6DMRHfvo/9vrvJVLqHRvWEO6+7wsYdedfdi7TW9A05LABJycbl1CbkoXnV98m0P8sGB659Mc1AqjjEjXu4Owx1QLdkhIuUvZNSWkv2jo/rWp0INbbXNKdaX2Sl802hwjKxSYMMvfWicgsjoTHs66FkuvFy50CpIzFAyeS3y1PAU/S4g6U1oPTCnps5/u/ZBJq1sR6ynkjrODemW86eA1hBfZgUb6xuNGTq16ov9twGX7sM+V5CPrfuE930q1uCDYYOuNSy7/8ZCux2ZOB5jk4grT
- iYQvo/vA
- f024Vm4VSQPG9p93y7i5VPtpn7HazE5r5/1QmQdqrlQXrB75yyWIytOlzWVQoO5CsFtVXapSN+2l+byIPKuqQNVtAPLPu4jDI3DWFhk7THDyELxZl1Z/VHtJCiM7pTMPx9nBdu0Pnx9YdOskALHaLcJQZL8PLpthMfbRjTBQuDcIrcb2tqfN35osBqxZIYL62yWUEbMwEX+WORWuCj7aATYCwlw94BdzsiSRS3Lfbm1SV01zs9da/JVwmqO90LFmpL2jgfnRxkTbCL9JoP0fYOHutn6Gtrspt2nwa9q73nhvYjxD6TgAfRvgJz7eCmmODKjj4atvoL8Q/V0NpTDOojJuHA5W5XA5Ru4AhPGY7L+42ukF+qDTa2Q1ZnNoLInEy37sg4QqCP3AE5HXxOZIdVA0jEs/jk+26PCn/w4TiWZUgSriTdLR6S39Ym9iFSWT0Nt96fW5Ax7DFqE3T/EECMbd9iCENwoCmUdIc
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1797318318-526969
+X-HE-Meta: U2FsdGVkX19OITG+iTFSVqG76s2SuUhzNBkA06SL9UNeKbREglz4MnQksw+jfN0uFpn+Kr710rRAZzdTySrb0sApBEXKhHXYVwhUvvWxzUCC/bzotU5IcF/9oDnXDYaNt5XxonJLklJ7+oi9gBkDWBgN+ceUmQIFzcZKlwCxPnUtzxKkPvgmvHuZAd99bwbtTmYsbcQhRp6p5DDOE+BNHEg39u6HiC2dlVxW3qyhh8WTkFE8fsCSeA0n2J+Y8ciN/+IvhxUZ+tDkRuBfg4jh18ROpbzKLLdKciIeGGxnVv4LCTENcPUnDuHOb0FudlWXxOoZzNTNKe74GbxPN9ZUgSB/N199RrFoqvmTZ9SBreE09a02jvjtVmqBjB5PVMbZwMXoliWjOivU+RlQc6aCL0bcvuTcire/NGdZNE1VhSp8R1W3j6VieEUjScTTdxfJXKkLIaOxYw/9AMWqd1Z/S7PFUzY/1vjJWW0GXO48ftEEapLvGI+SBtUIKrhBJSk5bN+ctKKhsNEgd0Ge8aYKXed8EEsnictekwl9hEFnSjfryNZ+Yb6mLqiYs4s5gDRQ/ucGWEmphT0qfJeWc3MvLFu4zp82CAMoSfHGzXa6Vq99AJTYn7nOHFy6npSEhdxAZc0+ostI6hXbl0Y7W0odH/txQQwcoIxPE94zRLnpRglAo2xOEjjaH482tJtBu9CF7LmAS7qplEJuhYK4O32xlynNM1kcGzGNIi737GjtjfQdd8th97wV4n2yf85D5/RvQxhQqx82i9FPQS0BPE9j9uCNDIyXAFroz/aHZf6ysUVLerluH3f+Thc838qohPH0l4uhHwqNA6N/we+SaflrRqMAucZUT2CKUlfwgRB2wM+sP8DYpJxn2yAYD4SckhNB+AjMpVD5oZBevVJqZGNamNNSSk2SvpRYNpfZBcC53bBJBDkPPhN7ZSIROsThdMwSfBTkwu9nOH5wA9XQrzH
+ CCnURcTY
+ SVpCTBSINb29eVdasFDo84vJPN/RJqn56zFZL5VgOBDRl1PLFXkyxR6wbNI1eWM+DEvnprUOiosVopF2gScWSEFWLa7lFUV4jq2yTg0yK+ExawuErcpjo29HnONv4LAbdkEt1eOjlZ2cIxkEe3F1sFhnj8c/pmpbpcQnZX6qIE5ChnYcebNnnvdk2n9pHdnbGfUpRGkkKXbAQ0whe5AI01XASZ5LzNufN1QT2JP8flwAImLkdhSKUNcQ7Kd1sjpax8eGQUoTxWfAcgOm7e807FgszOBhBdhI5D8StW+QUPuQK3JI5TErCGCcS1RZPRzUVh0njsQi1FadR8pL1x9zAySJgt5f87zULKOPP0rk4Qlg/DcwxJZuSzghr7kceztd5NZ0iapvJ0klnQJbD9NFXSEN7fCkbAB4kIU6L7m5y3csro2QisCq3eMf6kNFXdl8tJo2l2fYjpqZEJwa0RxZmfg5t4KHduyaZZYq+XLJtfO2chJLAbLt8FlXH1OznBOg7ZpS4ls+dFf9zI+qfEdQQmIujUw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -105,49 +102,72 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A file fault racing with an invalidate would normally find the
-folio in page cache. But then, an overlapping invalidate could
-remove the now-unmapped folio from the page cache while the
-first invalidation's TLB flush is still pending. A fault can then
-install a new folio before the pending TLB flush gets completed.
+On Mon, Dec 14, 2026 at 08:51:42PM +0100, David Hildenbrand (Arm) wrote:
+> On 12/14/26 18:25, Ryan Roberts wrote:
+> > On 14/12/2026 16:50, David Hildenbrand (Arm) wrote:
+> >> On 12/14/26 17:41, Ryan Roberts wrote:
+> >>> Reclaim can clear a read-only PTE mapping that maps a shmem folio and
+> >>> release the PTL while the TLB flush is still pending. For a MAP_PRIVATE
+> >>> mapping, UFFDIO_COPY can fill that empty PTE with an anonymous page
+> >>> containing data supplied by userspace. UFFDIO_ZEROPAGE can install the
+> >>> zero page. Neither operation needs the old shmem folio's lock, so either
+> >>> can complete before reclaim flushes the old translation.
+> >>>
+> >>> On x86 and arm64, a thread can therefore read the old shmem data even
+> >>> after the ioctl has returned and another thread sees the new contents.
+> >>> On arm64, installing the replacement PTE before the old translation has
+> >>> been invalidated can also violate break-before-make requirements.
+> >>>
+> >>> CPU 0 (reclaim)          CPU 1 (UFFD handler)     CPU 2 (reader)
+> >>> =======================  =======================  ======================
+> >>>                                                   Cache VA -> A (RO).
+> >>> Clear the PTE for A.
+> >>> Batch the TLB flush.
+> >>> Drop the PTL.
+> >>>                          UFFDIO_COPY takes PTL.
+> >>>                          Find the PTE empty.
+> >>>                          Install VA -> B.
+> >>>                          Drop PTL and return.
+> >>>                                                   Load VA through the
+> >>>                                                   cached mapping to A.
+> >>
+> >> I think I argued somewhere already why we don't really care about it, and why i
+> >> skipped this (and more similar things, like during UFFDIO_MOVE). In short:
+> >> that's not how UFFD is used. UFFD users either zap or never fault in in the
+> >> first place.
+> >>
+> >> Otherwise your UFFDIO_COPY / MOVE / ZEROPAGE will just fail unpredictably.
+> >>
+> >> So I don't think we have to worry about this in the context of this series.
+> > 
+> > Hmm, I think you're saying that if user space does dumb stuff with the API, and
+> > end up losing coherence, when we don't care? Dev has a reproducer that shows the
+> > user definitely can do this.
+> > 
+> > I guess on x86 the user is only hurting themself, but on arm64, this also
+> 
+> Ah, yes, that's what I meant. "nobody cares" but in fact "arm64 cares for
+> different reasons" :)
+> 
+> > violates BBM requirement, so left unfixed, a rogue user could theoretically
+> > force amalgamation in the TLB, which would be a security escape.
+> > 
+> > I can look into fixing it only for arm64 if that's preferred?
+> 
+> I guess we can fix this here for all. I was just confused for a second why we
+> should care ...
 
-Commit a643a82e27ee ("mm: flush stale TLB entries before installing a CoW'ed folio")
-takes care of CoW paths. Extend the pending-flush checks to
-non CoW file-backed PTE and PMD installation.
+Agreed, actually it makes sense to fix this in generic MM.
 
-Signed-off-by: Linu Cherian <linu.cherian@arm.com>
----
- mm/memory.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+> 
+> Would it really hurt if we just unconditionally flush_tlb_batched_pending() and
+> get rid of mfill_sync_tlb?
 
-diff --git a/mm/memory.c b/mm/memory.c
-index b0d84acd5e22..94db0d0681a1 100644
---- a/mm/memory.c
-+++ b/mm/memory.c
-@@ -5857,6 +5857,13 @@ vm_fault_t do_set_pmd(struct vm_fault *vmf, struct folio *folio, struct page *pa
- 	if (arch_needs_pgtable_deposit())
- 		deposit_prealloc_pte(vmf);
- 
-+	/*
-+	 * Concurrent zapping might have dropped the PTL but not flushed
-+	 * the TLB yet. Flush before installing a new folio.
-+	 */
-+	if (mm_tlb_flush_pending(vma->vm_mm))
-+		flush_tlb_range(vma, haddr, haddr + PMD_SIZE);
-+
- 	set_pmd_at(vma->vm_mm, haddr, vmf->pmd, entry);
- 
- 	update_mmu_cache_pmd(vma, haddr, vmf->pmd);
-@@ -5925,6 +5932,8 @@ void set_pte_range(struct vm_fault *vmf, struct folio *folio,
- 		folio_add_new_anon_rmap(folio, vma, addr, RMAP_EXCLUSIVE);
- 		folio_add_lru_vma(folio, vma);
- 	} else {
-+		if (mm_tlb_flush_pending(vma->vm_mm))
-+			flush_tlb_range(vma, addr, addr + PAGE_SIZE * nr);
- 		folio_add_file_rmap_ptes(folio, page, nr, vma);
- 	}
- 	set_ptes(vma->vm_mm, addr, vmf->pte, entry, nr);
--- 
-2.43.0
+But would not it increase the cost overhead on certain paths ?
 
+> 
+> -- 
+> Cheers,
+> 
+> David
 
