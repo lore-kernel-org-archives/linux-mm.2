@@ -1,89 +1,89 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BE1A7606A331
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 16:14:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 87538606A321
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 16:17:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VLp0npcu
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hssje8Ex
 Received: by kanga.kvack.org (Postfix)
-	id DB5186B05B2; Tue, 15 Dec 2026 11:14:53 -0500 (EST)
+	id A858F6B00EF; Tue, 15 Dec 2026 11:17:03 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D65AA6B05B3; Tue, 15 Dec 2026 11:14:53 -0500 (EST)
+	id A5D976B05B1; Tue, 15 Dec 2026 11:17:03 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C543A6B05B4; Tue, 15 Dec 2026 11:14:53 -0500 (EST)
+	id 973746B05B4; Tue, 15 Dec 2026 11:17:03 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 9F6A66B05B2
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 11:14:53 -0500 (EST)
-Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 39633C0178
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 16:14:53 +0000 (UTC)
-X-FDA: 85546716066.21.3524286
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 6D9326B00EF
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 11:17:03 -0500 (EST)
+Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id ED80F4078A
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 16:17:02 +0000 (UTC)
+X-FDA: 85546721484.13.61B1BB2
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf30.hostedemail.com (Postfix) with ESMTP id 6E9E780002
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 16:14:51 +0000 (UTC)
-Authentication-Results: imf30.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=VLp0npcu;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf30.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+	by imf22.hostedemail.com (Postfix) with ESMTP id 2204EC0008
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 16:17:00 +0000 (UTC)
+Authentication-Results: imf22.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=hssje8Ex;
+	spf=pass (imf22.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797351291;
-	b=5JZDphwTCC5jTHcrukUykc9xOAhY1ytV3nPu40dlrBqpiwQVoDrvcIXUr9Nly2r0PCO/qI
-	YVuseNRNAMpigK2F9IMjUgtD8bAdD7J7zfqcFXN4zVFBoeuLcTiplUfRn3pSAymNaZCPox
-	XOAjRKEWnIyPTPeG1O+EzOy0Vl872lE=
+	t=1797351421;
+	b=HIlG2GE5sSEO7+I5h82Sd+9p5w6DWAZbyt3W+xiZeL2wvCIRvOO2mtKlIr2RNevW1It0GP
+	Fu37cGbHBaYpZifqdeHNe4gGvj6vnsQ2ErVP49PlAsOWdgxKUP6IqIWJsXD8VOJIT6e83Y
+	n0aZZuSpGqS8VNnDTH+Vg1nbPWqbGEI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797351291;
+	s=arc-20220608; t=1797351421;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=R77oWq6iTNi/qar5oPmukwLtuIE00JqIvg5tJUB6Bzw=;
-	b=fEshvaheja6Fh355A2qJ+s0QcyyYIYNkOVL/PDEG2QH6o9IHcgso1IdjUMnQ+a2pAzuqHU
-	SGb4tYn8Yz4ZhmAUnYvGlN3QYzThINEz11XCzviekZNTt1Ueg3BeOEhLGvboTbvq/0+NNq
-	zJtkjaF/1OMdK1Ue3qeqEEr+mBz0cSA=
+	bh=d8Z1P7QaOR3lAa0hucdAS71Gi5evrg8IIoTn41zo2fM=;
+	b=mtcKuF0MoboBa6VRVQcAb3mMBvTD7LGubYetkb/vtF18vnvD4wjpNmOkTnopoCxVFeYPdj
+	QG0jkh5cXT8+o1HBA2I70gvACFMT5aA82zDZ1tQrPdV4jh4oD+RhbBmYjnNn6vUVbHW/SY
+	HJVmb5cxWpPIITxRoKFd/5abPVB7zKU=
 ARC-Authentication-Results: i=1;
-	imf30.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=VLp0npcu;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf30.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+	imf22.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=hssje8Ex;
+	spf=pass (imf22.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 4E255423DE;
-	Tue, 15 Dec 2026 16:14:50 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BAC4C1F00936;
-	Tue, 15 Dec 2026 16:14:42 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 43BE2441BB;
+	Tue, 15 Dec 2026 16:17:00 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB3F71F00936;
+	Tue, 15 Dec 2026 16:16:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797351290;
-	bh=R77oWq6iTNi/qar5oPmukwLtuIE00JqIvg5tJUB6Bzw=;
+	s=k20260515; t=1797351420;
+	bh=d8Z1P7QaOR3lAa0hucdAS71Gi5evrg8IIoTn41zo2fM=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=VLp0npcu7LWq3f+2pOqyzBbngeXt3A2fR/mRWK1yrCNl0ZhewtiM5Eyi4MX8h8hz5
-	 kfGXczCkPrlse0t55JbWbL6Zjld+10g3ywX+pj/T2cZsmNUF2dp6vXlIadrMPULgJX
-	 TvVmUPwc5guEnErctYYpxRrWvIVw6eYaQEclDAfB+Uud1Ct9myE1F/M69eK/1k2aok
-	 XVRfsxnZL1wtB0gbVQv2YychhI8cX5uDe/195hPSzsCDFiKrtXgiiBKvRmp/tgkxeP
-	 j2j6NLugxKVFKzg6/mL9icRWNtzk/mlFFgKPoDP/uwIoJo+557Q8Xi2R2T2v1T5uq8
-	 IINjDVUxmNv6g==
-Message-ID: <451c5832-5c09-4d21-bc1b-4f9b0ae31955@kernel.org>
-Date: Tue, 15 Dec 2026 17:14:39 +0100
+	b=hssje8ExDH3uArgyJCdM46EQ3uZZnQPeY04+q7ixHef5A19+T/bbNkFO+wFLgabzH
+	 oCWOLOW1KSkB7EIU8N16UdLgFSyjNwBbiJzFkKE9FuEycq5IzZ+FdEXtcFWaEAAmfA
+	 Y/aqJEAG0lowTVnMkHWB/cr4QKnbScPZ/pCV0omZ9fNWbaDMkKl2Q0QzkGk/c0z+XI
+	 xA/w2N2DsVu6R/X4Fvp3NdJO9P8B5yc03Fr6tdmN1XVUnyZQi4w6aTAhRqK/ZGqjhf
+	 OY4SvtGtkoh4nS7V8qpk+BDZWdx2a5JNESesNfL1WYDWFaTH8DYx5ebBa6Qt6pFQTd
+	 NijRmh+jJZadQ==
+Message-ID: <d999424a-e923-4284-90a0-977fd0e8d9a8@kernel.org>
+Date: Tue, 15 Dec 2026 17:16:50 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] mm/gup: check write access in memfd_pin_folios()
-To: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- Ding Feng <dingf3ng@gmail.com>, Andrew Morton <akpm@linux-foundation.org>,
- Jason Gunthorpe <jgg@nvidia.com>
-Cc: Yiming Qian <yimingqian591@gmail.com>,
- Keenan Dong <keenanat2000@gmail.com>, John Hubbard <jhubbard@nvidia.com>,
- Peter Xu <peterx@redhat.com>, "Liam R . Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>, Gerd Hoffmann <kraxel@redhat.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>,
- Sumit Semwal <sumit.semwal@linaro.org>, Philipp Stanner <phasta@kernel.org>,
- Kevin Tian <kevin.tian@intel.com>, Joerg Roedel <joro@8bytes.org>,
- Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
- linux-mm@kvack.org, iommu@lists.linux.dev, dri-devel@lists.freedesktop.org,
- linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261215142008.23424-1-dingf3ng@gmail.com>
- <e5f06147-a710-4a11-8ed5-b743835151b4@amd.com>
+Subject: Re: [PATCH 2/4] mm/mlock: don't mlock ZONE_DEVICE folios
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Suren Baghdasaryan
+ <surenb@google.com>, Shakeel Butt <shakeel.butt@linux.dev>,
+ Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>,
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>,
+ Hugh Dickins <hughd@google.com>, =?UTF-8?B?SsOpcsO0bWUgR2xpc3Nl?=
+ <jglisse@redhat.com>, Felix Kuehling <Felix.Kuehling@amd.com>,
+ Alex Sierra <alex.sierra@amd.com>, Alistair Popple <apopple@nvidia.com>,
+ SJ Park <sj@kernel.org>, Chris Mason <mason@kernel.org>,
+ Josef Bacik <josef@toxicpanda.com>
+Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org
+References: <20261215-some-more-ai-fixes-v1-0-e6449ef993cc@kernel.org>
+ <20261215-some-more-ai-fixes-v1-2-e6449ef993cc@kernel.org>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -130,21 +130,22 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <e5f06147-a710-4a11-8ed5-b743835151b4@amd.com>
+In-Reply-To: <20261215-some-more-ai-fixes-v1-2-e6449ef993cc@kernel.org>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 6E9E780002
-X-Stat-Signature: zrx4cggq9hfx8zfq1ynq6ugqhop9n3mt
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 2204EC0008
 X-Rspam-User:
-X-Spam-Status: No, score=-9.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: 5mnr49ucjcppgsuszigiyuyxb3xxrbo5
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1797351291-170557
-X-HE-Meta: U2FsdGVkX1+9k5DEIV8kx9r2uGu2hckYcFN2qRgVAtjftdBTmyJKr0qhHb5kML1cR8rnAkTdd1+WU60aCpyk2yXboquYPNnTfQTz2D/HOn6sF+mI2n/HYcrk0TkYpbvHa/1TsyOok3Yps67KTuzjCUkMnckf/pfQDFOJLumfRHz95pFTOmUINX7Tr2Bwa+7CJuVGcVwLULY4ql9ova3NfQwTkXYBCzHMqZ2sL5VQnOpVwsZYoAYHlq4S4uTWF7jmOhJfRzHjvgZKixGz8N5qYeMYEMGEQt7ZYevY9v4wdgg5of8O4NcMbqN/eZB5pW+z0YdK7ROiv3vYdcBPhgomWQlZIDnWz0mrPAIBX7uYXESUefi6iS7PLFAg6pYlY5NFHdYBpmXOlF1zM7qEMpZ6BSjobw9Y5Xj2AztgqAyTP5LvFD4JHKcxryhsjskSiIe+yD9jRSAThho1eWobBo8simJTwE14R+1eMtbAwDVCg2fN/GpZa+a+roRgBBRE9o59Cim0oeERxaJxfY/luQYWbDUNvMtJ+Ik8uFvMuxVMv+ryy7VTMKILpchctuEzhm5xDzCqZiC8ha8flkCWfZLVMqvDpBBSmH7oLauu0M6D0/LeRGipPe97V3kf4CgAgv5p7s55qwrKVtw+XnFm/pe6kmtlJ3ABXrn+WHpZ8rCAI1dpqaxT5RaVRYM2HlOHd471a5adl41ym+SjMIzmed+wpS9doaWabs/BlK+0PxhfRO6NHxQVgBe2VjZczVC0jrKgL7epPjmo1W6gmk/+hYGOr9ziHqeKONbCSvaQThwVlfohMe3njDWrGdZuDiDKNMisgzst/xGo6Nx7FChOpvT7it3iNgkdn1ULrvpJMviMEWFZ0sMGOMyj+zF2HR2qO29qyxPYEprRvkQS6eVF8kvBx+0SI37xPCsAlTX0hl38B4Dwk60MwgqQmjny3bXinxqvjHRU8IdRVTnKQt8geWr
- Z55Gu1VF
- 5ZlA/iJvy+MUa7NEm3rkHJoqKfdb28OASdmIjw6grJbURsDz5anDOPFOW2z4hqtgGIVN+UDj8UaPYk/dxLMa4IRsTAXoKPKzdthrEXq0Z0PP2mmV92TcNcwN6tniBTasl+R839SF+VwRERYuduRbxOzWqTL7vuuYRSj9k68wUpjJInqwTllZa8rz3yh2VfeZPFkLDMdKXZcd/R2GVkEHiPUnGEgTX/eHexPLaM8z4/LanX2myEUwh5vGbsbb21CIjcYAP5VJsSdxuYWjU2KVuJw+ebckutAQvnU9DtHuMY25UDYPgdSlPFj7Vu4KlLQ4aDwk2drJrOiQnwMzS6puIjzdO21egggAwscBZB//KpeydWikeDDRY6y0RIjG3aXzh0FsNac4ALxirwryeKXxG5j53+G1FjOLszynuV1Puclg+bqaKPiHA/dYsXRZpqS/kFph5FIjwBnSCGhm2mV8QYhOD2imnJLfBnwOAkMDEFsqKtfDK5GE0mS5erdbDFhDnmKtdYBw2NJrw2qL9gnEBQLeGqjgXJD6yceQ2WcvBzD5Lc/3rtRb+2/DNBw==
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
+X-HE-Tag: 1797351420-683596
+X-HE-Meta: U2FsdGVkX18Yw9x6EyoVSAdvLTYiwYBzom6jTanO/tBSDe8brLb7h0jey9Ph+/rknj2FPj8pHutCZ6A5DAo1A2o3g27LHtX5ybuDdFO1nZiOj+43vWYWem4AXodEnWyDJ+Sv68/z62f5e3Ra/inXxTK8KqlZeVIIjlTeq4i0liLZlbZypNdGcWrgmrx+GNnlu2nI4OO02fdKQNzXCTHZ4U2p0fiGVoEs4S1vxW+wBKUYQt77LjSGOGCbDXm4C48d1PHOiK9jDZN6IwDEUhRxLJfwkQn9isAyBQIyDH/Qt2bSkHCUNciVqwpWpGI1wBygNMmK0plQhiZbtFxgxAPEbaPHM7nNPWnlxrbWP0A3QK/Are03bLNl/kYeoxPqwa9jlvGn1Nsm8Wj07QYDy0npji/VzX+7O1WE+nWymiN9UYwB072Y8jNgUUMhBk12Hrwq/4gCtGE/paeW3LtQFVSJnlav1vUYYHmsPPCOQnWKxR7AgxQOWsTrW9gYwKddZtj88KHBO7E8Sxac6OIxhhapgp6alUWQhxsrPk0wAxAvauAA/+GgSDcw8IH1j0JEoe5k31PEsp+ODHzL1BXw2jq1hYqO0TVRCLmJQB5QxjmNFR/P4UMA05YV+tNkTbpqO/GEeoUm2uM29VPz4K2xLtzq1Hj2KC56r+8cf6REudusk7/hOq8F0gKzeif5kortaa3A68UD5wxM9WiyrWYYg36TzwcieFMpM1FfMsUbvFgWv1blJgUCcpMZ9ctNIoocSSnpi3ZvA5AVy8um0HV/yv/2dPm+pDSmBNP4FxlOu+j29If7jQoERQnmsRTkRv441iw3LVTFMddHTOaP6U8uD26Wgro5SXaJejp5euee3PTUj4njq+C3JNXK0LF/gnkDghHw50Ai0KeJHvCKRdDa2G8F2DkLiofmdr0P6MiyT7qPE0DiZ7HqRwqrpaRAb76b3T/1FADoBdW3kbON/Y7eegq
+ /98tj9v1
+ C+T5tr1s1pqw4By76V5lFB4bDQMPxuahGRBHPoyoQjwregrJjmC/8gQpplBwgDF1YGughLfmIQ6i6t8HIUJet/M5+nGc438OQK+RgY/3YyomvC03SSxxiMaXLJEili6VaZgEWPuHr3t0tAhhjDjIJHCH8h0IngFK+7kN14LTWDxCQapLhI1Q4vV/fIIPZiJ/oAWxog1Q+uzs/QH82O+j0JW6q+z0cMA8a0/Sy/tb+15RfA31J05RtPrkeaww9CuSDkFU7exylCXBEpzmetPL7SaljBZI74atrsBDo4vpEywoCQJUcAAbZ/v7PsN/dx/xtq75JiaVUzU5w0zI/3H7JU9jAwjgXs4cfrihYIFjQaN16YzUe2JWSB7WWGWEJJsxhetS1xru4OvjTF3g0lZL+juWj4dHdJ6KxUcB+auTd5LUKDf5WXNKO+lNTp+D9SEKP+tRAv0J1hALDVcKAPM3v8/caxI5+ZwN8umtZIySri+sUj4/sj2Cn8yY5gOB2magi9QmdocjNE8Ej4LI6cyEAZ2a70s0id6sb2Si/C0RJGxg8tR8AjZdcfi3xPA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -153,22 +154,47 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/15/26 15:55, Christian König wrote:
-> On 12/15/26 15:20, Ding Feng wrote:
->> memfd_pin_folios() pins the folios of a shmem or hugetlbfs file, but does not
->> know whether its caller is going to write to them. udmabuf does, and so does
->> iommufd for a writable IOMMU_IOAS_MAP_FILE. Neither of them checks that the
->> file is open for writing, and iommufd does not check the write seals.
->>
->> Add a flag, MEMFD_PIN_WRITE, for callers that write. With it, the rules of a
->> new shared writable mapping apply: the call fails with EACCES if the file is
->> not open for writing, and with EPERM if it is sealed against writing.
+On 12/15/26 16:47, Lorenzo Stoakes (ARM) wrote:
+> From: Chris Mason <mason@kernel.org>
 > 
-> I think we should just always assume that the pinned memory will be written.
+> mlock_pte_range() skips device-private entries and ZONE_DEVICE folios
+> for both mlock() and munlock(), but mlock_vma_folio() only checks
+> VMA_LOCKED_BIT.
+> 
+> So when a folio in an mlocked VMA is migrated to device memory,
+> remove_migration_pte() mlocks the device folio via rmap and nothing ever
+> munlocks it, leaving NR_MLOCK too high.
+> 
+> Fix this by skipping ZONE_DEVICE folios in mlock_vma_folio() too.
+> 
+> Fixes: a5430dda8a3a ("mm/migrate: support un-addressable ZONE_DEVICE page in migration")
+> Fixes: 3218f8712d6b ("mm: handling Non-LRU pages returned by vm_normal_pages")
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> [ ljs: drop documentation change, trim commit message ]
+> Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+> ---
+>  mm/internal.h | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
+> 
+> diff --git a/mm/internal.h b/mm/internal.h
+> index 7f360bb2b6ab..823b35ab638c 100644
+> --- a/mm/internal.h
+> +++ b/mm/internal.h
+> @@ -1008,7 +1008,8 @@ void mlock_folio(struct folio *folio);
+>  static inline void mlock_vma_folio(struct folio *folio,
+>  				struct vm_area_struct *vma)
+>  {
+> -	if (vma_test(vma, VMA_LOCKED_BIT))
+> +	/* As with mlock_pte_range(), ZONE_DEVICE folios are never mlocked. */
+> +	if (vma_test(vma, VMA_LOCKED_BIT) && !folio_is_zone_device(folio))
+>  		mlock_folio(folio);
+>  }
+>  
+> 
 
-Yeah, that's what I would want as well, if we can do that.
+Nice, I was just trying to write the same thing working on a weird sashiko report.
 
-Does iommufd have weird use cases?
+Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
 
 -- 
 Cheers,
