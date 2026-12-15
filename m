@@ -1,101 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B045C606A31D
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 04:56:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 00DC1606A31D
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 05:08:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BMpAPQo4
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G7QrfY7d
 Received: by kanga.kvack.org (Postfix)
-	id A60EA6B05B2; Mon, 14 Dec 2026 23:56:12 -0500 (EST)
+	id 8EFD66B05B1; Tue, 15 Dec 2026 00:08:16 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 9E46B6B05B3; Mon, 14 Dec 2026 23:56:12 -0500 (EST)
+	id 8A0766B05B3; Tue, 15 Dec 2026 00:08:16 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 8ACA56B05B4; Mon, 14 Dec 2026 23:56:12 -0500 (EST)
+	id 7B6916B05B4; Tue, 15 Dec 2026 00:08:16 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 005556B05B2
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 23:56:11 -0500 (EST)
-Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 8BE5D405F6
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 04:46:54 +0000 (UTC)
-X-FDA: 85544982348.06.4FE9E4D
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf26.hostedemail.com (Postfix) with ESMTP id ED1C3140004
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 04:46:52 +0000 (UTC)
-Authentication-Results: imf26.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=BMpAPQo4;
-	spf=pass (imf26.hostedemail.com: domain of kees@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=kees@kernel.org;
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 4DD926B05B1
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 00:08:16 -0500 (EST)
+Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id ACBB112061D
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 05:08:15 +0000 (UTC)
+X-FDA: 85545036150.15.A2C25C8
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf10.hostedemail.com (Postfix) with ESMTP id 0F7D1C000C
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 05:08:13 +0000 (UTC)
+Authentication-Results: imf10.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=G7QrfY7d;
+	spf=pass (imf10.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797310013;
-	b=0E1lf+z9uIBKoH/komitnmGIfIgkVkHFKAzgWnRRNSjzl84WtyJvdT9gNnPLavWi5qsNa6
-	cP85N3Z5KTaAx6Lls0VCTy74B4561gpSPL2ldYH6quREDmovyw/U5CeHEXiV0GXmGxicOU
-	m6hCrYRZ/ChFvlvBHEBYUYdSpYLNQMA=
+	t=1797311294;
+	b=Ury44DbKt3IEC2CS9PvQwrGtFQYLWBm0KG/fwWlqmS2HzlR9d1sKOSt8tKhidYQOGkEGKC
+	E9YWhnr+j3RhthkP7W9Yvz6urbASPAhTOBSkuNmVr+oZR+HICh54arhC+5Ynt+MLao6ZTG
+	1ptC3g4G8/1SVs8VkKuZ6H+mzoR3CDM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797310013;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797311294;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=omOy7ix2v8p7mhRogFiVU30/sohsQaw1/BI63LX15lg=;
-	b=UuIpgQy79ZnYU33Y0LeGCoL9cwCeOkqrMs+j9YCGlMquShIcMSSvOR6GLy81Jj9E65K7ST
-	+N0ZnzijwwtVBtNTY9uSvcWCKRxmAdd4jxuGObaccCdm5Na6FbuK5AXAsOgGtyyPOKgYdk
-	yKwP+VPYkj7R84Ghu4vUBokNAHLZGzM=
+	bh=vXvHWnDcvvBAhkE6d9M73YYbGjj6DDvR8A0bqADaOdk=;
+	b=IVmaX/xtsN84mujYqmvsY3Gv55HDxZN3FzBgDPyqmcHPCUjkvQjpTNvriFIOu5OSMSvYWn
+	XyKE5zriNmS+KPxuYwIlhNf5MUgm+6IYyeWE5MIncK/m5/JaHJMUC4IABIjozEpYvGCIMK
+	HddyiBLwxmMvxP1c+/UfSAm8N5SHBsM=
 ARC-Authentication-Results: i=1;
-	imf26.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=BMpAPQo4;
-	spf=pass (imf26.hostedemail.com: domain of kees@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=kees@kernel.org;
+	imf10.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=G7QrfY7d;
+	spf=pass (imf10.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 6C4FF6062A;
-	Tue, 15 Dec 2026 04:46:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1722E1F00936;
-	Tue, 15 Dec 2026 04:46:52 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 10DF0418AD;
+	Tue, 15 Dec 2026 05:08:13 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A6C751F00936;
+	Tue, 15 Dec 2026 05:08:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797310012;
-	bh=omOy7ix2v8p7mhRogFiVU30/sohsQaw1/BI63LX15lg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=BMpAPQo4BlQZJsbqvfQ75KPHVw5ZZ7D1eEMp/N7i5SSJJOzWkxWoeaDobKridVgFd
-	 CVffUJ6IL1gfTu9T27fSn+BiHuCyTEKuq8pUgNKJpe/Qzd85H7qn4Txu9zw7db8QmQ
-	 vywz515KrphmI/y4vOfnKj8TeRlacGcEJsj9OCAILQP4lDu9oTPxESCkvQI2QLp61X
-	 qLKWp+Etv+4MT4zKh3d1g3q2+4LQPfVloEGhbUXr6qxd1k7px5SfG/hZGZCpVgP3Bd
-	 Zr9VxkhV8ihWqsqF5ackhOHu475d0xran5URkGmrS5TawIlVrT4jYDwGoQHzk5vl23
-	 aLU4DbisFdMnA==
-Date: Mon, 14 Dec 2026 20:46:51 -0800
-From: Kees Cook <kees@kernel.org>
-To: Chris Mason <mason@kernel.org>
-Cc: akpm@linux-foundation.org, david@kernel.org, ljs@kernel.org,
-	linux-mm@kvack.org, liam@infradead.org, vbabka@kernel.org,
-	rppt@kernel.org, surenb@google.com, mhocko@suse.com,
-	jannh@google.com, pfalcato@suse.de, shakeel.butt@linux.dev,
-	oleg@redhat.com, peterz@infradead.org, mingo@redhat.com,
-	juri.lelli@redhat.com, vincent.guittot@linaro.org,
-	dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com,
-	mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com,
-	tglx@kernel.org, bp@alien8.de, dave.hansen@linux.intel.com,
-	x86@kernel.org, hpa@zytor.com, ning.sun@intel.com, ardb@kernel.org,
-	ilias.apalodimas@linaro.org, tboot-devel@lists.sourceforge.net,
-	linux-efi@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] mm: make mm_count an atomic_long_t
-Message-ID: <202612142045.45B97A1B0@keescook>
-References: <20261209214808.21440-1-mason@kernel.org>
+	s=k20260515; t=1797311292;
+	bh=vXvHWnDcvvBAhkE6d9M73YYbGjj6DDvR8A0bqADaOdk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=G7QrfY7dp/X/g5LKm/JhfQ5eRGKxjj2ldVvsgdzz0Dv4bfFwIWF4qh9S50N/PzDgJ
+	 idXdQfPkBwTNY+YD/+G2MNiiYbV+Z+rhFrRZHNFqnQi3i66VhYSK8hBNhy9FNt+3PB
+	 whZRrPZhSYPdwtp/3mmb4MxmIXDSQk8cFlRtSguKDHje/3gNrYtxqenQxsRXZkIp1l
+	 eDNE7ZJLkTpCadU0WE7hhRcWdEtN7ytxj4tBg08kpD2EErraj7z/F1au4aEZd2nJRB
+	 baDHlXdq94ntg/mNDeXC9T7vxNiLqfPWWK/dRkaUWyKPxXKEQkwGFDIycgaVehzB5o
+	 8NYxmKeOV/3Dw==
+Message-ID: <sashiko-outbox-269998@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] mm/zsmalloc: pin the module once its movable_ops are
+ registered
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Andrew Morton" <akpm@linux-foundation.org>, "Sergey Senozhatsky" <senozhatsky@chromium.org>, "Minchan
+ Kim" <minchan@kernel.org>
+Cc: linux-mm@kvack.org, "David Hildenbrand" <david@kernel.org>, "Huacai Chen" <chenhuacai@kernel.org>
+In-Reply-To: <43b2b2de2be74de98e7759cc2ab0ed8a.1@linux-foundation.org>
+References: <43b2b2de2be74de98e7759cc2ab0ed8a.1@linux-foundation.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209214808.21440-1-mason@kernel.org>
+Date: Tue, 15 Dec 2026 05:08:12 +0000
 X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: ED1C3140004
+X-Rspamd-Queue-Id: 0F7D1C000C
 X-Rspam-User:
-X-Stat-Signature: 7ni5fpbsto7i5bnregp7jew8g1nbpeua
-X-Spam-Status: No, score=-7.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: 131nj9x49o3skckt6khnmfmcq4kzpokf
+X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797310012-398327
-X-HE-Meta: U2FsdGVkX1/ZmvWj2TW6dwUX4CnEj+uwkFy9a8xETmN6bZ4LVZ/GWflOvQNccO+Q4rtvyEYzc3RuajGo9E7aiFZOK+ZzVwkNDaRQoNH6SM74I6353baqFNNbhA/5DQzwWsTQJgnSORMj0U8rjF1waq08ZN4F8PpwHuj2mbjXEY0CnDrHTm8d5mp/haNju1OoBcH6+sZPLPbG+McOEwEtkW9cD7ZlbnNjEVyfw1JMgH5d/jdK9WhyYzo+YHQzlzFqmm8lDnELHLV9NQ3uY8yYQL6XFxaJQ3FwPUEyD7VHr8eZAlYotxZhKquEazGVjt/CZX7hcqaTSWWVWRdx+5YWQJ0ZP4Dk2Z8qHbwVlKqmLDH4IfKWhHzwDPFXRO9JEkZJGdE4dVi5DlAxnz4VyvJZVZg3rmkrmEstOs2eKQON5OQZOUvBgY3F85NQu1keB2WShgyM646LXx8Bslq9Tv4qhrG1jWwDShvV3knjdA1paACc4jsUR+jj2hkk4m/sdDZ+s9EtEUb0Cvah9dzvZzl2SyVWJ1YYLOSvrNS2JKqHFg2hc+IDYbT/CZmU3WugzhiQBDCN4wFkUUDTPZ5eVOK5x4FbctyyqLoSZpiI3FUloZP4Q9qDejchGSzgDkTz3UuwA+sZ5hz+RUubS0n3PFcoV6sAeKqRkE714XVDipjIxpoGNgpMw4SuDnhx3gOrXieoRACm+ctH6zUazU6/JwcoDLbXrDQKLMNgzDLxiWBMdfvHto1ax/bRbJMJ8rAQo+8EgS9RDv6IS47SGGxUESvCEphahbkL+IqMU60xhueBzkOLqm1kiulTmhufTwfTt2joXKYaKIdRPd2A1yqmlbSffanD4x0cd6UWFhAMwC3mo7tXZok2sjHOJ0juEuODkLuK4pY08gbgF1WU6YBUUK+u00Ee14rn1pxflGH86dEL5szkMunuRBjzGP4Jetb05DkPU4vG9Eu5PG89/m68Abd
- VHx83s4F
- BelcC6FHmRouBnVubl+O1VfOkZw34dimSYiYmK3cvt4yEV/A4vBc9ngPFREq2kNvcCzhCHGROMYWMe2ejeCST/FGx1ViGlBqPYNfJUFkabSzN3QSAvwsuCoUbUmCAeo8B/VVwam2hcJhEtyUyiI3e1hc9lKhPMKGIYnDsNuPPZQfrv5jGjyqp1ebHEwI1x8lQ6KhFCwAF8Kc+0YE3uyIr+lxwqRyE5Y8YKrIcLJ3cfQUCbUM6jrmmreECJ80sQwCiffZV88LvonLnVMiG7724oTz5+Mvztg6oJWZmqPLfG8S90eAbV2LzBtDI6Wr21LjfGbbN2KQONgj6KYnxGB5XZg5hdu5yGcVx/9vPPd2m/RZDv1fF/IqAlRMxWyOkR5jSi52hDi987Xmzo8q49E9GFiy4NSxL6X60ZINLpSb4C3ZOcnTQRnYRaQhXSAb5+tFyhXRP3tpW6jAqEGlnHSx/uFnz0skQ0GLrd+1BxED5FNXPwNnkazKHt9OtypUgmF8qrxaxXMQhPytF/rVDGnAnnTNBJVizmSv6yNhk/uo7W5ixUKw=
+X-HE-Tag: 1797311293-396900
+X-HE-Meta: U2FsdGVkX1+roJaJCJK/mH1BHN2jneRUt1vuPk3LJYKWRaFjNVHc2IkX9TnMn1/FlbyObIGMHwgWBnmh8DwVlqo97GWmMQAGtbpv6V3sit7/WfM1FYiRjRtO8ggLRZZE1EO79rBVpfmSSXQ5dOsCuE7opnmZacwUMGQjoFzy6zFN8lZ2+R7VvwkgDd7DQJQIF+0ZmXcSrjN0OKoRaewYqOr34E4sSiDKRbD4uR5jlh4k40r+atDrC806+f37AtovjYKPLlB2TedLoc1VweEwrbTqaOSJhKbf08Nkm7FfnT1apoag7vvOHk9jlzec7/Tf7zO62s6rhg6h729gyCPVouZLsC+K6xICuDfqsz+1FdGf2SV0cjxe7fpqGmdlNDGvXVgW7ZR+uBpBSdnQKbb+NUa7qJpgRzW0WaIZk7YlO17p2jE0wfYGYJ3BL/ovFV8Li1WmQXYKWwERx3YjK7Zf94u+dAAXoPVYvXlcI3BcyOC/LWFYIP1GofHkt/K2jn+tkaoM5mwGMgMLrzOUSNC0dlNyAABt9VFULryI2PBkasyOLmVeZqqEU1Cq5ZY10iMfJzfnL+EnP3c1mRPfNhoZEDg5FFnKr52ILg1oiH3qXnQIL8MdoG8wPPVziHIBGavb/JC3/oa0vOow6FfgGiy2tIFg9fuRF9Njq7EVspxOiZHZ4Ql+JD2dWgUL4z3OVHRG52ZB8uuSQRiwlzikeVoUAoKc33TS6wOho2HC7WjU9xQ3HXGXq6I3L7uP0dRbkkXX9L3QUY12ntdDZcnVikTXDVd87w2h+n/xtKMVSMNOXj9JWGqoNyJJinzAHY//ingxXV/6cShbpN8rvgkk3bJZ8YBQPtFcfshEVvg/IBx8EzRtyodcCR98aP9tieBMoUlbRrkyQLkKEs3IY2Kr99aJnUKhbJdWAmQWuYak66N+S1IJmO3lXHIdE/C8Zq1yZx1NHM8InBYMf8Miaby6aAy
+ Djb42yta
+ TXysC6WgquOP9ZTG/p9uughvV6OnEhRRULwpgL2yCYWOumrjKmJNqjJwr2X465jwILt0nSmjLS2bh4dxb0D5shlURAV1rTyDDcRg8mDr0CmiDM4S9zm2kbOfXUkBxbsXaHC4Hu4yGYNuh2Zy31iwbvjKZw5WfQWFJqvZmiyxKkh2bwk8aojXNDk6rxZXQrqs73Xsj82xet/31qORaZxter/t33ZlEZQv50aWP7D8ucp4766W2ablwCDn4ovMR7fb+Rg60qyx+qQczzBU0PmBDPNQDeqcE3xNfrjxXXXDF8l4D+beOYO8/dBoR+DiD/Wd9D48JoPJOdGtdQtNT2boQA9l7r/tsioMQULNnJxUVcRFtQsXZIlNkeFuHI5LDTVU60HWot0Cm7bLPuFXJGYpMKXRv46Aa+AIf/cpfwcPRJH2zw5m2G9fUVQDtDqjj5HnFLI4/t7pAbICdipi4sMhusLIqbqpkoeEhXYEj6BMCEzFaXv/PG41s3Gdr7tZRTcm/q0rEJgvc2MtyzfXzIk9jUwi0EyG2mv2XsTKV5l1XDVeipAQYU9WKnNus/urY3otoz0ulcoybix0mdKghbZISnDRyPmnQnc/Moa22J6C9Dt9dyd8kBAu7rUaZ8NMSt8g1l/QpOUhq7AaUXCczeTAVqLAXmqx8LgLObWUPdQE6hg1sSVt9OgZnIcAwipJkTS12cCyp4jUK/CGaOizFs5j9YylVLmUKPpPEUgEgUsOpGdE6DSDsY9cXOg5LJEc2Jf12J7O02IT6Opg14qsAOKXujdfxaZ3LkSJ7WCVfLD3DU0POaH4/v7/zm4MfQGXz9SXBC0Vcevo7JUIhkmdRVSSPJGW7Fnzxsjv8orWa
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -104,25 +96,61 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 09, 2026 at 05:00:14PM -0500, Chris Mason wrote:
-> Once an mm_struct has more than 2^32 references, mmdrop() frees it
-> while it's still in use.
-> 
-> mm_count is a 32-bit atomic_t that mmgrab() doesn't check for overflow.
-> Files like /proc/<pid>/mem hold a reference to the mm while open:
-> 
->     open 2^32 such files
->       proc_mem_open()
->         mmgrab()               /* mm_count wraps back to 1 */
->     close one of them
->       mem_release()
->         mmdrop()               /* mm_count drops to 0 */
->           __mmdrop()           /* frees the mm while it's in use */
-> 
-> The fix used here is to widen mm_count to 64 bits on 64-bit kernels.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] mm/zsmalloc: commit message claims -EBUSY instead of
+  -EWOULDBLOCK on rmmod
+- [Low] mm/zsmalloc: __module_get() leaves zs_exit() dead and omits
+  [permanent]
+--
 
-If we gain another such 64-bit user, perhaps we need refcount_long_t?
+commit 5bae367ee72a95e12bd7e0bc838f40b5f986972b
+Author: Andrew Morton <akpm@linux-foundation.org>
 
--- 
-Kees Cook
+mm/zsmalloc: pin the module once its movable_ops are registered
+
+This commit takes a module reference in zs_init() after registering
+zsmalloc's movable_ops under CONFIG_COMPACTION so that unloading zsmalloc
+fails while isolated pages could still outlive its ops.
+
+> Take a module reference once the ops are registered, so that rmmod of
+> zsmalloc fails with -EBUSY.  The cost is that zsmalloc cannot be removed
+> again after it has been loaded.
+
+[Severity: Low]
+Does rmmod actually fail with -EWOULDBLOCK (-EAGAIN) rather than -EBUSY
+here?
+
+In delete_module(), -EBUSY is returned when mod->exit is NULL.  Because
+module_exit(zs_exit) is still defined, delete_module() reaches
+try_stop_module(), where try_release_module_ref() sees the refcount from
+__module_get(THIS_MODULE) and returns -EWOULDBLOCK.
+
+> diff --git a/mm/zsmalloc.c b/mm/zsmalloc.c
+> index f263bd2b8d468..d50c0c249b6f0 100644
+> --- a/mm/zsmalloc.c
+> +++ b/mm/zsmalloc.c
+> @@ -2376,6 +2376,8 @@ static int __init zs_init(void)
+>  		zs_destroy_caches();
+>  		return rc;
+>  	}
+> +	/* A page isolated for compaction can outlive this module's ops */
+> +	__module_get(THIS_MODULE);
+>  #endif
+>  	zs_stat_init();
+>  	return 0;
+
+[Severity: Low]
+Could zs_exit() and module_exit(zs_exit) be omitted under
+CONFIG_COMPACTION instead of pinning the module with
+__module_get(THIS_MODULE)?
+
+Without a matching module_put(), zs_exit() and its
+set_movable_ops(NULL, PGTY_zsmalloc) call become dead code for normal
+unloads, and /proc/modules shows a refcount of 1 with no holder instead of
+[permanent] because mod->exit is still set.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/43b2b2de2be74de98e7=
+759cc2ab0ed8a.1@linux-foundation.org?part=3D1
 
