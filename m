@@ -1,147 +1,92 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E84BB606A336
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 02:34:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 20785606A31F
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 02:36:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wAMty5BS
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=rEUWPW/V
 Received: by kanga.kvack.org (Postfix)
-	id 042B46B00EF; Mon, 14 Dec 2026 21:34:46 -0500 (EST)
+	id 095096B05B3; Mon, 14 Dec 2026 21:36:46 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 01A8A6B05B3; Mon, 14 Dec 2026 21:34:45 -0500 (EST)
+	id 06E0A6B05B5; Mon, 14 Dec 2026 21:36:46 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E4B536B05B6; Mon, 14 Dec 2026 21:34:45 -0500 (EST)
+	id EF1266B05B6; Mon, 14 Dec 2026 21:36:45 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id B45F96B00EF
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 21:34:45 -0500 (EST)
-Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 492851C3BCA
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 02:34:45 +0000 (UTC)
-X-FDA: 85544649330.27.6D0E4C9
-Received: from mail-yx1-f47.google.com (mail-yx1-f47.google.com [74.125.224.47])
-	by imf02.hostedemail.com (Postfix) with ESMTP id 5774E8000C
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 02:34:43 +0000 (UTC)
-Authentication-Results: imf02.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=wAMty5BS;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf02.hostedemail.com: domain of ekffu200098@gmail.com designates 74.125.224.47 as permitted sender) smtp.mailfrom=ekffu200098@gmail.com;
-	arc=pass ("google.com:s=arc-20260327:i=1")
-ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1797302083;
-	b=qv/bsqMuglJ4Q9byc65wkB3Veev4fvWv4MTMBGsmpIFI80ymBD3wIkPmQI69jsjCTY9m0i
-	OCQ8+IXCrFRwZmupPOQc+/mu+eskoPHy93EhWRzoiPzp3qhcoQoUOfw1tQ7SL4Heq6xbki
-	M09KF6oPYJzpFAbv/FjA8bmiEIH2XQE=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797302083;
+	by kanga.kvack.org (Postfix) with ESMTP id C6F176B05B3
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 21:36:45 -0500 (EST)
+Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 7F1181603C2
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 02:36:44 +0000 (UTC)
+X-FDA: 85544654328.20.2CE0070
+Received: from out30-97.freemail.mail.aliyun.com (out30-97.freemail.mail.aliyun.com [115.124.30.97])
+	by imf01.hostedemail.com (Postfix) with ESMTP id DDCEF4000A
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 02:36:38 +0000 (UTC)
+Authentication-Results: imf01.hostedemail.com;
+	dkim=pass header.d=linux.alibaba.com header.s=default header.b="rEUWPW/V";
+	dmarc=pass (policy=none) header.from=linux.alibaba.com;
+	spf=pass (imf01.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.97 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com
+ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
+	t=1797302202;
+	b=TagVr5y44Yy9rAj8HvRX+ArEzhnUOIZRblbE4qzu2fRf6wvjB/yeNxQEhkYJELUdZL48BP
+	PCw0n4zKm6lUBi3UQZtz6o3oB+0QBX6ieX0LyYjaMb/1BkT2WIyIuoOv/BLBtZnvLEfW71
+	8z07ocn1SzjKkmw8xkg/ib6kUZduR7M=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1797302202;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=B3VwLIN6ybLI7vKizZFK/h8x5GuYslZpLTcJINau6hw=;
-	b=7I6AqdMGrDdPKcMAmzIoV3Nu0skcNRreq9E97uepJbGCHf0pOi/OxOnBSyIsDeRKba/+GR
-	NUBOXc5ElgoYhZh5QRlNcob7I3PQYLQg20quEKuVIAx/mXIroZZKL2HBq3qx5ctElXLsQ7
-	4dolQbfSyUh5yL6yVk+lgGcsWUyr+iQ=
-ARC-Authentication-Results: i=2;
-	imf02.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=wAMty5BS;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf02.hostedemail.com: domain of ekffu200098@gmail.com designates 74.125.224.47 as permitted sender) smtp.mailfrom=ekffu200098@gmail.com;
-	arc=pass ("google.com:s=arc-20260327:i=1")
-Received: by mail-yx1-f47.google.com with SMTP id 956f58d0204a3-67db3a48dc6so282494d50.3
-        for <linux-mm@kvack.org>; Mon, 14 Dec 2026 18:34:43 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797302082; cv=none;
-        d=google.com; s=arc-20260327;
-        b=D76ttRWqvJNVAHKmu6Dswjvp+RyfB5NYaaUkgNmKK40o+Y3BCyC/VBbQSzz+HnGhl9
-         oVgZSPMHWDv8Idk0slWILin844fGDUCV6QjRhpRZEZB+wv80oah5XhtiznLMjzdNtmAE
-         nw5p2qgLKYVKUEgikM2I5F8bMPoMBxZPTTzdy9jUeTsdYnKPepgL3S8r0Q2c//ulToh2
-         ZnzB1/1TXjjRrmGuKc7KvfOIuxyaqyugcFr6r6HU5m70Vo7KyldEbKNfNHCL5FqpF2Zg
-         TeLVh34DzxkiRmt2WcH972xlCB1I3ayv3MTbltSoq9qPI64oacbei9FdOh3FfSBva9Jt
-         eXDQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=B3VwLIN6ybLI7vKizZFK/h8x5GuYslZpLTcJINau6hw=;
-        fh=JctLRWPhOif4QVptuEVIVr/r35lrxp5PNuzHSPrgeTM=;
-        b=YR/oC6oZ/K8R9pMO7oRHldF5Thtu8boaXBqPT2m+3nvOPpXk3nhiTQkm4j6BPuHo85
-         HN4ktXGUYSLaJkGUn7yFdIS7p2eFJVM9//1El1ufZi1EFYO6XBDMUZ6DuVM9IEMTyoy3
-         h/Qw+F+FAmi2TrWbqAsIWestH0txkKVlQgUVw3ueapau2yUn1TfO7HFAmjrtK+iA0gsK
-         iTaWasQX4wRsuOmGuPGLbXjgwFMO/xi5BafKEt+F7z7LaasH3NhYgg2xGE5LAj8gB8jc
-         5tl/GRpZND1oa6rvUOWdWV7XFb+L4I0yuErb7qDazz6FfuNkuEp5GJftOybg55oCisxI
-         U9jQ==;
-        darn=kvack.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797302082; x=1797906882; darn=kvack.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=B3VwLIN6ybLI7vKizZFK/h8x5GuYslZpLTcJINau6hw=;
-        b=wAMty5BSRsmZ5i+4JMgNNr/RcaLdJtQWEqlMMy40AlScClFfIdX+IoOCl5pYsAn38E
-         EBULARN0Qrj2Q9SFK+bAzEpL6uUn9ejhaVe8LcnKjGqhTt5MXJ3FLZjfRDPY/8T+dMlN
-         clbBsIMEUKZNR4kS/dc/91C7hyZpQcPzaOJbX7uNjMmAppo8/vPvBu/jeXN2JfuJxEE7
-         pu+qWfUUGkaxgowouT8NMeeMUTMIOzD4sd8Tu4Zvd3VyAoumIIrqpsk2AVHWCwylwGs2
-         /3oBp6fjNv9/DrTJAk0vLpdnupoOkWy3lOnyQI51wT3kVJsrn7onFriVkfnIgA1kSflJ
-         63jg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797302082; x=1797906882;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=B3VwLIN6ybLI7vKizZFK/h8x5GuYslZpLTcJINau6hw=;
-        b=lTe4AtJC24hpYe7NZyKv4HlPZCfk7eOAw+75TIIJSpOCOPui8XiL1PyKNLmoceSd1Y
-         PgeUtFd4b+hRBpxEE1yBrl9vUd1a91ehXeMEAa6akvR4tD38sCdpbGjs/psiTKeBGKHU
-         lUmhQGYQXb3BTZ3KXgcBosD86WUFna5Z4Dca2frligJPtAv7wD2TBavHOnLIBbjcgH5p
-         iKZyT81QppHA4eydHaXltAU28gULHU+AB0qt03Won5U8fFpr+g4ZysHuYcI8tOtpRlLl
-         evucZtXGadvCTRwun1N1aFFbWCgxebfU4ju8Wz0X7LC42DvhCBZ6nqoCW8Ve8eaAslNe
-         64Sg==
-X-Forwarded-Encrypted: i=1; AL+hErEzkxGJnQhpSikVrdWBKTV3GzWZOBj2quHHMUPNNPk82b9q5QJ3krtPjBWJQRMC5NacRakNhFJhcg==@kvack.org
-X-Gm-Message-State: AB4q+uHzE2cA9uo2uVfs+wGFYzL6b6N4j+U7hEx67we2Ji1fPCaY1srA
-	Wu6RPiIg68gg5p7OFm+QMLopNjb5o6b38qGKOZJoje5jhXDx96vlOZP1FmrA0ZgwBOPjivGY/8L
-	40wzE108xpylD2EA+FsAwVCHYz1Mir/M=
-X-Gm-Gg: AZFdTZdoQTOfbW1kgzFsw0RHjThH5R29Pn648gpmjQLOTxIaURKnDd1aHbvQ3IE0xk3
-	972PkOpzsu0MZRTbHA0aZ3+5aE7DDROXBf+dJQTEP3AI5xa3CElSoSltr8pbqHrGzK12zYMWLEm
-	4pJ1hX3OjVPSFG+zeFbG8eGfTXDtzrb5hbXd4FOZskgYgqFnasVcwb1zeauf0LX7+5f9l50GGeY
-	m/vCgm6jSnEJ7pXpdUZYk+UNgSsS1ZvTpvJJrx9jVhdqZd/lI7jWWITdkFrmAeSxLdMbDuGCpe7
-	Ob552lC32VFt/VP+HoWxRqDgvqLYWQRvvryUud59vFlj2pzuQR8bX3iTD2Z7UGQ/jxFJ8LVmo1P
-	pyRVsIi71yBS2XU7OpuinGpWpLUm9Wwf1LMXQDiiPAiRyWO8ws2iFS9B+UOZfnKKrrQj5+L0f9+
-	3O7NzLUYZxn7i36DccsPPD1qXOWVQThmLjtSEuMpm+N3I9eREJF7UW/5Zs9FKg14/tkNA3
-X-Received: by 2002:a05:690e:4791:10b0:67b:e78c:43da with SMTP id
- 956f58d0204a3-68067e1f8a1mr1705653d50.122.1797302082331; Mon, 14 Dec 2026
- 18:34:42 -0800 (PST)
+	bh=lRfxu0D8sGu34Us5twKQh4kXPVMiQMbgdqTxzBIqkFU=;
+	b=yRGMM5OqeAuOIxDW80mg7CJ+RTwZnrkvXr2a8P23EPa7IBwfcztVPV1FAW8p/5jS7CVLgp
+	2QEjrtbOKOtsemBWDiHHZPOia7bm8YowG3ZgSWK9bfZ9d3qxNsbxPQL9uvCUrTaDDeHPmK
+	7QIKO4NKpMW0+KlosdqCIIzJA7gsT2w=
+ARC-Authentication-Results: i=1;
+	imf01.hostedemail.com;
+	dkim=pass header.d=linux.alibaba.com header.s=default header.b="rEUWPW/V";
+	dmarc=pass (policy=none) header.from=linux.alibaba.com;
+	spf=pass (imf01.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.97 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1797302195; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=lRfxu0D8sGu34Us5twKQh4kXPVMiQMbgdqTxzBIqkFU=;
+	b=rEUWPW/V7B0Ze4ydX3LL1O2/fBybXw/w8lsCCjJTfJ2xnGCjhH8/OApg8hDMbdIKMm9/8xLiTBSzyCg9TQ7lUAk/sBU0fWk5kyTV45tdpNo7sGoSh8O+SFyKwujxQgNS6AosuQxgnJQ49kYumgdh+diB3IKktGikCTeevlpcLPs=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R171e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=19;SR=0;TI=SMTPD_---0XHMVQOt_1797302190;
+Received: from 30.74.144.150(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XHMVQOt_1797302190 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Tue, 15 Dec 2026 10:36:32 +0800
+Message-ID: <21030850-9cf1-492e-b8a7-6bf84ae463f2@linux.alibaba.com>
+Date: Tue, 15 Dec 2026 10:36:30 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261214174009.95841-1-ekffu200098@gmail.com> <20261214174009.95841-3-ekffu200098@gmail.com>
- <s7gizxnhnemalm6oam7ymm6nmwavjmykceq6v76mjg32dvtqbx@gl4ychxpujrv>
-In-Reply-To: <s7gizxnhnemalm6oam7ymm6nmwavjmykceq6v76mjg32dvtqbx@gl4ychxpujrv>
-From: Sang-Heon Jeon <ekffu200098@gmail.com>
-Date: Tue, 15 Dec 2026 11:34:31 +0900
-X-Gm-Features: Aa3M54rhNzsvn47M3X09URhP5H7j9CSse7iIl4Y_HYsQUw0Xihiak3DuOjkayTo
-Message-ID: <CABFDxMHJm3EzA8oZGZUXfuqM2f8Pha366MdLA2-d+P46X+z0UQ@mail.gmail.com>
-Subject: Re: [PATCH 2/2] crash: fix wrong reserved CMA size in log message
-To: "Liam R. Howlett" <liam@infradead.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Baoquan He <baoquan.he@linux.dev>, 
-	David Hildenbrand <david@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
-	Pasha Tatashin <pasha.tatashin@soleen.com>, Pratyush Yadav <pratyush@kernel.org>, 
-	Frank van der Linden <fvdl@google.com>, Jiri Bohac <jbohac@suse.cz>, kexec@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
-	Michal Hocko <mhocko@suse.com>, Vlastimil Babka <vbabka@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Rspamd-Server: rspam02
-X-Rspam-User:
-X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] mm/mglru: Fix a potential memory leak in
+ reset_bloom_filter()
+To: "Barry Song (Xiaomi)" <baohua@kernel.org>, akpm@linux-foundation.org,
+ david@kernel.org, kasong@tencent.com
+Cc: axelrasmussen@google.com, baoquan.he@linux.dev, hannes@cmpxchg.org,
+ kaleshsingh@google.com, linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+ mason@kernel.org, mhocko@kernel.org, qi.zheng@linux.dev,
+ shakeel.butt@linux.dev, stable@vger.kernel.org, weixugc@google.com,
+ yuanchu@google.com, yuzhao@google.com, Kairui Song <ryncsn@gmail.com>
+References: <20261214200839.47372-1-baohua@kernel.org>
+From: Baolin Wang <baolin.wang@linux.alibaba.com>
+In-Reply-To: <20261214200839.47372-1-baohua@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: 48m8atcxzdjyhh3e4cpsxnqm86c7486m
+X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	UNPARSEABLE_RELAY,USER_AGENT_SANE_1,USER_IN_DEF_DKIM_WL autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Stat-Signature: 8ggjxdij3bumzjcx97cmtcefxcmhgynq
-X-Rspamd-Queue-Id: 5774E8000C
-X-HE-Tag: 1797302083-431607
-X-HE-Meta: U2FsdGVkX19TxdiZ7A2G1lPyJkFPjGfJ2EXMRazWQx+fUGArYFHdWqBG1EugrdAloLDSd0m79GLJd0zuwtqw4t/88ieY0Wm6ZblaZ1mdTKXINO3a66JfjcPHY8c2wLAOfKeJJZ9xuFlHSSvJgOiaZwsMhvHRmUaaCtgD/TXFPwCeItZ4bT3MyXQQgNhK4duYHOGJh4gFl5tY8YCyXC1Oj64lgH2CaKa96lr5oJPnF3tOCdPvAznHihNEVRdPO6AsUr+ZkZdHdesfvTyTFL0AT9EjOAP+TduFZQ0QtpEGO4zexX9XbjZ6lqULG3NzgcwcVdAJ81u/cDoT4uYsrJknlqE19lGJWwbmGKb0abLav3mvAwjXUkLexHEW/iM0BKLKEDnw+G/1TZRdNA0ZckRh/zxeT0MOv+40I/vNmhLMTue+H/gPQU5KxQafj5EBZ6M+AJgInZbjkwjN/uGlSdToyFNcy7qf/Fmd5GKz+bnhoO+L+kglvNQx3byxnGmeoSEoJzSwT0X+oRFH0vCGevX1wUhMd80LZvQlEyWagao5W8RRgDZwU4XY5XwsH0QoMS74lsKK749LzmlglNVmlmgtIGeBVyTV8psMANVSI4M4ZpNt+NWRybXk8gTNUYOqauZUfF670MOKNTLV40fbdddMLRBPBm3JG5qFaeSnELdDr1y3l6lU260D7r5pYwVD8DmNp5WLUYNLR+LfvUFFPWu1rKyMoSzJje+wuOuwV+ZuaBM3MrBIF3A5gBDFlOMKr1aIiXK8WPZaPpOyaf9o/h91ORTeVJuTrRFrBOyPQuJsItaejCpj52sNMeA9jcpgJcBh0N8bTsaAqMR7cdlYYSZfEv6sW5bprvrNIf1Zc7W3TBiXtALXhdXCzfjlBeCz+G/P/Brt5SuBpr+RqvVfvMhdxANfVZVxln1GfYeHQVmk8zRlf6crQ8vqyQRtPJOrUDjmlp2jadnMoswR0/hn7pm
- pLJS+WAj
- Dypt12X1YyQ7a2fbzleKyY6HYmofdpyediFR/2Dmyja5Zu3773eGYBPkRjz270dbyUOGL3sgFUnHzwUMiOouNasjQooRNRfCBMvz0AABtg+M1zsaaxr+nUxIuiAIiZ5G1cS0yXgc3F9dHDk7CnaH5YDRX6SZiGZ+z4mCAJ19OKjIlbQRPX6jTwHQHKb9jPROevBpKa+1Gg5/x2L1VPmik7twphoZZJpWkhA5hiPfT5lwyTBeAYdq5vjlSxyfqQ04p+0HB/YsGkN+hXuYLzxZNuwtU0X6abd+xBpL9Y0YuWSKQl4y+klAwMILjwiIkmCclaIpZVkQJjX56W31mjusAiIorc4fgv5QPE5o8NTUCxOLmfu1XX6h4zvWHDg8Qo32eTko/KYIT0v05tWggfCWDDHYBqhWinAtVxy99Fs/Ks+F445p1aTcdjLrhbZ0006/4OzY/x2Hpqed8B+Nrb6HgTRsxMMLhOZRF9VwAvIF3kO16aVYk3JJZ3NCBAD2oyuYCO1t6mOlIbF3a0S761YoA7v5A1bdWlA3nJPd2Cv1x2PeLEhSEXGXkXHJmzqJKdjFc/3D2q+9TaU+MxysKArQo0HGgqhEFrTFGUTFmiCkuOMnxCd5gCOGkaThsdAGTcorchIZZuze2AS8F4J4WmQz4C5PLnwNlcGUaYY4rJ7/sBu6iF9PTDeVRePv2M4ZU9OG8RUEBwT2nf4dR9Q5Qu9Et4z7PY14Ntq6w8ioE
+X-Rspam-User:
+X-Rspamd-Queue-Id: DDCEF4000A
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1797302198-97501
+X-HE-Meta: U2FsdGVkX1+MuuKnwJ0nl58hWA8BSp4wJxr/PhGN4E8Xb/6zvaXTHxRcZV6eRtcusygn4ImGTGm4slRtmXmjgvu9mWrG4r7Cocc86q8s7yv1ivQfpq03fdVIVzjbDRepfWh9Y0Dvql6TPaQLpJWgb/+2srwAhAplJsQQ6fLk8QX5spEsLVxN5TO1P15/JPToWmkD979gjpmkDlTWKprgCqSKlpJithB5SSV/xDbDAthI/hHzgKHtlVs1M5ODs+1GnRewkoEa/cFdwxCq8ECIi1CMDu+kUdueBcPl8Le/1R3k19hI+WglYhM6ZmlADdcADY2w2hc2xO+aSSMskFRcsfLrX2x2vprKQwWMynF9DBSxYULXwPg8yKxpFp17xN6FfL1kvYuZoKDpml/fQtlcxQrd/6uSnn3DjuI85awLWR9f/5uC/jxVvjAYCZV2M6R1yEdlKa0HVRX5YaknVFVwwa7Lfdq2crqUFw04XOwVshso20dYGqDl7t6JEXQWFHbeIQHF4ZmuCY8pi7TwmknCAsiHkAr2fVa4sB+DtICC0gF5j+FVsbjC4je8i3WECkRA21Jr9OvQ2KlglJZtWbxzmmf3KFiuoVOQPEfb+eUoouNYdzEBXrc00N/ZF2dEXt/1EccVZhSDkbIDM9CJYAedSfFnC9SJ2yklXO7c8ijDwwhxGtcNGo5BpPNMRAmHENSzuBmq05b3PQwy4TindSSLGsXZhc7WJ2A0OtwLd6OhUKRlTS722IAhIgk407+mMUddxhGNH6k7fCV68x4CrW68nqXi4mjgJnup4eSNgjrUgrAPo6oRD4lScZu07Zq0UydL2rx8wNCqUGnWNGCaIXFYc8s/wbQHUHoiTEz07XRK1hn3RLUN790zhC7Z/xgtngRIvZ4sDSIwCkItHmGssiVCVXIyphuohbR/NVykSwUSuX9C6tSDfBoDJkXBMenR8kwvNVfWF7k6g1FYG3jGbjn
+ q/Bg7KHS
+ X5LK/5sS7EltFUi9j+Wb+NByaRAGgLj7b0qzf/t7u+EmyhdVtsoXP7wq/ov63wGQghKz8sexXwV+0pQljXJsCzDWwMEOhL9d/4Dpyr6gJ2+kGvPxwOquf0RvoK1/y77JMLKWur0p6lZRd9eZ69mAvx2y/uHPaosyZCkx/XC5RMfoTpsRPXlcBSbblbJME8FIrzW3fHha7UsJ9SUvzQYAp/hOGuKb2cstxfmDqYRvhPG/yRV6lH9ik3yzLO9XHCmCfZu618mNn0QFT3UcU1RihI0Xfn5OZJq42qRMuBrut85V+djawYC7ObfvAwvdztT+OdyKSAINE8O1Mi/bHTUq269+pTPUkQGFE2wwxuW/TFWE4hWD3byx7GeKQsNmdCgi1leqDWe4U+Z7vRl+wdGJrtQjHeWoAaZlj20gqRpNFEnQ7kCrzzRA/oCC40no6gkCbAJG+hPtdCEJelgAPJXeTDcAMApe8YEu2qb4SApda4vz/Ru0236g0rmbGYPT+F88a4jhP3/EBuks12tVX9pm6M1GbnVfi8Vge0n6etdGUsRb75iA=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -150,58 +95,59 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi, Liam
 
-2026=EB=85=84 12=EC=9B=94 15=EC=9D=BC (=ED=99=94) =EC=98=A4=EC=A0=84 7:35, =
-Liam R. Howlett <liam@infradead.org>=EB=8B=98=EC=9D=B4 =EC=9E=91=EC=84=B1:
->
-> On 26/12/15 02:39AM, Sang-Heon Jeon wrote:
-> > reserve_crashkernel_cma() prints the requested size, but the reserved
-> > area is rounded up to CMA_MIN_ALIGNMENT_BYTES.
-> >
-> > For example, crashkernel=3D128M,cma on arm64 with 64K pages prints
-> > "crashkernel CMA reserved: 128 MB in 1 ranges" but reserves 512 MB.
-> >
-> > So print the size of the reserved area instead of the requested size.
-> >
-> > Fixes: ab475510e042 ("kdump: implement reserve_crashkernel_cma")
-> > Signed-off-by: Sang-Heon Jeon <ekffu200098@gmail.com>
->
-> This just for a backport?
->
-> I think this conflicts on mm-new?
 
-Oh, I just missed the conflict with Usama's work [1], which is already
-in kexec-next. I don't think a backport is needed for this. Please
-drop this patch.
+On 12/15/26 4:08 AM, Barry Song (Xiaomi) wrote:
+> From: Chris Mason <mason@kernel.org>
+> 
+> reset_bloom_filter() leaks a Bloom filter if two page table walkers race
+> to allocate it for the same lruvec.
+> 
+> iterate_mm_list() picks the first walker of an iteration under
+> mm_list->lock, but that walker calls reset_bloom_filter() after dropping
+> the lock. lru_gen_del_mm() can move mm_state->head back to &mm_list->fifo
+> in between, which makes the next walker the first one too:
+> 
+>      walker 1                          walker 2
+>      ========                          ========
+>      iterate_mm_list()
+>        spin_lock(&mm_list->lock)
+>        first = true
+>        spin_unlock(&mm_list->lock)
+>        reset_bloom_filter()
+>          filters[gen] == NULL
+>                                        iterate_mm_list()
+>                                          first = true
+>                                          reset_bloom_filter()
+>                                            filters[gen] == NULL
+>                                            filters[gen] = bitmap_zalloc()
+>          filters[gen] = bitmap_zalloc()
+> 
+> Nothing points to walker 2's filter after that, so it is never freed.
+> 
+> Fix the race by using cmpxchg() to install the newly allocated Bloom
+> filter and bitmap_free() to free it if another walker has already
+> installed one.
+> 
+> Fixes: 7f63cf2d9b9b ("mm: Multi-gen LRU: remove wait_event_killable()")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> Suggested-by: Kairui Song <ryncsn@gmail.com>
+> [baohua@kernel.org: Changed the title and implemented Kairui's suggested
+>   fix using cmpxchg() and bitmap_free()]
+> Signed-off-by: Barry Song (Xiaomi) <baohua@kernel.org>
+> ---
+>   The patch was originally proposed by Chris and passed on to
+>   Kairui and Barry by David.
+> 
+>   v1 -> v2:
+>   - Use cmpxchg() and bitmap_free() instead of moving
+>     reset_bloom_filter() under mm_list->lock, as suggested by Kairui.
+>     This avoids a potential lock ordering inversion on PREEMPT_RT.
 
-Sorry for the noise and Thanks for the review :)
+Thanks. I did consider possible deadlock issues, but clearly I missed 
+the RT one. Good to know.
 
-[1] https://lore.kernel.org/all/20261106165142.2847916-1-usama.arif@linux.d=
-ev/
-
-> > ---
-> >  kernel/crash_reserve.c | 2 +-
-> >  1 file changed, 1 insertion(+), 1 deletion(-)
-> >
-> > diff --git a/kernel/crash_reserve.c b/kernel/crash_reserve.c
-> > index eee37a11380c..84b8d31cfc55 100644
-> > --- a/kernel/crash_reserve.c
-> > +++ b/kernel/crash_reserve.c
-> > @@ -500,7 +500,7 @@ void __init reserve_crashkernel_cma(unsigned long l=
-ong cma_size)
-> >                       crashk_cma_ranges[crashk_cma_cnt].start +
-> >                       cma_get_size(res) - 1;
-> >               ++crashk_cma_cnt;
-> > -             reserved_size +=3D request_size;
-> > +             reserved_size +=3D cma_get_size(res);
-> >       }
-> >
-> >       if (cma_size > reserved_size)
-> > --
-> > 2.53.0
-> >
-
-Best regards,
-Sang-Heon Jeon
+Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
 
