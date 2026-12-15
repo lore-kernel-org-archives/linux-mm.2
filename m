@@ -1,70 +1,70 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6A1C3606A326
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 13:16:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 64735606A321
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 13:16:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VDyRLk5E
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JS4tpJbw
 Received: by kanga.kvack.org (Postfix)
-	id 71D416B05B6; Tue, 15 Dec 2026 08:16:38 -0500 (EST)
+	id A51C76B05B7; Tue, 15 Dec 2026 08:16:39 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 6A7946B05B7; Tue, 15 Dec 2026 08:16:38 -0500 (EST)
+	id 9B4016B05B8; Tue, 15 Dec 2026 08:16:39 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 596626B05B8; Tue, 15 Dec 2026 08:16:38 -0500 (EST)
+	id 87D016B05B9; Tue, 15 Dec 2026 08:16:39 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id DE88F6B05B6
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 08:16:37 -0500 (EST)
-Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 685D7A03AE
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 13:16:37 +0000 (UTC)
-X-FDA: 85546266834.27.525E2E6
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 5EB046B05B7
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 08:16:39 -0500 (EST)
+Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 587F8C06F7
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 13:16:38 +0000 (UTC)
+X-FDA: 85546266876.06.EEA4064
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf14.hostedemail.com (Postfix) with ESMTP id 9D8ED10001E
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 13:16:35 +0000 (UTC)
-Authentication-Results: imf14.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=VDyRLk5E;
-	spf=pass (imf14.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by imf18.hostedemail.com (Postfix) with ESMTP id 9558F1C001E
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 13:16:36 +0000 (UTC)
+Authentication-Results: imf18.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=JS4tpJbw;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf18.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797340595;
-	b=i0YsHRj7o8suSGcUH5tkT0BVidmnasXfSC8ck+IELqxGIzedIyUKpcBpR7qA+SDdRVQSeX
-	7izrkGPUdMFzR6TYhUgwbVF3Xwv3n4mcU1ucsDsQBKjoy6JADPJ4+NlKY7Vbkarg6/aQij
-	gviAUH6jLJLnQ1NtYfu1bmxTk59iL10=
+	t=1797340596;
+	b=L8Im7MKJ6R+564jyxEupnxkDmjSE9gibNkyhMf6Nr0q3Wgpt5AVcKU9fs443ugUorpkCJc
+	hiZr/m6MhOedLuc8epFryEDigtIc6xhFqTkMr5lN8yLv3SAe/wUT1X+ogSe+SCDeOfBen7
+	yhalKNTMuF4eKDQ2eYN/ct+qvw3iDdQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797340595;
+	s=arc-20220608; t=1797340596;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Z71nMC55Is0yjsdbbnw4qj3w+3bX8J/mjUfBTarnzWE=;
-	b=H3VhyL2HbkArfZ2wMq0QG+35qHXM1W6eBZM2nhYSmrKpA+opONvQj92CPqoPCnycfxco6m
-	gjfF+HD1tjEgLk2MDy3SlY4h2W4Qh3mWK8QYfLJMVStRykBcvlq/Axt4WjeQ9gKU4WfZgD
-	tFthNgPnlV67kvMu6OE20la9tCTZ3xY=
+	bh=H1YV+rJlOEmWNN7QWlfqofUFyVPYdRe2xeA+vgK2hL8=;
+	b=kKNqkNuL836/FxiaT3GEYxKWRfn5T9BoRqt8Cj3erMhcO5uDOf2hd5OEH5G/jyXIF3Du0Y
+	uk1p43R0NTt6V7Tg1UH3Q0tFvXktC69sLDDbVNBJ9LBRWqZyHak8dCoizQolRwJ2+iYvgy
+	Rp92tRr0Pfj/WkvdN3NXuA2A9lUvH9w=
 ARC-Authentication-Results: i=1;
-	imf14.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=VDyRLk5E;
-	spf=pass (imf14.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf18.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=JS4tpJbw;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf18.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id CEC504057A;
-	Tue, 15 Dec 2026 13:16:34 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29BA71F00936;
-	Tue, 15 Dec 2026 13:16:34 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id D709843EF5;
+	Tue, 15 Dec 2026 13:16:35 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 303381F00936;
+	Tue, 15 Dec 2026 13:16:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797340594;
-	bh=Z71nMC55Is0yjsdbbnw4qj3w+3bX8J/mjUfBTarnzWE=;
+	s=k20260515; t=1797340595;
+	bh=H1YV+rJlOEmWNN7QWlfqofUFyVPYdRe2xeA+vgK2hL8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=VDyRLk5EkgD4E22vku6ug/SdxurmvJGDjqpK0TwvST+zhDK9MqRAfb227iaipoJQG
-	 21qa1FUJXJujz+bBI6T25bsLd6f9Q/7wl7xLKc+QNqUmRbD1LJpBDeze8Nxt4zzLZe
-	 n5Zp2EQiPj4KjS5wZP3Sb1DU7a8azKGqLxal5b1xxuUEZ1pe9Ytsk9ovgf+4BC161s
-	 ZN1Q9CDrbi8Mlh8jzITSg34WXYnuTg0w2DYdlc9pbSrm6TlIvLpMhUCzJ1EVLmoKoD
-	 Epl0gTOi/tkbqe20jFR4ZRITMBwT7zr9Sw9eJAMYTotudiVXjkq2xCWul+2ux/bZa7
-	 unkRYvsy0Rxdg==
-Message-ID: <sashiko-outbox-270653@kernel.org>
+	b=JS4tpJbwLkqYC20JaLBFuPHdSQ1YSVsX0X5YaPs533mb76L+vbivIBEZmUxuSU+ij
+	 pNNqMWo7700j5R0a3vIaFMZzygE5A9ealBkxkxnoGfOt5/wC3VKmxMwrMAhpnQcEmv
+	 vWGcHUt/XibPFxk0H5ahTuYFTjTVyKgYPEkcdv5pPhovw+UIHvJXpSeYadSFNZOE3H
+	 LDnh0uOugLYkb1m6MXFdEQKZw5u1gs/yvlOfGcRarOGCoLTbyDnvFq/JyfuZTP1J0G
+	 XyV4QPQYEP8pKsTwVBcCrCeIl2mSE0G6NDnYu++dW1cjnrbC91CUF0ReGRNlnKgIWz
+	 QafXKZslMmVOA==
+Message-ID: <sashiko-outbox-270654@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/2] mm: page_alloc: Add a "lazy" flag and use it to
- skip page migration
+Subject: Re: [PATCH v2 2/2] mm: cma: Pass ACR_FLAGS_LAZY to
+ alloc_contig_frozen_range()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Daniel Scally" <dan.scally@ideasonboard.com>, "Vlastimil Babka" <vbabka@kernel.org>, "Johannes
  Weiner" <hannes@cmpxchg.org>, "Suren Baghdasaryan" <surenb@google.com>, "Michal
@@ -73,26 +73,26 @@ To: "Daniel Scally" <dan.scally@ideasonboard.com>, "Vlastimil Babka" <vbabka@ker
  Howlett" <liam@infradead.org>, "Mike Rapoport" <rppt@kernel.org>, "Andrew
  Morton" <akpm@linux-foundation.org>
 Cc: linux-mm@kvack.org, hughd@google.com, kieran.bingham@ideasonboard.com
-In-Reply-To: <20261214-lazy-cma-allocation-v2-1-699b2f27708e@ideasonboard.com>
+In-Reply-To: <20261214-lazy-cma-allocation-v2-2-699b2f27708e@ideasonboard.com>
 References: <20261214-lazy-cma-allocation-v2-0-699b2f27708e@ideasonboard.com>
- <20261214-lazy-cma-allocation-v2-1-699b2f27708e@ideasonboard.com>
+ <20261214-lazy-cma-allocation-v2-2-699b2f27708e@ideasonboard.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 13:16:33 +0000
-X-Stat-Signature: ah6pqbch14wyio7g5xbjqikgg71xgaf1
-X-Rspam-User:
-X-Rspamd-Queue-Id: 9D8ED10001E
-X-Rspamd-Server: rspam09
+Date: Tue, 15 Dec 2026 13:16:34 +0000
+X-Stat-Signature: 3q3p6pmg7yoajedkos53kity13pra41t
 X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797340595-649782
-X-HE-Meta: U2FsdGVkX1/vcWEZLFu1k0+j+oWrl2Se4mld4hXYrDzAHedIvpY9QZ5xKxuCmwCJTPg5fcN5E2SNlgF7foivLCqSgH/WM75VxJrMgcK3PDTJMpQI8r1xT/P1abw+qnX0H3+1W5uLwWo/l12AunLirBBMP9tF+ZJlZB6BlZa3sTB1TJ/6Az2GZGGNLxqlAg/vWXS1vo38FfR8mLMBSzjPUs+g4gzDdZLOB/fOT3i6X0/U3xrnnnCpHdVbwbzjVIgMu5pyLl/6jp6ZeJ+7FIleeW1IfAy1VqZ86shYDKXfiD0/FiR6kgg/m5Ph9EZQWbXDPcUQafH6aI5Cd5kgt4jwNGffQUkT3Vb74GTUzMaHFlL/juGDXBFacbwHXZiXM1EVlW82K1ZtQN0UxIsFKnneXWXje/frgZuGMyo+8R1A9aLESxhds53iS1vFAW+pQrLlqrKSMZylo2RrFgQPOtaEr/p7CQGa0fMeary22ddU/xpXPxQabAheTZwDwX7BlIVS5CX7kdyhr3rPPcXhp1LXRupw3SAWoTblVtHeKoBdD/aWA+MMpYqN05R8QMFR/H0c+85lupUP+EGS8kjh43R4FcsVOC3sZRif81peIZWv/qWUA0d/MqiVF46k+DG0SkZIEWBA+4wYEdqbFCFW5lt0N1M1NI33tYxXq4aLtVjRoeRvr5JoUkHbXEGNwXVVjfPTrz42yFeZ2aQIWvGRJYD6gfuMBzrl78s4n5+YfjkmP2ezk40pdatHQPdIoCQeJ+sx12h0CaAZMHOIMqyrQ2CdyczR84j0WPS64oGnyQ2N2wXOO4fr3i5LVPYdv9dEPBM/+tN+Azl0oT1M5FFzu079BsZIpl8rkNBFn5bCHXWRWCoYb3Yw4oBJWllDVxZg5EryPx79W77Entu0MW9F4jgXWMzv8WuEOoZ/OWLIvRjnvd0rT1x2+PLGrvOetyK+5eDL/1+XFKMHangyl9jQWXf
- Y7Vt59H1
- tIGrBYGNnOsWkfv1BiqgXSGZ+9ZXEQq61/Xs/HcyDFKHY6cp1fLPFyJUgPAwB/P00wa8/MRw3vu/NtrQqN1oZKIptTUbDNUCvDzUMelje6hiBi7iiTDVfHzypqgIrEtdhZf0JqgKflwEhqhr5E8BvQ/cPDYWG8DTpfQeNpgd9KMIIvNGylkp9wX5SZTmdu7oKRq2xxJyFjJa25m76LsizTZZyiiWkZsw3U1aroAxrW1x7DweMmenVqh8Zf0ciGqUlL1eiwedZrQRfNwmh13PS0HKxxetR9+vI5JmpjUPNjZf4dxx8GpOZ/ijpamfjr/Wk77vP7tcSvOszCUQCVFyi3T1awpWYo1llqY62rAeYyOjajv6/ITH71w65w8O4Kw4iEs+2EYMY0Sx7+9YnB8TFIe9P3pYdrSO7KBbGDYlC3beE3zymPPbuhbffqeVieEe9jvfPUrNwnJftWM8he4y6jnt0nfv0DScA2e7bwky9T2/+QHAOQUMyVthNvMOlhW8YalpmPP6DExNLL7sGn4zEfSPSPYIcqHuPfkXe21+W4PzhwTp5spEce37nLojQdyQDk2g6R0uuIIYB58gRcA33oaO0v+aqI8T4hlXXi9FjMSMUAAtIs7oZobsghmprghc8KA3R6cu/sZk/LjdOCH0esbrwUo2+dt1olVaNe9QTG6jd/J4uXliqxlYlCrpa9dVBkmHxjO7zuOkvavWz2VOIOHXYT2J+7FA1nLre64YalYWkyUsHI/GIZheE/JXbC9FdYhJ2uDO5WQO96pb2XWGqSxHLoUtcc3vJ8NWnOKK3+lAf9ia1CzvN8uPD5MTNSHtf6CIqmCmvkhgr18hxoV4UveeR4nxfY1OjVJfyc535DK9tkmU8411uNlR2/wS/mODfQEBz
+X-Rspam-User:
+X-Rspamd-Queue-Id: 9558F1C001E
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1797340596-341287
+X-HE-Meta: U2FsdGVkX19nM5iKT6z0ILr8678MlmsG0xoLNFfYUYER1yFbBnspydR6NDS7SAi6SYkBElaVgtmxjU87jQbLMxkSRZZ+JV8ecXAzlQepeXCLCkY4X1FO01KqWhmSqr829A5t6BXx27RUuSluA/xBMGwN2nL55V+SjnkaV1eSkbyFrpJy16pz2JlE3Ry10yNKaN7rUKHi7JmetSlcKpH/0Unf4+rk8BmDZREPJNS82bqMOJ1o92XeaTfzukMWlrWTCFnVC9dmrTzkb7Ve4hyI51SUExfAGueAvXBu5cf9BRAhKXaCsAr4PR3eSDEwQjfGJgL3pLVRRS6XmAh+zC8stpPVftLDRD5T30i7COiqLUZU2qmi7AW8O0brdpfQ+fqaqy5fu82ZT9hAMeUxuNjG/eBA1232l+7hXBvHjzxM04JvEA7DkMvbNgc4kJSFSJ5I7SXDk3dwkfq3u/OE3UE0Mxdx/iCPWKvkr+gI4n5+fA5QAEV6GX1IPRT2hz2ZcVxyKfDw6irfY+0QUXBRTf0YQ/fDxA7lq9JWgGsb0q7/Ng/uqAOnYAU0cD2kid/YJkJQsBtSzdlXS+zNb+roi/gNxd0QhxrFlsD9ogxWaXjZV7F2m/N/7N2IsWNbdQiJaZwMHvOFAXKEZKXmYmEMhRlaWdNGah38cZioBrQ3gqOKMY0vpbc+S/xxFIwcJQbnwSwyfMRoP05dkVIqjQV1BrAPZpRUdna3cU6gJVhpmR+hAzGHQgY5gOBsb3mZc7KssEqUlOIuGUQD9OxY2Ms5S4sf6O8mav6v0rAouJE1wpSA6RL6fnKNx63N7eolUdBpDaVfwwjpFY6k0DdmBmpOKZMhVJTVsdiDqhrsGWJ1XOqjOkZaLrPzzNTlGb6CRg4e4bRCbvmCHP+d6Ez6mWRbRud6AVXq7sEWIiWkZhnNTjxyOJg+7u+CZn/KvEbJ7h8iD73FqmWgcN87BZO/05luqvA
+ wM+2+66c
+ Ok2dDN2EG5/kEaH69x9W3XGApw3ru2PyWorbnConm3hDLr3i1G6cLXUUfa5Pau36mchsADBVCjn1B7XMoEsIHcfNTOtBGAkdYEoNpw7a0nKAf18zN8+7hcXKoSjDEXvseGK9PQ87382hGcR+uSLfshaZG4xEIG+eglhKMSqLHazJe/ZXtK75gpBG0dV8UveEybk+CwH0hi0477aQ7aaEHMiLreeXFqPfZy0AKiStA/JmKF/2KRSOYpDIvwGeIwSF/rek3LiTAsOKcPj7tbavJStvL+2pMIGUHfu6STUH9n1XCMF+M3oYZKCGI3cAiqBE8oC/phGNm7VDf7n3qOIcqOlsYb7/6kMrCkctAR2quA4mMMGt9WcSkCs8jWx14u4XnG1khCzD24vRWEk13IxL4YL4mnOImxlvM8MQFMGa4NwVxH2v/8k9A8iAxtVihi20u6PpuwfjxjQ7+w3U78PwIJAs/JZs+sWpmUNdQD+K8wQOJpVeZcILkJOegJkP/S7Ash8+6blbZgEbRIIJ9/+bPTvSDZV2oZmomJsDdMLsSQnNhZONWXv+qwNIFd5sHFlEv69IlN6RW0aUM8d/WJlk9QPycQWcKKuqmIqB7wZAxSS6JfTQToBeGmA5CWYAYKDDtJ1Z34TXcG8haUixRCV/f6goBVrZkLSJGGDfgT0jq+XKr5zX+FIiM4h0hZlFRZ52zD/Qt6N5lsLQ5/0/ZJl3ohkbM33BMHbK57UOCzWZzDz/1Q6+DOT44/7hL7/rhF0OmkuDQYXCONZpwaAdPYwZrBZM4VN6dpp/ute8swaWinSBKW1pyZOmJI0G8kh6gBw8ITpTrWlERxSVtn87/fkuTSGJyXEjnHAJ1DbhF
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -101,127 +101,192 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] mm: ACR_FLAGS_LAZY still drains all PCPs and isolates blocks
-  on busy misses
+Thank you for your contribution! Sashiko AI review found 7 potential
+issues to consider:
+- [High] mm: cma: lazy pass in cma_range_alloc() thrashes isolation and
+  PCP drains
+- [Medium] mm: cma: lazy pass in cma_range_alloc() breaks packing and
+  fragments CMA
+- [Medium] mm: cma: per-range fallback in cma_range_alloc() migrates
+  before later ranges
+- [Medium] mm: cma: lazy pass in cma_range_alloc() ignores
+  fatal_signal_pending()
+- [Medium] mm: cma: lazy-pass bitmap reservations cause spurious
+  concurrent failures
+- [Low] mm: cma: cma_range_alloc() retries pass 2 after bitmap or
+  capacity early exits
+- [Low] mm: cma: __cma_range_alloc() emits cma_alloc_busy_retry on
+  lazy-pass skips
 --
 
-commit 81b79a6e74a503d8fad970c24d4d3b00f9225b6c
+commit fd604ff19dc47b50d68a3c41d5b9cb3ee1d6f599
 Author: Daniel Scally <dan.scally@ideasonboard.com>
 
-mm: page_alloc: Add a "lazy" flag and use it to skip page migration
+mm: cma: Pass ACR_FLAGS_LAZY to alloc_contig_frozen_range()
 
-This commit adds the ACR_FLAGS_LAZY flag and skips
-__alloc_contig_migrate_range() and replace_free_hugepage_folios() in
-alloc_contig_frozen_range_noprof() when it is set.
+This commit splits cma_range_alloc() into a two-pass loop over
+__cma_range_alloc(), first trying alloc_contig_frozen_range() with
+ACR_FLAGS_LAZY and falling back to a second pass without the flag on
+-EBUSY.
 
-> diff --git a/include/linux/gfp.h b/include/linux/gfp.h
-> index 63a7654c725fc..b0d53ad7885ec 100644
-> --- a/include/linux/gfp.h
-> +++ b/include/linux/gfp.h
-> @@ -386,6 +386,7 @@ extern gfp_t vma_thp_gfp_mask(struct vm_area_struct *=
-vma);
->  typedef unsigned int __bitwise acr_flags_t;
->  #define ACR_FLAGS_NONE ((__force acr_flags_t)0) // ordinary allocation r=
-equest
->  #define ACR_FLAGS_CMA ((__force acr_flags_t)BIT(0)) // allocate for CMA
-> +#define ACR_FLAGS_LAZY ((__force acr_flags_t)BIT(1)) // take the lazy pa=
-th
-> diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-> index aa1ed599c7c6b..f62480b0faaa9 100644
-> --- a/mm/page_alloc.c
-> +++ b/mm/page_alloc.c
-> @@ -7407,30 +7407,32 @@ int alloc_contig_frozen_range_noprof(unsigned lon=
-g start, unsigned long end,
+> diff --git a/mm/cma.c b/mm/cma.c
+> index de35cfc023404..596ae03d05e02 100644
+> --- a/mm/cma.c
+> +++ b/mm/cma.c
+
+[ ... ]
+
+> @@ -771,7 +772,7 @@ static int cma_range_alloc(struct cma *cma, struct cm=
+a_memrange *cmr,
+>  		spin_unlock_irq(&cma->lock);
 > =20
->  	drain_all_pages(cc.zone);
-> =20
-> -	/*
-> -	 * In case of -EBUSY, we'd like to know which page causes problem.
-> -	 * So, just fall through. test_pages_isolated() has a tracepoint
-> -	 * which will report the busy page.
-> -	 *
-> -	 * It is possible that busy pages could become available before
-> -	 * the call to test_pages_isolated, and the range will actually be
-> -	 * allocated.  So, if we fall through be sure to clear ret so that
-> -	 * -EBUSY is not accidentally used or returned to caller.
-> -	 */
-> -	ret =3D __alloc_contig_migrate_range(&cc, start, end);
-> -	if (ret && ret !=3D -EBUSY)
-> -		goto done;
-> -
-> -	/*
-> -	 * When in-use hugetlb pages are migrated, they may simply be released
-> -	 * back into the free hugepage pool instead of being returned to the
-> -	 * buddy system.  After the migration of in-use huge pages is completed,
-> -	 * we will invoke replace_free_hugepage_folios() to ensure that these
-> -	 * hugepages are properly released to the buddy system.
-> -	 */
-> -	ret =3D replace_free_hugepage_folios(start, end);
-> -	if (ret)
-> -		goto done;
-> +	if (!(alloc_flags & ACR_FLAGS_LAZY)) {
-> +		/*
-> +		 * In case of -EBUSY, we'd like to know which page causes problem.
-> +		 * So, just fall through. test_pages_isolated() has a tracepoint
-> +		 * which will report the busy page.
-> +		 *
-> +		 * It is possible that busy pages could become available before
-> +		 * the call to test_pages_isolated, and the range will actually
-> +		 * be allocated.  So, if we fall through be sure to clear ret so
-> +		 * that -EBUSY is not accidentally used or returned to caller.
-> +		 */
-> +		ret =3D __alloc_contig_migrate_range(&cc, start, end);
-> +		if (ret && ret !=3D -EBUSY)
-> +			goto done;
-> +		/*
-> +		 * When in-use hugetlb pages are migrated, they may simply be
-> +		 * released back into the free hugepage pool instead of being
-> +		 * returned to the buddy system.  After the migration of in-use
-> +		 * huge pages is completed, we will invoke
-> +		 * replace_free_hugepage_folios() to ensure that these hugepages
-> +		 * are properly released to the buddy system.
-> +		 */
-> +		ret =3D replace_free_hugepage_folios(start, end);
-> +		if (ret)
-> +			goto done;
-> +	}
+>  		mutex_lock(&cma->alloc_mutex);
+> -		ret =3D alloc_contig_frozen_range(pfn, pfn + count, ACR_FLAGS_CMA, gfp=
+);
+> +		ret =3D alloc_contig_frozen_range(pfn, pfn + count, alloc_flags, gfp);
+>  		mutex_unlock(&cma->alloc_mutex);
+>  		if (!ret)
+>  			break;
+
+[Severity: Low]
+Will __cma_range_alloc() now emit spurious trace_cma_alloc_busy_retry()
+events and pr_debug() messages on every lazy-pass skip?
+
+Previously these only fired after migration failed on a candidate range.
+Because TRACE_EVENT(cma_alloc_busy_retry) has no flag indicating a lazy
+pass, tracing tools cannot tell expected lazy skips on movable pages apart
+from real post-migration contention or pinned-page failures.
 
 [Severity: Medium]
-Does skipping only __alloc_contig_migrate_range() and
-replace_free_hugepage_folios() defeat the fast-failure goal of
-ACR_FLAGS_LAZY on busy ranges?
+Can a fatally signaled task now scan the entire CMA range before exiting
+with -EINTR?
 
-Before checking whether pages in the range are free,
-alloc_contig_frozen_range_noprof() still calls start_isolate_page_range()
-and undo_isolate_page_range(), taking zone->lock with IRQs disabled to
-move buddy pages in and out of MIGRATE_ISOLATE.
+Previously every candidate entered __alloc_contig_migrate_range(), which
+checks fatal_signal_pending(current) and returns -EINTR so the loop breaks
+at "if (ret !=3D -EBUSY)".  With ACR_FLAGS_LAZY, migration is skipped, and
+even if isolate_freepages_range() aborts on a fatal signal,
+alloc_contig_frozen_range_noprof() converts that failure to -EBUSY.
 
-It also calls drain_all_pages(), which blocks on pcpu_drain_mutex and
-drains every online CPU's PCP caches for the zone, and
-test_pages_isolated(), which flushes free_hpage_work via
-wait_for_freed_hugetlb_folios() and fires trace_test_pages_isolated().
+A killed task will therefore loop through every remaining aligned slot in
+Pass 1, repeating pageblock isolation and drain_all_pages(), before Pass 2
+finally returns -EINTR.  Checking fatal_signal_pending(current) in
+__cma_range_alloc() or alloc_contig_frozen_range_noprof() would preserve
+prompt termination.
 
-On a busy range, a caller that retries without ACR_FLAGS_LAZY pays twice
-for this zone-wide work.  A caller scanning multiple busy candidate ranges
-in a populated CMA pool repeats the isolation, all-CPU PCP drains, and
-hugetlb flushes on every failed probe before falling back to migration.
+[ ... ]
+
+> +static int cma_range_alloc(struct cma *cma, struct cma_memrange *cmr,
+> +			   unsigned long count, unsigned int align,
+> +			   struct page **pagep, gfp_t gfp)
+> +{
+> +	int ret;
+> +
+> +	ret =3D __cma_range_alloc(cma, cmr, count, align, pagep, gfp,
+> +				ACR_FLAGS_CMA | ACR_FLAGS_LAZY);
+
+[Severity: High]
+Won't running a full-range ACR_FLAGS_LAZY scan severely amplify latency
+and thrash per-CPU page lists on busy CMA pools?
+
+alloc_contig_frozen_range_noprof() only checks ACR_FLAGS_LAZY after
+start_isolate_page_range() and drain_all_pages(cc.zone), and still runs
+test_pages_isolated() (which flushes free_hpage_work and takes zone->lock)
+and undo_isolate_page_range().
+
+When scattered movable pages leave no completely empty window,
+__cma_range_alloc() advances by mask + 1 (down to 1 page for small
+allocations, or capped at CONFIG_CMA_ALIGNMENT for large ones, overlapping
+the same busy pages).  A single allocation can then trigger thousands of
+isolation/unisolation cycles and all-CPU PCP drains under cma->alloc_mutex
+and global pcpu_drain_mutex before still falling back to Pass 2.
+
+[Severity: Medium]
+Does the lazy pass break lowest-PFN packing and fragment the CMA range?
+
+Previously cma_range_alloc() migrated movable pages out of the lowest
+aligned slot, keeping long-lived non-movable CMA allocations packed at the
+start of the range.  With ACR_FLAGS_LAZY skipping migration, any movable
+page in lower slots returns -EBUSY and pushes small CMA allocations into
+empty gaps at higher offsets.
+
+Because those allocations stay non-movable in cmr->bitmap until
+cma_release(), later large contiguous cma_alloc() calls can fail with
+-EBUSY despite ample free CMA memory.
 
 Checking whether the isolated range is already free before calling
-__alloc_contig_migrate_range() would avoid tearing down isolation on a
-single-range retry, while multi-range callers would need busy ranges
-rejected before pageblock isolation and PCP draining.
+__alloc_contig_migrate_range() (or deferring lru_cache_disable() until an
+in-use page is found) would avoid the penalty in a single pass.
 
-Separately, ACR_FLAGS_LAZY only says "take the lazy path" and its retry
-contract is undocumented on alloc_contig_frozen_range() and
-alloc_contig_range().
+[Severity: Medium]
+Can speculative bitmap reservations during Pass 1 cause concurrent large
+CMA allocations to fail spuriously?
 
-The inline comments in alloc_contig_frozen_range_noprof() also still state
-that migration ran and all pages in [start, end) are free, which is no
-longer true when ACR_FLAGS_LAZY is set.
+In a 64 MiB CMA range occupied by movable pages, a small 4 MiB allocator
+sweeping Pass 1 temporarily marks a mid-range slot under cma->lock and
+sleeps in alloc_contig_frozen_range().  A concurrent 36 MiB caller only
+takes cma->lock to scan cmr->bitmap without waiting on cma->alloc_mutex:
+
+CPU0 (4 MiB alloc)                  CPU1 (36 MiB alloc)
+__cma_range_alloc(LAZY)
+  ... fails lower slots ...
+  spin_lock_irq(&cma->lock)
+  bitmap_set(28..32 MiB)
+  spin_unlock_irq(&cma->lock)
+  mutex_lock(&cma->alloc_mutex)
+  alloc_contig_frozen_range(LAZY)
+    drain_all_pages() ... sleeps
+                                    __cma_range_alloc(LAZY)
+                                      spin_lock_irq(&cma->lock)
+                                      bitmap_find_next_zero_area_off()
+                                        /* split into 28 & 32 MiB */
+                                      spin_unlock_irq(&cma->lock)
+                                      return -EBUSY
+                                    __cma_range_alloc(ACR_FLAGS_CMA)
+                                      spin_lock_irq(&cma->lock)
+                                      bitmap_find_next_zero_area_off()
+                                        /* still split */
+                                      spin_unlock_irq(&cma->lock)
+                                      return -EBUSY  <-- spurious NULL
+
+CPU1 fails both passes and returns NULL even though no pages are pinned
+and 60 MiB of contiguous migratable space remains once CPU0's Pass 2
+allocates at offset 0.
+
+> +	if (ret =3D=3D -EBUSY)
+> +		ret =3D __cma_range_alloc(cma, cmr, count, align, pagep, gfp,
+> +					ACR_FLAGS_CMA);
+> +
+> +	return ret;
+> +}
+
+[Severity: Medium]
+Should the two-pass retry live in __cma_alloc_frozen() instead of
+cma_range_alloc() for multi-range CMA areas?
+
+__cma_alloc_frozen() loops over cma->nranges and stops at the first
+successful range.  On multi-range pools such as hugetlb_cma_reserve(),
+movable pages in ranges[0] cause cma_range_alloc() to escalate immediately
+to migration on ranges[0] before trying ACR_FLAGS_LAZY on later ranges
+that may already have free contiguous blocks.
+
+Running the lazy pass across all ranges first, like
+alloc_contig_frozen_pages_noprof() does across zones, would avoid
+unnecessary migration.
+
+[Severity: Low]
+Does this unconditionally run Pass 2 even when Pass 1 never called
+alloc_contig_frozen_range()?
+
+__cma_range_alloc() initializes ret to -EBUSY and returns it on early
+exits (such as bitmap_count > bitmap_maxno, count > cma->available_count,
+no aligned free slot in cmr->bitmap, or !page_range_contiguous()).
+Clearing ACR_FLAGS_LAZY cannot fix any of those, so Pass 2 redundantly
+retakes cma->lock and rescans cmr->bitmap.
+
+Tracking whether alloc_contig_frozen_range() actually returned -EBUSY
+would avoid the redundant pass.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-lazy-cma-a=
-llocation-v2-0-699b2f27708e@ideasonboard.com?part=3D1
+llocation-v2-0-699b2f27708e@ideasonboard.com?part=3D2
 
