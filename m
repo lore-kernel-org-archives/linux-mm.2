@@ -1,147 +1,118 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id DAED8606A31F
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 07:37:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EA8B8606A31F
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 07:37:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rKuWu6qr
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rkq+Itpl
 Received: by kanga.kvack.org (Postfix)
-	id A969E6B05B2; Tue, 15 Dec 2026 02:37:12 -0500 (EST)
+	id 4000B6B05B3; Tue, 15 Dec 2026 02:37:13 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A186C6B05B3; Tue, 15 Dec 2026 02:37:12 -0500 (EST)
+	id 3AF116B05B4; Tue, 15 Dec 2026 02:37:13 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 8E0016B05B4; Tue, 15 Dec 2026 02:37:12 -0500 (EST)
+	id 278BA6B05B5; Tue, 15 Dec 2026 02:37:13 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id A70336B05B2
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 02:37:11 -0500 (EST)
-Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 335C11C3F6E
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 07:37:11 +0000 (UTC)
-X-FDA: 85545411462.09.0B799A4
-Received: from mta1.migadu.com (out-65.mta1.migadu.com [95.215.58.65])
-	by imf03.hostedemail.com (Postfix) with ESMTP id 6D4C92000E
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 07:37:07 +0000 (UTC)
-Authentication-Results: imf03.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=rKuWu6qr;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf03.hostedemail.com: domain of chengming.zhou@linux.dev designates 95.215.58.65 as permitted sender) smtp.mailfrom=chengming.zhou@linux.dev
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id A60736B05B4
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 02:37:12 -0500 (EST)
+Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id A7D8FA8EA7
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 07:37:10 +0000 (UTC)
+X-FDA: 85545411420.13.EEDA7C5
+Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
+	by imf23.hostedemail.com (Postfix) with ESMTP id E5DF0140010
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 07:37:08 +0000 (UTC)
+Authentication-Results: imf23.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=rkq+Itpl;
+	spf=pass (imf23.hostedemail.com: domain of xavier.qyxia@gmail.com designates 209.85.214.172 as permitted sender) smtp.mailfrom=xavier.qyxia@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
 	t=1797320229;
-	b=wehAjs6WoxDziqYIVFI2GB3jk0w6klEQBd99aV6664b8VKH9sFD1JRihtT9Lh20BuE4eX/
-	ESQg5CTLJEQTBtNXhaejP+b/5rDWrTi9sVmfMUK4KLplcJIjSxaMxVx+lv0dsKdq59u6Ia
-	vrkiq8qFQBRGJNRxA9DELDyvXCkcv2U=
+	b=YuRNdYvPhVBpILxOIR5wnaeGBpxKOSe9kQ/TP72Bu/2UAeckGUW8aoZsDtPZZRHMXZGYOT
+	vbo56VR1qBrAFmLrTLGxgI+FWdY6a8+bKUC+3JiZG5FJ81VX6dURHvVO7P2POPG9EVq4NU
+	7Rj/aRDpJq69XpI3nAcZUqNRFXzGj4Q=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
 	s=arc-20220608; t=1797320229;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=EeZisldwhYoss0+PggeVAVy+Zdebhcd4OhROxHYb8CE=;
-	b=esVKfvAHSh1apfd5YptcifpNdbI3udqV+jzaY7cfBh/LSr1bVqvn8srOpyM8cTsT3aNU1q
-	cW49DTKETwDdDwFiCrpoEBe+SjvDGcuCdvZYgQuKT8oCJyZ+mM27MGYwXeLQ6WWk2xnk5s
-	jCDOILb+rZEVfvbX57MvOze1Dca/+BU=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=+FIO38tPUnTY1bMXWkt3wY1YhnGwNwg5VhRHBgoa6aY=;
+	b=crymKO1cs0VEmmpYHbag7ndK7PiSTGHfOkSFW35Yy+tdZoLSmd5jL01K8likVYmH1X+ncP
+	Z7noPERSjUjnxjLZ0ZZ2vEkP2z0d8MMbzqmw13WRXGozWPzY0A4j7gQ3x0mc1BZokTYX55
+	wnjsdIqsGK5Yh2bxy52I9PXDTX7ig10=
 ARC-Authentication-Results: i=1;
-	imf03.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=rKuWu6qr;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf03.hostedemail.com: domain of chengming.zhou@linux.dev designates 95.215.58.65 as permitted sender) smtp.mailfrom=chengming.zhou@linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=EeZisldwhYoss0+PggeVAVy+Zdebhcd4OhROxHYb8CE=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797320224; v=1; x=1797925024;
- b=rKuWu6qr1LS7ZE9UrKqmNxeLoEiZ8/BMpK18or6BuAhBVHlhUqGR+uZvrWCZ2KR+oYZNuswk
- 7sfEmcV/QYEUcdJWipKGyiLlc072hsBeDyKf+2SwY2IDubVpAr+SDurp53JJRcIscEg8aHO+ain
- kzQSRFIMXfY/EK8jSYCtyMyM=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id b486e5f1a46399d5;
-	Tue, 15 Dec 2026 07:37:03 +0000
-X-Mizu-Trace-ID: b486e5f1a46399d5
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=utf-8
+	imf23.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=rkq+Itpl;
+	spf=pass (imf23.hostedemail.com: domain of xavier.qyxia@gmail.com designates 209.85.214.172 as permitted sender) smtp.mailfrom=xavier.qyxia@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f04e3bf46dso3739055ad.2
+        for <linux-mm@kvack.org>; Mon, 14 Dec 2026 23:37:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797320228; x=1797925028; darn=kvack.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+FIO38tPUnTY1bMXWkt3wY1YhnGwNwg5VhRHBgoa6aY=;
+        b=rkq+Itpl3P7czXLbRHOs82upIz7qEl2f/KG3JsceyBdjzqksytCCommpztR8UBsz9Y
+         HuQpnwu2RrKYvwBcVrV+ClP9j/1wYi0yBL3sTzbdPaCSw8xGg3ssresrXl3tPhdzpMqc
+         rp6rZYIdBUgnj4RZmZAtgyDxS37Ibbel+FJxYN5/hbs9349jaoHUxTiTmo7tz01ffzL0
+         c8t2f5FiiVzg2w/dyFczKKfFAdw6RQ+kOxoE2lYx8LsZHQb6gjbC3vDjXqqz/SQllYZj
+         IMXRaOyyw8RIfcfm5Z/zqD5gXZ4J0n+el9RR5U15rv1HuzzAWGfMJVeFUtRcvV9bwRQ1
+         iIew==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797320228; x=1797925028;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+FIO38tPUnTY1bMXWkt3wY1YhnGwNwg5VhRHBgoa6aY=;
+        b=BNvFbDp+GGKjPzPkTeARilz22QItRr+baAwN0XtD3wmfSay2KYfWtsQe5GsjMGMYEr
+         gEObo8WX+njL3rapAMPM/J33lQZLx1ZCAY7EnV9r0QPdpBHct91an0iCZXXkk7WW9u9u
+         v/JkoMy0D615r+es5tdKLHHi3Tv/VQtBG+kuIVFzsiagL2J/QM7pO1dG5gxVTkDHBK1/
+         cbRcZTWI39cPkxfWq594z+onvbBfCO3X1OWC7H/Uo4hZa8dlZno6Rp/ujSBQHdgVIrt7
+         TrfFMbar6Yl79hNNw5HF9m9JpehmoIQQQLPEbUuVewQnVqX2sRN0FZofiggypLgsiZYz
+         Syfw==
+X-Forwarded-Encrypted: i=1; AL+hErEHziqqweydqja1NneOUVjEbukzSJYdDYvk94fQyLT7g1g2jQUo/s1mybi2KCIdi4fUV+1HLu2e+w==@kvack.org
+X-Gm-Message-State: AB4q+uHQWk1ErlR3FzBjUUj+E43JDNQkUSO7gnLdHfJfTu+KPZh++Xio
+	Vv7Il5Tz27mhc4AmCLOQsS7+DbW1JC3lsNb5kco/D/Ho4rTtCJTr/LT9yjVqUep/
+X-Gm-Gg: AZFdTZeL8SgpcyOSe7bluOZ0kxUp8orlQ9NWnz/MgsyFJra2ZVLfh9vB2NLUEKzdXLX
+	qG2whetrotR301RuXW4jDL0bVOmmZXdSQg9tdomCxj3ZWaUuHZzN5aFrSXn3WxAC8nAzcy2C8ks
+	1IyiUK8sovogPO2EizkCG7C4jhxMR53u8nBWTAE6RSDseRPdtBhmySDvvUQU6J6yVxRtXUSqqNr
+	ChWGeSXOYZKmts1neCfB/CbUJnWrTqRcgcpOSunw0iLZxqoEprfF2Y3vp3FX3buMPmg8FPY7YaD
+	T2Xfibjm7x7tWK2R8B67uEYiHQIY+wjgIToUz2UHiF5AOLvJ+Q/K/tGaBJp8FF/OEMt4BQ/DsLt
+	uLL532Pb13bb0mLAKFp+sM2PfQ/Elfsd2HbYy+20RRnSKasZKLagTyV2M1Qb1U8ZuKnkDDW2nz5
+	K2XVT/5udIVql4wz+DLQqCNwi5uGEY3EeeinYqdjhBzRxDHefN94lWbakpNu0EDd5aeMF2kgXAi
+	WXNRhkB3WCDkCFEwrsOJMSzABBCXaju2pOaykZbbkFXspxBQa3HLgDHNI6V8w7xuXHSJkbKHB50
+	9nSjICxPwpBxWksqCb0XbGl9k/BFMWfw2Dy3jiTDhoSubNIw8QFsGJoj/5lzcR2irQ==
+X-Received: by 2002:a17:902:fd85:b0:2f0:2a4b:8f82 with SMTP id d9443c01a7336-2f4a9516d5amr71068765ad.32.1797320227723;
+        Mon, 14 Dec 2026 23:37:07 -0800 (PST)
+Received: from szth-acg-baixin10897724.szth.baidu.com ([120.72.52.138])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509b9f049sm10782135ad.47.2026.12.14.23.37.05
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 23:37:07 -0800 (PST)
+From: Xavier Xia <xavier.qyxia@gmail.com>
+To: vbabka@kernel.org
+Cc: hannes@cmpxchg.org,
+	zhujun2@cmss.chinamobile.com,
+	linux-mm@kvack.org
+Subject: [PATCH] tools/mm: page_owner_sort: report input read errors
+Date: Tue, 15 Dec 2026 15:34:03 +0800
+Message-ID: <20261215073403.3376995-1-xavier.qyxia@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.100.1.1.12\))
-Subject: Re: [PATCH v2 09/13] MAINTAINERS: remove inactive zswap reviewer
-From: Chengming Zhou <chengming.zhou@linux.dev>
-In-Reply-To: <ayAS-KtHz67wcL-3@gremlin>
-Date: Tue, 15 Dec 2026 15:36:37 +0800
-Cc: Johannes Weiner <hannes@cmpxchg.org>,
- Andrew Morton <akpm@linux-foundation.org>,
- Miaohe Lin <linmiaohe@huawei.com>,
- Naoya Horiguchi <nao.horiguchi@gmail.com>,
- Mike Rapoport <rppt@kernel.org>,
- Pasha Tatashin <pasha.tatashin@soleen.com>,
- Pratyush Yadav <pratyush@kernel.org>,
- Alexander Graf <graf@amazon.com>,
- David Hildenbrand <david@kernel.org>,
- John Hubbard <jhubbard@nvidia.com>,
- Peter Xu <peterx@redhat.com>,
- Xu Xin <xu.xin@linux.dev>,
- Kairui Song <kasong@tencent.com>,
- Barry Song <baohua@kernel.org>,
- Qi Zheng <qi.zheng@linux.dev>,
- Shakeel Butt <shakeel.butt@linux.dev>,
- Axel Rasmussen <axelrasmussen@google.com>,
- Yuanchu Xie <yuanchu@google.com>,
- Wei Xu <weixugc@google.com>,
- Baoquan He <baoquan.he@linux.dev>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- Zi Yan <ziy@nvidia.com>,
- Matthew Brost <matthew.brost@intel.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>,
- Byungchul Park <byungchul@sk.com>,
- Gregory Price <gourry@gourry.net>,
- Ying Huang <ying.huang@linux.alibaba.com>,
- Alistair Popple <apopple@nvidia.com>,
- Michal Hocko <mhocko@kernel.org>,
- David Rientjes <rientjes@google.com>,
- Vlastimil Babka <vbabka@kernel.org>,
- Harry Yoo <harry@kernel.org>,
- Hao Li <hao.li@linux.dev>,
- Christoph Lameter <cl@gentwo.org>,
- Roman Gushchin <roman.gushchin@linux.dev>,
- Chris Li <chrisl@kernel.org>,
- Nhat Pham <nphamcs@gmail.com>,
- Youngjun Park <youngjun.park@lge.com>,
- "Liam R. Howlett" <liam@infradead.org>,
- Nico Pache <nico.pache@linux.dev>,
- Ryan Roberts <ryan.roberts@arm.com>,
- Dev Jain <dev.jain@arm.com>,
- Lance Yang <lance.yang@linux.dev>,
- Usama Arif <usama.arif@linux.dev>,
- Kiryl Shutsemau <kas@kernel.org>,
- Dennis Zhou <dennis@kernel.org>,
- Tejun Heo <tj@kernel.org>,
- Yosry Ahmed <yosry@kernel.org>,
- Muchun Song <muchun.song@linux.dev>,
- Suren Baghdasaryan <surenb@google.com>,
- Pedro Falcato <pfalcato@suse.de>,
- Jann Horn <jannh@google.com>,
- Rik van Riel <riel@surriel.com>,
- Jason Gunthorpe <jgg@ziepe.ca>,
- linux-mm@kvack.org,
- linux-kernel@vger.kernel.org
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <7C282A0F-7BD3-48E8-B166-8554BFAE7FC7@linux.dev>
-References: <20261214-cleanup-inactive-mm-maintainers-v2-0-01225afefe67@kernel.org>
- <20261214-cleanup-inactive-mm-maintainers-v2-9-01225afefe67@kernel.org>
- <ayAC7-5MFPK4wEyk@cmpxchg.org> <ayAS-KtHz67wcL-3@gremlin>
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-X-Mailer: Apple Mail (2.3901.100.1.1.12)
-X-Rspamd-Server: rspam04
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Stat-Signature: refnap3d1jj3hcdqqyxsa9p9cndr434e
 X-Rspam-User:
-X-Rspamd-Queue-Id: 6D4C92000E
-X-Stat-Signature: 53ancrw1wk3nepoakfe6ohwqo5heygki
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797320227-823119
-X-HE-Meta: U2FsdGVkX1/nyP5M6H4ilCjIBEGgDl41KygowLd8J+su+b2i8kPzGzfe3bH2dzr+P1bYMBUyCyIZganFYkoiU22UgYn0/D94fsPtBeEzaH9a7GH6s5fGnfwGGMzLMnR5/FF97g2aXKWrSH+3+zjrDIYMB/M4uVaPO1+dQaWT6pV7JMNVxvvaNcwcnpGUVzGfRsV+eGerEj1kT3ki59hJlToeY/CKzj2zNmne8tdcmu1kW0WJVLCpdkRn2OFM4Jh/rDqzQKnm3p8cMxPsZ6wwShGd6RnjM798XizBGmo6MMa9oq8y5utWbySYZL7VDZn2hW+h3BRBxvIrdy0Y7YhdgtRND4vCsbWrAA/RZlNI8OSl0nggm5nS88Ls4OghdnfSYEk7mNZd3aCEbEEq8LzaxZy6aCwegsRCYiKRXeBHMcBnEeIa6H1kaXOsM3VzzWXnLYu2wPWdewt4XPPsrXtLhL+CeBKXSiAIBNyZUlD++2/mfhoZP5O0tHaul3/fBwcCyQxIJRChywZ2bSjxDks9HwOnhvxgUTjwMdGy8fyuNAvz19ym8pHG+544fBDxAQzDXuZBpwEGd0aT86ZF7ApzM+PGlswBXSWU97RaPBvYWPAx0HCB22bMe2ozlQvW8GiIMGHbe1yU0c2UiMcfvUjgPBDAwbRGQrdp7ceAJ13ay2GKTjPbiywN6XTexsRQNfu+LQIJYWi2XmqGAr8CZ/ZE2cKK1Ur5cOjUFXEGanDNhy8rE9f5Wkg6gtrOBtdoJ4HXylwlhCa8c7s6qdIBDHD1JnGLY0AmafSmswA8xaKHuK6p8IkdP5+HMH315BAF0JS7nmn6HJJ5Yhv/zPqOTC+oXdq4GRxZjfune3xyl12Nkwgib0M5AmOze4EqENq8xgo680HqQWoSwGPN8INj8g5o/kYDPD2M2hEJmtXh4lf84eoekCi8p+vEwra6tzNfagsY0nTELIeevL2tFyyzLvv
- kI4x0Drn
- +kpTtYfuf9L2+g2PPrEDRLbnL0E1fXCprF0AO6eaec+L40ZsRRNk96G6D95BtuGfOQErR8YeaqQXHV2JQOvgB8wgAQ8oUKLrDlHD84rYvfqfR3A4OPG1b8Tm6X3YW4KQj5101fb4qHM4iw4jKQlBVNgKWoDXJHBlrZfYmsk0N8engvnL+fudYy5CZGJoJL+/BhCxzURKtRq0imNHzb1My6JacGJNm8H1SzTlbN11XtivauNb3djG2g+mwvwo30AO0+jGCWEnios4uDiJLAkBCWWS7br6+gz0iSnKCxES8zeLBJji8gvdH6qkXVo52JhfVPvrMh3G7GyMtJlmuIWMk3Nb3Zb8BGAEFT1hB1ab05HXXN0iabdWnaiylmSCXcsFzgrVvHlUmWC6xVXnboTh55CPR6NRsKGlUIqkfw/T3KDUbuNnnY1fvxQHIIvn7U/fYpSOPibbkgd1ZQq81tdSRX/ii5ljxMlMTunefZwvirUJByAtFiHYNk9krVMYpBgsjwCBmZMx8Q3lU5nUI6iOL/AmNyLuJp16PjbMQ3wy9j7NRQtIA73s8S4MC8Y8Ax0x6X5Wu
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: E5DF0140010
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1797320228-464639
+X-HE-Meta: U2FsdGVkX1/ABmWQeE9kurPkRCfSIf9XScZsbmO/cewtQT0fMRPtLtYxbMZkKD3Batw526C0rpg51DlI18GIffniltAA0RUepuuBCYNoya9jwhvOsY7clVqTX+X05DFkxFyyFyG1U9lTSnECsx42xn4GtzyTnlhl816EKqBmQTLH8qvwr65Upv9lq0gZgGbYgDgg9qm4tkRFhQrObxPKxW9ZghwuiQwJ+xyrwyRzwXnofeysYUqrlU4iriXxtT1gGGfb0mL3UJQn6um829TepMlbWztESmbOrTlFAMmeqdzvwvT4W1LG6Rco+FpOCRZOnOWVOOiTlG0/yVGhoFcZS20PT/zQmxkvCafN/ARL+qPPhExxYtEsvlamtmDMpz25vDj3VCg1rVWQhBA6OIP2lIo8z7BKaePwOm1/sHz35wjlMJmm5PiKWAZ7cvagjs4Se0fPpRQyqT1CJANvYr0HlVS5lcsAKQ+A6AYpPOoaMF9fqhnQwGFqu8N6tL8zUyVwso33Oqq0oKk2LzKxVmn0tbOiLsVSN0Ik89vpCmgq0zSrsQtaG93ebZ+llFbEpXmVk5wufpBKZPLYtgJeDVJD0pwzY/MjiO/4/CCm3KXZ3kho7mo/+mI01dPeji4qm/zpma56kVkUzv6a6cKuF5OffaxCa3kUjn5E6oUSi5TZEi6XZHv33m3stwEhUBzVzCsA1axFNtGpRTD2q6wU+kQxrnbH3x/rPs9uhJ78aUgPFr5WbpJmosV4aAor4BvDtPc4hgAh0w7t4aLOR+WcQC+IRceLIaZB2HFnKffV1uqAjOybcBOxmXDKeShzY0HRtl2XMTWvdoIVJjsB/F4I91sBY6Fe8KpPThmJCBD8um1gnApFSlNwLhI+FWticW7S2t4kHhUuDs2R5lj2vEhGv6QdQz+DShZgcFuqqP5MhJ3IClw1b3psShKYRgK7GGJUaPLOM1CfYP3IasndOdA+EB1
+ sHtgWtaP
+ lQ/waA6HKortsmIvZ6i6m4LJ5JSqsxVZ7EKAGkplcP4sjRxMsxSQA9glMxJv1R0PaOUKZqja0cBFZHz08PPcRXvf4hrFdB0uV3fIRJ4PX92KncBsU2v85U2FMHqcMS0SGak/Yb1xNvadsp/eGyyE+y7/WXfWvKjRUbe9601xfxWedwJINq7ODpwkCeCrwWeqiqvGQ5rR1u4pvl2VOX4D/DeX7SAtNuCwS0xrzsGILSV5/uXxLKBBki/oxWqkn4lTeEwFXaDffLIjS3hpoke6iX29cAZmoJlvuTHHYgTWcXz91oa7NIAXEtEaJqCOZplxH5vIVmCCKYN2PvUQVenr3imVjQYA7cxgsCpzqP71Z0niyCFQKYnQIB/+/lAwHa3agMn31gl4zsDsBWsHX60Gd3f/VGLS8bUldIafqaFgKtMJO829EiEKNCmzYG5cba/vY/B8PJhR+Ng/ZtN10y+ayPI8jO6eJklFOliPqSzN0wlmtegWWlKEJ25l1Piq9tcXQy7NE9GRF+j4e+BHjCVtH3jfsSez7HX+NfBbbl1nVkMsiYICiNFJb7/XbDAiazMTAEL7tLTeRkecBdhZfsKBeG8+PBiyd8DwAFLhLo32Nxa/8wJgLWp367Uy6+JGg+RR13vHfSW5+r77JkThH97BCjDbrkfFcwS9WunystNM8NRSPPPQltUq3FMO207kQHi4jOhgVezifiw35Fhj1CMQGGAfXyw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -150,56 +121,52 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> On Dec 15, 2026, at 00:07, Lorenzo Stoakes (ARM) <ljs@kernel.org> =
-wrote:
->=20
-> On Mon, Dec 14, 2026 at 09:53:35AM -0500, Johannes Weiner wrote:
->> On Mon, Dec 14, 2026 at 10:13:17AM +0000, Lorenzo Stoakes (ARM) =
-wrote:
->>> Over the past 12 months 189 series touched the zswap entry, drawing =
-893
->>> replies.
->>>=20
->>> Chengming Zhou - 2 replies.
->>>=20
->>> Remove them as a reviewer.
->>>=20
->>> Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
->>=20
->> Chengming is very good. My understanding is that this is to prevent
->> the situation where people send patches that go unanswered. Since =
-that
->> is no risk here, I would prefer to keep him on for a bit longer.
->=20
-> To be clear, none of this is a judgement on people's suitability, it's =
-purely
-> about reflecting available bandwidth.
->=20
-> And while it is about ensuring MAINTAINERS is up to date, I think it's =
-only fair
-> to set expectations equally for everybody.
->=20
-> Obviously though, as mentioned in the v1 thread, this is all open to =
-discussion
-> in the community :)
->=20
-> Chengming - do you feel you're likely to have more bandwidth for zswap =
-moving
-> forwards? Do you feel this patch makes sense?
+The input loop stops when read_block() returns a negative value.
+main() then opens the report without checking whether the input stream
+failed. A read error after complete records can therefore produce a
+partial report with a successful exit status.
 
-Hi all,
+On Linux, pass a directory as input to reproduce the error:
 
-Thanks for the cleanup. I agree with removing my zswap reviewer entry =
-from MAINTAINERS.
+  tmp=$(mktemp -d) || exit 1
+  cc -O2 -Wall -Werror tools/mm/page_owner_sort.c \
+      -o "$tmp/page_owner_sort" || exit 1
+  mkdir "$tmp/input-dir" || exit 1
+  "$tmp/page_owner_sort" "$tmp/input-dir" "$tmp/report.txt"
+  printf 'exit=%s\n' "$?"
 
-My work has shifted to other priorities, and I no longer have the time =
-to review zswap patches.
-I=E2=80=99m so sorry I haven=E2=80=99t kept up with the mailing list for =
-so long and didn=E2=80=99t let you know sooner.
+The read fails with EISDIR, but the command creates an empty report
+and exits with status 0.
 
-Thanks to everyone in the zswap community for your support. I=E2=80=99ve =
-really enjoyed working with you.
+Check the input stream error indicator before opening the output.
+Report a failing read and exit with failure, leaving any existing
+output untouched. Preserve normal end-of-file handling.
 
-Best,
-Chengming Zhou=
+Verified on Linux that the reproducer exits with status 1 and leaves
+the report path untouched. Also injected an input error after the first
+complete record and checked that valid and empty inputs still produce
+the same reports.
+
+Assisted-by: Codex
+Signed-off-by: Xavier Xia <xavier.qyxia@gmail.com>
+---
+ tools/mm/page_owner_sort.c | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/tools/mm/page_owner_sort.c b/tools/mm/page_owner_sort.c
+index 89e59bcba270..d5db75df5c85 100644
+--- a/tools/mm/page_owner_sort.c
++++ b/tools/mm/page_owner_sort.c
+@@ -969,6 +969,11 @@
+ 			goto out_free;
+ 	}
+ 
++	if (ferror(fin)) {
++		perror("read input");
++		exit(EXIT_FAILURE);
++	}
++
+ 	fout = fopen(argv[optind + 1], "w");
+ 	if (!fout) {
+ 		usage();
 
