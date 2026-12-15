@@ -1,92 +1,92 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9B1A0606A31F
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 21:55:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C23C4606A31D
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 21:55:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MwXOHTIl
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pXHTtSzR
 Received: by kanga.kvack.org (Postfix)
-	id 20C226B05BD; Tue, 15 Dec 2026 16:54:26 -0500 (EST)
+	id A21766B05BF; Tue, 15 Dec 2026 16:54:28 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 16D936B05BF; Tue, 15 Dec 2026 16:54:26 -0500 (EST)
+	id 9D3286B05C0; Tue, 15 Dec 2026 16:54:28 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 083326B05C0; Tue, 15 Dec 2026 16:54:25 -0500 (EST)
+	id 8E7E16B05C1; Tue, 15 Dec 2026 16:54:28 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 0375E6B05BD
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 16:54:24 -0500 (EST)
-Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 738B01407A8
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 21:54:24 +0000 (UTC)
-X-FDA: 85547571648.16.592019E
-Received: from mail-oo1-f69.google.com (mail-oo1-f69.google.com [209.85.161.69])
-	by imf12.hostedemail.com (Postfix) with ESMTP id B38F140009
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 21:54:22 +0000 (UTC)
-Authentication-Results: imf12.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=MwXOHTIl;
-	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf12.hostedemail.com: domain of 3DbchawgKCGIDMATLACKGOOGLE.COMLINUX-MMKVACK.ORG@flex--dmatlack.bounces.google.com designates 209.85.161.69 as permitted sender) smtp.mailfrom=3DbchawgKCGIDMATLACKGOOGLE.COMLINUX-MMKVACK.ORG@flex--dmatlack.bounces.google.com
+	by kanga.kvack.org (Postfix) with ESMTP id 5632E6B05BF
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 16:54:28 -0500 (EST)
+Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id BB66DA841C
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 21:54:27 +0000 (UTC)
+X-FDA: 85547571774.24.C05F8AF
+Received: from mail-oo1-f71.google.com (mail-oo1-f71.google.com [209.85.161.71])
+	by imf21.hostedemail.com (Postfix) with ESMTP id 092E21C0013
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 21:54:25 +0000 (UTC)
+Authentication-Results: imf21.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=pXHTtSzR;
+	spf=pass (imf21.hostedemail.com: domain of 3ELchawgKCGUGPDWODFNJRRJOH.FRPOLQXa-PPNYDFN.RUJ@flex--dmatlack.bounces.google.com designates 209.85.161.71 as permitted sender) smtp.mailfrom=3ELchawgKCGUGPDWODFNJRRJOH.FRPOLQXa-PPNYDFN.RUJ@flex--dmatlack.bounces.google.com;
+	dmarc=pass (policy=reject) header.from=google.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797371662;
-	b=uK6EOj6J2QNKvYDSU8imOlXYp6VWni2V3TruQhma2+ySuJ07UF0ZamJkI1lXUMLBYbH/A9
-	ryfKkHI0yhO4vPTXlTzC5aSdViqKDLBpp1roeOVKNFBBXJw2OEAuvaeSQxt2d2y2lWvf3W
-	J0IUVq3bVLfUaQG8jCO+D71HE6ewCtI=
+	t=1797371666;
+	b=Kupf2imy3yS7qYh38efPs7ZcpWH1HEV5eN4vrwdTFG5dMFbo0zdEM67iFkQgKXsLOQkVX3
+	aNWnRwitHPLadkDJ9yS/wiiCC/uEH4W7LM13zU0VvmR8A8M2xg/o5e5yhicwuiK48EEChU
+	M9IHSXpBub692a90jJVpAmr1lQOF3vo=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797371662;
+	s=arc-20220608; t=1797371666;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=jHm5yScMt8qnlQ1N7dF9R1exHYDbO3WeX5sEEgjs62o=;
-	b=MMdhhIO7ywLxtHz3+eWbDzet0tXM5T7q8JxXhHOxJNeOMh5tHsBNFhrUcsPulAdwsxW7gI
-	x4IHbD2DEGhkV17htgom+J3o6yZJtLp0jcWKhjy0Y1GCLy0UkI9fGK0NVsZC1i8fRamdPL
-	RsK1a0wa4fwYoKQsKrDqMirDZ5tCViw=
+	bh=xfDZ0ScuUyJIciljXxFtcG3cywliyGc/U7Q9nFXeUEw=;
+	b=Lb8OhRh2Qrmv9dKKKWakEWr/CwqVGD3I1OFBhOACQmGMWMdM2ig5s8zILvm6VI3plHE4nj
+	LYZpXNymKCzGRsWoDsRzJ8b2lmdQEZb+0RDKWqTgMSEliGHElDUXJcZ72xh79Jypyzl1SM
+	IbyNMwW7ztHiO783xZPM+XDHBPewtww=
 ARC-Authentication-Results: i=1;
-	imf12.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=MwXOHTIl;
-	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf12.hostedemail.com: domain of 3DbchawgKCGIDMATLACKGOOGLE.COMLINUX-MMKVACK.ORG@flex--dmatlack.bounces.google.com designates 209.85.161.69 as permitted sender) smtp.mailfrom=3DbchawgKCGIDMATLACKGOOGLE.COMLINUX-MMKVACK.ORG@flex--dmatlack.bounces.google.com
-Received: by mail-oo1-f69.google.com with SMTP id 006d021491bc7-71dfa6a0734so732775eaf.3
-        for <linux-mm@kvack.org>; Tue, 15 Dec 2026 13:54:22 -0800 (PST)
+	imf21.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=pXHTtSzR;
+	spf=pass (imf21.hostedemail.com: domain of 3ELchawgKCGUGPDWODFNJRRJOH.FRPOLQXa-PPNYDFN.RUJ@flex--dmatlack.bounces.google.com designates 209.85.161.71 as permitted sender) smtp.mailfrom=3ELchawgKCGUGPDWODFNJRRJOH.FRPOLQXa-PPNYDFN.RUJ@flex--dmatlack.bounces.google.com;
+	dmarc=pass (policy=reject) header.from=google.com
+Received: by mail-oo1-f71.google.com with SMTP id 006d021491bc7-702889d6f22so720238eaf.3
+        for <linux-mm@kvack.org>; Tue, 15 Dec 2026 13:54:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797371662; x=1797976462; darn=kvack.org;
+        d=google.com; s=20260707; t=1797371665; x=1797976465; darn=kvack.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=jHm5yScMt8qnlQ1N7dF9R1exHYDbO3WeX5sEEgjs62o=;
-        b=MwXOHTIlo9IYHXJTI33CcMwqDz+IwGXxmCYuHeUMmTTCk9cJaGM2wtxNuKsOI5Kw9v
-         yiZPHvKCyDBPoc7uqGwMLAiO1cDKJTVuLqFNEPqXnjHaGtcqPrYeIBIPNtNYzImczI70
-         XSc+Z+LnPddxV1nOOUFzgdSmTGh12ZcY51Z/jvOE6UwiGuXnx1+vvlX48W70WFE84BwN
-         ELHRipXLNCZSP59wG3pzL3IUIsuTdYdwS3NIk+AE43Fwl56UaX4//UEVXK01isdjSEHH
-         s6cp2BhCd8ZJ+dDQcaHp4jR3G5pgpPczG9r4DiyVlbELKWi/Yek3Di+CtLjhTldXp4T4
-         rp5A==
+        bh=xfDZ0ScuUyJIciljXxFtcG3cywliyGc/U7Q9nFXeUEw=;
+        b=pXHTtSzRSqBfu5f4n0KHB/EdEm/NhWngxMHRXOIqwosmB7kpZgm4YOg626TdZbgglF
+         271S8Za7YajG+Wm3RWArOnj3NWi9pS7tcAn4cEXwTW5NM2U04JKcTBZI33Ya9QlgQdyG
+         eY0hArpl+6wCGPsxd3BvAYpy/fvS2rCiVo50VL3tD6xs97DRwoSdHT1tmmk+2omYoyFG
+         5qs2vK9+zp1tuqr/iUIQuFiycxNl/N7a3Q4WKJb1Diulsm7nTLc6Lxz+y3Hw1fH3RuP0
+         Lg7vL/6+1bEZUW8fcinqx2PpsbKSw0HzBJum77RhbZJAoG/46s5y0xHQNYz+nqj55w0U
+         IF7A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797371662; x=1797976462;
+        d=1e100.net; s=20260707; t=1797371665; x=1797976465;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=jHm5yScMt8qnlQ1N7dF9R1exHYDbO3WeX5sEEgjs62o=;
-        b=US+c2zRJSIGvZtPjj8zbRomGtg4VB//wiXvbsrcoJqgOjhVNdlleSzxIgqN7rhl/kC
-         MtXrYx27wbuvtMt+JSR6ohsu7VSgu+t1iXOcmvjO59x44kXzSMkFXZP5uFFOIc5lK+vL
-         c52fLq3obE4YaKnNHvol+97DG18Vz/kN8GnoAiy5psI80pOwJniMlfhpMGYpGSrW36b7
-         6oyAUooEvJELz4h/gSg9/np87wovGZUs3c6Ef32v3wxLf3RAafKc7EHqIZHkAuDyKRns
-         h1xk2puMQ9TIlPrtOCstcL0QPcO2D4UZWUNa1C/lFcUMN/xYV+NHnW1vmMVqRUBAjlsR
-         fgiA==
-X-Forwarded-Encrypted: i=1; AL+hErE/Ps8G1SOZN9i+I3xWSa6lQI1y5J0S1dVDvyQDvkHLIsQ4q+HX7P7c3vKaRdnJ9eiOLELIUNGDBg==@kvack.org
-X-Gm-Message-State: AB4q+uHYGSNpu7fVmgd34wlp7DZZpz6ii+0srYZA8kpdPlIjhVpAna8x
-	fMpp1HAo3MpSX1U0vkFKRHmx8Osu5RVShLtdt8lAcnGWrWpNlEKo/o29bNlwkceZdDx3znT/zQX
-	ZAToOsSjqDmxBkQ==
-X-Received: from iow1.prod.google.com ([2002:a05:6602:6881:b0:9c4:b80b:7605])
+        bh=xfDZ0ScuUyJIciljXxFtcG3cywliyGc/U7Q9nFXeUEw=;
+        b=YYxwaUd1Hl7HJ0KsnmrPw+VD9ULaBn4CzRqFPdwnTy7Ll+0Sabv/VMCbTs6O3yG2yZ
+         AZXBf2AabmNdxoJ9e749yQJYVxmiiLB7xA+m/72kqfsz0qitZY5dpXgAYRCon71TcjqV
+         bYYP+IubD7Bq1OzPupeEJHGARSW0TgsvcESmPrMl2gcFgqC1uPy8fpFfRarWcf8J0dqM
+         NH/i2MFpeGtg7qENHm7QNcMl3KSvuIe5kJ8yvUaFk97M2qyy8WrDulJUC9tp9dLWczF/
+         ++BC3+Tva/Sa87wB/lXOjt4CahDVld3iTeP8KbdpMywaC7Fy/IUn2NwdN/NoQu+qoESZ
+         EHyA==
+X-Forwarded-Encrypted: i=1; AL+hErHc+cbUXKY4Cm7RI8IIZqqJd0mvVr3z/ExAEvCIPzSnIX/8yCMF8VJQadyP8QSWrdiKY0fOIAUvVg==@kvack.org
+X-Gm-Message-State: AB4q+uEC1cmttCSS+J+LC9MwT71EY9HzIB0x8Rn1ixOW/6BIhrC6fA8R
+	2gYOqT7ypV8TgkU/7NglOmX4Tc0M4ihaei+A7y/VT9syYrrovUyqhblr0Ybeex7oEABItKN6MHo
+	L+ueojSXcXJviEw==
+X-Received: from jagi4-n1.prod.google.com ([2002:a05:6639:44:10b0:61a:c6d0:40f4])
  (user=dmatlack job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6820:3386:20b0:71d:a6cf:9da8 with SMTP id 006d021491bc7-71f6797d23amr398001eaf.36.1797371661710;
- Tue, 15 Dec 2026 13:54:21 -0800 (PST)
-Date: Tue, 15 Dec 2026 21:53:57 +0000
+ 2002:a05:6820:99b:b0:71b:87ac:6eda with SMTP id 006d021491bc7-71ff7513317mr62196eaf.73.1797371664861;
+ Tue, 15 Dec 2026 13:54:24 -0800 (PST)
+Date: Tue, 15 Dec 2026 21:54:00 +0000
 In-Reply-To: <20261215215406.985352-1-dmatlack@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261215215406.985352-1-dmatlack@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261215215406.985352-12-dmatlack@google.com>
-Subject: [PATCH v3 11/20] PCI/AER: Save AER state in the saved config store
+Message-ID: <20261215215406.985352-15-dmatlack@google.com>
+Subject: [PATCH v3 14/20] PCI/DPC: Save DPC state in the saved config store
 From: David Matlack <dmatlack@google.com>
 To: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
 	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
@@ -105,19 +105,19 @@ Cc: Alexander Graf <graf@amazon.com>, Alex Deucher <alexander.deucher@amd.com>,
 	Shuah Khan <skhan@linuxfoundation.org>, Simona Vetter <simona@ffwll.ch>, 
 	Sourabh Jain <sourabhjain@linux.ibm.com>, Vipin Sharma <vipinsh@google.com>
 Content-Type: text/plain; charset="UTF-8"
-X-Rspamd-Server: rspam11
+X-Stat-Signature: 9knnrne7xtkjfsx5ww1z8uqnfzgbsfcx
 X-Rspam-User:
-X-Stat-Signature: 3daku6hkorgqtjsghyn1i8eqcwgmroeg
 X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: B38F140009
-X-HE-Tag: 1797371662-126518
-X-HE-Meta: U2FsdGVkX18C2kQnkfTHL4lpPhngNgoXGiy0pr0SVIGIjcdo+8hEQVm24hweg0t4MX6Qk0/Yupn9GpEQNd4M5KP/SoMI/2Zu+cRs6l3OdSv96BI4Q3RUPA3JkvrX+yfXgypNkxElDbqrwtv0WqQ9i808KS2fnyzDCoODXVHQH58NyEC9f2glnKk9iSvvci6ijR4EBgmANMoPlwSyCNGSsCEfRxrSdDYkv3jXCpx45KuAdHStXn14NetDnrVjcKbpCccL0KQaQxdiod7ywncnAQizzWgV5FdJX39ngraFWVupbSsziDvZR0Wy/VD7r66o03aV7Om0eARK2XYN0EvV9IUMgOhinSS/rq79JEx0NqrqQp3Celo8plpOqS8mIzBCwzP0PDoOinpJEMifYd2sT+c0P9k2EuL/zix9B4mQUpS1f5AMamwvaIQJCJRW4TqAc+FQRcWfr7kByt61MnUIhtlJstwUNZZX4Uz49tWXF8IQDPcf7GQr5Hcy8Ilf87sSCIbpfdVmcH3feuZyXMOlTsCxxqHUMvSLKBxCLecmDV8JbgarGErxyatOrf37HQ8f5A75PwoqFQrVzast7ldKUXwotLRfoDOASn8RyyGqxt8MgkxvITllI+NOebF+EeyeR4k9OXVrsdPEVRb8NbFb9BKmyfVffqPLj+NfMv7kKqYaoYbQEz5v4l7rnnTrdjlNQdgR3UsTElJxkhvGpcFWXiFZbWgWtIObIxLKCm/6XkaaU3L+mB0m+xglwvzYW83+YhxcW9NaOfYCvAo/weWbBVz1GZi1UMDtgiop3hqQsJyJq3PMSEuG/UU9yjHCe+Ri8+p2nNkSmkKaigNX8IJy6+ub3qibag5+38bIE6DFAnRSeYS9P/Qo6MoJ/5+fxY/AkbFo4aNl6qxGMiS426zV5tJS/NjbRlJkisOsUrekzgOuL4biCnC39RyfWMugBpM4Olv576Ml2UuoPUHoVMJ
- 115z74ht
- Lg6jh5tb5tOlGC3yamyS/6ZSMYn1T9DAH/HkPZuOLbDUMvwQ6+ok+zPwN7T4oPDlLUmF1psFCtEuVYYUfliAnDACBkmIGbZGP/tVq7HpDvyf3D1mNGc/x1IqEeAij68TY9Tf0xgn4avQHmuCfZGlzgy2nP12anleqnyy5Kq/GAQHctZaeynJZifr1gEj/MLDT9vD/n3O7MGn7swqNQhDI5e8P9H5yGC7gBESXDPl8scTCyWAPSL6o+OdDs0NdmJve00wdk6OnO6xpsdsopxRLxpd+yCXO0aM7iBSZSUQJnjSinEkrRGB2jSFSsjN1yGS7NznHN4nx59ZlUhH/4pEKWZyE55Ys52Igeg4hp1gzlsJhjhujeeGLwnj2AMGGtOKcgPdFd52UO80t9WRVvAFD2NGt1XAT7h2iO9vDczm3F4q2Daci29LvswyAVcZR+G4uhwYclAUJzZuIXY281yrbog5W4SOc4owQWtk7wj5UfzeCsKy7iLYTWpf/UgAEFN4RPaEUgBVYzfIzF4itOhf5ORRQ/o+BGadge+xACDWKEjRq00BPMUJgVExwx2k99mp2j0Vw9k7xSVqTOdaSmHdMIkXDuz9pAUTxC/XWydGvnLY06eC3EwEYVeOPMy6wUReRfjPW99u8H1GwzunBOLRCe20/QL7zJKdrZ2YrZK79/MH7cK/f5vJJndUYYWid/kiN3C2ftq5lOmF4/4AxxmOxx1SU1/cZT0ykE+SoLx8IHXXnw7jNdOaTQxIsaem4CyYwwNZzaa1k1xDE2tL6YdOosl0GZKvWc2WAujEZ
+X-Rspamd-Queue-Id: 092E21C0013
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1797371665-797999
+X-HE-Meta: U2FsdGVkX1+Rssu0dGXJnzF8m5RMv3a93+3egdM+3gcVGS+l0lQq0JJVyCSiqwEkHBUAj2p5JWhjVbL4HBt0BTgNpoEJIWbZlcRUURlwDYx06/+5Weh/BVXy8PCKMGUYBAnZ86enlcxh2qr01mONjEgazhyko2qR35RdwxXFgDOP+eQjg4U8hcdG0olDg78CbU/iDRfLX3KClj7Jezg2T7yU19L4oAD4i0ERc5MkDKUn5IxoQfv5fH6qqBgeCJ+5IwREMa1C80ZrvAEpBnMZH/YBeJFYo0Ce0e5U1KWAsnukTk8Uw1lyzV9qSPG2y+VvkQBPZM3m46zarb1ToEdeamYJyTM2dGlFz628LdwkTuT9ATa9kwRHTtLdwTMQCOxviW/A3h4i/AtgjNLzB7mytRF26CbcegzNUK1tVED2COxgVSvSkuh0Gy/xJxqQFETWt1CdnL2P5YG+svTfD6pbASowsQZMEapX8p6QeCAcoY7p/+E0xd+HOt3uPV/W7FUFwKHQGcPAHp2H82DlNxSVKuVtShZSJ6dlxrxnXacPMXW6sI7q83qTtq27TCyq12mU8Yd4o95tlOchFWYkoUA8wYpgZUofJC38ygHGgAleGcL3iMPhg5a06oCl6tz216IQAMn52RxEm2roSoJtMWOu/SSzSEuzBlVmJJq+M6UbF1lF57/FPKQoU6xNhmFs1pac15LNzqbdcB+jTLpI3dIVF85Wqr6WyEj4yk7K/uT2kpYr2ws7jeSyQmgzoKJSIcDkhEvw62v+BAVxyNGxmtNo184GdOoTxYqv6OP44TkjRleGO5D4vJv+z20zvnZvyU1IDjx9DBaOqqM/DPU9Ze7lvh2FtChMltL1bZARfGDxhk8+QDRV1kauy0enAap2x+iCJwWQ3eUJ3bmlLJJFlv3sQULK2SL7vb5Ft2D/TmAdXZIG7zUWqJ6G0Tbos9uSFjy6qJP8leWFxlnNBLudOJJ
+ ZSXZT6YY
+ ZyQZRdfodk39nAXtZB8sQ7DGpCS/2BMMmLbIMPkbhErklKd4C597OqTkgmO2uCwCmv54St+Y2+n38Pj1Mbvb2f7uRTONV2X4jcGogjRU0gw9siYw5Su08JYdbaOdXbIAOL4NaXi83+5zHsXfwjXPTFqI9bd+gqSoUw9fuZdj2iz+Nh0CFJEne8VakqicuHD4CoOF7UaXb4jSRU8DMxqI5bqV2+NQ0zoh5kyylIiLKSK6BPj2S8Us58YEkCw4cQJHvMmz+aXyCvUcfZQlkDotYoyZ/618qmeFpmObDT0ZsxaFIoNYrorPH4ojM4Ksr+CNfFuCdQB7Q2vn8+HusmC1kq7F9Dz7Jmg5Ukk7WObnQc2mqONAHQBcOFrgQmXSDnh3iKjjts9wana+ScBocexycv4HDlZvDLMFCkf3nUu74xaQX3IS99dz6KZfr1MPn+c1eDi8cGScZGYtDWCm7na0RzjC+jmfl0yJJER6CDWZKnHfozlYWNEBuPgJvTVK0O46CDs5NepxDEtC04wjgvloS9jeIGT7jWRtqq/P+TCGmT/DsoutW1BotZvf16wWD8i3KSCI56n6YE8JF2Hqz6ZXvmt62N0zekA2tpeaVqFH4csoya+YWg1MleNxm5Y05asnyTXjmjxv0/rRSCMq8Nb782/EdfAoXwxoTctcKZ9EtkzZhsFZ0silP67yyrlnDy+Jv1LC1bCaLnlDiI0C/sYQBbpUmuKviUEgn9E7sKGUlbjuCWlRZ4p+0Ao1N2852DMmzkvve/QoybXRavQSNFaDn/B5guiKZ1BfbR5p2
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -126,137 +126,120 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Save and restore the AER mask, severity, capability and root command
-registers through the per-device saved config store instead of a private
-pci_cap_saved_state buffer.
+Save and restore the DPC Control register through the per-device saved
+config store instead of a private pci_cap_saved_state buffer.
 
-Describe the registers in aer_saved_regs[] and drive the reservation, save,
-and restore loops from it. Previously the three had to be kept in the same
-order by hand, and pci_aer_init() encoded the register count as a bare 4 or
-5.
+DPC Control is now saved whenever the OS has DPC control, i.e. the host
+bridge has native_dpc set, rather than only after the DPC service binds
+to the port. Reserve the register in pci_reserve_dpc_state(), called
+from pci_dpc_init(), only if native_dpc is set, and save and restore it
+only if it was reserved.
 
-Reserve the registers in pci_reserve_aer_state(), called from
-pci_aer_init(). pci_aer_init() ignored allocation failure of the old
-buffer; a failure to allocate the store is now reported once during
-device setup.
+PCI Firmware r3.3, Table 4-6, bit 7 says the OS must not modify DPC
+unless firmware granted it control of DPC. Until now, DPC Control was
+only saved once the DPC service bound to the port, since dpc_probe()
+allocated the save buffer. The store has to be complete before device
+setup finishes, so check the grant itself instead. native_dpc is final
+before any device below the host bridge is enumerated.
 
-No other functional change intended.
+Key the save and restore paths off dev->dpc_cap rather than
+pci_is_pcie(). The old code relied on the save buffer existing only when
+the capability did, and the store has no per-capability entry to check.
 
 Signed-off-by: David Matlack <dmatlack@google.com>
 ---
- drivers/pci/pcie/aer.c | 71 +++++++++++++++++++++---------------------
- 1 file changed, 36 insertions(+), 35 deletions(-)
+This patch should be applied after commit b7e91bf93854 ("PCI/portdrv:
+Bind DPC service based on host_bridge->native_dpc") in the PCI tree's
+aer branch. Without that commit, the DPC service can also bind on ports
+where the OS owns AER but not DPC. DPC Control is not saved on those
+ports, so DPC is left disabled after the port is reset, e.g. during
+error recovery.
 
-diff --git a/drivers/pci/pcie/aer.c b/drivers/pci/pcie/aer.c
-index 8708ca3257bb..3d088a3ca215 100644
---- a/drivers/pci/pcie/aer.c
-+++ b/drivers/pci/pcie/aer.c
-@@ -352,54 +352,62 @@ int pci_aer_clear_status(struct pci_dev *dev)
- 	return pci_aer_raw_clear_status(dev);
- }
+ drivers/pci/pcie/dpc.c | 42 +++++++++++++++++++++---------------------
+ 1 file changed, 21 insertions(+), 21 deletions(-)
+
+diff --git a/drivers/pci/pcie/dpc.c b/drivers/pci/pcie/dpc.c
+index 2b779bd1d861..1cf683ef813d 100644
+--- a/drivers/pci/pcie/dpc.c
++++ b/drivers/pci/pcie/dpc.c
+@@ -45,34 +45,20 @@ static const char * const rp_pio_error_string[] = {
  
-+/*
-+ * AER registers saved and restored by the PCI core. PCI_ERR_ROOT_COMMAND is
-+ * only implemented by Root Ports and Root Complex Event Collectors (PCIe
-+ * r6.0, sec 7.8.4.9) and so must come last.
-+ */
-+static const u16 aer_saved_regs[] = {
-+	PCI_ERR_UNCOR_MASK,
-+	PCI_ERR_UNCOR_SEVER,
-+	PCI_ERR_COR_MASK,
-+	PCI_ERR_CAP,
-+	PCI_ERR_ROOT_COMMAND,
-+};
-+
-+static unsigned int aer_nr_saved_regs(struct pci_dev *dev)
-+{
-+	if (pcie_cap_has_rtctl(dev))
-+		return ARRAY_SIZE(aer_saved_regs);
-+
-+	return ARRAY_SIZE(aer_saved_regs) - 1;
-+}
-+
- void pci_save_aer_state(struct pci_dev *dev)
+ void pci_save_dpc_state(struct pci_dev *dev)
  {
- 	int aer = dev->aer_cap;
 -	struct pci_cap_saved_state *save_state;
--	u32 *cap;
-+	unsigned int i;
- 
- 	if (!aer)
+-	u16 *cap;
+-
+-	if (!pci_is_pcie(dev))
+-		return;
+-
+-	save_state = pci_find_saved_ext_cap(dev, PCI_EXT_CAP_ID_DPC);
+-	if (!save_state)
++	if (!dev->dpc_cap ||
++	    !pci_saved_config_reserved(dev, dev->dpc_cap + PCI_EXP_DPC_CTL))
  		return;
  
--	save_state = pci_find_saved_ext_cap(dev, PCI_EXT_CAP_ID_ERR);
+-	cap = (u16 *)&save_state->cap.data[0];
+-	pci_read_config_word(dev, dev->dpc_cap + PCI_EXP_DPC_CTL, cap);
++	pci_saved_config_save_word(dev, dev->dpc_cap + PCI_EXP_DPC_CTL);
+ }
+ 
+ void pci_restore_dpc_state(struct pci_dev *dev)
+ {
+-	struct pci_cap_saved_state *save_state;
+-	u16 *cap;
+-
+-	if (!pci_is_pcie(dev))
++	if (!dev->dpc_cap ||
++	    !pci_saved_config_reserved(dev, dev->dpc_cap + PCI_EXP_DPC_CTL))
+ 		return;
+ 
+-	save_state = pci_find_saved_ext_cap(dev, PCI_EXT_CAP_ID_DPC);
 -	if (!save_state)
 -		return;
 -
--	cap = &save_state->cap.data[0];
--	pci_read_config_dword(dev, aer + PCI_ERR_UNCOR_MASK, cap++);
--	pci_read_config_dword(dev, aer + PCI_ERR_UNCOR_SEVER, cap++);
--	pci_read_config_dword(dev, aer + PCI_ERR_COR_MASK, cap++);
--	pci_read_config_dword(dev, aer + PCI_ERR_CAP, cap++);
--	if (pcie_cap_has_rtctl(dev))
--		pci_read_config_dword(dev, aer + PCI_ERR_ROOT_COMMAND, cap++);
-+	for (i = 0; i < aer_nr_saved_regs(dev); i++)
-+		pci_saved_config_save_dword(dev, aer + aer_saved_regs[i]);
+-	cap = (u16 *)&save_state->cap.data[0];
+-	pci_write_config_word(dev, dev->dpc_cap + PCI_EXP_DPC_CTL, *cap);
++	pci_saved_config_restore_word(dev, dev->dpc_cap + PCI_EXP_DPC_CTL);
  }
  
- void pci_restore_aer_state(struct pci_dev *dev)
- {
- 	int aer = dev->aer_cap;
--	struct pci_cap_saved_state *save_state;
--	u32 *cap;
-+	unsigned int i;
+ static DECLARE_WAIT_QUEUE_HEAD(dpc_completed_waitqueue);
+@@ -400,6 +386,19 @@ static irqreturn_t dpc_irq(int irq, void *context)
+ 	return IRQ_HANDLED;
+ }
  
- 	if (!aer)
- 		return;
- 
--	save_state = pci_find_saved_ext_cap(dev, PCI_EXT_CAP_ID_ERR);
--	if (!save_state)
--		return;
-+	for (i = 0; i < aer_nr_saved_regs(dev); i++)
-+		pci_saved_config_restore_dword(dev, aer + aer_saved_regs[i]);
-+}
- 
--	cap = &save_state->cap.data[0];
--	pci_write_config_dword(dev, aer + PCI_ERR_UNCOR_MASK, *cap++);
--	pci_write_config_dword(dev, aer + PCI_ERR_UNCOR_SEVER, *cap++);
--	pci_write_config_dword(dev, aer + PCI_ERR_COR_MASK, *cap++);
--	pci_write_config_dword(dev, aer + PCI_ERR_CAP, *cap++);
--	if (pcie_cap_has_rtctl(dev))
--		pci_write_config_dword(dev, aer + PCI_ERR_ROOT_COMMAND, *cap++);
-+static void pci_reserve_aer_state(struct pci_dev *dev)
++static void pci_reserve_dpc_state(struct pci_dev *pdev)
 +{
-+	unsigned int i;
++	/*
++	 * The OS may only modify DPC Control if firmware granted it control of
++	 * DPC (PCI Firmware r3.3, Table 4-6), so only save and restore it then.
++	 */
++	if (!pci_find_host_bridge(pdev->bus)->native_dpc)
++		return;
 +
-+	for (i = 0; i < aer_nr_saved_regs(dev); i++)
-+		pci_saved_config_reserve(dev, dev->aer_cap + aer_saved_regs[i],
-+					 sizeof(u32));
++	pci_saved_config_reserve(pdev, pdev->dpc_cap + PCI_EXP_DPC_CTL,
++				 sizeof(u16));
++}
++
+ void pci_dpc_init(struct pci_dev *pdev)
+ {
+ 	u16 cap;
+@@ -408,6 +407,8 @@ void pci_dpc_init(struct pci_dev *pdev)
+ 	if (!pdev->dpc_cap)
+ 		return;
+ 
++	pci_reserve_dpc_state(pdev);
++
+ 	pci_read_config_word(pdev, pdev->dpc_cap + PCI_EXP_DPC_CAP, &cap);
+ 	if (!(cap & PCI_EXP_DPC_CAP_RP_EXT))
+ 		return;
+@@ -499,7 +500,6 @@ static int dpc_probe(struct pcie_device *dev)
+ 		 FLAG(cap, PCI_EXP_DPC_CAP_SW_TRIGGER), pdev->dpc_rp_log_size,
+ 		 FLAG(cap, PCI_EXP_DPC_CAP_DL_ACTIVE));
+ 
+-	pci_add_ext_cap_save_buffer(pdev, PCI_EXT_CAP_ID_DPC, sizeof(u16));
+ 	return status;
  }
  
- void pci_aer_init(struct pci_dev *dev)
- {
--	int n;
--
- 	dev->aer_cap = pci_find_ext_capability(dev, PCI_EXT_CAP_ID_ERR);
- 	if (!dev->aer_cap)
- 		return;
-@@ -415,14 +423,7 @@ void pci_aer_init(struct pci_dev *dev)
- 	ratelimit_state_init(&dev->aer_info->nonfatal_ratelimit,
- 			     DEFAULT_RATELIMIT_INTERVAL, DEFAULT_RATELIMIT_BURST);
- 
--	/*
--	 * We save/restore PCI_ERR_UNCOR_MASK, PCI_ERR_UNCOR_SEVER,
--	 * PCI_ERR_COR_MASK, and PCI_ERR_CAP.  Root and Root Complex Event
--	 * Collectors also implement PCI_ERR_ROOT_COMMAND (PCIe r6.0, sec
--	 * 7.8.4.9).
--	 */
--	n = pcie_cap_has_rtctl(dev) ? 5 : 4;
--	pci_add_ext_cap_save_buffer(dev, PCI_EXT_CAP_ID_ERR, sizeof(u32) * n);
-+	pci_reserve_aer_state(dev);
- 
- 	/*
- 	 * Advisory Non-Fatal Errors are masked by default (PCIe r7.0, sec
 -- 
 2.98.0.rc1.299.g237ac43ce3-goog
 
