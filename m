@@ -1,103 +1,91 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 71D77606A31F
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 14:06:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EDC00606A339
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 14:13:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=f4t244YR
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=agwekykJ
 Received: by kanga.kvack.org (Postfix)
-	id 84FF16B05BF; Tue, 15 Dec 2026 09:06:09 -0500 (EST)
+	id 049E16B05B6; Tue, 15 Dec 2026 09:13:10 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 8012C6B05C0; Tue, 15 Dec 2026 09:06:09 -0500 (EST)
+	id F16676B05C1; Tue, 15 Dec 2026 09:13:09 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 716246B05C1; Tue, 15 Dec 2026 09:06:09 -0500 (EST)
+	id DDDF16B05C2; Tue, 15 Dec 2026 09:13:09 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 510146B05BF
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 09:06:09 -0500 (EST)
-Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id DFB771A06D6
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 14:06:08 +0000 (UTC)
-X-FDA: 85546391616.28.DAD6F85
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by imf26.hostedemail.com (Postfix) with ESMTP id AB639140003
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 14:06:06 +0000 (UTC)
-Authentication-Results: imf26.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b=f4t244YR;
-	dmarc=pass (policy=none) header.from=arm.com;
-	spf=pass (imf26.hostedemail.com: domain of ryan.roberts@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=ryan.roberts@arm.com
+	by kanga.kvack.org (Postfix) with ESMTP id B0FA96B05B6
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 09:13:09 -0500 (EST)
+Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 41EA51A04D8
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 14:13:09 +0000 (UTC)
+X-FDA: 85546409298.25.D426860
+Received: from va-1-112.ptr.blmpb.com (va-1-112.ptr.blmpb.com [209.127.230.112])
+	by imf19.hostedemail.com (Postfix) with ESMTP id 532791A001F
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 14:13:06 +0000 (UTC)
+Authentication-Results: imf19.hostedemail.com;
+	dkim=pass header.d=bytedance.com header.s=2212171451 header.b=agwekykJ;
+	spf=pass (imf19.hostedemail.com: domain of zhujia.zj@bytedance.com designates 209.127.230.112 as permitted sender) smtp.mailfrom=zhujia.zj@bytedance.com;
+	dmarc=pass (policy=quarantine) header.from=bytedance.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797343567;
-	b=q9U7pOSmOiQWbdMaVgCF3hrzr8vYdm92/l0dQEgyjurkNWp+1qVy2tXbMbOdfOffHXAs8i
-	H7n2NlBRx637XWrRcAGqFVfxYedRTCZp+OAcbWCjBW8VE3K0lxyFmiJvbTfxTmLqV9f40A
-	0zY0xm34SkxkZHFmZ1XIU+8YmerpaVM=
+	t=1797343987;
+	b=GXaCPhItQQccqB+QVRWOajz+VLFQdft0GP+ah6zSr4y8cvobURykeJu23v/Ea3RfmzcNfc
+	l93KT01Wb+soG6R1tMB11RZesUlPFd/sHxenE0Gx390iL4ibSUaXvKZsJE9Cd+5FoiiWs4
+	wSdVG0a1UPGcHRBENfYGTz8xv3heGs4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797343567;
+	s=arc-20220608; t=1797343987;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=uDlnPfSzFlFZk8NtQ7t1drnD0s/j0qp+G9vq3ELQR2w=;
-	b=wT8w956VklhSMMFuSMw/gjP5ktSBM9gc6rYzYHVaiEU2aOiIiuRifHRRpriP5kUAlcraBi
-	v9bRqufkh8GeHvjjhZLi7zvIvFFblxvu4tcBQMwKOS4QYCTSaT91iCARpBpfHZmZxh56Tx
-	LLM/HhpRTiyY2zbh5D0VLONioVpNdyo=
+	bh=UvnfpHbHC9zguuaw/EXKnR26xFs1ricX6JW+/qrcyo4=;
+	b=ETygNRlvnHQr0FV2ULlstfuL9bcKAZ2usi14oXkaTUPPTztIxyvAvUU8JCERzShOq370vz
+	Xh3aj0VQCAO1kczE2/jPfdWBKCcyTRXnI2wcsMcr1VMRPZ9FDIcNaCXGO383coDmeTeViF
+	gcKp02ifHgCqlhGnfAYCBNg+deict3E=
 ARC-Authentication-Results: i=1;
-	imf26.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b=f4t244YR;
-	dmarc=pass (policy=none) header.from=arm.com;
-	spf=pass (imf26.hostedemail.com: domain of ryan.roberts@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=ryan.roberts@arm.com
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id CB64A497;
-	Tue, 15 Dec 2026 06:06:02 -0800 (PST)
-Received: from [10.0.138.98] (LRYFGMQP07.cambridge.arm.com [10.0.138.98])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id A1B8A3F628;
-	Tue, 15 Dec 2026 06:06:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797343565; bh=vsJLYauaUJT6JdeZgSwTgrLEmzkHXlIIJXs8mBt6gfI=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=f4t244YRAThZzvpsou01EbuzscV4m/bAQipJlZHZ8EEFnC9UdZ9k7Z8Oowxm6AvOQ
-	 W6MILNUVbBcDzMITT3qyvYRyI+nmoeyvriTrRsj8/29/nSj3OkemO/U2goGhDlGH89
-	 p1btQ4lc4f6W6/eRhIR9qAtxeoNkqDHNt/UKeyho=
-Message-ID: <93e2a779-e525-4b67-ab3c-265ee3069a89@arm.com>
-Date: Tue, 15 Dec 2026 14:06:01 +0000
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] mm/memory: Use a level-agnostic TLB flush for arm64
- CoW faults
-To: "David Hildenbrand (Arm)" <david@kernel.org>, Dev Jain
- <dev.jain@arm.com>, Linu Cherian <linu.cherian@arm.com>,
- Andrew Morton <akpm@linux-foundation.org>
-Cc: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
- Mark Rutland <mark.rutland@arm.com>, Kevin Brodsky <kevin.brodsky@arm.com>,
- Vlastimil Babka <vbabka@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
- "Jose A. Perez de Azpillaga" <azpijr@gmail.com>, Zi Yan <ziy@nvidia.com>,
- =?UTF-8?Q?Cenk_Y=C4=B1lmaz?= <cenk@deepfinresearch.com>, linux-mm@kvack.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-References: <20261215065636.3559103-1-linu.cherian@arm.com>
- <20261215065636.3559103-2-linu.cherian@arm.com>
- <44a3bfde-8269-4479-9789-78a4754e180d@arm.com>
- <eb7e1ff8-c9e1-44c7-87e3-976ecbe333f1@arm.com>
- <0e35f308-31e0-47fc-b2d2-45601d46209f@kernel.org>
-From: Ryan Roberts <ryan.roberts@arm.com>
-Content-Language: en-GB
-In-Reply-To: <0e35f308-31e0-47fc-b2d2-45601d46209f@kernel.org>
-Content-Type: text/plain; charset=UTF-8
+	imf19.hostedemail.com;
+	dkim=pass header.d=bytedance.com header.s=2212171451 header.b=agwekykJ;
+	spf=pass (imf19.hostedemail.com: domain of zhujia.zj@bytedance.com designates 209.127.230.112 as permitted sender) smtp.mailfrom=zhujia.zj@bytedance.com;
+	dmarc=pass (policy=quarantine) header.from=bytedance.com
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1797343978; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=UvnfpHbHC9zguuaw/EXKnR26xFs1ricX6JW+/qrcyo4=;
+ b=agwekykJ7RHuAvRcGjFTzNhxzOwE9E17L9usNvNyKbX9SQovs0gK+y9j9VhUR6P7nV0nqu
+ 70MkWW/wMcWkFC2CLMv+3o7VUB8uLxNJ83OFhkbHmDh43XtMkKnrO/bhqeJhoF1Pz54217
+ GZ1RMI/FtUHPwDBzRBOdZ7LwV9x1IO757Te2UHdI4rcBcUkxFbWpZLj6tNQDkVgx0KxrpF
+ c2hY/PCsU6dO6zU+ounP/4iQJcOi0sZk1Zrw/1qqX2Xq5GSUh75bDYo7H4CefKGRfUY/Ts
+ p43bpVIeRBIVbj6cZvhn5KFcP513oNWI/sMUOg2RdKLxvaXGvfKjxSAG08MinQ==
+Subject: [PATCH v2] writeback: yield wb_switch_rwsem in process_inode_switch_wbs()
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam02
+X-Original-From: Jia Zhu <zhujia.zj@bytedance.com>
+X-Lms-Return-Path: <lba+26b214ae8+bac178+kvack.org+zhujia.zj@bytedance.com>
+To: "Christian Brauner" <brauner@kernel.org>, "Jan Kara" <jack@suse.cz>, 
+	"Tejun Heo" <tj@kernel.org>, "Alexander Viro" <viro@zeniv.linux.org.uk>
+Date: Tue, 15 Dec 2026 22:12:52 +0800
+Message-Id: <20261215141252.22749-1-zhujia.zj@bytedance.com>
+X-Archived-By: <archiver.kernel.org>
+Mime-Version: 1.0
+From: "Jia Zhu" <zhujia.zj@bytedance.com>
+In-Reply-To: <20261214124906.60735-1-zhujia.zj@bytedance.com>
+Cc: <linux-fsdevel@vger.kernel.org>, <cgroups@vger.kernel.org>, 
+	<linux-mm@kvack.org>, <linux-kernel@vger.kernel.org>, 
+	"Jia Zhu" <zhujia.zj@bytedance.com>
+References: <20261214124906.60735-1-zhujia.zj@bytedance.com>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+Content-Type: text/plain; charset=UTF-8
+X-Stat-Signature: 6gxm6rdz1yb8hpufbe34gtayuwccibab
 X-Rspam-User:
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Rspamd-Queue-Id: 532791A001F
+X-Rspamd-Server: rspam09
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
-X-Stat-Signature: fze18zh7xw8swc13rbcuyfdhqafrx68e
-X-Rspamd-Queue-Id: AB639140003
-X-HE-Tag: 1797343566-684112
-X-HE-Meta: U2FsdGVkX18Fv8X2qSOPO66LGvvNRApxDd84vgCplsk6y9HSHmjMbiR5RsAH7ICFzw+Vtvw+U2oR4qbucaBTdqe8EnS+GzKO0hRUktASdfSvZvN9fS+cWSzSbHXEs8JFth4+YBXeVUXMvB9p16VE3l3+/simI4YU3F4wgR4luN/rEooYO+UFrTY5lGbUtLDHXvN5aTGchMIuOCjDybrtk1EH9CMR7SRXVP204BChuKHJ3sR26Vu7TJIPnqSoNuZ5C9Ce+Jumtw2A/+/RrQthypxi95SM1okqA5dfUjcoHZcio52ZSJ4QrImBdVKBQ8h1xmGDW1ngbVkzvUAsxoo6HGZGD9847ChIX61MpymMbTNg+Juz9hRdRz9MmBBCPtO4+HKXEk9yom6ZfFqtgGaG5Y7mk13eS2sSOXA9172/iLZ0uSj0vmDG/aeZI1FUBuHnpJzmq8268dr/ugULuJ0P4dJxcr5FQWhAyQxGlWKVHKKW6HAjdwHRT04eDYmVUMvroek143Zi9Xp6tiuu+95KW3r7Xtn/peuRCsJbFWBBFNgraRQVMH5fadtYLeaNjWl36AdmhwyWR+6HyJvaWrpPEBLbyHWgW7jVV/F4/fj/Zhjbw9aKyw2x2xT/ddT3NAw8KCj2GZnfS3kO26m1mbodCXZjfAv4M2t2WxdLo4M6Nv4G231tdj/5rExEonx3lJ+YHuCSQoDd9/WQU2iOtUP7P7XLZtz9jKyf6osuasMy4awPyePUnMjUh036NUwv/oumDmVxxYB6fRuzJs618li4vyK0wctfwv27VVImEm+afgClDUxgwnL/QqAOjcclAwUW3Q14yw9cp/BUlyMEUrKVf2vGKUOnDc8FuDmc+9017AfPH7CxV6dE9Hu1BCeQ4CIzUSbB1H45i1ttscQUFIXJgCL65ezsz6djVdeH3q9mum/PRq0MLlO3rLSLbU/LyrIaKC8PMh3bN4rf5t6L9zA
- 0srzqA0b
- v+pl2LSmnfh7878Edmwa1E6sb16B+U0Th/Ya5Lr5r5KjCfMCUFrNiT1ViaAAuUSdxygajlcDq5aYjWlqkNPJP0vkgEtuG0VoaUlGrxa7EpGBTOfDjqYCQPS3xL7pNrOc55ay61gMBEAE0emYJHeNtZeCLa8TDU3niANTQmWywyxVbjw9HH654efTUMr00jIGARCy4/BsOQCXK97fV/lhjZzll750+66tbLLxY2cbsCn/tnbVFvKO265zDX6TENDdtWwZXdqppqpqweQCVJ1w54RIXWWl8oCxu9rD2w232mFVDDVsPfCmN3WQgOd/mTzG6mCItwPUfiiTxfEfsWNA4RjX+KRq89lsJvJ22CAoKYsiUBxIUOjv6lXre+f+qK4bzWBvDKx52J/Vp5iR8l7oxTjZP4HnXDotEkQnwMtfyBLr2JAqMd5+a0Xkz1SkYhmHPH+TV+WaCIEoDXD7rM0QblbcgYw==
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1797343986-548724
+X-HE-Meta: U2FsdGVkX18pUcBLlpMem708AgiUi8l3/FbtWjdWC5bJXNrnwnxQxKG/cY5yt3WB5MFaoyzz4X3Dc39Pd7fLAsgxPXJR5o7ph78cAiGhFalEIcCnWquVNyWHNhiFeUu/YLRQnqjitNxFcePGCY+5LLRvoUIOiBs0oh80GB02QdY/T3a5Jpnux04QJok1beuB3GBFiBUrlTA/oczTMRaNv4P9FQsSirwhrf7tL1dmBEIyh5mOn9LRMg4hGpYErZa1QmeGTl7OGpWMdy8jx+YVOHNVTtn1coZ2Fy2mGCx5zM7p+F0/7Z3ro20ML6U5NSKJLK30Sf40sEHZ1B4wL4Zdx9ne++kb5Y2CSs8AZgH0Ld1MFuuzGzaE7z9Mpwu64ZRnrrWhasvD+DsGZhrRAQW2YfQC1uaY2G/smyBig3TrS+oIc61sLuNC6lRCYdsr0yD2MJnQhBSO3hZowj1aMtQGBihQOpQMPjnVBH1D7j5If/WQBkTK6PJaz9XbUjQ3qSkTl+u7Jb6mxRRit2v9YGMzWB4F0YxxTLxmjM6iBXa7IP1m6JiCP0HXkNPY1TMTpOy00zmNDkeu8Np3mZ0InEgB+kqNEyfty+Sc/AcLAt0+R3a2Isp3SepHDbNx5+rAXgLdhEaV8ijbnpt86Jo61sKkvWaNTqYuXvScySh7ByZaTftyEc7ACBazjaGveefaxJ+Wy0W/TD4nRNHC/CFF2doY8nflKe4BXf1vPgz4FnGxQR63giQ9CI0ET/qWJzNc5LmA42exCNsUnoElh2snFdLJn57rkHomccBfluE5/Rrnhgs/UnTt2lIJtrvW0kob+qTrHPigo8zaltH1e9FFoSmw6OMo/CIKq6Ei1e19nC0DXREoq6FBQ89RSdFKHQzN3/+IjaeiAQCjqZkEU/MNHtO0HfPlX2xNyHiGv3J1Qlw2obIn2H0cfZCwcpk9lqPBm/64XaaffJzEf5j5NcesQh/
+ UWoaQFlE
+ GLYyRDCal/KbmHRZ5rkD23r2Be4fmkdXn3Z/5U6X7P/gKS7tDQ9EQxcvOmorUqVc4MCqNQBaG3eUj2PAd4WIQTic74qscG5d3awv8/PPhNjCWoCJZt1SE1F4LRYWTvXXUWqAz5ZohSKIEd1x55Z3rwtYHnnxGUwV7/KRe+8g97uHTsLkGofzrzE986Qg+5y7MiTTXxSnJcOkx6+jzcH7GsCIuLyxEX18EJOMbUULaHIPHfIC1LYUSGDnk+VQa05GM4S38NMAvrWi1Vhfbe6zf0wyrTx6jlfGW+8Rbbk4H6tIW+zm4+f/JyLSo3EvlRgd6ixHHRskLcndJQGWh8R8HSLlwA/P7n8h6SfHvUDuWREAZA/hia/5FkJTzCKYJz5k0AHMXVv5MhsQT6chsPNTiyEqUXXqR1bBCMTXXCsU5LpmN/uT021uMPAsaF9XvBdASxSuz6AZAwH/oMC3PsvYqju3J7EOKthooh1vZ
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -106,68 +94,109 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 15/12/2026 12:11, David Hildenbrand (Arm) wrote:
-> On 12/15/26 11:07, Dev Jain wrote:
->>
->>
->> On 15/12/26 1:42 pm, Ryan Roberts wrote:
->>> On 15/12/2026 06:56, Linu Cherian wrote:
->>>> Commit a643a82e27ee ("mm: flush stale TLB entries before installing a CoW'ed folio")
->>>> flushes pending TLB invalidations before installing a CoW folio, but
->>>> uses flush_tlb_page. On arm64, that issues an invalidation with
->>>> a level 3 TTL hint. This can go wrong if the old entry was at the L2
->>>> level (block mapped).
->>>>
->>>> Use flush_tlb_page_any_level for this fault path, which defaults to
->>>> flush_tlb_page for other architectures and flush_tlb_range for arm64.
->>>
->>> No; either flush_tlb_page() is correctly spec'ed for this job and arm64's
->>> implementation is wrong, or it is incorrectly spec'ed for this job and we must
->>> use flush_tlb_range() for all arches.
->>>
->>> I was the one who added the optimisation to the arm64 implementation. From the
->>> generic docs at Documentation/core-api/cachetlb.rst:
->>>
->>>   4) ``void flush_tlb_page(struct vm_area_struct *vma, unsigned long addr)``
->>>
->>>         This time we need to remove the PAGE_SIZE sized translation from the
->>>         TLB...
->>>
->>> So my interpretation is that we can only use flush_tlb_page() when we know the
->>> TLB translation is PAGE_SIZE. In this case we have no idea what might have been
->>> there previously because we dropped the PTL before flushing, so we have to use
->>> flush_tlb_range().
->>>
->>> I vote for changing this to flush_tlb_range(). Alternatively, if others think
->>> I've misinterpreted the spec, then we should improve the spec and fix
->>> flush_tlb_page() to conform.
->>
->> A PMD-sized pagecache folio can be mapped with a PMD-leaf when we read from a
->> private-file mapping. A concurrent zap can come, then we write on this mapping,
->> CoW will install a PTE mapped page.
->>
->> So we should use flush_tlb_range().
-> 
-> That's not a scalable approach. What if we had PUD-sized folios, should we zap a
-> PUD range?
-> 
-> Simply because of a corner case scenario?
-> 
-> There must be a better way ;)
+process_inode_switch_wbs() holds bdi->wb_switch_rwsem for read across an
+entire isw batch, keeping it held across mid-loop cond_resched() and any
+preemption between unlocking the wb list_locks and up_read().
 
-I'm not suggesting the range has to cover the entire PMD/PUD. You only need to
-specify the PAGE_SIZE range, because that's the only bit you need to guarantee
-to clear:
+On busy storage/container colocation and short-lived container hosts, a
+batch of up to 126 inodes with many dirty folios can be rescheduled or
+preempted repeatedly while scanning i_pages. The accumulated runqueue
+delays keep wb_switch_rwsem held for seconds, or even trigger hung-task
+warnings under heavy CPU contention, stalling sync_inodes_sb() writers,
+subsequent switch workers, and cgroup_writeback_umount().
 
-flush_tlb_range() spec:
-  ...after running, there will be no entries in the TLB for 'mm' for virtual
-  addresses in the range 'start' to 'end-1'...
+When need_resched() is set with inodes remaining, break out of the loop,
+drop both list_locks and wb_switch_rwsem under preempt_disable(), and
+cond_resched() before reacquiring the locks for the remaining inodes.
 
-flush_tlb_page() spec:
-  This time we need to remove the PAGE_SIZE sized translation from the TLB.
+4-vCPU KVM (PREEMPT_LAZY, 8 ms dm-delay, 8 CPU hogs, 10 ms syncfs):
 
-I've optimised the arm64 implementation of flush_tlb_page() on the basis that it
-only needs to target PAGE_SIZE translations, and is therefore different from
-flush_tlb_range(addr, PAGE_SIZE), which invalidates translations of any size
-that intersect the page sized region.
+                                        Before           After
+  sched_switch holding read lock            51               0
+  wb_switch_rwsem hold p99/max   4.7 / 11.4 ms    0.5 / 0.8 ms
+  sync_inodes_sb() wait p99/max   3.5 / 8.7 ms     11 / 181 us
+
+Signed-off-by: Jia Zhu <zhujia.zj@bytedance.com>
+---
+Changes in v2:
+- Defer wb_wakeup(), wb_put_many(), iput(), and cgroup_writeback_unpin()
+  until the full batch finishes instead of running them per chunk,
+  avoiding redundant flusher wakeups/refcnt updates and mid-batch iput()
+  blocking while I_WB_SWITCH remains set on unswitched inodes. (Sashiko)
+- Link to v1: https://lore.kernel.org/r/20261214124906.60735-1-zhujia.zj@bytedance.com
+
+ fs/fs-writeback.c | 33 +++++++++++++++++++--------------
+ 1 file changed, 19 insertions(+), 14 deletions(-)
+
+diff --git a/fs/fs-writeback.c b/fs/fs-writeback.c
+index 15260cf2a29b0..de1ba8dbafd50 100644
+--- a/fs/fs-writeback.c
++++ b/fs/fs-writeback.c
+@@ -524,17 +524,13 @@ static void process_inode_switch_wbs(struct bdi_writeback *new_wb,
+ {
+ 	struct backing_dev_info *bdi = inode_to_bdi(isw->inodes[0]);
+ 	struct bdi_writeback *old_wb = isw->inodes[0]->i_wb;
++	struct inode **inodep = isw->inodes;
+ 	unsigned long nr_switched = 0;
+-	struct inode **inodep;
+ 
+ 	/*
+ 	 * If @inode switches cgwb membership while sync_inodes_sb() is
+ 	 * being issued, sync_inodes_sb() might miss it.  Synchronize.
+-	 */
+-	down_read(&bdi->wb_switch_rwsem);
+-
+-	inodep = isw->inodes;
+-	/*
++	 *
+ 	 * By the time control reaches here, RCU grace period has passed
+ 	 * since I_WB_SWITCH assertion and all wb stat update transactions
+ 	 * between unlocked_inode_to_wb_begin/end() are guaranteed to be
+@@ -544,7 +540,9 @@ static void process_inode_switch_wbs(struct bdi_writeback *new_wb,
+ 	 * gives us exclusion against all wb related operations on @inode
+ 	 * including IO list manipulations and stat updates.
+ 	 */
+-relock:
++again:
++	down_read(&bdi->wb_switch_rwsem);
++
+ 	if (old_wb < new_wb) {
+ 		spin_lock(&old_wb->list_lock);
+ 		spin_lock_nested(&new_wb->list_lock, SINGLE_DEPTH_NESTING);
+@@ -558,19 +556,26 @@ static void process_inode_switch_wbs(struct bdi_writeback *new_wb,
+ 		if (inode_do_switch_wbs(*inodep, old_wb, new_wb))
+ 			nr_switched++;
+ 		inodep++;
+-		if (*inodep && need_resched()) {
+-			spin_unlock(&new_wb->list_lock);
+-			spin_unlock(&old_wb->list_lock);
+-			cond_resched();
+-			goto relock;
+-		}
++		if (*inodep && need_resched())
++			break;
+ 	}
+ 
+ 	wb_io_lists_depopulated(old_wb);
++	/*
++	 * Release wb_switch_rwsem before enabling preemption so a pending
++	 * reschedule on spin_unlock() does not preempt us with the read lock
++	 * still held.
++	 */
++	preempt_disable();
+ 	spin_unlock(&new_wb->list_lock);
+ 	spin_unlock(&old_wb->list_lock);
+-
+ 	up_read(&bdi->wb_switch_rwsem);
++	preempt_enable();
++
++	if (*inodep) {
++		cond_resched();
++		goto again;
++	}
+ 
+ 	if (nr_switched) {
+ 		wb_wakeup(new_wb);
+-- 
+2.39.5 (Apple Git-154)
 
