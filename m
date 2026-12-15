@@ -1,65 +1,65 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 094EA60A260C
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 20:53:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A64B960A380E
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 20:53:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JPkrGVRP
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ieHIwqXi
 Received: by kanga.kvack.org (Postfix)
-	id BBBA96B05B2; Tue, 15 Dec 2026 15:53:47 -0500 (EST)
+	id 68BAE6B05B3; Tue, 15 Dec 2026 15:53:48 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B6C946B05B3; Tue, 15 Dec 2026 15:53:47 -0500 (EST)
+	id 6625E6B05B4; Tue, 15 Dec 2026 15:53:48 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id A82766B05B4; Tue, 15 Dec 2026 15:53:47 -0500 (EST)
+	id 551736B05B5; Tue, 15 Dec 2026 15:53:48 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 7531B6B05B2
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id E45B16B05B3
 	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 15:53:47 -0500 (EST)
-Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id D25F8C084B
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 20:53:46 +0000 (UTC)
-X-FDA: 85547418852.19.EB26898
+Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id C9B321C3D86
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 20:53:45 +0000 (UTC)
+X-FDA: 85547418810.25.FDBEF76
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf17.hostedemail.com (Postfix) with ESMTP id 2719440014
+	by imf23.hostedemail.com (Postfix) with ESMTP id 4373214000E
 	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 20:53:44 +0000 (UTC)
-Authentication-Results: imf17.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=JPkrGVRP;
-	spf=pass (imf17.hostedemail.com: domain of tj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=tj@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Authentication-Results: imf23.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ieHIwqXi;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf23.hostedemail.com: domain of tj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=tj@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797368025;
-	b=cJR7AN/NRrv75XiicoZZCZ3ISJWBbF4vrFvL0bUknxcCighJapeIQkkfLOaeQYnyscHrak
-	Y2ycsKll96V0jlqP1lVXPW4qw+FBq/15XSYIyiZTi0OcbO7PtG+6hrYM1FHeMJMHwrGWis
-	qBRJj7ZPgjO6TpoRFgfyMaMVmRCRuCI=
+	t=1797368024;
+	b=QvzkwDZ6i92yHHPol9+BpIUWdNFdnIo4pGs08GG4/z1P5I4df44Lbqh+ctlBHmk1x6HbjF
+	zwtH1ND3z+V7v57ZnWFyRlF+/Mg5Ge85e2jDZWp7ekxctI/ihAnEj7bco8KHJy8XmgiSKN
+	4JcZV6hvWkT6LoEKrASTJijO9sLIUr4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797368025;
+	s=arc-20220608; t=1797368024;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=FH4UbBuTkbRu+RX9OGIWVPieGJJKRk8zBYbOzIPxkaA=;
-	b=oKugnFOgWEx48NcQtl+tA2Vjr8Q3+DXVBRomDmgL8RT1eJqaufT5S2VLrQp2WBaCHlIwo7
-	yfjn0+RMBVCTHm78sYe4LyeNK18pi42HCy77qRfuhBAV1Xw6Mxj5ZZSkUEzajzkSnACRoO
-	bYzW2DhAGRsLTGve3aSvBrv8Hrgas40=
+	 in-reply-to:references:dkim-signature;
+	bh=5Th10ev/g0+tZgeEaozSkD98T3sU2jnHy8/A3gDiYQI=;
+	b=py34FcwaCzviu3DgPuiyxk/8td8MX/6VMCzAvpDyQyPAk1C2G+hsXXv07YCAIiVaHxicSn
+	2YCRwj6y7bCnyUvby7Lyj6K71X+3Mrd41w0h3OEuGPmpr+GUuBIIs74gaJBtvmwMoL81aj
+	+Mtx/q5WgM7naJ5AkFTVYYBO/tht8ZA=
 ARC-Authentication-Results: i=1;
-	imf17.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=JPkrGVRP;
-	spf=pass (imf17.hostedemail.com: domain of tj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=tj@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf23.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ieHIwqXi;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf23.hostedemail.com: domain of tj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=tj@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 6EDDA457E5;
-	Tue, 15 Dec 2026 20:53:44 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 272471F01569;
-	Tue, 15 Dec 2026 20:53:44 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 70E20413FF;
+	Tue, 15 Dec 2026 20:53:43 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2781F1F00936;
+	Tue, 15 Dec 2026 20:53:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797368024;
-	bh=FH4UbBuTkbRu+RX9OGIWVPieGJJKRk8zBYbOzIPxkaA=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JPkrGVRPJt0Ra3yoFdCZFHpfzaaSW9jcJme8dMoBfyjzD9X/Kopyqi5E1wPIXgelB
-	 2BzcejpkDEe6ZFDOQQv0Vr6vjMDUB63JxD12FNEBHiEhli52hHNafUoUtz5p7KLWm1
-	 8DDqY06Q5+hZihKPdEPAidN+Z+a8fqdK7rtSAossrObyKSqzTp2RPISAiOLeLkbHqf
-	 ToWx4Nxh9Q2eV1/Ezd2Ul7LeM5jVT6KqU2xDUvhHPdDWVjRE0Ekp5iW+IEEZnJDLLX
-	 cp4Lb7++8pYUbDP5BK3fLzY1aA6LueykGujR8hNW1YDba10ZMzxP8UWHMND4w6z7x5
-	 k8LiE5/UZV7/A==
+	s=k20260515; t=1797368023;
+	bh=5Th10ev/g0+tZgeEaozSkD98T3sU2jnHy8/A3gDiYQI=;
+	h=From:To:Cc:Subject:Date;
+	b=ieHIwqXiU/0OFGj9RsqQlCG3L4XuFumlrhNPmH7dqsLg1IJILulOf+iWGzWrxVBPk
+	 jPZWbdqBurpscVGnOzouqfvcVmfU5aM7s6nXL4EJvQqIAytfgbuMscZvx0VnBDo/pt
+	 5pBvZrS6flhVbxA0+NHC3j3Qu1DQMXyYuTbglZMZfmoy43VIivxJMBzS8vnadlotBE
+	 OiTm+A8fAAaEN1kK0/v1JgLUOBZ0ftCT3zqi8prdE1JQH3W5dt5BLg0FY0gcRp/s4F
+	 oKDf0ffmU33pnBRhwYOQqjfZXXZZAGbcH2EZwPu9ywd+NzpxwjJbYyBoy6Khr6wf2L
+	 Ze9q+qt0oafVQ==
 From: Tejun Heo <tj@kernel.org>
 To: Johannes Weiner <hannes@cmpxchg.org>,
 	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>
@@ -72,27 +72,25 @@ Cc: cgroups@vger.kernel.org,
 	Zhan Xusheng <zhanxusheng@xiaomi.com>,
 	Zhan Xusheng <zhanxusheng1024@gmail.com>,
 	Tejun Heo <tj@kernel.org>
-Subject: [PATCH 01/13] sched/signal: Add helpers for using signal_struct to refer to a process
-Date: Tue, 15 Dec 2026 10:53:30 -1000
-Message-ID: <20261215205342.1042564-2-tj@kernel.org>
+Subject: [PATCHSET v2 cgroup/for-7.5] cgroup: Give processes their own cgroup membership
+Date: Tue, 15 Dec 2026 10:53:29 -1000
+Message-ID: <20261215205342.1042564-1-tj@kernel.org>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261215205342.1042564-1-tj@kernel.org>
-References: <20261215205342.1042564-1-tj@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: b8ohkm5uysyyrnewyo1jqxbjpjkkzt9p
-X-Rspam-User:
-X-Rspamd-Queue-Id: 2719440014
-X-Rspamd-Server: rspam09
+X-Stat-Signature: 4erhz3mpcu6g4h4fwsqka3qcnh89wxet
 X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797368024-697385
-X-HE-Meta: U2FsdGVkX1+rQl8BIcPbi5oziksecvNDK2+LP1CHralL1OjR+ja2VXYVMml8YKDbI8i6fpTEla58f458HgsrzIfTkDqa8czdu6lhi/6wXaOn4q15a1teduIZD9vWk0l76xemtpe+cWvMQELa9rbgq8u0ZIy7l0dovFLxZt2Wr2zGjub7rLH/crukrbdZl7OSC9DQ1QwAsaOroQtdCi9huxCYLGyeb8HPk5ygD9dNCHVxyDDk5x+cNDspkwZj6FIwSRIAAGcbWPpN6OSkyEHNCkHI7M2nvHnFmzrXY9zT9gIjWgmuwhfWtLhmVoN0doDJz3XDH4G1VSAcVvdIlCNpPt+fPxCnzCihZkyn5NqcWSbwOaRSFLOkFOdPy2YW1opToszoE2abq++lTLcltu6DbLVNjg8P8l8zRCBZC21MkuWyCMXNiRjMG/0GcSZXSoe6oIrkpzW8YsmCIBqyHMg2fIVDSBYyEsVP19P0d7uQilsZj8YzpntUI/Ot9kh47pDqpHQKqP0NAuYJlJ2BjKs1WMqU/VKSvrOScrIdhsRr9EAuaoMri3zL1w7N2QWGFcSfKP6bJmk6PsWfs61Kb3Y6TKo9i7NEZUH3eYK0QGBX8SpSpKUDrFhOA9/fAh/dR4vmR7wl8CbU3RunSIsrM8NxRMoJTqhuSnQ1WW4vTrkD8oR3h/M9yO0+7Z59fsqJEZKQGNe4SeRKuJjKeWx7tLxv8kPA5afpQyEdnxD5vk46kfe9Xhg7RAZRUDtDn2N+aEVAaA/ZyeB/dDcbvGFsvvQin8KYUSI7NzfUC/57g0G3LGtkF7IUFY0wApmMkIhRFge95eckIGRI6VVGdAXDPB3uIhLBxAdySCj37D9wlbo+L9zdTbVWQw2o0NNgCpx7IpJcxQPJpXYjeNGoYKQSp9TYxRxcxpOf/DbXmk3wcfPsBNInEHg3qo60dyD0Bn3oMB/dfBARoM8VhK2twdqwhHR
- +pPNLGDc
- A1QC9xRPEbizvPS4YMncvYgSGOSlkdrgUZ2z3Slc8Omw52vIewa4PAkQghuHR7A9ebCgTGEC7KQrcRAO9/8QI8zWIiBviiCHvhmGIKhGfy6rC+ZB8vVrM9HzeTPyiVlj8lmfDPO3GxvFAqs1+HuYiDWy645ABrBstx+HgwknrMvXEYG2gqxxFSxXq4yO2qOKI+Vi0w/IqHa8nWuxWs9QpRY9GEGvlnt3B7ltLQ+0HSQIQvmYR6BiSITm8j2W3m/kRCYc3LrjkM9+mYMxgxZ9DfDFPsJ5D4HN0H0ahiqBbI+gl1Hfi9EdumNCcYpPmon3AUvVKA204SH64gbie/JOPinNmLFlaHfabB6U+RIjRMdN65hZ51O1ztYww7MktQjwgQJq+TqeZuRnJxFXXotAte9F95GzOzfdIXwkwDHBwe6aOFfnG0F43uamjWacGJv0r/OG3os4xUl0GsfJGJzuY8Ee1r7wn1nlxthml4Ih+MhvduxUoQEJQdXWxSad5kJXeVf5tKriEUypGdeNdpMAW3XgXT7kkyO7I+jP4/W9LOmHTftE=
+X-Rspam-User:
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 4373214000E
+X-HE-Tag: 1797368024-814508
+X-HE-Meta: U2FsdGVkX18zs7qFus7brzWJgH3HnAG8CPrTjBnP2j+xKOaNwPDpkMPyt7Ma4TwT/mce5/JEEUYrMHqqAVeS1ZO5Fbo+0RCoGsxYejXGssR30ok+sVK+ENs2j3nQ5hsurA8m4N6SonNBz+uYqAEJGjo2DIiP5XN2OwmIQ4qe55f7ksSCITZNNlS3lm7mh9xdb24euqlKQYjMtqPWsVdONOcZ8fKzNOZOeZ6MSbKvi5+v+H/CFW+Nie9DPyU9ZQOrFewiCYwFezBefXLH+XkxffIJW7QUsNbIKmEgcaFMwuhXABY6kO/agm6ZW9bTUeA+1mdZBpq36o7keeCE8jR5btl9Gt7QI+OnP2w7NWdu/QSbtKmVUZdpLr2TvPvgyZxPkqhR03pHnZUS8cL2Wy/iZ4v2S3O2tV8IHr3rB/Kwx79Rkn7mKo4XlhrNg/NcO2xPZVYtvKUyhcovcl3vzlPvLRiqUenMGkLW0IwdqEVCQ0qedFaN9A/tlk9nBHMfF9VLS470Ma2t25w5Y0nWxUHIkQN0yl7vg7fjWMtaxUbbsIsQ9a2zmW8kUs+HTkqjiChIXR8XHVOWbwCPvTmvefiiLOCRug+syu2pNkt7L0ytH3emIcBBQyySvBZMcuqu/PZohLCgEUTmVM1zLGenF1SIqajqob/wRqLD+R+taA8MSomXv8IawjXM221Y5gtDyWSKpvTU5jcJjgF9w/fDGFz3jfVx4s1IR1OQxYgX1idSWFzMv9POtoF7E1PJP+2niZH0/z9CLaMWuP3SIy62vEaDSevIEu4iqxTA7j4xm2AXvbin6qej/1jzPyDGuyvgzFjYeq5xH1cn8fDkYxnECQWZ97KU76itxKjYqRwJeiMVeqqAjAloswlBBNjHs8F6CRcljd0qHgtZa8DWTHJ2bnC3YiLNaSW8sJtBkKkuxTLEtVSE+BrlRsKHUynCVkovtVBNNVZjISvAH7szRQi9oLh
+ 24wcvEgA
+ MPpwrPR7VGRK3UXEKHpXC344GFMGsNU2N4GOK4VMmBkFyO4l5k805Eieqw4FSiOq+bj+Z81b4UAQgnkRZaasUFi9mUZlAwQB9eZyS/jEDCZZu4S+5kpqGVHZS/ImIN6GPv5ERUiAwhXNiMyjBvfTUSHQhk0TlfI6vu/HbcDxE0dMFnyOiftLHSyh5g9O/zT2pyghnWr/Hjo/FJIDVOl5rVV7Y8bbbhA6ZiJDA8fHlWsDZgU7mLAUaqBVMiYz8UdH7n7lVNnxpyWPDHQxOIm1KyEKrvGx1r+7KAGj2ji5ESLcMTpPSVqxOMcxSwe12lkVlL4PQjwYpt1MpQ7yHxbQJfWSpoFV0UlYY3ZalMrFhoQrlSbBYHlb2F0gEwsNax/3eIPOLXC6tG+LcudAkAzQLS5T48k2YIsUSSs4X7vmfNzqnvkAB0TYuO0YBquB4JE4cwqO8k4v2moqbssMcUSVTPbFsRZEa1dTilSHUs5d75H7iElc=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -101,75 +99,126 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-signal_struct is shared by all threads of a process and lasts as long as the
-thread group does, but nothing uses it to refer to a process. Only the tasks
-of the thread group hold references on it, put_signal_struct() is static to
-fork.c, and there is no way to get from one to the leader.
+Hello,
 
-cgroup is going to track which cgroup a process is in through its
-signal_struct and walk the processes of a cgroup through them. Prepare for
-it by adding the helpers it needs.
+v2 (review fixes, prerequisite applied):
+- Use get_pid_task() in signal_get_leader() (#1, Oleg).
+- Initialize ->cgroup_threadgroup_rwsem in cgroup_signal_fork() (#2, Oleg).
+- Keep showing the cgroups of the thread in /proc/TID/cgroup of a thread
+  which isn't the leader (#10).
+- Mark the css_task flags precise in the verifier so that state pruning
+  can't skip the check (#12).
+- "cgroup: Don't miss migrated tasks in task walks" and its follow-up
+  patches are applied, so the patchset is based on cgroup/for-7.5 alone.
 
-- get_signal_struct() and put_signal_struct(), now available outside fork.c,
-  to pin the signal_struct a walk is at.
+v1: https://lore.kernel.org/r/20261212013028.2105011-1-tj@kernel.org
 
-- signal_get_leader() for the leader with a reference, or NULL if it was
-  reaped.
+cgroup tracks membership per task, and that is what controllers work with
+as resources are consumed by threads. What users see is processes:
+cgroup.procs lists and moves them, /proc/PID/cgroup reports where one is
+and the memcg OOM killer picks one to kill. cgroup has nothing which stands
+for a process, so it uses the thread group leader in its place. A process
+is in the cgroup which its leader is in, and a walk over the processes of a
+cgroup is a walk over the leaders.
 
-v2: Use get_pid_task() in signal_get_leader() (Oleg).
+This breaks down when the leader exits while other threads live on. An
+exiting task is not migrated, so a cgroup.procs write or a
+cgroup.subtree_control change moves the live threads and leaves the leader
+behind. From then on, the process is reported where its leader was left and
+not where it runs. cgroup.procs of the cgroup it runs in doesn't list it,
+and a memcg OOM there can't find it while one in the cgroup it left can
+pick it. Zhan Xusheng reported this and posted a series which made the
+leader walk visit such a process through one of its live threads [1].
 
-Signed-off-by: Tejun Heo <tj@kernel.org>
-Acked-by: Oleg Nesterov <oleg@redhat.com>
-Tested-by: Zhan Xusheng <zhanxusheng@xiaomi.com>
----
- include/linux/sched/signal.h | 19 +++++++++++++++++++
- kernel/fork.c                |  2 +-
- 2 files changed, 20 insertions(+), 1 deletion(-)
+This patchset gives the process a membership of its own instead. A
+task_struct can't stand for a process, as the leader can exit early and is
+replaced on exec from another thread. signal_struct can. All threads of a
+process share one and it lasts as long as the thread group does. It is
+linked to a css_set, the domain css_set of the process's live tasks, and
+follows them when they are migrated. Tasks keep their own css_sets and
+nothing changes for controllers. The process membership is a layer in
+cgroup core which matches what users see to what controllers work with.
 
-diff --git a/include/linux/sched/signal.h b/include/linux/sched/signal.h
-index 0adb51ab1542..8804580416ad 100644
---- a/include/linux/sched/signal.h
-+++ b/include/linux/sched/signal.h
-@@ -740,6 +740,25 @@ static inline int get_nr_threads(struct task_struct *task)
- 	return task->signal->nr_threads;
- }
- 
-+/*
-+ * A signal_struct can stand for its process. It is shared by all threads of the
-+ * process and lasts at least as long as the thread group does.
-+ */
-+void put_signal_struct(struct signal_struct *sig);
-+
-+/* the caller must know that @sig has a reference, e.g. from one of its tasks */
-+static inline struct signal_struct *get_signal_struct(struct signal_struct *sig)
-+{
-+	refcount_inc(&sig->sigcnt);
-+	return sig;
-+}
-+
-+/* return @sig's leader with a reference, or NULL if it was reaped */
-+static inline struct task_struct *signal_get_leader(struct signal_struct *sig)
-+{
-+	return get_pid_task(sig->pids[PIDTYPE_TGID], PIDTYPE_TGID);
-+}
-+
- static inline bool thread_group_leader(struct task_struct *p)
- {
- 	return p->exit_signal >= 0;
-diff --git a/kernel/fork.c b/kernel/fork.c
-index 8b108ed37152..674eaa56caf6 100644
---- a/kernel/fork.c
-+++ b/kernel/fork.c
-@@ -773,7 +773,7 @@ static inline void free_signal_struct(struct signal_struct *sig)
- 	kmem_cache_free(signal_cachep, sig);
- }
- 
--static inline void put_signal_struct(struct signal_struct *sig)
-+void put_signal_struct(struct signal_struct *sig)
- {
- 	if (refcount_dec_and_test(&sig->sigcnt))
- 		free_signal_struct(sig);
--- 
-2.56.1
+css_proc_iter walks the processes of a css through that membership, and
+everything which walked leaders is converted to it:
 
+- cgroup.procs lists a process in the cgroup it belongs to, and a write to
+  it checks permission against that cgroup.
+
+- /proc/PID/cgroup shows the cgroups of the process.
+  /proc/PID/task/TID/cgroup keeps showing those of the task.
+
+- The memcg OOM killer scans the processes which belong to the memcg.
+
+- BPF programs get the css_proc iterator. The css_task iterator stops
+  taking CSS_TASK_ITER_PROCS and a program which passes it is rejected by
+  the verifier with a message which points to css_proc.
+
+With the leader walks gone, CSS_TASK_ITER_PROCS and css_set->dying_tasks,
+which only existed to keep a dead leader visible to them, are removed.
+
+Nothing changes for a process with a live leader outside of threaded
+subtrees. In a threaded subtree, a process belongs to the thread root no
+matter where its leader is, and the files above now say so.
+
+Based on cgroup/for-7.5 (ccc2e4547ca5).
+
+This patchset contains the following 13 patches.
+
+ 0001 sched/signal: Add helpers for using signal_struct to refer to a process
+ 0002 cgroup: Use signal_struct to track which css_set a process belongs to
+ 0003 cgroup: Resolve the position of css_task_iter when it is consumed
+ 0004 cgroup: Add css_task_iter_clear_cur_cset()
+ 0005 cgroup: Move the css_set iteration state of css_task_iter into its own struct
+ 0006 cgroup: Factor css_set iteration out of css_task_iter
+ 0007 cgroup: Rename the task walking seq_file handlers to cgroup_threads_*()
+ 0008 cgroup: Add css_proc_iter and list cgroup.procs through it
+ 0009 cgroup: Check cgroup.procs write permission against the process's cgroup
+ 0010 cgroup: Show the cgroups of the process in /proc/PID/cgroup
+ 0011 mm/memcontrol: Walk processes with css_proc_iter in OOM scans
+ 0012 bpf: Add the css_proc iterator and drop CSS_TASK_ITER_PROCS from css_task
+ 0013 cgroup: Remove CSS_TASK_ITER_PROCS and css_set->dying_tasks
+
+The patches are organized as follows:
+
+- 0001-0002 add the process membership.
+
+- 0003-0007 prepare css_task_iter so that the walk over css_sets can be
+  shared with a second iterator.
+
+- 0008 adds css_proc_iter and converts cgroup.procs.
+
+- 0009-0012 convert the other users.
+
+- 0013 removes the leader walk.
+
+The patchset is also available in the following git branch:
+
+ git://git.kernel.org/pub/scm/linux/kernel/git/tj/cgroup.git cgroup-process-membership-v2
+
+diffstat follows. Thanks.
+
+ Documentation/admin-guide/cgroup-v2.rst                |   9 +
+ fs/proc/base.c                                         |   2 +-
+ include/linux/cgroup-defs.h                            |  11 +-
+ include/linux/cgroup.h                                 | 113 +++++-
+ include/linux/sched/signal.h                           |  28 ++
+ init/init_task.c                                       |   3 -
+ kernel/bpf/helpers.c                                   |  22 ++
+ kernel/bpf/task_iter.c                                 |  58 ++-
+ kernel/bpf/verifier.c                                  |  48 ++-
+ kernel/cgroup/cgroup-internal.h                        |   5 +-
+ kernel/cgroup/cgroup.c                                 | 703 +++++++++++++++++++++++-------------
+ kernel/cgroup/debug.c                                  |  14 +-
+ kernel/fork.c                                          |   7 +-
+ mm/memcontrol.c                                        |  32 +-
+ tools/testing/selftests/bpf/bpf_experimental.h         |   7 +
+ tools/testing/selftests/bpf/progs/iters_css_task.c     |  41 ++-
+ tools/testing/selftests/bpf/progs/iters_task_failure.c |  22 +-
+ 17 files changed, 799 insertions(+), 326 deletions(-)
+
+--
+tejun
+
+[1] https://lore.kernel.org/all/20261124033547.2373352-1-zhanxusheng1024@gmail.com/
 
