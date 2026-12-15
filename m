@@ -1,183 +1,112 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 54112606A324
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 06:14:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B84CE606A31D
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 06:17:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=crusoe.ai header.i=@crusoe.ai header.a=rsa-sha256 header.s=google header.b=DUg7z7Lx
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hbUYHu+H
 Received: by kanga.kvack.org (Postfix)
-	id 657156B00EF; Tue, 15 Dec 2026 01:14:47 -0500 (EST)
+	id A2C446B05B2; Tue, 15 Dec 2026 01:17:09 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 608A26B05B1; Tue, 15 Dec 2026 01:14:47 -0500 (EST)
+	id 9DE2E6B05B3; Tue, 15 Dec 2026 01:17:09 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 4D00A6B05B2; Tue, 15 Dec 2026 01:14:47 -0500 (EST)
+	id 8A5306B05B4; Tue, 15 Dec 2026 01:17:09 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 1944E6B00EF
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 01:14:47 -0500 (EST)
-Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 8507F40EC6
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 06:14:46 +0000 (UTC)
-X-FDA: 85545203772.07.85B84AC
-Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com [209.85.210.178])
-	by imf15.hostedemail.com (Postfix) with ESMTP id 6ECA3A0003
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 06:14:44 +0000 (UTC)
-Authentication-Results: imf15.hostedemail.com;
-	dkim=pass header.d=crusoe.ai header.s=google header.b=DUg7z7Lx;
-	spf=pass (imf15.hostedemail.com: domain of saravanand@crusoe.ai designates 209.85.210.178 as permitted sender) smtp.mailfrom=saravanand@crusoe.ai;
-	dmarc=pass (policy=quarantine) header.from=crusoe.ai
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 5A77B6B05B2
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 01:17:09 -0500 (EST)
+Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id ACA14C0E27
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 06:17:08 +0000 (UTC)
+X-FDA: 85545209736.26.7D2DA8D
+Received: from mta0.migadu.com (out-215.mta0.migadu.com [91.218.175.215])
+	by imf03.hostedemail.com (Postfix) with ESMTP id 7B40820005
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 06:17:06 +0000 (UTC)
+Authentication-Results: imf03.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=hbUYHu+H;
+	spf=pass (imf03.hostedemail.com: domain of muchun.song@linux.dev designates 91.218.175.215 as permitted sender) smtp.mailfrom=muchun.song@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797315284;
-	b=SPtejpVrq2+YTNUyj054Hrj90jrVyP1WXX6l2rAmhyt9HWOV54BTVWKlnRkEZAkeEak3fT
-	r1p9gOUGP/g5VQn4KVjA4nf5sGJeEyA60WHLROeYXHFMzeegjf9ilhNNh4KB9OQtQumiS6
-	jzWmYHpXb9b2YF49Y97pf88GORGN5oA=
+	t=1797315427;
+	b=C8Iy9NTCkULxdy3eBaehfoEKTol8O+W9RXf7h+qw49CcgzcmWpW6BB1ARTCv2KfIHo7RYv
+	mQ5weIBEnJpGFxLiMGng2QxRaSSqInX4aXz29kOWzDNJU/f3v8REZAuh5hDx8dANe3+o7o
+	YxNscIGjacY8SiQWVHyKsn5+WIXJW44=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797315284;
+	s=arc-20220608; t=1797315427;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Mf5sb9DrYGMjjp93azl4ZvtoT5kbkBt34XHlL1kWShw=;
-	b=Cks6KNJz1semoI6Cg3GtppdpS1wWprTHbp9VGl4TCG/Flf6rNwLfxZKuSQEwqZFaqUsqLD
-	VOxnIM9VYBDYPFcdatzliEkvz9377jDc5KgFzdRyGvKjdWRQeBhf+mi1/sIO5aPF5u9t8T
-	IbXnQKbFht6I21v1P2RhRL/Lu3LMrPQ=
+	bh=43nBZIsN1ZTHRfLcyZd8JuQ67AyfJ78p0hblBGGjsN0=;
+	b=IvpTEOZ+ChnOrqFzx4dkS1n+BWba1K0ETTzi/042k6jClgqZWnDqgyMbGaumlvYw9RXj14
+	NQDBLKgn6NotIyul4FopYeg7ix3qx95Eeyo7/Hg7E48s/+09xW1gTQpgB9uQN08v48FBEP
+	Y1Oi/yioerj04P7pTEnWdq3W+J3duXw=
 ARC-Authentication-Results: i=1;
-	imf15.hostedemail.com;
-	dkim=pass header.d=crusoe.ai header.s=google header.b=DUg7z7Lx;
-	spf=pass (imf15.hostedemail.com: domain of saravanand@crusoe.ai designates 209.85.210.178 as permitted sender) smtp.mailfrom=saravanand@crusoe.ai;
-	dmarc=pass (policy=quarantine) header.from=crusoe.ai
-Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-8c5ebbc5150so264556b3a.3
-        for <linux-mm@kvack.org>; Mon, 14 Dec 2026 22:14:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=crusoe.ai; s=google; t=1797315283; x=1797920083; darn=kvack.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Mf5sb9DrYGMjjp93azl4ZvtoT5kbkBt34XHlL1kWShw=;
-        b=DUg7z7Lx3TqLued5q6v9syELQzAVoIMcOnWHaK91Pnkc6YTnmSf/hg+HUNyr4Zg9Dd
-         zu/ynkC1/WOad6iXVjPXvB6Ug9uRaLAqRIohaHLdTNFkEjfTwIbI7fxsuPwiuU6I24Z5
-         b9qZrYmWliC+17UQ2Yx5ODGrE2H9doHTB/u1tvKzGvwoWD7qu2cv4a7vH9MHjN20en/R
-         fey9FZCjq15HwLxJC471iUSZJmEKHC/wNOo2HDZCWJs2vzGGM/wCRDORm9nR62A57paS
-         WAW9alzb0f5c8mEwd2X7Ot9NyHmCeITBdnavmgnhViOuzXTAZokJmin0KgiI1SgEyga2
-         X9NA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797315283; x=1797920083;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Mf5sb9DrYGMjjp93azl4ZvtoT5kbkBt34XHlL1kWShw=;
-        b=FOceFHgvY0JRRDN/iMr6rWYMyFGBsZfyfjgyCFJziHQvtdW+GFgjeho9GTClfNdJoj
-         FUT1m/wm/Cw73xaZqFW5TUx6fkIpFAt88QZrLWXr2auf+GMQ+kBRJMS5gmmbQYnzZSZY
-         ndcbP0J5DNTgeV/BVwouB7DXTR7uRkggmFj/towt8xt1nsP9VP1FiHX7yRhPUDqynz/O
-         31CGcgnF1F4GT//nrSHcbINFOX4QYgBfYzmPGRnAqULBnmOOxq1/6GBv6MbZnKcSNspF
-         tdPhcPZnFvKQ0zghmldtdjCdOrS2YxNlyR4X7qRktYi/dUXLPFxvtGy9DZsjMIzrLyWN
-         1myA==
-X-Forwarded-Encrypted: i=1; AL+hErEBLWqunqIpeEk29ncEuM+9xyM5j+IiZVEGDUBJz8VgKrBkBWHdl3jfYQ9sqWu0b97U+VhoZNmZXw==@kvack.org
-X-Gm-Message-State: AB4q+uETZ6m9I+CG8bch2SVAawOyk05N3hDolmk4qHJJx7j7mEE1fBKX
-	gR1HGlaUsFPnBElyUROxpu3A76EI+t0aOa8NmnMYN6HOYDsfMAT5cZrpZ+nZdXdD8KM=
-X-Gm-Gg: AZFdTZcJHsbwXF/z6QsW9UClWx5TwzWfiW8w0eHjMsskmBavkKjZ+VRaVU1IeYIjMDT
-	GMZIRQyzPp8KWKuNfWBBnxrkm6a8c5kQu7QzzDUiP+gc2r70nQ++9ncwsm1NpenK/fk4YkgIWYG
-	grjfnKobf2FiEwUTPyk0V2HcZLU19wX0LFPwDjucr2I7SWkXgdRBFBOkblTH4S+uaAYwQe30jHx
-	9COa1yDhxq/Y0JH+r27RtcxNNIKyT7tcAFvw3b6iiw2s78YG3Mg6dfSGo/7FBI5TECUj6vAvLnK
-	DS2gjjoN8VSip8F7CwWDa6jcyBSt1pv0lkJy+owfk/ZU7czfaz2ILpjYE87cC5uL80sdbIcz0LV
-	5P/HKCq5H69kA05oEK6sI2igG/R6okKB8nVk9amHcghYgD1ag7stEohsYGSzOtGTH0B6IdN7FZl
-	tr3mlsncJclA4m08RkMPRzJ06beTFH+p86rhKVyiGN2dc5crpMAhfseMloGDVrWHYzjsJLO2VKK
-	rXSW+ji2h5JC4nbHvpFguczqVJhsbqlY7oW0Htc+TeBSa7Ds65J0QvHTjItj0wQ58nMpghCIdf5
-	NtYmUy2xmUV0QCEzhjujS5fwwzvnO8z2arTQy6l+ZXjEOtbYN3T9oI//ZDOSJPF5w1L89y9eq4V
-	96EqlwknuzRcdnTyJIjLQsPlJjMg=
-X-Received: by 2002:a05:6a00:182a:b0:8e0:91dc:9944 with SMTP id d2e1a72fcca58-8e9ea5d81bcmr6524119b3a.25.1797315282996;
-        Mon, 14 Dec 2026 22:14:42 -0800 (PST)
-Received: from MBP-Saravanan-D.civet-hops.ts.net ([2405:201:e012:b159:a1:2265:a312:b8e3])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef79703a0esm827891b3a.17.2026.12.14.22.14.20
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 14 Dec 2026 22:14:42 -0800 (PST)
-From: Saravanan D <saravanand@crusoe.ai>
-To: Pasha Tatashin <tatashin@kernel.org>
-Cc: linux-kernel@vger.kernel.org,
-	kvm@vger.kernel.org,
-	kexec@lists.infradead.org,
-	linux-mm@kvack.org,
-	kvmarm@lists.linux.dev,
-	liveupdate@lists.linux.dev,
-	Ackerley Tng <ackerleytng@google.com>,
-	Alexander Graf <graf@amazon.com>,
-	Anthony Yznaga <anthony.yznaga@oracle.com>,
-	Baolu Lu <baolu.lu@linux.intel.com>,
-	Chenghao Duan <duanchenghao@kylinos.cn>,
-	Chris Down <chris@chrisdown.name>,
-	Daniel Kiper <daniel.kiper@oracle.com>,
-	David Hildenbrand <david@kernel.org>,
-	David Matlack <dmatlack@google.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	James Gowans <jgowans@amazon.com>,
-	Jason Gunthorpe <jgg@nvidia.com>,
-	Jork Loeser <jloeser@linux.microsoft.com>,
-	Luca Boccassi <luca.boccassi@gmail.com>,
-	Maximillian Heyne <mheyne@amazon.de>,
-	Mike Rapoport <rppt@kernel.org>,
-	Pankaj Gupta <pankaj.gupta.linux@gmail.com>,
-	Pranjal Shrivastava <praan@google.com>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Praveen Kumar <kpraveen.lkml@gmail.com>,
-	Sagi Shahar <sagis@google.com>,
-	Samiullah Khawaja <skhawaja@google.com>,
-	Sourabh Jain <sourabhjain@linux.ibm.com>,
-	Tarun Sahu <tarunsahu@google.com>,
-	Tycho Andersen <Tycho.Andersen@amd.com>,
-	Vipin Sharma <vipinsh@google.com>,
-	Vishal Annapurve <vannapurve@google.com>,
-	Zhu Yanjun <yanjun.zhu@linux.dev>,
-	Alex Williamson <alex@shazbot.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	David Rientjes <rientjes@google.com>,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	Ingo Molnar <mingo@redhat.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Kevin Tian <kevin.tian@intel.com>,
-	Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Paul Turner <pjt@google.com>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Sean Christopherson <seanjc@google.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	x86@kernel.org,
-	Ard Biesheuvel <ardb@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Chao Gao <chao.gao@intel.com>,
-	Dan Williams <djbw@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	James Morse <james.morse@arm.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Vincent Donnefort <vdonnefort@google.com>,
-	Will Deacon <will@kernel.org>
-Subject: Re: [RFC v2] OrphanVM: The Caretaker approach for Live Update
-Date: Mon, 14 Dec 2026 22:14:11 -0800
-Message-ID: <20261215061416.27322-1-saravanand@crusoe.ai>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261207040844.3940737-1-tatashin@kernel.org>
-References: <20261207040844.3940737-1-tatashin@kernel.org>
+	imf03.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=hbUYHu+H;
+	spf=pass (imf03.hostedemail.com: domain of muchun.song@linux.dev designates 91.218.175.215 as permitted sender) smtp.mailfrom=muchun.song@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=43nBZIsN1ZTHRfLcyZd8JuQ67AyfJ78p0hblBGGjsN0=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797315422; v=1; x=1797920222;
+ b=hbUYHu+H9FQ+6ereg0vvVVqCILjbpPBr/orzlR3jykGNMdkijq3JgA4RL+7TfmdMYbEeF80K
+ gRvhXwiLFbt6vb3x0klkSZEOl9c3pQLz/6DR6hUDdUzYxmNyEbMpbWXNQ75ZWZdJH/z6m2suqD+
+ AQD4ZY0frJGpT43PXLCzORVo=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id 760f51d0004b8bf3;
+	Tue, 15 Dec 2026 06:17:01 +0000
+X-Mizu-Trace-ID: 760f51d0004b8bf3
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain;
+	charset=utf-8
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH v5 00/18] Another attempt at HVO support on arm64
+From: Muchun Song <muchun.song@linux.dev>
+In-Reply-To: <CADrL8HWV5TnZEa8BDNKS5eU-Frx8Wm+dO6iHCp2+LRTA=K+KpQ@mail.gmail.com>
+Date: Tue, 15 Dec 2026 14:16:47 +0800
+Cc: Muchun Song <muchun.song@linux.dev>,
+ Will Deacon <will@kernel.org>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ Oscar Salvador <osalvador@suse.de>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Kefeng Wang <wangkefeng.wang@huawei.com>,
+ Nikos Nikoleris <nikos.nikoleris@arm.com>,
+ Linu Cherian <linu.cherian@arm.com>,
+ Mark Rutland <mark.rutland@arm.com>,
+ David Hildenbrand <david@kernel.org>,
+ Ryan Roberts <ryan.roberts@arm.com>,
+ Nanyong Sun <sunnanyong@huawei.com>,
+ Yu Zhao <yuzhao@google.com>,
+ Frank van der Linden <fvdl@google.com>,
+ David Rientjes <rientjes@google.com>,
+ linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org,
+ linux-mm@kvack.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <80ECD6C5-1B8F-4E4D-B83B-4118444A80D5@linux.dev>
+References: <20261210032427.1373164-1-jthoughton@google.com>
+ <92036D1B-FCE1-4DDC-A775-50CFD9831899@linux.dev>
+ <1EA16D12-B744-401A-9DEF-20FD36B8CF53@linux.dev>
+ <CADrL8HWK=tHZqZb034eOYas4DEV+PRczeW0bZN2thgg262GcUQ@mail.gmail.com>
+ <AD346DF6-403E-42EB-A4ED-1AB11DD5C182@linux.dev>
+ <CADrL8HWV5TnZEa8BDNKS5eU-Frx8Wm+dO6iHCp2+LRTA=K+KpQ@mail.gmail.com>
+To: James Houghton <jthoughton@google.com>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
 X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 6ECA3A0003
+X-Rspamd-Queue-Id: 7B40820005
 X-Rspam-User:
-X-Stat-Signature: 9bmfxcoyurnt6dbci345ch9q1wucpjt9
-X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Stat-Signature: x8dngssjphgg47qb59omq4kxq4ikur6m
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797315284-376913
-X-HE-Meta: U2FsdGVkX1/Um1MVtA+7lxpjy5iRCbGnRwECAnxYXq2Avd/zXfMYXYpIu/cxn2o6TB6gXlA6z1i5wKwz+tD0tz3qRJos3/KIIHwJ/l0Mk16ERNVoihPz6+e5dvgvNhO03mbvnE5YBFBTwOrwE+ZQlReKPKKFozri0u7Vxlw1Yhv5NjKZzud8Q3yhv3WEU4BP0dwuSDF1eDDonfm/AbvjPUp7D24ffJc7nNLUtzfv3XeIsa7YLGMi1/6sy7kZla7RU6YAUSpwHuUKiKNlU+cbtl82WwimPzOvKsDWyK+wmSXb4AT8fscuFFvNHaQpnQPOkL7fEYRguJzr8ggUo3WQk86i0i3DLxnk7TM/a7qgSosFpndz9RGP6KQ63GQnVGt22wqduOaemp5ux2E66uw7oSR4/13s+0qZW1CyNV1o2sPisdrAee7d9Yjk94yhEzJcyY/O2hSxZnQGWMGs9YdRG1B4ExNv9AhT2KJGDhjaAuaJ8SWHSB+WiuGEWeQk3a58LPt4Via0kjuC/YKPp/o69okvubBpyVOW353SYXX1UmEPATzsd2wJQlBaQ4+U9yehETULfwvAyX2WGJrPLVyesC/nGgeUmdBRO18eDPvDBV101REB39XIZohoSB1zJmJl/vYR6PCOnNCKgh0f+SRe0ZOjTpA6bKzyvYPWxuoNFxvcZLeTiIJ00uwM1MrAjTiWS1mZNOXfQmdLpVunMfz1WWvsKpaqZIbcqpLENMi3a3hNqjBfkQ6rHwy26weY7JIGBqcbbmy7+IuCJruMsq5L++TnHkSU2bjq9Jbck32xFB7D5nUl0++6FQsavrNJJFnBJrTjcZ09dW1/dgqAfJfuWrL1V0nIY9F5ajsv3vByC1rE9vRSGKb0groyIQEuyi3XazhhYJH3LV+x4qZSFwYdVLp03uEKWDWZCuUqQQruf7IOFojavFreK2cfWLT4+ci3suqkyO23Io2N+tEim8A
- XtpQi7V/
- fei/67iiVUY6zQq3tXaeJxtjlAzYZ6eRrMgBPTpshTONEnWPIKNxEbawLCfZVPNUTg8LmOVtEc5U4wldWbMjTZEyw+U+PYIpDpyYPdu1DvNCbwYG3kuUlOUW0Ea1ZGQISA4E4dovzYCYfSdm+yMa+sm+VeKjc3NvldWRLHu+h5kGKRmhLaU2Mh1mcsNxrMMIzjXZwtUVCQ2BfJVYA0sfmNSpxRii0HflqAn2rnqAW385wXHyki/U5bC9s6Fxm5648rYk61xNcr27HkUTQiGD3Hc1jbxDmgxf5cBW4ov8g9kwypLWmhv/B/9vflhsYlGZqCr52bbYJtK9TPOfH4RtCgpvUaqBtmZIyV5H9Xnzr11FzTnReveOdKYl/4OsrVA01zcFs4bKAttTGGttadqniY5sxwAo0LrXrMmybp/LBsPFhLYKcJ9EbKDxkGy4Aj4pV72woskejjGzcaYV8/Z4DfSAW9EHyIJfJLjono2F0qlvUiQWixQV+u/VaXalnVVawRKBTXSTgLcG82vT7DZupdYNrKyYJvXXmbBHn7VJeiqLdy5n6Hq29MSeww+g8JeKJt47lP7DshSgrr2w7o0OnC6aB9lIlcDjuTRfj+byNjShxN1neMtvI2c75vpZ3IH+r8yLqIzs6x4OXuoint8RNI3v6p9mluG7e3Xqo
+X-HE-Tag: 1797315426-214465
+X-HE-Meta: U2FsdGVkX1+ViBssMUG/akxeu44ekG7cdm4O19bk9TK/dXX7wEbh23h2dfLhOV/6L4r5o5Et99W02/qrSOcd4invux+gVuGkQimKgFxS7cW+vyqxJ1PhYXZYgvuLKWbuvRLm0TBm4gBzuARGjf2GeJVPzJTodiN8mKszco9/p2jFQcSiifGELJpfHMplcfA6j3QTLi4wjvNH+qL67cXqOjMA4fhU3EQGYS/9xtip4yYpCa8aftvXTiAr0iPn5zq8ThuNzSmyxgoxRKDgoW1iIx0y6RGlu3pZCcMpbRRUVfDKBOcbSux7TPGJ7aopcBXqP50qVfgDodOafggEFzRn0i2UyRX5ye9rXWRvBvU4I96lJebtmCvElO6btVyU/LjZEZntf2Ywwo3LBvS+iOIoYzo/vTWbkEcOszomFXV7pu4+IQa9u5BqxXOj1tu/fUah2WKJKpX6Kzd7zeO3nrIHImufxMueJiIl2hJ0Hahc+cLlU0MEIX5N7+ziHkBQwf2+dQ+CHmIZMQrTK0zG/8RqtCvsnPX57hyyQ1grNy/vtxvvetI8F7WAtWaRxLwujuUV6oHRcz3mdP5drEawA6ghtAbchc9NLfzplYWch0lUlYYRpj0bN5XtvgTsDi4HAWvplh6dsQ9ueDmXhtdV2AoBl+XiN1yYKcQChdVheqZsRBNQ5Eo98I+0RI0wNlHDYnZTAe7t+xe2X0Cdp/2yhdkFGsENnIe1Y46rdqpXQ2WgaC4FIArFgj/99q+S1cANEWqDAMlFyALwXCz736Rl8ulZLHeRlhhtUYWzjYoLtIPhLa3zSWJvDmINO26Z2zwb88rlOiauN7fjffiBBru8lQ6l+BiNem6/73nP2cH9gHvFYU3DBGVLeHtBhaJGNzRLN35EWsmDHIKhd6RHU5l470sLOax+yS41EQjCYEm434vwHj6TNb5C+2LQxPVoMd8uWl4EzmsQWFtYx/m20LSxe9k
+ F0pt1OK+
+ WNnWzdyxyniIfeFpcQACewjzbuB9lZVu1+bqrGn53jrYZ0udHsS5FVr1sCFnuj0v5T7E5QaomMHOZ5Evxgi0HogQsIN1PSGMKbIaE+72tLTcbW8XHvL+QbwHxM+erbtL7IKjx5mUTcm8z8jfED3AYQEunrCtRgbnmJCqNzwhUHySlo5HQ/ynmbn9m33qfm/bOZybXHWqUEiUQF5gwum24JW4c1R8HLB/IRu89PAejcshsLmzoE8EzB/piLQRN5jN4ON7A2waXybP443JfZBkOsz985RuMlBIAiwnrw6v3gFLQ/PiS+H6GpC7lS872JnRn7YrxEOzGWX2cqHLqMwDZgrZA2ez1UP4BsNst4GARrbLvNwgpj7/H5xQiqXsdCvbKbuw3A8yLIIqMQFwzmNyh8+H8X9TpZ+ahnxkKQ/ez9vSnWIeeJnu9yBkbaxm+ZRg5UEBMUdELLJtpF3QsPZ9i2xKPR+7akGRsc9JZ6H2LZZ7mPMN9K8n8PyrsnQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -186,120 +115,187 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Pasha,
 
-Thanks for writing this up. I raised this on Dec 14,2026 Hypervisor Live
-Update call and I am following up here so the questions are on the list
-with the relevant parts of the RFC next to it.
 
-On Sun, Dec 06, 2026 at 11:08:43PM -0500, Pasha Tatashin wrote:
-> Management Gap: the interval in which the host has no functioning
-> control plane: from MO1 starting kexec until MO2 is ready to take the
-> VMs back. With LC1..LCn, the VMs keep running through it.
+> On Dec 14, 2026, at 22:26, James Houghton <jthoughton@google.com> =
+wrote:
+>=20
+> On Sat, Dec 12, 2026 at 4:45=E2=80=AFAM Muchun Song =
+<muchun.song@linux.dev> wrote:
+>>> On Dec 12, 2026, at 00:16, James Houghton <jthoughton@google.com> =
+wrote:
+>>>=20
+>>> On Fri, Dec 11, 2026 at 7:02=E2=80=AFAM Muchun Song =
+<muchun.song@linux.dev> wrote:
+>>>>> On Dec 11, 2026, at 17:08, Muchun Song <muchun.song@linux.dev> =
+wrote:
+>>>>> Hi James,
+>>>>>=20
+>>>>> I've been going through the v5 series and would like to propose a =
+different
+>>>>> alternative for the boot-time decision on arm64. The idea is to =
+decide
+>>>>> once, from the boot CPU, whether HVO can be used, and to let the =
+existing
+>>>>> section-based vmemmap optimization optimize bootmem gigantic pages =
+instead
+>>>>> of optimizing them later with the per-folio path.
+>>>>>=20
+>>>>> Current structure:
+>>>>>=20
+>>>>> v5 disables the section-based optimization in arm64's
+>>>>> vmemmap_populate() because arch_supports_vmemmap_remap() is only =
+known
+>>>>> after the cpufeature framework is initialized, which is after the =
+vmemmap
+>>>>> has been populated. Bootmem gigantic pages are then optimized in
+>>>>> gather_bootmem_prealloc() with the per-folio path, which requires =
+the
+>>>>> dynamic "false early, true later" hook contract and the
+>>>>> skip-already-optimized logic in hugetlb_vmemmap_optimize_folios().
+>>>>>=20
+>>>>> The BBM-through-AF capability is =
+ARM64_CPUCAP_EARLY_LOCAL_CPU_FEATURE, so
+>>>>> a boot-time secondary CPU that lacks the feature clears the =
+capability and
+>>>>> HVO is disabled; only CPUs onlined after the capabilities are =
+finalized are
+>>>>> rejected.
+>>>>>=20
+>>>>> Proposed alternative
+>>>>>=20
+>>>>> - In setup_arch(), after parse_early_param() and before
+>>>>> mm_core_init_early(), check the boot CPU's raw feature registers:
+>>>>> ID_AA64MMFR1_EL1.HAFDBS >=3D AF, BBML3, CONFIG_ARM64_HW_AFDBM, and
+>>>>> whether HVO was requested with hugetlb_free_vmemmap=3D.
+>>>>>=20
+>>>>> - Store the result in a stable vmemmap_remap_supported flag;
+>>>>> arch_supports_vmemmap_remap() returns it.
+>>>>>=20
+>>>>> - If true, hugetlb_vmemmap_optimize_bootmem_page() records the =
+section
+>>>>> compound order and the generic section-based path maps bootmem =
+gigantic
+>>>>> pages to the shared tail page while the vmemmap is being =
+populated.
+>>>>> There is no late per-folio optimization for bootmem, so the =
+"Optimize
+>>>>> bootmem folios that were not pre-HVOed" patch and the skip logic =
+in
+>>>>> hugetlb_vmemmap_optimize_folios() go away.
+>>>>>=20
+>>>>> - Model BBM-through-AF as ARM64_CPUCAP_BOOT_CPU_FEATURE: the boot =
+CPU
+>>>>> decides, and any secondary CPU that lacks HW AF/BBML3 is rejected. =
+If
+>>>>> HVO is off, or the boot CPU lacks the feature, the capability is =
+not
+>>>>> enabled and no CPU is penalized.
+>>>>>=20
+>>>>> - arm64's vmemmap_populate() no longer calls
+>>>>> section_vmemmap_optimization_disable(); it is identical to the =
+base.
+>>>>> Altmap-backed vmemmap is still disabled by the generic
+>>>>> __populate_section_memmap().
+>>>>>=20
+>>>>> - Device DAX does not need in-place remapping, so the hook is
+>>>>> HVO-specific and does not gate DAX's section-based optimization.
+>>>>> arm64's vmemmap_free() already drops the per-PTE references to the
+>>>>> shared tail page with __free_pages(), so the teardown works.
+>>>>>=20
+>>>>> Open questions
+>>>>>=20
+>>>>> - Is rejecting a secondary CPU that lacks HW AF/BBML3 acceptable =
+when
+>>>>> HVO is enabled at boot?
+>>>>>=20
+>>>>> This is the main policy question. I think rejecting the CPU is =
+acceptable
+>>>>> because HVO is a boot-time opt-in, and the sysctl is read-only; =
+the user
+>>>>> can boot with removing hugetlb_free_vmemmap to keep all CPUs. The =
+kernel
+>>>>> should log the conflict clearly. The trade-off is explicit: =
+current keeps
+>>>>> the CPU and gives up pre-HVO; this proposal keeps pre-HVO and =
+rejects the
+>>>>> CPU. The benefit is that the section-based path never allocates =
+the tail
+>>>>> vmemmap pages of bootmem gigantic pages (the late path allocates =
+them and
+>>>>> frees them at gather time), which lowers the boot-time memory peak =
+and
+>>>>> leaves more memory available for gigantic huge page reservations; =
+it also
+>>>>> drops the late per-folio path and the dynamic hook.
+>>>>>=20
+>>>>> What is your thoughts?
+>>>=20
+>>> Muchun, thank you!! I really like this suggestion. I've applied your
+>>> diff (with a few tweaks).
+>>>=20
+>>>> If we also make CONFIG_HUGETLB_PAGE_OPTIMIZE_VMEMMAP_DEFAULT_ON =
+unavailable
+>>>> on architectures that select =
+ARCH_HUGETLB_VMEMMAP_OPTIMIZATION_SYSCTL_RO, the
+>>>> policy handling becomes simpler: HVO can then only be enabled =
+explicitly with
+>>>> hugetlb_free_vmemmap=3Don, so the arm64 early_param handler can set =
+the vmemmap-remap
+>>>> support flag directly from the parsed value and the boot CPU's raw =
+feature
+>>>> registers, without a separate init step after parse_early_param(). =
+That also
+>>>> makes the CPU-rejection policy an explicit opt-in: it only applies =
+when the
+>>>> user has asked for HVO.
+>>>>=20
+>>>> This seems like a natural fit for the boot-time-only model; I'd be =
+interested in
+>>>> whether you think it's worth folding into the series.
+>>>=20
+>>> Selfishly, I'd rather keep DEFAULT_ON available. It's easier for
+>>> me/Google to enable this in our production fleet (where we know =
+there
+>>> won't be mismatched HW AF support) this way.
+>>=20
+>> We still need to configure the number of hugepages via the command =
+line, right?
+>> Why can't we just add hugetlb_free_vmemmap=3Don to enable HVO while =
+we're at it?
+>> DEFAULT_ON only saves that one token.
+>=20
+> Right, but it means I'll have to go and change the command line
+> configurations we have in the fleet (or carry a downstream patch). A
+> minor inconvenience, heh.
+>=20
+>>=20
+>> Moreover, regarding DEFAULT_ON: I don't think most distributions will =
+enable it.
+>> Since it only makes sense when the user already knows the hardware =
+supports HW AF,
+>> DEFAULT_ON seems tailored for customized/private kernels rather than =
+general-purpose
+>> distribution kernels.
+>>=20
+>>>=20
+>>> How about this: I'll make DEFAULT_ON `depends on
+>>> !ARCH_HUGETLB_VMEMMAP_OPTIMIZATION_SYSCTL_RO || EXPERT` (with a =
+small
+>>> comment). Does that sound reasonable to you?
+>>=20
+>> Therefore, I'm not convinced this change is beneficial.
+>=20
+> I'll just get rid of DEFAULT_ON for
+> ARCH_HUGETLB_VMEMMAP_OPTIMIZATION_SYSCTL_RO, that's fine.
 
-[...]
+Sounds good to me. Happy holidays.
 
-> The invariant keeps the rest of the design simple. Device, IOMMU and
-> interrupt-remapping state have exactly one owner chain, MO1 -> KHO ->
-> MO2, and LC is not on it.
+>=20
+> Thanks Muchun! I'll most likely post v6 in early January, and I'll be
+> a little slow responding to your feedback if you have some more.
+>=20
+> James
 
-[...]
 
-> LC services the data plane. It cannot perform control-plane hardware
-> accesses: PCI config-space writes, FLR or reset, MSI-X vector
-> reconfiguration, host-backed storage or network I/O, and host-managed
-> guest memory allocation (page faults on unpopulated or overcommitted
-> memory).
-
-The three cases that follow this paragraph are all requests that the
-guest or the VMM starts, and each one is either deferred, absorbed by a
-guest retry or blocks a vCPU until MO2 is back.
-
-I could not find the case where the device itself asks the host for
-service while the guest runs. An SR-IOV virtual function is the example
-I have in mind, and mlx5 is where we have seen it.
-
-We pass ConnectX-7 InfiniBand VFs to guests with vfio-pci. The RDMA data
-path of such a VF needs nothing from the host, which fits the LC model
-well. The RDMA control path is different. When a guest creates a queue
-pair or a completion queue, or registers a memory region, the guest's
-mlx5 driver sends CREATE_QP, CREATE_CQ or CREATE_MKEY on the VF's own
-command queue. The VMM does not trap any of this. Because the on-chip
-SRAM is very small, the firmware then needs somewhere to store the new
-context, and it stores it in host memory. When the pages it already
-holds run low, it raises a PAGE_REQUEST event on the PF's event queue
-that names the VF's function id and a page count. The PF driver in the
-host answers by allocating those pages from host memory and giving them
-to the firmware.
-
-This is the steady path for a running guest and not something that only
-happens when the VF is enabled. We have traced it from guest verbs down
-to the host page allocations, and on our hosts the firmware pages held
-for VFs grow with the RDMA objects the guests create. A large memory
-registration alone can ask for many thousands of pages.
-
-During the Management Gap the PF has no driver. MO1 has started kexec
-and MO2 has not probed the PF yet, and the LC cannot stand in because
-it has no PCI subsystem and is not on the owner chain. So a guest that
-registers memory or opens a connection in that window causes a page
-request that nobody answers. The mechanisms in Section 4.5 do not seem
-to apply either, because the request never passes through the VMM. It
-goes from the guest driver to the firmware and from the firmware to
-the PF.
-
-> MO1 keeps only its housekeeping CPU(s) and executes kexec into MO2 while
-> LC1..LCn keep running their VMs. MO2 boots as it would boot normally
-> during live update, skips preserved pCPUs in smp_init(), initializes
-> host devices, and adopts the preserved PCI/VFIO/IOMMU/IRTE state without
-> resetting active pass-through devices. The duration of this phase does
-> not affect guest execution; it only bounds how long the control-plane
-> limits of Section 4.5 apply.
-
-For a VF this is where I am unsure. The guest's mlx5 driver is waiting
-on a firmware command that cannot complete until the PF driver gives
-pages, so the length of the gap does reach the guest, through the
-command timeout in the guest driver. I do not know what the firmware
-does with a page request that stays unanswered, and that may be a
-question for the mlx5 maintainers.
-
-1. Is a device initiated request to a host PF driver meant to be a
-   fourth case in Section 4.5? If so, is the expectation that the
-   device holds the request and MO2's PF driver picks it up after it
-   adopts the PF ?
-
-2. Does the design expect the PF driver to prepare before MO1 starts
-   kexec, for example by giving the firmware enough pages for its VFs
-   ahead of time, and would that be a new step for PF drivers in the
-   freeze path ?
-
-3. Is there a bound on the Management Gap that a PF driver or a guest
-   VF driver can rely on?
-
-4. Or is the expectation that an RDMA guest gets the PF itself, so the
-   guest's own driver gives the firmware its pages and nothing is
-   needed from a host driver during the gap ? That would take the PF
-   away from the host, and we use the PF today to limit the firmware
-   pages each VF can consume.
-
->  | T3.7 | VFIO live-device preservation and BAR dma-buf preservation     |
->  |      |   Keep bus mastering and DMA active without reset at freeze;   |
->  |      |   preserve PCI config state, resizable BARs, SR-IOV PF/VF and  |
->  |      |   iommufd domains (ATS, PASID); VFIO BAR dma-buf handler for   |
->  |      |   P2P and LC exposure                                          |
-
-I read this, and item 5 of David's PCI roadmap [1], as preserving the
-PF's SR-IOV configuration from MO1 to MO2 so the VFs are not torn down.
-The November 30 notes [2] also mention NVIDIA looking at live update in
-mlx5_core. All of that is about carrying state across the kexec. My
-question is about the time in between, which a plain live update does
-not have to think about because the guest is paused for it.
-
-For us this decides whether the caretaker can run RDMA guests through
-the gap or whether those VMs have to stay paused.
-
-Thanks,
-Saravanan D.
-
-[1] https://lore.kernel.org/all/20261001232133.560284-1-dmatlack@google.com/
-[2] https://lore.kernel.org/all/20261211040528.193294-1-tatashin@kernel.org/
 
