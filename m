@@ -1,65 +1,65 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D0F05606A68C
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 20:54:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B1BB3606A692
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 20:54:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y/zdxuoX
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=csQbRPpT
 Received: by kanga.kvack.org (Postfix)
-	id 10F0B6B05BC; Tue, 15 Dec 2026 15:53:56 -0500 (EST)
+	id B46B56B05BD; Tue, 15 Dec 2026 15:53:56 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 09C776B05BD; Tue, 15 Dec 2026 15:53:56 -0500 (EST)
+	id B1E296B05BE; Tue, 15 Dec 2026 15:53:56 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id EEFF86B05BE; Tue, 15 Dec 2026 15:53:55 -0500 (EST)
+	id A5BB66B05BF; Tue, 15 Dec 2026 15:53:56 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id B7EEB6B05BC
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 15:53:55 -0500 (EST)
-Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id A486E160E44
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 20:53:54 +0000 (UTC)
-X-FDA: 85547419188.13.8A9EF67
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 449A06B05BD
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 15:53:56 -0500 (EST)
+Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id BEF7080783
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 20:53:55 +0000 (UTC)
+X-FDA: 85547419230.08.79A8987
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf08.hostedemail.com (Postfix) with ESMTP id 182C916000E
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 20:53:52 +0000 (UTC)
-Authentication-Results: imf08.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="Y/zdxuoX";
-	spf=pass (imf08.hostedemail.com: domain of tj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=tj@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by imf24.hostedemail.com (Postfix) with ESMTP id 15ED2180012
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 20:53:53 +0000 (UTC)
+Authentication-Results: imf24.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=csQbRPpT;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf24.hostedemail.com: domain of tj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=tj@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797368033;
-	b=jxk15p84pXPOp6WsLrSSCiZlqJT3r0m8iXkbmeQSGb0XMEiSnRkWws4pR2bVxHIa0YbcWa
-	m2aS261ZAwMTgPiZyYq49usrnW6Eh1q8OpxQqnqs1yrt+jNfit7gtiXS7qQkPaXQsKb8hE
-	WKKEeo+QL90Xt2lZcSoeN+EdwV9DImY=
+	t=1797368034;
+	b=SbgeeVe1uhowDAxgAY9KBqIqUJPI5LF/+uMSR4kM+PzUqLWHmtIyCBy/xV6YGCc1VW8y4c
+	cRfFdPll9dnCBdHaOlcI6qSNEmROy/eHSnsWOeMxjHYReXqqSN8Nqyl9O8cxNlSQ3h2twQ
+	AdUf0stu2pLbsH6ZafyRy643Juvc2Zw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797368033;
+	s=arc-20220608; t=1797368034;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=gH6UsmHIL1onBLz7oc3UYw+O5QfXFow6u+ZKe95R6Ww=;
-	b=zSpeOw5XELDdnPYrjfyDvCTyz7m4es8WHjeaJAGVBR1ovaggBVO32myKz/+JMnUgrM2jpf
-	HD8ngXnIxaW0lOaH9/CGqPfMtNBNoFssWLsJtlfSE5uN9u5uAeXMydAhjSxVwMOyOIlf0X
-	8thE4RdJZoNPrTquRqxjXZqpB8lW/qc=
+	bh=5sAM3V39pVYVj8GAy1bEkCRJel2RMfRQrjVhhi6uTM8=;
+	b=IIswPFmZU+oC8m4OnJa3ErmyZdlDnegiSIC5n6dx2ZZ+Km1VshF/XJpF7KAnAEXHzaMsHI
+	o37aRcsb/caEHpH5DnUUva5JPVjY9l+rOwQwl7zo1pzqdVq1UhZ1NxJ2jSECryt8nfJ2W/
+	8yBQWffdMvbBijuwXxr1lPImIhV31YY=
 ARC-Authentication-Results: i=1;
-	imf08.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="Y/zdxuoX";
-	spf=pass (imf08.hostedemail.com: domain of tj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=tj@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf24.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=csQbRPpT;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf24.hostedemail.com: domain of tj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=tj@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id A7425623E6;
-	Tue, 15 Dec 2026 20:53:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32F3B1F01574;
-	Tue, 15 Dec 2026 20:53:52 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 9CAA762354;
+	Tue, 15 Dec 2026 20:53:53 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26C541F01570;
+	Tue, 15 Dec 2026 20:53:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797368032;
-	bh=gH6UsmHIL1onBLz7oc3UYw+O5QfXFow6u+ZKe95R6Ww=;
+	s=k20260515; t=1797368033;
+	bh=5sAM3V39pVYVj8GAy1bEkCRJel2RMfRQrjVhhi6uTM8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Y/zdxuoXQ/B7SbmMgAq4vwGZZZDaC7IRIf2MweJfOt2ERXBSz/BymU3hDdRrWpMzS
-	 jxMY06Isu3I0aNTsPS8XKtDAZ2XW2CPIjoH3gwZqhlm+lUKAO6a4zt3mINJvTQl8dm
-	 zx7/bypZ7fA5SMyF4wzPnq4bgWy5o/Ij9DaiNtndVlz3YkDXAZ4Tg2wrwIApD+b2n/
-	 BtRaKK57srCwBDlhBDVB2AW/rek9g2XvFQRka4iHl6EL2VBD//CBPeTl8g1TR6zrZz
-	 7BV429CMElDhXRzQ2xdiZl8l63E2kuHhYuckdSCNCA74FlDzVMF6ilKJtZZ+gQsaic
-	 xOheqYOqXTCVQ==
+	b=csQbRPpTpqS4LHXwIgsJgcrec5Ahf/mnd5Wb8ZAXUKnLwaV7C4n/JSNWxM4Fvh5wd
+	 21oCKPrGo/I1zZcarCNqGO4EaB7swPc4itV4llUPUqebVhYN+orwOLdMd3jI8N1GAD
+	 OpEosvE6cRuq9i+diveCWCnABreLF1gKyCnUFs5MjnCClFUYpBPX3Sl455b3PdMCsO
+	 t2qrwsTiw3QPOb8U+M9iuvv/FpuCM+g389w/1fUmSTCf/6nxBMZBe3Wr4T6V4ET7TN
+	 +nTHS5xIpcEv6hc2ltmvbsenceuWgjyo5lUBCMbdH/BWmW5Lq8RwZAWHIQlVtRAVdc
+	 lhtFMpn0flkxg==
 From: Tejun Heo <tj@kernel.org>
 To: Johannes Weiner <hannes@cmpxchg.org>,
 	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>
@@ -72,27 +72,27 @@ Cc: cgroups@vger.kernel.org,
 	Zhan Xusheng <zhanxusheng@xiaomi.com>,
 	Zhan Xusheng <zhanxusheng1024@gmail.com>,
 	Tejun Heo <tj@kernel.org>
-Subject: [PATCH 09/13] cgroup: Check cgroup.procs write permission against the process's cgroup
-Date: Tue, 15 Dec 2026 10:53:38 -1000
-Message-ID: <20261215205342.1042564-10-tj@kernel.org>
+Subject: [PATCH 10/13] cgroup: Show the cgroups of the process in /proc/PID/cgroup
+Date: Tue, 15 Dec 2026 10:53:39 -1000
+Message-ID: <20261215205342.1042564-11-tj@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261215205342.1042564-1-tj@kernel.org>
 References: <20261215205342.1042564-1-tj@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 182C916000E
-X-Stat-Signature: ukaidfmj68jibb6cge591jxpogbfd1ww
+X-Stat-Signature: o1k1chpihej5ipouwfmmbdkcs6m66e41
 X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797368032-543120
-X-HE-Meta: U2FsdGVkX1+PfiiKIAdrieJFuLdb/gsz5P15Meraoa8dOL2Y8GF5wlQZ6lA+iwSam6K0hNUyQYOs4ayQJOGCSBJxPfBhf0aHKigyQvOlZobFg2rGhOeNnffD6ynoa1JrteFxNcQl/3NuVLavuUxr4TCsQXPVDn39zuA3kIZnuUk+LHgV/xSqKHbPM6lzglzKlRwUHnvq2ZSDdmUGoYlBN2xpCfhbnzsDZTsZp2pHW7onaRJwqLm+u1SBTf7l8owag7NoLOfRtS53jcsGInD5H1c+Ll8GyHoSEUdJjNZEjT1/FvDUTWe6TYGszX9lXUBRyE7d9zLePUC6rh4tfIQ09tWW22pbAUCqDZcRH6ai1bRAH5i6FvFDNbaLoS7pBoFsdhhSIs8hOxpBadKMwPm2JozFJ/Boni6lr5iWP6lgS9X+xohubM2nzJduAEBUXRM1ITWmkXpknyzZulhfWcY7lbNeBQOANwC3g0tTa5BYnDNwX5Q9xKjx0DKfeWIAr+bxPBt+riCDEdvnmxvgq3L4wO6VbSBd9buV0N5xgXqMJGI04brhblsfsDuYyvr+h30tXR8BZlVDHEm/nLSgDAMQMuMfLHvcRy3Wbz6jroyr6HiiOnqikzngAdMPIlkFA4L4Yct1vFvb86w0LsYxnt8/D7UW+csfCnyzf9EDyHzUBmZNNP4AauZQ3cSYuvhSzVGuF0svGUgrrlKCv3FAtr6cHBrq5aqbQgIdgnVdp+SBBFVCWUt3QS1j/Obvd3EIGK7fGTOmsp0IbFCDD3141pM1yxu1piDNU549Pr8Ryzz6jeT8/YdffJnnZF91F1lI7kCFmO3ZPuUZZhUc2OwSHe0soIJYvs8YVIDlLCkk7A1mtsX/6YmKTDpmugJG8lpzHleDgWkfMB6sc7JmRZQriFpFThrQWOrK0u1/wy0KIW3PCfKc8aGHTm/M0qDkal1Jkw2Ue4NTYhQjfql2BjPwIT/
- 3oVjpT9N
- NLfvp6ACaAAp0oSNK4TEt7l1kqwzYJIOiPFdBcwrASZbUPHJUsVvVgH9k24YinZcwRBS/Z1pwMKtigQ6Lt6vLeSj83SKoE+gd7Pe6/qlneTbwTs4e+jRdY9tbgi6HjBqfZkkQ1++0euMckx4YnpZ1txUozNEz/wHE9XITc1u1fh2HuP27EPE8mPXLPnPw3ZaH+q9DmzN2EPsNUT03k4lTggiVLtATsrmxIMSzET3WX+8WRFEgF+pWQuhDwNwJ7jmNn6HJjqzU1B3oa1xxlVhGbbA5cHlWWjmNYUP6SNVQCHSuN6Gp/mV2KCufg/0FvEtmSv95NMsvrDTsPqyZ8XckQWkdN78NR6lLGBl4v/kg1LPdhJYdbq/+4P2l9AX4WYhtzugcfJWIKbJDh0ftnnYfIStzc4xUBqwro1jdkEGoMPrviGgG8lpRsTCmUsjMJWfi5N1go8X1K5vetm4NlLA846hQVf/HAlWwXCWW/Bgo9fcOV2c=
+X-Rspam-User:
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 15ED2180012
+X-HE-Tag: 1797368033-321754
+X-HE-Meta: U2FsdGVkX18RuVYwv2ySxcpCi1gWprSrDgsDqW1PZSsCSOJFg6K87DBMnPgzfopsztKQKOyPjwsstEhV0k37v5JVp7lAeeONmtVjRxIjC8XSYCTdqhTo5WCOanFTpMTzAsmqseVQpEb+PP6jcTf2DYAu5vilsnvtVwOV7ym62HhaZ1QOuvBZUuWBb167188CeXHynb93bGzQRHA3Rc9/Hp5CGeswUbRyJxpU3uCqjMjNxN2Et+SX+GrqE/m0zH7qdGTKUGvzKydIfRECNn/cwUaDc22qoZTNvvjOwMi9UrWkbmcuDGmazX+0+dHWgiXbAgBF0G+z8HoCnZAswvAabuxIsX31Elkue4B+K3xsWl7vZeItaHbx+Tssw33cP7c4wfU9BqihvEUlvLqvX7nfums80wL+XjTpXlMcO1x0ZwUh7hJn3ih9bgSSgItVr3IpPLVJ8D97u7drkR1gKxMeTgKcMsLPec+arzNET+sQcH+1fMQwJ0V2aB6jrNMfaQon4w2G1SPb3uAbw82GB9q34Vu5kw2crMImz6/tG/yQ0LYz/1gCJ/jp8T01PmI6w+Hpn3lS8fBqh4uYMyRznOdRw55i7Z1B2FVKWj/dexDXm84jINotx7nlK942D5SlT+9TRI7jIWumTjJdpdZAf9YOn7sMD2FM2UXd/gLB4k4R243nza2PTRYe164TqMVS1Q6Zbl1qvIu9sNxa/7X3CLIVFhqiRHO7ZfomAQ75hoMFgEmm5IM8mGlkIMn+jI9GlDnIvu0x/d9URxHC9WQuxs1g/BwlNI+Le66jd26zplBNSB44Mihw1/YGusAQSCSEZ/R9kA3iuBQ7qZD9Uo3BjHLpil2HbQjD52Sy9IF1Khbw1XODQ48EQkVADFu5XZ9QhJVfwacQy+Fw7CCDQC4QJ2NtCGcGYRgtVBSEviNzIm/x0se38wgxc2nxDlOflkDVzmWurBCVHerjIKFV408L5CY
+ O13qHZYN
+ urIEfZT/VyfRlU2VOqtuTdqYgqWluL/Sk1KpanEv7BAo8mpXE2WtENkO8HT5Z4ENdzlFExDNabD63YJZV7m0j+BKWPAsKUGFobcXEtWTN9S64XDzuGQAC/P36o1Nb9CgHcMDcf4zzeVb7eb5h7eCTkNuZT60ngklvrG02Gp/IfS51y2ArUsCx7KjJHsGJyjZR/UwPJ9nrp5QNXz9EVdlFP530/2ar4/CfnyaIp6TLjZp654w1/PpeovC4NGZdlK7IXCb/jGz2+XMhDjTFLmoq2hTOROEVGx0K+gonXMipz8ZgeMZtZO8zdbS+E/1OmCcWYTFOD1ShocWBWdAmLjdk+UJzPW+C6vKL2+h/FvOrHUiOswf48TeUjX6Bk9NTMisDRZu+een7vn/sKsj8ZIto7dTKrSljPdnZt/7ebNC/rd7nODDNveA9ohti3ON3UutuGdPWB9R7rBzVJBRsFUXc/mZTZ6QfGh5YYw37
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -101,60 +101,155 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A cgroup.procs write checks that the writer may migrate out of the source
-cgroup, and it takes the source from the leader. For a process whose leader
-was left behind exiting by an earlier migration, that is the cgroup the
-process left and not the one it is being moved out of. Use the cgroup the
-process belongs to. cgroup.threads writes keep checking against the task's
-own cgroup.
+/proc/PID/cgroup shows the cgroups of the thread group leader. On the
+default hierarchy, that is not always the cgroup which the process is in and
+cgroup.procs lists it in.
 
-In a threaded subtree, the process belongs to the thread root, so that is
-now the source of a cgroup.procs write there and the writer needs access to
-the thread root. Threads can still be moved inside a delegated part of a
-threaded subtree through cgroup.threads. Document it.
+- When a process is migrated after its leader started exiting, the leader,
+  exiting or already a zombie, stays in the old cgroup. cgroup.procs now
+  lists the process in the cgroup it was migrated to while /proc/PID/cgroup
+  keeps showing the one it left.
+
+- In a threaded subtree, the process is in the thread root while the leader
+  can be in any cgroup of the subtree.
+
+Show the cgroups which the process belongs to. /proc/PID/task/TID/cgroup
+keeps showing the cgroups of the task, the leader's included. Nothing
+changes for a process with a live leader outside of threaded subtrees.
+Document it.
+
+The same applies on cgroup1 hierarchies, where it only matters for a process
+whose threads were moved to different cgroups one by one.
+
+/proc/TID/cgroup of a thread which isn't the leader keeps showing the
+cgroups of that thread.
+
+v2: Show the cgroups of the thread for /proc/TID/cgroup of a non-leader.
 
 Signed-off-by: Tejun Heo <tj@kernel.org>
 Tested-by: Zhan Xusheng <zhanxusheng@xiaomi.com>
 ---
- Documentation/admin-guide/cgroup-v2.rst | 5 +++++
- kernel/cgroup/cgroup.c                  | 7 +++++--
- 2 files changed, 10 insertions(+), 2 deletions(-)
+ Documentation/admin-guide/cgroup-v2.rst |  4 +++
+ fs/proc/base.c                          |  2 +-
+ include/linux/cgroup.h                  |  2 ++
+ kernel/cgroup/cgroup.c                  | 37 +++++++++++++++++++++----
+ 4 files changed, 38 insertions(+), 7 deletions(-)
 
 diff --git a/Documentation/admin-guide/cgroup-v2.rst b/Documentation/admin-guide/cgroup-v2.rst
-index 2f792ff29425..0c4f50e19aed 100644
+index 0c4f50e19aed..58d5593329c7 100644
 --- a/Documentation/admin-guide/cgroup-v2.rst
 +++ b/Documentation/admin-guide/cgroup-v2.rst
-@@ -395,6 +395,11 @@ all the processes are considered to be in the threaded domain cgroup.
- processes in the subtree and is not readable in the subtree proper.
- However, "cgroup.procs" can be written to from anywhere in the subtree
- to migrate all threads of the matching process to the cgroup.
-+As the process is in the threaded domain cgroup, that is the source
-+cgroup of the migration no matter where its threads are in the subtree,
-+and the writer needs write access to "cgroup.procs" of the threaded
-+domain cgroup. Threads can be moved inside a delegated part of a
-+threaded subtree through "cgroup.threads".
+@@ -401,6 +401,10 @@ and the writer needs write access to "cgroup.procs" of the threaded
+ domain cgroup. Threads can be moved inside a delegated part of a
+ threaded subtree through "cgroup.threads".
  
++Likewise, "/proc/$PID/cgroup" shows the threaded domain cgroup for a
++process in a threaded subtree. "/proc/$PID/task/$TID/cgroup" shows the
++cgroup which each of its threads is in.
++
  Only threaded controllers can be enabled in a threaded subtree.  When
  a threaded controller is enabled inside a threaded subtree, it only
+ accounts for and controls resource consumptions associated with the
+diff --git a/fs/proc/base.c b/fs/proc/base.c
+index c9aebee0a338..4eb5c703a667 100644
+--- a/fs/proc/base.c
++++ b/fs/proc/base.c
+@@ -3705,7 +3705,7 @@ static const struct pid_entry tid_base_stuff[] = {
+ 	ONE("cpuset",    S_IRUGO, proc_cpuset_show),
+ #endif
+ #ifdef CONFIG_CGROUPS
+-	ONE("cgroup",  S_IRUGO, proc_cgroup_show),
++	ONE("cgroup",  S_IRUGO, proc_task_cgroup_show),
+ #endif
+ #ifdef CONFIG_PROC_CPU_RESCTRL
+ 	ONE("cpu_resctrl_groups", S_IRUGO, proc_resctrl_show),
+diff --git a/include/linux/cgroup.h b/include/linux/cgroup.h
+index 4592d78c21de..83780a3fe78a 100644
+--- a/include/linux/cgroup.h
++++ b/include/linux/cgroup.h
+@@ -200,6 +200,8 @@ void cgroup_file_show(struct cgroup_file *cfile, bool show);
+ int cgroupstats_build(struct cgroupstats *stats, struct dentry *dentry);
+ int proc_cgroup_show(struct seq_file *m, struct pid_namespace *ns,
+ 		     struct pid *pid, struct task_struct *tsk);
++int proc_task_cgroup_show(struct seq_file *m, struct pid_namespace *ns, struct pid *pid,
++			  struct task_struct *tsk);
+ 
+ void cgroup_fork(struct task_struct *p);
+ extern int cgroup_can_fork(struct task_struct *p,
 diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
-index 5e9bbde6c093..b17fd0dd13dd 100644
+index b17fd0dd13dd..2ff432cf4e4a 100644
 --- a/kernel/cgroup/cgroup.c
 +++ b/kernel/cgroup/cgroup.c
-@@ -5953,9 +5953,12 @@ static ssize_t __cgroup_procs_write(struct kernfs_open_file *of, char *buf,
- 	if (ret)
- 		goto out_unlock;
+@@ -7188,16 +7188,16 @@ struct cgroup *cgroup_get_from_id(u64 id)
+ EXPORT_SYMBOL_GPL(cgroup_get_from_id);
  
--	/* find the source cgroup */
-+	/* find the source cgroup, which is the process's for cgroup.procs */
+ /*
+- * proc_cgroup_show()
+- *  - Print task's cgroup paths into seq_file, one line for each hierarchy
+- *  - Used for /proc/<pid>/cgroup.
++ * Print the cgroup paths of @tsk into @m, one line for each hierarchy. If
++ * @proc, show the cgroups which the process of @tsk belongs to instead of
++ * @tsk's own.
+  */
+-int proc_cgroup_show(struct seq_file *m, struct pid_namespace *ns,
+-		     struct pid *pid, struct task_struct *tsk)
++static int __proc_cgroup_show(struct seq_file *m, struct task_struct *tsk, bool proc)
+ {
+ 	char *buf;
+ 	int retval;
+ 	struct cgroup_root *root;
++	struct css_set *cset;
+ 
+ 	retval = -ENOMEM;
+ 	buf = kmalloc(PATH_MAX, GFP_KERNEL);
+@@ -7207,6 +7207,8 @@ int proc_cgroup_show(struct seq_file *m, struct pid_namespace *ns,
+ 	rcu_read_lock();
  	spin_lock_irq(&css_set_lock);
--	src_cgrp = task_cgroup_from_root(task, &cgrp_dfl_root);
-+	if (threadgroup)
-+		src_cgrp = signal_css_set(task->signal)->dfl_cgrp;
-+	else
-+		src_cgrp = task_cgroup_from_root(task, &cgrp_dfl_root);
- 	spin_unlock_irq(&css_set_lock);
  
- 	/*
++	cset = proc ? signal_css_set(tsk->signal) : task_css_set(tsk);
++
+ 	for_each_root(root) {
+ 		struct cgroup_subsys *ss;
+ 		struct cgroup *cgrp;
+@@ -7215,7 +7217,7 @@ int proc_cgroup_show(struct seq_file *m, struct pid_namespace *ns,
+ 		if (root == &cgrp_dfl_root && !READ_ONCE(cgrp_dfl_visible))
+ 			continue;
+ 
+-		cgrp = task_cgroup_from_root(tsk, root);
++		cgrp = cset_cgroup_from_root(cset, root);
+ 		/* The root has already been unmounted. */
+ 		if (!cgrp)
+ 			continue;
+@@ -7267,6 +7269,29 @@ int proc_cgroup_show(struct seq_file *m, struct pid_namespace *ns,
+ 	return retval;
+ }
+ 
++/*
++ * /proc/PID/cgroup shows the cgroups which the process belongs to, see
++ * signal_css_set(). On the default hierarchy, that is the cgroup whose
++ * "cgroup.procs" lists it. It differs from the leader's own cgroup in a
++ * threaded subtree, where the process is in the thread root, and when the
++ * leader, exiting or already a zombie, was left behind by a migration.
++ *
++ * The file can also be opened with the ID of a thread which isn't the leader,
++ * and then shows the cgroups of that thread.
++ */
++int proc_cgroup_show(struct seq_file *m, struct pid_namespace *ns, struct pid *pid,
++		     struct task_struct *tsk)
++{
++	return __proc_cgroup_show(m, tsk, thread_group_leader(tsk));
++}
++
++/* /proc/PID/task/TID/cgroup shows the cgroups of the task */
++int proc_task_cgroup_show(struct seq_file *m, struct pid_namespace *ns, struct pid *pid,
++			  struct task_struct *tsk)
++{
++	return __proc_cgroup_show(m, tsk, false);
++}
++
+ /**
+  * cgroup_fork - initialize cgroup related fields during copy_process()
+  * @child: pointer to task_struct of forking parent process.
 -- 
 2.56.1
 
