@@ -1,103 +1,106 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3E7FA606A31D
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 20:18:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7AEA9606A31D
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 20:21:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AY1Xr8BR
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IbdU9Lwg
 Received: by kanga.kvack.org (Postfix)
-	id 5314E6B00EF; Tue, 15 Dec 2026 15:18:54 -0500 (EST)
+	id 9EF606B05B7; Tue, 15 Dec 2026 15:21:09 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 506096B05B5; Tue, 15 Dec 2026 15:18:54 -0500 (EST)
+	id 9784C6B05B8; Tue, 15 Dec 2026 15:21:09 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 444106B05B7; Tue, 15 Dec 2026 15:18:54 -0500 (EST)
+	id 83F646B05B9; Tue, 15 Dec 2026 15:21:09 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id C6EA66B00EF
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 15:18:53 -0500 (EST)
-Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 486561607F6
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 20:18:53 +0000 (UTC)
-X-FDA: 85547330946.28.D79B2B0
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf21.hostedemail.com (Postfix) with ESMTP id A33191C0017
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 20:18:51 +0000 (UTC)
-Authentication-Results: imf21.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=AY1Xr8BR;
-	spf=pass (imf21.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	by kanga.kvack.org (Postfix) with ESMTP id 5FE3F6B05B7
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 15:21:09 -0500 (EST)
+Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id D492C1607C6
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 20:21:08 +0000 (UTC)
+X-FDA: 85547336616.08.D4396D5
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf01.hostedemail.com (Postfix) with ESMTP id EC76B40009
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 20:21:06 +0000 (UTC)
+Authentication-Results: imf01.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=IbdU9Lwg;
+	spf=pass (imf01.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797365931;
-	b=loGRKI0RQ5nOv9ATFaGklBCsqoXmQli8LkEaJfTkg+uFsyRb8AF/AmDsU+BtcRguIP3o3R
-	pj6z+/DHXXTegN2Rs9kOc3IP6d6NNXa1S3dD73yScCrrcvdk0fP2ofriVptAMkco1bkZ2Q
-	9MfSpCLCcQLUmUWDLlR1KSwKI9W75GA=
+	t=1797366067;
+	b=cezpiNZBOD1fMN323jNj5tb4bhfJHxa8imV4EOAj8hNvuPtjo0BS04MGT0erhM1BJM40Nf
+	2WVYCXJk9gHFActA1IQ6lgWvm7Xeua8GQK7f8nsUVIaUc2jGqSTk8wrr79O1vQO+6uVYf8
+	t5o6iwqxZvTeZH1jakzW7yCS1fl1hLI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797365931;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797366067;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=4+o0QDo4PRnZPulngDAam+TgPX8qjK6uZmzJo8FBaT4=;
-	b=credQb6UHpcU9qavJqE7bdagnH9dz761reLUHeKVdcjyhHSPKpTCrqK7jUdL6JRbc7Zh6J
-	5Ww6K9JZK0jbn5stZ959HP7PSWnWbjfMwIh1572LNUtohKHWbLjzEkl+SVrbQ0tejUkfiq
-	RmYx/USajMgO5oXamvh0fqKrqGvbspg=
+	bh=HRv9Xw1n/b0yWshDLpvw97jETY5QQEObIcxeKVrrNfQ=;
+	b=K+baDNeI7aTHm+vIue1b5rv3Myy3Ctp7zBtN+PMZEdO00RQ4nx+Q7zEsoX9ZnBX0XBwlQa
+	U1IIF1No558Z4ozV3DFDR5xOkbEhtbh5mBfiUi3C87+FiBMhlWmdMIJ2+vtiaCHk7ZiLIz
+	hRN/cOcTcAkM+i5NsRUIiqv7mlctwHQ=
 ARC-Authentication-Results: i=1;
-	imf21.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=AY1Xr8BR;
-	spf=pass (imf21.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	imf01.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=IbdU9Lwg;
+	spf=pass (imf01.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id B163761106;
-	Tue, 15 Dec 2026 20:18:50 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F4B81F00936;
-	Tue, 15 Dec 2026 20:18:49 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 30B0D44985
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 20:21:06 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1299D1F0156A
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 20:21:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797365930;
-	bh=4+o0QDo4PRnZPulngDAam+TgPX8qjK6uZmzJo8FBaT4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=AY1Xr8BRnr57GiILFF0a/BFxw/TigJSscz/21oObVXOMQavfihxYFClb28SD3zSr1
-	 85kEWITTYQ5FWOVlCpCz20vXkJVbHAAfG15z3uJ6970xySHoXWeNjAKSr/gBrxZ6gE
-	 cB0eGsEapsj/EmCLftpekrIVKF/LLYc07jADhQINQIvxTZQG4rPz3EzubhLi/rlL5d
-	 vG3ClEBHRUnG7AQpsfGOSHDfD9pa3y+E4KrWXPHGLaIJEHbh3z0g6DyLeQdrtEiW3b
-	 4+nxaksrEBlwbBv+vPYvvMIgTvkSXFaoaKCB4X002yK9oR6Dp8XMUoPk3iezSkLFWA
-	 TbaYcVo7XtXrA==
-Message-ID: <sashiko-outbox-271435@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/4] fs/proc/task_mmu: stop PAGEMAP_SCAN walk on partial
- hugetlb page
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?TG9yZW56byBTdG9ha2VzIChBUk0p?= <ljs@kernel.org>, "David
- Hildenbrand" <david@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, "Vlastimil
- Babka" <vbabka@kernel.org>, "Mike Rapoport" <rppt@kernel.org>, "Michal
- Hocko" <mhocko@suse.com>, "Andrew Morton" <akpm@linux-foundation.org>, "Jason
- Gunthorpe" <jgg@ziepe.ca>, "Suren Baghdasaryan" <surenb@google.com>, "Shakeel
- Butt" <shakeel.butt@linux.dev>, "Pedro Falcato" <pfalcato@suse.de>, "Jann
- Horn" <jannh@google.com>, "James Houghton" <jthoughton@google.com>, "Peter
- Xu" <peterx@redhat.com>, =?utf-8?b?TWljaGHFgiBNaXJvc8WCYXc=?= <mirq-linux@rere.qmqm.pl>, "Muhammad
- Usama Anjum" <usama.anjum@arm.com>, "Arnd Bergmann" <arnd@arndb.de>, "Andrei
- Vagin" <avagin@gmail.com>, "Stephen Rothwell" <sfr@canb.auug.org.au>, "Kiryl
- Shutsemau" <kas@kernel.org>, "Zi Yan" <ziy@nvidia.com>, "Ying Huang" <huang.ying.caritas@gmail.com>
-Cc: linux-mm@kvack.org
-In-Reply-To: <20261215-sashiko-bug-fixups-v1-3-8973fe8293d6@kernel.org>
-References: <20261215-sashiko-bug-fixups-v1-0-8973fe8293d6@kernel.org>
- <20261215-sashiko-bug-fixups-v1-3-8973fe8293d6@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797366066;
+	bh=HRv9Xw1n/b0yWshDLpvw97jETY5QQEObIcxeKVrrNfQ=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=IbdU9Lwg4mFBwIcmZmOHU6CRI2CSExy3o0R7fYgOn1oQmvm7xM9TTrE/3FQcgIZp+
+	 yFesN1wjR+mb67ymeco1IQvDbI3327qvxo1vqGExSyLV94Lo35gT7q+35B3VShjzjS
+	 X/IQGCaHCsFGSIMe6gYxmv8u6oQ4UeWk0R+qcu+OpZZf1PqthazW/KiO53WzyfBW5j
+	 FKsSCul578BnhAC8rizJ1CRSC8RMjZaP/7/0Z5NXQf4Os1cxQlb92OdQ105r2bx7Cf
+	 88YhuayFoaaW7Wm8X9i7mNS8EwWRqte+lBbo6X5I1WKLZWuMB3uvWV2J/0NO1KNSr9
+	 fH2aGuqOMQDdw==
+Received: by mail-vs1-f46.google.com with SMTP id ada2fe7eead31-7d2bf046d7fso586056137.3
+        for <linux-mm@kvack.org>; Tue, 15 Dec 2026 12:21:06 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFXiEPqe/U874m7711d6ENbIi0jrC4SdjcWJfLnB2gHKweh0FidPtSjyuRj52RJyCrYdMD9VXZUOA==@kvack.org
+X-Gm-Message-State: AB4q+uFK/OK3L/Xz/9z1c/3xTM8Z7ly7OCwYn/eNAZLVpw85BUwBgP2R
+	UZVCeFADxaUUnJhXjw1jSyXIzcyN8eqOwXrYdF+Z9+ppxKAJIoXKAlibYHDVh2VhG1yjH2W29PN
+	lM3wH3KWfDmtxjSfstsfr+xjxgy5IUrQ=
+X-Received: by 2002:a05:6102:50a7:b0:7d8:ce8f:8973 with SMTP id
+ ada2fe7eead31-7dbd259f912mr58459137.7.1797366065476; Tue, 15 Dec 2026
+ 12:21:05 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 20:18:49 +0000
-X-Stat-Signature: 69ue1ccowhoac9fdee78nhrx1a13ucmn
+References: <20261214200839.47372-1-baohua@kernel.org> <sashiko-outbox-271424@kernel.org>
+In-Reply-To: <sashiko-outbox-271424@kernel.org>
+From: Barry Song <baohua@kernel.org>
+Date: Wed, 16 Dec 2026 04:20:54 +0800
+X-Gmail-Original-Message-ID: <CAGsJ_4xPZ5Zd-wk6E1SO7xFWS6bZDwa0LaVYCOB+jDwRxoxJKA@mail.gmail.com>
+X-Gm-Features: Aa3M54o7LZ1S-EGyAGOl-fbLH5nidM46oB_drVnkCoIvkJw1iB32Q3PCPOXd9vg
+Message-ID: <CAGsJ_4xPZ5Zd-wk6E1SO7xFWS6bZDwa0LaVYCOB+jDwRxoxJKA@mail.gmail.com>
+Subject: Re: [PATCH v2] mm/mglru: Fix a potential memory leak in reset_bloom_filter()
+To: sashiko-reviews@lists.linux.dev
+Cc: akpm@linux-foundation.org, david@kernel.org, kasong@tencent.com, 
+	axelrasmussen@google.com, baolin.wang@linux.alibaba.com, baoquan.he@linux.dev, 
+	hannes@cmpxchg.org, kaleshsingh@google.com, linux-mm@kvack.org, 
+	mason@kernel.org, mhocko@kernel.org, qi.zheng@linux.dev, 
+	shakeel.butt@linux.dev, weixugc@google.com, yuanchu@google.com, 
+	yuzhao@google.com, Kairui Song <ryncsn@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Stat-Signature: 6tatfaxd5ik55pza6idxqtibkwog6dax
 X-Rspam-User:
-X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: A33191C0017
+X-Rspamd-Queue-Id: EC76B40009
 X-Rspamd-Server: rspam01
-X-HE-Tag: 1797365931-970893
-X-HE-Meta: U2FsdGVkX1/ZAJtyGvprkQ+2UAXy/EOQ4bb0GOgwDcwjlQPB3wYWlC/QqWw3fK3KO5SzWuaqANXZ62CMQnZK4XtTRbWXLAuyAMtUzwXJmCpay3V45Fp8xLBe4jnazRvBS2EYHPEFjUDtRJ011juCOafX4KOmRJauuAqsDW4Q4Q20/exDn5bbgR5oB5hq+7YIe7i4g5BcTThiUVBuOIKJ8CdILHrA6VKvJOj/QI0/T+EsSWqcRhpFC8T2biS58HCs0DTKWNSK21JvCkxOjSbdlj/4zk7Q94X7FubTtDkzOhhCTg646lg52IewV8Ch2MRmNTFNbdghPEH4G667V9SAfqMI+NsvqEePWE0V9eHSyL5ZKlJqFxR2xOYuYcB/8McJx5jV50ilOkzbUYY0lX6m5crRnyKn/asQPaKMW91e/aSjzFPmkBdQ+/v1tL0dmIK0vzhYA+fBVUHRuT6bwJ33fHg+CDXY1EpAittx3GJvmA0xk2ymkMQvAtQDNsbyWhW6X6KwUIJ2L/uM7TWvw79TJ6TQ1FTrTU4HQg5tMyI7no1+dwiz5//Lax2XtuqOzBBVuFtmsdJWoowfuGJx9KdAMvQpXXJzA7NbAtPGfw8uNF+AFhelEghMhn/tlFVsTBOQ0K38jP0IW17IGJKiiN3cn6UJj4+dCX9YNMhgnWLwIxvhzQKi+VDbosD0ZPqMnb+NtAfNl/a4gbxxKNDupRatkDrAveFkEUQ4WO1gomP2BT9hfD2KXra3MTYdIZAXKWK6XQfXLgAr/8X936QaM+Ufx//7XJeV7vEFRgESBIBV61u+UqVcSJcoNSsg49GPa1eBrh1obouuDKGI3r1itbuGrncwbn6VHLGX14nhVHqbDoUZSj0IYbCYHnFSnX3fupj37n97lCQbyCBUMVieTVvzOl8sgL1Bx1Jw7SYL4QRIHUI+P/O6Xuz04jKD+0S76Ost1N0XiPuT0K64sSYSG2h
- mMLPu1vh
- KVm74OW6Q+gmfD60QM5129k+ymghEdXZOOLYDluFw+eGH04grMeokUWUEgHPH/UkprcpXh8WV+5rigXVJB82uWzksxhuawTse1OwqltDdPsvX0+3xNFOtlCcbUGGFzEpqXSU6BrjaDZkllw04VzcXtMq5YpdDKTjhnaYdDShYHiBUuWXZmHWbc8E4cUl31gTZGPKUpCXu6ItUw2tY0N/DlEn+04nMNP+gX6zWwhCkCgEQ/q/GjcNtQ7GrX8tfqkC6DGjMOSmdhnHDBpQMVgzPNtuVeWsRNFuJD4pE7vmuvfW0P+VjOHqvAiK2oOHjj6I8nCzPwF35dotuDJyIgDeQiw7/AUCd0IqLB7o0TmSxlzb+y075D3vHcY/2m4ysIQJmZn0vIOyjjQr2vOSg2XJqoj79SHkyMqM/O9mwx7vbDH1CidXbhuyzjS0EDdGsL+6bByaUD9rEfpkEsRh5TdYW8WG6H42AWtHkiM6bkY8FnxNv+O6KRqY2y9llDjmEwF6NxdS/Nkz2NLsU+6jHZPwBy7zmJjSADVPxulXCojNCHySN09eYatWZmJfId0Jxnw8FQ71U1Ztbp6uHE8AR7VUP2L6uGFMmuUXJQ5x/RdOonEU0VQ3RysdFSjLdxcAe/Ovoqw7rE2DRJ86Tl2Nu78QVDXF0lKlLNYo1QbWRz0bPJOI2egtfyiluUSX63mvV3Nx48CZIHIzzbIhnQkAEwHeOyFP74mfEbL7HDK3ctG4mhnlCenYVHCRDQmREBksX7st89beFTkPiuocq18ZI+zfeJDi2+Os78sa0ry/m6pPTFe6zgfLErWvyDQE1TEsxS7g5Xuc/EX6R1jQEhVR1M1q8u9R/hne3RsO2pBNHj1LMiUscrV4/u1lkoLrzZir4lP5qLLf/TcZ2Lvdlh6g=
+X-HE-Tag: 1797366066-666861
+X-HE-Meta: U2FsdGVkX18vXzXmKpn3grQc4IuynjTHpajNgcX0fyetR8PV+cBFTWmDBERC6Ewb5Kyot/3L9NSZHgbYfYXyRXMry9wIzA2/leW/ihghSulvxK0kfM+DqfB6J7YIWUGI2uqQtklAeTolAvi2B9I0ZMD8u4xAyeSSWGgbKQRpJkDJqCFk/ZqUwl5DZW/6b7jdGmJSXBlIyTIJl+VT34TBACLoTqx39uLfPMS0rAJ2NYJf2RAmDg4k09jvVtgqU77owjZjyIDrDSZvWjViD5LMvJdQxablfyuYWORK8VYg6BPkb+JDBUbnSbNec+0XDeImJubEygYeBAQFkbZ2YRQhnj5Zkq6R3cFiZTuQmTF6c1knfQM+dXILRGTRXedV1ZGRWbn4jBWGmfSPyQd0P+C4mjH9K+Vz1ADgrVMSXSc/+L2eJOzCyZfNaAFaSb3Og/DqSTsGapBukBm9yIwtAJDcqk7QqU94PtORNNpASnc7JoSi4VbQkfgnSQtyKZd5Qfh8t9PVBakxIuY+knh7xcUDjBCW9seFtzmflZVXSQ1ZXHv3hAyYHGvA9E9b3eeegvycea9BNMDW53+n3+pOowmwBlh51Pk7VnI9OeIMK/puBINXWuCaWLND3erZri24Om23F0R6X6m2pSyKnxqsrhwxQm+XVt/+KSqHJMiFZIvkqi+EIX7hdZYjdqe+MKoqV9ZQGFG61LCLIuuWZlHYTBxxTvYO8+f1vy6geZKbyNi/w2UyJ5wwgoU9gpt92AEg4v/dXiml+cOQImIC5lQH4LTi2VG3hN5amSvYkwUzM+ezV5A/VqFUXxAyBmlUrdCEVX+NjiNf4GRatyql6Jwma9m1GpxfpXE6dWeUJ/0G0IuKkGXd/GSOmR1MM66o5obFM8+OilPcKLk4JrcM+nh4Q/v4ht2suLTr8x6FYcGYkLtQ4IO/Fdr8ZoTnDQBsaeBqi5Or1y7ucpgSbTfhpR1t0cG
+ MfT2h0XA
+ nczAZlUDTxQ6YnIJZRufl8O/sgD9Ia8sRJx1c7ED2Xpd6kyX0XUBAf3+qpwKxyMSKdA8ctm39k4h2dfpEtGRjcQ/y6HUyTzxpytJCVI2ip2tq7sI6vyzsq01ou4xuteXTQB1JPww9kOq0r7VOVBVjeDMoB/eflfpBNPKhM/7Cz7n44QtveM7nYWrCg/EERBQqwAozyeD8RDrvyH3WtI4dnTVNA584Nv6BUwTF+EM7SZvD41TlQG8K/GIQ5vhSgYtUOtMxuuKcXCE3eSsD2699BYqMxQmTjcyXmEStGG7t+BroVNJbu3wWRyEBrbAv5VQNergKe+7iiwN8jylPqQbRRpcDddRU3Mt1JRH8IJeP2i4/BY1oBDBP5UZWzfXcaOVjdO75UCJTjpM32WIF8q1VTpHLjnQ2l7XLlBxpfxFFm0q1nridQ2nHwmD5D2b2eW9hSNJjg9F1zUOr0Leb/Kq7T7DlXGXWV1iKUVAodC9OpNn+CupRzIaqcL4Ues2BMrdV5bj4xbUoKDN4jxShZs44k/0k7EMbte7U/Eyb7GaB1dpG2SQXy6EaNobJdtS/jlMFEDiintzZtMEAtrCmS7UdNv1J1GadHdXqdf/+FCYki9+qkTQ+9Pv/uBeBffF9U584ocNIVQvGfydyijHuv0w20AuM0edbKUYUMi5Y
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -106,65 +109,25 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] fs/proc: redundant second walk in do_pagemap_scan() on
-  partial hugetlb
---
+On Wed, Dec 16, 2026 at 4:08=E2=80=AFAM <sashiko-bot@kernel.org> wrote:
+>
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] mm/mglru: reset_bloom_filter() still called under
+>   mm_list->lock
+[...]
+>
+> Should eeb21d22a3e1 ("mm/mglru: reset the Bloom filter under
+> mm_list->lock to avoid a memory leak") be dropped, or should this patch
+> also move reset_bloom_filter() back after spin_unlock(&mm_list->lock)?
 
-commit 586cd0fe48f0e1552ef960fc7de52ff015fb2608
-Author: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+OK, you win.
 
-fs/proc/task_mmu: stop PAGEMAP_SCAN walk on partial hugetlb page
+Isn't v2 supposed to replace v1? It seems you're reviewing v2
+on top of v1. You're really funny.
 
-This commit makes pagemap_scan_hugetlb_entry() return -ENOSPC when it
-backs out a partial HugeTLB page so the page walk stops, and breaks out
-of the loop in do_pagemap_scan() when the walk makes no progress.
-
-> diff --git a/fs/proc/task_mmu.c b/fs/proc/task_mmu.c
-> index e3d894ed2b913..4fb8f26985d22 100644
-> --- a/fs/proc/task_mmu.c
-> +++ b/fs/proc/task_mmu.c
-> @@ -2896,7 +2896,7 @@ static int pagemap_scan_hugetlb_entry(pte_t *ptep, =
-unsigned long hmask,
->  		/* Partial HugeTLB page WP isn't possible. */
->  		pagemap_scan_backout_range(p, start, end);
->  		p->arg.walk_end =3D start;
-> -		ret =3D 0;
-> +		ret =3D -ENOSPC;
->  		goto out_unlock;
->  	}
-> =20
-> @@ -3178,7 +3178,8 @@ static long do_pagemap_scan(struct mm_struct *mm, u=
-nsigned long uarg)
->  		if (ret !=3D -ENOSPC)
->  			break;
-> =20
-> -		if (p.arg.vec_len =3D=3D 0 || p.found_pages =3D=3D p.arg.max_pages)
-> +		if (p.arg.vec_len =3D=3D 0 || p.found_pages =3D=3D p.arg.max_pages ||
-> +		    p.arg.walk_end =3D=3D walk_start)
->  			break;
->  	}
-
-[Severity: Medium]
-Can overloading -ENOSPC here trigger a redundant second walk in
-do_pagemap_scan()?
-
-When PM_SCAN_WP_MATCHING hits a partial HugeTLB page after prior progress
-(start > walk_start) with vec_len > 0, pagemap_scan_backout_range() drops
-found_pages below max_pages and sets walk_end to start.  None of the
-break conditions match, even though flushing vec_buf cannot resolve it.
-
-The loop then drops and reacquires mmap_read_lock_killable(), runs
-mmu_notifier_invalidate_range_start()/end() over [start, p.arg.end)
-(invalidating KVM SPTEs), and re-walks the same entry under
-i_mmap_lock_write() only to back out and break on walk_end =3D=3D walk_star=
-t.
-
-Returning a distinct stop code from pagemap_scan_hugetlb_entry() instead
-of -ENOSPC would avoid the extra pass.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-sashiko-bu=
-g-fixups-v1-0-8973fe8293d6@kernel.org?part=3D3
+>
+> --
+> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214200839.47=
+372-1-baohua@kernel.org?part=3D1
 
