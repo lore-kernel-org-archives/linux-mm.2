@@ -1,83 +1,82 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7A67F606A331
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 10:39:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DD940606A31D
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 10:40:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H/K4Hzs1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C6ak0DYz
 Received: by kanga.kvack.org (Postfix)
-	id 828A06B05B2; Tue, 15 Dec 2026 05:39:36 -0500 (EST)
+	id F09D26B05B3; Tue, 15 Dec 2026 05:40:52 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7B3276B05BB; Tue, 15 Dec 2026 05:39:36 -0500 (EST)
+	id E93566B05B9; Tue, 15 Dec 2026 05:40:52 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 653C46B05BC; Tue, 15 Dec 2026 05:39:36 -0500 (EST)
+	id D5BF66B05BC; Tue, 15 Dec 2026 05:40:52 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 35F4C6B05B2
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 05:39:36 -0500 (EST)
-Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id B8789160683
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 10:39:35 +0000 (UTC)
-X-FDA: 85545871110.06.84A293C
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id A561D6B05B3
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 05:40:52 -0500 (EST)
+Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 2B559140EC3
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 10:40:52 +0000 (UTC)
+X-FDA: 85545874344.19.CAD0B57
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf05.hostedemail.com (Postfix) with ESMTP id F20A810000F
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 10:39:33 +0000 (UTC)
-Authentication-Results: imf05.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="H/K4Hzs1";
-	spf=pass (imf05.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
+	by imf20.hostedemail.com (Postfix) with ESMTP id 57FED1C0004
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 10:40:50 +0000 (UTC)
+Authentication-Results: imf20.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=C6ak0DYz;
+	spf=pass (imf20.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797331174;
-	b=LCBEWxmQeD+eBQPCrXTALG6ENWGHIytz00OpoUSDOxNRk/sl4DOARWklR5Kep4yYPpitn6
-	pbNWEwatYU06GuV1gVzhWNO1EkXk2Q37mFu8zTPRBAnEZ2P4dOBQcc3wOn6KIulV1j5cSE
-	SXmKtFN3W1bfmSPmMOAGejxlDWu1RCI=
+	t=1797331250;
+	b=FHIMll0ShKNREIUxq6/QuekKNgrb0llssQEZfP2E9SUZltOxWDdFlZYgdy9oCEHeXjnhPk
+	Q3UM1xxxWtyn9fbAQDl4FZjhh/hWMBKIwp7J8lspKkGOR5CxS6NGCzfKHpP6Pi+OeeD9RU
+	hpR/l0yvETDn+nBuYtPjKVhQoC/bcWQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797331174;
+	s=arc-20220608; t=1797331250;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=KnSomW4e3DtMvYB3th3/3atrH5jqif3u6DufjnLFytg=;
-	b=a8S7nLR+UuuKW/k0jmt6DrFcuWKSH3odvPJxMXE2sOZneciFuaHhpodPULiRr0TlMpPyNb
-	+oLQaS9ZDmsNQTSmbJVUvTvitvOfdOrReet731Wv2k6hzCqZmLVhaeroDXkAsScqvdEv+g
-	aoAP/xetGB1RQtg8T0Vkx38Qs1vdLR8=
+	bh=T2VJDo367xN80EsBBxR2oMhi+zknii5L8x9flIrYDrg=;
+	b=SgeRAKhXOIo8+ZBij4KbeBHU5QMezwjXUyGE89drab0u7yyTNOAByO6jFCQcrzhjjYAmoa
+	zn0yq2IDYDjEcNTy87iZsNdDmZ30AR9JT9Uh4xH9pgcBxon2dYUHWUFTGJlGCR1q8HEvjM
+	CZM/IjKE5LtpYu5FEQdxQr5agNQXyvg=
 ARC-Authentication-Results: i=1;
-	imf05.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="H/K4Hzs1";
-	spf=pass (imf05.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
+	imf20.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=C6ak0DYz;
+	spf=pass (imf20.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 1141A438A3;
-	Tue, 15 Dec 2026 10:39:33 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B71731F01564;
-	Tue, 15 Dec 2026 10:39:17 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 757EB40266;
+	Tue, 15 Dec 2026 10:40:49 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC5121F00936;
+	Tue, 15 Dec 2026 10:40:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797331172;
-	bh=KnSomW4e3DtMvYB3th3/3atrH5jqif3u6DufjnLFytg=;
+	s=k20260515; t=1797331249;
+	bh=T2VJDo367xN80EsBBxR2oMhi+zknii5L8x9flIrYDrg=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=H/K4Hzs1a6GRJBqsyiWXnAMrMd9fgFUfub35Lf5obQqMfP9axz3UBIcBQpKGmAmlk
-	 /OOm5bmkXshq4xVVBmwauY9Trf4xTCor8POFEC/fijRSDuAAE94sRyEcuWmtysXgTp
-	 50Qg3VnWpqybHXfD/+YXbprkY9Ah0WJXzwa7THjYNOUMjzqDLRaUwGCxy6gYpmQkoq
-	 oMFi8PDkFc6/YBHrbjQTY/LmDoXg6sBJu6ueOBcg7zm4+Q5ZRSQecNyVCAAm4J2X9R
-	 bWlAH0VYKk6E6DKQSOABsyVvqEEuwMEnuIqHmhGxD8cTc43GQz4TiFjEyBjToVOd2E
-	 miRERkTUgixgA==
-Message-ID: <8d4dfda9-3dd1-468e-aa82-b9b5bbef2f5f@kernel.org>
-Date: Tue, 15 Dec 2026 11:39:13 +0100
+	b=C6ak0DYzjlRIwtnkLq6eogGzWQZR0SlWcpi4ml9WjN/3RAOLYjgV8F/8dFELjVqBC
+	 P9RARYrqbLi69dHEgBOefgxzTi7mG9eePLeAj8F2eGSnN+LbqCXdaM+Uj9Ijp8Sowp
+	 t3TV9ehesX5ZngJ4VMSGtnR4UQh3McoUPgNOElC4Z6yY/4yfhpvmY4Wm2D2yCgU66C
+	 fEM+Y0kguJvrd2iixORMRM4nju/I/9ffCjtAvZ0XKGk0kVu8Zl9FkkdF5UH+6iBTje
+	 0E2pV/9+IvXNjdHYS/MxkTvTAgRTliANIZFILIyQdjuWWCJT3c/bouBtCGelqHzY2W
+	 UbVep2Y38w5Yg==
+Message-ID: <2ddfe8bb-c2e3-4f95-9758-291099e91866@kernel.org>
+Date: Tue, 15 Dec 2026 11:40:31 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 Subject: Re: [PATCH v2 09/13] MAINTAINERS: remove inactive zswap reviewer
-To: Chengming Zhou <chengming.zhou@linux.dev>,
- "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: Johannes Weiner <hannes@cmpxchg.org>,
+To: Johannes Weiner <hannes@cmpxchg.org>
+Cc: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
  Andrew Morton <akpm@linux-foundation.org>, Miaohe Lin
  <linmiaohe@huawei.com>, Naoya Horiguchi <nao.horiguchi@gmail.com>,
  Mike Rapoport <rppt@kernel.org>, Pasha Tatashin <pasha.tatashin@soleen.com>,
  Pratyush Yadav <pratyush@kernel.org>, Alexander Graf <graf@amazon.com>,
  John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>,
- Xu Xin <xu.xin@linux.dev>, Kairui Song <kasong@tencent.com>,
- Barry Song <baohua@kernel.org>, Qi Zheng <qi.zheng@linux.dev>,
- Shakeel Butt <shakeel.butt@linux.dev>,
+ Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
+ Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>,
+ Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>,
  Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>,
  Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>,
  Baolin Wang <baolin.wang@linux.alibaba.com>, Zi Yan <ziy@nvidia.com>,
@@ -98,11 +97,15 @@ Cc: Johannes Weiner <hannes@cmpxchg.org>,
  Muchun Song <muchun.song@linux.dev>, Suren Baghdasaryan <surenb@google.com>,
  Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>,
  Rik van Riel <riel@surriel.com>, Jason Gunthorpe <jgg@ziepe.ca>,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org
+ linux-mm <linux-mm@kvack.org>,
+ Linux Kernel Mailing List <linux-kernel@vger.kernel.org>
 References: <20261214-cleanup-inactive-mm-maintainers-v2-0-01225afefe67@kernel.org>
  <20261214-cleanup-inactive-mm-maintainers-v2-9-01225afefe67@kernel.org>
  <ayAC7-5MFPK4wEyk@cmpxchg.org> <ayAS-KtHz67wcL-3@gremlin>
- <7C282A0F-7BD3-48E8-B166-8554BFAE7FC7@linux.dev>
+ <ba689d57-ead6-437b-a807-9fe896747bf0@kernel.org>
+ <ayAgcJRaH1a0eI_T@cmpxchg.org>
+ <25a5eda4-2793-4e50-9e9d-729790478af0@kernel.org>
+ <CA+mpNMn6huYj8u9O+zdm1LQi-c5z8+GL0z21isrY=DAwRMyYfA@mail.gmail.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -149,21 +152,21 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <7C282A0F-7BD3-48E8-B166-8554BFAE7FC7@linux.dev>
+In-Reply-To: <CA+mpNMn6huYj8u9O+zdm1LQi-c5z8+GL0z21isrY=DAwRMyYfA@mail.gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 57FED1C0004
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: F20A810000F
-X-Stat-Signature: 8ozpn4uns3bw3znf3rmp35j1rwetnyih
+X-Stat-Signature: mm648omx3rmbow958nozr1frqnhpfuwg
 X-Spam-Status: No, score=-9.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
 	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797331173-613111
-X-HE-Meta: U2FsdGVkX1+KXFQU50/yXb2MqjFVlAi7LAPzyJ6AOqP8SDkxIqcDwO57pcg72VCWB5pEnDWj+Yk58lL3A4Z11PX35+DjKNbYt6N4wTBhiGM5Rdnvj9YqH8Kcnpkf9ay7g1R73vSqiSGlZm942W4wdjO1RfG2HUCXzaxRQaademzawEFs5qlhR3G2NP9flmsTB/jkr/UFbXyssviH5i79PZkqLY6RAiQfRNHufAI+yi5371UUw8Vr3S8hlLVPCC6fE/IPKiEaKJMQES2tYeP51/QZQivD63ULxSkvEBxP4+uy+KsxgUr9/sus8OfeXCAgSu0Ut3OwrD2a+nJ8vVG52E7kTk5oXAs3ddc+VzawFZQfm1M8wJZ4PdkVxnj3iwWLhQH+DiUyLhEnyxyRwlVgrtboWD6yxhrHtddkS/ICm9zV/+21dhQ4qfRxm73kgsjDRNWdzgc0gHb/SKv4TsOHHHttTaHBiWh8PDkLrzEQc0t3KNhe++9kgULKiaDR2DFTENaqE9280yhY9FfoKWGKo01bQ8jjpifLW6rJpc+/8MtNXB3I8ixuNi62CFySWKYovBKnsUoxqKWhO/VNiolK5gj/56o9DpHtnXu6lGQEHDDbf6ESPIF7WHOMedpijHcP/VBDasONF21iz2PAgYzu6o4xudW2TMb0VkwHlq1lmrsDKk0aEJM6CZ3gRllnpaL8Yp1T8IOisGxlX6TF2F4Ye9NktaBoRtYG/Y9AQmAHyn/GK6LWYrH3pJnqAspur6xb9IqE2XdK2FImZ1AkLFovU9v4cLVExgkoP/WFfNJLaI1NF+L9IRvGvIMgcGNWXjt85RRay9wvyg4xqN+WJKAMp2Mlv7V9XL46gQ8wtiMoWl82A6jcWd92GqGo7rhNOgOJNT0BdKp1/O/sXU46ggD3d5TKJGRbznGS6fBmwSUQLuKX70TGaiNqotKnGBIt0KIRddTQW5bx5zqBJt8/f9E
- so5xJ9wM
- pxdCmiL61ltAfGQLSReVqtcq/GSRukSJxuzS5UieQW/BAWn/ffsRxAz5jmUOrBZA5EuB8D0PNYVP9Dxgrcvvcz88Bq0nBj+gJa/CwZ3Ei15PGv3hodMRpMKwbg3ZQwVNRI+502gOjCl6j+QYUB42Hojl3n5QnrVCVXPhxqV2OjkwO2FvQp8lsccB+CuMtvrIEeTDOeGR9dXn5U/lXDghL42B8ELBpqsOVrByeP+ibuPsPQp9InXgMvb/XRar+0jEa1B9hSqtQqw4AT2mmycij11y5n6ZborlP/hMWfRpSeNBB3EsASeXgsmjWXwMjg/frP/E0JyaHPzHEgLPzT/46twd1mUQyy+Z4eHXDinm1tgEXBrfbPR/fN4F7L8+iNWF1k+2ysX0r7BSpMv/Pijmh9zBAxObQSG0fVGOYUCQK3zD3eMlyB6PUsAhvxuPPG3dLmxxGwXKaC8o0IyM6RQYSa27eUdNM7ms0hynFBdMc1hKsrcNnMs3fNehLyihVmY8Sg4NZ08h2WsXcWIOgPDy8Qm9tTqSRHICuXhYPseAft08Cff2K5fowDY61iXFBTj1UCKDD1OL+TIQodGdLxehSLw585PLa917wl4hO
+X-HE-Tag: 1797331250-796491
+X-HE-Meta: U2FsdGVkX19kDIdRbG+Nz7Bk1JqK5WMqm67PsaC2ner+mCwMya0G6oziG1paqNq1N/TDKSs4aVfVj7dpNJem56WRlA7/rEubNlls3grrJFiotnCsMNCeF+bXBdbCysHG8/jxMJAv5wrzSN0a7TpU1z0C6WPW8k+etRY3UsQlda3nA3be6jvv9Ze+Ts5r4Nahadcg/K4WxFmjA4Jmf4dKLtpC6kc6iVtM1709ZJyHOAeVXtwKj7KXFGKBbXCF7quRFPWLxhxiq9+bhgScppxgv/gCAT2X/gUULqs8TWAOobjS+CrG+7sM6/XY6qu9TuBQGG/qt4zw9SfB/L8EUmqIygk3Cx+Aq697ALTFe8qIP+RS1LkctKPwn4gLfKdDCCfiEfMIdTyKRzVV0X1e9cDuC8vk4VIcTIL5Ua8bFPLRIaPhMQDdRKs7fPFj8Q4qQWGfOIF6PQ52rL5Q0nZDpBtwY/DHuPfzAwrxNSWbLHhEJetZmiJJlgVvCvVRT6SBpn5OW+OykIeDA722INLl+D9JCEiiUYh6Bwjkhzz7LtT36+rl7gWRxYc5c0reYF8/dNhYaHIvcwIxRY2YikynGHfV84nf3WoiiVtxZRrGKACMFNuk2qe7aV7eiLHTotZcwD0ayyos5JPcySwkHKm+AkEVmGZOPmyvY21Zacyac7hc/kwjnzGzoxui7E+3JGE4uDGPCu80w2JsbchQeXZQoa80o2rYq6u86zYngaleta8afhB2c9G/fgqJvwcFDk36a2abJm79uKACDNyYaEm2ov/fpUaa9ZWA997qQmwzn5mr+RXevpEpAIw9SPTJz5+RUNVV8cTf+HPe+Aj7U0BXyqE5ZXkB98L62QVqoWeC4mpD0sKX+MbWLt+BhyPSSzcrh1sKninpLlEfV4H4JIu74ik6K5ndK+8FD4g6UoNxaUoH+ENiRiMS2wf9CN5vHINu2doRFnLNJhPhgMiQhhNrO0G
+ rIFfXIgA
+ /mmjk8vvJCeBNR2WZVHMzNXvQXhVm93CqUl6Wqsylkrjh/yorYuExbP31uNSYlXpC3r3xweFP27l6/1gHXeQtwmILoJlaFkyEsCEIAuNqgqbhwH56Ld+zLKn/ZTuDPXMTHuPCcIBWp7oAWI7Q9I3ohA5kH2HREvmKlQwavTVbmHPqQdT/csDQHDN6aRvfGmkyxDsUySNh0pwgK91oA2gNOjp11DH7j5uos6f9cVcxS4X88kEOehqA63kePYCg4GIvDAFSrJfzMFVH3K7dG2+S7lpLEQLIeOlDGrTr4LABSlNurEgMFXVVeYgc3cnQYREExcOKYuhbxIKUvz9UvP9iAaLjXH87yHL6y1EWFUXGQAjIhcbj4kMami0uWVHN7i4vylPKYFZMZkyoQwsJWqxgGHSi5skpEhxDieMOkb/U4UAyVLCe1V3su6VGFuz7x+Hk+DHEK2IayKd7Vk4adv0ZWJeyBsdi6CDFWVK//U6wsGG5ri6H8ob3MsFEKlhrqHM6NLwFTTQpvxs822RieODvZlbCnsC8FRiiuCu6l/Vj6fdUdoE8kK0HLzQbBNM71A1L7gOV05pij3BbTFgVxSnl4Fl76I7sdKhU0EVt
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -172,47 +175,26 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/15/26 08:36, Chengming Zhou wrote:
->> On Dec 15, 2026, at 00:07, Lorenzo Stoakes (ARM) <ljs@kernel.org> wrote:
->>
->> On Mon, Dec 14, 2026 at 09:53:35AM -0500, Johannes Weiner wrote:
->>>
->>> Chengming is very good. My understanding is that this is to prevent
->>> the situation where people send patches that go unanswered. Since that
->>> is no risk here, I would prefer to keep him on for a bit longer.
->>
->> To be clear, none of this is a judgement on people's suitability, it's purely
->> about reflecting available bandwidth.
->>
->> And while it is about ensuring MAINTAINERS is up to date, I think it's only fair
->> to set expectations equally for everybody.
->>
->> Obviously though, as mentioned in the v1 thread, this is all open to discussion
->> in the community :)
->>
->> Chengming - do you feel you're likely to have more bandwidth for zswap moving
->> forwards? Do you feel this patch makes sense?
+On 12/14/26 23:44, Johannes Weiner wrote:
 > 
-> Hi all,
-
-Hi!
-
 > 
-> Thanks for the cleanup. I agree with removing my zswap reviewer entry from MAINTAINERS.
+> On Mon, Dec 14, 2026, 2:58 PM David Hildenbrand (Arm) <david@kernel.org
+> <mailto:david@kernel.org>> wrote:
 > 
-> My work has shifted to other priorities, and I no longer have the time to review zswap patches.
-> I’m so sorry I haven’t kept up with the mailing list for so long and didn’t let you know sooner.
-
-No problem at all :)
-
+>     Let's see if they manage to even look at this email :)
 > 
-> Thanks to everyone in the zswap community for your support. I’ve really enjoyed working with you.
+> 
+> Ha. Fair enough test ;-)
+> 
+> And good point that there are other ways to subscribe and filter for keywords.
 
-Assuming zswap folks would need your opinion/expertise on selected patches,
-would you have time to provide feedback if they explicitly CC you on these
-selected patches?
+It's probably a good idea to CC people explicitly when you think they could
+provide valuable input on selected patches.
 
-Thanks!
+Not sure how often that is the case in zswap, just as an idea.
+
+(that also means that people with little review time actually only get CCed on
+stuff likely relevant to them)
 
 -- 
 Cheers,
