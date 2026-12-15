@@ -1,96 +1,96 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 88E6E606A31D
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 03:00:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 97D67606A31D
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 03:00:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c/hC//Xk
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l2LQk7S8
 Received: by kanga.kvack.org (Postfix)
-	id DEABA6B05CD; Mon, 14 Dec 2026 22:00:34 -0500 (EST)
+	id 647B96B05CC; Mon, 14 Dec 2026 22:00:33 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id DC2316B05CE; Mon, 14 Dec 2026 22:00:34 -0500 (EST)
+	id 621A96B05CD; Mon, 14 Dec 2026 22:00:33 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id CD79E6B05CF; Mon, 14 Dec 2026 22:00:34 -0500 (EST)
+	id 55C6B6B05CE; Mon, 14 Dec 2026 22:00:33 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 078546B05CD
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 2254F6B05CC
 	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 22:00:33 -0500 (EST)
-Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 892A3140E9A
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 03:00:33 +0000 (UTC)
-X-FDA: 85544714346.20.B06436A
+Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id A843CA062D
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 03:00:32 +0000 (UTC)
+X-FDA: 85544714304.02.335AC38
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf29.hostedemail.com (Postfix) with ESMTP id DAFCA12000A
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 03:00:31 +0000 (UTC)
-Authentication-Results: imf29.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="c/hC//Xk";
-	spf=pass (imf29.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by imf18.hostedemail.com (Postfix) with ESMTP id 0B5C61C000F
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 03:00:30 +0000 (UTC)
+Authentication-Results: imf18.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=l2LQk7S8;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf18.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797303632;
-	b=3y7uz3f1uFIV1SAzv4VJgZM3o+/xBbv1PsRftTE9yqJ+P1jihJ0ub1XdPfuiYSZa/wFTTb
-	daTogZ/IiSUATJIkLz/Kno37JnHcWa7IGihSUdy99C6yQs3XeF+uPfz1+QTnw2Krq+wZyX
-	T63KGIAWAYt6cMUqpHVK4Z3cKMZqDOc=
+	t=1797303631;
+	b=jhT1MyMFh/vhFIkYoZrCXx82ghBnqDlH43CW7Z2uFrRY2z8jRsR8PfgiFSIvSOXfb9I7Tt
+	xgp00DgcDKhn8vpz8nymkUt4ZbRiowXYY4Tn8pmj+ValV9aEmGQzuL+tXFJ3bq64vOtYmT
+	6NNni/x7rqmcsXPiatP6vEKG3t/s0J8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797303632;
+	s=arc-20220608; t=1797303631;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=7XVxvIyg3NgFQrj229ugdLZkZz0aL7gEAS1UY3xd6Og=;
-	b=jXywZkJA23tUcsRYlllqeABgwfMO1t2ODP8LgkqsabSRu7dqEEGw3AyMmXx2NTGL3pqa3W
-	KPfeybl4XxwTY+stEYRX2b1G9oia6P57sXIX6jRy6YrTY26xLuu5pgYVr+jeko3T/W+BH2
-	toQYuvbeXmR6O//XDRqrnnvkGof4wJo=
+	bh=Eju/0PkQif3kVMxyWaw8ywr8iz8gWsme+kj+ytJXG5Q=;
+	b=cBuInGrwEF4U5skzBjbf+ywF2QkA48E9M7WLtl264hcsxSOm6tucTr/VFVuWqcwa+Z9NNM
+	Z3Kq//6x1wXL5F+dyhKsbRonvlxpLcaWZmrlGc5vBrZvAgNgDEvkD1zRszGLw2FZvuCish
+	2zuT0w4ye7srRDkRZ6VKwvv5ORyuWnY=
 ARC-Authentication-Results: i=1;
-	imf29.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="c/hC//Xk";
-	spf=pass (imf29.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf18.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=l2LQk7S8;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf18.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 73775613F7;
-	Tue, 15 Dec 2026 03:00:31 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1D7D1F00936;
+	by tor.source.kernel.org (Postfix) with ESMTP id 7B31761152;
 	Tue, 15 Dec 2026 03:00:30 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AEDEA1F01564;
+	Tue, 15 Dec 2026 03:00:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797303631;
-	bh=7XVxvIyg3NgFQrj229ugdLZkZz0aL7gEAS1UY3xd6Og=;
+	s=k20260515; t=1797303630;
+	bh=Eju/0PkQif3kVMxyWaw8ywr8iz8gWsme+kj+ytJXG5Q=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=c/hC//XkURq2nza7XsYh4ggoinWjaRLvQOww1ALx/kR27DaP3luPYAN78SNDkEvKK
-	 6wdnPXQUcAuuNGTAmCgM4Rt+J0Nr90FMJRgzh1neUj7FyTBlHoAUiESMm/cekr5z6Y
-	 8KOibF/Mjjnq5GD0h2XlfqP3SzZvSnIjv7ZjoYsRrB1uUlt5+3JzAIAFKjh9bO6YK5
-	 bmTUoez/bF43Xxm96dZS6pie8hyfuFR/Eo0+fK3678a3JSBHDi8hNnS88SW5AolbaX
-	 u2ft+3bPer+T/sTvKkVo2EsP67FVuxq8v+4XlX+Pw2yFFGnMc8Ac9ueh8+u8oGVGoT
-	 LCh9dDkaKzgDg==
-Message-ID: <sashiko-outbox-269876@kernel.org>
+	b=l2LQk7S8tmqEjj668FqwlR5YeduY9ULGDbnKej5jXegTDCt2FoH484bUUXD03Q1UJ
+	 ki4b//HCvw+rniyJYRMyA14Kcp3xxjvrUwpSqDho3gKVwf+Xe07xORP/9ZU2VXEI8Z
+	 GPLcuWd63A3Ipi+j3AK0w6JW502Ksl9s9cAP/Q+CLmP5XpZZFdu1gADTXpry/UOWCl
+	 aGRrKB+MsOioxPiPRon9150e4yLido2zY8BP4q7dsuGmylQVqiOXypaIS8/1GI7ZRy
+	 6Ocd1tyoD0i8K7YecqPqBLBf30KN2fYEL8H3xPJz4S9LrljOeHp86Fn7udhM66W9ES
+	 GkH+G/9bNFjdw==
+Message-ID: <sashiko-outbox-269875@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v13 2/2] mm: swap: add debugfs to set memcg max swap
- priority
+Subject: Re: [PATCH v13 1/2] mm: swap: skip swap devices above the memcg max
+ swap priority
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Youngjun Park" <youngjun.park@lge.com>, "Andrew Morton" <akpm@linux-foundation.org>, linux-mm@kvack.org
 Cc: "Johannes Weiner" <hannes@cmpxchg.org>, "Chris Li" <chrisl@kernel.org>, "Kairui
  Song" <kasong@tencent.com>, "Nhat Pham" <nphamcs@gmail.com>, "Baoquan He" <baoquan.he@linux.dev>, "Barry
  Song" <baohua@kernel.org>, "Shakeel Butt" <shakeel.butt@linux.dev>, "Yosry
  Ahmed" <yosry.ahmed@linux.dev>, "Lian Wang" <lianux.mm@gmail.com>
-In-Reply-To: <20261214025956.3098618-3-youngjun.park@lge.com>
+In-Reply-To: <20261214025956.3098618-2-youngjun.park@lge.com>
 References: <20261214025956.3098618-1-youngjun.park@lge.com>
- <20261214025956.3098618-3-youngjun.park@lge.com>
+ <20261214025956.3098618-2-youngjun.park@lge.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 03:00:30 +0000
+Date: Tue, 15 Dec 2026 03:00:29 +0000
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Rspamd-Queue-Id: DAFCA12000A
-X-Rspamd-Server: rspam03
-X-Stat-Signature: fpg4fpyzqqs6emfcq1u749fcpyaim71r
+X-Stat-Signature: 7wun9bsqanaudqtb59zozqow471woo6u
 X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797303631-598504
-X-HE-Meta: U2FsdGVkX19XhhLXmGfkJUtoBVhshCNNHkj+gRodzuVjk0OSZsrcuKAD4SjIv7pjRf7wBguBON1KskDuWfUXPoaNzowy3Vt0gVZH0YcTZGXrDDLDsCHvfDs53JTzLNaateZmGRKhgg2D5i85/W2tfEBRP3KDmsrl0ndTDsHmkTeGDB8/icBg/hgVUHCK71DRMvrlGWMlxVJt46f1027AiRV5tAyOelv+jowkc8m7qW6HzlOPGjvBmM0fIKkuW9PlNYbg+r3MzaHE8XQmlVLT4aaMaJyTWLxbF+i5TcxPqTDf2kKMXTSHwQP329kn3EZlh7DR/TtxFX8hJ3P+OhPutyklEhOf0h8Hul5Jac1dsYvod2K6Raj0k0rSGM4fdmLJgYJ3xwxSKna4lNmG4FCa0TZmO4KTdb5oW+CjytFdnsrm0H/U5XjeHo126qRSS7u5e6a0yR90vmaC0C7gTz6UPrRT+lqv7D15iLY23fxzePre473ZfoCFXPQZkS6PLYL8ySjVTM6CPjZyiDT6e3XgExzhi6NJiKe8SQXXJN99GxQQ2TQevko0CogkDyRlW37HfsgChxHoC7uVznb/3AERNKDyKYd36xC68S5Eh5Lxysf1qfeloffOszggejArR4vRSO7IEWwbPE/JTZ47u9+tCGVruuh8c3ZKCM8UjWm3CgEMmOu3RAJB0sWrRpcxKblJOGkRHpi3K+2eKN7YhBBC8tX7JWYwaO353yg5HiXEUwmnXbFFBVG7QnNpjldml7wHuswMz1ipnu47HVhB22ugGubzochQ7lFgPfUQe/ldXQ1Y5c3/fG8br8wWWvyChyXlmbBSghiquN28oXP/bZqHaAl+k2BW7mfv4uGru8Wxho6CO51vApUIgOCKMn6mAR4sg/LZLWTJ1pDFC9HEHTYIOZBJY363vX1svEXXJ/ueTA+ubdnUWBv5ycHwkuw62aA38UARQjuSslME2qgd9c2
- cHsvr7gs
- XIO60iIDK2NsdBKUQdt0J34Crrl8qS5JL+O3KyRYv8XXs+s/oZ0F26RBzulbu+dyEZoOdNnFAmEr88GcD6ehJc/KDpyQ1Xm0VT+suKfoeztdfVXcz/ipdNKLjL9FGPpig7yDYHQi3rs4bQ4md4b7TbQgSw6QQO9OQAmIAycn3400U2IKo1D0zP61RDe8lziIvf77wmWKpqnVb52F8ZVpX44NsGjo76pl3j7BtrHqJgM6J5uPT7VBfDiSFmupcxW5iXGAKk2CIaY4vS6vwVU8k7gRqo8crgr2wDhr2JV8+J0aDwXCyM9SUx86yKzMJ3Qt25lPhgdMWMIQXw6YPog/g4JGs98zJf18K2Ls55XT2ho/jjtRsIHkVU3FUPEBJ9ghmqcp5DG6nplsE9wRHpYEkw1c3DCdalXCWVNCj1eZr0VsF/NJEXTDRqG9otDfZesz+bUD8r/2JMp6yrh42bFA27Alo6cwKC2QHAHRbtfDARMRGYr+quTljB3GkHxtSyPh4GTkzEEvtCNZ5uTePV4D4UTSzTGqSOiP7vRrrVo8kicIps8lM1/crUhtjJYbP1K3YwZaEo67WxjDV3TTiagnCjSwkOiJHn7Hn839mpYV0BqxwE/zC600qHImN2OiTidtHQq54WekOVLI1yudZj5IqWSaZ47AJka27OUehtNBkin7mhpJJYD1Aj4AdTl26zcDRkl8D8tumk2GHoSlE3vQJeFno68Fdu7dpZtQqlb8n4HclYBh6hGCNvEaEZGi3r7rukkE+RXsPVS+p8y9x6xfUpjN/BFo+HDPI3UXPAPlFhQcOmzAlLEwfFgslMyS+tnLpeQQgkrIE/dBeN1h3tGjJ+1Kt8Q==
+X-Rspamd-Queue-Id: 0B5C61C000F
+X-HE-Tag: 1797303630-302252
+X-HE-Meta: U2FsdGVkX18kgF2V7HfbLGyu1i1arGI0rlmMlQN1jvGX7n7m3SVeMTSzKuI6wqf3fvz2BIlE2MWWBf/I9e989QqP5VnAkFf1/IT02VK/nzkWmRDcgsx7MVZhn4/7Rx2y895Vod+GzmdqjNqnVSR3fwfSVU4oHfUi2zUFwsrnIaXsYSXfDXEG8vcqvSAfF5NJhI3fcDnmuoUbt80CD1QKbWHMaTE9/1MAg5qy7wjfPyonIFLc5MClUoTd8LrSoXF99GT0jL/YD4ocv7qL+xkCbvviSLU0SWHlSCFEWDNnGpr0Wc35ZOOuU4CsFTLsMwaxivWktXst2mPz2sI0yOmMp+DjrXDLEMGfwFBFe6F0REUi/As4FO+lHCsL1KKsrpEVw01EC1l62zyua7Lt/K0EKsLpZZ5EnHfCW7JYmBMaohGqPQ43c1gOmzm7HQ659iPlCyzYI1xBRP6DCLnhGRXihrViZQTGrrUzhxu6VMvJbdshRhFUi/06JRhEDQe+GHdrddS9j458RQptdjIC6ZHlnXdg7keOv9Jmiq6vjG7yi6AHO5dDygl492uJZ2a9Y9mrnf6wMp8sRxCROjG/NPNy2M66ELSTf6aAkUGMET9Nf/a92pvqq+b3IJIDL1c9lI7EckhtVINi5v3hBi1lUj+TmTnUs4Xjk78PfJ2Nh5N1GQp9rkPFoNLfuz30a9DQzkivhTh4HcL1D7cbBY7y9WI8rXgnz4RLlDA9iocsyP4u5w09ecqwijIiBeeu9la0ongvH1yaXI38cyQexk4s6E1c4cc6Y0G9kiL/GOZDY4cQcnEOOL1AJwRkCuuMFgMSf/Xy5IVY1s3A8JF+xQWxRolb4NLC4xHoTtlyD+u3r4fdXdYQNT4VzLfpZxZRYaiuzj0+PjO7LJ2U64yMmi5hE1ScucKds0+aGt1vV8xnurIonFBq/j2fFy8YNFbot0JuYXb/1L84K4/DNTqurYj3jHW
+ udvXMsC/
+ +NoziRlHEY/IP6R7Y3m0pq6PRKscZOUvtdF8wO2XN4McBN+WYAos80a0gjTeq9UVg5nNkxLjhbuAItbtFVkaCyhnjfroKXxzBeQW59/ei7zshSsGvlxKK/+LYmp+Ly+OYkUgahcd53NR3VrBAp76Mb4FxvqV0+C0uNT7UqhhViOP7lzZmoqhcBwW2xX9AHeKdbsNZ4KTbrhcvwFWDryuH9x3FkDxi9w8euvwqQJ8iVqeFk/6FBpq9t6y4kE5itZYKeAxpwTwQfog2AXBNjoKoGGa+R9088P84WM8HrFeuGNxrL7MJeS5dmQTTFNzXY8qe9pXUGxvdyOG23z63Bmjak77o3UtQQo9gVOQACJqvCm1eKovvRyVUdnPXN8hUgEsNkBSNnCS/Dp0dt987ChWPW7KmxpwYcmyNiQzWroWXzvCyGApn6Mq/k79T8fwADWOcypqE70JVQ44IgYoXb/mk/L17C7VURqckUYkOB6FOVtXlHIR24HjpK3JbwB7muhXPKfqpivlpO10LTeN7DWor5NtzlY7jB17GoGrQjuELW7ha+BpWzWqOzBKw3vq3QH8TwvoEJJs9iKbD1fhyXPrrs1OFnxIww7I8zz3FFoHwZx7Zkd5dPXbYwwc/4DfuUiWfocaJsaRT965ABaODn/OeuAIESeYX7AYvVEI9yWSIB0it5jTlyclfM0JAd09zdUS7XGRzO/KYpi4fsSTRCCmJA5kPr+chVhTwy9egFp0ZEdB0S6BCzlCYyGZ82EDqoclau2Aw2GhVg7WM84t/PRY4CIX2AHFwdkKDErVGkP1uJj41Z4Ssvh+G7oVTxkFLpUNkoQYVeE3iCWi1R7cQfg7Un7xj3g==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -99,329 +99,201 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 11 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issues to consider:
-- [Medium] mm: swap: missing cgroup_subsys_on_dfl() check causes v1/v2
-  ID collision
+- [Medium] mm: swap: swap_alloc_fast() shared cluster causes priority
+  inversion
+- [Medium] mm: swap: global vm_swap_full() gating starves
+  priority-limited memcgs
+- [Medium] mm: swap: __folio_throttle_swaprate() ignores
+  folio_max_swap_prio()
 - [Medium] mm: swap: swap_alloc_fast() reads si->prio before
   get_swap_device_info()
-- [Medium] mm: swap: O(N * depth) list scan in folio_max_swap_prio()
-  swapout hot path
-- [Medium] mm: swap: restricted memcgs poison shared percpu_swap_cluster
-  fast tier
-- [Medium] mm: swap: futile anon reclaim scanning and global swap lock
-  contention
-- [Low] mm: swap: TOCTOU race in memcg_prio_write() can leak removed
-  cgroup entry
-- [Low] mm: swap: memcg_prio_write() rejects multiple spaces or tabs
-  between fields
-- [Low] mm: swap: missing mem_cgroup_disabled() check in memcg_prio_max
-  debugfs
-- [Low] mm: swap: unbounded memcg_prio_list growth and single_open()
-  amplification
-- [Low] mm: swap: asymmetric cgroup namespace check in
-  memcg_prio_write() removal
-- [Low] mm: memcg_prio_check_id() rejects stat -c %i cgroup IDs on
-  32-bit kernels
+- [Low] mm: swap: swap_sync_discard() TOCTOU drops swap_lock before
+  pinning si
+- [Low] mm: redundant swap_avail_lock in folio_alloc_swap() large-folio
+  failure path
 --
 
-commit a1032c19b704db370b1f5af0acb3514624f061d1
+commit 85a57bc912228e97a3f8c9a492e50627e5133620
 Author: Youngjun Park <youngjun.park@lge.com>
 
-mm: swap: add debugfs to set memcg max swap priority
+mm: swap: skip swap devices above the memcg max swap priority
 
-This commit adds /sys/kernel/debug/swap/memcg_prio_max to configure a
-per-memcg maximum swap priority and implements folio_max_swap_prio() to
-return the lowest configured limit across a folio's memcg and its
-ancestors.
+This patch adds a per-folio maximum swap priority limit to the swap
+allocation and synchronous discard paths, skipping swap devices whose
+priority exceeds the limit.  When no device within the limit has space,
+large folio allocations return -ENOMEM instead of -E2BIG.
 
 > diff --git a/mm/swapfile.c b/mm/swapfile.c
-> index 2f5674324b685..de765be604326 100644
+> index bad1e45878cc6..2f5674324b685 100644
 > --- a/mm/swapfile.c
 > +++ b/mm/swapfile.c
-
-[ ... ]
-
-> @@ -1430,10 +1432,179 @@ static bool get_swap_device_info(struct swap_inf=
-o_struct *si)
->  /* SWAP_PRIO_MAX, the highest swap priority, means no limit. */
->  #define SWAP_PRIO_MAX	SHRT_MAX
-
-[ ... ]
-
-> +static short memcg_max_swap_prio(struct mem_cgroup *memcg)
+> @@ -1427,11 +1427,19 @@ static bool get_swap_device_info(struct swap_info=
+_struct *si)
+>  	return true;
+>  }
+> =20
+> +/* SWAP_PRIO_MAX, the highest swap priority, means no limit. */
+> +#define SWAP_PRIO_MAX	SHRT_MAX
+> +
+> +static inline short folio_max_swap_prio(struct folio *folio)
 > +{
-> +	struct memcg_swap_prio *r;
-> +	short max =3D SWAP_PRIO_MAX;
-> +
-> +	for (; memcg; memcg =3D parent_mem_cgroup(memcg)) {
-> +		r =3D memcg_prio_find(mem_cgroup_id(memcg));
-> +		if (r)
-> +			max =3D min_t(short, max, READ_ONCE(r->max));
-> +	}
-> +
-> +	return max;
+> +	return SWAP_PRIO_MAX;
 > +}
 
 [Severity: Medium]
-Can a cgroup v1 memcg accidentally inherit a stale cgroup v2 priority
-limit here?
+Should __folio_throttle_swaprate() also skip swap devices with si->prio
+greater than folio_max_swap_prio(folio)?
 
-memcg_prio_check_id() and memcg_prio_show() resolve IDs only against
-cgrp_dfl_root.kf_root, while neither memcg_max_swap_prio() nor
-memcg_prio_check_id() checks cgroup_subsys_on_dfl(memory_cgrp_subsys).
-Because each cgroup v1 hierarchy has its own kernfs_root with an
-independent ino_idr starting at 1, a [removed] v2 entry with ID N will
-match a newly created v1 memcg assigned ID N once memory is mounted on
-v1.  While memory is on v1, configuring non-root v1 memcgs also fails
-with -ENOENT or -EINVAL, whereas writing root ID 1 succeeds and caps
-all v1 memcgs.
-
-Gating lookup and configuration on cgroup_subsys_on_dfl(memory_cgrp_subsys)
-would avoid cross-hierarchy ID collisions.
-
-> +static short folio_max_swap_prio(struct folio *folio)
-> +{
-> +	short max =3D SWAP_PRIO_MAX;
-> +
-> +	rcu_read_lock();
-> +	if (!list_empty(&memcg_prio_list))
-> +		max =3D memcg_max_swap_prio(folio_memcg(folio));
-> +	rcu_read_unlock();
-> +
-> +	return max;
-> +}
-
-[Severity: Medium]
-Can the linear scan in folio_max_swap_prio() become a hot-path bottleneck
-during swapout?
-
-Whenever memcg_prio_list is non-empty, every folio entering
-folio_alloc_swap() from shrink_folio_list() or shmem_writeout() walks
-every ancestor via parent_mem_cgroup() and runs an O(N) traversal of
-memcg_prio_list at each level, giving O(N * depth) work per folio even
-for unrestricted cgroups.  Because [removed] entries stay on the list
-until manually deleted, cgroup churn keeps the list growing and prevents
-returning to the list_empty() fast path.
-
-Indexing entries in an RCU-safe xarray or hash table keyed by memcg ID
-would remove the linear scan without touching struct mem_cgroup.
-
-[Severity: Medium]
-Now that folio_max_swap_prio() can return values below SWAP_PRIO_MAX,
-can swap_alloc_fast() race with swapoff()/swapon() and bypass the limit?
-
-In commit "mm: swap: skip swap devices above the memcg max swap
-priority", swap_alloc_fast() checks si->prio > max_prio before calling
-get_swap_device_info(si), which violates get_swap_device_info()'s
-smp_rmb() ordering contract.  Because swapoff() runs synchronize_rcu()
-before flush_percpu_swap_cluster(), a concurrent swapon() reusing the
-same swap_info_struct slot can race on si->prio:
-
-CPU0 (max_prio =3D 50)                CPU1
-                                    swapoff(si) [prio 50]
-                                      percpu_ref_kill(&si->users)
-                                      synchronize_rcu()
-swap_alloc_fast()
-  si =3D percpu_swap_cluster.si[o]
-  si->prio > 50  (50 > 50, false)
-                                      flush_percpu_swap_cluster(si)
-                                      si->flags =3D 0
-                                    swapon() [reuses si, prio 100]
-                                      si->prio =3D 100  <-- data race
-                                      enable_swap_info(si)
-  get_swap_device_info(si) (ok)
-  allocate from prio 100  <-- bypasses max_prio
-
-Calling get_swap_device_info(si) before reading si->prio, and releasing
-it with put_swap_device(si) if si->prio > max_prio, would close both the
-data race and the priority bypass.
-
-[Severity: Medium]
-Can a restricted memcg poison percpu_swap_cluster and demote unrestricted
-memcgs onto a slower swap tier?
-
-When a restricted memcg misses swap_alloc_fast() because the cached
-high-priority device exceeds max_prio, swap_alloc_slow() falls back to a
-lower-priority SWP_SOLIDSTATE device and alloc_swap_scan_cluster()
-unconditionally overwrites that CPU's shared percpu_swap_cluster with
-the lower-priority device.  Subsequent swapouts from unrestricted memcgs
-on the same CPU then pass si->prio > max_prio and allocate up to an
-entire 2 MiB cluster from the slower tier even when the higher-priority
-device has free space.  Conversely, while a high-priority device stays
-cached, restricted memcgs miss the fast path and serialize on
-swap_avail_lock.
-
-[Severity: Medium]
-Does reclaim spin on anonymous pages when a memcg's eligible swap devices
-are full while higher-priority swap devices still have free space?
-
-mem_cgroup_get_nr_swap_pages() still uses the global get_nr_swap_pages()
-count across all priorities, so can_reclaim_anon_pages() and MGLRU's
-get_swappiness() keep treating anonymous pages as reclaimable.  Reclaim
-then repeatedly isolates anon folios and calls folio_alloc_swap(), which
-acquires global swap_avail_lock in swap_alloc_slow() and global swap_lock
-in swap_sync_discard() (or swap_avail_lock again in swap_avail_within()
-for large folios) on every failed folio before reactivating it with no
-progress.
+In mm/swapfile.c, __folio_throttle_swaprate() walks swap_avail_head
+(ordered highest priority first) and calls blkcg_schedule_throttle() on
+the first block-backed device it finds.  A priority-limited memcg will
+therefore be throttled against a higher-priority swap device it cannot
+allocate from instead of the lower-priority device it actually writes to.
 
 [ ... ]
 
-> +static int memcg_prio_check_id(u64 id)
-> +{
-> +	struct mem_cgroup *memcg;
-> +	int ret =3D 0;
-> +
-> +	memcg =3D mem_cgroup_get_from_id(id);
-> +	if (!memcg)
-> +		return -ENOENT;
-> +	/* An ancestor is returned if the memory controller is off on @id */
-> +	if (mem_cgroup_id(memcg) !=3D id)
-> +		ret =3D -EINVAL;
-> +	mem_cgroup_put(memcg);
-> +
-> +	return ret;
-> +}
+> @@ -1441,10 +1449,11 @@ static bool swap_alloc_fast(struct folio *folio)
+>  	/*
+>  	 * Once allocated, swap_info_struct will never be completely freed,
+>  	 * so checking it's liveness by get_swap_device_info is enough.
+> +	 * The cluster is shared by all memcgs, so check the limit as well.
+>  	 */
+>  	si =3D this_cpu_read(percpu_swap_cluster.si[order]);
+>  	offset =3D this_cpu_read(percpu_swap_cluster.offset[order]);
+> -	if (!si || !offset || !get_swap_device_info(si))
+> +	if (!si || !offset || si->prio > max_prio || !get_swap_device_info(si))
+>  		return false;
 
-[Severity: Low]
-Will memcg_prio_check_id() reject cgroup IDs from stat -c %i on 32-bit
-kernels?
+[Severity: Medium]
+Can the shared percpu_swap_cluster cause priority inversion for
+unrestricted memcgs?
 
-When sizeof(ino_t) < sizeof(u64), kernfs_create_root() sets
-root->id_highbits to 1, so cgroup_id() has non-zero upper 32 generation
-bits while stat -c %i reports only the low 32 bits from kernfs_id_ino().
-kernfs_find_and_get_node_by_id() accepts gen =3D=3D 0 and resolves the
-target memcg, but the mem_cgroup_id(memcg) !=3D id check then always fails
-with -EINVAL.
+When a priority-limited memcg misses swap_alloc_fast() and allocates from
+a lower-priority solid-state device in swap_alloc_slow(),
+alloc_swap_scan_cluster() overwrites percpu_swap_cluster with that
+lower-priority device.  The next unrestricted memcg on the same CPU then
+passes the si->prio > max_prio check in swap_alloc_fast() and allocates
+from the lower-priority device for the rest of the cluster, bypassing
+higher-priority swap devices with free space.
 
-Either resolving the lookup to the full 64-bit mem_cgroup_id(memcg) (and
-comparing the low 32-bit inode number) or documenting a 64-bit ID source
-such as name_to_handle_at() would fix this mismatch.
+[Severity: Medium]
+Is it safe to read si->prio before get_swap_device_info(si) pins
+si->users and executes smp_rmb()?
 
-> +static int memcg_prio_set(u64 id, short max)
-> +{
-> +	struct memcg_swap_prio *r;
-> +	int ret =3D 0;
-> +
-> +	mutex_lock(&memcg_prio_lock);
-> +	r =3D memcg_prio_find(id);
-> +	if (max =3D=3D SWAP_PRIO_MAX) {
-> +		if (r) {
-> +			list_del_rcu(&r->node);
-> +			kfree_rcu(r, rcu);
-> +		}
-> +	} else if (r) {
-> +		WRITE_ONCE(r->max, max);
-> +	} else {
-> +		r =3D kzalloc_obj(*r);
-> +		if (r) {
-> +			r->id =3D id;
-> +			r->max =3D max;
-> +			list_add_tail_rcu(&r->node, &memcg_prio_list);
-> +		} else {
-> +			ret =3D -ENOMEM;
-> +		}
-> +	}
-> +	mutex_unlock(&memcg_prio_lock);
-> +
-> +	return ret;
-> +}
+flush_percpu_swap_cluster() clears cached pointers locklessly without a
+trailing synchronize_rcu(), so swap_alloc_fast() can still hold a stale si
+pointer across swapoff() and swapon() slot reuse:
 
-[Severity: Low]
-Can memcg_prio_list grow without bound under ephemeral cgroup churn?
+CPU0 (swap_alloc_fast)            CPU1 (swapoff -> swapon)
+si =3D this_cpu_read(...)
+                                  swapoff():
+                                    synchronize_rcu()
+                                    flush_percpu_swap_cluster(si)
+                                  swapon():
+                                    /* reuses si with high_prio */
+if (si->prio > max_prio)            si->prio =3D high_prio;  <-- data race
+  /* passes with old prio */
+                                    enable_swap_info(si)
+                                      percpu_ref_resurrect(&si->users)
+get_swap_device_info(si)
+  /* pins recycled si */          <-- allocates above max_prio
 
-memcg_prio_set() allocates unaccounted slab entries with kzalloc_obj()
-with no upper limit and no automatic pruning when cgroups are removed,
-so missed cleanups accumulate dead entries and permanently disable the
-list_empty() fast path in folio_max_swap_prio().  In addition,
-memcg_prio_fops uses DEFINE_SHOW_STORE_ATTRIBUTE() (single_open) and
-memcg_prio_show() walks the whole list under uninterruptible
-memcg_prio_lock calling cgroup_path_from_kernfs_id() without checking
-seq_has_overflowed(), repeating all work on each buffer resize once
-output exceeds PAGE_SIZE.
+Calling get_swap_device_info(si) first and checking si->prio > max_prio
+afterward (with put_swap_device(si) on mismatch) closes both the data
+race and the priority-limit bypass.
 
 [ ... ]
 
-> +	rest =3D strim(buf);
-> +	target =3D strsep(&rest, " \t");
-> +	maxs =3D rest ? strsep(&rest, " \t") : NULL;
-> +	if (!maxs || !*maxs || (rest && *rest) || kstrtou64(target, 0, &id))
-> +		return -EINVAL;
+> @@ -1461,13 +1470,15 @@ static bool swap_alloc_fast(struct folio *folio)
+>  }
+> =20
+>  /* Rotate the device and switch to a new cluster */
+> -static void swap_alloc_slow(struct folio *folio)
+> +static void swap_alloc_slow(struct folio *folio, short max_prio)
+>  {
+>  	struct swap_info_struct *si, *next;
+> =20
+>  	spin_lock(&swap_avail_lock);
+>  start_over:
+>  	plist_for_each_entry_safe(si, next, &swap_avail_head, avail_list) {
+> +		if (si->prio > max_prio)
+> +			continue;
 
-[Severity: Low]
-Does memcg_prio_write() reject inputs with multiple spaces or tabs
-between the ID and priority?
+[Severity: Medium]
+Will global vm_swap_full() gating starve priority-limited memcgs when
+skipped higher-priority devices hold at least half of total_swap_pages?
 
-strsep() consumes only a single delimiter, so an input such as "142  50"
-yields an empty maxs token and returns -EINVAL.  Calling skip_spaces()
-on rest after the first strsep() would accept arbitrary horizontal
-whitespace between the two fields.
+When higher-priority devices stay mostly free, vm_swap_full() remains
+false even as a permitted lower-priority device reaches 100% usage.
+cluster_scan_range() and cluster_alloc_swap_entry() then skip reclaiming
+count-0 swapcache entries on that device, and swap_range_alloc() does not
+schedule si->reclaim_work when the device leaves swap_avail_head.
 
-[ ... ]
-
-> +	if (max !=3D SWAP_PRIO_MAX) {
-> +		ret =3D memcg_prio_check_id(id);
-> +		if (ret)
-> +			return ret;
-> +	}
-> +
-> +	ret =3D memcg_prio_set(id, max);
-
-[Severity: Low]
-Can a concurrent cgroup removal and cleanup write race with
-memcg_prio_write() and leave a stale [removed] entry behind?
-
-memcg_prio_check_id() validates the cgroup and drops its reference
-before memcg_prio_set() acquires memcg_prio_lock:
-
-CPU0 (write "<id> 50")            CPU1 (teardown)
-memcg_prio_check_id(id) -> 0
-                                  rmdir cgroup
-                                  write "<id> max"
-                                    mutex_lock(&memcg_prio_lock)
-                                    memcg_prio_find(id) -> NULL
-                                    mutex_unlock(&memcg_prio_lock)
-memcg_prio_set(id, 50)
-  mutex_lock(&memcg_prio_lock)
-  list_add_tail_rcu(...)  <-- inserts already-removed ID
-  mutex_unlock(&memcg_prio_lock)
-
-Moving memcg_prio_check_id() inside memcg_prio_lock would serialize
-validation against concurrent cleanup.
-
-[Severity: Low]
-Does skipping memcg_prio_check_id() when max =3D=3D SWAP_PRIO_MAX bypass
-cgroup namespace confinement for live cgroups?
-
-On the set path, mem_cgroup_get_from_id() enforces
-cgroup_is_descendant(cgrp, current_cgns_cgroup_dfl()), but writing
-"<id> max" skips that check even when id is a live ancestor or sibling
-cgroup outside the writer's namespace, allowing removal of its limit.
-Similarly, memcg_prio_max is created with mode 0644 and memcg_prio_show()
-dumps all global host cgroup IDs and paths without namespace filtering.
+Once the lower-priority device fills with clean count-0 swapcache slots,
+folio_alloc_swap() will persistently fail for the restricted memcg
+despite reclaimable swapcache space on its permitted device.
 
 [ ... ]
 
-> +static int __init swap_memcg_debugfs_init(void)
-> +{
-> +	struct dentry *root =3D debugfs_create_dir("swap", NULL);
-> +
-> +	debugfs_create_file("memcg_prio_max", 0644, root, NULL,
-> +			    &memcg_prio_fops);
-> +	return 0;
-> +}
+> @@ -1509,7 +1537,7 @@ static bool swap_sync_discard(void)
+>  	spin_lock(&swap_lock);
+>  start_over:
+>  	plist_for_each_entry_safe(si, next, &swap_active_head, list) {
+> -		if (!(si->flags & SWP_PAGE_DISCARD))
+> +		if (!(si->flags & SWP_PAGE_DISCARD) || si->prio > max_prio)
+>  			continue;
+>  		spin_unlock(&swap_lock);
+>  		if (get_swap_device_info(si)) {
 
 [Severity: Low]
-Should swap_memcg_debugfs_init() check mem_cgroup_disabled()?
+Could swap_sync_discard() discard clusters on a recycled higher-priority
+device because swap_lock is dropped before get_swap_device_info(si)?
 
-Even when booted with cgroup_disable=3Dmemory, cgroup_init() still
-initializes root_mem_cgroup on cgrp_dfl_root, so writing the root cgroup
-ID passes memcg_prio_check_id() and adds a rule to memcg_prio_list.
-Because mem_cgroup_charge() is a no-op when memcg is disabled,
-folio_memcg() is always NULL and the accepted rule silently never takes
-effect while disabling the list_empty() fast path on every swapout.
+folio_alloc_swap() calls swap_sync_discard() in preemptible context after
+local_unlock(&percpu_swap_cluster.lock):
+
+CPU0 (swap_sync_discard)          CPU1 (swapoff -> swapon)
+spin_lock(&swap_lock)
+if (si->prio > max_prio) /* no */
+spin_unlock(&swap_lock)
+  /* preempted */
+                                  swapoff(si)
+                                  swapon() /* reuses si, prio > max_prio */
+get_swap_device_info(si)
+swap_do_scheduled_discard(si)     <-- discards higher-prio device
+
+This can stall the task on an unrelated device's discard I/O and trigger
+a futile retry in folio_alloc_swap().  Calling get_swap_device_info(si)
+before releasing swap_lock avoids the window.
+
+[ ... ]
+
+> @@ -1856,6 +1885,9 @@ int folio_alloc_swap(struct folio *folio)
+>  		return -ENOSPC;
+>  	if (mem_cgroup_get_folio_swap_margin(folio) <=3D 0)
+>  		return -ENOMEM;
+> +	/* Splitting does not help if no device within the limit has space */
+> +	if (order && max_prio !=3D SWAP_PRIO_MAX && !swap_avail_within(max_prio=
+))
+> +		return -ENOMEM;
+> =20
+>  	return order ? -E2BIG : -ENOMEM;
+>  }
+
+[Severity: Low]
+Does this acquire the global swap_avail_lock a second time unnecessarily
+on the large-folio failure path?
+
+When CONFIG_THP_SWAP is enabled, swap_alloc_slow() has just acquired
+swap_avail_lock and walked swap_avail_head filtering by si->prio >
+max_prio, so it already knows whether an eligible device was available.
+Returning that status from swap_alloc_slow() would avoid doubling global
+swap_avail_lock acquisitions per failing large folio under reclaim,
+leaving swap_avail_within() only for the early goto failed paths.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214025956.3098=
-618-1-youngjun.park@lge.com?part=3D2
+618-1-youngjun.park@lge.com?part=3D1
 
