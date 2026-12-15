@@ -1,70 +1,70 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id AD7A9606A31D
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 02:59:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9DD61606A31D
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 02:59:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bqu9J5fB
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JBE1a+Eq
 Received: by kanga.kvack.org (Postfix)
-	id 99F5D6B05BC; Mon, 14 Dec 2026 21:58:56 -0500 (EST)
+	id A64BB6B05BD; Mon, 14 Dec 2026 21:58:58 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 950E46B05BD; Mon, 14 Dec 2026 21:58:56 -0500 (EST)
+	id A13236B05BE; Mon, 14 Dec 2026 21:58:58 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 83E576B05BE; Mon, 14 Dec 2026 21:58:56 -0500 (EST)
+	id 8DC286B05BF; Mon, 14 Dec 2026 21:58:58 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 3D4306B05BC
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 21:58:56 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 762E2C05F4
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 45A6E6B05BD
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 21:58:58 -0500 (EST)
+Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 06D1E140E97
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 02:58:57 +0000 (UTC)
+X-FDA: 85544710314.29.5C2F8BA
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf21.hostedemail.com (Postfix) with ESMTP id 648B41C0013
 	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 02:58:55 +0000 (UTC)
-X-FDA: 85544710230.12.29FEBE4
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf07.hostedemail.com (Postfix) with ESMTP id CEF894000E
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 02:58:53 +0000 (UTC)
-Authentication-Results: imf07.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Bqu9J5fB;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf07.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Authentication-Results: imf21.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=JBE1a+Eq;
+	spf=pass (imf21.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797303534;
-	b=XKf3Thtrba2m3tiuSVJpHflgLVoGeRER+0YwmOFMzPTUmpxSr9vUOencRIlM3/FS/EEHcb
-	dFm+0YvztGBqmDnOC1XEoPRl5+llHGVGVDxiezQupnslqX0Qx7RBvT/okxhzJcgh46RckT
-	NfbJr9GxNDpVY6PBhqOzvzLO8TsKuL0=
+	t=1797303535;
+	b=4a5WsWE1jnRgVMFdlAb+AIC4TB2j6fDksEL5WnRMc6JHBABky1+7pzSdKzMrbiJzYiJ1H1
+	U2fvOCNTlp5A6pPTBcWR+cStKtKzyn+ZzBjIdttoMkmuznzxwsAZQ+VD1/JSRuT+/OPMuL
+	vrsaO9cPXm7OWkLgmgtflQnin0H8DvY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797303534;
+	s=arc-20220608; t=1797303535;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=SpbHMK7UUTnHn2TZOA4gpDdeXakeT2ZayH7wtrDkZek=;
-	b=KmDQpOW7IX5UQc8yu+2NCwxwIlR5hS9wCgZ90L6TJZ3/w1Leh54CWtcX3bIPp7j8UL4wge
-	ShZjMPl+j8O/ir3myCOg1vE64gHpvmPnRngRIXoxO6rkbv6VR3m6wIa6hQoklIOtaMfR7a
-	9tPzRIojjRah/7iGD5hL4TS864a0dK8=
+	bh=Xc52RMGESyPlbKv+MCFivD/3B+SxpVr3JMc7kHcnFLw=;
+	b=IXsfXPMzrkWy1rU53UB6pxPa7R3c+jhH+05Tnwuniqisvhm2dM/7u/Fui/JCr3XktmGB+Y
+	lc6WEB1EbK2JssNltxfj6cl1lCbq6k0FcyTlJ0HBqI0Gd6E9zZyjITGgLbOYJ8YFisAeUr
+	TJOFxNt80Q4YHDoD0YSstIcqPKvHa3A=
 ARC-Authentication-Results: i=1;
-	imf07.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Bqu9J5fB;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf07.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	imf21.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=JBE1a+Eq;
+	spf=pass (imf21.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 2F6C140224;
+	by tor.source.kernel.org (Postfix) with ESMTP id 0D42461152;
+	Tue, 15 Dec 2026 02:58:55 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 875811F00936;
 	Tue, 15 Dec 2026 02:58:53 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C76791F00936;
-	Tue, 15 Dec 2026 02:58:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797303533;
-	bh=SpbHMK7UUTnHn2TZOA4gpDdeXakeT2ZayH7wtrDkZek=;
+	s=k20260515; t=1797303534;
+	bh=Xc52RMGESyPlbKv+MCFivD/3B+SxpVr3JMc7kHcnFLw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Bqu9J5fBAVDjZHA9hikKo27HN17iIL81IkjGGgdiGr6ynsVHfl1piSa/XB0TUM14t
-	 SGbNCi6V1C35aPD61hm+3klTSjhapxRNOjH4G5iSemfkhRlYUdP+IIh4W+AnOpfZp8
-	 mLJ3xxm37lkv4d+IYR54jWUsLcykw+LgtNQKtwVER3wsRqqS1gdi5yUaGhTcS1NPVI
-	 T7Vl8L810gaaPzDQ0Ve7tFVd9L2M/w3XBNKukNQsYUqhepSXXhx/7rInsOUrkb3+ig
-	 FKcRfAtoaO/NKkyERZin55fSi1vc0BkYu8y0guIo2rnC3/6rJTyBxlbIABWlMIJCd9
-	 vWCzYwkGIOYvg==
-Message-ID: <sashiko-outbox-269864@kernel.org>
+	b=JBE1a+EqmWy1a3oZjXXOGBCTFdpeFXXMJQjJn9vjeccMvbNTgiqWsFoNUuMk4zrQ+
+	 5MZ5Os/UY6kw0iRcXCPAP/hZyRaqbyoNzxdyJS88pLdhv8+gxapBMm9Us7vKYlU3MN
+	 V3WemoP5Is8JHVTebmco3AyT7M6/hWEQicOKVGzdZD41BzFGS4SXG4yQ1ydpnccmEE
+	 qeC78akGJh0lOJR+ntuLw3K3QOlG14mICppknMLiia4wbwYX4YZt8sDuBT36N2VtAm
+	 5lyJXQlC1b1HyEKFBgHIVpwR7KfhvorpyokiyL4LAmGj2/QYVLYQqJR2isJC7cnFnh
+	 KPVsn6gOcLvEw==
+Message-ID: <sashiko-outbox-269865@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 14/21] selftests/mm: add global-OOM unreserved
- allocation HugeTLB test
+Subject: Re: [PATCH RFC 15/21] selftests/mm: add basic HugeTLB page pin and
+ unpin test
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ackerley Tng" <ackerleytng@google.com>, "Andrew Morton" <akpm@linux-foundation.org>, "David
  Hildenbrand" <david@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, "Vlastimil
@@ -79,26 +79,26 @@ Cc: linux-mm@kvack.org, "Aveline Noir" <jm5905938@gmail.com>, "Chris Mason" <mas
  Cheng" <kaitao.cheng@linux.dev>, "Karl Mehltretter" <kmehltretter@gmail.com>, "Lance
  Yang" <lance.yang@linux.dev>, "Lisa Wang" <wyihan@google.com>, "Usama Arif" <usama.arif@linux.dev>, "Wupeng
  Ma" <mawupeng1@huawei.com>, "Zhao Li" <enderaoelyther@gmail.com>
-In-Reply-To: <20261213-hugetlb-accounting-v1-14-643564f4f9c6@google.com>
+In-Reply-To: <20261213-hugetlb-accounting-v1-15-643564f4f9c6@google.com>
 References: <20261213-hugetlb-accounting-v1-0-643564f4f9c6@google.com>
- <20261213-hugetlb-accounting-v1-14-643564f4f9c6@google.com>
+ <20261213-hugetlb-accounting-v1-15-643564f4f9c6@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 02:58:51 +0000
-X-Rspamd-Queue-Id: CEF894000E
-X-Stat-Signature: em44849cfjmsdsxt1gqmdz5w4s3rt8ae
+Date: Tue, 15 Dec 2026 02:58:53 +0000
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 648B41C0013
 X-Rspam-User:
+X-Stat-Signature: bfnfb7weyqeyeqybq57toz8tkbzypm3e
 X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1797303533-821210
-X-HE-Meta: U2FsdGVkX18Utwr9WZEnB8qG98D0xZ7w0caDBCmwDH5OzWbG2oUMsccBo6ec+7F6IIIqZnibnv8HCERjs4IOpdQRe0dAPa9pwsV0TShrIcZRSYXsi84S3PE6xb5WeYUj85sNvvLuh77es4hWnXdTkpN77siOHhIZRRh//mjdLXZtf/4UvG5xOMX+DU5IXKTLgzzTLCP/3oUxq0R92CC05uKNvEsRquExnVSUiOz/HzsVVo2MT2vMBHlxuPV/2cK4Ug4iMVo0ekhKPfOZxuDemBlKWRMLzMmsIKfNH3UzCMgqT/0JvkL/bsUqegyJRSWu6IlwRSpOylnPQaVs35CpVC8DXzG5qoAnzNMz1IXQEC6r6qYVQyQrc8EJhHwQ1ytSL/uhm+BmS9mjmKsF0ntIobun2RVT9ZiZRILjSCkWF2wlgsXItSiB6rZX9Z6BhBHaAseO/J3tSQhHu3+nl19Rig0xa0xg1FXQ8CO5SUpF1TmfICwBZhmLdn4kf/tQi8nvf2jBsZhtT+PBS3VNH5EZZ8bBatGN9NvjeAntVj5gXYA5TIzXBfp6IhU0I1PsdwtzWom7zBUnHSCI4TTEzWLeKBFeapaLH+JjF1M2sxJwKaRVBbjJc+cbKmZWE11LEEKipEiFkdV5qDMpwA15Sgv7PnV1giJmRezkctEU537LFZipJJeL2sZ+H4TS4ax3HFztY9e+o1G+K7mPILxWiGLmeHVb+g9OFR1ehIEBkeG1WkJxbh0s3t5F+ytURvcsjo3o3JJraNhoeiNpe/yUPlUZCA2WUeJWvoKUp82XPYV5rhKhqFAEZtZ2VNOusgQ7goPWXx49yWcyvBYXvjeL1b++yDrPO4TaI7kUq6RRke+qbcx+xAKnCLFzVov/WYyCQDnNjsQjgfj3uB9ZqVHh9SFxaqpi7KPcdqy9gXN3I35bdOyVLBPOgiDvlhz7jkO4q7fQr8rttF+2Dpq7wChnCvx
- oiiu3LgA
- Xzaxyocuy4dTV7bJwKLXa8f99LTBpCa2X1kZZH9z5NOjc8mcqgJmt6XfW6DPfxP5zWeHC/H2o8pbtXhdriQcy0SIDa1EkIkrowke9Fv1nzKJIBxt+Old62441gqZPB+4Z8JPYPvNEd3Lj6Pp2YU3hAUGzHLIzZF5+0Yr2gzbNhOSc9qMoOPBHLdHewcvYwsG3CwqW6NyPSPdoeF6DMNEf7xVpLNAQ+9ffQLa9c3srayAJpl1ebCEYqy0y/2W3vCYyklHwxGbIPqywpiAgk+VzMmImVuV4Mi/U1b6NvL8sUje3gYC3N0MBJigFU6l9muz+r6sLbBTrImrvoPfrKMEIR0OMczRwlesDufzkuN9M83QKZFUd+DyudG20f7Ko+FJ1GbLLxdOeuxJ/hlma2Dpd/vxnpJzWC2B/8k+mvqUAq9CBg9VjEw/w4PdkIkUIw/vaSzr3BK2TmgieJt7Mny+d5L6saOJpv6V3YL2lEPvTUkp3bf2zygkTz5bF+Fff070LQl7rie+n7vr+yveOALbpL8m+M3ulMygbkroMjaPQAFHJKLjue76kfY95mR/8GHPoMTSp4WJGucRK/z5ufa2Q3Y+rMF+SdALlZOZW7JO8lXI1n9SEelQ5JZd0Isv+3WJEbz60kRdCYY//38V4tUMCqp2ylJdUSCBLHYqMixZ+oomrJw+i56QxfD0xgtCpJxrD0pIy9QB6+xqraQ7nFXwfL7CrgG9tEzM+RqDCEEjsAR98LiNkE8WxSKuHIpNyp0OmsuiOvWelPinCvR0eNPaGTQYbCjUlCWFDdvHUPb8tRGBQn5nXxPpekBpvhgrhr/GEdDVPeellmoDaUNmbrW4rml4/ErwXXO2bixIa0YOMkTE88Sn+8eCXX+072uIQk+R8RGPOneCsgK3aczk=
+X-HE-Tag: 1797303535-218923
+X-HE-Meta: U2FsdGVkX1/8cuvw9fuZM/kS/wRK/Vx3pGDOPjbOkCcRumspDL8AeeMQr+B9h3tg9hArkbm5ALUjA110BQNqQRd3Gv4itEh4qdRVT9KCfcd+AfLL4Rmtm4GNE/ajcvsAD9tgVU+yocltiabJcem1hAyW5jLwuGbVZg1/BgIA3yac3b62A9GBZJhMJDSWWgYoprOEDkGYZautLt8KZtdfXXZJV6Yam0YaElPSWqK3uVHX21wjHSvad39Izq2ILkptXzp/0kWITIvTeqTrhS88Y3ggU22oRLL6O83OH1agopqyCWdzmuY7/pKFvpuAWyrXei5WhKP3TkuPo3X35urHP4xJJKG4Uu2Xe0u26p59W7JV89T5TVuAZD846zbvoBvOD3ODf5EVeWXSlTgu+LdYwx0XkxAtzKftMc0+4eu01dElE4ZIC32tr9u2SgfzNmYz98VfSUGpGNzIjw+O087fikn759lB6Q7uNN/LCMS0zGPP06aAlU7LkaaHWW3DsVRffjjSFXM/r8enR5rFTPxwfMhnYmP/NO/nFFmpPc0yITwt8idAhcZoNrNNpCTedG+h5L5pTod3cKFyl17Se7hviR0qYRU++j6MYt9Fk3g4w5hoB2ofej3HUQ+wnS9537VFxssFX/3PNa4ZynFsjg/C2aWcyyTM44D5F3a3RJfn9NgEvGUFzvD+TNzoFu2qh+krgg9fysA4mCw3oSBpih5on6SwM3Ek706PGCrH1WIeugnntfCFwRp79tw/GeEIsi7fOkyNyGVAdY/N+voflMTJGxalnoO58DQZJw8bytQRN8kbamP1hw1kexBwrbzom3leVaedF18hZFSELKLzZLBnjR4Li6wxgRU306+5b8QkPwj21ONnzE/M02n8lqhgtpgW3/4PHloNFhlqkChM55JFLzVbQFaeXJuSSFRHZDMfQCSPksb5wwtp8HPMqj6lH0GDaWZcAgTwRoD5jH/Bk8s
+ YVGevg+/
+ 36+JbGgKZPWTjr6xyjTNOv58aVUl0sQgZMOEm5qRqx5TK+MSS/XghlzsvoijtGP74vI/rT+/2dqUijzw11l6jfD4J4+IXvegSDE+UzglHHDgb4RKh7hg9wIZvmDwi1IyGny9MnqYv8zXHSdhN+dg4UwbK8a+4V3xyghY8SHe+wk4g9FYAFWg2TJsM/o2k38pY7OEMcQj7bh+oBAGkim97WwWVPDDjM+mscsWxOpvo/e/Ab4tLyt0PJMakyGVyLVI2lCBxcbZAAMDLXLUgl6WDLD7g/mP7k643adH7IK4y5x+3ZvavRe7e3BRx9ac9YD2Kt96cuJ5V/OV6SZKvTgUJwv+COP7ljkMfIcVM6eOFP3iBXphAXCeyEyJ9Xzcfgi6mw1aoUOxSZLdzqej8yCkEWjSd4LOigNf4SbNiov3QSJ/jhQ7ZucgTyRQ9a8tzDWnf/sDJ7dltx0rieJErypFxjvJv17rB815pnUgBEtgmYkDZI1i0M/UJz5GSdnrtXLBFSYpMCFq5RIc3r5psWQdpX+c/9nbTUzttT/GW+pUGF0ZV17B02BoOzux9Y2iIWawM86Cd8+eUeCYd0ld68MwDqIuRLDdSPiAYHaH/NyZLJgklJiaJQ7M09+iSAwxsmFByFl5xVlUPYVYdE5zJvpZeHaKtVQz1t3e54Zk8xK2FWJgXcKcT+8R+Sdj01ohHQBJ2iFebT1rrF1soSRzd7ULxB1l8RT2ZFaqJW61j3tp79W6bIga9x/UaYnGWA1XiMxIL0DmB1cXRYaDrMpNxOB7UcNCwF7m981swszKuwRuHtrG9PWVmaWjCJA1AfYr0PMs12sCQpZDIruk2R6bRNVUtRvovd9vBYgRoW9C9
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -107,116 +107,135 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] selftests/mm: new unreserved_alloc_global_oom test added
-  without kernel fix
-- [Low] selftests/mm: unreserved_alloc_global_oom() leaks outside mmap
-  on assert fail
+- [Low] selftests/mm: action_free_pages() -EBUSY check mismatches
+  kernel_free_pages()
+- [Low] selftests/mm: missing rm->mapped_size bounds check in
+  kernel_pin_pages()
+- [Low] selftests/mm: pipe fd and pin leak on partial failure in
+  kernel_pin_pages()
 --
 
-commit 1968d3ba7e064b28ad7489119649faaf9b7d6e62
+commit e645a18efda0aff4bf055657b794a1ea56664ebf
 Author: Ackerley Tng <ackerleytng@google.com>
 
-selftests/mm: add global-OOM unreserved allocation HugeTLB test
+selftests/mm: add basic HugeTLB page pin and unpin test
 
-This commit adds the unreserved_alloc_global_oom test to
-hugetlb_accounting_test.c to verify that a failed unreserved allocation
-under global HugeTLB exhaustion leaves subpool quota and global accounting
-unchanged.
+This commit adds open-mapping page pinning and unpinning helpers to the
+HugeTLB accounting reference model and kernel test helpers, along with a
+selftest covering pin and unpin across all subpool variants.
 
-Link: https://lore.kernel.org/all/20260428113037.88766-2-enderaoelyther@gma=
-il.com/
-Link: https://lore.kernel.org/all/20260515202902.461539-1-devnexen@gmail.co=
-m/
-
-> diff --git a/tools/testing/selftests/mm/hugetlb_accounting_test.c b/tools=
-/testing/selftests/mm/hugetlb_accounting_test.c
-> index 45ec8d4890c9a..4ed0f4b184e92 100644
-> --- a/tools/testing/selftests/mm/hugetlb_accounting_test.c
-> +++ b/tools/testing/selftests/mm/hugetlb_accounting_test.c
+> diff --git a/tools/testing/selftests/mm/hugetlb_accounting_kernel.c b/too=
+ls/testing/selftests/mm/hugetlb_accounting_kernel.c
+> index 92faf5e8d3cbb..3c357ed3ef1b6 100644
+> --- a/tools/testing/selftests/mm/hugetlb_accounting_kernel.c
+> +++ b/tools/testing/selftests/mm/hugetlb_accounting_kernel.c
 
 [ ... ]
 
-> @@ -662,4 +663,66 @@ TEST_F(accounting, unreserved_alloc_oom)
->  	ASSERT_KERNEL_MATCHES_MODEL();
+> @@ -347,3 +380,52 @@ int kernel_free_pages(struct kernel_system_state *ks=
+ys, long nr_pages)
+>  	rm->allocated_pages -=3D nr_pages;
+>  	return 0;
 >  }
-> =20
-> +/*
-> + * Test unreserved allocation failing due to global HugeTLB exhaustion w=
-hile
-> + * the subpool still has quota available (used_hpages < max_hpages) and =
-its
-> + * minimum reserve floor is already drained. On failure, alloc_hugetlb_f=
-olio()
-> + * must undo the subpool usage charge taken before global allocation fai=
-led.
-> + */
-> +TEST_F(accounting, unreserved_alloc_global_oom)
+> +
+> +int kernel_pin_pages(struct kernel_system_state *ksys, long nr_pages)
 > +{
-
-[ ... ]
-
-> +	/* Exhaust all remaining global hugepages outside the subpool. */
-> +	outside_len =3D (size_t)outside_pages * self->hpage_size;
-> +	outside =3D mmap(NULL, outside_len, PROT_READ | PROT_WRITE,
-> +		       MAP_PRIVATE | MAP_ANONYMOUS | MAP_HUGETLB, -1, 0);
-> +	ASSERT_NE(outside, MAP_FAILED);
+> +	long base_page_size =3D sysconf(_SC_PAGESIZE);
+> +	struct kernel_resv_map *rm =3D ksys->rm;
+> +	long i;
 > +
-> +	/*
-> +	 * Subpool quota still has room (used_hpages < max_hpages), so
-> +	 * hugepage_subpool_get_pages() succeeds and global allocation fails.
-> +	 */
-> +	ASSERT_EQ(kernel_allocate_unreserved_pages(&self->ksys, 1), -ENOSPC);
+> +	if (!ksys->h || !rm || rm->mapped_addr =3D=3D MAP_FAILED || nr_pages < =
+0)
+> +		return -EINVAL;
+> +	if (nr_pages > rm->allocated_pages - rm->pinned_pages)
+> +		return -EINVAL;
+> +	if (rm->pinned_pages + nr_pages > MAX_PIN_PAGES)
+> +		return -ENOSPC;
 > +
-> +	ASSERT_EQ(munmap(outside, outside_len), 0);
+> +	for (i =3D 0; i < nr_pages; i++) {
+> +		size_t off =3D (rm->pinned_pages + i) * ksys->h->hpage_size;
+> +		struct iovec iov =3D {
+> +			.iov_base =3D (char *)rm->mapped_addr + off,
+> +			.iov_len =3D (size_t)base_page_size,
+> +		};
 
 [Severity: Low]
-Does a failed assertion here leave the outside mapping alive across
-FIXTURE_TEARDOWN(accounting)?
+Can iov.iov_base point past rm->mapped_addr + rm->mapped_size when pinning
+after kernel_allocate_unreserved_pages()?
 
-When ASSERT_EQ() fails, __bail() runs teardown before abort(), skipping
-munmap(outside, outside_len).  Teardown then checks hugetlb_nr_resv_pages()
-and shrinks the pool back to orig_nr_hugepages while outside still holds
-global reservations, causing a spurious failure and surplus hugepages.
+kernel_allocate_unreserved_pages() grows rm->allocated_pages via fallocate()
+without extending rm->mapped_size.  vmsplice() can then receive an address
+past the mapping and fail with -EFAULT or pin an unrelated adjacent VMA.
 
-Saving the return value of kernel_allocate_unreserved_pages() and
-unmapping outside before ASSERT_EQ() avoids this.
+Checking (size_t)(rm->pinned_pages + nr_pages) * ksys->h->hpage_size <=3D
+rm->mapped_size (and base_page_size > 0) before the loop would match
+kernel_allocate_reserved_pages().
 
-> +	ASSERT_KERNEL_MATCHES_MODEL();
+> +		int *p =3D rm->pin_pipes[rm->pinned_pages + i];
+> +
+> +		if (pipe(p) < 0)
+> +			return -errno;
+> +		if (vmsplice(p[1], &iov, 1, 0) < 0) {
+> +			int err =3D -errno;
+> +
+> +			close(p[0]);
+> +			close(p[1]);
+> +			p[0] =3D -1;
+> +			p[1] =3D -1;
+> +			return err;
+> +		}
+> +	}
+> +
+> +	rm->pinned_pages +=3D nr_pages;
+> +	return 0;
+> +}
 
-[Severity: Medium]
-Does this test fail unconditionally without the kernel fix in
-mm/hugetlb.c?
+[Severity: Low]
+Does a failed pipe() or vmsplice() on iteration i > 0 leak the pipe fds and
+hugepage pins created in earlier iterations?
 
-Neither this commit nor the rest of the series updates
-__alloc_hugetlb_folio(), where out_subpool_put still gates subpool
-rollback on !gbl_chg:
+Because rm->pinned_pages is only updated after the loop completes, those
+earlier pipes remain untracked and kernel_cleanup_system_state() will not
+close them during teardown, leaving the hugepages pinned.  Unwinding and
+closing the i pipes opened so far on error would avoid the leak.
 
-mm/hugetlb.c:__alloc_hugetlb_folio() {
-    ...
-out_subpool_put:
-	if (map_chg && !gbl_chg) {
-		gbl_reserve =3D hugepage_subpool_put_pages(spool, 1);
-		hugetlb_acct_memory(h, -gbl_reserve);
-	}
-    ...
-}
+[ ... ]
 
-On the max_only and min_and_max variants, the failed unreserved allocation
-leaves spool->used_hpages incremented, so ASSERT_KERNEL_MATCHES_MODEL()
-fails on the statfs() f_bfree mismatch and breaks run_vmtests.sh and git
-bisect.
+> diff --git a/tools/testing/selftests/mm/hugetlb_accounting_model.h b/tool=
+s/testing/selftests/mm/hugetlb_accounting_model.h
+> index a7c7449de17a2..fcaba5612b319 100644
+> --- a/tools/testing/selftests/mm/hugetlb_accounting_model.h
+> +++ b/tools/testing/selftests/mm/hugetlb_accounting_model.h
 
-During min_and_max teardown, subpool_is_free() also sees
-spool->used_hpages =3D=3D 1 and skips releasing the subpool, permanently
-leaking struct hugepage_subpool and a global reservation until reboot so
-later HugeTLB tests fail with -EBUSY.
+[ ... ]
 
-The __alloc_hugetlb_folio() fix should land before or together with this
-test.
+> @@ -391,6 +395,8 @@ static inline int action_free_pages(struct model_syst=
+em_state *sys,
+> =20
+>  	if (!rm || nr_pages < 0 || nr_pages > rm->allocated)
+>  		return -EINVAL;
+> +	if (nr_pages > rm->allocated - rm->pinned)
+> +		return -EBUSY;
+>  	if (nr_pages =3D=3D 0)
+>  		return 0;
+
+[Severity: Low]
+Does returning -EBUSY here mismatch kernel_free_pages() and hugetlbfs
+truncate/hole-punch behavior?
+
+kernel_free_pages() does not check rm->pinned_pages, and in hugetlbfs
+remove_inode_hugepages() removes pinned folios from the page cache and
+returns 0 while keeping the physical hugepages allocated until the pins
+drop.
+
+Calling both helpers on a pinned range returns -EBUSY from the model and 0
+from kernel_free_pages(), driving rm->allocated_pages below
+rm->pinned_pages.  Either kernel_free_pages() should enforce the same -EBUSY
+check, or the model should track detached pinned folios.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-hugetlb-ac=
-counting-v1-0-643564f4f9c6@google.com?part=3D14
+counting-v1-0-643564f4f9c6@google.com?part=3D15
 
