@@ -1,51 +1,51 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8B901606A31D
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 08:09:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5904B606A326
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 08:11:10 +0000 (UTC)
 Received: by kanga.kvack.org (Postfix)
-	id 9C6976B05B9; Tue, 15 Dec 2026 03:09:30 -0500 (EST)
+	id 6958F6B00EF; Tue, 15 Dec 2026 03:11:09 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 99F9A6B05BA; Tue, 15 Dec 2026 03:09:30 -0500 (EST)
+	id 66D976B05B2; Tue, 15 Dec 2026 03:11:09 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 8DC866B05BB; Tue, 15 Dec 2026 03:09:30 -0500 (EST)
+	id 5A9986B05B6; Tue, 15 Dec 2026 03:11:09 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 67A946B05B9
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 03:09:30 -0500 (EST)
-Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id E886A120647
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 08:09:29 +0000 (UTC)
-X-FDA: 85545492858.21.6DD1DD2
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 33F876B00EF
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 03:11:09 -0500 (EST)
+Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id C0D5D160647
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 08:11:07 +0000 (UTC)
+X-FDA: 85545496974.30.BD085DB
 Received: from verein.lst.de (verein.lst.de [213.95.11.211])
-	by imf29.hostedemail.com (Postfix) with ESMTP id 4B500120006
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 08:09:28 +0000 (UTC)
-Authentication-Results: imf29.hostedemail.com;
+	by imf04.hostedemail.com (Postfix) with ESMTP id 310EB40004
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 08:11:06 +0000 (UTC)
+Authentication-Results: imf04.hostedemail.com;
 	dkim=none;
 	dmarc=pass (policy=none) header.from=lst.de;
-	spf=pass (imf29.hostedemail.com: domain of hch@lst.de designates 213.95.11.211 as permitted sender) smtp.mailfrom=hch@lst.de
+	spf=pass (imf04.hostedemail.com: domain of hch@lst.de designates 213.95.11.211 as permitted sender) smtp.mailfrom=hch@lst.de
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797322168;
-	b=t7tOF9Hi6rGe1tYs5zPMjJBmqrGUmbs/76TT8wqsrI5FCsTjosTgos2/RVUGwDAM+VEGWD
-	CC7CQ9ZFp4+Cfn4dhj9RgWbBTbpprKwB5mtcifiFxQiPkDnqbsEHuZTO85Qtruh2tblmxP
-	Wx9e9RFgJreoWy6dtcz5FNa8hjo7d/0=
+	t=1797322266;
+	b=SaAeTXOjKw3n+BWFpphnDTsrLLuoMDiPlFX3v2ldYQg/be3ykspkXgtoGXoHvkmmHMX8zn
+	lm1YsE1VLMTjjd1nP3MBCM086sSqsxpwQ4LQ93QtAgr0odoU5WLqWsGZqT/HbY2OZiSk5e
+	A7ctnxEAoHTeII1Jqou4OE7+Aqlpq6Q=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797322168;
+	s=arc-20220608; t=1797322266;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=M7NmYC/Iylm9myghHwqILim55SAUt9QrM+UZYk0eJlw=;
-	b=YiWxzZfzBPm65WWmYtv3fkzR6BvlKtIuS0mz5bFGrRuEialevjpQbaguWusF3celMapckW
-	XJRHE/TUBo8P1teIBeDSh091pq4kOkkOKSKRrsjAO0poXhrPCBbd5f/zTKdP9ofEO36YFS
-	WOaoxpYW4O6XzVL856dSvWHmOVFsFnM=
+	bh=4u44UnTKKETbwIj5jyU6jO8QUSnGUQR3UqMZzJoKT14=;
+	b=Lk6fB9bfpG2DOJpibdgZk3cFeWP9WKr3rxj2HA/evPpgb3FqjA1gEDv2yMoYaeJANRZNq4
+	UoSwOtSjyEStjoF/XKQaINgvcOkEtylHGjTN5+FcC9TdplZocST1TGfmddTu62OjfKjK8T
+	vYv+CInMLThoMtEbN4d98cXsvExkDEs=
 ARC-Authentication-Results: i=1;
-	imf29.hostedemail.com;
+	imf04.hostedemail.com;
 	dkim=none;
 	dmarc=pass (policy=none) header.from=lst.de;
-	spf=pass (imf29.hostedemail.com: domain of hch@lst.de designates 213.95.11.211 as permitted sender) smtp.mailfrom=hch@lst.de
+	spf=pass (imf04.hostedemail.com: domain of hch@lst.de designates 213.95.11.211 as permitted sender) smtp.mailfrom=hch@lst.de
 Received: by verein.lst.de (Postfix, from userid 2407)
-	id 7626668D13; Tue, 15 Dec 2026 09:09:25 +0100 (CET)
-Date: Tue, 15 Dec 2026 09:09:25 +0100
+	id F313F68D13; Tue, 15 Dec 2026 09:11:02 +0100 (CET)
+Date: Tue, 15 Dec 2026 09:11:02 +0100
 From: Christoph Hellwig <hch@lst.de>
 To: Christian Brauner <brauner@kernel.org>
 Cc: linux-fsdevel@vger.kernel.org, Christoph Hellwig <hch@lst.de>,
@@ -54,27 +54,27 @@ Cc: linux-fsdevel@vger.kernel.org, Christoph Hellwig <hch@lst.de>,
 	Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>,
 	linux-nfs@vger.kernel.org, linux-block@vger.kernel.org,
 	linux-mm@kvack.org, Linus Torvalds <torvalds@linux-foundation.org>
-Subject: Re: [PATCH 4/6] block: move FMODE_HAS_METADATA to fop_flags
-Message-ID: <20261215080925.GC27604@lst.de>
-References: <20261214-work-fmode-cleanups-v1-0-5ca8e0129dc6@kernel.org> <20261214-work-fmode-cleanups-v1-4-5ca8e0129dc6@kernel.org>
+Subject: Re: [PATCH 6/6] mm: move FMODE_RANDOM and FMODE_NOREUSE into f_ra
+Message-ID: <20261215081102.GD27604@lst.de>
+References: <20261214-work-fmode-cleanups-v1-0-5ca8e0129dc6@kernel.org> <20261214-work-fmode-cleanups-v1-6-5ca8e0129dc6@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261214-work-fmode-cleanups-v1-4-5ca8e0129dc6@kernel.org>
+In-Reply-To: <20261214-work-fmode-cleanups-v1-6-5ca8e0129dc6@kernel.org>
 User-Agent: Mutt/1.5.17 (2007-11-01)
-X-Stat-Signature: ipxrctrzyn8skftfpusq6dycatzrupd9
-X-Spam-Status: No, score=-10.5 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 4B500120006
-X-HE-Tag: 1797322168-9045
-X-HE-Meta: U2FsdGVkX19N3qUKqOGq7bHp7TPdulzMecVaxZP1g0ctQrswGNY84/bsK9+UedtmX8MIVoD9HXWDhGrR5j+K5bb2JLcu+wJQTLOzDxhJHRklRm1DZuvJho4dbb73DOLiBpYq6vhyEc73kvzwgqtyvLu8zyy0DuIHDaPc/9HIz6WWl3vxvcBfH2yzpArGYI249m/hDWqdwhIcImgmfvkm1xSVcKK60BcXjeqmrcojD+6X2qFy5FSgCguD+Yr1gQXGPBMJkyvCyH80K94KiH/xg0bARnun3DMXAJqqP8v/BrlbTsMthmxeSZBNjU2SMwHNUYy/XRBykOFsIimz/etGN5Y3uGAQ/azBLs4AERJNyXrkSjKxBGz9N5NC6w9TlL8oh+JwCtbVz/XxpvWuLyIw9Ur2yJV8XM0dqJy3vztDpZHP917sAR80VmSHQ/rAi+w0HFOvyHQT4ECUyomq+9itY4tUdD8t0QDqjP/WDoKKRvKEkMsDy6uRULJKG5FY0psaKTY8Fo7RdMQoKSXvBMmX5TXssQi5mpp4gZhPfSKzJih3GN3Z23bnTJt5+BTOzhN0mCI2NC1/Dc7u/aDH5CoOiLVTvX286iEQ8Y3MUYEhsFHZYmv30OcVIEGV8MOOfYvtcR8k0oXhTs+WAV5h3mCYexMDgBFRnmuwW7/Moyezd5g+PmfJq5hyp7EG68BaXTEDKfTf8a/37lidI2NgaIMrtSmwtRJ9QPGD+jPMrh3TCbhoxSaQYcv7U8Y4q+kWK6ptfW6eksPzvnjI5eRD//aYGclDB9rJ9CosMIhbAhvgMO9lRvPnk3z8ibJocDqX5pollqF9aqrwwno+aAr/UmFDquP9kPnJX1jQ0PHQ74Uea2xwlvLqhSdPg7xqGLlo4Qi95U2ow37k7PY+op5wGItuFSK6rTWsBwmna5UmpRPfk8TXbOWHzy+vu5HIuoZQ1giZf1nzWp1qbr+E6rxTYMD
- vKrqQaXW
- PGijwh+MdN9YwedhAgIssu3kDX91+mp9Pt/RmJ8UiI7LfXD3UVgrsJ9kbRIZN3JLLkxXbrfH1iSmSu6Cb25oJQYj1TNztpLmk7Xbc/9yliLX79732rlISi5cv7QELZkbeCdXeapP9qV7fHcn8l5CAQS9MonjG0F/IPRDtQdbIVNtTw5tlB5FaPW5Dz3UZXqG1iex8cE24oll7aQ2Oqq3q/OYDLOATuwCp7en2u39g/w3rKPONU5+S170/MDSEFX59sOYMGU6TNVubHQib9OC6el08o7CespT/2J42InLlVFUMNOLdettSRgAlZcG0dNszO+vbQ+FZeLOWigNU9EHKFAX9LSkw7+weWMMxMlL9/iSrXiyYWBup7uxg86r8pBNc2UleJY1zSqIMdwH9Qg2guCifvA==
+X-Stat-Signature: krskhhytx5quqqdoq3mo3psma6715ogh
+X-Spam-Status: No, score=-5.5 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
+	version=4.0.1
+X-Rspamd-Queue-Id: 310EB40004
+X-HE-Tag: 1797322266-764950
+X-HE-Meta: U2FsdGVkX1+K3p06P1CEuLRUAmO0CNyW6kEjQmm5Pz2QcQwIH/OKuY+5q7RQvJ8GPVkFN/43kBXf1txuL1ueoDV0DAta4fV+TMjXNBiCF3sj94cNwAoqO6Sr75ZYlhAirQEAq0oraQvrDuGAt8rVDHTFSW5smswf2IcSUSghj+v0vyqw2Rh1BknNmxDWpx7zFh7DM2ob9zWR8S7dz+AjARXjLQjT7gnZRHo7KMw6s2ZtnsLiSoM2kwKGi8rReVYDhJB9U0AWuZLVCITejDBRtPx1jQSkndtzrlgi0eR/osS/OylW693L4eC9rAnNMh0U1BO8QWODYeBtqtojpA0RaNSZWTOFZ/vh7B+04uo4DTTUWDe90rUrploLI5ZTbdEauOjp1nzJ+ikzsQqcb4ZNSDioMtUDz4AhaxMg8qyuYmy2j1YVoLiUcdvYmwVEar+t/sWJ9tjInvuvS9ckW/MsvDzifobVoRpSJ6DI5M5B5cMv8db6QUYEb7q0ek7qR4HfxBZGyrrE7OapiCCKAiFmofSB8/G1SDK44I55pyHd8Sv59EuSSmXxFSDrB745oJYTeRc/aCGHUwJcQu5zxO6qM//v8+2aUMpG1lzURuOacHWxG+ggDVlhlTqpl9bFw5GNURQqfTppk5O9K72SDWBrOManSZy6gY3gjL+LphDn2lFRy4D5r3V7bNOMILsqm8/97niZVpcuNUJyYz4r/fVoB3FRwyoNa5cqeqLVibkpzsVm70ARymiWo9LAB8c9+Q/sYhxXiKruPtALAYPmP7xws9Hne9DC5OrgY8B0rWd4r+x+xxLxAg4E1xTpaL5OMbnup+DNNVlAAhAiLJNtcWefzebbqW/VmbKituKXnYdz10ebAu0qJ3bQCm8iSozS8I4h3usqDswuB7msjdJdAfKXjBdDDMOkxtMYFVmi8CD5F3BGvheq6AqwfhU/x4ozcoEvS2CcrUyGX7850+xRl6K
+ pVZvzvL1
+ 0KlccUMOW40gIrY/7BXiD+2ejgHbRsgvj7nH+RPZDDAfrV6kBPXOEJoyeqdcPmcbRUVW9h77JY1nPAdS3pYj4oRWcil56avluofxBqSHn4B+TnVyA/sDRqBofmKvyCpndS44i1lEBTTaB9m3Bhk7vKV2XkHRc9lbYDhzg+jG47mgCGgs=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -83,8 +83,12 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Looks good:
+On Mon, Dec 14, 2026 at 11:56:10PM +0100, Christian Brauner wrote:
+> FMODE_RANDOM and FMODE_NOREUSE are raised by fadvise(), f2fs and ksmbd
+> and only readahead, ceph and vma_has_recency() look at them.
 
-Reviewed-by: Christoph Hellwig <hch@lst.de>
+I can't follow the sentence structure here.  Is the above just supposed
+to be a list with a few too many ands?  Or is there supposed to be some
+sub-grouping?
 
 
