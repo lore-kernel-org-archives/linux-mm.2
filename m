@@ -1,70 +1,70 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7F3D3606A31D
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 02:59:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7106C606A31D
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 02:59:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U6w54dF9
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lGPQavJm
 Received: by kanga.kvack.org (Postfix)
-	id 1FF436B05B9; Mon, 14 Dec 2026 21:58:54 -0500 (EST)
+	id 1632A6B05BA; Mon, 14 Dec 2026 21:58:55 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 1B05D6B05BA; Mon, 14 Dec 2026 21:58:54 -0500 (EST)
+	id 139F96B05BB; Mon, 14 Dec 2026 21:58:55 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 0779E6B05BB; Mon, 14 Dec 2026 21:58:54 -0500 (EST)
+	id 076C66B05BC; Mon, 14 Dec 2026 21:58:55 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 953136B05B9
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 21:58:53 -0500 (EST)
-Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 40ADBC0624
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 02:58:52 +0000 (UTC)
-X-FDA: 85544710104.19.BA97C81
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf21.hostedemail.com (Postfix) with ESMTP id 83DC61C0012
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 02:58:50 +0000 (UTC)
-Authentication-Results: imf21.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=U6w54dF9;
-	spf=pass (imf21.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 490A56B05BA
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 21:58:54 -0500 (EST)
+Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 91F151205F3
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 02:58:53 +0000 (UTC)
+X-FDA: 85544710146.09.4EC5D65
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf19.hostedemail.com (Postfix) with ESMTP id EE1681A0012
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 02:58:51 +0000 (UTC)
+Authentication-Results: imf19.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lGPQavJm;
+	spf=pass (imf19.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797303530;
-	b=aEdhIbXY8fMQ/GyUxBD/ftrO6shKamcY/sNwpr0w316H2mieE54Ya8NxgsOe3UO4TMpC5m
-	Ky8X7dTtxZ+Dp1TH3Y0roWefIXbXSvojVpLelrUk50NTEREtZLMCKw44HVxll5Tbwhuw9e
-	iZYdGYlN7TLUXzWJwc2d0vX/afD055w=
+	t=1797303532;
+	b=OpArX3UmYTINf4xfiab6O8AGMbCb+XGAdRP6dKr1NWWBf+bNZUBq6Dx8RW+5MflwAgMYGn
+	+stX6Oe8tHVZuDPVl7Aqa4WyFre9CtPyIg+unVgmS2dStRf/Utqe8TIhlO+TEiczN5GLBv
+	JWyIsmEZ+P4NAgmhPHSXsK/LgEFPAME=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797303530;
+	s=arc-20220608; t=1797303532;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=SFfSkPJ+HOsd1nTuHyHZbgEgfdhJWqMlj3VOqw/Wz6g=;
-	b=W0UEL29wBkKICBUd0hjW9dis0FaoLo987KZgISE7RdpimB2Mb8H7tUJiRVLA/XwHjP/ufA
-	Ycr8F7MyIBNEznk+gaMROoTmM2oNp12Qa5R/W6/KMjoUEXL1zBOHeb4wV1Qaei60fhvcL9
-	qTZS/4Mizi8QtEOzWJpWhTtTJtk5pVA=
+	bh=DSFVqCuJrwCKhyC5yPfsLVl8kZMOJq/nRvasdA3NB0c=;
+	b=v2MbAwyKJVCPpcCj006O884GJ6JFkhQZr3aRIuhzNoROqO0Gmmo8Fa76DPAQXxIC58N+Cm
+	XWs56o4NbGBym6KwMvjXvFTSj9nsVcZwXdoiVzReN2U8crYGXGowTXAdAqlNoMhMS8J94m
+	JrcCc+TliXJxnw2AXUXtz36Kmfb5Fj4=
 ARC-Authentication-Results: i=1;
-	imf21.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=U6w54dF9;
-	spf=pass (imf21.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	imf19.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lGPQavJm;
+	spf=pass (imf19.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id D124C423E4;
-	Tue, 15 Dec 2026 02:58:49 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 742A41F00936;
-	Tue, 15 Dec 2026 02:58:48 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 99E006192C;
+	Tue, 15 Dec 2026 02:58:51 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31F701F00936;
+	Tue, 15 Dec 2026 02:58:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797303529;
-	bh=SFfSkPJ+HOsd1nTuHyHZbgEgfdhJWqMlj3VOqw/Wz6g=;
+	s=k20260515; t=1797303531;
+	bh=DSFVqCuJrwCKhyC5yPfsLVl8kZMOJq/nRvasdA3NB0c=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=U6w54dF9RUnmpZON1VNVE5Kv3bHs5mI/HOWNZPt8mbamAwKx+lYVKQTLt6elUY8YA
-	 D6wLFD7sNlLdWVQ+yXCnf96AxN2jLv9/zppjzCDY3hw5bhoUHDj8IudENyShklgvUP
-	 j6PBy6j4W29LXn4AYovaH3FDH3un2cE0O9Tv4ohaCHpa9I2JJwlKS70OyFFNI5OVI9
-	 Lqs21AgsZRmSOpdmfLFHW8uqFkQ+VsH6yYMOCVO0xsStutgY2hZSHGUupgAZoofU7W
-	 2ymEsBIjnx/bagFpHv9bxFkon+cDqGOs/sO5nb+huSJ1sc9MgJ/2fDtmneMwGZNWA8
-	 W7i7/bRcBCmJw==
-Message-ID: <sashiko-outbox-269859@kernel.org>
+	b=lGPQavJmRVtLvUbt4ZVkVvAB8MmA+ah5/BOnOdJF+InMJOxiCG20wz8z9ph0DI7wT
+	 nxhgY9X35mGyTLg0z2jilafjLjzvlO/ldxXyBz0oTvOLfJWQs6cOfazMmROzGfUqZz
+	 B2IWGRrEUaDKhM/+qz4DqZk0LkQD40skUwwwZ0ehd0+++yQahMFUavLqTkdASKwXEV
+	 wqbqZWRvzGUFG8J+ogYGQbKkhyNvrCq2ikx1evDKOCCFdzS2Q/MrLnB0K0+7bR/P6n
+	 UZi3AGKjV2pzF2uv+fUSpGCbUjpXLDz5Gj/UBHf8y0St+RaSuaCYKPa1hzL2eP5KYh
+	 Oh89kHonSF0wQ==
+Message-ID: <sashiko-outbox-269862@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 09/21] selftests/mm: add partial truncate with
- allocated pages HugeTLB test
+Subject: Re: [PATCH RFC 12/21] selftests/mm: add partial free of unreserved
+ HugeTLB allocation test
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ackerley Tng" <ackerleytng@google.com>, "Andrew Morton" <akpm@linux-foundation.org>, "David
  Hildenbrand" <david@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, "Vlastimil
@@ -79,26 +79,26 @@ Cc: linux-mm@kvack.org, "Aveline Noir" <jm5905938@gmail.com>, "Chris Mason" <mas
  Cheng" <kaitao.cheng@linux.dev>, "Karl Mehltretter" <kmehltretter@gmail.com>, "Lance
  Yang" <lance.yang@linux.dev>, "Lisa Wang" <wyihan@google.com>, "Usama Arif" <usama.arif@linux.dev>, "Wupeng
  Ma" <mawupeng1@huawei.com>, "Zhao Li" <enderaoelyther@gmail.com>
-In-Reply-To: <20261213-hugetlb-accounting-v1-9-643564f4f9c6@google.com>
+In-Reply-To: <20261213-hugetlb-accounting-v1-12-643564f4f9c6@google.com>
 References: <20261213-hugetlb-accounting-v1-0-643564f4f9c6@google.com>
- <20261213-hugetlb-accounting-v1-9-643564f4f9c6@google.com>
+ <20261213-hugetlb-accounting-v1-12-643564f4f9c6@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 02:58:48 +0000
-X-Stat-Signature: 8s4sdb7a5zmxphkfjwpm9owzgzzw87ad
+Date: Tue, 15 Dec 2026 02:58:49 +0000
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: EE1681A0012
 X-Rspam-User:
+X-Stat-Signature: sf46rgomrndcyscrkccpxonukzqsbcku
 X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 83DC61C0012
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1797303530-993592
-X-HE-Meta: U2FsdGVkX191n6Dh/BFtfUa9BWIko0oY3bcwtMFV68Gq1YL7jswxxHpoYR6cMCJCFZuL74ySXuAx7DcKod/B6gkqoL7uz2yzL+H+oHA+BQt1kAPC4EIT7tWNiJHmgThDzmSkBK4/goEWjZe0VSZIPqQI4lKTD2rWKdKwReO1vVx8HZgU1TsCMM+z3JWnaTRDJ/R4SFnnvK8qrPp2+hIatKhWlLIoBtPWzYq3CbbPOnmWRckEporWZq63zg4HVzkcVrMFxi0W9CukRdMMaggIXwTJUgyUElJ64MTRZG4T7LtLMAJp7EOmeJYFnSnxLsGWkg2CgAoZ2SQwYOKlZuLiS9Cf7EV0bQJQi5UTypME0dNyNhhBFpDXdPfCaGcjFtidDB8r5Mrr837/aMX2dB2TMzzhWtk9CjMpi3g3pbf/dgGV7eHS1o9Jgz56bj6hgTZh2pS3trVA3Z6lDH9WYZ1qwwQ3TbUuDVrCCOaSTqJOoGOyIgwQQpm2JXAbmcnZAYqi4CG0NXFkXWZyXE/Mj6cKRe9I8YXdOlFIZ+BSZaH1mlVAXl5RCYUcL8W5vj7EmicV6PE8fcewQ4LwmzjSHBHpDpvkn/SQWXEKEF1mo8OVLh5UCtYI4zbPjaKmCAhE8XNvXYkwg22CJ67PIU91sL537bvDKtYedj9ueAlEHKV9T70IT54FKyUZLzFlR6HQdkpB2NUeD1vKirMzffeCNtyzcziNlLf3gMaKS9AnaxhNExa62ZOvrDmD0qfXIgTarUfEG4Lspze0Qkb+SWGUBaRnzCqDKPuVNEUMxDfw9/zteRGCW9LEH10Lo/V5RLQcW4L5uD0qydwH2/x0CecJ56qDc82D12yRot/rxdHHirzSWwcL07KX2FaPYufWVb+wUzPucU1Hbu0EKc+FnJIe/kUlbR6rhcCoZO3n2CjqBqgcpf2lCahpck6qm9IQPeHHk7jdCJomiHRvqDrsn9h+2he
- L3DF6sT4
- NRYGz7hc6PFiOeShmotipWU4zkVUkyifN0hmTsM6JH9H+0K+0W91Hc7TlS19ci5htOFBXGt1eoh4uzHUmg93oPdWnm5Aqy+2cYz1ShRbLK1JGcI1+BeZSdvruyaAy3XYZOphpVYSROE0P8HQ7OkO5BlxLF3RsgL1VLVXpRL+DdJSlLm9v5nTnaWWPejR6sCmrhsW5OSn5T7NCH5+RJ5z/jx9V5Iwt8WIVHGxEyNSvINc3/ArInD74+iVbYSM+OMUugDPCjI99/7JYHg9dIfD/sljnaARv83DJSbxaVXPjRvKtcgmvSECNVNQbHo3IY3auN5McIZBjZiR2KA0eYtznaFMEd6G5GWRnjmUsrAq/6/vox/KIGsPf47oHqsiIHeqbstqZM7V597GKLbo3zPkZgFfXolm11FGgWFu/bjomk/0QDjLTZLSW20G1CICEWonHanAwt9Tw5x3jCKWekQUaN6ymceQ/aNe/C0xv1NcfjVHoTv7OfrucGYmJnk1f+glypBc8Fw3vi0sMtS0ckNTVDZjg14u0RDqrf71Iht/+ZgyFYRa/SM+6le8hFaEDEX2puW7h2JRocv12R9IrDVIxtWH1csp4Fb68xQdsyaEab7ZfDucDTv23o8Mps1nZwYUwAlYWQdHm3RFMoKpFRNm/1sn/DykhxhNyk3l5Q/bM+BmIE6ptb2Ik+f3MKUMmM9xLvR9HNkNg8MzSeCbLtsEL+INvzoK/+94FtRCRTG5ClprwbXq7hPbuuBkoIBLSWl2R9X5ePDod6viIHmDBSiIve2OnmYy7SlyjQeMzSKan0WDHvcNBa3A2gI2k/N5uJrHzfE7AklVHLf3UfBCdCtgquPLdgOPWC4bJKmvViJILGAwpHCTZczcfFcFm7zb+KqHtcu45KDrEFHjbW+I=
+X-HE-Tag: 1797303531-360580
+X-HE-Meta: U2FsdGVkX18zYP3KPy4Pw7Y0ckys7BDsAFLbGEyT5xx7ZRjwof0gylD20g0VhyFHLiuXDCo4wjDsaWt+EIVBzqMlo5QdRJaYAO/ECtdDu9E0Thgp3pCSzHvaAppnp/K/zJxQBMJUeXL+c3LpN1HLGeK6OB2m8AQdbQpOo5xG/kb6d4k7vZRQAh1d4rT1A6Vvt3mLzKumy9kISbygZKbrngl2F9OB4BnGZDTEjO0WAoxnxEbMHiCOfCeidlyk4P64RwRvNe4jznjF/0bXUiwhx4cYxk+m1XL/XPJPuPzJzcplgWD0WUVuzVG/O1GDhgvvX9/PdXxwycykMfTTzBp3ZUrylAfenlvw+yCopNbEl7S11zKinMbmZgtOck6Bw4J9cwkCCtUZDLPKYluQit4oaIIbzFleBLzmSjGJP69meL6qdYf26sAY6UUCHM9AWTprLw85VZftdrPJpN4NxYFNnuJDha/KdlJFzvyqD0b6Owky2rQbVManBpDfCCdc+BlUEL+7rIW/usGhbvHI6LvX7yfCRknqD6CPuXAZvwbZcsD8MtC059l4fPjAv0R0HQ5vBonCA6Ji2gYNyY+/NGXjEHchGkNTjYpCCozK5700PB6mdqf/lELFNtG8RQwiM0Rco5jdnmF1DkbY5kdZp3JXteA/KNnvIF+B6LX+/Z4JwEa+SkKwLbJto/DA/WvVXa15IUSWwrDwoH1Q60Ci454FE65EQsgJHgugAQdTaDjfa3PlKFX19XE27h6qGeUA8AWCrcCYZYkHVj2SuM0ycLuvTz3QHBLdo0Cf1k8pw2tw/xAMj5sloyHfx73E0KeLOZqRDQaUMCidikNbTTMvodvG3XNm7s7xvmvQjSs6FMHnZpNkmBKOOwLqhhq4FIqY/WvRWC66BocZxzUVW65QANcKnrOKhF0dkjDHNsJDbM0kG1Fd6SzfL+UD8vhiVrljJT0ZQGF6OlabXF7JGIEG7xj
+ WIl0GRwE
+ fiwqo9nYUPBSQituTiO0m+NFW3IS4U8yMgnH5asMht3SdNRbHDVMSjFu/IxekQR95ELpWJeH9kzKS5jPEOiW5YmYgCXegdNWIbgtymFRy+LbOTp9q5pOXjvxID/eWqIFL5OeLS8XXqZQANAzKMMsq040ETFxRb/PnBCifuBRN811mgTPpiAEJkeLVxfl5tnwkjzi9r6swN2bftgCtLa4qrEbVtbLG1mT6esjUhfLlL+2i/aOIFequhleF4RuLuAAD1CC1gL/oLUM+u4+0/16Xw3+2ZZ6epPvccMg0LixB3mbKWLUCZ7Rg7mMyiX8qxLfhr9VPiJ7vVBIpwdwECn7HiMJhh3wF74xm9Z/C/qQT3H8M/cLhh0shISdfe5TPlEmPdO6FMcpfRMX2CbRrM+JuMnsm+vh+nwGxCjCtLy8fTHGgX1gXLO41cn4anfE+RITFA4PyLx1oYb8ptFKhvsli6pNu8VijtRNVnWXXHR6FyyjZXqBtSR4A8RpUyv7UphnaV/l0H46x3lzkY+Y4YYI+2vkvE9JRlGDgGXFiL71L58FFrRMBr/igOtht221cr31SLbG+KyZFmVPfHDhaJBp4nC61s7eK4FLWhYDp0ZlbUBBNimXn9Y8YK9hPHV3rViPr+XNb0Y9YJXujvmK7eAA/1pZX3H9POabdz0cL9E/fuggJ4PU/tmGOr07/rFdArkNnLksor9V7sbmIlBfsfu/laFkva2abwGaeEe76lboSvSmsrR+I+i0RVD3rhAyWafVujH11FSGKFxnCEzxY0quyOSRet58gf+I1HfHh0Vvfs3cWABeyaZ8F7zALjf7MpzDeV3Nx8RmpXePsBZDxcK0vfbsr13lpKXvVNpIXRgUqPsmr8QfTyIcAzsuHkql4lcmQ04b9aomvTkhDbD8=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -107,22 +107,21 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] selftests/mm: partial_truncate_with_allocated fails without
-  hugetlb fix
-- [Low] selftests/mm: FIXTURE_SETUP(accounting) leaks sysfs state on
-  skip/fail
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] selftests/mm: unreserved_partial_free fails on min_only
+  without kernel fix
 --
 
-commit 4d16ad5fcb296a9e1aac70bfab9523eae7c6c9a3
+commit c5e695849f421421355e73d8f655792cfec6d76c
 Author: Ackerley Tng <ackerleytng@google.com>
 
-selftests/mm: add partial truncate with allocated pages HugeTLB test
+selftests/mm: add partial free of unreserved HugeTLB allocation test
 
-This commit adds the partial_truncate_with_allocated test case to
-hugetlb_accounting_test.c to verify HugeTLB reservation accounting when
-unallocated reservations are truncated while allocated pages remain.
+This commit adds the unreserved_partial_free test case to
+hugetlb_accounting_test.c to verify partial freeing of unreservedly
+allocated folios while another folio still satisfies part of the subpool
+minimum-size floor.
 
 Link: https://lore.kernel.org/all/20260907132055.26696-1-zhoujinmeng@byteda=
 nce.com/
@@ -131,73 +130,62 @@ d-v3-0-38aae9b5ccdd@google.com/
 
 > diff --git a/tools/testing/selftests/mm/hugetlb_accounting_test.c b/tools=
 /testing/selftests/mm/hugetlb_accounting_test.c
-> index df7951aee4c6e..8902fa74b1725 100644
+> index fd9b29389ed79..eeb4dac428d77 100644
 > --- a/tools/testing/selftests/mm/hugetlb_accounting_test.c
 > +++ b/tools/testing/selftests/mm/hugetlb_accounting_test.c
-> @@ -456,4 +456,49 @@ TEST_F(accounting, destroy_mixed_allocated_and_reser=
-ved)
-[ ... ]
-> +TEST_F(accounting, partial_truncate_with_allocated)
-
-[Severity: Low]
-Does FIXTURE_SETUP(accounting), added earlier in this series in commit
-"selftests/mm: add basic HugeTLB reservation accounting test", leave host
-HugeTLB sysfs parameters clobbered when setup skips or fails?
-
-kernel_init_system_state() writes nr_overcommit_hugepages and nr_hugepages
-before checking if the pool is clean and returning -EBUSY.  Because
-__TEST_F_IMPL() suppresses FIXTURE_TEARDOWN() until setup succeeds,
-FIXTURE_TEARDOWN(accounting) never runs on SKIP() or ASSERT_*() in setup.
-
-That leaves the host sysfs settings modified, and subsequent test cases in
-the same run snapshot the clobbered values as the originals.  Restoring
-the saved values before returning on error in FIXTURE_SETUP(accounting)
-would avoid leaving the pool state changed.
-
-[ ... ]
-
-> +	/* Reserve 3 pages, allocate 1 (2 unallocated reservations remain). */
-> +	ASSERT_EQ(kernel_reserve_pages(&self->ksys, 3), 0);
-> +	ASSERT_EQ(action_reserve_pages(&self->sys, 3), 0);
-> +	ASSERT_KERNEL_MATCHES_MODEL();
-> +	ASSERT_EQ(kernel_allocate_reserved_pages(&self->ksys, 1), 0);
-> +	ASSERT_EQ(action_allocate_reserved_pages(&self->sys, 1), 0);
+> @@ -576,4 +576,45 @@ TEST_F(accounting, unreserved_alloc_above_floor_and_=
+free)
+>  	ASSERT_KERNEL_MATCHES_MODEL();
+>  }
+> =20
+> +/*
+> + * Test partial freeing of unreservedly allocated folios while another f=
+olio
+> + * still satisfies part of the minimum-size floor. Subpool floor refill =
+must
+> + * be capped to the remaining deficit below min_size.
+> + */
+> +TEST_F(accounting, unreserved_partial_free)
+> +{
+> +	ASSERT_EQ(kernel_mount_subpool(&self->ksys, variant->min_hpages,
+> +				       variant->max_hpages), 0);
+> +	ASSERT_EQ(action_create_subpool(&self->sys, variant->min_hpages,
+> +					variant->max_hpages), 0);
 > +	ASSERT_KERNEL_MATCHES_MODEL();
 > +
-> +	/* Partial truncate drops 2 unallocated slots; 1 stays allocated. */
-> +	ASSERT_EQ(kernel_unreserve_pages(&self->ksys, 2), 0);
-> +	ASSERT_EQ(action_unreserve_pages(&self->sys, 2), 0);
+> +	ASSERT_EQ(kernel_create_resv_map(&self->ksys), 0);
+> +	ASSERT_EQ(action_create_resv_map(&self->sys), 0);
+> +	ASSERT_KERNEL_MATCHES_MODEL();
+> +
+> +	/* Allocate 3 pages unreserved (draws above min_hpages =3D=3D 2 floor).=
+ */
+> +	ASSERT_EQ(kernel_allocate_unreserved_pages(&self->ksys, 3), 0);
+> +	ASSERT_EQ(action_allocate_unreserved_pages(&self->sys, 3), 0);
+> +	ASSERT_KERNEL_MATCHES_MODEL();
+> +
+> +	/* Free 2 pages while 1 remains allocated: floor refill is capped. */
+> +	ASSERT_EQ(kernel_free_pages(&self->ksys, 2), 0);
+> +	ASSERT_EQ(action_free_pages(&self->sys, 2), 0);
 > +	ASSERT_KERNEL_MATCHES_MODEL();
 
 [Severity: Medium]
-Does ASSERT_KERNEL_MATCHES_MODEL() fail on the min_only and min_and_max
-variants without the prerequisite mm/hugetlb.c fix?
+Does accounting.min_only.unreserved_partial_free fail here without the
+prerequisite mm/hugetlb.c subpool accounting fix?
 
-After reserving 3 pages and allocating 1, kernel_unreserve_pages() calls
-ftruncate() -> hugepage_subpool_put_pages(spool, 2).  In this tree,
-hugepage_subpool_put_pages() skips used_hpages when max_hpages =3D=3D -1 and
-does not cap refills to min_hpages - used_hpages:
+Under the min_only variant (min_hpages =3D 2, max_hpages =3D -1),
+hugepage_subpool_get_pages() and hugepage_subpool_put_pages() in
+mm/hugetlb.c only update spool->used_hpages when spool->max_hpages !=3D -1.
 
-mm/hugetlb.c:hugepage_subpool_put_pages() {
-	...
-	if (spool->max_hpages !=3D -1)		/* maximum size accounting */
-		spool->used_hpages -=3D delta;
+Because spool->used_hpages stays 0 across the 3-page allocation and
+2-page free, both freed folios refill spool->rsv_hpages up to min_hpages
+and leave resv_huge_pages at 2.
 
-	 /* minimum size accounting */
-	if (spool->min_hpages !=3D -1 && spool->used_hpages < spool->min_hpages) {
-		if (spool->rsv_hpages + delta <=3D spool->min_hpages)
-			ret =3D 0;
-		else
-			ret =3D spool->rsv_hpages + delta - spool->min_hpages;
-	...
-}
-
-On min_only and min_and_max (min_hpages =3D 2), this refills rsv_hpages to 2
-and returns 0, leaving kernel resv_hugepages at 2 while the reference model
-expects 1.  hugetlb_accounting_test therefore fails in run_vmtests.sh and
-breaks bisectability unless the mm/hugetlb.c fix lands before this commit.
+In contrast, subpool_return_availability() in the reference model tracks
+spool->used =3D=3D 1 and expects resv_huge_pages to be 1, so
+ASSERT_KERNEL_MATCHES_MODEL() fails and breaks mm kselftest runs and git
+bisectability because the kernel fix is absent from this tree and series.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-hugetlb-ac=
-counting-v1-0-643564f4f9c6@google.com?part=3D9
+counting-v1-0-643564f4f9c6@google.com?part=3D12
 
