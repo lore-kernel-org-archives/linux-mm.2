@@ -1,70 +1,70 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C7737606A31F
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 08:21:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D6C4C606A31F
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 08:25:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=GD3hYS+8
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ACE0E3K0
 Received: by kanga.kvack.org (Postfix)
-	id E24F36B05B1; Tue, 15 Dec 2026 03:21:03 -0500 (EST)
+	id CA8356B05BE; Tue, 15 Dec 2026 03:25:46 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id DFCE76B05B3; Tue, 15 Dec 2026 03:21:03 -0500 (EST)
+	id C598B6B05BF; Tue, 15 Dec 2026 03:25:46 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D3C0A6B05BE; Tue, 15 Dec 2026 03:21:03 -0500 (EST)
+	id B20186B05C0; Tue, 15 Dec 2026 03:25:46 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 22B6E6B05B1
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 03:21:02 -0500 (EST)
-Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id F3EC3C0957
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 08:21:00 +0000 (UTC)
-X-FDA: 85545521922.16.588ACA8
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 47AFB6B05BE
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 03:25:46 -0500 (EST)
+Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id CBD651C3CEE
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 08:25:45 +0000 (UTC)
+X-FDA: 85545533850.15.536D959
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by imf25.hostedemail.com (Postfix) with ESMTP id E9348A000E
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 08:20:58 +0000 (UTC)
+	by imf25.hostedemail.com (Postfix) with ESMTP id EFC35A000F
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 08:25:43 +0000 (UTC)
 Authentication-Results: imf25.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b=GD3hYS+8;
+	dkim=pass header.d=arm.com header.s=foss header.b=ACE0E3K0;
 	spf=pass (imf25.hostedemail.com: domain of ryan.roberts@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=ryan.roberts@arm.com;
 	dmarc=pass (policy=none) header.from=arm.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797322859;
-	b=ZwY/E1bzYohqOTlyb7DO4QZUQ9tZIxvT9qJQLmHWpSUEJlQ8ufQQCt1612uvwuk8yAdaES
-	HiHlk3JGQFCqXtSVACKItFGbB2A49yt+9yKrOmAvH+bke+3d07bIIu6e0kyqz/z7Ao/Tna
-	OVL9VlIYxu4XZoQN29mc7JfgNgewaDo=
+	t=1797323144;
+	b=YGq91Oj9MqJkL42EcLk4ITJXjsGQvRoQ7plKILiUrBODuGgUxeNxRfS/U66WBPVv7peAwI
+	UYYB3k+vH2h7iwuf6m6xJYS+1h4UadVse2ivpKUWbvT+l2OodNHHWP1Szt/u42s/lLAZmq
+	AGgII45WLix2qweyj9fcRBbWhTKek4E=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797322859;
+	s=arc-20220608; t=1797323144;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=UZpWAbaYvJ5+jye0+Yga3AblYnre9dl07CM5VfXTVOY=;
-	b=Sk5eVXTr2rG1jSU2T8Is1dkEx3volJxBFAIjQo/eujQYehwBZcl1iSJHDIu8k5pXdIvFAN
-	8QEC1CWdYnfrVjpEsjDUG0pol6Vx8kIkc9Kxx0gxXjxyCq5DLPKCNDZ5mxnTjg1T/ypQLM
-	BsU6+hbIL/fPwaFW8C7AiKDkUCdlT9E=
+	bh=m8xASknS9FJU79lHweOfmPWzN5lwPT6C4rGFGI6d+yE=;
+	b=asC1q/2vpSwclCSVcNmUXvT2P8+rlLdsjSmlHauXMMwi7QZz0tymNRLA5L1LHEwc+zSZNo
+	qpIN1UF3wFeMK4GynfMjltPNde+VdpLDtrXlklmsuGIg6YfQF3e6WNy6om3IRYPn5bC/f/
+	WnW0zGupjsLiYeH3ef7tFzgcWntP5EA=
 ARC-Authentication-Results: i=1;
 	imf25.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b=GD3hYS+8;
+	dkim=pass header.d=arm.com header.s=foss header.b=ACE0E3K0;
 	spf=pass (imf25.hostedemail.com: domain of ryan.roberts@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=ryan.roberts@arm.com;
 	dmarc=pass (policy=none) header.from=arm.com
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 3E5021477;
-	Tue, 15 Dec 2026 00:20:55 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 3C0A51477;
+	Tue, 15 Dec 2026 00:25:40 -0800 (PST)
 Received: from [10.57.91.191] (unknown [10.57.91.191])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 32CC43F86F;
-	Tue, 15 Dec 2026 00:20:54 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 4306B3F86F;
+	Tue, 15 Dec 2026 00:25:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797322857; bh=gB+Bqk8FFA7WbjOxzOdt/GfRJzg71tQrllB0ASwACt0=;
+	t=1797323142; bh=LfCvm4RtiBIu5of8GJ8kd5Z35pwat/JSKRxKhQQZb50=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=GD3hYS+8Mfbv9DXnl6kdU3Jw7LXVJhK9Q6mCYQHUYRhpGRb9iZasznIE+u0Ka98rq
-	 LjyLF1EMXDkJ0CZLuDqZ/DOSlqWGyVJDLJSHHbwzEdgpxZonlgkEpMywecbtDgObEb
-	 qbZX2/3xZ9rKzrtwgbI7Fi00LjqBhnXSoGoK40Ow=
-Message-ID: <8a8eeace-e70d-442f-8017-04b6099a7aee@arm.com>
-Date: Tue, 15 Dec 2026 08:20:52 +0000
+	b=ACE0E3K0c+vTxAILW/dMQ0D4PwHmhj47tQIdzlR21wOtR1dmleLeh8onmfxg/atPt
+	 KbQM5V4YOJ1IEzO4WGIi2bSC9qHlWFLOmC/nNPH4fzM2a/pCQJfozfKeYauelQLIiO
+	 7LB5r0n53tUOjhNXkCvBYdYKUeBULRCQLTXOdj2g=
+Message-ID: <6a2b28a1-3632-4b4e-a4c2-2ca180e00961@arm.com>
+Date: Tue, 15 Dec 2026 08:25:37 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v1 01/14] mm/migrate_device: flush the TLB before dropping
- the PTL to split a folio
+Subject: Re: [PATCH v1 02/14] mm/userfaultfd: flush pending reclaim batch
+ before filling private shmem PTEs
 To: "David Hildenbrand (Arm)" <david@kernel.org>,
  Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
  Mark Rutland <mark.rutland@arm.com>,
@@ -78,26 +78,27 @@ To: "David Hildenbrand (Arm)" <david@kernel.org>,
 Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  linux-mm@kvack.org, stable@vger.kernel.org
 References: <20261214164156.176202-1-ryan.roberts@arm.com>
- <20261214164156.176202-2-ryan.roberts@arm.com>
- <7f872029-9f2c-482c-9848-3146f5aafe8c@kernel.org>
+ <20261214164156.176202-3-ryan.roberts@arm.com>
+ <ec77db77-4f99-4565-9008-4ea7e1ad8a38@kernel.org>
+ <64cfe338-9699-4900-9e12-99840fed2f5d@arm.com>
+ <b1933fef-20ff-45da-bd64-469b4d8e8220@kernel.org>
 From: Ryan Roberts <ryan.roberts@arm.com>
 Content-Language: en-GB
-In-Reply-To: <7f872029-9f2c-482c-9848-3146f5aafe8c@kernel.org>
+In-Reply-To: <b1933fef-20ff-45da-bd64-469b4d8e8220@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: E9348A000E
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: EFC35A000F
 X-Rspam-User:
-X-Stat-Signature: fjhuk94w3khwpru84cw8uc1gpxttpcn8
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Stat-Signature: pknac7d9dmcra3yphtpsfg9xhef8z8o6
+X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
-X-HE-Tag: 1797322858-443204
-X-HE-Meta: U2FsdGVkX1+rTFsw+3+7z3kNf2ccYNSpKpnPSWc0QmdqQd11g5+ZOIAm+vygdXKzLXRaZVIRhqFRPbtLu4qohR6hYrw+JXVmnEuEMLYlsAmrcdp2upaWcF3PZ37aMRlwF9G65wiMsKFbOT/M+VaCiYS5L4MOVXLjNi0Yil1DJKOzPAz4MoEvFeoDi8p3vmPl5aHz2ZkemDKyttecl0mo8qoVfioHBddT5TiI7vjwOw5ta76yPg2XwQsqSV9QaVOfjIGckxEgotwc+U7nkPi3wpRgWzsS1naB1OI22MEKktmUUvBNswQgG5dkYIIBy9DFlCgjuoXXYWonT9+Vbw4NfCYG27iOOXNnP+o6LjN0C0AZUXHe50X7XTNxBqO+eubYl3PiJ362bZCAM0wS8i2/z+czcvtqvPsP7WvPFDs32RgXzgVhNI+vjaitTh862HwPN/vhaiD8jJwp05ZUR6at9mY0O4M+fFHaD7otGmHBd/or7Elhq6ffsjF8mstUUYaKcqZH78vW5UdX5A/NPsX9O2Ad9N6MsfvWz3uLvijpOnlxTmXjUQ/VELMucwm3/BG/QJ4gw34qk7ZX2EqwElqNYa01g7y6Y8y89VPFOVD81rHFkr36vcLPLmpOo7jWeeP85vgW9CtkM+9bi+DbjWu88Bwf9foPz4z5pbkpvFxpzACSDusctuTPY+QvzxYDERgTsq4z1FPEmFiZn6guKeOX5mmuvg9B2V43X0DdfkFRVaCW4Sa4J9C6jhnoAbhske8JnEQh1U8pWQRCvDULzzCdn1fPhKSpQHJCHSFro50I7JUsgVdnPNtpnBny9tHr04cogv9rRtlnXJmyiBwZqmzHypQ5EGuYzxvIe+WKU2xmKsX4WURV9Aodeqc4Fjl06coS1oNqN/f16c3iAu/fwf+f6oKvA496/2cO/ITb6AXVcy8euyWFp0dWJgTxVC43/zNbr2ih6Todp11YWvotIhF
- 4hhey/nR
- bWTUXEQlRaPjbUbe8MScIgXfmeUhNP8tQBbXOlrHv+izJnugpCCzi1WaX3TSiSysYEjnFR6gLBoE22qW9/wzXtYdDWG0Q27qGcfV0hX1CFdQuk9ppX2mEMGMF5MzHmFn8kbMmraNGBYuQFSvWtcmg9y8WdzksN6J96yOBfon+6Dp6qIoTJq0GPJ10YT4tQiWz8Fgqb5aJZTNIgnoTsIsK3oueJNzLRJSa1UeivdyV+vTS2rKwbiSsifiuOat6bi2q7F9ET4A+bZT4ObsP7XnHvGopla2DKwJX7U/+8jcHWsyN/Iy0EDjyx2YJMc6AMZRzcMumP1pu5cO4v1eGMOAU7PYnUuIzfNuAiwJaP4rdqM4KSf87J40sOxNikA2V8EJHxOxIVKWNCNTqmBQm9h8nnzrGp9gDWcEyIL/U/xi77Q0u243NOdcnCTpqrBej2ac5kOzcfuv55m1wEBOv7spw/wiFOLFMaDTXvZ7NOLaYTu4q+5/CpzbYlKb5u8SBs7pWo5DKBV8NLadX+jjp/6lHdvukPEKe/apyHCiarbflecWqSs917X6TIhWgsLEzcKWDxFPgofjGJ3YNuib8iuynhv/clw==
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1797323143-622315
+X-HE-Meta: U2FsdGVkX19LE7AkLhIuYQz/YJOMXvrvqh/x31MqCcc6gH1x+jXuBKeiWXe1cBoqbtcOIiG/K8uYm88fPbUgR44iFDMJx0wQD21/3ctTJgMpyso0soTinflz4Z9Lh181GsZoj2cOVQOFdqiNOCO5TtdJmlr0mKNm9r9WZp9EaTTA9fldLkVHdLKux31mWaCVtWKvmmWS+xkeerepXJIlmuSjRSdmyVXUDzcGmtlxiagDV88yMl68hNSkPKKw80w84Kib9XN7AXF4wcGxzxc4OR2PbF5XilhKoJn88w6vNHk4J/6ZJ0SBOPqq+7oq4igq33lntgq9J5SBcRkvwMGEF9Vby2qj+QBxIMmb1AD0cPiSl90QBMF1b5eiKkQRre7ncoNeHFNQO0HtrgUKF0DZBY0C7ioacgv9LtZ9PJxgCl/zcTfnAC22Rn03M/Hvnh7N8AmNZy5Cglg7jVRJOJLB+OWBbFmNTxYY8TRKjNCm7bExFOF61hE7K+oKT5ap1p6TB/2WRJnm/z85AvhNd7AmVnL2iPxFS3e9ns8SuBh3bgLbBJwZFHmjT7FJvX2U5eTucZcU8G4Ux3eqFzryejUEKT/GMvEb+BUsK5TWcAs75KicxPs55smfpFmBvZSyM7cgjwASB/ubYbpazcYusr0pc9liCAzanfjaQiEACgKFykMtUvQnU2YWVWl2QKsZ9AXan3GTOwFuC8QxUv0zq0ZkqIrXHip55aEodQPQPEEU06a5X0lsRdZNuVKAomMmefqzTEL/l/IDnk6I/yEYGQiAxgAQJyiucGeGj9fSU6MDmp6Bnw7u/Rj3scPiIWMg9InplVGnZ7JOIODnqvndMKR2fZQPByMIB1QDO7kcPyxGOQ9Btd3fDw61R0WE7S3BeTDHMgg95BDS0/yiBvzO/1GCGJwnn93mljZrxzD3qwjzER47vX9dPQWo11dpBvl8x1RZmRfL5T4+AvCxw6OgZos
+ J3VFAQxm
+ ZAE5178BxeHqDyblo7hsRMNQV+h9tRSXCSYsGwS3wvSlAzD3Exc9RjEN3pLaCODbMPgTbLiDk+8b3JgGY7DbwfZTYtY7sCoWPM0rxR+Iu0yXpqKnXr8kmxlIshFGh1gPHABEcnu61beNrai8/7T7pTzS4uz6quHImNpeXSUQk9G/eeekoD/TyzgCnEX08I1pFNC06HjBndaSrj0BsLr+nLhdbHukmuU1ZbZLH/8Ha7UJCXH78LJOEZIR2631raYsvYfeDuuAS5a+/zm8/N2taXXcT4xZd9V7jFqTKAnfficTm9u/Q2xkMOtneaYtQu1nU/w/Miu323KNznbiCZoKvtQTF49/SB6XS8xJOEI7+YFh7Vujbkjif674tpYBWJMmU83CzjxT3Kptjk5rdAaAsvm4EVUBVLcn3QjCQrCxB7oefJiJeOdKxiVA/ioRRObN0q0iDeYigH7wUV3HrVFkC5GRWIlJrwKfgu8KawC4IVQ85r1glpSmqYaZ1xw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -106,115 +107,74 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 14/12/2026 21:38, David Hildenbrand (Arm) wrote:
-> On 12/14/26 17:41, Ryan Roberts wrote:
->> migrate_vma_collect_pmd() replaces present PTEs with migration entries
->> and batches the TLB flush across the PTEs it collects. Normally it
->> flushes before releasing the page-table lock. If the walk encounters a
->> large folio, however, it drops the lock to split that folio while a
->> flush for earlier PTEs can still be outstanding.
+On 14/12/2026 19:51, David Hildenbrand (Arm) wrote:
+> On 12/14/26 18:25, Ryan Roberts wrote:
+>> On 14/12/2026 16:50, David Hildenbrand (Arm) wrote:
+>>> On 12/14/26 17:41, Ryan Roberts wrote:
+>>>> Reclaim can clear a read-only PTE mapping that maps a shmem folio and
+>>>> release the PTL while the TLB flush is still pending. For a MAP_PRIVATE
+>>>> mapping, UFFDIO_COPY can fill that empty PTE with an anonymous page
+>>>> containing data supplied by userspace. UFFDIO_ZEROPAGE can install the
+>>>> zero page. Neither operation needs the old shmem folio's lock, so either
+>>>> can complete before reclaim flushes the old translation.
+>>>>
+>>>> On x86 and arm64, a thread can therefore read the old shmem data even
+>>>> after the ioctl has returned and another thread sees the new contents.
+>>>> On arm64, installing the replacement PTE before the old translation has
+>>>> been invalidated can also violate break-before-make requirements.
+>>>>
+>>>> CPU 0 (reclaim)          CPU 1 (UFFD handler)     CPU 2 (reader)
+>>>> =======================  =======================  ======================
+>>>>                                                   Cache VA -> A (RO).
+>>>> Clear the PTE for A.
+>>>> Batch the TLB flush.
+>>>> Drop the PTL.
+>>>>                          UFFDIO_COPY takes PTL.
+>>>>                          Find the PTE empty.
+>>>>                          Install VA -> B.
+>>>>                          Drop PTL and return.
+>>>>                                                   Load VA through the
+>>>>                                                   cached mapping to A.
+>>>
+>>> I think I argued somewhere already why we don't really care about it, and why i
+>>> skipped this (and more similar things, like during UFFDIO_MOVE). In short:
+>>> that's not how UFFD is used. UFFD users either zap or never fault in in the
+>>> first place.
+>>>
+>>> Otherwise your UFFDIO_COPY / MOVE / ZEROPAGE will just fail unpredictably.
+>>>
+>>> So I don't think we have to worry about this in the context of this series.
 >>
->> A concurrent zap can clear one of those migration entries without
->> waiting for the locked source folio. Since the entry is non-present,
->> clearing it does not itself require a TLB flush. A subsequent fault can
->> then map a different page at the same address while another CPU can
->> still read from the old page through its cached translation. This
->> effectively breaks coherency and applies to at least x86 and arm64,
->> (presumably all architectures are affected). Additionally, on arm64,
->> installing the new mapping can also violate the architecture's
->> break-before-make requirements.
+>> Hmm, I think you're saying that if user space does dumb stuff with the API, and
+>> end up losing coherence, when we don't care? Dev has a reproducer that shows the
+>> user definitely can do this.
 >>
->> Flush the collected range under the PTL before dropping it in either
->> split path, as the normal exit already does. This ensures that a zap
->> taking the same lock can remove a migration entry only after the old
->> translation has been invalidated. On retry, start a new batch at the
->> address of the folio that required splitting.
+>> I guess on x86 the user is only hurting themself, but on arm64, this also
+> 
+> Ah, yes, that's what I meant. "nobody cares" but in fact "arm64 cares for
+> different reasons" :)
+> 
+>> violates BBM requirement, so left unfixed, a rogue user could theoretically
+>> force amalgamation in the TLB, which would be a security escape.
 >>
->> CPU 0 (device migration)   CPU 1 (same mm)          CPU 2 (same mm)
->> ========================   ======================   ====================
->>                                                     VA -> A cached
->> migrate_vma_collect_pmd()
->>   Replace PTE for A with
->>   a migration entry.
->>   Drop PTL to split a
->>   later folio. TLB flush
->>   for VA still pending.
->>                            madvise(MADV_DONTNEED)
->>                              zap_nonpresent_ptes()
->>                              Clear migration entry.
->>                            Subsequent access faults:
->>                              do_anonymous_page()
->>                              Map VA -> B.
->>                                                     Load VA using stale
->>                                                     translation VA -> A.
->>   Flush collected range.
->>
->> Fixes: 022a12deda53 ("mm/migrate_device: handle partially mapped folios during collection")
->> Cc: <stable@vger.kernel.org>
->> Signed-off-by: Ryan Roberts <ryan.roberts@arm.com>
->> ---
->>  mm/migrate_device.c | 28 ++++++++++++----------------
->>  1 file changed, 12 insertions(+), 16 deletions(-)
->>
->> diff --git a/mm/migrate_device.c b/mm/migrate_device.c
->> index c2c5dbe603d8..dd03f6a6f667 100644
->> --- a/mm/migrate_device.c
->> +++ b/mm/migrate_device.c
->> @@ -256,18 +256,16 @@ static int migrate_vma_collect_pmd(pmd_t *pmdp,
->>  
->>  		if (ret == -EAGAIN)
->>  			goto again;
->> -		if (ret == 0) {
->> -			if (unmapped)
->> -				flush_tlb_range(walk->vma, start, end);
->> +		if (ret == 0)
->>  			return 0;
->> -		}
->>  	}
->>  
->> -	ptep = pte_offset_map_lock(mm, pmdp, start, &ptl);
->> +	ptep = pte_offset_map_lock(mm, pmdp, addr, &ptl);
->>  	if (!ptep)
->>  		goto again;
->>  	lazy_mmu_mode_enable();
->> -	ptep += (addr - start) / PAGE_SIZE;
->> +	start = addr;
->> +	unmapped = 0;
->>  
->>  	for (; addr < end; addr += PAGE_SIZE, ptep++) {
->>  		struct dev_pagemap *pgmap;
->> @@ -312,16 +310,15 @@ static int migrate_vma_collect_pmd(pmd_t *pmdp,
->>  				if (folio != fault_folio)
->>  					folio_get(folio);
->>  				lazy_mmu_mode_disable();
+>> I can look into fixing it only for arm64 if that's preferred?
 > 
-> I have a very similar fix pending here. I don't have the hung above.
+> I guess we can fix this here for all. I was just confused for a second why we
+> should care ...
+> 
+> Would it really hurt if we just unconditionally flush_tlb_batched_pending() and
+> get rid of mfill_sync_tlb?
 
-Sorry not sure what you mean by "don't have the hung above"?
+I have no idea; I was trying to minimise the chances of actually flushing.
 
-> 
-> In my variant, I set "unmapped = 0;" whenever we flushed the TLB, so we can skip
-> the flush_tlb_range() later.
+I'm using mfill_sync_tlb() in a later patch as a convenient place to put the
+sync_tlb_flush_for_bbm() call. But I guess we are going to try to figure out a
+cleaner way to do that.
 
-So does my version; after a tlb flush, we "goto again", which sets unmapped=0.
-
-> 
->> +				/* A zap and refault can replace our entries after unlock. */
-> 
-> And here (and below) I have:
-> 
-> +                               /*
-> +                                * Once we drop the PTL, the migration entries
-> +                                * can get zapped without a TLB flush.
-> +                                */
-> 
-> (I think this is clearer)
-
-Yeah fine by me. I'm happy to drop this if you already have a similar fix.
+If we don't care about performance here (or are convinced this won't hurt it),
+I'm happy to change this to unconditional flush_tlb_batched_pending().
 
 Thanks,
 Ryan
-
-> 
 
 
