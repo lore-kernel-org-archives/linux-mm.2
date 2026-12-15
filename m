@@ -1,97 +1,100 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 35B82606A31F
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 06:36:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 783FB606A324
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 06:49:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=No9Lkh61
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=IhY9eDaW
 Received: by kanga.kvack.org (Postfix)
-	id 2B72B6B00EF; Tue, 15 Dec 2026 01:36:58 -0500 (EST)
+	id 2AE826B00EF; Tue, 15 Dec 2026 01:49:49 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 268926B05B1; Tue, 15 Dec 2026 01:36:58 -0500 (EST)
+	id 25DAF6B05B1; Tue, 15 Dec 2026 01:49:49 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 156DF6B05B2; Tue, 15 Dec 2026 01:36:58 -0500 (EST)
+	id 17AE96B05B2; Tue, 15 Dec 2026 01:49:49 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 995A56B00EF
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 01:36:57 -0500 (EST)
-Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 2BA07A80F4
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 06:36:57 +0000 (UTC)
-X-FDA: 85545259674.03.21FFDB4
+	by kanga.kvack.org (Postfix) with ESMTP id E5F626B00EF
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 01:49:48 -0500 (EST)
+Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 25B3B8062E
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 06:49:47 +0000 (UTC)
+X-FDA: 85545292014.13.C8082A0
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by imf24.hostedemail.com (Postfix) with ESMTP id 27654180002
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 06:36:54 +0000 (UTC)
-Authentication-Results: imf24.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b=No9Lkh61;
-	spf=pass (imf24.hostedemail.com: domain of anshuman.khandual@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=anshuman.khandual@arm.com;
-	dmarc=pass (policy=none) header.from=arm.com
+	by imf07.hostedemail.com (Postfix) with ESMTP id 2B9C04000E
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 06:49:45 +0000 (UTC)
+Authentication-Results: imf07.hostedemail.com;
+	dkim=pass header.d=arm.com header.s=foss header.b=IhY9eDaW;
+	dmarc=pass (policy=none) header.from=arm.com;
+	spf=pass (imf07.hostedemail.com: domain of sarthak.sharma@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=sarthak.sharma@arm.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797316615;
-	b=hKtWdyPmYptdGOlp/j9PruDqPp0ZWBTqYZo1QISb9dwjpMg2lU3VkxSzt6zEdhsPyJUaxa
-	eufyL788+dCIoxDLDf+AHqbEdIIFKcNYjOKwu+8mH3a1oJsj9oURgL748WUw5i9CJrNwjL
-	7bRzgIadbNw2ghpYhBtjI1Wwrag2u+M=
+	t=1797317385;
+	b=gm9j6cyGbeWmfiWNgLxT0DkPKpN66fbUct7kxFlCXa5UswF+0nEEKCwOmFptiqJ+0UgLi6
+	UHfmC2WaS16SmqTuSb5uUH5siOAM9EAAojyWl7uFFOM+QbVVq/z+GEUcDPFhSG+4xgNl4W
+	hTbCIEqg+rLVF9WqYRSszgmQFaN4bds=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797316615;
+	s=arc-20220608; t=1797317385;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=hlREFEL3JP+J/i58KbdKD8oOdMuAjItYdatcIvzuR+A=;
-	b=GPDq6KEt+KmkLU1paykO2s/WOSJkFyhMWqz/umUo1pzgf601ZTc6zeT+k3GgziLK5BEcrq
-	dPPFqEpptHC75FzKffCegGyBs9zax1d+3XVtsg4rxnZiBvjn6Kxv1levC2o9cAs6yVf3MJ
-	aaehc6dN/qJqG5M/plbBxZu8Ut7c2Rw=
+	bh=aPFg1wJEOFU/RQJRKpG+LCDpBHu0XD7hqzXmwacf8CY=;
+	b=daQAh5S48gDIaDoGorcDdd8GXXJxz8W2itSMBpRP7dhrk5YGrxjWqYskLuAioFRDhDvwrc
+	vhGSzJwLswczcjcVKAkcBb74SBjSI2PI5v+KS8FXX8B/RIodtFbt3VSMhI3+8E+zQ/L91N
+	Oz4wBjrTKLwISCY5VfKYdUbbeAV8Mro=
 ARC-Authentication-Results: i=1;
-	imf24.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b=No9Lkh61;
-	spf=pass (imf24.hostedemail.com: domain of anshuman.khandual@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=anshuman.khandual@arm.com;
-	dmarc=pass (policy=none) header.from=arm.com
+	imf07.hostedemail.com;
+	dkim=pass header.d=arm.com header.s=foss header.b=IhY9eDaW;
+	dmarc=pass (policy=none) header.from=arm.com;
+	spf=pass (imf07.hostedemail.com: domain of sarthak.sharma@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=sarthak.sharma@arm.com
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 3EF641477;
-	Mon, 14 Dec 2026 22:36:51 -0800 (PST)
-Received: from localhost (a085714.arm.com [10.164.19.28])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 30C153F86F;
-	Mon, 14 Dec 2026 22:36:52 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 7685A1477;
+	Mon, 14 Dec 2026 22:49:41 -0800 (PST)
+Received: from [10.164.19.84] (a081061.arm.com [10.164.19.84])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id CC0493F86F;
+	Mon, 14 Dec 2026 22:49:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797316613; bh=L3lOemFSr00hGnRb1l2hjdeUtbtSz+gAiqoS2tOwVfU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=No9Lkh61vfe3OuXXPjvgDXD/7sXZsKuocUyoF4rimHcwRIUPJLtg/jGktJLtWc32p
-	 yO5RooduJtfcZAhhFp/Nwgq+PFE2g6xE04MbW/KQp6H4ECtRyq/AsO88DfNCyUBN1F
-	 ONZufdEuXpGdB6drLU82eRYomuUZFuIc9tt9joDQ=
-Date: Tue, 15 Dec 2026 12:06:50 +0530
-From: Anshuman Khandual <anshuman.khandual@arm.com>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Ryan Roberts <ryan.roberts@arm.com>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, 
-	Andrew Morton <akpm@linux-foundation.org>, Nick Piggin <npiggin@gmail.com>, 
-	Peter Zijlstra <peterz@infradead.org>, "Liam R. Howlett" <liam@infradead.org>, 
-	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
-	Lorenzo Stoakes <ljs@kernel.org>, Dev Jain <dev.jain@arm.com>, Linu Cherian <linu.cherian@arm.com>, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mm@kvack.org, 
-	stable@vger.kernel.org
-Subject: Re: [PATCH v1 01/14] mm/migrate_device: flush the TLB before
- dropping the PTL to split a folio
-Message-ID: <h6dxp2m6532vm4kzhvmxubwp4krpqwzb4svkyv6beqm56gbvyp@luki2ddizdi6>
-References: <20261214164156.176202-1-ryan.roberts@arm.com>
- <20261214164156.176202-2-ryan.roberts@arm.com>
- <7f872029-9f2c-482c-9848-3146f5aafe8c@kernel.org>
+	t=1797317384; bh=9nFD/uLT8QMrlf+tZpUf1H0E2Dpd3bWd9db3qK2vZWE=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=IhY9eDaW4KafiuLCqMpIhutu67ueYAZyXuILc3Msuvj/ubXHRD/HJdiBC+MpkZG7x
+	 RgdEWfkEvv08Alt85B94Ym1aSOdOSqaQoQKw8LKXg1Nbjqx2dzsnZgKiqqClBiMewN
+	 uvpiCWpXtuFnN/2U2z3d21BbrR/6+B1MlQLHlohg=
+Message-ID: <033d6ab1-3dc7-4f82-911f-3fd8c38e0962@arm.com>
+Date: Tue, 15 Dec 2026 12:19:37 +0530
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <7f872029-9f2c-482c-9848-3146f5aafe8c@kernel.org>
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 27654180002
-X-Rspam-User:
-X-Stat-Signature: 4aspkaqzm76hieu6now3gcwdgdndi3of
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RESEND v2 05/12] selftests/mm: mremap_test: skip test when
+ userfaultfd is unavailable
+To: ndokutovich@gmail.com
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+ David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@suse.com>,
+ Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>,
+ Michal Hocko <mhocko@suse.com>, Shuah Khan <shuah@kernel.org>,
+ John Hubbard <jhubbard@nvidia.com>, Kalesh Singh <kaleshsingh@google.com>,
+ Anshuman Khandual <anshuman.khandual@arm.com>, Park Tae-sun
+ <ts930@dgu.ac.kr>, linux-mm@kvack.org, linux-kselftest@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261102100211.141831-1-sarthak.sharma@arm.com>
+ <20261102100211.141831-6-sarthak.sharma@arm.com>
+ <db0b648f5fdd7fd798ee9fc6338b3cde.ndokutovich@gmail.com>
+Content-Language: en-US
+From: Sarthak Sharma <sarthak.sharma@arm.com>
+In-Reply-To: <db0b648f5fdd7fd798ee9fc6338b3cde.ndokutovich@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: rabjoh9fb6w5i3pb81ssfc67eiresq41
+X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797316614-339975
-X-HE-Meta: U2FsdGVkX1+p32IiKFGizQ1ihHwva7QhKyebEz42c8UWXcccV8qiejmwO937sNCkzem3EnGL3bStWc14Ac3VdPoADVZLIaQCK2JrrGDHILBEgWZTkDlYGY6Hbft8XAYMg+qAq/96hXISJGknqg1InmX1+XCv+mXLs5mGtsYiye1QAmfS6h6dfXWrTJv78WE6ZjorKEziLUsa/zrqiEvo7Zfqt8vzo0LfGyVL7a3IET5nIphfe6wDoXWu4dPmInJKUaLwIUtpgLwTy62endAr/dStR7OhI4+t+ZmeUwamPGzxle4yl+bEp/xvhJKrAbPhh+uwkfoMbgnQjdXMGt11TOza051E4CZUYGzvxPgZPRPRMuufwn4srUAIUVF7YzzlSgdyWRi08CH66iHZs221ApFGBaOTH4ecfZtZx/vWp7T/ZL2kgFyQRaU/iO/7Rkedf6678GHKGfUqZH0hLUBSW85biQ9Fmqyc3sfgmHnFIUnF4VP8ggcjBvIDesPpwnKGPKHx1pIZQMLrEgY+SSEHGOjjs0rUZHd6jA1Qw9XEULSQNwl6kXbbcjRzkb3ZrrUoIxKU/7rwiuJS+WBaZ9pHbf3sLDuJnUQ17qMAtvVM/MAeAFfwZS74SUnnCpDk7o1MCJjqExavNer6IhI6sMTwfRnktsfE4R2beyRBrTOUdrdj4nqeH+FJyH7D0pWHnRVFsauptPMvk5dgiBF7IuqhDPVyDLrIMXH+/qs21FGnFtFY32BxUW+oYfpg9XdLQZVf9MG7OKKG6GGyGyUfA7MXHn8rmVF4INN7s8C4vV050gz3TvmiWHToTq3ISQiXn31qFEHAPEbW6Y5IC3eYO+xQOzmKpmjc4wni5zNl08S8illCp7zpvb026P3zjgh3dDusy9GJ1JddvUygGggVh/kqsm6rDQjVsT6uyUDpMwIp9x5IDDEex6m53QS+g2NRiJg2i3L9hl19GmiwPK+tCla
- yCXbV0Co
- UFlx/oeYa5Yl92ABwvqT1Ra+YF/DAbK3XisBf3+vcIdcfg7fF8/sO7/2oI7HnxuT78MqZaoh+zJj3w5UlREsVo55d1KSmtcJSxVf9aQ9G/GVs2OMOqcmpn65D2UU0LTUUFpxz1pURNDSd/E8Ky8rRaUw0LwkTur7TeWbvsGg0KFtc66YXntbJLftLxOy2SMaRPafd7sF5icol6I8/9txA7mW0DYrXH59AzZb3lGPZ0bWw2kvJYxg+/oNnuNfz05ofFL97Qyb70FDZ8jy37Ly7xx9PJrURs405wP2SN3ILCf5kiYZYEOSqDEpi7IHP6DbrUPOyrX/A5zXeAeTZTaxqZaf8EkuWVYJuHD/lE/TwAsKC7fwYKwL+tTwyhH4I3sGQtIeiGyqFeEiHP1C7t+kwkAGVfanh9Yc5hV5CSPb3VgStvys3Dl5JNpp3OKwFPUHugPdtXeNZTclp3jOhVkwbn5Az6ToSMWlTE+dAnMDAxRbFExyZATkoqgVxR0jfnksqlltsU1GZPVRZjxTak7tTZ+xNpSmX5l6I+6qP+pBH37h3SXPQUB+3owUtIwPEhTGdqDjjdhZzNCVtm1h3r3ACpnkOgJMYFn9Nj7kPhs1tPCdZEdjCcOGJri3ktZxVgkEloBFf
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
+X-Rspam-User:
+X-Rspamd-Queue-Id: 2B9C04000E
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1797317385-701666
+X-HE-Meta: U2FsdGVkX18tGutlzejTMFW8+/KCtU9DBr4pEEBqHPGddRvq/lHVAMXNviBSWBo5m/piw/txiyI5NMMjWewX70BfQN/wK92/MWP08GDAAq64jPiVybH16zDhkJeWOcWoxHCZS1zWBB0ZvR9oxPO1JvRJhyCos+eKXfG+kXa/bXZbFmTklyEdUk4GlDBp0Jg2GBbMj0pxm5aaOP1BGnEvC+TeoKqrNGKLqOh7EAU33is2HugmoQTb7oTwVOPUINA/Ws92N/b+f+cg28Csk+zIEemWv6TaY+wHczuLmJit82tiq5zNmx/oEfKkWkkhz73r8xmTBDxEjv0SEfcOG89kgwkJchSDW97jYWj+HpwZgOzTSUE7fXqnN3Y/Z4jUgvwjaehh9aoopQb7AM0ejr9O/Y2/v3cu/KyEfJ5lk1lPoDsST1Mhn7uCCM/TkRSNwoGfKVa/xAviD8/7t25wYPZOn8LxLdFusMPb2odL6rfpqEqAsxvu6b2eO0eUJ5xnuwcfvXXG8Wv/esPjKSueibMrol/dsZ89pVwUeGr/0hndVm8jLSGZoBSPyBCAD9Ek8dmSb0C5CGX0QnGx0yBc6Zq65iHSLj/SlA90Ka4czz+YPikrO2BbrhvoTXVK+XDVQEsOZOlrbClZchW0RlKOlM3IMqNNrZdSX/4NEiGF6il0BSu6cAIKU1cm5b+F7xRtxCHm8AX5SqJm7jjdcdOTwmvZhJPHWcHPWtxoihoKsQrXRCbOKx+SPyG0UsAcVgPw8okBljtDabp/Bk+zUAQN5eU2jNlAZ7Ymqxye/gckaUgHohB/LJtEzn3hfdvRS3cMA7DuQkJMm1SNUXHzHCGJ2nT8tZXr23EQaJc6u89GUx0Tg/2Lzd91CcFv4HfvFzYKjerO9F+/BSKuICEcc1zGsdh2MQJ/ZPdhUmKKpaVfYhOELjLN6vxgLkDOsp2ufXe2DR6NEa0Jp+ZytN58EwLvHjq
+ r4neFXGI
+ y72LFvrh9wYt0oSB9LDfQnolD2QOFYsJCyE5LXqRviZsHQuvhtbiw3wYpUFp05/v9eHDSSg88tJhPegriVAQ0ZRWu73qBGbFRBM9DYiOcwE0edCsVWDPInWsslq43eF8ydS665Gxp31r+GywfHRU/UcXPaSpV86UijvJiHmC0Dqyh6kyYqhrua857A2+TQUOlYhgpYY0+fH17c7Qrkt1ektaWEAu4NRoXwERqVMLh5C6gHHiSB0E7/dg/4pxd5Ttzv89pq/a5c+UAdNe/OHeHgm95RUbbtbBb4Ngcs8EJHih4wJf4tS7KNRUwPquIxju0SWQfgiTpWQprcDfa7jt0b7a22Y+OMx6OU8p193U2UZjKesFCiHtJ744wtoXdRxjYW2Q4aeKNaqJCYbpue1R0/FIepM7PiGzg1SUQCnO4hpiFL8X9yMS6RR+dDc+xglgp2iAg4Ia+xxFWsSse/B3PHvL+Fq2yuIH5N3JM+NP7gskTZA/wqOTBlpbu7aOqOzscHovgJKEzxkxVgO0wGjgi7Ac2FA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -100,111 +103,27 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 14, 2026 at 10:38:47PM +0100, David Hildenbrand (Arm) wrote:
-> On 12/14/26 17:41, Ryan Roberts wrote:
-> > migrate_vma_collect_pmd() replaces present PTEs with migration entries
-> > and batches the TLB flush across the PTEs it collects. Normally it
-> > flushes before releasing the page-table lock. If the walk encounters a
-> > large folio, however, it drops the lock to split that folio while a
-> > flush for earlier PTEs can still be outstanding.
-> > 
-> > A concurrent zap can clear one of those migration entries without
-> > waiting for the locked source folio. Since the entry is non-present,
-> > clearing it does not itself require a TLB flush. A subsequent fault can
-> > then map a different page at the same address while another CPU can
-> > still read from the old page through its cached translation. This
-> > effectively breaks coherency and applies to at least x86 and arm64,
-> > (presumably all architectures are affected). Additionally, on arm64,
-> > installing the new mapping can also violate the architecture's
-> > break-before-make requirements.
-> > 
-> > Flush the collected range under the PTL before dropping it in either
-> > split path, as the normal exit already does. This ensures that a zap
-> > taking the same lock can remove a migration entry only after the old
-> > translation has been invalidated. On retry, start a new batch at the
-> > address of the folio that required splitting.
-> > 
-> > CPU 0 (device migration)   CPU 1 (same mm)          CPU 2 (same mm)
-> > ========================   ======================   ====================
-> >                                                     VA -> A cached
-> > migrate_vma_collect_pmd()
-> >   Replace PTE for A with
-> >   a migration entry.
-> >   Drop PTL to split a
-> >   later folio. TLB flush
-> >   for VA still pending.
-> >                            madvise(MADV_DONTNEED)
-> >                              zap_nonpresent_ptes()
-> >                              Clear migration entry.
-> >                            Subsequent access faults:
-> >                              do_anonymous_page()
-> >                              Map VA -> B.
-> >                                                     Load VA using stale
-> >                                                     translation VA -> A.
-> >   Flush collected range.
-> > 
-> > Fixes: 022a12deda53 ("mm/migrate_device: handle partially mapped folios during collection")
-> > Cc: <stable@vger.kernel.org>
-> > Signed-off-by: Ryan Roberts <ryan.roberts@arm.com>
-> > ---
-> >  mm/migrate_device.c | 28 ++++++++++++----------------
-> >  1 file changed, 12 insertions(+), 16 deletions(-)
-> > 
-> > diff --git a/mm/migrate_device.c b/mm/migrate_device.c
-> > index c2c5dbe603d8..dd03f6a6f667 100644
-> > --- a/mm/migrate_device.c
-> > +++ b/mm/migrate_device.c
-> > @@ -256,18 +256,16 @@ static int migrate_vma_collect_pmd(pmd_t *pmdp,
-> >  
-> >  		if (ret == -EAGAIN)
-> >  			goto again;
-> > -		if (ret == 0) {
-> > -			if (unmapped)
-> > -				flush_tlb_range(walk->vma, start, end);
-> > +		if (ret == 0)
-> >  			return 0;
-> > -		}
-> >  	}
-> >  
-> > -	ptep = pte_offset_map_lock(mm, pmdp, start, &ptl);
-> > +	ptep = pte_offset_map_lock(mm, pmdp, addr, &ptl);
-> >  	if (!ptep)
-> >  		goto again;
-> >  	lazy_mmu_mode_enable();
-> > -	ptep += (addr - start) / PAGE_SIZE;
-> > +	start = addr;
-> > +	unmapped = 0;
-> >  
-> >  	for (; addr < end; addr += PAGE_SIZE, ptep++) {
-> >  		struct dev_pagemap *pgmap;
-> > @@ -312,16 +310,15 @@ static int migrate_vma_collect_pmd(pmd_t *pmdp,
-> >  				if (folio != fault_folio)
-> >  					folio_get(folio);
-> >  				lazy_mmu_mode_disable();
-> 
-> I have a very similar fix pending here. I don't have the hung above.
-> 
-> In my variant, I set "unmapped = 0;" whenever we flushed the TLB, so we can skip
-> the flush_tlb_range() later.
-> 
-> > +				/* A zap and refault can replace our entries after unlock. */
-> 
-> And here (and below) I have:
-> 
-> +                               /*
-> +                                * Once we drop the PTL, the migration entries
-> +                                * can get zapped without a TLB flush.
-> +                                */
-> 
-> (I think this is clearer)
+Hi Nikolai!
 
-Seems like migrate_vma_collect_pmd() probably should be factorized into
-some helpers along with some comments in order to make these TLB flush,
-pgtable unlock ordering requirement bit more evident ?
+On 12/13/26 12:56 AM, ndokutovich@gmail.com wrote:
+> Hi Sarthak,
+> 
+> I applied the 12-patch series on 4ec72f133408 (mainline, after
+> v7.4-rc6) and tested mremap_test on a kernel with
+> CONFIG_USERFAULTFD=n, in a 4 GiB guest:
+> 
+>   mainline:            not ok 26 mremap move multiple invalid vmas
+>   with the series:     ok 26 # SKIP mremap move multiple invalid vmas - missing uffd
+> 
+> That is the only behavior change I observed.
+
+Thanks for testing. Do you want me to add a Tested-by tag here from your
+side or not, since you haven't added one?
 
 > 
-> -- 
-> Cheers,
+> I see 05/12 already carries David's Acked-by, so the only thing this
+> adds is the before/after on a kernel without userfaultfd.
 > 
-> David
+> Thanks,
+> Nikolai Dokutovich
 
