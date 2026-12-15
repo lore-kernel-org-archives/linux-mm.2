@@ -1,108 +1,108 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5751D606A31D
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 19:24:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 43E56606A31D
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 19:24:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YUhcVwcJ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WLi52uIs
 Received: by kanga.kvack.org (Postfix)
-	id 810E76B05BE; Tue, 15 Dec 2026 14:24:31 -0500 (EST)
+	id 6FF846B05C0; Tue, 15 Dec 2026 14:24:46 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7E8336B05BF; Tue, 15 Dec 2026 14:24:31 -0500 (EST)
+	id 689056B05C1; Tue, 15 Dec 2026 14:24:46 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 725E96B05C0; Tue, 15 Dec 2026 14:24:31 -0500 (EST)
+	id 5C67D6B05C2; Tue, 15 Dec 2026 14:24:46 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 4D10A6B05BE
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 14:24:31 -0500 (EST)
-Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id E112B12080B
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 19:24:30 +0000 (UTC)
-X-FDA: 85547193900.10.1B640D5
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 445436B05C0
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 14:24:46 -0500 (EST)
+Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id EA8661C18C7
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 19:24:45 +0000 (UTC)
+X-FDA: 85547194530.03.C9A1687
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf15.hostedemail.com (Postfix) with ESMTP id 09699A0019
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 19:24:28 +0000 (UTC)
-Authentication-Results: imf15.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=YUhcVwcJ;
-	spf=pass (imf15.hostedemail.com: domain of baohua@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=baohua@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by imf29.hostedemail.com (Postfix) with ESMTP id 1C8F8120017
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 19:24:43 +0000 (UTC)
+Authentication-Results: imf29.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=WLi52uIs;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf29.hostedemail.com: domain of yosry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=yosry@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797362669;
-	b=M72pAeDioHiYQsNc24HjtZd+OuQse4kbbodvHg/QzM2NlzxHdzPa9iaDoBu8tldpY55IsX
-	K+Dw+WAO/97JnqvM2SkjdqreYEtxDxIOXYDXMkaiccJ2ZS+Ap1cGMne4wjwjCiizKbj8BF
-	qD+q9v0BuaSR/UrfKOYO2NMqgu10ucQ=
+	t=1797362684;
+	b=iGyGwZWMT/6m2G0HABBkWYnqwZvZWF3hOBWCg/joqomFjKqYi32bwX8axAlwc0mQL4OLEe
+	EdoiriLX4+7nSSAiE4+1fMGqaNkBoh0QkFM/X6vnHMmtV6e6E7z5z018qjIjDpLtu2WxXZ
+	N1rT4SD8FdkWofA5aIy9j1S4QMPHJ0w=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797362669;
+	s=arc-20220608; t=1797362684;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=EmHJbsTxKLyFMkUPEWufarWpiOrDLJO7VJ/thz5F71U=;
-	b=lo3zqve+oSfnz7eezXyilLvKg8dK7azKn9ETZY+OqEkREOywOv81X3F7QmIW9GxyyC/f6q
-	YnxBaecxa8blOy8Q/FqutIFio8TToIuv7pj91a+LsfRo3i/hT01rmA4ja8vzgpFTI+xv8a
-	Dx9lgney5s9cIXzh0gRuG4PWd0RyyJs=
+	bh=+Ii1ohZ3jh6dFCpuxyEs39HIpJN7ndr+mhfsywEoOlg=;
+	b=0yr8dJHVq/WGH61HZgkvojtRtOgXX8VO87mUZUwIaLgJcrBZEzoh5+hX0K5r+xpbhbIEHn
+	CZxnH0e0GBkwfG187AIEV9+YtgubbnpVnRH924qSdEdUYFi89bKs0d/4GEEBaG41Hi/8no
+	e3Eli3lnlxLEIhtWAq12NrbliYra408=
 ARC-Authentication-Results: i=1;
-	imf15.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=YUhcVwcJ;
-	spf=pass (imf15.hostedemail.com: domain of baohua@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=baohua@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf29.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=WLi52uIs;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf29.hostedemail.com: domain of yosry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=yosry@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 7FE3C61D12
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 19:24:28 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 383751F0156B
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 19:24:28 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id AF01161342
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 19:24:43 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6688B1F01566
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 19:24:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797362668;
-	bh=EmHJbsTxKLyFMkUPEWufarWpiOrDLJO7VJ/thz5F71U=;
+	s=k20260515; t=1797362683;
+	bh=+Ii1ohZ3jh6dFCpuxyEs39HIpJN7ndr+mhfsywEoOlg=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=YUhcVwcJotG5D6VLNRxQun5j1g3kwp0rkGCQfYwtNiiznIkVBsnfRshIFkZFWHUSq
-	 2QHL2h1WnUOwL3mQwq8cyYdwrp8CfMOMJCzQpYvAMKsiI8iEcEYOdQS2exKmKqpkaN
-	 5IyxDA5b0hQOOAaeUMrJ2xn6eIQjgRsOFZmcKJEhtDMF8Dnive5qD5AgTC7rScYBUY
-	 4I2DPhHDD7RcgIIEqFaF7DHuNfdgXmDKmlhBUzVyMW8Eg8vEc6daWAWsvWBbjO4T5U
-	 bH345DsGcQ8LyFni+jDLjCea8W/PzM3RtmL/J1kw1O5xWCvyrHEw6huFmYKnN0GdRx
-	 f36owWAbo3bXw==
-Received: by mail-vs1-f44.google.com with SMTP id ada2fe7eead31-7cc81984fceso351532137.0
-        for <linux-mm@kvack.org>; Tue, 15 Dec 2026 11:24:28 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErH7wo/8dATSBGESOiyutrpI1SjQvcjasdSh5rdvwKC1li02QgczkApTKNtNta0pebI1T44Xi2b/ZQ==@kvack.org
-X-Gm-Message-State: AB4q+uHP6yOZ7/H1RhhYjU+DwUsUK9McLsAkUYLfajmNpi1eYB5CXLpS
-	Ypok6lXW2USi7qu/5OfvQ15RO8cF9SO3Xu+ypYg5GwBdM61KcGI0ID2ZGqr5PvC0vRCuw/dG/ge
-	+iA3fgyisGc7/C8FQRhHTVNiKVQvc74w=
-X-Received: by 2002:a05:6102:2926:b0:7db:ea6:922b with SMTP id
- ada2fe7eead31-7dbd0267bd5mr253907137.21.1797362667496; Tue, 15 Dec 2026
- 11:24:27 -0800 (PST)
+	b=WLi52uIstU9XWL6SPIyE8x3MaYyyyOiMbMECLrS5JJAO2l07azla9Zp3+BX5aoiLP
+	 g9BZyVhqotXr1Dyp5plZ2aD2TgcC2+mdy4JtxWjrUWnhtO/8l2bdv4MXd5shk9BMT7
+	 DIqmwUJlVzVbCsAxCfY28rsxFXEY1jK01exdDGif80mqB10oPSWyzd6C5YgGhCg09U
+	 EK8bEXdqfiCZ6dQfVhsqZZVuSBiILarr1EC/SXyruqt5GxftvF9kzWm88NFoy1zAKR
+	 kP5OdFRjjezg9+zxI3DK0236+MXIJcWPOsBvPxvRYNax+BdI9mOkAphx9lbJS0lfl+
+	 XnU2Xn8x5Rc1Q==
+Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c516a192844so200646166b.1
+        for <linux-mm@kvack.org>; Tue, 15 Dec 2026 11:24:43 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFjEMiyk5moVX0Z7ygR/YmsAl7T9A4COkqM7Thb9q72l3/hAIoVYl2dG9jXEDRX8xlidRvJitZDBw==@kvack.org
+X-Gm-Message-State: AB4q+uGWII8A4vCcVbNjBgfR3cfnVLtaySVUzTjydfxO5w1EfpvQ3/Nw
+	H2QF91L5iGghJr8wbuv+bQxsOyhKwZeZUrsXL4TnsJT692yY2u+CqHsHrNEnO5aFA94e2Fha5Xo
+	KYTKWfxpU4iDnj1ym5VMrCailA3XbDL0=
+X-Received: by 2002:a17:907:c641:10b0:c55:c939:6ddf with SMTP id
+ a640c23a62f3a-c566e7588c5mr40865166b.40.1797362682387; Tue, 15 Dec 2026
+ 11:24:42 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261215131554.799168-1-liuxiang.277@bytedance.com>
- <20261215131554.799168-3-liuxiang.277@bytedance.com> <sashiko-outbox-271323@kernel.org>
-In-Reply-To: <sashiko-outbox-271323@kernel.org>
-From: Barry Song <baohua@kernel.org>
-Date: Wed, 16 Dec 2026 03:24:15 +0800
-X-Gmail-Original-Message-ID: <CAGsJ_4xFeUb9aR1zXYTywD5=uROeWxOnraw3ic8o-bjGC1mG5w@mail.gmail.com>
-X-Gm-Features: Aa3M54o60tp7rgY5YMvQCw4TcVvUoMllKih8RL0o7cHVNz7ae_pFgy2IE7TBC8E
-Message-ID: <CAGsJ_4xFeUb9aR1zXYTywD5=uROeWxOnraw3ic8o-bjGC1mG5w@mail.gmail.com>
-Subject: Re: [PATCH v2 2/3] mm/mglru: drop set_initial_priority() from lru_gen_age_node()
-To: sashiko-reviews@lists.linux.dev
-Cc: Xiang Liu <liuxiang.277@bytedance.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	Kairui Song <kasong@tencent.com>, Bo Zhang <zhangbo56@xiaomi.com>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Baoquan He <baoquan.he@linux.dev>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
-	Yu Zhao <yuzhao@google.com>, wang lian <lianux.mm@gmail.com>, linux-mm@kvack.org
+References: <20261120041906.5785-1-kanchanapsridhar2026@gmail.com>
+ <CAKEwX=MLrDn55wmVKKba5=PcU+qFpkEbMmN2SjGTfTBiFKX8cw@mail.gmail.com>
+ <awXr6iHBR54wBB05@google.com> <179732683649.64448.17440753114125554794@gmail.com>
+In-Reply-To: <179732683649.64448.17440753114125554794@gmail.com>
+From: Yosry Ahmed <yosry@kernel.org>
+Date: Tue, 15 Dec 2026 11:24:29 -0800
+X-Gmail-Original-Message-ID: <CAO9r8zPz8oWBusGcEoKLNRDjYYxUV3RetrxgFXWtaTp1__i94w@mail.gmail.com>
+X-Gm-Features: Aa3M54oYZDo9CSl4BD5azqCThsc1l-RqQFaznKOjr5Gji1Zbg51UqPzGYAiIvrg
+Message-ID: <CAO9r8zPz8oWBusGcEoKLNRDjYYxUV3RetrxgFXWtaTp1__i94w@mail.gmail.com>
+Subject: Re: [PATCH v4 0/8] Batched zswap_store() framework with compression batching
+To: Lian Wang <lianux.mm@gmail.com>
+Cc: Nhat Pham <nphamcs@gmail.com>, 
+	"Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>, hannes@cmpxchg.org, 
+	chengming.zhou@linux.dev, akpm@linux-foundation.org, linux-mm@kvack.org, 
+	herbert@gondor.apana.org.au, davem@davemloft.net, 
+	linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	rientjes@google.com, willy@infradead.org, senozhatsky@chromium.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-X-Rspam-User:
-X-Rspamd-Queue-Id: 09699A0019
-X-Rspamd-Server: rspam03
-X-Stat-Signature: mh9ww9oxnpfbb8cwgosyswwokpn45351
+X-Stat-Signature: 985r9qdg37rz81nqor5ka6w6b1yqt15p
 X-Spam-Status: No, score=-7.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797362668-614537
-X-HE-Meta: U2FsdGVkX18STrPcYJGUhY1mNdm0Z+pMv9ManE4smqE34Zvg/k63+WDrScSN0QP7sVDH5jICm0SLHhW7etnSimWSw2xlDaWOGUFqeiZ/TcsIHiwfp7qRzg4L4ggnuCGEKIMvE70OM/Ddw/Mmz6eghMvbJJsrbnOnK0PtBxrm4GFlzii1C2/8ZSDbPzqETMcbwvH2iOataehMB149tNXeH/vrI2xXPRsggMdXH7Fs60qf0kR9bBI2S79Fkwk1yufrzmjnMVwksra/3ftXthtz1fRasTIMTeNc8hQT6gkWI0rT2U2/nyfwcLhbzf4U1qofz5qX6h6vLsJljbs4xxpdM5d21mWXIu3WCHL1bwPuGSmAC3gD3bLiYa8fSiqTI1kKKnwRDDV8nNS5Dsnavxm6AhHfQuD3cqNovau349un8aCFSarrGfN8EmnVRaRco5x1IA3gU4Wj+tYXlsw2F9PzKUr9VD/1LYX4ATlhelwYYp2fqHL/ghupZBt3lMo+yy/jAtUVKLFOM+CbbeLI+yASiRQK8tsDys5TKGHDn0tWJckFIOYZbYddPxKNlI2e3qgZhvFxtpo9YRBpw+XlxtjbCXwYMDk1GYdtYFc0us3dB7fEqnGnNiXBKSmMk39zjwj/rgyP9bPk4lJbrWf339S2wJRpy04L0TSqUgnvl73I1aIuBDCnqbCNAT5Si3W0/SY/AyB1S0OQftDcMoqgkRRM+RCVmIbCQM+mxeP+uN8G5TEXXfVO6a3dHl0RWWeS5e4yzTcZ35Hm3iqiGxN7VJU+ld96H5gNb0Fq5jCBsZ2kIRC1q1tsVBjG1lCHyMgvrTon7rODObeGDTM6+Ca6wGoZEq++xBcNCvlrutF2kJDf4QrAhYw/reF9IR6IV6dmRR+dxJjqodxnKD90ejV/b+EjlHqmoKvY4MerhcakX3pgUGSA7E1Ma+3uA8eQjfOfTTFfrbWZMRh2sMp2A6xYMw6
- 5odh9PNw
- sBB2G0vn9rzzOHICFFGQrtljzhNoPhwjNNUpwjsR6QpXyGVLJZurmwqzm5M6A6Ip4WAv5BWHBKNcF2i5r54bV/gL/gZYMV5Jk4kfnuf7AJB7iRwH5tE2LknXZO5//jXlsRB1dPbd8lcz0eNpewOMA4BGEhGD5pAhmHiFaPPua3G/xe2wermPvzVTGDA53a1a8ldd5m69KprfT1jqPfk5/n3HS8m93YnmT46F4UEEjvkOSF5buO6WifDNPR8k3WaeYLELe2g84gD3nkjWEMJvohXbohphC+EqUTbdfNqAk2un/3RTQUU4mZzCd/yTLkx+I34IoA+4Fm28uD7AwAiNZ8XRV+z0FhciMZ5PiFeiY6Qsrn0Ijx+DtaUoX5fB2+LOT0r/0uAXob80aJNvqpKVaR0agTHRxZWlIJ0JQSILW3A423ZPKHxxrkIIxozd+//KRjONPuJXPJ4E09MiI+uj9FCzCyk2ieU8IMEYVWlUeSxg5BfWx6QQodsFOSNQo3DxYjY5ySWhsK8sggXryMiDxoRi8Yi54c/44GNjmvuaYGpwhh6sa5bYFCjjXZBnjCB6GGvcTlmuFdtRQKQTO+OPWH9/AsvK9QmyIl/yybwkqlejQysGQyEiTFDCz8d/AVc6m1YYNwEptcgkFnu+QOJTsNJxMWA==
+X-Rspam-User:
+X-Rspamd-Queue-Id: 1C8F8120017
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1797362683-336267
+X-HE-Meta: U2FsdGVkX19b5j8D2SihtKDproA0qzYgbpjSisvU4rYbPs5isRcNWLSVUCBPSawvuvP2VFAte5lIDpRdCuvg7u0WV0QnlXIFkVmxhe7uAqTO4qzGbgmkpjb8tms/WRHkigGyUev115KJHtnJ1BfKqwJ1vrUPp3hUHbwy7hz9VKbHKSSLtKHaJ7LwKCccTqyjiIA+T+nAjxiyCLEs6qbMnsvK2tneXdC7WamT4xSxouhXgtRbzGWZdLJJwQGy/weSetkGCAp0ZUAEKWSQmQKboZz9RZgchu+jI22rLtIDYleCEBYumsT8A+riJrMD5lfXGkQJLU2umdW/rb/vzaE9zAO7c1rOaZoMpQeaKPIcYhDnDUl0/e4C2r3XAkX2MpZpozoi7X3THJ+qiyWxVXpicaTarIuWex46QNqsel9GeKFO8WmnCsf5AHAzB4M0ghqFTD6KKrigxQhsDtgUr2ethFBFg9Ax098ERMTcmvoWEKuTTTDKGpRHRgmy7vlAHogjwGx4yjtEmz9MoAatqDMI979Zdqpj1stYsqfTopY76KuHzLNCJuwbVVrVxNNaxRfmvv8ypTnNS+psqeiTw/5woJwcYSh+0cQF3w/mZVlD6xgxflm4o2dc8uPqv7ilPKE7b/PEKduNtPF6t5Fz+QsEkbadajuGFieb8vWULiK4Sn553GQomHfgduti/dbkCNuYLLBRgvKLLS3Fezq9l8MsniXtZ6/SM3e79ohV545CahXHIuCKS2nwt06rzCLudbR89nXS7RUM+Rl6OuEuRqm1+YaqtFZM5aLz6HfwzCWdd/dxqRBfUZ18GPxM3YAM6jR3oXWaquTwUrA6uhnYqT7IA9x31YyBGEa72I14rfeDlJACW76tqULINOqt1RF42ztt9rfs2yciRhYH/CtqqM0nPhU2UBZfMzcL8t8FMf8MfF3zUEk5dmoABvAuzPqXhjR1tDcsFrCbYuaprqzdE3W
+ LncCaYxP
+ pQ5QnqucO2K4gMgWIPAXwZ7ipYqe6ZQgWw9HwD3pQGnNJ07m5YOz4rl+/Fi8ADNR42wMHNRfg3Om1x7T6mQAxeR0VGFiJDoVVKB87iq5KLXkDsloyN0Kf3yzA5WCBAnV0u2MXV/Nk7gJ7Et1R79vPqpXmxO1TzyH0w7TNv4q0jb+8uBpmS1n6hULXsnb/pxl36hVZqK5glLBe+f6O8PLzOKtnXk+rPpfU2kqRdF9GruE+oo2rOefLhvJ84oFYqhGb+RTV4gziCWBMWpzvAOHzynPZvXtCv80ze5lsSt469B2gW7JdMLuFNv1UJUkw7aPO1EqwhQKtRcxV4bKkK2DDSbD5QMhPJ8sD+uTOgAq7798iw08U36HZCEJM9ieLygB1J9EAhDkSFF8jOfnnb44GNAc4hfXJrg4uXAwYhwaenhaJR4pd8ZVVW8dgbUQKc23hv/q55enV48/vHE1U/SB3fvVZ95LI1B7DJikg+ECPDLleU7fQHRL8G5FXkulbj3Zdm2JcLYt3sX4VFgehkWkk8NUdcHRayXje95HKAcaH4apKJdAaeA/mStaUm/JPNFQYEG5edkJ1WIo4XmwJMZMjd3m5eRIoBeF8hwS4lSv8VHURoKyDnbWs+89p64m9UPQCv46oMU4hfEzryH8ey3G/X3jpdg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -111,19 +111,70 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 16, 2026 at 3:22=E2=80=AFAM <sashiko-bot@kernel.org> wrote:
+On Tue, Dec 15, 2026 at 1:28=E2=80=AFAM Lian Wang <lianux.mm@gmail.com> wro=
+te:
 >
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] mm/mglru: premature OOM regression before priority cap in
->   lru_gen_age_node()
-> - [Low] mm/mglru: inaccurate commit message and misleading Fixes tag
-> --
+> Hi Yosry,
+>
+> On Tue, Nov 24, 2026 at 08:29:33PM +0000, Yosry Ahmed wrote:
+> > [...] I confirmed this by a hacky patch to shard the class lock
+> > into 32 locks, which caused the same usemem improvements [...]
+>
+> I saw a similar bottleneck in zsmalloc with a single zram device.
+> What stood out was how much the page contents mattered. Depending on
+> the workload, many workers could end up contending for the same
+> class->lock during reclaim or when faulting pages back in.
+>
+> In one controlled test with zstd and 32 memcgs, most objects landed
+> in the 288-byte class. Splitting that class four ways roughly doubled
+> refault throughput. Splitting the 32-byte class instead had little
+> effect. With a mix of object sizes, the gains were much less
+> consistent.
+>
+> Sandboxes running similar workloads on a shared zram device might
+> also put most of the pressure on one class lock. I haven't verified
+> that in production yet.
 
-Yep, I've checked Sashiko's comment, and there's nothing wrong
-with the code here. We just need to squash this patch into
-patch 3/3, making it a two-patch series.
+It would be interesting to see how real data from production workloads
+is disturbed across classes.
 
-Thanks,
-Barry
+FWIW, I have an RFC series that batches zsmalloc class->lock on the
+freeing path, it won't help refaults but it is attacking the
+class->lock from a different angle.
+
+>
+> I've also been working on the swap queue series with guidance from
+> Kairui Song and Chris Li. In my tests with the series, spreading
+> swap writes across four zram devices reduced lock contention and
+> improved reclaim throughput. Within each pool, though, a single hot
+> class can still become a bottleneck.
+
+I am honestly not a fan of alleviating kernel lock contention in
+userspace. Userspace cannot control things like fragmentation among
+the different devices here for example. I think lock contention should
+be addressed in the kernel.
+
+> For the single-device case, I'm exploring selective sharding. The
+> idea is to measure contention per size class, leave lightly contended
+> classes alone, and choose the number of shards for each hot class
+> based on how much contention we see. That could improve throughput
+> while keeping metadata overhead down and limiting the number of
+> partially filled zspages.
+
+Do you mean collect the data statically, or dynamically shard classes
+at runtime? I assume the latter and that sounds interesting, and
+eliminate the need to batch class->lock critical sections as I have
+done in the RFC. However, sharding classes like that will often come
+with fragmentation so we need to take that into consideration. Could
+be the case that it's not a concern in practice.
+
+> I'm still working on an RFC and would appreciate feedback on whether
+> this seems like a reasonable trade-off.
+
+Sergey would provide better feedback for sure, but I think generally
+there is a theme of class->lock contention in zsmalloc and I think we
+need to find an approach to address it in the kernel. I would honestly
+start by looking into the current locking schemes and if they can be
+changed or optimized to get similar results without sharding. But it
+could very well be the case that sharding is the way to go here.
 
