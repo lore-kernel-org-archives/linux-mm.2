@@ -1,66 +1,66 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E2029606A31F
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 23:33:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 65D2C606A31F
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 23:35:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PRfxoqc8
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aaxd8dYx
 Received: by kanga.kvack.org (Postfix)
-	id 0A3A66B05B2; Tue, 15 Dec 2026 18:33:47 -0500 (EST)
+	id 6E1DE6B05B3; Tue, 15 Dec 2026 18:35:12 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 0745D6B05B4; Tue, 15 Dec 2026 18:33:47 -0500 (EST)
+	id 6B9756B05B4; Tue, 15 Dec 2026 18:35:12 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id EF4426B05B6; Tue, 15 Dec 2026 18:33:46 -0500 (EST)
+	id 5CF606B05B5; Tue, 15 Dec 2026 18:35:12 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id D00DC6B05B2
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 18:33:46 -0500 (EST)
-Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 71036A84CC
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 23:33:46 +0000 (UTC)
-X-FDA: 85547822052.11.D337EE8
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 428E86B05B3
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 18:35:12 -0500 (EST)
+Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id C5B5D1A0A83
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 23:35:11 +0000 (UTC)
+X-FDA: 85547825622.09.EC8C961
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf19.hostedemail.com (Postfix) with ESMTP id D61741A001E
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 23:33:44 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=PRfxoqc8;
-	spf=pass (imf19.hostedemail.com: domain of brauner@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=brauner@kernel.org;
+	by imf23.hostedemail.com (Postfix) with ESMTP id 0E99B14000B
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 23:35:09 +0000 (UTC)
+Authentication-Results: imf23.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=aaxd8dYx;
+	spf=pass (imf23.hostedemail.com: domain of brauner@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=brauner@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797377624;
-	b=JXu5/xArpLGqoX4JNSnMwzmsACaY/um+rG8KwSQ3CPAioAAHY3Nsau7PuVqKtXndYhw1qF
-	AmMIDpZyqrU0N+g8v8kOtgTRsUMWZiqwctJzLrIQUWFYN9nNcXmmrat+dSuXV/wT1mnC/Z
-	4l/BHUL9uYfe2WizCHjAOu/K+ASntlw=
+	t=1797377710;
+	b=gs1H+ZYpcYdQPX3HrUQ/Io/NPs/Z3HpgDQYdNdDz/xEkN4cSdt+lrtBtNsRMdgRJIRhTz2
+	Ejz94+MwU9JeJGNuUFbcC5hCqs+czNK9SIUqsBq989DJmBK4Pm9ulrMOtxYBeZG2JlpgXy
+	UfEo+aHAa0yOFR8DOcGrJM1OHA0V6JU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797377624;
+	s=arc-20220608; t=1797377710;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Vy1xGW/BEi5orVwB852rJed5aFtufU64i0uiX4Cnu4w=;
-	b=PXCAKNqCtilq9+t8OBw1Onb7WmhZIRG65XWy9fntEvbfu7xyeevPxBoUrm47UG0gf09h+1
-	5wr7nu6KbZBSRF6EyDZmcQkq37szxGK1NlT1frlXeM4DWJx+cJrDMz/0eY883vLNpemSPP
-	J4CzvvsnxtWNfeNowQYlqyARTqfNIf0=
+	bh=i6oqpHe1KMoEMN0WpL3nn7g0QeER2kHSwykmCxngU8A=;
+	b=0D2VGIzTKPQDjE+vGteddLutgLLvavKCWa+cep2jj2J29dH243fH65Aj1N0Cl8CaUFlSwK
+	8BG7qso3xgR5DfLx+waIl6AEQb79BCL2FpU6FWGHcfQsPdgFcvD/28HUPRPX8Kfs+w+/7h
+	B3Y7KVsBwVBZqKbXVRdgzM+lud+jFdQ=
 ARC-Authentication-Results: i=1;
-	imf19.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=PRfxoqc8;
-	spf=pass (imf19.hostedemail.com: domain of brauner@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=brauner@kernel.org;
+	imf23.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=aaxd8dYx;
+	spf=pass (imf23.hostedemail.com: domain of brauner@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=brauner@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 552A46122C;
-	Tue, 15 Dec 2026 23:33:44 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 624E61F00936;
-	Tue, 15 Dec 2026 23:33:41 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 7FD966122C;
+	Tue, 15 Dec 2026 23:35:09 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD7B41F00936;
+	Tue, 15 Dec 2026 23:35:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797377624;
-	bh=Vy1xGW/BEi5orVwB852rJed5aFtufU64i0uiX4Cnu4w=;
+	s=k20260515; t=1797377709;
+	bh=i6oqpHe1KMoEMN0WpL3nn7g0QeER2kHSwykmCxngU8A=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=PRfxoqc89DZsUzl7oc/FQs32YtyweMc3eg07oc89l7SmCboIYILt6hV+cnQxbuaWz
-	 EawK7RjG0e8hs17aShwOxsJgfcnrZp9GVxgYx8MrX4jKtoO8/udxMuj4rISUNbrU+W
-	 2FvUPuJmZKLl35Ud0ZW4rEtU+gxMOxGACerV52bSfmi57Kh4c4SZpX5wj+PsMVhcHX
-	 cAqq4m6EjdlT3iUHxUk/+CkyXF5aWCLmaX3Exz2NawLCWZqj9xtTxHzXI+XD1/UDkJ
-	 Mki8XcX9OHgrtBxi+Tzfzbh+5MjDKYaQ4JkjNdwIKqHIwsNtTbfgzKlfLu15niy15+
-	 L487db8Non71w==
-Date: Wed, 16 Dec 2026 00:33:39 +0100
+	b=aaxd8dYx460DIBB9soJMYFx53DkX/b3VcHoTtn5s3y9oCPSXAuIsoKUPpkB4IOGRT
+	 jDE07HaYHZ5vixxgz6FDJI+v8AwsStaGbD+WqtI1i9BjGLwzbkwYYuMBN07XHqBFYw
+	 C0ldg0iNyQCxBiLWBKhyDWviyBkuXZaXam5g5ZqX+fG29wn5lbRN/UGEuW+IQLAlsc
+	 aZHx05uVI2rVoH+NAb0owqeRkEtGFjpX6rt7GHTuzrIASoL+J9D6/2hnxl9mLeFrft
+	 KVultTP3d+y5cgsAlRkew1gY8JSpO5vSxvETxP1hJrKVKyaz9St4WnYKUE76IJzdgT
+	 HwC1/5IP6Cdsg==
+Date: Wed, 16 Dec 2026 00:35:04 +0100
 From: Christian Brauner <brauner@kernel.org>
 To: Tejun Heo <tj@kernel.org>
 Cc: Johannes Weiner <hannes@cmpxchg.org>, 
@@ -70,25 +70,26 @@ Cc: Johannes Weiner <hannes@cmpxchg.org>,
 	Zhan Xusheng <zhanxusheng1024@gmail.com>
 Subject: Re: [PATCHSET v2 cgroup/for-7.5] cgroup: Give processes their own
  cgroup membership
-Message-ID: <20261216-jungunternehmen-begeben-rupfen-5c7263dfe959@brauner>
+Message-ID: <20261216-gewollt-dividende-hergab-6e16e2019632@brauner>
 References: <20261215205342.1042564-1-tj@kernel.org>
+ <20261216-jungunternehmen-begeben-rupfen-5c7263dfe959@brauner>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261215205342.1042564-1-tj@kernel.org>
-X-Stat-Signature: qippqpgdfoxaeejddfexyw89asnei8mn
+In-Reply-To: <20261216-jungunternehmen-begeben-rupfen-5c7263dfe959@brauner>
+X-Stat-Signature: x6fwdec68qs1ch8m9r34to1ja961ucd8
 X-Rspam-User:
+X-Rspamd-Queue-Id: 0E99B14000B
+X-Rspamd-Server: rspam09
 X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
 	autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: D61741A001E
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1797377624-293648
-X-HE-Meta: U2FsdGVkX19Lya1hUrWnhHYjZ9752TXkmSqXhob8qkkl5WCSAmHd0Kh2QJntko2HJ7MqZhlkia0OHQLx3yeRPCrui+AMq4W9927mtIpPbbANRYDlX3n+NcqrG+9CkkrccmfXYOW0zbieEssz8qjXDfpPIS2Jq0/9F7cSjEni3Hk88s7ZsSc5LPHUDVUaaSNLb4sdj329LYrX2t2E2OzdAf7lGfibEvDKLoQMsTXGWVPZc4CDbA8gwGs3ks7CpH/Fkm4Ib2jAMLf3Uebp5xrZqRpL/hI+r24SNA6ac1nXGnpPrN1DC9f9KrDyrtCFcHj8fjW81JkSnIXX3p9xiWsYSNa8s3RN55Eh8d45j7Fc6eO+ArAgKQ+b9JPvMBJ+CBV65I4j/hHXiQsxrvxg1b7gJogcKgH43J4IGDmHH0V8eAarF2MAHPopUR6rmkojA9rBaCJZjaXe1gLL/h24DqexHRyuqhF9TrNA5KiBpSEqnQPeq3WvnU8x/6j6SNNh+AI9+jzi4VGFzODT8iWNbNDN9U/LpQKkROTUu6TJ2D3qZswCEM5MC0P1uFjIUKNiVwxIXRdjCSCsyUeHr+Fe9nBMxWDdJJ0Xmtd3umo7jXBYJ/e5K8gmSlvLK2QMxGa0+AVw85QY7hyR8qbdTyrTKM2GqCJIKKxHu9FufIRDkiz4S3KLwfWVzcBfomE30bmm4uok3njYw+Cm/Zdv70Zh/1A2TbWu6apLqVT6OUfCwdg5Rv0DKPXlwIFp3ybewSksdWpExcIFVzsLF3YAjk+hPph9lER1qHMz3oGJrpto31hISC4izwDORVw4NNM5vOjsQKp0T8P9waax7XSMA1HfcLAwbQFSbYa4F5fW96ANBKefsb6pJHhiY9sUaSrQwyRvwXPFbWnBFCCYLubXsPyb6CU52HbFBIoUz4P7Q8fCR/AnLyJfIHLlxJokjlHvst6DsIj0mxnbL+amaI8c2bU/Fb4
- gJ8qGQTV
- mBhaS9FDpE+Qij7TUhjNITdFuEGDktTbKAW/Pn3DGisLsDIj+GIS+Gmt2Uw9eBk1MdCRp6Bmq4AGhf0889JM/J4zaNY17hRThWpbFEVJ3Gkbs/PYmetT7NOJZkrl+TwHdCoF10ABH8xPbplH6yTtckzGUZzLCfizLs+2t+kQYXMqpqE66UpkJFbcWZo2gRTIdWW7NV9p6AjRqSWUaryNuI2EjB7WTGifdnsUfAWUkSRyoI20cCTRxuuRtPGy+7S4gPGO7J1X6reGEb27axd8S96V0zamFW4fm8dcmq/XhJ1eMfZbwMphsfUCXivEKf7HwKxn7gj3u/SrQF6sJLcJgLa8+m6G8ZMmwjfvhYrW9uj1p+VRGKfJu/cvu7RVxV+oglVxoBUnBgEfOOZRJOyXN0BbL3KWvI1ESgjvF7htrrhUjw9uUu/XlW2BbALBwv8UP2fDH5zUvZjww9pgpEouBsC1lzBHl/NfJrOJypCit4idvJnbTAguzpAydQNOd3ZTaJ7ry5pv3HEpgXSCjWI9s0Nt0l1h04SpMobXNcx8QxEB0PQs=
+X-HE-Tag: 1797377709-743198
+X-HE-Meta: U2FsdGVkX1969NsjcdFgh2Hx78DSpAnIl3cEKzoCANprrSENl8NoAuW/p9trX2YEEFC277dcCz0k8FwYzZ1Awx7LNA6qvdaQ+jYhh6FLqBvP7ErZAVUQFQwXVdgU3YEz4yYePVmhhSl+jSP39VU7nQjEUBMZ4lXPXmVf47slqoTT+TE/pjlJKeOGbX6pOE9X2XJVLtPqCf5afnplhhGJoBUwdm3cLPUigEqit4zrug/WloNi0+/nb3Lja1xV/lonZU0gxMsYHPdO7IPD9zbQ/7PxKSnuNdRoa5tqU9tMNkqGDjbuGWdmKcm40QaufjZ9vWyq4zybcplUVY/kYOvPHsfijCmxLt+6ub5mzebFvZklLS/91WzFym+mJE1Mbi+up39ZkTXDGLxShUljfKn8HNYQvVKf3KBCGG9xr2YNX40xI44zU5IOuEu4CudrIuNRC0z8z0OsDQshTI01QFTWghJJvPo7Ju4C7XdBuNGXNIovQ0C+qSEbGb0tiYUuaNgbOWIuvYX4iV3BEyLnXE6+CCbxI6SYpDPM9jzULirJfay4ywH6RYFcuUwn98FzYNcouVrQTdHZCAgfthBOt6W0WydO6qv26vdF5x4JQoeOEuTCe8oBhGRBUThW56S4MuEkLk1ZM6srrqLALcAj5MdB3UkoMX2d/Sa47kvL/3memh8spx3U2p3VJ/JqUh2GUXoIcPSZ3e1rDKIWut7q37hwgrNt9gV9mSPHiyG0Ajbp4xbzBH1+uivYgBTt+XH7SKjT3KxZGW5maBGGClkFX/POfKHl/IQpPpf6mx9rWvvpmttw9S0iX5GBA8owKZVorbvatUJNTmPNi8oRlywHG03n4analn0qRpHnfdVr5qfocqy3IGTePYQQScWdasmjoOikn6GQAIxIa2/ljpN9PnL4ahKgkBWR9LLgW/qibJ4r1YLIDUNZzZbcbZbHYyA/fOs8clJhAZHoAAII5USMyxX
+ AtC8JdZY
+ SvoiYe4w/rUTrDEqtptQ70BFKBCNPCzYWnT0xSiXPI83BHw2NPC9aEQX7+qr6J56C5Xc5Z2PreV4Z8eitPVfwTdMgQt5/kck0HmoblllFFUVGLOa9fkebgkMz9uQSr1Ko0bieUBwxmdrJ5UbsKupJG87jz6eLJqtut+hLbXPHR9U937EPksWD9kmXghVDdf0u81VIZ28r95QPB79hjUKWCXXSJ4riJ/ekZLb4Q0wHXIspGMuBwymxcibY6phFFfcjmbQSJ8M4tFOr+m7nfAf1P51ZNhC3uMsdgKdfPCSUnJvYlOabEzw8yi5pgsRuMKwsOVmvYPrcCAh5li2HfcKor/bL1LaRhDYjxyFZa00eAB+jA49iCIMm5oAVD5mZKvI6s1ebcE39WKeh8ZjpNzW3far4BNxj0be+F/s4PNnsFr/M1D5oF/7NbOo0PA/nweVkJETI/kR4pEprd3XIPSu27rt8YRdANRFGLgk2QSpCBcwOsDbTvppMAcYt/gJZnUYrb/jAQ53cBB4YBL1bsMcPFh5xmsB0AXYt0MHIdfX9P550dKg=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -97,20 +98,24 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 15, 2026 at 10:53:29AM -1000, Tejun Heo wrote:
-> Hello,
+On Wed, Dec 16, 2026 at 12:33:39AM +0100, Christian Brauner wrote:
+> On Tue, Dec 15, 2026 at 10:53:29AM -1000, Tejun Heo wrote:
+> > Hello,
+> > 
+> > v2 (review fixes, prerequisite applied):
+> > - Use get_pid_task() in signal_get_leader() (#1, Oleg).
+> > - Initialize ->cgroup_threadgroup_rwsem in cgroup_signal_fork() (#2, Oleg).
+> > - Keep showing the cgroups of the thread in /proc/TID/cgroup of a thread
+> >   which isn't the leader (#10).
+> > - Mark the css_task flags precise in the verifier so that state pruning
+> >   can't skip the check (#12).
+> > - "cgroup: Don't miss migrated tasks in task walks" and its follow-up
+> >   patches are applied, so the patchset is based on cgroup/for-7.5 alone.
 > 
-> v2 (review fixes, prerequisite applied):
-> - Use get_pid_task() in signal_get_leader() (#1, Oleg).
-> - Initialize ->cgroup_threadgroup_rwsem in cgroup_signal_fork() (#2, Oleg).
-> - Keep showing the cgroups of the thread in /proc/TID/cgroup of a thread
->   which isn't the leader (#10).
-> - Mark the css_task flags precise in the verifier so that state pruning
->   can't skip the check (#12).
-> - "cgroup: Don't miss migrated tasks in task walks" and its follow-up
->   patches are applied, so the patchset is based on cgroup/for-7.5 alone.
+> For the signal, fork, proc bits,
+> 
+> Reviewed-by: Christian Brauner (Amutable) <brauner@kernel.org>
 
-For the signal, fork, proc bits,
-
-Reviewed-by: Christian Brauner (Amutable) <brauner@kernel.org>
+In general it would be nice to see perf numbers with this type of
+change. I suspect it's fine but it would've been more reassuring. :)
 
