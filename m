@@ -1,91 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EDC00606A339
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 14:13:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A2590606A324
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 14:17:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=agwekykJ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LLfRuEkI
 Received: by kanga.kvack.org (Postfix)
-	id 049E16B05B6; Tue, 15 Dec 2026 09:13:10 -0500 (EST)
+	id 9C94E6B05C2; Tue, 15 Dec 2026 09:17:44 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id F16676B05C1; Tue, 15 Dec 2026 09:13:09 -0500 (EST)
+	id 9A1C16B05C3; Tue, 15 Dec 2026 09:17:44 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id DDDF16B05C2; Tue, 15 Dec 2026 09:13:09 -0500 (EST)
+	id 8E0E46B05C4; Tue, 15 Dec 2026 09:17:44 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id B0FA96B05B6
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 09:13:09 -0500 (EST)
-Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 41EA51A04D8
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 14:13:09 +0000 (UTC)
-X-FDA: 85546409298.25.D426860
-Received: from va-1-112.ptr.blmpb.com (va-1-112.ptr.blmpb.com [209.127.230.112])
-	by imf19.hostedemail.com (Postfix) with ESMTP id 532791A001F
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 14:13:06 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=bytedance.com header.s=2212171451 header.b=agwekykJ;
-	spf=pass (imf19.hostedemail.com: domain of zhujia.zj@bytedance.com designates 209.127.230.112 as permitted sender) smtp.mailfrom=zhujia.zj@bytedance.com;
-	dmarc=pass (policy=quarantine) header.from=bytedance.com
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 669686B05C2
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 09:17:44 -0500 (EST)
+Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 6BAFE1606FD
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 14:17:43 +0000 (UTC)
+X-FDA: 85546420806.28.4C2F956
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf18.hostedemail.com (Postfix) with ESMTP id A250D1C0011
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 14:17:41 +0000 (UTC)
+Authentication-Results: imf18.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=LLfRuEkI;
+	spf=pass (imf18.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797343987;
-	b=GXaCPhItQQccqB+QVRWOajz+VLFQdft0GP+ah6zSr4y8cvobURykeJu23v/Ea3RfmzcNfc
-	l93KT01Wb+soG6R1tMB11RZesUlPFd/sHxenE0Gx390iL4ibSUaXvKZsJE9Cd+5FoiiWs4
-	wSdVG0a1UPGcHRBENfYGTz8xv3heGs4=
+	t=1797344261;
+	b=gzEfxnmmVwV4dfKIN7+z9DjUDy2zeFnfS7zkfc6lIoRWDCoQwKyK240MR7Rzwpilv9jVnM
+	YjZRIu8p8eGBE+z09iY6VTscOy+2o9xxUXCWv6gK1d732yirccOCkO0khXUG5LkNpYzT+N
+	ELaBYTKwMdJXarN2IeS3TkaGwMq+ndI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797343987;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797344261;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=UvnfpHbHC9zguuaw/EXKnR26xFs1ricX6JW+/qrcyo4=;
-	b=ETygNRlvnHQr0FV2ULlstfuL9bcKAZ2usi14oXkaTUPPTztIxyvAvUU8JCERzShOq370vz
-	Xh3aj0VQCAO1kczE2/jPfdWBKCcyTRXnI2wcsMcr1VMRPZ9FDIcNaCXGO383coDmeTeViF
-	gcKp02ifHgCqlhGnfAYCBNg+deict3E=
+	bh=iEIpjm1ae+gfud7IKyOwbAtuTGP+2qKk7WM+fssGCLo=;
+	b=h61eywQqtW7U2J5e9M5nAc205HX02oVHH0B0mAPxg9rof+4mdbt8geqrN3MLLEUu72xoDj
+	o/3X8LRSAL5dm9Hg2m+37JzOWEKaZ43PyyTo6MoA/s7gqKe9BJcmo16FfDEtYoPqj77RdB
+	wBIpao7NhhFShAy6bAVqrpLTXM0jehg=
 ARC-Authentication-Results: i=1;
-	imf19.hostedemail.com;
-	dkim=pass header.d=bytedance.com header.s=2212171451 header.b=agwekykJ;
-	spf=pass (imf19.hostedemail.com: domain of zhujia.zj@bytedance.com designates 209.127.230.112 as permitted sender) smtp.mailfrom=zhujia.zj@bytedance.com;
-	dmarc=pass (policy=quarantine) header.from=bytedance.com
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1797343978; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=UvnfpHbHC9zguuaw/EXKnR26xFs1ricX6JW+/qrcyo4=;
- b=agwekykJ7RHuAvRcGjFTzNhxzOwE9E17L9usNvNyKbX9SQovs0gK+y9j9VhUR6P7nV0nqu
- 70MkWW/wMcWkFC2CLMv+3o7VUB8uLxNJ83OFhkbHmDh43XtMkKnrO/bhqeJhoF1Pz54217
- GZ1RMI/FtUHPwDBzRBOdZ7LwV9x1IO757Te2UHdI4rcBcUkxFbWpZLj6tNQDkVgx0KxrpF
- c2hY/PCsU6dO6zU+ounP/4iQJcOi0sZk1Zrw/1qqX2Xq5GSUh75bDYo7H4CefKGRfUY/Ts
- p43bpVIeRBIVbj6cZvhn5KFcP513oNWI/sMUOg2RdKLxvaXGvfKjxSAG08MinQ==
-Subject: [PATCH v2] writeback: yield wb_switch_rwsem in process_inode_switch_wbs()
-Content-Transfer-Encoding: 7bit
-X-Original-From: Jia Zhu <zhujia.zj@bytedance.com>
-X-Lms-Return-Path: <lba+26b214ae8+bac178+kvack.org+zhujia.zj@bytedance.com>
-To: "Christian Brauner" <brauner@kernel.org>, "Jan Kara" <jack@suse.cz>, 
-	"Tejun Heo" <tj@kernel.org>, "Alexander Viro" <viro@zeniv.linux.org.uk>
-Date: Tue, 15 Dec 2026 22:12:52 +0800
-Message-Id: <20261215141252.22749-1-zhujia.zj@bytedance.com>
+	imf18.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=LLfRuEkI;
+	spf=pass (imf18.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id DDE3743C45;
+	Tue, 15 Dec 2026 14:17:40 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 565E11F01564;
+	Tue, 15 Dec 2026 14:17:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797344260;
+	bh=iEIpjm1ae+gfud7IKyOwbAtuTGP+2qKk7WM+fssGCLo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=LLfRuEkIiyz0hy117qU/RUJW1isnRbvmJoooJaTEQv9OYQCky7Y8OzPxWOUQpCnvU
+	 BOaibGDC9tbuC9pgNoAc+sjAanSgCmxPDrARZEY2LG5Vg7xTUA0fi4i6vWXORjakx3
+	 dHFhBjCPSk7+JejwT0KTpWXRNj42ghkEA824AHeZ2tUizH3WnLEQDsJdyFvkFuxBQv
+	 ilubeZUfXdiHDmlZ6y7qgdi97Com3xCpw/ZGiMVkb4h4PeLx8J7O6VjKmLNwtNWQYG
+	 DKr4xluSczPUXnUM/XTbnuixoZfFg0L0vq6ckJWKuNOwEwN7XLAt+SsIgDThfrh4z3
+	 fo5cOV6eoq7xg==
+Message-ID: <sashiko-outbox-270785@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] mm, swap: don't retry swap table allocation from
+ reclaim context
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Joshua Hahn" <joshua.hahnjy@gmail.com>, "Andrew Morton" <akpm@linux-foundation.org>
+Cc: "Chris Li" <chrisl@kernel.org>, "Kairui Song" <kasong@tencent.com>, "Kemeng
+ Shi" <shikemeng@huaweicloud.com>, "Nhat Pham" <nphamcs@gmail.com>, "Baoquan
+ He" <baoquan.he@linux.dev>, "Barry Song" <baohua@kernel.org>, "Youngjun
+ Park" <youngjun.park@lge.com>, linux-mm@kvack.org, kernel-team@meta.com
+In-Reply-To: <20261214141729.2689622-1-joshua.hahnjy@gmail.com>
+References: <20261214141729.2689622-1-joshua.hahnjy@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-From: "Jia Zhu" <zhujia.zj@bytedance.com>
-In-Reply-To: <20261214124906.60735-1-zhujia.zj@bytedance.com>
-Cc: <linux-fsdevel@vger.kernel.org>, <cgroups@vger.kernel.org>, 
-	<linux-mm@kvack.org>, <linux-kernel@vger.kernel.org>, 
-	"Jia Zhu" <zhujia.zj@bytedance.com>
-References: <20261214124906.60735-1-zhujia.zj@bytedance.com>
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
-Content-Type: text/plain; charset=UTF-8
-X-Stat-Signature: 6gxm6rdz1yb8hpufbe34gtayuwccibab
+MIME-Version: 1.0
+Date: Tue, 15 Dec 2026 14:17:39 +0000
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: A250D1C0011
 X-Rspam-User:
-X-Rspamd-Queue-Id: 532791A001F
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Stat-Signature: 4i45r8tuc7y9skdqi53w91zkskrrxw6h
+X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797343986-548724
-X-HE-Meta: U2FsdGVkX18pUcBLlpMem708AgiUi8l3/FbtWjdWC5bJXNrnwnxQxKG/cY5yt3WB5MFaoyzz4X3Dc39Pd7fLAsgxPXJR5o7ph78cAiGhFalEIcCnWquVNyWHNhiFeUu/YLRQnqjitNxFcePGCY+5LLRvoUIOiBs0oh80GB02QdY/T3a5Jpnux04QJok1beuB3GBFiBUrlTA/oczTMRaNv4P9FQsSirwhrf7tL1dmBEIyh5mOn9LRMg4hGpYErZa1QmeGTl7OGpWMdy8jx+YVOHNVTtn1coZ2Fy2mGCx5zM7p+F0/7Z3ro20ML6U5NSKJLK30Sf40sEHZ1B4wL4Zdx9ne++kb5Y2CSs8AZgH0Ld1MFuuzGzaE7z9Mpwu64ZRnrrWhasvD+DsGZhrRAQW2YfQC1uaY2G/smyBig3TrS+oIc61sLuNC6lRCYdsr0yD2MJnQhBSO3hZowj1aMtQGBihQOpQMPjnVBH1D7j5If/WQBkTK6PJaz9XbUjQ3qSkTl+u7Jb6mxRRit2v9YGMzWB4F0YxxTLxmjM6iBXa7IP1m6JiCP0HXkNPY1TMTpOy00zmNDkeu8Np3mZ0InEgB+kqNEyfty+Sc/AcLAt0+R3a2Isp3SepHDbNx5+rAXgLdhEaV8ijbnpt86Jo61sKkvWaNTqYuXvScySh7ByZaTftyEc7ACBazjaGveefaxJ+Wy0W/TD4nRNHC/CFF2doY8nflKe4BXf1vPgz4FnGxQR63giQ9CI0ET/qWJzNc5LmA42exCNsUnoElh2snFdLJn57rkHomccBfluE5/Rrnhgs/UnTt2lIJtrvW0kob+qTrHPigo8zaltH1e9FFoSmw6OMo/CIKq6Ei1e19nC0DXREoq6FBQ89RSdFKHQzN3/+IjaeiAQCjqZkEU/MNHtO0HfPlX2xNyHiGv3J1Qlw2obIn2H0cfZCwcpk9lqPBm/64XaaffJzEf5j5NcesQh/
- UWoaQFlE
- GLYyRDCal/KbmHRZ5rkD23r2Be4fmkdXn3Z/5U6X7P/gKS7tDQ9EQxcvOmorUqVc4MCqNQBaG3eUj2PAd4WIQTic74qscG5d3awv8/PPhNjCWoCJZt1SE1F4LRYWTvXXUWqAz5ZohSKIEd1x55Z3rwtYHnnxGUwV7/KRe+8g97uHTsLkGofzrzE986Qg+5y7MiTTXxSnJcOkx6+jzcH7GsCIuLyxEX18EJOMbUULaHIPHfIC1LYUSGDnk+VQa05GM4S38NMAvrWi1Vhfbe6zf0wyrTx6jlfGW+8Rbbk4H6tIW+zm4+f/JyLSo3EvlRgd6ixHHRskLcndJQGWh8R8HSLlwA/P7n8h6SfHvUDuWREAZA/hia/5FkJTzCKYJz5k0AHMXVv5MhsQT6chsPNTiyEqUXXqR1bBCMTXXCsU5LpmN/uT021uMPAsaF9XvBdASxSuz6AZAwH/oMC3PsvYqju3J7EOKthooh1vZ
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1797344261-465254
+X-HE-Meta: U2FsdGVkX1+s5nqqELnGIjFAyhFGLh7o0IDPRNH9auYehzcvcN928yZs67dJ8becM1DizvPeJZhQlz8Y/RjQC9/83yVU0qg8J3cQzrundulE0EuEJZCwEXiKCl9sDN4XgUipHIu5rG2CGLrXZvJYtgnmywBiiurEo4wT+xAIylXc+M9Z7Nw1MJf5117R32IJ1iiUP6xIBtZIxov3p53HeP3jZH17xiQaCzIZ6IwWcaLO1uc7MSoGUI1aLcp2cFOvF4h0nq67RlynGH86XYpARmyHXTa5H1G/f1GA8bUL3lu8Nl8WpUwMHKVwE8l+dnbAvRPKuNOhZNn16KcYyTmPi+lqO7LA64E8/Qm2W+eST/P8/RL1JZeLhCFNtN96wY671xkA1YpRCwtGYyg1/J71bRj4F4vXtinkRgBhpjKfHPG4j3b+8xvZbXe81qjtQR+McBCLv4bmSwgbfgONRf3HA2AwhkOKolEoUbM/xRTRnCyYj3eDt5pIVUfAygDA5Kyzjg5Kq9qnaayKj2E/DoUEaoii64/pugCvtx8uNebt/IbSFQpIquu6THWb/xcdbcd+wma8UzRpoRLkRAtWCpMogaDL5pY4ZjnqMvxulDSkoPPoPw9COiHQ5DClPaiMWAjiKiKAY7n0kpeNmNkIQn5z+1CB5MNM2RLKmLtnSJuzE1ChseDsFgibfOHGazZWfYDinK8rOC9Aftg2NcxoqCPFNSQRQq48c4bN6U+M6DOez2fuegKeDiGfp9OObNbEdeR8uDkNpJSdXK3rtXlNMEc9G0nRAnKgDiHR2Jb4z1X1Cz8m99ebWMhD0P4NW9WJ9nV9UVisrsIA4HPnkGUF0ctIG2sTodi/cCHVoK9q9B+B66eA2BFuFcDfAC3SYXUBDknCSFHLI9ABdqBrAU7ou6KA0hBD1Y9XztAbZL03qEvKQbCATbk+YmlgyEMyorJyL+mTbi6/ZC4eS1ATCWv5Tiv
+ lUZXz8WH
+ UAuelJz1iEs8KSyAyA9NGLAhlK6FGWFaUUgAntbkM3QUTZii7m/MzVr/jp8/45JbJK6g3ZW/CwMQz6R2KWKL4GTNyh1FEDFa/vdCatrs2BICCLxtVUDda+cub6h36gyxAt4uVbsYPEyuynf9TQjZgC3PxPXh59dTOWOH/Cl8t5J4SYrE3vqnpX2ly/QFyq4JFo8I5WJuV8Kp+zBhK56N5WkKBLa4C8QZ6tJ+P+j2RORpG7xH3abdmK9KT2jlxLWtXjXOhyRtv+x7IoYxAhbAN9bWK7MJy9ktvpvv8kXfw34aDH9YxAuIVcjdE3JQSaGn3z8MNgJzekPWxtJAtbR6nKar26vbkCFC2Ob+Krjp5xB3CN29KVrnx7bVRPUOU/SE74q7e7pf7Q9kPs3VCFaiAGj10mU3TaOR0WkX8bcwggkNLkuRlPaeiFosTd2usJLggSyQkButnOvWCVIwBc+sWHvAmWfqbXnHxkrYOLX6X5QXUyic1YfAgdVl+23w2qt5C0vk0VWkG9BYeBo/A7De0NXqJO4mbF8I+Wv94i2q+Zt2Uc6g1i5vMdyhJMEPD169OLfV2Uh1vwcftmlTPlPgS1HAC9iOnRrwfiERJHQlHxJ2qxdIG3BZpv/+67wyOOH2epfyFNT/x3Onx/2z7lOBQ4CtO5Cgb4GbGtuYTNzEDlJK5pQI0+1VrHOMRG7NxvXcGgOCxguf+vSeAcmCkicG1nHC8EIYKMaDFxLaUO5EjxFvjIAz9vgbqERvNHJlgKQIxc4kJzjNrYAtieKn1AAW4JcdKS/4A71uB1oLKc6ILtD8NUIMgTeU6r3Vm3XBF6wLr1maEqXV7ayaoe7xQ5Ieb23SS0wB5G6nwHJJE
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -94,109 +98,93 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-process_inode_switch_wbs() holds bdi->wb_switch_rwsem for read across an
-entire isw batch, keeping it held across mid-loop cond_resched() and any
-preemption between unlocking the wb list_locks and up_read().
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] mm: swap_cluster_populate() drops kswapd wakeups under
+  PF_MEMALLOC
+- [Low] mm: swap: missing Fixes trailer for swap_cluster_populate() bug
+  fix
+--
 
-On busy storage/container colocation and short-lived container hosts, a
-batch of up to 126 inodes with many dirty folios can be rescheduled or
-preempted repeatedly while scanning i_pages. The accumulated runqueue
-delays keep wb_switch_rwsem held for seconds, or even trigger hung-task
-warnings under heavy CPU contention, stalling sync_inodes_sb() writers,
-subsequent switch workers, and cgroup_writeback_umount().
+commit 0b9629062542401e122a1ce0703d3cc1eddb60e1
+Author: Joshua Hahn <joshua.hahnjy@gmail.com>
 
-When need_resched() is set with inodes remaining, break out of the loop,
-drop both list_locks and wb_switch_rwsem under preempt_disable(), and
-cond_resched() before reacquiring the locks for the remaining inodes.
+> mm, swap: don't retry swap table allocation from reclaim context
+>
+> When swap_cluster_populate() can't allocate a swap table atomically, it
+> drops the cluster locks and retries with GFP_KERNEL. Every caller of
+> shrink_folio_list() runs with PF_MEMALLOC set, though. In that context,
+> apart from waking kswapd, the retry can't do better than the atomic
+> attempt:
+> - Both attempts pass __GFP_HIGH | __GFP_NOMEMALLOC, so they get the same
+>   min / 2 watermark and no access to the PF_MEMALLOC reserves.
+> - __alloc_pages_slowpath() gives up before direct reclaim and compaction
+>   when PF_MEMALLOC is set, to avoid reclaim recursion.
+>
+> In theory, another task (e.g. kswapd) can free pages in the meantime,
+> which would let the second attempt succeed. But in a VM with
+> vm.defrag_mode=3D1, none of the ~160k fallback attempts under PF_MEMALLOC
+> succeeded.
+>
+> Skip the retry under PF_MEMALLOC and put the cluster back on the free
+> list, as the existing failure path does. Callers outside of reclaim are
+> left unchanged and keep the fallback.
+>
+> Previously, the futile second attempt was made without __GFP_NOWARN,
+> and at Meta this led to O(100k) warnings per day across the fleet.
+>
+> Signed-off-by: Joshua Hahn <joshua.hahnjy@gmail.com>
 
-4-vCPU KVM (PREEMPT_LAZY, 8 ms dm-delay, 8 CPU hogs, 10 ms syncfs):
+[Severity: Low]
+This fixes spurious page allocation failure warnings introduced when
+dynamic swap table allocation was added.  Should this include:
 
-                                        Before           After
-  sched_switch holding read lock            51               0
-  wb_switch_rwsem hold p99/max   4.7 / 11.4 ms    0.5 / 0.8 ms
-  sync_inodes_sb() wait p99/max   3.5 / 8.7 ms     11 / 181 us
+  Fixes: 07adc4cf1ecd ("mm, swap: implement dynamic allocation of swap tabl=
+e")
 
-Signed-off-by: Jia Zhu <zhujia.zj@bytedance.com>
----
-Changes in v2:
-- Defer wb_wakeup(), wb_put_many(), iput(), and cgroup_writeback_unpin()
-  until the full batch finishes instead of running them per chunk,
-  avoiding redundant flusher wakeups/refcnt updates and mid-batch iput()
-  blocking while I_WB_SWITCH remains set on unswitched inodes. (Sashiko)
-- Link to v1: https://lore.kernel.org/r/20261214124906.60735-1-zhujia.zj@bytedance.com
+> diff --git a/mm/swapfile.c b/mm/swapfile.c
+> index bad1e45878cc6..759bb5746aa11 100644
+> --- a/mm/swapfile.c
+> +++ b/mm/swapfile.c
 
- fs/fs-writeback.c | 33 +++++++++++++++++++--------------
- 1 file changed, 19 insertions(+), 14 deletions(-)
+[ ... ]
 
-diff --git a/fs/fs-writeback.c b/fs/fs-writeback.c
-index 15260cf2a29b0..de1ba8dbafd50 100644
---- a/fs/fs-writeback.c
-+++ b/fs/fs-writeback.c
-@@ -524,17 +524,13 @@ static void process_inode_switch_wbs(struct bdi_writeback *new_wb,
- {
- 	struct backing_dev_info *bdi = inode_to_bdi(isw->inodes[0]);
- 	struct bdi_writeback *old_wb = isw->inodes[0]->i_wb;
-+	struct inode **inodep = isw->inodes;
- 	unsigned long nr_switched = 0;
--	struct inode **inodep;
- 
- 	/*
- 	 * If @inode switches cgwb membership while sync_inodes_sb() is
- 	 * being issued, sync_inodes_sb() might miss it.  Synchronize.
--	 */
--	down_read(&bdi->wb_switch_rwsem);
--
--	inodep = isw->inodes;
--	/*
-+	 *
- 	 * By the time control reaches here, RCU grace period has passed
- 	 * since I_WB_SWITCH assertion and all wb stat update transactions
- 	 * between unlocked_inode_to_wb_begin/end() are guaranteed to be
-@@ -544,7 +540,9 @@ static void process_inode_switch_wbs(struct bdi_writeback *new_wb,
- 	 * gives us exclusion against all wb related operations on @inode
- 	 * including IO list manipulations and stat updates.
- 	 */
--relock:
-+again:
-+	down_read(&bdi->wb_switch_rwsem);
-+
- 	if (old_wb < new_wb) {
- 		spin_lock(&old_wb->list_lock);
- 		spin_lock_nested(&new_wb->list_lock, SINGLE_DEPTH_NESTING);
-@@ -558,19 +556,26 @@ static void process_inode_switch_wbs(struct bdi_writeback *new_wb,
- 		if (inode_do_switch_wbs(*inodep, old_wb, new_wb))
- 			nr_switched++;
- 		inodep++;
--		if (*inodep && need_resched()) {
--			spin_unlock(&new_wb->list_lock);
--			spin_unlock(&old_wb->list_lock);
--			cond_resched();
--			goto relock;
--		}
-+		if (*inodep && need_resched())
-+			break;
- 	}
- 
- 	wb_io_lists_depopulated(old_wb);
-+	/*
-+	 * Release wb_switch_rwsem before enabling preemption so a pending
-+	 * reschedule on spin_unlock() does not preempt us with the read lock
-+	 * still held.
-+	 */
-+	preempt_disable();
- 	spin_unlock(&new_wb->list_lock);
- 	spin_unlock(&old_wb->list_lock);
--
- 	up_read(&bdi->wb_switch_rwsem);
-+	preempt_enable();
-+
-+	if (*inodep) {
-+		cond_resched();
-+		goto again;
-+	}
- 
- 	if (nr_switched) {
- 		wb_wakeup(new_wb);
--- 
-2.39.5 (Apple Git-154)
+> @@ -591,6 +591,16 @@ swap_cluster_populate(struct swap_info_struct *si,
+>  					      __GFP_NOWARN, true))
+>  		return ci;
+> =20
+> +	/*
+> +	 * Under PF_MEMALLOC, the fallback can't reclaim and has the same
+> +	 * watermark as the atomic attempt, so it is unlikely to do better.
+> +	 */
+> +	if (current->flags & PF_MEMALLOC) {
+> +		move_cluster(si, ci, &si->free_clusters, CLUSTER_FLAG_FREE);
+> +		spin_unlock(&ci->lock);
+> +		return NULL;
+> +	}
+
+[Severity: Medium]
+Does skipping the GFP_KERNEL retry under PF_MEMALLOC drop kswapd wakeups
+during reclaim?
+
+The atomic swap_cluster_alloc_table() call omits __GFP_KSWAPD_RECLAIM, so
+previously the GFP_KERNEL fallback was what called wake_all_kswapds() in
+__alloc_pages_slowpath() before bailing out on PF_MEMALLOC.
+
+Reclaim paths such as try_to_free_mem_cgroup_pages() enter
+shrink_folio_list() with PF_MEMALLOC set without waking kswapd themselves.
+Under vm.defrag_mode=3D1, when free movable base pages stay above WMARK_HIGH
+but whole free pageblocks are exhausted, kswapd and kcompactd stay asleep.
+
+Repeated swap_cluster_populate() failures in folio_alloc_swap() then force
+THP splits (-E2BIG) or fail order-0 swapout (-ENOMEM), which can cause
+premature cgroup OOM kills despite free swap space.
+
+Passing __GFP_KSWAPD_RECLAIM (for example GFP_ATOMIC | __GFP_NOMEMALLOC |
+__GFP_NOWARN) in the atomic attempt would preserve kswapd wakeups under
+the held cluster locks.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214141729.2689=
+622-1-joshua.hahnjy@gmail.com?part=3D1
 
