@@ -1,124 +1,94 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D10E9606A31D
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 02:09:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 00D2A606A31D
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 02:14:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eFmhE53l
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KmYHSiHy
 Received: by kanga.kvack.org (Postfix)
-	id EFD4B6B05BA; Mon, 14 Dec 2026 21:09:44 -0500 (EST)
+	id 0ADAB6B05B3; Mon, 14 Dec 2026 21:14:06 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id ED3656B05BC; Mon, 14 Dec 2026 21:09:44 -0500 (EST)
+	id 086BE6B05BC; Mon, 14 Dec 2026 21:14:06 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E13D26B05BD; Mon, 14 Dec 2026 21:09:44 -0500 (EST)
+	id E912C6B05BD; Mon, 14 Dec 2026 21:14:05 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id C3DC26B05BA
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 21:09:44 -0500 (EST)
-Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 5BDCC1605C5
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 02:09:44 +0000 (UTC)
-X-FDA: 85544586288.20.462CE90
-Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
-	by imf15.hostedemail.com (Postfix) with ESMTP id 90FA3A0003
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 02:09:42 +0000 (UTC)
-Authentication-Results: imf15.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=eFmhE53l;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf15.hostedemail.com: domain of nogunix@gmail.com designates 209.85.215.171 as permitted sender) smtp.mailfrom=nogunix@gmail.com
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id C99A56B05B3
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 21:14:05 -0500 (EST)
+Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 4C4C61202AA
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 02:14:05 +0000 (UTC)
+X-FDA: 85544597250.30.447CE3C
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf08.hostedemail.com (Postfix) with ESMTP id A2F79160008
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 02:14:03 +0000 (UTC)
+Authentication-Results: imf08.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=KmYHSiHy;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf08.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797300582;
-	b=ZVu2yajX/nsiSAs/Yl6AKRX328MnuQIpfgx5y04+UEByrUTL56b8S8scndDneous8FTwPU
-	OgCovKMuWsW/Zz+799vYBkdXFT9t87SM87bZpBbmgRyabuzKDjeGQjrvhwXxyyStMYf7jJ
-	R9OXoBI6U6uKPXtDO4Pe9FPYdhACzQE=
+	t=1797300843;
+	b=sPSYCTgp9uZe2HTR3OcmRHkdhEqqBywXcjhXYXzd7xrtbS6NctzuNkMyUVbND9Fv+f4K4x
+	e3mzktay6p2pKMUvqfGSL/YKbi0ULqe5KZXRxDPb566zi5F1Flan3PF7yEeuCUNQqJ2kiY
+	K01SxFqlXU0/o9jYK+zV4EwsVaq6VAU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797300582;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797300843;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=aiTRr6rVv3oOyhJqMSj+EAVDYJliSAn0rTB+k3ghdQI=;
-	b=2VFinE1N6rR7K6cHA9pvp59y3lcEE5Rh+neQV+3YpOtOGT21x3uRy/V0MbongvQ+npg8AM
-	NNBI8H1cwn6BptX6SoWADiSJC5YfaiaoJKmcrSJz/78zaAY2HQO9anvpmg9gk3COkUiAuG
-	YmwASO2n69HqdvWwIO0ZXE62uo028Js=
+	bh=U4b5SZleOuV1zmZsU3nJ72ZDU0l5rna8X+PyTMKB+lQ=;
+	b=jsS8YHHLm8ymnyyycWMNm7pJlT2tvZIUGlOT9KpuPY1n0zaw7Jtkqo1eEEnR3nOvfO6CvJ
+	jg6JmiA6AH4R5rOJMaQ11nkcKji/R33rXLRN9hpvkSMCmYUjNf0ogEOAY5sjSmt9zRU/El
+	Rl+QjPnaSW1ROcqRRsoYnzLhzZJdVAc=
 ARC-Authentication-Results: i=1;
-	imf15.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=eFmhE53l;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf15.hostedemail.com: domain of nogunix@gmail.com designates 209.85.215.171 as permitted sender) smtp.mailfrom=nogunix@gmail.com
-Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-ce3c73bb1c3so5095a12.2
-        for <linux-mm@kvack.org>; Mon, 14 Dec 2026 18:09:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797300581; x=1797905381; darn=kvack.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=aiTRr6rVv3oOyhJqMSj+EAVDYJliSAn0rTB+k3ghdQI=;
-        b=eFmhE53lmz6Y2vRLhx3Xk8lJCnozAKdQ68y1x+J5jAb/6M6WWsvdX/q16EWt/bKYUU
-         nMM/XdV0iDErhBBCkXHad63HQWZhOTLM8Rka/RuHejI17OOJaUV7KRuPwlFMeHtXsMSr
-         MUQ4ltf+5iEUDspbkkMsZOacIjhVarf3Fh79Ns2pJm/sr2Pgfoy9/I/VwMchNZYWEFQ+
-         nMKh8L1Ss+oGA6H/vldtvQSyTW0UflifawfQOotUWtZKj2kdVyeLAON0CCvJgK7ci4WE
-         sY9Lg0GknWUv4dZf4AyLB2ZbVXdUYb+8exzl4bwOCrsj5eVo2uXpRQxj5wzfgSO+Fe1/
-         HFHA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797300581; x=1797905381;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=aiTRr6rVv3oOyhJqMSj+EAVDYJliSAn0rTB+k3ghdQI=;
-        b=lDRofr3J+U7oKfQt6SwJu7cvq8kaPG1t/E0B4ihKlNl7RDP9gsF/iF/y9DcU1pwfoc
-         2OpDSWwf5nrajJumwzNQItdxqJk4TV1TdJQwZnqwv0qDX8+YSpWBw7uQ59Eg+hEy5s3J
-         fbn5e/xvwgzn6CjCnNGlS45mNMCbjFfj4wbxHfOCuQF233z4+JHMjYJhPAUNcRBSATi4
-         +PMiqvXafy60P+pWXtuwf2yYS6EobTE7MjkfT/QFPEipAN64iQsrxEfD+jdDueM6xiac
-         T1Xj5LU8dSmkpGiswZPMVz3I2Ku14Tq+sqRn+tgbD32yheo32PIEN2tcm2SDhjzXNffa
-         OiQg==
-X-Forwarded-Encrypted: i=1; AL+hErH/Zu3SbPAPABMh9ANXjce91gXVfQmdl/R02kVOF+O977RvBI9fZcWkHZyOjmbwDPWR/2FoluSKYw==@kvack.org
-X-Gm-Message-State: AB4q+uFNkAvsxfu/oNE/hCjb/KKIHUojeOzsevWC1BuK/gAB2Yqo9XtW
-	MJeh+sEfEIMBlaImEw5g+nYb3p65A4/6UTC+hrP9pPtgV4LaINVfGNnW
-X-Gm-Gg: AZFdTZf6CBAdD2sn8WDtXHM0YcugyFt1BsUvc1q/9DIwhlehfQNK/GQ7ufnnfZ21PV3
-	m457EkcG5U3bS3VaedBRrZi3Mo8sHX/0t5ce7iLKjKIabtEjRvK/OZPb3nlXGerYfrKElrT2Nxi
-	w1IT+P4KwPSaG02UtrRx6tAyDCt1VK45EeWX/leUGUd5PQ4ycto5/rJ9BhFmBzz74u7dFbeuj5c
-	5Ymdl7LTzrSjqmNWV6f9lNDuPRA3QQjL7uo63YFMqZPWr2Cg9IN92TYXeQeROjzRSYLgArrQ11g
-	27CbZAATDZ3/OD5jiuU3u9xVDg2aJdknd508npQ6/LZfOhBB1f8cQBUI+KOWvZiHeB4kjZY0lMm
-	Z4i9D78JAh4NyGoY/ucQ25YfZbHrkomd4wQy5tQG6PUfBDIy2043AC2NfDzRW/pOgZpRCXdx0WN
-	V2HtCxE8DtwCG5aM+UWPF8YqwE5P/rZIhw3IQc3lbFYUoUvq5NqdsxRym8+SHXF8QIjJRn2rawI
-	tkoDstgsXvlHg7cr26PiSHX0F14i9H3biNZxgC1prT+RTxbkLbWlFYqWTFni3jOKg8r798PDxmw
-	1ctVPVmhIypz4trxsnowO7yZxlEw
-X-Received: by 2002:a05:6a00:7692:b0:8e6:5947:6df5 with SMTP id d2e1a72fcca58-8ef4dbb461emr770121b3a.2.1797300580377;
-        Mon, 14 Dec 2026 18:09:40 -0800 (PST)
-Received: from elitemini ([2400:4050:d860:9700:75bf:9e2e:8ac9:3001])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7970363csm206882b3a.10.2026.12.14.18.09.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 18:09:39 -0800 (PST)
-Date: Tue, 15 Dec 2026 11:09:35 +0900
-From: Masaharu Noguchi <nogunix@gmail.com>
-To: Yosry Ahmed <yosry@kernel.org>
-Cc: Johannes Weiner <hannes@cmpxchg.org>, Nhat Pham <nphamcs@gmail.com>, 
-	Chengming Zhou <chengming.zhou@linux.dev>, Andrew Morton <akpm@linux-foundation.org>, 
-	Jianyue Wu <wujianyue000@gmail.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	syzbot+8c0d16449ca24f4c9d82@syzkaller.appspotmail.com, Kairui Song <ryncsn@gmail.com>, 
-	Shakeel Butt <shakeel.butt@linux.dev>
-Subject: Re: [PATCH v3] mm/zswap: make zswap_pools xarray lock IRQ-safe
-Message-ID: <ayCfpdLcUZ6T8eId@elitemini>
-References: <20261213-zswap-pools-xa-irq-v3-1-ae34b0074e4f@gmail.com>
- <CAO9r8zPop5S72P5oz1dtBB91bHadxcnY8Un2Dfq02pqkEg1GHQ@mail.gmail.com>
+	imf08.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=KmYHSiHy;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf08.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 7FA81406D8;
+	Tue, 15 Dec 2026 02:14:02 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BBFC1F01564;
+	Tue, 15 Dec 2026 02:14:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797300842;
+	bh=U4b5SZleOuV1zmZsU3nJ72ZDU0l5rna8X+PyTMKB+lQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=KmYHSiHy9qfyR/KGrE28koK4AsIgCkeONm0+Fv1LDtd8TwLLkNdqYooBS7Y1B+BaB
+	 0k528aeL9OQmewyYJSDOwNhg/d+6IH3Kb6bqSdwIGSWI47m9lwZBGfXREAv3HMasyG
+	 ydfTWZGUjrMCDWmKrgPqXJxOU0rbj+LOW9g4Ha8DdzIRKOCD/UnkhxoPc3Ndk4kKQY
+	 GhiIHhrhKqkMXDikXEYeR7Bp4rcaNztsG2rqTMonzlNsY56eV8F77BuyDtshs15QbP
+	 3dxlwuz6P+ohHU8i311waoXzuXAOQplc5nYlCgUWW7L3xdKMvO5jEhSNrcvLN6COVH
+	 RWMaA4J06xbog==
+Message-ID: <sashiko-outbox-269815@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/1] mm/early_ioremap: remove unnecessary KERN_WARNING
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?QWRyaWFuIEh1YW5nIChMZW5vdm8p?= <adrianhuang0701@gmail.com>, "Andrew
+ Morton" <akpm@linux-foundation.org>
+Cc: "David Hildenbrand" <david@kernel.org>, "Liam R . Howlett" <liam@infradead.org>, "Vlastimil
+ Babka" <vbabka@kernel.org>, "Mike Rapoport" <rppt@kernel.org>, "Michal
+ Hocko" <mhocko@suse.com>, linux-mm@kvack.org, ahuang12@lenovo.com
+In-Reply-To: <20261214021320.315-1-adrianhuang0701@gmail.com>
+References: <20261214021320.315-1-adrianhuang0701@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAO9r8zPop5S72P5oz1dtBB91bHadxcnY8Un2Dfq02pqkEg1GHQ@mail.gmail.com>
-X-Stat-Signature: 5pxa4c19of9peyuo3dok9c3yncag5yu4
-X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+Date: Tue, 15 Dec 2026 02:14:01 +0000
+X-Stat-Signature: gnshhetxuu7uskwaexn7q9x3syuahw6c
+X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Rspamd-Queue-Id: 90FA3A0003
+X-Rspamd-Queue-Id: A2F79160008
 X-Rspamd-Server: rspam07
-X-HE-Tag: 1797300582-263144
-X-HE-Meta: U2FsdGVkX1/tEs2x0EZf3h2Dp8KPfzYQt3OfzDkdN1SGFdvo2bpKcwrKT5/MV/T6dLVWj3bN1Twh8/7FB266s3N9m1Gsq05+dm1fzniqxvCEkW5Bf3FfmExbmWseIYJclmTrV/IWxElC9RT0gYIalor1oJlzotXKqImjN7kEFG3e/2A1fc7af5UPUriYwjMAEFkrA+VJ7NgKyC10meE3gvyF0WUDyGX96v9MaI55XuibiIhujAldNRxPFMg5vbD9O3mlBayej7+Z4qsNa52SN7kGyQ2DcOUEo8W5NENRnBTBPQNhyla5ZP8ilf9lMVlMtnSwJOfGweXK1lenLaNl5bxa++49Vsq81Qyf8Yr5JZetvpGgfXvlRaIkv2MY1ek/FpAmypLoJ4jC2VIQWLzB5cBLYFy7zCH76BxXXDx3JZ/kXg789LondtobA59ncD8CA0gWb73OjFsgNEoeCv4UlXUxjyhUWjmQkzQ2EAJvjIO/0trnc3gVrU7ZbeTf2r4KqZbOuTISOt2oOXhCKjbu0qHp2LCIwaqFaKLu+0GyUiTwMZ3VKA+Sa5/sEIx6DEdE00/zRhzrhXm5Htgfmf6F3bGCV1IMzjK7xUThdSDmg+LQfPytwwiMsXXdpKElEcebP+eUYsGmkj3/12ePEG+TMsY6vMZqXOtvSHnzUUUJ4V7Tn8liTpOfoYAuK4lKE1axlyMTHMMnyZJc4mdRFON7objWYAPn+1ewSFxpvX1RF+qGSMU9qLfdrFHDUMFyzkz88amjfRCFCM/nxrbyBLtnPRExfwmVufOx+wWldGOLw0lVcmyMrSCwAoGmzzms0lp5SxEpAB49n2M8z78Jrne21VFCmK1Laxy+KhtLiHI7W4AkRNaEWmsY4U9Z1iuR2jkxC2ON0aASljeVUryBhCiS4Z4BBOKhr3WgLz0wFQ39WL7Um6M+vW/7K+RY/LByyRORY6rQcGW66XyP5RGtZ5p
- snZvCSey
- vBockMEB6XFh638f/C7sAF8+QkPIE1GnvR10uaXVGicfk58vnpFJ8rFRAKoYoqeKhYc8gT6x8zcYi68sMwxoHlCmSZEUj+QKQCM/o285EYbCY3X1+io58pAIo6qAkQgUNssldYy+0Yek7BOLDjttZPpBHJXekzt27k/zMiuCXGeq6K+9qm8smWYLfjWLcoTo85YLnWnFVMyI/P6WgTWwSB20X26wWkba+B7J/ZFBfRhwyvTNfOSE+hQtEBBdsHKGrEL40e2ePHQIA9xrTUU4oXCpiJyp9tZMCW0Dv1F2ZWGVFeLsJIi6A/oGV3Pxq56VZsrBbe9vwdJQ29xUbf52itHVQbmIc4mUFzF09wCVNATgRbrgzbBWUTx4/D+i/RaWNpI9B27QYlsHYXyD/mq2F1PCo7WDH1rYmwL4U87m7CjF7Y2ibGAEjt6UXb6Nj9QcafoXNBZ1fKKppxqSI3G9BfyecrBVgVXbjy8ft3e1tng2Purd0n1GVTEwJM/xfRDb4v+4OBf/Q0OFOQ0ShlZaVAiqiV4gQeYPLNtwvIiQuPFrsJn+Wr+8WNX83iDklRX48E/YpesyoclpHadsae1hrvU1MsqI/gHx2h5LizdjzkZRpn0FAQScHCAESuWy+KxXW9gRkTMMNFnePFqVUeTolW1uONRDnwz/uiAEw+i47jkF7AhRLXyDbgBk6jIBB7GIXFlJ2mHA+a8t3sheDpEnpn1OeWd7RhX+AZXAhJH84xQyWZd7NsDCUbOyYLR8cXofCHwp6rAfAmmiv/sqGBvkTz35i9qrnTFVJw8YFyEwLkP91MYwRmCZhDPl6GdxOw0bCwV6QngMLvUW/dM66PK/wTrQH9hPoNtTCk545HjmbQTMIoIje5TVfi6wbyg==
+X-HE-Tag: 1797300843-934605
+X-HE-Meta: U2FsdGVkX1/Qx+gv7DNjYwAc0M8Gr6U2FCrOXCN/y19q30sCuMWiVEBVN1TA09ZF5rkN57ouOh8pZYOpRjjJBdICwlTOMBmTvExis/R+uG2SWL5KF5PZ0DzGZX0kGPRsQcjPiYerkcX9KSbgfZSJPPcLZLmVHsBvUcf3tQ+t0FHthMvtE3/kxBEbdkC6xVwBJcjpGvzPwh8bq6SRyaOI6xIzGF1f1vvWB6+oCqfpmK8t5IPQ1iERaBjHfIOUH8hR5OmUwlY3xz/LVenK4q8BMyDBMG+6y/WjJ+zNt/AXEqs8CxPFSlYsmJIyJENlB5pgFMM4SIuAKLv/xNrTwPHxXodFDUjkK15q7PlpyqnXvuOPAim1rJMr15+1YgxM3ZQD1A4uuZ776m7R7s62XZJ/dDwEPYF2VmDXqzhaYm9Mm3ZP9RMhp/3NZTUU/Yv+ixL2O1yTnwLQX2MlSYbzSupy32Ro04QXCH0JZViHm0UQRSfPtCzceumnmICmo+SAw2W8dHu4YcBXnNRX1Tw7w/67jj8UbdKYKgMDi2cgK9254/9SPvdPHNYaUb0wbgE30+KjuG1mgUMlN24tdGgvMQ4CNOD4S9OoMVi1ksNdLCKtq4wgwGESd+o05YRvSFDyWGuD0z9jYyptiIBL1n3IA/HOnyHEBoACUctoctB018sI7BYeFdTnuAXdJUwGAzcJJHa/+f0TZW/ulv/AP/tXJTpS1PMpJ+Qj2I8Wk7CK8h7CpoQZmwK3O3wPWy/y6Z8/viIcnvjyp8AHsZkqJdTsW38pYx7b9ROx49r9ZGu+/EPiDzyej/MOl7XXzZ465Fmn/MRNDybHGSmHVsq5ra3lzXhQrSV4GS8usffBmkeNx1utioNu/NNOrXKJL/jPJ5mcc697LtJ3TePYBGipxTGQ+642RzYpFgFLX8ba0/UvNfDkzulULLFmq0YqIha+aSFI0YBjwpE+x0PACamZclRmG0u
+ e7Oa/QUk
+ ffw9QEQZXeocoydAf6ysM73bQLMhdesEpcRD9l9xI6IMtmM4/rqOsZCFuGz9tKmewDAZEe8UokxuSmzATX2rcd0dJdJ06PpECc7n+Mb+VJjMZVk9uJ7/hWmCZpoU98Upf2OOQUgRti0O2Q+TTf05g6ngigvJWEtJIIznErgmS7xX9M9/pipJbz9AY0SiuydW7PocQurfKfgBfTCAoYjF7bJQQHKqVDAzsbbJc0PxecQZMWiPeEQ1IIZAzyxkcEE6YAYzswH+aV0x2LqLY/fbCXXPiXpXIiQ6sDxY1N38zfGcvyq855r//bMtPbd5xQxavMoNvacIhnTOAMgKe/vrQGyOX6W1VWJ09BfT/psfiunUyVPQiONgW63FkT4eXkP4q/64y/Coc9njYbapdo7JxoUgJCcBgW5bn0+slNuQ0ArufS6mnRg/Atq9wkhJY1+kKXHBF1x3YzHqVfpjEM0zbAZiNOoeqLnAWSd5tafLZEe94V3h+0j04mhg7lJS+BYWDPODZHhzlNvFxmrwMQZec4TDG1UX/Ry2f5aQ6vyS6PztgonUPv6XKG/ozTChOB8VE8tQlIsCpuBuq9OnqDo+7u+XSCBklyzwCJCe4Kfs8nj5Adqjg4UCg5+mKdUecKV+iRzB3VYaQlKcmC/CX5pvFYYw63MEKJ1PTDL1LetIUqoksr/x1O2fXUStSXguV+kDuL65Jh0Z4LR04UTQeiao5hcV0foUt9UQmS3420vjEWvXUuAhyQux1U6/LrkYjJz4riAVYygNVr14x29ZPUawDRaUbGyIhqjl21IwKnapjBNA2Onz4EKU2GfsVjtiz4HS0CzBIUem8V98CQYHWJoOrJ1uDVBd3gXZFl3eR
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -127,28 +97,48 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 14, 2026 at 07:51:45AM -0800, Yosry Ahmed wrote:
-> Please do not send too many versions in close succession, especially
-> to just enable the changelog. It's fine to note that the changelog
-> needs to be updated in the next version but not send it right away.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] mm: check_early_ioremap_leak() WARN() loses KERN_WARNING log
+  level
+--
 
-Got it, sorry for the rapid resends. I'll avoid resending for minor
-changelog/trailer fixes and just note them on the thread instead.
+commit c9d9b751ff43478bc7ac322ecb2a5272b5f6429a
+Author: Adrian Huang (Lenovo) <adrianhuang0701@gmail.com>
 
-> Yeah I think it's possible for this scenario to happen, although it's
-> not very common to have multiple pools at runtime which is the only
-> way this can happen AFAICT. We can fix it as suggested in this patch
-> by disabling IRQs when accessing the zswap pools xarray, but I worry
-> about having IRQs disabled when zswap_invalidate() is called. That's a
-> lot of work to do with IRQs off and I am not sure if it's actually
-> required.
-> 
-> (Adding Kairui and Shakeel)
-> 
-> Does __remove_mapping() actually need to use
-> swap_cluster_get_and_lock_irq() to begin with? Or is it just
-> __memcg1_swapout() for the swapcache folios?
+mm/early_ioremap: remove unnecessary KERN_WARNING
 
-I'll wait for Kairui and Shakeel's input on __remove_mapping().
-Thanks for the review.
+This patch removes the KERN_WARNING prefix from the WARN() call in
+check_early_ioremap_leak().
+
+> diff --git a/mm/early_ioremap.c b/mm/early_ioremap.c
+> index 6215b90dfef3b..70d63b7a0c18b 100644
+> --- a/mm/early_ioremap.c
+> +++ b/mm/early_ioremap.c
+> @@ -99,7 +99,7 @@ static int __init check_early_ioremap_leak(void)
+>  		if (prev_map[i])
+>  			count++;
+> =20
+> -	if (WARN(count, KERN_WARNING
+> +	if (WARN(count,
+>  		 "Debug warning: early ioremap leak of %d areas detected.\n"
+>  		 "please boot with early_ioremap_debug and report the dmesg.\n",
+>  		 count))
+
+[Severity: Low]
+Does removing KERN_WARNING here drop the warning log level on this message?
+
+WARN() prints its banner with pr_warn(), but passes the caller's format
+string directly to vprintk() via __warn_printk(), __warn(), or
+__warn_printf() without prepending KERN_WARNING.  Without an explicit
+prefix, vprintk_store() falls back to default_message_loglevel.
+
+On kernels built with CONFIG_MESSAGE_LOGLEVEL_DEFAULT higher than 4, the
+leak message is emitted below warning priority and can be filtered from
+consoles or warning-level log monitors.  If matching unprefixed WARN()
+callers is intentional, the commit message should describe that change.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214021320.315-=
+1-adrianhuang0701@gmail.com?part=3D1
 
