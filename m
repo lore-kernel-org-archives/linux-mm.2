@@ -1,93 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EEDE460A263E
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 21:54:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 78AF7606A33E
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 21:54:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Vs8BXK9N
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=G2sIQZbi
 Received: by kanga.kvack.org (Postfix)
-	id E8E4F6B05B4; Tue, 15 Dec 2026 16:54:16 -0500 (EST)
+	id 64FCF6B05B1; Tue, 15 Dec 2026 16:54:16 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E64AC6B05B6; Tue, 15 Dec 2026 16:54:16 -0500 (EST)
+	id 600EC6B05B4; Tue, 15 Dec 2026 16:54:16 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D542A6B05B5; Tue, 15 Dec 2026 16:54:16 -0500 (EST)
+	id 4CFDC6B05B5; Tue, 15 Dec 2026 16:54:16 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 46D9A6B05B3
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 16:54:16 -0500 (EST)
-Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id AC5F1A84DB
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 21:54:15 +0000 (UTC)
-X-FDA: 85547571270.07.EFA702C
-Received: from mail-ot1-f72.google.com (mail-ot1-f72.google.com [209.85.210.72])
-	by imf29.hostedemail.com (Postfix) with ESMTP id F29E1120012
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id A4D556B05B1
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 16:54:15 -0500 (EST)
+Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 42B191A01F8
 	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 21:54:13 +0000 (UTC)
-Authentication-Results: imf29.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=Vs8BXK9N;
-	spf=pass (imf29.hostedemail.com: domain of 3BLchawgKCFk4D1KC13B7FF7C5.3FDC9ELO-DDBM13B.FI7@flex--dmatlack.bounces.google.com designates 209.85.210.72 as permitted sender) smtp.mailfrom=3BLchawgKCFk4D1KC13B7FF7C5.3FDC9ELO-DDBM13B.FI7@flex--dmatlack.bounces.google.com;
-	dmarc=pass (policy=reject) header.from=google.com
+X-FDA: 85547571186.05.0F5688D
+Received: from mail-oo1-f70.google.com (mail-oo1-f70.google.com [209.85.161.70])
+	by imf11.hostedemail.com (Postfix) with ESMTP id 8B34D40009
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 21:54:11 +0000 (UTC)
+Authentication-Results: imf11.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=G2sIQZbi;
+	dmarc=pass (policy=reject) header.from=google.com;
+	spf=pass (imf11.hostedemail.com: domain of 3ArchawgKCFc2BzIAz195DD5A3.1DBA7CJM-BB9Kz19.DG5@flex--dmatlack.bounces.google.com designates 209.85.161.70 as permitted sender) smtp.mailfrom=3ArchawgKCFc2BzIAz195DD5A3.1DBA7CJM-BB9Kz19.DG5@flex--dmatlack.bounces.google.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797371654;
-	b=cp6C8zTtH18lIjKL99vzHIDsZNswBNjXKTAoF6dFf6CIp2UA+I5xt9fcDAiR0o08KtXmo4
-	d87ZZ1orSBWktdjtFbs5nDgzxeABBoO7+ktZsawLxsOhIFljL3wknewVTi5SQORqyqu1MX
-	0ofVHmlIsf5bkrqd6fRE5Fu2YaY4rNA=
+	t=1797371651;
+	b=jFgn2lkR9X+GNlk+DbzRiE3clkHPjwSIXl8YEBgCX7DJINNQ4FhXDKa+A9VlAGwGCqxcwJ
+	9MwBefWdEesYxfoq6/Wd6OqsOGAgdaFnwd+vK4L2NRaYxnoJfl5Mlv3I/8Bi55oFiamf2u
+	8MO+fj3H9TeqFc9MB/72DhoduZf1hIo=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797371654;
+	s=arc-20220608; t=1797371651;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=3YBgAP+ZRAu+6ihCPkk9KpDiY5NgcqvUZlpXHYuwyj8=;
-	b=OJxszq5H/5gATnoq5LdfwPz+TRjg/nSGMtn1vQfOhyz58YnLbfV30PfGuAgxtoqsTxP5hK
-	L+AD5FPrfLgRAQcU6yPXTr5Bb6QZWSlCiQvxDmqaKFNaRDDtoxu+JA1TVZc0g33jgo/ojm
-	8HvQG971Fki84Soco7Dwq1hlfVVjSE0=
+	bh=HzB1MlExyyoIIzqB50wBJtT+HkznVWyviqycl5BI1KY=;
+	b=0EljqQMLO7gT/4BcEkQ6Nzq0XSI2eRMl9P76BVJMmilR15LNwCm7RDsVkbGbfptE9bX23o
+	DdmI84KJreqCUlpQl0R/ym9qkOTYzAFq1VA5aWfd0KXAvsCoWfZ+GS1a6l9dUelyQh0yFz
+	G5d/xlIX7NlX3PP8gPfg+ZjkXWOADfA=
 ARC-Authentication-Results: i=1;
-	imf29.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=Vs8BXK9N;
-	spf=pass (imf29.hostedemail.com: domain of 3BLchawgKCFk4D1KC13B7FF7C5.3FDC9ELO-DDBM13B.FI7@flex--dmatlack.bounces.google.com designates 209.85.210.72 as permitted sender) smtp.mailfrom=3BLchawgKCFk4D1KC13B7FF7C5.3FDC9ELO-DDBM13B.FI7@flex--dmatlack.bounces.google.com;
-	dmarc=pass (policy=reject) header.from=google.com
-Received: by mail-ot1-f72.google.com with SMTP id 46e09a7af769-8649a867ecdso1413006a34.2
-        for <linux-mm@kvack.org>; Tue, 15 Dec 2026 13:54:13 -0800 (PST)
+	imf11.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=G2sIQZbi;
+	dmarc=pass (policy=reject) header.from=google.com;
+	spf=pass (imf11.hostedemail.com: domain of 3ArchawgKCFc2BzIAz195DD5A3.1DBA7CJM-BB9Kz19.DG5@flex--dmatlack.bounces.google.com designates 209.85.161.70 as permitted sender) smtp.mailfrom=3ArchawgKCFc2BzIAz195DD5A3.1DBA7CJM-BB9Kz19.DG5@flex--dmatlack.bounces.google.com
+Received: by mail-oo1-f70.google.com with SMTP id 006d021491bc7-71f0c240aeeso249101eaf.2
+        for <linux-mm@kvack.org>; Tue, 15 Dec 2026 13:54:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797371653; x=1797976453; darn=kvack.org;
+        d=google.com; s=20260707; t=1797371650; x=1797976450; darn=kvack.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=3YBgAP+ZRAu+6ihCPkk9KpDiY5NgcqvUZlpXHYuwyj8=;
-        b=Vs8BXK9N89h4dmmD1m85xnJVdRA4dm2HOjcnsIvvXbVsGvDvmH6ICu6LBmAv7P4AWy
-         3nmJqvdwusCYv7fE7iN6LyZ0xlTR2N+1F02x49eHXtg/rzFFAW1ga5SiU9y0sUgp0btw
-         4Lk5YqGLT+4dmbTEoKzxn9AC8oO8U9Z6HjfYk8U1finsSSQyE0BYVD5y39Ac6DZVqCKC
-         7AwJOax6zN+9X4Th9GgqwM1JpbTuhBZKwqRs1HYGoKrv+5JG9X2nM7Bdh7i2PnYbxhzq
-         e9CimXJRPlvT48SzBmSyZBUzYtU7bg0It3iRxiiTIAHU2Vp8XVerII4s394GCz683twC
-         OJ1w==
+        bh=HzB1MlExyyoIIzqB50wBJtT+HkznVWyviqycl5BI1KY=;
+        b=G2sIQZbiNSeXPDtgIXUxZy1OarqDli740mSiurzpdBgUAQbyelJj7q4UfplA9zXIu1
+         8UQ4gmDndJ+gvfukDJgplbMSsFNywUBrYakIy2vUudw2uJr6pYnoVswN+jTkepsiUyVK
+         y2Ky84FHWgG/eydsZiAT5H7rLuf8HdptUIiILLMmX54jOmUD60nBBheXzzWJCziV7yFi
+         2jOQ1GwoPAudmA3HDye63TaX8CLDLfbhbtPsgrry2sjYwOlu21SErtAWk5Ck8jaaLIav
+         /vJomOjKd7+BGvHLOHJ+sthM97TDt2qs/g0c/gN3T7ClMlA8w0k9KiQlHefBhqB33QTW
+         DE+A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797371653; x=1797976453;
+        d=1e100.net; s=20260707; t=1797371650; x=1797976450;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=3YBgAP+ZRAu+6ihCPkk9KpDiY5NgcqvUZlpXHYuwyj8=;
-        b=J/mvCtgHyurlmVM+BbkJM6yERk9stGWJIiEJKUDMpS9ARl6ZCV4uWpmddkZsv6QjBm
-         T9OWKO649u1vmABx89oAXivae2zKJlZIsU9hlBbVBASI3DvT4vLy2H1S2Dgvb4t+pIgY
-         eI3+g6Ta/VKVEwzTjGHTC4iobgTKExhrAiyAqBghvyAa6Le2hnxNCYeFJ8YH2qFWw72H
-         74P/UBf8sC2z8GIwwqD9NHxKZj00lx2wCk8jYyfxs8yypMqqT4wVh0i90eBAYrAQpIal
-         hh/V7+EdpEo5UpCTFubSQzP1c52bCySd6Bv59l903k3kI8XGX4M6EK6YYXWrnGCBUD0u
-         CX/w==
-X-Forwarded-Encrypted: i=1; AL+hErEvZhE0jtCmVNr3J975IPdC2Dx0m0uYsOJVu2qzjRIApNBDFVvxRaytJRxiK6mLapZNWOIMcvz+1g==@kvack.org
-X-Gm-Message-State: AB4q+uEtoby8hIvh0l0Krg/1pI64QnVLdu+Gh8hS4KqiZ1GJYs+zk+Ez
-	s1w+a/URnh4XfUfaxpOiVpDBO1hEn8edGbkK5aqQNay3lzK/2vtWruJlWmXHjg0X4ANeNfHJF6H
-	cYfsudTfeuhUrlQ==
-X-Received: from ilax3.prod.google.com ([2002:a92:d303:0:b0:552:f0ad:7d64])
+        bh=HzB1MlExyyoIIzqB50wBJtT+HkznVWyviqycl5BI1KY=;
+        b=VDL1vzvaQ0PmfwD879bIS3HkELtVc5u6ydZiWdRLIHEZZ7E/nBBAhX2CvuUS87Px8c
+         D5Z+7lV1ka0DIZ9FtxGRpHf630fDSWN7NTgJEYUMRR0P/flQB3lp8SBf1qgVmpIjqR3u
+         iqssx8YcR3QXDGObG/jLpIzT4tMXY6COAemtOlQIOQpzClLeTqHBMZbTUG+rPl7XCpH0
+         kF+0adsdyrbuwWcd6zOpGhId3bINlmHREGjlP0YzZ9EnDrz+obHq0PmOgcDpNibojmOI
+         tccuZly71i3F85qbxIKMym4cWTOlixHwIvKVK4jXK9jhTPgizfD3PvU69BIcQNhym2qE
+         FAhQ==
+X-Forwarded-Encrypted: i=1; AL+hErHHdmplndSOMeq4Zp894Xg6K2ax48yZ5KdK/1illb+6u/uYG+2DC5lPOQ/2wt3JwkXundOcNLJIDg==@kvack.org
+X-Gm-Message-State: AB4q+uH+x0uIBiWHCryNlSEGnjiT0ZUG6faKl1qP0m4cqbhawov/XAON
+	Kpbld0XhL38omQOk7JYhc5fSBdGcwH/k9kdJ675w/z3GgoBdU6R+o2++zMrv703/IZdiW95wV/F
+	SfA9wZv728AlqWA==
+X-Received: from ilei19-n2.prod.google.com ([2002:a05:6e02:61d3:20b0:54f:e2c8:e431])
  (user=dmatlack job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6820:81c9:b0:71a:fb4b:a99b with SMTP id 006d021491bc7-71ff0434898mr86984eaf.45.1797371652564;
- Tue, 15 Dec 2026 13:54:12 -0800 (PST)
-Date: Tue, 15 Dec 2026 21:53:49 +0000
+ 2002:a05:6820:c753:b0:71a:fb34:af74 with SMTP id 006d021491bc7-71ff1f25680mr75221eaf.27.1797371650438;
+ Tue, 15 Dec 2026 13:54:10 -0800 (PST)
+Date: Tue, 15 Dec 2026 21:53:47 +0000
 In-Reply-To: <20261215215406.985352-1-dmatlack@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261215215406.985352-1-dmatlack@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261215215406.985352-4-dmatlack@google.com>
-Subject: [PATCH v3 03/20] drm/amd/pm: Use pci_saved_config_get_dword() to
- restore config space
+Message-ID: <20261215215406.985352-2-dmatlack@google.com>
+Subject: [PATCH v3 01/20] scsi: stex: Don't use pci_dev.saved_config_space as
+ a scratch buffer
 From: David Matlack <dmatlack@google.com>
 To: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
 	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
@@ -106,19 +106,19 @@ Cc: Alexander Graf <graf@amazon.com>, Alex Deucher <alexander.deucher@amd.com>,
 	Shuah Khan <skhan@linuxfoundation.org>, Simona Vetter <simona@ffwll.ch>, 
 	Sourabh Jain <sourabhjain@linux.ibm.com>, Vipin Sharma <vipinsh@google.com>
 Content-Type: text/plain; charset="UTF-8"
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: F29E1120012
-X-Rspam-User:
-X-Stat-Signature: pccrasbh1jd7hegpmtez37ah5b9qjfgs
+X-Stat-Signature: 1f58j58ig3qboag9b1h4cj85cni8w6rs
 X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
+	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=unavailable
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797371653-895211
-X-HE-Meta: U2FsdGVkX1+tUwQUF9U1jhVLVcBKfK7EhvtMrPQNo7ZCoXL9BfvGIkW3RNNQdw+QSjGgGdkDBN80tEFq28sn5Abxp4m1GxoOIz0+TBXSm7z5osJpwpyYtFaDuR1b6uvyX/5GAfNgWokXfmn5cHioX94IzUfZw1irU3GvwgfyfaBoj4APE9GOv4EzHhxoRUxGZhkpAyEFIcSX29l3Qbmdx4+sCEXK0GTL5Pt+z/jaBt1nO3wr7ATYun/G+eY5qcrZ1Kci5Z/p/YLqJ2HHRfg+E6meslkfYrBecce5pAiQuRz/8drMco2nq8evMjCjbZ5K8pBCyIaNyAbsyTSog20XUrlMseyZkQexIgQf1lZfHai/IfSusTXXln2GAPtVtVcFLoKa9p2LNghQPQNUou0Fjm2MM6PHva/bZEDX0syRDpHtot/TcgitiNqLpC32dP9rcPRvXDR4iEAtZLGc2pfw1KoDEolQbkYDUAEVODLj2jYvGx5M5/6qfqEmL8fvIyvWbg7laeHA02FWhaNaija0xoHQqEsIX3+f0JPXMzNTcJA6++fhndw5Euji70c1kOkLgPuKxBjNN6TybAP/eDyWZY1UAught28WvSBhb1UqOFFPZheH4dPp+h25tQ4fnb868ugG0FPLxnbacwK7vb3L2w6k16wdnS5LFYb8UCmF7g4kTu5O6qWgfiH/L52oQzdfr3AL4hXdHRWv/zQqrlVnewaWBxu9sRUKeuUS3ud17uh6H+M1A0BgShYCXT+409zhGL3xvlJeHuJgTpx+9PYsD6UQSnF7MJjs9rh9kkNBSpWhk0fQcsiBV7OEmitn8KQzyInLd+H/3pPe8UP3MPKQtM9ScW9CAEZCnzLWxzKCyV/92yZcgfaTFwApX7wWxB683ct/Rzceoz6E5klTLkuDRNj3QSdnbo9qL588bW0z2+gssKByQaTKIBbV1xAfUnOUmY5Vb5Pz6K2eF+oUSWC
- gbCfFFdr
- 4Mfr9Cx7+xiZIXpOztoq9jc6aUam6HDa9kcBO2poyftMI/Kg7L8cF2tj2RP/szbAuyqw9qpjmoBMBBjzmZeO+yTF1dpOQzB37T6RBHVgiGjE6jwkyaP7r4oKmXMKtmBjetBSxlhYO9veyz+CiyYxjElTl+cdSbNmRZTJiKMbZ00ZpOWbc1Cz5VSzE8oj96+bf24XpIsbBuzQwd1wP6BREF4vPPfx5ivK8ErBGFrFyarTOBsTUhuZhXZIMi3+4xqhqqebim2YeY9CMCodhVC/k0As3Vkne6yffmmpQJDTQkKOLESpGyeNkzFTAcOwMoQPyVnxN/wpet7DTYcFnRi5XwupnlylFH+Cg85nWjxU0WJkFUb7/BSHE9IqYZkCzqyODRpxlI4iqaQlRXC9HJ6R7HVBtMufMXNi5Mm4ZF1WNUjckVyIc7zMWGQUwapwQCdghxCWfa9Y+QTvwvlZMkKnYm5DKZEmHwrdSAB+TgE2W1gms9HdDmpqu1fxEl2YVngCHdbhjDyD/H77pWRCbx0TxqsbgiejH49WnmTHmJkK+lDB3v6UjycPmPX4xi0s2UbAmniHOSN6AL16AM2HkodGagRCpYU1reacA8IMMLwFnqHbsHwkqrwBZ3IcB9YHBCjCZXPE9SJiDS59jjQunjE6stwuDe4eIwF3HUXPBzjoTtMgeNJ+/sS2ZPG8GstucB3zFshld/JMjjyobRX04x3jnoB7kHxncP0PbI/P7oTub+AZSZ4k3fHO5wS4MbOgas/zKfWOGACctPLeeOo9ojQYdcN5QwNKcCRXowMMa7T1elS46twEBYt81MNUZLn9hPOwauySw8+jmWdspWj0=
+X-Rspam-User:
+X-Rspamd-Queue-Id: 8B34D40009
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1797371651-619470
+X-HE-Meta: U2FsdGVkX18mytj5PZB+XFfegu3fmgQaVtj7uRbmz+sPk4YIC1wQtUbH+BAWi4Fpx8FyDRxmEtu8tj0EvbRvit35B9YwK+BpDJvuwno5KidsEGCtDDprWvrp5shFUCeN5yMqsxddTicKas3n4RrCMK0n9sU1eehE+Px7dFVrd0cPt8HjlGOFJi8hM8MCK6SBBXlDXDtJSTO7u5HxIOJEr5Zn7+uBm99LevGUWSAoIVDsRLtJAZqy2WzwpWlG7KVguUg+7S8zc83DbEwr71kGo2P33KIYLcoaM1n/R39dwDl2tlmSr0OMvAtGIo5hzKZ3r7tT21oLPJrxIh8EgHVWM+r7s665dIdNS/HrZFcWabxg18yKRoSq3AbhtoSAZYPkPZ09RICyzAQcVgVRB6IyjrLNZ0hqVKXGV7m7j8ILy3B9yDiyu32hOIGSTnaY02r5qrZm1ve8tZF4MSLxnuyC1ODHK3mr4c28udeReOSuToxsDTIynXrZKTWjnMB+e44WcNhvyRKkwuVxXbEJnFM006K69PlK6Xn3P0dEg6IvbdXTs1VMcynOfl/Y6HoxJbf/49jBj5LmdLaqeSRY7ct13xfhz8wPyF85VRR5PNpiYjgZ0rHHNnvfbLKi3GMDsDr3fSBAknfTPxTF/3OrvA0jsYKiNKBwmuNeGnF9VCKnq1gTJ/LNpxfCWxOuIu37vcjoQA5QFoDqYCWid5qn0nVzKAc5/CTZCKRTJ8yV6KA5PkY7neMX4pNrAnX719UlSIEpKqSeXj/nxyWWh6I5ph+nhN1PjvRjpvVVR/r+Y1XfKjYciNxJRjitR0ViYQ3LDxP+ccCI7kqTt/Z1bSK/CQ0yZ7yB8LFUtGrCRoiGhHqgZjWvc8UIqrEOXbnnA1wrN13XQ4QUE/QOEGr8iuuwsW0+sGCoA49eQZB+LpMJYaHqXoykcYgWunx9xqIwmMum1Vkay/qyW4M3HVEedznLHRM
+ im2TZ7z8
+ 3VvPIuOYfEXx2lS6zNkFdOIl1RT4sGLhiXZPAYMrls2/iPVvzF358OGDfK1rkN36GAaR21vfRVq2+uPZV2NqBGvuX0RtW1y1X5Gz/VooKV4wtUza8kfTc7pRkbaovSBGmnAP3jN/c5W+owW8jj9HlioJtL3jwVZBsUXuP1WWFdvVxhviw3YusavVwW315JSqbtlo82YWfPdonAYZm3sX3+UWn1yJ79QKu5acV6+swIZzEqMKAmCzsIQv05caNJo8e9vx2oS5ruwFeUgHwifwValPvQw4kilTIxtRUhSQ4QXo9hoFsYKFuH82Bc4hFTmuzU+erhds9XAlQKbwekRKLB06zQrYpPMApvtkm7mzMCUo9CSE0onTfFBqupGXHlB8xmK5b1oy9ZHVgn6v9z/rPBCQ8dD2Bckptz36UZbPxGxpRHV1e84awIIlYKtbqoRRZH9tDjXk+GSbDumcXPGbCSlKUAWcgZ9a5ndGhO8ijbqQSrodZrWuTkTUJf1BC69ZJhMY7rum0Ik9kUlicD/KVw74u/FCcPshq6tIcB86CcGdAeGnJw3uKvurJ7TsPCWXiGSmjZLUINLBlWvNDTpKLHDNgTGIx0nfVmDjm53kJ047gflOXe6L6/inMZ6gqEiILqfQZrZrZZcre9EO+MxrjPa6tS5Z78zX3iOWkOuRhlaxoEnfc+soFcOWQK7LNV/bU/WaCkwq99G+5wXYVXGIIh52Ozop+W2t6hbCs26ui/TacoBtQzTKZKnylXk32Nsi5nq01/2M2Mdnc52f+JZwDnusjUyxslOEzp7dMr9X4nBpR5MOBQaLxrTKlQXMaCQUgNUyAVyVGUtjIRbzoGXHE7SEJLXMhfszhtb/8dfHfj5ETEiE=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -127,42 +127,58 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Read the configuration space header saved by the PCI core with
-pci_saved_config_get_dword() in smu_v13_0_6_restore_pci_config(),
-instead of reading pci_dev.saved_config_space[] directly.
+Save the configuration space header in a local buffer around the
+secondary bus reset in stex_hard_reset(), instead of in
+pci_dev.saved_config_space.
 
-The PCI core is changing how it stores a device's saved configuration
-space, and saved_config_space[] is going away.
+saved_config_space holds the header that the PCI core saved with
+pci_save_state() and restores with pci_restore_state().
+stex_hard_reset() only needs somewhere to keep the header while the bus
+is reset, but borrowing saved_config_space overwrites the PCI core's
+saved copy and ties the driver to a field that the PCI core is about to
+replace.
 
-No functional change intended.
+The device sees the same configuration accesses as before.
 
 Signed-off-by: David Matlack <dmatlack@google.com>
 ---
- drivers/gpu/drm/amd/pm/swsmu/smu13/smu_v13_0_6_ppt.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ drivers/scsi/stex.c | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/pm/swsmu/smu13/smu_v13_0_6_ppt.c b/drivers/gpu/drm/amd/pm/swsmu/smu13/smu_v13_0_6_ppt.c
-index 95e288327e45..db133cbde761 100644
---- a/drivers/gpu/drm/amd/pm/swsmu/smu13/smu_v13_0_6_ppt.c
-+++ b/drivers/gpu/drm/amd/pm/swsmu/smu13/smu_v13_0_6_ppt.c
-@@ -2947,13 +2947,13 @@ static ssize_t smu_v13_0_6_get_gpu_metrics(struct smu_context *smu, void **table
+diff --git a/drivers/scsi/stex.c b/drivers/scsi/stex.c
+index d4899816f7dc..7f14eeab6d18 100644
+--- a/drivers/scsi/stex.c
++++ b/drivers/scsi/stex.c
+@@ -1306,14 +1306,14 @@ static int stex_abort(struct scsi_cmnd *cmd)
  
- static void smu_v13_0_6_restore_pci_config(struct smu_context *smu)
+ static void stex_hard_reset(struct st_hba *hba)
  {
--	struct amdgpu_device *adev = smu->adev;
-+	struct pci_dev *pdev = smu->adev->pdev;
++	u32 config[PCI_STD_HEADER_SIZEOF / sizeof(u32)];
+ 	struct pci_bus *bus;
  	int i;
+ 	u16 pci_cmd;
+ 	u8 pci_bctl;
  
- 	for (i = 0; i < 16; i++)
--		pci_write_config_dword(adev->pdev, i * 4,
--				       adev->pdev->saved_config_space[i]);
--	pci_restore_msi_state(adev->pdev);
-+		pci_write_config_dword(pdev, i * 4,
-+				       pci_saved_config_get_dword(pdev, i * 4));
-+	pci_restore_msi_state(pdev);
+-	for (i = 0; i < 16; i++)
+-		pci_read_config_dword(hba->pdev, i * 4,
+-			&hba->pdev->saved_config_space[i]);
++	for (i = 0; i < ARRAY_SIZE(config); i++)
++		pci_read_config_dword(hba->pdev, i * 4, &config[i]);
+ 
+ 	/* Reset secondary bus. Our controller(MU/ATU) is the only device on
+ 	   secondary bus. Consult Intel 80331/3 developer's manual for detail */
+@@ -1338,9 +1338,8 @@ static void stex_hard_reset(struct st_hba *hba)
+ 	}
+ 
+ 	ssleep(5);
+-	for (i = 0; i < 16; i++)
+-		pci_write_config_dword(hba->pdev, i * 4,
+-			hba->pdev->saved_config_space[i]);
++	for (i = 0; i < ARRAY_SIZE(config); i++)
++		pci_write_config_dword(hba->pdev, i * 4, config[i]);
  }
  
- static int smu_v13_0_6_mode2_reset(struct smu_context *smu)
+ static int stex_yos_reset(struct st_hba *hba)
 -- 
 2.98.0.rc1.299.g237ac43ce3-goog
 
