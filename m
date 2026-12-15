@@ -1,107 +1,96 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 46FED606A322
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 08:49:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DB2DE606A31D
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 08:53:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wCTX1/E+
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=WPdJyWqv
 Received: by kanga.kvack.org (Postfix)
-	id 6001A6B05CA; Tue, 15 Dec 2026 03:49:31 -0500 (EST)
+	id F2E576B00EF; Tue, 15 Dec 2026 03:53:09 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 5D69E6B05CB; Tue, 15 Dec 2026 03:49:31 -0500 (EST)
+	id EDF746B05B2; Tue, 15 Dec 2026 03:53:09 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 513C56B05CC; Tue, 15 Dec 2026 03:49:31 -0500 (EST)
+	id DCDC46B05B5; Tue, 15 Dec 2026 03:53:09 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 353076B05CA
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 03:49:31 -0500 (EST)
-Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 5B8BE160418
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 08:49:30 +0000 (UTC)
-X-FDA: 85545593700.13.58F0D39
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
-	by imf09.hostedemail.com (Postfix) with ESMTP id 8955C140005
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 08:49:28 +0000 (UTC)
-Authentication-Results: imf09.hostedemail.com;
-	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b="wCTX1/E+";
-	spf=pass (imf09.hostedemail.com: domain of BATV+a248059836957cd83960+8514+infradead.org+hch@bombadil.srs.infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=BATV+a248059836957cd83960+8514+infradead.org+hch@bombadil.srs.infradead.org;
-	dmarc=pass (policy=none) header.from=infradead.org
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 673C86B00EF
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 03:53:09 -0500 (EST)
+Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id E910E80662
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 08:53:08 +0000 (UTC)
+X-FDA: 85545602856.06.276118A
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by imf24.hostedemail.com (Postfix) with ESMTP id 382F7180010
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 08:53:07 +0000 (UTC)
+Authentication-Results: imf24.hostedemail.com;
+	dkim=pass header.d=arm.com header.s=foss header.b=WPdJyWqv;
+	spf=pass (imf24.hostedemail.com: domain of linu.cherian@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=linu.cherian@arm.com;
+	dmarc=pass (policy=none) header.from=arm.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797324568;
-	b=yZWjU3OklveKmOxA8YVFF5cV6bA/5ujW5seQw8XaiJVIO4WwjXkY5i9sicbE7NYUn/5any
-	128PeXIjTMJRpxkUaTdKSZvLyucSoHwSQeuulFT7vnFdyrR35PhLCB16rzyhsq+/JbMl52
-	WD3zbGHAKRi6p9AExfJqJKI1YroZTxU=
+	t=1797324787;
+	b=Ttg9FKMIcmV0byL5sC1DO2LJB3e/2jHTXyBQ4+gQDTqmZ9zyWUJVyM9RQ6I+peRWrAS09M
+	igKQmkxJbRYbbX1Jr3vThMG7uTjjwLHWkvf8dn6rFXeI0wysNvdFR0wjfGNGazAukAQI9r
+	qD0Rh22isS2XlFDglbMMOfqgFylVfwc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797324568;
+	s=arc-20220608; t=1797324787;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=gpVrU6n/YtrIzCqWWDpF1flBINVckhjk673Jq3LE5go=;
-	b=zIctqnKqUTtj88QJj7/ZFTAGVbWjxNJYreISzSLBFwO21ImQI+QcDVdPTJhGCW17/rIH3U
-	yvlE2gTtaPyixX2rRAvaCblWWY5a+XRLnP/0gXb4AaCefE0FzN+PNXpO6iwjYTj7ZPazQe
-	/Nq6fKRiAGT6xpqsaEAfwWjo4ulA0E0=
+	bh=+yyKTcK09oQqLZLWeJQXh95XceR14iO+2RVpBDvCL7g=;
+	b=JNXYbxFPgcfS7xeth5As+MrccluYtc5EIz5Cg7fyH4XRPUuFCLYGlmejJP4+4nTKTkqpsX
+	JpD4ZHTfZCWJbHlY9Rpu1V1WBAyltdSUY4KUYq72g4616RbWTh8+bfKqdU8kf+lQDcJAkO
+	IGvJzpnjuFRCMIn20jsDjZqfSvdi3j4=
 ARC-Authentication-Results: i=1;
-	imf09.hostedemail.com;
-	dkim=pass header.d=infradead.org header.s=bombadil.20210309 header.b="wCTX1/E+";
-	spf=pass (imf09.hostedemail.com: domain of BATV+a248059836957cd83960+8514+infradead.org+hch@bombadil.srs.infradead.org designates 198.137.202.133 as permitted sender) smtp.mailfrom=BATV+a248059836957cd83960+8514+infradead.org+hch@bombadil.srs.infradead.org;
-	dmarc=pass (policy=none) header.from=infradead.org
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
-	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=gpVrU6n/YtrIzCqWWDpF1flBINVckhjk673Jq3LE5go=; b=wCTX1/E+Uc8VuHYv0DGJWOu+pD
-	omPNNSuY2NJNjVcXeBi9ux0odIVnj6Rby1/W2sBE8K71CnWpTTeavtZzYCgbrdKi26jO37PXVl/4E
-	EA3tQYSlMxGYZAbK62jkjaftte2fmvA1lskyL5rlV9t2BOIBpc+SBmWoA9pA1MonK1EH83ZEq7rwo
-	ZM7qAZa9OHbw2huA5vqFOo1QTi5GRQav62bQ+n/RVh1sllSJ6q1XGY9hiql7j40IJ/D92Gth2PmK8
-	M0RSbznOFBDxY0z/fVKy8yZ3t6ZuED4PDIG5Q4KDiZDGITHPVSeAS1xQR5hcJvue8rFbhrh5iClrE
-	WKUv5Jaw==;
-Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdODr-00000009wrO-0v52;
-	Tue, 15 Dec 2026 08:49:23 +0000
-Date: Tue, 15 Dec 2026 00:49:23 -0800
-From: Christoph Hellwig <hch@infradead.org>
-To: clusk@northecho.dev
-Cc: Christian Brauner <brauner@kernel.org>, Theodore Ts'o <tytso@mit.edu>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Hyunchul Lee <hyc.lee@gmail.com>,
-	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
-	Christoph Hellwig <hch@infradead.org>,
-	Michal Hocko <mhocko@suse.com>,
-	Andreas Dilger <adilger.kernel@dilger.ca>,
-	Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>,
-	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Zhang Yi <yi.zhang@huawei.com>, Carlos Maiolino <cem@kernel.org>,
-	Andreas Gruenbacher <agruenba@redhat.com>,
-	Sungjong Seo <sj1557.seo@samsung.com>,
-	Yuezhang Mo <yuezhang.mo@sony.com>,
-	Zhan Xusheng <zhanxusheng1024@gmail.com>,
-	Jonathan Corbet <corbet@lwn.net>, linux-ext4@vger.kernel.org,
-	linux-xfs@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-mm@kvack.org, linux-doc@vger.kernel.org, gfs2@lists.linux.dev,
-	ntfs3@lists.linux.dev, ntfs@lists.linux.dev, exfat@lists.linux.dev
-Subject: Re: [PATCH RFC v5 4/4] iomap: don't stop zeroing for a fatal signal
-Message-ID: <ayD_E8TZEulKNhdt@infradead.org>
-References: <20261214-b4-ext4-eintr-v5-0-8472d845919d@northecho.dev>
- <20261214-b4-ext4-eintr-v5-4-8472d845919d@northecho.dev>
+	imf24.hostedemail.com;
+	dkim=pass header.d=arm.com header.s=foss header.b=WPdJyWqv;
+	spf=pass (imf24.hostedemail.com: domain of linu.cherian@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=linu.cherian@arm.com;
+	dmarc=pass (policy=none) header.from=arm.com
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 81C43143D;
+	Tue, 15 Dec 2026 00:53:03 -0800 (PST)
+Received: from localhost (a079125.arm.com [10.164.21.43])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 70EEF3F86F;
+	Tue, 15 Dec 2026 00:53:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797324786; bh=apWNmnBzQUrRab9Yyt0y6gJ3RefHfauIUrjytf0C5e4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=WPdJyWqvV0fG2+JROzZmrQQjAUfv0JFLhrkQbx6/GFilWEuDLj8Gvt/XB3jMd330d
+	 VWkszDxwwS4D68EyCZgpPsajtAqAzJu6AYdGWZ6JFYOZ7lyoxjj/s4w4Jc98yn0Oug
+	 a1GINILdTmTUwfpAevWapDxJfvjLc90biH1b0jVE=
+Date: Tue, 15 Dec 2026 14:23:02 +0530
+From: Linu Cherian <linu.cherian@arm.com>
+To: Ryan Roberts <ryan.roberts@arm.com>
+Cc: David Hildenbrand <david@kernel.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+	Kevin Brodsky <kevin.brodsky@arm.com>, Vlastimil Babka <vbabka@kernel.org>, 
+	"Liam R. Howlett" <liam@infradead.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>, Zi Yan <ziy@nvidia.com>, 
+	Cenk =?utf-8?Q?Y=C4=B1lmaz?= <cenk@deepfinresearch.com>, linux-mm@kvack.org, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH 1/2] mm/memory: Use a level-agnostic TLB flush for arm64
+ CoW faults
+Message-ID: <dqj6iw55dlcptldo32bno74ky6ynwurxegs2rztqeawrolzucq@ab2mo5illpwg>
+References: <20261215065636.3559103-1-linu.cherian@arm.com>
+ <20261215065636.3559103-2-linu.cherian@arm.com>
+ <44a3bfde-8269-4479-9789-78a4754e180d@arm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261214-b4-ext4-eintr-v5-4-8472d845919d@northecho.dev>
-X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
+In-Reply-To: <44a3bfde-8269-4479-9789-78a4754e180d@arm.com>
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 8955C140005
-X-Stat-Signature: 6ntah4ya51sespcezgiu6ec1osdrtazi
-X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797324568-652901
-X-HE-Meta: U2FsdGVkX1/BITNBDDqe+Arj+jJfAztPDE60OdjRqpVPuLOfpdhsiTksZFIN6gqa+pI2TJOD1kJoGu0jFbjpBvG4TRT8nY3YgFkAUiYLTyL+bP5372CaoiyTj5nzZFq4cehqqTKIhsIZkD1C/Ac05OtBIvzMiy55yLoZsYNzjarZQpo8uEZ12YHAfA4YzBShKqaHBYEjlPB01UaE8m/1J/escRrYDkwg9AhJW6LuCZf76KBK+sHmAeQj04Zcuefv4hc4Nl8UO94NRil8DASY0MKau9ASW8Ky5Ud+HSiWaEzUNagtT+8hu+hhvOm74ZsKLYkwCOpbXm4kT3qfmmWnbicr/g4PEcNNXfGX5SAodd2Y2E7Z+GY86Qz5QYIhZ6Kw4G520qmF0268flKx1jX2EWqJIpKmg27GiHW7WVdZPnY6k8RT70SfbJaluqnQwFwHv24AzqDialgVtY4TQx6us5hCdZ3xMRlw6LjTwR5PvMVBDFolawKmM0QCCI87BMLoLsG6p3CzdoBu4qxRY3pd17FlSYeUr1KPHSCTGQbWzftSBG9BbxUPdZU5P99TpdlIZhP92DssMCFhQyFdr2Mxr5nR2sOY1Xrlzp1CP3W/1pYhE5Jok8nCtFOf7eBqZjz98BeczgcYQltQEc77hYDxLb7x+i3FZs6lwC+XLLmOnSUKbKFNFGzSTgMqEhDIr4mYJB7h2gw89VVB+I6LPg1erOiJ0UQ9NZnO8uYgRSDNPTBzbo4oxGGCJJgQZnBEVhAJKGHtxDC57GiWlXrPJlKQ2jw3jsW5jJv6Js/qHjrYmQzq9mRynbWzATEvIAKnQCeKwaYwh3c14XUby1pkaoR6sKMCOS7aMHV8n1FSkU7CTx5sA2qiRdp6/YfJVFBHIMrMiMKj3fZknZ2UtZ4cD8L+Qov353w9XlJTi2Zk3gfLcotAap13v+2iYP7R+QeA3paf28aFcM47/Rle70yk6bE
- Gz434cFw
- QTEhFro/ZdSKweoKk+NPq0B5Ptztcu10lYTH4vEcYilf3oKeHZTp6ZBwS0XvIj7DqnXKK9TWFYUAwAbxBwKO82ZkO4b19mYv6T3b6l7ZPcrJ1mvtv8FQ+pqcdXCWWpa8UcmUfKeXs7sH/UH5erW+3hvMCoP4YP47XYlNAZI8reSJnibi69W9yMo8Tp9EmrZ59TGSQDYiAi0Fn2ctBQv8zSlD/R4LpQHcGfPadxHzT9YzCkiTkKNsG533zC9wDR/nItK8H7oHef65lfYoCylycazIPc9ZqpN4O4qc13pLrUc0b/tKLHCLe9JzzZ3SaMkaORLAKU4ICyaKyHzUXXZmhOP2wwt8xFoyzVuFLq9f87Huf1ZStIVcE0WUf92GfmR5u5wIvj4B1hj5lH/8Jv1OXSPSR6pi8G2TH/dUkgst+TCu1PvyScs2xVYIGTLbBWvFBr7WNi2LlEVejlf+RzC5xow+AZfoKcYHV5rddlIWcIV6EVjzn2f97ZQJSww4D/eWC6iO6zbRJG14MSkIA6rqDhi6hOMChtLvC3amYqio9W1eA6DRBvrqsVa8M0bl3S2Axtex8gTTTqjtj+DtbIih6KOnkp9B/YygmGHSy1/rxYtiacCMlrjOPwZUEHvKShdWcWQWokvVqnyKTaP+Mw77SKxtcAviRwdifl4WzE7DRkapVTFYmIutUzsxDRFSMAGcKyDGLIfX8zHOukhXyk8EGbh0h9sAh1uCyFU3JPh3R1lJkPAUEkF5ZczhAp7rwhtCLpx3N+oe8uUADSHjSqoYbKoCA88hmgE8JNXyexW/jcNqbNEvb0AvMWc6i4AZI4PEpqh9fuuw2n3ZCbu0f94skk/pxi2Ob1lINgdydLls9o5M5BNS9Lo1RaBTbnqqZrokZYk475rvyvLdHc121ErIg4345o82S9J+vgHiEeI1t2ilQ7N0KDulrf2n3LA==
+X-Rspamd-Queue-Id: 382F7180010
+X-Rspamd-Server: rspam03
+X-Stat-Signature: owe3ss4x3qhwnjucnp4c8nz3w97d757z
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1797324787-449033
+X-HE-Meta: U2FsdGVkX1/qngBKZjitqCcrxprj1BcWFj//Kf2e1dtwBdqcqdY76Gq1wTxiQbzM+NhFLcvW0ZruCMSnniBULUQ35mIa3ax9ePUiimK2Z7edzcrYUGoigJoNz2q35EgSkgn7SCgwrbxPY+0ZfYSAIv9j9qozaqn78NM0PfP7tcck0NF71l+gRHGEIkMlJzsGOW0hqvrhiGCUBZuQuoA2yClUcKyDBN0gzPPTqMpkXF6So+ufB9pz03BObS+7yygDesFamFZoz4t6F1HqchxxrvFpvKhXMbPMQiN11hbeClVkg/B/+zHxepqOeM5ox7uO4+sAhriFNVguVoZiCqpBO3/W1gVHrNd7gwOzFWMaX89c6wdycpqr/+J+Nqad4oV+gfAEQ19ndvkjlVBFfhaVfjlEHv5CUuD+x09KmMBrOIku2f3GEvZ3h0GGQWIEKBI7REc25naywcN2zkUMvuodt/KJqfx0e9EB3QZy6ndVs23DZPMLNKrW6IzKg1KTcLp40eBWBSGLYcH+UXHZJ5o5NSnVfiFFA66TCf3mj/TS8ud/7J46fA5KbttuTGPuArb11M8fx1IgVcGfiLYNNPqPWy9CcYI5ahSQQvB3sslGrc3jAE7tK/U3jUmXL2ey+QDGsiFXngON0Xf5eBWqAEZRDXqRKvGPeiOAgNurRmjq7AbXWs6xWTtIbslgjG4NZp2DnIHlbSMRulfnR3ta/mYPlmpU/srk7ZMTsvvvvrZqAFSFQe8vCioyXxgJ3MDPiVTk7e5TwrEofs/mSDf1/A/ZYd1tS8xNdEShB720DwJG7vyfnKkF0anGAIvRzDn/ONFalNlTwl97Y2nv8zskicE+XR4jstCqCuOfKODNtsm6Hcq3kYk1Tzt7rIrP/CCQvVIq9sMxIjkqDt1AB+cLwtvpahCzkZ3oklM9YPbjrFTMAKBxeGsZBzN+4RiK15dZLmOZowpPRWILncLcTXuchJ7
+ KWXFTHWN
+ 6gcMKVQ2+6jYn1m5huOtbk861z8vqaFt5/YmUNpCQ42P+x6sHoDZvheBfxZw0UutfMehJMfoag2xNKtlExNjAtQaxnjWOEMdPWfQOz/dzJUNaLmVZwZjHB4+abnwxiTE0ZHYBlKHiiYF4qPJFcp3R5oGjwAkAm5hc5mhEmvkYXmooN8caWXbAHtzxseIrfTwuoh4tKc2MM3dVUIAw+TygHOI+i03RQPahJjJ5//20qV6xaY7FNuD+v6OgqUlf0AYFtUrDNePQmNSfsobEgKiUzGI9SsYisRd8IWthRA8Y8ufLANirowtrlEs1c0Pckuwajept5dvufY4M4L6rga8FkOyMLpMHL1cypNzS36XJqEcLygyRBzrxIm+7RFI/8UaguIcD6UzXot2PmpItf9DaOoIQ71GRCyZ9Rx/iOkMWi/sxOoNdNUMEbq1a+cwy0Y1+4miu3hIpRO5LQaJ+UJT6XqkGxYr54IHCoYc77MtigLBezWgE7uZV3RmaMNzDxYUPE52bGFVZRJtXWAhxF+J2OY4uzWkhiOIUJSPEKETyUPnbRf4BpDxhai1oaNBZK7XYD3kS/pSaPXeg6vNibX5Lzq8JnQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -110,10 +99,106 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-maybe in the subject line you could add a "unless requested" at the end.
+Hi,
 
-Otherwise looks good:
+On Tue, Dec 15, 2026 at 08:12:59AM +0000, Ryan Roberts wrote:
+> On 15/12/2026 06:56, Linu Cherian wrote:
+> > Commit a643a82e27ee ("mm: flush stale TLB entries before installing a CoW'ed folio")
+> > flushes pending TLB invalidations before installing a CoW folio, but
+> > uses flush_tlb_page. On arm64, that issues an invalidation with
+> > a level 3 TTL hint. This can go wrong if the old entry was at the L2
+> > level (block mapped).
+> > 
+> > Use flush_tlb_page_any_level for this fault path, which defaults to
+> > flush_tlb_page for other architectures and flush_tlb_range for arm64.
+> 
+> No; either flush_tlb_page() is correctly spec'ed for this job and arm64's
+> implementation is wrong, or it is incorrectly spec'ed for this job and we must
+> use flush_tlb_range() for all arches.
+> 
+> I was the one who added the optimisation to the arm64 implementation. From the
+> generic docs at Documentation/core-api/cachetlb.rst:
+> 
+>   4) ``void flush_tlb_page(struct vm_area_struct *vma, unsigned long addr)``
+> 
+>         This time we need to remove the PAGE_SIZE sized translation from the
+>         TLB...
+> 
+> So my interpretation is that we can only use flush_tlb_page() when we know the
+> TLB translation is PAGE_SIZE. In this case we have no idea what might have been
+> there previously because we dropped the PTL before flushing, so we have to use
+> flush_tlb_range().
+> 
+> I vote for changing this to flush_tlb_range(). Alternatively, if others think
+> I've misinterpreted the spec, then we should improve the spec and fix
+> flush_tlb_page() to conform.
+> 
+> Thanks,
+> Ryan
 
-Reviewed-by: Christoph Hellwig <hch@lst.de>
 
+Would like to add some additional context why its done this way.
+A possible regression on x86 was flagged during LLM review,
+ie. flush_tlb_range is costly compared to flush_tlb_page on x86 for
+single page invalidation and also that flush_tlb_page
+would correctly invalidate the page address even if its part of large page.
+Please correct me if iam wrong here.
+
+Thanks,
+Linu Cherian.
+
+> 
+> > 
+> > Fixes: a643a82e27ee ("mm: flush stale TLB entries before installing a CoW'ed folio")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Linu Cherian <linu.cherian@arm.com>
+> > ---
+> >  arch/arm64/include/asm/tlbflush.h | 3 +++
+> >  include/linux/pgtable.h           | 4 ++++
+> >  mm/memory.c                       | 2 +-
+> >  3 files changed, 8 insertions(+), 1 deletion(-)
+> > 
+> > diff --git a/arch/arm64/include/asm/tlbflush.h b/arch/arm64/include/asm/tlbflush.h
+> > index a05520d3a013..d318a1d4cf7b 100644
+> > --- a/arch/arm64/include/asm/tlbflush.h
+> > +++ b/arch/arm64/include/asm/tlbflush.h
+> > @@ -66,6 +66,9 @@
+> >  #define TLBI_TTL_TG_16K		2
+> >  #define TLBI_TTL_TG_64K		3
+> >  
+> > +#define flush_tlb_page_any_level(vma, addr)			\
+> > +	flush_tlb_range(vma, addr, addr + PAGE_SIZE)
+> > +
+> >  static inline unsigned long get_trans_granule(void)
+> >  {
+> >  	switch (PAGE_SIZE) {
+> > diff --git a/include/linux/pgtable.h b/include/linux/pgtable.h
+> > index b920984c4c4b..727967ce2613 100644
+> > --- a/include/linux/pgtable.h
+> > +++ b/include/linux/pgtable.h
+> > @@ -1503,6 +1503,10 @@ static inline void arch_swap_restore(swp_entry_t entry, struct folio *folio)
+> >  #define flush_tlb_fix_spurious_fault_pmd(vma, address, pmdp) do { } while (0)
+> >  #endif
+> >  
+> > +#ifndef flush_tlb_page_any_level
+> > +#define flush_tlb_page_any_level(vma, address)		flush_tlb_page(vma, address)
+> > +#endif
+> > +
+> >  /*
+> >   * When walking page tables, get the address of the next boundary,
+> >   * or the end address of the range if that comes earlier.  Although no
+> > diff --git a/mm/memory.c b/mm/memory.c
+> > index 7a0ed3a9ed2d..b0d84acd5e22 100644
+> > --- a/mm/memory.c
+> > +++ b/mm/memory.c
+> > @@ -5921,7 +5921,7 @@ void set_pte_range(struct vm_fault *vmf, struct folio *folio,
+> >  		 * the TLB yet. Flush before installing a new folio.
+> >  		 */
+> >  		if (mm_tlb_flush_pending(vma->vm_mm))
+> > -			flush_tlb_page(vma, addr);
+> > +			flush_tlb_page_any_level(vma, addr);
+> >  		folio_add_new_anon_rmap(folio, vma, addr, RMAP_EXCLUSIVE);
+> >  		folio_add_lru_vma(folio, vma);
+> >  	} else {
+> 
 
