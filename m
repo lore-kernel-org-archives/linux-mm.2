@@ -1,128 +1,100 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 16948606A32D
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 19:38:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 27BDF606A31D
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 19:40:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lIYoyMvE
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=mMG900eV
 Received: by kanga.kvack.org (Postfix)
-	id 181EA6B05B6; Tue, 15 Dec 2026 14:38:49 -0500 (EST)
+	id 3EFD76B05B2; Tue, 15 Dec 2026 14:40:25 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 1526B6B05B7; Tue, 15 Dec 2026 14:38:49 -0500 (EST)
+	id 3B7766B05B8; Tue, 15 Dec 2026 14:40:25 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 019E76B05B8; Tue, 15 Dec 2026 14:38:48 -0500 (EST)
+	id 2DE1E6B05B9; Tue, 15 Dec 2026 14:40:25 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id CF87D6B05B6
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 14:38:48 -0500 (EST)
-Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id EBE07A0704
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 19:38:47 +0000 (UTC)
-X-FDA: 85547229894.20.1E63534
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 068686B05B2
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 14:40:24 -0500 (EST)
+Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 7C83116079A
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 19:40:24 +0000 (UTC)
+X-FDA: 85547233968.14.22A6C19
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf26.hostedemail.com (Postfix) with ESMTP id CB136140016
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 19:38:45 +0000 (UTC)
-Authentication-Results: imf26.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lIYoyMvE;
-	spf=pass (imf26.hostedemail.com: domain of mason@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=mason@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by imf27.hostedemail.com (Postfix) with ESMTP id 9928840006
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 19:40:22 +0000 (UTC)
+Authentication-Results: imf27.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=korg header.b=mMG900eV;
+	dmarc=none;
+	spf=pass (imf27.hostedemail.com: domain of akpm@linux-foundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797363526;
-	b=nw9awn+U0yD62COOsrdohfdpcX7rxqFca7iajBO661oQk1/MH1r1eKPAYtfvkLBP46SGfT
-	g7uU6D7u/ZNwGkM4PkH0w2LAGwvjIIQn9ygHlEWdeLzvMZK9xUQdXSsjvXG/Cz7YD1xCCn
-	ybGtAEuQ3VUcoLgOZxjRe23GdFsQR2I=
+	t=1797363622;
+	b=tKvSP1vjHP5DNyXFbEu0RvqLUpRb8o8qmBakMDbXKVaUvMuZFdKdghFlVhmSGkxqTTwClw
+	VFxOYDx7c0h2yptrUygYk+zzg+mSQD0PXQpEqUeREdrdWSw7ivNSqva9mFEZUU/A+xqJ/u
+	vPL5+BJxtesj6ra/zwFVmHBewCVb21g=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797363526;
+	s=arc-20220608; t=1797363622;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=NrgrvYp/hscXK5TZBDi0skvf7SElrFIHBAET4jLsgeo=;
-	b=UtkLpYCINjgz9mpxsn37iZ/6i0oSAq4IGM8TMPF3cJoXr+ir1QGVer3mNh1nzZq4K8ZXe1
-	hZpVsnVXfniqRkv+TKzHVcoXa97Xj1X0NiMLuSPL8DVQTlKcAKP2ylQ0ROxfJmYskMxO3w
-	lBzC2LPcRQQ4/+Jt6+XimDsLT/6vaPk=
+	bh=5xtT7Ig3rqjZslep53/DEvT32A25ShgVH6H5AZbV/dE=;
+	b=k83jt9cYGeCRTDqPei2ulRVVAVnxrxKcvKKqJMsec364JcOkFBEfa6GLhTgYqeIsfQEq3A
+	6NrWjIl3MIKDVZJnfvC0NP68iJ+W427y1wQDA9lnhupaJYVDRoyO0Ok67jRbxGMUeEMAIY
+	yvvhnprmCJ4IEWH3agOI1XFRkW4Ypu0=
 ARC-Authentication-Results: i=1;
-	imf26.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lIYoyMvE;
-	spf=pass (imf26.hostedemail.com: domain of mason@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=mason@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf27.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=korg header.b=mMG900eV;
+	dmarc=none;
+	spf=pass (imf27.hostedemail.com: domain of akpm@linux-foundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id E5962447CC;
-	Tue, 15 Dec 2026 19:38:44 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5EE031F01565;
-	Tue, 15 Dec 2026 19:38:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797363524;
-	bh=NrgrvYp/hscXK5TZBDi0skvf7SElrFIHBAET4jLsgeo=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=lIYoyMvELQTgyuyFyEoc+L0EzVvBKXSZKvxGpuNZjUleLLL11eGh7LKvNt34tM1Pp
-	 s45PZgfDuUHK2HoeU+1OhaWfrIwacy6BF1lzQ73eJaK3X6sLyZaPsFMk4edklJrDvq
-	 yuMbGQ6HZrswBXeeW7CtRXzF1e7mokOACOA/R5jf0a31uxhR62sbOx8zOfGp69ViR+
-	 5uDOk6tpsbMjD06WzPv1ZD/eq6jQEug/I3VxxMU4QLRq6qfjHk08HCAL7i+265s3Nn
-	 H16HNhFZXzoKnFgZebOpRUDSLNzYFYehZaRBhZtgP9Smmmhny35SzxtMq/68BKBhUL
-	 u6de8zoftfL1w==
-Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfauth.stl.internal (Postfix) with ESMTP id B95E8780043;
-	Tue, 15 Dec 2026 14:38:43 -0500 (EST)
-Received: from stl-imap-13 ([10.204.2.104])
-  by stl-compute-04.internal (MEProxy); Tue, 15 Dec 2026 14:38:43 -0500
-X-ME-Sender: <xms:Q5cha8ki5iUl9hZ8h-Wtk2ctG37yLb3XMsWiUMFTQLqdVJONOB9ACA>
-    <xme:Q5cha2o5GCF3Lr2XF5Ec3CczCYRSZNgfsoe8py-XKOEiUpXxaJamEZER0qWSK-_kZ
-    uGX-1f3wex1R1OdKSIusExXdWa-nZNHSaoEQejKSR8e2BZpC1PdzwM>
-X-ME-Proxy-Cause: dmFkZTF2y8seismmTazwSSOAGEX1UxAqagF7rF2lq8pX7H40GDxmd3HZuw06GszKCddoZl
-    Gi/sYjJuyAz786KEuPexkFOvq+BPRy+Wof6/v9fGsvmEhMJNfi8DLO1cGsoFciYnHLzB3i
-    Pn8/O5ODG72514hhB7P49wbsQdOjNQKCgSXnjWVhLM01P71CB3AuAXJKhxlNN+CylPz5q4
-    P5TOu5/t3whLg++kYJyMf77lSRRyGsWjfNKWsKkd/CI1WWNk5BNpxcP29Gfj5ML6pcvRrp
-    LQgQTjY3S0K4c67kxj+BQ8SnLSCF1EJcjrZwFtGNs4qPX9zPh+hau0oHwcR+86dkn1F4ZD
-    WbEit4lOBE094ETSlzLga6eFB+GRkLtZbta9B/bYdMM+4Me4SE6ogHYZtJFY+7JzTDl6Gw
-    HBwgTw+NQf3SP5cZpTWOFp9yLskb3/NlaPckIMYpcNUiaDjDdC1FHTnxDKNS75+9aWRO6c
-    /mSgCdiIjgyyJ7pWc5bs5vTbdjPXo1WhFAqFj2S/koiObcL072c8GO1GMkhTPM3Y/0TVZg
-    +7bltPlUjuVMesvkUpIFSXzbnth7nPK7M6nqZJtTyBOQHvCCyYmGnXitUWFeb5GpGXRQRm
-    Y1tjVc5niO/uF2ba21ISHYg6SiLl9ulGp73Z7YpjO6HkXQeAWClokmI3p6pQ
-X-ME-Proxy: <xmx:Q5cha6bpLpl9nhlXqCP1TNtJvHTObg2zP7-2nqUuo5yQ2_ZlJO-NXA>
-    <xmx:Q5cha6HrlsXo1TFrPrkARgMST9zsIQtTxLJvBI680I-duL0pQkWKCw>
-    <xmx:Q5cha43cTgl0JLjhJ1Rqw0Bonrf158Zp15PhXJ-4DPFemJtIWKe9uw>
-    <xmx:Q5cha2yJfAbtQEKLmokKnPOy5dmxMArxglnLlv1Gcofy_3nyzHoKTw>
-    <xmx:Q5cha5jYhMU0ACLLbYq8J0gplskcCWHwV9kdH8oAyThN71_aI0aWH6kw>
-Feedback-ID: iccae4b50:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id 63F60F6008E; Tue, 15 Dec 2026 14:38:43 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	by sea.source.kernel.org (Postfix) with ESMTP id B719E449DA;
+	Tue, 15 Dec 2026 19:40:21 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DAC331F00936;
+	Tue, 15 Dec 2026 19:40:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1797363621;
+	bh=5xtT7Ig3rqjZslep53/DEvT32A25ShgVH6H5AZbV/dE=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=mMG900eVn6qW+NLh0KdKJFeKYz2+rJ9KhA1r7SlLkp3U2UHUAwIl5dwCSWia/WMCa
+	 RUBKiJYx5YVpobMncj9FHuWqya7s0Jv/ArqW/0CYZ140p/orC3qrfJoVJk4EErLcSA
+	 N5dAwsW6ZUpkBzGNbhlCf0bUMNUWYwEEiXx0Wsws=
+Date: Tue, 15 Dec 2026 11:40:20 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: David Hildenbrand <david@kernel.org>, "Liam R. Howlett"
+ <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport
+ <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, Jonathan Corbet
+ <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, Suren Baghdasaryan <surenb@google.com>, Shakeel
+ Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, Jann Horn
+ <jannh@google.com>, "Matthew Wilcox (Oracle)" <willy@infradead.org>, Hugh
+ Dickins <hughd@google.com>, =?ISO-8859-1?Q?J=E9r=F4me?= Glisse
+ <jglisse@redhat.com>, Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra
+ <alex.sierra@amd.com>, Alistair Popple <apopple@nvidia.com>, SJ Park
+ <sj@kernel.org>, Chris Mason <mason@kernel.org>, Josef Bacik
+ <josef@toxicpanda.com>, linux-mm@kvack.org, linux-doc@vger.kernel.org,
+ stable@vger.kernel.org, Hugh Dickins <hughd@google.com>
+Subject: Re: [PATCH 0/4] mm: yet further AI fixes
+Message-Id: <20261215114020.d1859b9c19f54898e40f0e14@linux-foundation.org>
+In-Reply-To: <20261215-some-more-ai-fixes-v1-0-e6449ef993cc@kernel.org>
+References: <20261215-some-more-ai-fixes-v1-0-e6449ef993cc@kernel.org>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-X-ThreadId: A59Lru3cptsw
-Date: Tue, 15 Dec 2026 14:38:23 -0500
-From: "Chris Mason" <mason@kernel.org>
-To: "Zi Yan" <ziy@nvidia.com>
-Cc: "David Hildenbrand (Arm)" <david@kernel.org>,
- "Andrew Morton" <akpm@linux-foundation.org>, linux-mm@kvack.org,
- "Kairui Song" <kasong@tencent.com>, "Yeoreum Yun" <yeoreum.yun@arm.com>,
- "Matthew Brost" <matthew.brost@intel.com>,
- "Joshua Hahn" <joshua.hahnjy@gmail.com>, "Byungchul Park" <byungchul@sk.com>,
- "Gregory Price" <gourry@gourry.net>,
- "Ying Huang" <ying.huang@linux.alibaba.com>,
- "Alistair Popple" <apopple@nvidia.com>, linux-kernel@vger.kernel.org
-Message-Id: <1797362899.1.41994.0@kernel.org>
-In-Reply-To: <DNLJMN2IQUJY.YZ0WJGJ504VY@nvidia.com>
-References: <20261215141331.35341-1-mason@kernel.org>
- <C1EEB0AA-4A31-45E2-87AE-8819DD5C0A3B@nvidia.com>
- <fbad0e1e-3e9f-40a2-b5ce-0fd8eb253984@kernel.org>
- <DNLJMN2IQUJY.YZ0WJGJ504VY@nvidia.com>
-Subject: Re: [PATCH] mm/migrate: unqueue a freed THP before dropping it
-Content-Type: text/plain
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-X-Stat-Signature: 6ts7bo7y6zeznixjhu9ybzajuzhrb53t
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Rspamd-Queue-Id: CB136140016
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-7.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,NICE_REPLY_A,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797363525-193156
-X-HE-Meta: U2FsdGVkX19YPADgPAOtdG048JkJ8z+b3kNjtHD9A8OVH+JdWacC30cDfCxkTIL5bFCHtyHc0oDoMMvuIQ7/PKhTEqnzB0dq7d+2d9iM6iHc6GHGPKWRyEXb1tucYER9I7bYo6yQ3lvIEXeOpUReFfnMDcxBKmLby3ETlwvN/8OLoXfSmck/v4i47hXSzfzSoJI20CaxsfuTgZcAaOdq5IoDXu+E7aIWHYDgzMv5ACwPrqgU9p0tR32M1r2z56RGagYII/q+LSggn2V7HhgX7cr6Ys/IDiqdvNqVn8vpqC81M9Eq6epsfGSMk6irztYBmKlB+NeUY7Cuvf+hzpwJVXRnJn1AcjhKFwpoIQwpd+aNJ8lUYZF9wrGoywNn8xmpeJy7moqpOERrHqZK67iZMK1b5QFYGCSaZpOMkyWCwWzfV+JtwsGSynSsqn6ogWr+Xdfk0jgfspnPRKhscNM9NNFUt8FTlwAmvgyNhwjsmOY3ocbAEVSIoa7h7pgQiTIrLODsdUZOGogXhGfTIgyMV4lQB65oQdH1BmnEg0/50cS5EJtHwpjNxsDtbW+teuVmCiHgYAqbmltl6XmFE8Jrm2CMpuTM0EoeoXhJ9PVGtuiU7Ag6Bs2nzAZ0yuHabXwbtwwqCEOW8DhGHMpRHpc0UEiXTKCLUIwEyRMZ9VMZQC/C5fkTH1gaVIJdASss+h1KpYZRC3y0dePxsLyog7HpbFUaJNhYc4kHtXLFKdwjH7tPgaxmFa1F95oR5jdfLkJpTjjGTf75xmp3GHS5L0kTxAzzO85uK2FjWKCSnrxeST+PdueqPg0N8JL0/2GtDp2BdpOlBVOVnljJi6rryA2lrBMbOablvozyBO/3ng4YrRpu8pxP4JxHvUOkKQFPSNTBDMj7jo9wowrSChxN6AlMbAUssP9Nj1qJCWL0fYWznRPo32wtqRtmBXUNptTMnZiiA1lPDqap7CTIe/OS5Ij
- iFJbA5Gk
- Zl6mAl+APluFBRog00TdIkzK8Nmh8aQNhvDjjdf7inWcZBYJoFj8UXbMHTVpT58utPm91AnaTs/08nYGhQeheRlNjWBVjFTXWUbpJnmNT0NdeBPmCCg8vxAXQ/xPczutGl4nx6p2va9KPnU/L4J9OEnyZjIqI94o3qt02Wgs/03Jymbl7WXlak4+r+X+YhqTA8VHQN6ohLEepepE60LZfVFaL6Jg3svNAlY/7VcE3KDciBHsiCW0K6Te+FOYHD4GlkvRGVqxUaFao6UlaSezhyA4zVHrpa8ViNbuPoCdL2Ys+xk5la+tpo7mf8Q/HwxOrbwL9ZEq0KHHGOmfYeKCtGMQnhwCSP8LtDDOkW7laVh2wwQbTXPntVVfm0hW7uiIpwWl/i1CzN3tmY1BqeKP0Zy8weDr2EF81322xpMh7FvZiMEyyzLEmhkG/EvvybwhJaA6gR+oZMkp2f+xlRt7QwBZwGwWCP/ohZGmw1sclDnAw5rTXKUxqrxcpujPgwIs4f/7do1LXDxRGPZrKbuK3nvU/eSKPjihEuGIQ
+X-Stat-Signature: knhoc3fktnfn8zoc9b36cx1ie439s54m
+X-Rspamd-Queue-Id: 9928840006
+X-HE-Tag: 1797363622-713009
+X-HE-Meta: U2FsdGVkX1+14fmbjmNAkpi9yM3QK2ygQU/DGd1XYcK6LALC5NyeMh6Y3APx/91bCHt1T9mhvzOh3iJcO60xdYx5yOr3nkJShUS/KD/pdSNUtJk+kHsVAM5UAOcATIAh0Mu2THIy+HAShpWggo41I4xqAMLN8Guf8/V7ypi+P0KQ1gx1bg9uem7PrMzJAACT1vqHrzFLJj71iqD2/85RnRiSsECRJE8mGXRqXBhzQiZCl/RJxtO2bazsj8UMiOMaz/WxzbYl7dYvx5DHwgAGCJ0BkY8RpqxCXk92+EKCXZ7CqP4GLiBgasKNJsNN9/l27OeN/H4Yc/pXIofm72yrVGyZbhdjgScIN/UUwNBGYOlg2sTEUs7gtiXtkf77V9MegzTaHRE/l/GxBcGntN97e+fgt6/lntskPS9ThiQ5UfLjFwdB88m53657zgwkm3/LlT4ST293iDJnbilWZ2cgltsPtKizBVvtCVJDVBUiuh73DPZhSH90UTsCPKi8dRrcfu3wJxdUJk92leGrl+ywveA6aLkAb5YVGbJwUIsYzY1YYvyQ85an/YWxZPbwpyMmIFKSs7EqJqG3WX68fuUpLXhAP4h7lGAAxuxYCh1MVQVGqNrjnPSJQNNzv/0kElFzG033J1/XaJk9UKcFC/5H5b8E2y8Kz8LapT67GzBJkR2g+M3u/e4s6ZPmJ0yH9TSVE1nzqB6dM+1dHQuy6omjYoPpMGJ5NosxapbiQGuxYBvd4bcI5z86dAV3uyF7KZfmTOpQDuodJX2TPJ15RsRMldoxeoMsL4DY5WdA8Nxf7/qp/S95XnGpv44CECez705NHLDRFUwnXkkpRSD5suxiT3TxjFuJNnf3fTQA3VihX8Q4WFv/09eXdMGTNIPCObq9WxBPfJKs6VjrLSRBF+vV8zSsMo+XVzTT3f478Nrt5Pttnxpe2R3YLY4r8ht3+HpH8/uEgwETEkQK9UgSSNn
+ pHzKUabU
+ ivswwuwyVWs0/hSMLtFUBdgd4v4Ta1Ab0jVRuCjdepd0b5MGo8V7ZpNlzuMVA8dlDF5k9Fx+vz7td2r32uGz+BqzFB9O706ecf9meGpO8q2rZtWqIR9WlBDssnHa6fccNZCfVD4zs7ADj5tyjK/QYQNOlNX/IimsX5kUvlsrkKySuKzwd2Ib1zq2U/kmbB8qSgA8pfJtr82MIyujyDiJGrRykhkVzCNFVdqrf8YsoPnfqZ0lQV5ei6mk8fziqijMmBwZwgNc1kwz9n43M6Uw84BX0ujDoc2vTxY6gxup2cFyKBhynFtM2j6PgXCAtVN1iIFISTz1LaOj4U+tjEPuLLkp9cxMeghqj+LXfn6gaA6WxQpdDoeAaRGHccKI6S08lLDq6FiD4+4zYIh9MSWkcWrovq+Y5oLLvTyDV1y2GTUr/VRTa1FvadOg8qo5ApWI58C8eV3KcXBZaw0Y=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -131,31 +103,80 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 15, 2026, at 2:12 PM, Zi Yan wrote:
-> On Tue Dec 15, 2026 at 2:00 PM EST, David Hildenbrand (Arm) wrote:
->> On 12/15/26 19:58, Zi Yan wrote:
+On Tue, 15 Dec 2026 15:47:34 +0000 "Lorenzo Stoakes (ARM)" <ljs@kernel.org> wrote:
 
-[ ... ]
+> The usual deal - some more fixes found by our algorithmic overlords,
+> filtered and beat into shape for your viewing pleasure.
+> 
+> I filtered 11 patches down to 4 (!), and we're left with:
+> 
+> * mlock (~medium priority) - per-CPU mlock batching could race in such
+>   a way that folios are left mlock()'d even after being munlock()'d.
+> 
+> * mlock (low priority) - don't mlock ZONE_DEVICE folios, which nothing
+>   ever munlocks, leaving the Mlocked count too high.
+> 
+> * madvise (low priority) - don't hold zapped pages while waiting for
+>   uffd.
+> 
+> * madvise (low priority) - stop MADV_GUARD_INSTALL on a fatal signal.
+> 
+> None really need to be prioritised for 7.4, can send all for the 7.5 merge
+> window.
 
->>> This freeze -> unfreeze -> folio_put() sequence still allows
->>> speculative-gets after unfreeze, right?
+Sure.  I'll scoop these into mm-new - I'm accumulating a little pile in
+there for the next cycle.  I expect I'll be retransmitting many of
+these to others once various trees are set up, we'll see.
 
-Good point,  my first patch did miss those.
+This makes things (much) more convenient for me and for others when
+preparing new material, poking at things, testing, trying fixups, etc.
 
-[ ... ]
 
-> This is what I come up with after several rounds of disucssion with
-> LLMs. It keeps MR_MEMORY_FAILURE handling within migrate_folio_done().
 
-Thanks, the repro passes with your patch on top.  The bots also raced soft
-offline against an unmap to cover MR_MEMORY_FAILURE, and didn't
-find problems.
+Claude isn't very happy with [1/4], so I did a quick runtime test:
 
-David's second diff, with the -EBUSY in __folio_freeze_split_anon(),
-passes too.
+: 1) The direct path takes the lruvec lock once per folio where the batch
+: took it once per 31 folios, and that hurts when several processes mlock
+: the same file.
+: 
+: Test: a 64 CPU KVM guest with one NUMA node.  One process keeps a 64MB
+: memfd mlocked.  N more processes map the same memfd and loop, either
+: mlock() + munlock() of pages which are already mapped, or mmap() +
+: mlock() + munmap() so that mlock() faults the pages in.  Millions of
+: pages mlocked per second, median of three 10 second runs:
+: 
+:                              before    after
+:     mapped,    1 process      11.56    10.85     94%
+:     mapped,   16 processes    25.53     5.68     22%
+:     mapped,   64 processes    22.48     3.32     15%
+:     faulting,  1 process       7.07     7.04    100%
+:     faulting, 64 processes    15.15     2.67     18%
+: 
+: With 64 processes the time spent in mlock() goes from 1.5us to 18.6us
+: per page.  I don't have a profile, but the lruvec lock is the obvious
+: suspect.
 
-Sorry for the late send on this one, my new runs are finally sorted,
-and so I got some new bugs just last night.
+A 6x slowdown is a lot.  Many processes mlocking the same file is the
+case which Hugh's mlock rework was written for (ebcbc6ea7d8a
+"mm/munlock: delete page_mlock() and all its works").  He said "We have
+recommended some applications to mlock their userspace" so presumably
+real-world workloads care about this.
 
--chris
+: 2) A batched mlock cannot tell "my munlock has already run" from "this
+: is a second mapping".  If two mlocks of one small folio are both queued
+: before either batch is drained, mlock_count now ends up as 1.  That
+: needs no race and no second CPU:
+: 
+: - map 8 pages of a memfd twice, mlock2(MLOCK_ONFAULT) both mappings
+: - touch the pages through the first mapping, then through the second
+: - munmap() the first mapping
+: 
+: nr_mlock then drops by 8 pages although the second mapping is still
+: VM_LOCKED.  Without the patch it stays where it was.  Reclaim will mlock
+: the folios again when it finds them, and mm/mlock.c already allows
+: mlock_count to undercount, but until now that needed the folio to be off
+: the LRU at the wrong moment.
+
+I haven't got my head around this at all yet, but it seems minor. 
+Shall poke at it between eggnogs.
 
