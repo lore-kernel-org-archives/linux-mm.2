@@ -1,99 +1,183 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CDB67606A31F
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 06:00:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 54112606A324
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 06:14:48 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=crusoe.ai header.i=@crusoe.ai header.a=rsa-sha256 header.s=google header.b=DUg7z7Lx
 Received: by kanga.kvack.org (Postfix)
-	id A07C16B00EF; Tue, 15 Dec 2026 01:00:33 -0500 (EST)
+	id 657156B00EF; Tue, 15 Dec 2026 01:14:47 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 9B9B76B05B1; Tue, 15 Dec 2026 01:00:33 -0500 (EST)
+	id 608A26B05B1; Tue, 15 Dec 2026 01:14:47 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 8CDE66B05B2; Tue, 15 Dec 2026 01:00:33 -0500 (EST)
+	id 4D00A6B05B2; Tue, 15 Dec 2026 01:14:47 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 077D46B00EF
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 01:00:32 -0500 (EST)
-Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 0A758A8EB5
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 06:00:32 +0000 (UTC)
-X-FDA: 85545167904.24.9FDAD28
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
-	by imf27.hostedemail.com (Postfix) with ESMTP id A4FDE40011
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 06:00:28 +0000 (UTC)
-Authentication-Results: imf27.hostedemail.com;
-	dkim=none;
-	spf=pass (imf27.hostedemail.com: domain of lienze@kylinos.cn designates 124.126.103.232 as permitted sender) smtp.mailfrom=lienze@kylinos.cn;
-	dmarc=none
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 1944E6B00EF
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 01:14:47 -0500 (EST)
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 8507F40EC6
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 06:14:46 +0000 (UTC)
+X-FDA: 85545203772.07.85B84AC
+Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com [209.85.210.178])
+	by imf15.hostedemail.com (Postfix) with ESMTP id 6ECA3A0003
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 06:14:44 +0000 (UTC)
+Authentication-Results: imf15.hostedemail.com;
+	dkim=pass header.d=crusoe.ai header.s=google header.b=DUg7z7Lx;
+	spf=pass (imf15.hostedemail.com: domain of saravanand@crusoe.ai designates 209.85.210.178 as permitted sender) smtp.mailfrom=saravanand@crusoe.ai;
+	dmarc=pass (policy=quarantine) header.from=crusoe.ai
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797314430;
-	b=DMLF22m19G1J4jEfBgpRy4bxad/UvIgYOAy0E1xKqOcaHzt3KX60s9Wo3mQBL0aahU6qaU
-	jh0AjZHGjxLiS/wNt//t3d6yMl1wmewYooaf3EpNb7M0d8jenRJDbwyf+VHc12BIJ5u9Qz
-	3zSY6Ol2UPcWpFPMzSMPA/j5ucP+EU0=
+	t=1797315284;
+	b=SPtejpVrq2+YTNUyj054Hrj90jrVyP1WXX6l2rAmhyt9HWOV54BTVWKlnRkEZAkeEak3fT
+	r1p9gOUGP/g5VQn4KVjA4nf5sGJeEyA60WHLROeYXHFMzeegjf9ilhNNh4KB9OQtQumiS6
+	jzWmYHpXb9b2YF49Y97pf88GORGN5oA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797314430;
+	s=arc-20220608; t=1797315284;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=5srQXPpLC7OFyxjg7sBGE/fNb/ygfa+WSKb8E+V2t0k=;
-	b=UlFN1B0nMKKouLPFq+eqM5lqEnIHhxfnJXATvCtG832xeUMMuYeS2LgTfJJeRwfxKvR686
-	tcQlK46kh8beDph7ajsj8lZAs+tg1MW9k97g/taSjPxBxkef+e+pBE4CS+JSMuSkofC/c3
-	E6Z/Iv2B/WC22IqlarGAUckRlZEubdw=
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=Mf5sb9DrYGMjjp93azl4ZvtoT5kbkBt34XHlL1kWShw=;
+	b=Cks6KNJz1semoI6Cg3GtppdpS1wWprTHbp9VGl4TCG/Flf6rNwLfxZKuSQEwqZFaqUsqLD
+	VOxnIM9VYBDYPFcdatzliEkvz9377jDc5KgFzdRyGvKjdWRQeBhf+mi1/sIO5aPF5u9t8T
+	IbXnQKbFht6I21v1P2RhRL/Lu3LMrPQ=
 ARC-Authentication-Results: i=1;
-	imf27.hostedemail.com;
-	dkim=none;
-	spf=pass (imf27.hostedemail.com: domain of lienze@kylinos.cn designates 124.126.103.232 as permitted sender) smtp.mailfrom=lienze@kylinos.cn;
-	dmarc=none
-X-UUID: cea28a3af84c11f19a56ed5b684f684d-20261215
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:0ab14a20-e4a4-4db2-9044-a192281ab319,IP:20,
-	URL:0,TC:0,Content:-5,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
-	N:release,TS:15
-X-CID-INFO: VERSION:1.3.19,REQID:0ab14a20-e4a4-4db2-9044-a192281ab319,IP:20,UR
-	L:0,TC:0,Content:-5,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:15
-X-CID-META: VersionHash:7db8b62,CLOUDID:3f6184a4de48b9ee1ced9e372eb5b641,BulkI
-	D:261214162157I1KUAZH2,BulkQuantity:3,SF:17|19|64|66|78|80|81|82|83|102|12
-	7|136|153|841|865|898,TC:nil,Content:0|15|50|99,EDM:-3|-100,IP:-2,URL:0,Fi
-	le:nil,RT:nil,Bulk:40,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,D
-	KR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_FSD,TF_CID_SPAM_SNR,TF_CID_SPAM_FAS
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: cea28a3af84c11f19a56ed5b684f684d-20261215
-X-User: lienze@kylinos.cn
-Received: from [172.30.70.81] [(39.156.73.11)] by mailgw.kylinos.cn
-	(envelope-from <lienze@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_128_GCM_SHA256 128/128)
-	with ESMTP id 1580475538; Tue, 15 Dec 2026 14:00:19 +0800
-Message-ID: <cefeb412-c814-453c-946f-2b0674f74168@kylinos.cn>
-Date: Tue, 15 Dec 2026 13:59:56 +0800
+	imf15.hostedemail.com;
+	dkim=pass header.d=crusoe.ai header.s=google header.b=DUg7z7Lx;
+	spf=pass (imf15.hostedemail.com: domain of saravanand@crusoe.ai designates 209.85.210.178 as permitted sender) smtp.mailfrom=saravanand@crusoe.ai;
+	dmarc=pass (policy=quarantine) header.from=crusoe.ai
+Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-8c5ebbc5150so264556b3a.3
+        for <linux-mm@kvack.org>; Mon, 14 Dec 2026 22:14:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=crusoe.ai; s=google; t=1797315283; x=1797920083; darn=kvack.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Mf5sb9DrYGMjjp93azl4ZvtoT5kbkBt34XHlL1kWShw=;
+        b=DUg7z7Lx3TqLued5q6v9syELQzAVoIMcOnWHaK91Pnkc6YTnmSf/hg+HUNyr4Zg9Dd
+         zu/ynkC1/WOad6iXVjPXvB6Ug9uRaLAqRIohaHLdTNFkEjfTwIbI7fxsuPwiuU6I24Z5
+         b9qZrYmWliC+17UQ2Yx5ODGrE2H9doHTB/u1tvKzGvwoWD7qu2cv4a7vH9MHjN20en/R
+         fey9FZCjq15HwLxJC471iUSZJmEKHC/wNOo2HDZCWJs2vzGGM/wCRDORm9nR62A57paS
+         WAW9alzb0f5c8mEwd2X7Ot9NyHmCeITBdnavmgnhViOuzXTAZokJmin0KgiI1SgEyga2
+         X9NA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797315283; x=1797920083;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Mf5sb9DrYGMjjp93azl4ZvtoT5kbkBt34XHlL1kWShw=;
+        b=FOceFHgvY0JRRDN/iMr6rWYMyFGBsZfyfjgyCFJziHQvtdW+GFgjeho9GTClfNdJoj
+         FUT1m/wm/Cw73xaZqFW5TUx6fkIpFAt88QZrLWXr2auf+GMQ+kBRJMS5gmmbQYnzZSZY
+         ndcbP0J5DNTgeV/BVwouB7DXTR7uRkggmFj/towt8xt1nsP9VP1FiHX7yRhPUDqynz/O
+         31CGcgnF1F4GT//nrSHcbINFOX4QYgBfYzmPGRnAqULBnmOOxq1/6GBv6MbZnKcSNspF
+         tdPhcPZnFvKQ0zghmldtdjCdOrS2YxNlyR4X7qRktYi/dUXLPFxvtGy9DZsjMIzrLyWN
+         1myA==
+X-Forwarded-Encrypted: i=1; AL+hErEBLWqunqIpeEk29ncEuM+9xyM5j+IiZVEGDUBJz8VgKrBkBWHdl3jfYQ9sqWu0b97U+VhoZNmZXw==@kvack.org
+X-Gm-Message-State: AB4q+uETZ6m9I+CG8bch2SVAawOyk05N3hDolmk4qHJJx7j7mEE1fBKX
+	gR1HGlaUsFPnBElyUROxpu3A76EI+t0aOa8NmnMYN6HOYDsfMAT5cZrpZ+nZdXdD8KM=
+X-Gm-Gg: AZFdTZcJHsbwXF/z6QsW9UClWx5TwzWfiW8w0eHjMsskmBavkKjZ+VRaVU1IeYIjMDT
+	GMZIRQyzPp8KWKuNfWBBnxrkm6a8c5kQu7QzzDUiP+gc2r70nQ++9ncwsm1NpenK/fk4YkgIWYG
+	grjfnKobf2FiEwUTPyk0V2HcZLU19wX0LFPwDjucr2I7SWkXgdRBFBOkblTH4S+uaAYwQe30jHx
+	9COa1yDhxq/Y0JH+r27RtcxNNIKyT7tcAFvw3b6iiw2s78YG3Mg6dfSGo/7FBI5TECUj6vAvLnK
+	DS2gjjoN8VSip8F7CwWDa6jcyBSt1pv0lkJy+owfk/ZU7czfaz2ILpjYE87cC5uL80sdbIcz0LV
+	5P/HKCq5H69kA05oEK6sI2igG/R6okKB8nVk9amHcghYgD1ag7stEohsYGSzOtGTH0B6IdN7FZl
+	tr3mlsncJclA4m08RkMPRzJ06beTFH+p86rhKVyiGN2dc5crpMAhfseMloGDVrWHYzjsJLO2VKK
+	rXSW+ji2h5JC4nbHvpFguczqVJhsbqlY7oW0Htc+TeBSa7Ds65J0QvHTjItj0wQ58nMpghCIdf5
+	NtYmUy2xmUV0QCEzhjujS5fwwzvnO8z2arTQy6l+ZXjEOtbYN3T9oI//ZDOSJPF5w1L89y9eq4V
+	96EqlwknuzRcdnTyJIjLQsPlJjMg=
+X-Received: by 2002:a05:6a00:182a:b0:8e0:91dc:9944 with SMTP id d2e1a72fcca58-8e9ea5d81bcmr6524119b3a.25.1797315282996;
+        Mon, 14 Dec 2026 22:14:42 -0800 (PST)
+Received: from MBP-Saravanan-D.civet-hops.ts.net ([2405:201:e012:b159:a1:2265:a312:b8e3])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef79703a0esm827891b3a.17.2026.12.14.22.14.20
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 14 Dec 2026 22:14:42 -0800 (PST)
+From: Saravanan D <saravanand@crusoe.ai>
+To: Pasha Tatashin <tatashin@kernel.org>
+Cc: linux-kernel@vger.kernel.org,
+	kvm@vger.kernel.org,
+	kexec@lists.infradead.org,
+	linux-mm@kvack.org,
+	kvmarm@lists.linux.dev,
+	liveupdate@lists.linux.dev,
+	Ackerley Tng <ackerleytng@google.com>,
+	Alexander Graf <graf@amazon.com>,
+	Anthony Yznaga <anthony.yznaga@oracle.com>,
+	Baolu Lu <baolu.lu@linux.intel.com>,
+	Chenghao Duan <duanchenghao@kylinos.cn>,
+	Chris Down <chris@chrisdown.name>,
+	Daniel Kiper <daniel.kiper@oracle.com>,
+	David Hildenbrand <david@kernel.org>,
+	David Matlack <dmatlack@google.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	James Gowans <jgowans@amazon.com>,
+	Jason Gunthorpe <jgg@nvidia.com>,
+	Jork Loeser <jloeser@linux.microsoft.com>,
+	Luca Boccassi <luca.boccassi@gmail.com>,
+	Maximillian Heyne <mheyne@amazon.de>,
+	Mike Rapoport <rppt@kernel.org>,
+	Pankaj Gupta <pankaj.gupta.linux@gmail.com>,
+	Pranjal Shrivastava <praan@google.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Praveen Kumar <kpraveen.lkml@gmail.com>,
+	Sagi Shahar <sagis@google.com>,
+	Samiullah Khawaja <skhawaja@google.com>,
+	Sourabh Jain <sourabhjain@linux.ibm.com>,
+	Tarun Sahu <tarunsahu@google.com>,
+	Tycho Andersen <Tycho.Andersen@amd.com>,
+	Vipin Sharma <vipinsh@google.com>,
+	Vishal Annapurve <vannapurve@google.com>,
+	Zhu Yanjun <yanjun.zhu@linux.dev>,
+	Alex Williamson <alex@shazbot.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	David Rientjes <rientjes@google.com>,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	Ingo Molnar <mingo@redhat.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Kevin Tian <kevin.tian@intel.com>,
+	Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Paul Turner <pjt@google.com>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Sean Christopherson <seanjc@google.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	x86@kernel.org,
+	Ard Biesheuvel <ardb@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Chao Gao <chao.gao@intel.com>,
+	Dan Williams <djbw@kernel.org>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	James Morse <james.morse@arm.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Vincent Donnefort <vdonnefort@google.com>,
+	Will Deacon <will@kernel.org>
+Subject: Re: [RFC v2] OrphanVM: The Caretaker approach for Live Update
+Date: Mon, 14 Dec 2026 22:14:11 -0800
+Message-ID: <20261215061416.27322-1-saravanand@crusoe.ai>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261207040844.3940737-1-tatashin@kernel.org>
+References: <20261207040844.3940737-1-tatashin@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 0/2] selftests/damon: add support for 32-bit systems
-To: SJ Park <sj@kernel.org>
-Cc: shuah@kernel.org, akpm@linux-foundation.org, damon@lists.linux.dev,
- linux-mm@kvack.org, linux-kselftest@vger.kernel.org
-References: <20261214152522.97165-1-sj@kernel.org>
-Content-Language: en-US
-From: Enze Li <lienze@kylinos.cn>
-In-Reply-To: <20261214152522.97165-1-sj@kernel.org>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam02
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 6ECA3A0003
 X-Rspam-User:
-X-Spam-Status: No, score=-5.5 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
-	version=4.0.1
-X-Stat-Signature: cxym8kupbje9xdt6bsdj4xtjoh8kh779
-X-Rspamd-Queue-Id: A4FDE40011
-X-HE-Tag: 1797314428-893424
-X-HE-Meta: U2FsdGVkX18FD4nIzi7Ph73k9FaBpOxoJkD46xy14XiybQ/oz9D2EnEyn2fdmYB3FtnW7+r+bzbxzXbRR/hj91X87eJf/G6Zu+6I5cMPYA8mFCp9yWtvlZ8Ns3ltX53WiQwCJAv/xqLc1hJXs3tsA0g2IwCd9yeOYyr58OEg0l1/KK07iXYsMx1IPiqUStCBQyjREj3BLeNN7pLrk/xap7SC2fTEdNLDPT+sq8FPA+3pYSzDXlFehj4uo7yv58jouD7apGK+RwowuOvdoxaALKYjjVU5vmHhkAvwtkezZlGmlXN4K5rbRNwcENXcCDgPJpy0OFV6ZEUjWeVZ/YZkO5/3xIbf/GqhTUcF4ksrxSBfA+/Dmof/vNeQVzRQWl6To8Fnn/gC2NZaq0mcsdaYQyH+Avo9gABcvS0ZxS/Dv0ddGWwu3UkqpF1QXb+PYrALiEEmhMWNzNRaNSkkg3X0YANRcXTakDQQByphe0HN7NtliUF3zmWqDJ7miUEHx77z64s5B+5JpsGprnAp5xP5p0QClaj+JyOYMuAfD+TN65c0VB4sGGa4fHs17oQgskBvBX7QdWBXM7hKyZa4GV4+kc8d3MdF/CmnwZI9EHGNHXJGY1xlunkMM29EyCXREjLiFjFyEPP/IqCmVU5pUpASz+X5dEACyqlwdqpb+BV0U9HssbdChUsIIk/FJIIFOS+uvGH1UkEN4eWQsN6SW5ax/49rJ0ATxz1NRUCwbv07sdcpNHY4ScN3A/b37JaRPGN+fSFWJ/+C0fdxGkocb5+vA7IHAy0Gxspl8wCfxiiuB0O+PvJEmAo6Lj6Ok5H+Xa5iQBYj1ARQnRAE60lLmvw1z5aBKpiNy/2/Ai00rjFI0zrhLEGMW0sjyjKXAMehklDYIkJ51fWKhSN/LKaCmTD6DJ0Wbrh4pEqYz6ooHLaaFdQW0OPxmJBfBQoVkf7GofeEJXyXUXZPljTTYB11k7D
- GSyohTYg
- S1/9zqJ2JAb5vLQFDjoalJOvBis+sy8qd2B1Yi5vhubQzBJNKp7/7Mn0nzFpXBfNPcw/hwaxoqC+MyHh+mbIg2v0Zrwu9CvbRxD3UiRaVqmHQ+uk=
+X-Stat-Signature: 9bmfxcoyurnt6dbci345ch9q1wucpjt9
+X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1797315284-376913
+X-HE-Meta: U2FsdGVkX1/Um1MVtA+7lxpjy5iRCbGnRwECAnxYXq2Avd/zXfMYXYpIu/cxn2o6TB6gXlA6z1i5wKwz+tD0tz3qRJos3/KIIHwJ/l0Mk16ERNVoihPz6+e5dvgvNhO03mbvnE5YBFBTwOrwE+ZQlReKPKKFozri0u7Vxlw1Yhv5NjKZzud8Q3yhv3WEU4BP0dwuSDF1eDDonfm/AbvjPUp7D24ffJc7nNLUtzfv3XeIsa7YLGMi1/6sy7kZla7RU6YAUSpwHuUKiKNlU+cbtl82WwimPzOvKsDWyK+wmSXb4AT8fscuFFvNHaQpnQPOkL7fEYRguJzr8ggUo3WQk86i0i3DLxnk7TM/a7qgSosFpndz9RGP6KQ63GQnVGt22wqduOaemp5ux2E66uw7oSR4/13s+0qZW1CyNV1o2sPisdrAee7d9Yjk94yhEzJcyY/O2hSxZnQGWMGs9YdRG1B4ExNv9AhT2KJGDhjaAuaJ8SWHSB+WiuGEWeQk3a58LPt4Via0kjuC/YKPp/o69okvubBpyVOW353SYXX1UmEPATzsd2wJQlBaQ4+U9yehETULfwvAyX2WGJrPLVyesC/nGgeUmdBRO18eDPvDBV101REB39XIZohoSB1zJmJl/vYR6PCOnNCKgh0f+SRe0ZOjTpA6bKzyvYPWxuoNFxvcZLeTiIJ00uwM1MrAjTiWS1mZNOXfQmdLpVunMfz1WWvsKpaqZIbcqpLENMi3a3hNqjBfkQ6rHwy26weY7JIGBqcbbmy7+IuCJruMsq5L++TnHkSU2bjq9Jbck32xFB7D5nUl0++6FQsavrNJJFnBJrTjcZ09dW1/dgqAfJfuWrL1V0nIY9F5ajsv3vByC1rE9vRSGKb0groyIQEuyi3XazhhYJH3LV+x4qZSFwYdVLp03uEKWDWZCuUqQQruf7IOFojavFreK2cfWLT4+ci3suqkyO23Io2N+tEim8A
+ XtpQi7V/
+ fei/67iiVUY6zQq3tXaeJxtjlAzYZ6eRrMgBPTpshTONEnWPIKNxEbawLCfZVPNUTg8LmOVtEc5U4wldWbMjTZEyw+U+PYIpDpyYPdu1DvNCbwYG3kuUlOUW0Ea1ZGQISA4E4dovzYCYfSdm+yMa+sm+VeKjc3NvldWRLHu+h5kGKRmhLaU2Mh1mcsNxrMMIzjXZwtUVCQ2BfJVYA0sfmNSpxRii0HflqAn2rnqAW385wXHyki/U5bC9s6Fxm5648rYk61xNcr27HkUTQiGD3Hc1jbxDmgxf5cBW4ov8g9kwypLWmhv/B/9vflhsYlGZqCr52bbYJtK9TPOfH4RtCgpvUaqBtmZIyV5H9Xnzr11FzTnReveOdKYl/4OsrVA01zcFs4bKAttTGGttadqniY5sxwAo0LrXrMmybp/LBsPFhLYKcJ9EbKDxkGy4Aj4pV72woskejjGzcaYV8/Z4DfSAW9EHyIJfJLjono2F0qlvUiQWixQV+u/VaXalnVVawRKBTXSTgLcG82vT7DZupdYNrKyYJvXXmbBHn7VJeiqLdy5n6Hq29MSeww+g8JeKJt47lP7DshSgrr2w7o0OnC6aB9lIlcDjuTRfj+byNjShxN1neMtvI2c75vpZ3IH+r8yLqIzs6x4OXuoint8RNI3v6p9mluG7e3Xqo
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -102,21 +186,120 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi SJ,
+Hi Pasha,
 
-On Mon, Dec 14 2026 at 7:25:21 AM -0800, SJ Park wrote:
-> On Mon, 14 Dec 2026 16:15:29 +0800 Enze Li <lienze@kylinos.cn> wrote:
-[...]
-> 
-> As I also commented on v2, please share the revision plan first and wait for
-> additional comments before posting a new version, from the next time.
-> 
+Thanks for writing this up. I raised this on Dec 14,2026 Hypervisor Live
+Update call and I am following up here so the questions are on the list
+with the relevant parts of the RFC next to it.
+
+On Sun, Dec 06, 2026 at 11:08:43PM -0500, Pasha Tatashin wrote:
+> Management Gap: the interval in which the host has no functioning
+> control plane: from MO1 starting kexec until MO2 is ready to take the
+> VMs back. With LC1..LCn, the VMs keep running through it.
+
 [...]
 
-Noted.  From next time, I'll reply to all comments and share my revision
-plan in the previous thread, and give others, say, a day or two to add
-comments before posting a new version.
+> The invariant keeps the rest of the design simple. Device, IOMMU and
+> interrupt-remapping state have exactly one owner chain, MO1 -> KHO ->
+> MO2, and LC is not on it.
+
+[...]
+
+> LC services the data plane. It cannot perform control-plane hardware
+> accesses: PCI config-space writes, FLR or reset, MSI-X vector
+> reconfiguration, host-backed storage or network I/O, and host-managed
+> guest memory allocation (page faults on unpopulated or overcommitted
+> memory).
+
+The three cases that follow this paragraph are all requests that the
+guest or the VMM starts, and each one is either deferred, absorbed by a
+guest retry or blocks a vCPU until MO2 is back.
+
+I could not find the case where the device itself asks the host for
+service while the guest runs. An SR-IOV virtual function is the example
+I have in mind, and mlx5 is where we have seen it.
+
+We pass ConnectX-7 InfiniBand VFs to guests with vfio-pci. The RDMA data
+path of such a VF needs nothing from the host, which fits the LC model
+well. The RDMA control path is different. When a guest creates a queue
+pair or a completion queue, or registers a memory region, the guest's
+mlx5 driver sends CREATE_QP, CREATE_CQ or CREATE_MKEY on the VF's own
+command queue. The VMM does not trap any of this. Because the on-chip
+SRAM is very small, the firmware then needs somewhere to store the new
+context, and it stores it in host memory. When the pages it already
+holds run low, it raises a PAGE_REQUEST event on the PF's event queue
+that names the VF's function id and a page count. The PF driver in the
+host answers by allocating those pages from host memory and giving them
+to the firmware.
+
+This is the steady path for a running guest and not something that only
+happens when the VF is enabled. We have traced it from guest verbs down
+to the host page allocations, and on our hosts the firmware pages held
+for VFs grow with the RDMA objects the guests create. A large memory
+registration alone can ask for many thousands of pages.
+
+During the Management Gap the PF has no driver. MO1 has started kexec
+and MO2 has not probed the PF yet, and the LC cannot stand in because
+it has no PCI subsystem and is not on the owner chain. So a guest that
+registers memory or opens a connection in that window causes a page
+request that nobody answers. The mechanisms in Section 4.5 do not seem
+to apply either, because the request never passes through the VMM. It
+goes from the guest driver to the firmware and from the firmware to
+the PF.
+
+> MO1 keeps only its housekeeping CPU(s) and executes kexec into MO2 while
+> LC1..LCn keep running their VMs. MO2 boots as it would boot normally
+> during live update, skips preserved pCPUs in smp_init(), initializes
+> host devices, and adopts the preserved PCI/VFIO/IOMMU/IRTE state without
+> resetting active pass-through devices. The duration of this phase does
+> not affect guest execution; it only bounds how long the control-plane
+> limits of Section 4.5 apply.
+
+For a VF this is where I am unsure. The guest's mlx5 driver is waiting
+on a firmware command that cannot complete until the PF driver gives
+pages, so the length of the gap does reach the guest, through the
+command timeout in the guest driver. I do not know what the firmware
+does with a page request that stays unanswered, and that may be a
+question for the mlx5 maintainers.
+
+1. Is a device initiated request to a host PF driver meant to be a
+   fourth case in Section 4.5? If so, is the expectation that the
+   device holds the request and MO2's PF driver picks it up after it
+   adopts the PF ?
+
+2. Does the design expect the PF driver to prepare before MO1 starts
+   kexec, for example by giving the firmware enough pages for its VFs
+   ahead of time, and would that be a new step for PF drivers in the
+   freeze path ?
+
+3. Is there a bound on the Management Gap that a PF driver or a guest
+   VF driver can rely on?
+
+4. Or is the expectation that an RDMA guest gets the PF itself, so the
+   guest's own driver gives the firmware its pages and nothing is
+   needed from a host driver during the gap ? That would take the PF
+   away from the host, and we use the PF today to limit the firmware
+   pages each VF can consume.
+
+>  | T3.7 | VFIO live-device preservation and BAR dma-buf preservation     |
+>  |      |   Keep bus mastering and DMA active without reset at freeze;   |
+>  |      |   preserve PCI config state, resizable BARs, SR-IOV PF/VF and  |
+>  |      |   iommufd domains (ATS, PASID); VFIO BAR dma-buf handler for   |
+>  |      |   P2P and LC exposure                                          |
+
+I read this, and item 5 of David's PCI roadmap [1], as preserving the
+PF's SR-IOV configuration from MO1 to MO2 so the VFs are not torn down.
+The November 30 notes [2] also mention NVIDIA looking at live update in
+mlx5_core. All of that is about carrying state across the kexec. My
+question is about the time in between, which a plain live update does
+not have to think about because the guest is paused for it.
+
+For us this decides whether the caretaker can run RDMA guests through
+the gap or whether those VMs have to stay paused.
 
 Thanks,
-Enze
+Saravanan D.
+
+[1] https://lore.kernel.org/all/20261001232133.560284-1-dmatlack@google.com/
+[2] https://lore.kernel.org/all/20261211040528.193294-1-tatashin@kernel.org/
 
