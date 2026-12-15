@@ -1,85 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8A8AF606A336
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 13:09:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9DB7C606A31D
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 13:16:28 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=be0alBAN
 Received: by kanga.kvack.org (Postfix)
-	id 7A9D36B05B3; Tue, 15 Dec 2026 08:09:38 -0500 (EST)
+	id A05546B05B3; Tue, 15 Dec 2026 08:16:27 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 782046B05B4; Tue, 15 Dec 2026 08:09:38 -0500 (EST)
+	id 98BE46B05B5; Tue, 15 Dec 2026 08:16:27 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 6BDB56B05B5; Tue, 15 Dec 2026 08:09:38 -0500 (EST)
+	id 854D66B05B6; Tue, 15 Dec 2026 08:16:27 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 1DDEA6B05B4
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 08:09:38 -0500 (EST)
-Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 774AA1C22DA
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 13:09:37 +0000 (UTC)
-X-FDA: 85546249194.05.2C61C0F
-Received: from outboundhk.mxmail.xiaomi.com (outboundhk.mxmail.xiaomi.com [118.143.206.90])
-	by imf08.hostedemail.com (Postfix) with ESMTP id 17E0F160017
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 13:09:33 +0000 (UTC)
-Authentication-Results: imf08.hostedemail.com;
-	dkim=none;
-	dmarc=pass (policy=quarantine) header.from=xiaomi.com;
-	spf=pass (imf08.hostedemail.com: domain of donghui@xiaomi.com designates 118.143.206.90 as permitted sender) smtp.mailfrom=donghui@xiaomi.com
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 5D4B16B05B3
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 08:16:27 -0500 (EST)
+Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id C7D9A1A065E
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 13:16:26 +0000 (UTC)
+X-FDA: 85546266372.27.7C6C0B0
+Received: from va-1-114.ptr.blmpb.com (va-1-114.ptr.blmpb.com [209.127.230.114])
+	by imf10.hostedemail.com (Postfix) with ESMTP id A2212C001C
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 13:16:21 +0000 (UTC)
+Authentication-Results: imf10.hostedemail.com;
+	dkim=pass header.d=bytedance.com header.s=2212171451 header.b=be0alBAN;
+	dmarc=pass (policy=quarantine) header.from=bytedance.com;
+	spf=pass (imf10.hostedemail.com: domain of liuxiang.277@bytedance.com designates 209.127.230.114 as permitted sender) smtp.mailfrom=liuxiang.277@bytedance.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797340175;
-	b=XGVfhipS5QV6ywaYwvnc6s6gqy42NwHCYO1R5/W4QYbHNBFm5S5lEng7cnCXUUELHWQoNI
-	p943ZngiMJQqqVZVaL7fkw8GysEOghcmD5E3qP6DpxKPV3XETrZBUfb8uXIqrUy7JK+O9u
-	idxyE49AT3V4uRNsvysYZV6/6WycWak=
+	t=1797340582;
+	b=hu11iCrzu7wjErasjjnewBMLp0bQmfIAdab4xTMzAaVkNa9B/ZRld6E4KNQMzc/0dlPiUF
+	w4TpC1PztevXbMOtGOgr83dCqcWzce8QrNiMfgIO5o/L/UGBr6zlz2LDsDqXqf50ZSO3o7
+	iZpo/84JzV1MEeoLFIebxxGBSbkX9Ok=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797340175;
+	s=arc-20220608; t=1797340582;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=3IucjyJPxDW8fIK4mIm9/GuOfmwFfaGhPRfCfMs3Kgc=;
-	b=tR43buxsnHZguYNRLuysQMwMNbSClREESkf/cY3BpYdhbpv6zl9qaHIFR2eSGK8HrAGill
-	+IyymedNbbO6od621C7hkK/plAPFJ4eHStmKI7Wb/jAzBEXUZqOw5tDGb1OeW0+iB/AMb3
-	n6BIcfW2gaaIpvQHqOwqdfnhMVuSba4=
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=oax0ltW+gIxHnLvW6CMUNEv4aohrxyCB7poiE4wbUt8=;
+	b=OmbgQs5N7GoEg0f6uWHfCScQtGWee7LQlk0DwXvRI/tC9g9PDcLJf71tX11nFEn8Icym71
+	9WCegzZMJZQqAGZsw2CxIFw7ZRztn5GvqdkVD7ACAGcGIgzy0hCxXALqPXuRFDCui/8dAw
+	FMYyY9Fu2Q3SQugK+JwwRDwYRZmVqRo=
 ARC-Authentication-Results: i=1;
-	imf08.hostedemail.com;
-	dkim=none;
-	dmarc=pass (policy=quarantine) header.from=xiaomi.com;
-	spf=pass (imf08.hostedemail.com: domain of donghui@xiaomi.com designates 118.143.206.90 as permitted sender) smtp.mailfrom=donghui@xiaomi.com
-X-CSE-ConnectionGUID: Z8I9BJ51RlGQfXSt5Sj5oA==
-X-CSE-MsgGUID: wBv8PbXtTZyCfqCS8TTqPQ==
-X-IronPort-AV: E=Sophos;i="6.29,103,1794844800"; 
-   d="scan'208";a="172953695"
-From: Hui Dong <donghui@xiaomi.com>
-To: <linux-rt-devel@lists.linux.dev>, Matthew Wilcox <willy@infradead.org>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-CC: <linux-mm@kvack.org>, Andrew Morton <akpm@linux-foundation.org>,
-	<linux-kernel@vger.kernel.org>, <sashiko-bot@kernel.org>,
-	<sashiko-reviews@lists.linux.dev>, <tianxiaobin@xiaomi.com>,
-	<xiaoyaoli@xiaomi.com>, <ningzuobin@xiaomi.com>, <ningbo1@xiaomi.com>
-Subject: [RFC PATCH v4 1/1] mm/filemap: wait for the xarray lock instead of spinning on a frozen folio on PREEMPT_RT
-Date: Tue, 15 Dec 2026 21:09:27 +0800
-Message-ID: <20261215130927.1586-2-donghui@xiaomi.com>
-X-Mailer: git-send-email 2.53.0.windows.2
-In-Reply-To: <20261215130927.1586-1-donghui@xiaomi.com>
-References: <20261210114352.2936-1-donghui@xiaomi.com> <sashiko-outbox-263293@kernel.org>
- <20261215130927.1586-1-donghui@xiaomi.com>
+	imf10.hostedemail.com;
+	dkim=pass header.d=bytedance.com header.s=2212171451 header.b=be0alBAN;
+	dmarc=pass (policy=quarantine) header.from=bytedance.com;
+	spf=pass (imf10.hostedemail.com: domain of liuxiang.277@bytedance.com designates 209.127.230.114 as permitted sender) smtp.mailfrom=liuxiang.277@bytedance.com
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1797340576; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=oax0ltW+gIxHnLvW6CMUNEv4aohrxyCB7poiE4wbUt8=;
+ b=be0alBANSWJxJmNTS7T/Sni37vGKu0nfHR0vFBwXRnQZ4cBUnY2RpNxqWebxCRr4OMJxEN
+ 6H8nLzFQczFHvLAFQZ1ZxEqp8S+ByB9JUe0TRhHW4P+Lew4hDMzjJC5gA0ubdRcIM7WiCB
+ q903fL6GsrPS5R7GGxdElYxihNZSTelq58rPefPM5kqMUeqUfrmFzde5S3YiUCs147SlFZ
+ qctT4Gm7m8UP+RWzq9MPqJgLiWqt/s6ToXtLEKunZKhSKZ6Ur8+GvOgOcBuqDBr0o3ndCd
+ FqVO8QCuqJWOjikg/4bh66ImOsJO0yVIcA0LuzDf6o2EX4BN1oQPl2d1rbk0dA==
+Message-Id: <20261215131554.799168-1-liuxiang.277@bytedance.com>
+Content-Transfer-Encoding: 7bit
+X-Original-From: Xiang Liu <liuxiang.277@bytedance.com>
+X-Lms-Return-Path: <lba+26b213d9e+6963be+kvack.org+liuxiang.277@bytedance.com>
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 15 Dec 2026 21:15:51 +0800
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: bj-mbx09.mioffice.cn (10.237.8.129) To YZ-MBX13.mioffice.cn
- (10.237.88.133)
-X-Stat-Signature: mn1esindkg17bufha8tsj8wyguxix6so
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.20.1
+To: "Andrew Morton" <akpm@linux-foundation.org>, 
+	"Kairui Song" <kasong@tencent.com>, "Barry Song" <baohua@kernel.org>, 
+	"Bo Zhang" <zhangbo56@xiaomi.com>
+Cc: "Johannes Weiner" <hannes@cmpxchg.org>, 
+	"Michal Hocko" <mhocko@kernel.org>, "Qi Zheng" <qi.zheng@linux.dev>, 
+	"Shakeel Butt" <shakeel.butt@linux.dev>, 
+	"Axel Rasmussen" <axelrasmussen@google.com>, 
+	"Yuanchu Xie" <yuanchu@google.com>, "Wei Xu" <weixugc@google.com>, 
+	"Baoquan He" <baoquan.he@linux.dev>, 
+	"Baolin Wang" <baolin.wang@linux.alibaba.com>, 
+	"Yu Zhao" <yuzhao@google.com>, "wang lian" <lianux.mm@gmail.com>, 
+	<linux-mm@kvack.org>, <linux-kernel@vger.kernel.org>
+From: "Xiang Liu" <liuxiang.277@bytedance.com>
+Subject: [PATCH v2 0/3] mm/mglru: fix premature OOM under min_ttl_ms
+X-Stat-Signature: ou5cfjswu6yxut4558p9sfimh63ku3k8
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Rspam-User:
 X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 17E0F160017
-X-HE-Tag: 1797340173-507612
-X-HE-Meta: U2FsdGVkX1/KaQ2/6IFCvuJxYi5U2umPTPdVCLwsCGuqGtsn2AD7U5zvZlqinl7wpxPjwmgLTWCHPyalVxDfftPTpeSS2303LgqOxSR4K8LT9rdglxsMAcKYDag/V80rTXtD1FLVobnMqcD/Icyai8CN5mqOBVCcGtlqfLgDY4GnxXel5dmPGfSe7MksEr9QZZn4/prRtepSjEeSVzTAuTPsJO9RpSFMXQAXuLtkB29vU/K4lMjJxjtWBR5aQi5mcdzS6Yy/buNi2e0ne3iw6D0RbzhqXlFUUZCNW9379LFx1Sjnz5761OeE3yaK4ezFnKXz1gqIFCDqpQKe8EVUZneiE7FdM7ENR9PeOUmZYhalFvZpD9pyGrIYMP/nZqM2aSIcePumgubWKGfk2N/JsxZbCrMehgu5bKXfVkT01ZDeGlDV9SgHw/i7m56Ai+YKDFAH8j86zEr0ac9Z/4MRitfN1ulMr8iJEp385R+SyCsvHBbzME6TFuRuwatMilHkrJbyLLk8ZK2yqZt5cuvSeieNqPbb2xQ+YZPLfxhN0vuuZDOa4TibGNmrn19xh8eUBHdIj3ZmnJv001eCm9vAj5iVzbijPnGKAra9hyLfS7DOlEKNLBfYVGTqP849ZlfuEGdpMDeSMCBGkncvhFa22CMBZ+S4yGWrWlpaZ53kfb/W7m+taUNUz3S+AuGpqcYhazaQtYTx6XuOScGlxga6AXrnpl0fViY/Ym+AWQu2BNeb8S/VB0XLgl6gEHFwgA2XrZrnzhTk8A4U66xkMytHGTuCzkivpVnPKDl8cam64mMt63DYkRBvH//J69igAHnWIlaka2NCSJN79cNYSIvXvV8YbPNofmK3GJZKb8mbwycBcRHSoNWnGkDX942z+eNB87DEEmMblUewD7MG49bpA1agL6c8QNCoxmnj5NlZtOpgH6Hko+dmHh6ZFWiendKGntG3z26dMBmm5FbbS00
- 8aMrrml+
- 4j7FNVe+1PcpYNp28abDEZYXHEyBkfrfQGAynOAeJ0SPMzwUT5BUiPyn1oGvtlRZ+lGXpwIekOwfr2CeSKBReHIARM/AQnhGNXdGVJdwBgBPqxlVmftJE9GJxUlLo36zcyVD3dxm7xxHuA4a4sGpRL+vVE0i61/BrQ7akzq2WgFNEyuLTlQX8bJeXQ3opyTpBke7lyn5mNL5l/2+wMHe5pOObBbIbXpNcFMIGH8nWcVB6HJE=
+X-Rspamd-Queue-Id: A2212C001C
+X-HE-Tag: 1797340581-738900
+X-HE-Meta: U2FsdGVkX19flxdkbT4ogzhQqQOQsT7gg6ixAlVfKTxunsCARt/8no0qtthbpBuzPUsDHqv5t8UJbkYa+rVl9lpe8gQJTdqqbNcY5zttDj5uO29INdZZYgrkrZfnezZlvAQ3XqHGHDjcI4dc7Na5TgEhlSoEwCECM0b41eOoO+9MDA2y+Ag+7elwJ83mz9Cfmxt/MA+lIC+J7VNInfn8WbCxlv781HUjkWnYFhrYQDnccaMaxYf5AeynjrgCGbt5J4SMXCnqG+r6kD0Ab/lww3GYbEIpsQVxqJfi/IF7Xcy0pSOpQlBiRn+57B3PW0FaEi8UfgbDsYqGHiqIBH5iMnvFXMSTC+7xxKq1Qw9dCsvnazIyIEYcxgcjFXKb7AE3Fv2lMr1D+R8d3Hl/zdD6R1Y3lppSJQYPQXFLXRgOaD+PqWMtY4ItejjFp0vojj6RanWNm+4J+Ki/sJS5OP69Vgf330uaSPpM8Jj0jZL+807ogFlr5CwvC0c22b/buIGcF/+7+zHRvwTqY5Z45e5JMrq+Xl8VDWSZxV79XlsskiAuqWFal0FE8SkVQ47P5XNHHIuO2+PT1rPPJhdujC1wSLbHELU6D85chzRJs3BkTmtBloc8dCLppnAy7wH9kqhvKnWmdHrrcuU1tROaV9GUPvrrC52idD+BH0alMCKS1iOrn8+BrvU7ezT0DOcGaP/8/r2T9CioWjP8/RrDpuutk005tOqTCpfTu37NRQrg4AzpqVUc3vzJgMtBwHcOHUnc18kOvjRTs7pXPCTbjCYdAqO1bQPeQYgB/8zFy1OfOqarUlicF2IIFCs4m27c2cxwzsVMehiLZkgnjmveK6Qe9yVv88yHcJSWN2mRV2g1LIGvJ006JZVz8eq9NTgfTlOQkeRJrw78FXW4dFqedGDF7fpoARq3rD3okgswvvMrX6uke+2e1vde0rIv7EDQWFu/+OvmEMiw4rp453T3Jb3
+ Q9y9bAqK
+ yIB5g2jhfQ99zQLmQcGW50qKIMy0qHPLB6ciq4Lbztyr2LGBI1AkV/+/UCk4UDENzqEhQ53VSRayuDWeG7ua1YYhfWGbHxx/30GC+BSGa9nC9ouwYWU9eXxJMcVIN8T4Rfk2HrXmIfC49Z8Hh9YOcLOzYooo/h2U2dW89fBONtQzkDm597zm+0wEHidRGf2mbmj7yV9U1HyNZ7AyBJtGYHWJ7Dl1pH1a9ZLEJPDoF08bGwEKud6gs96/XznGnRwcyE8waGis8MeNmw25fJe8qvJwVJrxR1y68/jlO9mIE+FK8iSsn+sjdeA26/lNX9BL+iXo1H1MRzVgAK7sGIMOPf0wavw8fviE+VwHcF73djJ5TkKOoJXLVbk5nmLAjl1pEusU4vgcIkWdhvkbYqi8lV0rNIM5Qq7yBA6IQhDYneZEDcVwyQMAzjwR7H27bzLeecVFfkI8jY0O4jMDU9KonKpNKVlXpBxaxtYA3Qk17g58nZk/SSza/cOEyrTurIpAJn60Q9vPYxASsNm14syNrZmqLW8ymM9o6aH3MCn+4yii5PVEvSfRUzvlWXg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -88,230 +98,87 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Reclaim and migration freeze a folio's refcount while it is still in
-i_pages, under the xarray lock, until it is deleted or replaced.  Without
-PREEMPT_RT that window runs with interrupts disabled, so the lockless
-lookups that fail folio_try_get() on the frozen folio retry only a few
-times.
+This series fixes premature OOM kills in lru_gen_age_node() when
+min_ttl_ms is enabled, following the discussion with Barry Song and
+Bo Zhang [1] and review feedback on v1 [2].
 
-On PREEMPT_RT, xa_lock_irq() is an rt_mutex that disables neither
-interrupts nor preemption, so the window is preemptible.  A SCHED_FIFO
-reader can preempt the SCHED_NORMAL holder (reclaim, kswapd) mid-window and
-retry on the frozen folio: it never sleeps, so it never joins the rt_mutex
-wait list and priority inheritance cannot see it.  A SCHED_FIFO task on
-another CPU blocking on the same xarray lock boosts the holder to the
-waiter's FIFO priority; the holder and the spinning reader are then
-equal-priority FIFO tasks on the same CPU, and SCHED_FIFO does not
-round-robin equal priorities, so the holder never runs again.  The reader
-also keeps its RCU read side open, which stalls grace periods.
+Overview:
 
-Make a failed folio_try_get() sync with the xarray lock before retrying: the
-reader blocks on the rt_mutex, priority inheritance boosts the holder, and
-the retry sees the final state of the slot.  This is the same fallback
-mnt_get_write_access() uses for mount_lock.  The lock is taken only on
-PREEMPT_RT and only in a preemptible context: an atomic caller such as the
-non-sleepable page-cache readers behind bpf_dynptr_from_file() and
-build_id_parse_nofault() must not sleep on the rt_mutex, so it keeps
-retrying, exactly as it does without this patch.
+- Patch 1 skips lru_gen_age_node() during boosted reclaim
+  (!sc->may_writepage || !sc->may_unmap), mirroring
+  lru_gen_shrink_node().  Otherwise, because sc->may_swap is cleared
+  during boosted reclaim, anon-heavy workloads with few file folios can
+  hit a false OOM even while the node is balanced above WMARK_HIGH.
+- Patch 2 removes the ineffective set_initial_priority() call from
+  lru_gen_age_node(), where sc->nr_to_reclaim is still 0 on the first
+  pass and where patch 3 caps priority at DEF_PRIORITY / 2 anyway.
+- Patch 3 caps the priority passed to lruvec_is_sizable() inside
+  lruvec_is_reclaimable() at min(sc->priority, DEF_PRIORITY / 2).  This
+  lowers the first-pass per-memcg floor from 16 MiB (1 << 12) to
+  256 KiB (1 << 6) to avoid premature OOM across many small memcgs,
+  while naturally avoiding Sashiko's 1-page residual issue and
+  preventing tiny idle cgroups from aggregating to suppress min_ttl OOM.
 
-These four loops are the only ones in mm/filemap.c that go back to the same
-index after a failed folio_try_get(): filemap_get_entry(), find_get_entry(),
-filemap_get_folios_contig() and filemap_get_read_batch().
-next_uptodate_folio() steps to the next entry instead, so it needs no
-change, and ksm_get_folio() has no mapping to wait on.
+Changes since v1 [2]:
+- Patch 1: carried Reviewed-by from Barry Song, added Sashiko
+  Reported-by/Closes tags, and quoted the relevant Sashiko bug report
+  description.
+- Swapped patches 2 and 3 per Barry Song's suggestion: patch 2 now
+  solely removes the ineffective set_initial_priority() call from
+  lru_gen_age_node().
+- Patch 3: switched from node-level summing (lruvec_reclaimable_size())
+  to capping priority at min(sc->priority, DEF_PRIORITY / 2) in
+  lruvec_is_reclaimable() as suggested by Barry Song, addressing
+  Sashiko's 1-page residual finding and keeping max_zone in
+  lruvec_is_sizable().  Added Sashiko Reported-by/Closes tags.
 
-Each loop also tells lockdep up front with filemap_lock_annotate_xa_lock()
-that it may take the xarray lock.  The annotation fires under exactly the
-same condition as the lock above, CONFIG_PREEMPT_RT and preemptible(), and
-that gating matters twice over.  On a non-RT kernel the lock is compiled out,
-so the lookup never takes it and there is no ordering to prove: an
-annotation there would assert a dependency the code never creates.  And it
-would not be harmless either, because might_lock() marks the class as used
-with interrupts enabled while the same xarray lock is taken from bio
-completion in __folio_end_writeback() with interrupts off, which is exactly
-the inconsistent lock state lockdep reports.  find_get_entry() is annotated
-by its callers, ahead of rcu_read_lock(), so gang lookups do not re-run the
-annotation for every entry.
+Out of scope: per-memcg min_ttl enforcement during reclaim (the first
+issue noted in commit "mm/mglru: restrict eviction accounting to
+eligible zones") and high-order (sc->order != 0) OOM handling.
 
-Tested with a deterministic in-kernel reproducer that forces the race: a
-SCHED_FIFO reader is woken inside the freeze -> removal window and looks up
-the frozen folio through each of the four loops, while a second SCHED_FIFO
-task blocks on the xarray lock and boosts the holder.  Without the patch the
-reader spins forever in every loop; with it, every window hit took the wait
-path (87k-396k hits per loop), the longest wait was 100 us, and no reader
-spun.  A 7.4 hour run under continuous reclaim completed with no stall and
-no warning, and a PROVE_LOCKING kernel that took the wait path several
-hundred thousand times reported no lock-order problem.
+Testing (512 MiB QEMU VM, MGLRU enabled, plus W=1 builds with
+CONFIG_MEMCG=y/n and CONFIG_LRU_GEN=y/n):
 
-Signed-off-by: Hui Dong <donghui@xiaomi.com>
----
- mm/filemap.c | 64 ++++++++++++++++++++++++++++++++++++++++++++++++----
- 1 file changed, 60 insertions(+), 4 deletions(-)
+- Many small memcgs (72->176 memcgs, <= 4 MiB clean ext4 file cache
+  each, min_ttl_ms=1000, boost=0):
+    baseline: OOM-killed reader at group 110 (oom_kill=1)
+    patched:  completed all 176 groups, reclaimed 62,150 pages
+              (oom_kill=0)
+- Protected memcg (one memcg holding 160 MiB of expired file cache below
+  memory.min=220M, alongside an unprotected young pressure memcg,
+  min_ttl_ms=20000):
+    patched: kswapd OOM-killed the unprotected memcg while the 160 MiB
+    protected cache remained intact byte-for-byte
+- Boosted reclaim (512 MiB swap, ~270 MiB of expired anon pages,
+  < 64 file pages, ~172 MiB free well above the ~10 MiB high watermark,
+  ~6 MiB watermark boost, min_ttl_ms=10000):
+    without patch 1 (patches 2+3 only): kswapd OOM-killed the anon
+    workload during boost
+    with this series: 11 boosted rounds returned early without memcg
+    walk or OOM
+- 70 x 1-page expired memcgs (70 expired memcgs holding 1 file page
+  each -- 70 pages total >= MIN_LRU_BATCH, each below 64 pages --
+  alongside a young pressure memcg allocating anon memory,
+  min_ttl_ms=10000):
+    patched: kswapd still triggered OOM on the young pressure memcg
+- Empty/tiny expired memcgs (20 expired memcgs totaling 11 file pages,
+  or 20 empty expired memcgs, alongside a young pressure memcg,
+  min_ttl_ms=10000):
+    patched: kswapd triggered OOM as expected
 
-diff --git a/mm/filemap.c b/mm/filemap.c
-index 5895c9a7b..7d31857b6 100644
---- a/mm/filemap.c
-+++ b/mm/filemap.c
-@@ -1913,6 +1913,46 @@ EXPORT_SYMBOL(page_cache_prev_miss);
-  * folio_put().
-  */
- 
-+/*
-+ * PREEMPT_RT: whoever freezes a page cache folio (step A above) holds the
-+ * xarray lock until the folio is deleted or replaced and unfrozen.  Without
-+ * PREEMPT_RT that lock disables interrupts, so the lookup loops below that
-+ * retry on a frozen folio end quickly.  With PREEMPT_RT the holder can be
-+ * preempted by the very task that then retries here, and a retry loop that
-+ * never sleeps is invisible to priority inheritance: the holder may never
-+ * run again.
-+ *
-+ * So on PREEMPT_RT, when folio_try_get() fails in a preemptible context,
-+ * lock the xarray once before retrying: the reader blocks on the rt_mutex,
-+ * priority inheritance boosts the holder, and the retry sees the final
-+ * state of the slot.  An atomic caller (for example a non-sleepable BPF
-+ * program reading the page cache) must not sleep on the rt_mutex, so it
-+ * keeps retrying, exactly as it does without this patch.  The lock is rare,
-+ * so the loops tell lockdep up front
-+ * with filemap_lock_annotate_xa_lock().
-+ */
-+static inline void filemap_lock_xa_lock(struct xa_state *xas)
-+{
-+	if (IS_ENABLED(CONFIG_PREEMPT_RT) && preemptible()) {
-+		xas_lock_irq(xas);
-+		xas_unlock_irq(xas);
-+	}
-+}
-+
-+/*
-+ * Tell lockdep up front that a lookup loop below may acquire the xarray
-+ * lock on PREEMPT_RT.  Annotate only there and in a preemptible context:
-+ * on !PREEMPT_RT the helper above is compiled out, and the xarray lock is
-+ * taken with interrupts disabled there, so an unconditional might_lock()
-+ * from a process context would trip the IRQ-state usage check.
-+ */
-+static inline void filemap_lock_annotate_xa_lock(struct xa_state *xas)
-+{
-+	if (IS_ENABLED(CONFIG_PROVE_LOCKING) &&
-+	    IS_ENABLED(CONFIG_PREEMPT_RT) && preemptible())
-+		might_lock(&xas->xa->xa_lock);
-+}
-+
- /*
-  * filemap_get_entry - Get a page cache entry.
-  * @mapping: the address_space to search
-@@ -1930,6 +1970,7 @@ void *filemap_get_entry(struct address_space *mapping, pgoff_t index)
- 	XA_STATE(xas, &mapping->i_pages, index);
- 	struct folio *folio;
- 
-+	filemap_lock_annotate_xa_lock(&xas);
- 	rcu_read_lock();
- repeat:
- 	xas_reset(&xas);
-@@ -1943,8 +1984,10 @@ void *filemap_get_entry(struct address_space *mapping, pgoff_t index)
- 	if (!folio || xa_is_value(folio))
- 		goto out;
- 
--	if (!folio_try_get(folio))
-+	if (!folio_try_get(folio)) {
-+		filemap_lock_xa_lock(&xas);
- 		goto repeat;
-+	}
- 
- 	if (unlikely(folio != xas_reload(&xas))) {
- 		folio_put(folio);
-@@ -2125,8 +2168,10 @@ static inline struct folio *find_get_entry(struct xa_state *xas, pgoff_t max,
- 	if (!folio || xa_is_value(folio))
- 		return folio;
- 
--	if (!folio_try_get(folio))
-+	if (!folio_try_get(folio)) {
-+		filemap_lock_xa_lock(xas);
- 		goto reset;
-+	}
- 
- 	if (unlikely(folio != xas_reload(xas))) {
- 		folio_put(folio);
-@@ -2165,6 +2210,7 @@ unsigned find_get_entries(struct address_space *mapping, pgoff_t *start,
- 	XA_STATE(xas, &mapping->i_pages, *start);
- 	struct folio *folio;
- 
-+	filemap_lock_annotate_xa_lock(&xas);
- 	rcu_read_lock();
- 	while ((folio = find_get_entry(&xas, end, XA_PRESENT)) != NULL) {
- 		indices[fbatch->nr] = xas.xa_index;
-@@ -2214,6 +2260,7 @@ unsigned find_lock_entries(struct address_space *mapping, pgoff_t *start,
- 	XA_STATE(xas, &mapping->i_pages, *start);
- 	struct folio *folio;
- 
-+	filemap_lock_annotate_xa_lock(&xas);
- 	rcu_read_lock();
- 	while ((folio = find_get_entry(&xas, end, XA_PRESENT))) {
- 		unsigned long base;
-@@ -2308,6 +2355,7 @@ unsigned filemap_get_folios_contig(struct address_space *mapping,
- 	if (*start > end)
- 		return 0;
- 
-+	filemap_lock_annotate_xa_lock(&xas);
- 	rcu_read_lock();
- 	for (folio = xas_load(&xas); folio; folio = xas_next(&xas)) {
- 		if (xas_retry(&xas, folio))
-@@ -2323,8 +2371,10 @@ unsigned filemap_get_folios_contig(struct address_space *mapping,
- 		if (xa_is_sibling(folio))
- 			break;
- 
--		if (!folio_try_get(folio))
-+		if (!folio_try_get(folio)) {
-+			filemap_lock_xa_lock(&xas);
- 			goto retry;
-+		}
- 
- 		if (unlikely(folio != xas_reload(&xas)))
- 			goto put_folio;
-@@ -2378,6 +2428,7 @@ unsigned filemap_get_folios_tag(struct address_space *mapping, pgoff_t *start,
- 	XA_STATE(xas, &mapping->i_pages, *start);
- 	struct folio *folio;
- 
-+	filemap_lock_annotate_xa_lock(&xas);
- 	rcu_read_lock();
- 	while ((folio = find_get_entry(&xas, end, tag)) != NULL) {
- 		/*
-@@ -2432,6 +2483,7 @@ unsigned filemap_get_folios_dirty(struct address_space *mapping, pgoff_t *start,
- 	XA_STATE(xas, &mapping->i_pages, *start);
- 	struct folio *folio;
- 
-+	filemap_lock_annotate_xa_lock(&xas);
- 	rcu_read_lock();
- 	while ((folio = find_get_entry(&xas, end, XA_PRESENT)) != NULL) {
- 		if (xa_is_value(folio))
-@@ -2504,6 +2556,7 @@ static void filemap_get_read_batch(struct address_space *mapping,
- 	if (index > max)
- 		return;
- 
-+	filemap_lock_annotate_xa_lock(&xas);
- 	rcu_read_lock();
- 	for (folio = xas_load(&xas); folio; folio = xas_next(&xas)) {
- 		if (xas_retry(&xas, folio))
-@@ -2512,8 +2565,10 @@ static void filemap_get_read_batch(struct address_space *mapping,
- 			break;
- 		if (xa_is_sibling(folio))
- 			break;
--		if (!folio_try_get(folio))
-+		if (!folio_try_get(folio)) {
-+			filemap_lock_xa_lock(&xas);
- 			goto retry;
-+		}
- 
- 		if (unlikely(folio != xas_reload(&xas)))
- 			goto put_folio;
-@@ -3266,6 +3321,7 @@ loff_t mapping_seek_hole_data(struct address_space *mapping, loff_t start,
- 	if (end <= start)
- 		return -ENXIO;
- 
-+	filemap_lock_annotate_xa_lock(&xas);
- 	rcu_read_lock();
- 	while ((folio = find_get_entry(&xas, max, XA_PRESENT))) {
- 		loff_t pos = (u64)xas.xa_index << PAGE_SHIFT;
+[1] https://lore.kernel.org/linux-mm/20261203160122.1562883-1-liuxiang.277@bytedance.com/
+[2] https://lore.kernel.org/linux-mm/20261209143133.4163015-1-liuxiang.277@bytedance.com/
+
+Xiang Liu (3):
+  mm/mglru: skip lru_gen_age_node() during boosted reclaim
+  mm/mglru: drop set_initial_priority() from lru_gen_age_node()
+  mm/mglru: cap priority in lruvec_is_reclaimable()
+
+ mm/vmscan.c | 23 ++++++++++++++++-------
+ 1 file changed, 16 insertions(+), 7 deletions(-)
+
+
+base-commit: edb1ba61d5cb8543fbb3f23d745a5a87c0530ba3
 -- 
-2.25.1
-
+2.20.1
 
