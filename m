@@ -1,92 +1,92 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C23C4606A31D
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 21:55:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1A122606A31D
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 21:55:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pXHTtSzR
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cKD3CyNs
 Received: by kanga.kvack.org (Postfix)
-	id A21766B05BF; Tue, 15 Dec 2026 16:54:28 -0500 (EST)
+	id A97236B05C1; Tue, 15 Dec 2026 16:54:30 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 9D3286B05C0; Tue, 15 Dec 2026 16:54:28 -0500 (EST)
+	id A6ED36B05C2; Tue, 15 Dec 2026 16:54:30 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 8E7E16B05C1; Tue, 15 Dec 2026 16:54:28 -0500 (EST)
+	id 936726B05C3; Tue, 15 Dec 2026 16:54:30 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 5632E6B05BF
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 16:54:28 -0500 (EST)
-Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id BB66DA841C
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 21:54:27 +0000 (UTC)
-X-FDA: 85547571774.24.C05F8AF
-Received: from mail-oo1-f71.google.com (mail-oo1-f71.google.com [209.85.161.71])
-	by imf21.hostedemail.com (Postfix) with ESMTP id 092E21C0013
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 5F58A6B05C1
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 16:54:30 -0500 (EST)
+Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 8960A1C004D
 	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 21:54:25 +0000 (UTC)
-Authentication-Results: imf21.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=pXHTtSzR;
-	spf=pass (imf21.hostedemail.com: domain of 3ELchawgKCGUGPDWODFNJRRJOH.FRPOLQXa-PPNYDFN.RUJ@flex--dmatlack.bounces.google.com designates 209.85.161.71 as permitted sender) smtp.mailfrom=3ELchawgKCGUGPDWODFNJRRJOH.FRPOLQXa-PPNYDFN.RUJ@flex--dmatlack.bounces.google.com;
-	dmarc=pass (policy=reject) header.from=google.com
+X-FDA: 85547571690.21.436D2F6
+Received: from mail-oo1-f70.google.com (mail-oo1-f70.google.com [209.85.161.70])
+	by imf08.hostedemail.com (Postfix) with ESMTP id C667616000E
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 21:54:23 +0000 (UTC)
+Authentication-Results: imf08.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=cKD3CyNs;
+	dmarc=pass (policy=reject) header.from=google.com;
+	spf=pass (imf08.hostedemail.com: domain of 3DrchawgKCGMENBUMBDLHPPHMF.DPNMJOVY-NNLWBDL.PSH@flex--dmatlack.bounces.google.com designates 209.85.161.70 as permitted sender) smtp.mailfrom=3DrchawgKCGMENBUMBDLHPPHMF.DPNMJOVY-NNLWBDL.PSH@flex--dmatlack.bounces.google.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797371666;
-	b=Kupf2imy3yS7qYh38efPs7ZcpWH1HEV5eN4vrwdTFG5dMFbo0zdEM67iFkQgKXsLOQkVX3
-	aNWnRwitHPLadkDJ9yS/wiiCC/uEH4W7LM13zU0VvmR8A8M2xg/o5e5yhicwuiK48EEChU
-	M9IHSXpBub692a90jJVpAmr1lQOF3vo=
+	t=1797371663;
+	b=sAv8qilZVrLaRMhDcwcKwq7dSVrKOse1z2oTPBNIP4rRxvVvlWUG/Eq+YHfyzKmjlqJz+0
+	QN55SHVKAf7GmJ1o4UK6iO/Oe0Zdx777hXrlyAHs3+uJAdXju/s9nbpSFN3W8Sw6qvU1YA
+	74Voyedc7ybpe1xjvZjP9J7UiogCcCU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797371666;
+	s=arc-20220608; t=1797371663;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=xfDZ0ScuUyJIciljXxFtcG3cywliyGc/U7Q9nFXeUEw=;
-	b=Lb8OhRh2Qrmv9dKKKWakEWr/CwqVGD3I1OFBhOACQmGMWMdM2ig5s8zILvm6VI3plHE4nj
-	LYZpXNymKCzGRsWoDsRzJ8b2lmdQEZb+0RDKWqTgMSEliGHElDUXJcZ72xh79Jypyzl1SM
-	IbyNMwW7ztHiO783xZPM+XDHBPewtww=
+	bh=oaJkEXB8Iuwc9RJF1X5HoLegsuqLA/Aq+MrYUmgZ0VQ=;
+	b=0bJ7u1d21eRtlRY0gR6F2r0NzF/zrqWfEnmlx6o9o/HgJLYdqi04z8DQeEBGo2zI9QJ+Pt
+	K6iGij7JKgkujbfd3sQUzHy3yp54qazbwL7EgeU87f3W1UjBwufzQrcSCkxIvTanzww0oO
+	46/WdAZprdcR3ezyLvj2k3yn+w4j0n8=
 ARC-Authentication-Results: i=1;
-	imf21.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=pXHTtSzR;
-	spf=pass (imf21.hostedemail.com: domain of 3ELchawgKCGUGPDWODFNJRRJOH.FRPOLQXa-PPNYDFN.RUJ@flex--dmatlack.bounces.google.com designates 209.85.161.71 as permitted sender) smtp.mailfrom=3ELchawgKCGUGPDWODFNJRRJOH.FRPOLQXa-PPNYDFN.RUJ@flex--dmatlack.bounces.google.com;
-	dmarc=pass (policy=reject) header.from=google.com
-Received: by mail-oo1-f71.google.com with SMTP id 006d021491bc7-702889d6f22so720238eaf.3
-        for <linux-mm@kvack.org>; Tue, 15 Dec 2026 13:54:25 -0800 (PST)
+	imf08.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=cKD3CyNs;
+	dmarc=pass (policy=reject) header.from=google.com;
+	spf=pass (imf08.hostedemail.com: domain of 3DrchawgKCGMENBUMBDLHPPHMF.DPNMJOVY-NNLWBDL.PSH@flex--dmatlack.bounces.google.com designates 209.85.161.70 as permitted sender) smtp.mailfrom=3DrchawgKCGMENBUMBDLHPPHMF.DPNMJOVY-NNLWBDL.PSH@flex--dmatlack.bounces.google.com
+Received: by mail-oo1-f70.google.com with SMTP id 006d021491bc7-702889d6f22so720213eaf.3
+        for <linux-mm@kvack.org>; Tue, 15 Dec 2026 13:54:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797371665; x=1797976465; darn=kvack.org;
+        d=google.com; s=20260707; t=1797371663; x=1797976463; darn=kvack.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=xfDZ0ScuUyJIciljXxFtcG3cywliyGc/U7Q9nFXeUEw=;
-        b=pXHTtSzRSqBfu5f4n0KHB/EdEm/NhWngxMHRXOIqwosmB7kpZgm4YOg626TdZbgglF
-         271S8Za7YajG+Wm3RWArOnj3NWi9pS7tcAn4cEXwTW5NM2U04JKcTBZI33Ya9QlgQdyG
-         eY0hArpl+6wCGPsxd3BvAYpy/fvS2rCiVo50VL3tD6xs97DRwoSdHT1tmmk+2omYoyFG
-         5qs2vK9+zp1tuqr/iUIQuFiycxNl/N7a3Q4WKJb1Diulsm7nTLc6Lxz+y3Hw1fH3RuP0
-         Lg7vL/6+1bEZUW8fcinqx2PpsbKSw0HzBJum77RhbZJAoG/46s5y0xHQNYz+nqj55w0U
-         IF7A==
+        bh=oaJkEXB8Iuwc9RJF1X5HoLegsuqLA/Aq+MrYUmgZ0VQ=;
+        b=cKD3CyNs3FcBWFDV5DL9z+zj1CRLGFRlPlAXplOMKwA5jVgLPhemPA4JPnS5SYdNtc
+         rSkRag/MMBfb2i51GoY9lOzgocSI5VE63iPBXcTQ0VCsTOkU23nqg6bv5q7sTLNtr0Gb
+         tWLM/brR4z1E3qqt8Z489NmnsSah4eIEl7soWsuxYgA9H7b8rv4iSpEgKqS93dCGH6T7
+         WGzZ548daPdseVS0es0JzpCV3Q6/LQLg8lG9kGxmkiXjCgfUN3Q2pwvzLf06pwJ9X7kP
+         x8FavJzr1P/7qvVJspyB6Z0RQI6TI52B5RDxkv1Y6qkBPwmc9BT8zlEZL5oj2dwqMvCG
+         0EXw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797371665; x=1797976465;
+        d=1e100.net; s=20260707; t=1797371663; x=1797976463;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=xfDZ0ScuUyJIciljXxFtcG3cywliyGc/U7Q9nFXeUEw=;
-        b=YYxwaUd1Hl7HJ0KsnmrPw+VD9ULaBn4CzRqFPdwnTy7Ll+0Sabv/VMCbTs6O3yG2yZ
-         AZXBf2AabmNdxoJ9e749yQJYVxmiiLB7xA+m/72kqfsz0qitZY5dpXgAYRCon71TcjqV
-         bYYP+IubD7Bq1OzPupeEJHGARSW0TgsvcESmPrMl2gcFgqC1uPy8fpFfRarWcf8J0dqM
-         NH/i2MFpeGtg7qENHm7QNcMl3KSvuIe5kJ8yvUaFk97M2qyy8WrDulJUC9tp9dLWczF/
-         ++BC3+Tva/Sa87wB/lXOjt4CahDVld3iTeP8KbdpMywaC7Fy/IUn2NwdN/NoQu+qoESZ
-         EHyA==
-X-Forwarded-Encrypted: i=1; AL+hErHc+cbUXKY4Cm7RI8IIZqqJd0mvVr3z/ExAEvCIPzSnIX/8yCMF8VJQadyP8QSWrdiKY0fOIAUvVg==@kvack.org
-X-Gm-Message-State: AB4q+uEC1cmttCSS+J+LC9MwT71EY9HzIB0x8Rn1ixOW/6BIhrC6fA8R
-	2gYOqT7ypV8TgkU/7NglOmX4Tc0M4ihaei+A7y/VT9syYrrovUyqhblr0Ybeex7oEABItKN6MHo
-	L+ueojSXcXJviEw==
-X-Received: from jagi4-n1.prod.google.com ([2002:a05:6639:44:10b0:61a:c6d0:40f4])
+        bh=oaJkEXB8Iuwc9RJF1X5HoLegsuqLA/Aq+MrYUmgZ0VQ=;
+        b=K6u4XE9gg8C5NGHg04oMCWo72N3w469Lp1a9gvBu/hQKKC0VYGt8xHDpvSgtFCxyTR
+         IqI+K5GoXcDZLu7H9vSeTFv6JQRgDvtlWdIBN67JAFjFSCohOSytvnHm+G5fNRNFTu66
+         LjXa7pOu5ctq7YH9fPu3zDqv9DkQ6nSIDZfMa4QeaO8MOLPTTwNULqSP0cpMD3uSYYp5
+         XIieWyEx/sMj2iH+ADgHDffkkL/UYyJU7Kd2sbNHOHuH6LJnFfzS4LJHMfEy/q+YfUuk
+         nR+BwvqvyJ4gq19+/y6eQ70B3yUBgI3tNTm6awqbZ3mqufd/cpbMihoc+alD0o7DzZRE
+         FzmA==
+X-Forwarded-Encrypted: i=1; AL+hErHql9B2y7E7/fW1P2RirMR0tx/Td1EasJSYv8bktM/SU2ceDC76XMVXNDnGTijZvN8Co5DMkihDgA==@kvack.org
+X-Gm-Message-State: AB4q+uEfkPD/9E8bDO9qeqX4iJMcBHzm1lmFIU+Y9DPK7IAlBleRjH8U
+	KvaTFBG4QqiN8mGnfByvNIV7rvU9ps4eZif+m1YuNJfHQ2s6w8DM8DeF8ga7R6W5BYxPBX8dg84
+	UvvXrDkXAfqkzBw==
+X-Received: from iovs22.prod.google.com ([2002:a05:6602:2bd6:b0:9e9:e318:2af9])
  (user=dmatlack job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6820:99b:b0:71b:87ac:6eda with SMTP id 006d021491bc7-71ff7513317mr62196eaf.73.1797371664861;
- Tue, 15 Dec 2026 13:54:24 -0800 (PST)
-Date: Tue, 15 Dec 2026 21:54:00 +0000
+ 2002:a05:6820:e18:b0:71a:fb85:d073 with SMTP id 006d021491bc7-71ff902cf91mr46795eaf.85.1797371662743;
+ Tue, 15 Dec 2026 13:54:22 -0800 (PST)
+Date: Tue, 15 Dec 2026 21:53:58 +0000
 In-Reply-To: <20261215215406.985352-1-dmatlack@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261215215406.985352-1-dmatlack@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261215215406.985352-15-dmatlack@google.com>
-Subject: [PATCH v3 14/20] PCI/DPC: Save DPC state in the saved config store
+Message-ID: <20261215215406.985352-13-dmatlack@google.com>
+Subject: [PATCH v3 12/20] PCI/PTM: Save PTM state in the saved config store
 From: David Matlack <dmatlack@google.com>
 To: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
 	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
@@ -105,19 +105,19 @@ Cc: Alexander Graf <graf@amazon.com>, Alex Deucher <alexander.deucher@amd.com>,
 	Shuah Khan <skhan@linuxfoundation.org>, Simona Vetter <simona@ffwll.ch>, 
 	Sourabh Jain <sourabhjain@linux.ibm.com>, Vipin Sharma <vipinsh@google.com>
 Content-Type: text/plain; charset="UTF-8"
-X-Stat-Signature: 9knnrne7xtkjfsx5ww1z8uqnfzgbsfcx
+X-Rspamd-Queue-Id: C667616000E
+X-Stat-Signature: ynutx6n3uox8mg5it7swjzthoh6bn6jo
 X-Rspam-User:
 X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 092E21C0013
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1797371665-797999
-X-HE-Meta: U2FsdGVkX1+Rssu0dGXJnzF8m5RMv3a93+3egdM+3gcVGS+l0lQq0JJVyCSiqwEkHBUAj2p5JWhjVbL4HBt0BTgNpoEJIWbZlcRUURlwDYx06/+5Weh/BVXy8PCKMGUYBAnZ86enlcxh2qr01mONjEgazhyko2qR35RdwxXFgDOP+eQjg4U8hcdG0olDg78CbU/iDRfLX3KClj7Jezg2T7yU19L4oAD4i0ERc5MkDKUn5IxoQfv5fH6qqBgeCJ+5IwREMa1C80ZrvAEpBnMZH/YBeJFYo0Ce0e5U1KWAsnukTk8Uw1lyzV9qSPG2y+VvkQBPZM3m46zarb1ToEdeamYJyTM2dGlFz628LdwkTuT9ATa9kwRHTtLdwTMQCOxviW/A3h4i/AtgjNLzB7mytRF26CbcegzNUK1tVED2COxgVSvSkuh0Gy/xJxqQFETWt1CdnL2P5YG+svTfD6pbASowsQZMEapX8p6QeCAcoY7p/+E0xd+HOt3uPV/W7FUFwKHQGcPAHp2H82DlNxSVKuVtShZSJ6dlxrxnXacPMXW6sI7q83qTtq27TCyq12mU8Yd4o95tlOchFWYkoUA8wYpgZUofJC38ygHGgAleGcL3iMPhg5a06oCl6tz216IQAMn52RxEm2roSoJtMWOu/SSzSEuzBlVmJJq+M6UbF1lF57/FPKQoU6xNhmFs1pac15LNzqbdcB+jTLpI3dIVF85Wqr6WyEj4yk7K/uT2kpYr2ws7jeSyQmgzoKJSIcDkhEvw62v+BAVxyNGxmtNo184GdOoTxYqv6OP44TkjRleGO5D4vJv+z20zvnZvyU1IDjx9DBaOqqM/DPU9Ze7lvh2FtChMltL1bZARfGDxhk8+QDRV1kauy0enAap2x+iCJwWQ3eUJ3bmlLJJFlv3sQULK2SL7vb5Ft2D/TmAdXZIG7zUWqJ6G0Tbos9uSFjy6qJP8leWFxlnNBLudOJJ
- ZSXZT6YY
- ZyQZRdfodk39nAXtZB8sQ7DGpCS/2BMMmLbIMPkbhErklKd4C597OqTkgmO2uCwCmv54St+Y2+n38Pj1Mbvb2f7uRTONV2X4jcGogjRU0gw9siYw5Su08JYdbaOdXbIAOL4NaXi83+5zHsXfwjXPTFqI9bd+gqSoUw9fuZdj2iz+Nh0CFJEne8VakqicuHD4CoOF7UaXb4jSRU8DMxqI5bqV2+NQ0zoh5kyylIiLKSK6BPj2S8Us58YEkCw4cQJHvMmz+aXyCvUcfZQlkDotYoyZ/618qmeFpmObDT0ZsxaFIoNYrorPH4ojM4Ksr+CNfFuCdQB7Q2vn8+HusmC1kq7F9Dz7Jmg5Ukk7WObnQc2mqONAHQBcOFrgQmXSDnh3iKjjts9wana+ScBocexycv4HDlZvDLMFCkf3nUu74xaQX3IS99dz6KZfr1MPn+c1eDi8cGScZGYtDWCm7na0RzjC+jmfl0yJJER6CDWZKnHfozlYWNEBuPgJvTVK0O46CDs5NepxDEtC04wjgvloS9jeIGT7jWRtqq/P+TCGmT/DsoutW1BotZvf16wWD8i3KSCI56n6YE8JF2Hqz6ZXvmt62N0zekA2tpeaVqFH4csoya+YWg1MleNxm5Y05asnyTXjmjxv0/rRSCMq8Nb782/EdfAoXwxoTctcKZ9EtkzZhsFZ0silP67yyrlnDy+Jv1LC1bCaLnlDiI0C/sYQBbpUmuKviUEgn9E7sKGUlbjuCWlRZ4p+0Ao1N2852DMmzkvve/QoybXRavQSNFaDn/B5guiKZ1BfbR5p2
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1797371663-943785
+X-HE-Meta: U2FsdGVkX1/WuUlR5cKdhSNzUENYOsCXg8pi4qwL0Srm95YOvMZQPlZ1CFkqM84pjHK6Ja7Vsl7vB+qoyStsoEbOuafQHIs5k2tZrYOJywEaCG//A90GRSpdEYVbh/ManMrHQxxk7gH79SWIrxWLcHH8YCU4AMPEmdTrJQeWfzGfXQc1O/1gso7U7o/iGOGzYkbDvlbK78Jgj+MFnX7msHHSYozf+8pENDW45So5LXqsSgiYU0JrwklUozsudjhwSWs5X7iwRm1oX7f/dDE4D4gXu2Qc9HKO+luj4U0BpZiy/vwCZicizOtvn+3oUAaQx1E7XxeewEOWutfY+1ItCTTg5VUd/o0ObPBPKJQao6MTCdB7swrhHa6PosLP+0iNdGqG1VtBT257dgqMkzvvCA+JvldnkdpgpBQMEnsysjAEGJGnKLHpomaPdWj/4U8MujKfcNfgeO1M9MzW56i5iwua/F62gnqv0tro2Y/R7vt5COYKNQc912rWxLYV1uWZnKE/UZ9CbTSSbT61cdXF7wyD8Gve+2Mepxx2dWHCO6Ku0Or5CS1fOvcO5zyATXJbCrtGUIbRV5swaP9vtLTBSARZ+sJVcN8+6Yq6zQ0xoBAidboojprc5t4+kGz7INOxJvwSxoqPdqZgJSAlrtpOajSbF0cST9xRA7h4yIXdicz9exQcIC6klegUy+oBkmjsRlV8++NKo5wfkirCpwUrEOzKg/mdiD/YvSEBCI3/OOI19hTHYZJ3hvlLz8RXTp+f/rKwlgyu4YNBirXvXxybK/+MC5//7bI6Xztwc+V2unIil/ZGmIYmkMEv8nXAsx7azwuUSXZSDx49C3ke+dVZ7qSzW5NvcZYDCcOw5zqgwbGf2kZsvDpgd0zY6/Oo9+x/GPkY5j3j+Pmd3ysxeTCC2WzRoOtOcySnObgmHt5KYBzv5RfBpjHf+SMJlPxziiW0wEPaubZGWA26Ku+EA91
+ GgxmtXeR
+ aFciMq34TCM3oQbUvR8x77f5ZqMJs267Sl2ms4taRPw6VCwyktluYnzqhqMjvKj1NbTdy0/jejac0eiij1C9iMgJmq7PRAZ+5JD16qPa/olIcv0tNmpnw2zV1w20R+R5RJdzcIp3Dp1OtjsiQy4kNY60pGOYFoaylpuieOtu2E/r8iWQoovZpoMiR+4J3hJJ1DUfT4KmdCRLckG0sYgzuqRmMCmdv6uG/MSs7/L3KJc7R494JZRzlpuh9dAcn6Z5engKr21NgwA5ckNM+STctg6gWbDJyG9H6HrUoA4luIbhntRI+wqAteDKqnEVU0lSpldlq7UK2Ghu6drCuHfTVIH4XE8MrSHAkoq2/H323QfYn5VFapmTvm1P6+uf0KMvhwUn3G/vvpXlTUUHq8YQ5Q7Pwk2U6YFkPu/i1tBq/HGn4p0g0U7bb8/SK39PFS8zaBrZqGKTjGYMXJ2UYJqbk8qcIhbVP/29akDjRMRM2aAv8RKXZ5Yvsr346NdfLJ/ovlcC52Ud4yXUoDtwdOAq+TXIKO0D3TnnvUiIjPEJRdfX2huCy/yS4jyb93FaR8Uz1pGfDFFvvNnuThCIYVAlD80WAXGesTwXozOxYPTAEdx29DdwolRghHD5K7yJJdnrAuqbIhc2YxqzCIDxhyyDQQUygJ3wbuVEo1jnV3yZOaboL0pY/lC1jcO5HHPprraYQ3GRQiO9g1ptEDBeb5gqKByd4cKp80SqREDymE/LY5z+vTgpi9lGq/sS4Tjv3srHuFKOwAuxxHKB2UX8dh7Qo1Q3LOKqcwwT7bs5v
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -126,120 +126,87 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Save and restore the DPC Control register through the per-device saved
+Save and restore the PTM Control register through the per-device saved
 config store instead of a private pci_cap_saved_state buffer.
 
-DPC Control is now saved whenever the OS has DPC control, i.e. the host
-bridge has native_dpc set, rather than only after the DPC service binds
-to the port. Reserve the register in pci_reserve_dpc_state(), called
-from pci_dpc_init(), only if native_dpc is set, and save and restore it
-only if it was reserved.
+Reserve the register in pci_reserve_ptm_state(), called from
+pci_ptm_init(). pci_ptm_init() ignored allocation failure of the old
+buffer; a failure to allocate the store is now reported once during
+device setup.
 
-PCI Firmware r3.3, Table 4-6, bit 7 says the OS must not modify DPC
-unless firmware granted it control of DPC. Until now, DPC Control was
-only saved once the DPC service bound to the port, since dpc_probe()
-allocated the save buffer. The store has to be complete before device
-setup finishes, so check the grant itself instead. native_dpc is final
-before any device below the host bridge is enumerated.
-
-Key the save and restore paths off dev->dpc_cap rather than
-pci_is_pcie(). The old code relied on the save buffer existing only when
-the capability did, and the store has no per-capability entry to check.
+No other functional change intended.
 
 Signed-off-by: David Matlack <dmatlack@google.com>
 ---
-This patch should be applied after commit b7e91bf93854 ("PCI/portdrv:
-Bind DPC service based on host_bridge->native_dpc") in the PCI tree's
-aer branch. Without that commit, the DPC service can also bind on ports
-where the OS owns AER but not DPC. DPC Control is not saved on those
-ports, so DPC is left disabled after the port is reset, e.g. during
-error recovery.
+ drivers/pci/pcie/ptm.c | 33 ++++++++++-----------------------
+ 1 file changed, 10 insertions(+), 23 deletions(-)
 
- drivers/pci/pcie/dpc.c | 42 +++++++++++++++++++++---------------------
- 1 file changed, 21 insertions(+), 21 deletions(-)
-
-diff --git a/drivers/pci/pcie/dpc.c b/drivers/pci/pcie/dpc.c
-index 2b779bd1d861..1cf683ef813d 100644
---- a/drivers/pci/pcie/dpc.c
-+++ b/drivers/pci/pcie/dpc.c
-@@ -45,34 +45,20 @@ static const char * const rp_pio_error_string[] = {
- 
- void pci_save_dpc_state(struct pci_dev *dev)
- {
--	struct pci_cap_saved_state *save_state;
--	u16 *cap;
--
--	if (!pci_is_pcie(dev))
--		return;
--
--	save_state = pci_find_saved_ext_cap(dev, PCI_EXT_CAP_ID_DPC);
--	if (!save_state)
-+	if (!dev->dpc_cap ||
-+	    !pci_saved_config_reserved(dev, dev->dpc_cap + PCI_EXP_DPC_CTL))
- 		return;
- 
--	cap = (u16 *)&save_state->cap.data[0];
--	pci_read_config_word(dev, dev->dpc_cap + PCI_EXP_DPC_CTL, cap);
-+	pci_saved_config_save_word(dev, dev->dpc_cap + PCI_EXP_DPC_CTL);
+diff --git a/drivers/pci/pcie/ptm.c b/drivers/pci/pcie/ptm.c
+index bd3bd39f6372..b932d0b40b04 100644
+--- a/drivers/pci/pcie/ptm.c
++++ b/drivers/pci/pcie/ptm.c
+@@ -34,6 +34,11 @@ static struct pci_dev *pci_upstream_ptm(struct pci_dev *dev)
+ 	return NULL;
  }
  
- void pci_restore_dpc_state(struct pci_dev *dev)
- {
--	struct pci_cap_saved_state *save_state;
--	u16 *cap;
--
--	if (!pci_is_pcie(dev))
-+	if (!dev->dpc_cap ||
-+	    !pci_saved_config_reserved(dev, dev->dpc_cap + PCI_EXP_DPC_CTL))
- 		return;
- 
--	save_state = pci_find_saved_ext_cap(dev, PCI_EXT_CAP_ID_DPC);
--	if (!save_state)
--		return;
--
--	cap = (u16 *)&save_state->cap.data[0];
--	pci_write_config_word(dev, dev->dpc_cap + PCI_EXP_DPC_CTL, *cap);
-+	pci_saved_config_restore_word(dev, dev->dpc_cap + PCI_EXP_DPC_CTL);
- }
- 
- static DECLARE_WAIT_QUEUE_HEAD(dpc_completed_waitqueue);
-@@ -400,6 +386,19 @@ static irqreturn_t dpc_irq(int irq, void *context)
- 	return IRQ_HANDLED;
- }
- 
-+static void pci_reserve_dpc_state(struct pci_dev *pdev)
++static void pci_reserve_ptm_state(struct pci_dev *dev)
 +{
-+	/*
-+	 * The OS may only modify DPC Control if firmware granted it control of
-+	 * DPC (PCI Firmware r3.3, Table 4-6), so only save and restore it then.
-+	 */
-+	if (!pci_find_host_bridge(pdev->bus)->native_dpc)
-+		return;
-+
-+	pci_saved_config_reserve(pdev, pdev->dpc_cap + PCI_EXP_DPC_CTL,
-+				 sizeof(u16));
++	pci_saved_config_reserve(dev, dev->ptm_cap + PCI_PTM_CTRL, sizeof(u32));
 +}
 +
- void pci_dpc_init(struct pci_dev *pdev)
+ /*
+  * Find the PTM Capability (if present) and extract the information we need
+  * to use it.
+@@ -53,7 +58,7 @@ void pci_ptm_init(struct pci_dev *dev)
+ 
+ 	dev->ptm_cap = ptm;
+ 	atomic_set(&dev->ptm_enable_cnt, 0);
+-	pci_add_ext_cap_save_buffer(dev, PCI_EXT_CAP_ID_PTM, sizeof(u32));
++	pci_reserve_ptm_state(dev);
+ 
+ 	pci_read_config_dword(dev, ptm + PCI_PTM_CAP, &cap);
+ 	dev->ptm_granularity = FIELD_GET(PCI_PTM_GRANULARITY_MASK, cap);
+@@ -90,36 +95,18 @@ void pci_ptm_init(struct pci_dev *dev)
+ 
+ void pci_save_ptm_state(struct pci_dev *dev)
  {
- 	u16 cap;
-@@ -408,6 +407,8 @@ void pci_dpc_init(struct pci_dev *pdev)
- 	if (!pdev->dpc_cap)
+-	u16 ptm = dev->ptm_cap;
+-	struct pci_cap_saved_state *save_state;
+-	u32 *cap;
+-
+-	if (!ptm)
++	if (!dev->ptm_cap)
  		return;
  
-+	pci_reserve_dpc_state(pdev);
-+
- 	pci_read_config_word(pdev, pdev->dpc_cap + PCI_EXP_DPC_CAP, &cap);
- 	if (!(cap & PCI_EXP_DPC_CAP_RP_EXT))
- 		return;
-@@ -499,7 +500,6 @@ static int dpc_probe(struct pcie_device *dev)
- 		 FLAG(cap, PCI_EXP_DPC_CAP_SW_TRIGGER), pdev->dpc_rp_log_size,
- 		 FLAG(cap, PCI_EXP_DPC_CAP_DL_ACTIVE));
- 
--	pci_add_ext_cap_save_buffer(pdev, PCI_EXT_CAP_ID_DPC, sizeof(u16));
- 	return status;
+-	save_state = pci_find_saved_ext_cap(dev, PCI_EXT_CAP_ID_PTM);
+-	if (!save_state)
+-		return;
+-
+-	cap = (u32 *)&save_state->cap.data[0];
+-	pci_read_config_dword(dev, ptm + PCI_PTM_CTRL, cap);
++	pci_saved_config_save_dword(dev, dev->ptm_cap + PCI_PTM_CTRL);
  }
  
+ void pci_restore_ptm_state(struct pci_dev *dev)
+ {
+-	u16 ptm = dev->ptm_cap;
+-	struct pci_cap_saved_state *save_state;
+-	u32 *cap;
+-
+-	if (!ptm)
+-		return;
+-
+-	save_state = pci_find_saved_ext_cap(dev, PCI_EXT_CAP_ID_PTM);
+-	if (!save_state)
++	if (!dev->ptm_cap)
+ 		return;
+ 
+-	cap = (u32 *)&save_state->cap.data[0];
+-	pci_write_config_dword(dev, ptm + PCI_PTM_CTRL, *cap);
++	pci_saved_config_restore_dword(dev, dev->ptm_cap + PCI_PTM_CTRL);
+ }
+ 
+ /* Enable PTM in the Control register if possible */
 -- 
 2.98.0.rc1.299.g237ac43ce3-goog
 
