@@ -1,93 +1,104 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E3AA4606A686
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 10:00:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3CD65606A338
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 10:02:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C1Xc55o1
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Ye00yAu+
 Received: by kanga.kvack.org (Postfix)
-	id E64C26B05B1; Tue, 15 Dec 2026 05:00:21 -0500 (EST)
+	id 198EF6B00EF; Tue, 15 Dec 2026 05:02:57 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E16536B05B2; Tue, 15 Dec 2026 05:00:21 -0500 (EST)
+	id 14B466B05B3; Tue, 15 Dec 2026 05:02:57 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D2C8D6B05B3; Tue, 15 Dec 2026 05:00:21 -0500 (EST)
+	id 060B66B05B4; Tue, 15 Dec 2026 05:02:57 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id AC7DF6B05B1
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 05:00:21 -0500 (EST)
-Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 4230FA0EA6
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 10:00:21 +0000 (UTC)
-X-FDA: 85545772242.27.53C1E65
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf31.hostedemail.com (Postfix) with ESMTP id 933A520012
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 10:00:19 +0000 (UTC)
-Authentication-Results: imf31.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=C1Xc55o1;
-	spf=pass (imf31.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id D053F6B00EF
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 05:02:56 -0500 (EST)
+Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 6E5FB8066D
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 10:02:56 +0000 (UTC)
+X-FDA: 85545778752.02.56AA863
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by imf21.hostedemail.com (Postfix) with ESMTP id 4DFC71C001D
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 10:02:54 +0000 (UTC)
+Authentication-Results: imf21.hostedemail.com;
+	dkim=pass header.d=arm.com header.s=foss header.b=Ye00yAu+;
+	dmarc=pass (policy=none) header.from=arm.com;
+	spf=pass (imf21.hostedemail.com: domain of ryan.roberts@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=ryan.roberts@arm.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797328819;
-	b=O4/Og/k7kAGWHPRq3D2z686DmDKY/UzPGQkl5kqqNoSSThuUW1bOtvat+WXk+MzsV//vaL
-	g8i2Ldhx5j5FKY8TxFxGlLOZyogAEfIkeEWiVNJQRT33gURlP+RmgeKjWJaymBmwMd2QWm
-	kJuMVZvRqvyVSPd38GsFNWvgnJfbRZk=
+	t=1797328974;
+	b=Tzxui4INgzTyLcyHqBymfgeS0TJsnE2le1+q/vf7mbSojso5laTpCwERJjOLefwpCUnSGz
+	SmnaQrLgn9I+Ej1CntFXtbKcCN4jAk8qXxqGXn9uguH16MuaHbnw7w0UYMzhr7iMtvhXja
+	8CSYNZwcy7nAR6GUdZB9uFrHH4Werdo=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797328819;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797328974;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=jgo0tK4irSv95w5tIieymHeIbVvA88kfINYqKgWlaTc=;
-	b=IMB7crrVnjqVhUyX8LqUg2cPdZ+cbzoTdxsfZZLdOnhk5Wb6Cd4kuxFuH6APo9kk/D6Lbv
-	wDcoGHaZY712CBb+X5BBYoS3KU1sb5+vIwz4etVechNcbByX/DGdqmJAx8xEECl7r+N8gx
-	+jmIMcrP2/b3VJBRrJaqpyEvGFajxs8=
+	bh=sWfBa+sL87oOcJgozKE9R/HZw2TKqWoTaRkwb6p6tOU=;
+	b=K49e4xDriaVBNmplcr3HUkBgeSbxl7zy5GB1z6M2RhZFMOKDbpBsO0a6pD0yjvP/3ZjSei
+	+bgr6C7h9Cv6xBWGVqcg21j7fdwz/axGCvIHDbs9VJSBvbfKlqsxz9JFLBoaQ0WWDcau05
+	3SQjgJwGrUqstja+gTRrabZ1zSdBCOI=
 ARC-Authentication-Results: i=1;
-	imf31.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=C1Xc55o1;
-	spf=pass (imf31.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id AB81F622BF;
-	Tue, 15 Dec 2026 10:00:18 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0F591F01564;
-	Tue, 15 Dec 2026 10:00:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797328818;
-	bh=jgo0tK4irSv95w5tIieymHeIbVvA88kfINYqKgWlaTc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=C1Xc55o11sr4a9vwj4rOPMe6ybX4s/kvYJvZUF/jFnwNIqMXD58U1k2wuf0oJUsHM
-	 HJJ9W5QCbgf2zxmsnhYPCD+GlHA9QDWAW2wWBspspGFKG0Sy35FESwopxh4HFVLMno
-	 sxvj4CRHipPumVgUFy+3jjmCuQCK/N38DO1VJIAM6uQXNgnk8VXfaYLWkHW9aVkKU7
-	 GJVUyvwsBjWs+idvIP7KonNwR5VM52nHhjgK33rH4tnlNS2zPZ0VmRPkdgKn0+hRRV
-	 zmTqs6B5B6ZkpgQZ+C86xKCfENTtjQECLp7L01AdBPuhnuYo7brAgq2NUIT23lEGjI
-	 FIGZYGmNyzZlQ==
-Message-ID: <sashiko-outbox-270343@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] mm/mglru: reset the Bloom filter under mm_list->lock to
- avoid a memory leak
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?QmFycnkgU29uZyAoWGlhb21pKQ==?= <baohua@kernel.org>, ryncsn@gmail.com
-Cc: akpm@linux-foundation.org, axelrasmussen@google.com, baolin.wang@linux.alibaba.com, baoquan.he@linux.dev, david@kernel.org, hannes@cmpxchg.org, kaleshsingh@google.com, linux-mm@kvack.org, mason@kernel.org, mhocko@kernel.org, qi.zheng@linux.dev, shakeel.butt@linux.dev, weixugc@google.com, yuanchu@google.com, yuzhao@google.com
-In-Reply-To: <20261214095956.75498-1-baohua@kernel.org>
-References: <CAMgjq7DztGp0Byvm_Ri8U5OkE6VaRxyx_V3A1agjQt30NzBj-A@mail.gmail.com>
- <20261214095956.75498-1-baohua@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	imf21.hostedemail.com;
+	dkim=pass header.d=arm.com header.s=foss header.b=Ye00yAu+;
+	dmarc=pass (policy=none) header.from=arm.com;
+	spf=pass (imf21.hostedemail.com: domain of ryan.roberts@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=ryan.roberts@arm.com
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 68B9B143D;
+	Tue, 15 Dec 2026 02:02:50 -0800 (PST)
+Received: from [10.0.138.98] (unknown [10.0.138.98])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id EBCC43F632;
+	Tue, 15 Dec 2026 02:02:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797328973; bh=QrEX9rvhLAoSFNBfWbghyy0lCkSgg02p/no4Te2bIXk=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=Ye00yAu+Q6pJ7wzD5ztjK7+TyKzAwtOUKTZAoMChahBX4BzInyGR9e3Vw6PAFen8d
+	 daeJ4soZQi9JXFdStl3UVLthMS/BtYD6e0jnsNUUH88RI5qTVq83YzFfTc1XjNS9IN
+	 ontFlkG2XYR4GO0yduyVk1c04CgntInY0kub1nuE=
+Message-ID: <f399836d-d4cd-43a9-8330-d34c9806af00@arm.com>
+Date: Tue, 15 Dec 2026 10:02:48 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 10:00:17 +0000
-X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 933A520012
-X-Stat-Signature: qfegy3otpnrson1bbor6h683b3t73kpj
-X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] mm/memory: Use a level-agnostic TLB flush for arm64
+ CoW faults
+To: Linu Cherian <linu.cherian@arm.com>
+Cc: David Hildenbrand <david@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
+ Mark Rutland <mark.rutland@arm.com>, Kevin Brodsky <kevin.brodsky@arm.com>,
+ Vlastimil Babka <vbabka@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ "Jose A. Perez de Azpillaga" <azpijr@gmail.com>, Zi Yan <ziy@nvidia.com>,
+ =?UTF-8?Q?Cenk_Y=C4=B1lmaz?= <cenk@deepfinresearch.com>, linux-mm@kvack.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+References: <20261215065636.3559103-1-linu.cherian@arm.com>
+ <20261215065636.3559103-2-linu.cherian@arm.com>
+ <44a3bfde-8269-4479-9789-78a4754e180d@arm.com>
+ <dqj6iw55dlcptldo32bno74ky6ynwurxegs2rztqeawrolzucq@ab2mo5illpwg>
+ <lx74omtfb6nrcggackwb5un5csaibyrineibiq7qxn6lunrvzz@2opjno7rjuhz>
+From: Ryan Roberts <ryan.roberts@arm.com>
+Content-Language: en-GB
+In-Reply-To: <lx74omtfb6nrcggackwb5un5csaibyrineibiq7qxn6lunrvzz@2opjno7rjuhz>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: h79nrz7hufns4cj86m5zd8e95yh8enyz
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797328819-794554
-X-HE-Meta: U2FsdGVkX1/fexJPsNe3kX6DXj4asdH8nWtgxvoNb9VWEs4SZT5J737jgdf6wTV9dwWRp6KErWZjXMA9ho2slSxqqcD80b/1ML7MdCf/gVEA2WLcj+hmdHHsEpAYUfqYLO7XgPxkRkEypvdMKQQqQPahpGeUn1M+gBhfhjdIehVH2KSiaTGYhClLP2EazsANtVj9w1h0Yr1cizq70UvZL6g4mkiPrShrozhC4W3/RiV+cfJG1ApSYuxE+ni1tY1j8R/UlxASdWP8wulFY8VxpGcCjAN8VYhDUdriEPaY7VfUhrpaOXz6B2eWkw7FCTYOhtCkEqojnly0Re2BAbOBCF085ruacWbiICSdBuRlllV6/4y8h2rqHxrF9MIqBh12583kp+WfX6YGH62DB3E4ufnRqlgnMw/JlYFvkI6+xvUyH5ojGjHArMbGJXxO8Dq8Y4aG3sBtmyT2+X6U/e4jH1//0EChn5Cex+ry76oVG4fJpBkn20p0n5XS2oUUe3V6JdhWJ1adMFQpXFowbutYPUueb816j//6+0BFscHP5AFesarnEcUJ5PJLHbRU0JmORnEvsNHDkCPphTkGz5CDl31r3jKn+ntGJQGeKvVuZyTMerEtx3XTmyJRIz49bn/mg3f2eYpSyC7XtrRpKJJFcAUThfRL/vKTgfj6Wf5vc59P1H6xEO4mq2TK/G16t6oJS9Srd7jMP72R2qQsHoIMzsXiWI/v6soY79ZjgecQIg4yhQwhOn5rhCvAqO5zipNls7IgPicfXWTM7fUILp3qF9mkrozNbFxm8SVGxf84GOF8q5M8FyRrEZN+BhNy2/FOsaWwfCmZ99bOMhbTfqbUdvbUyWLSUfHPSwFUK8cph/KDngjyfxkvR5yKqy+J0zZ7jRfJTgSsXBvn/D1jCSlWAFezEw/xjs3HQfmqbGHpNpC1QalHq9VkByi2yvqKfQEXo5kbVNWRD2VSCv5nlu4
- v68J2XpI
- TsY1+4nVpLA3IPQsSNCbdBfNq+z1AiFrDMER8fCTeqvzhRSK83urUenmkpBkVHbNcQxSnpXKv5NPhUZgSDlXAsVynfVjhpLo/TgBn1SRTwRbj6iHlyCc9kb0QJEVi2CHZ3Eic4aV4HeLFsZ/vArDePGtH9ubFBacDbvUas0VZSogghiKyfBM6voN53yGKepz4Nu7JZeienyVghWzoM7OAF2uYhGzMK+hr/DnWTsUtbgJMBzD4jg7kGpUuzkYwGE7fxit3IUUxckQD9JSp3KZyXjtCCaSfOpccmiORHEjLXpdeLRrgQYZEBIj5ZYJtRMXyWnilr+O8sl0LWtyjrITN2Z+w2biU0aQFv5oF7uf4qmGM4AfZUZWXV6mtR6JSA7a/z5rtYWw/3izUElHCaKajLDQkHmN/5V9/jx3Gjpt7c9wrztE8b67jflnBcqL2y4tC13NHRC9HfQOG7b8gXyFj4ZWvv8+2Z/7CO+AQiWkyhg2VxaZKhSgbS73viBTGpvz4hzM41ei23lz9IPVWKo3DG4Jpl+W8FcyunyTVJ2S0f0k/2Y2jtDJShbTbpziiWnyUb9qTHHU+T4p9F6TfFdRHB341xo5C0EQ3gzAx/0IKY7twDEclYP3drSIK0Lq+4/RVrYBhY8CQuDWbgQp/RC/0iSsWtjK7NqlRMj8HS0SGj15pdTrO2qSapOUrQBETIRxg5FhFLs/Rvg3cQw5ZgaXZxZjG7svr03laXaLzur0cdfceXwgv3UD9Haid/fVNW2B2zxdUjdpkQ4Io5W3g2BiVI6Ac1GL6sKWG1vzQj1PTOaPKsvFrLgcx44qgG4RbUkg8HRpDsMUR3XAhAMZSflsr0QUg1lYdZ9rWhj5zuL7muVi+nAiUhAZ4xzEbFjd1HeutQp9y
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
+X-Rspam-User:
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 4DFC71C001D
+X-HE-Tag: 1797328974-673519
+X-HE-Meta: U2FsdGVkX1/vL30mjpkAQRlapDQbEqLNGWw+d43XE0c37BbhyVidaCpEIpaDI+XhQZ9TWk9pcYHIJm0YRyU0KFhpvYxW5tCiiKB/hPCAUPcYkKKhER3BBKEGUYSc+th92YGX6OlaZsaw0X9XeVYtbWThyPO/2yc6zr2Q70dGD7EiwaGLAot9VHBIWbvRkg0Llmi+YXFxepbA1DxXrtsVIHQiOpl9PC0/6d70KyGNUxxO7IiZIn6KmxkcFbqPiFMe4/KM2AfnLIpLFfIVBonRtLQKXD5fzshfSrK++Njhyu84f9LR3GFQXm2JuK/IVSdMvrFHPYgixWRGQ4VJJGjnCaDr/M49J7xc073EDPn8GTCAj2dEzAjW4MMiFjTSVet6G7NAn8c+w5QuR61j52TbrZM3Tugy+30ddimbzPVdExkSUcIWnQZi2wPysBdPlxVE6QBtkikim9LdFZJ4vEQlZaQZ6vfLgkErNe2jw85XL+QyiUUwxq0h9KFOqoNjCd1E7xIEAKLlCbSi2m8EsexgZEbIon5xliGU7XpngmYUoBbQlSdu9zyEePksG1wZpBh1nUVNKmzAFKBOkwHjOn31KwnWUApzZfse4kmRplJIS7jFOFHKm4GXIcfpzFviv5R5MBT01092zPAG6PEm6PD/rlPynD3opbEQ0HAqy89Gkdhjs9+bhXmVs8H/x/Xwx25+O3BDuEt1CeIyu/rwbMyojmhla/nQqR9qpR0I4IY1p8i8eIGpYTBgnWSZDpd0kE4cn8NGYJwqstxr0do1/arNs/P3u7w0VhyH6bQKLnq6t9RegNmdjujMip3W4/Nl7u8W5r88lHi6pjJ0Yesh53P2/uC6M5BlunKOjIHvRqatN3hdPY02ePuoC5o0HEtB5x3quzPpFuHNjZLryQbDlp8BpPLlgcetC1TaPh9VxlCj8R25nE4krlssl6cEKmr2hWQqQIsTcm5AASVZyUUjXQz
+ 7ctJWBS5
+ iEIN2E6ugwJycIWWTqKs/emVXtvf1fyU+R2a5wVC395t5/pijvPnSusz1euEOSoFDkUQAUK0oa8a1mgQOfYzBWRSy/SoTupxS4bsfWeSfKLSS1ljYOSocDjKDqFoVgPoqJJXaK6cVAnBxS/fW05lOEHGg1onuWlh19cWNod9TQRz59nFPBYhepzP46duzpUL+VSwnZphoybzKwjViGRT0kE5VePBEE3Oq6+FNeIPttXwaNw+Q1Q2cGT1uB+uOJcqsW/H8ehwNXONBInsgL2lsQUnS4qBvtG5IqXHRke/ZG1ugY+DAjBCT4NIExJciG5lrGhS7/+PtG5pxbzvVIK2mZdm511w/046jJ60wMitwObx8GQRtMoVbJs0EfxVp3uBTC/B5Y+M5Z8DDG/Ib9SP/3WPiZ+C+fx6V1WHBxosqzRuKMF1E2zYhRQ2ZvRHoIhlsYtXFzBzH0/3MdEQp9YTLUW1c1LcyV2db9yxMqZLGoT6DU+kVhrwkGNnfVpQIBHogtnm+Q5Uc4gQvP/tvk8MRBrFLXksOpTnspNhxSifo0qeqj1Y=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,200 +107,123 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] mm/mglru: reset_bloom_filter() still called under mm_list->lock
-- [Low] mm/mglru: malformed commit message contradicts diff and Fixes
-  trailer
---
+On 15/12/2026 08:57, Linu Cherian wrote:
+> On Tue, Dec 15, 2026 at 02:23:07PM +0530, Linu Cherian wrote:
+>> Hi,
+>>
+>> On Tue, Dec 15, 2026 at 08:12:59AM +0000, Ryan Roberts wrote:
+>>> On 15/12/2026 06:56, Linu Cherian wrote:
+>>>> Commit a643a82e27ee ("mm: flush stale TLB entries before installing a CoW'ed folio")
+>>>> flushes pending TLB invalidations before installing a CoW folio, but
+>>>> uses flush_tlb_page. On arm64, that issues an invalidation with
+>>>> a level 3 TTL hint. This can go wrong if the old entry was at the L2
+>>>> level (block mapped).
+>>>>
+>>>> Use flush_tlb_page_any_level for this fault path, which defaults to
+>>>> flush_tlb_page for other architectures and flush_tlb_range for arm64.
+>>>
+>>> No; either flush_tlb_page() is correctly spec'ed for this job and arm64's
+>>> implementation is wrong, or it is incorrectly spec'ed for this job and we must
+>>> use flush_tlb_range() for all arches.
+>>>
+>>> I was the one who added the optimisation to the arm64 implementation. From the
+>>> generic docs at Documentation/core-api/cachetlb.rst:
+>>>
+>>>   4) ``void flush_tlb_page(struct vm_area_struct *vma, unsigned long addr)``
+>>>
+>>>         This time we need to remove the PAGE_SIZE sized translation from the
+>>>         TLB...
+>>>
+>>> So my interpretation is that we can only use flush_tlb_page() when we know the
+>>> TLB translation is PAGE_SIZE. In this case we have no idea what might have been
+>>> there previously because we dropped the PTL before flushing, so we have to use
+>>> flush_tlb_range().
+>>>
+>>> I vote for changing this to flush_tlb_range(). Alternatively, if others think
+>>> I've misinterpreted the spec, then we should improve the spec and fix
+>>> flush_tlb_page() to conform.
+>>>
+>>> Thanks,
+>>> Ryan
+>>
+>>
+>> Would like to add some additional context why its done this way.
+>> A possible regression on x86 was flagged during LLM review,
+>> ie. flush_tlb_range is costly compared to flush_tlb_page on x86 for
+>> single page invalidation and also that flush_tlb_page
+>> would correctly invalidate the page address even if its part of large page.
+>> Please correct me if iam wrong here.
 
-commit 89cd30278777bf25b78f3b2026735853f17e2b4b
-Author: Barry Song (Xiaomi) <baohua@kernel.org>
+I think x86 has freed_tables=false, which is equivalent to arm64's
+TLBF_NOWALKCACHE? So we also have that optimization for flush_tlb_page(), which
+we lose for flush_tlb_range().
 
-> mm/mglru: reset the Bloom filter under mm_list->lock to avoid a memory le=
-ak
->
-> On Mon, Dec 14, 2026 at 4:34 PM Kairui Song <ryncsn@gmail.com> wrote:
-> >
-> [...]
-> > Hmm, the problem is, we will be allocating under mm_list->lock.
-> >
-> > We will have:
-> > mm_list->lock -> bitmap_zalloc() -> kmalloc_array() ->
-> > __alloc_pages_slowpath() -> read_mems_allowed_begin() ->
-> > __read_seqcount_begin() -> seqprop_sequence()
-> >
-> > Here mems_allowed_seq is inited as:
-> > seqcount_spinlock_init(&p->mems_allowed_seq, &p->alloc_lock)
-> >
-> > And we have: SEQCOUNT_LOCKNAME(spinlock,     spinlock_t,      __SEQ_RT,=
- spin).
-> >
-> > So it may grab alloc_lock, on RT I think.
-> >
-> > However, we have alloc_lock -> mm_list->lock in:
-> > mem_cgroup_lru_gen_attach() -> task_lock(task) -> lru_gen_migrate_mm()
-> > -> lru_gen_del_mm() -> spin_lock(&mm_list->lock)
-> >
-> > Or in kernel_clone().
-> >
-> > So, a deadlock. Maybe keep reset_bloom_filter() outside the lock and
-> > use cmpxchg() + bitmap_free() for the race instead?
->
-> I actually went back and forth for a while before sending the patch,
-> wondering whether to stick with the original code (allocation under
-> the lock) or use cmpxchg(). I eventually concluded that `mm && first`
-> is rarely true, so the additional spinlock contention should be
-> negligible in practice.
->
-> However, the PREEMPT_RT case does seem to be a valid concern.
->
-> So this?
->
-> From 8a03c2d733abc95a8e9dec2f89506c31b9c260af Mon Sep 17 00:00:00 2001
-> From: Chris Mason <mason@kernel.org>
-> Date: Wed, 9 Dec 2026 12:35:13 +0100
-> Subject: [PATCH v2] mm/mglru: Fix a potential memory leak in
->  reset_bloom_filter()
->
-> reset_bloom_filter() leaks a Bloom filter if two page table walkers race
-> to allocate it for the same lruvec.
->
-> iterate_mm_list() picks the first walker of an iteration under
-> mm_list->lock, but that walker calls reset_bloom_filter() after dropping
-> the lock. lru_gen_del_mm() can move mm_state->head back to &mm_list->fifo
-> in between, which makes the next walker the first one too:
->
->     walker 1                          walker 2
->     =3D=3D=3D=3D=3D=3D=3D=3D                          =3D=3D=3D=3D=3D=3D=
-=3D=3D
->     iterate_mm_list()
->       spin_lock(&mm_list->lock)
->       first =3D true
->       spin_unlock(&mm_list->lock)
->       reset_bloom_filter()
->         filters[gen] =3D=3D NULL
->                                       iterate_mm_list()
->                                         first =3D true
->                                         reset_bloom_filter()
->                                           filters[gen] =3D=3D NULL
->                                           filters[gen] =3D bitmap_zalloc()
->         filters[gen] =3D bitmap_zalloc()
->
-> Nothing points to walker 2's filter after that, so it is never freed.
->
-> Fix the race by using cmpxchg() to install the newly allocated Bloom
-> filter and bitmap_free() to free it if another walker has already
-> installed one.
->
-> Fixes: 7f63cf2d9b9b ("mm: Multi-gen LRU: remove wait_event_killable()")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> Suggested-by: Kairui Song <ryncsn@gmail.com>
-> [baohua@kernel.org: Changed the title and implemented Kairui's suggested
->  fix using cmpxchg() and bitmap_free()]
-> Signed-off-by: Barry Song (Xiaomi) <baohua@kernel.org>
+> 
+> But then if this race is considered to be race, probably that doesnt
+> matter as well.
 
-[Severity: Low]
-This commit message appears malformed and contradicts the diff in several
-ways:
+Yes this is a race that should be extremely rare in practice I think. Personally
+I'd go with flush_tlb_range(). But if others disagree, then suggest clarifying
+the flush_tlb_page() spec and removing the level 3 hint from the arm64 impl.
 
-- The subject still claims the patch moves reset_bloom_filter() under
-  mm_list->lock, matching commit eeb21d22a3e1 ("mm/mglru: reset the Bloom
-  filter under mm_list->lock to avoid a memory leak"), while the diff only
-  switches reset_bloom_filter() to READ_ONCE(), cmpxchg(), and
-  bitmap_free().
-- The mailing-list reply wrapper and embedded git format-patch header were
-  not stripped, leaving the author attributed to Barry Song instead of
-  Chris Mason.
-- The embedded description states iterate_mm_list() calls
-  reset_bloom_filter() after dropping mm_list->lock, which is no longer
-  true on top of that commit.  If this remains an incremental fix, Fixes:
-  should point to eeb21d22a3e1 ("mm/mglru: reset the Bloom filter under
-  mm_list->lock to avoid a memory leak") rather than 7f63cf2d9b9b ("mm:
-  Multi-gen LRU: remove wait_event_killable()").
+Thanks,
+Ryan
 
-> diff --git a/mm/vmscan.c b/mm/vmscan.c
-> index d4f7ddce9b7e0..9088e0d1a58a7 100644
-> --- a/mm/vmscan.c
-> +++ b/mm/vmscan.c
-> @@ -3170,7 +3170,7 @@ static void reset_bloom_filter(struct lru_gen_mm_st=
-ate *mm_state, unsigned long
->  	unsigned long *filter;
->  	int gen =3D filter_gen_from_seq(seq);
-> =20
-> -	filter =3D mm_state->filters[gen];
-> +	filter =3D READ_ONCE(mm_state->filters[gen]);
->  	if (filter) {
->  		bitmap_clear(filter, 0, BIT(BLOOM_FILTER_SHIFT));
->  		return;
-> @@ -3178,7 +3178,8 @@ static void reset_bloom_filter(struct lru_gen_mm_st=
-ate *mm_state, unsigned long
-> =20
->  	filter =3D bitmap_zalloc(BIT(BLOOM_FILTER_SHIFT),
->  			       __GFP_HIGH | __GFP_NOMEMALLOC | __GFP_NOWARN);
-> -	WRITE_ONCE(mm_state->filters[gen], filter);
-> +	if (filter && cmpxchg(&mm_state->filters[gen], NULL, filter))
-> +		bitmap_free(filter);
->  }
-> =20
->  /***********************************************************************=
-*******
+> 
+>>
+>  > 
+>>>>
+>>>> Fixes: a643a82e27ee ("mm: flush stale TLB entries before installing a CoW'ed folio")
+>>>> Cc: stable@vger.kernel.org
+>>>> Signed-off-by: Linu Cherian <linu.cherian@arm.com>
+>>>> ---
+>>>>  arch/arm64/include/asm/tlbflush.h | 3 +++
+>>>>  include/linux/pgtable.h           | 4 ++++
+>>>>  mm/memory.c                       | 2 +-
+>>>>  3 files changed, 8 insertions(+), 1 deletion(-)
+>>>>
+>>>> diff --git a/arch/arm64/include/asm/tlbflush.h b/arch/arm64/include/asm/tlbflush.h
+>>>> index a05520d3a013..d318a1d4cf7b 100644
+>>>> --- a/arch/arm64/include/asm/tlbflush.h
+>>>> +++ b/arch/arm64/include/asm/tlbflush.h
+>>>> @@ -66,6 +66,9 @@
+>>>>  #define TLBI_TTL_TG_16K		2
+>>>>  #define TLBI_TTL_TG_64K		3
+>>>>  
+>>>> +#define flush_tlb_page_any_level(vma, addr)			\
+>>>> +	flush_tlb_range(vma, addr, addr + PAGE_SIZE)
+>>>> +
+>>>>  static inline unsigned long get_trans_granule(void)
+>>>>  {
+>>>>  	switch (PAGE_SIZE) {
+>>>> diff --git a/include/linux/pgtable.h b/include/linux/pgtable.h
+>>>> index b920984c4c4b..727967ce2613 100644
+>>>> --- a/include/linux/pgtable.h
+>>>> +++ b/include/linux/pgtable.h
+>>>> @@ -1503,6 +1503,10 @@ static inline void arch_swap_restore(swp_entry_t entry, struct folio *folio)
+>>>>  #define flush_tlb_fix_spurious_fault_pmd(vma, address, pmdp) do { } while (0)
+>>>>  #endif
+>>>>  
+>>>> +#ifndef flush_tlb_page_any_level
+>>>> +#define flush_tlb_page_any_level(vma, address)		flush_tlb_page(vma, address)
+>>>> +#endif
+>>>> +
+>>>>  /*
+>>>>   * When walking page tables, get the address of the next boundary,
+>>>>   * or the end address of the range if that comes earlier.  Although no
+>>>> diff --git a/mm/memory.c b/mm/memory.c
+>>>> index 7a0ed3a9ed2d..b0d84acd5e22 100644
+>>>> --- a/mm/memory.c
+>>>> +++ b/mm/memory.c
+>>>> @@ -5921,7 +5921,7 @@ void set_pte_range(struct vm_fault *vmf, struct folio *folio,
+>>>>  		 * the TLB yet. Flush before installing a new folio.
+>>>>  		 */
+>>>>  		if (mm_tlb_flush_pending(vma->vm_mm))
+>>>> -			flush_tlb_page(vma, addr);
+>>>> +			flush_tlb_page_any_level(vma, addr);
+>>>>  		folio_add_new_anon_rmap(folio, vma, addr, RMAP_EXCLUSIVE);
+>>>>  		folio_add_lru_vma(folio, vma);
+>>>>  	} else {
+>>>
 
-[Severity: High]
-As reported by Kairui Song on v1 [1], is iterate_mm_list() still calling
-reset_bloom_filter() with mm_list->lock held?
-
-Commit eeb21d22a3e1 ("mm/mglru: reset the Bloom filter under mm_list->lock
-to avoid a memory leak") moved the call inside the lock, and this patch
-does not move it back out:
-
-mm/vmscan.c:iterate_mm_list() {
-    ...
-	if (mm && first)
-		reset_bloom_filter(mm_state, walk->seq + 1);
-
-	spin_unlock(&mm_list->lock);
-    ...
-}
-
-With mm_list->lock still held, bitmap_zalloc() can enter the allocator
-slowpath and call read_mems_allowed_begin().  On CONFIG_PREEMPT_RT,
-mems_allowed_seq is a seqcount_spinlock_t backed by current->alloc_lock,
-creating an ABBA deadlock with paths that hold task->alloc_lock across
-mm_list->lock:
-
-CPU0                              CPU1
-----                              ----
-lock(&mm_list->lock)
-                                  lock(&task->alloc_lock)
-lock(&task->alloc_lock)
-                                  lock(&mm_list->lock)
-
- *** DEADLOCK ***
-
-CPU0: iterate_mm_list() -> reset_bloom_filter() -> bitmap_zalloc()
-      -> __alloc_pages_slowpath() -> read_mems_allowed_begin()
-CPU1: mem_cgroup_lru_gen_attach() -> task_lock() -> lru_gen_migrate_mm()
-      -> lru_gen_del_mm()
-
-Because iterate_mm_list() is the only caller of reset_bloom_filter() and
-still serializes it under mm_list->lock, the new cmpxchg() contention
-branch and bitmap_free() are also unreachable dead code.
-
-Holding mm_list->lock across the 4 KiB bitmap_clear() and bitmap_zalloc()
-also extends per-memcg spinlock hold times across fork, exit, and
-concurrent walkers.
-
-Moving reset_bloom_filter() back after spin_unlock(&mm_list->lock) in
-iterate_mm_list() (or dropping the earlier commit and replacing it with a
-clean v2) would complete the fix.
-
-[1] https://lore.kernel.org/r/CAMgjq7DztGp0Byvm_Ri8U5OkE6VaRxyx_V3A1agjQt30=
-NzBj-A@mail.gmail.com
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214095956.7549=
-8-1-baohua@kernel.org?part=3D1
 
