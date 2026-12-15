@@ -1,62 +1,66 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 20785606A31F
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 02:36:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 63248606A684
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 02:50:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=rEUWPW/V
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=uDybAR00
 Received: by kanga.kvack.org (Postfix)
-	id 095096B05B3; Mon, 14 Dec 2026 21:36:46 -0500 (EST)
+	id 176D26B00EF; Mon, 14 Dec 2026 21:50:52 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 06E0A6B05B5; Mon, 14 Dec 2026 21:36:46 -0500 (EST)
+	id 127F46B05B1; Mon, 14 Dec 2026 21:50:52 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id EF1266B05B6; Mon, 14 Dec 2026 21:36:45 -0500 (EST)
+	id 03F586B05B2; Mon, 14 Dec 2026 21:50:51 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id C6F176B05B3
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 21:36:45 -0500 (EST)
-Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 7F1181603C2
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 02:36:44 +0000 (UTC)
-X-FDA: 85544654328.20.2CE0070
-Received: from out30-97.freemail.mail.aliyun.com (out30-97.freemail.mail.aliyun.com [115.124.30.97])
-	by imf01.hostedemail.com (Postfix) with ESMTP id DDCEF4000A
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 02:36:38 +0000 (UTC)
-Authentication-Results: imf01.hostedemail.com;
-	dkim=pass header.d=linux.alibaba.com header.s=default header.b="rEUWPW/V";
-	dmarc=pass (policy=none) header.from=linux.alibaba.com;
-	spf=pass (imf01.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.97 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id BF30D6B00EF
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 21:50:51 -0500 (EST)
+Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 9FB4D1205B5
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 02:50:50 +0000 (UTC)
+X-FDA: 85544689860.14.B75A3B8
+Received: from mta1.migadu.com (out-126.mta1.migadu.com [95.215.58.126])
+	by imf06.hostedemail.com (Postfix) with ESMTP id 647F418000E
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 02:50:48 +0000 (UTC)
+Authentication-Results: imf06.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=uDybAR00;
+	spf=pass (imf06.hostedemail.com: domain of qi.zheng@linux.dev designates 95.215.58.126 as permitted sender) smtp.mailfrom=qi.zheng@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797302202;
-	b=TagVr5y44Yy9rAj8HvRX+ArEzhnUOIZRblbE4qzu2fRf6wvjB/yeNxQEhkYJELUdZL48BP
-	PCw0n4zKm6lUBi3UQZtz6o3oB+0QBX6ieX0LyYjaMb/1BkT2WIyIuoOv/BLBtZnvLEfW71
-	8z07ocn1SzjKkmw8xkg/ib6kUZduR7M=
+	t=1797303048;
+	b=cj9b9WPPXgaUMsYFT5mEA6yANP8XDzbv9tMBlQOc1dPfH2mJSTm3tOGH6sAVbLROpPZzP4
+	igL8jvPQ/3hNaFmHoxBnzD51feB6MBO+G0ZLLLoWnvCXQ2YR9LUym2OvuZPFALyndiBKH9
+	uSLWAzSMF/ihNv+tYvvREk+RpQ8GBPk=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797302202;
+	s=arc-20220608; t=1797303048;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=lRfxu0D8sGu34Us5twKQh4kXPVMiQMbgdqTxzBIqkFU=;
-	b=yRGMM5OqeAuOIxDW80mg7CJ+RTwZnrkvXr2a8P23EPa7IBwfcztVPV1FAW8p/5jS7CVLgp
-	2QEjrtbOKOtsemBWDiHHZPOia7bm8YowG3ZgSWK9bfZ9d3qxNsbxPQL9uvCUrTaDDeHPmK
-	7QIKO4NKpMW0+KlosdqCIIzJA7gsT2w=
+	bh=5m6QkLTGy1InuTiYAOeFUTzCqW8NppSuFPbWUqBRzJQ=;
+	b=iSXkASsq/tCtcTmxjSAr3zXgJ+HMTeLE2vlID2ce961NAIK+admqKSukFgir0SoRfqWc2I
+	bpdIEJ1/CU/FiWV8wLvaCsaiSw3XmEQ4wgRzxFpalRseIt13IvH6qKpO9AEXpyLUPy6N4E
+	cg0LOqRPKhkbn3EpfLIYZPBw1x8tWyE=
 ARC-Authentication-Results: i=1;
-	imf01.hostedemail.com;
-	dkim=pass header.d=linux.alibaba.com header.s=default header.b="rEUWPW/V";
-	dmarc=pass (policy=none) header.from=linux.alibaba.com;
-	spf=pass (imf01.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.97 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797302195; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=lRfxu0D8sGu34Us5twKQh4kXPVMiQMbgdqTxzBIqkFU=;
-	b=rEUWPW/V7B0Ze4ydX3LL1O2/fBybXw/w8lsCCjJTfJ2xnGCjhH8/OApg8hDMbdIKMm9/8xLiTBSzyCg9TQ7lUAk/sBU0fWk5kyTV45tdpNo7sGoSh8O+SFyKwujxQgNS6AosuQxgnJQ49kYumgdh+diB3IKktGikCTeevlpcLPs=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R171e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=19;SR=0;TI=SMTPD_---0XHMVQOt_1797302190;
-Received: from 30.74.144.150(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XHMVQOt_1797302190 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Tue, 15 Dec 2026 10:36:32 +0800
-Message-ID: <21030850-9cf1-492e-b8a7-6bf84ae463f2@linux.alibaba.com>
-Date: Tue, 15 Dec 2026 10:36:30 +0800
+	imf06.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=uDybAR00;
+	spf=pass (imf06.hostedemail.com: domain of qi.zheng@linux.dev designates 95.215.58.126 as permitted sender) smtp.mailfrom=qi.zheng@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=ZanYCmIyxdr+DHBoUXunXPlmHvj7/QZTkrHq6OeISs8=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797303045; v=1; x=1797907845;
+ b=uDybAR00jf2pT6HrFFr8i9xcG249n/i8DjerqvR64jUzGkCoCOiMxOq3u4cY95FUDxNkgMxX
+ flPC/K2Ne82uxbkTQoPg5JiHy8jCzTNo4okVeVny8XLiQelmi/U3HSG1GtzATm7z6DH4yFsdDPH
+ Bs99s1ELI6QnkY7hofBXIFK0=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id 5559807e4e36ccb4;
+	Tue, 15 Dec 2026 02:50:44 +0000
+X-Mizu-Trace-ID: 5559807e4e36ccb4
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <1bf30fd3-831b-41b0-9217-e77dee364c21@linux.dev>
+Date: Tue, 15 Dec 2026 10:50:37 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
@@ -64,29 +68,30 @@ Subject: Re: [PATCH v2] mm/mglru: Fix a potential memory leak in
  reset_bloom_filter()
 To: "Barry Song (Xiaomi)" <baohua@kernel.org>, akpm@linux-foundation.org,
  david@kernel.org, kasong@tencent.com
-Cc: axelrasmussen@google.com, baoquan.he@linux.dev, hannes@cmpxchg.org,
- kaleshsingh@google.com, linux-kernel@vger.kernel.org, linux-mm@kvack.org,
- mason@kernel.org, mhocko@kernel.org, qi.zheng@linux.dev,
- shakeel.butt@linux.dev, stable@vger.kernel.org, weixugc@google.com,
- yuanchu@google.com, yuzhao@google.com, Kairui Song <ryncsn@gmail.com>
+Cc: axelrasmussen@google.com, baolin.wang@linux.alibaba.com,
+ baoquan.he@linux.dev, hannes@cmpxchg.org, kaleshsingh@google.com,
+ linux-kernel@vger.kernel.org, linux-mm@kvack.org, mason@kernel.org,
+ mhocko@kernel.org, shakeel.butt@linux.dev, stable@vger.kernel.org,
+ weixugc@google.com, yuanchu@google.com, yuzhao@google.com,
+ Kairui Song <ryncsn@gmail.com>
 References: <20261214200839.47372-1-baohua@kernel.org>
-From: Baolin Wang <baolin.wang@linux.alibaba.com>
+From: Qi Zheng <qi.zheng@linux.dev>
 In-Reply-To: <20261214200839.47372-1-baohua@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Stat-Signature: 48m8atcxzdjyhh3e4cpsxnqm86c7486m
-X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	UNPARSEABLE_RELAY,USER_AGENT_SANE_1,USER_IN_DEF_DKIM_WL autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 647F418000E
 X-Rspam-User:
-X-Rspamd-Queue-Id: DDCEF4000A
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1797302198-97501
-X-HE-Meta: U2FsdGVkX1+MuuKnwJ0nl58hWA8BSp4wJxr/PhGN4E8Xb/6zvaXTHxRcZV6eRtcusygn4ImGTGm4slRtmXmjgvu9mWrG4r7Cocc86q8s7yv1ivQfpq03fdVIVzjbDRepfWh9Y0Dvql6TPaQLpJWgb/+2srwAhAplJsQQ6fLk8QX5spEsLVxN5TO1P15/JPToWmkD979gjpmkDlTWKprgCqSKlpJithB5SSV/xDbDAthI/hHzgKHtlVs1M5ODs+1GnRewkoEa/cFdwxCq8ECIi1CMDu+kUdueBcPl8Le/1R3k19hI+WglYhM6ZmlADdcADY2w2hc2xO+aSSMskFRcsfLrX2x2vprKQwWMynF9DBSxYULXwPg8yKxpFp17xN6FfL1kvYuZoKDpml/fQtlcxQrd/6uSnn3DjuI85awLWR9f/5uC/jxVvjAYCZV2M6R1yEdlKa0HVRX5YaknVFVwwa7Lfdq2crqUFw04XOwVshso20dYGqDl7t6JEXQWFHbeIQHF4ZmuCY8pi7TwmknCAsiHkAr2fVa4sB+DtICC0gF5j+FVsbjC4je8i3WECkRA21Jr9OvQ2KlglJZtWbxzmmf3KFiuoVOQPEfb+eUoouNYdzEBXrc00N/ZF2dEXt/1EccVZhSDkbIDM9CJYAedSfFnC9SJ2yklXO7c8ijDwwhxGtcNGo5BpPNMRAmHENSzuBmq05b3PQwy4TindSSLGsXZhc7WJ2A0OtwLd6OhUKRlTS722IAhIgk407+mMUddxhGNH6k7fCV68x4CrW68nqXi4mjgJnup4eSNgjrUgrAPo6oRD4lScZu07Zq0UydL2rx8wNCqUGnWNGCaIXFYc8s/wbQHUHoiTEz07XRK1hn3RLUN790zhC7Z/xgtngRIvZ4sDSIwCkItHmGssiVCVXIyphuohbR/NVykSwUSuX9C6tSDfBoDJkXBMenR8kwvNVfWF7k6g1FYG3jGbjn
- q/Bg7KHS
- X5LK/5sS7EltFUi9j+Wb+NByaRAGgLj7b0qzf/t7u+EmyhdVtsoXP7wq/ov63wGQghKz8sexXwV+0pQljXJsCzDWwMEOhL9d/4Dpyr6gJ2+kGvPxwOquf0RvoK1/y77JMLKWur0p6lZRd9eZ69mAvx2y/uHPaosyZCkx/XC5RMfoTpsRPXlcBSbblbJME8FIrzW3fHha7UsJ9SUvzQYAp/hOGuKb2cstxfmDqYRvhPG/yRV6lH9ik3yzLO9XHCmCfZu618mNn0QFT3UcU1RihI0Xfn5OZJq42qRMuBrut85V+djawYC7ObfvAwvdztT+OdyKSAINE8O1Mi/bHTUq269+pTPUkQGFE2wwxuW/TFWE4hWD3byx7GeKQsNmdCgi1leqDWe4U+Z7vRl+wdGJrtQjHeWoAaZlj20gqRpNFEnQ7kCrzzRA/oCC40no6gkCbAJG+hPtdCEJelgAPJXeTDcAMApe8YEu2qb4SApda4vz/Ru0236g0rmbGYPT+F88a4jhP3/EBuks12tVX9pm6M1GbnVfi8Vge0n6etdGUsRb75iA=
+X-Stat-Signature: f3wzqgfqusswe6fqytk6gjjhto17tdym
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
+X-HE-Tag: 1797303048-731068
+X-HE-Meta: U2FsdGVkX18mO6E4CJAY3JrpSXR+p9pWV+T4JSQupE9qJPwaKq2iMZVRFQW9yrwGWK585v6ZIjz+cnTjNeeHZYpdb69jylY7d7FAmh43GXsWwbFuSxlE1NRKjvnSsrXcle0a0PD3dO6x5YBYIwEh51DIKiy2j3Ha8vLDb7WaoRp6xup+n4B2Gs9IZqJXke+CemXGZsUIL7eRhhIfLqpI/iWVJvjZk86ZLUU9SMY6o9FJa8GHbTrhbQhGv6drbbAjYjdtdeEVS/N3x3akszoS1PnqWyJpQqEZxP9cD8R/L4h+b9myHf+nWlrfRbtgs7HI3u2+wk1P+DHvFxAHTBJ9PB2gyhRJooFjIYs6n2W2LIrghOOElaR9AaLdy+eSDcEdetyqv+exKZfeMpS6XqaoYSTRlkrj1M3rvKOCi2+88UdD7FNtT3BjjqYQ+87MRGW1aQTYGtb/GwHlPj/GPJfPjDKHLXyx646IU5C1drB7wZgl3AUC+huE6M/1P09qXxyP2HFP3alxcffqInerpTjjEOnY3Wt04VuRW5/9nsZvRWa/49L/oKO2bpOrnT/HvOuGEJRHQjws2cd7Br8FFyPK7DXZ5Pwj2yYxFYqcc1FZQa7v4SyR1mIgkuQujYyxaIFzKP4L+Vbl96SuXNqBLz8Go0oV0iHH+oN9o15whHAUxKHgKjQShXiXzqyXoAyJXCztfQf9U2kf27BCnbijifd6PyADORcTAqV3zsgD8kIi/XbmFpsAi43Je0id8z+0mZAcEORf1W1bTj4w+t2B2g0QLU51PNkwl1PeGQ5faH3FiSlYEeeZ9gpWgURZpS7ZbGC0Q+QqwgY4bUsACAyE/TX2E2qI5mv+1n0ihSBYqvpw4pCZqF6M/n02AA5Z7PxoG4D/AzmnNHZW1NVemJlmEOCVTdLpsn9M1JzEy/Ro0bjj4GC1c6arLVOhnrRrTdAWPKqDr/NUPycZ3/m+cW+Ag1m
+ HvEQpWIl
+ pb7N0SRJFLUvmWQu6pt6fDAQpwx0vPLdFYNtk/HrBDwV5D5JRQf/l2eIhACeK9w7agPTyNgmptK0fMtZJ4rIA9vbQJ7puZLiPLbqcNVWdYsbwk09KzKyqJyU2oS+7iXCt5HztAaCZX87CyA0C7qVSn+isdqTGJto+Gua1aWscvRfVlpaVc1Offt7vKE7TvVHRBVyKb/TFhXheMAyY2TFrt4MFBuCNCGBGh38MHkFqy35XgLI6/wIr9je96Kh9TIDzKY4leE7kOuMPx1Fm8udSja5/YtWOD3FaeLLwVmdVB9pJZ7g/Zo3fwwToRdssmVQ0qAqWR7D5+0zvcLLhE1v+o/0RsB5mr8WUFpF4QtibrfCQCVPxj8SS/TEmlU5SdtgFOKtrQR99P7pF2OHUfdE5Xlzc063mX2nq1aJDS+OB2Amv0vf51lGAAJEaHCs110ScaitrHqKOV+3p2q+L9teqqPjKr0Ts2BJZLxr8rq5crPuqW+84O8fPyFnkSjnNy/sSSulMWO352g8LkmFz0YNk2RCAqksWJniFvhAggq/zKEd7DSS+oA3wsuAB7ufX5cVJnlMYWVHNL7phO5U=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -145,9 +150,36 @@ On 12/15/26 4:08 AM, Barry Song (Xiaomi) wrote:
 >   - Use cmpxchg() and bitmap_free() instead of moving
 >     reset_bloom_filter() under mm_list->lock, as suggested by Kairui.
 >     This avoids a potential lock ordering inversion on PREEMPT_RT.
+>   v1 link:
+>   https://lore.kernel.org/all/20261212091933.58467-1-baohua@kernel.org/
+> 
+>   mm/vmscan.c | 5 +++--
+>   1 file changed, 3 insertions(+), 2 deletions(-)
+> 
+> diff --git a/mm/vmscan.c b/mm/vmscan.c
+> index 5f95176f7969..e4847142b566 100644
+> --- a/mm/vmscan.c
+> +++ b/mm/vmscan.c
+> @@ -3180,7 +3180,7 @@ static void reset_bloom_filter(struct lru_gen_mm_state *mm_state, unsigned long
+>   	unsigned long *filter;
+>   	int gen = filter_gen_from_seq(seq);
+>   
+> -	filter = mm_state->filters[gen];
+> +	filter = READ_ONCE(mm_state->filters[gen]);
+>   	if (filter) {
+>   		bitmap_clear(filter, 0, BIT(BLOOM_FILTER_SHIFT));
+>   		return;
+> @@ -3188,7 +3188,8 @@ static void reset_bloom_filter(struct lru_gen_mm_state *mm_state, unsigned long
+>   
+>   	filter = bitmap_zalloc(BIT(BLOOM_FILTER_SHIFT),
+>   			       __GFP_HIGH | __GFP_NOMEMALLOC | __GFP_NOWARN);
+> -	WRITE_ONCE(mm_state->filters[gen], filter);
+> +	if (filter && cmpxchg(&mm_state->filters[gen], NULL, filter))
+> +		bitmap_free(filter);
 
-Thanks. I did consider possible deadlock issues, but clearly I missed 
-the RT one. Good to know.
+Acked-by: Qi Zheng <qi.zheng@linux.dev>
 
-Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+Thanks,
+Qi
+
 
