@@ -1,151 +1,169 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 12909606A31F
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 01:25:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C17EF60A2604
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 01:25:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dac0749r
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=TFuK9H+V
 Received: by kanga.kvack.org (Postfix)
-	id BD9906B05B7; Mon, 14 Dec 2026 20:25:08 -0500 (EST)
+	id DD6506B05B8; Mon, 14 Dec 2026 20:25:35 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B8A376B05B9; Mon, 14 Dec 2026 20:25:08 -0500 (EST)
+	id D86BB6B05B9; Mon, 14 Dec 2026 20:25:35 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id A52A96B05BA; Mon, 14 Dec 2026 20:25:08 -0500 (EST)
+	id C28406B05BB; Mon, 14 Dec 2026 20:25:35 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 711686B05B7
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 20:25:08 -0500 (EST)
-Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id F3B311C3DE1
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 01:25:07 +0000 (UTC)
-X-FDA: 85544473854.18.98DDC51
-Received: from mail-lj1-f175.google.com (mail-lj1-f175.google.com [209.85.208.175])
-	by imf16.hostedemail.com (Postfix) with ESMTP id EBDC318000F
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 01:25:05 +0000 (UTC)
-Authentication-Results: imf16.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=dac0749r;
-	spf=pass (imf16.hostedemail.com: domain of hanchuanhua802@gmail.com designates 209.85.208.175 as permitted sender) smtp.mailfrom=hanchuanhua802@gmail.com;
-	arc=pass ("google.com:s=arc-20260327:i=1");
-	dmarc=pass (policy=none) header.from=gmail.com
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 8E9716B05B8
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 20:25:35 -0500 (EST)
+Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id F0DB6A05DD
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 01:25:34 +0000 (UTC)
+X-FDA: 85544474988.26.C08DB8E
+Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11010031.outbound.protection.outlook.com [52.101.56.31])
+	by imf05.hostedemail.com (Postfix) with ESMTP id B7641100004
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 01:25:31 +0000 (UTC)
+Authentication-Results: imf05.hostedemail.com;
+	dkim=pass header.d=nvidia.com header.s=selector2 header.b=TFuK9H+V;
+	spf=pass (imf05.hostedemail.com: domain of xinmengs@nvidia.com designates 52.101.56.31 as permitted sender) smtp.mailfrom=xinmengs@nvidia.com;
+	dmarc=pass (policy=reject) header.from=nvidia.com;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1")
 ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1797297906;
-	b=nKcL7heHCTR2XqDKziugwhJPNIqoLy/TiPS31KKgK4t/r6+NKnpf8lnDxJo4jVV9N8uXsf
-	DNsHFoFrANHYnbwf4nZefaCd96hra1BTO+vVSdUtxRecnWGbfNUl1XVfUgO8uJKIEpuELQ
-	F43CNtPQzjucAnM8HqkUMhbxWFmCTh8=
+	t=1797297932;
+	b=D7scclMS2mN0ja+/S5B3i7EmVgxY+Pyotc3HrygOLbrC2hzyq0Cg7KtxJNDhYwl/kunWnv
+	qpeL8F/eEy8Po7tbCVsnrFKVWxFRPRAT5lEFXIfUVAtZitdYYK7Sqw2FV6a6S6xepFYEiu
+	dvK3vbstDvOhhi+BLkjDbE950iKC+HQ=
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797297906;
+	s=arc-20220608; t=1797297932;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=YcKuEZqOEPegD/ByyScpdp8IaB3NejWAgbR1lTMAe6Y=;
-	b=Xyaon44HD/Uv46fqrWJHZRp34CaH8ckjn6SY/JSLGVdvW10xJdHyigP+ruXFHDidhM7Fer
-	nfRtCBzIYu4milcct/0P/3z7Woj1uaNyVQn/Ih8BG655bwKoT/lQmgySTpgcMvtXnokg2c
-	5cNWZL1HKVMpPJZ3GqiL3zuXIwscX1U=
+	bh=3gzr/RbAXId7cWrsuk86VZvuMpbv8wBaWRdqBOicS0M=;
+	b=U0r0aCudXMO6D8nyKPtq4k0ZgHjtKeWPBfkDie9uMYDpfQd7qF4BbkNB7WVDi3ubLWoSxm
+	JGoSK9GogTPbgHxE0S+NP8cXD8uG9VgVtUTBiR0SIftpU/kr5l+BONseNxI5tSKvXp7P4D
+	o0lOhaKHSXnNgKIxBTJgEjD8acnGX6Y=
 ARC-Authentication-Results: i=2;
-	imf16.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=dac0749r;
-	spf=pass (imf16.hostedemail.com: domain of hanchuanhua802@gmail.com designates 209.85.208.175 as permitted sender) smtp.mailfrom=hanchuanhua802@gmail.com;
-	arc=pass ("google.com:s=arc-20260327:i=1");
-	dmarc=pass (policy=none) header.from=gmail.com
-Received: by mail-lj1-f175.google.com with SMTP id 38308e7fff4ca-3b033c5a4bbso326791fa.0
-        for <linux-mm@kvack.org>; Mon, 14 Dec 2026 17:25:05 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797297904; cv=none;
-        d=google.com; s=arc-20260327;
-        b=dG/Uz7zl1yGhrcVlHXycJXbyX+8mKisSVu55U49Z769/TPleFpYaJu26LL9ps4K5Rj
-         BVwe4XLxa+E+l5UdrwvFbi3BU51myGq3VXQIhQVjfC8KX418H3WTNI0uod0R/5c2CCAV
-         P5Rsq/CXJ/1pdRQ57uuLlkYXRvF3MTAPhkbQQYtrC9aeLw3aT8NYJR4+Tf14bVwb0Rpg
-         UHjtYZz9marT70wVEUB7J7BtKciNZJFDbnCqQ2D0SF2JTmfItCf02dMSUgKfAYV9Mwuj
-         ULJYE4kQ2NF8/0c+gdr/sF3KMYjWLXdLVR5qJE21mTUlDCzm0Ra3I5kfVMGO5VP6mRLx
-         /OTg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=YcKuEZqOEPegD/ByyScpdp8IaB3NejWAgbR1lTMAe6Y=;
-        fh=fuE5yBxWTBY/RatuSVKuZvCuvIowhUAmReIzdGlzbRw=;
-        b=RzKqXYexbnNkHdBcbWDyQ4RjjgFrcF+PMA2Atv8CnU6RdahRTo4HpicwkR7q+Gf/h4
-         VX3CKVHicZWhee+mh34BS16uF/iTpDujartKHXphdUxqB9DZeME+w4CeKMyvu2QxsJjH
-         ZmBOAT0mb/WaE9izoiCGmmLYOtstIJ+K4v8caYzZ1hsQE4+3YtHhRr+Ubtt2fSf1fkFH
-         uXgavQwNBsLUVdRdf+ABpXd0a0ShbFNUvTxyl+tPW44DT3FyxMTaucnkUQ4fZMMQVHUz
-         tnpZL/fppFN4fQRpEnPSpWg1U1fAIIqCt5y6XZr58CffGYr8O3OoHD+aritKRJ5T8y6y
-         2SOg==;
-        darn=kvack.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797297904; x=1797902704; darn=kvack.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=YcKuEZqOEPegD/ByyScpdp8IaB3NejWAgbR1lTMAe6Y=;
-        b=dac0749rAW0WL5Tc6YHzOj8LDpM20MISHaf82iQ+kumMycDNYS80HhmYqaOGvldoU8
-         jPER8K3TMSonEf4zCflkQUJdFvUTY0UjKSWgxVxmeE9Nu6+XgsyiSvY31IMG6o6XwghG
-         VhUho1SK0mMuKfaO+OmR8PcFERt+NtXaM/kU57KXM2VvWl/rTlxylzpHh+iel9S1K7aF
-         u75IlnbJT60NuNRA90nErLpu/V9K3rncSgxgR1FF9Qg0FzNi1a9KkZUcogN6+uq29UPd
-         lmG/O5wrtv2/xSPxS94BZY8+7v0uouTv5bCcPsC+JXRLwFI7P169FcH0W55seED3Ioto
-         ZFrg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797297904; x=1797902704;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=YcKuEZqOEPegD/ByyScpdp8IaB3NejWAgbR1lTMAe6Y=;
-        b=pnLW7IpORF1RZS/H/wcNnvFJ58l84JlMJFDPwe1M+mKgOEtt1KcRHjm9DHgHaAGuYS
-         25lCx9ESYywRAV/yu8HdEVVWPromrkxz+IJeDTPFKoSPjhiG3CS1hHE0k4vjnHKn1wVU
-         l3SGLnrsWf5DYGQPOzDVR8PQgS1ppyEIek30thUsAyf5D3XRpfvsRApC+FD+PuTMkIHT
-         ySaYUWdACv3t4ZpPZMs+u+7G5+c0GQ8nNi3hW9I5YJncAGtthHT+G71EMCPn6fRyhNDa
-         FWQwT4+nSxBOggwE8ZD9Yso6B8vggiZhwrJ5PPgIbIvBGZ7TAL0g2zTKpYBl+WmKRwqv
-         XQIg==
-X-Forwarded-Encrypted: i=1; AL+hErFlynEpIB6L/AKq1e6Avx1N4+E76TS/JJh3iti+z2XeeExzH3RuQDyPWGTMwftPLqZmMmaJuqChhQ==@kvack.org
-X-Gm-Message-State: AB4q+uHKT6p3v9XeXiYuQrdg0qK8P3X9TEaHjdsT6ztA+X5Uxz/aEhcz
-	K/z4PegNXka+dVdEubhW0Pt/yDn0J0nkJ6Begt73Gp9gdVhIoveZudFqDTetOY3ngw6CPb3olzq
-	Tf9rxvVePRxM1cxHIUSxYnS1nJvhJBjM=
-X-Gm-Gg: AZFdTZf2BsXVAmMUTntL/+Od6APoO6+EfJ/ZMyHeBopP9gD8QZFdVFJHC0sr26W7N3Y
-	1GyyaImsHYy5ZWMFTh7x0IRmHinVNtzXVcm8YxQnHpqO4wkx4obHsnEKJbgpwUuYAbiFB6dzMz6
-	MydzYRNQZEzttJZTu0cGhJtQHKDD8hckU9Kt4nMDRcc3BgCYkg1NJYPYvzIfD2JYS7rJMaVYCHp
-	EMXBJGJI7gZBiypozLurBNSx9G3K6qNdZvczWpvczsbeNYeAiyciuB00YrUBnDHaMVk5MjwQIBF
-	44hM1z4nVVvVlZgUbypohFH8Q97TQ22KNh7xPfiQeNURfBq0axV3/H8z1uVopAG9VFY/X29Vzn+
-	D0fcovNy6uChv1pqCHiSj+b5wk0V1tOZm2KmcBIOxayzXbENDbC4OmwIfHl0=
-X-Received: by 2002:a05:6512:b8c:b0:5c3:9015:772f with SMTP id
- 2adb3069b0e04-5c53efd530amr244653e87.1.1797297903755; Mon, 14 Dec 2026
- 17:25:03 -0800 (PST)
+	imf05.hostedemail.com;
+	dkim=pass header.d=nvidia.com header.s=selector2 header.b=TFuK9H+V;
+	spf=pass (imf05.hostedemail.com: domain of xinmengs@nvidia.com designates 52.101.56.31 as permitted sender) smtp.mailfrom=xinmengs@nvidia.com;
+	dmarc=pass (policy=reject) header.from=nvidia.com;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1")
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=SYTOx3HiksLUOmcFkvkyfNmkP+4O/xoxAeyB1+PO7i4+zw87/v/xUGHcnH4hhysD895TF8M8ABhbj0l/2rWoA1dfldE/ah29OL4FwCS4l9gpEl4KgxcbJmJOQJKLG0+S5lOPebzcY/RHj4FwUyl+dtXd24wmD6SsgRRhKjO7aIZlfBSTw0FBf7q+pMk4Iwru/gxaCw4hratB2H9r4jhVCyeStgVaWU7hRo18H4hAa1HgI9Bw8NW6Ogg5UyOLrURNQb09L/mlME9wS4v+eOq6GXhy/SLMUJd/Ym6dLlvx7zud9m6LuqL+GtRlmBLfvHOYNunHY0UUbUwJj7BH7fDl7g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=3gzr/RbAXId7cWrsuk86VZvuMpbv8wBaWRdqBOicS0M=;
+ b=yOeo9+1LpUBAzHJTEb8PRL9cLa7EyGTJmAETtHuZXYi0MwPfkXv5m8DHDbIyjRrfwEJkimOKhyyLX9f6lDPlI/hxMaxW/ya5Z96dVMR+0oNId1V5uWnI26TZAsdzfjWDSptTbnnKWKBl7CjnCuyPDIzzAoAAxwGvIRPl6smrST5w+C6eTCNwg/atB9kwf2c7/3IISm9R/YrBkoxzk/ykRtICK1qLC0NFEzdHRxWtZfcKU+p+MEH7Vy04IHn/+rFqYum9FEcaXf36LOMKTLh5Fyf+uvw6XayRXSCpFjiMNjv25uRTQALaamBGZNyujF6fpGHynxwwcFrdB0LiVdYcGQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 216.228.117.160) smtp.rcpttodomain=kernel.org smtp.mailfrom=nvidia.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=3gzr/RbAXId7cWrsuk86VZvuMpbv8wBaWRdqBOicS0M=;
+ b=TFuK9H+VR5OXkwHTzeK9Yw7YnN8dcXjM2HstHnY5sMd3FWzpibEiJyBAYvTR5x72WPtpShYPsJTUqIl5CXKK7wsOCCJvsEkpI7YFI++Y/VDLvAK3MW79ywQ9odJjfHw6LDC/m46Cpovb/lpxiwaFyG0r2jWKVrCDxvLb8xK3f1C1RvFPiMUpTI650BNLya/gLNWlpPUZelaEHfzuhdkFTgZaWJ3YCtuDw3xX8KDjgSBH6dNLUlU8sN/TwTi+FmmKsnb2HTFWy+3dOKqBBj+9bICiR2O+V+mxQSj3a5ms+4BXWHOOeoW98Oiy68VKH8ywGjeS8gi1i0oAyop66wQchA==
+Received: from CH0PR03CA0450.namprd03.prod.outlook.com (2603:10b6:610:10e::28)
+ by MW3PR12MB4425.namprd12.prod.outlook.com (2603:10b6:303:5e::21) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Tue, 15 Dec
+ 2026 01:25:24 +0000
+Received: from CH3PEPF0002457C.namprd04.prod.outlook.com
+ (2603:10b6:610:10e:cafe::9c) by CH0PR03CA0450.outlook.office365.com
+ (2603:10b6:610:10e::28) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Tue,
+ 15 Dec 2026 01:25:24 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.117.160) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.117.160 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.160; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.160) by
+ CH3PEPF0002457C.mail.protection.outlook.com (10.167.252.22) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Tue, 15 Dec 2026 01:25:24 +0000
+Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
+ (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Mon, 14 Dec
+ 2026 17:25:04 -0800
+Received: from xinmengs-dev-vm-linux.nvidia.com (10.126.230.37) by
+ rnnvmail201.nvidia.com (10.129.68.8) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Mon, 14 Dec 2026 17:25:02 -0800
+From: Simon Song <xinmengs@nvidia.com>
+To: <dakr@kernel.org>, <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
+	<rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
+	<linux-pci@vger.kernel.org>
+CC: Zhi Wang <zhiw@nvidia.com>, <alex@shazbot.org>, <jgg@nvidia.com>,
+	<yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
+	<airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
+	<alex.gaynor@gmail.com>, <boqun.feng@gmail.com>, <gary@garyguo.net>,
+	<bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
+	<aliceryhl@google.com>, <tmgross@umich.edu>, <jhubbard@nvidia.com>,
+	<ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
+	<kjaju@nvidia.com>, <alkumar@nvidia.com>, <ankita@nvidia.com>,
+	<aniketa@nvidia.com>, <kwankhede@nvidia.com>, <targupta@nvidia.com>,
+	<linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <boqun@kernel.org>,
+	<daniel.almeida@collabora.com>, <tamird@kernel.org>, <work@onurozkan.dev>,
+	<jgg@ziepe.ca>, <bhelgaas@google.com>, <kwilczynski@kernel.org>,
+	<dri-devel@lists.freedesktop.org>, <peter@colberg.org>,
+	<xinmengs@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
+	<linux-mm@kvack.org>, Lorenzo Stoakes <ljs@kernel.org>
+Subject: [PATCH v7 2/8] rust: vfio: add common VFIO device handling
+Date: Mon, 14 Dec 2026 17:24:37 -0800
+Message-ID: <20261215012447.2730289-3-xinmengs@nvidia.com>
+X-Mailer: git-send-email 2.43.7
+In-Reply-To: <20261215012447.2730289-1-xinmengs@nvidia.com>
+References: <20261215012447.2730289-1-xinmengs@nvidia.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261214022125.150073-1-surenb@google.com> <20261214022125.150073-4-surenb@google.com>
- <ax_k8ttX9QFZuWpX@gremlin> <CAJuCfpECm3Za5_YcONw_5zfQMa8HY6YMoAOftw1Pxcz5dWdAEw@mail.gmail.com>
-In-Reply-To: <CAJuCfpECm3Za5_YcONw_5zfQMa8HY6YMoAOftw1Pxcz5dWdAEw@mail.gmail.com>
-From: chuanhua han <hanchuanhua802@gmail.com>
-Date: Tue, 15 Dec 2026 09:24:51 +0800
-X-Gm-Features: Aa3M54oIG0OwjOZhqBbGzzw3QiMIWWDT7ky8kgw43RWp7g-BbVYQAYN9SmOze7k
-Message-ID: <CAD0eUraxC-naXcJZJ5G9-1MgwtOtqFLsNFt_nRA4mkgHo=vcqg@mail.gmail.com>
-Subject: Re: [PATCH 3/4] mm/vma: add trylock_next_vma() for iterating without mmap_lock
-To: Suren Baghdasaryan <surenb@google.com>
-Cc: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, akpm@linux-foundation.org, david@kernel.org, 
-	liam@infradead.org, vbabka@kernel.org, shakeel.butt@linux.dev, 
-	pfalcato@suse.de, jannh@google.com, rppt@kernel.org, mhocko@suse.com, 
-	baohua@kernel.org, wangzicheng@honor.com, ast@kernel.org, song@kernel.org, 
-	jolsa@kernel.org, ihor.solodrai@linux.dev, daniel@iogearbox.net, 
-	andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, martin.lau@linux.dev, 
-	yonghong.song@linux.dev, emil@etsalapatis.com, brauner@kernel.org, 
-	jack@suse.cz, adobriyan@gmail.com, corbet@lwn.net, skhan@linuxfoundation.org, 
-	rdunlap@infradead.org, linux-mm@kvack.org, linux-doc@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	bpf@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: rnnvmail203.nvidia.com (10.129.68.9) To
+ rnnvmail201.nvidia.com (10.129.68.8)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH3PEPF0002457C:EE_|MW3PR12MB4425:EE_
+X-MS-Office365-Filtering-Correlation-Id: c3f98826-3013-4384-feac-08df5a4a4b37
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|7416014|376014|1800799024|36860700016|23010399003|82310400026|18002099003|22082099003|10067099003|261021121427099003|261009223027099003|261102123227099003|261026121527099003|261022075727099003|261026140227099003|261022105027099003|261028144727099003|6133799003|11063799006|5023799004|56012099006|13003099007;
+X-Microsoft-Antispam-Message-Info:
+	N+P8EDGxBKDB82+EpzVECqcmNLHKwP3i4mp6eQHdbG0mTAZvj2S4D6G4nSjloQP7+kQr+slN89OaVezqZk5QYfK3PWFaEeV24zsDMhqE9sHO/Nfanq6Gvzeg7hjCP2tL4lqF1VddkT/1OVov+W8xyGa5leTLqv8uqmoN/yxAV2EZ0+B9ET5dNgtpp6iBX3vOCf1h1+pE0RMkyJD5fV3Lhe0U6X3b7xU1LYJsAhZVOTbYKzgTYLx7KXGty46crf5PUclO86EOq+U1tA90m23UqS43ygg9FU6T4Jz8P2+U7NaMik6GAldHe/ImT3IBy37yENpYkfLLklk2ygYfMmJRX0fDJA8TpuG5HRynp/doThLbmFSOhEbaFaaIL3EZwE+vXCpnRd4FcLzs3duUCq/FOxR3ECEXlcVcFGRto+qSUImQx5z8Pnhh1xsfYeyqLRctlRZ2nfdvKYzrd4cwgTnLHIgpZqJVd8XVeTzS+9IWMHs0GlTKBQ+vz4cRutwnKS1BGf5TAgFJGmy5retpvFZTomfcGDemRQKuip+eJvJDTDsCEvSFbRhoNsM68PLf8WZ+0QKgwqJ6InaRdONTNXjR7ORzLjth/r6qCVKsR98VBr7UKS0XwkbLxtu64mjDD0WEmOzpct4QFKvZo9K/2i2izx1LYgu00GWQf2xeQJP1sFcVE4zYKuRi9+rwy/SPKCOhYDRVIQLUKrGfpqJTCMKvqg==
+X-Forefront-Antispam-Report:
+	CIP:216.228.117.160;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge1.nvidia.com;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(36860700016)(23010399003)(82310400026)(18002099003)(22082099003)(10067099003)(261021121427099003)(261009223027099003)(261102123227099003)(261026121527099003)(261022075727099003)(261026140227099003)(261022105027099003)(261028144727099003)(6133799003)(11063799006)(5023799004)(56012099006)(13003099007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	90R6SGj+w36oS9rmvBSx0Vn/dOTS+5buWGXQiyyLHkIUtv5RPbifYZQ8CCOcBNOqjb8T8sMCI9aXV27oBMEsL8uxqBBo5w1KuTPr9rwd3c87IVGPiviDJvOzG6SNRSLB69CBYBVs1wZuTrEp2DmZIVbq4Y2YZ4HGF5K6EZ1q86fdtNkHpbuRFf/80K6d4IiM9mRweyH58UjKwZVWrRgJBkWHxLXfHfqIPLh8VQkb3xus8x6mzUlHdpU0EzCyipflIt2NYKTYO0YQiRQt7CjIGgOhhMwtGgHoo371iAwL28mLw1jvOfEoCUYK8B/QD6ZerniX8ZlM4iPwd+ZNswTMkPkZoZ8VZDuf9tO3Eyvg1+vuADclpyyHxkAJ07fRz6kkJakU+izRgPg9TF/L9cvuln71rOOCYUMywLLT1JPksEVGkGs2cawou4oaKKahgarb
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 01:25:24.4838
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: c3f98826-3013-4384-feac-08df5a4a4b37
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.160];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	CH3PEPF0002457C.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW3PR12MB4425
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: B7641100004
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: EBDC318000F
-X-Stat-Signature: 3dxob3uqfaj3enaywzu3cws7hc445gaf
-X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797297905-875456
-X-HE-Meta: U2FsdGVkX183yhE06b77cmOfkeh824IUqcYkiXR0A9B6sVoDY2IVqzRwDbFGsTMUftxvhACdKkx+UvnOyb9U0DR4xJ3Yb6JZzWkEseuoZo5UuNdsx5NBSjU/D+P7tLWLPuglYa4h4OtJGyjV/frWpMAwJJSux3vGJgVRmgzy8AxkVfPA3RIMLrT7Fgz583W3x4HbTIgIAkhgAI4Dqx2k1hxRkea1cwQH2NTBGqrOuwODDnudtpGZDfnsVj/OJSAkBkVBT0I5G2UyRN29+gyO3SacXUJcoebP9Yig7aZhpkPVXESCqQBagLKSzDXztjKKp1q9h9OMc1wjQOpVMkcfvzf95z+nFOMMhYDGBJjovOJOJ/oyMhKMRRXC4OhdrxT5hZvAFEnwpb5dghBtUQE7eeQG6gSBY1G08UUxqiW5hceFXw2YR0A+by3GCk05jExZoGaRvTncl7I5HYI0v+GxvDhG3ZhikQgGGjqTgM45a0ErcLAFxCNfltsawAYXFANv5Dsacj1saSeq6acAouMdaZI51V8NUNdyklc5Qy0nf+rYga0EcAo++qdYcX+9FZg7MuCx5JOziREsTDxh7yS+14UpD57fCNC0UXwVUYR0r8yQfnxY8AtVXwrc4J6CnPYnZgwOOODRPUULZQvv1rfr3MV6Sz5JztP3gwkzaAQ908SW8Uz8ANgs5aTgzyiwajqgjjMrZvpyQ258jElNwE/dNLPDNFp4JQ+omNmQndO/4BvhGLE11ZEOymfY17mT3sROKQr1HKlRp87VcK5f/LAC5F2PucMHFDkFv0Hc+w+k3IwbeK/SIaBtxzCzCyGcIgQeU7K+NVAoHxWnqgU/1DB4LKbBMMathGIdzgO4DZ5f+snRHMr6ac9EgXMs1wnQSN2bNXhaSWzE5ww39VBoST+2IdOki7B0+Z5j3pP5b1T1nWxY/zCbvX00wiBpuSIleYy930gky8cDR9Q6GpGx8H6
- aaoxaZ49
- E4fJMmEbCQOWRKu1x4sZ+zAcPDcjmeaFLwJxOMRERxEE5hImCl9hKZc4CnoTGxObDpYVqiPYt2u2zFYRy/ux6/rN11Msi71h7mG2H3bln7GVkbLiODOwBR4zqWxVxhJNxo3ZoxKZ08gKStT4tzImxZnpb2gdqeB2y2CfYuA74UePd9Sh7i3jAAxt69d8iaW9RV4VwNwELQim1+kykenwLMHyeQkJ+B/lVxUlu28x9YqAn0JCMFiL301ItR7NwUm+flr4UNiQ7rWHIueuVywb53zDVuvklTVp0fWUmYcZ5CkO3LlTORE4vnoy26k0ffCWQc+e3zE/8SCYhv21Dec7jAINpuB2xfFMd2qpwal1CQCVgqr9NHRFeuYNbh5HE1260MIFdsHbA8OkgJqWRQBO/7eesM0YIP9AntXEeo0m76Bhw5KPSTeiFLTqr8t8W82f8cnOeGTsgUE/Lp4j2jH6wPYetKjmjCtbJyotvWJdIBCkekura+DAPY/twwhKs7WGWtnmIpdAt75zw5lMip9EwR5wPfvsSfo9q/tTGULNPxBeHFgdqGqJg+FaAozL+/1HjW8DIrwc8x7nF3uc5TaSkhxgISokcQhxL1hyKcf4afbV7Pwu/JiEX+7/Fs6JReXNvnM4tQqJDwg69i4u4zu36tbGzJRe/Ohd26oybO1DQNBc3tHk1Twoag0TZiD2pe/oRTbyMm4W/U3DpY3tF67RMjKsYJpqiEsqDO49+LxJVoTekcKfWjP8apxuGG9eELSi4MP/pNw1hrKKKEL0NZcd1Mqj3MbHH1m4jGtWKRBypT/eagLfuKZucc05aGsPpAb4EY7dR
+X-Stat-Signature: wnm7utpzbmop549c69g8f75utdh9tb7w
+X-Spam-Status: No, score=-25.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1797297931-517045
+X-HE-Meta: U2FsdGVkX18f4RA2zxQPfKo3KnuwfxtHotcSZ8ij8FtsGdQAHZ22kXprUmfC/RhPjG3frTOkDYDS20XzfTCixJGiTtnG/e6Enar2QJcRAjD1DTSamlsUU1mOMSM94uJnUlfGma5YP+i0EzZVEwuNXopEn5YdulF9XEHxC0AdSGEs0fT9mp6zfLGpryRRq50YKC4Mq5eeTawdAJNtsSE6Fn59pKj2AfapGKGq6v4HSOkKHfeA46hEwGmCVaZnNw/PsVmjY7u0IOaCUkmeiwm0w/Kvk8lpsYJfs+mLrPr2JTFU1lnge5MdR6gnIMq1gshIn3FnVl46qdBOcyZcKW/uw6/J/0UY+pSEFUYWZDVrD28taFQ8hyGXFvtUxnRhgEwlsX2kvio5o8ecYvsgeyStkzlbQy/6HEFM+1MzrFRxr2/3nQlW3PGWD75i/lRL9oPABgtTGpU6aSPrx32Vm185wcMm6EGUfdd+9bFMpoNkbtDJ1/HckXnmyTeZQ3N70LY3cUYEIhnqoAJRv7clyBwPiWPBfjwinKuxn4ur9Ors/dwmCwfGHexpU0bNIec8f3tbuvxz/Z6ySSkgKtDAohGEaDVWiPn42nOVN9v5Oo3dAVUuHK3a5tveop9IqLK/oyHojMKPLuKm67J3ZbN9F4RRRxhY1q4MEU/EAUxylntou5cfCLNNV3MpD7OPHSyl3zHACTRCEzAB3TjYFjYKB0xvZV1U5pgggFSPYWLcfjawbSd1aMhng333c8X1MbtwgExDxMJIelPLzCAy03X9lb8xLST5EZlrJvEaY8FTpy8lfUWlSGvVtf0YdCiwz3sHIr95x+zCQJJ21BopigvQdls9LmGvoKn3hFFrVTFIw1YyiPfcRHM41kCgfBffC99p598hrlBzIgV6uoTber7uz0shgdrrX6qHFos7ryamevSfSxC6z6KpG6O/ppT8p3EH1xh47hVKYzqG9K+QDYcNCaV
+ 64WGqJD2
+ pdAVwp1UYQPEJOgxXVj/Rl4osJStmJuor659k1DptXqVUuWUWpGUZU4wKbhCAwkM9wc9pCl3M78JJ3VQKPYcpTEJOh+uA1GXEfFFogymSm3gRDwngu1pCCb0+049IOwoI4lnFMOlGMskWHHJKHBtKf6tfTF4FDAFqw5zE4xbaCW3+wKxCS/Aq46JEUmiDNSVq+A704nGz5w66zq+N9Gq50/KWSce9oT/Hv2SGDvlNCvYvwEbG8+MpzYZxKvpJggPcb/UUJgHNjBtAU27+XCnKh2WpXuYfVc5jYpxuDNofQ84G5OmZh/W4IfYos+r1OLKQCxQ2ohm8LnrxYVVcgEJqp8AKkG09Tl27a1J5RF20qmxAI5j2FJqUgkwLP3xoQy1izuiNkyLCLwMDeg1mMNFzcJpUXR5nKEWASnvGQu5MGV3jj1ZUooyhgkG3z5RZRD4CNzUpZjYaDj9WUHZQvo0voUfa70EDMRtJsgcHMDlWejZTIfcJi3E+FZHkYg91KQZ9+C53LGWr8ebYgzON5kTh8FilaSGWtmvtp7TlZAq9Zbn+5UPZp0ydrv6ybQhSugSEZnzzEplhUTVcINRwAO1dPElss1dXpmTgFSXTpQ+w34slEMSGH2MfHMlbIBXzceVBC8zkkL2y7U9o67AzoE5GF6IBxz+iwz/F69+Naw5CV/iyoaa6wZWCheG5KvvXB8y0tUpohj8ZejXCHHPQXhinkN15KHlzo3LrPzPk1rmyqz8wzQmNwLkIpYVvMjWvmjg4PRBjEQvR3De1AkYFnAh5UStU86cV3GSoxpvJLVFOmTJCxCvgxcZReWC2BXw7AFpHFRhh0G7nKVMOFEk2G2fasbHAZ/BzA2LTxIQV2xfVa1qs1ZOoNz1SYzlQgEqseeCDzGLyYOT+1oNWiXsT7mJcun7yZXoqhQdbvI2McStm8ZNYpIRrNMWaC+ki10q/9kTavxe4SIFR8cTO6I1G5rULaA1GRyYy
+ 3We/RS5N
+ lvpH5aU+gd0=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -154,407 +172,506 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 15, 2026 at 12:38=E2=80=AFAM Suren Baghdasaryan <surenb@google.=
-com> wrote:
->
-> On Mon, Dec 14, 2026 at 4:55=E2=80=AFAM Lorenzo Stoakes (ARM) <ljs@kernel=
-.org> wrote:
-> >
-> > On Sun, Dec 13, 2026 at 06:21:24PM -0800, Suren Baghdasaryan wrote:
-> > > The BPF task_vma iterator cannot use lock_next_vma() because it can
-> > > be called from contexts which must not sleep and which might have
-> > > interrupted a holder of the mmap lock, so it cannot fall back to that
-> > > lock.
-> > >
-> > > bpf_iter_task_vma_find_next() therefore reimplements the lookup witho=
-ut
-> > > the fallback, by walking the VMA tree under RCU, remembering the boun=
-ds of
-> > > the VMA it found and then looking it up again by address with
-> > > lock_vma_under_rcu(). It reads vm_start and vm_end of a VMA it does n=
-ot
-> > > hold a lock on, has to step by PAGE_SIZE when those turn out to be st=
-ale,
-> > > and has none of the checks lock_next_vma() performs to avoid missing
-> > > VMAs when the address space is modified concurrently.
-> > >
-> > > Provide trylock_next_vma(), which is lock_next_vma() without
-> > > the fallback. It never drops the RCU read lock. Where lock_next_vma()
-> > > would take the mmap lock it returns an error instead:
-> > > - -EBUSY or -EOVERFLOW if the next VMA could not be locked, with the
-> > >   iterator left at that VMA so that the caller can skip it using the
-> > >   new vma_rcu_iter_last_end();
-> > > - -EAGAIN if the VMA tree changed during the lookup and it should be
-> > >   repeated.
-> > >
-> > > lock_next_vma() is now a wrapper around it which adds the mmap lock
-> > > fallback. In lock_next_vma() the vma_end_read() (vma_refcount_put())
-> > > is now called before the RCU read lock is dropped when falling back,
-> > > rather than after. This is safe, vma_start_read() does the same
-> > > (calls vma_refcount_put()) on its own error paths.
-> > >
-> > > Convert the BPF task_vma iterator. It keeps its policy of skipping VM=
-As
-> > > it cannot lock, but now takes the end of the skipped VMA from the VMA
-> > > tree instead of from the unlocked VMA, and retries the lookup instead=
- of
-> > > returning a VMA when one might have been missed.
+From: Zhi Wang <zhiw@nvidia.com>
 
-With Lorenzo's comments addressed, this looks good to me, and the
-iterator is faster too. I timed the lookup and locking in
-bpf_iter_task_vma_find_next() before and after this patch, with a
-debugfs benchmark that runs copies of both versions back to back in
-one kernel, over a task with one-page VMAs (the worst case). On an
-Intel Core i7-14700 (turbo on, pinned to a P-core), the median of 24
-runs over 8 boots, [min-max]:
+A VFIO PCI device contains a VFIO device. Expose that relationship in
+Rust so common device handling is independent of PCI resources.
 
-  VMAs   before               after                change
-  50023  3736 us [3719-3788]  2176 us [2157-2210]  -42%
-   5023   344 us [342-346]     199 us [197-200]    -42%
-    523    31 us [30-31]        17 us [17-18]      -45%
+Add vfio::DeviceBase, a C VFIO device structure followed by pointers to
+callback data, and vfio::Device, its alias for struct vfio_device. The
+data is registration data and data kept from the first successful open
+until the last close, which can borrow the former. Share reference
+counting and callback-data lifetime handling in vfio.
 
-With turbo off, it is -41% to -44%. This is on mm-unstable
-13d1ec07c560 rather than your base; the code being measured
-(kernel/bpf/task_iter.c and the lookup in mm/mmap_lock.c) is the
-same in both. The BPF task_vma selftests pass.
+Signed-off-by: Zhi Wang <zhiw@nvidia.com>
+Reviewed-by: Danilo Krummrich <dakr@kernel.org>
+Acked-by: Alex Williamson <alex@shazbot.org>
+Signed-off-by: Simon Song <xinmengs@nvidia.com>
+---
+ MAINTAINERS                     |   4 +
+ drivers/vfio/Kconfig            |   8 +
+ rust/bindings/bindings_helper.h |   2 +
+ rust/helpers/helpers.c          |   1 +
+ rust/helpers/vfio.c             |  12 ++
+ rust/kernel/lib.rs              |   2 +
+ rust/kernel/vfio.rs             | 362 ++++++++++++++++++++++++++++++++
+ 7 files changed, 391 insertions(+)
+ create mode 100644 rust/helpers/vfio.c
+ create mode 100644 rust/kernel/vfio.rs
 
-Reviewed-by: Chuanhua Han <hanchuanhua@xiaomi.com>
-Tested-by: Chuanhua Han <hanchuanhua@xiaomi.com>
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 49b3d2d26e97d..0bb66f8b92632 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -29361,6 +29361,8 @@ F:	drivers/vfio/cdx/*
+ 
+ VFIO DRIVER
+ M:	Alex Williamson <alex@shazbot.org>
++M:	Simon Song <xinmengs@nvidia.com> (RUST)
++M:	Danilo Krummrich <dakr@kernel.org> (RUST)
+ L:	kvm@vger.kernel.org
+ S:	Maintained
+ T:	git https://github.com/awilliam/linux-vfio.git
+@@ -29371,6 +29373,8 @@ F:	drivers/vfio/
+ F:	include/linux/vfio.h
+ F:	include/linux/vfio_pci_core.h
+ F:	include/uapi/linux/vfio.h
++F:	rust/helpers/vfio.c
++F:	rust/kernel/vfio.rs
+ F:	tools/testing/selftests/vfio/
+ 
+ VFIO FSL-MC DRIVER
+diff --git a/drivers/vfio/Kconfig b/drivers/vfio/Kconfig
+index b9d6e1c22aed5..3b8a647d8ba49 100644
+--- a/drivers/vfio/Kconfig
++++ b/drivers/vfio/Kconfig
+@@ -14,6 +14,14 @@ menuconfig VFIO
+ 	  If you don't know what to do here, say N.
+ 
+ if VFIO
++
++config RUST_VFIO_ABSTRACTIONS
++	bool "Rust VFIO abstractions"
++	depends on RUST && VFIO=y
++	help
++	  This enables the Rust abstractions for the VFIO API, used by Rust
++	  drivers that expose devices to userspace through VFIO.
++
+ config VFIO_DEVICE_CDEV
+ 	bool "Support for the VFIO cdev /dev/vfio/devices/vfioX"
+ 	depends on IOMMUFD && !SPAPR_TCE_IOMMU
+diff --git a/rust/bindings/bindings_helper.h b/rust/bindings/bindings_helper.h
+index 3791af0aadc73..a5781bc1ea85f 100644
+--- a/rust/bindings/bindings_helper.h
++++ b/rust/bindings/bindings_helper.h
+@@ -93,6 +93,7 @@
+ #include <linux/task_work.h>
+ #include <linux/tracepoint.h>
+ #include <linux/usb.h>
++#include <linux/vfio.h>
+ #include <linux/wait.h>
+ #include <linux/workqueue.h>
+ #include <linux/xarray.h>
+@@ -115,6 +116,7 @@
+ const size_t RUST_CONST_HELPER_ARCH_SLAB_MINALIGN = ARCH_SLAB_MINALIGN;
+ const size_t RUST_CONST_HELPER_ARCH_KMALLOC_MINALIGN = ARCH_KMALLOC_MINALIGN;
+ const size_t RUST_CONST_HELPER_PAGE_SIZE = PAGE_SIZE;
++const unsigned int RUST_CONST_HELPER_VFIO_DEVICE_RESET = VFIO_DEVICE_RESET;
+ const size_t RUST_CONST_HELPER_GENLMSG_DEFAULT_SIZE = GENLMSG_DEFAULT_SIZE;
+ const gfp_t RUST_CONST_HELPER_GFP_ATOMIC = GFP_ATOMIC;
+ const gfp_t RUST_CONST_HELPER_GFP_KERNEL = GFP_KERNEL;
+diff --git a/rust/helpers/helpers.c b/rust/helpers/helpers.c
+index d62c7be1ca7bd..520df156283cc 100644
+--- a/rust/helpers/helpers.c
++++ b/rust/helpers/helpers.c
+@@ -105,6 +105,7 @@
+ #include "time.c"
+ #include "uaccess.c"
+ #include "usb.c"
++#include "vfio.c"
+ #include "vmalloc.c"
+ #include "wait.c"
+ #include "workqueue.c"
+diff --git a/rust/helpers/vfio.c b/rust/helpers/vfio.c
+new file mode 100644
+index 0000000000000..f1b371554b43e
+--- /dev/null
++++ b/rust/helpers/vfio.c
+@@ -0,0 +1,12 @@
++// SPDX-License-Identifier: GPL-2.0
++
++#include <linux/vfio.h>
++
++#if IS_ENABLED(CONFIG_RUST_VFIO_ABSTRACTIONS)
++
++__rust_helper void rust_helper_vfio_put_device(struct vfio_device *device)
++{
++	vfio_put_device(device);
++}
++
++#endif
+diff --git a/rust/kernel/lib.rs b/rust/kernel/lib.rs
+index 1ab41129d557a..6cb471b386b45 100644
+--- a/rust/kernel/lib.rs
++++ b/rust/kernel/lib.rs
+@@ -147,6 +147,8 @@
+ pub mod uaccess;
+ #[cfg(CONFIG_USB = "y")]
+ pub mod usb;
++#[cfg(CONFIG_RUST_VFIO_ABSTRACTIONS)]
++pub mod vfio;
+ pub mod workqueue;
+ pub mod xarray;
+ 
+diff --git a/rust/kernel/vfio.rs b/rust/kernel/vfio.rs
+new file mode 100644
+index 0000000000000..1744bca3f70c5
+--- /dev/null
++++ b/rust/kernel/vfio.rs
+@@ -0,0 +1,362 @@
++// SPDX-License-Identifier: GPL-2.0
++
++//! Virtual Function I/O (VFIO) devices and callback data.
++//!
++//! A [`Device`] wraps a C `struct vfio_device` together with the data its driver's callbacks
++//! use.
++//!
++//! C header: [`include/linux/vfio.h`](srctree/include/linux/vfio.h)
++
++// The PCI abstraction is currently the only user of these helpers.
++#![expect(dead_code)]
++
++use crate::{
++    bindings,
++    prelude::*,
++    sync::aref::AlwaysRefCounted,
++    types::{
++        ForeignOwnable,
++        NotThreadSafe,
++        Opaque, //
++    }, //
++};
++use core::{
++    cell::UnsafeCell,
++    marker::PhantomData,
++    ptr::NonNull, //
++};
++
++/// Reset the VFIO device.
++pub const DEVICE_RESET: u32 = bindings::VFIO_DEVICE_RESET;
++
++/// The context in which a VFIO device reference is valid.
++///
++/// Callback views can only be borrowed from the corresponding VFIO trampoline.
++/// They cannot be refcounted or shared across threads.
++pub trait DeviceContext: private::Sealed {}
++
++/// A callback context in which VFIO keeps the device open.
++///
++/// Registration data and open data are available throughout such a callback.
++pub trait IoContext: DeviceContext {}
++
++/// An ordinary device reference, without callback-specific operations.
++pub struct Normal;
++
++/// The device is undergoing its exclusive first-open callback.
++pub struct Open;
++
++/// The device is borrowed for a VFIO ioctl callback on the current thread.
++pub struct Ioctl;
++
++/// The device is borrowed for a VFIO read callback on the current thread.
++pub struct Read;
++
++/// The device is borrowed for a VFIO write callback on the current thread.
++pub struct Write;
++
++/// The device is borrowed for a VFIO mmap callback on the current thread.
++pub struct Mmap;
++
++/// The device is borrowed for a VFIO region-info callback on the current thread.
++pub struct GetRegionInfo;
++
++mod private {
++    pub trait Sealed {}
++
++    impl Sealed for super::Normal {}
++    impl Sealed for super::Open {}
++    impl Sealed for super::Write {}
++    impl Sealed for super::Mmap {}
++    impl Sealed for super::Ioctl {}
++    impl Sealed for super::Read {}
++    impl Sealed for super::GetRegionInfo {}
++}
++
++impl DeviceContext for Normal {}
++impl DeviceContext for Open {}
++impl DeviceContext for Write {}
++impl DeviceContext for Mmap {}
++impl DeviceContext for Ioctl {}
++impl DeviceContext for Read {}
++impl DeviceContext for GetRegionInfo {}
++
++impl IoContext for Write {}
++impl IoContext for Mmap {}
++impl IoContext for Ioctl {}
++impl IoContext for Read {}
++impl IoContext for GetRegionInfo {}
++
++/// The data the driver of a [`Device`] shares with its callbacks.
++///
++/// Bus-specific operations traits extend this trait.
++pub trait Operations: Sized + Send + Sync + 'static {
++    /// Data owned by the registration and passed to VFIO callbacks.
++    ///
++    /// It can borrow resources of the driver's binding for `'res`. Per-device state lives here.
++    type RegistrationData<'res>: Send + Sync + 'res;
++
++    /// Data shared by callbacks from the first successful open until the last close.
++    ///
++    /// It can borrow the registration data for `'reg`.
++    type OpenData<'reg, 'res: 'reg>: Send + Sync + 'reg;
++}
++
++/// Callback data stored after the C device structure.
++///
++/// The registration data and the open data of `T` are both written with the placeholder
++/// lifetime `'static`, because the device has no lifetime to name.
++///
++/// # Invariants
++///
++/// `reg_data` is `None` until a registration publishes its data, and is not changed again. The
++/// data is pinned and remains valid while the device is registered. After unregistration or a
++/// failed registration attempt, the pointer may dangle; its pointee must never again be
++/// accessed through this device.
++/// `open_data` is `None` outside a successful first open, otherwise it owns a pinned allocation
++/// until the last close. The bus-specific layer drains callbacks before either is released.
++struct CallbackData<T: Operations> {
++    reg_data: UnsafeCell<Option<NonNull<T::RegistrationData<'static>>>>,
++    open_data: UnsafeCell<Option<NonNull<T::OpenData<'static, 'static>>>>,
++}
++
++/// A C VFIO device structure `Raw`, followed by the callback data of the driver `T`.
++///
++/// `raw` is the first field, so the `vfio_device` at the beginning of `Raw` is also at the
++/// beginning of `Self`, as `vfio_alloc_device()` requires.
++///
++/// Use the alias [`Device`].
++///
++/// # Invariants
++///
++/// - `Raw` is a C structure that begins with its `struct vfio_device`.
++/// - The data stored is only valid as described for `CallbackData`.
++/// - `raw` is initialized and remains alive while borrowed. The reference count of its embedded
++///   `vfio_device` owns the allocation.
++/// - For [`Open`] and [`IoContext`] references, registration data is published and remains
++///   valid for the reference's lifetime.
++#[doc(hidden)]
++#[repr(C)]
++pub struct DeviceBase<Raw, T: Operations, Ctx: DeviceContext = Normal> {
++    raw: Opaque<Raw>,
++    data: CallbackData<T>,
++    _context: PhantomData<(T, Ctx, NotThreadSafe)>,
++}
++
++/// A VFIO device, wrapping `struct vfio_device`.
++pub type Device<T, Ctx = Normal> = DeviceBase<bindings::vfio_device, T, Ctx>;
++
++impl<Raw, T: Operations, Ctx: DeviceContext> DeviceBase<Raw, T, Ctx> {
++    /// Initializes the Rust fields of a newly allocated device.
++    ///
++    /// # Safety
++    ///
++    /// `this` must point to an allocation with the size and alignment of `Self`, whose `raw`
++    /// has been initialized. `Raw` must be a C structure that begins with its
++    /// `struct vfio_device`. Nothing else may access the allocation during this call.
++    #[inline]
++    unsafe fn init(this: *mut Self) {
++        // SAFETY: The caller provides exclusive access to a suitable allocation.
++        // INVARIANT: No data is published, and no open data exists.
++        unsafe {
++            (&raw mut (*this).data).write(CallbackData {
++                reg_data: UnsafeCell::new(None),
++                open_data: UnsafeCell::new(None),
++            })
++        };
++        // SAFETY: By the same reasoning above, `_context` can be written.
++        unsafe { (&raw mut (*this)._context).write(PhantomData) };
++    }
++
++    /// Recovers `&Self` from the `vfio_device` VFIO passes to a callback.
++    ///
++    /// # Safety
++    ///
++    /// `vdev` must point to the `vfio_device` at the beginning of a `Self` that remains alive
++    /// for `'a`. The caller must provide the guarantees of `Ctx` throughout the borrow.
++    #[inline]
++    unsafe fn from_raw_vfio<'a>(vdev: *mut bindings::vfio_device) -> &'a Self {
++        // SAFETY: By the type invariants, `Raw` begins with its `vfio_device`, and `raw` is the
++        // first field of `Self`. The caller guarantees validity.
++        // INVARIANT: The caller provides the guarantees of `Ctx`.
++        unsafe { &*vdev.cast() }
++    }
++
++    #[inline]
++    fn as_raw(&self) -> *mut Raw {
++        self.raw.get()
++    }
++
++    #[inline]
++    fn as_raw_vfio(&self) -> *mut bindings::vfio_device {
++        // By the type invariants, `Raw` begins with its `vfio_device`.
++        self.as_raw().cast()
++    }
++}
++
++impl<Raw, T: Operations> DeviceBase<Raw, T> {
++    /// Publishes the registration data passed to callbacks.
++    ///
++    /// # Safety
++    ///
++    /// The device must not have been registered, and this must be the only call for it.
++    /// `data` must point to pinned data that remains valid until the device has been
++    /// unregistered or, if registration fails, is not accessed through this device.
++    #[inline]
++    unsafe fn publish_registration_data<'res>(&self, data: NonNull<T::RegistrationData<'res>>) {
++        // SAFETY: The device has not been registered, so no callback can read the slot, and
++        // this is the only call that writes it.
++        // INVARIANT: The slot is written once; the caller keeps `data` valid.
++        unsafe { *self.data.reg_data.get() = Some(data.cast()) };
++    }
++
++    /// Destroys the open data.
++    ///
++    /// # Safety
++    ///
++    /// Call once after a successful [`DeviceBase::open`], with all I/O callbacks drained and
++    /// the next first open excluded. Registration data and the resources the open data borrows
++    /// must remain alive.
++    unsafe fn close(&self) {
++        // SAFETY: The last close exclusively takes the allocation published by `open()`.
++        let raw = unsafe { &mut *self.data.open_data.get() }
++            .take()
++            .expect("VFIO OpenData is expected to be populated.");
++        // SAFETY: `raw` came from `into_foreign()` in `open()` and is not used again. The
++        // allocation is destroyed without moving it.
++        drop(unsafe {
++            <Pin<KBox<T::OpenData<'static, 'static>>>>::from_foreign(raw.as_ptr().cast())
++        });
++    }
++}
++
++impl<Raw, T: Operations> DeviceBase<Raw, T, Open> {
++    /// Creates the open data from the registration data.
++    ///
++    /// The [`Open`] context guarantees an exclusive first open of a registered device, whose
++    /// registration data remains valid until the last close.
++    ///
++    /// # Safety
++    ///
++    /// - No open data may exist.
++    /// - The caller chooses `'a` and `'res`; this function cannot tie either to the time the
++    ///   data is valid. `init` must therefore use the registration data parametrically, as a
++    ///   function generic over its lifetimes does: nothing borrowed from it may escape, other
++    ///   than into the returned open data.
++    /// - `init` must not capture references that are only valid for the callback and store
++    ///   them in the open data, which outlives the callback.
++    /// - The open data must be destroyed with [`DeviceBase::close`] at the last close.
++    unsafe fn open<'a, 'res: 'a, I>(
++        &'a self,
++        init: impl FnOnce(&'a T::RegistrationData<'res>) -> I,
++    ) -> Result
++    where
++        I: PinInit<T::OpenData<'a, 'res>, Error>,
++    {
++        // SAFETY: By the type invariants, an `Open` reference only exists for a registered
++        // device, which has published registration data that nothing changes anymore. The
++        // data remains valid until the last close.
++        let reg_data = unsafe { *self.data.reg_data.get() }
++            .expect("VFIO registration data is expected to be published.");
++        // SAFETY: By the same reasoning above, the registration data is valid; only its
++        // lifetime is named here.
++        let reg_data = unsafe { reg_data.cast::<T::RegistrationData<'res>>().as_ref() };
++
++        // Allocate before calling the driver so allocation failure cannot follow open.
++        let data = KBox::pin_init(pin_init::pin_init_scope(|| Ok(init(reg_data))), GFP_KERNEL)?;
++        // The stored type only differs in lifetimes, which do not affect the layout.
++        let raw = data.into_foreign().cast::<T::OpenData<'static, 'static>>();
++        // SAFETY: The first open is exclusive, and no I/O callback runs before it returns.
++        // INVARIANT: The allocation is pinned and owned by the slot until `close()`.
++        unsafe { *self.data.open_data.get() = NonNull::new(raw) };
++        Ok(())
++    }
++}
++
++impl<Raw, T: Operations, Ctx: IoContext> DeviceBase<Raw, T, Ctx> {
++    /// Returns the registration data and the open data, for an I/O callback.
++    ///
++    /// # Safety
++    ///
++    /// The data is named with the placeholder lifetime `'static`, which is not the time the
++    /// data is valid. The caller must use both parametrically, as a function generic over
++    /// their lifetimes does: nothing borrowed from them may outlive the callback, and nothing
++    /// borrowed for the callback may be stored in them.
++    #[inline]
++    unsafe fn callback_data(
++        &self,
++    ) -> (
++        &T::RegistrationData<'static>,
++        Pin<&T::OpenData<'static, 'static>>,
++    ) {
++        // SAFETY: By the type invariants, an `IoContext` reference only exists during an I/O
++        // callback on an open, registered device. VFIO excludes the last close and
++        // unregistration for its duration, so by the type invariants of `CallbackData` both
++        // slots hold valid data that nothing changes, and the open data is pinned.
++        let reg_data = unsafe { *self.data.reg_data.get() }
++            .expect("VFIO registration data is expected to be published.");
++        // SAFETY: By the same reasoning above, nothing changes the open data slot.
++        let open_data = unsafe { *self.data.open_data.get() }
++            .expect("VFIO OpenData is expected to be populated.");
++        // SAFETY: By the same reasoning above, the registration data is valid for this callback.
++        let reg_data = unsafe { reg_data.as_ref() };
++        // SAFETY: `open_data` came from `into_foreign()` in `open()`. By the same reasoning
++        // above, `close()` cannot pass it to `from_foreign()` during this callback.
++        let open_data = unsafe {
++            <Pin<KBox<T::OpenData<'static, 'static>>>>::borrow(open_data.as_ptr().cast())
++        };
++        (reg_data, open_data)
++    }
++}
++
++// SAFETY: VFIO uses the embedded class device's refcount to own the full allocation.
++unsafe impl<Raw, T: Operations> AlwaysRefCounted for DeviceBase<Raw, T> {
++    #[inline]
++    fn inc_ref(&self) {
++        // SAFETY: A shared reference keeps the initialized VFIO device alive.
++        unsafe { bindings::get_device(&raw mut (*self.as_raw_vfio()).device) };
++    }
++
++    #[inline]
++    unsafe fn dec_ref(obj: NonNull<Self>) {
++        // By the type invariants, `Raw` begins with its `vfio_device`, and `raw` is the first
++        // field of `Self`.
++        let vdev = obj.as_ptr().cast::<bindings::vfio_device>();
++        // SAFETY: The caller owns the VFIO reference being released.
++        unsafe { bindings::vfio_put_device(vdev) };
++    }
++}
++
++// SAFETY: VFIO serializes open/close transitions, and callback data is `Send + Sync`.
++unsafe impl<Raw, T: Operations> Send for DeviceBase<Raw, T> {}
++
++// SAFETY: Shared access only changes the embedded class device's reference count. I/O callbacks
++// share `Sync` data; VFIO excludes them from mutations of `open_data` during first open and
++// last close, and registration data follows the registration lifetime. Mutable C state is
++// managed by the VFIO core.
++unsafe impl<Raw, T: Operations> Sync for DeviceBase<Raw, T> {}
++
++/// Capability buffer supplied by VFIO for a region-info callback.
++#[repr(transparent)]
++pub struct InfoCap(Opaque<bindings::vfio_info_cap>);
++
++impl InfoCap {
++    /// Creates a reference to an [`InfoCap`] from a raw pointer.
++    ///
++    /// # Safety
++    ///
++    /// `ptr` must point to a `struct vfio_info_cap` that satisfies the VFIO core's invariants,
++    /// remains valid for `'a` and is not accessed in any other way for the duration of `'a`.
++    #[inline]
++    pub(crate) unsafe fn from_raw<'a>(ptr: *mut bindings::vfio_info_cap) -> &'a mut Self {
++        // SAFETY: `Self` is a transparent wrapper around `struct vfio_info_cap`. The caller
++        // guarantees that `ptr` is valid and exclusively accessible for `'a`.
++        unsafe { &mut *ptr.cast() }
++    }
++
++    /// Returns a raw pointer to the `struct vfio_info_cap`.
++    #[inline]
++    pub(crate) fn as_raw(&self) -> *mut bindings::vfio_info_cap {
++        self.0.get()
++    }
++}
+-- 
+2.43.7
 
-> > >
-> > > Signed-off-by: Suren Baghdasaryan <surenb@google.com>
-> > > ---
-> > >  include/linux/mmap_lock.h | 12 ++++++++
-> > >  kernel/bpf/task_iter.c    | 55 ++++++++++++++-------------------
-> > >  mm/mmap_lock.c            | 65 +++++++++++++++++++++++++++++++------=
---
-> > >  3 files changed, 87 insertions(+), 45 deletions(-)
-> > >
-> > > diff --git a/include/linux/mmap_lock.h b/include/linux/mmap_lock.h
-> > > index e42f391a8ab7..cd5cf930c457 100644
-> > > --- a/include/linux/mmap_lock.h
-> > > +++ b/include/linux/mmap_lock.h
-> > > @@ -549,6 +549,18 @@ static inline void vma_rcu_iter_init(struct vma_=
-rcu_iter *rvmi,
-> > >   */
-> > >  struct vm_area_struct *lock_next_vma(struct vma_rcu_iter *rvmi,
-> > >                                    unsigned long from_addr);
-> > > +struct vm_area_struct *trylock_next_vma(struct vma_rcu_iter *rvmi,
-> > > +                                     unsigned long from_addr);
-> > > +
-> > > +/*
-> > > + * The end of the range occupied by the VMA the iterator looked at l=
-ast. Meant
-> > > + * for skipping a VMA which trylock_next_vma() could not lock.
-> > > + */
-> >
-> > Should be a kdoc if we're exposing this as part of the API.
->
-> Ack.
->
-> >
-> > > +static inline unsigned long
-> > > +vma_rcu_iter_last_end(const struct vma_rcu_iter *rvmi)
-> > > +{
-> > > +     return rvmi->vmi->mas.last + 1;
-> > > +}
-> > >
-> > >  static inline void vma_assert_can_modify(struct vm_area_struct *vma)
-> > >  {
-> > > diff --git a/kernel/bpf/task_iter.c b/kernel/bpf/task_iter.c
-> > > index 2ee7b3b3c10b..202c715b7a2a 100644
-> > > --- a/kernel/bpf/task_iter.c
-> > > +++ b/kernel/bpf/task_iter.c
-> > > @@ -944,48 +944,39 @@ __bpf_kfunc int bpf_iter_task_vma_new(struct bp=
-f_iter_task_vma *it,
-> > >  /*
-> > >   * Find and lock the next VMA at or after data->next_addr.
-> > >   *
-> > > - * lock_vma_under_rcu() is a point lookup (mas_walk): it finds the V=
-MA
-> > > - * containing a given address but cannot iterate. An RCU-protected
-> > > - * maple tree walk with vma_next() (mas_find) is needed first to loc=
-ate
-> > > - * the next VMA's vm_start across any gap.
-> > > + * This can be called from contexts which cannot sleep and which mig=
-ht have
-> > > + * interrupted a holder of the mmap lock, so lock_next_vma() with it=
-s
-> > > + * mmap lock fallback is not an option. Use trylock_next_vma() and d=
-eal
-> > > + * with its failures here instead:
-> >
-> > I think we don't need to talk about what function was considered and re=
-jected,
-> > that made more sense when BPF rolled its own, but now they'll be using =
-an API we
-> > provide I don't think it's really necessary.
->
-> Ack.
->
-> >
-> > >   *
-> > > - * Between the RCU walk and the lock, the VMA may be removed, shrunk=
-,
-> > > - * or write-locked. On failure, advance past it using vm_end from th=
-e
-> > > - * RCU walk. SLAB_TYPESAFE_BY_RCU can make vm_end stale, so fall bac=
-k
-> > > - * to PAGE_SIZE advancement to guarantee forward progress.
-> > > + * - If the address space changed under the lookup (-EAGAIN), look a=
-gain. This
-> > > + *   only repeats for as long as VMAs in the range keep changing.
-> > > + *
-> > > + * - If the VMA cannot be locked because it is write-locked or has t=
-oo many
-> > > + *   readers, we cannot wait for it, so skip it. The end of the VMA =
-is taken
-> > > + *   from the VMA tree rather than from the VMA itself, which is not=
- stable
-> > > + *   without the lock, and is always above next_addr, so this is gua=
-ranteed to
-> > > + *   make forward progress.
-> >
-> > Good to make that explicit!
-> >
-> > >   */
-> > >  static struct vm_area_struct *
-> > >  bpf_iter_task_vma_find_next(struct bpf_iter_task_vma_kern_data *data=
-)
-> > >  {
-> > >       struct vm_area_struct *vma;
-> > > +     struct vma_rcu_iter rvmi;
-> > >       struct vma_iterator vmi;
-> > > -     unsigned long start, end;
-> > >
-> > > -retry:
-> > > +repeat:
-> >
-> > Nit, but this feels like an unnecessary rename?
->
-> Oh, missed this after refactoring the code several times. Will remove.
->
-> >
-> > >       rcu_read_lock();
-> > > -     vma_iter_init(&vmi, data->mm, data->next_addr);
-> > > -     vma =3D vma_next(&vmi);
-> > > -     if (!vma) {
-> > > -             rcu_read_unlock();
-> > > -             return NULL;
-> > > -     }
-> > > -     start =3D vma->vm_start;
-> > > -     end =3D vma->vm_end;
-> > > +     vma_rcu_iter_init(&rvmi, data->mm, &vmi, data->next_addr);
-> > > +     vma =3D trylock_next_vma(&rvmi, data->next_addr);
-> > >       rcu_read_unlock();
-> > >
-> > > -     vma =3D lock_vma_under_rcu(data->mm, start);
-> > > -     if (!vma) {
-> > > -             if (end <=3D data->next_addr)
-> > > -                     data->next_addr +=3D PAGE_SIZE;
-> > > -             else
-> > > -                     data->next_addr =3D end;
-> > > -             goto retry;
-> > > -     }
-> > > +     if (IS_ERR(vma)) {
-> > > +             /* Skip the VMA if it can't be locked. */
-> > > +             if (PTR_ERR(vma) !=3D -EAGAIN)
-> > > +                     data->next_addr =3D vma_rcu_iter_last_end(&rvmi=
-);
-> > >
-> > > -     if (unlikely(vma->vm_end <=3D data->next_addr)) {
-> > > -             data->next_addr +=3D PAGE_SIZE;
-> > > -             vma_end_read(vma);
-> > > -             goto retry;
-> > > +             goto repeat;
-> > >       }
-> > >
-> > >       return vma;
-> > > @@ -1020,8 +1011,8 @@ __bpf_kfunc struct vm_area_struct *bpf_iter_tas=
-k_vma_next(struct bpf_iter_task_v
-> > >       /*
-> > >        * The verifier only trusts vm_mm and vm_file (see
-> > >        * BTF_TYPE_SAFE_TRUSTED_OR_NULL in verifier.c). Take a referen=
-ce
-> > > -      * on vm_file; vm_mm is already correct because lock_vma_under_=
-rcu()
-> > > -      * verifies vma->vm_mm =3D=3D mm. All other pointers are untrus=
-ted by
-> > > +      * on vm_file; vm_mm is already correct because taking the VMA =
-read
-> > > +      * lock verifies vma->vm_mm =3D=3D mm. All other pointers are u=
-ntrusted by
-> > >        * the verifier and left as-is.
-> > >        */
-> > >       if (snap->vm_file)
-> > > diff --git a/mm/mmap_lock.c b/mm/mmap_lock.c
-> > > index 83dda71b59c4..259fa11d96b0 100644
-> > > --- a/mm/mmap_lock.c
-> > > +++ b/mm/mmap_lock.c
-> > > @@ -456,8 +456,34 @@ static bool vma_rcu_iter_may_have_skipped(const =
-struct vma_rcu_iter *rvmi,
-> > >              !vma_range_is_empty(rvmi->mm, from, to);
-> > >  }
-> > >
-> > > -struct vm_area_struct *lock_next_vma(struct vma_rcu_iter *rvmi,
-> > > -                                  unsigned long from_addr)
-> > > +/**
-> > > + * trylock_next_vma() - Read-lock the next VMA without falling back =
-to
-> > > + * the mmap lock.
-> > > + * @rvmi: the RCU VMA iterator, see vma_rcu_iter_init()
-> > > + * @from_addr: the address to continue from, normally the end of the=
- previously
-> > > + *             returned VMA
-> > > + *
-> > > + * Finds the first VMA which ends above @from_addr and read-locks it=
-, confirming
-> > > + * that no VMA between @from_addr and the returned one could have be=
-en missed
-> > > + * due to concurrent modification of the address space.
-> > > + *
-> > > + * Never sleeps and never takes the mmap lock, so it is usable where
-> > > + * lock_next_vma() is not. In exchange the caller has to deal with t=
-he
-> > > + * cases which that function resolves by taking the mmap lock.
-> > > + *
-> > > + * Context: The RCU read lock must be held.
-> > > + *
-> > > + * Return: The read-locked VMA, NULL if there are no more VMAs, or
-> > > + *
-> >
-> > Unnecessary blank line? :)
->
-> Ack.
->
-> >
-> > > + * ERR_PTR(-EBUSY) if the next VMA is write-locked, or ERR_PTR(-EOVE=
-RFLOW) if it
-> > > + * has too many readers. The iterator is left at that VMA, so the ca=
-ller may
-> > > + * skip it by continuing from vma_rcu_iter_last_end().
-> > > + *
-> > > + * ERR_PTR(-EAGAIN) if the address space changed during the lookup i=
-n a way
-> > > + * which could have made it miss a VMA. The caller should repeat the=
- call.
-> > > + */
-> >
-> > Yeah, again I really don't love ERR_PTR(), it's just begging for people=
- to screw
-> > it up.
-> >
-> > I know lock_next_vma() already does this, and actually I'd love to see =
-an
-> > additional patch in the series address this for that too, but can we ju=
-st have
-> > this return an error code, and provide an output parameter?
-> >
-> > Like:
-> >
-> >         int lock_next_vma(struct vma_rcu_iter *rvmi, unsigned long from=
-_addr,
-> >                         struct vm_area_struct **vma);
-> >
-> >         int trylock_next_vma(struct vma_rcu_iter *rvmi, unsigned long f=
-rom_addr,
-> >                         struct vm_area_struct **vma);
->
-> Sure, will change.
->
-> >
-> > > +struct vm_area_struct *trylock_next_vma(struct vma_rcu_iter *rvmi,
-> > > +                                     unsigned long from_addr)
-> > >  {
-> > >       struct mm_struct *mm =3D rvmi->mm;
-> > >       struct vma_iterator *vmi =3D rvmi->vmi;
-> > > @@ -472,11 +498,11 @@ struct vm_area_struct *lock_next_vma(struct vma=
-_rcu_iter *rvmi,
-> > >       }
-> > >       vma =3D vma_next(vmi);
-> > >       if (!vma) {
-> > > -             /* No reason to fallback if nothing left in range. */
-> > > +             /* We are done if there is nothing left in the range. *=
-/
-> > >               if (!vma_rcu_iter_may_have_skipped(rvmi, from_addr, ULO=
-NG_MAX))
-> > >                       return NULL;
-> > >
-> > > -             goto fallback;
-> > > +             return ERR_PTR(-EAGAIN);
-> > >       }
-> > >
-> > >       vma =3D vma_start_read(mm, vma);
-> > > @@ -492,12 +518,14 @@ struct vm_area_struct *lock_next_vma(struct vma=
-_rcu_iter *rvmi,
-> > >                       goto retry;
-> > >               }
-> > >
-> > > -             goto fallback;
-> > > +             return vma;
-> > >       }
-> > >
-> > >       /* Verify the vma is not behind the last search position. */
-> > > -     if (unlikely(from_addr >=3D vma->vm_end))
-> > > -             goto fallback;
-> > > +     if (unlikely(from_addr >=3D vma->vm_end)) {
-> > > +             vma_end_read(vma);
-> > > +             return ERR_PTR(-EAGAIN);
-> > > +     }
-> > >
-> > >       /*
-> > >        * vma can be ahead of the last search position but we need to =
-verify
-> > > @@ -506,16 +534,27 @@ struct vm_area_struct *lock_next_vma(struct vma=
-_rcu_iter *rvmi,
-> > >        * not be there.
-> > >        */
-> > >       if (from_addr < vma->vm_start &&
-> > > -         vma_rcu_iter_may_have_skipped(rvmi, from_addr, vma->vm_star=
-t - 1))
-> > > -             goto fallback;
-> > > +         vma_rcu_iter_may_have_skipped(rvmi, from_addr, vma->vm_star=
-t - 1)) {
-> > > +             vma_end_read(vma);
-> > > +             return ERR_PTR(-EAGAIN);
-> > > +     }
-> > >
-> > >       return vma;
-> > > +}
-> > > +
-> > > +struct vm_area_struct *lock_next_vma(struct vma_rcu_iter *rvmi,
-> > > +                                  unsigned long from_addr)
-> > > +{
-> > > +     struct vma_iterator *vmi =3D rvmi->vmi;
-> > > +     struct vm_area_struct *vma;
-> > >
-> > > -fallback:
-> > > +     vma =3D trylock_next_vma(rvmi, from_addr);
-> > > +     if (!IS_ERR(vma))
-> > > +             return vma;
-> > > +
-> > > +     /* Wait for the writers to finish by taking the mmap lock. */
-> > >       rcu_read_unlock();
-> > > -     if (!IS_ERR_OR_NULL(vma))
-> > > -             vma_end_read(vma);
-> > > -     vma =3D lock_next_vma_under_mmap_lock(mm, vmi, from_addr);
-> > > +     vma =3D lock_next_vma_under_mmap_lock(rvmi->mm, vmi, from_addr)=
-;
-> > >       rcu_read_lock();
-> > >       /* Reinitialize the iterator after re-entering rcu read section=
- */
-> > >       vma_iter_set(vmi, IS_ERR_OR_NULL(vma) ? from_addr : vma->vm_end=
-);
-> > > --
-> > > 2.56.1.987.g2ec0ab4260-goog
-> > >
-> >
-> > --
-> > Cheers, Lorenzo
-
-
-
---
-Thanks,
-Chuanhua
 
