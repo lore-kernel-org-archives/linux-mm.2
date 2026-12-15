@@ -1,105 +1,92 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D7890606A31D
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 09:03:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4AE44606A324
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 09:12:07 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OrWKFbJf
 Received: by kanga.kvack.org (Postfix)
-	id E0E496B05B7; Tue, 15 Dec 2026 04:03:48 -0500 (EST)
+	id 51EB66B00EF; Tue, 15 Dec 2026 04:12:06 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id DBE6C6B05B9; Tue, 15 Dec 2026 04:03:48 -0500 (EST)
+	id 4D07A6B05B4; Tue, 15 Dec 2026 04:12:06 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id CD7496B05BA; Tue, 15 Dec 2026 04:03:48 -0500 (EST)
+	id 3BEFF6B05B5; Tue, 15 Dec 2026 04:12:06 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 9E61E6B05B7
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 04:03:48 -0500 (EST)
-Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id D0E9580F23
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 09:03:47 +0000 (UTC)
-X-FDA: 85545629694.06.806B2F5
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
-	by imf09.hostedemail.com (Postfix) with ESMTP id 94836140015
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 09:03:42 +0000 (UTC)
-Authentication-Results: imf09.hostedemail.com;
-	dkim=none;
-	spf=pass (imf09.hostedemail.com: domain of lienze@kylinos.cn designates 124.126.103.232 as permitted sender) smtp.mailfrom=lienze@kylinos.cn;
-	dmarc=none
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 0A2CC6B00EF
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 04:12:06 -0500 (EST)
+Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 76B8240F0B
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 09:12:05 +0000 (UTC)
+X-FDA: 85545650610.13.D4F87FD
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf29.hostedemail.com (Postfix) with ESMTP id BA70D120012
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 09:12:03 +0000 (UTC)
+Authentication-Results: imf29.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=OrWKFbJf;
+	spf=pass (imf29.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797325426;
-	b=G/qPNOO30EbcSgwamHENsjVnpP56b8MVYTgvubE8OHI60zkl5fFIXBlIh6bcy3DZz2TBp6
-	SHYMzxOVcssl7kmstP2af/PfHb5Hy7CIZCZ+7WcrCoRENQaPWO+nfHqdLC7+LJ462Q0RI3
-	nRp8OivEKO9dHaI77RkgmCIbIWyok2I=
+	t=1797325923;
+	b=YzH7UhbyaeM0OMLxThc0OSxWTLaUK7a/1v7CGcLN9vO4/EPGsY5GHdMZ7oAPE+Q6dDvQdh
+	3arT1IIEwS95y6NA0tgCCbht8uGjVOBP72vQM73c3kaoSQdZiXMsMsDZU/EYvl+2lXULwp
+	mQWRW1nAJR71REp5sfuPb3djVKcML2U=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797325426;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797325923;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references; bh=0cO56l0L95fd+/54vuLO2NsiE0/RAc1J5J7tMEXcIxE=;
-	b=nHa7Dp3C1H8Wm9/8qWMMiS0sKsxyLkbGrfcnIznPN2JDMk6x14ZmYRSkKgc8G5TmgL8WA3
-	tUCqovAJELeyaMucawwrqeqF8HCX3FtQ+DkFZOcWhELlxXbpHE4WF7GZOKch5YYJnzl7aQ
-	kMQGzOCnb0MfA8NDSMOQShVi4uU2BHY=
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=Q6zDXdq66bVSPaffDBlMFbnP3OmOm7KyyoXRGRTmxqs=;
+	b=H02ij6FHuRWFHF9Bx9HS94uPxicyB5c/Q13JzJDqgExQFoHlKrTSQVwfT1z0X2MsIPMc2k
+	61G51iDu4zF7s7o8rVto/eC/OrMFhR8vjGstZ7eTiZASRgIb9CUNjXnY8YIC26KFdshjae
+	JhYzPD3GCkWJ9OopXoEY8JMmKGgiBKQ=
 ARC-Authentication-Results: i=1;
-	imf09.hostedemail.com;
-	dkim=none;
-	spf=pass (imf09.hostedemail.com: domain of lienze@kylinos.cn designates 124.126.103.232 as permitted sender) smtp.mailfrom=lienze@kylinos.cn;
-	dmarc=none
-X-UUID: 63ea97aef86611f19a56ed5b684f684d-20261215
-X-CTIC-Tags:
-	HR_CC_COUNT, HR_CC_DOMAIN_COUNT, HR_CC_NAME, HR_CC_NO_NAME, HR_CTE_8B
-	HR_CTT_MISS, HR_DATE_H, HR_DATE_WKD, HR_DATE_ZONE, HR_FROM_NAME
-	HR_SJ_LANG, HR_SJ_LEN, HR_SJ_LETTER, HR_SJ_NOR_SYM, HR_SJ_PHRASE
-	HR_SJ_PHRASE_LEN, HR_SJ_WS, HR_TO_COUNT, HR_TO_DOMAIN_COUNT, HR_TO_NO_NAME
-	IP_TRUSTED, SRC_TRUSTED, SA_TRUSTED, SA_EXISTED, SN_TRUSTED
-	SN_EXISTED, SPF_NOPASS, DKIM_NOPASS, DMARC_NOPASS, CIE_BAD
-	CIE_GOOD_SPF, GTI_FG_BS, GTI_RG_INFO, GTI_C_BU, AMN_GOOD
-	ABX_MISS_RDNS
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:f92c22c7-c1b2-4b91-997d-680a6965baf6,IP:10,
-	URL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
-	:release,TS:10
-X-CID-INFO: VERSION:1.3.19,REQID:f92c22c7-c1b2-4b91-997d-680a6965baf6,IP:10,UR
-	L:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:r
-	elease,TS:10
-X-CID-META: VersionHash:7db8b62,CLOUDID:e7f1bfbf2efb8dd7a17e5411a49a772e,BulkI
-	D:2612151703314MWYSRDB,BulkQuantity:0,SF:17|19|66|78|102|127|153|850|865|8
-	98,TC:nil,Content:0|15|50|99,EDM:-3,IP:-2,URL:0,File:nil,RT:nil,Bulk:nil,Q
-	S:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,
-	ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_FAS,TF_CID_SPAM_FSD
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 63ea97aef86611f19a56ed5b684f684d-20261215
-X-User: lienze@kylinos.cn
-Received: from localhost.localdomain [(39.156.73.11)] by mailgw.kylinos.cn
-	(envelope-from <lienze@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 1426590511; Tue, 15 Dec 2026 17:03:27 +0800
-From: Enze Li <lienze@kylinos.cn>
-To: sj@kernel.org,
-	shuah@kernel.org
-Cc: damon@lists.linux.dev,
-	linux-mm@kvack.org,
-	linux-kselftest@vger.kernel.org,
-	Enze Li <lienze@kylinos.cn>
-Subject: [PATCH] selftests/damon: skip drgn-dependent tests when drgn is missing
-Date: Tue, 15 Dec 2026 17:02:46 +0800
-Message-Id: <20261215090246.686895-1-lienze@kylinos.cn>
-X-Mailer: git-send-email 2.25.1
+	imf29.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=OrWKFbJf;
+	spf=pass (imf29.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id E703441879;
+	Tue, 15 Dec 2026 09:12:02 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99B441F00936;
+	Tue, 15 Dec 2026 09:12:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797325922;
+	bh=Q6zDXdq66bVSPaffDBlMFbnP3OmOm7KyyoXRGRTmxqs=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=OrWKFbJfO6VMAdwg1hQv0Um2Rb3dg0S8S9f3N+KiboEWIO4lDfbg1mPwcWaJE27M0
+	 H0b+E71h2UwcUKEVikR7k6OwZdjumOrI9W5FX7nVgsimpKVHyCd1Bc77ywBlSDUWVD
+	 QxhwMKt4v8EESmgvm8tLE75vS4I/bzjEn/s5Wl3HryHvUdLNuEz48Lru2LWueqr17B
+	 cGhYoCqEJlYJMiULBv+UwSp9yr5iBtCQZ7RFzzN9v0BEIlFdyle9IMqfC/UcWJ3pAB
+	 9ZUa2HRtsgD7GjvdYIAsYQl6fk5/AlAPucoKSwQp7Lt1YJfhc3/ogxZiwLcGRgiSvk
+	 JGm/AeIEyxHoA==
+Message-ID: <sashiko-outbox-270278@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] selftests/damon: skip drgn-dependent tests when drgn is
+ missing
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Enze Li" <lienze@kylinos.cn>, sj@kernel.org, shuah@kernel.org
+Cc: damon@lists.linux.dev, linux-mm@kvack.org
+In-Reply-To: <20261215090246.686895-1-lienze@kylinos.cn>
+References: <20261215090246.686895-1-lienze@kylinos.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam02
+Date: Tue, 15 Dec 2026 09:12:02 +0000
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: BA70D120012
 X-Rspam-User:
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: oabmkzt6mgmbdt1gfb588hh4u4m8qnqc
-X-Rspamd-Queue-Id: 94836140015
-X-HE-Tag: 1797325422-91101
-X-HE-Meta: U2FsdGVkX19uPrNa0lnAkX6qBdyr35uyxtQXNj1ktosMOdt6tDa0M30PYmXNoFaRSk5H2upKPSIjh1fVGFBO+JFIQa9WVcJRgXhr5qiywQPytY9k5Jj/cn5KoadJbnQg3cVSvvHzw/WXy2EDlmfwtIzCMplNHpHgiY3Px81sq7yUdxpBulC9Zh7N4t8bVGo+FWOdt0eB/8FoLHHUzFEMRqIo8F+K6rJP4w53FIcPdfggpFcBhp6dd9OUWX76WHxNJRJP+9o+inSfryXI/dOOB3jeMLioGntg/Xl5A3Uoc/G7vJMhO5NhBWuO3SUtS+C4tDO7jW0BklI/Z08VqmxHJIyJiFnSPG4HTEVXfEtLGbFd38SkelOfF4rFExTcoVJf1TfH7KGbh4+fyLnBVnO3VCP2mxDPBQOGe/7mmvnkR/I0ZKiuKVgYj5xMZqXi6hQaUepFQKUf4aERysnGShHD2jyf09HR49IxsmHHJqesvk9t/08Y3qysYsurrZhicsmArzmEpLeLNjb43LU8i1rSmWmTChs1Co5KhcA46PiCH+ePD2eRPBV5ZfktBRBDoMij8WOnU94Mr+5aS+6jS5wQ5JJr8AKpxecEZoW6NQBwuUMkuoY/L6l+mLQXJd3Mfo6ue8/iV7ZmZnnRPxpS9y2Z7pRk4xYZSSuGRFlYVmChS0Ho0CTiQIZKeulfVrKaDxwI6vh6A4b7utNVZdODvPjhPOkOR2ANLH6egOQaB1KaOrCw3QWToFO+Ket9hr5zXNtgQm9Vb0o4cDbigscK8DmtQob3lvQy3OwjDAMFHCERp/tjc434IbTGshVL46cPp4J2Wx2Pt5OzmS7on7YuNXyaUL6cKNC5fanH60i3f9NfPyleY6NOmJ5Uz19jTN1BOC5yBFOF5zwcNtHYcLnVoT+o66xG1TPp/IKQMvq0X4BvqFJXeHCAXPDI8JbfW9QyDbVczKrpywgr6T3bzlbZS4N
- 3udqrCyn
- JdO4YStibY2009AwvZlK5YZL36/LXEz91YLFKVCSEi4/1q6s1XInIzhtlWg==
+X-Stat-Signature: ozkekgbbetohk6ir8yj47kyzkqoq6cq7
+X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1797325923-251585
+X-HE-Meta: U2FsdGVkX1/trmHlazfTBhVuB3v+syAIWRwPEZ3PMWvg+w2j2M/krq/HZgUtv5pKGkcjdZl95r8fmhd/DCSv0RqnE+u9fnuhsqFNeNJb5fXY1dvTVezNiL/xhFw+JJD/D58BPYj6ZSckbUrIxluSJ8beD5ZhKj/Aoy/GkcVV9dOHqy8SjgytJiPa42ZFrYAKT4r0eqFrY3kq2oaqGS/TzGIWpcIUPi8QCVulXRZJN/lPQlR7RTvrmRygofDdi0o84Cn4ZJRpPs1yp0qBSr+eV7wviEHnw0rxk1ssXTfGKJvq85vHUmXplb+JMJtKzXm6umZz3opRhwgJbS1RZa7qdGbULikSFzfroao+HEb78c12lFKrSL1t788bsPutStFXZbR5OCsP3D9jtBedipxSgScaRsUKydYN85ZjEbysH7E5LHj5dV1OI5xU9uQHg2dczbbdk5ZMoHJ6N3Jd64qlc/lMe3WvFxsYoTocQaPTkyUHC3y4WmXlYoYCxqOFUlCpN8G744cqs9AsC9wrhw4fW7W8B9+6h8w47VMNhxVFiK636b3Bq5MdFLpVC2JpJKXvgznMz1/qa7kdQmDToIxjloPX+dQUGcYuY8xfbpwOJiInTBPdjB4sR6seLWFKWXfFvY0BK0n8VqDkSplK5E+mx5lAaW6DCtczLIGMX9sNJ4gacMt8U2Mk0NWWqymFtpvQBrBSb1fOu21afQAT2KkMG0DCgxO4MPfzvqeVymd0BexvhIHYZLSWkqLCsCF1ZfqyJuZrkEOJ/Of8jHBHkJEPDjA0KDqJTbjxiGYUz+A+VsLYQz+EohzDtz6ilOOwfjBUgYFTV2GLiXHn/P0mpKd7mbxgCSsJDXVC0caOh4/IwwFwXEkliwAIMMm58HvURXeytdUCURZjKPpmkfKSGe9mgW1JKFUI8CRBiMHW5pp4KbBakLxEP6V8R5iVuUWTZPdljWGqlJ/W5RJVbcVKfKQ
+ mrEVuquY
+ e/1qUPIxVM2WGhQu10tWuMXYLWzP1Hf0CCTvI/DmJ579LXGpL5zWdzH22XODmmxk8lOTN3aHQPItZUyz6+ETg0ZO2nx+hNb/9WQ4d8HPVcQwGC9mgYRKDRmD5D7g8UHkBWgGKVj5tLSHi5OjVDcJkHudDnVIHXM0mhGuKlCLL9RissyAWNzPoOJheJa6MlGcsT3CfuJW6NUGohL0+CiqNmLoKyZh5j5kI5wHT2A+UIgcYZzXSdJvHYKsJNdBl3Z7sUxB3NZv7bbMxFWp8VAo+jUgPie4TMpdYq29SU+rpUJN7lOGA5wIrUHFRSHi3pz73O7/YeZY3yZGGHu7T2XSeAnEiXFMgDTfYBU/mA6yHwQ56kpkgF0jKidjTiccEY4RkYaMm3RW5SUl+ciqvnKgsu3bK94a/3CS/0MOQ/nhmeHgkTbe3vDU/uU3F9k8SuFb1BcBMYK2cqO9G/VbKYsV4da03Wm1mfNNuQuTIufyXvyZAGOEFAlmASNM/jONjNfAY+aXW5BgcIYxj4uWgY8jlq6g20mz6M6FkjX/FJGtApRjPQ+2jvf1uTdYIN35sF+L/VlGA1Y7q6OsnZ5HkMvga53Cbp7IhAhVZSljNgV4cZpDt7794LQ3Dxdx69hIxLFAFb0yV4xgmNh5+fnWshJYZNWAJ/t9QHeWcoxJLyuw8qE6qGTahGRtzfNVZNeKsZWZYABNOQfVa0g9qkVM1dmgNCrtQnFycxjuzxjHJKtatz1Z6dmdYElOPH6YXgQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -108,111 +95,110 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Both sysfs.py and sysfs_no_op_commit_break.py call drgn to dump DAMON
-status.  When drgn is not installed, they exit with 1, making the
-selftest suite report a failure for a missing dependency.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Low] selftests/damon: drgn_available() uses external which and bare
+  except
+- [Low] selftests/damon: drgn_available() checked after starting kdamond
+- [Low] selftests/damon: missing Fixes trailers for drgn-skip bug fix
+--
 
-An unready test environment does not mean DAMON is broken, so these
-tests should skip rather than fail.
+commit a92f6b94b4ea8ca61e6a3422701a67509d3bab03
+Author: Enze Li <lienze@kylinos.cn>
 
-Move the 'which drgn' check open-coded in both dump_damon_status_dict()
-helpers into drgn_available() in _damon_sysfs.py, and call it from both
-tests before the dump.
+> selftests/damon: skip drgn-dependent tests when drgn is missing
+>
+> Both sysfs.py and sysfs_no_op_commit_break.py call drgn to dump DAMON
+> status.  When drgn is not installed, they exit with 1, making the
+> selftest suite report a failure for a missing dependency.
+>
+> An unready test environment does not mean DAMON is broken, so these
+> tests should skip rather than fail.
+>
+> Move the 'which drgn' check open-coded in both dump_damon_status_dict()
+> helpers into drgn_available() in _damon_sysfs.py, and call it from both
+> tests before the dump.
+>
+> Signed-off-by: Enze Li <lienze@kylinos.cn>
 
-Signed-off-by: Enze Li <lienze@kylinos.cn>
----
-Tested on 32-bit and 64-bit x86 VMs, both with and without drgn.  Tests
-passed with drgn and skipped as expected without it.
+[Severity: Low]
+This fixes a bug where both selftests fail instead of skipping when drgn
+is absent.  Should this include:
 
+  Fixes: 4ece01897627 ("selftests/damon: add python and drgn-based DAMON sy=
+sfs test")
+  Fixes: 10725cd2b09a ("selftests/damon: test no-op commit broke DAMON stat=
+us")
 
- tools/testing/selftests/damon/_damon_sysfs.py            | 8 ++++++++
- tools/testing/selftests/damon/sysfs.py                   | 9 +++++----
- .../testing/selftests/damon/sysfs_no_op_commit_break.py  | 9 +++++----
- 3 files changed, 18 insertions(+), 8 deletions(-)
+> diff --git a/tools/testing/selftests/damon/_damon_sysfs.py b/tools/testin=
+g/selftests/damon/_damon_sysfs.py
+> index e7095c3365245..432c8c8823f0f 100644
+> --- a/tools/testing/selftests/damon/_damon_sysfs.py
+> +++ b/tools/testing/selftests/damon/_damon_sysfs.py
 
-diff --git a/tools/testing/selftests/damon/_damon_sysfs.py b/tools/testing/selftests/damon/_damon_sysfs.py
-index e7095c336524..432c8c8823f0 100644
---- a/tools/testing/selftests/damon/_damon_sysfs.py
-+++ b/tools/testing/selftests/damon/_damon_sysfs.py
-@@ -1,6 +1,7 @@
- # SPDX-License-Identifier: GPL-2.0
- 
- import os
-+import subprocess
- 
- ksft_skip=4
- 
-@@ -19,6 +20,13 @@ if not os.path.exists(sysfs_root):
-     print('Seems DAMON disabled?')
-     exit(ksft_skip)
- 
-+def drgn_available():
-+    try:
-+        subprocess.check_output(['which', 'drgn'], stderr=subprocess.DEVNULL)
-+    except:
-+        return False
-+    return True
-+
- def write_file(path, string):
-     "Returns error string if failed, or None otherwise"
-     string = '%s' % string
-diff --git a/tools/testing/selftests/damon/sysfs.py b/tools/testing/selftests/damon/sysfs.py
-index ce54fa21c09f..1e68f0e193f4 100755
---- a/tools/testing/selftests/damon/sysfs.py
-+++ b/tools/testing/selftests/damon/sysfs.py
-@@ -8,10 +8,6 @@ import subprocess
- import _damon_sysfs
- 
- def dump_damon_status_dict(pid):
--    try:
--        subprocess.check_output(['which', 'drgn'], stderr=subprocess.DEVNULL)
--    except:
--        return None, 'drgn not found'
-     file_dir = os.path.dirname(os.path.abspath(__file__))
-     dump_script = os.path.join(file_dir, 'drgn_dump_damon_status.py')
-     rc = subprocess.call(['drgn', dump_script, pid, 'damon_dump_output'],
-@@ -237,6 +233,11 @@ def assert_ctxs_committed(kdamonds):
-                 kdamonds.stop()
-                 exit(1)
- 
-+    if _damon_sysfs.drgn_available() == False:
-+        print('drgn not found')
-+        kdamonds.stop()
-+        exit(_damon_sysfs.ksft_skip)
-+
-     status, err = dump_damon_status_dict(kdamonds.kdamonds[0].pid)
-     if err is not None:
-         print(err)
-diff --git a/tools/testing/selftests/damon/sysfs_no_op_commit_break.py b/tools/testing/selftests/damon/sysfs_no_op_commit_break.py
-index 5664f75186ba..90c9dff89201 100755
---- a/tools/testing/selftests/damon/sysfs_no_op_commit_break.py
-+++ b/tools/testing/selftests/damon/sysfs_no_op_commit_break.py
-@@ -8,10 +8,6 @@ import subprocess
- import _damon_sysfs
- 
- def dump_damon_status_dict(pid):
--    try:
--        subprocess.check_output(['which', 'drgn'], stderr=subprocess.DEVNULL)
--    except:
--        return None, 'drgn not found'
-     file_dir = os.path.dirname(os.path.abspath(__file__))
-     dump_script = os.path.join(file_dir, 'drgn_dump_damon_status.py')
-     rc = subprocess.call(['drgn', dump_script, pid, 'damon_dump_output'],
-@@ -46,6 +42,11 @@ def main():
-         print('kdamond start failed: %s' % err)
-         exit(1)
- 
-+    if _damon_sysfs.drgn_available() == False:
-+        print('drgn not found')
-+        kdamonds.stop()
-+        exit(_damon_sysfs.ksft_skip)
-+
-     try:
-         before_commit_status, err = \
-             dump_damon_status_dict(kdamonds.kdamonds[0].pid)
+[ ... ]
 
-base-commit: 36e685bf4b491d62b70ec301f5c659edb38b128e
--- 
-2.25.1
+> @@ -19,6 +20,13 @@ if not os.path.exists(sysfs_root):
+>      print('Seems DAMON disabled?')
+>      exit(ksft_skip)
+> =20
+> +def drgn_available():
+> +    try:
+> +        subprocess.check_output(['which', 'drgn'], stderr=3Dsubprocess.D=
+EVNULL)
+> +    except:
+> +        return False
+> +    return True
 
+[Severity: Low]
+Can drgn_available() silently skip tests even when drgn is installed, if
+the which binary is missing (as in minimal containers or initramfs
+images)?
+
+When which is absent, subprocess.check_output() raises FileNotFoundError,
+and the bare except turns that (or a KeyboardInterrupt) into False.
+Using shutil.which('drgn') is not None avoids the external which binary,
+the subprocess, and the bare except.
+
+> diff --git a/tools/testing/selftests/damon/sysfs.py b/tools/testing/selft=
+ests/damon/sysfs.py
+> index ce54fa21c09fe..1e68f0e193f42 100755
+> --- a/tools/testing/selftests/damon/sysfs.py
+> +++ b/tools/testing/selftests/damon/sysfs.py
+
+[ ... ]
+
+> @@ -237,6 +233,11 @@ def assert_ctxs_committed(kdamonds):
+>                  kdamonds.stop()
+>                  exit(1)
+> =20
+> +    if _damon_sysfs.drgn_available() =3D=3D False:
+> +        print('drgn not found')
+> +        kdamonds.stop()
+> +        exit(_damon_sysfs.ksft_skip)
+> +
+>      status, err =3D dump_damon_status_dict(kdamonds.kdamonds[0].pid)
+
+[Severity: Low]
+Should drgn_available() be checked before starting kdamond rather than
+inside assert_ctxs_committed() (and after kdamonds.start() in
+sysfs_no_op_commit_break.py:main())?
+
+Right now both tests write sysfs and start kdamond before checking for
+drgn, so if kdamonds.start() or kd.commit() fails (for example without
+root privileges or when another kdamond is running), they exit with 1
+instead of skipping.
+
+In sysfs.py, placing the check inside assert_ctxs_committed() also
+repeats it on all four calls and exits before reaching the non-drgn
+test_memcg_filter_memcg_path_staging() subtest.
+
+Checking drgn_available() once upfront in
+sysfs_no_op_commit_break.py:main(), and in sysfs.py:main() after
+test_memcg_filter_memcg_path_staging(), avoids mutating sysfs just to
+skip and preserves non-drgn coverage.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215090246.6868=
+95-1-lienze@kylinos.cn?part=3D1
 
