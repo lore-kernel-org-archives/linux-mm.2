@@ -1,108 +1,94 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C4101606A31D
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 01:38:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2EFE0606A326
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 01:40:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kO//Naxk
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=B8wooHKL
 Received: by kanga.kvack.org (Postfix)
-	id 653526B05BF; Mon, 14 Dec 2026 20:38:37 -0500 (EST)
+	id C02C86B05B5; Mon, 14 Dec 2026 20:40:04 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 62BCF6B05C2; Mon, 14 Dec 2026 20:38:37 -0500 (EST)
+	id BABEE6B05B6; Mon, 14 Dec 2026 20:40:04 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 541756B05C5; Mon, 14 Dec 2026 20:38:37 -0500 (EST)
+	id AE9216B05C5; Mon, 14 Dec 2026 20:40:04 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id E0A996B05BF
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 20:38:36 -0500 (EST)
-Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 7130E4048E
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 01:38:35 +0000 (UTC)
-X-FDA: 85544507790.08.5DFC0D7
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf01.hostedemail.com (Postfix) with ESMTP id 8313040008
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 01:38:33 +0000 (UTC)
-Authentication-Results: imf01.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="kO//Naxk";
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf01.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 878B26B05B5
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 20:40:04 -0500 (EST)
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 71C55C01FF
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 01:40:03 +0000 (UTC)
+X-FDA: 85544511486.07.005CD17
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	by imf15.hostedemail.com (Postfix) with ESMTP id EADAAA0003
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 01:40:00 +0000 (UTC)
+Authentication-Results: imf15.hostedemail.com;
+	dkim=pass header.d=163.com header.s=s110527 header.b=B8wooHKL;
+	dmarc=pass (policy=none) header.from=163.com;
+	spf=pass (imf15.hostedemail.com: domain of liujinlong176@163.com designates 220.197.31.4 as permitted sender) smtp.mailfrom=liujinlong176@163.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797298713;
-	b=vcQss8DQTmnXY50UFHow+y32jnUWQ+hc6w/WR8lAJ6p6025ui5dlZ0flt6VWkmJVKnwi4U
-	F2118N8I322kRa+oMylqHM8atzoNPYjNShXn83S7X6cP54YtnPlHqCtB5tieQQHqL9m3Hb
-	fITtPYdt3Vlr6vw0Du+zGptMW7tuh84=
+	t=1797298801;
+	b=L91GkJ0d2jjPSLoWICeLml/reWAE4kYvISomJ9wZ1z4qsDgCh+r40C4YeEJyc5nKAF0DGO
+	0PaLpVqjAU1o/0trCKr5NmQba3jjQ7TSbUivThZe/MOtCd0d2ywe3THDg/fo4fjH7NUVV6
+	TzGa/wx3yCmqjGyCXBS99fDGccvpeJg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797298713;
+	s=arc-20220608; t=1797298801;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Zz1l/xtNUMo2S+RZJpfEtJ6T6tggboPQMfV4CWZnpmc=;
-	b=EhOmb6a453/HjKO25bISzD0XHfaIppp9fCm7qSoRwHLe0ejro8B4F3qU0hrL/LR8cNXsMD
-	80f+AX8dbyWe4cSz21OVRPWry1dLBpx0DVsNGVHSL6GctrJXUUhcEHH51X1q5SJa/z2Nt+
-	9CZAajeH+Q6mXjTmwocNQQOZmFt5bug=
+	bh=sI1QUicnywPokyoykQhrZ7r4X1wYG/J2n7EG6XVUq/I=;
+	b=6uH8+qjOmMMI2TQ2/kQ5ZHbSvcJehV5Ap85assyrj20G/IkLJ9qSCuLirAlvXbaZWFlFjD
+	RfNgN6LzBAmk7oxIx+rDFGxlIiZfB2Cewp0mx+7QDw8rKtG5gxR6klOZEJQt51F2pruLiI
+	t7RmsHHH2rd+OBJZlCzOP26hIzrzK54=
 ARC-Authentication-Results: i=1;
-	imf01.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="kO//Naxk";
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf01.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id C980E4495E
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 01:38:32 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADCCA1F0156A
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 01:38:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797298712;
-	bh=Zz1l/xtNUMo2S+RZJpfEtJ6T6tggboPQMfV4CWZnpmc=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=kO//NaxkJo1WRGuLIc4sw6kBOPh1FdvWkfbhbvWZiE0UNGMHlN1vKFeeki27Mu+gR
-	 /e2zJEb67Xis4AQJqu626Wnz8+h8lYuCLHoMtqibkjRLjWRuLQEoNfSJrHnl6YoEwv
-	 8MNd+cIGQ5bHJurju44YCNVWWLna8PRIjA/P4pRatXzrEENr55aM7+mluVZ/ODfKex
-	 SIfsxPFWfPh1eELOV3hHs2WbCtXDTO0Ros6QM3Blec5hSZ0Pe1THhcGe/9wnw/mppQ
-	 34YGr/uuTpq6kQp9Jc7XOHUThp3wXRmYmcFlYBMxlea8+QqTqd/XMbP7/JzTXYHcN3
-	 c1S6t+cW0KNLw==
-Received: by mail-qk1-f178.google.com with SMTP id af79cd13be357-93f20c3aaa5so21089185a.2
-        for <linux-mm@kvack.org>; Mon, 14 Dec 2026 17:38:32 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHDiD7wu9VUIR64+sLrmUN9psBiPm8FfCN8lWgkZBtXRJ+kwtoKCfzoA4sURYvOac7L4jlSiFeS5A==@kvack.org
-X-Gm-Message-State: APuU4Z8XCLFLszkIAe8VUY024Bp9wu3+f09kczzXtuHdmxnp4mgcUgar
-	CglhZSEpmB3hPo9/sCLkXIxlGvljJ9X82La71UALEtyhmIKOT8ftMu/EdvdL30EWtlyYA5AKhUi
-	0vMZAgWr6YtUzJgk0NVoxtIrq0IEDXqc=
-X-Received: by 2002:a05:620a:c44:b0:94c:9f1a:ccbf with SMTP id
- af79cd13be357-94cae950c61mr121226085a.34.1797298712116; Mon, 14 Dec 2026
- 17:38:32 -0800 (PST)
+	imf15.hostedemail.com;
+	dkim=pass header.d=163.com header.s=s110527 header.b=B8wooHKL;
+	dmarc=pass (policy=none) header.from=163.com;
+	spf=pass (imf15.hostedemail.com: domain of liujinlong176@163.com designates 220.197.31.4 as permitted sender) smtp.mailfrom=liujinlong176@163.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=sI
+	1QUicnywPokyoykQhrZ7r4X1wYG/J2n7EG6XVUq/I=; b=B8wooHKLp/PxgI76uu
+	AVhnzJXsIS+r/E+MK913nZyAQlaxcmwvRMLvhGknqg9xG7p4ax6fxZ+nDmitAlaV
+	5dRKhzstrNInx0pOfGLYgDY38qYaiEhxPJLefSlBWh0MNcCzl7bannTK30fwzFYR
+	jsyMlHH4iRUYEMsEqZb15uuTg=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD33zBkmiBrQpqlPw--.51825S2;
+	Tue, 15 Dec 2026 09:39:49 +0800 (CST)
+From: liujinlong <liujinlong176@163.com>
+To: SJ Park <sj@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	damon@lists.linux.dev,
+	linux-mm@kvack.org,
+	Enze Li <enze.li@linux.dev>,
+	Aveline Noir <jm5905938@gmail.com>
+Subject: Re: [PATCH v4 0/5] mm/damon/core: fix 32-bit overflow in monitoring calculations
+Date: Tue, 15 Dec 2026 09:39:37 +0800
+Message-Id: <20261215013937.215619-1-liujinlong176@163.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261214154801.98979-1-sj@kernel.org>
+References: 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261214-mthp_orders_below_swapfile_cluster-v2-1-185b55654ae7@igalia.com>
- <ayCZHK6C5jnW9yf9@fedora>
-In-Reply-To: <ayCZHK6C5jnW9yf9@fedora>
-From: Barry Song <baohua@kernel.org>
-Date: Tue, 15 Dec 2026 09:38:21 +0800
-X-Gmail-Original-Message-ID: <CAGsJ_4w+TXgTksqQsfLb9U8eGiE9FAC-vbLMcm8gJT9cMuCmPg@mail.gmail.com>
-X-Gm-Features: Aa3M54oDu9mOtx-O3LmO0STQJpcsRrqmdjZEeUPcbx7dFIpaeQh8ViTJmeIDzqk
-Message-ID: <CAGsJ_4w+TXgTksqQsfLb9U8eGiE9FAC-vbLMcm8gJT9cMuCmPg@mail.gmail.com>
-Subject: Re: [PATCH v2] mm: swap: do not try to swapin large folios on
- non-THP_SWAP configs
-To: Baoquan He <baoquan.he@linux.dev>
-Cc: Thadeu Lima de Souza Cascardo <cascardo@igalia.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	Chris Li <chrisl@kernel.org>, Kairui Song <kasong@tencent.com>, Nhat Pham <nphamcs@gmail.com>, 
-	Youngjun Park <youngjun.park@lge.com>, David Hildenbrand <david@kernel.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
-	Michal Hocko <mhocko@suse.com>, linux-mm@kvack.org, Usama Arif <usama.arif@linux.dev>, 
-	Alexandre Ghiti <alex@ghiti.fr>, kernel-dev@igalia.com, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Rspamd-Server: rspam11
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD33zBkmiBrQpqlPw--.51825S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7tFyUAw43Ww4fuFy7Zr4xZwb_yoW8Xry7pF
+	ZYgw1rAw48Jr1fKrn7Zw48Xa4jq3s5G345Xrn0q39xCw15WFyIvr1UKw1j9a4xCrsrtw15
+	Kw42qas5Za4UZaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UI2N_UUUUU=
+X-CM-SenderInfo: xolxyxxqor0wqrxwqiywtou0bp/xtbC5wWitWsgmmXvKgAA3E
+X-Rspamd-Queue-Id: EADAAA0003
+X-Stat-Signature: rwbin3r5984ncfyc5j3x7hwqy61pw154
 X-Rspam-User:
-X-Stat-Signature: cbwyaz5kxw95atakpxi1hbrqxdoqozyt
-X-Spam-Status: No, score=-7.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=no
 	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 8313040008
-X-HE-Tag: 1797298713-114485
-X-HE-Meta: U2FsdGVkX1/64Umm7WR8CDz8vsiu8YmmndX0gF+DPc7DLlfz/0A6YfToR/l+J7VY9sJ5mqo4st7rA4iZDe06513Q6dKQi7PjD8h37MPhil1xUzYtL47bLUa8ZMY7Jsv1QJ9QVOISbYse8jWGk3P1UQisE8FUBGOcoojxgE+u/nRyzj4/4uteypVN86Qw5zxKpId5F0EKSE2uNgbqf62jKQwHAo3NuK0gMP1FJJnDJryw9820QSET49kHjYrfOa4UBAjOrRmHMNNKccTHI99hsUJsozoCrFiAMo/L21ZM7/IhhaJl5U+IircDu0AFA2sFaCValU9KSfA9n/keUZn3rHRzXRCxmdhErKRwQ0qA14FdvrBDXA2jZAKq6VbvbQ2v3O6NvelFvDSK8WDnc4KJ1PF0WbqsLfPvrhfhEVYCp0ZDsbjTgaXIhxdTj2Q5kWxlw+knH3J2bJr7P1mabpyUnChF6A9qDXFDYj1s97Gw0VKJsprtnQTS672jXRb1YrpzkbhhwQqRR+sm3XG25CUiAJDd7Y/EhLG+O4Em7iAEczleMJ9JU38xgLRcqDqzHowlMoO47hMqUZ3233YRcVJS40o/NRxAtFbN2lMl/iTIusRPmGY5SU084GMaO6Bb5y+wcz1klfra0RwLKFtCoVMjlCFEVHtWsUpXaIPw+B95FHrzGmuXDfsMsArhYTlOXkXQoLv3XRTBwWy+9iFQJJ6Bahd/0o2QFeom3mg9hI7sHvdLQVXNxuZ+oLUgW2sNUCNflRikFXsM5LF4WiBABYtN4oG2qVzVOEs0OixbPIZkHdJPiYadoWIoo6/mb3M/17OIVVrpBbp++ZZ2bqVE/i6BSrULzHx2ci8HoGRJKbmSCg++qFaypfHjugtG/deQ77ND5XvzaYaEGvdWsQ+i+oNu98ZT2tiKRcK1hfNyy2JgsHhlsECLA4+MTWqV/KD3lt3An/rO+U4GiO8lH9QIIdP
- O2vw159g
- ImwP88aybQ8UcIXsO1ozR9uZVclQsBd7YXR6ahrtdaujipAbsTY59+R5GSlWe7H/bjOfHiWj3CBPtpgdKTAYCNIxksfVK8eHRl0TwJkX03FCOpGGSpzWmbOc5klb7fz4U9Ld8dtXlSJIghPa+xjHjE0oAqcjAFAX2dYzCR/ohzC2VA+l16mUdr5wJWZz/I6UJiCsRjmBsQ2Lh1NVvLvbrRcNhhBTm4nGklDzy3YPvGvC3N0HkLYH/gT6XvL0tJzs+Agjc2x1gJAlVL78E/LdVBurNkWNBMSFaRsZTkN1nLD6wlYOJgvlklWI/jvJ5YqmpRN6yYAVsJZmGnRxzdbM48vJZt717ax7N+Sz+ttTSUey3o6nsW9A4fJy++p/S6RqYlD1rQXLKSZKu2BkL460eaMNONRM9gGBaJiDANxbOJfdQHP8InpY/ZdUWtPWgIrZ/IqMNp4D24Uqa4c3pUdPN0wSj7rtYO9YN8Qn8BE/xbux/uRDEvBDB/4gJvu8MHvrr5xwUSF6XbtXwMXHJvcmFbizzOMKrRpyWXhLMHnDpgnNLpdCtGUSmqn0Kis17wfkKa2shbKsUvN8jAjw5KHA315h+qwbKJk1dfJPwqAtxZ0v5tow=
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1797298800-394251
+X-HE-Meta: U2FsdGVkX1/VXB1ZXDwImLVeKdomxsGhQxOGfnKaXA4Phl/w0ECIpeDjk8vGASDoh4WdQaJRXCncG8GO1lWCSG2ApkHC15UXcLSYigMwy1FI0vZoybPosrVkotdRfhpYAullib7kyPO/CEIc8u6q6BP8CwuR6R1ddh6NkmCDLTPjL0TXmO+R9hEpHjO4RjTKfSU7qnRiH7e4u33LueQtsyo3eeGkHj3LoeTKrS357oTzb0H7HR9rjphbzHw94f57W1MxmPzahi4sLGviUtQdicLGKUjLN96XLR/RcTm8UMfXJ3sWp+FgtCzut/BB1DDVjt9pgQ+8/gfq72R7QpkNE+22ieENMLr/czo8Wjw8oOB+9NlFEPGYPRYdUmIBUHNxz6sywtE7iJyc4Tf3WQX3B1/sHeR68KecQAlQreSuqxUp5ObA79+7xeVSuwzluNNmrqPH70tZD608DlqtdRmqf6myDqefA+K/JxVX7ZMNqnWPCbipoqq8yfcJdMNoWqmH3Xejydq9O9TZnF5/ygzq2q4/RfSGlPdBVPBk0YzhhoXfu3dsmMUN6Gqd6TzN2j0khLg3poIWVqAiIXnM/vfXoV6bwWQJzYFAOFmX8GcL3QPNTphGDfR1WX/kPPi9p7wqObF44To3WqjhuHBG1z/LmnXXsIHE6DUx9/FTakgjus6BdQJNOhPEsqpqmf5MHaQfbeYjRDkKLODnHuNpSLdeFwVC+czDKjcAFmLgLso9+Ln2KAsQafixyEud61u6P9d7n97swP07xErSS+8THktf0AZMfmdISsocxD4Z3AFJ4oAxdlM2gZpamxJRK1ojJryK9PUierCjsUI5XTiHjy9ymOz45pgnfCvT71EVMsbtmAvaJW/9zuaXEhkJCKGrUm3CJf0CZlHQm4NhgfQxkURyjgzbYQB6KCPKVObTg6TjbuJpQ5hzmxLexH69SC8oIlWqjuzQNbdfjtkgJfReOnX
+ mbWtvxuA
+ ZR+zsdB0JmAOd1mYdoardNSahKFg4L9uEZgrax4ogtzpjOj+PESxxCby2DAoknRKGq/ZwiCca0VdHC9gv3FcviX+mBlN0Lql41jsW7tzhuPCiWT8o9R0leaesvqP5H/OttbXwP0oN67yXzxhLfBOEjPUuRJwOw32yaGaKDYB/mjFkaixCNoFQXkcoc9zovELjlTiIj8CHKhofLDlPQ3repn7r+1VTMU/JXTH8n8MlAL5LPgY5YaJ2fI/fQ+t98ZkTKoLbZGxCQYrrrt+w0EE8LTT0dKk3U5L3ZWOr3ODmbio/5iGTYExFW1LnXCF9J+q8YqYIFogfYV+y1yVWmDBV3bvKY5lsh2xw95zT7CatE0JBqr4jofCOV6Hlqsn/CvuU7rbCqWdz19Jqin+cbqBkYw1RFL2sVvoqc6EW9grkb+nRekpCm+/bK8k74aKm48QKcFC+wP+HdAXeK0I=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -111,30 +97,38 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 15, 2026 at 9:34=E2=80=AFAM Baoquan He <baoquan.he@linux.dev> w=
-rote:
-[...]
-> >
-> > As large folio swapout on such systems will be split into 0-order
-> > folios, and those will rarely lead to aligned contiguous slots being
-> > used, such mTHP swapins will rarely happen. That means that checks for
-> > such alignments will also waste CPU time, so just not try to attempt
-> > such large swapins in those systems.
-> >
-> > Running thp_swap_allocater_test shows no such large swapins happen. Tha=
-t
->            ~~~~~~~~~~~~~~~~~~~~~ typo?
->
-> [~]git grep thp_swap_allocator_test
-> tools/mm/.gitignore:thp_swap_allocator_test
-> tools/mm/Makefile:BUILD_TARGETS +=3D thp_swap_allocator_test gup_bench
-> tools/mm/Makefile:      $(RM) page-types slabinfo page_owner_sort page_ow=
-ner_filter thp_swap_allocator_test gup_bench
-> tools/mm/thp_swap_allocator_test.c: * thp_swap_allocator_test
->
+Hello SJ,
 
-Good catch! I guess Andrew could update the changelog accordingly?
+Thank you for your review and for picking up this series.
 
-Thanks,
-Barry
+I sincerely apologize for not replying to your comments on v3 and for
+ignoring your reposting sequence suggestion from v2.  I did carefully
+read your comments and incorporated them into the patches, but I failed
+to reply to them point by point before sending the new version.  I
+wrongly assumed that addressing the comments in the code was sufficient
+and did not give you the opportunity to review my responses first.
+
+This was entirely my mistake.  Going forward, I will reply to every
+review comment before sending a new revision, and strictly follow the
+reposting sequence you described, to give you proper time to review.
+I apologize again for the inconvenience this has caused.
+
+For reference, your v2 and v3 comments were all addressed in v4 --
+patches split one bug per fix, rebased onto latest mm-new, mult_frac()-
+style calculation restored for the intervals score, and complete
+changelogs added.  I should have replied to each one explicitly rather
+than silently incorporating the changes.
+
+Regarding the Sashiko finding on damon_get_intervals_score() (overflow
+when target_access_events is 1 and score * 10000 wraps), I agree with
+your assessment that it is not a blocker for this patch.  I will send a
+follow-up patch that returns 20000 early once score >= 2, as you and
+Sashiko suggested.
+
+Thank you again for your time, guidance, and patience.  I truly
+appreciate it.
+
+Best regards,
+liujinlong
+
 
