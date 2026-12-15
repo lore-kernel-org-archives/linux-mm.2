@@ -1,110 +1,134 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B7618606A31D
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 13:42:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DECCB606A31D
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 13:45:59 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MYwuh71p
 Received: by kanga.kvack.org (Postfix)
-	id 88EB16B05B1; Tue, 15 Dec 2026 08:42:08 -0500 (EST)
+	id 11F106B05B2; Tue, 15 Dec 2026 08:45:54 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 815376B05B2; Tue, 15 Dec 2026 08:42:08 -0500 (EST)
+	id 0A9066B05B3; Tue, 15 Dec 2026 08:45:54 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 708746B05B3; Tue, 15 Dec 2026 08:42:08 -0500 (EST)
+	id EB1406B05B4; Tue, 15 Dec 2026 08:45:53 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 52DD26B05B1
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 08:42:08 -0500 (EST)
-Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 520B21606E5
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 13:42:06 +0000 (UTC)
-X-FDA: 85546331052.07.43B99AD
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
-	by imf13.hostedemail.com (Postfix) with ESMTP id ABFC820008
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 13:41:59 +0000 (UTC)
-Authentication-Results: imf13.hostedemail.com;
-	dkim=none;
-	dmarc=none;
-	spf=pass (imf13.hostedemail.com: domain of lienze@kylinos.cn designates 124.126.103.232 as permitted sender) smtp.mailfrom=lienze@kylinos.cn
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id C2DAE6B05B2
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 08:45:53 -0500 (EST)
+Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 44D40A072E
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 13:45:53 +0000 (UTC)
+X-FDA: 85546340586.27.F228D0C
+Received: from mail-qt1-f169.google.com (mail-qt1-f169.google.com [209.85.160.169])
+	by imf29.hostedemail.com (Postfix) with ESMTP id 5ECAF12001A
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 13:45:51 +0000 (UTC)
+Authentication-Results: imf29.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=MYwuh71p;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf29.hostedemail.com: domain of ndokutovich@gmail.com designates 209.85.160.169 as permitted sender) smtp.mailfrom=ndokutovich@gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797342124;
-	b=Y8J7TyKyhmR58ctzTk1XtFC/lhdqmEoR6mpN8451PueZWhwj8blG3FONZ+z58ki0nDftEe
-	Gpj7yJ49JMdXoBYRgkJnB9/0LeYWuhZNe49yeHr2lrA0Pjsp1mkkq0j/5I6q6Um3YJOy9Y
-	miqeyVnEFsopIscOe9RLdA63WL3uMDE=
+	t=1797342351;
+	b=WyzEj1OBwW9/VipBRaJIHW26tUs/sufKiFdsQLLHZXwyuzd1TQnVj87yDA6iWUeaUX3y8W
+	ORGZbHFPU30BfCCaptPPX8QbxfN42vXzfVGkGLKrklG/HdHARTznZUomfOhGnWCUgwP4QR
+	r/LfEUFCwW1kKkcfPfTVAiKQlcZxNH0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797342124;
+	s=arc-20220608; t=1797342351;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=TRGy/FqJYbmDbvMGRek8CZJr9xP7a+HNXWFLMX1jNEI=;
-	b=hm/IaKOzsMD9fAhc0idIf0DwS3IBwuRZLMmpmtauFkWSwSNaVcMhxSSR7phdkZ/pfo6NlW
-	hG9e+R/0GNFlsvK3yD90cH880qSzrUMsNU4sAOJpYjXZnX4kewenWpaIS1+fD/3ZSw4V6R
-	hF8TitihZhjgufBkMBWr3Ky5GfTIP5c=
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=zldCt52QhYmBRjmdKmxdzSYqlNJKfCTfPwmWYUWzrEc=;
+	b=tH5H9WN7yAHsrE9IRjMtmd2fdDtRae39kvIESkrCkFwF3/rLET1oWR3GZ9ccV+lGlzkh7B
+	nmnJxs96M+W9I6i7P3ojUhQNsf2udQ9dSvOwrBtj+PANl4gKAP0Ku5g1oo/qE2uqqExjzz
+	jVdIR741ridWVWia2yNVF6udqPKc7go=
 ARC-Authentication-Results: i=1;
-	imf13.hostedemail.com;
-	dkim=none;
-	dmarc=none;
-	spf=pass (imf13.hostedemail.com: domain of lienze@kylinos.cn designates 124.126.103.232 as permitted sender) smtp.mailfrom=lienze@kylinos.cn
-X-UUID: 4569b0aef88d11f19a56ed5b684f684d-20261215
-X-CTIC-Tags:
-	HR_CC_COUNT, HR_CC_DOMAIN_COUNT, HR_CC_NO_NAME, HR_CTE_7B, HR_CTT_TXT
-	HR_DATE_H, HR_DATE_WKD, HR_DATE_ZONE, HR_FROM_NAME, HR_LANG
-	HR_MAILER_MTBG, HR_SJ_LANG, HR_SJ_LEN, HR_SJ_LETTER, HR_SJ_NOR_SYM
-	HR_SJ_PHRASE, HR_SJ_PHRASE_LEN, HR_SJ_PRE_RE, HR_SJ_WS, HR_TO_COUNT
-	HR_TO_DOMAIN_COUNT, HR_TO_NAME, HR_TO_NO_NAME, IP_TRUSTED, SRC_TRUSTED
-	SA_TRUSTED, SA_EXISTED, SN_TRUSTED, SN_EXISTED, SPF_NOPASS
-	DKIM_NOPASS, DMARC_NOPASS, CIE_BAD, CIE_GOOD, CIE_GOOD_SPF
-	GTI_FG_BS, GTI_RG_INFO, GTI_C_BU, AMN_GOOD, ABX_MISS_RDNS
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:611b0692-2d17-4a0a-ad96-fa6d7b0a1735,IP:10,
-	URL:0,TC:0,Content:-5,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
-	N:release,TS:5
-X-CID-INFO: VERSION:1.3.19,REQID:611b0692-2d17-4a0a-ad96-fa6d7b0a1735,IP:10,UR
-	L:0,TC:0,Content:-5,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:5
-X-CID-META: VersionHash:7db8b62,CLOUDID:48e91fbb603aecd79fad4c56586862c4,BulkI
-	D:261215171216SDZEQX7Z,BulkQuantity:3,SF:17|19|38|64|66|78|80|81|82|83|102
-	|127|153|841|865|898|1209,TC:nil,Content:0|15|50|99,EDM:-3,IP:-2,URL:0,Fil
-	e:nil,RT:nil,Bulk:40,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DK
-	R:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_FAS,TF_CID_SPAM_FSD
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 4569b0aef88d11f19a56ed5b684f684d-20261215
-X-User: lienze@kylinos.cn
-Received: from [192.168.3.106] [(111.193.136.161)] by mailgw.kylinos.cn
-	(envelope-from <lienze@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_128_GCM_SHA256 128/128)
-	with ESMTP id 509101218; Tue, 15 Dec 2026 21:41:46 +0800
-Message-ID: <51ae30b1-5b28-413c-8a8d-e55c2a9c5347@kylinos.cn>
-Date: Tue, 15 Dec 2026 21:41:41 +0800
+	imf29.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=MYwuh71p;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf29.hostedemail.com: domain of ndokutovich@gmail.com designates 209.85.160.169 as permitted sender) smtp.mailfrom=ndokutovich@gmail.com
+Received: by mail-qt1-f169.google.com with SMTP id d75a77b69052e-5602618c06aso7008281cf.0
+        for <linux-mm@kvack.org>; Tue, 15 Dec 2026 05:45:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797342350; x=1797947150; darn=kvack.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:subject:cc:to:from:message-id:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=zldCt52QhYmBRjmdKmxdzSYqlNJKfCTfPwmWYUWzrEc=;
+        b=MYwuh71pRHmhggYQPxWmG4xGdipCS3IuaNHa53vb3lNkRl1e+1F8Jwt9TaklKriRNw
+         WnRQttZKp/aMe+nNoldb/IHBrHKhTJJ9KD+v0n4CIEQCNjeEQTJgmnUIfc6ZV69KPm3H
+         4pyMAKxT2LStdg4TDJEow33Fq2S4vJEZYwxU9X9O94MZIn9A8E/thGqYzfxqiSX0xHne
+         DWMN2h1oJb56ICViCKUJboG0gt50A0U7FGbFyz9hIr/xf7d9gAj6eHcs46VKxyNe9JBq
+         lN3227PxQPKWunaQm513+MAQ9NZKYMVAd3dRUz68tHe5uHqxiItFfCJIkVWbWFOYBMs/
+         ECiQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797342350; x=1797947150;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:subject:cc:to:from:message-id:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zldCt52QhYmBRjmdKmxdzSYqlNJKfCTfPwmWYUWzrEc=;
+        b=0GxPCSsCWaieD5x2WBI24GSWI0krAY3axQwrdWmg2qwi9XFw2Xq34Il+0Y0Hk8eleT
+         5U7OQMB449VOxY6A0uB/3DrJgpQ9fxjnEvjc2AoI8rNSJPyNIzOTyJld+iriHO5OTbi7
+         +dipz+sJdlsEfiCNLgftSnQLg2jw7gXxXacme+QIX/p801eHl+zNncI0w36tBNpRFNSr
+         Z+ENROnCHWX+Kif9KT7lWS2Cf39EhZB1becdACuQikA8bdKEqdsCCNZMe9ox0x9CX5Kn
+         /QedckpzSC5A6ax1wk8au8cDUC67T8dC73lBH9VRXbqfMSjU3xOLg5jWgz61+6Bi3dSo
+         NGTQ==
+X-Forwarded-Encrypted: i=1; AL+hErFvlSzkQgomz3Q5V1VMDAMLtvJv37pOXHYuq1TyvBuXZ0sTporIA59iZnGBADZWyybCKChvSySDMw==@kvack.org
+X-Gm-Message-State: AB4q+uGP0Rd3G5LepewzhDZO7xOq3QwV1kpRJPWJAB7ZXKhYZeHwaZrW
+	6DhN506JQJ3wncB/fN4QtZBh0negs7BDPU0mtOBIwfO1T7/WVS3dQSzIVgz5l+dXcqRd7pYn
+X-Gm-Gg: AZFdTZfr+dLQmJeOdnHNyl2VGa+ZJ/040phcSzO599QQLB/ybtjjClz6FS8FdvrOs2x
+	DiN+eCRY6ROmAV7ir0Wc/iVpEtnvaBpJ7UnHgK+3JRvYdGRxZeMxOk0qxRM85L4i4JP6C4TlK2L
+	LcMT3QcbPgfpPTAQp86u8AbSG9XR+Phs2w49W6lsIfdvNsZ2AKuNoTtBrZgEF6vDMwvdn3w7Fbp
+	EnmtxASAZVcjHeVj1fMmLdAjmOpk7RVkL6GXTtRtRo4bNYysCRuNdaTjilbtJ212f2X9HcoOSkl
+	JACGVICtxAfVuYWqmIl1FlgFQ9sse18h/QLublbN1qifaaG8gmmxBwB50q+kTAgrjgcrujQlGqx
+	J9WTFzOYW7tm9Mn084Ay9V6lJ42L/3rQiSbSGEBtJE6KY8ygyTxyByb9dLAI0VE6ufW7t5eFalq
+	jTHKjHGkpOUw1taKh3xROTMYdwLhYx5z7v66HdG4DSJpY/8ENSmDzwLa1AIp9sBxcWEovivEyzy
+	pI9AlYBr7vRAOELPbNA7TK59FPzmBTfbC+0H+KF/+eTFdldfJOqBXCc5xfmOGilg8Wy+iZq/PgX
+	ocwwXFguyu8/41/aNtE/MGmWDUEVG/1reR5J2cfRyBxAeHU1A5IMdy0UsUl7Z7L7wTbBxDi4aJN
+	IkK1SLP5b6X11hAmddz4OFcOENA==
+X-Received: by 2002:ac8:5e0f:0:b0:53e:35dc:9bd7 with SMTP id d75a77b69052e-5602fe0eef4mr36555781cf.61.1797342350276;
+        Tue, 15 Dec 2026 05:45:50 -0800 (PST)
+Received: from localhost ([138.197.109.108])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92426a03b10sm11017666d6.16.2026.12.15.05.45.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 05:45:49 -0800 (PST)
+Date: Tue, 15 Dec 2026 16:45:48 +0300
+Message-ID: <0781a8252e9e82bac8ba644e6005fc23.ndokutovich@gmail.com>
+From: Nikolai Dokutovich <ndokutovich@gmail.com>
+To: Sarthak Sharma <sarthak.sharma@arm.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+ David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@suse.com>,
+ Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>,
+ Michal Hocko <mhocko@suse.com>, Shuah Khan <shuah@kernel.org>,
+ John Hubbard <jhubbard@nvidia.com>, Kalesh Singh <kaleshsingh@google.com>,
+ Anshuman Khandual <anshuman.khandual@arm.com>,
+ Park Tae-sun <ts930@dgu.ac.kr>, linux-mm@kvack.org,
+ linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH RESEND v2 05/12] selftests/mm: mremap_test: skip test when
+ userfaultfd is unavailable
+In-Reply-To: <033d6ab1-3dc7-4f82-911f-3fd8c38e0962@arm.com>
+References: <20261102100211.141831-1-sarthak.sharma@arm.com>
+ <20261102100211.141831-6-sarthak.sharma@arm.com>
+ <db0b648f5fdd7fd798ee9fc6338b3cde.ndokutovich@gmail.com>
+ <033d6ab1-3dc7-4f82-911f-3fd8c38e0962@arm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] selftests/damon: skip drgn-dependent tests when drgn is
- missing
-To: sashiko-reviews@lists.linux.dev, Enze Li <lienze@kylinos.cn>,
- sj@kernel.org, shuah@kernel.org
-Cc: damon@lists.linux.dev, linux-mm@kvack.org
-References: <20261215090246.686895-1-lienze@kylinos.cn>
- <sashiko-outbox-270278@kernel.org>
-Content-Language: en-US
-From: Enze Li <lienze@kylinos.cn>
-In-Reply-To: <sashiko-outbox-270278@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam04
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 5ECAF12001A
+X-Stat-Signature: 6yong4rrnmqo1mhderkrmjftpd3ncuqe
 X-Rspam-User:
-X-Rspamd-Queue-Id: ABFC820008
-X-Stat-Signature: gmb1fyg1ne467i5ztsuqpujq5m8oc8pd
-X-Spam-Status: No, score=-5.5 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
-	version=4.0.1
-X-HE-Tag: 1797342119-96162
-X-HE-Meta: U2FsdGVkX1+XmUoP3myxCHVAeQeTUqez2YPQMj8DSdEGQ+fEAT87nzOTsXt6fPEknbc9jP6DQYzbu0dw690hf2MbMzw0ontDnJLVzOIhqe0AGiTxPmxbXWj+u7G/h2SJ1xd++Ph7ea1WL4qbsYViqSZd8Siwy2j+BFIyl7mUC7MOireoONecUUZDJIB9zHiHcgWlRy+vaIbuhGmHrWXjZC9duvIfgI/ruiL3s8sL7jEXzOtCm9Kn2ltA2iZouzSZ2SiULxZygKbtaLTlI66MTTJ3/DzoHHshyrQepui32N2kCzpQN1IjOrXvzwKd+X2dtua85aKOdLUnMhV2PecrKHOmdMzN1fYjtZEXNwOgNayHgGmlKeqFgKmhUgCJHayszv9bHn/z5AyLooityPOJIwZUF1Lw5tzNqUp3VjEe95xkD1hasG9Gh8/HtDXKrAH/3OFg6xtaCqqGiyUC1ZjTTF/ZGUFpHhpuJ5hX6P9s8WgAytUcMbEtSYTE4Ujf9kSN6Qt7GsAAaSkIS6py411Il1lPUOtEK89U6YT5TNtk9+XmUZAZnxVwMbYo3MWYVRRL08lNDScHyRuq/52Mr3BQZccf5st4YH4LsSayKlL8NNJdTCl7ddNnmLjxwlcZZHfXBoAD3+CNLkkcPImKxi6a4t0Tkk4L241JW9ENNMaBKxBq1/92tjB2Y1DjrSVGNnYlVYHJS8EFGx3qUS3AtHsu5s2oGnp15PupkyEwzv1VJyVf92EqnGBlYonAUDswzLRnn36sH5N2kMBoG/fZkBalixIjeSfu2NSFwI0c53RbBBmO7RuFkRQRLXB8jQWtiRMbdzVCjFHGfQ4Ggnu7wMMn1VjypWl1NtEc1g2nzQP1VcACqSyGgcjgB4Wghl22iYq4ZMhpNQF2nslER3O31Zrk8WBmXiifAdlFuJ48BqyMPUfR0++Yk1X0Xe7+JaYokwtbrteWo/C/GZoYlJ3N/I5
- 862x3Qyk
- p7YZyQbQvWc1GsWLDMGoqn46C6QW8BK2IJ+VXeIXDoHqhnRcwSdzWv0PzgCFcHkX8hvganC3AKTXOsT4w1l1jABuzp3434uq//3RXIq7M9ieHLi6H0eZvf59/XrSXQrM1H4QH
+X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1797342351-214806
+X-HE-Meta: U2FsdGVkX1+jWwP8Os9oWRL4YvmjoT8n6pmQY818iSGVuRrKFguItLFiFJaHJfEqNMfL/7z7zVWCX1K15qbxGmxNoK3PXr/yDM7P9rZAFOynVfNMlqKP3AXuFpvWVqKi0M/IKjCCsC0zl8P0/ZJAk4EPAqIkt5XLtRiZ2gM1asfgnCe0zqhGzZGOv0b7yeGtkbSqkx3HPXlA6Nc3auxizSkEjm/5vaRztiATDROiVT/HCfTs/oEvhHF899/9S3ZcSDm1/dIa6ioqRzVZLbdXJc8M4tp5YSojtqDB5PmWyWO+7eLIxQKorlP00PX1KCW6bpHLY6cTPA0I8Gig9y2mwk9cqfrOiYv6UYt6Mvj40LXXImtCKeuMfuZcokELRVT49K4g/eZtxWu4L+k4lpPFT95+V2xN+yvJwmCufMa4+LD9dLsj44UmTsvBQtOf0EmZ4fMUqlBhckggK+CIK9cKnAFMrgIXK7gHR+vfLQRg4I4p8sp13Dq3Q4nqqCQZmrMA6PQkUHFyYsw1rWmu+9VAeb/rGIhzETl9HWMXYfvOkV3AeJMRU4nXN+UM+6fmDzx7deAjA7RJTZ4vKMfyTGESpgy+kA0yHsntUPPMs/aHxn5O94qa4acNw6HDz/0zlBZG57ww0ZGwEMwnU/lGEyJa67YwaEZslZiRqdQHn+sGd0nTvINRBYe7uRhqdeJxeri24/MQ0myTdxjqwjL8/pwEY7urXbkhguYzzfp7OGS0/ZpbxK637Ai5UGXIjgvzu7mVUB+nYbygzeU/LCJCaSnu15if6ye/hlHGhFcUEcSpg7z6jN3I6NI3i5go0daWofR9SXO7vwGC9G1mfwskHk1UVaIzISZr7hZ9SeWy84YabQapHsb03QKgco2z/LX0T7Gm6v43hM7tCrDLsrShnBzlHCzRGL9LHVA/BNBoRdDrKO+wswjSnrTmp3JPWZXXGrYZP9HU91LedzAv3gPuwen
+ paIy7hHf
+ n8CNt9IJ4DltItae6hid0S50R1rj+FR97qZTKG7807FRsxzDJo0ttOU/0IBZqOXLGbaEwrhgTyijjnCUPxMqQuaUHKIx7z+LVGUUgcs/VYfqzVA1Z+tl0OadC9rkJ0MYc0pMp30wpY6BK2zMar2IP9Gs96i6iBosoPLSIiG8XqTiKNqlVkBwKKim6vSgHF19KOMAD9XvoAYmDtWdrTMDHi7Zc03sfVSvW39G/CgLOtcyJaMSCtx2Wb5G1QsNCs0wgMxulL3Wph8CkdjxTDjDmIbvKpw3F5YVfvBJy8/KWMmi2fhImlgceIVSRtQdc4qmw9yDwZYh/FwoHiUoEO7qF71rHRdRQo18S5p+7V/8ViL5D25WhJnn0M9nXShq/eEcRcr/P+FcoUjMN/yE6YXZgoShdII1hyOlkK0EGR4lOcZIFvrlkqj69G7P+9GTc+l8hC35WgzdkWS84R2hJEM+TfSfdFn3uJQYaaUHqbWNyD9YhNPr/jJO4MnxEA5wUtpzIdBWHttxDGUZKJzAEYHpMrcq6WW0nYXTZlS2Vxj7QascwBbnrsOM0h9tCixOsk0dpDI/M0fR0iTjn6UyQ1nNSxMTqRN/4cYiph12NXlQ3tzvUKsBx6J1b+/4r3Mv0sdixc/Xu57E34gPE0IXrvveLMwQAK7yDLLTLrvU2Tm0tETVKcwPIi+eD2wzSf1SrDc1jqKO9ky7qsTZ4HvgFyHTVxaluGlriZDnldxXaN9yxBMHc0asNb0G1WXC3gHKTbjKW30gZGfN0BGF6bE/d34ZpxH12cUZe4K4qNIpLiK84uoeTpoM=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -113,66 +137,13 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi sashiko,
+Yes, please add:
 
-On Tue, Dec 15 2026 at 9:12:02 AM +0000, sashiko-bot@kernel.org wrote:
-[...]
-> 
-> [Severity: Low]
-> This fixes a bug where both selftests fail instead of skipping when drgn
-> is absent.  Should this include:
-> 
->   Fixes: 4ece01897627 ("selftests/damon: add python and drgn-based DAMON sysfs test")
->   Fixes: 10725cd2b09a ("selftests/damon: test no-op commit broke DAMON status")
-> 
+Tested-by: Nikolai Dokutovich <ndokutovich@gmail.com>
 
-Thanks for the catch!  I'll add these Fixes tags in v2.  I noticed
-that you've pointed out similar omissions in a few of my recent
-patches, so I'll double-check the trailers before sending patches in
-the future.
-
-[...]
-> [Severity: Low]
-> Can drgn_available() silently skip tests even when drgn is installed, if
-> the which binary is missing (as in minimal containers or initramfs
-> images)?
-
-Hmm... Yes, indeed.
-
-> 
-> When which is absent, subprocess.check_output() raises FileNotFoundError,
-> and the bare except turns that (or a KeyboardInterrupt) into False.
-> Using shutil.which('drgn') is not None avoids the external which binary,
-> the subprocess, and the bare except.
-
-Truth be told, I'm not familair with shutil.which(), but I'll try it,
-and if it works well, I'll switch to it in v2, so that we don't depend
-on the external which binary at all.
-
-[...]
-> [Severity: Low]
-> Should drgn_available() be checked before starting kdamond rather than
-> inside assert_ctxs_committed() (and after kdamonds.start() in
-> sysfs_no_op_commit_break.py:main())?
-> 
-> Right now both tests write sysfs and start kdamond before checking for
-> drgn, so if kdamonds.start() or kd.commit() fails (for example without
-> root privileges or when another kdamond is running), they exit with 1
-> instead of skipping.
-> 
-> In sysfs.py, placing the check inside assert_ctxs_committed() also
-> repeats it on all four calls and exits before reaching the non-drgn
-> test_memcg_filter_memcg_path_staging() subtest.
-> 
-> Checking drgn_available() once upfront in
-> sysfs_no_op_commit_break.py:main(), and in sysfs.py:main() after
-> test_memcg_filter_memcg_path_staging(), avoids mutating sysfs just to
-> skip and preserves non-drgn coverage.
-
-Nice!  I hadn't thought about kdamond failing to start before we even
-get to the drgn check.  I'll move both drgn_available() checks into
-main() in v2.
+I tested the full 12-patch series on 4ec72f133408 with
+CONFIG_USERFAULTFD=n in a 4 GiB guest.
 
 Thanks,
-Enze
+Nikolai
 
