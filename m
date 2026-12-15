@@ -1,86 +1,85 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 28FBF606A31D
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 03:56:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8D0E5606A31D
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 04:07:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wpf5kOWR
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iG0SUge5
 Received: by kanga.kvack.org (Postfix)
-	id 36DF76B05B2; Mon, 14 Dec 2026 22:56:17 -0500 (EST)
+	id 6E2C56B00EF; Mon, 14 Dec 2026 23:07:29 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 345BE6B05B3; Mon, 14 Dec 2026 22:56:17 -0500 (EST)
+	id 6926C6B05B1; Mon, 14 Dec 2026 23:07:29 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 2824E6B05B4; Mon, 14 Dec 2026 22:56:17 -0500 (EST)
+	id 55C106B05B2; Mon, 14 Dec 2026 23:07:29 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 0579E6B05B2
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 22:56:16 -0500 (EST)
-Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 87C5C1203E4
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 03:56:16 +0000 (UTC)
-X-FDA: 85544854752.13.DA98AF9
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id C875C6B00EF
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 23:07:28 -0500 (EST)
+Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id AFDAAA81CB
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 04:07:26 +0000 (UTC)
+X-FDA: 85544882892.20.F76EA80
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf31.hostedemail.com (Postfix) with ESMTP id A004320006
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 03:56:14 +0000 (UTC)
-Authentication-Results: imf31.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Wpf5kOWR;
-	spf=pass (imf31.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org;
+	by imf12.hostedemail.com (Postfix) with ESMTP id B38AD40010
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 04:07:24 +0000 (UTC)
+Authentication-Results: imf12.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=iG0SUge5;
+	spf=pass (imf12.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797306974;
-	b=4BkllF0Fm3OQ5L+ebeCRZRm7mq6YTBCjjz36T76Wxdu5RCxPhwoO5UIgJpJ79TV9QxBCOn
-	0af80AXZd/ohyidXNHBaXsLAiBZ2JvPjP9zIlLUpwPAMEY3leuRdjRnrHFZPk0OVGa7w4P
-	Bs4SXyihT6+/3Q5mWL7IeKAJ7RO5JUw=
+	t=1797307644;
+	b=BTgVKhAdWYovXu06DA1zvb/dsS9e29BxIittVLD5AsKmVPpxYgPzpJsPw6W/muijj6jE5V
+	7rFxRMZUFT4G3TH4Iftgv56MJqZ1IBnPPa/JbNwd648wjrc/TyjZuHDP7qD/1T+rtgJ4vS
+	50z7vp1l2A26om4v85e8nrVRs+/pyew=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797306974;
+	s=arc-20220608; t=1797307644;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=4v1BK5XCLezn0XN/OC1uTFtP/zEYW9kEfsz1VEN2nEI=;
-	b=BdVlTOMQJQCK9HjNX4tz/2qLoauYAbF66AHJKIuwq8V+VIAr7jC4V5qnWvZBM0rp3ypRzs
-	TXgd9WFHI6VpdnVRkF2ybrBccKgnF9yH7HwnRPyA0pJejcTAgb2UTG8ETTTzYEiOgLiFkZ
-	SlDPXSJ+nuOEwgjuv8ByGZrMUajKOfE=
+	bh=iY8OYOtHI98y0hJ2XOXo8xqVO+wSY5iklpehp0gH2r4=;
+	b=jmdIowfzyR8Bzm+CtZzO/FkPgNIoTKIq4UaAZ1QZn+tcHGQeVRQPZadC5siNyd/zedGxkr
+	97WHyMDVwRFScCSaEOZov3TVahf8RX2asgoT93z9M40YL8F+JiPX0wKtPMA7Z5hYVkB7UG
+	3amfg2cid+kTgAo1yN9PzBX4zupdSQY=
 ARC-Authentication-Results: i=1;
-	imf31.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Wpf5kOWR;
-	spf=pass (imf31.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org;
+	imf12.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=iG0SUge5;
+	spf=pass (imf12.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id CEBB944442
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 03:56:13 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B211A1F0156A
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 03:56:13 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id E56BE452DF
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 04:07:23 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF92D1F0156C
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 04:07:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797306973;
-	bh=4v1BK5XCLezn0XN/OC1uTFtP/zEYW9kEfsz1VEN2nEI=;
+	s=k20260515; t=1797307643;
+	bh=iY8OYOtHI98y0hJ2XOXo8xqVO+wSY5iklpehp0gH2r4=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Wpf5kOWRqiCElLwwAsSi+B9bd4+P1mui/OeVNW7L4Z2L+5sGKT7zFn2P28rYkTR1U
-	 U/ry98EshEjjdPIeaNm0QbJ05keS1LP89OjBxNlUpJq2oLQAtxU5GbBcfDUOymFwFd
-	 GMnLfo6AeGz4uUzk8Pgi4NMl8vl2qJHzsXTAcUtGTyXeF14HBiL/JJMTEre7r/PaJi
-	 HCJ6GRnnhVBlKh3U3kFEKU+cCBTiRMwCY47kJQLGP1bwW0eCBM6M8/Ow3WAVWe58e/
-	 IWoBEGYmj1BURbuDO3/hB23n9x+UCOw3QSpXllJrHHooo2gJj1NY5RSoWkE3GYp7yS
-	 nk8Z31tkDoNaQ==
-Received: by mail-qk1-f169.google.com with SMTP id af79cd13be357-949dcf80821so30856585a.0
-        for <linux-mm@kvack.org>; Mon, 14 Dec 2026 19:56:13 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFn0xKj1G5wefc5lIIMgg/OwOUJtlGnAw0ylP7pVlgXxFfzgRWfC+KzAQEnl9foT1xsJFfvuKpBMQ==@kvack.org
-X-Gm-Message-State: APuU4Z86uDk9mdILBI0XUQjmjUoKfWhFtOiQE6PRQjOX/FNbT7hnjA9C
-	oIs981KYOMnK0ZWQuyAFqwe0/hRCaXVqe+MqLZG7cKvKVESPeksEhKe/teo6NjWeMJmI171TdJL
-	cEvXySH/ASMWDjG+tDZzrNmk6rmTmQwE=
-X-Received: by 2002:a05:620a:d8e:b0:93f:6c76:215 with SMTP id
- af79cd13be357-94b003e0b3emr1694531485a.50.1797306973128; Mon, 14 Dec 2026
- 19:56:13 -0800 (PST)
+	b=iG0SUge57fkJQpPxklbDWGaKmuWAyrP4fTFXbPSiK4YO6XU+uJTeaNjgzqJjpTLhV
+	 pRPQZLN3OvgMT/n+ciDyAVgA091Tkfy6eDKfneeVHrzmhtssb60/Lw2O6lmuie+Slh
+	 tUaG4uEpuRPRiWm7G6d+pEjNaGP64KqydcaMzYwqVp8RtmmRQ57coScnqt8kE4OVbD
+	 Kbo1jzz9WNLlekN8GSu01fLHLVeFqod8sS6GmjmuS0Hm4xCV35IKKnef+DELZ2poYR
+	 yaBii9ObGby6yykvOaon9MGauOfEfyUSwF4StS0o9x9pedcGhaM1EnLGeP/Xwl/fND
+	 DU5omZW2062yQ==
+Received: by mail-qk1-f173.google.com with SMTP id af79cd13be357-94caa6bc4d1so49225685a.1
+        for <linux-mm@kvack.org>; Mon, 14 Dec 2026 20:07:23 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHMoY1rJFrqK100enxs3iU6atu4uyNSOFI9/1RJCpHZ2fcDgAS6GG308O8XWlyOjBY1SmZh20DrFg==@kvack.org
+X-Gm-Message-State: APuU4Z/bEGpIORkzpZ13RQendSXv7NEEWKecZUT3WQogjlHNLh6Z9eYW
+	oc+9ZR6dRrbYJVKFWcfBrj75LyShvs3dpqBeQT1hR6IMk2f80T5Xt9CWBeIfOCNaMOrXgcDMMqo
+	2BPmT1Cjoaav1UBlIGvFrUll6GEzaQZ8=
+X-Received: by 2002:a05:620a:3911:b0:944:14f9:8ef5 with SMTP id
+ af79cd13be357-94b0038e00amr1862551585a.59.1797307643174; Mon, 14 Dec 2026
+ 20:07:23 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <cover.1797230276.git.zhuhui@kylinos.cn> <c047b200200f7ace9cb14d7cd45d4ed5b684edc4.1797230276.git.zhuhui@kylinos.cn>
- <CAGsJ_4wn-d_ZTcF6PMarz=pHypVdp9jMJO2X7TT_tGi4Mw_e2g@mail.gmail.com>
-In-Reply-To: <CAGsJ_4wn-d_ZTcF6PMarz=pHypVdp9jMJO2X7TT_tGi4Mw_e2g@mail.gmail.com>
+References: <cover.1797230276.git.zhuhui@kylinos.cn> <8529630fddf962544d9ad857739c293cc91cc85c.1797230276.git.zhuhui@kylinos.cn>
+In-Reply-To: <8529630fddf962544d9ad857739c293cc91cc85c.1797230276.git.zhuhui@kylinos.cn>
 From: Barry Song <baohua@kernel.org>
-Date: Tue, 15 Dec 2026 11:56:01 +0800
-X-Gmail-Original-Message-ID: <CAGsJ_4xxWa0WHZ9H8EVo69hxb+6S4TSs6tf863yK_01vXZi2bw@mail.gmail.com>
-X-Gm-Features: Aa3M54pt3fVn4Ag6ujDFUxDWaH20wgIdlFos_KPAe6aNKLQq5HP0sbJdj22svBM
-Message-ID: <CAGsJ_4xxWa0WHZ9H8EVo69hxb+6S4TSs6tf863yK_01vXZi2bw@mail.gmail.com>
-Subject: Re: [PATCH v2 2/2] mm: vmscan: honor the page budget in scan_folios()
+Date: Tue, 15 Dec 2026 12:07:11 +0800
+X-Gmail-Original-Message-ID: <CAGsJ_4zH_yjE18Syb9t6M3fzqQWDXb6KLvn8g6nZSrWJ+kWMXg@mail.gmail.com>
+X-Gm-Features: Aa3M54pZon1KZTn23IEjatMD5l9apwvR6XCIk9JO8Iy_j2v7QSQjCcqCMuhwnKc
+Message-ID: <CAGsJ_4zH_yjE18Syb9t6M3fzqQWDXb6KLvn8g6nZSrWJ+kWMXg@mail.gmail.com>
+Subject: Re: [PATCH v2 1/2] mm: vmscan: fix overflow in proportional reclaim protection
 To: Hui Zhu <hui.zhu@linux.dev>
 Cc: Andrew Morton <akpm@linux-foundation.org>, Kairui Song <kasong@tencent.com>, 
 	Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
@@ -94,18 +93,18 @@ Cc: Andrew Morton <akpm@linux-foundation.org>, Kairui Song <kasong@tencent.com>,
 	Hui Zhu <zhuhui@kylinos.cn>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: A004320006
 X-Rspam-User:
-X-Stat-Signature: 3km4t1fogyp5um999xhqbupgo3n4xpz9
+X-Rspamd-Queue-Id: B38AD40010
+X-Rspamd-Server: rspam03
+X-Stat-Signature: hry1azt1xq19psihqxemh5ooy5yz196e
 X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
 	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797306974-886588
-X-HE-Meta: U2FsdGVkX18kbb1oQ08OSGCY7EwFX2En/G30wPZiIdYwUSKD2Q1wsl7atup4nbZlbSXR6/l8qvLtMDndKNBPIWQPTo8cNa5ctFIHpYbVSzK3NQX0tNH4mKhnZybRGeaXK9l8Cg9XiIFGbDKKunSSYvfsU83xR+LmlqKdoVt9eVZ+sfE8gvpSI5Tyguzs6jhnyFRl/8Gh4EDB8hjOKeij1MAS1wS8kbK4rW0SXrbKeGQ7dQ736rd3RU4omNNrX1lK18HJU1S+cSnlWDK3zP6eglYr/XO9QLbpL90RNxvOEU0hAMRRal4rbIZ7b6D3uIcc0/pYBozCtH+LZ66ram2GD3CbKF6U8hikpocSOpwyvT4ecpUHU4uqAjx6nAyqdoWkQSqRnNOLbBoDROFLlKcbSPB+qzURvX8m+RCxEwK+nU89L7ERWcxVkAQXKLGpYook4KH/AE7pR2YpsMb46Oos7umnrbuHQMAR9fJZIOOuplLl+7kS0UtH0H00R4BBYNRd1Da6M0173JQJ1hEERz8Wk+3QgLib3E+RIoEUFRU5lvdSUeoz0Od6ByHfzp3Ec6L5LmdLDLYhQJ1zhOzGUGINvEHPIQCXaHyMR4hQa+EwLzV49rbVGkC3YKozX7dg/MuNpQBYMicmqiA9H6bEmThUwkhZCTlRvRDiLDqUUWCrzBKGibnUOyl01qo7RJWnUERC+HWVxi6mYMNIMGu+6KRz4U9F68SGgxQETZ/TLFPVD1HUblhzp2+SViXzUGerUJ0xK9pfgvnd589UXZOV8DKGR1VFlk8hfBwMwiMpG9Af6ib+TQAyGMgETEiHkWHmnCaPwSFUNL5Y6bTGAyUikCAO23HfR59N0MmMfgJsHTzB2iQUuEzlL6/ZPktA7B0mpexnHMONQOSsxkoQQWXEk7hHfR8Prg7R2UZlwx3AAXaocx3085KPewByyuXl42NwgP98A8przoyvo99htxaniws
- xxz3F7J4
- 7yLMxuzCFlxoCNav9a4jeUHTnl2KXsXe7eDht5fcHXx9XM19BbEWNLeiXkA7E3qsXyPSiXiCXGEeYx6JMUq3FIiYz/Pl/+hTRsGHSwXvF2BjIu95rDRDnw0bdU8aN+o9iFAZ3X9+A7k7zE5nX21hHX46oNuDtBAr2JdThU3T/H84z38g3WdAXO9M2jAnjFzUWpL6zXrlC4x+D+xcE2v/lBGf1FBXRgHGgGA79whVaZl2M/GnW8DINYeKsfwVTT1+g/MyOH88QtvT/Kxish1IRTp5GfalDYrPMwPzxsOLoxd4/j49aXe/HVFbHJAh8YVzuF79YVPj9pwXguFW+p5+Ozt2/NLbn3DZI57c4EWSDGbnaHScTq+bDw/FmX5hprSmD7rt3d3EBIUrTPEA6bUexgC93svPYihgiCpE2+UN2SVH0vffsHqSAD+iGRS/iUSB9LAMXvQhmPtifUExo4TemvW+FKbKMk4uzYp7kN1DRZ/5kIp2loqmsWUnNBf/ufrgiqIf5OdvgGRlXw6bEiyexSs02ignbbjpwbp6ABfd6Lpo5E3I/1b3Yw9k1OhHT6r+nfAK38t1QfjvfBmb3geZbfAbQ4LPYBuuynBc0HyveQL5wQHU=
+X-HE-Tag: 1797307644-905621
+X-HE-Meta: U2FsdGVkX19vANKXxu/fhd8GDb0fT/nUbIgxTltnA3uwkO8pn7I30b83W5Ag+jUZURtpiUGNYmOYDTL6Xbf+aaH3rE2nH5YKWhT1inCWoH6FZCKuHk8LYe2EM7IO4W5SkJ4SN2HroDa0rtk5mnW7Vm9kWVPOs31gorrfwKYSxDS24CCwnlhuoon95xiK1MuTI6KCtC50sM0XLWivohiD+VEM6E+gzdmPWMOrMebqPwfuEWx6Tl2EDs2YrsrrVjQTvBbzW9sFSf7iq3UjNIy8uANaqdxFYPikviC3aX1W5AtiWibRMLRl1adDJ/0sSVYeUIbc11FLD4E325K7uRngbQkWs4fs5ueBYGeJ7njYcKt/CIHqOqiRx29Xpx7+Y87qOqZn+z0wqemEsLTd11IQPw4SOYpncNY+2ZMVPFcKpwJ1R+3JE9xjLj0GW4FVmehQAduYTYdSs8fd/VbE9qC7d6/oQSFTIuLqJpNx9NpVxriaEbsqfA/1GVXU+jlvr54/lMFYGoeIzg2vGcls1mhGCLuB70/uV0JhsK0fhtjrXCR+zO3K3Oyaw6niDZ4+9ycsXKnM+7FT8tp5xABh3O/RKKQpMAoQI8nw1bvNytd7IswrMeL9wxG/EkmzsqkGnRHPngt7sYMa+p21/Dw2FA2i44HU3sGA3VjVp8HswQ7gIgp+I4cGTCYynuk+HY3mxH8JTARo2QIDWb+7AjETURYSeOd/LmHyvPR2iItHdLjI9eJ8122KZWhN8nd6Gw0YgxzF1baOT7F0st/g66y+MRZLdUpA+9gKj0Xma0Tzh5Zzb36Y0L4IvPmxLS66QYUZzjCNyB7TOXfE0aPmkJr+zAfZxC99ml1K9CtZo/CFkgCni1tGnUbcT5HH5MpO4YLP/o5AXFc4Hvqy8aqtLSqKjt1PRKdf86YjawqwCVfk66t7Vqm9AS2tmCaFeikeN6KTJvY2rmhSeMGuZQ6s/3amnHM
+ RpIOMpNh
+ 9efgyxri+Sds4JwzxJWzCQ7YbYeds2QDXOv5GjjgjQU8JkKqUjPrQuabKszuZyvdozI8FqlnwRm8Z3NOLrobm1gS+PK6LF5IVw29EDfaYbGmrU0Q5wS143JUIHpD1IQlbCs5vbxQgsoTWzyFSp1P2z5yCKGoJQtPFPtGo3owVFGGIXdOZqH/LJgtQOVAXkBzKz0FG+fkVl3fNNRP+Q3FLj0loaOoGThlG/XTf0DEb4fDI0y9ECtwBkTVRUTF/S26w8uth6cGr8s1JjGEufc2NVtP4WL7y/8y5lZS1kvsvR+SCwf0+AiJvpzG00yOM7rg9ECqjErjVoTQqiXXJ+zuzv6ZEIYOpYtfs86RGlDPbBgl2KlXmNcdQgs+p8OLXXoci6HJPxXomzeny8JGjixiIxIxfMDHKYEea3shh2VC1WOv1tkiH+pC8X0/fM5q44clBTGjY12uygdZu4pvqoYbpfylqhPadSZRXLC9jopj1roVLo1MU46/ooHCIcagdM/DpNkH7Z4E9KSzwq1wHhjWEZ/f+syhbNVGzgpbza1OkpD3aDx60L+DFZRc01Q==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -114,68 +113,39 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 15, 2026 at 11:45=E2=80=AFAM Barry Song <baohua@kernel.org> wro=
-te:
+On Mon, Dec 14, 2026 at 3:59=E2=80=AFPM Hui Zhu <hui.zhu@linux.dev> wrote:
 >
-> On Mon, Dec 14, 2026 at 3:59=E2=80=AFPM Hui Zhu <hui.zhu@linux.dev> wrote=
-:
-> >
-> > From: Hui Zhu <zhuhui@kylinos.cn>
-> >
-> > scan_folios() decrements remaining once per folio while isolated and
-> > scanned count pages, so a batch can reclaim more pages than nr_to_scan
-> > allows: with one page of budget left, isolating a 4-page folio still
-> > reclaims all four, overshooting the debugfs lru_gen nr_to_reclaim limit=
-.
-
-BTW, regarding the debugfs lru_gen interface, I think the actual
-problem is that it uses a very large batch size (MAX_LRU_BATCH).
-You might want to look into that instead.
-
-static int run_eviction(struct lruvec *lruvec, unsigned long seq,
-struct scan_control *sc,
-                        int swappiness, unsigned long nr_to_reclaim)
-{
-        ...
-        while (!signal_pending(current)) {
-                DEFINE_MIN_SEQ(lruvec);
-
-                if (seq < evictable_min_seq(min_seq, swappiness))
-                        return 0;
-
-                if (sc->nr_reclaimed >=3D nr_to_reclaim)
-                        return 0;
-                ...
-                if (!evict_folio_lists(nr_to_scan, lruvec, sc,
-swappiness, MAX_LRU_BATCH, NULL))
-                        return 0;
-
-                cond_resched();
-        }
-
-        return -EINTR;
-}
-
-That said, I've always found the debugfs proactive reclaim interface
-a bit odd. I'm not sure why we still need it given that we already
-have memory.reclaim.
-
-So I'm not really sure whether it's worth spending time on this.
-Is there an actual use case for it?
-
-[...]
-
-> >
-> > Fixes: af827e090489 ("mm: vmscan: apply proportional reclaim pressure f=
-or memcg when MGLRU is enabled")
-> > Signed-off-by: Hui Zhu <zhuhui@kylinos.cn>
+> From: Hui Zhu <zhuhui@kylinos.cn>
 >
-> Hi Hui,
+> apply_proportional_protection() computes the scan deduction as
+> scan * protection / (usage + 1) in unsigned long.  On 32-bit kernels the
+> product wraps once it reaches 2^32, so raising protection can increase
+> the scan budget instead of lowering it: with scan and usage both 131072
+> pages, going from 32767 to 32768 pages of protection jumps the pre-shift
+> budget from 98306 to 131072, while the correct value is 98305.
 >
-> I've looked into this before. Yes, remaining counts folios,
-> while the other counters count pages.
+> Use mul_u64_u64_div_u64() to keep the product wide.  Since protection <=
+=3D
+> usage, the deduction never exceeds scan and the result still fits in
+> unsigned long.
 >
-[...]
+> Fixes: 9783aa9917f8 ("mm, memcg: proportional memory.{low,min} reclaim")
+> Signed-off-by: Hui Zhu <zhuhui@kylinos.cn>
+
+Reviewed-by: Barry Song <baohua@kernel.org>
+
+Can we take this patch out of the series? As I mentioned in my
+reply to patch 2/2[1][2], I don't think we need that patch.
+
+If there is a real use case for proactive reclaim through the
+lru_gen debugfs interface (which I doubt), we can revisit the
+issue and address it differently, but definitely not in
+scan_folios().
+
+[1] https://lore.kernel.org/all/CAGsJ_4wn-d_ZTcF6PMarz=3DpHypVdp9jMJO2X7TT_=
+tGi4Mw_e2g@mail.gmail.com/
+[2] https://lore.kernel.org/all/CAGsJ_4xxWa0WHZ9H8EVo69hxb+6S4TSs6tf863yK_0=
+1vXZi2bw@mail.gmail.com/
 
 Thanks,
 Barry
