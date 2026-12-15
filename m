@@ -1,100 +1,131 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EC300606A31D
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 01:16:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 80A4A606A31D
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 01:19:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X6/vCBlx
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WBNjwkcF
 Received: by kanga.kvack.org (Postfix)
-	id 892736B05BA; Mon, 14 Dec 2026 20:16:54 -0500 (EST)
+	id 64DEB6B05BB; Mon, 14 Dec 2026 20:19:08 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 870E16B05BB; Mon, 14 Dec 2026 20:16:54 -0500 (EST)
+	id 62CCC6B05BC; Mon, 14 Dec 2026 20:19:08 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 7A7D56B05BC; Mon, 14 Dec 2026 20:16:54 -0500 (EST)
+	id 53A136B05BD; Mon, 14 Dec 2026 20:19:08 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id DB8A26B05BA
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 20:16:53 -0500 (EST)
-Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 84526C0E45
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 01:16:52 +0000 (UTC)
-X-FDA: 85544453064.11.19CCE29
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf05.hostedemail.com (Postfix) with ESMTP id C7A16100011
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 01:16:50 +0000 (UTC)
-Authentication-Results: imf05.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="X6/vCBlx";
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf05.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797297410;
-	b=dCWi/1GYAlWLHMDKIhvcL8jx7/gZFs1V7Rn5kpVmLkQ2w8AyAvE5VILimDrf/lFqPv3a9Y
-	1z2lf5QVWTQd4R060JvL2Weckzwt3mOC4TQHN5AaF8N7A9bjA4B+XihMmx0qWqmCDnw05M
-	rvVw4mMiAYm4ck8/BIOi+rsXCyifIpI=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797297410;
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 238056B05BB
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 20:19:08 -0500 (EST)
+Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 4437B1205D3
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 01:19:06 +0000 (UTC)
+X-FDA: 85544458692.19.E223C05
+Received: from mail-yx1-f46.google.com (mail-yx1-f46.google.com [74.125.224.46])
+	by imf06.hostedemail.com (Postfix) with ESMTP id 71A3218000B
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 01:19:04 +0000 (UTC)
+Authentication-Results: imf06.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=WBNjwkcF;
+	spf=pass (imf06.hostedemail.com: domain of shoshitotitigonmami@gmail.com designates 74.125.224.46 as permitted sender) smtp.mailfrom=shoshitotitigonmami@gmail.com;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	dmarc=pass (policy=none) header.from=gmail.com
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1797297544;
+	b=af8+ZQwwHC8NfVh9Oey+cUi2PHFJv1l707cYZ/fyoLuwaXzsNMRqp5tvPxEA7lEuQ7tHcv
+	pQ6ug+HtKcAdUvaNhSQgRY00EQvmSgF0Ezq15RiDqCLM+Lgr/3LFLkNVyc8vIvHBfikGqJ
+	ADAyt5KqEqhZuDgh01xYRU0pjAyabWo=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1797297544;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=0yvQ4ii0JbKRwIoa1sizdYCGQxz4bNOtQOxIYc6ntGo=;
-	b=5eOWHBOJbkMtkxTW+1TJuIo9neWwoQh1DW1e0lWj31KDogaFKw0H+b9wQaxwA7oP/5YHlZ
-	nZbp0esBc4jdj3e2AQWfBIuKAZaP/sGKg4jLeDLz72XKNgLzpENEAhrvjUcTVbbI2e9off
-	rXRVukcTgXoQnoMSUPo3X03zGrR23eM=
-ARC-Authentication-Results: i=1;
-	imf05.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="X6/vCBlx";
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf05.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 4D42F4042C;
-	Tue, 15 Dec 2026 01:16:49 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C848B1F00936;
-	Tue, 15 Dec 2026 01:16:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797297409;
-	bh=0yvQ4ii0JbKRwIoa1sizdYCGQxz4bNOtQOxIYc6ntGo=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=X6/vCBlxQ62BndjlesusXyDhCJQAPTs9IWhcKApO4Pw/OkVtYZo7TCyHxqDkwacJd
-	 MHX3EvYs1CTF1XFE1VyFbwCZNdahcbyHqsvi/tm9b/Clewq7KJwmg7pITV+0ngbupv
-	 oJBwgXfgplZQXLhwmbyfhVCcoO2O577HeawzhBb9EcfIIGF65FofmySL8GPfp4pWxG
-	 iO8TEXn1FBYINtImUPZUDGNkBjgKbS3SMo0ErJy4bC3Vj8dz7Wh6yZ9/qOmV15C+V9
-	 Fhn+uQtS5GsfBbfVzTmL0B1//BNNn2Xb3MKtV/HYS7kGC+GJ4rFXkLAFpDA349lALr
-	 SV/mSOb5HSynQ==
-From: SJ Park <sj@kernel.org>
-To: sashiko-bot@kernel.org
-Cc: SJ Park <sj@kernel.org>,
-	"Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
-	"Sasha Levin" <sashal@kernel.org>,
-	"Liam R. Howlett" <Liam.Howlett@oracle.com>,
-	"Andrew Morton" <akpm@linux-foundation.org>,
-	"Lorenzo Stoakes" <lorenzo.stoakes@oracle.com>,
-	"Shakeel Butt" <shakeel.butt@linux.dev>,
-	"Suren Baghdasaryan" <surenb@google.com>,
-	"Vlastimil Babka" <vbabka@suse.cz>,
-	linux-mm@kvack.org
-Subject: Re: [PATCH 6.18.y v2] mm/internal: define mmdrop_async() out of CONFIG_MMU guard
-Date: Mon, 14 Dec 2026 17:16:40 -0800
-Message-ID: <20261215011641.85958-1-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <sashiko-outbox-269518@kernel.org>
-References: 
+	 content-type:content-type:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=+8U6do2vAh27FuRgM2u/Uj4Y5ldYW4R7+sbDp4dZ6Rs=;
+	b=Cs7CgEX+maAor0iuBFaGXf00PjJ3ph3Rk2cmun20oOJeVnRIvDiNjne8kyuilmPWsjfzpA
+	2WPCf4O+OSYrvrCAjT/cODbhBQyZ0p16czYJeOAIlwIdKW9XTpO7oCxZVwc29ssoKlrP61
+	7OCfy6PNT/7gGZiYN0etDLZnP+g7pWk=
+ARC-Authentication-Results: i=2;
+	imf06.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=WBNjwkcF;
+	spf=pass (imf06.hostedemail.com: domain of shoshitotitigonmami@gmail.com designates 74.125.224.46 as permitted sender) smtp.mailfrom=shoshitotitigonmami@gmail.com;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-yx1-f46.google.com with SMTP id 956f58d0204a3-67dabd38cdfso269825d50.2
+        for <linux-mm@kvack.org>; Mon, 14 Dec 2026 17:19:04 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797297543; cv=none;
+        d=google.com; s=arc-20260327;
+        b=G9GshAyLbeLEwqSTuYNB2eEiVMG7ChcfrgRh+lUx1c4gpggbRwBYl+V3bEQvHq6lq+
+         wZVycs1NoW3boGhf0OtHZO8Rq1Ulq/Zs1CYSfbSvK/mwrj70X37MUeXtiq7is9ghBPA+
+         DtxuauYyqiSeVHhevSd6yjeQ9SIn3CnjxW9wgZ+Texu5smAx65M7PI/gd1dFOjH7Gp5/
+         b0vXtbVQbhLrKORPBCnA2K2OJlIANv5apdl5A7SBpIO3Tw5mIbvWaYi3AOK1IpMZF1bt
+         2g1M5CDqzcWKNI3yp81awAC8ZjVgAScxRQjLtM7cd/Kx74Bgz1FYte68oIfrLcm+o3qK
+         7HFA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=+8U6do2vAh27FuRgM2u/Uj4Y5ldYW4R7+sbDp4dZ6Rs=;
+        fh=yrzUbBgjjWDjh9Ia0JZdC7HPJdjC7Z6m7ClpJMVdaeA=;
+        b=bzgpZkPf3EyVwoKSKDUmO7imo5KMDEKLh7rtJJwl2VEgqU8wU+N49s04OTWko+u8a6
+         aJ5FHXNAPETozeYFvbMAPLvxNdm93oYvsGbEVOSVnh5YYznmMRcaR2lnz8hphEF74n1F
+         5omPnayvtMdxj5uCb4yMjrELIkcrLMS+Pux4VvreWUIrJx6XHlAp3hm41J8Seqv8A3eE
+         aw3d+qLVjQU/cH+Hmoz8l6mQumi2phPZkFlsJuMXhxJI4xgf7hVw9AgpS5aH2BaWP9FL
+         vKS2GfmtL0JSyP2KV6oGhuPfB7M/mCUVfFTPi3Zk8esXgSezh61ENXqZNMGeb57OkKG6
+         ULpA==;
+        darn=kvack.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797297543; x=1797902343; darn=kvack.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+8U6do2vAh27FuRgM2u/Uj4Y5ldYW4R7+sbDp4dZ6Rs=;
+        b=WBNjwkcFGJksNZZCG0mxb7sMdfr6RTx9w7xWg/2096Txp9Bk5QpEbIkEj3pAo7PxP1
+         /USoIG0dM49s4I8xJuFfh7Ugtr6gxfVsO3HpNS9keYNOf7cC63XTcRrzUi1R9bl1/Fz8
+         HHHT7i2WMftjs9vwKKJ2NVBSBWhr6ztjNevw15JXXzmFVLhDPOX105r7HuPGJghg8uco
+         GE37y/fK2+yxEfnHFCc8PzVS/YA2aqqbEqC8mQAdpNB8z1+CUZq81jmsBvbL+cfjmCus
+         LiGWx6Yg+6R3AFJNs1luwWJeytl8GTHOfmZGgADQh2AiVey5uEwood7x+izJSg0EUG+a
+         2M+A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797297543; x=1797902343;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=+8U6do2vAh27FuRgM2u/Uj4Y5ldYW4R7+sbDp4dZ6Rs=;
+        b=JihKaYa9OvO7f2kuWEJxvwc8ZU9LfrKJ4DWu0EIpnHXZAMw3Lz/ncBPkOKtQ5Y4vsp
+         zu5xEef6v0S3u+65BD2qX1yvLRFRV0q48mfsJZtGVQJffNFVwu4TiM7S/cxDB4846/eq
+         KakROIPCoyk/dtdWbUNh7BxWxOz7luyzrtDmPr+kYT7vXY3wLv4VrAJtv4z3gtGB57Di
+         u5T5NmgPiosP5op7IoExqVrHF/MvUxXUj7XxgprLuoUv1d/qTKHX0n8TxnrdbdGWyrwK
+         32Ed43o2aqlCuFXixT4S8SWCz8v7z75kAQkGANRQmlwlxH8oHaQfiID+qjzL+9+WHfLn
+         b0PQ==
+X-Forwarded-Encrypted: i=1; AL+hErFYiMZT9xRAKJCN5b3HkqR6T85++Q2uFnPdt1DxSMoSftJYpw30xkxQyIvGO0Fa+NiUfVdk0DfR9g==@kvack.org
+X-Gm-Message-State: AB4q+uFk2C5UT3Q8bGs1w/sCGQDnktmehN4crptNUtMJW1JdjNAAiYWS
+	Y1RDBKG4Wx7CXmJALrJ+9MUV36X4oFqasj0P5m8hOEnYn5XvGOoNVjs3AXkm5sM/s3nhxqIKeTw
+	RC68pkz80Ub/4/Xzlvenfg0HQph6kfjEdUjrrK5A=
+X-Gm-Gg: AZFdTZfXsdlHlm6gzBh3VECc5ECw5shcJRoA9m9j+BD3MDRjhA0w1hGm3lPSjQx+Oh0
+	SEcsiXkQQSP9TYm2wXlLrMuKfRanm5vbyyHd6wdWuMkfvHlNo4j4qUbNTJsk4CSt+e+T4Hd6d6A
+	QM+tjAs4ATBfn3EQU228uA0Ukxz2OHwaUPYkbsercu32quiMWcrgC1hFoenvy5shFJ+t94e9lJx
+	b9mEtQKaY3mfEzS2xDDgY+NAiVSapY5cO3r/Ue38w51rdJ2On4X200BksL2L4L7uDwtWVBTKPC2
+	BxGkcNXfAOaMKQzNk8of3NmMwTOuffJoQz/0Fkjujb+1vMM9/usGDgfUHjL5/572iblczgc2mDz
+	nor86aSNGpgEA5M7soWBbd5VhJEFGUHC4NXWJQyOTbNqQlQ7IxwL4zaMoRt+AjhnHTG6H2Gw=
+X-Received: by 2002:a05:690e:400a:b0:67b:fe86:5d5e with SMTP id
+ 956f58d0204a3-68094422c63mr303938d50.89.1797297543458; Mon, 14 Dec 2026
+ 17:19:03 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Stat-Signature: rtdn4um5yerg4rnkp9rc5tjnwqp5fzsi
-X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+From: shoshitotitigon mami <shoshitotitigonmami@gmail.com>
+Date: Mon, 14 Dec 2026 22:18:51 -0300
+X-Gm-Features: Aa3M54rEQrb-VCP5RvShGkZsv5Enjldc8SwiVDnY0v29y4xhDojQWlaFzhwAqZQ
+Message-ID: <CAHqYfx+cVa3aCougAnDDdU3nX34q7eCfzEuogYhNGd3WEwkP1g@mail.gmail.com>
+Subject: Question about reviewing a ZRAM selftests improvement
+To: minchan@kernel.org
+Cc: senozhatsky@chromium.org, linux-mm@kvack.org, linux-block@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 X-Rspam-User:
-X-Rspamd-Queue-Id: C7A16100011
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1797297410-447810
-X-HE-Meta: U2FsdGVkX1+k0N02ikF/j89i6J0/T14tA40dBbHrkxHWkOUirwl4umUtHGq+zmsGODyLClJvQN5yT6/DqYfybaCVA7RWD70r4bVUiI67VgQBvkSeF7yHIJgS8byys8tXIIacqPHOw8tkXx4uBqCwVFMfPuJo64wmwMSFPAP9egLS6OtuTcjLDDyxzleNWFNCxncYJtTFQg3N4S5ZN568liob1gJcS684Wz0DfvU9F3X/6t7qmc8vahcc8tzID6Fv5gaaOyT3zf+UMqcMT3jAf5sVP5Zm/knFO+xWjvOW5YayJpAhdUDanMx5PJ8Ukc5SStlgxO3AQC1BXyAbuMkKYKCFHnqXKQBJ6NPup7sJY2cHjKFDIo4jc7owPdfGDufEHQMLGpfow+sFtDZ120gNorgCIy7TFLwXrCjYlPmVdwWjn9Hy8fU9BjvqCK+JQ8f1PxLHckQvbzka9H14OcI5CURYf7f5CKNXc80OjLGaRe2Gusu7szcQaOBixejN5YZkVNp/XlWco2E5QoB3NWDs5nFqM2MQVR79IlbtghNRBZ2D3kpQQbmBh5NrWyA8SmQzQn0IBC0zqsFdXqlCoNhBWzlB92yC0XeBS5gqxqdA2T3OmibiEzlTFS6AGri4uld+lOYxqayVeN69sjAFgXNv2Nu3AV3Ges3EY+E+193Wnp6MDmdR6QmuDNivntTSmgwENdWXINLjv6k17pPto6PWOiNwB/XjNthjBLPnVi10HgLcj7PTbRUI+h3TmUSjkF61dglkH4H3BdbAOFObv+3PtGAV4wLJ6l1xy7G5mNW+7Hzg41S22zM4A+DfeWTvrSf0t1Os6SwC7pCOcmPj2zaI7Yak/rjzq0BHBwUvVERMBkGg+GL0tvzJHpmotZnf397QboiLFbTmS+mfRJPSEGHm50GPVqIXytpUjQxzRPa9LFUuJIGqCbggkZp1Fp3eov6We7KsUroZD4U8MTAjYTW
- 7PfHW412
- oBrWwfKBLRfp+p8FMsCS1FZrGNnRkwhYHS50ksNA3bKETDpnoJLf2dX5LKjGHizk5/spFh6vwjj0qKTrDDySbEBjVMr9NUHwUJz2wLx331Y9EHVVfR+5fsQxc4QEgPYdhNTVMyiYgBtNB9BbbKPZp1giM98iogTMIlNDBBP4raS3ShgSxC7sRtYwZ/9XxXXaDgx6YiCT/zBxeliqS5CAPfy1a4l4iKetVTcVVxfirYu1h7yDqdrkj638xP9gFgvXo3Bqi0SX/08EmtezcxMIdwvaD6SBdTGrknhlVgEOuqlXYtT3vlN3JWHRYfaRKOU2VT8iNzwMdqqFHOVZPBxixxOrcsDyzc/unbT5PXjaB74LV/s5ZsYwaBrZdBuMMsZ+4g3S7ETXGiYs5SfPBy2aLC5pl19SE9+CQuwRovceUcvNJpSxHiXSC7/bo82qW5/STuG4A98xnR29Bl/bzJnk5abc3ua0HKTBxqX8DbTvhyQjHwTSwmiUloGEtutkT22zCC+EpErH2GvsDSKTomZmJbznOolIWuYJu5rj5qfg5DNs9LvVaxDFSOerncxa3HZrSLYkZ1n+FEirBmhHLoneO4+rQlDV0PaXldhWz
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 71A3218000B
+X-Stat-Signature: 7147arxnhap6ab8h4za7djwyfn3az3ed
+X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1797297544-136825
+X-HE-Meta: U2FsdGVkX19X58lREgp7RSvrhWHvTDo+/Wwr2kb02Y1lvizxsgaTRLpOEJJc0YHgTttMk5vF1rY/b2ag4aW5+jOMxb6EZitjf0ls9AFLBU5rAaSTJXViDg5C57dwhX5qOGlMGrl3jASqB1vQPQhvQQd0H0vw/nqACCiLPgENirqOAyM4/PaBf9/frrhf6eCgVcUF5TW/7LsB9EH7V7+tnjlfKyFL6ygd6tf94SEydaAsxwPh+7ewHTF+VCd5ldp0Yd/+KTpRAy4LLIbWyxz5rUco9hcS65ds3+xq19PCzZ157Hq6Z2NBs6Lj1SP+t0P6OrFtAaoQzafKHlxGlQM3qV11IMtRWiaOlEsl8All6apPDDw0ZbXl0PsC+ej3RcRO4d2A+LWJ7eiWH18Q7SISbg82NO4Ke+A1QJ3vQTqObip7Xw32UIxbyf2hllBbyCwSY2UuJW/vPr9dRuCd91EPEP7lfzg/XWM9gz7onB44PPxOHEkyVQKh8vvT+UtfUZIlxx0YzsAxwUjmkrX3SoIHclG387La8/DxwKn/97g4paPLBnEV+dFzonocwM8zVGsZe64rnK3Eb3rGqCkaqcqDcij7OeGJp+xm7IxVnT62OgP2qLWgQkgno5Y067lfcMHHVBSWsuToHwB43rrfM28cPD+fb4kVHyBaqJ1IHRYzgvD3n5GHl0sg5jr/jS2tY1aezcQPr9vDCZQfA+G+rzdFcwBuvzC/pbiVaPNYsKWAB/037jsM9NcPzoro4fhXtTfaET1pi8ztCJMX51PlmNrvjEwYOWhsWibriQMQ3k/EpE1JUGi1IlfnRukyhKH3X/pRpwF1UM5TgLVCWtr3es0mjzZ1BiAMzQnCE4Ynb/bPqsHqKX4Ok+Et/nIltO9S97DsQehr7qIwI4UuluTMlbONePNVL1XjmucqPHVVh0IOWjK/cbbM9a7V/vEEUXO2PziCXqFY5C//3DPV/63NvnR
+ 5Zrba/se
+ Z6CnAJu+HEb/KKzVRN4vfi4QYMJ2l4QNi8mE+wy3a3dbJ1oaIrCiaopjajMvoNzRjo/0gM+M7VaSmhlYXBdn/u0tBdmPqcgcz2hSZIt9lrJtvah2AU7dijGMTLk4MVqzIFmQVWQCljbL+w18JXkxHefd3e6WWIw6SwAJTTNOfPI1QUdNckwt7RClKoF21v2vUEQ3cSwUjXtI0pdkYCdotcJsjxOR2y4IyqfTPK1TjJSB4wA2XU0Afe+0853rZZIZ5FntGXMcGSMV4wEqOatYQoiJhmw3ffBUfw/0awUJ/N2IS3X0zUh4PCqS+tvqhSzREfn70DUjwadZ0fxOddihNqJ+/8u1vFyWPgPwBG187jFQ716tqtlXbHqA7t9PjV2dAOCuHNYAkSoy6my4n0pc9n08P7VAX/acg+aNni8baheIa/twx2OYm1Ck4R4NA+AAcytKK7+EVU7N9a1UzfX5AEeO+DHtb00QFTl8J2/WChlZMuVwKFdm5xphWLcGcdKb3hdk2w75z8Vy6WlLHrmW4V98EDshwcO3t7ffNhAVIXvnZIOjeCTvS0LKgepyyooGJwIxN8yDJm27BcvdEjYIgVOwJtjoDbMLwGTtZOn0aHaRralrfEY/B9fJ7ysOAmqtnwhPWC5KvLsJKt6G2RWII9gTK1A==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -103,78 +134,22 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 14 Dec 2026 22:01:59 +0000 sashiko-bot@kernel.org wrote:
+Hello,
 
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Low] mm: missing Fixes trailer for commit 05ba2b7861c2
-> - [Low] mm: unnecessary CONFIG_MMU ifdef split around mmdrop_async()
-> --
-> 
-> commit e2fd07d69bc19566607b4cba606e9038703d3894
-> Author: SJ Park <sj@kernel.org>
-> 
-> > mm/internal: define mmdrop_async() out of CONFIG_MMU guard
-> >
-> > Commit 05ba2b7861c2 ("mm/vma: drop mm asynchronously in
-> > vma_start_read()") on linux-stable-rc.git fails build when CONFIG_MMU is
-> > unset, like below:
-> >
-> >     kernel/fork.o: In function `__put_task_struct':
-> >     fork.c:(.text+0x7e2): undefined reference to `mmdrop_async'
-> >
-> > Fix by putting the definition out of the CONFIG_MMU ifdef scope.
-> >
-> > Signed-off-by: SJ Park <sj@kernel.org>
-> 
-> [Severity: Low]
-> This fixes a build failure introduced by 05ba2b7861c2 ("mm/vma: drop mm
-> asynchronously in vma_start_read()").  Should this include:
-> 
->   Fixes: 05ba2b7861c2 ("mm/vma: drop mm asynchronously in vma_start_read()")
-> 
-> or, if targeting mainline:
-> 
->   Fixes: 44926897b6c2 ("mm/vma: drop mm asynchronously in vma_start_read()")
-> 
-> > diff --git a/mm/mmap_lock.c b/mm/mmap_lock.c
-> > index 2b2ea9507a63e..347380a2f835e 100644
-> > --- a/mm/mmap_lock.c
-> > +++ b/mm/mmap_lock.c
-> > @@ -454,6 +454,7 @@ void __mm_reset_vma_seqcounts(struct mm_struct *mm)
-> >  EXPORT_SYMBOL(__mm_reset_vma_seqcounts);
-> >  #endif /* CONFIG_PER_VMA_LOCK */
-> >  
-> > +#endif /* CONFIG_MMU */
-> >  static void mmdrop_async_fn(struct work_struct *work)
-> >  {
-> >  	struct mm_struct *mm;
-> > @@ -469,6 +470,7 @@ void mmdrop_async(struct mm_struct *mm)
-> >  		schedule_work(&mm->async_put_work);
-> >  	}
-> >  }
-> > +#ifdef CONFIG_MMU
-> >  
-> >  #ifdef CONFIG_LOCK_MM_AND_FIND_VMA
-> >  #include <linux/extable.h>
-> 
-> [Severity: Low]
-> Instead of splitting the single CONFIG_MMU block in mm/mmap_lock.c into
-> two #ifdef CONFIG_MMU sections, would it be cleaner to move
-> mmdrop_async_fn() and mmdrop_async() completely outside the #ifdef
-> CONFIG_MMU guard (for example, right after #endif /* CONFIG_TRACING */
-> or at the end of the file)?
+I'm a new contributor working on the Linux kernel ZRAM selftests.
 
-For stable-only additional patches, the above two points can be ignored in my
-opinion.
+I've prepared an improvement to
+tools/testing/selftests/zram/zram_lib.sh, focused on preserving device
+state when cleanup operations fail.
 
-> 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261213220142.7760-1-sj@kernel.org?part=1
-> 
-> 
+I noticed there hasn't been much recent activity around this area, and
+I'd like to know whether someone is currently reviewing ZRAM selftests
+changes.
 
+Could you point me to the appropriate maintainer or reviewer?
 
-Thanks,
-SJ
+Thank you for your time.
+
+Best regards,
+Ciberspar
 
