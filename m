@@ -1,182 +1,169 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7F5CD606A31D
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 22:50:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7F564606A31D
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 23:08:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=P+Y56zJc
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=G9f74xRU
 Received: by kanga.kvack.org (Postfix)
-	id AEB186B05B2; Tue, 15 Dec 2026 17:50:51 -0500 (EST)
+	id 1C4CF6B05B1; Tue, 15 Dec 2026 18:08:51 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A9C176B05B3; Tue, 15 Dec 2026 17:50:51 -0500 (EST)
+	id 175346B05B3; Tue, 15 Dec 2026 18:08:51 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 963786B05B4; Tue, 15 Dec 2026 17:50:51 -0500 (EST)
+	id 03C506B05B4; Tue, 15 Dec 2026 18:08:50 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 4C2AE6B05B2
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 17:50:51 -0500 (EST)
-Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id C7C7780896
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 22:50:50 +0000 (UTC)
-X-FDA: 85547713860.28.461BC74
-Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazon11010052.outbound.protection.outlook.com [52.101.85.52])
-	by imf13.hostedemail.com (Postfix) with ESMTP id 9AEB62000D
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 22:50:47 +0000 (UTC)
-Authentication-Results: imf13.hostedemail.com;
-	dkim=pass header.d=nvidia.com header.s=selector2 header.b=P+Y56zJc;
-	dmarc=pass (policy=reject) header.from=nvidia.com;
-	spf=pass (imf13.hostedemail.com: domain of fenghuay@nvidia.com designates 52.101.85.52 as permitted sender) smtp.mailfrom=fenghuay@nvidia.com;
-	arc=pass ("microsoft.com:s=arcselector10001:i=1")
+	by kanga.kvack.org (Postfix) with ESMTP id C3FFE6B05B1
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 18:08:50 -0500 (EST)
+Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 9383214081A
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 23:08:48 +0000 (UTC)
+X-FDA: 85547759136.04.C47E17E
+Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013012.outbound.protection.outlook.com [40.107.201.12])
+	by imf22.hostedemail.com (Postfix) with ESMTP id B9D7AC0008
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 23:08:45 +0000 (UTC)
+Authentication-Results: imf22.hostedemail.com;
+	dkim=pass header.d=nvidia.com header.s=selector2 header.b=G9f74xRU;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1");
+	spf=pass (imf22.hostedemail.com: domain of apopple@nvidia.com designates 40.107.201.12 as permitted sender) smtp.mailfrom=apopple@nvidia.com;
+	dmarc=pass (policy=reject) header.from=nvidia.com
 ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1797375048;
-	b=3pwN5vUYtkQgHFDhYcafdnWgOV/nPbR8Jm/bNzPh9/J/XAHECSfXJGTMhblTTAzeqrmUwV
-	xOf9gNLRXBN4xqXCgcUV5XkaZ9ypSSmh285cDmU2IGKDn8SNBlbB4OC42emnS0A5FiKQSZ
-	b8U3deqxJH2fKdGKIeINfrz3rKQHVZE=
+	t=1797376126;
+	b=MVxeTMk7N/4L/4FHRZIGnOwd4tCw/3zs0Wnx9k99176ddjKwAH5w/gdbJALkwc3AX3otqv
+	fxoADn9V4FnZdiMw8FOQEiGADF3gmrq1MNC//XysmRq6SQB4idt4VcyEM9CEWwh5+bejpx
+	1jkN12XUlAeVnlcM+jnXZhx9rhKUYc8=
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797375048;
+	s=arc-20220608; t=1797376126;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=1GZubH9CFFsDNGmtcTbmV3YqxRolVGQUOvjQa0dPM4s=;
-	b=EgXaG5bCnbml2VfloT6aLVurBMoTb31Rw7FulLAOoGPKBujNXjGrA8yq20NYThQ+XPc76g
-	zkiJD4ayvaF+R1GogKODfFN8QWSzzDiQv4D1+KSx1HRXM92g5DIhcZT64M1+gf5yd6KCdH
-	G5F/Q0/fp8oSLNni3EiArrLGPHZwN9U=
+	bh=pV+xWuVCpRtBbvPlsCOuq3CW/cRolY4shrHPxvM0uKc=;
+	b=C2ii9DBI8KXTG6Qz7nuq6vMG1JQ5Jb5sqk1X0X5I33zl6JMLMC13j4DoXeqOC+CyZfWiek
+	zGTeHEz/6mG+4E6AbpYNwwcZWVlkDz6n7dDVErPpVCXgQzgsM/rg7VBeZQpX44yfeBe1+I
+	ftB1j5Ll3SwaHsB9vjcBhY6wec/7y4E=
 ARC-Authentication-Results: i=2;
-	imf13.hostedemail.com;
-	dkim=pass header.d=nvidia.com header.s=selector2 header.b=P+Y56zJc;
-	dmarc=pass (policy=reject) header.from=nvidia.com;
-	spf=pass (imf13.hostedemail.com: domain of fenghuay@nvidia.com designates 52.101.85.52 as permitted sender) smtp.mailfrom=fenghuay@nvidia.com;
-	arc=pass ("microsoft.com:s=arcselector10001:i=1")
+	imf22.hostedemail.com;
+	dkim=pass header.d=nvidia.com header.s=selector2 header.b=G9f74xRU;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1");
+	spf=pass (imf22.hostedemail.com: domain of apopple@nvidia.com designates 40.107.201.12 as permitted sender) smtp.mailfrom=apopple@nvidia.com;
+	dmarc=pass (policy=reject) header.from=nvidia.com
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=GRg01yI7lMJV+yn+vTkoC+S4p+N9UxfDDXqCPpAqA+hZOZCA3KCd2lbXO8NdszeG8778Qa3Iouzr1z4KnPpUXHjk5w4meG5LL9hBXmhC6g409yS22NyyhsTIFIdc5bQixzR3eaj1ETbvzucTH/qYXW1rDisoEiQtW1mCHh5bJOjDFPVujU3sm00e5ko6C6c1S1TsbZ6LquR38NnVqE+MejtwnJIZvNpF+nliiZvQvMo7ECeXdV/zy9Ew6CgyWQ6LxQ6mQBdDZBk1YHjjGp6UnTUHYoHt6zdBhEdW8Wp86MkgVpxCfxuQcqOb5FGhZOdV4KQ6ANE5eCgw7vT0UBnSgQ==
+ b=SJ/yOdl0l32B+hwNRQ3UFKiM4dr0XnFUHG4ebPTWjhbtaLlMM+1V5MlXJKXF7Rj+BCUYMmJSVq2vUGaAdbXTbQqYlGIKgTJrs7gy7U29myF7uXKMaAP0gQ8C/wQH8v0mxi5HVZKCYnwtLdIprF+h8ysizXwJUeoD2eGVyaO0u7LxmHY9jzW4BHAdzu00RzET2TD6uFWS+3tV2n2K2eprxrbbOw55Y2Jq9JtOpKLnvi2HwIBR6lB0IfuQUOWEmbXU/09ATCmIIsr0ayCbvT4ClVj63uMx3oA5nEgZeXh7S/itWyoZYes/+Ouashh0bwHI8q9VRmN1gflZz/7LvFWDfA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=1GZubH9CFFsDNGmtcTbmV3YqxRolVGQUOvjQa0dPM4s=;
- b=BMJLxO4ycV2e04JWpWMAJHIeB/BP9Vt++KWZlkHvCuPsrIXwCEcKv5M2zSyz32w85uslHe+7cqxrNs57pRWiN73KRy1rt53pejVEZSCfouFDTt8FJtR+8edxIjRcewX8jt1uG0OO0eY46hk1n+MDkRG8lo3l50Di82PJZwWWVYLXLXMV0QZgm6eRv41w7iTfky1pgrRJzGRtDa2MWX0KPImC552vUtVppw5t+HF56yGCneBTQbobrwfpoo/qxN4Ag48GzhRHgo4Klqp11qu6cHkAcmQQZ0hwV+VzGmwdbYI/kznIp+A3neAP/bXzFhCvdK+fC78ehHgtBP13kwgAKg==
+ bh=pV+xWuVCpRtBbvPlsCOuq3CW/cRolY4shrHPxvM0uKc=;
+ b=ObSI3SvCVuCMBInOaJ3TePHqU0Jxafd/qZ+xaht8XepMwllP3dBdda24zNWVr87j5QQjAEe84keC/n9X9tyhvnChpKOIIoYFFJSZX8RMle66E8xtHxNKfe5+MvnOK95iwshTITvrg6l2dVwaGh3an16cbZknqHNtkktiwQMfmnDM5MyzA0yz38qKaDudqm9F7O0cDDxgytwrvLv5+M7WlxUh1hLQ32MaTmoKemL3ChSWYTrpndEmYg1rTrW0pKW4Oz3Ra+T9jtqYspneQ7v7hwgV2gdFwqiXEV3sMF+UAS0wPX3OSJYc+wDiF1KdpZ+EWUNlv5QcbjBIpW4q4gtqYw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
  dkim=pass header.d=nvidia.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=1GZubH9CFFsDNGmtcTbmV3YqxRolVGQUOvjQa0dPM4s=;
- b=P+Y56zJcz013CaLJMQ5FQ/t3Qh7+n3JAIZD9prmYxBXQRcCzasmxBBtYXI8QNsUJbHXIjrel6DGE2Kx8o4Kh1t3feMVq1JVetIaPwOQNMKj4GQQ5/m/Djl6YcKmbuv9wqHzyKWxxYS8IHjIMZCT+aGX+1Z0bwNSOuIsNbGtxlG8aQNz6nsuLmLBnQRxKes4HY2R9wGXPtcBz+ig4UQcG+HlhrCbrcxOTY96awYhtrT2SQPNM3NwSR2WoC7pXQAzMUQd9sdZSPRA3GrXF6sYfz0Wd0fsKOGkRxMwru3HjZgecVSijbcHCzk9kaOOMHeHPd1Y9rMdqlU1+lJq3o1VQPQ==
-Received: from DS4PR12MB033229.namprd12.prod.outlook.com (2603:10b6:8:50c::24)
- by IA1PR12MB9064.namprd12.prod.outlook.com (2603:10b6:208:3a8::19) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.10; Tue, 15 Dec
- 2026 22:50:35 +0000
-Received: from DS4PR12MB033229.namprd12.prod.outlook.com
- ([fe80::d666:2f16:7d21:b7f0]) by DS4PR12MB033229.namprd12.prod.outlook.com
- ([fe80::d666:2f16:7d21:b7f0%4]) with mapi id 15.21.0731.005; Tue, 15 Dec 2026
- 22:50:35 +0000
-Message-ID: <34c2d296-3367-46ad-956d-03000bf03a96@nvidia.com>
-Date: Tue, 15 Dec 2026 14:50:33 -0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 2/4] fork,arm,x86,fs/resctrl: Fix stale resource group
- assignment vs copy_process()
-To: Reinette Chatre <reinette.chatre@intel.com>, kees@kernel.org,
- mingo@redhat.com, peterz@infradead.org, juri.lelli@redhat.com,
- vincent.guittot@linaro.org, dietmar.eggemann@arm.com, rostedt@goodmis.org,
- bsegall@google.com, mgorman@suse.de, vschneid@redhat.com,
- kprateek.nayak@amd.com, david@kernel.org, ljs@kernel.org,
- liam@infradead.org, vbabka@kernel.org, rppt@kernel.org, surenb@google.com,
- mhocko@suse.com, tony.luck@intel.com, ben.horgan@arm.com, bp@alien8.de,
- tglx@linutronix.de, dave.hansen@linux.intel.com, Dave.Martin@arm.com,
- james.morse@arm.com, babu.moger@amd.com, fustini@kernel.org,
- jedrzej.wasiukiewicz@intel.com
-Cc: peternewman@google.com, yu.c.chen@intel.com, x86@kernel.org,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org, patches@lists.linux.dev
-References: <cover.1796411500.git.reinette.chatre@intel.com>
- <a157cbf2e2db3ef6a1d81e99395845b4c96681b7.1796411500.git.reinette.chatre@intel.com>
-Content-Language: en-US
-From: Fenghua Yu <fenghuay@nvidia.com>
-In-Reply-To: <a157cbf2e2db3ef6a1d81e99395845b4c96681b7.1796411500.git.reinette.chatre@intel.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: SJ0PR13CA0079.namprd13.prod.outlook.com
- (2603:10b6:a03:2c4::24) To DS4PR12MB033229.namprd12.prod.outlook.com
- (2603:10b6:8:50c::24)
+ bh=pV+xWuVCpRtBbvPlsCOuq3CW/cRolY4shrHPxvM0uKc=;
+ b=G9f74xRUjFxibvsRof2iBryORdSEaAGP5XJG50MFi/Kcvvrgle8i9oPqqWZRBPy7MFhsSO8lbCOazEzwwTym9MyYqQ7+q85jBVT97tji3plpBhxAUDQG33VVeYdfOMc91BI+XLDgQBtjjG9K4FnLtQErI/uo3xqAVncPCuv8jCb+5Dn433Wc6Cnr1oJL0hVOm05cDfhkJOLKB7osMa1YokZeKDZUCc47+gDTnrKdSyoV2Uk0H+loG6XslndA856nlnMoqHr1oSfsYdxBANlomFajzlNX2zJnTVhWYumwdJYgt0jPq/3JoP8Pl9x/TNT5Wbvh9mLn2A1lBGsNr4sW/Q==
+Received: from SA3PR12MB598757.namprd12.prod.outlook.com
+ (2603:10b6:806:52d::14) by SA3PR12MB9160.namprd12.prod.outlook.com
+ (2603:10b6:806:399::9) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Tue, 15 Dec
+ 2026 23:08:37 +0000
+Received: from SA3PR12MB598757.namprd12.prod.outlook.com
+ ([fe80::e206:100:5946:a777]) by SA3PR12MB598757.namprd12.prod.outlook.com
+ ([fe80::e206:100:5946:a777%4]) with mapi id 15.21.0709.015; Tue, 15 Dec 2026
+ 23:08:37 +0000
+Date: Wed, 16 Dec 2026 10:08:32 +1100
+From: Alistair Popple <apopple@nvidia.com>
+To: "Gregory Price (Meta)" <gourry@gourry.net>
+Cc: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand <david@kernel.org>, 
+	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Suren Baghdasaryan <surenb@google.com>, Shakeel Butt <shakeel.butt@linux.dev>, 
+	Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
+	"Matthew Wilcox (Oracle)" <willy@infradead.org>, Hugh Dickins <hughd@google.com>, 
+	=?utf-8?B?SsOpcsO0bWU=?= Glisse <jglisse@redhat.com>, Felix Kuehling <Felix.Kuehling@amd.com>, 
+	Alex Sierra <alex.sierra@amd.com>, SJ Park <sj@kernel.org>, Chris Mason <mason@kernel.org>, 
+	Josef Bacik <josef@toxicpanda.com>, linux-mm@kvack.org, linux-doc@vger.kernel.org
+Subject: Re: [PATCH 2/4] mm/mlock: don't mlock ZONE_DEVICE folios
+Message-ID: <ayHG_6L-wsbC3LEi@nvdebian.thelocal>
+References: <20261215-some-more-ai-fixes-v1-0-e6449ef993cc@kernel.org>
+ <20261215-some-more-ai-fixes-v1-2-e6449ef993cc@kernel.org>
+ <179737044096.1830275.8311621630636361233.b4-reply@b4>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <179737044096.1830275.8311621630636361233.b4-reply@b4>
+X-ClientProxiedBy: SY5P282CA0093.AUSP282.PROD.OUTLOOK.COM
+ (2603:10c6:10:204::13) To SA3PR12MB598757.namprd12.prod.outlook.com
+ (2603:10b6:806:52d::14)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS4PR12MB033229:EE_|IA1PR12MB9064:EE_
-X-MS-Office365-Filtering-Correlation-Id: ca0cb2c7-08e3-4a55-a01b-08df5afdd4d8
+X-MS-TrafficTypeDiagnostic: SA3PR12MB598757:EE_|SA3PR12MB9160:EE_
+X-MS-Office365-Filtering-Correlation-Id: 15d97664-6ab6-4e21-5e0d-08df5b0059b0
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|23010399003|366016|7416014|376014|18002099003|22082099003|6133799003|921020|56012099006|3023799007|11063799006|4143699003|10067099003|261028144727099003|261102123227099003|261026140227099003|261026121527099003|261021121427099003|261022105027099003|261022075727099003|261009223027099003;
+	BCL:0;ARA:13230040|1800799024|23010399003|366016|376014|7416014|56012099006|11063799006|5023799004|4143699003|22082099003|18002099003|261022105027099003|261102123227099003|261026140227099003|261028144727099003|261026121527099003|261022075727099003|261021121427099003|261021123027099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	yS6idsIKm++2Ppbv+24ZRwomBNbVNYsLS6usgq3GFEFNTCOsPM7mGd56wg9sHdu1179qzdrzaYzSeJIdUFS+6idFONzQj8zY/FfKpYPLYfjG5TM12JrHoMoBZx35P5rE2fFHOIuz0h17cDl3bvSZv3/UFzY3+/DpWH10PnOMGmv+z81gyXP8spTapeMJFKFnTdMqgLjgiGQ/YfCc4GWyl+nXGREzst8YLIudCtzqDl7KYs+UNF6QUiij+qgmuOx+UppAqT2KWeCwkhMzM1nFDF31VIatKNJwXZPY4JJ7K668ybhIrabDRXf/Q0wAFm81EjVhxwtjgBZ44zhyEaJ2KNTBHAwPDqqBBVlFToLv+qKTOC6zkZzGAEbYbIvywOAJAgLz2kv7UBzyxmBs9oIUFkBZAuREh2Tb+XKsjQXgkziLW6dVkTtIpWT/QsRw2bjcFfA+ob/+IeTct67vzw5RM82ajbl3UZ1TPfezBLWGpoJfkljPw0kLoIR/YRpGav7C3ta6gOdQbfCUvpzdrDBose2Xqe2Mca5LRsQutUne4EDRG4JaR1R5jyUEoiPKDzN79NMxu2XgB300in790lLj8oWKsj7+6qVS0AzL43pIA3z9dSvrc6xZ0bmb7vDnFFvWe1/MXZ9TUtACcFNp5MF3V0+L9WvAAG0P8ffpjH9whLzEM6wcUW9tMDPvraK1L6JIrdf8sQlJreSD41dXS9BduA==
+	zu24j943G1M4EYbobWN0ts3TI6FPN+t1eZpYza/NvV5P2LTSUq0ePKJWBZOxxOC3nETr4xjsO4pt5vfZJfKEDukxQSDy1qz8mV92z6WpPUgMgtfuoT81fj3sbxi2frwp9YmpewiWmqKgZzuQyNsGtOPkf7IU8qLdQIVFFLxlAV3FlmZI1g4kMPB/wWDKLTAx5ntX2sfh4TiVltBQ6KhLggpa6MQr4JESh0NZIrvfMbHXy8ZmR77dxBrdJ9WBFk7c6nhMuHyT7WbuWTTiPgX0rn2l8qjm4mRYUDoM4no5rutK03nBX6p1S400V73fS+2onxNjfuHD8TOf5ScX8rzEergK7ti2BKVBD6DHxgJN7Fz9qwDq3RHDJyWeILaYvuA8KcHWqU+js0OS1w9zrW4O8+8wDd38s4k7vfUGKGAAzClH3/r+FgVMaps5QnroUIXBTie6IJO5KyQjaLZNANo9HqP95dZh/CGSoVxfNIVD8d6lLgen6gdMDGXiautLEr7lqAbGbFQCxOlO6v9wkhTE5yvrRmh75Xz7BO4AcGbYPmHFlHGqLRcTgWCISJi3Acvgez2BNQHhBc96A/3aw/FZLnnVcC4Jd6U4nH6Pv9anL0Dsuv+4mhalY2utif6noz93XMpWr6akJg8pYhdpIhrWOTELprYkPQ5NxjV4qbPcnCA=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS4PR12MB033229.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(7416014)(376014)(18002099003)(22082099003)(6133799003)(921020)(56012099006)(3023799007)(11063799006)(4143699003)(10067099003)(261028144727099003)(261102123227099003)(261026140227099003)(261026121527099003)(261021121427099003)(261022105027099003)(261022075727099003)(261009223027099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA3PR12MB598757.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(376014)(7416014)(56012099006)(11063799006)(5023799004)(4143699003)(22082099003)(18002099003)(261022105027099003)(261102123227099003)(261026140227099003)(261028144727099003)(261026121527099003)(261022075727099003)(261021121427099003)(261021123027099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?b3dZOWJ5VWxSNXN6SWVRWC9OcHhNU1BmQkVKWEtlb1dMVEVsUTd5c2dxbHJa?=
- =?utf-8?B?L01iK2s4UDdacTRiVDJvUHNlTEowZnpCTk50L284b3RVWU5HbUVkbXkweWFM?=
- =?utf-8?B?UlkwZXFpZTQvWTZXVXRhNDYxRGwxNVJpcTNnTjZBVEN2Sm9GV0d6OHB3K1Y5?=
- =?utf-8?B?MnZpZTBBSUx5REhoQmFWS3diTFc5NVN2ZzByZStIRy9sVXhuTlpvWStMSGxu?=
- =?utf-8?B?dm1SajV2M0t0bVBCbStmdE80VzZsKzA3blVwUi9yRkdNenYrUFVoREw3STJR?=
- =?utf-8?B?TTlNUnpnbVU4cWpYbUExeFJENEoxRE5HYmozS0graktGTVFOa01PNlFVcW1n?=
- =?utf-8?B?UE1WY3hzNVBWZlJqb2lIci9RZWVnc28yT2VpOWE5QzNIM2RTMHRYMHp1NFJ5?=
- =?utf-8?B?YVZaZVBjaXZtVUNqR2Uzc3drUU5OeUcwMmNXRVdsbXZXNFBtbVA0di9SUFFl?=
- =?utf-8?B?aEZaSXJIS2F1SUYxRzBGQ25BYlp1Rlhhd1NlQ1Fmc1hPeExqMm53bEY2Z05h?=
- =?utf-8?B?V3QySlR3Vk04QVdGZEdGQUNuSVVjMlEwRDNyTVFkYmtnMFA2aFpTdDVJMDhj?=
- =?utf-8?B?bzFlNG92ZVpoTTZJNEZVdUR2UStiUG1BVnVlQ3BybENRZzNCUVlPZ3RWZkxW?=
- =?utf-8?B?TGUzRUlSS091RU9ZOHNUTzVPblZ6VXdaWEw0dmVjMWdJSmxmaEl6QU0vZnpQ?=
- =?utf-8?B?UTA0R3UyVFJ2cWpVRkppY2dRWEsvVlJtZXczeWszY2tCZUJuWWtCU0tBVHNU?=
- =?utf-8?B?WjRab3JGbUNFOE9uRkNoZHhvakdsTUVsaWM1KytsMkp2VytBVmUzR055OHE0?=
- =?utf-8?B?cGxxbkUxckVQY1hCY1poUzg3Z2UzTjFaUmkzRUUzM0VkdVNkajU1alpzcEFL?=
- =?utf-8?B?KzR3bW1TNE5JS21MVjR3aVZaa0ZhdjdrazRLZVRZbUFJU0dXMCtyV09nWW1l?=
- =?utf-8?B?MTY3WFd5YzFvOGsvVGxyOGcxUkdTZjkwTkZuR1M0Q1J2bHZtYURKQk9TTEg4?=
- =?utf-8?B?OUVvdnExT1MxeGFIc0VrcGNLV2lRQjF5TCtKOG1LSmZCaVJGa0loNnhJdi9l?=
- =?utf-8?B?RDA1SmUvOFJLYmNUL1Z2d0hYb1FLS3BWcGVxaUt5SHF2RFRXQmk5b1Z0MWpl?=
- =?utf-8?B?YTNUYkcxcGJBNlZuOE44K3pmSHVkVHQ5U3YyazdKRG51QTZHTWUyL0ZIeGx0?=
- =?utf-8?B?a0FzcXdvUHI2ZURuZFVKTUJhTiszZU5DQUtvMG85K3RpMkxWZDUzLy80RUJO?=
- =?utf-8?B?NVd4RFlabVdEQjVBcWV0N2pvU0FyYmhabDFPYUZRVUk0WEtiZzhRQmZDOVFp?=
- =?utf-8?B?ekk1RkVYUk5TZWpLRDJhVWxvN1dKMUtDRGJIaDZqc0c0RVdjcEJHWEorbkp2?=
- =?utf-8?B?K1hWTjdqY3lteUVVdGQ1dDhTNFo1UDFYemhnQnBFRXRkTnNEb1NIRWlSZ1dL?=
- =?utf-8?B?bUVLUnBnci9GQ1BIb0FQOG9nWTltUE1jMDFEN0V5b0c0N3Q4YzA5UnR2ZS9M?=
- =?utf-8?B?MkJwTWxjb3hUd0kwcFFIaXl4VnBrajY4T0p0MzBiN1RhdWRDQ2RyT0VmYzZZ?=
- =?utf-8?B?eGZ1c3d0YnRLNHB5U0pBN09zblNTblRhSnZhZ1Z2cU1ZR0o0TExrRkZnRlNa?=
- =?utf-8?B?OVNyM0VxcHY5dEdiaUNqZzBFZGVSNXdGb3lWOEdTTXhaV3ZlZk5rTkFyeEJI?=
- =?utf-8?B?OVhLNUtwK3FpWFBzMGgvcFZVYkZ5S2NCTWx5MW1OMitJZHhnZGxDRjMwbmZt?=
- =?utf-8?B?bWRWTll5bmdCd1hnTXdNZmI0czBENzk3cWdXMmN6U2NZNjA5dDhFZ1R2M2ZG?=
- =?utf-8?B?MCtUUXFlSGxaRG8wKzVQVEJEdlNsak5GMWxKZ2Q4ZnVXRWxsOWZCaDlyN3p0?=
- =?utf-8?B?OXoybVFxT2pocmtWU0U1RCsvb0tmaGI2bWFXZjBtdUR2dGUrWHgzd2tyYW1Q?=
- =?utf-8?B?ZnJoenY5cTZnSVJXcHpjNGdMRnF0SHNzUHNxY0pubkw4TEE3bmRnSVh0dndT?=
- =?utf-8?B?QnFuTVpKK21rQUlKVGVrM0N4aXdnYXVlWFVJU3pMNVhmdlBtcnJkbjZjN0VN?=
- =?utf-8?B?K1VRc0YzL3krOTVRaExlS0R6VU5QOVBuL2I5NVRKVFl2R0dsV1dTVVZuQVY0?=
- =?utf-8?B?MTdiQjRzOHBtWjA1aFZYL2Z6WFRSbEMydFU2TU1mYkpPbmFibGlsWUxHRzdU?=
- =?utf-8?B?UDQrSXlrZmpvR3c0TWt0cnhyTGMvQU1PTk1xVEg4VnoxZGdxeExRcjBXMXcx?=
- =?utf-8?B?V2Q0bGQ3cGRlZitHcW93eHliaXJlVmNoWFpFTi9QeGNOUmRXdnpnWGp4Ylhj?=
- =?utf-8?B?VUIwQjhwVmxOZzNPSXhQaStWVlBJclR1MkhxRldjclM0ZER2N2Fzdz09?=
+	=?us-ascii?Q?fY/0QXzOHFJfPRrUk7OlR03gG/djGqDpbeITYK7Do94UXT46Oin7nd7fa+VK?=
+ =?us-ascii?Q?I0lsYDoNd28ITjxE+8pD9RVBjdMtIe8ispEGdOPxjbzCrsIYqA+FPtr3dBWw?=
+ =?us-ascii?Q?npW9wLcW/wwHTqET+mdiarLKx2NMdb7CQ3EwbM5pOlMZsZE9EHdM1d6ZL9Az?=
+ =?us-ascii?Q?PctvAxAKQwUZQbpMhUJ5hm1H+CtaD2FhUB0ClMCCVIRk7yJCr7Z4RPyR4Mpx?=
+ =?us-ascii?Q?3nX8TrUjWyZ/YT3aEGGK1JVXbvLYWRu/Z/UCjSa2Y8UOFa9jD9VExSVuAdkL?=
+ =?us-ascii?Q?jwutlmmBYuj7FqRCR9NA/zhECQuLTTtKMzYBVz1iT0rsxvihvxhvJpNo/Sh2?=
+ =?us-ascii?Q?rTRB0egkjv39B3Lef/CjRq47d/LCyo7xKnxhA9HxcUsKrtJHv6cT5EhIoT7J?=
+ =?us-ascii?Q?Wfp0xchj8Qu1tuVwrdRYE0cTKzyvxgeqfFwMPCJ9KpyOE42/bCLyMXQd15SS?=
+ =?us-ascii?Q?SSdp9fxA8IwDDDndV/mhGMRnDQnrJeuc0eD0Pp9bdCjdsCDPzMFtd2bAx3kX?=
+ =?us-ascii?Q?9VXsT0jUBf1ZCAAjt8yiXSjkTURmG/6cneUjW1d0SD6f+rkIuu8pD8eC2BQX?=
+ =?us-ascii?Q?/GMIF1xB5f5S4vsaLg06I8AHp7f2Q9Ats3ovAz4/pl3g6s+zMmZn3qSqd8aD?=
+ =?us-ascii?Q?uhHoBUo0PKoDKILAMOVwJFGx5cA79yc49no6Ylx9hSF6i9m5jDrQCGghB2Uf?=
+ =?us-ascii?Q?ZHVqlFRKzdRMUV0unGXHPqKti+/5ELdUcY9BVltOOsex03DYjKWhABmpUpsJ?=
+ =?us-ascii?Q?8u6XIdSMYDZ+W+GF8d5AUb7YocC00AWKvjjzjFm7Hir5/d88Kg3StBIRyPuw?=
+ =?us-ascii?Q?M3j51951sTOR0NotvuvjChmz99Tli0NVmhRI46pHMTsAIueF6Ph7yF0OWSpM?=
+ =?us-ascii?Q?3yrDyrcQ6htF62iZ8BBwBlrP13IO+LiTkP4Q7MURvCm6YJKo4NC5YP3HKCbE?=
+ =?us-ascii?Q?bWXYiJiktirdDi3xb9nB5Sfl3GOB0u6pjDiD/Rbik1aaAWavbO8tCHS/CC6k?=
+ =?us-ascii?Q?x+wA0gV/ZP7ZeZe6LXIZs4rPNeeF30U7pLQth8hwbq2iqWChedaYLIvvHyc/?=
+ =?us-ascii?Q?qGyg4GOtdUkTazQbTQ/IeHsWNcvG+kvP3Eup+itWbPr/sdmCLzzPI6VGBzSA?=
+ =?us-ascii?Q?dRkHR/zTvaLaIlcH7NRegNSHcPzbe3xIS4RfFe12BtlAlJ/F08UJ96uYK91C?=
+ =?us-ascii?Q?sNKv73QInCecwv33bPJU46byxNf33x/LRmQ32Mo5cWXm5ZPKbBqpT89QqeFo?=
+ =?us-ascii?Q?EdyeV/LICJSSEY5pRr+naEs2MITy+nt8QPKF8L/qa07MWSuXbcVDuLKiQAPJ?=
+ =?us-ascii?Q?nd3cnqXCosITvL9wfn5FZaHbcJRRKtzy6n6ap/P9/UtaEwhoWZK31frX3Vc0?=
+ =?us-ascii?Q?awg3ndZWNKNCrDro8arO+cb7tAZ8IDDN2b5Fc013cZL9fDjZCc9cZsQiTSAE?=
+ =?us-ascii?Q?HIdCF3ao7pydYE+IiMyNXXxOHbzTdW0J6TMY8DCx7PQ/ylRpxY/4+z0Vg32t?=
+ =?us-ascii?Q?JLmkxbGd12oL+bDmiJ5nCEnFM3w/fBNjKmptSiA4nZEEqNSVka7PymWR66k3?=
+ =?us-ascii?Q?2xhhUSMQyYC7Xon/12OYPtmPUAjcl1z00SnFQXLMcJTCejlLbBXn7v6L+ty6?=
+ =?us-ascii?Q?1Z88i4LIPpowCkQ3KtxDPpLzJ3jLsZPtXYT9ZYOWLGakjswpiRAr9UniFSuV?=
+ =?us-ascii?Q?57ubnmONcxMEqsFx/TbkrGHpW9B9J4IVJbRFm1IJbWXrypq5m5J+exUq77e2?=
+ =?us-ascii?Q?SmpGQlkuiQ=3D=3D?=
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: ca0cb2c7-08e3-4a55-a01b-08df5afdd4d8
-X-MS-Exchange-CrossTenant-AuthSource: DS4PR12MB033229.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 15d97664-6ab6-4e21-5e0d-08df5b0059b0
+X-MS-Exchange-CrossTenant-AuthSource: SA3PR12MB598757.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 22:50:35.5362
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 23:08:37.5428
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: pJ7EwviFiN7Rj+P4cfgUspR2dGeBGGnTB5sJmyA1KmxbB6NqjV8dWyDbbYxVApgeSl7YcZ2cQTd8nIOF+Dpwpw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB9064
-X-Rspamd-Server: rspam04
+X-MS-Exchange-CrossTenant-UserPrincipalName: gVQnb9pXJMsGR56sbGHna2W35geFOpfQju/egRl1EGX9qbLGxljlTvIqyJZyfBJoigmlCxkzjtfZ6PUX48qoYg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA3PR12MB9160
+X-Stat-Signature: ws71f7uoxww33sjap41heixyeqbsafe7
 X-Rspam-User:
-X-Rspamd-Queue-Id: 9AEB62000D
-X-Stat-Signature: eabepzk7b1gn8j7mpewp654mk6x1aw3u
-X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
-X-HE-Tag: 1797375047-957973
-X-HE-Meta: U2FsdGVkX1/0V+ZoZJJGnmKDQvbgc6Rqq+RHNPNzRYaV+xY/DWdMp/pT64zkWYP7jbj0ZzT8nInlB0butTb+l/sLup1mrHrX8g4gL54to4BK19ObJBby82ITQUZ9TX37eYjvih8UwO8cC6X/dh6/RUbI4JPfZ4ICV+ghnMelmzO3ShC4NvdQyIoNoarP4jKjrQXVo4TQlc5e4GWcWsSls+oaavfQRA3TbKYTmEQQeYCCgwkispfReCAHIuirGRX3/PUIXdd+/d/WAJoDkj0L48voTOiQ+RizLzDUC23piFYPPGfNewWgHwdnd2a9eLittWh20BfphcB8viOIsY/s7Dr+L9I56ka8bblYwp3weNRmrbS83CqAKV75rBg6gH8Plw84ab1UGAr6xyReAcXb02ExFdqvGmkx+GJFXbyu59sQrvUjhbIKsjNvj7Ux0gW9X++dJd1ro09j6PuzOn32pZugFzZC6n4PxhlrlkqyD97frTh4DyqE4DpCGMlawkXYoYlE5H2VT2vQ4Q3aKvPAk529uKi6+28GN94NQr64fUU0WUgV/n9O65xZsYxjAFxvsZRpU7ZJnnPr8wlbwVHyXjQQ8TTeAlEF4jHr/AYDUHbJN50FJjifHcxdg5lv2T3CRGnGeRfjuIOn1w375+pnpSGY7gevstFTIODpEZFi9971iAWU+PX7I2oHHT29bjNyK7ZlohHdPQNoQpstFSFg6GP8PqFurzUE34jkTuPoew4Hkc5ggIcFFVZCF5fOqK0242PTyOTkm4FpdlR4Svn/WsHYbxG0CKTS19rS7Nx+WQkUO674zXKFLWQxviG51BvuoTp9xA+0f1VxOzICP0K/G/UQubX73V3hiKe+jEMrczRwoamHb3fyGsjmpTaXudT1uVes1YyJqOUjbxI88DSZmGlY+3/R7WTjsedj7qJjEm0A8hTz66v+H0/TZxGESArATfkihqUUaacOV1JNY57
- hGu7v9bP
- BKTbTjW5R9AKcNW6/QGBwcgTaiBm4sSd5heRRNIzLSos+kiuz7u8OQsT4nlHrUCedIkjdVn6Gix0hgl5+wxfcZuSRK9sFqtTtotZ7Pi4qQ1wxhXUGDYIjJRLdZg61TnwxYt6APpOcMXTRxIVoWMgTDjugRm6rwcNRLkdvl97lj2UkJywpkjz5j/bZxxnugxG8/fHOYEzH0UoKxJqRq7Tk8IAAzddE1AjfRhLQdWH5zvDtXuYyCJ+Zs+gCNmGCd19iFnOGRMxeomn2YTO9bVkUhVZlB/eC8lkmCmUc7nPOSeg0jHa19co7OMJMzz7lGQJRLHnCK6ZS/1iC68FKMAXitn7EU7urrKubU5Ihq8Ht8RSZEJKZ/TtWW/bQiAqQkYppKBkZ+vrgmYEtLNoUxsKy/QA1OD9rFIGpxqphEeopa35RhrvjAu4CFZPkICuxekT2Mkr+BjYcWUo0j/pZqGGqZJnAnlu6PGuUWPBEc7jTFq8Q7uTcrWBt5LrBYSUhuM3i16bTexnQQLZXNC1AYPvcsgeoFp++NNFiCg7OMS55Fq0qe2r0fsHALaxqdd48USd6EGmo2U9OjV51oajOE5qQQz/le5RV7BYsXrR2KBxo5mHkWZ4d3PHNvtAN9i0SW27eHJip1iuhlbH2VSPxpZl5BA3cJknaoez0GQ5rTQtzSMXUcFVVG5oqp+zDX2LRd66PTHKEsmb35pwhVnUb41l/EL+WY6PrClRCcqF4kHMY/nY7nXYc3osgoNQWKdPFhOt95t+ORVeCNUUq72KfoQFpkNMlBDUIRMhbOiuwYrYZsBVo56E=
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: B9D7AC0008
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1797376125-629748
+X-HE-Meta: U2FsdGVkX1+VK6+klNMGynywCrG4+w09dRwPBonZidhfKTUuk4cK/bagNU4jlS32P7AKMcuav6vCnCyAuJuYarfxZLs2xi9RGFiOY4jRgphkeew1dPdalDNeBGEcIyZYOQdx0Fjzq7JuMhn2pJwF1+Tjevj7e3Qd5YkN4dlhsv8dgPbPEU2qR4tZclhDlbLlgNZ1j5XuOnb6iIlNpNwHbC/wWWs0vB+N73JuT4u3ydgdU2TbDww7bDkfNxZ12L108l7tXkWvOzj97RhaoboITs/fhzYMfA0O4dpaTym5RbS4R3+nSQGXD3J+8qbxGMWs60oabJdzlFnunjqpTXroOgtDALabaZs1eudHuom0J2wLvYbD/NixpPd3rOfusmFANiyaByNGnkemU7hn47O1v+S2mIgtxrU+M7d+ZMHJu9h3JouTQ70w+2i5Rw2yxCMNTdT7iY5qZUT7QoP6tOxU5ZHUwAUZ8BtfD5H6mL+1H6rcE0/BszQoZaJltSZhe7/LZb/KbfelQhj4LO8SHvvxSvekAZJciMsPXfgBuErCj89Gy+9L5CIVrHr1LJgtVKyjGzFcmv9mwHdM0zut9EdmR2I6CyGRP57xACbPi2ubbyJN/4xbRTk9+m2lR3+6chreNZNAi6g548rc/nCHIzw9bjsfak4eEBbAVAD6LTuPOYbzfEk6uD6QQHUWRKwjxKEeNchBvm1OOplAq0m1WZh3yibamRuQHjq4klmAEzhZZTc+UBOnFQGuMXklticBdyE6z7iJhsd8L197MEW8sOjma/I8MqfhsAQItWzqwQFfaC/zrvU8KsL3YkO6nLQUIBJ7oDcxI5W5WAoTE6eFFz+7Y6FXHPwupZH/KH1ltd1zol4aIDaNB4IqNraozxYp1YKmSQ8p2KyNlkZZst3EN6Du65d0v6IR9N/zSaa9DigXzd0mIGSjUfo1mhWQP5JfQR0tw7ex87Me7BB6beKBeB2
+ MjH4po8x
+ yY0dnN87Yjpl8L1K10w8d6SXNM0vWJfhC6ITw+zzeLpiWYDszjixh4vzL8nVf1C7atfQl+M/0doeia0KjmHya0U2KUYaPvIpxwRGIv+MnGz9O1yaaEDZzCh38WTOCOlgTNPh+TJY5O2NZI3zm/7Zo7AFkxrSxTnvUoNc3XnmITJhwXwUANbGNLi64QQMNBVwgHha7xzS2TFeA2QSFhabngQroZM/2inx57V4I38qIBBnSmXgE4flgNJxlKtNq49D5iv8TC+MDMZB/e4HEsuA7KGQQQ8dpOCf1+MBw3EeqnJmR9NIZSgzFiUd8qmS9YCtz0IKQO3IrihNUtddXPnZziF6j+lmwqV8IAA06/CA++C0bEiXIvUupJg1zWzOHmA2hLzk8G3dDVSJ6LHQFVcfxH4r3tRi7uGQ82DQmpfDnNPTZ/EL9PaUkQdLSRLRFIb6YwUyi9hS2hgnZvzNZyAxlPyizfIpVUpt3la/v0R+8jBVfaz6tZL9TABvu1ep+thNIAPGDBpPnHep4W4jrjctEpaA7jhf3Y1A7Ch82yezkh45WubFMq09X2pgGKfd60wV29OOQMmZeB1y1zyiGjkwZtYpqi7WwUkEdZRWKfgKkoNSjZS95Qkq7P/WbW2V5EYO7BcFWqrLZavSdGSED7tx2qcVws73KIBn4i/PzNC4HtqLFq7s7Nu6yiVjxwCt4+W2kNCTm6NBvfy10OvFGXB6eeYfEDi2MJLE+F3uhza+D7MjJyZ46be4kIFkAjy0/Glp6keRnanrNUyDZDC0w0/KGlZZmLHPPlBL1V08IU0ymrrLN5DwuQ9usQVNpm0ItDsqjalhFHET9r+4A7fQKwSqfT1Zvhg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -185,302 +172,76 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi, Reinette,
+On 2026-12-16 at 08:34 +1100, "Gregory Price (Meta)" <gourry@gourry.net> wrote...
+> On 2026-12-15 15:47 +0000, Lorenzo Stoakes (ARM) wrote:
+> > From: Chris Mason <mason@kernel.org>
+> > 
+> > mlock_pte_range() skips device-private entries and ZONE_DEVICE folios
+> > for both mlock() and munlock(), but mlock_vma_folio() only checks
+> > VMA_LOCKED_BIT.
+> > 
+> > So when a folio in an mlocked VMA is migrated to device memory,
+> > remove_migration_pte() mlocks the device folio via rmap and nothing ever
+> > munlocks it, leaving NR_MLOCK too high.
+> > 
+> > Fix this by skipping ZONE_DEVICE folios in mlock_vma_folio() too.
+> > 
+> > Fixes: a5430dda8a3a ("mm/migrate: support un-addressable ZONE_DEVICE page in migration")
+> > Fixes: 3218f8712d6b ("mm: handling Non-LRU pages returned by vm_normal_pages")
+> > Signed-off-by: Chris Mason <mason@kernel.org>
+> > [ ljs: drop documentation change, trim commit message ]
+> > Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+> > ---
+> >  mm/internal.h | 3 ++-
+> >  1 file changed, 2 insertions(+), 1 deletion(-)
+> > 
+> > diff --git a/mm/internal.h b/mm/internal.h
+> > index 7f360bb2b6ab..823b35ab638c 100644
+> > --- a/mm/internal.h
+> > +++ b/mm/internal.h
+> > @@ -1008,7 +1008,8 @@ void mlock_folio(struct folio *folio);
+> >  static inline void mlock_vma_folio(struct folio *folio,
+> >  				struct vm_area_struct *vma)
+> >  {
+> > -	if (vma_test(vma, VMA_LOCKED_BIT))
+> > +	/* As with mlock_pte_range(), ZONE_DEVICE folios are never mlocked. */
+> > +	if (vma_test(vma, VMA_LOCKED_BIT) && !folio_is_zone_device(folio))
+> >  		mlock_folio(folio);
 
-On 12/4/26 11:15, Reinette Chatre wrote:
-> During fork a task's CLOSID and RMID are copied into the new task by
-> dup_task_struct(), early in copy_process() without holding tasklist_lock
-> or any lock that resctrl takes. The new task becomes visible to a walk of
-> the task list later in copy_process(), after it is linked onto the task
-> list while the tasklist_lock is held for write.
-> 
-> Removing a resource group moves all of its tasks to another group by
-> walking the task list while holding the tasklist_lock for read, and then
-> frees the CLOSID and RMID of the removed group. A task that copies its
-> parent's CLOSID and RMID before the walk reaches the parent is missed by
-> the walk: it is not on the task list yet, and it cannot get there while
-> the walk holds the tasklist_lock. By the time it is added to the task list
-> the CLOSID and RMID it was initialized with have been freed.
-> 
->      CPU0                                CPU1
->      ====                                ====
-> 
->    fork()
->      copy_process()
->        dup_task_struct()
->          /*
->           * New task inherits the
->           * parent's CLOSID and RMID.
->           */
->                                      rdtgroup_rmdir_{ctrl,mon}()
->                                        rdt_move_group_tasks()
->                                          read_lock(&tasklist_lock)
->                                          for_each_process_thread()
->                                            /*
->                                             * Parent is moved out of
->                                             * the group. New task is
->                                             * not on the task list
->                                             * and is not moved.
->                                             */
->        write_lock_irq(&tasklist_lock)
->          /* Waits for the walk. */
->                                          read_unlock(&tasklist_lock)
->        /* Lock acquired. */
->        list_add_tail_rcu(&p->tasks, ...)
->        write_unlock_irq(&tasklist_lock)
->                                        free_rmid()
->                                        closid_free() /* ctrl only */
-> 
->      New task and every task it creates use the freed CLOSID and RMID.
->      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-> 
-> The new task and every task it goes on to create keep using a CLOSID
-> and RMID that resctrl believes are unused. Once those identifiers are
-> handed to a resource group created later, the strays appear in that
-> group's tasks file, their memory accesses are counted in its monitoring
-> data, and they are subject to its allocation policy, while the group
-> intended for them does not control or monitor them.
-> 
-> Introduce resctrl_copy_process() to copy the parent's CLOSID and RMID
-> into the new task from copy_process(), while the tasklist_lock is held
-> for write. The walk holds the same lock for read for its full duration,
-> so the new task is either already on the task list and assigned by the
-> walk, or the copy happens after the walk completed and observes the
-> parent's new resource group.
-> 
-> resctrl_copy_process() reads two values that some architectures store
-> separately. __rdtgroup_move_task() assigns them with two stores while
-> holding only rdtgroup_mutex, which resctrl_copy_process() cannot take,
-> so those reads can fall between the two stores and leave the new task
-> with the CLOSID of one resource group and the RMID of another. Assign
-> them from __rdtgroup_move_task() while holding tasklist_lock for read
-> as well, so that resctrl_copy_process() observes both as intended.
-> 
-> Add an architecture call to perform the copy because CLOSID and RMID are
-> stored per architecture and cannot be read and written as independent
-> values on all of them.
-> 
-> Fixes: f3cbeacaa06e ("x86/intel_rdt/cqm: Add rmdir support")
-> Reported-by: Jedrzej Wasiukiewicz <jedrzej.wasiukiewicz@intel.com>
-> Signed-off-by: Reinette Chatre <reinette.chatre@intel.com>
-> Tested-by: Chen Yu <yu.c.chen@intel.com>
-> ---
-> Changes since RFC:
-> - Make the MPAM resctrl_arch_copy_closid_rmid() a static inline in
->    include/linux/arm_mpam.h instead of an out-of-line function in
->    drivers/resctrl/mpam_resctrl.c. (Ben)
-> - Drop the note to MPAM maintainers.
-> - Add Chenyu's Tested-by tag.
-> ---
->   arch/arm64/include/asm/mpam.h  |  6 ++++++
->   arch/x86/include/asm/resctrl.h |  7 +++++++
->   fs/resctrl/rdtgroup.c          | 21 +++++++++++++++++++++
->   include/linux/arm_mpam.h       |  8 ++++++++
->   include/linux/resctrl.h        | 28 ++++++++++++++++++++++++++++
->   kernel/fork.c                  |  3 +++
->   6 files changed, 73 insertions(+)
-> 
-> diff --git a/arch/arm64/include/asm/mpam.h b/arch/arm64/include/asm/mpam.h
-> index 05aa71200f61..65b4677bd6fe 100644
-> --- a/arch/arm64/include/asm/mpam.h
-> +++ b/arch/arm64/include/asm/mpam.h
-> @@ -62,6 +62,12 @@ static inline void mpam_set_task_partid_pmg(struct task_struct *tsk,
->   	WRITE_ONCE(task_thread_info(tsk)->mpam_partid_pmg, regval);
->   }
->   
-> +static inline void mpam_copy_task_partid_pmg(struct task_struct *dst,
-> +					     struct task_struct *src)
-> +{
-> +	WRITE_ONCE(task_thread_info(dst)->mpam_partid_pmg, mpam_get_regval(src));
-> +}
-> +
->   static inline void mpam_thread_switch(struct task_struct *tsk)
->   {
->   	u64 oldregval;
-> diff --git a/arch/x86/include/asm/resctrl.h b/arch/x86/include/asm/resctrl.h
-> index 8f6edcdcfd87..199ca9af0089 100644
-> --- a/arch/x86/include/asm/resctrl.h
-> +++ b/arch/x86/include/asm/resctrl.h
-> @@ -153,6 +153,13 @@ static inline void resctrl_arch_set_closid_rmid(struct task_struct *tsk,
->   	WRITE_ONCE(tsk->rmid, rmid);
->   }
->   
-> +static inline void resctrl_arch_copy_closid_rmid(struct task_struct *dst,
-> +						 struct task_struct *src)
-> +{
-> +	WRITE_ONCE(dst->closid, READ_ONCE(src->closid));
-> +	WRITE_ONCE(dst->rmid, READ_ONCE(src->rmid));
-> +}
-> +
->   static inline bool resctrl_arch_match_closid(struct task_struct *tsk, u32 closid)
->   {
->   	return READ_ONCE(tsk->closid) == closid;
-> diff --git a/fs/resctrl/rdtgroup.c b/fs/resctrl/rdtgroup.c
-> index 57ab090072c2..ebf780fc5fe9 100644
-> --- a/fs/resctrl/rdtgroup.c
-> +++ b/fs/resctrl/rdtgroup.c
-> @@ -657,12 +657,28 @@ static int __rdtgroup_move_task(struct task_struct *tsk,
->   		return -EINVAL;
->   	}
->   
-> +	/*
-> +	 * Hold tasklist_lock for read so that resctrl_copy_process(), which
-> +	 * holds it for write, cannot read the CLOSID and the RMID of @tsk
-> +	 * while only one of the two has been updated.
-> +	 *
-> +	 * Hold tasklist_lock just for the @tsk update. A CPU running @tsk
-> +	 * keeps using the CLOSID and RMID that resctrl_arch_sched_in()
-> +	 * applied when @tsk was last scheduled in, so
-> +	 * update_task_closid_rmid() below has to interrupt that CPU for the
-> +	 * new resource group to take effect. Leave that until after
-> +	 * tasklist_lock has been dropped: a CPU waiting for tasklist_lock
-> +	 * for write waits with interrupts disabled, and @tsk's CPU is the
-> +	 * one that may be waiting, because @tsk may be forking.
-> +	 */
-> +	read_lock(&tasklist_lock);
->   	if (rdtgrp->type == RDTMON_GROUP)
->   		resctrl_arch_set_closid_rmid(tsk, rdtgrp->mon.parent->closid,
->   					     rdtgrp->mon.rmid);
->   	else
->   		resctrl_arch_set_closid_rmid(tsk, rdtgrp->closid,
->   					     rdtgrp->mon.rmid);
-> +	read_unlock(&tasklist_lock);
->   
->   	/*
->   	 * Ensure the task's closid and rmid are written before determining if
-> @@ -2959,6 +2975,11 @@ static void schemata_list_destroy(void)
->    * If @mask is not NULL the cpus on which moved tasks are running are set
->    * in that mask so the update smp function call is restricted to affected
->    * cpus.
-> + *
-> + * Tasks created while this walks the task list are handled by
-> + * resctrl_copy_process(), which tasklist_lock serializes against this walk.
-> + * A new task is either visible to the walk and moved with the others, or
-> + * resctrl_copy_process() assigns it after the walk completes.
->    */
->   static void rdt_move_group_tasks(struct rdtgroup *from, struct rdtgroup *to,
->   				 struct cpumask *mask)
-> diff --git a/include/linux/arm_mpam.h b/include/linux/arm_mpam.h
-> index 002f56e15362..8b6fe0542221 100644
-> --- a/include/linux/arm_mpam.h
-> +++ b/include/linux/arm_mpam.h
-> @@ -8,6 +8,8 @@
->   #include <linux/resctrl_types.h>
->   #include <linux/types.h>
->   
-> +#include <asm/mpam.h>
-> +
->   struct mpam_msc;
->   
->   enum mpam_msc_iface {
-> @@ -81,6 +83,12 @@ static inline unsigned int resctrl_arch_round_mon_val(unsigned int val)
->   	return val;
->   }
->   
-> +static inline void resctrl_arch_copy_closid_rmid(struct task_struct *dst,
-> +						 struct task_struct *src)
-> +{
-> +	mpam_copy_task_partid_pmg(dst, src);
+Makes sense to me:
 
-resctrl_arch_copy_closid_rmid() unconditionally calls 
-mpam_copy_task_partid_pmg(), which is defined only under 
-CONFIG_ARM64_MPAM. SMMUv3 includes this header unconditionally and can 
-build with MPAM disabled, including in ARM64 defconfig. That 
-configuration will fail with an implicit-function-declaration error, 
-even if the inline is unused.
+Reviewed-by: Alistair Popple <apopple@nvidia.com>
 
-Is this a right fix?
+> >  }
+> >  
+> 
+> clanker test said we need a matching check in munlock_vma_folio because
+> of this nonsnese:
+> 
+> When an order-0 MEMORY_DEVICE_PRIVATE or COHERENT folio is unmapped from
+> a VLOCKED VMA:
+>   zap_nonpresent_ptes()
+>     folio_remove_rmap_pte()
+>       munlock_vma_folio()
+>         munlock_folio()
+>           folio_get() -- +1
+>           queues it into current CPUs per-CPU mlock_fbatch
+> 
+> Subsequent folio_put() in zap_nonpresent_ptes drops refcount to 1 rather
+> than 0, and free_zone_device_folio() never runs. pgmap stays pinned.
+> 
+> seems like we just need matching check in munlock_vma_folio?
 
-diff --git a/arch/arm64/include/asm/mpam.h b/arch/arm64/include/asm/mpam.h
-index 65b4677bd6fe..12a766a847fe 100644
---- a/arch/arm64/include/asm/mpam.h
-+++ b/arch/arm64/include/asm/mpam.h
-@@ -96,6 +96,8 @@ static inline void mpam_thread_switch(struct 
-task_struct *tsk)
-  }
-  #else
-  static inline void mpam_thread_switch(struct task_struct *tsk) {}
-+static inline void mpam_copy_task_partid_pmg(struct task_struct *dst,
-+                                            struct task_struct *src) {}
-  #endif /* CONFIG_ARM64_MPAM */
+Agreed.
 
-  #endif /* __ASM__MPAM_H */
+> it generate a reproducer for this so it's legit.
 
-Thanks.
+I read through this code and it looks legit to me although the impact is worse
+than merely pinning the pgmap. It's a memory leak that means eventually all the
+device memory could end up allocated and unfreeable.
 
--Fenghua
+ - Alistair
 
-> +}
-> +
->   /**
->    * mpam_register_requestor() - Register a requestor with the MPAM driver
->    * @partid_max:		The maximum PARTID value the requestor can generate.
-> diff --git a/include/linux/resctrl.h b/include/linux/resctrl.h
-> index 10dfdca7f4bf..32d8bf9ca9ba 100644
-> --- a/include/linux/resctrl.h
-> +++ b/include/linux/resctrl.h
-> @@ -7,6 +7,8 @@
->   #include <linux/list.h>
->   #include <linux/pid.h>
->   #include <linux/resctrl_types.h>
-> +#include <linux/sched.h>
-> +#include <linux/sched/task.h>
->   
->   #ifdef CONFIG_ARCH_HAS_CPU_RESCTRL
->   #include <asm/resctrl.h>
-> @@ -729,6 +731,32 @@ extern unsigned int resctrl_rmid_realloc_limit;
->   int resctrl_init(void);
->   void resctrl_exit(void);
->   
-> +#ifdef CONFIG_RESCTRL_FS
-> +/**
-> + * resctrl_copy_process() - Give a new task the resource group of its parent.
-> + * @child:	The new task, which is not yet on the task list.
-> + *
-> + * Call from copy_process() while tasklist_lock is held for write. Serialized
-> + * against rdt_move_group_tasks() and __rdtgroup_move_task() that hold
-> + * tasklist_lock for read.
-> + *
-> + * dup_task_struct() copies the parent's CLOSID and RMID into @child before
-> + * @child is linked onto the task list. If the parent is moved out of a
-> + * resource group that is being removed, that group's CLOSID and RMID are
-> + * freed once the walk completes, leaving @child with stale assignments.
-> + *
-> + * Bring @child up to date with the parent.
-> + */
-> +static inline void resctrl_copy_process(struct task_struct *child)
-> +{
-> +	lockdep_assert_held_write(&tasklist_lock);
-> +
-> +	resctrl_arch_copy_closid_rmid(child, current);
-> +}
-> +#else
-> +static inline void resctrl_copy_process(struct task_struct *child) { }
-> +#endif
-> +
->   #ifdef CONFIG_RESCTRL_FS_PSEUDO_LOCK
->   u64 resctrl_arch_get_prefetch_disable_bits(void);
->   int resctrl_arch_pseudo_lock_fn(void *_plr);
-> diff --git a/kernel/fork.c b/kernel/fork.c
-> index d55a7d21a8fb..b6aa49fe43bc 100644
-> --- a/kernel/fork.c
-> +++ b/kernel/fork.c
-> @@ -105,6 +105,7 @@
->   #include <linux/stackprotector.h>
->   #include <linux/user_events.h>
->   #include <linux/iommu.h>
-> +#include <linux/resctrl.h>
->   #include <linux/rseq.h>
->   #include <uapi/linux/pidfd.h>
->   #include <linux/pidfs.h>
-> @@ -2494,6 +2495,8 @@ __latent_entropy struct task_struct *copy_process(
->   
->   	klp_copy_process(p);
->   
-> +	resctrl_copy_process(p);
-> +
->   	sched_core_fork(p);
->   
->   	spin_lock(&current->sighand->siglock);
-
+> -- 
+> Gregory Price (Meta) <gourry@gourry.net>
 
