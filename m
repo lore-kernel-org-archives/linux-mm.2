@@ -1,92 +1,88 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8EFD560A3807
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 21:54:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 14DEE606A69A
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 21:54:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WSCuHpSq
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QsC749LK
 Received: by kanga.kvack.org (Postfix)
-	id 650846B05B5; Tue, 15 Dec 2026 16:54:19 -0500 (EST)
+	id 00E7E6B05B6; Tue, 15 Dec 2026 16:54:20 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 629026B05B6; Tue, 15 Dec 2026 16:54:19 -0500 (EST)
+	id F28506B05B7; Tue, 15 Dec 2026 16:54:19 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 53DB06B05B7; Tue, 15 Dec 2026 16:54:19 -0500 (EST)
+	id E17196B05B8; Tue, 15 Dec 2026 16:54:19 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 004E16B05B5
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 16:54:18 -0500 (EST)
-Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id A48B380800
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 21:54:16 +0000 (UTC)
-X-FDA: 85547571312.21.1985436
-Received: from mail-ot1-f71.google.com (mail-ot1-f71.google.com [209.85.210.71])
-	by imf29.hostedemail.com (Postfix) with ESMTP id D95AE120005
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 21:54:14 +0000 (UTC)
-Authentication-Results: imf29.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=WSCuHpSq;
-	spf=pass (imf29.hostedemail.com: domain of 3BbchawgKCFo5E2LD24C8GG8D6.4GEDAFMP-EECN24C.GJ8@flex--dmatlack.bounces.google.com designates 209.85.210.71 as permitted sender) smtp.mailfrom=3BbchawgKCFo5E2LD24C8GG8D6.4GEDAFMP-EECN24C.GJ8@flex--dmatlack.bounces.google.com;
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id A5B2B6B05B6
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 16:54:19 -0500 (EST)
+Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 653141C004D
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 21:54:12 +0000 (UTC)
+X-FDA: 85547571144.04.782821F
+Received: from mail-oa1-f69.google.com (mail-oa1-f69.google.com [209.85.160.69])
+	by imf09.hostedemail.com (Postfix) with ESMTP id AE29A14000C
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 21:54:10 +0000 (UTC)
+Authentication-Results: imf09.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=QsC749LK;
+	spf=pass (imf09.hostedemail.com: domain of 3AbchawgKCFY1AyH9y084CC492.0CA96BIL-AA8Jy08.CF4@flex--dmatlack.bounces.google.com designates 209.85.160.69 as permitted sender) smtp.mailfrom=3AbchawgKCFY1AyH9y084CC492.0CA96BIL-AA8Jy08.CF4@flex--dmatlack.bounces.google.com;
 	dmarc=pass (policy=reject) header.from=google.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797371655;
-	b=PahbHg8pwotMFqCVhL6rc1f6SZgoLCHO9fRu6ksi/NZc91O66NHq3mfN7FCsHu4va0xepC
-	MlM5zY02mSuP7wofqXDQGz8Mz1dDv0zK4J6kcS8lzu2qqCk58w4b82XCnCOsXFfIJzWEdE
-	laGOuPv/x2KFwEr+QBCIHRo2AQX/KVc=
+	t=1797371650;
+	b=x+P4mYi0UYLQRzC2acWqHE3aMSIWEEe6rnlTHdZUNIIMEXY5xwK0j4BGOcSNE1JmU3TCJo
+	DmW51Wj+yus/Bo/qprj86LdyGm7GT8xrGk9hdcuYZpXh3+4mY+4YxiRR3veHSXhbaRENWo
+	0vutoyeZ833VCiSNea2j2HYaY6ybiU4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797371655;
+	s=arc-20220608; t=1797371650;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=hI2l/spf3cMgMx4gb8YKPyG/S5wFcS36QLoVkZQEf44=;
-	b=6lsrg3w7PHqot5UxLhi1E6CicgfekF+MQuNc0v7uwvdOVXiKSYvpEpt8Car0omIOMP6iXF
-	J/2iZPGLAZcu+zwrofG6gbI6wa0rGDoozQddut/MR0izJdDWlgZx/jqV9vut3WEsbwApAf
-	tyRLf6dOwymWOGG/cdA8srcdlRGmTJA=
+	 content-type:content-type:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=EWQsI5TgQv9LclEd43dq7Wc+AvrHeLwIQVUv40lPQPg=;
+	b=VaIV+hzJNazZ/LY4y0BRKdTAywrRASooPM04M7weQgmsdC3KtJe4TgbBviht1QrpZ1jI3r
+	k1DBBs8HY4sgYNdxUib/L4ZgiCiWNEGb9nwDq+W6p2ckbCxCrN9oo0txF4+VVGXyM6ivDG
+	j0RvOGVEL3pUG/KfR4EgW2cmGCV6EXw=
 ARC-Authentication-Results: i=1;
-	imf29.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=WSCuHpSq;
-	spf=pass (imf29.hostedemail.com: domain of 3BbchawgKCFo5E2LD24C8GG8D6.4GEDAFMP-EECN24C.GJ8@flex--dmatlack.bounces.google.com designates 209.85.210.71 as permitted sender) smtp.mailfrom=3BbchawgKCFo5E2LD24C8GG8D6.4GEDAFMP-EECN24C.GJ8@flex--dmatlack.bounces.google.com;
+	imf09.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=QsC749LK;
+	spf=pass (imf09.hostedemail.com: domain of 3AbchawgKCFY1AyH9y084CC492.0CA96BIL-AA8Jy08.CF4@flex--dmatlack.bounces.google.com designates 209.85.160.69 as permitted sender) smtp.mailfrom=3AbchawgKCFY1AyH9y084CC492.0CA96BIL-AA8Jy08.CF4@flex--dmatlack.bounces.google.com;
 	dmarc=pass (policy=reject) header.from=google.com
-Received: by mail-ot1-f71.google.com with SMTP id 46e09a7af769-863a494dddaso2218410a34.1
-        for <linux-mm@kvack.org>; Tue, 15 Dec 2026 13:54:14 -0800 (PST)
+Received: by mail-oa1-f69.google.com with SMTP id 586e51a60fabf-4eddb5e483fso799636fac.2
+        for <linux-mm@kvack.org>; Tue, 15 Dec 2026 13:54:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797371654; x=1797976454; darn=kvack.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=hI2l/spf3cMgMx4gb8YKPyG/S5wFcS36QLoVkZQEf44=;
-        b=WSCuHpSqdXz/MNKrdQ7M9HhXCVMgybKNgEL8Onc9r08exByPPqGh767OzmZKJVoT68
-         qAFDoaXF7R1e2vIWykI7KmMsCobQ8AiXB6o8RJZ2lNuFIR7Hp+HsHx5KYzsW8xcA47RS
-         eerY/gQz0YwyyJNPKRy20WF1vDWVnjrRJllwxosSkoIt3GEZqs6DVF3aaDqw3e24xH+E
-         qDN67Pf4mk3Ct6q+Qrluk1lCgmyPDhJ4qWXhnB2cegAuix/JmYTJKD8fp0tYMHZcPW2X
-         ucJmKPETc5a06RuONfa+qzBlWOpfRcs9bFjXV8hWVAdBRxdBXmkdLX836HzBILlbwrn9
-         HpzQ==
+        d=google.com; s=20260707; t=1797371649; x=1797976449; darn=kvack.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=EWQsI5TgQv9LclEd43dq7Wc+AvrHeLwIQVUv40lPQPg=;
+        b=QsC749LKimj1j6pxRjvyYbtEr0/zF8/cNwMP+mx44nkwllaSrLcp1Q7vDevmi1I+CY
+         gp1v1jZg9l6GxWDKaSzMK/XO8JrBrs5/HvdUPk39ne9mb7DqNWB6QfoaFpj8SdMrZ/me
+         HrGkWB/TT/aDZoF5e0iqzOuXGF69OJdmNm052ge5HdI5wEIXxODVqwogjD2qe9yYIJTb
+         eTXeqVojbZvJtdszB/BQl24SVna4pUob90eEMyP8M6g7n4fck8b4jW+kfjzBkO3KctLI
+         NG7Fz4v6EhXMa2YQhd93NYAkOj+Nc6Ek2H03VnV+NpzzizqLWMb4oim/Fskm8jJI6eU+
+         8muA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797371654; x=1797976454;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=hI2l/spf3cMgMx4gb8YKPyG/S5wFcS36QLoVkZQEf44=;
-        b=DIOleSlf+4df7/DwLfVTKySFHD2jTQ/iiYkbPD3AMarTHDFHBLot49RrTQRifmHrUD
-         0doJKgEWOsRRsznZY5Cya4SjgAN4UmhtUnFvPxfDK2KFpBdANQmJs7eutnLsaVl/wuX8
-         vaU6gnaL0qDznFFBSoudb7BlOMMqj5WDPHmZ/G/TCH4ynXYhjqOjEIAqfSywcjfuQsvL
-         ys6RD+Edud2DV1ygNLsVNFvKFxUESA8Gn2oCG+oskUGYqI8Z61mFhlZ3168i1Q4uIcui
-         BRZuexJ8QHysNkzNeEOAY8kgu6sd6gs7imZYEDeIwMyRPRGRSaGOxU80JQp6JZAYgflt
-         p11A==
-X-Forwarded-Encrypted: i=1; AL+hErEZH7FdE15FGuLqE30uAFCayyt6NxLMbotmTjAdSyAypcxvtfc9Gkpc/gqqTPvQBo2Nu1mOM9buEA==@kvack.org
-X-Gm-Message-State: AB4q+uHUxTk0cQ+vJ6LxJRbCMrScjLLU1b8KBP2kdZK58TxdPX9TWynM
-	fg0AWce52VpOMcoANr3C+cEqa/YzzalBZf2gIJ6ELueiLPN5Yte2oJueoElGZ6N5ocv48daLf4t
-	DBFu8gjlh0SaOLg==
-X-Received: from ioit2-n2.prod.google.com ([2002:a05:6602:89c2:20b0:9c7:75ad:5e7b])
+        d=1e100.net; s=20260707; t=1797371649; x=1797976449;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=EWQsI5TgQv9LclEd43dq7Wc+AvrHeLwIQVUv40lPQPg=;
+        b=A8YlZ/aAbQn72O1zI+yRuMHVn0ERGgI/4unectx/u8k9QeYrheG+8NQmczA/UjFzyg
+         Qe9vt3ffm/SR49IKtfm1A9ABSUSRJuLbKtMUtfpArAO4PW2IBoz6qG+dt6E9/xKUi+t8
+         kJGOSZIGGT1riAxrfOzAbH1UGiftGIedjDkVcFuSYbdoblEpmO50lkqk9sypHHGeo50x
+         PoSM++3n/JLSJrnjejq/KfGdMgkrWhFyzuLKg0t/+jrgQhHC30Kr44htB4qJMes1dqfH
+         bcr0/gIK0YwKasDxP2QlTEnx6SWcuaB5avV2tH17eeyXEigsq6QN66wm2SfkPAF7zBNL
+         XWAw==
+X-Forwarded-Encrypted: i=1; AL+hErFV500wSlpiqTbYZhxg123gc16nJyWgl/8dDL1AtPxI1AwJgLWdN/jxGv7iHSSX9NpxriSUQXxKEA==@kvack.org
+X-Gm-Message-State: AB4q+uGYRwhlgSHJmigfLvkBF9kqYHODiiRHkKXgYugG4ClUqHuOcYie
+	MvVjdgv+/2VRgM9zZ3wYp1hL19wD+2JJaT/PachmeJrnLWyfIqanH4daBqx4Jc+UotBzBLVjkSB
+	MgN+abaxo1sigdA==
+X-Received: from jabe18-n2.prod.google.com ([2002:a05:6638:e152:20b0:624:94c5:dc69])
  (user=dmatlack job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6820:603:b0:71b:7a73:de5d with SMTP id 006d021491bc7-71ffc569c50mr35825eaf.17.1797371653657;
- Tue, 15 Dec 2026 13:54:13 -0800 (PST)
-Date: Tue, 15 Dec 2026 21:53:50 +0000
-In-Reply-To: <20261215215406.985352-1-dmatlack@google.com>
+ 2002:a05:6820:4d04:b0:70d:9063:1ff3 with SMTP id 006d021491bc7-71f4bd6279fmr555966eaf.0.1797371649305;
+ Tue, 15 Dec 2026 13:54:09 -0800 (PST)
+Date: Tue, 15 Dec 2026 21:53:46 +0000
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
-References: <20261215215406.985352-1-dmatlack@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261215215406.985352-5-dmatlack@google.com>
-Subject: [PATCH v3 04/20] PCI: Move the saved config space header into struct pci_saved_config
+Message-ID: <20261215215406.985352-1-dmatlack@google.com>
+Subject: [PATCH v3 00/20] PCI: Index saved configuration space by offset
 From: David Matlack <dmatlack@google.com>
 To: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
 	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
@@ -105,19 +101,19 @@ Cc: Alexander Graf <graf@amazon.com>, Alex Deucher <alexander.deucher@amd.com>,
 	Shuah Khan <skhan@linuxfoundation.org>, Simona Vetter <simona@ffwll.ch>, 
 	Sourabh Jain <sourabhjain@linux.ibm.com>, Vipin Sharma <vipinsh@google.com>
 Content-Type: text/plain; charset="UTF-8"
+X-Stat-Signature: ii9kdkz64iewikokrxn8a3n7988wqypo
 X-Rspam-User:
-X-Rspamd-Queue-Id: D95AE120005
-X-Rspamd-Server: rspam03
-X-Stat-Signature: rm1u8a8646o9fb51jggp1dffciewy1ns
 X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=unavailable
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797371654-816569
-X-HE-Meta: U2FsdGVkX1/z8ipzt5gvbnJnQHDZAkpkZQWepAk/Nkvp9XxMtWdTehMihCx6NZvClZyw/VMs27Xt9lmfoyFGEnv2xCj4iBtQ0Q/iGVXUxHY72HcT9sZfl9gRtXzNljevCFx331WKFgYQImSLkzyaBPYZo1H1zTKCc++nVtsYqeDFQafGDWs/c4VIKhYDwtBc2PjuS8ZRVviJzzI6hdpizrecWV2MkoShb+WMKMeggS8ho4eIo2fBhInHqu1r/H2zRWT2iFBFdccJvP0as8/u06owwqTiOgESWK6QoKd0v6CgjAhcQzmyRlXrtBMZPCgl0/RFhDXqA2cWCgqqRbggJd60Gp81dqkQ00ysQHkndsXFSWkBWo8pJU2Dsg/8NZt5mijm2tL2GoXjQo4OaVW4AA1oVdS12iBmeK9R0zoKeq/awbZl3H+kptTVOIoQRUnxjC7m8l6Rz+626kNtaUXzDHbJJuvLeVDsphgWl0wbe6OVdnvjx02Jy5YgFZ8H7u7b4+ZFE5+KqoLNBC0DXR3sdUfRA3mPSEyw78h2RX5yckSTVJBNWNw2ubmxoGLYgL4myoMcs5ysS00jvqjeN2rs9wf2q9HkHS4nLd8j6OGYKIVzZB19C9SMVO79tOWBPJG75tyxNi0M7NldjPmap7JGi5xNs7brupOaXiZUAY+xSH51pVhniYOmcvIoJ09OmZOYmlZVdCrrIW+4tEcFGckARscqJnKlgie7WvH/ILkKz+QVVFms/F2906WgDfLfaG4ive9zrRHHrNTH7sPqlcapM6DyVA7gS+g14th1wXdGFwMZaCEv/DDnmM3VudgIuR8zoKnY+lyx1dzhfkLfR1TpNeOujbu/+tdNu9PsElUCeVShU5IonRePtHz5HD7JtCl0hrbeO+hKQYG7jtJkEwdGHvse2Vuzhcy1z9B1M6RZoFPm3/LyQJpInsaOd9PVTHIyCihlEPpxaNw4qirgVBS
- GRx2jRsr
- paKB9DoNpZsxWGLbMeZcQOH1mm/YZ4FmwSzaoVSLjUAkC/VrpxjBlciH/tAxA82m+JatGMo85/R/j6SoaJQklama+GsqyP5SsQ58U5/hrdtHjP5yGZTAtaFOmoRzip7JeBE/5XawQL69Ttp5GP8RlQ4JFJv0NVBfhg/g0d6E0qqwVHtWskYauy4EL79GxYsQa3THsrP6h86MvwoTGtWPvoUZfybWipMQOQmkYNnqOQO17mXuOeE9VXc+V+sSGH6SOMO/vkqXmmXuitvzd9BjWAQswLOauc4F+vMgZRss2hMXFJribpYkFQumSOP1VI8eFmUfu/bUECck9/QVVUTIUq10d+js+T+vQuBoT2amlpjkv9S7L68eNwK1u8soRpaggRrjLwbnyVT0oKAYJwYcC3qro9U1h+C2yV7mhrZDYllTHdJGje09gfHCZqVH4fx+2a/uzict/XW1ly+G9SRCrMTIa73UPBX1zGZ3QdCeP+9FlRgYwkqdW2u9d8eJk+1etf793ktbNOoZsWJdy6x/QN2EsOd5XOavSD43jy84PxjSWXdeb1XSk4C0UdEm/CsWIVScp/0SQd3OQtJAUBRyFB24durxEWiRSMRwR5fur6FxETj9HWyOIZLmPa/b/4ts8SKJN+UjrZ0AeNMGEu9bDxxzOIndFd9wS8HTaxJjHLkkl2kNxPlxX/r9UITGDhU8lFv+Oe4X4CecQ/MuUpVzXpQScATU1PtqTXcZdYw6IpdrAd4zeHg5KN9VCWUrwb7ld1nkOtUhruLoL8oV2ECKRYB8D8wycaV/NyeqoHovrL2DJL6H80GSjreuxzolxDDhIk3C+i5n54izPbLY=
+X-Rspamd-Queue-Id: AE29A14000C
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1797371650-400945
+X-HE-Meta: U2FsdGVkX190xl5wyyXIHgWfnL1/UD1y9wEviRhwP6Pwf5ydyRRSSu69I9El+pbphlyXLgiSpNTwFr2Hik1mV8uXVjaqodETA5is9UmO8FAu/uMgbmWbiELUVq31emmN88EH0ZY6l0Gx7/kJ6AxOjaCbsxUGXcD9FcvEbkbVjGSRQUnfgZMAp28svC9DV2ym3+pqUeFwXSzJo6z8+dl0RZJzj8mOgD6ZdFzFhqBOSJhXFEW78lOXB2i2yGF/8YkvxI3U9Ay90qhRWq5nQ8ijem0iMCdvn5TEANsh9P5N74Pf6x9llcHfPD959dximbBLoE8uj5xWjD4KIwB0toL5ZZsPhXrkChqW2ndHELZxB+JMPKRK9llL6YgBFpSutqE4OqrJzYbJavkiodCTjFyN7q+SQ7+NZ5DozPBzBNQR0Bs8LhBK7mfm3r530NL8cn/Pij8xg8PXjziBxEU4nuFBwxebMMkNqXL73CiCZd0SnJEo8H093YhfGQDLFqaQopx8X6tXsH2PKs4tNB4Fv/jkXBlIEtBDVnMShGIqHmglpTWCzXHyXw3xJiHvsEKs5vk7rQGeTeovEWPUaLrs8jqmx95xlCdrVPD84mgdjthljC2qlFLybAPW9jy65k5khv4luJjkPLreZtIkl6PVnicDZzxjLp8YLN+QCZZH9GMNPZA0i1ItZDJK0qMlzG+jPwl8DIsjQLLAltfEIXvzKdqRGcHuWCqV7h6nJCGA0qTIcQfLI8yXzSULC55sVEY9Fn3S6uezIYamlS+oXejXhVq7609gSNVBwGqDnu/rwxuobgSWqq2v3OsxCK+4Q2j2GJFpIhOV2IYWEwDGhdGi8CydGbmUuqfITS/Z/SJVY141HF84hvsHcbtOYOKi+H+s18uuRzZ1Q1zKKhNDpGuAU+5YA6TndNbuAQq+ksz+I+SrHuo6sIFhWOZcP2mt5DrngrOzhjZIFkAqWZAdfEMAIFt
+ epnIgMQE
+ 1RM5x+7LPgVeFb+Na3kx1PgAISOMz72vYDLmMBS2TCqW7lIlFHirXzDjzuG2sbVLBtMHJHIfPGoj7ybo4gV1JzQ0PE5lyDxh/b852yIt7f3+O4OQAQDeefyIufR2cBHvlgH1cpZxjnjG3XmgnTK2bOb264z8UVngtWy+vkDVUWCtCAIyb9HE1PrKlHIbFz2+PgWt5HGs5DpWpnxeIzCVLbKkDTEQou/0TA6whYsnfxQ6DA6ECyK555o/gwMqNCUeXnraCKFQJJ7dNfLj+K5PD8Gvnj8FeKT4H8r9oRmELGpytN5aO+YDinJNPLgbEchUbMnoZuCcrmt0srKvXtXJQd4XD3kwIcqtSX+2X7z+ci+AwqJfTH6ZeqDWewHWZneUw9YKCkDpQrvJiaajCM88n6axrhCGRj23O9FsuvVcZ38HwJKHgk2/8rVf40I6TX6/mG0yus5hb3Y5OgnqzfHsGQsb+A7//W/3H42Sf3tSBbGH1TTHILzgYlJNGJHUhbWC5Eq1oEtLSNPwe9bry27vpj4ho7XMcM65EJLBydMaPth9mxjjkan4+HCYXyspXns1LIu3kZHbN6mvHdoZIfSGbZwXG9ri2tNtvLtD8xT3IfkV8EZdRe/W9XPR3LF+zjp9fYvDoZVnyaShYlubLQ7GLetdEiO7E5d4a4FJQsejwWaHMTbxYug+81MZkQwhv5qEcl4BWXRZjCxjEnyMCsmlf0/47Arhppj5jRLbOr3jh5Dnx4UMQ50joPDyeI0SXYsyNrdr2lkJww/EjVMsJDDjkFd++BusOKmCbP/nz5RZX3SlZ5jeIj++HJrmSVpOZTyLW+Hz8pB79OKwbKoI/WcLzsWhbfIDCDdm0zHe8OCAU9gOk92ordyWXcIPZG5S6H3o9kYpN
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -126,124 +122,285 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add struct pci_saved_config, embedded in struct pci_dev as saved_config,
-and move the saved configuration space header from
-pci_dev.saved_config_space[] into its header[] array. Convert
-pci_save_state(), pci_restore_config_space_range(),
-pci_store_saved_state(), pci_load_saved_state() and the saved
-configuration space accessors to it.
+This series can be found on GitHub:
 
-struct pci_saved_config will hold everything the PCI core saves from a
-device's configuration space, starting with the header. The header stays
-embedded in struct pci_dev, as before, so that saving it cannot fail.
+  https://github.com/dmatlack/linux/tree/liveupdate/pci/savedstate/v3
 
-No code outside the PCI core accesses saved_config_space[] directly any
-more, so nothing else needs to change.
+This series replaces the per-capability save buffers and
+pci_dev.saved_config_space with a single per-device store of saved
+configuration space indexed by offset, lays out struct pci_saved_state
+the same way, and adds helpers for drivers to preserve struct
+pci_saved_state across a Live Update.
 
-No functional change intended.
+The main motivation here is Live Update. VFIO snapshots a device's state
+with pci_store_saved_state() when the device is first opened and
+restores it with pci_load_and_free_saved_state() when it is last closed.
+A Live Update can happen in between, so VFIO needs to pass this state to
+the next kernel.
 
-Signed-off-by: David Matlack <dmatlack@google.com>
----
- drivers/pci/pci.c          | 10 +++++-----
- drivers/pci/saved-config.c |  4 ++--
- include/linux/pci.h        | 14 +++++++++++++-
- 3 files changed, 20 insertions(+), 8 deletions(-)
+This is not safe today because the layout of struct pci_saved_state is
+defined by the kernel that produced it: which capabilities get a record,
+how large each record is, and what each word in it means.  Nothing ties
+a saved value back to the register it came from, so preserving it as is
+would turn the private layout of every capability save buffer into Live
+Update ABI [1]. Indexing saved values by configuration space offset
+makes the layout a property of the hardware rather than of the kernel
+version, so it can be preserved as a bitmap of saved DWORDs plus their
+values, and the next kernel can decide per register what to restore.
 
-diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
-index f3d58b5e7a5d..2b685df92a89 100644
---- a/drivers/pci/pci.c
-+++ b/drivers/pci/pci.c
-@@ -1968,9 +1968,9 @@ int pci_save_state(struct pci_dev *dev)
- 	int i;
- 	/* XXX: 100% dword access ok here? */
- 	for (i = 0; i < 16; i++) {
--		pci_read_config_dword(dev, i * 4, &dev->saved_config_space[i]);
-+		pci_read_config_dword(dev, i * 4, &dev->saved_config.header[i]);
- 		pci_dbg(dev, "save config %#04x: %#010x\n",
--			i * 4, dev->saved_config_space[i]);
-+			i * 4, dev->saved_config.header[i]);
- 	}
- 	dev->state_saved = true;
- 
-@@ -2013,7 +2013,7 @@ static void pci_restore_config_space_range(struct pci_dev *pdev,
- 
- 	for (index = end; index >= start; index--)
- 		pci_restore_config_dword(pdev, 4 * index,
--					 pdev->saved_config_space[index],
-+					 pdev->saved_config.header[index],
- 					 force);
- }
- 
-@@ -2102,7 +2102,7 @@ struct pci_saved_state *pci_store_saved_state(struct pci_dev *dev)
- 	if (!state)
- 		return NULL;
- 
--	memcpy(state->config_space, dev->saved_config_space,
-+	memcpy(state->config_space, dev->saved_config.header,
- 	       sizeof(state->config_space));
- 
- 	cap = state->cap;
-@@ -2132,7 +2132,7 @@ int pci_load_saved_state(struct pci_dev *dev,
- 	if (!state)
- 		return 0;
- 
--	memcpy(dev->saved_config_space, state->config_space,
-+	memcpy(dev->saved_config.header, state->config_space,
- 	       sizeof(state->config_space));
- 
- 	cap = state->cap;
-diff --git a/drivers/pci/saved-config.c b/drivers/pci/saved-config.c
-index 8c0addc496c4..26ffba2c7980 100644
---- a/drivers/pci/saved-config.c
-+++ b/drivers/pci/saved-config.c
-@@ -34,7 +34,7 @@ u32 pci_saved_config_get_dword(struct pci_dev *dev, unsigned int off)
- 	if (!pci_saved_config_valid_off(off))
- 		return 0;
- 
--	return dev->saved_config_space[off / sizeof(u32)];
-+	return dev->saved_config.header[off / sizeof(u32)];
- }
- EXPORT_SYMBOL_GPL(pci_saved_config_get_dword);
- 
-@@ -52,5 +52,5 @@ void pci_saved_config_set_dword(struct pci_dev *dev, unsigned int off, u32 val)
- 	if (!pci_saved_config_valid_off(off))
- 		return;
- 
--	dev->saved_config_space[off / sizeof(u32)] = val;
-+	dev->saved_config.header[off / sizeof(u32)] = val;
- }
-diff --git a/include/linux/pci.h b/include/linux/pci.h
-index a8075a246b18..1385ac94845c 100644
---- a/include/linux/pci.h
-+++ b/include/linux/pci.h
-@@ -334,6 +334,18 @@ struct pci_vpd {
- 	u8		cap;
- };
- 
-+/**
-+ * struct pci_saved_config - a device's saved configuration space
-+ * @header: the configuration space header
-+ *
-+ * Private to the PCI core, defined here only so that it can be embedded in
-+ * struct pci_dev. The header is embedded so that saving it cannot fail. Use
-+ * pci_saved_config_get_dword() to read a saved value.
-+ */
-+struct pci_saved_config {
-+	u32		header[PCI_STD_HEADER_SIZEOF / sizeof(u32)];
-+};
-+
- struct irq_affinity;
- struct pcie_bwctrl_data;
- struct pcie_link_state;
-@@ -522,7 +534,7 @@ struct pci_dev {
- 	atomic_t	enable_cnt;	/* pci_enable_device has been called */
- 
- 	spinlock_t	pcie_cap_lock;		/* Protects RMW ops in capability accessors */
--	u32		saved_config_space[16]; /* Config space saved at suspend time */
-+	struct pci_saved_config saved_config; /* Saved config space */
- 	struct hlist_head saved_cap_space;
- 
- #ifdef CONFIG_HOTPLUG_PCI_PCIE
+[1] https://lore.kernel.org/linux-pci/aukvTvnfyAvahb51@google.com/
+
+The same change also makes saving and restoring capabilities simpler
+and more robust:
+
+  - Capability save buffers were allocated at ten sites (plus one
+    hand-built by a quirk) across three phases of a device's life, and
+    four of them (AER, DPC, PTM, TPH) ignored allocation failure, so
+    nothing in the PCI core reported which capability went unsaved. Now
+    a device's saved state is allocated at one point during device
+    setup, and a failure is reported.
+
+  - Each capability's save and restore routines had to walk the same
+    registers in the same order through a buffer cursor, and code
+    elsewhere had to know which entry held which register. Now saving
+    is a single pass over a bitmap of reserved registers, each restore
+    routine names its registers by offset, and the common logic lives
+    in one small helper library (drivers/pci/saved-config.c).
+
+Outside of the new helper library (about half of which is comments),
+patches 1-19 remove about 180 lines.
+
+Series Overview
+---------------
+
+This series implements the following:
+
+  1. Stop stex from using pci_dev.saved_config_space as a scratch
+     buffer (patch 1).
+
+  2. Add accessors for the saved configuration space header, convert
+     amdgpu to them, and move the header into a new struct
+     pci_saved_config (patches 2-4).
+
+  3. Extend struct pci_saved_config to capability registers.
+     Capabilities reserve registers by offset during device setup, and
+     the values are allocated in one array once every capability has
+     been initialized (patch 5).
+
+  4. Lay out struct pci_saved_state as a bitmap of saved DWORDs plus
+     their values (patch 6).
+
+  5. Convert PCIe, PCI-X, LTR, L1SS, AER, PTM, TPH, DPC, ACS and VC to
+     the store, one capability at a time (patches 7-17).
+
+  6. Replace the per-capability save functions with a single pass over
+     the reservation bitmap (patch 18).
+
+  7. Remove struct pci_cap_saved_state and the code that managed it
+     (patch 19).
+
+  8. Add helpers that preserve a struct pci_saved_state in memory
+     handed over with Kexec HandOver (KHO) for the next kernel, which
+     callers reference by its physical address (patch 20).
+
+Design Notes
+------------
+
+  - The configuration space header is embedded in struct pci_dev, as
+    before, so that saving it cannot fail. Capability registers are
+    saved only if they were reserved during device setup.
+
+  - The reservation bitmap and the saved values are allocated during
+    device setup. If either allocation fails, the device is still added
+    but only its header is saved.
+
+  - struct pci_dev grows by 16 bytes on x86_64. Each device also
+    allocates the bitmap (8 or 128 bytes) and one DWORD per reserved
+    register, in place of up to ten per-capability allocations.
+
+Patches 14 and 18 change behaviour slightly: DPC Control is saved only
+if platform firmware granted the OS control of DPC, and PCIe capability
+registers are saved with raw DWORD reads.
+
+Merge Plan
+----------
+
+This series applies on top of the next branch of liveupdate.git
+(507b1167dcd8), which contains v11 of the PCI core support for Live
+Update series [2] plus fixups from its review.
+
+This series is targeting Linux 7.6, and is intended to go through the
+PCI tree once the PCI core support for Live Update series has landed.
+Patches 1 and 3 touch the stex and amdgpu drivers, and need Acks from
+the SCSI and amdgpu maintainers to go through the PCI tree.
+
+Patch 14 should be applied after commit b7e91bf93854 ("PCI/portdrv:
+Bind DPC service based on host_bridge->native_dpc") in the PCI tree's
+aer branch. It saves DPC Control only on ports where that commit binds
+the DPC service. Without that commit, DPC would be left disabled after
+a reset on ports where the OS owns AER but not DPC.
+
+[2] https://lore.kernel.org/linux-pci/20261118223704.3286085-1-dmatlack@google.com/
+
+Testing
+-------
+
+All patches were build-tested individually. The series was tested
+using the VFIO selftests, which reset devices many times and so exercise
+the PCI core's save and restore paths, in a QEMU VM using an emulated
+igb device, and on bare metal using Intel DSA and NVMe devices on an
+Intel Emerald Rapids server.
+
+To check that the series does not change what gets restored, every PCI
+config write made by the kernel with and without this series was traced
+in QEMU (pci_cfg_write trace event) while performing FLR, PM and VF
+resets, runtime suspend/resume under vfio-pci, and the VFIO selftests on
+an igb device below a PCIe Root Port, and while resetting a PCIe switch
+Downstream Port. The writes to all of these devices were identical. Of
+the capabilities this series touches, that setup covers PCIe and AER.
+
+The series was also build-tested on x86_64, i386, arm64 and ppc64le,
+with gcc and clang at W=1, with sparse, with CONFIG_PCI_LIVEUPDATE
+enabled and disabled, and with each of CONFIG_PCIEAER, CONFIG_PCIE_DPC,
+CONFIG_PCIE_PTM, CONFIG_PCIEASPM and CONFIG_PCI_IOV disabled.
+
+The helpers in patch 20 were tested with the PCI Live Update selftests
+[3], extended so that the test driver preserves each device's struct
+pci_saved_state along with the device. On x86_64, arm64 and riscv64 in
+QEMU, for every tested topology, the next kernel retrieved the preserved
+state, dropped a saved DWORD it does not reserve, and wrote back on
+restore a register that had been changed before the Live Update. The
+test driver also preserves a second copy of the state, which the next
+kernel discards with pci_liveupdate_discard_saved_state(). The full set
+of patches used for testing can be found on GitHub:
+
+  https://github.com/dmatlack/linux/tree/liveupdate/pci/savedstate/v3-test
+
+[3] https://lore.kernel.org/all/20261202003955.3607156-1-dmatlack@google.com/
+
+Future Work
+-----------
+
+The next version of the VFIO PCI Live Update series will use the new
+helpers to preserve the state that VFIO captures with
+pci_store_saved_state(), in place of [PATCH v6 05/27] [4]. Please see
+the PCI core Live Update Roadmap for the rest of the planned work:
+
+  https://lore.kernel.org/linux-pci/20261001232133.560284-1-dmatlack@google.com/
+
+[4] https://lore.kernel.org/linux-pci/20261102153656.1431701-6-vipinsh@google.com/
+
+Separately, a failure to allocate the saved state could be made fatal
+to device setup, so that no code has to handle the saved state not
+being available, and pci_saved_config_available() could be removed.
+pci_device_add() returns void today, so a device whose saved state
+could not be allocated is still added.
+
+AI Assistance
+-------------
+
+This series was developed with the help of an LLM-based coding
+assistant, which was used to draft code and commit messages and to
+review the series. I reviewed every change and take full responsibility
+for all of it.
+
+Changelog
+---------
+
+v3:
+ - Rebase onto the next branch of liveupdate.git, which contains the
+   PCI core support for Live Update series, and target the PCI tree
+   (Pasha).
+ - Drop the patch that allocated the DPC save buffer during device
+   setup, and reserve DPC Control only if platform firmware granted the
+   OS control of DPC (Lukas).
+ - Move the configuration space header into the store, with new patches
+   to convert stex and amdgpu away from pci_dev.saved_config_space
+   (Lukas).
+ - Allocate the reservation bitmap sized by the device's configuration
+   space instead of embedding a 4096-byte-sized bitmap in struct
+   pci_dev (Lukas).
+ - Rename struct pci_saved_caps to struct pci_saved_config, give its
+   functions a pci_saved_config_ prefix, and rename the read/write
+   accessors to get/set (Lukas).
+ - Make the get accessors return the saved value, and add
+   pci_saved_config_available() for callers that read saved values
+   back (Lukas).
+ - Drop the per-capability "unable to reserve" error messages, and warn
+   once from the store instead when a device describes a register past
+   the end of its configuration space (Lukas).
+ - Keep the local aer variable in the AER save and restore functions
+   (Lukas).
+ - Take the ACS Egress Control Vector size from the saved ACS
+   Capability register.
+ - Fix inaccurate claims about allocation failures being silent, and
+   explain earlier why the quirk-built save buffers can go (Lukas).
+ - Reserve the L1SS registers once the reservation bitmap exists, and
+   WARN on reservations made before then (Sashiko).
+ - Don't save a Downstream Port's L1SS registers from the port's own
+   pci_save_state(), since the device below it saves them (Sashiko).
+ - Reserve, save and restore only the PCIe capability registers that
+   the device implements (Sashiko).
+ - Reserve the ACS registers all or nothing, fall back to enabling ACS
+   from scratch if they could not be reserved, and bound the saved
+   Egress Control Vector by what was reserved (Sashiko).
+ - Access saved values with READ_ONCE() and WRITE_ONCE(), and update a
+   saved 16-bit register with a single store (Sashiko).
+ - Add pci_liveupdate_discard_saved_state() to free preserved state that
+   will not be retrieved (Sashiko).
+
+v2: https://lore.kernel.org/linux-pci/20261106004218.604799-1-dmatlack@google.com/
+v1: https://lore.kernel.org/linux-pci/20260924173501.856380-1-dmatlack@google.com/
+
+
+David Matlack (20):
+  scsi: stex: Don't use pci_dev.saved_config_space as a scratch buffer
+  PCI: Add accessors for the saved configuration space header
+  drm/amd/pm: Use pci_saved_config_get_dword() to restore config space
+  PCI: Move the saved config space header into struct pci_saved_config
+  PCI: Add an offset-indexed saved config store for capability registers
+  PCI: Lay out struct pci_saved_state by configuration space offset
+  PCI: Save PCIe state in the saved config store
+  PCI: Save PCI-X state in the saved config store
+  PCI/ASPM: Save LTR state in the saved config store
+  PCI/ASPM: Save L1SS state in the saved config store
+  PCI/AER: Save AER state in the saved config store
+  PCI/PTM: Save PTM state in the saved config store
+  PCI/TPH: Save TPH state in the saved config store
+  PCI/DPC: Save DPC state in the saved config store
+  PCI: Save ACS state in the saved config store
+  PCI/VC: Split the VC Resource Control restore into a helper
+  PCI/VC: Save VC state in the saved config store
+  PCI: Save reserved capability registers in a single pass
+  PCI: Remove the per-capability save buffers
+  PCI: liveupdate: Add helpers to preserve struct pci_saved_state
+
+ Documentation/PCI/liveupdate.rst              |   3 +
+ .../drm/amd/pm/swsmu/smu13/smu_v13_0_6_ppt.c  |   8 +-
+ drivers/pci/Makefile                          |   3 +-
+ drivers/pci/access.c                          |   2 +-
+ drivers/pci/liveupdate.c                      | 147 +++++-
+ drivers/pci/pci.c                             | 432 +++++++----------
+ drivers/pci/pci.h                             |  63 +--
+ drivers/pci/pcie/aer.c                        |  69 ++-
+ drivers/pci/pcie/aspm.c                       | 109 ++---
+ drivers/pci/pcie/dpc.c                        |  45 +-
+ drivers/pci/pcie/ptm.c                        |  37 +-
+ drivers/pci/probe.c                           |  12 +-
+ drivers/pci/quirks.c                          |  30 +-
+ drivers/pci/saved-config.c                    | 453 ++++++++++++++++++
+ drivers/pci/setup-res.c                       |   4 +-
+ drivers/pci/tph.c                             |  65 +--
+ drivers/pci/vc.c                              | 282 ++++++-----
+ drivers/scsi/stex.c                           |  11 +-
+ include/linux/kho/abi/pci.h                   |  32 ++
+ include/linux/pci.h                           |  39 +-
+ include/linux/pci_liveupdate.h                |  28 ++
+ 21 files changed, 1169 insertions(+), 705 deletions(-)
+ create mode 100644 drivers/pci/saved-config.c
+
+
+base-commit: 507b1167dcd868ab7ad0fdb92051a723aa4bb44d
 -- 
 2.98.0.rc1.299.g237ac43ce3-goog
 
