@@ -1,100 +1,109 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2362F606A321
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 16:44:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 552E7606A321
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 16:46:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N5UZjq8o
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J++qjriz
 Received: by kanga.kvack.org (Postfix)
-	id 82B3D6B05BB; Tue, 15 Dec 2026 11:43:58 -0500 (EST)
+	id 773FA6B05C1; Tue, 15 Dec 2026 11:46:17 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7DB946B05BC; Tue, 15 Dec 2026 11:43:58 -0500 (EST)
+	id 745136B05C2; Tue, 15 Dec 2026 11:46:17 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 6CA396B05BD; Tue, 15 Dec 2026 11:43:58 -0500 (EST)
+	id 65A186B05C3; Tue, 15 Dec 2026 11:46:17 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 4094F6B05BB
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 11:43:58 -0500 (EST)
-Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id B3C69120775
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 16:43:53 +0000 (UTC)
-X-FDA: 85546789146.29.F62BA4D
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf31.hostedemail.com (Postfix) with ESMTP id 09EAF20006
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 16:43:51 +0000 (UTC)
-Authentication-Results: imf31.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=N5UZjq8o;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf31.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 06DB46B05C1
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 11:46:16 -0500 (EST)
+Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 9BB7A802A2
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 16:46:16 +0000 (UTC)
+X-FDA: 85546795152.24.921A389
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf04.hostedemail.com (Postfix) with ESMTP id D34DC4000A
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 16:46:14 +0000 (UTC)
+Authentication-Results: imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=J++qjriz;
+	spf=pass (imf04.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797353032;
-	b=zT1dFPdBIgNPP/1Fy0QQhvHurLWxXNBQdZx3asi5sGFo2dT4h+LtXgx/DH1+324fIcV9Rs
-	9pDgtLkpItjUP9eao5fAR1vJITGkgKFPaK52jSH4ahjmHV28J9bsvEfkRqUP36xt1BekQ9
-	BaGtfFyAH99e45VLLoyI6L/Cc3eXSK0=
+	t=1797353174;
+	b=u1aluu38DQx0mhOESpz/2NgwC7UYbkhThSDcQT6uwqWDMSb/GxilDs9R5KdxmgDQS9Io5q
+	ObSMyJ/ooSi1nR5cBvPPGzGVAJaQ1QcGfx0CICxJzvNRKEkChhmrAOLrcIz5t9nbLoWQe8
+	T8huWAF8OzH/lzu2mc5VW8a35nmM/vs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797353032;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797353174;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=RyUly0hmcYSgjgOKfjFWgJeMknhx6S42G4oIjngnIU4=;
-	b=S2Ap9F+eiQYTSOSeqRf4vFxSvMYyxMqBlv8aTs/YltOufPMrYcCOmYyY/m0EbMnKOIkL6P
-	4aro8VZm5mOnvnB/QvQgcluJ1pVpzzzvr3O3/CgwLEvDRcxyK7wCXglRmmP7cglBORfVLu
-	6TWiJCkDaijX2rbab4xcBJpZ72te1As=
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=US0OUMvpe4AcLGeuhAx3oFzYbNGLWNy/NcbOetUjDOY=;
+	b=RfncsVaN9Q0ikp5/iKq6O2HR0oAW1YQYvpWD5EIhii6az1vGdELBlufOYxVe0WZ7uFj7Pt
+	Uqhwnh5mztK0yWChdqX3NGCQmSHVausSzzmjGkais7a21d6ZV6CysRYgeTuA0dqJLxaZfM
+	8R8KIJz1xtW+10dYZv5b/g3pqzRp/qs=
 ARC-Authentication-Results: i=1;
-	imf31.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=N5UZjq8o;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf31.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=J++qjriz;
+	spf=pass (imf04.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 51BC542A6C;
-	Tue, 15 Dec 2026 16:43:51 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 735AE1F00936;
-	Tue, 15 Dec 2026 16:43:50 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 376B060DEB;
+	Tue, 15 Dec 2026 16:46:14 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7F031F00936;
+	Tue, 15 Dec 2026 16:46:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797353031;
-	bh=RyUly0hmcYSgjgOKfjFWgJeMknhx6S42G4oIjngnIU4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=N5UZjq8oQikp1jFjznnhY+Zbmy7AO/GAhLf8rPYvcgsaSzkEUsbnY2vWQb7mtzBRH
-	 Uk7RytyzoQFfV44Bo40GMRL2NT0Kb9FbID4FDJDlZtH2kB9YU94JUI4xgVaJRiWzYA
-	 rK80dw9nxJ073QDlje+b+Ek4cFn0Lio9WZF4ioXCWN8r/EH2vqOIWBqpyA5ZFATIwT
-	 nvxHlQxJF3iLzDREeATpDnJSXlKDWk9Gba0WU4aJw1ANfomtIMdX3CsHbXYqSwbLjI
-	 6vrJ3NHMWa0wNG44AiEGA7941sP+8Xjk6MiaAwM/f2kHQH/OGRlbVQPx/EuAE7ZLwX
-	 Ebfa7RG4b3h2w==
-Message-ID: <sashiko-outbox-271104@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v1 12/14] arm64/mm: Preserve contiguous PTE layout
- across protection changes
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ryan Roberts" <ryan.roberts@arm.com>, "Catalin Marinas" <catalin.marinas@arm.com>, "Will
- Deacon" <will@kernel.org>, "Mark Rutland" <mark.rutland@arm.com>, "Aneesh
- Kumar K.V" <aneesh.kumar@kernel.org>, "Andrew Morton" <akpm@linux-foundation.org>, "Nick
- Piggin" <npiggin@gmail.com>, "Peter Zijlstra" <peterz@infradead.org>, "David
- Hildenbrand" <david@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, "Vlastimil
- Babka" <vbabka@kernel.org>, "Mike Rapoport" <rppt@kernel.org>, "Michal
- Hocko" <mhocko@suse.com>, "Lorenzo Stoakes" <ljs@kernel.org>, "Dev Jain" <dev.jain@arm.com>, "Linu
- Cherian" <linu.cherian@arm.com>
-Cc: linux-mm@kvack.org
-In-Reply-To: <20261214164156.176202-13-ryan.roberts@arm.com>
-References: <20261214164156.176202-1-ryan.roberts@arm.com>
- <20261214164156.176202-13-ryan.roberts@arm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797353173;
+	bh=US0OUMvpe4AcLGeuhAx3oFzYbNGLWNy/NcbOetUjDOY=;
+	h=From:Date:Subject:To:Cc;
+	b=J++qjrizNxOxJNtSkF0LfHymq49y55iym9gerQeyMxgKgBe3SzCSko8hDxpjSBXiv
+	 8DcWK18J7J70p9LTYrZe4PZy6tTaTyYmIX4VkNP89yOEzZgFmWUCMuCj7lpoQs44SB
+	 ZMpJKovOog69+T3t1PoVHnEMbw6Hj/9IWcPvHvQzbsDXalw1IkhxOzCJkIZXcvP5W7
+	 +KO1+GrWynW1hWD/38BDicRxpRFoaDATrpZpZFQ/C+YbQmJUO3o5LAZoV8VxDewT3c
+	 Dyhkr6UW142giSPLlR/6K4/PNQyPUOnIIWE7scyxueryv6VseaUKcat0cgFKZsoqKO
+	 JXSz1VeRhLXtg==
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Date: Tue, 15 Dec 2026 16:46:04 +0000
+Subject: [PATCH v2] mm/mincore: use correct swap entry for large swapped
+ out shmem folios
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 16:43:50 +0000
-X-Rspamd-Server: rspam04
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261215-fix-mincore-large-shmem-swap-v2-1-c962f32550d3@kernel.org>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/43NQQ6CMBBA0as0s2ZMWxSQlfcwLEoZYKK0ZGoQQ
+ 7i7kRO4/Yv3N0gkTAlqtYHQwoljgFrZTIEfXRgIuYNagdW2MFaX2POKEwcfhfDpZCBM40QTpre
+ bMfdVm1+r1hntIVMwC/W8Hvy9yRSMnF5RPsdtMb/6J7wYNOiKtnSaLoXrzrcHSaDnKcoAzb7vX
+ 0039gPJAAAA
+X-Change-ID: 20261207-fix-mincore-large-shmem-swap-3c8b398ba10c
+To: Hugh Dickins <hughd@google.com>, David Hildenbrand <david@kernel.org>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ "Liam R. Howlett" <liam@infradead.org>, 
+ Suren Baghdasaryan <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
+ Jann Horn <jannh@google.com>, Andrew Morton <akpm@linux-foundation.org>
+Cc: linux-mm@kvack.org, ljs@kernel.org, 
+ Hang Zhengyang <hang.zhengyang1010@gmail.com>, stable@vger.kernel.org, 
+ Rik van Riel <riel@surriel.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5879; i=ljs@kernel.org;
+ h=from:subject:message-id; bh=aKGhp2/XUrqkkKFMrfwjMT5bTBwRMocdNYfaI5lTqOk=;
+ b=owGbwMvMwCV2fu7ZrsZH9SKMp9WSGLIV8y5+vnF+QhPzBTvJ9Qv5tRZHvc9sNLBYxRTXYyDdP
+ FvwVodoRykLgxgXg6yYIsvzL+L7g0TC5nVe8HeDmcPKBDKEgYtTACbCv4Hhn875TX/cxY7yMR3/
+ NLujy+7/GwZD5u6Y5h0bN0pNW7dDYgPDXxEZ2/aT207eTTj38Bfbg3liF8KEsr36kiv+fNh2fc+
+ aSl4A
+X-Developer-Key: i=ljs@kernel.org; a=openpgp;
+ fpr=E7F417BF5214569E89D04F46CF9DCD8A81E27F14
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: D34DC4000A
 X-Rspam-User:
-X-Rspamd-Queue-Id: 09EAF20006
-X-Stat-Signature: 8g1txt4one33y5mojehxy4q6bd9skkij
-X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: arrfx3j341dkidjgwyc8qi4d1ehtejs7
+X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797353031-331239
-X-HE-Meta: U2FsdGVkX1+8bbIu3n3f9rRHutBJX14dWv3PEykA7ROQBPn1ExhHJKQ5QpfNR4V+uQUaGClUpb0Zd8tscX6Du0GCFGSJBBMYhM+y2mfnF+jJdFclsL9u2ouHxPQLoln70bF7VKrSNAWcYzSxzpna2pHOBNnbOz9zrCkkY4bvsRnnkFbhrr7ptovXSUCB5ZWSv/5KP5aQLXPpymmBBBLbPbCHqpTpsEihoMbrMFxxUy1A3/2Y5ecwNqi1UozzF2SE7mKK2gNyV/oNd1YPiofHSUzWem4GXyahjE+bhmukhH7uHP0086BKcUrvSeUajS7AbDYlbBNTdLbfLoLfYQ6nVkDhxqr+D7Mcv2gjOmvBN4V599t170+Ryjdn8n2N7z8jAqoScqJskRaRs7zifvxyyo1Lc7YNtNyAXlUuFCqwMJ19A4Pzy2GtnqkNrcxYAqqEvnCQTQXEJ6VMJkNHX55dHxVPpFfuao4WKuZ5Ccm4OAjDIKHz37GB7/juv6n3IKS3smBtz3dTPlAjfDWRVy8fgwrxnT1u624z+OnNaVF9ehrGSwM5ienrFHW6KBLYDnsVlhk1H593SZq/aI7uT0sXhCY4bAWrquERHNhu/9oa24QlJMwlfeCwFP2Iwhx0vRHOaNE8GrRrhmBtIVNRh1tG3iXf4XfoKnmOQss8UL28vYctDeGwKLv3jXehatiFTPCMo4M0SKqJ8IczhuIeHbZofXZs2BO+u2ryG3qjjZVF6eDmLT2m6BynByzbrLMIdYAaxT5Qz2EFOVMobZKj/l4gsfoT0JGzXCi/A8J60/Jqluxq4jzo8MSUAI9VnwVvttV4WVvhS0uzf1auNTJptwHPOPhUM4vNGyaCjLEjCmeoEFcRep+id/sQ/Eb0TH/DZ0tKePohy2BbvDsWvZYjxXii3CSBHx47wZ+c5DPtr8TBT47o4xluGeNb25CPfFlBhiJvWIJ7OaD2TiH3d6GaLWT
- dKpfAkvb
- 5WqIuN9SHFChVolsvds951Wp7b2NH/Tiw32XJ8DdqnVpSugryiTrrdkfSh3GX3CFyfzVh7hMWN61Pn7ChMUADbTHKTY5hqCQD0RTzu7EZGhjIseDdtp+VmkzgFc4Zpjf/LaXCYeIXjy7hMBExBVZI9T+XDjNh0ikll1YT0KQXjKm8h1MfYSxNC10XByN/NKOftOlW7Hskt9jFqbDOX4VNmvQKOXvPS7DMoGfNJ6ZrTv5NvDi6RZi6W2kYsKNoSPzzEgNVHBzWj60ceZt/FBVzkVv599IXv60ALIe41gJQKNXqyi1DqTzGvYLFRWfg/Pv2edyWAacBhmfTsaaZsGxD3I+VBZ7mskH+JCsnI/VBwK2qjxqIw++zcMHFOeIBm4WdFWHEqAzbRuprsti3ImpabhQmIbq694EnDuWs+D5xm71mjV8JBp3xtcpfpbPmk8sDClYGGfPJsUvmnd2a0z6wXVI6vsiEpvd5/vucKDp91a3LJeiIJHlT2N9J+0PrJpyFcawRNXJZeTWazHfzIcOsBJmZ2prNUg5MLYWZ4EiUMUFXU4sDCgu8hdnLje2zgJEoMFs9qTeZvUhZ+V8ESojYSOTblL+GgbjqyFXVzanD0pQJkEdSOAMbbNijAmSQeAGEZY9nby1xEkzvG2KqrTlFoGxumEbgdXMAX9PVSN1/yDSsJWdiWIvuff5KB83lApcFViwuNAb7ZPxm9djo1VgsaGC4RkgP44Evj75DMz1EOMG0Cbbwc5jwo/0PIqgKn5h4O9YdlC9/IWlV687uV9cBnGMqPcrORdgslzWVvCaBzXAlT5DDKyXE/VeDbw==
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1797353174-161517
+X-HE-Meta: U2FsdGVkX1/Sn5bUbdPoP9VFbzsorhgSQauOP1/W7692zNnnqjYgGlGa8K7DUhoImexGjLQrITdRm/mfv9TqKifZ2Kizkh0vlg9jw0d66/+wpiC4IGs2oYnJbClKpqz/ua5IlGKbvht+g+arDkOJauBJ1K3Rzx3jTq5oTUbSXyQQ0keJvY1TjGskjKgbfhZE5peSZevC50vHuVSPUUGMr1DyXpnn9Y02bkofVGx+zT5yCANwsKRrd+fB4P53YVnLAEeyzF0hLpDt6M9keW8PAo6b9x3sMOuCAHmYK2o8sI8rkqBQx5LsizpNJZdj+OJvAaZxf/5WrwINKiV23qUtGweGLzAORTyWT3oqfxSP0pBUUn+wMVjRSktKHVXOWhxjLIpzpUgQmOKAzpDUT4Y2ibB0X+EDSH9+Nsen6gn/rOT2i9PsnQPfgsRq12RXw/e67oixgDFCV+PbYP9K2OkE5OwOn8zCgj0cGu02XqMsL4aQSNcQtPo1utKhMUQzerFUyzzg8FsDyI+IuTm1iXNaWdvddBBvEiJuurMlNULL/34z8ZQ08SSb8rRjp8JUldDoP57iCWm7z7pLjTQFfyu5I9HGEKk+eM8+C/ZTvR20YNgTapi1wmM2d6lzMKtVHDyoD3Qi0e2sw/TkixM56T3/V8RVr4YLky+ysRpFpJ/Q5AOJ+lmfufR0FqMjjUnLA+7x7JOD9NFf+cInSDkbrkjUjO570W04GoR0ptcg1/v5+Kfdi1U2WFL7NlOUV8v9ghYdPvKFi4j8uHasW0rAGMA2QZf9Jd8h8UTKtuRg9VKLwq+tmZTI11N4qn4pL0MvJEqPdnPXsc/Gm2DScp0c7omk2tXcIIMu8J3ZbtkLkEzOa62LG7GF0b7FSLQpBPD9C/Ei8JftTJ8MaFDIS4+W1roHVubc24ohevzo7APU99KUsl+zlAM9eJPKMbNQnFwGOT5++XKZrq2wDak05rxIk3Z
+ un395PD9
+ 01diSVUMNLnud2pe3L/BADuUZMSAEdXxmNqofzq2ZVZGMY+myCMzw1qrQtep229ZPIrpG9IiegZjPQ3lNdR1wFsOnmEtevnX2ULBvQJUiDWle04JnOBjnHkeqzh9uohFiHS/D5ipFmaE4KQ5ZSCJe9KAjZgwSMUD9LnbTpE8uTDkYn8KnFXvxJbasAzh0g5B+F3d7nMTwVIXfUobLa2bEJNOPTjWIXbj2mN3S4y0lvK2rBLfk1TAL7ufuwZhmyUbPtCuC5zmvT+9BUwHDkIXxJoOB1NleaOfWBE0HlfhTIXDRJBsvHtUmPdtOT7emiTi2BF9MbYxKRNNbkt/gmG2A8Q9yHZ/Iju4hrOH5s7NBRBj/X2Df9fGn8IEbXjO8POWwveOCXNT3c4jgm6JW28054Ryyyd+jNZb1tuOOItYkquRN+ExFqrn2XEqUZrLVwIlAaxbZRZs0XsHcSlP5ZvXkVunljpBWwSYu4cZ4w/7HXSahf0qNVrr35wqkVEM/wpEgBQ/QLEq7zzfRZ97P5g8yywIWCSDCHq0xwQSiB82r5EQ/lCbwBN6/VaH4Fajh2YnznOvAHIOZCDJzb6yxILV/OSxCXpkw5+WxY6grQFmcuJx6g2PWbDMbX0f/IQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -103,140 +112,176 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] arm64/mm: partial-block TLBI in modify_prot_commit_ptes()
-  breaks SMMUv3 SVA
-- [Medium] arm64/mm: unconditional broadcast TLB flush unfolding
-  PROT_NONE contptes
-- [Low] arm64/mm: modify_prot_commit_ptes() stops folding nr > 1 batches
-  on BBML3
---
+A swapped out large shmem folio is stored in the page cache as a single
+multi-index entry, which however contains the swap entry of its first page
+only.
 
-commit 661f8bf23c6b2a3d7a4943f5adf65c47cfb62830
-Author: Ryan Roberts <ryan.roberts@arm.com>
+mincore_page() as a result incorrectly looks up this entry for every page
+in the folio's range and checks the swap cache for the first entry only,
+thus misreporting residency.
 
-arm64/mm: Preserve contiguous PTE layout across protection changes
+This is an issue as the swap cache may contain only some of the folio's
+pages if it is partially swapped in.
 
-This commit updates modify_prot_commit_ptes() and the contpte helpers to
-preserve PTE_CONT on whole blocks, including present-invalid (PROT_NONE)
-blocks, and to invalidate partial commit edges on systems without BBML3.
+For instance, madvise(..., MADV_WILLNEED) could read in only the first page
+of a folio, after which mincore() reports the entire range as resident.
 
-> diff --git a/arch/arm64/include/asm/pgtable.h b/arch/arm64/include/asm/pg=
-table.h
-> index a7bced9b9b8fc..c3f4cf8272957 100644
-> --- a/arch/arm64/include/asm/pgtable.h
-> +++ b/arch/arm64/include/asm/pgtable.h
+Fix this by introducing shmem_swap_entry() and using it in mincore_page().
 
-[ ... ]
+This function looks up the entry and its order under the i_pages lock and
+offsets the swap entry to that of the page at the specified index.
 
-> @@ -1630,14 +1635,14 @@ static __always_inline void contpte_try_fold(stru=
-ct mm_struct *mm,
->  static __always_inline void contpte_try_unfold(struct mm_struct *mm,
->  				unsigned long addr, pte_t *ptep, pte_t pte)
->  {
-> -	if (unlikely(pte_valid_cont(pte)))
-> +	if (unlikely(pte_present_cont(pte)))
->  		__contpte_try_unfold(mm, addr, ptep, pte);
->  }
+While here, de-duplicate shmem swap sub-entry lookup with
+shmem_swapin_folio() in shmem_swap_sub_entry().
 
-[Severity: Medium]
-Does unfolding present-invalid (PROT_NONE) contiguous PTEs here trigger
-an unnecessary broadcast TLB flush in contpte_convert() once
-mm_tlb_flush_pending(mm) has returned to zero?
+Fixes: 809bc86517cc ("mm: shmem: support large folio swap out")
+Reported-by: Hang Zhengyang <hang.zhengyang1010@gmail.com>
+Closes: https://lore.kernel.org/all/20261206042154.2023282-1-hang.zhengyang1010@gmail.com/
+Cc: stable@vger.kernel.org
+Reviewed-by: Rik van Riel <riel@surriel.com>
+Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+---
+v2:
+* Factored out a helper for offsetting into a large swap entry and used it in
+  shmem_swapin_folio(), as per Baolin.
+* Collected Rik's Reviewed-by, thanks.
 
-On systems without BBML3, contpte_convert() unconditionally calls
-__flush_tlb_range().  After change_prot_numa() completes tlb_finish_mmu(),
-steady-state NUMA hinting faults in do_numa_page() ->
-numa_rebuild_large_mapping() rebuild each page one PTE at a time under
-vmf->ptl, unfolding on page 0 and re-folding on page 15 of every
-CONT_PTE_SIZE block.  That doubles synchronous broadcast TLB shootdowns
-from 32 to 64 per 2MB PTE-mapped large folio, even though a present-invalid
-PTE cannot be cached in the TLB when pte_accessible(mm, pte) is false.
+v1:
+https://lore.kernel.org/r/20261207-fix-mincore-large-shmem-swap-v1-1-a6b7a0e56ad4@kernel.org
+---
+ include/linux/shmem_fs.h |  1 +
+ mm/mincore.c             |  5 +++-
+ mm/shmem.c               | 66 ++++++++++++++++++++++++++++++++++++++++++++----
+ 3 files changed, 66 insertions(+), 6 deletions(-)
 
-Gating the flush in contpte_convert() on pte_accessible(mm, pte) would
-avoid the extra shootdowns.
+diff --git a/include/linux/shmem_fs.h b/include/linux/shmem_fs.h
+index f89b4b151133..fecdc466a614 100644
+--- a/include/linux/shmem_fs.h
++++ b/include/linux/shmem_fs.h
+@@ -171,6 +171,7 @@ static inline void shmem_uncharge(struct inode *inode, long pages)
+ #endif
+ extern unsigned long shmem_partial_swap_usage(struct address_space *mapping,
+ 						pgoff_t start, pgoff_t end);
++softleaf_t shmem_swap_entry(struct address_space *mapping, pgoff_t index);
+ 
+ /* Flag allocation requirements to shmem_get_folio */
+ enum sgp_type {
+diff --git a/mm/mincore.c b/mm/mincore.c
+index 0fe50f8a7e62..1e4e8ab3bc57 100644
+--- a/mm/mincore.c
++++ b/mm/mincore.c
+@@ -107,9 +107,12 @@ static unsigned char mincore_page(struct address_space *mapping, pgoff_t index)
+ 		return 0;
+ 
+ 	if (xa_is_value(folio)) {
++		softleaf_t entry;
++
+ 		if (!shmem_mapping(mapping))
+ 			return 0;
+-		return mincore_swap(radix_to_swp_entry(folio), true);
++		entry = shmem_swap_entry(mapping, index);
++		return mincore_swap(entry, true);
+ 	}
+ 	present = folio_test_uptodate(folio);
+ 	folio_put(folio);
+diff --git a/mm/shmem.c b/mm/shmem.c
+index a5713109c843..783e4ac07471 100644
+--- a/mm/shmem.c
++++ b/mm/shmem.c
+@@ -1238,6 +1238,66 @@ static bool shmem_free_swap(struct address_space *mapping,
+ 	return nr_pages;
+ }
+ 
++/*
++ * A large swap entry is that of the first page in its range, so if index points
++ * to the middle of it, offset it to get the sub entry.
++ */
++static softleaf_t shmem_swap_sub_entry(softleaf_t swap, pgoff_t index,
++		int order)
++{
++	pgoff_t offset;
++
++	if (!order)
++		return swap;
++
++	offset = index - round_down(index, 1 << order);
++	return swp_entry(swp_type(swap), swp_offset(swap) + offset);
++}
++
++/* Get raw softleaf entry at specified index, and the order of the entry. */
++static softleaf_t __shmem_softleaf_entry(struct address_space *mapping,
++		pgoff_t index, int *order)
++{
++	softleaf_t softleaf = softleaf_mk_none();
++	XA_STATE(xas, &mapping->i_pages, index);
++	void *entry;
++
++	*order = 0;
++
++	xas_lock_irq(&xas);
++	entry = xas_load(&xas);
++	if (xa_is_value(entry)) {
++		softleaf = radix_to_swp_entry(entry);
++		*order = xas_get_order(&xas);
++	}
++	xas_unlock_irq(&xas);
++
++	return softleaf;
++}
++
++/**
++ * shmem_swap_entry() - Look up the softleaf entry backing a page of a
++ * swapped out shmem mapping.
++ * @mapping: The shmem mapping.
++ * @index: The page offset within @mapping.
++ *
++ * Large swapped-out folios comprise single entries in the mapping spanning the
++ * folio's range, so account for this by offsetting into the entry as necessary.
++ *
++ * Return: The swap entry of the page at @index, a swapin-error marker if one is
++ * present there, or an empty entry if it is not swapped out.
++ */
++softleaf_t shmem_swap_entry(struct address_space *mapping, pgoff_t index)
++{
++	int order;
++	const softleaf_t entry = __shmem_softleaf_entry(mapping, index, &order);
++
++	if (!softleaf_is_swap(entry))
++		return entry;
++
++	return shmem_swap_sub_entry(entry, index, order);
++}
++
+ /*
+  * Determine (in bytes) how many of the shmem object's pages mapped by the
+  * given offsets are swapped out.
+@@ -2538,7 +2598,6 @@ static int shmem_swapin_folio(struct inode *inode, pgoff_t index,
+ 	struct swap_info_struct *si;
+ 	struct folio *folio = NULL;
+ 	int error, nr_pages, order;
+-	pgoff_t offset;
+ 
+ 	VM_BUG_ON(!*foliop || !xa_is_value(*foliop));
+ 	index_entry = radix_to_swp_entry(*foliop);
+@@ -2562,10 +2621,7 @@ static int shmem_swapin_folio(struct inode *inode, pgoff_t index,
+ 	}
+ 
+ 	/* index may point to the middle of a large entry, get the sub entry */
+-	if (order) {
+-		offset = index - round_down(index, 1 << order);
+-		swap = swp_entry(swp_type(swap), swp_offset(swap) + offset);
+-	}
++	swap = shmem_swap_sub_entry(swap, index, order);
+ 
+ 	/* Look it up and read it in.. */
+ 	folio = swap_cache_get_folio(swap);
 
-[ ... ]
+---
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+change-id: 20261207-fix-mincore-large-shmem-swap-3c8b398ba10c
 
-> diff --git a/arch/arm64/mm/mmu.c b/arch/arm64/mm/mmu.c
-> index a61464cf73673..e30c01edfc7fc 100644
-> --- a/arch/arm64/mm/mmu.c
-> +++ b/arch/arm64/mm/mmu.c
-> @@ -2336,7 +2336,41 @@ void modify_prot_commit_ptes(struct vm_area_struct=
- *vma, unsigned long addr,
->  			     pte_t *ptep, pte_t old_pte, pte_t pte,
->  			     unsigned int nr)
->  {
-> -	set_ptes(vma->vm_mm, addr, ptep, pte, nr);
-> +#ifdef CONFIG_ARM64_CONTPTE
-> +	VM_WARN_ON(pte_cont(old_pte) !=3D pte_cont(pte));
-> +
-> +	if (pte_present_cont(old_pte)) {
-> +		unsigned long end =3D addr + nr * PAGE_SIZE;
-> +
-> +		/*
-> +		 * A commit can cover only part of the range cleared at start
-> +		 * and split a block that was cleared in full. Invalidate the
-> +		 * addresses which may be transitioning contpte -> !contpte
-> +		 * before installing their PTEs.
-> +		 */
-> +		if (!IS_ALIGNED(addr | end, CONT_PTE_SIZE) &&
-> +		    !system_supports_bbml3()) {
-> +			unsigned long head_end =3D ALIGN(addr, CONT_PTE_SIZE);
-> +			unsigned long tail_start =3D ALIGN_DOWN(end, CONT_PTE_SIZE);
-> +
-> +			if (addr < head_end)
-> +				__flush_tlb_range(vma, addr, min(head_end, end),
-> +						  PAGE_SIZE, 3, TLBF_NOWALKCACHE);
-> +
-> +			if (tail_start < end && tail_start >=3D head_end)
-> +				__flush_tlb_range(vma, tail_start, end,
-> +						  PAGE_SIZE, 3, TLBF_NOWALKCACHE);
-> +		}
-> +
-> +		contpte_set_ptes(vma->vm_mm, addr, ptep, pte, nr);
+Cheers,
+-- 
+Lorenzo Stoakes (ARM) <ljs@kernel.org>
 
-[Severity: High]
-Can flushing only the partial sub-block ranges here break Arm SMMUv3 SVA
-invalidation on hardware requiring ARM_SMMU_OPT_FULL_CONT_RANGE_INV?
-
-In mm/mprotect.c, commit_anon_folio_batch() can split a cleared
-CONT_PTE_SIZE block with mixed PageAnonExclusive() subpages into unaligned
-sub-batches (including nr =3D=3D 1) and call modify_prot_commit_ptes() on e=
-ach.
-__do_flush_tlb_range() forwards those exact partial [start, end) bounds to
-mmu_notifier_arch_invalidate_secondary_tlbs().
-
-For Arm MMU-700 (erratum 3777127) and MMU-S3 (erratum 3673557), a single
-range invalidation must span the full contiguous block.  When a split
-sub-batch has nr =3D=3D 1, arm_smmu_tlbi_add_range_cmd() also downgrades the
-request to a non-range single-page invalidation (tg_enc =3D 0), allowing
-stale contiguous IOTLB entries to survive alongside the newly installed
-non-contiguous PTEs.
-
-Aligning the edge invalidations to CONT_PTE_SIZE boundaries, as
-contpte_convert() does, would satisfy the full-block invalidation
-requirement.
-
-> +	} else {
-> +		__set_ptes(vma->vm_mm, addr, ptep, pte, nr);
-> +		if (nr =3D=3D 1)
-> +			contpte_try_fold(vma->vm_mm, addr, ptep, pte);
-> +	}
-
-[Severity: Low]
-Should this branch still fold nr > 1 batches when system_supports_bbml3()
-is true?
-
-Previously modify_prot_commit_ptes() called set_ptes(), which re-folded
-aligned CONT_PTE_SIZE blocks via contpte_set_ptes().  With this change, a
-previously unfolded large folio undergoing a batched mprotect() in
-prot_commit_flush_ptes() is never re-folded even on BBML3 systems where
-folding needs no BBM invalidation, leaving it demoted to base-page TLB
-entries and keeping pte_batch_hint() at 1.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214164156.1762=
-02-1-ryan.roberts@arm.com?part=3D12
 
