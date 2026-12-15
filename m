@@ -1,118 +1,106 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EA8B8606A31F
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 07:37:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 02E28606A331
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 07:53:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rkq+Itpl
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=odkeEwNc
 Received: by kanga.kvack.org (Postfix)
-	id 4000B6B05B3; Tue, 15 Dec 2026 02:37:13 -0500 (EST)
+	id BA28E6B00EF; Tue, 15 Dec 2026 02:53:46 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 3AF116B05B4; Tue, 15 Dec 2026 02:37:13 -0500 (EST)
+	id B77526B05B1; Tue, 15 Dec 2026 02:53:46 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 278BA6B05B5; Tue, 15 Dec 2026 02:37:13 -0500 (EST)
+	id AB29D6B05B2; Tue, 15 Dec 2026 02:53:46 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id A60736B05B4
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 02:37:12 -0500 (EST)
-Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id A7D8FA8EA7
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 07:37:10 +0000 (UTC)
-X-FDA: 85545411420.13.EEDA7C5
-Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
-	by imf23.hostedemail.com (Postfix) with ESMTP id E5DF0140010
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 07:37:08 +0000 (UTC)
-Authentication-Results: imf23.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=rkq+Itpl;
-	spf=pass (imf23.hostedemail.com: domain of xavier.qyxia@gmail.com designates 209.85.214.172 as permitted sender) smtp.mailfrom=xavier.qyxia@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
+	by kanga.kvack.org (Postfix) with ESMTP id 7E1616B00EF
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 02:53:46 -0500 (EST)
+Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id EFCF0140609
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 07:53:45 +0000 (UTC)
+X-FDA: 85545453210.26.C2DC93D
+Received: from mta1.migadu.com (out-75.mta1.migadu.com [95.215.58.75])
+	by imf11.hostedemail.com (Postfix) with ESMTP id BE44640009
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 07:53:43 +0000 (UTC)
+Authentication-Results: imf11.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=odkeEwNc;
+	spf=pass (imf11.hostedemail.com: domain of hao.ge@linux.dev designates 95.215.58.75 as permitted sender) smtp.mailfrom=hao.ge@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797320229;
-	b=YuRNdYvPhVBpILxOIR5wnaeGBpxKOSe9kQ/TP72Bu/2UAeckGUW8aoZsDtPZZRHMXZGYOT
-	vbo56VR1qBrAFmLrTLGxgI+FWdY6a8+bKUC+3JiZG5FJ81VX6dURHvVO7P2POPG9EVq4NU
-	7Rj/aRDpJq69XpI3nAcZUqNRFXzGj4Q=
+	t=1797321224;
+	b=Dkr/gAvCqfnqu2UteBPncQmbUDLB0MccvAkCVfjJadLMt7kKahng/6TfDRMn8nFm/paUnr
+	O1o7ISa8x4YEOuK68c8ED31kO4uq4PEHIJeoBPxO8OeVD3ctrGkzNgWX9QTY0d8x8XfRyJ
+	7QFkwRwQtV11EhAgDQsLY7zyUsL5rR8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797320229;
+	s=arc-20220608; t=1797321224;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=+FIO38tPUnTY1bMXWkt3wY1YhnGwNwg5VhRHBgoa6aY=;
-	b=crymKO1cs0VEmmpYHbag7ndK7PiSTGHfOkSFW35Yy+tdZoLSmd5jL01K8likVYmH1X+ncP
-	Z7noPERSjUjnxjLZ0ZZ2vEkP2z0d8MMbzqmw13WRXGozWPzY0A4j7gQ3x0mc1BZokTYX55
-	wnjsdIqsGK5Yh2bxy52I9PXDTX7ig10=
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=0gWDMJTxYRQkHfqb71K9Hovd0Y2PAIaUPPtwhwpsBlc=;
+	b=ngCrqOZXFgXntebQ7tKnZEVY5hKv6qjIWPDPpLCEuPzRj/k6YxeTZXHkUC0MmRbTN8bMkv
+	1dEPzXerm4wyPyqWuTeKlWFrnTQi28CxgdTlaPmnZByaOyu38q10eMgWerlpfvxUop8lNK
+	mF+SJLOAUmSyxe782ND2rdN3caAIiJw=
 ARC-Authentication-Results: i=1;
-	imf23.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=rkq+Itpl;
-	spf=pass (imf23.hostedemail.com: domain of xavier.qyxia@gmail.com designates 209.85.214.172 as permitted sender) smtp.mailfrom=xavier.qyxia@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
-Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f04e3bf46dso3739055ad.2
-        for <linux-mm@kvack.org>; Mon, 14 Dec 2026 23:37:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797320228; x=1797925028; darn=kvack.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+FIO38tPUnTY1bMXWkt3wY1YhnGwNwg5VhRHBgoa6aY=;
-        b=rkq+Itpl3P7czXLbRHOs82upIz7qEl2f/KG3JsceyBdjzqksytCCommpztR8UBsz9Y
-         HuQpnwu2RrKYvwBcVrV+ClP9j/1wYi0yBL3sTzbdPaCSw8xGg3ssresrXl3tPhdzpMqc
-         rp6rZYIdBUgnj4RZmZAtgyDxS37Ibbel+FJxYN5/hbs9349jaoHUxTiTmo7tz01ffzL0
-         c8t2f5FiiVzg2w/dyFczKKfFAdw6RQ+kOxoE2lYx8LsZHQb6gjbC3vDjXqqz/SQllYZj
-         IMXRaOyyw8RIfcfm5Z/zqD5gXZ4J0n+el9RR5U15rv1HuzzAWGfMJVeFUtRcvV9bwRQ1
-         iIew==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797320228; x=1797925028;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+FIO38tPUnTY1bMXWkt3wY1YhnGwNwg5VhRHBgoa6aY=;
-        b=BNvFbDp+GGKjPzPkTeARilz22QItRr+baAwN0XtD3wmfSay2KYfWtsQe5GsjMGMYEr
-         gEObo8WX+njL3rapAMPM/J33lQZLx1ZCAY7EnV9r0QPdpBHct91an0iCZXXkk7WW9u9u
-         v/JkoMy0D615r+es5tdKLHHi3Tv/VQtBG+kuIVFzsiagL2J/QM7pO1dG5gxVTkDHBK1/
-         cbRcZTWI39cPkxfWq594z+onvbBfCO3X1OWC7H/Uo4hZa8dlZno6Rp/ujSBQHdgVIrt7
-         TrfFMbar6Yl79hNNw5HF9m9JpehmoIQQQLPEbUuVewQnVqX2sRN0FZofiggypLgsiZYz
-         Syfw==
-X-Forwarded-Encrypted: i=1; AL+hErEHziqqweydqja1NneOUVjEbukzSJYdDYvk94fQyLT7g1g2jQUo/s1mybi2KCIdi4fUV+1HLu2e+w==@kvack.org
-X-Gm-Message-State: AB4q+uHQWk1ErlR3FzBjUUj+E43JDNQkUSO7gnLdHfJfTu+KPZh++Xio
-	Vv7Il5Tz27mhc4AmCLOQsS7+DbW1JC3lsNb5kco/D/Ho4rTtCJTr/LT9yjVqUep/
-X-Gm-Gg: AZFdTZeL8SgpcyOSe7bluOZ0kxUp8orlQ9NWnz/MgsyFJra2ZVLfh9vB2NLUEKzdXLX
-	qG2whetrotR301RuXW4jDL0bVOmmZXdSQg9tdomCxj3ZWaUuHZzN5aFrSXn3WxAC8nAzcy2C8ks
-	1IyiUK8sovogPO2EizkCG7C4jhxMR53u8nBWTAE6RSDseRPdtBhmySDvvUQU6J6yVxRtXUSqqNr
-	ChWGeSXOYZKmts1neCfB/CbUJnWrTqRcgcpOSunw0iLZxqoEprfF2Y3vp3FX3buMPmg8FPY7YaD
-	T2Xfibjm7x7tWK2R8B67uEYiHQIY+wjgIToUz2UHiF5AOLvJ+Q/K/tGaBJp8FF/OEMt4BQ/DsLt
-	uLL532Pb13bb0mLAKFp+sM2PfQ/Elfsd2HbYy+20RRnSKasZKLagTyV2M1Qb1U8ZuKnkDDW2nz5
-	K2XVT/5udIVql4wz+DLQqCNwi5uGEY3EeeinYqdjhBzRxDHefN94lWbakpNu0EDd5aeMF2kgXAi
-	WXNRhkB3WCDkCFEwrsOJMSzABBCXaju2pOaykZbbkFXspxBQa3HLgDHNI6V8w7xuXHSJkbKHB50
-	9nSjICxPwpBxWksqCb0XbGl9k/BFMWfw2Dy3jiTDhoSubNIw8QFsGJoj/5lzcR2irQ==
-X-Received: by 2002:a17:902:fd85:b0:2f0:2a4b:8f82 with SMTP id d9443c01a7336-2f4a9516d5amr71068765ad.32.1797320227723;
-        Mon, 14 Dec 2026 23:37:07 -0800 (PST)
-Received: from szth-acg-baixin10897724.szth.baidu.com ([120.72.52.138])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509b9f049sm10782135ad.47.2026.12.14.23.37.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 23:37:07 -0800 (PST)
-From: Xavier Xia <xavier.qyxia@gmail.com>
-To: vbabka@kernel.org
-Cc: hannes@cmpxchg.org,
-	zhujun2@cmss.chinamobile.com,
-	linux-mm@kvack.org
-Subject: [PATCH] tools/mm: page_owner_sort: report input read errors
-Date: Tue, 15 Dec 2026 15:34:03 +0800
-Message-ID: <20261215073403.3376995-1-xavier.qyxia@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	imf11.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=odkeEwNc;
+	spf=pass (imf11.hostedemail.com: domain of hao.ge@linux.dev designates 95.215.58.75 as permitted sender) smtp.mailfrom=hao.ge@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=ob3MqchvpTnVtBCUE4qlu6tlHBPxzOATvUpK4cUcxtY=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797321222; v=1; x=1797926022;
+ b=odkeEwNcLl4N7w3UK9QVnwstYnUitWsJ9JT0UqVe2yvSpWQzmdgdCGUN30p/pRCuQK2jJtEI
+ Ggx40Y+VyXpCIm4uEWUkUrGIgxv/qx8CsXY0Z1BCnISzwZQNJBkMLC9TvmEYOmlZ5LV00ADtJ3r
+ MIqOdd7jrkU/ZyqyeeCNBDbk=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id 1922fe11e020b72f;
+	Tue, 15 Dec 2026 07:53:42 +0000
+X-Mizu-Trace-ID: 1922fe11e020b72f
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <96a72139-cbe6-4a00-90ca-d4fd07eb7bc9@linux.dev>
+Date: Tue, 15 Dec 2026 15:53:26 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Stat-Signature: refnap3d1jj3hcdqqyxsa9p9cndr434e
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 07/10] mm/vmalloc: undo what a failed vmap_page_range()
+ installed
+From: Hao Ge <hao.ge@linux.dev>
+To: Uladzislau Rezki <urezki@gmail.com>
+Cc: Suren Baghdasaryan <surenb@google.com>, Dev Jain <dev.jain@arm.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ "David Hildenbrand (Arm)" <david@kernel.org>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
+ "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+ Shrikanth Hegde <sshegde@linux.ibm.com>,
+ Alexander Potapenko <glider@google.com>, Marco Elver <elver@google.com>,
+ Dmitry Vyukov <dvyukov@google.com>, Dennis Zhou <dennis@kernel.org>,
+ Tejun Heo <tj@kernel.org>, Christoph Lameter <cl@gentwo.org>,
+ linuxppc-dev@lists.ozlabs.org, kasan-dev@googlegroups.com,
+ linux-mm@kvack.org, Sashiko <sashiko-bot@kernel.org>
+References: <20261203092728.157806-1-hao.ge@linux.dev>
+ <20261203092728.157806-8-hao.ge@linux.dev> <axmSYSASzxsGQLou@milan>
+ <2f703c03-fe7e-4eb3-b39d-2c80f79d0cfd@linux.dev> <axp9dfB6gVAGu0UH@milan>
+ <axrc9EENNEUQMr7m@milan> <8682ec45-d1c1-4c4c-b77f-b3794a5bb5f3@linux.dev>
+Content-Language: en-US
+In-Reply-To: <8682ec45-d1c1-4c4c-b77f-b3794a5bb5f3@linux.dev>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-Rspam-User:
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: E5DF0140010
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1797320228-464639
-X-HE-Meta: U2FsdGVkX1/ABmWQeE9kurPkRCfSIf9XScZsbmO/cewtQT0fMRPtLtYxbMZkKD3Batw526C0rpg51DlI18GIffniltAA0RUepuuBCYNoya9jwhvOsY7clVqTX+X05DFkxFyyFyG1U9lTSnECsx42xn4GtzyTnlhl816EKqBmQTLH8qvwr65Upv9lq0gZgGbYgDgg9qm4tkRFhQrObxPKxW9ZghwuiQwJ+xyrwyRzwXnofeysYUqrlU4iriXxtT1gGGfb0mL3UJQn6um829TepMlbWztESmbOrTlFAMmeqdzvwvT4W1LG6Rco+FpOCRZOnOWVOOiTlG0/yVGhoFcZS20PT/zQmxkvCafN/ARL+qPPhExxYtEsvlamtmDMpz25vDj3VCg1rVWQhBA6OIP2lIo8z7BKaePwOm1/sHz35wjlMJmm5PiKWAZ7cvagjs4Se0fPpRQyqT1CJANvYr0HlVS5lcsAKQ+A6AYpPOoaMF9fqhnQwGFqu8N6tL8zUyVwso33Oqq0oKk2LzKxVmn0tbOiLsVSN0Ik89vpCmgq0zSrsQtaG93ebZ+llFbEpXmVk5wufpBKZPLYtgJeDVJD0pwzY/MjiO/4/CCm3KXZ3kho7mo/+mI01dPeji4qm/zpma56kVkUzv6a6cKuF5OffaxCa3kUjn5E6oUSi5TZEi6XZHv33m3stwEhUBzVzCsA1axFNtGpRTD2q6wU+kQxrnbH3x/rPs9uhJ78aUgPFr5WbpJmosV4aAor4BvDtPc4hgAh0w7t4aLOR+WcQC+IRceLIaZB2HFnKffV1uqAjOybcBOxmXDKeShzY0HRtl2XMTWvdoIVJjsB/F4I91sBY6Fe8KpPThmJCBD8um1gnApFSlNwLhI+FWticW7S2t4kHhUuDs2R5lj2vEhGv6QdQz+DShZgcFuqqP5MhJ3IClw1b3psShKYRgK7GGJUaPLOM1CfYP3IasndOdA+EB1
- sHtgWtaP
- lQ/waA6HKortsmIvZ6i6m4LJ5JSqsxVZ7EKAGkplcP4sjRxMsxSQA9glMxJv1R0PaOUKZqja0cBFZHz08PPcRXvf4hrFdB0uV3fIRJ4PX92KncBsU2v85U2FMHqcMS0SGak/Yb1xNvadsp/eGyyE+y7/WXfWvKjRUbe9601xfxWedwJINq7ODpwkCeCrwWeqiqvGQ5rR1u4pvl2VOX4D/DeX7SAtNuCwS0xrzsGILSV5/uXxLKBBki/oxWqkn4lTeEwFXaDffLIjS3hpoke6iX29cAZmoJlvuTHHYgTWcXz91oa7NIAXEtEaJqCOZplxH5vIVmCCKYN2PvUQVenr3imVjQYA7cxgsCpzqP71Z0niyCFQKYnQIB/+/lAwHa3agMn31gl4zsDsBWsHX60Gd3f/VGLS8bUldIafqaFgKtMJO829EiEKNCmzYG5cba/vY/B8PJhR+Ng/ZtN10y+ayPI8jO6eJklFOliPqSzN0wlmtegWWlKEJ25l1Piq9tcXQy7NE9GRF+j4e+BHjCVtH3jfsSez7HX+NfBbbl1nVkMsiYICiNFJb7/XbDAiazMTAEL7tLTeRkecBdhZfsKBeG8+PBiyd8DwAFLhLo32Nxa/8wJgLWp367Uy6+JGg+RR13vHfSW5+r77JkThH97BCjDbrkfFcwS9WunystNM8NRSPPPQltUq3FMO207kQHi4jOhgVezifiw35Fhj1CMQGGAfXyw==
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: BE44640009
+X-Stat-Signature: 6dn6yfm66ors91r6z1n7trhsxccnhhfg
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1797321223-472925
+X-HE-Meta: U2FsdGVkX18OzsO88sNhEignkN2AyFKh1711n2BJOYyud08d2xPqnHo6MJNxFq642IBGdMqPdHnhjzdmdagf/dE7Q5F2nzY/k+2Pz1N+3k+pbXDijg2t4BVVf9AGiW9A00Omv8Da3vnFqebWgfqAlpwkwmz8KqN/+PurEjSvZwSJhaybrPvM5XJF9Feo77akLEMhE20C5r4lzaRzMP1sH+Y2bwXGIXf/WxMi41de95T9iK+8Kw5MnA46ge6wQWyOg/ZYRzxSsrua5oKCcnIfAoeREbmRMkbcbUNeTAfCGLCj6jck7fTKLShM0c6G2Xn64/hcUwUxPpGNfGjOLe9JHpZujEcDAeysdeoOH0gmksLaKo7qxSaxsGGOnKvaZm3F/AqyH3qc8FhaPppnsM7/vHrdTA65oMcdvLAU9Gmy37guBdYa887w09nCOo1CQIwsxHeOycExN8NvYjbWxJUdcRZJXbIt7hZYbVW0Jq2lOnXgdGCxYriLo7RZkTguGdJMYei2hiTDRCn3qRiO5QFMUNV2Vu1DcHSQ6OVMczYM9jGwos7h638NKyFUiZyqHTvdkTSNzj1rNx1Ngqdt2fsdAQwlwDg1ks2Y2VlkX8mzHvE0fES0zfQAIP80b939qVvWQaZK3HQJqBor7xGpAPf6w9IMEobOzu8ww7gDx/ssNpKBV6dksHMG37OccFo8gtnfJSwAJve9tyML+PW8asrf3qXYv1ENTDmKbN/t1aCQMtuo0FDNXQOm040R0gvrT09y83VDhBmXWXLVxWAuwf1QZ6eMByZ/wf93aQcZ7kjkVo+cwBwvMEOqB2N8PmA48sbPodGV5ASHSNL3tFYfSpCeQRXpugnPWJlYQS3Ffujz7kcCRl3F3lzMSUcYpNBX6qOYZGwv7i/BOlH4A2/VbfFnDJrBch9hNFnlIjw5Hl8D3JuI1S2LwkY5OlAYGN20m/2uTIZcXg3b50s13bC6Vl0
+ eo+Zafc/
+ b0nw5o4PlWFcDut4yj0ohj98S7CQz4eINZ2EuMO//koWB1hlowjzl0ITfDwTC6yH4XEE37/5OV5i19/vje7V/ec9CESKS4omd6Af37J933hppnWJ7BUDVSNz7FK/PMYnCuf/71Rfyys3Orrvx3rMhVO/k7nZx8icxg+BSV1mvfbVsDOQ+CYYPlVkrXJWbZCkebKHnRDKCpJ2X3NWwDNxdu1xWrG+Mzep8G738ZO6+R92XXPVW98nOuoC20WDA5LePG2PnffWrXUNnJkK11aX4hRkMWwssWNPGLt+s8dklWOgnUS7bH2oUCtS3M5SLi6dm0pFq+09a0rI/EPuyqGsPgf8ggEuuGmlXpV542OYaSelNxxkzHhaRIvhG43kN5l7DSNJ6F6foMjEjoaahg78mH2w/UTR5lXWKxf1dntRv1RBrhFs8D3KjM3IetPwZIOsRaPF+h+qDwZwdrBQafzhHxqDcVSbRSMgBvci/jA1BB2tx6J7BMXbNXrfvgBiY43ind2mEF6WBJf8e2XJb3V8wVMlTdHjPPhPNZSSlvemi1dnSr5tzCHBe9QMpgDT9kmNnw0mbH2ORDAsJvfIdsHcFguRcZ4qH2dsd/tVgx3m3MMotvZc=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -121,52 +109,142 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The input loop stops when read_block() returns a negative value.
-main() then opens the report without checking whether the input stream
-failed. A read error after complete records can therefore produce a
-partial report with a successful exit status.
+Hi Ulad
 
-On Linux, pass a directory as input to reproduce the error:
+On 2026/12/11 14:26, Hao Ge wrote:
+> Hi Ulad
+> 
+> On 2026/12/11 01:10, Uladzislau Rezki wrote:
+>> Hello, Hao.
+>>>
+>>>>>>  int vmap_page_range(unsigned long addr, unsigned long end,
+>>>>>>  		    phys_addr_t phys_addr, pgprot_t prot)
+>>>>>>  {
+>>>>>> +	unsigned long mapped_end = addr;
+>>>>>>  	int err;
+>>>>>>  
+>>>>>>  	if (WARN_ON_ONCE(!PAGE_ALIGNED(addr)))
+>>>>>> @@ -372,11 +384,26 @@ int vmap_page_range(unsigned long addr, unsigned long end,
+>>>>>>  		return -EINVAL;
+>>>>>>  
+>>>>>>  	err = vmap_range_noflush(addr, end, phys_addr, pgprot_nx(prot),
+>>>>>> -				 ioremap_max_page_shift);
+>>>>>> -	flush_cache_vmap(addr, end);
+>>>>>> -	if (!err)
+>>>>>> +				 ioremap_max_page_shift, &mapped_end);
+>>>>>> +	if (err) {
+>>>>>> +		/* Undo the part the walk installed before it failed. */
+>>>>>> +		if (mapped_end > addr)
+>>>>>> +			vunmap_range_nokmsan(addr, mapped_end, true);
+>>>>>>
+>>>>> Why do we use vunmap_range_nokmsan() here? Shall we just remove PTEs
+>>>>> without flushing? Since the mapping failed and should not have been
+>>>>> used.
+>>>>>
+>>>>> Just __vunmap_range_noflush()? Why do we need to flush the caches and TLB?
+>>>>
+>>>> Yes, the mapping failed and should not have been used. But we
+>>>> cannot guarantee that nobody maps the same address with different
+>>>> pages later and then accesses it. We do not flush the TLB when
+>>>> mapping, so the stale entries stay wrong until somebody flushes
+>>>> them.
+>>>>
+>>>> This is based on my limited understanding; I may well be wrong.
+>>>>
+>>> No problem, i also may be wrong.
+>>>
+>>> We have a reserved vmap address space, i.e. via allocator. If we
+>>> fail to setup PTEs. Do you have a real example how, when and whom
+>>> it can be reused?
+> 
+> Yes, back when I dug deep into vmalloc, I was already impressed
+> by how well designed this whole vmap logic is. For the users
+> that go through the allocator you are right, the lazy purge
+> covers the reuse. But there is another kind of user: it takes
+> its VA once and then manages it itself. alloc_tag is the
+> example, let me show how it works.
+> 
+> At boot:
+> 	vm_module_tags = execmem_vmap(MODULE_ALLOC_TAG_VMAP_SIZE);
+> 	module_tags.start_addr = (unsigned long)vm_module_tags->addr;
+> 
+> execmem_vmap() is a __get_vm_area_node() over the EXECMEM_MODULE_DATA window.
+> 
+> So the whole tag region is one vm_area, allocated once. It is never returned:
+> there is no vfree() in its life at all, the area sits in the busy tree until reboot.
+> 
+> It grows on demand as modules load: module_tags.size tracks how far the reservations reached,
+> vm_module_tags->nr_pages how far the mapping got.
+> 
+> For brevity, I'm not going into the code, just describing the concept.
+> When a reservation extends past the mapped region, vm_module_tags_populate() needs to set up
+> mappings for it.
+> 
+> vm_module_tags_populate
+>     alloc_pages...
+>         vmap_pages_range...
+>             fail halfway
+> 
+> Even though alloc_tag disables further population when vmap_pages_range() fails, it will not
+> attempt to call vmap_pages_range() again later. But some other module might adopt the same approach
+> to manage its own memory region someday. If that module does not disable the feature after a
+> vmap_pages_range() failure, a subsequent vmap_pages_range() call could trigger the issue I described.
+> 
+> So to sum up: callers may grow and shrink their privately reserved address range via vmap/vunmap,
+> and we should do our best to support them.
+> 
+>>>
+>> OK.
+>>
+>> <snip>
+>> 5.10.2.3 Details of TLB Use
+>> ===========================
+>> ...
+>> Subject to the limitations given in the previous paragraph, the processor may cache a translation for any linear
+>> address, even if that address is not used to access memory. For example, the processor may cache translations
+>> required for prefetches and for accesses that result from speculative execution that would never actually occur in
+>> the executed code path.
+>> ...
+>> <snip>
+>>
+>> So, TLB has to be flushed.
+> 
+> Right. make sense.
+> 
+> Let's think about how to fix the issue reported by Sashiko.
 
-  tmp=$(mktemp -d) || exit 1
-  cc -O2 -Wall -Werror tools/mm/page_owner_sort.c \
-      -o "$tmp/page_owner_sort" || exit 1
-  mkdir "$tmp/input-dir" || exit 1
-  "$tmp/page_owner_sort" "$tmp/input-dir" "$tmp/report.txt"
-  printf 'exit=%s\n' "$?"
+Sorry to keep coming back to this one.
 
-The read fails with EISDIR, but the command creates an empty report
-and exits with status 0.
+I've thought about it some more and wanted to run one idea by you,
+though I'm not fully sure it's the right one:
 
-Check the input stream error indicator before opening the output.
-Report a failing read and exit with failure, leaving any existing
-output untouched. Preserve normal end-of-file handling.
-
-Verified on Linux that the reproducer exits with status 1 and leaves
-the report path untouched. Also injected an input error after the first
-complete record and checked that valid and empty inputs still produce
-the same reports.
-
-Assisted-by: Codex
-Signed-off-by: Xavier Xia <xavier.qyxia@gmail.com>
----
- tools/mm/page_owner_sort.c | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/tools/mm/page_owner_sort.c b/tools/mm/page_owner_sort.c
-index 89e59bcba270..d5db75df5c85 100644
---- a/tools/mm/page_owner_sort.c
-+++ b/tools/mm/page_owner_sort.c
-@@ -969,6 +969,11 @@
- 			goto out_free;
- 	}
- 
-+	if (ferror(fin)) {
-+		perror("read input");
-+		exit(EXIT_FAILURE);
-+	}
++void vunmap_range_nokmsan(unsigned long addr, unsigned long end,
++                         bool can_resched)
++{
 +
- 	fout = fopen(argv[optind + 1], "w");
- 	if (!fout) {
- 		usage();
++       WARN_ON_ONCE(irqs_disabled());
++
++       flush_cache_vunmap(addr, end);
++       __vunmap_range_noflush(addr, end, can_resched);
++       flush_tlb_kernel_range(addr, end);
++}
+
+My thinking is that the case the report describes isn't reachable anymore.
+kvmalloc() bails out when irqs_disabled() since 693c2e04e3f1, and I couldn't
+find another in-tree caller doing a gets here with IRQs off.
+
+I'd appreciate your valuable feedback.
+
+Thanks
+Best Regards
+Hao
+
+> 
+> Thanks
+> Best Regards
+> Hao
+> 
+>>
+>> --
+>> Uladzislau Rezki
 
