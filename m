@@ -1,151 +1,122 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id F08AB606A31D
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 14:35:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id ACED4606A31F
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 14:50:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AgKrzSGX
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LJyFi+q9
 Received: by kanga.kvack.org (Postfix)
-	id 13E016B05B9; Tue, 15 Dec 2026 09:35:25 -0500 (EST)
+	id 928EC6B00EF; Tue, 15 Dec 2026 09:50:56 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 0C7786B05BB; Tue, 15 Dec 2026 09:35:25 -0500 (EST)
+	id 8D9356B05B1; Tue, 15 Dec 2026 09:50:56 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id ED1AC6B05BC; Tue, 15 Dec 2026 09:35:24 -0500 (EST)
+	id 7C7D86B05B2; Tue, 15 Dec 2026 09:50:56 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id C403F6B05B9
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 09:35:24 -0500 (EST)
-Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 5EDFC1206FD
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 14:35:24 +0000 (UTC)
-X-FDA: 85546465368.01.8A76CC9
-Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
-	by imf02.hostedemail.com (Postfix) with ESMTP id 67FF480017
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 14:35:22 +0000 (UTC)
-Authentication-Results: imf02.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=AgKrzSGX;
-	arc=pass ("google.com:s=arc-20260327:i=1");
-	spf=pass (imf02.hostedemail.com: domain of glider@google.com designates 74.125.82.47 as permitted sender) smtp.mailfrom=glider@google.com;
-	dmarc=pass (policy=reject) header.from=google.com
-ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1797345322;
-	b=fWhNHiTcjYf3WwriId7SFgk+ya+iQUtAsAJNt8IFl8wfq7hahXfta08EOkWXps+9acMklW
-	k4rNjBNuj6HUJbwYc1vwAy67QjXygmdj8tlquAfFoXYzQMKPD9NCg+PLWV5vf9NtHyG2u0
-	LLSjflYsHeB0kDx9ecpQpPEhWeYJEME=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797345322;
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 1580F6B00EF
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 09:50:56 -0500 (EST)
+Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id A937AC0734
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 14:50:55 +0000 (UTC)
+X-FDA: 85546504470.27.AEC276C
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf25.hostedemail.com (Postfix) with ESMTP id AD598A0014
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 14:50:53 +0000 (UTC)
+Authentication-Results: imf25.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=LJyFi+q9;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf25.hostedemail.com: domain of mason@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=mason@kernel.org
+ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
+	t=1797346253;
+	b=SflCX9Kn/+ch3skFCASUeCHDSqC3eOqeOdyY381oVhjuVLmCqjVxylvL2l4koiD6rrOMrX
+	KS4DieKOvMVDDt0oZUmup8H8vnIFNg7PKaKGZb6SkqbM/e/BxslC4zgUHOnpkRN42dpBZS
+	jlv8fbfjttESiZi/DJHkMKhnkya90I0=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1797346253;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=+AEoK2Gm0GbSXVgVjZxrwiKSEybcNxQhf5mqdkUFxJk=;
-	b=LRRsVHs1gic2Lo8c7pQ04ouJK6fMiB3/mIkhG0abfuM1WerIpostJ6noi2AgvxPGFS4i6z
-	quJNXhSI0C4ruAvH4CVASIYjtGXKH1R8aLFXryi6Cv3+Jlba/rGUfCEJ7EVZnPyK1fnaT/
-	boNkdTRVpHFwB9oqZdVErOlZWrpcDPs=
-ARC-Authentication-Results: i=2;
-	imf02.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=AgKrzSGX;
-	arc=pass ("google.com:s=arc-20260327:i=1");
-	spf=pass (imf02.hostedemail.com: domain of glider@google.com designates 74.125.82.47 as permitted sender) smtp.mailfrom=glider@google.com;
-	dmarc=pass (policy=reject) header.from=google.com
-Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1b6202bd026so356094c88.0
-        for <linux-mm@kvack.org>; Tue, 15 Dec 2026 06:35:22 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797345321; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Y/Zq/BbfeIzgcGPbo0w5q6+7oOYMEdt9otXeImPY3KcZD7W5cKCuUtQTcsfk8cdyVI
-         8IJILi23pcsh7J31bFi3Ln4hllM4DpWCNLjGiOcpHogUdptHgA0DoyXDz8oODkKlxfsf
-         HK91YplTN7T+PTHFcpIVFz0tfs0DoJ595JujWO7opisZPc6uSGSFYIJ4qgfgPSM04RSQ
-         RHA5AqUReDAGpm7ASSn+y0DBQAPsCVKxuhy7dA/X5Fy/pbbeUe67NjpA4nd2Kwp7s1vJ
-         LaJHnPa9M1RMm7uc5by5RCYom8b1zgye2f8u5I+2wtp+Zae0evRq5HiI1irFTIE3uytg
-         ls3g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=+AEoK2Gm0GbSXVgVjZxrwiKSEybcNxQhf5mqdkUFxJk=;
-        fh=jcXfAPhZRgPKW3S9AxG04b36V9QJfy0QmmTafRSAW9E=;
-        b=VaaBt/vtPc228NWbcYohKxmY+QOHgOwfUD+fW/o0VTBaAxsQ3qU8VElia/yh7U2pQo
-         mG6qZvUNHcbdXl4zeMYUZlQdKXGNg05gyvmIOLvZaRivjGyKbMRj5U9wBDqdYuwnUYQv
-         pWSZz3yx7Hgr3jMCuI9axxec7KwbJfiom9EEWfwxa2ZCrTFH/2VlkbqjqNTB/VmXn8Vu
-         F2todedvqltQFq6H0y6FvsvId6yy8N+rIzxjgFPOpbbab6sh9jhxlZdLgB3qE2M/Xl8M
-         cLvJd4IB2SoJLoQeN7w+6mhlBVfbNIm+ViLWtuhs8/SRd6BlYyEix2Hfe10Rv+UT7xZ1
-         w3tw==;
-        darn=kvack.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797345321; x=1797950121; darn=kvack.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=+AEoK2Gm0GbSXVgVjZxrwiKSEybcNxQhf5mqdkUFxJk=;
-        b=AgKrzSGXvK5TyGKOb2lq0H8hGfJVkAcKtDPSGYhInNQD9GNXuaA/EVEPmkcJnU7t58
-         DkZoUuMhfMnYY7klTzuWc2/SQq+P+/vwC2izFBU+rWlLKD0/Z/hbygYHqVKQf30gzY7C
-         8AA2/kCS0cDTona6c1f5tZH8zZLlUG1/bNl4QtZMrFZ8M8lajmuGG1EutXa0ZE+Tzy+G
-         LMkp9TiJFDEqzmFi9tkHhSneu+/cMEYZbwHVHmGd0Iouy5vo4C0EXgbi/l4MAqHlLYe7
-         8Scr2d1QBpJIq6cBNoUqb5EDmm4SzToz1E5L92sZJF2p6F8XEnSEfcouPer+BhjbvT7y
-         dezA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797345321; x=1797950121;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+AEoK2Gm0GbSXVgVjZxrwiKSEybcNxQhf5mqdkUFxJk=;
-        b=TWuw4ICDBzhEjjMRDDXJK8bUgTG8ihVe+7Xo75AuhGHlUIPetySgJEvlzvtn261oRO
-         vXRaWn7LGAqNsGNe9bspTna06IjtyHtyCe3Ss4qcJZ3faeYz09+6dw/dKZ1YIuMz9tSt
-         2wzVmA2m3NhCUBjbWlkK1q8HUOJfMh+uT+fMwV4Nnxqu4AgHTZno+ug+M8oDUXOildcY
-         nN/KURT0ctwFr8/oUgfRcQx818k8Li5uDfg6Dif7pIHvd3Ah9Pz1TZgWtm0Yuc5o65ps
-         XdRwwJqo7sjkydahjfPn7PRYRmcMp54NFFjIx9nylVtRSWarhQfwR3o0GtzG6Qoa/ODX
-         oK8g==
-X-Forwarded-Encrypted: i=1; AL+hErGAxwdQ75RZsw07zFDDAY2MYTExavmpSFh8dPixQ+PgVV2Ole0wGnI07d4okvdobT30uNpJH29gAw==@kvack.org
-X-Gm-Message-State: AB4q+uE3TLo+d26eQfBV1xnikVhij0tncEZlt5OgrCLSUaDIhAcBRKof
-	uaTN0lHHUEA5aP8BqKnixjVZVBgTPu1WhiOPLE2fywNTBzYx9vKGfURaZadrHQKYSHJ4kt9GGp+
-	mJnxc6seRwDuaO1dMr/51jUgtyI12VhxvMTj8ZpDD
-X-Gm-Gg: AZFdTZfCNY+CBTF2AV8eo20Gn8ZkBbslsqwczY0LMUda3SHS5/lJbjK0rmqYV4aAPKK
-	XKCYy+tSflURB/syLhIRvWr1dKKj2pjAibx8lXH/SR70k0CzL0xPVMq2/4A+w/GTterGbHp/6rO
-	uK21DqEuYtkhebHPfSStNgIsjwsOZ22q7sRJ7qb72wPXng1krNQcf9LACQM2xfArXijoRQCe9B0
-	9HWMfuoB7nmtwhIdSJ4RtXM5Zr5Zqb6ibwxKPGXrjiOa5XT6eS6k/EbFIbTXRCWlrDLoeyA/Pub
-	AOHPtzJW0ldvE4HJsd5QEG0UD3tIxtwqdkRxbg69LqOMouFGbHi1xhqAOXLhxZ7eSjmAU3GqN9Z
-	ehChLuGQDmDpOCB/3nk2x2rj+ZTXsujAknLdbVmqSnAx62r/uKkkT8y5XRo7XlKf4dztuHRcYq3
-	soRcd+h+HjFxeH
-X-Received: by 2002:a05:701b:430a:b0:1b6:1917:4c98 with SMTP id
- a92af1059eb24-1b7860037f6mr1799693c88.11.1797345320265; Tue, 15 Dec 2026
- 06:35:20 -0800 (PST)
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=4QKY80qeExuJcvho5IBHtjliRgOHTfnjLdII5XcM7d8=;
+	b=WqWR+b9BEjaDG21IsKZYEGOD9UhGAvAvzCgAkJmc0+1etzGmthnfn1R2e/tX6VRVMmehFM
+	xii09adq+sbG8tvuzbocjwXKAPsrjfDwz+jk3e2CgsxqyXvE3fSjXy4CcI5vR8O1NlCzgD
+	Fl4hMOIx3VOPuEGo0E2No4bE1vnJRJE=
+ARC-Authentication-Results: i=1;
+	imf25.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=LJyFi+q9;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf25.hostedemail.com: domain of mason@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=mason@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 9141A43B46;
+	Tue, 15 Dec 2026 14:50:52 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C0C91F01568;
+	Tue, 15 Dec 2026 14:50:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797346252;
+	bh=4QKY80qeExuJcvho5IBHtjliRgOHTfnjLdII5XcM7d8=;
+	h=Date:From:To:Cc:Subject;
+	b=LJyFi+q9c48XjH/IIO4Yn+UaUk2ZX8SNHp5zpCrRDfr7WTCxq1nuh3bbEemtIbARP
+	 OOjmSKwkR++OqsNjIYIt3Q9Y/lF4aPisXftczTGAy649egBZGdKCknjNNglNSOMXmL
+	 mIB5rtjVAqUlPerRfjvV+K6ucF70C3KB+VSRoaULTGsW2wOGX2zsSpFXqwM6QeqqPc
+	 fR0xOpGOH0BZyKQjOC9NJb5b9ANBZeo5nA4CMnGrEe4A3to93un+YsKzjPJwVIMdum
+	 yewWMB9FLkDHmSjHIJpghjFfcJuexXKV3oFSdYGC+DCh/T+Duev8paD9fFrBhcHDNk
+	 TO6AYYx3m1aGA==
+Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
+	by mailfauth.stl.internal (Postfix) with ESMTP id A448B780043;
+	Tue, 15 Dec 2026 09:50:51 -0500 (EST)
+Received: from stl-imap-13 ([10.204.2.104])
+  by stl-compute-04.internal (MEProxy); Tue, 15 Dec 2026 09:50:51 -0500
+X-ME-Sender: <xms:y1Mha2ykZVSeiWNqlMmK7YG6pZKFv1WOQk3Q5C7OPcUJrtpOmGtsFg>
+    <xme:y1Mha9HdHlg42XMvKPxAUTyoVm5vJyWipvno7gQ15HxY2LsRKGaneEOzbANLGfS6k
+    p-y_WFTlyjNk2CR92Df8KDuwp9UHBtWqRVyHKpyh90csyRcXnf5nA>
+X-ME-Proxy-Cause: dmFkZTGPwmWA/2b+nkJsbll+FJZvNL+FOcYDHJBnVm/NeJEeoersBS904mFd79f5kLS0dE
+    MRcS0kMhUYu8D9FuC7BinwJjJrKJFwjoYCPjvwqSRiiD5I9YH7NMzYzudUePtTkZRF/tdE
+    TO8BJIfNjht/khWzHzc1Bt54JADMf/4Yt3kYkXrKJczYhVSvnsoKTNnDm9ZHnbn+Rax4je
+    a8OAiSokbj28tGRGimiFLXN7wd3wxkoIr79/qz9eA02wIYRfttAJBy+ECd/2HomiC8he6Z
+    UrhJaRBS42frclio15QXRFB0836+4QUmp4w+nHBIsVu2MFOaeeP++XCkIM4KN/rv7KRCkH
+    QdhovnM4O/XzSXIaWyAsP1Irzawol6rpJ4DJxs4UChi79dvlb7QIkr4AA3Y/tw3wYzBlRv
+    qH9ejAZyus1auWTSSHUOac1aRZ8e9O1VOzkdz1B74naCYPnRCLfWCBb0reVJ3XBWcjfTJi
+    lyZIXCVP6PqdgJeYSlhdjuNrlUdOkps7qBtZD0uogrkb/o5q8Bost8D2U87mAybvG0xgc2
+    sSF3tfipK7CiaFB62179WQswio8zZP/s1YQdwWaXdyONzk/qmCMhzyN7HlxiyF2wiJVXQx
+    doGYMgFTD0fY+XY43poqqyZUYHTOweHj9P08tdVli7lUnL8qXzTumM5UPopg
+X-ME-Proxy: <xmx:y1Mhazkom6XFp4J9PT9o2lM2276qE2C9TF_ZkwTOhsp3O7fTAM0bRw>
+    <xmx:y1MhaziiaXm0d8y90TADtwj8W8zrYBWxmMVvWKiUEjxiIpIA1HlOug>
+    <xmx:y1Mha9hERi9lUoG0jAuWpeeJC_J2bsiEGPmnqdHImf9V6y5boHsGQg>
+    <xmx:y1Mha1tTq6cEv6PQg885MokYcHpR_oGPWXF9bqdr4VMQS5MOyuTKOQ>
+    <xmx:y1Mha1uNMdrmXlYcFfBlBjhDb_Z9sqnx0CSBi-NNCTOLtUrVJJOgGL6->
+Feedback-ID: iccae4b50:Fastmail
+Received: by mailuser.stl.internal (Postfix, from userid 501)
+	id 60F73F6008E; Tue, 15 Dec 2026 09:50:51 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261207133807.3175503-1-matt@readmodwrite.com> <20261207133807.3175503-3-matt@readmodwrite.com>
-In-Reply-To: <20261207133807.3175503-3-matt@readmodwrite.com>
-From: Alexander Potapenko <glider@google.com>
-Date: Tue, 15 Dec 2026 15:34:43 +0100
-X-Gm-Features: Aa3M54phCh2u7D2sTbK8r9j_9ZT7UdCaf1jEEckiyYyyfOsp51MMxqszJKj2Shc
-Message-ID: <CAG_fn=U+4jFkDWbr5bcY3vUCR=VetGF+wdFSTd+yvoUNoPxARA@mail.gmail.com>
-Subject: Re: [PATCH v5 02/10] stackdepot: add caller-owned stack trace fetching
-To: Matt Fleming <matt@readmodwrite.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Marco Elver <elver@google.com>, 
-	Andrey Konovalov <andreyknvl@gmail.com>, Dmitry Vyukov <dvyukov@google.com>, 
-	Oscar Salvador <osalvador@suse.de>, Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
-	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, David Rientjes <rientjes@google.com>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
-	Jani Nikula <jani.nikula@intel.com>, Jan Kiszka <jan.kiszka@siemens.com>, 
-	Kieran Bingham <kbingham@kernel.org>, Omar Sandoval <osandov@osandov.com>, 
-	Caleb Kan <calebkan1106@gmail.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	kasan-dev@googlegroups.com, dri-devel@lists.freedesktop.org, 
-	kernel-team@cloudflare.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 67FF480017
+X-ThreadId: A59Lru3cptsw
+Date: Tue, 15 Dec 2026 09:50:31 -0500
+From: "Chris Mason" <mason@kernel.org>
+To: "David Hildenbrand" <david@kernel.org>,
+ "Andrew Morton" <akpm@linux-foundation.org>, linux-mm@kvack.org
+Cc: "Kairui Song" <kasong@tencent.com>, "Zi Yan" <ziy@nvidia.com>,
+ "Yeoreum Yun" <yeoreum.yun@arm.com>,
+ "Matthew Brost" <matthew.brost@intel.com>,
+ "Joshua Hahn" <joshua.hahnjy@gmail.com>, "Byungchul Park" <byungchul@sk.com>,
+ "Gregory Price" <gourry@gourry.net>,
+ "Ying Huang" <ying.huang@linux.alibaba.com>,
+ "Alistair Popple" <apopple@nvidia.com>, linux-kernel@vger.kernel.org
+Message-Id: <20261215141331.35341-1-mason@kernel.org>
+Subject: [PATCH] mm/migrate: unqueue a freed THP before dropping it
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Stat-Signature: afoczw198brdej97p5r94fawg95uij48
-X-Spam-Status: No, score=-18.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+X-Rspamd-Queue-Id: AD598A0014
+X-Stat-Signature: 1u3bt7wd1fx4w6x1nqyhbenyy3kim6dw
+X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797345322-540546
-X-HE-Meta: U2FsdGVkX18MD5OJ4ksbFIwGFElOXX5xRRMrXp4FAaP94zsbJ1ONCIj/WJlcoTSksdAOcJ2iJdE8eTcaXtcLXf4Q6AmATw7ofXjR9tmGcuxH8WguEji9XnrTkxDk2IAk196uw3PP4EIiab1OjdGRDX8rWqFW8ERdozjRHqRwDXXelnhEh3n3LP2+0scKjVFYRnmcQ4VAeqZ3qnee38iKGkgQ0TTVZuFNqP0baVSLeMTjJD+PeWxqFMKK5KQHUpqcRHnSCvIs4JBIz6LcOKv7uYN5qKIoFymiQTBTVufi16KxJpplHdFXg0M+02LBW7VQu5vo7o/fBbIG1Dypv5ZL8+GFzylOj3koHjOF3meuxCJUqDQvIYHuDnX+geH9r28W2HL785gLXf54oGFOjyrPeDEQ6h+yCD3Gu9A0dj092qVMkt8CkQgAhXTJFZy4tP5ikGasb2tM5TJZBn6TYx56oX1bnfoWfwpMjSVXPL7PPhUyVFk8OeSzQZQFQBq9NN3wgE2DDGVU6kxSdatE8KCQS6hoR1fV7O5p6vM42obSbSUnW1eZBaqGCKPz5+okKDLDpZ5+dFHGxw5db46R9biTC8oW+vchB1hnYEWJne2mPCHYPAuXZbXHCpTiw5JrIukVgj8rL5LF1/EhxAYFtmslA8gu6P2ptrf8+M/Rh2ToQz5lNaK0goosrUdxsa6kJpxRUU9952Qp/KRTNI61zIYossWFl7dldJJQi2MGkKclcRHx5fHMWTZGkJ69EaRUnjOg9TwZTBRIoLxizTOcPy6ZVKMP/qf0oU88yI+Ix9kv3xJ+2T5MvUFAUC/YtGDQ/HWphKFFXvxTC7XEOwqERZqOoxxPK17IPjgORbXlia4IHTS4MA8qOyI1r8WUDgyMkYEeMg0N1lOJ6KcL3cLKAmGg/F6DOXWTVHuW/ea38RC0wFzJGxpss0VFFDxU71q+tFTFaoiU0LflxJSc/wA7DbF
- KMaec0Nv
- I3STZEEmHYZnRKfHyNN6OcNEwOqY6UiN/T9AfCu/9mM/fpAoUENpPgkLpsk6aWpFM+fUGv/dF4lmh86h1KQp8U4u3SCQfFMyZfPCKS3i4kSYKh8gCOD0EFNREiKQU6ZWDXtIAVhr4Te28RE7DzYqCEEHTkdJUtuSafzudr+EKssZgx6AX/gSgv3yeH7Ipjs+w964J/edqYInU2PSBuu4rAN5hSCVIh+kcGI1f3TlRP9FudlmIpRq9MCte1FEfCvod8oCl3KvI9U5dJgwoo88lb3k4FGVE5BFAHtZ1Orc42Qjx4E/hDicUICamsTekaBe4c34OVyn+qAyygaPtaOcOEqJIm6VWa/nXovh3fh+INfN6mXNWabyQFmhZSnwf0pXf7eP7KmU13h2zL0vu6c3A7FKCkJnXmF4ng5Kx3JG1TE755Xp8r/mzbVyox5Q6IRGVFk6GlNLrb3X+tmvZvrBHFyAaoO3KSp9ItxoKeFd2n7Oa85tOBbxNMJ3qNP4ml34Yl7CvYLpnjOgrNvArYqjeutrHIpyQXHV0ejdI+5k+Aky4+anVTogAKW8Yug==
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1797346253-36429
+X-HE-Meta: U2FsdGVkX1+6q0zwcP08zX3ECLRGonUo+4q84Fg079gj7wzw3vmDcesNYfEM3k6IBz7fMVhGGaFaAhwSqa80wVzhhJbno6MYgjv0GaYchMzgk5PvAjCUYpsBtDDcHkqj5oZaMhG+VovH0PzmAzmyhzG8fds8PQDHRV1SuvjdW1WSt4ROIS7as6Tz3rRrM5M1mNMNH8zMvd9te7OmdbpDr+ZbKU0NOhn9fLUTkyDrtAFjbjClti/1zfR+kVXMCYZrZ3zOjwchSHylxaFsdJQYMBYXmNZf83GM+J/9NTA/dCdm7oj5j4rPM7+QL+OpwQEiChpsI/pWiCLRYnrSpN59S8S6GJeFKn8RzVF3M1ubUfl9xB4FFUyyx0HzRVgSRJA8UyNWQ8tXZIN8258G9w4mWtfG1eognygspXowrj5pS6iF1Spd03MfDC4sf9DQtS1orKG2vx8hYJK6fXAqq1bBK5a4mPd465LGF5iH2U5XyBdP5Vk354QPZp/kNKRzSxKXBYUQdDVmQZaeK3PRh4UhzNBspm3IlKDiCp+kCkofldD1LdfBazWZJwUGb5YDyUlBU7Kn9dlQaqJr5UfB/z+UBf8RQTprSCP3KNP+LG05A36AyAP1MFmQbJxM5bwoWqz2e9Lb9Q8VBJAmzq+cJ1PLFpevo0/R6+XehFPET7qToET0ZG1pYfNheyFNGcK0GkCjIYSsyAerPmdqyz8gch0ku9VD7h4M1N+nYBdb8q4rcKX/ObmQGIFRqVNcZIA6aUI1iwcz4yEMj6Nzte0AW75vSWh1PfFyNc09oe60tT0keM1MZDjqf/JCda2ETcmgDpuuXEOMTp5gjJKjwzuj8CSdq+2Klep6qMR52whw+ApDWA1ykI1wDRk3+ePkQkRO+nIciHUCHsqFDvGBOMALolFCshK82PhHoEdct3TqnLe0ZqyJsW3tzsxTM8JsSdg4dug3c80GGg5Ht5tTTVHoQsu
+ pQflvT+u
+ RF3Pp0yeTbqY6jTo2T1FGuoqe8T/p8Q+VDrp0fojYi/xi27uLBg6UK/r6CgZ6Kq0Jd/la2a690P3rB+vs2dXBnBKhXBMMkRxBIh8aAqR03c8ONdkglVIa3MwPpxASIDdEtzMUsZpsp6jDYtfLjZSqU6Pc+rWo6sZF7Ew1ylSJLPivVIwECTVrjVwchs0TxGzI8eAcLnquJUoNrtCWZ6MofQ6XF0QS2huf5kxvlXZSef5iDVEZpexKVt0jnyueC7c1ebToaiZr1R3tlGOqUBNIfGhGUCK1K4+rGQQR7VIZZx3sQA1KTw+Q6c5W5TSFOGNueI/MQgbN2D5TyXwaZ54aHugHDV6Al8sqzJSOW+P1nmcHO/oyAZhOkiohpZSECwmCwa6jUd7XwQ+LomNzUanlF0d7t4JpwN0sawHKhnJeyobTjFWpIXEiX0zjolS6m75y5Yw/BihroxDDnylRZgKlrvR1FmqDVV4j2uri+tqllLrgObteR5o8J4Vq1KDu6LITspvYs4BiO5rAoRVH91xEE0hfqzC01mbaEzeZtdvabrJ3hgneW3GTmUC1bw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -154,36 +125,83 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 7, 2026 at 2:38=E2=80=AFPM Matt Fleming <matt@readmodwrite.com>=
- wrote:
->
-> From: Caleb Kan <ckan@cloudflare.com>
->
-> stack_depot_fetch() returns a pointer to contiguous storage owned by stac=
-k
-> depot. That cannot work once a later patch stores compressed frames, so
-> callers need an interface that copies the trace.
->
-> Add stack_depot_fetch_into() to copy a complete trace into caller-owned
-> storage. Leave the destination unchanged when it is too small, keep a zer=
-o
-> handle as a no-op, and document that callers must keep the handle valid
-> while copying it. Warn and return 0 if a caller passes a NULL buffer, zer=
-o
-> capacity or a buffer that is too small for a valid handle.
->
-> Unpoison the copied entries before returning them because
-> lib/stackdepot.c is not instrumented by KMSAN. Add built-in KUnit tests f=
-or
-> exact and oversized destinations and zero handles.
-> Later patches add tests for stack depot internals.
->
-> Signed-off-by: Caleb Kan <ckan@cloudflare.com>
-> [mfleming: reworded for compressed frames, WARN on undersized buffers]
-> Signed-off-by: Matt Fleming <mfleming@cloudflare.com>
+The deferred split shrinker oopses if it races with the migration of an
+unmapped anonymous THP.
 
-Reviewed-by: Alexander Potapenko <glider@google.com>
+A THP stays on the deferred split queue when it's isolated, unless
+migration manages to split it. If the process races in with an unmap,
+migration sees a refcount of 1, and drops the THP without putting it
+back on the LRU. A shrinker that grabs the THP in between is left
+with the last reference, and splits the THP as if it were on the LRU:
 
-But Sashiko is right, the tests are worth skipping when stack_depot_disable=
-=3Don
+  migrate_pages_batch()         deferred_split_scan()
+    folio_ref_count() == 1
+                                  folio_try_get()
+    list_del(&folio->lru)
+    migrate_folio_done()
+      folio_put() // 2 -> 1
+                                  split_folio()
+                                    folio_ref_freeze() // succeeds
+                                    lru_add_split_folio()
+                                      // oops on poisoned folio->lru
+
+This race was harmless until commit fea0f0ed65e8 ("mm/huge_memory: move
+anon_vma handling into the anon split helper") allowed splitting an
+unmapped anonymous THP.
+
+The fix used here is to test a large folio's refcount by freezing it,
+and to take the folio off the deferred split queue while it is frozen.
+
+Fixes: fea0f0ed65e8 ("mm/huge_memory: move anon_vma handling into the anon split helper")
+Signed-off-by: Chris Mason <mason@kernel.org>
+---
+This is an AI generated fix for a regression in v7.4-rc1.
+
+I do have a repro for this one, happy to send if needed.
+
+ mm/migrate.c | 22 +++++++++++++++++++++-
+ 1 file changed, 21 insertions(+), 1 deletion(-)
+
+diff --git a/mm/migrate.c b/mm/migrate.c
+index 7841968dd1f52..7a6d2115b1c53 100644
+--- a/mm/migrate.c
++++ b/mm/migrate.c
+@@ -1829,6 +1829,26 @@ static void migrate_folios_undo_unused(struct list_head *pending_folios,
+ 	list_splice(pending_folios, from);
+ }
+ 
++/*
++ * Returns true if we hold the last reference to an isolated folio, and may
++ * drop it without putting the folio back on the LRU.
++ *
++ * A large folio has to leave the deferred split queue for that. Otherwise
++ * deferred_split_scan() could still take a reference, and split the folio as
++ * if it were on the LRU.
++ */
++static bool folio_unqueue_if_last_ref(struct folio *folio)
++{
++	if (!folio_test_large(folio))
++		return folio_ref_count(folio) == 1;
++
++	if (!folio_ref_freeze(folio, 1))
++		return false;
++	folio_unqueue_deferred_split(folio);
++	folio_ref_unfreeze(folio, 1);
++	return true;
++}
++
+ /*
+  * migrate_pages_batch() first unmaps folios in the from list as many as
+  * possible, then move the unmapped folios.
+@@ -1943,7 +1963,7 @@ static int migrate_pages_batch(struct list_head *from,
+ 			 * was freed from under us, so just drop our reference.
+ 			 */
+ 			if (likely(!page_has_movable_ops(&folio->page)) &&
+-			    folio_ref_count(folio) == 1) {
++			    folio_unqueue_if_last_ref(folio)) {
+ 				folio_clear_active(folio);
+ 				folio_clear_unevictable(folio);
+ 				list_del(&folio->lru);
+
+base-commit: 741be8d29b7ed4f9410ff8e70589e93b816f150a
 
