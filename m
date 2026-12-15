@@ -1,110 +1,97 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8D0E5606A31D
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 04:07:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7DE11606A31F
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 04:19:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iG0SUge5
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NPXKZFBM
 Received: by kanga.kvack.org (Postfix)
-	id 6E2C56B00EF; Mon, 14 Dec 2026 23:07:29 -0500 (EST)
+	id 74AEC6B00EF; Mon, 14 Dec 2026 23:19:49 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 6926C6B05B1; Mon, 14 Dec 2026 23:07:29 -0500 (EST)
+	id 6FBE46B05B1; Mon, 14 Dec 2026 23:19:49 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 55C106B05B2; Mon, 14 Dec 2026 23:07:29 -0500 (EST)
+	id 610636B05B2; Mon, 14 Dec 2026 23:19:49 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id C875C6B00EF
-	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 23:07:28 -0500 (EST)
-Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id AFDAAA81CB
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 04:07:26 +0000 (UTC)
-X-FDA: 85544882892.20.F76EA80
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf12.hostedemail.com (Postfix) with ESMTP id B38AD40010
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 04:07:24 +0000 (UTC)
-Authentication-Results: imf12.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=iG0SUge5;
-	spf=pass (imf12.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org;
+	by kanga.kvack.org (Postfix) with ESMTP id 022C56B00EF
+	for <linux-mm@kvack.org>; Mon, 14 Dec 2026 23:19:48 -0500 (EST)
+Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 7B2C1140213
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 04:19:48 +0000 (UTC)
+X-FDA: 85544914056.03.DEA6970
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf21.hostedemail.com (Postfix) with ESMTP id D53331C0010
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 04:19:46 +0000 (UTC)
+Authentication-Results: imf21.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=NPXKZFBM;
+	spf=pass (imf21.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797307644;
-	b=BTgVKhAdWYovXu06DA1zvb/dsS9e29BxIittVLD5AsKmVPpxYgPzpJsPw6W/muijj6jE5V
-	7rFxRMZUFT4G3TH4Iftgv56MJqZ1IBnPPa/JbNwd648wjrc/TyjZuHDP7qD/1T+rtgJ4vS
-	50z7vp1l2A26om4v85e8nrVRs+/pyew=
+	t=1797308387;
+	b=ZJHzUkMwkx4mmfncveJOz0+c4XRbKWcMgiVKDl1+a/1nePjf9L4QxAFx8Jl48FOC4+lqen
+	51p7RaAySNptHq8M7PYeimYU8r78Gl2c11zfTm3EPoQ4IAT1v/k4FNJmUqBIIfLq3nJQr9
+	FBzQU3UygotFA8L5Ekr3dK9FG9FluNA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797307644;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797308387;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=iY8OYOtHI98y0hJ2XOXo8xqVO+wSY5iklpehp0gH2r4=;
-	b=jmdIowfzyR8Bzm+CtZzO/FkPgNIoTKIq4UaAZ1QZn+tcHGQeVRQPZadC5siNyd/zedGxkr
-	97WHyMDVwRFScCSaEOZov3TVahf8RX2asgoT93z9M40YL8F+JiPX0wKtPMA7Z5hYVkB7UG
-	3amfg2cid+kTgAo1yN9PzBX4zupdSQY=
+	bh=+VqqMgs81e6jxpYbgXWmnx7fG/L6nIp+oUMAquz0muQ=;
+	b=sncDRdpmydEolhpnoVyY7dtd0pYFbbjFkW3W6flTQ6lu43/v2Hrktr4jErOaBSaIdrPeP0
+	yINuknap1q+LCn3nP9UCRamCk6hpwlcWaefn+ARSegKPgPWhlhnh1cRDSEeorOtNw5Z4Dl
+	pqXbX25D70PIOTjygdWfkLwro4U1N0E=
 ARC-Authentication-Results: i=1;
-	imf12.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=iG0SUge5;
-	spf=pass (imf12.hostedemail.com: domain of baohua@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=baohua@kernel.org;
+	imf21.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=NPXKZFBM;
+	spf=pass (imf21.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id E56BE452DF
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 04:07:23 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF92D1F0156C
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 04:07:23 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 54A9561387;
+	Tue, 15 Dec 2026 04:19:45 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7EBBE1F0156A;
+	Tue, 15 Dec 2026 04:19:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797307643;
-	bh=iY8OYOtHI98y0hJ2XOXo8xqVO+wSY5iklpehp0gH2r4=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=iG0SUge57fkJQpPxklbDWGaKmuWAyrP4fTFXbPSiK4YO6XU+uJTeaNjgzqJjpTLhV
-	 pRPQZLN3OvgMT/n+ciDyAVgA091Tkfy6eDKfneeVHrzmhtssb60/Lw2O6lmuie+Slh
-	 tUaG4uEpuRPRiWm7G6d+pEjNaGP64KqydcaMzYwqVp8RtmmRQ57coScnqt8kE4OVbD
-	 Kbo1jzz9WNLlekN8GSu01fLHLVeFqod8sS6GmjmuS0Hm4xCV35IKKnef+DELZ2poYR
-	 yaBii9ObGby6yykvOaon9MGauOfEfyUSwF4StS0o9x9pedcGhaM1EnLGeP/Xwl/fND
-	 DU5omZW2062yQ==
-Received: by mail-qk1-f173.google.com with SMTP id af79cd13be357-94caa6bc4d1so49225685a.1
-        for <linux-mm@kvack.org>; Mon, 14 Dec 2026 20:07:23 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHMoY1rJFrqK100enxs3iU6atu4uyNSOFI9/1RJCpHZ2fcDgAS6GG308O8XWlyOjBY1SmZh20DrFg==@kvack.org
-X-Gm-Message-State: APuU4Z/bEGpIORkzpZ13RQendSXv7NEEWKecZUT3WQogjlHNLh6Z9eYW
-	oc+9ZR6dRrbYJVKFWcfBrj75LyShvs3dpqBeQT1hR6IMk2f80T5Xt9CWBeIfOCNaMOrXgcDMMqo
-	2BPmT1Cjoaav1UBlIGvFrUll6GEzaQZ8=
-X-Received: by 2002:a05:620a:3911:b0:944:14f9:8ef5 with SMTP id
- af79cd13be357-94b0038e00amr1862551585a.59.1797307643174; Mon, 14 Dec 2026
- 20:07:23 -0800 (PST)
+	s=k20260515; t=1797308385;
+	bh=+VqqMgs81e6jxpYbgXWmnx7fG/L6nIp+oUMAquz0muQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=NPXKZFBM57EOa8hNuVNw3EfrP58c2ARX5OfAMKxawvm7vij+Iw4Z4WVu08RP+r0Qq
+	 LjQIUELVlJo7Zk023aI1qelVW4G4b3M/4fnuFHG7U8u5ZdIQDBqeJpthaZsJNieUmS
+	 I8nowpqHjfZtrTFHiqIB5VTU+lENR0A9O1CXcZmln702gmmDG/DVj0SA7vshMg6Byd
+	 gqSvDtYV0bCZzsZdgSZ9gqGspNDS20RPbwrD86SqgfuruVWb/lUAB36IBP1kLOg+RR
+	 ATGz/3YaQ+cVDMsQ4nxcMewFLilDzwgUJG+ywbvFT3iwCD8pp5skzPU1xzhAr+GJUh
+	 sFvws3kFLvKQA==
+Message-ID: <sashiko-outbox-269972@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/2] libceph: use alloc_page() for ceph_pagelist pages
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Aditya Merchant" <adityamerchant08@gmail.com>, "Ilya Dryomov" <idryomov@gmail.com>, "Alex
+ Markuze" <amarkuze@redhat.com>, "Xiubo Li" <xiubo.li@clyso.com>,
+ =?utf-8?b?TWF0dGhldyBXaWxjb3ggKE9yYWNsZSk=?= <willy@infradead.org>, "Jan
+ Kara" <jack@suse.cz>
+Cc: "Viacheslav Dubeyko" <slava@dubeyko.com>, "Andrew Morton" <akpm@linux-foundation.org>, "Suren
+ Baghdasaryan" <surenb@google.com>, "Tal Zussman" <tz2294@columbia.edu>, "David
+ Howells" <dhowells@redhat.com>, linux-mm@kvack.org
+In-Reply-To: <20261214041917.2370-2-adityamerchant08@gmail.com>
+References: <20261214041917.2370-1-adityamerchant08@gmail.com>
+ <20261214041917.2370-2-adityamerchant08@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <cover.1797230276.git.zhuhui@kylinos.cn> <8529630fddf962544d9ad857739c293cc91cc85c.1797230276.git.zhuhui@kylinos.cn>
-In-Reply-To: <8529630fddf962544d9ad857739c293cc91cc85c.1797230276.git.zhuhui@kylinos.cn>
-From: Barry Song <baohua@kernel.org>
-Date: Tue, 15 Dec 2026 12:07:11 +0800
-X-Gmail-Original-Message-ID: <CAGsJ_4zH_yjE18Syb9t6M3fzqQWDXb6KLvn8g6nZSrWJ+kWMXg@mail.gmail.com>
-X-Gm-Features: Aa3M54pZon1KZTn23IEjatMD5l9apwvR6XCIk9JO8Iy_j2v7QSQjCcqCMuhwnKc
-Message-ID: <CAGsJ_4zH_yjE18Syb9t6M3fzqQWDXb6KLvn8g6nZSrWJ+kWMXg@mail.gmail.com>
-Subject: Re: [PATCH v2 1/2] mm: vmscan: fix overflow in proportional reclaim protection
-To: Hui Zhu <hui.zhu@linux.dev>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Kairui Song <kasong@tencent.com>, 
-	Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
-	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
-	Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Chris Down <chris@chrisdown.name>, 
-	"Jan Alexander Steffens (heftig)" <heftig@archlinux.org>, Steven Barrett <steven@liquorix.net>, 
-	Oleksandr Natalenko <oleksandr@natalenko.name>, Brian Geffon <bgeffon@google.com>, linux-mm@kvack.org, 
-	Hui Zhu <zhuhui@kylinos.cn>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Date: Tue, 15 Dec 2026 04:19:44 +0000
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: D53331C0010
 X-Rspam-User:
-X-Rspamd-Queue-Id: B38AD40010
-X-Rspamd-Server: rspam03
-X-Stat-Signature: hry1azt1xq19psihqxemh5ooy5yz196e
+X-Stat-Signature: u3qkxe4rzzsx6zoczfsgsh3z85sj5md8
 X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797307644-905621
-X-HE-Meta: U2FsdGVkX19vANKXxu/fhd8GDb0fT/nUbIgxTltnA3uwkO8pn7I30b83W5Ag+jUZURtpiUGNYmOYDTL6Xbf+aaH3rE2nH5YKWhT1inCWoH6FZCKuHk8LYe2EM7IO4W5SkJ4SN2HroDa0rtk5mnW7Vm9kWVPOs31gorrfwKYSxDS24CCwnlhuoon95xiK1MuTI6KCtC50sM0XLWivohiD+VEM6E+gzdmPWMOrMebqPwfuEWx6Tl2EDs2YrsrrVjQTvBbzW9sFSf7iq3UjNIy8uANaqdxFYPikviC3aX1W5AtiWibRMLRl1adDJ/0sSVYeUIbc11FLD4E325K7uRngbQkWs4fs5ueBYGeJ7njYcKt/CIHqOqiRx29Xpx7+Y87qOqZn+z0wqemEsLTd11IQPw4SOYpncNY+2ZMVPFcKpwJ1R+3JE9xjLj0GW4FVmehQAduYTYdSs8fd/VbE9qC7d6/oQSFTIuLqJpNx9NpVxriaEbsqfA/1GVXU+jlvr54/lMFYGoeIzg2vGcls1mhGCLuB70/uV0JhsK0fhtjrXCR+zO3K3Oyaw6niDZ4+9ycsXKnM+7FT8tp5xABh3O/RKKQpMAoQI8nw1bvNytd7IswrMeL9wxG/EkmzsqkGnRHPngt7sYMa+p21/Dw2FA2i44HU3sGA3VjVp8HswQ7gIgp+I4cGTCYynuk+HY3mxH8JTARo2QIDWb+7AjETURYSeOd/LmHyvPR2iItHdLjI9eJ8122KZWhN8nd6Gw0YgxzF1baOT7F0st/g66y+MRZLdUpA+9gKj0Xma0Tzh5Zzb36Y0L4IvPmxLS66QYUZzjCNyB7TOXfE0aPmkJr+zAfZxC99ml1K9CtZo/CFkgCni1tGnUbcT5HH5MpO4YLP/o5AXFc4Hvqy8aqtLSqKjt1PRKdf86YjawqwCVfk66t7Vqm9AS2tmCaFeikeN6KTJvY2rmhSeMGuZQ6s/3amnHM
- RpIOMpNh
- 9efgyxri+Sds4JwzxJWzCQ7YbYeds2QDXOv5GjjgjQU8JkKqUjPrQuabKszuZyvdozI8FqlnwRm8Z3NOLrobm1gS+PK6LF5IVw29EDfaYbGmrU0Q5wS143JUIHpD1IQlbCs5vbxQgsoTWzyFSp1P2z5yCKGoJQtPFPtGo3owVFGGIXdOZqH/LJgtQOVAXkBzKz0FG+fkVl3fNNRP+Q3FLj0loaOoGThlG/XTf0DEb4fDI0y9ECtwBkTVRUTF/S26w8uth6cGr8s1JjGEufc2NVtP4WL7y/8y5lZS1kvsvR+SCwf0+AiJvpzG00yOM7rg9ECqjErjVoTQqiXXJ+zuzv6ZEIYOpYtfs86RGlDPbBgl2KlXmNcdQgs+p8OLXXoci6HJPxXomzeny8JGjixiIxIxfMDHKYEea3shh2VC1WOv1tkiH+pC8X0/fM5q44clBTGjY12uygdZu4pvqoYbpfylqhPadSZRXLC9jopj1roVLo1MU46/ooHCIcagdM/DpNkH7Z4E9KSzwq1wHhjWEZ/f+syhbNVGzgpbza1OkpD3aDx60L+DFZRc01Q==
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1797308386-62911
+X-HE-Meta: U2FsdGVkX1/J0bnsWQSCVhbkrJ3W4USQJWfwxjtada0jEcGGXhBoUwNLvfnjspXGas95JcjTW7XgwKLD7MzrGaI23ms4FPaDmYnv5KoWwxC37J7joGxy00QX734wnPw94EDt1AYeY8sBTOKGmj73f9vZuUDrR8QilkEVVKsytfWaS3JmqUeCOt7NPICPYJM46oVatc0dLGf3UaHYEuJshN8OKh3Ok3GNpryvWshT+tM0pOnNendQ/AcqFQ32sO9wgWDBeWgUjfrnITqh2bYgZtEmgAd1CyUuXu0HIrifjHk6L/6+hI5O3oou2NZKMR1nYLDZ6gw7jKv7d15cTuNMvry4bIY0hXnqws/tbGqNqok/chpYRmCler9mNXAC2fGVt4Kq6vesGXPEsJOt2H1QIc0O97qW9h2f46fPulBEG23xbKnHNL1qvznPr1OS1xvP2Jzdp+ANfYoXDkZOtLWr3Pn5Jvhvp9yatFajgyvKsZD1Letf8WeblVy+fG8dokri6f22nSrCiLa64MAjxNaefh76/CSQBY2u3Wxd9Yy/ud/gwT3aCIbfkP1GEDmpWHJPVdsQCzTJBqtU6qAcu5B8tllVSRSBO6ljIuqVW2gxHRfRxQJCiMI0VptxgV+mtluxp5K0OVid9FYv9PCORsqjVVXBUffn/l6ZrgRI/H2snZv2TfHaAJTtblAUUuUJI305f7kDjn/cCQuGUD3zSWcQ+o/TS9LkhmYtxep3aSvZAHTMrl2LAYHREsn0pb+YUnWClWQjtBUbUSDxg3w6znxmcJq94WrSEAA2/JEm28dQGn6mz+XHiZsLz34dViUSybVTskxDaiGnaSl9FnCb7GcpYUAfC+V3u8p2Awdk9IOBdfuSTCpbhhlSIUaFAFuVFkjowmqEteuTbukKSEQyeSGrX8vonX8qvTXkp+ljgY0krYB/hdpVu00SqUq+xHKvSIVkJnXG6CGj28/JyOG2+o0
+ rpJl8VTM
+ Rr5nUlPe+H27EmWEklpI9LVBG5et1qNGGJhysQRyZvsLwTOghhIQNKoVMDpir+NoVD58GEqA2r8YStiixoX+pA0vZyJHSVxM9oYk8nU83bDOGMBXOpYTUx2toStOF6MJbTFXvBaWgm+ha+m7Rs/Hhqlk5fvk0IhX5yBfa4DfMwvnGOYcMRIS2l3o/rua9reh4UG67fPVSoU0h9UxLi3t5PzFgiCZorWOcwvJgeZrmA/mIgUIrUBMP+IwXolfXlglPbV0u6RoUWNl/dOc1hXI87UfFzeHPjksa3Vv3zrAnRBXz4y9H6sulqYx/WRbkb2OdZtn0zffbLHCQizioKp07DJD97GN8JkIBAvF15LzlS6TTy5ovUsFYltxTHU5bnjkGFVC7I5jdniR1cfY4v6VdXqzkLe4TRKYASvrMcyCmdRx1Q42QCPEApRKa2B4rG6ZhEQ9+iwxeogrSMj8vpdfwpCVov9cx6pJ3TeSRW69vM9aRYQzLCo63eUw4ypr/G3P7GqUrgsoLlN0bE+8PtGr2AmjG29Fseb/NE9Nz4GtYSz40ZonvwmbLCuK2/7usgCDCTmVQBWCRNxN2Dshk92IBRzpzgrIGq8cmZsw+fmBl+gjKT0DRIob0XH28DJVYCnqnriBS++gA7ll5as3WVgJIylkTn0WPjdVymlgIssHY1iddZUGh3UKCiF0cpy5/l/wA0TIhlWmus+OXz+sUjxPO75Y3DENqqxCX5yDr4Unh/DGnXn759ZMjn0ukpxENW3YvDRh+dfE02IOio5W0m6oJtvEYG/h2dUSxPy45eZZlT/ZTZjODtxeYqaj+nRxOSEWD7v2mByQXkByRLd2lrRIqYI0fbvZxEpeDCuU50vjIBAfMgB4kDtG9VyC0HPCzQZeA34wG
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -113,40 +100,55 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 14, 2026 at 3:59=E2=80=AFPM Hui Zhu <hui.zhu@linux.dev> wrote:
->
-> From: Hui Zhu <zhuhui@kylinos.cn>
->
-> apply_proportional_protection() computes the scan deduction as
-> scan * protection / (usage + 1) in unsigned long.  On 32-bit kernels the
-> product wraps once it reaches 2^32, so raising protection can increase
-> the scan budget instead of lowering it: with scan and usage both 131072
-> pages, going from 32767 to 32768 pages of protection jumps the pre-shift
-> budget from 98306 to 131072, while the correct value is 98305.
->
-> Use mul_u64_u64_div_u64() to keep the product wide.  Since protection <=
-=3D
-> usage, the deduction never exceeds scan and the result still fits in
-> unsigned long.
->
-> Fixes: 9783aa9917f8 ("mm, memcg: proportional memory.{low,min} reclaim")
-> Signed-off-by: Hui Zhu <zhuhui@kylinos.cn>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] libceph: unused linux/pagemap.h include in net/ceph/pagelist.c
+--
 
-Reviewed-by: Barry Song <baohua@kernel.org>
+commit 54cf126eb4a7cc8cc852688819afb65b3a29ff33
+Author: Aditya Merchant <adityamerchant08@gmail.com>
 
-Can we take this patch out of the series? As I mentioned in my
-reply to patch 2/2[1][2], I don't think we need that patch.
+libceph: use alloc_page() for ceph_pagelist pages
 
-If there is a real use case for proactive reclaim through the
-lru_gen debugfs interface (which I doubt), we can revisit the
-issue and address it differently, but definitely not in
-scan_folios().
+This commit replaces __page_cache_alloc() with alloc_page() in
+ceph_pagelist_addpage() and ceph_pagelist_reserve().
 
-[1] https://lore.kernel.org/all/CAGsJ_4wn-d_ZTcF6PMarz=3DpHypVdp9jMJO2X7TT_=
-tGi4Mw_e2g@mail.gmail.com/
-[2] https://lore.kernel.org/all/CAGsJ_4xxWa0WHZ9H8EVo69hxb+6S4TSs6tf863yK_0=
-1vXZi2bw@mail.gmail.com/
+Link: https://lore.kernel.org/20260913-ceph-alloc-page-v1-0-c436f2f4c068@co=
+lumbia.edu
 
-Thanks,
-Barry
+> diff --git a/net/ceph/pagelist.c b/net/ceph/pagelist.c
+> index 40847d873cff8..f848dfcf60cc9 100644
+> --- a/net/ceph/pagelist.c
+> +++ b/net/ceph/pagelist.c
+> @@ -56,7 +56,7 @@ static int ceph_pagelist_addpage(struct ceph_pagelist *=
+pl)
+>  	struct page *page;
+> =20
+>  	if (!pl->num_pages_free) {
+> -		page =3D __page_cache_alloc(GFP_NOFS);
+> +		page =3D alloc_page(GFP_NOFS);
+>  	} else {
+>  		page =3D list_first_entry(&pl->free_list, struct page, lru);
+>  		list_del(&page->lru);
+> @@ -107,7 +107,7 @@ int ceph_pagelist_reserve(struct ceph_pagelist *pl, s=
+ize_t space)
+>  	space =3D (space + PAGE_SIZE - 1) >> PAGE_SHIFT;   /* conv to num pages=
+ */
+> =20
+>  	while (space > pl->num_pages_free) {
+> -		struct page *page =3D __page_cache_alloc(GFP_NOFS);
+> +		struct page *page =3D alloc_page(GFP_NOFS);
+>  		if (!page)
+>  			return -ENOMEM;
+>  		list_add_tail(&page->lru, &pl->free_list);
+
+[Severity: Low]
+Can #include <linux/pagemap.h> at the top of net/ceph/pagelist.c be removed
+now that both __page_cache_alloc() calls are replaced with alloc_page()?
+Nothing else in pagelist.c uses linux/pagemap.h, and linux/gfp.h is already
+included for alloc_page().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214041917.2370=
+-1-adityamerchant08@gmail.com?part=3D1
 
