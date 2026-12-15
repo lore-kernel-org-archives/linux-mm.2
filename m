@@ -1,99 +1,149 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CB172606A33C
-	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 08:16:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C9D0D606A31D
+	for <linux-mm@archiver.kernel.org>; Tue, 15 Dec 2026 08:19:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=kUZLft5+
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gpB6y9qA
 Received: by kanga.kvack.org (Postfix)
-	id E1B256B05BB; Tue, 15 Dec 2026 03:16:29 -0500 (EST)
+	id E212D6B05B6; Tue, 15 Dec 2026 03:19:48 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id DCDC86B05BC; Tue, 15 Dec 2026 03:16:29 -0500 (EST)
+	id DD2366B05BD; Tue, 15 Dec 2026 03:19:48 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id CE19D6B05BD; Tue, 15 Dec 2026 03:16:29 -0500 (EST)
+	id CC37A6B05BE; Tue, 15 Dec 2026 03:19:48 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id AB6756B05BB
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 03:16:29 -0500 (EST)
-Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 904DD1C42C7
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 08:16:28 +0000 (UTC)
-X-FDA: 85545510456.29.64F09BC
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by imf04.hostedemail.com (Postfix) with ESMTP id B1EFD40006
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 08:16:26 +0000 (UTC)
-Authentication-Results: imf04.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b=kUZLft5+;
-	dmarc=pass (policy=none) header.from=arm.com;
-	spf=pass (imf04.hostedemail.com: domain of ryan.roberts@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=ryan.roberts@arm.com
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797322587;
-	b=b7wXgH27Skz+anyS0kSQk2+jcDaGb1Fbr2Wwkzhj8s8VO4bburAX80ZJyBKZLIvIk9lxrL
-	klN6Ycw5Uaz3IH5HVTYMIf78GbmmyKsZO2oGIQt3Jv55pToos6Bp6DJq7gTcOuSW/V3mPs
-	jhL4x2b+ZkzEPjeYjglqmEbJLTPbguk=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797322587;
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 8BF386B05B6
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 03:19:48 -0500 (EST)
+Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 7DF4DA8F15
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 08:19:47 +0000 (UTC)
+X-FDA: 85545518814.25.57F43B8
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	by imf30.hostedemail.com (Postfix) with ESMTP id 92DEE8000C
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 08:19:45 +0000 (UTC)
+Authentication-Results: imf30.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=gpB6y9qA;
+	spf=pass (imf30.hostedemail.com: domain of namangulati@google.com designates 209.85.128.45 as permitted sender) smtp.mailfrom=namangulati@google.com;
+	dmarc=pass (policy=reject) header.from=google.com;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1797322785;
+	b=LTvCSWJhHb0ByxUOTsCm0gyVQEK+kd5QCvJ7ofUTkInVssa3fLmL8ciPmWiHNCwyXSB50W
+	24+UgTdCRrDobKzJKb2P/25Meja0WUchf/9bPgccAeDpO+rM6Ct3d0M56ssjbtaMgK0wx2
+	xAMIi5zxQT3kg1gcJSgbIjILo6sEAmk=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1797322785;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=uXZrqamvim8XJTNuTCeli7ruybGRi6stq6oWF/6I6E0=;
-	b=y2BHuJYhVvjWZxl6VMNyxGaqjUlgHQ0hV9dBzgv9VGVZSKhiEz/tLX49i6Sj5oof+g8Wca
-	1kX3Xxe52Agsy6Hh/1Vxow9KO856I09jLIlxmm3aSpgI3oaWMmVi+TiJ+1yAFH+kNnfHC/
-	diPiOqVA3HfQhK2hY8GnqfVeieq+vsg=
-ARC-Authentication-Results: i=1;
-	imf04.hostedemail.com;
-	dkim=pass header.d=arm.com header.s=foss header.b=kUZLft5+;
-	dmarc=pass (policy=none) header.from=arm.com;
-	spf=pass (imf04.hostedemail.com: domain of ryan.roberts@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=ryan.roberts@arm.com
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 44D9A1477;
-	Tue, 15 Dec 2026 00:16:23 -0800 (PST)
-Received: from [10.57.91.191] (unknown [10.57.91.191])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id F2F083F86F;
-	Tue, 15 Dec 2026 00:16:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797322585; bh=/2p402BmJxK8sf8V5IO+t14NqZe7im3HnKeTVyzo1G4=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=kUZLft5+Sa9X3mBqo8+YWWBapC48kVB7l9FyfPR/Eg+EaR3VA4js6R5mQ9X6cUSj0
-	 360pwenRu8vAEg3bNYSYC4KmTO01s8ba64rETUpVHFNaBLT1YV98k/J+09mdOo9pwU
-	 NIczbEBI5yHdzEx3ZihSAm8DPWEMWK5YyB7HLtEg=
-Message-ID: <6ac78092-685d-46a9-9e82-61ab4b0ebff9@arm.com>
-Date: Tue, 15 Dec 2026 08:16:20 +0000
+	bh=W6v48FtWUP1jKcoff5pLMLAkcfGIZ589WTW1tJ0NDVI=;
+	b=Q3EpDCdu5KXYNVmc0CvVtKG2vBjcp4Ed5rshtAFpV7U5QKtuwVeQMdIz4UDC/0WnWI6lRY
+	zazKCg/Pl6fKp4EpK388GjJEqdutAWw0bcgvAE2nc4VvMIEubl+8IJGIhbWB1QscPMlCC/
+	bF9+k2732Wd17hVP/xbeWmMed+YD7Dg=
+ARC-Authentication-Results: i=2;
+	imf30.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=gpB6y9qA;
+	spf=pass (imf30.hostedemail.com: domain of namangulati@google.com designates 209.85.128.45 as permitted sender) smtp.mailfrom=namangulati@google.com;
+	dmarc=pass (policy=reject) header.from=google.com;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4a018493d57so43385e9.0
+        for <linux-mm@kvack.org>; Tue, 15 Dec 2026 00:19:45 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797322784; cv=none;
+        d=google.com; s=arc-20260327;
+        b=i0wGLmVYmAc2jcXrA6w9h7bymSkI1a8pvx2/xcJZlShDk209kofF45RGSnx45rO7xq
+         8VZ6z4mFjHiQYYn3SDA35K5/bo9EfndeQa8sYNldguHCXCUF2HoRdZ/okcVs+JNKQNN/
+         Gu/vFAaDjj+R0dtVIjCws/ciZ2SSu/MSLW0yVweiOeLAPx8Y/q5wqEyeqhkVc1zCaibi
+         jUv6TyQ9YKUaNykwLB7HZsF5Xqrsq7ye52jHQgwlmm/GDatMtwYy+Cl36HY3oJ2ZbLnN
+         WM5ipupGN/EHVm9n3IBwb2JmuPGbwq6jRFgSFyOH1vxIgJ2jtoW+/z1FWhNk7xAet8SK
+         vYyw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=W6v48FtWUP1jKcoff5pLMLAkcfGIZ589WTW1tJ0NDVI=;
+        fh=fkqWaVmoqWWS6TKQ1ZDQwqMAcuRqmpkpmIVpGLcFNc8=;
+        b=dvbnJRhiXZQI4JSH41Uoq1dYY6cfh9+p61cT4P54hgAeKXBispTd4tXArhsJMHugBP
+         NbqKFzZHVSr/RiXv7XUuj803IP1Q0p24I47KJmnCc3kfnbImSIgL/XYGovH6RXDSO67r
+         /jiBcI0dcGFdtb8by3gxfPXiJPY4Mauesdb2I3/CmNwByWmZOflfPs6N8idCZ1eoonH5
+         071DDdOlFAPo4qkwN18XZvRPl23loe6938lI6XgBOd8pS5dKEqnslpKRDNfSR/8dRZfT
+         cUDeEeCVeCB5ZA/tmNMRu+XZCOUU90EXMxv7FVUnlA5uphe9pHUPGHaA6/23xSAgNLZC
+         ZmWg==;
+        darn=kvack.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797322784; x=1797927584; darn=kvack.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=W6v48FtWUP1jKcoff5pLMLAkcfGIZ589WTW1tJ0NDVI=;
+        b=gpB6y9qABTSFX9meXqprMfvx7w8emsUAH/zLfW9mTbjWdKhl0SARrRPQ44uq/v8zoM
+         FxB2/yt/DnNQYF6zvRCE7B/33xC4zYk27BLra//nzZqC2su3vGLe/2IHn048XyA47ehB
+         75Fxrna+9ZrqUz6sZq/aycLcU8Hu0hNxjCMOHVfzALdSQBjh6+ttIpgUk/KnrgFQCI1Y
+         PBQwRuGQtUwKo8E5zqnt/v5AiufHpwhd+LkmCyHEYukz1+GbD+AmzgUYlvcZ9RBEqPin
+         7hT2zDzbMNvJW/OxQoMEJLwqdl5SeBD49R+oVWWarqPpGRin+dzi+/pk4kW3fNhK0tor
+         pzjg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797322784; x=1797927584;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=W6v48FtWUP1jKcoff5pLMLAkcfGIZ589WTW1tJ0NDVI=;
+        b=SaC0rCLnmRY4I0Vs2L4ZxxmBZNglX+klBox+0pzNcahdtccW0B8hxLAc5ViYFwYYZn
+         j8Jhk9tQ9OyIfH3I/qxKlWc+1wXgt1NVdIROAgM5yxj6QM8rDOjT/VVkbghnmTaLkft/
+         oBYWQ+imEj04Fltsv/myH/GYrjim+lY4q5uuZjo/zzdo/f9ZP8A5G6xHywEC7C9GYbkO
+         Eq/6h3GWKM6vfpzk7Td5RvA2+MoXFjcqnZYK6NndmbCA3czqnqe4EWY3FyofCuHW+QV4
+         ri2jEiP+DNgskwY38PxOZ9E3PplIO7L22pbDQhLyg/WYMEER0s8wfK9ES09Uqx6XI5Un
+         fuUQ==
+X-Gm-Message-State: APuU4Z/DxQOm5oQnNiOnh2b+YBSL8bGBI/sCSDMQ+1etj2cChrMm6Hp/
+	rJpVdTItrZAC9vtoI/hvRPq7jcIETXZEpNYn6xv8iR6J7M0xGIu8dEJxh4/x5AUMnArsd6rnVXS
+	fs29bgrxuZEHnNDD961VCeEV+UoIlH5u4QJW2KAZp
+X-Gm-Gg: AZFdTZf1f16ScVdT4yb2TzHgzJXnli7ArU49hnXxczSIgJlFyRSHspIXvGPo4v0lWzX
+	8pe7huTx/CbGBrzaLx3AfJKfgdMYXHC+wwwwIYjDCmE6o2kBRSdtrEaT6j5FqZd9On/90H9TLgO
+	ruibS+SI/eyjo2PSMgibmCG2JpclSFw+S50IypDCrtjdktm2/9ydIEtC45JJhaTka3n8GPahaK0
+	cuidfy8uzO/WAuge8MccvpdSTm7zkkiaobX8L6yxeF37PZuAaGDIZGszBKD0KRkFSb42qteQixd
+	bp5rMxVIKYtMO/pOnifE1Fe0AJqLDvSenf1APZ2PijUSZ1uGEZ7nzTlqZ3aMljsOdo9vMyCISFX
+	asQ89XPcQtDG/G5DQkR7jZD4RsrzB81F6HUynKxJYRpxMhNUbJjm2OhELPP5InqeoHar8tZXp8r
+	dMBRzDPMGBcOKWaQ==
+X-Received: by 2002:a7b:cb46:0:b0:4bd:8970:f12b with SMTP id
+ 5b1f17b1804b1-4bd8aef8d2fmr222035e9.26.1797322783736; Tue, 15 Dec 2026
+ 00:19:43 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] mm/memory: Flush stale TLB entries before installing
- file folios
-To: Linu Cherian <linu.cherian@arm.com>, David Hildenbrand
- <david@kernel.org>, Andrew Morton <akpm@linux-foundation.org>
-Cc: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
- Mark Rutland <mark.rutland@arm.com>, Kevin Brodsky <kevin.brodsky@arm.com>,
- Vlastimil Babka <vbabka@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
- "Jose A. Perez de Azpillaga" <azpijr@gmail.com>, Zi Yan <ziy@nvidia.com>,
- =?UTF-8?Q?Cenk_Y=C4=B1lmaz?= <cenk@deepfinresearch.com>, linux-mm@kvack.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-References: <20261215065636.3559103-1-linu.cherian@arm.com>
- <20261215065636.3559103-3-linu.cherian@arm.com>
-From: Ryan Roberts <ryan.roberts@arm.com>
-Content-Language: en-GB
-In-Reply-To: <20261215065636.3559103-3-linu.cherian@arm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: w9wboyuczurs6c7wkmm9ede74ibz8oyo
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+References: <20261212010810.3436586-1-namangulati@google.com>
+ <20261212010810.3436586-7-namangulati@google.com> <sashiko-outbox-266167@kernel.org>
+In-Reply-To: <sashiko-outbox-266167@kernel.org>
+From: Naman Gulati <namangulati@google.com>
+Date: Tue, 15 Dec 2026 00:19:31 -0800
+X-Gm-Features: Aa3M54p4XdEBVJ64LnlbtUlAJppCZl7n7Q-Q0H2aGqvEg3RTYEqdxYOQwYCI2Fo
+Message-ID: <CAMP57yXHuqD01iXwdqFDpSgYqqWwJVKwSiqJxBMqoXB=ccDAHA@mail.gmail.com>
+Subject: Re: [RFC net-next 6/8] net: netdev_dma: reclaim orphaned pages
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-mm@kvack.org, Jesper Dangaard Brouer <hawk@kernel.org>, 
+	Ilias Apalodimas <ilias.apalodimas@linaro.org>, "David S . Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Simon Horman <horms@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
+	David Hildenbrand <david@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, Lorenzo Stoakes <ljs@kernel.org>, 
+	"Liam R . Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
+	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
+	Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, 
+	Mina Almasry <almasrymina@google.com>, Willem de Bruijn <willemb@google.com>, 
+	Luigi Rizzo <lrizzo@google.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Stat-Signature: gt8umtse6caxbk7mximrmsu9163s3x4p
 X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: B1EFD40006
-X-HE-Tag: 1797322586-110509
-X-HE-Meta: U2FsdGVkX1/bHlKMFRRr8fodUicC3okLPnv9zbPye9p+r0lvjtGt54mOtbPFea9wzwaO0tkc8PRv1vc0FA41k5IiCrqjS2VegmxJkMnYhlIVVp8keD3vnAllSpdbatB+QrMWuu8G59L8Cxjd79npNPxeEYMMwmG9w7uumEjMNE5xBT/uLt1H+GThZ+gFmF+fIwKLHYAke3lC7k/YxcIqG8Pf7jpPI0XTTaYfP0GwFmjzGT87J46FfM/3YznU8ta+NttibDiBA790Hqhma5aexjmXZaO5QAdHD/wbA3EXkq6s0aEiLHQEbvcKFoFmpgstkLw6PulJzN0OL2ivWComE/23WduaDVUrFvdLLpFrkN8rNdGU8utovNDAyvku0lw64zRApINUkTJzOUhl9Xk5OmJu/FzC9a1ZRYbF12RfsPQTnPlslI9OY0BPU+FRtHmf4XgeuXf6NQbQmtdzoOvdPD8GeL5sEf3YnYCf2VHJJTKynLDj1+cSbu5sTZEYqQ3EkwZ9v2+WknUqtGsL4KlBy5Ax3boN5p///4a7X0baRG4WhNuU0+JnZjzx0LKSKDrLm5QscSgMUUl8P53ulY3qOAvHkM2bn9CulnfctLNNfzErC3mtFMOOdjuuXTaG5J8IEA53C5y3gn8b7BWJ9/fEi2cdxPjaqkQuOVAe1pIpOkOKxCr5CR2E3rWz04UI7LAZDJ6hfqUS/DEmeT9GNg5U35ChTCLmCjtDRUgjHts+vnkbfIzVc/4ehAql/qtGaqsviYW7TlEFEXthzl4U35jkcKgNoBUeHEhJYHM2UeKDrUj0LauNgvAdWHt1wg5qZYzdOMCAxrJa3DzU/gu5Nc7IWizv9rH9srY5gcOJRW7CfXHkAwkG8vp0aMzHW2a4tlcqCOwJCjY7x0LJiFpyVmNTO2lUa5Gtobz0SzephJE7l5avyA/iMLhJpZza3UY89G3eVduQCB6tPnSx0pXNjqp
- DRZCMv/D
- YsI4sKzU5rdzZGb1fcsfKgZHVU5od/GhSo7NHs8jBZt014e7n4DGh72zOyuXcxpqFSUTA2AiMgf98Jt0Mp9OUl5Xry2FkWVyTeDDtHK5DxqVtR40MQlK1jhB40Hel3sgbNXKAH7LWuMiaGBCmqSoF9qhoc0TLn1q1duQyD4krLhCJsEbXtMW59x3FcyAz6IkXCDH/y4hrB4xVdoptqDQ7J2EVtFw0FkFCb+jfIzeGvKeebSVVcfoypPgohYX2Mcv42sSe86LX6oQlUF0WERkq5mxAhVpt5MHVwKTX1FJsDtKkKYIiTalEkaygvlcRkWno4UR4uC1g6UIzKduuqdL2dFmXH/UL6SIauhlC7pNrrERgrgvPUNoszVx2Soc4LvwhkoOxVz4yYExM/KIb6qKaOdwtH5trwvcYGIBknTbmmZPQTYXEaEy4R5lCSuPwAM3qGVnmjcyxOhPOd+j+fUx9liJbyu3mcjDYhOsF5mtRVGIGRC6QzTi0W/ll5iwcuvXLi2Wcl6iFiwuYQcM=
+X-Rspamd-Queue-Id: 92DEE8000C
+X-Rspamd-Server: rspam09
+X-Spam-Status: No, score=-18.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1797322785-272491
+X-HE-Meta: U2FsdGVkX19uiwQUCxj6tq+/NYKXiuAmjZHU8IppP66r/ng9fdXXovQyU4M5HOqnoqPMnEzT6YS8Cb5LMjHch3b/6RRiLf2B/4VpvO1DlfH2IMr2Oec5Pojv6rkL2aOXWPba9ecsaZFRMFMu3rFOQ+1Ye0Hnb4C1QrbktKnhLFs6sET6055kgyRnqMtYgnXtnDILY9QSGCfsn143xmmPFe0gVKFccoOBSVkhzoc9wxKqInTCgHw0MOBwAwr/LUkLNy3TANz0l8HCJ55Gpb0jdDYHMA87m7O0+24BZC0RhRvAqw2nQrc93j0M83gkaiVqfn5E4qX3Nc5uI/lwANivx0JXHHeYrIxvTe+YEt1Jsbpx2zUlhWxt+oZe4I0OUs9hJN/H8H3B+ZOVSvcJuFC5UjgfU/+b2kt81ori4QoKs21n9cr+omQrsRn15KQid1t7/jtRWbykPzr1Eg9RBv7AlcCsVdcPhFzPZjoyV3gkwyF3EdGj7dylbaNTdwwZOR8JLhYzdUN72QBwI3UoM5aGzA6kIZucXCCgnrkTZVG1zKdh6Qi6HEwYKHQdsZcPj4DjpG73B915I2J7VHOu4dkQlFskn2jM0s7ioqPeI6aZ0AcyckcBn8sijJZ+MRR2EuqUWJcHeiz4kC7eJ76DIy2GtwDep/mVCymla5NYFycU9K11zk7RuXuhh80IHzqrIBgGtDTCmPXQU7lQ2wX5N5naSEYO4748B2Q+Le/h7Wank69IrK+AzV9cTaChjblHQi48tsd8qLWxPEmX4JsAkEc5VfokbvhQ2RZTjiKMqMlQGh2Nnju2LW/SluMWfKDM9n4wYnG43Mmao6JpZudLWyBEB4R6paQGNm8RcNSDEYtOH+GK7m0+4MwAxIKh+6bio1e6ZN78VByk9z3zHdfZoKx/Ntull5MFnfcsYfHe7z9x0YC6xF7djKZ6vn856cOh+10GFwKRm+FzrE4Zli5DZtd
+ iSYTPzID
+ IiHJqhMBnReypnvT6/kH0QlneiiuVAA3xQHCTczRIY1QU4/Ae5j8uE0sXuijPUehsiOKnKImVjkywk3ETvbZpwpJX0WZSKfu+3bREG4HNtCL/sgdHfPhoWkftGhhpWlxmXZsjNs/28sx+8ouT35CSbG8/cRXahE5sFH+h1NS/Ks7gw6slIvMTTgNxmsYHw+UaQKQk8FfsqxnSiDVXm2TEhwMgzrRzvj/St3S/QlAPEq56+CCa6PWx7hyrLmD2aOcfR5nwByH3RhUkfiEfviEcvV7I1b+hRY+HiAENapniKreq0qOPN+p0ke23I0DlD/oVH4rlmB9vkqbWeRvO3CD96gJ00r5WLHSY3jUS0r9R572/mIQzkgBNbUkgLRwtv0x9y2TJtq2qoHgujvAVLFhisDC1wkMvcrv2RBWY5ABLIci5g/z6qz5znUp2X9x10iPKb6ZL/pLF53JCDbpbK0O+1ysu904bf+8n7Vu3x0zARkNQM2ewnapqKBZ2j3GgEyn1iX63RJNRsrLJ+uj/LKmdeciroI6KR06UjSvoD1DzUvUHK+CoQXZxRk365ta+tjI5d3kkj8DAA2SgNAI437fJt7fL4YB5ylwXpNJL1iMlo3cl1EM=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -102,51 +152,159 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 15/12/2026 06:56, Linu Cherian wrote:
-> A file fault racing with an invalidate would normally find the
-> folio in page cache. But then, an overlapping invalidate could
-> remove the now-unmapped folio from the page cache while the
-> first invalidation's TLB flush is still pending. A fault can then
-> install a new folio before the pending TLB flush gets completed.
-> 
-> Commit a643a82e27ee ("mm: flush stale TLB entries before installing a CoW'ed folio")
-> takes care of CoW paths. Extend the pending-flush checks to
-> non CoW file-backed PTE and PMD installation.
-> 
-> Signed-off-by: Linu Cherian <linu.cherian@arm.com>
-> ---
->  mm/memory.c | 9 +++++++++
->  1 file changed, 9 insertions(+)
-> 
-> diff --git a/mm/memory.c b/mm/memory.c
-> index b0d84acd5e22..94db0d0681a1 100644
-> --- a/mm/memory.c
-> +++ b/mm/memory.c
-> @@ -5857,6 +5857,13 @@ vm_fault_t do_set_pmd(struct vm_fault *vmf, struct folio *folio, struct page *pa
->  	if (arch_needs_pgtable_deposit())
->  		deposit_prealloc_pte(vmf);
->  
-> +	/*
-> +	 * Concurrent zapping might have dropped the PTL but not flushed
-> +	 * the TLB yet. Flush before installing a new folio.
-> +	 */
-> +	if (mm_tlb_flush_pending(vma->vm_mm))
-> +		flush_tlb_range(vma, haddr, haddr + PMD_SIZE);
-> +
->  	set_pmd_at(vma->vm_mm, haddr, vmf->pmd, entry);
->  
->  	update_mmu_cache_pmd(vma, haddr, vmf->pmd);
-> @@ -5925,6 +5932,8 @@ void set_pte_range(struct vm_fault *vmf, struct folio *folio,
->  		folio_add_new_anon_rmap(folio, vma, addr, RMAP_EXCLUSIVE);
->  		folio_add_lru_vma(folio, vma);
->  	} else {
-> +		if (mm_tlb_flush_pending(vma->vm_mm))
-> +			flush_tlb_range(vma, addr, addr + PAGE_SIZE * nr);
+On Sat, Dec 12, 2026 at 5:12=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
+>
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] net: netdev_dma: netdev_dma_reclaim_orphans() collapses
+>   refill batching
+> - [Medium] net: netdev_dma_reclaim_orphans() lacks backoff during
+>   fallback refills
+> --
+>
+> commit 500952530a962efa6026e292aa6f51d58cf72594
+> Author: Naman Gulati <namangulati@google.com>
+>
+> net: netdev_dma: reclaim orphaned pages
+>
+> This patch tracks orphaned pages per chunk and links chunks with orphans =
+onto
+> a list in netdev_dma_priv.  When priv->partial is empty,
+> netdev_dma_pop_free_pages() scans up to eight orphaned chunks under priv-=
+>lock
+> to reclaim pages whose refcount has dropped back to one.
+>
+> > diff --git a/net/core/netdev_dma.c b/net/core/netdev_dma.c
+> > index 28ea6b8b3a9d8..3d3cea1e8f0dc 100644
+> > --- a/net/core/netdev_dma.c
+> > +++ b/net/core/netdev_dma.c
+>
+> [ ... ]
+>
+> > @@ -242,7 +252,53 @@ static void netdev_dma_put_free_page(struct netdev=
+_dma_priv *priv,
+> >               list_add(&chunk->list, &priv->partial);
+> >  }
+> >
+> > -/* Take up to @nr free pages, using up the first chunk on @partial fir=
+st */
+> > +/*
+> > + * Reclaim orphans that only the provider still references. Scan a few=
+ chunks
+> > + * with orphans and stop at the first one that gives a page back.
+> > + */
+> > +static noinline void netdev_dma_reclaim_orphans(struct netdev_dma_priv=
+ *priv)
+> > +{
+> > +     struct netdev_dma_chunk *chunk, *first =3D NULL;
+> > +     bool reclaimed =3D false;
+> > +     unsigned int i, idx;
+> > +     struct page *page;
+> > +
+> > +     lockdep_assert_held(&priv->lock);
+> > +     /*
+> > +      * Go around the list: a chunk that was looked at moves to the ta=
+il, so
+> > +      * the next pass starts after it, and this pass ends when it is b=
+ack at
+> > +      * its first chunk.
+> > +      */
+> > +     for (i =3D 0; i < NETDEV_DMA_RECLAIM_MAX && !reclaimed; i++) {
+> > +             chunk =3D list_first_entry_or_null(&priv->orphaned,
+> > +                                              struct netdev_dma_chunk,
+> > +                                              orphan_list);
+> > +             if (!chunk || chunk =3D=3D first)
+> > +                     break;
+> > +             if (!first)
+> > +                     first =3D chunk;
+> > +             list_move_tail(&chunk->orphan_list, &priv->orphaned);
+> > +             if (!chunk->mapped)
+> > +                     continue;
+> > +             for_each_set_bit(idx, chunk->orphan,
+> > +                              netdev_dma_chunk_pages(chunk)) {
+> > +                     page =3D netdev_dma_chunk_page(chunk, idx);
+> > +                     if (page_ref_count(page) !=3D 1)
+> > +                             continue;
+> > +                     __clear_bit(idx, chunk->orphan);
+> > +                     chunk->nr_orphans--;
+> > +                     netdev_dma_put_free_page(priv, chunk, idx);
+> > +                     reclaimed =3D true;
+> > +             }
+> > +             if (!chunk->nr_orphans)
+> > +                     list_del_init(&chunk->orphan_list);
+> > +     }
+> > +}
+>
+> [Severity: Medium]
+> Can stopping netdev_dma_reclaim_orphans() at the first chunk that yields =
+a
+> page collapse the PP_ALLOC_CACHE_REFILL batching down to a single page?
+>
+> When priv->partial is empty and the first scanned chunk on priv->orphaned=
+ has
+> only one reclaimable orphan, netdev_dma_pop_free_pages() pops that page a=
+nd
+> returns n =3D 1, leaving priv->partial empty again.
+>
+> netdev_dma_get_pages() returns on any non-zero n without calling
+> netdev_dma_add_chunk(), and netdev_dma_alloc_netmems() consumes that page
+> right away, leaving pool->alloc.count at 0.
+>
+> The next RX allocation then re-acquires priv->lock and rescans priv->orph=
+aned,
+> multiplying contention with remote CPUs in netdev_dma_release_netmem().
+> Passing nr into netdev_dma_reclaim_orphans() and reclaiming across chunks=
+ up
+> to NETDEV_DMA_RECLAIM_MAX until nr pages are free would preserve batching=
+.
 
-Don't you now have this in both the if and the else? Why not hoist it out?
+This is a valid issue, can be fixed by scanning up to nr orphans. Will
+do in a subsequent revision.
 
->  		folio_add_file_rmap_ptes(folio, page, nr, vma);
->  	}
->  	set_ptes(vma->vm_mm, addr, vmf->pte, entry, nr);
+>
+> [ ... ]
+>
+> > @@ -253,6 +309,8 @@ static unsigned int netdev_dma_pop_free_pages(struc=
+t netdev_dma_priv *priv,
+> >       dma_addr_t dma;
+> >
+> >       lockdep_assert_held(&priv->lock);
+> > +     if (unlikely(list_empty(&priv->partial)))
+> > +             netdev_dma_reclaim_orphans(priv);
+> >       while (n < nr && !list_empty(&priv->partial)) {
+>
+> [Severity: Medium]
+> Should netdev_dma_reclaim_orphans() back off after an unsuccessful scan w=
+hen
+> chunk allocation is falling back to the slow path?
 
+As flagged in the other patch, a backoff could help in theory and was
+left off for simplicty in this revision. I will apply this for a
+following revision if I can reproduce these spikes.
+
+>
+> Under memory fragmentation, netdev_dma_create_chunk() fails immediately
+> because its order-9 allocation omits reclaim and compaction, so
+> netdev_dma_alloc_netmems() falls back to __page_pool_alloc_netmems_slow()
+> while priv->partial remains empty.
+>
+> With no cooldown or backoff, every subsequent slow-path refill re-enters
+> netdev_dma_reclaim_orphans() and scans up to NETDEV_DMA_RECLAIM_MAX chunk=
+s
+> under spin_lock_bh(&priv->lock).
+>
+> For high-order pools (pool->p.order > 0), __page_pool_alloc_netmems_slow(=
+)
+> returns one page via __page_pool_alloc_page_order() without refilling
+> pool->alloc.cache, repeating the 8-chunk scan on every slow-path allocati=
+on.
+>
+> That causes NAPI latency spikes and priv->lock contention with remote CPU=
+s in
+> netdev_dma_release_netmem().  Adding a backoff or cooldown after an empty
+> reclaim pass would avoid rescanning on every fallback allocation.
+>
+> --
+> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212010810.34=
+36586-1-namangulati@google.com?part=3D6
 
