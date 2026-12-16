@@ -1,75 +1,75 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B3F14606A6B6
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 20:07:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 99DC7606A698
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 20:07:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V78zfWl1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fPc/z+4v
 Received: by kanga.kvack.org (Postfix)
-	id DD3A36B063A; Wed, 16 Dec 2026 15:07:27 -0500 (EST)
+	id C25DA6B063C; Wed, 16 Dec 2026 15:07:42 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id DAAF56B063B; Wed, 16 Dec 2026 15:07:27 -0500 (EST)
+	id BFEF56B063D; Wed, 16 Dec 2026 15:07:42 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id CC13D6B063C; Wed, 16 Dec 2026 15:07:27 -0500 (EST)
+	id AECAB6B063E; Wed, 16 Dec 2026 15:07:42 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id AB0B36B063A
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 15:07:27 -0500 (EST)
-Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 416201C40F8
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 20:07:27 +0000 (UTC)
-X-FDA: 85550930934.30.2CD359A
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 92A376B063C
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 15:07:42 -0500 (EST)
+Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 2D6131409FE
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 20:07:42 +0000 (UTC)
+X-FDA: 85550931564.22.E603D38
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf24.hostedemail.com (Postfix) with ESMTP id 6C9F4180016
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 20:07:25 +0000 (UTC)
-Authentication-Results: imf24.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=V78zfWl1;
-	spf=pass (imf24.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
+	by imf13.hostedemail.com (Postfix) with ESMTP id 4EA1A2000A
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 20:07:40 +0000 (UTC)
+Authentication-Results: imf13.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="fPc/z+4v";
+	spf=pass (imf13.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797451645;
-	b=loXNysx6v8Z+7zEI4gT1prZF3G9lgcipNuMitoJ3C64POHBm8dDnLhvqC2IBmPa6Le+35S
-	PRzeOdNV+Ngx3/zM4wP2rN+0v8nCoghT5mWnGs69jxqaxl7HTLG2jTpLWKHF75BK5nyd5x
-	dDtC2S4WB0F4rdjgzaWrEuAI3wBT9L4=
+	t=1797451660;
+	b=cdReuagN9iEZsmwRO4DPz8dn2PuEcSVyCdFQMaOYwNegreFtbJH9h0jtgVO79fn1VUbpEE
+	H9XImFDOMQNmDhNGQRKbt188eeXY02fp5y+Dvgw8Yy04kP7/RDlsfMFlxNx3xtmCZZ57Yw
+	hAkgArt4ONz3ZxZOh10dvnLe2q1jUGQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797451645;
+	s=arc-20220608; t=1797451660;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=6RJrg+Dwsa18md8lyanCsQiN8NYjzvS79Bmb5vndJEs=;
-	b=sI57rFV5wx/2Ofq4CPZxvOGziETeECnAqY2asJ+lTgJdEb/JtBVSej0s5wpFVBnmlKg47q
-	ZIAhlMTxQqli+DjXAdBt//TKO+ZqF/3oua2bQvoVJj5uAmPn7vfQp9HZ5OwBGHGmp5trpO
-	HHyiLcOBOfMrcIAewCu+ASVRqyxtslA=
+	bh=P5Tp3pvqncehOM3avae2KQJApkcJpPd+hNWWC79G8Ns=;
+	b=BnPasXd3s6Wml2fD0CcYT1vPM//4zkmv0QkiWcrozk9PRp+2ZiVBdACzKFE9wYmcSqCtz0
+	KGQLQzFhzoaN/Iwp8HX40WKQwNjJ5WlTFLYHRkt3W87bniFpm8ptpt/SZw9sDnukMLH4SD
+	7G9rvv2B4jIYlf21LcBA+KCyHUc2o7U=
 ARC-Authentication-Results: i=1;
-	imf24.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=V78zfWl1;
-	spf=pass (imf24.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
+	imf13.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="fPc/z+4v";
+	spf=pass (imf13.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id B097840A07;
+	by sea.source.kernel.org (Postfix) with ESMTP id 9C8F045942;
+	Wed, 16 Dec 2026 20:07:39 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 278D51F00936;
 	Wed, 16 Dec 2026 20:07:24 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9604F1F00936;
-	Wed, 16 Dec 2026 20:07:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797451644;
-	bh=6RJrg+Dwsa18md8lyanCsQiN8NYjzvS79Bmb5vndJEs=;
+	s=k20260515; t=1797451659;
+	bh=P5Tp3pvqncehOM3avae2KQJApkcJpPd+hNWWC79G8Ns=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=V78zfWl1pmagAXBXCXpq7mhzkMKqXICKAnTm4zNjKfQBtq3QSUcpvanqaBXL1PHMF
-	 d/hp1NcySU66g6ySIJKiFT6LMRhtoq+I6u2mGuOXcqIK93TBap+t1POaAqspbtA4MQ
-	 h1YcaskQ3rz1q4juNqaB6wtNjZpdaLExKRO1B0SQl9PHN+jGxJCgwbPnIQgAxhcVex
-	 +QI0pj7PDogEdEEycsfrxezo5ejSXHuqION54lNI//4N2GpryvXf3hCK1FZs+RfHiW
-	 cwDXAj6lbJoS+sk6N+KAJZD8ExAd1zYj4i+WHpIs0x0APCm9RkUqwRqN5NC5TGHN/r
-	 YF26S9UHd04Wg==
+	b=fPc/z+4vfPibNY1pcUcQ4+jMMCGgKwlxNM8NaP/nQYgfWR4lLqxsX7bsqSi7Ki9xK
+	 1GgDVYo0tiV8WsJrWWRuPEPfxBuk0HFChXnpyRs4WceCXqIWMp+DGmVicHzE9XCLw4
+	 d91a/u+/Jibi1HSB3IbMC+HECqoFpJPOTuTv/m0QPiTd30HVFOqXEMHXkrBajGqkoI
+	 Ziyqbs1QJs7AdpXgeiIVIBBxvFdWQNOqbXSOxYkM+4VY5JfgUzdq+/J0ufqO+QSsIy
+	 c8kCoj7usYSVBWiYSvJE6j6oVKAzCnoqnLTupdd+/bMipgkiuYLSuWlXfDeF47LrMw
+	 jJ3rY3wW2Dc9g==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Wed, 16 Dec 2026 21:03:16 +0100
-Subject: [PATCH 16/28] mm/huge_memory: read i_size after unmap in file
- splits
+Date: Wed, 16 Dec 2026 21:03:17 +0100
+Subject: [PATCH 17/28] mm/util: don't copy a third page of an unaligned
+ folio in snapshot_page()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-fixes_core_4-v1-16-294d43c772ab@kernel.org>
+Message-Id: <20261216-fixes_core_4-v1-17-294d43c772ab@kernel.org>
 References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
 In-Reply-To: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
 To: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
@@ -109,29 +109,28 @@ Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org,
  Lorenzo Stoakes <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>, 
  linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
  "David Hildenbrand (Arm)" <david@kernel.org>, 
- Chris Mason <mason@kernel.org>, stable@vger.kernel.org
+ Sashiko <sashiko-bot@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3393; i=david@kernel.org;
- h=from:subject:message-id; bh=lMLoWxb3mgq7r1ih9SqgOqYR0Zc49mcdOddB6kye6tM=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKV3jUwcU+cdH5yjsrzLV2Tv4Yzd0kp7forv/ao2e+i8
- z62qnpSHaUsDGIcDLJiiixBwfcNXr5cV1vtxscMM4eVCWQIAxenAEykhIvhv5dDceziXTxnGYR2
- TxI9/Hbm8WMRxn5HahauUNJ88CFVrI2R4erFs0s+/HbglT9zK9LiyOudH9VS/nM5X2f/NKsoYlu
- LOjsA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1635; i=david@kernel.org;
+ h=from:subject:message-id; bh=E/neAHBCV1SIL3jm4e2lBxNZmbD1gUuwQVxDF0ePjc8=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKV3jUoayhLrq1keuZ+RmBZ1IO71rvlknRciv9stJNfc
+ zNdMWZBRwkLgxgHg6yYIktQ8H2Dly/X1Va78THDzGFlAhnCwMUpABOp+MPwT4U3J7SaN37ZpeSm
+ +gWLXG88YA2SaOOW4r2mop/pc8dFh+HHYSOvyxzPtv5ZGiUw44n1NTPLad/idhb/PJS3fM3Rz2q
+ MAA==
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 6C9F4180016
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 4EA1A2000A
 X-Rspam-User:
-X-Stat-Signature: ipzexmjbtgn5hpt5foqiebyoj59oqfn5
+X-Stat-Signature: ebyh1dz1mt4isrtxakhn3xuaf8x7gka3
 X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
-X-HE-Tag: 1797451645-974932
-X-HE-Meta: U2FsdGVkX19QqtD/c7cqCYFBP6MBXVtDAdD8eCLJ5FWUfORcULQT4Yv3tXzZr/VIRPmcoajB3k+tKVuJ0lsBYfTHOKrDoi7oCSUP7uq4cQn4B0HL2ZO5aqFUGVuFFlyHZQGL0xsJKgM1sYqTfKeEzc8bWb/xQ8duYkv5MMNJWjPG/oZ7CxGclOU4OgRt6dFpTDacOTX887ZxYmtf0OWKhLe222wmVwEcA7dhofOpUtF9W7Qggx2F3qCPqE/M464o9sJyjCPGyUw3VHDKBn7JMZPyV4r9Ui2HBJO6pZEJf4TuOjjdcsO7iJqmDbcske2ASzNc1aFxOsDQW4UcV8pnpYre/9twpZm7ndsxhKnX2WbDPGXftqTvWHwmBSSdlt2WHudWEsdDE355hMhI0eYJRF/mCoRfPozeVgh9vWpBkHFAeNqNf88Gmd3cso6PxqCd6QMFpvnbyShcjgwC2drvI/axOVAImSmKzFaTyVjoexFL3GEfoI+kVIJrwtMcDDqprHJyXnThDSvOeyTQfB60mXtv/NKJESj4FlR9cNCNRPiTp35LEg+8XUu5QFGAsDenlnPOXm6o0v/ndkX+AF4DqNhXkp/tN/OBQVOqSTgoVf8J+LAl8Qqfs9MfSqb6GoAGFawcSNjB6oqlo9PWaQM85PDO43MrZn2TwUzMgxhu50DB6uifeXGSVjVLVELpeMHbOXazzboYXQNw/qFUSj6+DM92M7ipLWu5gAH8GCySt9NdkkIQOOrUilrOgkWXx7Kes254NPQ/evNVXi8b5d7gD5XtKf4HXpFVPpUZPpRz/3qc8bw5v6HjW/VGm09fQA1ahg0ajFpYv6wPnIc/ctHUovrlm+5SWCaPqZTZHsVrZW3c7CO6H/JoMcDqbqEQQWC4ZHi6cjxB7ASuQ3g7ILa4MBzxydI9O1T8GZr4bzv1AJsoGav4o7RQShRghILq6zm4uL35z0TZbq7LjexhWHo
- iiewVeoe
- DNuJjbP/cgInbDVW0PHatpxE1f7+7Q0EtbXmTZjDFZP/Jfwzi17NAHi9gMVi3dGpE74qv5JnjK5iXosZ3xXj1FAm3QPFIo/+OA2wdBrkZ8TxbLBkP/FtY5gnC4H+XcIneSsAxTPIQ+3Di16lX2wZLx5N7bT9vZqonyNHxkmsVAZdz5/Huvtg7oQ6cri8Kw/qb0yN3uzJgpZMsKcUmIuHn5mEFHM7xzcQjwD7LzF7sgorAzU+2/BYfrBEYfvf0CBec4jn0mFIG/+pdbCQAxrOQvddjJGptXJ2iqENxWIpGpYIl1cFeZ01ibgGXXM2FCN6XPZDUu2Zi7v6gyktAJ8tGdGjalUEZpU9af3mr+eHyJSakIEwyf1Bdrp5heQq4h4JnN1pEa6wbXD7R9sFeyhPp482HIePm+7HZAoZHb+J1zQlG+fxlsmdVQWKgILJkTEaofeheB2fdQfPkSpubconl2C4PnKSvU/uclm9rN501IAGX4QtnSoeTBMRxFWKHMhC5E8xi1qYKDVen+IoAX2/prhu2HSkpRV4RpSgJqrwv66vpUelyvEFFfwVAo+z8R69WwB8R6VnDUV0GcXyxfJvHnQolug==
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1797451660-133619
+X-HE-Meta: U2FsdGVkX1/7iDaLBD/qDip/TUFipmwTLfPQb4Fs5Bmt1FSRHKPLB8VjHUyEeGdj07Ub8XQMBJ7KFu+gPkHk8SvkDoHSA/aJSebFwIwYEh4Ojm/arXfV2ei8Pa2Ft5Y5HtdEhn+zo6gGDZx2B9Qsw59+riUXXysgqIgOJ7fYT296bpbkKsiOLdtfOPRo1s5SWyqaP7Z669aFiZ7M1wosx92QVDrzNAsW1iz7CoJThLNInO603mvl42NGjVdx73fhSHdSPHBdAyTZ6NaTO7Hmpf6p65tcSLz0i9lx5vgc2lQLkG8t6aIwzzm9b/Ac+HFPryjAS3G3/g/4NYqfEYTYL+7ZC/0ie1qii0yTRuJBpkXH7r4kkamDhxTvN4TBGxUTyLTf1ABtsW8UjqsLdNlPR5B6SYP5QCgYwbNdJKCA8ruNav2M2dKqT4t8lXZFIwMjEqdhDEFBoO0qMQ48468NOZOAta94aHqhRy/eLwSvqRxgfDRlAS9+1G7Nxl6ddklUkcCsJQ4k53xFstrZ0W+397zsYG8tgnlSTL3EnCC51nUqKC9OSYzS5BbhfFVFT/KsOiMfpmmvV8RevML9m4xsBf9qMQaZUlsM2aGP4eWOY7WzND7G1WstLM2T6xD0k/uCLUOdHs1YkJdJcWkMtw3nBEccTODLzHOQfpaEd78+/Ol5H9rn3ckKDHRdr8b5UbkdK4k/Mu7rgXyNPZAYXldtnysk4Ql4Uo6kwMk7wuePaJGl00gyFbauBm7796i13x30mz96lgbMcAMayDYEQvGtRfu35XabzQxh3VLaH+kjtdMg2GesFpMZ5mg8XMd3t/8uvM0QgHDluLw3rnfeEYnlRHZ36NB+eFfrGZ1PVc25HpVKyJBi4oXBQoF+XrdaQg8dxEOpdYPDod+78nUA7UwTg0siyPGOX4wGa/Pp6Lqg/HiGYy6uPar4epUdNbRyPCU6S/tKrQtJI+RMqnPaN2X
+ Eqmc4QQt
+ 851YJSfMmRVEtO06a8tiTJjvSJE0OSBkLHASv4cxEyzI/mBPs3TMaaF3U0pK31hoQtRAnulJqny2C+KFCYLuiXndpyQmFd0X+xoZlVnlV7d3o6hjUh8NunVLDkeUYNval/iTS736jBhlE9u3kVaoON2NGjVfheQ/KNBNNBf6lpnftXICgZHAqOe7vOe3T57AgVc8ye3ccLjwoj79RlOVcQE3ubWy1myOVZXwjC5U1cSFub82Y+rRX6qzVia7Sdb4VqvKpMCeYFLWDGYCcGlvHHhEiD2BmSiUzSLrj8N5Sbop4HW8rtoMUTKRsBPcLdGoHxOzkwwIytagwS/PIe1OXz7Qm+5vASfpv73cw7sOAdzVqcFEBp/MbUyfwi9fus62vgLRM5nsYh+v/KrWhvKRIU5b1Lv4ih5NtkmPbRB/AqC25bwHxmDBzZc2u4oeqvJ5mldYdiRNJ3Aw7K/uqNBHy+iBeI1ardai5Bdo3C6GT9xucCWW3P51m4YodPD33MrpmLBU/4qqlt5BgEiozGjbLUpFDa0BpROk16Td0aOFkN0LmDthQGSkfp/NG6JbIJsYY3twZ9+izilWfE2YxIrLIVl2NpA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -140,98 +139,42 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Chris Mason <mason@kernel.org>
+When splitting a large folio, __split_folio_to_order() reinitializes the
+second page as a new folio while the first page is still a head page.
 
-When splitting a large file folio, __folio_freeze_split_file() drops the
-new folios beyond EOF from the page cache. As i_size_read() cannot nest
-inside the i_pages lock on 32-bit, it reads i_size early, before
-unmapping the folio, relying on the folio lock to serialize against
-truncation.
+If snapshot_page() copies the first two pages in that window, the folio
+size it reads from the second page can be garbage.
 
-However, i_size can grow without the folio lock, and shmem maps large
-folios across EOF. Consequently, a task can grow a shmem file through
-ftruncate() and store beyond the old EOF through an existing mapping, or
-through a GUP pin, while we are splitting the folio. We then drop the
-written pages based on the stale i_size, losing data.
+snapshot_page() then copies a third page if the bogus size is larger
+than 2. For an order-1 folio, that page might lie past the memory map,
+for example if the next memory section is not present, so we can fault.
 
-Let's fix it by reading i_size only after unmapping the folio and making
-sure that nobody else holds a reference, so nobody can write to the folio
-anymore. For that, we now freeze the folio before taking the i_pages lock,
-like we already do for anon folios.
+Let's improve it by only copying the third page if the folio is aligned
+to four pages, as any folio with more than two pages is.
 
-This has low urgency, as it is hard to trigger in practice. But do CC
-stable as we can lose data.
+This is very hard to hit, as it requires snapshotting an order-1 folio
+right before a memory hole while it is being split. Mostly only debug
+mechanisms via root trigger this. So it is not even worth a Fixes: tag.
 
-Fixes: 006d3ff27e88 ("mm/huge_memory: fix lockdep complaint on 32-bit i_size_read()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Chris Mason <mason@kernel.org>
-[ david: simplify comments and description ]
+Reported-by: Sashiko <sashiko-bot@kernel.org>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- mm/huge_memory.c | 38 +++++++++++++++++++++++---------------
- 1 file changed, 23 insertions(+), 15 deletions(-)
+ mm/util.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/mm/huge_memory.c b/mm/huge_memory.c
-index 49660d86b7df2..cd79003e8e7b8 100644
---- a/mm/huge_memory.c
-+++ b/mm/huge_memory.c
-@@ -4340,33 +4340,41 @@ static int __folio_freeze_split_file(struct folio *folio,
- 	/* Currently device private folios can only back anonymous memory. */
- 	VM_WARN_ON_ONCE_FOLIO(folio_is_device_private(folio), folio);
- 
-+	ret = unmap_folio(folio);
-+	if (ret)
-+		goto fail_mmap_unlock;
-+
-+	/*
-+	 * Page cache lookups spin on a frozen folio, so we must not get
-+	 * preempted while the folio is frozen. Disable IRQs, which the
-+	 * i_pages lock below keeps disabled until we unfreeze the folio.
-+	 */
-+	local_irq_disable();
-+
-+	if (!folio_ref_freeze(folio, old_nr_pages + 1)) {
-+		local_irq_enable();
-+		ret = -EAGAIN;
-+		goto fail_mmap_unlock;
-+	}
-+
- 	/*
--	 * The loop below may need to trim off pages beyond
--	 * EOF: but on 32-bit, i_size_read() takes an irq-unsafe
--	 * seqlock, which cannot be nested inside the page tree lock.
--	 * So note end now: i_size itself may be changed at any moment,
--	 * but folio lock is good enough to serialize the trimming.
-+	 * Read i_size only once nobody can write to the folio anymore, as
-+	 * i_size can grow without the folio lock (e.g., shmem). On 32-bit,
-+	 * i_size_read() cannot nest inside the i_pages lock, so read it
-+	 * before taking the i_pages lock.
- 	 */
- 	end = DIV_ROUND_UP(i_size_read(mapping->host), PAGE_SIZE);
- 	if (shmem_mapping(mapping))
- 		end = shmem_fallocend(mapping->host, end);
- 
--	ret = unmap_folio(folio);
--	if (ret)
--		goto fail_mmap_unlock;
--
--	xas_lock_irq(&xas);
-+	xas_lock(&xas);
- 
- 	/*
- 	 * Check if the folio is present in page cache.
- 	 * We assume all tail are present too, if folio is there.
- 	 */
- 	if (xas_load(&xas) != folio) {
--		ret = -EAGAIN;
--		goto fail;
--	}
--
--	if (!folio_ref_freeze(folio, old_nr_pages + 1)) {
-+		folio_ref_unfreeze(folio, old_nr_pages + 1);
- 		ret = -EAGAIN;
- 		goto fail;
- 	}
+diff --git a/mm/util.c b/mm/util.c
+index 8073af6708fbc..ef572bdff4a1c 100644
+--- a/mm/util.c
++++ b/mm/util.c
+@@ -1438,7 +1438,7 @@ void snapshot_page(struct page_snapshot *ps, const struct page *page)
+ 		memcpy(&ps->folio_snapshot, foliop, 2 * sizeof(struct page));
+ 		/* On races, or when freeing pages, we can read 0. */
+ 		nr_pages = folio_nr_pages(&ps->folio_snapshot) ?: 1;
+-		if (nr_pages > 2)
++		if (nr_pages > 2 && IS_ALIGNED(ps->pfn - ps->idx, 4))
+ 			memcpy(&ps->folio_snapshot.__page_2, &foliop->__page_2,
+ 			       sizeof(struct page));
+ 		set_ps_flags(ps, foliop, page);
 
 -- 
 2.56.1
