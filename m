@@ -1,82 +1,82 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C8277606A31F
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 10:01:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BD2D2606A322
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 10:01:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=Tt7lx7n4
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=HSWriQ86
 Received: by kanga.kvack.org (Postfix)
-	id EE1426B05C4; Wed, 16 Dec 2026 05:00:58 -0500 (EST)
+	id DD2156B05B2; Wed, 16 Dec 2026 05:01:37 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E91826B05C5; Wed, 16 Dec 2026 05:00:58 -0500 (EST)
+	id D82316B05B3; Wed, 16 Dec 2026 05:01:37 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D816F6B05C6; Wed, 16 Dec 2026 05:00:58 -0500 (EST)
+	id C49C96B05C6; Wed, 16 Dec 2026 05:01:37 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id B5CA16B05C4
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 05:00:58 -0500 (EST)
-Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 5607B1C437C
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 10:00:58 +0000 (UTC)
-X-FDA: 85549402596.01.E459980
-Received: from pdx-out-014.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-014.esa.us-west-2.outbound.mail-perimeter.amazon.com [35.83.148.184])
-	by imf13.hostedemail.com (Postfix) with ESMTP id 1D15320010
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 10:00:55 +0000 (UTC)
-Authentication-Results: imf13.hostedemail.com;
-	dkim=pass header.d=amazon.com header.s=amazoncorp2 header.b=Tt7lx7n4;
-	spf=pass (imf13.hostedemail.com: domain of "prvs=8037e1a14=graf@amazon.de" designates 35.83.148.184 as permitted sender) smtp.mailfrom="prvs=8037e1a14=graf@amazon.de";
+	by kanga.kvack.org (Postfix) with ESMTP id A03866B05B2
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 05:01:37 -0500 (EST)
+Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 44CF7160E38
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 10:01:37 +0000 (UTC)
+X-FDA: 85549404234.22.A27457D
+Received: from pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.246.68.102])
+	by imf01.hostedemail.com (Postfix) with ESMTP id 069CA4001C
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 10:01:34 +0000 (UTC)
+Authentication-Results: imf01.hostedemail.com;
+	dkim=pass header.d=amazon.com header.s=amazoncorp2 header.b=HSWriQ86;
+	spf=pass (imf01.hostedemail.com: domain of "prvs=8037e1a14=graf@amazon.de" designates 44.246.68.102 as permitted sender) smtp.mailfrom="prvs=8037e1a14=graf@amazon.de";
 	dmarc=pass (policy=quarantine) header.from=amazon.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797415256;
-	b=Nfzm0HL4Rsml/ea+L9adynljl5bFsv1+VnxiAbdjR8M8YWe3P8SgooQswoP9xHF6mWLT+A
-	z1im0LLl4v13yOwxPFuJWPh3OwukPPd5IuaZIDb2UD+ZSa9a+xqr9AKiFT6/b77BC4jNqy
-	aOF+FzQVuRfgzbWyeiLix+q1k+wZ9JM=
+	t=1797415295;
+	b=VaJgKWVyUdYgiKWZvSzbtzUMY7H4TJ99r1qgw0IBbCtGSyQf6+OPTyTu9MAQnTZjG+Uzkj
+	X/Sf1kbdiL//Y5B0YMwePPbJNrHBhQACbtAYuBqcImyO+5/nia5QmNMA6rYLTvGpCWIzcp
+	KU5WIDE/wW4E+Z8fk7AjUUIzwWqRcJY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797415256;
+	s=arc-20220608; t=1797415295;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=wJjMYgz1PxuwUEJMcsvLW+MBhNnHPcTwlN3u7yQ5KPM=;
-	b=tAY4Tv9Woz7BXsPyu9IwZdABCuvXuI+Iyp/aST/nKRJLhLPhfnh1hkGJ197c+iiE7748GY
-	3oZ7CA0e99qk2UoyftSg5N4sFukxVf0WumC0pYcYgSCm65wPNyj5ekJLlYNmHUEApFEHnn
-	m7E7VO+tDAGCvAlHLtdHUObIFbbH2MI=
+	bh=IJDuRVvSKNKtygbGWH10JB3vAZyPyPRnEPkGp6GofA0=;
+	b=sSZT8Xxca9TGog/ekd0VBKcj3ymbFpNyovpc2ggjxBzaNyWZUOHgZeyQ5/PqsIBSUzPTHn
+	4EzsZmwoonFLEDjYjs8Qc/0SeJF5gKgTziPZn/p5dvyO1+f9aQFpMEZbrJY6dY3chDYGET
+	MWRTblGWIT3aoZmC/7mepq8ViD5qw7M=
 ARC-Authentication-Results: i=1;
-	imf13.hostedemail.com;
-	dkim=pass header.d=amazon.com header.s=amazoncorp2 header.b=Tt7lx7n4;
-	spf=pass (imf13.hostedemail.com: domain of "prvs=8037e1a14=graf@amazon.de" designates 35.83.148.184 as permitted sender) smtp.mailfrom="prvs=8037e1a14=graf@amazon.de";
+	imf01.hostedemail.com;
+	dkim=pass header.d=amazon.com header.s=amazoncorp2 header.b=HSWriQ86;
+	spf=pass (imf01.hostedemail.com: domain of "prvs=8037e1a14=graf@amazon.de" designates 44.246.68.102 as permitted sender) smtp.mailfrom="prvs=8037e1a14=graf@amazon.de";
 	dmarc=pass (policy=quarantine) header.from=amazon.com
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1797415256; x=1828951256;
+  t=1797415295; x=1828951295;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=wJjMYgz1PxuwUEJMcsvLW+MBhNnHPcTwlN3u7yQ5KPM=;
-  b=Tt7lx7n4osYZQrvTrLdtjmjAzHzjAxUNxpVFjkFx9VoDaGteSFuFHPGm
-   51KLxMmBP5F/a/b9GXOubtiDAqFfSN+Si3b+a3YaEEGSzdCGwNxklAeuV
-   Q3aRJHb/NRhY1QzFy9kuiM/0SRA153brUwtM433wygKsVAk0OPpd0Q+Zj
-   A+7oZIT1EH0ECwileHw3NNlUA4XApxqdp82brZ1e9Ftzr2I1oPQVpT8BQ
-   LSze8Id4jQ/upxwrI3878s/Te5MQRloetfKBXdCq1vK3w4s/OZCcTUsfI
-   QJIyWfcaq+3RL5DagLTL6KftBoE9s6IrI6eW5bFFcIpK6PPQ+MLq8OPjw
+  bh=IJDuRVvSKNKtygbGWH10JB3vAZyPyPRnEPkGp6GofA0=;
+  b=HSWriQ86iYGDtAt+qkdvSlrXamQR8euLMt3nI5pw2UKBVOaWAqyHo6zM
+   M8l/Pv8iixWLXttg7sMD0fYRywGd8rlsc5dBkAEf5ow5ybZcI3FQTJr3b
+   VkL1HQqHa3T8jcnCTtReUBg471qgNJXc+h0StuZRVY9ta1sIb+GBNKq3M
+   upt9chlwLV7LCJMaKTIw/eNmaOfftEk4Aj+FsGPRAPBV/pX19VD97GZfY
+   dBDK51270YZjc/uo6LEm8Qlch27Kh6oy1Sd25acu4ITctvmxTnxKtrYLz
+   mRh3lDu8gbTs87sAdFctkvp6S58+6qKLQjz88o1FaRj/4zp9pWp6iPxYD
    w==;
-X-CSE-ConnectionGUID: giyeP9LqScaV7M2uTVs2+g==
-X-CSE-MsgGUID: UbRNnOzhR7+YIX9FjpxUYw==
+X-CSE-ConnectionGUID: b0AF8EADRpqQnKvbKVkZhQ==
+X-CSE-MsgGUID: Lep2ic9mQhSkvn/7tPKcww==
 X-IronPort-AV: E=Sophos;i="6.29,106,1794873600"; 
-   d="scan'208";a="36926859"
-Received: from ip-10-5-12-219.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.12.219])
-  by internal-pdx-out-014.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 10:00:52 +0000
-Received: from EX19MTAUWA001.ant.amazon.com [205.251.233.182:22020]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.11.172:2525] with esmtp (Farcaster)
- id d5bdc3f6-3edd-498d-b8c3-35a33a5ce64c; Wed, 16 Dec 2026 10:00:52 +0000 (UTC)
-X-Farcaster-Flow-ID: d5bdc3f6-3edd-498d-b8c3-35a33a5ce64c
+   d="scan'208";a="37044796"
+Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
+  by internal-pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 10:01:28 +0000
+Received: from EX19MTAUWA001.ant.amazon.com [205.251.233.182:12988]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.40.243:2525] with esmtp (Farcaster)
+ id ef680987-20dc-4fab-9280-77ed0caeb51f; Wed, 16 Dec 2026 10:01:27 +0000 (UTC)
+X-Farcaster-Flow-ID: ef680987-20dc-4fab-9280-77ed0caeb51f
 Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
  EX19MTAUWA001.ant.amazon.com (10.250.64.204) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 16 Dec 2026 10:00:52 +0000
+ Wed, 16 Dec 2026 10:01:27 +0000
 Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
  EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 16 Dec 2026 10:00:48 +0000
+ Wed, 16 Dec 2026 10:01:23 +0000
 From: Alexander Graf <graf@amazon.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
 	<arnd@arndb.de>
@@ -91,9 +91,9 @@ CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
 	<david@kernel.org>, Mike Rapoport <rppt@kernel.org>, <diapop@amazon.com>,
 	<mancio@amazon.com>, <mknaust@amazon.com>, <nh-open-source@amazon.com>,
 	<kvm@vger.kernel.org>, <virtualization@lists.linux.dev>, <linux-mm@kvack.org>
-Subject: [PATCH v2 09/40] nitro_enclaves: Document the memory pool
-Date: Wed, 16 Dec 2026 09:54:45 +0000
-Message-ID: <09a17f1e7bfdde1a19c3bab16b730cb22e6f29f8.1797067767.git.graf@amazon.com>
+Subject: [PATCH v2 10/40] nitro_enclaves: Add NE_CREATE_VM2 with a launch flag word
+Date: Wed, 16 Dec 2026 09:54:46 +0000
+Message-ID: <988d9332a9e21acffbfb3d19537233900e454fa1.1797067767.git.graf@amazon.com>
 X-Mailer: git-send-email 2.47.1
 In-Reply-To: <cover.1797062402.git.graf@amazon.com>
 References: <cover.1797062402.git.graf@amazon.com>
@@ -101,21 +101,21 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWA003.ant.amazon.com (10.13.139.47) To
+X-ClientProxiedBy: EX19D031UWA002.ant.amazon.com (10.13.139.96) To
  EX19D001UWA001.ant.amazon.com (10.13.138.214)
+X-Stat-Signature: bbtian98e4sqm7g8tkchjnie3iqopgzc
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 1D15320010
-X-Stat-Signature: xp61zchwx6r6pftm8d6nuccido6jipgb
 X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797415255-84094
-X-HE-Meta: U2FsdGVkX1/WXgl0cZthvOIFpOSf0914Fj0z/ctBDaYnN/J1vw9H2SZEuS1w9aR3/f1/E0+kuSXo5ApZ6Uzndey8HwJnwVSYuXZ0CPC5inqsXbjpubjx/N/T7Q/wXTFL19CbP9Z+aOMVzaVtLlhgLa9CfG9W2DBmPulidnin7VC9e1dQ92G73gdOMe2PzQ/lvfF+PkXV9IgArm6Ujooq8/GHH1OWx2Q8eBQxOU1A0I1W/XLBXd0v2Ym/wA1dXBmpdNjysbdtc4l1HLeIfYAGGaD6OmtNEdRIdxm6lPsXn/XIfWNZN193zSmONsmhZ45gRqaVOHB//nRTYaihCxZjpYtdkVUbjH09WvayN05/efQbd+7AmvUwhFfxHMqRYuhvZ3OxvObyg7wQ2YnpWzsc93aiTO3K2ESsWKIlRmvEdkEdN8Yl1vakg7yJ+TTFW+ebebzlbhCRgY/2D59RAIiOSFDsT3l9rbHXL8iRjS5QW4ndOf9Cpqpc9REYGeFu5r131Z1y/H9zxDnv05N++4nigTOXafd4Yhtif+kzHUnWQpH3aGCIyi+C6gyw703XXBn3PpLRXr6EYB3HEJGQsYHJA/k8iMTWYHsfEtdXnj7+rNas5sRCE2tyFCNRsKeaMVrerhH3n/PJJlZFsw+bcONkQeHP8pXhs0F5sGDnmlEbxV5K0zq83JUo+tFArzMSKiwWVG+vNyqd2l/y0HeQ9P4CF/eBzmOlWBGWQM+e/+tCwsZscr5qNaDCYapy3xj8iOgZjjN8upRzb3JXZu2PK+6giZVNhVmUqbB6CuBXNYd1VGqCW+hD8Im3VWOlpIeOw+UTL4fB2Y46TD4oJFW74gz0vUQqczFSS3K/AWj4X97cDH/xmwWU6FXceVPi90bE9CFaCp0wKQ1i/ueR6UWHrVHGb5NkOplhdbnzrvnZE0gJonwexvjbs1KX6eo63R62vZaKiblrl6kSxAqmiRcXdkJ
- rVi2u5Fp
- bGs6UunMdoNOfjr2CTyPsVDRcvuCEYrwivX8z/6Bw/29pws/Yz7L9qadLp1TOhDoxxC6KDfVaWqUw/Pk0L7b8xlyOUsjgmztfrKnT/OIe6BmIgmHGRk8b7g46cCkC9CuLj4Y2GGh2Kn1GUQETzZ3Are4WQy48Nkd/G7ncnl2MKrLFEw25zwIJ3sbthE5GKkIn0d6O9eqUccNTjRsCqTxIRGoHn0578+Uohex0Y2QLfTSHSMluy2fPejYHDZkedHL45EZSLr6yK7ofSv65F/n5iLiys+/qR1a4vWQDjN1nQbH8a3Gj2s5qSyZvXsS53FONaKLXDYbM/9HrlDWO0uwId//Tb4auToyGcntNH2IjtDUG2Hv8CSSWdqB18cQ17DRkbkUnKbCezyZ/1iuoi4OJ+uep8svTUYDsFQ4IBcThVTvdPeZZODrEAWKDc1SfbA4rmalGL5KhJIcxvYwxpE7G+EJqSXKjYPkBi+I7UpK9rH7Uhr+hGZXx4hFcvYcMBVP6tjeT6OobduhfnuMPCvcFhyQ2b4z22eNqUaDyVhpeRuQfX+7Ft0yzjYPOplvJMl8dDtPMbDsKM9aQwFfDWy4h/7juM0KxB4XoRx+PoVBIrg8Hly1S/34i2KRMp/RiPfTQi7R508WrOnVCpZFtXHlRz06Q1oh6rkyOiMQDWr/sYptTiJ5wA2F7e3qWIHbZqH60UytEXeJFsdXyWy2PzPWoG6JD2E/4ro/5iDIpMWJdbF5hh8v8oyS4YxGBVj3yDrFrWERLsen+SJspE7VKqBGeHFpfuwHDzMqPpcN5WVW4Z6aTcRi54VmSjrdOKGlLxyFhihjf5hs0hqzE3GXoPSozUG5l79NdZx694s4C6DlbmjvulwM=
+X-Rspamd-Queue-Id: 069CA4001C
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1797415294-908876
+X-HE-Meta: U2FsdGVkX1/c3DoleUjWnambrANX/onMEnX4Yy/WCUx0lXtvo3mCkHZbl1IaQhVO3lP63xhlDg+sB0Qt2dwJEsT88pUNi7CInGhB4YWvRVa9SBB0YF0XRsVjCj55y580q35RxFtG+iBAPz+Jqv/hIBZIWlLUXDM+wSkLclwsajD2CWQTLXTX+K3LTaFswWE8RHvpTS29XSaHllAvSoJGcYgfUbNmSOuGde97yfEbW2WGLKDt1GzjkP42jVQK7xo6gul8MfPSlZAN2bXM6alwhMJkJARMfwymgbaqFeM4f7/HY8CeX06h1Cq5tR+VBdoccx3Mh6Ejv/IqveKU0qCmVqlBLqjBVl8CuaBTSrMn6Lped+OD5E1qTcAQ+A2rUZsr5U15ElQGoo4sxdBGGKAQlEiqtTc5R44y8FXSMzP6YQTY5amGD2JLu33jQIXWBjAJdGqh7ZZZU7IdTzXTGPagWkLfhzCQWzhE3CC5G7QJlLLgEXgk7ITnPH1HKrm27TmzHuXg00Nncq7DsT/OBzRuKDN8OPQUyK+RoB4u30gbVsEGmgRVW0ZWtMTZ/3Wl4uWbUTldl61O+C2uqWHrtgXLv21FrifTLvB/iXH1ivYipFK9DhBHblBLDty9qEgo5lBAM5ixGSrPULB08r/fcvs/yrgf1/Z/cLwCe49HlqRKjGfMGlpU0eQCpRUrVHS3v8suMJIhUCsblh4UzAfqKUzNcwO7/UFbKJACLkXiA6Iq1rshSxrPQC+1CwIFFEWo0Z7epwppj0EuldoogJNDgPnz7H1u4nDa3lLu2UR9/0Wi2oZjTCytAXfpToO3ACr/VLQmYqheGXHvviEED6rwNwKpTCeGUn5DexBDT/ozA5ATxHnNhAJ1YxEbZBVz46QqqxOe3Lm04upZVKxV3t0AJEd669tDEy2DERIEuydSX75xXzf5fpZpyZRKevsRkru5FgH1LcO/ICtYDvV+c87ohMY
+ +w07JbvM
+ o3KjuA6nMcDOT72u8zTOkZbC41T1ewgTaNnb7MDxxyV4FfuRkhHO75esmfWsa06w942gzdRG9Yeny5ctidq9fSpwgbh4eZ7dovG1a0HLsQhq9si4dPRoOvh3KNH4Kw9wg9wVD+4iG1/f+1Z90T2Tje81zH/AyWz8aH5hmK57MxiO0zGbGmU9U2h/6NuFwJXmKVS86z7LA9YC4rF7ZmjPNERRO0tvlLU2yMM3ZJq0n4oSjy8zuCzSrfgJlO+B3f6Ox2am+0vdl3BhhQ2RpaFAApJh+HWTm11PP6dm5wxgoVHau0/VtIqewXYfYDtP/l3dpeV2/eC8UtQx/la9zYpwPJoDKwBFGJAgrgOPeks0MGfLgpo8kAqj5iWLuLwkCJVJJtRCTNWANnWMF2AfXj+3x2iDIQ3ILF6BDB61LzMhws4wHFu/pB41IjRRZzJ11LjtRfiy0y/dD2btluASFmDQweozay5pinDpsrwJXLVI69s14VhnPEQrRVmh9/bnEXs/FkvwRmqDasH0vNq3eZq76nhvI8DRqWVouKyZoq3oZ/JLswQkKjKdZrGPyqMscMsKVkpS4bzcjD2av3ciEQpKFUw6kWLgHLuuSqh780p5BqZet1Wxi+dv5TW8Pxbujg17eyEkXymodpBmPRRikKez0MqERDWX8mzVj73E64DauNRlHQ7agDtqoUYWrdJ5sGqCZ6iudCSU1uMSnlVvRGj17zeerY9rwWF75C6hgaZdIDoq83cxpZbZ+cuDibnC0N3KaTbwdPSbqIPrY1HdNpTZEMGtK9uPARHzOPGnUy+ROiVP6rubt6h/ZDyGprCcYdNcXkbgad6YYx8J2L1jm2DCyC2/9jP/4VsQDWMIjMRGMTYWH2DNmVzEiltGrURJNwW+wnR1CZ6qN1Jo4UXJx/Aqva6XhXHqD87tFTE2Y5HesDy3KluRm76LcoiGjbg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -124,116 +124,175 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-An admin reserving memory for enclaves needs to pick the CMA area and
-the kernel parameters that fill it. Document the pool: allocating with
-NE_ALLOC_MEMORY, writing the image through the returned descriptor and
-adding it with NE_ADD_MEMORY_REGION, the config options a reservation
-needs to be reachable, and the difference between private and shared
-allocations and how long an allocation lives.
+In preparation to support Nitro Sandboxes, whose properties the
+hypervisor needs before it allocates a slot, add NE_CREATE_VM2. It takes
+a word of launch flags for the slot. The slot id comes back in the
+same struct ne_create_vm_args.
+
+No flag is defined in this patch, so any set bit fails with
+-NE_ERR_INVALID_FLAG_VALUE.
 
 Signed-off-by: Alexander Graf <graf@amazon.com>
 ---
- Documentation/virt/ne_overview.rst | 83 ++++++++++++++++++++++++++++--
- 1 file changed, 80 insertions(+), 3 deletions(-)
+v1 -> v2:
 
-diff --git a/Documentation/virt/ne_overview.rst b/Documentation/virt/ne_overview.rst
-index 223ee7fdec51b..4c4b7febaff0a 100644
---- a/Documentation/virt/ne_overview.rst
-+++ b/Documentation/virt/ne_overview.rst
-@@ -113,9 +113,10 @@ each node in turn, and sets numa_node to NE_NUMA_ANY when it does not
- care. Both start from a free thread of a core the enclave already holds,
- and only take a new core once there is none.
+  - Say "flags" instead of "flag word" in the uapi documentation
+
+ drivers/virt/nitro_enclaves/ne_misc_dev.c | 53 +++++++++++++++++++++--
+ include/uapi/linux/nitro_enclaves.h       | 48 ++++++++++++++++++++
+ 2 files changed, 97 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.c b/drivers/virt/nitro_enclaves/ne_misc_dev.c
+index 3aa63c09434ed..9b0b31ab6214d 100644
+--- a/drivers/virt/nitro_enclaves/ne_misc_dev.c
++++ b/drivers/virt/nitro_enclaves/ne_misc_dev.c
+@@ -2576,6 +2576,8 @@ static const struct file_operations ne_enclave_fops = {
+  *			  enclave file descriptor to be further used for enclave
+  *			  resources handling e.g. memory regions and CPUs.
+  * @ne_pci_dev :	Private data associated with the PCI device.
++ * @flags:		Launch-time flag word from NE_CREATE_VM2, or zero when
++ *			the caller used the flag-less NE_CREATE_VM.
+  * @slot_uid:		User pointer to store the generated unique slot id
+  *			associated with an enclave to.
+  *
+@@ -2585,7 +2587,8 @@ static const struct file_operations ne_enclave_fops = {
+  * * Enclave fd on success.
+  * * Negative return value on failure.
+  */
+-static int ne_create_vm_ioctl(struct ne_pci_dev *ne_pci_dev, u64 __user *slot_uid)
++static int ne_create_vm_ioctl(struct ne_pci_dev *ne_pci_dev, u64 flags,
++			      u64 __user *slot_uid)
+ {
+ 	struct ne_pci_dev_cmd_reply cmd_reply = {};
+ 	int enclave_fd = -1;
+@@ -2596,6 +2599,13 @@ static int ne_create_vm_ioctl(struct ne_pci_dev *ne_pci_dev, u64 __user *slot_ui
+ 	int rc = -EINVAL;
+ 	struct slot_alloc_req slot_alloc_req = {};
  
--The node says where cores come from. An enclave built out of a pool that
--spans nodes has no node of its own, so the rule that its memory be on
--that node does not apply to it and its memory can come from any node.
-+The node says where cores come from. NE_ALLOC_MEMORY takes its own node;
-+see `Memory pool`_. An enclave built out of a pool that spans
-+nodes has no node of its own, so the rule that its memory be on that node
-+does not apply to it and its memory can come from any node.
++	if (flags) {
++		dev_err_ratelimited(ne_misc_dev.this_device,
++				    "Unknown launch flag bit set 0x%llx\n", flags);
++
++		return -NE_ERR_INVALID_FLAG_VALUE;
++	}
++
+ 	mutex_lock(&ne_cpu_pool.mutex);
  
- The pool occupancy is readable under
- /sys/devices/virtual/misc/nitro_enclaves/cpu_pool/, and per node under
-@@ -124,3 +125,79 @@ online when the device was probed. A node the pool holds nothing on
- reads empty rather than being absent. The driver offlines pool threads,
- so ``nodeN/cpulist`` under /sys/devices/system/node stops listing them
- and answers nothing about the pool.
+ 	for (i = 0; i < ne_cpu_pool.nr_parent_vm_cores; i++)
+@@ -2750,7 +2760,44 @@ static long ne_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
+ 		if (ne_pci_dev) {
+ 			rc = mutex_lock_killable(&ne_pci_dev->enclaves_list_mutex);
+ 			if (!rc) {
+-				rc = ne_create_vm_ioctl(ne_pci_dev, slot_uid);
++				rc = ne_create_vm_ioctl(ne_pci_dev, 0, slot_uid);
++				mutex_unlock(&ne_pci_dev->enclaves_list_mutex);
++			}
++		}
 +
-+Memory pool
-+-----------
++		up_read(&ne_devs.lock);
 +
-+Enclave memory must be physically contiguous, in chunks of at least 2 MiB,
-+and, for an enclave whose cores all sit on one node, on that node. It has
-+traditionally come from hugetlbfs [2], which provides the hugepage sizes the
-+architecture has -- 2 MiB and 1 GiB on x86, and 32 MiB, 512 MiB or 16 GiB on
-+arm64 depending on the page size -- and needs the hugepage count managed out
-+of band.
++		return rc;
++	}
++	}
 +
-+The driver can hand that memory out itself, backed per NUMA node by the
-+kernel's Contiguous Memory Allocator (CMA). Reserve an area on every node
-+you intend to run enclaves on, with the numa_cma= or cma_pernuma= kernel
-+parameters documented alongside the rest of them [4]. On a host with one
-+online node, cma= reserves the one area there is to reserve and the driver
-+uses it.
++	/* Extensible Argument ioctls */
++	switch (NE_EA_IOCTL(cmd)) {
++	case NE_EA_IOCTL(NE_CREATE_VM2): {
++		struct ne_create_vm_args args;
++		struct ne_create_vm_args __user *uargs = (void __user *)arg;
++		unsigned int usize = _IOC_SIZE(cmd);
++		struct ne_pci_dev *ne_pci_dev;
++		int rc;
 +
-+Reaching a reserved area takes CONFIG_DMA_CMA, which NITRO_ENCLAVES selects,
-+so the driver always has it. numa_cma= and cma_pernuma= need
-+CONFIG_DMA_NUMA_CMA on top of that, which a host with more than one online
-+node enables to name the node a reservation lands on. cma= needs neither, so
-+on a host with one online node the driver's own select is the whole
-+requirement.
++		if (usize < offsetofend(struct ne_create_vm_args, slot_uid))
++			return -EINVAL;
 +
-+NE_ALLOC_MEMORY on the enclave file descriptor allocates 2 MiB aligned,
-+physically contiguous memory from one host NUMA node's CMA area. A request
-+that area cannot serve fails with -ENOMEM, so the reservation bounds what the
-+enclaves on a node can take between them.
-+It returns a file descriptor for the allocation. For an enclave whose cores
-+all sit on one node the ioctl refuses any other node, so name the same node
-+here and in NE_ADD_ANY_VCPU. An enclave built out of a pool that spans nodes
-+has no node of its own and takes memory from any of them.
++		rc = copy_struct_from_user(&args, sizeof(args), uargs, usize);
++		if (rc)
++			return rc;
 +
-+An allocation is NE_MEMORY_PRIVATE unless the flags say NE_MEMORY_SHARED.
-+A private one cannot be mapped, and mmap() on it returns ENODEV. Writing to
-+the descriptor places bytes in either kind, which is how an enclave image
-+gets into one. There is no read operation on the descriptor.
++		rc = down_read_killable(&ne_devs.lock);
++		if (rc)
++			return rc;
 +
-+A shared allocation can also be mapped, at any 2 MiB aligned offset for a
-+multiple of 2 MiB, with MAP_SHARED. A caller maps one to keep an address for
-+memory it goes on using after handing it over, including after the allocation
-+has been donated, which is where writing to the descriptor stops working. Such
-+a mapping is readable too, and is the only way to read allocated memory back.
++		rc = -ENODEV;
++		ne_pci_dev = ne_devs.ne_pci_dev;
++		if (ne_pci_dev) {
++			rc = mutex_lock_killable(&ne_pci_dev->enclaves_list_mutex);
++			if (!rc) {
++				rc = ne_create_vm_ioctl(ne_pci_dev, args.flags,
++							&uargs->slot_uid);
+ 				mutex_unlock(&ne_pci_dev->enclaves_list_mutex);
+ 			}
+ 		}
+@@ -2763,8 +2810,6 @@ static long ne_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
+ 	default:
+ 		return -ENOTTY;
+ 	}
+-
+-	return 0;
+ }
+ 
+ /*
+diff --git a/include/uapi/linux/nitro_enclaves.h b/include/uapi/linux/nitro_enclaves.h
+index 7797dabc5c18f..51ee0ec411981 100644
+--- a/include/uapi/linux/nitro_enclaves.h
++++ b/include/uapi/linux/nitro_enclaves.h
+@@ -46,6 +46,54 @@
+  */
+ #define NE_CREATE_VM			_IOR(0xAE, 0x20, __u64)
+ 
++/**
++ * struct ne_create_vm_args - NE_CREATE_VM2 argument (in / out).
++ * @flags:	Launch flags (in). Flags select properties of the
++ *		enclave slot that the hypervisor has to know at allocation
++ *		time. NE_ENCLAVE_DEBUG_MODE stays a start-time property and
++ *		is rejected here.
++ * @slot_uid:	Generated unique slot id associated with an enclave (out).
++ */
++struct ne_create_vm_args {
++	__u64	flags;
++	__u64	slot_uid;
++};
 +
-+The mapping is VM_PFNMAP, so it holds no struct page references and any DMA pin
-+over it returns EFAULT, long-term or not; io_uring buffer registration and RDMA
-+memory registration are two that a caller might expect to work and that do not.
-+Reaching enclave memory from a device in the primary VM is not something this
-+interface offers.
++/**
++ * NE_CREATE_VM2 - As NE_CREATE_VM, additionally taking launch flags.
++ *		   The flags carry properties of the slot that have to
++ *		   be decided when the slot is allocated rather than when the
++ *		   enclave starts.
++ *
++ *		   NE_CREATE_VM continues to work; calling it is equivalent
++ *		   to calling NE_CREATE_VM2 with zero flags.
++ *
++ *		   The argument is read with copy_struct_from_user(), so a
++ *		   caller built against a header that predates a field this
++ *		   kernel knows leaves that field zero, and a caller that
++ *		   sets a field this kernel does not know is refused.
++ *
++ * Context: Process context.
++ * Return:
++ * * Enclave file descriptor		- As for NE_CREATE_VM.
++ * *  -1				- There was a failure in the ioctl logic.
++ * On failure, errno is set to:
++ * * ENODEV				- The NE PCI device is not available.
++ * * EFAULT				- Argument read or write failure.
++ * * NE_ERR_INVALID_FLAG_VALUE		- Unknown flag bit set, or
++ *					  NE_ENCLAVE_DEBUG_MODE set.
++ * * EINVAL				- The argument stops before @slot_uid.
++ * * E2BIG				- The argument carries a field this kernel
++ *					  does not know, set to a non-zero value.
++ * * ENOMEM				- Memory allocation failure for internal
++ *					  bookkeeping variables.
++ * * NE_ERR_NO_CPUS_AVAIL_IN_POOL	- No NE CPU pool set / no CPUs available
++ *					  in the pool.
++ * * Error codes from get_unused_fd_flags() and anon_inode_getfile().
++ * * Error codes from the NE PCI device request.
++ */
++#define NE_CREATE_VM2			_IOWR(0xAE, 0x30, struct ne_create_vm_args)
 +
-+The allocation is accounted against RLIMIT_MEMLOCK. NE_ADD_MEMORY_REGION
-+takes the descriptor and gives the enclave the whole allocation, as one
-+memory region per contiguous run it is made of, or fewer where runs turn out
-+to be physically adjacent. It also ends writing: the memory is the enclave's
-+from that point, so an image goes in first. It takes private allocations
-+only, since memory the parent can still reach is not memory the enclave has
-+to itself.
-+
-+An enclave's memory is laid out in the order its allocations are given to it,
-+and the offset NE_GET_IMAGE_LOAD_INFO returns is an offset into that layout.
-+A caller building an enclave out of several allocations therefore picks the
-+order first, writes at the offsets that order implies, and gives them away in
-+it.
-+
-+A mapping is populated as it is touched, so it costs page tables for the part
-+a caller reaches and not for all of it. It keeps the memory reachable from the
-+parent for as long as it lives, so an allocation that is only being handed to
-+an enclave stays private.
-+
-+NE_SET_USER_MEMORY_REGION is unchanged and still takes the address of a
-+hugetlbfs region.
-+
-+The allocation lives until the last of its descriptor, its mappings and the
-+regions given from it is gone, so neither closing the descriptor nor
-+unmapping takes memory away from a running enclave.
+ /**
+  * NE_ADD_VCPU - The command is used to set a vCPU for an enclave. The vCPU can
+  *		 be auto-chosen from the NE CPU pool or it can be set by the
 -- 
 2.47.1
 
