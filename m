@@ -1,128 +1,92 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2350C606A31F
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 08:56:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id CA2AA606A31F
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 08:59:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jrwPHGqf
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WlUuihJF
 Received: by kanga.kvack.org (Postfix)
-	id 414D06B05BD; Wed, 16 Dec 2026 03:56:27 -0500 (EST)
+	id E2DD26B05B3; Wed, 16 Dec 2026 03:59:42 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 3F34F6B05BF; Wed, 16 Dec 2026 03:56:27 -0500 (EST)
+	id DCFA16B05B6; Wed, 16 Dec 2026 03:59:42 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 3027F6B05C0; Wed, 16 Dec 2026 03:56:27 -0500 (EST)
+	id CCD056B05B7; Wed, 16 Dec 2026 03:59:42 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id E78CE6B05BD
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 03:56:26 -0500 (EST)
-Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id E38C01C49EE
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 08:56:25 +0000 (UTC)
-X-FDA: 85549239930.15.6C60524
-Received: from mail-pj2-f10.google.com (mail-pj2-f10.google.com [74.125.227.138])
-	by imf12.hostedemail.com (Postfix) with ESMTP id 20E6240014
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 08:56:23 +0000 (UTC)
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id ADE5F6B05B3
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 03:59:42 -0500 (EST)
+Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 47A7C80993
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 08:59:42 +0000 (UTC)
+X-FDA: 85549248204.24.95C6856
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf12.hostedemail.com (Postfix) with ESMTP id 8A48040003
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 08:59:40 +0000 (UTC)
 Authentication-Results: imf12.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=jrwPHGqf;
-	spf=pass (imf12.hostedemail.com: domain of chenwandun1@gmail.com designates 74.125.227.138 as permitted sender) smtp.mailfrom=chenwandun1@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=WlUuihJF;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf12.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797411384;
-	b=R5Atc9zj91WbX9skzVjB9tl3IKx6AzJnhzZomz1P4a0oEXhOPE9PhJ3o5AI5g1ynXvnGpB
-	jrvkf7f9nm/xcUhhPFI3pobeNx/dCIL5O8iHoOJeM4cP2v1p5l1BEzy06dn+ki5YzNQOHT
-	KIukv0uE/b4JhzMPtOjvt0ZMSc36Fnw=
+	t=1797411580;
+	b=DJYAOm+uOdA4USb1nc71OU94pG6NHFKeX0VxvV5uMdT28AcWKW02+RfaLJlpf0HrRbRwho
+	ZKMUIO8VV5q2+orVbXNLzj/L8ZmiqYQtbR+2N/FrRM44xYj+m1c74NhzPqFbKjVVobA6ps
+	iUD0J9QvuS1kSd9jwEfp3UzKSf15w6c=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797411384;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797411580;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=JeN6Qs49+paMh31Z034ao1pvB9k50v5N13LJwnlu+YM=;
-	b=T3RKTpVG859wFqRpv4V8mzTqPVzFnlJjwLBVn+zEbNnwl5UfeLegGhqQzOUXz6gjwhS0tm
-	YOrCa0G/FikBjM14HktDjLsgFzA1lDxUUYbPEzol3VxERmhPKPlsf/yb1JV4aVJL3lnxpd
-	m+xCFJmOqdp9eTsw8/VfK4JeCYGVzMk=
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=1SHprsThSQD2r2+8/B7TcS6t01ZK9puCNT4ruWXq0UE=;
+	b=hCoFv2t/Tc4Xz/+V/rU/m2xTAJ17jC5HY7p+LAZEiTyajAwVnA4300L7uD2M0T1WwXyrvj
+	EoWzkQeRmvuP72Gs+jAL2jwILwM8yDlxDQG9FHf+pBysE8QOBRVQ9cIp3tPkA0jost1Mr2
+	5P1bw6g9Pyq7LAg/Gkb8zsXKaDDZ8oc=
 ARC-Authentication-Results: i=1;
 	imf12.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=jrwPHGqf;
-	spf=pass (imf12.hostedemail.com: domain of chenwandun1@gmail.com designates 74.125.227.138 as permitted sender) smtp.mailfrom=chenwandun1@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
-Received: by mail-pj2-f10.google.com with SMTP id 98e67ed59e1d1-3b50fdbb269so544188a91.1
-        for <linux-mm@kvack.org>; Wed, 16 Dec 2026 00:56:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797411383; x=1798016183; darn=kvack.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=JeN6Qs49+paMh31Z034ao1pvB9k50v5N13LJwnlu+YM=;
-        b=jrwPHGqf+NNpjOZ7ytRPB5Lvx5zTebCrcjcWxJkdVUO/AjwjFXFnru9tkhI7AS12Ow
-         GFiPPVhSuU/5ShSVfEmPVw8d34Y3bgYFsZTX6QRMkK34zYxp+AHFwFb/CCCBaWrzuBPu
-         MtHgnwhjWnPLt6fFZoX8BJqlN90wZjtA9jlG120DGClV8ZUm5b5nyq8qOnIJCyf7XUQN
-         1HD1h0WtX6I6zqKuS73slrS2Xth0Lj1aXQGzXHoq7IKi6mHLwEqis32WhFkYh4VKDu2Q
-         0S8gofP1WyPs04Tj4A6WfZ9+7gAE05mkMquc+qBETpAYbV4hqA9mZIwxav6hu52mWlp+
-         Xxaw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797411383; x=1798016183;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=JeN6Qs49+paMh31Z034ao1pvB9k50v5N13LJwnlu+YM=;
-        b=1lWDMe3vOkSw4/TNe/EFd6tp2XL9Vn3viFPwxLta+5ufPsVCUmRkhMqMu1jlyE0nWk
-         awRDxKRfpkoSAqPNV9uflBZhzfPguHh++xBkGhNOUyWkz0kTQ2r9qqLP344bV8ioAqpI
-         qZ1rnjaSgNEg4BvfSFd+jDDsDfoDelvz9gxFRDRwDc/RLVuk85zYd1lo/pgoHskhdXRr
-         XwbnBMO/bvn9fLSJMGBmx1UPHgYYu4V+fUC4MVub82g2/I5lkEqHLUCv+u0ErRiv0igr
-         kQgZhdc/KKPjCwDKr/DctS1CQ7jh3olycLThTo73sqLJUInV4H5K3Roj6FdxuYcg+mOA
-         OcyA==
-X-Forwarded-Encrypted: i=1; AL+hErF9fI9Ml0cXEZBrZoCu97IZvg0atlmHBaQUpVDyWefHsV0BJhGfedgyfTUCaPl7D6NJwMJ92At9gw==@kvack.org
-X-Gm-Message-State: AB4q+uE+J+ZSlRzx0bbdGh15uG5lCSXQ7JRxQ894qpOegYLIPrRlRpYO
-	p+ExKYFdfRI17WlP0tcqaDtlrOZqApdTiMz3PTGc3bUAPxf5L9hbxIKr
-X-Gm-Gg: AZFdTZcV5rVPb1zCLOlulMd6gz7TaZJQUGiPQApcaj3jmCv86Ij6g8ElHJ6Jva35mHQ
-	aAIW9OfJ82n7xqiHwoAPKozPeXBXriZA5q4fWRVTQlaIfxG43KE7HIGa0tWpbZMnt7Nx0/1igLZ
-	mDhBXrEBalizCWEF9HWKpXtgAUW60j2u9Cj3sfuaJXtldQE8EJPRdwNQLbOmJYdLRDGjpDJtt1E
-	ncmhJaHQ1VASzXCG8/wb9TYOyZv0wJkTp4KOM23L2wdCnuzPCkNF24sh2JNzz+PTKHn1ZwPP0w6
-	xk8BQmKx8W+2D9jj5jRotDmGKva9t4jJ5+g9DMxwGD2Riban8U8MHk+lJp9BSCrbzydAHlnpGYh
-	OsLgP7CL64/4ar+PWjfJzqkVaIJkoTS92mF1TDCKWU1vTOz4j7HEsuTBV9CZywSV9XbcSNsuYxC
-	TmHO0Jz1054Q2A2ePTdqnGvWrSVRN1sCO5FFwcnl6JMGaS7FUzWPhEJ6KbAou2s+a5IHqx43iZc
-	gubalf6qaeJMQBNjs4WOjgLz8GYSgz/HFsEZ2/NC9xLqPu94yd6a97fTE3+cOYI6YnUJ2D/dHqr
-	OJFoNuR6oT7Dj/lbSJSS65FKegnV+DDzyTsevVpI3uiEr5xEsllB
-X-Received: by 2002:a17:90b:55cf:b0:3b7:e55b:c4cc with SMTP id 98e67ed59e1d1-3b945ea116fmr2215037a91.3.1797411382889;
-        Wed, 16 Dec 2026 00:56:22 -0800 (PST)
-Received: from [127.0.1.1] ([122.11.210.25])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef79703654sm4645868b3a.19.2026.12.16.00.56.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 00:56:22 -0800 (PST)
-From: Wandun Chen <chenwandun1@gmail.com>
-Date: Wed, 16 Dec 2026 16:56:15 +0800
-Subject: [PATCH] mm/mlock: fix mlock tracking for large folios with mixed
- PTE attributes
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=WlUuihJF;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf12.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id A9D8342A04;
+	Wed, 16 Dec 2026 08:59:09 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 38A921F01567;
+	Wed, 16 Dec 2026 08:59:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797411549;
+	bh=1SHprsThSQD2r2+8/B7TcS6t01ZK9puCNT4ruWXq0UE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=WlUuihJFpOGlvhEMvkiGuGgUkYgMFuRtnyTUKjv6yPEavL5nyP+KgwMz1GT7UgkXg
+	 ejJiuILIStMIsniO++z9uDQQ//B92IwQKMYxUFTmEMVigYYgir6hv07EthwWJrhkSw
+	 Zah6mHmwEqOpmo2d44GkaG1k0OS/SXOPkKGgIRE9bz3anhC++LgEXP7SstEPeysV/H
+	 jNPWeMkx88uilELwHH69pTvM1cUJBwNfzfyQgQsEogRVkv2nxDWktInaE4e3j1R09n
+	 R//0fTM/Uoc54guJswoH9iXhxnuy1yjl79kSOPgBScK9AbRRotwCt1uKDp16RTxz6o
+	 xgdvr9V3SDhuw==
+Message-ID: <sashiko-outbox-272601@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] tools/mm: page-types: scan each file to its end by
+ default
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Xavier Xia" <xavier.qyxia@gmail.com>, akpm@linux-foundation.org
+Cc: linux-mm@kvack.org, david@kernel.org, liam@infradead.org, vbabka@kernel.org, rppt@kernel.org, mhocko@suse.com, nao.horiguchi@gmail.com
+In-Reply-To: <20261215085600.3519070-1-xavier.qyxia@gmail.com>
+References: <20261215085600.3519070-1-xavier.qyxia@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-mlock-conpte-issue-v1-1-88ef438f6e0b@lixiang.com>
-X-B4-Tracking: v=1; b=H4sIAC5SImsC/x2MQQqAIBAAvxJ7TlALg74SHdK2WioNtyII/550H
- IaZFxgjIUNbvBDxJqbgM6iyALcMfkZBY2bQUhullRH7FtwqXPDHmR3zhcIaKxtjq8rWCnJ4RJz
- o+addn9IHm37GNmQAAAA=
-To: Lorenzo Stoakes <ljs@kernel.org>, 
- "Liam R. Howlett" <liam@infradead.org>, 
- Suren Baghdasaryan <surenb@google.com>, 
- Andrew Morton <akpm@linux-foundation.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
- David Hildenbrand <david@kernel.org>, Jann Horn <jannh@google.com>, 
- linux-mm@kvack.org, Wandun Chen <chenwandun@lixiang.com>
-X-Mailer: b4 0.13.0
-X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 20E6240014
-X-Stat-Signature: 137dxkzcaydb6jnw7hjyydqfs4j9agxe
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+Date: Wed, 16 Dec 2026 08:59:08 +0000
+X-Stat-Signature: ghmyxmonzjfeyj8gsj1grx4rkteh4htu
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797411383-285818
-X-HE-Meta: U2FsdGVkX1+v8m3XNhvYzypav/HiehsPUJufTt3oysPy6auvFkBoqONWO5rxbXyjKbRtfeXEDT23Hte1KVRYOzC8XWxBszS48LdCpPHRvf5Cmw/dW2NC1flznDMBDdvffD0RKvAjn4Y965rBwMTeZkvu4HUHdqK1v5Zfr71Gy4buOInWptoTLICQHz95b6f5ZQI3KDFhkCb/xgt1xYBIjcGu36FZnkYRdKE5bJFYAjALbrA+Ngs4rtsqgKNMmZU+OxqEbneO8gEX//MXd6yexcKz2rAuDem1w4Ah9OJHW13QNzZ1skyhqhQBOTmTdj2LURvYTUQ0XT5wzwhBVAbjNCHG6UHIfpkvJfnhnjZntu9pOJDkGAlkh7cwCa8pUDfvXJUAzeTFKtTZWk4VgnbKbusxyQ1JfCAq6zOqETRzpoTS7Uqo93Hm/hWQ2OwIEa3HldoxPWC3E51gJCe0X5ME4luNsH0nh518ASu4v7FBkHaQFA14BgSuigkqEymmYG14tmc04eEju4Fd6CE6QGRp1o1BQYbemzKxldiWMfyz27+mSx9WTE7VOmcaAVcSaOaWLszSU7zq9T/GYT1SDlYEYnZkzgJoIC7mN1yB2EUQbSbJ4ns+oiZBdovp2lV2i9hvyVPZHQBlc8f3TiwcADuJ2w66sYvQGUxPKOAgwzRNMeKoLBZO9GfeLkWQECdU8Ly3jAKjWUGQx/VnhBIOXDFxJuLFppkc8u1jK3zu7NT0x0l6aFVoBjgV5WhLSt1HBt24h3zKk3SlFvuwc/UO2P+g/efEN/zk1HRsvWWsOA4GKxv3MWEVL40jYVFfYNK16/K5Yr+XT0tz3d5AprmCuJ04CXG8Zsr0gKhMpBdwotiBQdoKThxFhl7LwonTqdkKBqy/PewgltR0WmNm8N18Lctb4PfHof3+UbFjWX7tf0wLU+KRorNxptf6zhcc7XFzl4n9MZgpLaeuGQJPhjP40GP
- Wd8DK5wd
- cbe3TnwnDLzWIIdoDhBCxzPXAYrd4JECldpcyZdJZbMwwTKpLnQkvPC7Ygr0zemvInREcxPFZuQtkDZqBwh1vfRtDGVgd1VtoxWg4I7KF94kr/bafMF7RkUMaVnk9M0UpvDlFPIVFdQqDF56bj9nqR/wiaLBCphcketixdZu3L4WNk33lt4/FQ4aC7qQ54JiZN8cLN4XMeg7B62/3WDoKB6GyBG11t8s2iNebkHu14KVOu9abFCDhxnstvfnzd9dvaJ6c0mk1sbUntDfUldDOuwowyoJli3ocQcsl4oPrVtVwGTarOK6wZj0rDlNTBPta1/msO5y5C16zxvNWKIqsFDcwT9t04v+G6Gw2n7ybhm/MdQMy0YsrAEP6VUT4/INK3PW8b+JwGHObQWFdomC+skiZR/DKiIcw+2D8q5g4qikPuptJKk2AjB4EAH7bBl9KRA4t5mbprd25fD53N/bO6FRn13wCj2t3nbFx49LHw2jQtJ6YZ9lLKVlp448DP3t7RdsG1vDCjN3t2XzdEV2iS1YYEUA3vpC40O1GFHO5+ZNXdGqokfp11vF1kXVmGpM74nNPlSgt5/i1fEjBo4C+T6xTcbPSEeuYYlPIqqdG8fjNdlsyIX8mNYMnn6T7BgtuAkcwXagB6BpS+AJaa+4IwCPKaZO68qDJfb8sO0nZ9XEkMpM=
+X-Rspam-User:
+X-Rspamd-Queue-Id: 8A48040003
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1797411580-9679
+X-HE-Meta: U2FsdGVkX185POSgpm8dQi3QbiMZIfmL3hkp3oU+DcriwQjyhryyrbGGNJk0XOP17m+N0HyIF30Ro5rekXn4UPa+VQ+CVXhnvCLMGWeEabMm3gFOzBOyYZ5b76ltv011iC1cEWeidiuflqMsA2aXpj8Oqiyv1dvQ/Sk/RGu1obQl5G0xPGCpJ2MMtSILkEzVzPb5XagmICeioPxQzgHNBkZdv5SovGsPufSAWBV3VzEeKGhtSQi8PPIMg6LQ05G373Q0kykMVQtk9XnVq1Zo0RJwKKhwIhoGxse0XsSmSRK6yABkZe/LSKoNVkpIds3riRMSznmC9wx7KRpNviCdeqPwnCTwOFsyZK5R/OB2QG9szm8vJuBXFW7K8G8Of0K4WPUSnmiB6uV0KtAJN6FyVoQzmLH5/CXhWILLtijh7g46yBOUS13m/Z3R1zFFWuNNoLeQ63CNgXlaekINy7E9zcvUfNTSyX9BRKBmTrtseqxqEQdBl1YykX1Jv4rHm5WiQLKhy0QdH5o+N0cpXX8aneUzSgcoyaEBBBgKSaXN20I033RmOpRPnb/tpXIa1zxeiYlUrYgKDUW1UBQmhJ/0qltEDUbxY7QG2heyGX1AWPf16cXpmCCq2qot475jZbfOzPi0RhRJMiHH3BgoIfmmyhinTagMO/rNrVtGKDGCQpWQaPWbljK/OHoDMJ5u1nybRkhJIOIcQEZ6jOdXRLLdppOVHMxryOiTN9GdzmNWQr2AaW94e0PbF8BFJJFH5JsDCCv9zfUTfuaD2EPzpwqVLzQU2PrGI0ZjfKlA47e2WR6HtLKdXTQGwI3ev1tUK7C+dsNS4ujSLMIQ7ULYOIYNAXPxkKOALXWxU+mcp9VpVEAl1Zz5C/4HjtIJyzfBlldvXaSe5SlcDWMANrjSLsKRkHXXRT9ikqwWquwfh0Pw7te9RamkFyM0sQKp4BcVuRJRC1pN9wfgVanRM8sC6Cb
+ WbLFaxuE
+ /yHk+wp6bqxA/PUWzpMddVpMu3/4ISCHFVZE3btFT+Zq4QfKcRTVC20X3p47kyICqJZcWUWJcg9EvnuKfQjdn9qDXf21i/99EiLoTw/wAwr932opZD1cFolWriQkNZPq5vV1zPuzNZnY5lSWW4KB3IWJDvA1eKBO5fLzllGx7gGcNKgI69kyQ0b7VX5HI8Kc0krfph52pcAKBoNm8CGT7pdJvIL4PIHEuIOV52IaQ6ldO2/7bgoK/8WCvwvjJKogfDOgi6Q+DVqetkmV/DRr/Mt5f2FDYVLmz8uW38UPdd9kwSYKKg0/qKWKELjFiC44OglhCjTMbsmQMUE2tcJJbYgyFzS/jNdnnblrS4iTzOMI4xplUB8ujuTQRGM45KzyFKrlVCnuBM0c2ETDX6ZB4X71BfWoLdQk2KoDf0AdS9/QZ7N4z3Mphpt0IrRdrpeqBlbwrHCmtgQnOjdyK7VoS+EmNcxRyp2mxMKlu+6uxr8Sm2SUmUovvPA3crfpi4BcoZHl5+Xgsp5sBGNpoRjjZXctK1ZltYYOx13gfacjhEaYgLGmtEOxqSrOwzJLOpb8afrsrpJLRLdge/k4wxLg2/mTcxqwCc02plwojHYREeo5dFmHpDgnn0Zg2iqRVDbJ++JxcdgpZgkOhx3glmh0xJySVcZy+iz/Dn6BPrXpnVe5XNtqti3TgCPG+E51CM8+XEfa4MdHQFeS/LRJdCgSoadruNr3rSrfWXbxSNvXTpEmEus/Qbi9S179sRivRbba3UvYPVP89WIInc/W8kR215EpsQQjfj1heJ6lj6L9xIUOBl76sWsk8bcKXao/M0nfytW47J/8sLyNfU7wRxHnZAWCgew==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -131,64 +95,80 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Wandun Chen <chenwandun@lixiang.com>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] tools/mm: ssize_t len overflow and sign-extension in
+  walk_file_range()
+- [Low] tools/mm: 32-bit truncation of file page offset in add_page()
+  call
+--
 
-Commit f742829d32e2 ("mm/mlock: implement folio_mlock_step() using
-folio_pte_batch()") reduced the number of ptep_get() calls in the mlock
-walk by batching arm64 contiguous PTEs.
+commit 630e909df7771e72ea9d082bf4b4b9f16729ac46
+Author: Xavier Xia <xavier.qyxia@gmail.com>
 
-folio_pte_batch() stops at PTE attribute differences. A partial
-mprotect() on arm64 can leave an PTE-mapped large folio with mixed
-PTE_CONT bits. Since no batch spans the entire folio, the mlock walk
-skips mlock_folio(). As a result, mlock() never sets PG_mlocked for
-the folio or adds its pages to NR_MLOCK, so Mlocked in /proc/meminfo
-can undercount.
+tools/mm: page-types: scan each file to its end by default
 
-Fix it by counting present PTEs that map consecutive PFNs regardless of
-other PTE attributes
+This commit passes each file's byte size directly to walk_file_range() when
+no -a range is specified, instead of storing the first file's rounded-down
+size in the global range list.  It also widens walk_file_range() offsets to
+uint64_t and caps nr_pages before converting it to unsigned long.
 
-Fixes: f742829d32e2 ("mm/mlock: implement folio_mlock_step() using folio_pte_batch()")
-Signed-off-by: Wandun Chen <chenwandun@lixiang.com>
----
- mm/mlock.c | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+> diff --git a/tools/mm/page-types.c b/tools/mm/page-types.c
+> index 1695a7b42169f..c5f87cd1d4cf8 100644
+> --- a/tools/mm/page-types.c
+> +++ b/tools/mm/page-types.c
+> @@ -977,7 +977,7 @@ static struct sigaction sigbus_action =3D {
+>  };
+> =20
+>  static void walk_file_range(const char *name, int fd,
+> -			    unsigned long off, unsigned long end)
+> +			    uint64_t off, uint64_t end)
+>  {
+>  	uint8_t vec[PAGEMAP_BATCH];
+>  	uint64_t buf[PAGEMAP_BATCH], flags;
 
-diff --git a/mm/mlock.c b/mm/mlock.c
-index 1c70a7829394..c80947e0da86 100644
---- a/mm/mlock.c
-+++ b/mm/mlock.c
-@@ -309,11 +309,23 @@ static inline unsigned int folio_mlock_step(struct folio *folio,
- {
- 	unsigned int count = (end - addr) >> PAGE_SHIFT;
- 	pte_t ptent = ptep_get(pte);
-+	unsigned long pfn = pte_pfn(ptent);
-+	unsigned int nr = 0;
- 
- 	if (!folio_test_large(folio))
- 		return 1;
- 
--	return folio_pte_batch(folio, pte, ptent, count);
-+	count = min_t(unsigned long, count,
-+		      folio_pfn(folio) + folio_nr_pages(folio) - pfn);
-+
-+	do {
-+		nr += pte_batch_hint(pte + nr, ptent);
-+		if (nr >= count)
-+			break;
-+		ptent = ptep_get(pte + nr);
-+	} while (pte_present(ptent) && pte_pfn(ptent) == pfn + nr);
-+
-+	return min(nr, count);
- }
- 
- static inline bool allow_mlock(struct folio *folio,
+[Severity: Low]
+Can widening off to uint64_t silently truncate the file page offset passed =
+to
+add_page() on 32-bit builds?
 
----
-base-commit: c5432ea017cfbbed6509b8a666d6c91c0edd0477
-change-id: 20261216-mlock-conpte-issue-b6b076b33b41
+walk_file_range() calls add_page(off / page_size + i, ...), which takes an
+unsigned long voffset.  For a 32-bit binary on a 64-bit kernel with 4 KiB
+pages scanning a file >=3D 16 TiB, the offset wraps, printing wrong foffset
+values under -l/-L and risking false coalescing in show_page_range().
 
-Best regards,
--- 
-Wandun Chen <chenwandun@lixiang.com>
+> @@ -989,9 +989,8 @@ static void walk_file_range(const char *name, int fd,
+>  	int first =3D 1;
+> =20
+>  	for (; off < end; off +=3D len) {
+> -		nr_pages =3D (end - off + page_size - 1) / page_size;
+> -		if (nr_pages > PAGEMAP_BATCH)
+> -			nr_pages =3D PAGEMAP_BATCH;
+> +		nr_pages =3D min_t(uint64_t, (end - off + page_size - 1) / page_size,
+> +				 PAGEMAP_BATCH);
+>  		len =3D nr_pages * page_size;
+> =20
+>  		ptr =3D mmap(NULL, len, PROT_READ, MAP_SHARED, fd, off);
 
+[Severity: Medium]
+Can len overflow and sign-extend in off +=3D len on 32-bit builds with 32 K=
+iB
+or 64 KiB pages?
+
+len is a signed ssize_t and PAGEMAP_BATCH is 65536, so scanning a file >=3D=
+ 2
+GiB makes nr_pages * page_size negative on 32-bit builds.  Because off is n=
+ow
+uint64_t, off +=3D len sign-extends that negative value to 64 bits, either
+wrapping past end to silently truncate the scan or stepping backwards forev=
+er.
+
+With 64 KiB pages on a file >=3D 4 GiB, nr_pages * page_size overflows 32-b=
+it
+unsigned long to 0, making mmap() fail with EINVAL and abort.  Using size_t
+for len and capping nr_pages to a safe byte window avoids both overflows.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215085600.3519=
+070-1-xavier.qyxia@gmail.com?part=3D1
 
