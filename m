@@ -1,112 +1,109 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A0E62606A31D
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 16:46:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BC2D8606A320
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 16:49:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DFwiz3Dy
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Un+f61T2
 Received: by kanga.kvack.org (Postfix)
-	id 831906B05B2; Wed, 16 Dec 2026 11:46:45 -0500 (EST)
+	id C09136B05B6; Wed, 16 Dec 2026 11:49:38 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7E1FD6B05B4; Wed, 16 Dec 2026 11:46:45 -0500 (EST)
+	id BBA166B05B7; Wed, 16 Dec 2026 11:49:38 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 6F8496B05B6; Wed, 16 Dec 2026 11:46:45 -0500 (EST)
+	id ACFD16B05B8; Wed, 16 Dec 2026 11:49:38 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 0D60D6B05B2
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 11:46:45 -0500 (EST)
-Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id A38AD1C233C
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 16:46:44 +0000 (UTC)
-X-FDA: 85550425128.21.F5937B5
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf26.hostedemail.com (Postfix) with ESMTP id BEF1C140012
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 16:46:42 +0000 (UTC)
-Authentication-Results: imf26.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=DFwiz3Dy;
-	spf=pass (imf26.hostedemail.com: domain of yosry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=yosry@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 8068E6B05B6
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 11:49:38 -0500 (EST)
+Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 63D50120A58
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 16:49:36 +0000 (UTC)
+X-FDA: 85550432352.14.3572278
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf31.hostedemail.com (Postfix) with ESMTP id 619E220009
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 16:49:34 +0000 (UTC)
+Authentication-Results: imf31.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Un+f61T2;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf31.hostedemail.com: domain of yosry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=yosry@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797439602;
-	b=LSnqLqD16RiOBzH/9JsCe1jFJOLkovXbGu4frz3rfsEvaYFT+gCtxwVCMUS7TgldEDznEs
-	j2J+oo7GDtm7Qu4ULhHk6KNNH2ppGt7d5d+F56ddlSD4kI+zASVMBFQfyRQII8DqLlD3gT
-	ulmwbSBDReNosZyYuPHlovyYITN6XBY=
+	t=1797439774;
+	b=PLrB5b4Y/qzcxFS0Pw5LCulHXnmiHfcNMnzf99jevEJpLuB2Bfh+JGm7Vinr7uFqtqWBIp
+	gIg9e7+vMZXjJT3MliVdtos/NUZmOchFYlIOckJC8FTXgdj9pJfGU2cqMghpXbjlO5AVuo
+	VE8VgS2tAE18X6dcaEs39cax0nFw7hw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797439602;
+	s=arc-20220608; t=1797439774;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=N9lgHjcYJ6BPE5j531BNj4LaVkrwgT0pPgoHKaQGbFk=;
-	b=D0Lc8tRYzfko6VhF1ijggMOl1e2RCZCQYtzxnvCGAZsvL2LTrb67L5KeWW6mRtSg6fcn6+
-	cP2IOJKLoHHkbwU9Yh7/wEwevgMz7YbjJQcIIPdoyd4ZdsS0Y+2ZTiFk8HqZ4WpJcJiRxn
-	6ecou9OU1d02aDpzyYjGxQGaWR5qzrM=
+	bh=gZj4L1384Qp4EeQIMWnw3zqAdsvZq2FYbZ5V0W6y0co=;
+	b=4qlvPrs8iCl+Amex50qR6Edg53Np2w0I/eGIJhmOo5Hs8ibTBzDkPGPFXzm7QfIBE9LXMX
+	fyGuHLgGtXe0RaOKOYWzmrB/W9TmPUlZzW6dDwl3hmzEZdGOdAOy/bBFt6qfW7/bU4MsF9
+	7V1/K2IrpGleT1ahDCAHDPrPbAcyuLI=
 ARC-Authentication-Results: i=1;
-	imf26.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=DFwiz3Dy;
-	spf=pass (imf26.hostedemail.com: domain of yosry@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=yosry@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf31.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Un+f61T2;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf31.hostedemail.com: domain of yosry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=yosry@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 5027162C83
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 16:46:41 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 005D11F0156E
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 16:46:40 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 8FD4D467CC
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 16:49:33 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 68D3B1F01572
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 16:49:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797439601;
-	bh=N9lgHjcYJ6BPE5j531BNj4LaVkrwgT0pPgoHKaQGbFk=;
+	s=k20260515; t=1797439773;
+	bh=gZj4L1384Qp4EeQIMWnw3zqAdsvZq2FYbZ5V0W6y0co=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=DFwiz3DyxeWMDbD4xZD4gSstRAqh1OB0H7K9OoksRu4P9HyMpQzYh2eZGSq+ttanw
-	 jwOmwvljj+kTwv/Rq1cENONMG7/A9ejhNw/sfi6M/VDJk+h8oohIF+psTNtIiz+LR4
-	 QaAkvSkKCwBDNQvJ+SieIJBd0hlUqjVwQo1DdZ+3QhFl4OOleZwtAf3lbmgE253WbE
-	 O6+kLOcGUAwwVzfSIhCy4dk5lNH8Hxjb5ac5QwdznUqU2WN7vg7cSpHfPMZmQehtrF
-	 CLT+prgloj39KS5MNx5u85i04Qh6r0eJWfZ6ijVSBBC7s4g/3NNA7WCJwJWVaSDUpy
-	 fAyqNMu4jMjMw==
-Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c55ceef2408so321907366b.3
-        for <linux-mm@kvack.org>; Wed, 16 Dec 2026 08:46:40 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHODuKMVD1o1k54FOSZ+ky3gwXyx4myFDpbmhJ6Fw898B52rDEJ/KAQ7foeJ4OsFQtrMK55GJqMsw==@kvack.org
-X-Gm-Message-State: AB4q+uEkhDXd7aRHdPOLQblwPjUwrUEZIin3TV1Nf1CEIueOxgnpQ3th
-	4o6QpezhSWDbh6M/mRmQz4PPpddkYEphj1feJ8x7i19aehEpH8nXBJsuDk4Oe7nU2uVULnEk4HB
-	8+I4KShhJwefTIjBIsG8MmIvJ8M23ExU=
-X-Received: by 2002:a17:907:7284:b0:c40:5ee3:8698 with SMTP id
- a640c23a62f3a-c5675154ac3mr233746066b.31.1797439599941; Wed, 16 Dec 2026
- 08:46:39 -0800 (PST)
+	b=Un+f61T2Pl92k0evB/Tg1V4RtT1D4mDoWdIfUcJbZfxa2/q9RtPSj3HUjCN50rFvs
+	 xiU7ZEDVw7guAoCM0YW9mjA6Sri3Kc8irwejAC6vIZ1FDpkRF2k8vOKyl4YyREu2WC
+	 rMSLwU8/OATMqU1YKQl0nMJoJDEjV631/pfYmlvh6CfpWBLo4eXFrfLbpy3n+8g2eU
+	 QDGibTYbM+l2UkuO9HCZZ+WT+QPX1w1maaWeyamLNHym2Tq4b6yjLRcK+duXiKQG3w
+	 mpuAK/K2zS3qeGwq3MUP5wd2DCzTcj3pQ5nr07ilR/bwxPGY66gLnOvyEPtvuZGXrv
+	 vHT7k2KM/RRug==
+Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c55ee895fc8so340333066b.0
+        for <linux-mm@kvack.org>; Wed, 16 Dec 2026 08:49:33 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGxnG1tdwNvKmNAeK+TUnay9OuRH8lVrC0e+TmlYDwG5TK1lbYz3hWlOiMbGHIQMGSGh8ALncV7jw==@kvack.org
+X-Gm-Message-State: AB4q+uE9vHbenUyX8Knb4R2VFY0bwtA02OyRcbR0dPXu1RLEepTGzfXf
+	RofxDqhD/xzAQzJ1P/CiU0WTO8AIaUWA28iEp/pxKIk0IrFvo5G09Pc9Xm1rnWCClKkXP9bGCYY
+	ghmZ6kgYoq6QY4RefyK5537z95rwioNU=
+X-Received: by 2002:a17:907:94c5:b0:c55:8652:d132 with SMTP id
+ a640c23a62f3a-c5675015584mr228416266b.28.1797439772315; Wed, 16 Dec 2026
+ 08:49:32 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261211072047.1868714-1-chenhongfeng0212@gmail.com>
- <CAO9r8zPKUAJWBE5QuaEx6RgxfPVLjSxOgF=uWigNBXFETp6M3g@mail.gmail.com>
- <CAGsJ_4zf0euoerPeJf4Y=hiUEN+25EZUaqOoBRpZq5ADRF2Weg@mail.gmail.com> <20261216043617.1294972-1-chenhongfeng0212@gmail.com>
-In-Reply-To: <20261216043617.1294972-1-chenhongfeng0212@gmail.com>
+References: <20261120041906.5785-1-kanchanapsridhar2026@gmail.com>
+ <CAKEwX=MLrDn55wmVKKba5=PcU+qFpkEbMmN2SjGTfTBiFKX8cw@mail.gmail.com>
+ <awXr6iHBR54wBB05@google.com> <179732683649.64448.17440753114125554794@gmail.com>
+ <CAO9r8zPz8oWBusGcEoKLNRDjYYxUV3RetrxgFXWtaTp1__i94w@mail.gmail.com> <20261216025221.14837-1-lianux.mm@gmail.com>
+In-Reply-To: <20261216025221.14837-1-lianux.mm@gmail.com>
 From: Yosry Ahmed <yosry@kernel.org>
-Date: Wed, 16 Dec 2026 08:46:25 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zN1EGuhX0ZemqXr1dZsZM-RMizgnJUJoQ_n_ZRfCpADkw@mail.gmail.com>
-X-Gm-Features: Aa3M54oh0kvsrce6jYMLuoaq9Epvz06KlShWxEI3_bEFqjUnieqUpU1ENaG1-WM
-Message-ID: <CAO9r8zN1EGuhX0ZemqXr1dZsZM-RMizgnJUJoQ_n_ZRfCpADkw@mail.gmail.com>
-Subject: Re: [RFC PATCH 0/4] mm/zsmalloc, zram: free swapped-out slots in batches
-To: Hongfeng Chen <chenhongfeng0212@gmail.com>
-Cc: Barry Song <baohua@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
-	Chengming Zhou <chengming.zhou@linux.dev>, Jens Axboe <axboe@kernel.dk>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Minchan Kim <minchan@kernel.org>, Nhat Pham <nphamcs@gmail.com>, 
-	Sergey Senozhatsky <senozhatsky@chromium.org>, Wenchao Hao <haowenchao@xiaomi.com>, 
-	Wenchao Hao <haowenchao22@gmail.com>, Hongfeng Chen <hongfengchen@xiaomi.com>, 
-	Chris Li <chrisl@kernel.org>, Kairui Song <kasong@tencent.com>, 
-	Kemeng Shi <shikemeng@huaweicloud.com>, Baoquan He <baoquan.he@linux.dev>, 
-	Youngjun Park <youngjun.park@lge.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	linux-block@vger.kernel.org, Catalin Marinas <catalin.marinas@arm.com>, 
-	Will Deacon <will@kernel.org>, linux-arm-kernel@lists.infradead.org
+Date: Wed, 16 Dec 2026 08:49:19 -0800
+X-Gmail-Original-Message-ID: <CAO9r8zP7eMZVELAKiywPchMApeUocZoDgNRy=d8XY=gHBEVUUg@mail.gmail.com>
+X-Gm-Features: Aa3M54obkeWE-qOLMX4umlt437pcJmhMFYjUwSMHM2EXUYp-r3HChL7C9vd5OK4
+Message-ID: <CAO9r8zP7eMZVELAKiywPchMApeUocZoDgNRy=d8XY=gHBEVUUg@mail.gmail.com>
+Subject: Re: [PATCH v4 0/8] Batched zswap_store() framework with compression batching
+To: Lian Wang <lianux.mm@gmail.com>
+Cc: Nhat Pham <nphamcs@gmail.com>, 
+	"Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>, hannes@cmpxchg.org, 
+	chengming.zhou@linux.dev, akpm@linux-foundation.org, linux-mm@kvack.org, 
+	herbert@gondor.apana.org.au, davem@davemloft.net, 
+	linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	rientjes@google.com, willy@infradead.org, senozhatsky@chromium.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: BEF1C140012
-X-Rspam-User:
-X-Stat-Signature: 7xz3hshb3utdz3cd4ertcdmik1ynff5c
+X-Stat-Signature: sxoz8gs1sw9ymsarppdaoa3b7hfbk161
 X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797439602-810565
-X-HE-Meta: U2FsdGVkX194JhY+N/9DeJwUIGPlACD6R2BdAasXDUcUQMhFsJewbTV2Bv1+n0fS0tdeUu9PjhbncqIqrk7rX36idcP03wjWroHMugOVGNdSmGmPu69bF+IeLHS7kTP+xsS1VNa4wF0IQxOhrHD6LhyyKWlpvewFHBUuSACidKFc2PPeYOHjs5llyoEAGL/YAXhpaP1/A7tRH0IoN+3Gulj6VrBM7Wy61ajfLba4IRIc7qgwD9VTBRoQA1adesiLrFACuWmdvke0UD+5g9u4OixFjsmnKBcesxodw6qxBVJLnMpwUng0G4tTzpuo0wYxR7EOeKS58gi83rAcSXrA01H3RjyXLzHEFIy7pnd8Rabp5WDtXdeBqcHcNrbO3J/oiba29mt4n38odHYZSS2h0Og87kdBzYqZoMZiiKSouxHdjzaMx87jNHHTnCqtxnZrZ+VX7xM1jOYcmlwsg/q7o24sF8KVdvYE6pNRt93+Lfu0Y455kksGit0zlQy4lMY756IHXXrEi1ioKbYgupTBK1OxhRk+cgrPkES9uo8NENA7p76sIalo6eJGDGdaYviMOGuaAX+H4s0D06ktG/iLbvVpYsc1JHBGP3oTQ9we9n9Ns+c6pDFtg+iXECyStJhxGhjudn3SIzv977NPqHvU4O8boYL6ynZf9GDRxPvDy9jlSUmeZ60B0AqL4BUpagrp13ZUkYKIKpSTOYGWoXzrZiWIB+FcK8lIy1pOJo2sAvypIEgmUi87G1dP48dxXRPVpnZKhs1JdrwBWkpD42F+dao+DE/+PqW5UxCJvpqlVx9qVfSGB0FTNQg+JuUlcKMk7E/1j3y7wOnJ1oapm0ArxDsl2/1KcGjlHf+UT+DWVpwy6y7ZPXkgyLy/CeEi0noYhhuie6DouBy4EWSLwX1Dsr1s5bxV02mWKin+7k19RgFnsVnrvhlTiq/8MDfpbN4/BDdEQ+88PKudAmyJjPZ
- P4R1MX2G
- i4xSy5marG23GRSBh3o+Zc7bfkd5g6XgXXZBFQw5+Q9A6Ss5o1i3mE4vOW1o/0kmpxenGGK1Vy6l3PW1/itM8MtyyEdgeSEDtFB+02sm+K0xbJzLm0r5PFJAGnVnDgsQMvUuWlmT17bh4SAF9/JXLZB7zeG0ds98BIm3gIlVJemPQwCPsSEg/Mh6sDblXLfkUh3aRLeKnf68n1beH26Zjpo9KuSMtZyl9EJamvdd7fM35wvuMPG/8CF3amK9TyDvfGQMfbQNPS3OL2dObEcYq2uHI8j7GrQf6c+87NNn+VlFaLSaYZcGzhfidq0nlTsxDDiKCREoODKoAxPV66rCSjx+bwya73kk2OoXeYYTMkqIH9eKEc5H62YXU3T+Tmst7vlsTxnMEy/SpGjEvn9ck6lqsJGPW9WjlZ0v+1LKhHazOySRF4wp9mQ+YfZVSBNpSzP0j8GMRYvZhvufhsKTN7s9pY5g75s3CbpHb5uzwuIPt1/4fQ9E/+vkIDRNURzOOsNskV1iTrk2lfuc71E0j6g6iGgXRtZh6ed5fIJpILF+Frhc=
+X-Rspam-User:
+X-Rspamd-Queue-Id: 619E220009
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1797439774-224433
+X-HE-Meta: U2FsdGVkX1+9xIbIsTWA4oA5wJjH1K6OBA+vx66cP+XwoRRwdOXC85lkB9MP/Es5CrgpWHUL9QjtqRMgV3B1kLoQswR4zP+CVPcyNwPJ8zcTFCSSwM8uw9oPQnYMQgMfigTbO5lZoBw4scVbS6cZIqcdzI0XOuEUevcuZbHhNI3o+qf5iIXptoieXo8iVAHf0f5I1zUX2iISpqBjqmv3fQhbl0PGw//Cv1Bs1Pq7zGqRCNxx8t3UfIYSUWBdQ/FZosM8SAkEktqjR5RiTjCOo3fJG9mEZo0W/T1VFmSirvFe2ENHOlNrUxLn/MF7pp9c2cIhTEM9vYdfGg30vHANnW9yeuybXmpU7/TaU7lelLF2GxVvjiWQgJspS26tnnj6RfPHzWSGlQcjUPvDEl75Dj3lnza26fjLP6ZrDj1jy5HKriIH14u/MxPswysDs5qLqpWpIiBVVkrgwwweOk8IMqIvd9Nrg79gpZwtkcMo9rliNFoZhQb3JumZjXtKwK11HL9Pszktgdk2ibr6unZSUMpmlJ8nhSxAQIAUmIS8eWwYjDBVguzF2xVXKCPD0o0KglY6XnER/Sbg5zD1COq3afdQvv3boEYfEep/+TE7KmEg20mEE+g8v9+ZwXXlcrbTtyblqE8AWkDkfId96i+JoD0LtWKTOVXvz+R4yA5BmxQPgtE2ZhUrMcwvawo8OMlja7/J4AXP3V4iMGykqQOZXXCDRuYoYnhESasd3SCT29brASv6zXlZ4YFUhXp1bEV1dCyBeuGTlettqOqpd8vBOLvDVFiA+SHDSD70yLGO/Qn9NjfFlmoelygZMazjQo/e/EAoGjXe+KWkyPchhVJV9ySmiOEJWN1QXl5pM66DmW34jZg7pc80eyv0N3TYfUg3CM/Flf68T/cJuwiL4QAt3G0qwUWpMGReKhUvOTjBJuKLW3Gr4BO42SHpjQTryXA6ssT+gaY4Vv8n8qGXktN
+ qI6MtklR
+ ITBYsRgPakbMmZPxosngBFWbgpA0/ARdOYWWx+TgJau+ijv6xceQs+SUv+YDLkGXJBpfkd7LVtIfjrMSexpxpgdNoaiaryFkTD54CdGg8yrXI0E/KhUUfUtZiQu9rS/ppduWO3TwDchIkzpy7iMbmuxQqTQTl1bWrcDLwagGXFLUcWegJss9U+hEJAwczn1ouJNWpUuHrLdcjIYVPJvzRl4+7+Vw2/V5/jLII+UbGwkXwRJneINs246jH9Audno3zg57cPP9nEyfJK+3CYgEJTjtdU5xZ1PjMgB19OO5iJvQdqM6ukpeHjaJhQKS1iWctp37gQIKmqoMJvV8fzjD2SzSCrs5M9GY8FDMwpVjz6ytMqf0Lp8Q5s7rw3YCdI+K1LO+fw0ZPzxuorg3XDGdL56zisPpCF/PqueOuc7K5Vzj0V04p161qEnTCQPiLEBEzd/9NWsq3CFPlnhcv3TiOQxxe8MA/46YurCbNO3kpLvk6sqWR4Y8ibz5UH6z3BFyeOZoF5qPMhOyFldOx1Ey2Mgrp8E90WwARXkxGQzP6Bn5EPVqno1bh46Z9NtInF1/HAXEldL/0zj8hswz+Kwy4TtydyapuuwKfk0J7KCvid0t7ZGawQD7xE10fZ+FTr0R1RjXnyrj03tOdGwp0H2K7FD2/JuLaidcvsHe8Bm7nx7SG8pM=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -115,73 +112,77 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 15, 2026 at 8:36=E2=80=AFPM Hongfeng Chen
-<chenhongfeng0212@gmail.com> wrote:
+On Tue, Dec 15, 2026 at 6:52=E2=80=AFPM Lian Wang <lianux.mm@gmail.com> wro=
+te:
 >
-> On Wed, Dec 16, 2026 at 4:51 AM Barry Song <baohua@kernel.org> wrote:
-> >
-> > Having reviewed both patchsets, I think the following three patches
-> > should go in first:
-> >
-> >   [RFC PATCH 01/10] mm: zswap: support basic batched entry freeing
-> >   [RFC PATCH 02/10] mm: zswap: batch entry freeing on invalidation
-> >   [RFC PATCH 03/10] mm: zswap: batch LRU deletion when freeing entries
-> >
-> > Then, the remaining patches in Yosry's series:
-> >
-> >   [RFC PATCH 04/10] mm: zsmalloc: avoid nesting class->lock under pool-=
->lock
-> >   [RFC PATCH 05/10] mm: zsmalloc: unify size class lookup helpers
-> >   [RFC PATCH 06/10] mm: zsmalloc: factor out locked object resolution h=
-elper
-> >   [RFC PATCH 07/10] mm: zsmalloc: factor out locked object freeing help=
-er
-> >   [RFC PATCH 08/10] mm: zsmalloc: support batched object freeing
-> >   [RFC PATCH 09/10] mm: zsmalloc: batch size class locking when freeing
-> >   [RFC PATCH 10/10] mm: zswap: batch zsmalloc frees when freeing entrie=
-s
-> >
-> > and Hongfeng's series:
-> >
-> >   [RFC PATCH 1/4] mm/zsmalloc: add zs_free_batch()
-> >   [RFC PATCH 2/4] mm/swap, zram: pass the freed slot range to
-> > swap_slot_free_notify()
-> >   [RFC PATCH 3/4] zram: batch statistics updates when freeing slots
-> >   [RFC PATCH 4/4] mm/swap, arm64/mte: add arch_swap_invalidate_range()
-> >
-> > could be combined into a single series.
+> Hi Yosry,
 >
-> Hi Barry, Yosry,
+> On Tue, Dec 15, 2026 at 11:24:29AM -0800, Yosry Ahmed wrote:
+> > It would be interesting to see how real data from production workloads
+> > is disturbed across classes.
 >
-> I appreciate that. This plan works for me.
+> I suspect sandboxes running similar workloads often have anonymous
+> pages with similar data layouts. With zstd, those pages can compress
+> to similar sizes and put a lot of pressure on one class->lock.
 >
-> I will combine the rest of Yosry's series with mine into one series, on
-> top of the three zswap patches once Yosry resends them. Yosry's patches
-> keep his authorship.
+> I'll work with our sandbox teams to test this on production workloads
+> and compare the distribution of objects with contention per class.
+>
+> > Do you mean collect the data statically, or dynamically shard classes
+> > at runtime?
+>
+> I initially thought picking one class to shard at pool creation would
+> be enough. That's what my prototype does today.
+>
+> What changed my mind was a test where four classes each held about a
+> quarter of the objects. The 1568-byte class accounted for 42% of the
+> sampled lock acquisition time during reclaim. During refaults, the
+> 816-byte class took the largest share at 50%.
+>
+> So yes, I'd like to explore adjusting the number of shards at runtime
+> based on sustained contention on each class.
 
-I don't think you need to block on those patches, the only conflict
-will be in patch 10, and it should be easy to sort it out or drop it
-until the zsmalloc changes land. I will probably wait for the new year
-before I resend the first 3 patches.
+That makes sense, it surely depends on the workload.
 
 >
-> > I noticed quite a bit of overlap between Yosry's patch 8/10
-> > ("mm: zsmalloc: support batched object freeing") and Hongfeng's
-> > patch 1/4 ("mm/zsmalloc: add zs_free_batch()").
-> >
-> > I think Hongfeng could use Yosry's implementation, perhaps with
-> > a Co-developed-by tag for Hongfeng if appropriate.
+> > [...] However, sharding classes like that will often come
+> > with fragmentation so we need to take that into consideration.
 >
-> Agreed. I will use Yosry's implementation for the overlapping part, and
-> move the prefetch into a separate patch with its own data.
+> I did see extra fragmentation. For the 288-byte class I mentioned
+> earlier, four shards used 40 KiB more than the minimum needed to pack
+> the same objects into one unsharded class. That's just after the
+> initial fill.
 >
-> > As for Yosry's patch 9/10 ("mm: zsmalloc: batch size class locking
-> > when freeing"), I think we still need more data from real-world
-> > workloads. We could collect some data on Android to help decide
-> > whether to keep this optimization in the series or drop it.
+> In a separate test with the 32-byte class, I started with 131,072
+> objects and repeatedly faulted half of them back in and swapped them
+> out again. On the 12th pass, with 65,536 objects still in zram, I got
+> these counts of 4 KiB pages (median of three runs).
 >
-> I will collect data on Android phones and report back before deciding
-> on patch 9/10.
+>                              1 shard   4 shards   Difference
+> Before compaction                822        953     +524 KiB
+> After explicit compaction        512        514       +8 KiB
+>
+> The gap varied with the access pattern. Across all 12 passes, the
+> median at half occupancy was 1,024 pages in both cases. I haven't
+> measured the latency cost of compaction yet.
+>
+> > [...] I would honestly
+> > start by looking into the current locking schemes and if they can be
+> > changed or optimized to get similar results without sharding.
+>
+> That makes sense. I'll look at the critical sections in zs_store()
+> and zs_free() first and see how much we can gain without sharding.
+>
+> I'll share what I find as I go, including any early results from the
+> sandbox tests. I'd be happy to compare notes with you and Sergey
+> anytime.
 
-Thanks!
+I have an RFC out that batches class->lock in zs_free(), maybe check
+it out, we are looking for extra data about how often a batch would
+have objects in the same class in production workloads:
+https://lore.kernel.org/linux-mm/20261211163954.2782889-1-yosry@kernel.org/
+
+While looking into this I vaguely remember checking what operations we
+do under class->lock, and I think perhaps some things can be moved out
+of the lock, but I don't remember and I didn't look too closely.
 
