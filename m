@@ -1,62 +1,62 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id DDF28606A324
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 03:41:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 932F6606A324
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 03:42:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=eMZmR4Lw
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hepkr9UX
 Received: by kanga.kvack.org (Postfix)
-	id F33D46B05B6; Tue, 15 Dec 2026 22:41:54 -0500 (EST)
+	id A792C6B05B7; Tue, 15 Dec 2026 22:42:02 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id F0B5D6B05B7; Tue, 15 Dec 2026 22:41:54 -0500 (EST)
+	id A296C6B05B8; Tue, 15 Dec 2026 22:42:02 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E21646B05B8; Tue, 15 Dec 2026 22:41:54 -0500 (EST)
+	id 9668F6B05B9; Tue, 15 Dec 2026 22:42:02 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 618516B05B6
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 22:41:54 -0500 (EST)
-Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 461371A08A6
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 03:41:53 +0000 (UTC)
-X-FDA: 85548447306.11.F98A2D0
-Received: from mta1.migadu.com (out-14.mta1.migadu.com [95.215.58.14])
-	by imf15.hostedemail.com (Postfix) with ESMTP id 4D999A0003
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 03:41:51 +0000 (UTC)
-Authentication-Results: imf15.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=eMZmR4Lw;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf15.hostedemail.com: domain of jp.kobryn@linux.dev designates 95.215.58.14 as permitted sender) smtp.mailfrom=jp.kobryn@linux.dev
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 7450B6B05B7
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 22:42:02 -0500 (EST)
+Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id A54781C41CF
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 03:42:01 +0000 (UTC)
+X-FDA: 85548447642.30.3D34BA9
+Received: from mta0.migadu.com (out-148.mta0.migadu.com [91.218.175.148])
+	by imf31.hostedemail.com (Postfix) with ESMTP id 912D920005
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 03:41:59 +0000 (UTC)
+Authentication-Results: imf31.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=hepkr9UX;
+	spf=pass (imf31.hostedemail.com: domain of jp.kobryn@linux.dev designates 91.218.175.148 as permitted sender) smtp.mailfrom=jp.kobryn@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797392511;
-	b=8VL4DSHyLCYDiXl9t03eLy+l9steYMyAdQT/SXFzZfLH4Xig29V2UwU49XwEnIFu7g5Ink
-	H+jnnlN3CnBxvfc/1QzSIjU7UMXzNremsTJFe+PPtChxcgaelWGd7hjRvMXRxzGFjHRgIN
-	3lozPoKU5qE3nrmZGR1ck5G3W5gppoI=
+	t=1797392520;
+	b=oIsdDcIp9FtGGyy46UpAhP2NXlmAnoEeD5c5+kmjhUiqqu7aH2m0O3DaO1uVw6huJigFnj
+	D8fcI2+0dvZOmzsV3oXzGC/oSoE+pLhuqLn4QHA790p4DPgIXZdPt5BU2aV6dP5gJzs2Tq
+	RaaO4yUnNkWQa5MQ5bMDbilWLal3M4I=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797392511;
+	s=arc-20220608; t=1797392520;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=bC5gwpwNvQg9ViWqDkvRY1XDroADrhRgw7nrB/pJFCk=;
-	b=yfbWXwgycBjKxQdVEI2Q4+Va5R/Vb3o1kjXY63yrxUT6edR1LoEt++4z3+q3Uf++3x2ebI
-	QLqGKHJRvaEBzlDqMhBMcqjDKyv8kgaiZz1bUonlwV7piLVpgLSYAymdKoHTEY0c3mauyS
-	ftp1VbMp0QaH1J+95UwDyXRiRpyMwJs=
+	bh=I77/5d/QE9AoR0rREs9O5BgiMYsQfZO9JKNDczTcV7Y=;
+	b=O8JZ+PZtXqDJJC1lTSNpGJZceBsaYtr2UKPuVRClEMFeRZ2KcAfskyo3LotMT558ZAtXv/
+	j+9RzNe9KZsNExftOFARevRglzae4fw2vaX987km9qPYhjjFZu6I+YIPRnnPUUVu3EQtZe
+	9n6ZrrGOJginLVcghSCtnLgdrm3jkn8=
 ARC-Authentication-Results: i=1;
-	imf15.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=eMZmR4Lw;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf15.hostedemail.com: domain of jp.kobryn@linux.dev designates 95.215.58.14 as permitted sender) smtp.mailfrom=jp.kobryn@linux.dev
+	imf31.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=hepkr9UX;
+	spf=pass (imf31.hostedemail.com: domain of jp.kobryn@linux.dev designates 91.218.175.148 as permitted sender) smtp.mailfrom=jp.kobryn@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
 X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=aeADke9e9CTZJ2a8SuvdeLU1DoL/gntgutilW27SQFc=;
+DKIM-Signature: a=rsa-sha256; bh=7sBkn1NnP4wkxN8kG4oDI44kAxF1TI02t7FqRkV7pnU=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797392510; v=1; x=1797997310;
- b=eMZmR4LwsjP3qvZEw3P8wz+TZT9W78+AgkPewZbp69MC75slb/r/6E9EJ2hJ2AINGSTX2kWY
- Nv2pH9M9/hKIJ6Z3My+GHF0kZ4PrUAAVb/nRZtv4MfLPeJggcC+C6NDAnVw/vF7K+nj06s/jyD6
- Dsc0p01nvDoVQls96QB3FeJQ=
+ t=1797392518; v=1; x=1797997318;
+ b=hepkr9UXKyw+2mle71xAwSC0KpkQP9uaXSWRX4GYiMKlbCRUVFR+BUwaY9w6vz8ERaIuNqi+
+ I2eeKKsbi3WWmTdKFbMhs/IEm75jMxGDU8cN6eGtbDzFa/4UvQb+DPvk17mjaXEzGcr8wixezmW
+ lnswfmPwymkVJs8ShWKvhIgc=
 X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 5268f1babe4e1515;
-	Wed, 16 Dec 2026 03:41:49 +0000
-X-Mizu-Trace-ID: 5268f1babe4e1515
+Received: by smtp.migadu.com with ESMTPS id 313fc7b24a0a0103;
+	Wed, 16 Dec 2026 03:41:57 +0000
+X-Mizu-Trace-ID: 313fc7b24a0a0103
 X-Migadu-Flow: FLOW_OUT
 From: "JP Kobryn (CrowdStrike)" <jp.kobryn@linux.dev>
 To: bpf@vger.kernel.org,
@@ -90,27 +90,27 @@ Cc: alexei.starovoitov@gmail.com,
 	linux-mm@kvack.org,
 	linux-perf-users@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH bpf-next v2 1/4] uprobes/x86: Finish an unoptimization which failed half-way
-Date: Tue, 15 Dec 2026 19:41:23 -0800
-Message-ID: <20261216034126.786115-2-jp.kobryn@linux.dev>
+Subject: [PATCH bpf-next v2 2/4] uprobes/x86: Don't WARN if an optimized probe can't be written
+Date: Tue, 15 Dec 2026 19:41:24 -0800
+Message-ID: <20261216034126.786115-3-jp.kobryn@linux.dev>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216034126.786115-1-jp.kobryn@linux.dev>
 References: <20261216034126.786115-1-jp.kobryn@linux.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam11
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 912D920005
 X-Rspam-User:
-X-Stat-Signature: mpxxdzgkc8j1km9dcfwumqxgwx753ehy
+X-Stat-Signature: erad5noxehn9kkeph64mccak47thymdh
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 4D999A0003
-X-HE-Tag: 1797392511-800425
-X-HE-Meta: U2FsdGVkX19nruQD5ucGP0saRyq0CQT55GWozd0dk38QJoyiSIVJ0Bf2/43hAvekFULgY7dRaivEVeM21XsHpESxNBwRgs9Q/dl9LK+XvgUGAx6/+gsjfEWt+vekuDoPMh+9Gf6cBTdhctRuhwLJQEjeaLDSWjEZDRKQoTpGwXRMeyLDTUw7kHfqbE7zzRErJWhr0C0e9HQ1bi76PhjsTaJOIjcjk05cZdnnpatKZfaSOpyKzdqTWnnlnjb61/upOoDvwBuBd2E1bXV35luRZnTjpQhz5vbda606We5bdV7WEpLZVBxhgymiRgGrFID/nRthC5/MXJIuztun5AzDGFRIziW3JLRef2m07ideQzJ0W9GQTG0YQ64IdcNPi8hdrPbtJNAP2WYgdxsv6sbRaSVgWI56WzN29VIAXIqbZ5O+L9GQ3QjjSzK3DsSG9KBP6rVtfwpFWS9n31ZtnL6gBrTHeYT6iHQscqnXRm0m0JXaO7/weVAepIjO/KZRkcxC7JCZKifn73bnVyhko127Zph+0snBuaZlxaTlGtVOMzCRcKZCmIpG6epso6hCqd2NmV9KQF9gOKnICiRAAIkY7IQeaYsH0dkA9e3Vd0Lbo7a3jZeQ4yV7lYYccvG1/MVq2GZrvUjbHbAFTaEnJkzNhDotlCFolCjPp/p4yPFr+GPPStiBXteUXq+OQOfyEDIjjRawh4r00Tsuza2ge2vG27MtRFt/p08ZcQqZi8j6Dz2N4dhod2NE+n024MgKkhS4CQlnhgetFKpTWNGq0TyD+ec9ih9sMtUahGs21eqDefkd3qJe0tWgabBdyxxsDm4Vc2GyxEeNqDrrCOGjeCPCtgkPpvwchUcQmAUdUTBInnRIorJWPh3kUvvxJNX2az9ZCyUyPkrjI4lgqOyt4LZbwgLKQkt4HPru2+Qxn/g4qfq3MFJa2V69fmfoJdFe7Nmwlh2PGfn//Fkz1BoQFYX
- RKVGklIF
- dW9fdfIAMndF+bfQJqWz3nGQR3rkif2hnK98Zi7HpGga+83A37IxS28mv9rRTXSI/5P1Zv5vFZg4JGuFTJoM2bnIKVlB6OsRJu8Y0B8N0N22Xt0+RlOWchHm6y7tYqkgrWo1rLQKROlTjPjWaagVdxmR45vmMf4Khq/vJdeUgEp//uPHLLmV0Tr1jaSqIMfGsVD31Rk9FN0dwgp5dp3Oz4gMQgyma78TsppSjrArhS/BKRR/9T4BKpnYqdvLYzunRX8rYhN4a2SImEPHhP4fHjwZ9zjtGYubP3MJb4EK8W2Bf42L5Q9WpOz2VK8g77Ayr/3OrMc1O+gUKEqyck/p/y1pmuA3MV2DWX3Cd0L7joRl2y0Ry1wY/zp5VXA9sfcSyG8XvlS3C6MuhGNkRY/8qeroReHnuFIpNiZ4WvymtW66XJjoBrgSZXY5ooaT2PxiMk2Rpjg7EJhIKbK2Kq3dZOEsZHmQFmXW9jnFQy6T28/j9P+yE9FilU6m0IE/XPbTU9B8IPmjAMzSVngGiaCCnZxPHvUqK73RBWTvyNh5/fVmB5zg4w5whQaWqErKMnOUurja3WIeE1sGJRlIPdQE3Y1IW4Q==
+X-HE-Tag: 1797392519-689346
+X-HE-Meta: U2FsdGVkX19SdbC3USCMBZcAPQFJMQ/gGQdd3fqUrC7jYDlOfNGtcHBNgrBajAtWfwuPKLq2ar+b4AfVks2M9Kkb1+EZ6bsA2C0ZX5qYG19scLO70bBomqFJfNAODRnOwghHX+mrfJ52EOZIwMyBFp0PewH1qMhWWJ6bNiC5whIRPVNKRCPK/RjmtieI1Gp1TS3NpHKECM30/r2Q9apSYH3EgP6okcC1G5ssvwE3zTuhLMvoZsfbAqfNc9cP/J9Vdx19ADV2zrlgiC7IaiUCdGxzmMQYHHrwfGBUjoLnHrSRQyw2C/v/8ZRtaUJcmGm0LBSbT35GXWU4aW80LvwAM4u32G6bXUC/T80iv4+j6FzvX3j+6H854ZM9OieQcBIIgNa6pqzG8GbjEnW+AAhEDSeiU68al4+2biJQ+WMsGGgjuQJnOAXjdN6fNR9pw2zXCae5DX5eLQRQKUYYXzFnPzHh136Or5PpEkmpGAcnPKyF++FMDVn+O8PbG+jjUX2NN06tP5Mzc3WJHHt6/sIaGAuvZ8eDeV78ocWSTr1/U1DaqNYRAwqOChc7jUshguhq41+IjvitgWHQy4ntN3xYXPx4y9dmwkeFXZLNyBggL1KZ+Jkq00+KdeFVYkva+dPU53F7Xnsd3eEC+aqYv4s2dTBS2r/+NyJudni48xI9v1G0D9p2jJKTSVhGIFIUWCi1tSBHPIyGVKm6Qe9krMkUWnEkHaNLIZISex5MEMqHw0HE9/o/cx8kEO3zgXVwYzytpYZQp2drg2BwPRmhYEbmLi8v+49FziRjXaz021odzNv2etsce1BEYdm7dyOfHJuZNZlUlU1ch6914ICLT/dveHAA+7qqQfYKeSfa2efST/dVKv5dXEC1t6VdUvUCJIjIox82dDdQDZxogS4rhnRrdGWbLt77gEbhcG/9PHantple5aIwmjeCNB7NqEaC7U+DIvEFZSNVUmP1m29kbm/
+ Ojd2uaZw
+ rNR8b6UknhOc12XjrvKoPy179s0fuz6uuWfjMjeiSMDXC8+GuOUrSOmKaD/86xqehYSyqkrnzqGQivCYq4uA53ILZr3O6pQW7YvIQazGP1oRuCJQ2/558PspiFl135EISDcnUhhlIs/CnnAs7ycgcVgZlDrF0BMExyfuMkZFIsY/9R0FZD6t7bsNtpJxdb7GwlN8rJJe/SACuuYlmSI03zb+hawnoGIo7k40r9l46uED3wHrvTi7GMcR9sjltXen+X5JrHw7B9aZJm9wx2YGWCLUBHvA+jUyMwCVps7Tef63qAOX/7ldynOXVOafiJAHHVGJ59v9iQeRMhkxvlgxwInXNe8vxOcK5OyppO92wV9wrgzRDG3cvdp0dXCO5S9tQkxpsRfBICTuqiyTJ5/3rXhe5e8BfG4T3M44JHtez1TBOAGjn8tnsdRw7pffwoMsgBOX8yCl1gHIO4lvJIQJe97ueUaYj4Lw4xT9r1z1kgBIe7b1nzdAuKXW7gqd/ViUjgRToD0mPDpOm1SjHfOWUeNGdEdN3fizYi49x
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -121,76 +121,74 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Alexei Starovoitov <ast@kernel.org>
 
-int3_update_unoptimize() restores optimized nop10 in three writes:
+__arch_uprobe_optimize() and set_orig_insn() do WARN_ON_ONCE() when
+uprobe_write() fails, and user space can make it fail:
+- -EINTR from get_user_pages_remote() when current is being killed.
+- -ENOMEM when COW can't be broken, since memcg is at its limit.
+- -EINVAL from __update_ref_ctr() when the process cleared the semaphore
+  of SDT probe.
 
-  48 8d 64 24 80 e8 d0 d1 d2 d3    lea -0x80(%rsp),%rsp; call tramp
-  cc 8d 64 24 80 e8 d0 d1 d2 d3    1. trap new entries
-  cc 2e 0f 1f 84 e8 d0 d1 d2 d3    2. restore bytes 1..4
-  66 2e 0f 1f 84 e8 d0 d1 d2 d3    3. restore byte 0
+Kill the processes that call probed nop10. It warns in 8 of 8 runs:
 
-uprobe_write() can fail with -ENOMEM, or with -EINTR when the task is being
-killed. When the 2nd write fails the result of the 1st one stays. Byte 0 is
-a breakpoint and it works. But the next set_orig_insn() doesn't find lea in
-byte 0, takes it for a plain breakpoint and restores one byte:
+  WARNING: arch/x86/kernel/uprobes.c:1186 at arch_uprobe_optimize+0x291/0x3a0
+   uprobe_notify_resume+0x1c3/0x4c0
+   exit_to_user_mode_loop+0x63/0x4e0
+   exc_int3+0x1f3/0x250
 
-  66 8d 64 24 80 e8 d0 d1 d2 d3    lea -0x80(%rsp),%sp; call tramp
+The next patch calls set_orig_insn() from fork(). Kill the processes that
+fork while disabling a trace event on nop10 waits for mmap_lock of another
+process. The kernel with the next patch and without this one warns in 3 of
+3 runs. The whole series in 0 of 3, while uprobe_write() still fails with
+-EINTR in set_orig_insn() 82 to 122 times per run:
 
-Nothing recognizes these bytes anymore. The process keeps the call into
-uprobe trampoline, which can be unmapped already.
+  WARNING: arch/x86/kernel/uprobes.c:1175 at set_orig_insn+0x12d/0x160
+   uprobe_flush_pending_mm+0x199/0x260
+   copy_process+0xd0e/0x1550
+   kernel_clone+0x116/0x3a0
+   __x64_sys_clone+0xcc/0x100
 
-Teach is_optimized() to recognize the half-way state, and let the 1st write
-of int3_update_unoptimize() skip what is already done.
+Treat the breakpoint removal as best effort. arch_uprobe_optimize() marks
+uprobe as not optimizable and byte 0 stays a breakpoint. set_orig_insn()
+returns the error. Drop both WARNs.
 
-The failure wasn't reproduced, but the state can be made by hand. Attach to
-nop10, call it to get it optimized, write 0xcc over byte 0, detach.
+This depends on the previous patch. Without it WARN was the only sign of
+the bytes that set_orig_insn() cannot restore. Hence no Fixes tag.
 
-"uprobes: Replace dup_mmap_sem with per-file synchronization" needs this.
-There fork() removes the breakpoint from the child's mm. When fork() is
-killed in the middle register_for_each_vma() removes it for the second
-time.
-
-Fixes: 554ba38456da ("uprobes/x86: Move optimized uprobe from nop5 to nop10")
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
 Acked-by: Jiri Olsa <jolsa@kernel.org>
-[ jp: updated the last paragraph for the new fork() path ]
+[ jp: retested the fork() case and updated its description ]
 Signed-off-by: JP Kobryn (CrowdStrike) <jp.kobryn@linux.dev>
 ---
- arch/x86/kernel/uprobes.c | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ arch/x86/kernel/uprobes.c | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
 
 diff --git a/arch/x86/kernel/uprobes.c b/arch/x86/kernel/uprobes.c
-index fc07bcd0f462..b219e48734e5 100644
+index b219e48734e5..5946e49b87c0 100644
 --- a/arch/x86/kernel/uprobes.c
 +++ b/arch/x86/kernel/uprobes.c
-@@ -896,6 +896,9 @@ static int verify_insn(struct page *page, unsigned long vaddr, uprobe_opcode_t *
- 	case EXPECT_OPTIMIZED:
- 		if (is_opt_insns(&old_opcode[0]))
- 			return 1;
-+		/* An earlier attempt got this far and failed, nothing to write. */
-+		if (is_swbp_opt_insns(&old_opcode[0]))
-+			return 0;
- 		break;
- 	case EXPECT_SWBP_OPTIMIZED:
- 		if (is_swbp_opt_insns(&old_opcode[0]))
-@@ -1109,6 +1112,17 @@ static bool __is_optimized(struct mm_struct *mm, uprobe_opcode_t *insn, unsigned
- 		s32 raddr;
- 	} *call = (struct __arch_relative_insn *)(insn + LEA_INSN_SIZE);
- 
-+	/*
-+	 * INT3 followed by the rest of the optimized instructions is what is
-+	 * left if int3_update_optimize() or int3_update_unoptimize() failed
-+	 * half-way. It works as a breakpoint, but to restore the original
-+	 * instruction it has to be unoptimized like a completely optimized one.
-+	 * The same has to be done if a debugger has put its INT3 on top of an
-+	 * optimized uprobe. The trampoline can be gone already, so do not look
-+	 * at the target of the call.
-+	 */
-+	if (is_swbp_opt_insns(insn))
-+		return true;
- 	if (!is_opt_insns(insn))
- 		return false;
- 	return __in_uprobe_trampoline(mm, vaddr + OPT_INSN_SIZE + call->raddr);
+@@ -1170,11 +1170,8 @@ int set_orig_insn(struct arch_uprobe *auprobe, struct vm_area_struct *vma,
+ 		int ret = is_optimized(vma->vm_mm, vaddr);
+ 		if (ret < 0)
+ 			return ret;
+-		if (ret) {
+-			ret = swbp_unoptimize(auprobe, vma, vaddr);
+-			WARN_ON_ONCE(ret);
+-			return ret;
+-		}
++		if (ret)
++			return swbp_unoptimize(auprobe, vma, vaddr);
+ 	}
+ 	return uprobe_write_opcode(auprobe, vma, vaddr, *(uprobe_opcode_t *)&auprobe->insn,
+ 				   false /* is_register */);
+@@ -1197,7 +1194,7 @@ static int __arch_uprobe_optimize(struct arch_uprobe *auprobe, struct mm_struct
+ 	if (IS_ERR(tramp))
+ 		return PTR_ERR(tramp);
+ 	ret = swbp_optimize(auprobe, vma, vaddr, tramp->vm_start);
+-	if (WARN_ON_ONCE(ret) && new_mapping)
++	if (ret && new_mapping)
+ 		WARN_ON_ONCE(do_munmap(mm, tramp->vm_start, PAGE_SIZE, NULL));
+ 	return ret;
+ }
 -- 
 2.56.1
 
