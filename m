@@ -1,65 +1,65 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A9E79606A324
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 15:08:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8CE85606A320
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 15:11:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bofMOfc1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jiFoQJgU
 Received: by kanga.kvack.org (Postfix)
-	id B9E0E6B05B4; Wed, 16 Dec 2026 10:08:04 -0500 (EST)
+	id A6C306B05B5; Wed, 16 Dec 2026 10:11:05 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B4ED66B05B5; Wed, 16 Dec 2026 10:08:04 -0500 (EST)
+	id A1D246B05B6; Wed, 16 Dec 2026 10:11:05 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id A64766B05B6; Wed, 16 Dec 2026 10:08:04 -0500 (EST)
+	id 90C676B05B7; Wed, 16 Dec 2026 10:11:05 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 855F16B05B4
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 10:08:04 -0500 (EST)
-Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 1E06AA75DD
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 15:08:04 +0000 (UTC)
-X-FDA: 85550176488.29.3AF44AE
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf22.hostedemail.com (Postfix) with ESMTP id 27910C000C
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 15:08:01 +0000 (UTC)
-Authentication-Results: imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=bofMOfc1;
-	spf=pass (imf22.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 3763A6B05B5
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 10:11:05 -0500 (EST)
+Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 8B63AA01F6
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 15:11:03 +0000 (UTC)
+X-FDA: 85550184006.13.7ECE39B
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf02.hostedemail.com (Postfix) with ESMTP id 057A88000C
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 15:11:01 +0000 (UTC)
+Authentication-Results: imf02.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=jiFoQJgU;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf02.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797433681;
-	b=3WaBV+1/9e/gv1BHVzv40LcznGCPmeyRfeO5FYokMbIldzjFuudETrYhnsMNUviCawnlOq
-	v5ju/NYkm3e2RdlGBygdXqpaTilMT4/faX3ty/MDFUY7iD6QVylNw7tozRfdEkGzICVr2u
-	b+sQbkH46Mg3D9lw9R2YWbyIwo4VLlw=
+	t=1797433862;
+	b=MK+g2gmlGx7evG3UHv8PP4tQV3adir145Z8arNITNC6AVTvQxkuzpGVQAikWPA/v/PKaKj
+	Z1a87Ede6uoYNke3fLdEEfC3LHizdg4kEn8+PoFN8Yqb4HJVbTIVXDXouChCCSncte8p7G
+	TcbjlCIxl1V/dOD0Q5/cqVLAhxeAb40=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797433681;
+	s=arc-20220608; t=1797433862;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=wgpii0j8iMsHiYREXxTMFHLiWJcU4qdaHGGwDHchYmQ=;
-	b=VxW3ZphpiNKxHX6R0ECJRfFc3Txzs80ZNzdBvmK3pTFe72+48cy/Q6C3AXuYaX0xL3neK9
-	0pLcLSFzlOrACwq7NO1Y4fmevEwAtAnCfNaXHOKmFwLPSdioUPMgYdGbp+p6XbfBBcniwy
-	Y+LiC5dUlteaxwEhNuWEVjERtwcFSHs=
+	bh=Nu+6fxDKOEj/2Em7afNpynyQeBsUj0ie8XI4IInQcDw=;
+	b=DBhRxCnuyev1DXFvPTBxLwAa7DP4s/iqviV3wkVe8fwtLcvToAfYJLrzA4TV9dlh8Fl6X9
+	M0X/rU97GKDHo6tEUEePKlXS7raREJSs2B/0KZWVuUysUpMpY46W7ueFYN25Dd21ocgvLO
+	lWj19F65d0fSA8GkkHhnejRdLFZCLOw=
 ARC-Authentication-Results: i=1;
-	imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=bofMOfc1;
-	spf=pass (imf22.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf02.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=jiFoQJgU;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf02.hostedemail.com: domain of sj@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sj@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 24A1F44672;
-	Wed, 16 Dec 2026 15:08:00 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA89B1F00936;
-	Wed, 16 Dec 2026 15:07:59 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 57C0F628C5;
+	Wed, 16 Dec 2026 15:11:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3DEC1F01568;
+	Wed, 16 Dec 2026 15:11:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797433680;
-	bh=wgpii0j8iMsHiYREXxTMFHLiWJcU4qdaHGGwDHchYmQ=;
+	s=k20260515; t=1797433861;
+	bh=Nu+6fxDKOEj/2Em7afNpynyQeBsUj0ie8XI4IInQcDw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bofMOfc1brnmmF8b1xnXHelnH6ERwVtXcyRgjCLxyuFB92qGSucn1KMcqGp3L55TX
-	 zfqWILIraAZo9Ol3zg9sKto0uvb+PiLVTxBKTDmUy2ezz+BYfVbBVu+PjajYcuwf7d
-	 /88no271Nh6dcFvTsPBm+WFjd4P70Vx7HFh3yma8+yPMvMQ+ytRziwVg7Ef0D9e7HC
-	 m+nvliL2zLEZiB642OR4R61cmuHVM3ROH/SATiX90JGNJPoP1K20qPcv1x3hLVoKAJ
-	 uQUL2A5oV9s3/xBId/2Ko5k7Gzzyyhe48hH26fUy/MsZh5HE2pmanJ148RsbaGOLz6
-	 BMxPHqrYrrGgw==
+	b=jiFoQJgUPg0xL6g1NMZRbRC97egRkTBT0HML6XmBWxYf3hluNflIZnQgmigX3KCrS
+	 nnslTN0ZDxxGSMRgygUFy8+/eFJHNTDr1fs2iV/mQFrEZD3FcYRJCH6hC8PKD3DXsR
+	 WmOftw+8K8VzoamNgDouygnJNNRR7pgCGpl180P2tRS8H8P8aaWqNR86NRMoVNgi0k
+	 CQ00zSiOOgW/vTAXztjOmdu0tSEBMhznMIoE0cIExFEDaGBEHQyvi1cx/uvBWy5+eV
+	 icaY9IaxqE01XigDKk0QxeKCQgokqguclsM46epi6c4ZGIBYTrmNfzYo5UmXL1/raE
+	 TagfUmqJ/imCA==
 From: SJ Park <sj@kernel.org>
 To: stable@vger.kernel.org
 Cc: SJ Park <sj@kernel.org>,
@@ -67,27 +67,27 @@ Cc: SJ Park <sj@kernel.org>,
 	damon@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	linux-mm@kvack.org
-Subject: [PATCH 6.12.y] mm/damon/core: do not update stat for core filter rejecting region
-Date: Wed, 16 Dec 2026 07:07:45 -0800
-Message-ID: <20261216150746.108099-1-sj@kernel.org>
+Subject: [PATCH 6.6.y] mm/damon/core: do not update stat for core filter rejecting region
+Date: Wed, 16 Dec 2026 07:10:47 -0800
+Message-ID: <20261216151048.119837-1-sj@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <2026121610-chance-fifth-37e6@gregkh>
-References: <2026121610-chance-fifth-37e6@gregkh>
+In-Reply-To: <2026121611-trend-undocked-a1e4@gregkh>
+References: <2026121611-trend-undocked-a1e4@gregkh>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 27910C000C
-X-Stat-Signature: inxnjhr4edji8yj4ih13po8tcy74ycjy
+X-Stat-Signature: 9us1m4abi8x3bqnts3j8w18pgwc8ad8i
 X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797433681-475349
-X-HE-Meta: U2FsdGVkX1/vtXWjHwuF6w7/n+xA5P6nSADCoG3f1JCXhyV88hRS2OUjaYut2x46A4vTHfkR+MMzkTVsMLyE/Wxw3AgtiIl/4GHLG73ImA45+DmgQNy7QIjBL5nQojUZSNLFdi3WRs8zAMd5YtspAHgfdYeQZV8TivEugpFDZWuZtwcqTuDk/LlHVDEsVHNSxLDCoBhWe/EkV+UPTs2sxyHn3kOrpY39eIhbINhS1Rybh5sSf3gTuWz9l2C89qQft1A5/9B3PANAykS8V41bxPj+BQ+U3nYjQ8tXeG1Ue8sB1yOs/eB7S3nPgHz+sDOyIKfO/iP5GXjg7W9ZmkII3Br6laD9xDp7LN47uCtRqTFy95iFfGUmDMWK6MSL2E6lz9Mlr+VQb1tOB9ny1SiAEYr/VLgjJYbT6gFvnLtJeuFsyrcZ5UGxYROJkWg5rO6w4Wm/eKV4uy2Deuw5ETAWxF9W5B5IwOym81VWfgqFwfXFF7+xgDKEjXfogQI6K5fyJg7Fjdef5wzPPxOEqU7M05VNGCTTmjYQA9u5qZU3MbR6OjEcodfTD9Rk+dhB/OOTHQTiohgUtd5OdQc9tmqvjIVaxZZMo3BW/fspw0CA/ewdhU5bqgtF+PCJx6Jt5BbFmrqYFMD6rpeM/QV/Ok8ZjSYN/QLURI3vFj2TYw/SRbXWYEV8btkjTPo436Ricd8U7pV5Y5NbvVEpsDibfH9Fy5CW0CEfNgSju1ShpCqO+PZW06EQCmhiO8S3plu56P/PeVHcKqDzc0mt77iy5N5Kk2vsAitv+bAVeB/KMPhUccU+rjp6MaENgslqjbm1I1KvZOqs/ugOV1KJHpIFJ6Yk2BCla3crcA7RY7OMrkKBXZnO+06yJxqS0cf+2Fwf+mrw84PpkecQNvd4ut+iYlNzDlORLwsw3HASCRsRZe8/wbY5Y9eNy8NCAP21GgJ94/9uKSvFhgZ75OoH3h7YYfJ
- 3veK9O1g
- TLqoMy2TrnB6fpslsLwksx3uICBWs6TlUMWOKfwP8BGTpDqqLxKk9ZVlWqcRC0iste0h66RO4A2+C431DOH5a5drzMxmPRoAY7k3VyRI0rK8TkAGjr6vCO3ZQDf+DWKI7b4R5qIh/mwtxoHwuz4S9MqQSirSmdNYzOkJkn0xOHOo22m+q0Ltjyhs4Ymqci8zA3rL2Mnoh5jqD4Qs9mWrwhXAfSUwV4VA9FkU+OKNtrABifrJ6phkzds9ujIANobYmbZmJNCoaYmbo7KtIQ9sTRWr72t9chkJ3UoHrPgBg2CClthMfl5NWvkQYrItxvuUTFz/2RDgqFvVyQFon2JuZVT9BSFHzdUeXFzqpNamWqJCKYrechKacWsYkhCnLMJV2vrxQtWpx7jvc/au5lT64cPLIriGhyMeCHkfeLukeeM68+ld51A3JnszrKhZkKTw5I+T93uxyRtV5/WsOMFvIU2V3tKFTtJ4yNcgk0CNEkVOM32xfFJRywQJJHO3szPASMWEm5HVbqcWxjF2YEUFfVqoEI2Xujz8C6Fit6/RJ8v+fOTeVlYn0/JyA9jAIOBSquVS+bXLi70ObJekXM/j+o7jXgWk2VvcOBUV/mTvh/8wSWS0lKbnx/C+SgOMQHFwvREdHE5g7b/ykbKqARQZ7nqXwZg==
+X-Rspam-User:
+X-Rspamd-Queue-Id: 057A88000C
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1797433861-668391
+X-HE-Meta: U2FsdGVkX1+Zh2n5YPvBjXBBM25dIkCs7mqjZQDtlPby1P4GxMycaxoVA31oKgcerdsOXPiOakMe2bC4Iy0WcyPX8vfai4f4yP9gLUksRjDQsAXXgZEvO3s5q+dgAU+KzeGzcDvzpdIdhDllDUHJakpTuV4y2YkjFOoRTXuyDmadkBQ9QHPEY8/s1U89TDC7JskC/yPRHsWm9/j5ZliUDMPxbR/bQ+9mkDlM6P/km1k8ZPiBKtHu9Dr+7moRqf4wR4uGPAg1ZuhoJqMSgvkGm+IpbfJVhLTxF7/93NajE4AjhWlqJG3ExWUgMAtc/C+mW+okE512Z9bmcVnN7TOvoyheN3PyzD4EjpXorzcpt1tXoToeuzBLyZrM+RuDc2GM+Izd8aFKgWxT5rdHAwswaiuVSdWTHhNlerT7jBkTzopZEUgmNolsVD0LdEkCIrkWdyxbU57+/k/zvlGBgWIZW78zjpD4xYIr0uBJFfKHU0zu7mAco85H+L2mPUg2agnLenPJmsdZVLZ3zUkMSUQdLc2/eernYIPZejI5osQ48qh8ZTZJag2gimEG8mvUMOd+/5CXUtgZSBmiINHqOfZfnQvNJJ+eMLTwL3NUHwq3xPFl4cUshIK5sLly0K22AWnMk6mQKhgH2UFMbLX93ifQtv82eyVPYjAa3G5fw+XgEVVMbVMYbwTT1JOkwjzB9IXpE0YC2nSzYAEh02zyV4LZ0yofWEGmAaK8DVDgXM0pdr+ULG9odqzEI1Y6cFOfo6/MV9+epb2t+EFd+WKhZLnxdGiCK0JuTQZ0SVWsj3KzYspOmhINMAIdwuDh1VkWAPccdV/3q9Xz1MEhjVh4tTCxF9gaZcVJVnmsTaSBWg087eGXQLreOXXHfqwdEChNVVnPfi2XR4ZCpnTgNC7yYRmEDviGRCnub2FwasN7ruZRI1MH/nc2/uNOw43NEWVmSneaOqD52550/OPA5dpTq6I
+ ptZwQKaG
+ VRq4pUngeoVJav83SmhJha4bDCaGcnOQp3Bw8oSPVgbivFET+9PYpcDUYvkC+9tn44QDzj28RuZmj1s6rSHph2nD4Ty6zttjfEaUDmE0/IXKA5kptWOCOBYgTM7Htmnl2kjiNMrg+zlX7GJkBM0Ss3yzXUOBXJz6if8RJT1eL+faGlpLUQf1tRWB64Y2rqtDyUSu8a9K7egMvwtYR9xNV6CJOplXK93XZ6W1TQn+gH85v2x6sk5LTts+G/FcuyEMLBxMFbhvw1Fn27sA/Ujrg5XXxxqd7E/578Nbvsv554+u3/vGiu9ZUIVN8I5Fz+3pAWKNf+v2t7EXV9RNCaAWm/aDpsef4Y6QdQKmB3YnaGZK35eKqG1WXHBkkOw1a5mFyMX5fcXSW6Jm+lyYh4rsRWPdWzuEMr2Oxhsnlg1ZKe0hXGM9IitPN4sdP9cXL7DQk1uZ3qIND2sSGzrY9cshaWpF44YIzXrdrtCvOlKvC/Bq1xJp4cM7AJad15Wv5ygawSpYPUe758DUTfuSMfVZ6QU96110zhvq2Q6bPeO2NFOz7ziGb1N+ZdazNh+CwLKhVcyV/73KYcRMwUWs468SHEdjwWRefXxJRls7n6IDKMoRuAUFsUmGRFBcjPgfiQJua356wmtIsL405vwZieyUc7BkUtg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -124,11 +124,11 @@ Cc: <stable@vger.kernel.org> # 6.6.x
  1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/mm/damon/core.c b/mm/damon/core.c
-index 2dc7f2a1cbf0d..8063e9cf8e505 100644
+index d5959c1a2478d..dde6ebe93da4a 100644
 --- a/mm/damon/core.c
 +++ b/mm/damon/core.c
-@@ -1485,6 +1485,9 @@ static void damos_apply_scheme(struct damon_ctx *c, struct damon_target *t,
- 	}
+@@ -1005,6 +1005,9 @@ static void damos_apply_scheme(struct damon_ctx *c, struct damon_target *t,
+ 	int err = 0;
  
  	if (c->ops.apply_scheme) {
 +		if (damos_filter_out(c, t, r, s))
@@ -137,7 +137,7 @@ index 2dc7f2a1cbf0d..8063e9cf8e505 100644
  		if (quota->esz && quota->charged_sz + sz > quota->esz) {
  			sz = ALIGN_DOWN(quota->esz - quota->charged_sz,
  					DAMON_MIN_REGION);
-@@ -1493,8 +1496,6 @@ static void damos_apply_scheme(struct damon_ctx *c, struct damon_target *t,
+@@ -1013,8 +1016,6 @@ static void damos_apply_scheme(struct damon_ctx *c, struct damon_target *t,
  			if (damon_split_region_at(t, r, sz))
  				goto update_stat;
  		}
@@ -147,7 +147,7 @@ index 2dc7f2a1cbf0d..8063e9cf8e505 100644
  		ktime_get_coarse_ts64(&begin);
  		if (c->callback.before_damos_apply)
 
-base-commit: 2955ca0a423d1c2c65dba2900f15a775425a3637
+base-commit: 84d5497a8410b6acf5d583acf01ab96f78128d82
 -- 
 2.47.3
 
