@@ -1,74 +1,75 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id F02D9606A31D
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 21:22:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2FACC606A31D
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 21:22:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=qnzoh+wR
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=NsS7d9p6
 Received: by kanga.kvack.org (Postfix)
-	id F14F76B05C2; Wed, 16 Dec 2026 16:22:02 -0500 (EST)
+	id A80CB6B05C3; Wed, 16 Dec 2026 16:22:06 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id EC6D06B05C3; Wed, 16 Dec 2026 16:22:02 -0500 (EST)
+	id A58B06B05C4; Wed, 16 Dec 2026 16:22:06 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E01AD6B05C4; Wed, 16 Dec 2026 16:22:02 -0500 (EST)
+	id 947C86B05C5; Wed, 16 Dec 2026 16:22:06 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id B069B6B05C2
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 16:22:02 -0500 (EST)
-Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 31B681C45B6
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 21:22:01 +0000 (UTC)
-X-FDA: 85551118842.07.29183E3
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 6DF976B05C3
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 16:22:06 -0500 (EST)
+Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id EBEDF1A05B9
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 21:22:05 +0000 (UTC)
+X-FDA: 85551119010.18.76383EE
 Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
-	by imf21.hostedemail.com (Postfix) with ESMTP id 828701C0012
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 21:21:59 +0000 (UTC)
-Authentication-Results: imf21.hostedemail.com;
-	dkim=pass header.d=igalia.com header.s=20170329 header.b=qnzoh+wR;
-	spf=pass (imf21.hostedemail.com: domain of andrealmeid@igalia.com designates 213.97.179.56 as permitted sender) smtp.mailfrom=andrealmeid@igalia.com;
-	dmarc=pass (policy=none) header.from=igalia.com
+	by imf05.hostedemail.com (Postfix) with ESMTP id 305B4100012
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 21:22:04 +0000 (UTC)
+Authentication-Results: imf05.hostedemail.com;
+	dkim=pass header.d=igalia.com header.s=20170329 header.b=NsS7d9p6;
+	dmarc=pass (policy=none) header.from=igalia.com;
+	spf=pass (imf05.hostedemail.com: domain of andrealmeid@igalia.com designates 213.97.179.56 as permitted sender) smtp.mailfrom=andrealmeid@igalia.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797456119;
-	b=Xlw2Tz5Z+LiRhzK+h5gLNFEt/PDIWR8VhrJ2BgvWcWD/oXp0cdGR5wOIf+EVXHPDjflsWu
-	AxL+KcKdLLrRp7evYMgW3DCfcNNO7n0fIfpDyGa57KyZeedhmsVIUiTuA2TYjjJp2izn4v
-	panGbvrjR9DDhRWpU4PIA8P/8uYtTPY=
+	t=1797456124;
+	b=dbrUHKfunL1YK9JIOJr7eG2+eoziW/DDAJQH3NsXLjZpDoNojOjv2mCDuQJPKwWwbjJAqU
+	majneWT+BpTW198BHABX4WOyjsk8k5QQ8ajAX0X9WBV13cljgBM6AWTWo7KX+AaX9CrWRs
+	E8YNKahrro49P5B10QSrhKm0XlbBGkg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797456119;
+	s=arc-20220608; t=1797456124;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=9LEesZi50IDEzIQLbR0/cELOsDDLZ3F8HJlEjpWHfIg=;
-	b=IBSELdWt7wupzQye7rKOSqLQjKOWbEzWRSvz4lJoQeB5yim2tnkwWNLuGmEffrzmiNERax
-	ZvBPS7Jgac+8yGKEFO0yFz0EEt4vTSkIDQy6qS/vMWB7oKH4w7ZytPuloWL60XAm+K+i6L
-	N4RKgIkParMXVfo6phE7OqPKIjzPNSY=
+	bh=USaRpFrZQ0+bNtg711RSPqOPeZYRXzl4jb710Kq/K5s=;
+	b=nFeVqYNR/WXL+FV0qQM4ZGq58FDqz0VaRfN4Eus1QgJKYjKZvs6axE6Wu1OCSLK1jzqCQZ
+	dhCqTJsN2bIFU1WUqQllF1gtn9sfXvD+zj4j40WkUcp7vbpwYLayO0R/E8MAdZJXE8GtAs
+	szNiM4kfEfyhVOVENUYNX0TzxeVRcVY=
 ARC-Authentication-Results: i=1;
-	imf21.hostedemail.com;
-	dkim=pass header.d=igalia.com header.s=20170329 header.b=qnzoh+wR;
-	spf=pass (imf21.hostedemail.com: domain of andrealmeid@igalia.com designates 213.97.179.56 as permitted sender) smtp.mailfrom=andrealmeid@igalia.com;
-	dmarc=pass (policy=none) header.from=igalia.com
+	imf05.hostedemail.com;
+	dkim=pass header.d=igalia.com header.s=20170329 header.b=NsS7d9p6;
+	dmarc=pass (policy=none) header.from=igalia.com;
+	spf=pass (imf05.hostedemail.com: domain of andrealmeid@igalia.com designates 213.97.179.56 as permitted sender) smtp.mailfrom=andrealmeid@igalia.com
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
 	s=20170329; h=Cc:To:Message-Id:Content-Transfer-Encoding:Content-Type:
 	MIME-Version:Subject:Date:From:From:Reply-To;
-	bh=9LEesZi50IDEzIQLbR0/cELOsDDLZ3F8HJlEjpWHfIg=; t=1797456119; x=2112816119; 
-	b=qnzoh+wR0SeYZ/5EZ7sqWw1N9RgJqzp0A61rNYkKCfSnQCIH77VJSHOXjJs+axhn91qdg7bv/Hu
-	Wrd1XbDWTm4N8YIaw+OVdKgqNR1h5Y4qG1apBmbdarb9rJCJytePZWJvVeEcIr2f1WfFV+CvwjNBx
-	Op91LT4eBaDJexG9MRu1sNMpK/IuvwqQKvZSXauw8VN95RbjvLsqMfnW/e72HGvV5eoL69u+ST9Sa
-	R2mqJEKan3K+letx1ljbWKMtV12bxPdDNtz3OkOc7Q7cIjzzwPQcOxcY1djHDYTiS5WK0qi5wg1FA
-	s2UlI46JxMIcje4UG//r3SfQbTE2luswe1Aw==;
+	bh=USaRpFrZQ0+bNtg711RSPqOPeZYRXzl4jb710Kq/K5s=; t=1797456123; x=2112816123; 
+	b=NsS7d9p6NW6wU9bGTzf6opa45q/bjkH8rXl+RTBe1BNwoCIh8H8xDksZAhXFVooqshXlPBOPpI8
+	JyNYE7qd0n34qq4NnrWooMUcJThrHCWc/io9nxJS3r3rztgGZuI8QajDIT8Ss2rGFxeiMYiCn3VUr
+	0fFmwm0KjMtgzABLv0NpCyYAOskFvbEHpSEZZhlyPoEj0/ZLt7wV4PcUYTtmPrw20FofBd0hBPh++
+	lxBwKsFR23qXMegsFmWZWMmeH1YlOlamICK7QOlzbtjnjgiltMwHQM8lWlz/JgS72DdFJC/TSGiVd
+	mKmwj2shTC2vX7ffVHmW6oX6AnEPHOOuqM1A==;
 Received: from [191.19.134.178] (helo=[192.168.15.100])
 	by fanzine2.igalia.com with esmtpsa 
 	(Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
 	(envelope-from <andrealmeid@igalia.com>)
-	id 1xdwRg-000000071VG-3bHR;
-	Wed, 16 Dec 2026 22:21:57 +0100
+	id 1xdwRl-000000071VG-2GVJ;
+	Wed, 16 Dec 2026 22:22:01 +0100
 From: =?utf-8?q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>
-Date: Wed, 16 Dec 2026 18:21:17 -0300
-Subject: [PATCH v10 8/9] selftests: prctl: Add test for long thread names
+Date: Wed, 16 Dec 2026 18:21:18 -0300
+Subject: [PATCH v10 9/9] selftests: bpf: Adapt test for new command name
+ length
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261216-tonyk-long_name-v10-8-84c6c6e7172c@igalia.com>
+Message-Id: <20261216-tonyk-long_name-v10-9-84c6c6e7172c@igalia.com>
 References: <20261216-tonyk-long_name-v10-0-84c6c6e7172c@igalia.com>
 In-Reply-To: <20261216-tonyk-long_name-v10-0-84c6c6e7172c@igalia.com>
 To: Peter Zijlstra <peterz@infradead.org>, 
@@ -85,18 +86,18 @@ Cc: linux-kernel@vger.kernel.org, kernel-dev@igalia.com, linux-mm@kvack.org,
  linux-api@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
  =?utf-8?q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>
 X-Mailer: b4 0.15.2
-X-Rspam-User:
-X-Rspamd-Queue-Id: 828701C0012
-X-Rspamd-Server: rspam03
-X-Stat-Signature: dq7taybjb8hbfgc5ahiqzf9zneay5rz7
+X-Stat-Signature: w156d5sg3aad5tkhw1w3e8g3nob6nfzw
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797456119-761047
-X-HE-Meta: U2FsdGVkX19l2yfvIWntH/G5AG0ejeAw/KH1X5EPk8SJjWsvCofoM4pYCouBz0ay5TF+nlEGC5jtjRXhbN51vp+jSBrZ+/lU7qCupN6SIsbJSTFKk9EyD2Dq5QClBESRzpruMcoeRW97QDSensjjAaVXRb23NTAkuRJi1n5qkpLMrzXzGsU9jc0oLTvTVM8PZCHcjMeSG0fwNWw2qCgCQnEkyyV4aTm10YTUefu+1L9pKIR5vub2NhaywIVwMGhAiabf3v1EoGsuQcKDHswCh2h7IHdHfGT7ojcR9vn+Sl4A6Un0cOmGPLXQBMHGRWtZp6z0Exk9QIhPsxCGL8vFswOeZUH2i72s3/+4NYyflZs+OLCygAo+8iaiih/k5o5q/Jg19rGy5Y1LdIbOoVyn2QVVRH749LLtBqXIGgtBFAfnQqHampYMOeCPjakNLAQstN0cL/m2gKlPQyi+O++CDjQgDsEONjFtgeUJ2mwZKKKukmtjDBv2y7TA1ro9tExoPjPNFkoN3bNSkhUewreiDjDp4XKilBA1AnXb76Is7bP0/q3Eag0D+wvfbqqb7paHEDC5tb1OLgrNoU6fOJL0KTwRACV3DT/zmN8EzJK7MssqXa9YXxlhVzpEzFvcwkYiSZjO8Lp8mt6BlLkIj8bs6RxB6MFZrCSzQdI66SpmlP2mYSJaW6QWYJvPXkAcXDGBWbyMgEZojMUBn7de9QJZJ/9fun0wHlYr9K7mvVcTx6E0Ri4m14NdlBzEEF8bHU2oah8tJIcr81rQXhAZ2gm2oVzE2AfzvQ91KoRt6DhxC7x5MW/JrwpPWfOQrk1V0OhIIzcs7J8fji18ub53RTDgryjTZKfTL13xkgKHsNPxXruP+D3mhXgI3fuK9z26Fa7LUo01HIcXwJ9P87HbKSj4zxEK+tyUnlPq9qiu3nDkdbAbzDBmsLereGjt8icBzruviugYCi482a5hbutM1kN
- EGEYFGvf
- rBGZARnpQG029VA5sTsqMYwZLSmIWkkR1krtxn7ufaJpJ5KDcYzqb3H8tQI46VViysoWtodgXsQb3aO4lhOQaLjEIJdSCON0KWnZujVwY1t2tXeqh4nG/S7OYsRIcLMKLlnLRIutlIuxqKRg8ZogkYpgH2IgOod8EPH2l3BaQUFZKgPppEbXZZnAcYyQLiyY1tPOXaBlR8HOn6uEb+NThxilzWbPW0PBTSmeboGvGY/u1L2AQL65myMcJWIhJtW8oVq8lzSwDEpAh3CB4wT0NaWzIESy/dWz4Jm9P5k9k+xBjITwo7Tdw0rHydThS8gI4NTDL9flg8MYI3kHPrxTF8a7p70/oMoefpggVzPbg05Ejx2Z6FPrprpUr7deHvdNlpvJRdk7iDLZUIv12jczY/5HTAsHjjYCWqnPpzCr97XQUnR6FLHteu2YOaLAM2NFpNmTTJGgIzFar0xBqiDxje7hLDc/CE2+GErr0QkImPK2YbE8urYYh961GbV5XMclp68cfuJVL2GHqg25tX5OjapRSfosiQgvtplhcc4ey6VkVVs85vewdPu24Gw==
+X-Rspam-User:
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 305B4100012
+X-HE-Tag: 1797456124-91285
+X-HE-Meta: U2FsdGVkX19IJ6PoHU8OcgarrLOYD8g0NISa4sT3uI7YTJbhWawXOsbj6NpREbu7ZeGdfvLam01JCTnbT4olvxT1/o60O6cgguVCQuY+Wlel9ih6/JJCsP+NSwvzXYihrpDlA/4kXc+qrDEsMPBLZnaFaRqWk51OTWNVOx3fxi1xhh0iBcPYnxh8r7MT6TmnWPxpdJXc99VXLuejRgYiPD+znKzx6NpgT6T2HRRBvWYtvkqULkUNuKIJXJJ38ITTdGu7BE0UFCLtlpC2iG4ZHbG3iMJGjNvhr0tvlu9CAZpIIHNALAFUK8wXsFXmc9tp7BtZABi0i/yQpQQc7wDhIsWFhXJTN6C14MNCmGzrOJp35w920HFGuBEzkogo5gppqziofUBsZs3KWLgRUDKyRcC9MDH/rDd7jPOYn5cGGbND0mkV3Dtew+4GKkquODlLAXDeb+4WVy3nJ5QyNyAuireUxDHA5L558myP4m7PUs5VL0IAvcjrGkFkvn3AXkdJYVEwA5Io/n0W9r3Hdv6uYlacs5k8Eojg4GyYynG6ga0nh26m8mU5r/Dac2c8EARhaw84y49Tq4POYDHahVysorU7zEtSd+sXTiIWOupsgenTsawfPU5SrnK2Xrb73zgNddb4QDW8UkbY9qYyEQl7LdrYMDLXzrRo8xrQxEOaGImA/hzRVSyQflnk23LCnm40w8IpUqt71NamhGmuiikDWEfOcLkcSpHNG1q/b3SyEs84uHRLcJ6pD84Pv0XoXvRFI4RBZKYfPIGmKRfN9WES0XJMrwRVhE0/Fb4dJy8motu8AY2sbIB5K1XG5FpOUw+TcXfZPnRjz20MycXTpwDRPBoXi4HcKWs48ouXmYe56Srub32inlX9dKPxOnYl2QwLQysIrNoTgvSIWDZwi61PD/Zb2ARaPv1wtZ9vKLjiPuQlbYLoKaxNUNT/4l7zdyd5FokxLIDUKtwMnSKmtg+
+ 3T/Igum9
+ Vh1s2vsJcZjcQR0ky+BmKurWAl1GbyPREEMaLQQ/o2/bPKQN86+OSSU2ymO5Mp90i7wEXH7Ew7YhFK+lMAet0xtm/LrECBuys2MX8agybi6iWCChEQJxjcNvkUXheuj15QNCxjYfKBNlrjE4xmJGOkaQH8D2WLSdQIb8ICn5ONQ6hcm25DC5Xjx+maWAiIsR+iiINVgfZheq/bdpUzZ4s0vKEMQ65uIoo+KRnuw0QhHgmqRTyd9lsHc/ykE5eB81YGL1elxbrsfXLlENjOrRrC5O97ZWBaW+Ecq3ZfZtNH2cUlxtllmz6XoGNOkpSC9u5A66Yw8U3sbJ3xSqHU0SWOwSMkwOrbhwzRS/EGslQnrL7Mv72IBAypC2kit90YixpV8gXs1XeSxMg+LwMyGbNk0IEU8/0D/c5gzNHjMsfCq9Jkcugf7LEvb9oTaJhCuAer6puE82al+CTxqaAkaM1OuHHu+L6t788MnbfQJF8KN7vT2IM1N/CXxGChUZIBDT4jz4ptyRpLQlF6q4N3gN6F8D8kAkK5p9QWLuA70/d7zSu8MBpZ58vH/FsjpHnQ+ncO8WoFY14YKRiOEMZVfzMy6h3uyumXoTdJp0PeI4+0RNAxdjLwp6/rkFaFvylnhpiHp46
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -105,153 +106,69 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add tests for the new interface to set and get long thread names. The
-kernel should accept the LONG_NAME and returning it accordingly. For the
-old PR_GET_NAME interface, the kernel should truncate the name up to 16
-chars. /proc/<task>/comm should return the same string ad PR_GET_NAME.
+Growing task_struct::comm to 64 bytes in vmlinux BTF breaks bpf selftests,
+specially the ones that tries to make out of bounds access:
+
+- task_access_comm1: a 17-byte read of task->comm is now in bounds
+- task_access_comm2: a 16-byte read at task->comm + 1 is now in
+  bounds
+- kernel_btf_array_out_of_bounds: a variable-offset access in [0, 31]
+  is now in bounds
+
+Add TASK_COMM_EXT_LEN to the bound limits to make the tests accessing out
+of bounds memory again.
 
 Signed-off-by: André Almeida <andrealmeid@igalia.com>
 ---
-Changes in v5:
- - fix check_is_name_correct() return logic
----
- tools/testing/selftests/prctl/set-process-name.c | 94 +++++++++++++++++++++++-
- 1 file changed, 91 insertions(+), 3 deletions(-)
+ tools/testing/selftests/bpf/progs/task_kfunc_failure.c        | 4 ++--
+ tools/testing/selftests/bpf/progs/verifier_btf_array_access.c | 5 +++--
+ 2 files changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/tools/testing/selftests/prctl/set-process-name.c b/tools/testing/selftests/prctl/set-process-name.c
-index 843500051b13..e97cbaddde1a 100644
---- a/tools/testing/selftests/prctl/set-process-name.c
-+++ b/tools/testing/selftests/prctl/set-process-name.c
-@@ -9,9 +9,17 @@
- 
- #include "kselftest_harness.h"
- 
-+#ifndef PR_SET_EXT_NAME
-+# define PR_SET_EXT_NAME 17
-+# define PR_GET_EXT_NAME 18
-+#endif
-+
- #define CHANGE_NAME "changename"
-+#define LONG_NAME	"change_to_very_long_extended_name"
-+#define LONG_NAME_CAP	"change_to_very_"
- #define EMPTY_NAME ""
- #define TASK_COMM_LEN 16
-+#define TASK_COMM_EXT_LEN 64
- #define MAX_PATH_LEN 50
- 
- int set_name(char *name)
-@@ -25,6 +33,20 @@ int set_name(char *name)
- 	return res;
- }
- 
-+int set_ext_name(char *name)
-+{
-+	int res;
-+
-+	res = prctl(PR_SET_EXT_NAME, name, NULL, NULL, NULL);
-+
-+	if (res < 0)
-+		return -errno;
-+	return res;
-+}
-+
-+/*
-+ * Return 0 if strings match
-+ */
- int check_is_name_correct(char *check_name)
+diff --git a/tools/testing/selftests/bpf/progs/task_kfunc_failure.c b/tools/testing/selftests/bpf/progs/task_kfunc_failure.c
+index 12c8ac6099ca..992d0cf86249 100644
+--- a/tools/testing/selftests/bpf/progs/task_kfunc_failure.c
++++ b/tools/testing/selftests/bpf/progs/task_kfunc_failure.c
+@@ -320,7 +320,7 @@ SEC("tp_btf/task_newtask")
+ __failure __msg("access beyond the end of member comm")
+ int BPF_PROG(task_access_comm1, struct task_struct *task, u64 clone_flags)
  {
- 	char name[TASK_COMM_LEN];
-@@ -35,7 +57,23 @@ int check_is_name_correct(char *check_name)
- 	if (res < 0)
- 		return -errno;
- 
--	return !strcmp(name, check_name);
-+	return strcmp(name, check_name);
-+}
-+
-+/*
-+ * Return 0 if strings match
-+ */
-+int check_is_ext_name_correct(char *check_name)
-+{
-+	char name[TASK_COMM_EXT_LEN];
-+	int res;
-+
-+	res = prctl(PR_GET_EXT_NAME, name, NULL, NULL, NULL);
-+
-+	if (res < 0)
-+		return -errno;
-+
-+	return strcmp(name, check_name);
+-	bpf_strncmp(task->comm, 17, "foo");
++	bpf_strncmp(task->comm, TASK_COMM_EXT_LEN + 1, "foo");
+ 	return 0;
  }
  
- int check_null_pointer(char *check_name)
-@@ -56,8 +94,8 @@ int check_name(void)
- 	pid = getpid();
- 	FILE *fptr = NULL;
- 	char path[MAX_PATH_LEN] = {};
--	char name[TASK_COMM_LEN] = {};
--	char output[TASK_COMM_LEN] = {};
-+	char name[TASK_COMM_EXT_LEN] = {};
-+	char output[TASK_COMM_EXT_LEN] = {};
- 	int j;
- 
- 	j = snprintf(path, MAX_PATH_LEN, "/proc/self/task/%d/comm", pid);
-@@ -91,4 +129,54 @@ TEST(rename_process) {
- 	EXPECT_FALSE(check_name());
+@@ -328,7 +328,7 @@ SEC("tp_btf/task_newtask")
+ __failure __msg("access beyond the end of member comm")
+ int BPF_PROG(task_access_comm2, struct task_struct *task, u64 clone_flags)
+ {
+-	bpf_strncmp(task->comm + 1, 16, "foo");
++	bpf_strncmp(task->comm + 1, TASK_COMM_EXT_LEN, "foo");
+ 	return 0;
  }
  
-+TEST(ext_process_name) {
-+	char longer_name[TASK_COMM_EXT_LEN + 8];
-+	char longer_name_cap[TASK_COMM_EXT_LEN];
-+	int res;
-+
-+	/* Probe for support; skip if the kernel lacks PR_SET_EXT_NAME */
-+	res = set_ext_name(LONG_NAME);
-+	if (res == -EINVAL)
-+		SKIP(return, "PR_SET_EXT_NAME not supported by this kernel");
-+	EXPECT_GE(res, 0);
-+
-+	EXPECT_FALSE(check_is_ext_name_correct(LONG_NAME));
-+	EXPECT_FALSE(check_is_name_correct(LONG_NAME_CAP));
-+	EXPECT_FALSE(check_name());
-+
-+	/* PR_SET_NAME truncates to TASK_COMM_LEN and clears the tail */
-+	EXPECT_GE(set_name(CHANGE_NAME), 0);
-+	EXPECT_FALSE(check_is_ext_name_correct(CHANGE_NAME));
-+
-+	/* Names longer than TASK_COMM_EXT_LEN - 1 are truncated */
-+	memset(longer_name, 'a', sizeof(longer_name) - 1);
-+	longer_name[sizeof(longer_name) - 1] = '\0';
-+	memcpy(longer_name_cap, longer_name, TASK_COMM_EXT_LEN - 1);
-+	longer_name_cap[TASK_COMM_EXT_LEN - 1] = '\0';
-+
-+	EXPECT_GE(set_ext_name(longer_name), 0);
-+	EXPECT_FALSE(check_is_ext_name_correct(longer_name_cap));
-+
-+	/* Reserved arguments must be zero */
-+	res = prctl(PR_SET_EXT_NAME, LONG_NAME, 1, NULL, NULL);
-+	EXPECT_EQ(res, -1);
-+	EXPECT_EQ(errno, EINVAL);
-+
-+	res = prctl(PR_GET_EXT_NAME, longer_name_cap, 1, NULL, NULL);
-+	EXPECT_EQ(res, -1);
-+	EXPECT_EQ(errno, EINVAL);
-+
-+	/* NULL pointers fault */
-+	res = prctl(PR_SET_EXT_NAME, NULL, NULL, NULL, NULL);
-+	EXPECT_EQ(res, -1);
-+	EXPECT_EQ(errno, EFAULT);
-+
-+	res = prctl(PR_GET_EXT_NAME, NULL, NULL, NULL, NULL);
-+	EXPECT_EQ(res, -1);
-+	EXPECT_EQ(errno, EFAULT);
-+
-+	/* leave a short name behind for subsequent tests */
-+	EXPECT_GE(set_name(CHANGE_NAME), 0);
-+}
-+
- TEST_HARNESS_MAIN
+diff --git a/tools/testing/selftests/bpf/progs/verifier_btf_array_access.c b/tools/testing/selftests/bpf/progs/verifier_btf_array_access.c
+index 9dc2c9a5f8b7..af7b08dec824 100644
+--- a/tools/testing/selftests/bpf/progs/verifier_btf_array_access.c
++++ b/tools/testing/selftests/bpf/progs/verifier_btf_array_access.c
+@@ -348,7 +348,7 @@ int kernel_btf_array_in_bounds(void *ctx)
+ 	return val;
+ }
+ 
+-/* task->comm[i], i in [0, 31]: max offset runs past comm. */
++/* task->comm[i], i in [64, 127]: min offset runs past comm. */
+ SEC("syscall")
+ __failure
+ __msg("invalid variable offset access into struct task_struct")
+@@ -363,7 +363,8 @@ int kernel_btf_array_out_of_bounds(void *ctx)
+ 	r1 = %[task];						\
+ 	r1 += %[off];						\
+ 	r2 = %[i];						\
+-	r2 &= 31;						\
++	r2 &= 63;						\
++	r2 += 64;						\
+ 	r1 += r2;						\
+ 	%[val] = *(u8 *)(r1 + 0);				\
+ "	: [val] "=r"(val)
 
 -- 
 2.56.1
