@@ -1,82 +1,82 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B5F81606A32F
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 10:15:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1E4A5606A31F
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 10:15:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=t3JCl+2a
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=rEk8m2Zy
 Received: by kanga.kvack.org (Postfix)
-	id 9334D6B00EF; Wed, 16 Dec 2026 05:15:14 -0500 (EST)
+	id EDA176B05BD; Wed, 16 Dec 2026 05:15:50 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 8E48C6B05B1; Wed, 16 Dec 2026 05:15:14 -0500 (EST)
+	id EB1EB6B05C8; Wed, 16 Dec 2026 05:15:50 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 7FA4F6B05BC; Wed, 16 Dec 2026 05:15:14 -0500 (EST)
+	id DC8AA6B05CC; Wed, 16 Dec 2026 05:15:50 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 56DDF6B00EF
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 05:15:14 -0500 (EST)
-Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id D18C5C093F
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 10:15:13 +0000 (UTC)
-X-FDA: 85549438506.08.201A6D7
-Received: from pdx-out-010.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-010.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.12.53.23])
-	by imf25.hostedemail.com (Postfix) with ESMTP id A1590A000E
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 10:15:11 +0000 (UTC)
-Authentication-Results: imf25.hostedemail.com;
-	dkim=pass header.d=amazon.com header.s=amazoncorp2 header.b=t3JCl+2a;
-	dmarc=pass (policy=quarantine) header.from=amazon.com;
-	spf=pass (imf25.hostedemail.com: domain of "prvs=8037e1a14=graf@amazon.de" designates 52.12.53.23 as permitted sender) smtp.mailfrom="prvs=8037e1a14=graf@amazon.de"
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id A76306B05BD
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 05:15:50 -0500 (EST)
+Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 813B41A0E9C
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 10:15:49 +0000 (UTC)
+X-FDA: 85549440018.01.4037D7B
+Received: from pdx-out-008.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-008.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.42.203.116])
+	by imf17.hostedemail.com (Postfix) with ESMTP id 1266240014
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 10:15:46 +0000 (UTC)
+Authentication-Results: imf17.hostedemail.com;
+	dkim=pass header.d=amazon.com header.s=amazoncorp2 header.b=rEk8m2Zy;
+	spf=pass (imf17.hostedemail.com: domain of "prvs=8037e1a14=graf@amazon.de" designates 52.42.203.116 as permitted sender) smtp.mailfrom="prvs=8037e1a14=graf@amazon.de";
+	dmarc=pass (policy=quarantine) header.from=amazon.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797416111;
-	b=ZQtLp/CgMMWehI2/RLfV3WDEdKolLvV8jEay5AMPuO15yx4rjVjSwsZkrKAxheWf+MUJLE
-	TIq7ur6SvWiEyQUasofeb0Ep5JmIF9RXLDKo6ZCeolxac5uuSXmXMtT/BhwiCHi1QArm28
-	U7RfnUajvmIEQieDIYojYFcCorRQMxM=
+	t=1797416147;
+	b=tyHy7Wb+/XRg6uV74y9MYzeIi6OhVpey3JVstSmKrYeyakxg8Ckox3rZzW3whAr6+uB6h2
+	2ZodTIoepbrZew1xChE7GXOnfqRrWBgNsYkVRDYXf3odOZq8PBH6WCaRbKl4oB/4oEOFhd
+	tza96GFBubM+ezstgDBKcsfOtCfVzVA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797416111;
+	s=arc-20220608; t=1797416147;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=n1FE8uj1pRzWsHi6p9mvvsWYsNypNR2CkuuUIgyXVbE=;
-	b=tythNaf1+cpImhdz7Jss7hPYFukss0O3ohCpQQsoOizYt2Jd2yjs43J19jcdXV/+ZiFHtq
-	HnwoPUrDqwvG3e6nA7PrZOUWn8kgDtCpe/818iWwNvFkZlb4qwizs2AM0FT1fdExfd7l3b
-	GSz6pyy4fJOhQNnfk6WHoKAKD7oAMR4=
+	bh=79TjJuNXSQVotq41ed3oYfHi1MYWbKe6f41J2iffid4=;
+	b=wwjYHqWlnuOvh081a44iVrvxamphgmhvCTXfA+onGEsYeoIGpSeRo2ny4X0RTQuf5LA1yf
+	kqYBQMKXen/Lse6QD6k2c4dLa2afxTNuIkH6VZe24KD5RT1KbgSTSxGMNcZUNoYm6f1cOx
+	nABjwcMc2U7Wj7RiGWNSOcsOSJST+YU=
 ARC-Authentication-Results: i=1;
-	imf25.hostedemail.com;
-	dkim=pass header.d=amazon.com header.s=amazoncorp2 header.b=t3JCl+2a;
-	dmarc=pass (policy=quarantine) header.from=amazon.com;
-	spf=pass (imf25.hostedemail.com: domain of "prvs=8037e1a14=graf@amazon.de" designates 52.12.53.23 as permitted sender) smtp.mailfrom="prvs=8037e1a14=graf@amazon.de"
+	imf17.hostedemail.com;
+	dkim=pass header.d=amazon.com header.s=amazoncorp2 header.b=rEk8m2Zy;
+	spf=pass (imf17.hostedemail.com: domain of "prvs=8037e1a14=graf@amazon.de" designates 52.42.203.116 as permitted sender) smtp.mailfrom="prvs=8037e1a14=graf@amazon.de";
+	dmarc=pass (policy=quarantine) header.from=amazon.com
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1797416111; x=1828952111;
+  t=1797416147; x=1828952147;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=n1FE8uj1pRzWsHi6p9mvvsWYsNypNR2CkuuUIgyXVbE=;
-  b=t3JCl+2a31YmmFbTwWSV7QSDNEs7RSAhM9lLziCyj/Q8/5nq4j1BKSEa
-   qgbbU6OMhK+LNIomYOfkGUMoJ3MXw/zp8YMoG3pbSxXjRTbDDtWW2QKI7
-   R28iLUNt8nduiPOIk8fBm35Aq8Yo9fi8HDHDgmS8PfP4SQh0BR0vGVWkC
-   bIM3BoKlfGswnxjd52M5WchbWaqnsVMybwC0raMJhOMOGQYjKC+uNqo+s
-   rvFuF6jBjPp6BknQKwD+O779b+PxBDi4MR1+OIeq2E/dE27zZTobQBnpg
-   iE/HXkt171XmuDMLVkQ8lSej2QDplUxaeBE/EEPjuu0JLQjixS1GspyK2
-   g==;
-X-CSE-ConnectionGUID: pesgKBxhRdycP6xcYsOsgQ==
-X-CSE-MsgGUID: IXnfT+2uQp2QTTEIgYpEoQ==
+  bh=79TjJuNXSQVotq41ed3oYfHi1MYWbKe6f41J2iffid4=;
+  b=rEk8m2ZyVyHm5e3PCa7OM4Iw5Sl91wdN7S3EXrUDs90OiWGj5isE1bsn
+   IKh1VfF1fgsugt+xJWMITgoyZw6Wk7cW6y/74Qev/coVcjN2vl4QUzpAI
+   vbu+/Rn/qsB0skam3NlxuEeYn2WSYe7CIbWTX52aH9x2FHjsUvqu9+T9D
+   74I6sUIfG26OKLwr8Ji0/5Cluy66WHVWtrxJV2wV1WSsHBiX5ydPc66I/
+   WsB9UzZ1k+F+dWG5NByD4JEwNd2gs4FEDMLm9mOngehKeTOZNX5QvyJAY
+   f+MYrwUMoS2fM3JTZTLU9NZyOAV+MhKKSc0txsZTFoYTsKZGo1nMr0Yhl
+   w==;
+X-CSE-ConnectionGUID: N4YyIG14SryM4Nw25Bxatg==
+X-CSE-MsgGUID: hfUgQjmrTV2N+5mtQvET8w==
 X-IronPort-AV: E=Sophos;i="6.29,106,1794873600"; 
-   d="scan'208";a="36967690"
-Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
-  by internal-pdx-out-010.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 10:15:10 +0000
-Received: from EX19MTAUWA001.ant.amazon.com [205.251.233.182:8557]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.8.157:2525] with esmtp (Farcaster)
- id 0b19c899-2733-4e92-8fbc-63e41730abd8; Wed, 16 Dec 2026 10:15:10 +0000 (UTC)
-X-Farcaster-Flow-ID: 0b19c899-2733-4e92-8fbc-63e41730abd8
+   d="scan'208";a="37165223"
+Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
+  by internal-pdx-out-008.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 10:15:45 +0000
+Received: from EX19MTAUWC001.ant.amazon.com [205.251.233.105:30820]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.26.220:2525] with esmtp (Farcaster)
+ id 948ab749-273e-470a-8dfb-9f864ae9f103; Wed, 16 Dec 2026 10:15:45 +0000 (UTC)
+X-Farcaster-Flow-ID: 948ab749-273e-470a-8dfb-9f864ae9f103
 Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWA001.ant.amazon.com (10.250.64.218) with Microsoft SMTP Server
+ EX19MTAUWC001.ant.amazon.com (10.250.64.174) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 16 Dec 2026 10:15:09 +0000
+ Wed, 16 Dec 2026 10:15:45 +0000
 Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
  EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 16 Dec 2026 10:15:06 +0000
+ Wed, 16 Dec 2026 10:15:41 +0000
 From: Alexander Graf <graf@amazon.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
 	<arnd@arndb.de>
@@ -91,9 +91,9 @@ CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
 	<david@kernel.org>, Mike Rapoport <rppt@kernel.org>, <diapop@amazon.com>,
 	<mancio@amazon.com>, <mknaust@amazon.com>, <nh-open-source@amazon.com>,
 	<kvm@vger.kernel.org>, <virtualization@lists.linux.dev>, <linux-mm@kvack.org>
-Subject: [PATCH v2 33/40] nitro_enclaves: Assert the layout of the ioctl argument structs
-Date: Wed, 16 Dec 2026 09:55:09 +0000
-Message-ID: <7a2b5c61b04a01b5c4a744b636cb05579c0e5fcb.1797067768.git.graf@amazon.com>
+Subject: [PATCH v2 34/40] nitro_enclaves: Pass on the Nitro Sandbox launch flags
+Date: Wed, 16 Dec 2026 09:55:10 +0000
+Message-ID: <fbbbf4a661bd778b84c5c07062a6af9b5f1d55bd.1797067768.git.graf@amazon.com>
 X-Mailer: git-send-email 2.47.1
 In-Reply-To: <cover.1797062402.git.graf@amazon.com>
 References: <cover.1797062402.git.graf@amazon.com>
@@ -101,21 +101,21 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWA001.ant.amazon.com (10.13.139.88) To
+X-ClientProxiedBy: EX19D031UWC001.ant.amazon.com (10.13.139.241) To
  EX19D001UWA001.ant.amazon.com (10.13.138.214)
-X-Stat-Signature: gh9b89599bpi1mry3hoscmrz9pjwztpt
+X-Stat-Signature: h1kyg739sgpka9n7zqxs1uir1n85b8wt
+X-Rspam-User:
+X-Rspamd-Queue-Id: 1266240014
+X-Rspamd-Server: rspam09
 X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: A1590A000E
-X-HE-Tag: 1797416111-779006
-X-HE-Meta: U2FsdGVkX18QElUswgak5i3dlkASKIAhT7e2m+BMsR0afVUC14pO3gInawb9EPDCUVF16xdOfgGoO5Ml8uvtaYhtFsnoe/8lSOqiyksd+FhGcEw+JJk5ajSNtAEBREuHfkYEwcEcJw4SEyxzRb2CklristRXAW2S/ZkOGIYQE0bQaX3GkCfsqlsyDOHUm6pkG/nZnFySV3IrVbLJv6pF0BT6ngcZceZstY23RkV0b4tNyf0A3Ko+ZyjI1RtKE5PhQAsvkfcmLuaHdaeZY7f1aEwMN/Naf5Rltx02+v1+mF5XagTqChcZVfKLP20OLLgDeSDPzfE2lNOwZSRdWWW+v2XXz29xjEFtQj0l0x4T+Pz9O2dqV0guc9EkZ6RGiVYlCuDGmebdx2tPS/ZQu+lDjq1lcnLrusMnhLd9WLs7wlif+AW8UH2t01/kyr7GqJhOF2leIWHMJoaunxaa/XiWiNCsIg35/AEgqU0yLFqZnfPEdSX1/Cr8F60EJbCbuNy9huA2FGCX+80lVfWhua5qJEp30fkFhnPEWXqZ0Z6AYFAeKSORdIap9MpFkKnHtX6f+MWzIhKazijOtH2SlNZ/f5qbmzbmqa6ZIuX7NYYZSNhZqb4HMIZkUXuQyjv8Gntwe6rsur4qHuGKnCtL8ea+zCIqUF8ACXuQqlUzzS244n6tkzHuYVg3tuMmF3SMe6wiOw2EBXo2jJQ15FkJUVQ5+uy2qe0HZEPtMTmCC/Hv6IMtXVYAbd+F+/X8Z18XiNN9eQXSQM6TMvAcXCgTMOKQ0zMD2cG6o4K6FZg2CO45pmdX3SHrJG69Pc8Nl52+oLNrEogWTvJTDuyP6St3FW/RogLLFyLGCJDjZ91F0fbyEO9frrKfXVUa/O+YOp0L7Xl4auRTINlaC2cimPS45Qxo11uRDe958f6AcULFQKgiZUnzauelZW+Hre7Cxfbjn90HtnNvkCVLLxwax5U1aQG
- tUO1vAu6
- SFu7MXoZoaaDvBgHOjvhb86j0AphSkLBXtWcesscthwWq4kk6YRQyTj1aEVJp/Q73jkLwsC4uZibamIXfx48/FkFgjnTPpfmadvEmvELaIfC0NTSfTbVeyCMNwuIoVmRbSq2XqARikj4llV5SQy7HDuGie75xl6OvyntBLZfsWJCsC+sPaUZbnC4AXnhsmkIhrx6kkoN8zidf+KyV3SvH573h7z2gA3j4qbrsZH8CWT+v9OcERhU3V7R+9AZBVyiWJ7YA7o9qE8a+4whAzuNSWj/97yp2zBO0aXVMX+3h6xYDZp6SObMUeHoqeMPDKzjeOJcm8qwlXWx9r8UBSMxTUyGETNT9NvX/Qy1ChTwLZgZe4HLtx4QoeyAUYoxhOfhI5UFiJsdgZi32lPT5scXSfhk5L0KkgkY6LERFEyNIRSWSDEVUQaMTfC+VgZaLQSS9uGADGfVAdnLFaIUqDh63pWgbvi0c1/oGzK7hS/C2xFKUosc0FRGXke7vDtLi5WDzzFdC3yVxj7uA8ZlbHRw/6srmBdLBQQcZOZdk0Ksb4hG6BV2QNl9nqFGSMp7WDtzX+tupQ3tA2n/PbhdHIQgW5eHEmsR6FQ//j/3Sbqo7OhPr0Sl/ER62oCWzZMZe+NQJaY/BU4e8wWShn2cWVm9jNQlCHPTyLGJxuu8Hmg2Lo5h9v+7MdPnWYYf4YzLAd0R2GpZ5nAV0TVvpTxyEy49W/A6TrqpFQrKow5RZPxQ3dj592pvUAS0nhtsQ2yCvAxGp/8CKGMjlxgP5/BQfn535PusH0EWjsxus+vMOFhC3A+lFtChgEUAYbetzov9+YdWVhbYy5XlwD4O7Htmp053qhuI6RsSkMM/JZPvkuh30OtcgREQ0Y79L7lJaWTWJUfejBkl6U2jUWS42Bg6VPG+OX2elDvLqpXtk/OBQSctZLSJHte0=
+X-HE-Tag: 1797416146-435866
+X-HE-Meta: U2FsdGVkX18h35CT8kBuqU/MvoxWGFe1pCQ247ep8D0O6Y5x/aK6CFt18vBbAGjp/1x1v3wun5JKjwxAvCVxWHQXL+rMNS2kheFc8TTu6sqOk56BnCzjAziNrHnt9He4DOuITqyXjcAzb4SGps4FBNhp2WSjmYREUf0EPXDmuhbWfCTRyBspIcrk3JgqsbeARmfy/dOT4PPxrveIm7lCOZnvVBPDove/hQAVmse6Htm99GrXxxTIE54i+mCOr46Lr9JUCDYnoT9sv4du8EBFZ7JOCpzUMq1U+Elza5EwoNinjLAcorTltBaZ+UjedzcyBm6TTg6ia446QGaeGoIxCv73iT+5JLZAXawg3+1OpgLH7ZEb9Va+zo9knFl9m3b3bSUiL0aTlCEppMRZ7hjEs0+CU3niifrjdNKCNnm3F3MYLvBezXtkm4UxU78FuqrthY2MJyK6SiflWHhcj+0t70yMtA6Q/94DpKMmwLtCMNMlJ25Ofd50/BD3WmlLm8TxRNtfvPDgukEzABKL2Wg5foxOZZ2sp3+Lurh341hF+xDv1sfDTr1MOMDn+Q/7kmmrIBBygsmWVufMcbt+nK4ZoUWdOZuCwwEFcOLk7URmJmtHC97WjMmq9bCl+4hCvg/eIEzfLnB7dqH8Sf8x6hAyDk8Qyh8C8Qc5nu9ry1WdJR1tH7AdebAryRZWppkAx1TM4h2xZ5PQhZzHel8whncinDFHZEMnSKuuNt4YLxnYyU7L6NNTd7hkCu7Q0j7U86V/6zZwdF/NiwEcjVFZjL5OeOxsNM4jRsNvRI4DF+O6TlBywXI/j/rieZojU5XFKbGTR/uevPCJADZ+ZgUGFvqt7usaTlHnDBoWa4s1Zfc2oWvcdd3EAPbkrEH4zQGHgn/6MRU9Nb14tx5uFKMYb+vVzKS9iYkeFIqczuDZJ+g34eWEy+xz7sZKPanINzxNow43fp63XO7S4BxMG3qOGDJ
+ RvwAK9GD
+ ip/HGVIusEOLJoOa+Tf3Vy+T7ONZXJb9cjQh1r4vmmzywunG0mg/+l+/cQ06Jh5KXgpko8An4gTJDl7BvV57Yw9rPP5IqOnToWgqLxyBe0Lm954thKEiTighiZDX4j2RhOjtQUhKEQOC/vPB01bidTk41BiNSb1yux5vF9o5mfbE+fD1O831eaQ4+4y2ovlgSJcw5CHze1Okfmg3nspF6LcUArvelXN1tKiUciCfQ3Yc8NH8vjFmCq431y8tvUTMFsL9iglpBpnTi7SlyntiMiI8zcKJvdPPX2ETt2wi16sASyBqdYaR01Itw2/q+TEGD9WD4swFyXacC2kLoo85Jo+tVnMFTRZW6Zd9lCWY4/GKkaVDOtzmkrJ/HjdRXrtpK9cp9SaodW2eGKb1g3uK3BH2CgV9RvC3g3sHmjPg4bcNsv3GbAp/M8lb88YW7FKGPpVcJrOAvT3q52PypxGUgZOocvPU5a+AzCuSiJb4A4zePBtgZmD15PGyFIWkwyD8+lciiTwFff2D2jVIeMZbzNs4kl7Aa4yvfJu2eTmyqZcWYA74FIJJ38WXs84hWN428M+ViD88QQRLFZvJm7OWKJlLGgYiCfF95RjFPD1hExocEEM6NRy/0AdPKmbFeAn4iOF9Tck/brsWZjiuQZt8TzQxI0lGCymIYta7Oah23z0IZaa690kndTEf3tVcMxbivSq6O/NNP0MaB9W3DNlzBqI8U8FcrGWRHrxIhi8eTE7DKD/sPEvTBsVmd2+AZwpPTI5Gb0quzqVNnnw2X0ttjLHyQMS9X/3HpEdKP3lUiQNHZqrEZDBmf7+IAASpN8kpc8Ryv0k9JcVSSppWmjDTZFcXQ9DJUIJidSjjai7YKSfvK8ZU=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -124,105 +124,106 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The structs the ioctls carry are the interface user space compiles
-against, and a member that changes width or place breaks every caller
-built before the change. Two members of the same width swapped for each
-other leave sizeof alone, so a size check does not see it.
+Nitro Sandboxes support multiple flags to enable or disable particular
+bits of functionality. These bits are typically in sync with the EIF file
+and need to get set already on slot creation, not only when we start the
+sandbox.
 
-Assert the size of every struct in the uapi header along with the offset
-of every one of its members. A transposition now stops the build at the
-line that encodes the old layout.
+Add definitions for the first batch of launch flags and make sure user
+space can only set known flags:
+
+NE_ENCLAVE_PCIE_VSOCK_MODE - Parent may add one single vsock device
+NE_ENCLAVE_PCIE_VIRTIO_MODE - Parent may add (almost) any virtio device
+NE_ENCLAVE_PCIE_NUMA_MODE - Slot may span multiple NUMA nodes
 
 Signed-off-by: Alexander Graf <graf@amazon.com>
 ---
- drivers/virt/nitro_enclaves/ne_misc_dev.c | 74 +++++++++++++++++++++++
- 1 file changed, 74 insertions(+)
+ drivers/virt/nitro_enclaves/ne_misc_dev.c |  2 +-
+ drivers/virt/nitro_enclaves/ne_misc_dev.h |  8 +++++
+ include/uapi/linux/nitro_enclaves.h       | 38 +++++++++++++++++++++++
+ 3 files changed, 47 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.c b/drivers/virt/nitro_enclaves/ne_misc_dev.c
-index 03286cc49551e..e62c696afac55 100644
+index e62c696afac55..1b06d8a6097dc 100644
 --- a/drivers/virt/nitro_enclaves/ne_misc_dev.c
 +++ b/drivers/virt/nitro_enclaves/ne_misc_dev.c
-@@ -82,6 +82,80 @@
-  */
- static_assert(NE_NUMA_ANY == NUMA_NO_NODE);
+@@ -3550,7 +3550,7 @@ static int ne_create_vm_ioctl(struct ne_pci_dev *ne_pci_dev, u64 flags,
+ 	int rc = -EINVAL;
+ 	struct slot_alloc_req slot_alloc_req = {};
+ 
+-	if (flags & ~(u64)NE_ENCLAVE_PCIE_MODE) {
++	if (flags & ~(u64)NE_ENCLAVE_FLAG_VALID_MASK) {
+ 		dev_err_ratelimited(ne_misc_dev.this_device,
+ 				    "Unknown launch flag bit set 0x%llx\n", flags);
+ 
+diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.h b/drivers/virt/nitro_enclaves/ne_misc_dev.h
+index 6137aa9ea74e5..bdcda83791f97 100644
+--- a/drivers/virt/nitro_enclaves/ne_misc_dev.h
++++ b/drivers/virt/nitro_enclaves/ne_misc_dev.h
+@@ -19,6 +19,14 @@
+ 
+ #include "ne_pci_dev.h"
  
 +/*
-+ * User space and the driver have to lay the ioctl interface structs out the
-+ * same way. A size assert does not catch two members of the same width swapped
-+ * for each other, so assert the offsets as well.
++ * NE_ENCLAVE_FLAG_VALID_MASK - Every launch flag this kernel passes on.
 + */
-+static_assert(sizeof(struct ne_vq_info) == 8);
-+static_assert(offsetof(struct ne_vq_info, msix_vector) == 0);
-+static_assert(offsetof(struct ne_vq_info, notify_index) == 2);
-+static_assert(offsetof(struct ne_vq_info, msix_entry) == 4);
-+static_assert(offsetof(struct ne_vq_info, doorbell_offset) == 6);
++#define NE_ENCLAVE_FLAG_VALID_MASK	(NE_ENCLAVE_PCIE_MODE | \
++					 NE_ENCLAVE_PCIE_VSOCK_MODE | \
++					 NE_ENCLAVE_PCIE_VIRTIO_MODE | \
++					 NE_ENCLAVE_PCIE_NUMA_MODE)
 +
-+static_assert(sizeof(struct ne_shm_region) == 8);
-+static_assert(offsetof(struct ne_shm_region, fd) == 0);
-+static_assert(offsetof(struct ne_shm_region, shm_id) == 4);
-+static_assert(offsetof(struct ne_shm_region, reserved) == 5);
+ struct cma;
+ 
+ /**
+diff --git a/include/uapi/linux/nitro_enclaves.h b/include/uapi/linux/nitro_enclaves.h
+index 0c7123e8be231..b5545365b4289 100644
+--- a/include/uapi/linux/nitro_enclaves.h
++++ b/include/uapi/linux/nitro_enclaves.h
+@@ -58,6 +58,44 @@
+  */
+ #define NE_ENCLAVE_PCIE_MODE		(1u << 6)
+ 
++/**
++ * NE_ENCLAVE_PCIE_VSOCK_MODE - Allocate a slot whose PCIe bus holds one
++ *				virtio-vsock device, attached before the enclave
++ *				starts. Requires NE_ENCLAVE_PCIE_MODE and
++ *				excludes NE_ENCLAVE_PCIE_VIRTIO_MODE.
++ */
++#define NE_ENCLAVE_PCIE_VSOCK_MODE	(1u << 7)
 +
-+static_assert(sizeof(struct ne_add_device_args) == 688);
-+static_assert(offsetof(struct ne_add_device_args, flags) == 0);
-+static_assert(offsetof(struct ne_add_device_args, device_type) == 4);
-+static_assert(offsetof(struct ne_add_device_args, num_vqs) == 8);
-+static_assert(offsetof(struct ne_add_device_args, config_size) == 12);
-+static_assert(offsetof(struct ne_add_device_args, num_shm_regions) == 16);
-+static_assert(offsetof(struct ne_add_device_args, padding) == 20);
-+static_assert(offsetof(struct ne_add_device_args, device_features) == 24);
-+static_assert(offsetof(struct ne_add_device_args, device_config) == 88);
-+static_assert(offsetof(struct ne_add_device_args, shm_regions_ptr) == 152);
-+static_assert(offsetof(struct ne_add_device_args, device_uid) == 160);
-+static_assert(offsetof(struct ne_add_device_args, vq_info) == 168);
-+static_assert(offsetof(struct ne_add_device_args, info_notify_index) == 680);
-+static_assert(offsetof(struct ne_add_device_args, padding2) == 684);
++/**
++ * NE_ENCLAVE_PCIE_VIRTIO_MODE - Allocate a slot whose PCIe bus takes any
++ *				 virtio device type %NE_ADD_DEVICE offers it.
++ *				 Requires NE_ENCLAVE_PCIE_MODE and excludes
++ *				 NE_ENCLAVE_PCIE_VSOCK_MODE.
++ */
++#define NE_ENCLAVE_PCIE_VIRTIO_MODE	(1u << 9)
 +
-+static_assert(sizeof(struct ne_notify_eventfd) == 8);
-+static_assert(offsetof(struct ne_notify_eventfd, fd) == 0);
-+static_assert(offsetof(struct ne_notify_eventfd, notify_index) == 4);
++/**
++ * NE_ENCLAVE_PCIE_NUMA_MODE - Allocate a slot whose memory and vCPUs may come
++ *			       from more than one host NUMA node. Without it the
++ *			       hypervisor refuses a slot that would straddle a
++ *			       node boundary. Requires NE_ENCLAVE_PCIE_MODE.
++ */
++#define NE_ENCLAVE_PCIE_NUMA_MODE	(1u << 13)
 +
-+static_assert(sizeof(struct ne_vring_call) == 8);
-+static_assert(offsetof(struct ne_vring_call, fd) == 0);
-+static_assert(offsetof(struct ne_vring_call, doorbell_offset) == 4);
-+static_assert(offsetof(struct ne_vring_call, reserved) == 6);
++/**
++ * NE_ENCLAVE_FLAG_UNMATCHED_MASK - The launch flags the hypervisor does not
++ *				    enumerate. It answers for them when a slot is
++ *				    allocated with them and not before.
++ */
++#define NE_ENCLAVE_FLAG_UNMATCHED_MASK	(0x003fu)
 +
-+static_assert(sizeof(struct ne_create_vm_args) == 16);
-+static_assert(offsetof(struct ne_create_vm_args, flags) == 0);
-+static_assert(offsetof(struct ne_create_vm_args, slot_uid) == 8);
-+
-+static_assert(sizeof(struct ne_add_any_vcpu_args) == 8);
-+static_assert(offsetof(struct ne_add_any_vcpu_args, numa_node) == 0);
-+static_assert(offsetof(struct ne_add_any_vcpu_args, vcpu_id) == 4);
-+
-+static_assert(sizeof(struct ne_alloc_memory_args) == 16);
-+static_assert(offsetof(struct ne_alloc_memory_args, size) == 0);
-+static_assert(offsetof(struct ne_alloc_memory_args, nid) == 8);
-+static_assert(offsetof(struct ne_alloc_memory_args, flags) == 12);
-+
-+static_assert(sizeof(struct ne_add_memory_region_args) == 8);
-+static_assert(offsetof(struct ne_add_memory_region_args, fd) == 0);
-+static_assert(offsetof(struct ne_add_memory_region_args, flags) == 4);
-+
-+static_assert(sizeof(struct ne_set_info_page_args) == 8);
-+static_assert(offsetof(struct ne_set_info_page_args, fd) == 0);
-+static_assert(offsetof(struct ne_set_info_page_args, flags) == 4);
-+
-+static_assert(sizeof(struct ne_image_load_info) == 16);
-+static_assert(offsetof(struct ne_image_load_info, flags) == 0);
-+static_assert(offsetof(struct ne_image_load_info, memory_offset) == 8);
-+
-+static_assert(sizeof(struct ne_user_memory_region) == 24);
-+static_assert(offsetof(struct ne_user_memory_region, flags) == 0);
-+static_assert(offsetof(struct ne_user_memory_region, memory_size) == 8);
-+static_assert(offsetof(struct ne_user_memory_region, userspace_addr) == 16);
-+
-+static_assert(sizeof(struct ne_enclave_start_info) == 16);
-+static_assert(offsetof(struct ne_enclave_start_info, flags) == 0);
-+static_assert(offsetof(struct ne_enclave_start_info, enclave_cid) == 8);
++/**
++ * NE_ENCLAVE_FLAG_MATCHED_MASK - The launch flags the hypervisor enumerates.
++ *				  It answers for them before a slot is
++ *				  allocated with them.
++ */
++#define NE_ENCLAVE_FLAG_MATCHED_MASK	(0xffc0u)
 +
  /**
-  * NE_EIF_LOAD_OFFSET - The offset where to copy the Enclave Image Format (EIF)
-  *			image in enclave memory.
+  * struct ne_create_vm_args - NE_CREATE_VM2 argument (in / out).
+  * @flags:	Launch flags (in). Flags select properties of the
 -- 
 2.47.1
 
