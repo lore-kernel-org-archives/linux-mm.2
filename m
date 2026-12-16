@@ -1,121 +1,188 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EA9AA606A31F
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 10:11:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 70AD5606A322
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 10:11:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=l3d2Jzq0
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fp1qnakr;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=PwZMB1Wm
 Received: by kanga.kvack.org (Postfix)
-	id F1E186B05D4; Wed, 16 Dec 2026 05:11:04 -0500 (EST)
+	id 92AAC6B05D6; Wed, 16 Dec 2026 05:11:16 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id EF5A06B05D5; Wed, 16 Dec 2026 05:11:04 -0500 (EST)
+	id 902EC6B05D7; Wed, 16 Dec 2026 05:11:16 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E0C0D6B05D6; Wed, 16 Dec 2026 05:11:04 -0500 (EST)
+	id 7CA3F6B05D8; Wed, 16 Dec 2026 05:11:16 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 883866B05D4
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 05:11:04 -0500 (EST)
-Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id CFEECC0978
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 10:11:03 +0000 (UTC)
-X-FDA: 85549428006.29.E9A58AD
-Received: from pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.26.1.71])
-	by imf11.hostedemail.com (Postfix) with ESMTP id A6B914000D
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 10:11:01 +0000 (UTC)
-Authentication-Results: imf11.hostedemail.com;
-	dkim=pass header.d=amazon.com header.s=amazoncorp2 header.b=l3d2Jzq0;
-	dmarc=pass (policy=quarantine) header.from=amazon.com;
-	spf=pass (imf11.hostedemail.com: domain of "prvs=8037e1a14=graf@amazon.de" designates 52.26.1.71 as permitted sender) smtp.mailfrom="prvs=8037e1a14=graf@amazon.de"
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 561766B05D6
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 05:11:16 -0500 (EST)
+Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id E32C740983
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 10:11:15 +0000 (UTC)
+X-FDA: 85549428510.09.9488B98
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	by imf05.hostedemail.com (Postfix) with ESMTP id 4283B100009
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 10:11:13 +0000 (UTC)
+Authentication-Results: imf05.hostedemail.com;
+	dkim=pass header.d=qualcomm.com header.s=qcppdkim1 header.b=fp1qnakr;
+	dkim=pass header.d=oss.qualcomm.com header.s=google header.b=PwZMB1Wm;
+	dmarc=pass (policy=none) header.from=oss.qualcomm.com;
+	spf=pass (imf05.hostedemail.com: domain of georgi.djakov@oss.qualcomm.com designates 205.220.180.131 as permitted sender) smtp.mailfrom=georgi.djakov@oss.qualcomm.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797415862;
-	b=Y9l6GyZhftUES7H1vqdVsx/L9w02vICUyma82c3vVqPGuIYiCoVw1IVDlhT/f0Qz3YXF6/
-	EW1jrTll8y5xnal3YzVFguVZyLQLhIbKsBeedJQmNn25+FHjvanN+ROShTu++oXuKH+yFx
-	EPdUdD2OyXUjytOXo9T/VS9nUUiTlRY=
+	t=1797415873;
+	b=eXNqnJYx1Tkr2VUimzunv/YGQnJJjQhxcOwsMaAdJkTaYdQd7tM9/xXiX8r7Exj9YMtGO9
+	P+nqwuwejrvRiWD0z0xRphp6X2rJgJNJKsuoDjqoK0VgKPxy9rvnZ+J0XHiy7dOd9gYjvc
+	Yfp02PiJemNqGVzHS44r0GOweXMRJvU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797415861;
+	s=arc-20220608; t=1797415873;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=3PwQgUP5kjd3odBNLydufYHnietehqgx5l8IREDPVTM=;
-	b=VpsTSLgTrdwxWY5Chpl7q5R8LXKis3HeI3NexA5IBlmvf79vUq4wiIJL7niDMU0rvago99
-	To1rDHH+ka1xDmabXAz2PQUnPdt9mqOTaXhsey2M9f0/zIiakcYlYfp3xm6gMGvSxvNFr1
-	QnHhKoelz4IXCM9KcrBq9YKEjRTThUQ=
+	bh=ylkk4o6oqr1rmqBzpvHBCC/6HeeJymy2ORPW/9sDao8=;
+	b=w9WKCvxSIkaL9/4veCMXJDzD5y8iB3w2WdB+9lQOdX4P/09qX5WL7UeHopCn5AvStPbtXb
+	I6ruaPf4lr6DWbamignWqxphQN1pkKnutwheOr3EajbRPJ4ITOZo6xYM3b5tyQEHt9aVO9
+	krZzEuNwAeCIp2Ct1NfM5tvC340k3vw=
 ARC-Authentication-Results: i=1;
-	imf11.hostedemail.com;
-	dkim=pass header.d=amazon.com header.s=amazoncorp2 header.b=l3d2Jzq0;
-	dmarc=pass (policy=quarantine) header.from=amazon.com;
-	spf=pass (imf11.hostedemail.com: domain of "prvs=8037e1a14=graf@amazon.de" designates 52.26.1.71 as permitted sender) smtp.mailfrom="prvs=8037e1a14=graf@amazon.de"
+	imf05.hostedemail.com;
+	dkim=pass header.d=qualcomm.com header.s=qcppdkim1 header.b=fp1qnakr;
+	dkim=pass header.d=oss.qualcomm.com header.s=google header.b=PwZMB1Wm;
+	dmarc=pass (policy=none) header.from=oss.qualcomm.com;
+	spf=pass (imf05.hostedemail.com: domain of georgi.djakov@oss.qualcomm.com designates 205.220.180.131 as permitted sender) smtp.mailfrom=georgi.djakov@oss.qualcomm.com
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG9qEkn009136
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 10:11:12 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	ylkk4o6oqr1rmqBzpvHBCC/6HeeJymy2ORPW/9sDao8=; b=fp1qnakrrwTXx68+
+	2y7fN77w+1tsY1BBN8MaWRmJSw3LREdLRWq5CoPd7CJ27Qj1UmSazW0HQPK2b9XO
+	ioCvAEecIGRKQeJBpMgJswYg8LBUHPr8gAQ+AzfeMtMS7gEUd1DmZGS7p2C7Y7Sb
+	xjwS3SCkQ7EbsKXMsrct1bfSHYb+0J+TPufszQTq+qtIHgYge/9SBFcQ0bZTQF1U
+	0DRWT1sYlOJpKSYRHH15nmMGesTBBE0Ugq61eFCh1xvb6t+k0wB8eO8BspksIbRK
+	d2AvdjEHv0yUlw9jvHDk7+E17kxvKOC9j7Vxlb47sXV1H1W1HMovYP7JSu2FoQQ0
+	C+rVzw==
+Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com [209.85.219.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkrd0g2x5-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 10:11:12 +0000 (GMT)
+Received: by mail-qv1-f70.google.com with SMTP id 6a1803df08f44-9213659143bso36330806d6.0
+        for <linux-mm@kvack.org>; Wed, 16 Dec 2026 02:11:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1797415861; x=1828951861;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=3PwQgUP5kjd3odBNLydufYHnietehqgx5l8IREDPVTM=;
-  b=l3d2Jzq01D97SK+qL8ekF7hePtLu33+cBOCyRpYnJrrUw1b4khwBTvNn
-   hr/YPGleUDHaZA8Crq/qbvpYXH8IRHpGXzYvhpfQw2z19GCCJ1W4MjA64
-   PHK9j+rhNW74cBs4E0OBYGMYNNB4SXnD7bAaMJ7YUYQ6OPXXPhVq0WRrj
-   gEp208zmgNrj445dLuDed0m03fuEUqKksDDwmNjrZpOVKqI6WQtTognHf
-   bk2P+zA5KQH9e9BerPDxMUzVLRzhHeEp8tfC6zlKZCoPVyIgdBO7rPElT
-   pccUmZWeffJXU+qV38fq65JVJG97Df0C+CXeTsZ+ZvGsOIQbVJHwQJG7m
-   A==;
-X-CSE-ConnectionGUID: bl9FCa06SnamjUTdlGiKJA==
-X-CSE-MsgGUID: t+OTrIqeSkOZetvOgtUk7A==
-X-IronPort-AV: E=Sophos;i="6.29,106,1794873600"; 
-   d="scan'208";a="37193819"
-Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
-  by internal-pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 10:11:00 +0000
-Received: from EX19MTAUWC002.ant.amazon.com [205.251.233.51:11520]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.22.197:2525] with esmtp (Farcaster)
- id 64849dcb-db45-4513-8f9c-e5110d0fd2f0; Wed, 16 Dec 2026 10:11:00 +0000 (UTC)
-X-Farcaster-Flow-ID: 64849dcb-db45-4513-8f9c-e5110d0fd2f0
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWC002.ant.amazon.com (10.250.64.143) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 16 Dec 2026 10:10:59 +0000
-Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
- EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 16 Dec 2026 10:10:55 +0000
-From: Alexander Graf <graf@amazon.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
-	<arnd@arndb.de>
-CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, Marek Szyprowski
-	<m.szyprowski@samsung.com>, Robin Murphy <robin.murphy@arm.com>,
-	<linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
-	<iommu@lists.linux.dev>, Paolo Bonzini <pbonzini@redhat.com>, "Stefano
- Garzarella" <sgarzare@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>,
-	Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand
-	<david@kernel.org>, Mike Rapoport <rppt@kernel.org>, <diapop@amazon.com>,
-	<mancio@amazon.com>, <mknaust@amazon.com>, <nh-open-source@amazon.com>,
-	<kvm@vger.kernel.org>, <virtualization@lists.linux.dev>, <linux-mm@kvack.org>
-Subject: [PATCH v2 26/40] nitro_enclaves: Donate a bitmap page per multiplexed vector
-Date: Wed, 16 Dec 2026 09:55:02 +0000
-Message-ID: <250a9f32dd8df1d90f779d01dc544d8d0c9f1041.1797067768.git.graf@amazon.com>
-X-Mailer: git-send-email 2.47.1
-In-Reply-To: <cover.1797062402.git.graf@amazon.com>
-References: <cover.1797062402.git.graf@amazon.com>
+        d=oss.qualcomm.com; s=google; t=1797415871; x=1798020671; darn=kvack.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ylkk4o6oqr1rmqBzpvHBCC/6HeeJymy2ORPW/9sDao8=;
+        b=PwZMB1Wmgr8yj0nx/5R6cyhT1dgtRL404BYnz5RoUiPoXppG/E/9SbOB32C5t1rua0
+         dAT3V8W9Re/6sewzl6ffYWi9Tl+82gPZvywCWYPh+pGontIRDFf4F+3fA/GswqMc4VyD
+         ArNIVFOfQLz2UFZC8WOyE9IWdL/S9vVpLHnBy7eA6ekyh2zS8ic8CT9AUGjoeYSvAWEZ
+         mltV+6b+pFG7O5PJ62kFQatUreqzm0ldHipk0SRPQtlcSDoxKC56Y8GZvAGcRzxxC6os
+         QhORqx3CafXyzFQSfoQHTp8WAgGzU/xGi4xayxXeomlblAN0YWyudZFfUKADHccRN2bh
+         u2rw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797415871; x=1798020671;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ylkk4o6oqr1rmqBzpvHBCC/6HeeJymy2ORPW/9sDao8=;
+        b=qS/DuAZ/Sxpj2wRtambCpTCmaOZcWzsW6gnSRyRcl3NAJLHYjbuPLnd9VwH2W39HTv
+         aUIZ4+aZ3NfqOe4vkfvqq7Oj4835itUSKAI3EJ7r1z6z6eya7jtYM8WgY7IMkUcYOPoC
+         b20uCsv51kG8JGeoTynL3/OsHmtMHi7wuWB2h79WNg5TK3aWcV9JJG233Ug71g9XCcq0
+         +tWSjYcCblUMqtRn0NDFjYOX0CrUTZduqWHUB2CZV3ROnatzZ8vGlPHwT4Thz70QDf+R
+         3NU4apIZY2kkMxMqhHTmOD2s3uapU9KZhrXiefOwpAqr4Fkpe1VAnmkirhD4LoqbDtHA
+         GiZA==
+X-Forwarded-Encrypted: i=1; AL+hErHuC/Yvub+0QRjR5ZMlJVwZ2osn+c80VerAprAVHkCgaXbtqunmORCbQAsiRXawy5znDkuhh/z1qA==@kvack.org
+X-Gm-Message-State: AB4q+uHKAjpvujIsDFp72Rji4ai+Ok2Fq6BV3aBB2bQKjL6fKsaOAPz6
+	+mqay/QrC/T49sDATB157//6x5lxWecNFw2VPEfrpxRe/hQ9XYJI1cygt/xBX5VTssOZ8C2s9+V
+	86BJahxeGHerIOVSUFWSXnfgoVQffaEPIlV1Girn5NY0JSU9RWCBrUA==
+X-Gm-Gg: AZFdTZdWdVAt5EcKAyUE3geq3NYI03u1bS0DmjnKl2xGqKRh5HoCcNHEGHE1pFVDtqo
+	hTNCAcVA/Vlq8q+6N7ywCcBq0Sw+8TrDGbR+v6USdEbknt838k7LgDlZLrXQy7rwYlyotTAlRU3
+	xdeJHLx7GIsdevv+KeHmsYUjbiurz3lQRrKKaAiqUXJVYxA4DtsJdWzRt14rIv8bBVetdjPuSlH
+	9JsdQ3xKCwbovPfMitKVZHPjghh0urlatwjRQ4ML2vKYTIpSeqa7BEVzeZTg+Edg3+RY4rX4m3B
+	fSJ7SylZKt3kodu6NrNjQyyE+fWIC/TSAQnuJIKBVdnaEjEy/XDh/kbLw6JlXtPEP0OHl6OiNR/
+	dDfGM2kA6fX8z40K6pw7p1BQxKsSp62tLkzP5kmmBsHFGJBICy8ycU0JcQ0O48Y49ntBd4xY2Nu
+	3tzqt4cDLQ5yH8og==
+X-Received: by 2002:a05:622a:5ca:b0:55d:8486:8fba with SMTP id d75a77b69052e-5603ffc7e6fmr20188291cf.21.1797415871446;
+        Wed, 16 Dec 2026 02:11:11 -0800 (PST)
+X-Received: by 2002:a05:622a:5ca:b0:55d:8486:8fba with SMTP id d75a77b69052e-5603ffc7e6fmr20187821cf.21.1797415870810;
+        Wed, 16 Dec 2026 02:11:10 -0800 (PST)
+Received: from [192.168.0.31] ([212.5.153.243])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c805b28459sm1635492a12.15.2026.12.16.02.11.07
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 02:11:10 -0800 (PST)
+Message-ID: <0f9ff2a9-d812-418c-a494-348b497e309e@oss.qualcomm.com>
+Date: Wed, 16 Dec 2026 12:11:06 +0200
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWA004.ant.amazon.com (10.13.139.19) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
-X-Rspamd-Server: rspam11
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH 0/2] mm/damon: migrate pages to a specific zone within
+ a node
+To: Jin Jo <jinjooo0321@gmail.com>
+Cc: sj@kernel.org, akpm@linux-foundation.org, damon@lists.linux.dev,
+        linux-mm@kvack.org, david@kernel.org, jgg@ziepe.ca,
+        jhubbard@nvidia.com, peterx@redhat.com, liam@infradead.org,
+        vbabka@kernel.org, rppt@kernel.org, mhocko@suse.com,
+        tatashin@kernel.org, pratyush@kernel.org, linmiaohe@huawei.com,
+        nao.horiguchi@gmail.com, osalvador@suse.de, gourry@gourry.net,
+        ziy@nvidia.com, joshua.hahnjy@gmail.com, rakie.kim@sk.com,
+        ying.huang@linux.alibaba.com, matthew.brost@intel.com,
+        byungchul@sk.com, apopple@nvidia.com, hannes@cmpxchg.org,
+        surenb@google.com, brendan.jackman@linux.dev, harry@kernel.org,
+        kasong@tencent.com, baohua@kernel.org, qi.zheng@linux.dev,
+        shakeel.butt@linux.dev, axelrasmussen@google.com, yuanchu@google.com,
+        weixugc@google.com, baoquan.he@linux.dev,
+        baolin.wang@linux.alibaba.com, kexec@lists.infradead.org,
+        linux-kernel@vger.kernel.org, linux-cxl@vger.kernel.org,
+        sudaraja@quicinc.com, sukadev@quicinc.com, pdaly@quicinc.com,
+        obabatun@quicinc.com, djakov@kernel.org
+References: <20261215113757.1239042-1-georgi.djakov@oss.qualcomm.com>
+ <CAJBmuSge1pyBKs1xBDC6Fz-u6tacw=sPJG2fck6y69uGXhsgAQ@mail.gmail.com>
+Content-Language: en-US
+From: Georgi Djakov <georgi.djakov@oss.qualcomm.com>
+In-Reply-To: <CAJBmuSge1pyBKs1xBDC6Fz-u6tacw=sPJG2fck6y69uGXhsgAQ@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-ORIG-GUID: 2luQuiQw05vmP2ku-KYHndgAcw2cFTTw
+X-Proofpoint-GUID: 2luQuiQw05vmP2ku-KYHndgAcw2cFTTw
+X-Authority-Analysis: v=2.4 cv=DaWCOftW c=1 sm=1 tr=0 ts=6b2263c0 cx=c_pps
+ a=oc9J++0uMp73DTRD5QyR2A==:117 a=douLNevBrtimd63D7eljNA==:17
+ a=583ra03oyRkfm8qM:21 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
+ a=qOQG-nqM748sf2GxuccA:9 a=QEXdDO2ut3YA:10 a=iYH6xdkBrDN1Jqds4HTS:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA0MCBTYWx0ZWRfXyJ/XkJnZVAWw
+ IJWaqQfIc5rDVKTLJqoIhTq3bTBTHNyy7LFxfosJd75gprAwK43UwQI0i2d1sztL++qv6pV4IQC
+ EeixiVSDU3rX3paZ/x7+2au3qbWXuaQ=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA0MCBTYWx0ZWRfX09YLCzDWxXyA
+ NrDu9IflRIpdea2qRK65+9msLOETb/ZLPf65lK2aI9rBr/DQ4IwQNELuyetkZchSwB9dHl7/751
+ 3yUiUdUYqTFQ4ldt9VXpcTA3Ecny+b8Q6i2H0ezFeJ2TsNesjFTBP9xyLyXt4W0zaOZUOYwneLd
+ bdku/Gg5M0ALhmAOJedO2yJr+kEUBWQMwWZr+Q/n1ChceH4HLtulKWDG/V6tIhJ9nSB4X8sBnBf
+ 5Qb2S3Xf5d1xKqAVZMXb8LdHq6EPFFDSrNEgkFi7orHmAZ+eZmMLKxqbN+Cger/jMMVpns8SVnk
+ Hpjzkn8el+aza3ccEEG6IX/eVxdP15ioEFpF5jHltrfGJhRWT+wMDQQAJFXyfexLnC0k4TALdoK
+ xGZYecu+xdpiphSSmXdt/lH/ycuZz+3C9ExDN/72GOz9LzXnltRQR1N1AKcZDWcWn6MBsWfp4SY
+ CE6frPjETryUI7UGaIg==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 suspectscore=0 spamscore=0 impostorscore=0 adultscore=0
+ malwarescore=0 phishscore=0 priorityscore=1501 bulkscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160040
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Stat-Signature: asm78ci3oitmscaf9c5zbauwbardryc3
-X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: A6B914000D
-X-HE-Tag: 1797415861-333756
-X-HE-Meta: U2FsdGVkX1/HIPcjyd1d7tRoBEVtiol0OZO1W+0NyXZ3Wy6B14pNh25BZ3vQ4fd4uUi3FUxpSiCaaHKisOZ/gyxaPxf6yqOTxVy9/eke6QWvgC1nJ+po0KApWgEAUeKV0Xs7cdbwa4oc1stV0QBOEuCQfiv+unrFw/Cz1g2MjzEWwZz8CfJnTKzUgSpNN8DbejVF+9yOJ8Y3DxNQe54WLPd2B8S+IpSQR4yiSBZMglSJ0N2xzMEvZTrIWOwUPfT5M9h/ds38wbb+2b2Y47hF59kk8kpmMGNw6tk4GYkLDQLDP1OOw048IHqJy0qcbJBQnAmjPo2WCS95vaLICAFd6ZalfB5YDl71czlJc5+kTTLFX5iZtKtWTgkYluVpN45M7GjhaBruoPpygsiVuF2QTwMsejLCdkVcM6y0rAIlYGtNWWpN/c4XVhPYBK3K052v97utcaVtWmihqXMbJU3ic7XdJkcsoCtv5FfHF+VDjiXObNP/edF/dYtTezj3oSOsJqdti9n6rby4kaL/RxVuSjievFU+8F8JbVHZatZBPmlPkK+o1r2dw1mzbcdbgV72Uf9Z9GZ/7svMv9tbh2L2r66f7xWAYkX42J1GGQe1b0mMI2tOffY5JdkjbRirVdodgUjs8uaY8dRfQYcL2bLC1CGCZ4JaGOmoCTJjOrnbTmqdRDAuit0+/0mv017oYntVOzeI4rknp7CwUjI8BgFaP3vbp8bwu906T2fIRDvDE4HUYOUBHiE5SQoGlDYI9SPNEOy06pqsfyxEU81GCoOcL98gWiA1hnNJ11Py+irXZJHnwEoCrAs0rhIqHDunAbMG8ttaQxERbKjF3Z8v0m0dw+0jvyEgUdgXXgIpVuZWl3rleTyj82+XDIyRWSdMiXVGBgso//DJWzElD3FduOVWD8xnMl3gPbpc3cTqbOhqXJ7N1vfxOiOM680q2lHk5NjbWt4j04jUpihfUoADic8
- 6iJYhP1F
- 6iPBZNE4o8r/PDFcXkpBouvkMGIUtZQmvDc75qcARmtEUfZ1zaTCBjAte13+/EzWQHfduA+fvm9nLNkcydyIENeEU9leypLc/U0ehcDV/V2ZtOsyh8x26hW9tslUITa8j40pRZCyNCkhu/4YnUJ1HPLlLabZrVU1sINjyWr32tG5VqyNOGEt144Db8JM/1dXXcdld2Y/3mFGXNzqEINMQvYVFnrg+grzGuENEbppKKO1OHj7OiO8xOHic0Qz0rHoOXczEw9FlEafLKF50+0k/6BceHrVDUuMGhNg4qBqZU3174Nc9KcxC/3ioxn7PwUKHVvi2AJVLnbw3lPXwmbKdoBQ5ux2IQO/txzVe1AUDjdpc36lKyy0ntHHsrt+oAcDYcN1P3uGDE9O9SFYoocFXcC5UIcMjCqPM6b4hndxcwUJ4wLOL4Kvjmbbcxn5h9oVQQ40CTacIrz6gRGeppgv+OqNKIYrE9RW+zydGCDjkq+9xHMsQqPraTRyInaUDOB6+v+ZUbJVvZ9WOlaQio5tITUWe29IRSzAIc0sBPjcSfcwVlrEei990z1I400bWfdbuYwc8fsN/Vb5bNzyk5ut0y9ZorThUvV9gqmdIDeeMKyca0CYiaAX2gQhPy7OIbCYnWl/MUrbVR8J9QhP3KjA90uT5wpCsD14bFs9IgJre3cvECzrtIaEisikDNDSxgvN7sxzt+U1rZxakO3KfQxVa7YHDt80FLJTpy2lD18b/fTZdiWPI49LrMkYDre8zq6/axZPQDLLW0/ggnERyF5q2wbXRwpeA4F3nAZcMw+zzB9zYPqeKF+hchuK2sd2sgGx85V+RiUUF2M7dKjkpEDFndAxlrRkZcW62OqiHyd2ZUXrxo2Q9mkIbz5FYAQcSgzOv/Jkn/VLMevbgnEt/7Kc1PZOQ4aEWgZkzOkoPp0nh8MJA+/8=
+X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
+X-Stat-Signature: ein4h45us9bcqu664mnmz16kwk4zi6w5
+X-Rspamd-Queue-Id: 4283B100009
+X-HE-Tag: 1797415873-410047
+X-HE-Meta: U2FsdGVkX1+Jm29P6EjskFSYcxq6/xZ5DhXPs18mh03lgAE38Cb/kihgSiv9ROvyfBAB8BLViGwEQlbfHLb79XdiFBsQ5G76ONcx/6tdxMJ3mF20Kc9WHt55FIBAeKrVFFQrFTKpmmL2uYnEyecKiKoFVGbgnhW6+5UwsQNlEVR9/+zTFfJKhVns12h+1XQAOXK4W9GTWAI6Fk9sbaJJr7TkTs6EkoLAyMRlrFFozvI6IwrhAjIh4C/cXnNolmWRivwSDD3UHIIXlzTOpOfn0YcyX1eBmFm2XmzKychT6LLBwQtZLyc0GvX8HEBJ40qsbU376LQIm5DsV7ctdWkGOBEuyC4oHBh5pAKPDhSGJq5QpFDtbRLKNs1ra4iMMf59jXNXYnv4XzPQ19tXIhJuOVuHEVcDIDD9IqDrty7/9nnqKKJ7MOTvl1c9WWvUM7eKtVE/qBzJcvbBNULf4mA4I/mH55E+ZIuRqQC8OQnotm9EPEsXN8mDMYTxhrBLjZMyeI+qguiTaGio2XEm18KBvJUQhFZ0BuUThNPYTs4zXohCaeE9cmZVVDB/uwwuGyhEo4OpDtNrkOp6EZB+jiblHDWLajkAtMBZ+VVjD7LVnrasMz6NSEW1t4/29Josgu1D37cbG/Bkbk0HD/5q7Tx5HERCBeQ2vasbbOv8jrOhkHN+x2Q7HG1ENAMGsLlDnBJ4NRkt1agkKRneiSSwKSSLP7Cu1eRbPrMNKtn8QxK0vy/M3Lrc2djmH2MlvaGFbl/jr8tX6xlImVhFSD1XQ8tAnaXW3U9TDdrIcfmLYTBUxE7KZZE3fbIIVrl7o+3rnVzcdhLJq+Mt4ndJ1dbgIs1KCStYj1s2eyEh02Oc3IoDITyJnU55CcOmKJR7CQuOzL77DyBQx/KGS8GQddy8zOv9JGwYiXVihPAaf1rybrGpWvYHpSV/IwENFaa/W1UZiGebzpuinQn2KfNApI61U4U
+ 6227dfsy
+ F6RqrtEWo+1b8n7NvPn99Lvo2pbsPoKN29xqslava3k8Gjr2zkf4WfGK6yZQSGw0u5ljM9R2GvteVfI4E4Ym+JSDvqeR77ccR4WMQcORTFJTb1x6vue2oaajZZVBsMi3pw6+cqX2rtnbo3p9v+/975/SDMDLoPHWJ9I0y7/UFcwpt5RLf3ZN9bjoqr45Y14PgR1/6Bf0lMJW0ATzaq1VKpzuzcQC8o51z4r02gW5D/GkbMK1twNQoyILxGu6OQww2kxKzXL5OEJFFkSQFHwM9KkzOD0asIOKWha/Mt8NHzwblCqamruGWGcfOwZdJ+Wz/mLyK5p+ypT1or1cSwlH2FFgfCVIPSS0VXEaTwvi1ShQLmQ3RdiKkMWfZngfJ/Hw7OLVwKz9V/TUck/BNdRxynyfrlXPM8GHw/tBxQQv57Nvx+VTaLQHPJMDK5VlcxTlxh3tt/8WZ/d1IQQFhjyETSNh4PHyiK5HuA4MzupH3lNSBfRghRXxBuRv3onzOpddHxgZAYaopR13q0DCC1jDkVbbLsVrQEa2Ji1cE9fre0iUkkgLt1/AgiDlE+Jcvh3grExfaYNUC2xAqyBLJ1TulXxqDo5cVqgXXw2CJwzSkM2pEK2BWV8jE6jK/Hi7LYAsRmVBn6Uo3VL9eVzdLaObT4tMapsvIZNeJpW/873kzzoCDJ7w1YuD0VrxehaLiro+KlzMtifGOkp2i8WFCwGje/C65ftHvnYp31RGzX5ewr7qv+qItwlLQtYqCumTGCvSnCO6OWT1pOnk06kvdBW56gJ2lZQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -124,271 +191,27 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-In preparation to support the interrupt multiplexer, give the device the
-bitmaps it records events in. At probe, donate one zeroed page per
-pooled vector by writing its address to the matching NE_MUX_DONATE_BASE
-slot, and read the outcome from NE_MUX_DONATE_ERR. A page holds
-NE_MUX_MAX_BITS queue bits. The device sets the bit of a queue and then
-raises the vector even when other bits are set already, which the
-dispatch code relies on.
+Hi Jin,
 
-On teardown, write NE_MUX_SHUTDOWN before the pages go back to the
-allocator.
+On 12/15/2026 5:11 PM, Jin Jo wrote:
+> Hi Georgi,
+> 
+>> Figure out if "ceiling" the right exposed semantic, or should it be an
+>> exact target that fails rather than falls back
+> 
+> I think an exact target would be more appropriate for the
+> ZONE_NORMAL -> ZONE_MOVABLE use case. If allocation falls back to
+> ZONE_NORMAL and the migration succeeds, we incur the cost of copying
+> the folio within the same zone. With an exact target, if allocation
+> in ZONE_MOVABLE fails, the folio stays in place and no copy is needed.
 
-Signed-off-by: Alexander Graf <graf@amazon.com>
----
- drivers/virt/nitro_enclaves/ne_pci_dev.c | 87 +++++++++++++++++++++++-
- drivers/virt/nitro_enclaves/ne_pci_dev.h | 50 ++++++++++++++
- 2 files changed, 136 insertions(+), 1 deletion(-)
+Thanks! This is a good argument.
 
-diff --git a/drivers/virt/nitro_enclaves/ne_pci_dev.c b/drivers/virt/nitro_enclaves/ne_pci_dev.c
-index eb4abc995a465..fbee1bca520cc 100644
---- a/drivers/virt/nitro_enclaves/ne_pci_dev.c
-+++ b/drivers/virt/nitro_enclaves/ne_pci_dev.c
-@@ -11,6 +11,7 @@
- #include <linux/delay.h>
- #include <linux/device.h>
- #include <linux/err.h>
-+#include <linux/io-64-nonatomic-lo-hi.h>
- #include <linux/iopoll.h>
- #include <linux/jiffies.h>
- #include <linux/kstrtox.h>
-@@ -559,6 +560,32 @@ static void ne_teardown_msix(struct pci_dev *pdev)
- 	pci_free_irq_vectors(pdev);
- }
- 
-+/**
-+ * ne_mux_teardown() - Take the interrupt multiplexer bitmaps back from the
-+ *		       device.
-+ * @pdev:	PCI device to take the multiplexer bitmaps back from.
-+ *
-+ * Context: Process context.
-+ */
-+static void ne_mux_teardown(struct pci_dev *pdev)
-+{
-+	struct ne_pci_dev *ne_pci_dev = pci_get_drvdata(pdev);
-+	u32 i = 0;
-+
-+	if (!ne_pci_dev->mux)
-+		return;
-+
-+	iowrite32(NE_MUX_SHUTDOWN_ON, ne_pci_dev->iomem_base + NE_MUX_SHUTDOWN);
-+
-+	for (i = 0; i < ne_pci_dev->mux_nr_vecs; i++)
-+		free_page((unsigned long)ne_pci_dev->mux[i].bitmap);
-+
-+	kfree(ne_pci_dev->mux);
-+
-+	ne_pci_dev->mux = NULL;
-+	ne_pci_dev->mux_nr_vecs = 0;
-+}
-+
- /**
-  * ne_mux_setup() - Read the interrupt multiplexer geometry from the device.
-  * @pdev:	PCI device to read the multiplexer geometry of.
-@@ -570,6 +597,7 @@ static void ne_teardown_msix(struct pci_dev *pdev)
-  * Context: Process context.
-  * Return:
-  * * 0 on success.
-+ * * Negative return value on failure.
-  */
- static int ne_mux_setup(struct pci_dev *pdev)
- {
-@@ -577,6 +605,8 @@ static int ne_mux_setup(struct pci_dev *pdev)
- 	int msix_nr_vecs = 0;
- 	u32 nr_vecs = 0;
- 	u32 vec_base = 0;
-+	int rc = -EINVAL;
-+	u32 i = 0;
- 
- 	if (!ne_pci_dev->has_vendor_cap)
- 		return 0;
-@@ -602,10 +632,54 @@ static int ne_mux_setup(struct pci_dev *pdev)
- 		return 0;
- 	}
- 
-+	ne_pci_dev->mux = kcalloc(nr_vecs, sizeof(*ne_pci_dev->mux),
-+				  GFP_KERNEL);
-+	if (!ne_pci_dev->mux)
-+		return -ENOMEM;
-+
- 	ne_pci_dev->mux_nr_vecs = nr_vecs;
- 	ne_pci_dev->mux_vec_base = vec_base;
- 
-+	for (i = 0; i < nr_vecs; i++) {
-+		u16 donate_err = 0;
-+
-+		ne_pci_dev->mux[i].bitmap = (u64 *)get_zeroed_page(GFP_KERNEL);
-+		if (!ne_pci_dev->mux[i].bitmap) {
-+			rc = -ENOMEM;
-+
-+			goto teardown_mux;
-+		}
-+
-+		/*
-+		 * On a kernel without a 64-bit MMIO accessor this write is two
-+		 * 32-bit writes, low half first, so the device sees a complete
-+		 * address only once the high half has arrived. The device is
-+		 * expected to take the donation from the high half and not from
-+		 * the low one, which is also what lets the outcome be read back
-+		 * right after.
-+		 */
-+		writeq(virt_to_phys(ne_pci_dev->mux[i].bitmap),
-+		       ne_pci_dev->iomem_base + NE_MUX_DONATE_BASE +
-+		       i * sizeof(u64));
-+
-+		donate_err = ioread16(ne_pci_dev->iomem_base +
-+				      NE_MUX_DONATE_ERR);
-+		if (donate_err) {
-+			dev_err(&pdev->dev, "Error in bitmap donate for vector %u [err=%u]\n",
-+				i, donate_err);
-+
-+			rc = -EIO;
-+
-+			goto teardown_mux;
-+		}
-+	}
-+
- 	return 0;
-+
-+teardown_mux:
-+	ne_mux_teardown(pdev);
-+
-+	return rc;
- }
- 
- /**
-@@ -1690,7 +1764,12 @@ static int ne_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
- 		goto teardown_msix;
- 	}
- 
--	ne_mux_setup(pdev);
-+	rc = ne_mux_setup(pdev);
-+	if (rc < 0) {
-+		dev_err(&pdev->dev, "Error in mux setup [rc=%d]\n", rc);
-+
-+		goto pci_dev_disable;
-+	}
- 
- 	down_write(&ne_devs.lock);
- 
-@@ -1759,6 +1838,8 @@ static int ne_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
- 	ne_devs.ne_pci_dev = NULL;
- unlock_ne_devs:
- 	up_write(&ne_devs.lock);
-+pci_dev_disable:
-+	ne_mux_teardown(pdev);
- 	ne_pci_dev_disable(pdev);
- teardown_msix:
- 	ne_teardown_msix(pdev);
-@@ -1797,6 +1878,8 @@ static void ne_pci_remove(struct pci_dev *pdev)
- 
- 	ne_devs.ne_pci_dev = NULL;
- 
-+	ne_mux_teardown(pdev);
-+
- 	ne_pci_dev_disable(pdev);
- 
- 	ne_teardown_msix(pdev);
-@@ -1839,6 +1922,8 @@ static void ne_pci_shutdown(struct pci_dev *pdev)
- 
- 	ne_devs.ne_pci_dev = NULL;
- 
-+	ne_mux_teardown(pdev);
-+
- 	ne_pci_dev_disable(pdev);
- 
- 	ne_teardown_msix(pdev);
-diff --git a/drivers/virt/nitro_enclaves/ne_pci_dev.h b/drivers/virt/nitro_enclaves/ne_pci_dev.h
-index 80fec90199a89..35388fa1aed6d 100644
---- a/drivers/virt/nitro_enclaves/ne_pci_dev.h
-+++ b/drivers/virt/nitro_enclaves/ne_pci_dev.h
-@@ -96,6 +96,30 @@
-  */
- #define NE_MUX_NUM_VECTORS	(0x01f0)
- 
-+/**
-+ * NE_MUX_DONATE_ERR - (2 bytes) Register holding the outcome of the last
-+ *		       interrupt multiplexer bitmap donation (Read-Only).
-+ */
-+#define NE_MUX_DONATE_ERR	(0x01f4)
-+
-+/**
-+ * NE_MUX_SHUTDOWN - (4 bytes) Register to tell the device to stop using every
-+ *		     donated interrupt multiplexer bitmap (Write-Only).
-+ */
-+#define NE_MUX_SHUTDOWN		(0x01f8)
-+#define NE_MUX_SHUTDOWN_ON	(0x01)
-+
-+/**
-+ * NE_MUX_DONATE_BASE - (8 bytes per pooled vector) Array of registers to hand
-+ *			the device the bitmap of one pooled vector (Read/Write).
-+ *
-+ * The device sets the bit of an enclave queue in the bitmap of the vector that
-+ * queue shares, and then raises that vector's interrupt. It raises for every
-+ * bit it sets, whatever the bitmap holds at the time, so bits a driver leaves
-+ * in a bitmap never keep a later kick from arriving.
-+ */
-+#define NE_MUX_DONATE_BASE	(0x0800)
-+
- /**
-  * DOC: Device MMIO buffer sizes
-  */
-@@ -165,6 +189,20 @@
-  */
- #define NE_MUX_MAX_VECTORS	(256)
- 
-+/**
-+ * NE_MUX_MAX_BITS - Largest number of enclave queues one pooled vector
-+ *		     multiplexes, which is how many bits the page donated as its
-+ *		     bitmap holds.
-+ */
-+#define NE_MUX_MAX_BITS		(PAGE_SIZE * BITS_PER_BYTE)
-+
-+/*
-+ * A bitmap is read in u64 words, so the words that span NE_MUX_MAX_BITS bits
-+ * have to stay inside the one page donated for it.
-+ */
-+static_assert(NE_MUX_MAX_BITS / BITS_PER_TYPE(u64) * sizeof(u64) <= PAGE_SIZE,
-+	      "the bitmap of a pooled vector has to fit its donated page");
-+
- /**
-  * enum ne_pci_dev_cmd_type - Device command types.
-  * @INVALID_CMD:		Invalid command.
-@@ -607,6 +645,16 @@ struct ne_slot_pool_run {
- 	unsigned long		nr_pages;
- };
- 
-+/**
-+ * struct ne_mux_vec - Interrupt multiplexer state of one pooled MSI-X vector.
-+ * @bitmap:			Page-sized bitmap in which the device sets a bit
-+ *				for every enclave queue that signalled through
-+ *				this vector.
-+ */
-+struct ne_mux_vec {
-+	u64			*bitmap;
-+};
-+
- /**
-  * struct ne_pci_dev - Nitro Enclaves (NE) PCI device.
-  * @cmd_reply_avail:		Variable set if a reply has been sent by the
-@@ -626,6 +674,7 @@ struct ne_slot_pool_run {
-  *				capability, and with it the multiplexer and slot
-  *				pool registers.
-  * @iomem_base :		MMIO region of the PCI device.
-+ * @mux:			Per-pooled-vector interrupt multiplexer state.
-  * @mux_nr_vecs:		Number of MSI-X vectors in the interrupt
-  *				multiplexer pool.
-  * @mux_vec_base:		First MSI-X vector of the interrupt multiplexer
-@@ -659,6 +708,7 @@ struct ne_pci_dev {
- 	struct workqueue_struct	*event_wq;
- 	bool			has_vendor_cap;
- 	void __iomem		*iomem_base;
-+	struct ne_mux_vec	*mux;
- 	u32			mux_nr_vecs;
- 	u32			mux_vec_base;
- 	struct work_struct	notify_work;
--- 
-2.47.1
+> Is there a DAMOS use case where falling back to a zone below
+> target_zone would be useful?
 
+Probably not. I will take your suggestion.
+
+BR,
+Georgi
 
