@@ -1,145 +1,118 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 24AF0606A320
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 09:52:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C870A606A320
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 09:55:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TCnSxxit
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=UHhPxBwy
 Received: by kanga.kvack.org (Postfix)
-	id 112EF6B05B2; Wed, 16 Dec 2026 04:52:58 -0500 (EST)
+	id E5EE06B05B4; Wed, 16 Dec 2026 04:55:35 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 0C3896B05B3; Wed, 16 Dec 2026 04:52:58 -0500 (EST)
+	id E0F7E6B05B5; Wed, 16 Dec 2026 04:55:35 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id EA64D6B05B4; Wed, 16 Dec 2026 04:52:57 -0500 (EST)
+	id D25986B05B6; Wed, 16 Dec 2026 04:55:35 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 93EB46B05B2
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 04:52:57 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 770781408F3
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 09:52:56 +0000 (UTC)
-X-FDA: 85549382352.12.EEEC1ED
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf10.hostedemail.com (Postfix) with ESMTP id 91BBBC0015
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 09:52:54 +0000 (UTC)
-Authentication-Results: imf10.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=TCnSxxit;
-	spf=pass (imf10.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id 623896B05B4
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 04:55:35 -0500 (EST)
+Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id F11B78097B
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 09:55:34 +0000 (UTC)
+X-FDA: 85549388988.28.03DCE0B
+Received: from pdx-out-013.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-013.esa.us-west-2.outbound.mail-perimeter.amazon.com [34.218.115.239])
+	by imf18.hostedemail.com (Postfix) with ESMTP id BE5641C0009
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 09:55:32 +0000 (UTC)
+Authentication-Results: imf18.hostedemail.com;
+	dkim=pass header.d=amazon.com header.s=amazoncorp2 header.b=UHhPxBwy;
+	spf=pass (imf18.hostedemail.com: domain of "prvs=8037e1a14=graf@amazon.de" designates 34.218.115.239 as permitted sender) smtp.mailfrom="prvs=8037e1a14=graf@amazon.de";
+	dmarc=pass (policy=quarantine) header.from=amazon.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797414774;
-	b=pVdDhndzlHHf6Dp4rRALue1gVnp/D+nhirCSw27fE5pQgrIi8TKYk9CnbcJUHEpDc+QyA5
-	BJhrpw7/vTUsr2240WyUFxKbv0bt+/1Ux0DQUpjZFAX/4Lmz5W5psCRsg+kOmyYfSaLIuP
-	xjZfkPe6dwHNDINrqtuRbOwwwNT9xac=
+	t=1797414933;
+	b=D7xr5aitiPK48gzk3G+nmaLbqK9uDPnob9lmWUfOVWr/jgIiI2xa+Wp3sL3y3od60EQbbu
+	Yamrfk3EA/hLPwU/JOprc/1wOZU+tJS43tD08PQXxjlnVYSqjR20IrfL90i+yTaR3x3EM0
+	PjEQLejAyLI0YMGi+wgyRSjWIEYgYZQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797414774;
+	s=arc-20220608; t=1797414933;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=vne5x4rS/Sy5JZ5bE24tGP0wnSSZUX9ylXf6fCi/lw4=;
-	b=1D7+2OyUQ26AX05U3LyTA/x0r6G9hsODwOCRDFHK2sALSj/Bsg6uR3ShFB/yGkwqOzy6+a
-	I5hMM3bO7FIdVGHDhJip8vkFjHHSfbMwLiLZho8Zcj7yN8AYk8Dnduv2eHpUiZ0NXvJrvE
-	AsRF5VsWyfSmFQCI3dwyu2NpibmVMo0=
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=c7QocI3XKCp3fN5AtAozsxMTvbQKTiWKP5Zp8UHGfEY=;
+	b=Rv6bydLfotVr9B0X96T6Wx5+2g+6iaqrXPeM8V4o+0x0VkYpIR05/AfvToIpvCxkD78xPZ
+	2y58z+5zypVsydBXhfu3zOPEDO7EtD8Mj4esVMBKK1LcWGzswgpjjMOeRnKpIOXPg6omyP
+	ZdjTOSUjQ/rqhYky0pRzHbkfh691MGY=
 ARC-Authentication-Results: i=1;
-	imf10.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=TCnSxxit;
-	spf=pass (imf10.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 6F2D2443F8;
-	Wed, 16 Dec 2026 09:52:53 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88F721F00936;
-	Wed, 16 Dec 2026 09:52:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797414773;
-	bh=vne5x4rS/Sy5JZ5bE24tGP0wnSSZUX9ylXf6fCi/lw4=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=TCnSxxit0CsyJ7xR3ewPoe4Yen5gzfr42/bWimoHY/xNo85/WSa872iK8a/n4zgs6
-	 7DeGm4KqRJgzkLop/ga81B8VqLoyefp/79AkEBQPgvhd8KcmgaDmb0DpOc3YpqEBoL
-	 U/C+3YC9vRcaf14OngZG8kpjh+PzyNg1NbxCFn4rOFvi/3MdXDc9OCAAjbJ/QB52aX
-	 MpIgKuhIptd9/qPbTKUHguLqabl6hxhmI8EqOmEriBhTSob5LzSOhvw/vnEFue9t3/
-	 oRQRp5qDumntKY9vwl9v5Mgq7iRkolAHEJcVNS+VUL5xn9VoALGnApd9Xd0jUcAe9r
-	 CY56xqP0PR3gg==
-Message-ID: <e0b4b3e7-32cf-4b73-b2d8-c0da993c83a6@kernel.org>
-Date: Wed, 16 Dec 2026 10:52:44 +0100
+	imf18.hostedemail.com;
+	dkim=pass header.d=amazon.com header.s=amazoncorp2 header.b=UHhPxBwy;
+	spf=pass (imf18.hostedemail.com: domain of "prvs=8037e1a14=graf@amazon.de" designates 34.218.115.239 as permitted sender) smtp.mailfrom="prvs=8037e1a14=graf@amazon.de";
+	dmarc=pass (policy=quarantine) header.from=amazon.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1797414932; x=1828950932;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=c7QocI3XKCp3fN5AtAozsxMTvbQKTiWKP5Zp8UHGfEY=;
+  b=UHhPxBwyw/lm8nOq5GOLlaFU6Sj91dHEaorFPpUSGnpBPXpsvsA8gteC
+   YlvviaLxmAYcHeyDoMrqr7W+2EZ6RTocCRZkdr/RVLBFcLfBEQHHjTUtO
+   Ll+CpJUWNuey9pC+1jTmt4Qqj93P4R1Dn2fmNV1hB2r7/3Fz0qBhiY5l5
+   8UNifM6zB0IsoX7s3zl7Je+0nCvqRVvSF21YUa61lexRA9HKGGM1BVUnI
+   BB6F8wOLkyPGzGIbZ736oWL0/Q+rS01G1LIO6vd/KZLphKnCnGtRRuNpc
+   LyDlx2Wxipnnb7KsVO6SV7wyP1PH/kgpuShtNXU70I/SMTuksyP7yS40o
+   A==;
+X-CSE-ConnectionGUID: tpTI2r//SBaT3gfHYxq2zg==
+X-CSE-MsgGUID: Uh/e016HTjSdVhxn93IzDw==
+X-IronPort-AV: E=Sophos;i="6.29,106,1794873600"; 
+   d="scan'208";a="36949746"
+Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
+  by internal-pdx-out-013.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 09:55:29 +0000
+Received: from EX19MTAUWA002.ant.amazon.com [205.251.233.234:22612]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.11.172:2525] with esmtp (Farcaster)
+ id 3aef8c6a-9114-4bdf-b73e-ad1e7f0e39f1; Wed, 16 Dec 2026 09:55:28 +0000 (UTC)
+X-Farcaster-Flow-ID: 3aef8c6a-9114-4bdf-b73e-ad1e7f0e39f1
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWA002.ant.amazon.com (10.250.64.202) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Wed, 16 Dec 2026 09:55:28 +0000
+Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
+ EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Wed, 16 Dec 2026 09:55:24 +0000
+From: Alexander Graf <graf@amazon.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
+	<arnd@arndb.de>
+CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, Marek Szyprowski
+	<m.szyprowski@samsung.com>, Robin Murphy <robin.murphy@arm.com>,
+	<linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
+	<iommu@lists.linux.dev>, Paolo Bonzini <pbonzini@redhat.com>, "Stefano
+ Garzarella" <sgarzare@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>,
+	Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand
+	<david@kernel.org>, Mike Rapoport <rppt@kernel.org>, <diapop@amazon.com>,
+	<mancio@amazon.com>, <mknaust@amazon.com>, <nh-open-source@amazon.com>,
+	<kvm@vger.kernel.org>, <virtualization@lists.linux.dev>, <linux-mm@kvack.org>
+Subject: [PATCH v2 00/40] nitro_enclaves: Add support for Nitro Sandboxes
+Date: Wed, 16 Dec 2026 09:54:36 +0000
+Message-ID: <cover.1797062402.git.graf@amazon.com>
+X-Mailer: git-send-email 2.47.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [GIT PULL] mm.git MM updates for 7.5-rc1, second batch
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: linux-mm@kvack.org, mm-commits@vger.kernel.org,
- linux-kernel@vger.kernel.org, Tejun Heo <tj@kernel.org>,
- Kiryl Shutsemau <kas@kernel.org>, Ridong Chen <chenridong@xiaomi.com>,
- Kairui Song <kasong@tencent.com>, Yeoreum Yun <yeoreum.yun@arm.com>,
- "Abhishek Bapat," <abhishekbapat@google.com>,
- Lorenzo Stoakes <ljs@kernel.org>, Tal Zussman <tz2294@columbia.edu>,
- Harry Yoo <harry@kernel.org>, Michal Hocko <mhocko@kernel.org>,
- Johannes Weiner <hannes@cmpxchg.org>, Mike Rapoport <rppt@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>
-References: <20261215211810.b9a46f1cc30610e419f33b1b@linux-foundation.org>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <20261215211810.b9a46f1cc30610e419f33b1b@linux-foundation.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWA003.ant.amazon.com (10.13.139.47) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 X-Rspam-User:
-X-Rspamd-Queue-Id: 91BBBC0015
-X-Rspamd-Server: rspam03
-X-Stat-Signature: wq3qqnrus11yajja56kh6t4y8cm9eg9q
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: BE5641C0009
+X-Stat-Signature: ctpft3yjgq37id8fxo9z1j9cwboaccbw
+X-Spam-Status: No, score=-15.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham autolearn_force=no
 	version=4.0.1
-X-HE-Tag: 1797414774-417298
-X-HE-Meta: U2FsdGVkX1+qTmhXZlZFxvdJq/dFsN9TwzEHIPgwnj1Tk+g8TYye0SxW7HWFrW0u3wYAIZrD9qwMMayuUbSowWSYk8WRulOMiY0+4Gr3D56m1mETAzwZch5sH3mg1qEUHSoCzebNXYQCCm1XnXHEo8eLGORPdB3xI4Dl0vtnRXO7zFLQkq66EQTmwxGpFJcCbiMxtA6Bdsr+XBYYIQGc3k+WnGIzuF9MH/lIb2eoFu+Iv5ZAKpQsHePN5hQxHGBs2SXaaRn4vuO6wEqJaHxHyqaB6NH5OXvn0i644i0pYXU9Nb3iVanCdcEpu5rqWm0I5J6k3rWB8v56WZevdB8q/1FB0nf0FU3hwp0K73CkyT7Ic5e4CZOeAwtb0CVMb+V/ERo5quQ67qgBFiZrCJ4dEvijtv/IuVJnLLPTs2gy9UofKFirv4GP3WFu8oLgR5x4UxzXD0jIoOyH1agRiGMxFnob8/AaX5ZVWHK1aOLb+Qz10F9lSpM9xSz8v/DYNJS2DHLk7aogTNyODUSVzRfSVDAnPsv5PpCAU9ERDWUPcewLQSbLFPw7pzcxwwDO+UQ2tBEOSKRLcVjDolXXCkYvW08dbMvuP40MEPOOWbv4y5hHFSq3u5ag+36c748t2l0AIP1BXOAJ74aIt7M48q6lESRbW5olilgQ7H0zcI9W8daIUabOzjbdPM2pU67K8CSTmOdoeIeqpl8vBYRhLrxI0IJKYkJaH3kQmOnH3Hn2N8rCKTi0X065N4hLrmrrWvWydymK7x0gIyrrrUvtA+d4G4Kzh+ciGQQ8naVlvFpIuAjXOnxBsbXl5EJYfsti2WhRO+yPVzLJmvhfvhsyRPYqraWQMvEafQ/V4lzbZYEk48FEowiJY2/Qgn/+1nFhRbNrLE5XWozuz93+/z7CTPJXA8XKku7n0NUx/oA4Z1VOd7kt1z5BFB+m5hoqOACCB+2TrNIxWBSklnvlJJjPztj
- Oyw4ACDy
- 0oLhRZjyLr55NiwwL1Ohf8lgRslzM6eMxTeHKC89QouXM27SoybJS41cqi2kEWSGp0apfRoVxXihjk/XNSLdSP6BjMn5czT7+9nYXB02OyDjAks/UXixNw6tZfcycugDNRqwcr+zZw+70yHN6kHxfXvFmDd1XOiOc9NzWdpi3KpJU9/h1bDOiWJvi3rz9VeoB1lvEgMt7f3GYuf13Jbo/DWUbs99NbCZPqdCPSW06vUOn6y+zY8SPEkFYWYClZO71FAPKSFBq6nT4FvTLA+pwkK/A9lgrjyiqTaH1B1PTJax5Qrm4bF9Ngbc8RcYLY9rJyDkQyMW0JZAME56PP9Voq90EktqSRtVAN34acGnnqJEPCzjinGoErTChKm9ADnGF3eMTNaKl+UtIkbDFu1D4cwxtpQQXvfOmr8mZp7TZJruFZQUeLFI+zpaRU3cdDPGuAwCAtwJriJ5SXrMrCesouFi06RXhtgApAwGBHXlmz+QaC4dAFVu7GjOfeoDGtLghs/r9IZwyZmSpxKDxvCmqT/02TZSOd7ONAEdIVHbSwxYrOMNJC3GbLmqMnCFhf9eJci7T
+X-HE-Tag: 1797414932-729412
+X-HE-Meta: U2FsdGVkX18d4PNCmBhgP4TckY2AKXOS6CDHTeuMLed+FYVnTPmlBvuB30HdxPxHJMNtqosGClbVvtSJtYxIkPRumsfyQc1Tq93JAtlExTO/ny4kYoofO1l81X3v4nK9JKg9bMhCyoOnCQJmM9+y+BvRAuVWqDKduJPWQ3lIuMNjK88x4akUM8P4/YdfPM84XJn8Ibktus/+7ECcwFAzcVUpMEh2eUIEpMtyLdnOCN/tEdFkWsad1P/do8shXJBCqjQVywgP87sR1PfB6+gglre+SeM0Psp9jz4S06PHcKCWIaWyuRsU/VZo7ANcGF8fgkQhuXZFj4Ac0lWbm5kw6Pz44M1OrZvkKGeXqhPVctrqNQCVbNbLge4VL21H82wPlvaPQyFYNXsgQANfUUzjKcFiQbm3z8zn4v2CRq0fIobZMkwWUwHbA0Y83VKT97tFJB/QzVvKbWuL9KL3vY92TPl3HPqZzvi5PpOf592jv1y7Qkvulr5chO6JuAbz5mYQQ+yPE8xvTpJd690Pepkbo0jT8vp/NwplngFsYfrYAsEyjWmz19bXcMoG5zq1vTqZt3c9QhEG1Yre93dLHZfj8b9S/ji+hZTEVTosY2RbtpF+gFdSKtvqBtyq1CwUAJbIVaHfMUNc76KgITFabfyGZsDQm7ECtqacA/qiPj0GmD08grRJZ397mA48hPoWn/tVIp4Yuf2aGv8PFzuI4gzwkolwvztlGTLcqrPI8rh42IEZJBhI+VZYzYlj0EpXs2FUHJfy4qer7h923UQr0r4xZLNZqPzMom/LXiTxhW1E3IJc2s4hIKg/6Iw3k+DE30Do0lWKx4cEeY00SXfvc8Vmuta4gBrVEsPMym7ilbDm81bjjnYfh6wyJre3jdacaRhS5SWAOOJ9Jm9Y5ONwTv3YhWj/Q3QiaNECMJeZKaV9BIbre6NoUSGGuyMFlpH9MeShCdlAJ74hR4XSoXJcEjS
+ ZX47BMfe
+ UlcbTMsxpgL0WVTP2xqLX8iYD1ZUglvuRljV6O/yalxM3qaxzbXQxc6Nw+URswGQ5t9hRLwbBPoiwfBED3A0cpl3vdCvrjYEMSXF029OSXyd8Pu12CPHqjdQRsB5uoZqQdAcHnStSx+TF075pbSbdhMhB0/HK0e9WUz82IpXkCoUzIG9PUm1y57E8mRUqThucJH9Ma1l7C3IQdMlFX/ufSjbb4NOVrcUsD7S1iIvaXvEi/vOZz7qnHvwzg9C3Kh8MzP2gZ13ggefKNuM6F+Yq4P4E6i1c+qji1acrBGY3G1oFkZCvAuCExNzjkbHGagDPQ671x+tTq8f46j2jrC+qPwTqBrv/rqLLTd8UMuTkAWwafsSlqp1XJHWfgdIB313JlSMhlBtZ1IiTwYfcFbdixAukp50TXRQHDKTAJuOIhsPQ0MhtXkNdOOP7jdW1nYUrxqMJfyDcobFtDxmEOyHXeobKwe4d+LIm04+RbikI6E3O9jMzwFMXJQn445107pHTnmCbb8cg9sD3f+RJFQLWI9GNl9l8YwbTXvvEzjYW5ldjun7NNcxHIeB41bEiuhAufvIa37dB6f1T1A+Vx0HOWsYK72vblArBiU1eGuW2tAgmqB3U4FV0gvfOZgDp3QXIz3ymHhcXhB5R26ySLJyKN9bIJvrSJFedslf4hGORfcfx060YYbz+N0bCoGpM8serqF5xbpYpiJ1+JBOyNyFaIljMh5QeX7sbJTihhn1dCLqQEY36jzDW7UTgx2maLeS8jYikIjwD/dHQrm4WOO5jSl0YLRRpOBgKW/FsNszDG5SH/CHJvftzNNBdHWtFMbXE7+HdMrGVWLdmY0aX4f9xvKn2cNh5WvRaaN1kb1y0i1+oLyU2fgUXQymlgVWcmzTfsfTslmd6kTzB1BwwOIgp37nPt94wdu87IP9r
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -148,405 +121,166 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/16/26 06:18, Andrew Morton wrote:
-> 
-> David, please merge this followup batch of merge window material.
+Nitro Sandboxes [1] are a new EC2 feature that build on top of the
+technical foundations of Nitro Enclaves - an EC2 feature that allows
+you to spawn a virtio-vsock-only VM sibling constructed out of resources
+donated by the VM you execute in.
 
-Thanks, pulled. Compiles are still running but looks good so far.
+Nitro Sandboxes build on that concept and the same hypervisor interface,
+but add the ability to implement virtio devices in the parent, run vCPUs
+oversubscribed, add device hotplug support and allow to spawn a sandbox
+without attestation, but shared memory. They also boot a full EC2-like VM
+that runs with a UEFI stack and executes the EIF-wrapped kernel as UEFI
+executable.
 
-> 
-> This is the messy bit.  Numerous rejects against other MM trees which
-> you've already encountered and dealt with.  
+In combination, Nitro Sandboxes provide a way to create a confidential
+compute VM for almost all workloads, but without the biggest gaps that
+other confidential compute offerings have: The parent has no timing
+control and the parent also has no control over the base device model,
+such as timers, PCIe, UART, etc. All base devices are implemented in
+Nitro.
 
-Same conflict resolutions as I was carrying in mm-next -> next. I'll CC
-relevant people just so they can chime in if anything in the final conflict
-resolution looks odd.
+This series adds parent-side support for Nitro Sandboxes to the
+nitro_enclaves driver.
 
-Thanks to "git rerere" this was mostly automatic :)
+This supports adds a few non-obvious technical foundations:
 
+guest_memfd like CMA allocator - With Nitro Enclaves, memory came from
+hugetlbfs and user space maintained visibility into it. That led to a
+few problems. With this new enablement, we add a guest_memfd like
+allocator that seeds from CMA, allows the parent to seed the EIF before
+hand-over and then loses any mechanism to access donated memory. Thanks
+to CMA, it also provides much larger contiguous chunks than 2M huge pages.
 
-$ git show --remerge-diff HEAD
-[snip]
-diff --git a/include/linux/alloc_tag.h b/include/linux/alloc_tag.h
-remerge CONFLICT (content): Merge conflict in include/linux/alloc_tag.h
-index 54e2d2d4d8da..f1849a4fc0ff 100644
---- a/include/linux/alloc_tag.h
-+++ b/include/linux/alloc_tag.h
-@@ -134,7 +134,8 @@ static inline bool mem_alloc_profiling_enabled(void)
+Virtio notifications - To implement virtio in the parent, we need to
+handle notifications in both directions. Parent to sandbox goes through
+a BAR write; sandbox to parent through multiplexed IRQs. We provide
+eventfd support in both directions, which also enables vhost support.
 
- static inline void alloc_tag_set_inaccurate(struct alloc_tag *tag)
- {
--	atomic_or(CODETAG_FLAG_INACCURATE, &tag->ct.flags);
-+	if (tag)
-+		atomic_or(CODETAG_FLAG_INACCURATE, &tag->ct.flags);
- }
+NUMA - With Nitro Sandboxes, NUMA became a first class citizen and all
+APIs now support NUMA targeting.
 
- static inline bool alloc_tag_is_inaccurate(struct alloc_tag *tag)
-@@ -279,20 +280,6 @@ static inline void alloc_tag_sub(union codetag_ref *ref, size_t bytes, const voi
- 	ref->ct = NULL;
- }
+Memory Donations - Every sandbox requires hypervisor memory. To allow
+for a larger scale of sandboxes you can run, we add a way to donate
+memory from the parent to the hypervisor. The user visible effect of
+that is that there is a slot limit sysfs file which you can increase.
+On write, we allocate physically contiguous CMA memory and donate it.
 
--<<<<<<< a570b512ff00 (Merge tag 'mm-core-7.5-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/mm/core into for-linus)
--static inline void alloc_tag_set_inaccurate(struct alloc_tag *tag)
--{
--	if (tag)
--		tag->ct.flags |= CODETAG_FLAG_INACCURATE;
--}
--
--static inline bool alloc_tag_is_inaccurate(struct alloc_tag *tag)
--{
--	return !!(tag->ct.flags & CODETAG_FLAG_INACCURATE);
--}
--
--=======
-->>>>>>> 68d9de88d78d (selftests: cgroup: fix pipe fd leak in test_memcg_sock())
- #define alloc_tag_record(p)	((p) = current->alloc_tag)
+This series depends on v3 of "nitro_enclaves: Fix enclave release, command
+retries and the CPU pool", which I posted earlier at
+https://lore.kernel.org/r/cover.1797062400.git.graf@amazon.com
 
- #else /* CONFIG_MEM_ALLOC_PROFILING */
-diff --git a/include/linux/oom.h b/include/linux/oom.h
-remerge CONFLICT (content): Merge conflict in include/linux/oom.h
-index 6618bcb4fd35..0963319ab74f 100644
---- a/include/linux/oom.h
-+++ b/include/linux/oom.h
-@@ -76,12 +76,6 @@ static inline bool tsk_is_oom_victim(struct task_struct * tsk)
- 	return tsk->signal->oom_mm;
- }
+I used Kiro, an AI coding assistant running Claude Opus and GPT models,
+to draft the initial code and patch descritptions.
 
--<<<<<<< a570b512ff00 (Merge tag 'mm-core-7.5-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/mm/core into for-linus)
--/**
-- * check_stable_address_space - check whether the address space of an mm is
-- *				still stable
-- * @mm: the mm to check
--=======
- /*
-  * Use this helper if tsk->mm != mm and the victim mm needs a special
-  * handling. This is guaranteed to stay true after once set.
-@@ -91,14 +85,10 @@ static inline bool mm_is_oom_victim(struct mm_struct *mm)
- 	return mm_flags_test(MMF_OOM_VICTIM, mm);
- }
+I validated all new functionality on x86_64 and arm64 as well as ensured
+that Nitro Enclaves are still fully functional after this patch series.
 
--/*
-- * Checks whether a page fault on the given mm is still reliable.
-- * This is no longer true if the oom reaper started to reap the
-- * address space which is reflected by MMF_UNSTABLE flag set in
-- * the mm. At that moment any !shared mapping would lose the content
-- * and could cause a memory corruption (zero pages instead of the
-- * original content).
-->>>>>>> 68d9de88d78d (selftests: cgroup: fix pipe fd leak in test_memcg_sock())
-+/**
-+ * check_stable_address_space - check whether the address space of an mm is
-+ *				still stable
-+ * @mm: the mm to check
-  *
-  * Checks whether a page fault on the given mm is still reliable. This is no
-  * longer true once the OOM reaper or process_mrelease() started reaping the
-diff --git a/include/linux/userfaultfd_k.h b/include/linux/userfaultfd_k.h
-remerge CONFLICT (content): Merge conflict in include/linux/userfaultfd_k.h
-index f8030c368f0d..5909c0f04407 100644
---- a/include/linux/userfaultfd_k.h
-+++ b/include/linux/userfaultfd_k.h
-@@ -249,7 +249,6 @@ static inline bool userfaultfd_huge_pmd_rwp(struct vm_area_struct *vma,
- 	return userfaultfd_rwp(vma) && pmd_uffd(pmd);
- }
+[1] https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/amazon-ec2-nitro-sandboxes.html
 
--<<<<<<< a570b512ff00 (Merge tag 'mm-core-7.5-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/mm/core into for-linus)
- static inline bool userfaultfd_pte_protected(struct vm_area_struct *vma,
- 					     pte_t pte)
- {
-@@ -262,10 +261,7 @@ static inline bool userfaultfd_huge_pmd_protected(struct vm_area_struct *vma,
- 	return userfaultfd_protected(vma) && pmd_uffd(pmd);
- }
+Alex
 
--static inline bool userfaultfd_armed(struct vm_area_struct *vma)
--=======
- static __always_inline bool userfaultfd_armed(struct vm_area_struct *vma)
-->>>>>>> 68d9de88d78d (selftests: cgroup: fix pipe fd leak in test_memcg_sock())
- {
- 	return vma_test_any_mask(vma, __VMA_UFFD_FLAGS);
- }
-@@ -409,7 +405,6 @@ static inline bool userfaultfd_huge_pmd_rwp(struct vm_area_struct *vma,
- 	return false;
- }
+Changes in v2:
 
--<<<<<<< a570b512ff00 (Merge tag 'mm-core-7.5-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/mm/core into for-linus)
- static inline bool userfaultfd_pte_protected(struct vm_area_struct *vma,
- 					     pte_t pte)
- {
-@@ -422,10 +417,7 @@ static inline bool userfaultfd_huge_pmd_protected(struct vm_area_struct *vma,
- 	return false;
- }
+  - Rebase onto v7.4-rc6
+  - Allow NE_ALLOC_MEMORY on a running enclave
+  - Say "flags" instead of "flag word" in the uapi header
+  - Rebase onto the reworked CPU pool fixes (Sashiko)
+  - Say the slot pool granule size in the donation patch
+  - Charge NE_ALLOC_MEMORY to the user instead of to the mm
+  - Copy from user space before taking a lock the event worker waits for
+  - Show slot_pool only on a device with a slot pool, and make limit root
+    only
+  - Refuse NE_SET_INFO_PAGE, NE_ADD_DEVICE and NE_UPDATE_DEVICE_CONFIG on a
+    slot without NE_ENCLAVE_PCIE_MODE
 
--static inline bool userfaultfd_armed(struct vm_area_struct *vma)
--=======
- static __always_inline bool userfaultfd_armed(struct vm_area_struct *vma)
-->>>>>>> 68d9de88d78d (selftests: cgroup: fix pipe fd leak in test_memcg_sock())
- {
- 	return false;
- }
-diff --git a/mm/gup.c b/mm/gup.c
-remerge CONFLICT (content): Merge conflict in mm/gup.c
-index 6d826ec3096e..a5a4e95f8313 100644
---- a/mm/gup.c
-+++ b/mm/gup.c
-@@ -3035,24 +3035,13 @@ static unsigned long gup_fast_pte_range(pmd_t pmd, pmd_t *pmdp,
- 		 * see Documentation/core-api/pin_user_pages.rst for
- 		 * details.
- 		 */
--<<<<<<< a570b512ff00 (Merge tag 'mm-core-7.5-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/mm/core into for-linus)
- 		if ((flags & FOLL_PIN) && arch_make_folio_accessible(folio))
- 			goto out;
--=======
--		if ((flags & FOLL_PIN) && arch_make_folio_accessible(folio)) {
--			gup_put_folio(folio, 1, flags);
--			goto pte_unmap;
--		}
--		folio_inc_lru_refs_fast(folio);
--		pages[nr_pages] = page;
--		nr_pages++;
--	} while (ptep++, addr += PAGE_SIZE, addr != end);
-->>>>>>> 68d9de88d78d (selftests: cgroup: fix pipe fd leak in test_memcg_sock())
+v1: https://lore.kernel.org/r/cover.1794300002.git.graf@amazon.com
 
- 		if (nr_batch > 1 && try_grab_folio(folio, nr_batch - 1, flags))
- 			nr_batch = 1;
+Alexander Graf (40):
+  nitro_enclaves: Allow the CPU pool to span NUMA nodes
+  nitro_enclaves: Add NE_ADD_ANY_VCPU
+  nitro_enclaves: Expose CPU pool state under sysfs
+  nitro_enclaves: Document multi-NUMA CPU pools
+  dma-contiguous: add dma_get_numa_cma_area() accessor
+  nitro_enclaves: Add NE_ALLOC_MEMORY ioctl
+  nitro_enclaves: Add NE_MEMORY_SHARED
+  nitro_enclaves: Add NE_ADD_MEMORY_REGION
+  nitro_enclaves: Document the memory pool
+  nitro_enclaves: Add NE_CREATE_VM2 with a launch flag word
+  nitro_enclaves: Add NE_ENCLAVE_PCIE_MODE launch flag
+  nitro_enclaves: Name the device's error codes in the UAPI header
+  nitro_enclaves: Log a reached device limit at info level
+  nitro_enclaves: Add NE_SET_INFO_PAGE
+  nitro_enclaves: Document the info page in the memory pool
+  nitro_enclaves: Turn the command reply into a per-command union
+  nitro_enclaves: Add the slot pool donation commands
+  nitro_enclaves: Donate memory for the slot pool
+  nitro_enclaves: Add the slot pool growth commands
+  nitro_enclaves: Add a helper to grow the slot pool
+  nitro_enclaves: Document the slot pool
+  nitro_enclaves: Expose slot pool state under sysfs
+  nitro_enclaves: Add the device add command
+  nitro_enclaves: Add NE_ADD_DEVICE
+  nitro_enclaves: Read the interrupt multiplexer geometry at probe
+  nitro_enclaves: Donate a bitmap page per multiplexed vector
+  nitro_enclaves: Dispatch multiplexed interrupts to per-queue bindings
+  nitro_enclaves: Add NE_SET_NOTIFY_EVENTFD
+  nitro_enclaves: Report the device's info notification
+  nitro_enclaves: Count multiplexed interrupts under debugfs
+  nitro_enclaves: Map the doorbell window at probe
+  nitro_enclaves: Add NE_SET_VRING_CALL
+  nitro_enclaves: Assert the layout of the ioctl argument structs
+  nitro_enclaves: Pass on the Nitro Sandbox launch flags
+  nitro_enclaves: Add NE_ENCLAVE_DIRECT_MODE
+  nitro_enclaves: Add NE_ENCLAVE_PCIE_HOTPLUG_MODE
+  nitro_enclaves: Add NE_ENCLAVE_CPU_OVERCOMMIT_MODE
+  nitro_enclaves: Add NE_GET_CAPS
+  nitro_enclaves: Add NE_UPDATE_DEVICE_CONFIG
+  nitro_enclaves: Document the driver side of Nitro Sandboxes
 
--		folio_set_referenced(folio);
-+		folio_inc_lru_refs_fast(folio);
- 		for (i = 0; i < nr_batch; i++)
- 			pages[nr_pages + i] = page + i;
- 		nr_pages += nr_batch;
-diff --git a/mm/khugepaged.c b/mm/khugepaged.c
-remerge CONFLICT (content): Merge conflict in mm/khugepaged.c
-index 25ecb8d6b581..d0a07f83b006 100644
---- a/mm/khugepaged.c
-+++ b/mm/khugepaged.c
-@@ -384,16 +384,11 @@ int hugepage_madvise(struct vm_area_struct *vma,
- {
- 	switch (advice) {
- 	case MADV_HUGEPAGE:
--<<<<<<< a570b512ff00 (Merge tag 'mm-core-7.5-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/mm/core into for-linus)
- 		/* PTE batching doesn't work reliably. */
- 		if (vma_test_single_mask(vma, VMA_SHADOW_STACK))
- 			break;
--		*vm_flags &= ~VM_NOHUGEPAGE;
--		*vm_flags |= VM_HUGEPAGE;
--=======
- 		vma_flags_clear(vma_flags, VMA_NOHUGEPAGE_BIT);
- 		vma_flags_set(vma_flags, VMA_HUGEPAGE_BIT);
-->>>>>>> 68d9de88d78d (selftests: cgroup: fix pipe fd leak in test_memcg_sock())
- 		break;
- 	case MADV_NOHUGEPAGE:
- 		vma_flags_clear(vma_flags, VMA_HUGEPAGE_BIT);
-diff --git a/mm/vmscan.c b/mm/vmscan.c
-remerge CONFLICT (content): Merge conflict in mm/vmscan.c
-index f8da9c52953c..bd966d911f04 100644
---- a/mm/vmscan.c
-+++ b/mm/vmscan.c
-@@ -72,122 +72,7 @@
- #include "swap.h"
-
- #define CREATE_TRACE_POINTS
--<<<<<<< a570b512ff00 (Merge tag 'mm-core-7.5-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/mm/core into for-linus)
--#include <trace/events/vmscan.h>
--
--struct scan_control {
--	/* How many pages shrink_list() should reclaim */
--	unsigned long nr_to_reclaim;
--
--	/*
--	 * Nodemask of nodes allowed by the caller. If NULL, all nodes
--	 * are scanned.
--	 */
--	const nodemask_t *nodemask;
--
--	/*
--	 * The memory cgroup that hit its limit and as a result is the
--	 * primary target of this reclaim invocation.
--	 */
--	struct mem_cgroup *target_mem_cgroup;
--
--	/*
--	 * Scan pressure balancing between anon and file LRUs
--	 */
--	unsigned long	anon_cost;
--	unsigned long	file_cost;
--
--	/* Swappiness value for proactive reclaim. Always use sc_swappiness()! */
--	int *proactive_swappiness;
--
--	/* Can active folios be deactivated as part of reclaim? */
--#define DEACTIVATE_ANON 1
--#define DEACTIVATE_FILE 2
--	unsigned int may_deactivate:2;
--	unsigned int force_deactivate:1;
--	unsigned int skipped_deactivate:1;
--
--	/* zone_reclaim_mode, boost reclaim */
--	unsigned int may_writepage:1;
--
--	/* zone_reclaim_mode */
--	unsigned int may_unmap:1;
--
--	/* zone_reclaim_mode, boost reclaim, cgroup restrictions */
--	unsigned int may_swap:1;
--
--	/* Not allow cache_trim_mode to be turned on as part of reclaim? */
--	unsigned int no_cache_trim_mode:1;
--
--	/* Has cache_trim_mode failed at least once? */
--	unsigned int cache_trim_mode_failed:1;
--
--	/* Proactive reclaim invoked by userspace */
--	unsigned int proactive:1;
--
--	/*
--	 * Cgroup memory below memory.low is protected as long as we
--	 * don't threaten to OOM. If any cgroup is reclaimed at
--	 * reduced force or passed over entirely due to its memory.low
--	 * setting (memcg_low_skipped), and nothing is reclaimed as a
--	 * result, then go back for one more cycle that reclaims the protected
--	 * memory (memcg_low_reclaim) to avert OOM.
--	 */
--	unsigned int memcg_low_reclaim:1;
--	unsigned int memcg_low_skipped:1;
--
--	/* Shared cgroup tree walk failed, rescan the whole tree */
--	unsigned int memcg_full_walk:1;
--
--	unsigned int hibernation_mode:1;
--
--	/* One of the zones is ready for compaction */
--	unsigned int compaction_ready:1;
--
--	/* The allocation may not steal from other migratetypes' blocks */
--	unsigned int nofragment:1;
--
--	/* There is easily reclaimable cold cache in the current node */
--	unsigned int cache_trim_mode:1;
--
--	/* The file folios on the current node are dangerously low */
--	unsigned int file_is_tiny:1;
--
--	/* Always discard instead of demoting to lower tier memory */
--	unsigned int no_demotion:1;
--
--	/* Allocation order */
--	s8 order;
--
--	/* Scan (total_size >> priority) pages at once */
--	s8 priority;
--
--	/* The highest zone to isolate folios for reclaim from */
--	s8 reclaim_idx;
--
--	/* This context's GFP mask */
--	gfp_t gfp_mask;
--
--	/* Incremented by the number of inactive pages that were scanned */
--	unsigned long nr_scanned;
--
--	/* Number of pages freed so far during a call to shrink_zones() */
--	unsigned long nr_reclaimed;
--
--	struct {
--		unsigned int dirty;
--		unsigned int congested;
--		unsigned int writeback;
--		unsigned int immediate;
--		unsigned int taken;
--	} nr;
--
--	/* for recording the reclaimed slab by now */
--	struct reclaim_state reclaim_state;
--};
--=======
- #include "trace_vmscan.h"
-->>>>>>> 68d9de88d78d (selftests: cgroup: fix pipe fd leak in test_memcg_sock())
-
- #ifdef ARCH_HAS_PREFETCHW
- static inline void prefetchw_prev_lru_folio(struct folio *folio,
-@@ -1416,7 +1301,6 @@ static bool may_enter_fs(struct folio *folio, gfp_t gfp_mask)
- }
-
- /*
--<<<<<<< a570b512ff00 (Merge tag 'mm-core-7.5-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/mm/core into for-linus)
-  * Maximum number of staged folios that shrink_folio_list() collects before
-  * it flushes the TLB.
-  */
-@@ -1513,7 +1397,9 @@ static int staged_folios_alloc_swap(struct staged_folios *staged,
- 	staged_folios_flush(staged);
- 	may_sync_discard = true;
- 	return folio_alloc_swap(folio, may_sync_discard);
--=======
-+}
-+
-+/*
-  * Legacy memcg reclaim has no dirty throttling and waits for writeback in
-  * shrink_folio_list() instead. That wait can deadlock against a filesystem
-  * freeze:
-@@ -1560,7 +1446,6 @@ static void memcg_wait_writeback(struct folio *folio)
- 			return;
- 		}
- 	}
-->>>>>>> 68d9de88d78d (selftests: cgroup: fix pipe fd leak in test_memcg_sock())
- }
-
- /*
-@@ -1767,16 +1652,12 @@ static unsigned int shrink_folio_list(struct list_head *folio_list,
- 			/* Case 3 above */
- 			} else {
- 				folio_unlock(folio);
--<<<<<<< a570b512ff00 (Merge tag 'mm-core-7.5-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/mm/core into for-linus)
- 				/*
- 				 * Don't wait for writeback while keeping
- 				 * staged folios locked.
- 				 */
- 				staged_folios_flush(&staged);
--				folio_wait_writeback(folio);
--=======
- 				memcg_wait_writeback(folio);
-->>>>>>> 68d9de88d78d (selftests: cgroup: fix pipe fd leak in test_memcg_sock())
- 				/* then go back and try same folio again */
- 				list_add_tail(&folio->lru, folio_list);
- 				continue;
-diff --git a/mm/vmscan.h b/mm/vmscan.h
-index 6551f0a6691a..a2c7e5446f97 100644
---- a/mm/vmscan.h
-+++ b/mm/vmscan.h
-@@ -77,6 +77,9 @@ struct scan_control {
- 	/* One of the zones is ready for compaction */
- 	unsigned int compaction_ready:1;
-
-+	/* The allocation may not steal from other migratetypes' blocks */
-+	unsigned int nofragment:1;
-+
- 	/* There is easily reclaimable cold cache in the current node */
- 	unsigned int cache_trim_mode:1;
+ .../sysfs-devices-virtual-misc-nitro_enclaves |  235 +
+ Documentation/virt/ne_overview.rst            |  256 +-
+ MAINTAINERS                                   |    1 +
+ drivers/virt/nitro_enclaves/Kconfig           |    3 +
+ drivers/virt/nitro_enclaves/ne_misc_dev.c     | 5071 +++++++++++++++--
+ drivers/virt/nitro_enclaves/ne_misc_dev.h     |  206 +-
+ .../virt/nitro_enclaves/ne_misc_dev_test.c    |   22 +
+ drivers/virt/nitro_enclaves/ne_pci_dev.c      | 1600 +++++-
+ drivers/virt/nitro_enclaves/ne_pci_dev.h      |  599 +-
+ include/linux/dma-map-ops.h                   |    7 +
+ include/linux/sched/user.h                    |    2 +-
+ include/uapi/linux/nitro_enclaves.h           | 1184 +++-
+ kernel/dma/contiguous.c                       |   36 +
+ samples/nitro_enclaves/ne_ioctl_sample.c      |   10 +-
+ 14 files changed, 8546 insertions(+), 686 deletions(-)
+ create mode 100644 Documentation/ABI/testing/sysfs-devices-virtual-misc-nitro_enclaves
 
 
-> And I'm presently seeing
-> five upcoming conflicts versus non-MM trees.  Those, along with Mark
-> and Sasha's resolutions are:
-> 
-> fs/super.c, vs fs-next tree:
-> https://lore.kernel.org/axAWVwYB_NkDYXFa@sirena.org.uk/
-> 
-> kernel/fork.c, vs fs-next tree:
-> https://lore.kernel.org/ayAFeRxgM0RAyQjm@sirena.org.uk/
-> 
-> mm/alloc_tag.c, vs fs-next tree:
-> https://lore.kernel.org/ayAFbiq0ReugLA_F@sirena.org.uk/
-> 
-> tools/testing/selftests/cgroup/test_memcontrol.c, vs cgroup tree:
-> https://lore.kernel.org/ayAoMsUpNdgoESEg@sirena.org.uk/
-> 
-> mm/alloc_tag, vs fs-next tree:
-> https://lore.kernel.org/20261213184407.1714862-1-sashal@kernel.org
-> 
-
-Ack, I'll point these out to Linus, thanks!
-
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+prerequisite-patch-id: 258b8c18168db49aacbda5156e33978b539666ab
+prerequisite-patch-id: 542b3d78fda912095b75a49becd1b93109befdbc
+prerequisite-patch-id: d7dba80cf6cdbf80d26679dffff1d65cfb3792ac
+prerequisite-patch-id: 318368e966c1925652b7976948f435d42b87c72f
+prerequisite-patch-id: eb35b5d713e7f50f6d1d02310c9afe10b1628fc6
+prerequisite-patch-id: 39a95bffd55d3e0bd5a182da5693a56feb3458de
+prerequisite-patch-id: 3e5dd7616829c0abbb67e96bb0a85e70d2ffa595
+prerequisite-patch-id: 759b5920f842d70e675770608d9088639c10559e
+prerequisite-patch-id: 99c6606e7b7703701a4eb6f3143d5594e148ec62
+prerequisite-patch-id: 9ddb5b971ed5bc15b8d3299b2d8a1be6a02e8263
+prerequisite-patch-id: e9cc48b0a3df828a115fbca1614cb9e0db1739ea
+prerequisite-patch-id: cd88e7e7f3fc9f53d05c980425b3a4495bf2a4be
+prerequisite-patch-id: a0c3a56907acac2297c800209faa2849a8df0e48
+prerequisite-patch-id: 5b5b5f137ac6385c24e6fe7e4a3a0aafe2194e19
+prerequisite-patch-id: ddda591788e29d6e811920b733ff00e7064bb806
+prerequisite-patch-id: b94dfc8bb1039740d88a30535445bb7b3dd1fe74
+prerequisite-patch-id: 35f5f0582930d62f9976cfc2dbb093e98d99b632
+prerequisite-patch-id: 883f545a287b207705785ae2b7043dc17c6b83ab
+prerequisite-patch-id: 9085d4b799e82556e746b9804f2cb6330edc6953
+prerequisite-patch-id: ea86014bb784ac8a8e69a1ccc60cbbcbdb412f13
+prerequisite-patch-id: 63dff43da52934a6e6f5e65c3e235a7114b6b4dc
+prerequisite-patch-id: 6474ee2f62b79962a32f166348518d172cfcb938
+prerequisite-patch-id: f53ee22764b5f13708cacd3e48a59a82d71a270c
 -- 
-Cheers,
+2.47.1
 
-David
 
