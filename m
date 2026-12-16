@@ -1,93 +1,126 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0CFB1606A31F
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 09:38:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B38AA606A31F
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 09:46:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=pW/ln0jV
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j55PhDlz
 Received: by kanga.kvack.org (Postfix)
-	id 24FFB6B05B2; Wed, 16 Dec 2026 04:38:00 -0500 (EST)
+	id A51486B05B2; Wed, 16 Dec 2026 04:46:00 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 227186B05B3; Wed, 16 Dec 2026 04:38:00 -0500 (EST)
+	id A293A6B05B3; Wed, 16 Dec 2026 04:46:00 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 164886B05B4; Wed, 16 Dec 2026 04:38:00 -0500 (EST)
+	id 9180C6B05B4; Wed, 16 Dec 2026 04:46:00 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id EB0BE6B05B2
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 04:37:59 -0500 (EST)
-Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id C9BDF140971
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 09:37:58 +0000 (UTC)
-X-FDA: 85549344636.18.BC39B98
-Received: from va-2-111.ptr.blmpb.com (va-2-111.ptr.blmpb.com [209.127.231.111])
-	by imf15.hostedemail.com (Postfix) with ESMTP id EF6F9A0012
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 09:37:55 +0000 (UTC)
-Authentication-Results: imf15.hostedemail.com;
-	dkim=pass header.d=bytedance.com header.s=2212171451 header.b="pW/ln0jV";
-	dmarc=pass (policy=quarantine) header.from=bytedance.com;
-	spf=pass (imf15.hostedemail.com: domain of lizhe.67@bytedance.com designates 209.127.231.111 as permitted sender) smtp.mailfrom=lizhe.67@bytedance.com
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 1898B6B05B2
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 04:46:00 -0500 (EST)
+Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id CA696C02BE
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 09:45:58 +0000 (UTC)
+X-FDA: 85549364796.25.9965429
+Received: from mail-pj2-f1.google.com (mail-pj2-f1.google.com [74.125.227.129])
+	by imf10.hostedemail.com (Postfix) with ESMTP id F2C5EC0002
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 09:45:56 +0000 (UTC)
+Authentication-Results: imf10.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=j55PhDlz;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf10.hostedemail.com: domain of chenwandun1@gmail.com designates 74.125.227.129 as permitted sender) smtp.mailfrom=chenwandun1@gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797413876;
-	b=5NRqVPC/GaSH8PjUg0+uc06lHQGEaio0B8sl/vVQIM7s9s/zNf25i/g/N/eL93Twh1T2f1
-	teAWpChaKfMPTWiEp7Itts903tErU6QdFe5xxlXJGZM9JaOdq2Wg9MpNOyTI9spzYUfOOu
-	HKhvdNnPCySJa7ow8IjkBMILR6SaaMQ=
+	t=1797414357;
+	b=yC2WThvAjPCDhZEf6GfeSh0KLMpsAsjj7csz9fv9OS8VlQXqMMEEJNhm0VeQ319vaKqIQt
+	TL4WAF8jynQNP5g8MXhmHceVmfCOY68JitJu1Gqv5zRj+U2aXBAb/02qyze6A8Ca8tzix8
+	D5UqamkD2+wrtnY7uQrjo0eQYWdxCL4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797413876;
+	s=arc-20220608; t=1797414357;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=rL9/UiRKlOvIbGClexvaLKVFHyi2ItyfwiJ+QI1Ggkc=;
-	b=jGDqkXiPKLFNN3A6jrkoDYoIF2sKYokMDk9tiltZzvSCXfKCDiVEwy23/DL2Gt4WWMnJzG
-	GTwmC1lMmS65WgLUnIZu5FFgUiP3WLwHfKxAqYrcwuQ5tbQp8CgpA1dWuAX9IcMzJj5NXz
-	+j5UEoubVNZ6M3Ec51xJajcZdWXaa+8=
+	bh=TVuCeCKkh0ZPBX74/q9OuQGNKB6iiZPqi9x5eByw4jE=;
+	b=zypm7upYueLIIoCbXYLSyTA+apHC/PZ+UmRjf1cYimXOaPeRR9Kd5XhJv/VCz4IpwzlH18
+	Uj3Idp8Xy4xQYKdgNYe1jC4HUVl6trLqwA2yjhY5FZTH4J3/Q7dUegiBvjTTtGYMVER9Cf
+	AiatyRSEIRr3UVz6X24SYN/FEgaP9HA=
 ARC-Authentication-Results: i=1;
-	imf15.hostedemail.com;
-	dkim=pass header.d=bytedance.com header.s=2212171451 header.b="pW/ln0jV";
-	dmarc=pass (policy=quarantine) header.from=bytedance.com;
-	spf=pass (imf15.hostedemail.com: domain of lizhe.67@bytedance.com designates 209.127.231.111 as permitted sender) smtp.mailfrom=lizhe.67@bytedance.com
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1797413870; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=rL9/UiRKlOvIbGClexvaLKVFHyi2ItyfwiJ+QI1Ggkc=;
- b=pW/ln0jVAsAZo1/G+yaaorYmBitVJUJStrymsoODD3boKCQnsKuxFOUrRnUMIO3Sw6IaDB
- Ke3OyYm/+GC1ZwGEbbA7vcc8h7cxlHAXB1RoSiazbDU18h1N+yENwQ2/C7iTX33O+k7St+
- pMLMpohyjIRxqoAGs37nYr1M2EhAUXxbv6FnsvDLX8PMIXP7mln+6f1g9sHPY8d3KnwuSN
- OwHk3H9FeSXpLO4ZFIaI3E5Ds7BdSEfrWSUu2Z/2glagVf0e5HooqMdaDoHbDzP+JBIkT1
- P9kI4GLhNpU1TQGg+ibSiAtd28bkE9R7eJKeRY505U0RhckvAap22dHKVCjVbg==
-Date: Wed, 16 Dec 2026 17:37:29 +0800
+	imf10.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=j55PhDlz;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf10.hostedemail.com: domain of chenwandun1@gmail.com designates 74.125.227.129 as permitted sender) smtp.mailfrom=chenwandun1@gmail.com
+Received: by mail-pj2-f1.google.com with SMTP id 98e67ed59e1d1-3b83df6aef6so907119a91.0
+        for <linux-mm@kvack.org>; Wed, 16 Dec 2026 01:45:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797414356; x=1798019156; darn=kvack.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=TVuCeCKkh0ZPBX74/q9OuQGNKB6iiZPqi9x5eByw4jE=;
+        b=j55PhDlzftmj7pBVK0WSE6lA/GALiKUOt+KflKcuppRiIVXa3iboqIdWXnTHv2+agN
+         XWL2U+7HKHUIaBKl3hXZwmlBUtFnR9zBV1ywmXt3mjUCn4Xa75wPVUSCcDBgQrepJcO9
+         c6geKMS/Mix5AgjN2jxaFZNxB6f9uzJMmkUhJQsYlSpFEuRe7Q4kwZCUqz/7Wiy3WvPi
+         1vdrRAj5iAnzLkgyEnrzlUmvHtK13wXTx4VmsxDh/HTlw7nEmE2SwKGu5lAlIU1rarfl
+         7Mgpxk6mc1+5zLoQcuAf3KK4AGEKTQAJMdWwRjWyaSCn4ornuodx6V40ror8DmDvtp/G
+         nD5g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797414356; x=1798019156;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=TVuCeCKkh0ZPBX74/q9OuQGNKB6iiZPqi9x5eByw4jE=;
+        b=FiPLjdENGAbHEo/BnjO7c3G/7CqKHU3+YxCVOb1hZ8MSw8CRgSx1O8mtUpvpI5kx/2
+         W5sjaHMzZNSwR2puO7VvSlas/e36UOHQgF8zdyo93Og3otfVhl/vRsTk9sj1ffQL7A1f
+         e2mVZutlEyLTKW7hjmeP5IlqayJsz9NhgyvgqOU62WrA8SCDdW+XL2W+0pchQIE8NGGi
+         M5qxhVTBoKOGIrgEe23SZcFw0hvWs62d2x89P5NsgesP2MEZ+KU4BdtbmiYDLx+ZcH0N
+         TGZB1LxdQVCXfOzScfJfRrB275VmZLRYJ4PdijWaR3HVBn8f7lDzT4sMXmunPMzT7UDu
+         TZWw==
+X-Forwarded-Encrypted: i=1; AL+hErE/d5bzPTpSe3o/awCJOKFthbQI4MnGPbFL/1W1MS0HbKN6bf0UcgrJi5sPFlP4NDZ+UbzecbS4xA==@kvack.org
+X-Gm-Message-State: AB4q+uFD7hoJ/C1YHdyGLX+WOxvF/de10kvmhLEJYy8NMtQlEeTlj92h
+	mu1HyZ6NEF7M7pQ0klbLcOlyQN7H48YFawUeYQJLYQJQAr+Df7tmHTsBOGX2cWF9YVpifxj1g5I
+	=
+X-Gm-Gg: AZFdTZf0RfDNuOF0JWUpSBXPg+Gp0AhYKYa39C19cN5ieQ0BCWmzx/98ahqRtlkaH70
+	wiGCnVPLQTtAhzwlRS0Epqmvg/XLHurJjVLv+IqsKNqeg3daWVbCK81c2kqBrmTkCpdcInAaB+/
+	goQCY7fKJPxp2BZJGuHC65IjL41CG+A8D0pmObA7AXZmHf4HpHPU23n+5Xs6RDHWyabJ5MN33FS
+	JTRiYumapWkEZ2NBpdcUGk+UjmG2biaCQ0pRtOdZqHlvfjFf53XJa0FoJTX+xwvb/OcqfyjVx/E
+	H5GjhgaNfe6HkRy5Z0BNwn2BNIDEGUKnOAtk2naIKxKIsYJ8dpFoMjgS3syKic6RprznSoa6CBB
+	0MiUUfVSRMDc2YuOh1TLsUN0kAetvSVeNa1VY3c3tu/B7GFuzQ3HZDjQ9iL+YY4udNjAXA1qz8Q
+	BVWYRYF3jaSQkA8QqH8lRXO4lmAztCxOpLbUhXhbNS7ovoJxy5DBkKbmHs+t4xHUCskHhhLHt/G
+	uO7Nj0LAgWor/bJA/t/P49krQCNbf6MSJfntO4Q82b7iRvBaSF/vFl5JXRTv2PLQuXjKLBuH/AB
+	4y5IKwy0xyYhOXDmEKKvRweaDUEnncjQfMhWSzG1/qlnWW2Wag==
+X-Received: by 2002:a17:90b:57eb:b0:3b7:e593:a19c with SMTP id 98e67ed59e1d1-3b94c9f98ffmr1332585a91.37.1797414355695;
+        Wed, 16 Dec 2026 01:45:55 -0800 (PST)
+Received: from PC-Lenovo ([122.11.210.25])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934bbc445sm9146320a91.14.2026.12.16.01.45.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 01:45:55 -0800 (PST)
+Date: Wed, 16 Dec 2026 17:45:48 +0800
+From: Wandun Chen <chenwandun1@gmail.com>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Lorenzo Stoakes <ljs@kernel.org>, 
+	"Liam R. Howlett" <liam@infradead.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
+	linux-mm@kvack.org, Wandun Chen <chenwandun@lixiang.com>
+Subject: Re: [PATCH] mm/mlock: fix mlock tracking for large folios with mixed
+ PTE attributes
+Message-ID: <ayJdq71zL-ZT_W6l@PC-Lenovo>
+References: <20261216-mlock-conpte-issue-v1-1-88ef438f6e0b@lixiang.com>
+ <cd0cb914-16dc-4cae-8bf5-4769b447e850@kernel.org>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Transfer-Encoding: 7bit
-To: <bharata@amd.com>
-Cc: <dave@stgolabs.net>, <gourry@gourry.net>, <jic23@kernel.org>, 
-	<joshua.hahnjy@gmail.com>, <kinseyho@google.com>, 
-	<linux-kernel@vger.kernel.org>, <linux-mm@kvack.org>, 
-	<linyongting@bytedance.com>, <rientjes@google.com>, <weixugc@google.com>, 
-	<yiannis@zptcorp.com>, <ying.huang@linux.alibaba.com>, 
-	<yuanchu@google.com>
-Subject: Re: [RFC PATCH v0 0/4] pghot: Async batched hot page promotion
-X-Original-From: Li Zhe <lizhe.67@bytedance.com>
-X-Mailer: git-send-email 2.45.2
-From: "Li Zhe" <lizhe.67@bytedance.com>
-Message-Id: <20261216093729.36087-1-lizhe.67@bytedance.com>
-Content-Type: text/plain; charset=UTF-8
-X-Lms-Return-Path: <lba+26b225bec+ec1e6f+kvack.org+lizhe.67@bytedance.com>
-References: <c288f28c-bc54-47d7-8e60-5bcccf331b15@amd.com>
-In-Reply-To: <c288f28c-bc54-47d7-8e60-5bcccf331b15@amd.com>
-X-Stat-Signature: apfsizpeo8bjosoitnrgtdawp5ryt3jr
-X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <cd0cb914-16dc-4cae-8bf5-4769b447e850@kernel.org>
+X-Stat-Signature: t8wnz7im1uorbgsy1d4gw6sskpffh383
+X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Rspamd-Queue-Id: EF6F9A0012
+X-Rspamd-Queue-Id: F2C5EC0002
 X-Rspamd-Server: rspam07
-X-HE-Tag: 1797413875-37649
-X-HE-Meta: U2FsdGVkX190U0TgHesMkpPdilhjIILpe/hdi6HG+jHKmytrY0svtxbspbPZG0zmXzUwFheLv4z/N+J9FhwkfUsBxRYf0qPzPkG7VXk92f2p/9/94S6TB/QSkIJRfDqFPayPdN0BVNewu/DqwX+0U4lRyvh/5QERjR7g0HKjyWDwcPbxGCxNWDuDGdBHhKZZUDhUExu0RzISKh63uo8AFFiapkpvDBFLZCnn1ugwsyUWZL9cZhNElVbKSIgrdvgYBkLWvXjiXt/rgynpLguufnneLmc/fYhbp7X0CHnDk2n6yw29yks3vsBOqGcZ1zPoBhuv7NPVGvrzdOw3qoMV0dCnv0PTeRgOeJZVNA+wHvADFdCoQnvFv17VFnmx5i6l5l2qKcuxvVJL7newGp8lP2cSH1x8GjfYHMXvUj00rgxVVF2cB8TZ05pb7MNu6t4kwJ71faIICjCQ51W4P5wwhzjosQtLso3vKJlylkaYMpBv37gBwOeh3HyWma8isYu1wpMr92fLDJSPy8rlOwfhdege7ADxQfneYv8o8ugC3nrBnAhexfcxlj2osXnYoIDUtDBurfdnYAA0kTWGJE2SC1WEWPbvuaevpRgWr4h9kA7TkQ12dadImzfYRk8qW0cUS15jT3v+KuKilU4qeSH8EYzbnNMiiRVXS5q9tQ+CgZTqk/FrzQB6kcweqIXUDvUP+nzxu+0ZecEwJcHYFBiOzrpK8ng95G7nDLpE6W+tawYWWAIM+utqRD4zNmz5CmGLqdDVbLFkJv+HQiZHwD0qAlj7Lh5StUPzXycwJ2ZXq1dqOEsUKQNTQBU/8Wxy7bubyCyfzbT/XJSoRkJaC2GBCyAAoL3iVV0bZinch8GabhhkU/gsbB15ulZ+T9gs+BDKccApQQPExXZpiFSVXJvt3Xvk/oNt893RHTFnEuHzGKLkPBzfEasTRsxbrhSZFv1CQuIlfMO6qXHlSBeC3ja
- 8GfCR/l/
- MbbXFVMEwlozY3sOBFfloAvSpKkQQW3lfL2+x9B39y2p6SlI6VbNJR0pfe3VLp0cHyHmnRPPgAQqUmltSEQAEAO8xvyvxM90orsvnSIA6DSvNosZNnoevvHcjhdm0Pq5Bp34EitKVwzgA9eAcJdvQ91LcdTKuvJoL7+apx7kDizvOpQfWrn/7KbTEkvzV5uZ/vcLapjeiEV6ZTmIrToJyD/orjxjmS6Iw9Jys8yZCYx0SHZzdv4BCUEpdd+lNiFzavUdIs9xMz4oOzNusznNfA9G6E5O1QIGqS4N02UPYZqT3PgrjokyQ70anMUCG0yz2H2IGmjdA0RrP8gIgPoZYYys7g9DVxMMM1jyV6vuo+x0K0Gl0qOm3g82EuK+RlVPLByuTi7fk8kF6/DcaiAKgFysxU6Z2hfPLXsISY3zYQjsu5RtQBarFJzcY/Km7/oxpRrH4Qn81KGvigVcJlst2sFdQbdHimxc4BGRf0Kt8tVaLtjZ5GSFQXEgHZTFo5oQO1LKxPPjNanJJmQbtlXoR+xQWiQ==
+X-HE-Tag: 1797414356-292355
+X-HE-Meta: U2FsdGVkX1/BOmPOsjnuQNLDwfPG2F120mqein6U/12mHXALeB4CHDgN61fYV75hoBPxP4G5JgHvhBC4n3ocrqgNYDQh70V8JWOas4AZFA2hbFowk05t0jI/aoje3uEdM1+m0bW+NgcUUKgI/MDS4KLq1HBO4ZHDUx/YgYkkUCZGR66OHgVfCn30nWZmu7gtIg2zeII4mCiQL0iSWEBiGaQbiKWbbzarBdOhhGHpZxLFnHQ1DhoO/ilZKoJHOTr8QsiEZE9LmJhFZxyWf0ILx++Ih9c2g5t6olQwIagmodE+K2UfAEU8+6Dk89TUuR148qMQqrlfRwFFJNGJhi++zzIjxs7IwdLRTCks9WepYp+7NRbGrFxTxPmu+JFJVpGf8GKCoYtBqIunOVSHUXQF7lSuNXL4t3PnPhuREPruPwdIOlu3LNgaCzafrX5Q8mV9nCbs1wEzED/6WiefMwwzhlMZXm6rHsGZIoOQwh35IHcfOgEfc0I1ZnWJ9e1+u7pG7c/M4wEOACcoCLw4Bi32EET0Ib1xYZkc/fOpMzcEQ0XNozv/tXgqCaPmfTzsS2wzruo7754H0idtey18MN9t75s2WBig6S6rsXy+A6KIVD9ML2SMgKjNBCyVNkYKmAv0finqnbL9Z3T8QBAVY79J/CkMYDs20yD3iJvArbkqh/0BGyCkhCpPFLwDLWWNC+r91bIkrzCwFVX6WBz22aJu0gjCJyVnMh4uVLCGF3BzZ1CbxMXSSxk4VzCGDDukKnj3LsBv4evmzaLsY7/oA+dpgk84FIfAA1gHm54E0rtga+nGXhyDACnee0YPFpOplA5sYGIV94/tcwdSM5VMCuKpeXxknMsHIZNVxNIr9otq02Q1Tr+YsoBCyxGG6FMBhNTWsM+J5h9YXJDiRcUxThwpInriyPr/KwjiRvGSAmRJCjJLH8vJMuwu8wCp3VWYBBevyC5H3YGpA++gSjXULhC
+ RrmHQCLG
+ UO8LXRHT/OqYUKx/m7eDlrBs9GF1vOGSnMFLddKQA2HABqPxtnmsMc9begp0yQkRdi3jCkIQWOvZqm9X690NDvSeJlWUihT3lglXgcBV5P/xxEeQCPb2BC6Wxog5XjFhf/LSNkg6xdDa7zTCaNnju4UhxJZ1IzWgdp6b/4DNbYH9+KnCxwNkcFdYdcO/z3dtQjRQAMfnB+5iO5inmw9Y9ysNoH7s2YjRSrHTqUcukqJ6bX6mKIObcyEkcoKtdOLZXCY5MmlgYFk/67r1e2614H9Ma3ZnDwWaTdiU3XHUtlFWDb0XJP3tAWRa+zXJhA9ForgKzFLbZATkYchryYfoKCVZAdjGC0r6MLGaLrltBHPhiJ39BF77x2Yo08fE9Uyk1jPjAkVhEeLqQ9Bto9lXBwj+a8ud+YyUtUk92QIX47cudew0fs8y0n42Q+Gquq+vWRtKYUmiAsVQzpfX2Kg0MEw48raJibq3Ji2g/cdrgmfSxKP3xsEKg6URhfpodPJB2UfLrUawtnaqCKppvXSrtBiqMeAsh5HPDdJlMRrsfJi+NM3ygLwgUSs3LkX5LsV9aH8CxL6d1GhJIX3Cqb/9TuaAKgfW1ib4idmwbUY3jveMTZ9/2v87nT+ZVsHtYBrJkKHReKYS4k3n9vqQ2VHF4yH7Mz6WcEcVm5PqjjZtJRdfNR1oSV5hVYftp9b0TVKggUK5OH9YY8xkGV6TIJ8II8T4xJFr5F0Tbety73ZTUBXt3UkJKhn0AfjZ1BnFP1jyx/3CCzI00HAlIfmvR5jw2kg8Nxy1lDGNsq/OoJiqpIf+t/OFzRmgxB9zoFDD5NU+HldgX
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,19 +129,47 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 7 Dec 2026 11:18:21 +0530, bharata@amd.com wrote:
-> Load: memtier_benchmark 2.5.1 on node 1, GET only, uniform random keys
-> over the whole dataset, 8 connections x 12,500 req/s = 100K GET/s
-> fixed, pipeline 1, 900 s. Redis is ~35% busy at this rate, so the
-> server is not saturated.
+On Wed, Dec 16, 2026 at 10:06:46AM +0100, David Hildenbrand (Arm) wrote:
+> On 12/16/26 09:56, Wandun Chen wrote:
+> > From: Wandun Chen <chenwandun@lixiang.com>
+> > 
+> > Commit f742829d32e2 ("mm/mlock: implement folio_mlock_step() using
+> > folio_pte_batch()") reduced the number of ptep_get() calls in the mlock
+> > walk by batching arm64 contiguous PTEs.
+> > 
+> > folio_pte_batch() stops at PTE attribute differences. A partial
+> > mprotect() on arm64 can leave an PTE-mapped large folio with mixed
+> > PTE_CONT bits. Since no batch spans the entire folio, the mlock walk
+> > skips mlock_folio(). As a result, mlock() never sets PG_mlocked for
+> > the folio or adds its pages to NR_MLOCK, so Mlocked in /proc/meminfo
+> > can undercount.
+> 
+> Why do we care about these corner cases?
 
-With the client rate limit removed, do you have any data comparing
-Redis GET throughput with and without this patchset before the
-workload reaches its post-promotion steady state?
+My main concern here is latency for real-time workloads in RT kernels.
 
-I'd be interested to see whether the patchset improves throughput as
-well as tail latency.
+Without this patch, a folio that should have been mlocked can remain
+on the evictable LRU and be migrated by compaction even with
+compact_unevictable_allowed=0 (the default in RT kernels).
+
+When a high-priority task faults on a migration entry, it may have
+to wait for migration to complete without priority inheritance,
+resulting in latency spikes.
+
+Alexander Krabler previously reported latency spikes of up to 1.1 ms
+during compaction on PREEMPT_RT [1]. I came across this issue while
+working on a fix for these migration stalls [2].
+
+[1] https://lore.kernel.org/all/DU0PR01MB10385345F7153F334100981888259A@DU0PR01MB10385.eurprd01.prod.exchangelabs.com/
+[2] https://lore.kernel.org/linux-mm/20261216041725.3378564-1-chenwandun1@gmail.com/
 
 Thanks,
-Zhe
+Wandun
+
+> 
+> -- 
+> Cheers,
+> 
+> David
+> 
 
