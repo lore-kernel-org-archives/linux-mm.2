@@ -1,75 +1,75 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id DDD16606A681
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 20:08:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 74655606A691
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 20:08:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NZKNqbw/
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a9c46crm
 Received: by kanga.kvack.org (Postfix)
-	id E23D46B0640; Wed, 16 Dec 2026 15:08:17 -0500 (EST)
+	id 91B696B0641; Wed, 16 Dec 2026 15:08:27 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id DD42F6B0641; Wed, 16 Dec 2026 15:08:17 -0500 (EST)
+	id 8CC226B0643; Wed, 16 Dec 2026 15:08:27 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id CC27F6B0642; Wed, 16 Dec 2026 15:08:17 -0500 (EST)
+	id 7BB496B0644; Wed, 16 Dec 2026 15:08:27 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 50ACD6B0640
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 15:08:17 -0500 (EST)
-Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id DFE2240B70
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 20:08:11 +0000 (UTC)
-X-FDA: 85550932782.11.059FE7E
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 53DA06B0641
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 15:08:27 -0500 (EST)
+Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id DB24AC0B40
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 20:08:26 +0000 (UTC)
+X-FDA: 85550933412.18.E9E628E
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf13.hostedemail.com (Postfix) with ESMTP id 1EFA720015
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 20:08:09 +0000 (UTC)
-Authentication-Results: imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="NZKNqbw/";
+	by imf01.hostedemail.com (Postfix) with ESMTP id 1784140012
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 20:08:24 +0000 (UTC)
+Authentication-Results: imf01.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=a9c46crm;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf13.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf01.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797451690;
-	b=xkrGb+O2VlUS0ZNSmH0Wa6x4z7VL+tNqviRXHcMdPpk4cHkcvx/I4PF2uzjZLfhIeQ2S+g
-	ZDJQc418/hUyWwQ0jlTehxTfykhmC9PXAEGeWSpB/RcYS/gpmWnHV+MHqJuyI33aRCgQ/x
-	zYkYg1E2FM0lkkgB2T9NYNL3fJwyxhs=
+	t=1797451705;
+	b=VSAefGXk3YEgXvGBP4RZsJZIcUg0KPYBKkmWTYbbiJ0cNsFSbESChBGaQgv1M+gE9t+Yja
+	mHk8RtGkVlUYikoSrfSfKLbBzEzSIx6RcjIHHGeEwehTYUm4QX6qj6fmVPU/wEVLkxusle
+	qEjpSD+GpH4+Y88I0bwPjJNGDyDbKus=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797451690;
+	s=arc-20220608; t=1797451705;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=OnJYHNpdLJXUCC2OnlZOiBZFLIf594/SJl8RmpzoDZ8=;
-	b=xMmjswn64KKBEQYNC5Nl8/MzpT03gv/enIIzAnrHm22HiwbbNZyt0AOOhNQbfgWuwRZNrr
-	gcZMZvJyR1PprBNB6CW9R5VhKS2pnFpyDDwl+waYLzDD9O1iVJnoT9uU9yMt6ZWfaBiv1b
-	PkIPZkHUO9LcKGqF0fQmVmALRr8Tzfw=
+	bh=yaZmvjSNR9BlBQHCxIXsB1Mx5pIEuJ5KNHOn8PAHMaU=;
+	b=RjM3vjmkMYJqZr22uMTHU4ZhMs0/IAtWr/ONr0L237+U20JWhImBqK5q7WGZ2na/LR4om4
+	rxkWOBAcdTdPF6BltOmM/ZGnfBbiNBeTngzzJhz5uJkRzWCINQu/nJa6Y6RDRnBf2/va6Y
+	XpSHjzrcXTAsFYWTaLVYhm7qhv86sVw=
 ARC-Authentication-Results: i=1;
-	imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="NZKNqbw/";
+	imf01.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=a9c46crm;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf13.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf01.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id BA8CB61D3D;
+	by tor.source.kernel.org (Postfix) with ESMTP id A8F1260F91;
+	Wed, 16 Dec 2026 20:08:24 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03AAC1F00936;
 	Wed, 16 Dec 2026 20:08:09 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1230A1F00936;
-	Wed, 16 Dec 2026 20:07:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797451689;
-	bh=OnJYHNpdLJXUCC2OnlZOiBZFLIf594/SJl8RmpzoDZ8=;
+	s=k20260515; t=1797451704;
+	bh=yaZmvjSNR9BlBQHCxIXsB1Mx5pIEuJ5KNHOn8PAHMaU=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=NZKNqbw/vfBPtIrJDn3xwazPQ10Fm3YiJ5+RYOTTIzNc7UBKC2QYAIiU1lUsRBrrN
-	 j+7bYk0oChT6YajxEa6mTvDbfR2nYBA6xwal2SPlj+n3kB9RegDNK7zAwiOjs39d/2
-	 lcs4h5XeIO6GbX7E9HTlALvyyKNLA6e/U/o0RZzkbKeivwD5BjP2yzqoKInJeFNsFR
-	 iqHEokwYnbRFZQZ7cpmNdUb66FYnqCrjKteZ2A/m/L4TKlY1cVXznmPHbP8PeRD2dS
-	 MG3Ge66hW7pPTdEJ22PHMvOizZy5D5EJsD6owW6zcbbhsvzXhcEy5ydYyHR5+Djb18
-	 bRP4rq6thGm3g==
+	b=a9c46crmTYrnzWah/ZlXJDtLYA2rUtXtUCUaFnu1YavHMMAv5WUaLusc5lhlkZ7U9
+	 HkE3eM6LLk0+wEeok9U62URFI/Jb673EbEBaAPvhBuwWPxm+tadi4j0SVCN5871xjD
+	 c9RfDoOsX0tiBiWA1HudwxHvd++gsiVCbImbSeD4zopz0oo/+LRQhdMfay/ik4F7eY
+	 7D/6MnSY0jkpim/QEJRsK4kQ1+ADKbmMBysEJbfD+18fKyjqV7JlIq1btaP8upRbm2
+	 C8jCb8sKoCmjfpm8wEQmOanCtTXGtf2wbDLB4OJVd8nfJgvG0Wo0SrUdJyD4iJH/yH
+	 A1Wurp7KjS/yg==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Wed, 16 Dec 2026 21:03:19 +0100
-Subject: [PATCH 19/28] mm/shmem: don't splice zeros for a hole filled by a
+Date: Wed, 16 Dec 2026 21:03:20 +0100
+Subject: [PATCH 20/28] mm/shmem: don't read zeros for a hole filled by a
  racing write
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-fixes_core_4-v1-19-294d43c772ab@kernel.org>
+Message-Id: <20261216-fixes_core_4-v1-20-294d43c772ab@kernel.org>
 References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
 In-Reply-To: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
 To: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
@@ -111,26 +111,26 @@ Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org,
  "David Hildenbrand (Arm)" <david@kernel.org>, 
  Chris Mason <mason@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2565; i=david@kernel.org;
- h=from:subject:message-id; bh=ERIA2uyjSjLE0/HOTBXYPi/L4c0TJVmYWSm8QcNKhQ4=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKV3jUuFS184y/2QoEjcWff5S1d7I0iBlbfekJb26YIL
- AzdeTKwo5SFQYyDQVZMkSUo+L7By5fraqvd+Jhh5rAygQxh4OIUgIksUGFkOLhjceBZ+Q+yf8PY
- Ghcend40rzk7z+aV8gQJ2xUZB/beO87wv+Ksat+xiRZL+A5fm3pm3TYb51uLN8zr8F929HhcU4G
- BBz8A
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1744; i=david@kernel.org;
+ h=from:subject:message-id; bh=1xLmD7S3/uY+larLCh8HdlhwZqOy6+KWUwOShUCxziU=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKV3jU2n79/ceW5XrEbFm/vb+YPn5/Heuro/n/TC+tq9
+ KXerxL/0FHKwiDGwSArpsgSFHzf4OXLdbXVbnzMMHNYmUCGMHBxCsBE8gMZ/ooueiW0dWaUfk7L
+ jUNZHyYxPT2asXX2jRV2qXwe7iab3csYGf6mBl3U4vHnaYnaf/nK1iVaL7x5/7C/OftIKuKt48b
+ pJlwA
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
-X-Rspamd-Server: rspam02
+X-Rspamd-Queue-Id: 1784140012
+X-Stat-Signature: 85ajq1hf5d4qk4gad5hxrekpme1fr39u
 X-Rspam-User:
 X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: 6c816obkjrtoueddkfuqki93xjkqdm9e
-X-Rspamd-Queue-Id: 1EFA720015
-X-HE-Tag: 1797451689-401630
-X-HE-Meta: U2FsdGVkX19ya5q2JxJViy1T0R1QgQHGU7F8u8KU0Yxqxq/BQIw4xZYyNZ+VWGQWKDL+TXC96pyNo+64xn74U0I16UfKDRB3K5RAigvHNVOZ8s+lt3gcl+CdxmIZpI7ua5nX6z4T91rVjAXPxRbK27RDC/wvJcFfHkmpCxb8hYhKSLORYnhfWHds/AEuUi396QrGOJ7tmFal0PkL0YY4zmO3QAinbzxQXu3NfySM3aTw3f6G1s2anQ2tuoPdLjbkPGANvDW94qdx1aNwZzWG0pmiZ/qThS18LuSUdom4eeZuh08JgGwoeeJiSghk/EfbKcxwnZPVxWF5Um3RIIxE7OItKS8XbJ8lVFue09IlKuJNJk/60TkR4Ue4wjWQoDkJm1MTZFUdtcvf1PXZ4JDGGj4zBhHg4ujcqkGqj/Aj6KXoQWX4W/mPzfJ2P6XWftfWo1FrrR6/HHl0sBQxAhX7tdWY7BnL8qdJiTc017X2gH2f57eSBQAzhDS+CFDcof9q80l4bArbrtQRhA8tQc/j5zjjIkpYkDBs1JoMVKDMEIV3h6VA/t7I6BUHlvpXn8/igWwxjSxefPMkTT1bYoZE4cgesDDVROp0YQOg+KF4RQSdjx0oMmigfPKM4hdxoMOV2oWr8OttO+w6I30TbW6OgQECPH1kIaX0dPoHlZhpbGWJHY7DzZ1vEL26pboFd7Hb6qpiADbLxzyUOZnYIu6LS1oZc6PH7OecSqLjghIpu0ZmfpvuzdFEoxBNnkWNBaoRUMTNT6nkhcAqajHJoPVw+jTBlBtG45koho9qPGg7GsbRczWf94vbWFK068a6CcoCpymJgbT5wDb7Q6f/mOk5iGJ0+NIaUioaJnGyoEaapGT9Qo1JY6NgjxbGXCPn8VsQi6CqBemqdh1NF26d4oFm36iVJBfTMCrgCT8Sx7BOeBP7g6IR408c+aNbqPWjBoQzo0T4Xp5KX1AosBJ4SAg
- pBQMObLM
- Hoginw9ToE34A6RtkJ8EH/CgOZxl4MmShZIhVWJ3D7lg9OQHFdF9lMFb8wLlVH7OfGUXI1uyjSnyrOg+BR8sVu1lyMqssICR48Zt8QzItK4X8eax3SyQ31onE3EX4KhEQ3ucKwiLwbmd+O3PQpVerCo3321u+iOlF557q2mq+OGy/J8C+wVcbE/6YHlc4KAjBISikO8CgE8La2dmTiyuExCYqZ9jv+O2nnS4poOqySl+LgcL25nvI71LNQD45K7FX231DQ4ozxdGcOVc2jAqVUGuPZqEwclVNoWK10utCs329GhJhzTfTM6M1MaopNqYgAttseYX4Uj6iPoNjwaI5vRhIevQINzJa+raxzFEoq3LKVEZ3gneie7bvUTwqJ772vLi5Hwe6minnBsnx2e6twf0M8rUe/NJBPuuUVVPoee5dcYSWVt/DV9ni0cQ5vQwyXmjLC2A3/ukEBCqYAGN0iiVfRjNIy/e84f8y6u9wk82Mc8r9yrZ3Jrb7n362kjYCNVeJoz+n+hZi/5h7ZdyslroaUCyNtZiy4bM7
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1797451704-100627
+X-HE-Meta: U2FsdGVkX1/gLshPnG43V2QK5u3gPviE4cheXEdSVLP+fea+/ttP09brGW8beqUlizdyuvvK6g1F7KpSyFzyFSiARDvRkLGT/FEp9x05cHpmS12r+loF0Qse9YSCD1fZiGhZQlgerlrFX78NY/fLqZ777w8fwjE8zgusaduER+EZxD0vWuyOVsIc7RPXx5MFPPaLcS7u9veuMs3ckiI0E0ZmaKO1r5wsUAIXbRDimb4mbJpybW5hrsBcFc7t3orNmH/tsbINiopdMOl2BGcU+7qXlS96v063HA2B18Achyw4kaIcfxJACUL+HjE7S5GLuv5HWzSNV5EpNBRL6Zacs8wVYBK8zsiJ9uHpBoIQwPtRn18iELGMwyApbap2x+cH0GWG5r3Q9e+exkjO4WVtkvYVNiDIUgRkj5lXopyr4p5w9GeXTOA4+J5n7jk/q8Rw5Xar4kmuwuLuCa9wbALDnfjTHe8U+dtz1Yq0zGsoJAJQU5CwOVWuP0UBamFkiR1Ws3oM0HwzFfz8AksRdHDWfq9SvxPmCS5NaybzZY07Ev7HTxoznKaYocn43tH3oeAndzeELndXnNzfxBlgfbbyKW0/7Z1z+l+r3pHOOabh/ngjc6xKkPiwt0/NOdOo3vAkiEKPiI0bAx+uHO3rIsMC8O/yjxjl+X0+PnRJsZgggOEmEMCy+yLDem+yJEVqBbjIg089u7Pt8DeBRkAn4KtxJcH4c6msDN+eaOBJ2XR2jClJfg8sF/cHfoX2adft2Fa5Laut2XLCXCSDmEHOb1PDf5kGRTodRXUtbIAmZUHLu9G2sWs0IhDPPt9fBzAtkHvPrVqW0plvaDEF+zazt9yJhXfKeNVcXV5K8ZO0mJHwn+PgNOst8+FrGNBb5TErG3NWOEEnlhZBFjofILwey57XVletuMY+X1R1P/JxoHBUR8h5pHT9FEtpCb3ukGsj/JnEH59vzyyrwytXylnlKP9
+ dKX5pUrs
+ VQvKkanVB5kBsvxhl8XWLSsBF9jLx4diuXJOz7Sv+vOhBcPUuFOjjqtTii8gPvrVEE6FSYkKiXky15M35WHqojvDWwA9EB0AoGD4diBKjZFDK7bC+KVquZ8fqeAAe+/inioM78Idc7tCrN42OrHoS0Nd0TVMjb4YeIwaK59A8UBdIYzn+pm1+1zTbHluKbT/cPasZVB69jgbgjqs6xuAXkwAossY80tbubFZYEOO+UlZx9GBD5ToEuwHZuh3+66JDe+7YZBKkWo9pBFUGC+dtTpH6FpXBlCilBSVIMtbepx3MVQkTkJAlQk2j4TwozEItNhZIXRUmtjYniG6gIZICsfeUkVupngs4shAkmdSa4AWJG6TCnLJ7Okfyn5rJry7hdVh8+yZ2YbEB4kL8/bHfwL4B6fFBYXWoOCFTBnawoOTOipTp0NgXy1MX5lDYHbv+WyfQiHc4O2WoLydn+WH7MeXIVgf3y8x/CXpAV6vCDpKFPqyeCSQjWDtztza3ChdfaUBUo4gSmSUyblzeJjW1Tagpx9i7oYCqLBqi
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -139,13 +139,13 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When shmem_file_splice_read() finds a hole, it splices the zero page up
-to i_size. It runs without i_rwsem; therefore, it re-reads i_size after
+When shmem_file_read_iter() finds a hole, it zero-fills the buffer up to
+i_size. It runs without i_rwsem; therefore, it re-reads i_size after
 looking up the folio. If the file was truncated concurrently, it will
 not return zeros beyond EOF.
 
 However, a concurrent write can fill the hole and grow the file after
-the folio lookup. Consequently, we splice zeros up to the new i_size,
+the folio lookup. Consequently, we return zeros up to the new i_size,
 within the hole's page, instead of the data that was just written,
 although these bytes were never zero: they were either beyond EOF or
 contained the new data.
@@ -155,60 +155,31 @@ with a write that crosses the old end of the file can end up with zeros
 instead of the written data.
 
 Let's fix it by limiting the zeros for a hole to the i_size we read
-before the lookup.
+before the lookup, using shmem_reread_isize() like splice does.
 
 This has low urgency, as it requires racing with a write that both
 fills a hole and grows the file. No need to CC stable.
 
-Fixes: bd194b187115 ("shmem: Implement splice-read")
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Reported-by: Chris Mason <mason@kernel.org>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- mm/shmem.c | 17 +++++++++++++++--
- 1 file changed, 15 insertions(+), 2 deletions(-)
+ mm/shmem.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/mm/shmem.c b/mm/shmem.c
-index 44311de947be5..be722b480f7ed 100644
+index be722b480f7ed..8b0bd5ae8804c 100644
 --- a/mm/shmem.c
 +++ b/mm/shmem.c
-@@ -3728,6 +3728,18 @@ shmem_write_end(const struct kiocb *iocb, struct address_space *mapping,
- 	return copied;
- }
- 
-+static loff_t shmem_reread_isize(struct inode *inode, struct folio *folio,
-+		loff_t isize)
-+{
-+	if (folio)
-+		return i_size_read(inode);
-+	/*
-+	 * Without a folio, a write might have filled the hole and grown the
-+	 * file since the lookup: don't return zeros beyond the old i_size.
-+	 */
-+	return min(isize, i_size_read(inode));
-+}
-+
- static ssize_t shmem_file_read_iter(struct kiocb *iocb, struct iov_iter *to)
- {
- 	struct file *file = iocb->ki_filp;
-@@ -3931,7 +3943,8 @@ static ssize_t shmem_file_splice_read(struct file *in, loff_t *ppos,
- 		pgoff_t index;
- 		size_t size;
- 
--		if (*ppos >= i_size_read(inode))
-+		isize = i_size_read(inode);
-+		if (*ppos >= isize)
- 			break;
- 
- 		index = *ppos >> PAGE_SHIFT;
-@@ -3963,7 +3976,7 @@ static ssize_t shmem_file_splice_read(struct file *in, loff_t *ppos,
- 		 * part of the page is not copied back to userspace (unless
- 		 * another truncate extends the file - this is desired though).
+@@ -3787,7 +3787,7 @@ static ssize_t shmem_file_read_iter(struct kiocb *iocb, struct iov_iter *to)
+ 		 * We must evaluate after, since reads (unlike writes)
+ 		 * are called without i_rwsem protection against truncate
  		 */
--		isize = i_size_read(inode);
-+		isize = shmem_reread_isize(inode, folio, isize);
- 		if (unlikely(*ppos >= isize))
- 			break;
- 		/*
+-		i_size = i_size_read(inode);
++		i_size = shmem_reread_isize(inode, folio, i_size);
+ 		if (unlikely(iocb->ki_pos >= i_size)) {
+ 			if (folio)
+ 				folio_put(folio);
 
 -- 
 2.56.1
