@@ -1,70 +1,70 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A9483606A31F
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 10:37:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 65E32606A31F
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 10:37:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GIQwGIcq
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ASuZIp3o
 Received: by kanga.kvack.org (Postfix)
-	id 804F86B05B1; Wed, 16 Dec 2026 05:37:37 -0500 (EST)
+	id 19B836B05B2; Wed, 16 Dec 2026 05:37:39 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7B4926B05B2; Wed, 16 Dec 2026 05:37:37 -0500 (EST)
+	id 14C956B05B4; Wed, 16 Dec 2026 05:37:39 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 6A3836B05B4; Wed, 16 Dec 2026 05:37:37 -0500 (EST)
+	id F30286B05B8; Wed, 16 Dec 2026 05:37:38 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 460A36B05B1
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 05:37:37 -0500 (EST)
-Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id B58CFC04BA
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 10:37:36 +0000 (UTC)
-X-FDA: 85549494912.19.0F7A390
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 59E0B6B05B2
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 05:37:38 -0500 (EST)
+Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id C6AA91A0953
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 10:37:37 +0000 (UTC)
+X-FDA: 85549494954.16.1D24831
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf25.hostedemail.com (Postfix) with ESMTP id 09B5BA0014
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 10:37:34 +0000 (UTC)
-Authentication-Results: imf25.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=GIQwGIcq;
-	spf=pass (imf25.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	by imf13.hostedemail.com (Postfix) with ESMTP id 196D320008
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 10:37:35 +0000 (UTC)
+Authentication-Results: imf13.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ASuZIp3o;
+	spf=pass (imf13.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797417455;
-	b=RA38GtunaJjJy3c0ufz6Ugw7U+ZzqiL8dCX3Pt3jxvcW9JPRiKhGqGEH8mOQyBCClAIVjl
-	T9mBYxrVIGLWEXBCOfPgzV7fzjZJhcmgQhk7CMrw7hqmRjUyNAvuzA/RHvHUvnCWmdWigI
-	ouWCa1reclYFkIlbxZsdBFZnPTBrtP8=
+	t=1797417456;
+	b=2hyCerB508FnJAS+iT4Ql4zaZcrgrF2altyj/4oH5TQfq9BQcPU3R4AmMHK90N1V4YzQLE
+	hnbM90CiMbMizNbHYs6kHhSo2iCPTQwJGuFZyIR5G1/goALV9+Wwr05gxh1Ubt/xZh4nf1
+	fXWRVGi77z9JOeWegavecTFfAGwXraw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797417455;
+	s=arc-20220608; t=1797417456;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=neffzqWotsZXzIxdgaR2NTohEQZNrNjjS2vmu2i4rWo=;
-	b=QVRjPcPJOKu8Lqw+j9DbiCCZ6SyflqPez7qmZBhYivKMtHEKrctqffNxkTEPqseuotOv+N
-	8r1u7XdGc1E6B7Nq8QtOIc/dCvIpcWKbxCh6ewUbkbP+gDvcBh7c1p1vPErihx/UpfwpCV
-	thBAtJSmcGhM48gqY4wuMhf48b8Hxh0=
+	bh=MEKJIzFaNjIosZ3exNRx8kX5YqrXi9lFQeSbYwE5HKI=;
+	b=vOEUTBwJRP+vL9xpPwp16XbYsI/sIuNS/89Qhl72USy4JSdqrsahpF1PhtFAjPVBFX2eym
+	gx0/oksjJbYiDXkIE+uojBKDnV82yq47fNyZgdxuXE6TivaQAv0sopqA3MRyJGfeveISTT
+	WksaiL0m8M4xVSUBm7HqsBJ87bVa7ms=
 ARC-Authentication-Results: i=1;
-	imf25.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=GIQwGIcq;
-	spf=pass (imf25.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	imf13.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ASuZIp3o;
+	spf=pass (imf13.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id C80116129F;
+	by tor.source.kernel.org (Postfix) with ESMTP id A1AFF623B6;
+	Wed, 16 Dec 2026 10:37:35 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0126F1F00936;
 	Wed, 16 Dec 2026 10:37:33 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 43C691F00936;
-	Wed, 16 Dec 2026 10:37:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797417453;
-	bh=neffzqWotsZXzIxdgaR2NTohEQZNrNjjS2vmu2i4rWo=;
+	s=k20260515; t=1797417455;
+	bh=MEKJIzFaNjIosZ3exNRx8kX5YqrXi9lFQeSbYwE5HKI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GIQwGIcq3KexW/SoZRHkH8z/ZGOOsSovcJ/JdTgoP73QTKoyOqlkmTCIUdYsejZQK
-	 fuC26AwtdIfMASS/H8yU4fKOWn8sO09VcQ80qxLyyzhwV0akVTiNxjoGNi0CU9KQOc
-	 vUkGg4C4jpZLQghP9BqF047Edh+CWJahvBp4jbG078SjLbD3D5aJpVYgHu+KbEmFha
-	 CnmvaSiXJ9o3UvVLSNkLXrgcdpJ9/98Yc14E8DzLiuOjTqWr+s1tq0Q1/JaCXmQVje
-	 tXAB7GpqPxDVxiIUp7PbXH4AK2m8JiNV14g9o5+ll1ITEMcfBnKK2mGJiZUhjcq1Ic
-	 3e4l8YHC/YzUA==
-Message-ID: <sashiko-outbox-272768@kernel.org>
+	b=ASuZIp3oxPmNOEIylgVJ2zW9rinKPyLzAO7eRvW6EzvUN3NRexRzB3TAqlhoko6cN
+	 jLXoY/L6ayykDDK7RReJlDLKSjoAioCqZxatYet7O+U1RDcoa+ykIuB7mcF8CcoUcX
+	 O2n+o7DCAtBI9OFxms+snaPWYR9gl6Yjiar2lTEPvb7bRbAg36VpGmWF7t7ChP+1Gp
+	 NCNeE8QuuiXv7ouIsoWeJ7yy0b3ao2uq6kmdmtZlY26VlOZu44R5VmlOINXLSramn0
+	 RRnzhqQ7KLo0WQkjXcfHPxeq3A8RnSZJsGfQhFwwXgrVmFVjDAc5kZItuVleK3oQnV
+	 YQ8E47aAq1HHg==
+Message-ID: <sashiko-outbox-272769@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/3] iommufd: charge memfd folios to the mapping owner's
- cgroups
+Subject: Re: [PATCH 2/3] mm/memfd: charge shmem memfd folios to the mapping
+ owner
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Hongfu Li" <hongfu.li@linux.dev>, "Gerd Hoffmann" <kraxel@redhat.com>, "Vivek
  Kasireddy" <vivek.kasireddy@intel.com>, "Sumit Semwal" <sumit.semwal@linaro.org>,
@@ -82,26 +82,26 @@ To: "Hongfu Li" <hongfu.li@linux.dev>, "Gerd Hoffmann" <kraxel@redhat.com>, "Viv
  Airlie" <airlied@redhat.com>
 Cc: dri-devel@lists.freedesktop.org, linux-mm@kvack.org, kexec@lists.infradead.org, "Hongfu
  Li" <lihongfu@kylinos.cn>, media-ci@linuxtv.org
-In-Reply-To: <20261215-b4-for-memfd-cgroup-v1-1-124d43ed4e63@kylinos.cn>
+In-Reply-To: <20261215-b4-for-memfd-cgroup-v1-2-124d43ed4e63@kylinos.cn>
 References: <20261215-b4-for-memfd-cgroup-v1-0-124d43ed4e63@kylinos.cn>
- <20261215-b4-for-memfd-cgroup-v1-1-124d43ed4e63@kylinos.cn>
+ <20261215-b4-for-memfd-cgroup-v1-2-124d43ed4e63@kylinos.cn>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 10:37:31 +0000
+Date: Wed, 16 Dec 2026 10:37:33 +0000
+X-Stat-Signature: um3x19hod3hho36w9nrw54ynguheiotd
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 09B5BA0014
-X-Stat-Signature: ppy9wsdwrb88axi5dugqwzsgrxyyw7qp
+X-Rspamd-Queue-Id: 196D320008
+X-Rspamd-Server: rspam09
 X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
-X-HE-Tag: 1797417454-162818
-X-HE-Meta: U2FsdGVkX1/R5AJ4UaPVzs75UAFEqkQhOt/7nEy6CQ7baYzNl2NxPH/RwkaYL+HslXB8Dp42Sa+KIIMfu36P4niDdIpnO0rfPmpAUAeKqltJKkhyB33iqPbzNm7/Zn9F0uy7JyzCmDCesnfa1zXa89OmnTUHNhDueYPhckbhsxfTGEKbM66mXXNdoFdI+fqVgYU4aeB+y7hAO0yxQ9d8Bzp225zr0JnItzELS7e9qB6RZl6qGlaUh4/d3eKzonENnMZIB6mcBPpiy+uAyjUL5+bboBwnXkYJSdJQFJ863pnIrwMlNpTZIO0tw9lR6MEu598psh/biKxI0dbkx0RUq/JJa8bz7CnlvsCv1WQX1wXgbKz7aUHTcPEMwPl/Qaxq6LBTWWfc9WCNy1eGyQKptdx7BEK118L5woNBS0V6fn7GYWZQ2SNwsOyswptkV5vfey+Z6vbsdviigopqSg28lFoQKmJ3Avz1OuYAPetoHOP0XWWFcQpctHzugPlCgsJ4U0ocwZ8ro8D7r2dPyidIBmGwp7x6N0fPjwuOzVP3kRXUDjcWK0ck/2z+CBu0j+xL2NdB8/ZJ4Jy0C0ei9gJv4NmT8tEVGfris1DJPtkYRbcMkHfM8OvwfFMYmqqAEhpccffvPLumqt8FY3NO7rGsE6FcRDGxJ0vwf9AHds5JDyNCMe68FkFVjao9wvHav03w1455H5WXZkx0ZB+l6gNcGhEP6f1oB2TMbIej1WTCapd95l8sXQ8wqkfDDx2pITN4JZOr/14uaktIsO3BSiI1RP41deiKr/kfvwdDwSdTUmzUEvj7UjkOgMHjlpLkASmtTs5pDoCY64OFt2IagN9ngT7mDP7+pjvf3u8cCiYtef7NCQnOfnkdob2Z00yfQI6a4O4eBN68izTjMqFUFG0R1dpAVH6wE2LnJGhvTDZrj+1nwQxAFXQH7M1ACzsemd65zt1jcZUWYEh9K1flb8A
- DyN44c22
- kT2Lq0EYZ4rTP9vLaILS4ougs48YGlRI4WqVIhem0Sm4c/mxpAvMp0Ev46hl0QQe2d0W9V8US0SNVZG4CVFYgSDfzjiOxbxKiMaFd92U+YcE7eQ2MBAIpfcgaIJea60+ZX3emB/I1PQteS/Rh2R2crx4b50MkNHpPR7h4Cg7L1VY3CobUgzPwhLL5lEZrbRApG0097+2HYFpFm4iqzNukSIM9YVARGoYIEY+xUxqzdhOKZIbWzZpiVxJXSxMYKLPrqUXjNxTXz8FgYJ8cUD0mUgtuh+zjNzBAqeS+3aegUghkqoG6vwzU+0hjMGaYHzmwWyTIK78jrAVwHNxog2JISc7PJjtnnH7UMhL4pQO/mWbeEWLOx1uuAsXXnVevfGqr5qSiYiUwdp9rZWn07x/lSM/1jITelga2/nc0uDFi/W102Qbln9tTSGn47+PhiI32584eOAQfS7CoqwGGoBLNwf5JF2MDAE0uf4p8JAzzgtT6PKo7LpURfTclac/cGwyRX8Ec9w0vLiUrsMoeCSl64mTzoNmRj2nGGBJx+ne3sjcPmxUMUbFUt/ETVD+aa8NFQbC9zvZd8AG+4LvUY4eBXgxEUm1bOycRm+QkSsMC4pZrkXNsrMsaPqI/VWAGb0gbbAFCuXp60pNR2zBvTMnirTMAHED9vzpDqof2H+hhyeyJbsPL6jG/FI5eTISe2LLQR2Fq/gZ/JR6z4skMIoGUzjY3AG4PVc3m3ZQgEiLLgNmLGwgcTANvpW7TrA==
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1797417455-486034
+X-HE-Meta: U2FsdGVkX1/UlnyR/8CAwnlY9vHSqXViKzv0kFnzDf1dCaYqvQrFnfEVoYLFLyhMpSNyfq5biiufx9IhTtEzs2784uH8v9MBzQMD6CR267PU7Hff3XnfqYh9zSAu0YRECtBCbMTZj/hk0QKB1GIojC2dfHoZwi5KKjafbUr2QtckY5QpkUKFLZGM3B0HSLvnR99L+R/CKIlrTTC7JtkOUuLG9C8RKQKmDdCqmhZcbDJQrsfSxqQqJ0p2SsWyU/mqnrVYTuX1MjY2ASty1yBb6NLSRsgYPBcE5te1bH1UlW1wrvej2HEW+EszcgXCcfTP5qF1sfC4+IAttLc29JX5yA8DEzFKdPB2aqEnUqnVm78azPu+6YuBeYIJbExZMuTAIOEdJqkfMQXHy6ThtLLqP+xfCN1PwsS/JR8fOKtQ+eiIF+lwopmRI5vD15TF7o/+sWG5bWfxJRJdEMTUH2kRGkqu5AyfbUG4NSr8w0mCiUFpibkh+QxoD2YeTEocA2SEcm06RRb7wgxotapMaIlFEAUkQ2Qi8EovLochp1HMhbrJFszXLrpaV50FcktFzRAu2kyhMJsTZjcAdZlNpbTEO3FtEBk+9M8VIGkcUea3hDkuGHBv0M6FYlnoJPgn3e28dtxTyCHPX/9wVfuFR8jZtPZgQcG4drfwKSRdKEjrRHS2siI5Ns36ffB0sblrv1cjUODo45YzpGkrpzjtojdIhS6uRErbinH/T4Zw4NoygKBK7rG1nebmfRyQm7WL/M02ltrgwpgi+dpc/U3e1qI9khWss6ZBn/EA1WCHJ9uXvievCsFY9XOOXrDmhprPS58W9rJ+5YvoxQzD7B9c6iXmItmR3CLpIKfQMlmlCwKn+imnDOHTQBdbezg7tJeRsIwJWRRmypEBoqsn1CjeyLG9YfzVxcBOA5yKSlMY+jW5IOBVCBWmCWvCoCnfNA6zf3I3ncIF6JYbRUo3watpoOo
+ dHyNe5Sa
+ WxUORJNzx0ksCsg6qgxLLgTtaGo99hAKuwhT+NLJTFttIsNw7hiqQtgvnLejP4mVAHdW/bVMoC53MLf+dhoi2kXiJrS/yOXnNOvRAQ0KpW+8RDq0WKw4SPuSjwORdw5Vdi/2bUmnzIH+WOo1ZRKhc54iXNO4+wgyqz9y4+tlpnNVj4lZQoA/grG/mSdzO5QCCBIe76EEYa9tj5ySrdo6SmVS2OLfna2yW2BCR41LAsnf89ogqqEJ+YhyFIb+SvjCQmAdYCgCLAM4JlR92bVya5FnUhwl2Y8mAQquKByOggoOFFdExl6Iz6PpViJmc6TbBYVLWtJr257lYYL4j2534HcKxMg9z/Vjjt6Cb0nM+saz8B4pX4cB+GKI28OFR0i9fkNVGL/KloyR+AHZIfNGOyKGKOjMd2+UldthU6mEgyWXxcdUiygJGrixXnwWTfDbEg/qXDWt+/V9FMuDw8TwJezWa+H7SVzISCYLgrTp2CQr9C6IjGJ3QDSqnRZZPMeTBTAWOXuxxjyJLV70YHvFxOjouBMWjpV68GVM8Cp0m3+Q6ftmAm7CaCk+9dXQUNF4gX0Fz7Jc22NgOTNcQWnkZcfs8cbwC7UpaaTSFDplpeM2dCU+LBADSuFSGmQxok+wa/1/mWANBrzzY2KMXAAmsR+WX78Mn9+5i7AJYWQ3TPlmML0zje2ZBuaGT87HX9QGKQu745Lc2ZeTTmmvoePgVzWt4Q/6c/m0JI4018dBgcc1pk2zgVG0cVudTfQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -110,60 +110,105 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] iommufd: exited source_mm in pin_memfd_pages() breaks or
-  bypasses cgroups
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] mm: memfd_alloc_folio() charges root_mem_cgroup on exited mm
+  with NULL owner
+- [Medium] mm: hugetlb memfd_alloc_folio() charges root_mem_cgroup on
+  exited mm
 --
 
-commit 4b7f48a1559f9d97d9f8ce4e6ddae05c0bf28d0a
+commit e8983dac6aae45e48fb0466b8fb09d6405c011f0
 Author: Hongfu Li <lihongfu@kylinos.cn>
 
-iommufd: charge memfd folios to the mapping owner's cgroups
+mm/memfd: charge shmem memfd folios to the mapping owner
 
-This commit threads an mm_struct pointer through memfd_pin_folios(),
-memfd_alloc_folio(), hugetlb_reserve_pages(), and
-alloc_hugetlb_folio_reserve() so iommufd can charge hugetlb memfd
-allocations to pages->source_mm rather than current->mm.
+This commit derives the memcg from the mapping owner's mm in
+memfd_alloc_folio() and wraps shmem_read_folio() in set_active_memcg() so
+shmem memfd allocations do not depend on current->mm.
 
-> diff --git a/drivers/iommu/iommufd/pages.c b/drivers/iommu/iommufd/pages.c
-> index fcdbde007a9ab..2ecf30917823e 100644
-> --- a/drivers/iommu/iommufd/pages.c
-> +++ b/drivers/iommu/iommufd/pages.c
+> diff --git a/mm/memfd.c b/mm/memfd.c
+> index 5247001cd301a..a151699cbdc5d 100644
+> --- a/mm/memfd.c
+> +++ b/mm/memfd.c
+
 [ ... ]
-> @@ -838,8 +839,8 @@ static long pin_memfd_pages(struct pfn_reader_user *u=
-ser, unsigned long start,
->  	 * we can compute npages pinned, and avoid looping over folios here
->  	 * if upages =3D=3D NULL.
->  	 */
-> -	nfolios =3D memfd_pin_folios(user->file, start, end, user->ufolios,
-> -				   nfolios, &offset);
-> +	nfolios =3D memfd_pin_folios(user->file, pages->source_mm, start, end,
-> +				   user->ufolios, nfolios, &offset);
->  	if (nfolios <=3D 0)
->  		return nfolios;
+
+> @@ -75,8 +77,9 @@ static void memfd_tag_pins(struct xa_state *xas)
+>  struct folio *memfd_alloc_folio(struct file *memfd, pgoff_t idx,
+>  				struct mm_struct *mm)
+>  {
+> -#ifdef CONFIG_HUGETLB_PAGE
+> +	struct mem_cgroup *memcg, *old_memcg;
+>  	struct folio *folio;
+> +#ifdef CONFIG_HUGETLB_PAGE
+>  	gfp_t gfp_mask;
+> =20
+>  	if (is_file_hugepages(memfd)) {
+
+[Severity: Medium]
+Can the hugetlb branch in memfd_alloc_folio() charge folios to
+root_mem_cgroup when mm->owner is NULL?
+
+Commit "iommufd: charge memfd folios to the mapping owner's cgroups" passes
+iommufd's pages->source_mm to alloc_hugetlb_folio_reserve().  If the creator
+of an IOMMU_IOAS_MAP_FILE mapping forks and exits, or execs with the fd ope=
+n,
+mm_update_next_owner() clears source_mm->owner while mmgrab() keeps it aliv=
+e.
+
+Because pfn_reader_user_pin() skips mmget_not_zero() for file-backed
+mappings, this exited mm reaches mem_cgroup_charge_hugetlb().  When
+hugetlb_cgroup is disabled with cgroup v2 memory_hugetlb_accounting enabled,
+get_mem_cgroup_from_mm(mm) returns root_mem_cgroup instead of current->mm.
+
+A confined process with a delegated passthrough device can bypass memory.max
+and drain the shared hugetlb pool, regressing userspace pinning paths that
+previously charged current->mm.
+
+The follow-up commit "mm/hugetlb_cgroup: fall back to root when the mm has =
+no
+owner" widens this bypass to default CONFIG_CGROUP_HUGETLB=3Dy configuratio=
+ns
+for both hugetlb_cgroup and memcg.
+
+[ ... ]
+
+> @@ -170,7 +173,13 @@ struct folio *memfd_alloc_folio(struct file *memfd, =
+pgoff_t idx,
+>  		return ERR_PTR(err);
+>  	}
+>  #endif
+> -	return shmem_read_folio(memfd->f_mapping, idx);
+> +
+> +	memcg =3D get_mem_cgroup_from_mm(mm);
+> +	old_memcg =3D set_active_memcg(memcg);
+> +	folio =3D shmem_read_folio(memfd->f_mapping, idx);
+> +	set_active_memcg(old_memcg);
+> +	mem_cgroup_put(memcg);
+> +	return folio;
+>  }
 
 [Severity: High]
-Can pin_memfd_pages() pass an exited pages->source_mm here and either fail
-pinning with -ENOMEM or charge root_mem_cgroup instead of the confined
-cgroup?
+Does this charge shmem memfd folios to root_mem_cgroup when mm->owner is
+NULL?
 
-iopt_alloc_pages() only holds mmgrab() on pages->source_mm, and
-pfn_reader_user_pin() skips mmget_not_zero(pages->source_mm) when user->file
-is set.  If a confined child maps an unpopulated memfd and exits,
-mm_update_next_owner() clears pages->source_mm->owner to NULL.
+Through the same exited pages->source_mm path from pfn_reader_user_pin(),
+get_mem_cgroup_from_mm(mm) sees a non-NULL mm with a NULL owner, skips the
+current->mm fallback, and returns root_mem_cgroup.  Passing that to
+set_active_memcg() overrides current->mm inside shmem_read_folio().
 
-On later pinning, get_mem_cgroup_from_mm() sees a non-NULL mm with a NULL
-owner and charges root_mem_cgroup instead of falling back to current->mm,
-bypassing memory.max.  With CONFIG_CGROUP_HUGETLB and CONFIG_MEMCG enabled,
-hugetlb_cgroup_from_mm() returns NULL and fails pinning with -ENOMEM.
+A confined process with a delegated passthrough device can populate a sparse
+shmem memfd billed to root_mem_cgroup and exhaust host memory, bypassing
+memory.max.  On userspace pinning paths this is a regression, since
+shmem_read_folio() previously charged current->mm.
 
-The later commit "mm/hugetlb_cgroup: fall back to root when the mm has no
-owner" avoids the -ENOMEM by charging root_h_cgroup, which leaves the
-root_mem_cgroup bypass unfixed and extends the same bypass to
-hugetlb.<size>.max and hugetlb.<size>.rsvd.max.
+RLIMIT_MEMLOCK does not stop this because iopt_pages_rw_slow() does not che=
+ck
+it, and domain attach allocates the folios into page cache before
+pfn_reader_update_pinned() checks the limit.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-b4-for-mem=
-fd-cgroup-v1-0-124d43ed4e63@kylinos.cn?part=3D1
+fd-cgroup-v1-0-124d43ed4e63@kylinos.cn?part=3D2
 
