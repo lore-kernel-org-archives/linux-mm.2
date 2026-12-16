@@ -1,102 +1,143 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C392B606A689
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 18:07:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D4721606A337
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 18:12:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KOcZaoTX
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PVyXIRsz
 Received: by kanga.kvack.org (Postfix)
-	id B33E46B05CC; Wed, 16 Dec 2026 13:07:51 -0500 (EST)
+	id A52456B05C2; Wed, 16 Dec 2026 13:12:00 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id AE52E6B05CD; Wed, 16 Dec 2026 13:07:51 -0500 (EST)
+	id A03F96B05C4; Wed, 16 Dec 2026 13:12:00 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 9D3D06B05CE; Wed, 16 Dec 2026 13:07:51 -0500 (EST)
+	id 8F11D6B05C6; Wed, 16 Dec 2026 13:12:00 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id EAEA36B05CC
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 13:07:50 -0500 (EST)
-Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 70D96160AE7
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 18:07:50 +0000 (UTC)
-X-FDA: 85550629500.17.B30E0C3
-Received: from mta1.migadu.com (out-252.mta1.migadu.com [95.215.58.252])
-	by imf01.hostedemail.com (Postfix) with ESMTP id 70B714000F
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 18:07:46 +0000 (UTC)
-Authentication-Results: imf01.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=KOcZaoTX;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf01.hostedemail.com: domain of jp.kobryn@linux.dev designates 95.215.58.252 as permitted sender) smtp.mailfrom=jp.kobryn@linux.dev
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 640EC6B05C2
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 13:12:00 -0500 (EST)
+Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 9FCCE140A7C
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 18:11:59 +0000 (UTC)
+X-FDA: 85550639958.02.019FC96
+Received: from mail-pg1-f179.google.com (mail-pg1-f179.google.com [209.85.215.179])
+	by imf14.hostedemail.com (Postfix) with ESMTP id D40B710001B
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 18:11:57 +0000 (UTC)
+Authentication-Results: imf14.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=PVyXIRsz;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf14.hostedemail.com: domain of dingf3ng@gmail.com designates 209.85.215.179 as permitted sender) smtp.mailfrom=dingf3ng@gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797444468;
-	b=KswIRu7eYGFowMyEjUdnMc22JB+Etnx0ZRI3DmSrNYDofsVZpoPGtAS5I74hxn49jPKAh0
-	07GEozlkkrrOpn9vUj+vptCxsDdRhxoaJgmJLkC9deo9onIbT1jwi15nWjK1/OZcaJVZ2a
-	x3OjKimQca/YvaueaBCTHtDShiv2FAw=
+	t=1797444718;
+	b=CyyHpQQVlZV6Mn+K9bXevEZtxl7zKq88YkVC4Us7Gb/CX6ktzBSlZqK3ROhuphXoB8Mkt4
+	Qo+okuUyUFqN1sH5yomvbSTLWqE3lVVgSAi+MgSO7ogPuLCpGfA8WOHdNc8wXAUwH9nLNl
+	qzVX7qVlOK3g4QQcxFHcB/VKrDD3m8c=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797444468;
+	s=arc-20220608; t=1797444718;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=yLTnAUtSpXMzQdgNqL6ppaF+sDu6zlPyHX8MFPWylNs=;
-	b=bM476LVWeclUkYf/pmu5eA1pLz1UoZFBgqtRgMINb8p7ANARR1v0UIqVG38Pva1aq36Kwq
-	v8xkpHoDc/6bcgficZF5tQJkDHc87vydHtVPiWvZzMJJacDZxo+sz20JrIVw9fbUD9mikr
-	yH3pn/C1u+KA+Q79UXiC3xfw0o7eKSM=
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=wVUJcXdFCASIixozb5wwxpQHMr6jBrxQ25ArEpW3RTM=;
+	b=QC5IB9QEOO6tNODUY37LIWnORjahgzcI8OKW5hhdPDOzEwB9yW4W11wljDBGaLNkpG4INQ
+	KRLRkEFQCG/gcbzGNw4EFk0YInIkX5BuuCh15MXNKzkNi6qUcWQSiUalEhsxbsBFRnWTOJ
+	s9TwCuckZ+HtHxFvImVzQrgDSYOiT/w=
 ARC-Authentication-Results: i=1;
-	imf01.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=KOcZaoTX;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf01.hostedemail.com: domain of jp.kobryn@linux.dev designates 95.215.58.252 as permitted sender) smtp.mailfrom=jp.kobryn@linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=DpFDTE34fwgOHSn7F/NQK4PUSxu0d9SG9VPtPNXvNes=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797444463; v=1; x=1798049263;
- b=KOcZaoTXjeq8Y4rvzAHQkg2bYbHtww1450+v/xvvJ7fiKeaST46tEJTHU40YFEoHCgNFyU/y
- lmDYgzdN6E/V3xcJl/zKIUjbbBcNDeGgFESVUQL0mzvwcxtNPUMWr3DaFTIm7pJhgidjItaG9kw
- lsDFR67dbWEdj4vRnaXyrF14=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 4333eb7bca931d25;
-	Wed, 16 Dec 2026 18:07:42 +0000
-X-Mizu-Trace-ID: 4333eb7bca931d25
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <46e59c49-9b97-4a82-934c-944022e82c00@linux.dev>
-Date: Wed, 16 Dec 2026 10:07:36 -0800
+	imf14.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=PVyXIRsz;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf14.hostedemail.com: domain of dingf3ng@gmail.com designates 209.85.215.179 as permitted sender) smtp.mailfrom=dingf3ng@gmail.com
+Received: by mail-pg1-f179.google.com with SMTP id 41be03b00d2f7-cd69954c755so1659587a12.3
+        for <linux-mm@kvack.org>; Wed, 16 Dec 2026 10:11:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797444717; x=1798049517; darn=kvack.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=wVUJcXdFCASIixozb5wwxpQHMr6jBrxQ25ArEpW3RTM=;
+        b=PVyXIRszWmhYACyTRDlFXJQNu6SYf1ZSfyRhgOZnQvy49P+y0k0WtTVrUi552AanFX
+         7uqKQwmv/lEwoSY/YebGH2mT6cXFZL1s/wfbUrsf0VrBMGNTngn9pT7Zg3tAEBmvpNzV
+         5qQUsYucdA6PNrwKHASvt15w6YVhKt9vYuJd3RrUtiC0hvY7Ez/2e+DLeLwv7NqUzq59
+         fNpjM8S0rHCWGWcMMXJt7T+/q7rt3ajoYgY5hhrCV4iLbkA8hw27wCoDPORYG4dfdCvk
+         mXzQ6NiyEIQYpOEIHGWPjcGPvppn1bZki70vQKHojQB24d9uatbtKbzLaS0U06tKka5+
+         cMqw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797444717; x=1798049517;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=wVUJcXdFCASIixozb5wwxpQHMr6jBrxQ25ArEpW3RTM=;
+        b=xiJ/WYwu3EhgVPanfpu8VFF+A+3cQkRbYz8HZxqPEaf/AaBkznWytS8Pd2acl0I7JS
+         LQlC8830nmLbjCgp7LjPsjBQ+L/NVEHs+DrviEz63smlYsZmqOh1LZUqoDjxM4rkA+Lj
+         d2gc0x5hF8mi5z2N0xJDSDsYESuWE3ana0JRF3TFpIB07KI8fGlUSZlcEApHccm30Y49
+         fbE+y9icHAvx3dOmP/C2Dg3w3hysIV66yQUSvBnomjYqHlcC/ML3mYDp21aZ2D9uZFqv
+         elA+fkfd8ELh2YP8BNex7sCnEvwY3TTnsE7ulUVSnbWbEiLA2vN6gxRnhiVwrqzGsx+D
+         6aaw==
+X-Forwarded-Encrypted: i=1; AL+hErG3scV+2wgt3DkiZSEXP3WW2z2Ea6P+veZj4IK7+/sQl90xR+HAPb7C6V3h4Y60PPRGgC0DF5kSFA==@kvack.org
+X-Gm-Message-State: AB4q+uHDduII52Q+wd0p5HFYswF1VztGS6VqMsFkN+mSANgTghhXq5RH
+	6qy2JUNAtdv8tFCGCvzU1gBD7ILdsEchSNLKTOExjedAF4V9jz9u7Ce2
+X-Gm-Gg: AZFdTZeC4xxkX69XLiPzZw+YMZ6DrAJCvpgzooD38s8PSWfBUokXYuI2KIW1FIwdH0E
+	Cuan66UNYGRx2EX6nKeq4nharkNIhGEMDYx5reObM9bTRSgu/057A//7vZqCxcHpWdOzMsrXdKH
+	bw5NyhAQPLTBN0rJjb/fe0pVluKo8UQL7vUHh3P+1a3ugGwJERyBqkK3cjMomVkQhWoklcRftXM
+	Y42OTskj7HbVfCjWuHs9pGaYL99HbzEtKX+TZRziw+Z0nySOQt+Aq67xcw+4aQ99HpZGWtL8msO
+	S7chrsPoH8Fx8jIT/Rij3VbsFoZpLyDvpVAUWfphORGI+a+JlQEJrK4P26lwazEubpYn6/v+YOj
+	zNFrOBOiJFg2OMLb7cA3aVCQ8qythCVRsbsaQsoX40xmZvJaqgqI+EfYEq9JL4UbG0BC5mzHv/x
+	eVEztZC5IzGCqDLyrdZFcBT7+TLcueFy0Yu3wtlXZegxiZqmrBI60CadwzePYC6PKpBiKMF2LfF
+	JM/JCcPzFMBEvPLqxu2QaxVZILWHqMBgzDVfXc0Uau5s3xK7iADcT2OEkCKnapp6T1Z8VeEwVrR
+	SzpHigyoVWrRXZy/IO4TR3D082WKyjM0TRisFvt47Mqf+G/I
+X-Received: by 2002:a17:90b:1c07:b0:3b5:c67f:1aad with SMTP id 98e67ed59e1d1-3b94c96d77bmr2798874a91.21.1797444716492;
+        Wed, 16 Dec 2026 10:11:56 -0800 (PST)
+Received: from localhost.localdomain ([2a09:bac5:55f0:25cd::3c4:16])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9352ef7e7sm11611360a91.13.2026.12.16.10.11.45
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 16 Dec 2026 10:11:56 -0800 (PST)
+From: Ding Feng <dingf3ng@gmail.com>
+To: Andrew Morton <akpm@linux-foundation.org>,
+	David Hildenbrand <david@kernel.org>,
+	Jason Gunthorpe <jgg@nvidia.com>
+Cc: Yiming Qian <yimingqian591@gmail.com>,
+	Keenan Dong <keenanat2000@gmail.com>,
+	John Hubbard <jhubbard@nvidia.com>,
+	Peter Xu <peterx@redhat.com>,
+	"Liam R . Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Michal Hocko <mhocko@suse.com>,
+	Gerd Hoffmann <kraxel@redhat.com>,
+	Vivek Kasireddy <vivek.kasireddy@intel.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Philipp Stanner <phasta@kernel.org>,
+	Kevin Tian <kevin.tian@intel.com>,
+	Joerg Roedel <joro@8bytes.org>,
+	Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	linux-mm@kvack.org,
+	iommu@lists.linux.dev,
+	dri-devel@lists.freedesktop.org,
+	linux-media@vger.kernel.org,
+	linaro-mm-sig@lists.linaro.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v3] mm/gup: check write access in memfd_pin_folios()
+Date: Thu, 17 Dec 2026 02:11:36 +0800
+Message-ID: <20261216181137.9736-1-dingf3ng@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next v2 3/4] uprobes: Replace dup_mmap_sem with
- per-file synchronization
-To: sashiko-reviews@lists.linux.dev, bpf@vger.kernel.org, ast@kernel.org,
- daniel@iogearbox.net, andrii@kernel.org, oleg@redhat.com,
- peterz@infradead.org, ljs@kernel.org, jannh@google.com
-Cc: alexei.starovoitov@gmail.com, eddyz87@gmail.com, memxor@gmail.com,
- mhiramat@kernel.org, jolsa@kernel.org, akpm@linux-foundation.org,
- liam@infradead.org, surenb@google.com, david@kernel.org, vbabka@kernel.org,
- hughd@google.com, kees@kernel.org, mingo@redhat.com, tglx@kernel.org,
- x86@kernel.org, gourry@gourry.net, martin.kelly@crowdstrike.com,
- andrey.grodzovsky@crowdstrike.com, linux-open-source@crowdstrike.com,
- linux-trace-kernel@vger.kernel.org, linux-mm@kvack.org,
- linux-perf-users@vger.kernel.org
-References: <20261216034126.786115-1-jp.kobryn@linux.dev>
- <20261216034126.786115-4-jp.kobryn@linux.dev>
- <sashiko-outbox-272025@kernel.org>
-Content-Language: en-US
-From: "JP Kobryn (CrowdStrike)" <jp.kobryn@linux.dev>
-In-Reply-To: <sashiko-outbox-272025@kernel.org>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: hp4i3xum3annafefisds4jpwx5kpdhea
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 70B714000F
-X-HE-Tag: 1797444466-13288
-X-HE-Meta: U2FsdGVkX19IK+TPRjDTMQ1dSP9g+NdOKQqKrT7Oek856+bd4vEEXeUvb9nUIjqi6dciv3VlxfwS+qs1LbI3pDQCyf/vVhQsS3cu6fQgZaHhWB1sWFa/zCBnphLC28d3UCfmv8xjs3J2oz1XfM/Zv9KA7wfdY1JWSCe+5SFforEWTTBfqg2FL41+QPyrfICXIhq/G1yRf06/BOVPBxpVIvdreRxPMSIhvKOecTRuufaKpWwc2E/1fttTgGvReNf9IauVDzT9Us6PKDcnTY0I/TJJlSYhya8VdafhodkHOCTcBm/lGYqFH32NSHZ8S6To9EFh7RESjoGs+iUTUadK2+tX6QZ9jKZTqe69brnJEpVDhXfv76sO6S87mKxcKJeKx2FiUwVJwVU8B9IfmMRzglhbnHmvlPPR4QlHkYuz0VLeVOO6RcDE54qfPxgWs7q6APQV+XGeYTK0KhR3/vm3r2Ev/mwxxlpMcY9gndojTua8u8PFBVF2PxquraChNhjnEVdsojNORUFwHRR0VyW5QwLjcFMd7BuF9YL7lTonCf5dX5AAirn8TiSQ+NWAdbFxI4oDwVbnQ4K6E09kkcZgbK7sdbBPijByOj1DOd/HZS+m35JmIjeCXSBYpv53rCceVrOV25f5bIkXSUBeGrtovBzBHlJp6WC1B3h4QBfbACdWREbuRFeHk0FRHUlHN5DRe6mIf7GrZDDXg3TyAh+cd8IF5EqcPD41syxqjhafYXGDNV+33kOum3qBaYH5Hc/EvlFHBHY+g/o5APFP6nUyk6w7n/8URqzDne2HtbXeUNF/naPnngJvj1+9n/F1VXwOoVajNhUyLzEaUgD6X7ea00+eKcdB4b/lfZViMtS9xb9aQ+f8yGfCzyECR00zeJvjRKl1g+at8alxufQwIdgVrv/lIpccvaBCT3w1tr1grqbIRls+56mlQIKLgXOcc7W3b/HVSsK2/XrAy/NjvW6
- ofp56uFz
- i+qv0HFzp3VQ/daR88QeZiWctIbSShcosF5PTz4etPPVwV07jOt1iQTY/3wKRfx4FwkIGwM3OhQZuuSmvV27629kOfgpH7ER3rsnhMGC7IdA2A8TORX5sbcwOd0A1GLLbuR+CgCMKIZncUWj4yHPdihpgAJsqWBgFoxKmJikzIVfjQNtXcmDir27lExLYzmuaWpPi/cdQatAMwbXLdWruEw4JYAHg2QVWg0ycWMJK6ObdEv1GP67rpJEBzOWXV7RBar8Pjl54nely2Y+t9TZ2Q41UGpIRYBuAl/CntbtQl/eLYmXAOCY6YVcgM4RNa8U9ubRYDa4D51LaZOg7TwJQ1Q6D/s11S27v3YtxCu24lFVTnosMN38Y4q1PgHB7Ib75Zl/ETCEvr2E5YzBcx123W3Hi+A04IBU/t455moD9GCp8EXdfJMtMJ2bGJ51i6LDFxlJZJbz21A23aTag+e0tLF8uoe3Zw3je8P2/SYZYNRn702nn3NDE0+ARa2OhMaGXlvBfkPcykuDfYwWvBb+iuD+ell6U6cINNwlGlKj+N90d41dub9btfAIBeqCHCmLGBk22Kb2a0VpCnJ/5gNXxtyCkKlLL6W9RTgHUStMPR/xzlwuTOWH25gap6UGm17T9H7QR
+X-Rspamd-Queue-Id: D40B710001B
+X-Stat-Signature: jhgm839izkcot4z5igni3y1uyaa7yarz
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1797444717-350932
+X-HE-Meta: U2FsdGVkX19CTDeYaS141xqo83xQ/uz2tWTBVeOrPVjAWiTIO9egWCQftIi2enYH04qhhox3c6fFshOgahkgz69UmMzE3H1GLqZJdpQsg3BoQ5KC+PVBkp/lVHBhLrZEg66qUIkoA7raJnqTDynCHremxKEUxfi/eCGyByW3xKeD7Or2WKBJ/Ta1PmZFbh6mHd+8TM74fum4jQ7GGMISTu2fSQwCtYqdZIyDlbeqHa9Q2/EfAxhXUG4o47DX4XTfiikSWj7F5meutxFCloIf/ZDekYV9cJ4w1jJiSu3qXj19xgMXqtl5i0MBjrb67L01PFuoqR0TrExbjNz2JGrTdAz+JRHkPayh0y92lgHIC0O/dPpwk49WQqwRwMb3bewf87qhkwBs4aCYbbeH/BjW1SDm7p6KY7Z69NxNfOad5W+QN6Peae0OdyD0pLTK6eGoX8A5zXKgkxhEBTz6z4SAFO+MSIXdhcdzpUTEWbrI9nLaGE7QCoo32nAl+CYGBo/JSKstHLwUdNfdXBNZsj88MYTPDUK8a2hiRDkX7dV1BZ9bewrvncai5Rnjw7wdjc3RVrEg9sDAAneJMNkmBGdixG38l6T6WKEZ0jcUMDRExjnuOdiDIkgdBN4DNPiKA3HWJp4lqR8E/+Mb/k0oubGPUMdslwwQedgXTHa5HwewTC6yqa+gjFFgzlC+FylPYIlrKrMeK2OFbMnu6OzRKWe4Cd0oG7wXizkAgxmBQNXlfTMGGC7umWNLsnYRlRDN4yCTiuLf6MK1Yp5mu4R1Pz7MMYjRCnClYlyhve/8FCbwaSXgljWhy9EcBo6gOQ801OiY37U+vW/2Ar1lmweBBE9VZ1SyhqCUF+90i2s5tR7wXswz6DKvJGWwS5S+ORPon7YAU896ONJhIK9ro6EYvnjZ4KKq6JHd7Mtql8bcjAMXkAkbFfS5JaUfRoQovgCQk/weDu3SvEWbwMGLQHh+rID
+ nZKYxhe7
+ YoygRJ6r+99XUw63IWgcwDxHroylRI77QVBJA9euGihT7YdUwtNiNwfUJjecqRiQrE4Lj9uNZzVNDP62M4q9bbQzESqPd0HTzmpV0yG6Zu4TIIZpvRsfnYv4mwQNDFAk4MMdT2VP/5b/8XJvCDwkda0i2kFT8laB5KQWSSNck5RGNxJ1jLo0Jp8Nx5pIuzFz06ObzjrP9UUnIAe26dUhOhQRaUUipZJbewR+MblnOP1XRAtOnd3x8PZ8OqZ864vX8lVPFgKxdzypIG1Un7CdsPrkkJr/03hT04lXeB16+S48U7QBHRKE2IPqF2RWEMNTDyNzb05fgMeXTwsVDE1UVkjkS07Pl1t8+tBnN8BMQEeMQiM2DWj/AbVe4MSp5N6b+mYsa9WxxO6AfrdDzc+4UUTuICmGaUXZOs/qFai0C8sWMsHlin4FbbIWzDJ9cXpo5mO0vOOBUbFFQmI1XHX3NHf3gAXjqlsFrAlZ9HrKru67PYjOQkyHQIzLkP8Quz6Tqwa7hHJANFbAbZtpjFfFR81XC4nr2uCa4nigr2zReLNPp7pSo+78Dktk60YUifQbnpgD9p6YuGm2srwV1GQxrPhFdBqp9yIMez0dQdrcZPzcovWVtgnco1ZqzITew5Xjud5PAjRDkYNQB8NOOtaSGcAoBojn+p0PwYwHqSBcBFJRj87CICS7GGiKYg8XItN8IZqQSyB296GKSSjMU4/xPEXuAPoEnvN0V/YT9jiuCaCXAarJSBCd/QuDyFOGL+IPDN1BERqly6nsbclYd6+IQ3qP3RWrz98wmkbfOgoUjzQ0hDuWnIPn9PJRTHhFZNJKyEJHxPDPWIcxnXS44JghlH0gyLg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -105,279 +146,156 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/15/26 8:00 PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 7 potential
-> issues to consider:
-> - [High] uprobes: unguarded remove_breakpoint() in
->   uprobe_flush_pending_mm()
-> - [High] uprobes: unaccounted GFP_KERNEL fixup amplification in
->   dup_mmap()
-> - [Medium] uprobes: O(M) COW breaks for active probes in
->   uprobe_flush_pending_mm()
-> - [Medium] uprobes: 13-bucket mutex contention in dup_mmap() via
->   uprobe_queue_fixup()
-> - [Low] uprobes: bitwise OR of negative errnos in
->   register_for_each_vma()
-> - [Low] uprobes: packed uprobes_fork_deferred in __read_mostly causes
->   false sharing
-> - [Low] fork: dead if (!err) branch left in dup_mm() error path
-> --
-> 
-> commit 3d961b2087af6c834d2768fa2e734a774962a0fb
-> Author: JP Kobryn (CrowdStrike) <jp.kobryn@linux.dev>
-> 
-> uprobes: Replace dup_mmap_sem with per-file synchronization
-> 
-> This commit removes the global dup_mmap_sem rwsem and replaces it with a
-> per-mapping counter table and per-mm deferred fixup list to synchronize
-> uprobe registration/unregistration with fork().
-> 
->> diff --git a/kernel/events/uprobes.c b/kernel/events/uprobes.c
->> index c47b1ee266d51..0cfc65242e1a4 100644
->> --- a/kernel/events/uprobes.c
->> +++ b/kernel/events/uprobes.c
->> @@ -51,7 +50,21 @@ static seqcount_rwlock_t uprobes_seqcount = SEQCNT_RWLOCK_ZERO(uprobes_seqcount,
->>  static struct mutex uprobes_mmap_mutex[UPROBES_HASH_SZ];
->>  #define uprobes_mmap_hash(v)	(&uprobes_mmap_mutex[((unsigned long)(v)) % UPROBES_HASH_SZ])
->>  
->> -DEFINE_STATIC_PERCPU_RWSEM(dup_mmap_sem);
->> +atomic_t uprobes_fork_deferred[1 << UPROBES_FORK_DEFERRED_BITS] __read_mostly;
-> 
-> [Severity: Low]
-> Should uprobes_fork_deferred be kept out of __read_mostly and cacheline
-> aligned?
-> 
-> Putting 256 mutable 4-byte counters in __read_mostly without alignment
-> shares boundary cachelines with unrelated read-mostly globals and packs
-> 16 buckets per 64-byte line.  During a uprobe toggle, atomic_inc() and
-> atomic_dec() bounce those cachelines against concurrent fork() callers
-> checking uprobes_fork_deferred_check() inside i_mmap_lock_write().
+memfd_pin_folios() pins the folios of a shmem or hugetlbfs file without
+checking that its caller may write to them. udmabuf and a writable
+IOMMU_IOAS_MAP_FILE both let the pinned folios be written, yet neither
+checks that the file is open for writing, and iommufd ignores the write
+seals.
 
-The thought was fork() being the frequent reader, while
-register_for_each_vma() was the less frequent writer. I can add
-alignment though so it won't share cachelines, and make sure
-to comment as well.
+Treat every pin as a write and apply the checks of a new shared writable
+mapping: EACCES if the file is not open for reading and writing or is
+append-only, EPERM if it is sealed against writing. i_mmap_writable
+stays raised for the duration of the call, so F_SEAL_WRITE cannot be
+added before the folios are pinned. After that, memfd_add_seals() sees
+the pins.
 
-> 
-> [ ... ]
-> 
->> +/* Queue the fixup in the associated mm-specific uprobes_state. */
->> +static int __queue_uprobe_fixup(struct uprobe *uprobe,
->> +		struct vm_area_struct *vma, unsigned long vaddr)
->> +{
->> +	struct uprobe_fixup *fixup;
->> +
->> +	mmap_assert_write_locked(vma->vm_mm);
->> +
->> +	fixup = kmalloc_obj(*fixup);
->> +	if (!fixup)
->> +		return -ENOMEM;
->> +
->> +	fixup->uprobe = get_uprobe(uprobe);
->> +	fixup->file = get_file(vma->vm_file);
->> +	fixup->vaddr = vaddr;
->> +	list_add_tail(&fixup->list,
->> +		&vma->vm_mm->uprobes_state.pending_fixups);
->> +
->> +	return 0;
->> +}
-> 
-> [Severity: High]
-> Can an unprivileged user pin gigabytes of unaccounted kernel memory here
-> during fork()?
-> 
-> kmalloc_obj(*fixup) uses GFP_KERNEL instead of GFP_KERNEL_ACCOUNT, so
-> these allocations are not charged to the forking task's memory cgroup.
-> If a shared library has many uprobes attached and a toggle is in flight,
-> a task mapping that file up to vm.max_map_count times allocates one
-> uprobe_fixup per (VMA, uprobe) pair in dup_mmap() -> uprobe_queue_fixup()
-> with no deduplication and no fatal_signal_pending() check, holding all of
-> them until uprobe_flush_pending_mm() runs.
-> 
-> With 65,530 VMAs and 1,000 uprobes, a single fork() pins around 4 GB of
-> unaccounted slab memory, bypassing cgroup limits and risking host OOM.
+udmabuf exports a dma-buf that its importers may write, and already
+refuses write-sealed memfds. For iommufd, a read-only
+IOMMU_IOAS_MAP_FILE of a file that is not open for writing, is
+append-only or is write-sealed now fails too.
 
-Agreed. I'll pursue an alternative deferral mechanism that doesn't
-involve allocation.
+memfd_luo_preserve_folios() does not use memfd_pin_folios(). It takes
+its own references to hand the contents to the next kernel and never
+writes through them.
 
-> 
-> [ ... ]
-> 
->> @@ -1312,7 +1363,9 @@ register_for_each_vma(struct uprobe *uprobe, struct uprobe_consumer *new)
->>  		    vaddr_to_offset(vma, info->vaddr) != uprobe->offset)
->>  			goto unlock;
->>  
->> -		if (is_register) {
->> +		if (mm->uprobes_state.in_fork) {
->> +			err |= __queue_uprobe_fixup(uprobe, vma, info->vaddr);
->> +		} else if (is_register) {
-> 
-> [Severity: Low]
-> Can bitwise-ORing __queue_uprobe_fixup()'s return value into err corrupt
-> the errno returned by register_for_each_vma()?
-> 
-> When is_register is false, the loop does not stop on the first error, so
-> an -ENOMEM here ORed with an earlier failure such as -EFAULT produces an
-> unrelated errno (-ECHILD) that propagates out of uprobe_apply().
-> Preserving the first error instead of using |= avoids this.
+Yiming Qian and Keenan Dong reported the iommufd case and sent a fix
+there, where Jason Gunthorpe asked for the check to live in
+memfd_pin_folios(). David Hildenbrand and Christian König asked for
+every pin to count as a write.
 
-Will fix.
+The udmabuf case was found with the AI coding assistant Claude, which
+was also used to write the patch and this text.
 
-> 
-> [ ... ]
-> 
->> +int uprobe_queue_fixup(struct vm_area_struct *vma)
->> +{
->> +	struct list_head candidate_uprobes;
->> +	struct uprobe *uprobe, *u;
->> +	struct inode *inode;
->> +	int ret = 0;
->> +
->> +	if (!valid_vma(vma, false))
->> +		return 0;
->> +
->> +	inode = file_inode(vma->vm_file);
->> +	if (!inode)
->> +		return 0;
->> +
->> +	mutex_lock(uprobes_mmap_hash(inode));
->> +	build_probe_list(inode, vma, vma->vm_start, vma->vm_end, &candidate_uprobes);
-> 
-> [Severity: Medium]
-> Can acquiring uprobes_mmap_hash(inode) here stall fork() and the parent's
-> mmap_lock behind unrelated uprobe_mmap() calls?
-> 
-> dup_mmap() calls uprobe_queue_fixup() while holding both oldmm->mmap_lock
-> and mm->mmap_lock for write, even on a 1-in-256 hash collision for a file
-> with no uprobes attached.  uprobes_mmap_mutex[] has only 13 buckets, and
-> uprobe_mmap() holds the same bucket mutex across install_breakpoint()
-> disk I/O and get_user_pages_remote().
-> 
-> While register_for_each_vma() is stalled on another process's busy
-> mmap_lock, uprobes_fork_deferred stays non-zero, so concurrent forks can
-> block on that mutex while holding oldmm->mmap_lock for write.
+Fixes: fbb0de795078 ("Add udmabuf misc device")
+Fixes: f4986a72d6e4 ("iommufd: Add IOMMU_IOAS_MAP_FILE")
+Reported-by: Yiming Qian <yimingqian591@gmail.com>
+Closes: https://ratatoskr.run/linux-iommu/2026/06/17098367/t
+Reported-by: Keenan Dong <keenanat2000@gmail.com>
+Closes: https://ratatoskr.run/linux-iommu/2026/06/17098367/t
+Suggested-by: Jason Gunthorpe <jgg@nvidia.com>
+Suggested-by: David Hildenbrand <david@kernel.org>
+Suggested-by: Christian König <christian.koenig@amd.com>
+Cc: stable@vger.kernel.org # 6.11.x
+Signed-off-by: Ding Feng <dingf3ng@gmail.com>
+---
+v3:
+- no flag: every pin is checked as a write, so udmabuf, iommufd and
+  include/linux/mm.h are unchanged (Christian, David)
+- EACCES for an append-only file (Sashiko) and, as in do_mmap(), for a
+  file not open for reading
+- argument checks run first (Sashiko)
+- v2: https://lore.kernel.org/all/20261215142008.23424-1-dingf3ng@gmail.com/
+- v1: https://lore.kernel.org/all/20261213005548.9685-1-dingf3ng@gmail.com/
 
-This should go away with a different deferral mechanism.
+Jason, this means a read-only IOMMU_IOAS_MAP_FILE fails for a file that
+is not open for writing, is append-only or is write-sealed. QEMU's
+iommufd backend maps every shared, fd-backed RAM block with
+IOMMU_IOAS_MAP_FILE, readable only for read-only sections, so a guest
+with memory-backend-file,share=on,readonly=on on tmpfs or hugetlbfs
+would fail to map its devices. If that has to keep working, I'll bring
+back v2's flag.
 
-> 
-> [ ... ]
-> 
->> +/* Use after fork to drain pending fixups for given mm. */
->> +void uprobe_flush_pending_mm(struct mm_struct *mm)
->> +{
->> +	struct uprobes_state *state = &mm->uprobes_state;
->> +	struct list_head *fixup_list = &state->pending_fixups;
->> +	struct uprobe_fixup *fixup, *f;
->> +
->> +	mmap_write_lock(mm);
->> +
->> +	list_for_each_entry_safe(fixup, f, fixup_list, list) {
->> +		struct vm_area_struct *vma;
->> +
->> +		vma = find_vma(mm, fixup->vaddr);
->> +		if (!vma || (fixup->vaddr < vma->vm_start) || !valid_vma(vma, false))
->> +			goto loop_discard;
->> +		if (file_inode(vma->vm_file) != fixup->uprobe->inode)
->> +			goto loop_discard;
->> +		if (vaddr_to_offset(vma, fixup->vaddr) != fixup->uprobe->offset)
->> +			goto loop_discard;
->> +
->> +		if (filter_chain(fixup->uprobe, mm)) {
->> +			if (valid_vma(vma, true))
->> +				install_breakpoint(fixup->uprobe, vma, fixup->vaddr);
-> 
-> [Severity: Medium]
-> Does calling install_breakpoint() on every queued fixup break COW for all
-> already-installed uprobes in the forked child?
-> 
-> When uprobes_fork_deferred_check() hits (including on a hash collision),
-> uprobe_queue_fixup() queues every uprobe overlapping the VMA.  During
-> flush, install_breakpoint() -> uprobe_write() passes
-> FOLL_WRITE | FOLL_SPLIT_PMD to get_user_pages_remote() before
-> verify_opcode() checks whether the breakpoint is already present.
-> 
-> Because fork() cleared PageAnonExclusive on the shared probed pages, GUP
-> forces a write fault and 4 KB page copy for every already-active probe in
-> the child, duplicating anonymous RSS even though no opcode changes.
+Based on next-20261211 and tested in QEMU. The udmabuf and iommufd
+selftests give the same results with and without the patch: udmabuf
+passes tests 1 to 5 and stops in the hugetlb test, and iommufd passes
+236 tests, every file mapping test among them, and fails 5
+(area_auto_iova in four variants and reserved_overflow).
 
-I'll have to add a check on the child's page to see if the breakpoint is
-already installed. Then only call install_breakpoint() if not present.
+I have more tests, which I can send privately. udmabuf refuses a file
+not open for reading, a file not open for writing and an append-only
+memfd with EACCES. iommufd refuses a read-only file with EACCES and a
+file sealed with F_SEAL_FUTURE_WRITE or F_SEAL_WRITE with EPERM, and
+F_SEAL_WRITE fails with EBUSY while a mapping pins the file. All pass
+with the patch. Without it, the udmabuf cases and the read-only iommufd
+case fail.
 
-> 
->> +		} else if (remove_breakpoint(fixup->uprobe, vma, fixup->vaddr) &&
->> +				!fatal_signal_pending(current)) {
->> +			uprobe_warn(current, "remove after fork, leaking uprobe");
->> +			get_uprobe(fixup->uprobe);
->> +		}
->> +
->> +loop_discard:
->> +		free_uprobe_fixup(fixup);
->> +	}
-> 
-> [Severity: High]
-> Is it safe to call remove_breakpoint() here without checking
-> MMF_HAS_UPROBES or synchronizing with prepare_uprobe()?
-> 
-> Because build_map_info() prepends VMAs LIFO and dup_mmap() inserts the
-> child VMA after the parent, register_for_each_vma() can queue a fixup on
-> the child before prepare_uprobe() has initialized uprobe->arch on the
-> parent:
-> 
-> CPU0 (register_for_each_vma)        CPU1 (uprobe_flush_pending_mm)
-> build_map_info()
-> mmap_write_lock(newmm)
->   __queue_uprobe_fixup(...)
-> mmap_write_unlock(newmm)
->                                     mmap_write_lock(newmm)
-> mmap_write_lock(oldmm)                filter_chain() -> false
->   install_breakpoint()                remove_breakpoint()
->     prepare_uprobe()                    set_orig_insn()
->       copy_insn() -> arch.insn            reads arch.flags / arch.insn
->       arch_uprobe_analyze_insn()            <-- data race / reads 0x00
-> 
-> Without checking UPROBE_COPY_INSN (with smp_rmb()) and MMF_HAS_UPROBES,
-> set_orig_insn() races with prepare_uprobe() and can pass zeroed or torn
-> bytes to uprobe_write_opcode().  If the child page contains a ptrace or
-> gdb breakpoint, verify_opcode() treats it as ours and overwrites it with
-> 0x00 (or removes a debugger breakpoint in an mm that never had uprobes).
-> 
-> In addition, if remove_breakpoint() fails (for example from an SDT
-> ref_ctr underflow on an mm without uprobes, or a truncated file),
-> get_uprobe() permanently leaks the uprobe in uprobes_tree while
-> free_uprobe_fixup() immediately calls fput(fixup->file), leaving a
-> dangling uprobe->inode pointer once the file is closed.
-> 
-> Similarly, in register_for_each_vma(), the in_fork branch queues fixups
-> without checking MMF_HAS_UPROBES on unregister, so an -ENOMEM there can
-> cause uprobe_unregister_nosync() to leak the uprobe even when the child
-> has no uprobes.
+The check runs at pin time, so on an IOAS without a domain
+IOMMU_IOAS_MAP_FILE still succeeds for a read-only file, and the error
+comes when a domain is attached. An error from the ioctl itself would
+need a separate check in iommufd.
 
-Good points. I'll add the check for MMF_HAS_UPROBES to avoid
-interfering with non-uprobe breakpoints. Also on the removal path, I'll
-call prepare_uprobe() before remove_breakpoint() to avoid the race with
-register_for_each_vma().
+Kernels before v6.11 have no memfd_pin_folios(), so udmabuf needs a
+different fix there.
 
-> 
-> [ ... ]
-> 
->> diff --git a/kernel/fork.c b/kernel/fork.c
->> index 120a56756abcc..de8f997e7f74d 100644
->> --- a/kernel/fork.c
->> +++ b/kernel/fork.c
->> @@ -1566,8 +1566,6 @@ static struct mm_struct *dup_mm(struct task_struct *tsk,
->>  	mmput(mm);
->>  	if (!err)
->>  		return NULL;
->> -fail_uprobe:
->> -	uprobe_end_dup_mmap();
->>  fail_nomem:
->>  	return NULL;
->>  }
-> 
-> [Severity: Low]
-> Can the "if (!err) return NULL;" check be removed now that the
-> fail_uprobe label is gone?  Both branches immediately return NULL.
-> 
+ mm/gup.c | 29 +++++++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
 
-Yes, will remove.
+diff --git a/mm/gup.c b/mm/gup.c
+index ace9e68..6b920da 100644
+--- a/mm/gup.c
++++ b/mm/gup.c
+@@ -3598,6 +3598,24 @@ bool file_is_memfd_compatible(struct file *file)
+ }
+ EXPORT_SYMBOL_GPL(file_is_memfd_compatible);
+ 
++/*
++ * Applies the access and seal checks of a new shared writable mapping of
++ * @memfd. On success, i_mmap_writable is raised, so F_SEAL_WRITE cannot be
++ * added until the caller lowers it with mapping_unmap_writable(). After that,
++ * memfd_add_seals() fails with -EBUSY while the folios stay pinned.
++ */
++static int memfd_pin_writable(struct file *memfd)
++{
++	int seals = memfd_get_seals(memfd);
++
++	if (!(memfd->f_mode & FMODE_READ) || !(memfd->f_mode & FMODE_WRITE) ||
++	    IS_APPEND(file_inode(memfd)))
++		return -EACCES;
++	if (seals > 0 && (seals & F_SEAL_FUTURE_WRITE))
++		return -EPERM;
++	return mapping_map_writable(memfd->f_mapping);
++}
++
+ /**
+  * memfd_pin_folios() - pin folios associated with a memfd
+  * @memfd:      the memfd whose folios are to be pinned
+@@ -3620,6 +3638,11 @@ EXPORT_SYMBOL_GPL(file_is_memfd_compatible);
+  * would be controlled by the userspace. This behavior is effectively the
+  * same as using FOLL_LONGTERM with other GUP APIs.
+  *
++ * The folios are pinned for writing, so the rules of a new shared writable
++ * mapping apply: the call fails with -EACCES if @memfd is not open for reading
++ * and writing or is append-only, and with -EPERM if it is sealed against
++ * writing.
++ *
+  * Returns number of folios pinned, which could be less than @max_folios
+  * as it depends on the folio sizes that cover the range [start, end].
+  * If no folios were pinned, it returns -errno.
+@@ -3648,6 +3671,10 @@ long memfd_pin_folios(struct file *memfd, loff_t start, loff_t end,
+ 	if (end >= i_size_read(file_inode(memfd)))
+ 		return -EINVAL;
+ 
++	ret = memfd_pin_writable(memfd);
++	if (ret)
++		return ret;
++
+ 	if (is_file_hugepages(memfd)) {
+ 		h = hstate_file(memfd);
+ 		pgshift = huge_page_shift(h);
+@@ -3746,10 +3773,12 @@ long memfd_pin_folios(struct file *memfd, loff_t start, loff_t end,
+ 	} while (ret == -EAGAIN);
+ 
+ 	memalloc_pin_restore(flags);
++	mapping_unmap_writable(memfd->f_mapping);
+ 	return ret ? ret : nr_folios;
+ err:
+ 	memalloc_pin_restore(flags);
+ 	unpin_folios(folios, nr_folios);
++	mapping_unmap_writable(memfd->f_mapping);
+ 
+ 	return ret;
+ }
+-- 
+2.56.1
+
 
