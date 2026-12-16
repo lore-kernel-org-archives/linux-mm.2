@@ -1,93 +1,96 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EA030606A31D
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 01:26:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id AE475606A31D
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 01:54:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RqIY0HFG
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Rj1NXysc
 Received: by kanga.kvack.org (Postfix)
-	id 87ED06B05B1; Tue, 15 Dec 2026 20:26:49 -0500 (EST)
+	id AB9766B00EF; Tue, 15 Dec 2026 20:54:17 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 85B926B05B2; Tue, 15 Dec 2026 20:26:49 -0500 (EST)
+	id A6A766B05B1; Tue, 15 Dec 2026 20:54:17 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 6A9736B05B3; Tue, 15 Dec 2026 20:26:49 -0500 (EST)
+	id 980B16B05B2; Tue, 15 Dec 2026 20:54:17 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 400406B05B1
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 20:26:49 -0500 (EST)
-Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 9AAFE120859
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 01:26:48 +0000 (UTC)
-X-FDA: 85548106896.11.AF2FDDA
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf17.hostedemail.com (Postfix) with ESMTP id 021934000B
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 01:26:46 +0000 (UTC)
-Authentication-Results: imf17.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=RqIY0HFG;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf17.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 6E13C6B00EF
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 20:54:17 -0500 (EST)
+Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id EB8DFA06A2
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 01:54:16 +0000 (UTC)
+X-FDA: 85548176112.25.110B6F7
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf16.hostedemail.com (Postfix) with ESMTP id 054DA180006
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 01:54:14 +0000 (UTC)
+Authentication-Results: imf16.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=korg header.b=Rj1NXysc;
+	spf=pass (imf16.hostedemail.com: domain of akpm@linux-foundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org;
+	dmarc=none
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797384407;
-	b=vvgEHZg0ky83G31TBK9xA3iNs6KKryYfR72y6XJBjZt0GVish469kXSAtmwcmYmduyiUGk
-	HgF/JRbmGE/SWrcTxX0710an2FQszXwuE5lA0sOZSRpdlQZ3Wq1hdvdelX/+NorSfCDGp7
-	QqGhUIOOAU1SVR6zN5N2IDf1uqEUT7c=
+	t=1797386055;
+	b=pq8TpOFS/wQ5FT58Tw8t8x4dwkaLOG0TIBZfA5m+ZIZKpm6mFOLlLRf9Y+0DJ9GYkhr2qK
+	BCPEOYEPnAR5n3iTNmEvRR+znkD39cnhnFe6XLsJ6edBpRXdvCXDVPqZzhJwgFAjZR4aw6
+	GEc4sNm373p+V0zeMcCW7/TqkwvfzLs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797384407;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797386055;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=FvINUSIbOe0yKrAjGo21lEOpd3DfzTvHS6FLpFiOWcw=;
-	b=4v3ktXTl1w4gWYNNIO2jDDU8eWHYwa2ixnuhQ2So2aKnYUponZipxQrNMvYEkPhsKIRjW6
-	RRHOE1RWrFidRMlr9BVGZyEypNCGwc8hl1VJZwLoQd8IIpfC+7rd10hg6xyzCx81LDvWHO
-	jeD5C75jLmwaPE/C7RvLpy3TVaPCZek=
+	bh=1IUiVj67VSJrDuOlhB9+6Z/DX3LV+aFJB1J1yzu2eJA=;
+	b=Yh2L112WdjH9tnkyMvlTj9cLgePwEtMcIxbJTrFb2ofXtOZxbjBEwGA+sv3xStoL/AXAeQ
+	pDgvrMa9RXJc3GA6Bnob8O3G0tQ5VBC56BgUvtf6kd23JKKWPuwZVS14loLe1zf5TT5RxH
+	UrtXMIruX3tqMOlnKNS5YE85o0C5his=
 ARC-Authentication-Results: i=1;
-	imf17.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=RqIY0HFG;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf17.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	imf16.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=korg header.b=Rj1NXysc;
+	spf=pass (imf16.hostedemail.com: domain of akpm@linux-foundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org;
+	dmarc=none
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id EFAD760DF7;
-	Wed, 16 Dec 2026 01:26:45 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B16061F01562;
-	Wed, 16 Dec 2026 01:26:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797384405;
-	bh=FvINUSIbOe0yKrAjGo21lEOpd3DfzTvHS6FLpFiOWcw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RqIY0HFGSHoKpwqc6HSTMEKJYBxvXPwivGdN9pBsSNydNFbWhwCAQEecbeu44+0Im
-	 51ZUolix2du8uFFQdcSmUQsdGJ6PksQBypZrenS1yt/2e6r37wU2u0RP85Fs4knHaM
-	 yO715Bz5+UQRe3AoBgMNnD+PJfE7IJMMAHjf9aFHniL/gg+oQrVocut3N5sDUeIykh
-	 UsMZ1etszhlhno+oBZdM6nqYAN5nItB+P24aZuitpKQ3Di+IhjMzg/AdAxVr4bKgVK
-	 6ScUB0SaJF5DgNTjmGcDjGmHAv7B5ohC2RfUmqmBOQGfKf0FUOxfbkHpt3S8r+UrU2
-	 eFrP79CG+UiqA==
-Message-ID: <sashiko-outbox-271782@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 6/8] rust: vfio: add PCI variant driver abstractions
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Simon Song" <xinmengs@nvidia.com>, dakr@kernel.org, acourbot@nvidia.com, kvm@vger.kernel.org, nova-gpu@lists.linux.dev, linux-pci@vger.kernel.org
-Cc: alex@shazbot.org, jgg@nvidia.com, yishaih@nvidia.com, skolothumtho@nvidia.com, kevin.tian@intel.com, airlied@gmail.com, simona@ffwll.ch, ojeda@kernel.org, alex.gaynor@gmail.com, boqun.feng@gmail.com, gary@garyguo.net, bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org, aliceryhl@google.com, tmgross@umich.edu, jhubbard@nvidia.com, ecourtney@nvidia.com, cjia@nvidia.com, smitra@nvidia.com, kjaju@nvidia.com, alkumar@nvidia.com, ankita@nvidia.com, aniketa@nvidia.com, kwankhede@nvidia.com, targupta@nvidia.com, zhiwang@kernel.org, zhiw@nvidia.com, boqun@kernel.org, daniel.almeida@collabora.com, tamird@kernel.org, work@onurozkan.dev, jgg@ziepe.ca, bhelgaas@google.com, kwilczynski@kernel.org, dri-devel@lists.freedesktop.org, peter@colberg.org, "Liam
- R. Howlett" <liam@infradead.org>, linux-mm@kvack.org, "Lorenzo Stoakes" <ljs@kernel.org>
-In-Reply-To: <20261215012447.2730289-7-xinmengs@nvidia.com>
-References: <20261215012447.2730289-1-xinmengs@nvidia.com>
- <20261215012447.2730289-7-xinmengs@nvidia.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by sea.source.kernel.org (Postfix) with ESMTP id 25776415C3;
+	Wed, 16 Dec 2026 01:54:14 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4FFE1F01565;
+	Wed, 16 Dec 2026 01:54:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1797386054;
+	bh=1IUiVj67VSJrDuOlhB9+6Z/DX3LV+aFJB1J1yzu2eJA=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=Rj1NXyscj2YuXfU2NyJb0IVLBfbNDrSXDvIN3+yR4UUH6teUFfrKygoTF3jjsnJ9g
+	 xR3M+fABQKABljOoMjpF9NYZI4oYxxfFASTcloCU669fLdr99YOCv7E5FlN5FGj50m
+	 Ey4YWqN1Ff49DMXDYUL8IEyaiaKPAXFiV0tiRXWo=
+Date: Tue, 15 Dec 2026 17:54:13 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: kernel test robot <lkp@intel.com>
+Cc: Heiko Carstens <hca@linux.ibm.com>, oe-kbuild-all@lists.linux.dev, David
+ Hildenbrand <david@kernel.org>, Linux Memory Management List
+ <linux-mm@kvack.org>, mm-commits@vger.kernel.org,
+ "Mike Rapoport (Microsoft)" <rppt@kernel.org>, binutils@sourceware.org,
+ Chenghua Xu <xuchenghua@loongson.cn>, Zhensong Liu
+ <liuzhensong@loongson.cn>
+Subject: Re: [akpm-mm:mm-unstable 174/211] WARNING: modpost: vmlinux:
+ section mismatch in reference: tc_cls_act_func_proto+0x3c (section: .text)
+ -> hung_task_init (section: .init.text)
+Message-Id: <20261215175413.ae14a4603e9e36f62eae2265@linux-foundation.org>
+In-Reply-To: <20261215194853.JJ9WajCp-lkp@intel.com>
+References: <20261215194853.JJ9WajCp-lkp@intel.com>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 01:26:43 +0000
-X-Rspamd-Queue-Id: 021934000B
-X-Stat-Signature: odsemupe5ukcursfpyk84x34xigrptnp
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 X-Rspam-User:
-X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 054DA180006
+X-Stat-Signature: fewi55h5y6swrrxb7wygxjwaupxwq6rq
+X-Spam-Status: No, score=-22.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,NICE_REPLY_A,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1797384406-514543
-X-HE-Meta: U2FsdGVkX1+e7/ximcO/x+TQLdnGTfkHyBAV+WEjlOGlULq0qCpviyv/EnVyonNSb17iIjpiHvOV94NkeFHxC0HGi2WZ7yVZlcXK9Sczrzhf41LBXiDm/sWMd1Uh4eaJCbh37vHuANUFk9Wg5Djhgx9cv49TK9H/dN98q07Eb8ZwjWnauk33cYDGOH3RRrbppW1a/a5RmRVZBiHjDQ7iurzNVXdBzLKUfSke3BOOs2+9y2aLRcYCXm7N9uUbl55RQXDDHETUfb/qmQ9qV20blASs3L+yjuSeWAXk64uryc3Ua9CtbesXBctfaTMXX/h9l8feBVw3SCmAz0chYpjC00PWMnIGoNovUygmAypglSWmyLDpO1FIiD5kX3ooskbmPd5Y1Lin6+kx3qj4iKGZkRXrXzWeoveylMO7euRZhb26AwZMyC8TO/49f3Agql3jOn3Nubmj2+3iriPn60od6vVA7Mk1bXh7EneuCBu22RAsKoOuje3O0GaoAyXzcXeLEuAJxdrdIQq/S0INzU2dfUS2qLyFvbT1vXt/UuPPu7B+XlygaOMJ6pzM8WdeYIXa0zwRkonQtw+NSImpGHdmnffkC1fz2uigDzJLmISm426CrlRez9ASyoPv5s7MRv/YIJerW3ct2ChjLtV18JFuEeIXrLxNuEQHxYNP+OIi93/SB7rlvd+n9uX88XivqPsbByHMBcCOeZI3eLIRdGIlmzBbDuG1TfNShyFSipEVgmHjdggcZ//hn4dY0jRbaW57LuFbq0QI6nYwzfXEAGvxW4/GgmbUKPegxSQGGZcGNCiA+mw9acQmJYY4O9eCDngEmt/mlaU/WkQ3SACx8B8kdQfUaeGAyn/07Sr95Pk8PWrFuKS38AKm9ZJt91TQE2bStz0EKKCTSFkee19YZCPBem/xgxDZXP/wG/ScBgg19JS/2LORipQnsDMsbsu0odBNatxEeUrcg2wDSpAGWnu
- GNtl/hMp
- 9kDrFR9v6B4X44WLm95rb9QlLn4Sx25CZitvf6vcDp0FWVvwXpUuJqoRqb0jwKHq3ajrA5buc+xP2ZDbazu6JFSyZpB1uuJ3c0sW+BiyjpzLzbWucpvLndbiPnZn4GkLaI+BYGnJB9QtPJnEFj4FDJJvgShU6MhKtBnteMUSGx5BSxXbMLUfAgEKlzbIR799c3lFXBhHr78B4SBIsfDjDDVAGCjxZVle/RgQFJ4lzOOCGZHN89myMo+O8K8NKgu/nPTWPwWj0UkoYORUukaiOmdIFpSLkF8QgPPpDrkgo1XiTngZgTO+rLoK+AiuaYOwbrNReTtL3v7FQjExUPD/o3axoH4QOA3MOUahp+cfR49FI8c3O96lBqlJe7Bc4Cst9QYeRzaqFQ+AEN1R1ZFYZQDcySJoxFId6LaAobj3sHkvhCW47v766+eAl9YoGjM1V6tEd1J+EsFrR030W1ifFOW55vtqRocZH5YPPX5uE9EKQGni9epYGgceRQEHL05gxY3YJYq3Az8m7E0n5KG0TfFgkBd2VzmEx3t1HhFJObdGGTYRbl/5GEqfL05061d2P/EMTNwleqq3CPGzuqPAZnMf2AS9uoMYtKbeL8rZoxiVqG9hRvBMaLwXdYU2v0fsGvdlkWp4NtSl4Z0BkgzN7M7dWRvbDdy6VrnesxmrvEzVpZo9rG9PVNPJHTSt1iJdT0YiERkxUD8hg0s1yVzfDsPAyRuIvi2zCRgwAf/kgZgfIPYqoO895+fiHUoHgTb/ikqITrTmWe4HVXDse/JshYnn6a5ZvzfY/gt6XKxc/dbHS9hvIBdj/ggmKXCdz/1bnoDB1T4JdosCh1ZYgpeu7bGQd71onBtvdWDaw+srfmfnrldMTwLz1rHev0w==
+X-HE-Tag: 1797386054-226793
+X-HE-Meta: U2FsdGVkX1/WdwMbuPa2JMW8/o9/LKzJowoYiqGhGM0vHq+rktPOQCxn5ciZZqLhUTGjogUKxXEoAjAF/IPLrpan6dmM3jazt0inhTvLrcNcsvS4tSEIRTm9yQcqdUdsCoO/NxepZk8aYKE5QyFn0KVMpuf2d6ASfS0kcLLlMju4O20QGu5+hJzeDTbKDG2d2pXpbvKu1qGEEsOCpxQLhglNb+FclO9szAP4x4UJ76LmpJwkq4LTS+0FohTjfT2H2l23+3yGawSsxo3bLco60TCUmuJQEK8O0lbE+vQwqP/M6MukMZKOzuOyBfEk7UV9AWpzZJ3iusKZxgh4OQdSw46k9YjZJgfz/vCThHbPzva1w1NZRirjVTggEuztk6eYEoMdLiRdfEEBeabG++UnvwenpG2H527gbVdQEYKcKDmMNXQ1fvyUdBHzeugJFQM6WBxKv1TTiDHLbqJARpQ8/01ceRYC3RhYyZJmF58x4AbIgKA92q4k0QblWQihRXbUXTb5VWvmLbVIycpF+SP+aCqeVrknIBlrk9WuPgbrpAxpdrHbVOPHoSB9ze4Vxil+6Hd4nCHMBLtnZuCKrSububv3dxCx74hUpuL5fQlIkpd+s0Tv2ZGLTcm+962NqZ7DMAllkZCm3iD5/ZntV3/lEVuENgHMnu2Yz9ByfvFaJeFez2uWKRz4QRsvJnaH06PAIICpQ6PG9mUy6miiQeUvYrxQ9g5ZzJCChijRLvVo4fk/KL3J91vTM8A1rTVQhXGUlB9KxXM/IzfesCPWSG55eNZ6hfpnSvaEaL2zoloT+1SDlOZAvVUR6eV1V+GTjlPRgfjoi/n1l0+8WFGJR2palJ2S4OFFdjnUtY+A4Bp2pgL+grAl7JlzkqyQCdilWaF+iSm4/0rhajNAUTM6eeIZOwDinKM0dTwle5O4xBbEQ7UJObexL+KGA8fMYJmArmve6ACVJg1jfQSkgllaHEd
+ zcXnLIOh
+ 2H06eCrnKlyjGNjaNAffp1lB8d+K2mm1YEK5FQcin1ZY2fFXI/X8uLFTCM2F0jZcl5gNf3bfTOrn9UEU5HHDiDNz9VkM6DSJeHif9/NeDJGGm0o6V4URrr/Of3hJmaWEj8bewc6zlQAU1wzk1VIIYBjXOLZcEbPvTEtBi2eic1lNFLoS8tXSYbNhGqf4K43ZUGtBfWDsSXGn0wtyBUVLIM2PpoQUD9bXp/rVICENHBACdBnWbPGxAZevvY257AHvvagH3A8y8LkRvEDROmhdFNjoa77zkOngOQqHr5JBYF6rmLOvyunRQEZ/3I/DI9/QayJTY5Ce1cb/7XHfAnPRFiZfcaEzlpGLaOiL0RWjYIlAUj0F5MgYdvE3Zr4LU1MdvvoB1k2B+CtK3J368lRtiowvqUTA4SqdxApkUebcqEkCNjnZXsEgRSKTWq8ImC26AcV2o1J9RoB46tU0J3TAq8hNQsxYtgK5fXwts5D0vtLSeeFfvLIfjEcmYR0b2HGbxFcwvFdYPLM6jtCSILsnf72A/IimmJRhdcExtkqTT2nUJci/08NXOZyKBH2U7nApJ+BBNIhgVD+o4oawDP6hoitpI1PrgOq6kZA85O5zzTm6GCYhW/VIHH7YFjVWduPk8RkCiULMTSSQ71Gs=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,52 +99,146 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] vfio/pci: RUST_VFIO_PCI_ABSTRACTIONS depends on promptless
-  VFIO_PCI_CORE=3Dy
---
+On Tue, 15 Dec 2026 19:50:05 +0100 kernel test robot <lkp@intel.com> wrote:
 
-commit e8742d918f6a6b0e712a7a1c324dbafe348972ac
-Author: Danilo Krummrich <dakr@kernel.org>
+> tree:   https://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm.git mm-unstable
+> head:   975abc6aeb25995e4f55de6872f055e66734b2c6
+> commit: 187ac67229d69ddb39d773c66a7f36d86d31ec86 [174/211] mm/vmalloc: acquire init_mm write lock in vread_iter()
+> config: loongarch-randconfig-2002-20261215 (https://download.01.org/0day-ci/archive/20261215/20261215194853.JJ9WajCp-lkp@intel.com/config)
+> compiler: loongarch64-linux-gcc (GCC) 16.2.0
+> reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261215/20261215194853.JJ9WajCp-lkp@intel.com/reproduce)
+> 
+> If you fix the issue in a separate patch/commit (i.e. not just a new version of
+> the same patch/commit), kindly add following tags
+> | Reported-by: kernel test robot <lkp@intel.com>
+> | Closes: https://lore.kernel.org/oe-kbuild-all/20261215194853.JJ9WajCp-lkp@intel.com/
+> 
+> All warnings (new ones prefixed by >>, old ones prefixed by <<):
+> 
+> WARNING: modpost: vmlinux: section mismatch in reference: rtnl_stats_get_parse+0x108 (section: .text) -> .LBI3713 (section: .init.text)
+>
+> [200 more warnings]
+>
 
-rust: vfio: add PCI variant driver abstractions
+Hoo boy. loongarch again.  LLM tells me
 
-This commit adds Rust abstractions for writing VFIO PCI variant drivers
-using vfio-pci-core, including Operations, Device, Registration, I/O
-callback helpers, and DMA buffer export support.
+: LoongArch's assembler retains millions of unnecessary local symbols
+: for DWARF debugging information.
+: 
+: This causes vmlinux.o to exceed ELF32's 24-bit relocation symbol
+: index limit.  The linker silently truncates those indices, causing
+: relocations to reference unrelated symbols.
+: 
+: Consequently modpost reports nonsense.  Even an unrelated kernel
+: change alters the symbol numbering and hence which warnings appear,
+: confusing the kernel test robot's bisection.
 
-> diff --git a/drivers/vfio/pci/Kconfig b/drivers/vfio/pci/Kconfig
-> index 296bf01e185ec..e108804524e32 100644
-> --- a/drivers/vfio/pci/Kconfig
-> +++ b/drivers/vfio/pci/Kconfig
-> @@ -7,6 +7,16 @@ config VFIO_PCI_CORE
->  	select VFIO_VIRQFD
->  	select IRQ_BYPASS_MANAGER
-> =20
-> +config RUST_VFIO_PCI_ABSTRACTIONS
-> +	bool "Rust VFIO PCI abstractions"
-> +	depends on RUST_VFIO_ABSTRACTIONS && VFIO_PCI_CORE=3Dy
-> +	help
-> +	  This enables the Rust abstractions for writing VFIO PCI variant
-> +	  drivers using the VFIO PCI core API. Say Y here if you want to
-> +	  build such a driver, even as a module.
-> +
-> +	  If you don't know what to do here, say N.
+and it suggested a patch for loongarch gas, appended.
 
-[Severity: Medium]
-Does depending on VFIO_PCI_CORE=3Dy leave RUST_VFIO_PCI_ABSTRACTIONS hidden
-and unselectable?
+For a shorter-term kernel workaround it suggested this:
 
-VFIO_PCI_CORE has no prompt and is only enabled when selected by a driver.
-When VFIO_PCI=3Dm or VFIO_PCI=3Dn with no built-in C variant driver,
-VFIO_PCI_CORE cannot be set to y, leaving RUST_VFIO_PCI_ABSTRACTIONS
-unselectable even for modular Rust variant drivers.
+--- a/arch/loongarch/Makefile~loongarch-avoid-elf32-relocation-overflow-in-debug-builds
++++ a/arch/loongarch/Makefile
+@@ -76,6 +76,11 @@ else  # CONFIG_32BIT_REDUCED
+ ld-emul			= $(32bit-emul)
+ cflags-y		+= -march=la32rv1.0 -mabi=ilp32s -mcmodel=normal
+ endif
++
++# Keep .debug_str labels from exhausting the 24-bit ELF32 relocation index.
++ifdef CONFIG_DEBUG_INFO
++KBUILD_CFLAGS			+= $(call cc-option,-fno-merge-debug-strings)
++endif
+ endif
+ 
+ ifdef CONFIG_64BIT
+_
 
-Should this depend on RUST_VFIO_ABSTRACTIONS and select VFIO_PCI_CORE
-instead, so enabling this bool forces VFIO_PCI_CORE=3Dy?
+which I'll toss onto the pile for bugging the loongarch maintainers
+with.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215012447.2730=
-289-1-xinmengs@nvidia.com?part=3D6
+
+
+
+
+
+From: Andrew Morton <akpm@linux-foundation.org>
+Subject: gas: LoongArch: use section-relative relocations for DWARF strings
+Date: Tue, 15 Dec 2026 17:20:18 -0800
+
+LoongArch GAS keeps a local symbol for each referenced DWARF string.
+A relocatable link of a 32-bit Linux kernel with debug information can
+then require more than 24 bits for the symbol index in r_info.  If the
+linker truncates the index, even relocations in .text can end up
+referring to unrelated symbols.
+
+With relaxation disabled, let GAS resolve simple 32-bit references to
+local labels in .debug_str to the section symbol plus an offset.  The
+generic adjustment code already excludes references with a nonzero
+addend in mergeable sections.  Leave references to code and unwind
+data alone.
+
+Reported-by: kernel test robot <lkp@intel.com>
+Closes: https://lore.kernel.org/oe-kbuild-all/20261216011337.EDzg1tQT-lkp@intel.com/
+Cc: Chenghua Xu <xuchenghua@loongson.cn>
+Cc: Zhensong Liu <liuzhensong@loongson.cn>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+
+ gas/config/tc-loongarch.c               |   13 +++++++++++++
+ gas/config/tc-loongarch.h               |    3 ++-
+ gas/testsuite/gas/loongarch/debug-str.d |    5 +++++
+ gas/testsuite/gas/loongarch/debug-str.s |    7 +++++++
+ 4 files changed, 27 insertions(+), 1 deletion(-)
+
+--- a/gas/config/tc-loongarch.c
++++ b/gas/config/tc-loongarch.c
+@@ -1565,5 +1565,18 @@
+ }
+ 
++/* Use section-relative offsets for references to DWARF strings.
++   Keeping every such label can exhaust the 24-bit ELF32 relocation
++   symbol index.  Do not adjust references to code or unwind data.  */
++bool
++loongarch_fix_adjustable (fixS *fixp)
++{
++  return (!LARCH_opts.relax
++	  && fixp->fx_r_type == BFD_RELOC_32
++	  && !fixp->fx_subsy
++	  && strcmp (segment_name (S_GET_SEGMENT (fixp->fx_addsy)),
++		     ".debug_str") == 0);
++}
++
+ /* Return 1 if the relocation must be forced, and 0 if the relocation
+    should never be forced.  */
+ int
+--- a/gas/config/tc-loongarch.h
++++ b/gas/config/tc-loongarch.h
+@@ -66,7 +66,8 @@
+ 
+    If relax and norelax have different value may cause ld ".eh_frame_hdr
+    refers to overlapping FDEs" error when link relax .o and norelax .o.  */
+-#define tc_fix_adjustable(fixp) 0
++#define tc_fix_adjustable(fixp) loongarch_fix_adjustable (fixp)
++extern bool loongarch_fix_adjustable (struct fix *);
+ 
+ /* Tne difference between same-section symbols may be affected by linker
+    relaxation, so do not resolve such expressions in the assembler.  */
+--- /dev/null
++++ b/gas/testsuite/gas/loongarch/debug-str.d
+@@ -0,0 +1,5 @@
++#as: -mno-relax -mabi=ilp32s
++#readelf: -rW
++
++#...
++0+ +[0-9a-f]+ +R_LARCH_32 +0+ +\.debug_str \+ 7
+--- /dev/null
++++ b/gas/testsuite/gas/loongarch/debug-str.s
+@@ -0,0 +1,7 @@
++	.section .debug_str,"MS",@progbits,1
++	.asciz "abcdef"
++.Lstring:
++	.asciz "xyz"
++
++	.section .debug_info,"",@progbits
++	.4byte .Lstring
+
 
