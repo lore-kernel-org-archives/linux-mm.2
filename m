@@ -1,148 +1,105 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4582D606A31D
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 21:48:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 649D6606A688
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 21:56:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oM1PUxsA
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fi7Sr+vS
 Received: by kanga.kvack.org (Postfix)
-	id 2A6286B00EF; Wed, 16 Dec 2026 16:48:05 -0500 (EST)
+	id DDE556B00EF; Wed, 16 Dec 2026 16:56:54 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 27EA26B05B1; Wed, 16 Dec 2026 16:48:05 -0500 (EST)
+	id D67FF6B05B1; Wed, 16 Dec 2026 16:56:54 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 194B36B05B2; Wed, 16 Dec 2026 16:48:05 -0500 (EST)
+	id C2F7D6B05B2; Wed, 16 Dec 2026 16:56:54 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 9B2EA6B00EF
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 16:48:04 -0500 (EST)
-Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 332CF160108
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 21:48:04 +0000 (UTC)
-X-FDA: 85551184488.30.18DE0F9
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
-	by imf07.hostedemail.com (Postfix) with ESMTP id 415074000E
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 21:48:02 +0000 (UTC)
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 9F7316B00EF
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 16:56:54 -0500 (EST)
+Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 369A2A5327
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 21:56:54 +0000 (UTC)
+X-FDA: 85551206748.22.8A1AAB5
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf07.hostedemail.com (Postfix) with ESMTP id 8EE6840007
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 21:56:52 +0000 (UTC)
 Authentication-Results: imf07.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=oM1PUxsA;
-	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf07.hostedemail.com: domain of stevensd@google.com designates 209.85.128.49 as permitted sender) smtp.mailfrom=stevensd@google.com;
-	arc=pass ("google.com:s=arc-20260327:i=1")
-ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1797457682;
-	b=irzJ6Obl7n8DVJLjrb9VWvlriDBhkzW79rD3y74QfFbyUX9ekBYF7IE14D1VVgGAm7CfDs
-	PuOiI6JXPKxTs7AxnuMhwjgMSs5M9kk8tUPrZmuAjq/TnMcUsOe+i+T5PhmwM/COjWmhAR
-	Pe5JT1Q/o8rZ7yolwiJRkElTcQovW0U=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797457682;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=fi7Sr+vS;
+	spf=pass (imf07.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
+	t=1797458212;
+	b=fw8QGerj40BOr5IvSKtWiBTPFmyK59NyISO//1D5E2AHtf7+XjocV8J+i7fqsKF5mceMIG
+	g0dvisvoc7YAELHsACee/2KH/ZoHv8Z55yfFY04mk6MA4nSJGsPYi6uurwIa1iCe3XXPX2
+	Tx4jkqjnjz8+gW55PbuRKTskK/iZ494=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1797458212;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=YWsBcw5EQdIJi+hceus8+/x2FxtfQe4Vz+wmIxaPpQQ=;
-	b=BOSUEGd9j/wlVCr5pSM7ghT9QhGhcUGwsqoL4n7heV/nGeQ5NQJ3LadlSjnknnEm8A8GYa
-	mct/pomPMvT3YJL++N4OCo3R1JiejWrrqq3Fwr5C9wb+q6A1QYlqjBdYHZGdX12xDvpA/4
-	y9haCXzQu/h0ka7G4I0v9YgFVEoa0Hg=
-ARC-Authentication-Results: i=2;
+	bh=7oMMfEzAuuj4hZKtdK9w4wwtHqJJWHkCXLSBpCo5YUc=;
+	b=AGt7KK/QiS4G99Qzb8WyKxWUy2EovyzwdEq2yUtC6olZA53ddcK34CakyHwPusxdUA4HC9
+	vUgG5mF2qjWvneKi3ZUDKbjCBZOAj+IPWmf+nnhRmXOyT+T1fvf5as2xYudn0mjkFwQCI1
+	2xLdRExsuQcAVU9mrVNC1+vk1CwkyO8=
+ARC-Authentication-Results: i=1;
 	imf07.hostedemail.com;
-	dkim=pass header.d=google.com header.s=20260707 header.b=oM1PUxsA;
-	dmarc=pass (policy=reject) header.from=google.com;
-	spf=pass (imf07.hostedemail.com: domain of stevensd@google.com designates 209.85.128.49 as permitted sender) smtp.mailfrom=stevensd@google.com;
-	arc=pass ("google.com:s=arc-20260327:i=1")
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4a018493d57so21525e9.0
-        for <linux-mm@kvack.org>; Wed, 16 Dec 2026 13:48:02 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797457681; cv=none;
-        d=google.com; s=arc-20260327;
-        b=fPEbUgtkBe61WYMPVLB4au1bGJ3y7FkDpZuTEn8w+s4tfZDe5R+fLjfyIftqxVH2Fs
-         wgxQeQwxbDAMy6cs+6x0g41e0t7NKtCpe49FHsWPd1/Zwof9UlxBovC5VGwGiM0xux4L
-         YW2NR9b1NLPbivTZdgUlX4QB/dgWEw2zt4WYhWFb5eIYYzTCIoTYGNPZeLaSpxbRoS6E
-         eVID4j++PYAjaPZeHUPJmS1BWjbSH8yxIbD/pj2YVoKANszuxrHEFf9ExIilZjn1jv9z
-         Fl/nTXO1chXK5B6tBAJO0IycdYEgcK1/XJkJqwR3R1fATKXwu+P/0+93PeYSdGPsmRdX
-         tfdw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=YWsBcw5EQdIJi+hceus8+/x2FxtfQe4Vz+wmIxaPpQQ=;
-        fh=tUxlziH/+YGcVpCGKLw9WED60uemplhDLPUJfiIkmHk=;
-        b=AKvvYWUBJJUKTEShwTh6yNdFVSkzp/nCyk9hbdauHw2FLsnBBUJPsH4pgXz4RW+6TT
-         iMI3Opr6uulJ76aBap/W/FrarK0jiAl8ulAy0Gkt4BC1GTl3ns1aTc9y4L8ef0GZTk/F
-         kDlTjcvomb4LghJft4KjYQ+PNbvHlhsCFC7exaS1fn2wZnIJBgF5kQa0gTLvLkSjOHXL
-         bquDxPInOGxfRD4Y3bwslE2YRcei5R5PTcw5JsXLj7DJvdD7cFHjlBvot36P+18cCgpb
-         5BhRcth4j2e8zHrqehQI1JCgqwU9M26577Fn3w9hIV5LhEDfq3QSitUlenEUs2sZyqXA
-         LjDg==;
-        darn=kvack.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797457681; x=1798062481; darn=kvack.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=YWsBcw5EQdIJi+hceus8+/x2FxtfQe4Vz+wmIxaPpQQ=;
-        b=oM1PUxsAwXypagbLgbB+iru+AvE7lT3GzrM5lujKLaXw/STCi0ajtyvFmqSvIqmq2h
-         ox0+8P4qsb9AA5nhwSSA9oaBFO8K2sn51llUojfD6EHMbdeYw95f8H66ULd2STtrETtM
-         ZhxnO/bJHD7nM/3XEVMKXji3TRiNWAUjWd2cBEkzUGRRpuPkEql52EX1BBRm/B6xt/Qi
-         LLES1vc0RxQaLkNx+6vp6wf1XtIyMAMTmPLZVMpXJJ2XOc889q/qBsKlUgttj9mF/O51
-         ua+UmcEGcowvnpc8qeHhrsWK/4WEzBxVF3juZgmT3D41CdNC24sgB8Zdm8on1WOOJZNY
-         vybA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797457681; x=1798062481;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=YWsBcw5EQdIJi+hceus8+/x2FxtfQe4Vz+wmIxaPpQQ=;
-        b=dBbB171iAYTODWKFxoPIdYQ3qLuKXMXKb5vxL1XhBfCyvZyR0G1ZrFLMW2nOa6MQKi
-         W1+HQg7TlQ6bp2hA4vpEQQI5uNYgYdspCfpV4JpEoAuKSkVAAUdR7+nyZFcpqKZYrtys
-         TCf3zaetTuB0Os0bMJ5Sl3zH77setvpg+hmsp5BGemGtqaO5eAAFz4QYKX4VL6z9ZJIa
-         X2EP6HzDysUP/jnEaItkb2xu3WMgsH1FEcrPaCeU9Mqim/Rq3KvphAYxB+6zZbPmIwHS
-         GewRuweCAJ/d1UrjsgdWXxDDRColxmCL8o6A5AFJm/dYouvvAqFM0J6gqEppgXBYcBaA
-         X8HQ==
-X-Forwarded-Encrypted: i=1; AL+hErH5VWcePfYLZidQNppRS6B3qac37RPDwNUnDo9BlKdBIymbqBcSFEXDU1Z9whlRCGYDYk8uZqr9gw==@kvack.org
-X-Gm-Message-State: AB4q+uEZwwOLyHxkGMqDPugX/FPj2ukstCHC2B5pab4ZbQGxa40CUGl+
-	HGwhNWdpcDtytlpqlerpq1Z70zmk/T+SiZhEHV6a2AIW5JwxfpiDss9oCi+0i4c82WK88aWle//
-	6XbLwFKc/g4RzYeQPSg3+uYCq3ISgwQgt57HUJO8r
-X-Gm-Gg: AZFdTZeGwnOyuULYNF1/BNdCFiRzXcH9xkp/vTbEmHKrb1yNJx4UWTr+cywwQSKO/0S
-	GKiIQxAO1UAar9JxfkfaDWr9rgRR6FRLbh5/Sx/uJoVxGyjhupEeuW32/xTDTlw8CBReDJeoaTg
-	ClfScIu9iLg5siVt9vPGvTEiEDJvlnuxPHEdvh0bYSqz9F9hcGzlSegSmTqLp2Tk9MKwRjbjBsA
-	oXrsNVUyjc/Sj7sI63OGhSwVdGbByY+3HMK6+kXlltjv6RopodbBlIGFs2b6skwrB3blv5OGvDw
-	rfT896eoPnxM32002/JJ5Se9ujvYQtb/G1kZXXJpU4Tq/AjUxN2+lL676CSq/+1KoNtzMtHQ+5L
-	KFqU/1Bc/IInILITl1IZZLUXROSpf3PeO1dWyazfX/SEEcUkdli6EUunN5SRGpkolo5IiQ7Y9vl
-	/o4lpssI6TfAZykvcCRCiHxQMQIvNtsXwCPjCEBYV3ZcTtCSmcfLkyscdDdH3j0f6PU7IzTDUpE
-	RhtrOS3e1VEeK4gCCAZNEXIPrXo44Hy0g==
-X-Received: by 2002:a05:600c:e553:b0:4bb:eb08:8e3c with SMTP id
- 5b1f17b1804b1-4bd92fb387dmr469365e9.31.1797457680382; Wed, 16 Dec 2026
- 13:48:00 -0800 (PST)
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=fi7Sr+vS;
+	spf=pass (imf07.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 0087745D78;
+	Wed, 16 Dec 2026 21:56:51 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D7A51F00936;
+	Wed, 16 Dec 2026 21:56:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797458210;
+	bh=7oMMfEzAuuj4hZKtdK9w4wwtHqJJWHkCXLSBpCo5YUc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=fi7Sr+vSgumxzaTuxsXU5BwJ+3b6MGujhdq4t7dx6nL+dVw5ETnkXM+I1zmHpf+XX
+	 1h9/Ix0uFFJwaofCeiHPjzZIOxA+lr8UvkLAzz4uqQNahzBGAgG3N8/130Yc1HHV+g
+	 4aD4B2g0EoqnHhamMTySTs52RSaMeE6jUUnNwIZXA2kD5Kt2OBbhkm8Azdt5N8qZbl
+	 csm1mc7CC/Jb0BLQJkSav2zISa3WgYzAQwry8wz/CMwqRqnEghQCKKK6+aP2+XUyzv
+	 uFPExvjHtuvh9WY23g/nubkBSFfYQE8g95BZnH/gYnF6pt00fR+xG7uPC2KvTJ0yKx
+	 4UJN2Dh8QXD4Q==
+Message-ID: <sashiko-outbox-274046@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 02/20] PCI: Add accessors for the saved configuration
+ space header
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "David Matlack" <dmatlack@google.com>, amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, linux-mm@kvack.org, linux-pci@vger.kernel.org, linux-scsi@vger.kernel.org
+Cc: "Alexander Graf" <graf@amazon.com>, "Alex Deucher" <alexander.deucher@amd.com>, "Alex
+ Williamson" <alex@shazbot.org>, "Bjorn Helgaas" <bhelgaas@google.com>,
+ =?utf-8?b?Q2hyaXN0aWFuIEvDtm5pZw==?= <christian.koenig@amd.com>, "David
+ Airlie" <airlied@gmail.com>, "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, "Jason
+ Gunthorpe" <jgg@nvidia.com>, "Jonathan Corbet" <corbet@lwn.net>, "Josh
+ Hilke" <jrhilke@google.com>, "Kenneth Feng" <kenneth.feng@amd.com>, "Lukas
+ Wunner" <lukas@wunner.de>, "Martin K. Petersen" <mkp@kernel.org>, "Mike
+ Rapoport" <rppt@kernel.org>, =?utf-8?b?T2xpdmVyIE8nSGFsbG9yYW4=?= <oohall@gmail.com>, "Pasha
+ Tatashin" <pasha.tatashin@soleen.com>, "Pasha Tatashin" <tatashin@kernel.org>, "Pratyush
+ Yadav" <pratyush@kernel.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Samiullah
+ Khawaja" <skhawaja@google.com>, "Shuah Khan" <skhan@linuxfoundation.org>, "Simona
+ Vetter" <simona@ffwll.ch>, "Sourabh Jain" <sourabhjain@linux.ibm.com>, "Vipin
+ Sharma" <vipinsh@google.com>
+In-Reply-To: <20261215215406.985352-3-dmatlack@google.com>
+References: <20261215215406.985352-1-dmatlack@google.com>
+ <20261215215406.985352-3-dmatlack@google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261208-mglru-aging-fixes-v1-0-7005cc8d3f9f@google.com>
- <20261208-mglru-aging-fixes-v1-3-7005cc8d3f9f@google.com> <CAGsJ_4xQ30fUvrWurmaQmiuc=6JnU1o-5b_SvOuwo-cmHZOogw@mail.gmail.com>
-In-Reply-To: <CAGsJ_4xQ30fUvrWurmaQmiuc=6JnU1o-5b_SvOuwo-cmHZOogw@mail.gmail.com>
-From: David Stevens <stevensd@google.com>
-Date: Wed, 16 Dec 2026 13:47:48 -0800
-X-Gm-Features: Aa3M54qdHERhXKkTG5dlrU4rZ7siDpxnklH1yrgApfhR_egKC5RkWmalhSkyFPc
-Message-ID: <CAOiLmNHOGVvCi8-++y7P1NxpyPEDajQhynZEet67EAWcJ4t3Vw@mail.gmail.com>
-Subject: Re: [PATCH 3/3] mm/mglru: apply protection in lruvec_is_sizable()
-To: Barry Song <baohua@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Kairui Song <kasong@tencent.com>, linux-mm@kvack.org, 
-	Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
-	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
-	Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Michal Hocko <mhocko@kernel.org>, "T.J. Mercier" <tjmercier@google.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Rspamd-Server: rspam02
+Date: Wed, 16 Dec 2026 21:56:49 +0000
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 8EE6840007
 X-Rspam-User:
-X-Spam-Status: No, score=-23.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+X-Stat-Signature: ynd6kfhgyxmyokjts7wpfdq8e4s4pkww
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
-	version=4.0.1
-X-Stat-Signature: k7uif6ge5mawbiobpyqqb45sc89nr9ax
-X-Rspamd-Queue-Id: 415074000E
-X-HE-Tag: 1797457682-193890
-X-HE-Meta: U2FsdGVkX19bUxK9PzBP9xOdPyHQDPRRBXF+V8OtHX/NeBSZvA+0BOd8nK9TW5KTMreSKnnOqbRageQ6rsnQ8oOdrcmRZQ/jFHWq5oiVy78epg2csi7nP/+ZSH1TS+szLGkG+jJ8ek9qwJqB+WyVG5W4ZW+e5OtRV4SgKF7pUgMfv49m30/4PuqngyQtzGj6OxhecfZdVI8iuSHLnmtQ4cmruEm+NUUZlqv70NAEIUUrITQu+IXRjx614PEIOGpMCXOcjmujE3kaUNU6u8lgro3Nx9TJOaKuA2Sa+1M1ZzXH6ysUAi5XSo7iod1g+GbvOQPUvAdVXc8gm31dpvSd/AmaPZvM2BvTrfrEShfQywPRduyk0u1hLI0/L1uIrYG/dMqrHFoRSMN+ZayvXpd2nTZny+mmXZ78icS4o3PFDcccuzEYG5X4R30ZbCszu4y0eAGXu7PH1S1PAYm0lXJmE3gNJSTVd6babbFr5KmB4e07vBrPzDeaRd31teqWlrxQ5G/02+ASMpF/UC93DR12aZlyKKV54M8avJjlf5PBtoUP7rhor0KKnKphhrQatYM8S813qOr74f0mnfJUFPFpkqZfiCzIDAaY4qWcZ4EZcIKb9Z3e3E3dVjgzc2GQQ5xKdIedP7Aiv4L99QTt67xOMNnCwMGLZCZ1bfeSRw6VqbZJPtWamCedNSlW17zs9n+83ytf346jmaI6wGJlWHXkDm+/3RWat03sCXLTObUtP5lxmjeUUH3X6Xkzca6+96ihUF9tB68sl04EdnkwtIzwdKg75Ck4NhsQvmT9d+ZAG/Un7E6GBFVKzzEaYwASQbuym6t3EWLmiGpHZrq7iD98Bf3+Cl+/OwtUUh7AudTWXyT5pjX5kUtEOJqx57p1Ynh6BFbk5fiib9/WDljrI40xIfnDF6+/2vaKeVXWowzNS4+krCHwqxydFMmZsvU9XyvEyt3hEsJAX4kNggs/hXx
- kLnC8vx3
- C8ENYYPffKLLFNe5fBlqMn1KeYZhFQq+V230M2umlbSWbTmT5TicNbk0kERVYqkLEFAtwCd78PS+9+BUHwwf9kz94reOw19j5VoQdg8+j7nOYBC31xpmW++nknpurK9RKXuGDYda2luDCD0YlunICh8rIcRF+n49OMBtbSqGfLlmiQHLaWtaGYtz/t70YlzoRFOxP9YOHuUuuee+6I5zbgq/3tXUGW+/EzoWJ8tDHAiN9AR3ZWRM196CJv7YJryNOIaU3RjxqYpsDSXZoAxnv+W6DvmHt/YkjVf8Gi14xynkg7+5pSgN3LAN45I82CvD1NXBriO6PJ0lN2et/kcG8bsR0y7WfezMZmq1m1uLjkERB3tQcXFHFsO6YX1bvM1D1ivlsXRSNKslkgDWCGOfkg9J/7+QxbVwm8zwKYT0NnZjvPnaNTQd7kskXtJjN5BvFOfKa5nfyG+yUdCwuheqgMS9H2Q6/jH9NTBZ6U4+tzQGJ5TLb/PBqyuXOVsbGaBJ6W3bB1SaIejf1VFZ+x87jwlhkd9zIvQiYNdTvudQ8teNjBjAMajbUMzntNitNT4NyOJ3rPbUGwjc3bVs=
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1797458212-640573
+X-HE-Meta: U2FsdGVkX19afQGl/UdpJOcGGQ0y14XDzGlmKMQ36cIM5VrMvEbLsWGwzt+jL6tugd9maUvP/Lw08zrxCsV1vfTW9+6hQL2xgUcR1Yq26oPCLJoLVHvB0ZBBva1R8Oo+RmuZH2YxBTEXnIHW8aRoH8Ahxlb21G9+K8zclddmkEywcOjO46PrAikZYCFvKGsXF1M6YrNHEHMZJHwsF/qeoD5qwfZFWHqwEP+h4Qin4dfxZV3NuPxLLVuMu9Sc8bxypX89RG+UU+8HaVyINdqLadBJWeess+iMpGlq8ndtLDSpAVv8XSAmXz1seW8NkvHwZMXM1c2H1XtKxINlMuVRI1JdtiVl9iJvvZd41Vzlw5mq2vh7O2UkvkIp4axhWk1I4NMACWjN68Lw/DG081wqG9i1HYbVSeBCw658/npknjBWTHJP/pG7JJPsnPeYXjizKEJMRm0koZeI6fs3oSrR5ZO3TMlsfepn7CBaPZ+aM4Au85pYvKKFBo94+kD0z2M6VHMG0htSAvw6Ab63hthalVSuOE1swGXp/UJtc+8hJ79i2NK9gHoyVg7fKIveGhrLoYashPq2KjEKsEbr5ggbhjg/sQmBMHUdlxiQq1a3Ate+b4Bwp+NIdQ6CpFAd06JcLDlcebCJ5EMzL7dZ9HsROAJ57L/XR+uRztyaDfC7NnnjB+25I74fVaSidMq33mZ2R5BIW1K+Cp18KCXEIKfB0NHn9QDhyw6HMsEYagFH1Lc0rgbwnD3DZRSj0562wmDTTboj+/rroi/puPPTLW1BI4Ra3Jal0IF9faFyYZLZcK3+WN6BWykR9BU+J3uTxdZoj5U/CGWEuTYoWwPEh1xZa5gmDl6wKdchPxn5if/WNS12mMoSY1/36T1CL608p3609vlRsQyDarfQiz2Vx0MRGkkeO3pR+nri2LOLwk865ifDnptsFKdR+ppvmFhzl+eH3YCRMOknGOj+7aw3Zxo
+ b+SchKCy
+ CLP4/iwOd5CIt4aJDoL5+RjxOwkqJhMXOHYDwS+ioMvmbx8zzt4c20AXicDSFAx/0i1SHDLtgjIY5n/VLQfPtGiczD93WiRNZpHxfnWwZMCG8NXpDIMy2RD6y4ozcBS4u3HYEl/0YW3X98ufxHhvEjXrTAi86nPssirnGWhnFuEIRBO2/9Op7rn9k9vED8/f5KEjhqj9/3Zs71XuP4S1Z54ZxJAQwT3yHuv0RQZnPgOrfDd2HRQLvc1J9/fjvtvJJHNGilSM4VibB4DlUyzEaPH3U9dYxHftGCsAHjas/AsrUJDYRVy1iZpVYpmx6Hds1/x+U7gfP8bWGQk9kJp7Ic7wLxTYF7+uIz958WueQ1H13aU6/x4/dtG8eIiDqjU73DaticiRvBV8Wzgo9+AXG+07X6G6PZVX7nw8Mlp2iIvDVKX13UdvgFIK+B3k9fMZLmpKlDNGkFRI2tJKnfrTaAOdEB+9/NIJDFJ9buWRpD/KvIlcugq1h2pC0y8f/exFuSi6jyRw6w/AkSHCD83IFl8J7Ult/dFrOGsUy/poZlro9uLAURF+479AtDWKeLqKXt8IXrBoPoraTlyEp0f6Bt6p3/yJFZEDjyTbTG6Y599CAh/Qr2/KkWeUr/8UI49rst0dPgvb7Y48jj1XrqgmmSgTE7iwTvujq+if1mEE/WjDBfmoKpvGAwrE3NKTipdqZkd9S1FcJQVqQE8XNAogKx/hzEwOilyzUkNbTQEHXAfFZ0IhK34FALR3kw5Zid//dUsIPE1lgk/ckOpoALh3Tz2FL+w==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -151,73 +108,46 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 15, 2026 at 12:17=E2=80=AFPM Barry Song <baohua@kernel.org> wro=
-te:
->
-> On Wed, Dec 9, 2026 at 12:47=E2=80=AFPM David Stevens <stevensd@google.co=
-m> wrote:
-> >
-> > Make lruvec_is_sizable() in shrink_one() apply proportional protection.
-> > Memcgs made !sizable by protection will rotate to tail after the first
-> > scan and young after the second scan. This is skipped inside of
-> > lruvec_is_reclaimable() to avoid premature min_ttl OOMs.
-> >
-> > Without this, supposedly sizable memcgs can end up with 0 pages to scan
-> > in lru_gen_prepare_scan(), leaving them stalled at the end of a memcg
-> > LRU generation until shrink_node() fails enough times for priority to
-> > rise enough to overcome the protection. Even at high priorities, if the
-> > memcg only slightly exceeds memory.min, then the number of pages scanne=
-d
-> > per iteration can still be very small, resulting in shrink_many() still
-> > being unable to reclaim enough pages. This stall state would continue
-> > until either the memcgs get drained down to memory.min or until aging
-> > gets triggered.
-> >
-> > This brings the behavior of memory.min closer to the traditional LRU,
-> > where protection from scanning is not purely a binary line.
-> > Additionally, it avoids hammering memcg aware shrinkers of protected
-> > memcgs while they are stalled at the end of a memcg LRU generation.
-> >
-> > Signed-off-by: David Stevens <stevensd@google.com>
-> > ---
-> >  mm/vmscan.c | 10 +++++++---
-> >  1 file changed, 7 insertions(+), 3 deletions(-)
-> >
-> > diff --git a/mm/vmscan.c b/mm/vmscan.c
-> > index e0fd66818804..8848d47c17bc 100644
-> > --- a/mm/vmscan.c
-> > +++ b/mm/vmscan.c
-> > @@ -4512,14 +4512,18 @@ static void lruvec_evictable_size(struct lruvec=
- *lruvec, struct scan_control *sc
-> >  }
-> >
-> >  static bool lruvec_is_sizable(struct lruvec *lruvec, struct scan_contr=
-ol *sc,
-> > -               int max_zone)
-> > +               int max_zone, bool apply_protection)
->
-> Hi David,
->
-> Things are getting interesting as we're accumulating more and more
-> arguments here . Here's another one:
->
-> https://lore.kernel.org/all/20261215131554.799168-4-liuxiang.277@bytedanc=
-e.com/
->
-> We're ending up with three separate arguments just to handle
-> one special case!
->
-> Basically, we need to distinguish between two cases:
->
-> 1. The OOM check in lru_gen_age_node().
-> 2. The normal reclaim path.
->
-> If Xiang's patchset lands before yours (which I suspect it will),
-> would you mind doing this cleanup when you send the next version?
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] pci: missing linux/export.h include in saved-config.c for
+  EXPORT_SYMBOL_GPL()
+--
 
-Sure, I'll rebase on that for v2. Probably won't get to it until
-January at this point.
+commit 06f631f52428fc77f9a56f43748b3b9b39974494
+Author: David Matlack <dmatlack@google.com>
 
-Cheers,
-David
+PCI: Add accessors for the saved configuration space header
+
+This commit adds pci_saved_config_get_dword() and pci_saved_config_set_dwor=
+d()
+in drivers/pci/saved-config.c and converts pci_std_update_resource() to use
+the setter instead of indexing saved_config_space[] directly.
+
+> diff --git a/drivers/pci/saved-config.c b/drivers/pci/saved-config.c
+> new file mode 100644
+> index 0000000000000..8c0addc496c4f
+> --- /dev/null
+> +++ b/drivers/pci/saved-config.c
+> @@ -0,0 +1,56 @@
+> +// SPDX-License-Identifier: GPL-2.0
+
+[ ... ]
+
+> +#include <linux/pci.h>
+> +
+> +#include "pci.h"
+
+[ ... ]
+
+> +EXPORT_SYMBOL_GPL(pci_saved_config_get_dword);
+
+[Severity: Low]
+Should this file include <linux/export.h> for EXPORT_SYMBOL_GPL()?
+W=3D2 builds run scripts/misc-check, which warns when a file uses
+EXPORT_SYMBOL*() without a direct #include <linux/export.h>.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215215406.9853=
+52-1-dmatlack@google.com?part=3D2
 
