@@ -1,178 +1,120 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 56D25606A31D
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 19:11:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 989AF606A31D
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 19:13:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AzD4g2BQ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NiWSQRYy
 Received: by kanga.kvack.org (Postfix)
-	id 114BF6B05D8; Wed, 16 Dec 2026 14:11:26 -0500 (EST)
+	id 9CC586B05B5; Wed, 16 Dec 2026 14:13:29 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 0ED326B05D9; Wed, 16 Dec 2026 14:11:26 -0500 (EST)
+	id 97CC26B05B7; Wed, 16 Dec 2026 14:13:29 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id EF6EC6B05DA; Wed, 16 Dec 2026 14:11:25 -0500 (EST)
+	id 86BA26B05B8; Wed, 16 Dec 2026 14:13:29 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id D1B536B05D8
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 14:11:25 -0500 (EST)
-Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id AA336C0814
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 19:11:24 +0000 (UTC)
-X-FDA: 85550789688.05.D83FF4B
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
-	by imf20.hostedemail.com (Postfix) with ESMTP id 3724A1C0004
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 19:11:21 +0000 (UTC)
-Authentication-Results: imf20.hostedemail.com;
-	dkim=pass header.d=intel.com header.s=Intel header.b=AzD4g2BQ;
-	spf=pass (imf20.hostedemail.com: domain of dave.hansen@intel.com designates 192.198.163.10 as permitted sender) smtp.mailfrom=dave.hansen@intel.com;
-	dmarc=pass (policy=none) header.from=intel.com
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 1F3A06B05B5
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 14:13:29 -0500 (EST)
+Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 9A3C2120B0E
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 19:13:28 +0000 (UTC)
+X-FDA: 85550794896.23.8F34789
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf13.hostedemail.com (Postfix) with ESMTP id 9C05920014
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 19:13:26 +0000 (UTC)
+Authentication-Results: imf13.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=NiWSQRYy;
+	spf=pass (imf13.hostedemail.com: domain of mason@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=mason@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797448282;
-	b=m6dsuOzI763mI/0Bltw9Ed7ThNMON1mUSc2msHvLz9am7cwJLzTpUoCKY2OOgEEKZgkCc8
-	TB9XiEZ0gJrKBHf0C8ihN8r3bPJnMgFhbeiw9iTDMV5LE8jYCdflGCsaEQ0IMoho3oytnD
-	nliu25bc/+Nd60umyhOiHrXYjxh+yTw=
+	t=1797448406;
+	b=wpKgnjy//ocmcK0bRoKPLXjid5ayq3F+IXHicO7nEkqOrDtjOkXvyceiVO6AAZROgqw4nG
+	io1K9qoHhRFBcpFlErpQ/qHE3hxRHMgmGAU+xQId2L/zVLsZ54W4mfNaiiqA8jpfTNUGxW
+	efUDEmMugLeF4JG9nYnhsyTg3dccYi0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797448282;
+	s=arc-20220608; t=1797448406;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Xb/W7OoiEj8Xtwcm3mFJz/kzepCs5uE6eEEOETqgLiE=;
-	b=BjxXur3LHbEWM54TyyEjrthfL5Dzpy/xtUpuf+2k4Pp//LtulWG1/h28TxvpX3EpUsYbnk
-	3+y2VUGkrx9ESxBVDEvFU0h9dFdHRqDI2ulbW7LSQF7tsJ0Ha1mi/dHyM5hq74bP2RRQ0X
-	7/9p14l0uLKTB3wR48Wi3TtKJr+xE4g=
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=O+d+3WGvFykzzJcL4mvMFbOMhw3z45sYuP+e0kP5j7s=;
+	b=gLfwWyUAWTTJBzr+CkGxcO0chutV/3BLQqhmEp7ZwmgeMzJNMuBsuvulZNpFCBgjF5uid2
+	9rBrS3Y6xC0OdHLb8vawRgrQDcyr5AdmGPeS4L927ZuRqndXAMGz5H8A4oadNI4yCI28XJ
+	6WURPnrp8V/ljLrTgGO7LirlcSk1KAE=
 ARC-Authentication-Results: i=1;
-	imf20.hostedemail.com;
-	dkim=pass header.d=intel.com header.s=Intel header.b=AzD4g2BQ;
-	spf=pass (imf20.hostedemail.com: domain of dave.hansen@intel.com designates 192.198.163.10 as permitted sender) smtp.mailfrom=dave.hansen@intel.com;
-	dmarc=pass (policy=none) header.from=intel.com
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797448282; x=1828984282;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=Xb/W7OoiEj8Xtwcm3mFJz/kzepCs5uE6eEEOETqgLiE=;
-  b=AzD4g2BQ2Pu6kCQDbxJgi0bNt1RacVtv69LQXmx6/JOaodg2y69ldqd/
-   s7ZUw9gBztpnYBZGpVnY7ZLePmCTUBWZJzETJ1cygBQnphGyqUglSS3cW
-   +dUcANIT+qsXZ+/S1weK9S6SeNR3Uq5jK/mojY7Rd11fo3mTAOkTEl5N0
-   C7/8sRKHQ5U3NJjcnDkgtITbbxBB/11DHBXwbiXm/8P0QQ8hmz/Dy1Gsg
-   pm7xdVwK9Uljc5uR0Q7It1PBbY5GKzHl3Xna/CY9GpO0nYEHJJhm/10ZL
-   WpvCajezhX9rXRWrjF280+ainK6798NWjSM417aLp+SirPqs0sVwKmtZ8
-   w==;
-X-CSE-ConnectionGUID: 0GYEfIgPTJyNoRi1mz43PA==
-X-CSE-MsgGUID: eBDLZT3gT4CqOB3Y6UKPhQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6438157"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6438157"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 11:11:20 -0800
-X-CSE-ConnectionGUID: zaG2MQkAQzmprKpCQAZP5w==
-X-CSE-MsgGUID: WgmFVn8VTAeMhN2tFNLMvg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17360757"
-Received: from gmitchel-mobl2.amr.corp.intel.com (HELO [10.125.110.75]) ([10.125.110.75])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 11:11:18 -0800
-Message-ID: <84a73278-1e56-40cd-8351-fb9db245778e@intel.com>
-Date: Wed, 16 Dec 2026 11:11:15 -0800
+	imf13.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=NiWSQRYy;
+	spf=pass (imf13.hostedemail.com: domain of mason@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=mason@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 62D7B40E05;
+	Wed, 16 Dec 2026 19:13:25 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 017D01F01565;
+	Wed, 16 Dec 2026 19:13:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797448405;
+	bh=O+d+3WGvFykzzJcL4mvMFbOMhw3z45sYuP+e0kP5j7s=;
+	h=Date:From:To:Cc:Subject;
+	b=NiWSQRYyaL09IzQEaDrHAXN5Ls94GrihfBdUxHuLujwlikhS8cif3ZV2CZzMqJCGo
+	 NK3rUIKG6PoNuZSpQeQK+OWLWPiDJW6A1mJvbnAmyv5JCpQeyjlQy4mfQxuRDBkrXS
+	 HKmlyz1Z83/lJd5Xd8cBfJWVJBOq8qMfS+204TsXz+VZ6elb+5cXJjaTFDQiWL+fd9
+	 gojqHNvnDvdvKlQpZoKvHAGKVxitkc2Gx3p9UAjynq1cV04kGNoy9LxFPAevBCFBqe
+	 25ryaanbqEc7DIYn0mAcYlO3J5MRrMnaKMJVeCE3joHRfIu1LQdd36EvZps0ETX7po
+	 dUsKpazX5H+cw==
+Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
+	by mailfauth.stl.internal (Postfix) with ESMTP id 88F18780043;
+	Wed, 16 Dec 2026 14:13:24 -0500 (EST)
+Received: from stl-imap-13 ([10.204.2.104])
+  by stl-compute-04.internal (MEProxy); Wed, 16 Dec 2026 14:13:24 -0500
+X-ME-Sender: <xms:1OIiayCiD01THtt_4LyNXRmY14FeQJIBihgRuhLWGBaZCTFIUi8FkQ>
+    <xme:1OIia3WbX-zX2-46xkHXVLDj61C-0Nnx3XhK_ErlGemw4hiIX6sAdckognnBRK9JS
+    4M_3fy3ewTCTKbrkFpQJRZNaQoP-vnPxEumUqoVuJdIZhAJBJiEDi8>
+X-ME-Proxy-Cause: dmFkZTF1ofUeTWkPREwbJkIgGjhtYU9NVZmobmZUzRMd9Rrw3Xrw8fW4PR3qTS9SoaqQ0F
+    iN3z3XseNiu6hh5+kPcn0nYWq5BKLEyPiHJw2J4UWoAJN12NyO+BsYrtv2sr1b89HIKNnl
+    wpGLXOrAA1llfIAoYrtQ/q9jVC1F2geuoAwaqLzNksdk/yXPdyudBizRHttH3+nzJCNWDI
+    pvSDZr+a+pD69wObjR7RnC3oG0Bzek8j/Xxp5/sOhK44EkyEwFN89sCpWUYZvMxw0BUkk/
+    S6Cpi4XnXxGebyCBATkYl5MTNnXhXHq31DIsz+lvD0krocWgBIdiIE67lkjpgG+X1J87Fg
+    /AQFTzzo470omYYPgRUSEWnXQxx8B2f9LkLUOlKHpumAsa3cNrY+DJj1f+otilSwcY8v3P
+    8ZvLuKwlC2c7AKMIAvgxl+fG+FseMFvxNtfzG95SkkW+kjFdA2qaxjdVvdWonNca8IoyTA
+    JiJFJlYecousryjP8u35o/SeWt1cFBLmOVNXQwgDLF+SIlysES7idUFOe8bVooaXlW6upM
+    Us8HM+pX7odTGVi0ab4E57IRGssGSvRaaQFgw3EqoY5jSXtckx62+j8fAYOIFDN4gfcAJC
+    YhpdUDSfPlad1QiJhMdJXhmb4Hs8ZQqMRBm4beoOc74bcbClUNguCXe6AjLg
+X-ME-Proxy: <xmx:1OIia_5YvolHCer1I2ade-k5-AvqCB7EDj41ezHmJ4MsKl65YC-JXg>
+    <xmx:1OIia9DpJiNvkA-zEYnhqnsqhc3ZyO1WuemXbtA0dsjJBV21TRUcdA>
+    <xmx:1OIia197-6KihDI_fagvnGetg8U4HcQb2cAP4BbWxXbKJpjr0jsvNA>
+    <xmx:1OIiawFg6cWvUe_Sz1r9_5RQnl18Qah1vfyzZ00W5JbODYdo35w7QA>
+    <xmx:1OIia_TnesyNSthHRaydxhxMN24s6QvCHPuIqbagy8CE0zW1PKLQfhX3>
+Feedback-ID: iccae4b50:Fastmail
+Received: by mailuser.stl.internal (Postfix, from userid 501)
+	id 2FEAAF6008E; Wed, 16 Dec 2026 14:13:24 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
- decryption transitions
-To: Jason Gunthorpe <jgg@nvidia.com>
-Cc: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
- Borislav Petkov <bp@alien8.de>, Catalin Marinas <catalin.marinas@arm.com>,
- linux-coco@lists.linux.dev, Andrew Morton <akpm@linux-foundation.org>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- Joerg Roedel <joro@8bytes.org>, Marc Zyngier <maz@kernel.org>,
- Marek Szyprowski <m.szyprowski@samsung.com>,
- Robin Murphy <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>,
- Sumit Semwal <sumit.semwal@linaro.org>,
- Suzuki K Poulose <suzuki.poulose@arm.com>, Will Deacon <will@kernel.org>,
- "T.J. Mercier" <tjmercier@google.com>,
- Madhavan Srinivasan <maddy@linux.ibm.com>, Heiko Carstens
- <hca@linux.ibm.com>, Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>,
- Dave Hansen <dave.hansen@linux.intel.com>, Kiryl Shutsemau <kas@kernel.org>,
- Rick Edgecombe <rick.p.edgecombe@intel.com>,
- Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Haiyang Zhang <haiyangz@microsoft.com>,
- Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
- Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
- Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
- dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
- linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
- linux-media@vger.kernel.org, linux-mm@kvack.org, kvmarm@lists.linux.dev,
- patches@lists.linux.dev
-References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
- <20261216053807.127524-10-aneesh.kumar@kernel.org>
- <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
- <yq5aecbhk4hk.fsf@kernel.org>
- <c099624c-0337-49fe-8cff-efecb3d03f58@intel.com>
- <20261216185959.GB4979@nvidia.com>
-From: Dave Hansen <dave.hansen@intel.com>
-Content-Language: en-US
-Autocrypt: addr=dave.hansen@intel.com; keydata=
- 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
-In-Reply-To: <20261216185959.GB4979@nvidia.com>
-Content-Type: text/plain; charset=UTF-8
+X-ThreadId: ASwDAVbeNHj7
+Date: Wed, 16 Dec 2026 14:13:03 -0500
+From: "Chris Mason" <mason@kernel.org>
+To: "David Hildenbrand" <david@kernel.org>,
+ "John Hubbard" <jhubbard@nvidia.com>, linux-mm@kvack.org
+Cc: "Andrew Morton" <akpm@linux-foundation.org>,
+ "Matthew Wilcox" <willy@infradead.org>, "Jason Gunthorpe" <jgg@nvidia.com>,
+ "Peter Xu" <peterx@redhat.com>, "Mike Rapoport" <rppt@kernel.org>,
+ "Christoph Hellwig" <hch@lst.de>, "Carlos Maiolino" <cem@kernel.org>,
+ linux-xfs@vger.kernel.org, linux-fsdevel@vger.kernel.org
+Message-Id: <20261216185153.1391-1-mason@kernel.org>
+Subject: [PATCH v2] mm/gup: don't return -EAGAIN to a killed task
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
+X-Stat-Signature: qf6go1zb16h3krdnesfdkoahyk77e847
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 3724A1C0004
-X-Stat-Signature: fqqgiap5znaz74kcp5omq3f1kr5oneqm
-X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Queue-Id: 9C05920014
+X-Rspamd-Server: rspam09
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797448281-870832
-X-HE-Meta: U2FsdGVkX1/tMS05v99wAdMAKhvUKujcK6w9+u5kSnzviftyD+Fypo+c4SpXtABDre35U8TjOqrpTaYoU6ykfIviL9a5ECKEna/NOKWaIhTwBJ6LF3Xr1NgTD3zmDhd1REuxZdziz6ypxdRqAAHLKHJqzf0u7A82EZ6+l/rzB5Bki9wUkAdlfRGp2yufR9tJXkR/lEq7wnPq522+yBoKRTGYKsUVKDh/bxQtxZp6/xcbRv3Lsyd046HSDqssLjKAW4lwZMNJmkNbcWE7KtgIC65Lc4XejYKuAvpbgS7gyy0qmYDUwWZtUAPYWG7lnxL0uQKP70vKiW3m4aPwaKGh64mZYzmn2ohU9XLN8K1RwOKyrY/hg9CbIotASTeZq+I3Y2PL+1K+FLk2rRQZgNCVdSe0QpX7xDzeBsecQz0Atf1lAlZWClD2FzW4UMgWhuoQVsrSQ8WtL5zWDsCyqp3jOXbdXH1ov6bG4eSi6Yv3AaNWz7nsh8faXqYFwPVHweD8uHO72eN2hp7uSEqYWDgfRCGQFnSdYLVmS+AKtuPAtAIwwbhSjy6dxRHF2IC+8L1UFXVx+d7JBgugYJx9UI+8CIx2lDjUvXNeygOKDNPZ4IAvwSR/dpSyNcTBeDXskkijSF9AATk9A+axhioRMEmfeozfY9jl2fqhhukG71191ja2QjHCwowUoPKsUWu/k3BXh+3IhExxPCZ42qPw/dCZZHWIXu5+e/qKgqtrvYt6E/u7teaLNmTWCv9az+vAe/JuBZJZdDsxm4MF+upnJ3jJv3TSpkUMPdHyEErDPfjyTmJ3hKFY6I0dllgofWaVKlB4MomiKdHxrA7M3fB2Hro/FOD/WPc4I4iOzOJlGMgqTPjmqw5Fw3H94mj5zDIgxxalFlJd38/rFUE6FQFMfCM1J10GXUt4ZLM59uIn5xRkJRqDEqxtTDo4NuWfSe4+hMdLjuNwe1bHOC5gp+VDn4Y
- 34INUuPJ
- ZnI885kC8brm7SMLFPOtmbpHpCenJDXXZH0ZZgvrnSeIelKFFv14E/MBg9LgpUVBGVcrP3m9TB/W9LXLTLpX27vIj1JJfLvAVrVk8hN1z/6qM/kulIYwuV12oLbHxZ7dgbTVYVY+CyjgAmosJRbQ/yCg07LamCGwetlz8K0QiHehQLHGDOV4czIImZ0gvTCNLmx5C+5FzkLnN7/vVTl4bO5pKZciE7TMKOmoxkNIv/eH8Ng3sYzlHiBZtq3eZPPNakDFoyHeBVQw3E7DSITUdDRC6SkNLZD1IqtBFlHFZ5D3Phvu9B8EvrAaunwYYQGRIw8YAYWe/HyjLQnmaqNiw6VEtpmSlUblyBrb6XIgPSQAD8/1d71mI3EddnERY+fhXRcabVNhsYil1zbxOoRV9ycitQkWZB7ddbOfTyYkauAw0Bdg=
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1797448406-819772
+X-HE-Meta: U2FsdGVkX1/2Eh1b+kaYrJXiEpRfpQVWUvcsMO5gt9QWJHQ1GGPVc7x/YQViT9gBM8KO0etndCyO+mFi++H4K1HnQhaWoldCJUyKY1BCdPqUESrnTCMnlvnl7FlB0CQ5BjxkrvYUwTw9zgWECtZ8msP3yR/RmBIuMyl/PnWjhn9uabL7Hh2s3VWIkPF/X2F+fZ36XfoYzRbrJ7BgDikeuvyztMpS8zPYdP6K7SHRRmgn3MGC90JOkKpmK0Gj+sn/lhPbeQazfTDTP6h6N6YWwh2Oqc0nJgGFvVHvzeOjkruORAX7BhWhYCfHs0fy3HIXz7u2XHxcenp/9tA9C8+GvyFh7q08mMEM2F1IvdyoXZTngoRMNh87I+hV4r43ClII5ba2t4HfhmuHfakri0d1ZIq0X21SS43e/98p6AZs8Yz7yQKo1498akgbd+oqbQO28KWiou8Yxo8HmVGq6WyUGani521qBCbqgARrmtMZTzYRYRUiUVed3nzA6AVMEUs4rr0HsEVkjgPq4YUmfPbYaZzh/junvorXbgK/VRDOFB1zKqcuOzwitvMgdkLzdGJ66CnCRYi/t2fAp7VmVR/9hvGg4ShV22Vk2vAbNUCkbnQhYf+i8ZplR1uugJLMYiDT9/LnoVvZjUIMl5nlGLuw+csqaVMn4BYprLWUNPYTqewfCZbsb+BA9fPFgY9FuJhHYSVt1QLixHVX1BUlo5FogJNdXVn2zSXd/dBcyfcnEsiWdTQCQXgL1Qok8InR78i32GytoQrkFkrxAKbnKtdywXCBWREtvL1mB9KWTlL3jxmP9MD82ea0o5b1aGOoOvnpVv7dwMotF09JtdaRHbRf++bJUv4C/fz8c6LMu5V3IzFtTnZuK5bUT1axheU0zjXVYvqKl/I8XBvfEuS+yumAHHn9f84sWXX2ndPUCXqjJUUCr+5Fm5qHcYeXRYRFstav+YR65V6g13hW5FezWk0
+ rwcvXo6h
+ TaZD0Xw4qb4g4STYss+78fSGl9aYJvd4QGS+rKtVOUyeGXdk9HROg0kZa/FsjeIyEYLIg4YCzGoIzuieDfVYCV6Qx4ltfJCv+EhBNXVpUOGVp9Z8XMzPd4qsIeSwuZsiLR/H//B306MCKCeIm+YUSYsYt5JfS+SSmWgO0touSRJ+VHmfYwBGYYjQnpJuw9CGFK37/gT9DH8IvmDpv6+vg1b2r1eNMUfj1lNwYT0R2xHRGuoSiuNdLVO5TRzsYZftSJe4uGXcQuvP2m3Sjq3aLRWHPP00q6h7UwtOG3RIVAXUfgc7aV81lBhAFv2F4BL6OQilRhRp9VEdRD2CS2huez/+VX40UHsl132M4P837F40kX62k5TmESRLc371vmyDRzEk0xP2Cu9ZvNiXDHCefgLdklKZIE55iAMY/VqcySyK8InaqFsfbgYX/wyqC5XOIKYUOUV4AnNbmTc/BMG8KO2VACIy/psR3nNsg+0lpjXN4qaEVbF12Px5lVukwjX3Fc4Om
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -181,14 +123,76 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/16/26 10:59, Jason Gunthorpe wrote:
->> Aneesh, something is wrong here. I think it's because this series is too
->> big and trying to do too many things at once. It's at v12 and on its way
->> to v120.
-> I think you should try to implement an allocator API and come with
-> *simple* conversions in one series to consume it. It can be
-> ineffecient with extra memzeroing.
+XFS writes data to the wrong offset or spins a CPU if a task is killed
+while its direct write waits for the mmap_lock.
 
-I just want to double down on this point. I'm a million percent in
-agreement with Jason on this.
+__get_user_pages_locked() returns -EAGAIN if a fatal signal interrupts
+its initial wait for the lock. XFS retries a blocking write on -EAGAIN, and
+if part of the buffer was already written, the retry may land the rest in the
+wrong place (the original file offset).
+
+The fix used here is to pass on the lock's own error. Today that's
+always -EINTR, which GUP already returns elsewhere for a fatal signal.
+
+Without "iomap: don't report -EINTR from direct I/O to fserror", iomap
+reports this -EINTR to fanotify, as it already does with GUP's others.
+
+Fixes: b2a72dff85fa ("mm/gup: have internal functions get the mmap_read_lock()")
+Suggested-by: John Hubbard <jhubbard@nvidia.com>
+Link: https://lore.kernel.org/all/9603d0b4-ef29-4b14-a2e3-7f25a6a3462c@nvidia.com/
+Signed-off-by: Chris Mason <mason@kernel.org>
+---
+Thanks John, here's the v2 with your diff, retested this on v7.4-rc7.
+
+Changes since v1:
+- Use John's diff, which forwards the error instead of hardcoding
+  -EINTR.  Matthew suggested the same, and David agreed.
+
+v1: https://lore.kernel.org/all/20261214091555.2661-1-mason@kernel.org/
+
+David wanted the other callers checked, and it looks like none of them
+needs the -EAGAIN.  For example, KVM handles both errors the same way,
+and io_uring now fails the request instead of queueing it again.
+
+XFS used to only retry unaligned writes like this, but my 3779fe1637ab
+added aligned ones in v7.4-rc6.  Christoph also wanted XFS to stop
+overloading -EAGAIN.  I'm sending that separately, and this patch
+doesn't depend on it.
+
+Christian has applied the iomap patch:
+https://lore.kernel.org/all/20261214091555.2643-1-mason@kernel.org/
+
+ mm/gup.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/mm/gup.c b/mm/gup.c
+index 7605da0e06d8d..76dcef484597f 100644
+--- a/mm/gup.c
++++ b/mm/gup.c
+@@ -1678,8 +1678,9 @@ static __always_inline long __get_user_pages_locked(struct mm_struct *mm,
+ 	 * lock must be released when this returns.
+ 	 */
+ 	if (!*locked) {
+-		if (mmap_read_lock_killable(mm))
+-			return -EAGAIN;
++		ret = mmap_read_lock_killable(mm);
++		if (ret)
++			return ret;
+ 		must_unlock = true;
+ 		*locked = 1;
+ 	}
+@@ -2012,8 +2013,9 @@ static long __get_user_pages_locked(struct mm_struct *mm, unsigned long start,
+ 	 * lock must be released when this returns.
+ 	 */
+ 	if (!*locked) {
+-		if (mmap_read_lock_killable(mm))
+-			return -EAGAIN;
++		ret = mmap_read_lock_killable(mm);
++		if (ret)
++			return ret;
+ 		must_unlock = true;
+ 		*locked = 1;
+ 	}
+
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
 
