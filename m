@@ -1,96 +1,123 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id AE475606A31D
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 01:54:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9167F606A321
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 02:01:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Rj1NXysc
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=It1J4CRa
 Received: by kanga.kvack.org (Postfix)
-	id AB9766B00EF; Tue, 15 Dec 2026 20:54:17 -0500 (EST)
+	id 80D3B6B05B2; Tue, 15 Dec 2026 21:01:46 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A6A766B05B1; Tue, 15 Dec 2026 20:54:17 -0500 (EST)
+	id 7BE466B05B3; Tue, 15 Dec 2026 21:01:46 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 980B16B05B2; Tue, 15 Dec 2026 20:54:17 -0500 (EST)
+	id 6D4586B05B4; Tue, 15 Dec 2026 21:01:46 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 6E13C6B00EF
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 20:54:17 -0500 (EST)
-Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id EB8DFA06A2
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 01:54:16 +0000 (UTC)
-X-FDA: 85548176112.25.110B6F7
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf16.hostedemail.com (Postfix) with ESMTP id 054DA180006
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 01:54:14 +0000 (UTC)
-Authentication-Results: imf16.hostedemail.com;
-	dkim=pass header.d=linux-foundation.org header.s=korg header.b=Rj1NXysc;
-	spf=pass (imf16.hostedemail.com: domain of akpm@linux-foundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org;
-	dmarc=none
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id AD4F76B05B2
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 21:01:45 -0500 (EST)
+Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 374E0A819A
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 02:01:45 +0000 (UTC)
+X-FDA: 85548194970.05.EDDE7D7
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
+	by imf07.hostedemail.com (Postfix) with ESMTP id 07BEB4000E
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 02:01:41 +0000 (UTC)
+Authentication-Results: imf07.hostedemail.com;
+	dkim=pass header.d=intel.com header.s=Intel header.b=It1J4CRa;
+	dmarc=pass (policy=none) header.from=intel.com;
+	spf=pass (imf07.hostedemail.com: domain of lkp@intel.com designates 192.198.163.6 as permitted sender) smtp.mailfrom=lkp@intel.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797386055;
-	b=pq8TpOFS/wQ5FT58Tw8t8x4dwkaLOG0TIBZfA5m+ZIZKpm6mFOLlLRf9Y+0DJ9GYkhr2qK
-	BCPEOYEPnAR5n3iTNmEvRR+znkD39cnhnFe6XLsJ6edBpRXdvCXDVPqZzhJwgFAjZR4aw6
-	GEc4sNm373p+V0zeMcCW7/TqkwvfzLs=
+	t=1797386503;
+	b=urdr2CD0p9igDPh+qkOeyjKSPwYwc3PgG3w92jFFUimnwbG1yF8FUl2pCYhAi4U1Zv4QQG
+	/2ZfdETy9ZB32h6lVuRcQSRxR2tjeBzSkKvpJ0mx91v7Wr6jdRp4CAjxZO/pl/AFM+vW5w
+	zzply409Ef017MM8rPZK+TDuw8s0eh0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797386055;
+	s=arc-20220608; t=1797386503;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=1IUiVj67VSJrDuOlhB9+6Z/DX3LV+aFJB1J1yzu2eJA=;
-	b=Yh2L112WdjH9tnkyMvlTj9cLgePwEtMcIxbJTrFb2ofXtOZxbjBEwGA+sv3xStoL/AXAeQ
-	pDgvrMa9RXJc3GA6Bnob8O3G0tQ5VBC56BgUvtf6kd23JKKWPuwZVS14loLe1zf5TT5RxH
-	UrtXMIruX3tqMOlnKNS5YE85o0C5his=
+	bh=tAdvfMT+wxa+YRa5iLgsgNLZ1vAf9mY47mm2ILGgDgI=;
+	b=eF1VXFG7gA95jyTfYHJLrE0+W0vpMEht9J4h3o1/CLlzAw1vGTQCDt1nIWetUSvtg2psSL
+	z+KYaed6EEht0Wdw7poQIhsVaska7vRPqrzpUiJRL0DZecqyEEeWuwHM9QrzDyJa5rc8V8
+	suziROpX7K8I82ygSqsXsw9KhZA/K7Y=
 ARC-Authentication-Results: i=1;
-	imf16.hostedemail.com;
-	dkim=pass header.d=linux-foundation.org header.s=korg header.b=Rj1NXysc;
-	spf=pass (imf16.hostedemail.com: domain of akpm@linux-foundation.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org;
-	dmarc=none
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 25776415C3;
-	Wed, 16 Dec 2026 01:54:14 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4FFE1F01565;
-	Wed, 16 Dec 2026 01:54:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797386054;
-	bh=1IUiVj67VSJrDuOlhB9+6Z/DX3LV+aFJB1J1yzu2eJA=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Rj1NXyscj2YuXfU2NyJb0IVLBfbNDrSXDvIN3+yR4UUH6teUFfrKygoTF3jjsnJ9g
-	 xR3M+fABQKABljOoMjpF9NYZI4oYxxfFASTcloCU669fLdr99YOCv7E5FlN5FGj50m
-	 Ey4YWqN1Ff49DMXDYUL8IEyaiaKPAXFiV0tiRXWo=
-Date: Tue, 15 Dec 2026 17:54:13 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: kernel test robot <lkp@intel.com>
-Cc: Heiko Carstens <hca@linux.ibm.com>, oe-kbuild-all@lists.linux.dev, David
- Hildenbrand <david@kernel.org>, Linux Memory Management List
- <linux-mm@kvack.org>, mm-commits@vger.kernel.org,
- "Mike Rapoport (Microsoft)" <rppt@kernel.org>, binutils@sourceware.org,
- Chenghua Xu <xuchenghua@loongson.cn>, Zhensong Liu
- <liuzhensong@loongson.cn>
-Subject: Re: [akpm-mm:mm-unstable 174/211] WARNING: modpost: vmlinux:
- section mismatch in reference: tc_cls_act_func_proto+0x3c (section: .text)
- -> hung_task_init (section: .init.text)
-Message-Id: <20261215175413.ae14a4603e9e36f62eae2265@linux-foundation.org>
-In-Reply-To: <20261215194853.JJ9WajCp-lkp@intel.com>
-References: <20261215194853.JJ9WajCp-lkp@intel.com>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	imf07.hostedemail.com;
+	dkim=pass header.d=intel.com header.s=Intel header.b=It1J4CRa;
+	dmarc=pass (policy=none) header.from=intel.com;
+	spf=pass (imf07.hostedemail.com: domain of lkp@intel.com designates 192.198.163.6 as permitted sender) smtp.mailfrom=lkp@intel.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797386503; x=1828922503;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=uDq4pHpjiH1zUGFNp/FBW+FD2v4vp3dUrFobE7ZQirc=;
+  b=It1J4CRav/RNAzHhGedRlKF0Bjgf0n7//iXkmU2vR/y8uRjVfVQZa2KJ
+   Cn56/DB9U/RuLECKNQm4r8GjSV1QLBJGJggkzgdgA29nk3rT/zrnQ21Jm
+   3CTM8iO441e5dULNUDttZYKXk89BukQ3lc5FCHEFvZd+zU+V1Ku01cRqk
+   G7/KXl/3JvSCAfuS1x8DNctp/0L8MNvsJD3t6VLzVOahB22zBfQX7YrMt
+   iywQbFxhJ0i5hwujX1hefxziIbULkNdsU2iKGa/BMXJE1WH//WZnUFvE2
+   27hE4nI4e/9bOSfKGDf4IcZMILGcx0gnXjGhBenVX/yzo5fFUb174CNxv
+   w==;
+X-CSE-ConnectionGUID: eVbNlimzQS2apQlPGayy5g==
+X-CSE-MsgGUID: IImIiE5DT3GRP570UUegSA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="147229"
+X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
+   d="scan'208";a="147229"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 18:01:41 -0800
+X-CSE-ConnectionGUID: A5UnpKYYTVei4P8w15RhtQ==
+X-CSE-MsgGUID: Jz55zOqLQ5WxnxDf+k2aUQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
+   d="scan'208";a="17435971"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by fmviesa009.fm.intel.com with ESMTP; 15 Dec 2026 18:01:35 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xdeKg-00000000KCh-2GMw;
+	Wed, 16 Dec 2026 02:01:30 +0000
+Date: Wed, 16 Dec 2026 10:01:05 +0800
+From: kernel test robot <lkp@intel.com>
+To: "Michael S. Tsirkin" <mst@redhat.com>, linux-kernel@vger.kernel.org
+Cc: oe-kbuild-all@lists.linux.dev, Andrea Arcangeli <aarcange@redhat.com>,
+	Dave Hansen <dave.hansen@intel.com>,
+	David Hildenbrand <david@redhat.com>,
+	Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>,
+	Luiz Capitulino <lcapitulino@redhat.com>,
+	Matthew Wilcox <willy@infradead.org>,
+	Michal Hocko <mhocko@kernel.org>,
+	Nitesh Narayan Lal <nitesh@redhat.com>,
+	Oscar Salvador <osalvador@suse.de>,
+	Pankaj Gupta <pagupta@redhat.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@suse.cz>,
+	Yang Zhang <yang.zhang.wz@gmail.com>, wei qi <weiqi4@huawei.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Pavel Machek <pavel@kernel.org>, Len Brown <lenb@kernel.org>,
+	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Linux Memory Management List <linux-mm@kvack.org>,
+	Mel Gorman <mgorman@suse.de>, linux-pm@vger.kernel.org
+Subject: Re: [PATCH v2] hibernation: clear PG_reported before saving image
+Message-ID: <20261216094402.JcVqKmuT-lkp@intel.com>
+References: <e3cf069554b2e274599c8f89016e81ad4228b7af.1797253228.git.mst@redhat.com>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <e3cf069554b2e274599c8f89016e81ad4228b7af.1797253228.git.mst@redhat.com>
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 054DA180006
-X-Stat-Signature: fewi55h5y6swrrxb7wygxjwaupxwq6rq
-X-Spam-Status: No, score=-22.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,NICE_REPLY_A,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797386054-226793
-X-HE-Meta: U2FsdGVkX1/WdwMbuPa2JMW8/o9/LKzJowoYiqGhGM0vHq+rktPOQCxn5ciZZqLhUTGjogUKxXEoAjAF/IPLrpan6dmM3jazt0inhTvLrcNcsvS4tSEIRTm9yQcqdUdsCoO/NxepZk8aYKE5QyFn0KVMpuf2d6ASfS0kcLLlMju4O20QGu5+hJzeDTbKDG2d2pXpbvKu1qGEEsOCpxQLhglNb+FclO9szAP4x4UJ76LmpJwkq4LTS+0FohTjfT2H2l23+3yGawSsxo3bLco60TCUmuJQEK8O0lbE+vQwqP/M6MukMZKOzuOyBfEk7UV9AWpzZJ3iusKZxgh4OQdSw46k9YjZJgfz/vCThHbPzva1w1NZRirjVTggEuztk6eYEoMdLiRdfEEBeabG++UnvwenpG2H527gbVdQEYKcKDmMNXQ1fvyUdBHzeugJFQM6WBxKv1TTiDHLbqJARpQ8/01ceRYC3RhYyZJmF58x4AbIgKA92q4k0QblWQihRXbUXTb5VWvmLbVIycpF+SP+aCqeVrknIBlrk9WuPgbrpAxpdrHbVOPHoSB9ze4Vxil+6Hd4nCHMBLtnZuCKrSububv3dxCx74hUpuL5fQlIkpd+s0Tv2ZGLTcm+962NqZ7DMAllkZCm3iD5/ZntV3/lEVuENgHMnu2Yz9ByfvFaJeFez2uWKRz4QRsvJnaH06PAIICpQ6PG9mUy6miiQeUvYrxQ9g5ZzJCChijRLvVo4fk/KL3J91vTM8A1rTVQhXGUlB9KxXM/IzfesCPWSG55eNZ6hfpnSvaEaL2zoloT+1SDlOZAvVUR6eV1V+GTjlPRgfjoi/n1l0+8WFGJR2palJ2S4OFFdjnUtY+A4Bp2pgL+grAl7JlzkqyQCdilWaF+iSm4/0rhajNAUTM6eeIZOwDinKM0dTwle5O4xBbEQ7UJObexL+KGA8fMYJmArmve6ACVJg1jfQSkgllaHEd
- zcXnLIOh
- 2H06eCrnKlyjGNjaNAffp1lB8d+K2mm1YEK5FQcin1ZY2fFXI/X8uLFTCM2F0jZcl5gNf3bfTOrn9UEU5HHDiDNz9VkM6DSJeHif9/NeDJGGm0o6V4URrr/Of3hJmaWEj8bewc6zlQAU1wzk1VIIYBjXOLZcEbPvTEtBi2eic1lNFLoS8tXSYbNhGqf4K43ZUGtBfWDsSXGn0wtyBUVLIM2PpoQUD9bXp/rVICENHBACdBnWbPGxAZevvY257AHvvagH3A8y8LkRvEDROmhdFNjoa77zkOngOQqHr5JBYF6rmLOvyunRQEZ/3I/DI9/QayJTY5Ce1cb/7XHfAnPRFiZfcaEzlpGLaOiL0RWjYIlAUj0F5MgYdvE3Zr4LU1MdvvoB1k2B+CtK3J368lRtiowvqUTA4SqdxApkUebcqEkCNjnZXsEgRSKTWq8ImC26AcV2o1J9RoB46tU0J3TAq8hNQsxYtgK5fXwts5D0vtLSeeFfvLIfjEcmYR0b2HGbxFcwvFdYPLM6jtCSILsnf72A/IimmJRhdcExtkqTT2nUJci/08NXOZyKBH2U7nApJ+BBNIhgVD+o4oawDP6hoitpI1PrgOq6kZA85O5zzTm6GCYhW/VIHH7YFjVWduPk8RkCiULMTSSQ71Gs=
+X-Stat-Signature: bdarnpncyu3jt669ba9wixmf598g1kfo
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 07BEB4000E
+X-HE-Tag: 1797386501-447506
+X-HE-Meta: U2FsdGVkX18Ng7A5cl9B9p5qkfNOX80spE6LaMTaB8xAmd2Gpg4McFpGWhOqwjUNysEauPM8xnFcMdJAc16QlG8a41yEe/1jP63ZZ+Bsr6cbIIhTdBNW3ndpAnZ0ePsjvOzZK3WVyL+ym1o+hf3VqpHxdB+dTEF7dop/Bwit5+K6JONpTAJ98A0T8MZGiNFcjhipQ7ukmimPSnCQUesJvE/LGWcri5vlndf9wjMCL3W57mA0a2zNA0KUAageio4loCE43ms3pX5Z4jucb2N1+wN/Y7P8xnZGkA5i526RuHqH5nvbS3+L/rCgaqSg7HNe62/58NSDv9w06w95A++hWMRCHq8idSRoD/SaEan/lvREk7NgaW0NPmXnj7b9PaSLj4Zz4nxmJnctgg29zZ13TJAHSyyV/hKvvaB6pmO/dNXfZr+YU5KWRiNDPKSVX0Xfm6WFYi1H0mkosWNLBcnE5+YYcYGT/LjSCXv9rB3sCdoor2pHFVlEjsQ1wfv1qictQshxvCDVplxGi3rE3AXLrBD6NKDI4zv8rSeYllr7OqNITq5/kBEX18NF0AWLMurpHB/E/dq6+rgFgRpz4QKPbvgcvfi4PwRd8hTLrUvZSOkPK8CqtX4BpvR0yBtWFYIdCN8d+Hv61wRSASMyd6OP0JLfCfWaWTUbDe6ogfytf5nhLhJx8+toIb2YK2+QPs9ccNCUmaPAAEdg10+S3CkRQIu2HifHmBTSJFxy7ycTvEXxFV/9XvYkl01R/m0eZZ6QWk89wWLQPuzZBF3QGeOj8ORwWolznxR46UlPhKIK0m39d285yIpJM0N9fIdOWzBbLRL7hUwoTi2HfcsTz3jbVBiVkyCLQX/n0FoUdCqvcbL5YE8rcTiab8/WLUAsv9ktxSmaIAXJ5F2jiysQIS6vSUZoUVlqlDVbsxqRIkjbfnWMoIV1+otXYgsmHyZkIjAJxh469lV2Y2nmsDFIdeN
+ x13BgrHJ
+ v1GRaXdZri90WoyM2nmZD2NaZyusC1FkjJBUPYBCyxJbGgh4Rrk+zk/0W6TNqI8rWE1JV5LVikNObyACbvKoh//vCaYYzAIEtENkdxXHsxVhGjv6Kl5SMPjbRQXasocVj+dFCdfAvCsvqmasIPtOnnmCs9bluB8C9GKNrqfiLEk0l35fkx8ff/C0OQ6jSyShjlbnw2QqlWgNh9ioZ5jVfkpj2YhV2vUnPGF/sMuw4LvxTDvLH1F8vnee5dBKcUrPWxEydS1Rv1HN5YfAvJY1OINKofyxNrkSUMc+16AKdmQPAGjuRd2k/S8z86b1FJqrIY/8HoK1/MWhHxmL5ZO8qzgewpevNIC0LzpJjDuPNnFBN9AsRceUBCcuAjgQYBKoCuHdzURB8Hw66NCwgtAkCCd2ywhbIec/kKLNtFkcNo7fWVipLeLJmAiOfR42O0DmkNyvieaZLpQnDifaPg8aJh3fFsyViErFbzQC1MGOGlsSFGlp3lhVszBK2xD/pb5QWyKDz9ff2v17cfrJzHWSX33QylWklT5ai2aAAqXqXls43wVp/evmn7JH9G7hj4/E1pcPkDYatsPuME402jiOFBk63qiM89u5xII3jU7Vjqy959QLvc0VcCyPYB8nsYb+g+j4mmBiUfChMrnqyS14GcyLgajn3UjUD70n4gETE7BKJZHzSV90u+xYNlCrflCM+P/jU0oecG0LgbioJuc+Vie9NCA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -99,146 +126,94 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 15 Dec 2026 19:50:05 +0100 kernel test robot <lkp@intel.com> wrote:
+Hi Michael,
 
-> tree:   https://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm.git mm-unstable
-> head:   975abc6aeb25995e4f55de6872f055e66734b2c6
-> commit: 187ac67229d69ddb39d773c66a7f36d86d31ec86 [174/211] mm/vmalloc: acquire init_mm write lock in vread_iter()
-> config: loongarch-randconfig-2002-20261215 (https://download.01.org/0day-ci/archive/20261215/20261215194853.JJ9WajCp-lkp@intel.com/config)
-> compiler: loongarch64-linux-gcc (GCC) 16.2.0
-> reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261215/20261215194853.JJ9WajCp-lkp@intel.com/reproduce)
-> 
-> If you fix the issue in a separate patch/commit (i.e. not just a new version of
-> the same patch/commit), kindly add following tags
-> | Reported-by: kernel test robot <lkp@intel.com>
-> | Closes: https://lore.kernel.org/oe-kbuild-all/20261215194853.JJ9WajCp-lkp@intel.com/
-> 
-> All warnings (new ones prefixed by >>, old ones prefixed by <<):
-> 
-> WARNING: modpost: vmlinux: section mismatch in reference: rtnl_stats_get_parse+0x108 (section: .text) -> .LBI3713 (section: .init.text)
->
-> [200 more warnings]
->
+kernel test robot noticed the following build errors:
 
-Hoo boy. loongarch again.  LLM tells me
+[auto build test ERROR on linus/master]
+[also build test ERROR on v7.4-rc7 next-20261214]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-: LoongArch's assembler retains millions of unnecessary local symbols
-: for DWARF debugging information.
-: 
-: This causes vmlinux.o to exceed ELF32's 24-bit relocation symbol
-: index limit.  The linker silently truncates those indices, causing
-: relocations to reference unrelated symbols.
-: 
-: Consequently modpost reports nonsense.  Even an unrelated kernel
-: change alters the symbol numbering and hence which warnings appear,
-: confusing the kernel test robot's bisection.
+url:    https://github.com/intel-lab-lkp/linux/commits/Michael-S-Tsirkin/hibernation-clear-PG_reported-before-saving-image/20261214-080404
+base:   linus/master
+patch link:    https://lore.kernel.org/r/e3cf069554b2e274599c8f89016e81ad4228b7af.1797253228.git.mst%40redhat.com
+patch subject: [PATCH v2] hibernation: clear PG_reported before saving image
+config: x86_64-rhel-9.4-ltp (https://download.01.org/0day-ci/archive/20261216/20261216094402.JcVqKmuT-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261216/20261216094402.JcVqKmuT-lkp@intel.com/reproduce)
 
-and it suggested a patch for loongarch gas, appended.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261216094402.JcVqKmuT-lkp@intel.com/
 
-For a shorter-term kernel workaround it suggested this:
+All errors (new ones prefixed by >>):
 
---- a/arch/loongarch/Makefile~loongarch-avoid-elf32-relocation-overflow-in-debug-builds
-+++ a/arch/loongarch/Makefile
-@@ -76,6 +76,11 @@ else  # CONFIG_32BIT_REDUCED
- ld-emul			= $(32bit-emul)
- cflags-y		+= -march=la32rv1.0 -mabi=ilp32s -mcmodel=normal
- endif
-+
-+# Keep .debug_str labels from exhausting the 24-bit ELF32 relocation index.
-+ifdef CONFIG_DEBUG_INFO
-+KBUILD_CFLAGS			+= $(call cc-option,-fno-merge-debug-strings)
-+endif
- endif
- 
- ifdef CONFIG_64BIT
-_
-
-which I'll toss onto the pile for bugging the loongarch maintainers
-with.
+   kernel/power/snapshot.c: In function 'mark_free_pages':
+>> kernel/power/snapshot.c:1280:25: error: implicit declaration of function 'ClearPageReported'; did you mean 'ClearPageReserved'? [-Wimplicit-function-declaration]
+    1280 |                         ClearPageReported(page);
+         |                         ^~~~~~~~~~~~~~~~~
+         |                         ClearPageReserved
 
 
+vim +1280 kernel/power/snapshot.c
 
+  1243	
+  1244	static void mark_free_pages(struct zone *zone)
+  1245	{
+  1246		unsigned long pfn, max_zone_pfn, page_count = WD_PAGE_COUNT;
+  1247		struct list_head *free_list;
+  1248		unsigned long flags;
+  1249		unsigned int order;
+  1250		struct page *page;
+  1251	
+  1252		if (zone_is_empty(zone))
+  1253			return;
+  1254	
+  1255		spin_lock_irqsave(&zone->lock, flags);
+  1256	
+  1257		max_zone_pfn = zone_end_pfn(zone);
+  1258		for_each_valid_pfn(pfn, zone->zone_start_pfn, max_zone_pfn) {
+  1259			page = pfn_to_page(pfn);
+  1260	
+  1261			if (!--page_count) {
+  1262				touch_nmi_watchdog();
+  1263				page_count = WD_PAGE_COUNT;
+  1264			}
+  1265	
+  1266			if (page_zone(page) != zone)
+  1267				continue;
+  1268	
+  1269			if (!swsusp_page_is_forbidden(page))
+  1270				swsusp_unset_page_free(page);
+  1271		}
+  1272	
+  1273		for_each_free_list(free_list, zone, order) {
+  1274			list_for_each_entry(page, free_list, buddy_list) {
+  1275				unsigned long i;
+  1276	
+  1277				/*
+  1278				 * Free page contents are not preserved across hibernation.
+  1279				 */
+> 1280				ClearPageReported(page);
+  1281	
+  1282				pfn = page_to_pfn(page);
+  1283				for (i = 0; i < (1UL << order); i++) {
+  1284					if (!--page_count) {
+  1285						touch_nmi_watchdog();
+  1286						page_count = WD_PAGE_COUNT;
+  1287					}
+  1288					swsusp_set_page_free(pfn_to_page(pfn + i));
+  1289				}
+  1290			}
+  1291		}
+  1292		spin_unlock_irqrestore(&zone->lock, flags);
+  1293	}
+  1294	
 
-
-
-From: Andrew Morton <akpm@linux-foundation.org>
-Subject: gas: LoongArch: use section-relative relocations for DWARF strings
-Date: Tue, 15 Dec 2026 17:20:18 -0800
-
-LoongArch GAS keeps a local symbol for each referenced DWARF string.
-A relocatable link of a 32-bit Linux kernel with debug information can
-then require more than 24 bits for the symbol index in r_info.  If the
-linker truncates the index, even relocations in .text can end up
-referring to unrelated symbols.
-
-With relaxation disabled, let GAS resolve simple 32-bit references to
-local labels in .debug_str to the section symbol plus an offset.  The
-generic adjustment code already excludes references with a nonzero
-addend in mergeable sections.  Leave references to code and unwind
-data alone.
-
-Reported-by: kernel test robot <lkp@intel.com>
-Closes: https://lore.kernel.org/oe-kbuild-all/20261216011337.EDzg1tQT-lkp@intel.com/
-Cc: Chenghua Xu <xuchenghua@loongson.cn>
-Cc: Zhensong Liu <liuzhensong@loongson.cn>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-
- gas/config/tc-loongarch.c               |   13 +++++++++++++
- gas/config/tc-loongarch.h               |    3 ++-
- gas/testsuite/gas/loongarch/debug-str.d |    5 +++++
- gas/testsuite/gas/loongarch/debug-str.s |    7 +++++++
- 4 files changed, 27 insertions(+), 1 deletion(-)
-
---- a/gas/config/tc-loongarch.c
-+++ b/gas/config/tc-loongarch.c
-@@ -1565,5 +1565,18 @@
- }
- 
-+/* Use section-relative offsets for references to DWARF strings.
-+   Keeping every such label can exhaust the 24-bit ELF32 relocation
-+   symbol index.  Do not adjust references to code or unwind data.  */
-+bool
-+loongarch_fix_adjustable (fixS *fixp)
-+{
-+  return (!LARCH_opts.relax
-+	  && fixp->fx_r_type == BFD_RELOC_32
-+	  && !fixp->fx_subsy
-+	  && strcmp (segment_name (S_GET_SEGMENT (fixp->fx_addsy)),
-+		     ".debug_str") == 0);
-+}
-+
- /* Return 1 if the relocation must be forced, and 0 if the relocation
-    should never be forced.  */
- int
---- a/gas/config/tc-loongarch.h
-+++ b/gas/config/tc-loongarch.h
-@@ -66,7 +66,8 @@
- 
-    If relax and norelax have different value may cause ld ".eh_frame_hdr
-    refers to overlapping FDEs" error when link relax .o and norelax .o.  */
--#define tc_fix_adjustable(fixp) 0
-+#define tc_fix_adjustable(fixp) loongarch_fix_adjustable (fixp)
-+extern bool loongarch_fix_adjustable (struct fix *);
- 
- /* Tne difference between same-section symbols may be affected by linker
-    relaxation, so do not resolve such expressions in the assembler.  */
---- /dev/null
-+++ b/gas/testsuite/gas/loongarch/debug-str.d
-@@ -0,0 +1,5 @@
-+#as: -mno-relax -mabi=ilp32s
-+#readelf: -rW
-+
-+#...
-+0+ +[0-9a-f]+ +R_LARCH_32 +0+ +\.debug_str \+ 7
---- /dev/null
-+++ b/gas/testsuite/gas/loongarch/debug-str.s
-@@ -0,0 +1,7 @@
-+	.section .debug_str,"MS",@progbits,1
-+	.asciz "abcdef"
-+.Lstring:
-+	.asciz "xyz"
-+
-+	.section .debug_info,"",@progbits
-+	.4byte .Lstring
-
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
 
