@@ -1,93 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4F7E8606A327
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 10:30:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 85A28606A320
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 10:30:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BCEzsP9o
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nAUpKNY2
 Received: by kanga.kvack.org (Postfix)
-	id 166176B05B3; Wed, 16 Dec 2026 05:30:44 -0500 (EST)
+	id 0EF496B05B5; Wed, 16 Dec 2026 05:30:45 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 116D96B05B5; Wed, 16 Dec 2026 05:30:44 -0500 (EST)
+	id ED16A6B05B6; Wed, 16 Dec 2026 05:30:44 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 005676B05B6; Wed, 16 Dec 2026 05:30:43 -0500 (EST)
+	id C87F66B05BB; Wed, 16 Dec 2026 05:30:44 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id C6A886B05B3
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 05:30:43 -0500 (EST)
-Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id C9EBD40F5D
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 10:30:42 +0000 (UTC)
-X-FDA: 85549477524.26.03C15F4
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 537AA6B05B5
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 05:30:44 -0500 (EST)
+Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id D5DEB12015E
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 10:30:43 +0000 (UTC)
+X-FDA: 85549477566.11.75876FD
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf15.hostedemail.com (Postfix) with ESMTP id 087F5A0019
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 10:30:40 +0000 (UTC)
-Authentication-Results: imf15.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=BCEzsP9o;
-	spf=pass (imf15.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	by imf21.hostedemail.com (Postfix) with ESMTP id 270B71C0018
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 10:30:42 +0000 (UTC)
+Authentication-Results: imf21.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nAUpKNY2;
+	spf=pass (imf21.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797417041;
-	b=LVvAkkfmH3k5LNudZLk7Wp9lXJmRswNWOp3lBxOm7/XPGXgLOiFeqnrpjOIK7jnw63U5kH
-	plE77gYbvX1PhQ3JvV6jstL1QSU5jmv6AbrGbJWlmzCFwlyGFfspqv/FY8QiAGxt5i+Hix
-	KKY69Hpo1lgs4KjVhTvhFyIeGdAbHgk=
+	t=1797417042;
+	b=wPQ9NqueT8oP4lgJisk654xP3l3EjU2Q4zMqe27kpJoI8I/ZLdWiq0wpjKIbHuhs/dk7/9
+	ma3QxmnH0vc12BvMtOueaamYViHAIaJiveUi1cMC2ySTL2kd+yzk/eZ4k00m3V+VaRVIyH
+	kE6/zI1i6ZlIAdOkJJBUVngf7bVJM38=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797417041;
+	s=arc-20220608; t=1797417042;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=xs/WTOPh/zYY1A01xJ7zvY/WaTTIEho5v5d8c7YxwqA=;
-	b=uP7W1ipWLyL3cwvunsqswfbTOpr966bfPGKemMdMCVALxF84E9YUJfddBFt59ob+UI+76q
-	RGetu/BjdDiINa5JYuaBIzrA9BSps+nupaVCkkdRNMTGy6FAP/iozNBa+G+PcYCvYV2i6c
-	4nNh+8ly1f8wUFQVV7x0sjuHBcHbVbI=
+	bh=KiEUehja+AOlhTbmLF6o6jZJxTrdMrd6IkgNbseEOUM=;
+	b=Sckj00UNOuL1auXFvOiaRRbR3WLrwJY9AtMKK3tDgW3Vc6rhdricRTJ7QY3a/zbCmrI35y
+	gFwjUdDc1eBUjG/42spCa54yBqB88F0YtclXBuxtsRR0SkN7yWwvd+5TN5WHl9G4Mm2QW/
+	VuD7QWCXv4SZOrC5SzVwmFk5mfDjIkM=
 ARC-Authentication-Results: i=1;
-	imf15.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=BCEzsP9o;
-	spf=pass (imf15.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	imf21.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nAUpKNY2;
+	spf=pass (imf21.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 3FF9C436B4;
+	by sea.source.kernel.org (Postfix) with ESMTP id 72F7E41134;
+	Wed, 16 Dec 2026 10:30:41 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97BF51F00936;
 	Wed, 16 Dec 2026 10:30:40 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 706671F00936;
-	Wed, 16 Dec 2026 10:30:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797417040;
-	bh=xs/WTOPh/zYY1A01xJ7zvY/WaTTIEho5v5d8c7YxwqA=;
+	s=k20260515; t=1797417041;
+	bh=KiEUehja+AOlhTbmLF6o6jZJxTrdMrd6IkgNbseEOUM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BCEzsP9oA/xNfn4hv3U9ItxLXhZpo9siEnX2IhTD6jDIODIEKfyBEN930pBG3zEnW
-	 Rlxp1WdJGydqE9XIuqDMbAp17rqunw6pFVyxgkjyr2ffKSj4+OZCv4qdqGoT8f/IV/
-	 jpRrqi0XMBqTAmtvSV01KPPhgo1Cy5ZHG5temdFOjMsp/BPOtMJBacpQW25HXetEJX
-	 +/+xXx2pWOBLxO3ckCu1nDEOyPIJ/Waq4px96fTsPI99ozjhXa5nhVGjcXprcfpN3B
-	 Nm7ESyO2UMSQYQl1zme+HKDn8JW3yiMD0KvoHe4N2Q04un4Sw9rMAw9KR1IR9BD8dH
-	 LEmyNHVeqjvvg==
-Message-ID: <sashiko-outbox-272752@kernel.org>
+	b=nAUpKNY2Hrr+rtf2lvw5ewAVkfQXieqTKlkY4xPgrXuYKftFT/kHv6Opg2NCJlGme
+	 KCGkldedFd7sx4HkDUxHXGHwUcvhg9KAUYvi292XsaQ0+IAY8pfRF3ZsJRgiiyFvTg
+	 tb9pSey8aV5BKMUUmaEtpMJjXdDzBqXhre8H/Ek/uuJcAXLi+j+jKsMfJrLhEPH30D
+	 e8k/MYjUBGYEmG+ufTEnUkxq0DGPg34gx4T0jT2icxbw+OfhXHr+LxhuFbb8oodpcH
+	 hkzlDY/MjkjXTNYWqp8JjHFAOMm8YGdKrW8Jg2RagVbqCEkCIBgdR7JvVSLr4hN5un
+	 zx+EvPVuxQMUw==
+Message-ID: <sashiko-outbox-272753@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 1/2] mm/khugepaged: fix loss of mlock in
- collapse_file()
+Subject: Re: [RFC PATCH 2/2] mm/khugepaged: fix loss of mlock in
+ try_collapse_pte_mapped_thp()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Lance Yang" <lance.yang@linux.dev>, ziy@nvidia.com, david@kernel.org
 Cc: hughd@google.com, kas@kernel.org, baolin.wang@linux.alibaba.com, liam@infradead.org, nico.pache@linux.dev, ryan.roberts@arm.com, dev.jain@arm.com, baohua@kernel.org, usama.arif@linux.dev, akpm@linux-foundation.org, linux-mm@kvack.org, oleg@redhat.com, songliubraving@fb.com, hannes@cmpxchg.org
-In-Reply-To: <20261215102955.60951-2-lance.yang@linux.dev>
+In-Reply-To: <20261215102955.60951-3-lance.yang@linux.dev>
 References: <20261215102955.60951-1-lance.yang@linux.dev>
- <20261215102955.60951-2-lance.yang@linux.dev>
+ <20261215102955.60951-3-lance.yang@linux.dev>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 10:30:39 +0000
+Date: Wed, 16 Dec 2026 10:30:40 +0000
 X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 087F5A0019
+X-Rspamd-Queue-Id: 270B71C0018
 X-Rspam-User:
-X-Stat-Signature: 1th5w38i31wgphbazzoea7u18n6i8nu9
+X-Stat-Signature: te5ygs6tq6etjffn54qj5je6kjj6eqgd
 X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797417040-988852
-X-HE-Meta: U2FsdGVkX1/sZJ6oeZ10GvSYarETJQVuXrXpxM9ghEhg+cA0G4KaUkUzcMEeK1I5rR2klnFJq7novNfvRjeGHvVHAND1FdwUiXWt0+i3ThgcOEp6XXmcItBi+WUQRi/aYYJHERMNyySj26oOS7qVHvyD9Zt/0xfOCGAl8GUADoDrq50HtX/g4BRHMmqDh+TlS6XibVyjajBkP1+FDMEcj+X0DnGi9TNazIc9OgGD9uvk3c9nUwRk7A8uIvghnafYQOPsPh4vvr97a+0E+MNGdeNscqlrQxGENRspnkZHdlbNhF47P8LeeQxUA7fVbFaeWc5ZigQO2o5GHs5l9II5cWIp7RxN6EUA6viy8aPU5+GAxtsETdkMpnG1t3wGOboa2lZsgnPkBgfonaHVzhJ472fYj0lk4hu4Gv6yBv6cplBj3qleQk1JP2V8ZPBs3mgEaATDMiUTKZeb4pLiLcp9IzEZELSH7BT9ZU6WbKWrcQBZfpV4OBcxR8FWwk4pIqfZQaV8wqhspQ0jFQXig6ZvYdVL+XW8P11GBsilAdT34oOUGThTXKWnF3E+dx/boVHL35y2KEQCpBxo7oNcd+amSAtG/22FSlM0QRM+3sIbsuP5xfSOExiujypTvrexUpZXOhiJJMfXyMMzhP5btvJfZR7IoShabjNNYyyJAEDE9iilczhpIUzgcT33UTUoa/HrOJKEv8IUmTcNUxtI4ttJjO8HksOp6FOI/iVwn6Qwe5/acYY2jFBMuXcwNcECDfA1juTgFYR//ZZM22EIyTfAT5iDbXs7hhvXIv7uk+7NGA7c4sJAC4O+1iV7LKweyBvzE23ZX9bS5Kh9gygMnD+shAfifRHqdktlqLdgJKfilXO9Whg/7bYsvxmYP+qAng9zlnjOAjvEWHZ4OfyQuEVp9vaxIFhQ55T8agRfOEaskYAO0TrtYDPOnj5A9g0TA9K2SymJGzOooMQhe/hlj6K
- LkBx08Se
- 4jer1gM43d7cXyXVzTEd3srSrbZsWgJ1yI6VX5ICWiKVpHbODCardXAaBW+VBJA5EQIvA5CpRtOSpdVs88OIUCj0bTL2FfVjrklF79LfJBLO7MoTHvzuBu7V9wF/QAAyLlw5zstp5YTDONRdrDo5sRlndRgd3xla7pRm5N2KynMIyYoH4E0LkQXBZK5qi0Y0ZMdkbEwgJ6zDQZoQO8myeefdDh6glz8cDB5x2SBqaXOFJIQIoUe7i4PE0fYLH8400DGJCJXyiOHErM89bZnsjrh31c8M8s3OVlRgKY54+lmg+I+uIF8XwwcZq82l4YBBaaaEqsTq5JG8C0jgankuHGKVvX2yrORRapL0iGEgF5Q6sfqWW5YU6+EpxUigwUKxOprdfbt8uk4XGXb3NuM7pXkDmARNgkH0zWvRwPC/bC3V9R0KwKYLkrBxgiI5wcyfDptPE6DfTrHU80kO5iOtmFQ1cokOjwildQq/ctW6idhN24ZVKI93hGRVPuhP7N2Rrac3dc05H7zXtHbgtgfXVzzHnvGmZXGOZXYtGn2MKbZpvykUxngyIVKW9jFCcrmHuif6bKmmVR+RB93SysMc1i8i6qc8gIghHV6n0bzT1uLlA/aVLCdHAIUMLYXiUuWNc3ZJ1l0zZU0QFSpna+6Ipbi0GGAZlj9VAyhoWIHCGd0GJutnEEfBCdT5zwmg72Um8G9VbTmFPpFDBL6tj7dXqKeO9QNnP8cMKK0XejALmo9gC2wd3LUhwP8Ja37Py7/XHmWkms9Oniq6rkw4RyMkGd1ISIOGs+XqQUQRBJcDNlxVzW6E=
+X-HE-Tag: 1797417042-432599
+X-HE-Meta: U2FsdGVkX1/IjLqtiSsImOsMQGZH2gqGQAFAt4JrzAyXGGhdjrcYrw1Uc8oGE816rTSvUAZTglsblf+NQMezEXr3PiQi0vCuPaSMl2Km7Wi4HqfLvvh/GnX59lj04uDKtZZlsS71e06FDE26Zmqvlm8nh7lS8AmYPcRPINv8tbCIgskpg0WNOffk/okb93DqMyBBiPmxiB7jp2TY/CwwKr7DOPOPR6zshdRk+H8zMdU261qRFOGEfsAs602P1wX+Z6h66IZaEU8ew3xeVMN1URnwDFxatx6OHwGOdMl2vAVvNko6qJ/JuR2Ddu5VtYw3ld/5pRRIjREBVkTKFuMn2ptxfnY9trTXOJi21ms3lY8wUICrZDTg+PirF/VTnWVB1iElD0l7AU7rrO3xI5hR03uZcI4If4ZduamSk6G4VKe3NiYNd5hcLulxFxpSQjH9U1OiYQh9AFmkpW+gkPdPPFa1pq1y2kN1RLrxinOzFxEtEDEUDWSr1wzYF5EzeR9EHFiIhV/lsV5cPm10LmmKs1F64R9YfpnbcmLCGnIQdMaYvHlip9X2/D+vTpZzZiMqqwoPHChch4uuREEem1EI9XMgtf80iAOSWLHeQ7vfy3Lnkh8S7C+2VjHNbTIyPwgahlmrjnwn4D4IURjW82p+b9x2TVRE1dNiArDn+Wuo3hhOP2nVuzSoE+LA6Jxkm7p7A6EttCvhvXdatV2dEOwrlRKD2/xlp3r/4hWfpi7Ms4tNTS6zadwiJrdkDLuI//fJUeod1nR71KuMlwKpgTQLrJ554CR75Z7cyGVhjsWVmEBjsEj3HlxE2pxZJPTuRYvh9hKybcrHD4ZPCjBxPW56wQicSqcieR9HzHbhDE2O/7HBcdLQUoWuXYPXP5TuaNPOiRaH7ywPi3VUr6Mco9zHtVnQTH45Vi+5P77o12XL0XUa1BRvC5fWgy5EzevJn9N63yCa2pZnmHW3FEyuR03
+ ME96BMpv
+ jb5hJV0gtSNOEn9qrp9oNIt1Eigly327/CIogrtnKvanrUQFiMW0dsEQKIejvm3a1KmBCQp5T1ta5+G85faAHSed1RAp7dd6Hedjx2xaB6O6q+KKn9IcCgQ9gY0CqVRwrRDvDBgDFqJiTIAxsqy7V7HBuTmdwUxLc6WNCCFPXPRayITvd8h560RMkmK4Y5OiRyWjpQOv2jRG9X19GgCrlAXEjGVvKqSASphgMM8bhz6qxhnDX4RiTim92xqONpusW8EyZL4Xw7Kz6xPsxeXZz7QqV2AsatHlFfovppdnGaQH55nCj2B8JNiu/Zg4Y0FjFTHDDx1LXsB9+trsVQIzF+kEyQxEIm+520gzii2aQQX9pL71v42Xlohlk+MY8Axto28VHwlBjPCck26f5vvsKxb9SMc9L1bbbDaOBva60W0coi3yIxjHu+S0WodFB1WjFDz0cMihcgqeUM9IJnPFS8cy5FuXB/UrwDy7tVGHxjWMZ8EPTePCesFklhcneo1Ey5QbkJMdkYWsFxOJtHR5ppIapMs1YOJeDXCJdUDuXlDuZUDWaYydhsYxcc8/q2UIahn3SZSmfLKbH+DEUJCxpMQl775RYE3btQa+4MMpbAvWNgMP4OX/sZMmBVavoWk2CF5qK4ZTGxXiF46aEoda0GQ+kX4UMGzFaTwlXN1aOPAnoykNFHheYyiTdelwxgFOmgRoviTTJhke9TPysKMUan3R71rek99PRyufiR6ARlg469mPbYHUhtiLcBh5Ai76nZ470Mnxp00CQMBUg5QquffW9D7bXkP6AyK3hpcGURCeitPw=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,129 +96,68 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Critical] mm: collapse_file() overcounts mlock_count via undrained
-  mlock_fbatch
-- [Medium] mm/khugepaged: collapse_file() breaks mlocked MADV_COLLAPSE
-  and returns EAGAIN
-- [Medium] mm/khugepaged: repeated doomed THP allocs and TLB shootdowns
-  on mlocked files
+- [Medium] mm: try_collapse_pte_mapped_thp() breaks multi-PMD
+  MADV_COLLAPSE on mlock
+- [Medium] mm: khugepaged perpetually rescans and locks mlocked
+  PTE-mapped THPs
 --
 
-commit be819e0a2a56390cd0790fc1e6fb2a24cb254283
+commit 46408aa82503e3f6bb485cd5717940a5d3ee5d4f
 Author: Lance Yang <lance.yang@linux.dev>
 
-mm/khugepaged: fix loss of mlock in collapse_file()
+mm/khugepaged: fix loss of mlock in try_collapse_pte_mapped_thp()
 
-This commit drops TTU_IGNORE_MLOCK from try_to_unmap() in collapse_file()
-so PTEs in mlocked VMAs stay mapped and the subsequent folio_ref_count()
-check aborts the collapse.
+This commit makes try_collapse_pte_mapped_thp() abort during its initial
+PTE walk when it encounters a present PTE in an mlocked VMA, avoiding
+clearing PTEs that might not be replaced by a PMD.
 
 > diff --git a/mm/khugepaged.c b/mm/khugepaged.c
-> index 9826d5c8de849..278ae2ce2b5a7 100644
+> index 278ae2ce2b5a7..1e82e1a376d44 100644
 > --- a/mm/khugepaged.c
 > +++ b/mm/khugepaged.c
-> @@ -2420,8 +2420,7 @@ static enum scan_result collapse_file(struct mm_str=
-uct *mm, unsigned long addr,
+> @@ -1929,6 +1929,13 @@ static enum scan_result try_collapse_pte_mapped_th=
+p(struct mm_struct *mm, unsign
+>  			goto abort;
 >  		}
 > =20
->  		if (folio_mapped(folio))
-> -			try_to_unmap(folio,
-> -					TTU_IGNORE_MLOCK | TTU_BATCH_FLUSH);
-> +			try_to_unmap(folio, TTU_BATCH_FLUSH);
-> =20
->  		xas_lock_irq(&xas);
-> =20
-
-[Severity: Critical]
-Can dropping TTU_IGNORE_MLOCK here overcount folio->mlock_count and
-permanently strand unmapped folios on LRU_UNEVICTABLE?
-
-When try_to_unmap_one() hits an mlocked VMA without TTU_IGNORE_MLOCK, it
-calls mlock_vma_folio() on the LRU-isolated order-0 folio, queuing
-mlock_lru(folio) on the per-CPU mlock_fbatch without draining it.  On
-SCAN_PAGE_COUNT, collapse_file() puts back the folio and pagelist.
-
-If 30 or more prior folios are put back, cpu_fbatches.lru_add fills and
-flushes via lru_add(), resetting folio->mlock_count to 0 and restoring
-PG_lru while mlock_lru(folio) is still pending in mlock_fbatch.  Two
-concurrent MADV_COLLAPSE threads can then both queue mlock_lru():
-
-CPU0                              CPU1
-collapse_file()
-  isolate F_0..F_29, F_30
-  try_to_unmap(F_30, ...)
-    mlock_vma_folio(F_30, vma)
-      [queues mlock_lru(F_30)]
-  abort SCAN_PAGE_COUNT
-  folio_putback_lru(F_30, F_0..29)
-    lru_add() -> mlock_count =3D 0,
-                 PG_lru =3D 1
-                                  collapse_file()
-                                    isolate F_0..F_29, F_30
-                                    try_to_unmap(F_30, ...)
-                                      mlock_vma_folio(F_30, vma)
-                                        [queues mlock_lru(F_30)]
-                                    abort SCAN_PAGE_COUNT
-                                    folio_putback_lru(F_30, F_0..29)
-                                      lru_add() -> mlock_count =3D 0,
-                                                   PG_lru =3D 1
-drain mlock_fbatch
-  __mlock_folio(F_30)
-    mlock_count =3D 1
-                                  drain mlock_fbatch
-                                    __mlock_folio(F_30)
-                                      mlock_count =3D 2  <-- overcounted
-
-When the single mlocked VMA is later munlocked or unmapped, mm->locked_vm
-drops to 0 while __munlock_folio() decrements mlock_count from 2 to 1 and
-returns early, leaving F_30 unmapped on LRU_UNEVICTABLE with PG_mlocked
-set and NR_MLOCK leaked.
-
-An unprivileged user with a 4KB RLIMIT_MEMLOCK quota can repeat this to
-pin arbitrary file or shmem pages in RAM.  Skipping unevictable folios
-before try_to_unmap() as shrink_folio_list() does, or calling
-mlock_drain_local() before folio_putback_lru(), would avoid this.
+> +		/*
+> +		 * Don't clear present PTEs in an mlocked VMA: we might not
+> +		 * install a PMD (or fail to do so), losing mlock protection.
+> +		 */
+> +		if (vma_test_any_mask(vma, VMA_LOCKED_MASK))
+> +			goto abort;
 
 [Severity: Medium]
-Does unconditionally dropping TTU_IGNORE_MLOCK regress MADV_COLLAPSE on a
-caller's own mlocked file or shmem VMA, and return -EAGAIN for a permanent
-failure?
+Should this abort return a whitelisted scan result instead of leaving
+result as SCAN_FAIL?
 
-Previously, MADV_COLLAPSE on an exclusively mapped mlocked VMA succeeded
-because collapse_pmd() -> try_collapse_pte_mapped_thp() installed the PMD
-and re-mlocked new_folio via do_set_pmd() -> folio_add_file_rmap_pmd().
-Now try_to_unmap() skips the caller's VMA and aborts with SCAN_PAGE_COUNT.
+madvise_collapse() treats SCAN_FAIL as a fatal error and exits its range
+loop with -EINVAL instead of continuing to later PMDs.  In a multi-PMD
+MLOCK_ONFAULT VMA where an earlier PMD has a present PTE, subsequent PMDs
+with empty PTE page tables will never be visited or collapsed.
 
-madvise_collapse_errno() maps SCAN_PAGE_COUNT to -EAGAIN, misleading
-callers that retry on temporary failures, and madvise_collapse() keeps
-looping over every PMD in the range, allocating and rolling back a 2MB
-folio each time.
-
-This regression for single-process MADV_COLLAPSE is also undisclosed in
-the commit message, and any single process mlocking a shared file
-permanently blocks 2MB THP collapse for all other processes sharing it.
+Aborting unconditionally also regresses MADV_COLLAPSE (where do_set_pmd()
+previously installed the 2MB PMD and re-mlocked the folio) and uprobe
+removal via __uprobe_write_opcode(), leaving mlocked PTE-mapped THPs
+permanently demoted to 4KB PTEs.
 
 [Severity: Medium]
-Will khugepaged repeatedly allocate 2MB folios and trigger TLB shootdowns
-on every scan cycle for files with an mlocked VMA?
+Can this cause khugepaged to repeatedly lock and rescan mlocked PTE-mapped
+THPs on every scan pass?
 
-Neither collapse_possible_orders() nor collapse_scan_file() checks
-VMA_LOCKED_MASK or folio_test_mlocked(), so mlocked ranges pass scanning
-and re-enter collapse_file() on every pass.
+Because these PMDs stay PTE-mapped while khugepaged still scans mlocked
+file and shmem VMAs, try_collapse_pte_mapped_thp() bypasses its
+SCAN_PMD_MAPPED fast exit, acquires the exclusive folio lock via
+filemap_lock_folio() and ptl, and then aborts without progress.
 
-Each doomed attempt allocates and charges a 2MB folio via
-alloc_charge_folio(), unmaps preceding non-mlocked folios and non-mlocked
-sharer VMAs walked earlier in mapping->i_mmap, flushes TLBs via
-try_to_unmap_flush(), and rolls back.
-
-Non-mlocked processes sharing a library or tmpfs file with a single
-mlocked VMA then incur recurring PTE teardowns, cross-CPU TLB shootdowns,
-and minor faults on every scan.  Filtering out mlocked VMAs or folios in
-collapse_scan_file() would avoid this churn.
+collapse_scan_file() charges only cc->progress++ for
+SCAN_PTE_MAPPED_HUGEPAGE and collapse_single_pmd() drops mmap_lock on each
+attempt, so khugepaged can repeat this folio_lock and ptl cycle across up
+to ~2048 PMDs per scan interval, contending with concurrent faults and I/O.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215102955.6095=
-1-1-lance.yang@linux.dev?part=3D1
+1-1-lance.yang@linux.dev?part=3D2
 
