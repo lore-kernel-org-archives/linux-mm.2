@@ -1,121 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D72B0606A6B7
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 10:14:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 40661606A68E
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 10:14:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=SvwHH0LD
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jiYreT2K
 Received: by kanga.kvack.org (Postfix)
-	id EFD996B05B8; Wed, 16 Dec 2026 05:14:06 -0500 (EST)
+	id 22D0F6B05C5; Wed, 16 Dec 2026 05:14:39 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id ED62D6B05C3; Wed, 16 Dec 2026 05:14:06 -0500 (EST)
+	id 2056F6B05C6; Wed, 16 Dec 2026 05:14:39 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id DEB5B6B05C8; Wed, 16 Dec 2026 05:14:06 -0500 (EST)
+	id 142606B05C7; Wed, 16 Dec 2026 05:14:39 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id BA5826B05B8
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 05:14:06 -0500 (EST)
-Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 546C71C41DD
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 10:14:06 +0000 (UTC)
-X-FDA: 85549435692.01.F79F135
-Received: from pdx-out-010.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-010.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.12.53.23])
-	by imf01.hostedemail.com (Postfix) with ESMTP id 1A35240009
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 10:14:03 +0000 (UTC)
-Authentication-Results: imf01.hostedemail.com;
-	dkim=pass header.d=amazon.com header.s=amazoncorp2 header.b=SvwHH0LD;
-	dmarc=pass (policy=quarantine) header.from=amazon.com;
-	spf=pass (imf01.hostedemail.com: domain of "prvs=8037e1a14=graf@amazon.de" designates 52.12.53.23 as permitted sender) smtp.mailfrom="prvs=8037e1a14=graf@amazon.de"
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id D2EDC6B05C5
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 05:14:38 -0500 (EST)
+Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id D4C68A0A1B
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 10:14:37 +0000 (UTC)
+X-FDA: 85549436994.15.3A26D1E
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf10.hostedemail.com (Postfix) with ESMTP id EE29BC0010
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 10:14:35 +0000 (UTC)
+Authentication-Results: imf10.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=jiYreT2K;
+	spf=pass (imf10.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797416044;
-	b=A0TOr8fxzGJXC+KMdw2i2+e3zspzJwME7vlUC9myg/4ZMvdp6JXx053VcTe3coL8KiDvK5
-	MlqS0BPbLAVzRa2DRXKMOwh8a73WL57mJtAFRAIN6OFiNmCSKj5wsp9LRX4ocI7TPSZArd
-	n+eHqetyMJMOrVzfOTS/IBfYMu0p34M=
+	t=1797416076;
+	b=wJnmRfvjjjY5zLQCfcGrRUKAcfmvChQsF7bDKIx/2v8eBkkLn0WjcVcY27Z6LvpODtZhJW
+	SISe6SV+D0D6lgj09+GfITWJktDmlYNz7NITA+mopkpalBdpIAVayAfLyrI/M5xYpEPguq
+	idThDIZatQLYUdnxDJDtYseELmG4Axw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797416044;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797416076;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=M2ZcKBvt1lrQHfNrCJB4SK10VM5HYUYejttUSXM8tCY=;
-	b=UIIY0P0v1zP0WAGqjozHssXsyxffJTgJ5jTfsRuEpZu575xJmrFlwXf7vgYf2eGXTWObg3
-	/JJ8YNVh0hO9GCfYTDtKdkub+g3rES1zxszOjHx7dG9VJnrhfhWQJKns8P+fWfCOotHRd3
-	B8bee7uOzGWap17bZv2ewyWHVfo5OdA=
+	bh=6oBcZn0+8/YB4vkV1T3rQkQnlfBrlxdzCcfpBqWTjfU=;
+	b=L99Z/OsEVYvrmlp4KdqBOEQfsMN+eCx0fIqkcwBiTKlJ4UfGpJtRtLsgPkBfMpdQM/7OlH
+	WWHBAw7YJ0tJ1Ce0Tw0RrWIHvdreVJ1nAt/lbFylOloLCwJjM/9LkK/o+7RrtrEJjLjbgg
+	XyvThm4tzvhQTNi8G51EHRlFnGb4rpQ=
 ARC-Authentication-Results: i=1;
-	imf01.hostedemail.com;
-	dkim=pass header.d=amazon.com header.s=amazoncorp2 header.b=SvwHH0LD;
-	dmarc=pass (policy=quarantine) header.from=amazon.com;
-	spf=pass (imf01.hostedemail.com: domain of "prvs=8037e1a14=graf@amazon.de" designates 52.12.53.23 as permitted sender) smtp.mailfrom="prvs=8037e1a14=graf@amazon.de"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1797416044; x=1828952044;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=M2ZcKBvt1lrQHfNrCJB4SK10VM5HYUYejttUSXM8tCY=;
-  b=SvwHH0LDyCvCWM8ExQa3vcNXUi7ItRmCKb6Ig/r2PZZAXd1nOUPKBW53
-   XOc0wG559amyKn/BhFBcI8q1jjwxVlNpdyQ5YwNV4eToiCM86vXdxb10+
-   3ktIpAXVAik2kcPwnqK+BW8BScs4X4F/7qt753ZGrjaJxDg6uZcdV+f2d
-   nk8oO4djmgw0EK2+EYQk0LGsAv/3N93Gbwgo4o6T5P04PqgXd5EKVgf4v
-   vWEvz0BWi946XduW/it77hFEP01ltYrey9Y+MEPFxjXsVJ8leqiFhNzo0
-   uQdBDGyqj5AusSFDwEzO7hgLkJYGDtbB/l4TKpFHhsF2hiEvjJZ3FLiW9
-   g==;
-X-CSE-ConnectionGUID: 2BGfPzqJSEaSfjBteuC6ZQ==
-X-CSE-MsgGUID: zasSz+47ShiOettiTpBBeA==
-X-IronPort-AV: E=Sophos;i="6.29,106,1794873600"; 
-   d="scan'208";a="36967494"
-Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
-  by internal-pdx-out-010.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 10:14:00 +0000
-Received: from EX19MTAUWB001.ant.amazon.com [205.251.233.104:19298]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.8.157:2525] with esmtp (Farcaster)
- id 4faa37db-f6d2-47dc-9e27-cc9c5b39fe22; Wed, 16 Dec 2026 10:14:00 +0000 (UTC)
-X-Farcaster-Flow-ID: 4faa37db-f6d2-47dc-9e27-cc9c5b39fe22
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWB001.ant.amazon.com (10.250.64.248) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 16 Dec 2026 10:13:59 +0000
-Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
- EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 16 Dec 2026 10:13:55 +0000
-From: Alexander Graf <graf@amazon.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
-	<arnd@arndb.de>
-CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, Marek Szyprowski
-	<m.szyprowski@samsung.com>, Robin Murphy <robin.murphy@arm.com>,
-	<linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
-	<iommu@lists.linux.dev>, Paolo Bonzini <pbonzini@redhat.com>, "Stefano
- Garzarella" <sgarzare@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>,
-	Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand
-	<david@kernel.org>, Mike Rapoport <rppt@kernel.org>, <diapop@amazon.com>,
-	<mancio@amazon.com>, <mknaust@amazon.com>, <nh-open-source@amazon.com>,
-	<kvm@vger.kernel.org>, <virtualization@lists.linux.dev>, <linux-mm@kvack.org>
-Subject: [PATCH v2 31/40] nitro_enclaves: Map the doorbell window at probe
-Date: Wed, 16 Dec 2026 09:55:07 +0000
-Message-ID: <de2452d99f4ec8f95eaa1b2f810b9550e97ab8b0.1797067768.git.graf@amazon.com>
-X-Mailer: git-send-email 2.47.1
-In-Reply-To: <cover.1797062402.git.graf@amazon.com>
-References: <cover.1797062402.git.graf@amazon.com>
+	imf10.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=jiYreT2K;
+	spf=pass (imf10.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 26C084246F;
+	Wed, 16 Dec 2026 10:14:35 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4B5A1F01565;
+	Wed, 16 Dec 2026 10:14:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797416075;
+	bh=6oBcZn0+8/YB4vkV1T3rQkQnlfBrlxdzCcfpBqWTjfU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=jiYreT2KPWcKfjTPy2sheR2ruvQ9j0kUk+Wd8gJbpTj2xo8A4880HR1V4jKkfPKU7
+	 ctUr0bwzFTeC3/Si+knDp1zKvz9mfynKqQTZmP23L6pJWcPX4BlC/GS7bxwHyh1OmG
+	 fmVAv4olICvjqxPJ0R6lZjze0F9ZMP00pJgPCMkeLJGdt/QbHQyQZ45Qp6ZMj4yNta
+	 KWJsbVWxnJMvzBeqs00dQRDfRYZLxpEtW6FATafEBeOvPNAbQxYl0zAdRunScVSv1X
+	 VRPyRrc43kfGSN3OvUrZKu1+LN4cYycXloqg9q8AX4r5UWQJMmYUE8cU9GCfRSy6gu
+	 xqtx5KGIBARsg==
+Message-ID: <sashiko-outbox-272721@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3] lib/test_hmm: don't allocate device memory chunks
+ under mmap_lock
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Andrey Mokrushin" <a.mokrushin@ideco.ru>, "Andrew Morton" <akpm@linux-foundation.org>, "Jason
+ Gunthorpe" <jgg@ziepe.ca>, "Leon Romanovsky" <leon@kernel.org>
+Cc: "Alistair Popple" <apopple@nvidia.com>, linux-mm@kvack.org, lvc-project@linuxtesting.org
+In-Reply-To: <20261215101408.79581-1-a.mokrushin@ideco.ru>
+References: <20261215101408.79581-1-a.mokrushin@ideco.ru>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWC003.ant.amazon.com (10.13.139.252) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
-X-Stat-Signature: a54i1aba4guzf46ihrw5yuur6ay1u9ad
-X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+Date: Wed, 16 Dec 2026 10:14:34 +0000
+X-Stat-Signature: yaofrepqqpyagij9xuyuk5eio95agxrh
 X-Rspam-User:
-X-Rspamd-Queue-Id: 1A35240009
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1797416043-878094
-X-HE-Meta: U2FsdGVkX1+I9cyPmWhsjwMfxW1oS0AcLM06hn5uSs3WtwRSFpzgXImo+/yUqF4F5TvQ5cYmMWo/8uiJQ+iilyFekSDqR0nQsacWekdmjTdt5vPwn10OCPx6jt+oMGoAeAF4om1BfpGLEbYwkVOz5O0VPGNgxzcEpm1GhVPSZhzTFaih0/xvElGx3rKw1V1jTVH6C9syPTbXfcXpJ2/NEjR+pvkbZs7KnGCw41JmpfOXe2HmDYHk2GY6YbBfQKJhONXDBh+yy/RF6cnY5p+SbcpajE9x3DVUC4nkwzrjWnj4wdVJj9yyREYg5S78vBn6wuJ6m/o6p8rVP6dy70Eq9UqgLAqXA+auomBKHOvSObu0cK9EUWixmO9TgpxzUSlx/rcr8NWflgRppEnE6FYYDtYXlNBImp1POqsiHvm50ytvUVGjNqgMHM++B0I18U/uOAY7TcHnYg6euCvp0zRDPBB724qtBGux6dUcfP0Yk7rB4Ut5Lt8COKPt1CB9RTinjqNb6xDTSknQq7PgJ2wXbXnVo9gaHwWj9iknDBc5xVMVV06SSCAvd/RqB4dLPV3P/z0acWGu/kRfiN+BQhgUVE02cMtEXuwJoTHuhKy61dZ2xiK1TVU9M2h9cO/84kxGjcdOILAGarfw3CBIVj1HX1jelTDkzpG/Az2uDAhTFLG2zMYppfrSOo9UNZnxNVDdwahTN6/dKxyFJhivy5OfoDkV36p7FT5qrB6sCifVyyFYKCAALnGxzv5p8J8uaSxLK/GTO6oRgaK4ygW2x9I2LhnAclBKtroL36t4f8AHC4NHELkTmdM8gZMmLNSrJ3R8bVbKEmmnj0d6PZ3GEQ9XQ/azi3LNeMBSMMUTk5iaQ63yxFCugGpljdq2LMFWDub4aS4RFshFMb2A3MEMNcY4T0XXAXw3WFoXe0ZJuH/rpSsjuSQ1MumZXNd2ec5avPJdCGUHWThYp1pZ0OjRcbb
- 7fJeNV0d
- ulaMf736qTy8GyFICaojqh0OlaYTSlJYIMhRdfEfS5OKeA+xJdvZxUoJSVh3sLmeGXqckYh8l2r2IZB7mvHhLVXTMwBsOUvv2B4GzC2bcQVfX34nb89P/eU61k0uScNXeFJe6lqDANG+rEq08EX44JUCAD9lX5j3AMbvAKkdO0N9qUi2oQs19TM9lFkReD26Kq1wXlmN3eaLlESGJi83MibB2Ks8QssVXo3bZToMXzj5VxAB1znKaPhITWnjW+GmNclPblD1/JfdfKY6RTXzaHz8hhxQNvzvuHDvYq4slpt+GEoTy2/HznvkNpkdDO8BJnTaB7oORy8Ol2uG4Dnk+G8DwF9FvpNvgavuOLWfodmO9giy4KPqddwr3VOmveNVFQ1mqHC6p136iDrT2ivRr9jQ4ZXExCA9MO6oMOtif8LfE+yRy1jFnW53/Kc0UcNqys9j+p3DJ2WLRgRhDZYMprIdd6DXroACOqgrMmPAQIiV8QMV25ZFYzEMTAkILWbpAW05H4w3ZfJyVQbeVTsIiL82n6OHjIYUPWoEcA45AWeiGexN1C6vXKmja4vRCLoAnQgc30DCVavURg21ykRq9izI7NEHQoXofY4DBMwROhjLn4V8s69xOlTI9czwn7CtE4mMo2+DviBkHDEMD4KZBwutiEByWXxLrHA7+U4PeZQEu6O1g2htxKW18DFYi8/j9Wgg7JzGbq5qywICL03FpNpXLqIyQ9s5C3qJrYU/thNFG9DMRWlkcMiaWWILPpNctszIszh+6LN8Of+AnMt9td1Jyl5xY9AkOnvTiSJfak2fF7HjcnRj+MNEI4FLFuqEeNFNNWyr3pToa7rodRNHp6Hs3QZykOOWApZdlmTUfkzuAnRNdMr5W70a7eustg8O0oVQa9u3W34FzqjZfnqG+/VLpyU0lnFSnmj4gTKtsvfNQIIU=
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: EE29BC0010
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1797416075-703851
+X-HE-Meta: U2FsdGVkX1/9S4Dm2ie7DPssmW/eNn3iRdwlqg1OqUl5OstYxnEArCI8f4QmQtGUxaHTGaXLwTw7q+Ws+iqK2c1gcuXby9so2dePbLPVDXgod/dmI+z2h7j6hM/n8pLUPZ1eVpSJ7FWyfskQWyJk8Y6hk516iwwwqROnpN13ZG0ysTI2iFA65R1aFOVvt0UGrID8DdPaHu6YkVyfTAedsnPmTYxF5vXxYUuXqiBvZJ2lJEZgYpMhFTGRi+r0qMxZc1TjVWlL6XKPH9hWapK3Tr1frrhE8oD0+16YxNXvf5DRfs4/HjTMDj5fd0G9WVOsl28kfQbauqodjXz83bz0sKX3QNr9zYWb3m7uupVdoDonT8zQxnEQXeaG9mbKMoGBQElfa52mv/ZKi+TJq9NUIFlAH2frv+jYehJZNyfX9SS7B/rYnwaTtL5zgCVeLywzGQxViZKcllM2ZUGWJucdH15i6uxR7kJLwo7F4oe3Eosc/eGyE7g77OFgZMaUPWxxZ/mcWWeo0LXWwdd5TfJXsbnnFRgtCL/RN1sQ5r9SMujafoxYtY3bv9N4cr7vBBCghWWxuYhV5u2YngwqsPAVp/zDGG13HxWFhXRqiJpBvfEB6Qir5hgWnR+HLNgohQ5YG2IyW219m3TaiVnBBmc2fNNEstyL65mnD6t0tz0McjEUaDygBhX4Ocz+Z4j1iP7d5i8oAULYzL+NvSvKJMDNZxC99e66fu6TdmRKK695lc/1QwWtUC4HN7xBb/9AvkheTLpSQo6HCxxglVo03viXK96KMw4y/Z9Bj95IveZRYlDkRdgZSNXCd0VT3fyItVpiYfIILQbU28nrw2BUMVZI8q/HUV0PIjYA1JmuYWgGkT1W2FQjS5jU7XkU5u0dqnQRDblKgv29CJaISOzF3b0LBP9gYd5lar++sUkLCoujoAmoW39J5KqufALZuf5x5lCnT8HKGBpOXoJqkv//qxb
+ n/ME5YWt
+ vMcCG0cNq/IkwONuiIfvpEhSA95RU4KQExF52yEbqI7RYIgeuxHdvn/1NA4/C+BqrcWoHyiHoDl6Tp8Amd+gWuUzaNIeJwtufnQhTPuCSHzj67gM5ZxqPWWxhLKN5IuDE97UnrHQtySLVS5fk9ceYI6mZJgICqqsmQd3ee2L5jeIojUj7bm52cyy29EtSKquLN+UB6/P0zfA+SMWT+nV/S7SH73SF+v2x/Z8J8EWZenmdUBsMZ5XkY/bjC4f5ng0G93OmKOW2lNQQH/sh3cUMCOPZ4BJrqLBFZ8NIxSp+mKs1xcihB5XtbrDmyOe0WjdEjK6xgi9JFfwH1phS6KFeFen4hri3ShpTNmqp5LjBKD7v4xD/jEWv5vlea2wzAwREzseMGNX5vofh0bUaA0wATTrWLqOCawgIKKdZfLNgy2qs999M9ZgZLqdJmn+t1g/uI1UV75s4u83vtrsu2kXd2rrOu2O31Ry/AOUA1y2g1WF63HI9jxECFaU1p8YBsc6MB6O4xH8W4n7t7wwetifwq+LldKyOKRcpul8OrY6SyNFM/ksCMyHlirQTDOa34Ocj/1YEZxOXAy0BWBp7QFpoZ4+dOlvIl+3AFITIBeX5Mq+loPmq7BMm2YJQWQkHTjSRGyPnK3mtkQpLvwypsVB61mLgpa80r3N2hp0afpNFinvifYJTl0ybVEoSmaeb56z6jxVaN8ofFGoNENoOTW8fuNPYMqlWWqQ9qKz2OjVSj7YRxrNifVufRU2dSMVwG4OvTW+Rj8SZl05wQxM5A0okGcTi6zpZtltmiLU2fsTQo/vxP65Fno8rAclOkC3cic4RlSwnHQpJhizIWqyGNpOHrsGTkppzdysCWq8u
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -124,107 +96,185 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-In preparation to support notifying a sandbox virtqueue from the parent,
-map the doorbell window of the NE PCI device. The doorbell window is a
-second MMIO BAR of the device holding an array of two-byte doorbells; a
-write to the doorbell of a virtqueue tells the device that the queue has
-data waiting for the sandbox.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Low] lib/test_hmm: batch retry loses FAIL_ALLOC injection on base
+  pages
+- [Low] lib/test_hmm: unlocked dmirror->flags RMW and leak when
+  re-arming FAIL_ALLOC
+- [Low] lib/test_hmm: wasted backing page allocations on empty free list
+--
 
-A device that does not offer the window serves every enclave operation
-that does not involve a virtqueue, so keep the mapping optional and let
-probe carry on without it. Record the length of the window so that a
-doorbell offset can be bounded against it.
+commit 361527782d00eef7973bb43de8655ad960fa58ae
+Author: Andrey Mokrushin <a.mokrushin@ideco.ru>
 
-Signed-off-by: Alexander Graf <graf@amazon.com>
----
- drivers/virt/nitro_enclaves/ne_pci_dev.c | 17 +++++++++++++++++
- drivers/virt/nitro_enclaves/ne_pci_dev.h |  9 +++++++++
- 2 files changed, 26 insertions(+)
+lib/test_hmm: don't allocate device memory chunks under mmap_lock
 
-diff --git a/drivers/virt/nitro_enclaves/ne_pci_dev.c b/drivers/virt/nitro_enclaves/ne_pci_dev.c
-index 096be948cba08..8c70f7cdf35e3 100644
---- a/drivers/virt/nitro_enclaves/ne_pci_dev.c
-+++ b/drivers/virt/nitro_enclaves/ne_pci_dev.c
-@@ -2010,6 +2010,15 @@ static int ne_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
- 		goto release_pci_regions;
- 	}
- 
-+	/*
-+	 * A device without a doorbell window serves every enclave operation
-+	 * that does not involve a virtqueue, so carry on without one.
-+	 */
-+	ne_pci_dev->doorbell_base = pci_iomap(pdev, PCI_BAR_NE_DOORBELL, 0);
-+	if (ne_pci_dev->doorbell_base)
-+		ne_pci_dev->doorbell_len =
-+			pci_resource_len(pdev, PCI_BAR_NE_DOORBELL);
-+
- 	pci_set_drvdata(pdev, ne_pci_dev);
- 
- 	atomic_set(&ne_pci_dev->cmd_reply_avail, 0);
-@@ -2128,6 +2137,8 @@ static int ne_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
- 	ne_teardown_msix(pdev);
- iounmap_pci_bar:
- 	pci_set_drvdata(pdev, NULL);
-+	if (ne_pci_dev->doorbell_base)
-+		pci_iounmap(pdev, ne_pci_dev->doorbell_base);
- 	pci_iounmap(pdev, ne_pci_dev->iomem_base);
- release_pci_regions:
- 	pci_release_regions(pdev);
-@@ -2169,6 +2180,9 @@ static void ne_pci_remove(struct pci_dev *pdev)
- 
- 	pci_set_drvdata(pdev, NULL);
- 
-+	if (ne_pci_dev->doorbell_base)
-+		pci_iounmap(pdev, ne_pci_dev->doorbell_base);
-+
- 	pci_iounmap(pdev, ne_pci_dev->iomem_base);
- 
- 	pci_release_regions(pdev);
-@@ -2213,6 +2227,9 @@ static void ne_pci_shutdown(struct pci_dev *pdev)
- 
- 	pci_set_drvdata(pdev, NULL);
- 
-+	if (ne_pci_dev->doorbell_base)
-+		pci_iounmap(pdev, ne_pci_dev->doorbell_base);
-+
- 	pci_iounmap(pdev, ne_pci_dev->iomem_base);
- 
- 	pci_release_regions(pdev);
-diff --git a/drivers/virt/nitro_enclaves/ne_pci_dev.h b/drivers/virt/nitro_enclaves/ne_pci_dev.h
-index 3731772b51e6d..ed04f431976a7 100644
---- a/drivers/virt/nitro_enclaves/ne_pci_dev.h
-+++ b/drivers/virt/nitro_enclaves/ne_pci_dev.h
-@@ -33,6 +33,10 @@
-  * PCI_BAR_NE - Nitro Enclaves PCI device MMIO BAR.
-  */
- #define PCI_BAR_NE		(0x03)
-+/**
-+ * PCI_BAR_NE_DOORBELL - Nitro Enclaves PCI device virtqueue doorbell BAR.
-+ */
-+#define PCI_BAR_NE_DOORBELL	(0x04)
- 
- /**
-  * DOC: Device registers in the NE PCI device MMIO BAR
-@@ -726,6 +730,9 @@ struct ne_mux_binding {
-  *				could not be made, and the calls that take it
-  *				turn such a pointer down themselves, so it is
-  *				kept as it came.
-+ * @doorbell_base:		Virtqueue doorbell window of the PCI device, NULL
-+ *				on a device that does not offer one.
-+ * @doorbell_len:		Length of the virtqueue doorbell window.
-  * @enclaves_list:		List of the enclaves managed by the PCI device.
-  * @enclaves_list_mutex:	Mutex for accessing the list of enclaves.
-  * @event_wq:			Work queue for handling out-of-band events
-@@ -768,6 +775,8 @@ struct ne_pci_dev {
- 	bool			failed;
- 	wait_queue_head_t	cmd_reply_wait_q;
- 	struct dentry		*debugfs_dir;
-+	void __iomem		*doorbell_base;
-+	resource_size_t		doorbell_len;
- 	struct list_head	enclaves_list;
- 	struct mutex		enclaves_list_mutex;
- 	struct workqueue_struct	*event_wq;
--- 
-2.47.1
+This commit stops dmirror_devmem_alloc_page() from calling
+dmirror_allocate_chunk() while mmap_read_lock() is held.  Instead,
+dmirror_migrate_to_device() drops mmap_lock to add missing device memory
+chunks and retries the current range, falling back to splitting huge pages
+into base pages when no free huge pages are available.
 
+> diff --git a/lib/test_hmm.c b/lib/test_hmm.c
+> index 8ab6b3ea0e5f4..24d18d471c285 100644
+> --- a/lib/test_hmm.c
+> +++ b/lib/test_hmm.c
+
+[ ... ]
+
+> @@ -828,8 +850,8 @@ static struct page *dmirror_devmem_alloc_page(struct =
+dmirror *dmirror,
+>  		spin_unlock(&mdevice->lock);
+>  	} else {
+>  		spin_unlock(&mdevice->lock);
+> -		if (dmirror_allocate_chunk(mdevice, &dpage, is_large))
+> -			goto error;
+> +		*empty =3D true;
+> +		goto error;
+>  	}
+
+[Severity: Low]
+Can this churn the page allocator when the free list is empty?
+
+dmirror_devmem_alloc_page() allocates rpage with alloc_pages() before taking
+mdevice->lock, so an empty free_folios or free_pages list now discards rpage
+immediately.  On a MEMORY_DEVICE_PRIVATE device, this also wastes an
+HPAGE_PMD_ORDER allocation on the first THP migration.
+
+Because dmirror_migrate_alloc_and_copy() keeps iterating after setting
+*need_chunk, it repeats this alloc/lock/free cycle for every remaining entry
+in the PTRS_PER_PTE batch.
+
+Popping the device page under mdevice->lock before alloc_pages() (like
+dmirror_devmem_alloc_pages() does) and skipping calls once the matching
+*need_chunk bit is set would avoid this churn.
+
+[ ... ]
+
+> @@ -877,9 +976,22 @@ static void dmirror_migrate_alloc_and_copy(struct mi=
+grate_vma *args,
+> =20
+>  		if (dmirror->flags & HMM_DMIRROR_FLAG_FAIL_ALLOC) {
+>  			dmirror->flags &=3D ~HMM_DMIRROR_FLAG_FAIL_ALLOC;
+> +			fail_alloc =3D true;
+>  			dpage =3D NULL;
+> -		} else
+> -			dpage =3D dmirror_devmem_alloc_page(dmirror, is_large);
+> +		} else if (is_large && no_large) {
+> +			dpage =3D NULL;
+> +		} else {
+> +			bool empty =3D false;
+> +
+> +			dpage =3D dmirror_devmem_alloc_page(dmirror, is_large,
+> +							  &empty);
+> +			if (empty) {
+> +				/* Retried after a new chunk is allocated */
+> +				*need_chunk |=3D is_large ? DMIRROR_NEED_FOLIOS :
+> +							  DMIRROR_NEED_PAGES;
+> +				goto next;
+> +			}
+> +		}
+> =20
+>  		if (!dpage) {
+>  			struct folio *folio;
+> @@ -897,9 +1009,24 @@ static void dmirror_migrate_alloc_and_copy(struct m=
+igrate_vma *args,
+>  				nr =3D folio_nr_pages(folio);
+>  			}
+> =20
+> -			for (i =3D 0; i < nr && addr < args->end; i++) {
+> -				dpage =3D dmirror_devmem_alloc_page(dmirror, false);
+> +			nr =3D min(nr, (args->end - addr) >> PAGE_SHIFT);
+> +			dpage =3D dmirror_devmem_alloc_pages(dmirror, nr);
+> +			if (IS_ERR_OR_NULL(dpage)) {
+> +				/* Retried after a new chunk is allocated */
+> +				if (!dpage) {
+> +					*need_chunk |=3D DMIRROR_NEED_PAGES;
+> +					/* Fail the huge page again on the retry */
+> +					if (fail_alloc)
+> +						*rearm_fail_alloc =3D true;
+> +				}
+> +				goto next;
+> +			}
+
+[Severity: Low]
+Will a batch retry silently undo HMM_DMIRROR_FLAG_FAIL_ALLOC on a base page?
+
+When HMM_DMIRROR_FLAG_FAIL_ALLOC triggers on a non-large page, the flag is
+cleared and the !is_large check skips migration without setting
+*rearm_fail_alloc.  If a later entry in the same PTRS_PER_PTE batch runs out
+of free pages, dmirror_migrate_to_device() rewinds next =3D addr and retrie=
+s.
+
+On the retry, that earlier base page is still in system memory and gets
+migrated instead of failing.  Recording the first address that hit an empty
+free list and retrying from there would avoid revisiting earlier skipped
+pages.
+
+[ ... ]
+
+> @@ -1350,10 +1481,32 @@ static int dmirror_migrate_to_device(struct dmirr=
+or *dmirror,
+>  			goto out;
+> =20
+>  		pr_debug("Migrating from sys mem to device mem\n");
+> -		dmirror_migrate_alloc_and_copy(&args, dmirror);
+> +		need_chunk =3D 0;
+> +		rearm_fail_alloc =3D false;
+> +		dmirror_migrate_alloc_and_copy(&args, dmirror, no_large,
+> +					       &need_chunk, &rearm_fail_alloc);
+>  		migrate_vma_pages(&args);
+>  		dmirror_migrate_finalize_and_map(&args, dmirror);
+>  		migrate_vma_finalize(&args);
+> +
+> +		/*
+> +		 * Out of free device pages: allocate a chunk without holding
+> +		 * mmap_lock and retry the rest of this range.
+> +		 */
+> +		if (need_chunk) {
+> +			bool retry;
+> +
+> +			mmap_read_unlock(mm);
+> +			retry =3D dmirror_add_chunks(dmirror->mdevice, need_chunk,
+> +						   &no_large);
+> +			mmap_read_lock(mm);
+> +			if (retry) {
+> +				next =3D addr;
+> +				if (rearm_fail_alloc)
+> +					dmirror->flags |=3D
+> +						HMM_DMIRROR_FLAG_FAIL_ALLOC;
+> +			}
+> +		}
+>  	}
+
+[Severity: Low]
+Does writing back to dmirror->flags here introduce a data race and a flag
+leak?
+
+dmirror->flags is a plain __u64 with no single lock covering all accesses.
+Re-arming HMM_DMIRROR_FLAG_FAIL_ALLOC after sleeping in dmirror_add_chunks()
+races with an unlocked HMM_DMIRROR_FLAGS ioctl:
+
+CPU0                                 CPU1
+dmirror_migrate_to_device()
+  mmap_read_unlock(mm)
+  dmirror_add_chunks()
+                                     dmirror_fops_unlocked_ioctl()
+                                       dmirror->flags =3D 0;
+  mmap_read_lock(mm)
+  dmirror->flags |=3D ...              <-- data race, resurrects flag
+
+A concurrent dmirror_devmem_fault() or dmirror_migrate_to_system() (neither
+takes migration_lock) can also steal the re-armed flag before the retry run=
+s.
+In addition, if the VMA is unmapped while mmap_lock is dropped and the retry
+exits at vma_lookup(), the flag leaks into a later operation.
+
+Passing a local bool into dmirror_migrate_alloc_and_copy() (like no_large)
+would avoid writing back to shared dmirror->flags.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215101408.7958=
+1-1-a.mokrushin@ideco.ru?part=3D1
 
