@@ -1,93 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5A0FC606A32C
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 03:55:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D554F606A326
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 04:00:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EdMNr5wt
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XefKiE24
 Received: by kanga.kvack.org (Postfix)
-	id AEC3F6B00EF; Tue, 15 Dec 2026 22:55:30 -0500 (EST)
+	id 9DDF26B05B2; Tue, 15 Dec 2026 23:00:38 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A94EE6B05B1; Tue, 15 Dec 2026 22:55:30 -0500 (EST)
+	id 98F1F6B05B3; Tue, 15 Dec 2026 23:00:38 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 983AE6B05B2; Tue, 15 Dec 2026 22:55:30 -0500 (EST)
+	id 8A4126B05B4; Tue, 15 Dec 2026 23:00:38 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 6C2B96B00EF
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 22:55:30 -0500 (EST)
-Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id E1951140890
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 03:55:29 +0000 (UTC)
-X-FDA: 85548481578.17.7242A94
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf01.hostedemail.com (Postfix) with ESMTP id 41A754000A
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 03:55:28 +0000 (UTC)
-Authentication-Results: imf01.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=EdMNr5wt;
-	spf=pass (imf01.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 4FE156B05B2
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 23:00:38 -0500 (EST)
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id ACF0BC08B1
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 04:00:37 +0000 (UTC)
+X-FDA: 85548494514.07.7C2D1DB
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf03.hostedemail.com (Postfix) with ESMTP id E04E720016
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 04:00:35 +0000 (UTC)
+Authentication-Results: imf03.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=XefKiE24;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf03.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797393328;
-	b=6ClEa7C57Sq6BEwrtX6nhq7A+PmkkeEeYIzz4HkqAw/+KB/39spr9QUu8inAs71RokuLF9
-	4yQqBe21nxFVv5jtDrIwGgdGMFJS4vXvMr89Uz/gS2WvpnKEh0U6pfD3iYLUWfM5Fh+MJO
-	wjSdWzErjB52EojPeuBldHVJ0ywtbYw=
+	t=1797393636;
+	b=QUKCA/Ed/Hq2m9ODxejGBDHMlybKQivn8tHZfGzI6XQztWaS65WZ66jSGlcqfk7YvPfAWI
+	emqU/8OAfFc2rU/7RMs7x8RMYo170/RRcPjjtHu9MoQcpqRRYVr2TXIgrVOLj4T836LAv+
+	4R4WH/TDG6MfZdRm6lqWcM/ZVdlD0Aw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797393328;
+	s=arc-20220608; t=1797393636;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=NVzkKsJ2mOnD7YVTV6XzOp6gR2aildVkNpkj+0CBPTE=;
-	b=Uj/c2nJCG76GopG6ccRzFeOtH/lZO1gDgcbDhkZNZIXVrcQH5vXL19p5oxqnG9Nq+lkZZH
-	OxP27130ZisNREQww4z9yAgOOvC2pLALTSidmA30+OBY74nv5lO1CHyPwIfND3Rk4lhgvP
-	pToUMjLI92pXcBoOyOfL+sSkKJOs4iw=
+	bh=OLlmXObTzfkxKG6xcFnI/lHOyXDJD3KQPCnqip/Z0wI=;
+	b=ZTHvloeKaf71QNVDppePQTsyDC+Ym+bCdkN8pTfz7K1zlHbLECawx+cqbG00MxLcglbFkA
+	vwerBVNC7nqrv4m3RFcg5EMDUBuUbjl4oifxLm8d+YyNRKhNsGafwg4LNk14IpMXcfxa8x
+	QUYgFrYg/e1uZCM54pCtlcsQMSbDHw4=
 ARC-Authentication-Results: i=1;
-	imf01.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=EdMNr5wt;
-	spf=pass (imf01.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf03.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=XefKiE24;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf03.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id D055761EDA;
-	Wed, 16 Dec 2026 03:55:26 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 316FA1F00936;
-	Wed, 16 Dec 2026 03:55:25 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id C19EF43439;
+	Wed, 16 Dec 2026 04:00:34 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E3C61F00936;
+	Wed, 16 Dec 2026 04:00:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797393326;
-	bh=NVzkKsJ2mOnD7YVTV6XzOp6gR2aildVkNpkj+0CBPTE=;
+	s=k20260515; t=1797393634;
+	bh=OLlmXObTzfkxKG6xcFnI/lHOyXDJD3KQPCnqip/Z0wI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=EdMNr5wt1nrHSwk+j9G7MgXSbvjuTRnOzlzLZq/Qw16Ofcc376PBO0M77IU5eaY5H
-	 0apq/0pWJXyPCenznozrRB3qRy78WJL6HKXdGdhk3KeeJnrgn7jZHu81dsxoDTg5eD
-	 NS0pXgYFsnOpdunu9HnzcwPiKY92Ne9UfS3UOLwWXMGKajNO3mHCXWUKK/RFkb2cir
-	 h7JLzhgX2hhv1Fe5qQVRHy8/LSYW55qnzSEDCvhIMDYpewOF26EwQxgNjkxAfo492N
-	 w0FoDupANhGyQtGb0uVTPlg4vZAs+QdyAJomirlcy64d08UqVro4uMi32N4vU/wefk
-	 ceF0U0J86jEcg==
-Message-ID: <sashiko-outbox-272020@kernel.org>
+	b=XefKiE24FzGVTm9uGt8D0dDqmsUJNy2DqCu4efm1PGWR/SL3X6moQvIjGDThzpaoK
+	 FAliLPYIowJlnLJUjpT+Cp82K0PmOlYWbDPkuAgPMp+P/R/M2o913w1/bml0FlCJyx
+	 OuMf/2nk1O4PRJ6QHA82jJpA7dRRC2OVCI5a1igmOIH7Np1VVLLrPLInrdnxgNHqvQ
+	 p+qJE3amtU6neBRa0F6F6K69IXBBl3/E7Cx6uId/xUqfVj+UJ0DKz7OkrfjJtI8c7u
+	 7yrUYbFx4/YJ9SSNAfj9A4xefeAxqxQ2EPR+w5hlOmhbVO1SA9SKJoegTGxjfsRld0
+	 cNTwbLtTnCfag==
+Message-ID: <sashiko-outbox-272025@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next v2 4/4] selftests/bpf: Test uprobes and fork()
- with busy mmap_lock
+Subject: Re: [PATCH bpf-next v2 3/4] uprobes: Replace dup_mmap_sem with
+ per-file synchronization
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?SlAgS29icnluIChDcm93ZFN0cmlrZSk=?= <jp.kobryn@linux.dev>, bpf@vger.kernel.org, ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, oleg@redhat.com, peterz@infradead.org, ljs@kernel.org, jannh@google.com
 Cc: alexei.starovoitov@gmail.com, eddyz87@gmail.com, memxor@gmail.com, mhiramat@kernel.org, jolsa@kernel.org, akpm@linux-foundation.org, liam@infradead.org, surenb@google.com, david@kernel.org, vbabka@kernel.org, hughd@google.com, kees@kernel.org, mingo@redhat.com, tglx@kernel.org, x86@kernel.org, gourry@gourry.net, martin.kelly@crowdstrike.com, andrey.grodzovsky@crowdstrike.com, linux-open-source@crowdstrike.com, linux-trace-kernel@vger.kernel.org, linux-mm@kvack.org, linux-perf-users@vger.kernel.org
-In-Reply-To: <20261216034126.786115-5-jp.kobryn@linux.dev>
+In-Reply-To: <20261216034126.786115-4-jp.kobryn@linux.dev>
 References: <20261216034126.786115-1-jp.kobryn@linux.dev>
- <20261216034126.786115-5-jp.kobryn@linux.dev>
+ <20261216034126.786115-4-jp.kobryn@linux.dev>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 03:55:23 +0000
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 41A754000A
+Date: Wed, 16 Dec 2026 04:00:31 +0000
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Stat-Signature: zacdmrpu3xtbzn7u1z667wmi3dyyj1ce
+X-Rspamd-Queue-Id: E04E720016
+X-Stat-Signature: bodwko4j95nqamnmky8sm5u3ykjw8b7r
 X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797393328-449098
-X-HE-Meta: U2FsdGVkX18ohC1DsCcqTSdgjY7k7JVe+nqEXkDmRy5beV29ekhJhQSeQYj13y/kLE8zwajCUopaJVFL41qkLzWXFkxzOVjNRQTLpa2l4b5qTLBMvKT2jTBI5s8HoPzIPBiD5lPA8CQ/WYsbAj2kHMDJbmxRTV8cIQkxktjLt1ncrUeTw2AT7e0QVUF8B9fEtL+8PPKVTu4g6Vokw8S0P5Wy8QoNLdaLLEazZdS49pKX57SGmquU4hj7360J9jImzI8mByfHx67HQe7sWLnUUxMm4e/u1b9sbz1JkikcxutfwKyie1BvdDFZO4f5jYofnipmo5Iqs+EXwCFTID6V1ZP0ZG5/7XQ2+gBwRrChS+iuewrQGGqN6UnCIaHk6/PTrECNbfAGmoU34HRKelKyLrG9ReIpMpobMMxA7AbUpS/VBJmOtwDXt7ja7gqFsTgtkj5O3ZADSBMGUiy9aVIUA26IyboEEwqBq5TiaXDPW0JAp3RYrlfmJXYcsU0rEK4xwBv4M2LdxRJc+MbXGHzYhDMuDmRNoJEHzjw7F6uIGBx0S3OM8Hqjf2XqduuZ9PKl3PJcHKTno4+f/KEqtnGEBv6bvALwC6CsFoYtm3/0OJwP8tTk9uiapy9Ly2G8d5zFKno4DIJ1uBfSWzeeKd8+8MQKTBnusUPdScx9pqYQRaLEMtx8HthgVC1XaSlWXAtUqV+6sdAKvIoEOydYWCk88w+X+olyaawVWxNlc6cIUYawqOq4fXKoFB6MYd+h90htUZM5KqFFeGs+iT3ajGDWMPyUIK5PUkwlUlDU03MFlqZw6XGWkMBB4DxmbaZvC2/jhSujxsp7Yn/fq4cOCg/tlUOHPxT5WO8F2AxaxhU3uctATFjUDhtbOf9XRdWsWXMJxfClPkRFGmrI7Uy2IurSc/xkcvdIqHNK71Twb/0IuaJua7f5D+SoGbJNjV4nlLHyE06aFeWg4XK/QdtrV10
- ghvdbjhj
- haCYhJVNwp8YklcpYZGTlT7YEO6Seno7XYNvJz3xCddfVh9mPr5tAakPSwpH4P9V1OIY24A7AlR+gJCRHg6XFmLlqE4ynTcG1yrFxCLFu0HFPpf5WyR2Rdp2lka0SmJcxbabWiHAVMubf0ZqKgU3tXHBl5Xc93lCeT/OmUa16I24GbOrzbcmQRADhWpP763RWptC/5pb9D1IoRrSGwXRyHJRHotl/KarA8KOPOU0gQUoGSbGL1Vqyq6HOP6+k92mz8u1S7ydiPwi08osB114xayIkkXsyyYuilt0V1qZ2RKVCYrNBfekbd5ccy53+IWZD2rv4j3k1o4CC34R9SJiwzE183j+PXynMr2rfs1pgtmOETxWaToxwezIAoY33NAaGVBX2YNkkoVEpn6kyk00au2ZFXzfZv/zb9C01rMEjVTv9/pbdSdYfnl+P5+uFQOWZBSVC9sIM9eazOhgkUwp9fnJwjJZ7Q4cpOaYwMamW+GxaRxqQzSWghcH8nKQGVKA7sm37pSIJTEsqO1JI8mKVQl6FIzMWOLECLTPpLtC8R7XZfo32IIU3iZo84hN9HxMdgT5ti71BGpyVI9s0k7mI80j5CdhI7w36/btShQYk9HOzeLrLccG64RFQglI9q0f3xRwsNlYMxK6Y7pthHZZfylBrXT3fvHtF9V/GuqeAzYSCfIjSBUliiYD3HNHDYP6/9UyZFyPOTYZ5qU2kNDQtPTVe9ofQnvz0lwqEwiqF84QBf2aObyIe6Kv1Cd3yFnuDLrj5DrHiWrxPkbPFbN8gMDrO7XBUzKR2QH/MGtYPlHuFjH1n9MOGurWFKo7BWvY1JMrl6PjeqkSipcOijU0/70KfAwTz5fJ0tXOV+blbp/kV8IBZljYHKDM5RtAcYAkVhX+1+YsXX0eeyRuF1xdjh+d5nNN5CQV/LRMtpVB+LrRRLEo38JmsLyjA1Q==
+X-HE-Tag: 1797393635-96554
+X-HE-Meta: U2FsdGVkX19l9L/p2lmgjChtF9iAVKk4c1K+9V30YxgB4Co45oq16a5WCvPD8WfNYrEav9eJ+sv1REoNknsYzqbFbBZB5HvObASD5selxCMXr8w89iXO60F37QX2ZjIA4PixLXyyBSZqyPg1tfqcU/3Fjo5BWC5AcCuNkb5Mq6Rn5MuJldyMbqyMxVrURTeJ0UzsckkGptvzRvKbamRZr9Qci9nfz3I5WsbaKUUb3sSgloaAg1j52ayH5PgOXIfWsNcEB48KzHh1oNgQy654Jn09iN+SKO0DKr5LALzZW6kzjN1OacXiGeHC7yCIiMZivbu58SyC4ZKJk4F5YfZdmivND3xKx3UDKHheRDsFbO1UQPTl8PGduyiswaEHPJ/Bqx/c8g9g3jI0bwvy3r31AjNBmKH9CyMvzWP1A7cYYiA7dh5e9g2jiN77V8/7e8+Zfmi1DrWVnb3S7UkMGc0OVtAg03r2Ztl0KsG5Wj4qOfxXHccLmvp5/m1EyBZbZTihxGCxm6Z7DXy6igjbTYjnX4PjlRvgupdIKESm0J8rFo4L6tph23EgJ8mZUvG7am6MCAjAEBmForjjhzjDcvqRjur1C4qEHHbKrR7BYWQ0XMX91Ejpj8yuAj6fj6EtJOtw0KUojKSHN/5aEMmXUOsLZfBXfNYn8kzxRuyspTeAQv0hq49hrQH04aGlngo8WtmErpjScrAZwrucM+Fbg8KVzMoEnTKtLml0HocGpDw+WcEw+SfsKf4uTuPScyRRQ8v/CNdZRp/Ip0X7aEvTh79vAWgyzDs+j8w560tbGFWpppGLccR0LIPgXoydjoUvzwIG8t37S4JHJ1UvNIrdbyY6DtFouhw3U34QbmfoT4+uCAb1icjTcpxoeYTzJR6Bw5mlsH7TS2jt6SBJnMtfNpHrbIy2Fdtfbp25l/hmWlBq58oNawGzgKpM1/4M/CMvn/lEakZxhL5J/BYKW+pWUnv
+ bdzkFHjE
+ am5byoJFVkUvSEvYrC7VzjNmqv8QUz5i63p2cG0IpA+U5BA9DXtdDwBlH/4Dk8kDIun5RAYmkQFsyUtC8aMDapQazDNoYzs97G6Dw5vsSf8VEmaD6Mimtv7MtouBHZcqOhfef8ipjT1PwiA+YMU1/0wa5XCNtCzZYzPNpqP0YG6AnEyiOPDZIPtxRnvYvgj6kzceoHsDUwsCJlC7OZ7tkQ0shePVxuAs1ENUkihuSmncyYY/Imkdaj882rB137QkJ/qeP/T1IuvtIVytufZ1T2pEfbXI2SMKB+by1lXapSOR5se5abynEpNuDimPkyi3wCftDmRtaCB0dsyWaQZ+pUYFjly70xIGPbmRh5x0oSyuVL+72W2MsgRH4iNTyVVV2VRh51D5roo/IF50HPAvi2SlPPzWldyKouLXed0AY5Bc5ksh8vFLFWxMtdb9V7pw5iz2FASoikvPiBlI81uu7YfZ2T0KIFDWvhuMl7rholR31TbK15DR59si1oeQ2IFUkjrZrOkY5CzSVQEQbjLSXInN/JR8bgD9pLaWb+bGwkBdexSLwOAfEW0Vv+uR+n6dsEb7LFPFiwYcFmsmxOKKW483lwPokg66BEemprnvn26YUzehsuphzOKqUbbNOmzU6oZQJt+/GPjrSsytKeN6+J4d2oc5OSTRuMVTiNBjYHUGKEAqr4OPx04D8pPTvxmAA1UgTGdUUwMxuVJacapwEKtJoTk/k5RbqIyZajbBt+o3uq2LCiZcHgru6sSegjvCoSAjpDITzxU3OPGuL2pCrtaLkZGYxd50DhiCHRv0CkE3KG/SfQGVzoPv/f9YUAgFLIzik0J/aEm1Yfl0q+4TgIZAyHNRobLnizSnLCxlI6yohB3Tsvlqa8yOAwsj3f/rh7CzF63FcAVZ0w4QnA05cfvEc8Q==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,236 +96,259 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 10 potential
+Thank you for your contribution! Sashiko AI review found 7 potential
 issues to consider:
-- [Medium] selftests/bpf: detacher stall and fork deadlock in
-  test_fork_inherit()
-- [Medium] selftests/bpf: missing MADV_DONTNEED skews hold_ns in
-  hold_mmap_lock()
-- [Low] bpf: multi-line comment style violation in test_fork_inherit()
-- [Low] selftests/bpf: 32-bit AREA_MAX and size overflow in
-  hold_mmap_lock()
-- [Low] selftests/bpf: unadjusted insn read in start_busy_process() and
-  child()
-- [Low] selftests/bpf: unchecked division by zero in hold_mmap_lock()
-- [Low] selftests/bpf: ignored MADV_POPULATE_READ error in
-  hold_mmap_lock()
-- [Low] selftests/bpf: error paths set sh->ready bypassing
-  start_busy_process() check
-- [Low] selftests/bpf: uninitialized status read in test_fork_inherit()
-- [Low] selftests/bpf: TOCTOU race in wait_for_hold() between in_hold
-  and hold_seq
+- [High] uprobes: unguarded remove_breakpoint() in
+  uprobe_flush_pending_mm()
+- [High] uprobes: unaccounted GFP_KERNEL fixup amplification in
+  dup_mmap()
+- [Medium] uprobes: O(M) COW breaks for active probes in
+  uprobe_flush_pending_mm()
+- [Medium] uprobes: 13-bucket mutex contention in dup_mmap() via
+  uprobe_queue_fixup()
+- [Low] uprobes: bitwise OR of negative errnos in
+  register_for_each_vma()
+- [Low] uprobes: packed uprobes_fork_deferred in __read_mostly causes
+  false sharing
+- [Low] fork: dead if (!err) branch left in dup_mm() error path
 --
 
-commit 12190e62c629386c790dd35be733eb9b270de961
-Author: Alexei Starovoitov <ast@kernel.org>
+commit 3d961b2087af6c834d2768fa2e734a774962a0fb
+Author: JP Kobryn (CrowdStrike) <jp.kobryn@linux.dev>
 
-selftests/bpf: Test uprobes and fork() with busy mmap_lock
+uprobes: Replace dup_mmap_sem with per-file synchronization
 
-This commit adds a serial BPF selftest exercising uprobe attach, detach,
-and fork() behavior while a process holds its mmap_lock busy with
-MADV_POPULATE_READ.
+This commit removes the global dup_mmap_sem rwsem and replaces it with a
+per-mapping counter table and per-mm deferred fixup list to synchronize
+uprobe registration/unregistration with fork().
 
-> diff --git a/tools/testing/selftests/bpf/prog_tests/uprobe_busy_mm.c b/to=
-ols/testing/selftests/bpf/prog_tests/uprobe_busy_mm.c
-> new file mode 100644
-> index 0000000000000..b82f80d17e99a
-> --- /dev/null
-> +++ b/tools/testing/selftests/bpf/prog_tests/uprobe_busy_mm.c
-> @@ -0,0 +1,575 @@
+> diff --git a/kernel/events/uprobes.c b/kernel/events/uprobes.c
+> index c47b1ee266d51..0cfc65242e1a4 100644
+> --- a/kernel/events/uprobes.c
+> +++ b/kernel/events/uprobes.c
+> @@ -51,7 +50,21 @@ static seqcount_rwlock_t uprobes_seqcount =3D SEQCNT_R=
+WLOCK_ZERO(uprobes_seqcount,
+>  static struct mutex uprobes_mmap_mutex[UPROBES_HASH_SZ];
+>  #define uprobes_mmap_hash(v)	(&uprobes_mmap_mutex[((unsigned long)(v)) %=
+ UPROBES_HASH_SZ])
+> =20
+> -DEFINE_STATIC_PERCPU_RWSEM(dup_mmap_sem);
+> +atomic_t uprobes_fork_deferred[1 << UPROBES_FORK_DEFERRED_BITS] __read_m=
+ostly;
+
+[Severity: Low]
+Should uprobes_fork_deferred be kept out of __read_mostly and cacheline
+aligned?
+
+Putting 256 mutable 4-byte counters in __read_mostly without alignment
+shares boundary cachelines with unrelated read-mostly globals and packs
+16 buckets per 64-byte line.  During a uprobe toggle, atomic_inc() and
+atomic_dec() bounce those cachelines against concurrent fork() callers
+checking uprobes_fork_deferred_check() inside i_mmap_lock_write().
 
 [ ... ]
 
-> +#define AREA_MAX	(64UL << 30)
-> +#define AREA_MIN	(64UL << 20)
-
-[Severity: Low]
-Will AREA_MAX overflow to 0 on 32-bit architectures?  64UL << 30 wraps
-modulo 2^32 when unsigned long is 32 bits, causing mmap() in
-hold_mmap_lock() to fail with EINVAL and breaking the four subtests that
-call start_busy_process().
-
-In hold_mmap_lock(), size *=3D sh->hold_ms * 1000000ULL / t + 1 can also
-wrap 32-bit size_t before the size > AREA_MAX clamp.
-
-[ ... ]
-
-> +	t =3D now_ns();
-> +	if (madvise(area, size, MADV_POPULATE_READ))
-> +		goto err;
-> +	t =3D now_ns() - t;
-> +	size *=3D sh->hold_ms * 1000000ULL / t + 1;
-> +	if (size > AREA_MAX)
-> +		size =3D AREA_MAX;
-
-[Severity: Low]
-Can this divide by zero if CLOCK_MONOTONIC does not advance during the
-calibration madvise()?  On a coarse clocksource or large page-size system
-where t evaluates to 0, this raises SIGFPE and kills busy_process before
-initialization finishes.
-
+> +/* Queue the fixup in the associated mm-specific uprobes_state. */
+> +static int __queue_uprobe_fixup(struct uprobe *uprobe,
+> +		struct vm_area_struct *vma, unsigned long vaddr)
+> +{
+> +	struct uprobe_fixup *fixup;
 > +
-> +	while (!LOAD(sh->stop)) {
-> +		STORE(sh->in_hold, 1);
-> +		t =3D now_ns();
-> +		madvise(area, size, MADV_POPULATE_READ);
+> +	mmap_assert_write_locked(vma->vm_mm);
+> +
+> +	fixup =3D kmalloc_obj(*fixup);
+> +	if (!fixup)
+> +		return -ENOMEM;
+> +
+> +	fixup->uprobe =3D get_uprobe(uprobe);
+> +	fixup->file =3D get_file(vma->vm_file);
+> +	fixup->vaddr =3D vaddr;
+> +	list_add_tail(&fixup->list,
+> +		&vma->vm_mm->uprobes_state.pending_fixups);
+> +
+> +	return 0;
+> +}
+
+[Severity: High]
+Can an unprivileged user pin gigabytes of unaccounted kernel memory here
+during fork()?
+
+kmalloc_obj(*fixup) uses GFP_KERNEL instead of GFP_KERNEL_ACCOUNT, so
+these allocations are not charged to the forking task's memory cgroup.
+If a shared library has many uprobes attached and a toggle is in flight,
+a task mapping that file up to vm.max_map_count times allocates one
+uprobe_fixup per (VMA, uprobe) pair in dup_mmap() -> uprobe_queue_fixup()
+with no deduplication and no fatal_signal_pending() check, holding all of
+them until uprobe_flush_pending_mm() runs.
+
+With 65,530 VMAs and 1,000 uprobes, a single fork() pins around 4 GB of
+unaccounted slab memory, bypassing cgroup limits and risking host OOM.
+
+[ ... ]
+
+> @@ -1312,7 +1363,9 @@ register_for_each_vma(struct uprobe *uprobe, struct=
+ uprobe_consumer *new)
+>  		    vaddr_to_offset(vma, info->vaddr) !=3D uprobe->offset)
+>  			goto unlock;
+> =20
+> -		if (is_register) {
+> +		if (mm->uprobes_state.in_fork) {
+> +			err |=3D __queue_uprobe_fixup(uprobe, vma, info->vaddr);
+> +		} else if (is_register) {
 
 [Severity: Low]
-Should this check the return value of madvise(area, size,
-MADV_POPULATE_READ)?  After size is scaled up to 64 GiB, page-table
-allocation on a memory-constrained system can fail with ENOMEM, which is
-silently ignored here while publishing a truncated sh->hold_ns and
-sh->ready =3D 1 instead of recording an error in sh->errors.
+Can bitwise-ORing __queue_uprobe_fixup()'s return value into err corrupt
+the errno returned by register_for_each_vma()?
 
-> +		/* before anything that can fault and wait for fork() */
-> +		INC(sh->hold_seq);
-> +		STORE(sh->hold_ns, now_ns() - t);
-> +		STORE(sh->in_hold, 0);
-> +		madvise(area, size, MADV_DONTNEED);
-> +		STORE(sh->ready, 1);
-> +	}
+When is_register is false, the loop does not stop on the first error, so
+an -ENOMEM here ORed with an earlier failure such as -EFAULT produces an
+unrelated errno (-ECHILD) that propagates out of uprobe_apply().
+Preserving the first error instead of using |=3D avoids this.
+
+[ ... ]
+
+> +int uprobe_queue_fixup(struct vm_area_struct *vma)
+> +{
+> +	struct list_head candidate_uprobes;
+> +	struct uprobe *uprobe, *u;
+> +	struct inode *inode;
+> +	int ret =3D 0;
+> +
+> +	if (!valid_vma(vma, false))
+> +		return 0;
+> +
+> +	inode =3D file_inode(vma->vm_file);
+> +	if (!inode)
+> +		return 0;
+> +
+> +	mutex_lock(uprobes_mmap_hash(inode));
+> +	build_probe_list(inode, vma, vma->vm_start, vma->vm_end, &candidate_upr=
+obes);
 
 [Severity: Medium]
-Does leaving [area, area + AREA_MIN) populated after calibration skew the
-first sh->hold_ns measurement?
+Can acquiring uprobes_mmap_hash(inode) here stall fork() and the parent's
+mmap_lock behind unrelated uprobe_mmap() calls?
 
-Without an madvise(area, AREA_MIN, MADV_DONTNEED) before the while loop,
-the first iteration runs MADV_POPULATE_READ over already-mapped zero
-pages when size stays at AREA_MIN (for example on slow or debug kernels),
-completing in microseconds and publishing that tiny sh->hold_ns with
-sh->ready =3D 1.  test_fork_not_blocked() and test_attach_not_blocked()
-then sleep for sh->hold_ns / 2000 or / 4000, allowing silent false
-passes.
+dup_mmap() calls uprobe_queue_fixup() while holding both oldmm->mmap_lock
+and mm->mmap_lock for write, even on a 1-in-256 hash collision for a file
+with no uprobes attached.  uprobes_mmap_mutex[] has only 13 buckets, and
+uprobe_mmap() holds the same bucket mutex across install_breakpoint()
+disk I/O and get_user_pages_remote().
 
-[ ... ]
-
-> +	attached =3D LOAD(sh->attached);
-> +	bp =3D memcmp((void *)uprobe_busy_mm_func, sh->insn, sizeof(sh->insn));
-
-[Severity: Low]
-Will memcmp() at (void *)uprobe_busy_mm_func miss the breakpoint on
-PPC64 ELFv2?  get_uprobe_offset() skips an 8-byte global entry prologue
-when present, so start_busy_process() and child() snapshot and compare
-offset +0 while the kernel installs the breakpoint at +8, causing
-fork_multi and fork_perf to fail.
-
-In addition, reading 4 bytes at uprobe_busy_mm_func reads past a 1-byte
-ret (x86_64) or 2-byte c.ret (RISC-V) into adjacent .text bytes.
+While register_for_each_vma() is stalled on another process's busy
+mmap_lock, uprobes_fork_deferred stays non-zero, so concurrent forks can
+block on that mutex while holding oldmm->mmap_lock for write.
 
 [ ... ]
 
-> +	while (!LOAD(sh->ready) && !busy_process_failed(pid) && now_ns() - t < =
-TIMEOUT_NS)
-> +		usleep(1000);
-> +	if (!ASSERT_TRUE(LOAD(sh->ready), "busy_process_ready")) {
-> +		kill(pid, SIGKILL);
-> +		waitpid(pid, NULL, 0);
-> +		munmap(sh, sizeof(*sh));
-> +		return -1;
-> +	}
+> +/* Use after fork to drain pending fixups for given mm. */
+> +void uprobe_flush_pending_mm(struct mm_struct *mm)
+> +{
+> +	struct uprobes_state *state =3D &mm->uprobes_state;
+> +	struct list_head *fixup_list =3D &state->pending_fixups;
+> +	struct uprobe_fixup *fixup, *f;
+> +
+> +	mmap_write_lock(mm);
+> +
+> +	list_for_each_entry_safe(fixup, f, fixup_list, list) {
+> +		struct vm_area_struct *vma;
+> +
+> +		vma =3D find_vma(mm, fixup->vaddr);
+> +		if (!vma || (fixup->vaddr < vma->vm_start) || !valid_vma(vma, false))
+> +			goto loop_discard;
+> +		if (file_inode(vma->vm_file) !=3D fixup->uprobe->inode)
+> +			goto loop_discard;
+> +		if (vaddr_to_offset(vma, fixup->vaddr) !=3D fixup->uprobe->offset)
+> +			goto loop_discard;
+> +
+> +		if (filter_chain(fixup->uprobe, mm)) {
+> +			if (valid_vma(vma, true))
+> +				install_breakpoint(fixup->uprobe, vma, fixup->vaddr);
 
-[Severity: Low]
-Do the error paths in hold_mmap_lock() and busy_process() defeat this
-startup check by storing sh->ready =3D 1 after INC(sh->errors)?
+[Severity: Medium]
+Does calling install_breakpoint() on every queued fixup break COW for all
+already-installed uprobes in the forked child?
 
-When mmap(), calibration madvise(), or pthread_create() fails,
-ASSERT_TRUE(LOAD(sh->ready), "busy_process_ready") still succeeds,
-skipping cleanup here and leaving callers to fail with misleading
-downstream assertions before stop_busy_process() reports sh->errors.
-Checking !busy_process_failed(pid) or omitting STORE(sh->ready, 1) on
-error avoids this.
+When uprobes_fork_deferred_check() hits (including on a hash collision),
+uprobe_queue_fixup() queues every uprobe overlapping the VMA.  During
+flush, install_breakpoint() -> uprobe_write() passes
+FOLL_WRITE | FOLL_SPLIT_PMD to get_user_pages_remote() before
+verify_opcode() checks whether the breakpoint is already present.
 
-[ ... ]
+Because fork() cleared PageAnonExclusive on the shared probed pages, GUP
+forces a write fault and 4 KB page copy for every already-active probe in
+the child, duplicating anonymous RSS even though no opcode changes.
 
-> +		if (!LOAD(sh->in_hold) || (in_fork && !LOAD(sh->in_fork))) {
-> +			usleep(100);
-> +			continue;
+> +		} else if (remove_breakpoint(fixup->uprobe, vma, fixup->vaddr) &&
+> +				!fatal_signal_pending(current)) {
+> +			uprobe_warn(current, "remove after fork, leaking uprobe");
+> +			get_uprobe(fixup->uprobe);
 > +		}
-> +		seq =3D LOAD(sh->hold_seq);
-> +		/* let them get into the kernel */
-> +		usleep(10000);
-> +		if (LOAD(sh->hold_seq) =3D=3D seq && (!in_fork || LOAD(sh->in_fork)))
-> +			return seq;
+> +
+> +loop_discard:
+> +		free_uprobe_fixup(fixup);
+> +	}
 
-[Severity: Low]
-Can wait_for_hold() return while hold_mmap_lock() is in MADV_DONTNEED and
-sh->in_hold is already 0?
+[Severity: High]
+Is it safe to call remove_breakpoint() here without checking
+MMF_HAS_UPROBES or synchronizing with prepare_uprobe()?
 
-hold_mmap_lock()                    wait_for_hold()
-----------------                    ---------------
-                                    LOAD(sh->in_hold) =3D=3D 1
-INC(sh->hold_seq) -> S + 1
-STORE(sh->in_hold, 0)
-madvise(..., MADV_DONTNEED)
-                                    seq =3D LOAD(sh->hold_seq) // S + 1
-                                    usleep(10000)
-                                    LOAD(sh->hold_seq) =3D=3D S + 1
-                                      <-- returns while in_hold =3D=3D 0
+Because build_map_info() prepends VMAs LIFO and dup_mmap() inserts the
+child VMA after the parent, register_for_each_vma() can queue a fixup on
+the child before prepare_uprobe() has initialized uprobe->arch on the
+parent:
 
-Because MADV_DONTNEED on a 300 ms calibrated mapping can take longer than
-10 ms and releases mmap_lock without bumping sh->hold_seq, callers can
-observe an unmonitored lock release and fail retry attempts.  Sampling
-hold_seq before checking in_hold and re-checking in_hold after
-usleep(10000) closes this window.
+CPU0 (register_for_each_vma)        CPU1 (uprobe_flush_pending_mm)
+build_map_info()
+mmap_write_lock(newmm)
+  __queue_uprobe_fixup(...)
+mmap_write_unlock(newmm)
+                                    mmap_write_lock(newmm)
+mmap_write_lock(oldmm)                filter_chain() -> false
+  install_breakpoint()                remove_breakpoint()
+    prepare_uprobe()                    set_orig_insn()
+      copy_insn() -> arch.insn            reads arch.flags / arch.insn
+      arch_uprobe_analyze_insn()            <-- data race / reads 0x00
+
+Without checking UPROBE_COPY_INSN (with smp_rmb()) and MMF_HAS_UPROBES,
+set_orig_insn() races with prepare_uprobe() and can pass zeroed or torn
+bytes to uprobe_write_opcode().  If the child page contains a ptrace or
+gdb breakpoint, verify_opcode() treats it as ours and overwrites it with
+0x00 (or removes a debugger breakpoint in an mm that never had uprobes).
+
+In addition, if remove_breakpoint() fails (for example from an SDT
+ref_ctr underflow on an mm without uprobes, or a truncated file),
+get_uprobe() permanently leaks the uprobe in uprobes_tree while
+free_uprobe_fixup() immediately calls fput(fixup->file), leaving a
+dangling uprobe->inode pointer once the file is closed.
+
+Similarly, in register_for_each_vma(), the in_fork branch queues fixups
+without checking MMF_HAS_UPROBES on unregister, so an -ENOMEM there can
+cause uprobe_unregister_nosync() to leak the uprobe even when the child
+has no uprobes.
 
 [ ... ]
 
-> +	/* Register the region now so fork() will begin to emit
-> +	 * userfaultfd event and wait on the detacher to consume it.
-> +	 */
+> diff --git a/kernel/fork.c b/kernel/fork.c
+> index 120a56756abcc..de8f997e7f74d 100644
+> --- a/kernel/fork.c
+> +++ b/kernel/fork.c
+> @@ -1566,8 +1566,6 @@ static struct mm_struct *dup_mm(struct task_struct =
+*tsk,
+>  	mmput(mm);
+>  	if (!err)
+>  		return NULL;
+> -fail_uprobe:
+> -	uprobe_end_dup_mmap();
+>  fail_nomem:
+>  	return NULL;
+>  }
 
 [Severity: Low]
-BPF coding style puts the opening /* of a multi-line comment on its own
-line, with the text starting on the next line.
-
-> +	ASSERT_OK(ioctl(uffd, UFFDIO_REGISTER, &reg), "uffdio_register");
-> +	child =3D fork();
-> +	if (child =3D=3D 0) {
-> +		uprobe_busy_mm_func();
-> +		_exit(0);
-> +	}
-
-[Severity: Medium]
-Can test_fork_inherit() deadlock in fork() or stall for 30 seconds in
-waitpid(detacher)?
-
-If detacher's poll(&pfd, 1, ...) returns early on EINTR and detacher
-exits before child =3D fork(), the parent still holds its own uffd fd open:
-
-detacher                            parent
---------                            ------
-poll(&pfd, 1, ...) -> -1 (EINTR)
-bpf_link__destroy(link)
-_exit(...)
-                                    ioctl(uffd, UFFDIO_REGISTER, &reg)
-                                    fork()
-                                      dup_userfaultfd_complete()
-                                        userfaultfd_event_wait_completion()
-                                          <-- blocks until SIGKILL
-
-Because the parent still holds uffd open, ctx->released never becomes
-true and fork() hangs permanently; closing uffd in the parent right after
-UFFDIO_REGISTER prevents this.
-
-In addition, UFFDIO_REGISTER or fork() failure falls through to
-waitpid(detacher, ...) without killing detacher, stalling for the full
-30-second poll timeout, and detacher lacks PR_SET_PDEATHSIG if the parent
-dies unexpectedly.
-
-> +	if (ASSERT_GT(child, 0, "fork_child")) {
-> +		ASSERT_EQ(waitpid(child, &status, 0), child, "wait_child");
-> +		ASSERT_OK(status, "child_status");
-> +	}
-> +	ASSERT_EQ(waitpid(detacher, &status, 0), detacher, "wait_detacher");
-> +	ASSERT_OK(status, "detacher_status");
-
-[Severity: Low]
-Can ASSERT_OK(status, ...) read an uninitialized or stale stack variable
-here?  status is declared uninitialized in test_fork_inherit(), and
-ASSERT_EQ() logs and continues on failure, so a waitpid() error such as
-EINTR leaves status untouched before ASSERT_OK() checks it.
+Can the "if (!err) return NULL;" check be removed now that the
+fail_uprobe label is gone?  Both branches immediately return NULL.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216034126.7861=
-15-1-jp.kobryn@linux.dev?part=3D4
+15-1-jp.kobryn@linux.dev?part=3D3
 
