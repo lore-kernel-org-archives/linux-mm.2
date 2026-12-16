@@ -1,146 +1,94 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 58BD4606A31D
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 00:39:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D72D5606A326
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 00:45:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VqunE8Ff
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XjdtEeY8
 Received: by kanga.kvack.org (Postfix)
-	id 3CCF56B00EF; Tue, 15 Dec 2026 19:39:16 -0500 (EST)
+	id 2A24A6B05B2; Tue, 15 Dec 2026 19:44:59 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 3A4206B05B1; Tue, 15 Dec 2026 19:39:16 -0500 (EST)
+	id 22AD36B05B3; Tue, 15 Dec 2026 19:44:59 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 2BA376B05B2; Tue, 15 Dec 2026 19:39:16 -0500 (EST)
+	id 0F3B96B05B4; Tue, 15 Dec 2026 19:44:59 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id E00916B00EF
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 19:39:15 -0500 (EST)
-Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 52F904079B
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 00:39:15 +0000 (UTC)
-X-FDA: 85547987070.16.DD663D6
-Received: from mail-lf1-f41.google.com (mail-lf1-f41.google.com [209.85.167.41])
-	by imf12.hostedemail.com (Postfix) with ESMTP id 559254000A
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 00:39:13 +0000 (UTC)
-Authentication-Results: imf12.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=VqunE8Ff;
-	spf=pass (imf12.hostedemail.com: domain of kanchanapsridhar2026@gmail.com designates 209.85.167.41 as permitted sender) smtp.mailfrom=kanchanapsridhar2026@gmail.com;
-	arc=pass ("google.com:s=arc-20260327:i=1");
-	dmarc=pass (policy=none) header.from=gmail.com
-ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1797381553;
-	b=jdQ0Jmj0p56q7PFETCm2ikzd73RhN2EVhPtivuOXX7SlY2SimsDWiaqF6Ix9CE2gS+U+sm
-	LnHtZQHmqQQO3jRKTeQOajh0iF1mkq19tvupZK627fPiuGEVHGWZGDeqRsQ0W9F3OQseBT
-	9Vgtu4KbN6MbppmujjErm1i94h+xKOA=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797381553;
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 7D5326B05B2
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 19:44:58 -0500 (EST)
+Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id E2526A08EF
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 00:44:57 +0000 (UTC)
+X-FDA: 85548001434.26.EC2C3BB
+Received: from mta0.migadu.com (out-55.mta0.migadu.com [91.218.175.55])
+	by imf08.hostedemail.com (Postfix) with ESMTP id 9D5FB160009
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 00:44:55 +0000 (UTC)
+Authentication-Results: imf08.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=XjdtEeY8;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf08.hostedemail.com: domain of shakeel.butt@linux.dev designates 91.218.175.55 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev
+ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
+	t=1797381896;
+	b=iWfhXeeFOJDv9UEqG7UGiVsGr2Q7DDXfy6sL4LVcrKVZuvxaYtYtC+C5YuBmiEezvTdxP7
+	Svb6pMgMqwq0fXlcmQxWvW/3sHal5IJyhogLpmg9GAxJoeZwvu5mQfMuqmOxa6mBojUo4K
+	qFiG0zZKjJ0kRnaGd6c+JO/iiOUgGDo=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1797381896;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Naw0QdjAI9WcE/R50routML9jGZs4w+R0GWN9zXD4no=;
-	b=tcdNqgFr7nopR2TxbNS8TNFrbnd3pQwvFnqWagw1wkOiCnSAYjRpc80dB6sk+peqzPlbFu
-	1VxHkEihjsyIL65hIgyoOaw4fgbvuE4eByei7qED7v7sj7qfIjckXoywkuhVGydTUKJkZn
-	XJPZ1hjL9tz29/dsXVMDSYqbywlLtY4=
-ARC-Authentication-Results: i=2;
-	imf12.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=VqunE8Ff;
-	spf=pass (imf12.hostedemail.com: domain of kanchanapsridhar2026@gmail.com designates 209.85.167.41 as permitted sender) smtp.mailfrom=kanchanapsridhar2026@gmail.com;
-	arc=pass ("google.com:s=arc-20260327:i=1");
-	dmarc=pass (policy=none) header.from=gmail.com
-Received: by mail-lf1-f41.google.com with SMTP id 2adb3069b0e04-5c344258d79so1801215e87.0
-        for <linux-mm@kvack.org>; Tue, 15 Dec 2026 16:39:13 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797381551; cv=none;
-        d=google.com; s=arc-20260327;
-        b=BHhbEOqRL2uF+w01+eGTVKHaKq98BTbhVmVqD7fYolIBNFandaGU8ix7CgNwzGv609
-         Y91sXXD+4YjUecY0gQgt4qJl5lIFFRinO5t/YUh1UXNKDAggkAhK+/SG9KuAW0XjLPZe
-         O4z/qJ4j9kSCMq56K9xpfMFlLFD5WsBTTJKO1S4g/K4t2qCq2c8e5/lg4G2HUixUrv6j
-         5oGzrMgcf30evpqKzZH1G1jMQ67Xrk948HiURK/JJRAWWjpVpW1ZiS8ldPjE4AOAr4fB
-         XBeR2R3c8HAQ6dmVE99x7lDL04XgCimLEyI6QGoepuOEf+Gf4bGtEbC3hLPK8pjDpTv7
-         DZ+w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Naw0QdjAI9WcE/R50routML9jGZs4w+R0GWN9zXD4no=;
-        fh=EATlk6iBjgqvw1BOSNLs1I36JfDrVuxC63jiV02Js5E=;
-        b=lOVb9f5DSCa9A65Ow4ZwgAzgE7kYHSSs2sRQAl1DJ8bJQyKXx7HixuwDoKP8pq3Jyc
-         R3/dwVPZAB3BZm50gs5Jt0kuA4//bz0S2rJtGruJzfIIKFxphnzbmi9ST0uQd9h8KNw6
-         7MSFEQ4Bg3ODn4zODMq3JRg2qTLVlYzLHmNCFrtoi2qEjuiOcavvixmXtR8rqlkcD3jf
-         f5x12TPrdOWuTMdAPCljVsD9GULL6mBQ4nKmcDoYv/sEg1PHaaZ0xoMgpSM45QoGmXYr
-         OFvmKdAkQrFxJLM+z5fQkn6O30HB6mOQ1bgAAdBZSH8mmAmkFUq8bDFjlJiAbpFULk6g
-         RHbQ==;
-        darn=kvack.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797381551; x=1797986351; darn=kvack.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Naw0QdjAI9WcE/R50routML9jGZs4w+R0GWN9zXD4no=;
-        b=VqunE8Ff9evh0enFLfZLSejZAxUEefk7Mg9RbsELQgS79F65Dipfpsd8S5KhzO5tAQ
-         xOOGftAHIDvED/oZBdcfGn383tKHG2qY8HGibCJ1arfjK2y/UlWX8JRZIFfTZsoKcAOA
-         ogZT4GVovv2P1YIUpszWv1PSmH5sts/mrUPFjmr82vgfvCxfzgtrZphsvCGvB2J7OMQb
-         7Tb/dPwWsY4h0XAxc7kEJ1MbHGFl2j2+QerdTCoKliv1HUeqeVSYUPr7nftsua+dKHMR
-         r1mmV6BCu33N+4ZArMa2X5LbDOeL2gLDGgNcInp2uyCEdE35bGqDnBc0r2/obDKaC+lJ
-         ukCQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797381551; x=1797986351;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Naw0QdjAI9WcE/R50routML9jGZs4w+R0GWN9zXD4no=;
-        b=CR/ntO6NzKeYBLbNOPzmNeK1w6Gf14zpNJL9YuxLrBY89HWRON7TVJTuFUAqDGGnMT
-         yx/1oJXcJlhoH8QZ6qRHjMrGwP9MZ6pOeWRvUdFXiq7aOZjM9+iKFxKkYa+Mc+Jbfs3V
-         V6XqkeNyI5bXuIQGUoFDgfAOXv/roj/+yVGXslOFWhNqj3cihNx5s2iJxuLtc4lxY/t6
-         THbb3tJ7mYVuSS3Vguo/kK6P8rGb2lQ4mt7RezhpvRYq2yICh/a3XnN6ywl1iTS3c2u4
-         EvRbNNEr91wa0p6Pez+iPHl58UojjkdTJVcWVaJhybI+tAFH+0JTonV2pt9PmkyQ3jnA
-         fUWw==
-X-Forwarded-Encrypted: i=1; AL+hErELKI9u27UdO7Rj2/C8AgXOtQZx8Bto54MohChGUBtSkiekSoECOowDU1asiPSrsHOyC7qDnJWcIQ==@kvack.org
-X-Gm-Message-State: AB4q+uHiovbfSVtrxBpcGhea+CZ4HRCaY9ojPN3h4J3pMFLMPjJoEM+5
-	PMFbYG5SVbb9p75fJvr2+69iQAIzLSlrB0u2mFzgEFqVS8AtSxbVzyR914VOanZGFu20Bh19I6n
-	b3fa1IlFYzji4ziIgIEgszBESUtSA9tY=
-X-Gm-Gg: AZFdTZedhsnj7nHWKnxt6vvhpLhJb+nXxR9m9RFDF5+YgVtCtlQh/OL+DJHTRcHeMsi
-	4/wvRPsglakgVvtR+Xy83/kEeLFNc54pOgvXJ46SVnubAUkZ/7LkK/EJoZeuDN5wTr3r0thakCE
-	fVSDdtDCLbveR+21fXSYIMQz+LCYp33KZbxZzfyW++FZk5NfedLPKkv/mqfFYUOBREIVmV0BL7v
-	SJercE9FxqbkkVgue4wrpA2Paqvw8bfQM4iKCjTGyNkx3Kx1dQwHpLLcSLLr8ow9MFYhjJtjY4U
-	snVb0/ykDafiPhyQT8aflZKNfH/KC//UY02+Li6M5WLG5kjLKTWwM8tQnkLoGuktDXmQHMcNeUX
-	ADq2BcXLXJT5eDsZdHkYI63ZE/TLv8y1J8Stf6r53HSc4XXjL86IR9raJ3w==
-X-Received: by 2002:a05:6512:4010:b0:5c3:a38e:cafb with SMTP id
- 2adb3069b0e04-5c54dd50258mr103968e87.40.1797381551252; Tue, 15 Dec 2026
- 16:39:11 -0800 (PST)
+	bh=K0NLO1349riS1fUcOPfRik3PgYf1QzFY6ABgARnV1Sc=;
+	b=4GXnUiM9+ng/h7Gm4+IOaMnu/avGJK1gq5I638DP/qVg2TYuwSQNwWO+JDm8CYXDh0ZZog
+	sZgTOlrPX4AdFAs1KYZbciFWq/q6pIwxJj3ZkmwTR/9DxgMAIPR41yETXwcpcZKlG4SeH0
+	KykIg0cyyg9AeQJySQLyJ8g7/dM/+UU=
+ARC-Authentication-Results: i=1;
+	imf08.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=XjdtEeY8;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf08.hostedemail.com: domain of shakeel.butt@linux.dev designates 91.218.175.55 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=Z0MbrEbgstoEaWMlZkS5l60B14EE69TLtdVmmcJyTWQ=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797381893; v=1; x=1797986693;
+ b=XjdtEeY8CHwqCy4b96VZeOwM/Ee4bNhITozaEhUVXkepjhoBGw1E3g0hxod97bDvmYhKkFFE
+ yXcap+BNDuuY8chraN9kpczeXj/tc58lNBN6mvCPpgDCqdNhwJ8cTvqAX0Rcy5gtW5IfBCTOrrj
+ gOB9ilJ+wiPUwdQfrrvN6P+M=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id 5ecd652ea61cd184;
+	Wed, 16 Dec 2026 00:44:53 +0000
+X-Mizu-Trace-ID: 5ecd652ea61cd184
+X-Migadu-Flow: FLOW_OUT
+Date: Tue, 15 Dec 2026 16:44:52 -0800
+From: Shakeel Butt <shakeel.butt@linux.dev>
+To: Yosry Ahmed <yosry@kernel.org>
+Cc: Masaharu Noguchi <nogunix@gmail.com>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Nhat Pham <nphamcs@gmail.com>, 
+	Chengming Zhou <chengming.zhou@linux.dev>, Andrew Morton <akpm@linux-foundation.org>, 
+	Jianyue Wu <wujianyue000@gmail.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	syzbot+8c0d16449ca24f4c9d82@syzkaller.appspotmail.com, Kairui Song <ryncsn@gmail.com>
+Subject: Re: [PATCH v3] mm/zswap: make zswap_pools xarray lock IRQ-safe
+Message-ID: <ayHUhENJadzUReA3@linux.dev>
+References: <20261213-zswap-pools-xa-irq-v3-1-ae34b0074e4f@gmail.com>
+ <CAO9r8zPop5S72P5oz1dtBB91bHadxcnY8Un2Dfq02pqkEg1GHQ@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261215084216.426-1-kanchanapsridhar2026@gmail.com>
- <CAO9r8zP77ff9HRTCQw=n-Va=VhVK+2HsMGA=ZZ8-MeWN-tvsFw@mail.gmail.com>
- <CACpmpoeM0rzM4afEoJJAHdyuR6hZYzZtUASdSnVR8AvqcA3L0w@mail.gmail.com> <CAO9r8zPvOOobA-t3WRKTqi2oa=LAusUrShm5OuM5HUg-45cPNA@mail.gmail.com>
-In-Reply-To: <CAO9r8zPvOOobA-t3WRKTqi2oa=LAusUrShm5OuM5HUg-45cPNA@mail.gmail.com>
-From: "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
-Date: Tue, 15 Dec 2026 16:38:53 -0800
-X-Gm-Features: Aa3M54ruv5djXACcZURNUDjKVZHwvZng43FN41VUWykC0bpr3XhUW5LCzFsRHOQ
-Message-ID: <CACpmpoduz6hh-RH0VPdX7U=5sZZ3ZMv54UfnL1_8XZ4=Ls8rmA@mail.gmail.com>
-Subject: Re: [PATCH v7 00/10] Batched zswap_store() framework with compression batching
-To: Yosry Ahmed <yosry@kernel.org>
-Cc: hannes@cmpxchg.org, nphamcs@gmail.com, chengming.zhou@linux.dev, 
-	akpm@linux-foundation.org, linux-mm@kvack.org, herbert@gondor.apana.org.au, 
-	davem@davemloft.net, linux-crypto@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, rientjes@google.com, willy@infradead.org, 
-	senozhatsky@chromium.org, 
-	"Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAO9r8zPop5S72P5oz1dtBB91bHadxcnY8Un2Dfq02pqkEg1GHQ@mail.gmail.com>
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 559254000A
-X-Stat-Signature: kdu6s7jaxmm7htrc33b581os17j1oue1
-X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1797381553-778988
-X-HE-Meta: U2FsdGVkX1+jaJ88vt2Sxnzq0ksQYXz4nR888MKHyL5I2Ptw+0sO0pwECW6u0XsgEr2MxWiPJa2q5YMu4nyYExmKf/fMoiaeRyrI8g+e/90tWdKveMQMICCIQP291IbTT1aBfBfebOznnpzYgxs3h1LEwc2bvJN+yv1W5wfEW4DYM3nRC1wG25+E9ahRica9ec6RhGucBlKM7qr3Uh2uDTZGjCCnIUhzLzFVtX4kYIJNRTG2H0lnrl7ki+nZmpikNYN1JwH1QgMBKGdVTvvkMmbnQxPIEL8vHwB26gXqXA6F8p7vBSE7arkV6F/EF8Nxrlnh01fnzLjXMFmSFIV41b5RkhRuWXuLbJwUPapkonD6fofH2P/A73Tv53Cjwra4+7vgEo/T+afQZL4QJZW2qD+LvN0dLp5yFQzZUdiEoTZLmMws1qW3kzej3XwUBhnbZFf9FrJ625QQvte8jzf0XjCF2PAVe4NQRLR7cJ91H0WLYNKDquSIhu1Pa6/3rBJIh1NfnhK3ROxlHQrDOb5kBHiGpoy7HpmR4/M9HoydDJiQG3m9Ej0WZ0X2ngB0MGhv8JWQkfK2diPeJtcXIWR9hdlMcPrr9scOKOQNI9L+3nUsWVwcdRPKQR2GsaRq567E5rhes4JpwJFPIzrO6GH2kCkYY+HCaPFSyX6C20qif36oyGvfV4QSuerXN/wbUYf5rSlE8xo67ywMotfh2U+Dzh5qKxUevoF5uzEcw8nmCftBnPDEUi4m3eJeUnVYYvxkmhNkFCxz5YWfPH2VSTHxEam8gAF4d7zU+i3kGSlZSqxZYUNKVocfdroUnQXZHaf7tqM+TYCAcB42kZ+37SKH/o+gj9gkAL6NdoJ8iFG4vz9bV00ldGDSPEBSqNSKHAhMYFEhW0hkCdvaFdE6O/vM8To2oSsFBtd7xLstDA2yJ5hgcY4JC/DQMsNLy9fPsh6X/ftJw8pSnF36N+Jmk/g
- TbRg4Q1U
- mNojORSCx5WA+liBuaA/5Pm+dOlPf0H0ihXjsBdqqAkaucCoJvFlwjTzZHtBtijG+ck6NeEG7Tet28bAOF+Vv04cJ+Vr9Nd7rtF1pjD4FAiV+pbb/okN/f6w3IaTRLAAjGPty/paNtVhdifNzcqU+RCx0gGI/UjKFAvVihpznCtx3GL2WbJnTngrIXIgMdgPsIYUst3phhocGEPEq0xMxhPERVra7JxLUiLUvr7p+MKImPXppPpPMZrIhHwW+FRcSCWqUVkPiGL9t4cloQIBjBsFB4qkz9djX9KFb6HH3wa0uurNSH2w3DZH6RJT16CtLWgkjT/zhDv8lUUasjsz+O8j7QRST47YlJ3eVEOSG3JbZZ1mY4d+n2zOAk2VvPESqyjrq/BZdtyb1f/zBNjCUANcw3OhrFSIf2zgauJtWixmjIaHmMhq8FNe5J4e3vTiiXX7TUirEqk6oL/k37+8YGWJPopCJYglNC/+y9WBVUgbzoJII6iyxYRxLd+Wbs6TaVJTaeEOipW+7gwxluRcw3GBvG0AjNv4omII7A26w03BG64/ftlmQyU50Plk7XVVhve7axkB7qFbT2BPTvG93TkuLYO2r3/nuovc1GsXeDwaYcFGdOjbrKGs6bEXgzydIT4VY8AwFns+I+GPb+8g670A9TNs2Hx9kFY3MDnULuD6gMWGqh1KyEudEirUYOheoC6+8UMhVoxTfut5SNIgVbhbcEg==
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Stat-Signature: ai7914rsc4akyt5ahd5npsrkc4fgqafk
+X-Rspamd-Queue-Id: 9D5FB160009
+X-HE-Tag: 1797381895-273283
+X-HE-Meta: U2FsdGVkX1/ZVGPZBbDcNxDBBrgr8x5oVHHmLWW9zMer+SBliuoNJAs65K0sSdUueH8BtUazIGDE++ZeN5hNmo5Cpp9GzLaLG0jPKZYU77G1DF/0sUznTqoTC/L38IYNp+d/N/ZX7nd8rK37afsmHqjaYQfxUbltPlWRbV/rPgiQKUPjvkwtnwJ45tiIZ8PBtTCEYYC2TwTsLh9aFKTj6gGKXn1e2vymZEPxHp1nl0uvf+L+65uJlBYaHVxhhOgE9AcAVtZyvIFyowXh0DyxBedkl8eB66cDhgJnuFpmiY5nDAxWFoBhxmm81w8U9BNR/BBM7eF+ECk81oYxFxQxd9sqREXIO72G2p90K3ijai5PCOEyQMYjeBZtkp68ve3LhNlTJZwaUdpDKr/I9uw8B+ke9AIxJCIp3gzAhnygkDkcuTsLKniddoEGd8Mg5w+1ajTtZLz4ZADxh8z4wo4JHBMMIKRD4M6MUmgkY4EPFg4OyDlqEDeD3C+JmLykUjd4p0p82/5uBQNMhe0g18+rOjQaSArnlT1hyJ0OVoC5wNEVqmPZKTSxPUF3Ja31PmVs8JlBSd4rKAnkemqrem6UF9iccr5/BbgUUIN/6dTpMPsNim5GR3vt7nOjgTOD1Jpvpuapv6V8cSCvv/RsOXcTy4C8ofHfGRxNobJz11RoiWZukoJMNiQHIMwEWc5bjznHpsYOEkOnn39+hxY998loA/aGXnil4fkaRbjikZ+oFNVHMbAO97egnvKM/hJprLDN19CW08umFPDBARZF/ei40jIM6QczvkHe8dfiym9j0yVayTEQlGmhhJD3/VHT/zUbKQjVDagSo1Z+YHnPUtcweTQQL6cnLjnbthTPizRDcBywy5uc/EpwMD+9jAdZxDB94H0xPUvT1Pq22lngo3haE1LUbRBsAitJW6kxjMt3y1mKTfw5tM4V7jatoD/JPhbWUkUDsgaJqgncSkznNR0
+ 3YnwFuNB
+ bIi7onohmXob6btsJjDc4c6iaDswfS5rszBCo8js0EG82abcWm0qv36/qEVZTJYHnWY5ZJ7Ke715ccSAPVq7CQVOrZ18OrJ8Wr5fgOoJEfQL2yhTtuUvnKkdl6pbGu9XFTPhBv5FqkHjcOYHAS2YrRBcVcLzStNYrqaA0PpC1UeFyyuTvJcRRwnRzT6Fqmi+U/bWYtJQscjfAuSl1OWEg2BPOxitZOd6S4WfluWkrOlTESF9yoO6+LlJK/g2CfPFNeddvXX7uta2b5Y37d7uB7QwryXVfHzeafigjaMRx71z2r6/g6i82v8bUql4gDBA0dxKEejJBc3oisX7Iw67geanja+uWCS7pNohlKNS4PtpvF/zjkMQVzflnGA7oJsMhzyxl9iVYf8Ehk4lFTTpOVExgswXnuvlbAgEa3xVxCMGmZ2AqE6uatr9VV2zaatP/uggi5uOpqnIkFwoqycogxyypbevAjQtXMVRR+jI9nrH8AQK8OhwQCPXUlB0OmcIXyH4Yh1PlwHuUvskB07XJp0LfpaN+GPY3x7v1C44O+xO1vanYmPsLZJpcskHnhzhcYnecS9Lr03m1HUxL8taRrCnfrxvS7SE1gsW6L4q3rOx4dV8Bsknpp7gjftdlUz0CpqQmJYg50S2QwaWabUYqo8SlvXHrLqwKfHKztethrAFBRcqTWa+DW8KAyqvoi8/k9GOF2WHGz7iOaJ5LOrllp8vb4F7VSPU8obbGEUO4NPJExBsC43A8ztTsBwlbdPlZKN0RMGHR5ct6ZMS9U263rSnt60tJmdgBrYi8jBPFn1KYOTou91/ZoCrr3mcVZlN1yPOZsmRya9QGgpE=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -149,181 +97,217 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 15, 2026 at 12:31=E2=80=AFPM Yosry Ahmed <yosry@kernel.org> wro=
-te:
->
-> On Tue, Dec 15, 2026 at 12:24=E2=80=AFPM Kanchana P. Sridhar
-> <kanchanapsridhar2026@gmail.com> wrote:
+On Mon, Dec 14, 2026 at 07:51:45AM -0800, Yosry Ahmed wrote:
+> On Sat, Dec 12, 2026 at 10:13 PM Masaharu Noguchi <nogunix@gmail.com> wrote:
 > >
-> > On Tue, Dec 15, 2026 at 11:26=E2=80=AFAM Yosry Ahmed <yosry@kernel.org>=
- wrote:
-> > >
-> > > On Tue, Dec 15, 2026 at 12:42=E2=80=AFAM Kanchana P. Sridhar
-> > > <kanchanapsridhar2026@gmail.com> wrote:
-> > > >
-> > > >
-> > > > v7: Batched zswap_store() framework with compression batching
-> > > > =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-> > >
-> > > In case it wasn't clear, my NACK still stands, and will remain
-> > > standing until the feedback I have given in previous versions is
-> > > properly addressed. Sending a new version after a NACK without a
-> > > response or any attempt to actually address it is.. a choice.
+> > zswap_pools is currently initialized with XA_FLAGS_LOCK_BH and updated
+> > via xa_alloc_bh() and xa_erase_bh(), assuming __zswap_pool_empty() only
+> > runs in softirq or process context.
 > >
-> > Hi Yosry,
+> > However, when zswap_invalidate() is invoked from __remove_mapping() ->
+> > __swap_cache_do_del_folio() -> __swap_cluster_free_entries() ->
+> > swap_range_free(), the caller holds swap_cluster_info::lock via
+> > swap_cluster_get_and_lock_irq() with hardirqs disabled.  If
+> > zswap_entry_free() drops the last reference to a decommissioned pool in
+> > this path, percpu_ref_put() invokes __zswap_pool_empty() synchronously
+> > with hardirqs disabled.  Calling xa_erase_bh() then invokes
+> > spin_unlock_bh() -> __local_bh_enable_ip(), triggering
+> > lockdep_assert_irqs_enabled() in kernel/softirq.c.
 > >
-> > I have addressed all your comments, and Sashiko's. Please see the
-> > "Changes since v6" section of v7. I have posted incremental data on
-> > patches 3, 4, and 10 to clearly quantify the gains with the Silesia
-> > dataset, where there is no ambiguity wrt zsmalloc page locality
-> > because Silesia is an industry standard compression dataset.
+> > Convert zswap_pools to XA_FLAGS_LOCK_IRQ, use xa_alloc_irq() in
+> > zswap_pool_create(), and use xa_lock_irqsave() / __xa_erase() /
+> > xa_unlock_irqrestore() in __zswap_pool_empty() so erasing preserves the
+> > caller's IRQ state.
 > >
-> > I realize you have objected to zswap_compress() batching that I have
-> > included in the latter half of v7. However, I urge you to take a look
-> > at incremental data on batch compression gains in zswap_store()
-> > latency posted in patch 10 and reconsider.
-> >
-> > I hope we can agree that the data should guide your decision on Ack/Nac=
-k.
-> >
-> > Thanks for providing the folio_memcg_zswap_writeback_enabled() API.
-> > Based on Sashiko's suggestions, some of your other feedback was either
-> > directly addressed, or covered/obviated by the v7 changes.
-> >
-> > Benchmarking data:
-> >
-> > =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-> >     usemem30 with Silesia, ZSTD, PMD folios, 100% over-commit
-> >                 Average across 10 iterations
-> > =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-> >                     mm-unstable            p3           p4
-> > p6          p10    Gain
-> >                      12-12-2026
-> >                   v7
-> > =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-> >  Workload metrics:
-> >  -----------------
-> >  Sys time (sec)       3,737.9983   3,725.2198   3,731.5372
-> > 3,710.4901   3,698.1512   -1.07%
-> >  CoV Sys time              0.85%        0.85%        0.63%
-> > 0.69%        0.67%
-> >  Throughput (KB/s)        63,311       63,329       63,260
-> > 63,705       63,815   +0.80%
-> >  CoV Throughput            0.99%        0.88%        0.71%
-> > 0.86%        0.80%
->
-> The throughput improvement is within the noise, and the sys time
-> reduction is barely beyond the noise. Please drop compression batching
-> from the series. We can always revisit later, I really do not
-> understand the logic behind insisting on keeping the changes together.
+> > Reported-by: syzbot+8c0d16449ca24f4c9d82@syzkaller.appspotmail.com
+> > Closes: https://syzkaller.appspot.com/bug?extid=8c0d16449ca24f4c9d82
+> > Fixes: 2732acda82c9 ("mm, swap: use swap cache as the swap in synchronize layer")
+> > Signed-off-by: Masaharu Noguchi <nogunix@gmail.com>
+> 
+> Please do not send too many versions in close succession, especially
+> to just enable the changelog. It's fine to note that the changelog
+> needs to be updated in the next version but not send it right away.
+> 
+> Yeah I think it's possible for this scenario to happen, although it's
+> not very common to have multiple pools at runtime which is the only
+> way this can happen AFAICT. We can fix it as suggested in this patch
+> by disabling IRQs when accessing the zswap pools xarray, but I worry
+> about having IRQs disabled when zswap_invalidate() is called. That's a
+> lot of work to do with IRQs off and I am not sure if it's actually
+> required.
+> 
+> (Adding Kairui and Shakeel)
+> 
+> Does __remove_mapping() actually need to use
+> swap_cluster_get_and_lock_irq() to begin with? Or is it just
+> __memcg1_swapout() for the swapcache folios?
 
-The rationale is simple: compression batching improves latency at
-scale, under 100% over-commit.
+I think you are asking if __memcg1_swapout() is the reason we have to disable
+IRQs and yes that is the reason. However we can fix it with the following:
 
-The zswap_store() latency improvements for PMD/order-0 folios are
-consistent: they are *not* noise.
 
-The workload level Sys time and throughput metrics improvements are
-consistent, they are *not* noise.
+From: Shakeel Butt <shakeel.butt@linux.dev>
+Date: Tue, 15 Dec 2026 16:17:53 -0800
+Subject: [PATCH] mm: don't disable IRQs for swap cache removal in
+ __remove_mapping()
 
-With a Sys time savings of 1.07% and throughput improvement of 0.8%
-across 30 processes, allocating 180G under a 90G cgroup limit, these
-kinds of metrics improvements should allow a CSP to increase their
-over-commit without compromising performance -- IOW save ~4% memory.
+__remove_mapping() takes the swap cluster lock with IRQs disabled when
+it removes a swap cache folio. The lock itself doesn't need this, as it
+is never taken from IRQ context. The only reason is __memcg1_swapout(),
+which requires its caller to disable IRQs.
 
-You should also keep in mind this is with the Silesia compression
-dataset: so I expect this savings to be a lower bound.
+Only one part of __memcg1_swapout() needs IRQs disabled: the update of
+the cgroup v1 per-CPU event counters in memcg1_charge_statistics() and
+memcg1_check_events(). They use non-atomic __this_cpu_*() operations,
+and the uncharge path can update the same counters from IRQ context.
+The rest of the function is safe with IRQs enabled.
 
-When this batching implementation of zswap_compress() is used to
-reclaim a batch of folios from shrink_folio_list() -- I am working on
-re-submitting this RFC -- this very same compression batching
-infrastructure will likely give you ~double-digit latency improvements
-with ZSTD.
+So disable IRQs around these updates inside __memcg1_swapout(), as
+memcg1_commit_charge() and memcg1_uncharge_batch() already do. This
+replaces preempt_disable_nested(), which was needed only on PREEMPT_RT
+where spin_lock_irq() does not disable IRQs, and
+VM_WARN_ON_IRQS_ENABLED(), which checked the caller.
 
-Please see these improvements in workload metrics, baseline vs. v7,
-across 10 runs -- there is no one-off outlier. There is a clear,
-significant improvement in Sys time measured in *seconds*:
+Then take the swap cluster lock in __remove_mapping() without disabling
+IRQs, and drop the IRQ requirement from the comments of
+__memcg1_swapout() and __swap_cache_del_folio(). Nothing else under the
+lock needs IRQs disabled. workingset_eviction() only does atomic
+updates, the swap cache stats use the IRQ-safe helpers, and
+swap_cache_del_folio() already calls __swap_cache_del_folio() with IRQs
+enabled. Reclaim now removes a swap cache folio with IRQs enabled,
+apart from the cgroup v1 event counter update.
 
-Baseline mm-unstable 12-12-2026:
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D
+VM_WARN_ON_IRQS_ENABLED() has no users left. Remove it, together with
+CONFIG_DEBUG_VM_IRQSOFF, which only existed to enable it.
 
----------------------------------------------------------------------------=
+Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
+---
+ include/linux/mmdebug.h |  6 ------
+ lib/Kconfig.debug       |  3 ---
+ mm/memcontrol-v1.c      | 13 ++++++-------
+ mm/swap_state.c         |  3 +--
+ mm/vmscan.c             |  6 +++---
+ 5 files changed, 10 insertions(+), 21 deletions(-)
+
+diff --git a/include/linux/mmdebug.h b/include/linux/mmdebug.h
+index ab60ffba08f5..dcfb20564bce 100644
+--- a/include/linux/mmdebug.h
++++ b/include/linux/mmdebug.h
+@@ -142,12 +142,6 @@ void vma_iter_dump_tree(const struct vma_iterator *vmi);
+ #define VM_WARN(cond, format...) BUILD_BUG_ON_INVALID(cond)
+ #endif /* CONFIG_DEBUG_VM */
+ 
+-#ifdef CONFIG_DEBUG_VM_IRQSOFF
+-#define VM_WARN_ON_IRQS_ENABLED() WARN_ON_ONCE(!irqs_disabled())
+-#else
+-#define VM_WARN_ON_IRQS_ENABLED() do { } while (0)
+-#endif
 -
-[+] Starting benchmark suite: 10 runs of Usemem with Silesia Dataset
-(Limit: 90G).
----------------------------------------------------------------------------=
+ #ifdef CONFIG_DEBUG_VIRTUAL
+ #define VIRTUAL_BUG_ON(cond) BUG_ON(cond)
+ #else
+diff --git a/lib/Kconfig.debug b/lib/Kconfig.debug
+index 2d22638ec13a..f63c89ee7d95 100644
+--- a/lib/Kconfig.debug
++++ b/lib/Kconfig.debug
+@@ -871,9 +871,6 @@ config DEBUG_VFS
+ 
+ 	  If unsure, say N.
+ 
+-config DEBUG_VM_IRQSOFF
+-	def_bool DEBUG_VM && !PREEMPT_RT
 -
-[Run  1/10] Sys Time: 3767.160s
-[Run  2/10] Sys Time: 3750.610s
-[Run  3/10] Sys Time: 3689.163s
-[Run  4/10] Sys Time: 3788.519s
-[Run  5/10] Sys Time: 3732.073s
-[Run  6/10] Sys Time: 3684.668s
-[Run  7/10] Sys Time: 3740.717s
-[Run  8/10] Sys Time: 3734.687s
-[Run  9/10] Sys Time: 3742.932s
-[Run 10/10] Sys Time: 3749.454s
----------------------------------------------------------------------------=
--
+ config DEBUG_VM
+ 	bool "Debug VM"
+ 	depends on DEBUG_KERNEL
+diff --git a/mm/memcontrol-v1.c b/mm/memcontrol-v1.c
+index b7f286888507..70d54c712a47 100644
+--- a/mm/memcontrol-v1.c
++++ b/mm/memcontrol-v1.c
+@@ -264,7 +264,7 @@ void memcg1_commit_charge(struct folio *folio, struct mem_cgroup *memcg)
+  * folio->swap.
+  *
+  * Context: folio must be isolated, unmapped, locked and is just about to
+- * be freed, and caller must disable IRQs and hold the swap cluster lock.
++ * be freed, and caller must hold the swap cluster lock.
+  */
+ void __memcg1_swapout(struct folio *folio, struct swap_cluster_info *ci)
+ {
+@@ -272,6 +272,7 @@ void __memcg1_swapout(struct folio *folio, struct swap_cluster_info *ci)
+ 	struct obj_cgroup *objcg;
+ 	unsigned int nr_entries;
+ 	unsigned short private_id;
++	unsigned long flags;
+ 
+ 	VM_WARN_ON_ONCE_FOLIO(!folio_test_swapcache(folio), folio);
+ 	VM_WARN_ON_ONCE_FOLIO(!folio_test_locked(folio), folio);
+@@ -314,15 +315,13 @@ void __memcg1_swapout(struct folio *folio, struct swap_cluster_info *ci)
+ 	}
+ 
+ 	/*
+-	 * The caller must hold the swap cluster lock with IRQ off. It is
+-	 * important here to have the interrupts disabled because it is the
+-	 * only synchronisation we have for updating the per-CPU variables.
++	 * The uncharge path can update the per-CPU event counters from IRQ
++	 * context, so disable IRQs while updating them here.
+ 	 */
+-	preempt_disable_nested();
+-	VM_WARN_ON_IRQS_ENABLED();
++	local_irq_save(flags);
+ 	memcg1_charge_statistics(memcg, -folio_nr_pages(folio));
+-	preempt_enable_nested();
+ 	memcg1_check_events(memcg);
++	local_irq_restore(flags);
+ 
+ 	rcu_read_unlock();
+ 	obj_cgroup_put(objcg);
+diff --git a/mm/swap_state.c b/mm/swap_state.c
+index 886b58bea86b..3ab1a2e5d8b5 100644
+--- a/mm/swap_state.c
++++ b/mm/swap_state.c
+@@ -328,8 +328,7 @@ static void __swap_cache_do_del_folio(struct swap_cluster_info *ci,
+  *
+  * Context: Caller must ensure the folio is locked and in the swap cache
+  * using the index of @entry, and lock the cluster that holds the entries.
+- * If @swapout is set, the folio should be in reclaim path and IRQs
+- * should be disabled.
++ * If @swapout is set, the folio should be in reclaim path.
+  */
+ void __swap_cache_del_folio(struct swap_cluster_info *ci, struct folio *folio,
+ 			    swp_entry_t entry, void *shadow, bool swapout)
+diff --git a/mm/vmscan.c b/mm/vmscan.c
+index ca2b39ccb1f3..a395d4c4f061 100644
+--- a/mm/vmscan.c
++++ b/mm/vmscan.c
+@@ -649,7 +649,7 @@ static int __remove_mapping(struct address_space *mapping, struct folio *folio,
+ 	BUG_ON(mapping != folio_mapping(folio));
+ 
+ 	if (folio_test_swapcache(folio)) {
+-		ci = swap_cluster_get_and_lock_irq(folio);
++		ci = swap_cluster_get_and_lock(folio);
+ 	} else {
+ 		spin_lock(&mapping->host->i_lock);
+ 		xa_lock_irq(&mapping->i_pages);
+@@ -695,7 +695,7 @@ static int __remove_mapping(struct address_space *mapping, struct folio *folio,
+ 		if (reclaimed && !mapping_exiting(mapping))
+ 			shadow = workingset_eviction(folio, target_memcg);
+ 		__swap_cache_del_folio(ci, folio, swap, shadow, true);
+-		swap_cluster_unlock_irq(ci);
++		swap_cluster_unlock(ci);
+ 	} else {
+ 		void (*free_folio)(struct folio *);
+ 
+@@ -733,7 +733,7 @@ static int __remove_mapping(struct address_space *mapping, struct folio *folio,
+ 
+ cannot_free:
+ 	if (folio_test_swapcache(folio)) {
+-		swap_cluster_unlock_irq(ci);
++		swap_cluster_unlock(ci);
+ 	} else {
+ 		xa_unlock_irq(&mapping->i_pages);
+ 		spin_unlock(&mapping->host->i_lock);
+-- 
+2.53.1-Meta
 
-v7 zswap compression batching:
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D
 
----------------------------------------------------------------------------=
--
-[+] Starting benchmark suite: 10 runs of Usemem with Silesia Dataset
-(Limit: 90G).
----------------------------------------------------------------------------=
--
-[Run  1/10] Sys Time: 3691.082s
-[Run  2/10] Sys Time: 3694.933s
-[Run  3/10] Sys Time: 3692.055s
-[Run  4/10] Sys Time: 3693.599s
-[Run  5/10] Sys Time: 3686.343s
-[Run  6/10] Sys Time: 3694.257s
-[Run  7/10] Sys Time: 3686.683s
-[Run  8/10] Sys Time: 3691.270s
-[Run  9/10] Sys Time: 3683.479s
-[Run 10/10] Sys Time: 3767.811s
----------------------------------------------------------------------------=
--
-
->
-> Same goes for other parts of the series that I mentioned dropping
-> before, like the tree manipulation refactoring.
-
-Same rationale: there is a latency improvement when combined with
-compression batching. I verified this without/with patch 5, data is
-posted in the commit log.
-It is possible there is better object code alignment that contributes
-to this. As I've observed, the focused working set and simd
-architecture could be resulting in smaller stack sizes of the batched
-and refactored functions.
-
-My point is: these kinds of latency improvements at scale, under 100%
-over-commit with the Silesia compression data corpus don't come
-easily: the improvements are definitely not noise and I have proved
-this with bpftrace of zswap_store() for large and 4K folios, and with
-Sys time/throughput at the workload level, through 10 consecutive
-runs.
-
-The infrastructure being created through compression batching will
-help build upon these gains, with vmscan reclaim batching, to begin
-with.
-
-Thanks,
-Kanchana
 
