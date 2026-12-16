@@ -1,62 +1,62 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 91463606A327
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 03:42:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 368B5606A31D
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 03:42:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KrBRs9F3
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=xSpCMBcu
 Received: by kanga.kvack.org (Postfix)
-	id 9DCA36B05B8; Tue, 15 Dec 2026 22:42:13 -0500 (EST)
+	id 3C3046B05B9; Tue, 15 Dec 2026 22:42:18 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 98DC66B05B9; Tue, 15 Dec 2026 22:42:13 -0500 (EST)
+	id 34C736B05BA; Tue, 15 Dec 2026 22:42:18 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 87D206B05BA; Tue, 15 Dec 2026 22:42:13 -0500 (EST)
+	id 23BD16B05BB; Tue, 15 Dec 2026 22:42:18 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 5A07B6B05B8
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 22:42:13 -0500 (EST)
-Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id C3AD5408E7
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 03:42:12 +0000 (UTC)
-X-FDA: 85548448104.24.B24DA77
-Received: from mta0.migadu.com (out-159.mta0.migadu.com [91.218.175.159])
-	by imf07.hostedemail.com (Postfix) with ESMTP id 3371B40011
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 03:42:08 +0000 (UTC)
-Authentication-Results: imf07.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=KrBRs9F3;
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id E4FEF6B05B9
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 22:42:17 -0500 (EST)
+Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id C64C01205A2
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 03:42:15 +0000 (UTC)
+X-FDA: 85548448230.30.D84EF23
+Received: from mta0.migadu.com (out-172.mta0.migadu.com [91.218.175.172])
+	by imf27.hostedemail.com (Postfix) with ESMTP id AC5D040009
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 03:42:13 +0000 (UTC)
+Authentication-Results: imf27.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=xSpCMBcu;
 	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf07.hostedemail.com: domain of jp.kobryn@linux.dev designates 91.218.175.159 as permitted sender) smtp.mailfrom=jp.kobryn@linux.dev
+	spf=pass (imf27.hostedemail.com: domain of jp.kobryn@linux.dev designates 91.218.175.172 as permitted sender) smtp.mailfrom=jp.kobryn@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797392531;
-	b=Jg1QMms2ZnQ4Y6ur6lElaejqBAsEFXbK6QIy6IG5xNdpSIEbugM16IFlzoroiyrEp+qw4f
-	v8w9JPMyTBLR72aOBMO3luau/YGa9ZUQ3Evvmeox55m867PiwTopZcaJGo6c/CweKx6Ji8
-	HJLSMvL7ft5WYaDC8cypdu7IQWNpVRA=
+	t=1797392534;
+	b=2iTH6gta0BmjCI5DRUtsL0e9yFBU/SE5zBu69R5Zz2TohWbzKJ+lKvQnf4YgGgWpgD+bVa
+	XKUNQ7vzttdRpY9h/22yDor5SAL29aJ9VPxswLofiqKbic8USHSFhvEmrgd8VOrUSW9Xbf
+	vt0VLSlFif6FbTPImW1GfTnv//Q0+/A=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797392531;
+	s=arc-20220608; t=1797392534;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=H26Zrkv7T0zrIQydIZZCIHaVpG4O6Wnnrz9hy9dVgzs=;
-	b=Mzho112hV+TBJnAWFCfiUx5t/YXPPS0RxPymTTUqyVixBB/LKW6UbwWyV167rcasE+6TI+
-	BsHskjOj5dpFg/0yPth+gg1pcSHaK7Ai22kMR8VQjzTGtObPoMmU55O1V353DUBVg7+SLe
-	aquKJjlUNumg16+fofIbNd+SrUMGuyE=
+	bh=5qY12GU5N/rYoyf0UlBZjOtPx3do+i/qiRjID6r7GTI=;
+	b=XZe8sSqj7SSmIlINA3dO6gChew6bXVzN7Uep0jy8KFRzVurm8hC3iOLO3HcPJW9PgUPiyd
+	2anj9Jw11NGqjt47VSf4uNwP64UwwJRGZ8OWOIGvHYyJ+6iEYsjgVsv3nqGMZcTc9fGlb2
+	hXHOVaJRhxPkufc9LaAtNzsISkXLW5U=
 ARC-Authentication-Results: i=1;
-	imf07.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=KrBRs9F3;
+	imf27.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=xSpCMBcu;
 	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf07.hostedemail.com: domain of jp.kobryn@linux.dev designates 91.218.175.159 as permitted sender) smtp.mailfrom=jp.kobryn@linux.dev
+	spf=pass (imf27.hostedemail.com: domain of jp.kobryn@linux.dev designates 91.218.175.172 as permitted sender) smtp.mailfrom=jp.kobryn@linux.dev
 X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=SKSxT3TLkWHw9iGkN6vA2xqK31nT128MEJtds6UL0q4=;
+DKIM-Signature: a=rsa-sha256; bh=VpEOcdmUTb+48JWWLDSgejqHpP94uvQd8I/bHlw5Om8=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797392524; v=1; x=1797997324;
- b=KrBRs9F3T5bimr3BzGEcfvEYMnInM8yNSv/AtbKO9mMMJdH0GeJqnTS+206Y+KqP2b5mbTi5
- bOZ5G8/Pb6vRzsoiLOGkVrqu0OZ+OXhel/ayHaBc4xHeTaR55Y8SswTWWUAQUEZGxjPzevq3b1O
- COp4LUDeRoSMSGnY8Z6qFbu0=
+ t=1797392532; v=1; x=1797997332;
+ b=xSpCMBcuVJytNScWoceAxPL7mJk8bZhJpP9qyzHMXe4fNgckHrgF0onLNTiSXCxDbZ/OxFXV
+ Av8A5Om7V4M+Rs7qefg8K92ydggrYcsVkWyMEc5j5hqIp9wiNI2G2BdZNLgvA/MUQbWoDFbMrD/
+ vtuhKdopw5zd1pzi1JiR6UJ4=
 X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id d6ddd70d25d2c57b;
-	Wed, 16 Dec 2026 03:42:04 +0000
-X-Mizu-Trace-ID: d6ddd70d25d2c57b
+Received: by smtp.migadu.com with ESMTPS id 3992788ed34ef5fd;
+	Wed, 16 Dec 2026 03:42:11 +0000
+X-Mizu-Trace-ID: 3992788ed34ef5fd
 X-Migadu-Flow: FLOW_OUT
 From: "JP Kobryn (CrowdStrike)" <jp.kobryn@linux.dev>
 To: bpf@vger.kernel.org,
@@ -90,27 +90,27 @@ Cc: alexei.starovoitov@gmail.com,
 	linux-mm@kvack.org,
 	linux-perf-users@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH bpf-next v2 3/4] uprobes: Replace dup_mmap_sem with per-file synchronization
-Date: Tue, 15 Dec 2026 19:41:25 -0800
-Message-ID: <20261216034126.786115-4-jp.kobryn@linux.dev>
+Subject: [PATCH bpf-next v2 4/4] selftests/bpf: Test uprobes and fork() with busy mmap_lock
+Date: Tue, 15 Dec 2026 19:41:26 -0800
+Message-ID: <20261216034126.786115-5-jp.kobryn@linux.dev>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216034126.786115-1-jp.kobryn@linux.dev>
 References: <20261216034126.786115-1-jp.kobryn@linux.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam04
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Rspamd-Queue-Id: 3371B40011
-X-Stat-Signature: eumpc3e9w7p6nzmjh6on5bxpgjuerhxr
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797392528-417755
-X-HE-Meta: U2FsdGVkX18ECGkdrF5IlquwKB3Uba43bwhQ+/+WkS/Rn5IFsL8n+ksc2nLxGv2ucl2glaKxAI+tWb4uyiF1RbRTQGGxcUDktSgyjt4LjNcFvISZpBh9kmJT0Px3cYCG8bzFIZF7fZW0lBXKC+aV8YeRgoB42pgMqVWzdgyh8SrQHZen8HvVj7bfcsn2YZ53UqnhdYdg2LIXGLEZCzYEnqqDHrB5Wc8zt2XLnETmzaEWQSOodj7m2JhRWKHrSN84+sWwjsg+THnduWYMMBotkLqs0mO4aAtC4OEhLA7psZS+3A4D0Sr+WejDiZkTJZy8y3zU5dnsC3oHcjT5yXlsVT0AppqK22AzHrEgSSAdCzEd4YEGyPxoPYypW05JazV32f37GZnc6VqD5UkqilOzL2SXBk8ejGzvfAve1+4aCCZ2z2hw0SXP/rRTTkU2nGDFsz6/oZ6Fbyq9mSV/xQralC90RgMrQYjQVEO5VN967JrF4jmS7MZIN6oj0GXYpcSlNMEcVBWTdBVOLP3U9wBpBwmrD10xBBnjV9UnF8RWbXyWB9p7q594XQvjTlHlkihceUlHysd6tWIVq/OaI3VXQBS//mTbFGS/+JfL42eYKxqUKCZv8Wlwgtlu4PkCt2wCp9MeBaRdiF8kihmC8bzsQzkxIRt7OgO4iw8Hylabehu7vUmbRnVp+FuWpFh2paJHAkDzRxsFAJub+LLF/lPqz7IcEcpSl9Z6FWD1IuwZRfz48VSdLi1xC2RrHbZYiO3gofxz3Xi79M4KaLvS1zKfVNxR9NqjCGhjuaPAIx7AtyUCP6wxBpLs7+dQMzcbIUj4jR1ww3bc+y6NxZDgkg4X4U6pUbIf0tdpMp86tN1WifWVRhYLkRyNcCbbJrUyt4jOqfeB7F5CMspLPxQXEJGFwg9UtBR0KGFJPZUJeEiRD5r4V9I2tEVgnO67Rh/VObJogVewQO7ia2Gh1G0560O
- TleWL/zo
- B/HmsksKE2ec3XrPZoKg2JLJpcH14N8agNHBonsCaskSfIp9tbF+c1u0WZHIbACgDZYKztw+91BerjBKK+CBqkyNhW8YS3XrB6Srdw2Ci0/0ICRcDnI5igb3iWLbnQcl5PrX0oY2eLThPXgf8Q00c5LIGcswqPHS/xwmbaagPJotkrUsRUllAHTPAEUVlFJP9N4GowKMs/WMLsSEgEKgOmMcdM0xNbL4HIG3yr75Y+zaimcDPnO7djIT1gEHo67cOIo72vW/BPTQD5RpRTdjSZ96ttsQp6xmg/TlZ5wXDC1SuJmkJWTHhdyNWR7ACrDui3FKgdUVmEYzLNjNFjhx5mNCvZGT6JekaeckkgRJoBbahYgL0Zdw0jISule0RxSK3cIxDoNl19vLJh1p5QSiK8WyEqbxqOHTMSIiqhWWoQIDtIsrropiiAc7kxkUmBVCTjzYlLMYzXZsPyOW1/KpoybjeOUe+QmIWjZ9XFuZ1LMH/owryDB4fLMiO8p9EQ9eIJUnuWgqM+4N1799ZgloRwuaBWC4vncjXhBxrOIZGOfew2hyp/lL2Mzoo2p1qS39Ne5NFbJ6xvNfsU6kDe6Chw76mtRMMx/tLxbO6mh3v+rzqeic=
+X-Stat-Signature: y7dwirptrrtn7ehosr6o6ptj3s3tawtn
+X-Rspamd-Queue-Id: AC5D040009
+X-HE-Tag: 1797392533-690830
+X-HE-Meta: U2FsdGVkX18sfW3ZYf63iYxSjlIxbvuKvOnf36b5vMlIE8gIoZQDgRz/B/7HHXVe1W7K4FPio/saIbY5nJT+27FQNZ4EUS8cdd4DIL1we7wMSI6qBjlC2sPyGPVB93V9nEEAJX2eF9eIhu+PMaD2At9RQJOK93PicMtVYTA7QA9vq8plgDvJYYsxYsjxnlv9qNDM/oHd2uyBxnRPBlhaY38f7R9cDKAFUszWgzdAGGWM3LbuEiAJhAjOWxj+CJGEJGRhtoJ2VAESfiomJ3i0jYkvviXO8FGXr5cgyQNQHJALG5pqbQ4X4H6EVxpGVdkc6aQWyy9mm3tCA7RbzgPZlIaA5SCDHs9HzIm/Ory9prsmIagXHevagpbDCAKNIsuHM4s3f2CJugNVrfT4MZD/GA+prw1SUWTAijCospNdXMtmva6J0guMNda4h25bXK+sygi6h141ZwFTnuKdaIqeAU22A1nQlxvwfUzX0Kqz/XeldLWN6QK5lF5A210DwQowUyWNLwOCroTMMao1I3Eg8PXY+U0vv2JuKOOxh4i+WNYqOe2Npb/oI8ubaJj+jniF+B/TO9FbEYrMktlUw6aZyCEdQ31VpaD7v11zXQbKFmQYlhrJpNRyMpJI5cy3xOivMA+uK2DD0S13rA8iXc9CXTh0oEqOp5QBHlBaTqvUhsOnJdI2RHvPAkxagMsMI78A2p+9iBeUA4kyRN7HdElxgaGFohGwfKGEayFC8C4s5ZG/OyXF3/F02gwe4eu8gEuFYQX50hvYXOKYd6bK+EdZyfoEpAcT86lUseIHAIor56nCjTnXEYvWMLeE+YHvsib5ZA/BnM/xgYM4/gIM9Et3t1+Qck4czFuxymtfkjlBf5lCnzgsqhK55X52bLL2ErXHfSMuqMUhzMtr08rFZZ+/ONXGIcsEOiRyZkKtQhMPAyaqmLVI0R/l1+4orBwRSO95P+a5lDthl8uYRzb93EP
+ w1aCTrE7
+ 90iOUwsP/W7DmQ+mmjH+O0lftsteLIarwdr0pon9cgFwAbejzL2lSd6V9h1qcbgdgaYMjYcGGeyt9FoOTGXZbY04Uk1nY/YNExyPY4cuT35rcGmK9AS3cvF8k372GdyYOl0QGfHfEOgRXxrsReeV/vbl4J710sJ0M90nO+jytHpOsZhYR96EY9/y8AFQm8i/uZ+gQVGoIMuNzbnUaAhAaAQgzsW6uHju44+m8+BVnhWPYFkOZZIRh1dAprEcZ6D9lEK/HxThlDFyfsLNCUgoYm83l4VirvBc4xU5QoyhyN15MSf0EMOHWA6T7GYGomAK/rmgCBsjb/jgJ6S5SsRx7BgCj4a6QVUUXDgIwZaJhREmzWKqHuIU6TH5VnaDo+JwX0tKvXjQfJmD+7+tOgCe4ifwIaA16V5K8D8LdHJz1/9WF/oeX/+lQzMHvb2KNorlLWlkbPJ7XieqvXyuaUIDSqcXyFPHKopnxjgcBhYjk7B/yZXK8yieY1iaYw6xtyMb9TaJUv02N3jGJcdHWc9Ff9qPj0Qj5ewo5dEd03ji5w5j2BVCF8nLKDwZBrILlZpiFmtNhLV9oxoiaH9RbDdntsNmtD5hnqkX228HXyxZ2uP6bOXhBN6kwT4UQ1+YOyYfZO5XhXzlSKAbAas4=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -119,474 +119,647 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-register_for_each_vma() walks every mapping of the probed file while
-holding dup_mmap_sem for writing. As it visits each mapping it may sleep on
-the mmap_lock of the owning process. Meanwhile fork() takes dup_mmap_sem
-for reading. The semaphore keeps fork() from adding a child mapping after
-register_for_each_vma() has collected them. But one process with a busy
-mmap_lock can stall every fork() in the system.
+From: Alexei Starovoitov <ast@kernel.org>
 
-Remove the semaphore and let the two sides detect each other instead.
-register_for_each_vma() raises a per-file counter before it collects the
-mappings. dup_mmap() checks this counter under i_mmap_lock after inserting
-each child VMA, in case that VMA was added too late to be collected. On the
-fork side, a new flag "in_fork" is set on the child mm's uprobes_state.
-register_for_each_vma() checks the flag to identify when it has reached the
-child too early. In both cases the breakpoint installation/removal is
-queued on the child mm's uprobes_state for deferred fixup after the new mm
-has been fully set up and assigned to the child's task->mm.
+A process keeps its mmap_lock busy with MADV_POPULATE_READ of a large
+read-only anonymous area. It maps zero page, so it costs page tables only.
 
-Deferred fixups for the child mm are run under its mmap_lock immediately
-after copy_mm(), and then the in_fork flag is cleared before unlocking.
-Fixups whose address no longer maps the probed instruction are skipped. For
-the remainder, filter_chain() determines if the breakpoint needs to be
-installed or removed.
+- fork_multi, fork_perf: the busy process forks while uprobe is attached
+  and detached. When attach is over the child has the breakpoint. When
+  detach is over the child doesn't have it, and can call the function.
+- fork_not_blocked: fork() of another process returns while attach is
+  waiting for mmap_lock of the busy process.
+- attach_not_blocked: attach to the file that the busy process doesn't map
+  returns while fork() of the busy process is waiting for its mmap_lock.
+- fork_inherit: an inherited perf event and a bpf link share a uprobe. The
+  link is detached while fork() is stopped at UFFD_EVENT_FORK, after the
+  child mm has been copied but before task->mm is set. The child should
+  still have the breakpoint and the perf event should count one hit.
 
-A fixup that fails to install or remove a breakpoint does not cause failure
-of fork(). A failed install is ignored, as in uprobe_mmap(). If removal
-fails, the uprobe is kept (with a warning) so that the breakpoint left in
-the child can still be handled. What can cause fork() to fail is allocating
-the fixup in dup_mmap(), similar to how -ENOMEM from dup_userfaultfd() is
-handled.
+The middle two compare the order of events, not the time they take.
 
-The counters are stored in a static hash table of 256 entries, keyed by
-address_space pointer. This is a tradeoff to avoid adding extra fields to
-the address_space struct. A collision can queue an unneeded fixup, but
-during flush there will be nothing to install or remove.
+The test is serial. The busy process maps test_progs, so it would delay
+uprobe attaches of other workers.
 
-On a VM with 8 CPUs, a uprobe was toggled 30 times on a file mapped by two
-processes. One kept its mmap_lock busy through repeated madvise()
-POPULATE_READ and DONTNEED calls on an 8GB mapping. The other called fork()
-and waitpid() in a loop and timed each fork() call. The data below shows
-the median of the slowest fork() during each toggle.
-
-uprobe action  unpatched  patched
-enabling       204 ms     0.24 ms
-disabling      256 ms     0.29 ms
-
-With no uprobes, fork() latency stays within about 1% of the unpatched
-kernel.
-
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Co-developed-by: JP Kobryn (CrowdStrike) <jp.kobryn@linux.dev>
 Signed-off-by: JP Kobryn (CrowdStrike) <jp.kobryn@linux.dev>
 ---
- include/linux/uprobes.h |  32 +++++++--
- kernel/events/uprobes.c | 154 ++++++++++++++++++++++++++++++++++++----
- kernel/fork.c           |  12 ++--
- mm/mmap.c               |  12 ++++
- 4 files changed, 183 insertions(+), 27 deletions(-)
+ .../selftests/bpf/prog_tests/uprobe_busy_mm.c | 575 ++++++++++++++++++
+ .../selftests/bpf/progs/uprobe_busy_mm.c      |  22 +
+ 2 files changed, 597 insertions(+)
+ create mode 100644 tools/testing/selftests/bpf/prog_tests/uprobe_busy_mm.c
+ create mode 100644 tools/testing/selftests/bpf/progs/uprobe_busy_mm.c
 
-diff --git a/include/linux/uprobes.h b/include/linux/uprobes.h
-index 43b250bff162..e59c98df80e3 100644
---- a/include/linux/uprobes.h
-+++ b/include/linux/uprobes.h
-@@ -11,7 +11,9 @@
-  * Copyright (C) 2011-2012 Red Hat, Inc., Peter Zijlstra
-  */
- 
-+#include <linux/atomic.h>
- #include <linux/errno.h>
-+#include <linux/hash.h>
- #include <linux/rbtree.h>
- #include <linux/types.h>
- #include <linux/wait.h>
-@@ -20,6 +22,7 @@
- #include <linux/mutex.h>
- 
- struct uprobe;
-+struct address_space;
- struct vm_area_struct;
- struct mm_struct;
- struct inode;
-@@ -187,8 +190,20 @@ struct xol_area;
- 
- struct uprobes_state {
- 	struct xol_area		*xol_area;
-+	struct list_head	pending_fixups;
-+	bool			in_fork;	/* protected by mmap_lock */
- };
- 
-+#define UPROBES_FORK_DEFERRED_BITS	8
-+extern atomic_t uprobes_fork_deferred[1 << UPROBES_FORK_DEFERRED_BITS];
+diff --git a/tools/testing/selftests/bpf/prog_tests/uprobe_busy_mm.c b/tools/testing/selftests/bpf/prog_tests/uprobe_busy_mm.c
+new file mode 100644
+index 000000000000..b82f80d17e99
+--- /dev/null
++++ b/tools/testing/selftests/bpf/prog_tests/uprobe_busy_mm.c
+@@ -0,0 +1,575 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Attach and detach uprobes while a process keeps its mmap_lock busy.
++ * Other processes should be able to fork, and children of the busy process
++ * should have the same breakpoints as everybody else.
++ */
++#include <poll.h>
++#include <pthread.h>
++#include <linux/perf_event.h>
++#include <linux/userfaultfd.h>
++#include <sys/mman.h>
++#include <sys/prctl.h>
++#include <sys/wait.h>
++#include <test_progs.h>
++#include "bpf/libbpf_internal.h"
++#include "uprobe_busy_mm.skel.h"
 +
-+static inline bool uprobes_fork_deferred_check(struct address_space *mapping)
-+{
-+	u32 idx = hash_ptr(mapping, UPROBES_FORK_DEFERRED_BITS);
++#ifndef MADV_POPULATE_READ
++#define MADV_POPULATE_READ 22
++#endif
 +
-+	return atomic_read(&uprobes_fork_deferred[idx]);
-+}
++#define LOAD(x)		__atomic_load_n(&(x), __ATOMIC_SEQ_CST)
++#define STORE(x, v)	__atomic_store_n(&(x), v, __ATOMIC_SEQ_CST)
++#define INC(x)		__atomic_add_fetch(&(x), 1, __ATOMIC_SEQ_CST)
 +
- typedef int (*uprobe_write_verify_t)(struct page *page, unsigned long vaddr,
- 				     uprobe_opcode_t *insn, int nbytes, void *data);
- 
-@@ -210,9 +225,9 @@ extern void uprobe_unregister_nosync(struct uprobe *uprobe, struct uprobe_consum
- extern void uprobe_unregister_sync(void);
- extern int uprobe_mmap(struct vm_area_struct *vma);
- extern void uprobe_munmap(struct vm_area_struct *vma, unsigned long start, unsigned long end);
--extern void uprobe_start_dup_mmap(void);
--extern void uprobe_end_dup_mmap(void);
- extern void uprobe_dup_mmap(struct mm_struct *oldmm, struct mm_struct *newmm);
-+extern int uprobe_queue_fixup(struct vm_area_struct *vma);
-+extern void uprobe_flush_pending_mm(struct mm_struct *mm);
- extern void uprobe_free_utask(struct task_struct *t);
- extern void uprobe_copy_process(struct task_struct *t, u64 flags);
- extern int uprobe_post_sstep_notifier(struct pt_regs *regs);
-@@ -275,16 +290,21 @@ static inline void
- uprobe_munmap(struct vm_area_struct *vma, unsigned long start, unsigned long end)
- {
- }
--static inline void uprobe_start_dup_mmap(void)
-+static inline void
-+uprobe_dup_mmap(struct mm_struct *oldmm, struct mm_struct *newmm)
- {
- }
--static inline void uprobe_end_dup_mmap(void)
-+static inline int uprobe_queue_fixup(struct vm_area_struct *vma)
- {
-+	return 0;
- }
--static inline void
--uprobe_dup_mmap(struct mm_struct *oldmm, struct mm_struct *newmm)
-+static inline void uprobe_flush_pending_mm(struct mm_struct *mm)
- {
- }
-+static inline bool uprobes_fork_deferred_check(struct address_space *mapping)
-+{
-+	return false;
-+}
- static inline void uprobe_notify_resume(struct pt_regs *regs)
- {
- }
-diff --git a/kernel/events/uprobes.c b/kernel/events/uprobes.c
-index c47b1ee266d5..0cfc65242e1a 100644
---- a/kernel/events/uprobes.c
-+++ b/kernel/events/uprobes.c
-@@ -21,7 +21,6 @@
- #include <linux/swap.h>		/* folio_free_swap */
- #include <linux/ptrace.h>	/* user_enable_single_step */
- #include <linux/kdebug.h>	/* notifier mechanism */
--#include <linux/percpu-rwsem.h>
- #include <linux/task_work.h>
- #include <linux/shmem_fs.h>
- #include <linux/khugepaged.h>
-@@ -51,7 +50,21 @@ static seqcount_rwlock_t uprobes_seqcount = SEQCNT_RWLOCK_ZERO(uprobes_seqcount,
- static struct mutex uprobes_mmap_mutex[UPROBES_HASH_SZ];
- #define uprobes_mmap_hash(v)	(&uprobes_mmap_mutex[((unsigned long)(v)) % UPROBES_HASH_SZ])
- 
--DEFINE_STATIC_PERCPU_RWSEM(dup_mmap_sem);
-+atomic_t uprobes_fork_deferred[1 << UPROBES_FORK_DEFERRED_BITS] __read_mostly;
++#define AREA_MAX	(64UL << 30)
++#define AREA_MIN	(64UL << 20)
++#define MAX_CHILDREN	8
++#define MAX_TRIES	10
++#define TIMEOUT_NS	(30 * 1000000000ULL)
 +
-+static void uprobes_fork_deferred_inc(struct address_space *mapping)
-+{
-+	u32 idx = hash_ptr(mapping, UPROBES_FORK_DEFERRED_BITS);
-+
-+	atomic_inc(&uprobes_fork_deferred[idx]);
-+}
-+
-+static void uprobes_fork_deferred_dec(struct address_space *mapping)
-+{
-+	u32 idx = hash_ptr(mapping, UPROBES_FORK_DEFERRED_BITS);
-+
-+	atomic_dec(&uprobes_fork_deferred[idx]);
-+}
- 
- /* Covers return_instance's uprobe lifetime. */
- DEFINE_STATIC_SRCU_FAST_UPDOWN(uretprobes_srcu);
-@@ -119,6 +132,13 @@ struct xol_area {
- 	unsigned long			vaddr;		/* Page(s) of instruction slots */
- };
- 
-+struct uprobe_fixup {
-+	struct list_head list;
-+	struct uprobe *uprobe;
-+	struct file *file;
-+	unsigned long vaddr;
++struct shared {
++	/* written by the test */
++	int stop;
++	int gen;		/* odd while attach or detach is in progress */
++	int attached;
++	int hold_ms;
++	bool do_fork;
++	char insn[4];
++	/* written by the busy process */
++	int ready;
++	int hold_seq;		/* number of times mmap_lock was let go */
++	__u64 hold_ns;		/* for how long it was held the last time */
++	int in_hold;
++	int in_fork;
++	int forks;		/* number of times fork() returned */
++	int errors;
++	int checked[2];		/* children that checked their breakpoint, by ->attached */
 +};
 +
- static void uprobe_warn(struct task_struct *t, const char *msg)
- {
- 	pr_warn("uprobe: %s:%d failed to %s\n", t->comm, t->pid, msg);
-@@ -1271,14 +1291,45 @@ build_map_info(struct address_space *mapping, loff_t offset, bool is_register)
- 	return curr;
- }
- 
-+static void free_uprobe_fixup(struct uprobe_fixup *fixup)
++static struct shared *sh;
++
++static noinline void uprobe_busy_mm_func(void)
 +{
-+	list_del(&fixup->list);
-+	put_uprobe(fixup->uprobe);
-+	fput(fixup->file);
-+	kfree(fixup);
++	asm volatile ("");
 +}
 +
-+/* Queue the fixup in the associated mm-specific uprobes_state. */
-+static int __queue_uprobe_fixup(struct uprobe *uprobe,
-+		struct vm_area_struct *vma, unsigned long vaddr)
++static __u64 now_ns(void)
 +{
-+	struct uprobe_fixup *fixup;
++	struct timespec ts;
 +
-+	mmap_assert_write_locked(vma->vm_mm);
++	clock_gettime(CLOCK_MONOTONIC, &ts);
++	return ts.tv_sec * 1000000000ULL + ts.tv_nsec;
++}
 +
-+	fixup = kmalloc_obj(*fixup);
-+	if (!fixup)
-+		return -ENOMEM;
++/*
++ * MADV_POPULATE_READ holds mmap_lock for reading while it maps zero page
++ * all over the area. It costs page tables only.
++ */
++static void *hold_mmap_lock(void *arg)
++{
++	size_t size = AREA_MIN;
++	void *area;
++	__u64 t;
 +
-+	fixup->uprobe = get_uprobe(uprobe);
-+	fixup->file = get_file(vma->vm_file);
-+	fixup->vaddr = vaddr;
-+	list_add_tail(&fixup->list,
-+		&vma->vm_mm->uprobes_state.pending_fixups);
++	area = mmap(NULL, AREA_MAX, PROT_READ, MAP_PRIVATE | MAP_ANONYMOUS | MAP_NORESERVE, -1, 0);
++	if (area == MAP_FAILED)
++		goto err;
++	/* EINVAL without CONFIG_TRANSPARENT_HUGEPAGE */
++	madvise(area, AREA_MAX, MADV_NOHUGEPAGE);
 +
++	t = now_ns();
++	if (madvise(area, size, MADV_POPULATE_READ))
++		goto err;
++	t = now_ns() - t;
++	size *= sh->hold_ms * 1000000ULL / t + 1;
++	if (size > AREA_MAX)
++		size = AREA_MAX;
++
++	while (!LOAD(sh->stop)) {
++		STORE(sh->in_hold, 1);
++		t = now_ns();
++		madvise(area, size, MADV_POPULATE_READ);
++		/* before anything that can fault and wait for fork() */
++		INC(sh->hold_seq);
++		STORE(sh->hold_ns, now_ns() - t);
++		STORE(sh->in_hold, 0);
++		madvise(area, size, MADV_DONTNEED);
++		STORE(sh->ready, 1);
++	}
++	return NULL;
++err:
++	INC(sh->errors);
++	STORE(sh->ready, 1);
++	return NULL;
++}
++
++/*
++ * fork() began while attach or detach was in progress.
++ * When it's over the child should be like other processes.
++ */
++static int child(int gen)
++{
++	bool attached, bp;
++
++	prctl(PR_SET_PDEATHSIG, SIGKILL);
++	if (!(gen & 1))
++		return 0;
++	gen++;
++
++	while (LOAD(sh->gen) < gen) {
++		if (LOAD(sh->stop))
++			return 0;
++		usleep(100);
++	}
++
++	attached = LOAD(sh->attached);
++	bp = memcmp((void *)uprobe_busy_mm_func, sh->insn, sizeof(sh->insn));
++	if (LOAD(sh->gen) != gen)
++		return 0;
++	if (bp != attached)
++		return 1;
++
++	/* SIGTRAP when there is a breakpoint without uprobe */
++	uprobe_busy_mm_func();
++	if (LOAD(sh->gen) == gen)
++		INC(sh->checked[attached]);
 +	return 0;
 +}
 +
- static int
- register_for_each_vma(struct uprobe *uprobe, struct uprobe_consumer *new)
- {
-+	struct inode *inode = uprobe->inode;
- 	bool is_register = !!new;
- 	struct map_info *info;
- 	int err = 0;
- 
--	percpu_down_write(&dup_mmap_sem);
-+	uprobes_fork_deferred_inc(inode->i_mapping);
++static void busy_process(void)
++{
++	int status, gen, nr = 0;
++	pthread_t thread;
++	pid_t pid;
 +
- 	info = build_map_info(uprobe->inode->i_mapping,
- 					uprobe->offset, is_register);
- 	if (IS_ERR(info)) {
-@@ -1312,7 +1363,9 @@ register_for_each_vma(struct uprobe *uprobe, struct uprobe_consumer *new)
- 		    vaddr_to_offset(vma, info->vaddr) != uprobe->offset)
- 			goto unlock;
- 
--		if (is_register) {
-+		if (mm->uprobes_state.in_fork) {
-+			err |= __queue_uprobe_fixup(uprobe, vma, info->vaddr);
-+		} else if (is_register) {
- 			/* consult only the "caller", new consumer. */
- 			if (consumer_filter(new, mm))
- 				err = install_breakpoint(uprobe, vma, info->vaddr);
-@@ -1328,7 +1381,7 @@ register_for_each_vma(struct uprobe *uprobe, struct uprobe_consumer *new)
- 		info = free_map_info(info);
- 	}
-  out:
--	percpu_up_write(&dup_mmap_sem);
-+	uprobes_fork_deferred_dec(inode->i_mapping);
- 	return err;
- }
- 
-@@ -1562,6 +1615,81 @@ static void build_probe_list(struct inode *inode,
- 	read_unlock(&uprobes_treelock);
- }
- 
++	prctl(PR_SET_PDEATHSIG, SIGKILL);
++	if (pthread_create(&thread, NULL, hold_mmap_lock, NULL)) {
++		INC(sh->errors);
++		STORE(sh->ready, 1);
++		_exit(1);
++	}
++
++	while (sh->do_fork && !LOAD(sh->stop)) {
++		while (nr && waitpid(-1, &status, nr < MAX_CHILDREN ? WNOHANG : 0) > 0) {
++			if (status)
++				INC(sh->errors);
++			nr--;
++		}
++
++		gen = LOAD(sh->gen);
++		STORE(sh->in_fork, 1);
++		pid = fork();
++		if (!pid)
++			_exit(child(gen));
++		INC(sh->forks);
++		STORE(sh->in_fork, 0);
++		if (pid < 0) {
++			INC(sh->errors);
++			break;
++		}
++		nr++;
++	}
++
++	while (nr-- && wait(&status) > 0)
++		if (status)
++			INC(sh->errors);
++	pthread_join(thread, NULL);
++	_exit(0);
++}
++
++/* The busy process gave up or is gone */
++static bool busy_process_failed(pid_t pid)
++{
++	siginfo_t si = {};
++
++	return LOAD(sh->errors) ||
++	       waitid(P_PID, pid, &si, WEXITED | WNOHANG | WNOWAIT) || si.si_pid;
++}
++
++static pid_t start_busy_process(int hold_ms, bool do_fork)
++{
++	__u64 t = now_ns();
++	pid_t pid;
++
++	sh = mmap(NULL, sizeof(*sh), PROT_READ | PROT_WRITE, MAP_SHARED | MAP_ANONYMOUS, -1, 0);
++	if (!ASSERT_NEQ(sh, MAP_FAILED, "mmap"))
++		return -1;
++
++	sh->hold_ms = hold_ms;
++	sh->do_fork = do_fork;
++	memcpy(sh->insn, (void *)uprobe_busy_mm_func, sizeof(sh->insn));
++
++	pid = fork();
++	if (!ASSERT_GE(pid, 0, "fork")) {
++		munmap(sh, sizeof(*sh));
++		return -1;
++	}
++	if (!pid)
++		busy_process();
++
++	while (!LOAD(sh->ready) && !busy_process_failed(pid) && now_ns() - t < TIMEOUT_NS)
++		usleep(1000);
++	if (!ASSERT_TRUE(LOAD(sh->ready), "busy_process_ready")) {
++		kill(pid, SIGKILL);
++		waitpid(pid, NULL, 0);
++		munmap(sh, sizeof(*sh));
++		return -1;
++	}
++	return pid;
++}
++
++static void stop_busy_process(pid_t pid)
++{
++	int status = -1;
++
++	STORE(sh->stop, 1);
++	waitpid(pid, &status, 0);
++	ASSERT_EQ(status, 0, "busy_process_status");
++	ASSERT_EQ(sh->errors, 0, "errors");
++	munmap(sh, sizeof(*sh));
++}
++
++/* Returns hold_seq of the hold that has just begun, -1 if there won't be one */
++static int wait_for_hold(pid_t pid, bool in_fork)
++{
++	__u64 t = now_ns();
++	int seq;
++
++	while (!busy_process_failed(pid) && now_ns() - t < TIMEOUT_NS) {
++		if (!LOAD(sh->in_hold) || (in_fork && !LOAD(sh->in_fork))) {
++			usleep(100);
++			continue;
++		}
++		seq = LOAD(sh->hold_seq);
++		/* let them get into the kernel */
++		usleep(10000);
++		if (LOAD(sh->hold_seq) == seq && (!in_fork || LOAD(sh->in_fork)))
++			return seq;
++	}
++
++	return -1;
++}
++
++static struct bpf_link *attach(struct uprobe_busy_mm *skel, bool multi,
++			       const char *path, unsigned long offset)
++{
++	LIBBPF_OPTS(bpf_uprobe_multi_opts, opts, .offsets = &offset, .cnt = 1);
++
++	if (multi)
++		return bpf_program__attach_uprobe_multi(skel->progs.probe_multi, -1, path,
++							NULL, &opts);
++	return bpf_program__attach_uprobe(skel->progs.probe_perf, false, -1, path, offset);
++}
++
 +/*
-+ * Use to defer breakpoint installation/removal for given VMA
-+ * when fork is in progress.
++ * Wait for a child to check its breakpoint in this state. fork() that began
++ * during attach or detach may sleep until the next hold is over.
 + */
-+int uprobe_queue_fixup(struct vm_area_struct *vma)
++static void wait_for_check(int attached, int checked)
 +{
-+	struct list_head candidate_uprobes;
-+	struct uprobe *uprobe, *u;
-+	struct inode *inode;
-+	int ret = 0;
++	__u64 t = now_ns(), max = 2 * LOAD(sh->hold_ns) + 100 * 1000000ULL;
 +
-+	if (!valid_vma(vma, false))
-+		return 0;
-+
-+	inode = file_inode(vma->vm_file);
-+	if (!inode)
-+		return 0;
-+
-+	mutex_lock(uprobes_mmap_hash(inode));
-+	build_probe_list(inode, vma, vma->vm_start, vma->vm_end, &candidate_uprobes);
-+	list_for_each_entry_safe(uprobe, u, &candidate_uprobes, pending_list) {
-+		unsigned long vaddr = offset_to_vaddr(vma, uprobe->offset);
-+
-+		list_del_init(&uprobe->pending_list);
-+
-+		if (ret)
-+			goto loop_put;
-+
-+		ret = __queue_uprobe_fixup(uprobe, vma, vaddr);
-+
-+loop_put:
-+		put_uprobe(uprobe);
-+	}
-+	mutex_unlock(uprobes_mmap_hash(inode));
-+
-+	return ret;
++	while (LOAD(sh->checked[attached]) == checked && now_ns() - t < max)
++		usleep(1000);
 +}
 +
-+/* Use after fork to drain pending fixups for given mm. */
-+void uprobe_flush_pending_mm(struct mm_struct *mm)
++static void test_fork(struct uprobe_busy_mm *skel, bool multi)
 +{
-+	struct uprobes_state *state = &mm->uprobes_state;
-+	struct list_head *fixup_list = &state->pending_fixups;
-+	struct uprobe_fixup *fixup, *f;
++	struct bpf_link *link;
++	ssize_t offset;
++	int i, checked;
++	pid_t pid;
++	__u64 t;
 +
-+	mmap_write_lock(mm);
++	offset = get_uprobe_offset(&uprobe_busy_mm_func);
++	if (!ASSERT_GE(offset, 0, "get_uprobe_offset"))
++		return;
 +
-+	list_for_each_entry_safe(fixup, f, fixup_list, list) {
-+		struct vm_area_struct *vma;
++	pid = start_busy_process(20, true);
++	if (pid < 0)
++		return;
++	skel->bss->hits = 0;
++	t = now_ns();
 +
-+		vma = find_vma(mm, fixup->vaddr);
-+		if (!vma || (fixup->vaddr < vma->vm_start) || !valid_vma(vma, false))
-+			goto loop_discard;
-+		if (file_inode(vma->vm_file) != fixup->uprobe->inode)
-+			goto loop_discard;
-+		if (vaddr_to_offset(vma, fixup->vaddr) != fixup->uprobe->offset)
-+			goto loop_discard;
++	for (i = 0; !busy_process_failed(pid) && now_ns() - t < TIMEOUT_NS; i++) {
++		if (i >= 10 && LOAD(sh->checked[0]) && LOAD(sh->checked[1]))
++			break;
 +
-+		if (filter_chain(fixup->uprobe, mm)) {
-+			if (valid_vma(vma, true))
-+				install_breakpoint(fixup->uprobe, vma, fixup->vaddr);
-+		} else if (remove_breakpoint(fixup->uprobe, vma, fixup->vaddr) &&
-+				!fatal_signal_pending(current)) {
-+			uprobe_warn(current, "remove after fork, leaking uprobe");
-+			get_uprobe(fixup->uprobe);
-+		}
++		checked = LOAD(sh->checked[1]);
++		INC(sh->gen);
++		link = attach(skel, multi, "/proc/self/exe", offset);
++		if (!ASSERT_OK_PTR(link, "attach"))
++			break;
++		STORE(sh->attached, 1);
++		INC(sh->gen);
++		wait_for_check(1, checked);
 +
-+loop_discard:
-+		free_uprobe_fixup(fixup);
++		checked = LOAD(sh->checked[0]);
++		INC(sh->gen);
++		bpf_link__destroy(link);
++		STORE(sh->attached, 0);
++		INC(sh->gen);
++		wait_for_check(0, checked);
 +	}
 +
-+	state->in_fork = false;
-+	mmap_write_unlock(mm);
++	ASSERT_GT(LOAD(sh->checked[1]), 0, "checked_attached");
++	ASSERT_GT(LOAD(sh->checked[0]), 0, "checked_detached");
++	ASSERT_GE(skel->bss->hits, LOAD(sh->checked[1]), "hits");
++	stop_busy_process(pid);
 +}
 +
- /* @vma contains reference counter, not the probed instruction. */
- static int delayed_ref_ctr_inc(struct vm_area_struct *vma)
- {
-@@ -1815,6 +1943,10 @@ static struct xol_area *get_xol_area(void)
- void uprobe_clear_state(struct mm_struct *mm)
- {
- 	struct xol_area *area = mm->uprobes_state.xol_area;
-+	struct uprobe_fixup *fixup, *f;
++struct attach_args {
++	struct uprobe_busy_mm *skel;
++	unsigned long offset;
++	struct bpf_link *link;
++	int done;
++};
 +
-+	list_for_each_entry_safe(fixup, f, &mm->uprobes_state.pending_fixups, list)
-+		free_uprobe_fixup(fixup);
- 
- 	mutex_lock(&delayed_uprobe_lock);
- 	delayed_uprobe_remove(NULL, mm);
-@@ -1828,18 +1960,10 @@ void uprobe_clear_state(struct mm_struct *mm)
- 	kfree(area);
- }
- 
--void uprobe_start_dup_mmap(void)
--{
--	percpu_down_read(&dup_mmap_sem);
--}
--
--void uprobe_end_dup_mmap(void)
--{
--	percpu_up_read(&dup_mmap_sem);
--}
--
- void uprobe_dup_mmap(struct mm_struct *oldmm, struct mm_struct *newmm)
- {
-+	newmm->uprobes_state.in_fork = true;
++static void *attach_thread(void *arg)
++{
++	struct attach_args *args = arg;
 +
- 	if (mm_flags_test(MMF_HAS_UPROBES, oldmm)) {
- 		mm_flags_set(MMF_HAS_UPROBES, newmm);
- 		/* unconditionally, dup_mmap() skips VM_DONTCOPY vmas */
-diff --git a/kernel/fork.c b/kernel/fork.c
-index 120a56756abc..de8f997e7f74 100644
---- a/kernel/fork.c
-+++ b/kernel/fork.c
-@@ -1077,6 +1077,8 @@ static void mm_init_uprobes_state(struct mm_struct *mm)
- {
- #ifdef CONFIG_UPROBES
- 	mm->uprobes_state.xol_area = NULL;
-+	INIT_LIST_HEAD(&mm->uprobes_state.pending_fixups);
-+	mm->uprobes_state.in_fork = false;
- #endif
- }
- 
-@@ -1533,23 +1535,21 @@ static struct mm_struct *dup_mm(struct task_struct *tsk,
- 	if (!mm)
- 		goto fail_nomem;
- 
--	uprobe_start_dup_mmap();
- 	if (mmap_write_lock_killable(oldmm)) {
- 		free_mm(mm);
--		goto fail_uprobe;
-+		goto fail_nomem;
- 	}
- 
- 	memcpy(mm, oldmm, sizeof(*mm));
- 
- 	if (!mm_init(mm, tsk)) {
- 		mmap_write_unlock(oldmm);
--		goto fail_uprobe;
-+		goto fail_nomem;
- 	}
- 
- 	err = dup_mmap(mm, oldmm);
- 	if (err)
- 		goto free_pt;
--	uprobe_end_dup_mmap();
- 
- 	mm->hiwater_rss = get_mm_rss(mm);
- 	mm->hiwater_vm = mm->total_vm;
-@@ -1566,8 +1566,6 @@ static struct mm_struct *dup_mm(struct task_struct *tsk,
- 	mmput(mm);
- 	if (!err)
- 		return NULL;
--fail_uprobe:
--	uprobe_end_dup_mmap();
- fail_nomem:
- 	return NULL;
- }
-@@ -2328,6 +2326,8 @@ __latent_entropy struct task_struct *copy_process(
- 	retval = copy_mm(clone_flags, p);
- 	if (retval)
- 		goto bad_fork_cleanup_signal;
-+	if (p->mm && !(clone_flags & CLONE_VM))
-+		uprobe_flush_pending_mm(p->mm);
- 	retval = user_events_fork(p, clone_flags);
- 	if (retval)
- 		goto bad_fork_cleanup_mm;
-diff --git a/mm/mmap.c b/mm/mmap.c
-index 7618e72766a5..a2a4ba5cf66d 100644
---- a/mm/mmap.c
-+++ b/mm/mmap.c
-@@ -1712,6 +1712,7 @@ __latent_entropy int dup_mmap(struct mm_struct *mm, struct mm_struct *oldmm)
- 	unsigned long charge = 0;
- 	LIST_HEAD(uf);
- 	VMA_ITERATOR(vmi, mm, 0);
-+	bool needs_uprobes_fixup;
- 
- 	mmap_assert_write_locked(oldmm);
- 	flush_cache_dup_mm(oldmm);
-@@ -1733,6 +1734,7 @@ __latent_entropy int dup_mmap(struct mm_struct *mm, struct mm_struct *oldmm)
- 	for_each_vma(vmi, mpnt) {
- 		struct file *file;
- 
-+		needs_uprobes_fixup = false;
- 		retval = vma_start_write_killable(mpnt);
- 		if (retval < 0)
- 			goto loop_out;
-@@ -1806,6 +1808,8 @@ __latent_entropy int dup_mmap(struct mm_struct *mm, struct mm_struct *oldmm)
- 			/* insert tmp into the share list, just after mpnt */
- 			mapping_rmap_tree_insert_after(tmp, mpnt, mapping);
- 			flush_dcache_mmap_unlock(mapping);
-+			if (unlikely(uprobes_fork_deferred_check(mapping)))
-+				needs_uprobes_fixup = true;
- 			i_mmap_unlock_write(mapping);
- 		}
- 
-@@ -1816,6 +1820,14 @@ __latent_entropy int dup_mmap(struct mm_struct *mm, struct mm_struct *oldmm)
- 			mpnt = vma_next(&vmi);
- 			goto loop_out;
- 		}
++	args->link = attach(args->skel, true, "/proc/self/exe", args->offset);
++	STORE(args->done, 1);
++	return NULL;
++}
 +
-+		if (unlikely(needs_uprobes_fixup)) {
-+			retval = uprobe_queue_fixup(tmp);
-+			if (retval) {
-+				mpnt = vma_next(&vmi);
-+				goto loop_out;
-+			}
-+		}
- 	}
- 	/* a new mm has just been created */
- 	retval = arch_dup_mmap(oldmm, mm);
++/* fork() doesn't wait for attach that waits for mmap_lock of the busy process */
++static void test_fork_not_blocked(struct uprobe_busy_mm *skel)
++{
++	struct attach_args args = { .skel = skel };
++	pid_t pid, child_pid;
++	bool ok = false;
++	pthread_t thread;
++	ssize_t offset;
++	int i, seq;
++
++	offset = get_uprobe_offset(&uprobe_busy_mm_func);
++	if (!ASSERT_GE(offset, 0, "get_uprobe_offset"))
++		return;
++	args.offset = offset;
++
++	pid = start_busy_process(300, false);
++	if (pid < 0)
++		return;
++
++	for (i = 0; i < MAX_TRIES && !ok && !LOAD(sh->errors); i++) {
++		seq = wait_for_hold(pid, false);
++		if (!ASSERT_GE(seq, 0, "wait_for_hold"))
++			break;
++
++		args.done = 0;
++		if (!ASSERT_OK(pthread_create(&thread, NULL, attach_thread, &args),
++			       "pthread_create"))
++			break;
++		/* attach waits for RCU first, fork() isn't blocked by that */
++		usleep(LOAD(sh->hold_ns) / 2000);
++
++		child_pid = fork();
++		if (!child_pid)
++			_exit(0);
++		ok = child_pid > 0 && !LOAD(args.done) && LOAD(sh->hold_seq) == seq;
++		if (child_pid > 0)
++			waitpid(child_pid, NULL, 0);
++
++		pthread_join(thread, NULL);
++		if (!ASSERT_OK_PTR(args.link, "attach"))
++			break;
++		bpf_link__destroy(args.link);
++	}
++
++	ASSERT_TRUE(ok, "fork_not_blocked");
++	stop_busy_process(pid);
++}
++
++/* attach doesn't wait for fork() that waits for mmap_lock of the busy process */
++static void test_attach_not_blocked(struct uprobe_busy_mm *skel)
++{
++	const char *path = "./uprobe_multi", *sym = "uprobe_multi_func_00000";
++	unsigned long *offsets = NULL;
++	struct bpf_link *link;
++	bool ok = false;
++	int i, seq, forks;
++	pid_t pid;
++
++	if (!ASSERT_OK(elf_resolve_syms_offsets(path, 1, &sym, &offsets, STT_FUNC),
++		       "elf_resolve_syms_offsets"))
++		return;
++
++	pid = start_busy_process(300, true);
++	if (pid < 0)
++		goto out;
++
++	for (i = 0; i < MAX_TRIES && !ok && !LOAD(sh->errors); i++) {
++		seq = wait_for_hold(pid, true);
++		if (!ASSERT_GE(seq, 0, "wait_for_hold"))
++			break;
++
++		forks = LOAD(sh->forks);
++
++		link = attach(skel, true, path, offsets[0]);
++		/*
++		 * attach that waited for fork() returns as soon as fork() has
++		 * copied mm, maybe before the busy process bumps forks and
++		 * hold_seq. Give it a quarter of the hold to do that.
++		 */
++		usleep(LOAD(sh->hold_ns) / 4000);
++		ok = LOAD(sh->in_fork) && LOAD(sh->forks) == forks &&
++		     LOAD(sh->hold_seq) == seq;
++		if (!ASSERT_OK_PTR(link, "attach"))
++			break;
++		bpf_link__destroy(link);
++	}
++
++	ASSERT_TRUE(ok, "attach_not_blocked");
++	stop_busy_process(pid);
++out:
++	free(offsets);
++}
++
++/*
++ * Open a perf event for a uprobe at given offset in self binary.
++ * With .inherit, children events are included in the count.
++ */
++static int open_inherited_uprobe(unsigned long offset)
++{
++	FILE *f;
++	int n;
++	struct perf_event_attr attr = {
++		.size = sizeof(attr),
++		.uprobe_path = ptr_to_u64("/proc/self/exe"),
++		.probe_offset = offset,
++		.inherit = 1,
++	};
++
++	f = fopen("/sys/bus/event_source/devices/uprobe/type", "r");
++	if (!f)
++		return -1;
++	n = fscanf(f, "%u", &attr.type);
++	fclose(f);
++	if (n != 1)
++		return -1;
++
++	return syscall(__NR_perf_event_open, &attr, 0, -1, -1, PERF_FLAG_FD_CLOEXEC);
++}
++
++/*
++ * Detach a bpf link during fork() while a perf event that the child inherits
++ * still uses the same uprobe. The child should have the breakpoint when it
++ * starts running.
++ *
++ * Use userfaultfd to stop fork() after mm has been copied, but
++ * before child's task->mm is set. The perf event can't match the child's mm
++ * until it is set, so the detach must not remove the breakpoint.
++ */
++static void test_fork_inherit(struct uprobe_busy_mm *skel)
++{
++	struct uffdio_api api = { .api = UFFD_API, .features = UFFD_FEATURE_EVENT_FORK };
++	struct uffdio_register reg = { .mode = UFFDIO_REGISTER_MODE_MISSING };
++	int event, uffd = -1, status;
++	pid_t detacher, child;
++	struct bpf_link *link;
++	__u64 hits = 0;
++	ssize_t offset;
++	void *page;
++
++	offset = get_uprobe_offset(&uprobe_busy_mm_func);
++	if (!ASSERT_GE(offset, 0, "get_uprobe_offset"))
++		return;
++
++	/* Region to be used with userfaultfd. */
++	page = mmap(NULL, getpagesize(), PROT_READ | PROT_WRITE,
++		    MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
++	if (!ASSERT_NEQ(page, MAP_FAILED, "mmap"))
++		return;
++	reg.range.start = (unsigned long)page;
++	reg.range.len = getpagesize();
++
++	event = open_inherited_uprobe(offset);
++	if (!ASSERT_GE(event, 0, "open_inherited_uprobe"))
++		goto out;
++
++	uffd = syscall(__NR_userfaultfd, O_CLOEXEC | O_NONBLOCK);
++	if (!ASSERT_GE(uffd, 0, "userfaultfd") ||
++	    !ASSERT_OK(ioctl(uffd, UFFDIO_API, &api), "uffdio_api"))
++		goto out;
++
++	link = attach(skel, true, "/proc/self/exe", offset);
++	if (!ASSERT_OK_PTR(link, "attach"))
++		goto out;
++
++	detacher = fork();
++	if (detacher == 0) {
++		struct uffd_msg msg;
++
++		struct pollfd pfd = {
++			.fd = uffd,
++			.events = POLLIN
++		};
++
++		/* Wait for fork() to stop at UFFD_EVENT_FORK. */
++		poll(&pfd, 1, TIMEOUT_NS / 1000000);
++		bpf_link__destroy(link);
++		/* Resume fork(). */
++		_exit(read(uffd, &msg, sizeof(msg)) != sizeof(msg));
++	}
++
++	/*
++	 * Close the parent's copy of the link so the detacher has
++	 * the only one.
++	 */
++	bpf_link__destroy(link);
++	if (!ASSERT_GT(detacher, 0, "fork_detacher"))
++		goto out;
++
++	/* Register the region now so fork() will begin to emit
++	 * userfaultfd event and wait on the detacher to consume it.
++	 */
++	ASSERT_OK(ioctl(uffd, UFFDIO_REGISTER, &reg), "uffdio_register");
++	child = fork();
++	if (child == 0) {
++		uprobe_busy_mm_func();
++		_exit(0);
++	}
++	if (ASSERT_GT(child, 0, "fork_child")) {
++		ASSERT_EQ(waitpid(child, &status, 0), child, "wait_child");
++		ASSERT_OK(status, "child_status");
++	}
++	ASSERT_EQ(waitpid(detacher, &status, 0), detacher, "wait_detacher");
++	ASSERT_OK(status, "detacher_status");
++
++	ASSERT_EQ(read(event, &hits, sizeof(hits)), sizeof(hits), "read_hits");
++	ASSERT_EQ(hits, 1, "hits");
++
++out:
++	if (uffd >= 0)
++		close(uffd);
++	if (event >= 0)
++		close(event);
++
++	munmap(page, getpagesize());
++}
++
++void serial_test_uprobe_busy_mm(void)
++{
++	struct uprobe_busy_mm *skel;
++
++	skel = uprobe_busy_mm__open_and_load();
++	if (!ASSERT_OK_PTR(skel, "uprobe_busy_mm__open_and_load"))
++		return;
++
++	if (test__start_subtest("fork_multi"))
++		test_fork(skel, true);
++	if (test__start_subtest("fork_perf"))
++		test_fork(skel, false);
++	if (test__start_subtest("fork_inherit"))
++		test_fork_inherit(skel);
++	if (test__start_subtest("fork_not_blocked"))
++		test_fork_not_blocked(skel);
++	if (test__start_subtest("attach_not_blocked"))
++		test_attach_not_blocked(skel);
++
++	uprobe_busy_mm__destroy(skel);
++}
+diff --git a/tools/testing/selftests/bpf/progs/uprobe_busy_mm.c b/tools/testing/selftests/bpf/progs/uprobe_busy_mm.c
+new file mode 100644
+index 000000000000..c07a9961db13
+--- /dev/null
++++ b/tools/testing/selftests/bpf/progs/uprobe_busy_mm.c
+@@ -0,0 +1,22 @@
++// SPDX-License-Identifier: GPL-2.0
++#include <linux/bpf.h>
++#include <bpf/bpf_helpers.h>
++#include <bpf/bpf_tracing.h>
++
++char _license[] SEC("license") = "GPL";
++
++__u64 hits;
++
++SEC("uprobe.multi")
++int probe_multi(struct pt_regs *ctx)
++{
++	__sync_fetch_and_add(&hits, 1);
++	return 0;
++}
++
++SEC("uprobe")
++int probe_perf(struct pt_regs *ctx)
++{
++	__sync_fetch_and_add(&hits, 1);
++	return 0;
++}
 -- 
 2.56.1
 
