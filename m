@@ -1,82 +1,83 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1DD9C606A338
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 20:42:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5C547606A69F
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 20:43:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AJKCSbYi
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ffpA/tAS
 Received: by kanga.kvack.org (Postfix)
-	id BD9686B066A; Wed, 16 Dec 2026 15:42:19 -0500 (EST)
+	id 5C0216B066C; Wed, 16 Dec 2026 15:43:33 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B88116B066B; Wed, 16 Dec 2026 15:42:19 -0500 (EST)
+	id 5981E6B066D; Wed, 16 Dec 2026 15:43:33 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id A9FCB6B066C; Wed, 16 Dec 2026 15:42:19 -0500 (EST)
+	id 486FA6B066E; Wed, 16 Dec 2026 15:43:33 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 756566B066A
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 15:42:19 -0500 (EST)
-Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 35488C0D61
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 20:42:18 +0000 (UTC)
-X-FDA: 85551018756.16.DE55BAD
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf14.hostedemail.com (Postfix) with ESMTP id 7DC89100016
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 20:42:15 +0000 (UTC)
-Authentication-Results: imf14.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=AJKCSbYi;
-	spf=pass (imf14.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id 16CAA6B066C
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 15:43:33 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 4F77EC0B5E
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 20:43:32 +0000 (UTC)
+X-FDA: 85551021864.12.1608E4A
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf19.hostedemail.com (Postfix) with ESMTP id 773C51A0007
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 20:43:30 +0000 (UTC)
+Authentication-Results: imf19.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="ffpA/tAS";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf19.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797453735;
-	b=oHbS1/j4rAnMFL8ohsNvvMD8c/xMly0qBHcGjk1JX4tL2Tr7RAE7c7YNoDD5/y+0Ga5fxl
-	EB6gUV4wjHRPegv7YxPIyOnjVMM/UdlVT4Po+qGwF051xo99U/geIUbbO8+RA/Z++YlnAR
-	ew07IBs/NwSmxSxgFRWihWMOgA+a3GA=
+	t=1797453810;
+	b=wmcEGPB0zstqu7RqnFxmURoXbIJDHuXEroG5LS1hYamlooNyrmfC7TYUkZmb6z2cJo6bjZ
+	VEmB6gHYnVBjF6z1RBBGkVamQhABuxmYITBv5l6C3xRD4f3dGCV5QianfTSPu+lSdXRqDK
+	eBlQuswRVP6hvfMYi4VYgGzlGBPHEOM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797453735;
+	s=arc-20220608; t=1797453810;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=cLCyGU1k7w7Cmopnb03YRlzvwnnBo1qgTc9oe7tn0wo=;
-	b=cD0h+yzWuO3KFCv0mGMboS947VM3EwUMluzn7ho/Vr9R99sghwW3YUT8ggq/zdmej/FsGz
-	Cutft8q2FRGcJpN+MCEF+CNcF5qrngSsHYqtIRI69hNtkn7jNMik0jUO/D8IEPft+vXZFk
-	YIh2JZJX6jU5z/sqpLPTfA7FJ3l+a5g=
+	bh=vq0+xqYkWK+Ejgy25ql54iCJQT36+VE1M35rz6JJiOg=;
+	b=pmTmx0iwQgoR5S20236rMHWqvl41FxlN9RFCQFpo7/cdg2CO5bGeI13zVMQ2uHcDrrj2dL
+	h+jCwKnG3sN4zB2zXtvXEEtY52rmfO1vOVkx1z8IEYmQ+Jv21Zao81Cepe6QQO7pGH494N
+	Cc9m7ntw5FJBabBSAQhC/6DVpPR9Vfw=
 ARC-Authentication-Results: i=1;
-	imf14.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=AJKCSbYi;
-	spf=pass (imf14.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf19.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="ffpA/tAS";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf19.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id A9DE0600D9;
-	Wed, 16 Dec 2026 20:42:14 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D54A41F00936;
-	Wed, 16 Dec 2026 20:42:10 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id A3EDB4111E;
+	Wed, 16 Dec 2026 20:43:29 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 435C11F00936;
+	Wed, 16 Dec 2026 20:43:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797453734;
-	bh=cLCyGU1k7w7Cmopnb03YRlzvwnnBo1qgTc9oe7tn0wo=;
+	s=k20260515; t=1797453809;
+	bh=vq0+xqYkWK+Ejgy25ql54iCJQT36+VE1M35rz6JJiOg=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=AJKCSbYi0IlmUbENA9ygaKqh70lQqqZ0i8GcjJ+JwK49ZjERnqtaJDP2coHiwUUY4
-	 d2NwwInYxyHRU6nKsDSHXNqwjkRouYA9WOTnjqHg9BjfXGgSzJUdkE2bgllGpdxVIg
-	 CSX92Gpl/stCYaClSFC+pQXH+WoDEld7+xzfIjCsvwvP7yk4ULNAtw4CTultXluKzR
-	 UEoaDLjIsDqjVWPFN44h8IZJ5hO25egy0qVLnkPBXzAUPKzWjbVelt9dJZugA8/5c3
-	 gIEICQkdWGilgjjk9bECQEBL1JLip66ewU4Jc526q2tuzotVTSMsHFfl6as1jiNJdB
-	 7FXib3wd/Bsvg==
-Message-ID: <0905a1a6-a05d-4cd0-a58c-ce338ee9c667@kernel.org>
-Date: Wed, 16 Dec 2026 21:42:07 +0100
+	b=ffpA/tASO5PNPvcNFx6HiwKM24ZqnTZWkLoI3fu+WhDOJdXIC/Vv7kpiIkn27/L5b
+	 4jQtAA86Yzn4QxxtB3aTPw8EoK5DSFgoFJO8Mzy1kgLGuooX0mzrZqgNK68p8bC6hd
+	 FTHOTZBlyB8vwfYZtR1OU9bTHfrWt/r/e4qSrj8sfzrNOXpQmcB5Ii7XLiYiFY7MyA
+	 V6zyF52/mRG0wG8P1ts8C79moscRqlGWWGTJyIjBpBb3zCq8b3+RYsX4Ejt/wKw2Xu
+	 p6K7UhSi8XBXpzArfOv5La2CIWtAvx4ANy0mhkIS9UTXjHOYatLViAUSNSfKdfRHD0
+	 KyUYAqDrJ3KIw==
+Message-ID: <cdfebdbc-00f5-4e67-be5a-392c91c053c7@kernel.org>
+Date: Wed, 16 Dec 2026 21:43:20 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] mm/gup: don't return -EAGAIN to a killed task
-To: Chris Mason <mason@kernel.org>, John Hubbard <jhubbard@nvidia.com>,
- linux-mm@kvack.org
-Cc: Andrew Morton <akpm@linux-foundation.org>,
- Matthew Wilcox <willy@infradead.org>, Jason Gunthorpe <jgg@nvidia.com>,
- Peter Xu <peterx@redhat.com>, Mike Rapoport <rppt@kernel.org>,
- Christoph Hellwig <hch@lst.de>, Carlos Maiolino <cem@kernel.org>,
- linux-xfs@vger.kernel.org, linux-fsdevel@vger.kernel.org
-References: <20261216185153.1391-1-mason@kernel.org>
- <b2427dbc-1fdb-423c-9da0-215983a0942c@kernel.org>
- <1797453046.1.2.0@kernel.org>
+Subject: Re: [PATCH] mm/mglru: guard the raw PG_referenced helpers
+To: Barry Song <baohua@kernel.org>, Zicheng Wang <wangzicheng@honor.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Ji Zhang <zhangji1@honor.com>,
+ Tao Wang <tao.wangtao@honor.com>, Kairui Song <kasong@tencent.com>,
+ Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>,
+ Axel Rasmussen <axelrasmussen@google.com>, Baoquan He
+ <baoquan.he@linux.dev>, Baolin Wang <baolin.wang@linux.alibaba.com>,
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ Hugh Dickins <hughd@google.com>, linux-mm@kvack.org
+References: <20261215094233.2328761-1-wangzicheng@honor.com>
+ <CAGsJ_4x=+Aas6Q0wv_QCZbtnJD0xDKMwcCvB+_TPsxFAOLk+yA@mail.gmail.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -123,21 +124,22 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <1797453046.1.2.0@kernel.org>
+In-Reply-To: <CAGsJ_4x=+Aas6Q0wv_QCZbtnJD0xDKMwcCvB+_TPsxFAOLk+yA@mail.gmail.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 7DC89100016
-X-Stat-Signature: tpzt1fjj9b4f8shmqrg55dtadsmoxf9n
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Queue-Id: 773C51A0007
+X-Stat-Signature: rojuxyf3ysedkbm4ruxh3bqpntgeh7ro
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797453735-869971
-X-HE-Meta: U2FsdGVkX191Jm1pszzVLNYAsEDIOVVzNBpa9Xq6mTaAvbTqm9myRVdu2MKoaRejnF51Cy/9Mz6IaGm6yuZGd+VcDV1gWlyx1Z93Xz+snuS6xT8Xk/pbeGXgcFINDnEISysu6+EoGeJt/r1SCK0T46V3zT4B2ckEpWEZRiE6k79NJDVGRdaqy/xG1S6doZ29EBA5WXTok3zrNmUhq8enWOvM0qjJjfDTE6JcHg8/47EQK6P4NxwW0THpHceAqYzJ8UOqbsA9km9OTRfx5f8uBP/oE21kg5kivT+G9aNxXZjThP2OwPWB5hkkt7e0EjjX8lxpqBJkM0HYDblPRjG15b7WTd8yNww7H6NRcUXsQ4JqZwpKzcJ7689OUrLJil6NPJxhboflpZQcAxM34F/+ojuEM7KWANdt33mpJAuEh5s4v4YUruJNQOXTIR0LEjrXAVjwoQ8PWOa+6u0EdLKKbCS2qL2yGcy1h4GWlBApoPJQPiRyKSGlLHVFOhpIaefLeetXrWfIfkPJJupCnbtEAMgWhoQ4rAUu9GeERQybQqsQzgDZR2ZGAL3BAfmnjLFmglVF176QKc9q9nIaEm9H09tWbzgF8toPzUXnjCtiQnjR5z7piaygpas9od2r2kHg/sKl01IxYEMe0wm1ExEIRILgN0TxmyOCll9jWa3bmwnZ4oRhF4TCtqM2PCqwnXKqRKXpGHVQwjy6vt6vwasGpLj28o0XyUNkPbrudko8TWt2PXEg5Mqs0YyWGk2DYTzV28BXyRgG1lR1f2SuMCwKrr+JbS17xHaKCRzRzvoPu8UnPMQMucDpa8ehiSQeO/CVo3eKgG5Jp4TIm+BezplxIgAV/5rvEVrVHacjRLahQKfu05UI/xOtCDS9RXnn5JLuU9gZ7zzHJguWh0z7nZ+9QuewaupSYMHhA6iD7bVXjgqhuxtLamiDLkT+JrQk7oI5aduBaM7IN1zHnTykHc4
- oQLix/Nq
- GTRxTReMqUyuadsd0uUq3oc01f0vlVtK85EQje+d0HyCLLJrrXwq3T4yz13mRXWBfeMXCt68YQAPlaP9V4jqNEBhxoixw2n4N3eBS/EjC9bC+LI9FPO+cxk2j6kW12+Uo9L3UyiwZ02wtXspdoqLfsv3QeLN4O+ZkRqgPKumFCMCJJGfT0afotGyzu++JqLBP+b3UplIh65EMorS6Q08P3AnVfwOyZnM1LoL+WL5CMHqbxpVBOTsW2CxBEA3Wj+0qMHBDx7XNRBMIgq1OPzQUCGB2HlfzWZ+Q2ttFK7/8WfUW+Cd717bAiwBcxvM5UIfYoj5uQgG3BKEjOwHt3Q7vs+Y6VttsjW/GFw9tsrHaADJAZe0L6Fq9Vc6P+DGbIm3uRWhCRZxnglnFjyn9OSNmV3Xp3ehAtHuHwavVentEv/Aq6fyafDDDLnMS/yHQ/VEZLU3pqYpdAK3jLJWb7SzVATGV4gBqQh/9F9tb9BR6wY2K11MS0zqwhRnMTv/FIft/fNlktH8hdgUpmrABHHUh7Hfn8A==
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
+X-HE-Tag: 1797453810-196233
+X-HE-Meta: U2FsdGVkX1/6TMTctYeTF6UILiRl2rSRPnhT6KVmv1TCydFTDq2XWpe2PlAcgvL//k6jKVctdXw/V0+/aAAjChyI5I5ZSFKhj7zkkJAATWKGk/NHvvnfYKdYKknWNKhn1Ns9w4heUx3kSyd2frqVV7Sm1em8NAVU1cxjVBIDYvO8pusfvnsXqPwfWlTtu31Qep4P+lNXGYklAPRqPvoCRVeaStCo24Pa3XaLNTrDWGnmYz3dto4yRsL5WaV7ied5KUbE6dwd7Hu6T181SypaBfWVfvTvLt0UoKlkxMZYrh0ocJ/RH9DZsS2PIuTtRS6W1NBQpECoyPAMoUnVgauUHvka6XtORne5KiiykUOuEKPnfPG6p7lR59f0jjngYTCOO5g2FXnOkSuDfJ2V1dC+yKDdhhqruw9S5UMJoAQa8SKiQUFRZvHBgOxYxtHhlGiDY+x/rESgiCUzaYB5tI0bAcMsC0qxZdjUCeTYZzahEIxHFj61aLSrUhRBfEQqHchAgYETZXWH71K7u/mvsDIYfw/c6EhPOHFs+fi8kvJPWu4MZN9TC/R2iUlISQY+Ke0JN+U3HEcpBYeZXc+97TOEkQEbpUp93Mff95FPS6/BZTSoZ0YogQWMnEqskMFroI6fu5inPJXCK97xdkxd4ghZgEuTXWlNs1y5dZajuujWMZaT2lEcFwyc8auAks6b8l2kOzMPnxfGyUTnCDAkXHU8Ym1Jonysur522UphuSq/grr4zD1CGRkxNxU5/QdAHXMw5V+QXYlTbA97J/gEGSXVUvPVtFRChmZv12a/Vnnb08aqJlmD/q3GWqaUCYddQLz6hp/bmMVYzZ+u8thkdoYt2wkti9hZleAz02P8IPK/4/0uBGKNTYg/mPpiZya5m1p9/ZFEDEOs0gbuLtQAGTXXAadg+uGG6XCXCUUDlM2eeCOswYjsySWa+EsJxglG1LPZBEx9rItX1/NkLYUGuwa
+ FhJ9YcIS
+ CZICDneA+fLgUDL9Jd1dDO+5XYmAz17Smlz34Ryzw24goLxLkctg8SrgC4ZFfineE/kwU2X7USJa3UBaMxjjQbcC3XoHEUlH3KR8HQjvYxTepYy2v/o1sUUBmZFoW5y2focE83RYVEJhbyraIdr47hl1vaH5SHAcBM2Te3D01+hbhAjBh0/Dd7pHg2uygUFJrTro3jByYoQFUc8xp3p8sod4n0Gy2QgPDU5Drrwi7AULpiiXKUbvDnxjrrSQcsRXIeh9XZvhKvWbyfDD5Yyfx0TLwNEAEI6UENBkZNfoFseO9B3EOkFHsx8rDSMG58ZRDpXX8nrrfGrhnfnmqJ/0e0GPIPh70N6/cefMwzaBV9CcJvDwHQoU5N/+i+tG6I+nSL3Y3JQ6BEs+UzByxfM4hCdY5AfDfb0dVKr95jUdCRL/LhGS1AgvDzIbGztKV3sFGzBr3zgt4G51jDwjXf9q6/61lWEFRAhgU8SPx0b0le0HKU6+2ue17Tj9Ys6Vu66KOD0aJaa1E27mfOvJRp2tjIEpCP5U+WRH8X+jxrn2dKqVceFln3MOYN9yjQeT4/Jcsc+U2KQ4ggixsQaXPAnjcm4kjl9bIrw6/Yq7Jmtft6vBzm43/Jxx7mhmznCN/UwpJhOnsqFRZ6uH9uuIrKqAgKL09UI9i8/pYIY28
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -146,53 +148,147 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/16/26 21:34, Chris Mason wrote:
-> On Wed, Dec 16, 2026, at 3:02 PM, David Hildenbrand (Arm) wrote:
->> On 12/16/26 20:13, Chris Mason wrote:
->>> XFS writes data to the wrong offset or spins a CPU if a task is killed
->>> while its direct write waits for the mmap_lock.
->>>
->>> __get_user_pages_locked() returns -EAGAIN if a fatal signal interrupts
->>> its initial wait for the lock. XFS retries a blocking write on -EAGAIN, and
->>> if part of the buffer was already written, the retry may land the rest in the
->>> wrong place (the original file offset).
->>>
->>> The fix used here is to pass on the lock's own error. Today that's
->>> always -EINTR, which GUP already returns elsewhere for a fatal signal.
->>>
->>> Without "iomap: don't report -EINTR from direct I/O to fserror", iomap
->>> reports this -EINTR to fanotify, as it already does with GUP's others.
->>>
->>> Fixes: b2a72dff85fa ("mm/gup: have internal functions get the mmap_read_lock()")
->>> Suggested-by: John Hubbard <jhubbard@nvidia.com>
->>> Link: https://lore.kernel.org/all/9603d0b4-ef29-4b14-a2e3-7f25a6a3462c@nvidia.com/
->>> Signed-off-by: Chris Mason <mason@kernel.org>
+On 12/16/26 21:36, Barry Song wrote:
+> On Tue, Dec 15, 2026 at 5:43 PM Zicheng Wang <wangzicheng@honor.com> wrote:
 >>
->> Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
+>> Under MGLRU, PG_referenced and PG_workingset are the low two bits of
+>> the per-folio LRU refs count, so both bits clear does not mean the
+>> folio was not accessed: refs 4 is 0b100.  Treating them as independent
+>> flags has already bitten twice [1][2].
 >>
->> I'm trying to figure out how urgent that is for 7.4, as the interaction with the
->> other commits below confuse me.
+>> folio_set_workingset() already warns when called on a folio still on a
+>> gen list, where the raw bit is part of the count [3].  Do the same for
+>> the PG_referenced helpers: move them from page-flags.h into mm_inline.h
+>> and give the four mutators the same guard.  folio_test_referenced()
+>> keeps reading bit 0 alone, warning free: it is the classical LRU test,
+>> folio_test_lru_refs() is the refs-aware one.
 >>
->> The commit it fixes is 3 years old and you didn't cc stable. That's the
->> confusing bit if this actually belongs with another fix.
+>> shmem_get_folio_gfp() marks a freshly allocated SGP_WRITE folio
+>> referenced, but folio_add_lru() may already have put the folio on a gen
+>> list by then, so convert it to folio_inc_lru_refs_fast(), which raises
+>> refs from 0 to LRU_REFS_REFERENCED without promoting and does not warn.
 >>
->> So how urgent is this?
+>> lru_get_gen_flags() is built with CONFIG_LRU_GEN off as well, where it
+>> returns -1 unconditionally, so the guard is a no-op there.  The other
+>> callers never see a folio on a gen list.
+>>
+>> [1]
+>> https://lore.kernel.org/linux-mm/20261202-mglru-fg-v7-13-5965a96d86d0@tencent.com
+>> [2]
+>> https://lore.kernel.org/linux-mm/20261202-mglru-fg-v7-12-5965a96d86d0@tencent.com
+>> [3]
+>> https://lore.kernel.org/linux-mm/20261209-mglru-fg-v9-17-9a20fce0c70d@tencent.com
+>>
+>> The changelog was prepared with AI assistance. Verified with x86_64
+>> builds across CONFIG_LRU_GEN/CONFIG_DEBUG_VM and QEMU testing.
+>>
+>> Signed-off-by: Zicheng Wang <wangzicheng@honor.com>
+>>
+>> ---
+>>  include/linux/mm_inline.h  | 44 ++++++++++++++++++++++++++++++++++++++
+>>  include/linux/page-flags.h |  3 ---
+>>  mm/shmem.c                 |  3 ++-
+>>  3 files changed, 46 insertions(+), 4 deletions(-)
+>>
+>> diff --git a/include/linux/mm_inline.h b/include/linux/mm_inline.h
+>> index 01cc4da50da9..b09b2054458a 100644
+>> --- a/include/linux/mm_inline.h
+>> +++ b/include/linux/mm_inline.h
+>> @@ -261,6 +261,50 @@ static inline unsigned int folio_lru_refs(const struct folio *folio)
+>>         return lru_get_refs_flags(READ_ONCE(*const_folio_flags(folio, 0)));
+>>  }
+>>
+>> +/*
+>> + * Raw PG_referenced accessors.  Under MGLRU this bit is only bit 0 of the
+>> + * folio LRU refs count, so the mutators below warn on a folio still on a
+>> + * gen list, like folio_set_workingset() does.  For the classical LRU the
+>> + * bit is the whole referenced state.
+>> + */
+>> +static __always_inline bool folio_test_referenced(const struct folio *folio)
+>> +{
+>> +       /* Under MGLRU use folio_test_lru_refs(): this misses refs 2, 4 and 6. */
+>> +       return test_bit(PG_referenced, const_folio_flags(folio, 0));
+>> +}
+>> +
+>> +static __always_inline void folio_set_referenced(struct folio *folio)
+>> +{
+>> +       set_bit(PG_referenced, folio_flags(folio, 0));
+>> +
+>> +       VM_WARN_ON_ONCE(lru_get_gen_flags(READ_ONCE(*const_folio_flags(folio, 0))) != -1);
+>> +}
+>> +
+>> +static __always_inline void __folio_set_referenced(struct folio *folio)
+>> +{
+>> +       __set_bit(PG_referenced, folio_flags(folio, 0));
+>> +
+>> +       VM_WARN_ON_ONCE(lru_get_gen_flags(READ_ONCE(*const_folio_flags(folio, 0))) != -1);
+>> +}
+>> +
+>> +static __always_inline void folio_clear_referenced(struct folio *folio)
+>> +{
+>> +       clear_bit(PG_referenced, folio_flags(folio, 0));
+>> +
+>> +       VM_WARN_ON_ONCE(lru_get_gen_flags(READ_ONCE(*const_folio_flags(folio, 0))) != -1);
+>> +}
+>> +
+>> +static __always_inline bool folio_test_clear_referenced(struct folio *folio)
+>> +{
+>> +       bool referenced;
+>> +
+>> +       referenced = test_and_clear_bit(PG_referenced, folio_flags(folio, 0));
+>> +
+>> +       VM_WARN_ON_ONCE(lru_get_gen_flags(READ_ONCE(*const_folio_flags(folio, 0))) != -1);
+>> +
+>> +       return referenced;
+>> +}
 > 
-> Strictly speaking 3779fe1637ab made it possible for XFS to hit this in
-> the more common aligned case, and that's a 7.4-rc regression I added.
-
-If it fixes a 7.4 regression, then the fixes tag is incomplete I am afraid.
-
+> I'd prefer not to increase the LOC in mm_inline.h any further.
 > 
-> I really don't like slipping in changes late, so I personally would wait
-> for 7.5. I'll defer to the xfs crew on cc:stable vs trying to put this
-> in now.
+> Assuming the shmem.c change below is handled in a separate patch,
+> there will be only one remaining caller of folio_set_referenced()
+> in mm/vmscan.c. Could we convert that caller and get rid of
+> folio_set_referenced() altogether?
+> 
+> Many of the remaining helpers could probably be moved to mm/vmscan.h
+> as well.
+> 
+>> +
+>>  /*
+>>   * Referenced at least twice. Unlike lru_refs_is_active() this is not
+>>   * bounds-checked: folio_inc_lru_refs() evaluates refs unclamped.
+>> diff --git a/include/linux/page-flags.h b/include/linux/page-flags.h
+>> index 0da1f1ec2e23..e9ffee7f5e2b 100644
+>> --- a/include/linux/page-flags.h
+>> +++ b/include/linux/page-flags.h
+>> @@ -544,9 +544,6 @@ static inline int TestClearPage##uname(struct page *page) { return 0; }
+>>
+>>  __PAGEFLAG(Locked, locked, PF_NO_TAIL)
+>>  FOLIO_FLAG(waiters, FOLIO_HEAD_PAGE)
+>> -FOLIO_FLAG(referenced, FOLIO_HEAD_PAGE)
+>> -       FOLIO_TEST_CLEAR_FLAG(referenced, FOLIO_HEAD_PAGE)
+>> -       __FOLIO_SET_FLAG(referenced, FOLIO_HEAD_PAGE)
+>>  PAGEFLAG(Dirty, dirty, PF_HEAD) TESTSCFLAG(Dirty, dirty, PF_HEAD)
+>>         __CLEARPAGEFLAG(Dirty, dirty, PF_HEAD)
+>>  PAGEFLAG(LRU, lru, PF_HEAD) __CLEARPAGEFLAG(LRU, lru, PF_HEAD)
+>> diff --git a/mm/shmem.c b/mm/shmem.c
+>> index eba2a22af9a0..ea824ae5c513 100644
+>> --- a/mm/shmem.c
+>> +++ b/mm/shmem.c
+>> @@ -2826,8 +2826,9 @@ static int shmem_get_folio_gfp(struct inode *inode, pgoff_t index,
+>>  alloced:
+>>         alloced = true;
+>>
+>> +       /* folio_add_lru() may have already put the folio on a gen list */
+>>         if (sgp == SGP_WRITE)
+>> -               folio_set_referenced(folio);
+>> +               folio_inc_lru_refs_fast(folio);
+> 
+> Could we handle this in a separate patch?
 
-I can ask Linus to pick this directly, but then the Fixes tag and the commit
-message really must describe why this needs to be in 7.4.
+Also, this is stuff that should go through core.git. Please don't indicate it as
+"mm/mglru", as that usually results in me "ignoring" it :)
 
-The fix itself is trivial. But fixing something 3 year old that nobody cared
-about so far is misleading.
+mm: guard the raw PG_referenced helpers
 
 -- 
 Cheers,
