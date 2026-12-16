@@ -1,94 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 867AB606A31F
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 08:44:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DBAD4606A321
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 08:47:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T8eHr606
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=MDhMq6Df
 Received: by kanga.kvack.org (Postfix)
-	id 026FD6B05B7; Wed, 16 Dec 2026 03:43:45 -0500 (EST)
+	id B2CB66B05B2; Wed, 16 Dec 2026 03:47:42 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id F1A9A6B05B8; Wed, 16 Dec 2026 03:43:44 -0500 (EST)
+	id ADD5D6B05B3; Wed, 16 Dec 2026 03:47:42 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id DBACF6B05B9; Wed, 16 Dec 2026 03:43:44 -0500 (EST)
+	id 9E4346B05BC; Wed, 16 Dec 2026 03:47:42 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 7724E6B05B7
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 03:43:44 -0500 (EST)
-Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 37A8AC0971
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 08:43:40 +0000 (UTC)
-X-FDA: 85549207800.01.E074A3A
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf08.hostedemail.com (Postfix) with ESMTP id 9236116000A
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 08:43:38 +0000 (UTC)
-Authentication-Results: imf08.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=T8eHr606;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf08.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id 7A7CE6B05B2
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 03:47:42 -0500 (EST)
+Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 95850C0974
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 08:47:39 +0000 (UTC)
+X-FDA: 85549217838.16.D84DACA
+Received: from va-1-111.ptr.blmpb.com (va-1-111.ptr.blmpb.com [209.127.230.111])
+	by imf27.hostedemail.com (Postfix) with ESMTP id 51BD340006
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 08:47:37 +0000 (UTC)
+Authentication-Results: imf27.hostedemail.com;
+	dkim=pass header.d=bytedance.com header.s=2212171451 header.b=MDhMq6Df;
+	dmarc=pass (policy=quarantine) header.from=bytedance.com;
+	spf=pass (imf27.hostedemail.com: domain of liuxiang.277@bytedance.com designates 209.127.230.111 as permitted sender) smtp.mailfrom=liuxiang.277@bytedance.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797410618;
-	b=U66lwq1iFWsQUASGz/xkvM5yitg77XyvBxi5bzZMwBXQ+lzF0u7w+OqQ5t3w/1rxEOL09A
-	i52xQuto91zXSFoaQQLVlSKxGcuV5iSzzc82yDKZk1ygyPAhYfATf8wLX5kkb+lUa+I7Lv
-	gvIQ+PBgxU2AKQWijIrWDg2zVXWWIfM=
+	t=1797410858;
+	b=WxoTtBzwj99jcZZ86wfO2NUFwE89wHV9V7biXOCYBi+m7B2WkAs8vPEzxS6NqSD4hj9Gk7
+	99lxFv7tRHq7U6b/bR5mpSu1NC3EM+1tYES7iUqfAhNoD21/SKJB507fItnYRntdYDmIOS
+	I9PplMmHVTx+lV5Khi6VDqYRaNK7og8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797410618;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797410858;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=svfbYpGp2AQSxbGa/GzRXm1IaxWFQoLhtDE2LaOdKts=;
-	b=Vth/JIz1MIPrf+dpuSP35tRr+mQ7F0CxHVw7yJlLqr8iukSb5O491xElKFrU1PR8Va3qP0
-	Qh4/UB/FUWG9vE0c77WqpMYzfNChnWOkF5VSs1Qwl+obN1absMH8CbZaU4F62q7Jicrv5V
-	fV7hRn/jvleZTYccI6wKhCls48GT73U=
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=0QIj6EId/HrY+hS2B3uF/HqcZJyNNxvNIVpMB0EuVkY=;
+	b=nyA5ojD7o33IJP94RbRzxUfV6gQJOobQFLmI6rfodNxOFrAy/XzMtvfe3JtZVZDIMP07b5
+	9q6p3OHWaIrsFQiVayfTPP0lm+sOOMrtd0ai1mm1zUPmokouyzM7Br7jiGWF3apz/RrUAX
+	eB4+xyJvM/+YrLDJ/lnjSx+AX9TUH70=
 ARC-Authentication-Results: i=1;
-	imf08.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=T8eHr606;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf08.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 2521E61DE0;
-	Wed, 16 Dec 2026 08:43:38 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 539501F00936;
-	Wed, 16 Dec 2026 08:43:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797410617;
-	bh=svfbYpGp2AQSxbGa/GzRXm1IaxWFQoLhtDE2LaOdKts=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=T8eHr606/dpDI/W3NJF1oLb/iSs76pD+5DOotytwXF30KhDxxKoBIUWNfIBCcIjZE
-	 tHAPpAgbQnIOoDb2iYcq6P9aP8kMc+S4QNjjc83NQyaYG7Qbtx4CQLfQ8awrTJNw5C
-	 xXvVvN+DIh2QqknFDqb60Tv6pw2VvWL5AXhcLZqs4oa/ikNIgF2T0hJ0ZTSV5vBQXL
-	 WT/HMaXBMlssQBrObHeMmyTBpM8YeXvXTuQZv1xv11em2poqdQ496HcltZLFhdFoPJ
-	 kgbuAIpFnUvuY9BMcK2g3KC6T4GPgMEcgJWX9L8U6B4U09EQCx0G7mTrCJibbCnF4b
-	 8Eeub0UNxaNvQ==
-Message-ID: <sashiko-outbox-272551@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 06/10] crypto: acomp - Define a unit_size in struct
- acomp_req to enable batching mm: zswap: Set the unit size for zswap to
- PAGE_SIZE
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>, hannes@cmpxchg.org, yosry@kernel.org, nphamcs@gmail.com, chengming.zhou@linux.dev, akpm@linux-foundation.org, linux-mm@kvack.org, herbert@gondor.apana.org.au, davem@davemloft.net, linux-crypto@vger.kernel.org
-Cc: rientjes@google.com, willy@infradead.org, senozhatsky@chromium.org
-In-Reply-To: <20261215084216.426-7-kanchanapsridhar2026@gmail.com>
-References: <20261215084216.426-1-kanchanapsridhar2026@gmail.com>
- <20261215084216.426-7-kanchanapsridhar2026@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	imf27.hostedemail.com;
+	dkim=pass header.d=bytedance.com header.s=2212171451 header.b=MDhMq6Df;
+	dmarc=pass (policy=quarantine) header.from=bytedance.com;
+	spf=pass (imf27.hostedemail.com: domain of liuxiang.277@bytedance.com designates 209.127.230.111 as permitted sender) smtp.mailfrom=liuxiang.277@bytedance.com
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1797410852; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=0QIj6EId/HrY+hS2B3uF/HqcZJyNNxvNIVpMB0EuVkY=;
+ b=MDhMq6DfOjP98Z/o+K/3a3+fXCSdBdost/NLhHk11dB2gSsrJ2P+278TATPx7B4JarfBHn
+ m7Gu/Rn8AsoiUsGtfTM6a2j5kNedHYljjM7vMEnL0yjWeuoIz/P1XHUn14BCuqC//qxpiN
+ ExQK4JWte/dCtHG8ZXkGLwg4qDPkZEmlh0YYUrpFbb6GZv3yEsNwIHYYmb4xo11ew9uejk
+ 5hqtZdvxFM8p7bWZQODno25iQi02/aqnJ0Cov+MdT5Lbxgo0SD+0xbPZtES+HVXfYDAupu
+ BA4zdFQctFEBMoHOiSOYMb5CRDv8eulKqhRa0gDEsGLdsI3imfAK9sLmkDycOA==
+Cc: "Johannes Weiner" <hannes@cmpxchg.org>, 
+	"Michal Hocko" <mhocko@kernel.org>, "Qi Zheng" <qi.zheng@linux.dev>, 
+	"Shakeel Butt" <shakeel.butt@linux.dev>, 
+	"Axel Rasmussen" <axelrasmussen@google.com>, 
+	"Yuanchu Xie" <yuanchu@google.com>, "Wei Xu" <weixugc@google.com>, 
+	"Baoquan He" <baoquan.he@linux.dev>, 
+	"Baolin Wang" <baolin.wang@linux.alibaba.com>, 
+	"Yu Zhao" <yuzhao@google.com>, "wang lian" <lianux.mm@gmail.com>, 
+	<linux-mm@kvack.org>, <linux-kernel@vger.kernel.org>
+Date: Wed, 16 Dec 2026 16:47:11 +0800
+X-Original-From: Xiang Liu <liuxiang.277@bytedance.com>
+To: "Andrew Morton" <akpm@linux-foundation.org>, 
+	"Kairui Song" <kasong@tencent.com>, "Barry Song" <baohua@kernel.org>, 
+	"Bo Zhang" <zhangbo56@xiaomi.com>
+Message-Id: <20261216084713.3037720-1-liuxiang.277@bytedance.com>
+From: "Xiang Liu" <liuxiang.277@bytedance.com>
+Subject: [PATCH v3 0/2] mm/mglru: fix premature OOM under min_ttl_ms
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 08:43:36 +0000
-X-Rspamd-Server: rspam02
-X-Rspam-User:
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+Mime-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+X-Mailer: git-send-email 2.20.1
+X-Lms-Return-Path: <lba+26b225022+ae3e87+kvack.org+liuxiang.277@bytedance.com>
+X-Stat-Signature: fppj4dcagck1rm6nuzzhnxig1t9aqxex
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Stat-Signature: 498wbs5ayx68nod899791c8ngr3kmxjq
-X-Rspamd-Queue-Id: 9236116000A
-X-HE-Tag: 1797410618-261948
-X-HE-Meta: U2FsdGVkX19ZQPthYT37M+PvlahsC0nhdi3vTwSgdbJEoObIHJwxf0B6P28J6/6jhXzKkcxblFYE6tN3lckWuHIaQ/y5p9WR+8BjxzPaM7g0V5czOtkXpVRqU0ZUL9EY6BCJo0wOxWpK9jUGlmGKHZ9nisfjfxKm3YeOa3QsC/uBHMRdbLfSPzSm51+yGNJKUp2FJn0RupPOmOd6LJsWPyDziMm688bs3UkimL88nC9NSqOSpUh6wUIob97+GaC4hwEFykHLAI7B63UMlbtWydJt11JuMIEcj7NiMN9w1h8/gA7R+IV5Ma2r+2FRXDpsc9FZCRUVg4NdKUWEzv6EOGhckxdRvZf5W9MlazCWzaDLu2PdD3hlu5X460t67DJL881IjsMDIMvzSVvuycFlGrlCUXbXFzEie814Cl0k/MYTVkoI5eOwW/5OJBBi4nIvRWqC//SBsqcYprE93GCwOajZEkKgVsJ73IfcsdRfEDisIbK9atFDDYcBSdQxSBaRPNnAjWdR4AdhxoRC8zPVOhgZ28bzDMXrwZTlK8PGMx7v152M6fwBx6Z8uPBIKEcWTX9iYnbHoZ6khHkxhle3kYVEZhSUfGIS76v9nkEEdesqAppDovJyx6MgJHSme5u1zUf0ovTdxRUjZwHrbHEkGvUhylcr5LBVRTVeKsGEPxjVP7tWoIULkNVoQmPrmt7sxLvlI+r3B5Cydoy7JpSltQy+q4Ai0YR2IAvBOIhkB3Lf2wvj/opz8DDCTyZH5Nj9SaC5SDvCUwP8RkoyKChmy1HF4spGk2qVqEPtLpyYN8+LGuKKbBkTQlUhJ1wYBZgfUIBEUnAJ9wgNMHxnjcuIvf+JLNtmGVD0KWkMRMHRswOv1kCk0GVAsiATdH98Dsx/snjSvAG8JEEbHfBiNGzsULuahRIUiLIdNGUgMNoMMtSDe75PB8Y4ycJS5eeoSHF3pxyhHtmj2Pt+KVSXYhs
- 6q+tq1kG
- W3d3Mq3mtQq1PBKxzhG3TvtWzMxCsECK42pNR3IfrtN8A4woqfiMb6zx5TGNpV+379LSiaiO1LU4ELePWR4mOtijpDJa6NKrbO5exOk20GqQ0RUNUGyjxo9KQhas/IiyBBb3IzTYh3DAF49kkujlH6QL9GnAx/gqcnUr1EmdxqT3RE6kJLIoeB0hH6dypxtAzVynZNJmHuC82LwkaNsUu1TqKHLk2FMGB4keRSVViieORNOp60u5LG79pWqksFbDg3p4TaW95WY3g2ixs4DE+6WJc03N3e2ozYdp07a5vz3kbBCobc65ul8jXxwYHLQYZeUy76vRHkCA+pGb8ghvCMf9j56fQ2oXNX13UsEljEOb3D8GLZQr+BHShq/vmKZ+HI9LHtUKxQQsnbQl6W0+JACGZ1Xc8KXswjOBp5okGt/7fRexUinbi/HN6oHG6N+rovw4gk+F5IVN3dP6OrzKQO1g6FPZvEFjiolzWjQm/5tSeIdZc+5a3NotWnri6Hn7K2KSvt8o/8e2MD4tLsTvxrtu2yqD+0MtHjxHiDs94se/D1LutFi8Dwctqtzax/GIfTYq/biVb9+RJ11vQuvJR5VXLHTq9DT1ju8/ceAFxAG0sep0rC9tXjKZsn/Ks9h9atfimjaIVWrIUYnZuTb7Wn6gRvZD7N1gKfOC9zq29m+YIqnmqVR6NVXHpLoWW4jbrEiNQ4mQBwTR8+ETvY6/FR3oTZRKWBYtTitbm113MHzuaZH9wkUuQoxq+CpezMyU4WkY/lPKTk/ztZP8HiqDglUtOXjOPwhn4VB/AwxeKjVnCvRU4ZXz51nPfdySn+jQ2xXRj
+X-Rspam-User:
+X-Rspamd-Queue-Id: 51BD340006
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1797410857-124758
+X-HE-Meta: U2FsdGVkX185uCHEmC4/w0UxfXgliFC9WxzSbzQ2t4rMYlTyNNYzMGLqyupPBa93lr3vngKqBV/sbc2BKSuMBQmCC67GA3+OrDJoeyR8zqnIleXzd4vSu2g7gPPA3lyTWyEyuYKGQn44rc7X5i0/3nQ0x7j+rlFueA5AzkoFamllrj/b4D6ptKHEDrhyPC85mwux8tzcRpkL9bsyCssTxLkfN9a+8DPhi7HF9NT5NbovcA2a9u5/FQtiVdppxitbci8DveHUc5e7trghZ76diD2c60Y0DDc+bjFRvUOlkxw/bcKpmY58oPeFs4EA1n2ShBq8iWX6svDO81k8k0BfrKFQg/Gzh6mr7rviQW0bOyN7TKAbD+kCtMDS+u2wRjF7vCIU1F5o01XXVwB1e0zwgEGL9K1RvNlnfW/IKZHwck9XfAQc5p8QIzJFNxH9dLB1XxLV/rI8VVkH2fNckyfrGzSxT8nXd1ZktoyFtsLrGhaQl6HQsmncaMnPM2Ix3A//wFUDJtm/fENe8+wDqCFZYAq98sCIZPUobygvhkath6bjy5QmGrN9fLoRamOwUA+yoNKBj54AjK385GXderJvaHotet5q4cfCKyiCkJF85yrQYxR7u25C5kW09iVPjpu07ov0C9p/2Ue/XhJT+i6zyclePuIijDgoV0f9TEGOOg6PqsQKTJIkja3tkHEBxynp5H5i7ZoNGBkXxBzTDQ881yVVyzVjTDxLlXs2L73JXnAckEcG7iETRImSM43LnGi9AF1XnJRWpn0gwNi/8HEizH0NW0n8Gq8cnJk9n8nQLFqc/AXW0WHWc85JI8BENht8tQRav1Owzs426AD5ajnTPw3iSFSgGL6SYznTzlnWv0SU15UvzXJv7YbcXo+6wWijoBqzHHGef4V29VcW62dCMT52ZajVx12LAunrwOyyGqaW8HO1s28U+cMIU4C7yKAldcKxkiWoFXXxhDsP32R
+ JVJ+vGBx
+ fzhFHHqkfj/6AVgXrnIUSQzmK7ShLNzQP3QWhRcZn3CmTF9osd/1Z2o7m4tFwOO7dwuk7afZTahbZ5nFNkm4yUlmW6HW5FjY1RunyPzO+4vDnMG8t92xqEAe79N0TkTTD/wqT/Ihtl5/ABajZpTRmhI8Ew5EogtJcVqAp1SstiQtLNw9C/ELySJ4824r/8XSL1uOFU/KabIhua8Dz1279S0Eqf1fFvi+83HkW38FCJ64drE/sxYlntyOZNKSBfhrv3NmyPgE2CcOUgxOSABiHRTFQeLLyMSdZHvmIPprnEgVMagUkzQj0q52NlcKJbsm4API90ETMpqsLepW+973bRmLr36HhURPrC+rRNr7+sQ2wS7PyIxrO1IlnQgbqL2O6UcdE4OY81xOICYZY2Vszmway9or/Z5RiG3L5lolDZIYlznMkn/v6WGoUTW6feNg7zE6YTgClphT4ZDLCac/GDvAes/A9JhL8OdvJyEU1F1iT/92uHbvZc7yLG9SjPKJb9JejqotQLJPe/1tYi82fM2ETS2Z/znRI23M5gv3O4Yx+xwry1QE6UutV/Q==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -97,99 +98,89 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] mm: zswap: unaddressed maintainer objection to compression
-  batching
-- [Low] crypto: acomp - acomp_fbreq_on_stack_init() drops old->unit_size
-  on fallback
---
+This series fixes premature OOM kills in lru_gen_age_node() when
+min_ttl_ms is enabled, following the discussion with Barry Song and
+Bo Zhang [1] and review feedback on v1 [2] and v2 [3].
 
-commit 3fee7c0c43696b2bc58b4241a733277686c92b5d
-Author: Kanchana P. Sridhar <kanchanapsridhar2026@gmail.com>
+Overview:
 
-crypto: acomp - Define a unit_size in struct acomp_req to enable batching m=
-m: zswap: Set the unit size for zswap to PAGE_SIZE
+- Patch 1 skips lru_gen_age_node() during boosted reclaim
+  (!sc->may_writepage || !sc->may_unmap), mirroring
+  lru_gen_shrink_node().  Otherwise, because sc->may_swap is cleared
+  during boosted reclaim, anon-heavy workloads with few file folios can
+  hit a false OOM even while the node is balanced above WMARK_HIGH.
+- Patch 2 caps the priority passed to lruvec_is_sizable() inside
+  lruvec_is_reclaimable() at min(sc->priority, DEF_PRIORITY / 2) and
+  drops the now-redundant set_initial_priority() call from
+  lru_gen_age_node().  This lowers the first-pass per-memcg floor from
+  16 MiB (1 << 12) to 256 KiB (1 << 6) to avoid premature OOM across
+  many small memcgs, while naturally avoiding Sashiko's 1-page residual
+  issue and preventing tiny idle cgroups from aggregating to suppress
+  min_ttl OOM.
 
-This commit adds a unit_size field to struct acomp_req along with an
-acomp_request_set_unit_size() helper, zeroes unit_size in
-acomp_request_set_callback(), and sets the unit size to PAGE_SIZE in
-zswap_acomp_req_init().
+Changes since v2 [3]:
+- Squashed v2 patch 2/3 (drop set_initial_priority() from
+  lru_gen_age_node()) into patch 2/2 (cap priority in
+  lruvec_is_reclaimable()) per Barry Song and Sashiko to preserve
+  bisectability on pass 2+.
+- Kept the existing 2-tab indentation on lruvec_is_sizable()'s second
+  parameter line per Barry Song's nit.
+- Added Acked-by from Barry Song to patch 2/2.
 
-> diff --git a/include/crypto/acompress.h b/include/crypto/acompress.h
-> index 5d5358dfab734..6462fc46f4ec9 100644
-> --- a/include/crypto/acompress.h
-> +++ b/include/crypto/acompress.h
+Changes since v1 [2]:
+- Patch 1: carried Reviewed-by from Barry Song, added Sashiko
+  Reported-by/Closes tags, and quoted the relevant Sashiko bug report.
+- Patch 2: switched from node-level summing to capping priority at
+  min(sc->priority, DEF_PRIORITY / 2) per Barry Song, and added Sashiko
+  Reported-by/Closes tags.
 
-[ ... ]
+Out of scope: per-memcg min_ttl enforcement during reclaim (the first
+issue noted in commit "mm/mglru: restrict eviction accounting to
+eligible zones") and high-order (sc->order != 0) OOM handling.
 
-> @@ -329,9 +331,56 @@ static inline void acomp_request_set_callback(struct=
- acomp_req *req,
->  {
->  	flgs &=3D ~CRYPTO_ACOMP_REQ_PRIVATE;
->  	flgs |=3D req->base.flags & CRYPTO_ACOMP_REQ_PRIVATE;
-> +	req->unit_size =3D 0;
->  	crypto_request_set_callback(&req->base, flgs, cmpl, data);
->  }
+Testing (512 MiB QEMU VM, MGLRU enabled, plus W=1 builds with
+CONFIG_MEMCG=y/n and CONFIG_LRU_GEN=y/n):
 
-[Severity: Low]
-Does zeroing req->unit_size here cause acomp_fbreq_on_stack_init() to
-drop old->unit_size on fallback requests?
+- Many small memcgs (72->176 memcgs, <= 4 MiB clean ext4 file cache
+  each, min_ttl_ms=1000, boost=0):
+    baseline: OOM-killed reader at group 110 (oom_kill=1)
+    patched:  completed all 176 groups, reclaimed 62,150 pages
+              (oom_kill=0)
+- Protected memcg (one memcg holding 160 MiB of expired file cache below
+  memory.min=220M, alongside an unprotected young pressure memcg,
+  min_ttl_ms=20000):
+    patched: kswapd OOM-killed the unprotected memcg while the 160 MiB
+    protected cache remained intact byte-for-byte
+- Boosted reclaim (512 MiB swap, ~270 MiB of expired anon pages,
+  < 64 file pages, ~172 MiB free well above the ~10 MiB high watermark,
+  ~6 MiB watermark boost, min_ttl_ms=10000):
+    without patch 1 (patch 2 only): kswapd OOM-killed the anon workload
+    during boost
+    with this series: 11 boosted rounds returned early without memcg
+    walk or OOM
+- 70 x 1-page expired memcgs (70 expired memcgs holding 1 file page
+  each -- 70 pages total >= MIN_LRU_BATCH, each below 64 pages --
+  alongside a young pressure memcg allocating anon memory,
+  min_ttl_ms=10000):
+    patched: kswapd still triggered OOM on the young pressure memcg
+- Empty/tiny expired memcgs (20 expired memcgs totaling 11 file pages,
+  or 20 empty expired memcgs, alongside a young pressure memcg,
+  min_ttl_ms=10000):
+    patched: kswapd triggered OOM as expected
 
-acomp_fbreq_on_stack_init() in include/crypto/internal/acompress.h calls
-acomp_request_set_callback() and copies private flags, src, dst, slen,
-and dlen from old, but not old->unit_size.  Async decompression
-fallbacks such as deflate_generic_decompress() already lose unit_size.
+[1] https://lore.kernel.org/linux-mm/20261203160122.1562883-1-liuxiang.277@bytedance.com/
+[2] https://lore.kernel.org/linux-mm/20261209143133.4163015-1-liuxiang.277@bytedance.com/
+[3] https://lore.kernel.org/linux-mm/20261215131554.799168-1-liuxiang.277@bytedance.com/
 
-Once a CRYPTO_ALG_REQ_SEG driver uses ACOMP_FBREQ_ON_STACK() for
-compression fallback, dropping unit_size will bypass the
-req->slen > req->unit_size -ENOSYS check in crypto_acomp_compress() and
-compress concatenated batch pages as a single stream.
+Xiang Liu (2):
+  mm/mglru: skip lru_gen_age_node() during boosted reclaim
+  mm/mglru: cap priority in lruvec_is_reclaimable()
 
-Copying req->unit_size =3D old->unit_size in acomp_fbreq_on_stack_init()
-would preserve it, matching acomp_request_clone().
+ mm/vmscan.c | 23 ++++++++++++++++-------
+ 1 file changed, 16 insertions(+), 7 deletions(-)
 
-[ ... ]
 
-> diff --git a/mm/zswap.c b/mm/zswap.c
-> index c2320d72bacf4..b456ff12cecf4 100644
-> --- a/mm/zswap.c
-> +++ b/mm/zswap.c
-> @@ -857,6 +857,12 @@ static int zswap_acomp_req_init(struct zswap_acomp_r=
-eq *areq,
->  	crypto_init_wait(&areq->wait);
->  	zswap_set_acomp_req_callback(areq->req, &areq->wait);
-> =20
-> +	/*
-> +	 * This should be called after acomp_request_set_callback(),
-> +	 * which initializes req->unit_size to 0.
-> +	 */
-> +	acomp_request_set_unit_size(areq->req, PAGE_SIZE);
-> +
->  	mutex_init(&areq->mutex);
->  	return 0;
->  }
-
-[Severity: Medium]
-Should zswap opt into acomp compression batching here without an in-tree
-batching driver, a clear benchmark win, or zswap maintainer sign-off?
-
-Across the series, mm/zswap.c is the only caller of
-acomp_request_set_unit_size(), and no in-tree crypto driver sets
-CRYPTO_ALG_REQ_SEG or batch_size > 1, so crypto_acomp_batch_size()
-always returns 1.
-
-Commit "mm: zswap: Batched zswap_compress() for storing large folios in
-batches" still allocates four PAGE_SIZE per-CPU buffers for all
-compressors.  Its Silesia numbers show sys time (-0.33%) and throughput
-(+0.17%) within the 0.67-0.86% CoV, with +0.49% 4K folio latency.
-
-Splitting out the standalone zswap store patches and deferring
-compression batching until an in-tree batching driver demonstrates a
-real-world win and zswap maintainers ack it would avoid adding unused
-batching infrastructure to mm/zswap.c.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215084216.426-=
-1-kanchanapsridhar2026@gmail.com?part=3D6
+base-commit: edb1ba61d5cb8543fbb3f23d745a5a87c0530ba3
+-- 
+2.20.1
 
