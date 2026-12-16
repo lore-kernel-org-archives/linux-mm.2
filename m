@@ -1,100 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BC458606A31D
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 15:03:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 308CD606A320
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 15:05:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zz3clP07
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lpm8zrpg
 Received: by kanga.kvack.org (Postfix)
-	id CCD7B6B00EF; Wed, 16 Dec 2026 10:03:49 -0500 (EST)
+	id 112046B05B2; Wed, 16 Dec 2026 10:05:09 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id CA5E96B05B1; Wed, 16 Dec 2026 10:03:49 -0500 (EST)
+	id 0E9846B05B3; Wed, 16 Dec 2026 10:05:09 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id BBB8E6B05B2; Wed, 16 Dec 2026 10:03:49 -0500 (EST)
+	id F40626B05B4; Wed, 16 Dec 2026 10:05:08 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 9ADF86B00EF
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 10:03:49 -0500 (EST)
-Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 534511609FE
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 15:03:45 +0000 (UTC)
-X-FDA: 85550165610.11.18E31CD
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id CF5A46B05B2
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 10:05:08 -0500 (EST)
+Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 1916A1A0A15
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 15:05:08 +0000 (UTC)
+X-FDA: 85550169096.24.BEEE970
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf30.hostedemail.com (Postfix) with ESMTP id A90758001C
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 15:03:43 +0000 (UTC)
-Authentication-Results: imf30.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Zz3clP07;
+	by imf04.hostedemail.com (Postfix) with ESMTP id 692054001E
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 15:05:06 +0000 (UTC)
+Authentication-Results: imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Lpm8zrpg;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf30.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org
+	spf=pass (imf04.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797433423;
-	b=tvc7nrJDKVKnP9aUO2aqG1L6K7AUsq/KMinaoeJMBRShQdH3MK4rL2S5qPfnRvnOgHl34k
-	pZ2OOa1HzF00YSYLIlC91gJF1VbUFf7oo57qPX/67Z7kMyxdQ2dlvrusWDXCVtYHJHCAZV
-	KgfuQAjNypo0OyV8JgZrLDtsFwHUGlQ=
+	t=1797433506;
+	b=WM9I5+4BwmF8h9ih75QdrrP4GnKg7Tyv7MIHZE3Ln+IzrnN+eoLptsuNI+c8Y9xvAp4C5z
+	mZQkISDWc/Dz4f4mx+YEngw44aiOV0dYCOLSftg1LoR9S++n/MlP9+ybTPJrydsVgrLcF/
+	/wmCQu623nmpgQxha/MvbHSV9OQuioo=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797433423;
+	s=arc-20220608; t=1797433506;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=zQttNUZ7vCESYDXLByYv01tbmW2gYgu4ESHhTWU7l0M=;
-	b=czCTLevrOE/F5M3uqr4pup/LCFxN1HYS66enn3w/lASVz9aEgyiUm/CHFpUhPQuqlQdMCI
-	e+Ix0nqmw+ZmNXR5cDTJGpoeAiieFcfhaZ0UtxGzcIJ8s7VDd7CALchuuOmIDQFb3YckuQ
-	eOHsFmnl8J6+75vfCn4Wi5a8FTBCvj0=
+	bh=Bbujr8iHM/BxTNUfZ+v2O52cLrnocLZqigEb1F23tDw=;
+	b=nwPdy/L9reEAXbNngfxKHuYztt47hS/OlV9Nq1ju1LhWAiNut5Vt1JTDojgWeHFkSADd+c
+	IVw+6Ool0PhsYEk9V7zGKR1vE2O9Osa3/Zq+dEvNJ3J7eAWqKfmomOzbgrvcUoSrl6loKP
+	QiyAqGMcr0N8kRK/Hp1PWZRKXJcmH24=
 ARC-Authentication-Results: i=1;
-	imf30.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Zz3clP07;
+	imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Lpm8zrpg;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf30.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org
+	spf=pass (imf04.hostedemail.com: domain of sj@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sj@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 9AEF1437F9;
-	Wed, 16 Dec 2026 15:03:42 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98B501F00936;
-	Wed, 16 Dec 2026 15:03:36 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 8D2C141759;
+	Wed, 16 Dec 2026 15:05:05 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A1251F01562;
+	Wed, 16 Dec 2026 15:05:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797433422;
-	bh=zQttNUZ7vCESYDXLByYv01tbmW2gYgu4ESHhTWU7l0M=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Zz3clP071NaOQ40A3vixrOqIYxUsZy0g2zdfmOqI9khS72xYUl/BtXcg/ewZgOtMy
-	 qog8RlNVGCEQQj9LR4X7HE1ie0fSCc1RY4CVxbYZtAbIScG7xDEAifsGC846j82okf
-	 hoLcK2nLkaYJP5G+nOSQ2qzTo/L9Pa//+mJzfLTQ+uxy45FEvoFheuyrip8d/ePyJk
-	 jzWprDzgjLKCASkLfGDIJSvNcKocOTNhJeD3DRI7fQVvt6/Ph7LmIG4lwxqx+ZPfKQ
-	 J+Ep866xfsge4Jc8XjSrTjt3Yl7/+FcmbOgOde2bGb7Ej4wsiYi9FXcGJaRr6O9vca
-	 qetrj36/YG8kA==
-Date: Wed, 16 Dec 2026 15:03:33 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Wandun Chen <chenwandun1@gmail.com>
-Cc: david@kernel.org, vbabka@kernel.org, rostedt@goodmis.org, 
-	hannes@cmpxchg.org, akpm@linux-foundation.org, bigeasy@linutronix.de, 
-	clrkwllms@kernel.org, hughd@google.com, Alexander.Krabler@kuka.com, liam@infradead.org, 
-	rppt@kernel.org, mhocko@suse.com, mingo@redhat.com, peterz@infradead.org, 
-	juri.lelli@redhat.com, vincent.guittot@linaro.org, dietmar.eggemann@arm.com, 
-	bsegall@google.com, mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com, 
-	surenb@google.com, brendan.jackman@linux.dev, ziy@nvidia.com, 
-	matthew.brost@intel.com, joshua.hahnjy@gmail.com, byungchul@sk.com, gourry@gourry.net, 
-	apopple@nvidia.com, shakeel.butt@linux.dev, pfalcato@suse.de, jannh@google.com, 
-	riel@surriel.com, harry@kernel.org, lance.yang@linux.dev, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev
-Subject: Re: [PATCH v3 0/3] mm: avoid migration stalls when accessing mlocked
- memory
-Message-ID: <ayKeXJm8JEflohvJ@gremlin>
-References: <20261216041725.3378564-1-chenwandun1@gmail.com>
+	s=k20260515; t=1797433505;
+	bh=Bbujr8iHM/BxTNUfZ+v2O52cLrnocLZqigEb1F23tDw=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Lpm8zrpgBV10bzCnXKme8V6qjBEfi8zJYfgLNtVXGXHGUaBh61/QRb9JOfAFDYkQl
+	 DTuotLzE9U24o+X7zeIfHdTmnwUkTRHX9YgbVBipozHjow3DqRYB2LgT6ZU09Gq/+H
+	 wzTypC3QBrKS0wt2O10myKF3fS30dFsZzz577+GiiDG88/Ht40qD2MJpnxYlRgWfdp
+	 bSR7CQxJHwSVLXo5mNTiCs8gn127TPK7tgxwUqw5wIZd4UKfs0hI9rklsqpZ+iMjPK
+	 YqjQK120wRi8W4z+GKQjOPDGkncNEG4EE/I9xMYFVPisd9jqNCXJ8cfiCWcigUcew0
+	 um+g8WtdrMH2g==
+From: SJ Park <sj@kernel.org>
+To: stable@vger.kernel.org
+Cc: SJ Park <sj@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	damon@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	linux-mm@kvack.org
+Subject: [PATCH 6.18.y] mm/damon/core: do not update stat for core filter rejecting region
+Date: Wed, 16 Dec 2026 07:04:56 -0800
+Message-ID: <20261216150457.96628-1-sj@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <2026121610-untoasted-duh-f658@gregkh>
+References: <2026121610-untoasted-duh-f658@gregkh>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216041725.3378564-1-chenwandun1@gmail.com>
-X-Stat-Signature: 5y73kyuh4s3xtu6osukrz3dfiio7463g
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Rspamd-Queue-Id: A90758001C
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1797433423-908629
-X-HE-Meta: U2FsdGVkX1+JLIJOSA6T+W8Uk05cViXy5m9yhOJ9HWwwJs0m6Ye9Qh8+SgGbMhqw0qWUUDsXr4PKQBAobCYQcKI9UrrYoQWnFmcXOztbGOsGlA4NvEXFWbPlypVjUr3TjCmF+JoVzPqwvbrN4QlefIdk7nBmvaY+8itEPSX/hIXdyHKxVvjctuXQyihHPkhqZ83GZeftwxj4+ZzK5lnppdfA+CCy3NaatrT4ngQB5XNdITpHwiPBfMnxxPTGzcq/cIU7z7XCJXPW8R4IPA2QaNIDYsZ+8DfEkx05/GWrXqHgmtJBsaAdwZbKJlc3aI3w1Gt0NdR1K1gOK9fL4exThG4S3AnFtK0xGU4JNj1HXL1/yEsvGjQj8iNYhf+sZHixxt54uBgZDp7+mGQC5xMkF+lxohsGiHj/O5KTXqhnfQq5i/Tecihw9OsoEY7zUEZ3Y43gNs7Ay/5mbZ37g5K1Ee8NZxgDF+bBZSMpexaNPJcmXdCZX8tOUUnJ7pqfDa/XCAIKRakhHQ+FH/W3YKp6jSTVzE+3EV6YdJ/AD1YBQDo+m66Qv1xDNkGQRLFAMvVI2yrEDHgmicwYXiSnbkkdP00XYOIw5zkb+lsqZBH9jNkq1CyPCRnJrHeXztCeD2YPVR+ER0JSBN+1xZfCf0IrHiIgm3pNDQ/cqXNHSYLiXH2e8H1XTRA6KzT8gtj64hVorE458plhKovy4wiOXeIQod0k11yftW/VSXL1PYa74y49/7JnKz9fSqAy7UGtpsaZVkk/3K7g0DxbKJmcY2lrbEY/faLJkZBmdmjhIb7TPgO4XuzeiwsEADY2KAg8P1+FyYd0myCzw90yatrcTVyNNpVm0lpl5qfrS8yhsfz3mNYVREY1bbVS92c4D52UrXJPRbp8M9CdIbYihoyUlsAC9ORuPnWk2Py6kTj3UCStTqMv4nVvntZzMw5tckZuZoqlAHcKMOUfCOvkipqxoyl
- XbfyCHHQ
- 0qYfZWZSwVdvwuaWshvomQy44Fic28sRBiS9eawxya7CRYvpsCV6E5jEtkUCynSNO1nPALFmUpypW0my2QoTi/lrjITzzZx3AzG7TufjfWcOAXgHPbt+rWT9Zc6fY4VI0nlS289GEEftS1cVr8SsTMk7/ZVjJGsI2+MFN4YTqtwc41Z72RKnOwxHuQxsyk0OhwxNXORnbZ0JH8tdOOGmF2tF3KSX1rEaHbez0KC6UUW0yKMjFaHlwCCVdgIHttFLuLLpCtBcwa6EtYAsLwFRKzy/uitrRFKN2j1D//HeO/sUcUDZIruug6n2m4f85gNw86SBSaxai+NqnR9E22vHYIRCF9SYU3csgeLbOjpQWzg+zTZe5qT7+rDXnBso4glQnvE1Y6wp+70jmJYpqDJFAed1GHmfb04duv/bIRPG5j+o6kwQyZSzJvQlTMMWiKaLYhIwfpyC87wLTc5dsL4pQK7gtFTBFylwmHjv25YHYC3Dl1s4xpAGk1y2iZFiBH69sJxgUTr4rUGjsl7/iESSfaDHqW8XWSTaGO/p4/ksvUYPML/cG3UDCSFKNCtwUnJHT4/D0z0fzYISBN2IeMna8I8IPtIBaZB9VIpgh
+X-Stat-Signature: 43n3kd5sf9nxedqzmw1gjpszfp6fjppc
+X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 692054001E
+X-HE-Tag: 1797433506-58307
+X-HE-Meta: U2FsdGVkX19Irn5dWL2jt0WRgYGujNsdGN23RSANmxZ9qjB9pJSADRep/vZ0kzMExLEpsldbkzP2JJbqmmripcugFG23RWXWAl5fvEg9+HroLn4yQbxkuxKmB9b9CKh5Cg6yEWnYrJ1SXIQ3rKj4BYeIVZTyrCoQTJrvza1VUGh996GstvhAzad5MM4dls52I5P+dVQVBcd8GELoGlX2OiNHge0J0biAB2p+YI8Z+vMP1wnMKJqd4aMghzMHzqnlp0LuqYhuEH+Z7SWYYkGf7USXdhXmH02BRtfqiJAb+LAwdOchoHLJcYNRm6P4fhXR7X8vRunLsdJdZ/ex4Mv+tBLaaUAc+1FBlURcY0Ukcf6oJdBZvcc3iXhfAEU/AVxXrt29xATy4GOW+K9aixliWD/POOrNPsyG8pijI8AH5OyWyZvyZh5uBAJIEYKp6H6o/F6CoNXlEMMHz1RUqrsoNlm69Om52ldXoX+PF6QObSk1rUDc820IXmixJmVnhTkWQFQDnzMJMF7SGgwv+XPre2L069Un59Q5RfHma3cfTnvFNmxczxkXVD3NjUouMBcL5vQhgZZOGMpaPXBC8JBIP5cDklYqqpcdHI3LGjW3tvYliHwL7EVn0V9UjWxUUxD79yMd0MIgSmE031fAosP4UUzDBy4HtChCd+o4XXpCcsSzbQoEjHo4BrXVEspLikwDLYP8Ng4AQlETPd0hyR2LHRY+VoR4FkWBHJQYpBz//QznpPhxVie6cs5WfLuNxU7xjGJXSwHOQ3qIyrs3X+Z/YCuqEEi+etNcirpaN0n9n1mMJiFHZRzeFu7onPNB/mMuSVxvL6Lq12orquc0kQwspxIL20YO5gwe/kgtDyXwwIdhQ7rfQL01qVLWdtgc4hjN6tv70RtZYZB5axoH98i4mPeKu8wuYyPL1raJM4+AvK8bUaD5PEmhwiSXxQiJ+wyMdgYDloOwQwEDdAkJBNT
+ IaFM5DgG
+ /cQjpjJAxN4WY+vIMm6Y0QzFqWB5SDEbxlcGlqRu3qr/0zZYlgmkLSpdFh8mBCEVTij93sZNwwfl9NWQHAdEI/0kyZmsUeuT6STJL5zBRT3TOKC2+my3i29uwpyKcd35LIRHQrli+tXH7OLwPx4iNu24PTsxeCoBz1zWDnwrDtMzbD4ZCRupFGIaUNu26AQrsNRz+rXPtpKrHCtX1AAH0ghAcUxbqrWEejsctvE/5B/hkGZPoTkHBL0x3pnu7DFYRK9YooIHl77cp4ZvShRbDvsawoJSjwN4KnSjB1L8GrQ0bIA1O/d9KlwRaXwwrRMZrQfCK5cXWq48ba8t6twBImIIPzOLT14xLslPfghirCDLoasZ8IgO+IhNCwCCPPjOs8pY8vGXxtbQ6hpEP5uYuTg67QQoWPD1DgS8Lnf8V5hgdPaCJ6qx5sBUZiJ6q1rta+udiE2ukXSCGJqieQObZM51jsBhgCHCuF3UB0HHIxeK3jjr/hzcVHgBR3l0S/gPkPDAMWSqTrsIKIRR7E5+BgGbSKm2eFbs69HPjr/cDdYhecDvpr286AMRHk3xrgP3B6SOKSGvRcOFb1eFXH4RPPIxw1xzI9qIK1z3LL9XLxHFWovOeiWQkCp9au1qFNvAxnyO+AZZqGflKBEiHsYXovXvR8A==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -103,50 +96,58 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Sigh. NAK. This is annoying.
+damos_apply_scheme() update stats for regions that were unable to apply
+the scheme due to the quota.  Those are counted as tried and failed.  It
+doesn't update stats for regions that were rejected by DAMOS core filters.
+Those are counted as not tried at all.
 
-Firstly, it's -rc7 and the v2 was last sent in July. And it's right before
-the holidays.
+However, the DAMOS quota-driven failure is handled before DAMOS core
+filters.  Regions that would be rejected by the core filter can, hence, be
+accounted as tried and failed.  As a result, users could show confusing
+stat changes.
 
-Secondly, you don't give any numbers or actual use-cases to back anything
-up.
+Fix by handling core filters before quotas.
 
-Thirdly, I reviewed the v2 and asked for a bunch of things, and you've not
-done them. That's just really not how you do upstream, Wandun.
+The user impact is not critical.  No crash or leak happens.  Only the
+DAMOS stat could occasionally move in an unexpected way.
 
-For one you've kept the sysctl that I argued against strongly (...!)
+Link: https://patch.msgid.link/20261129185631.89391-1-sj@kernel.org
+Fixes: ab9bda001b68 ("mm/damon/core: introduce address range type damos filter")
+Closes: https://sashiko.dev/#/bug/linux-9c51890e-a25c-4534-afab-ef33f22a9557
+(cherry picked from commit 3bf51e1c8407258d5560bd0be4d480f26697a6d9)
+Signed-off-by: SJ Park <sj@kernel.org>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Signed-off-by: SJ Park <sj@kernel.org>
+Cc: <stable@vger.kernel.org> # 6.6.x
+---
+ mm/damon/core.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-It feels like you've just gone off and reworked this arbitrarily, ignoring
-most of the substantive community feedback, and given how limited that time
-is that's very annoying.
+diff --git a/mm/damon/core.c b/mm/damon/core.c
+index 369a58ad9c27d..a929ea7111f69 100644
+--- a/mm/damon/core.c
++++ b/mm/damon/core.c
+@@ -2015,6 +2015,9 @@ static void damos_apply_scheme(struct damon_ctx *c, struct damon_target *t,
+ 	}
+ 
+ 	if (c->ops.apply_scheme) {
++		if (damos_filter_out(c, t, r, s))
++			return;
++		sz = damon_sz_region(r);
+ 		if (quota->esz && quota->charged_sz + sz > quota->esz) {
+ 			sz = ALIGN_DOWN(quota->esz - quota->charged_sz,
+ 					c->min_sz_region);
+@@ -2023,8 +2026,6 @@ static void damos_apply_scheme(struct damon_ctx *c, struct damon_target *t,
+ 			if (damon_split_region_at(t, r, sz))
+ 				goto update_stat;
+ 		}
+-		if (damos_filter_out(c, t, r, s))
+-			return;
+ 		sz = damon_sz_region(r);
+ 		ktime_get_coarse_ts64(&begin);
+ 		trace_damos_before_apply(cidx, sidx, tidx, r,
 
-The fact you talk about PTL locks somehow implying VMA stabilisation
-also suggests a worrying lack of understanding here.
-
-And getting Claude to look at this, there's a ton of problems too,
-i.e. this version is just broken right now.
-
-As a result, please read
-https://docs.kernel.org/process/generated-content.html :
-
-	"If tools permit you to generate a contribution automatically, expect
-	 additional scrutiny in proportion to how much of it was generated.
-
-	As with the output of any tooling, the result may be incorrect or
-	inappropriate. You are expected to understand and to be able to
-	defend everything you submit.
-
-	If you are unable to do so, then do not submit the resulting changes.
-
-	If you do so anyway, maintainers are entitled to reject your series
-	without detailed review."
-
-Either way, do please refrain from resending this until next cycle at the
-earliest, and then only as an RFC _with feedback addressed properly_.
-
-And ensure you have your own end-to-end understanding of this work, as
-above, I am concerned that you do not.
-
---
-Cheers, Lorenzo
+base-commit: 0f1c9c6d203c875ebbdcaef9b14ee154a6f9bdf0
+-- 
+2.47.3
 
