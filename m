@@ -1,89 +1,147 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6F990606A31F
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 07:44:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id AA16B606A31F
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 08:32:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=omGLe+TN
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lRFawfYw
 Received: by kanga.kvack.org (Postfix)
-	id 8C92E6B00EF; Wed, 16 Dec 2026 02:44:55 -0500 (EST)
+	id AE3416B00EF; Wed, 16 Dec 2026 03:32:24 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 87A266B05B4; Wed, 16 Dec 2026 02:44:55 -0500 (EST)
+	id A93D06B05B1; Wed, 16 Dec 2026 03:32:24 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 7901E6B05B5; Wed, 16 Dec 2026 02:44:55 -0500 (EST)
+	id 982786B05B2; Wed, 16 Dec 2026 03:32:24 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 5571C6B00EF
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 02:44:55 -0500 (EST)
-Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id DD59040966
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 07:44:54 +0000 (UTC)
-X-FDA: 85549059708.14.5C7A509
-Received: from va-2-113.ptr.blmpb.com (va-2-113.ptr.blmpb.com [209.127.231.113])
-	by imf31.hostedemail.com (Postfix) with ESMTP id E8E4C20006
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 07:44:50 +0000 (UTC)
-Authentication-Results: imf31.hostedemail.com;
-	dkim=pass header.d=bytedance.com header.s=2212171451 header.b=omGLe+TN;
-	dmarc=pass (policy=quarantine) header.from=bytedance.com;
-	spf=pass (imf31.hostedemail.com: domain of jiacheng.98@bytedance.com designates 209.127.231.113 as permitted sender) smtp.mailfrom=jiacheng.98@bytedance.com
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 76BA66B00EF
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 03:32:24 -0500 (EST)
+Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 013EAC094C
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 08:32:22 +0000 (UTC)
+X-FDA: 85549179366.04.81341EF
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf13.hostedemail.com (Postfix) with ESMTP id 3700C20008
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 08:32:21 +0000 (UTC)
+Authentication-Results: imf13.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lRFawfYw;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf13.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797407093;
-	b=DtOFSwyZpyfASaOo7hIAjMKBFv7yiBPY/7AnbUlLZDHs2vjNE50M9hHcPFbEkWodpZQPbm
-	K3UXBxwe6xh8cbFAv7bDzwSwX1eySy75BhZRUqGYCza2mlk+lkFCJWmFahuLD5Qe1NDXV8
-	bPFMMCvzq61StQ/PTYDGD4Hi6KARRFw=
+	t=1797409941;
+	b=BzNaaLZGvES86TL54JBLS+iuuBi2xP2JWmTCtH2nfNImQsAA4vRkib0pwIi3ablHmBsjD9
+	RcNDJ/m0x1SqHwwJ7WgblibUslEMKy3WgSg09whnVnmcFwRrkgTkw/CgUrmAezrqaxtvyI
+	zkADaosYHs2ppDi/fWx6DKVYu9g9MNc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797407093;
+	s=arc-20220608; t=1797409941;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=cc7rXbXLs7cb+riRirmbODD7CRWARKlY1nj7F7FEod8=;
-	b=NGlHummKxUSLYX6Rm9+FyTMQEkzPwBF2/q74WBJss3DlkfdD5vi3qLmislS9lOhnn4V2hB
-	ajyXP6qOR0tRRITdiC0Q58pmMF1IbAWzSZQj82obHPd97k0RgXISpcnbD6j52wjMt+Dx5F
-	89z6tjNq/CdCh/aRcHgUW1+W09SW+9Y=
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=PylQ34zPhu3vdSdgGIz1yoFuvbFdjaPjxm0YvOnkZrc=;
+	b=yiaiTJIbR2ZpaI8ehsbkLic6rb3u/WiB83ftVB71wB+uBnsoo9OtLLVRMF8QtQ78Vmj3G7
+	ibWaZNnJfkKUdtqNgTYOduBoxwsZUqSQb0hGI7DYuAYJvWd/zKu+xLecMqC3x9XSa/weYY
+	1EykMhIjEOKr7ngpJy6wb4eJdQcbqB8=
 ARC-Authentication-Results: i=1;
-	imf31.hostedemail.com;
-	dkim=pass header.d=bytedance.com header.s=2212171451 header.b=omGLe+TN;
-	dmarc=pass (policy=quarantine) header.from=bytedance.com;
-	spf=pass (imf31.hostedemail.com: domain of jiacheng.98@bytedance.com designates 209.127.231.113 as permitted sender) smtp.mailfrom=jiacheng.98@bytedance.com
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1797407083; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=cc7rXbXLs7cb+riRirmbODD7CRWARKlY1nj7F7FEod8=;
- b=omGLe+TNRhQ+U9rMKjRCEY3KQ66gOhnQ2BN3cHi9VWE6BQS/QXSpUpv7r90hL0uq8tNypz
- GUPot6DDnsedxzfRra4rk0CEzrqeg9vu/L5+LenD7NHWJWULqWtdcd/qYXQAdk4+9Gg0te
- E17Zr8aS7mLFTNPNg5Q7Ct/029EFXnz9GdYHyJCtYalbeCKoQSwzoHVUVsQYnW9bHvXZbf
- E9ZVUvvKU2MAbUS7hlhFnNA7v/QLaYp8MTBiHDPSX0fLWy6VSFkfx+bTCumyGr+7M5bCGV
- vP75MDFTxXucyoHgkQzINJfAqo02CYy77qlGQ3JxnX32bHAex55erYYhfmYyhA==
-From: "Jiacheng Xu" <jiacheng.98@bytedance.com>
+	imf13.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lRFawfYw;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf13.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 114534088B;
+	Wed, 16 Dec 2026 08:32:20 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E9B3B1F00936;
+	Wed, 16 Dec 2026 08:32:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797409939;
+	bh=PylQ34zPhu3vdSdgGIz1yoFuvbFdjaPjxm0YvOnkZrc=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=lRFawfYwjV4tv+A+0srH8lDImnsgzK7nKeiBCxClM0VagaEvW5UWi00HkWqktQ5oh
+	 ilIybM0H+WE27Xq49sp4KK1KlnYjtxU5voO2H7IsKzz+GoZIrqRuGWocQ2WF4hCpOC
+	 /SSkxZmi1EV2xZQE7N0Ljy3fPSIMYI7fw44ee39pHh4t406nucyxrYidtcrOuIxAC6
+	 norTq7v9BiDbhX0zlazDFuJSz47lVaguuNqwLC7kzymRhkmSSxdQDcPzA5FEyQk4vi
+	 o5cix0jmbyRjMQFtmg0eOw0a/UMVgACAT4gWICG4QfjUDLxyTpaJDqxQeNFY8wqSu9
+	 lvTBk2ggb76uQ==
+Message-ID: <4a7ff047-33f9-4892-b547-fca63cd94040@kernel.org>
+Date: Wed, 16 Dec 2026 09:32:11 +0100
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-To: <linux-mm@kvack.org>
-Message-Id: <20261216074427.62608-1-jiacheng.98@bytedance.com>
-X-Original-From: Jiacheng Xu <jiacheng.98@bytedance.com>
-X-Lms-Return-Path: <lba+26b224169+3ca32b+kvack.org+jiacheng.98@bytedance.com>
-Cc: "Jiacheng Xu" <jiacheng.98@bytedance.com>, 
-	"Matthew Wilcox" <willy@infradead.org>, "Jan Kara" <jack@suse.cz>, 
-	"Andrew Morton" <akpm@linux-foundation.org>, 
-	"Bart Van Assche linux-fsdevel @ vger . kernel . org" <bvanassche@acm.org>, 
-	<linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
-Subject: [PATCH] mm/truncate: fix EOF truncation at the maximum page index
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 3/3] mm/hugetlb: don't map page cache folios beyond EOF
+To: sashiko-reviews@lists.linux.dev, Muchun Song <muchun.song@linux.dev>,
+ Oscar Salvador <osalvador@suse.de>, Andrew Morton
+ <akpm@linux-foundation.org>, Lorenzo Stoakes <ljs@kernel.org>,
+ Rik van Riel <riel@surriel.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
+ Jann Horn <jannh@google.com>, Lance Yang <lance.yang@linux.dev>
+Cc: linux-mm@kvack.org, Chris Mason <mason@kernel.org>,
+ "Jose A. Perez de Azpillaga" <azpijr@gmail.com>,
+ David Carlier <devnexen@gmail.com>, Jin Huang <studyjinhuang@gmail.com>,
+ Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
+ Axel Rasmussen <axelrasmussen@google.com>
+References: <20261214-hugetlb_private_truncate-v1-0-15536421e57f@kernel.org>
+ <20261214-hugetlb_private_truncate-v1-3-15536421e57f@kernel.org>
+ <sashiko-outbox-271431@kernel.org>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <sashiko-outbox-271431@kernel.org>
 Content-Type: text/plain; charset=UTF-8
-Date: Wed, 16 Dec 2026 15:44:27 +0800
-X-Stat-Signature: q7jbid1ssigfrb78hgbq387o71ba9wu6
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: hz3mx9b1bgn7iaeae9syrtihgx8zx83t
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Rspam-User:
 X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: E8E4C20006
-X-HE-Tag: 1797407090-786350
-X-HE-Meta: U2FsdGVkX1/skKfCOwi09O90fXaGsXENtwStoonyVQH+ngOcLNkztQrIlaImZbcZMRU2GNllUoojyFL5/W5omONlCEItlFTp7yq/XMaJxHKro9ZqXPu+Z4jh0oXcDsmeanXDAHeEnOcGm6eh5J8Nb0BuIiAmOpnh9yUV2TQLeEPM/NLNsVqQz2bUj9y2XZMpk7DzGKDBrm2x6RigUvjTwYDlVqrJczI6ckEuD/4vkJSPVwdAdOUeIWgIyyzFRsAqo4VcU3stSY9drPuLaHdBOhowOgpILZBreJKKDXZp7nZC5YZ/8nohpD0Jj9AUTnlKb0qmja8RGFtKPR8+Tqyq+ZhdQK/4m5xLQsC7ZzHyC4uIz7nIAAYxI9U2XJcmGoasKsyqcKEwIPotvtlCS6kOCX/XxBucbN9DxfwaNsq6T7o+3ZbK/kP9QKGdhjXIYXSugcX7AoK1UsZ7P1vae+iHjtsaL1nkw5ycGm9LotOMBpeFMoxnGZmpTn6ET8RN8J/aeocKiSzFKotLtbnT9dyVvOq8iunnxQVVzFnJeNAPhIIdflGJvcTdMWko8OWPJzejVZa3wHI7GSlWG2ADodQ1t/L/m0PzqPVr90MR+wNwdS+2Hedm1UVX17xCXdzTJwr0JZ1fEH7t8rm//Bmi3M5OCVFSRy14S0v0CwwhxGESDl/MNCuqGUvQOyLSXl3+TijroYTn3cwvdRCuz812W8h0AKVQesWadQBwQcbiH+QcATCS8OxReGABRNNvJVwGvHpwENDfp5KJeZpdWBcCZrd29QK7ky73GeAM4+eQA2jUXLHbOYdBEEt4ZlkenxV+0Xtm2YFz37AAtGzFUS9ODHeSFbvQUUGU/btNUk7AJtmhsxuW0d77A5ShVdZNQ2jdu814NwlSR2dsg1+yyyNmWLLc+uv8pO/1pXKQo9LSPrmS6FDI/dH+C+qqIqCs2GdeoTO/2TtsykjdRzgKPmBVenb
- BFdSTtrN
- jTJhZ6c54IK6/w+5bSvdNq+nIIe481xDiNkBSvDn4oveCUnUXRjBvvPle8YYBY0co4HX6LjHSh+WUxggeenJemw2ioJ4cS0RAWvhG+iAjY7olFOSVDmFRip4TFQDS2Gk4JFyZFBMw77juZAuQW/IR90xjAgkJlWj+I4yo/fu9bCmbrLk80g/QXd8u3dbJlviFCotskchPjbNmJdFC1J+n9XSgL/9DDWSbc9JxKcxxy/OTeTza/9HLNhOGVo7i3lvcvlkA2wu5AnF86ulLuXyjc11sbzCdOAz5yLzFKlgVbGKH/Y2PWt/Q3HzxBHzTEH3Af7lQidTnCFz/0iR72i4lcZ/OfNIkdtNfQt1qeYjJRftCco/dK3qyzIeX0cdLdakSIxe7WeHuAuocNx2Fm/pXwZKOjwNQR32Q5a19Xotqq1i2Y8RoZQQf6whUQ2dR5T8Dd8qxbtaihZWmoYk=
+X-Rspamd-Queue-Id: 3700C20008
+X-HE-Tag: 1797409941-266482
+X-HE-Meta: U2FsdGVkX1/84HNNAMeEj80y6k6ZJaBzsjE1hjuELksPs+5WG/hXXDkWoewwPm7thl3WjlMMsiH/XMi6rndZXq+UYmu1jhtr1IvinWWpnO0kYq/qcyo2tVZ2o5Ddp8rJMD/mJ6ETE6ZkmNkayUNmnHAE6L92aRLfQD27lNRH3F8w9W25NpqsCZVlUb7clD40up7HCzlByKZirkMSCG7KsmG6OpBLs//djGu4sLZr2+ZsPAZb0rkhCoaY36voG1u5LedwPPl2EFH8x3lFlTPy8CzZr/ahEzllqxODwLwX413F2vQ8SDh+L4gp1VAmBSfT9ASkHBzQeLgfFTX2MpWipS8//3w0hhyNTUcz7JeJgdxWqZzaL5UEI071TR4yt7+r/USM2XZnSZG04RAz2fdvq7DPrfJXyPeNZIndJ52gUIv0635JBCx+UfWhgtpmFNhje2w89DSn952j0ilU3/uQSxB4+0yTFomziSCMAPTLPYvuEAoZd9nsrKJtk4cw1CGjCkj9gs1NRBAzKwXDWJ0lFSvs5B+uWi+Rm/qLQnbZwSZrN3VkGhRVLl4aNp4xRBgDQNf6c0BdyTDonYAMny0dXbaZlBsYnGdYUvJyTrZqzpgwfCfbrXaPiGngbOBCopF4uWmd+L6zVsHAA7bY4BcOrvP//64SaGO9hBWQM87+UdwMDiq3/mH0STu8chSic776NScczfe/8tgYnaXxoHTFmUQgFLC2aCVms+yg6kGex96H8ndAojdtXelD2SYQ90axeq0E2/fZcvW3bdvttmkOufzE5OCpfoSqSntDIH55sa/E9jcpPDGWjkVF5jPpcduxXq4FxHfELa7EslX4oRWc0XYVjwgjK+WdhKuwh1gGCvmKhOg/Zu4aeXpDFYsWfV3t3SQvS2SJ1EViwTX9G1kRUhL133Gy/Fmt5zsS0N57yRI3ZrrU95bslkUTX5LBPiYDpYAwXjn2wzIBJ9dB+o8
+ 3vg+/H1l
+ y+5C1iDQXG8SrRxMLqfp/ZAsXz72K26sFg4eHJUoZNMPeeWN7HcO9OrMFmp98OeEQ0OaaeUJYiqk4BpIcA6KX9SOVhf/bFP+NkCOQTYOkoW8gYH72LmDMdv6Dj/dmWqkURbGEdRrTCE+hGciXFbDUMgwxBz+UY/yz+6dxKoaEd/KSzRPpNQ1GexhslyrGvX8vloost1lvm9XXrbIiAQGkfQfaB9KHHLyOKf9AcnxTmShwzfqH5jFuKzZIr4aQIGT+D4jazZDu3CDMRyLvAB4yT3wxYEjYvXbMMGATdS1EGsWwfn7uAm3L1FfLb1GnsLt7qgiXwKbxGbJ8K7uV7d6cOx1TlIrThd1TzITnO8LMQXLp+/U3J3wJcQBpuYTHyeQjhoc+q8tA0enGUsjW+RI+LeGd6DxV9XlnWFiZ+VB7L67rTAaex7L0vhOSqSsZnIYZ+cC0mTUdEun/rmxJLNQlIUv3WJOotYnZ3m/mbT79c4yXP2I4SvsvMAz0rAXKYvgbG+RQ
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -92,125 +150,80 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-truncate_inode_pages_range() fails to remove a folio at index
-ULONG_MAX when truncating a mapping to EOF.  This can leave a stale
-folio in the mapping after truncate_inode_pages_final() has returned.
+On 12/15/26 21:17, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] mm/hugetlb: unnecessary invalidate_lock in shared
+>   UFFDIO_CONTINUE
+> --
+> 
+> commit e967d0284edbc788076c754bdd0090f6c98fb633
+> Author: David Hildenbrand (Arm) <david@kernel.org>
+> 
+> mm/hugetlb: don't map page cache folios beyond EOF
+> 
+> This commit checks EOF after looking up page cache folios in
+> hugetlb_no_page() and hugetlb_mfill_atomic_pte(), and acquires
+> mapping->invalidate_lock in shared mode during UFFDIO_CONTINUE.
+> 
+>> diff --git a/mm/hugetlb.c b/mm/hugetlb.c
+>> index 6eecafe953438..8f8397bde078b 100644
+>> --- a/mm/hugetlb.c
+>> +++ b/mm/hugetlb.c
+> 
+> [ ... ]
+> 
+>> @@ -6642,20 +6646,19 @@ int hugetlb_mfill_atomic_pte(pte_t *dst_pte,
+>>  	pte_t dst_ptep;
+>>  
+>>  	/*
+>> -	 * Check EOF and keep truncation out until we mapped the new folio or
+>> +	 * Check EOF and keep truncation out until we mapped the folio or
+>>  	 * installed the poison marker: truncation unmaps or removes it
+>> -	 * afterwards.
+>> +	 * afterwards. UFFDIO_CONTINUE checks EOF after looking up the folio.
+>>  	 */
+>> -	if (!is_continue) {
+>> -		filemap_invalidate_lock_shared(mapping);
+>> -		if (!hugetlb_pgoff_valid(mapping, idx, /* partial= */ false)) {
+>> -			if (*foliop) {
+>> -				folio_put(*foliop);
+>> -				*foliop = NULL;
+>> -			}
+>> -			ret = -EFAULT;
+>> -			goto out;
+>> +	filemap_invalidate_lock_shared(mapping);
+>> +	if (!is_continue &&
+>> +	    !hugetlb_pgoff_valid(mapping, idx, /* partial= */ false)) {
+>> +		if (*foliop) {
+>> +			folio_put(*foliop);
+>> +			*foliop = NULL;
+>>  		}
+>> +		ret = -EFAULT;
+>> +		goto out;
+>>  	}
+> 
+> [Severity: Medium]
+> Does UFFDIO_CONTINUE need mapping->invalidate_lock for VM_MAYSHARE
+> mappings?
+> 
+> mfill_atomic_hugetlb() calls hugetlb_mfill_atomic_pte() per hugepage.
+> Taking mapping->invalidate_lock unconditionally bounces the shared inode
+> lock cacheline across concurrent UFFDIO_CONTINUE callers and stalls them
+> on unrelated offsets behind exclusive writers like hugetlbfs_punch_hole().
+> 
+> For VM_MAYSHARE mappings, hugetlb_wp() never CoWs an anonymous folio, and
+> racing truncation unmaps the folio in remove_inode_single_folio() under
+> the fault mutex and folio_lock(), which is why hugetlb_fault() skips
+> invalidate_lock via hugetlb_private_invalidate_lock().
+> 
+> Guarding the lock with !is_continue || !(dst_vma->vm_flags & VM_MAYSHARE)
+> would avoid the contention regression on shared UFFDIO_CONTINUE.
 
-For an EOF range, the function represents the end of the range as
-(pgoff_t)-1.  Both XArray lookups nevertheless pass end - 1 as their
-inclusive upper bound, excluding the maximum page index.
+How about no.
 
-For example, on 64-bit systems with a GFS2 block size equal to
-PAGE_SIZE, a corrupt metadata block number of U64_MAX can create a
-folio at index ULONG_MAX before the read fails.  EOF truncation
-leaves that folio in the glock mapping and can trigger GLOCK_BUG_ON()
-on the final glock put.
-
-Use an inclusive upper bound for EOF while keeping finite ranges
-exclusive.  Recompute the bound after partial-folio handling, which
-may shorten the range.  Stop the first pass when the lookup index
-wraps, and restart the second pass at the requested range start so a
-folio replacement racing with truncation is not skipped.
-
-Fixes: 5a7203947a1d ("mm: teach truncate_inode_pages_range() to handle non page aligned ranges")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jiacheng Xu <jiacheng.98@bytedance.com>
----
-For background on this issue, see the link below:
-https://lore.kernel.org/all/e1bce40f-b8bf-4791-a906-a7f2cbfceb9a@acm.org/
-And thanks for Bart Van Assche's analysis.
-
- mm/truncate.c | 30 +++++++++++++++++++++---------
- 1 file changed, 21 insertions(+), 9 deletions(-)
-
-diff --git a/mm/truncate.c b/mm/truncate.c
-index b58ba940be474000b657cd9f3a48d911b01b34c1..78d23bf0a6e4a6664cf7f34208c103a59addd9f5 100644
---- a/mm/truncate.c
-+++ b/mm/truncate.c
-@@ -367,10 +367,12 @@ void truncate_inode_pages_range(struct address_space *mapping,
- 				loff_t lstart, uoff_t lend)
- {
- 	pgoff_t		start;		/* inclusive */
--	pgoff_t		end;		/* exclusive */
-+	pgoff_t		end;		/* exclusive, unless end_is_last */
-+	pgoff_t		last;		/* inclusive */
- 	struct folio_batch fbatch;
- 	pgoff_t		indices[FOLIO_BATCH_SIZE];
- 	pgoff_t		index;
-+	bool		end_is_last = lend == (uoff_t)-1;
- 	int		i;
- 	struct folio	*folio;
- 	bool		same_folio;
-@@ -382,23 +384,25 @@ void truncate_inode_pages_range(struct address_space *mapping,
- 	 * 'start' and 'end' always covers the range of pages to be fully
- 	 * truncated. Partial pages are covered with 'partial_start' at the
- 	 * start of the range and 'partial_end' at the end of the range.
--	 * Note that 'end' is exclusive while 'lend' is inclusive.
-+	 * Note that 'end' is exclusive, except for EOF where it is the last
-+	 * possible pgoff_t.
- 	 */
- 	start = (lstart + PAGE_SIZE - 1) >> PAGE_SHIFT;
--	if (lend == -1)
-+	if (end_is_last)
- 		/*
- 		 * lend == -1 indicates end-of-file so we have to set 'end'
- 		 * to the highest possible pgoff_t and since the type is
- 		 * unsigned we're using -1.
- 		 */
--		end = -1;
-+		end = (pgoff_t)-1;
- 	else
- 		end = (lend + 1) >> PAGE_SHIFT;
- 
-+	last = end_is_last ? end : end - 1;
- 	folio_batch_init(&fbatch);
- 	index = start;
--	while (index < end && find_lock_entries(mapping, &index, end - 1,
--			&fbatch, indices)) {
-+	while ((index < end || end_is_last) &&
-+	       find_lock_entries(mapping, &index, last, &fbatch, indices)) {
- 		truncate_folio_batch_exceptionals(mapping, &fbatch, indices);
- 		for (i = 0; i < folio_batch_count(&fbatch); i++)
- 			truncate_cleanup_folio(fbatch.folios[i]);
-@@ -407,6 +411,8 @@ void truncate_inode_pages_range(struct address_space *mapping,
- 			folio_unlock(fbatch.folios[i]);
- 		folio_batch_release(&fbatch);
- 		cond_resched();
-+		if (end_is_last && index == 0)
-+			break;
- 	}
- 
- 	same_folio = (lstart >> PAGE_SHIFT) == (lend >> PAGE_SHIFT);
-@@ -434,11 +440,13 @@ void truncate_inode_pages_range(struct address_space *mapping,
- 		}
- 	}
- 
-+	/* Partial-folio handling may have changed end back to exclusive. */
-+	end_is_last = end_is_last && end == (pgoff_t)-1;
-+	last = end_is_last ? end : end - 1;
- 	index = start;
--	while (index < end) {
-+	while (index < end || end_is_last) {
- 		cond_resched();
--		if (!find_get_entries(mapping, &index, end - 1, &fbatch,
--				indices)) {
-+		if (!find_get_entries(mapping, &index, last, &fbatch, indices)) {
- 			/* If all gone from start onwards, we're done */
- 			if (index == start)
- 				break;
-@@ -463,6 +471,10 @@ void truncate_inode_pages_range(struct address_space *mapping,
- 		}
- 		truncate_folio_batch_exceptionals(mapping, &fbatch, indices);
- 		folio_batch_release(&fbatch);
-+		if (end_is_last && index == 0) {
-+			/* Restart after wrapping past the maximum page index. */
-+			index = start;
-+		}
- 	}
- }
- EXPORT_SYMBOL(truncate_inode_pages_range);
-
-base-commit: c03c1a14507dfaf8b856c2608f9ac216021fc222
 -- 
-2.39.5 (Apple Git-154)
+Cheers,
+
+David
 
