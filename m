@@ -1,75 +1,75 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 50D29606A68F
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 20:10:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4B04760A2600
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 20:10:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ALtIXTb7
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FbwV7mDj
 Received: by kanga.kvack.org (Postfix)
-	id 729E06B064F; Wed, 16 Dec 2026 15:10:17 -0500 (EST)
+	id 723B76B0652; Wed, 16 Dec 2026 15:10:35 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 6D3DD6B0651; Wed, 16 Dec 2026 15:10:17 -0500 (EST)
+	id 6D44B6B0653; Wed, 16 Dec 2026 15:10:35 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 5C3C96B0652; Wed, 16 Dec 2026 15:10:17 -0500 (EST)
+	id 5C3A76B0654; Wed, 16 Dec 2026 15:10:35 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id E7EFD6B064F
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 15:10:16 -0500 (EST)
-Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 76A22C09E2
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 20:10:16 +0000 (UTC)
-X-FDA: 85550938032.01.F51070D
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 2AAEC6B0652
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 15:10:35 -0500 (EST)
+Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id C1D4C80B66
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 20:10:34 +0000 (UTC)
+X-FDA: 85550938788.20.E69D2A0
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf16.hostedemail.com (Postfix) with ESMTP id BF8BD180006
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 20:10:14 +0000 (UTC)
-Authentication-Results: imf16.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ALtIXTb7;
-	spf=pass (imf16.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by imf11.hostedemail.com (Postfix) with ESMTP id 028924000A
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 20:10:32 +0000 (UTC)
+Authentication-Results: imf11.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FbwV7mDj;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf11.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797451814;
-	b=shrnwI6N9+b1+V2XDgxoN6mlPJCTyQolADZAswvSd5xTndlibxSeTRZQjt0ArYlopLes3L
-	iDLd6oE19QI+4S9ezIpoe4ogsAu0AfwbUbJe3dhZncS9VDl2Pjx7DJuVsbT4qkOjb5QgP4
-	okVyDxs9kOUfvexhIrjCH/FTn3FbbQs=
+	t=1797451833;
+	b=NY8kLzDckTHtsajDpky/4BiUjF4Ds5CxCqLT1veJM2g7C/jzYGnxuyhB3rphIdqKi3PRkc
+	DnDnYmywn5ci9ICnP4ZCua9PhIu+W3EHK+0FNqaoK/XY7dhAWQOTOhYZYGfwoz6uivPlvq
+	KPGiML2cM3LdG3Q5j0FOLcqx3O6Yra8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797451814;
+	s=arc-20220608; t=1797451833;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=pnQIgzijB13IuQoY8wbcsgqRQ1NHz1PR3lNd7uDfTZ4=;
-	b=BVjVLv/795UgOVlw9tR2dLXohnwz92uZcFA6key0lc2sy9tQt7eCWQi3ml/DxzCjdmNb8O
-	GQQdK63X4ER0GFXH/gktcHMz7DBBklBavOCP1sIzE3gpnedNxE30uIWxPMSUPgqVdahS3e
-	OIJTWtVEb0AvcBsFkJqKMBTn3rCYHlI=
+	bh=mSaES+05V4uDuj4GMdJlXEPiLKJ6Ok8FviwxQ/g5vNI=;
+	b=USvI2awo24Ox76+RHoEg+UEbWMM/sA3vEikBS8A5MsqhRzAGwYibmS073sBlcA3fpp7l2n
+	LIKfsMkYeQYGKV05R94uSe+KAr8Jks4ca/2hNqVRHA25HyInDhWrlhdMaI68s63QUzJ38t
+	gO3Kk8EWROvNgXvlzeGqmQdGAphWwbU=
 ARC-Authentication-Results: i=1;
-	imf16.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ALtIXTb7;
-	spf=pass (imf16.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf11.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FbwV7mDj;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf11.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 57F7D61F6C;
+	by tor.source.kernel.org (Postfix) with ESMTP id 78FC261F6C;
+	Wed, 16 Dec 2026 20:10:32 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0FF71F00936;
 	Wed, 16 Dec 2026 20:10:14 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36C251F01567;
-	Wed, 16 Dec 2026 20:09:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797451814;
-	bh=pnQIgzijB13IuQoY8wbcsgqRQ1NHz1PR3lNd7uDfTZ4=;
+	s=k20260515; t=1797451832;
+	bh=mSaES+05V4uDuj4GMdJlXEPiLKJ6Ok8FviwxQ/g5vNI=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=ALtIXTb7CBVIjru8yOBd1A9J9gWfAZb+F8EG//qM7SX+h1G/NQmiHPFTHSHlOs3My
-	 BgaqSLUeCVAtu7s/+5cw9hQ5UCJ/9HaBIwxzwslGdlA/c5asrBTfYHWx6lj1CmyFN+
-	 hljoEiRxhtA6RNx+kgiZpodv6zEybnqyfpzHpcvpIhggv0xWFZZwzXwzKAhsOiof48
-	 CU8BWe1dkQ4H5swIgqpb+qbMI5u0EorSdCrYiJqsToKRcsTGdnKSVRhfoVTrt8f8bM
-	 /ABkmX5h/dWCJLHWSafMoebAREuCOJ8v7sYpSdg2EHZjg4VzeWpSABmyKqHytAHNAD
-	 ecoO3nQSHfUbw==
+	b=FbwV7mDjV7JTuVw60jz1G/N58uPQTNG/Kd4RfIDhd+AEiPpq13gtREy+aYKOF/6eU
+	 UC9/4fJ4SJUcyZTrwAktG25Zt4U132jGKgajOwsa1Za5Ae2UOJiR+KRK397NtJIpuI
+	 uboF/RntH9XYaxSOXAT24k7hsUMCgINQW4npcVY+ddwGWaR6kSvWFTL52kXhdgJJk0
+	 3YfDZeqtN1WRdJJFMhUi5WvyGcawIJXOnXzaGgzn8na8Ha8eo4S3s5rEdm8gnuKeI4
+	 YdTclIK2d7YDWr0GBukFQKnM5kmnrMgVq0gBMksZDXMjU36cr/txvIotpP9LJ3CT/n
+	 BedqV6ooyvpPg==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Wed, 16 Dec 2026 21:03:27 +0100
-Subject: [PATCH 27/28] mm/migrate: reject move_pages() of more than INT_MAX
- pages
+Date: Wed, 16 Dec 2026 21:03:28 +0100
+Subject: [PATCH 28/28] mm/backing-dev: remove debugfs files before shutting
+ down wbs
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-fixes_core_4-v1-27-294d43c772ab@kernel.org>
+Message-Id: <20261216-fixes_core_4-v1-28-294d43c772ab@kernel.org>
 References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
 In-Reply-To: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
 To: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
@@ -108,29 +108,29 @@ Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org,
  Vivek Kasireddy <vivek.kasireddy@intel.com>, 
  Lorenzo Stoakes <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>, 
  linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
- "David Hildenbrand (Arm)" <david@kernel.org>
+ "David Hildenbrand (Arm)" <david@kernel.org>, 
+ Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1233; i=david@kernel.org;
- h=from:subject:message-id; bh=TDuwN7RH+3JMIGzSLzzuHn9x77Ng7G0G82Udx5JTAf0=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKV3jVtbY5atnyv6IxjhWsvsaV/Ng1ZpuTwq2dlyDJxJ
- YMrjNaeHaUsDGIcDLJiiixBwfcNXr5cV1vtxscMM4eVCWQIAxenAEykfz7D/3DW1oqkhQa65j8q
- PBquLTa8u1A66xQXa4qz51nzcgubbYwMF6/pna60bXhyo+rW4gyBiVWhxprvdRYHfTj3+O+puV8
- f8wMA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1678; i=david@kernel.org;
+ h=from:subject:message-id; bh=3WIkgxBbEwUjMHzn4ylnjrD65BfcEgbnon35DAZN894=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKV3jW5xRSJ1rWm1L6rV5ctFtt7OSHVXOmMypxzGcmXz
+ +nPNZ/eUcrCIMbBICumyBIUfN/g5ct1tdVufMwwc1iZQIYwcHEKwES41zAyrGD72Vd9pOLsgsks
+ exi9jJY8/N4bfajg6WHeLyvfXvsuzc/IMDu+i5Up1qB358d+84sbfcLvGubp1mz4lf/njRzX8Zu
+ H+AE=
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: BF8BD180006
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Stat-Signature: 141itiqpi6cwi7iou7bqt44ypy4gudob
+X-Rspamd-Queue-Id: 028924000A
+X-Stat-Signature: we43xh1bn91pwh7artbnqokjqtizkttx
 X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
-X-HE-Tag: 1797451814-759552
-X-HE-Meta: U2FsdGVkX18gVwJwU6OITXlqCfEIxob4GKSFRzUYq/zaJPVKIfFi6+S1BsYcd1n/mu9I1RLa6KqKN4CcUWbdmPJiU7vlEjvhXDrP6ftVJTq7jUFlXQm8hVfymAXR8KKknrrqVIyGCDQicOXliKwThGSDdJNLTUZNUbj9KO1qbuOoxCr5gEELm14FJ5ZzwnOQu4AAc4wKzMDKkHLdX/C8ntmC2lnYyHgIpWmZalwWXutzaskFzGOD7k3CynRJpN/GF9jlqNiF2Sx5i+zGS79H/XuRaWqqlbS5SRr1FoTvoyDz28ruyKzJJH7E9b5tawl1oNO1P1Gjj/0moLDylRElWJQ8Z/FkUZjCpGo+TkjGlRpw1N5To+vQi0YrXrIfweGJi0CYNCIExUJ11vMMp+scT5VHs2Psx3KW1EMQyMrggjsTbzlEIMYbBTqt02oZG5WJxb1c19RTBc8RqCLKBRTnjupyuC2hwHxxdAxwDa4yO5A1GDBiscfdGTjLUf57T0A6zKvq+8C+SnQ/CsGAJ5AJM58f7AkFwu8XugyC/TwO4sPnkAkOIJczAcq1/xyMg8u1uTGds6TYXRmxwM2OL6TUf1mrataYihBAXTGU+F7gA4fOKkZpjBk2/gpr1ScPWgAgPzfW5LyanAzFKxG4hftC8eeYM2BP/Y7fdmPB1NrRL1rQHrEUVTVzRFY2QbYKCXf41wbyf7yW0Erxbf7UnCkZIT+xAlmDELgAJN/mbYaF9KbkFI2g2M/EVcRicj2WU8QoeCaxWL7Nc2Uf10DyiMdZJ7kk2LxMsbZO08LWXckLKKedb04pdVSqo4/kBeCgTY39PxsLtA8JdC2HlGDFptaN/dXFhdO1Gi0im0yQMwKo5mzuO1KcK5UIQmuSkPgRBjcTJbb7AlEuWMlR6uOUPHp4YgnUAktOPU+lpurMNtoNlFIHfppoAgEq2Xvr9Riqex3gq00qLfpqYzfLTGCetUc
- b1urEasx
- lx63dY9wESy7fpwDbCYAq6yYTzW1AVxn4VNCmNzbOpSXs0GLTXdimFx6akkA4zYzQwkdvUZJ5vkp62sQXQf0oZbyoIOTs/u4BqsWEJzQ85MQr4tGoUYnZBvnLxY88jmzNMhVNFm3ckHz2VVBiCUzjMHbmzu6QvUSKo598HYjLaZ7vd3/KjQZIzj9sHEHySNxpxYkQHBj4KVUIHCOAMdlufiaD9Ze/GWReP4fthLp4UBvHRtPtBTpRjKpvgj0qlMF/bPesWouYzOsgDFjfnxGMT4AVJcRyeA0d1e4XQvzErhZS5xKlZLJmbNdFZaluzBGFzdhkQ3ZMICZWAGVF1q6VoKjst0aE8NQnKZGQZ/uw8o2Xst4dMkFckXWzzpU4RbqH2gjlrHLEOVfYwZ9n3cwcAmwZaAigRvVeGFOqDp6jlN1M8IiSDpZJa49aahKQ9UhKTRXjFugOcgDimYM9u2vZXVJyu/oxaEGt+TmFQxmB7QbjM26gaokyPISDVFIcVzea75fyAIH7Pzg0vsDHqBR9Iv5gfNZmp6arqChH9CmtMFLnfUmy5GuALGeaYkvPXe+C+Kmf3XIOLVeJnzdyuXw/fGRY4Q==
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1797451832-228340
+X-HE-Meta: U2FsdGVkX1+kWZbW4t2VZEvSZBBOFR3/zgnMEy/2STtFLP4WvMaj9HFF6ng4kxTiSVsAyucjocDEt+oa3xNqHpDYZsy7TepIaaGqVYf03C2aS46m14GdQc5fQatGX5UfzYvs7oDNFjxjUTxwXR7vkWS3iejCgIk0cPzjmuvrdkqNTUURprPsQt8xOKYtnvt7AvgZ6V7vm+wYRulZuh97iE/MUOVrFenduc/EydzrwOVLx4cRD04tZZsPCGExZ9ho2a/gtuK/UgC13U7UMtwfoCYMCrSJNx28fr1MLepUPIGCBr+miv9FL084vydaUTiBUBXmP9Y3HAnU+79Zz9H45PW/Y8pMWl/C6OLbe4r9/Y9x3XNVi4eIbmgAUu626xOhL+kqcbb+vPLLNZ+NlOmzJgLjt8F1MNJOSDkCTpOOGmvqsOOy6I+zyIQeayHTgLUv6DGIRGX5h0yyP26RvTuZFVHYSW4GhTFcCps3Roamc2RNAz5NmL9g9ZtNss+DjgzJty94DEvenhCEWMjiHU+RvDLVx5RRX58M7zVSFi/rkEMgijjLVmlsq8cSgsBtpx0FDl0D8DRMED4TY19uja7pM13n/SI8aPybJ4UZrFkbk8oq5KuBjfFRydmsbMrGL+9kMWgbHTUtMolMT4Xm1kBVarWF5LIp0Q+cFtHPj7Vj+1mDDiVJNyGxpuJ0Zw9n+eRNuOqDXe+aMjx6eIiGvL5psZO2u22ma8yQ4eKyM/70XzHxqVutiEv33Yr4Mgx9j6l8mBeRh3FRHZItitFo44OU/WS24pTy+BHAynQGtadwoldG/iNLkddR/KeG2UvdxmzStL32OiHBB4lje0LQ5xQdM5Bbrq1BiraY7FnC0aHOdN2KHUE0t3jyKmsfqRszXMUYFq/azSrg3TAzaykzrc3M9qYII+3FvShqUm8rXYcqM2yqw79yXUYfhnjwnk1rYSl+30nzOaMNtg3iNKi/5E7
+ q31ZuT13
+ mGNpx7gD4Ja5p7R9e84RyKDkLlwCollK8Jd9rn5nGn08XsZXKEnvpdkRrJAZg7Ec3pXBePD92ZFxwKNTF/daKrydCxsOZn5gbHBIb84EnJAyxNSR3pfUcEsWfRp3KeUOGbUGqtfxjVMhjHwEvaL8vmf2wRT2U8W4/DCjeCUE78jrlz6i6RC8xJyzSHTH1ri8/apx1qR/3nma+m8PxwaxGEthpEWz/vp77Qf92iXQFh/199YekFgrBmk69I7qD20JA1xS2dBamlmrMZy6Tv51vkc6odmLXD372pwlE3an24fvV213XW0FugL3MM7JL/a+yOJnLmZFkXinXeXptGDAQyKP/t3QwuhZHYXSvy+NwbanhIMU4XzxM1gJVLbeRsbxoVNSX3cfrrqv6hRmy6kgG8GqBahKC5lyugniWcSfhfNsfCbb2bHJzxhGgaXeuQCT5rUYOSDuc8w7LOmBdLsUHFIaCOFmAz6R7yCxAnoA63CQ57JD+XfsCPMNM5g0gmCpEJoz+xi4rC55XXqGAtZOJYktJaK6QDnS+POIK
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -139,41 +139,49 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-move_pages(2) accepts nr_pages as unsigned long, but do_pages_move() uses
-int for the page indices and for the number of non-migrated pages.
+cgwb_debug_stats_show() drops the RCU read lock while iterating
+bdi->wb_list, relying on a reference to keep the current wb on the list.
 
-However, we never check nr_pages. Consequently, with nr_pages > INT_MAX,
-move_pages(2) can return bogus values without updating the status array.
+However, cgwb_bdi_unregister() removes all wbs from the list before
+bdi_unregister() removes the debugfs files. Consequently, the next wb can
+get freed while the reader dropped the RCU read lock, and the reader
+continues with that freed wb: it modifies its reference count and reads
+its stats, which can corrupt memory or crash.
 
-As we only access user memory through get_user() and put_user(), this
-only causes trouble for the caller.
+Let's fix it by removing the debugfs files first, which waits for running
+readers and blocks new ones.
 
-Let's fix it by failing with -E2BIG for nr_pages > INT_MAX when moving
-pages, as documented in the man page.
+This has low urgency, as it requires root reading the debugfs wb_stats
+file with cgroup writeback while the bdi gets unregistered. Still CC
+stable, as it is a use-after-free.
 
-This has low urgency, as it requires an absurd nr_pages. No need to CC
-stable.
-
-Fixes: a49bd4d71637 ("mm, numa: rework do_pages_move")
+Fixes: 4b5bbc39d7a6 ("writeback: support retrieving per group debug writeback stats of bdi")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Cc: stable@vger.kernel.org
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- mm/migrate.c | 3 +++
- 1 file changed, 3 insertions(+)
+ mm/backing-dev.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/mm/migrate.c b/mm/migrate.c
-index 05372c7ced352..0c6dd7ddad721 100644
---- a/mm/migrate.c
-+++ b/mm/migrate.c
-@@ -2729,6 +2729,9 @@ static int kernel_move_pages(pid_t pid, unsigned long nr_pages,
- 	if ((flags & MPOL_MF_MOVE_ALL) && !capable(CAP_SYS_NICE))
- 		return -EPERM;
+diff --git a/mm/backing-dev.c b/mm/backing-dev.c
+index fad1495d3b200..1a9c9b815fdc9 100644
+--- a/mm/backing-dev.c
++++ b/mm/backing-dev.c
+@@ -1159,11 +1159,13 @@ void bdi_unregister(struct backing_dev_info *bdi)
+ {
+ 	/* make sure nobody finds us on the bdi_list anymore */
+ 	bdi_remove_from_list(bdi);
++	/* debugfs readers expect all wbs to stay on the wb_list */
++	if (bdi->dev)
++		bdi_debug_unregister(bdi);
+ 	wb_shutdown(&bdi->wb);
+ 	cgwb_bdi_unregister(bdi);
  
-+	if (nodes && nr_pages > INT_MAX)
-+		return -E2BIG;
-+
- 	mm = find_mm_struct(pid, &task_nodes);
- 	if (IS_ERR(mm))
- 		return PTR_ERR(mm);
+ 	if (bdi->dev) {
+-		bdi_debug_unregister(bdi);
+ 		device_unregister(bdi->dev);
+ 		bdi->dev = NULL;
+ 	}
 
 -- 
 2.56.1
