@@ -1,92 +1,89 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id F208E606A31D
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 13:15:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5EAA7606A326
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 13:32:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MV+z9jwU
+	dkim=pass (1024-bit key, unprotected) header.d=yandex.ru header.i=@yandex.ru header.a=rsa-sha256 header.s=mail header.b=xGleggjY
 Received: by kanga.kvack.org (Postfix)
-	id 215D96B00EF; Wed, 16 Dec 2026 08:15:56 -0500 (EST)
+	id 6F4F76B00EF; Wed, 16 Dec 2026 08:32:02 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 1C7186B05B1; Wed, 16 Dec 2026 08:15:56 -0500 (EST)
+	id 67F016B05B1; Wed, 16 Dec 2026 08:32:02 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 0DC966B05B2; Wed, 16 Dec 2026 08:15:56 -0500 (EST)
+	id 56DE76B05B2; Wed, 16 Dec 2026 08:32:02 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id E280B6B00EF
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 08:15:55 -0500 (EST)
-Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 79080C0392
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 13:15:55 +0000 (UTC)
-X-FDA: 85549893870.07.DBD386C
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf15.hostedemail.com (Postfix) with ESMTP id F2977A001D
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 13:15:53 +0000 (UTC)
-Authentication-Results: imf15.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=MV+z9jwU;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf15.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 34D5E6B00EF
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 08:32:02 -0500 (EST)
+Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id C25C31609CC
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 13:32:01 +0000 (UTC)
+X-FDA: 85549934442.22.A7796BB
+Received: from forward102d.mail.yandex.net (forward102d.mail.yandex.net [51.250.60.162])
+	by imf24.hostedemail.com (Postfix) with ESMTP id EF051180011
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 13:31:59 +0000 (UTC)
+Authentication-Results: imf24.hostedemail.com;
+	dkim=pass header.d=yandex.ru header.s=mail header.b=xGleggjY;
+	dmarc=pass (policy=none) header.from=yandex.ru;
+	spf=pass (imf24.hostedemail.com: domain of dmantipov@yandex.ru designates 51.250.60.162 as permitted sender) smtp.mailfrom=dmantipov@yandex.ru
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797426954;
-	b=VAC87Rz0C98gcW804VTLV/ybgbk1a1uuxbr8DvRHe5xAeFjMOM0vo8OqvCB2DarHulxweT
-	AVqNzm/ScndPf9Pm7vROf2ohH7ZxhISJ43aZ8fXpu6v47jlkFC3svez4WTSVMq/5Fz2NvZ
-	zdwx5Z+xOpNb4EV1ni4Ppoo/YhMeMjg=
+	t=1797427920;
+	b=y/mGmBCrKZVWxDbw2gVr+S5XAin3n8xYPnhiiGifBsw729ENQqRtUtmqRzPaJGpt91wvCa
+	G6czzt1SuZW+t/kxU1Pg2/vRBX7k+ZTe3bsmWvwdwIfxfl5OrbjSizVRr6hs03OLeBtqDE
+	SsIqVPwgV8EOgBY0/GoMWVNnL1caVkA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797426954;
+	s=arc-20220608; t=1797427920;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=P17nZSq8CPsTIq/iLj/rgN1v0lSfPE1b5NgUOgSMQjM=;
-	b=gd6Zob4BX23zO4ffWdwmIlVSeBrkosk35CrgH3x0bBf2tLKmfiFKPkq7RkgvsEIObFTySh
-	F0fVyfZtZMNtcxd1qA3uUyU43KAqSL8LhclyX+mNx7lfud5eIyidyQtRcFUaLnc52D0aNm
-	wd0k6YPe7TGixG32wvFFzo7R4hLhh+k=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=+zOPSVyiX9LfhMlgQFs4ii8tNN737LdRMsY/bwpFOzU=;
+	b=4rEUDsfNMyBUGg0lmIEli7lXY7lsHSi7HKt12YvxZV8RNDpGj6if3yUpN4Bsls/Rh8mRFJ
+	Y/9WK5MXJEKdeG3etg0JnEyxAFj/isNnqRznNLiDEixoSkn0szf1Xt1eEJMAs2BA4i0/zC
+	FZfOJZdV4rZhN2PuG5VhzByGOoler+A=
 ARC-Authentication-Results: i=1;
-	imf15.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=MV+z9jwU;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf15.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 39616433F1;
-	Wed, 16 Dec 2026 13:15:53 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A63D1F00936;
-	Wed, 16 Dec 2026 13:15:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797426953;
-	bh=P17nZSq8CPsTIq/iLj/rgN1v0lSfPE1b5NgUOgSMQjM=;
-	h=Date:From:To:Cc:Subject;
-	b=MV+z9jwUUWW+nSNL72zVa4jpFFL3kt3cdx8APp37UN1LbqTEjpixpEB2jEao+3KlG
-	 MOL/+/pR2aSq8BTcjb5y5XxAQzb9XYIs4gXT3rRzW5UwN4bAX6+8G91HuoGYmwsgZf
-	 y1kjCbNzuDHZcg6CM9xkZsXB5DI1k3sKyTyWy7+rGZZXZE3uN6BRIzVQsHdlBy7VnO
-	 FaoNttNJRDieNLaRXPCp9SFWbV4eC3t7bxRMS1yzRsmibs+keDjqABfxreHS8SJJFz
-	 Xqf+1tNmgC7sQIDMEBiuJD20jEOdOgeCmyiD+ABb43mW33xIgShqGRo02tyfDidlNl
-	 1tuuebCpWCh9Q==
-Date: Wed, 16 Dec 2026 13:15:46 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: lsf-pc@lists.linux-foundation.org
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	"Liam R. Howlett" <liam@infradead.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Vlastimil Babka <vbabka@kernel.org>, Shakeel Butt <shakeel.butt@linux.dev>, 
-	Pedro Falcato <pfalcato@suse.de>, David Hildenbrand <david@kernel.org>, 
-	Jann Horn <jannh@google.com>, Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>, 
-	Lance Yang <lance.yang@linux.dev>, Dave Hansen <dave.hansen@linux.intel.com>, 
-	Matthew Wilcox <willy@infradead.org>
-Subject: [LSF/MM/BPF TOPIC] Scalable CoW (continued)
-Message-ID: <ayJiguA8a6jdcai2@gremlin>
+	imf24.hostedemail.com;
+	dkim=pass header.d=yandex.ru header.s=mail header.b=xGleggjY;
+	dmarc=pass (policy=none) header.from=yandex.ru;
+	spf=pass (imf24.hostedemail.com: domain of dmantipov@yandex.ru designates 51.250.60.162 as permitted sender) smtp.mailfrom=dmantipov@yandex.ru
+Received: from mail-nwsmtp-smtp-production-main-16 (mail-nwsmtp-smtp-production-main-16.yp-c.yandex.net)
+	by forward102d.mail.yandex.net (postfix) with ESMTPS id 96021C00C6;
+	Wed, 16 Dec 2026 16:31:58 +0300 (MSK)
+Received: by mail-nwsmtp-smtp-production-main-16 with ESMTPSA id nVZne2WfqqM0-0A6ZydhF;
+	Wed, 16 Dec 2026 16:31:58 +0300
+X-Yandex-Fwd: 1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex.ru; s=mail;
+	t=1797427918; bh=+zOPSVyiX9LfhMlgQFs4ii8tNN737LdRMsY/bwpFOzU=;
+	h=Message-ID:Date:In-Reply-To:Cc:Subject:References:To:From;
+	b=xGleggjYwXneFsLaoKFMo6bCXdyJM8U9J+xPgJ9d3knBaP3GFxYZp78MP8vV56XDL
+	 iM+ROeVJKN+VSIS0JKhN4Be2qsD1w4gtHWRXth2CQlk84MRDI5aW3d591Pyua8zKoK
+	 IdSHz9M25vrtODOqz8KEme8p8bEcQ3iqheRxrgF0=
+From: Dmitry Antipov <dmantipov@yandex.ru>
+To: Catalin Marinas <catalin.marinas@arm.com>
+Cc: Breno Leitao <leitao@debian.org>,
+	linux-mm@kvack.org,
+	Dmitry Antipov <dmantipov@yandex.ru>
+Subject: [PATCH v4 2/2] selftests/mm: adjust kmemleak verbose dedup test to match expected output
+Date: Wed, 16 Dec 2026 16:31:48 +0300
+Message-ID: <20261216133148.213897-2-dmantipov@yandex.ru>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216133148.213897-1-dmantipov@yandex.ru>
+References: <20261216133148.213897-1-dmantipov@yandex.ru>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Stat-Signature: t6efr96hq8jbaff75p9wuzjzm8omzg5t
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: F2977A001D
-X-HE-Tag: 1797426953-471276
-X-HE-Meta: U2FsdGVkX1+IBOR5WvgHYFlYhf52zIPV/0vBTD3uP/+zY7S5Bl09UFUdl4MV1McDzAgGcThL51kcH+XE+n/z44Z0FjVkoV9KlRHak3Q00KRVuCd/qSkK+aG3+jlB6dcCV4L6vI36vMcIY8XPMfGBJMRH4cptmO33JyIsmlN77nlkYd3yGPgtzHQ8dox4gnZ2EMQojzb1JQVGZB1yAXB0MlgJ3wKfBKTdTdHNdGkB6aYQJ8W3wyBlZMMADfU1VMU0TcJZEFB+Lmqnre0C4NfNrG2CU2q+t42dbKkfunS0zIBB/weMePuwgfWEnCuQcgoBn8pJxzf6BlOLnDguh+LLpTS/z728cwWv9QqrKQPwqVCwKVCp6bDxQlYiJ+cxot8279s+oqRzN9nTj66eKhp24vcyWKvpWRKXT1CDj1gZJvFVrGI1ShoCdGeZHMTfwxbREyBeIgkf0vWyADb6ecdB4hUroYoQVOzcY0I0n7ehsjVF+VplMdtN0ZZY01doRB2BW0lABUttKYNq1dB3mpmbCFAEsFX32ArzStKaJkGhhlEFOQyY+9Ys7V2Fg2aeLyoz5sxiKjLCUiBs7DHzv4dZ8JlaFvwwyIUP4U97u8vRqSQbeMtXvXHahGtOL4L/tBUa3hFDGsZlr3zaQcWdO4OzfRzQWl1oQPmV+yE8is0iHHJ+kGnNYYBCD/XPrhlO6KNgE0Eq3gUcvT3oyxHeRp+sBJLa9E/LhInRMWlEubIfN4O1NpwjInIx28+oLlZ8sQu0v+4fztI3Yxx7bQs+77g4Fpl+eBCzyKTAv9Oxqeuqf79fhcB65ERg4nloZgTA1Yyf/tIBcpuMGA2457X0qOh07YDCB8U9BZO2nBPDFr63r/PzxxybVRB1dSf5HHvrwuyC3ozcv0OcM78wB5AAceZAhbC7I9FusovTJHHoBzpSgrpFXgXXFzub5/ysP5OC9H0M5Dxm954ZW4J3QVPpqZT
- uxionPV4
- 1Q/nynbs1w3N5W4k/z3tk5Wg6Iywn9OADqDdsdSHbgpyaexoQcY9I3bl4c/R/jUL9wobyFBHOLTY1pxbEW837dQydFN8Frd/SYJbuNqPAUVrw6ouSv4W3I83UJeN5ccBXCYDFv2mlJF0XI3Epgfpiu4gmNCUqaidFg/Abuz7bHR7ICCZQykpjLUm3WLwFeqyY8oSOvOPicRPEsig6PVa4PKp27VTuX0gc0eXdrW1ZxOxRJ+0vYe/5P/kFVIqB1OS+snMLJvi8jJtNA1aty98LTvBay/Vl5FuQwNlBXXUQK3ZmPoDecW8hszzQXeX+yC3AlG3N9K4cXA/MH43Xqv9D2Zjuxm80o8RHkaXNzXZGp/D4UzXdZTgpBGfhv8B8mcbQvUpyCqk9IW9V67f13AP6cqPCsLow8d9bts8zxIPW3cmECRpJa0QHcXUE2cySbv/JoEVdSDNjMYlTc7pv2MUAF5PrlIx9QkNtYMBq
+X-Stat-Signature: eku9ibzhtbt8ya1pyniegichih4mrkya
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: EF051180011
+X-HE-Tag: 1797427919-895116
+X-HE-Meta: U2FsdGVkX1+znkisTZvZebUiHsYfIlndMXWrx4HUZyelKB8QRLUJnnVWQpBLXn8dEu4gXbs/oxHj3eukjUGX0gyA9d9bY/mBEmr4NZ9CCMVI5cyM3A2iuupXPn8KAISPhpjOHt6ju6LTVLHnXViPfolvf3u9hIGDnzcghqBCk/pCACAjzHKYQ6dpoREahGx16stEzTzcAKjo+4i/AnPYB9ESSVl1ol/gLtOXGyPJ8Zu0VNbJXfU0knZJGdcNb0UIow9Q0lm7lZ6AfV04jnggJlMlTSYM71qwvhQz2fBZPruUDA3eQrbHK9Z9QyakzFOdD43drwEevbgut6GS3cp2lQ3B0bEc0IJ6Yd9nYpkg7L+QFJTY7t90CxSpljN9RmfkpAcnD7+6HzOy45uS4S/lTqAEzeg9HnHYBK/kwJ59eDtNS+YkL0lcKeMCvcEuWnotSC8DH+uw4Lw675tZKWDNA4wbJJugke7q/oXHUE9Q1jeqqSIxL1ujKIGFsUGz8KlLQDdjbyqNCNFiuv7IrLVGJ1tfS8T1TUDqNuM/D0VKFybdTzlY7CAGmXdH/EHM2L3DhCueX5BvL5KxifBGtpTHMwL9GDIxjw0UH9Lfg9VrK4IJghfRuXrWam0GjuyRp4e28auJw/MI4SjdOTopX6y3hVTNTD+fuBMFQ8q6QCbWq5X4Iz/AdkTPd+OLGSRakWq6zAUbqANtFIgEA3LfyYQemMdL9T1mRKWlmyeyPlfEFIqsUOKKjBjddKyVvruxSHJY6nWZq43JDNLaGujWj7vYcJmAcZtfakbqbJDNXQCG0eWVeVbG1oMZTWR1mDHjZ9DYoJ+bz9EvdCxYKL9+i90W8gM8lp/dTQyMHfjUFEoGTE703A2P1+DBYfapLFsqnZBKpxHqvmsi1ep251BnCWMSHMibIQmTUxBfm9m9XFx1kxCqtpit4YypSWr2xmEaAefwIQRUgG5mjme9WTRB3ak
+ RCxfcdM1
+ 2LkW5h4vj3BcUYDyf4/zLLVRRQRMPGKeL5Uveg6IsIE4ahkJjr08HxsgDLKWslzsR5bsfsQk6VBaSJSe8aVY6mS/yFjWZAfVgOewmOMOZ7sFUKljiRmwQqzy8KKBCICNhVmK5lu0py560PjOM3/wCexRfrbqSqaB3tngo5Ag1LK2yShY+4w4xiX87PEK/5DmBKW/pS2LR1u59u9tBdmXDtPYZlANMfygzmhY1qfdH4CdGCACfwPQaGu6AKGKzUMnqKhAzNT2rf0LVNz9JCI+t66dmooNn5LjQEWLumcZBqNkAZuRDxxsX6WVRe2/mhW/sakkEUBoFGhU4DnnsOoWg4fqaYSYoZ3OU+jwQFH/4lOgTScR7SaYBjYgkrQOwievuDj3vlEm6R6MeBzhK0mBryTC6ThYidc4YPh0tyqTO5EzaE+8Q0FV21t+CS04U1OlPnfU6p42oPtbTUZjlwJDLsDLiDz4WbVuus7TxT8QkpjPCiTw7d2xl03WdPFt/C8jhrgjvp0K2sH+wnAWcFwvBOoXYnB6G1km4dA+LYqUi2oWSNIn8P8GOdTag3iPOiRIrVxIWmzYgJ/kdM+4nc2apXYFkIQK72veQPvsL8r5fmPWeU2A=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -95,33 +92,40 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-An update on my efforts to convert the anonymous rmap into something sane.
+Adjust per-scan verbose dedup regression test to match
+pluralized output.
 
-So far the work has progressed nicely since last LSF:
+Signed-off-by: Dmitry Antipov <dmantipov@yandex.ru>
+---
+v4: adjust violations scan as well (Sashiko)
+v3: initial version to join the series (Sashiko)
+---
+ tools/testing/selftests/mm/ksft_kmemleak_dedup.sh | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-* Adding anon pgoff - now _all_ anonymous folios are indexed the same way,
-  including MAP_PRIVATE-file backed mappings.
+diff --git a/tools/testing/selftests/mm/ksft_kmemleak_dedup.sh b/tools/testing/selftests/mm/ksft_kmemleak_dedup.sh
+index d01950244490..a7d9f4d3ef43 100755
+--- a/tools/testing/selftests/mm/ksft_kmemleak_dedup.sh
++++ b/tools/testing/selftests/mm/ksft_kmemleak_dedup.sh
+@@ -174,7 +174,7 @@ violations=$(echo "$log" | awk '
+ 		delete seen
+ 	}
+ 	# Scan boundary: the per-scan summary line.
+-	/kmemleak: [0-9]+ new suspected memory leaks/ {
++	/kmemleak: [0-9]+ new suspected memory leaks?/ {
+ 		flush_block()
+ 		check_and_reset()
+ 		next
+@@ -213,7 +213,7 @@ fi
+ 
+ # Count the dedup summary lines so the report distinguishes "dedup
+ # actually fired" from "no same-backtrace leaks turned up to dedup".
+-dedup_lines=$(echo "$log" | grep -c 'more object(s) with the same backtrace')
++dedup_lines=$(echo "$log" | grep -cE 'more objects? with the same backtrace')
+ 
+ if [ "$dedup_lines" -gt 0 ]; then
+ 	pass "no dedup violations across $SCAN_COUNT scans; dedup fired ($dedup_lines summary line(s) observed)"
+-- 
+2.56.1
 
-* MAP_PRIVATE /dev/zero is now truly anonymous (removing a weird edge case).
-
-* All page tables are now RCU-freed across the board.
-
-* Added vma_has_anon_rmap() to abstract the vma->anon_vma check.
-
-And some work not by me, which nevertheless helps with the effort:
-
-* Dave Hansen (thanks!) - VMA locks are now a universal across arches.
-
-Naturally the AI-geddon has interfered this cycle, but plans for future cycles
-are afoot.
-
-Since last time I shared those plans publicly, somebody fed that into an AI and
-sent slop based on it to the list, I am less inclined to do that here.
-
-So you will have to wait until LSF for that ;)
-
-And obviously, by then, I may perhaps have sent some more bits and pieces.
-
---
-Cheers, Lorenzo
 
