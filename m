@@ -1,114 +1,139 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D1C18606A321
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 22:28:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3CD21606A31D
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 22:42:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l62VqpnW
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=RCVsJ7kF
 Received: by kanga.kvack.org (Postfix)
-	id ACC156B00EF; Wed, 16 Dec 2026 17:28:09 -0500 (EST)
+	id DD3F16B00EF; Wed, 16 Dec 2026 17:42:27 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id AA34F6B05B1; Wed, 16 Dec 2026 17:28:09 -0500 (EST)
+	id D84B46B05B1; Wed, 16 Dec 2026 17:42:27 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 9B8EF6B05B2; Wed, 16 Dec 2026 17:28:09 -0500 (EST)
+	id C9A546B05B2; Wed, 16 Dec 2026 17:42:27 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 706146B00EF
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 17:28:09 -0500 (EST)
-Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 0137680121
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 22:28:08 +0000 (UTC)
-X-FDA: 85551285498.26.B200144
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf09.hostedemail.com (Postfix) with ESMTP id 28A9B14000C
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 22:28:07 +0000 (UTC)
-Authentication-Results: imf09.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=l62VqpnW;
-	spf=pass (imf09.hostedemail.com: domain of tatashin@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=tatashin@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 3D3366B00EF
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 17:42:26 -0500 (EST)
+Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 671FBA0140
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 22:42:26 +0000 (UTC)
+X-FDA: 85551321492.20.1CF71A7
+Received: from mail-qk1-f180.google.com (mail-qk1-f180.google.com [209.85.222.180])
+	by imf02.hostedemail.com (Postfix) with ESMTP id 7B2D180017
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 22:42:24 +0000 (UTC)
+Authentication-Results: imf02.hostedemail.com;
+	dkim=pass header.d=gourry.net header.s=google header.b=RCVsJ7kF;
+	dmarc=none;
+	spf=pass (imf02.hostedemail.com: domain of gourry@gourry.net designates 209.85.222.180 as permitted sender) smtp.mailfrom=gourry@gourry.net
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797460087;
-	b=cVssXUNW+zJUrBkNFYmBefxsYUeX41F+eVWRq0/YZ8bBUd6BzMsvQJ8aCBg9NQsEnD6CzZ
-	vOD8NX84c3j+Gs+Lz9/MvJZO2u3mTQQYWNItUiIDHIUh2Bh5gDirW7lhmnne/f6SrsHm53
-	19a23OKSOcdYSJ/ShK55ODlJfSbhKPY=
+	t=1797460944;
+	b=0EGrr8rV4txFyXTT4x2V/o/oYBxJ6odUzwRm6L6wozR0tImwwPZw5lfuKqnJYo3Vbk0Xsd
+	JmTPHXHdHYIYtHlixyK0CrvGxuvnv7Dz8e7guQF1XyAeg+OtyOSa0geucv+Tiq+UL6YE4o
+	3GV6tLqo42KU5AJhPjtJeH3Gj712l2g=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797460087;
+	s=arc-20220608; t=1797460944;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=+UPOH/cC+qRkj4U+4wEldGpNNG+lLY6vt0JD5oLZn8E=;
-	b=MObEfM1yNnfMtL7GlIiIYADw6uGJ+HbiTQyxeBc66rdcxXsGho40EUR/txNjJN60Gx1fmm
-	1/gMnvhQNmAqetuuxVqr+eAScKmXZA1Ll4Bp2ltbIXVlE6/witB83Rz/D9geJZOO9xRhgN
-	NBOSXTAcn5TyNE5wpqgiVTd3BE3YuBM=
+	bh=K5AceZ76mZCehsUxvPhlVHmFKF6NC9si/vmsn5FxK5Q=;
+	b=l2p1b8hsOf41cic1TbmZHEDJh7cDUzsKchKJEeCtHtm3JGBR3qMaBwQbK3aTglBMIoJvzd
+	wbAct8SI1N+zcqntxHLjZc70JPp5pOTMABddRM1pYCc6EdY1SewktDVBWK5T8aTOmQUBGt
+	585KDdslATcaCVq+wZo+tC2JCQHA9UY=
 ARC-Authentication-Results: i=1;
-	imf09.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=l62VqpnW;
-	spf=pass (imf09.hostedemail.com: domain of tatashin@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=tatashin@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 61EBE4196E;
-	Wed, 16 Dec 2026 22:28:06 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 768631F00936;
-	Wed, 16 Dec 2026 22:28:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797460086;
-	bh=+UPOH/cC+qRkj4U+4wEldGpNNG+lLY6vt0JD5oLZn8E=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=l62VqpnWRIbztrd9jsFUvn82Au1Ehr9QUjzLd2NRQ2m83/BAYlRmGurchTU42cCZJ
-	 UugtF+/vWBFLs8TgfhU6Gmjqo54gHoK6MoBOVUe9nZ/M7VMetB97FI+BHiEpKBM2s/
-	 0qyvst40IzAOrC+ZaVIzFr3IBD8v4CtkjzX616ixOlbfZVpvBT76LSNmTF2UdZODJx
-	 FBNxeG1fb5iRz9OuDxWHrUOqG4OHCqjCgVmxhCKRqxms9LXtpJV8+lm6sJ++tJ9NG1
-	 xgj/M/kT8S8+IimutMrul9nI3O41mMwRRBifeVKxwBUnuIXsnD/mKvdQ+8pRj37zbg
-	 vya4IQGSq/Iug==
+	imf02.hostedemail.com;
+	dkim=pass header.d=gourry.net header.s=google header.b=RCVsJ7kF;
+	dmarc=none;
+	spf=pass (imf02.hostedemail.com: domain of gourry@gourry.net designates 209.85.222.180 as permitted sender) smtp.mailfrom=gourry@gourry.net
+Received: by mail-qk1-f180.google.com with SMTP id af79cd13be357-94960131b30so17552085a.0
+        for <linux-mm@kvack.org>; Wed, 16 Dec 2026 14:42:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gourry.net; s=google; t=1797460943; x=1798065743; darn=kvack.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=K5AceZ76mZCehsUxvPhlVHmFKF6NC9si/vmsn5FxK5Q=;
+        b=RCVsJ7kFV9AJdyRwNNjw+zesJX/6PtQLF+s013uxpsKOXcEcdOdI/k32K67IvqG93Q
+         tPg17gv4eS7T7QEfgHAIW35mTCPUmGSBwpZ+SQ4o3s3M6dr1U0Y0ZDB8h0YClHJtpskg
+         AZqWtvGUyt4NlCgdYJm2FeW607y6nTFNhCUzyZAnb4L66e4EvPLw57Ebuwjo/6OzLWKB
+         ncBa4hYA5rQi/Ulm9fyK6rZ07pIk/hVe8R1O51NXXlKfJy16FY7HoxYZa00T4jExIBhs
+         tly7kmhnEsPNFILpvy1QHHY0InJzTfwznjcYkg2DC95OQNK/GCpfjDA7YctqlMOnyqb6
+         +XiQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797460943; x=1798065743;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=K5AceZ76mZCehsUxvPhlVHmFKF6NC9si/vmsn5FxK5Q=;
+        b=fZ77JX1vko7lp8gRrIgTPu1T92MNE+5ofOvD+n9det0lY/6suv23DQcbqFPmOTYhKJ
+         /oMCFpdyIEb4Fl57rxE4zx1uVOXKxEToThCcBg7Kb4Hl1/1jhSPGGo15j58fDDgBJCMn
+         J2ohALlU8/iRilORtTBB7GhBqKELb/l3t5tvUrEiVuvJWEeIIM13ykhExogoSLF5U0kq
+         eRWyyr001b5PQvpJA6/KbLMUE1KQfHE/ZHBuKiwAMc3V57lz4o6VdoZ/OSU5kbiYQG2f
+         YAhcwP7xrhKEhWeF0TqheBN0AaSs/cRh1Gjv0+pHjb9oaIu6n/QVIgH6Lg4vy03bWqcx
+         t0DA==
+X-Forwarded-Encrypted: i=1; AL+hErG84iaKxfMYSXD51HRkpxQTNRthEuVnbhrZzgeHQ3/YRwhd9NdJuR+WjjZvV3nBYSfgFwRYgpkW3A==@kvack.org
+X-Gm-Message-State: AB4q+uFOmfCVNaFBj+Kt9MzCcGPU6Zwd35DBRqniMHB7PnVM/1Z7AUJW
+	ndiEwd3kxXo8vdy8GohVzcNUmcFPdjNWDKBpVq2VJZdWCARw/QG8skhbWPInK5EeyiQ=
+X-Gm-Gg: AZFdTZfkDrCsA/Y+xKj/GmpMAehAEYHvdqvhvm/7nreBZoqAw98A9eyJAfkXKI7T4uf
+	yEXuqE6rME/75JJDI5lC71gKCh1kR8hd0OpZlmmC8a8Oj4kB0vMOU3aLCs7CmjEKOVNgZPzjJ7Z
+	xKXplnBx5QiXS2UFgpyxMsOLT9i/cz+v+NiQdE0ZpfEN/xEWZXXmhfsj6BcUY1IyW6pO7jNKxc2
+	M7UkzwtZ3chvy1obUG540ZKW3s0ulERH3sRtX5PNrR4nZqsvxMhNqw2UFcb3byw+FS6g0rXB+d0
+	VrF2stW/Fdgo5BJHM7y0AZ7Gq2+JL81/RfwBJZfrC7HBnbyr0lUHSSMN0JrMwuz8UXhNzW0cZTz
+	JMb//15Mtp9Ybj/jiRGC3g6oMU4DqjBLI3I8PRH8JIMA5x7mc6+fIz3989OhUsYfs+BLIjljXhR
+	LrG9Dt9KIvG+sMMd3hnOj5TyKGKVTZbl1N5f3xyD26nEHEvvc6SILwibMp0E4OueM1G6ghs10JY
+	PX/1iODii9EA6UTvW5mTUhR/ChX6AXoRRZKJR/etPfw16UWWhIyhYMfYM3MooMPacvjcQyFs4pf
+	LcGyYhT2CvGmKgXTldUnY3AX1RrLP60BqO3ny7hB26lE8RZIiYChSEvXr9Bhvv/PeqkKwKdzYgj
+	Wages/+/CVzqcsW/y9uMMtysQmqc=
+X-Received: by 2002:a05:620a:f14:b0:94c:8f72:5c47 with SMTP id af79cd13be357-94d7fe4f396mr742864385a.13.1797460943557;
+        Wed, 16 Dec 2026 14:42:23 -0800 (PST)
+Received: from [192.168.50.27] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94e9290be89sm73356685a.0.2026.12.16.14.42.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 14:42:23 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2 0/2] mm: memfd_luo: pick up seals added after
- preserve at freeze
-From: Pasha Tatashin <tatashin@kernel.org>
-To: "longwei (I)" <longwei27@huawei.com>
-Cc: Pasha Tatashin <tatashin@kernel.org>, rppt@kernel.org, 
- pasha.tatashin@soleen.com, pratyush@kernel.org, shuah@kernel.org, 
- akpm@linux-foundation.org, linux-mm@kvack.org, kexec@lists.infradead.org, 
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
- hewenliang4@huawei.com
-In-Reply-To: <6e2e475d-6e95-4baf-a531-5b76d8e992b7@huawei.com>
-References: <20261130023247.2728481-1-longwei27@huawei.com>
- <179721961025.2127881.7900370718141885444.b4-review@b4>
- <6e2e475d-6e95-4baf-a531-5b76d8e992b7@huawei.com>
-Date: Wed, 16 Dec 2026 17:28:04 -0500
-Message-Id: <179746008421.365485.9323261742568399381.b4-reply@b4>
+Subject: Re: [PATCH v2 4/4] mm/madvise: stop MADV_GUARD_INSTALL on a fatal
+ signal
+From: "Gregory Price (Meta)" <gourry@gourry.net>
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+ David Hildenbrand <david@kernel.org>, 
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, 
+ Suren Baghdasaryan <surenb@google.com>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
+ Jann Horn <jannh@google.com>, 
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>, 
+ Hugh Dickins <hughd@google.com>, 
+ =?utf-8?q?J=C3=A9r=C3=B4me_Glisse?= <jglisse@redhat.com>, 
+ Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
+ Alistair Popple <apopple@nvidia.com>, SJ Park <sj@kernel.org>, 
+ Chris Mason <mason@kernel.org>, Josef Bacik <josef@toxicpanda.com>, 
+ linux-mm@kvack.org, linux-doc@vger.kernel.org
+In-Reply-To: <20261216-some-more-ai-fixes-v2-4-547e9a8dd805@kernel.org>
+References: <20261216-some-more-ai-fixes-v2-0-547e9a8dd805@kernel.org>
+ <20261216-some-more-ai-fixes-v2-4-547e9a8dd805@kernel.org>
+Date: Wed, 16 Dec 2026 17:42:22 -0500
+Message-Id: <179746094236.2840938.10044034803744584596.b4-reply@b4>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3050; i=tatashin@kernel.org;
- h=from:subject:message-id; bh=Az69jKupQBcjuCKPgidUVEZ5mMv6kUpM1JkgfLm3gnc=;
- b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrIxB0WDQqOVodNn5z9NMG5TOjciUQV+R1sB4wt
- ZNPKZsVTbWJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCayMQdAAKCRC7dyhM23N6
- 3o4gD/9hvYpiPl9uKH7feZAwW2e9UYdNKRisKLc0XziQLdeQmXINfrCAdHKoc2d2QfXQhIq1pxK
- wq5BdEGKQem35yJiiyqYFpYl0su6hdIuwzYvaZHu8HaO/h2+wqTuOHu+LqE/LgtbPSZlQCuNgfQ
- sW5P94+LYh0hCqn888SpmEKaLxHADL8CpVMLjHWMdFRwy1rqbp6MSNJ+TcEGbtnILmEmR6MhVSN
- TYX0xeL25mHNx32A82HIw7YRuGGqC5IxqMzqPB272hr6MeGC4EdLVFEswnRvGgxxq3LoL55Va9t
- zA/JzlY/4NvsQyuuEbOrlOq6sxTF1RXaRg26zmcr8Qi8k0wuGReyZ6dPnSBf5cp9pAEm5z+n3sB
- RRxrxDDTwy8OeCh8zrGm6P2OYICV3zu2dyMyqsjWCXsnQKuKL00v1sBM9tzItkw+x2n16DIB8QK
- ui0mmhIrYiC4sgDlqcdgif45gCcIzYDr/9KPtGkhq2CAYdhWOG49dnbdm9ov2e1Zf+tguu057NH
- cecpvQK5ObX1jruqzCV8y1Rc9z/+z0gwgnusuDIIUQXWyjboVM1he/xeDNxsJfMkjFTpI6aSNMq
- CQLHB6Xs1RYK5LpW5emgxkyKUR385ku9IL4xh6MhsoXx5fSNwKXbAc6zWs6QkVLMUUvI2+RcuRv
- 8CuvBYIsBv6HIYw==
-X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
- fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
-X-Stat-Signature: tqgirkeocknfoifo4epneh4qmgb5zg6h
+X-Stat-Signature: eiapuekfsmnp1dxce49odk7qhjwgcfym
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Spam-Status: No, score=-10.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 28A9B14000C
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1797460087-718910
-X-HE-Meta: U2FsdGVkX192dAeP0uNq4WV7HOUO1sL+RDEZ6AUcPgKsv1jBgC8CBEKCiSod+4wPGDEX7eXbiVM9JF8tojKilPfgKYY41HWpEiLSXn1M6MFhZnU88b+M4DjSb+i9VOkLfetKOrE+S4WkLKWrt6kBI3BtAkiH0hzkTy5yVZmxCGESMgrhMX/CTn9h+btz8JzUBCqVbmTBhgUJWGHXpYPSMCK2dTOx3EwWUewLF8Wk73uVMUeXG2asMJzSgKc7ypH66HsbAw7XhvZ/rrm5q/jYIi0UabtEG2eUudTJJ0n7qVdzGaTq/NMkL7sWQqAS+eO9/YvialAbNQZFw03EarSx9sgUUPC097N6kSvu4IILsOsjOhqlImFPm8jGHR/zdenSF8qbHC8n/MssV1Qkt0IsMNwwrFYDP3V1reYiTorm72Dfm8TrvEQxYF+qLasP5NFBoKUQFPpNoIooF7Mv5+yQ/NiD4FyrjrdaOBwYCzfZDOrudqcPq/uS0UiIMHLJuPXb1ywf1z/3SzjM9JR295hVpK1w4nBZRL3X93Pny86jITt6akGKSlq4WzN+Y9cs2n0E4M5YQE4elEAD33kbDCTydxVOY4IX7P1rjb3eiGV8ZgCFcEYaArtyIhfaK8Gig58cYwhHbBgdX9n8/fxdXNJRCOVr2WOa1gONlAjA7ppTgroQpyGDEIxuepPFyPkqJl4iXtme8klH2o8wdKL66bgNldhn2fuF67t9o4CIiNaAolD//5JHb5M5f3JLoF8KxZIdaLHm98TOhjfMVCqUKtnO0JtKquxp8OZY0o/sYfdgKyxsebruW1UfslSxJU2CtXO+lPVC9OSKS0lkKxlTl8PYiXsSAECiw4dg6/tGQWHj5fotOOrWdXTIeZnP4s/1Z9VPPsBQTjMJwfuFnWqu+XKVOL3sEa+h1jrQ6TvCZjUSbVWzRMBFnk2lrBZwChGUOxntUtUPgTTEDtNZWhyULwD
- JEQIfYWh
- uxUaVTINCX4DNp0oU7gBFtLI9PC8P4IQnZpq/EWrl3nl+bG+JVXORMqNCP5wm8Hk7J4rYb4JuAykcn6KKPFGknDFvmLzH5kRLmImXAAIm+Z8ek0LFQiOKoTzQorL80uns4ULUgwFfnIZ2mtAVYEoxgkVMwTszg6q9ys+HRMRbWHYgQDvIcbatNU0GGpSFq9MdrxyHKlr9FCXfVnpfU+EhBmj9bgtY2bSdtn7ZHJrI9ASf1MK8rUjiYJVSjtQed7hKQ0U+6h1NaKS/h0M2j2hp+cE+ZK0puYpjKRrresg8WUhuu6LAOhVs5v/N8eB4Mcj7A8F11vNKeRtzjbSFRokMePDcLWPMED7ev75wrkK1uxD5L4O7XnDcE5aoJ2+VaZHRZ4MddeeNeTDufUTwG+scaXaly3O6gdZwhzhVokJhstBa3r6ps7KyD51L/qpgePKV6g/KO2iBvw9slccHDnLrJsKqbhIJA3skbru+n/4UVh3JdJDY85VjCJi++j7egTsPzgN8oiDZrzM8NVU=
+X-Rspamd-Queue-Id: 7B2D180017
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1797460944-665167
+X-HE-Meta: U2FsdGVkX1+qlOT9T4kwtfOZOXbSuOXm/sz4tTv9uxoaSLTCXuX0BMc52h8NuCJ8GQFVfNpbvjcPO69u4UhGZbqd+wXmNH+zhv3DRygdFeURpcq5evykguicGPv/OK03aUO6j0mC9H49kBRl33JW6nqn19XH7W1DBWnaCvg77Y8EAcVOs3TqaoN7CpBpIG/JY7+2yaS9J+I/t3GIhSvrkvho7j6ZjVsF9O97TXxNMIj99S1nBQYYHE1J5zDj+NXurVCcu3v0LQOQNp8eyevP1udVzLcxTuJxG900/siZebJrLN5lefjGfpjTnDvHvP9QhSHqMSn32JDCJP7evatoFUkUgBjMuVnok/DnZ8nAERBh5BptJr/y71BKJr28hlBniUow/M8XyVc/ROjBKATRjV5Jc0gEm/rAxJ/3V0lqytwdRzHZuij38Sdd6BNpus6sAklzTYPEzcZxHfApu9WT5Xe2+ZH0VEPxHGHFypwUYmLOPdtCztslIx8kVsLQkiEuD6L/SHz1bq0U3iK+fOiK8BhCVSwDV14+nSVVcJaoMT8W/ESjFvQ01nbtP2auLECFcmsMnlXck2hTzpazitmbb/qhN/AIgqMbCLhP+WhrbbT3okP/PLvNMq/A265hxHQ3mCMhI9zzVmUL/IyM9i8FDO2qlAxADNl+Hr5tFXDj3bMnOeZuk/aIwowaRGPHFF3ootl7P35hi0xg2J18wx3EAkm82UukppIMyJfmAqwE3va1IDf8n7779IycYdmggYrwXvXizbpM1DITKRw2cAVJIPCYTK9OPqsSH+p8nxGcXtAXkRHlm4wlfG3NEjCVrWII1D/hymxEViLxRsThWx3RvQIliVROey6C1pvtFrFxx3bRYLxI3VcX9QT2x9ILK55GUg6EmSd8blbUtd/kZWAzmSyDke5jD/4OlZgorfmoJJ+jweXa/M4PZxEu1lArmKoLjPY5DRlqrm0PG+Eid68
+ AmoMkwCx
+ b28eCwojvejRuy6hmZUKrlN0S+p0T9ls6J0oWTIFEFdIrqSqeB+NwHlGar+fLCjJXWSaTw4xOIQnjMf28kYtb4JPXs7KqN9C2gLA9fbOpp8CeuPNDJq2Y//lPBOjpY7PHKOgY+fSUYQZaWX1uPxO4J/Vf6Hzy3/xIWeiJnUnl9rEhhe4kX2RkWNaM+PdA3NNaP4CFGX8HDEfgGcPl7ikEspVkpNuTA0wUL7CMJF0Ei7oeVuNw6oEnJqndYjqSRmvDRdeQmxQLqSAS5zX56FumISgftcXYIGj+QcmJqI3QlV7GBn9aBqMgr4F+3F66P3RmbtLe9W3ZkVQXppMc5DWpqi9aIh5UGjtR9JWUqIZ7ZWJRbXwyvWXWAadLab2g9UmoYvLw0WZyQZfwXhcB+isjWMTp52yLD9EgP8FbtacWtYAgyTrtHJZfm7pMTyMim1zd+C0WVMU/6Yesxrf+83Dtwg4fzXa7SQMgrxmL20Y/9+iCoKdnIDe5XGt/wKcnn6s0rf0gH5ARNflAKN+HdThoQgdEnGJ5kHgEFEPA8NBZMwMdXFRiFzKnrRp67V8/XjSwS34z
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -117,53 +142,23 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-12-14 14:37:14+08:00, longwei (I) wrote:
-> Hi Pasha,
+On 2026-12-16 17:52 +0000, Lorenzo Stoakes (ARM) wrote:
+> From: Chris Mason <mason@kernel.org>
 > 
-> Thanks for the suggestion. I agree with the general direction: consistently restricting what can be done to a preserved memfd would remove this class of corner cases altogether, instead of chasing each of them individually.
+> madvise_guard_install() walks its whole range in one go, allocating a
+> PTE table for every empty PMD entry, and nothing in the walk checks for
+> a signal. A killed task therefore populates page tables for the entire
+> range before it can exit.
 > 
-> Looking at the current tree, much of this is already in place: SHMEM_F_MAPPING_FROZEN (set at preserve, cleared at unpreserve or, across kexec, at finish) already makes ftruncate, fallocate and writes past EOF fail with -EPERM while a memfd is preserved. So the remaining gaps are seals added after preserve, and in-range writes / writable mappings.
+> Bail out of the walk at each PMD entry if a fatal signal is pending.
 > 
-> Before I start on an implementation, a few points to confirm:
-> 
-> Should in-range writes and writable mappings also be blocked while preserved, or stay allowed? The folios are already captured at preserve, so later in-range writes would be carried over naturally; I want to know whether the intended invariant covers content as well, or only properties like size and seals.
+> Fixes: 662df3e5c376 ("mm: madvise: implement lightweight guard page mechanism")
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> [ ljs: trim commit message ]
+> Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 
-The invariant is about keeping the index-to-folio mapping and serialized 
-properties (size, seals) immutable while preserved, not freezing the 
-contents. Workloads (e.g., VMs backed by memfd) preserve their memory 
-while still running and need to keep reading and writing the existing 
-folios right up until kexec (and after retrieve before finish). Since 
-the folios are already preserved in place and marked dirty, content 
-writes carry over naturally.
-
-> 
-> Should F_ADD_SEALS on a preserved memfd return -EPERM for all seals? Note that adding F_SEAL_WRITE already fails today with -EBUSY because preserve holds references on the folios; if the frozen check comes first, that errno becomes -EPERM. I'd lean toward -EPERM for consistency with the other frozen-path failures, unless you prefer otherwise.
-
-Actually, -EBUSY is better than -EPERM for F_ADD_SEALS. On F_ADD_SEALS, 
--EPERM would signal a permanent condition.
-
-
-> 
-> Since the restriction rides on the same frozen flag, it would also apply after retrieve() until finish(), like the existing restrictions. I assume that interval is intended for seals too, and will make the selftest cover it; please confirm.
-
-Yes, that interval is intended too.
-
-> 
-> For implementation I would put the check in memfd_add_seals() itself, keyed on the shmem frozen flag (generic shmem state, so no LUO internals leak into mm/memfd.c). Any preference against that?
-
-I would say, that's the right place.
-
-A small memfd_file_is_frozen() helper in mm/memfd.c (mirroring
-memfd_file_seals_ptr() and calling a shmem helper in
-include/linux/shmem_fs.h) keeps LUO internals out of mm/memfd.c.
-
-> Once the scope is clear, I'll replace the freeze-time re-sampling patch with one that rejects these operations while preserved, and convert the selftest to a non-kexec case in liveupdate.c as you suggested.
-> 
-> I've also replied to Mike's review of the current patches separately and mentioned this direction.
-
-Sounds good, thanks!
+Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
 
 -- 
-Pasha
-
+Gregory Price (Meta) <gourry@gourry.net>
 
