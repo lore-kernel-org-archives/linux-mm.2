@@ -1,165 +1,89 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BDD91606A31D
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 07:38:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6F990606A31F
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 07:44:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=DK3w93o2
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=omGLe+TN
 Received: by kanga.kvack.org (Postfix)
-	id EADB36B05B2; Wed, 16 Dec 2026 02:38:30 -0500 (EST)
+	id 8C92E6B00EF; Wed, 16 Dec 2026 02:44:55 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E65456B05B4; Wed, 16 Dec 2026 02:38:30 -0500 (EST)
+	id 87A266B05B4; Wed, 16 Dec 2026 02:44:55 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D73DE6B05B5; Wed, 16 Dec 2026 02:38:30 -0500 (EST)
+	id 7901E6B05B5; Wed, 16 Dec 2026 02:44:55 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id B03F96B05B2
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 02:38:30 -0500 (EST)
-Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 433ED80237
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 07:38:30 +0000 (UTC)
-X-FDA: 85549043580.21.09E4071
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
-	by imf26.hostedemail.com (Postfix) with ESMTP id B39A0140006
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 07:38:27 +0000 (UTC)
-Authentication-Results: imf26.hostedemail.com;
-	dkim=pass header.d=ibm.com header.s=pp1 header.b=DK3w93o2;
-	dmarc=pass (policy=none) header.from=ibm.com;
-	spf=pass (imf26.hostedemail.com: domain of shivani@linux.ibm.com designates 148.163.156.1 as permitted sender) smtp.mailfrom=shivani@linux.ibm.com
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 5571C6B00EF
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 02:44:55 -0500 (EST)
+Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id DD59040966
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 07:44:54 +0000 (UTC)
+X-FDA: 85549059708.14.5C7A509
+Received: from va-2-113.ptr.blmpb.com (va-2-113.ptr.blmpb.com [209.127.231.113])
+	by imf31.hostedemail.com (Postfix) with ESMTP id E8E4C20006
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 07:44:50 +0000 (UTC)
+Authentication-Results: imf31.hostedemail.com;
+	dkim=pass header.d=bytedance.com header.s=2212171451 header.b=omGLe+TN;
+	dmarc=pass (policy=quarantine) header.from=bytedance.com;
+	spf=pass (imf31.hostedemail.com: domain of jiacheng.98@bytedance.com designates 209.127.231.113 as permitted sender) smtp.mailfrom=jiacheng.98@bytedance.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797406707;
-	b=QUiVBcgUvyQCrwyAnKAUA/uyxDqocCehR3mFH/jDM0K+XIGidNNZEtCWKtmm0RnXBQ97ZL
-	tEfGrsR7I0z4pAMbSTtX8zwvK8iN2qb68VTsqbcpONxssejhK4HhPGjyYXX8cWQti6RO2r
-	cGjp3aCTkv8PHyAeH3+iJZnR0kWGYXI=
+	t=1797407093;
+	b=DtOFSwyZpyfASaOo7hIAjMKBFv7yiBPY/7AnbUlLZDHs2vjNE50M9hHcPFbEkWodpZQPbm
+	K3UXBxwe6xh8cbFAv7bDzwSwX1eySy75BhZRUqGYCza2mlk+lkFCJWmFahuLD5Qe1NDXV8
+	bPFMMCvzq61StQ/PTYDGD4Hi6KARRFw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797406707;
+	s=arc-20220608; t=1797407093;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=C/isC0tO4rhReHw+IRZ8ChYLYDsQAiMorJUA7Qj28e4=;
-	b=bf/qaUUTfYyaNg9bEhHU4qeaWLJOEghxkso40U2nxU80CBaP513koMVGU/Q+Wip3U6O/Gi
-	dbaanAlSm4yrFArhsF9XuvFJi8KQzibT41CTjTxp0EVYsqoRTis6ws69bIuYDIE+2XbD0F
-	ov+ir4wzWTNZ+ZvpsvSVc6JbVaGqhg8=
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=cc7rXbXLs7cb+riRirmbODD7CRWARKlY1nj7F7FEod8=;
+	b=NGlHummKxUSLYX6Rm9+FyTMQEkzPwBF2/q74WBJss3DlkfdD5vi3qLmislS9lOhnn4V2hB
+	ajyXP6qOR0tRRITdiC0Q58pmMF1IbAWzSZQj82obHPd97k0RgXISpcnbD6j52wjMt+Dx5F
+	89z6tjNq/CdCh/aRcHgUW1+W09SW+9Y=
 ARC-Authentication-Results: i=1;
-	imf26.hostedemail.com;
-	dkim=pass header.d=ibm.com header.s=pp1 header.b=DK3w93o2;
-	dmarc=pass (policy=none) header.from=ibm.com;
-	spf=pass (imf26.hostedemail.com: domain of shivani@linux.ibm.com designates 148.163.156.1 as permitted sender) smtp.mailfrom=shivani@linux.ibm.com
-Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG20HbW2476551;
-	Wed, 16 Dec 2026 07:38:16 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=C/isC0
-	tO4rhReHw+IRZ8ChYLYDsQAiMorJUA7Qj28e4=; b=DK3w93o2MPaekRxDo83xwi
-	C/3WDsl08qwT9u2A60cV6A5b/SNkLtXecCr6rxdP5BZAvZJtCwsKsyjzfnTNQ36P
-	QPdlaFRo5M5b1TbI/hMsn3KDS81jy4LuvdEgzEbb7G61bUb9NuyUqGmgyixBq2FQ
-	KwOZDO6tiIKzipqZhJEky/+RscM72vzlfhlh39C9DdGQANvZPKn+RFdIz41F3KKh
-	Tk1ZhNtNXFqbmJLrXU6BQAfiKBjASq7VVTCXUTBt0/BlBwaZliFOenCqpSz+nMyF
-	XBNavWv/7OgiXlA2ljcP+rBpZ1GxLQ+twVkeM3HJt//SaAjb7JgNKedOKZNMzFwQ
-	==
-Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jhhjps5y9-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 16 Dec 2026 07:38:15 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG7AoAO2257197;
-	Wed, 16 Dec 2026 07:38:14 GMT
-Received: from smtprelay07.wdc07v.mail.ibm.com ([172.16.1.74])
-	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jkdcb9snm-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 16 Dec 2026 07:38:14 +0000 (GMT)
-Received: from smtpav01.wdc07v.mail.ibm.com (smtpav01.wdc07v.mail.ibm.com [10.39.53.228])
-	by smtprelay07.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BG7cCCn23724660
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 16 Dec 2026 07:38:12 GMT
-Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id B82615804B;
-	Wed, 16 Dec 2026 07:38:12 +0000 (GMT)
-Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id DE1E458055;
-	Wed, 16 Dec 2026 07:38:02 +0000 (GMT)
-Received: from [9.124.218.215] (unknown [9.124.218.215])
-	by smtpav01.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Wed, 16 Dec 2026 07:38:02 +0000 (GMT)
-Message-ID: <07a7961d-9707-45b5-b944-7680e8db0313@linux.ibm.com>
-Date: Wed, 16 Dec 2026 13:08:00 +0530
+	imf31.hostedemail.com;
+	dkim=pass header.d=bytedance.com header.s=2212171451 header.b=omGLe+TN;
+	dmarc=pass (policy=quarantine) header.from=bytedance.com;
+	spf=pass (imf31.hostedemail.com: domain of jiacheng.98@bytedance.com designates 209.127.231.113 as permitted sender) smtp.mailfrom=jiacheng.98@bytedance.com
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1797407083; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=cc7rXbXLs7cb+riRirmbODD7CRWARKlY1nj7F7FEod8=;
+ b=omGLe+TNRhQ+U9rMKjRCEY3KQ66gOhnQ2BN3cHi9VWE6BQS/QXSpUpv7r90hL0uq8tNypz
+ GUPot6DDnsedxzfRra4rk0CEzrqeg9vu/L5+LenD7NHWJWULqWtdcd/qYXQAdk4+9Gg0te
+ E17Zr8aS7mLFTNPNg5Q7Ct/029EFXnz9GdYHyJCtYalbeCKoQSwzoHVUVsQYnW9bHvXZbf
+ E9ZVUvvKU2MAbUS7hlhFnNA7v/QLaYp8MTBiHDPSX0fLWy6VSFkfx+bTCumyGr+7M5bCGV
+ vP75MDFTxXucyoHgkQzINJfAqo02CYy77qlGQ3JxnX32bHAex55erYYhfmYyhA==
+From: "Jiacheng Xu" <jiacheng.98@bytedance.com>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 0/3] powerpc: Implement cmpxchg128()
-To: "Nysal Jan K.A." <nysal@linux.ibm.com>
-Cc: Jeevitha Palanisamy <jeevitha@linux.ibm.com>,
-        David Laight <david.laight.linux@gmail.com>,
-        Samir Mulani <samir@linux.ibm.com>, linux-mm@kvack.org,
-        Madhavan Srinivasan <maddy@linux.ibm.com>,
-        Michael Ellerman <mpe@ellerman.id.au>,
-        Nicholas Piggin <npiggin@gmail.com>,
-        "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-        "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-        Shrikanth Hegde <sshegde@linux.ibm.com>,
-        Nathan Chancellor <nathan@kernel.org>,
-        Nick Desaulniers <ndesaulniers@google.com>,
-        Bill Wendling
- <morbo@google.com>,
-        Justin Stitt <justinstitt@google.com>,
-        Andrew Morton <akpm@linux-foundation.org>,
-        "David Hildenbrand (Arm)" <david@kernel.org>,
-        Ryan Roberts <ryan.roberts@arm.com>, Yeoreum Yun <yeoreum.yun@arm.com>,
-        Kevin Brodsky <kevin.brodsky@arm.com>,
-        "Kiryl Shutsemau (Meta)" <kas@kernel.org>,
-        Usama Arif
- <usama.arif@linux.dev>, linux-kernel@vger.kernel.org,
-        llvm@lists.linux.dev, linuxppc-dev@lists.ozlabs.org
-References: <20261210134202.1595683-1-nysal@linux.ibm.com>
-Content-Language: en-US
-From: Shivani Nittor <shivani@linux.ibm.com>
-In-Reply-To: <20261210134202.1595683-1-nysal@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Mime-Version: 1.0
+To: <linux-mm@kvack.org>
+Message-Id: <20261216074427.62608-1-jiacheng.98@bytedance.com>
+X-Original-From: Jiacheng Xu <jiacheng.98@bytedance.com>
+X-Lms-Return-Path: <lba+26b224169+3ca32b+kvack.org+jiacheng.98@bytedance.com>
+Cc: "Jiacheng Xu" <jiacheng.98@bytedance.com>, 
+	"Matthew Wilcox" <willy@infradead.org>, "Jan Kara" <jack@suse.cz>, 
+	"Andrew Morton" <akpm@linux-foundation.org>, 
+	"Bart Van Assche linux-fsdevel @ vger . kernel . org" <bvanassche@acm.org>, 
+	<linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
+Subject: [PATCH] mm/truncate: fix EOF truncation at the maximum page index
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
 Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-GUID: GzRin_8WG5iIQyfogh_URh5xNrcg3r7p
-X-Authority-Analysis: v=2.4 cv=cZZHPXDM c=1 sm=1 tr=0 ts=6b223fe7 cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=VwQbUJbxAAAA:8
- a=VnNF1IyMAAAA:8 a=NEAV23lmAAAA:8 a=mDV3o1hIAAAA:8 a=N6iGPqatvn0fOt08pU4A:9
- a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAyOSBTYWx0ZWRfX5fce98/PN2P5
- VaP+XaZeHsJoPqx11pN9VE5ouYMwCCPEnRbM4NQ3/bYSt2ssA+C3O1mx82+kiGyQZWsu7yKc1nT
- 3D5l+uMiDZ4EAd4RQlBkwkTz4JB8cHE=
-X-Proofpoint-ORIG-GUID: Dzl1bugM0KKRdshMDgh3JWBJXzjtvQgy
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAyOSBTYWx0ZWRfX/n+Mjw3sbkDZ
- bIpsi2IWZ7XQ0FKjibIogT6iSLgRI9Jgi9mrHPqcRimqNaBxUVnxl9Jj6j5s3j8Q7b+qdSBME5j
- b26QfEeIgJfRO2hk/WbR7BzqTXT9zQNtVPTnhljjmuspYLK/+z7YGO3VIXiG+hjwFEXb0me9Rr1
- PIDwV9YF2LWMpK6SXyQgEZEkywAJsw8ZyRpGSc8yZKn6viknT2HkGb19L7U+IMfnKtcWDksCWMo
- yw0SJEoc5+X0adButUcbix8Tb3aR4qOGPA6mldfcMO+nbNlbpOGLu7mztftfQ1ATzPigoY/ah53
- YFsOGck4ABhYzCe3HU8Ym2f23/m+9bi1bCzvu0gbR5w70LpzgR1T8/19yq2cb05p0XqqEXSFh7z
- 3O85VQ1SQOBYle+VlFRt1zCK1rjTTeDE2S/2X+uLnHxib2QyXII7xMNeYoaySKXlJ1/V/QW+OsB
- 1PwBK68Gw96WBSMsPWA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_01,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1011 lowpriorityscore=0 phishscore=0 priorityscore=1501 adultscore=0
- spamscore=0 impostorscore=0 bulkscore=0 suspectscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160029
-X-Rspamd-Queue-Id: B39A0140006
-X-Stat-Signature: ahctt8zkohf5f3u6zstpuu1qa4mb4cm6
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 16 Dec 2026 15:44:27 +0800
+X-Stat-Signature: q7jbid1ssigfrb78hgbq387o71ba9wu6
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1797406707-10790
-X-HE-Meta: U2FsdGVkX1+D2e3IpkAicOSubUW+HiFa+C9vGDjPHql6imgCp22huxEgJ2NXh9W9jiTlPUuG6AE00u6nTlomLzOCcrITAf79Uw4ZHtR091+kCN5lP2S00LXTPqjithuVwBmvt/qpgZZdgFsgiESCgXAR7JDxDF7v9NG2rjLUhquQUxH8DXgGNAPkGy+6iOIC3TMO2p6zrEoxh56EHfpxuhS+JjSXyBgxVmklSXrZVpYIZPBIsTj3xv2b5LR+tClJ+zQGi1i9hM7aOb96dEsMv6dUPB7JJDvscttTXi6+CzsKgKSC6KbD+2g1NVUMOTeZbwndDL1//5mEPZJ2Wx85hELxdmxQf36lGFcSgfWY2zrekjHYB+Xs49lNE+KcQ4233U8GyLiIqvksuLyJUk2XoXEpYWzCA1YuayacobQqYDkW8GJpDCm/hAKbtnKdDMf9qm0IgyE+AQYk7sReJFz9KLOc2dx1wuRP/SaBiQQQXoEnIaHjljY0KoZBMO8PNbSdnNXf/o+cY7Y66Vmug7R/hkaxcW5EqvrEmmneMaAuxTyH+C0XhFoXvt5mlovW1q5UzbudegkKb/8zxh8a+uxzCea5kx3iKcVvWUXhQ7X/azsgG93IfyEZL05jdUqvSBAdag25ZkC2WlO/CLTbTHbL+gD3L1HOKvQuDM9mkURu2XkjFk4HgqRn5SRFtHOWHSrrizz4ZeKxrVIayg+8DVVIOmECgFKW7YP4yhXdmT88rAHtHZzBE6fsUjg2rwk5EUlMFFbDRoYaDyJQngjv2obUx/gScHuyUml0HJK0b8oNYZZD2aoTf1CKskhOe91HYWPTwb4tJyBAv2Y2u0/eWinIw86Ir1WkM3673M9xCBH6rdPJpI8IeFxpYRgh9oeVZVrHpbBjmP9sqlLXSWasYnQNc2AXTDOBAKCU1+u38/MVsn8hbuCJvDK2RZ6fp5i+MMkUCLis7YA6jPKZMdHjEmY
- imw7fWa6
- lHbJYLGBUE6DfHInYTEpK013uCenlKI9vWWsPmqNp63nnUr4DbqrGR0arqCmydq4R+LXcSjfSEz3Rq+2ChpjssijBpGyrspsXc24Qf9QjtxQe3fcuR+VQVw5MJu/98+dUnjZf3neKMiSj+EMiuXx0/a4nLtBUEnQpEv35fXHeECuTV7ZNx795dXXmPR3Ev1SmI1IEnzG5xhTmOubk5U4ZKS2j10mlreW4njJjsZSAKALbnUbxZ8F5OSKqy0HZAxZeErAJhToK+rWIkNfI/ZkgFyI8R7NigZGbPktSLVCGQF4ppp1LMONJdaEEJN5/PuKROpBNse1+AzTBdkzVQqBNzbXwe+8TbRM9U3agyBORExiCsGcOH5fSet0wSIuOXKZVL/hfLTTHFZ2+j1zv88ewwZXKzM+lBgWQE6C5JkzrQnitQyvDdQsPLV/axn61F6WmCyiOjzHJLuyx6GyDCOuvQNFfpCot0Xp4AnHzD+8mSu4er2nummO1KKzYCr+Ud3h0sTCIyEO/IVZnX9sfZRr4TrsMoqshW0JYAS2THY7ECMAmI01wMWaS02GewuXsKr34OQAyuThfqSE9u1UU7u1hRGLLOVrFIJSG7BT70/yurYfSQi2Yz5zu0CwvT4sDVc+5bClrerhLzk9dPvEFHlTM1sDQ3ZdkbN01XI3UyG0176GqPc2ccW185ySipLo9m5l44khzYh/vOkLzN0YDH55U1D0r8ifNEWVKyoVne6/2JCJ448E=
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: E8E4C20006
+X-HE-Tag: 1797407090-786350
+X-HE-Meta: U2FsdGVkX1/skKfCOwi09O90fXaGsXENtwStoonyVQH+ngOcLNkztQrIlaImZbcZMRU2GNllUoojyFL5/W5omONlCEItlFTp7yq/XMaJxHKro9ZqXPu+Z4jh0oXcDsmeanXDAHeEnOcGm6eh5J8Nb0BuIiAmOpnh9yUV2TQLeEPM/NLNsVqQz2bUj9y2XZMpk7DzGKDBrm2x6RigUvjTwYDlVqrJczI6ckEuD/4vkJSPVwdAdOUeIWgIyyzFRsAqo4VcU3stSY9drPuLaHdBOhowOgpILZBreJKKDXZp7nZC5YZ/8nohpD0Jj9AUTnlKb0qmja8RGFtKPR8+Tqyq+ZhdQK/4m5xLQsC7ZzHyC4uIz7nIAAYxI9U2XJcmGoasKsyqcKEwIPotvtlCS6kOCX/XxBucbN9DxfwaNsq6T7o+3ZbK/kP9QKGdhjXIYXSugcX7AoK1UsZ7P1vae+iHjtsaL1nkw5ycGm9LotOMBpeFMoxnGZmpTn6ET8RN8J/aeocKiSzFKotLtbnT9dyVvOq8iunnxQVVzFnJeNAPhIIdflGJvcTdMWko8OWPJzejVZa3wHI7GSlWG2ADodQ1t/L/m0PzqPVr90MR+wNwdS+2Hedm1UVX17xCXdzTJwr0JZ1fEH7t8rm//Bmi3M5OCVFSRy14S0v0CwwhxGESDl/MNCuqGUvQOyLSXl3+TijroYTn3cwvdRCuz812W8h0AKVQesWadQBwQcbiH+QcATCS8OxReGABRNNvJVwGvHpwENDfp5KJeZpdWBcCZrd29QK7ky73GeAM4+eQA2jUXLHbOYdBEEt4ZlkenxV+0Xtm2YFz37AAtGzFUS9ODHeSFbvQUUGU/btNUk7AJtmhsxuW0d77A5ShVdZNQ2jdu814NwlSR2dsg1+yyyNmWLLc+uv8pO/1pXKQo9LSPrmS6FDI/dH+C+qqIqCs2GdeoTO/2TtsykjdRzgKPmBVenb
+ BFdSTtrN
+ jTJhZ6c54IK6/w+5bSvdNq+nIIe481xDiNkBSvDn4oveCUnUXRjBvvPle8YYBY0co4HX6LjHSh+WUxggeenJemw2ioJ4cS0RAWvhG+iAjY7olFOSVDmFRip4TFQDS2Gk4JFyZFBMw77juZAuQW/IR90xjAgkJlWj+I4yo/fu9bCmbrLk80g/QXd8u3dbJlviFCotskchPjbNmJdFC1J+n9XSgL/9DDWSbc9JxKcxxy/OTeTza/9HLNhOGVo7i3lvcvlkA2wu5AnF86ulLuXyjc11sbzCdOAz5yLzFKlgVbGKH/Y2PWt/Q3HzxBHzTEH3Af7lQidTnCFz/0iR72i4lcZ/OfNIkdtNfQt1qeYjJRftCco/dK3qyzIeX0cdLdakSIxe7WeHuAuocNx2Fm/pXwZKOjwNQR32Q5a19Xotqq1i2Y8RoZQQf6whUQ2dR5T8Dd8qxbtaihZWmoYk=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -168,83 +92,125 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Nysal,
-I tested the patch series on PPC64 in linux-ppc tree. The following BPF 
-selftests, which were failing previously, are now passing with the patch 
-series applied:
-- arena selftests
-- task_local_data
-- struct_ops_assoc
+truncate_inode_pages_range() fails to remove a folio at index
+ULONG_MAX when truncating a mapping to EOF.  This can leave a stale
+folio in the mapping after truncate_inode_pages_final() has returned.
 
-Feel free to add:
-Tested-by: Shivani Nittor <shivani@linux.ibm.com>
+For an EOF range, the function represents the end of the range as
+(pgoff_t)-1.  Both XArray lookups nevertheless pass end - 1 as their
+inclusive upper bound, excluding the maximum page index.
 
-On 12/10/26 19:11, Nysal Jan K.A. wrote:
-> This series adds arch_cmpxchg128() and arch_cmpxchg128_local() for
-> little-endian POWER8 and later, using lqarx/stqcx. This enables
-> HAVE_CMPXCHG_DOUBLE and HAVE_ALIGNED_STRUCT_PAGE, which gives us:
->
-> * SLUB's lockless __update_freelist_fast() path (avoiding slab_lock()).
-> * kmalloc_nolock(), without which BPF task-local storage creation fails
->    with -ENOMEM, and the selftests task_local_data_race and
->    struct_ops_assoc (timer subtests) fail. BPF Arena kfuncs were changed
->    to be callable from any context. kmalloc_nolock() replaced kvcalloc()
->    in the arena allocation paths because kvcalloc() may sleep and take
->    ordinary allocator locks, while kmalloc_nolock() can run in NMI or
->    non-sleepable contexts.
->
-> The lqarx and stqcx. instructions require the 128-bit operand to reside in
-> a consecutive even/odd register pair. In the Power ISA, the operand uses
-> big-endian register layout where the most significant and least
-> significant 64 bits are in the even and odd registers respectively.
-> Until now this could not be expressed in inline asm without hard
-> register constraints or local register variables [1].
->
-> GCC now supports this through the PTI mode attribute [2,3] for PowerPC
-> and it will be available in the upcoming GCC 17.0.0 release and has been
-> backported to 16.2.0, 15.4.0, and 14.5.0. For older GCC releases and Clang
-> there is a fallback implementation with local register variables. A feature
-> request to add similar support in Clang has been opened [4].
->
-> Additionally, this series enables PPC_HAS_LBARX_LHARX for Power10, which
-> was previously omitted in the Kconfig.
->
-> Changes in v2:
-> - Leave the exchange from Big-endian to Little-endian in C for better
->    code generation
-> - Switch to using volatile registers in the fallback case to avoid the
->    save/restore sequence for non-volatile registers
-> - Add a comment in Kconfig about compiler versions supporting PTI mode
-> - Move usage of PTI mode variable into an anonymous union to work
->    around an issue with BPF self test failures. GCC uses an internal type
->    for PTI mode, which gets included in BTF and breaks BPF program builds
->    with Clang.
-> - Select PPC_HAS_LQARX for Little-endian POWERPC64_CPU as TARGET_CPU
->    defaults to power8 in this case
-> - Add link to Clang feature request for PTI mode
->
-> v1: https://lore.kernel.org/linuxppc-dev/20261125174035.1412724-1-nysal@linux.ibm.com
->
-> [1] https://github.com/linuxppc/issues/issues/463
-> [2] https://gcc.gnu.org/bugzilla/show_bug.cgi?id=106895
-> [3] https://gcc.gnu.org/pipermail/gcc-patches/2026-April/712831.html
-> [4] https://github.com/llvm/llvm-project/issues/246292
->
-> Nysal Jan K.A. (3):
->    powerpc: Add support for 128-bit cmpxchg
->    powerpc: Implement 128-bit cmpxchg fallback
->    powerpc: Enable lbarx/lharx for Power10
->
->   arch/powerpc/Kconfig                   |  11 +++
->   arch/powerpc/include/asm/cmpxchg.h     | 117 +++++++++++++++++++++++++
->   arch/powerpc/platforms/Kconfig.cputype |   5 ++
->   3 files changed, 133 insertions(+)
->
->
-> base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+For example, on 64-bit systems with a GFS2 block size equal to
+PAGE_SIZE, a corrupt metadata block number of U64_MAX can create a
+folio at index ULONG_MAX before the read fails.  EOF truncation
+leaves that folio in the glock mapping and can trigger GLOCK_BUG_ON()
+on the final glock put.
 
+Use an inclusive upper bound for EOF while keeping finite ranges
+exclusive.  Recompute the bound after partial-folio handling, which
+may shorten the range.  Stop the first pass when the lookup index
+wraps, and restart the second pass at the requested range start so a
+folio replacement racing with truncation is not skipped.
+
+Fixes: 5a7203947a1d ("mm: teach truncate_inode_pages_range() to handle non page aligned ranges")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jiacheng Xu <jiacheng.98@bytedance.com>
+---
+For background on this issue, see the link below:
+https://lore.kernel.org/all/e1bce40f-b8bf-4791-a906-a7f2cbfceb9a@acm.org/
+And thanks for Bart Van Assche's analysis.
+
+ mm/truncate.c | 30 +++++++++++++++++++++---------
+ 1 file changed, 21 insertions(+), 9 deletions(-)
+
+diff --git a/mm/truncate.c b/mm/truncate.c
+index b58ba940be474000b657cd9f3a48d911b01b34c1..78d23bf0a6e4a6664cf7f34208c103a59addd9f5 100644
+--- a/mm/truncate.c
++++ b/mm/truncate.c
+@@ -367,10 +367,12 @@ void truncate_inode_pages_range(struct address_space *mapping,
+ 				loff_t lstart, uoff_t lend)
+ {
+ 	pgoff_t		start;		/* inclusive */
+-	pgoff_t		end;		/* exclusive */
++	pgoff_t		end;		/* exclusive, unless end_is_last */
++	pgoff_t		last;		/* inclusive */
+ 	struct folio_batch fbatch;
+ 	pgoff_t		indices[FOLIO_BATCH_SIZE];
+ 	pgoff_t		index;
++	bool		end_is_last = lend == (uoff_t)-1;
+ 	int		i;
+ 	struct folio	*folio;
+ 	bool		same_folio;
+@@ -382,23 +384,25 @@ void truncate_inode_pages_range(struct address_space *mapping,
+ 	 * 'start' and 'end' always covers the range of pages to be fully
+ 	 * truncated. Partial pages are covered with 'partial_start' at the
+ 	 * start of the range and 'partial_end' at the end of the range.
+-	 * Note that 'end' is exclusive while 'lend' is inclusive.
++	 * Note that 'end' is exclusive, except for EOF where it is the last
++	 * possible pgoff_t.
+ 	 */
+ 	start = (lstart + PAGE_SIZE - 1) >> PAGE_SHIFT;
+-	if (lend == -1)
++	if (end_is_last)
+ 		/*
+ 		 * lend == -1 indicates end-of-file so we have to set 'end'
+ 		 * to the highest possible pgoff_t and since the type is
+ 		 * unsigned we're using -1.
+ 		 */
+-		end = -1;
++		end = (pgoff_t)-1;
+ 	else
+ 		end = (lend + 1) >> PAGE_SHIFT;
+ 
++	last = end_is_last ? end : end - 1;
+ 	folio_batch_init(&fbatch);
+ 	index = start;
+-	while (index < end && find_lock_entries(mapping, &index, end - 1,
+-			&fbatch, indices)) {
++	while ((index < end || end_is_last) &&
++	       find_lock_entries(mapping, &index, last, &fbatch, indices)) {
+ 		truncate_folio_batch_exceptionals(mapping, &fbatch, indices);
+ 		for (i = 0; i < folio_batch_count(&fbatch); i++)
+ 			truncate_cleanup_folio(fbatch.folios[i]);
+@@ -407,6 +411,8 @@ void truncate_inode_pages_range(struct address_space *mapping,
+ 			folio_unlock(fbatch.folios[i]);
+ 		folio_batch_release(&fbatch);
+ 		cond_resched();
++		if (end_is_last && index == 0)
++			break;
+ 	}
+ 
+ 	same_folio = (lstart >> PAGE_SHIFT) == (lend >> PAGE_SHIFT);
+@@ -434,11 +440,13 @@ void truncate_inode_pages_range(struct address_space *mapping,
+ 		}
+ 	}
+ 
++	/* Partial-folio handling may have changed end back to exclusive. */
++	end_is_last = end_is_last && end == (pgoff_t)-1;
++	last = end_is_last ? end : end - 1;
+ 	index = start;
+-	while (index < end) {
++	while (index < end || end_is_last) {
+ 		cond_resched();
+-		if (!find_get_entries(mapping, &index, end - 1, &fbatch,
+-				indices)) {
++		if (!find_get_entries(mapping, &index, last, &fbatch, indices)) {
+ 			/* If all gone from start onwards, we're done */
+ 			if (index == start)
+ 				break;
+@@ -463,6 +471,10 @@ void truncate_inode_pages_range(struct address_space *mapping,
+ 		}
+ 		truncate_folio_batch_exceptionals(mapping, &fbatch, indices);
+ 		folio_batch_release(&fbatch);
++		if (end_is_last && index == 0) {
++			/* Restart after wrapping past the maximum page index. */
++			index = start;
++		}
+ 	}
+ }
+ EXPORT_SYMBOL(truncate_inode_pages_range);
+
+base-commit: c03c1a14507dfaf8b856c2608f9ac216021fc222
 -- 
-Regards,
-Shivani Nittor
-
+2.39.5 (Apple Git-154)
 
