@@ -1,65 +1,65 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D789D606A331
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 05:43:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8F5E0606A31F
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 05:43:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ArQLwxKE
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dvLxugMA
 Received: by kanga.kvack.org (Postfix)
-	id 9E0926B05D3; Wed, 16 Dec 2026 00:43:10 -0500 (EST)
+	id 482EF6B05D5; Wed, 16 Dec 2026 00:43:25 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 9B1146B05D4; Wed, 16 Dec 2026 00:43:10 -0500 (EST)
+	id 4329D6B05D6; Wed, 16 Dec 2026 00:43:25 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 8C6FA6B05D5; Wed, 16 Dec 2026 00:43:10 -0500 (EST)
+	id 2FB526B05D7; Wed, 16 Dec 2026 00:43:25 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 683A96B05D3
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 00:43:10 -0500 (EST)
-Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 3DB901A08CC
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 05:43:09 +0000 (UTC)
-X-FDA: 85548752898.06.EAFD735
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id B17DF6B05D5
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 00:43:24 -0500 (EST)
+Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 1A672120483
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 05:43:24 +0000 (UTC)
+X-FDA: 85548753528.24.9AE1701
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf18.hostedemail.com (Postfix) with ESMTP id 942E51C000E
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 05:43:07 +0000 (UTC)
-Authentication-Results: imf18.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ArQLwxKE;
-	spf=pass (imf18.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by imf10.hostedemail.com (Postfix) with ESMTP id 7990FC0019
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 05:43:22 +0000 (UTC)
+Authentication-Results: imf10.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=dvLxugMA;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf10.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797399787;
-	b=nq522N6udKJq45itIsiM4VxT+KL59xfjizETtQreo9UyW5wuRQ0Yk2wrDSYYG2LQHTpdgM
-	xIR4xBu36wZs2FtbB6YpGGnFiOATeDXVCBdClISfyxEjdHNx1gBPmlA0kctzy8PvDhzrxt
-	w3K9EhdO9yaSZwuVaaxwQKKVTvc0jJI=
+	t=1797399802;
+	b=JbYZZyBrqYwdshbJCZl7EGlYNxHM5zk7ylHKr4D/iZEBGMuITMuPEOAMpLcvev47aJkZCn
+	TLRrgcZ3W8Xxltys8ob7aoZuLDwnPDXR43y5X8CE+AVfngQ2DlUxsxDGevam0qtZcO9UQ9
+	fqgBu896ogoW/PXqURH7nwQUBP4z+i8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797399787;
+	s=arc-20220608; t=1797399802;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=NdXh/oHknoZgMgowgIVuT8EZDy33MM7N22K7VxfD0Z4=;
-	b=d/2CO6e29xMSlHD4EcpuCKBZhotKK7EAIh3Q+uNTvYWglhH2DS29UvMAEsNboGLGMNstRO
-	2n9I0456xpcnCQtuoa4tcZwRJjqnmRQGBrDVkSnGz4wgbsmHGnsyytj8NNXZf7OU9Ka8MI
-	+N8kyIK4BEM2HC9seuZbwxLomb6xUXg=
+	bh=zL9/pP1nixtd3zcQErrHKegBvthp/go2IkOYNhhuPY8=;
+	b=A9Il4wD87JI7UOMqmxn+w2LNrjVu/FcrtVCqK7V4DdVsjV1UzP1u0q28ugzw4wAengeVNG
+	akLxhEZ60V8HlnJKv9yzGwd/vA2hJ8nWirEaOY7YE0bIVWc/GsiYkBfZ7PkfETozVedKbj
+	8jpYe2DfcBn7U3O+FMKxPYTSmG1zDBE=
 ARC-Authentication-Results: i=1;
-	imf18.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ArQLwxKE;
-	spf=pass (imf18.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf10.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=dvLxugMA;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf10.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 32118620FB;
+	by tor.source.kernel.org (Postfix) with ESMTP id E71BA620FB;
+	Wed, 16 Dec 2026 05:43:21 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9EEBC1F01566;
 	Wed, 16 Dec 2026 05:43:07 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BD971F01568;
-	Wed, 16 Dec 2026 05:42:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797399786;
-	bh=NdXh/oHknoZgMgowgIVuT8EZDy33MM7N22K7VxfD0Z4=;
+	s=k20260515; t=1797399801;
+	bh=zL9/pP1nixtd3zcQErrHKegBvthp/go2IkOYNhhuPY8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ArQLwxKEVy1NFTZrLorHKzLnG7D5Xzcr6uhu7DGs0eEh1rBBibtyhOcuduoJbJRh0
-	 s5g13ILbXfvLfmrALIP7nqHlA0Cw6ZkE2d0mOYDItdaX0wX+MZv3GrW1thM+IH70cQ
-	 p5gm/vBPBT7NNf0JS/jKmFetr+rWSfW7Bz+0AYSfvUqg3nIlfaRXdliIYSoaQ592hw
-	 UtsYGJFz2h3HdpqvVy85tMUj3Q4fnLv9eoUMKW2Ct35+IUzR+X4f4lgtQTFGBlY1PL
-	 Mqd6UaPwGd3Exmc/uvJ5Y5zsYcd+8p+2rVEINi6N8GIIsVOJxnPEmaHhwK4lTM1o7f
-	 pdY4aWQJdL4Lw==
+	b=dvLxugMAEMuJGj7c7guMgqXl984vF/Veyh8qrfXSWra7xuNCMh+rSlfTtIi9/gsN/
+	 Wfj7lGFVs/krptuQE+dGTyWP96Wy7W0L/y6PXHYHUKn9Alg/7jPJYCjSwXtJCzZu5/
+	 nj55CFhcbxzbrfXTLSeQ0SsRtVYJ2pkm2zX0l4zz9gq20nX+nJ3oISxJwWcPr/tUR/
+	 qgSTQxo5/WAcMv2OtE9yEc6wH+KTmIG0bbV3FjtJ0u/h1g4j82+PGONkBWzoLiojzK
+	 cZRSicVu5Jcdxm2cnp8/g9sKHoBTE22x95Z/KA+aTTJVqEHGe0IESPlWwE3SDO3JFX
+	 sm3CgAqOTXjeg==
 From: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
 To: linux-coco@lists.linux.dev
 Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
@@ -104,27 +104,27 @@ Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
 	linux-mm@kvack.org,
 	kvmarm@lists.linux.dev,
 	patches@lists.linux.dev
-Subject: [PATCH v12 19/37] irqchip/gic-v3-its: Resolve the default NUMA node explicitly
-Date: Wed, 16 Dec 2026 11:07:49 +0530
-Message-ID: <20261216053807.127524-20-aneesh.kumar@kernel.org>
+Subject: [PATCH v12 20/37] irqchip/gic-v3-its: Allocate shared tables using CoCo shared memory allocator
+Date: Wed, 16 Dec 2026 11:07:50 +0530
+Message-ID: <20261216053807.127524-21-aneesh.kumar@kernel.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261216053807.127524-1-aneesh.kumar@kernel.org>
 References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: 9q17kzij6u937yazd5x9b9dgm37nrti5
+X-Rspamd-Server: rspam04
 X-Rspam-User:
+X-Rspamd-Queue-Id: 7990FC0019
+X-Stat-Signature: e71hosfuqm4gmkmp78ctc96t6kos3oso
 X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 942E51C000E
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1797399787-55822
-X-HE-Meta: U2FsdGVkX1/apaiQhll6M22ebYClwxKYZnYEpQVrp1y0BWg0hunh35RaQkSCb7hg8ffPZ8QFQyWtYUn8fkHdFtPo7q7PeLmg4pTPXtdmwbtN0Mljb8fpSgWlT/7eOMKG7UWTmTtNTO9MdGXTXV8qkRrN0e9AF3n0qZA6Irow2tgRn/ybN2hwpjIQqv7QeXqYzaXEVvCbSk7Fs6Epfz/QfoCM2AJSipgAdxJ6ZZ1D2qKrRsXntbj4+jvedOZT9QwePY+S6UyR4d9ZQf1n9PPofMO8KDSRoRtRQqWaDxVi8C4Bhq1G9t1eN3Tp9oU16DaLRm0dN/gqanZVbkgJd9fXrbsnDHOHryyECjCC2EfpEmuqYVXof7qbkzr04NFeZJzA6NvmtDhEKzqWE4T6JU6eXtbo60zHBlwdstMVUbNxW02eOBAFxsjdiQA04NBD0vQUiS4XNJbI+HDv5PHSdplnP+3a5TGIVnpoVgJ6DBQFegpFMNJzhO00L2eZEA2klWbFq20RpFSuuk/SkpOCDLgPK/T+teob3BKVX2tAZ5bbvNdkkkUs6x3gJ2XrqIfMW8mXJ4X3+Qyws0wDX8+GGxvI+k5D8sEiJ1POqTN4UC6Nkh2H0GgTQQAJd0wbvgc2IGcHp7n3j5FtgluwJW6Z5xDUEYAOnS323PappA7GnRm4cOJdGE04xErYcAUnk+pSWwPbWtb89+PyTWbGZe2uFmEvv7I4oP6iqBHqdRqI/H58qB3g+wKMZngoNM6BHMb6oe4cAc5DltQZFKGOtbX47fA3C8YtKWk9MPzByMd/bNHVZ8jBErA/UJ044lOMRszE77tlUgF0PaJY/5DAN0J8u55Cv/M85xLdQ4kfLawLoi2l/PGzuuCUPcISX/BEfntOZ2CS2uay/0SImd7Ba+O/ty5EK8lVyKFRA7nzg8DLbih5rZ0u8IuSLC/zQNR2RrUWuUnd2Q8dLK1X7JQBp+Oxrga
- 9ZDrCvRn
- tLoresPG7pizST+qMYRVVWFtUVREX6PalJNw2WF/NBuZScfLoBkQY+EaSD+3yFnBf0JeyX2LTFfm1YkiiGb9zjwdm6wTID+xNpQvd/sZeU6uiUsEbMvePLgeEdmx0o3gcGo90XQd9ERt/owfVItVQJo5k6XrOqV1pGIXFk8hd/EjemSvNUroD+xYEORlnqF1omA9yFqCBOcLRsboj8XqsZrGVi1zpN7jg72DI65DOKGEZ9ELqqurDwHs7Q2HizqN/SeSBonLsRYx8pRpGQZYz6gWDjxbPJc1KHuQhi4w/Gw1WUZZKIhH6C076xozVUfm9t1avnu49jAloGhEG/N35rqy5X2yx1/ePXBqgYNzJ7gur7iSqaYY/c1yFoWG7M27ywHBlmlIO2NA4wMNaZFgfDttNwtUwYM10LH7NEqVaHGS5UTuMllWXZrC1+bNzWWZTjDX5EF6TOUj3gZbnKOxbEA/nUF1kMi3Qv2+zdzkZyyTyMbmzx9Co6HffBx7nA04o8dAAl7o7luA/duJGn0ZvWdbOrBS4Q0GjNXWn3s0kTJh1yeRu7lRd17J7hTr3WbJVTmBquxjK7hbB7TafM7j5vW31ZlKAWcOuDYeTL7kZARb/vQf5x0ZNSflIRe4odSa+3oUI5cl8hFXGWgOfg+gmbNwM3bLpEDNoPe/s
+X-HE-Tag: 1797399802-752975
+X-HE-Meta: U2FsdGVkX18ocJrHXHBzeMpoUnbQl3/uSolXxidkzcoaIGx/WMsx0fZ1jn1xWWhLxgS3t2d1UP8Wo6GFThtiBAUrkpsZjb0YadUMtJVgrhIR/UHSUqWr5GqbL8MzlnUYbyn3v25aQevObxzXzHFHwcjOWlNYXlAAYb2jOCaW85sDpFfgn0x3ioW8XR0GjIQ414VQWAAha+YFLijcBxFOOvi51QOne/4CgT+16+RaQU+vjVXGdqmxwT13mpD0+9K9JimdekcomfEuDcEHa3xqz4GKXbmt4hs0Vzd47pcBjspG7E+J6Bbkj4aLLMoLTuPciTf01R9DhJY0pl32Sv0mSa/9OwyTeW9HHNt40qQ6+GbDeQBidtgZVhktmJ5Pr4pd/hy927hm//ARJeFMbr7zZFsEPINBsXZwdInLg1E3DX3GA/o81+cPJiW2gE4zfIxpkOxN0ABU21cxgzL1vNoJthgVjEsiK8TXY+71Rz+wrU4LgroTXNn2tYR4Ule82X9SFAaYie0iI/NZSZx7xYMa6kUACzuBMqsvsxNgYYNauM22NXf8rhnIRWmTRs2Y/RuvbKF8wQZYH+pvHbu7olFo2IAz+gU1bzweyTJI/2bVEswxFh1jIiETntVKBi5V0Y36sXCUmLfQFctO6F9JeSQvQP8WacBswEWhMzdzHSKKSEtbFQ9DK2mk876c91n5HFvobaKKaSGFz97c2M38vdr2aP00y3CiK+15Kc8LSE5lBHsJo2qbsN53pk7hqMCiHHLPWHebn+XdrtXvaeRN/N0njr8J3hHiKcLiohG2unhM6/WbbEJoR/uVx77ebgfXHeOZFU53T44fTrYlbF67756atGGGiZ/+zdvKfhzwuwvzTkj9YKz7AAjZnxpdNAG7eKetaC9kl7IMeidFuZfGdlg6+JSFlKe/sZaTw5LIQ7v5tkGtXf1WP8vdKJ4B+NCGYu1YpGOadn5tGxlhi1sf98P
+ u+Jx7gxt
+ HGDpIks9AOT//1oZ2n33m1y8T+b4xULN3s4Wk2ypJTDToAYFnt5WQsjbpFmWmr/xnd5tj5mm3fJt/Oiq4n4t0rV6jBNBbzW3wxcydDpiQmimnxdN1Ll09TbdvhZrwtI47GDhGTTJqvShN+0crv1wbhs5EMWZuvG3V0WUjV4DOcndKvR7E2SbBeXiaZfR2xxnaRKjVpLJ5P3zVRtI1zjGApz5SNjg+v5r6B7TghSNGe0vC7w5mk44sFPqFMPSl6Nh8GmeoAeBjXn99GM224J8DafsGjAcQ089m/1TQsqjuoM16EoifILfT5L1xDTX6VzbwyFxZkbpb+DQcEMuu+HlHOAoUHWydZe5kzIdOnuMpoFplPPjgazVSDgk7vVmxDDP0uP3Lac7g5V0D45AojvNcy56TO9cP5VMtpXO8Nxh3GmRji0BncfI9hRAC0LpH1aP6dzA48KoDbtmdZHI=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -133,46 +133,376 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-alloc_pages_node() resolves NUMA_NO_NODE to numa_mem_id() internally. In
-preparation for switching ITS allocations to the CoCo shared memory
-allocator, resolve the default node explicitly in
-its_alloc_pages_node().
+ITS command queues and tables are shared with the host in a confidential
+computing guest.
 
-The CoCo shared memory allocator interprets NUMA_NO_NODE as a request to
-apply the current task's memory policy. Resolving it to numa_mem_id() in
-the common ITS allocation helper preserves the existing
-nearest-memory-node placement for all callers
+Use alloc_cc_shared_node(), which rounds the byte request internally and
+returns a naturally aligned linear-map address. Release whole
+allocations with free_cc_shared(), without reconstructing metadata.
 
-This patch does not change the current allocation behavior.
+Use addresses directly where possible and convert to struct page for the
+existing property and pending table interfaces. Add the actual allocation
+size returned by cc_shared_alloc_size() to the ITT pool.
 
 Cc: Marc Zyngier <maz@kernel.org>
 Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
 ---
- drivers/irqchip/irq-gic-v3-its.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/irqchip/irq-gic-v3-its.c | 142 ++++++++++++-------------------
+ 1 file changed, 56 insertions(+), 86 deletions(-)
 
 diff --git a/drivers/irqchip/irq-gic-v3-its.c b/drivers/irqchip/irq-gic-v3-its.c
-index c952c069f937..ada5c30af41e 100644
+index ada5c30af41e..cc64384109de 100644
 --- a/drivers/irqchip/irq-gic-v3-its.c
 +++ b/drivers/irqchip/irq-gic-v3-its.c
-@@ -32,6 +32,7 @@
- #include <linux/set_memory.h>
+@@ -8,6 +8,7 @@
+ #include <linux/acpi_iort.h>
+ #include <linux/bitfield.h>
+ #include <linux/bitmap.h>
++#include <linux/cc_shared.h>
+ #include <linux/cpu.h>
+ #include <linux/crash_dump.h>
+ #include <linux/delay.h>
+@@ -19,7 +20,6 @@
+ #include <linux/irqdomain.h>
+ #include <linux/list.h>
+ #include <linux/log2.h>
+-#include <linux/mem_encrypt.h>
+ #include <linux/memblock.h>
+ #include <linux/mm.h>
+ #include <linux/msi.h>
+@@ -29,7 +29,6 @@
+ #include <linux/of_pci.h>
+ #include <linux/of_platform.h>
+ #include <linux/percpu.h>
+-#include <linux/set_memory.h>
  #include <linux/slab.h>
  #include <linux/syscore_ops.h>
-+#include <linux/topology.h>
+ #include <linux/topology.h>
+@@ -213,47 +212,18 @@ static DEFINE_IDA(its_vpeid_ida);
  
- #include <linux/irqchip.h>
- #include <linux/irqchip/arm-gic-v3.h>
-@@ -218,6 +219,9 @@ static struct page *its_alloc_pages_node(int node, gfp_t gfp,
- 	struct page *page;
- 	int ret = 0;
+ static gfp_t gfp_flags_quirk;
  
-+	if (node == NUMA_NO_NODE)
-+		node = numa_mem_id();
-+
- 	page = alloc_pages_node(node, gfp | gfp_flags_quirk, order);
+-static struct page *its_alloc_pages_node(int node, gfp_t gfp,
+-					 unsigned int order)
++static void *its_alloc_node(int node, gfp_t gfp, unsigned int order)
+ {
+-	struct page *page;
+-	int ret = 0;
+-
+ 	if (node == NUMA_NO_NODE)
+ 		node = numa_mem_id();
  
- 	if (!page)
+-	page = alloc_pages_node(node, gfp | gfp_flags_quirk, order);
+-
+-	if (!page)
+-		return NULL;
+-
+-	ret = set_memory_decrypted((unsigned long)page_address(page),
+-				   1 << order);
+-	/*
+-	 * If set_memory_decrypted() fails then we don't know what state the
+-	 * page is in, so we can't free it. Instead we leak it.
+-	 * set_memory_decrypted() will already have WARNed.
+-	 */
+-	if (ret)
+-		return NULL;
+-
+-	return page;
+-}
+-
+-static struct page *its_alloc_pages(gfp_t gfp, unsigned int order)
+-{
+-	return its_alloc_pages_node(NUMA_NO_NODE, gfp, order);
++	return alloc_cc_shared_node(node, gfp | gfp_flags_quirk,
++				    PAGE_SIZE << order);
+ }
+ 
+-static void its_free_pages(void *addr, unsigned int order)
++static void *its_alloc(gfp_t gfp, unsigned int order)
+ {
+-	/*
+-	 * If the memory cannot be encrypted again then we must leak the pages.
+-	 * set_memory_encrypted() will already have WARNed.
+-	 */
+-	if (set_memory_encrypted((unsigned long)addr, 1 << order))
+-		return;
+-	free_pages((unsigned long)addr, order);
++	return its_alloc_node(NUMA_NO_NODE, gfp, order);
+ }
+ 
+ static struct gen_pool *itt_pool;
+@@ -261,24 +231,27 @@ static struct gen_pool *itt_pool;
+ static void *itt_alloc_pool(int node, int size)
+ {
+ 	unsigned long addr;
+-	struct page *page;
++	void *table_base;
+ 
+-	if (size >= PAGE_SIZE) {
+-		page = its_alloc_pages_node(node, GFP_KERNEL | __GFP_ZERO, get_order(size));
+-
+-		return page ? page_address(page) : NULL;
+-	}
++	if (size >= PAGE_SIZE)
++		return its_alloc_node(node, GFP_KERNEL | __GFP_ZERO, get_order(size));
+ 
+ 	do {
+ 		addr = gen_pool_alloc(itt_pool, size);
+ 		if (addr)
+ 			break;
+ 
+-		page = its_alloc_pages_node(node, GFP_KERNEL | __GFP_ZERO, 0);
+-		if (!page)
++		table_base = its_alloc_node(node, GFP_KERNEL | __GFP_ZERO, 0);
++		if (!table_base)
+ 			break;
+ 
+-		gen_pool_add(itt_pool, (unsigned long)page_address(page), PAGE_SIZE, node);
++		/*
++		 * Sharing-granule rounding may allocate more than PAGE_SIZE.
++		 * Add the entire shared allocation to the pool so the extra
++		 * space can be used for other ITTs.
++		 */
++		gen_pool_add(itt_pool, (unsigned long)table_base,
++			     cc_shared_alloc_size(table_base), node);
+ 	} while (!addr);
+ 
+ 	return (void *)addr;
+@@ -290,7 +263,7 @@ static void itt_free_pool(void *addr, int size)
+ 		return;
+ 
+ 	if (size >= PAGE_SIZE) {
+-		its_free_pages(addr, get_order(size));
++		free_cc_shared(addr);
+ 		return;
+ 	}
+ 
+@@ -2270,21 +2243,20 @@ static void gic_reset_prop_table(void *va)
+ 
+ static struct page *its_allocate_prop_table(gfp_t gfp_flags)
+ {
+-	struct page *prop_page;
++	void *addr;
+ 
+-	prop_page = its_alloc_pages(gfp_flags,
+-				    get_order(LPI_PROPBASE_SZ));
+-	if (!prop_page)
++	addr = its_alloc(gfp_flags, get_order(LPI_PROPBASE_SZ));
++	if (!addr)
+ 		return NULL;
+ 
+-	gic_reset_prop_table(page_address(prop_page));
++	gic_reset_prop_table(addr);
+ 
+-	return prop_page;
++	return virt_to_page(addr);
+ }
+ 
+ static void its_free_prop_table(struct page *prop_page)
+ {
+-	its_free_pages(page_address(prop_page), get_order(LPI_PROPBASE_SZ));
++	free_cc_shared(page_address(prop_page));
+ }
+ 
+ static bool gic_check_reserved_range(phys_addr_t addr, unsigned long size)
+@@ -2393,7 +2365,6 @@ static int its_setup_baser(struct its_node *its, struct its_baser *baser,
+ 	u64 type = GITS_BASER_TYPE(val);
+ 	u64 baser_phys, tmp;
+ 	u32 alloc_pages, psz;
+-	struct page *page;
+ 	void *base;
+ 
+ 	psz = baser->psz;
+@@ -2406,11 +2377,10 @@ static int its_setup_baser(struct its_node *its, struct its_baser *baser,
+ 		order = get_order(GITS_BASER_PAGES_MAX * psz);
+ 	}
+ 
+-	page = its_alloc_pages_node(its->numa_node, GFP_KERNEL | __GFP_ZERO, order);
+-	if (!page)
++	base = its_alloc_node(its->numa_node, GFP_KERNEL | __GFP_ZERO, order);
++	if (!base)
+ 		return -ENOMEM;
+ 
+-	base = (void *)page_address(page);
+ 	baser_phys = virt_to_phys(base);
+ 
+ 	/* Check if the physical address of the memory is above 48bits */
+@@ -2419,7 +2389,7 @@ static int its_setup_baser(struct its_node *its, struct its_baser *baser,
+ 		/* 52bit PA is supported only when PageSize=64K */
+ 		if (psz != SZ_64K) {
+ 			pr_err("ITS: no 52bit PA support when psz=%d\n", psz);
+-			its_free_pages(base, order);
++			free_cc_shared(base);
+ 			return -ENXIO;
+ 		}
+ 
+@@ -2475,7 +2445,7 @@ static int its_setup_baser(struct its_node *its, struct its_baser *baser,
+ 		pr_err("ITS@%pa: %s doesn't stick: %llx %llx\n",
+ 		       &its->phys_base, its_base_type_string[type],
+ 		       val, tmp);
+-		its_free_pages(base, order);
++		free_cc_shared(base);
+ 		return -ENXIO;
+ 	}
+ 
+@@ -2612,7 +2582,7 @@ static void its_free_tables(struct its_node *its)
+ 	for (i = 0; i < GITS_BASER_NR_REGS; i++) {
+ 		if (its->tables[i].base) {
+ 			if (!its->tables[i].shared)
+-				its_free_pages(its->tables[i].base, its->tables[i].order);
++				free_cc_shared(its->tables[i].base);
+ 			its->tables[i].base = NULL;
+ 		}
+ 	}
+@@ -2837,7 +2807,7 @@ static bool allocate_vpe_l2_table(int cpu, u32 id)
+ 	void __iomem *base = gic_data_rdist_cpu(cpu)->rd_base;
+ 	unsigned int psz, esz, idx, npg, gpsz;
+ 	u64 val;
+-	struct page *page;
++	void *table_base;
+ 	__le64 *table;
+ 
+ 	if (!gic_rdists->has_rvpeid)
+@@ -2881,15 +2851,15 @@ static bool allocate_vpe_l2_table(int cpu, u32 id)
+ 
+ 	/* Allocate memory for 2nd level table */
+ 	if (!table[idx]) {
+-		page = its_alloc_pages(GFP_KERNEL | __GFP_ZERO, get_order(psz));
+-		if (!page)
++		table_base = its_alloc(GFP_KERNEL | __GFP_ZERO, get_order(psz));
++		if (!table_base)
+ 			return false;
+ 
+ 		/* Flush Lvl2 table to PoC if hw doesn't support coherency */
+ 		if (!(val & GICR_VPROPBASER_SHAREABILITY_MASK))
+-			gic_flush_dcache_to_poc(page_address(page), psz);
++			gic_flush_dcache_to_poc(table_base, psz);
+ 
+-		table[idx] = cpu_to_le64(page_to_phys(page) | GITS_BASER_VALID);
++		table[idx] = cpu_to_le64(virt_to_phys(table_base) | GITS_BASER_VALID);
+ 
+ 		/* Flush Lvl1 entry to PoC if hw doesn't support coherency */
+ 		if (!(val & GICR_VPROPBASER_SHAREABILITY_MASK))
+@@ -2908,7 +2878,7 @@ static int allocate_vpe_l1_table(void)
+ 	u64 val, gpsz, npg, pa;
+ 	unsigned int psz = SZ_64K;
+ 	unsigned int np, epp, esz;
+-	struct page *page;
++	void *table_base;
+ 
+ 	if (!gic_rdists->has_rvpeid)
+ 		return 0;
+@@ -3000,12 +2970,12 @@ static int allocate_vpe_l1_table(void)
+ 
+ 	pr_debug("np = %d, npg = %lld, psz = %d, epp = %d, esz = %d\n",
+ 		 np, npg, psz, epp, esz);
+-	page = its_alloc_pages(GFP_ATOMIC | __GFP_ZERO, get_order(np * PAGE_SIZE));
+-	if (!page)
++	table_base = its_alloc(GFP_ATOMIC | __GFP_ZERO, get_order(np * PAGE_SIZE));
++	if (!table_base)
+ 		return -ENOMEM;
+ 
+-	gic_data_rdist()->vpe_l1_base = page_address(page);
+-	pa = virt_to_phys(page_address(page));
++	gic_data_rdist()->vpe_l1_base = table_base;
++	pa = virt_to_phys(table_base);
+ 	WARN_ON(!IS_ALIGNED(pa, psz));
+ 
+ 	val |= FIELD_PREP(GICR_VPROPBASER_4_1_ADDR, pa >> 12);
+@@ -3043,21 +3013,21 @@ static int its_alloc_collections(struct its_node *its)
+ 
+ static struct page *its_allocate_pending_table(gfp_t gfp_flags)
+ {
+-	struct page *pend_page;
++	void *addr;
+ 
+-	pend_page = its_alloc_pages(gfp_flags | __GFP_ZERO, get_order(LPI_PENDBASE_SZ));
+-	if (!pend_page)
++	addr = its_alloc(gfp_flags | __GFP_ZERO, get_order(LPI_PENDBASE_SZ));
++	if (!addr)
+ 		return NULL;
+ 
+ 	/* Make sure the GIC will observe the zero-ed page */
+-	gic_flush_dcache_to_poc(page_address(pend_page), LPI_PENDBASE_SZ);
++	gic_flush_dcache_to_poc(addr, LPI_PENDBASE_SZ);
+ 
+-	return pend_page;
++	return virt_to_page(addr);
+ }
+ 
+ static void its_free_pending_table(struct page *pt)
+ {
+-	its_free_pages(page_address(pt), get_order(LPI_PENDBASE_SZ));
++	free_cc_shared(page_address(pt));
+ }
+ 
+ /*
+@@ -3372,7 +3342,7 @@ static struct its_baser *its_get_baser(struct its_node *its, u32 type)
+ static bool its_alloc_table_entry(struct its_node *its,
+ 				  struct its_baser *baser, u32 id)
+ {
+-	struct page *page;
++	void *table_base;
+ 	u32 esz, idx;
+ 	__le64 *table;
+ 
+@@ -3390,16 +3360,16 @@ static bool its_alloc_table_entry(struct its_node *its,
+ 
+ 	/* Allocate memory for 2nd level table */
+ 	if (!table[idx]) {
+-		page = its_alloc_pages_node(its->numa_node, GFP_KERNEL | __GFP_ZERO,
++		table_base = its_alloc_node(its->numa_node, GFP_KERNEL | __GFP_ZERO,
+ 					    get_order(baser->psz));
+-		if (!page)
++		if (!table_base)
+ 			return false;
+ 
+ 		/* Flush Lvl2 table to PoC if hw doesn't support coherency */
+ 		if (!(baser->val & GITS_BASER_SHAREABILITY_MASK))
+-			gic_flush_dcache_to_poc(page_address(page), baser->psz);
++			gic_flush_dcache_to_poc(table_base, baser->psz);
+ 
+-		table[idx] = cpu_to_le64(page_to_phys(page) | GITS_BASER_VALID);
++		table[idx] = cpu_to_le64(virt_to_phys(table_base) | GITS_BASER_VALID);
+ 
+ 		/* Flush Lvl1 entry to PoC if hw doesn't support coherency */
+ 		if (!(baser->val & GITS_BASER_SHAREABILITY_MASK))
+@@ -5257,7 +5227,7 @@ static int __init its_compute_its_list_map(struct its_node *its)
+ static int __init its_probe_one(struct its_node *its)
+ {
+ 	u64 baser, tmp;
+-	struct page *page;
++	void *table_base;
+ 	u32 ctlr;
+ 	int err;
+ 
+@@ -5293,14 +5263,14 @@ static int __init its_probe_one(struct its_node *its)
+ 		}
+ 	}
+ 
+-	page = its_alloc_pages_node(its->numa_node,
++	table_base = its_alloc_node(its->numa_node,
+ 				    GFP_KERNEL | __GFP_ZERO,
+ 				    get_order(ITS_CMD_QUEUE_SZ));
+-	if (!page) {
++	if (!table_base) {
+ 		err = -ENOMEM;
+ 		goto out_unmap_sgir;
+ 	}
+-	its->cmd_base = (void *)page_address(page);
++	its->cmd_base = table_base;
+ 	its->cmd_write = its->cmd_base;
+ 
+ 	err = its_alloc_tables(its);
+@@ -5363,7 +5333,7 @@ static int __init its_probe_one(struct its_node *its)
+ out_free_tables:
+ 	its_free_tables(its);
+ out_free_cmd:
+-	its_free_pages(its->cmd_base, get_order(ITS_CMD_QUEUE_SZ));
++	free_cc_shared(its->cmd_base);
+ out_unmap_sgir:
+ 	if (its->sgir_base)
+ 		iounmap(its->sgir_base);
 -- 
 2.43.0
 
