@@ -1,107 +1,96 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 35DF4606A33E
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 10:37:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 01E1F606A31F
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 10:56:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mP+FTLz8
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bo1K3vON
 Received: by kanga.kvack.org (Postfix)
-	id DD0F46B05B4; Wed, 16 Dec 2026 05:37:41 -0500 (EST)
+	id BFFF46B00EF; Wed, 16 Dec 2026 05:56:53 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id DA8A76B05B8; Wed, 16 Dec 2026 05:37:41 -0500 (EST)
+	id BB0C96B05B1; Wed, 16 Dec 2026 05:56:53 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id CBF956B05B9; Wed, 16 Dec 2026 05:37:41 -0500 (EST)
+	id AC6C76B05B2; Wed, 16 Dec 2026 05:56:53 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 487BF6B05B4
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 05:37:41 -0500 (EST)
-Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id AF8F212097A
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 10:37:40 +0000 (UTC)
-X-FDA: 85549495080.15.A1D09AB
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf24.hostedemail.com (Postfix) with ESMTP id 10AA7180010
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 10:37:38 +0000 (UTC)
-Authentication-Results: imf24.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=mP+FTLz8;
-	spf=pass (imf24.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 489BE6B00EF
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 05:56:53 -0500 (EST)
+Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id D18A640212
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 10:56:52 +0000 (UTC)
+X-FDA: 85549543464.09.37083AD
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf20.hostedemail.com (Postfix) with ESMTP id 2543F1C000F
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 10:56:50 +0000 (UTC)
+Authentication-Results: imf20.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=bo1K3vON;
+	spf=pass (imf20.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797417459;
-	b=LCnp4ZFxNoo22Dr3pPbKWUqFHDyjv3qrE6s2fv5OLitQYq7WrJGQJvq4dq30kPPBY07XLU
-	Ekh6BTZOv56cFhnPGH51X5ZLecHPJA5Q8Ymqwd2KimFs6Q1sh+di9smAAX1sySjwf1czO3
-	6w987GYYMN8NskfVFOHlzviSnotns6o=
+	t=1797418611;
+	b=5EWkauTfxL3ya1fuxBlkDyouNORDAnPq8FUJUeLhzbC4S3lbhpOZIXRPxT/wsLXbqKViMX
+	I6sPpO//dKzuUTYS+EsMmEwp/g0Ig3eyLp8vNuAGpwhkGg/HTxSocWf9vHdlD7j70rwjCF
+	6HeNAurPmJqAjWMPfqMqVGGLWwCyusE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797417459;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797418611;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=7zznfqacyFYr6uGsnnjRNQLsPM4n4WLv7qvFIr/LZ7g=;
-	b=J4kYhpHYgHRQsDUyz51tnNx/5Tq9UgpD8oOs5fq8QHVKKb7gqHDmBnJNB03tU3JU34MJlx
-	Y4qpMnbSPyvCkWJYSQ0W6NmWmSKIMjm/IUv6q4c/3Uti/F8YzU23WOuTpIqhrE4Uu7VXkl
-	aDKcpmcEMXnos9MHO0RhyosfNKipNFI=
+	bh=drqiowSqkchAMhkQnBYpcz+j024GbNNv9qOSjOOsOco=;
+	b=6Z5Q0lUGt2TJWPl8GHO9HA2G/DxA5X+BJrW9s2nRigzVY6MroFuW63EmP15q02qswgOkDV
+	1VjvQtRtJjjiMeEnt3BGeBrJz/c4J4+u3GxmUzx8FYn6kx4WSztF6R/5LEDso0MiVKBrkl
+	Hu0YQSdkpWwFZe9AZXfbkUOfZXzpcqQ=
 ARC-Authentication-Results: i=1;
-	imf24.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=mP+FTLz8;
-	spf=pass (imf24.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	imf20.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=bo1K3vON;
+	spf=pass (imf20.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id A613562445;
-	Wed, 16 Dec 2026 10:37:38 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA5321F00936;
-	Wed, 16 Dec 2026 10:37:35 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 246DC445A9;
+	Wed, 16 Dec 2026 10:56:50 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6452C1F00936;
+	Wed, 16 Dec 2026 10:56:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797417458;
-	bh=7zznfqacyFYr6uGsnnjRNQLsPM4n4WLv7qvFIr/LZ7g=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=mP+FTLz8xg3GTPWGTpIMKV5N4/7Yrva//OmUWTyyvQxvQfhe74LN6IXUgjBjGJdCe
-	 Fu6GVuU/hZfis8ZrfPWZ1Nygme6p8BTEVbj/kLht2B5ZAzIygFIvfOXv3l6xkOK8Cp
-	 YhjNZKC2jt0SuZmcEcon02jwlXXhRoCxGeUyKqi47iUKn9xsdQuR5uzlnyKV7aYVZw
-	 N1x29oK7H6axOTVUFKTjfX875EG3oGd5jnVvugkuiLgw28K5Jgiq90oGbcN4aTBdJ5
-	 GQVaz6pwVgQEplRnejp5D7Oji/TGe6TLfdyCgujkgBVz5oWiG9NTN2WYISmPcnX1d/
-	 bGAi69XIbfLMA==
-Message-ID: <sashiko-outbox-272770@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/3] mm/hugetlb_cgroup: fall back to root when the mm
- has no owner
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Hongfu Li" <hongfu.li@linux.dev>, "Gerd Hoffmann" <kraxel@redhat.com>, "Vivek
- Kasireddy" <vivek.kasireddy@intel.com>, "Sumit Semwal" <sumit.semwal@linaro.org>,
- =?utf-8?b?Q2hyaXN0aWFuIEvDtm5pZw==?= <christian.koenig@amd.com>, "Philipp
- Stanner" <phasta@kernel.org>, "Jason Gunthorpe" <jgg@ziepe.ca>, "Kevin Tian" <kevin.tian@intel.com>,
- =?utf-8?b?Sm9lcmcgUm9lZGVsIChBTUQp?= <joro@8bytes.org>, "Will Deacon" <will@kernel.org>, "Robin
- Murphy" <robin.murphy@arm.com>, "Muchun Song" <muchun.song@linux.dev>, "Oscar
- Salvador" <osalvador@suse.de>, "David Hildenbrand" <david@kernel.org>, "Hugh
- Dickins" <hughd@google.com>, "Baolin Wang" <baolin.wang@linux.alibaba.com>, "Liam
- R. Howlett" <liam@infradead.org>, "Vlastimil Babka" <vbabka@kernel.org>, "Mike
- Rapoport" <rppt@kernel.org>, "Michal Hocko" <mhocko@suse.com>, "John
- Hubbard" <jhubbard@nvidia.com>, "Peter Xu" <peterx@redhat.com>, "Andrew
- Morton" <akpm@linux-foundation.org>, "Pasha Tatashin" <pasha.tatashin@soleen.com>, "Pratyush
- Yadav" <pratyush@kernel.org>, =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, "Dave
- Airlie" <airlied@redhat.com>
-Cc: dri-devel@lists.freedesktop.org, linux-mm@kvack.org, kexec@lists.infradead.org, "Hongfu
- Li" <lihongfu@kylinos.cn>, media-ci@linuxtv.org
-In-Reply-To: <20261215-b4-for-memfd-cgroup-v1-3-124d43ed4e63@kylinos.cn>
-References: <20261215-b4-for-memfd-cgroup-v1-0-124d43ed4e63@kylinos.cn>
- <20261215-b4-for-memfd-cgroup-v1-3-124d43ed4e63@kylinos.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797418610;
+	bh=drqiowSqkchAMhkQnBYpcz+j024GbNNv9qOSjOOsOco=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=bo1K3vON1TssVWOsVdaZKaX6geNPP7t6VWiWLx443ucFtxTnw1fjjxSBq17w1H5c1
+	 /dRrZ2Wm3sr60f7QaGLuSE5TidbnobOd3c34qXBwd9M3J0v34ToKzj7VBDkJBUQDEQ
+	 qAJU4NWElQSUM+pbYPqu7A9LSpJ0JUKG8Rfz+KcrG7/GBSdeelCFnL3jeVZ3HwM/Rk
+	 +0tKmXuLRiKASzjw3v9a5zZrpXOmU+AtabdeDPRcxjntbNSPpuMtSI5/7J2RqaQ7qG
+	 25yv/kb3zyySuMCjIZz0LWzi1uNmfBAFeLYrdNhrHR1WiIjf3p0FDodTS/uYf0IFdX
+	 yA5I95FiQMstQ==
+Date: Wed, 16 Dec 2026 10:56:44 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Wandun Chen <chenwandun1@gmail.com>
+Cc: "David Hildenbrand (Arm)" <david@kernel.org>, 
+	"Liam R. Howlett" <liam@infradead.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
+	linux-mm@kvack.org, Wandun Chen <chenwandun@lixiang.com>
+Subject: Re: [PATCH] mm/mlock: fix mlock tracking for large folios with mixed
+ PTE attributes
+Message-ID: <ayJqj1bcFY_qdxIb@gremlin>
+References: <20261216-mlock-conpte-issue-v1-1-88ef438f6e0b@lixiang.com>
+ <cd0cb914-16dc-4cae-8bf5-4769b447e850@kernel.org>
+ <ayJdq71zL-ZT_W6l@PC-Lenovo>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 10:37:35 +0000
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 10AA7180010
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayJdq71zL-ZT_W6l@PC-Lenovo>
 X-Rspam-User:
-X-Stat-Signature: amwqa8414rzw7kdbudfwppmgcnrycb84
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Queue-Id: 2543F1C000F
+X-Rspamd-Server: rspam03
+X-Stat-Signature: mewtnm4688tsoasztfsbbkxbym4upmsq
+X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
-X-HE-Tag: 1797417458-301512
-X-HE-Meta: U2FsdGVkX1/MuxrSCXJ5f+qbEQ6ifYxo5g7q+dY2X0gMV2a76zImCyhPu7TGoy2MhfhGWOmQD9/1P/Wp/PCX61xdR3ghstifyQ/FX5Y4I/g+22MzND6E4K3MlsiCoVbKH93jnseosFVXLpzHFgJgma/Rkxg9F8L8QlZTnDh/J5EZh+Jket1MnynXdADyUY0VM75+5yUW8HcyprtQ7HHq6/YZafaPE/40wAJge0/XM+NbanPGhImTdvbKdqp6u+7xtJRtFTPx4vkU/BVLDn1bl+tdPyFTP+vn+AC5UWj3KYzPY8G48Jy++49zFzC4syyNjSJ053bDqOxHEVmoqnbfy2vHOb6YnIryF+A8aQ9l6z2vM9WG6SmAZznYgX68N9B7xh8am94Igh2xwJaXwxaNzWQWoXc4DztUwwr6LtVtT6sdHn/fw5kVw2lmvU/TsDo6xfAr695oyRuoPMyqlnuN3gAakGMFHNbsbWFoFIkjTI5+BYSKmJBhJDg6tphPLgIDjZ60kzNbXbuQzivOLdqKcg1DsY+JyAH+r+6A0iRR/QkoRwzkWYTXXuB+GSzmIjU+aAYGpM12hR7TuVCN/bfYobKk80/L5xh4tvDhkKUSufrK2HaPp64hRaGfliWLMK3eBGJZ9Y6YFzKgMwmAI8uOwFjh97RF12QCiSgYru6XlF9h4EGIlkBf/y0hW99b6F5ELKZY/kNJmSk2Fdw+D1zij/r3bFolUusq6ivfQIPvzsN4c7DSXaYY2/kyjL8MIS824tVa81YHWI7Hq5BQSWo8i/HEZY+qaL9f50i121MitHDwvZwCRb24AYlcYgYIEtdavGWArTySAXHdwRlU8od7AxjhfGLgcxX6gw53vo3wscSeVNe2ymOcfSMhPHa4vXqmHgKoJiQ1xTxxZ4UQ6kKB4019BNT+9dRy/GwBd4i7HhWNSjRyv6/UjdMHwfg1GjpqZMT5B2MjU7S+ri3S50M
- CYsNPjqa
- fNoBwodtGvzqoVP9qFww/rJVDIG+WkMHO/MRuqSi1J+JdS1dnHQyQvyF9bNQ/M9v88+aGB/WAv8HA0z5B3PitoHylF4vlQXvVG4Kd3A3TUoXeNuP84NQCuieFRMdWtsC2KGKmNLEkLwfUlHwsQpgjOsq6CsBx3RY24U3zYrBJkwHx1wWf1Lqxwmjn/Pwc2DbAlqbs6Tw/rGYgIklzIoKiVsQx/gjN3MgGoHJeRTmIFIMs7ktnafkWje/IKmKHnH7K6CVgkK8mga2/3PZ5tHG13x31+TBNxTJd60ZUGGodm1xhAEqft4Mhb/nMvAH/wRegEJ52LGA5OMTmpmzgFnxiugFe7Eok6S+7+XuAGuPJsk+7zwsF9qAvnn7U0VQFvqNHmL16zXgAXtqBrgKZ58TQMmLxwjm/7Z2LsdFi9Q52ivMzWKEuhoRxwd0vkn+MSZJ+un9MBI4qt7JnfbscQLMmXj1KmpHYr4PEHSnKCD4jYa6drniPv8ZxI9fqJkSfBTRmqSH0KvDaatEI9OeueKGJk9voKWUWaWi7yv4CGSnRL0KHIbz31A1ZQwgm85Hjl30HqQilgKR2A3jC5VRrTD5Lhq0vnLwcSBN+qqOU7SPzWAhZbPZr+pTZyn9YFS51HA6YFrICSfpaC7GRJdNlz7d2t4sh3J2kNiAbO+bvEwrMqCuU4Bmt1rtNyp3ou+uzI5fAsHyzfxhQe12fhArWUBmt4jLswaMgai6uDhZf0y7y5fQgWYRIPWvFlqDRh15gVi30wuJqpOKVZ2t0NY0gft6g7z1aI4uCa1uDu8GOiLVHstBcX48G4qr/3IPVOFdcFgb9092/
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1797418610-844800
+X-HE-Meta: U2FsdGVkX1+CRt5AfEqPlVQLvCpr8lA+99dpgq2qeF0GNSNJbc+sCG9d3ATAZBlVyKDiKnSpZJIDiowZYrw9GUbVxMdffa4tJa7fhSU2aNfB8W+mpPm7BwWuQZGcoXNCWF5QZ6h8ymTHD/WOhrwhBEZmbYPI5ugk3HhPT9ojZtLFUsKBfAp8hNEILEMfwzpe6etHFm9VyO7Q8avKv8yDnWWTFLuB/+rCXBbgwURAL8X443tsq4AMVapbkZV5YBpkl+LoI99bwHiljgw7svDE669t05/mamN//YdLqVCjpN2YbfppU3WO1gmOHet+zU3Pf3fKoLa2Pnmn1PHC1Px2sRR2qPCiB4eJxwQfjHnO85u0l9Ybp2kG7+lBKi81ScDBYrkVTlYrEWlKeae+ktVugMvFqXZkaZSQU0l1GVuQpfwywVN2t/gkdATuq7DTf3U7E/nvKKWfUn8DDT853QAm7BwUAdlxyb6WFoq5L7PbwDw2+O5HDzKoN7xSLhJjvhLWMDTaD3Z/deRbLWWTstoyYEo9yE6pYir97qa1OFSEfWYtPwqbdfw5igzyIyBDor1WJNB3hVqB8bvIsGebY5uhZUtfv8BSb3hVLGZwqNU7xUcVa0IgiAA0VtkWf8RcvsbMGwMEPtvkpP0dbsP3AjfDCA0vglyP/66iPom52bBHgaRVGj1eVOGQrhAb9U9UCPH6DHLPXXi1AtytS4l7mfJXdO7nr/XCciZGoufKdlXnnMj7SrLIif2jbwuzDVU5aOBIFAdiLU2NCMwBFfex6peLH1ZGIrwj19PFbpsFclSbCUYQz0sdUp4OH45mEUCmZJ+o+TJptTZ2NUtiEUlU8gNhyqZcrzDdpy4JPtf9K64Tmlh5XdEyAK5XXmqh4hDY8OtdJEvyDFdzd2MW2X+NrACc026FVJ/AhqAqnYcZomHet98EOns9CL+ivM2HsU6Y4QVrNeJHcPNY/SOQTYLBvqZ
+ MKBttfiD
+ vaRKjFF7HbkbmYfcQpvVPqQpqTo9M3s++15T1y673MVYvzgPHMarIRc31KFFsO2hznrTUESCPvJkbOVTrUPF4Nzqysc6NfHint6HSqt/x2mfG9UUmAl5zuLy2vVIpmAaV1LVpFuLMwTKpoMoZrTNRXGxibuJdkS2m/9myH44aT+iEjUsx+/4aWiblyDnZphwAOyKSa6XvgJnG8aIeRsFTQ3U2+vwGDlUfdoK9RFYavf0FKbnuJfuTzRmmhI2u0pVP/38mD5o3f575UtgW9CJ2XFH0vK2ry2jVHABy3hX9T1eMNfcD1r4dfoTGz+eLETPU7SA572T7Cwl15GDhRa6oO9zXRJGsjz/n5+wf9KmNyhFA6QIFyPFQ8C/GmE3QKRrUSo/So3mkNkvB+kTD6h/CfYqZ19RofzVHOyuGxBaTDal1vuIeoXeKbG+Ya/BtOR/CnTzbeoZqtsq8pCL2TLImKOFLfrPVdrQR8XHeVg6PP4Pya5RVWCv2cVgtpj1ews7lterdMxWes5JcHTs9ATasJ6OtZCxrt74AUqfRXyZ2zhcqRPuHx3lD6WiGJvuQdp2osoBLz+ogN7Lrd5g=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -110,73 +99,69 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] mm: root_h_cgroup fallback in hugetlb_cgroup_from_mm() bypasses
-  limits
+On Wed, Dec 16, 2026 at 05:45:48PM +0800, Wandun Chen wrote:
+> On Wed, Dec 16, 2026 at 10:06:46AM +0100, David Hildenbrand (Arm) wrote:
+> > Why do we care about these corner cases?
+>
+> My main concern here is latency for real-time workloads in RT kernels.
+
+Really :) Such a concern that you didn't mention it anywhere in the commit
+message or the original email at all?
+
+And in fact only mentioned... Mlocked undercounting in /proc/meminfo... which is
+something we allow _by design_ already?
+
+>
+> Without this patch, a folio that should have been mlocked can remain
+> on the evictable LRU and be migrated by compaction even with
+> compact_unevictable_allowed=0 (the default in RT kernels).
+
+This sounds scary until you realise that's _true of all large folios_. It's not
+like you're avoiding compaction in RT, it's just about the _timing_ of mlock
+here.
+
+>
+> When a high-priority task faults on a migration entry, it may have
+> to wait for migration to complete without priority inheritance,
+> resulting in latency spikes.
+
+It's one migration per folio, then never again, since remove_migration_pte() so
+it can't be picked again.
+
+So yeah I'm doubting this explanation.
+
+>
+> Alexander Krabler previously reported latency spikes of up to 1.1 ms
+> during compaction on PREEMPT_RT [1]. I came across this issue while
+> working on a fix for these migration stalls [2].
+
+OK and your evidence that it's caused by this is?...
+
+You are also neatly evading the question as to _your_ motivation here. This is
+starting to sound like a post-hoc explanation for AI slop and I'm annoyed I
+spent time on this.
+
+>
+> [1] https://lore.kernel.org/all/DU0PR01MB10385345F7153F334100981888259A@DU0PR01MB10385.eurprd01.prod.exchangelabs.com/
+> [2] https://lore.kernel.org/linux-mm/20261216041725.3378564-1-chenwandun1@gmail.com/
+
+The code is horrible, it looks like an LLM copy/pasted some stuff from other
+bits of the code which are getting open-coded here. Not upstreamable.
+
+And - in general - you _haven't_ answered David's question here. What ACTUAL
+WORKLOAD that you have encountered yourself does this impact?
+
+Or at least what THEORETICAL issue that MATTERS are you working around? (What
+you've already said above doesn't wash, sorry.)
+
+AFAIC this patch is unjustified atm and again I've spent far too much time on
+this already haven't I?
+
+Oh 2026, what have you done to my lovely kernel... (I need my holiday, and David
+said we all got one now so :P [0])
+
+[0]: https://lore.kernel.org/linux-mm/78c81b25-b867-4825-babe-329090390415@kernel.org/
+
 --
-
-commit 0e8b7876cefb8cc561d577cf657073e58370e6df
-Author: Hongfu Li <lihongfu@kylinos.cn>
-
-mm/hugetlb_cgroup: fall back to root when the mm has no owner
-
-This commit changes hugetlb_cgroup_from_mm() to return root_h_cgroup instead
-of NULL when mm->owner is NULL, and removes the resulting NULL check in
-__hugetlb_cgroup_charge_cgroup().
-
-> diff --git a/mm/hugetlb_cgroup.c b/mm/hugetlb_cgroup.c
-> index 67446ad417571..51a62f4c4f09b 100644
-> --- a/mm/hugetlb_cgroup.c
-> +++ b/mm/hugetlb_cgroup.c
-> @@ -292,7 +292,7 @@ static struct hugetlb_cgroup *hugetlb_cgroup_from_mm(=
-struct mm_struct *mm)
->  	if (mm)
->  		task =3D rcu_dereference(mm->owner);
->  #endif
-> -	return task ? hugetlb_cgroup_from_task(task) : NULL;
-> +	return task ? hugetlb_cgroup_from_task(task) : root_h_cgroup;
->  }
-> =20
->  static int __hugetlb_cgroup_charge_cgroup(int idx, unsigned long nr_page=
-s,
-> @@ -307,11 +307,6 @@ static int __hugetlb_cgroup_charge_cgroup(int idx, u=
-nsigned long nr_pages,
->  again:
->  	rcu_read_lock();
->  	h_cg =3D hugetlb_cgroup_from_mm(mm);
-> -	if (!h_cg) {
-> -		rcu_read_unlock();
-> -		ret =3D -ENOMEM;
-> -		goto done;
-> -	}
->  	if (!css_tryget(&h_cg->css)) {
->  		rcu_read_unlock();
->  		goto again;
-
-[Severity: High]
-Does falling back to root_h_cgroup allow an unprivileged process to bypass
-hugetlb cgroup limits?
-
-Commit 5e8c440eea2e ("mm/hugetlb_cgroup: charge faults to mm->owner")
-deliberately failed the charge when mm->owner is NULL because root_h_cgroup
-cannot have limits set (hugetlb_cgroup_write() rejects root with -EINVAL).
-
-A confined process can create a hugetlb memfd, fork a child that maps it
-with MAP_SHARED | MAP_NORESERVE, and hold the child's mm_users across
-process_vm_writev() while the child exits.  mm_update_next_owner() then
-clears mm->owner to NULL while the mm and VMA remain alive.
-
-Subsequent remote faults (pin_user_pages_remote() -> hugetlb_no_page() ->
-alloc_hugetlb_folio()) charge root_h_cgroup and populate the shared memfd
-page cache, letting the parent use those hugepages with zero charge to its
-cgroup and exhaust the global hugetlb pool.
-
-For the iommufd case described in the commit message, userspace can already
-transfer pages->source_mm across exec or fd handoff via
-IOMMU_IOAS_CHANGE_PROCESS instead of falling back to root_h_cgroup globally.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-b4-for-mem=
-fd-cgroup-v1-0-124d43ed4e63@kylinos.cn?part=3D3
+Cheers, Lorenzo
 
