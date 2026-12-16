@@ -1,99 +1,134 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 19A48606A32E
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 08:48:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id CBE4B606A322
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 08:55:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=JxufkxTf
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pSD43mKN
 Received: by kanga.kvack.org (Postfix)
-	id AB92F6B05BD; Wed, 16 Dec 2026 03:48:10 -0500 (EST)
+	id DD4EB6B00EF; Wed, 16 Dec 2026 03:55:20 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A907B6B05BE; Wed, 16 Dec 2026 03:48:10 -0500 (EST)
+	id D865E6B05B1; Wed, 16 Dec 2026 03:55:20 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 9A7286B05BF; Wed, 16 Dec 2026 03:48:10 -0500 (EST)
+	id C74926B05BD; Wed, 16 Dec 2026 03:55:20 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id ED0596B05BD
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 03:48:09 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 32D0C120871
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 08:48:09 +0000 (UTC)
-X-FDA: 85549219098.12.482E3C1
-Received: from va-1-111.ptr.blmpb.com (va-1-111.ptr.blmpb.com [209.127.230.111])
-	by imf25.hostedemail.com (Postfix) with ESMTP id 114EAA0011
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 08:48:06 +0000 (UTC)
-Authentication-Results: imf25.hostedemail.com;
-	dkim=pass header.d=bytedance.com header.s=2212171451 header.b=JxufkxTf;
-	spf=pass (imf25.hostedemail.com: domain of liuxiang.277@bytedance.com designates 209.127.230.111 as permitted sender) smtp.mailfrom=liuxiang.277@bytedance.com;
-	dmarc=pass (policy=quarantine) header.from=bytedance.com
+	by kanga.kvack.org (Postfix) with ESMTP id 60D466B00EF
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 03:55:20 -0500 (EST)
+Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 4BE3C120EF2
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 08:55:19 +0000 (UTC)
+X-FDA: 85549237158.10.5584B3E
+Received: from mail-qk2-f7.google.com (mail-qk2-f7.google.com [74.125.230.199])
+	by imf02.hostedemail.com (Postfix) with ESMTP id 6D6C080012
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 08:55:17 +0000 (UTC)
+Authentication-Results: imf02.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=pSD43mKN;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf02.hostedemail.com: domain of memxor@gmail.com designates 74.125.230.199 as permitted sender) smtp.mailfrom=memxor@gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797410887;
-	b=C5tJpQRs9hrD3FLwQb0As7+sj+JyyoD5Q+V+BGRMYOfBM9TpEi1EyIWat5I7bC/2PLBSHC
-	D+/MtrBaC57hjQToL5WQhl4v5ocsmhWOow0jf9CPKCEBaLxVaZhth7fCgnTwGTZdAmhfYY
-	2H5gcidxBXQUEzYQYg3EhtsX5dE9fuU=
+	t=1797411317;
+	b=8HUqr/MkNb+klXzVKakjFhzkWP/rIxxaMPFesKuH0qXUS9mJfLQSWEf56Gyx/gpcoE/gJw
+	TCP+twcg7o0pP3hkDfYJJt2hS8UxFzVzLs0ZWqktACYzbdpOHpfGV4akDQy+BbQQSiYUCc
+	sjZwqI6h9j/slPiNPcM/+u/yv7GF+hc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797410887;
+	s=arc-20220608; t=1797411317;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=n+efR/sBtOXmbtS60KWgQrXdLLkZyZTxqSVk6C67MGI=;
-	b=ilpbssjJQX0blQsInvXPOaYUzYUnff34DYaAYFxe6ZbXDylpi2FpAxRDXHnEqXut2T0rFW
-	W5YjJDAT8B07/isilHNJzmsGq+cKLEoSlfkinNgI4QhVXorf7N1j/CVDoHZkJ7meSGsu9H
-	kH0/HhC9/U1z2Y5ApRCUQwzty24ZFDQ=
+	bh=T1Z46j7rgjf3Vbrckws7oL4mmccH02MJ83ovEZbzlA8=;
+	b=4E49VMY+ChJm6z5kf9YPq66dHZYOpPrxoEguMGx73pvDHEHxoXVCQ+yKSHxXypw02u60Cw
+	vgURRDRycNWXEfCydhxgFF9jai70BwaEBjEztgvRoqB+DHxxyzmc1hdG1HYD2VIk5ZtbkZ
+	2LpijUMgCQk6ZL/yNZevHiRlUOnmY5M=
 ARC-Authentication-Results: i=1;
-	imf25.hostedemail.com;
-	dkim=pass header.d=bytedance.com header.s=2212171451 header.b=JxufkxTf;
-	spf=pass (imf25.hostedemail.com: domain of liuxiang.277@bytedance.com designates 209.127.230.111 as permitted sender) smtp.mailfrom=liuxiang.277@bytedance.com;
-	dmarc=pass (policy=quarantine) header.from=bytedance.com
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1797410881; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=n+efR/sBtOXmbtS60KWgQrXdLLkZyZTxqSVk6C67MGI=;
- b=JxufkxTfKk6nFJkR/y/2jlbzULrNj7z2G42sYt4ZYg6eonqPyC4LWPTq7ehZbqclOj/Nj9
- 5Qc7eySe+eqSfwl3BPe+3feULMtxz1fFnMwhECusFcjaXkS6CJomjqTx0trGcZva8A+FXB
- /xV6y4hGoo+GJbHCgEH5cAxIMlkwYzUHFahNJn+XimHuXyR22UuPy+fGdL7TBRzLb9c4fp
- UQlUTkbTiLjxyLVldXOq54miGvsBHtcSHSJh4M+u9aaATZ8XkvMKSkU9TZsEp4u7Z7jYP2
- a31zMJ5xksu/juQaOUvFJCqYgM/TokTRWFxwExdn8T15wvHkt4kQz0jOV5iK/w==
-Content-Type: text/plain; charset=UTF-8
-From: "Xiang Liu" <liuxiang.277@bytedance.com>
-Subject: [PATCH v3 2/2] mm/mglru: cap priority in lruvec_is_reclaimable()
-Date: Wed, 16 Dec 2026 16:47:13 +0800
-X-Original-From: Xiang Liu <liuxiang.277@bytedance.com>
-Content-Transfer-Encoding: 7bit
-X-Mailer: git-send-email 2.20.1
-X-Lms-Return-Path: <lba+26b22503f+d416a9+kvack.org+liuxiang.277@bytedance.com>
-To: "Andrew Morton" <akpm@linux-foundation.org>, 
-	"Kairui Song" <kasong@tencent.com>, "Barry Song" <baohua@kernel.org>, 
-	"Bo Zhang" <zhangbo56@xiaomi.com>
-Cc: "Johannes Weiner" <hannes@cmpxchg.org>, 
-	"Michal Hocko" <mhocko@kernel.org>, "Qi Zheng" <qi.zheng@linux.dev>, 
-	"Shakeel Butt" <shakeel.butt@linux.dev>, 
-	"Axel Rasmussen" <axelrasmussen@google.com>, 
-	"Yuanchu Xie" <yuanchu@google.com>, "Wei Xu" <weixugc@google.com>, 
-	"Baoquan He" <baoquan.he@linux.dev>, 
-	"Baolin Wang" <baolin.wang@linux.alibaba.com>, 
-	"Yu Zhao" <yuzhao@google.com>, "wang lian" <lianux.mm@gmail.com>, 
-	<linux-mm@kvack.org>, <linux-kernel@vger.kernel.org>, 
-	"Sashiko" <sashiko-bot@kernel.org>
-Message-Id: <20261216084713.3037720-3-liuxiang.277@bytedance.com>
+	imf02.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=pSD43mKN;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf02.hostedemail.com: domain of memxor@gmail.com designates 74.125.230.199 as permitted sender) smtp.mailfrom=memxor@gmail.com
+Received: by mail-qk2-f7.google.com with SMTP id af79cd13be357-945f95a738bso89179185a.0
+        for <linux-mm@kvack.org>; Wed, 16 Dec 2026 00:55:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797411316; x=1798016116; darn=kvack.org;
+        h=in-reply-to:references:cc:to:from:subject:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=T1Z46j7rgjf3Vbrckws7oL4mmccH02MJ83ovEZbzlA8=;
+        b=pSD43mKNkM5MsVeOUphhCsmnUEMi4md1LZpPXnMKDGfrdvyVzGo39jB5sqRiG4qYJM
+         rjIg6A0qjfhUOMpM7vY1s15AUbg0o/nPfdCshruqjDw1pd4Jg58ifIB272FpJPshyLEV
+         P4vUoTdAngJ0PVdTD5hLaY78p4KKj5gRYu+tPZXncPi0irM7FT0fRv6qqpzBao4i0SdT
+         RRRz6uHhDB+rOdxLtcqvxyHibkgFxbEZxU6B+djxiOfe2/P2+VdejbIWYtJ3s+IdImHY
+         k+2OqE7WMjQlViEaqy0aknp/mVlnJR75EZWJ9pymM3YwXq1Vb2PXPt5dsVTglmPRa6j/
+         NQFg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797411316; x=1798016116;
+        h=in-reply-to:references:cc:to:from:subject:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=T1Z46j7rgjf3Vbrckws7oL4mmccH02MJ83ovEZbzlA8=;
+        b=2mHujPPFkdvd6KTHX45myzrcgugU37B7LXcScrwYAnH1VEE2jTA4SH/IolyFeATVjt
+         MwCIRW0jqa+Fu8Yh54pDTOgWJYsBtzMAh6g8Z/8Z7d+JzzBvD2/+JAiF9Esl9LPivFf1
+         wRWb/ToJ9tWatuIlBGkoRjV3jqmJCbVtMQvt1ziXtXmzpNklpTys8gnU1vinbspAty2/
+         41rwNleNMSX00CqvuysxTZS3rO5/W41+SY/Bt9yvwvEuX1G4l3bUIPddNXdokbh3NbMi
+         nfUeKhZBRXfstPHxDzFSpHG3pxK6I5O8b/hhfbsfg+Fh8r8ceAFJZateGCk4AYwH8Ca6
+         l8KQ==
+X-Forwarded-Encrypted: i=1; AL+hErF4nIc0eKDdf36o8anCCKDQlXw16IkqYIUMV0e+L7z4v9/pXcfT2NmftITf9OHMwGs54EOOwxBsMg==@kvack.org
+X-Gm-Message-State: AB4q+uGSgD1ntWp47VvL+Hbsq29p+vEKgNg4SjPr+uV8QDztx0Nu9uUh
+	jjnRKw+kPL4giP3iJ7/jH2uHLlfsU/jxXO7GEYXCihLjfyErLeb39XTL
+X-Gm-Gg: AZFdTZfp9z/zKIfoaj87FK5AF4Vcy9A3uOiTwFvGrsZfDaN/FkYVUE4Codi4OzYWTzp
+	GoV4w+nhmj+tMIlpj50znBzKimWVNKE2dfQuDFao08MMHKH2eRWvPEqOj90xoAe96iJPsO/F38e
+	doJxrxb/mluocLXx1VUSrFyzXgx30EdEl5iXogzDhSGqorQVJF4mgKUe5JkwCWrTUDJexd4JzlS
+	p9cn1awX0rD0lHBK8OqDVu84L8ilGl009Pi0ZaLzYV3w8UEL+22Pvh4D5qOQdus8MW7jpPVQihC
+	VbqhbOe4TI529AZBnILG5alI79N4hOczaU6icpGkHcxB0PWCqvxBUMablpm6PpNeTllc/CRhbLf
+	3Lp16STDgEkGS1EYRxzuttFtYnZWwRT0E1ZArdV+ISKUCng4joObEB42xxfh1T5cH+1fVXmYCU1
+	+lbbZ0ojUYHYkIfZDZ4dFH6aVxLLFjfZMDuLVAzw4HUpD1wCkaD2Km9V+X7NmmXAFRQagbY4aMb
+	K0BEFD17t9Ywt3Wzs4bb7EyTD88th1ByrD+lz/CJOlnuR+TTGTYBhExotjZ7g/2UbdizzVD3H6g
+	+pdijlJiGe94QTwC1prIKgBUYOG9L9WlS7wUvujuP3boTkrwnETb875H8BYtwT0iuYKX2HBzA4V
+	28hKEhvwGYlElSMCyaREwgEQmQqb+Ov8q2oKQU8qZNuX9Jtq28YGEsJBNCyRF854lXpUd9ctRMX
+	DzJws=
+X-Received: by 2002:a05:620a:414d:b0:94a:96e:82b with SMTP id af79cd13be357-94d485ae24fmr364563385a.51.1797411316400;
+        Wed, 16 Dec 2026 00:55:16 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:73::])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d82361c3csm88263285a.39.2026.12.16.00.55.14
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 00:55:15 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
-In-Reply-To: <20261216084713.3037720-1-liuxiang.277@bytedance.com>
-References: <20261216084713.3037720-1-liuxiang.277@bytedance.com>
-X-Stat-Signature: xpkqc6h5i5uf4hgricwmamt3cwagua9u
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 16 Dec 2026 09:55:14 +0100
+Message-Id: <DNM14UH7JKGE.1887S3BQ503S2@gmail.com>
+Subject: Re: [PATCH 12/13] bpf: Add the css_proc iterator and drop
+ CSS_TASK_ITER_PROCS from css_task
+From: "Kumar Kartikeya Dwivedi" <memxor@gmail.com>
+To: "Tejun Heo" <tj@kernel.org>, "Johannes Weiner" <hannes@cmpxchg.org>,
+ =?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>
+Cc: <cgroups@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ <linux-mm@kvack.org>, <bpf@vger.kernel.org>,
+ <linux-fsdevel@vger.kernel.org>, "Oleg Nesterov" <oleg@redhat.com>, "Zhan
+ Xusheng" <zhanxusheng@xiaomi.com>, "Zhan Xusheng"
+ <zhanxusheng1024@gmail.com>, "Alexei Starovoitov" <ast@kernel.org>, "Daniel
+ Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>,
+ "Eduard Zingerman" <eddyz87@gmail.com>, "Chuyi Zhou"
+ <zhouchuyi@bytedance.com>
+X-Mailer: aerc 0.22.0
+References: <20261215205342.1042564-1-tj@kernel.org>
+ <20261215205342.1042564-13-tj@kernel.org>
+In-Reply-To: <20261215205342.1042564-13-tj@kernel.org>
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Rspamd-Queue-Id: 114EAA0011
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797410886-187257
-X-HE-Meta: U2FsdGVkX18cTHT1+RKydG59t62iJYYIitcn9c8bKEnowYbnGteB/T3Y0UMiLW8r6rEn0e1Hi6pmM4h8h3RAlosw+3hb6w2ICCEzux7UdDEXIrMsp2dDofzhwMs87y0wxX1RviEAbSZv3YDHVw4aUAAxDR8l35VXulg7HTA776xs3N8mGOw55FnVTpWSHfkGR08G26Lm/nq2NYzoPv5/QDsEuCdYvvdUAM6Tqa/xVwTBbnG/u0wjfGG45ijJBLiNUssztrDfYjWm2q3GzucKPkdbh4h/7RsCRq/GQPjuALZJp+g8/ar1LFpKTBhXr6NNXgq3MWup/UM2NV/PhhaMmYt99vVeFAKRPiXXIj21GLis7h4x0CIKdQJZUIkDUes/ZFqavJKx7KQV/IG+HmWwXxeX0r+AGhHdwiAa0nt2SAUF37wVP1cLpfPRllxhka1ozK0YEutpwSu4a/ZmvSTbprQw7g+cX+SLbFULrGTXlA+JMYSYkKUEAoHwXLiZiMjod2Hg+vGeJjC2NXolGUWM1tvW8SMMCjyVKXl0LvabffChxsbMOD7PoNJU1Y2GiIoGaSJ3Gp0R+bC4fOeyJtkwPmcIv/z9kfeEqdsBmaIY4q6tgcmtrrxzANSlZ7BOyiI6o6z5TFq89RZFNO19/e1CKUmFCDnkvldTC8n2d3twg2gSjksr8zMpp4OiGXs+QPMtqeolKSRRAlbzVKHUqMEknamkjBnd/yyZfR3X6faFDOb6wzE7hupuMpXjQojocV1hfE8rtBHU8JCjyrFWnG6FRQWeAhwmADJgduWNT3u1KTk+DTDgfJ6FOGRRHid7Vs+H1PiWBxU/Nlh/3daBb5ULZNCUzDclOfCxxf4+gGhMp92lgWoiAzyddRXmc0hG9TYvoLO7iOv92SYleETyHBRMVI+PODfyYKSzSEH/AZrlumv4ARAw21nty44weT4SXuIGdPQNBT+wY6Qf6dRUrp0
- XbGHRCMX
- V3sOXLOdshubXWtqbOm9Oz+pU3+2BshrkcpR6WQfpISidYMonMoTpAWJEZGPLgBt9+Zqv4pUAV5DNvHrCNfJk05C3P9G8fJdZYTiCOju8U5b09MtwlDEuAUDCX1FrbRShXFQpTPtO3/E7jQ8Ml62y3jZnddamVzhBgBfYUEhU/wUjVUE2da4SJPyigLsB291aftB1qYH/B8nWsMi8QRg+AKkQhAxo7/Qvmg2rkBpQSOg0a1Yu6lobhnRdVjqtd9uTKYkvlecoRtCpn48JhJb/a4fNC/GaVlUydTna6kdSCAsniGPa0nNFShDr6drhJ+IeRLaj7s+VQ4bRDpx26xMqhmB5ojy2NQxxQ6cwrc37JPHA6qTtELpdne4AulY/zMOTrpyRENFfmyExSn09gWhHrMRkLmG3OXYoHss+QBip6sHqr/SLThS7tbSDlIKbawkPNiaqSXysXV48B13NdehFWd2B9yk4eeSHl7oiEBfX2EnnuDHkCqEoQi3Ak2gkZm+qZ/esWzAeSL/EE97A6lMjKEDi+qHPXecXE+j3DjC3eYi61lGJxjyN2plfUNKlp181VPKRS+LKJK8pcRclXurF1UL54hDqNzmWy9Lfzn4BRunNyOabKib3LdnzSbK07gSZTBBxn/TXAl7rXmevKQTrNddQF0LOGXYqZOZHj9ppzS20HSXWxTGjN7ESFb+y4hMQIDM2
+X-Rspamd-Queue-Id: 6D6C080012
+X-Stat-Signature: oeh83noi6a7uxg4q1oz4h3onk5h7irtg
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1797411317-560399
+X-HE-Meta: U2FsdGVkX1+oS42I3sxetVO3Pa0fybCaNeQy5L3r6SkdEDBFv3vsjz+Hwagy67GvoG9MkIrJk2rdDHqR0HguGhm+XMrI3eOEBDqes34Iar3jR9QJB6ZmZv9Vay7eR4AwXkCioQkNs57X4TEPNueGeUyY2PuTNdgFu8Tq0nGRVoaomcfEqD/KN6gKp/e7jYstKvR2ryeGAiKzKrkQS4zKvEHXZ2rbFIpDzacVnfTtYmLUyO3bVueLUKQJpELth7YZTfM2jYjnJoiiXAfD7+/7W9fHl05QUTf+zPxBAHgzhwrkoBepOXJmDlmtvUz9DEXRqcUtM3o+aoT/w4QN6g+GwFgWvEGrqvD7EfhY7hExM9KXUZwvRX98jtFHl1vuEFvgGojMCdQZSVWU2uHF2f2nZswNm5nkKIBWu4m8eQsXZ0tXsHV9ZdfxJUKmWk/YPSDykfOo9CdR9MMlIL3SJu+cgwQe9ktrDeVsegmaFPQmq5N1RfaZydm1DalbX+y84yyL3r2JdZb5i1s1ZwtCKKCvBHjVo3ZM80AgdXUHBj6Ocr1VtQ4zFLL20F/D08EaAFixkGjCTu82bCfsOfPfz7uJdbaNxpi4HoiA4g8oeLdohBTMRXfL2PXbKapaFZEnI9ZT+61KA1JrehVtPewHPaWJr0/R+0STmoMQH3CjCihjafk1/mpMnJfC/03NVjLrHlHQQjA5eedtuHtEtH2q68kssAUH3tyOg0/Y1k92c6mFElqrz2SuG+KqEhva6Dx7EN+nA3vSH9jh9IYeLfe97CjkiGP1XWb9lP1635jUoO0+7UOJxKCT+n6z0wy0awkVlz89YNaYMUVpo+llL/cG4lM4fD80TQbTyDXZ4KtQhdgmvg1aXY056JEl5pQXD3duwOqf/0wNhKqBjacujIXbaMuXslLHgUWyBNYFbxUDvUtMvsJcQFseQ2YVXkrq/ecBc3yh8Eg7F+PmDBWg6RLZFLC
+ 57+QR1AM
+ j245C5io7HPOpMbunCff03uq1+Rft/npB/hsUtpUN5idosFHiSbCGHAlq3XBDkF68tx4LT3ShIO+qc7JN8Crt5TVWwvlz/7/o8QqyBE6BBV5KqacRWz8lJjFKnXb1xhUHEmk2Dlc7gBP5qgmPyXRn2or3NIHA0HnpTNsGwWtLwW4mKQJoZMUAwJl2kA8P47BPoo+7Crmuqf9PL/kYX8o5xvrwnGGnHH7AvkGbZ79g8ule3fJtIyIVOxf7orSsWLkDgvlN4wY8Serc+guI0uuq6qsqkEKG5c7k8sqzCDhBzsB0aaaPBH6qqhrGizrnn7BGMhLTTpcCeuqJd78L3CK0cy7USSZ3UJtyzICttwRRHqZdUDyuUqhH+7e5MFn8PoXg+tEJqneqOC9lmNx1FQ2FAmE9X+a17IsorN0WCNVW4nxXCbYo+qB0Rc4FReFy1XyxTvVTWsWgji+UxYNkgipp2cFvTWBGBnl6iFpYFBZiwnOsJgcuQ4LJVe7XnuZdpfTEr3cbRgGqdNmqmH7KhR+mR+NCQiEiAR8s6z2rFBgTLumm2LTSYs/ZhJPJ+F6I3zm2r6Ng4AuNQHcxfGxEhhtHNc1oyD2JQ8z08U1kfN/glws5FcQkF8zoSInaODBn0JQSp5UEwoDxkAFA7m7j0xOCkmudcYHmPVe28ZITLnHeOJQvhXRDf1JOBq3PVdzWiTKXaKiXRCZFleCJF/CKsEBZohDox1ooLv3Gufgmnc/ifOVl0WD+JRHf7ZIvPM93qucoL0b8HhX9znYFuBm8H+QPHKSlSnmUaWRcwx5NXUAuimJMOjOSfTNIMg+lV0ezaprXk532urTWIS1E3asuHaCvA7if6SEBCPngOUJW3jPziekECKAc/I9E4/OCfXb8mtlq/D4z4U5fyA/r4X0SfYq2hU29PDnshf4VuwYK
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -102,146 +137,95 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-lruvec_is_reclaimable() currently evaluates lruvec_is_sizable() using
-total >> sc->priority.  On the first pass, sc->priority is DEF_PRIORITY
-(12), which requires a single memcg to hold at least 4,096 evictable
-pages (16 MiB with 4 KiB pages) to be considered sizable.  Although
-commit 30d77b7eef01 ("mm/mglru: fix ineffective protection calculation")
-added set_initial_priority(pgdat, sc) to lru_gen_age_node() to lower
-sc->priority on the first pass, balance_pgdat() calls kswapd_age_node()
-before kswapd_shrink_node() initializes sc->nr_to_reclaim, so
-sc->nr_to_reclaim is still 0 (< MIN_LRU_BATCH) and
-set_initial_priority() returns early as a no-op on pass 1.
+On Tue Dec 15, 2026 at 9:53 PM CET, Tejun Heo wrote:
+> A walk of a css's tasks with CSS_TASK_ITER_PROCS returns the thread group
+> leaders in it, and that is how cgroup.procs and the memcg OOM killer list=
+ed
+> processes. It is wrong for a process which is migrated while its leader i=
+s
+> exiting. The leader is left behind, so the process is found in the old
+> cgroup and not where its threads run.
+>
+> cgroup now tracks which css_set a process belongs to through its
+> signal_struct, and the kernel users walk processes with css_proc_iter.
+> CSS_TASK_ITER_PROCS is going away, and the following patch removes it. Th=
+e
+> css_task BPF iterator takes the flag, has the same problem, and is its la=
+st
+> user. Keeping it would also mean keeping css_set->dying_tasks, which hold=
+s
+> exited tasks only so that a walk can find a dead leader with live threads=
+.
+>
+> Add the css_proc open-coded iterator on top of css_proc_iter. It yields t=
+he
+> signal_struct of each process, as the leader may be gone, and
+> bpf_task_from_signal() returns the leader of one if it is still there. Th=
+e
+> iterator takes css_set_lock like css_task does and is allowed in the same
+> program types.
+>
+> The css_task iterator no longer takes any flags. bpf_for_each() ignores a
+> failing constructor, so a loop which passes CSS_TASK_ITER_PROCS would
+> silently run zero times if the flag were only rejected at run time. Have =
+the
+> verifier reject it so that such a program fails to load with a message wh=
+ich
+> points to css_proc. The selftests are the only users in the tree and are
+> converted.
+>
+> v2: Mark the flags precise so that state pruning can't skip the check.
+>
+> Signed-off-by: Tejun Heo <tj@kernel.org>
+> Tested-by: Zhan Xusheng <zhanxusheng@xiaomi.com>
+> Cc: Oleg Nesterov <oleg@redhat.com>
+> Cc: Alexei Starovoitov <ast@kernel.org>
+> Cc: Daniel Borkmann <daniel@iogearbox.net>
+> Cc: Andrii Nakryiko <andrii@kernel.org>
+> Cc: Eduard Zingerman <eddyz87@gmail.com>
+> Cc: Kumar Kartikeya Dwivedi <memxor@gmail.com>
+> Cc: Chuyi Zhou <zhouchuyi@bytedance.com>
+> ---
+> [...]
+>
+>  	return func_id =3D=3D special_kfunc_list[KF_bpf_obj_new] ||
+> @@ -14884,19 +14895,38 @@ static int process_kf_arg_ptr_to_rbtree_node(st=
+ruct bpf_verifier_env *env,
+>   * Any sleepable progs are also safe since bpf_check_attach_target() enf=
+orce
+>   * them can only be attached to some specific hook points.
+>   */
+> -static bool check_css_task_iter_allowlist(struct bpf_verifier_env *env)
+> +static int check_css_task_iter_allowlist(struct bpf_verifier_env *env,
+> +					 struct bpf_call_arg_meta *meta)
+>  {
+>  	enum bpf_prog_type prog_type =3D resolve_prog_type(env->prog);
+> +	bool is_task =3D is_bpf_iter_css_task_new_kfunc(meta);
+> +	int err;
+> +
+> +	/* bpf_for_each() ignores a failing constructor, deny the flags here */
+> +	if (is_task) {
+> +		if (!tnum_equals_const(cur_regs(env)[BPF_REG_3].var_off, 0)) {
+> +			verbose(env, "css_task_iter no longer supports CSS_TASK_ITER_PROCS an=
+d CSS_TASK_ITER_THREADED, use css_proc_iter\n");
+> +			return -EINVAL;
+> +		}
 
-While per-memcg (total >> sc->priority) works progressively in
-shrink_one() -- skipping small memcgs first and scanning them later as
-balance_pgdat() lowers sc->priority -- reusing it at DEF_PRIORITY in
-lru_gen_age_node() turns it into an irreversible first-pass OOM gate.
-On a system with many small memcgs (for example, 100 memcgs each
-holding fewer than 16 MiB of expired cold page cache), every memcg
-fails lruvec_is_sizable() on the first pass and kswapd triggers a
-premature OOM even though hundreds of megabytes of expired cache are
-available to reclaim.
+I think here additionally, need to check that R3 is a scalar, otherwise
+mark_chain_precision() will hit WARNING.
 
-Pass an explicit priority parameter to lruvec_is_sizable(), and cap it
-in lruvec_is_reclaimable() at DEF_PRIORITY / 2 (6, matching the lower
-bound of set_initial_priority()).  Also drop the now-redundant
-set_initial_priority() call from lru_gen_age_node() -- since
-set_initial_priority() clamps sc->priority to
-[DEF_PRIORITY / 2, DEF_PRIORITY], capping at DEF_PRIORITY / 2 makes it
-unnecessary on every pass, and lru_gen_shrink_node() still calls it
-before shrinking.
+Instead of tnum_equals_const(), we can do:
+if (!bpf_register_is_null(&cur_regs(env)[BPF_REG_3])) {
 
-This provides three benefits while preserving the existing loose
-min_ttl semantics:
+After fixing that, you can add:
 
-- For sc->priority in [DEF_PRIORITY / 2, DEF_PRIORITY], each memcg only
-  needs at least 64 evictable pages (256 KiB) to defer OOM, avoiding
-  premature OOM across many small memcgs without being affected by
-  set_initial_priority().
-- Empty memcgs (whose timestamps are never aged) and tiny idle system
-  cgroups (< 256 KiB) still evaluate to 0 and cannot aggregate to
-  suppress min_ttl OOM while shrink_one() does not enforce per-memcg
-  min_ttl.
-- Below DEF_PRIORITY / 2, it continues to track balance_pgdat()'s
-  priority decay down to sc->priority == 1, where 1-page residual
-  memcgs still evaluate to 1 >> 1 == 0 and cannot permanently suppress
-  OOM.
+Acked-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 
-Verified in a 512 MiB QEMU VM with MGLRU enabled:
-- Many small memcgs (72 prefilled + up to 176 total memcgs, <= 4 MiB
-  clean ext4 file cache each, min_ttl_ms=1000): baseline OOM-killed the
-  reader at group 110 (oom_kill=1), while patched completed all 176
-  groups and reclaimed 62,150 pages via kswapd (oom_kill=0).
-- Protected memcg (one memcg holding 160 MiB of expired file cache below
-  memory.min=220M, alongside an unprotected young pressure memcg,
-  min_ttl_ms=20000): kswapd OOM-killed the unprotected memcg while
-  keeping the 160 MiB protected cache completely intact.
-- 70 x 1-page expired memcgs (70 expired memcgs holding 1 file page
-  each -- 70 pages total >= MIN_LRU_BATCH, each below the 64-page
-  per-memcg floor -- alongside a young pressure memcg allocating anon
-  memory, min_ttl_ms=10000): kswapd still triggered OOM on the young
-  pressure memcg, confirming 1-page and sub-256 KiB expired memcgs
-  cannot aggregate to suppress min_ttl OOM.
-- Empty/tiny expired memcgs (20 expired memcgs totaling 11 file pages,
-  or 20 empty expired memcgs, alongside a young pressure memcg,
-  min_ttl_ms=10000): kswapd triggered OOM as expected.
-
-Fixes: 7348cc91821b ("mm: multi-gen LRU: remove aging fairness safeguard")
-Reported-by: Barry Song <baohua@kernel.org>
-Closes: https://patch.msgid.link/20261114200803.23129-13-baohua@kernel.org
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-bb7f3c07-5870-4b5b-b75a-4316b8d441a0
-Suggested-by: Barry Song <baohua@kernel.org>
-Link: https://lore.kernel.org/linux-mm/20261203160122.1562883-1-liuxiang.277@bytedance.com/
-Acked-by: Barry Song <baohua@kernel.org>
-Signed-off-by: Xiang Liu <liuxiang.277@bytedance.com>
----
- mm/vmscan.c | 18 ++++++++++--------
- 1 file changed, 10 insertions(+), 8 deletions(-)
-
-diff --git a/mm/vmscan.c b/mm/vmscan.c
-index fc8153cadeec..9be6e506c872 100644
---- a/mm/vmscan.c
-+++ b/mm/vmscan.c
-@@ -4512,7 +4512,7 @@ static void lruvec_evictable_size(struct lruvec *lruvec, struct scan_control *sc
- }
- 
- static bool lruvec_is_sizable(struct lruvec *lruvec, struct scan_control *sc,
--		int max_zone)
-+		int max_zone, int priority)
- {
- 	unsigned long total, sizes[ANON_AND_FILE];
- 	int swappiness = get_swappiness(lruvec, sc);
-@@ -4521,13 +4521,13 @@ static bool lruvec_is_sizable(struct lruvec *lruvec, struct scan_control *sc,
- 	total = sizes[LRU_GEN_ANON] + sizes[LRU_GEN_FILE];
- 
- 	/* whether the size is big enough to be helpful */
--	return total >> sc->priority;
-+	return total >> priority;
- }
- 
- static bool lruvec_is_reclaimable(struct lruvec *lruvec, struct scan_control *sc,
- 				  unsigned long min_ttl)
- {
--	int gen;
-+	int gen, priority;
- 	unsigned long birth;
- 	int swappiness = get_swappiness(lruvec, sc);
- 	struct mem_cgroup *memcg = lruvec_memcg(lruvec);
-@@ -4536,8 +4536,12 @@ static bool lruvec_is_reclaimable(struct lruvec *lruvec, struct scan_control *sc
- 	if (mem_cgroup_below_min(NULL, memcg))
- 		return false;
- 
--	/* counting all zones to avoid premature OOM */
--	if (!lruvec_is_sizable(lruvec, sc, MAX_NR_ZONES))
-+	/*
-+	 * Count all zones and cap the priority to avoid premature OOM
-+	 * when small memcgs have a zero scan budget at high priorities.
-+	 */
-+	priority = min(sc->priority, DEF_PRIORITY / 2);
-+	if (!lruvec_is_sizable(lruvec, sc, MAX_NR_ZONES, priority))
- 		return false;
- 
- 	gen = lru_gen_from_seq(evictable_min_seq(min_seq, swappiness));
-@@ -4564,8 +4568,6 @@ static void lru_gen_age_node(struct pglist_data *pgdat, struct scan_control *sc)
- 	if (!sc->may_writepage || !sc->may_unmap)
- 		return;
- 
--	set_initial_priority(pgdat, sc);
--
- 	memcg = mem_cgroup_iter(NULL, NULL, NULL);
- 	do {
- 		struct lruvec *lruvec = mem_cgroup_lruvec(memcg, pgdat);
-@@ -5676,7 +5678,7 @@ static int shrink_one(struct lruvec *lruvec, struct scan_control *sc)
- 	if (need_rotate)
- 		return MEMCG_LRU_YOUNG;
- 
--	if (lruvec_is_sizable(lruvec, sc, sc->reclaim_idx + 1))
-+	if (lruvec_is_sizable(lruvec, sc, sc->reclaim_idx + 1, sc->priority))
- 		return 0;
- 
- 	/* one retry if too small */
--- 
-2.20.1
+> +		/* the check relied on the value, keep pruning from losing it */
+> +		err =3D mark_chain_precision(env, BPF_REG_3);
+> +		if (err)
+> +			return err;
+> +	}
+>
+> [...]
 
