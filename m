@@ -1,109 +1,112 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 20D54606A321
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 21:58:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 97F59606A321
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 21:58:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mqY6K887
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hb6eBxPm
 Received: by kanga.kvack.org (Postfix)
-	id 41DF86B05BA; Wed, 16 Dec 2026 16:58:09 -0500 (EST)
+	id 7554A6B05BC; Wed, 16 Dec 2026 16:58:44 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 3CD8E6B05BB; Wed, 16 Dec 2026 16:58:09 -0500 (EST)
+	id 72A846B05BD; Wed, 16 Dec 2026 16:58:44 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 2BCB96B05BC; Wed, 16 Dec 2026 16:58:09 -0500 (EST)
+	id 61A1E6B05BE; Wed, 16 Dec 2026 16:58:44 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 02CF66B05BA
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 16:58:08 -0500 (EST)
-Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 5B16C12010F
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 21:58:08 +0000 (UTC)
-X-FDA: 85551209856.10.493B4FE
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf01.hostedemail.com (Postfix) with ESMTP id C136E40007
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 21:58:06 +0000 (UTC)
-Authentication-Results: imf01.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=mqY6K887;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf01.hostedemail.com: domain of dakr@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=dakr@kernel.org
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 30A0F6B05BC
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 16:58:44 -0500 (EST)
+Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id BBA5EA0111
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 21:58:43 +0000 (UTC)
+X-FDA: 85551211326.25.29AD809
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+	by imf04.hostedemail.com (Postfix) with ESMTP id 1066A4000A
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 21:58:40 +0000 (UTC)
+Authentication-Results: imf04.hostedemail.com;
+	dkim=pass header.d=intel.com header.s=Intel header.b=hb6eBxPm;
+	dmarc=pass (policy=none) header.from=intel.com;
+	spf=pass (imf04.hostedemail.com: domain of stuart.summers@intel.com designates 192.198.163.18 as permitted sender) smtp.mailfrom=stuart.summers@intel.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797458286;
-	b=sISGivgOhbo44DIutiGcx6R7xrHqDjZFxQIdTY34s2VFm665dGGu7WGKrHxydEfeNhj+0r
-	fpy8zsIPtIrPLYaQ/4FLY1Uqd5uX7JfXt/YrbJzkeVF1njcbQCkFSnygG6vmdn/kp/zxSA
-	LgfgYrYgr3vcYxGRp7kEQbwJFfnAL0Y=
+	t=1797458321;
+	b=tlV0CQNxApwQFz0ZBMPrQ3GV+C0CUqRAq5pEyb5I64BRo9raLVGCCOmnVwfyeA/HHCl1JU
+	q3L/0RPW+MxuC4GYnRSEQ49rTLhT+rKzL0jUEv1j4JXlUmG97USZ1W9pW6l0ef8FH5QxY7
+	xuv5t9vJoOT/1cl9VQIgPT6ELcOlzSs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797458286;
+	s=arc-20220608; t=1797458321;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=G6ML7KReew4GNj3qds+d+nBAGoaFNFrilWm7TA+bFTo=;
-	b=jCkLZnAKgDhfMZiMLgNeBO5zI2zyu84EHeofQC5M3ZG+Rl4KU06GXakQI5mmk6I+QGuzIL
-	ajWig1uqIyyyd8I7Gs7/wevWJjuN9lu6/FhPqNEsXojMItTA69/DMsmfk+NyVvWEH+UPSg
-	t6lvNqCFcFMyN0Tbj8fb2cMJJo/52xA=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=Ovc9TE1RlKvItlI8jxN0Sr2itQEt2Bq61zE2ZTrhdqM=;
+	b=G8PLnzkTlRSVtn7gz1y+YQtFsnA5ky1T7zRcOs301jDbtOcZ/hVxFqwLukSG1XO4ifFdTl
+	Xba9OVpdy4AqB1jHMjFjIVCpQtBRvvrPEWPy9tFv6qR4lwuEtl+KazIWOUXkxH4vinRvlx
+	DNmfMP6La0LwPs5oCJP8f021+3jaaRg=
 ARC-Authentication-Results: i=1;
-	imf01.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=mqY6K887;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf01.hostedemail.com: domain of dakr@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=dakr@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id B1B80435FF;
-	Wed, 16 Dec 2026 21:58:05 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E2CA61F01562;
-	Wed, 16 Dec 2026 21:57:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797458285;
-	bh=G6ML7KReew4GNj3qds+d+nBAGoaFNFrilWm7TA+bFTo=;
-	h=Date:Cc:To:From:Subject:References:In-Reply-To;
-	b=mqY6K887hRhh6z8JFyUSi+HKteD/za6PJOyZMXoedkISQNQGQ0XAOc+ksK6YkpwrM
-	 1xopRLr1sPvBG/QajVzuxH733qjBN5a0LWNOBrLAiUZQ+SgWORiEMEw+eA47Gb2rR9
-	 6yWqJhvFm6hG4sk4ICpT/upOnWAj1wJ6I//1S7Pmh1ykwO8uO68e2qkisntOONNEog
-	 fnsFYz7kB3UBVgra7E4RYtBI2UYkdZmyDO/vOKcEYoJ1cCO/3sz6qJ4r/oGMLSw8qh
-	 kyyu6Hl0gfTgEHeuTRwaKKn1bLBpFhMd3lGVNri3PcEToZIqrNjYTSs3GkO9bStHD6
-	 hrjJ0wsqgRyRg==
+	imf04.hostedemail.com;
+	dkim=pass header.d=intel.com header.s=Intel header.b=hb6eBxPm;
+	dmarc=pass (policy=none) header.from=intel.com;
+	spf=pass (imf04.hostedemail.com: domain of stuart.summers@intel.com designates 192.198.163.18 as permitted sender) smtp.mailfrom=stuart.summers@intel.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797458321; x=1828994321;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=Ovc9TE1RlKvItlI8jxN0Sr2itQEt2Bq61zE2ZTrhdqM=;
+  b=hb6eBxPm00xN47GfTuDBCAMYfiyy2b6un6NJq0zHLg7AubsfxOBXbx5J
+   fGQCSVL95PRfjYxC7CB6AFm7Ue/rZK4tWJmEWfbPRKChSitugHy4JBIcF
+   NUHzhrYssNRQfZU4hilcV0FR9ah8RMlpqwFJ7crdE5ohdLZttvRDJpJNk
+   aIpjY44vEDFNX4J1srVVd4lLlKI8mCFQGfG18NhMX5pnhVh/85ED2+hYW
+   +3f1+rZFfgVQ8N/6kimeo2AEnIQPSbE9B+xnP4f60oZ+MSK34UEXr9wMM
+   j6lCehWFNTUpzaOOWZtAIg+isW/3nGCz+QLugNunuTbuYW3q3AGhKfqCA
+   Q==;
+X-CSE-ConnectionGUID: yQZX/JjVS4yM1+jj6bOEVQ==
+X-CSE-MsgGUID: e+FBu+7iTaOo2v8vbhKQnQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6569626"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6569626"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 13:58:40 -0800
+X-CSE-ConnectionGUID: ckpXyFnRSaaj29NzZQ0Oig==
+X-CSE-MsgGUID: i+0kXT1IQIihQ37Rzd8/jQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="17236942"
+Received: from dut4463arlhx.fm.intel.com ([10.105.10.112])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 13:58:40 -0800
+From: Stuart Summers <stuart.summers@intel.com>
+To: 
+Cc: intel-xe@lists.freedesktop.org,
+	linux-pci@vger.kernel.org,
+	iommu@lists.linux.dev,
+	linux-block@vger.kernel.org,
+	linux-mm@kvack.org,
+	thomas.hellstrom@linux.intel.com,
+	rodrigo.vivi@intel.com,
+	alan.previn.teres.alexis@intel.com,
+	fei.yang@intel.com,
+	anoop.c.vijay@intel.com,
+	riana.tauro@intel.com,
+	matthew.d.roper@intel.com,
+	matthew.brost@intel.com,
+	Stuart Summers <stuart.summers@intel.com>
+Subject: [PATCH 0/3] Work around 52-bit limitation in CRI media
+Date: Wed, 16 Dec 2026 21:58:37 +0000
+Message-ID: <20261216215837.89235-5-stuart.summers@intel.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 16 Dec 2026 22:57:55 +0100
-Message-Id: <DNMHS49P9L1X.24FRKECZKP438@kernel.org>
-Cc: <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
- <rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
- <linux-pci@vger.kernel.org>, <alex@shazbot.org>, <jgg@nvidia.com>,
- <yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
- <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
- <alex.gaynor@gmail.com>, <boqun.feng@gmail.com>, <gary@garyguo.net>,
- <bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
- <aliceryhl@google.com>, <tmgross@umich.edu>, <jhubbard@nvidia.com>,
- <ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
- <kjaju@nvidia.com>, <alkumar@nvidia.com>, <ankita@nvidia.com>,
- <aniketa@nvidia.com>, <kwankhede@nvidia.com>, <targupta@nvidia.com>,
- <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
- <boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
- <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
- <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
- <peter@colberg.org>, "Liam R. Howlett" <liam@infradead.org>,
- <linux-mm@kvack.org>, "Lorenzo Stoakes" <ljs@kernel.org>
-To: "Simon Song" <xinmengs@nvidia.com>
-From: "Danilo Krummrich" <dakr@kernel.org>
-Subject: Re: [PATCH v7 7/8] rust: pci: add StandardBarIndex and
- Device::from_raw()
-References: <20261215012447.2730289-1-xinmengs@nvidia.com>
- <20261215012447.2730289-8-xinmengs@nvidia.com>
- <DNMGANF4EAH5.17YNEI1ZWS6F5@kernel.org>
-In-Reply-To: <DNMGANF4EAH5.17YNEI1ZWS6F5@kernel.org>
-X-Rspamd-Server: rspam02
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Queue-Id: 1066A4000A
+X-Stat-Signature: j5fdbf5hp9mbkdq3pd1qgx96je4du5ku
+X-Spam-Status: No, score=-15.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
-X-Stat-Signature: hgp6skwdahrhr9jhu49b6aqcc3nh7hjb
-X-Rspamd-Queue-Id: C136E40007
-X-HE-Tag: 1797458286-930476
-X-HE-Meta: U2FsdGVkX1+C3p4Xq/bCytSq51qG0BuwJjTn3fVtrb2HF/gsdiaNbVwyOj/9YqmXZu3slcb0dJwlmK0SeaxYIPkG1Go+9tQd2nqBj/3TPTtJB7zvPXaP8TbNMn44UcoDuMbVkxD2AJHN8syhgCoAsTKfQsW8PnTxzWGBbxOX3cat+HwTdKSVBrrHz2L6DnUq3527Yt3tEZ7ynmZhmQa3TBrCezTNPyzBgj6JyL13+p1XlgoxOeZmImLGK6vD25wb9lZ5CGdztBmO5fXbSBcTaY9xOkaHwGDVAWxUyqcv+8jW7WLdRHdMKveOiWi05pFNm7shZqSYhKsOTllz01G0canvQf9OmHs58qvf3rkTh5uEy9PPqkbgFfMkxtOgRuIwaL91bEN/JQeXYdJSniowP4Qv931uADu8rkpG1ONF9jJYjdNmSSW+wxW7avEKDJ8+6jHg6KwZusHVJiubQWhxXfs1gfS6W36NAXejx1hOTPJziLqc6D2kYtS3WGLLCOXRTeS2cnuBQ4QXwK9PBmMkbSD8knanlgWhesBkrpGFTS+1FeJAojv/674yVPRQM0NdTjNMSR/ywxjUO0OCAWHd5XRza4TigNC2X7MT79OAy9+SpoPyTIfhJXt7rV3msgboZ3rLd1FeVQEYZhrFsmIXC33wuc8/XQNCN0Df0+FYTE9VPFkB4WbHAWZbWHBzCAtXOV9O2+4GPiDWV0vi04vKxab/tcVBPJS7BysutX4bpe5EFx89AG7mWqCAJ3qmt0AcXKoHkwn0Ntr9KvWRbzZkWlFzuMXjpT7B+lSu/RsIFSsOXbBbJuDYFVw9wFoDxtiJTzYlCTH5dFggY0q3vVjcA2lyWadY3QY8qubNbphy3n33FoREMvEdX5BMpgCwUZV40RWwLzxnnMsIbKLMubbaexhOoU4Gp3B67VB7EEkF/sVuaNsLoGBWt+nb7PzbH6Ni9dhCJT6OqfJJLBhpWIe
- woqpB5yj
- JxqajlLsnYZPNIfPn22T1rbd7qjBdBlLtnKzXwUV/sn33nBrPIY20iAsOT+u0TfD0hxeanio3QCKP805NgC8hpzGD34f8WajvdTG3QD7u5tV9//D08W9FfZt3hVi3cRl/tkeA9nGPHwUvukqWzVJc6YekdB4Lv8vQgTLRxLWA4VES4o/xBB9vXSP6aD9OMvWSX4yxDqxDydRMWrgs9qo3c6XFqgseZcXiKJ8uDqp3lXh8z6dcdOGPGf1s/aI+LixkAbteBQbno3JOQTbzssV5HZDA86zsYpcxV4SbQKhs2JW1dyPiHlP2NOlC1lCBOXV37o6gh/ResoGTgluFR/f2oMUB2XWF7RkHcwoLfEboaRFQ3A144wEIzWbLnrnMljwHOkrengSqynspNUNaQ+lc8KSDFd80/xE/0PtcEUtMMJn1DYC10Drztx/y/qrlqmp/3vokPVnjHuq1G7k0jHiEhx3qXk03M0O+XOQOne+ldQ7Ls0ZOubJyrdQr9sWsArt71RtKuMsVqlzVjOV791fJhX3378JxPv/ZDrAg5KCsROHfk/hgspevmUgkxrrTKelYyV+Z0UT9yZrVWKABKzDvdKZVSDchbRdL4FmUuVnC1slwCpqHemaOpIOE/JH+d+MH6E+l
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1797458320-446433
+X-HE-Meta: U2FsdGVkX1/jWL1BOMZnASI67n/B+GsKp8+Oi4/m9pTuTLd0L4xSIrNpeKHsCEj3HYWnwmhRLNgzFJtvkBOm3Gi7FfdeE7b8n47zvD3OWUCgeq+/yENAD05zV6n6NoX3b7nplIxQjeJDfkJeeH8sA/sLlS4Ejj+bHixdMvapgZPnrMe3Pv4Xfq0VIwbiQ2e9TVrZ53hSWqDiknJbJCY2CU47RcqDAzM3zTnvCFyqz/yOPgUyXK4Z9pBrDRiTFhQBBg8JE0oVh+BXdW9wGhBAZL+WfOO0nFRtw5/0rz6uNgqsk97wh/1JVjh97SI/qPSIZUnh68wId0rePBFdDuGdu+iwaWHIzgqmFPXv3K/Bo/RBoI5IhKI53OzqJRucvLs4HfRXCotHZS1HpsQMyAlO5o5RdrF0aozGC8moDI+o+i8qzcOZnE7Fp8o/185dk8j50X1tup/LcrdayaoVxnhiyuvqgojo3CcwPYqJGcOXf8PIWO+ChJldwiXCjbEUCPCl3H3N3+0nis08Dbvhc1ns7HHZr6gM/ey6nvYNpWCSnENOlLbtWpH2n6wGWhX9xBbuPsbu881Xo3Yij/+OUWxmkPL3xRGUCbNrSFq2xiVsyjIsCB5MR/kMN9RWq6/gHp9UTV3mV912jOlyzwdJEOVI3kYID52kOnD5UBBeQI6Ylvw6AF86Yr7HIHTPFoqpED8DEEJCPc2FhDov2gXwz6tvsurFOMl+8oRtvzrbaE+0/88ZZLmQFj2qf28Dn0f7eBVgaCt1COv2wBrUGnA5hnU8ARZrawL7rdhQIiW1dwGxEApoOGWhQxK8JwTF60rN/fasbjzJGGygE/mjQ8ovRtgdD9BDoPml0drAMsZYHnGgorgwfuQWNzQN9m0F/3MxceQk0LbEFjCScyrFCJs56kVLFzpBtPtfIe+dIorT/Tjk3cds/PqW79jb1wzwYpbetjB9otkaXGIudg138uzBIBx
+ K4jAoTEO
+ 4uhccvbdP4ow6DnXqXzBCVz5iA0y+3caSpb5ng/A9X0oFwJgeqSzQ139pHnTYM71pzow2VlA6zT/4uZhB2R3AFTLYshg733C8GU8SOA998YJpKCTW7VxBNfUv6vS73U7kdwyHS/ww5YOv+Jnn/EyQyBpRUvlEi5U5+ZNmWiuFhiwXEWPXhdGW2rN4c4GUuKxc+fZWkIy3JC+0G/vRZ42HhjCRVRAWf/8o4YAv4nnGUWVWDsuRWWqgFlWiga/jDiPpM4kwpibBWI43eIaWkPNpTc26DmV9OjeBY3cd3oLEF2eo69Uh4ZFwcSCbC/BxpJL492ePy9xvrZ5TYUxdM6wMykSrbV0A1zmS1dRpZsHw9eJOpjnAU39P5HqF9LmvlNpMxyggrZKhZ1EipUZz76K83jVqBG43npn/e/LeOFjD5kE8B4VEMCKsy4rHAA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -112,27 +115,131 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed Dec 16, 2026 at 9:48 PM CET, Danilo Krummrich wrote:
-> On Tue Dec 15, 2026 at 2:24 AM CET, Simon Song wrote:
->> +    /// Returns the index as an integer.
->> +    #[inline]
->> +    pub const fn as_u32(self) -> u32 {
->
-> I'd rather name this into_raw(). Also, most PCI functions use int instead=
- of
-> unsigned int I think.
+Casting a bit of a wide net on the review here since this workaround
+is now touching a few things in the IOMMU subsystem. More details
+on the overall series below. Let me know if there are any questions
+or concerns here.
 
-I was looking at C functions, but I think this is for use with Rust APIs. I=
-n
-this case I'd use keep it as-is, but rename it to into_u32().
+Previous revision is here: https://patchwork.freedesktop.org/series/181705/
 
-I think an unconstrained bar index could also be a new type BarIndex, and t=
-hen
-we could add a corresponding From impl, but this could be a separate follow=
--up
-and doesn't need to be a prerequisite of the two remaining patches of this
-series.
+Individual commits have the detail of the workaround. Essentially
+we are now disabling media by default on CRI devices to give a more
+consistent user experience given that media can only be used in
+specific configurations. To enable, there is certain criteria
+that must be met, but essentially this means host addresses above
+46 bits must be translated down to within 46 bits before being
+sent into the media IP. Compute GT address width is kept at 52 bits
+where possible. If the KMD cannot guarantee this, media is disabled.
 
-Thanks,
-Danilo
+Where the IOMMU comes in to play here, we are relying on the IOMMU
+to translate down to 46 bits for us and determining this with
+use_dma_iommu(). Sashiko correctly called out that we can
+hit a p2p case where a device with higher than 46 bits can be
+added to the same PCI switch and the p2pdma sg list imported
+in a device driver can forward an address that is essentially
+invalid for the peer device.
+
+I'm doing two things to solve this here - the first is in the
+xe driver, in our sg buffer object allocation, I'm walking the
+list and ensuring everything requested fits. This will at least
+allow the device to work here. Then in a separate patch I'm adding
+similar functionality to the p2pdma driver itself to prevent
+forwarding these addresses (top patch in the series). This is
+where I'm hoping to get feedback.
+
+I'm hoping we can merge these first two patches early if there is
+concern about the approach in p2pdma and I'll follow up with the
+core subsystem separately. This also will allow us to more easily
+add these changes to the various backport kernels supported for
+CRI.
+
+I tested this on a Xeon based CRI that was seeing the original
+issue and confirmed this is no longer present with the workaround
+and the appropriate changes in the IFWI.
+
+The series overall was codeveloped with claude opus 5.5.
+
+v2: Addressed the review feedback from Rodrigo and Sashiko.
+    I decided to go with an upleveled macro for the architecture
+    physical limit.
+    Using the GMD ID instead of the media_gt structure to
+    determine media presence now.
+    Moved a few of the logs from xe_info to xe_dbg. I had
+    them mistakenly as info for debugging, but no need to
+    spam here.
+    I didn't remove the module parameter for now. I know
+    there is still some ongoing discussion there. I'd like
+    to conclude on that before making any changes.
+    Retested all the basic cases here on a 52-bit system
+    that was previously hitting the issue and it isn't
+    reproducible.
+v3: Address more review feedback from Rodrigo and Sashiko.
+    For the max physical address, I'm using iomem_resource.end
+    and checking for the encryption bits now as recommended
+    by Sashiko. This should ensure we are covered here over
+    the previous macro.
+    Handle the invalid parameter flag from the gfsp response
+    message.
+    Still keeping the module parameter while that discussion
+    concludes on the first series revision...
+v4: More sashiko feedback addressed.
+    Dropped the modparam patch after some internal discussion.
+    This required moving the configfs for the gt_types_allowed
+    around a bit to support the CRI defaults.
+v5: Address more sashiko review feedback:
+    - Send ATS disable on teardown to re-enable media so it
+      doesn't get stuck behind an SBR.
+    - Reorder some of the error logging so it shows up consistently
+      on VF and PF.
+    - Send media disable on every resume now just to simplify the
+      code without the need for extra documentation on the expected
+      FW/HW behavior.
+v6: More sashiko feedback... The most interesting change here is
+    a move to use the use_dma_iommu() function over the previous
+    "device uses the IOMMU" check. The main reason I was avoiding
+    this previously is because of a worry about using an inline
+    function from the iommu driver, even though it is available
+    from the header. I don't think the corner cases Sashiko was
+    bringing up were really valid for CRI, but just to avoid
+    those cases in the potential future we do need them, going
+    with this approach for now.
+v7: Use the correct WA number and split the change for MEDIA_VER == 0
+    from the engine fuse check into it's own patch.
+    Also now send the media ATS disable system controller message
+    on teardown for a best effort to re-enable media for the next
+    driver load.
+v8: Cover case where a device on the same PCI switch has a higher
+    address width than 46 bits.
+
+Stuart Summers (3):
+  drm/xe: Only set up media interrupts on the primary GT when media
+    exists
+  drm/xe: Work around media 52-bit limitation on CRI
+  PCI/P2PDMA: Reject bus addresses beyond the client DMA mask
+
+ block/blk-mq-dma.c                            |  16 +-
+ drivers/dma-buf/dma-buf-mapping.c             |   9 +-
+ drivers/gpu/drm/xe/xe_bo.c                    |  36 +++
+ drivers/gpu/drm/xe/xe_configfs.c              |  59 +++-
+ drivers/gpu/drm/xe/xe_configfs.h              |   4 +-
+ drivers/gpu/drm/xe/xe_device.c                |  26 ++
+ drivers/gpu/drm/xe/xe_device.h                |   1 +
+ drivers/gpu/drm/xe/xe_device_types.h          |   2 +
+ drivers/gpu/drm/xe/xe_device_wa_oob.rules     |   1 +
+ drivers/gpu/drm/xe/xe_irq.c                   |  26 +-
+ drivers/gpu/drm/xe/xe_pci.c                   | 100 ++++++-
+ drivers/gpu/drm/xe/xe_pm.c                    |  17 +-
+ drivers/gpu/drm/xe/xe_sysctrl.c               | 251 ++++++++++++++++++
+ drivers/gpu/drm/xe/xe_sysctrl.h               |   3 +
+ drivers/gpu/drm/xe/xe_sysctrl_mailbox_types.h |  35 +++
+ drivers/gpu/drm/xe/xe_sysctrl_types.h         |   6 +
+ drivers/iommu/dma-iommu.c                     |  16 +-
+ include/linux/pci-p2pdma.h                    |  19 +-
+ kernel/dma/direct.c                           |   6 +-
+ mm/hmm.c                                      |   6 +-
+ 20 files changed, 588 insertions(+), 51 deletions(-)
+
+-- 
+2.43.0
+
 
