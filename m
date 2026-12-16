@@ -1,92 +1,96 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6077F606A322
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 11:30:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 67C77606A31D
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 11:37:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FnL0mV+C
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DsYsTxp6
 Received: by kanga.kvack.org (Postfix)
-	id 4F8476B05BA; Wed, 16 Dec 2026 06:30:52 -0500 (EST)
+	id CF5EC6B05B4; Wed, 16 Dec 2026 06:36:58 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 4A9916B05BB; Wed, 16 Dec 2026 06:30:52 -0500 (EST)
+	id CA5F06B05B5; Wed, 16 Dec 2026 06:36:58 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 3BE486B05BC; Wed, 16 Dec 2026 06:30:52 -0500 (EST)
+	id BBBD06B05B6; Wed, 16 Dec 2026 06:36:58 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 1A28D6B05BA
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 06:30:52 -0500 (EST)
-Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id A07B7C0F2F
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 11:30:51 +0000 (UTC)
-X-FDA: 85549629102.30.6C4E4C8
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf03.hostedemail.com (Postfix) with ESMTP id EE3FC2001A
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 11:30:49 +0000 (UTC)
-Authentication-Results: imf03.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FnL0mV+C;
-	spf=pass (imf03.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 327376B05B4
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 06:36:58 -0500 (EST)
+Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id BE401A8737
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 11:36:57 +0000 (UTC)
+X-FDA: 85549644474.20.1B64228
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf20.hostedemail.com (Postfix) with ESMTP id 1112A1C0015
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 11:36:55 +0000 (UTC)
+Authentication-Results: imf20.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=DsYsTxp6;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf20.hostedemail.com: domain of brauner@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=brauner@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797420650;
-	b=MD4E8zY1jFEvbJ45EtttHvGZ7/H0t33hCEwuSC0RAlfLjKZ5naDRzgS8WJK3E3HxuW0Yya
-	T7ihqRiJ5dk4ASX+manyh4pK7k9Y10W0LfDXEofFiWGnPkldcGdFoGHMFrIgmLEouydS9K
-	7tANOSW7Z+XZ/H8K/jJLnc3Z2aF4u2k=
+	t=1797421016;
+	b=Mu0OTPTgdA0OJ4C51oMODrHkXyVLjvLiCL6oZ7fr7T5VislUx47iGQDkNjy1xs2ODOreTV
+	9I8HiMH0BbvA52v8afBmlsjBJEQV/LsVRs4xKxxAQG8juMeMrC/Mte2bv72c9gGvHYXymF
+	NXwwhhqsZFhMKKry/Se7F9jCxIhQsN0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797420650;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797421016;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=FJgJOjcWnMmfZ+ArrWTpzoDskjge8NAw+58AVi9YuA8=;
-	b=mUAn1CDqjPoCiKIMdSxDrtB0pU47dmuercVAaV82UOEBBUac8ZKz2TYLgpDZzyXLL7BJsi
-	or670qRG6PDGuV6B2NbW1XMMLXhSJLN8uYdwbZgzsOsZCbB9ebSR50L1jWQub2ezv4g8A/
-	/veiTyKOO+zNsttlsnIogP9bYPXXeRE=
+	bh=EarAWAraWXOOAAbw5vqSqEzg7cgS4NatGIQ3VrSHci0=;
+	b=Zsf2UjCbqVC98nonADzEPMkZgBM7dnZZWXlv/kxtqyQNkwEfigoGB6iBPlgHcFTZHI+q2J
+	1MzNrqFNorFwF4c8WhF81+yzGfKrw1T1W5ULFJBTyYysdpFygwJB0wSMsEhqxEON0s9meS
+	dGPVNtnV66RKVxy1GE4YHqc1/hDUcOc=
 ARC-Authentication-Results: i=1;
-	imf03.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=FnL0mV+C;
-	spf=pass (imf03.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf20.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=DsYsTxp6;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf20.hostedemail.com: domain of brauner@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=brauner@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id EEDB142E73;
-	Wed, 16 Dec 2026 11:30:48 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3DE01F00936;
-	Wed, 16 Dec 2026 11:30:48 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 9182260E7A;
+	Wed, 16 Dec 2026 11:36:54 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 998A51F00936;
+	Wed, 16 Dec 2026 11:36:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797420648;
-	bh=FJgJOjcWnMmfZ+ArrWTpzoDskjge8NAw+58AVi9YuA8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=FnL0mV+CZBS/UC/VN0cs+GFht7hRi+byYb/okLItuyq0pS7wIwqK0PfKgOR11skzL
-	 YBV0MLl1iWCCkmIuwK+vM1DSsYQAX1xDnWxujycza8/jdYDgVX8svugWlDO9RbSooo
-	 g77q6eZsv6hToFCpDcoueCoY8TUo1LstZeeLfVDIqxM5BRoojBWWTgH/y5PnRi68Jz
-	 iPeJfEKIvMdHTW/ct39QiWV32sUQ1J+/03pFleNrFnMeUkyLsoH6ntH9uKIgdZoS/Z
-	 ZbOx590MfShDOTr8Erj5KqyM5pc5rBXUvrDN7PTB0ojvJ6bYfONVp4bJYafgwGRQIi
-	 0LAHZs/NGPL2g==
-Message-ID: <sashiko-outbox-272898@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] mm: kmemleak: pluralize warning message in
- dedup_flush()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Dmitry Antipov" <dmantipov@yandex.ru>, "Catalin Marinas" <catalin.marinas@arm.com>
-Cc: linux-mm@kvack.org
-In-Reply-To: <20261215112954.117200-1-dmantipov@yandex.ru>
-References: <20261215112954.117200-1-dmantipov@yandex.ru>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797421014;
+	bh=EarAWAraWXOOAAbw5vqSqEzg7cgS4NatGIQ3VrSHci0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=DsYsTxp6mbpI7Rl3agz8NztL7kGJBVQJig/KgzA8OM0tmbXBU4tRKlkxpGUZH3/JH
+	 PmaezbToEk7vZQAoUgyvpKYkwG/0YIrAeSSG0+NUIt7bPsTc1QFqYeH1YDzcweU5y+
+	 FAunsnoitDFuHya6bERu5CRfxqM+w47CczpbxigADNX72tWV/tNhBXuo/Ydyba7v1c
+	 bxMhD+Mci/9dI/cC5u2p7Sds5DyZvBu3N9HdEST57DJ0+hejXtQi+L17b6WgVjsM95
+	 ouWjFlGMtnILiPOdEYX6o7Wd7Q4nTEQcF76swUV1gWwh1d4FsOWYlYXKUjxTqpzlKF
+	 Pjo/oLk2+XIgA==
+Date: Wed, 16 Dec 2026 12:36:48 +0100
+From: Christian Brauner <brauner@kernel.org>
+To: linux-fsdevel@vger.kernel.org
+Cc: Christoph Hellwig <hch@lst.de>, Jan Kara <jack@suse.cz>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, Amir Goldstein <amir73il@gmail.com>, 
+	Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>, linux-nfs@vger.kernel.org, 
+	linux-block@vger.kernel.org, linux-mm@kvack.org, 
+	Linus Torvalds <torvalds@linux-foundation.org>
+Subject: Re: [PATCH 6/6] mm: move FMODE_RANDOM and FMODE_NOREUSE into f_ra
+Message-ID: <20261216-schon-rangordnung-mitlaufen-10e3d11e62ae@brauner>
+References: <20261214-work-fmode-cleanups-v1-0-5ca8e0129dc6@kernel.org>
+ <20261214-work-fmode-cleanups-v1-6-5ca8e0129dc6@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 11:30:48 +0000
-X-Rspam-User:
-X-Rspamd-Queue-Id: EE3FC2001A
-X-Rspamd-Server: rspam03
-X-Stat-Signature: iubgqfyg8b3cfsz3bqarc1qb1ryq565y
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261214-work-fmode-cleanups-v1-6-5ca8e0129dc6@kernel.org>
+X-Stat-Signature: j74skuumk8tuux4bpijtuespp9bk51hp
+X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797420649-489775
-X-HE-Meta: U2FsdGVkX184XNQmSSyCoTLWCNjtZmhcBFc2tBu/Wlc7eru+TZJmggNYJMoyqT0uVoHAVHFIl/DfscdmIR6dygkdL6+00bAauUazHcCvJF97ZzYRd9U60GqDHlfQIT3GIDH7DnpwRm1CueDPx0GtqScmPDwlVy+VWNVpf3/rpDmQiQxYJBaa99QqGmnVI6pqV0ly8dcEIF55bZR2t+SWK+wpXC1+qp9CLRIO0Bm3Cs7EC/FAF93/+hO04ubFj8dacFXhJN64rPL4Wu3rJoTZpjXzUrADIgs3DbplFcKGgcGVty3C4QTM8Ike/EEzb8So6L+D3E1jnL3YZNQauMS0N2xGq3fLjuFxP9u9dkwEK3Db99TizHg6WD6GsjNGyk7TGLmY+WZCX4wjKzdet5BcPV4pvo4Ksob2UhbzUkWergov+094RLi2nnXGqHi+OOnSAok7zn/dcb9NRdlofuD9kHSrt05DRBbr4f/I1R6goi5yvHCmEm3xTJvkRL63evDrRdsNKXRox48hU7tOBHSZw64B46vVaen0tE1To/V48ucEw7a3FzvU4DU1YM0cn41V7mPDig06FKaqDQU2ScLM2f79TvAiKDwByk+ktrZ9irOmQhVJpeJRWKRmuROcXnVXodnTuVGVNGqKawTPvzBweBq/iqNI+2B9GWcFgLjn6su75+G9mHff9BhE5VPvT9mFEN/0w9o+mM2cc4DLUVeOwZwXL5JUZE/ScoYnBi2hifAN0EV3VS+2T2YZL+m38FIFLDO4qf03gNQ9h+CnTpf2Yu/Xvh47RSq/XfSofLL7kYiEytswz/Wjn7jUhz3+mKJVzGFd4Kdp3hoHak7HQNGhJUcUfG4+BMtX1jrQQjC0TeHoKZ27f9H6bpOsdFYQ7ECvhuUz2b/y4MN0sQyReTbz4GNVCXd93mJJzuZilvZrqV8QgaihQvOMJGYziYk0039gAnfjallFSJi+ODRPfWb
- hRP1cBvc
- WpipoJDdEGuBkO47NXjV5qRegU8HUqI7sf5UKYH4bbDtJAtFjkKUIurI2A5GFiS6n6N7w9Q3d7NJ9HFt86KuuyRDXMxUrYHy8CI4m2nyBM7S8RdbSaNbJNbC9eLmqaFGjFHu4YsB5ap6Plk42sLDWQl7UmPEe7GjkEAPx/O5IFyaIcxMi1lrpQ7qk+a3qt5ywSmqvTYgZ4MYpJAzXUBoiCfd+fJPRRAlE/iIF9r8+2Uj6yyA8KEpw8WxINX0id0O6XiXcMponDNg8d4v5ceUNQ2kxgtELvSiXiso6MqVhm6gsag17OImgHdrNITrNUh8k7Ga/Jn0PKdYHYz1j86zxibHyRAMn1G8iIiV7c48JcgtZ6aQmoR6Whhwc9ARydohax8sLOQztMGvVAcoci6IyLk8a1Hnfma/GqdRXDDRfUdg8sJu/6A2FGOirEJc5aZbjGnvI53m4OBBPe1DTAu9CQrHlASEdEZHBttVcm2l7jBPdWSO+fAzCMZ+iPAvTLF/cfo2DkQzSIcUCAkLetPZgHhRe6FBTGTW2aZ3RAaCVPKrSIBOu5SPUfafxTrdT13WiJD4jCigVJDopsHhAWSf12krILqYoscvGdgJyqoU6uZZ3siFaFlbkskTpEmzzSHdSSTqO4V3wmEis9PqdiNY8ScnJEf9jcVcbf3HLQKniydlsPuGDfAIKRPuAz4mRFEuH3C64cWqT+fHQdOfuoc3vbgmUNFj+IPN6PGPUUZCsdG4Xr28mipoKXWFvqqKh8+EyUAXg+aVENhYXwApZITvHIOhgYA1Ft9byT0QVKc9CR3i4PQYM7Lt4CoE69RkagDDRUFvB
+X-Rspam-User:
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 1112A1C0015
+X-HE-Tag: 1797421015-836425
+X-HE-Meta: U2FsdGVkX1+zwEtSyfUDDb0FrU/anO9pFiTWx8wan+vTCvSJtwORu/OHVAveOsdg+f+Fq/0cTV9Ykc4QgY9V4KnzBOLxG8P/lA3pD7RqVOfYJrjvOpp2hPgdbxLPgQPrEnxmSh9KKYvOE6IgVp9aqqZw2PQpeLW2D3rptHG1Kt4FUVYvTyo3DEmXz3XoEn+lg16b7Ivt2FKjk8XpZLP8W4ynDj/a7f8aB/duMEDYXIroMbuKxX5BZZ5jzPUEBzArq+FoPiu6K1DuA9118fp/mNLZe8Vc8BmqUQTcFpqbAJsOpv/PD2rTWJUCpKbGud9RsOtVJZXQq4mWREWyG01qAYQiMxrRh4TAQHEiAttFRLZPn8QGbECxqWo3HVq2hqVLe9KW7TWErOlsfCU8gysxg1PqiMuWOWQ9rLhofO9t8dC0Fa1HC23/NlUW+umQ7DKuo0sbikjV+2XBJl0Bbegqa1gh0313Yes+uMUK2TNzmpNR4q6IY+9RsnNcDc3W6IFRSgoX5TE5OjPCYfLNbNB6axqTwMYJMyCJ0Ylottar/d1RJ5Nb70b1Nmc1pRlrBmqu8Rc8TxzQi5N3XCES0lFFumA++mfOiV+Lyxd6ti+JS8LHEDURN7YSzQDDYg+JqDGs616HFKO0zrmyMXpAkbKO6VO10+ZEF0njf1SVsKte7/4IxSS87sS3wBiBSbNWB1X6zTlHEF4imQdPZ2nkqLm1s3+e1eO5FcLhdoOrmWce5PU6ARdCGEBsh74+h+MJLvs4bL4zcs4nJP7kDCxzvBKGfIKsmfhvF9XiNFXroPKGaiVwBCzDksh8Bc7O2Nh//gNtlTrzsDUlNfAoKcv87tCHdJBeT2tGfyMfrS3ZvIN1qPIrrTy2xKhj8MQOySBA3sit5d8YC11w5HwOwvYTFIBZYO0DGInwXUcGQPdWlwbV7RUxN2UtDHHkgHlWsKzrcloFyrlIQRDBLgNzzoUPtEW
+ SlbEscnM
+ l34nd4P4hCHhyvxE65Iq8d2CXRv+gKfAsYKxubZVZ1RymBR02q/H6loiJQMhIAWnLP4bitG/e3nsAxanWKy32nrXxxm48CC4FzwHrQcwZe4Uc9zs9sUtNAK40cSRhApJ3kxcGfQS+13Wlo3q0c3wvQQHrl3GZHRcyUO0k/yqCm0FKFcQa53I4eQbGrZgkeZfM3G2AqvFIINE86rRkKTsUKbNwsSgSlR6EYrP0tQ0a/ymN3f3/DByq4eBANLUxj+UseVZSPAOHMe0wfvg7jfyd/OyoaZ8uBTMX7/wSV1AS1PQfWfE+H12gGPswj7hYCrqTF1pXrFdPS4+F/OrGpADV53yZ+uvHQhlVg/pbW+quPdmlRV4kTCU2woptwYoOyEVHN3/WxYN0L97FmWjQEaAL4LUOGZJnxiq3XpfRiyl1ro4ZJ+pw9U282FjSzdoeJxnI+3tAAMJ5yNnHRxFYhmeK3t4BfEfdJ40/5+xkRKYM9YY4HPBbG36rkHSVwxW8smqFVEJxcYitT1O0oIrrTmlozqqZw2cVw6Vr4XeD8GOh9BPdUlvXJY9sNfkYG2ODh79wXRczCST5HSmcRM1yD/iKhb1F88KsoMelxYZV
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -95,50 +99,31 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] mm: kmemleak: dedup_flush() format change breaks kmemleak dedup
-  selftest
---
+I performance tested this particular patch thoroughly and it regresses
+things quite a bit:
 
-commit e82e01f7d76cfb6e8cbb545c90e67f30db4256ac
-Author: Dmitry Antipov <dmantipov@yandex.ru>
+│       row        │                    what runs                    │ f_ra (v1 6/6): faults / preads │
+├──────────────────┼─────────────────────────────────────────────────┼────────────────────────────────┼
+│ fx-8-8pread      │ 8 faulting + 8 pread threads, PROT_EXEC mapping │ −46% / −48%                    │
+├──────────────────┼─────────────────────────────────────────────────┼────────────────────────────────┼
+│ fr-8-8pread      │ same, PROT_READ mapping                         │ −44% / −46%                    │
+├──────────────────┼─────────────────────────────────────────────────┼────────────────────────────────┼
+│ fx-8-8pread-fa4k │ fault_around_bytes=4096                         │ −24% / −43%                    │
+├──────────────────┼─────────────────────────────────────────────────┼────────────────────────────────┼
+│ fr-8-8pread-fa4k │ same, PROT_READ                                 │ −24% / −50%                    │
+├──────────────────┼─────────────────────────────────────────────────┼────────────────────────────────┼
+│ fx-8-1pread      │ 8 faulting + 1 pread thread                     │ −10.5% / −25%                  │
+├──────────────────┼─────────────────────────────────────────────────┼────────────────────────────────┼
+│ fx-15-1pread     │ 15 faulting + 1 pread thread                    │ −11% (noise) / −23%            │
 
-mm: kmemleak: pluralize warning message in dedup_flush()
+vma_has_recency() runs on every fault from lru_gen_enter_fault() and on
+munmap/MADV_DONTNEED once per young folio. With the flag next to f_ref,
+it reads the line that other threads write through f_ref and through
+f_ra.prev_pos which every filemap_read() updates. Moving it around
+doesn't really help either. So I think we should do what I had planned
+for a while soon: add f_xmode into struct file that can be used for non
+VFS FMODE_* flags for other _core_ consumers. I already had that work
+for a while and performance wise it holds up.
 
-This commit updates the kmemleak deduplication warning message in
-dedup_flush() to use str_plural() instead of the literal "object(s)".
-
-> diff --git a/mm/kmemleak.c b/mm/kmemleak.c
-> index 09de0eb84e7fd..3833d74787dec 100644
-> --- a/mm/kmemleak.c
-> +++ b/mm/kmemleak.c
-
-[ ... ]
-
-> @@ -1900,8 +1901,8 @@ static void dedup_flush(struct xarray *dedup)
-> =20
->  		print_leak_locked(object, !coalesced);
->  		if (coalesced)
-> -			pr_warn("  ... and %u more object(s) with the same backtrace\n",
-> -				dup - 1);
-> +			pr_warn("  ... and %u more object%s with the same backtrace\n",
-> +				dup - 1, str_plural(dup - 1));
-
-[Severity: Low]
-Does this break the summary line check in
-tools/testing/selftests/mm/ksft_kmemleak_dedup.sh?
-
-That selftest counts summary lines with:
-
-  grep -c 'more object(s) with the same backtrace'
-
-With str_plural() emitting "more object" or "more objects", dedup_lines
-will always be 0 and the test will always report that dedup had nothing
-to collapse.  Updating the selftest to match both forms (for example,
-grep -cE 'more objects? with the same backtrace') would keep it working.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215112954.1172=
-00-1-dmantipov@yandex.ru?part=3D1
+So I'll drop 6/6.
 
