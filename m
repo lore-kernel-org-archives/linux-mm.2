@@ -1,65 +1,65 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7F39B606A31D
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 05:46:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1931B606A31D
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 05:46:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BT49k2gX
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H/RIZvjy
 Received: by kanga.kvack.org (Postfix)
-	id 6ABC56B05E8; Wed, 16 Dec 2026 00:46:19 -0500 (EST)
+	id 17D8C6B05EA; Wed, 16 Dec 2026 00:46:33 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 684436B05E9; Wed, 16 Dec 2026 00:46:19 -0500 (EST)
+	id 154626B05EB; Wed, 16 Dec 2026 00:46:33 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 552186B05EA; Wed, 16 Dec 2026 00:46:19 -0500 (EST)
+	id 0425C6B05EC; Wed, 16 Dec 2026 00:46:33 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 2A9DC6B05E8
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 00:46:19 -0500 (EST)
-Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id C40761408B2
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 05:46:17 +0000 (UTC)
-X-FDA: 85548760794.02.B2F5C31
+	by kanga.kvack.org (Postfix) with ESMTP id D4B076B05EA
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 00:46:32 -0500 (EST)
+Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 5B306808AF
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 05:46:32 +0000 (UTC)
+X-FDA: 85548761424.08.0F15AD6
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf18.hostedemail.com (Postfix) with ESMTP id 35CFF1C000F
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 05:46:16 +0000 (UTC)
-Authentication-Results: imf18.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=BT49k2gX;
-	spf=pass (imf18.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org;
+	by imf16.hostedemail.com (Postfix) with ESMTP id C6841180003
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 05:46:30 +0000 (UTC)
+Authentication-Results: imf16.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="H/RIZvjy";
+	spf=pass (imf16.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797399976;
-	b=4r/zd6azlEfl8lEuk49QWBVkgd3KucxEU5Or1WKjLCCwPzevMrXJzQowiV/34IFfjsfxIw
-	SKxuahy4lWnMJYHxrb0ebogCIYz2nv1oRqTH5yZAbbOoA+ErDxOGXKvryqe8wbKBYKFnMV
-	ZN2Av0FbDKMPi5vj4a+usnWF5daw65Q=
+	t=1797399990;
+	b=0xIKFqG9Tl5AnOxPtKsInQByZvnYcR7GeoEJeyWm385Pld5eXAAK05OiEqnnUwXH78NicC
+	kzSRIN28PX4nXZWXSpL5Vdl9wOaLiWkI4PoSJTaXjItB5myDJ3gYXYdRAquVyle8hIYzk1
+	pQmQRCfU9cbiJURs+/SSH6YQ/m0fP+o=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797399976;
+	s=arc-20220608; t=1797399990;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=1oQLBCZDR7gbBlrBhpa7eYVMozrpKqWzCLt0BOK5kes=;
-	b=ekc8bXJIbj+vwub76oMMHGorTSg/XtZo+d1BzkNGYa7S+PpqTeFRRkKeum70khwzKBICO0
-	po6IXPpxiPYH7JrOYZKRkrArZ0rfo7CPmkF0F/cOb/zQWuChZJ45zJgLastZ8eAhAnoWHi
-	ZtwZrK23z+RXeMFuPE2dPJqetzqk78g=
+	bh=MDXi2PFqqHA5LvwT+JWkRrmfELngks7bLJGJPOomrN4=;
+	b=LiecdGbcZ+gQ+XKGTK/qymw0t+1CwEE3eYa9EUTuwS1C6MAQc85+19dJDZr0Y5Crebr2cD
+	Ck9Q9kuaZ9tgT58VOqYZZro0acSoZqNB/YM8bxi3HlYeUggsdQ8/HJaQf8UqfsTQ/1slik
+	l3T98KSjYgR6TF+HOdHgONAASU7wwUI=
 ARC-Authentication-Results: i=1;
-	imf18.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=BT49k2gX;
-	spf=pass (imf18.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org;
+	imf16.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="H/RIZvjy";
+	spf=pass (imf16.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id C914A624F5;
+	by tor.source.kernel.org (Postfix) with ESMTP id 5912960D03;
+	Wed, 16 Dec 2026 05:46:30 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46AA81F00936;
 	Wed, 16 Dec 2026 05:46:15 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDD251F00936;
-	Wed, 16 Dec 2026 05:46:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797399975;
-	bh=1oQLBCZDR7gbBlrBhpa7eYVMozrpKqWzCLt0BOK5kes=;
+	s=k20260515; t=1797399990;
+	bh=MDXi2PFqqHA5LvwT+JWkRrmfELngks7bLJGJPOomrN4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BT49k2gXKBIx3n4tjzhUjH6TNC/8FHlvHqZ+ikEAWE+hgehxduyyWB8NKYrvogZqC
-	 Du9L3bRXZApiNkhMU+BzUSg6Y7lv+UAFg37LZZLlPvPfWxeNKHlht2dk4AgFIEmUxu
-	 nWLB8qNPIqaIqu4N7vGsnhksxtAVkiBsB0XcXO2Keeuzm1A38Add01XYlpW6sUcxx+
-	 wTEL5dWQffUbFjAa9IB6w1zknmtrbHyu6qe1IK0E3UxOmFCyiW0uKV1L27BzLtWQya
-	 ZjLysNH/aE4sayaagSuI2NPyxOAp7C6fd2OadMcxsqHfhyPgrYSUb9IpbxVYoekmm/
-	 8mggIJ6jbEBiQ==
+	b=H/RIZvjy1fxzA1m2lXdmFP/++BAADgmI8t2WLdajYoOPwac37iUuEhImvEn8BAFb4
+	 nIVtX/SXc+HZD+ZgJPFuFG3gNgdUqjd2rrPfRyGj/6l40bnEVQX43UyE1KGS79QHrn
+	 gevY+aB0VW/kMyg8lFfFCWa/Se49OqgbwvPU8gjvW7fNt7dVSot5AoN60Gpgc1cTPa
+	 bE4dAcVeAix8C1ffn2Ep/a+ynbmm8k/PL2FqCG2VhrPS8KfuRTdBCKNclZ2Q5zDo1O
+	 RMahvS9vGpxdJ0mbaWVhOgmBPPFO1fbA70pfpcvV67n4QCZJGwRBWqsu3Bpl0mpN1L
+	 6XzrCPyh1W4Vw==
 From: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
 To: linux-coco@lists.linux.dev
 Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
@@ -104,27 +104,27 @@ Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
 	linux-mm@kvack.org,
 	kvmarm@lists.linux.dev,
 	patches@lists.linux.dev
-Subject: [PATCH v12 32/37] swiotlb: Use CoCo transition helpers for early pools
-Date: Wed, 16 Dec 2026 11:08:02 +0530
-Message-ID: <20261216053807.127524-33-aneesh.kumar@kernel.org>
+Subject: [PATCH v12 33/37] swiotlb: Avoid redundant clearing of shared pools
+Date: Wed, 16 Dec 2026 11:08:03 +0530
+Message-ID: <20261216053807.127524-34-aneesh.kumar@kernel.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261216053807.127524-1-aneesh.kumar@kernel.org>
 References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Stat-Signature: hgfzcbzo3z89skzkf4oa3c9pewq9ahec
 X-Rspam-User:
-X-Rspamd-Queue-Id: 35CFF1C000F
-X-Rspamd-Server: rspam03
-X-Stat-Signature: fg19twargbrgaeyjt66d1z7wrquanigm
 X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797399976-604668
-X-HE-Meta: U2FsdGVkX18nK6F4v1Zrew4yaSwcgcOehsdwVZh0FOBxk43eW0ACsNo5XXk3Yr2ELIGGRhQKWqCuHBTk8q+f/ISLXHgyq7a2qC9B02ZMe38IX01hybXkBg6CNwOHHs13d8VWkPAVj9Do/ggfcZhBBn+TPmxws341suMohj3vU/kNZoFIcpLL8IFxQETi1DPx1v4malAVtGU+1+nXIu63uARMXJQZGgfnndPDTXexP32hDjSzDJ08KawQULCwdo7r5Usya66UsWZq4/DV7WzJ4m05bTGEUz1iPqf8PmrmsNcT6Lv7NTH9/S4USOftH5Fb28+FYBTcKsXKOyB809YbjpkEfxH+UmGKFbPXXelPDKRZuEnyEHIH+EcxkuRSrQIYGXuh9E4JYI0wZNUCyGiCLcPeMHyM/ph6r4UbmvjmIPNELa2qQIF0mGLzaaHaKCyjvujVHwEpI2+h3IA3iTKf1RcishY43c+OB8Jp+iyPr4kEXVNRlcbCClytJeY5ZFKMp+n2OBOtOnXU6hL35Jq3h8wtpbrwkhN4jS2HeoKTNwI0T91ZH75S0cHB2f9cke4Cvo5PSN+R2uWDvGGYTWIoIuIHh/ef6ZM0l03S9M/zWs+QH4CY2obmmGEoHeWCPC5crgU3jOxyeJZBT8i0L4xQ3t2MLtNKdJ+UQEySQi+FDyVeOdCYGNEexvuAvOf96soatn3RPks1sopJmUAWk5G6/lq15Od7cDYUAUAgyvzBm29CSBf4f1LC4KJ70qRs/dXRTuvEIT1vIeATDQ8WNA4yxnp1eqoOHVoBGKUeRNKI5apKNSHIoYxAMamqPV4foCEdfJ9PXEDthZcyEeoHAqoPPOTN5puoNqbzB57uapta1V8EVsKk9gqlYc223EacBQsM0STOf9eIp5W5vPXnsMgsv/rD5FPW9cCyzQVzioCKA2oC9L3Y92hWsJPIzJ/nTBTzI/6PrqohMHmpZvbbxWw
- PfqrfoS0
- TUNTuAIXLNJfmdZJ+td1RgA9DImwEfOsZvmcuhJ05632/dB9BvvPLy45hk6gGOHMP0ZbUk6xLI4IOykcO5/mS8E1p1R2aVovbeYR/ZWI9HciFvXYX6hqM2Qxp+Ny+zTSqMLZezQrzxMslSwPDLs7zEsE2dn2NaTjzdTgpD8Xqj/sCsQWRfSFBcSBHQSWmEJDKdSgwZfSwlFpt1GxxyUeyNYoogCiqrhMbCqI2ZkvJ63SCtfQJLkPolKKeijoXgfLaVhdCXW4uu23SyvCRETVdZ6WJuvplT34D7XM+WXHG8fxO2oq/Hh4LF6RiOWlvqMzFu5b2CNgsXmbXBLOzFwJMycpwPIvsazmaPuAmyDDjF5/Ji8FUk1D6abdL2EUVXTBXyGJ4Xnqb91b4oAXWlcCDKNZcw/MwqolDAhzrPtjLhUfGkDomud2DvO9G9CJAkLFPgIM3lFrHlRwHawaocaw9nVwvz15m6kQ/Y4s8FETh5gPzHfzbMFtsnUMB3utX9Sa9oSmHg81jAfUW2uOs1rbVIVzJDw2/e/JqKKVJ
+X-Rspamd-Queue-Id: C6841180003
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1797399990-399844
+X-HE-Meta: U2FsdGVkX18IyRROcyE9DNipEZBfKl6gDkokfOKa0O3EhzUyNPbt/sRw0FBmK1hUL8kEcal6gv2bjpv8tFVW9nyp27bKm6T2zfF+zCPUPGeM6lP27rF9EQa0zRFLgptec8riZN7Qc1alDUll3+L2mBgUa2fh6+D5G4dbMUGZXTeBzXwfCT53HsH0aUg3/KilJfoX+p0MWVyUa29/Q0Z9OVCFnAnI7ZxTXeu82qicqg8ibMEtJn+b4gAgwOprnVJ44Z4y4I2ezVUu5YzxIexAX+9JbV/cpw9a/TdkvgtCLreQV9TGljQrkN8ZNKK7r0AxRvf9nXAxVMPyNKuUuq1nlIVguSxIOAU98zN+vxRQ66SrwUsxnI6t77c9CDxbr27SMv7qqxCeEbHa37VNZkrbFt04NEJC+2j1wuLw87ijR4/QkWN17MxboRfMxZnqAD5FoLC02gwzD9GG5lUAbKhY7V7ms5/bkdrT9BvVAHpK0KGSUB1Xr7Q8EFXRCkEgpk0wpYhrJUa3ijHcTx6BIQmkiXQKiYet+RDqlv1maZK9kqtA3KZZYxyJeN1yzXDV22jcx6AOvpkWGCKZEovUEyn1pjTovFt14hu9pv/IdRYc7kNHOYqPIMiFIAri117FwakfyFaN2EwSYMy9NS4unkMnW/kJxIIlqPXNyMOytGNN+pxhAygVmky3m5aensH+jXBoSWXJqwkW2wWMw1pcAKxz2ZGOPgZBC0q5UxyU6NByhIa2bTT7HTb/N+lTVUdVg5O7JEmzwkIrRUnE6MWZMYClLuyyEjEt1+Y6hLw6Nsvjdyt35tCByFG4jcPI2lxbCOOOOfa9+VSqsfJx+AbgG282Jpm5vZZpMa1N7DqAbhob06CZcIq1ZaeD08Mp4lpNvRBSWbIWcvDIiXUbN+AfBK1p3dv1WRuz1RFXFeDq8dZkxmOCuKcBacbrd+sELJQX5u/Uj71hijfZ5kY4BP5j1lj
+ Gh8NzLTQ
+ o0BJ4DgJPiP5YOpCf0A1SiWY9nF21g98lEAy7ITGfG25bUADA51NrJexWc4OQAgdQgJgWoWWgKUmxUln5zuoyJFvkuwXVDopy5dU1foKPBWeFTaqfe7g2Oz2P/YPQXFCqIGoz2Qv16/R1SlYealEjm2R2vVjNU4gsRHERglHETe4LaBJbt6WDb6w3TP6gi/1BJKlZapK43QtRvoP/RyHZXV05eO2UbOeiYn/DB/4Xz84aM396VCqHhXP8CdR/FeMPMGHzbTLxVhu05Vbf28IshjN/FHFwCsPQT0sXwD7UnDKoCm6peoGWoYQtAfJBvGDVBLR3D76S/njNGUMlyWnBy/d83Kr/wH7l4LrwmotO3lmvvgg8qkCWlS/z9a/ycMvN24lfw2tWqUQGi7h+oGoWS45/bmhnPfKJjceFB/9JszKOPr7fXX2AAYLkrNxV5BPTNIWbiXXm3OLf0MgDNdshCaQO2g==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -133,39 +133,83 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Use cc_make_shared() and cc_make_private() for early default-pool
-transitions. These helpers validate alignment and size.
+The shared-memory transition helpers now return zero-filled memory. Pass
+the shared state to swiotlb_init_io_tlb_pool() so shared pools do not
+get cleared again. For early shared pools, defer clearing until the
+private-to-shared transition, which happens before the pool is used.
+Retain explicit clearing for pools that remain private.
 
-Cc: Marek Szyprowski <m.szyprowski@samsung.com>
-Cc: Robin Murphy <robin.murphy@arm.com>
 Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
 ---
- kernel/dma/swiotlb.c | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ kernel/dma/swiotlb.c | 20 ++++++++++++--------
+ 1 file changed, 12 insertions(+), 8 deletions(-)
 
 diff --git a/kernel/dma/swiotlb.c b/kernel/dma/swiotlb.c
-index 6aac6947890d..87902ae26a40 100644
+index 87902ae26a40..18ed9652aeb1 100644
 --- a/kernel/dma/swiotlb.c
 +++ b/kernel/dma/swiotlb.c
-@@ -375,8 +375,7 @@ void __init swiotlb_update_mem_attributes(void)
- 	if (io_tlb_default_mem.cc_shared) {
- 		int ret;
+@@ -383,9 +383,9 @@ void __init swiotlb_update_mem_attributes(void)
+ 	}
+ }
  
--		ret = set_memory_decrypted((unsigned long)mem->vaddr,
--					   bytes >> PAGE_SHIFT);
-+		ret = cc_make_shared(mem->vaddr, bytes);
- 		if (ret) {
- 			pr_warn("Failed to decrypt default memory pool, disabling it\n");
- 			swiotlb_mark_pool_used(mem);
-@@ -707,7 +706,7 @@ void __init swiotlb_exit(void)
- 		bool leak_pages = false;
+-static void swiotlb_init_io_tlb_pool(struct io_tlb_pool *mem, phys_addr_t start,
+-		void *vaddr, unsigned long nslabs, bool late_alloc,
+-		unsigned int nareas)
++static void swiotlb_init_io_tlb_pool(struct io_tlb_pool *mem,
++		phys_addr_t start, void *vaddr, unsigned long nslabs,
++		bool late_alloc, unsigned int nareas, bool cc_shared)
+ {
+ 	unsigned long bytes = nslabs << IO_TLB_SHIFT, i;
  
- 		if (io_tlb_default_mem.cc_shared &&
--		    set_memory_encrypted(tbl_vaddr, tbl_size >> PAGE_SHIFT))
-+		    cc_make_private((void *)tbl_vaddr, tbl_size))
- 			leak_pages = true;
+@@ -410,7 +410,10 @@ static void swiotlb_init_io_tlb_pool(struct io_tlb_pool *mem, phys_addr_t start,
+ 		mem->slots[i].pad_slots = 0;
+ 	}
  
- 		memblock_free(mem->areas,
+-	memset(vaddr, 0, bytes);
++	/* Shared pools are zeroed when transitioned to shared memory. */
++	if (!cc_shared)
++		memset(vaddr, 0, bytes);
++
+ 	mem->vaddr = vaddr;
+ 	return;
+ }
+@@ -526,7 +529,8 @@ void __init swiotlb_init_remap(bool addressing_limit, unsigned int flags,
+ 		return;
+ 	}
+ 
+-	swiotlb_init_io_tlb_pool(mem, __pa(tlb), tlb, nslabs, false, nareas);
++	swiotlb_init_io_tlb_pool(mem, __pa(tlb), tlb, nslabs, false, nareas,
++				 cc_platform_has(CC_ATTR_MEM_ENCRYPT));
+ 	add_mem_pool(&io_tlb_default_mem, mem);
+ 
+ 	if (flags & SWIOTLB_VERBOSE)
+@@ -648,7 +652,7 @@ int swiotlb_init_late(size_t size, gfp_t gfp_mask,
+ 		goto error_slots;
+ 
+ 	swiotlb_init_io_tlb_pool(mem, virt_to_phys(vstart), vstart, nslabs, true,
+-				 nareas);
++				 nareas, io_tlb_default_mem.cc_shared);
+ 	add_mem_pool(&io_tlb_default_mem, mem);
+ 
+ 	swiotlb_print_info();
+@@ -915,7 +919,7 @@ static struct io_tlb_pool *swiotlb_alloc_pool(struct device *dev,
+ 		goto error_slots;
+ 
+ 	swiotlb_init_io_tlb_pool(pool, page_to_phys(tlb), tlb_vaddr, nslabs,
+-				 true, nareas);
++				 true, nareas, mem->cc_shared);
+ 	return pool;
+ 
+ error_slots:
+@@ -2111,7 +2115,7 @@ static int rmem_swiotlb_device_init(struct reserved_mem *rmem,
+ 		}
+ 
+ 		swiotlb_init_io_tlb_pool(pool, rmem->base, phys_to_virt(rmem->base),
+-					 nslabs, false, nareas);
++					 nslabs, false, nareas, mem->cc_shared);
+ 		mem->force_bounce = true;
+ 		mem->for_alloc = true;
+ #ifdef CONFIG_SWIOTLB_DYNAMIC
 -- 
 2.43.0
 
