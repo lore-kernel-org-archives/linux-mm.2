@@ -1,93 +1,153 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D554F606A326
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 04:00:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 61A0D606A31D
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 04:17:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XefKiE24
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OGuqA8TM
 Received: by kanga.kvack.org (Postfix)
-	id 9DDF26B05B2; Tue, 15 Dec 2026 23:00:38 -0500 (EST)
+	id 4D51B6B00EF; Tue, 15 Dec 2026 23:17:52 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 98F1F6B05B3; Tue, 15 Dec 2026 23:00:38 -0500 (EST)
+	id 45EAA6B05B1; Tue, 15 Dec 2026 23:17:52 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 8A4126B05B4; Tue, 15 Dec 2026 23:00:38 -0500 (EST)
+	id 2FF086B05B2; Tue, 15 Dec 2026 23:17:52 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 4FE156B05B2
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 23:00:38 -0500 (EST)
-Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id ACF0BC08B1
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 04:00:37 +0000 (UTC)
-X-FDA: 85548494514.07.7C2D1DB
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf03.hostedemail.com (Postfix) with ESMTP id E04E720016
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 04:00:35 +0000 (UTC)
-Authentication-Results: imf03.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=XefKiE24;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf03.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 078526B00EF
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 23:17:52 -0500 (EST)
+Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id DADC3A0900
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 04:17:50 +0000 (UTC)
+X-FDA: 85548537900.18.8283117
+Received: from mail-pj2-f3.google.com (mail-pj2-f3.google.com [74.125.227.131])
+	by imf20.hostedemail.com (Postfix) with ESMTP id 200251C0019
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 04:17:48 +0000 (UTC)
+Authentication-Results: imf20.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=OGuqA8TM;
+	spf=pass (imf20.hostedemail.com: domain of chenwandun1@gmail.com designates 74.125.227.131 as permitted sender) smtp.mailfrom=chenwandun1@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797393636;
-	b=QUKCA/Ed/Hq2m9ODxejGBDHMlybKQivn8tHZfGzI6XQztWaS65WZ66jSGlcqfk7YvPfAWI
-	emqU/8OAfFc2rU/7RMs7x8RMYo170/RRcPjjtHu9MoQcpqRRYVr2TXIgrVOLj4T836LAv+
-	4R4WH/TDG6MfZdRm6lqWcM/ZVdlD0Aw=
+	t=1797394669;
+	b=FhwGwia4qwzLjdHZNVpVDdQ8Ah5lk6q6r/ME98tE4QLovcLmri62PZAeAxarekv4aF/jMS
+	iygw8703FWr8w0v5ir+Pso8y+C60jqsNyVzvjSKA3Br8tDUXnxykwiqD5SxG4azIX5zlKa
+	E7AeTbyKU7Jz2pgbogqxE47aNiOTlQ0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797393636;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797394669;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=OLlmXObTzfkxKG6xcFnI/lHOyXDJD3KQPCnqip/Z0wI=;
-	b=ZTHvloeKaf71QNVDppePQTsyDC+Ym+bCdkN8pTfz7K1zlHbLECawx+cqbG00MxLcglbFkA
-	vwerBVNC7nqrv4m3RFcg5EMDUBuUbjl4oifxLm8d+YyNRKhNsGafwg4LNk14IpMXcfxa8x
-	QUYgFrYg/e1uZCM54pCtlcsQMSbDHw4=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=/ZncG9HxzQD1f8Sxzl8mKyLRfwAtOQKxhepV/fdEgmI=;
+	b=56EQiuVVCnEuVcYdMXD804OG223HhjugKAj23tN0XKJpKgs5MiRSIIybPffW0qhYtbT90C
+	h8+Epnv1HH/8VDm8YviSbYvLy48cLOsslRJWCHRKzXcK3cHbnztzegof70+ssh1H6AjlrG
+	qSkpQmlwIOtZG+cPdPpfFWbUpPMttxY=
 ARC-Authentication-Results: i=1;
-	imf03.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=XefKiE24;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf03.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id C19EF43439;
-	Wed, 16 Dec 2026 04:00:34 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E3C61F00936;
-	Wed, 16 Dec 2026 04:00:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797393634;
-	bh=OLlmXObTzfkxKG6xcFnI/lHOyXDJD3KQPCnqip/Z0wI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=XefKiE24FzGVTm9uGt8D0dDqmsUJNy2DqCu4efm1PGWR/SL3X6moQvIjGDThzpaoK
-	 FAliLPYIowJlnLJUjpT+Cp82K0PmOlYWbDPkuAgPMp+P/R/M2o913w1/bml0FlCJyx
-	 OuMf/2nk1O4PRJ6QHA82jJpA7dRRC2OVCI5a1igmOIH7Np1VVLLrPLInrdnxgNHqvQ
-	 p+qJE3amtU6neBRa0F6F6K69IXBBl3/E7Cx6uId/xUqfVj+UJ0DKz7OkrfjJtI8c7u
-	 7yrUYbFx4/YJ9SSNAfj9A4xefeAxqxQ2EPR+w5hlOmhbVO1SA9SKJoegTGxjfsRld0
-	 cNTwbLtTnCfag==
-Message-ID: <sashiko-outbox-272025@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next v2 3/4] uprobes: Replace dup_mmap_sem with
- per-file synchronization
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?SlAgS29icnluIChDcm93ZFN0cmlrZSk=?= <jp.kobryn@linux.dev>, bpf@vger.kernel.org, ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, oleg@redhat.com, peterz@infradead.org, ljs@kernel.org, jannh@google.com
-Cc: alexei.starovoitov@gmail.com, eddyz87@gmail.com, memxor@gmail.com, mhiramat@kernel.org, jolsa@kernel.org, akpm@linux-foundation.org, liam@infradead.org, surenb@google.com, david@kernel.org, vbabka@kernel.org, hughd@google.com, kees@kernel.org, mingo@redhat.com, tglx@kernel.org, x86@kernel.org, gourry@gourry.net, martin.kelly@crowdstrike.com, andrey.grodzovsky@crowdstrike.com, linux-open-source@crowdstrike.com, linux-trace-kernel@vger.kernel.org, linux-mm@kvack.org, linux-perf-users@vger.kernel.org
-In-Reply-To: <20261216034126.786115-4-jp.kobryn@linux.dev>
-References: <20261216034126.786115-1-jp.kobryn@linux.dev>
- <20261216034126.786115-4-jp.kobryn@linux.dev>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	imf20.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=OGuqA8TM;
+	spf=pass (imf20.hostedemail.com: domain of chenwandun1@gmail.com designates 74.125.227.131 as permitted sender) smtp.mailfrom=chenwandun1@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-pj2-f3.google.com with SMTP id 98e67ed59e1d1-3b52896ae66so877395a91.1
+        for <linux-mm@kvack.org>; Tue, 15 Dec 2026 20:17:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797394668; x=1797999468; darn=kvack.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/ZncG9HxzQD1f8Sxzl8mKyLRfwAtOQKxhepV/fdEgmI=;
+        b=OGuqA8TMpnqjBRUguyusOvyrojYiZ044jNh6OB4A5GNUx2JgN3sqbHbCcG0+7k3b12
+         MoC/cVIwfkV1OhC4xIClvw6B+QqJC5fh4PdM3WnaefwXPLcjTh3fKogSe8Or+x/X2U8r
+         bcbEyjQS/QgWCrHAdBIUE8glAuM3PbPA2CPZ2y9Zy5CeUR2UlZRMPuJBTu9CnqX2EFIW
+         +Yxtat75NfDOR1ua07ZuebTjLE3FaWDBjmQkHZg8e/LHPOJuqUie+NSnu96k4813BRLX
+         I0NbUzZiSxrj3ynZPQjuuViXMPxUYYJwQ+zHk+RHEk1Yj72dlM6c7fI2blDPnDsbOiAZ
+         i++g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797394668; x=1797999468;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/ZncG9HxzQD1f8Sxzl8mKyLRfwAtOQKxhepV/fdEgmI=;
+        b=Y6moqg5hvJWrwisd2hcH+YpqWnxJ0rg9cByNI26K8jJlj8Su7ZYSXqSAa5Iy2C1I7H
+         N/IEee9jzDYX3/2oDcRANt2kPGHKjL0PSqZIhiZo/vWOXlu/vaYadHacaHvQGUnoGom3
+         YsBA8nt7jqKKguetcq+IFhyKi3v1aSHhqPE1v2cUTSg3vdtJFdZ3vlqrNsEvGvxLo9wj
+         yVRe+d9EtayFrODyat/gkQc8XHkgkWVW5tK2/WZaA2LkB22c+fYqjCb4UYR/K8G5ZLuM
+         dmDzR5hXy9KkQdqbqiRGl1LbaDpnH+orc2FOZ74OoZ6CBoo96aRLoii7T8MLmt0ZMbfA
+         eiYQ==
+X-Forwarded-Encrypted: i=1; AL+hErH04ubzRKRNIg7g697VU7NvavmGZEoeebLa4WufcnUGsBN7khJaGHqtxjJVVOeuluyTFApR4VsN3Q==@kvack.org
+X-Gm-Message-State: AB4q+uGzrsN4RXCPxi82uSWhZtCSpUSqPeTJjMu4Cm0KuQZF6+yPc9lf
+	PqRo6b4tjZBgIFcLar7GnYDiCbKW6EGUpjQrZSO4nWX/ht4aup2SIUS6
+X-Gm-Gg: AZFdTZeRHEPfJJB98RxGkjlbLmBLimOemplf6vjcfpJOKjY8BJ6o3Tu6MrFAwvmyK8K
+	OYq7VZYJ/JKCib4A5BHKHVTSjVfv/K/Z27IYXggD6QzNIphUXSHmdPNIG/xihQ2SbjtQAdl+b4T
+	sHQdvqQ5Q5v6+oPojDfj5MfJRyVpNmJYLOEs9s7ON2edI/vuoaJjLpOVcWD9wQMeTwNt0yexKeC
+	7haIrww/aH6LRiPez1jr6nKEBErVmouTdsFzRRbcTIGevtjW/kMOuhFt99qyl7Y/kUc2X6M6rAd
+	7C7DKCANAg1CQmmeLeZKLxk0gCMU2gumDQp/HD2DofPAH4kCET6Ns0Rsy2rXl9zUaoyDD+ICdBj
+	Cu8ho0ZXO0Ln5oFsB0mZKJ67O8us0lpZV45xVV5J1FBodcUIBUxV3poOadHsfuMsF+v19T5VmK2
+	U3UvBLGkPXcoTxGolarNKNzjau6wCxpjL5qiqF247bZlAtggGEoRPlJ+aJm9Vnnq54B9fmPw7Qw
+	0JH7ACQvlte4meJNMO/fHCBKyn4LoUsmcgdUv4XjlTGZn0S64E7qtEt6JJSs9Xgz9t3UwmrpPr5
+	Ak2SqJ7Adz5pSonYpG83aBw83w+hZRjB276o3ocAzWimZtghxMH+XEf2M5du1+g=
+X-Received: by 2002:a17:90b:3985:b0:3b4:fa58:73d4 with SMTP id 98e67ed59e1d1-3b94ca46a63mr670346a91.50.1797394667683;
+        Tue, 15 Dec 2026 20:17:47 -0800 (PST)
+Received: from intel.company.local ([122.11.210.25])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934b95e36sm7146489a91.4.2026.12.15.20.17.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 20:17:46 -0800 (PST)
+From: Wandun Chen <chenwandun1@gmail.com>
+To: david@kernel.org,
+	vbabka@kernel.org,
+	rostedt@goodmis.org,
+	hannes@cmpxchg.org,
+	akpm@linux-foundation.org,
+	ljs@kernel.org,
+	bigeasy@linutronix.de,
+	clrkwllms@kernel.org,
+	hughd@google.com,
+	Alexander.Krabler@kuka.com
+Cc: liam@infradead.org,
+	rppt@kernel.org,
+	mhocko@suse.com,
+	mingo@redhat.com,
+	peterz@infradead.org,
+	juri.lelli@redhat.com,
+	vincent.guittot@linaro.org,
+	dietmar.eggemann@arm.com,
+	bsegall@google.com,
+	mgorman@suse.de,
+	vschneid@redhat.com,
+	kprateek.nayak@amd.com,
+	surenb@google.com,
+	brendan.jackman@linux.dev,
+	ziy@nvidia.com,
+	matthew.brost@intel.com,
+	joshua.hahnjy@gmail.com,
+	byungchul@sk.com,
+	gourry@gourry.net,
+	apopple@nvidia.com,
+	shakeel.butt@linux.dev,
+	pfalcato@suse.de,
+	jannh@google.com,
+	riel@surriel.com,
+	harry@kernel.org,
+	lance.yang@linux.dev,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev
+Subject: [PATCH v3 0/3] mm: avoid migration stalls when accessing mlocked memory
+Date: Wed, 16 Dec 2026 12:17:22 +0800
+Message-ID: <20261216041725.3378564-1-chenwandun1@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 04:00:31 +0000
-X-Rspamd-Server: rspam04
+Content-Transfer-Encoding: 8bit
+X-Stat-Signature: 57phie5kxtw6uq967twjdfqdmnx5ge3o
 X-Rspam-User:
-X-Rspamd-Queue-Id: E04E720016
-X-Stat-Signature: bodwko4j95nqamnmky8sm5u3ykjw8b7r
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797393635-96554
-X-HE-Meta: U2FsdGVkX19l9L/p2lmgjChtF9iAVKk4c1K+9V30YxgB4Co45oq16a5WCvPD8WfNYrEav9eJ+sv1REoNknsYzqbFbBZB5HvObASD5selxCMXr8w89iXO60F37QX2ZjIA4PixLXyyBSZqyPg1tfqcU/3Fjo5BWC5AcCuNkb5Mq6Rn5MuJldyMbqyMxVrURTeJ0UzsckkGptvzRvKbamRZr9Qci9nfz3I5WsbaKUUb3sSgloaAg1j52ayH5PgOXIfWsNcEB48KzHh1oNgQy654Jn09iN+SKO0DKr5LALzZW6kzjN1OacXiGeHC7yCIiMZivbu58SyC4ZKJk4F5YfZdmivND3xKx3UDKHheRDsFbO1UQPTl8PGduyiswaEHPJ/Bqx/c8g9g3jI0bwvy3r31AjNBmKH9CyMvzWP1A7cYYiA7dh5e9g2jiN77V8/7e8+Zfmi1DrWVnb3S7UkMGc0OVtAg03r2Ztl0KsG5Wj4qOfxXHccLmvp5/m1EyBZbZTihxGCxm6Z7DXy6igjbTYjnX4PjlRvgupdIKESm0J8rFo4L6tph23EgJ8mZUvG7am6MCAjAEBmForjjhzjDcvqRjur1C4qEHHbKrR7BYWQ0XMX91Ejpj8yuAj6fj6EtJOtw0KUojKSHN/5aEMmXUOsLZfBXfNYn8kzxRuyspTeAQv0hq49hrQH04aGlngo8WtmErpjScrAZwrucM+Fbg8KVzMoEnTKtLml0HocGpDw+WcEw+SfsKf4uTuPScyRRQ8v/CNdZRp/Ip0X7aEvTh79vAWgyzDs+j8w560tbGFWpppGLccR0LIPgXoydjoUvzwIG8t37S4JHJ1UvNIrdbyY6DtFouhw3U34QbmfoT4+uCAb1icjTcpxoeYTzJR6Bw5mlsH7TS2jt6SBJnMtfNpHrbIy2Fdtfbp25l/hmWlBq58oNawGzgKpM1/4M/CMvn/lEakZxhL5J/BYKW+pWUnv
- bdzkFHjE
- am5byoJFVkUvSEvYrC7VzjNmqv8QUz5i63p2cG0IpA+U5BA9DXtdDwBlH/4Dk8kDIun5RAYmkQFsyUtC8aMDapQazDNoYzs97G6Dw5vsSf8VEmaD6Mimtv7MtouBHZcqOhfef8ipjT1PwiA+YMU1/0wa5XCNtCzZYzPNpqP0YG6AnEyiOPDZIPtxRnvYvgj6kzceoHsDUwsCJlC7OZ7tkQ0shePVxuAs1ENUkihuSmncyYY/Imkdaj882rB137QkJ/qeP/T1IuvtIVytufZ1T2pEfbXI2SMKB+by1lXapSOR5se5abynEpNuDimPkyi3wCftDmRtaCB0dsyWaQZ+pUYFjly70xIGPbmRh5x0oSyuVL+72W2MsgRH4iNTyVVV2VRh51D5roo/IF50HPAvi2SlPPzWldyKouLXed0AY5Bc5ksh8vFLFWxMtdb9V7pw5iz2FASoikvPiBlI81uu7YfZ2T0KIFDWvhuMl7rholR31TbK15DR59si1oeQ2IFUkjrZrOkY5CzSVQEQbjLSXInN/JR8bgD9pLaWb+bGwkBdexSLwOAfEW0Vv+uR+n6dsEb7LFPFiwYcFmsmxOKKW483lwPokg66BEemprnvn26YUzehsuphzOKqUbbNOmzU6oZQJt+/GPjrSsytKeN6+J4d2oc5OSTRuMVTiNBjYHUGKEAqr4OPx04D8pPTvxmAA1UgTGdUUwMxuVJacapwEKtJoTk/k5RbqIyZajbBt+o3uq2LCiZcHgru6sSegjvCoSAjpDITzxU3OPGuL2pCrtaLkZGYxd50DhiCHRv0CkE3KG/SfQGVzoPv/f9YUAgFLIzik0J/aEm1Yfl0q+4TgIZAyHNRobLnizSnLCxlI6yohB3Tsvlqa8yOAwsj3f/rh7CzF63FcAVZ0w4QnA05cfvEc8Q==
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
+X-Rspamd-Queue-Id: 200251C0019
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1797394668-147139
+X-HE-Meta: U2FsdGVkX199KjupmikH7/JJTOpQrQPWzxFeDBhHJf0fOJP0oKU4DwZ1pito0DuSbWm2h9VsAc9viuLaizXhe3UuogB9dGv0oix5cZLp+XSLUz1nDg+MnCOuPeQm9IyWe1MF4knk8wquH9yraQdZpRbBzYKZiLVCPKAR+H4gU9prehOVU6zFll782psVVsNz1HJB8+7U3Y5ZsJdwwtv6asDlVEfd8LggvK5zFbMGsceYuO0Gz+8PkvzNkXOlS8UhJOK5dOgSPE5moSqnEpV2LRW0KtK0hKJMh7SFRH7QecXpSNJFx5UuMvXT/HVTgRWHaVKD51uTGv5fyyvkNfn7khZRE6lAeSdKGO5R6tfA39JbZ8v4PnB5h7evixHij2rb+r5XOcW2Xe0H6zxa3ek/8KFPzCrd19YbUyR6fdR0DpmP1ua+yOQqpMLYuWqrOYO9R5rsIg76brf1ecOlz9MZL5HWzalo47eqA+qc7W5d/29o/tUTHLjEpqMyqChyAOV56/+sGXRGhptfqXyF+9asbIKUBvpqoEaAKmoC2W6imild48M9H8TKXwuKYc20tOkgeu3NJLLMgZFCXHSkSTEfdsw5f8cpeiyiXax5wDAZE4qs58PW57Ch6+Vntdpe/mTtCIvGVbJxe9QWDcl7C5StvxTFIxtjY529Dcg6CiKGCVuLfV7yUj/hkKZVHlzHciGYYzYoD0orN2DcTkg3UZ1KC7j212XHhly0ORFMCT4sTE7DXRAdXYjlKC8rYtlc6ck7kH/ccFlFq0JD6RqwiL+1tcEtybWXGX0yi6g72Jre66L9VSz7NU96gulepP7xxAKaBeZi8qGs8HkbJT7iMj8Pk6/ISMAV7PHJIkAAKie5fxwzEpqkMNPwU6l0QF3pems44Lam4KXIGG0+Ft+QwlsF8VrjFdUa3hgR0kfpEXrOZyOr00nmb49KezwHTmUxzrIUiNFYM0TYxqsbt2Sf84h
+ C4bKgsG9
+ 1qBQJ6NGIFox9VGFkVd3EEZ4xH/iT4Ha7jGi0CK0eFkcItupewj0sua05+oXlFgudRKXoQhtmFGbk6+u36YyGxX2CYVIPgRPMWw4j4ewY8JBQIO5eMbn08HUGivwhwEGEIGaemPg5ovNJqQhhRM++ca2jrzNR2zCUbg2/rEpBEMH7qvJGj+aUaZzYS+HSl/DNhWJnuu6leLPb9/Oh9dxnFKuG9nk8AEz8Nj5p9f3jzzsZXZ/zvyz4EykgzS8G0d1gAP7Sw6KNf59QN9SXhdmBs4+L8PTMzUob2CjSkhtj5DakhzgDUsG06umvkZ6fTk5v6WH6m3m7CETSGGcZ4SK1Tl2/fV/HPR7Bk6voNhgU9ss3w+GaPnTvxKF9rbNS/IH+RGY+rWyiNyNzV4/qsUlnAWVjlei7jUD6UoGNac4CT4XYHgLYaEIA9uF752v7oo3UkLgIjfjHLM3CPaTni1S403jHbvC8c7ddPZyfqrEumxKfrXxTGJ96PtVyzaV1YLeBcbXHsCYy+iHKeQWgqoIoZdy5oi1VzFMXFL6cKRb+7DCJ6x3t1FnGRD5cnO1wq0i2Au5kktBC0TCw2Ck5Is24YI6sB10EE+xXfYZ4Lv5dwTdUbUFpsAI4EebrrIx3ZSYGKNQrbFr9W181kowP4HKtoov/Xy7ZT+xce5mwvV/7GXujdouKkVCF0epbykzxzBUXRnarXrPQzZJ/AtPcLiFKhY0M9WBqALNdnpDkfjGoIefcuyc0Ulk1TqmMXOQPyJL+gceYnhANIbDMXRssQGHtVwpda+9UqCFTztsHCxUywsbj4GxtVEbGiIDY9zEMEFyjRvXAsnZcLbFrLDxKK3oPfZ2xvw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,259 +156,71 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issues to consider:
-- [High] uprobes: unguarded remove_breakpoint() in
-  uprobe_flush_pending_mm()
-- [High] uprobes: unaccounted GFP_KERNEL fixup amplification in
-  dup_mmap()
-- [Medium] uprobes: O(M) COW breaks for active probes in
-  uprobe_flush_pending_mm()
-- [Medium] uprobes: 13-bucket mutex contention in dup_mmap() via
-  uprobe_queue_fixup()
-- [Low] uprobes: bitwise OR of negative errnos in
-  register_for_each_vma()
-- [Low] uprobes: packed uprobes_fork_deferred in __read_mostly causes
-  false sharing
-- [Low] fork: dead if (!err) branch left in dup_mm() error path
---
+From: Wandun Chen <chenwandun@lixiang.com>
 
-commit 3d961b2087af6c834d2768fa2e734a774962a0fb
-Author: JP Kobryn (CrowdStrike) <jp.kobryn@linux.dev>
+Real-time applications mlock memory to avoid page faults. If compaction
+installs a migration entry in a locked VMA, a task accessing the page
+can still fault and wait for migration without priority inheritance.
+Alexander Krabler reported stalls of up to 1.1 ms during compaction on
+PREEMPT_RT [1].
 
-uprobes: Replace dup_mmap_sem with per-file synchronization
+Even with compact_unevictable_allowed=0 (the default on PREEMPT_RT),
+compaction can still install migration entries in locked VMAs and
+cause latency spikes on RT kernels. This can happen in the following
+cases.
 
-This commit removes the global dup_mmap_sem rwsem and replaces it with a
-per-mapping counter table and per-mm deferred fixup list to synchronize
-uprobe registration/unregistration with fork().
+1. The mlock LRU batch sets PG_unevictable after PG_mlocked. Isolation,                                                                                                                  
+   which checks only PG_unevictable, can select a folio in that window. 
+2. Even if compaction also checks PG_mlocked at isolation time, mlock can
+   still set it after the folio has been isolated.
+3. A partial munlock() can clear PG_mlocked on a large folio while some
+   pages remain mapped in a locked VMA.
 
-> diff --git a/kernel/events/uprobes.c b/kernel/events/uprobes.c
-> index c47b1ee266d51..0cfc65242e1a4 100644
-> --- a/kernel/events/uprobes.c
-> +++ b/kernel/events/uprobes.c
-> @@ -51,7 +50,21 @@ static seqcount_rwlock_t uprobes_seqcount =3D SEQCNT_R=
-WLOCK_ZERO(uprobes_seqcount,
->  static struct mutex uprobes_mmap_mutex[UPROBES_HASH_SZ];
->  #define uprobes_mmap_hash(v)	(&uprobes_mmap_mutex[((unsigned long)(v)) %=
- UPROBES_HASH_SZ])
-> =20
-> -DEFINE_STATIC_PERCPU_RWSEM(dup_mmap_sem);
-> +atomic_t uprobes_fork_deferred[1 << UPROBES_FORK_DEFERRED_BITS] __read_m=
-ostly;
+The series is organized as follows:
+Patch 1: adds a per-task context so the migration code can detect
+         when the current task is running compaction.
 
-[Severity: Low]
-Should uprobes_fork_deferred be kept out of __read_mostly and cacheline
-aligned?
+Patch 2: makes compaction skip mlocked folios and check for locked
+         VMAs under the page table lock before installing migration
+	 entries.
 
-Putting 256 mutable 4-byte counters in __read_mostly without alignment
-shares boundary cachelines with unrelated read-mostly globals and packs
-16 buckets per 64-byte line.  During a uprobe toggle, atomic_inc() and
-atomic_dec() bounce those cachelines against concurrent fork() callers
-checking uprobes_fork_deferred_check() inside i_mmap_lock_write().
+Patch 3: makes the mlock walk wait for migration entries it encounters
+         when compact_unevictable_allowed is 0.
 
-[ ... ]
+v2 -> v3:
+1. Rework the first two patches, drop the tracepoint and defer CMA [2].
+2. Retry the mlock walk at the same address to avoid double counting.
+3. Drop the Fixes tags. The issues addressed by this series are
+   longstanding and cannot be attributed to a single commit.
+4. Rebase on mm/core.git for-next
 
-> +/* Queue the fixup in the associated mm-specific uprobes_state. */
-> +static int __queue_uprobe_fixup(struct uprobe *uprobe,
-> +		struct vm_area_struct *vma, unsigned long vaddr)
-> +{
-> +	struct uprobe_fixup *fixup;
-> +
-> +	mmap_assert_write_locked(vma->vm_mm);
-> +
-> +	fixup =3D kmalloc_obj(*fixup);
-> +	if (!fixup)
-> +		return -ENOMEM;
-> +
-> +	fixup->uprobe =3D get_uprobe(uprobe);
-> +	fixup->file =3D get_file(vma->vm_file);
-> +	fixup->vaddr =3D vaddr;
-> +	list_add_tail(&fixup->list,
-> +		&vma->vm_mm->uprobes_state.pending_fixups);
-> +
-> +	return 0;
-> +}
+Follow-up work
+1. Address CMA migration of mlocked pages in a separate series.
+2. Avoid unnecessary migration retries when compaction encounters a locked
+   vma.
 
-[Severity: High]
-Can an unprivileged user pin gigabytes of unaccounted kernel memory here
-during fork()?
+[1] https://lore.kernel.org/all/DU0PR01MB10385345F7153F334100981888259A@DU0PR01MB10385.eurprd01.prod.exchangelabs.com/
+[2] https://lore.kernel.org/lkml/20260707125925.3725177-5-chenwandun1@gmail.com/
 
-kmalloc_obj(*fixup) uses GFP_KERNEL instead of GFP_KERNEL_ACCOUNT, so
-these allocations are not charged to the forking task's memory cgroup.
-If a shared library has many uprobes attached and a toggle is in flight,
-a task mapping that file up to vm.max_map_count times allocates one
-uprobe_fixup per (VMA, uprobe) pair in dup_mmap() -> uprobe_queue_fixup()
-with no deduplication and no fatal_signal_pending() check, holding all of
-them until uprobe_flush_pending_mm() runs.
+v2: https://lore.kernel.org/lkml/20260707125925.3725177-1-chenwandun1@gmail.com/
 
-With 65,530 VMAs and 1,000 uprobes, a single fork() pins around 4 GB of
-unaccounted slab memory, bypassing cgroup limits and risking host OOM.
+Wandun Chen (3):
+  mm/compaction: prepare a per-task context to detect compaction
+  mm/migrate: skip mlocked folios during compaction migration
+  mm/mlock: wait for migration entries during the mlock walk
 
-[ ... ]
+ include/linux/leafops.h | 11 ++++++++
+ include/linux/sched.h   |  4 +--
+ kernel/sched/core.c     |  2 +-
+ mm/compaction.c         | 16 ++++++++++--
+ mm/internal.h           | 58 ++++++++++++++++++++++++++++++++++++-----
+ mm/migrate.c            | 14 ++++++++--
+ mm/mlock.c              | 32 ++++++++++++++++++-----
+ mm/page_alloc.c         | 13 ++++++---
+ mm/rmap.c               |  7 +++++
+ 9 files changed, 132 insertions(+), 25 deletions(-)
 
-> @@ -1312,7 +1363,9 @@ register_for_each_vma(struct uprobe *uprobe, struct=
- uprobe_consumer *new)
->  		    vaddr_to_offset(vma, info->vaddr) !=3D uprobe->offset)
->  			goto unlock;
-> =20
-> -		if (is_register) {
-> +		if (mm->uprobes_state.in_fork) {
-> +			err |=3D __queue_uprobe_fixup(uprobe, vma, info->vaddr);
-> +		} else if (is_register) {
+-- 
+2.43.0
 
-[Severity: Low]
-Can bitwise-ORing __queue_uprobe_fixup()'s return value into err corrupt
-the errno returned by register_for_each_vma()?
-
-When is_register is false, the loop does not stop on the first error, so
-an -ENOMEM here ORed with an earlier failure such as -EFAULT produces an
-unrelated errno (-ECHILD) that propagates out of uprobe_apply().
-Preserving the first error instead of using |=3D avoids this.
-
-[ ... ]
-
-> +int uprobe_queue_fixup(struct vm_area_struct *vma)
-> +{
-> +	struct list_head candidate_uprobes;
-> +	struct uprobe *uprobe, *u;
-> +	struct inode *inode;
-> +	int ret =3D 0;
-> +
-> +	if (!valid_vma(vma, false))
-> +		return 0;
-> +
-> +	inode =3D file_inode(vma->vm_file);
-> +	if (!inode)
-> +		return 0;
-> +
-> +	mutex_lock(uprobes_mmap_hash(inode));
-> +	build_probe_list(inode, vma, vma->vm_start, vma->vm_end, &candidate_upr=
-obes);
-
-[Severity: Medium]
-Can acquiring uprobes_mmap_hash(inode) here stall fork() and the parent's
-mmap_lock behind unrelated uprobe_mmap() calls?
-
-dup_mmap() calls uprobe_queue_fixup() while holding both oldmm->mmap_lock
-and mm->mmap_lock for write, even on a 1-in-256 hash collision for a file
-with no uprobes attached.  uprobes_mmap_mutex[] has only 13 buckets, and
-uprobe_mmap() holds the same bucket mutex across install_breakpoint()
-disk I/O and get_user_pages_remote().
-
-While register_for_each_vma() is stalled on another process's busy
-mmap_lock, uprobes_fork_deferred stays non-zero, so concurrent forks can
-block on that mutex while holding oldmm->mmap_lock for write.
-
-[ ... ]
-
-> +/* Use after fork to drain pending fixups for given mm. */
-> +void uprobe_flush_pending_mm(struct mm_struct *mm)
-> +{
-> +	struct uprobes_state *state =3D &mm->uprobes_state;
-> +	struct list_head *fixup_list =3D &state->pending_fixups;
-> +	struct uprobe_fixup *fixup, *f;
-> +
-> +	mmap_write_lock(mm);
-> +
-> +	list_for_each_entry_safe(fixup, f, fixup_list, list) {
-> +		struct vm_area_struct *vma;
-> +
-> +		vma =3D find_vma(mm, fixup->vaddr);
-> +		if (!vma || (fixup->vaddr < vma->vm_start) || !valid_vma(vma, false))
-> +			goto loop_discard;
-> +		if (file_inode(vma->vm_file) !=3D fixup->uprobe->inode)
-> +			goto loop_discard;
-> +		if (vaddr_to_offset(vma, fixup->vaddr) !=3D fixup->uprobe->offset)
-> +			goto loop_discard;
-> +
-> +		if (filter_chain(fixup->uprobe, mm)) {
-> +			if (valid_vma(vma, true))
-> +				install_breakpoint(fixup->uprobe, vma, fixup->vaddr);
-
-[Severity: Medium]
-Does calling install_breakpoint() on every queued fixup break COW for all
-already-installed uprobes in the forked child?
-
-When uprobes_fork_deferred_check() hits (including on a hash collision),
-uprobe_queue_fixup() queues every uprobe overlapping the VMA.  During
-flush, install_breakpoint() -> uprobe_write() passes
-FOLL_WRITE | FOLL_SPLIT_PMD to get_user_pages_remote() before
-verify_opcode() checks whether the breakpoint is already present.
-
-Because fork() cleared PageAnonExclusive on the shared probed pages, GUP
-forces a write fault and 4 KB page copy for every already-active probe in
-the child, duplicating anonymous RSS even though no opcode changes.
-
-> +		} else if (remove_breakpoint(fixup->uprobe, vma, fixup->vaddr) &&
-> +				!fatal_signal_pending(current)) {
-> +			uprobe_warn(current, "remove after fork, leaking uprobe");
-> +			get_uprobe(fixup->uprobe);
-> +		}
-> +
-> +loop_discard:
-> +		free_uprobe_fixup(fixup);
-> +	}
-
-[Severity: High]
-Is it safe to call remove_breakpoint() here without checking
-MMF_HAS_UPROBES or synchronizing with prepare_uprobe()?
-
-Because build_map_info() prepends VMAs LIFO and dup_mmap() inserts the
-child VMA after the parent, register_for_each_vma() can queue a fixup on
-the child before prepare_uprobe() has initialized uprobe->arch on the
-parent:
-
-CPU0 (register_for_each_vma)        CPU1 (uprobe_flush_pending_mm)
-build_map_info()
-mmap_write_lock(newmm)
-  __queue_uprobe_fixup(...)
-mmap_write_unlock(newmm)
-                                    mmap_write_lock(newmm)
-mmap_write_lock(oldmm)                filter_chain() -> false
-  install_breakpoint()                remove_breakpoint()
-    prepare_uprobe()                    set_orig_insn()
-      copy_insn() -> arch.insn            reads arch.flags / arch.insn
-      arch_uprobe_analyze_insn()            <-- data race / reads 0x00
-
-Without checking UPROBE_COPY_INSN (with smp_rmb()) and MMF_HAS_UPROBES,
-set_orig_insn() races with prepare_uprobe() and can pass zeroed or torn
-bytes to uprobe_write_opcode().  If the child page contains a ptrace or
-gdb breakpoint, verify_opcode() treats it as ours and overwrites it with
-0x00 (or removes a debugger breakpoint in an mm that never had uprobes).
-
-In addition, if remove_breakpoint() fails (for example from an SDT
-ref_ctr underflow on an mm without uprobes, or a truncated file),
-get_uprobe() permanently leaks the uprobe in uprobes_tree while
-free_uprobe_fixup() immediately calls fput(fixup->file), leaving a
-dangling uprobe->inode pointer once the file is closed.
-
-Similarly, in register_for_each_vma(), the in_fork branch queues fixups
-without checking MMF_HAS_UPROBES on unregister, so an -ENOMEM there can
-cause uprobe_unregister_nosync() to leak the uprobe even when the child
-has no uprobes.
-
-[ ... ]
-
-> diff --git a/kernel/fork.c b/kernel/fork.c
-> index 120a56756abcc..de8f997e7f74d 100644
-> --- a/kernel/fork.c
-> +++ b/kernel/fork.c
-> @@ -1566,8 +1566,6 @@ static struct mm_struct *dup_mm(struct task_struct =
-*tsk,
->  	mmput(mm);
->  	if (!err)
->  		return NULL;
-> -fail_uprobe:
-> -	uprobe_end_dup_mmap();
->  fail_nomem:
->  	return NULL;
->  }
-
-[Severity: Low]
-Can the "if (!err) return NULL;" check be removed now that the
-fail_uprobe label is gone?  Both branches immediately return NULL.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216034126.7861=
-15-1-jp.kobryn@linux.dev?part=3D3
 
