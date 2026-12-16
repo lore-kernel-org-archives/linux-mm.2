@@ -1,82 +1,82 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5FC13606A31F
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 10:08:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 47DE5606A331
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 10:09:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=YrCpSBxU
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=mBe/bp/d
 Received: by kanga.kvack.org (Postfix)
-	id 79F616B05C8; Wed, 16 Dec 2026 05:08:42 -0500 (EST)
+	id 4BA6E6B05C9; Wed, 16 Dec 2026 05:09:21 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 74FC86B05D2; Wed, 16 Dec 2026 05:08:42 -0500 (EST)
+	id 491716B05D2; Wed, 16 Dec 2026 05:09:21 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 665976B05D3; Wed, 16 Dec 2026 05:08:42 -0500 (EST)
+	id 380D76B05D3; Wed, 16 Dec 2026 05:09:21 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 303366B05C8
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 05:08:42 -0500 (EST)
-Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 9DCEE809A8
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 10:08:41 +0000 (UTC)
-X-FDA: 85549422042.22.7C05114
-Received: from pdx-out-015.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-015.esa.us-west-2.outbound.mail-perimeter.amazon.com [50.112.246.219])
-	by imf07.hostedemail.com (Postfix) with ESMTP id 436B040002
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 10:08:39 +0000 (UTC)
-Authentication-Results: imf07.hostedemail.com;
-	dkim=pass header.d=amazon.com header.s=amazoncorp2 header.b=YrCpSBxU;
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id F3F806B05C9
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 05:09:20 -0500 (EST)
+Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 68682120910
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 10:09:20 +0000 (UTC)
+X-FDA: 85549423680.13.C29B385
+Received: from pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.13.214.179])
+	by imf10.hostedemail.com (Postfix) with ESMTP id 2375CC001C
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 10:09:17 +0000 (UTC)
+Authentication-Results: imf10.hostedemail.com;
+	dkim=pass header.d=amazon.com header.s=amazoncorp2 header.b="mBe/bp/d";
 	dmarc=pass (policy=quarantine) header.from=amazon.com;
-	spf=pass (imf07.hostedemail.com: domain of "prvs=8037e1a14=graf@amazon.de" designates 50.112.246.219 as permitted sender) smtp.mailfrom="prvs=8037e1a14=graf@amazon.de"
+	spf=pass (imf10.hostedemail.com: domain of "prvs=8037e1a14=graf@amazon.de" designates 52.13.214.179 as permitted sender) smtp.mailfrom="prvs=8037e1a14=graf@amazon.de"
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797415719;
-	b=siqLEQsZsawxgwTjZZIey2Zyn2M2q/LhoFqOerQl1tn6Ex0GMsuZ7ZtSLZ25ZedOONLTN+
-	4eZ1fQdOnAh8zrYyeREC5ZE9n2Pg1mjN6YY7SdbAa9S7ye/zMMJV4/M2lnY5CLCzXx++Ki
-	0TQhXHvQ2h7x22hSa0EGRR23UHwTO3I=
+	t=1797415758;
+	b=yQl6yX9Z2uL/PuSxJYSXOhdF673GcbqL1tTRY1my616xopSl3e5YU/TNiJzcxCQcdHHM4X
+	OdCc2jLsdI3Rhz1s3k+IBERoYvDFyb/cNwiyXU+GHs0QKHoUlS68roGp4Ms83l/jkQxMTe
+	3McioiLaZVRurxn6kSDfeRLQv95+29U=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797415719;
+	s=arc-20220608; t=1797415758;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=1OctvE6qb3WdNV8G4DKpXavLdGZl5FcKuO7OLl3Fnik=;
-	b=nXf3xvZhRtE9fp8cIw4vc8+LUnkwgGUu2lKI+cv8V5lNmzQDTsF5yTDAsjbS/6wzLNxbUE
-	5IKsaZmnj2Pt7HXm3+wgwJkrjtaSVa3+gGhbdmIFhDWmsr1RhBT9YAjDc7u1Eg3zQ3kd5z
-	Ja9ZdpFfivvNX2IE6qF7+wKFOmxATSw=
+	bh=0M1hPpHEiJ1+pX3ArWreLhq4vIawLmhJVk3SGyzCCgo=;
+	b=sVr4HiEqcbltUnofOixRDFCkKy20hi9X8xG0Q9IWeUU/STkbpStoPjzg63Zyuw85ChO67j
+	VFvC5fMX/qbOiZ+44eNo2uFnZQ12OniQrSr0FqOWA63wjHOUcsjcr7RFBTSXT9NlAoZykC
+	2TpEW2zSh8snoVJDkwShzGvu9+VOrro=
 ARC-Authentication-Results: i=1;
-	imf07.hostedemail.com;
-	dkim=pass header.d=amazon.com header.s=amazoncorp2 header.b=YrCpSBxU;
+	imf10.hostedemail.com;
+	dkim=pass header.d=amazon.com header.s=amazoncorp2 header.b="mBe/bp/d";
 	dmarc=pass (policy=quarantine) header.from=amazon.com;
-	spf=pass (imf07.hostedemail.com: domain of "prvs=8037e1a14=graf@amazon.de" designates 50.112.246.219 as permitted sender) smtp.mailfrom="prvs=8037e1a14=graf@amazon.de"
+	spf=pass (imf10.hostedemail.com: domain of "prvs=8037e1a14=graf@amazon.de" designates 52.13.214.179 as permitted sender) smtp.mailfrom="prvs=8037e1a14=graf@amazon.de"
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1797415719; x=1828951719;
+  t=1797415758; x=1828951758;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=1OctvE6qb3WdNV8G4DKpXavLdGZl5FcKuO7OLl3Fnik=;
-  b=YrCpSBxUhK5cIgFVX0OqQwxH5duXADhECPpoLDW5UI2ZJxT5GqbIZ2zC
-   j+cpLl/sg9JALdzWRqbXFeqWaDoXK9Ct3+52oiQfTkB+u+oQ9Oy7RImOb
-   8KmziVnwI1xGhC4+pvprhCZkeyZgn/iTWxVWh4S2Lxx0RmVRVS/djLL8O
-   hDaN+31S42k53KGH1Rl40467Gb6fKac48dl8HG8UKUH8JCg3CFUth/JDw
-   YS55YHrqrcBc9uADji/bS0JIl8Y/7AXAVe9tUcZBEEGpjRoOSqQmv0LcS
-   hHLGeWefhXFknpkB+hk7u3PN9siiHqKADy+xebpL8Zd85ZksbMrPEzfrg
-   A==;
-X-CSE-ConnectionGUID: bEaITex8TL+T4U8YjvgvUQ==
-X-CSE-MsgGUID: KIIjS8MzQheGrXjzr9NEBA==
+  bh=0M1hPpHEiJ1+pX3ArWreLhq4vIawLmhJVk3SGyzCCgo=;
+  b=mBe/bp/dRfqHX6MwACa68N+9dcGNQvQrbMZJmVpG+pxrjUR4TAvywQIm
+   GNFcGArjAgQui1fl+gHXNjhtg3/QQu5ND5GrcSBe+Xg5GitaFdcJma2Ve
+   bP4E0gdGNFjUEhntWqsdFhe63pgnRbr4Zz2sssBKEfrAVVxEJ1LgwkccC
+   58mockzpB9cWMQMk6gvCb4bqW/D7zPAO4EEGJPqGpQNoa+uCVGfflQj57
+   +ce/a1Tjdj0A2xFuhvzZqD5ZJQEGhvqpoEvQ+d5uN+pMOr/aAjZvVnzyl
+   lC5j2gbOFx0eVTSO+OCax3aQFVWmoXJvRuCFPwj+gAs9VgTjfoa7I8arO
+   Q==;
+X-CSE-ConnectionGUID: uvPa/o0nT6K6wNOqwjwB3w==
+X-CSE-MsgGUID: OXtCk4UyTGyGYp/qnkC6yw==
 X-IronPort-AV: E=Sophos;i="6.29,106,1794873600"; 
-   d="scan'208";a="36943952"
-Received: from ip-10-5-12-219.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.12.219])
-  by internal-pdx-out-015.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 10:08:38 +0000
-Received: from EX19MTAUWC001.ant.amazon.com [205.251.233.53:14635]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.26.220:2525] with esmtp (Farcaster)
- id 06d3f1e4-6de7-4e86-be3b-773cde62401f; Wed, 16 Dec 2026 10:08:37 +0000 (UTC)
-X-Farcaster-Flow-ID: 06d3f1e4-6de7-4e86-be3b-773cde62401f
+   d="scan'208";a="37097704"
+Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
+  by internal-pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 10:09:14 +0000
+Received: from EX19MTAUWB002.ant.amazon.com [205.251.233.111:14426]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.48.71:2525] with esmtp (Farcaster)
+ id c9d18cbd-135e-4bbb-963d-944d059615c7; Wed, 16 Dec 2026 10:09:14 +0000 (UTC)
+X-Farcaster-Flow-ID: c9d18cbd-135e-4bbb-963d-944d059615c7
 Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWC001.ant.amazon.com (10.250.64.174) with Microsoft SMTP Server
+ EX19MTAUWB002.ant.amazon.com (10.250.64.231) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 16 Dec 2026 10:08:37 +0000
+ Wed, 16 Dec 2026 10:09:12 +0000
 Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
  EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 16 Dec 2026 10:08:33 +0000
+ Wed, 16 Dec 2026 10:09:08 +0000
 From: Alexander Graf <graf@amazon.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
 	<arnd@arndb.de>
@@ -91,9 +91,9 @@ CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
 	<david@kernel.org>, Mike Rapoport <rppt@kernel.org>, <diapop@amazon.com>,
 	<mancio@amazon.com>, <mknaust@amazon.com>, <nh-open-source@amazon.com>,
 	<kvm@vger.kernel.org>, <virtualization@lists.linux.dev>, <linux-mm@kvack.org>
-Subject: [PATCH v2 22/40] nitro_enclaves: Expose slot pool state under sysfs
-Date: Wed, 16 Dec 2026 09:54:58 +0000
-Message-ID: <051de8133bf8a687c842d6d5a6d9246cca073fc1.1797067767.git.graf@amazon.com>
+Subject: [PATCH v2 23/40] nitro_enclaves: Add the device add command
+Date: Wed, 16 Dec 2026 09:54:59 +0000
+Message-ID: <172a22aa494a239275e66c00befe39d49b3d34a7.1797067767.git.graf@amazon.com>
 X-Mailer: git-send-email 2.47.1
 In-Reply-To: <cover.1797062402.git.graf@amazon.com>
 References: <cover.1797062402.git.graf@amazon.com>
@@ -101,21 +101,21 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWA001.ant.amazon.com (10.13.139.88) To
+X-ClientProxiedBy: EX19D031UWA002.ant.amazon.com (10.13.139.96) To
  EX19D001UWA001.ant.amazon.com (10.13.138.214)
-X-Rspamd-Server: rspam11
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Stat-Signature: xfhap4x8zbcx99cma4bcd53k5pt1eg3p
 X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 436B040002
-X-HE-Tag: 1797415719-507559
-X-HE-Meta: U2FsdGVkX192WFtww4ugEbogm7Hqbdz+OoWtDRxXHXc6F5oHBpMZZrGAYAXhKJzdTLs7rOsGwpFyrrHNHIqPGtdFld04ay4QqlhKaS3Mr5ni1LZZ6FunNxRSaeH9lDBKfoJMO1hD4rFGOibJGZwfJVHxpbeMvxbeq/CQkmkpBvySHhcM4bk3fcv8t/MAjNq9Wlj/zP/PGDzsY59FTD5RH/pH5YdTgJpVjHjtaaLHyI7bR5HwqbwG3JpxOu7GXPDDF/+fgIZin9YkEt8+DIa/daQyHu+PVdSjnCr0QU5/dR37AM1vzB5lGNQUArzqDf4RRIVFSJAb3WZrS4M4VeJTQa1ygh0RrLISSKVoKexvglQK6nDNDTW0S42ofHjmIeJ4/kTpvLxWb90/9x4R7RK8JwXhmAIzAhLZys9+sVEe6U8ZMMlqSyqZOPkGj392Rpg1QeqikvgQ1PvxmjgOr0Fs5strEDGjCYuGyIOQDXNb/UqRhpiarMN6izhXsR4BlrPEs2oHgAIELG1ItS1H28f+D1UbfWXj67lE95tpc2YEibFYcWESUznDkhBXw0DGkxZgysC52Tjmcry+0O5iFfHmXvd0QhCwrbFMKb63I9xvpyp7d9wUQERu33hibBXDaRA+VJzNHWJZMX9b7Kb+nNzqX6jKsMpQZDaSzC1cUi6OaBXTHFUVzFpVZcWeAtEitIBBCZ1FNHyYeZFx1cGHWIhRGSziEUUkO11fl6hTic5BUu9TPFHcV+Zx2hdSd5DivAgY0mTmtokjRf+QGa5VPKTW1TwvJhB+s8RmUnnzvlvfoObZQjYqSrAaN/EPepy/tJwQW6Ak8/Lnoiy3PoZEF1WQP6dPpMYm0NVHm1gaos+4lFc92fp8DMTEeYltre1x43Lb0cPZCFtXSSP3tUN6bQehg4LEs3jaDRcxqKmF1u39agF6YS6czUUge/tCPJpROhYgARY/A2mtRX5yUgPeU32
- byF9lHs7
- uIhyM82v7sYYTaB8rr59UoP+NFwYnR7Akj9kySJzpIpovlugKrfNgMdUgJU5uMIGE8Bea+dZZH7i6uSRr/cW/jttglZUa9Pi946rfs1n6ojpEs2y02Pmo81mweU3RUz62HcaN9Wa8+D8UFIF4QRq1ZXFmsI19mX6BGwMBSaXQqPQSV+u7sfYHbDKVUf9dzKn/Ze9g5IVgQodMvQUM7ghYZA8wDI4lMHiflBL4vZ/UXdStDF/QXs9EW2ZQ4csQnBhpOnDnTrikHWSQE2m6Qb7Urxei62IXn3VXIriP+mIBTtqIurij+DojsOwmTC0ePG5cvSQfumMmIW2J9CZmk/Quo8LG1D7TVXhsKzwcKlAUg760Wr9msr121XT55aS8fnmSHGtONL8HGZKKU/CFk3ZuP+/zvffGYQFfLI3xcUWaoLS41+giVGxMSLKoBR/ZSw+YFdTXxyVZE4LLMRon+bkvTn2iAgjz2V3CwNEj9zhlIQfg95bsrmktXZB+uC4GrTvJBazl+frC0HYHyxfDNo93/e3SRZgo3UGY/WuSeG+/Rxf2hfD3HU4xwlUVdMuWFR7o7AuZkEIzjxgJf28xg0OpLOZ3YSm5JxpiFIVJCXHdAuFxkL7HARYEnUrB6cv0WANmkIH39rf8heRVE3y4kYnby+OhiuzlvE8srjMW0uDip39+ZiQyAUMH06zkLTBZryXFm7FhdU2U16tcQivxZr/03vs09RVt8OcpPX1/bkEwQFYdkIQBc5gp7/BrcouaoTGrX/lCEh16hzwtwRKKln4J7+V/+0mwO0ar7j7P8hiN8RbLpOCWUwOBgLhA3MUAMleY22vFL+hjmvY/K+f359Dk17wMh9w0z8CeSebh8zTylK3ELaggNxLFxK3BGbswXqeKTm1jl5LZbdFVS0RIidWHu6sxt91vLbzk4fbJM3RnvRjUg2O1h2/L1NzwrhOZalip8+7z1MKwIFNT1DEA06l5UmrJvQ==
+X-Stat-Signature: n7p9i1kkj3mdfn3yyn3y6t7xybpr3mb1
+X-Rspamd-Queue-Id: 2375CC001C
+X-HE-Tag: 1797415757-943562
+X-HE-Meta: U2FsdGVkX1+RHsWVz4Psum5JKVqGwkX/iLceDVZs8Vq7xW3t3fZyUd7Ac07IuFmrt+molgwtyOVv9Ft69grw2sD4Fo3iXTBjQgl0VvWI4rCUlMDr3ppBV0XcOq2LrwozKLqqP7perU12VM38owGq1PYJFLyz9O3H6UUXkwjJKQWAXDdR9kHM9sPeE8ePl0XxBr08BKTIkICj0YgMbNN9F+h4bvTW/CO6CNrqGbsUhG5j8F36XLMuAh6G/V8e22hym76sBV0G0ID4Xm9TGCLxIolPnW5Fdyvn1d1OEpZLR9694gSIGjVmLvt2N++EVsFddl4s8SMDysYFtgOZzmi4mxcYRVCx+QZxBMYtIrooKZkTyCdLfJrGB6sl/lFWa9daDZoMvwAEfdnDJVLcpc+t09aarkqXQdwvIPVM64UHnzJ73NpPeIBErDZA2KMqdwqW0cCR7qB7x3jwUgPLK1ZV+wMT1jxYSVrntEPIQ1Cwm28qG38rJcFD/JoVTrJA0EVrVfFmtTCt3OFlmY/qhi8WuglfbTmSlG4AGWzXaqsfRvJ3t0IMV8iZvmSCirmdv4a4EVPtj4Og+gs3Mfa6IGMWu3DjSm/ZT9h7DqSbUIx+X2qwMwllrAFbPE41cApYO8VIxB5R/fy9Dt8QbUmChcBIQw5REbqk437R6qF/0AeE0lpAY97515sAMHvXDKdTWx9nLIm4OmOmEqxjn6bWnnYR+elHSViM7Nx5E756dAoWdZ8W/7CGOruBUEdsiengWY2JD8QA8JUS7D9Jz4eW3EtHRNOH9IkKhqfih/6YHJQ/6lCIdKk06i8QBu9vlNUKZTiYH/DxPx5+O5Ut9oCge7wAEqRjvbBMmGBgd7V3o0BBXkETfx+PyL92a1jSBCYfKCY+BAKGjVjn8+b0852ZL5UMM6ssmMKkuc8b2a8w2avHZC7PMV+WNZsNNW9fKAKfTpCFD6NVbXcrIJ0zxYrd7KB
+ 5OfpHYID
+ 87d8TeMsWXAb3BQsYF+p1bjNlbQeLHrRaWDbDuQTCUUbl3RJF8jF3XpVoqQlx7RSQQwG6XsMkTjbp4ZBZufhb/YfqzcHPMa32Kp79DS2LQnaIQIXn0wRjwUqkXL0g3tfYCpAmOAeLt9slP4sOsgrd+5oNWoxtHdzE0O+wmQv5LmqztPPCnZwgunBS3Si7F8PAhB6EjAlmRXb14vR+P7gxTyRC7ORYcqG8VJrUhSVyzwZtGZBdOvrLH86diADXTfhHUBoD7XnAQV80iHPfj3iz3hWUIkyNxSq1hFO761eOkzDomDxVzNB9/U/APM6TdyHzhIdSQM7hX+SNtXEAulOsSTpUH1nOCOYpcd813rGz4m+LkcfdEMdzd5xK6+ilWAfPV1Dz8Rwx4Qy4BbE020GH2sivMilX4//+89fu2JAfEuFCYiHx5l8lTnRh21Da2vbEf1mpU3C+gRvhXWg6EY1YlReUCHMzSZOgX3V3ObOMizE6I6UHa+nfdr6oZg9xwwsjyzoQUixucoPiBwYPjLf6BsBDWI4rJNIpkdc2ZK9eyi4N4N8HaJRSw6Ok9c1Sjge22mh5hmfdQEM3MgJt5Yty1LWTA3bJPKO+aCJ/m97MubMO6LH7WORjrid2f8FiqffOJAhABZVeCi50dSgiAtD9W1L4YTF3AtoU7uc3zWfXkvFwnMWZ9T2XG5fC+wJosMyQ0S3C6eZLFw8ym6snMil3FTKV4oqTbZpzpdXQLpAk5c6q/wa1XK226M/kktwBnLFp4Y1cOhuV70KV0QN0E7AxU9DbQaqrmksMIe8yj4/h3+n6ILQzSV38PLeFAuX0loCATCb9M2gyqPSo7MSXSeEwnNuNyDhi/Gu0skEfniLcfeTaBWfuGH7J2CMSIPrZ1mdk9yeHHKBuiDj7/8lhXlYDhBaD8VsQQwK2+XtNDjd1gAL3urx7DzULsqCuqA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -124,481 +124,156 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-An operator who wants a host to run more sandboxes needs to see how many
-slots the slot pool has and what was donated to it, and to grow it.
+In preparation to support Nitro Sandboxes, which allow the parent to
+back arbitrary virtio devices, add the command definition for adding
+devices to a slot.
 
-Report the pool size, donations and limits in sysfs under slot_pool/ on
-the misc device.
+The device add command specifies the virtio device shape (type, nr VQs,
+features, config space), but also allows to specify backing ranges for
+DMB or SHM regions.
 
-Writes to the limit allow an admin to increase the pool size. Pools are
-increase only. To reduce the pool donation, you need to unload the driver.
-
-Reading the limit sends a command to the device, so only root can read
-or write it, and the directory only exists on a device with a slot pool.
+The full response with the device information is part of the info page
+at the returned offset.
 
 Signed-off-by: Alexander Graf <graf@amazon.com>
 ---
-v1 -> v2:
+ drivers/virt/nitro_enclaves/ne_pci_dev.h | 88 ++++++++++++++++++++++++
+ 1 file changed, 88 insertions(+)
 
-  - Hide slot_pool on a device without a slot pool
-  - Make limit root only, since a read sends the device a command
-  - Hide base_size on a device without the vendor capability
-
- .../sysfs-devices-virtual-misc-nitro_enclaves | 159 ++++++++++++++
- Documentation/virt/ne_overview.rst            |   9 +
- drivers/virt/nitro_enclaves/ne_misc_dev.c     |   6 +
- drivers/virt/nitro_enclaves/ne_pci_dev.c      | 202 +++++++++++++++++-
- drivers/virt/nitro_enclaves/ne_pci_dev.h      |   3 +
- 5 files changed, 378 insertions(+), 1 deletion(-)
-
-diff --git a/Documentation/ABI/testing/sysfs-devices-virtual-misc-nitro_enclaves b/Documentation/ABI/testing/sysfs-devices-virtual-misc-nitro_enclaves
-index c549364353186..7e70ec25151aa 100644
---- a/Documentation/ABI/testing/sysfs-devices-virtual-misc-nitro_enclaves
-+++ b/Documentation/ABI/testing/sysfs-devices-virtual-misc-nitro_enclaves
-@@ -74,3 +74,162 @@ Description:
- 		The directories appear once the device has been probed and the
- 		misc device registered, so a reader that opens the misc device
- 		the moment it appears can find cpu_pool empty.
-+
-+What:		/sys/devices/virtual/misc/nitro_enclaves/slot_pool/max
-+What:		/sys/devices/virtual/misc/nitro_enclaves/slot_pool/granularity
-+What:		/sys/devices/virtual/misc/nitro_enclaves/slot_pool/base_size
-+What:		/sys/devices/virtual/misc/nitro_enclaves/slot_pool/base_donated
-+What:		/sys/devices/virtual/misc/nitro_enclaves/slot_pool/gran_donated
-+Date:		November 2026
-+KernelVersion:	7.5
-+Contact:	aws-nitro-enclaves-devel@amazon.com
-+Description:
-+		Read-only. One value each, describing the memory the driver
-+		donated to the device's slot pool. A device that keeps its slot
-+		descriptors itself asks for no donation and reports max as 0,
-+		and then the driver creates no slot_pool directory at all.
-+		The files are:
-+
-+		max
-+			highest number of slots the device lets the pool hold,
-+			as the device reports it. The driver takes it as 0,
-+			and creates no directory, in three cases that it does
-+			not tell apart: the device asks for no
-+			donation, the device publishes no vendor capability so
-+			the register was never read, or the driver turned down
-+			the donation geometry the device reported. Only the
-+			last of those names itself, in a dev_dbg() carrying
-+			the size and alignment that were refused
-+
-+		granularity
-+			size in bytes of one donation to the record pool, or 0
-+			where the driver turned the geometry the device reported
-+			down
-+
-+		base_size
-+			size in bytes the device asks for as its base donation
-+
-+		base_donated
-+			1 where the base donation was made, 0 where it was not.
-+			The pool takes one base donation and no more
-+
-+		gran_donated
-+			how many donations of granularity bytes were made to the
-+			record pool. Probe makes one and a write to limit makes
-+			the rest
-+
-+		A donation is drawn from the CMA area of the node the driver
-+		asks first and, where that area cannot serve it, from the CMA
-+		area of each other node that has memory in turn. It fails when
-+		none of them can serve it. Comparing base_size and granularity
-+		against base_donated and gran_donated says whether a larger
-+		reservation would have changed the outcome.
-+
-+		These files change while the device is bound, because a write
-+		to limit donates. A read takes the enclaves list mutex, which
-+		is the mutex a donation and the release of the whole pool take,
-+		so a read sees the pool between donations rather than part way
-+		through one, and it can wait for a donation, an enclave or a
-+		write to limit to finish. -ENODEV says the driver has no device
-+		to describe.
-+
-+What:		/sys/devices/virtual/misc/nitro_enclaves/slot_pool/limit
-+Date:		November 2026
-+KernelVersion:	7.5
-+Contact:	aws-nitro-enclaves-devel@amazon.com
-+Description:
-+		How many enclaves the device can hold on the memory it has
-+		now, and the file to write to give it more. Only root can read
-+		or write it, because a read sends the device a command.
-+
-+		The device counts each of its two pools in slots and an
-+		enclave needs one in both, one for the record the device keeps
-+		of it and one for the memory it runs on, so a read reports
-+		whichever pool carries fewer. That is the number of enclaves
-+		that can exist at once. It does not count the enclaves that
-+		already do, so no difference between this file and max or
-+		in_use is a count of the enclaves still to be had; whether one
-+		can be had is what asking for it answers.
-+
-+		Writing a number that is no larger than max and no smaller
-+		than the number read donates memory to whichever pool carries
-+		fewer, one donation at a time, until both carry that many.
-+		Writing the number already read donates nothing and succeeds.
-+
-+		A write that fails part-way neither reverts nor completes: the
-+		driver cannot take a slot pool donation the device accepted
-+		back one run at a time, so the pool stays at whatever size it
-+		reached, and reading the file back reports that size. Each
-+		individual donation is all-or-nothing, so a failed write never
-+		leaves a run half given: what it leaves is fewer slots than
-+		were asked for. The write returns the error the donation
-+		failed with, and retrying carries on from where it stopped
-+		rather than starting again.
-+
-+		A write can be refused with:
-+
-+		-EINVAL
-+			the number is larger than max, or is not a number
-+
-+		-ERANGE
-+			the number does not fit
-+
-+		-EOPNOTSUPP
-+			the number is smaller than the number read, or the
-+			device takes no donation. The device is never told to
-+			give a slot's worth of memory back, so the pools do not
-+			shrink
-+
-+		-ENOSPC
-+			the device took a donation into each pool that was
-+			behind and raised neither, or it reports a pool is at
-+			its ceiling, so no further donation can raise the
-+			number
-+
-+		-ENOMEM
-+			no node's CMA area could serve a run to donate
-+
-+		-ENODEV
-+			the driver has no device to describe
-+
-+		-EAGAIN
-+			the device kept asking for a donation to be sent again
-+
-+		-ETIMEDOUT
-+			the device did not answer a donation. It may hold the
-+			memory that donation offered
-+
-+		-EINTR
-+			a fatal signal arrived while donated memory was being
-+			cleared
-+
-+		The device may answer a donation with any of its own errors,
-+		and a write passes that through as well.
-+
-+		A read asks the device rather than reading a register, so it
-+		can fail for the same reasons a write can. Both a read and a
-+		write take the enclaves list mutex, and a write holds it for
-+		every donation it makes, so no enclave can be created or
-+		released while one is growing the pool, and a read waits for
-+		it to finish.
-+
-+What:		/sys/devices/virtual/misc/nitro_enclaves/slot_pool/in_use
-+Date:		November 2026
-+KernelVersion:	7.5
-+Contact:	aws-nitro-enclaves-devel@amazon.com
-+Description:
-+		Read-only. How many enclaves hold a slot now. An enclave holds
-+		one from the moment the device allocates it until the device
-+		frees it. That is normally when the enclave's file descriptor
-+		is closed. Where the device turns the free down, the enclave
-+		keeps its slot, its memory and its CPU threads for good, and
-+		the driver sends the device no further command.
-+
-+		in_use is not a capacity. Nothing here or in max or limit can
-+		be subtracted to give the slots a new enclave can have; the
-+		device answers that when it is asked for one, and it can refuse
-+		while in_use reads 0.
-+
-+		A read takes the enclaves list mutex, so it can wait for an
-+		enclave to be created or released and for a write to limit to
-+		finish.
-diff --git a/Documentation/virt/ne_overview.rst b/Documentation/virt/ne_overview.rst
-index 16d6b4a2771c7..ba030cde59989 100644
---- a/Documentation/virt/ne_overview.rst
-+++ b/Documentation/virt/ne_overview.rst
-@@ -242,6 +242,15 @@ in the pool is read by the device alone. Probing carries on when a donation
- fails, with a warning naming the error. The memory pool starts at the number of
- slots the device backs without a donation.
- 
-+slot_pool/limit is what a parent grows the pools with. It reads the number of
-+enclaves the two carry now, and writing a larger number donates to whichever
-+one carries fewer, a donation at a time, until both carry that many. A slot
-+pool donation the device has taken is the device's until the whole pool goes
-+back, so a write that fails part way leaves what it donated before the failure
-+in place and the number the file reads afterwards is where it stopped. Writing
-+a smaller number is refused: the device is told about memory it may put records
-+or enclaves in, and it is never told to give a slot's worth of that back.
-+
- The device holds every donated page until it is told to let go, so the driver
- takes the whole pool back when a probe fails after donating, when it is unbound
- and when the machine shuts down, and the pages reach the allocator only after
-diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.c b/drivers/virt/nitro_enclaves/ne_misc_dev.c
-index 8e4666d154613..d835fb9ef07bb 100644
---- a/drivers/virt/nitro_enclaves/ne_misc_dev.c
-+++ b/drivers/virt/nitro_enclaves/ne_misc_dev.c
-@@ -429,11 +429,17 @@ static const struct attribute_group ne_cpu_pool_node_group = {
- static struct kobject *ne_cpu_pool_kobj;
- static struct kobject **ne_cpu_pool_node_kobj;
- 
-+static const struct attribute_group *ne_groups[] = {
-+	&ne_slot_pool_group,
-+	NULL,
-+};
-+
- static struct miscdevice ne_misc_dev = {
- 	.minor	= MISC_DYNAMIC_MINOR,
- 	.name	= "nitro_enclaves",
- 	.fops	= &ne_fops,
- 	.mode	= 0660,
-+	.groups	= ne_groups,
- };
- 
- struct ne_devs ne_devs = {
-diff --git a/drivers/virt/nitro_enclaves/ne_pci_dev.c b/drivers/virt/nitro_enclaves/ne_pci_dev.c
-index 3c16c0b7811f7..d2dbad05a6ee8 100644
---- a/drivers/virt/nitro_enclaves/ne_pci_dev.c
-+++ b/drivers/virt/nitro_enclaves/ne_pci_dev.c
-@@ -13,6 +13,7 @@
- #include <linux/err.h>
- #include <linux/iopoll.h>
- #include <linux/jiffies.h>
-+#include <linux/kstrtox.h>
- #include <linux/list.h>
- #include <linux/minmax.h>
- #include <linux/module.h>
-@@ -862,7 +863,8 @@ static int ne_slot_pool_donate_base(struct pci_dev *pdev)
-  *
-  * A donation raises the number of slots the pool has room for, up to the
-  * ceiling the device reports, and a pool that has reached that ceiling takes no
-- * further donation.
-+ * further donation. The pool takes as many of these as the device will
-+ * hold. Probe makes one and a write to slot_pool/limit makes the rest.
-  *
-  * Context: Process context. This function is called with the enclaves list
-  *	    mutex held.
-@@ -1360,6 +1362,204 @@ static void ne_slot_pool_release(struct pci_dev *pdev)
- 	mutex_unlock(&ne_pci_dev->enclaves_list_mutex);
- }
- 
-+/**
-+ * ne_slot_pool_in_use() - Count the enclaves holding a slot.
-+ * @ne_pci_dev:	Device whose enclaves to count.
-+ *
-+ * An enclave holds one slot from the moment the device allocates it until the
-+ * device frees it, so the enclaves the driver has a record of are the slots
-+ * in use, including those whose slot the device did not free when their file
-+ * was closed.
-+ *
-+ * Context: Process context. This function is called with the enclaves list
-+ *	    mutex held.
-+ * Return: Number of enclaves holding a slot.
-+ */
-+static unsigned int ne_slot_pool_in_use(struct ne_pci_dev *ne_pci_dev)
-+{
-+	struct ne_enclave *ne_enclave;
-+	unsigned int n = 0;
-+
-+	list_for_each_entry(ne_enclave, &ne_pci_dev->enclaves_list,
-+			    enclave_list_entry)
-+		n++;
-+
-+	return n;
-+}
-+
-+/*
-+ * slot_pool/ sysfs group on the Nitro Enclaves misc device: report what the
-+ * driver donated to the device's slot pool, what the device asked for, and how
-+ * many enclaves the pools carry.
-+ *
-+ *   /sys/devices/virtual/misc/nitro_enclaves/slot_pool/
-+ *
-+ * The device counts each of its two pools in slots and an enclave needs one in
-+ * both, so the number of enclaves that can exist is whichever pool carries
-+ * fewer, and limit reports that number rather than either pool's own. Writing
-+ * limit donates to the pool that is behind until both carry what was asked
-+ * for. The other files say what was donated, how large the runs the device
-+ * asked for were and which allocator served them, which is what an operator
-+ * needs to decide whether a larger CMA reservation would have changed the
-+ * outcome. A device that keeps its slot descriptors itself asks for nothing
-+ * and reports max as 0, and then the group is not created at all, so nothing
-+ * here sends a command to a device that does not know it. limit is root only,
-+ * because even its read sends the device a command.
-+ *
-+ * Every file here takes the enclaves list mutex, and so does every donation
-+ * and ne_slot_pool_release(), so a read sees the pool between donations and
-+ * never part way through one, and a read during teardown sees it whole or
-+ * gone. Reads and writes land only between misc_register() and
-+ * misc_deregister(), and neither sits inside a region that mutex covers, so a
-+ * read waits on a donation, a write or an enclave and never on a teardown that
-+ * is waiting on the read. base_size is a device register and the mutex says
-+ * nothing about the device, so it is what the device reports at the moment of
-+ * the read. A read answers -ENODEV where no device is bound.
-+ */
-+
-+#define NE_SLOT_POOL_ATTR(_name, _fmt, _expr)					\
-+static ssize_t _name##_show(struct device *dev,					\
-+			    struct device_attribute *attr, char *buf)		\
-+{										\
-+	struct ne_pci_dev *ne_pci_dev = ne_devs.ne_pci_dev;			\
-+	ssize_t n;								\
-+										\
-+	if (!ne_pci_dev)							\
-+		return -ENODEV;							\
-+										\
-+	n = mutex_lock_killable(&ne_pci_dev->enclaves_list_mutex);			\
-+	if (n)									\
-+		return n;							\
-+										\
-+	n = sysfs_emit(buf, _fmt "\n", _expr);					\
-+	mutex_unlock(&ne_pci_dev->enclaves_list_mutex);				\
-+										\
-+	return n;								\
-+}										\
-+static DEVICE_ATTR_RO(_name)
-+
-+NE_SLOT_POOL_ATTR(max, "%u", ne_pci_dev->slot_pool_max);
-+NE_SLOT_POOL_ATTR(granularity, "%u", ne_pci_dev->slot_pool_gran);
-+NE_SLOT_POOL_ATTR(base_size, "%u",
-+		  ioread32(ne_pci_dev->iomem_base + NE_SLOT_POOL_BASE_SIZE));
-+NE_SLOT_POOL_ATTR(base_donated, "%d", !!ne_pci_dev->slot_pool_base_page);
-+NE_SLOT_POOL_ATTR(gran_donated, "%u", ne_pci_dev->slot_pool_meta_nr);
-+NE_SLOT_POOL_ATTR(in_use, "%u", ne_slot_pool_in_use(ne_pci_dev));
-+
-+#undef NE_SLOT_POOL_ATTR
-+
-+/*
-+ * limit is hand-written rather than generated: its read issues a command that
-+ * can fail, which the macro's single expression has no way to return, and it
-+ * is the only file in the group that is written.
-+ */
-+static ssize_t limit_show(struct device *dev, struct device_attribute *attr,
-+			  char *buf)
-+{
-+	struct ne_pci_dev *ne_pci_dev = ne_devs.ne_pci_dev;
-+	struct ne_pci_dev_cmd_reply cmd_reply = {};
-+	ssize_t rc;
-+
-+	if (!ne_pci_dev)
-+		return -ENODEV;
-+
-+	rc = mutex_lock_killable(&ne_pci_dev->enclaves_list_mutex);
-+	if (rc)
-+		return rc;
-+
-+	rc = ne_slot_pool_limits(ne_pci_dev->pdev, &cmd_reply);
-+	if (rc >= 0)
-+		rc = sysfs_emit(buf, "%u\n",
-+				ne_slot_pool_effective_limit(&cmd_reply));
-+
-+	mutex_unlock(&ne_pci_dev->enclaves_list_mutex);
-+
-+	return rc;
-+}
-+
-+static ssize_t limit_store(struct device *dev, struct device_attribute *attr,
-+			   const char *buf, size_t count)
-+{
-+	struct ne_pci_dev *ne_pci_dev = ne_devs.ne_pci_dev;
-+	struct ne_pci_dev_cmd_reply cmd_reply = {};
-+	u16 target;
-+	ssize_t rc;
-+
-+	if (!ne_pci_dev)
-+		return -ENODEV;
-+
-+	rc = kstrtou16(buf, 0, &target);
-+	if (rc < 0)
-+		return rc;
-+
-+	rc = mutex_lock_killable(&ne_pci_dev->enclaves_list_mutex);
-+	if (rc)
-+		return rc;
-+
-+	rc = ne_slot_pool_limits(ne_pci_dev->pdev, &cmd_reply);
-+	if (rc < 0)
-+		goto unlock;
-+
-+	if (target < ne_slot_pool_effective_limit(&cmd_reply)) {
-+		rc = -EOPNOTSUPP;
-+		goto unlock;
-+	}
-+
-+	rc = ne_slot_pool_grow(ne_pci_dev->pdev, target);
-+	if (rc < 0)
-+		goto unlock;
-+
-+	rc = count;
-+unlock:
-+	mutex_unlock(&ne_pci_dev->enclaves_list_mutex);
-+
-+	return rc;
-+}
-+static DEVICE_ATTR_ADMIN_RW(limit);
-+
-+static struct attribute *ne_slot_pool_attrs[] = {
-+	&dev_attr_max.attr,
-+	&dev_attr_limit.attr,
-+	&dev_attr_granularity.attr,
-+	&dev_attr_base_size.attr,
-+	&dev_attr_base_donated.attr,
-+	&dev_attr_gran_donated.attr,
-+	&dev_attr_in_use.attr,
-+	NULL,
-+};
-+
-+/*
-+ * Visibility is evaluated when the misc device registers, which probe does
-+ * only after it has read the slot pool geometry. A device without the vendor
-+ * capability reports max as 0, so it has no group, and base_size is a register
-+ * with no defined value on such a device.
-+ */
-+static bool ne_slot_pool_group_visible(struct kobject *kobj)
-+{
-+	struct ne_pci_dev *ne_pci_dev = ne_devs.ne_pci_dev;
-+
-+	return ne_pci_dev && ne_pci_dev->slot_pool_max;
-+}
-+
-+static umode_t ne_slot_pool_attr_visible(struct kobject *kobj,
-+					 struct attribute *attr, int n)
-+{
-+	struct ne_pci_dev *ne_pci_dev = ne_devs.ne_pci_dev;
-+
-+	if (attr == &dev_attr_base_size.attr && !ne_pci_dev->has_vendor_cap)
-+		return 0;
-+
-+	return attr->mode;
-+}
-+
-+DEFINE_SYSFS_GROUP_VISIBLE(ne_slot_pool);
-+
-+const struct attribute_group ne_slot_pool_group = {
-+	.name		= "slot_pool",
-+	.attrs		= ne_slot_pool_attrs,
-+	.is_visible	= SYSFS_GROUP_VISIBLE(ne_slot_pool),
-+};
-+
- /**
-  * ne_pci_probe() - Probe function for the NE PCI device.
-  * @pdev:	PCI device to match with the NE PCI driver.
 diff --git a/drivers/virt/nitro_enclaves/ne_pci_dev.h b/drivers/virt/nitro_enclaves/ne_pci_dev.h
-index fe9d473a47444..f43a89810117d 100644
+index f43a89810117d..8bc0c34b38c98 100644
 --- a/drivers/virt/nitro_enclaves/ne_pci_dev.h
 +++ b/drivers/virt/nitro_enclaves/ne_pci_dev.h
-@@ -621,4 +621,7 @@ int ne_do_request(struct pci_dev *pdev, enum ne_pci_dev_cmd_type cmd_type,
- /* Nitro Enclaves (NE) PCI device driver */
- extern struct pci_driver ne_pci_driver;
+@@ -163,6 +163,7 @@
+  * @SLOT_ADD_BULK_VCPUS:	Add a number of vCPUs, not providing CPU ids.
+  * @SLOT_ADD_INFO_PAGE:		Give a slot the info page, a memory region the
+  *				device writes.
++ * @SLOT_ADD_DEVICE:		Give a slot a device the enclave will drive.
+  * @SLOT_POOL_DONATE:		Donate one page of parent memory to the slot
+  *				pool.
+  * @SLOT_POOL_SHUTDOWN:		Give the whole slot pool back.
+@@ -188,6 +189,7 @@ enum ne_pci_dev_cmd_type {
+ 	SLOT_ADD_BULK_VCPUS	= 11,
+ 	/* 12 is a command this driver does not implement. */
+ 	SLOT_ADD_INFO_PAGE	= 13,
++	SLOT_ADD_DEVICE		= 14,
+ 	SLOT_POOL_DONATE	= 16,
+ 	SLOT_POOL_SHUTDOWN	= 17,
+ 	SLOT_POOL_BASE_DONATE	= 25,
+@@ -335,6 +337,73 @@ struct slot_add_info_page_req {
+ 	u64	info_size;
+ };
  
-+/* slot_pool/ sysfs group on the NE misc device */
-+extern const struct attribute_group ne_slot_pool_group;
++/**
++ * NE_MAX_VQS_PER_DEVICE - Highest number of virtqueues one device may have.
++ */
++#define NE_MAX_VQS_PER_DEVICE		(64)
 +
- #endif /* _NE_PCI_DEV_H_ */
++/**
++ * NE_MAX_BACKING_RANGES - Highest number of memory ranges one device may be
++ *			   backed by.
++ */
++#define NE_MAX_BACKING_RANGES		(4)
++
++/**
++ * struct ne_backing_range - One run of enclave memory a device works out of.
++ * @phys_addr:	Physical address of the run, in the parent's address space.
++ * @size:	Size, in bytes, of the run.
++ */
++struct ne_backing_range {
++	u64	phys_addr;
++	u64	size;
++};
++
++/**
++ * struct ne_vq_wiring - How the enclave reaches one virtqueue of a device.
++ * @msix_vector:		Interrupt vector the device raises for the queue.
++ * @notify_index:		Index the enclave writes to notify the device.
++ * @msix_entry:			Entry in the enclave's interrupt table holding
++ *				@msix_vector.
++ * @doorbell_offset:		Offset of the queue's doorbell in the device's
++ *				doorbell window.
++ */
++struct ne_vq_wiring {
++	u16	msix_vector;
++	u16	notify_index;
++	u16	msix_entry;
++	u16	doorbell_offset;
++};
++
++static_assert(sizeof(struct ne_vq_wiring) == 8);
++
++/**
++ * struct slot_add_device_req - SLOT_ADD_DEVICE request.
++ * @slot_uid:			Slot unique id mapped to the slot to give the
++ *				device to.
++ * @device_type:		Type of device to give the slot.
++ * @num_vqs:			Number of virtqueues the device has, at most
++ *				NE_MAX_VQS_PER_DEVICE.
++ * @device_features:		Feature bits the parent offers the enclave for
++ *				the device.
++ * @config_size:		Number of bytes of @device_config the device
++ *				reads.
++ * @num_backing_ranges:		Number of entries of @backing_ranges the
++ *				device reads, at most NE_MAX_BACKING_RANGES.
++ * @device_config:		Type-specific configuration of the device.
++ * @backing_ranges:		Runs of enclave memory the device works out of.
++ */
++struct slot_add_device_req {
++	u64	slot_uid;
++	u32	device_type;
++	u32	num_vqs;
++	u8	device_features[64];
++	u32	config_size;
++	u32	num_backing_ranges;
++	u8	device_config[64];
++	struct ne_backing_range backing_ranges[NE_MAX_BACKING_RANGES];
++} __packed;
++static_assert(sizeof(struct slot_add_device_req) <= NE_SEND_DATA_SIZE);
++
+ /**
+  * struct slot_pool_donate_req - SLOT_POOL_DONATE and SLOT_POOL_BASE_DONATE
+  *				 request.
+@@ -410,6 +479,15 @@ struct slot_pool_mem_donate_req {
+  *				slot out of.
+  * @limits.reserved14:		SLOT_POOL_GET_LIMITS. Bytes the device writes as
+  *				zero.
++ * @add_device:			Fields SLOT_ADD_DEVICE fills.
++ * @add_device.device_uid:	SLOT_ADD_DEVICE. Unique id of the new device.
++ * @add_device.num_vqs:		SLOT_ADD_DEVICE. Number of entries of wiring
++ *				the device wrote to the info page.
++ * @add_device.reserved12:	SLOT_ADD_DEVICE. Bytes owned by other
++ *				commands.
++ * @add_device.vq_wiring_offset:	SLOT_ADD_DEVICE. Offset into the info
++ *				page at which @num_vqs entries of struct
++ *				ne_vq_wiring start.
+  */
+ struct ne_pci_dev_cmd_reply {
+ 	s32	rc;
+@@ -445,6 +523,12 @@ struct ne_pci_dev_cmd_reply {
+ 			u16	slots_per_donation;
+ 			u16	reserved14;
+ 		} limits;
++		struct {
++			u64	device_uid;
++			u32	num_vqs;
++			u32	reserved12;
++			u64	vq_wiring_offset;
++		} add_device;
+ 	};
+ };
+ 
+@@ -454,6 +538,10 @@ static_assert(offsetof(struct ne_pci_dev_cmd_reply, start.enclave_cid) == 16);
+ static_assert(offsetof(struct ne_pci_dev_cmd_reply, alloc.slot_uid) == 8);
+ static_assert(offsetof(struct ne_pci_dev_cmd_reply, alloc.mem_regions) == 32);
+ static_assert(offsetof(struct ne_pci_dev_cmd_reply, info.slot_uid) == 8);
++static_assert(offsetof(struct ne_pci_dev_cmd_reply, add_device.device_uid) == 8);
++static_assert(offsetof(struct ne_pci_dev_cmd_reply, add_device.num_vqs) == 16);
++static_assert(offsetof(struct ne_pci_dev_cmd_reply,
++		       add_device.vq_wiring_offset) == 24);
+ static_assert(offsetof(struct ne_pci_dev_cmd_reply, info.enclave_cid) == 16);
+ static_assert(offsetof(struct ne_pci_dev_cmd_reply, info.mem_regions) == 32);
+ static_assert(offsetof(struct ne_pci_dev_cmd_reply, info.mem_size) == 40);
 -- 
 2.47.1
 
