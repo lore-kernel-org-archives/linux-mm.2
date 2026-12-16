@@ -1,102 +1,107 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 06475606A322
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 16:25:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 589A1606A32C
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 16:27:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kYZRbnIA
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T0MtbIQ8
 Received: by kanga.kvack.org (Postfix)
-	id 0FE266B00EF; Wed, 16 Dec 2026 11:25:55 -0500 (EST)
+	id 82BEB6B05B3; Wed, 16 Dec 2026 11:26:59 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 0AE406B05B1; Wed, 16 Dec 2026 11:25:55 -0500 (EST)
+	id 803766B05BC; Wed, 16 Dec 2026 11:26:59 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id EDF386B05B3; Wed, 16 Dec 2026 11:25:54 -0500 (EST)
+	id 7410B6B05BD; Wed, 16 Dec 2026 11:26:59 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id C2F2F6B00EF
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 11:25:54 -0500 (EST)
-Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 5362AA031E
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 16:25:54 +0000 (UTC)
-X-FDA: 85550372628.09.F97A0C3
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 527906B05B3
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 11:26:59 -0500 (EST)
+Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 4F7C540200
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 16:26:58 +0000 (UTC)
+X-FDA: 85550375316.01.CF4A1BD
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf20.hostedemail.com (Postfix) with ESMTP id 925F61C0017
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 16:25:52 +0000 (UTC)
-Authentication-Results: imf20.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=kYZRbnIA;
-	spf=pass (imf20.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org;
+	by imf10.hostedemail.com (Postfix) with ESMTP id 8D7A6C0002
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 16:26:56 +0000 (UTC)
+Authentication-Results: imf10.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=T0MtbIQ8;
+	spf=pass (imf10.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797438352;
-	b=NFp5oT96BJkvXZORFWWKGcW3XPNBxE6sXEZS9n2msng+Ks/nzjUaaIF9ISUhapv/xmW7MY
-	P+GOlAR37j6iA22qz+osDT/I9S31M2BLlPWoUIqb9Dl9eWWbJrxS9EXbNNGI06G+ypIuvV
-	7M4VvcXYoA01UJDai1+tH4m3iAIBcwc=
+	t=1797438416;
+	b=Hs/fauXXfKfYj0h8lBHnN7BreDxJaUBxlxpMHSo4U3EVFZY+c/zg+IRkXuuoVS7Uo3+2Dq
+	ASjfA/xj+2Qjn4Cvthl0au8aw80M3D7iaq0QvJ8Rr70MCrupDeBAgvGdDZCo111iM/Gz8z
+	hdxuSJNtpFS6ITnY7sfeAEJc7fH5Ic8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797438352;
+	s=arc-20220608; t=1797438416;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=K7Ik50uVGpC+zcwo7ypRCQBLr7vqdtvCk1HPdh3rdTA=;
-	b=WsHcVldVMm9ySySDcQz8ahztFhdXGiV12BqxoeIcb1pjXBC/yh3EAj+mmO5sfcjsrj1P03
-	IHCnKNTuoaaderKh02VlNRZdyeHjksqj3cXQ2UvNBC90XPuMC31q0Jx395f7174ZgvClFN
-	/ex0p94OOdw+nhQnYWiKXdNeekApIa4=
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=3dqAIUKbjV44MJeMF91MI9pxUiAC9CF5hLBfvYWRay0=;
+	b=rxPZm396pD4dQmrB3pkAFilcLxVA+2CLu5IrG4UkhGxy2kA6KG6npQZrAxIRysE580UVeJ
+	3N7p1/heYUyd2WGT1In1VuhXe0keCzM0MBg9U0SLx8Hdw/NfvBe6JFvkAWgZUBGmucYkA0
+	3YIdOod8tz2Vh5KzZuBypNxxIe5ovA4=
 ARC-Authentication-Results: i=1;
-	imf20.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=kYZRbnIA;
-	spf=pass (imf20.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org;
+	imf10.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=T0MtbIQ8;
+	spf=pass (imf10.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id AA86C409AE;
-	Wed, 16 Dec 2026 16:25:51 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81EFE1F01562;
-	Wed, 16 Dec 2026 16:25:45 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id DE6D345294;
+	Wed, 16 Dec 2026 16:26:55 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CEEDF1F01567;
+	Wed, 16 Dec 2026 16:26:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797438351;
-	bh=K7Ik50uVGpC+zcwo7ypRCQBLr7vqdtvCk1HPdh3rdTA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=kYZRbnIAaDRnBEkDH8AwvdVU1MyXSof2dvy3vY0wjhpcWthLfZ7CSPt9prLekcxZr
-	 L9IQPuwhcqh92aJxHq/tGKBtPrFyeJMvN0l6frJ4/hemJuJQnxHaA8kxUM4E4fFRNL
-	 YyDLc7Uz5f1xVJYrUobvlDYKiMATqG/EAIUCVM4aDgI26qqrCGi1/OjPMcGo8qZNxw
-	 vGr2oaGvbmWJ8czotZEn5PLNl0ult5bt2RwcVtQ+dHhorH7ykJiBCrTsWZxCLHm1Pw
-	 MahCayuCp73V5Izu7TBQu+/jeU6pRJgfLS2E419tcYjQGQm9dWBDHC3q12cL8wqfby
-	 O1uX/nCHcsfkA==
-Date: Wed, 16 Dec 2026 16:25:42 +0000
+	s=k20260515; t=1797438415;
+	bh=3dqAIUKbjV44MJeMF91MI9pxUiAC9CF5hLBfvYWRay0=;
+	h=From:Date:Subject:To:Cc;
+	b=T0MtbIQ8PmXtj3YzxtwGvXcjdfLVhCqbpRWw3TZOKtGIap998B0s3fnKVfV8gWzpY
+	 i+ulLmR7R4AQksL2NTTEAzv9DfrToF9qesMjiqkdvgct1KYaBwlA6zeEZRzyuA78bB
+	 VsxWqIXayDb3TA29m4WpS51xQj5R0OK+DmFUUlybqPnK2467g9SukGbPV25W8Wh4f2
+	 87/CeRGKqxsNvSpmx5PkNGiheuqRGWHOzCf2133GLscL81yD1HF/8YBAH7HgYAzmG+
+	 22Jwcg+3vBi+eF/q2WQ2YkVghesDt2xR650bnjG6WDLH5yfHDyZ/HXrFj94CGHejFe
+	 kfl51tjRwq86Q==
 From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Alistair Popple <apopple@nvidia.com>
-Cc: "Gregory Price (Meta)" <gourry@gourry.net>, 
-	Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand <david@kernel.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
-	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Shakeel Butt <shakeel.butt@linux.dev>, 
-	Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>, Hugh Dickins <hughd@google.com>, 
-	=?utf-8?B?SsOpcsO0bWU=?= Glisse <jglisse@redhat.com>, Felix Kuehling <Felix.Kuehling@amd.com>, 
-	Alex Sierra <alex.sierra@amd.com>, SJ Park <sj@kernel.org>, Chris Mason <mason@kernel.org>, 
-	Josef Bacik <josef@toxicpanda.com>, linux-mm@kvack.org, linux-doc@vger.kernel.org
-Subject: Re: [PATCH 2/4] mm/mlock: don't mlock ZONE_DEVICE folios
-Message-ID: <ayK61Dv2ranPSx2A@gremlin>
-References: <20261215-some-more-ai-fixes-v1-0-e6449ef993cc@kernel.org>
- <20261215-some-more-ai-fixes-v1-2-e6449ef993cc@kernel.org>
- <179737044096.1830275.8311621630636361233.b4-reply@b4>
- <ayHG_6L-wsbC3LEi@nvdebian.thelocal>
+Date: Wed, 16 Dec 2026 16:26:43 +0000
+Subject: [PATCH] mm/mmap: reset page offsets of MADV_WIPEONFORK VMAs on
+ fork
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayHG_6L-wsbC3LEi@nvdebian.thelocal>
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 925F61C0017
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261216-fix-dup-mmap-pgoff-v1-1-3d7c14aa1340@kernel.org>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MTQqAIBAG0KsM37qBtB/Iq0QLybFmUYlSBNHdg
+ 94B3oMiWaXA0YMslxY9djgyFWFe/b4Ia4Aj2Nr2xpqeo94czsTb5hOn5YiRZ9v5oW5N17QBFSF
+ liXr/6Ti97wcd/Sc6ZAAAAA==
+X-Change-ID: 20261216-fix-dup-mmap-pgoff-c25a9041534d
+To: "Liam R. Howlett" <liam@infradead.org>, 
+ Suren Baghdasaryan <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
+ David Hildenbrand <david@kernel.org>, Jann Horn <jannh@google.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, 
+ Gregory Price <gourry@gourry.net>
+Cc: linux-mm@kvack.org, ljs@kernel.org, Manas <manas@hacktron.ai>, 
+ stable@vger.kernel.org
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1370; i=ljs@kernel.org;
+ h=from:subject:message-id; bh=Q5YGhRAPbMHGRAx9VFUj2XHNaEWZz7WQxjhqnAEFRN0=;
+ b=owGbwMvMwCV2fu7ZrsZH9SKMp9WSGLKVdp9cnfmz+px4vtLn6Uuai0w1Kpt2KbX3rBTrEspkO
+ ZBlrWXZUcrCIMbFICumyPL8i/j+IJGweZ0X/N1g5rAygQxh4OIUgImEGDIyPJD9snjPtS/SJ/tF
+ JK71by08aKXr8+/ozavasvfUv2cZ6TAyzNfQXv87vEz8SojR317GLXFh3opmnxkWae//p/bt31R
+ jLgA=
+X-Developer-Key: i=ljs@kernel.org; a=openpgp;
+ fpr=E7F417BF5214569E89D04F46CF9DCD8A81E27F14
+X-Stat-Signature: nb9bpn5grb7aypjyz8379nh1afrmz74d
 X-Rspam-User:
-X-Stat-Signature: r3yeffsic9u6qfyux647sqtazmbp3pui
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Rspamd-Queue-Id: 8D7A6C0002
+X-Rspamd-Server: rspam09
+X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797438352-428558
-X-HE-Meta: U2FsdGVkX1+iG3bHKTkqh0lb3TxvJUNzAuTKqZxUo2UaRcFj24YGYFZgfh3GeylRkvOqOeEudqyLh7f3sV4h/PUcUqzXDlj8ZGwFPucLm6uE1B0hpjcSyHa54Y1GrfFl3hTit+ZM0ObLvgk8nF6XAhe+/aIjKZhw8ZWw3YJ5c1DGHVznWCemkxH0mOoI0dVKY417jUz30y1eaLSJxaWk8M4vyjhOMiHrp4ic6If4f9mwofXiPS3Pz0C2Gq9suzAUMGHwVWWbpmey/RaxQLnhKfTpFJKHpZjTmg0XUsK9ByKv9AABXMDFwFnrCNPCWerLGx5ayuHIEjj0WEFRCqg5jjqCjZ6U05bOXTE1xhxvMbBRSZgehoBpacYIj7NQJ+Kfq7tzSfQKc8kVwk1Sl2EA9Z+bY0Tn8bjnO5qfVWDdPasviept0nVbo0xqo7pllyeVRBtGmcQn7P8JuzCvn4UQlVZnmufN9YVFK9PqzC6IshowSxtovLxymRUQImsBbSmflIm7ka7BqXUlSJ2wQXMmYoi0AVVLO3tE1TGOZGGsrtOgmUpukavkvaLoEtnx8Qfyo+oiA7aK/X4abx05kvt/VKc3z7voOSm0jSxPc01WGT2Z4fZP1WKQbN9GHEghcs8LaZQmDQ4rR1DfObUp0tDU7p+kRwUqz+/UBefBW9ef+DDK4dFFoYQS+VrD/KYGzjcI8LeCKB6kJ7uCmhhko3hrv689NTHfaw9hGv1OKzj4tna891/dtzq0BeCNiOovAWU4enbADeg57A+A3IanVr17SzJG6uJoAxZ7nwxRc8AYAqY7+WcQ3v3ICltiVUpE2f6kVuTasiaX3HvyONLgBn7yc9ljEp4oKIqzOnmkGLaDaUfWKjeqv3K7XNGa94yr17KoYrZxLfoOpObl2P/DqH3rbWDDGXesePwVxrAm1F1RdPegQYEdAMBnWXQz7jQ605MY3ZVP9y0wLwCIA9JjQbg
- 1kqXOCbO
- q7z/fC+CnPwtKaBop3QD4JpdhNEVNejgxSShE3ea4thO+qmBafQsK5Ki69ITFkA4+0Ud8Ha8+Gk0KRPvPcz/f8nHZslqPsn+/RNquHG3sPhHsfPDdJIggo8iIThfmCOTDGhqy1B6jxkMUv0LzxP4+v3cc5pTf3ooRn9LoN325I9NF+GvdFjWTGwLeizwa1blNfyATgv7NXs8sjgmmuynU/UZ0khgJwuEojt1iMT4zDR1RadGYbmLHyPItuJ0z8m2qMVVYli7Z7CHW4HmDTpc7dR85PlmMx/c+Im4yHTvuo5aOmkb1beZqcYvk+b2PaL9tgPfY65Ek+z28SvWY0HhXao94PjR3OrKHQNhxKmZzLzUrDDQI9GaHK1HrSwkcdxYrbvQZmnuuqDefgjdQVtWoHuugNpQM1dGhxUONMH+ZWN3MyEYGlZStD0lQMiY1n40TcVV8fka9eeNTEtkSQW6C0RFkkM0jlPpfjGlU4laIiy+9vpntKxLKlzv/yIuZgF+bsuk/DKfyT9WJ7fZmLJ4NAE21LQteMmnkCIN/IKZloeFdYmOPwkC9VEuizHQr3CFbORH3iwDwcjtHwVtIKC1J5zhyqvhj+VclNh6rRVv/bAwY65j6lfHbAiEeuRsBMQk96ZOO
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1797438416-749085
+X-HE-Meta: U2FsdGVkX1+MaQEfAmGGGwqm9xlFjlsc44W0jvDW7vZWWi8T/uCFUXA81AED9+XFUN3P30ghDQQ1rKnd3hKXd45XnEK++v9SrvDF1ToxV+8jKmYmYky6UZ1Bzu10mO3HtMJPWXs+jXwbd1jvKhtratZJ1UIyGMbHlJZoQWCQ6ipETkRUuipNcgYF1rfda8CrTs3tMmuq8PX2RP8x6L0Tqz+4sokJQv49setwLnIyRrQfLyGUplxTVHUobptbzJZACou6BhS/sAbBTkyS8OSfgXJAAkE0xLCc/PvktryCU8QjEcEQVIohCSVhWdFp1v3D9xCE4QLQgjE/e99aI0LKMTB5BM9+W9tRxYaI7DkspsY9yrSyxw6jnPEFphccKOkqGJUK2i3JfgnOw8dV6s6qRwFtlm3qlnQM03PS8bQT5lqH+JikK0By1D6CQ5Qz3OI/BCpyxHTyGCm4mYayXgNqu24KKRX1F5HaAVLNzSiFXtEUxcU15K6We7DbrGQcxOsV+Lsw5AysyQuFW2pwG9q4uW4OMmXrIUyUGcFXdtkE7py3xZcJPs6/AdaplHF5AHrgiUsYgdfEFPW/iAvsjr8ZX3syfFxx0L2R0eNxTEqKiSTsRvvqD+/W8Ru/BWWNy0jKN6BPwkBX08lXCzSdNH9iYFpGkviiXczWBTYQ/s3oDOBtsSpNbOzSHDvyNRnjd/N25IvrLmnb65Wt41LKvtJGFBjl97bbL6HmtBtMQEve7aJ0MD+o5Y7QKqpuJMAHn4Txi1UWFN31PBnrPb5A4QIXlRMAvLhA+PzYVwVZEpxcQKFGqE94It68R0Brpz4jynhJ165XRCd8ihHu6YSbL4s1n6IkdXvRImbNvQ5kPoPIp4SyVabzdDqvLJNpJXKJDPoxSNfFvXBlX1AG++0MC5vQOzUQ6fz+ZqbW/XhAWTebg0qkPIolxaf1BRjV8AhEIQCPMH0H9K3WM4yauQvP4JJ
+ tBzLLpMS
+ Ea4bBbQsQflboNdMlRI/bgwj/V0AMkwSGXTnGO4X3JOC/4Hk/lejzqvn6RapqEgJ3JcxVXdKY7wOzWuzwuzk5FXQdgdpInsplEcB/Ok1yim5q4pZRGPIebDHd2wjasPZ0P/Ye38h02TZNq3lHhlN33okZB5i6Meavek6/B1CG5TxHBIG1v2jamifBtOAzN8q0hTESDdG3z7o5tRaN5MND1wihHg4ak7atz6XdWEgV7JGmTWW76PH3AqfxG6bDei4LRO/uVFOZ81VIQp0j5WMlmzuI/11H4PdcmHduwQH1wiXO72fxrZHf/iZ/6qh1vV8Kyk8UkFXL/90MmlarCSguWE8a2HpzCYvYrFBI1Z3C9yOaL1UU0o33x80YtZJD5NJ3k8i8mZqJkE5Z8f1k1MDSyF1syRhIBaf6xsCSAovldiiyuukOqlAhz1Acw8uAy8GKXqM0co4/ebqp9hPzwXceMi7K2TeZCPWWnD43Ea1iiTBbzJD+kf9z+PZ+bngza2BFE+3b9rw6LRTZSME=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -105,87 +110,44 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 16, 2026 at 10:08:32AM +1100, Alistair Popple wrote:
-> On 2026-12-16 at 08:34 +1100, "Gregory Price (Meta)" <gourry@gourry.net> wrote...
-> > On 2026-12-15 15:47 +0000, Lorenzo Stoakes (ARM) wrote:
-> > > From: Chris Mason <mason@kernel.org>
-> > >
-> > > mlock_pte_range() skips device-private entries and ZONE_DEVICE folios
-> > > for both mlock() and munlock(), but mlock_vma_folio() only checks
-> > > VMA_LOCKED_BIT.
-> > >
-> > > So when a folio in an mlocked VMA is migrated to device memory,
-> > > remove_migration_pte() mlocks the device folio via rmap and nothing ever
-> > > munlocks it, leaving NR_MLOCK too high.
-> > >
-> > > Fix this by skipping ZONE_DEVICE folios in mlock_vma_folio() too.
-> > >
-> > > Fixes: a5430dda8a3a ("mm/migrate: support un-addressable ZONE_DEVICE page in migration")
-> > > Fixes: 3218f8712d6b ("mm: handling Non-LRU pages returned by vm_normal_pages")
-> > > Signed-off-by: Chris Mason <mason@kernel.org>
-> > > [ ljs: drop documentation change, trim commit message ]
-> > > Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-> > > ---
-> > >  mm/internal.h | 3 ++-
-> > >  1 file changed, 2 insertions(+), 1 deletion(-)
-> > >
-> > > diff --git a/mm/internal.h b/mm/internal.h
-> > > index 7f360bb2b6ab..823b35ab638c 100644
-> > > --- a/mm/internal.h
-> > > +++ b/mm/internal.h
-> > > @@ -1008,7 +1008,8 @@ void mlock_folio(struct folio *folio);
-> > >  static inline void mlock_vma_folio(struct folio *folio,
-> > >  				struct vm_area_struct *vma)
-> > >  {
-> > > -	if (vma_test(vma, VMA_LOCKED_BIT))
-> > > +	/* As with mlock_pte_range(), ZONE_DEVICE folios are never mlocked. */
-> > > +	if (vma_test(vma, VMA_LOCKED_BIT) && !folio_is_zone_device(folio))
-> > >  		mlock_folio(folio);
->
-> Makes sense to me:
->
-> Reviewed-by: Alistair Popple <apopple@nvidia.com>
+On fork, dup_mmap() clears the anon rmap of a MADV_WIPEONFORK VMA in the
+child, leaving it unfaulted, but retains the parent's page offsets.
 
-Thanks!
+If the parent VMA was faulted in and then mremap()'d, this violates the
+invariant that an unfaulted anonymous VMA has page offset equal to
+vma->vm_start >> PAGE_SHIFT, triggering the assert in assert_sane_pgoff()
+should the child VMA subsequently be split.
 
->
-> > >  }
-> > >
-> >
-> > clanker test said we need a matching check in munlock_vma_folio because
-> > of this nonsnese:
-> >
-> > When an order-0 MEMORY_DEVICE_PRIVATE or COHERENT folio is unmapped from
-> > a VLOCKED VMA:
-> >   zap_nonpresent_ptes()
-> >     folio_remove_rmap_pte()
-> >       munlock_vma_folio()
-> >         munlock_folio()
-> >           folio_get() -- +1
-> >           queues it into current CPUs per-CPU mlock_fbatch
-> >
-> > Subsequent folio_put() in zap_nonpresent_ptes drops refcount to 1 rather
-> > than 0, and free_zone_device_folio() never runs. pgmap stays pinned.
-> >
-> > seems like we just need matching check in munlock_vma_folio?
->
-> Agreed.
+Reset the page offsets when clearing the anon rmap.
 
-Yup, also agreed :) doing this in v2.
+Fixes: 613562c29fa6 ("mm/vma: introduce and use vma_set_pgoff()")
+Reported-by: Manas <manas@hacktron.ai>
+Cc: stable@vger.kernel.org
+Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+---
+ mm/mmap.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
->
-> > it generate a reproducer for this so it's legit.
->
-> I read through this code and it looks legit to me although the impact is worse
-> than merely pinning the pgmap. It's a memory leak that means eventually all the
-> device memory could end up allocated and unfreeable.
->
+diff --git a/mm/mmap.c b/mm/mmap.c
+index 7618e72766a5..0471c8d41b71 100644
+--- a/mm/mmap.c
++++ b/mm/mmap.c
+@@ -1772,6 +1772,8 @@ __latent_entropy int dup_mmap(struct mm_struct *mm, struct mm_struct *oldmm)
+ 			 * don't copy pages for the current vma.
+ 			 */
+ 			tmp->anon_vma = NULL;
++			vma_set_pgoff(tmp, tmp->vm_start >> PAGE_SHIFT);
++			vma_set_anon_pgoff(tmp, tmp->vm_start >> PAGE_SHIFT);
+ 		} else if (anon_vma_fork(tmp, mpnt))
+ 			goto fail_nomem_anon_vma_fork;
+ 
 
-Hmm really? Claude says the batch drain frees it in folios_put_refs(). So could
-just be a long time, rather than permanent.
+---
+base-commit: c5432ea017cfbbed6509b8a666d6c91c0edd0477
+change-id: 20261216-fix-dup-mmap-pgoff-c25a9041534d
 
-I'm not arguing though, I fix this in v2 by making it symmetric :P
+Cheers,
+-- 
+Lorenzo Stoakes (ARM) <ljs@kernel.org>
 
---
-Cheers, Lorenzo
 
