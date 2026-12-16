@@ -1,133 +1,134 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 14292606A31D
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 18:43:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E3585606A31D
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 18:46:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=sANm6LeC
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=e1AAfg2F
 Received: by kanga.kvack.org (Postfix)
-	id 9612A6B05D0; Wed, 16 Dec 2026 13:43:12 -0500 (EST)
+	id 041446B05CC; Wed, 16 Dec 2026 13:46:21 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 90FA56B05D1; Wed, 16 Dec 2026 13:43:12 -0500 (EST)
+	id F34996B05D3; Wed, 16 Dec 2026 13:46:20 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 825AD6B05D2; Wed, 16 Dec 2026 13:43:12 -0500 (EST)
+	id DFB7C6B05D4; Wed, 16 Dec 2026 13:46:20 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 5A7346B05D0
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 13:43:12 -0500 (EST)
-Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id DC2841C415A
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 18:43:11 +0000 (UTC)
-X-FDA: 85550718582.07.345D6E5
-Received: from mail-qv1-f43.google.com (mail-qv1-f43.google.com [209.85.219.43])
-	by imf06.hostedemail.com (Postfix) with ESMTP id EA322180011
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 18:43:09 +0000 (UTC)
-Authentication-Results: imf06.hostedemail.com;
-	dkim=pass header.d=gourry.net header.s=google header.b=sANm6LeC;
-	dmarc=none;
-	spf=pass (imf06.hostedemail.com: domain of gourry@gourry.net designates 209.85.219.43 as permitted sender) smtp.mailfrom=gourry@gourry.net
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id C094A6B05D2
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 13:46:20 -0500 (EST)
+Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 4BB87120A71
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 18:46:20 +0000 (UTC)
+X-FDA: 85550726520.26.BFDBCC3
+Received: from mail-vk1-f170.google.com (mail-vk1-f170.google.com [209.85.221.170])
+	by imf12.hostedemail.com (Postfix) with ESMTP id 7B40F4000A
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 18:46:18 +0000 (UTC)
+Authentication-Results: imf12.hostedemail.com;
+	dkim=pass header.d=gourry.net header.s=google header.b=e1AAfg2F;
+	spf=pass (imf12.hostedemail.com: domain of gourry@gourry.net designates 209.85.221.170 as permitted sender) smtp.mailfrom=gourry@gourry.net;
+	dmarc=none
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797446590;
-	b=p5/Vqm3t8DrYEJetWmoYEjFGa7kSpm9x7IDvzOTVzYaU2KN2KJU+OXCJN91jjNvbztPhsv
-	nTftllFzYSslAdAHdV3Qo3h/hLljU5mm8P4khx7bS+ZIp1X8hp1NV035LKX9cd/W6TpLPb
-	HRkdxMak4B/AC1Jj/I1r6+ZMv5YeWGA=
+	t=1797446778;
+	b=SenNbKlfd0XrQa2a8RHHiHFofcPJFqGAyUaNZc0IzmLNSngFau03dXxR+Cb3mFy7ShMXWP
+	y83zYYM3Z8s70CUj1B6CrEn1CAMkYjjublJ+/KLxvCnrM6e35DqXhIff9WuOE+ruJcHBzt
+	LuKQ3cFKYpLdNREONcb9VDxd0GdDL7g=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797446590;
+	s=arc-20220608; t=1797446778;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=5DuFTTAvBJIfvD2IDg7XM1Jtfl+SfODGwf5R1EaS7wI=;
-	b=zR8k1HJJUma5lRIr+zUYvhubr++FlEyyQBq6F5aJ9Fk68aCPO2UW+YUZLbI/eDH2dz5att
-	I+uXsScHMRP0VcgDb8az+v6D47uMg19RA5I7PQxkpECf7rhqTRovM2j/WsaqovHcqE0Ybu
-	HvnJBWbyo8CW4C0qPnFlStzzWyNkoCE=
+	bh=jh26Zq80nXyIv1grDiWhvin4GNanZt8KGlNTZv+gk5s=;
+	b=uTZhtO12Tjo2FK3pt+ex6b2pvepQa29TnDJJVWatOeXNUzK27M4Qqu+hv079eEAxTGpAtW
+	Z6L2ObFg9RBqqJapVoeJwoSHSs8YhIPmlZI/RVbELEIA+l7dfrDAcvcmEQQAwbue7vWQ+r
+	V2QTGicDNmE0U/TLjBPi6qmWkhy+Yno=
 ARC-Authentication-Results: i=1;
-	imf06.hostedemail.com;
-	dkim=pass header.d=gourry.net header.s=google header.b=sANm6LeC;
-	dmarc=none;
-	spf=pass (imf06.hostedemail.com: domain of gourry@gourry.net designates 209.85.219.43 as permitted sender) smtp.mailfrom=gourry@gourry.net
-Received: by mail-qv1-f43.google.com with SMTP id 6a1803df08f44-921df8ee95bso20868686d6.3
-        for <linux-mm@kvack.org>; Wed, 16 Dec 2026 10:43:09 -0800 (PST)
+	imf12.hostedemail.com;
+	dkim=pass header.d=gourry.net header.s=google header.b=e1AAfg2F;
+	spf=pass (imf12.hostedemail.com: domain of gourry@gourry.net designates 209.85.221.170 as permitted sender) smtp.mailfrom=gourry@gourry.net;
+	dmarc=none
+Received: by mail-vk1-f170.google.com with SMTP id 71dfb90a1353d-5f04986986aso779592e0c.2
+        for <linux-mm@kvack.org>; Wed, 16 Dec 2026 10:46:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1797446589; x=1798051389; darn=kvack.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=5DuFTTAvBJIfvD2IDg7XM1Jtfl+SfODGwf5R1EaS7wI=;
-        b=sANm6LeC9t/v8lvl2oL1FBlAVBXvkcWUH+etXt73iLHdWQbx9I7E4dZSHFZpadpS2X
-         XP/Xqg4WTsNst1DOXPcBFLIYn1UyOh440tmF/JdP3RwuyO4/Mlw5Nj4WftxP3m16Vg8o
-         cLqXbBsQxDtn4kP++dvVpYe0QDxEet4E2ONPnuocYTiMN5Mf+QQ7j2UGRcoZOhl9Z5w4
-         7D/nI2Xpj3vpSHYAnymsPJtieySo0D+uCS2FO1G6kj3W9jnfjCV04j83YW0HFmWRXrx1
-         1+OQV33TmlUFsVE34kzPyFuIwkkVlbtN/USbo+NGraPSNOjgAmqRUZ6QONbkSLXUMa2e
-         //kQ==
+        d=gourry.net; s=google; t=1797446777; x=1798051577; darn=kvack.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=jh26Zq80nXyIv1grDiWhvin4GNanZt8KGlNTZv+gk5s=;
+        b=e1AAfg2FEbWDxf2Y3wLTaBePgoNR+wfaqm+WpM/hXN55IV0MWE6gN045H3OTaG104Z
+         OB47PyN0FBMVugLwSql5Vu7C9Ds9iqEAbA/yQO2mNXz/PYT3CgoIqfim9ok1d36u0agN
+         NqHSU/Gb0SfW8EAa6CiVdfw3DyvpRBLt35FLcNdcM2EKrmi9IKw3PDLvSyjZxI7dzTPW
+         zP7DttCVXd9YFetsa4LpwD1d4v482nuCPvQFtI6OTrEsJ3C77IwNrkISaY9K8RIdPGG3
+         JfAzBTToSfW4+yAC1g+5k8SMUOzEVUMNEmkwgSj277PhbmsImeG85fX4/wkIXwBbO6MA
+         WQaQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797446589; x=1798051389;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1797446777; x=1798051577;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=5DuFTTAvBJIfvD2IDg7XM1Jtfl+SfODGwf5R1EaS7wI=;
-        b=JLlmLtE89o2POhGRduT4ca1h2TLiqd3GGV/4tiOzDutEuFQAnynYRo0qW1oBcC54UP
-         xN1SXe5mXdjM3EBNU5MAWH0tLuqZGKMHAHV1rx90NWPQfO7PMkcvM8HKdkmQGymt/B8w
-         m9IUMIY2z9E4Vsc2AFscy3H9qTql+oouq3a++weujz73NO2Wk15ohG223acM4mqvtuPw
-         4lKFshXwBy5VRyL14NJ6J8LqI7fuKU0uR/DWzce8/HNRgirZNR1DfZnblBzrG8gWRxhb
-         G3DMNShQHEWcrbH5Du13xshHoeFCh7YpbGhbAk1SMtz3rQ7BWJDZjRzkDSWMuCncgUOU
-         xZGg==
-X-Forwarded-Encrypted: i=1; AL+hErHiWPtsOOlM1oBewovsgnXrPtl2CXxnnIWqi2DT8859rXsgSauQ2LkfGaTb79oEwC2m4Z4vlgDdHg==@kvack.org
-X-Gm-Message-State: AB4q+uF21UvRgLlq+Se+6NQ5eeMN+ECfAKu5jhgt3pqOkREEwsITjlpN
-	7PZOhwgBlu7qb6xEPA/RdsDAci2ueCxSyvk9wYvHUxWxFTeiauH923LD1MQ4DBzIEpE=
-X-Gm-Gg: AZFdTZe6QiYs/U0pmti5oLgpeM7a0acbpynZod+nGFCDXZDwqZdMkboKJpLLosfJTPq
-	zUQgZwN4M3CJ0wqqcNaLKrvb8DoE++Qi5su7of6xRTrNwrQ2oxyV99Ns9cZjITOIl//jACvNeSB
-	sUrsNIPp4NmuyYeuFWeeBG5bLpDReAbZ25p1rqnuEFiSw5QmEqH4Pum5U35sgqY21tZmMrL8jSQ
-	sgVu4Eq9JHtVRts8f6HCsqWZsjUfCFEG8Y5l6HQ7Y54xbU6pEgZfVJ4HOGMZRy1xPqXeQT7duaM
-	8r+MUaFVfSGvbvpDiM6DwNz2yRkfDPkLms/p6HPkZ1FPOZ/trVqpAwXKhB3gm3rLQG7mQSPeEUN
-	yZgEt4gP6VFZ/aNmcO5Z9QjKzJeuTLmGoYlFp7tYfo3nuDQ0IiBUX1Ipe+LlAmD2lZqpDaCOrBy
-	V87Suxu1RP1Q7PgAVKahN3BVjXBK/ymTFT6xGx9cxLoHdy9dzIj7+9/+4gI8EUdD5tewGI/xNOJ
-	FuOoKuzNggJFp6Ma9oU737BNRG8ho293I4QuAcMrFolNnDZahyvgl6XXrl5iyp33i7oTW0JWXyo
-	gUGkMalRd8P1z4+uzqtAxC0LPNPdhoVsxTFMbouxgsPsA9jkDPtQ2WoWcb8+e+tsItO+MWCw3gp
-	LDGyro02QiwmWSSVCcbCk2AWYsEOO
-X-Received: by 2002:a05:6214:c8f:b0:924:3fe6:f0bf with SMTP id 6a1803df08f44-9243fe6f346mr31533916d6.26.1797446588946;
-        Wed, 16 Dec 2026 10:43:08 -0800 (PST)
-Received: from [192.168.50.27] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9244a083dbcsm2489446d6.27.2026.12.16.10.43.08
+        bh=jh26Zq80nXyIv1grDiWhvin4GNanZt8KGlNTZv+gk5s=;
+        b=XVp3aoYvAp3jeXh1swPkp1XlAFThtcZ0TJbEafdHylvGTB9D6ki36/CyOFjV2epRPK
+         zd+VkJsPEATm4x+Zq9X5ez3o8VarUCMbFOgzNWasSU/3Ljn9JiIHIeWaEoQ0gUWR1WQy
+         NaCC1Z6yAr7tvgFIPn17whZtCmZ87uZscmAT+pQLH873cCLoZYHPGEaszVloRZbYHmBo
+         Zw0b1szi3GxDEucUBLvBUZgCsX1MPcxcZS8rs1+YCmHcC3Jm1i+y/zt1Uu5qVyDqcKB3
+         I9JDHcfWrI1YlIr2Q11CqfuQWfoXyiP6OGG4C+HOfqGdPYuPmUzY8wG+dwqMXbszF70/
+         edqA==
+X-Forwarded-Encrypted: i=1; AL+hErGf3RgR7ouwI+90H9KuC4kZLQL6rUsCDg4Q9+2Ih+QxWT+ANvppwK1nVRBxdkMPjrV/+I2lCoAMbA==@kvack.org
+X-Gm-Message-State: AB4q+uGHxmvadMhvNYy+ruJ39v1AMy8r6QAqctmJgvZKtpcCA8+5iGJC
+	pxjIhwduT70zfnxTSd7eJaEdlb0fnWH0Wtm7DGSZtNyEsYssgQKCbNXr20GL/DVNqFI=
+X-Gm-Gg: AZFdTZc13l2JU2Afjxsg/WVmQbp7QG618qmWC+lJx2EE/VLft1PKn5saKlNCvtFpIFH
+	VZMnRXV/Yc5Ptm3dhGvkgrQmEdhgbRKICGAZrgtXFyzlCxhv+bpzZxdrbB0YBt16CsvrUL87Ke0
+	EqjIhSCHIZ6E/k8Qb3ULT7gBETeh4kEKTEr3SZc+9IyuKwtCrH7IVcdUJqStl68EYdBF/TaYloz
+	s1U1kVyraJEJDQv6DRz4wUA+nzUckKdwF7447k1XD/Jhz4Gs2V2C//GU6jPKHp9jY/2Se6BQly2
+	RHcMQKnqGoI/Vli/n1ktm+2VLScmw/fdn69J/HwIIWtH9Gqhbhrce6uoOQZzr2U1VxX/SiQydKn
+	8RIOpG5FoKvqDfPn7sZIhNMBk/vBv4udDRQheSG76XfDxG83BBImwDemi7wZVSuTSEDOi2rKvI5
+	KvyKPho/TWC1sWUM+bAYxHbzwj2h6/6xMR5o2gge2xIOH3BaE3+BcBUgFQ+Hnq3cY9pUxzzbjOk
+	dUISHliO284Q+2t4AsZXSkdCCObMGciGQCD19rb0WFmHL5uj5e2OHpnQ8J2E9+IrtyjGivJ8/3f
+	nikxh1n+ZuGcV1S7c+wSDyhZsQXOo3QUIzCthKACfjuVMYfVfHX5YXn92nJjgu1r3XWkfvbUq8y
+	Los0IDMijD1JogKIMQOn4jH5r/vU7nK8tnSfMA3g7t8ETbLnFpfyDmFvtXg==
+X-Received: by 2002:a05:6122:f92:b0:5f0:4f22:b3db with SMTP id 71dfb90a1353d-5f1ab3cf940mr2165244e0c.3.1797446777651;
+        Wed, 16 Dec 2026 10:46:17 -0800 (PST)
+Received: from gourry-fedora-MZ035LLW (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924358467bbsm24455406d6.39.2026.12.16.10.46.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 10:43:08 -0800 (PST)
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+        Wed, 16 Dec 2026 10:46:17 -0800 (PST)
+Date: Wed, 16 Dec 2026 13:46:15 -0500
+From: Gregory Price <gourry@gourry.net>
+To: Zhiteng Qiu <qiuzhiteng@hygon.cn>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	David Hildenbrand <david@kernel.org>,
+	Ying Huang <ying.huang@linux.alibaba.com>, Zi Yan <ziy@nvidia.com>,
+	Matthew Brost <matthew.brost@intel.com>,
+	Joshua Hahn <joshua.hahnjy@gmail.com>,
+	Byungchul Park <byungchul@sk.com>,
+	Alistair Popple <apopple@nvidia.com>,
+	Xin Hao <xhao@linux.alibaba.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Yuan Zhong <zhongyuan@hygon.cn>, Shifei Ge <geshifei@hygon.cn>,
+	Jianyong Wu <wujianyong@hygon.cn>, Shijie Huang <huangsj@hygon.cn>,
+	Yibin Liu <liuyibin@hygon.cn>, Fengyu Wang <wangfengyu@hygon.cn>,
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org
 Subject: Re: [PATCH v9] mm/migrate: don't batch the TLB flush when there is
  nothing to batch
-From: "Gregory Price (Meta)" <gourry@gourry.net>
-To: Zhiteng Qiu <qiuzhiteng@hygon.cn>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
- David Hildenbrand <david@kernel.org>, 
- Ying Huang <ying.huang@linux.alibaba.com>, Zi Yan <ziy@nvidia.com>, 
- Matthew Brost <matthew.brost@intel.com>, 
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
- Gregory Price <gourry@gourry.net>, Alistair Popple <apopple@nvidia.com>, 
- Xin Hao <xhao@linux.alibaba.com>, Dave Hansen <dave.hansen@linux.intel.com>, 
- Yuan Zhong <zhongyuan@hygon.cn>, Shifei Ge <geshifei@hygon.cn>, 
- Jianyong Wu <wujianyong@hygon.cn>, Shijie Huang <huangsj@hygon.cn>, 
- Yibin Liu <liuyibin@hygon.cn>, Fengyu Wang <wangfengyu@hygon.cn>, 
- linux-mm@kvack.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261209100651.3001415-1-qiuzhiteng@hygon.cn>
+Message-ID: <ayLcd0APkdOkOb5l@gourry-fedora-MZ035LLW>
 References: <20261209100651.3001415-1-qiuzhiteng@hygon.cn>
-Date: Wed, 16 Dec 2026 13:43:07 -0500
-Message-Id: <179744658784.1830275.14457948888165346776.b4-reply@b4>
-X-Mailer: b4 0.17-dev
-X-Stat-Signature: fexsgnesbf9gmqxadibpzidtqzo14ao9
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+ <179744658784.1830275.14457948888165346776.b4-reply@b4>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <179744658784.1830275.14457948888165346776.b4-reply@b4>
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 7B40F4000A
 X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: EA322180011
-X-HE-Tag: 1797446589-336623
-X-HE-Meta: U2FsdGVkX19gJc0bQtmyp4Hs8+LJxsvYcPU7/O2PuM7XcZZVm/Rhf3zAsmC4hpoa/Og05B1TnSiYJhgQw8LgTuyRuk14qAkGts3SH90PQTebCUc2oa0RZ3sQc84edrHie80h7wfQc+dwz6Pa2wKFwrbf/iSkL/CkL/aj58Ep3NIPS+vh4yPPrj8aAdXzjoI+g2OGJ68/w/L6zbw11yB6+KLlxiQ8QCdbOacYgJwQa7601wn6qfZnH7GzQ6twKlZX00P5ytnlkL0JfUAMrB3vffYq/N8b88+J/Od6LSAVeatWevbBqNZ/DRdMzzbqA07jMu3HhKoD+DbSM3r5+w0L6GcvnoOvQlI1/b5r0dJZWwWb3lGibPASL+iHWSMSZNwdGXJ6iu02d4DaneqD1DEAtNXaaqgEp/BuAfktq+kzGSoViiixWkTz7DPhgS8MpNF2cH13/zQV7KVRHP+ID4cqTL8/AZOlw4Exn46lUzgI4rcSSjE60D78RNr/4RGgU7LHL8cd9I59M2z31YTCSAaP15L6RFdGKUcokljo6sqMSYA8Q05nWsAEKHTVJqYLFnwV5fTkCoKR5FfH78aZOpZTkOL2y7X5gB2VQ3h1/V60EFdpsbQyRbseHZQSz5e3rnRMex5e6AtBi+HELnfTmUPpmtfim63uFFUUbpIB0Y+XL1OCmgzmnmKN4VpmpfLeTo8qxqssBU8fK3CxSfvBxcRS0tOQjeOOaQI9WvQJChQLBaaDm4X1XyG50ZBoe0VwPumQGSSA/FoZLlBEOrlGRgiSHSOegE216bo6X9C2AMO2NXUgo8V0BsUHChoT+iLnvkGBtUW9drnrLqwtyyrv9bR/JFiDpJA0wzW/JA0X7C5Acu0WwhPAMGniocObDILRbppLVaEyhbqlvHuBr1UE/P97S5to2WbosGsyz/RH1/Iq8JBLCt5D8KVY4k+f75dY8U/DcGaNXnuI8S2tmcqKzER
- wQK4aqLg
- EHE0SyeE21h7loLouRmPmT+gie5df3fcH6eGx8xRiX8QFeq3PMwLbzST5Ms28rDZUizSQqNtXKsVpml6HXDOqrA5XbBCdulqBSXOWiiNkCnI5ZdSHmHPwHj+9Rk4ijsaBIvCS3ZfIeRWDJ3ozpH513C2IzJuLBZuLLG8zrflUFcMASuQYid7EyG8FQm04MoK2Sx55sDeHwZs/9g771bD3/+dl0LQPM9C30rFDTfRt+lJlgcY1y5C7hkHxvlY7HGodjYRYjLKrxdmE/Q3iDPTMLPvFriTsmuPH/+/yAXY1QTikL9JykEMdMk540xhBbo4GKIK801o8hOb98dOu9aXwOQ+R06jMP7G1x23O5coYIgxBNGhwT9YAi+YlZp5w4v3iNsuPTDQcJoAqmo37AfQsH+ETzIClDYnbel382g3b/B8jZlX1azgT9BUEv05EPqCpEzvkeatL/9UpGzpMWmiJyr8uqvE/X85tbwfMkqYqyx25sjZBpbodw77FnqT5TAriEIl5Lqw0qA+RwRuD5YvtqGuUR37xTtl/5VKcKCYRNrrbS8gaVXFBtos05mLkz8yTR9eueCgOcFk+Dt/MSmMlcK3ang==
+X-Stat-Signature: iu4f8y8rdd3f7r8ye4qhpweomwfat994
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1797446778-538172
+X-HE-Meta: U2FsdGVkX1/LSlrc3+DGhB3Kc4JfeUxOcagZ4ZAeYV71UDkxclXWh1IslDb9BwokUW4vGSYZHuEz9T9Z2kcVhV8XXy/IRah2EnaftjK9r7fCuqai0lQb9rogpi1HoA/G2de/XSqVXxzM49OXyXlNJz53/imU3zCqTygxpq2bP2Bd+KOKELX5yUS4pjjdG2Rc+lrTNYe87SvGrHmyMQSne+irFkZikUKSHIuH/zv7D+bwRQAcwiVCjalfqBiNtcA6OAQu93zBzKvSm8edxRF7arbh5VpcLdO3EE0iUEzBYCpOsV6m3qRMotcj7QeU6xZVVydiue/Q6ECmd902s4UJ0tZOhppD6QgCKcmCbGry+++ntI12p+vfLyoTLpulfkDv2A6LjL4ptebOtSITN7y3Jg2JedUSCvKvSgCXIgNgFrZekyzfMEJOeufullWIvenm3U7BH7OKiskylGTkkRBjZ3b+Dtmw3j4+Jc2NUQlYjI/00tKhNwXshu4AL+P0WLxRsvFktev+0yABhLhf2xDAhJZKD4B1f1diQt+cSNXMR2KgL93Rio6oMhsZpltNHrL5ziUtikvSgKONxwQ3V7INc5C5D49jv0Ec/tdif54h5uahz5uTgROBDgPNuQvOAqeVpOwHRWJiicHOLGeUkZszvbJD6Ilex6QU/mDC5AcbsTqh11Spi/5YAuU+8cZwwTPvfGn6N+kFpxcbCUaqo6lYs6xCM1rol/jye2TYCobHyzAUwgNdD47sUUlFH1vJMrb+u84iivIorgagmul7zSckFZe9FISNq1O6A9fvqHc4FZOhtlDciCGpXUY5WdCVp7DBpljAqZbNnIqUi0JGE+UTnHOA9tk5SYj+zna9WYuSJEc19keaf4qNvfQRjMbsXe9cX+C3XFP5EwiAujsoLYbiMdTk+/otaOJb4pkpIsDB30zI9+wJ9gbvteCcjjFxWL/sF1pM2i11d6KsEEUStZW
+ +hWwj41l
+ 7LT2VUMwxsV4uM8mYRmbILf3HnZRiKGbrmvNnO4/Dj+vduN0x0/8Wb5VGJ93OqmegOTGfMaiPUCzcEt11z8lwrRRJz+T4cLomkmkL7GRI8tO3O1vPNVyWox2V/7K2B2ZbQeO9sfQnRTclpFJjtN+FuDqpGx7NEtAigKKMW/MR8ta5moSa4bh1XmZYugw/Vtj+1MJB/kZH5jiRoAY8Pb1UedmDrcXqN7FNOcj0CCLKeyBipR6M6IW4EXJfErKbn+kARBqqRhkScYaaON7hdjw0hu3kS9DS3+SL3Jbh5XhbCDnE0qYCQFPLsdwdw5joPxUexeSSwhzrbRjPrXDLjYRx1Leb7P1kBq73JUWwc+SPoE6vI+xMl0m0nggFsm5HdBPDkbC17vdKNihPPwXRkYZpnprZ2MItvqiHbcNr3O4R+tCRr/0QKOSbhb/4mwci17bLKDrivZ3ZWI76e5uh/FlSWizEwInCl/1mLzI0fvRMhk8nyaHbHB4SdBYRHetbQO91zQuIvWRY03gr03XipKOg0aYvXqGn51h2U2BGPsVslg+ZmWEMh41elArOFF4c1aDe0RjkSBf2MtIgF6bSWPWS1fgNIK/uQNivLGs6XRNX8VvacAmQglNSAvwfDJl3fwghVvZWLrw0mA/Z4thYOk8LWyJdcm68qxmf+OoYq33bbckuoyr9wxAw5eZ7Q07qca1Xd3Hh
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -136,20 +137,24 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-12-09 18:06 +0800, Zhiteng Qiu wrote:
-> With balancing on, throughput increased by 60.1%, 57.7% and 10.8%
-> across the three seeds.  With balancing off, the changes were +0.5%,
-> +1.8% and -0.8%.  The last two columns divide the system-wide increase
-> in TLB interrupts (summed over CPUs in /proc/interrupts) by the increase
-> in numa_pages_migrated in /proc/vmstat over the same run.
+On Wed, Dec 16, 2026 at 01:43:07PM -0500, Gregory Price (Meta) wrote:
+> On 2026-12-09 18:06 +0800, Zhiteng Qiu wrote:
+> > With balancing on, throughput increased by 60.1%, 57.7% and 10.8%
+> > across the three seeds.  With balancing off, the changes were +0.5%,
+> > +1.8% and -0.8%.  The last two columns divide the system-wide increase
+> > in TLB interrupts (summed over CPUs in /proc/interrupts) by the increase
+> > in numa_pages_migrated in /proc/vmstat over the same run.
+> > 
+> > Link: https://lore.kernel.org/r/20261122171706.9376E1F000C4@smtp.kernel.org
+> > Signed-off-by: Zhiteng Qiu <qiuzhiteng@hygon.cn>
 > 
-> Link: https://lore.kernel.org/r/20261122171706.9376E1F000C4@smtp.kernel.org
-> Signed-off-by: Zhiteng Qiu <qiuzhiteng@hygon.cn>
+> Very nice results
+> 
+> Reviewed-by: Gregory Price (Meta) <gourry
+> 
 
-Very nice results
+Well that's embarassing lol, got distracted mid-tag double checking
+the cover letter numbers.
 
-Reviewed-by: Gregory Price (Meta) <gourry
-
--- 
-Gregory Price (Meta) <gourry@gourry.net>
+Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
 
