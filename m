@@ -1,65 +1,65 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E73DE606A31D
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 05:40:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 40264606A31D
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 05:40:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nU47jOJ9
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EpkxW/me
 Received: by kanga.kvack.org (Postfix)
-	id 150546B05C0; Wed, 16 Dec 2026 00:40:31 -0500 (EST)
+	id 5B56E6B05C1; Wed, 16 Dec 2026 00:40:45 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 0F8BE6B05C1; Wed, 16 Dec 2026 00:40:31 -0500 (EST)
+	id 566896B05C2; Wed, 16 Dec 2026 00:40:45 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id F02636B05C2; Wed, 16 Dec 2026 00:40:30 -0500 (EST)
+	id 454B96B05C3; Wed, 16 Dec 2026 00:40:45 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id D01416B05C0
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 00:40:30 -0500 (EST)
-Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 4ED03C074D
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 05:40:30 +0000 (UTC)
-X-FDA: 85548746220.19.FD73CD8
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 26CF26B05C1
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 00:40:45 -0500 (EST)
+Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id C45D41C413D
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 05:40:44 +0000 (UTC)
+X-FDA: 85548746808.08.C3124AF
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf03.hostedemail.com (Postfix) with ESMTP id AE4A520005
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 05:40:28 +0000 (UTC)
-Authentication-Results: imf03.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nU47jOJ9;
-	spf=pass (imf03.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org;
+	by imf30.hostedemail.com (Postfix) with ESMTP id 355598000E
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 05:40:43 +0000 (UTC)
+Authentication-Results: imf30.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="EpkxW/me";
+	spf=pass (imf30.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797399628;
-	b=UanMh+tzHyKPYbbwzxPwGIzOakWRwAVa8Z1mwOl/hvqrk56tJqoBkkzzru+Oqsz0wb62qW
-	enQ6VSeknZJO+M3vmHxWQhbuAKuckkvftP5BHRXeKI3ZwiF2I2EImMqW/U7LTw8lpfzhYW
-	13/KLR3s9gjLyN6sb6spI3ICmqPeEno=
+	t=1797399643;
+	b=1xaO6sF6RnmoEwJcKM89pT+NURHXdM9kLvI3z73TWaijklHURDE5xQxIiHvHPBt4JthRGJ
+	bBAT8TYOkqpeSL9RpEXJRlZ30s4iDNnGVw5HRxBn4kz0QpUjsqlgdDTfHqMKhlhMuZ3c60
+	3CVNSMVPsSnXE/+lpDb6pHT2ChnpKYQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797399628;
+	s=arc-20220608; t=1797399643;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=V52t8YUSz9ptK3atJLyRMXqBK4ID89bS9YGe7MarFV4=;
-	b=RJ64uG+i+dKLY7/ztK4v/SboiaewOOMVleX9sUE3PBOY7DFVCZrzm+ykOjKj8UKQ/2W25/
-	mgOvnW4CEgJdaG9mWuVJ0OMiJrFc8DKWUFDoa7TpTS5fJnTQuN5QjsZ7Svvw1d56+oMNSt
-	M571r92tOvRtY3LdUWs4yjaNOlrCqWI=
+	bh=VHsLTIeZexubb5I2YUP9sK2kOfuoccyfSpY1SAnjt/A=;
+	b=rLlhqDAwRacDc4i0jyJ2eiMy/AST543zpJH9W6atJntQSiXawQLBX2sKooQnIQB9hZfjYi
+	3LWFkzZPYUZqC6COpDmLFk9ftlICh6A7KRxsaYrngvjWUAqNjO2pV3hH0qd27pHN3U0aOt
+	dPEMzWmX9P6H2804ApK5G2R992R7MP8=
 ARC-Authentication-Results: i=1;
-	imf03.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nU47jOJ9;
-	spf=pass (imf03.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org;
+	imf30.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="EpkxW/me";
+	spf=pass (imf30.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 251376137F;
+	by tor.source.kernel.org (Postfix) with ESMTP id AD56860F7C;
+	Wed, 16 Dec 2026 05:40:42 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B92E1F01562;
 	Wed, 16 Dec 2026 05:40:28 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75B511F0156B;
-	Wed, 16 Dec 2026 05:40:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797399627;
-	bh=V52t8YUSz9ptK3atJLyRMXqBK4ID89bS9YGe7MarFV4=;
+	s=k20260515; t=1797399642;
+	bh=VHsLTIeZexubb5I2YUP9sK2kOfuoccyfSpY1SAnjt/A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nU47jOJ9E98rDKBvJZHIfxRdF6w5+QTQgjz+yymvUS2q3amTUrokjapmF1Ud+m9Ko
-	 vxeeSjOODwTWD/KwS07xfWEl8XkqyhCFugLyccT0VRKgqm8YNPgLZRS4jmlRQQakmg
-	 YaYFZrjcjFK7cNie+SI0ih/1DyfxCxGxrIBJGuZC4LccHOlVkyftF5akuVU5FCb6es
-	 nv4Xcl+kDYc2dJf5PsbRLlYq65Lex+XkCqV5wNDgORJzKSOOzjuWULLpVy7HBqloJy
-	 ezg3QEUgyBNDK97e3mfUOzPbgjrFBpOWBWF7viaYCve51C2M9yh/7M4dseYQ7KBAAY
-	 kG26Tfe2m705A==
+	b=EpkxW/meMcNXtc+yygs59z8//kvv3395zBjLM/Ikglb+ppOWtsFRhIY//IOZLhYws
+	 lwgYZ/vB8029udZ7lhq8DRNmza98eNUGhkUJjlTAZQElZcNITTY7a4+FcXsT/BqWJV
+	 H4rLDHIW12hk35NmH9YzBbxwmje3h+l/671CqfTaIyM3bxK50LbVXQn0YFTNULVhLK
+	 +l3/kuv0rrF+K+I6w7iHF2kRTDxXwLg14OAaoU1QNgDA83sZZFFkgwVbdmDCEc9UHZ
+	 UD0Uzr3cOyIMa69lij5XXrrI/CNUZY8jawHdP3++EXB5wkT3myUFkixo78y+mQjm/8
+	 RIP9xOIETxEJw==
 From: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
 To: linux-coco@lists.linux.dev
 Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
@@ -104,27 +104,28 @@ Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
 	linux-mm@kvack.org,
 	kvmarm@lists.linux.dev,
 	patches@lists.linux.dev
-Subject: [PATCH v12 08/37] x86/sev: Preserve nonzeroing behavior for guest request buffers
-Date: Wed, 16 Dec 2026 11:07:38 +0530
-Message-ID: <20261216053807.127524-9-aneesh.kumar@kernel.org>
+Subject: [PATCH v12 09/37] x86/mm: Clear memory after successful decryption transitions
+Date: Wed, 16 Dec 2026 11:07:39 +0530
+Message-ID: <20261216053807.127524-10-aneesh.kumar@kernel.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261216053807.127524-1-aneesh.kumar@kernel.org>
 References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: eqwb4q9wn6t44z8qcuzofdtnndad1kza
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 355598000E
 X-Rspam-User:
-X-Rspamd-Queue-Id: AE4A520005
-X-Rspamd-Server: rspam09
+X-Stat-Signature: skxgwxfkbows1tmg9kskk1wuko9wbhgk
 X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797399628-860262
-X-HE-Meta: U2FsdGVkX18mX6CZkoBPu9wHNJ+HqMXJ2bkwuFhM9i2RVpR/CZ2/pfbhvhp+qyrxkAZ0kCMtlOJIHASO9bQRDZVvT/PH9xe/7Sr7JyMo31KgU4FeYNQPpCFIlsXWRnfUO7uTbuCFzR8gponWWVvqneFDDCfY55clLhzYGLF2Ya7SVFDf8FHwx2SCX4U81tRp1ZJuY+v8QAKCxwN3KmcJmkxwGFiFSIG+Ot+MGmbCeAAwCv15rkuzvz+mdg1Vj3uMtpojmZ4epM8M98q/pSZht1HW4E9F0imEuVszi8wnjGR4pazq8FS+ukvVliVgOD6nLn9P3K1BtlYBxMbcNUvyogQ3eJ7oidNXtDk7AbcSKLMEVH5xjsmrUZ1jgAjE9TNY4qOaN1IBQhVBaJaeP9HzMIY9fzDHPBgnacWzD14Stq3aS7GSSbZ55h3gw4CyU1aL6rpqMEc4yOFYlJSzF2mcdKb0sm29RodzREmOQdk1fb8rooV16HOsk6MS/b/9dTIXt5tbv57IOC7Bo3m70RoaxxgjyM/zGK65eCHLM0R2Wk1q2MDoqC3RRfuzfB0MptVnvNtVqvdY1F888Su8K6qdpcFLiJRlDdMRmRPvUS6wQGJzA+3gn9EQIUYL7Rowtb+PQhYlBi+COklMb8/83gz9Je1l8S4CQRcGzaWjElchJkR/68THCTjn4tY+vBD5CB0/VhOTSozn4SE03+r9abA6nxedfXMwYjzohdS9ImUlq8Xm5mOInaihDdqt19iqKi6884Z/kQhzGA5uqUH2hRICEnwOZB8lWaswM6nVdNpSjum2O0Ta+yGuRBoQoyjLtaq/JjN02QG9TOGiL2Crv2dKC2zh0jeIcm8+KIxBr67nqJt13SM2tyyLmEcGhgQAefrANJcrpxwHc8XytJycC67gGVvpyL0hoMhCE7phcd5GrU5uZICsfC/yujcWmslv6np4O9lbUvrO6W355g6C7yh
- ewtu2R6d
- 6EhwWwqqfwSy/H4MtS+JJJxoQFz9wR3+v57ErKefDfrqU8oTHnP2Kjcn8MeV4+kT09O25OmJTCqsBUJ2umBQrfVGN5NWNA6tOm/cpK31fv+sYG7DITOjPM/CvfHZ5P/jUU+jxkgJHDU/GriHXu5Cv9k7t1ZRqXkR1roR0KOoMW0g1WIuwqbrrOjYsFcOhr4Ig3xJALrGBTL2p+VkHHTuuve7g4h9QvkBW9K+gO2yA52URRG0u3JAyKI5l3+qdGQ/hJkm1vN1bKbAIQJh9fx/i02FLNhjeP5lbEwBxL/DSg4eFpwcMZKkLMt11hC1tSfnKvPGfL0z4/QMIecbqc1M4dtUjV5mfV0j8dBMpQcuTp9MdU6AEnFj8EIjMuA8YGR7TKBgJxB8/7p2BoSWyABm0ZI+8iheNKbOkzj3KJOrB7RlWalDAXCwjTr6TB3kjWv4chiDhCHHFSboxbHE=
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
+X-HE-Tag: 1797399643-156217
+X-HE-Meta: U2FsdGVkX18H8CCK2Zb+yEZ/t1Z5ZjGCQPGy6QSsYZueZB5+LghPHYqqZIM7ZB3H+OsDJAMBGex+o93Vju8tlAUxZ0442m6gdj0S0OzfhDgb7yVLdVdGwS/xnYKFcwojfLyMJ64aT4DcGkl9Mq6zQ71/H3Imng08spBb5sRd1TlcI0sLXJNj6HWRDQowybG6dhT9ne5SPDVtMeBnGxuRg7u0LnOWEt4pFiATQXlUfqe97sSIb//FKpX5koWcEnf8kvyeZP8ZKiMrjSkrNaKi4KT1yNsUmmNKHC23conhM/0unKG3AWu9L/uqAmdHYMFNYDDRydg2kd6TbD3tMabm9ti/xCrZO4O29Pvv5JF9vZvJolPOW8C+nxM43QIYCNjYnsE9FcfCOynnr1Txgfj41Xw/0x0le9P9+gYqa8GAOrgaaizbf+fEsxVn60t4LshQAbBKuGa/XpthQRYU0YxOhFyHvTdJj/UHW9zWpZHQ3LvhiOKvEDDoa7BCQNzApeNgSmPx9EnM4cQ34544h2dwzZxPefV225PUsdLukqSWgaJCPkQB631QKFJYANEDYzIrla5hpTmSk8xlZp/RgyfnmwZSyq5kDcEV9F5mKIOCbDV5+9No+df9wS9iR8iI9q2ZPvRUyW3qeSur5kzVWUwkgRjMFG5Mh/a60aHM7nVCW8mHJHSaY5jnD3DnQO2WLEwxBih8MSaRQqUCKAqicUdgu6IbscT/wpwvq3oS9eqZFjUzj6nVHElap2eKeQRxE7yUoOHWxew0Qf0OfaYtD2ZP1hR6o6c/+D/KjCGT8hkHSeR9dAMrD0Zuk8u8ReKrzyPK5fT9zG31kr7khfZSb3Fbq+1kRHLdQHDiJO8zH4vxSj+pjCY8DHYmWQ3D61gun+DEbUYrgVa7Y1TTWWgtU9JyVBIXnvHO3G0tpUjSteOCjx2Npan2zpa92ZmW6sMb1HnF/LADjROn09oTDyZcr7l
+ 79PcCmjs
+ VbhAjeUfBjOVdtwJydEIyLTZEmbyQov+4K4N/d8ekWyp5ANUfUOhqdpBCLbHwHkIm05ILEzuj6DRGgX3ZteLjewuT4r2pDwTL0ZwZsqE8CXcbHrPzgiyNQPGXujpqqPf+aGdcCVoUW+ZWyii5TVf7eCXZuM5xK6XQCrBk8jbEBrTHEUpIbEWIPIawZV98kDglEnLqtk/WSpNoTke+frIqNGC9UqB8p9Dfqi96l0dU1ctTKeb0pacAiU0/SrTJ+MqpbJSA+BIql8LPCnWChoLZt3fd5UNLnJ8TZBDZRJFnXzM+CvHYgqkF60qJNyagI6Mfk06nu1/0wx4+ZsmKRQ3NaB2IeXdB8bN4f6T3pbJIkWM0FxmsIMRaEqAWepCGcq2MRb1Ji4PRkP986BpMZWcDj0wehc9BtoPVW4QwRG+uEdnBxhW61Pj9PqJg3wcnJcxfhcPn1Ta54zd/Lhc+e4s9T8Vj5G8DB2WCftDgdopy4d7Uw5XA/Zgzy1qBf98cDmYWH/yXTSBd08lu/2SR2VdG/33szQFrzrDawI9wmmfgD5w4TlhoGDPXDnzooQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -133,35 +134,46 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Use set_memory_decrypted_nozero() for the SNP guest request and response
-buffers. These allocations did not previously request zeroed pages or
-explicitly clear them at allocation time. Preserve that behavior before
-set_memory_decrypted() starts clearing memory after successful
-transitions.
+Clear the final mapping after __set_memory_enc_dec() succeeds.
+Conversion may change the contents, so zeroing must follow the
+successful transition. This applies to the common x86 wrapper, including
+when no encryption change is needed.
 
-These guest allocations can possibly be switched to alloc_cc_shared().
-Defer that conversion, including its zeroing and transition failure
-handling, to keep this patch limited to preserving behavior.
-
+Cc: Dave Hansen <dave.hansen@linux.intel.com>
+Cc: Andy Lutomirski <luto@kernel.org>
+Cc: Peter Zijlstra <peterz@infradead.org>
+Cc: Thomas Gleixner <tglx@kernel.org>
+Cc: Ingo Molnar <mingo@redhat.com>
+Cc: Borislav Petkov <bp@alien8.de>
+Cc: x86@kernel.org
 Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
 ---
- arch/x86/coco/sev/core.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ arch/x86/mm/pat/set_memory.c | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/arch/x86/coco/sev/core.c b/arch/x86/coco/sev/core.c
-index eb2e853e950a..30f86eb3c44d 100644
---- a/arch/x86/coco/sev/core.c
-+++ b/arch/x86/coco/sev/core.c
-@@ -1517,7 +1517,8 @@ static void *alloc_shared_pages(size_t sz)
- 	if (!page)
- 		return NULL;
+diff --git a/arch/x86/mm/pat/set_memory.c b/arch/x86/mm/pat/set_memory.c
+index 2aea3c72dd75..17379586093e 100644
+--- a/arch/x86/mm/pat/set_memory.c
++++ b/arch/x86/mm/pat/set_memory.c
+@@ -2545,7 +2545,17 @@ EXPORT_SYMBOL_GPL(set_memory_encrypted);
  
--	ret = set_memory_decrypted((unsigned long)page_address(page), npages);
-+	ret = set_memory_decrypted_nozero((unsigned long)page_address(page),
-+					  npages);
- 	if (ret) {
- 		pr_err("failed to mark page shared, ret=%d\n", ret);
- 		__free_pages(page, get_order(sz));
+ int set_memory_decrypted(unsigned long addr, int numpages)
+ {
+-	return __set_memory_enc_dec(addr, numpages, false);
++	int ret = __set_memory_enc_dec(addr, numpages, false);
++
++	/*
++	 * Firmware may scrub pages with nonzero values during private-to-shared
++	 * conversion. Clear the final shared mapping after the transition so
++	 * that callers receive zeroed memory.
++	 */
++	if (!ret)
++		memset((void *)addr, 0, (size_t)numpages << PAGE_SHIFT);
++
++	return ret;
+ }
+ EXPORT_SYMBOL_GPL(set_memory_decrypted);
+ 
 -- 
 2.43.0
 
