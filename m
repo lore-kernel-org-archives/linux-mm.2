@@ -1,130 +1,92 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8B92A606A321
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 08:35:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E8B1B606A31F
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 08:43:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lGGwrA0l
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NJ/4Xk/e
 Received: by kanga.kvack.org (Postfix)
-	id 6F3516B05B2; Wed, 16 Dec 2026 03:35:41 -0500 (EST)
+	id ECDCF6B00EF; Wed, 16 Dec 2026 03:43:38 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 6CA536B05B3; Wed, 16 Dec 2026 03:35:41 -0500 (EST)
+	id E56A76B05B4; Wed, 16 Dec 2026 03:43:38 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 5E7B56B05B4; Wed, 16 Dec 2026 03:35:41 -0500 (EST)
+	id D4BC56B05B5; Wed, 16 Dec 2026 03:43:38 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id E98086B05B2
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 03:35:40 -0500 (EST)
-Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 4D58BA857C
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 08:35:40 +0000 (UTC)
-X-FDA: 85549187640.30.366A8F9
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id B10BD6B00EF
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 03:43:38 -0500 (EST)
+Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 2C440A0C3C
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 08:43:38 +0000 (UTC)
+X-FDA: 85549207716.15.891B0A5
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf09.hostedemail.com (Postfix) with ESMTP id A0EE7140005
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 08:35:38 +0000 (UTC)
-Authentication-Results: imf09.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lGGwrA0l;
+	by imf23.hostedemail.com (Postfix) with ESMTP id 76917140006
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 08:43:36 +0000 (UTC)
+Authentication-Results: imf23.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="NJ/4Xk/e";
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf09.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org
+	spf=pass (imf23.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797410138;
-	b=luDEJtb9cb3TQwqeBV4hRVRGfYrgI6iLDLSZfkvrERSQ3Yup7bmm1EKPxc4LsFTlKDp+Bl
-	ohSwb7fl22yEn7v0GhUeeKkK6v5uVOcp6EI6U9TaA765vGJMzXgc8tgPQlGLPpVNdiwdE5
-	ZW28WrMmm9rN2Rsw/vYJwBL0Klr8s98=
+	t=1797410616;
+	b=DP0LYJkgKgPTf4YMbDyyJ2UGkwHu8ftoZS4BxwQxMOmXP31c32JGxoe1XPdwTGsnrXxy02
+	X4zrTwqigeVu8EoEUiv/QsN/XQPiLLe3sms5M2h04J3EtAp4gpDbwFZHQgwPQHd6UMYQpA
+	4IQD47jkGTs9F666HnJN30bqmQTJaSo=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797410138;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797410616;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=xc9fE6QMB0DLX7jetZvXu17ZbVE0zqnCRbV5TGxA5Ag=;
-	b=8dfEv3R7W4Xm2q1ehxNnBRLV8MSF9SW7+gMn93owBDH/BgT7GU+kILUbEtPraPGTFf4Sxh
-	VMnMx0tmKbv6Yj7EXJ638U5fGhXlBWjUpGZtwVHFW9kvgqkYkhgVOAES04xIBOrirTizzC
-	OJKxbDhAH7El9gdCwZkPukRjp2As/uc=
+	bh=zRhttE9uPKmEMcWPH42tmHS3dbi6ScTMwNSZsNw7jFY=;
+	b=GNdYyhLvK3mBz7PAWXQsllrTHzUMLYmlgr2foEqk8XkMQ+V9amP8aUzIJ76dbxX2m3k0x4
+	5d3R+hWCUxIGmHru9UPagROfT5bs4BO+FO1zN+5lTNTgcuZd4I0LgbcYdoQEgD+Mju4tHE
+	RqiRO7EyWXq/4bSuLHldJHE1dUEySOc=
 ARC-Authentication-Results: i=1;
-	imf09.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lGGwrA0l;
+	imf23.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="NJ/4Xk/e";
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf09.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org
+	spf=pass (imf23.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id C86D361FAD;
-	Wed, 16 Dec 2026 08:35:37 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E6D01F01562;
-	Wed, 16 Dec 2026 08:35:23 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 181FE60DF6;
+	Wed, 16 Dec 2026 08:43:35 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 398041F00936;
+	Wed, 16 Dec 2026 08:43:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797410137;
-	bh=xc9fE6QMB0DLX7jetZvXu17ZbVE0zqnCRbV5TGxA5Ag=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=lGGwrA0ltF4KfwgM2mzlnyoRIUFO6aMQbRHjY9MuUsJ9i7/GKaYfJMihZTWtQA7Pt
-	 MMohCrsexOztSlDw304aHj6uz8/mUt4wqVmriSy7kFznncl0jHTsIuk1TFK1f2qpgz
-	 SYQyUSeL9mZxssQ/fXPyOzmrgiC0nUcA47guw4PvczmLOnddQeOHEHkPFPzPC9kKam
-	 IR2rAHHEuA9pRqymPmYj+X++wVYeEUHulEg+sKeDQ+6GgxBsGAQtfwefYDbAcDyJjJ
-	 nh08TEi+y/Afq1XAStlHytGo31H2AwEMBzQp5StUoO4mWglgqtxw8lfn4iwyLUurv8
-	 L8mumdMkc6o3A==
-X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
-From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-To: Borislav Petkov <bp@alien8.de>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Jason Gunthorpe <jgg@nvidia.com>
-Cc: linux-coco@lists.linux.dev,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Joerg Roedel <joro@8bytes.org>,
-	Marc Zyngier <maz@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Steven Price <steven.price@arm.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Will Deacon <will@kernel.org>,
-	"T.J. Mercier" <tjmercier@google.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
-	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
-	linaro-mm-sig@lists.linaro.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-media@vger.kernel.org, linux-mm@kvack.org,
-	kvmarm@lists.linux.dev, patches@lists.linux.dev
-Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
- decryption transitions
-In-Reply-To: <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
-References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
- <20261216053807.127524-10-aneesh.kumar@kernel.org>
- <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
-Date: Wed, 16 Dec 2026 14:05:19 +0530
-Message-ID: <yq5aecbhk4hk.fsf@kernel.org>
+	s=k20260515; t=1797410614;
+	bh=zRhttE9uPKmEMcWPH42tmHS3dbi6ScTMwNSZsNw7jFY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=NJ/4Xk/eUCv8zxznu3wkOUzl38rWPOlrsY/1mmPVuLMbB26JwmpvzutdCUcyCWNaK
+	 oyVfWTe1G2MSSA/buZzk6/G5OKYHrZ96DrjiSyG1Qf72NweYvMNSmN+ZN2FGjNXj5t
+	 KtbVxhpXLl76NiCHsOmtwwpXcdJWDaBojfB1B1bnRdlzUeDTUTvAjwUYRU3fYL3A/A
+	 Wa41W3QDwVCqjAhTcMLGsnTqoRJAAkPrCjTe9WlFfUKzysYQ+q7UNd0y+8IlOPQsM5
+	 B1ib1eiqoEGCZRh7AJkU8n2KWiXKynrY3k+0WM2TKP4HBmeUYreFWGFLgR/IY0PgoO
+	 lVHuzBCEN6wOA==
+Message-ID: <sashiko-outbox-272548@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7 03/10] mm: zswap: Store large folios in batches
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>, hannes@cmpxchg.org, yosry@kernel.org, nphamcs@gmail.com, chengming.zhou@linux.dev, akpm@linux-foundation.org, linux-mm@kvack.org, herbert@gondor.apana.org.au, davem@davemloft.net, linux-crypto@vger.kernel.org
+Cc: rientjes@google.com, willy@infradead.org, senozhatsky@chromium.org
+In-Reply-To: <20261215084216.426-4-kanchanapsridhar2026@gmail.com>
+References: <20261215084216.426-1-kanchanapsridhar2026@gmail.com>
+ <20261215084216.426-4-kanchanapsridhar2026@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain
-X-Rspamd-Server: rspam04
+Date: Wed, 16 Dec 2026 08:43:33 +0000
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Rspamd-Queue-Id: A0EE7140005
-X-Stat-Signature: 5smquhpihj38x1o4zmjuyagk44gagrt9
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797410138-508167
-X-HE-Meta: U2FsdGVkX19Hv3mHQEusR2RKwSaref8FhwnZKrCpQ/VK+PaEaiTpfL6+3WkXH9/do/R3389T/lOji4s375iBTc9C0DPqW2GyWvSrxWFvfAp1yLIZy65ZBD0LG0TNNCW74wbD/NAXPcW0XWJXd8NvgfX6RJOATNrc5SJOdCID/5ZBT241kHAEOUMdgxVDIlw7kxKTlYsZ0KYnu/2pXjFkEh8LdbpEEXYQ/IqdECuJSOWFr9+CrXPi/cjNjxJfKO+6GGrLViSUsrQ1SjwgMTOsBspYFbNj62gwK7F0n9zVTl6LJiITkf89O6V5qonigAwez9CmlGT9ZM60F8TwCTVeMthoEuWK7JtEJgeAM+fSCZ5XZM05pbOREAxBUDVZD8tBEJjp0ix6RFrFM05EjNFZaRT5r9JoX7bds/YvVPa8qVsjcEED6YdMFwToniPW9LGwgscQQfc2cxtFlOJjBBnzXWRg1qE3i74qi84JHS3qLv/yG3vclA5h6TnMcgHBbOpGud0ieG7jYsF7Oxp/7nCxSC01BjPdCIbOloNJj7PtXL6LajoUoABGyzaX8gfP5LS5RhT6PlCuzZfJR5ohy8fGfF+H57AkADTVMfefwd5tCuikkkV2xBtLzFyrWCvAgMMqYO1hKVaXjYsiZ64ceYK9ur/+GG5bV5SBB0uxKcXgoMmtqoG/vilYHzEag6rpdX0J+XHnQ4nqjnolcxMKFzJMa53TdDPaPfYqz8Pg440/dqB48cRcpA84S0nGnVNtpJT7S3IurvlDMRMYjmIjbnzPkpbcXYg1NkptBEnH7lv1zFfeav4KqZunC1JC49f1FBSf75v0Y7PTcY7ekcwr3otn+V2SUFL+/pWisI9SoG9V2aLobddVAX+In3KmJOqEmHEFBMgF6W1LfzTYxKbceDUQKneZo39qpWfNn4GOw3YGfHYyyLfphD74JY177RL2cku8pzRSAO/GGPr8dPw0hUQ
- yenxyfDh
- US+JfpcQU06F04CvRMLNe5b1cs8aRRDjg/wZDZYXZJ/HcSGZoGw2We42QuA2qpCBhcZPgiogH0MjCNwVS37E2k4LbgXJSHnybSIixc4GkdxMvp4FFxUfWRcpQMBkfk0++EqI2flT3okS7jtxTxiqkPW850JmA1Gbwo8rXuZVaub+PhoQxlnKdcgdFanW6aMh4HNyLnKBn7NpVRlCaUc2O7ioJHq8TahhsiMhIlxWSFpflXS0So2WlD0LTZiL+y1yvTadocqKJ+9G9Buc+Che2F1z4EiHACgv6Jv70YnAdeiWFCzXSrKU8e0RBLqL1xEcO1qJGHdjn6lTJYqZ0XqUGkw93YYR7aGTY9G9dKiJrztGNGxePJo0OIX6qPQXxuW+N98VM2tF67/dCedGalxtDtM6pHQS1Wua3nqrlsrZBHBiHmpLgILCaCxEy/inUOxmiCD1DcH1gZGOhX7HKS7VAeEQzHnrJommunsSTY2NbteV2ZFgbPzrfMHAZr+9CWYY2wUNozybPE9KMhNe3kQ5oJKldF8BmndlrvBJ2TxPwgUHnbORd7ZrUNfR8e5Nz/fmRn6wC
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Stat-Signature: k8cissktc6geyjqtgq7uju6iyib6rtzm
+X-Rspamd-Queue-Id: 76917140006
+X-HE-Tag: 1797410616-321177
+X-HE-Meta: U2FsdGVkX1/OBuOfcNOs219pxQ5LnDAKn4EgvdDnN1h0fFNLUTsbI05yG2EL9oDyPAj5DK8JWWUS5+pzOh3GkDEsliwFSa25PY0AsoOJWdvQhSQdKeDh1iYZlXQTTzWy0yw8eB8XqGJtChO+xNKyVBVT2TUG+yOdOijg+yCpazQ5Knraey2KvuZaod4royYJfxsHm9/XvcO9FzVyofFfHz2Gh5VaORturIcMO5CvK5vMU1KruImF0Ml+PH7BCoQ9S80QyvAYPYIsVx/vVoj/l48x3FDF+3rv8FOMipsR6VMw+ZJcCkPG5QW6D/JLRMzAhoJctBRM9p2oRRBdcIQJ5YyjlNT9nd4OBcF+0yqfP5JjziSBNW2RFpRUa+Pos6Fp5gCxneQcoBmXfEoI77nipD73O82d52XpDcu1hdRGgKLBCLDrsuiegLJJdIZxLk097h8BBHR3MulmXW2vfSCGkfCjB0v/gph7BCoHg8SFwM8pULgb5EYXk1x4D1MXFRZKzD7oftEz1kTdW1qH1fEHNh+DRkeyHGuEGXsFdxFZRbxjaDoLWdYeiOqxPweI+ypELeZGMF1t8N1eW128czJE1bigvk4W00V0D9SeVHGguuMWs2wqfEekHxm+urMlt6g+W8qywmxdEHCSkYcMnuQbWIzletcRTXqrOo8dBuWBfKbfK04Y7wP7O7ZxwKwIswucrOpzXJ6vb/5apMq4Fy5P/jDfg/SXkMMLrGTGky/R4iRpiFC5M/5n13IdBvNbJ7/p1/FsVa/6Vuu3o5D5+jQYsQD+9ThXn9L1gHJPOB2VTI2kJ+29EPi+LX/BtQvMHBC6SO9oOwl2LJzHpwcTSCzO/Pjcs0R7JGBActKhGJ9Ig4WwMAY9S9RoJ2FgSeM7h0Tlhw2IavCD4I/ggVtZciCEXDIqnBtC5rFTpVPhBOLtTpcCk5mOG+Xo2t78F0rVnvGbpDEyeaX4FrHyQoY94oR
+ h/rPAY4M
+ OYUKct4Tfan+Q/1czs8QiHIG1CCs/liFvhkKgrz5/mEMh2w/W9a36RXXX0cW0EwaZggUfSdhBsyWJdvoLFdPgiJ1KnzeLk/1Z8Lw4arukKQtPX33pgb8Pu/KlPRSY5fu297kwJfUQI7uPrESbKVvhaZk6MIgjA6dvZU6LJHEXAX5Dhix7a5IU6muZJfuISPxXhHQascLD1k62OV1C+0s+vfnKUEVkEfxKiiVVZXYjQOzxDFIdzP52VNtjxv1fknt7V6EFj7drxCFXUAX+qemflcZYtkVpjfhnZ9+vzwAYmXe7qDef/pbaqWK/TmISFeoZgJb2mdqoF8yaLW3XVao8t+n1OkPgcai9oVExhyb45VVC3Zqn93pTkYSyjhuLWLQedmzLP8MG04/tB7Aj6+HDC4ViCS+Ib6/mn2+zcavz9H0KukmKOwtJW+k626tqYCxuXl3CQBQ5COwtV96zbkJhN6AjCeg9OD7Rq4ba6AE6a40lY/88HXSf4JZQcbTXZCJYCn2qf6rqHwnQn/rFWCuE49cH1TBV45kcgj1SK41nJMGAcVcv3FZM3Hb+VsboRmljzxLXFw8yMybZLXUBIU0cv2ZB3KL7jqLY1YMj+jsn4Ae7Ju9NUDiHDw4gcM77ypigCrQBDM3iUhkVO8Bf5OEsnenuMzKpN9cB1G5+lbmmUTNfbri1HmN1oNRsKz2okZMO5cJOKH6JLGBj4V4/4Kf3H0tPCf7lBFU0wo6+s8DMjcHsrcjxGR/b3vacrCgABpGjxIlAlREwNh5xQggyqkfeE+bxn666aKecUvk69c7Fv26BcsaxIMmc/SG69ckyRENLGbdy
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -133,125 +95,71 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Borislav Petkov <bp@alien8.de> writes:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] mm: zswap: stale zswap_store_page() reference in
+  zswap_entry_pool() comment
+- [Low] mm: zswap: unaddressed maintainer request to drop
+  zswap_store_context
+--
 
-> On Wed, Dec 16, 2026 at 11:07:39AM +0530, Aneesh Kumar K.V (Arm) wrote:
->> Clear the final mapping after __set_memory_enc_dec() succeeds.
->> Conversion may change the contents, so zeroing must follow the
->> successful transition. This applies to the common x86 wrapper, including
->> when no encryption change is needed.
->> 
->> Cc: Dave Hansen <dave.hansen@linux.intel.com>
->> Cc: Andy Lutomirski <luto@kernel.org>
->> Cc: Peter Zijlstra <peterz@infradead.org>
->> Cc: Thomas Gleixner <tglx@kernel.org>
->> Cc: Ingo Molnar <mingo@redhat.com>
->> Cc: Borislav Petkov <bp@alien8.de>
->> Cc: x86@kernel.org
->> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
->> ---
->>  arch/x86/mm/pat/set_memory.c | 12 +++++++++++-
->>  1 file changed, 11 insertions(+), 1 deletion(-)
->> 
->> diff --git a/arch/x86/mm/pat/set_memory.c b/arch/x86/mm/pat/set_memory.c
->> index 2aea3c72dd75..17379586093e 100644
->> --- a/arch/x86/mm/pat/set_memory.c
->> +++ b/arch/x86/mm/pat/set_memory.c
->> @@ -2545,7 +2545,17 @@ EXPORT_SYMBOL_GPL(set_memory_encrypted);
->>  
->>  int set_memory_decrypted(unsigned long addr, int numpages)
->>  {
->> -	return __set_memory_enc_dec(addr, numpages, false);
->> +	int ret = __set_memory_enc_dec(addr, numpages, false);
->> +
->> +	/*
->> +	 * Firmware may scrub pages with nonzero values during private-to-shared
->> +	 * conversion.
->
-> Which firmware? Where?
->
+commit 23b0b4c89ce60d2d335b7ac5c404749a7205b2a0
+Author: Kanchana P. Sridhar <kanchanapsridhar2026@gmail.com>
 
-I meant the CoCo firmware stack. As you can see from the existing x86
-callers that need zeroed memory, they do memset() after a
-private-to-shared conversion because the conversion can modify the
-contents.
+mm: zswap: Store large folios in batches
 
+This patch replaces zswap_store_page() with zswap_store_pages() to store la=
+rge
+folios in batches of up to ZSWAP_MAX_BATCH_SIZE (4) pages, introducing stru=
+ct
+zswap_store_context to hold per-folio and per-batch state.
 
->
->>	 * Clear the final shared mapping after the transition so
->> +	 * that callers receive zeroed memory.
->> +	 */
->> +	if (!ret)
->> +		memset((void *)addr, 0, (size_t)numpages << PAGE_SHIFT);
->
-> So I looked.
->
-> Lemme see if I understand it correctly:
->
-> "Zero memory at the point required by each arm64 sharing implementation."
-> - that sounds like some ARM requirement.
->
-> So you're adding alloc_cc_shared() and basically making it a rule that if some
-> sort of memory encryption is in use, then memory should always be zeroed.
-> I fail to find an explanation why, maybe there is one.
->
-> Oh and caller should be careful not to zero it twice.
->
-> Why twice? Because you're basically saying, oh well, set_memory_decrypted() is
-> a good place to unconditionally clear memory - the name is fitting </irony>
-> - so let's do it there. You're basically dancing around a bad choice
-> - something I've been trying to explain so many times already - by toggling
->  the GFP flags.
->
-> Dunno, I would've done the straight-forward thing:
->
-> void *alloc_cc_shared_node(int nid, gfp_t gfp
->
-> ...
->
-> 	if (encrypted && cc_make_shared(addr, size)) {
-> 		...
-> 	}
->
-> 	if (gfp &= __GFP_ZERO)
-> 		memset()
->
-> That's it. Plain and simple. Clear the memory when the caller requests it.
->
+> diff --git a/mm/zswap.c b/mm/zswap.c
+> index b3d83b932caa4..8343d0505b47c 100644
+> --- a/mm/zswap.c
+> +++ b/mm/zswap.c
 
+[ ... ]
 
-But pKVM needs to zero the memory in cc_make_shared() before marking it shared.
+> @@ -225,6 +230,14 @@ struct zswap_entry {
+> =20
+>  static_assert(MAX_NUMNODES <=3D S16_MAX);
+> =20
+> +struct zswap_store_context {
+> +	struct folio *folio;
+> +	unsigned long folio_start;
+> +	int nid;
+> +	u8 nr_pages;
+> +	struct zswap_entry *entries[ZSWAP_MAX_BATCH_SIZE];
+> +};
 
->
-> No hijacking of existing interfaces, no adding of a _nozero() new ones.
-> Setting memory to decrypted did not really have anything to do with clearing
-> that memory.
->
-> But maybe I'm missing an aspect and this needs to be that unnecessarily
-> confusing for some reason.
->
+[Severity: Low]
+As reported by Yosry Ahmed on v5 [1], can struct zswap_store_context be
+dropped in favor of local variables?
 
-From the SME host memory encryption point of view, I agree that there is
-no requirement for zeroing, and we are overloading that API.
+In this patch it mixes two folio-wide fields (folio and nid) with three
+per-batch fields overwritten each iteration, while pool and objcg remain
+separate arguments so zswap_store_pages() takes five parameters.
 
-For pKVM, memory needs to be scrubbed before sharing to avoid exposing
-private data to the host. For other CoCo implementations, a page that
-was zeroed before conversion may not remain zeroed afterwards, because
-the conversion can modify its contents. Callers needing zero-filled
-shared memory therefore need a memset() after conversion.
+Even after later patches in this series add wb_enabled, comp_ctx, and zs_po=
+ol
+to it, pool and objcg are still passed separately and zc.zs_pool duplicates
+pool->zs_pool.
 
-The conclusion from the earlier discussion was that the API converting
-memory from private to shared state would also ensure that the memory is
-zeroed on return. Having this clear guarantee lets callers in different
-parts of the code avoid doing memset() multiple times. The architecture
-backend handles zeroing at the appropriate point in the conversion.
+> +
+>  /*
+>   * No RCU section is needed around the returned pointer: a stored entry =
+pins
+>   * its pool via percpu_ref (taken in zswap_store_page()), so the id cann=
+ot be
 
-As I mentioned in the other email thread, I can switch this to
-arch_cc_make_shared() for CoCo private-to-shared conversions and leave
-set_memory_decrypted() untouched.
+[Severity: Low]
+This patch removes zswap_store_page() and replaces it with
+zswap_store_pages(), so this comment above zswap_entry_pool() is now stale.
 
-Catalin/Jason, any opinion on adding arch_cc_make_shared() with this
-zeroing guarantee and using that for CoCo private-to-shared conversion?
+[1] https://lore.kernel.org/r/axb-okm7HaiQK6N2@google.com
 
--aneesh
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215084216.426-=
+1-kanchanapsridhar2026@gmail.com?part=3D3
 
