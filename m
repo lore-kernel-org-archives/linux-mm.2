@@ -1,70 +1,69 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 71D6A606A31D
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 15:48:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id AC3CE606A33F
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 15:48:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ww9Fdca1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gzLKeJZ8
 Received: by kanga.kvack.org (Postfix)
-	id 1E5B36B05B9; Wed, 16 Dec 2026 10:48:43 -0500 (EST)
+	id 8E9A76B05B8; Wed, 16 Dec 2026 10:48:43 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 195A06B05BB; Wed, 16 Dec 2026 10:48:43 -0500 (EST)
+	id 8C0E96B05BA; Wed, 16 Dec 2026 10:48:43 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 05CE26B05BA; Wed, 16 Dec 2026 10:48:42 -0500 (EST)
+	id 78A366B05BB; Wed, 16 Dec 2026 10:48:43 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id D246C6B05B8
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id 08B786B05B8
 	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 10:48:42 -0500 (EST)
-Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 61CAB1C1DC0
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 15:48:42 +0000 (UTC)
-X-FDA: 85550278884.01.9EB0ECC
+Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 69B78A0362
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 15:48:41 +0000 (UTC)
+X-FDA: 85550278842.22.1BDD1E7
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf22.hostedemail.com (Postfix) with ESMTP id A412BC000E
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 15:48:40 +0000 (UTC)
-Authentication-Results: imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Ww9Fdca1;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf22.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	by imf16.hostedemail.com (Postfix) with ESMTP id 9B362180004
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 15:48:39 +0000 (UTC)
+Authentication-Results: imf16.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=gzLKeJZ8;
+	spf=pass (imf16.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797436120;
-	b=htzqIDSQOCnanm3BdiZHZipBtt8c/uLMZzju9wlR1vnqpHobq6Eo1ObnGTkfY7PUzoZ1BP
-	Sne/j377AJvA8Mf5PVeLPM78oL+M8gR998+tTrNlbSBqkFIXGLQ60E0CSg22LJl0e9LRT6
-	ER1QJkGrSFWDNrsxPozhHk/Q9GIbd+Y=
+	t=1797436119;
+	b=aoItkZ84WNVtPYZHljzB/333vXa0gKK/ZVbiw3vGBwEY4PErLO3xEAX2BT3TYH9g6jNWsm
+	7hWT8g6ybqUZgF8nByzmyjafhCitfSXDkkc1e8Ie07u8fVfOtvuH63RYEfkMlevIK2UnZg
+	QsJ0PjsYWejBUBpfzlDPGRA77klEi6I=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797436120;
+	s=arc-20220608; t=1797436119;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=vaNJlpAqniKKrKMk59GV/dWh+MHxNW4mV7obCLx+vf4=;
-	b=Ycfsl0mszpn8u1f1Ef9Loy21VDYGdgr2Jt9J6eZ6FUirkCZdf5EtRuqwZaPGeQFapEi1nj
-	XYyPivjkbtKDVV8G3g+WD9Q14JUfbuM3uSevymwpcfRnPUoNbTe1idbztsx/cTO4pdER1X
-	o/9TO81ksn73zYBfchN83OlkzA2Hhls=
+	bh=38HS+UHBJoEvoGPBdJlToYkBKn0SBB5Mm87MzaAs6pY=;
+	b=8XNafhecTSoQB5xIrBsUcRsu/xWHqYHIB0F1QstwdlQwrX9cWJ7UUls6ipvS45rfBzSiWQ
+	NbPgVmoI0a8WtsabEx1RIe9PbeFpBE4WONesq4dvtTg9sXp9byoqOuxIYLIloNU0Tb9IXr
+	La6hBhP4w7IDyE/UZ5IFxhLNspRAgZY=
 ARC-Authentication-Results: i=1;
-	imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Ww9Fdca1;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf22.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	imf16.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=gzLKeJZ8;
+	spf=pass (imf16.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id F2E6140BC2;
-	Wed, 16 Dec 2026 15:48:39 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CAA2B1F00936;
+	by sea.source.kernel.org (Postfix) with ESMTP id 6FBFE432BA;
 	Wed, 16 Dec 2026 15:48:38 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CE231F01562;
+	Wed, 16 Dec 2026 15:48:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797436119;
-	bh=vaNJlpAqniKKrKMk59GV/dWh+MHxNW4mV7obCLx+vf4=;
+	s=k20260515; t=1797436118;
+	bh=38HS+UHBJoEvoGPBdJlToYkBKn0SBB5Mm87MzaAs6pY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Ww9Fdca19N04x3s0/rWk1Tylb4pyPSyShzwyIbJgbqYxErQEou9aiY9wLc91XaFt0
-	 Y9HOeogvoz5+QbvfR0o8iud0pyDkv2ISfYAgPsi9U4H+TNNBmrtKfDdOWavgg5SLsr
-	 mIFiGJFUfGDtIEDuJywkXcnmU++WJ4ZX9OyoboGIwABdEUR2htvcDkfK67qapCzwN1
-	 ZtHoA6zvEUSoyBjabEQsDOMb53aqPRbihfdadAJYrkFdiX+YYdc3QLTb/MRrej7IdH
-	 RKtRN8WBbfMGvvluWE1w28Bb8BS1jbQUDrhMZMmcPiK4/Rmd8Ta0UjNpUJ+r6gPCvq
-	 ruvTBVI/9JkcA==
-Message-ID: <sashiko-outbox-273360@kernel.org>
+	b=gzLKeJZ8rh1NlNodUpf8CW3seRzinJ4EGrkg00FSrCVC7Fj1o4+b7Gqjk/gF+HWNL
+	 FR9rwHbNlDVHSTiBXO7GQ7Wq+RHTMLLSuGREZ/xj36VBiGqriy/syAtwtEOy8SfdMO
+	 AiVJcfAgGH7iZgBh5JCv12/1io3I4t1SIBtTMdiBmTumrPSDCXcgc6xblqvhxVu7O5
+	 SP+5SJPImWa2yoXjP0+pp4L26BIiP3+61SqOhs1vKCNnNUt0dO603+dzDD3KH+D74h
+	 jl4SSE9pAUwFiWfZJH7H6DPwzgkaOLrpnFLOJUt7UTe/ryRw/aMlvbJRSqU74dcIC8
+	 Ia8XG6xym+p5A==
+Message-ID: <sashiko-outbox-273358@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/4] mm/madvise: don't hold zapped pages over a uffd
- wait
+Subject: Re: [PATCH 1/4] mm/mlock: cap mlock_count at 1 for batched mlocks
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?TG9yZW56byBTdG9ha2VzIChBUk0p?= <ljs@kernel.org>, "Andrew
  Morton" <akpm@linux-foundation.org>, "David Hildenbrand" <david@kernel.org>, "Liam
@@ -79,26 +78,26 @@ To: =?utf-8?b?TG9yZW56byBTdG9ha2VzIChBUk0p?= <ljs@kernel.org>, "Andrew
  Popple" <apopple@nvidia.com>, "SJ Park" <sj@kernel.org>, "Chris Mason" <mason@kernel.org>, "Josef
  Bacik" <josef@toxicpanda.com>
 Cc: linux-mm@kvack.org
-In-Reply-To: <20261215-some-more-ai-fixes-v1-3-e6449ef993cc@kernel.org>
+In-Reply-To: <20261215-some-more-ai-fixes-v1-1-e6449ef993cc@kernel.org>
 References: <20261215-some-more-ai-fixes-v1-0-e6449ef993cc@kernel.org>
- <20261215-some-more-ai-fixes-v1-3-e6449ef993cc@kernel.org>
+ <20261215-some-more-ai-fixes-v1-1-e6449ef993cc@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 15:48:38 +0000
-X-Rspamd-Server: rspam04
+Date: Wed, 16 Dec 2026 15:48:36 +0000
+X-Stat-Signature: kfmf7u74x31qs3b67k4wfrjiw8pg97w5
 X-Rspam-User:
-X-Rspamd-Queue-Id: A412BC000E
-X-Stat-Signature: j7e3ttqeryrz9dhnwc4unzpc6cbouhyp
 X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797436120-991611
-X-HE-Meta: U2FsdGVkX1+t0krYj7yA0MD4fl5CcUpBFMuMbS0GiND9I/iQE5Qq6ccRruq1U6srGjbAYECme13v7A7VBS1cwfUOw5JbEwOUHzdA8EqscwJaaoFx/t2tyky4MdPtz7V4X6OknnlZik9nADb0s1sLM2SW1Y1ZK0Fe0eIXi4sd8Q/V7HHN6gR2dZWAflfTolpdWM6NortcUluxdgAHV3HzKb15y5l6BmqzgKGdY3uxP+x8tqdal23w4SVB0RYnXVLU7gGajZAiirQ8r0d1aBJyr9ozWV7kSj0Oop+VCaM37+PsuuZjKCs4++JQ6M+F+KkLlEADUS7QHuIbedfF8a03BNkZxWe903kThlzGroopoCV2e04Pl6GHkoRkEiWsG3vaMxpn/0gFZDnrMPJGXiN2nVAX9Sfq7IrEDiWrbhvCoTcRY7aaHzE67YCjvkVGSe16Fvl1jWrCq6qd+Ppsl36W++kcKgBiYu/hoEE9w0fGqDonUc/2NVcGL1TkzgpYIwqa7l/dSBROfot/sG9OkJxDNgxvKe05/9sp74UZ0J4aqmVkqWolXIqIYMMEoigTveRZqvTpEVoiFAneACOz/0U6lYQawkn2YJpCT3m3OsWMKdry6MfjGcjWc5TswO36XlViNbmmTdrZf28P5I9MGYOFRIep6t7LNY7cBO6IFktzmzzP0GyTWWxnDi8nN2qMDvjO2vESw+c6khJylKaZWIbq+SxCYOb4EpwhfFscDScWp3LvxP+iqfbC+C+OMsMgvHf90UZdCGBJ7vm/swK5qelm8Qtl/n6jBMCdNTxqNZ15ciJftiKSLYJ/3A/b8BpDh35yGujbIuoBFem0m27Y57Bx5KuLQMTSI92cQyAS19TisInLNWy2PIYNXAkjZLdBjux3yl2GuE74B1d2+Fe2NnG5f3N++nPrWfO5VtD6ACEOPkEOde8gwH1VnwRKCS3Q0tB57lPrPvfCh+NNQVPzBPv
- N0Msy1ze
- 5jGHLIoCNWqM5uDY3ND0QZ7XlrgYiU+5FX+x2YVKgnVLxVh+Xd1AQTzCjjFcLhO3nBmk/lv+4EV2DUDxWKYwy6lf099U7ag5tLhlCtWaQtYMI6FtxR8t+eJkBMT87P+YnWMWcqMD2KaOGeNq8jef//AX5VH7IhOPx0OXO/5CgQMPGWkZjv2fJrCTmtdcZqZH8tYrX76QnPj9r7PmBgI4ACbQg1sqaQRV383ukODmJhFM+UA0vS7Em+3lJkhvJeCuSZnu53rEnxqKviZEIL1/7HNZ/ET/218eRf/NPpcJwpeZCy+Ut/rCIV1+c30tchY9EHzBTJOvffcOFVnjSS/RY2iz18kc25rae4Gb/X0PZ3FuKm9BuODCfu9e3FprTAvNzcIP+O+jIBuu8m1Lkiv32n9WPH0HCBbhYgDeTC6jBadIDCoudZFlfcs97WVblS4f0P+aKco87moTMB3VF+6QH+tMHArPHo4rn/KOJ4++SGAN696u83qt6I/iGY72IJFn2ezAiGCKPxNavmdcflRS97jP5EE1g0tXKjjeB6i+oSfFf0SpJVxmgS4Zu2CUn57/bF72in8Njz9fb+L0QjDALkDZoxENvuip/LdKYxIjfb2qMgy2CGzuloZ/FxnlQT9VwdaMbt/A1Q4qVM2K1qlNNAhAM/FEd9W2JxwNzsKpNqoBb2CnbEWprjFNTJ+M7evqtwbqGWXM7I2OpNM/uwgWkFo9We7EF2u7wqgsy+djJfvBzRo6uVlDUPFC+3m5K0a646qtvY06ikYnjN5xYvf4p8gvwjA==
+X-Rspamd-Queue-Id: 9B362180004
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1797436119-140948
+X-HE-Meta: U2FsdGVkX1+3LuzH9qMV9MzQj80xqTBtNg6TfmueLW6rKmr2M0bDYTH/XKdBs55N8MF8H6cd6Flzs0Ia6pY1IL+p+t3upeDRQfs2pSp+EviS9sOsRGzHf1kxmSolJMO+b+Jw4LuHsh4QPPOp9h0WE9wv4krOV5k5PxOXgibbkW3tJIg788f0BVeLe3gOE3DSDDmFTHZ6uwrR1BEaASLE+tFXLmk+odhOla+hY+I1XNLoVrLWYDyzbeV6dq0oEV572v+MUfCZ3t1DZGse38qCUof1ZhGN3eu25EcBxdxRjVvHn5gHr6sa/ivuks4R1UUNGE8MADLHFw1anQEu2p42LVr30PdrAMU57Kl9JCD0Cb5jMhah0D6ywwliW0G1JEhpC20+OIzV+KDenLHKbgHjnn6sfSeuI7klAJ9swHLYtYXgxJv69+ksQldhBPeMCG1n+On3DrzMKhza8H2LGTijR6SfTUwkzT203bEJmf6vFpLp3cRmYh5rkDrBUouUIp4dhXeTZ54FC5vOZAD7qjAjJH5crL0qyMOriMOhg5/oUawwCG7ToHPBQUaVSLjv65TPqZubKoqd/HvnmWfy+cuASSdsD6kuai8HpqSe5oNT/XWglKZM8vJUz7YReWM5yT6MpDgh+QGon3QfjW0btYKLZDAKRATQHz7bTavvl+sMR/+N4Icb0kJWBJfxeHUS1YEj1dOF8AWPBAJ9vHw/nw0wdKpIRr0rM7Iv13EzovKwbrap1nMktFjkL81WoX7zpAPUcEEWZ7i6tp9U+jKycBxKkvAQIwOyajCj2TlMcNWva464GbYOhefM54miSSewRZbJCa0wxMEHE+HyKvQ7pgVQFlIbETqr5VfLZ/eHdk93mjGezP8IUzcxMm075lSpA+eimqPa3PAqPBBtv9488oxrJfep2ma7FdAykFDVW+J4rDFCT2tyKjp4bO+XNQIuKn3eyM0oisyUVRk94hCa5MD
+ WN1jl1VA
+ ndiYEdH7E3GQTQD1CYkOFcQo5m+yqnVVAiuu63x6yEoYLuEIJkFAa/uLVzjiKqJ8G8ac19NC7J4++NQ9/Hv1U0hkuGpEDQXubyboGWwz+qbl91749Gx599YL9XgzD/xlAfP+SfDaT5PikFmwz52E9YcE4ioNR4R7SS4jO0XlxVtFVia/nzOCZ64XrUUoGMZASHHHHI3rCw9l0NS46h8RFmFp5cBKNWXp0VZ4XIOBLdGNRx/KsJc6XwmdfVwzYDEX+HMGDPCmB8Y3H8r2xDI48yNyyJb2yjhqfUSrZatbuM9aNWiqTIxZ2jjROFQKOKOk+SxrbUtdYuel3giVuMzSGTh5ny3O473y8cWWIedbZE8bTdBpSxzlwXmglEKiOsHr4sAizsnUmwMPSSLq2jH4gVfuPDINlWSBu3ro12NPBxyqart9k4SLUbws1UageYgM9QzG0tAHPf631/i5pTQZJSVdfWDCypsjKxkIgexvOZfritG53zA57etScXuXYaTDq46h3i7M16BnSJ1JHuScaRoH01W4FQsaDFL3GlgrNVEMHs++nvHlD8tau+FX5dVWcte5ubjYdXBdN+B5fZodcFujV/euXoqi8geysb8yjMnzHmvb1kHwybU2nP3ewEVMVkWGYgTzDPisVEr9Wngvl/5aQsnMEIaxTXHsWXMS2t1qTuNwezLK7/6M0o/uuNMOg0ZIOEP1DYmC5ihYMBujimPo7fCN8U9NH0pl1JontKAKovfspktujfWgMhGIOUtKzwkyqdVaDZo9UEiO4BP6diNO7fDvt/LRgb0PQqWJf/hH+ZaYjxMsV58Z/WKbUzfx1VG4T
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -107,53 +106,146 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] mm/madvise: userfaultfd_armed() flush defeats mmu_gather
-  batching
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] mm: mlock_folio() still double-counts mlock_count via
+  batched/direct race
+- [Medium] mm: mlock_folio() disables batching for unevictable folios,
+  amplifying lru_lock
 --
 
-commit e5563fd8a84a505700d2971394b66c8b8efc5666
+commit 2c17bea3d0183b727dc93539dd288006e615affc
 Author: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 
-mm/madvise: don't hold zapped pages over a uffd wait
+mm/mlock: cap mlock_count at 1 for batched mlocks
 
-This commit flushes the batched mmu_gather in madvise_dontneed_free()
-before calling userfaultfd_remove() when the VMA is armed with
-userfaultfd.
+This commit prevents batched __mlock_folio() calls from incrementing a
+non-zero mlock_count, and routes already-unevictable folios (as well as
+folios that would drain immediately) through a direct unbatched
+__mlock_folio() call in mlock_folio().
 
-> diff --git a/mm/madvise.c b/mm/madvise.c
-> index ebb4ce7daf6cb..d59d1ef7581c4 100644
-> --- a/mm/madvise.c
-> +++ b/mm/madvise.c
-> @@ -929,6 +929,10 @@ static long madvise_dontneed_free(struct madvise_beh=
-avior *madv_behavior)
->  	if (range->start =3D=3D range->end)
->  		return 0;
+> diff --git a/mm/mlock.c b/mm/mlock.c
+> index 1c70a78293944..819ba0466b57b 100644
+> --- a/mm/mlock.c
+> +++ b/mm/mlock.c
+
+[ ... ]
+
+> @@ -83,18 +84,26 @@ static struct lruvec *__mlock_folio(struct folio *fol=
+io, struct lruvec *lruvec)
+>  		goto out;
+>  	}
 > =20
-> +	/* Don't hold on to zapped pages while waiting on the uffd monitor. */
-> +	if (userfaultfd_armed(madv_behavior->vma))
-> +		tlb_flush_mmu(madv_behavior->tlb);
+> -	if (folio_test_unevictable(folio)) {
+> -		if (folio_test_mlocked(folio))
+> +	if (!folio_test_unevictable(folio)) {
+> +		lruvec_del_folio(lruvec, folio);
+> +		folio_clear_active(folio);
+> +		folio_set_unevictable(folio);
+> +		folio->mlock_count =3D !!folio_test_mlocked(folio);
+> +		lruvec_add_folio(lruvec, folio);
+> +		__count_vm_events(UNEVICTABLE_PGCULLED, folio_nr_pages(folio));
+> +	} else if (folio_test_mlocked(folio)) {
+> +		/*
+> +		 * It is always safe to raise an mlock_count of 0 to 1.
+> +		 *
+> +		 * Otherwise a batched mlock may run after its own munlock, so
+> +		 * undercount rather than double-count.
+> +		 */
+> +		if (!folio->mlock_count)
+> +			folio->mlock_count =3D 1;
+> +		else if (!batched)
+>  			folio->mlock_count++;
+> -		goto out;
+>  	}
+
+[Severity: High]
+Can a stale batched mlock still double-count folio->mlock_count here when
+racing with mlock_folio()?
+
+mlock_folio() sets PG_mlocked before checking mlock_may_batch() and taking
+PG_lru and lruvec->lru_lock. A stale batched __mlock_folio() can see that
+PG_mlocked, set PG_unevictable and mlock_count =3D 1, and send the racing
+mlock_folio() into the unbatched path that increments mlock_count to 2:
+
+CPU0                              CPU1
+mlock_folio() /* queued */
+                                  munlock_folio() -> __munlock_folio()
+                                    clear PG_mlocked
+                                  mlock_folio()
+                                    folio_test_set_mlocked(folio)
+mlock_folio_batch()
+  __mlock_folio(..., true)
+    folio_set_unevictable(folio)
+    folio->mlock_count =3D 1
+                                    mlock_may_batch(folio) /* false */
+                                    __mlock_folio(..., false)
+                                      folio->mlock_count++  <-- 2 for 1 map
+
+The same double-count happens when the folio is already PG_unevictable
+with mlock_count =3D=3D 0 (for example on an AS_UNEVICTABLE mapping, or whi=
+le
+lru_cache_disabled() is true), and with a delayed __mlock_new_folio():
+CPU0 raises mlock_count to 1 and CPU1's direct call increments it to 2.
+
+When the single locked mapping is later munlocked or unmapped,
+__munlock_folio() drops mlock_count from 2 to 1 without clearing
+PG_mlocked, leaving the folio stranded as unevictable until it is freed
+while mm->locked_vm is refunded.
+
+[ ... ]
+
+> @@ -235,6 +244,14 @@ bool need_mlock_drain(int cpu)
+>  	return folio_batch_count(&per_cpu(mlock_fbatch.fbatch, cpu));
+>  }
+> =20
+> +/* Can this mlock wait in the per-CPU batch? */
+> +static bool mlock_may_batch(struct folio *folio)
+> +{
+> +	/* If unevictable, mlock_count is maintained so update it directly. */
+> +	return !folio_test_unevictable(folio) &&
+> +	       folio_may_be_lru_cached(folio) && !lru_cache_disabled();
+> +}
 > +
->  	if (!userfaultfd_remove(madv_behavior->vma, range->start, range->end)) {
+>  /**
+>   * mlock_folio - mlock a folio already on (or temporarily off) LRU
+>   * @folio: folio to be mlocked.
+> @@ -253,10 +270,16 @@ void mlock_folio(struct folio *folio)
+>  		__count_vm_events(UNEVICTABLE_PGMLOCKED, nr_pages);
+>  	}
+> =20
+> -	folio_get(folio);
+> -	if (!folio_batch_add(fbatch, mlock_lru(folio)) ||
+> -	    !folio_may_be_lru_cached(folio) || lru_cache_disabled())
+> -		mlock_folio_batch(fbatch);
+> +	if (mlock_may_batch(folio)) {
+> +		folio_get(folio);
+> +		if (!folio_batch_add(fbatch, mlock_lru(folio)))
+> +			mlock_folio_batch(fbatch);
+> +	} else {
+> +		struct lruvec *lruvec =3D __mlock_folio(folio, NULL, false);
+> +
+> +		if (lruvec)
+> +			lruvec_unlock_irq(lruvec);
+> +	}
+>  	local_unlock(&mlock_fbatch.lock);
+>  }
 
 [Severity: Medium]
-Can this flush on userfaultfd_armed() defeat mmu_gather batching when
-UFFD_FEATURE_EVENT_REMOVE is not enabled?
+Does skipping the batch for already-unevictable folios regress
+lruvec->lru_lock contention under the page table lock?
 
-userfaultfd_armed() returns true for any userfaultfd mode, whereas
-userfaultfd_remove() only drops mmap_lock and waits when
-vma->vm_userfaultfd_ctx.ctx has UFFD_FEATURE_EVENT_REMOVE set.
+Previously, mlock_folio() batched up to FOLIO_BATCH_SIZE (31) small folios
+before acquiring lruvec->lru_lock. With !folio_test_unevictable(folio) in
+mlock_may_batch(), every already-unevictable 4KB folio now acquires and
+releases lruvec->lru_lock with IRQs disabled individually while holding ptl.
 
-In vector_madvise(), a multi-iovec process_madvise() on such a VMA shares
-one mmu_gather across all iovecs.  This forces a full tlb_flush_mmu() per
-iovec instead of one batched TLB shootdown and page free, regressing
-43c4cfde7e37 ("mm/madvise: batch tlb flushes for MADV_DONTNEED[_LOCKED]").
-
-Should this flush be gated on UFFD_FEATURE_EVENT_REMOVE being set on
-vma->vm_userfaultfd_ctx.ctx instead?
+In mlock_pte_range() (up to 512 PTEs per PMD) or faults on shared mappings
+under mlockall(), or on AS_UNEVICTABLE mappings such as tmpfs with noswap,
+this amplifies lruvec->lru_lock acquisitions and IRQ toggle cycles by up
+to 31x and extends ptl hold times.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-some-more-=
-ai-fixes-v1-0-e6449ef993cc@kernel.org?part=3D3
+ai-fixes-v1-0-e6449ef993cc@kernel.org?part=3D1
 
