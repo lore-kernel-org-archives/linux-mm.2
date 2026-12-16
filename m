@@ -1,126 +1,121 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id F275A606A332
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 10:05:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2BB3D606A322
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 10:05:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p8zPd0Hd
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=fCQ+qaNl
 Received: by kanga.kvack.org (Postfix)
-	id 156566B05CE; Wed, 16 Dec 2026 05:05:19 -0500 (EST)
+	id 43D306B05CF; Wed, 16 Dec 2026 05:05:43 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 12DD56B05CF; Wed, 16 Dec 2026 05:05:19 -0500 (EST)
+	id 414416B05D0; Wed, 16 Dec 2026 05:05:43 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 044056B05D0; Wed, 16 Dec 2026 05:05:18 -0500 (EST)
+	id 32AE66B05D1; Wed, 16 Dec 2026 05:05:43 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id C76F56B05CE
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 05:05:18 -0500 (EST)
-Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 6C2F980972
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 10:05:18 +0000 (UTC)
-X-FDA: 85549413516.26.17305AC
-Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
-	by imf01.hostedemail.com (Postfix) with ESMTP id 8EA1740012
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 10:05:16 +0000 (UTC)
-Authentication-Results: imf01.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=p8zPd0Hd;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf01.hostedemail.com: domain of ryncsn@gmail.com designates 209.85.214.179 as permitted sender) smtp.mailfrom=ryncsn@gmail.com
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 0BE6A6B05CF
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 05:05:43 -0500 (EST)
+Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 0250E160769
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 10:05:41 +0000 (UTC)
+X-FDA: 85549414524.11.E2B9D88
+Received: from pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.35.192.45])
+	by imf20.hostedemail.com (Postfix) with ESMTP id C59621C000A
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 10:05:39 +0000 (UTC)
+Authentication-Results: imf20.hostedemail.com;
+	dkim=pass header.d=amazon.com header.s=amazoncorp2 header.b=fCQ+qaNl;
+	spf=pass (imf20.hostedemail.com: domain of "prvs=8037e1a14=graf@amazon.de" designates 52.35.192.45 as permitted sender) smtp.mailfrom="prvs=8037e1a14=graf@amazon.de";
+	dmarc=pass (policy=quarantine) header.from=amazon.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797415516;
-	b=zw+qJI4wiact46THRsQ6g2UJF84dNAYHF/J89pwD8Iv8raXt4F1p/IljCWpjPyAdkDzlM9
-	Wl+OxAxz1FdQ/gRtn++MBsX4SeyWWfqkgRXNKiwTjeTNkUffGuWLA7XYZv+qW1WEcRLV/s
-	mIOOPgX4/+WbPMm7NMRiBm25HKLU2VQ=
+	t=1797415540;
+	b=yMBuRyEWuS5fx5zMb8+JSxlkW5lgPvq6UNVn4hi3AdejGPKXnrXG7vaPrgQMs9azVEbSRR
+	HwQ/CG1IU9zr4yJHmVWO1g8ApgEZtA1tLqPhgiNXQmRhA1dtbzZQpnob/dUrgePzOUKid+
+	AcmrgSvBX9lSDzMBIan3SzwVhJQ9F4M=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797415516;
+	s=arc-20220608; t=1797415540;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=KKQ0yLQzw+Vb4i+yYLE/n+AqB5+gk7e5AytsI0HbKuA=;
-	b=zmbkQ26MsCIeaukSno/84hDtrEiSdrnQ1jW4+3lJFtb8gx303N3JGp9So5U6GLOa53eaSL
-	RWP+cR60N5ni6wTWtVOxCncIoxpNKc7qDIqV02GmrxXOKA+MzyzBsdQhpog/w34uaeYjfd
-	TRRUzt2S10LV2W/fRuoE860WGqDGGrw=
+	bh=ypa+r2s4A9SAqXr/vpkmJz3SivRrLwANRgHPApPsHaw=;
+	b=dTwY4xxBf+Gp7WGxHkqUX1jzh7z8cqMF6fFmw6eUP3y7rl2NCRXtZdEAwl/2Ev3bD5Biaf
+	GLrO1t5mYkZPiNCwmzctoVdg/7Uft6/ISqv84GD4jY4Xpj8RpTeHE74jIktRVjqoKxWcEC
+	plHKAHtWUmKTQhb96TgHHKUPt/UAKps=
 ARC-Authentication-Results: i=1;
-	imf01.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=p8zPd0Hd;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf01.hostedemail.com: domain of ryncsn@gmail.com designates 209.85.214.179 as permitted sender) smtp.mailfrom=ryncsn@gmail.com
-Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f47a86637fso10421575ad.1
-        for <linux-mm@kvack.org>; Wed, 16 Dec 2026 02:05:16 -0800 (PST)
+	imf20.hostedemail.com;
+	dkim=pass header.d=amazon.com header.s=amazoncorp2 header.b=fCQ+qaNl;
+	spf=pass (imf20.hostedemail.com: domain of "prvs=8037e1a14=graf@amazon.de" designates 52.35.192.45 as permitted sender) smtp.mailfrom="prvs=8037e1a14=graf@amazon.de";
+	dmarc=pass (policy=quarantine) header.from=amazon.com
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797415515; x=1798020315; darn=kvack.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=KKQ0yLQzw+Vb4i+yYLE/n+AqB5+gk7e5AytsI0HbKuA=;
-        b=p8zPd0HdRA4PNUtusS+1ye2QMSKKWg6z+E5G0i15Ma11HzgNJqI5Lf27kqqtN+AnEa
-         c+qeHb08+v1rorYn4WOlIjXD1jAGcp+RO9Y17OOfjntqQbVUyeyCOwDNkqHsV3ArWfNS
-         /bEBThNcWK9yJxu3PcbiV+ihEAZWDUffcEsZ0LBvM9Fq5oO91ieAV9cOZcx9msrcd6tv
-         1LhsItjhDer1MGbL8y5N1Gs8pNQPYF7BVuwabEeDSfG9O6Pd8eGVr6BN80i4eTrOOCnp
-         wytCo/tU1SeOoVINc/hVUW0mCkqj4qvT6s0w/IXccb5+L58TMoClC+okPMrgcMIfQLZU
-         Pw6g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797415515; x=1798020315;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KKQ0yLQzw+Vb4i+yYLE/n+AqB5+gk7e5AytsI0HbKuA=;
-        b=pldf2eJe/Ajm4bpN+PQErwn8RRK72BFjyJYUHLLjR3DuMtNPqzyik2Pyal5nrJ3ZUW
-         KsxXtggDxwFeWKcmaQ8MTsV62J2r0selBU+cqHWLqyhD8Y/orKeVe25mnsxD37+DS496
-         JOIYlw/eeRLshiSB8Dqr3FXqiW2t8xPt1NSIDniE2fQsa/N/vLeMxbtm9USh0dvvycxA
-         eq6FrD+DCkUxAU9tdtqECNZfR2iPwoHbf+sa0O83lJ15loB2j/KUD20p7y+9is8wJfRP
-         ePRCElpaViLdUhkpgOa7U6yJqCHB19p1gvQW7+eIalpk37RWsDpJW8Q9WFh3DuA+5oiZ
-         +g8g==
-X-Forwarded-Encrypted: i=1; AL+hErFC2IKh3R125PjsLaYFbRsrIu41LFZ7g6Xb7G53iinCWRmSqqfp70XcVH4QcxjPgx66pdcJXM+PEw==@kvack.org
-X-Gm-Message-State: AB4q+uHPY5i0X4pRADfeh/dW6wWXLs/KyC1Yr94u+ZJS2k9YurCH+Ji9
-	eRgTXOskfcCyc0uqIzomqf2F3A6jy4beDncItjz6LlX5/97l2ljek0XB
-X-Gm-Gg: AZFdTZdbq5E955acnh167MxFE49wTIGM4APbAhgigqR8Ji0mSh1gXSBHPpRgfXLKM/5
-	a2x1SZMizXf8iKips/gakrW2wvBqTcfJdNUVM0FjB6mZma4dho51yJJLmV80b5l/LPXoYplSu3z
-	88L8bI1fcStzA4zuUvloDIniUdChUdHA/fDQ43Fd7xuKbS3e77uypP9CFk0Bdn7h3LTI4uvPscr
-	DnNUYIwTzLo5dRgN2dZ4PI9E7qpj3/xdlqD5kfdiB5idqtc0xxMVpp+fbnKdGfpRkKf25f9Ww67
-	mnlxtSj+wNs7JVcZwICwG2txUgvWVL4G7DN+Akk6FWYojWmt5v48v+gSJMYr6CZ9MDkS9JQ4VlC
-	xWxNEBos8cq2EodSMWsWZuFIgvSbkRmR/zW1j2Cm1WuPSlE3t0jxC2zxtGnsTaVDi+zuxoestDN
-	h9fhgLSN0Z4h7LXCNwU6D+7jOdayuDvhkGGk77OBKm0DHXjKsNzQspMgNAvbrswfcHnnPBGR6kH
-	Auuzs/FNqM3xXkUBLWaqM4ONO1iTuiLskv3duV6uEQSXrCP2JNOOBMQnysvh82iQLjrvIrEnm4/
-	BLKSyIKwMeUMAszKCM00h2sEDYpi9o1Hd03/lIiFv43s8vyLBHVy+T8vtfvf/x82xskEFVZAIYp
-	NDz0tdR5wA1CxUhecxiQ=
-X-Received: by 2002:a17:903:1b6b:b0:2e9:5829:9b48 with SMTP id d9443c01a7336-2f51f416b5dmr18409635ad.20.1797415515236;
-        Wed, 16 Dec 2026 02:05:15 -0800 (PST)
-Received: from KASONG-MC4 ([43.132.141.21])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509ba0d91sm43768745ad.53.2026.12.16.02.05.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 02:05:14 -0800 (PST)
-Date: Wed, 16 Dec 2026 18:05:09 +0800
-From: Kairui Song <ryncsn@gmail.com>
-To: Joshua Hahn <joshua.hahnjy@gmail.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	Chris Li <chrisl@kernel.org>, Kairui Song <kasong@tencent.com>, 
-	Kemeng Shi <shikemeng@huaweicloud.com>, Nhat Pham <nphamcs@gmail.com>, Baoquan He <baoquan.he@linux.dev>, 
-	Barry Song <baohua@kernel.org>, Youngjun Park <youngjun.park@lge.com>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org, kernel-team@meta.com
-Subject: Re: [PATCH] mm, swap: don't retry swap table allocation from reclaim
- context
-Message-ID: <ayJggLuYCea3ONGi@KASONG-MC4>
-References: <20261214141729.2689622-1-joshua.hahnjy@gmail.com>
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1797415539; x=1828951539;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=ypa+r2s4A9SAqXr/vpkmJz3SivRrLwANRgHPApPsHaw=;
+  b=fCQ+qaNlahMqNxXrGENizDr7Nwlh6dfNi9Fps+6InMgwQsnvjsDuP6/W
+   g04fgfJ9jbCmhJg/4okG7dsC+iLmCjJ2mjc/NNZmG0IVLpSZQuWcLP0Jk
+   QV6i/ZnOrvqG1uiBb+T/+qDN6Y/vRDTj4KmanrgABI0qVHfS04yZm1yE7
+   SDZU3O3TX1xMW7eqzJ7V9VC1fJ8m9mf1ol4Vfvva68F43yP+S/nddAXs2
+   WsNhFTrqBznayVPpLQQfuPALGAk+H+J/3OpTi1cHatJOhFVFJLlqgyTyF
+   Dldlx1cUKhIKjkoFChThO5KsM68ZsAVUG+p8TDbNgk6BUxlx1B9RcIGdb
+   g==;
+X-CSE-ConnectionGUID: wwHhWXO1QXSykJ1W3rY6lw==
+X-CSE-MsgGUID: YMuk/WgrQwmNXFViM//zEw==
+X-IronPort-AV: E=Sophos;i="6.29,106,1794873600"; 
+   d="scan'208";a="36853739"
+Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
+  by internal-pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 10:05:38 +0000
+Received: from EX19MTAUWC001.ant.amazon.com [205.251.233.53:22772]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.40.243:2525] with esmtp (Farcaster)
+ id 75d4edad-b133-4f99-b755-3288621d818e; Wed, 16 Dec 2026 10:05:38 +0000 (UTC)
+X-Farcaster-Flow-ID: 75d4edad-b133-4f99-b755-3288621d818e
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWC001.ant.amazon.com (10.250.64.174) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Wed, 16 Dec 2026 10:05:38 +0000
+Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
+ EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Wed, 16 Dec 2026 10:05:34 +0000
+From: Alexander Graf <graf@amazon.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
+	<arnd@arndb.de>
+CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, Marek Szyprowski
+	<m.szyprowski@samsung.com>, Robin Murphy <robin.murphy@arm.com>,
+	<linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
+	<iommu@lists.linux.dev>, Paolo Bonzini <pbonzini@redhat.com>, "Stefano
+ Garzarella" <sgarzare@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>,
+	Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand
+	<david@kernel.org>, Mike Rapoport <rppt@kernel.org>, <diapop@amazon.com>,
+	<mancio@amazon.com>, <mknaust@amazon.com>, <nh-open-source@amazon.com>,
+	<kvm@vger.kernel.org>, <virtualization@lists.linux.dev>, <linux-mm@kvack.org>
+Subject: [PATCH v2 17/40] nitro_enclaves: Add the slot pool donation commands
+Date: Wed, 16 Dec 2026 09:54:53 +0000
+Message-ID: <65e8bbf6ec4ae8e254198b553a3ee4a2b619191f.1797067767.git.graf@amazon.com>
+X-Mailer: git-send-email 2.47.1
+In-Reply-To: <cover.1797062402.git.graf@amazon.com>
+References: <cover.1797062402.git.graf@amazon.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214141729.2689622-1-joshua.hahnjy@gmail.com>
-X-Rspamd-Server: rspam04
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWC003.ant.amazon.com (10.13.139.252) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: C59621C000A
 X-Rspam-User:
-X-Rspamd-Queue-Id: 8EA1740012
-X-Stat-Signature: jne6tg1s4sni3a33pizafk6sx83bwbow
-X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+X-Stat-Signature: q7zh16iyjpf9xypuusdx445ecs9s7iij
+X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797415516-553759
-X-HE-Meta: U2FsdGVkX1+9fZQnpRH0oWkj2KhGBGxwqypuafe9XeyJZTLcfbMnlcJgAfrrJvesvmlj6kbq0N7BJ0pJGDIMuOveDxe804B4pWW8xxKy7agD+aONBTviRoVCllHJTRI6PlmZGfLzeMfgjeos4EYMV+DNu1b21HYQh/4Vg+I5u9C7vn5bkHQKXE12DNo8YLLXnH6z7Brau0m7GkIiQpae4xx2LGmCJ1HLl0vTYY+brF6W/vifKso2pw8YYJbWjhWImWmmqbEvgv/qySpsKBGcl77iBr4/AwWp5PkYCcWoxGkuF9/MNpilnYQGxM5aUq2sohB09sOEzQJeJhk6j7uuXxmB7MG6ctCeozix+a3jlHLQz6B5MHwPDTwB8fki1RSu4tsiJnJJgE3GIrCFEqnf06bJFZbKbGitxKvSiwjIGF1J8s3/esn1V7FoK102xKrHfvgWuYREMXja1/ORHNpD8ocWSKV+FaNkJGcWsj/p4Yab7lkksX3ClaVLX/oCooIG9juqFVzhGlZwoBpqHB8QF7tkfg7WHOsWNL+RROXnbaBykJjOm8dsu7VG25SwecgNznKo9A6WtwK4skz2ugdVGSE/H7DO64nftAT5/ptuHKYyna/w6fjPQviYEk6q3inQmx5lbLl4tyIMVoQLB6NfknbHec+IpeH5adnED6H589fU7pjr0a4BTxoX+xckvDqodqCa+kGYCjhCRvAldpQFew8Wqn7aSQyD2AkVlq/OH8lkuGKoxQVTjXVoTwni03i2Ts9KNUIwS2MJ8aeaIDJuA6wFrmNpdHqeVQlv/TLjJ0xTY6FNoQC+4r1ksMdOuG04RzsFyvDjfKVo2kueCUNEvXCWqpyBe0RdNNUy2E/90afCC4X7vDWhBv1ACE2th45gXPgnqZgpGm4HmiEPrK9y+kqO+M5xRetjpTmC1En7UA7cTeKd7GDbkQCFWaNTd/Wih9aVNrKRLQJ8DkfBipI
- ySgN1dGZ
- WQA3cx2kkxyw4rZw4eKjyhixFdnXBdacFeYwcJ5pFJj89bVcGS3G2cbsesxUpCHNcDrFZsl/FY7LyGpCHOiW3HdHDLDUBWbPx1aNDu3UKzi9iFft56kYxC0rrS2XVUvYcHI2fbk/aBZ6om71jsvQ1RT8ZGge9Q93cMjnNCJGVUVBFS0k923R+Sg+eqObaD7/qgG5yS305Se8gDUAn8Ry1nmWFRMqU+dwgyGdZUwTKAtSe5OwlItO9vBoAEqWwvlCK27uaKuHwGUdY4qoUekQo4RIM043CgXxU6h47l5W+xrTpOsYuuxQQb2IttcWKQ1PVZa7A+NFjU3IgebGpaNrtnQBE65PC1HDPAwi9lReogpbsK1g3sj2CA7SSjpadHaniOSV+ZFwFvIAC7qnI7xx/9MV8pO7Dfsffj4UpzbgfqLS/BL8Jdnp8O9DRb/p2yKK8lbz3V7+aTyGa5QEwGQVyqkSjkkr5gM1c7CwlJtx7o3Q0fMdm/FpJR4GPFqz6LB3bjmjwbetygQJirTOBXJQy/DH1npxV2Jxl8RTXQxgbJG8gInzmA7MOQHoLblSgKSexh4oeqCWx9HExNQQEJDNH0clndZo379VHptNTas0zQIdqgzzRquAOXOB82XIjWMOLS7jT21GWU0PfeEucVI2teYTH3k9E4pXfki8fUK+9FzQS2cwz5xOAXDxtF1drBWw0OMCmef9mDPDxAZDpDzx+B3h4PxumlK3FB8BzsrwN6KY7tstrWMHpctFhCA==
+X-HE-Tag: 1797415539-565321
+X-HE-Meta: U2FsdGVkX1+BEDekxWJUnmL3VRpWQPnTYuKkP7kM2HOukITY8Mk9Q91dUDYchCQQ1WQRS/9ZTWofzLxklAIPsI6eGNnL03HyfkIdq25upyxGxA5uoj+BTetbmHqNwHH2GwT/akbs+Klb8SQyPjB4PjySkvj/W7X93CVj7L9vBfVSp1tYJ3eyoVudWrTJpxsvFMPjLQgtTxTadVf06H266kz5j5Mo/w+nU+NKuf+/nPgbpmcCHBUhKSD3KnSwOlt4vvoMerJtVKu6tzCq2sq2E2wH5g1j2cClbGDIYDqUcQseQ1B0ol7aPgBMxSRoA+kwtqYI7RbMZ19Q5NHgday94Mr2K/TyNGZMxahlUWxh+8Zj+aFZ9hTeymjSBz1Zv5mkW29rV9RDXyhdANpqiq5tds8VZtz98pj3w4pK7kVf73HwgmFtdnciLox/uByWz0AQzBoEHh5CuSf2ixLTrIqQ5aaJy3Bee+b8n2p4l1Ttm7d/KK+Y9+CB5gkZ6xmBGuTlK+qHEov8beBomefIuqQIK/TgFr9dShHbbxR8sCVx+34C1RkzPUSmGMzVGgfLKNCethxHUdukfn1SVpyX+rQD9cuDqgasR9NkOc5VxumbrNxc+fmPjA3T5RUhuj9q4rrRi3RFGZbtYVrd64ZzfpeZJePW43i+ZJ+PB3ngvpoWTdYLe4kazFFyaeTcty0AHDneink4xj9hb3hGKm02Z61RMm+vWeXjzSC3MRCE340Sle9X4kqb7St4T2ttE5EG00DBlj+VzQq6iR+WLKSnpZH0+hnfAgv//iVIDZrPNlxJP3PoKQoweOg/2253EeiPp5vao4k4lhrY4cZjVXaMg1eX7FDpSTtfYz1Key3Le/zB7PZmWr6adbnJCWaPsPVe0KNHFhXZ2to0KJNH0LHMGXpQ2Q44qa/L3YfjpaJiD3Ifo2KWZ0TWxnT5kC7MVNBvOwaXtBqXS+lN976H7RRFapX
+ 6+l5keDi
+ Gu1Ut3EvfW6rVE/fTDKnITjdaE9b2w9qYZHBHY3L6hJUNJV/6lDXSFfgQI6BuUyeVme2rgYRkbZPqbLb08DTwb/cfbpscyGqJ/HMr+kEF6WO1K1/iy3rXPMXUqBOtT9Vd/CnqRr4FnPIG1qpMbbGAjQe14y3uZ/MFbKjHbEOoleH/0qEwpDA45vTNCDG6gkSiqkwzu4/PnHCp7N9A/Jy/CnexV49qIDNeXFMtDa/xONGMxcglPIjWo3O9iVIGU9D5KSSrdbiXj+uCy7IGqUDgXH4IrU+0GilLNxpS7l3Me8mMzbn73cqu9NTqsg6H5XyRzmvPoahD+HgR5IFcIKvKpQPCFMey6JxH73xM+sZXqO+aot3SC1LYQSRRoabWaKns4HiVaL/m58KiP1H6wTbA1TFGcvxgOt1m+uMl2tzWCSeqLERg2BUdpN2056YOJYULbvYL9a2MhFtLy5DoQK51XwJzqAFZp+cgj7qf2ib7k+eYDXNOPNq0qhzxqgQG6ztEgSDPYVFWtAQMqhB3Cnc+v9xQnwTdCYTIeomzsgKErVGfVmAg7Mn+J9baYInpzjW2EFfJe7ODWGIgcAaG8RuEnHA7zfOX4o7zQoEd7D0L1fURr3zcF2xl12jLmQa8McM5ya14VCfqPfSINKLGtG9l+E76vTHu2Tx+HYDFOFdngTh1IE6um3Xm4p455PGpdQp2F4kuAA+mQedtuK7H/77jsFGJVpP9ycpdho5XzlRIaFoMjUlQV/4A1rmz1+jEyFz12l35v4pIJSAWnjjWzoTfau++9tD0JPpvw1Rqm7v0vEbFRalfXbiIZEGsc+yl92O8n494PQPsEfCXj77Syp0jFqsUZNJuatYTF/VrXuVlVVZdEcY=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -129,73 +124,112 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 14, 2026 at 06:17:28AM +0800, Joshua Hahn wrote:
-> When swap_cluster_populate() can't allocate a swap table atomically, it
-> drops the cluster locks and retries with GFP_KERNEL. Every caller of
-> shrink_folio_list() runs with PF_MEMALLOC set, though. In that context,
-> apart from waking kswapd, the retry can't do better than the atomic
-> attempt:
-> - Both attempts pass __GFP_HIGH | __GFP_NOMEMALLOC, so they get the same
->   min / 2 watermark and no access to the PF_MEMALLOC reserves.
-> - __alloc_pages_slowpath() gives up before direct reclaim and compaction
->   when PF_MEMALLOC is set, to avoid reclaim recursion.
-> 
-> In theory, another task (e.g. kswapd) can free pages in the meantime,
-> which would let the second attempt succeed. But in a VM with
-> vm.defrag_mode=1, none of the ~160k fallback attempts under PF_MEMALLOC
-> succeeded.
-> 
-> Skip the retry under PF_MEMALLOC and put the cluster back on the free
-> list, as the existing failure path does. Callers outside of reclaim are
-> left unchanged and keep the fallback.
-> 
-> Previously, the futile second attempt was made without __GFP_NOWARN,
-> and at Meta this led to O(100k) warnings per day across the fleet.
-> 
-> Signed-off-by: Joshua Hahn <joshua.hahnjy@gmail.com>
-> ---
->  mm/swapfile.c | 12 +++++++++++-
->  1 file changed, 11 insertions(+), 1 deletion(-)
+Nitro Sandboxes introduce the concept of memory donations. In order to
+launch more sandboxes, the parent instance needs to donate some of its
+memory. A device that supports Nitro Sandboxes keeps its slot pool in
+that memory: the descriptors of its slots and the memory the slots run
+on. In preparation to donate that memory, add the commands that donate
+memory for the slot descriptors and the registers that say how much of
+it the device wants.
+
+Signed-off-by: Alexander Graf <graf@amazon.com>
+---
+ drivers/virt/nitro_enclaves/ne_pci_dev.h | 60 ++++++++++++++++++++++++
+ 1 file changed, 60 insertions(+)
+
+diff --git a/drivers/virt/nitro_enclaves/ne_pci_dev.h b/drivers/virt/nitro_enclaves/ne_pci_dev.h
+index 1752b78b3c021..27e9aab9e2e73 100644
+--- a/drivers/virt/nitro_enclaves/ne_pci_dev.h
++++ b/drivers/virt/nitro_enclaves/ne_pci_dev.h
+@@ -97,6 +97,42 @@
+  */
+ #define NE_RECV_DATA_SIZE	(240)
  
-Hi Joshua,
++/**
++ * DOC: Slot pool registers in the NE PCI device MMIO BAR
++ */
++
++/**
++ * NE_SLOT_POOL_MAX - (2 bytes) Register reporting the highest number of
++ *		      slots the device lets the pool grow to, or zero on a
++ *		      device that needs no donation (Read-Only).
++ */
++#define NE_SLOT_POOL_MAX	(0x01f2)
++
++/**
++ * NE_SLOT_POOL_LIMIT - (2 bytes) Register reporting how many slots the
++ *			pool has room for with the pages donated so far
++ *			(Read-Only).
++ */
++#define NE_SLOT_POOL_LIMIT	(0x01f6)
++
++/**
++ * NE_SLOT_POOL_GRAN_SIZE - (4 bytes) Register reporting the size, in bytes,
++ *			    of one donation to the pool (Read-Only).
++ */
++#define NE_SLOT_POOL_GRAN_SIZE	(0x0200)
++
++/**
++ * NE_SLOT_POOL_GRAN_ALIGN - (4 bytes) Register reporting the alignment a
++ *			     donation to the pool has to meet (Read-Only).
++ */
++#define NE_SLOT_POOL_GRAN_ALIGN	(0x0204)
++
++/**
++ * NE_SLOT_POOL_BASE_SIZE - (4 bytes) Register reporting the size, in bytes,
++ *			    of the base donation (Read-Only).
++ */
++#define NE_SLOT_POOL_BASE_SIZE	(0x0208)
++
+ /**
+  * DOC: MSI-X interrupt vectors
+  */
+@@ -127,6 +163,10 @@
+  * @SLOT_ADD_BULK_VCPUS:	Add a number of vCPUs, not providing CPU ids.
+  * @SLOT_ADD_INFO_PAGE:		Give a slot the info page, a memory region the
+  *				device writes.
++ * @SLOT_POOL_DONATE:		Donate one page of parent memory to the slot
++ *				pool.
++ * @SLOT_POOL_SHUTDOWN:		Give the whole slot pool back.
++ * @SLOT_POOL_BASE_DONATE:	Donate the base run of the slot pool.
+  * @MAX_CMD:			A gatekeeper for max possible command type.
+  */
+ enum ne_pci_dev_cmd_type {
+@@ -144,6 +184,9 @@ enum ne_pci_dev_cmd_type {
+ 	SLOT_ADD_BULK_VCPUS	= 11,
+ 	/* 12 is a command this driver does not implement. */
+ 	SLOT_ADD_INFO_PAGE	= 13,
++	SLOT_POOL_DONATE	= 16,
++	SLOT_POOL_SHUTDOWN	= 17,
++	SLOT_POOL_BASE_DONATE	= 25,
+ 	MAX_CMD,
+ };
+ 
+@@ -286,6 +329,23 @@ struct slot_add_info_page_req {
+ 	u64	info_size;
+ };
+ 
++/**
++ * struct slot_pool_donate_req - SLOT_POOL_DONATE and SLOT_POOL_BASE_DONATE
++ *				 request.
++ * @paddr:	Physical address of the donated run of pages.
++ */
++struct slot_pool_donate_req {
++	u64	paddr;
++};
++
++/**
++ * struct slot_pool_shutdown_req - SLOT_POOL_SHUTDOWN request.
++ * @unused:	In order to avoid weird sizeof edge cases.
++ */
++struct slot_pool_shutdown_req {
++	u8	unused;
++};
++
+ /**
+  * struct ne_pci_dev_cmd_reply - NE PCI device command reply.
+  *
+-- 
+2.47.1
 
-Thanks for the patch!
-
-> diff --git a/mm/swapfile.c b/mm/swapfile.c
-> index bad1e45878cc6..759bb5746aa11 100644
-> --- a/mm/swapfile.c
-> +++ b/mm/swapfile.c
-> @@ -570,7 +570,7 @@ static void swap_cluster_assert_empty(struct swap_cluster_info *ci,
->  
->  /*
->   * Allocate swap table for one cluster. Attempt an atomic allocation first,
-> - * then fallback to sleeping allocation.
-> + * then fallback to sleeping allocation outside of reclaim.
->   */
->  static struct swap_cluster_info *
->  swap_cluster_populate(struct swap_info_struct *si,
-> @@ -591,6 +591,16 @@ swap_cluster_populate(struct swap_info_struct *si,
->  					      __GFP_NOWARN, true))
->  		return ci;
->  
-> +	/*
-> +	 * Under PF_MEMALLOC, the fallback can't reclaim and has the same
-> +	 * watermark as the atomic attempt, so it is unlikely to do better.
-> +	 */
-
-I was reworking on a mempool for the allocation here to make it
-more stable and hopefully get rid of the sleep allocation completely.
-Too many things piled up, so it's not ready yet :P, we used to have
-more NOWARN at related places.
-
-> +	if (current->flags & PF_MEMALLOC) {
-> +		move_cluster(si, ci, &si->free_clusters, CLUSTER_FLAG_FREE);
-> +		spin_unlock(&ci->lock);
-> +		return NULL;
-> +	}
-> +
-
-This looks good to me but as other comments pointed out, maybe the
-first allocation can be made with GFP_ATOMIC while you are at it,
-especially for the defrag mode, right?
 
