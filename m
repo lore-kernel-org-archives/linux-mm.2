@@ -1,124 +1,187 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6D5F760739EE
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 20:21:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E6A69606A68B
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 20:28:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OBIzrrkK
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZO25XG2K
 Received: by kanga.kvack.org (Postfix)
-	id 89BE46B065A; Wed, 16 Dec 2026 15:21:22 -0500 (EST)
+	id 17F736B065C; Wed, 16 Dec 2026 15:28:31 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 874C06B065B; Wed, 16 Dec 2026 15:21:22 -0500 (EST)
+	id 1583A6B065D; Wed, 16 Dec 2026 15:28:31 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 7891F6B065C; Wed, 16 Dec 2026 15:21:22 -0500 (EST)
+	id 046736B065E; Wed, 16 Dec 2026 15:28:30 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 07ED86B065A
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 15:21:21 -0500 (EST)
-Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 893BA1C44F0
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 20:21:21 +0000 (UTC)
-X-FDA: 85550965962.18.7F4796C
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
-	by imf31.hostedemail.com (Postfix) with ESMTP id AF6CD20013
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 20:21:18 +0000 (UTC)
-Authentication-Results: imf31.hostedemail.com;
-	dkim=pass header.d=intel.com header.s=Intel header.b=OBIzrrkK;
-	spf=pass (imf31.hostedemail.com: domain of lkp@intel.com designates 192.198.163.12 as permitted sender) smtp.mailfrom=lkp@intel.com;
-	dmarc=pass (policy=none) header.from=intel.com
+	by kanga.kvack.org (Postfix) with ESMTP id D3FA76B065C
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 15:28:30 -0500 (EST)
+Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 6FD6D1C455B
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 20:28:30 +0000 (UTC)
+X-FDA: 85550983980.30.58E13A9
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf23.hostedemail.com (Postfix) with ESMTP id 98F94140010
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 20:28:28 +0000 (UTC)
+Authentication-Results: imf23.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ZO25XG2K;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf23.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797452479;
-	b=FuhYWZ4lSNUkJbZFTXVF8EbKxdUIMO9+bLjXebrbkwnwrw60q7PUubWgfS2OrttVW/h2WF
-	WFQ3aXqBIvbWED1DBNhnrAeMiFVlRR6Yht6Zb24Xb92JCWiUacJV8FTDcVMGmfBueNysyf
-	L5/kNmKTTemmS6db04UGEHDfQQ/Phok=
+	t=1797452908;
+	b=hLZryX45S/NXtYe3o9sgfbonO8N37U/LaX18aL5Qoipb1ta06NWZo71ohHrBVYQI4ZvWLO
+	CnTe2lvoMcFd9loxG6YymRwCqhqAcULMjPoAjJ93DGLO1QtVf2UZTrOF26UqadLsl0TfXz
+	RWkDy+ixPlUTpvfwB0jw9NAqjsy8O6k=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797452479;
+	s=arc-20220608; t=1797452908;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=K8eZ+jtfRKbUa8drLFxdWxPKmOCHObcDgjxYCoyedbs=;
-	b=FAy8+xkHUjhasDpi2Wn3Vh0Z2msHHWhhwfeDSgPFDWprL4D37YEHeFd9E4MU+0irdcLKyL
-	WiSKMUkSVzX8hXE138ld5TBf/t/0arZHnP7eWcrtJuNyZkwx2wJgHm6pFADrXO7BdM7be0
-	MQyX4ESSgOLI/jkDrZR6Zf35Ehh7KO8=
+	bh=E9lccm0xVkpwp+WdOVKvw4kPpwI2yqbCl5WKb570/yc=;
+	b=2xd7vdxRv3YZk0OHZ8Nku7E7jJYY9BwMO0PeN/+N05/eJgMZAKD3vvxHS9wAw4BXQZwHJO
+	rio4FusiRiqiKj6bhP0QF6wfJjnTtEsAupkRmi9fONmfeSZhbCpBAwfscFQWa0VVUdJw0/
+	dDjLXrjK1UySjmANUXL2SkG+a4YGKHE=
 ARC-Authentication-Results: i=1;
-	imf31.hostedemail.com;
-	dkim=pass header.d=intel.com header.s=Intel header.b=OBIzrrkK;
-	spf=pass (imf31.hostedemail.com: domain of lkp@intel.com designates 192.198.163.12 as permitted sender) smtp.mailfrom=lkp@intel.com;
-	dmarc=pass (policy=none) header.from=intel.com
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797452479; x=1828988479;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=K8eZ+jtfRKbUa8drLFxdWxPKmOCHObcDgjxYCoyedbs=;
-  b=OBIzrrkKaMOhyfYzjbsEGJXYt8dxzm5xkZZqo2PX8X/TJMv2TI113nj3
-   HYxb4V8NTVYfEu3aI5loIwduCEhDr+OX5652rheEPGeOSP+7PeGUfvlJM
-   uVPGw3Jxu+W76aDcwYKFSuoe7BwXJFe2J61fjRY3XfYjIJ3X1NvKm72Qe
-   bm3oNOicLptGSDEyfPSCd6MLBzFa+QozCyOONvvwwVWIEt+Ho4Y2sfnhT
-   u8PxPysvhiD9S4uALTaa+ze+8xCdBMTbK2DGoVhk12dwo7U4ybm3r8oku
-   HYP92lvG+/WjHI/eLu+PN9s853lMwuevF3gfs0a9hmODEjr8+zt9qoLh+
-   g==;
-X-CSE-ConnectionGUID: FyoUScICT9y+2jaRe34SYQ==
-X-CSE-MsgGUID: xr4ygfWjSl6jz/ua9hs63Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6464439"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6464439"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 12:21:17 -0800
-X-CSE-ConnectionGUID: CTvy6T20RkuY2luKxXAGtw==
-X-CSE-MsgGUID: STxtqlmLTC+0MenSMka6Zg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17407042"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by fmviesa004.fm.intel.com with ESMTP; 16 Dec 2026 12:21:10 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xdvUo-00000000Lop-3bdS;
-	Wed, 16 Dec 2026 20:21:06 +0000
-Date: Thu, 17 Dec 2026 04:21:02 +0800
-From: kernel test robot <lkp@intel.com>
-To: "Michael S. Tsirkin" <mst@redhat.com>, linux-kernel@vger.kernel.org
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	Andrea Arcangeli <aarcange@redhat.com>,
-	Dave Hansen <dave.hansen@intel.com>,
-	David Hildenbrand <david@redhat.com>,
-	Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>,
-	Luiz Capitulino <lcapitulino@redhat.com>,
-	Matthew Wilcox <willy@infradead.org>,
-	Michal Hocko <mhocko@kernel.org>,
-	Nitesh Narayan Lal <nitesh@redhat.com>,
-	Oscar Salvador <osalvador@suse.de>,
-	Pankaj Gupta <pagupta@redhat.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@suse.cz>,
-	Yang Zhang <yang.zhang.wz@gmail.com>, wei qi <weiqi4@huawei.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Pavel Machek <pavel@kernel.org>, Len Brown <lenb@kernel.org>,
-	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Linux Memory Management List <linux-mm@kvack.org>,
-	Mel Gorman <mgorman@suse.de>, linux-pm@vger.kernel.org
-Subject: Re: [PATCH v2] hibernation: clear PG_reported before saving image
-Message-ID: <20261217040829.uiu4UWBL-lkp@intel.com>
-References: <e3cf069554b2e274599c8f89016e81ad4228b7af.1797253228.git.mst@redhat.com>
+	imf23.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ZO25XG2K;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf23.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 40D5040D3C;
+	Wed, 16 Dec 2026 20:28:27 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B9C4E1F00936;
+	Wed, 16 Dec 2026 20:28:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797452907;
+	bh=E9lccm0xVkpwp+WdOVKvw4kPpwI2yqbCl5WKb570/yc=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=ZO25XG2KktdBcFjA8JrhSSjqExxVKVyomnBPZlVZExLSrsLSf2VaESJt3bsGLZOPL
+	 wy1xTXluwGQbwg3EodQhyudLuRbiMk6V5G8yJe4uWd8kSNR9U4sIDBOdWImiQDNNef
+	 gbBfR0r1Y/E9gD3nk1iSYF+hQewIHTrjQJYyDY+0863ZqgHX0ySlZ7pL2yo6Fyzc3j
+	 LLMocJjrIbyyPSMsUQmJ0baHOAUaF9QugTbQqio/RFsvtfdqB9j40/AHc722QYu7Cr
+	 GZN5F0u7enRqZxhmSWIix8I5pONyJb+ilxpUTh9z9lCMFbq8ejIGv6z4uDbO0TL7hz
+	 WKNyLBT6JuCBw==
+Message-ID: <bea03c74-a133-4993-8d2e-8a4aabb96568@kernel.org>
+Date: Wed, 16 Dec 2026 21:27:58 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <e3cf069554b2e274599c8f89016e81ad4228b7af.1797253228.git.mst@redhat.com>
-X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: AF6CD20013
-X-Stat-Signature: mrqcxnxxy4c6qyubafre9phjup67h6yt
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH for 7.6 00/26] Use PG_folio to identify rmappable folios
+ and their pages
+To: Zi Yan <ziy@nvidia.com>, Andrew Morton <akpm@linux-foundation.org>
+Cc: Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
+ Johannes Weiner <hannes@cmpxchg.org>,
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>,
+ Hugh Dickins <hughd@google.com>, Muchun Song <muchun.song@linux.dev>,
+ Oscar Salvador <osalvador@suse.de>, Alistair Popple <apopple@nvidia.com>,
+ Balbir Singh <balbirs@nvidia.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>, Barry Song <baohua@kernel.org>,
+ Brendan Jackman <brendan.jackman@linux.dev>,
+ Byungchul Park <byungchul@sk.com>, Dev Jain <dev.jain@arm.com>,
+ Gregory Price <gourry@gourry.net>, Harry Yoo <harry@kernel.org>,
+ Jann Horn <jannh@google.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
+ Kiryl Shutsemau <kas@kernel.org>, Lance Yang <lance.yang@linux.dev>,
+ Matthew Brost <matthew.brost@intel.com>, Nico Pache <nico.pache@linux.dev>,
+ Pedro Falcato <pfalcato@suse.de>, Rakie Kim <rakie.kim@sk.com>,
+ Rik van Riel <riel@surriel.com>, Ryan Roberts <ryan.roberts@arm.com>,
+ Usama Arif <usama.arif@linux.dev>, Ying Huang
+ <ying.huang@linux.alibaba.com>, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org, kexec@lists.infradead.org,
+ dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
+ linux-btrfs@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+ kvm@vger.kernel.org, amd-gfx@lists.freedesktop.org,
+ linux-cxl@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ nvdimm@lists.linux.dev, linux-mips@vger.kernel.org,
+ linux-sh@vger.kernel.org, linux-doc@vger.kernel.org,
+ Phillip Lougher <phillip@squashfs.org.uk>,
+ Pratyush Yadav <pratyush@kernel.org>, Danilo Krummrich <dakr@kernel.org>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>,
+ David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Felix Kuehling <Felix.Kuehling@amd.com>,
+ Alex Deucher <alexander.deucher@amd.com>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Nicholas Piggin <npiggin@gmail.com>, Michael Ellerman <mpe@ellerman.id.au>,
+ "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+ Shrikanth Hegde <sshegde@linux.ibm.com>, Dan Williams <djbw@kernel.org>,
+ Alexander Viro <viro@zeniv.linux.org.uk>,
+ Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>,
+ Vishal Verma <vishal.l.verma@intel.com>, Dave Jiang <dave.jiang@intel.com>,
+ Alison Schofield <alison.schofield@intel.com>,
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+ Yoshinori Sato <ysato@users.sourceforge.jp>, Rich Felker <dalias@libc.org>,
+ John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Pasha Tatashin <tatashin@kernel.org>,
+ Lyude Paul <lyude.paul@maintainer.cc>
+References: <20261216-add_pg_folio-v1-0-ee31b3b253a3@nvidia.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <20261216-add_pg_folio-v1-0-ee31b3b253a3@nvidia.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: xbkkrwwqn1a8wzghr9fr4c17pct48n77
+X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797452478-662900
-X-HE-Meta: U2FsdGVkX1+HrlSTtkJfj7N/zjPc67AcLKjSfZvlrM3XirnTYOGZ6nj06PlEtCyUVjhiP36zsbLUkrlRelqaRXjvcpIUVBOxeDX2TBWBELNgJXmic6SvWb4E9EyhZLxNSj6gfdFLh3KKcHB4dmV9IWlEezbF1JkIF7rD4QyweFQzzO2WY9m5ozfyTCKGxVjxQGEJD36dizUQpw68FQcf4J1y1NYSM4ncuXQcJA4EWytWpa24pRGiW9N3ZQ4+kHP9uIMTbZnjJgdDMLrtwPbC+AiBSgtjgg/N/lI7nI2srYRxcYDyC0DnLIke0t9CAsSvU3+XKTmnEjtx2/uPFANd8AJ6RHXyZBt/5Wi5kurmMsvgFKMk0or9zXqHD0oEW9Tc/Ay2VXu4PxLwWZasV16nAU2ZdKbvve/+mcCP+rNLnHylrLas6tsnSjgnxHTD2RHANx4LDMHv/qDeu1PYXZ8AzUAhXVi4AHVk6ifCssyMMjiOBHOTAqfdoAc7E1m7h16ekEGxcHjM3GKoXATxSrVNWYkLuoA0GOE7ldP8R+PSY/CXg7akR/GLLG9bSzuJZSwjq9e31ryIBpYNQ+RYeGyrlOKkigL1uyQM9nvCQa4GiEbmgQNsk8eFcYoYM2zrrMQ0VvfC8ELe8e1MZYUZJBgguSA2UBw0wVSFfsqgQnvjSbk+/ylTjUNCnqo9aCqWs2RRUSEW+D3vTCL1or877A+yCM6/PWCTPgx/CeN3xSLxjn2CKivUQPLOLH9V3KRWLnwpkh8F7xG8pdarSe/eul8he8c0xOf8FF3Y3XxW62z/0isVuQykQdbfyVMXArEIfaa1OK+BqTkfEpifU/tHOdkxTyruPyFuSxRzRzU0/vnQgFMOWzCLrg8MMFKGt9jvQNj0jUn+cUCXOdKgJohVyAzp7k1+koKD+705YjbIglskXfy5PoE/cugk0G+P1AnOQ+z70KjvNBF/Z/0nM6xJIFq
- vezfwq8G
- FYIKN3BAYMu7EGVQ1YjOroRsABsOF2l01j4uKyvbxAWNas0B+iB6FpdXZFMeraDafkSiC6HV/ZuU84kJFuq6qYhNGWJ2mmt5cVOE/crxzX1aS1qrCKoK3UgfYjIzR/jbbSBMtdgagV1p9/m2KemFN5SwdELwPBSd8it/AZya7C/+ohOee4IS+O1UGwKhztb/M9ftTvHOI9W0S7l+FRW6wuUHFa0Hf7O0rvJxskYNFZxE8IevRqBDkVWDENwbv1cpOqmHewT0cW/SIrPkK8yKfBG27e22ekLyol2qP/bGmbNsXJvnraPO77NyXYSIEYpeXRk+t7emwPPwGqfmslityyn9tQy24ElUrNr7EiZdmSDt6jZpnC9m2vCoezHPoR2skHQRiCg78YGbPPM+Pwxe9zu4BsCzgw+3VhUWk89CKjIzsBlMXbqGTcv4qtVwBCbOxb56hOiZ4HginFSaBsamqEhpwwCeBhMABVa516Sdcb69SaSnrpRolOrBngx0WY5yuFz+hf4eUew5R37mcmD3dlgRcNn5E6snu5z6jbEF2Gd8p6LRXhLEs5DZbcKxpx9lNxX0NjiuNw6j2KauryBpM/rRGWYTihiZ8MKIoiR8nY0mS4y92lKhZWffFaVC/BiffskpRdqWnniHtNHm0shZdD6Nn7BQ2Oz1C5nTJtt5iLt0uzH0BLdE6Y4gz8yxVFu3QJylWNrJvq97cHkDVPIcncMfitah1xNIqt5VH7PiKLLq1ffVd9IWAv2rYFA==
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Rspam-User:
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: 98F94140010
+X-HE-Tag: 1797452908-755883
+X-HE-Meta: U2FsdGVkX18B+UFKpP/OQ28A2wzlVb1ZmNQ9XcQBK1xNgcOVM10UuXd58cwBKD0cQvTE0gQZF4M518UsEJDfT38ko9/rvzJ3QsRwgPzpzNDi61ndko2MwXuuhIn9wPSLiDuCx7dtKDQifg2586MUSKSwkJhTvn+8f6tHgzrhziVa5BfF/FMdxZBW0ZWxXfnxCFtjHpx5jF0fgJrZa+0KyLz04S3VPrtu922C5c089a24EqoJ7jD+BMAas+SJNQaM9+UZqH+FMZ5NFId0pgoOCA0fukpWOESTQtXOeR8JaNlxJ+K7uv5BZwmHeEKTNM9IVnTYOlYCkdcJobBmClqcygGN8IhriknENSabCdmu48wujlceVTNOIUiZ3qkVitIdriIa6Th+4c+lcbfT/qLmULlyXP96YpkuZVBFyTP1GixcxSFcjZJkYqkoU8do9uqG/lmqPPgYIcK8kmBjHn78DCxdLwsBeuNhg2/MgIIv4vDTWAQ7s/lI377XCNc67GvSY/ooYml+YQZnTK7SQx9U7tD6pP/VZ4S2o4wVB8Y7Ts9g7ilLwYYsOHQ/D4vsnLEuyIqzaes5/TikOXHeOMRM8NN1JN8OJAeqojN0WfnG3UudjnM7nhxpFjrS4QlUEJ6ZO9lOApvXSbgtv2I69Hf2sJ3pD+mvlRKMo1sAhvlY0X4qBLqMP9Lm/3M1IuaSG63ra3TxmLF/6cErmXo79OFUv9q8566hocWWdES9GypkKY7upuuBY5/btDorvxn8Ca75LWODdK3XmdGGGSQC9Xv4XGqkl+Kg/PDAjVcFaggeRBd87CDOLFxzH0RS9b116D+eo1qOPnl+rQPv9DMyB1kPkV6UZrHCJHZcBXVh3UfeywzpZSCVIa+atDTtHFICKNez5F/B1b718K6/5N2fUuLTHcKismaCMmbFgryIAuUEsG3QuNywDBQZLZRonNFqIpEbKNIkoJPFADmb4D33l+X
+ peqBY/lI
+ y+FpDhBnstlpsfdOtQOiIclyAOgrEVKXxxBcIRqSfwK8QeiEiQ0i9jTg3QD0xvhkRJVhlf3R8GH8WxXNqp/fhwlwPmg4+Bkr0VYEYtEBAknijhvTbJ5EJAh42c5OJN8SaSjZiiYZAAHaz1+qk1SQPObdIYMT3dvHx5lI+56U9u8GsIyFOtn0oXQ0azZCLvejBwbDdy6N6Ex71roCo0RmIZByd2+N9iZpmNLjZBE2ZwA4kceOjJw+i51U7w5DP+lkhJNxGj740rP0uz63XNVy6oHoG2vdEmQ4HgNuQ1bmiWfalsxH0tGKdMMAG/FG2G0Bp6HxSuzuoM0Pt8WsKfRhJnWT/Yw8hfTMvY857NGdqcm9Lp/alStQ9ArTk6ZQK68I06GDn8ePNUWb9F4Mw2uno0huxTg8XTBxCQSP9CcC8Vm+ehlRp0dzG0d0cmkcVJ2JuE1dP7gixmFxDAPXoLGGLGohHg0W40LSw+gbRYVsiqsIm/3eX0+mkuMu65sjtSIoKZ1BvT9lAH+AseoHGsi7eR61KzC2Ee7qty3EfCEaEMbfemZn7NhZiQOxC97U4oMBbrN9HUOQdRtmnUZ9Pmje0gnA7/VbBXW6I421EbsEE6wNfRlk=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -127,106 +190,66 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Michael,
+On 12/16/26 21:02, Zi Yan wrote:
+> This series uses the PG_folio page flag (reserved by commit b26c65bedbff4
+> "mm/page-flags: remove PG_private") to identify pages belonging to
+> non-hugetlb rmappable folios, and stops calling into rmap for user-mapped
+> non-folio pages (e.g., driver buffers mapped via vm_insert*(),
+> remap_vmalloc_range*(), or driver ->fault(), and vDSO).
+> 
+> It is on top of mm-next-2026-12-16.
+> 
+> It is almost the end of the year, but I would like to push this out, so
+> that people are aware of the fundamental changes in MM.
+> 
+> Happy New Year! :)
+> 
+> Background and design
+> =====================
+> 
+> User-mapped driver/kernel pages have no anon_vma or page-cache mapping for
+> reverse-mapping walks; calling into rmap only maintains mapcount,
+> NR_FILE_MAPPED, and per-folio mlock state while preventing enforcing
+> rmappable-folio invariants in rmap (see the TODO in
+> __folio_rmap_sanity_checks() in the base tree).
+> 
+> For ordinary buddy-allocated folios, PG_folio is set at allocation time in
+> page_rmappable_folio() on every page of a non-hugetlb rmappable folio
+> before the folio is unfrozen, and cleared in __free_pages_prepare() before
+> returning the pages to the buddy allocator. Restored memfd-LUO folios and
+> ZONE_DEVICE folios (device-private/coherent, fsdax, devdax) set PG_folio
+> in their respective initialization paths. Hugetlb folios keep their own
+> rmap paths and do not set PG_folio.
+> 
+> Setting PG_folio per page aligns with the per-page memdesc direction,
+> where each page will carry its own type.
+> 
+> Overview
+> ========
+> 
+> 1. Preparation (patches 1-12):
+>    - Mark folios rmappable before unfreezing them in the folio allocators.
+>    - Allocate or initialize folios directly in:
+>        a) NOMMU ramfs (via alloc_folio_pages_exact()),
+>        b) SquashFS bio reads,
+>        c) KHO/memfd-LUO restored folios (standalone fix),
+>        d) nouveau and test_hmm migration destinations,
+>        e) Btrfs extent buffers, and
+>        f) device-private order-0 callers (folding zone_device_page_init()
+>           into zone_device_folio_init()).
+>    - Allocate the huge zero folio and movable_ops migration destinations
+>      without marking them rmappable.
 
-kernel test robot noticed the following build errors:
+We probably want to get most of the above out of the way, such that we are left
+with mostly core-mm changes I can then merge through my tree easily without
+causing too many conflicts.
 
-[auto build test ERROR on linus/master]
-[also build test ERROR on v7.4-rc7 next-20261215]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+But let's discuss more details in the new year :)
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Michael-S-Tsirkin/hibernation-clear-PG_reported-before-saving-image/20261214-080404
-base:   linus/master
-patch link:    https://lore.kernel.org/r/e3cf069554b2e274599c8f89016e81ad4228b7af.1797253228.git.mst%40redhat.com
-patch subject: [PATCH v2] hibernation: clear PG_reported before saving image
-config: x86_64-kexec (https://download.01.org/0day-ci/archive/20261217/20261217040829.uiu4UWBL-lkp@intel.com/config)
-compiler: clang version 23.1.7 (https://github.com/llvm/llvm-project 6532c21545b74e8dbc62183785d397da73e2442e)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261217/20261217040829.uiu4UWBL-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261217040829.uiu4UWBL-lkp@intel.com/
-
-All errors (new ones prefixed by >>):
-
->> kernel/power/snapshot.c:1280:4: error: call to undeclared function 'ClearPageReported'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-    1280 |                         ClearPageReported(page);
-         |                         ^
-   kernel/power/snapshot.c:1280:4: note: did you mean '__ClearPageReported'?
-   include/linux/page-flags.h:687:1: note: '__ClearPageReported' declared here
-     687 | __PAGEFLAG(Reported, reported, PF_NO_COMPOUND)
-         | ^
-   include/linux/page-flags.h:481:2: note: expanded from macro '__PAGEFLAG'
-     481 |         __CLEARPAGEFLAG(uname, lname, policy)
-         |         ^
-   include/linux/page-flags.h:460:29: note: expanded from macro '__CLEARPAGEFLAG'
-     460 | static __always_inline void __ClearPage##uname(struct page *page)       \
-         |                             ^
-   <scratch space>:105:1: note: expanded from here
-     105 | __ClearPageReported
-         | ^
-   1 error generated.
-
-
-vim +/ClearPageReported +1280 kernel/power/snapshot.c
-
-  1243	
-  1244	static void mark_free_pages(struct zone *zone)
-  1245	{
-  1246		unsigned long pfn, max_zone_pfn, page_count = WD_PAGE_COUNT;
-  1247		struct list_head *free_list;
-  1248		unsigned long flags;
-  1249		unsigned int order;
-  1250		struct page *page;
-  1251	
-  1252		if (zone_is_empty(zone))
-  1253			return;
-  1254	
-  1255		spin_lock_irqsave(&zone->lock, flags);
-  1256	
-  1257		max_zone_pfn = zone_end_pfn(zone);
-  1258		for_each_valid_pfn(pfn, zone->zone_start_pfn, max_zone_pfn) {
-  1259			page = pfn_to_page(pfn);
-  1260	
-  1261			if (!--page_count) {
-  1262				touch_nmi_watchdog();
-  1263				page_count = WD_PAGE_COUNT;
-  1264			}
-  1265	
-  1266			if (page_zone(page) != zone)
-  1267				continue;
-  1268	
-  1269			if (!swsusp_page_is_forbidden(page))
-  1270				swsusp_unset_page_free(page);
-  1271		}
-  1272	
-  1273		for_each_free_list(free_list, zone, order) {
-  1274			list_for_each_entry(page, free_list, buddy_list) {
-  1275				unsigned long i;
-  1276	
-  1277				/*
-  1278				 * Free page contents are not preserved across hibernation.
-  1279				 */
-> 1280				ClearPageReported(page);
-  1281	
-  1282				pfn = page_to_pfn(page);
-  1283				for (i = 0; i < (1UL << order); i++) {
-  1284					if (!--page_count) {
-  1285						touch_nmi_watchdog();
-  1286						page_count = WD_PAGE_COUNT;
-  1287					}
-  1288					swsusp_set_page_free(pfn_to_page(pfn + i));
-  1289				}
-  1290			}
-  1291		}
-  1292		spin_unlock_irqrestore(&zone->lock, flags);
-  1293	}
-  1294	
+[...]
 
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Cheers,
+
+David
 
