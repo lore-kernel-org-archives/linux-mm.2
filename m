@@ -1,75 +1,75 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A052D606A6A9
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 20:06:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C77C3606B546
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 20:06:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TUlqB6+A
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f6H1zPQF
 Received: by kanga.kvack.org (Postfix)
-	id 4EFB66B0624; Wed, 16 Dec 2026 15:04:44 -0500 (EST)
+	id D58BD6B0627; Wed, 16 Dec 2026 15:05:14 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 3E8056B0625; Wed, 16 Dec 2026 15:04:44 -0500 (EST)
+	id D30D26B062A; Wed, 16 Dec 2026 15:05:14 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 1BDEF6B0626; Wed, 16 Dec 2026 15:04:44 -0500 (EST)
+	id C1D1D6B0627; Wed, 16 Dec 2026 15:05:14 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id E43C76B0624
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 15:04:43 -0500 (EST)
-Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 618FFA094B
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 20:04:43 +0000 (UTC)
-X-FDA: 85550924046.04.2929482
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf30.hostedemail.com (Postfix) with ESMTP id 9B80480002
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 20:04:41 +0000 (UTC)
-Authentication-Results: imf30.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=TUlqB6+A;
-	spf=pass (imf30.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id 9AC706B0627
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 15:05:14 -0500 (EST)
+Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 7BE3BA0AF6
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 20:05:12 +0000 (UTC)
+X-FDA: 85550925264.24.05E0952
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf04.hostedemail.com (Postfix) with ESMTP id AC4C14000D
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 20:05:10 +0000 (UTC)
+Authentication-Results: imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=f6H1zPQF;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf04.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797451481;
-	b=1iEHRjWN3yseI62EA/FmQPPmGxpIZu2Zru9C3NJbO6qUPJHRZPE3TfA3KChrvkl0YxJaKW
-	44rLnHkY+76YxJwxSWZSP+wILUUhwDIElZiBgp7sRjINxDAJmK/6ixss3v/ydblGQJ0vjk
-	WLJ6Z6JhDerl/XYF+wIC7s/kJ4vO3H0=
+	t=1797451510;
+	b=ziatit2Wl2JDF15koTvo65luV5t1rU9leBmD+QlTnDE60GYKulwN3LwGu8Y2NZZaHXCoq9
+	vNvfH1rCxKLD9uJbbgZJyCiVwx3zahLk2Kdud3tIPQWyKRhlFiQDjwtl0soBQ8E2h3sfWN
+	LvaoeHr6zMElCvxJOq6lTRR5xu7tUdA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797451481;
+	s=arc-20220608; t=1797451510;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=03Rsmu1LLR0qv2O0ygkv+V6fTKo958cpAhcmmS1i4Fw=;
-	b=Jy4qtNQjWAfjH1E7MrueCyXaa2UwY6N3kFv6bF4KuntJdFobxemadVWpQ/lonvTfYLJaQ5
-	iSeee58DIg6UkTLCgRqgdenNq4IFwC1uZ0ZCdTkt13tKOiM+No4BgDoOSCg6WAp1PIoNnn
-	bj0bOx2AmM8M7RL5rzc46s70TKyyc6k=
+	bh=38JzkfmN9GVtfv4j8RyvH67a2If2lhYkEK5KlSS81F0=;
+	b=QHVipUd+hROujsKJRkDBzSjCgXf4bGj/bA+bvDT7ET7w94gumG2zvlWFAi8F9ve4MsY8eC
+	g+NUYQToOMF5ZmOFkTqLJLJ9W6Hq8rjb4GlopFivDVi1VEEtjhhubWATVLRo8lp7JNWNZ4
+	7yglSSkUxu8dP87rkxry+QJxy7SNoeg=
 ARC-Authentication-Results: i=1;
-	imf30.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=TUlqB6+A;
-	spf=pass (imf30.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf04.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=f6H1zPQF;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf04.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 3C90C6186C;
-	Wed, 16 Dec 2026 20:04:41 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDDC61F01562;
-	Wed, 16 Dec 2026 20:04:26 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id ECB2843F2B;
+	Wed, 16 Dec 2026 20:05:09 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CAEB31F01562;
+	Wed, 16 Dec 2026 20:04:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797451480;
-	bh=03Rsmu1LLR0qv2O0ygkv+V6fTKo958cpAhcmmS1i4Fw=;
+	s=k20260515; t=1797451509;
+	bh=38JzkfmN9GVtfv4j8RyvH67a2If2lhYkEK5KlSS81F0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=TUlqB6+APk/c5fieoZWcuUaBEWTDRIzRzZng9wHTt6HaMHImcgxpWlJwUHhYFGSKp
-	 QDUpavBrpu1TdlSs1JEvGv+DvPjnD5VnFTxYbOyDHRSu2f4j9hlMXAV7Z4pyXT0Mgg
-	 kczTyGUdl+hUsftpry5yyyAswhhn+8YVMoef5c5LlEgVU6F5MbMZjGtE/nUZtvhyb8
-	 pmSV6TBS9MK2rJF++/29wur7P0sxPSCD98jqJA2USy83pSl6UbLWQgPT1dTgibQLlr
-	 qMjTil1EqQ8FjFmNRQFN1CRr/vH7YcvyTMeyUny6pMXs7kalVzYtZPuZ2OV77fxZBa
-	 pzifCmUzByEAw==
+	b=f6H1zPQFCEliYsglj+ThwYq/IezEJsXg1/lZzZKyhmEyB81dpn8k2c3fTbdafgoFj
+	 MrXQMJO87muTMccor5h1TYcJFphNbGI36oBErlylXynTLU4/QZPU7eOwcXyhdbBvbS
+	 Fc+dgshi2xi7FU4OCUe52cwPU/cSHVXWio9iQH4II5I7uvsNFMGJ6pTXQsvS6EziYE
+	 rk1xC3Rq3k8fEElqtKZhZhQA0cGBHaNnnaaXFWO6R1de0mOFjE8CsJHWrJu95obAT7
+	 SoOYp4AeSKVwlj1h+tMYQaaMhPPec3hnSe0DB3RAmsLoM3DLFBWJs74mQSgC0PdhKz
+	 FcT4iI+90gBUA==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Wed, 16 Dec 2026 21:03:05 +0100
-Subject: [PATCH 05/28] mm/migrate_device: account KSM zero pages that get
- replaced
+Date: Wed, 16 Dec 2026 21:03:07 +0100
+Subject: [PATCH 07/28] mm/memremap: remove the KASAN shadow under the
+ hotplug lock on errors
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261216-fixes_core_4-v1-5-294d43c772ab@kernel.org>
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261216-fixes_core_4-v1-7-294d43c772ab@kernel.org>
 References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
 In-Reply-To: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
 To: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
@@ -111,26 +111,26 @@ Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org,
  "David Hildenbrand (Arm)" <david@kernel.org>, 
  Sashiko <sashiko-bot@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1371; i=david@kernel.org;
- h=from:subject:message-id; bh=7W/r5WzXjqUCcfv7SvlAIxI4fAq9APHg2Og3Q7KREQw=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKV3tXfqpsX4p4jcpVhYWjE+tV5bvzpAcuWWPKr2No29
- bietc3sKGVhEONgkBVTZAkKvm/w8uW62mo3PmaYOaxMIEMYuDgFYCJSzxkZOiTD3N88bJ+mP8M2
- RfuUmrOx/eLdyi6BNQJiN9eEnp8XzMiwOdfQxO3mnP9lq7df/rZNqMn/y9nFaYdM3fzXV+av6T3
- BBQA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2076; i=david@kernel.org;
+ h=from:subject:message-id; bh=jtL928N+Y3qTirtCiWCsu/tcA0ggF8WAqF0nsTxPwjI=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKV3tXfe8XSq9x1+WWxSsoyjrN1ArO/vL0lMTFq4baDi
+ y6FROz+1FHKwiDGwSArpsgSFHzf4OXLdbXVbnzMMHNYmUCGMHBxCsBErNcwMiySijq9oSphV0pt
+ juWbpoqLXeHPP6fe1bwrbDRv4qOe6fsZ/gq4rHzKdOuFpf/p6IVvvaPlTOdVdk/O/Xi7xtf9xD2
+ ROTwA
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 9B80480002
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Stat-Signature: mz3859856j68dkgqeoitxy1qb1gfcw8c
+X-Rspamd-Queue-Id: AC4C14000D
+X-Stat-Signature: obpou9gmeu1b8rbfzow4dpyb1os7nhjr
 X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797451481-819192
-X-HE-Meta: U2FsdGVkX18KQ/tW3I3yj6g1ar8uxTNbBpesS2jfXqNKPRXoqQIYTzPiDZ39y8MAMYFmRATbj5KjqGflt80ntsJozx3Um6ZrTmL58qxyIy4h028UjKB7w3CUHLw0LczpN2o5c/Rb204/1O2gxE8kovWcUtv9oWwcETLOuxwRj17MSP9H8tXYgtMyr8FfxK5lZRrABYxCZPCQSFwhnuZjXksKirgiRetOdIJReL0ha5NtrtbbEq3POMUd4QsQFceG5Som3MbCgVZfCbBXm8KsZ9rElR8GM8g6js9wPGfyZiZcUsWdgI/bQxRD5wYxzWDUUp1q5P79yIh1y/rHNt2MA5DDeW0w+hKqmyaPybawHu2akF/EL8NIhm24ja+EO7ESGtxW0owEPW44XEgvt60u7uo5e+lp8OsMsrxoWkePW8sPkX08Gy1NKckmqNfWlkNh/iplOEGP/+37asDOdUfoYeR5qIiFErvJBZu/WldxDwOR+aWiflnJHjDS4Ppa4B0JVnrttot+dOfVUP3dazumAM/JBv87j7+E8kOi1nZAROjXFiv+txCD6bQ1tVG992VaGwK1Q7461MzeTVOW8TFmyzYSsb3VklXjPBX+jnqi80wH1W6NrPiLvSZOjVHHYZeINRBHpk/DlpnTUctrW3k5au2Thez+OwZCUlUSIXo4cyelKYEGpqq6T8WDC2fbMb/x3Kw/cschYvnJwAIiKKnb3PetQO/vzKNc1DtcG9HFGhkPIdVMvPXLiDNJ9Pw1hF+oNwL627lCD0IUdmYQv2FvAth54TsQKbq/mu30g/oOueiCerJ9moTKrkzIuOcJTEL8G/Kua9SXoSGpyAyPRK4REWeWa9j5r7k4OTKdnIpZJneSrOCw77G3+DR38MacWbB+7hQdjT1ShR1dfp1TKNsEo8RuVKB5m0+NK60E4Ktejk4HI7CrShkJkgd7JpD9aRteBY59KCIReloC6I4vOpd
- qzir5nST
- iSWeZ/lsFUNUWOqc16pZaLH3yffcgiqPI/fyMCfy4cLIDxmdHRZWlcBG9ZsYq3mvUK3E0v3h2KEyAslpzw5uNUGAjz1FJ52jtnXugKZ92kuvdjhDFwyca7rE0LojcJ7ru6lwivCQrOZv+NGaaNK0VzZsVnyl/kNBNR6sS6h7o04czTZaCUW1AcB+xmQBYGRkf1yx4fIj8qlNZ9KiEtHhr+GKugSSKTVX3eT1PEhFitdOz1PuzqZxm6hPR0qOXxZ53FPNhYv40xX0bbhUhQoeRG4mksffHDuWfKIANigmvdFfCA8TZzIeXZ1b13mtN6HWeEVIBAptscvYtdgYA1OaUzDyaFuFhPtdjeETXBCa/fMij+GVNH8KXPF/AGUoAYTzuVOMMkZ3I7GXNYPPtZNGFOZ54rWViIcYrRHqDCL5D0T5fIKjpk6OfWXZEJaD0/dL9VmZ3rpBPaaY6H+Zxxp1sRd6ODnhm/ricuQvKQJqO4KrLMfU5MR5yS1NmBj5TrZontrgp6PbiKSAC1Z3FCVr1F2PNoLi9KOMEjjFp1yP4mohDN+wekXHI+KWrgse6aAWTGaZsTCri8z9YSLpfV3XsdyS80rOhNv7p6VF4ZgHz7DKOXeT8VtjomAANMyyZtHgGNGDOnt/GE1wSwn4RxogwIhCrPA==
+X-HE-Tag: 1797451510-892924
+X-HE-Meta: U2FsdGVkX1+NvP84UIOR3pP2GJd9jNatDG/vf7JrAHHdka9QGVAcLO3uxlDSjgktvHlc9BFAknMU4Tzy/W0jfR2pE09zzoKkCeWpV0kSCT/jJEPbmTgZHVorMRYTxOwJgeQwspotWRQxvExyIZ5E5+bYSHIkz7ehiLFAXdTF8U+o8HWbVA4mFu0LYrNorsd7Dj9ZX8a5yQRH3kXnrhDG+mI70Lv9Zm3MauOfFcVzO9/QtwbMyrcGuNKUeiD+GWr3Iu3DKHiEmQxOsy6o4S7zDwVbakdjnsZ7IsMVkQvQisPX39oxoOaQzPZ4Oux51SshdtL/MLp91q4JkSLwmAmlfpWj9qaIWfnOZUZJkKbhTRwKFUwg8+zHyaoDrUt5/hwNORWaQR5MAJEOuOs26+N1xJ3YnFEjzxWGLl9UYo9nma6mLVBiIoasbCjAwMRenIrwyn3KiSKzdZ0JzneyOJ35osz7XbxUDQkvV1/pp6dREntqFbsS78vgyKP9xhGBv4ukrVfa3JHVUBJ3SXzFqVcmqI95CBLEb2/DG9N+/Cr2bmJDit2d3Y0lJy/l5JyWKa944JwydzpeBcb1qMMtc3x1aMgV6vGTK0KLz6t5CziWzPreSa9xDgKmPUb9GL1D+kbsnpWONogeKGseVdesL3nJUJ2o0vNqIDdYmaSzyfIe6vnh+pHMoxBrO/Vj3fAk3Jan2RnBeEtIMYcgSRIU2gdW4AIhiFnfnEx0AVcHJSxwZYE4gc8VlvyQJ8vgzG7JfILM1CltH/SqSEUK7yQAiywoLwwxOF/Nwrs5OLrog7MnhQyyRK9g73ktc5Tn7AHONqZerTraA1W2UuqvH9YUNy6fNyqb2VAiRysgavZBI+yS+/UAIDPz/Mz41S0sKGzfBA45TJsls1SC1MVx2m6RFQYluL/37c+850CFFjDmXduunZ+1nSFmV/6d4vmHxWRzZ86ztQ30Icr4iDtX9Ew3vRl
+ hU6u5u8Z
+ PNEid0U8JebMtxq8Hwlzt0Ev9kSMuGe4WaHYKKHVC5ZWXuK1rjuFIbGDh/G6a20K+wd9fhSYwuBe9oe3AAqJ+Oo0vy0iwqjdVzHDkKdKNaKPO3z8xVoBB7KeT3F8/QNG+MK9yxPSdgSSf6YbK+fKkpAyMxJJDCD0yvS4epTdGFkv11qZxd6BDpP0gwUGzOUkRGvlYAC+z9xc7e2fokuqyzBY9Z5zWStt9SuGm5+lp/YuPT+2WDO/zkYYMguo9P6H2SJpY+FfKme8MqHhJ9wKrOJV4aYPtGCuBGFZXFjSPwV+5UC1/bBUzlOX2vzA8GL6z3ZLcpPZJuJJW802NGc2xBjiSJ92XuUGaE9qQiFmaTqukoBxIgy5JiI5TcZDn1SfPnEFgmLCaAMSi9OzdRaqByaCWXKqtO6zSMVDCglXVx58SsxdGlMTs5umR2UkRhb+FaE4IL636ih6mwhzJvQvxun4ioS855PpAG38ScRZCMUSuXznzfLz+unQz3dLfpu8nsBbTSRl6Vr/LXHKmarMs31IKafhNqAPLAey9nFUD/KxlZNg=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -139,46 +139,65 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-migrate_vma_insert_page() can replace a PTE that maps the shared
-zeropage. If KSM placed that zeropage, we don't decrement the KSM zero
-page counters.
+pagemap_range() adds the KASAN zero shadow for the range under the
+memory hotplug lock, and pageunmap_range() removes it under that lock.
 
-Let's fix it by calling ksm_might_unmap_zero_page(), like other code
-unmapping / replacing such PTEs does.
+However, if arch_add_memory() fails, pagemap_range() drops the hotplug
+lock before removing the shadow in the error path.
 
-It's a shame that migrate_device code duplicates core-mm code in broken
-ways ...
+Consequently, kasan_remove_zero_shadow() can free page tables while ptdump
+walks them, or modify them concurrently with other users of the hotplug
+lock.
 
-This has very low urgency, as only statistics are affected. No need to
-CC stable.
+Let's fix it by removing the shadow right after arch_add_memory()
+failed, before dropping the hotplug lock.
 
-Fixes: e2942062e01d ("ksm: count all zero pages placed by KSM")
+This has extremely low urgency and was not reproduced as the setup is
+pretty special. No need to CC stable.
+
+Fixes: 0207df4fa1a8 ("kernel/memremap, kasan: make ZONE_DEVICE with work with KASAN")
 Reported-by: Sashiko <sashiko-bot@kernel.org>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- mm/migrate_device.c | 2 ++
- 1 file changed, 2 insertions(+)
+ mm/memremap.c | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/mm/migrate_device.c b/mm/migrate_device.c
-index 07bf84f6a8f38..e5841f5a3c39c 100644
---- a/mm/migrate_device.c
-+++ b/mm/migrate_device.c
-@@ -5,6 +5,7 @@
-  * Originally written by Jérôme Glisse.
-  */
- #include <linux/export.h>
-+#include <linux/ksm.h>
- #include <linux/memremap.h>
- #include <linux/migrate.h>
- #include <linux/mm.h>
-@@ -1180,6 +1181,7 @@ static void migrate_vma_insert_page(struct migrate_vma *migrate,
- 	if (flush) {
- 		flush_cache_page(vma, addr, pte_pfn(orig_pte));
- 		ptep_clear_flush(vma, addr, ptep);
-+		ksm_might_unmap_zero_page(mm, orig_pte);
+diff --git a/mm/memremap.c b/mm/memremap.c
+index 96e61b93469fb..d5510b133a394 100644
+--- a/mm/memremap.c
++++ b/mm/memremap.c
+@@ -220,6 +220,12 @@ static int pagemap_range(struct dev_pagemap *pgmap, struct mhp_params *params,
+ 
+ 		error = arch_add_memory(nid, range->start, range_len(range),
+ 					params);
++		if (error) {
++			kasan_remove_zero_shadow(__va(range->start),
++						 range_len(range));
++			mem_hotplug_done();
++			goto err_kasan;
++		}
  	}
- 	set_pte_at(mm, addr, ptep, entry);
- 	update_mmu_cache(vma, addr, ptep);
+ 
+ 	if (!error) {
+@@ -233,7 +239,7 @@ static int pagemap_range(struct dev_pagemap *pgmap, struct mhp_params *params,
+ 
+ 	mem_hotplug_done();
+ 	if (error)
+-		goto err_add_memory;
++		goto err_kasan;
+ 
+ 	/*
+ 	 * Initialization of the pages has been deferred until now in order
+@@ -247,9 +253,6 @@ static int pagemap_range(struct dev_pagemap *pgmap, struct mhp_params *params,
+ 		percpu_ref_get_many(&pgmap->ref, pfn_len(pgmap, range_id));
+ 	return 0;
+ 
+-err_add_memory:
+-	if (!is_private)
+-		kasan_remove_zero_shadow(__va(range->start), range_len(range));
+ err_kasan:
+ 	pfnmap_untrack(PHYS_PFN(range->start), range_len(range));
+ err_pfn_remap:
 
 -- 
 2.56.1
