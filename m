@@ -1,99 +1,102 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CF9B8606A31D
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 14:45:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 34BC4606A31D
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 14:50:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pGlETtJM
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=FotnC249
 Received: by kanga.kvack.org (Postfix)
-	id 5EFD56B00EF; Wed, 16 Dec 2026 09:45:54 -0500 (EST)
+	id 3AF176B05B2; Wed, 16 Dec 2026 09:50:30 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 5A0126B05B1; Wed, 16 Dec 2026 09:45:54 -0500 (EST)
+	id 360F36B05B3; Wed, 16 Dec 2026 09:50:30 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 4B6156B05B2; Wed, 16 Dec 2026 09:45:54 -0500 (EST)
+	id 228A66B05B4; Wed, 16 Dec 2026 09:50:30 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 223A86B00EF
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 09:45:54 -0500 (EST)
-Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 7202F1409CA
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 14:45:53 +0000 (UTC)
-X-FDA: 85550120586.08.1B467C8
-Received: from mta1.migadu.com (out-93.mta1.migadu.com [95.215.58.93])
-	by imf29.hostedemail.com (Postfix) with ESMTP id D9246120014
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 14:45:50 +0000 (UTC)
-Authentication-Results: imf29.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=pGlETtJM;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf29.hostedemail.com: domain of usama.arif@linux.dev designates 95.215.58.93 as permitted sender) smtp.mailfrom=usama.arif@linux.dev
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id E47756B05B2
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 09:50:29 -0500 (EST)
+Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 70DBC1C415C
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 14:50:29 +0000 (UTC)
+X-FDA: 85550132178.06.B887513
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by imf11.hostedemail.com (Postfix) with ESMTP id 75FF640010
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 14:50:27 +0000 (UTC)
+Authentication-Results: imf11.hostedemail.com;
+	dkim=pass header.d=arm.com header.s=foss header.b=FotnC249;
+	spf=pass (imf11.hostedemail.com: domain of catalin.marinas@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=catalin.marinas@arm.com;
+	dmarc=pass (policy=none) header.from=arm.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797432351;
-	b=oRkwqdDdRckS4TjoxXcX0HZwNJxplv475iLASOjG+MRsQWYtafxRGJlmGtTjdg9W56mZCn
-	I5CE97RSevMLe7njssnzD3OKL8EOlcVVtfkSQGf2AKOhswBFbfT+0nWoA89Uv5kww6blPV
-	p1y1tlY/qvsIt1HB6XDJ5aXOlD3q+C4=
+	t=1797432628;
+	b=dCMhofiRhmSWdgFwlOVmt47G8pqBkMFr7LvnH3SVQUDHyLzqEP75ar57NsMZrzFZqLeOCJ
+	tSYb4bCtw/v7RTIU3JmIk4NU3WcCzkBk38zrXcuzUb0k7NLztU4Zt2RFOX6HlhbcokupsP
+	vEezdpNcmqIF3PM9FELIwVy/PwEpXPw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797432351;
+	s=arc-20220608; t=1797432628;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=MRclvNkM4hUBVP+dinhwtu55dDD4w5MypE9qayzcUxI=;
-	b=ZiNEgBG2LnZ6UUEQXCXbYvM5vwZghvyoKJkZSon6DRqFa56IkhjqIsm5VxibdsnMy7haBN
-	BkfaYTnfKUmvaJciZZOu/8w/F0SZ7GCK8KmowKKDTlPxnJVgQXg8o28MO5RQ0PoWdiLNW9
-	QsHSLElCU4iZ54K8qNyWcIzrGnAVPTM=
+	bh=Cedh1BFswGTbnqD7pg3kzX+ibzoXWBbPtv4zoaoRiRQ=;
+	b=KOloIOQDy8m4A9gkggeq6fNQNXMrnDNrk2fopXRccD53iYbZy2LC+OBO0W2rpLYeipfyvV
+	85yN4wgENmb521xsnMvfi/FTsM/N/wcpwnw147/MJ12TllLcrwAtNBGPQm9Wg18jQHBWgR
+	7t2aW+rJiuBgxMMwcGE6bVKuXJhZclw=
 ARC-Authentication-Results: i=1;
-	imf29.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=pGlETtJM;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf29.hostedemail.com: domain of usama.arif@linux.dev designates 95.215.58.93 as permitted sender) smtp.mailfrom=usama.arif@linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=PX5GoQRs2KaMygc/bgDNjAfsa7Mtd/ySo7I4eJQEwYk=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797432348; v=1; x=1798037148;
- b=pGlETtJMd5LDxMozMg7NTLNdd008qSmLF6HVq+lj+Hq0LDeuodgTzmCzDsfnyyEBLz5pJ0bu
- X/j0xFFpd+eOemTjOvr0ZAo6tRc/BoJRFCxFX3IlEYYoi13LiPdFhRl+b//j4Rpxo/gr2NXr60+
- bgtJuEuYHJCG2dkepVofErsM=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 4718ac70eb395e41;
-	Wed, 16 Dec 2026 14:45:28 +0000
-X-Mizu-Trace-ID: 4718ac70eb395e41
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <c1e803d1-852a-4172-b6d9-e3f1ae174535@linux.dev>
-Date: Wed, 16 Dec 2026 14:45:25 +0000
+	imf11.hostedemail.com;
+	dkim=pass header.d=arm.com header.s=foss header.b=FotnC249;
+	spf=pass (imf11.hostedemail.com: domain of catalin.marinas@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=catalin.marinas@arm.com;
+	dmarc=pass (policy=none) header.from=arm.com
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id AE9D6143D;
+	Wed, 16 Dec 2026 06:50:23 -0800 (PST)
+Received: from arm.com (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id DCD9B3F628;
+	Wed, 16 Dec 2026 06:50:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797432626; bh=g+v+suWDQ3hTkVEctfxxaVx/DozCgoF0CeNhfwPpKJ4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=FotnC249o31iSTmIZFBPuGN5XwvI5VOHCHXhoicNnYosRHf+Dq69VsX+Y3WdT3iwL
+	 6J/zWqTCq7mM3tBg0XkV9+4jOtKjxnjzstBdtsi6R1/38czllB16zLNvg8rPGEPfqK
+	 lbpZXHbo314IZdjxxszS/kVjj1rORBcVKUADbVm8=
+Date: Wed, 16 Dec 2026 14:50:21 +0000
+From: Catalin Marinas <catalin.marinas@arm.com>
+To: Muhammad Usama Anjum <usama.anjum@arm.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	David Hildenbrand <david@kernel.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Ryan Roberts <ryan.roberts@arm.com>, Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Anshuman Khandual <anshuman.khandual@arm.com>,
+	Zi Yan <ziy@nvidia.com>, Alexander Gordeev <agordeev@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Samuel Holland <samuel.holland@sifive.com>,
+	Peter Xu <peterx@redhat.com>, linux-mm@kvack.org,
+	linux-arch@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 0/9] mm: distinguish HW PTE pointers from SW PTE value
+ pointers
+Message-ID: <ayKlLfTTNqEuKocJ@arm.com>
+References: <20260922-pte0-v3-0-5670b8cb9059@arm.com>
+ <avtAQCkvRr1xkxMF@arm.com>
+ <959a843d-f579-4aa7-8299-c6e9c5d03812@arm.com>
+ <awB57BlYzicAJzqr@arm.com>
+ <a979ee95-5cbb-44f9-b6c2-b86a0a350abb@arm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm/huge_memory: fix oops when splitting folio while
- migration frees it
-To: "David Hildenbrand (Arm)" <david@kernel.org>, Zi Yan <ziy@nvidia.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>,
- Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
- Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
- Kiryl Shutsemau <kas@kernel.org>, Andrew Morton <akpm@linux-foundation.org>,
- Kairui Song <kasong@tencent.com>, Yeoreum Yun <yeoreum.yun@arm.com>
-Cc: linux-mm@kvack.org, Linus Torvalds <torvalds@linux-foundation.org>,
- Chris Mason <mason@kernel.org>
-References: <20261215-thp-split-unused-v1-1-f5e33a802162@kernel.org>
-Content-Language: en-US
-From: Usama Arif <usama.arif@linux.dev>
-In-Reply-To: <20261215-thp-split-unused-v1-1-f5e33a802162@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam11
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <a979ee95-5cbb-44f9-b6c2-b86a0a350abb@arm.com>
+X-Stat-Signature: 7nk9jwifsiesw8kiozw7hxpztqp6fqo5
 X-Rspam-User:
-X-Stat-Signature: iqub5yhiy73aj6ycjtjs5337og4bwrga
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
-X-Rspamd-Queue-Id: D9246120014
-X-HE-Tag: 1797432350-742250
-X-HE-Meta: U2FsdGVkX19ZRytMACsvQa3jSMoZT6pj3F4tgXXHTcjpXFSCOMYNiBdFFzmSqorSfMTAguOZads5omQPMn8ttyiQZzRdeEglYTWuhGhErHpx2Ms95iMaTCGG2hoCkrYwxkB2AOCh2Whh2QvP/DxdPXDs/Puuv9QOmYbfIt6hkWu/EJAqocs1EtaqM5nrbzIcYe8qfer8YRFHFiR/SUKjsIF0sV3FMAYRpznQ8LU+CFfpD4BENuzVLQBmZRtjvj9nX7q5jZ7Gx+2hSTfB/Pqds3+nRW3EtLCwCoIqeSv0XG5Ao6vbCciytop0zOVbopiF29EcF+dMJiJLAHU3ooEmk8JHb1D90yGLxlDT/qPXrp7kjYFWghcGufpA+PL31npmrCp8lxPU8DYX4boJa6ANBESkKEAHQ7/SJe0XkeOlJ552do/xj27gLd45zSbkP3ujP9Ej985vj1BtbJTvrv8J1fn00BrydXUWHzLuW7y/DcBVBgh6DCThmgJJWDpin5KcGvZfzlwFlOWxeR1TW/FTCGT4187Cq2VtmtY3GM16ooL5yfwXgIKpbiWsySdERANUA9jCEFZijyDog/TvSOk6HZOINz8eqqTRI2kYPZCXIlCN9gvy0oquKJJi57BCZG9pp0bmwMug1CvAKa5JqvYzu3QPu2AZhyeXQSR52OTqGT9L+j1POTKo7TO7uCUkl4n55D92DR41fX1640dXqOt54un+aI+og/ooJgBnXwS4uQmopLaDKeYUPw/thbYmmqgfauTDB89gQTfZNNZX6TBooHRZsLD3czvAKCRn91PknjTu5vN2q3Q5RR2YPmtc/2jJDxEErP2jnAdvKBJ7I4OdNvZo1O0jzeVg8nhDQuHV4Qbusv94QiGrX9oEy4ppQ1xlNZmPagdealwr6quPINKBjrZJhtXl4mvInoZeMfvYXigxY8J5CbgL4hJvumLdaVrBh5L1w3j0C8akmwFd2Je
- WErAaycM
- 4GL/d7suQ7pCksbcgd7/02ZVrEFqVhXNhVshoy6cD184G0ULBjRvs5dIvHIHhaSUbwpzrWFpF2Ha95KiE9c+fd92OLXirVdjwwx/tfUpJoiQ9xu7ps8v9U4WCsme32rp/AkdF1hWPdt/TnJ62aVS4wmbMNVDM5QyRTtjGOKwCyv57p7wIuqwfsVFjloo0HvPxFRKnPjKacpVBCcrSMtkeynRcDuxP6twyiVjiZjdiLvNv9rNFKkxD3NaFyZ0oMUUgDJhLHz2b/ntNldIWa9TK0B58nxkO+IZhuUe7zkL6lL3YV0NAXxwFT/hsVhM0nw1enl/JHdTYUpB9psd9XurLJ140QlnszY/fd04JrySsY2vviVomDFkZYeXihbrDwigHaPLeqhGqTr+6dJnFisL6SrC9ZW7sb3/fspnrIaBszcbhBMM/OaGvS8pd0JCFTecnYFvho4t9p5Q2XcN9QxxLm0OWFOMB+KZT5E9gisp+i49QeAPmySndJPQQZ0LR74/SYpgDByf8YORHqtBgPQ3iAj6ObxyzBq+FQNGlpDQDqByb6+lzP52MkUMPiYtRMshaLLncYZz8AVOi9+tfFaTeNZ3mFA==
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 75FF640010
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1797432627-540439
+X-HE-Meta: U2FsdGVkX18qtx9xkzI7FcWwlNP0Kjc/Je4X96c/6HIATWiHVzuk3YxixDohvAoYrC235szHO5UNjY9WUW11Pc2/5GENyjwf7afrI7ToosAGXdO114QzuciVQgLubHU6s2R11S0CvCLnceA9Q7RKmpkaZGd7CNgzUi72JZ3ZZwar9JKu+UxhtIIQO8/Q4dtwmhSucfyvoPOyKxAJXC17xW3WQhgaezussKeDzGxiEpo62p2c84AQSFsqwFE/kdckEUYtyOKJg/NogN16BoOGZ8jXTwhjYHW4vKG+Blq2MGXTjsJKrR8QfhpBTDqRqyQIMy5568a4XRO7t2Oe7loHkdlXqlA6/cEnnUmQmwJJnUgsNrsSB0VXXHq4kHcFUOo4V5TYj50peVkhdhBAUg79Cxmj6aohubhbrs494DAybqDxoYaWmtUQr5OpQ62CBdXuA6ilJjibSXVaNg8OoEStXkVLeW7v6EzUA7IH+fyFTZIEgBTTt2za6kCwyLbNzvxUt+8/LXdmIUqp1Zhvlb0LNqYLQyxdvcSImD3QM4I6leUMdyfshJkQSN4Z+9n6K8DiAd/gfBSi9lA22Q2b47dweR5YL69Q8L1xDo0aFk8V/PE/18yyYWyzz37SNWO874WISO4EfVFygzDMfzDVwStZEtcXsKOFtwxtEDpP7UsQt4gKartAtLMiZB0BtNx6AcyTWsa3aQQ4ZNjEjSVEWpTgAZYCxd1Fe0BtC/e7vvywVWrq70GMKcTpbmGQUunyJdHCV7DIV+o313UKSDXs/UjMCnItCpUrVPCBqnDigQG7I03Lg1dIFqgb+Ncurqp+jzR5seuTKI24qHnu1oUQNMn2ymw6xUtaJkj3AemNKf6bXhamoxWQbYPWBkw0CBrN+S7AKnW7bRiv86HCH5HvD+Zr3Nzrrlc+CcCvk8pSbA+k53FIfZJScf9SU9/EqCmuNVRrxJqdansWWiAA39MzN+Y
+ OMqU6ZVi
+ hXXTixGXteBRWDHd4pYfhYgC6IEs898DXZnljzE7qmPVfNcLnwG+SH9WS1KYjL3ntSrFikHcBOQFSrJbwW/y0SDMdfR4DGdkeSh1v+vYHOtVIzTVdUcDL6MAzhI/zIe86acU8XwgVdnsrfuiwJGmIvs0uHuaaDXS2ObwoDDJNlaGvRujMoZecl5eC0dmBx4muxQL2oK6fu576MRpFTnGazoucA65769cBTgRSTVxI2pxVD4viQbVMbGTQYfXqsS1KJyazemr3ZemrhYbOwWclbSykTFHk9w80f2ySGEMZqXISbMuWLG4GmAllokAqe8+ybAVgRg77sVAC21LFDKVKawgqTaH+FFq/nxRP6tH64sb8QhM2tZ1uyFFYeG7fcvCAhhCWhntOdcW0HEZhDrrYz8b8JLhrqlU5Y2wOtHCNGGhwaQgBbG64FNaw8E/3tZaLSI/MkcgIxqeHmcvI4Es6v9u94TjFXGpoJcmpMbMshhVFUHXw6fWlYRIwVjMde2LsMrmy0j1yjdMmQG6vXy8d+F1fetohaUlOlYnY
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -102,84 +105,88 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Mon, Dec 07, 2026 at 02:43:44PM +0000, Muhammad Usama Anjum wrote:
+> On 20/11/2026 4:48 pm, Catalin Marinas wrote:
+> > On Wed, Nov 18, 2026 at 09:41:41PM +0000, Muhammad Usama Anjum wrote:
+> >> hw_pte_t * makes accidental violations compilation errors in every build.
+> >> Deliberately declaring hw_pte_t on the stack remains possible, but is explicit
+> >> and reviewable. (RFC of this series has info on why we aren't using opaque
+> >> objects.)
+> > 
+> > I'm not sure what the conclusion was on opaque hw_pte_t. IIRC Lorenzo
+> > also proposed a non-opaque type that Ryan agreed to some time ago. IIUC,
+> > if we take that route, we'd need to go again through all type changes in
+> > this series. On arm64, some of the functions proposed like hw_pte_val(),
+> > __pte_from_hw() would need converting again.
+> 
+> I'm forgetting about the exact history. I'd started from the following
+> opaque type: 
+> 
+> // ptep_t: new opaque type that can't be dereferenced.
+> struct __ptep_t;
+> typedef struct __ptep_t *ptep_t;
+> 
+> But people didn't like that this type would hide a pointer inside a
+> non-pointer looking variable. Also some reviewers thought that it'll
+> be too much to convert all usages of APIs and even the pte++ at the
+> same time.
+> 
+> So me and reviewers (including David) had decided that we'll convert
+> the types first to following (in this series):
+> 
+> typedef struct __hw_pte_t { pte_t __pte; } hw_pte_t;
+> 
+> Then we'll make it opaque. We have a better way to make it opaque now [2].
 
+Thanks for the summary.
 
-On 15/12/2026 14:04, David Hildenbrand (Arm) wrote:
-> The deferred split shrinker can race with migration of an unmapped
-> anonymous THP that is about to be freed and trigger an oops.
-> 
-> Migration will skip anon folios with a refcount of 1: when they just
-> got unmapped by their user and are about to get freed.
-> 
-> However, a THP stays on the deferred split queue when it's isolated for
-> migration, unless migration manages to split it. If migration races with
-> concurrent unmap (e.g., MADV_DONTNEED) that would free the folio, migration
-> sees a refcount of 1, and drops the THP without putting it back on the LRU.
-> 
-> If the shrinker grabs the THP at the wrong time, it can end up splitting
-> the THP that is no longer on the LRU:
-> 
->   migrate_pages_batch()         deferred_split_scan()
->     folio_ref_count() == 1
->                                   folio_try_get()
->     list_del(&folio->lru)
->     migrate_folio_done()
->       folio_put() // 2 -> 1
->                                   split_folio()
->                                     folio_ref_freeze() // succeeds
->                                     lru_add_split_folio()
->                                       // oops on poisoned folio->lru
-> 
-> This race was possible before commit fea0f0ed65e8 ("mm/huge_memory: move
-> anon_vma handling into the anon split helper"), but harmless, as we didn't
-> allow splitting unmapped anonymous THPs before that.
-> 
-> Let's fix it by refusing to split folios that are about to get freed,
-> which doesn't make sense in any case.
-> 
-> Fixes: fea0f0ed65e8 ("mm/huge_memory: move anon_vma handling into the anon split helper")
-> Reported-by: Chris Mason <mason@kernel.org>
-> Closes: https://lore.kernel.org/r/20261215141331.35341-1-mason@kernel.org
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> ---
-> Hi,
-> 
-> this is a hotfix for 7.4. I expect Linus to pick this directly.
-> 
-> Zi gave it a quick review (no tag) and Chris gave it a quick test
-> (no tag). I ran some THP selftests without surprises.
-> ---
->  mm/huge_memory.c | 6 ++++++
->  1 file changed, 6 insertions(+)
-> 
-> diff --git a/mm/huge_memory.c b/mm/huge_memory.c
-> index d065b26a94dfa..1f104c351f613 100644
-> --- a/mm/huge_memory.c
-> +++ b/mm/huge_memory.c
-> @@ -4166,6 +4166,12 @@ static int __folio_freeze_split_anon(struct folio *folio,
->  		ret = unmap_folio(folio);
->  		if (ret)
->  			goto out_unlock;
-> +	} else if (do_lru && !folio_test_swapcache(folio)) {
-> +		/*
-> +		 * Splitting an unused folio is pointless, and after isolation
-> +		 * it might not be back on the LRU.
-> +		 */
-> +		return -EBUSY;
->  	}
->  
->  	local_irq_disable();
-> 
+> [2] https://lore.kernel.org/all/2a84fa4f-655d-4c4d-b6ad-b2ee9d37d972@arm.com 
+[...]
+> [2] shows how we'll make the hw_pte_t opaque. It seems straight path after
+> current series.
 
-Acked-by: Usama Arif <usama.arif@linux.dev>
+Even with this approach, one can declare a __hw_pte_storage_t on the
+stack and cast its address to hw_pte_t * and it all compiles fine.
 
-
-> ---
-> base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
-> change-id: 20261215-thp-split-unused-b1cfe3736614
+> > Once we are clear, maybe without a full
+> > patchset, we can go ahead in steps but at the moment it's not clear to
+> > me you won't post another conversion like this soon after.
 > 
-> Best regards,
-> --  
-> David Hildenbrand (Arm) <david@kernel.org>
+> So this seems to be the only disagreement right now. You want that opaque
+> part should become part of the initial series? While we were thinking
+> that we'll convert all levels first and then turn them opaque in another series.
 
+No, I don't need it in the initial series. I'd like to see a bit of a
+plan laid out: which helpers replace ptep++, ptep + nr and ptep[i], and
+what happens to hw_pte_val() and __pte_from_hw() (and their pmd
+equivalents). If the arm64 changes in this series stay mostly the same
+after the switch, I'm fine with going ahead in steps. Some of these
+helpers could even be introduced independently and do some additional
+VM_WARN_ON() checks for overflows (we had bugs in the past).
+
+I'd still like the on-stack pmd_populate() uses fixed first. It's a
+small series and independent of the type conversion.
+
+> > Anyway, that's not my code, so if the mm folk are happy, please go ahead
+> > with the generic series. I may wait enabling it on arm64 until the
+> > opaque pte type discussion is settled.
+> 
+> The arm64 is going to be the first user and then others would follow. Generic
+> side maintainers are happy with the current step by step approach but they
+> want the arch user first. We are in a deadlock right now.
+
+I don't think we are. s390 seems to be going ahead with this and it
+doesn't depend on the arm64 patches.
+
+As I said before, I don't really care about FEAT_D128, I'm not sure
+we'll ever merge it unless it becomes mandatory in Arm CPUs. Where I see
+benefits of this series is contpte (enforcing the accessors so that the
+A/D bits are gathered across the contiguous range) and a potential way
+to prevent using on-stack pte_t/pmd_t copies as page table entries (or
+make it a lot more verbose so that people stop abusing this).
+
+Thanks.
+
+-- 
+Catalin
 
