@@ -1,99 +1,149 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2E008606A31D
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 06:57:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DCBE8606A31F
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 07:01:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PD2wtiKl
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Bd7e20Zb
 Received: by kanga.kvack.org (Postfix)
-	id 05BB06B00EF; Wed, 16 Dec 2026 01:57:28 -0500 (EST)
+	id 072726B05B1; Wed, 16 Dec 2026 02:01:28 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id F0E596B05B1; Wed, 16 Dec 2026 01:57:27 -0500 (EST)
+	id 023016B05B2; Wed, 16 Dec 2026 02:01:27 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id DD5F26B05B2; Wed, 16 Dec 2026 01:57:27 -0500 (EST)
+	id E54306B05B3; Wed, 16 Dec 2026 02:01:27 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 775856B00EF
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 01:57:27 -0500 (EST)
-Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id F0D46406E8
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 06:57:26 +0000 (UTC)
-X-FDA: 85548940092.04.DFDE308
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf31.hostedemail.com (Postfix) with ESMTP id 546AA20005
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 06:57:24 +0000 (UTC)
-Authentication-Results: imf31.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=PD2wtiKl;
-	spf=pass (imf31.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797404244;
-	b=b03TRYW2IwkWwAd96wTQKB5JP+nX16B39LNAIrCa3g9Ttv6PdZCIyK4prDPXn0Mhy7mzWX
-	USV5VCWlUO21/igXZCuYbwpcQ5xh28gEN6p/KfaZE81jMhH6jwl/2vbBhVEsMabXKVhWak
-	uVZP4Cw3tYk4HDpiZdIGYmVvE0ykTow=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797404244;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id BCA466B05B1
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 02:01:27 -0500 (EST)
+Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id BCA3EA0531
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 07:01:21 +0000 (UTC)
+X-FDA: 85548949962.09.482E7CE
+Received: from mail-yw1-f182.google.com (mail-yw1-f182.google.com [209.85.128.182])
+	by imf06.hostedemail.com (Postfix) with ESMTP id C8AF5180009
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 07:01:19 +0000 (UTC)
+Authentication-Results: imf06.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=Bd7e20Zb;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf06.hostedemail.com: domain of jinjooo0321@gmail.com designates 209.85.128.182 as permitted sender) smtp.mailfrom=jinjooo0321@gmail.com
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1797404479;
+	b=A9Vv0SMIHN7n/ZZj6Hvp5s12L7pNojm7UykB0vT11Om+kio/kb+j4wWDdPq6crw6XuIgXt
+	z0lHtrqCiigXOsVSKR/4ZzMn+jguui6E0fwAm76NitePsb5h6RqNL8TETvJdmDJ3uwbXuz
+	bKZXnZ894vHCWC69l56FhLbff3hNCRg=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1797404479;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=k8olyS9fI609vHzaMd7cs6dfs6E8SsmuNZAkP2y6JlQ=;
-	b=k+s7dTIGMih2A8V6ZCSdo2AUSj/Li2907y3eaBYRfYwOlPO5cNhffIzZf5Hbw2HFrgwOlm
-	+mUPZfqp1Q6lWfwDWLpZcZG7WxEzJDznha5AFXJXvYo4bKpM5XB+C5ZpRuPEX/UlaA9MOu
-	tunOZv42RVODxXFn3HceQT2VBGEYtlc=
-ARC-Authentication-Results: i=1;
-	imf31.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=PD2wtiKl;
-	spf=pass (imf31.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 85E7260F98;
-	Wed, 16 Dec 2026 06:57:23 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 803021F00936;
-	Wed, 16 Dec 2026 06:57:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797404243;
-	bh=k8olyS9fI609vHzaMd7cs6dfs6E8SsmuNZAkP2y6JlQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=PD2wtiKl457bkfQOfZ9aSQaMI/dNYmiBnB9BWBKzqyg3NREjNVQbnYrWnKPTI97qC
-	 5XaaaH2hXDFe2XF4Ttnx6WDprvgRsoHboknUmkyKisaeCerYeqZkve4DwkjAU49/8q
-	 gb4sH7Upnf11ztdDMwQXn5v3jA5oNCeqUxzRuBTZtQVOclSAVLHgqnBHKzAsCMdTM1
-	 k5BMtHYsZJ1ER2jj9nEGuXqvMb3VERt7iB1rVT7php486H0fmepXp9LwcAuDcuGjW6
-	 pN+kzQ90wmp6P9diR8BISAEMVJClcF1BLzpRAifgQRZXIJ5p1Hqnc6DtqEMHurD58c
-	 n69/fgDwgZIig==
-Message-ID: <sashiko-outbox-272348@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] mm/memory: Flush stale TLB entries before
- installing file folios
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Linu Cherian" <linu.cherian@arm.com>, "David Hildenbrand" <david@kernel.org>, "Andrew
- Morton" <akpm@linux-foundation.org>
-Cc: "Catalin Marinas" <catalin.marinas@arm.com>, "Will Deacon" <will@kernel.org>, "Mark
- Rutland" <mark.rutland@arm.com>, "Ryan Roberts" <ryan.roberts@arm.com>, "Kevin
- Brodsky" <kevin.brodsky@arm.com>, "Vlastimil Babka" <vbabka@kernel.org>, "Liam
- R. Howlett" <liam@infradead.org>, "Mike Rapoport" <rppt@kernel.org>, "Michal
- Hocko" <mhocko@suse.com>, "Jose A. Perez de Azpillaga" <azpijr@gmail.com>, "Zi
- Yan" <ziy@nvidia.com>, =?utf-8?b?Q2VuayBZxLFsbWF6?= <cenk@deepfinresearch.com>, linux-mm@kvack.org
-In-Reply-To: <20261215065636.3559103-3-linu.cherian@arm.com>
-References: <20261215065636.3559103-1-linu.cherian@arm.com>
- <20261215065636.3559103-3-linu.cherian@arm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	bh=M7tkCuSPpaJcx0r3dKTM3dIIGc9fRGJqX2eZFGtWHtc=;
+	b=DkbNR+bUMQelC8d5LbjWVm6SwTlEXt0KiCx/o/UqqaOKd7nwS6vyJk9LFexXfx0beIJOc6
+	buvXTHbp6pgoPBzmZ+shxkQGfi5d9s5UgQzLohIoIJZ7ZebyXfFdMsdoI6pao/KuSEgFgN
+	57Ur45pGqDTEzCFZsiiV/LIcnXJQWQM=
+ARC-Authentication-Results: i=2;
+	imf06.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=Bd7e20Zb;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf06.hostedemail.com: domain of jinjooo0321@gmail.com designates 209.85.128.182 as permitted sender) smtp.mailfrom=jinjooo0321@gmail.com
+Received: by mail-yw1-f182.google.com with SMTP id 00721157ae682-8b5e346b658so19065707b3.3
+        for <linux-mm@kvack.org>; Tue, 15 Dec 2026 23:01:19 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797404479; cv=none;
+        d=google.com; s=arc-20260327;
+        b=dwf0JyY1ryufJ8bg7MRgynQubNOztnXCtYR54O1CumhggDTJQS2f/+bTq/6K+46e3H
+         +MvGHwIttZ7aiM0GoS75RyCpJoE7TMPkAFVcPlsw/gzmSU7vY9D+pdh4hQTM2+bEQBsi
+         jAL3Ew/++5Um3w+4zVUmTgNFqiRdzJptmKZDRNr8N5v46whmNOJdA02ZLRLo6/HmxneC
+         Aoasw4cOyPs2fJ7u1Ce8A6sJTWhJP7SzOJ5131m4+/iZ1YdJ5sQQyTe3RU1tVSZNLQ4B
+         BlstaxyaSVFiXMIiCq6RV3TFswHTAfmC4xlfw4lg5/nwQbwe9Bpyb+7w6bNugnTHuoqS
+         P2+g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=M7tkCuSPpaJcx0r3dKTM3dIIGc9fRGJqX2eZFGtWHtc=;
+        fh=9lflLYK9kbogBQIPBaqRtwVfJjWlP6J2JBEyBsWKFew=;
+        b=HFyoaH/n3ZmhM/ZoLrH3pyrXo74OghkiY79ySkxSNFOLbr0xwuA0ZcrGmjpravhQ7u
+         oxDjLTnCl16+P53oSGF+ab5rEDvvra6uEKIIp5Cv2sZrp0nn4cV/7makPKq5sIyMFq8W
+         34+B3Gj7MOhRCm/QKuKxmmqhznFQAM2/HbuuLQHIYjTlX1E9soeJM0BZkyH9dOia223D
+         dlbnTz724vnFnmDU9VkziYKIijZtOh9KYCHmYU9sTuNF6FbH5xhSTMQpGc4Te2/he3sw
+         7tKEhdpz8rt5xPzD8XE2i7ZIiugkP5riMUrG1bpOf+ZjfjHdQz+WhfBZS87mjpVw3Zt2
+         VJJg==;
+        darn=kvack.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797404479; x=1798009279; darn=kvack.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=M7tkCuSPpaJcx0r3dKTM3dIIGc9fRGJqX2eZFGtWHtc=;
+        b=Bd7e20ZbfII0ED/1aJF2wRriij8Qu/hjVX6pyQjIWaVI7y5oE3UtGjHG+dcL+fd4pV
+         oXLyy29sOYyYrxHQI/6pq+1j1I9a7+THDw8+61TBcvl1YjsG5NFm7Cd0NQ5NFifTd7wI
+         OjWYNP8J9C9ASlAlXmXIDsgXUOHMEWlzH7OGRu43fhx6TF90JWX/370BfIqDunZHvwUn
+         L7bMu3WcCBGBSZ5v1EtFqLRz/6Ah0eLh7W8/PtCYKYmiAWBwTIokzsHeKtPK2I40+eWB
+         h4+rvu2ggQ9b+H6tVCVGfVaFLmfgNMcwUfxrv0jn+0Ocwyua8zbsWHOo+Qc3xPDN1tyk
+         LJBw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797404479; x=1798009279;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=M7tkCuSPpaJcx0r3dKTM3dIIGc9fRGJqX2eZFGtWHtc=;
+        b=WvTNNBCY0XrFlYnbOcyp8eL+HhimzRJq0ZRNC/7/OldEP8W4ciKRJQWvEbol00akrb
+         C4ZozWx4B8Swp8FnOcteWzeXmLg0A8OOkDynBV9bOYsBc6RSJA0r2jHiPRV/d5S+m8S+
+         mE1Hk1SgmguHtWKv2ko93Xhud/rwRaNUr3eJE4gW84eXPZlE1JCSYayi+gbviuDrcBhb
+         l8vHFnRNQkn7NfLeUxQ55bFM5uerZYow7ueuzOtD3qlcBIJETNCnNhZxqad6ZKW0qqfz
+         KFPFxBVU1XqI8qpxZxj327ujscj0d2KdKbJpTNXhbCCpyZaP+9ttWgztl5v43r3qKO0a
+         PuNA==
+X-Forwarded-Encrypted: i=1; AL+hErGJhKzLt7zuD7Cv7LmcFyGLQIhujQ11Ku6SHZ3ZccAOazJvlO9GTJl2x7Zq7js+tyjM4REv9BKJog==@kvack.org
+X-Gm-Message-State: AB4q+uF9Ru85Mn4lGTenI2V5B0xHaaFASzTHBaQMPmLT8hOtNO2SJZLu
+	oAkL5D5BjH78VgFK4HzqV7TsywduqJDLK7h/FEjEJjunBL7mFKeUGWntmcVKMfFcaeybglVxGxr
+	/6BKLENdpEaKrkpksjjyd5tMeimK+nlQ=
+X-Gm-Gg: AZFdTZfBTBIl+miDbq5sBCPKb3KqxQ+koyzLoS/V+RO5bNvp6vpTwm9j74QeNVwygLB
+	PfPU19wqeSllyIDCBA1DVwYgmNz1oejLuEINRyBdA8Vizc/3a7UfzGB1x349bYlx7YQeV+Ft3a8
+	XAljnqyguestXfQKGk0jo8ec08FeKIwS35EDe4sKW8ONEg9wBoXubtTaLxfXQ/T1tFb26NyefrP
+	v0qQvstWa2qWb6kj4dZAS+Qg98EV28YdeX0k6uWzW0otVQA8H5FIcDWmzdQtdI8htrMcvApe4mp
+	KRcq0vKXgvwbgFesbFi1Hl3K/TAVPxEOCavnckrWedb6AyFKVvgVdacbo+iDlrMdiD/D/iTO4xF
+	nyd7BIk1q0A9UtiTi2bVxE+SZ6oryfvq56SbdXuoRprqItQhOkE1O1D4=
+X-Received: by 2002:a53:d016:0:b0:677:d023:49e3 with SMTP id
+ 956f58d0204a3-680a44ab6e1mr592279d50.65.1797404478739; Tue, 15 Dec 2026
+ 23:01:18 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 06:57:22 +0000
+References: <9huzfqwent4i.fsf@tarunix.c.googlers.com> <66478b7e-d265-4842-b20e-76985341fb56@kernel.org>
+In-Reply-To: <66478b7e-d265-4842-b20e-76985341fb56@kernel.org>
+From: Jin Jo <jinjooo0321@gmail.com>
+Date: Wed, 16 Dec 2026 16:01:06 +0900
+X-Gm-Features: Aa3M54p72rackUrJA2ms5pSB90KEEftgUNCK89t8nG2UmqPuu9COKCC6b-bsAr8
+Message-ID: <CAJBmuSizR_UREyFTY-rcRpA0D2Wj7LaCXZTJD3hmdcCJkGjP3Q@mail.gmail.com>
+Subject: Re: [RFC] OOM on unmovable kernel allocations with large free CMA (no
+ non-CMA -> CMA migration)
+To: david@kernel.org
+Cc: tarunsahu@google.com, linux-mm@kvack.org, 
+	Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+	Pasha Tatashin <pasha.tatashin@soleen.com>, Mike Rapoport <rppt@kernel.org>, 
+	Pratyush Yadav <pratyush@kernel.org>, dmatlack@google.com, 
+	Chris Down <chris@chrisdown.name>, linux-kernel@vger.kernel.org, 
+	Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
+	Suren Baghdasaryan <surenb@google.com>, Brendan Jackman <brendan.jackman@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, David Rientjes <rientjes@google.com>, 
+	Barry Song <baohua@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, Kairui Song <kasong@tencent.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Wei Xu <weixugc@google.com>, 
+	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
+	Baoquan He <baoquan.he@linux.dev>, kexec@lists.infradead.org
+Content-Type: text/plain; charset="UTF-8"
+X-Rspamd-Queue-Id: C8AF5180009
+X-Stat-Signature: fewist76xrzgjb3ma99aj77dmrsdjefp
 X-Rspam-User:
-X-Rspamd-Queue-Id: 546AA20005
-X-Rspamd-Server: rspam03
-X-Stat-Signature: k5yfeus4fcigkxpo75coejeeqgt8asx3
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797404244-136805
-X-HE-Meta: U2FsdGVkX1/iRL+HupHTXREpAo4dKORVZoD4VTUMcQFyNPxaZz9+9gq3sA6feaui7/X3H5/6NXonjw9sVkxp2cdwNjPBv+xFtyG846TPe/Eh5iSnnlsuc3b1MBNj5NMtNwxWi8lzch88H2hrcQGZJIpHqVblofUP6LSnnws0vBLaExxvUiwO/XyCwYBkeWbUa+bRdHA7XNj5EouvTIgIxcjJXHGgnlhjQ9VnT4vuZwIf/NmwihJwccg4kA8y3p+hHUNtOgaJwQ1r+ZlUE+rAPeGWa1o6NysnspFDB+EHUS9+n30h3Wo3dbDlkg/L7VFVLGLOcsxyl6OoiBHLBqXc+VmATKH2QL7HCIduyXXC0BrnjpeYFE7x/qGG0FB6tpWaXbIDLu6tT8Y+zEUbthxrN3l1wk8i5ASJ5LR+NEYWMz/eaOGUiPIqbFmnEOKuFglILgrGEN+fkjsaUSvrJtRTuAPnkoDGBhxrRJAO6FaBoZgPx/R8a/bUhn/KU2mB6QWSMR+dqjKyU1d8jzcjTwV3mWTo/Ea0RTk8+GsrGnI9/6bg8BvuDVBLFzATZmaZ0FHEqEjKUWtP9U0CNmU6rguChgd8YE6hF81CK8v/E1oQY36JM8P02E2ig4UdL3ejZ5unrHTxrCRhZW8pOtYVfbqh9oJfu/83liyokpq/8B8eoG+o9OO+TQe1D4X55qr8yZUy1C7VlsSQEPTqUO9X+AupWq0PuqHue+qKIsBW+YmySSZcnsFhgvWG3SJ5MjbpE+n3mAEmYoSSRUuCbyk+iwXVibqEyDWoXhNiURFRA+QjPG8bIackW6Gc5y/7S3hdFzU3MqnDKOyDwJMkrwPvL9HtD8DeeiJYj7/S6sarArq194eVa6UbKaJN2hgY9JINS0ciKkX3Kb767qUtbNn9ULQGT929mnVdpHk+Ih1DPMgOWfsNFf9vv8oVZN93pQCFUvi7K7iCK029olW6bC6EAXU
- edNr4Mqd
- xuW9FuQt7yczzwyOOnefs8rcEbZBAgnJypj68L5vLZJK+83MAvTqWOx6fzCvUAuH46bF7Yd5MKr4NEuakeGSdhWQaShDO3eHGv/3A7kdY/NJXe/SJbl1DyV8MBryUmmQgr+TxKb81JiJ5vcRvvk5/c+oL44IB++7T0r9k3M0BNesOkuoGRpZBKRoo6kbidudl9vTwNczbFnyYt58Prtk73fIjMkT3rIE8GfYywA0RUPr8Q+v+4q+7JyPX6xZpmScsqox4vqyZkOb9VzMsDu/ew8nPM5TKbszMCqUmIhtcSpBEamxvjg+9f+ojHWLKQ3WFJcgno3QFk42jmNhcI1UCGWz/4FnZLLYCvE2e2LmBZTsl3t1EiF3ng5BfH/wbCI+gBTFHWd2aIGgigEJLwKLc8JjUVgkEjpq6xTFuXuIprBfvN6YxB5m2XPeTpUy74/u3bRl/5KqLhHrLHRQIm2fv81s0wf3wVOR/FKmvL4BcyPyzHA/fuBanWwpMDD1F/Imdu6QHY4TGy6X0FCh8QJ8gJrJ1UJ3/dBHC7fXIHsOdbEVNpvzN1YFWNZHtwDB6jDXtPwyQSCdUf21PXp2pos+ah8e1nCYQAShvhrI4FGkJASs8W+gJLQ56ZfGSg2UPPH1wURkIUEN9r4i4zOnFqB6aSK+oqIHMzsVjorA1zXM/C28AwfeLrk92V2Y8Q0zGUhKBrMpFFXD8fWjPA6G9pHLIFya48gNK2Ose97kCN8kFJpj1u6b2Z3wSXC1inO9flsvYZrsBxF1DBgPyrvCiT2kMgxeXt3CI2UUvGoIKGbTa/mIl9NPYespMqua9wg==
+X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1797404479-777766
+X-HE-Meta: U2FsdGVkX1/Wq31SKtXPUpUuA8lJvL+Y/N3fcPE4jMeOs4jOwcBVsbNicYQOsPvaYsGp1R1XltjBZV26j7bKevWPplL4ZDkgllYPJcIQviuI6ThjV3H698+21gOAPo8Fd1b/U9V+Yr9a7XKRb+GPTp4y+Xd82jJ9d16TcEE2yCmu9UuYMb0RseiTYbTOzm70lbS8HstvMXVoVduF9/2pO7lIJgW7QAZjItu4wER/dAWDjDubOFAmrAmlJw3h4vmClFkd/iP7TAJbyILiPZDAGcgFTveyoRNwvUwtjIReagH2EA+inh38WTgbL+b2UFSFm3rhdJKUm9bWAbfZaYj9/gX6qcKWz1AcPxMCvc/MB4EPFL5mHdToYBF/CDo3qB+uN9GbC1j88fnSJNC0KhP2bpC86zHGqxfyT/ntU6qV9n6BRyXf4gfh9eK8KwZScxrBlrMUh8c2uAas592FUWtwyTbO5lBJtpquE1j2ZJHXU8o+7HyhRWRjislcq2FWvd/iHpkePx2WL9SHdvhGagkF7gmJGj1oS/VTBbyPNZ7CGEP1UltLvLUMqoagpBw4YvMYZ6a/TAaNpNEhW22UDpLg+iSGyhFPg9Cd+bUBh9eTUiPEDeetMALOFZpfs2VLbMdKzGz2S4yROihLla0+sdvkk2lCeJgLDH/ds1YVDIZPkGtM9v30Wc8fzaqIg+eUp+LXqapn4Be7wh6UZnjW3fnW1fbSex47kyUFVT2re6XvCKvlggVSa6BAT5f22A1c0XAgoFEf2Y6Fo181StJN0Z3rLjZYQHDHxoa75aePiiNC4OTASv0tx64zr7b0L8V3Rw7LopKUwgqDFhwzLInFZ0sYLPj3X9bjpoo7dao/Dq6LJlVN8MnJmiQZd3jo2FMpuac7J82br4BR81fAJXwt3vY4GPJow6w83SaACxps0R5OdoEoRx75mRTc41e+Vuq3PGMTmAiPjQkoAMVv4ts5oLs
+ G2KQpD0C
+ 98FU8edHGPyWNjt8LBamb1NiXEwGK7fkEipnxSKP9cHElh78miOKet9fh45TAIhn/aZrMjM2lk3Gv4/aRoz6m45hVTXJGiAAJNZi4TITsI95ar9U3ccTr9kR5rwRImOSbuVVVXANqtViV5Lb028YjcLiV997qmh68Na5pmvVagtVvbMYwfjTmr4l4z8LV2yxd1gwtudXftf2lAHQQxIChEbFFp2RykmJQvm9UptCEblKxFktZOa6H7RO8wXCXoFLbXSEA8KK7pwDMS0tDPaSM3HRZ+XJNXu+ayMYggkUO0cTu2M2ZgX/wvxOrcazB1UENUlcbPI7fg6kHPzgR7gPcg6VgrTA9lbubzZIu39oHN48HuQOi7x7W2oVDBLmkLRd1OpDwObROB2hJ5PDy4vx7ks49l3DoNCUCGNyN0DBPy6lt+OXVXKzhuSkmXL3409x16v9QgN0wVysvPthzOynebN9mwK9/KhT4v8WKKjso3cruo8jSsDPosibA9suXxIsGw2HkfHgt3W1Gmdsb2524FujnpTJP+c/YE9gJqdwzG9MVxG9cDfVrC11Qc2OvtMFFrnWDEjefrak2Dim7jM87a9l4nsDUZtxEQzNTzVRah2IpomofGvcicqIJtuMuZfE2494UbnHQAd5VebZlzWjTPd0mtUeRt5Y+ea54lOaaT1su4NXRfGS/KnaMKAO/k3hSjuWt
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -102,96 +152,66 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] mm: unbatched flush_tlb_range() loop in filemap_map_pages()
-  under PTL
-- [Medium] mm: flush_tlb_range() full-mm escalation and lazy-TLB IPIs on
-  file faults
-- [Low] mm: set_pte_range() duplicates flush check and skips single-page
-  helper
---
+Hi David,
 
-commit cb01168b7d54fda45b3edacde37c7f2ae1626b87
-Author: Linu Cherian <linu.cherian@arm.com>
 
-mm/memory: Flush stale TLB entries before installing file folios
+> BTW, is that also a problem with ZONE_MOVABLE or are we already migrating
+> movable memory from ZONE_NORMAL etc to ZONE_MOVABLE when we are tight on
+> unmovable memory?
+>
+> Or is this really only a CMA problem?
 
-This commit adds pending TLB flush checks to do_set_pmd() and the non-CoW
-branch of set_pte_range() so stale TLB entries are flushed before
-installing file-backed folios.
+This does not appear to be specific to CMA.
 
-> diff --git a/mm/memory.c b/mm/memory.c
-> index b0d5040e9d224..2e7e0ed7e87ec 100644
-> --- a/mm/memory.c
-> +++ b/mm/memory.c
-> @@ -5808,6 +5808,13 @@ vm_fault_t do_set_pmd(struct vm_fault *vmf, struct=
- folio *folio, struct page *pa
->  	if (arch_needs_pgtable_deposit())
->  		deposit_prealloc_pte(vmf);
-> =20
-> +	/*
-> +	 * Concurrent zapping might have dropped the PTL but not flushed
-> +	 * the TLB yet. Flush before installing a new folio.
-> +	 */
-> +	if (mm_tlb_flush_pending(vma->vm_mm))
-> +		flush_tlb_range(vma, haddr, haddr + PMD_SIZE);
-> +
->  	set_pmd_at(vma->vm_mm, haddr, vmf->pmd, entry);
-> =20
->  	update_mmu_cache_pmd(vma, haddr, vmf->pmd);
+A similar issue was reproduced on an unmodified v7.4-rc7
+kernel with CMA disabled (x86-64 QEMU, 3 GiB RAM, one NUMA
+node, movablecore=1G, no swap and THP disabled).
 
-[Severity: Medium]
-Will calling flush_tlb_range() over PMD_SIZE escalate to full-mm TLB
-flushes and wake lazy-TLB CPUs while holding pmd_lock?
+After anonymous allocations fell back to ZONE_NORMAL, the
+initial allocations in ZONE_MOVABLE were released. Memory
+pressure was then induced through page table allocations.
 
-On x86, flush_tlb_range() uses PAGE_SHIFT stride and freed_tables =3D true,
-so do_set_pmd() (512 pages) and large-folio set_pte_range() calls (nr > 33)
-exceed tlb_single_page_flush_ceiling (33).  That escalates to TLB_FLUSH_ALL
-and bypasses should_flush_tlb(), sending IPIs to idle and lazy-TLB CPUs.
+All three runs hit OOM during an order-0 page table allocation.
+The last complete samples before OOM showed:
 
-On arm64 without FEAT_TLBIRANGE, PAGE_SIZE stride over PMD_SIZE also hits
-the MAX_DVM_OPS limit and falls back to a full-ASID flush_tlb_mm().  This
-triggers on file THP or large-folio faults whenever any concurrent
-tlb_gather_mmu() is open in the same mm.
+ - ZONE_NORMAL free:               2-3 MiB
+ - ZONE_MOVABLE free:          953-966 MiB
+ - Tracked anon in ZONE_NORMAL:  ~500 MiB
 
-> @@ -5871,6 +5878,8 @@ void set_pte_range(struct vm_fault *vmf, struct fol=
-io *folio,
->  		folio_add_new_anon_rmap(folio, vma, addr, RMAP_EXCLUSIVE);
->  		folio_add_lru_vma(folio, vma);
->  	} else {
-> +		if (mm_tlb_flush_pending(vma->vm_mm))
-> +			flush_tlb_range(vma, addr, addr + PAGE_SIZE * nr);
->  		folio_add_file_rmap_ptes(folio, page, nr, vma);
->  	}
->  	set_ptes(vma->vm_mm, addr, vmf->pte, entry, nr);
+No migration of the tracked anonymous pages to ZONE_MOVABLE
+was observed via /proc/self/pagemap.
 
-[Severity: Medium]
-Can calling flush_tlb_range() inside set_pte_range() trigger repeated
-unbatched TLB shootdowns under the PTE spinlock during fault-around?
+Georgi recently proposed an RFC [1] addressing a similar zone
+imbalance after memory hotplug. The above reproduces a similar
+imbalance without memory hotplug.
 
-filemap_map_pages() holds rcu_read_lock() and vmf->ptl across the entire
-fault-around window, calling set_pte_range() for every uptodate folio via
-filemap_map_order0_folio() or filemap_map_folio_range().
+[1] https://lore.kernel.org/linux-mm/20261215113757.1239042-1-georgi.djakov@oss.qualcomm.com/
 
-Because flush_tlb_range() does not clear mm->tlb_flush_pending, a single
-file read fault can issue up to fault_around_pages (16 by default, up to
-512) back-to-back synchronous TLB shootdowns under one PTL hold whenever
-any concurrent unmap or zap is active in the mm.
+Thanks,
+Jin Jo
 
-Coalescing one flush for the fault-around range, or skipping fault-around
-when mm_tlb_flush_pending() is set, would avoid this amplification.
 
-[Severity: Low]
-Should set_pte_range() hoist the mm_tlb_flush_pending() check before the
-if/else and use flush_tlb_page_any_level() when nr =3D=3D 1?
 
-Commit "mm/memory: Use a level-agnostic TLB flush for arm64 CoW faults"
-added flush_tlb_page_any_level() so non-arm64 architectures keep using
-flush_tlb_page() for single pages.  Using flush_tlb_range() in the else
-branch duplicates the check and forces lazy-TLB IPIs on x86 for nr =3D=3D 1.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215065636.3559=
-103-1-linu.cherian@arm.com?part=3D2
+On Mon, 07 Dec 2026 10:36:42 +0100, "David Hildenbrand (Arm)"
+<david@kernel.org> wrote:
+> On 12/3/26 18:58, tarunsahu@google.com wrote:
+> >
+> > Hi all,
+>
+> Hi,
+>
+> >
+> > I would like to start a discussion on whether migration of movable
+> > memory to CMA area support is useful for others or not.
+>
+> BTW, is that also a problem with ZONE_MOVABLE or are we already migrating
+> movable memory from ZONE_NORMAL etc to ZONE_MOVABLE when we are tight on
+> unmovable memory?
+>
+> Or is this really only a CMA problem?
+>
+> --
+> Cheers,
+>
+> David
 
