@@ -1,134 +1,177 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 37A7B606A31D
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 02:52:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 49005606A321
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 03:10:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dlXgGxKL
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=hIbS7TjK
 Received: by kanga.kvack.org (Postfix)
-	id 10ADC6B05B1; Tue, 15 Dec 2026 21:52:43 -0500 (EST)
+	id 222076B00EF; Tue, 15 Dec 2026 22:10:04 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 0BC556B05B2; Tue, 15 Dec 2026 21:52:43 -0500 (EST)
+	id 1CC306B05B1; Tue, 15 Dec 2026 22:10:04 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id EC7466B05B3; Tue, 15 Dec 2026 21:52:42 -0500 (EST)
+	id 094836B05B2; Tue, 15 Dec 2026 22:10:04 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id BFD406B05B1
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 21:52:42 -0500 (EST)
-Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 0DDB6160E5C
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 02:52:42 +0000 (UTC)
-X-FDA: 85548323364.29.EC17674
-Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
-	by imf11.hostedemail.com (Postfix) with ESMTP id 3140240009
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 02:52:40 +0000 (UTC)
-Authentication-Results: imf11.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=dlXgGxKL;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf11.hostedemail.com: domain of lianux.mm@gmail.com designates 209.85.214.177 as permitted sender) smtp.mailfrom=lianux.mm@gmail.com
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797389560;
-	b=qFRNip4uDayvrEoZgkEhqDNMpAIV28rO2f0C1wa3Lc+6K7U2GvvD6FYnL52vBLbMuUOnq7
-	gSx/3pXCqB+PUHWgQpDmgDVOaY0BE0Aya/QI0/kZc/PGk/kgxm7r31kWjRnrxt5HypIAJ0
-	8ltlwndVNOkD2dvSdj/QupPitg7FS2Y=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797389560;
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 76ECE6B00EF
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 22:10:03 -0500 (EST)
+Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id E3EED40851
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 03:10:02 +0000 (UTC)
+X-FDA: 85548367044.09.14CC680
+Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010021.outbound.protection.outlook.com [52.101.201.21])
+	by imf28.hostedemail.com (Postfix) with ESMTP id E8639C000B
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 03:09:59 +0000 (UTC)
+Authentication-Results: imf28.hostedemail.com;
+	dkim=pass header.d=nvidia.com header.s=selector2 header.b=hIbS7TjK;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1");
+	dmarc=pass (policy=reject) header.from=nvidia.com;
+	spf=pass (imf28.hostedemail.com: domain of balbirs@nvidia.com designates 52.101.201.21 as permitted sender) smtp.mailfrom=balbirs@nvidia.com
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1797390600;
+	b=yAAC8LveTrkIda3A4438e7Ib0IzCp03l7fxV6RFO81vwqZk7Hqqp5RdxZF5mM5WNIDzI8q
+	2siI6WDTHb4bL1zmQtkGKXNGECrz8FVyXCG7BgzqQTfnOZe/lwsh5rC9HTxSKQzAQnOt7V
+	qnndxyHBQX/Njr1EnunitZ3VoH1N3po=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1797390600;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=RbXLRl54FGT2KDcsggAUXGpW0dJw8Y5/JwYtBdGZK5Y=;
-	b=JP2Bc9L0YF/O9ColIoUfrPSHzmG5G+2VRiSimLTeRxtwOGDmwF9HCvHaoQWO6zeDvYnkt8
-	UCTf67YabUzbJ9dov+DMVvK6N4t7b34dfcYwVa8igU7U4+k2VCSt35jScZQB5ecVCrLgwi
-	byN2d30Gnf32JJF1OBhXkUsI13WbAa4=
-ARC-Authentication-Results: i=1;
-	imf11.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=dlXgGxKL;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf11.hostedemail.com: domain of lianux.mm@gmail.com designates 209.85.214.177 as permitted sender) smtp.mailfrom=lianux.mm@gmail.com
-Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f045b921caso9040745ad.3
-        for <linux-mm@kvack.org>; Tue, 15 Dec 2026 18:52:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797389559; x=1797994359; darn=kvack.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=RbXLRl54FGT2KDcsggAUXGpW0dJw8Y5/JwYtBdGZK5Y=;
-        b=dlXgGxKLyZbE/ZbDh5ABx2bHnJseboHQjQEn7BQR3GVCZnxzzSfnXMMi5X1mVkGz2S
-         tV9m5gmB1b8gisBcNRDPTUR4+gc+s7MartL5WKkA8opn0sK4+EiYqdEdZX3D+nZybnZA
-         dxS3MD/BPgBFTkUaekWWt75leDXfnH+6rUqtFt8rgaUVXKIoxHXPtf7QgkerxviKrVvE
-         mb2pvbt5Ina/RUAzhYPLRvOuQLIeDh6KdEeHCg88uMg4RlhZEHYsuH31zl3rTRYJt1SA
-         h2WSj6xjyIeLfcWyIFVJ7pzy86N53x5E9T530gimPDCtEZlH6pb0gil8h3f/yt1nxoKz
-         ERQg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797389559; x=1797994359;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=RbXLRl54FGT2KDcsggAUXGpW0dJw8Y5/JwYtBdGZK5Y=;
-        b=VoCau4KIqJVs0A/HlJ3TDJU911riKGxX2QMS3LEjanDdlR+4NDXav8Bf+VmWmRJM4V
-         D6QdBipvXkQ1QaFnf+ya0QFCAZTKm+eWKr+7NGvZsA4m4Hd+KknBCGBumg2y6WXmmLSk
-         B7urTDeUUA4TQtH8zZX/YVxHLYQWv+ucNWQZf97ReKW23pKuMnO08wnHdSKOPP88qPu4
-         rFdOTmQrNzwBRIoKsNv/Uauv+QHpoyiIveGlkI+F3G+RcyGF5r5mi0eDh5DEMvopmDOw
-         +pVb4cyX0+4YdRaE18vf9mDh33g9SaGentTRQt++r7DztfFy/joxkNazqmbv1ZpNLkUR
-         BxdQ==
-X-Forwarded-Encrypted: i=1; AL+hErF1sE8fAc6mnFQZUOprw3WOMBaDb0JAUFg794Xc1J+n4Tz0E1Qq3jGmtu9ppJcwDS5s1Xt91pLnzg==@kvack.org
-X-Gm-Message-State: AB4q+uGCxzc70pf+xPukzmryWFyf+kI+YQ2/VHPF/6IgT9lEbBqYTeX2
-	YLTgju3XR6WpFD2tto2G/ibB3DFQaLUs2KjO0cdjvDWG4WkbtYWZprO/
-X-Gm-Gg: AZFdTZfH4VaPPESZAXf3Q9PKK3Hb6DFGDuAhslSlqbTKbjiAsCAxyoEY444t1yrw4Qp
-	hkih442AXJs1MYh/gPSJN5pyrSEVcmXQWSdVjlocWml0KOFMwHrEPvJPEkDGWSLEC21W4rfHHxf
-	O75Lfae+QFAsm7/hR9bnkSS4fkqAmg10STRLW1vpYKTn/kpMUNx38syzcQ5uVY3kolaBynq/C7g
-	c53Vt5oQMJJr2g7b5/YVMNpU1t02+Ywg7rCBX8lxUK5SblDFT9God1vOVjFoftYDcrrM/nU6Xtu
-	6cI2d4ppOis7axdH0tIm+amn/UgRW/xEf21K+Yl+X4iz+1w15ghCg2luZH5KGfQk547rBGWx+SG
-	yfCfAzX1Q4RRR2/+FzmqP9mzY15hU4Ft7rXPrA/kCN/Z0qtp6NdunRoM52/ydygaz3mVGgFBWol
-	0u9sFWbazzGJm5ZN5a0au4T4ZFD6OKtRwtWCLQlxeh6D8+PPds4tGM7sGo70W9oemRdEbwLiVl9
-	iPyKXqBfVf8UPY7vp5vO22voEBlcjrJmp+F08b8clKs862lXlwYZpHrUyH/LKfTjnDP0cfYH9Gp
-	+WB4e8ZnapP0kxcirR3J0fM92plb1JpV9etUQexWWetmw7Qn6r6IqyD2N+6GvyimZPZhzZGuwCC
-	vZCjPkI2Iyn7FOei5loQPDv0wxB8=
-X-Received: by 2002:a17:903:2ce:b0:2e9:3ec9:5ad7 with SMTP id d9443c01a7336-2f5212cc52dmr8911285ad.39.1797389558700;
-        Tue, 15 Dec 2026 18:52:38 -0800 (PST)
-Received: from HFGF46V04Q.bytedance.net ([203.208.189.9])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a56d02sm31357045ad.32.2026.12.15.18.52.32
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 15 Dec 2026 18:52:38 -0800 (PST)
-From: Lian Wang <lianux.mm@gmail.com>
-To: Yosry Ahmed <yosry@kernel.org>
-Cc: Nhat Pham <nphamcs@gmail.com>,
-	"Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>,
-	hannes@cmpxchg.org,
-	chengming.zhou@linux.dev,
-	akpm@linux-foundation.org,
-	linux-mm@kvack.org,
-	herbert@gondor.apana.org.au,
-	davem@davemloft.net,
-	linux-crypto@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	rientjes@google.com,
-	willy@infradead.org,
-	senozhatsky@chromium.org
-Subject: Re: [PATCH v4 0/8] Batched zswap_store() framework with compression batching
-Date: Wed, 16 Dec 2026 10:51:33 +0800
-Message-ID: <20261216025221.14837-1-lianux.mm@gmail.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <CAO9r8zPz8oWBusGcEoKLNRDjYYxUV3RetrxgFXWtaTp1__i94w@mail.gmail.com>
-References: <20261120041906.5785-1-kanchanapsridhar2026@gmail.com> <CAKEwX=MLrDn55wmVKKba5=PcU+qFpkEbMmN2SjGTfTBiFKX8cw@mail.gmail.com> <awXr6iHBR54wBB05@google.com> <179732683649.64448.17440753114125554794@gmail.com> <CAO9r8zPz8oWBusGcEoKLNRDjYYxUV3RetrxgFXWtaTp1__i94w@mail.gmail.com>
+	bh=aW6l9xmTRS8gUpSjMEhTMmb7aycAWlogQOQIXy9XBAg=;
+	b=LE3f84lJj45fblBiIUzFTpWxoZk14iowu3ifvTyE+PxJV2xuWIRHjz+OpXUzGhMeFkmeOE
+	/u/4DLQh5Wx9vPx1LKXqo1rjbRS7s/JLl1i0ZTBFjqRCuFbHMyaI78Kver7uDiUsPNehSe
+	5ZqQ7iF1564kO17CDy+32klXy/roDKc=
+ARC-Authentication-Results: i=2;
+	imf28.hostedemail.com;
+	dkim=pass header.d=nvidia.com header.s=selector2 header.b=hIbS7TjK;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1");
+	dmarc=pass (policy=reject) header.from=nvidia.com;
+	spf=pass (imf28.hostedemail.com: domain of balbirs@nvidia.com designates 52.101.201.21 as permitted sender) smtp.mailfrom=balbirs@nvidia.com
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=axJ4u2LqosAJiL3p41HKckEYi06JbWr9SyCepW28cnsimMHOF3CqJ0uCGXEtN5rTpa4mtUsbvD5UnudC/Unr+OlfrmHOFt++jsqgdFxd5jDsp7z+Z9z5KLGnV3du3YU8/ZEg9fU1HgXw9se6qcNW4incLRchBzK2rxR2EPFkpo6kH5PvF6T7+40Q3p5ABmoj94voA8BizSy2Ph44lSNBIcg4zmmXNyadMTNW55x4/okKRugN4S09Z6hGcDuRd4GgSPQrfupFG3X/lBE9TG5N1etiszAiS002XC1yY2kNTFqcRRtxTrbTlVJahasXQwK7j699UKdOga60gw9awInqMw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=aW6l9xmTRS8gUpSjMEhTMmb7aycAWlogQOQIXy9XBAg=;
+ b=qm6B0LjAN3XGmqmuHyykNUNQmjCHFycU/wAt0UE0WEkkvAWTmHlAkFou0HFtrepNweYNFIVza4O4ETg0zs9iPBmaRTEl3iFKkx4HJ5hYoKwjS856IPI1EQUF3raIIh9pyotFQa4lmYhasiLv/WQgnLRcskWQx3htGUtBoS03yL2TeaYb0tnMX9MmeFshjvU5cOKJ9sZx2xfrri1yTgD9OzqeMQ3+EHnvgc3ASuDvb64rseEvIlZPRtso52N3tBXAeG24sogmLvSJ50emcWF++P15ltRXuCrpCKhstB6vgyYyFKInorisHonJY1nkF6HsEQHJlsAzE40L8GdrDaF7gw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=aW6l9xmTRS8gUpSjMEhTMmb7aycAWlogQOQIXy9XBAg=;
+ b=hIbS7TjKxZV/CariozwfDbr7zgCoWCMgvmkBVTsww55f5CaV7dzDoJmqLihH8R3RJrAv1FHdD99YQDSuRp1WvM4bMKbZ8fIqrdd2H5JkdfxjcvxywvJUFT8C5IbvZ55qB257+9QHJ57EuzRUZ4DXvBDQvHqqttSq3jh02Ydzo2pmhCBfMWygstTDrTIbIGA0S3ORkFeMZUT5UP+l5OYPuc37WPzhSgNlN0f4oXyZFFaMvopgUz3TFQwi6HVqDR9V9qgCUiTjgtxnOFU4BGfvph1Z2xh4LmQ+mb43dotccGRUiys9KOqIfZTCjUyI1TpbLT10adUxBzYSEtHtSAvEOA==
+Received: from CH3PR12MB9730.namprd12.prod.outlook.com (2603:10b6:610:253::9)
+ by MN0PR12MB5860.namprd12.prod.outlook.com (2603:10b6:208:37b::6) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Wed, 16 Dec
+ 2026 03:09:53 +0000
+Received: from CH3PR12MB9730.namprd12.prod.outlook.com
+ ([fe80::843d:c1f0:b2ed:4128]) by CH3PR12MB9730.namprd12.prod.outlook.com
+ ([fe80::843d:c1f0:b2ed:4128%3]) with mapi id 15.21.0688.015; Wed, 16 Dec 2026
+ 03:09:53 +0000
+Message-ID: <d23840ab-2eae-44fa-bcad-d4a27032c719@nvidia.com>
+Date: Wed, 16 Dec 2026 14:09:41 +1100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH v2 1/3] taskstats: add TGID lifetime task counter,
+ version 18
+To: Bradley Morgan <bradley.morgan@linux.dev>,
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+ linux-kselftest@vger.kernel.org, Balbir Singh <bsingharora@gmail.com>,
+ Oleg Nesterov <oleg@redhat.com>, Yiyang Chen <cyyzero16@gmail.com>,
+ "Dr . Thomas Orgis" <thomas.orgis@uni-hamburg.de>,
+ Shuah Khan <shuah@kernel.org>
+References: <20261215112109.2101048-1-bradley.morgan@linux.dev>
+ <20261215112109.2101048-2-bradley.morgan@linux.dev>
+Content-Language: en-US
+From: Balbir Singh <balbirs@nvidia.com>
+In-Reply-To: <20261215112109.2101048-2-bradley.morgan@linux.dev>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: MEVP282CA0043.AUSP282.PROD.OUTLOOK.COM
+ (2603:10c6:220:206::7) To CH3PR12MB9730.namprd12.prod.outlook.com
+ (2603:10b6:610:253::9)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 3140240009
-X-Stat-Signature: kdatq31yjmayjkgfijmu55kf6w1dfuao
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH3PR12MB9730:EE_|MN0PR12MB5860:EE_
+X-MS-Office365-Filtering-Correlation-Id: 987a04c9-e1be-4eef-8312-08df5b220e39
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|7416014|56012099006|11063799006|5023799004|4143699003|6133799003|22082099003|18002099003|261028144727099003|261026140227099003|261022075727099003|261026121527099003|261021121427099003|261021123027099003|261102123227099003|261009223027099003|261022105027099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	7NYWwNxmc1V7/M1V9dnLY+6Zm+cVUSU6Uat59zV0Ewuiq7PeMZSWhKvGMWuEx76rH3kwxkQqjMmCZXHPuD9ENVLWSdReq4FiiXePpBqDqOnlofZVjlcSgJp3tuZ/rp3Mb8JvBLkg9B/mobRzaVKGgApEzJLMhPs6R6YIRFSOO3ot8O418fq+LiDA7v+VQd4H4onlIVzjRG0M92q4OvOQuvojQ7mSyOV2nTm674hatLxbWaXVhjHBp9PAVq7IESwMXD2QeC54r3s3azOVhhTsudXXe368r83ktDNIwObdCzlCFQ6w5ZMYFfbIusSxTlRvVtZwetmISbvwt27w9c5XxJWqkzXeadfhQgBPbhI7P3d+alGVLmjNMy8Jc6/Lv1EO6cdsHByrE32b0qma0I7XwPP2oPK5tUDGwWRIOfJnNMl1pOUohWtz+nMq1PICmq4rB3pjALq1sdjp2aVR6OScSHPynVN9MhC2jREl9SvATYheqTW3Fja677pANdtZtoOpvpdCTwYdU7Ulp0LeDHJ18vpyolF5E0lpkdFRc0lRea2+qOmm3aLiSbE82mej9t1xWABNDQQdJHa4UlPKK+DoAHwygVENMBrTHu86wRiYZMTcBPKunBrmPY0BXpsOgL/Lm1m/lf9Pgvsqq+mhEqk9L9OjIkvxkStIFnVCjwqTcEI=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH3PR12MB9730.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(7416014)(56012099006)(11063799006)(5023799004)(4143699003)(6133799003)(22082099003)(18002099003)(261028144727099003)(261026140227099003)(261022075727099003)(261026121527099003)(261021121427099003)(261021123027099003)(261102123227099003)(261009223027099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?QUxhOXBEL3dXNStTYVAvYWkvVEJPTElNY1RDUXpIQXBQSWg3bkdCSURLSDA2?=
+ =?utf-8?B?ZERDeXJ6T1NiS0xMYnlWd3JQak5UaVFtbjFydHgxc1BnUlhEdTA4SzJxQmps?=
+ =?utf-8?B?ZTVCOXNQWXcvTno0N0xvTVpuZGhaT1FaNjg5RDZxbUNVOXh6QjFDcHFlTHZC?=
+ =?utf-8?B?YjIzSlJiczU5bE81c09QaWpzdUxkK045YmlRTFF3dUYzcVJsQUkraTQxNzBQ?=
+ =?utf-8?B?SDRwVzhBb2pILzdENE9jcE53RzhNYkgwK2RGekRJTHRTaEY2aU5XYnVlZDAy?=
+ =?utf-8?B?NlpPN2lycDlGTytVZ2kzZGswNWNFSFk2UHdvY0MwYVgxNzN4bkpuOVhCUThY?=
+ =?utf-8?B?Q3RUSnpMNWRkenFpY2xDZEdOemd2bW96K203RkxlcEk0bUlYQVdYb3lRZDFv?=
+ =?utf-8?B?UEdGMk0zUzkyRHU3YlkxKzVpQ1VsdG9HYmw1TWx3RXpjTlI2SkJUemJOZ0FE?=
+ =?utf-8?B?dGo5eS9lQ04rdUswMVYvTHl2M3M4OEFFTytqMEFIdHEzWWtKclVydGUxamYz?=
+ =?utf-8?B?SVV2dUJlR3pkemk4R0xSK3UwY3Z4a0FrdXdNZHluZi9jWkwwTndWVCtGRXZZ?=
+ =?utf-8?B?TXozOC9DWnZTVEtKY1NtTUlkVG5BS1M2RkxFb3FXRVU0SjFKVFoxRVV2bVJh?=
+ =?utf-8?B?Z0Y4M3Jpd2xIOWRkc0JQRmk1YmMvMGZGck1yeGVLWkhBMWZLOWlYdzg1RUgr?=
+ =?utf-8?B?emVjejRWVmIyY1ZIZ3NUeG5ya1BZcHM0ejhKZDVHaVJWaEZlYlZ6QVVaUzVK?=
+ =?utf-8?B?ZFlmalNndCsranExTEdJbG1JUUJSVHRNZlg4UzVqU0VaWnZIUXhoUjBodk5s?=
+ =?utf-8?B?WkNOcEhWaUoyY3dPS0Q1RjNLZ3FydlRCb0ZvK1BXUXRHazY0QUlUaXBGdlRw?=
+ =?utf-8?B?MXhma2IvTDI4NkswSXgrQ1JkN0U3OW4zSFhCUStncEdWemZtRVU4WlZpM0ky?=
+ =?utf-8?B?bTBZTnl3QVZFQ1RyTGJ5UExRZlhSVUt2S2ZaVW0wTTZWR09JcVkwNnJnVXBa?=
+ =?utf-8?B?bjhIZkttSlExTWdpOTNZZ2x6K0xwNytpL3k0U3hXdHU0cjVmR0hCcTRKWnJm?=
+ =?utf-8?B?Nk9LY2MxTU1Hc0E0Z2VkV2FEQUtzSTBBQzZldFZMelAwL0dBenQxUDY1ZFYv?=
+ =?utf-8?B?ZlBaVWtrUFQ5Y09SWHQ2Z01GRnkrTktBalBrRjF3RmZYRVBHV0RQZ2RjN21V?=
+ =?utf-8?B?Rko1aXRkRUFJbWd5WS8vMGpJSWQwMkcyWDFKYTlyWUZsS2ZrNjM2UlNkbWR5?=
+ =?utf-8?B?M20vN1ZLVHhjQ05zNWN0dXp0MzR4NDQxTnVvOUtmWTQ4SWpiUU9tWDd5ZzNx?=
+ =?utf-8?B?Qy9EMGlSZk8wb0dKOU9iZU1PVXdIdm91R25uRUNkdlZnUk1nbHBMME9CWEUx?=
+ =?utf-8?B?WlVseVF1OEt0NGl2UzQzNDVlWnR6WVIvZ0VtU0JERkprR3dVeHdFVmZHWTc1?=
+ =?utf-8?B?U3NFOGhJZVlwSzRIVkdFMEJxMzNPQy9HR3RleWluVTNNTkl2VE96L3FIZ2d1?=
+ =?utf-8?B?VG44anROQW1xTldJRkRwa0lhTTg4RDBTQjBIbC9UaHUwUXBmbzBoRitNR2tS?=
+ =?utf-8?B?SzRJb2Z1Y29KZVRJL3NhV3dNMEpBMEpmdGJnZDJWQklESkNmSmU4SlZXdGVH?=
+ =?utf-8?B?OERZVmp4T0xaTlR4UVZabUlTV2l0OW00dzQ5MEtJV2Z3bDZZR2MxbGY5cWpv?=
+ =?utf-8?B?U001ajJJckI0MXpxM2t0SC9kM3JOMzR1MkpqanJqREFnWUhPNW5rTUlhVjF5?=
+ =?utf-8?B?NzZCL25STjI1RjFqeXJlYll6ejBSaGZNUmxwMWFoR2FJU2plcGtEK2JHNDV3?=
+ =?utf-8?B?cE1JVjZrQUpBNzA4RjZjSXJ4eVRUMyt5L2tZKy8xV25qWXdKS1ExQ1JYVDVi?=
+ =?utf-8?B?cHRkMHlJb1R4U1BPQ3pLZUVQOVQ5ME9rSjlReGxHaG01TWJ0dFlpSktPWnFO?=
+ =?utf-8?B?eU5kcG1keWR3N2txNi8wdmtQdmxpTjdJaEV6bi9KUUtXR28vNzg5bm0rZllS?=
+ =?utf-8?B?VGtBSC96M2pYZEhpTXNUMC9ycEw0V3FLa0plOE8zT0xGL2JTOENJSmxQb284?=
+ =?utf-8?B?Z0hnaHhmUlkvMVhEeC9mQlR4ZXNhK01RUWV6emV4ZUNDeE9nQ0ZSSUEwcGl4?=
+ =?utf-8?B?bmV5VWlWREN1c3VsN2tuV2w5bVhEWHNNNEFjTFQ2YWZNdDR1UEhJOTB2R0RS?=
+ =?utf-8?B?NnNYTXB2dDRRclFFMjhjNmYrR3BIQ2NIUG1sS2xCc2o1VktFK0c5c2oza0lV?=
+ =?utf-8?B?TDNFQ0U1ZDI2SE5Sb3dVcDc0Z0p3YlBGcmV4V0dyQVVDSUhubGlGeGx6QVJl?=
+ =?utf-8?B?dHA1ZGhabzFQY2RFRGd3Vmw5eHhvalF0d0w1eCtrTHg5cVJHZlF5QT09?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 987a04c9-e1be-4eef-8312-08df5b220e39
+X-MS-Exchange-CrossTenant-AuthSource: CH3PR12MB9730.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 03:09:53.6712
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 1YL38MpYKAil4yL40PPxSHKuaxnNSLJxBe6phcCCA9gYcDtcQ+XaKBjKto25EQSiAUtSECmWBQhOKB4ciKuCUg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN0PR12MB5860
+X-Stat-Signature: o5jh8kgqyzb75f7jq7aam3jf4zmae7n7
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Rspam-User:
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1797389560-178619
-X-HE-Meta: U2FsdGVkX19ABkOhKB0zekUl5VC8jRajIl3MVUqvbrLTJrXFqJs9sR65WelryL3ylvMrL33sCn6Ljn1i0cPjl9JkUWCWhKiWcYim4z2bE83MxDA19blqyUSBPcHkoeS0Z0U9tR1sh7jgxHgyBDC4lxSMUEC7CRcM1WFaNP5UHSFOFuEKr0HK+aq+XpIGaqjrmDZhWEbXwB8YKpbxwL+evETu1pByHMe06sw/rXrGlceYDgPmZp9OwNh8zKdAhf7nqglg6WQf+DwpfRUEEV2DZWeCu2ij3fVcD60eIc4A6zRLUP7hv9ED/K4fE5rVg4dmp+vrtpzal5PzIOpkRIyasIZu5doChVknIWjevhiE7YMk1RIWjARdGBfxwkfyiFGaXMA5eOUaxh3OO+HlhsjdQWjPfC4Bf5+U8n+nwQJO51jz2Vd8ajB8okZbT9nRDsrN246M2FrM6r/Jp8UyqzEiCmT4Vcl/fzCYir8tHenTSuRcb30wh/HfSrYWkAJqtdXwET9m5uMEgpeAuSrZu+mpMazCj83ii1+aLJWjBxErNsBdEnDxMguMg4CaH9gcYPlKJx0maZlmDGiwLSKekcBxUAihiPFGsxws/atCQyjKEA1M3GT6zxpKSKkAZQRlUdVhOS/sZC8PUpAGR2CNoFzDF9w+IcbGpnKZtZZ70YeOjCetxo/TIqoGscXsEmyL257mWqBvFwvGjCljioYeep7ZtuGklF0BRoopkZr+4zlGG5GmmgDr6dVvNMKWhNl1vwutxAJIcPxgA2l1bmtJjHTSDA/nJy6xcKlysYkp+xxsdEsGQz7OoeFLZC0gfJ409cq5nT3DILwhECsox7pAeBXuqQ9PcQtxjaBmU8RICyaBPRusc7uhgxBrgoIxfFqinwmIe/Q3xPp2JVpU4Syr5mvwrrP71idXIRMIoYZtimQYjjjTq8YRDXYOXDHJjTb6cY+jPAHzdgJV3J5NvIX85HM
- HGszTI41
- gHFJnD/gYUFXBLuI1XYCA7VwQm+HQbGuld03VcKrcFx+OhTkEgqXypHugb26XrUzJ+j9J+afgHUC9sKe9jr34cpOU1/0TulFWHZrgdA0NXjZoXmi/zNM8SjwQM1OpfEitI9zuaFXDZM7/aikdmZpJB+2Uk0Fkyuh8wgWM2WR221aLG/befky89FLDME9fFC8GOx185KRACSsAHRRRH7JD8MsWDZ+sGwXsxlO2QVeGvCfnP2N6BZTILDMEU6rvfCIGoBYc0+2+JBve73W6TtfR9Zd0Qd9pIdbGK+jpOVUV7qtydjj7PZamk/4LrD7l3YvkJjEwHFaXqXMc/joE439WJRvoN82Lapw+JAYmtLUpQz1W2ZGZodomZplrQKdAq4HVRhzDnrvlfsYfK6mml2zQtnSQrch1yb2YYC0uuYZ3D2C8ugSMobvskcXmT2Vb/3rxUcalxwRDl6wf2f5ukwY3L759982PL8YsIuhrY2BObowtfn/Q1/55QK1OYKT6qy3n1eTFKna/RafpJh5fN4N/z3nA7fDYrEyenuqPCdhE8RIH+5tSyZWOCOqUF2J0iovpyhGiht5d6D0JZfd33ACImbw5x3JBk/AuFCtkmJ3TRXq3YgwzX7tzPacqh3EaH2/dMAJ1vTO4ioU80+lp+WYC1SkWFlAOZB7FoeJVrCKXwvx2ssZtJBNk/0jauQdmMmQHbvDgfCxEwyL/9pU=
+X-Rspamd-Queue-Id: E8639C000B
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1797390599-676523
+X-HE-Meta: U2FsdGVkX1/sikJT4X3eysyvGGMCzBNhArxa5tSOVvK8ky4FA2cXi3VdPSA/KbJMW6i7JQsQ1qlRwpT9fdNrwQzb0l5IQ7LOy0WBPrI1ohBoeBux0sF7rnS7TrU0jztE3zxZYurjCjTlixV6n5hiGlgXeUbVlwa3vrCOxxslUhvqFsZhxOeoePxJq595Fuq2R4wzXPQI+QkkyxEupqqtHYYtHNNJDwn8rl8OmviOKzdsVT+ZUncFfBquYv1+BaLJfnFN0CpatjWemvZB5r2rpRLm1we0cQ/6Hs+urdIpxJSuCCORcCXaN81ad8BxQtjFs1sEwPuTT8KPA+F7bafgwrgTUO38aHCt9a2cS5V8nKEX8A4KD2E+mvvlY9r9H24VG9oLm7pMwmz2+6ecp/bg8+P7yeC8Gn3V4nnS3gEkQVSR6xTxoLdJc2wziWm8UymGlVVY1+qPfiQzzU0m/3DLeNpocc6m7t9fNQZInNc3+ZrhUxOTHYl4kX5snVi0uxCiKbOoaqrCn2D+QLElg6T1YCW3aEOXkffbQdc7Pr09aTsS1uIRiBe9T6YIvIQVKYsI+WfpG+Pn/mQacXtL9tMvV18S1zn+XQM2rJFg48bLoqlenIDFZwRKgygeKiOojrmXITYypJS+ILMt9V8Q8JThZxL6wjj7eE0CcUlxODbonpjX+xCG2gqEqQWZC04E0p5VAldhKtWK+jIAE69fPYQSAZTKoiSAl9Bl/WoRYJkM1bxuosOyT61mHSJ7cQjPy0q51AT83nn2ofT7TZGzn78KX3SchCGjhKopH5b93SFDdy9b9ffz6OI/I2SMKWrft2HQ7oUT5SrC49kkJdcoDbyIaa/OjSlQ2r0usJtrKAJ7lsdhFXWtdn8tcSWtTwksvg9vs1aWMF5nyIGc1L5Lbh/2ZIvllUklp02ajotDvHoBCVg0BD/VJGMbenYtYvej5dr6pv2G8z48gAKEUB599a/
+ bjQSJYn0
+ I7en3nbAeR3rM7EMUzaCEJO+fLmQtaDfofEgc2zcv8S1KcwT7dVDcQfREnkPksLwt3RC9nWwbcoV23rW+N0Kt90r8K5xjAXnnGSWh2qfT7M/J4+gHhXjXIPm9fHrFYZDfSRYo1okM2DadfGcR/p6hmd4PiCqJ2Ql/rB3M6ltfyf1itXaLlEd61+dxBuUuJTpfrhY2v61E1LHfIOJ+m4QDODfowKxd3HEBAGRJCcxLhYjmjnLWmOp07UclmqJWRofkDa+WRdEmQG0GqcJwM7mqgEGrHnyAjCGBQX3lR/Wt8Yddu8a5fzYbSTGuJncFp9MDQ/UH7luEzVt9MG/R5CgouyjqJLF/Cz2Ss89NWE9X6mO6YxsHl9wBU9JZD2Q9dTrPGM8BxzM/MY1FtOyu1V9Maj9IrLAmGWl1h7K5P0Z54xx9qauze9oitqLCDaqXDcsLS9w6meZCNeOppINPXuoPFH20HK4z5xOHZo3TnTfqfQ2Oh6pqBpKtQt3i/0T4V3UvDwCx7/lVVhIRIr8Xs1W3/0GPJKuaazhf4NTGhm97Z7ZVu7/XU7Dm/tbhpbKDJ41Rdfa300SEYjdi5xGCa6OBHuGTiDgvgxL0GcGOMkWc9b2XPls7I32q8QDXNcq74yYV7Tb+itljBW0O9plXzgRnklIcMiydM0v9JBBqNxkhhQ41MDbOZhJDBaqviVDnaNU32vmkeNVYGDOWuc9QtQSWIZd6TD6dKKTKjpED
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -137,65 +180,90 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Yosry,
+On 12/15/26 10:21 PM, Bradley Morgan wrote:
+> Thomas asked for a counter for total tasks over the group
+> lifetime, so he can get tasks per process from a TGID exit dataset
+> alone instead of counting every thread himself. There is no such
+> field right now. TASKSTATS_VERSION is 17 and the TGID record has
+> nothing that says how many threads a group ever had, e.g, some
+> counter you could read on exit and be done with it.
+> 
+> Add __u64 ac_tgid_tasks at the end of struct taskstats and bump
+> TASKSTATS_VERSION to 18. It goes at the end, per the rules in the
+> header comment, so old user space keeps working. The tools copy
+> of the header is identical to the kernel one, so it gets the same
+> change.
+> 
+> This patch adds the field only. Nothing fills it in yet, that is
+> the next patch.
+> 
+> Link: https://lkml.indiana.edu/2603.3/10973.html
+> Signed-off-by: Bradley Morgan <bradley.morgan@linux.dev>
+> ---
+>  include/uapi/linux/taskstats.h       | 5 ++++-
+>  tools/include/uapi/linux/taskstats.h | 5 ++++-
+>  2 files changed, 8 insertions(+), 2 deletions(-)
+> 
+> diff --git a/include/uapi/linux/taskstats.h b/include/uapi/linux/taskstats.h
+> index 3ae25f3ce..97c343598 100644
+> --- a/include/uapi/linux/taskstats.h
+> +++ b/include/uapi/linux/taskstats.h
+> @@ -35,7 +35,7 @@
+>   */
+>  
+>  
+> -#define TASKSTATS_VERSION	17
+> +#define TASKSTATS_VERSION	18
+>  #define TS_COMM_LEN		32	/* should be >= TASK_COMM_LEN
+>  					 * in linux/sched.h */
+>  
+> @@ -241,6 +241,9 @@ struct taskstats {
+>  	struct __kernel_timespec compact_delay_max_ts;
+>  	struct __kernel_timespec wpcopy_delay_max_ts;
+>  	struct __kernel_timespec irq_delay_max_ts;
+> +
+> +	/* v18: total tasks over the group lifetime */
+> +	__u64	ac_tgid_tasks;	/* total tasks ever in the thread group */
+>  };
+>  
+>  
+> diff --git a/tools/include/uapi/linux/taskstats.h b/tools/include/uapi/linux/taskstats.h
+> index 3ae25f3ce..97c343598 100644
+> --- a/tools/include/uapi/linux/taskstats.h
+> +++ b/tools/include/uapi/linux/taskstats.h
+> @@ -35,7 +35,7 @@
+>   */
+>  
+>  
+> -#define TASKSTATS_VERSION	17
+> +#define TASKSTATS_VERSION	18
+>  #define TS_COMM_LEN		32	/* should be >= TASK_COMM_LEN
+>  					 * in linux/sched.h */
+>  
+> @@ -241,6 +241,9 @@ struct taskstats {
+>  	struct __kernel_timespec compact_delay_max_ts;
+>  	struct __kernel_timespec wpcopy_delay_max_ts;
+>  	struct __kernel_timespec irq_delay_max_ts;
+> +
+> +	/* v18: total tasks over the group lifetime */
+> +	__u64	ac_tgid_tasks;	/* total tasks ever in the thread group */
+>  };
+>  
+>  
+One note on "old user space keeps working": the struct does grow by 8
+bytes, so an exit notification carrying both the PID and TGID records
+grows by 16. Please mention the size change in the changelog so that anyone with
+a fixed-size receive buffer knows to check. Also, have we tested that old user
+space, I assume it's with the sample with MAX_MSG_SIZE set to 2048?
 
-On Tue, Dec 15, 2026 at 11:24:29AM -0800, Yosry Ahmed wrote:
-> It would be interesting to see how real data from production workloads
-> is disturbed across classes.
+> +
+> +    /* v18: total tasks over the group lifetime */
+> +    __u64    ac_tgid_tasks;    /* total tasks ever in the thread group */
 
-I suspect sandboxes running similar workloads often have anonymous
-pages with similar data layouts. With zstd, those pages can compress
-to similar sizes and put a lot of pressure on one class->lock.
+Nit: the two comments say the same thing, one of them is enough.
 
-I'll work with our sandbox teams to test this on production workloads
-and compare the distribution of objects with contention per class.
+Also, what is the use case for total tasks ever?
 
-> Do you mean collect the data statically, or dynamically shard classes
-> at runtime?
+Acked-by: Balbir Singh <balbirs@nvidia.com>
 
-I initially thought picking one class to shard at pool creation would
-be enough. That's what my prototype does today.
-
-What changed my mind was a test where four classes each held about a
-quarter of the objects. The 1568-byte class accounted for 42% of the
-sampled lock acquisition time during reclaim. During refaults, the
-816-byte class took the largest share at 50%.
-
-So yes, I'd like to explore adjusting the number of shards at runtime
-based on sustained contention on each class.
-
-> [...] However, sharding classes like that will often come
-> with fragmentation so we need to take that into consideration.
-
-I did see extra fragmentation. For the 288-byte class I mentioned
-earlier, four shards used 40 KiB more than the minimum needed to pack
-the same objects into one unsharded class. That's just after the
-initial fill.
-
-In a separate test with the 32-byte class, I started with 131,072
-objects and repeatedly faulted half of them back in and swapped them
-out again. On the 12th pass, with 65,536 objects still in zram, I got
-these counts of 4 KiB pages (median of three runs).
-
-                             1 shard   4 shards   Difference
-Before compaction                822        953     +524 KiB
-After explicit compaction        512        514       +8 KiB
-
-The gap varied with the access pattern. Across all 12 passes, the
-median at half occupancy was 1,024 pages in both cases. I haven't
-measured the latency cost of compaction yet.
-
-> [...] I would honestly
-> start by looking into the current locking schemes and if they can be
-> changed or optimized to get similar results without sharding.
-
-That makes sense. I'll look at the critical sections in zs_store()
-and zs_free() first and see how much we can gain without sharding.
-
-I'll share what I find as I go, including any early results from the
-sandbox tests. I'd be happy to compare notes with you and Sergey
-anytime.
-
-Thanks,
-Lian
 
