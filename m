@@ -1,75 +1,75 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B44CB606AC6D
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 20:06:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2B9C4606AC5A
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 20:06:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IkxDibMy
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cW12GtwD
 Received: by kanga.kvack.org (Postfix)
-	id 03AD96B062B; Wed, 16 Dec 2026 15:05:42 -0500 (EST)
+	id D5AA86B062A; Wed, 16 Dec 2026 15:05:26 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id F2DF16B062D; Wed, 16 Dec 2026 15:05:41 -0500 (EST)
+	id CE2EB6B062B; Wed, 16 Dec 2026 15:05:26 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id DF5556B062E; Wed, 16 Dec 2026 15:05:41 -0500 (EST)
+	id BF8FF6B062C; Wed, 16 Dec 2026 15:05:26 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id BCFC06B062B
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 15:05:41 -0500 (EST)
-Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 41D4440E62
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 20:05:41 +0000 (UTC)
-X-FDA: 85550926482.02.B51B11E
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id A009C6B062A
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 15:05:26 -0500 (EST)
+Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 1EB94C08D7
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 20:05:26 +0000 (UTC)
+X-FDA: 85550925852.25.69F189F
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf19.hostedemail.com (Postfix) with ESMTP id 8ACEF1A0021
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 20:05:39 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=IkxDibMy;
+	by imf27.hostedemail.com (Postfix) with ESMTP id 635174000C
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 20:05:24 +0000 (UTC)
+Authentication-Results: imf27.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=cW12GtwD;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf19.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf27.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797451539;
-	b=tqmR+9CJH76s3M2AimlJJblRqrdp8cNdJGZBu/A1dHngmgbWiMFWj/k9o1Zin0iyR4rzOg
-	RNpG0Htdlj4ox8QRgp1bTFvYwVnFmJdVa/uC2T7FuVIb0guRoT45D4saZ8ACBGnUGgihsd
-	NnQppVQUgwx/fNVmw7LSERP5Hg1XGBY=
+	t=1797451524;
+	b=jzLChyazl8y41iRUaHcXvWZaKM9oZxFOb68vz18UlexieE2HcvF3lVqITgqZsmsGGyuUb7
+	LQSokkNFdrgwE+sFP8Li/v0IzY+a3eE1uqts9jJwgQyniozCjM6WezYV1H6oIPxYKB2WQX
+	rCO5mPR2HXmQbhHw1TE3sdy+16vVqBQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797451539;
+	s=arc-20220608; t=1797451524;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=eT8MK9gdFvt8uqQPwKMk9UU/YCjEXf/LXzjTy7tyKLA=;
-	b=TiHYBcmVZ4splrU+6Cx/GlC5L73G8t2Zo8AzzmikayOWLfFLTSlEzfDSj9R/gss/7uYSnF
-	pBfwmEruZ6lz1UMMIrNnDup3BnD00adXU3rc2Fz4wnhHtnji0pwj9dO6JSh0RcEBrBCFo9
-	JKPw5T0VPe+zYyTNHrlfw0rvUC0UWkk=
+	bh=rEkhJLHRjm/peNaQPA6kENCPd78CVCV1pSboTWnijao=;
+	b=Ns16735kUaLFgKG1K5HqAgD6IReFG3lpI8aNSNNx6ibfki3SDuyj/IUpx9uAZCY7GWyQ51
+	7uem0nk6Z03cXIh5QN8QoZIe/SRW1DKpwDB6BvZPq2JE8o+9mQH6ppdKtuzLM8MZuFFWH0
+	JCwjK3RIX36kmKPRiGkIWdAY13TbxNQ=
 ARC-Authentication-Results: i=1;
-	imf19.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=IkxDibMy;
+	imf27.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=cW12GtwD;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf19.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf27.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 1C50362ED6;
-	Wed, 16 Dec 2026 20:05:39 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19C601F01562;
+	by tor.source.kernel.org (Postfix) with ESMTP id D9888620AA;
 	Wed, 16 Dec 2026 20:05:23 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 584031F00936;
+	Wed, 16 Dec 2026 20:05:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797451538;
-	bh=eT8MK9gdFvt8uqQPwKMk9UU/YCjEXf/LXzjTy7tyKLA=;
+	s=k20260515; t=1797451523;
+	bh=rEkhJLHRjm/peNaQPA6kENCPd78CVCV1pSboTWnijao=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=IkxDibMyGZJSa/elVS+5x4VkqkrFouQtaopBEL/a7P6ijgRSQGGZCuwNZwEI2O97w
-	 SvKeX91NcGxYbGosvIkHaXRgm204aAYJ7o0vU4GPe30FMleW7p9I7xB+icsMdMbfad
-	 IBE/0bFsHhm5u42QathRk4/f1FX5UWzRMhYOJMSFHWZeHOPwIUH+KZvZ2xW3NGisyQ
-	 QLoPuaUGcSkDh3w2sqxgU9mPzEfMD4BM0YbGNTjsq7qmY44iz1Qg9o1bJDwrH3bYoi
-	 j7ofrQ9G2d0ZglL0Y2YcT3rXmcOMpFtGMn0l6BZuNYlSeIzoktQfrAtx0srENa9gpF
-	 mDL2drPX24yVA==
+	b=cW12GtwDawUKvjwoW9CeUWqPnzd5rf46Ca7mk0EPjPoYCnB7qZuQwsLBDuSftAbUs
+	 1uCrgLcXVvEC4GMmwzvds17dBdNBdaZqElwPdjIGZv5vc0b2yywyGZ/mBz/2BVLfij
+	 mwf2drIowyRNUHHITu8nm+rvXQ2t2eIWzyJvtBOAe0qBmZGt/rmxbICx220mjw9X2B
+	 6T070Chnz7ecZ9JnmjCqibyc6YDpQRIueNfpQwqi+A1SlgliiotQn0swCekTB2hv0Y
+	 trC4FnnwhCRBf/XgTyMkS4cN2WS19rONtCt5HWWqvd1VoFKJEHrcd7IT0qGqAmgvJO
+	 QGACSW+pcl/Iw==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Wed, 16 Dec 2026 21:03:09 +0100
-Subject: [PATCH 09/28] mm/ksm: don't merge a migrated KSM folio into
- another KSM folio
+Date: Wed, 16 Dec 2026 21:03:08 +0100
+Subject: [PATCH 08/28] mm/userfaultfd: don't move KSM zero pages with
+ UFFDIO_MOVE
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-fixes_core_4-v1-9-294d43c772ab@kernel.org>
+Message-Id: <20261216-fixes_core_4-v1-8-294d43c772ab@kernel.org>
 References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
 In-Reply-To: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
 To: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
@@ -108,29 +108,28 @@ Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org,
  Vivek Kasireddy <vivek.kasireddy@intel.com>, 
  Lorenzo Stoakes <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>, 
  linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
- "David Hildenbrand (Arm)" <david@kernel.org>, 
- Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
+ "David Hildenbrand (Arm)" <david@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2616; i=david@kernel.org;
- h=from:subject:message-id; bh=lw/UQteH2uZMKUPXh0E5Ncg2jNSo+va/Pob8fqVPaOA=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKV3tXble2/dGDBTqcqk/7Dhvfsrpgc+XXK1MCs/OzTb
- 2tWqOQVdpSyMIhxMMiKKbIEBd83ePlyXW21Gx8zzBxWJpAhDFycAjCRT0wM/wwu8DVYnYgTL5mc
- 9C+0bs6Sqte/Bd48eDdzx9uq8ikiv0UZ/nCYHJ6zg9/kfPwEmb1GicqiCmEb2g63H4pILeI7znF
- zOSsA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1312; i=david@kernel.org;
+ h=from:subject:message-id; bh=whWbEvDdEXlzspfbOdlTXYdZZJas8aEQ3W2OQskx5ZM=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKV3tVz7Hvewhom3F5SN/P87NYs9/IJvwqvBedmZl8MC
+ hb+0G/dUcrCIMbBICumyBIUfN/g5ct1tdVufMwwc1iZQIYwcHEKwETiPzAyfPuWY2KX6CGzrkRd
+ 8qv4+sn/nPee+b/ipej9DqaWXz9KlBn+aT1Yvzs52P35nOkCpwR+/LQumSL2qPGSzoxfu/2Nbbm
+ WsAAA
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
-X-Stat-Signature: b3fk5fn5w3b3cqsw3uniu1oxyjccraai
+X-Stat-Signature: ejscesfw3t74syzm5rgt7i7nrg53se5r
 X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Rspamd-Queue-Id: 8ACEF1A0021
+X-Rspamd-Queue-Id: 635174000C
 X-Rspamd-Server: rspam07
-X-HE-Tag: 1797451539-547991
-X-HE-Meta: U2FsdGVkX1/9AblO2NXVtt+81mAKYQgupWRfmRCv//0QyJhJ5vj6vdBEmK+h3WH8ZW4y7571W2giqKGIZOzP4QcERJ/uwKMZlQlclEPV/aJdQWxfSmpHRmeR5REu/VDUimCiJ9JvktJMNDcKKNxRHRWbjmzqRcn5E10zUV+CW0gcvS4A8SeUzNN4YiJZ/uH5ix+vHebWNuR15NDWlSw7mSZ9qmA/zYFpKaDBAitli4F2nosx3hyvOgNsD6di+EAS1nNAcBGsIQZ1TLkcWUzRJFuktKK0QSdhVilMmfz27Nc7EDpO4dX2XGSYiXUwZNYLY/V/HFXkfGgFe6eU9dfRP0WOimQXrmjZYrZZPyxom4q/G9TshaxcQe9ZfezEiaC4uqFaNPMiqpw+xgwh8XVbogZYG0yIKthdLTO6ZwlL2MzgJ55GeogvZyDNxdD3Dx3G74++7Uv35qZUiq4tqMk9lONolGV0YZTq4Do55EZkZ21UXnVryCRgTohDlM1qylrKXY6WYKDqXVwDNIai3agBIS9z48+ypf8GG3ESuW9GfKLZRvS3MdfVjKdxsctzSfGFpKg/6zPfmHwZfghgqabsSkEeR06NN9LgA0aC+8Yl6N0Wl3ttxRs3/WQbY7XSV8fYe4lx0eKck2HLmWb+qnK6Rm2vJUuS6xcQlFTXAQzL+pmMMVk06Py4HhZyYrOiHxLgRFDSe1aN9r9TdmLdWpXxBt6sQ3ocs2R6u+Wij6UvSYJM/JYq0SpVmQhbQ5ATaNVwRdav0HFf456goUPDPRgG3Yye5xLBJrWRnwqjd/KwDBUPhjnNwtmlTnn5J/m1KvEFcSgbWRC0Z0VyflC21MXSl16nDIUYQA8ADqTPPo4MTBGng1nb/NsZZZI89YTlksPmlMo9om5hV/Ek+v6OOFbCXM6unCU4wYRMc5JMj3m7tTC+btfyX9LCMVgd4hLG+vY0s8uPDIvVP8WE9B3B+f5
- TUI1gzir
- pqVK/JvG4M37xl7IfnQOH9+r6HnjR6DK+sWMSGFMFKi9uvlOke3CBxOJ6kVV1WstABt6MDErvP7gkU0oVzP1VVKZUmLMuBORYC5tk/BqfWd4acXiNoyFzoAKCRTpZ6xnZudXQVvjvLvtXLbnUAA9uNJLLDk2TrGlhQNX8n1lsg+Ye3SqekV8CCoaQxqBNWwavSzTugWJUAPQfxpT0rPDoJa4mTLO8A22xvWmC8uJhXBbqZdDDut6qK3ffT1Swvzn5QF3RAGijwK+BgJxLT0lson8BK9/IVuLnfLQABwt4ltMu/rJMLtZn0g9y/HYgyDvxtDZRGuMv6OECP2+c796t7gvPgRkI6IU8cDTMEqw08bPa0mlIZf2gSBcc+6EWmG17ah8+dkpAe+KQCaE93r9uUqq0eMvXLiLE/NmcR4YUnP69j0HAdODGyQhEl8vlsRpt1FlSdtuZO4swHf2+SWJJ6P9TWVpRpNRLLR8Ca2u1dUGtDtZ8soBmvHam45h97ughugdYrrZVUVyuUzjR0bruH+2rh6MqpTkJnlhp
+X-HE-Tag: 1797451524-25049
+X-HE-Meta: U2FsdGVkX18+rTsIX5BtJS1gKJsBSDZkuu+/Ywqztcpoqib3x0asN9/obczerN97blDPLeFudWmPX0kkvnwNDGtidrt2Ynhmk+teVvG/q4inTHK5ip37RnJhy95zVaOSTrYa3/OWjz05gzadspt/fXsdTooEXguLjDU0C7oqAPoH1uR3lP/QCrUJ+IyjsUo4uj/5RgRbYO03dzGXUW4pzDmA6TAaKYPjz6wxqlIEWoxsIAfjCfzYEnOLqm2t6NPOEq1Tb5bowFH+LIja+CdznO0zekRyYeYV1Gs/z0Am4HxZxjuMdDxEFsSPTFQ/M9RVwOT/8NrH0RJ+aeCeHUPwseHu9bGFyXOX1CqjsunyioUi+VbnxAR7cxexXIVpaCfjRLAbccIaMYTIGkKOJeIp3z8UJqCUmE6zdPHADK8X3+uhwMi3d0G4/Vs0OuyfxZW7Wsj84+IkLPOBIbrVMSTjMqoxhjU787K/mX+K2FcjQCWxgvNFEpnUn1SvWYaj+EWRxPdJtDypIcQnhuHvJ3wkKFEtHUcOM/Lz/DnubUifriky6RVy+hF+jsQKP1lgSEH9NM5YspwyMHGjYkQ+IGdDDX3U2TzvnI/UTnqtogrGxhd6SFdEF5CbzzOqaTMQ7xzDPWjuWVFT7Qy6wPRRE2sPUe4mFzkJkOJAio9JqnZFVfaVwSluWwzWLZpIButiu0JuKmd4ViVIo+M9zXfT27dMxLNjDfbFnnb1616SZUO2qKFZYYVsRvpoqVGNRf7KI+N1ODpYta7YaxvohkbaIky9LNHxr/P5Lh2Mioa0qeC8pxNd+hKGnTxnWqZwLk00lBtlJc6h2vmz1fpRnmtXMuuavxS19OhPuqx9aXtD8Yti9rvAth1/XtVDKKRh118ybAqxlRwp3BF0+5L8ExnsPUGs030yhNyvGT/kaavQkLoks+J1qKb40pF1TMsgorca1rnEVneJF8oxr1vJPRyJ+BQ
+ +KCNeRKY
+ ilZx6LR+RAUmIfilhfhkwSQUNFCNLdapUwdmVfH4Xgtz4B58T62gQAhL9Jc5i8mSESknFPf1zzgZcnRFW8tXoYxkwwXXKPc7j1nkb2JNo2Wy42IQnTwvDuJZzw+NCLnBlWAivXJ9O3AIaoOz1Go44p104n0kRFgmhLTVQP64dwCI+a6HuaOMENK3KCzXtl7FlTU8PGyDx1Yv9L6Dz0R/aDxsyTxYLf+Lmi5uvMI5Tx2jkyO2tBuDhohZ0KdVNPHqeozZNhqXQUuyjtBXJf3LKmyNE5WC3sQ/nvIsR4hgbMR7K+xUlmDhY25/DFmj3xcutU4XCXHGw0rHb+hQCPxAgSNgcQRt4LAuVQpu/aEZUPD32xLJ8MPefAyaN1JTOC5F9LGdG/lEH1nZPn7YBPuVM2pEZwoJaEklo60J+LVL+0TgObn9q3Oak8yfkrqwmPEpVKF6ODV1tyx02/boAqxiXVwhod8ex1T0DTwJdlbzJyBn6wsSo7c6w/Y/+wKg5E9m0R1jBIi2QDKOknh6bBEj2Hs0UEpnbQgDk7tZthUzdCykFPcjjQC1tQSkWD5f7eFfwhNnBD2+UVuEcF+a0740FPpA2qBOYbEprCgCp8ggq8nmRZxpYjOE+FDjq7A==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -139,70 +138,45 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-With merge_across_nodes disabled, stable_tree_search() inserts the stable
-node of a KSM folio that was migrated to another NUMA node into the
-stable tree of the new node.
+move_zeropage_pte() installs a new zero page PTE at the destination. If
+KSM placed that zero page, we lose the KSM marker (dirty bit), so the KSM
+zero page counters never get decremented.
 
-If it finds an identical KSM folio and the migrated folio is mapped at
-most once, it returns that KSM folio, so the caller will try merging
-the migrated folio into it.
+UFFDIO_MOVE refuses to move KSM folios. Let's fix it by refusing to
+move KSM-placed zero pages as well.
 
-However, that never worked as intended: try_to_merge_one_page() always
-fails for a KSM folio, because it has no anon_vma. While that wouldn't
-be the end of the world, cmp_and_merge_page() already removed the rmap_item
-from our stable node.
+This has very low urgency, as only statistics are affected. No need to
+CC stable.
 
-Consequently, the folio stays mapped without the stable node tracking
-it, so rmap walks no longer find the mapping; it can no longer get
-reclaimed, migrated, ... Further, the KSM statistics will be imprecise.
-
-Reproduce in a VM with two NUMA nodes: merge two identical folios on node
-0 and two on node 1, zap one of the mappings on node 1 and migrate the
-remaining folio (mapcount == 1) from node 1 to node 0. After ksmd scanned
-it, pages_shared drops from 2 to 1 and migrating the folio back to node 1
-fails.
-
-Let's fix it by always adding the stable node of a migrated KSM folio to
-the chain, like we already do if it is mapped more than once.
-
-This has low urgency, but let's CC stable.
-
-Fixes: 4146d2d673e8 ("ksm: make !merge_across_nodes migration safe")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Cc: stable@vger.kernel.org
+Fixes: eb1521dad8f3 ("userfaultfd: handle zeropage moves by UFFDIO_MOVE")
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- mm/ksm.c | 15 +++++----------
- 1 file changed, 5 insertions(+), 10 deletions(-)
+ mm/userfaultfd.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/mm/ksm.c b/mm/ksm.c
-index 251aa801483d2..58490a1a0e5e3 100644
---- a/mm/ksm.c
-+++ b/mm/ksm.c
-@@ -1975,18 +1975,13 @@ static struct folio *stable_tree_search(struct page *page)
- 			new = &parent->rb_right;
- 		else {
- 			if (page_node) {
--				VM_BUG_ON(page_node->head != &migrate_nodes);
-+				VM_WARN_ON_ONCE(page_node->head != &migrate_nodes);
- 				/*
--				 * If the mapcount of our migrated KSM folio is
--				 * at most 1, we can merge it with another
--				 * KSM folio where we know that we have space
--				 * for one more mapping without exceeding the
--				 * ksm_max_page_sharing limit: see
--				 * chain_prune(). This way, we can avoid adding
--				 * this stable node to the chain.
-+				 * We cannot merge a migrated KSM folio into
-+				 * another KSM folio, so add its stable node to
-+				 * the chain.
- 				 */
--				if (folio_mapcount(folio) > 1)
--					goto chain_append;
-+				goto chain_append;
- 			}
+diff --git a/mm/userfaultfd.c b/mm/userfaultfd.c
+index 4bcf18a2188b5..8f95f866311b1 100644
+--- a/mm/userfaultfd.c
++++ b/mm/userfaultfd.c
+@@ -19,6 +19,7 @@
+ #include <linux/userfaultfd_k.h>
+ #include <linux/mmu_notifier.h>
+ #include <linux/hugetlb.h>
++#include <linux/ksm.h>
+ #include <linux/list.h>
+ #include <linux/sched/mm.h>
+ #include <linux/mm_inline.h>
+@@ -1455,6 +1456,10 @@ static int move_zeropage_pte(struct mm_struct *mm,
+ 		double_pt_unlock(dst_ptl, src_ptl);
+ 		return -EFAULT;
+ 	}
++	if (is_ksm_zero_pte(orig_src_pte)) {
++		double_pt_unlock(dst_ptl, src_ptl);
++		return -EBUSY;
++	}
  
- 			if (!is_page_sharing_candidate(stable_node_dup)) {
+ 	zero_pte = pte_mkspecial(pfn_pte(zero_pfn(dst_addr),
+ 					 dst_vma->vm_page_prot));
 
 -- 
 2.56.1
