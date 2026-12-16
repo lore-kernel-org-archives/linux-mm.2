@@ -1,142 +1,138 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 390FF606A322
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 17:53:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 91F35606A33A
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 17:57:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yyvs346W
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=AP+7zvZW
 Received: by kanga.kvack.org (Postfix)
-	id 595BD6B05C7; Wed, 16 Dec 2026 12:53:12 -0500 (EST)
+	id 8FA3A6B05C9; Wed, 16 Dec 2026 12:57:01 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 56CE26B05C9; Wed, 16 Dec 2026 12:53:12 -0500 (EST)
+	id 882DA6B05CB; Wed, 16 Dec 2026 12:57:01 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 4827A6B05CA; Wed, 16 Dec 2026 12:53:12 -0500 (EST)
+	id 74AB46B05CC; Wed, 16 Dec 2026 12:57:01 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 25C736B05C7
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 12:53:12 -0500 (EST)
-Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id A98401A0412
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 17:53:11 +0000 (UTC)
-X-FDA: 85550592582.24.58D1AF8
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf14.hostedemail.com (Postfix) with ESMTP id 94C94100010
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 17:53:09 +0000 (UTC)
-Authentication-Results: imf14.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Yyvs346W;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf14.hostedemail.com: domain of boqun@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=boqun@kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id E7CED6B05C9
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 12:57:00 -0500 (EST)
+Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 7445C409F9
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 17:57:00 +0000 (UTC)
+X-FDA: 85550602200.10.A67EFDD
+Received: from mail-qk1-f178.google.com (mail-qk1-f178.google.com [209.85.222.178])
+	by imf05.hostedemail.com (Postfix) with ESMTP id 6D615100013
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 17:56:58 +0000 (UTC)
+Authentication-Results: imf05.hostedemail.com;
+	dkim=pass header.d=gourry.net header.s=google header.b=AP+7zvZW;
+	dmarc=none;
+	spf=pass (imf05.hostedemail.com: domain of gourry@gourry.net designates 209.85.222.178 as permitted sender) smtp.mailfrom=gourry@gourry.net
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797443589;
-	b=MGfvQ9GYWQoLxWVdhAb1VOiVwkHdH+DwBINt3AoiOgZ3BOvMoe8m+SxHI3DM2nviEBMSju
-	2pZbJq99s3+V/8oQQWcYHCUFjgOEAP1kn5MWZi3H7RdbUlUoEvrMjyjmB+A/6pOgdL5PCB
-	pdpMQLQLCjoC5OLTnJtZnbLDaiR64Kw=
+	t=1797443818;
+	b=IVrIKiJMnKYCS0YyoXOOILBv69mgdrVf/CRUmn7OnIz3cWNr59Kf/z8ToE3p7HFnrHji4w
+	Snyt/UWRmrSCpfMfaWCMsm0JlCkKFN9RR0r8ON930AJgmcUf1wcYsPNYf719yoq3GY/+mQ
+	vZhx3CxC5ZbIhkTl+u+zPKceQXCtq4Q=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797443589;
+	s=arc-20220608; t=1797443818;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=ZmKjf5EcYUukEPg4WxGToYJll47S6BoyUz2nFK3nCG0=;
-	b=XrUCVkJjd22HRWqAYndvkWDMIElJ3QDdnZTbmmDDBSGoKWQXP0X6Flzi3A6Bc0PCahwHZi
-	qYgAmTK7XfWxa7kxzPYeYbNSQAq3DLPoPGowy4WHQIrdhPIbrCrwm5+zbF4FyzLp94QgyN
-	I8eQS2au/v7L4Hs0hWP2gx5e/W7NANU=
+	bh=qNVv/a63yi/WXhtPAG1r6NdSGb/x/Bsf7kNTlbn2DF4=;
+	b=mz75MOzKtbQAQmZ/YmKrbsRabRYJUOt1UXHicj8flHhwrtsmhhmPhIx96I69C858gVyuK7
+	mSu1pbSdnlU3d+6bdKUHvlv3nt6f1b0p1DgfMBAq33qBoioJoTtAQkf5JPmVF3FAeAZHzN
+	xCo2Mu/HQsIFC64tKEyFGil++HJ0WzE=
 ARC-Authentication-Results: i=1;
-	imf14.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Yyvs346W;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf14.hostedemail.com: domain of boqun@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=boqun@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id E86DA40250;
-	Wed, 16 Dec 2026 17:53:08 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3CDD1F01565;
-	Wed, 16 Dec 2026 17:53:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797443588;
-	bh=ZmKjf5EcYUukEPg4WxGToYJll47S6BoyUz2nFK3nCG0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Yyvs346W8PgY1+E1BWNBEG/EfmCpspQLWankzUH6aD0gMfSIa/y6hRL6gwsLMPXQm
-	 7AnSumH/vn1lxa3EP4Is70RDMYDCY5sXIqJR3EoV/7zvA0Tg2MPQo41LXuA+otF7Vb
-	 RP9JvoDh4iCElYbBLHzDbc+manxI5dAgQwPtQ8fhkPY5gHSCdmTxfe6Zovja+4379e
-	 VegGQI6cFm91YBqFMaGmhpU6Y5l4J5NGhSfuY7xTr39v4pa7bnrXs+8MIdugWGPaxn
-	 Vgpg1dnPpPQXv7mppbxeAjN5tCl22FHjB0y+ogG82EwqQaUaTM6yX0/a5MtT05haF6
-	 jnMVStErghQKQ==
-Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
-	by mailfauth.phl.internal (Postfix) with ESMTP id 236A6F40068;
-	Wed, 16 Dec 2026 12:53:07 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-03.internal (MEProxy); Wed, 16 Dec 2026 12:53:07 -0500
-X-ME-Sender: <xms:A9Aia6i1QMUp7FLHUCddLi_j4izBPWx5IeAUS3tOAOKJmOF0R3-MZA>
-    <xme:A9AiawJfRtBFVNx7Ko6OOQ95LFztPY0kEgvWHG1KoAlNgvCbfxep11oc5Kdjw_wI6
-    Up4qP6eM6JdUF-_4v6HbnDVpw6qBYVwLI5jbWDGlT7cmXQ9vP4wcUY>
-X-ME-Received: <xmr:A9Aia5VJ24j44cuuLR1gGEt_c3rgBs5b8cQUhXRZK1Zd93ODCNnN46t6aCC5RoPImy7fN8Y4saskpiFpq4hWFFm_LRJK-X5H>
-X-ME-Proxy-Cause: dmFkZTGtqT01fjrTfkqc1s82wM26hp8Tw2olYvw8zh2nwKActq4HTynlxR4Ei6mvRB6iNv
-    /BTyXfceZ4TPuXD+xVwN3R2ybSrb7UY4iuRSiF8TNZRxA98jXOmqqK1JB3+J4B68VMeTso
-    QvWmWn0MmrZMmFbwB+TCDwB5vYG68RZQuLV1ORgYlzkrZsxInQbRSOMFS15EPy41lcetWl
-    MscekU4o+Pkd5I+p7G4PGbQuTos0n0gVQocZQA5+GVe/s8ZOYRYKtEziGnxaPpWlhK8xnL
-    1L4HqfK3cc15hMycIgli6x1JYrFdYqb6tctZ3rkmvLVuUgOW3M5XDmaqAfo3Ua0ks0OWg3
-    DPO43idi7tADbarkkoPXH1prKxcOjqCO5BhPKilfwBCkwWZpgs6ykrxMCY+PakFGkbXY7f
-    ZYRinDIHGXwx4uQUz5SBnDsC7f2gHB5XnhjJJp/52ufqEXKSVQAxA2i7WNgcPigycJ1Ffc
-    hylja+7peBlBQ3jSvaQBd0LCUhFr+g+JkswL2kgv2nixQZhxR9IMOkjLC0YZAxWRYzMIJh
-    HNWZybTtYMBq7aVbGEwzTS0RzVEs2cPl1pOlbxaBo7eU/2jNepyM+RbKC25X27egdSrCMh
-    Km9N11mt6mx4GpAgNosTnIV4qNanjIB6Ptk/Ypp20zqvAagGo95v8xVKfobw
-X-ME-Proxy: <xmx:A9Aia60ThFIpv-ORA8_WVPo3BYk59iBr8ZcbSfZkQiV0bE2eqgUAMw>
-    <xmx:A9Aia-QhiTIEqs8zGwFmwHP2iDeUtxngmAyC1vmrEMZwWwgr89xUlQ>
-    <xmx:A9AiazUwwZOwp2z2eLWzjPX923fmA-H87h-URGAboEKXRxG8HY8xCQ>
-    <xmx:A9Aia1OouF1yqWEwd4ui-Nf8Qqb4Ko6vqV7KAdOfYTZQE-KfXBkssg>
-    <xmx:A9Aiay2lwyFjWvowAIhBGrxjsU189rr_p3oTRckALTdFh6mpI6wMr7EL>
-Feedback-ID: i8dbe485b:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 16 Dec 2026 12:53:06 -0500 (EST)
-Date: Wed, 16 Dec 2026 09:53:05 -0800
-From: Boqun Feng <boqun@kernel.org>
-To: Gary Guo <gary@garyguo.net>
-Cc: Alice Ryhl <aliceryhl@google.com>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Miguel Ojeda <ojeda@kernel.org>,
-	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>, Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>, Will Deacon <will@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
-	Lyude Paul <lyude@redhat.com>,
-	Abdiel Janulgue <abdiel.janulgue@gmail.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-	linux-mm@kvack.org, rust-for-linux@vger.kernel.org,
-	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
-	dri-devel@lists.freedesktop.org
-Subject: Re: [PATCH v6 2/4] rust: sync: atomic: add memcpy
-Message-ID: <ayLQAamnlw863AIj@tardis.local>
-References: <20261113-page-volatile-io-v6-0-5603e527c919@kernel.org>
- <20261113-page-volatile-io-v6-2-5603e527c919@kernel.org>
- <CAH5fLggy1YryUuZV7pvAgLB-D0wHx8-1Zcp55mskr94c0jbFdA@mail.gmail.com>
- <DNMCBAWWHVWU.Z4JSDSN3W8TP@garyguo.net>
+	imf05.hostedemail.com;
+	dkim=pass header.d=gourry.net header.s=google header.b=AP+7zvZW;
+	dmarc=none;
+	spf=pass (imf05.hostedemail.com: domain of gourry@gourry.net designates 209.85.222.178 as permitted sender) smtp.mailfrom=gourry@gourry.net
+Received: by mail-qk1-f178.google.com with SMTP id af79cd13be357-930c0f9c1b1so245883685a.1
+        for <linux-mm@kvack.org>; Wed, 16 Dec 2026 09:56:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gourry.net; s=google; t=1797443817; x=1798048617; darn=kvack.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=qNVv/a63yi/WXhtPAG1r6NdSGb/x/Bsf7kNTlbn2DF4=;
+        b=AP+7zvZWrPcjgsOU1Ql42uP7xI0Z1A4wa84Yr6JxDxmNWIiCEwG4OMDS+tbeIzSNSx
+         059QlNWfK0AKRmk9YvnTdOaAG4Uyrt2ZlAR4VbfoubbA36MbaskKSO/gmLnyZbQaiOIH
+         qZRJkfKskj3f7hVGfUiBZO2crgP1xCTlK0hrMuZ3uxFXbHmpsyj6E3QA0G1Jm20dk2cm
+         +Yxx7aMJeEJi3JcKa5BYDsUtaDHEa0cT5RDxa8zuicRsd9JZh8cDq6gJOdM+RKRLWPAU
+         /VqwSYSZTX4fncZ1rr7p2+Tabzx19OQYf21CXOk34lczNbgqnmmleOmJZO5EXKJLawqB
+         2dhw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797443817; x=1798048617;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qNVv/a63yi/WXhtPAG1r6NdSGb/x/Bsf7kNTlbn2DF4=;
+        b=Xo52gNmiHzSg0EAUgZipP6bzOF5L4UFRive07uj4Q3e5RVXjL2tj0adsso7vtQ4gIu
+         qhQ2wrx3DTiCqgIYU8pz/pe7GFZQycIgXSeHDoHksoy9QKwOK/a3HhowEXtyv78bTvuS
+         1Fniwl60XWMYy8yfnPSp8xAX4ESO28eAC3C+phL+DM4QvfhkUvhjxtFO/Azgm/gjA72C
+         s9cyxVIz1QEBnS1jYj3MOd4argyQLXU9Y0ZHkbf7poZUrZdHJZaXNrh5UJsdZlHiEc2y
+         mBzpshdCKmSYX94wmf86xwtIaWZioL9NnnIEKH+Qi2e5zsZV42Q3S67g0F5VkrGZ3E29
+         aAgA==
+X-Forwarded-Encrypted: i=1; AL+hErH0GA73hc4F1cepLakMbrYejr6XuHJKpPZUYiWOcPjlApH/+b7JpEyHnqf7XTVHVHLboKP+TCPhfg==@kvack.org
+X-Gm-Message-State: AB4q+uFPeRkqBciSsSgOGhDzL4YlwKYGHwBEqYuqkIPdjF119ktgoB+J
+	9pmq0+9IsbD9WauyejXpuuKJfZOIQYHpBwFhIs6UQ9W06WUsmgIOPos8zdsjYsNG6NI=
+X-Gm-Gg: AZFdTZfa0XJqF0GMwKE6vfxfIXWdOs2COBOieeMzxVR3E8LU56HqQb+4P+okV6QsdSl
+	dmqIS3M0FMUXausnkRUrg44SJ1A+pGpuTmZmDFQ2HaZsgiJOaod14050RcBd68GNB/1JX1efHWP
+	zO7+bJ6Bf3BC6xptWLXGy0yy0LBs3L8T5xQS+qZfB3evoG6cEOKj7me/2oITgJDOlqhGPPA3P1E
+	TZV54P4ZIM2ugmLTkSc73J6BRcp9U1K0FTMutLX4yzC5DUhsHbo98PfNxGAXwM0FH8bMRunEqeI
+	MxWPVGCWnavtU9z8at+c03NB0hZpUtCbmM18WbDm1QILSa0xt4cy/h9zqA4qntprX8ar6LzwjDI
+	44dkhkWOC1NrN6YjHnadJjuPDpl+7FnmDxD6+TYOyI/oDoDp0xBWQNHPJ19OjiNF8hILIArOajp
+	/nA+nfh0KWklTGo8x85X9uyaiZprCzRxdBnF/Ma278TSI2srq752cVRBJO5IBK4+/djBpBqRfUA
+	Gz6q46UD9ykzc6wPztl+NWrrKeRlNZxrUSYvcwXT6WTuWNmrF/Hik1QLswcRzHGaPJ3gdOlwIoS
+	1xYNf6au6eUguyrJ6Ww9z/MDSUAdE/EOpjbeiiME80uGUDiezo7kHrGh711qk0EgdbYG+f+xqmy
+	WwB+FGEb7HL2cqu4Df4PikjB5grg=
+X-Received: by 2002:a05:620a:408c:b0:94b:5b51:c346 with SMTP id af79cd13be357-94d487a122cmr652929985a.24.1797443817397;
+        Wed, 16 Dec 2026 09:56:57 -0800 (PST)
+Received: from [192.168.50.27] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3f174353sm226176385a.41.2026.12.16.09.56.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 09:56:56 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <DNMCBAWWHVWU.Z4JSDSN3W8TP@garyguo.net>
-X-Rspamd-Server: rspam11
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [RFC PATCH 1/2] mm/migrate: allow migration target allocation
+ to be capped at a zone
+From: "Gregory Price (Meta)" <gourry@gourry.net>
+To: Georgi Djakov <georgi.djakov@oss.qualcomm.com>
+Cc: sj@kernel.org, akpm@linux-foundation.org, damon@lists.linux.dev, 
+ linux-mm@kvack.org, david@kernel.org, jgg@ziepe.ca, jhubbard@nvidia.com, 
+ peterx@redhat.com, liam@infradead.org, vbabka@kernel.org, rppt@kernel.org, 
+ mhocko@suse.com, tatashin@kernel.org, pratyush@kernel.org, 
+ linmiaohe@huawei.com, nao.horiguchi@gmail.com, osalvador@suse.de, 
+ gourry@gourry.net, ziy@nvidia.com, joshua.hahnjy@gmail.com, 
+ rakie.kim@sk.com, ying.huang@linux.alibaba.com, matthew.brost@intel.com, 
+ byungchul@sk.com, apopple@nvidia.com, hannes@cmpxchg.org, surenb@google.com, 
+ brendan.jackman@linux.dev, harry@kernel.org, kasong@tencent.com, 
+ baohua@kernel.org, qi.zheng@linux.dev, shakeel.butt@linux.dev, 
+ axelrasmussen@google.com, yuanchu@google.com, weixugc@google.com, 
+ baoquan.he@linux.dev, baolin.wang@linux.alibaba.com, 
+ kexec@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ linux-cxl@vger.kernel.org, sudaraja@quicinc.com, sukadev@quicinc.com, 
+ pdaly@quicinc.com, obabatun@quicinc.com, djakov@kernel.org
+In-Reply-To: <20261215113757.1239042-2-georgi.djakov@oss.qualcomm.com>
+References: <20261215113757.1239042-1-georgi.djakov@oss.qualcomm.com>
+ <20261215113757.1239042-2-georgi.djakov@oss.qualcomm.com>
+Date: Wed, 16 Dec 2026 12:56:55 -0500
+Message-Id: <179744381594.1830275.737200575510357968.b4-reply@b4>
+X-Mailer: b4 0.17-dev
+X-Rspamd-Queue-Id: 6D615100013
+X-Stat-Signature: r15764ystqo95edywdrfwg8x9r3ahf8x
 X-Rspam-User:
-X-Stat-Signature: 4h38u7fzhe3ikm6cpx4fp3nitnaozt5p
-X-Spam-Status: No, score=-22.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 94C94100010
-X-HE-Tag: 1797443589-759840
-X-HE-Meta: U2FsdGVkX1+XCaK8ZDrH+pDG70peYX0NHg4uRE0ER+M7bEZ1J2jtkUbP7eLypZENU7zxFZMkqEsendwQ82HmVN/C55UFMtCUOUhyHbqNztN6zSCQOq3yBvsu/TCqbmKIAi6Y1WNcvCuBCviR6uwr//C/9wLHPiP1MxEbYhnFw9yMtYRgeMNY+s32+P8eAOHdl7LQSPMyENNYLKiNPiP+9V+jZ5KYelDJprtJwFIs1bn7ILDGsbJ8pRIdR64F/8bceXkvV+Kue5wDAnEUp/AOLHQpxNYv6SSdux4ie9zXQJymbHxpDuakITH2+6gIp/ihQrvvhfLjjSPJH4bNyHqyesEY/LPqQJLS8uC9j1Y/sK96u+6OfIur/sk1NJo+FWECHrESZLeh0LOn6SBIXxpVhZwR+Mar3CNaXSDzai1oM6eNTmBc5pY4yWdh2XrYWSZSdsAeB5n2fh4D2JsdUc3CBipQFAC1cHUc/uYm2//BmrLI3z11/7VrMIivhuR7UvgRu1pO1PLRzikFO0rWc1NrNDRHwhpGIxx7FEDNrd53KS0t6pGdCbC1O7x1SLHnlBH6CDHtNsNm4uJQIK40Qv4gSQh4HP9ZcH0kbI2pu0fHVm0pNkBnXt5CetUUdsm+iALUmVeLFqPR2BjnoqrTp2oay63AzoBM8US2YE2vkI4KShIQMIW530u2S1uVXknYvevkn5u4E7faw1F+jMdpsbPW63BYx06TMepVhbwVLKlG+F5/hbl/I3i9DY73i/FSz4kPYyxJtvk1EE40Mpx5kaHNIojli72kECr+v1CUGDYNJH/k9a64vRpeufgiAZ7sZFwQ3xJVAzVnXfLVeB+5b8Q66DMLAWV9uUWqAGkR88dfzSG2cjz00PPmGIkh6Ikow+0WUf2xHAEinWUGusOOY5o70GYC7Cu44GWhSp+oljP/IJpR2oxAGB6lIV53RbvgbkSDAOY0DqJAstw6rg9h3tl
- v+eEaYTr
- 4TVAeuyto5ZuTtlJCNi4HE+MFqI7Lj1BJoqVOZ1eTzXVXiHCWtaff1V5wwY1oSJLBG9awi5IzTtvNyN5BxsWtcgyV4n6T2QMFs2+2EEo1xIUhFJbhBPvkVvTwIpelEqpdw+WkqDcjCmG+KF0ziZPnQExNV/YpeLCG872j6FUpzKRFSOtYfcQFCEJ32RFPZ74/A4kvUL9e1c599e3aA1H2efZXN1TMIpbAoi3iyjcbkPumm+Gnv8WzV7Grgv562OwO86wJn9M3WVUDoOX70k5tARQ9JASerTmZQJVC8OjuQ34UQaIpRRZjFuc7KdpYveG34UjzfAns0RJMuCAiBFLkmv0894Fvbv1peUTuvLAzGWNkdTS+ZETSUp5kInxx4vUNNzt7HETGdYFlH4hcoG38xCGpx0wh2Us+E7yS+v/ZWRERBOw9Bwk+d2LPWPjmBz8AvfHuI+5dJqZ+AsCgG8d6LHB+AITWock7OB03BFIX4nNbrt3V7YLfApE8H4iHeKzWv/30GdP/8K/h3k2zOdEY0PxUvp1wSFDxxjU99vDZt+QuYC9w3oJztBBXn9tj7x4j9Fg5A87tavpdxecm/APEKNxdDj6P0APUQg9UU5ChfKP3pXssoZK+Pps1Qy57jkTLxDSm6p4TT/C4xxm6AerkuWqTV8X2UfuIs1y2cwBDkWwGijay9Z/+u8qTMQ==
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1797443818-715855
+X-HE-Meta: U2FsdGVkX18VVcc8OQpYtAwgGsXj6TxSeX3TsNgD3vR9nbymNAt1Epqi5c+YomtHYrrIBQhoRX+UoYrGAxTiWhhjZ5YkVWTkXHNImWHvd2kGtwkTLY2uhplfMXT7+/wHZlYg7so4s/R+2hVh8Q/iTWETv3T6emPUo15K95W4zTXwHSpd/41rlU/56HB4mUQRBUZM7YvCQDk2+biZy3gJHe8sUAsyDuldEj/WNpPKSpbVLEm1EZFwXLyZpFWZcHRBr9rUWMxboZeAueHImg2c+87oA+HvfCgKeNxEuDvteYwDHtLRxyf93ERz57exXhFROlMJ2LvF4HThwiAOaDkBnTo4uzdlk5a/8ODD9He7hn6RRUpvtkM/7xapQuMdoXhbDSHiDyQ+hLeehSDD6BvykrgtDzpScAht+bqBoVNOpXWkvalCOWo6wc2+MUp8jF78PMQhjGEVsFw6BrnQoiRnuQ7N1jca0s57+5uGiENvXbu4wR7g3M7Lvnq1xGFeKBuBLPU6DCZyuFSHPtMRVkJlNAi5OOMLP8BlaIZ0ZTawLZxBmZ0ylXfAXmYH3DYq5nZHXLJzINWmySBPTxwQj8mLUoRXCS4c8it1aOjiOJpbbZY2CHf2xQyLYhFrFbaawaQPA092Ez48suzLNtqadnPynCTlBeeUc4QdZhcTwmiDY58tX4luiKjgafaFBEyIssXrkvWgP9tHTJshEFpymwA+lcddMnqreYaFYLtnpsS/bK/Sh/hHtVwz/GCrcbuKWV7OgvHLKlME+uWqAR0y5VZHISBT7mCK+9dhdgVQ3OivGNIEVLfraEsEPqO89cWvUg+TVSYkBFaiGlIONiMkb7CpYqIsJwaVgIMnX0+Pie3nCfmNbHYABHdK9SeOFVu0z652Z/PEIX2yZADVCNjR01vXQAVG1TrU967UBA+4KMRpADG5xkfazYy5YZd71V18T2V+M57YCfKQTqlfpn6lHnC
+ 9B0W6j1M
+ RXAw2kFSMhhl+skeRUNqj+qFshHz8nTLgKHNoT9j6kgPAdsYAjCp6fPc187wOPR4UTidNqjZQfnuCw/JGI83lRD1mihtvU2MDQJUJbG7Emb4m/9ii0KmLvfW+6/B8T/o6gX5x6qWk0ScP04rZ9pUtr8uC5lhnMLbL13heQMsGsm1X0QYbLe+Nt7hpCRrb2D8vPN5PT5cltIX4/79bunTf1Drivylsp5Lx3MI0lwBKsSzfevmBwhR1PqrrNEb7PvPjvaIQs9ODF+qwnOe7eAvqlGxwYZTO9c2sac523VCfnywdGBMr3ZeRuPr3TlKQCPVE5iEZbgG7T8KubbXF6xfiDjRdiF7PO309ZksssdW6L+OUlu4rK25fQqdohDM+ZtLn/c7/Ehmu/lYEtiz68K7bbILX5TX5l31u0D93wkhb1Dnkdjwu/opeJ7jXfoYOvfaXxp+Qy9TeAxr4+1YiSSMtWwn29LwTQPWfJicmBsKzG3XcDOQ9+KDIIBR6fRYG7J4hOgIYypqw+q4XYzTMhkAFzaOXWJzcB0Vt7SoS81wfFUOdRIq7+H2xZo9fjwcl973wJvz0
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -145,102 +141,58 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 16, 2026 at 05:40:52PM +0000, Gary Guo wrote:
-> On Mon Dec 14, 2026 at 4:49 PM GMT, Alice Ryhl wrote:
-> > On Fri, Nov 13, 2026 at 2:15 PM Andreas Hindborg <a.hindborg@kernel.org> wrote:
-> >>
-> >> Add a helper to copy `len` bytes from `src` to `dst` using byte-wise atomic
-> >> memory operations. This is the concurrent-safe counterpart of
-> >> `core::ptr::copy_nonoverlapping()` (the equivalent of standard C's
-> >> `memcpy()`). Because of the atomicity at byte level, when the copy races
-> >> with another concurrent atomic access (or when a normal read races with an
-> >> atomic read), or with an external access (from DMA or userspace), the
-> >> behavior of this function is defined: the memory is copied at (at least)
-> >> byte granularity.
-> >>
-> >> The helper is the building block for higher-level copy operations that need
-> >> to remain defined under racing accesses, such as the `SysMem` I/O backend,
-> >> which copies to and from memory that may be shared with hardware or user
-> >> space.
-> >>
-> >> The implementation forwards to the kernel's `memcpy()`, which is
-> >> implemented in a way that byte-wise atomic memory load/store instructions
-> >> are used.
-> >>
-> >> Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
-> >> ---
-> >>  rust/kernel/sync/atomic.rs | 36 ++++++++++++++++++++++++++++++++++++
-> >>  1 file changed, 36 insertions(+)
-> >>
-> >> diff --git a/rust/kernel/sync/atomic.rs b/rust/kernel/sync/atomic.rs
-> >> index 6d27898add42..d25627fa6557 100644
-> >> --- a/rust/kernel/sync/atomic.rs
-> >> +++ b/rust/kernel/sync/atomic.rs
-> >> @@ -848,3 +848,39 @@ pub unsafe fn cmpxchg<T: AtomicType, Ordering: ordering::Ordering>(
-> >>      // per LKMM.
-> >>      unsafe { Atomic::from_ptr(ptr) }.cmpxchg(old, new, o)
-> >>  }
-> >> +
-> >> +/// Copy `len` bytes from `src` to `dst` using byte-wise atomic operations.
-> >> +///
-> >> +/// This is the concurrent-safe counterpart of `core::ptr::copy_nonoverlapping()` (the equivalent
-> >> +/// of standard C's `memcpy()`). Because of the atomicity at byte level, when racing with another
-> >> +/// concurrent atomic access (or when a normal read races with an atomic read), or with an external
-> >> +/// access (from DMA or userspace), the behavior of this function is defined: the memory is copied
-> >> +/// at (at least) byte granularity.
-> >> +///
-> >> +/// Implementation note: this is currently implemented by the kernel's `memcpy()`, which is
-> >> +/// implemented in a way such that byte-wise atomic memory load/store instructions are used.
-> >> +///
-> >> +/// # Safety
-> >> +///
-> >> +/// Callers must ensure that:
-> >> +///
-> >> +/// - `src` is valid for atomic reads for `len` bytes for the duration of the call.
-> >> +/// - `dst` is valid for atomic writes for `len` bytes for the duration of the call.
-> >> +/// - The memory regions `src .. src + len` and `dst .. dst + len` do not overlap.
-> >> +#[inline]
-> >> +pub unsafe fn memcpy(src: *const u8, dst: *mut u8, len: usize) {
-> >> +    // SAFETY: By the safety requirements of this function, the following operation will not:
-> >> +    //  - Trap.
-> >> +    //  - Invalidate any reference invariants.
-> >> +    //  - Race with any operation by the Rust AM, as `bindings::memcpy` is a byte-wise atomic
-> >> +    //    operation and all operations by the Rust AM to the involved memory areas use byte-wise
-> >> +    //    atomic semantics.
-> >> +    //  - Copy between overlapping regions, which `memcpy()` does not support.
-> >> +    unsafe {
-> >> +        bindings::memcpy(
-> >> +            dst.cast::<kernel::ffi::c_void>(),
-> >> +            src.cast::<kernel::ffi::c_void>(),
-> >> +            len,
-> >> +        )
-> >> +    };
-> >
-> > It was previously believed that bindings::memcpy is not treated
-> > specially by LLVM, but it looks like that isn't the case (or if it
-> > used to be, I don't think it is anymore). Should we ask Rust about
-> > using the unstable volatile memcpy intrinsic instead?
-> 
-> I used to believe that this doesn't affect Rust, as Clang is involved in
-> lowering `memcpy` into `llvm.memcpy` intrinsics, and Rust just turns
-> `bindings::memcpy` into a `memcpy` itself (where copy_nonoverlapping would
-> generate llvm.memcpy).
-> 
-> However, it turns out that the SimplifyLibCalls pass can also make that
-> transformation, so clang is not the only thing making that transformation.
-> https://github.com/llvm/llvm-project/blob/main/llvm/lib/Transforms/Utils/SimplifyLibCalls.cpp
-> 
-> So if we don't have volatile memcpy intrinsic, the best way is to ensure that
-> all platforms have `_memcpy` and we call that instead.
-> 
+On 2026-12-15 03:37 -0800, Georgi Djakov wrote:
+> diff --git a/mm/migrate.c b/mm/migrate.c
+> index ba7732389a84..64f515bcc00c 100644
+> --- a/mm/migrate.c
+> +++ b/mm/migrate.c
+> @@ -2336,9 +2336,35 @@ struct folio *alloc_migration_target(struct folio *src, unsigned long private)
+>  		gfp_mask |= GFP_TRANSHUGE;
+>  		order = folio_order(src);
+>  	}
+> -	zidx = folio_zonenum(src);
+> -	if (is_highmem_idx(zidx) || zidx == ZONE_MOVABLE)
+> -		gfp_mask |= __GFP_HIGHMEM;
+> +
+> +	if (mtc->zone_idx != MTC_NO_ZONE_CONSTRAINT) {
+> +		/*
+> +		 * The caller requested a specific destination zone ceiling.
+> +		 * Reselect the gfp zone bits so that gfp_zone() yields that
+> +		 * zone; the allocator still falls back to lower zones if the
+> +		 * ceiling zone is full.
+> +		 */
+> +		gfp_mask &= ~GFP_ZONEMASK;
+> +		if (mtc->zone_idx >= ZONE_MOVABLE)
+> +			gfp_mask |= __GFP_HIGHMEM | __GFP_MOVABLE;
+> +#ifdef CONFIG_HIGHMEM
+> +		else if (mtc->zone_idx == ZONE_HIGHMEM)
+> +			gfp_mask |= __GFP_HIGHMEM;
+> +#endif
+> +#ifdef CONFIG_ZONE_DMA32
+> +		else if (mtc->zone_idx == ZONE_DMA32)
+> +			gfp_mask |= __GFP_DMA32;
+> +#endif
+> +#ifdef CONFIG_ZONE_DMA
+> +		else if (mtc->zone_idx == ZONE_DMA)
+> +			gfp_mask |= __GFP_DMA;
+> +#endif
+> +		/* else: ZONE_NORMAL ceiling, no zone bits needed */
+> +	} else {
+> +		zidx = folio_zonenum(src);
+> +		if (is_highmem_idx(zidx) || zidx == ZONE_MOVABLE)
+> +			gfp_mask |= __GFP_HIGHMEM;
+> +	}
+>  
+>  	return __folio_alloc(gfp_mask, order, nid, mtc->nmask);
+>  }
 
-Do you have an example that shows `bindings::memcpy()` would be compiled
-to an intrinsic instead of a call to the our C function? Or there may be
-some discussion about it?
+Maybe i'm missing something, but i fail to see how this isn't solved by
+the caller just passing these gfp flags directly in the mtc rather than
+having the extra field which then just selects these gfp flags anyway.
 
-Regards,
-Boqun
+If the issue is that core migration overrides certain values
+unexpectedly, we should fix that shouldn't we?
 
-> Best,
-> Gary
+-- 
+Gregory Price (Meta) <gourry@gourry.net>
 
