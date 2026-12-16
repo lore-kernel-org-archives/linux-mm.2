@@ -1,141 +1,151 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 13A84606A31D
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 15:12:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EFDAD606A321
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 15:14:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=kBRRkkc8;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=bjoaRii9;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=tDZyWbDm;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=FZg/4knV
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=I4NP1yvc
 Received: by kanga.kvack.org (Postfix)
-	id 3B7CB6B05B7; Wed, 16 Dec 2026 10:12:06 -0500 (EST)
+	id C956B6B05B3; Wed, 16 Dec 2026 10:14:09 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 38F836B05B8; Wed, 16 Dec 2026 10:12:06 -0500 (EST)
+	id C46566B05B9; Wed, 16 Dec 2026 10:14:09 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 27E306B05B9; Wed, 16 Dec 2026 10:12:06 -0500 (EST)
+	id B354E6B05BA; Wed, 16 Dec 2026 10:14:09 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 0BAAF6B05B7
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 10:12:06 -0500 (EST)
-Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 989821609FE
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 15:12:05 +0000 (UTC)
-X-FDA: 85550186610.10.1B04886
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
-	by imf22.hostedemail.com (Postfix) with ESMTP id 908F5C0015
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 15:12:02 +0000 (UTC)
-Authentication-Results: imf22.hostedemail.com;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=kBRRkkc8;
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=bjoaRii9;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=tDZyWbDm;
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b="FZg/4knV";
-	spf=pass (imf22.hostedemail.com: domain of jack@suse.cz designates 195.135.223.130 as permitted sender) smtp.mailfrom=jack@suse.cz;
-	dmarc=none
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 980676B05B3
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 10:14:09 -0500 (EST)
+Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 1ED4580A6C
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 15:14:09 +0000 (UTC)
+X-FDA: 85550191818.14.0C967B7
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	by imf03.hostedemail.com (Postfix) with ESMTP id AA41620017
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 15:14:06 +0000 (UTC)
+Authentication-Results: imf03.hostedemail.com;
+	dkim=pass header.d=ibm.com header.s=pp1 header.b=I4NP1yvc;
+	spf=pass (imf03.hostedemail.com: domain of agordeev@linux.ibm.com designates 148.163.158.5 as permitted sender) smtp.mailfrom=agordeev@linux.ibm.com;
+	dmarc=pass (policy=none) header.from=ibm.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797433923;
-	b=LtLF34/ah/HIHS7WoVtuO7R8MTF8ysvvqu36iTF1JlQ5QVU8peDMvYWTyzyrojdgz+Ieex
-	rMaias/3fFtNH6dlsx1reUSFApdGwbeP8F2mc5WrILNqgGrySJYjyceldYYzZmh8zEmHm8
-	1wYurZa1TfHFrHvMcgbHAUD0J/DFTlM=
+	t=1797434046;
+	b=dfPlLduoFl6L2wrdGIFLEbjOsaixwlV+7lklE29DtMptaWSyHXdm+E2d+pYPeFaZCH1Gb2
+	jMk9B+E5lhww5gSZAAuxiZTN4/x2OPcOl5HcASC+MlHoEhlSrdm0+QAXiAXYDnPx3ceOL2
+	56o3V0Nz+DBXZEHj82upY/Cxvfe49HM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797433923;
+	s=arc-20220608; t=1797434046;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=KH5aqhv+udzh7jyEsVLu5xHfWDIXi05sCTRkJCRDZMY=;
-	b=OQ6DtG81/j04J/loSdnx+b8txJnqPZmY1ASNy2uiuP+CHnP1rjDOwd//gfpKv7BEwRc4rq
-	RWtrc0C4asThpWwY0qlLsklIaCXruvPlX4MMMyD1QTSHRt2+lHbNm2IVHhGvFTC2O/mDkl
-	DP2WCl5zIN6gfCQvP3OAxr3v9PImbho=
+	bh=xPp+tZdsezzB/VTb8Q0WgjHvoLEsvBgqN7XihSxMZo8=;
+	b=BBdsSIST79LaSVBn1wu9c96X63f4xBkEc9JvUjDTb1zj4inrK1p9OWfmbW0CB0l5cRmi1v
+	bCjqFpbtoEs0zcoAvxNsgdFKuP5XyZhv6RfhgPIAkabgv0FxXyCiO7BNrjkee3HkO9Yie5
+	9Gy6Ahjeo8OmKOO2SkSBiKfYYNkVjgs=
 ARC-Authentication-Results: i=1;
-	imf22.hostedemail.com;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=kBRRkkc8;
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=bjoaRii9;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=tDZyWbDm;
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b="FZg/4knV";
-	spf=pass (imf22.hostedemail.com: domain of jack@suse.cz designates 195.135.223.130 as permitted sender) smtp.mailfrom=jack@suse.cz;
-	dmarc=none
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 1B17B22BED;
-	Wed, 16 Dec 2026 15:11:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797433910; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=KH5aqhv+udzh7jyEsVLu5xHfWDIXi05sCTRkJCRDZMY=;
-	b=kBRRkkc8m0q7wTWN0LyQ6LUh9q2bKBtIId2Q5R/Q9sJUnFvuULVI+R8tjkS9c6X1evgNFS
-	XsXs8CQ8ejP7E/+Bt0C83COm8ZYnD3tqDNc34IxnLAt3GZ/jzZXNtwWRxD/tO3KLYiSsu5
-	R7Vbi+7Hag1uLw+vRYPdeUxt/KVEpnU=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797433910;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=KH5aqhv+udzh7jyEsVLu5xHfWDIXi05sCTRkJCRDZMY=;
-	b=bjoaRii98IjxddusXAS4sCO8x7hTY0qGGXtu/YiBMjSTdF3r+hhR5OVgOL+fHDp+8IuJlF
-	0tlXU30kykBXiTCQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797433909; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=KH5aqhv+udzh7jyEsVLu5xHfWDIXi05sCTRkJCRDZMY=;
-	b=tDZyWbDmsw415i5lVnSRSTZfj8fafKTILmN760KhzatF/rnZSb3N2DIYq+sPR8PnzOALm2
-	lgxWycgzl9C1mqXffF9IIE99LVMJ4/CHOamTU2Y+D/FxtOEJ/u/5uDdRDx3qOpCN+SWoE6
-	LIR6QHSqfXfZSDqzzv7n9vRROLqRg2M=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797433909;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=KH5aqhv+udzh7jyEsVLu5xHfWDIXi05sCTRkJCRDZMY=;
-	b=FZg/4knV1LnwJsKK0eU/H786xuF5lTtzFeKAYxaDy2/oTsJO5NypwLsUQu3hq6aFp9/Gc/
-	gjei5nth6NSPQvDA==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 7E75813408;
-	Wed, 16 Dec 2026 15:11:47 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id b23fHTOqImviUAAAD6G6ig
-	(envelope-from <jack@suse.cz>); Wed, 16 Dec 2026 15:11:47 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 2C3F813D9C1; Wed, 16 Dec 2026 16:11:47 +0100 (CET)
-Date: Wed, 16 Dec 2026 16:11:47 +0100
-From: Jan Kara <jack@suse.cz>
-To: Christian Brauner <brauner@kernel.org>
-Cc: linux-fsdevel@vger.kernel.org, Christoph Hellwig <hch@lst.de>, 
-	Jan Kara <jack@suse.cz>, Alexander Viro <viro@zeniv.linux.org.uk>, 
-	Amir Goldstein <amir73il@gmail.com>, Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>, 
-	linux-nfs@vger.kernel.org, linux-block@vger.kernel.org, linux-mm@kvack.org, 
-	Linus Torvalds <torvalds@linux-foundation.org>
-Subject: Re: [PATCH 5/6] docs/vfs: document where flags of an open file go
-Message-ID: <v36yubiv5jvnlddhqyh27awdl4eppiaa7eecfrohlrzhvxtvww@z2kf3etipxto>
-References: <20261214-work-fmode-cleanups-v1-0-5ca8e0129dc6@kernel.org>
- <20261214-work-fmode-cleanups-v1-5-5ca8e0129dc6@kernel.org>
+	imf03.hostedemail.com;
+	dkim=pass header.d=ibm.com header.s=pp1 header.b=I4NP1yvc;
+	spf=pass (imf03.hostedemail.com: domain of agordeev@linux.ibm.com designates 148.163.158.5 as permitted sender) smtp.mailfrom=agordeev@linux.ibm.com;
+	dmarc=pass (policy=none) header.from=ibm.com
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGC0MBC2360757;
+	Wed, 16 Dec 2026 15:13:57 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pp1; bh=xPp+tZdsezzB/VTb8Q0WgjHvoLEsvB
+	gqN7XihSxMZo8=; b=I4NP1yvcYAiyidp51g67YbNCuR0ABzSiKdrtkHncma67zJ
+	1MJx9KtoORLzblaHp6HBkIKJhXnFHHk2TAffMwDxcN0YMuGKlP2iGAFv2txV3qtI
+	SXONQo+HAl/AXQ+AOlGUhK9k6/d3hUxiAqNu++HAtF4ROKu3KhJew3Ccj5v3FxnE
+	EyK79ClNCg2QPRuj48aop28ezHx2IhjH4Wq9V06roB7APeDHvNNIzDOkE87z+t7G
+	dkEIxLYREYV/2Iy2aN6Kl0RPxOb3RZZZcGOtDAvQi+6SwaZ0Aaf/zdPg0R2Yx+7/
+	sGwS0zoiTBqXgooEwLaikRc6dWageT4pQ6uFUT0Q==
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgygfwngc-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 16 Dec 2026 15:13:57 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGBnaMK944160;
+	Wed, 16 Dec 2026 15:13:56 GMT
+Received: from smtprelay04.wdc07v.mail.ibm.com ([172.16.1.71])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jhj3h6u5x-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 16 Dec 2026 15:13:56 +0000 (GMT)
+Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com [10.241.53.102])
+	by smtprelay04.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BGFDtpE40567298
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 16 Dec 2026 15:13:55 GMT
+Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 1855858056;
+	Wed, 16 Dec 2026 15:13:55 +0000 (GMT)
+Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 8618E5803F;
+	Wed, 16 Dec 2026 15:13:51 +0000 (GMT)
+Received: from li-008a6a4c-3549-11b2-a85c-c5cc2836eea2.ibm.com (unknown [9.68.17.117])
+	by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTPS;
+	Wed, 16 Dec 2026 15:13:51 +0000 (GMT)
+Date: Wed, 16 Dec 2026 16:13:49 +0100
+From: Alexander Gordeev <agordeev@linux.ibm.com>
+To: Catalin Marinas <catalin.marinas@arm.com>
+Cc: Muhammad Usama Anjum <usama.anjum@arm.com>,
+        Andrew Morton <akpm@linux-foundation.org>,
+        David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
+        Ryan Roberts <ryan.roberts@arm.com>, Will Deacon <will@kernel.org>,
+        Mark Rutland <mark.rutland@arm.com>,
+        Anshuman Khandual <anshuman.khandual@arm.com>, Zi Yan <ziy@nvidia.com>,
+        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
+        Samuel Holland <samuel.holland@sifive.com>,
+        Peter Xu <peterx@redhat.com>, linux-mm@kvack.org,
+        linux-arch@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 0/9] mm: distinguish HW PTE pointers from SW PTE value
+ pointers
+Message-ID: <393da0d3-d6fd-4a52-a926-5b9a1e8bc5ce-agordeev@linux.ibm.com>
+References: <20260922-pte0-v3-0-5670b8cb9059@arm.com>
+ <avtAQCkvRr1xkxMF@arm.com>
+ <959a843d-f579-4aa7-8299-c6e9c5d03812@arm.com>
+ <awB57BlYzicAJzqr@arm.com>
+ <a979ee95-5cbb-44f9-b6c2-b86a0a350abb@arm.com>
+ <ayKlLfTTNqEuKocJ@arm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261214-work-fmode-cleanups-v1-5-5ca8e0129dc6@kernel.org>
-X-Rspamd-Action: no action
-X-Spam-Score: -13.01
-X-Spam-Level: 
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 908F5C0015
+In-Reply-To: <ayKlLfTTNqEuKocJ@arm.com>
+X-TM-AS-GCONF: 00
+X-Proofpoint-ORIG-GUID: ZZM3LA9C_zQjyRyWbpxoh_8zeVX2EWI_
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA1OSBTYWx0ZWRfX4IBn92jULYci
+ 9t1uxrnwzmp4S5wSM6699uFP74I1fNWGhYbGkzpJo7+eWtYoMzUZHGI0XaW4IWyNZ2juW7g6+XN
+ d9JEstNy5S5+icvpl0Zt/rr2/4BWpr8=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA1OSBTYWx0ZWRfXyi/GwpdNedMm
+ U97Twbougw1lh6NYIaoHEmQEKmySQQHRQM7SpPCoPv4caaqIn1NwbirmfvcnlCE0m06VYICiDfP
+ CgkcoMldo3f0CRrDRp5F0yM2Co0ryTiKYHFIjWEQYEI5QwnOTPWGKxUs5R5Uu21BKN5u0j8TWC/
+ QDh2d4WsJBF2tRFuqXw2KlSFCQ6H/eF5YkZ+kVmQOG5tYtFlmEtkFrsNISj4sZSaAacuiekklwV
+ C9N+rzvNnIikDQEF10+5jtJpWH8a6nELsUKFwUYzWoOfqLB/clmA9rhoKvu/hPGoT2uXeVANgUx
+ X9U9tRwRKSQkUYypie/zTSR/Pv3c/tn3Rw1SwKGa3oTygcl9rql/gGEp1jmtFgIJmyl726O6liI
+ 9zbwZe0OZTFkh5bUrVQkntXE14+jcODd2PTMBQHhVCIE+yNfO3L4xbDN8T8K49doCuZrINu0s6o
+ B3kcrbgSd6//q/I0K1g==
+X-Authority-Analysis: v=2.4 cv=PdVqFShd c=1 sm=1 tr=0 ts=6b22aab5 cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=RPAguUmqI05RnhZpHS0A:9
+ a=CjuIK1q_8ugA:10
+X-Proofpoint-GUID: ZZM3LA9C_zQjyRyWbpxoh_8zeVX2EWI_
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_03,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 phishscore=0 malwarescore=0 priorityscore=1501 spamscore=0
+ lowpriorityscore=0 suspectscore=0 clxscore=1011 bulkscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160059
+X-Stat-Signature: uidhz13neo19ph1caum1omgd54sbmfop
 X-Rspam-User:
-X-Stat-Signature: kio98xdap99dgy4t636smjxbpa5e956u
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797433922-568153
-X-HE-Meta: U2FsdGVkX1+5YJ0LZT+nEq/hs62R9rZqK78vGXLRQk9stvSrlAKeBMTz/yyb9Z+1/bJdY3nC2zxSBgHbJgA4orfcMReDO3DQgx8G5uWxfPMf1pqfmabhhRbW4CyQNAW39Nv6hsAaRkNQ/Al3TnNDZr9yF21BEmg5Bs4UNmAgHQ23/Dc/utmP2TeAArOR5Z36SIVKtBc9ymdwWXgupZ9a/aPRK/z6ReyNkEkolehzRAnH/LZt8wLunpF1q2hl3//mG18imbxlfXou8slsD2p3ARLEZBGCwOvheLLsdpFmT8T5Pm7pZoMlgJ90JZmj5iXATe8qp0jZ2O6jxQUbmBrDwNEQ7zod/ZmmUsm9k3WiiX3yvK/A6SsCYxSvdSm7EdtM1isFMZoiEQvvRqhVVHZWu+rbe0sT5OoHbJXxT9RzENdoFl6xqnrcIgkEGQ0aM8IOoYmMrXyTmjeuZ0lfawNZKkkXXE5VgE8DDg6uijwDroWoUYwSOQxYMOAEVTtcQsAVv4Ix9WPz0LRqP/vI2ct1xaE9vZGjZ7OwDJsWL93zxGTZS6592DzJ2NPHPsPHYvXr4Y2EjoUyIOpme6Af+yJmXBu8M9Zu98o/l9/jlH5Cl1UPMkH0B4HqrvrWb7wCLMX4NFHHG1/xzYIYNUi1VADSfbdf5bNQV+0nSEI0R5LmKBl0xOqc6tIJXoUt5ZX7DO7vLNp6jg+4D18f5xnm3526Xg/LhnO+7dIZzZMy5YF7tEy9JfF//VixqeQEKhhJLkWlvmVYmYPlpwjgknVSK3JMKa6ZokjZB+flPyvQhh7OlJuGFW79bjFSCR3wTq26FcesAiRrBtoSRTmDtjSlxcYJNLKfOszPtwID3+1b1aLJukjoRPpTG1rUgo8qDAb4PF2A2XQtpcCP/5FKuMnl7qGFg4VC8gWqXwn6ilyn81YBcfWFsrCLRaIpoA9TpshCLK+5Popp6YpMF9dM/sup3r8
- 98HaKTkd
- nQdAgY2pHTKa1GbuKg3IO5wVxX5WmF2B3iU8MfxJ8nD6herizNs5JrkLtLUPOu/VdxSi4YKtj/f4kfTj5DXdSGRkwz/BWXPdf7FNmnMQ2P9cIXv448/oyAKy6cFwg+fWDszV41L9PIcPg4T4ZsZly14DRrs8Q4ZK9dIkmL9omTBJkRSpBHL7HZdVDE9QWl5+qTzeiKuekGNwPgm2d/psdKekroaLE8U7KqpuNk7qyNLwmqGIhuYGq4wGm8uJaZLWHLJDSs5YCOBKH/Uw58/ptadmW+z8Qt96qT2he9tOZ/Pos7NUxWuCI+i28Zmrd2cyN2ZK9QIdc6RHAjm4YeW+EHGtgrRR6mp6NB2xXgj4SBoZF8dT1N+15IAQqSEycYbYLGqMwswMvGXYMxm5rCM9ct6EPzKelI22l0j2vnlm4Jok2PMap7CD28UPetqRxjPJXqVOZ9b3hQawwX9BaV+Y+oRsHGksJJ+gmagwA
+X-Rspamd-Queue-Id: AA41620017
+X-Rspamd-Server: rspam09
+X-Spam-Status: No, score=-4.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1797434046-657009
+X-HE-Meta: U2FsdGVkX1+pYfrIWfZIuRs+nCAy7ohtHxI1S9tlUtc3/GiqJFPVEgy97WvwnpWmFdGoVSvz3ZAwyLvoal5M3aSM8wwa1JRBRNpjSJomKoMu5wRXpdwHJ0SdOv/cOH8qqV4gyktWjqC+2wA3YvXguCMDEmMNuKHsHxhsAp6WVwQXEfvEK29G+8jQHnPRNh1bcOnz7FPOq2fzFfhyEzmy50KJvGvzmUbhTERSIuC5i8FHQ/ulTaDhI+xDnLm75bmButBEgAOf1n2+YcLU9M5gO05CO7+bhItL1No5alVGnmagbsuyrfM4lI1nrG2hX+BK9/3UyhSBQI2Fh0uF1zPEg0CUYHci/prVkr/oSmqQGpsohp0rPjRhCPill1+pSNMSZ6v5i4n+Sv8CuWuHNbmw+KyxDmz0aE2AN4X24Knfq2LjJ0hkyIjBpBBo0uA1v2pyDoDxUp31s9hhZyxStP4gfpFgotKQlBJVrtW9EYliQO/7SI5BM8kYIQKQ+/DrUjpmyDk8go3s1IJbybZcCMeTJXvhBKiTN9CuOPVzppS4ffXhrHhu0rbh2A5OJwtb1ElU0aVpqvwgK+2qBwoWAZn63MkShLgBm8RNHZGKAyN8EVtkkv4c8nQOZriOws5AAr78Vb/nBlHDpfkN+ZMCDSDUEPinjvDcyCOn2ge7NjRabR7osL2Ir4AC5y40RB3ELRCnJZIohJg45oDQRkkysZFby8pzB8y3ELGpRVgi6TJcbUH5BK0yDjTYt7rW5UUypLBxDAQdpG3+uSqHv1ZNKnkMhOmXXo+Gy+Yi2uNBjg+0Ugur8mYorD3hpBoSZCZALwnzqt2wrkFEMEmKoe4RMREQ5ZIqph5Etx8nSq00n/zJcxu8lF5jo8haBnxn6oKy/luGTsAaSUUXLPpxgB0SMtT7LCpO9LaZUgkQx/szrwz0eGGqpT3Pd+0OhcC5dTzcfaeuR7IP4xJ+mQkbkLEuRJ+
+ dwjalNb5
+ 4CZ03H5zJtZ9RubIPdG/Q4rrUNUJQjzso+660X4ohk0YT5OoyeOFOlkU0u8qYo4p+QMPiZZ+SH6otO4+B+4xe6/E30vh2NOMuTtfTCLJ749mz3wyLMD7fPqQan1HmJF2MCLXo6LOFgETCtiXvHJP0/a2BmDqZ0BaaE7BSoaLJojbKnvHDQfMu7SUFWRgRC9KYNvCUjZct6bDxCmQIOQgTRjWmi9M25xe0HjkxPjVdL80LoIT+n9urTCpFkwTaXFEqB2Qs6DaUTWMNqC27X1D6x7jjjDIycY2gROXBNNHCz9XsPmqRPPHE1HCYLv4+oygR9TmvwCch4jl227OQAc6coJjTokWD6Jg7YaGrW8ed+CGDljQffXmFvoeXt9LVakzjYt6fGyFMtnKHbDoYvmiSf5u+0CoqzVxwibQzKl4VYD8hAuvtV0feTxdzKgioCFmxnIYS
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -144,91 +154,21 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon 14-12-26 23:56:09, Christian Brauner wrote:
-> We keep getting requests for new FMODE_* bits for flags that have a
-> better home. Let's document where a new flag for an open file should go
-> so that FOP_* flags, internal open flags, inode and mapping flags and
-> private_data are considered first.
+On Wed, Dec 16, 2026 at 02:50:21PM +0000, Catalin Marinas wrote:
+> > > Anyway, that's not my code, so if the mm folk are happy, please go ahead
+> > > with the generic series. I may wait enabling it on arm64 until the
+> > > opaque pte type discussion is settled.
+> > 
+> > The arm64 is going to be the first user and then others would follow. Generic
+> > side maintainers are happy with the current step by step approach but they
+> > want the arch user first. We are in a deadlock right now.
 > 
-> The examples are the requests we got this year: keeping the mappings
-> of a file out of the reverse mapping, telling ->atomic_open() about the
-> intent of an open, marking files that support dma-buf I/O, and the
-> directory EOF handling that ended up as FOP_DIR_EOF.
-> 
-> Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+> I don't think we are. s390 seems to be going ahead with this and it
+> doesn't depend on the arm64 patches.
 
-Two formulation changes below.
+Yes, we could be the first user.
 
-> diff --git a/Documentation/filesystems/vfs.rst b/Documentation/filesystems/vfs.rst
-> index 9ab182dbbd73..5c5df3e74cd6 100644
-> --- a/Documentation/filesystems/vfs.rst
-> +++ b/Documentation/filesystems/vfs.rst
-> @@ -1201,6 +1201,54 @@ in the filesystem eventually ends up calling the device driver open()
->  method.
->  
->  
-> +Flags of an open file
-> +---------------------
-> +
-> +There are several places to keep a flag for an open file and they serve
-> +different purposes.  ``f_mode`` is a single 32 bit field that the VFS
-> +tests in hot paths and we're short of FMODE_* bits.  So before adding a
-> +new one go through these questions in order:
-> +
-> +1. Is the flag the same for every file that uses a given struct
-> +   file_operations?  Then it belongs in ``fop_flags`` as a FOP_* flag.
-> +   For example, FOP_DIR_EOF tells the VFS that a directory can be
-> +   parked at a fixed position once it was read to its end.  Whether a
-> +   file supports a feature at all can also be expressed by the
-> +   presence of a method, the way ``->init_dma_buf_io_ctx()`` does for
-> +   dma-buf I/O.  Anything that can change after the file was opened
-> +   (O_DIRECT, the layout of the file, ...) has to be checked for each
-> +   I/O anyway.
-> +
-> +2. Is the flag only needed while the file is opened, e.g., to tell
-					     ^^^ "is being opened" to
-stress this means "during the time of open(2)".
+Thanks!
 
-> +   ``->atomic_open()`` about the intent of the open?  Then pass it down
-> +   with the open as a kernel internal open flag like __O_REGULAR and
-> +   don't keep it around for the lifetime of the file.  The internal
-> +   open flags share their bits with the O_* flags of all architectures
-> +   so we're short of them as well.
-> +
-> +3. Is the flag a property of the inode or of the mapping rather than of
-> +   the open file?  Then it belongs in the inode flags or in the flags
-> +   of the address_space.  For example, keeping the mappings of a file
-> +   out of the reverse mapping is a property of the mapping no matter
-> +   which file it was opened through.
-> +
-> +4. Is the flag private to the code that provides the file operations?
-> +   Then keep it in ``private_data``.
-> +
-> +5. Is the flag per open file and set or tested by the VFS?  Only then
-> +   does it belong in ``f_mode``.
-> +
-> +That leaves flags that are per open file and passed between other
-> +subsystems without the VFS ever looking at them, e.g., set by a
-> +filesystem and tested by io_uring.  None of the above fits those.
-> +Bring them up on linux-fsdevel before taking an FMODE_* bit for them.
-> +
-> +Flags that aren't open flags never go into ``f_flags``.  fcntl(F_GETFL)
-                     ^^^ maybe "open(2)" to stress you mean flags of that
-syscall?
-
-> +returns ``f_flags`` to userspace, the values of the O_* flags are uapi
-> +and differ between architectures, and fcntl(F_SETFL) changes some of
-> +the bits.
-> +
-> +
-
-Otherwise this looks good. Feel free to add:
-
-Reviewed-by: Jan Kara <jack@suse.cz>
-
-								Honza
-
--- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+> Catalin
 
