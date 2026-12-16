@@ -1,65 +1,65 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 347D7606A326
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 05:45:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3287E606A31F
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 05:46:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=inUYGuPR
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=chpV/iON
 Received: by kanga.kvack.org (Postfix)
-	id C504C6B05B1; Wed, 16 Dec 2026 00:45:49 -0500 (EST)
+	id 350906B05E5; Wed, 16 Dec 2026 00:46:04 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id C27B36B05E5; Wed, 16 Dec 2026 00:45:49 -0500 (EST)
+	id 3276E6B05E6; Wed, 16 Dec 2026 00:46:04 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id B3D7A6B05E6; Wed, 16 Dec 2026 00:45:49 -0500 (EST)
+	id 23D416B05E7; Wed, 16 Dec 2026 00:46:04 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 7B9BF6B05B1
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 00:45:49 -0500 (EST)
-Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id E4015140109
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 05:45:48 +0000 (UTC)
-X-FDA: 85548759576.04.BE663FC
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf06.hostedemail.com (Postfix) with ESMTP id 4A90918000E
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 05:45:47 +0000 (UTC)
-Authentication-Results: imf06.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=inUYGuPR;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf06.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id F3A016B05E5
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 00:46:03 -0500 (EST)
+Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 8E6EAA858C
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 05:46:03 +0000 (UTC)
+X-FDA: 85548760206.27.A6AE7B6
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf01.hostedemail.com (Postfix) with ESMTP id E10064000B
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 05:46:01 +0000 (UTC)
+Authentication-Results: imf01.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="chpV/iON";
+	spf=pass (imf01.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797399947;
-	b=qSXdxX1PpsD7QXpr/mCHGa73hHWBeTMyKqY4/sc5fAvXo7feb0WnxgO5D/tbUpBf72DAqz
-	NArdAbdqFNDAViJpo/+YJLrxKqS5dTzwkDN7HrHNn+YwxR/EFROmaMrPMbqagg3Lfz75NN
-	pvubMGIZn0oRpOdOfK4Ljz6sfcV/WLY=
+	t=1797399962;
+	b=bAlpZWmvFJvAVg9E6j+3G2HVfo7amPjwzVn+HwW9H7XbuB4/V+3FS3ZJW/GBdaN/mmOkkM
+	zulHojc8wRlFD7MW8usbIAG/kK19Q1TdlxE9RlwplPOqND6zSfoM6uLuPPy5BTchujilG0
+	YRMgoHznWdV/qLIcs7SU/tAH4jAxLmE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797399947;
+	s=arc-20220608; t=1797399962;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=eC6r5I6mGly4ECZgJg5FzulKHM72U84BIOdb7bAjXUQ=;
-	b=U7WVkqJhCoiyd2jol4yJCDgWln0YpkedYIX7gqFFszExAXv3TTgx9ItvN2wch1ETK4HEyr
-	nJESI+fMBbaW142Nx/Es1p7pZ/0vfpn41RPN5m4OV4bFJlTrCc5nA8/o7wAxr978+qzYWo
-	zjHmLJLICraIr3h6AuokDmaRfNMTDqo=
+	bh=/RyvfbqzHta/sNP40F5MYOrpDpLkjO0CoJbx0yClfC8=;
+	b=c+86JLvtVjaZvTDeTn0QGDZwdJ3JD0p65ljDGeZZJQjEqcy+FKO1TWep5M0CoHZhPeekKa
+	S3ua2+0gYHIHBMebUMOb0HWkRoh0LChIBYo8bFAFpyQbsQx2U6snCWyru3GPCD/1CPAa4O
+	M4zvUMbsNgNXI1fvJwAPD6C1xCSr2yw=
 ARC-Authentication-Results: i=1;
-	imf06.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=inUYGuPR;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf06.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org
+	imf01.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="chpV/iON";
+	spf=pass (imf01.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id CE06C6244F;
-	Wed, 16 Dec 2026 05:45:46 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BCF491F0156A;
-	Wed, 16 Dec 2026 05:45:32 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 3319141986;
+	Wed, 16 Dec 2026 05:46:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BC691F01567;
+	Wed, 16 Dec 2026 05:45:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797399946;
-	bh=eC6r5I6mGly4ECZgJg5FzulKHM72U84BIOdb7bAjXUQ=;
+	s=k20260515; t=1797399961;
+	bh=/RyvfbqzHta/sNP40F5MYOrpDpLkjO0CoJbx0yClfC8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=inUYGuPRtmXKCAHnVUmvrHS1G2FclK7HytmPHUXJim+HUrgF5DRfy0srIz6ldrtrk
-	 SH6GrdUGc/06X3S0VINJfwwTZhc9TmqBQcIGKtS6hnajY5BuFWCqJUCGGw17TTK3ak
-	 I1nRsvUh2AAp+5zEzLzWcFNdAGxQm35ZNuGzooXoduq0V5dK0OkYKGcDP4G0cVTkGO
-	 wfCNa+2lYCumkB51UxnVWrMVaT8nJ7BDUVZwCq8rZs8VPN6+VeGMFmwDNNZ8I1NRAa
-	 3DmitWr+VykeaFKxoPR2r5GAxVwJr/MTfIRBzKa42vFdwx1QcIdJvTDsGaADhXARgi
-	 ttpMB736PXWbg==
+	b=chpV/iONP5gIyO3GsUQXFlndic5WBSW9M0P32JBBF+T/XFb7N0NiU1akZVwiA7v1I
+	 YLt3+XwsftjaidQTR1v3yqJ+wvIGQbJw3x0loAo6V1QSU7agaD3wDeZrtXR8uqSxhX
+	 oGxGNuxSEw9FHO3M+ujaDHOhxeackSDQJmUCLpV8CSqlIza0uwo1BipvNQr/9mvXuP
+	 Kre/Ooe+n6YV1730z9LTpFpeoCpv0oHHj61NbebpHC0Vfs+3ZwoySm5xhXv/UYSou4
+	 /LuKXi8Q1xGx0qO5dEUpyI2KX5rmX5y9ARoQXFrN6B4RnL05bHBoOre5XEXsKVi0hx
+	 k5t6d6eXH3R3Q==
 From: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
 To: linux-coco@lists.linux.dev
 Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
@@ -104,27 +104,27 @@ Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
 	linux-mm@kvack.org,
 	kvmarm@lists.linux.dev,
 	patches@lists.linux.dev
-Subject: [PATCH v12 30/37] swiotlb: Use the shared allocator for the late default pool
-Date: Wed, 16 Dec 2026 11:08:00 +0530
-Message-ID: <20261216053807.127524-31-aneesh.kumar@kernel.org>
+Subject: [PATCH v12 31/37] swiotlb: Align early pools to the CoCo sharing granule
+Date: Wed, 16 Dec 2026 11:08:01 +0530
+Message-ID: <20261216053807.127524-32-aneesh.kumar@kernel.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261216053807.127524-1-aneesh.kumar@kernel.org>
 References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: 34qfkfx9kp814ff1mg3z93xw9doxkkao
+X-Stat-Signature: jgggrtis6685wrhpwyofssbwqmhnjmsz
+X-Rspam-User:
 X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 4A90918000E
-X-HE-Tag: 1797399947-933905
-X-HE-Meta: U2FsdGVkX19Od4etQNUvZvFH5Z3tQm9B0IwpI4q2uLZWyMOXKONUItkMSi7f08m1Yaisf740jek/ywX5gJx+JdgTWJI+S4CnOQ3Nh1qQnhyrTQtZte5mOv4UDL0P2C09lDN9O2mbwdLOTiZlD+TMXhwv5yO3OcE8FGUE2vQ8J2UaNXwkAEZo/YfbQE/dMmSUEa80NeGIAE9Xr/2FI2zNHgn7BDrq6LMxi1Y0rDcbv3n6wR2XFMF/BApYdsgtGKoHD80gfkG+Z/7tsuUTCayVYDAxxi5vPrP+bfvcVDJhj+0eRkY43z28MdSY16OqQoCbODqtGPIUQTKUN51BtQ61v50j6tHlgapU+mZ4ol08/i/nLlQBulfGWHsWQlpgiDTfmIegrlxsmYEe+Vpz61NedctjgiFgqFB05R48p3E6YjKyOLX3JU0GNCOQkUIDOP6Fr5IaTQ6jYnTwVJ4Bc0N3ZiNV3qVjKmmCp85LwcO1sPC8hlYE/zWVGBw+6fzdIBhsMI0bHJvvyyTCJ18+EHCPbEwvViNwz8u0Lzwnw8jma8xTvHLp3weG2p/WwgLsdBSfh4Ghk5RwZrAhsgUczgEwo9mRCS5oxi1f/oCUVgBB5+IwSYeQmkkLyNX0nyPLWjWKQd0hIexZPavIkWEtgX3uP1jbtAZuKIU83AdfyEJ+6bPJ8Utu7KVBO1pjsAV/KNlki0Xt8fIDtJnWSv94119eBKKwvFzQtBXIIoiA1+WbdqgLMPjpi3LeYo2rSi0dBwPg5s/2s9Rs4h2tokhVmLl89gUt7TjyEFsv8nvpa2Uq4Do+EkjL1Rf9cruJFwHdeuS6iKMElXQ1/hxfnSVlVmLxC7a9PotPLgK252oYnQ+1W84oXyspRDLyp/jeVqvRuuO8GUtWI2Y/n2ScXMxV9RnLJt5SPaMCgpNBJDBSPxB610N9zdxwPwShsbtH2roT4QjkHjzBeXcry875BYxwECE
- uZb4qami
- BZNI3GD3Hp0WfEJsQ9zHznz/62qiVjXFy4t9bbPqWGsp5D4PkwVniY2t+CKfkqxGGkrTrISE37ELmfNVBbTXTAMVwzp69zEcRDUjv93wt9RqclY0yEA5LOVl4ArdjSz0C/BNQXVqvIvYyzdbkF1SMI8A0/iQcYqtbS/l6qx54Kegn58T80s9pI/g5/9ZeiK8XeRstJpE/PVXRO7iLGiex5tK2nl0Lb+y8wJOx7+NWNHHrbwrFN3YD692BkGGkECAUh0kY/hRF6luvZJd3pSJ5PVI3fdhdcVtEZOB8NPA1//1UJMrSrfRZklX3cg3RpGV8nJUJ+FO701wvjfcomg1HX8/PFIQ7AfXRrW80CJmmcEJS9j8b6ZNypCHu46rssELB2zzmDKo/Hs5KOWSL55E4aJYPr4VcfwNKWrwGpD+kXb6Z3pRKoT9ajVh6Zy5EQueassGSiEcYBZq5Qm0=
+X-Rspamd-Queue-Id: E10064000B
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1797399961-830273
+X-HE-Meta: U2FsdGVkX19LCjo9kGXQyLHWOvFqmbrdiKjjzQzxT04ugfww4Fpy2ho4wY0MyWazY2IhTJK4aesi9H7CtAqru6kSajuV660AusVjHdudok0WzA3fUvHLGb5f+lDd3VcJ+6X9tWeDuZhSNj/j5ZZKfeCyd3fmsifrgjOanvYk9wcY7DyM2HYDEi9t2LgyDACu71QHNKznx28SH254OB7y2+AN7tCKFyR4RdHg+RtNJqeJg1Dkbhm4AS4c3u+IFFSjdl16ZbCQ0UEdOGoy4JDXFf8mZwbgMqTI1B/t7Zrzt7AaVKcMIIaHOThPTywX6WItoXxMR8nK3pfjgeT5wVau2NjlNycJJVXv/XI8dvCHPW7aE6NpqUtutl2eBMQOzncd5IGzF8s9iMWKXI1IB+TWVOVCzJNQSypbf4fPi+YpkO3ErRU2UT0YOXP8VkxPq9JKbwOxT3cryFBqqZXrLloUZKmeJ6yY2T3MYmr/TKQtx6ZsnFbEj+CT3soxs3jQLxUTb8yGVXDSzG5hSIxnPQaRsR//pX7TQ8iXsk3ht0Ie7RWWgB8xYkp57KkcpvaZTvC/fcb5Pk1MI9DKhwlF7MVaV5wp3rD3zCgYq74wbaTExBOEFmMjlNUVn0RPDF6i4Y9j2Fk/p+BWf+COBWkP1DSw9rD63WaaIhkpNVcHWFjR5BuiNj3etfwQ5WRpuG/ize4+Ax1RL6h9WpeWzQ4NvDamSuhXsMLAJUIhuqOf3AultG2hT0KL+JuzWfiuUCzaDCvCsnEGUSeTgWvY5cwjJCGVqd/IpmlKgbulSM7fj/rZhyCZZ/Ylb1cdtV5jdRleTuyGYYHzhfQEUCRMiL1ypJllA+7PhZ6u8ZCGVu4UEcVkC5Ny4cBFcvqqZXjdeIPouhqrPe5tfhP++1m69p5TMsd+L367Ff/q6n9kYAdsnC+U+k//3ZON0IB58h82VJtJHFYtQaKoXdu4VOxBbhQkklG
+ IuZvcrn9
+ h6X7g3eENZgvto0tNXV2L8QjpvTIzy0ACskHspXYHtfT6UxTsobadQz57Fgtqv/i+b3OhAtK2AEDsP0dKI8A13vMaiEPvWCDd6Se6VFS++mZVWOWxav9JE4F2uJckHHDoXmLlZcBH9Hgdv5J7yoQyqRajtCajb70Sk2jX+lIzVNTya2HfRDVSV+W10eEa0CZ5NxWaG2fQfaamXgqGWs24QqZTL1si5MiDALxRiHD6wDj8Drs3cCbELiz4/J7Ze9elHVkGHyo/J4t+ZlCPKsUAct7MaoOps2emmkfenjbwDKEMk+WGr2yml6yh+GzbT+IKyr9lfrhtdz8n2X3RTLHnju9JtfmVXIkKeWCSAaNpeOQFDfQGqD4cebvQbGRpsLvlmLDorxtZVrUVnhAo+JAgCoHacN/H7sAkppIL0ZYApJIGnXLvKR4ZYvwWmePdOwomVjgcM3MPln8cgsJ6L0p+Hn6oHb9QZSCowjxeaSgICDn3Ce409ju9zciETf1mIhXwluCE4xwJ46iW316TSmyGrzpfZdYmMcIwr0gR
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -133,169 +133,72 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Allocate shared late default-pool memory with alloc_cc_shared() and use
-cc_shared_alloc_size() to derive its usable slab count. Leave granule
-rounding and memory transitions to the common allocator.
+Align and size the early memblock pool to the CoCo sharing granule size.
+Use the same rounded size when the pool is transitioned and released.
+Leave the slot count unchanged here. The following patch makes the
+allocation padding available to the SWIOTLB suballocator.
 
-Use the requested order rather than the actual allocation size for
-allocation and remap retries, so each retry makes progress even when the
-sharing granule is larger than the request.
-
+Cc: Marek Szyprowski <m.szyprowski@samsung.com>
+Cc: Robin Murphy <robin.murphy@arm.com>
 Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
 ---
- kernel/dma/swiotlb.c | 79 ++++++++++++++++++++++++++------------------
- 1 file changed, 47 insertions(+), 32 deletions(-)
+ kernel/dma/swiotlb.c | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
 diff --git a/kernel/dma/swiotlb.c b/kernel/dma/swiotlb.c
-index 14c5ecfad1dc..c9468bbcb40b 100644
+index c9468bbcb40b..6aac6947890d 100644
 --- a/kernel/dma/swiotlb.c
 +++ b/kernel/dma/swiotlb.c
-@@ -549,8 +549,8 @@ int swiotlb_init_late(size_t size, gfp_t gfp_mask,
- 	struct io_tlb_pool *mem = &io_tlb_default_mem.defpool;
- 	unsigned long nslabs = ALIGN(size >> IO_TLB_SHIFT, IO_TLB_SEGSIZE);
- 	unsigned int order, area_order, slot_order;
--	bool leak_pages = false;
- 	unsigned int nareas;
-+	size_t alloc_size;
- 	unsigned char *vstart = NULL;
- 	bool retried = false;
- 	int rc = 0;
-@@ -582,10 +582,16 @@ int swiotlb_init_late(size_t size, gfp_t gfp_mask,
- 	nslabs = SLABS_PER_PAGE << order;
+@@ -369,7 +369,8 @@ void __init swiotlb_update_mem_attributes(void)
  
- 	while ((SLABS_PER_PAGE << order) > IO_TLB_MIN_SLABS) {
--		vstart = (void *)__get_free_pages(gfp_mask | __GFP_NOWARN,
--						  order);
-+		alloc_size = PAGE_SIZE << order;
-+		if (io_tlb_default_mem.cc_shared)
-+			vstart = alloc_cc_shared(gfp_mask | __GFP_NOWARN,
-+						 alloc_size);
-+		else
-+			vstart = (void *)__get_free_pages(gfp_mask | __GFP_NOWARN,
-+							  order);
- 		if (vstart)
- 			break;
+ 	if (!mem->nslabs || mem->late_alloc)
+ 		return;
+-	bytes = PAGE_ALIGN(mem->nslabs << IO_TLB_SHIFT);
 +
- 		order--;
- 		nslabs = SLABS_PER_PAGE << order;
- 		retried = true;
-@@ -594,21 +600,37 @@ int swiotlb_init_late(size_t size, gfp_t gfp_mask,
- 	if (!vstart)
- 		return -ENOMEM;
++	bytes = ALIGN(mem->nslabs << IO_TLB_SHIFT, cc_shared_granule_size());
  
--	if (remap)
--		rc = remap(vstart, nslabs);
--	if (rc) {
--		free_pages((unsigned long)vstart, order);
-+	if (io_tlb_default_mem.cc_shared)
-+		alloc_size = cc_shared_alloc_size(vstart);
- 
--		nslabs = ALIGN(nslabs >> 1, IO_TLB_SEGSIZE);
--		if (nslabs < IO_TLB_MIN_SLABS)
--			return rc;
--		retried = true;
--		goto retry;
-+	nslabs = alloc_size >> IO_TLB_SHIFT;
-+
-+	if (remap) {
-+		rc = remap(vstart, nslabs);
-+		if (rc) {
-+			if (io_tlb_default_mem.cc_shared)
-+				free_cc_shared(vstart);
-+			else
-+				free_pages((unsigned long)vstart, order);
-+			/*
-+			 * order records the requested size; nslabs
-+			 * includes allocation rounding. Halve the request
-+			 * so retries reach IO_TLB_MIN_SLABS. Halving
-+			 * nslabs could repeat the same request
-+			 * indefinitely.
-+			 */
-+			nslabs = ALIGN((SLABS_PER_PAGE << order) >> 1, IO_TLB_SEGSIZE);
-+			if (nslabs <= IO_TLB_MIN_SLABS)
-+				return rc;
-+
-+			retried = true;
-+			goto retry;
-+		}
- 	}
- 
- 	if (retried) {
- 		pr_warn("only able to allocate %ld MB\n",
--			(PAGE_SIZE << order) >> 20);
-+			(nslabs << IO_TLB_SHIFT) >> 20);
- 	}
- 
- 	rc = -ENOMEM;
-@@ -625,15 +647,6 @@ int swiotlb_init_late(size_t size, gfp_t gfp_mask,
- 	if (!mem->slots)
- 		goto error_slots;
- 
--	if (io_tlb_default_mem.cc_shared) {
--		rc = set_memory_decrypted((unsigned long)vstart,
--					  (nslabs << IO_TLB_SHIFT) >> PAGE_SHIFT);
--		if (rc) {
--			leak_pages = true;
--			goto error_decrypt;
--		}
--	}
--
- 	swiotlb_init_io_tlb_pool(mem, virt_to_phys(vstart), vstart, nslabs, true,
- 				 nareas);
- 	add_mem_pool(&io_tlb_default_mem, mem);
-@@ -641,12 +654,12 @@ int swiotlb_init_late(size_t size, gfp_t gfp_mask,
- 	swiotlb_print_info();
- 	return 0;
- 
--error_decrypt:
--	free_pages((unsigned long)mem->slots, slot_order);
- error_slots:
- 	free_pages((unsigned long)mem->areas, area_order);
- error_area:
--	if (!leak_pages)
-+	if (io_tlb_default_mem.cc_shared)
-+		free_cc_shared(vstart);
-+	else
- 		free_pages((unsigned long)vstart, order);
- 	return rc;
- }
-@@ -654,7 +667,6 @@ int swiotlb_init_late(size_t size, gfp_t gfp_mask,
- void __init swiotlb_exit(void)
+ 	if (io_tlb_default_mem.cc_shared) {
+ 		int ret;
+@@ -436,8 +437,8 @@ static void __init *swiotlb_memblock_alloc(unsigned long nslabs,
+ 		unsigned int flags,
+ 		int (*remap)(void *tlb, unsigned long nslabs))
  {
- 	struct io_tlb_pool *mem = &io_tlb_default_mem.defpool;
--	bool leak_pages = false;
- 	unsigned long tbl_vaddr;
- 	size_t tbl_size, slots_size;
- 	unsigned int area_order;
-@@ -681,19 +693,22 @@ void __init swiotlb_exit(void)
- 	tbl_size = PAGE_ALIGN(mem->end - mem->start);
+-	size_t bytes = PAGE_ALIGN(nslabs << IO_TLB_SHIFT);
+ 	void *tlb;
++	size_t bytes = ALIGN(nslabs << IO_TLB_SHIFT, cc_shared_granule_size());
+ 
+ 	/*
+ 	 * By default allocate the bounce buffer memory from low memory, but
+@@ -445,9 +446,9 @@ static void __init *swiotlb_memblock_alloc(unsigned long nslabs,
+ 	 * memory encryption.
+ 	 */
+ 	if (flags & SWIOTLB_ANY)
+-		tlb = memblock_alloc(bytes, PAGE_SIZE);
++		tlb = memblock_alloc(bytes, cc_shared_granule_size());
+ 	else
+-		tlb = memblock_alloc_low(bytes, PAGE_SIZE);
++		tlb = memblock_alloc_low(bytes, cc_shared_granule_size());
+ 
+ 	if (!tlb) {
+ 		pr_warn("%s: Failed to allocate %zu bytes tlb structure\n",
+@@ -456,7 +457,7 @@ static void __init *swiotlb_memblock_alloc(unsigned long nslabs,
+ 	}
+ 
+ 	if (remap && remap(tlb, nslabs) < 0) {
+-		memblock_free(tlb, PAGE_ALIGN(bytes));
++		memblock_free(tlb, bytes);
+ 		pr_warn("%s: Failed to remap %zu bytes\n", __func__, bytes);
+ 		return NULL;
+ 	}
+@@ -690,7 +691,7 @@ void __init swiotlb_exit(void)
+ 	io_tlb_default_mem.nslabs = 0;
+ #endif
+ 	tbl_vaddr = (unsigned long)phys_to_virt(mem->start);
+-	tbl_size = PAGE_ALIGN(mem->end - mem->start);
++	tbl_size = ALIGN(mem->end - mem->start, cc_shared_granule_size());
  	slots_size = PAGE_ALIGN(array_size(sizeof(*mem->slots), mem->nslabs));
  
--	if (io_tlb_default_mem.cc_shared) {
--		if (set_memory_encrypted(tbl_vaddr, tbl_size >> PAGE_SHIFT))
--			leak_pages = true;
--	}
--
  	if (mem->late_alloc) {
- 		area_order = get_order(array_size(sizeof(*mem->areas),
- 			mem->nareas));
- 		free_pages((unsigned long)mem->areas, area_order);
--		if (!leak_pages)
-+		if (io_tlb_default_mem.cc_shared)
-+			free_cc_shared((void *)tbl_vaddr);
-+		else
- 			free_pages(tbl_vaddr, get_order(tbl_size));
- 		free_pages((unsigned long)mem->slots, get_order(slots_size));
- 	} else {
-+		bool leak_pages = false;
-+
-+		if (io_tlb_default_mem.cc_shared &&
-+		    set_memory_encrypted(tbl_vaddr, tbl_size >> PAGE_SHIFT))
-+			leak_pages = true;
-+
- 		memblock_free(mem->areas,
- 			array_size(sizeof(*mem->areas), mem->nareas));
- 		if (!leak_pages)
 -- 
 2.43.0
 
