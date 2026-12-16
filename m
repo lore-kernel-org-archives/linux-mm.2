@@ -1,94 +1,94 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 44F1F606A31D
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 14:13:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8A2BB606A324
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 14:19:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VZAt5bUF
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=T4XwASY5
 Received: by kanga.kvack.org (Postfix)
-	id 46C286B05B2; Wed, 16 Dec 2026 09:13:22 -0500 (EST)
+	id 8E7B76B00EF; Wed, 16 Dec 2026 09:19:09 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 41D696B05B3; Wed, 16 Dec 2026 09:13:22 -0500 (EST)
+	id 8BE6A6B05B1; Wed, 16 Dec 2026 09:19:09 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 333776B05B4; Wed, 16 Dec 2026 09:13:22 -0500 (EST)
+	id 7D4C46B05B4; Wed, 16 Dec 2026 09:19:09 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 1329A6B05B2
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 09:13:22 -0500 (EST)
-Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 9955080A09
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 14:13:21 +0000 (UTC)
-X-FDA: 85550038602.01.E35FE8C
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf08.hostedemail.com (Postfix) with ESMTP id 019F5160016
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 14:13:19 +0000 (UTC)
-Authentication-Results: imf08.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=VZAt5bUF;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf08.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id 618AC6B00EF
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 09:19:09 -0500 (EST)
+Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id EF085A87C7
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 14:19:08 +0000 (UTC)
+X-FDA: 85550053176.20.347E273
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by imf03.hostedemail.com (Postfix) with ESMTP id 1E3E420005
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 14:19:06 +0000 (UTC)
+Authentication-Results: imf03.hostedemail.com;
+	dkim=pass header.d=arm.com header.s=foss header.b=T4XwASY5;
+	dmarc=pass (policy=none) header.from=arm.com;
+	spf=pass (imf03.hostedemail.com: domain of catalin.marinas@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=catalin.marinas@arm.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797430400;
-	b=2o94yyeR0GVakMYEnG98847axxsyERECK3chVJqe6b9568fVyfuQN/j9DU0Cq5jhocJpK1
-	YyxoqNA+9twdCJpS95UVj9YstRyGliWIRpSWh4CV79S5hF4EK1K2yITABeORbAEDze3Ksy
-	dzjYlMSUzVvk8zxXeeigmenmX8/jPew=
+	t=1797430747;
+	b=xuf5CgnSmb5hJC2eFUjVU026/keLtD8dj/kpRVfL+l0r95DtiVoeYSzExkbXWq0FEl/Y0t
+	em+zyaB0tX1VYYNavEAMiElyNUxVJAeO2qomSfWkX/VIM1XwcRq2Pnoun6EMVBmNvt26jm
+	9H8D3pFjrDi80rToYXdMa6WT3jRtuU8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797430400;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797430747;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=rbkshWWiyyMDitfCeVeeeNmzph7KS+VHCqkTGRiJfDk=;
-	b=ZZHMNuTg5xuhqMVUY35Mhd0qHDTYnyjxxvCM/7Ks7xQ3JGTM8sQRUIywJNRODMwBZc3YGy
-	Kh+yPAKZlRKGbcOsM2iQDOE71SLg/ADKQZwHzzh6M7Bb1UIy13NJR7Ax4WjVrYGecTQFNn
-	w6gvy19wc/5iDM/s0iCCb0HfOG+Ruik=
+	bh=mzcmjGBw0gGTxi/c6FTU8i/s+BjGP5V39p+mLL71ZB8=;
+	b=je/ut0GBj1/3WtocQmBvNPQea3OQS82FU/n0a46H/SS8OhIoHL1MsXKU5I3wQmvRj2z37I
+	KEHsR1TfG2pcfm1niFuruHBHftDBFCtw21eQ/g7/rKhMPBqteio5ndA1flSyYeuwafA7Ur
+	GxqIrO91nHKv3Bun4vRJ4UqfuaCfEXY=
 ARC-Authentication-Results: i=1;
-	imf08.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=VZAt5bUF;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf08.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id D48A060E3E;
-	Wed, 16 Dec 2026 14:13:18 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 339CF1F00936;
-	Wed, 16 Dec 2026 14:13:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797430398;
-	bh=rbkshWWiyyMDitfCeVeeeNmzph7KS+VHCqkTGRiJfDk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=VZAt5bUFHpkMCeVAZarMYbjAvc88wsa0ZK68C1CtwOmkffWWX+GcEmPW76pj5pe4h
-	 l/5fk7ErW1s+qHQM0aVKtNMWGj5UNEywwMXj96+wIJNJQG6T+VVLP+PUoU6rfreRwK
-	 Ussdl8c0r7k0MXkIqsXTFJFLnJh7wvANZ0BKDJ7TQXDnyDed4E0DXwZtxqPP3kT7RF
-	 VjCU5MKISHqzYZYkbum1CMapSbz5u/YNS/Uq6wSxeKruQiNaz9bNRM8axdVqDpc0q0
-	 PtkSQzmOQS0lKua3SPc+li7pAv4jPoSCgySx+L31fmnj8GqqHjhwUgl6+jzMYWpXSi
-	 x9ug7RfMNUZWw==
-Message-ID: <sashiko-outbox-273181@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] writeback: yield wb_switch_rwsem in
- process_inode_switch_wbs()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jia Zhu" <zhujia.zj@bytedance.com>, "Christian Brauner" <brauner@kernel.org>, "Jan
- Kara" <jack@suse.cz>, "Tejun Heo" <tj@kernel.org>, "Alexander Viro" <viro@zeniv.linux.org.uk>
-Cc: linux-mm@kvack.org, hannes@cmpxchg.org, mkoutny@suse.com
-In-Reply-To: <20261215141252.22749-1-zhujia.zj@bytedance.com>
-References: <20261214124906.60735-1-zhujia.zj@bytedance.com>
- <20261215141252.22749-1-zhujia.zj@bytedance.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	imf03.hostedemail.com;
+	dkim=pass header.d=arm.com header.s=foss header.b=T4XwASY5;
+	dmarc=pass (policy=none) header.from=arm.com;
+	spf=pass (imf03.hostedemail.com: domain of catalin.marinas@arm.com designates 217.140.110.172 as permitted sender) smtp.mailfrom=catalin.marinas@arm.com
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 8965B143D;
+	Wed, 16 Dec 2026 06:19:03 -0800 (PST)
+Received: from arm.com (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 80C253F628;
+	Wed, 16 Dec 2026 06:19:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797430746; bh=beFrj/nXzeb6/oqNcFBonBtaDcdD+WENghn/oFuJEtM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=T4XwASY5LzTuakopLai+NZwa/nHAQdCmVWKOW+URGQ9TqfqFJXzU2k9hGx2Tug0xG
+	 tpJ444TnesiqrrWSzgtG4ekxQlT8Ql7wicW/d7qAe82BKq3Wupnq+77C59cE1DbjK2
+	 aGLVIpLEjca9tiJE0lFya2w6Mz3DunxFCVTO2U/I=
+Date: Wed, 16 Dec 2026 14:19:02 +0000
+From: Catalin Marinas <catalin.marinas@arm.com>
+To: Muchun Song <songmuchun@bytedance.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>,
+	Brendan Jackman <brendan.jackman@linux.dev>,
+	Zi Yan <ziy@nvidia.com>, Harry Yoo <harry@kernel.org>,
+	Alexander Potapenko <glider@google.com>, linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org, muchun.song@linux.dev
+Subject: Re: [PATCH] mm/page_ext: skip kmemleak tracking for early sections
+Message-ID: <ayKd1qyZLzkpyg_7@arm.com>
+References: <20261213103641.857677-1-songmuchun@bytedance.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 14:13:17 +0000
-X-Stat-Signature: n951n4yzmdafj8fe9btahtq9rn3nacbq
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261213103641.857677-1-songmuchun@bytedance.com>
+X-Rspamd-Server: rspam11
+X-Rspam-User:
+X-Stat-Signature: 81wed9pd1kjdcjk847cyy5ioh549h87a
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
 	autolearn=ham autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 019F5160016
-X-HE-Tag: 1797430399-537402
-X-HE-Meta: U2FsdGVkX1/XKkSyOFiPGiTwepLmrcLy07alYEHWyRZ5GVMUqaF5SL+7bFnlv2Vid7zJzB4QTFMBYXfFb2EX9DV2Qdvmrq6lwPuRqoQ8sWApDlqJ4AAop+dvUiCgKK1LYuLjzZuHqDUFuNBS7VtnDkNzH8cIlbZ08CWUwYCkzOGpY6lxwgKE/3jnRJ7aBzui1N+yQySPuYikDD3C0ko4klUTrKOiEmWSLXbH/kSxUXYFKuJSbBqBpj0QHJrVlJX3Fe+1iVBU0/9XamNOPQs1lRG3m6RrEuaEYeWhjL4f8vi+V1yRK6174J3FXoFsoM+49+D2rRackiqMVw0nnM4Wwq77i8X+S09QoZZu5jJq8g5wIMRQNwy8+AN1mcZ3Cdqb///pIEwpcqS8BUNpRZ7TQh14OEjAiGL9KJtyZNnK1QSUKtsySIn/tXlg7+4KsCyUEmPwDu3kPryGfsLDbOFYRqR8a8g9wafPOoaLkT3j/cib/CzrNjY5fwPobAegYBEAOJhMIsHwssIdHtT0yaP1sxwaPuUL3MaZmXhdT89SypDAi1r+WhCcjm3abJrE0knidQKU1Pab9TpPKgSeEBw9OA2Z82i9MP7mpCn2Eg7u5yRWrJh/ir0vkEHsqNBvAoKv6G5fsdFYOT382DrYP0bKkit2fNzBxIQPuqIL3bEr+EkNu+NpW6h9vTMaFxbqXuDE1am0a5xkDaAIVrgf4gqCu5OuA3+5Xf8lbxkl+RCZXuaGVzJoTUqDxKV/MrCmSpihdzSptwxZae70yKOBUwsupFrk9151lP2Cf3O08SZXNSUDvl7snjtYQTjIOWPGUZ4imMXyd4I1vEU8KaykxLy5sud8dZztL1h2JyDkQ3ugMV+9H7XawH/JLitt+rinPYZ4dkhMG4TnKM8fkgr2YGD7mrMLNTZ+nY/5hrlMqeNpbS0B58BLsbe3/OZK35tCw4GEHsDMIfwSFTR1Ozz2Fna
- VEph5glV
- dn7qdbbWVVh7/DYZWNdwB8UuYNFy0U/aS/J7pzxbHizAGnd0TipQnzua+S5Pxih009NquWWDXrX/WL2lV87+tNT55x1DeOHhk0KE+Ckgrhl7LE2ZneA/ID76192OidLEgOxsJD1361HoeHqTDt91yO5ZbZrTSQGAGcOaWaSd+n979UH+zXNzHKs4FDIW1TIqMI89lhpXG/8Qwls9mbcaOhsc3UeIO4hg4NrWGv47MKgDeSHvPU1rS6GCiMz3KZNMBJDpdWwdspalgB6TBu50qhhvQ3utIkPQYvWXNc7bnUNbygGIwSSKHolQSJBthmfiCtplpJr9anNZGrCufjsmeKUE4S34p+4PlBt/Pv89iPh9qk6EgV4zyaC5SLboq20HlUtlwV/GbTu7sflJMTAAJWaxfqrfjfKZYFFFW/T3jV6CC5GCSBzpYU1PRIsQFzOTHHDSam3F+37293inZLB2T93ZIJLGOi1GcnE0PDFbmfrdDE6B8U9vbq6qjewIDFreqbOlgTaOmoJ66n3pS/WZrb+9BCapQTOIeossUGL+M1IoZx7HxUE6Cb2FKTvSvgU0KGt8dPTb9IdmH/ijQRcnyiRYvE2fkh/MTPcOIwaHIranbblsz2ZU7autDu03vHyyciBjV3ThjwQ2eoepnF4ieNH3DJU1dp+Ed21bK9OtH9XaKVtYIykIHo67SSV58y/gk0cG2+uNHcW6VEyErEzPZUctdhKbgHA3Wp2K8wLzAELKw2AJq6XHUOtsJBsSQuWhHuQ2AVHAS9/JWGNlTVKndWQUpdwXb7db6mE73DAZ4YlvUvYnqyy4P2+9RPnJMgC2PEsey
+X-Rspamd-Queue-Id: 1E3E420005
+X-HE-Tag: 1797430746-246475
+X-HE-Meta: U2FsdGVkX19urMVgOxDWV4HTjRzZEp1a5CK7s/Li/13u7tLOubzl+M9MY5zfl74xJW9bybJhAv9ezstU9S9l5mE0xy/hTXRWLEX+vhjaD04pkCzM2P/LgDYQ6pD8vV1ZjLv4Ye/c4NUCBunkuILG2V75BkYX5v4Jnuhf31XSpDEdL07fSItI8PoCfEXMM31wUPIW0653fUpI1qXEzRLe8jvKIlFrnUbwwL3Iy1ZYGkE56TKTqYGlJveG4QQICPLwptuSFuaxhphs5oswcm7Od+f+vIJWd6Ve8noXKzQAfD+Yo4tdMASssOqdrk6KtF2ccQUVoPNINUHhLm+OGRnSd6g/JNgAYdoQpVDHyl1fCYNb8In3FCL3thRQzve9/YHXczNXERxAVMLKOoYvH2dTDYt5XXRgpBRwYssj8CpCN0fL32GYoSf/08y9Rrq6Og0bDdf4hssDwvyN6tt/ohuNTrOhFpw5X106DoOfWqOYbdW6HY13M9XLnnziLXjIgqkCeXMyEwXakJRigj/JAvB0HcfVUTtDFvBdFmahy5liGL1Ay8lsQGqTzmXwKzVflq6g8zSE8HH/Sl/Dv3pZwaSr0WtTWKSixCckK0u5OyaDBzDlxuHdTS3h14r44wdHfLwJDv9cg03AgvK9g9Mfx9gLRZMKmSp+TQ18PGly90sZojVAun4Vyl2GKhBFLqPQGTifA4RqOkhKh3xILoeUAkgJkcpLv2iA7gDf1KEDwGHCVnrEodTMRCr+qblku6EmlD0vbttnFwFQnB+lo3YUqx0i3dRH16RKFrqG3xYznNtIAtvcP/w3tZMM9YqxjOA5QxY0IA66+3KMFAkKgo+VpXWLpYSMQaC40uj8YB5n/7h40o+GsrRuCJO+l7TlZFb1eDuappFiupn2PjynN+Qczdahvw04EKK5sjRL1qer8CPMxY0S2vO/u3lOSqY6g35DyVoFIZSmLak8R2rpx8s0JLr
+ yVVPbXNs
+ y49/n57faWohCSOYmapvzJlFUUDUuTmaP6TaQV7us5Q/hXWcAgUgbC+aUmuA1ZhWSBqd4rjO0E2b2Rw3gLHjKSEpifP5vHDM823E7KBi56OpFdWwerjKF7pGttndtIX4XlvKx4Fim0FcrDsiL2CvlkOJLqIGVSPnKRhTaQs2ju0FT+qH9ddmEfAqXSXeo8ini427xHAUZtOI7N0kj6/Uz6/juVCmCu2dAgevP0MBJdGAx+9RHjhVlYeNysnQBxvy65vcqDVEWV/rFFV/82SwOwDWaEJ5+g2Qx2++T3z93VK+v+xBmSvqqAKKlB5gaySM5ZoKYI36QCDhfdXFMZ81u7r2lC4F0CSLjml1j04Jy/oP5DnvCZQhGvpr/KyW0S/iVY7qtDl4oLOQpRtNXsO/NeTA3Q+redVvd/IF1UjOdBkR+U+C3rdbUD0gdfvyMmedcnL9XuB86HGJ5aOrkWZWUBfaSBAlvIoazYvXEJDlHMgXQULPNInUx216PGCpXFqZh7h6GkZBl/Ov9HtrrmPRbb2teTwTPkxlNwfAMaA2JOWreP+S100dHmQGvoP24aFQhmu/sUjqZjJhd8blyOq5lMex3Dw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -97,48 +97,25 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] writeback: missing Fixes trailer for commit 66c14dccd810
---
+On Sun, Dec 13, 2026 at 06:36:41PM +0800, Muchun Song wrote:
+> Boot-time SPARSEMEM page extensions are allocated from memblock before
+> kmemleak_init().  memblock_alloc_try_nid() with MEMBLOCK_ALLOC_ACCESSIBLE
+> registers each allocation with kmemleak, taking one entry from the static
+> mem_pool (16000 entries by default).  One allocation is made per memory
+> section, so a machine with about 2 TiB of RAM exhausts the pool and
+> disables kmemleak permanently.
+> 
+> Allocate these sections with MEMBLOCK_ALLOC_NOLEAKTRACE, matching
+> memmap_alloc() in mm/mm_init.c, and drop the now unnecessary
+> kmemleak_free_part_phys() from free_page_ext().  kmemleak_not_leak() is
+> only needed for vmalloc-backed sections, because section->page_ext
+> stores an offset pointer that kmemleak cannot associate with the
+> allocation.
+> 
+> Fixes: e662086a66a1 ("mm/page_ext: allocate page extensions early for SPARSEMEM")
+> Signed-off-by: Muchun Song <songmuchun@bytedance.com>
 
-commit 3fe575f7a006a8fbdceedecd2f987a10946fae6a
-Author: Jia Zhu <zhujia.zj@bytedance.com>
+The change makes sense.
 
-> writeback: yield wb_switch_rwsem in process_inode_switch_wbs()
->
-> process_inode_switch_wbs() holds bdi->wb_switch_rwsem for read across an
-> entire isw batch, keeping it held across mid-loop cond_resched() and any
-> preemption between unlocking the wb list_locks and up_read().
->
-> On busy storage/container colocation and short-lived container hosts, a
-> batch of up to 126 inodes with many dirty folios can be rescheduled or
-> preempted repeatedly while scanning i_pages. The accumulated runqueue
-> delays keep wb_switch_rwsem held for seconds, or even trigger hung-task
-> warnings under heavy CPU contention, stalling sync_inodes_sb() writers,
-> subsequent switch workers, and cgroup_writeback_umount().
->
-> When need_resched() is set with inodes remaining, break out of the loop,
-> drop both list_locks and wb_switch_rwsem under preempt_disable(), and
-> cond_resched() before reacquiring the locks for the remaining inodes.
->
-> 4-vCPU KVM (PREEMPT_LAZY, 8 ms dm-delay, 8 CPU hogs, 10 ms syncfs):
->
->                                         Before           After
->   sched_switch holding read lock            51               0
->   wb_switch_rwsem hold p99/max   4.7 / 11.4 ms    0.5 / 0.8 ms
->   sync_inodes_sb() wait p99/max   3.5 / 8.7 ms     11 / 181 us
->
-> Signed-off-by: Jia Zhu <zhujia.zj@bytedance.com>
-
-[Severity: Low]
-This fixes holding bdi->wb_switch_rwsem across the mid-loop cond_resched()
-in process_inode_switch_wbs().  Should this include:
-
-  Fixes: 66c14dccd810 ("writeback: Avoid softlockup when switching many ino=
-des")
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215141252.2274=
-9-1-zhujia.zj@bytedance.com?part=3D1
+Reviewed-by: Catalin Marinas <catalin.marinas@arm.com>
 
