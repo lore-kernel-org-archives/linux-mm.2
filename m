@@ -1,65 +1,65 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3CF81606A321
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 05:39:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 53441606A31F
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 05:40:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MR8KOH9d
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KqPQf3x0
 Received: by kanga.kvack.org (Postfix)
-	id 257AA6B05BB; Wed, 16 Dec 2026 00:39:47 -0500 (EST)
+	id 58C566B05BD; Wed, 16 Dec 2026 00:40:01 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 2088A6B05BC; Wed, 16 Dec 2026 00:39:47 -0500 (EST)
+	id 53C936B05BE; Wed, 16 Dec 2026 00:40:01 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 0D06F6B05BD; Wed, 16 Dec 2026 00:39:47 -0500 (EST)
+	id 42D226B05BF; Wed, 16 Dec 2026 00:40:01 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id D33CB6B05BB
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 00:39:46 -0500 (EST)
-Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id C42191C413D
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 05:39:45 +0000 (UTC)
-X-FDA: 85548744330.05.260AE0A
+	by kanga.kvack.org (Postfix) with ESMTP id 0E0EC6B05BD
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 00:40:00 -0500 (EST)
+Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 6D2D91608F0
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 05:40:00 +0000 (UTC)
+X-FDA: 85548744960.02.B3C4B37
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf15.hostedemail.com (Postfix) with ESMTP id 356CBA0003
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 05:39:44 +0000 (UTC)
-Authentication-Results: imf15.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=MR8KOH9d;
-	spf=pass (imf15.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by imf27.hostedemail.com (Postfix) with ESMTP id D74C540006
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 05:39:58 +0000 (UTC)
+Authentication-Results: imf27.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=KqPQf3x0;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf27.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797399584;
-	b=EEqxmrD6rGX8v+dlbL53vFbFZv3aYuUZvd3mA6Z3IxSKBqvX1+eJw5KjxyF3gg5Jcgrp+O
-	ZtSr3ZaR9xNJ2WwHAbvfRDmbLNlGn93i+04IKlA6e8TQrT9jVjJFIjxkF0OscMJg8mUM17
-	6LklOGaBVov+rMQkuGvXRRu5RdLSxLQ=
+	t=1797399599;
+	b=MT6CmaLz1SzCVRBylsTDv9sEF051CcE+qOiJJVIg+uNSClD8vikJ3cde688KgFlXt06YbL
+	fUpTv0lHBn8lw1WmfHgQbdps+VoVWqHJRGCdEQkT5cquGK6m3AMsn5wWIpCxEsPSE4k7XI
+	RXHXPs3axetwEhQsoNrLUfes5g4C7l4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797399584;
+	s=arc-20220608; t=1797399599;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=FlkQyuR4+McvuxWLS5Lp5NlWtzDB1aXeUnjIH9C+kwc=;
-	b=07VtwHGvplLBdtMUnzSxTFIXvUaj9QXWoSyBJLAAOtd2H+PfgsFVeJHyzunBhJSlOA5kyz
-	CiHGvFU1VgUz6sTnS4Cs48jeu0FEjFA1luXXCi0myLBKJ78/youRBABnWxeCpmA+8X4Zf9
-	3c9EVrqICzyQc8IEWq4BxcpxKE0Y13I=
+	bh=g49VQ8tAMIdfz9m4XFOPlOMsbYUB4YYvVeaQkGiWb4A=;
+	b=a4kBwtbZa2ngunGJiyUavNitVs7kPyQVxP94fHc+k63M5QHFzkHJMaNqdY1TAMepQkOqg3
+	cBlY6t7SdCkjM5loSmVSo9OWzhgDPLy1jt3mxMMP390Awxw/Co/PPPUH88miK20BO+inC2
+	3GAC/Y/txYkIkMVQ3A1kGMC4x/wTFxM=
 ARC-Authentication-Results: i=1;
-	imf15.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=MR8KOH9d;
-	spf=pass (imf15.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf27.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=KqPQf3x0;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf27.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id CA9D66137F;
-	Wed, 16 Dec 2026 05:39:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B90741F00936;
-	Wed, 16 Dec 2026 05:39:29 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 7338161F54;
+	Wed, 16 Dec 2026 05:39:58 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61DB01F01569;
+	Wed, 16 Dec 2026 05:39:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797399583;
-	bh=FlkQyuR4+McvuxWLS5Lp5NlWtzDB1aXeUnjIH9C+kwc=;
+	s=k20260515; t=1797399598;
+	bh=g49VQ8tAMIdfz9m4XFOPlOMsbYUB4YYvVeaQkGiWb4A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MR8KOH9d3lfRkPEi03UEBNlto0u+Pt+QkfIiRCKaH9djlq89qKW60sm0OH+5FN9WF
-	 Xh6rRG5C5laL1ZL0A0hMaopKGG9Xe2trNxS9wWro54/Wy6ZYc5zJwrgMAcVt5ngzip
-	 h28gCNpM3AjY4aI/m9Fgpimy4c3kpN9itwf/Alz2sCna7uORbU0Z8s3LWcuvJuQSnq
-	 YQgbX3ys+Mvz+tkUhBJ3bF4WBdRlIWRUhCJsOVUNI849S+XGhz1jMUmZWBJprqOj9K
-	 Dr+DQnEwXgR5xbbVeqf+wdoSC9opBzE8fFEB39DlhdF67SN1nVPZ7Uw4rcaI/bsP8y
-	 rwh6eh9EF/pEQ==
+	b=KqPQf3x02Z+7F3bi9P729mWNCdiESNRQLZAvX1tbHVEMLbfh7rvhTPfX47pFe7kOf
+	 Q4luPQPd1QwZoFHTPfd2f8RpJCisxxdK1bWIwaWEHwiRr53DEzc5e+EDW13C6fMal1
+	 iVQV3zl+248f94R7djFy1NTZ1XuZmOPGwu0DzHQHJLEFxFnY/IvaHY5UGjImS8QMpp
+	 4M+agap0DsX3IRwsx1l/wTPKZE2+TncYGJ2WWcvC3S3KQZkDP+ZDSQoxw4qx+2+4qB
+	 uVtNnHYJhn99WUHkAlZHL5UwoWjutzv7s5v5hQJj3rfXHrIwOKBilKhbQDBLE15Sqs
+	 0x4eeobkMngig==
 From: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
 To: linux-coco@lists.linux.dev
 Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
@@ -104,27 +104,27 @@ Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
 	linux-mm@kvack.org,
 	kvmarm@lists.linux.dev,
 	patches@lists.linux.dev
-Subject: [PATCH v12 05/37] powerpc/pseries: Clear memory after making it shared
-Date: Wed, 16 Dec 2026 11:07:35 +0530
-Message-ID: <20261216053807.127524-6-aneesh.kumar@kernel.org>
+Subject: [PATCH v12 06/37] arm64: Zero memory during private-to-shared transitions
+Date: Wed, 16 Dec 2026 11:07:36 +0530
+Message-ID: <20261216053807.127524-7-aneesh.kumar@kernel.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261216053807.127524-1-aneesh.kumar@kernel.org>
 References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: 9tqwa7ato5x7u7cgkjpjfd3qcd1x54eq
+X-Rspamd-Server: rspam11
 X-Rspam-User:
+X-Stat-Signature: yg8wutdhdghzmi11r68br4x6u4be57gd
 X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 356CBA0003
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1797399584-50154
-X-HE-Meta: U2FsdGVkX19b1xVYv4gGzZxYMWaVT+fpVyq8fwRVCxzKhDGx2BBA08IrQ6PYWEL4wOIeKYwTbqyB+sWm9BA+EtehtBr+qvzXuV+HbmgNnlGi1JfMyPPPMn86frd0ZMxG8eKtJagq/64XdEELso6MEpDn2Bly6Ko4s5PhEZcjVh9h+aKuMsWQBSU+hY1+eXGTmr5xJv0ysfckieoDGbp1BBE8taPKwO9qBoQdxiblx2yViRB7BWxdy6kiTcCyUQzPjkz0C9JWP4HDSDgisXWznGC75Y1bflUFhjVZqqYoYScEPVf3KMavZ1LYlUgFXejpkOcw5fGywDiw9Klez5S7/rG8mAvXMqyiUwAvQy4/s/msjI8011ZF6KIF+1jcf89KdlDqO/30zGfoU2RfaGecypbb+jf9OBe8VtJJ56uEtU0Zmq7/DUMIef4qwp4ChFBk2dIrt2sAhn+/ymv/Qg7dY0VFO7zNwMX2ZIq6UzbyQcuNzFD4DXUkyjkFESHrNgAGWiv984FeosINiDcPO8URa8D8Ca0++ScQgjpmRQRBToz9s5xeFbRfCo47wU/IukthqYGuoremgczlb2OgT1xEyOogtT/ujm2TlSSm2xuFY/11A5l/M01Z+MK33pTmp/jxZAKI43xxDQMiWQrqauLZWn9F7+IbVNgHoFqP6bxAgOuO11FVWZLcHANb2HSNqMnG0HRawWTeLdU0WoKLUnHPeiOmVCnjgpedONJs5OgAPdP6FVqE2RbOrFK4XYOk0UxIsCZHaEjCOmh2D/yghLr/B0FQqYBPyM3L5Od1KoLs8Dz9xt5HZnV9pURNCiG+CaElIpOgu0DLPVfUQWOrENLHX3hjeKKA/9JBEOH26HGo2SKjBTaIBSCLeslq1P/6OFz+J7WPaBfZj0WCHBvWne0Ux+JPU97MvoupaKucOOSnmI1kcQ0W/JYoHHn7hoSsGNmmeVc7e5y23FD7WZUuEMB
- nruPLXHm
- Ku9jSMuMNuidz8j27/tN4Nq1Hm5dd2w5U2Yjadejsdovyq98p35I1DIXiNOypJLZ0QAM4YRCwytblYMGPdBbcyjbECcIIdalkQFFZw/KJxVnYpiJ11hI/pxP0FvFxyjh7uUWYbpjUjCgdv8LhwVGFB8nZNp5Q5sUg4Qkjn5HB8sNBKw+sDHgrGa3o9g02gK/QUiEIibzKMIySHQKNLhAeo0Hl0a1n2H29B/YOjLjqigTlUQ1FFgeSsC9mjrRnLIU1FphQxG9l8Gsxu5R6bmY4tsvZvlfCSitc+BXK01n5bugJtQOoVYUGInARNasv/7F34q1ahjvNMZPpCnkrf9a6gfB9ukgr93laRzy1le4/M/RwYEV7GV95VHZZuQCAtGXzGSZaXn9YeW+4cpSdmF0YpBF/2v0/urF8Gu7duY4W4+K/qiLR4LKNxLSLpvy1903kBMG9Cn9Jbz6xYWz8a0OgAAfw5S/CVQex6PzWD/QQKunRwQ7iTEOkBH4Lb7GI1M70gEuYT6bInLej7XuUrndTOfCAWOxhzFUjqEkErDcsuGvjI02v1efeQEt/aORc5y2dpbz9FXf9OCB7uDcOqh9qxDz4rNz4/b6KefBxhi6WLO2jZXDKugtL449/QuxDkkon88E+5EHJvVGECwM=
+X-Rspamd-Queue-Id: D74C540006
+X-HE-Tag: 1797399598-352962
+X-HE-Meta: U2FsdGVkX18nyWV7jIpB3kocRweUp4vfXq7XYn8HIayOmiA9qljkonTViBFii85X2+mFAhRHtt5nQ6MCGWvpFfbeVK1R923ge/UHTPPVx2V7N0UzV6kEqy+mMkv0wcSnP+13j6rl2BL1eqg9+aBYWfbpRtp37jxKJl2wCkKl4lSfLMS/0DngyJdBuCTNjRWtibSFNDyq4TnmqPLLKKlOOrdylpFAt8NDTNJaRy58Mo4cJ+8v4v+dw80LenEXZaCkhdGKwQwoKx2JN0hBqmdC/qOduxbOR4Rl/dHoPTAAY282D7lPH/ZLDOlZ1JQhLeC1SdJLXP0hYiXmDze5tQ07+0M90AWWVuhnkqoviwS9ob9GOJh9p7ZmptyvCU+dc6cJ01iEuPmOB+xvCDR2QsNShjaO8SbOcCNCk1w9i5YS1eKACDLfcxepywQPXoJhs2RYhGGKKgwxgaJxBMcqTz1um/AoCJboXLTroKY29/aQME3OdIXQm/DqhtaP/o7qRXAchHrvRroIBftwdayMYb6PUfTEuyynNU75SyODei3T94XKHu8F16wa+jeWp8daq3DbPSAEp8YFkodZilgx14NxD/mm4XBTrJWg5ycLflIjDegNv9/dNDXy5G4n8Sm7enf8S9iFHeUOkcTFSRO4yaG4oxNk7SxZ/C0jHDpTnyj52VLyhbC0cf3/PZ5Gg+y0ZdtIU5Jb+28UARheI4fdM8sa73W9IxZ7J+f1OPQMW4iDxdc97mIhcuOU9j7CcCM6fwZVZLHM7Y+no/iX7sgtF6FMSDGj7JlrT/JmBanTElVvkk25fNs8aYffcRJn0gJTK67FtQ0I9kvWsT2XE1NZGn/MZYYJCR4SKQvSFpE3QiryR59SAqTO/2ktMVRZdRxS386mx/KgprYMOVDj5M32Zr467lz3n/51J+Qb8E9xdYcsYjdtyWOhX25cR9jCXTcEzW2d828y/gRKMTUTLv9nP9Z
+ beiu5y2f
+ /QyfgAHmuauCV9cOkKPrDPIsPBpXOEAhDKuWaMxUOx1freBim5OIZuL3kT/q8UgfOIkHQ0YY1H1oe8eLWxo0+vDPex7APcisbaohDvIwCHTzVEwIGmXX37Bcips8qWgP17m32rBtfT7Yd/fyhqmMFcIG816nG46LBhafIQTBhFcSp4s13sbXOZUJ2x85z23JETvjyz6jz//HS6XMn3JZKOXlEE75KlOc2lUo0JXD92ScKrRuvWEn/7OvciZAD4lrq/XdrPaEahd1ReYi2BfxYV07O+SydwH6LrAZ0/1MFAC+4XrpgXd7rpWQU9guuSDdGqZaHi/nI11yCn/MLrvdMrgaHmmZYpd6GvRRJDcTFCQIPqpcB9pExEo2JE2hIcGUz5unR1hrOFuOWm0m2/xri6wiL0Yb5xHG/cE6yZTImYLKAtCRQRdip7AUaSgwzHrPYMhpGQJcHDzGywtJ9Hp6apsR0XNvOMxVWQZhF6zBqGZ38fsVCsHBpoLl71P1A5hQJGgs/1BxLfphI6cIFm0k1lmTGZrBfuwVrLlVIJwQFRHJxMnEKiR0AoYFYKxSOpnvlpM4ay0y/rzK6NlsaWh5Z4SDlo+JqXblmIR9kTiNitE5PuVA2Wu/kDpq3+6tzTgxlTbfJ/gcmi3GdAyXoI9Pqt+Xt/pOl9nVUux/KbkTLxiPWW5wxXn9qLsU19Q==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -133,50 +133,110 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Clear the final shared mapping after uv_share_page(). Firmware may scrub
-memory with nonzero values during conversion, so clearing before sharing
-would not guarantee a zeroed result. Also clear the range when memory
-encryption is inactive.
+Zero memory at the point required by each arm64 sharing implementation.
+For pKVM, clear and clean the private contents to the point of coherency
+before the host gains access
 
-Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
+For CCA, clear after successful conversion because the RMM can modify
+the contents while returning the pages to the host.
+
+Clear the range on the no-encryption path as well.
+
+Cc: Catalin Marinas <catalin.marinas@arm.com>
+Cc: Will Deacon <will@kernel.org>
 Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
 ---
- arch/powerpc/platforms/pseries/svm.c | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+ arch/arm64/mm/mem_encrypt.c                   |  8 +++++++-
+ drivers/firmware/arm_rmm/rsi.c                |  9 +++++++++
+ drivers/virt/coco/pkvm-guest/arm-pkvm-guest.c | 11 +++++++++++
+ 3 files changed, 27 insertions(+), 1 deletion(-)
 
-diff --git a/arch/powerpc/platforms/pseries/svm.c b/arch/powerpc/platforms/pseries/svm.c
-index 7a403dbd35ee..0970f1fb76d7 100644
---- a/arch/powerpc/platforms/pseries/svm.c
-+++ b/arch/powerpc/platforms/pseries/svm.c
-@@ -9,6 +9,7 @@
+diff --git a/arch/arm64/mm/mem_encrypt.c b/arch/arm64/mm/mem_encrypt.c
+index ee3c0ab04384..25eb67138b28 100644
+--- a/arch/arm64/mm/mem_encrypt.c
++++ b/arch/arm64/mm/mem_encrypt.c
+@@ -17,6 +17,7 @@
+ #include <linux/compiler.h>
+ #include <linux/err.h>
  #include <linux/mm.h>
- #include <linux/memblock.h>
- #include <linux/mem_encrypt.h>
 +#include <linux/string.h>
- #include <linux/cc_platform.h>
- #include <asm/machdep.h>
- #include <asm/svm.h>
-@@ -53,13 +54,17 @@ int set_memory_encrypted(unsigned long addr, int numpages)
+ 
+ #include <asm/mem_encrypt.h>
+ 
+@@ -42,8 +43,13 @@ EXPORT_SYMBOL_GPL(set_memory_encrypted);
  
  int set_memory_decrypted(unsigned long addr, int numpages)
  {
--	if (!cc_platform_has(CC_ATTR_MEM_ENCRYPT))
--		return 0;
--
- 	if (!PAGE_ALIGNED(addr))
- 		return -EINVAL;
+-	if (likely(!crypt_ops) || WARN_ON(!PAGE_ALIGNED(addr)))
++	if (likely(!crypt_ops)) {
++		memset((void *)addr, 0, (size_t)numpages << PAGE_SHIFT);
+ 		return 0;
++	}
++
++	if (WARN_ON(!PAGE_ALIGNED(addr)))
++		return -EINVAL;
  
--	uv_share_page(PHYS_PFN(__pa(addr)), numpages);
-+	if (cc_platform_has(CC_ATTR_MEM_ENCRYPT))
-+		uv_share_page(PHYS_PFN(__pa(addr)), numpages);
+ 	return crypt_ops->decrypt(addr, numpages);
+ }
+diff --git a/drivers/firmware/arm_rmm/rsi.c b/drivers/firmware/arm_rmm/rsi.c
+index 0fcc4e33bd92..2c1591028b0e 100644
+--- a/drivers/firmware/arm_rmm/rsi.c
++++ b/drivers/firmware/arm_rmm/rsi.c
+@@ -6,6 +6,7 @@
+ #include <linux/jump_label.h>
+ #include <linux/memblock.h>
+ #include <linux/psci.h>
++#include <linux/string.h>
+ #include <linux/swiotlb.h>
+ #include <linux/arm-rsi-cmds.h>
+ #include <linux/kobject.h>
+@@ -146,6 +147,14 @@ static int realm_set_memory_decrypted(unsigned long addr, int numpages)
+ {
+ 	int ret = __set_memory_enc_dec(addr, numpages, false);
+ 
 +	/*
-+	 * Firmware may scrub pages with nonzero values during
-+	 * private-to-shared conversion. Clear the final shared mapping
-+	 * after the transition so that callers receive zeroed memory.
++	 * The RMM may scrub pages with nonzero values before returning them to
++	 * the host. Zeroing before conversion would not guarantee zeroed shared
++	 * memory, so clear the final shared mapping after the transition.
 +	 */
-+	memset((void *)addr, 0, (size_t)numpages << PAGE_SHIFT);
++	if (!ret)
++		memset((void *)addr, 0, (size_t)numpages << PAGE_SHIFT);
++
+ 	WARN(ret, "Failed to decrypt memory, %d pages will be leaked",
+ 	     numpages);
  
- 	return 0;
+diff --git a/drivers/virt/coco/pkvm-guest/arm-pkvm-guest.c b/drivers/virt/coco/pkvm-guest/arm-pkvm-guest.c
+index 26fe9c3f22e3..819c26004c99 100644
+--- a/drivers/virt/coco/pkvm-guest/arm-pkvm-guest.c
++++ b/drivers/virt/coco/pkvm-guest/arm-pkvm-guest.c
+@@ -9,10 +9,12 @@
+ 
+ #include <linux/arm-smccc.h>
+ #include <linux/array_size.h>
++#include <linux/cacheflush.h>
+ #include <linux/io.h>
+ #include <linux/mem_encrypt.h>
+ #include <linux/mm.h>
+ #include <linux/pgtable.h>
++#include <linux/string.h>
+ 
+ #include <asm/hypervisor.h>
+ 
+@@ -61,6 +63,15 @@ static int pkvm_set_memory_encrypted(unsigned long addr, int numpages)
+ 
+ static int pkvm_set_memory_decrypted(unsigned long addr, int numpages)
+ {
++	size_t size = numpages * PAGE_SIZE;
++
++	/*
++	 * The host can read the pages as soon as they are shared, possibly
++	 * through a Non-cacheable mapping. Clear them first.
++	 */
++	memset((void *)addr, 0, size);
++	dcache_clean_poc(addr, addr + size);
++
+ 	return __set_memory_range(ARM_SMCCC_VENDOR_HYP_KVM_MEM_SHARE_FUNC_ID,
+ 				  addr, numpages);
  }
 -- 
 2.43.0
