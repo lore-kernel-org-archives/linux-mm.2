@@ -1,147 +1,130 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id AA16B606A31F
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 08:32:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8B92A606A321
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 08:35:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lRFawfYw
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lGGwrA0l
 Received: by kanga.kvack.org (Postfix)
-	id AE3416B00EF; Wed, 16 Dec 2026 03:32:24 -0500 (EST)
+	id 6F3516B05B2; Wed, 16 Dec 2026 03:35:41 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A93D06B05B1; Wed, 16 Dec 2026 03:32:24 -0500 (EST)
+	id 6CA536B05B3; Wed, 16 Dec 2026 03:35:41 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 982786B05B2; Wed, 16 Dec 2026 03:32:24 -0500 (EST)
+	id 5E7B56B05B4; Wed, 16 Dec 2026 03:35:41 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 76BA66B00EF
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 03:32:24 -0500 (EST)
-Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 013EAC094C
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 08:32:22 +0000 (UTC)
-X-FDA: 85549179366.04.81341EF
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf13.hostedemail.com (Postfix) with ESMTP id 3700C20008
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 08:32:21 +0000 (UTC)
-Authentication-Results: imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lRFawfYw;
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id E98086B05B2
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 03:35:40 -0500 (EST)
+Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 4D58BA857C
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 08:35:40 +0000 (UTC)
+X-FDA: 85549187640.30.366A8F9
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf09.hostedemail.com (Postfix) with ESMTP id A0EE7140005
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 08:35:38 +0000 (UTC)
+Authentication-Results: imf09.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lGGwrA0l;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf13.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf09.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797409941;
-	b=BzNaaLZGvES86TL54JBLS+iuuBi2xP2JWmTCtH2nfNImQsAA4vRkib0pwIi3ablHmBsjD9
-	RcNDJ/m0x1SqHwwJ7WgblibUslEMKy3WgSg09whnVnmcFwRrkgTkw/CgUrmAezrqaxtvyI
-	zkADaosYHs2ppDi/fWx6DKVYu9g9MNc=
+	t=1797410138;
+	b=luDEJtb9cb3TQwqeBV4hRVRGfYrgI6iLDLSZfkvrERSQ3Yup7bmm1EKPxc4LsFTlKDp+Bl
+	ohSwb7fl22yEn7v0GhUeeKkK6v5uVOcp6EI6U9TaA765vGJMzXgc8tgPQlGLPpVNdiwdE5
+	ZW28WrMmm9rN2Rsw/vYJwBL0Klr8s98=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797409941;
+	s=arc-20220608; t=1797410138;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=PylQ34zPhu3vdSdgGIz1yoFuvbFdjaPjxm0YvOnkZrc=;
-	b=yiaiTJIbR2ZpaI8ehsbkLic6rb3u/WiB83ftVB71wB+uBnsoo9OtLLVRMF8QtQ78Vmj3G7
-	ibWaZNnJfkKUdtqNgTYOduBoxwsZUqSQb0hGI7DYuAYJvWd/zKu+xLecMqC3x9XSa/weYY
-	1EykMhIjEOKr7ngpJy6wb4eJdQcbqB8=
+	bh=xc9fE6QMB0DLX7jetZvXu17ZbVE0zqnCRbV5TGxA5Ag=;
+	b=8dfEv3R7W4Xm2q1ehxNnBRLV8MSF9SW7+gMn93owBDH/BgT7GU+kILUbEtPraPGTFf4Sxh
+	VMnMx0tmKbv6Yj7EXJ638U5fGhXlBWjUpGZtwVHFW9kvgqkYkhgVOAES04xIBOrirTizzC
+	OJKxbDhAH7El9gdCwZkPukRjp2As/uc=
 ARC-Authentication-Results: i=1;
-	imf13.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lRFawfYw;
+	imf09.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lGGwrA0l;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf13.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf09.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 114534088B;
-	Wed, 16 Dec 2026 08:32:20 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E9B3B1F00936;
-	Wed, 16 Dec 2026 08:32:14 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id C86D361FAD;
+	Wed, 16 Dec 2026 08:35:37 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E6D01F01562;
+	Wed, 16 Dec 2026 08:35:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797409939;
-	bh=PylQ34zPhu3vdSdgGIz1yoFuvbFdjaPjxm0YvOnkZrc=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=lRFawfYwjV4tv+A+0srH8lDImnsgzK7nKeiBCxClM0VagaEvW5UWi00HkWqktQ5oh
-	 ilIybM0H+WE27Xq49sp4KK1KlnYjtxU5voO2H7IsKzz+GoZIrqRuGWocQ2WF4hCpOC
-	 /SSkxZmi1EV2xZQE7N0Ljy3fPSIMYI7fw44ee39pHh4t406nucyxrYidtcrOuIxAC6
-	 norTq7v9BiDbhX0zlazDFuJSz47lVaguuNqwLC7kzymRhkmSSxdQDcPzA5FEyQk4vi
-	 o5cix0jmbyRjMQFtmg0eOw0a/UMVgACAT4gWICG4QfjUDLxyTpaJDqxQeNFY8wqSu9
-	 lvTBk2ggb76uQ==
-Message-ID: <4a7ff047-33f9-4892-b547-fca63cd94040@kernel.org>
-Date: Wed, 16 Dec 2026 09:32:11 +0100
+	s=k20260515; t=1797410137;
+	bh=xc9fE6QMB0DLX7jetZvXu17ZbVE0zqnCRbV5TGxA5Ag=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=lGGwrA0ltF4KfwgM2mzlnyoRIUFO6aMQbRHjY9MuUsJ9i7/GKaYfJMihZTWtQA7Pt
+	 MMohCrsexOztSlDw304aHj6uz8/mUt4wqVmriSy7kFznncl0jHTsIuk1TFK1f2qpgz
+	 SYQyUSeL9mZxssQ/fXPyOzmrgiC0nUcA47guw4PvczmLOnddQeOHEHkPFPzPC9kKam
+	 IR2rAHHEuA9pRqymPmYj+X++wVYeEUHulEg+sKeDQ+6GgxBsGAQtfwefYDbAcDyJjJ
+	 nh08TEi+y/Afq1XAStlHytGo31H2AwEMBzQp5StUoO4mWglgqtxw8lfn4iwyLUurv8
+	 L8mumdMkc6o3A==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Borislav Petkov <bp@alien8.de>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Jason Gunthorpe <jgg@nvidia.com>
+Cc: linux-coco@lists.linux.dev,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Joerg Roedel <joro@8bytes.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Will Deacon <will@kernel.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-media@vger.kernel.org, linux-mm@kvack.org,
+	kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
+ decryption transitions
+In-Reply-To: <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
+References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
+ <20261216053807.127524-10-aneesh.kumar@kernel.org>
+ <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
+Date: Wed, 16 Dec 2026 14:05:19 +0530
+Message-ID: <yq5aecbhk4hk.fsf@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/3] mm/hugetlb: don't map page cache folios beyond EOF
-To: sashiko-reviews@lists.linux.dev, Muchun Song <muchun.song@linux.dev>,
- Oscar Salvador <osalvador@suse.de>, Andrew Morton
- <akpm@linux-foundation.org>, Lorenzo Stoakes <ljs@kernel.org>,
- Rik van Riel <riel@surriel.com>, "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
- Jann Horn <jannh@google.com>, Lance Yang <lance.yang@linux.dev>
-Cc: linux-mm@kvack.org, Chris Mason <mason@kernel.org>,
- "Jose A. Perez de Azpillaga" <azpijr@gmail.com>,
- David Carlier <devnexen@gmail.com>, Jin Huang <studyjinhuang@gmail.com>,
- Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
- Axel Rasmussen <axelrasmussen@google.com>
-References: <20261214-hugetlb_private_truncate-v1-0-15536421e57f@kernel.org>
- <20261214-hugetlb_private_truncate-v1-3-15536421e57f@kernel.org>
- <sashiko-outbox-271431@kernel.org>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <sashiko-outbox-271431@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: hz3mx9b1bgn7iaeae9syrtihgx8zx83t
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+Content-Type: text/plain
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 3700C20008
-X-HE-Tag: 1797409941-266482
-X-HE-Meta: U2FsdGVkX1/84HNNAMeEj80y6k6ZJaBzsjE1hjuELksPs+5WG/hXXDkWoewwPm7thl3WjlMMsiH/XMi6rndZXq+UYmu1jhtr1IvinWWpnO0kYq/qcyo2tVZ2o5Ddp8rJMD/mJ6ETE6ZkmNkayUNmnHAE6L92aRLfQD27lNRH3F8w9W25NpqsCZVlUb7clD40up7HCzlByKZirkMSCG7KsmG6OpBLs//djGu4sLZr2+ZsPAZb0rkhCoaY36voG1u5LedwPPl2EFH8x3lFlTPy8CzZr/ahEzllqxODwLwX413F2vQ8SDh+L4gp1VAmBSfT9ASkHBzQeLgfFTX2MpWipS8//3w0hhyNTUcz7JeJgdxWqZzaL5UEI071TR4yt7+r/USM2XZnSZG04RAz2fdvq7DPrfJXyPeNZIndJ52gUIv0635JBCx+UfWhgtpmFNhje2w89DSn952j0ilU3/uQSxB4+0yTFomziSCMAPTLPYvuEAoZd9nsrKJtk4cw1CGjCkj9gs1NRBAzKwXDWJ0lFSvs5B+uWi+Rm/qLQnbZwSZrN3VkGhRVLl4aNp4xRBgDQNf6c0BdyTDonYAMny0dXbaZlBsYnGdYUvJyTrZqzpgwfCfbrXaPiGngbOBCopF4uWmd+L6zVsHAA7bY4BcOrvP//64SaGO9hBWQM87+UdwMDiq3/mH0STu8chSic776NScczfe/8tgYnaXxoHTFmUQgFLC2aCVms+yg6kGex96H8ndAojdtXelD2SYQ90axeq0E2/fZcvW3bdvttmkOufzE5OCpfoSqSntDIH55sa/E9jcpPDGWjkVF5jPpcduxXq4FxHfELa7EslX4oRWc0XYVjwgjK+WdhKuwh1gGCvmKhOg/Zu4aeXpDFYsWfV3t3SQvS2SJ1EViwTX9G1kRUhL133Gy/Fmt5zsS0N57yRI3ZrrU95bslkUTX5LBPiYDpYAwXjn2wzIBJ9dB+o8
- 3vg+/H1l
- y+5C1iDQXG8SrRxMLqfp/ZAsXz72K26sFg4eHJUoZNMPeeWN7HcO9OrMFmp98OeEQ0OaaeUJYiqk4BpIcA6KX9SOVhf/bFP+NkCOQTYOkoW8gYH72LmDMdv6Dj/dmWqkURbGEdRrTCE+hGciXFbDUMgwxBz+UY/yz+6dxKoaEd/KSzRPpNQ1GexhslyrGvX8vloost1lvm9XXrbIiAQGkfQfaB9KHHLyOKf9AcnxTmShwzfqH5jFuKzZIr4aQIGT+D4jazZDu3CDMRyLvAB4yT3wxYEjYvXbMMGATdS1EGsWwfn7uAm3L1FfLb1GnsLt7qgiXwKbxGbJ8K7uV7d6cOx1TlIrThd1TzITnO8LMQXLp+/U3J3wJcQBpuYTHyeQjhoc+q8tA0enGUsjW+RI+LeGd6DxV9XlnWFiZ+VB7L67rTAaex7L0vhOSqSsZnIYZ+cC0mTUdEun/rmxJLNQlIUv3WJOotYnZ3m/mbT79c4yXP2I4SvsvMAz0rAXKYvgbG+RQ
+X-Rspamd-Queue-Id: A0EE7140005
+X-Stat-Signature: 5smquhpihj38x1o4zmjuyagk44gagrt9
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1797410138-508167
+X-HE-Meta: U2FsdGVkX19Hv3mHQEusR2RKwSaref8FhwnZKrCpQ/VK+PaEaiTpfL6+3WkXH9/do/R3389T/lOji4s375iBTc9C0DPqW2GyWvSrxWFvfAp1yLIZy65ZBD0LG0TNNCW74wbD/NAXPcW0XWJXd8NvgfX6RJOATNrc5SJOdCID/5ZBT241kHAEOUMdgxVDIlw7kxKTlYsZ0KYnu/2pXjFkEh8LdbpEEXYQ/IqdECuJSOWFr9+CrXPi/cjNjxJfKO+6GGrLViSUsrQ1SjwgMTOsBspYFbNj62gwK7F0n9zVTl6LJiITkf89O6V5qonigAwez9CmlGT9ZM60F8TwCTVeMthoEuWK7JtEJgeAM+fSCZ5XZM05pbOREAxBUDVZD8tBEJjp0ix6RFrFM05EjNFZaRT5r9JoX7bds/YvVPa8qVsjcEED6YdMFwToniPW9LGwgscQQfc2cxtFlOJjBBnzXWRg1qE3i74qi84JHS3qLv/yG3vclA5h6TnMcgHBbOpGud0ieG7jYsF7Oxp/7nCxSC01BjPdCIbOloNJj7PtXL6LajoUoABGyzaX8gfP5LS5RhT6PlCuzZfJR5ohy8fGfF+H57AkADTVMfefwd5tCuikkkV2xBtLzFyrWCvAgMMqYO1hKVaXjYsiZ64ceYK9ur/+GG5bV5SBB0uxKcXgoMmtqoG/vilYHzEag6rpdX0J+XHnQ4nqjnolcxMKFzJMa53TdDPaPfYqz8Pg440/dqB48cRcpA84S0nGnVNtpJT7S3IurvlDMRMYjmIjbnzPkpbcXYg1NkptBEnH7lv1zFfeav4KqZunC1JC49f1FBSf75v0Y7PTcY7ekcwr3otn+V2SUFL+/pWisI9SoG9V2aLobddVAX+In3KmJOqEmHEFBMgF6W1LfzTYxKbceDUQKneZo39qpWfNn4GOw3YGfHYyyLfphD74JY177RL2cku8pzRSAO/GGPr8dPw0hUQ
+ yenxyfDh
+ US+JfpcQU06F04CvRMLNe5b1cs8aRRDjg/wZDZYXZJ/HcSGZoGw2We42QuA2qpCBhcZPgiogH0MjCNwVS37E2k4LbgXJSHnybSIixc4GkdxMvp4FFxUfWRcpQMBkfk0++EqI2flT3okS7jtxTxiqkPW850JmA1Gbwo8rXuZVaub+PhoQxlnKdcgdFanW6aMh4HNyLnKBn7NpVRlCaUc2O7ioJHq8TahhsiMhIlxWSFpflXS0So2WlD0LTZiL+y1yvTadocqKJ+9G9Buc+Che2F1z4EiHACgv6Jv70YnAdeiWFCzXSrKU8e0RBLqL1xEcO1qJGHdjn6lTJYqZ0XqUGkw93YYR7aGTY9G9dKiJrztGNGxePJo0OIX6qPQXxuW+N98VM2tF67/dCedGalxtDtM6pHQS1Wua3nqrlsrZBHBiHmpLgILCaCxEy/inUOxmiCD1DcH1gZGOhX7HKS7VAeEQzHnrJommunsSTY2NbteV2ZFgbPzrfMHAZr+9CWYY2wUNozybPE9KMhNe3kQ5oJKldF8BmndlrvBJ2TxPwgUHnbORd7ZrUNfR8e5Nz/fmRn6wC
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -150,80 +133,125 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/15/26 21:17, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] mm/hugetlb: unnecessary invalidate_lock in shared
->   UFFDIO_CONTINUE
-> --
-> 
-> commit e967d0284edbc788076c754bdd0090f6c98fb633
-> Author: David Hildenbrand (Arm) <david@kernel.org>
-> 
-> mm/hugetlb: don't map page cache folios beyond EOF
-> 
-> This commit checks EOF after looking up page cache folios in
-> hugetlb_no_page() and hugetlb_mfill_atomic_pte(), and acquires
-> mapping->invalidate_lock in shared mode during UFFDIO_CONTINUE.
-> 
->> diff --git a/mm/hugetlb.c b/mm/hugetlb.c
->> index 6eecafe953438..8f8397bde078b 100644
->> --- a/mm/hugetlb.c
->> +++ b/mm/hugetlb.c
-> 
-> [ ... ]
-> 
->> @@ -6642,20 +6646,19 @@ int hugetlb_mfill_atomic_pte(pte_t *dst_pte,
->>  	pte_t dst_ptep;
+Borislav Petkov <bp@alien8.de> writes:
+
+> On Wed, Dec 16, 2026 at 11:07:39AM +0530, Aneesh Kumar K.V (Arm) wrote:
+>> Clear the final mapping after __set_memory_enc_dec() succeeds.
+>> Conversion may change the contents, so zeroing must follow the
+>> successful transition. This applies to the common x86 wrapper, including
+>> when no encryption change is needed.
+>> 
+>> Cc: Dave Hansen <dave.hansen@linux.intel.com>
+>> Cc: Andy Lutomirski <luto@kernel.org>
+>> Cc: Peter Zijlstra <peterz@infradead.org>
+>> Cc: Thomas Gleixner <tglx@kernel.org>
+>> Cc: Ingo Molnar <mingo@redhat.com>
+>> Cc: Borislav Petkov <bp@alien8.de>
+>> Cc: x86@kernel.org
+>> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
+>> ---
+>>  arch/x86/mm/pat/set_memory.c | 12 +++++++++++-
+>>  1 file changed, 11 insertions(+), 1 deletion(-)
+>> 
+>> diff --git a/arch/x86/mm/pat/set_memory.c b/arch/x86/mm/pat/set_memory.c
+>> index 2aea3c72dd75..17379586093e 100644
+>> --- a/arch/x86/mm/pat/set_memory.c
+>> +++ b/arch/x86/mm/pat/set_memory.c
+>> @@ -2545,7 +2545,17 @@ EXPORT_SYMBOL_GPL(set_memory_encrypted);
 >>  
->>  	/*
->> -	 * Check EOF and keep truncation out until we mapped the new folio or
->> +	 * Check EOF and keep truncation out until we mapped the folio or
->>  	 * installed the poison marker: truncation unmaps or removes it
->> -	 * afterwards.
->> +	 * afterwards. UFFDIO_CONTINUE checks EOF after looking up the folio.
->>  	 */
->> -	if (!is_continue) {
->> -		filemap_invalidate_lock_shared(mapping);
->> -		if (!hugetlb_pgoff_valid(mapping, idx, /* partial= */ false)) {
->> -			if (*foliop) {
->> -				folio_put(*foliop);
->> -				*foliop = NULL;
->> -			}
->> -			ret = -EFAULT;
->> -			goto out;
->> +	filemap_invalidate_lock_shared(mapping);
->> +	if (!is_continue &&
->> +	    !hugetlb_pgoff_valid(mapping, idx, /* partial= */ false)) {
->> +		if (*foliop) {
->> +			folio_put(*foliop);
->> +			*foliop = NULL;
->>  		}
->> +		ret = -EFAULT;
->> +		goto out;
->>  	}
-> 
-> [Severity: Medium]
-> Does UFFDIO_CONTINUE need mapping->invalidate_lock for VM_MAYSHARE
-> mappings?
-> 
-> mfill_atomic_hugetlb() calls hugetlb_mfill_atomic_pte() per hugepage.
-> Taking mapping->invalidate_lock unconditionally bounces the shared inode
-> lock cacheline across concurrent UFFDIO_CONTINUE callers and stalls them
-> on unrelated offsets behind exclusive writers like hugetlbfs_punch_hole().
-> 
-> For VM_MAYSHARE mappings, hugetlb_wp() never CoWs an anonymous folio, and
-> racing truncation unmaps the folio in remove_inode_single_folio() under
-> the fault mutex and folio_lock(), which is why hugetlb_fault() skips
-> invalidate_lock via hugetlb_private_invalidate_lock().
-> 
-> Guarding the lock with !is_continue || !(dst_vma->vm_flags & VM_MAYSHARE)
-> would avoid the contention regression on shared UFFDIO_CONTINUE.
+>>  int set_memory_decrypted(unsigned long addr, int numpages)
+>>  {
+>> -	return __set_memory_enc_dec(addr, numpages, false);
+>> +	int ret = __set_memory_enc_dec(addr, numpages, false);
+>> +
+>> +	/*
+>> +	 * Firmware may scrub pages with nonzero values during private-to-shared
+>> +	 * conversion.
+>
+> Which firmware? Where?
+>
 
-How about no.
+I meant the CoCo firmware stack. As you can see from the existing x86
+callers that need zeroed memory, they do memset() after a
+private-to-shared conversion because the conversion can modify the
+contents.
 
--- 
-Cheers,
 
-David
+>
+>>	 * Clear the final shared mapping after the transition so
+>> +	 * that callers receive zeroed memory.
+>> +	 */
+>> +	if (!ret)
+>> +		memset((void *)addr, 0, (size_t)numpages << PAGE_SHIFT);
+>
+> So I looked.
+>
+> Lemme see if I understand it correctly:
+>
+> "Zero memory at the point required by each arm64 sharing implementation."
+> - that sounds like some ARM requirement.
+>
+> So you're adding alloc_cc_shared() and basically making it a rule that if some
+> sort of memory encryption is in use, then memory should always be zeroed.
+> I fail to find an explanation why, maybe there is one.
+>
+> Oh and caller should be careful not to zero it twice.
+>
+> Why twice? Because you're basically saying, oh well, set_memory_decrypted() is
+> a good place to unconditionally clear memory - the name is fitting </irony>
+> - so let's do it there. You're basically dancing around a bad choice
+> - something I've been trying to explain so many times already - by toggling
+>  the GFP flags.
+>
+> Dunno, I would've done the straight-forward thing:
+>
+> void *alloc_cc_shared_node(int nid, gfp_t gfp
+>
+> ...
+>
+> 	if (encrypted && cc_make_shared(addr, size)) {
+> 		...
+> 	}
+>
+> 	if (gfp &= __GFP_ZERO)
+> 		memset()
+>
+> That's it. Plain and simple. Clear the memory when the caller requests it.
+>
+
+
+But pKVM needs to zero the memory in cc_make_shared() before marking it shared.
+
+>
+> No hijacking of existing interfaces, no adding of a _nozero() new ones.
+> Setting memory to decrypted did not really have anything to do with clearing
+> that memory.
+>
+> But maybe I'm missing an aspect and this needs to be that unnecessarily
+> confusing for some reason.
+>
+
+From the SME host memory encryption point of view, I agree that there is
+no requirement for zeroing, and we are overloading that API.
+
+For pKVM, memory needs to be scrubbed before sharing to avoid exposing
+private data to the host. For other CoCo implementations, a page that
+was zeroed before conversion may not remain zeroed afterwards, because
+the conversion can modify its contents. Callers needing zero-filled
+shared memory therefore need a memset() after conversion.
+
+The conclusion from the earlier discussion was that the API converting
+memory from private to shared state would also ensure that the memory is
+zeroed on return. Having this clear guarantee lets callers in different
+parts of the code avoid doing memset() multiple times. The architecture
+backend handles zeroing at the appropriate point in the conversion.
+
+As I mentioned in the other email thread, I can switch this to
+arch_cc_make_shared() for CoCo private-to-shared conversions and leave
+set_memory_decrypted() untouched.
+
+Catalin/Jason, any opinion on adding arch_cc_make_shared() with this
+zeroing guarantee and using that for CoCo private-to-shared conversion?
+
+-aneesh
 
