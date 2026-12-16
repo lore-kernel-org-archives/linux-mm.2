@@ -1,138 +1,127 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C30C3606A338
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 20:48:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 66E4160A2608
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 20:54:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B6WMBkoK
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KrA9pkC/
 Received: by kanga.kvack.org (Postfix)
-	id CD0366B066F; Wed, 16 Dec 2026 15:48:50 -0500 (EST)
+	id 8BCAE6B05B1; Wed, 16 Dec 2026 15:54:02 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id CA7A36B0671; Wed, 16 Dec 2026 15:48:50 -0500 (EST)
+	id 86CE96B05B3; Wed, 16 Dec 2026 15:54:02 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id B97A66B0672; Wed, 16 Dec 2026 15:48:50 -0500 (EST)
+	id 7AA1E6B05B4; Wed, 16 Dec 2026 15:54:02 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 926E16B066F
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 15:48:50 -0500 (EST)
-Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 169D1C0A08
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 20:48:50 +0000 (UTC)
-X-FDA: 85551035220.24.1C43F3A
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 55FE76B05B1
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 15:54:02 -0500 (EST)
+Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id E5E591608FB
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 20:54:01 +0000 (UTC)
+X-FDA: 85551048282.15.E2B69D6
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf19.hostedemail.com (Postfix) with ESMTP id 65DCF1A000B
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 20:48:48 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=B6WMBkoK;
-	spf=pass (imf19.hostedemail.com: domain of dakr@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=dakr@kernel.org;
+	by imf17.hostedemail.com (Postfix) with ESMTP id C5D394000A
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 20:53:59 +0000 (UTC)
+Authentication-Results: imf17.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="KrA9pkC/";
+	spf=pass (imf17.hostedemail.com: domain of mason@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=mason@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797454128;
-	b=AyWtqC67r6goAmKF60lBOcVegeYgtSX0lsy96N3ipfBWZvKShvXBc22r+6imby/lK5FIIe
-	YNPMWWk8b88tLwNSpwVLMdxqPMfM6k6JmJKz32GCMkAcWv1CPxvJAgHQhDdKKis7mtHPOr
-	yAujQygFvSjtZwNVil0MPg438yZgpPw=
+	t=1797454439;
+	b=uTYSGaq9A3afJr1BfzBvWpRTzwCNKfDnaElVRQL6UP4CYjzCj9urRRB0YQz9Tn4qzpw2zi
+	t/NtQ6EX3sUDGaZM05y76zfdLhkSRgTu8n8fopAChUGBlMsocJxD0pzjV9V3WLQ61LVE5u
+	b1k/Mp5MjRLXkO/8JkFWNQOcCv3g9Y4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797454128;
+	s=arc-20220608; t=1797454439;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=8lfmtfdftO3N87Ntoph46o3NZnDMJKc8H3NIHXU43FU=;
-	b=u6ZlFYtsLFFYxGgBQSj0iarmgIDnthRMLZgpse6c1RdZYkP4PQyqqoSIQ64Mv1bz7YzwLQ
-	B+Lkwsf3x2JMa5Njz4sQyfS0xgrdx24D8rlZ2oYfsZ6fyhYC9+IZIiMXNx+MEzVSQ2F5yC
-	Qm0T/VFyWwKO9Cq9WitzsK3PXWu6PBo=
+	bh=rjwI3R7GnGueesgcnREmYrHe5vBdMCerISnpkrWcsSs=;
+	b=5XlwW0HHV1s8f+WcfPb2YHCygKMHRRkvnaR2dsD2mVVtyh7UUrgfYw3tA0Kl1M8RDe1VIp
+	isTerwIk01snnVgMVPQxIc2XhhTSzEshvnWAwdaa30AlhXmVjZ3hcrto1sugRp2T42wTr+
+	By72jtz1YEXwv5Gt5QUcrPokrb57BhU=
 ARC-Authentication-Results: i=1;
-	imf19.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=B6WMBkoK;
-	spf=pass (imf19.hostedemail.com: domain of dakr@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=dakr@kernel.org;
+	imf17.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="KrA9pkC/";
+	spf=pass (imf17.hostedemail.com: domain of mason@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=mason@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id EEEDA60612;
-	Wed, 16 Dec 2026 20:48:47 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A929A1F00936;
-	Wed, 16 Dec 2026 20:48:38 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 30F9860098;
+	Wed, 16 Dec 2026 20:53:59 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A15C11F00936;
+	Wed, 16 Dec 2026 20:53:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797454127;
-	bh=8lfmtfdftO3N87Ntoph46o3NZnDMJKc8H3NIHXU43FU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=B6WMBkoKedLDL3xBaOAhrDk/BT3xeeWlbrxB+uBWplEjCU52A7KefaqcoGdbDXc9F
-	 E/cg4ddjKubBuKLwDvlFh/igoZmkiUO3gk+UsMvWWM/Ry37UzKWNdyD730HS2EuAtG
-	 5h5DitG34DB1T4I/ZOB9Rv+t3ulioCUQ0eXwBmOAoG71HUScVZH3yTuK9TWE+QYU8l
-	 MTYRWZ9lk1L4EvEm5WPWBoeiTbjq9VDlKtE+QWCSZjGIWRL2dtuDTiaJjMImjpaCq/
-	 CuBY0gt3ZZVz9PeDaGVrWlktPjk8MlWl27uKmWYMWp3tKCkEWzEQtVi5+dUXhDyE3A
-	 rdCc0iCGzptHg==
-From: Danilo Krummrich <dakr@kernel.org>
-To: Simon Song <xinmengs@nvidia.com>
-Cc: dakr@kernel.org,
-	acourbot@nvidia.com,
-	kvm@vger.kernel.org,
-	rust-for-linux@vger.kernel.org,
-	nova-gpu@lists.linux.dev,
-	linux-pci@vger.kernel.org,
-	alex@shazbot.org,
-	jgg@nvidia.com,
-	yishaih@nvidia.com,
-	skolothumtho@nvidia.com,
-	kevin.tian@intel.com,
-	airlied@gmail.com,
-	simona@ffwll.ch,
-	ojeda@kernel.org,
-	alex.gaynor@gmail.com,
-	boqun.feng@gmail.com,
-	gary@garyguo.net,
-	bjorn3_gh@protonmail.com,
-	lossin@kernel.org,
-	a.hindborg@kernel.org,
-	aliceryhl@google.com,
-	tmgross@umich.edu,
-	jhubbard@nvidia.com,
-	ecourtney@nvidia.com,
-	cjia@nvidia.com,
-	smitra@nvidia.com,
-	kjaju@nvidia.com,
-	alkumar@nvidia.com,
-	ankita@nvidia.com,
-	aniketa@nvidia.com,
-	kwankhede@nvidia.com,
-	targupta@nvidia.com,
-	linux-kernel@vger.kernel.org,
-	zhiwang@kernel.org,
-	zhiw@nvidia.com,
-	boqun@kernel.org,
-	daniel.almeida@collabora.com,
-	tamird@kernel.org,
-	work@onurozkan.dev,
-	jgg@ziepe.ca,
-	bhelgaas@google.com,
-	kwilczynski@kernel.org,
-	dri-devel@lists.freedesktop.org,
-	peter@colberg.org,
-	"Liam R . Howlett" <liam@infradead.org>,
-	linux-mm@kvack.org,
-	Lorenzo Stoakes <ljs@kernel.org>
-Subject: Re: (subset) [PATCH v7 0/8] Rust VFIO PCI support
-Date: Wed, 16 Dec 2026 21:48:29 +0100
-Message-ID: <20261216204829.3478065-1-dakr@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261215012447.2730289-1-xinmengs@nvidia.com>
-References: <20261215012447.2730289-1-xinmengs@nvidia.com>
-X-Patch-Reply: applied
+	s=k20260515; t=1797454438;
+	bh=rjwI3R7GnGueesgcnREmYrHe5vBdMCerISnpkrWcsSs=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=KrA9pkC/znm/Hxsn/VC2KJ7XTWbjL8YMZNhSqQl7SbVS/9TBgb1FFDThzsgZEHX8l
+	 FiULCbC67d0SetTmbS7Nfl7yL2LMMrELzyVcPvbFfI9fL+SN4g/EbrC/nSw2oy9o9M
+	 +8fqYVjBchbBCmq00TqsFBtRBbAPMFSZR6R3/5vRYBr/EutfAeOP1fSKXfeQjUc6ge
+	 UHLiRfLhkVWpdtKpF+A4ofl+13nq0G3z6lk8PGeLCs49/2Aav9OVpZrY8nfR9m5n/i
+	 lA2R2vYjT/0gDby6OYRsXVtfLzRupCmETFtCM/cEdSEbstqkuNY/2dNfVatmmF3uwP
+	 kNbny96LuXicQ==
+Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
+	by mailfauth.stl.internal (Postfix) with ESMTP id 0A553780043;
+	Wed, 16 Dec 2026 15:53:58 -0500 (EST)
+Received: from stl-imap-13 ([10.204.2.104])
+  by stl-compute-04.internal (MEProxy); Wed, 16 Dec 2026 15:53:58 -0500
+X-ME-Sender: <xms:Zfoia3jYgH3G_EI4e5PboQ-UILs-0YJEd8jJdJtkpJOimBFfLhDTAg>
+    <xme:Zfoia-3OhqzKvRR9OrmZzqgCM9krpHE8FF9uXtp52lYb82khbwx5DggdnYdj_lAOz
+    LXcG52dVsv0bKicc_GBxw_W4yI-pccrCKjuyNPHuDh4ABjf3b9Mp8I>
+X-ME-Proxy-Cause: dmFkZTGUkLFnUfvBz42RaUZCLhC9yHSPxZRkTxNh8qwQkhOV3eKJx4owe3pL3GyFplwQjV
+    TYkxyMEW61jwqroBjDRFCcnhoH2EDhsxmekKnQjleT9w47fcfMn6ZQsvITJhYTcGd9hWIh
+    VH4r/ebpWfsMfhuoDZjNDkshNAftY0PAiKWarSx7Wlo30pj7ay2lf0MOiapbs881capcXP
+    4XIsJqXCQSNH9Ou7X9m1pdoBA0wIfRPwiOALOwxDZRMO0wN63DTmZsIM1vSvihUGHf1OB1
+    D5c6ezC3U5gCF3ihP+JKNZY5Ao6kl7LZIsVA9Ha1KtfbYNLRkEJWsUkNZvZDZX6mVl/IpX
+    PqthlZHqnUpH6K7FCBMSLzIMVJhb3y/TxzfXVDoZGMTfSLcVVozsQ4jA+fTDRrnYbGeIDB
+    qMAyV2AHlt9GZcLXsPTJCuIEB1KFYyubqonJmMvnvDkOQeGXV/GZGKCQyyyh8dxYf7iGXz
+    /FY2PSQQiLxdKKlUyPwNEn/SAX9SkkHY/0gMiJ0SBwJsWBTSnjX/t2KKU2Y5Lns210iQot
+    Ci3jnF1tvMUaCvAm4Ke4Pivl1qcNIXkr2OqOGS+/dQ4BumgwzpVGcRqKQPQqUt0p2XinBn
+    klWWzuU5HsFL5VJm1ipVOLVKCRX56hjZBpVEPhwTCCBh5pim9v1PkavrW/JQ
+X-ME-Proxy: <xmx:Zfoia32DJvp_KQGzJTkJlBlzuITiYeG52PMBtkdk55dM6XslF7AsQg>
+    <xmx:Zfoia3ics2vk5PcOoRSZDUDGSFlTGPkK6WR8ukd5RonUO5BxheKsjw>
+    <xmx:ZfoiazSnY63ZhjcRLk-SIBwgSbmdnekWaXOChklmGiYN_C4xJNdBqw>
+    <xmx:Zfoia57d9bF-GPW3WsGT7mgpbLGBXewqsIs2PFUodxGOg4kS-kpszw>
+    <xmx:Zvoia7wnRXnlnqKgk7otsLDH9AnkCw_ALKf9soFb1UTbsvs_OJgvcWSM>
+Feedback-ID: iccae4b50:Fastmail
+Received: by mailuser.stl.internal (Postfix, from userid 501)
+	id CBC79F6008F; Wed, 16 Dec 2026 15:53:57 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+X-ThreadId: AnGefZkeHgAJ
+Date: Wed, 16 Dec 2026 15:53:37 -0500
+From: "Chris Mason" <mason@kernel.org>
+To: "Christoph Hellwig" <hch@lst.de>
+Cc: "Carlos Maiolino" <cem@kernel.org>, linux-xfs@vger.kernel.org,
+ "Darrick J. Wong" <djwong@kernel.org>, "Dave Chinner" <david@fromorbit.com>,
+ linux-fsdevel@vger.kernel.org, "Jason Gunthorpe" <jgg@ziepe.ca>,
+ "Mike Rapoport" <rppt@kernel.org>, "John Hubbard" <jhubbard@nvidia.com>,
+ "David Hildenbrand" <david@kernel.org>, "Peter Xu" <peterx@redhat.com>,
+ linux-mm@kvack.org, "Matthew Wilcox" <willy@infradead.org>,
+ "Christian Brauner" <brauner@kernel.org>, "Jens Axboe" <axboe@kernel.dk>,
+ "Ming Lei" <tom.leiming@gmail.com>, "Damien Le Moal" <dlemoal@kernel.org>,
+ linux-block@vger.kernel.org, "Andrew Morton" <akpm@linux-foundation.org>
+Message-Id: <1797447114.10.2.0@kernel.org>
+In-Reply-To: <20261211065803.GA27134@lst.de>
+References: <20261210190441.31702-1-mason@kernel.org>
+ <20261210190441.31702-2-mason@kernel.org> <20261211065803.GA27134@lst.de>
+Subject: Re: [PATCH 1/2] xfs: don't retry unaligned dio on every -EAGAIN
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: C5D394000A
 X-Rspam-User:
-X-Rspamd-Queue-Id: 65DCF1A000B
-X-Rspamd-Server: rspam03
-X-Stat-Signature: jn38kjyrcob4xgeiqyziucfj34zd69oh
-X-Spam-Status: No, score=-15.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: if5xqqw3ro6cz7kgg8h55y8dreg6qjho
+X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797454128-355663
-X-HE-Meta: U2FsdGVkX1+YykgkGdYhb1gYKHp5PzNtL+qxY863gsuhNi/HSaa6IKcZTqg56cr3KidbdLqhfL68pk7L5v+I3J0eo1TN655NiKu4FMUqUBV7RiCXb9zL7PwJFiv+5cep3v49KnfSJVFIU7MJoVZ1SzJs2rp4qUgz25GxabcJ8gQZwzBtqzGUsAAAcxDVEfwxa7Ld2QV1ROBVNMWDZlz+No+7VKuwlAkAsXEiHjSN4/LwzxAcqD5N60H303XkP3iHDLoG7dBMwN8mBlFLHol6bsFZfeK5G2P0k68uUzYnEdWy2ZocDsdxn9QArNN61L6wezBZbOVODlo4yrGjK7E9QRmQ3yOPqOe/Q4xMflNx8i569Jb9rgFaXhMLTIX60Qtnfft3cjB0t+vnIysFaaNeJBCa/rxrIpfBVB1sMjGv/n17yy+A3y6pMqsdE9cT9aP/Q5XB/nbyrzmOiURwXYd+UP7nxG8xBME9sBU/r7rfe+UkKJKtRUZemRiJxH0tNcmE7c0uEx5rdu9sj6mKREAoP05U6AbOQ21I1Q3vLKLbdtY/+DfU8AVoygGkajhk9qqalfuAK8CNX9xc1nK757oIcn2m1UFwSvHKSFgse0bU+LADcjJoiJxVxADtWQoGcD+Maqn8PCadhNDfAA1IIA/OnsOOQqySK0CT9AC4rl1dCTlqwJF5InY6Hwl6OqmjXWLerM2ue1Ly0+ilue9QQhxR1Z30mqld1MGEU25z4jTaNdPyhgcoE0bCxpcAcQFG5+AxBpMJKm1hYslgZA+K/dNk6D1ojvgHH8GD0LYI+0q2MVU3lfgSS+DYPuvqV0N4xv/JpYZQVLPAmrv1asmtrTL0k+61CEalczs5KiVgFFk0z7RNIce4bkvGyFAXJRoMy6ERRKJubJEnqDv825YmVCP1Gf96iB3ANjzhbqYE74ubx1fgZTWdr99IK/kY/yZMq3PnlUZ5Vv7gL1atN71RnIg
- cDe9t/6Q
- guLQBbYAY6vv9uSxYbyoe/mEUEigdAufuudX+rzMZhEg+62+fUvRhuEzhsy7PY+KojNJVouE9uhzrZyvAEBBMS7fgVg62C4GHAfufEV5gi5kn2XMh/FIBGIKl1wcE2hCmuN0Fj2iSg3ALoVcP3BSrSYBjOgjWq4+otHDE/7MpBwBajSClWIpXSn8IjZA3aAJFZp10ExMU7ZpzVMZ+qXIM3iG8WMRiAeV+PAbbXYu0OMck9kcVR2/XeiOU82Lx3MgZPSbXoYeUK0byssKyNi4Er46XMXth69b391qWttYhKLiVblyO8HYmmjBEtrcWIp+pXFNmPLCuRRtnQvsZwZcnod4JyIcR7NWiA4nmBd/l+ecBRRS8NY+C6kCYA9AjZW5/qGLoh2KcDxfqS+H5FJOEJHU5/Bem825oWOcI+SF3Q398+gN8lnjKIcs1a9JuetMii5rAn2eUYsnCLihgq7kHceanelNE452vx26uXo2Ad0BBpuYJPINj/5WsNO1qjTHw2pTju23YOXwjJHhuNCgCbefngL+KNJ8eI3j/
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1797454439-815268
+X-HE-Meta: U2FsdGVkX1/qHb9UERqC0GECT1QUX6j8iLPUi09IxRxa5WrHbWn5LncQVva3V+upQmAjQZQ1cx1yY6D+mbK1KNOvnBLyucenjvL2I1rzo2vgdaDlhz9pTAEfdqyeaCibs49nzyF2GE4JW/6ASirDgmXYFgswKrZgzkJo/sdsRQUoWXWgGPXD5O1Daqxjxwh6kmxzVSqpVz3lgXFQ1sDR3gMfp+RVV+tO+jYQ+AdMaRs4x/KFDL0Sv/NuII5fafIgO1q8axEWn4w9PPqM9t8lrTi4xvGJ/hTISCFzEK52EhdHSDAxh/l1UBPsuJR0uzqHf2ql7U55Uj1GMNXwG2P8u0e3zGinERpaGRA1AX4eeGx8y648GJUMm6UfAi7WQrRmQCn08SyRa0+AhYj0w24F7ERH8xxwiuA12+WjWxTB/tozCf4hKGqXKgjL1GD7TDtckfhNrXFqycc1gHV9R93SKduqO85dLu/olgS1xNR+UsBMzDmS2oDZx1tfp/a8gJckqZjbmfFozvaObN5aDoMFivSVNq3hiDSWifshGzRRALgSvaAljUo6SPw4tnu2YWmxdgFWJfB+ANiZLh3RxH/EJRRnPTHiC/XN6Q+jtClNMD0parNkhzK0vzCERzMjT++n+CNH2FukdiTA2Np/VWtvb2j9QlxVccmFC5rJcqGV8Nwdb+murBQcysFFO8RDq245enaWfB6Ro1ataztGwFBFgBCG3xAwq1CG1ALXdH0dePgirAUwkY+OnSkqCx4C/qDyVgQvSkp7ICVUxGHmAKDNqnSFuwgKTVmzrBkCGNiFHO10W69DthzxZhISdgrBftx3Xd0xtrFnWI6p9ZPzWDVfv4CfChHas8fhE/zwMX3NvDAly5dvgHVHIW8kqbnphrHuvkyfvBAT5UemlY3JJRHgSlroDh33l4Bk0CGmoCR8wtQ8Xwy3CsLoonhcmTWVpiye8Wh5wJI1EXhMHcXZZ18
+ JiQYN54F
+ 1s419kxuu5X7qxx+7s7t7tfu9wckijF5ALLRAue4ZLPZaHOu9WS1ZI1c7zodigOqNmQ7cydR17RJPVPfw4k2AOoss3/SdJjlPuuHYd2rJNOXqx2H6otuJZgL6r04QaYd6Q9qJd4JMOMz3D/RGNKwVFxAQuJhtr/zvB8TBxGtXeIJuxq1UVhPBIZ9xoXPH8yu+qC2LxFzy5Lmxmr64XeLdBesRgFhkdrV9puVAAQRQ3ezXvOQl30Nfw/oW19CXajn/SYNxuXiJlKfLeRXBunXHz2BUogWcnGL35VQkPOT7+n2/zDKR1IvuxegEkfaDt/lZZ2fCvQBIfgBsnyTQgK6DZCJ6w6/Tb2PbPhVoT2JQni3mcMYWss8ZM7kIQQk1CL+YujC31OUOLipwAk5V3VBK8DQVV3mTRdNuqz21btrrscV07w6iHUjV5JNRgjbNuEmy6Z6bJhDKBlSixJjaqCPI3emyd+px452gArG4oJtV3rQfeSGxzG25+a/sCaVLx012r6eVdqhCVg9Dj4OGqYYrOSKgIE8zuMXAH4wLxCTRpAs8VlzpgDD8E4x0GQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -141,30 +130,36 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 14 Dec 2026 17:24:35 -0800, Simon Song wrote:
-> [PATCH v7 0/8] Rust VFIO PCI support
+On Fri, Dec 11, 2026, at 1:58 AM, Christoph Hellwig wrote:
+> The XFS overloading of -EAGAIN is a bad enough and we need to fix it,
+> but gup randomly returning -EGAIN and propagating it up looks like
+> a real problem.  A killed task should not cause -EAGAIN and this probably
+> create problems for tons of callers.
+>
+> Can we please revisit that design decision in the core gup code?
 
-Applied, thanks!
+This got spread over a few threads (apologies). Here's where it all stands
+now:
 
-  Branch: driver-core-testing
-  Tree:   git://git.kernel.org/pub/scm/linux/kernel/git/driver-core/driver-core.git
+1) GUP returns -EINTR instead of -EAGAIN to a killed task.  v2 uses
+   John's diff:
+   https://lore.kernel.org/all/20261216185153.1391-1-mason@kernel.org/
 
-[1/8] rust: uaccess: support bounded forward buffer traversal
-      commit: 46e8a25b00d0
-[2/8] rust: vfio: add common VFIO device handling
-      commit: 69f9d34f1a01
-[3/8] rust: mm: add VmaRef::size() and VmaRef::pgoff()
-      commit: 2bc4d09e9618
-[4/8] rust: pci: add a conversion from pci_ers_result_t to ErsResult
-      commit: 812ce4039cda
-[5/8] rust: pci: add checks on the driver bound to a device
-      commit: 497d9fdd1111
-[6/8] rust: vfio: add PCI variant driver abstractions
-      commit: d7144d6ba5ce
+2) iomap doesn't report that -EINTR to fserror.  Christian has already
+   applied this one:
+   https://lore.kernel.org/all/20261214091555.2643-1-mason@kernel.org/
 
-The patches will appear in the next linux-next integration (typically within 24
-hours on weekdays).
+3) loop, zloop and ublk stop returning BLK_STS_AGAIN.  Christoph wasn't
+   sure about a check in the blk-mq fast path, so v2 fixes the drivers:
+   https://lore.kernel.org/all/20261216185153.1409-1-mason@kernel.org/
 
-The patches are in the driver-core-testing branch and will be promoted to
-driver-core-next after validation.
+4) XFS stops overloading -EAGAIN, with one patch for aligned writes and
+   one for unaligned:
+   https://lore.kernel.org/all/20261216185153.1450-1-mason@kernel.org/
+
+On Monday I said that the -rc6 regression from my 3779fe1637ab didn't
+need an XFS change, but that relied on the blk-mq check.  Patch 1 of the
+XFS v2 now fixes aligned writes.
+
+-chris
 
