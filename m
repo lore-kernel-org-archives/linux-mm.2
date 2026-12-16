@@ -1,66 +1,66 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EDBF8606A31F
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 05:47:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B59B6606A321
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 05:47:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kh1WAt55
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J8Phc2/m
 Received: by kanga.kvack.org (Postfix)
-	id 044716B05ED; Wed, 16 Dec 2026 00:47:03 -0500 (EST)
+	id C06296B05EE; Wed, 16 Dec 2026 00:47:16 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 01BFF6B05EE; Wed, 16 Dec 2026 00:47:02 -0500 (EST)
+	id BDF476B05EF; Wed, 16 Dec 2026 00:47:16 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E4E8D6B05EF; Wed, 16 Dec 2026 00:47:02 -0500 (EST)
+	id AF32F6B05F0; Wed, 16 Dec 2026 00:47:16 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id BEFCD6B05ED
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 00:47:02 -0500 (EST)
-Received: from smtpin01.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id A4B5F8059E
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 05:47:01 +0000 (UTC)
-X-FDA: 85548762642.01.4D7B0BA
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf21.hostedemail.com (Postfix) with ESMTP id 00CD71C0013
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 05:46:59 +0000 (UTC)
-Authentication-Results: imf21.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=kh1WAt55;
-	spf=pass (imf21.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 8AA126B05EE
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 00:47:16 -0500 (EST)
+Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 23C7540928
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 05:47:16 +0000 (UTC)
+X-FDA: 85548763272.11.58A39CF
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf26.hostedemail.com (Postfix) with ESMTP id 7257E140010
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 05:47:14 +0000 (UTC)
+Authentication-Results: imf26.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="J8Phc2/m";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf26.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797400020;
-	b=p1Krz1dACw3+MOF+OLvUm0WsSu0Q/tegjGVzyVG5P5hPU0ylvpJgJ4BnIdJGqOzEXz2KiK
-	QAAbCsZh8fv1ef4uE8zFMzBNuAPwLkC9tywMRusLDqU0omgZG2+YIAbqiUhd2FqxYUdv5t
-	u24er4hMGvm4VccSt6tMztfpKpRmAmk=
+	t=1797400034;
+	b=y6KoXKUecic0QCnuaHVlP3/uGBtyF4NC0zTEGRoP5vscYTvWFJBeIian8IL28812FrQXLe
+	7KZY8KQgKCHnNnZ98eCXSyRMWs5tYw7B4rFQBk32hPRKy8zdJGdnwtZbJjsONaBaqak/iB
+	mV3CVzD4pEoEKoOK3zbq1ppTa4AOBC0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797400020;
+	s=arc-20220608; t=1797400034;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=srbiEm3xXpozI8KvXMccKgyMxmK7iWwt8PKQ7CvYxL8=;
-	b=xHFXhsjk3eLzRhzhtOXc528lGDlMEy+DPBBVUCHnqR4GTabdU/M+HwqXVUll+lWAmfabP6
-	c18O5oNIUidmzjBYmk0IveqAoaSA4IoOCFQ+ndcIkUpKP2nmbWEmiRVz1JGpeqiqHP+ID2
-	B5P1ZcmyVDpHnW/nUKtTYqEaFmKKSmA=
+	bh=RPa0mrA+IUWI7Ds8HBFnaoWwRGdvvRbYw7NvRSdSnYQ=;
+	b=GLqs87uMiqsaA5OwGmLqMCSFqDTTPZIwedH+jzVjUCjBAGwRFo9GI1QtKh0GfRRBMNx3yR
+	LwnAE49bk4zyOZg0tLNBFB/HUSl32OiBuxgE/wgyXOSJeEBJ5QEK3v4y2X73STc5xkLonj
+	Tn5zUQt50dzS4yBwrHSsW2hqk0sehv0=
 ARC-Authentication-Results: i=1;
-	imf21.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=kh1WAt55;
-	spf=pass (imf21.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf26.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="J8Phc2/m";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf26.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 42867445BF;
+	by tor.source.kernel.org (Postfix) with ESMTP id 1564F61909;
+	Wed, 16 Dec 2026 05:47:14 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D84C01F00936;
 	Wed, 16 Dec 2026 05:46:59 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5AC131F01562;
-	Wed, 16 Dec 2026 05:46:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797400019;
-	bh=srbiEm3xXpozI8KvXMccKgyMxmK7iWwt8PKQ7CvYxL8=;
+	s=k20260515; t=1797400033;
+	bh=RPa0mrA+IUWI7Ds8HBFnaoWwRGdvvRbYw7NvRSdSnYQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kh1WAt551kzQ/7QW9VvsYuxp6vIaMEgVzgctSi385x6KAd4GHAQisJTbk8QhXeQGR
-	 t3u+7uv1nxbYUJ1LDv/QuwjBCiSZdPY3MRLIqpAUKWFRDyNIX9U8mX6KZC6VIYsoPO
-	 UTXOPvk/++T0nQvVU9EgcS0MKH9yMU9w/ckEFpsbVnCSWylDCGPgfqKilQwoqiG0hr
-	 q2tJRVZjO38nJbE+iPR/Kt9Y3vknhQTvTAQtbrnRDJ70M2kVqMpQwBQfoddjGEVb2c
-	 5FM9shsPvUTPPV2331xGFuA7Y3XkRSJggFjpv5NI8ieDF8kUxMlllT5vSyDJhRlDan
-	 nOBifIXFALIXg==
+	b=J8Phc2/mHvkJdxYau8ybBaf3cXTDrZ/AdkhwgoahlQ8SabZnc45KgFJ8EpL6acCa7
+	 aGhsb3vqex0HEXKegAewCFlFEOS7rLAhKNRwFR3JgrXQeR2SQ5J7WdQrKOhrqxLqBo
+	 4bF/3XcpYK9B4FvSEqaMPrHs8i+qvlE/RPY6LAmRhMUNIpQ3iEFIkbh4AYSUdGcVt/
+	 jmsphk1cLRfz6EEM8WmbLItaoL7Rtnt9meCwnlYZ0OTzeaheC9rtEGLpDt/thH8yC+
+	 qTm4YIhY/BgmUKrHxGnc7urN5POlPJyYdY+XwFj+ZvbBjAiXmuMLAdUpmJWqkEOY3d
+	 +ZgEW+CvUNTQw==
 From: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
 To: linux-coco@lists.linux.dev
 Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
@@ -105,9 +105,9 @@ Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
 	linux-mm@kvack.org,
 	kvmarm@lists.linux.dev,
 	patches@lists.linux.dev
-Subject: [PATCH v12 35/37] dma-buf: system_heap: Limit scatterlist entries to the buffer size
-Date: Wed, 16 Dec 2026 11:08:05 +0530
-Message-ID: <20261216053807.127524-36-aneesh.kumar@kernel.org>
+Subject: [PATCH v12 36/37] dma-buf: system_heap: Allocate shared buffers using CoCo shared memory allocator
+Date: Wed, 16 Dec 2026 11:08:06 +0530
+Message-ID: <20261216053807.127524-37-aneesh.kumar@kernel.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261216053807.127524-1-aneesh.kumar@kernel.org>
 References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
@@ -115,18 +115,18 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: bxumuq5tumuaoyspygymyf7sefk47tmq
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Rspamd-Queue-Id: 00CD71C0013
-X-Rspamd-Server: rspam09
+X-Stat-Signature: rfi65u64hprp4bato68fedak4b46j37o
 X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797400019-103897
-X-HE-Meta: U2FsdGVkX186HQQ/Hxqoi5TE1IQ7AGiCpFwPNLtZnxTlad9G6dzRSvfDbAaBvxsYz9j6x7XkT2Q8JG5/2EEGSlV9MN+0KVavgPJ9OmR13u+ewMMHhsw46h39aU7+jlQu8g5AmgHiAsN4zGdHtQaAGYWf89c8orqdjVCRMdZpjx8+vXIWCW43Dn8YVF7x9R5wjOJzj1N4Hvd+nyTRx9ZcNbbWwG8VRbhCFL7rYIc2vyxy6J/eNOvPRmSJOJwEcR63PdG9vtcx8u/LtQfFWLdsfhfse1Qmow2ot8axA1lGec+XTM1685FUDYcxvVa6ArY682YUKQP5c6Z0LlBZXkPmO4Oa7uErBtzA19iOeFNLTKojKtc/V3XRqExR5+gG4cNodz5IX+N6Dqt64/lQrRQFqd35kGKoiSUzUXUdhf9DXhheg8WQSdwDwL63gYroMrld+UQcrVs1efw+hj46YcrDwRXsyvNsMk3+/K5I7TQYmvRWRhxp2te/qjHxDMbZQaeiQ6jCb/uyU+ioYxrMOVlYvIV22n95weWZRn8tondgM1tY+M25fF1NoKsolzSMl9l6KDUzvqPPS2NL3yCt5OdDXDC580PGJtd+Kr1fKXO/SzpXcILJy0HGc5rAjotXFvQXfPDBSGtKVLmwZA/1MUQSTtpF6LY5efPiczKZcEDK6gxLo8FIT5hjwdkwdq/rXkE0aCKm5KyTlA6UFyuz0AdCZ/VqGIFKT7Vl0JJ8JMhSNpi/EowMIr/3JeRXwt6BJhyxyXD0LUw6QmC6nMcZFmQKihkR09dliNyR5yVfBGIMvKGUWBIhTQZOWo3UNI8genKIaKmauh7NerVzaVKCB1U/DEGwrelMqnOJfOxEl4TMdc5Ya0cypsJ8tLpaN3yLaRD8GGTN1tpJ/PKubVeOuypZw5uYiAYX5ErXlqnNPAw2oUM160f9y5tRHGGNHJU/PrK4+jM/AwZD9WqvreoX7xd
- Frr0Y+Xp
- 6OxHqpwC+3Si5qCwzh5eIVUigv2IQcqZdZAdMd7dKYvZ/bDf73bGhUOqOsTo4KD7DLAWprci8nycsDHtUZluPaQTM3CaYLNGOnWakUUJX+Bsbgae7VIWwm/iumjGPRwUWF0o5fwRgRtF/DlYDz6U8vtojk2xoffddYqmMy8+J1mKnpA43RgDcpUaIg97pctP7JV33B3TUq7eJmLlgpyKTPWN90T6BeLtLfbcJ0J2cRWPNIZV8HoRZV+LKXeNG1oD/JyQI9rSkdX6vdGjRTr88e6K4YqKU9WNoIvmtJvhbFhHg0FDvKA0V5i0vgziZkOuS/rcGhLHb1qY5Tk4JrQ3txDUpuAdltxgdxjcLveUviycB5EQmEvTziyCi6XYfVoOydMW7Hn57RKBydCDSbkK2GFmjwYY5X9Ftk2U/y+92cyvbhs+ms2CRaVgV0DdIF6g3BKYAbl7RQsnOYSMXeEOJcchVy50bY5FMc3wJ63ba0pZvfpS8O5fozBuvkpu+VLe852aBa7VubRR3LMB3TsxNhTHWAER+1xZ8z9qVrUzO5Pl5ansu0wwsSD8ZilUI6mBuWPglkprIXVSyK0Nc+UcpS0mGkxFf4zl95c4T/SymAXHRIRRpWLT3JpKhkvRFQQ3Xq5LB6O+e+W6rGBU=
+X-Rspamd-Queue-Id: 7257E140010
+X-HE-Tag: 1797400034-493351
+X-HE-Meta: U2FsdGVkX19K/psJJLcccWgI83sX65bjXdtcUVRLysshJ9jq97tvr6Q14c2Iyew2hymusyRAw70RToKjrbHFxHyZN1DoOjndLfz879tfa982+L4MVDvqrb/CydgNA0U5Ja6BcHjL3Q7wt3YFZ3x8QCSJBx7nJ8gylOG9T6bXnHsaPkmE5t6l92zeyiIpTSlWlxzcOz945slqJc/9Q+QGBNKsAWUzZ59meyoK6TNTZ2PasIPbfiOvQ4nH7PQNgcvdmDnd6JQ9SEe5RunMqb2rlc6cHZXg91AopHJf4ILkhxt74CYqW2g7DICcOax6RXjHdEORVXtMMIE0mqkOmOYnd6VVYVLEvXuVppO6YYGGnfbquT8hn6wmILEpvQgTj0VdpPqvuFhASvTgkahej3RTQT7otngZquwXg6SAgBQ75s8+/KtOMMrqi16JjHRRLj2+Vi8addqNfDOXT4AwehzofdxuxAf81m/x0XwW1jEAzPxfZDhC3FTj2mekJ+rpsZsfB9j0Fky34fYLddKUYJtsCLQEeHjWwmr2yEYFyNpeaknMkGsdGhSaAxWsmCJ5RwCSA+u6VGH6S68/Fo7rr41ccmiRoUiTR5vCL8Nav9qzKIh5jSyJDYtaH/GlW+qPdxBCpr1hipTDBmX0HtmgU0o/zwS5aqzNYTHNqALwRhufHXi9QWkvJG8oy48se9PGZQVzghdCk5UWfbQ6jk6SsAcCgg35k7ehdEhWYAANFElxnOdkH+o4Z4sH9nGtG6ApmXx/llYuSYZHJ3pscPq48tRaba9f50Fw5ZBBdfDOAWxJh1RBtpazAUYzW7aSm/iP8jreUKxK68dKZJ+Mc0Yf80T85uDwK2jvJK6FllMG+vQePPh0WgHAnmOAMTTqXuf0wG9xP4Nc/wf3P7a/ayA28UOAKSDp3Iy644BfW/nHgQKwnRiusLKvJ8JsTyLFw+0YP/n+W96NQd/fH8wUVedH3GQ
+ FVeXDRNe
+ yaISmXVfSepm970nGW/FHjuQf/hLJWdh+BNJk7NhApb+O3nMAGEOOcAwqrXkgqiG7AdtBdXGSp+8dN9wyz6uLJDuCQVa0kslnz4WvsG7svabkvCKOvlTdRwbSQgW/PSixKfTLdomFsPXpp4SSJbrK9/KBc5gUEeaAhOE0gTx6uAeXLm/8KDY7PjykkXsa3AcTbzAJFTKhHtsgTioKVeQ5sZjScUtMZTHPSFuqNV7OwFMfrGR114FGXIN+1EKDdbW2ksXMsBzeyYIhJaMwac05flBj89FgINPV+o7aIzYXpUpXdleaX7T2X7WDi4zANBBwa8lUqSAPQGAFB+Sa2q25s/mHs1C4RS1VLzyknStJR06CB5zpfuNyQ8ZxVxbX98ALllK2wWL8ej58/AGLmFEa8pcSVN/x2dpsX09elxC8hDg920FiMb1swuVEfMhhQutxUAHEXQUUB3WmUlTjyYf7gJ39RhFr0MwBdzpedrWu/r2p4ZjeFXska6L9vepkRFzSljs26v73ruPJnXfytG9DuhsMkub9KCtfM52uZcjwCFNYQQf4ezAWGtK0v5yYRy/viMmgZv4HWtnSYzlqavCHambYDBmq5rsnPC1oLZOKtUBV98SG9iUq8z9vyIgcF3od6rgeW8D4Bk+MJtE=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -135,55 +135,214 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Shared allocations may be rounded up to the architecture sharing
-granule, making the final allocation larger than the remaining buffer
-length.
+Use alloc_cc_shared() to allocate system_cc_shared heap memory and
+release whole allocations with free_cc_shared(). Preserve the
+preferred-order search and GFP policy, leaving sharing-granule rounding
+to the common allocator.
 
-Describing the full allocation in the scatterlist would include padding
-beyond the dma-buf size. Scatterlist helpers such as sg_page_count() use
-sg->length without checking the buffer length. Consumers that allocate
-arrays based on the buffer length but fill them by walking the
-scatterlist could therefore overflow those arrays.
-
-Track the remaining buffer length when constructing the scatterlist and
-limit each entry to that length. The heap retains ownership of the whole
-backing allocation and releases it normally.
-
-This prepares the heap for allocations rounded to the sharing granule.
+Keep dma_buf::size and scatterlist lengths limited to the requested
+buffer bytes, allowing a 4 KiB request on a 64 KiB sharing-granule
+system without exposing the extra 60 KiB to an importer.
 
 Cc: Sumit Semwal <sumit.semwal@linaro.org>
 Cc: "T.J. Mercier" <tjmercier@google.com>
 Cc: "Christian König" <christian.koenig@amd.com>
 Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
 ---
- drivers/dma-buf/heaps/system_heap.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ drivers/dma-buf/heaps/system_heap.c | 110 +++++++++++-----------------
+ 1 file changed, 42 insertions(+), 68 deletions(-)
 
 diff --git a/drivers/dma-buf/heaps/system_heap.c b/drivers/dma-buf/heaps/system_heap.c
-index c8959eadc71d..b5b8cdf65f23 100644
+index b5b8cdf65f23..bcc07876e0d1 100644
 --- a/drivers/dma-buf/heaps/system_heap.c
 +++ b/drivers/dma-buf/heaps/system_heap.c
-@@ -406,6 +406,7 @@ static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
- 	struct system_heap_buffer *buffer;
- 	DEFINE_DMA_BUF_EXPORT_INFO(exp_info);
- 	unsigned long size_remaining = len;
-+	unsigned long sg_remaining = len;
- 	unsigned int max_order = orders[0];
- 	struct system_heap_priv *priv = dma_heap_get_drvdata(heap);
- 	bool cc_shared = priv->cc_shared;
-@@ -454,7 +455,11 @@ static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
+@@ -11,14 +11,13 @@
+  */
  
- 	sg = table->sgl;
- 	list_for_each_entry_safe(page, tmp_page, &pages, lru) {
--		sg_set_page(sg, page, page_size(page), 0);
-+		unsigned long sg_len;
+ #include <linux/cc_platform.h>
++#include <linux/cc_shared.h>
+ #include <linux/dma-buf.h>
+ #include <linux/dma-mapping.h>
+ #include <linux/dma-heap.h>
+ #include <linux/err.h>
+ #include <linux/highmem.h>
+-#include <linux/mem_encrypt.h>
+ #include <linux/mm.h>
+-#include <linux/set_memory.h>
+ #include <linux/module.h>
+ #include <linux/pgtable.h>
+ #include <linux/scatterlist.h>
+@@ -65,34 +64,6 @@ static gfp_t order_flags[] = {HIGH_ORDER_GFP, HIGH_ORDER_GFP, LOW_ORDER_GFP};
+ static const unsigned int orders[] = {8, 4, 0};
+ #define NUM_ORDERS ARRAY_SIZE(orders)
+ 
+-static int system_heap_set_page_decrypted(struct page *page)
+-{
+-	unsigned long addr = (unsigned long)page_address(page);
+-	unsigned int nr_pages = 1 << compound_order(page);
+-	int ret;
+-
+-	ret = set_memory_decrypted(addr, nr_pages);
+-	if (ret)
+-		pr_warn_ratelimited("dma-buf system heap: failed to decrypt page at %p\n",
+-				    page_address(page));
+-
+-	return ret;
+-}
+-
+-static int system_heap_set_page_encrypted(struct page *page)
+-{
+-	unsigned long addr = (unsigned long)page_address(page);
+-	unsigned int nr_pages = 1 << compound_order(page);
+-	int ret;
+-
+-	ret = set_memory_encrypted(addr, nr_pages);
+-	if (ret)
+-		pr_warn_ratelimited("dma-buf system heap: failed to re-encrypt page at %p, leaking memory\n",
+-				    page_address(page));
+-
+-	return ret;
+-}
+-
+ static int dup_sg_table(struct sg_table *from, struct sg_table *to)
+ {
+ 	struct scatterlist *sg, *new_sg;
+@@ -337,6 +308,14 @@ static void system_heap_vunmap(struct dma_buf *dmabuf, struct iosys_map *map)
+ 	iosys_map_clear(map);
+ }
+ 
++static void system_heap_free_page(struct page *page, bool cc_shared)
++{
++	if (cc_shared)
++		free_cc_shared(page_address(page));
++	else
++		__free_pages(page, compound_order(page));
++}
 +
-+		sg_len = min_t(unsigned long, page_size(page), sg_remaining);
-+		sg_set_page(sg, page, sg_len, 0);
-+		sg_remaining -= sg_len;
- 		sg = sg_next(sg);
+ static void system_heap_dma_buf_release(struct dma_buf *dmabuf)
+ {
+ 	struct system_heap_buffer *buffer = dmabuf->priv;
+@@ -345,19 +324,8 @@ static void system_heap_dma_buf_release(struct dma_buf *dmabuf)
+ 	int i;
+ 
+ 	table = &buffer->sg_table;
+-	for_each_sgtable_sg(table, sg, i) {
+-		struct page *page = sg_page(sg);
+-
+-		/*
+-		 * Intentionally leak pages that cannot be re-encrypted
+-		 * to prevent shared memory from being reused.
+-		 */
+-		if (cc_shared_buffer(buffer) &&
+-		    system_heap_set_page_encrypted(page))
+-			continue;
+-
+-		__free_pages(page, compound_order(page));
+-	}
++	for_each_sgtable_sg(table, sg, i)
++		system_heap_free_page(sg_page(sg), cc_shared_buffer(buffer));
+ 	sg_free_table(table);
+ 	kfree(buffer);
+ }
+@@ -375,8 +343,23 @@ static const struct dma_buf_ops system_heap_buf_ops = {
+ 	.release = system_heap_dma_buf_release,
+ };
+ 
++static struct page *system_heap_alloc_order(unsigned int order,
++	     gfp_t flags, bool cc_shared)
++{
++	void *addr;
++
++	if (!cc_shared)
++		return alloc_pages(flags, order);
++
++	addr = alloc_cc_shared(flags, PAGE_SIZE << order);
++	if (!addr)
++		return NULL;
++
++	return virt_to_page(addr);
++}
++
+ static struct page *alloc_largest_available(unsigned long size,
+-					    unsigned int max_order)
++		unsigned int max_order, bool cc_shared)
+ {
+ 	struct page *page;
+ 	int i;
+@@ -390,7 +373,14 @@ static struct page *alloc_largest_available(unsigned long size,
+ 		flags = order_flags[i];
+ 		if (mem_accounting)
+ 			flags |= __GFP_ACCOUNT;
+-		page = alloc_pages(flags, orders[i]);
++
++		/*
++		 * Sharing-granule rounding in system_heap_alloc_order() may
++		 * produce the same allocation order as an earlier attempt.
++		 * Still try again: the final fallback allows reclaim and
++		 * does not set __GFP_NORETRY.
++		 */
++		page = system_heap_alloc_order(orders[i], flags, cc_shared);
+ 		if (!page)
+ 			continue;
+ 		return page;
+@@ -439,12 +429,14 @@ static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
+ 			goto free_buffer;
+ 		}
+ 
+-		page = alloc_largest_available(size_remaining, max_order);
++		page = alloc_largest_available(size_remaining, max_order,
++					       cc_shared);
+ 		if (!page)
+ 			goto free_buffer;
+ 
+ 		list_add_tail(&page->lru, &pages);
+-		size_remaining -= page_size(page);
++		/* Sharing-granule rounding can exceed the remaining buffer length. */
++		size_remaining -= min(size_remaining, page_size(page));
+ 		max_order = compound_order(page);
+ 		i++;
+ 	}
+@@ -464,14 +456,6 @@ static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
  		list_del(&page->lru);
  	}
+ 
+-	if (cc_shared_buffer(buffer)) {
+-		for_each_sgtable_sg(table, sg, i) {
+-			ret = system_heap_set_page_decrypted(sg_page(sg));
+-			if (ret)
+-				goto free_pages;
+-		}
+-	}
+-
+ 	/* create the dmabuf */
+ 	exp_info.exp_name = dma_heap_get_name(heap);
+ 	exp_info.ops = &system_heap_buf_ops;
+@@ -486,22 +470,12 @@ static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
+ 	return dmabuf;
+ 
+ free_pages:
+-	for_each_sgtable_sg(table, sg, i) {
+-		struct page *p = sg_page(sg);
+-
+-		/*
+-		 * Intentionally leak pages that cannot be re-encrypted
+-		 * to prevent shared memory from being reused.
+-		 */
+-		if (cc_shared_buffer(buffer) &&
+-		    system_heap_set_page_encrypted(p))
+-			continue;
+-		__free_pages(p, compound_order(p));
+-	}
++	for_each_sgtable_sg(table, sg, i)
++		system_heap_free_page(sg_page(sg), cc_shared);
+ 	sg_free_table(table);
+ free_buffer:
+ 	list_for_each_entry_safe(page, tmp_page, &pages, lru)
+-		__free_pages(page, compound_order(page));
++		system_heap_free_page(page, cc_shared);
+ 	kfree(buffer);
+ 
+ 	return ERR_PTR(ret);
 -- 
 2.43.0
 
