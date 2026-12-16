@@ -1,115 +1,142 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D2270606A31D
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 17:52:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 390FF606A322
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 17:53:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pj1HqmZd
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yyvs346W
 Received: by kanga.kvack.org (Postfix)
-	id AC3F36B05C5; Wed, 16 Dec 2026 12:52:44 -0500 (EST)
+	id 595BD6B05C7; Wed, 16 Dec 2026 12:53:12 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A74CC6B05C7; Wed, 16 Dec 2026 12:52:44 -0500 (EST)
+	id 56CE26B05C9; Wed, 16 Dec 2026 12:53:12 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 91C606B05C8; Wed, 16 Dec 2026 12:52:44 -0500 (EST)
+	id 4827A6B05CA; Wed, 16 Dec 2026 12:53:12 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 7D4FA6B05C5
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 12:52:43 -0500 (EST)
-Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id E7753A0B38
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 17:52:42 +0000 (UTC)
-X-FDA: 85550591364.17.29959B5
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 25C736B05C7
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 12:53:12 -0500 (EST)
+Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id A98401A0412
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 17:53:11 +0000 (UTC)
+X-FDA: 85550592582.24.58D1AF8
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf20.hostedemail.com (Postfix) with ESMTP id 36B6B1C0017
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 17:52:41 +0000 (UTC)
-Authentication-Results: imf20.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Pj1HqmZd;
-	spf=pass (imf20.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by imf14.hostedemail.com (Postfix) with ESMTP id 94C94100010
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 17:53:09 +0000 (UTC)
+Authentication-Results: imf14.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Yyvs346W;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf14.hostedemail.com: domain of boqun@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=boqun@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797443561;
-	b=skQIfLynACa6g4gdRqs99KZuiAV7mW4VN5xQfzEy55BOF1aGG7nXUAk5IS84XUoH3HcvFL
-	rwZ2K/rYYuyH/H3lcf/HDFR8gZm/MHWDR2lF87R/gzayBvISpVC6LH8hNqE6VOTm2ALVrs
-	L3R1QUk35yX/ZG2DBDNIDSXhgzB3vdA=
+	t=1797443589;
+	b=MGfvQ9GYWQoLxWVdhAb1VOiVwkHdH+DwBINt3AoiOgZ3BOvMoe8m+SxHI3DM2nviEBMSju
+	2pZbJq99s3+V/8oQQWcYHCUFjgOEAP1kn5MWZi3H7RdbUlUoEvrMjyjmB+A/6pOgdL5PCB
+	pdpMQLQLCjoC5OLTnJtZnbLDaiR64Kw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797443561;
+	s=arc-20220608; t=1797443589;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=22/HFWXIb05kRFyBvu+vfxd/jFSmwB5o3U90z4Q93Vc=;
-	b=dgwJ9+iRwYwPP9Ts6CWsGFQbZ1LBXBviBpjPF/pqKGhWJBSpqQ14sYzMxRT+vmSjq0d0l6
-	MirPe2ly4groyuhAzaguo89DpAxgHq9pR8ZakXOZAjzojYv0s+UfY7xiC/Hq1OfIEUmovZ
-	nh0SUUUxYvux4cCJzUlR2qohh3P1oE8=
+	bh=ZmKjf5EcYUukEPg4WxGToYJll47S6BoyUz2nFK3nCG0=;
+	b=XrUCVkJjd22HRWqAYndvkWDMIElJ3QDdnZTbmmDDBSGoKWQXP0X6Flzi3A6Bc0PCahwHZi
+	qYgAmTK7XfWxa7kxzPYeYbNSQAq3DLPoPGowy4WHQIrdhPIbrCrwm5+zbF4FyzLp94QgyN
+	I8eQS2au/v7L4Hs0hWP2gx5e/W7NANU=
 ARC-Authentication-Results: i=1;
-	imf20.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Pj1HqmZd;
-	spf=pass (imf20.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf14.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Yyvs346W;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf14.hostedemail.com: domain of boqun@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=boqun@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 736C7468B5;
-	Wed, 16 Dec 2026 17:52:40 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D87521F01565;
-	Wed, 16 Dec 2026 17:52:34 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id E86DA40250;
+	Wed, 16 Dec 2026 17:53:08 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3CDD1F01565;
+	Wed, 16 Dec 2026 17:53:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797443560;
-	bh=22/HFWXIb05kRFyBvu+vfxd/jFSmwB5o3U90z4Q93Vc=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=Pj1HqmZdQuNxYe/FYW1c2XL7UWoSKgbJDy1AlJkN4gObxFyKXW12s8ZLj0iYR0WED
-	 JQsWSBxYkD9Zdw4pMxSuZNkrnqyjaIb/f3Ip/mQgKKAOuLzAUFCMX/auAG0eVX80te
-	 HTbK9y1Vovq/d/HMCSKCyOrG26tZezm9Qv63JozQdaTVKoiV4CEVrMfKN8XAczh5G8
-	 TXDSpjWrtfqSMsNYqeSen6+T+biM98pPJd2TFJ4BP8FK+911kPEEF+X0b5FsSBohL5
-	 Xzd1IDR0M6KkYb/mZd8JBadgUCY5iVa36rO2g2qEOz257Mdeb3/ckCBodQADqsBvwk
-	 aQaqu8IAHDYXg==
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Date: Wed, 16 Dec 2026 17:52:06 +0000
-Subject: [PATCH v2 4/4] mm/madvise: stop MADV_GUARD_INSTALL on a fatal
- signal
+	s=k20260515; t=1797443588;
+	bh=ZmKjf5EcYUukEPg4WxGToYJll47S6BoyUz2nFK3nCG0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Yyvs346W8PgY1+E1BWNBEG/EfmCpspQLWankzUH6aD0gMfSIa/y6hRL6gwsLMPXQm
+	 7AnSumH/vn1lxa3EP4Is70RDMYDCY5sXIqJR3EoV/7zvA0Tg2MPQo41LXuA+otF7Vb
+	 RP9JvoDh4iCElYbBLHzDbc+manxI5dAgQwPtQ8fhkPY5gHSCdmTxfe6Zovja+4379e
+	 VegGQI6cFm91YBqFMaGmhpU6Y5l4J5NGhSfuY7xTr39v4pa7bnrXs+8MIdugWGPaxn
+	 Vgpg1dnPpPQXv7mppbxeAjN5tCl22FHjB0y+ogG82EwqQaUaTM6yX0/a5MtT05haF6
+	 jnMVStErghQKQ==
+Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
+	by mailfauth.phl.internal (Postfix) with ESMTP id 236A6F40068;
+	Wed, 16 Dec 2026 12:53:07 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-03.internal (MEProxy); Wed, 16 Dec 2026 12:53:07 -0500
+X-ME-Sender: <xms:A9Aia6i1QMUp7FLHUCddLi_j4izBPWx5IeAUS3tOAOKJmOF0R3-MZA>
+    <xme:A9AiawJfRtBFVNx7Ko6OOQ95LFztPY0kEgvWHG1KoAlNgvCbfxep11oc5Kdjw_wI6
+    Up4qP6eM6JdUF-_4v6HbnDVpw6qBYVwLI5jbWDGlT7cmXQ9vP4wcUY>
+X-ME-Received: <xmr:A9Aia5VJ24j44cuuLR1gGEt_c3rgBs5b8cQUhXRZK1Zd93ODCNnN46t6aCC5RoPImy7fN8Y4saskpiFpq4hWFFm_LRJK-X5H>
+X-ME-Proxy-Cause: dmFkZTGtqT01fjrTfkqc1s82wM26hp8Tw2olYvw8zh2nwKActq4HTynlxR4Ei6mvRB6iNv
+    /BTyXfceZ4TPuXD+xVwN3R2ybSrb7UY4iuRSiF8TNZRxA98jXOmqqK1JB3+J4B68VMeTso
+    QvWmWn0MmrZMmFbwB+TCDwB5vYG68RZQuLV1ORgYlzkrZsxInQbRSOMFS15EPy41lcetWl
+    MscekU4o+Pkd5I+p7G4PGbQuTos0n0gVQocZQA5+GVe/s8ZOYRYKtEziGnxaPpWlhK8xnL
+    1L4HqfK3cc15hMycIgli6x1JYrFdYqb6tctZ3rkmvLVuUgOW3M5XDmaqAfo3Ua0ks0OWg3
+    DPO43idi7tADbarkkoPXH1prKxcOjqCO5BhPKilfwBCkwWZpgs6ykrxMCY+PakFGkbXY7f
+    ZYRinDIHGXwx4uQUz5SBnDsC7f2gHB5XnhjJJp/52ufqEXKSVQAxA2i7WNgcPigycJ1Ffc
+    hylja+7peBlBQ3jSvaQBd0LCUhFr+g+JkswL2kgv2nixQZhxR9IMOkjLC0YZAxWRYzMIJh
+    HNWZybTtYMBq7aVbGEwzTS0RzVEs2cPl1pOlbxaBo7eU/2jNepyM+RbKC25X27egdSrCMh
+    Km9N11mt6mx4GpAgNosTnIV4qNanjIB6Ptk/Ypp20zqvAagGo95v8xVKfobw
+X-ME-Proxy: <xmx:A9Aia60ThFIpv-ORA8_WVPo3BYk59iBr8ZcbSfZkQiV0bE2eqgUAMw>
+    <xmx:A9Aia-QhiTIEqs8zGwFmwHP2iDeUtxngmAyC1vmrEMZwWwgr89xUlQ>
+    <xmx:A9AiazUwwZOwp2z2eLWzjPX923fmA-H87h-URGAboEKXRxG8HY8xCQ>
+    <xmx:A9Aia1OouF1yqWEwd4ui-Nf8Qqb4Ko6vqV7KAdOfYTZQE-KfXBkssg>
+    <xmx:A9Aiay2lwyFjWvowAIhBGrxjsU189rr_p3oTRckALTdFh6mpI6wMr7EL>
+Feedback-ID: i8dbe485b:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
+ 16 Dec 2026 12:53:06 -0500 (EST)
+Date: Wed, 16 Dec 2026 09:53:05 -0800
+From: Boqun Feng <boqun@kernel.org>
+To: Gary Guo <gary@garyguo.net>
+Cc: Alice Ryhl <aliceryhl@google.com>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>, Trevor Gross <tmgross@umich.edu>,
+	Danilo Krummrich <dakr@kernel.org>, Will Deacon <will@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
+	Lyude Paul <lyude@redhat.com>,
+	Abdiel Janulgue <abdiel.janulgue@gmail.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	linux-mm@kvack.org, rust-for-linux@vger.kernel.org,
+	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
+	dri-devel@lists.freedesktop.org
+Subject: Re: [PATCH v6 2/4] rust: sync: atomic: add memcpy
+Message-ID: <ayLQAamnlw863AIj@tardis.local>
+References: <20261113-page-volatile-io-v6-0-5603e527c919@kernel.org>
+ <20261113-page-volatile-io-v6-2-5603e527c919@kernel.org>
+ <CAH5fLggy1YryUuZV7pvAgLB-D0wHx8-1Zcp55mskr94c0jbFdA@mail.gmail.com>
+ <DNMCBAWWHVWU.Z4JSDSN3W8TP@garyguo.net>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-some-more-ai-fixes-v2-4-547e9a8dd805@kernel.org>
-References: <20261216-some-more-ai-fixes-v2-0-547e9a8dd805@kernel.org>
-In-Reply-To: <20261216-some-more-ai-fixes-v2-0-547e9a8dd805@kernel.org>
-To: Andrew Morton <akpm@linux-foundation.org>, 
- David Hildenbrand <david@kernel.org>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, 
- Suren Baghdasaryan <surenb@google.com>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
- Jann Horn <jannh@google.com>, 
- "Matthew Wilcox (Oracle)" <willy@infradead.org>, 
- Hugh Dickins <hughd@google.com>, 
- =?utf-8?q?J=C3=A9r=C3=B4me_Glisse?= <jglisse@redhat.com>, 
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
- Alistair Popple <apopple@nvidia.com>, SJ Park <sj@kernel.org>, 
- Chris Mason <mason@kernel.org>, Josef Bacik <josef@toxicpanda.com>
-Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org, 
- "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1020; i=ljs@kernel.org;
- h=from:subject:message-id; bh=HxJwIcRSvTsgleGq4QmmZDnfKhHO5ZbS0FUB5E8jqLc=;
- b=owGbwMvMwCV2fu7ZrsZH9SKMp9WSGLKVzp98Ez7ZYZ7qmZX/111nK+XRu6Wk19V579hnN62r2
- jFl842XdZSyMIhxMciKKbI8/yK+P0gkbF7nBX83mDmsTCBDGLg4BWAiMlsZ/kf/1glXz3tu3bLv
- ZeOyBSeKrK/dXRdptWzbThdlXU3tI2cZGba/XVt9cNHHI587Htk/dBfz2rC5cZe+4vnG35YJLfd
- 6p3AAAA==
-X-Developer-Key: i=ljs@kernel.org; a=openpgp;
- fpr=E7F417BF5214569E89D04F46CF9DCD8A81E27F14
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 36B6B1C0017
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <DNMCBAWWHVWU.Z4JSDSN3W8TP@garyguo.net>
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Stat-Signature: m8w9j94zru1mss4ff6tt4qjmbd48wfhz
-X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: 4h38u7fzhe3ikm6cpx4fp3nitnaozt5p
+X-Spam-Status: No, score=-22.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797443561-100367
-X-HE-Meta: U2FsdGVkX1/yGkU5RNX3woAGRbSapkVevZo2R1ycYfudeYIiohRLdn/LXg+A9z970GHGnRvsKpElhbw5DcvxabD7BCebruLbzsOrHgm7+OQpojC8hjxCLeHlC3NFb2GLJueMqwkVNowVXLKG50VyrFdoSgVz5lVwy4BHHSJPfSOmsXMVMDrJ1HhXUQ2y88EK+P/IWnL1i5Kq8VPvCuXAmwxVyx3v30uc4TUPZ+gWRA9T+P2GtVjyFF+TGuC5rkIqy3O75EswPgES6DFmQBF8liUhYPrn9vcocce7Ik/V9HCkGD3woiJmVkEWoojHDbB5AxXX1zaZorX8NeZsh6PEA7jucXCwK9Pa+mBzMec8p8l89yvGIX5a2lNm75HIrdBHS49WDY5tPJvfHO5B603KwLKK4E8/gN9Cme7O7u5vV0w6XjqJ4qncLLhxQbkf9e3z2x+u+v+RQDXDL/JeM7jlPe3BbHfiqgFuZsO7Q+CuVvjvhV7d1Pw5EtQ8YvHEfgeIPnJ1/fwWGm5Nvfc88k4OnF+YHUJm185lWRGSIE+ZAbfL2D8Af6UPoDz2RdrDQb+Cv8C/WjhzvuSGB/vHDvEOuK65/sec+CtMOJk96Z5eESCaN9laoFG1QMwdh0czQikQDvaRx1TzoSUs7rILxyET9b4vSS/AXmkAQ6r2u8RByjpADT2npu9pjMkzowTb68GOAuTrlp51uHksvpTZ2k5EkjfOv5ROrnA7MTcQaStf/iEyzyuyCQUrweq+8kjWSWo5j6ouUqlxX6WQRjXYaUdj4m9/Lpa6SAnhpAyQSGybuOO1a7rCn+LUgghBhKlmvMRP3YrwDYWSKtrrNN9sUdFA1EkW9/J9JH8Dth4DgJLBRtuczY7ct5gKgHE4hj+RfKOgO3vyca/dGIXsSYdqLs6vecki3C1l7m4Zdalprk+gIYSqN3mNLllODF/4Ga5T/Fi6S4p/4z0Ndt5Sx4pNNzy
- 1Uwq/28m
- zTHU4ZNOISW8qnQCRX6oQM3UcMeDAypaZnaO5EBA11VmyxNCpsvo8Aq4UzLgIizQ3R8WR6b4wxezitMZR4XDxzMP4mJm6MpTmOL600FPRK77dmoKw0oPVRvSAQhZvMTa4dJkqZxPWRuKN/Npmlug3PkLvdWsEg+87ms9++eTRROH+KaN4CWXZwtrCP1zBIOYUSOGJ0O7hZjIsFulLOeSfTt1c1Orvx6DTY3hcqVvEEyxC5WVJ44l4lUt8Q1DX4cHhZp2LrHgTSjvBJJeYVcwbJR5zh0LdZEm10LrYNzbbMzGDCEd8uen1e70jzWs0cxw1XkLyvOB4u43FZC2fSAPiWSC0KCEv2uiklG+bxB/Xv1lgXU9uxVSgohE8tfwI7Nl1VP0WSYpIix7j93f36F3M9K+UPMadU01pPNzQ56k+y1bB0fns239yl/SHUVDnANMwMOdcEyzU20yxx7/nreZo30K2MSjgZPuj4yY9o16dZLOj+vpvOovtEZn2ViPGg3dnGOg7hlpaDSj0xLE=
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 94C94100010
+X-HE-Tag: 1797443589-759840
+X-HE-Meta: U2FsdGVkX1+XCaK8ZDrH+pDG70peYX0NHg4uRE0ER+M7bEZ1J2jtkUbP7eLypZENU7zxFZMkqEsendwQ82HmVN/C55UFMtCUOUhyHbqNztN6zSCQOq3yBvsu/TCqbmKIAi6Y1WNcvCuBCviR6uwr//C/9wLHPiP1MxEbYhnFw9yMtYRgeMNY+s32+P8eAOHdl7LQSPMyENNYLKiNPiP+9V+jZ5KYelDJprtJwFIs1bn7ILDGsbJ8pRIdR64F/8bceXkvV+Kue5wDAnEUp/AOLHQpxNYv6SSdux4ie9zXQJymbHxpDuakITH2+6gIp/ihQrvvhfLjjSPJH4bNyHqyesEY/LPqQJLS8uC9j1Y/sK96u+6OfIur/sk1NJo+FWECHrESZLeh0LOn6SBIXxpVhZwR+Mar3CNaXSDzai1oM6eNTmBc5pY4yWdh2XrYWSZSdsAeB5n2fh4D2JsdUc3CBipQFAC1cHUc/uYm2//BmrLI3z11/7VrMIivhuR7UvgRu1pO1PLRzikFO0rWc1NrNDRHwhpGIxx7FEDNrd53KS0t6pGdCbC1O7x1SLHnlBH6CDHtNsNm4uJQIK40Qv4gSQh4HP9ZcH0kbI2pu0fHVm0pNkBnXt5CetUUdsm+iALUmVeLFqPR2BjnoqrTp2oay63AzoBM8US2YE2vkI4KShIQMIW530u2S1uVXknYvevkn5u4E7faw1F+jMdpsbPW63BYx06TMepVhbwVLKlG+F5/hbl/I3i9DY73i/FSz4kPYyxJtvk1EE40Mpx5kaHNIojli72kECr+v1CUGDYNJH/k9a64vRpeufgiAZ7sZFwQ3xJVAzVnXfLVeB+5b8Q66DMLAWV9uUWqAGkR88dfzSG2cjz00PPmGIkh6Ikow+0WUf2xHAEinWUGusOOY5o70GYC7Cu44GWhSp+oljP/IJpR2oxAGB6lIV53RbvgbkSDAOY0DqJAstw6rg9h3tl
+ v+eEaYTr
+ 4TVAeuyto5ZuTtlJCNi4HE+MFqI7Lj1BJoqVOZ1eTzXVXiHCWtaff1V5wwY1oSJLBG9awi5IzTtvNyN5BxsWtcgyV4n6T2QMFs2+2EEo1xIUhFJbhBPvkVvTwIpelEqpdw+WkqDcjCmG+KF0ziZPnQExNV/YpeLCG872j6FUpzKRFSOtYfcQFCEJ32RFPZ74/A4kvUL9e1c599e3aA1H2efZXN1TMIpbAoi3iyjcbkPumm+Gnv8WzV7Grgv562OwO86wJn9M3WVUDoOX70k5tARQ9JASerTmZQJVC8OjuQ34UQaIpRRZjFuc7KdpYveG34UjzfAns0RJMuCAiBFLkmv0894Fvbv1peUTuvLAzGWNkdTS+ZETSUp5kInxx4vUNNzt7HETGdYFlH4hcoG38xCGpx0wh2Us+E7yS+v/ZWRERBOw9Bwk+d2LPWPjmBz8AvfHuI+5dJqZ+AsCgG8d6LHB+AITWock7OB03BFIX4nNbrt3V7YLfApE8H4iHeKzWv/30GdP/8K/h3k2zOdEY0PxUvp1wSFDxxjU99vDZt+QuYC9w3oJztBBXn9tj7x4j9Fg5A87tavpdxecm/APEKNxdDj6P0APUQg9UU5ChfKP3pXssoZK+Pps1Qy57jkTLxDSm6p4TT/C4xxm6AerkuWqTV8X2UfuIs1y2cwBDkWwGijay9Z/+u8qTMQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -118,39 +145,102 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Chris Mason <mason@kernel.org>
+On Wed, Dec 16, 2026 at 05:40:52PM +0000, Gary Guo wrote:
+> On Mon Dec 14, 2026 at 4:49 PM GMT, Alice Ryhl wrote:
+> > On Fri, Nov 13, 2026 at 2:15 PM Andreas Hindborg <a.hindborg@kernel.org> wrote:
+> >>
+> >> Add a helper to copy `len` bytes from `src` to `dst` using byte-wise atomic
+> >> memory operations. This is the concurrent-safe counterpart of
+> >> `core::ptr::copy_nonoverlapping()` (the equivalent of standard C's
+> >> `memcpy()`). Because of the atomicity at byte level, when the copy races
+> >> with another concurrent atomic access (or when a normal read races with an
+> >> atomic read), or with an external access (from DMA or userspace), the
+> >> behavior of this function is defined: the memory is copied at (at least)
+> >> byte granularity.
+> >>
+> >> The helper is the building block for higher-level copy operations that need
+> >> to remain defined under racing accesses, such as the `SysMem` I/O backend,
+> >> which copies to and from memory that may be shared with hardware or user
+> >> space.
+> >>
+> >> The implementation forwards to the kernel's `memcpy()`, which is
+> >> implemented in a way that byte-wise atomic memory load/store instructions
+> >> are used.
+> >>
+> >> Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
+> >> ---
+> >>  rust/kernel/sync/atomic.rs | 36 ++++++++++++++++++++++++++++++++++++
+> >>  1 file changed, 36 insertions(+)
+> >>
+> >> diff --git a/rust/kernel/sync/atomic.rs b/rust/kernel/sync/atomic.rs
+> >> index 6d27898add42..d25627fa6557 100644
+> >> --- a/rust/kernel/sync/atomic.rs
+> >> +++ b/rust/kernel/sync/atomic.rs
+> >> @@ -848,3 +848,39 @@ pub unsafe fn cmpxchg<T: AtomicType, Ordering: ordering::Ordering>(
+> >>      // per LKMM.
+> >>      unsafe { Atomic::from_ptr(ptr) }.cmpxchg(old, new, o)
+> >>  }
+> >> +
+> >> +/// Copy `len` bytes from `src` to `dst` using byte-wise atomic operations.
+> >> +///
+> >> +/// This is the concurrent-safe counterpart of `core::ptr::copy_nonoverlapping()` (the equivalent
+> >> +/// of standard C's `memcpy()`). Because of the atomicity at byte level, when racing with another
+> >> +/// concurrent atomic access (or when a normal read races with an atomic read), or with an external
+> >> +/// access (from DMA or userspace), the behavior of this function is defined: the memory is copied
+> >> +/// at (at least) byte granularity.
+> >> +///
+> >> +/// Implementation note: this is currently implemented by the kernel's `memcpy()`, which is
+> >> +/// implemented in a way such that byte-wise atomic memory load/store instructions are used.
+> >> +///
+> >> +/// # Safety
+> >> +///
+> >> +/// Callers must ensure that:
+> >> +///
+> >> +/// - `src` is valid for atomic reads for `len` bytes for the duration of the call.
+> >> +/// - `dst` is valid for atomic writes for `len` bytes for the duration of the call.
+> >> +/// - The memory regions `src .. src + len` and `dst .. dst + len` do not overlap.
+> >> +#[inline]
+> >> +pub unsafe fn memcpy(src: *const u8, dst: *mut u8, len: usize) {
+> >> +    // SAFETY: By the safety requirements of this function, the following operation will not:
+> >> +    //  - Trap.
+> >> +    //  - Invalidate any reference invariants.
+> >> +    //  - Race with any operation by the Rust AM, as `bindings::memcpy` is a byte-wise atomic
+> >> +    //    operation and all operations by the Rust AM to the involved memory areas use byte-wise
+> >> +    //    atomic semantics.
+> >> +    //  - Copy between overlapping regions, which `memcpy()` does not support.
+> >> +    unsafe {
+> >> +        bindings::memcpy(
+> >> +            dst.cast::<kernel::ffi::c_void>(),
+> >> +            src.cast::<kernel::ffi::c_void>(),
+> >> +            len,
+> >> +        )
+> >> +    };
+> >
+> > It was previously believed that bindings::memcpy is not treated
+> > specially by LLVM, but it looks like that isn't the case (or if it
+> > used to be, I don't think it is anymore). Should we ask Rust about
+> > using the unstable volatile memcpy intrinsic instead?
+> 
+> I used to believe that this doesn't affect Rust, as Clang is involved in
+> lowering `memcpy` into `llvm.memcpy` intrinsics, and Rust just turns
+> `bindings::memcpy` into a `memcpy` itself (where copy_nonoverlapping would
+> generate llvm.memcpy).
+> 
+> However, it turns out that the SimplifyLibCalls pass can also make that
+> transformation, so clang is not the only thing making that transformation.
+> https://github.com/llvm/llvm-project/blob/main/llvm/lib/Transforms/Utils/SimplifyLibCalls.cpp
+> 
+> So if we don't have volatile memcpy intrinsic, the best way is to ensure that
+> all platforms have `_memcpy` and we call that instead.
+> 
 
-madvise_guard_install() walks its whole range in one go, allocating a
-PTE table for every empty PMD entry, and nothing in the walk checks for
-a signal. A killed task therefore populates page tables for the entire
-range before it can exit.
+Do you have an example that shows `bindings::memcpy()` would be compiled
+to an intrinsic instead of a call to the our C function? Or there may be
+some discussion about it?
 
-Bail out of the walk at each PMD entry if a fatal signal is pending.
+Regards,
+Boqun
 
-Fixes: 662df3e5c376 ("mm: madvise: implement lightweight guard page mechanism")
-Signed-off-by: Chris Mason <mason@kernel.org>
-[ ljs: trim commit message ]
-Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
----
- mm/madvise.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/mm/madvise.c b/mm/madvise.c
-index d59d1ef7581c..1a204d907d6a 100644
---- a/mm/madvise.c
-+++ b/mm/madvise.c
-@@ -1113,6 +1113,9 @@ static int guard_install_pmd_entry(pmd_t *pmd, unsigned long addr,
- {
- 	pmd_t pmdval = pmdp_get(pmd);
- 
-+	if (fatal_signal_pending(current))
-+		return -EINTR;
-+
- 	/* If huge return >0 so we abort the operation + zap. */
- 	return pmd_trans_huge(pmdval);
- }
-
--- 
-2.56.1
-
+> Best,
+> Gary
 
