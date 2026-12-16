@@ -1,65 +1,65 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A4B2360A262F
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 05:44:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id F08DB606A6A0
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 05:45:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LHEvGkP/
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YaICbKfT
 Received: by kanga.kvack.org (Postfix)
-	id 289836B05DF; Wed, 16 Dec 2026 00:44:51 -0500 (EST)
+	id DFCDF6B05E1; Wed, 16 Dec 2026 00:45:05 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 261416B05E0; Wed, 16 Dec 2026 00:44:51 -0500 (EST)
+	id DAD1C6B05E2; Wed, 16 Dec 2026 00:45:05 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 177356B05E1; Wed, 16 Dec 2026 00:44:51 -0500 (EST)
+	id CC3876B05E3; Wed, 16 Dec 2026 00:45:05 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id E957A6B05DF
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 00:44:50 -0500 (EST)
-Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 7A4DF80460
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 05:44:50 +0000 (UTC)
-X-FDA: 85548757140.27.15EF76A
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf15.hostedemail.com (Postfix) with ESMTP id D3AE5A0007
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 05:44:48 +0000 (UTC)
-Authentication-Results: imf15.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="LHEvGkP/";
-	spf=pass (imf15.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 9806D6B05E1
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 00:45:05 -0500 (EST)
+Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id D72DB1C41E0
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 05:45:04 +0000 (UTC)
+X-FDA: 85548757728.15.349CE5E
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf16.hostedemail.com (Postfix) with ESMTP id 4C7AF180004
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 05:45:03 +0000 (UTC)
+Authentication-Results: imf16.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=YaICbKfT;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf16.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797399889;
-	b=Xe7F6mhymdq0j/LVG68X+XzKoJn1uxRoT7CuEQShBTOAUyE5nLBa0yfltlWHSrzse6oPxr
-	9fuQ/50fSsCospdqzkgowI8gwkk2b8La/mwckk9b3AT+dqm21m63ojIZLR0gA61/AGboQ8
-	ZNdduvKsnhRJWhhGNKLiffWvlvKHsCI=
+	t=1797399903;
+	b=DMrzsnfe9m3iwyh4AkraPLGu8Qqmh2IwQR+rkS5dW8PQ5DqRqfbtmgnaTmqE1+awM6G6U0
+	jodoVXu4XoM1qD1mnByKW3RWDUnAfiYaegNQq0MH4aySG3vloeoRY3eRCLvMCEcyYB/fuf
+	+FPP0BvByK5Rc+3S9NKprFIyR0zAoFc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797399889;
+	s=arc-20220608; t=1797399903;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=KFp9/czl0uVMLWy1UWeQDU+4aDKReNBXez3TSiFnFNU=;
-	b=vCfeDypm5cIW9EEcKdu6FTK6CGdiXHQkoCySwUI2KfOd5PmAXSYW+LEJsei+MFpqe5JHbi
-	6qFpjTaDWP0cPXMKtJjSKz9+Dv8hYOSEMp3HbxRlO1+gEIiFANKSG9ElzyK9ZEhvOPaf3c
-	7k8+R37eaBGdrXLS8oX4AfUQ2SUKJx4=
+	bh=xeujEG6P5Vs4Ct69bthR13hMZdCatXqj40F+w4zleic=;
+	b=YV80DLX8Dn7NFLHS8zQuuCRbncjzwVNDQPBF1SGSGLQEh99s9Qtryylr29fYevdV/BX+Lu
+	w+pRePqEggdpPkpZ3C4NvOMqardfhhg/AjJ8gl4u4ZVZ+SNrHwKdguWCNG97+GQzaaMMmo
+	5fAAp4FU35REGV7Mr8S/NvwpHJYNu8M=
 ARC-Authentication-Results: i=1;
-	imf15.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="LHEvGkP/";
-	spf=pass (imf15.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf16.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=YaICbKfT;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf16.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 3027941217;
+	by tor.source.kernel.org (Postfix) with ESMTP id BD768624F5;
+	Wed, 16 Dec 2026 05:45:02 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BBF111F0157A;
 	Wed, 16 Dec 2026 05:44:48 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61E761F01568;
-	Wed, 16 Dec 2026 05:44:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797399888;
-	bh=KFp9/czl0uVMLWy1UWeQDU+4aDKReNBXez3TSiFnFNU=;
+	s=k20260515; t=1797399902;
+	bh=xeujEG6P5Vs4Ct69bthR13hMZdCatXqj40F+w4zleic=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LHEvGkP/sSYSOJW+nxwGwlz1XJL1oqKlBKbWulJnghu7fPP0cY5xDOJUbv3KV/Bwy
-	 MSMX/X6asET/syRAtB124KdVEou7AKMUBydH1+UTU2dPTBMkWOV54B9S8Vcszy1zdI
-	 NFnve9zvlQwhXO3/kcTCYEvoloheAky576jVnzVkKQ5gqRdBA3Dns4Y96Acq/GWx09
-	 Ds3ODBcF8GjF8rHebXFjSkbX2clzJsetyJVeeuyaQHauk37XD8RwIXB6N0cSellew4
-	 Rec9C+12Uv2pTToB2FOeuJ4A/lAKhtNObDlQlG4luW2kQdWSvCrE03nQJAd1Pd4nQG
-	 26YBPReutzuHQ==
+	b=YaICbKfTZRyWpxI+v15uDl8oub58JcTGuesJnXwXdgJ7kSl+3Hr6N+uXSGneD3Wpz
+	 Iby3zjPG3id8BIvwh5rQ50YKb0Q9byf6BptcHNc3Ej4MsA+RR8oc4USWHQP6nrduqv
+	 UNFiBT5zw5MGMUP2U7oGq0k0JJqiMlhzy5ea1CUUQ6s6K3wwoYZ7e1tPzkSj5z1cCX
+	 fwM2eRmqmdosaV8ihEZQPKKuofaQRzBOa+dWf+BFyuJfNk/WT085yk1J6ORRRaTT0b
+	 L9/SLed+zTC3NEzQy4g9Xr52aY9lWkQU24/Kci8eNTCZVKRSw9rPCb2aVBDo9xhz+o
+	 g0gBdJDoPsqMA==
 From: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
 To: linux-coco@lists.linux.dev
 Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
@@ -104,27 +104,27 @@ Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
 	linux-mm@kvack.org,
 	kvmarm@lists.linux.dev,
 	patches@lists.linux.dev
-Subject: [PATCH v12 26/37] dma-direct: Add __dma_direct_free_pages()
-Date: Wed, 16 Dec 2026 11:07:56 +0530
-Message-ID: <20261216053807.127524-27-aneesh.kumar@kernel.org>
+Subject: [PATCH v12 27/37] dma-contiguous: Identify shared CMA allocations before release
+Date: Wed, 16 Dec 2026 11:07:57 +0530
+Message-ID: <20261216053807.127524-28-aneesh.kumar@kernel.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261216053807.127524-1-aneesh.kumar@kernel.org>
 References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: 5rxnb9ma77i8hq53ydozm1yuka8a8d4m
-X-Rspam-User:
+X-Stat-Signature: u5dkj6kjfye69n83ihs98me6pf5qrfpj
 X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: D3AE5A0007
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1797399888-489464
-X-HE-Meta: U2FsdGVkX18PIHQC08Ab81tOPtEVbTgMj54XeiVE9N8pxv1vnfjTN/xaK6QpIdPHTd4XaFDjcoz4S4OG82MgZhD8R2Bydj6nGSVHKNjmdEwrO277hm4f+Qe67oIagkuUGEXBY5BaNtcEYy+dVaGX+bQ7k50OAVk4ziduBvrSyonwu/tkJuyinI2JaMMSqNp83jThdWP+A7ciHYEx6eKFdEpZA2g5P/nuDwUFJI93SWzBXwTTCdOngEKIzr3ZvFe45BTkc3baWLQAie6SbXaGVGM+m20QN2Rp3RJxt+UhzOfIAnkMahy4Gd/dZiF+nEJMuPFwIAfQ7jPdpQY9Vk1AD3Zlo7TcZK737sptTX0+WXjlGfoy/MJUIJKbt9tHhQVR5MW3Re4zs/N58jol5iVgh6rxM2veTnz6DkIn79HujgDMeEz938j24G66pWUiUtm/O5H5IpRPSEtKN9iLlf9jhmzFu7Xc1cPYm4G+2m3WWO7jZI3PIGabq+c/2w4B+iYwllhx8ZOAHtDSSndNqfZqUwxn24Ns/vWde/ryvVpVB8hizOhECvZ8TSmYBTxcW8dt8Sa4WX3wXjj5Xt4M/eMpy449mJqGAfXY5Gp6+w575HOtOFPMDb3Z9DX1RG359OOzVAM770Ivlhs24OyPJTzuXtKsTrr7jlF7Wp+kMBR/Uu0jt02LSoqXOMVGNsPW48LG1c6207r5AEcDB1vRkowU0JMHgfLKhC1eW1OCDPFVC8JQqt1ZXXe6G13CkogMWkwZHutlPOWDLiLOsGTsSxSFdRvNDL19LelhDoS2RCd5vVYXgW+D9OTMD1QbuW6M6RcCBbAKULWtJL63vf+nyWfOiF4amJ/6XRmweOnzU0zv84SKT8OkAa0LH4ddEpwljzL6/hUR/EmFZWJbtT7cdIAdrC40rv4fTkkgo2/Fk+iTEF6hi1zC4dOH32XXUCSVItFc9k2vZ8i6/9QLSyQ1qsz
- 4/IHDaJE
- wqm7oCw8pivKvGzRHMtwBjwdjgL9xdTYMA3Hs/sPYT8VsjX9xA/jSpNXADZYOL3tI1KUDXtTRzR+MseVcXiY7uc8usVRZk3c1QB3nCN/6erekcm0WJg+DeA0s/q6hZumfj3iLg7nO9MD2hsxBMwbWB0kSXqaOtlrc2J60pv2MPiZYumqBckhxyGuX1lynbMyo50ujZzQysdwLEq+CQ98nDoJjBn6JDnWN8tmWtxTAFi3lTT/xfGiGyD2Ka/UAi0IucB8263pXxQKfvmlzbqLypiwnfTwXixz0F0cwLlYtEWI7O99BYeeXEMuP8GnoOHWhfkb/yYzhyJ4kYcJVNztO4bMmNnNZiRNQS3W4P3GqaBrDCp5yUGx3YI0xzg6y+dCoffpRmhRO9GOyoYQeNLyQL7QJP7vN/cKlDxozwGKV/++VHnGI+sftvM8yGdHzNjqK2RxhQo8f9gH+ufQy7yNPYrolKnkkyWfmcbTtny7NY2MUl9PgJ7MANfPL7XfwvK5INSz5
+X-Rspam-User:
+X-Rspamd-Queue-Id: 4C7AF180004
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1797399903-338978
+X-HE-Meta: U2FsdGVkX18nTWTR483hsgSUQZfUK76gPWw8pHAW5C0wSEIGbErpjqhNcVew2YuvSS4uf+ia66Xjj/QqflcGjfZmSvO/yF294D2ICj9F8QO9z+6vAH8XcWqP8GhwD4Bi2jRmuws/OAWTgP+g1eU1VGxwwRnfy19KQdaiKrV9atK5DAT/DU6xu1fGj7QDuuhhxn2eDupSncSiL8DdmcYCUPf4Vl5hL09fr/d+sHoFgeHcfjMhrQL35G70dzDQ+1/lbZ6/FhvCSQRxzL77pX6R+Hhm2LauhdijpWMk1HjeVvdeS0YufaFdjViYtP+nYSmQgY+Cak8iE0NQJBk0Ycgxx0YCEKImndd6Wnyj9uOUyexmbF0MsBzjvRSp0QThkRXZCDWVpHltU0SndQ36EnTp5RuYVQMr5LQMA/3P0LGc3VndnX48FsrUC2L1PlmsjDRUoIUKE57fs86tSsNVFKD1kLeDh2qEH2EpU9dXzpw8N+9c2JzyEZ7JgusxBjT2UTs5LDq/bHdUGOvPhBSxG3Z4+CYRC2yvKb2QyOpxy8Jd7plLh7gHOoCFF0RDiLgbHLhx+dSdngIr/7v0NR13OZo1xHP/PAT4bTOtHl47EyV7eRc6CUkAY+e7Ix9XqnuVJrSCxOA3zWwGrY8pQNoYYhe+wGnGoyegMeEnvDJ2cTbQAvtr9Cj+pdsCQLEVkvawAX4+lTFnVnYuyPAceEX0YUjjyW+TNr9PugIvLhu4IEsFpnyX/8dH9alaV7h6xKds8QXqVuI2+P6t7cq+/c5RsbwCLLoIOLXdvhz2dobCSQZ54Qs1RvJHIgTMdddCWgLsK63pntpXlU2/C/jZ5PPCFYFnuzTdOluXGwEMsoLOkf11hfABcV1XXeFRTn2UrxUFsjSJcwsnFx5t61s7Kcx5kuy6RQ+nFCCYaqnIZpOywC5ipeWeOQtekGtfpsq+XxDOtQHVwCCr4JM8qyVvWR5jE5n
+ O5KrRRJy
+ ryxDVWnAfVy9nHQwWt4dYT0L7wOTnxJvxR84KwbE9jc+MGFYkKM9dekq8rSWLSlLlHNDg9ahWWWrlMVsJajR2KHibI5Oj5yTt6dsV4VAzk+q9Lqjbf4rL3waJb8LhTwo+8Xw/KEk58zHmLN1mG935BxGVjdStuF3UIEiZvijsvlcK6fQwbjLqPH0fEqkNZWcm+VAXNO3gGpdNaSPC5BIUGBOXaCel6XTaBmPtRkbHzBIPAHy8NH3a52TSHsOzgUx9ReQde1Em1UXZH8f5bnwJn+ZCq4ruYeIs8KeLpPgorwDioS7aBsku8rFNVOlaGSZwwh+gSTqXRohYbjRWcdBoWNrYXf5xnyACHsuEXfW8Lmck6NUeTymeR5NEOTR9gjYHNb9w5HOvpfIMladufUpFK2Ru3PPfwyviTH0jd58jfl4NsOwJnZMmmUeILXyF09SRYBF1KXMcRadMp48=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -133,83 +133,129 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Introduce __dma_direct_free_pages() to centralize freeing pages returned
-by __dma_direct_alloc_pages().
+Add cma_contains() to check a page range against a CMA area's memory
+ranges. Add dma_is_cma_page() to check the device, per-NUMA or default
+CMA areas selected by the DMA contiguous allocator.
 
-This prepares for a follow-up patch that selects the release path based
-on the allocation source and whether the memory is shared. No functional
-change.
+A page lying within a CMA area does not necessarily belong to a CMA
+allocation: movable buddy pages can borrow CMA pageblocks. Shared buddy
+allocations from alloc_cc_shared_node() are nonmovable, so this lookup
+can distinguish them from shared CMA allocations before selecting a
+private transition and release helper.
 
 Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
 ---
- kernel/dma/direct.c | 19 +++++++++++++------
- 1 file changed, 13 insertions(+), 6 deletions(-)
+ include/linux/cma.h         |  2 ++
+ include/linux/dma-map-ops.h |  6 ++++++
+ kernel/dma/contiguous.c     | 29 +++++++++++++++++++++++++++++
+ mm/cma.c                    | 17 +++++++++++++++++
+ 4 files changed, 54 insertions(+)
 
-diff --git a/kernel/dma/direct.c b/kernel/dma/direct.c
-index b892592ee831..16c3144004ad 100644
---- a/kernel/dma/direct.c
-+++ b/kernel/dma/direct.c
-@@ -114,6 +114,13 @@ static struct page *dma_direct_alloc_swiotlb(struct device *dev, size_t size,
- 	return page;
- }
+diff --git a/include/linux/cma.h b/include/linux/cma.h
+index 8555d38a97b1..bd783b32d47c 100644
+--- a/include/linux/cma.h
++++ b/include/linux/cma.h
+@@ -49,6 +49,8 @@ extern int cma_init_reserved_mem(phys_addr_t base, phys_addr_t size,
+ 					struct cma **res_cma);
+ extern struct page *cma_alloc(struct cma *cma, unsigned long count, unsigned int align,
+ 			      bool no_warn);
++bool cma_contains(struct cma *cma, const struct page *pages,
++		unsigned long count);
+ extern bool cma_release(struct cma *cma, const struct page *pages, unsigned long count);
  
-+/* Backing can come from CMA or the exact-size buddy fallback. */
-+static void __dma_direct_free_pages(struct device *dev, struct page *page,
-+		size_t size, unsigned long attrs)
+ struct page *cma_alloc_frozen(struct cma *cma, unsigned long count,
+diff --git a/include/linux/dma-map-ops.h b/include/linux/dma-map-ops.h
+index 7bf99f837bbf..5022987e6c56 100644
+--- a/include/linux/dma-map-ops.h
++++ b/include/linux/dma-map-ops.h
+@@ -91,6 +91,7 @@ static inline void set_dma_ops(struct device *dev,
+ #endif /* CONFIG_ARCH_HAS_DMA_OPS */
+ 
+ #ifdef CONFIG_DMA_CMA
++bool dma_is_cma_page(struct device *dev, struct page *page);
+ struct cma *dev_get_cma_area(struct device *dev);
+ struct cma *dma_contiguous_get_area_by_idx(unsigned int idx);
+ 
+@@ -109,6 +110,11 @@ void dma_free_contiguous(struct device *dev, struct page *page, size_t size,
+ 
+ void dma_contiguous_early_fixup(phys_addr_t base, unsigned long size);
+ #else /* CONFIG_DMA_CMA */
++static inline bool dma_is_cma_page(struct device *dev, struct page *page)
 +{
-+	dma_free_contiguous(dev, page, size, attrs);
++	return false;
 +}
 +
- static struct page *__dma_direct_alloc_pages(struct device *dev, size_t size,
- 		gfp_t gfp, bool allow_highmem)
+ static inline struct cma *dev_get_cma_area(struct device *dev)
  {
-@@ -131,7 +138,7 @@ static struct page *__dma_direct_alloc_pages(struct device *dev, size_t size,
- 		    (allow_highmem || !PageHighMem(page)))
- 			return page;
- 
--		dma_free_contiguous(dev, page, size, 0);
-+		__dma_direct_free_pages(dev, page, size, 0);
- 	}
- 
- 	while ((va = alloc_pages_exact_nid(node, size, gfp)) &&
-@@ -369,7 +376,7 @@ void *dma_direct_alloc(struct device *dev, size_t size,
- 		goto out_leak_pages;
- 
- 	if (!swiotlb_free(dev, page, size))
--		dma_free_contiguous(dev, page, size, 0);
-+		__dma_direct_free_pages(dev, page, size, 0);
  	return NULL;
- out_leak_pages:
- 	return NULL;
-@@ -395,7 +402,7 @@ void dma_direct_free(struct device *dev, size_t size,
- 
- 	if (dma_direct_use_no_mapping(dev, attrs)) {
- 		/* cpu_addr is a struct page cookie, not a kernel address */
--		dma_free_contiguous(dev, cpu_addr, size, 0);
-+		__dma_direct_free_pages(dev, cpu_addr, size, 0);
- 		return;
- 	}
- 
-@@ -444,8 +451,8 @@ void dma_direct_free(struct device *dev, size_t size,
- 	if (swiotlb_pool)
- 		swiotlb_free_from_pool(dev, phys, swiotlb_pool);
- 	else
--		dma_free_contiguous(dev, dma_direct_to_page(dev, dma_addr),
--				    size, 0);
-+		__dma_direct_free_pages(dev, dma_direct_to_page(dev, dma_addr),
-+					size, 0);
+diff --git a/kernel/dma/contiguous.c b/kernel/dma/contiguous.c
+index 4cb3c3cde1a8..6864c3aba18d 100644
+--- a/kernel/dma/contiguous.c
++++ b/kernel/dma/contiguous.c
+@@ -465,6 +465,35 @@ static struct page *__dma_alloc_contiguous(struct device *dev, size_t size,
+ 	return cma_alloc_aligned(dma_contiguous_default_area, size, gfp, align);
  }
  
- struct page *dma_direct_alloc_pages(struct device *dev, size_t size,
-@@ -524,7 +531,7 @@ void dma_direct_free_pages(struct device *dev, size_t size,
- 	if (swiotlb_pool)
- 		swiotlb_free_from_pool(dev, phys, swiotlb_pool);
- 	else
--		dma_free_contiguous(dev, page, size, 0);
-+		__dma_direct_free_pages(dev, page, size, 0);
++/**
++ * dma_is_cma_page() - check the DMA CMA areas for a page
++ * @dev: Device used for allocation, or NULL.
++ * @page: Page to check.
++ *
++ * Match the area selection in dma_free_contiguous(). Range membership alone
++ * does not establish CMA ownership: movable buddy pages can also use CMA
++ * pageblocks. Shared buddy allocations from alloc_cc_shared_node() are
++ * nonmovable, so they cannot come from these areas.
++ *
++ * Return: true if @page lies in one of the selected CMA areas.
++ */
++bool dma_is_cma_page(struct device *dev, struct page *page)
++{
++	struct cma *cma;
++
++	if (dev && dev->cma_area)
++		return cma_contains(dev->cma_area, page, 1);
++
++#ifdef CONFIG_DMA_NUMA_CMA
++	cma = dma_contiguous_numa_area[page_to_nid(page)];
++	if (cma_contains(cma, page, 1))
++		return true;
++
++#endif
++	cma = dma_contiguous_default_area;
++	return cma_contains(cma, page, 1);
++}
++
+ static void __dma_free_contiguous(struct device *dev, struct page *page,
+ 		size_t size)
+ {
+diff --git a/mm/cma.c b/mm/cma.c
+index 9ec1d1fd5dff..14f9a9ff8fb3 100644
+--- a/mm/cma.c
++++ b/mm/cma.c
+@@ -997,6 +997,23 @@ static struct cma_memrange *find_cma_memrange(struct cma *cma,
+ 	return cmr;
  }
  
- #if defined(CONFIG_ARCH_HAS_SYNC_DMA_FOR_DEVICE) || \
++/**
++ * cma_contains() - check whether a page range lies within a CMA area
++ * @cma: CMA area, or NULL.
++ * @pages: First page of the range.
++ * @count: Number of pages in the range.
++ *
++ * This does not distinguish CMA allocations from movable pages temporarily
++ * allocated from CMA pageblocks by the buddy allocator.
++ *
++ * Return: true if the range lies within a single CMA memory range.
++ */
++bool cma_contains(struct cma *cma, const struct page *pages,
++		unsigned long count)
++{
++	return find_cma_memrange(cma, pages, count) != NULL;
++}
++
+ static void __cma_release_frozen(struct cma *cma, struct cma_memrange *cmr,
+ 		const struct page *pages, unsigned long count)
+ {
 -- 
 2.43.0
 
