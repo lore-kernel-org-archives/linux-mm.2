@@ -1,96 +1,127 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B7536606A31F
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 10:58:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A3B72606A321
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 11:00:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cnMRGotZ
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jnjK8o7W
 Received: by kanga.kvack.org (Postfix)
-	id DFDC96B05B1; Wed, 16 Dec 2026 05:58:04 -0500 (EST)
+	id C2F1B6B05B3; Wed, 16 Dec 2026 06:00:44 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id DAEA26B05B2; Wed, 16 Dec 2026 05:58:04 -0500 (EST)
+	id BE0056B05B4; Wed, 16 Dec 2026 06:00:44 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id CC4206B05B3; Wed, 16 Dec 2026 05:58:04 -0500 (EST)
+	id ACE606B05B5; Wed, 16 Dec 2026 06:00:44 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id A44CA6B05B1
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 05:58:04 -0500 (EST)
-Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 2C3BEA0EC1
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 10:58:04 +0000 (UTC)
-X-FDA: 85549546488.07.C26E809
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf15.hostedemail.com (Postfix) with ESMTP id 7FA65A000C
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 10:58:02 +0000 (UTC)
-Authentication-Results: imf15.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=cnMRGotZ;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf15.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id 7C8426B05B3
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 06:00:44 -0500 (EST)
+Received: from smtpin10.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 04706A09D1
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 11:00:43 +0000 (UTC)
+X-FDA: 85549553208.10.D8D1073
+Received: from mail-qk1-f180.google.com (mail-qk1-f180.google.com [209.85.222.180])
+	by imf11.hostedemail.com (Postfix) with ESMTP id 24AD640010
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 11:00:41 +0000 (UTC)
+Authentication-Results: imf11.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=jnjK8o7W;
+	spf=pass (imf11.hostedemail.com: domain of joshua.hahnjy@gmail.com designates 209.85.222.180 as permitted sender) smtp.mailfrom=joshua.hahnjy@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797418682;
-	b=QG+u/+P4785nQ6dypFA7R2laNzAOsrXDj9MpsIwoSLjygzKc+pF1rnRMMME3QVtwoS0aOH
-	Gz77c4EWt/58hkkIwhvH/HTt1cMXDHzbpn3DgyhuA3Tr4Z9DFqfxybCQ0hSj0Eeb6RwCLd
-	zK6RjnzE6o012Cog4lanTgwba1FM1oU=
+	t=1797418842;
+	b=Du5qnD7peU3sm3BaPhw1+bBe7gvRJCGrzG5k/lwORB8yD5+HPw9cU0jqReporHF7Dkdcqi
+	q3fZDfz0A+Nz/upGfkFVDLooB4FTxxP2ki/gmj6POfQ3BkEWHgiyFLVE2vy8s6kRVvxsFg
+	XOT8NQRGOudPJCJpwIdxdN8Ifx+ZCjM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797418682;
+	s=arc-20220608; t=1797418842;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=S5hON4vL4dPGMs+sk6BeSyOHXUm2dqbjZfIzsBD0coQ=;
-	b=1h1bTGlC/Oog3KqDsw4mWzKizBSx9WNv7sDgFLoyD9CHe7FmdE2cRgYxtdRCnLwNhjPE2M
-	XQDIufShLf6HAnr3E+DYK4h/fhjEkC79I9XCz4EurwNDU+qmn/2/LKn/P84N4l9bifIAkk
-	+SzVMXw39iX2LNZJwbLXXDxaSPxlizA=
+	bh=lE50p4W41ucM5o47YeEWXQZ13cPxIvM3+rbzz/x6N1I=;
+	b=mB8keP59k2szuKqkz+ymFZ3tm6KSJBndlff1emR8Gfy25+3D7n6x1neBLm6KDulMMB0N22
+	5pHqhQ3hytlhypIj3OTtH6AShe/oE391XaxRnZph0elD1876mS8PvvVIb7SGXBshGvO+wx
+	E1/Ry8VxFYHRy5y6N5WO5uk0nnL738U=
 ARC-Authentication-Results: i=1;
-	imf15.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=cnMRGotZ;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf15.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id B3A7543EE3;
-	Wed, 16 Dec 2026 10:58:01 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 247CF1F00936;
-	Wed, 16 Dec 2026 10:57:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797418681;
-	bh=S5hON4vL4dPGMs+sk6BeSyOHXUm2dqbjZfIzsBD0coQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=cnMRGotZg2iyZdT2q21WQKDTNWWAAL0gti5oh5SA5THngIYFEQoYSCygauQ0q7ZgL
-	 HgVmHnwBnTx5q5NlVUEOLi2KHHTCaF4Ria2wbENxyFS/VqAJhLhZ/BhME+NoKlDvJG
-	 oh8GdkYuc14EhDvXyk+EYk8/Y24SdXE+2htSELA9ID4SvMuTs6IBSrb1AJgLaVRLUK
-	 AjQyf7zjbYP14U2r8EtJjV8RE5pl3bFgW9XvCuAP4u88dHPpXnZ5e0ijSEYfChBG3f
-	 p4Q1oDBW0E/dfUwBRnlr4Yahn+o4XQq1FuTYx55SkzDb1p5ei97nqswfNFMNCPXwq+
-	 cA+bXWzDJll5Q==
-Date: Wed, 16 Dec 2026 10:57:55 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Baolin Wang <baolin.wang@linux.alibaba.com>
-Cc: Hugh Dickins <hughd@google.com>, David Hildenbrand <david@kernel.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Vlastimil Babka <vbabka@kernel.org>, Shakeel Butt <shakeel.butt@linux.dev>, 
-	Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, 
-	Hang Zhengyang <hang.zhengyang1010@gmail.com>, stable@vger.kernel.org, Rik van Riel <riel@surriel.com>
-Subject: Re: [PATCH v2] mm/mincore: use correct swap entry for large swapped
- out shmem folios
-Message-ID: <ayJuigGTMPARjoVd@gremlin>
-References: <20261215-fix-mincore-large-shmem-swap-v2-1-c962f32550d3@kernel.org>
- <32098079-8c15-4a07-973a-f5fc52d50409@linux.alibaba.com>
+	imf11.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=jnjK8o7W;
+	spf=pass (imf11.hostedemail.com: domain of joshua.hahnjy@gmail.com designates 209.85.222.180 as permitted sender) smtp.mailfrom=joshua.hahnjy@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-qk1-f180.google.com with SMTP id af79cd13be357-93f2f2edb19so170310385a.0
+        for <linux-mm@kvack.org>; Wed, 16 Dec 2026 03:00:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797418841; x=1798023641; darn=kvack.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=lE50p4W41ucM5o47YeEWXQZ13cPxIvM3+rbzz/x6N1I=;
+        b=jnjK8o7WlFMjSiUaqSXbJyNhw/rW6Vy+xF7bsSNo5kKvWq4+Z+Oi55nwiTec174BKO
+         AY1w2bJTx9kAw9mCy/yYSVHccSdXBH98/b8DGQJSZ4hL7YhNTK7x26vKQTmdlhX+INRO
+         uqfzDZBLzK1TxF/2RHrWynbvv69jLtGyMjG6e/TlzUf2Pyp54uFQtMjCzoBWFEHg4EhO
+         bU6B1EeWKG7mniJcyc+sd0ak+ET7FmEn+X/DSisEvNFEkXfm4vZ7sJRBobuCBkUlaXYP
+         7WWhAbD7Kpz2a6T9kqazugLoNMpv9cRODltEZ/uqzI7Vi4cpaS3E785jKm0AjNp19fDC
+         MwGQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797418841; x=1798023641;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=lE50p4W41ucM5o47YeEWXQZ13cPxIvM3+rbzz/x6N1I=;
+        b=1BWRtL/zGPkM6fVPL5b6kWQJtzRQouiJ1HZcdJy/X1Vx6MWV5jQnhgt4DGrgpmgEfB
+         Gsexyz/cIH8bmUo6j5GVsDNlOb5jFfD3A2Agb4QuBSxTkfbAM/G+n/RPAktvDQRs6zW5
+         LekeQgcHU5LY9XBM0j/j6yVgePrnGJD0hC3gAydVYvwGxCuSwAaaj83COU8Dh8iusmBb
+         N7HUE+MqL6ns7nZweCDfJc8wkp1KQ8mamuFO05wsR6OVIz4m0cP99ubLEaOhyQrah/zI
+         M01wWiCMFuq8qfNItc3mc0ATtnawQYQVhAzWqxbUz4Eq3dAFV92yMpamzk+0uV0Yfvxh
+         h/AQ==
+X-Forwarded-Encrypted: i=1; AL+hErH7xIFVqTs6pLhuA7QAgMZmp/NCNC7iA9CcSQ06BuSjxnFKTDXuN512XDJJoZ7Bz6AyO4xE92jjvA==@kvack.org
+X-Gm-Message-State: AB4q+uGiDP79W4v5DBvn/OZQFCQl9SlGPywpBP1mDbocnbdHYICfA6p0
+	+EeXEFPEHa0wJOBtbtlq+tLKLu3hFwqWe+pKBIDWL1JNmaByBTneH3wA
+X-Gm-Gg: AZFdTZfcxDzwDB5005DNuhJZHddMRl6yPgBImJrTsmcEqJ8SDZ8VjpiOyIQy0z0M8zc
+	QKKpDiQ3fVKjL6ihSqAojgqwRMFjn49JEYQOhbgUJCOhkxHXoTOmvQWG0X6i5QqAIq44WWw1n8D
+	a8Y74gQCdy5v6iMwU7zrHLYQkC1RU8nwJjMAU529wFIrIqqSwjgxZTfgpYGTJ7Q++Uctd6KLSvN
+	gvAANB8SrOExMYsjUC1DB0nriZcRP+VrUPdw6d89dE6v//WP3BrJzmT68OjwYnOFjS6vzWP9pbR
+	3mUghzB3Nc74sdj5JgKfT1Ig3p2ouHXLOKvKqqLGHc8ox3v0lDGm2b1rIrl+KcgB1rby9AGYdXz
+	PiL9WSIm5U226wUikXByuhm5GZUaUtm/RmyKS2cY7L/Iys2zSN5PD2jLS8jK/rk0zY5uBr8REAv
+	YO9azHu+OqOI6ZHy+9T2kieGAFTRLkAtqimYa+F8lLn60b2kbtPfahCu4CFKV+ipHkVJs3Dwamq
+	CaqPtJK/1XzuZ7NnUm2iUYzX6o6BzRjHJIdpMFsPiB8lRv6sDDXsntdzSzuBpLcqoxeONzQLnY4
+	AtxbERgSS+l28M+jIbTYGKbfA/t9xG0d+QMyNymoK04/Zi+VAZXYEoYe+scSh0GF3uDtCuvEwdH
+	h6Hy1gw==
+X-Received: by 2002:a05:620a:701c:b0:949:849d:e3c7 with SMTP id af79cd13be357-94d48d70c05mr375381685a.33.1797418839585;
+        Wed, 16 Dec 2026 03:00:39 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:c::])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3e650327sm153833285a.24.2026.12.16.03.00.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 03:00:39 -0800 (PST)
+Date: Wed, 16 Dec 2026 03:00:38 -0800
+From: Joshua Hahn <joshua.hahnjy@gmail.com>
+To: Shakeel Butt <shakeel.butt@linux.dev>
+Cc: sashiko-reviews@lists.linux.dev, 
+	Andrew Morton <akpm@linux-foundation.org>, Chris Li <chrisl@kernel.org>, Kairui Song <kasong@tencent.com>, 
+	Kemeng Shi <shikemeng@huaweicloud.com>, Nhat Pham <nphamcs@gmail.com>, Baoquan He <baoquan.he@linux.dev>, 
+	Barry Song <baohua@kernel.org>, Youngjun Park <youngjun.park@lge.com>, linux-mm@kvack.org, 
+	kernel-team@meta.com
+Subject: Re: [PATCH] mm, swap: don't retry swap table allocation from reclaim
+ context
+Message-ID: <20261216105113.500509-5-joshua.hahnjy@gmail.com>
+References: <20261214141729.2689622-1-joshua.hahnjy@gmail.com>
+ <sashiko-outbox-270785@kernel.org>
+ <ayFtdREbk3S8tmlJ@linux.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <32098079-8c15-4a07-973a-f5fc52d50409@linux.alibaba.com>
-X-Rspamd-Server: rspam11
+In-Reply-To: <ayFtdREbk3S8tmlJ@linux.dev>
 X-Rspam-User:
-X-Stat-Signature: hqiromgn41tj4ahy9cfjk8i4iqd1h9yo
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 7FA65A000C
-X-HE-Tag: 1797418682-425454
-X-HE-Meta: U2FsdGVkX196fwpFqUokhUd5ir3corPmKnX+LL1PWewmeoOVlWd9rUhdBZIAbhroMBPy7r7uQZcu6zT3tqkw4lTPDmrMBsSMbrnKKgY/8Bn3Cps/oDYAylBG+7fPio5988Px51MSMnnXZMzfrdDkq5aXm7zchvIWeAGiGPe1XN7RoDyL4zetOg6Ep2NzJWSxGtduII7/lPuuNZYSmnk89Ku7IIFCFaLJ4raB5/1iU3xeDEilNRBHY3sds7QDwPn2d8oflN79DJ8CsnSAuh/ALoHl7R0bSPd0gAVDAjJJvI1fYUu4ZfSYGQ3rMsj+gZ3rY9LoG9acX17M57P4W+MuLFf2kwejra0M/fn7uBD1yctUijB05GqkwzFiQmUKWmJEzh9T1dR0aOPkbEj27mMtQE9G5ysOJ1tJroaFPgJ9PyTg9t1pqBB9+nMADseTUulQtqUV0Y6AWUknMSHt3PAWuDIMvr16h0QFJ7aBcxrglOy0b/qT49LipmUQIBEoHfHsohtYVcdQBFi+1G8oUvFPWIuz/GPOZoDi5CnkVhmKkJLjrL9NKVxZHfnW2wUnISoD17KTG95Jpn4l1Bk5ZYlqXkBKbwW6igCz8eU0cJueJl3Z1D2OEsqJtImeEJA/t0aRTJLrew1aYe+Lp/k4SMTlU44/G556euBsc1o975+7s7fooQijYXtWNH4jfnAMUKEzk0JXn+D5zrvfV2v69cOPR7ZgrpvGSMRzDVvj/s9A5Xg4NK/5iTBvgTxmfyd1y94EOyyDaH8KMypbztVNcgE9SaDHphkN4IPICjdmNiCa9XgFInZyIsuwOZV5BGilfjwp8cn1/tg2dPISJlKtcNS1b9EM7OrKNYtfIsJI7XrasK06CsfHupLr7xUxIyJAeBuEiBBijE25PNYoKUqnwtG0hTnJcoFWB+mrS21rQy7G6eoihVrGt1Xe8HSJ8QBxh+Whqh9HN7UY+9WhutWeBKt
- RJGWUAs7
- 56D5xZr56A9+jJ11QLQKmQkTkjlQKp58JNzK3/bfNhFC1BiNqifGd3MqnA44x+biprhu/JzRsPGjFONrwEsKP4Vc1VLuYPKHj2sAGeEOp8R4JwVfTQCwUnPCS/aOAw7TxLp2mbrmav4v9A4igvIdqSIYRv9x718pY7UIHvB1sO+9zYDS8/MHlHb+4D4OHlJsO90YaEVI1LgJ0f4yh9EaT4OoGfQM1s+z0YwD6xYOLbAF/d119VQLcCA/Epd+v+TFJ1xSXE6l5aIhWHefs9ZP9Ks3RnUfh4Kti6J9gTE5Z2r56XdTk1FlhTJTdS5eB1PXihI80XxwuUpLpLoAv+qSdDXfC/l9DuxdlgGC+s5AtH7BaOS36hTC0CxwU001IMVkLi4c6Syj6nqXmbpoU2vvSXgVadUkRu7j5/g5FnH8IprPscDRw8jA0serE9/y1iOD8W958SznXOsZMCtecK3Y95y8VaqsTbfhi4RswRZpeCLyAwGAPvt0Wd/K0nnPeqtatLUrEI00RnugHRhxar7rqQP+lprHVcP1KMJTP0TQz3fkTkValofOGfFgBTJR32nZ5BbqxffllT50lVIe9DIlRv3spTs3syplGH23N2cwhins4U/RJstV8W9ngrgf23kEpoW9nUI/NxJvc2d42QGPOLn/cT9u9jyRNC/wyRcjRneJXWC6SKRso3b3Mkg==
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 24AD640010
+X-Stat-Signature: cwxh3rx9zuj9ef44754yr397j3tzqfgq
+X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1797418841-414125
+X-HE-Meta: U2FsdGVkX1842DCG7GuGI8kivit2+6HQTi1x82yT9rkuwOgQtOTy9vcmrxMZjXSSP5p5gH7+cMMEbz9EAfHhhyG+fQTgGTM8mt9gi37fQ7h790zEu6HzGjuWypgFemKsLkI9+ME4SGrsMQ6TzB15aThrxejL5yEryeiAP88hmu0y8RpSKAMXUbhp1MMuEhTQZxbfcWpUMeotrSfJejl7lSi5gaQYxZldiMjocHXBNwHkcFdJnKVN2CmWnb++dXMoKPWmgJ3M/LVreoBzfHY24G56NX6HvASq6pANWIpISo+hDmwwpcFP09U2NYgz6QnZaHUlN0glHAS3Y6lNDpN1H8kwLoVqjxz6vFLvalNdkmwTNGd3FzaqHYqcbY8IioGI/edANURPXNh1RUPk74iGNvQZ1s+NSG7ZHvUFKZy2k/16TywD+Qjr2/YAIqico7lcoVh4coG+as6Ynp+xEXFT0GxKsEMFx9CEFg2V1o8MIBss3MlNZzqJmyz95ngVKekgJHr5cgUhY9ygOJzEb2cy/RjqzuX3jZgXGQvoEvs2+clFYIB684PWZ+433UjPjjF/QHk9YWhuappJx5+VStwrC4SWQ8uKX4UydbSj7RqnyTCNQ68hEVM/q4VpGZtV+uH+yMN6FKY3lVnDS3Y8NTajwawRKiWHBT6IWk4N8Mer9cQhpjP6CvjxeuKGuUekroEv17RjOtFvSiKyUNk2a2QItu7lt14KcGv6mG5ZKC7G3C5yS2VfDPPChUYyV01cu3M710x86kbecnjbeIts9DYpT59Fc0qSlleKwofOkDMkcpJvJLIId+TSofLNLXXcawWVKSZjMN8QBRuqAcI7XDw7EbrjVCYTJ1fVXTzQTxJjSbz4hAuxW1vAvMuNefRldKgIwEAxpf6FYyZ+1BJksnz+zh20T7kPZI4tZKzMsfwWkuy1KTzP+7A9aZ22s479uWbzWpZudaWgUKEQVZM9RO/
+ YxNEXbx0
+ k91tmhb6TeVA6uLY1eVX0fWlJ4lOnZlQCxbzgqGgSWsBSmS1/tYJ5kCla0Zo1C0gKHJzmLqnnwrDX+8YhCAqIPhdgdvZptJECO6z/JaKm9XsSxjzl+Uh5v8aS/DRvG1kjoxpkNpCQ0rCFHfePVbcyRBxKAIg9TU+Gerxf/P/jGV1TUuVUwHHZJ/mLIhWi0IQFpHaHf+gmLbhBWpvsQv9cX9XZCPPUkmHjVt7soolK5px+XuNl3+zHr3iNSqoKvej2j7gCD3ok9FWV51rIZL8cx9duqIsOFqc1PGM+Tpjfrccr0CSLjGBc3nnj+5PCiZkmq98qu1MyDvVzzyVCfOM0SQzM9f3DJnK/OURodeBT/3KQANPJNhz0njiVh7VhfQFWyCbKwj7JmoKgmFmx12QCe+fr0GdVFveGIa4i1r7EpA/8It2gYN8s5RTw87LEtqtM43nradWzR1BOAuc4/a+2tN3eBTDI2Xrh68a8TSpK5Y7QDEeehh+xGDETDwb6QKaBm3bkkMZCPrU04vr+Nq4+QBxqem0aJRv5KHhgZy0/LaRNcnlQw6RU5wpyQBSyY9v2V5faOlTj9sI7U5GyaFCGQ5/4c5tryksiVb3AhRKk8xBN3jVgyRZvNJ6/TyC90yM2MBX6RjeiuHTV9ueLL8hF+7wZ3BmerAyhC0V4zY84VVD+Or3BpuTQRG4/1oht5wJqupQjB9RMLSoDvGS7YFjQmYKF29CkJszO6rjhXI2XWNV75OfFCKvQejmau/kbJ2cd2LBIKrF9fcEZQFvg4CK69fTB3cdsqxgXUlg/3SWF5cXjOMc=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -99,118 +130,57 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 16, 2026 at 10:34:46AM +0800, Baolin Wang wrote:
->
->
-> On 12/16/26 12:46 AM, Lorenzo Stoakes (ARM) wrote:
-> > A swapped out large shmem folio is stored in the page cache as a single
-> > multi-index entry, which however contains the swap entry of its first page
-> > only.
-> >
-> > mincore_page() as a result incorrectly looks up this entry for every page
-> > in the folio's range and checks the swap cache for the first entry only,
-> > thus misreporting residency.
-> >
-> > This is an issue as the swap cache may contain only some of the folio's
-> > pages if it is partially swapped in.
-> >
-> > For instance, madvise(..., MADV_WILLNEED) could read in only the first page
-> > of a folio, after which mincore() reports the entire range as resident.
-> >
-> > Fix this by introducing shmem_swap_entry() and using it in mincore_page().
-> >
-> > This function looks up the entry and its order under the i_pages lock and
-> > offsets the swap entry to that of the page at the specified index.
-> >
-> > While here, de-duplicate shmem swap sub-entry lookup with
-> > shmem_swapin_folio() in shmem_swap_sub_entry().
-> >
-> > Fixes: 809bc86517cc ("mm: shmem: support large folio swap out")
-> > Reported-by: Hang Zhengyang <hang.zhengyang1010@gmail.com>
-> > Closes: https://lore.kernel.org/all/20261206042154.2023282-1-hang.zhengyang1010@gmail.com/
-> > Cc: stable@vger.kernel.org
-> > Reviewed-by: Rik van Riel <riel@surriel.com>
-> > Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-> > ---
->
-> LGTM.
-> Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+On Tue, Dec 15, 2026 at 08:43:13AM -0800, Shakeel Butt wrote:
+> On Tue, Dec 15, 2026 at 02:17:39PM +0000, sashiko-bot@kernel.org wrote:
 
-Cheers!
+[... snip ...]
 
->
-> > v2:
-> > * Factored out a helper for offsetting into a large swap entry and used it in
-> >    shmem_swapin_folio(), as per Baolin.
-> > * Collected Rik's Reviewed-by, thanks.
-> >
-> > v1:
-> > https://lore.kernel.org/r/20261207-fix-mincore-large-shmem-swap-v1-1-a6b7a0e56ad4@kernel.org
-> > ---
-> >   include/linux/shmem_fs.h |  1 +
-> >   mm/mincore.c             |  5 +++-
-> >   mm/shmem.c               | 66 ++++++++++++++++++++++++++++++++++++++++++++----
-> >   3 files changed, 66 insertions(+), 6 deletions(-)
-> >
-> > diff --git a/include/linux/shmem_fs.h b/include/linux/shmem_fs.h
-> > index f89b4b151133..fecdc466a614 100644
-> > --- a/include/linux/shmem_fs.h
-> > +++ b/include/linux/shmem_fs.h
-> > @@ -171,6 +171,7 @@ static inline void shmem_uncharge(struct inode *inode, long pages)
-> >   #endif
-> >   extern unsigned long shmem_partial_swap_usage(struct address_space *mapping,
-> >   						pgoff_t start, pgoff_t end);
-> > +softleaf_t shmem_swap_entry(struct address_space *mapping, pgoff_t index);
-> >   /* Flag allocation requirements to shmem_get_folio */
-> >   enum sgp_type {
-> > diff --git a/mm/mincore.c b/mm/mincore.c
-> > index 0fe50f8a7e62..1e4e8ab3bc57 100644
-> > --- a/mm/mincore.c
-> > +++ b/mm/mincore.c
-> > @@ -107,9 +107,12 @@ static unsigned char mincore_page(struct address_space *mapping, pgoff_t index)
-> >   		return 0;
-> >   	if (xa_is_value(folio)) {
-> > +		softleaf_t entry;
-> > +
-> >   		if (!shmem_mapping(mapping))
-> >   			return 0;
-> > -		return mincore_swap(radix_to_swp_entry(folio), true);
-> > +		entry = shmem_swap_entry(mapping, index);
-> > +		return mincore_swap(entry, true);
-> >   	}
-> >   	present = folio_test_uptodate(folio);
-> >   	folio_put(folio);
-> > diff --git a/mm/shmem.c b/mm/shmem.c
-> > index a5713109c843..783e4ac07471 100644
-> > --- a/mm/shmem.c
-> > +++ b/mm/shmem.c
-> > @@ -1238,6 +1238,66 @@ static bool shmem_free_swap(struct address_space *mapping,
-> >   	return nr_pages;
-> >   }
-> > +/*
-> > + * A large swap entry is that of the first page in its range, so if index points
-> > + * to the middle of it, offset it to get the sub entry.
-> > + */
-> > +static softleaf_t shmem_swap_sub_entry(softleaf_t swap, pgoff_t index,
-> > +		int order)
-> > +{
-> > +	pgoff_t offset;
-> > +
-> > +	if (!order)
-> > +		return swap;
-> > +
-> > +	offset = index - round_down(index, 1 << order);
-> > +	return swp_entry(swp_type(swap), swp_offset(swap) + offset);
-> > +}
->
-> Thanks. I like this. :)
+> > > @@ -591,6 +591,16 @@ swap_cluster_populate(struct swap_info_struct *si,
+> > >  					      __GFP_NOWARN, true))
+> > >  		return ci;
+> > >  
+> > > +	/*
+> > > +	 * Under PF_MEMALLOC, the fallback can't reclaim and has the same
+> > > +	 * watermark as the atomic attempt, so it is unlikely to do better.
+> > > +	 */
+> > > +	if (current->flags & PF_MEMALLOC) {
+> > > +		move_cluster(si, ci, &si->free_clusters, CLUSTER_FLAG_FREE);
+> > > +		spin_unlock(&ci->lock);
+> > > +		return NULL;
+> > > +	}
+> > 
+> > [Severity: Medium]
+> > Does skipping the GFP_KERNEL retry under PF_MEMALLOC drop kswapd wakeups
+> > during reclaim?
+> > 
+> > The atomic swap_cluster_alloc_table() call omits __GFP_KSWAPD_RECLAIM, so
+> > previously the GFP_KERNEL fallback was what called wake_all_kswapds() in
+> > __alloc_pages_slowpath() before bailing out on PF_MEMALLOC.
+> > 
+> > Reclaim paths such as try_to_free_mem_cgroup_pages() enter
+> > shrink_folio_list() with PF_MEMALLOC set without waking kswapd themselves.
+> > Under vm.defrag_mode=1, when free movable base pages stay above WMARK_HIGH
+> > but whole free pageblocks are exhausted, kswapd and kcompactd stay asleep.
+> > 
+> > Repeated swap_cluster_populate() failures in folio_alloc_swap() then force
+> > THP splits (-E2BIG) or fail order-0 swapout (-ENOMEM), which can cause
+> > premature cgroup OOM kills despite free swap space.
+> > 
+> > Passing __GFP_KSWAPD_RECLAIM (for example GFP_ATOMIC | __GFP_NOMEMALLOC |
+> > __GFP_NOWARN) in the atomic attempt would preserve kswapd wakeups under
+> > the held cluster locks.
+> 
+> I think this is valid i.e. skipping wakeup of kswapd, particularly on
+> vm.defrag_mode=1 hosts. Also its suggestion to change the first allocation to
+> use GFP_ATOMIC seems like the right thing to do. Though page and slab allocator
+> has moved away from "lack of kswapd-wakup gfp flag means no spinning" model but
+> I don't see any reason for the first allocation to skip kswapd wakeup.
 
-Great :)) you are a man after my own heart, then! :P It's always (genuinely)
-pleasurable to see an abstraction make the code a little clearer/less
-duplication.
+Thanks again! Yeah, I think that makes sense. For v2 I'll make the
+first allocation attempt use GFP_ATOMIC and then still skip the second
+retry. I think both combined should make the allocation more reliable
+and spend less time wasted on a useless attempt.
 
-Thanks for the suggestion!
-
---
-Cheers, Lorenzo
+Thanks again!
+Joshua
 
