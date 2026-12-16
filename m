@@ -1,128 +1,91 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D7580606A320
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 07:35:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 13B28606A31D
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 07:37:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jthAPHOB
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W6xCQUsP
 Received: by kanga.kvack.org (Postfix)
-	id 019E76B00EF; Wed, 16 Dec 2026 02:35:57 -0500 (EST)
+	id 2C50C6B05B1; Wed, 16 Dec 2026 02:37:25 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id F1B936B05B1; Wed, 16 Dec 2026 02:35:56 -0500 (EST)
+	id 29B916B05B3; Wed, 16 Dec 2026 02:37:25 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E321A6B05B3; Wed, 16 Dec 2026 02:35:56 -0500 (EST)
+	id 1E0C86B05B4; Wed, 16 Dec 2026 02:37:25 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 737C56B00EF
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 02:35:56 -0500 (EST)
-Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 047EB160EEB
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 07:35:55 +0000 (UTC)
-X-FDA: 85549037112.09.FD09BC1
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id F209A6B05B1
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 02:37:24 -0500 (EST)
+Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id B5AF11A0DEE
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 07:37:23 +0000 (UTC)
+X-FDA: 85549040766.20.1BB23B2
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf22.hostedemail.com (Postfix) with ESMTP id 4DD77C0007
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 07:35:54 +0000 (UTC)
-Authentication-Results: imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=jthAPHOB;
+	by imf08.hostedemail.com (Postfix) with ESMTP id 1057F16000F
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 07:37:21 +0000 (UTC)
+Authentication-Results: imf08.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=W6xCQUsP;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf22.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org
+	spf=pass (imf08.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797406554;
-	b=kuQbBd35mws+5iLgsTu7+5Qjl7oYD2wjNcn07PhshBYiB0nUZ3rhXZO7SHfcsVMtAV2nGC
-	ODN9efZbuEYXVjiDCyvPPzIK5T/eXagR3OK0E8+yz64E33QuNa/huRWQ1mfie02tNnQW/s
-	bZH7I7VdW9kuad5OC37ATxeBvCXYMN8=
+	t=1797406642;
+	b=Wyo1Rvts4LgWfwhIhlPP3ycd/luwYmz6z614RUOTScla1SAHn7chue0/8sUC60iQnUURQ1
+	QB0i20qY7baQfI3u8ShGc7DHTWCvjGIGg0WubBM/4fAT+DPF90Ors5/Dn4+Pe76ODLhLFX
+	+rPO/b8zBPPk4F/9OTlLdQqutyEdzXc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797406554;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797406642;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=ntKXHdzgINh4BGig0FkiJmrCOZ5FBfY0ag3MD1D+JwU=;
-	b=d8Op6rXy+VKpSJbVeLwdpxkrAPiT7TgZDvwwt3h0GE7v/4Cl7vNwF54EPTO1NJIjLQRQQr
-	bEhem4T3w/ujihTYf225bxeWPFy0bRLmBd1BNgCxi2Mqp4KegrccV6lz1HDnX2KGkGuLxE
-	B+58kcNnROV6VYq+6bjWPA93pp5uQGg=
+	bh=rgDvBMjIa7SO64hgwgDPPKWKbv4etNbQWCwXhVg8g3o=;
+	b=uGzsjhowWPACi9IP4igXAUNfNxA2YrSEJVhZC3oj0s1Ud+TpE+pbk0AWr+aSk/+1J+1Km+
+	AvVjJ8sRBlrAQmoSqCgKlkMWtb/4km231+KPMs+aJWdZhW2EwyP7WaSv82GhcuwW6XYYGK
+	BLl66a/2q36KvW3k4ZtEqHwlZL0YDms=
 ARC-Authentication-Results: i=1;
-	imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=jthAPHOB;
+	imf08.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=W6xCQUsP;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf22.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org
+	spf=pass (imf08.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 6741A42D9D;
-	Wed, 16 Dec 2026 07:35:53 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3157D1F00936;
-	Wed, 16 Dec 2026 07:35:39 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 3A88944927;
+	Wed, 16 Dec 2026 07:37:21 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD2FD1F00936;
+	Wed, 16 Dec 2026 07:37:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797406553;
-	bh=ntKXHdzgINh4BGig0FkiJmrCOZ5FBfY0ag3MD1D+JwU=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=jthAPHOB/EEaMX4R84ygxDHedAEjKrjfKLwddr7Nl0dBovAYwTu0FrP4Hu4oHhVkA
-	 jQH53DSnHdMD/twhy9c3mJUOO8ar7Sd79S5sxMv3qOzHMKyPwEfzdNbS9lQKFJyTL3
-	 x/CJdZOjrB7EBNrxtN7HXShkwPEz++YfJZnuCqCn2QOetEptNByUeqlXN9TY5pm+LE
-	 N+AvR/UZOFbgSYAO6MVKs0M78H+es9RO0B0PFhOnFHsseK+DuA8lLGgfiMcepfnM7I
-	 VDoHJfQlzwN5KpoDVq7huCQyQui5xMqGDDmZwNxvKIsvkH8TrMAJRu4sNvioi8EY2U
-	 lWk0Z2prVFtow==
-X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
-From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-To: Alexey Kardashevskiy <aik@amd.com>, linux-coco@lists.linux.dev
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Joerg Roedel <joro@8bytes.org>,
-	Marc Zyngier <maz@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Steven Price <steven.price@arm.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Will Deacon <will@kernel.org>,
-	"T.J. Mercier" <tjmercier@google.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
-	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
-	linaro-mm-sig@lists.linaro.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-media@vger.kernel.org, linux-mm@kvack.org,
-	kvmarm@lists.linux.dev, patches@lists.linux.dev
-Subject: Re: [PATCH v11 23/23] swiotlb: Make rounded shared pool capacity
- allocatable
-In-Reply-To: <305d14a8-a67d-4ec7-8fa7-574633e03758@amd.com>
-References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
- <20261202095446.2029567-24-aneesh.kumar@kernel.org>
- <305d14a8-a67d-4ec7-8fa7-574633e03758@amd.com>
-Date: Wed, 16 Dec 2026 13:05:35 +0530
-Message-ID: <yq5ah5gdk794.fsf@kernel.org>
+	s=k20260515; t=1797406641;
+	bh=rgDvBMjIa7SO64hgwgDPPKWKbv4etNbQWCwXhVg8g3o=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=W6xCQUsPQ8//sGi2Pz5XNBBtwjMshjz+sN7zwazqUuaILfaPT/pE/CuEQuyiI/hxj
+	 jzMyyeKvn0ZUIfdOPraTePpBTyXGBQCz3tNvfryInZfD2m7ItrSzOp1RA/KjwGrENh
+	 iOhacG/jlZmLc1Il4ZdHKOhFCuCkJ00IsOpUpBca9QwKzcl+jdBG9pxJtptHOVr6DD
+	 qQ261p3H2y3EEvjsYdHYwtjutWWhxXST3693CGUlJ1JC+VcgRO66ON/gFqEQN3u2Dl
+	 CR3bOSOB6VnDFD44tAg5Kvc1t7VlYbNMlSkevqb6Qfix67PGm09v3gXXkTBr8UZd7T
+	 /EM+NtXKKuqrg==
+Message-ID: <sashiko-outbox-272391@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] tools/mm: page_owner_sort: report input read errors
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Xavier Xia" <xavier.qyxia@gmail.com>, vbabka@kernel.org
+Cc: hannes@cmpxchg.org, zhujun2@cmss.chinamobile.com, linux-mm@kvack.org
+In-Reply-To: <20261215073403.3376995-1-xavier.qyxia@gmail.com>
+References: <20261215073403.3376995-1-xavier.qyxia@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain
-X-Rspamd-Server: rspam04
-X-Rspam-User:
-X-Rspamd-Queue-Id: 4DD77C0007
-X-Stat-Signature: cs6qhoebty7hxtpd43i5er9d18z3yyia
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+Date: Wed, 16 Dec 2026 07:37:20 +0000
+X-Stat-Signature: hdhn5fk1dxzqssubgs8wjigz9dynq64m
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797406554-843131
-X-HE-Meta: U2FsdGVkX1+/op0C/J38h5kjg2450Q4w83gUYpPgwSL4m5chf4qFLUTMf/lV8w+bctfjKJcrCH0gKEkcI+K/VVHN86Zivd3RaOkJ9lsLbAGsXovSMEDJ5z4s0R2+fS/QucCU+wVRx8DgP2E93nvsElE2fLocVar+BsxnHtEoKzcCRcr/9OKdecDVCNXcjPplZM4AeN0J2nABkF2c6FNnxLKFq0qbt64YgIZ+LTgqMkMuBI4QjHPgdpoScaxTOTbqDTYer5pimJ9c51MrbP0vqJM07ueixqOPCw9uHFKUKWEDstkNu0481fMRvGOgsQw0JsXWu9ylWI8O620IVFYHDQVRKJ/FNvVpKmBchAXTJZNanej2Ts7Y6J/9zxWlhyUtOVLj4mHLZ/gOx3+7VFLUYwjFZM79JLnrcqVmL7yxCLYnZn4gSyJzweJi8AtWVy8bx2n7G7+/xAreAsxZIo9LNvMFYUvY0NMS5CYfYlRYIsfLtXNrmewceZhSpvfVr34sQR5iRnhLuhbXyqoWChZo7/ElR2InkO2T1q5RAjZ5YQX148i2c2OWaThvj62zqq3QhL/t1etkGDvyuHX3WW4dD3C76gMhxnsqA0v5YcqomqbrndyHakLP3ci5tIoFb/v6Z3t5nMsEB6mcll5Mw+nM0irRny+kDhiTkZnqm4FNFTLk7jcQnJiIgk/KWOBR7okf2VE/YjkNuca5geygTI6etSBVPK/v9p6uDQ/QJ6s1eBwT5OEzebY4T+K9+aaMsKqOqlzaL2EvwDNaWMhjWct4aMqDHVFGLwEqfz6UwX0fAqOHq5du100Wm6CZ9IgQXYIEm0KFegQIUmBXpIbXAdkjHE7hWt9myHSDRghgr0PK61Ubzqv8O2bF8UBFSbINrismgjqoSMxo7vB2h4zmnz8XWRD7/K2xN6wpVLuQOymrWAvVTBYR01yliPpBtU4tClWQl7jtOK0Fps97up24WVB
- 2B+ZNO6m
- phsdOx4vFiEu6YWiJ1af4rcV/kiLsJdOs7S08fMqg5sRjonmNz1+dQYXaQCtUP2+gLeQpFveShIYLZXK3cVa0QuBAqjhoOtYm7GqpbsHKRJFDZB0BM1pymporGFAI0Ydj5GZO27sUVZo9Ml7BgzwpnV0v+xWlrxnrAsgeBu9k9Cij8n+8qTxVEhdpDdPTF+T8OTlqLnSznWGNAKJjm/IRaI/bryi9uL9coTXjsoA71I9aay+FVbHT/Pkx8hewxeqqMHRonKbnKfZGIIovGBefVuZcuDrx7ubH2EcESbfPlIdjjUhWaNe4SKwx2OzTs8vZRlFuZlCNy0x1YLB0ira7UmJFhejyOj8/qz7ENQrXeKSvTBMKcbWtCcHAdkOKh+VctvpunywNGh0zjnh6vxmZV1n4WJnFXB3DQPA2cYgrE7aG81Z7bFhgv8PIjOHBM8DbaLdD5d6zoPMS9Li9+ZBpZ+YNnA==
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Rspam-User:
+X-Rspamd-Queue-Id: 1057F16000F
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1797406641-273927
+X-HE-Meta: U2FsdGVkX19s0vVW06nXFI23Ye/BRMsW3PCOP5BUDTIoyK9ID0HFXNadKx6BDcGBc4gVfuiIJzb44+LVo8PdCHy893CRscukiXJIF9KjuiiQ9nbTfyYxVHP0Kcn3P5cx1dkT/GiFV9vGLGXGXo/YNn+9MletlQ4UYRA0sHOgZwkIXanuHm3M0V2aS0A1PUZwT92CEt9/v33YmTeTZbANWpWD2bEbsrwpTrY7bo5/NSGZFqdcRYE3b+R4AyHlokuaNHbPs2gN+x5jODECfFqqmycx3yJX/iOnQfEzAFVuRw+J8AK+4GBc28NIVMfCMJUjRQo0DtQYL57WF0vevGDwb+2Ro8zQn18XaqG5yhMSInFxB4pyK1KV2nEMm1zhtH7TOVdCIhN/0zduioC4Dy5On1Nl2VzMchEK1jCjB6oA58RejDIH4/b3rxMVCzEn97HX+kPzrfqdilgeRTlKZ17HNgZB8uynYHtW+sVrj2cHurftjqtIKYFtPf8jD/o1KNN675HWzeXo4UiOFR8tORLdDPqKM4cQZs2HsJppPIOhdCqeJmLua03grBm+nZ14TpmGYp+21EMdg/3IK3FowPJtV5jYuwik07xeAew1TWvORGBSecZcL9CwnDWI/0qb5FfsKgFmKnZ9o37bKfo7ncdemv2F1NHGV7uK7hAvaAXhnp7UOg7aQk58TNrLiafn8dXzR6kQ8o0hL+hvGl0dEVzFmEnS/vJWeVjs4vO6w02OIyZgMArHRwO//+DDg1lolo7xOLH1mp1FEBDPGxhacZeNEleYN9YpKIGLf12cLwye4n5l7heG0OP3Pcmia0H/9cSCxhmoT0Iou3gxgwHF+pMgd8LShlX5GtcxaTLjH5dxKmhPth1tBjqSN5FZsaUPnKNuC43bHg12UGBI8JkrqaGxoOg0/iwwuE+WfCIQtaLzDIZStqP/krA3NU1LlIXx4evr6o0/5Etc//PCVOMws0L
+ BhiRBs51
+ sLmFv0Ey64kT4WPzViVYiONZuafCiIL9sjN8mQAMOguE1adFgdSSfrWbuASMUQJArFhKsRleHYA/Ie4ezBq7BP6ODdiGw8CY8evZo+mFcECsa2hIlpwaM7rJOe+hli7GNqKzCzljAxrsLFd4mfZYt0WOplKGPL/SCUBansG/A8dpMQRrSbnrWJbrxYwyDwJ/0rxruT4kazibsbDulybbFyfE2b4foHswTRrzPBh1sqNCtlT7XuQ1A/V8bnhsD6hrOX1bHdyCWpqt87ERVfKw+ZgYAJMc4ZLUX93TaGi47ClfR2wS3J7BPyrp09Z79LxiSO4ETC4RLMJr3jTlq4vOkNWAlhYjp3ylPDkemIOAcMb8/HwEhhCMDuZ1UWLN+o+UCfLL6sfNp64c8vRqMfhi1e7uk+tqQNZRlYMRfmd1xSLVKjXzORX/FZdT0Iy6vpGm89SLsW9iJLHegLuL3/jFBUaPjkAI1Niv38laZZ/xXoItMvPb2XzFCGf8a6oYa16bvtVZ/JW3AYU3SrL8WHEBeK+CdlGll5RkjHe+2Hlx7K2HGvRth58YMa67lo61UpnDZ6q+uhQsIPdvsYpzkYlfQtK61SB0/+PpkHRd5kDAt2Ir3Yz+nM/ippWii3vQtFiQCYB3qDt9+lPGj6WksIV/VE/RJD/8A7305bbFn9v/rDyffJUnYT5OmUPqqUKeijW26oqQnrKYoBQpoMIrb9eMLjDDszStwqasaVl9IHCSt7d+r0L4TY5o5BJpEx0DbzmbJQ/kyO5liVrPxVRCtcS+0kQKsjODYf0CfFh6Vgz763iZnOfBDvn9O9Ab+bYpq7LvHBkfQDY63OeLi5p6nKkq0F9ZBCMS4MuKdUBg7KB58+ESqZEelzadDtxMq+CaemcnlzcswAb5ZN0KxQZk=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -131,57 +94,79 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Alexey Kardashevskiy <aik@amd.com> writes:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] tools/mm: missing Fixes trailer referencing commit 48c96a368579
+- [Low] tools/mm: ferror(fin) path in main() bypasses out_free cleanup
+  via exit()
+--
 
-> On 2/12/26 20:54, Aneesh Kumar K.V (Arm) wrote:
+commit f97d2f3c6a1e2854c884a431676545fbbd3b2a9f
+Author: Xavier Xia <xavier.qyxia@gmail.com>
 
- [ ... 117 lines skipped ... ] 
-
->> @@ -496,14 +508,16 @@ void __init swiotlb_init_remap(bool addressing_limit, unsigned int flags,
->>   		swiotlb_adjust_nareas(num_possible_cpus());
->>   
->>   	nslabs = default_nslabs;
->> -	nareas = limit_nareas(default_nareas, nslabs);
->> -	while ((tlb = swiotlb_memblock_alloc(nslabs, flags, remap)) == NULL) {
->> +	while ((tlb = swiotlb_memblock_alloc(nslabs, &alloc_nslabs, flags,
->> +					     remap)) == NULL) {
->>   		if (nslabs <= IO_TLB_MIN_SLABS)
->>   			return;
->>   		nslabs = ALIGN(nslabs >> 1, IO_TLB_SEGSIZE);
+> tools/mm: page_owner_sort: report input read errors
 >
+> The input loop stops when read_block() returns a negative value.
+> main() then opens the report without checking whether the input stream
+> failed. A read error after complete records can therefore produce a
+> partial report with a successful exit status.
 >
-> The loop is trying to allocate 2 times fewer memory on every iteration
-> but swiotlb_memblock_alloc() bumps the nslabs to the granule size if
-> the requested memory for nslabs is smaller than
-> cc_shared_granule_size()). Hardly possible in the real life I suppose
-> (although I am considering making cc_shared_granule_size() return 2MB
-> on AMD) but confusing, do I miss something?
+> On Linux, pass a directory as input to reproduce the error:
 >
+>   tmp=3D$(mktemp -d) || exit 1
+>   cc -O2 -Wall -Werror tools/mm/page_owner_sort.c \
+>       -o "$tmp/page_owner_sort" || exit 1
+>   mkdir "$tmp/input-dir" || exit 1
+>   "$tmp/page_owner_sort" "$tmp/input-dir" "$tmp/report.txt"
+>   printf 'exit=3D%s\n' "$?"
+>
+> The read fails with EISDIR, but the command creates an empty report
+> and exits with status 0.
+>
+> Check the input stream error indicator before opening the output.
+> Report a failing read and exit with failure, leaving any existing
+> output untouched. Preserve normal end-of-file handling.
+>
+> Verified on Linux that the reproducer exits with status 1 and leaves
+> the report path untouched. Also injected an input error after the first
+> complete record and checked that valid and empty inputs still produce
+> the same reports.
+>
+> Assisted-by: Codex
+> Signed-off-by: Xavier Xia <xavier.qyxia@gmail.com>
 
+[Severity: Low]
+This fixes a bug where read errors on fin were silently ignored.  Should
+this include:
 
-No, you are correct. Once the request becomes smaller than the sharing
-granule, reducing it further does not necessarily reduce the backing
-allocation.
+  Fixes: 48c96a368579 ("mm/page_owner: keep track of page owners")
 
-In the series, rounding to cc_shared_granule_size() is internal to the
-allocation APIs. Callers retain their requested sizes and existing
-fallback policies. After a successful allocation, callers that can use
-the additional capacity obtain the actual size with
-cc_shared_alloc_size().
+> diff --git a/tools/mm/page_owner_sort.c b/tools/mm/page_owner_sort.c
+> index 453da5ba85c58..a003efa412cef 100644
+> --- a/tools/mm/page_owner_sort.c
+> +++ b/tools/mm/page_owner_sort.c
+> @@ -966,6 +966,11 @@ int main(int argc, char **argv)
+>  			goto out_free;
+>  	}
+> =20
+> +	if (ferror(fin)) {
+> +		perror("read input");
+> +		exit(EXIT_FAILURE);
+> +	}
 
-The dma-buf system heap is the other example. alloc_largest_available()
-tries the existing candidate orders even when rounding produces the same
-backing size. Those attempts are still useful because the final fallback
-allows reclaim and does not set __GFP_NORETRY.
+[Severity: Low]
+Does calling exit(EXIT_FAILURE) here bypass the out_free cleanup ladder
+in main()?
 
-Other examples are atomic_pool_expand(), which reduces the requested
-order, and the SWIOTLB allocation loops, which retain their
-IO_TLB_MIN_SLABS limits. swiotlb_init_late() also bases remap retries on
-the requested order rather than the rounded allocation size.
+On a read error after records have been loaded, ext_buf, buf, list,
+per-record allocations, and the compiled regexes are not freed, and fin
+is left unclosed.  This breaks teardown symmetry with the rest of main()
+and can trigger LeakSanitizer reports under optimized builds.
 
-So these loops still make progress through their requested sizes or
-allocation policies. However, as you point out, some attempts can
-request the same backing size after rounding.
+Closing fin and routing the error through out_free with a non-zero
+return value would keep cleanup consistent.
 
--aneesh
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215073403.3376=
+995-1-xavier.qyxia@gmail.com?part=3D1
 
