@@ -1,136 +1,97 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 868AA606A337
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 16:13:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BC3DA606A31D
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 16:17:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=A0itgrYI
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ep0UX0LL
 Received: by kanga.kvack.org (Postfix)
-	id 17EE56B05B2; Wed, 16 Dec 2026 11:13:44 -0500 (EST)
+	id C0ED66B00EF; Wed, 16 Dec 2026 11:17:35 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 12FE36B05B3; Wed, 16 Dec 2026 11:13:44 -0500 (EST)
+	id BE6036B05B1; Wed, 16 Dec 2026 11:17:35 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id F39946B05B4; Wed, 16 Dec 2026 11:13:43 -0500 (EST)
+	id AFC1F6B05B4; Wed, 16 Dec 2026 11:17:35 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id C30C76B05B2
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 11:13:43 -0500 (EST)
-Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 8517580AAB
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 16:13:42 +0000 (UTC)
-X-FDA: 85550341884.23.7557A05
-Received: from mail-ed1-f47.google.com (mail-ed1-f47.google.com [209.85.208.47])
-	by imf13.hostedemail.com (Postfix) with ESMTP id 7940720004
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 16:13:38 +0000 (UTC)
-Authentication-Results: imf13.hostedemail.com;
-	dkim=pass header.d=linux-foundation.org header.s=google header.b=A0itgrYI;
-	dmarc=none;
-	spf=pass (imf13.hostedemail.com: domain of torvalds@linuxfoundation.org designates 209.85.208.47 as permitted sender) smtp.mailfrom=torvalds@linuxfoundation.org
+	by kanga.kvack.org (Postfix) with ESMTP id 885636B00EF
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 11:17:35 -0500 (EST)
+Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 0092080A8E
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 16:17:34 +0000 (UTC)
+X-FDA: 85550351670.08.4D4206A
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf22.hostedemail.com (Postfix) with ESMTP id 2F90EC000B
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 16:17:33 +0000 (UTC)
+Authentication-Results: imf22.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Ep0UX0LL;
+	spf=pass (imf22.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797437618;
-	b=5lEQI6T8k3eL+6Yc9oKDXAI397mtlfooy7Lyg5+AcfZny/Q4N7uSoD0QQeaHkZJQeqWAsl
-	KgxiFQRf0F8e/p2iWFSNnIwh6Mv0LSzVByM+RIzmoY10rGeebYenUBjT+dvElyKV8wa6Wq
-	F+h4dMUO9xGYoVe3deKD3g9784i84+c=
+	t=1797437853;
+	b=vwuFIlhL5YKloMhqUAPFXiuHBHNBGBU9oY5mL6DnBnfv8unpdNfrBPtvbfUDQDckjJreMG
+	0OlrT6lXFGtjaKSx2CLHYSr8foKvEb7kbTS2rt1ona11EciyZcQrWYZO13dBw3Yf5n5pmP
+	aYfoASkVxF7dSr1aEEOyigM7BoWlZA4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797437618;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797437853;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=75hSy7FMo/G0jPtGXjoiGtYtCrRD9nfrWMyWSHSUrQo=;
-	b=F85r37sgceAOvIBCctln5qR4xmWF4UdW1TOFlHi9x0MqqNtwDZIlm/AxInZDtgwCXnXyno
-	X0hP2iWZGUSVApmQJXBuDqYAI9QJdFo/nQe58S2fAjTtQaNLOdqD6Z1p2b9oS6/GDPs7/V
-	D7vHmA3HLwIUg1m67YJCTOyOcUDNFvY=
+	bh=oEpxDRiId5dy2FGgZIy+X4bfWBPgDW9AG3GF2eBNLLw=;
+	b=GwZFFqRSCbuGi0ua3pNEpvVwvi8yHqN1X4n6QDV5gzDYr2LAgVvRl6N8iwhYO/jt2nPsZ+
+	PcGSswmdWY6WklciYjQxQJfius2BRWC8eL4K3oTGKErHHPjw4jRtw2J/iKnsRaGOLx1DGh
+	HaHgK+0eSf5VOk8GqyluNttzx4nCANU=
 ARC-Authentication-Results: i=1;
-	imf13.hostedemail.com;
-	dkim=pass header.d=linux-foundation.org header.s=google header.b=A0itgrYI;
-	dmarc=none;
-	spf=pass (imf13.hostedemail.com: domain of torvalds@linuxfoundation.org designates 209.85.208.47 as permitted sender) smtp.mailfrom=torvalds@linuxfoundation.org
-Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6c2a323e1cbso325246a12.1
-        for <linux-mm@kvack.org>; Wed, 16 Dec 2026 08:13:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linux-foundation.org; s=google; t=1797437617; x=1798042417; darn=kvack.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=75hSy7FMo/G0jPtGXjoiGtYtCrRD9nfrWMyWSHSUrQo=;
-        b=A0itgrYIOGucCVWkYhVtqF+aCyBoEwEGNU968o00UUr+Q9VFwCcjRMhIOYULdF8QIS
-         f4AAWH2h56iymeLezkTaEYIQ/9d3iyXOj9qw82RSeXQpf/pIKP7/6efa09ZVbVqrLy2c
-         C0eHMcVnpWPe6kiiKvj2XbMSILOolDwmNExr8=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797437617; x=1798042417;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=75hSy7FMo/G0jPtGXjoiGtYtCrRD9nfrWMyWSHSUrQo=;
-        b=GvSjSt+sxUTWBIFpWnOg5S60YcQQRG9X4nYPouL+TiYaG74fE3KHAr/YXPZPDaAGcd
-         VV3fqz8UMMLVd2N0/6PDadqgAvazK7pt0ouaSC462P8l6/VW1lSqXwklZKeGlg3+E9Wp
-         F71HPnFEduAFOaQBk5pHLAiU5a0i48NBZoKqCpf1L4sjdUOrAOhKqkz+yMn1IYVGnQb3
-         wh+TqzQK9U0VirWfAeGZJENxE56VoBKPjSSWNH6aie9kCj7QPKebBjlheYT7jooA9owW
-         KBrGY6RFW6BClMmyBrthkEmTQ5q7s4qdL80f7YYQUkpd04A4vaNGju+fT7Frvgj0RDc7
-         yZMA==
-X-Forwarded-Encrypted: i=1; AL+hErGCkl5zU35EVxOTOfnEHomOg85l9kFk/UNOXk1F0tE04DBQw2miZv5JwEyd4PRK0xbnM2PnwnF5cg==@kvack.org
-X-Gm-Message-State: AB4q+uFz97Ria/1UxfE5rTgQwzYd74tAjr7Pym9l6qvX7c9pY5ypvLME
-	J7C4ViTn+611emBn3/H0msmBNU4nbhEvrISxcbUoBHtdla7llvljJ3tEZsZFByp73Qr8EalSYiK
-	hI64Bb1o=
-X-Gm-Gg: AZFdTZfiQz4wOfTV2TdExBOjzcvds7upPYcIOxIWB6lXTZfkNpyqu5s6OUhJYIGp8WO
-	vpTKsozsbQdAXzdD+ROMaIOJ8N45Wh5Zino9GhqlHRrUEuxC+uEr7w5EtX6+9UIG1K1SP2Atqa3
-	c35LLlQChyljki8JyjeHkdUbAn1lzQiWwtxAIFFKSnxnm/gmCrMP1dnmMGDBj3HSMmPWZ1O3k6v
-	EG0QwnpECq0qDkqTRkgsXFWidJAfCrgQgziZj8Og38POdjaAihzidx30JhVORHDQTgNOgNGFRRt
-	TfKVSiEoOpg8dBldLKuNQAfkUkqeqXQLy0KNN9qO8+ATz/6UEm0QL9UNEqWjhOPCxRZ+cMg/8yo
-	r+xrvxGXWRcI72s2+pUpc/tf/D9nx8yvavVxSim3ciiEFSMuodr16K7IjqpZtrpY9vU10pKMCQz
-	Jn1A1toWoKlIl7Trp1C1i0K35yXGx943DcJCZ6EmiEzFAWHDuKkj86g27I9IagQBoMrBdP2DxZZ
-	AGDsu0zb40s/7/Hhkqtklq38FHoXOzR+LWiEbJtu/IO9S5vUTt0W+CSx+iw6DVEcTlVN8b3VvS0
-	/rHljR5Hm1bJBUuzSs3fsc5HXPU7szzbTcS5UyuaNpslc5SzoxcUSRwsTTqy6MDMA1VMuBuUwLs
-	Cn85JHPgvdl/6lueFPKiOwP6g
-X-Received: by 2002:a05:6402:1f0a:b0:6bc:9242:fa70 with SMTP id 4fb4d7f45d1cf-6ca9268c8aamr311306a12.15.1797437616452;
-        Wed, 16 Dec 2026 08:13:36 -0800 (PST)
-Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com. [209.85.218.49])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c805b28470sm1965066a12.19.2026.12.16.08.13.35
-        for <linux-mm@kvack.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 08:13:35 -0800 (PST)
-Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c5588e01920so39122066b.0
-        for <linux-mm@kvack.org>; Wed, 16 Dec 2026 08:13:35 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErF0y8/6HKcghzEu0pooMu+dKO4jNfKcLHZZyDi/aO6/4uTpoMSF1Gpu+aW4WPmhERj4m9WD/8QuFA==@kvack.org
-X-Received: by 2002:a17:907:3e25:b0:c52:7629:a9b3 with SMTP id
- a640c23a62f3a-c5691ae254fmr32642266b.25.1797437614863; Wed, 16 Dec 2026
- 08:13:34 -0800 (PST)
+	imf22.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Ep0UX0LL;
+	spf=pass (imf22.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 61CF1434F4;
+	Wed, 16 Dec 2026 16:17:32 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0D9B1F00936;
+	Wed, 16 Dec 2026 16:17:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797437852;
+	bh=oEpxDRiId5dy2FGgZIy+X4bfWBPgDW9AG3GF2eBNLLw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Ep0UX0LL9VnLXrp8LtExR/pNP5o+Wj/+JHzK7AK8uZQq9CUJrnaZ+uHr+buIHWyT/
+	 ACWQA7Ez4ehNC4APnM6uKh1pOqPAy2y0j+ZyCp/VgQgSOaAFmgaV3/1nmkY43J0i9V
+	 gZDYJNb9w7jB4QLosw0Lo2ea6TNgiWJkE6WS/B2GkqZln09ZZ+VqL5FHd3+sN7OdMV
+	 8ZsWVfIOv3oGCaVRs414ABdbnvIOk1TGTD5NrH0XN24ugatxP1NV2n/L9UJD8L8ttl
+	 su33S/WTPPM9d0Now/hipbGch2fX8JsDnLLXd1EpfQlVjZzfeeJndGW4QlHe4wso5R
+	 6na5dOR7lFylA==
+Message-ID: <sashiko-outbox-273445@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] mm/mincore: use correct swap entry for large swapped
+ out shmem folios
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?TG9yZW56byBTdG9ha2VzIChBUk0p?= <ljs@kernel.org>, "Hugh Dickins" <hughd@google.com>, "David
+ Hildenbrand" <david@kernel.org>, "Baolin Wang" <baolin.wang@linux.alibaba.com>, "Liam
+ R. Howlett" <liam@infradead.org>, "Suren Baghdasaryan" <surenb@google.com>, "Vlastimil
+ Babka" <vbabka@kernel.org>, "Shakeel Butt" <shakeel.butt@linux.dev>, "Pedro
+ Falcato" <pfalcato@suse.de>, "Jann Horn" <jannh@google.com>, "Andrew Morton" <akpm@linux-foundation.org>
+Cc: linux-mm@kvack.org, "Hang Zhengyang" <hang.zhengyang1010@gmail.com>, "Rik
+ van Riel" <riel@surriel.com>
+In-Reply-To: <20261215-fix-mincore-large-shmem-swap-v2-1-c962f32550d3@kernel.org>
+References: <20261215-fix-mincore-large-shmem-swap-v2-1-c962f32550d3@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
- <CAHk-=wiQFc7A=Eyzr0Ua82mPoDkdvh=j_PwbXp1dy+45NpUixg@mail.gmail.com>
- <20261214-relikt-mahlt-entzug-3b9aa0297eaf@brauner> <CAHk-=whAPMSs+1E=q4YWuek9JNNgh-ECNT3uV_dve9BuKetqaA@mail.gmail.com>
- <20261214-privat-gepard-beunruhigen-2b625f5924da@brauner> <CAHk-=whxFoJnzA8hTBxYnJ6DAQFz65JjunYQQe1r-rCTyJQzcg@mail.gmail.com>
- <20261215-viermal-tonfolgen-wertbrief-c74089a9b28a@brauner>
- <CAHk-=wiga0c0GSkx4ZEGN86BT=aE-83K9Pyy+u-==MavJuhPtQ@mail.gmail.com>
- <20261215-degradieren-barrikaden-beflissen-1e23cab20140@brauner> <20261216-verbal-kakao-unbefangen-d31537778a62@brauner>
-In-Reply-To: <20261216-verbal-kakao-unbefangen-d31537778a62@brauner>
-From: Linus Torvalds <torvalds@linux-foundation.org>
-Date: Wed, 16 Dec 2026 08:13:18 -0800
-X-Gmail-Original-Message-ID: <CAHk-=wgtQ26wYC8UR2Nd9+C0O16r4Z0Pzbat7kg-MiKnCARvmg@mail.gmail.com>
-X-Gm-Features: Aa3M54ojvjAn1nTdVssKOJCjWgulIIGJNQA0YC4CZs8e_JdOIO6txFkY2SB5EqQ
-Message-ID: <CAHk-=wgtQ26wYC8UR2Nd9+C0O16r4Z0Pzbat7kg-MiKnCARvmg@mail.gmail.com>
-Subject: Re: [PATCH RFC 00/10] lockdep: don't allow page faults under marked locks
-To: Christian Brauner <brauner@kernel.org>
-Cc: Peter Zijlstra <peterz@infradead.org>, Jan Kara <jack@suse.cz>, linux-fsdevel@vger.kernel.org, 
-	Josef Bacik <josef@toxicpanda.com>, Chris Mason <mason@kernel.org>, linux-kernel@vger.kernel.org, 
-	Thomas Gleixner <tglx@kernel.org>, x86@kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-riscv@lists.infradead.org, linux-mm@kvack.org, 
-	linux-rt-devel@lists.linux.dev, David Hildenbrand <david@kernel.org>, 
-	Michal Hocko <mhocko@suse.com>, Alexander Viro <viro@zeniv.linux.org.uk>, bpf@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-X-Rspamd-Queue-Id: 7940720004
-X-Stat-Signature: i75khu6fmadaztawn38it17echi8r5xx
+Date: Wed, 16 Dec 2026 16:17:31 +0000
+X-Stat-Signature: k456urekx7bk5gpjkfnezfu81dtfe4rc
 X-Rspam-User:
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+X-Rspamd-Queue-Id: 2F90EC000B
+X-Rspamd-Server: rspam09
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1797437618-825575
-X-HE-Meta: U2FsdGVkX18BaLW1aaJIQrKdlENoET7QZ8Ol09C32uF8Mt+WgoJlwEuIFI3Z62rzJeEKZQn5JU4ER0BJAV7HSgFBkdnbpr4xUpbcS6MV/cmhZ/o/dr9gTGcnvIlcNSIt/J0cbhVEG4zccOHeIhGKv39HIpy6YURbZ3KpBVSB71CDdCwTeS6ZpG3/ZrFDyeSC0nPiwr3ptkQpTFUdb1IkX9hZP1JAb/fNx/4uzcmFQjOvOXDL2PvwVHk08DiSsVE4qLSBLXEx5lzhqxxTExCn7MDsR6e3tUXMDnNdtkJvUFGWU1X5AUcCx9lXnyc+ikoM2z9XG/vq8RSw65dUqXDY1VcU12mtJP/cIAVx3u73JA2j5RNYexamZ3H8DubxMNsJhBQ7QRZkK72ZpGxYa94xMGbgH+pZprWv9drOtLy0Dv4zLz9qtZa+AS3RK3xUJuSqXPjFPsQGLKnQjFos0dW/rVeYXtVi/a6KMzabteOw9pX8t6Tdb9ujudjjJekoLQHsbS8pRwzXFEW4LYtUXTHRMzuq/IycUpXNhQ3RKxmPIjVm+JKsyhJO3px1Ek3ritFx4++XtOK7ZbPIjwavSMuPNav91ej1jy9WpZCP7pRu6/MdsxinY1Q6kv+1VSzf8Ia2ugzN65/0Cp2u/EpsHGqF6M6DEbTgT81rtaIipMickDzgIATHSk5Xjg/ivMIzhbU35LtHEpOOtnPS+U+Db1ewZLbLPhOQN6cbtp7SUcBCml5H/erZG1F121if3Ypm0OCBMv81xso36zrqx/kI0XGdw4h/8Ahh/rVu+lBkTiB3Dt3TqIPFrB03sxHG3q0Lg8xoOQpe0Sk+dcDIpakM59KSqufPwGiQTEveSen1ZERmxUt2ZytLWnShgldn/04COZW84528uus94RDpTCfYjCUMafuT30LQ78Ff91mkUYIUZfWoF5s+JMvlMm7yXTcMUiWVjHbT20EwIISQStpL6zq
- QxMDG8bQ
- wXlXP9PN02If/9gCAYyUR6zcUUkrjzeKsF20IXv3WSeU2ElSA/dVZli+rAePUKbr8QFPobqhaqGiU6Lt+d9cusEEXJZ+nOlGaZVwNuoJ9mbLz+CX5EfOnMqhMVQ4hh5S79aonnjORY3Gh0FyVY9VxK9VkL8bh1YFjpPGgUehFK0R6osM0r0K2i5KdU3uH2LrC5giCbKKpb0ddaZY2IWcf81LyYMILUYmsMKkCQueAFDcoVKZ537U+nzK4dxFHYPl6RuQ8p617I7neH1stVJ3BFlvwqfiSVb4NiuFwfSzhs5CxGUsZqqAu4UNsn4HcCp00HwmRKiVIqY/YZx8oEiIOcO3hgDkeMJIjv6zh/oQ2hx62phsxVVGffcsb2yA3AhXPJZpflPHFyd4e+U7PCKa/eOO4kJ5RGA3oXme+ST1XPXY9gSuKqhS4rwNY/SRy1LD8/fa58b6kGV8XfRmZK4K9syZUFw3uRVTKjzWr0+lFL8S9DMw2izoFzhDATuoxH97pNZj8LlrkDc3TE7KoTakyIo6UZS6iQTWjtVO1tHOe/BvcS+u+1OLWHC+AuWBhJwSv0I3ULgsFUjEl6m8h15bqdErrwtOpvHS2z8Rb+GmuKWwEEtT5B1t+hHN/OZ5IjMxi9rR40Lnq9dzn13Fi36tTTFKjwYeAh1hct+ODBPlaMm/d3sICyzpBFr5qO34ayTnT04Ru4FRaK7+Z6vsfAi1cK8pRYpq+x4crQ8I9G0+uNY62Z+QSTAiAc0nGXg==
+X-HE-Tag: 1797437853-813441
+X-HE-Meta: U2FsdGVkX1+v3ukn9vp78gMiHte29140J2vXyfxGkZrY/41m0hqzc7mScj526YR79X9tUBSwMQuQMPfemhf+c3e9aSwgnkOmEfRVhOWfAxlK4G2QKA0fOS8Jt8iD5TEDh8GthiYTGeQQknKyAf3mvHMBSTIgzhbC5WPH0wkDOEU8F5KRxC7aDBENU7/Oj9mqSZz33jly7IZM3tyl2PsS/u5iUkpt85USdmkbttCVkFQ2BmNQ8lPWsx/wiCCE3LZoTJpcaf+mJvZfXnUu/yUtbIBZ3TzIS1dCaTuyiBgAbr0sCEWuSN1GGrpCUNROCLzK9y4mxTkw86fvrcg7O6vdR0cD7ICxhE+bxCOWfDHfYiAccPoQtlD/awgbEtSaJ8zDNPgZ7/KBFbTHlQqxzy9ol6LPo+glU/ttbkG+nNT6wGwU3sX+0U8FDgMKoMkELNxACzV2/X/mUr6WOvxYeOK615ijizWQxV6rJwLB3XQc5F46NGVgvneVrijfgRRhO1FS1ZgFh6wpmUU9cFeKOcAH0AGq9Qa+35dhb9XT24TD4FewHHrpMZ904rIftLtzWUAKSWE/dFsMDJXY0K1Em4A0sc/uE+c4mDRBs/4OTCD/UMvwC9zWEnfugFaBP9R7CqRYP6cEsIPySGP0JybqN+J/fUlKSDKpL4WnylgVdnrQ51Cri18v+sm069GYcAq+a8EtnPNHuJ7bZ+PCv0YxqmrzJbieS6+/0/vWjyOB8gOJaD9Ce4EfNJOONCx3tkFVrkJ8ndkFm6NqUa8Ah6ICUgmmGP0qAlonEGHDzjjxFMI1xLirrPUwy/2+oXHyQORmTqDT9fBVVYPYgFrQDoctSGdKK0tHVJAwIhv+kH5a+iU4qD+SJNeBOnFrdZoApoMa4ytcIBxiWAMQE81LXUmmFpk4byJ4EViMON+Sah5u7K94zLlHflfTE+kZhPiFmQbrNujdx1M+4ytMBidsYYFZYpk
+ IHjb9pGL
+ BPQKkwGJAToKd3+JD3H+XGxKRTiRuqHlFdDAoyqV6rkwQpgc1bLpFgKU/qRgV3HyBqzivglNa8yxDHSqhzziZzqLPlzr3KC9EUC7Fd/ls6XtLfKpUsaa8Q9TxqLTOauaMKAiIGCPKzzA5qxPYHdfavSWvKI/a9ZjxmA4QhyNMga8Eoe3O+fGFHwVQ+nNKUm/TIPOpQJN5hdb1IyQBHmXqsilTh1RV0NYqyvuJ4QJ5JZpSQY/zkxlBZEN0M5a2kzgXg0usplWlZsAYu40AqvrorcBjoPXo7teF1h4Mmmh/E2lo7tHDLyiqa5gHIGLmPI7oc4fRauPhVn4hibcKoS7kLPyln9kP5YuNTPyk0anc9RHwnlA603tLlYbCzxi6Dwq3i2TrKXyB5Nz4yfahwZf1x/Dhgtn1wxt6Eq4I56OFvl2peKloxRPvxUKh5yeoHH82ej6KymKQGmpSodtptQcsrwmiQeSDrSQP0YsMVzAtysScM4YAjPGVhOCiqb2CTNz6Su6veuCTeBEsvXODrfCiQnA0AKRaHMfokSMGNXD8xVy1cJEFJc8yLsV637Y8KjMavD88/6BHa0laEnK3dPx8LcYtQcy6JwN1nIFBwGxq4uIVd2hTbnu2AYhSXQd5E9lg6Urw3FsAXzwvzkf46g1nZ2mj7DrM3VnWz7nm+g3NKSxsPwV5AbLYakUQtHQTmOEy8uk6fatTyL+BY1rQQ6aLhSBBF8MEiHCYqe5O2KT3CKwUeMriyD/pRg5+fX/AdAtWGJA4dvjXJxZMxJpBvJA4KemF0InPsjPG/X7Ov/rpCfrygUQXkqdPhcUMszAWWssc7evQODJV5dhjnQ2EHpLXkZ0coSO0z4mNxKx1YNFHjnOmrZWphwA18w7n7P4azcif4UcX
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -139,14 +100,109 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 16 Dec 2026 at 08:07, Christian Brauner <brauner@kernel.org> wrote:
->
-> Fwiw, I've PoCed another approach that allows us to catch this at
-> compile time using clang 23's context analysis. It's quite obviously
-> limited to one compiler right now and a rather new one at that but it
-> does catch it during compilation which I find quite appealing.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] mm: mincore_page() locks i_pages and re-walks xarray per
+  swapped shmem page
+- [Low] mm: shmem_swap_entry() omits locking and IRQ-enabled context
+  docs
+--
 
-Ack. This looks sane to me.
+commit 66f76e25ff3879d9b7b3039ea03d22fc483318c2
+Author: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 
-              Linus
+mm/mincore: use correct swap entry for large swapped out shmem folios
+
+This patch adds shmem_swap_entry() to look up and offset multi-index swap
+entries for large swapped-out shmem folios, uses it in mincore_page(), and
+shares the sub-entry offset helper with shmem_swapin_folio().
+
+> diff --git a/mm/mincore.c b/mm/mincore.c
+> index 0fe50f8a7e629..1e4e8ab3bc573 100644
+> --- a/mm/mincore.c
+> +++ b/mm/mincore.c
+> @@ -107,9 +107,12 @@ static unsigned char mincore_page(struct address_spa=
+ce *mapping, pgoff_t index)
+>  		return 0;
+> =20
+>  	if (xa_is_value(folio)) {
+> +		softleaf_t entry;
+> +
+>  		if (!shmem_mapping(mapping))
+>  			return 0;
+> -		return mincore_swap(radix_to_swp_entry(folio), true);
+> +		entry =3D shmem_swap_entry(mapping, index);
+> +		return mincore_swap(entry, true);
+>  	}
+
+[Severity: Medium]
+Can mincore_page() avoid taking mapping->i_pages.xa_lock and re-walking
+the XArray on every swapped-out shmem page?
+
+filemap_get_entry() already does a lockless RCU lookup, which is then
+discarded so shmem_swap_entry() can walk i_pages again under
+xas_lock_irq().  This runs per 4 KiB page in __mincore_unmapped_range(),
+including from mincore_pte_range() while holding ptl.
+
+That turns mincore() on swapped-out shmem into a per-page IRQ-disabling
+contender on i_pages.xa_lock, even for order-0 entries or when
+CONFIG_THP_SWAP is disabled.  On large mappings, this doubles XArray
+walks, contends with faults and reclaim, and extends ptl hold times.
+
+> diff --git a/mm/shmem.c b/mm/shmem.c
+> index a5713109c843c..783e4ac074718 100644
+> --- a/mm/shmem.c
+> +++ b/mm/shmem.c
+[ ... ]
+> +/* Get raw softleaf entry at specified index, and the order of the entry=
+. */
+> +static softleaf_t __shmem_softleaf_entry(struct address_space *mapping,
+> +		pgoff_t index, int *order)
+> +{
+> +	softleaf_t softleaf =3D softleaf_mk_none();
+> +	XA_STATE(xas, &mapping->i_pages, index);
+> +	void *entry;
+> +
+> +	*order =3D 0;
+> +
+> +	xas_lock_irq(&xas);
+> +	entry =3D xas_load(&xas);
+> +	if (xa_is_value(entry)) {
+> +		softleaf =3D radix_to_swp_entry(entry);
+> +		*order =3D xas_get_order(&xas);
+> +	}
+> +	xas_unlock_irq(&xas);
+> +
+> +	return softleaf;
+> +}
+> +
+> +/**
+> + * shmem_swap_entry() - Look up the softleaf entry backing a page of a
+> + * swapped out shmem mapping.
+> + * @mapping: The shmem mapping.
+> + * @index: The page offset within @mapping.
+> + *
+> + * Large swapped-out folios comprise single entries in the mapping spann=
+ing the
+> + * folio's range, so account for this by offsetting into the entry as ne=
+cessary.
+> + *
+> + * Return: The swap entry of the page at @index, a swapin-error marker i=
+f one is
+> + * present there, or an empty entry if it is not swapped out.
+> + */
+> +softleaf_t shmem_swap_entry(struct address_space *mapping, pgoff_t index)
+
+[Severity: Low]
+Should the kernel-doc for shmem_swap_entry() document its locking and
+IRQ-enabled context requirements?
+
+Unlike shmem_partial_swap_usage() declared next to it, shmem_swap_entry()
+takes mapping->i_pages.xa_lock with xas_lock_irq() and unconditionally
+re-enables interrupts on unlock.  Calling it with IRQs disabled corrupts
+IRQ state, and calling it under i_pages.xa_lock self-deadlocks.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-fix-mincor=
+e-large-shmem-swap-v2-1-c962f32550d3@kernel.org?part=3D1
 
