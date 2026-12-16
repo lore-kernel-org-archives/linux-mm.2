@@ -1,85 +1,130 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B64C2606A31D
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 06:06:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 33A62606A321
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 06:11:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=gw-cds.org header.i=@gw-cds.org header.a=rsa-sha256 header.s=default header.b=A7bF4r/8
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=avywCuTF
 Received: by kanga.kvack.org (Postfix)
-	id CA3D86B05B1; Wed, 16 Dec 2026 01:06:44 -0500 (EST)
+	id 18B6E6B00EF; Wed, 16 Dec 2026 01:11:41 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id C53F56B05B2; Wed, 16 Dec 2026 01:06:44 -0500 (EST)
+	id 13D3C6B05B9; Wed, 16 Dec 2026 01:11:41 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id B69E26B05C0; Wed, 16 Dec 2026 01:06:44 -0500 (EST)
+	id 02B016B05BA; Wed, 16 Dec 2026 01:11:40 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 953386B05B1
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 01:06:44 -0500 (EST)
-Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 8AA1416029D
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 06:06:43 +0000 (UTC)
-X-FDA: 85548812286.08.311ACD0
-Received: from mail2.gw-cds.org (mail2.gw-cds.org [13.140.137.101])
-	by imf25.hostedemail.com (Postfix) with ESMTP id 0232BA000E
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 06:06:41 +0000 (UTC)
-Authentication-Results: imf25.hostedemail.com;
-	dkim=pass header.d=gw-cds.org header.s=default header.b="A7bF4r/8";
-	spf=pass (imf25.hostedemail.com: domain of purchase@gw-cds.org designates 13.140.137.101 as permitted sender) smtp.mailfrom=purchase@gw-cds.org;
-	dmarc=pass (policy=none) header.from=gw-cds.org
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 912D56B00EF
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 01:11:40 -0500 (EST)
+Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 2632240398
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 06:11:40 +0000 (UTC)
+X-FDA: 85548824760.26.C7252E0
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	by imf31.hostedemail.com (Postfix) with ESMTP id 4809B20009
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 06:11:38 +0000 (UTC)
+Authentication-Results: imf31.hostedemail.com;
+	dkim=pass header.d=chromium.org header.s=google header.b=avywCuTF;
+	spf=pass (imf31.hostedemail.com: domain of senozhatsky@chromium.org designates 74.125.82.181 as permitted sender) smtp.mailfrom=senozhatsky@chromium.org;
+	dmarc=pass (policy=none) header.from=chromium.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797401202;
-	b=xPFo8tCCI/pvU6bZrXzFLXK/0l82tiCkrx+S1Y03RHIYUyhRrgLel0XC2LbzxFweRGmwjn
-	ZvKVPYzsuqsPDmJOeDTEi5/DDkE2qTsULSsG/tpnWN8vNRdYyTzbeuqB07GAhXRCgubQy7
-	lVHcwhoo9G56mA+0DqOiK3y409fFWGk=
+	t=1797401498;
+	b=3oOCOIQ2FUah1NGqYvToN9jEtPsAH65LBpXCLOrJ1IFxAIQSWzZBxWcx/5rHRNkEMFfN2i
+	jagQ84kwaPnScy38rKsfJVy72w647pKLbt+tb4zfjG3dZvQz0dJpIwTgzWTeXTiFLKGbM+
+	LTAOrRklm7UXlaJHw5Qfqcp/U3+d7n4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797401202;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=xVB9Be2bI9dX9W/svsBO7NA/sVRyI7Vr5euVLfbsC2A=;
-	b=fD3PKaXkpCuLyIYpiyvRVpV8vXB3jqRB24PcwN2nbrVb7fdEXe1somxxzoLlFF72cURP5g
-	KE1mYMR+WNvAYnEGPymNYDzbeXwWOOaqX/+SCzwjhlglp2uuyopT5NUVwnylAd/a9Q7GZV
-	5tEcqeugXMEHMkyJXqtrSH/9/SGnMbw=
+	s=arc-20220608; t=1797401498;
+	h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=nORAx3ppkszsEQVwrW4lb68A8N7O5rD8XX3cKZca+tI=;
+	b=3+l6Nm/GobeSDPyNVwlTLySG/TarIIWpfoBZcGtOzA0LreE8YPOHfLa15cFRZ3QtfZcgWB
+	CYyIbKQGRcpvWdfC8DDKSgWTwdve3AUOQVuXg8gTevoXpv8I6NVzuIeWCa0z2UXXtzs2xw
+	c1vo3pEA7fjB9fGdtuXV7OEsG+GBf98=
 ARC-Authentication-Results: i=1;
-	imf25.hostedemail.com;
-	dkim=pass header.d=gw-cds.org header.s=default header.b="A7bF4r/8";
-	spf=pass (imf25.hostedemail.com: domain of purchase@gw-cds.org designates 13.140.137.101 as permitted sender) smtp.mailfrom=purchase@gw-cds.org;
-	dmarc=pass (policy=none) header.from=gw-cds.org
-X-KumoRef: eyJfQF8iOiJcXF8vIiwicmVjaXBpZW50IjoibGludXgtbW1Aa3ZhY2sub3JnIn0=
-DKIM-Signature: v=1; a=rsa-sha256; d=gw-cds.org; s=default; c=relaxed/relaxed;
-	bh=xVB9Be2bI9dX9W/svsBO7NA/sVRyI7Vr5euVLfbsC2A=;
-	h=from:to:subject:date:mime-version:content-type:sender; t=1797392803;
-	b=A7bF4r/8pcRUO64tOyssvSzK3nUVsuutHcj9v/D0SyPqMdrlwvQrwoUq9g2/LDCLbySD9Ward
-	TOH/1bHAz+qqUxwTEXArq5wDavGFrcaXM5744ErjCaYdve2wl6QjlrxWwJtCknGakyT69vV+e00
-	+m2yuXNc4tXapz1dOZwEq2R9YKtx/rmOE2Em+OGR+/du/yqvVLaMQx+krqEsRWBa9U0MrOo0QM5
-	ImlsezIhvvqfJtN4cgsqqt/TifKC0suxH7zHtRBviBvR20iWLEBC6s/k1dweIA8+h+RZTlBEqzQ
-	A5H7udHcrOUxLadlBlERcVLwLZL7FwMJo8NaVu/5sAHA==;
-Received: from [155.2.192.113] (155.2.192.113)
-  by mail.gw-cds.org (KumoMTA 109.199.110.37) 
-  with ESMTP id 4e73731ff90311f1953f005056698524 for <linux-mm@kvack.org>;
-  Wed, 16 Dec 2026 03:46:42 +0000
-Reply-To: sharon.olivia@nicglobenterprises.com
-From: "Sharon Olivia - NIC GLOBAL ENTERPRISES" <purchase@gw-cds.org>
-To: linux-mm@kvack.org
-Subject: Manufacturing partnership & sourcing inquiry
-Date: 16 Dec 2026 03:46:41 +0000
-Message-ID: <20261216034633.98764A03FA1ADCAA@gw-cds.org>
+	imf31.hostedemail.com;
+	dkim=pass header.d=chromium.org header.s=google header.b=avywCuTF;
+	spf=pass (imf31.hostedemail.com: domain of senozhatsky@chromium.org designates 74.125.82.181 as permitted sender) smtp.mailfrom=senozhatsky@chromium.org;
+	dmarc=pass (policy=none) header.from=chromium.org
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38a3a7cb097so2962342eec.0
+        for <linux-mm@kvack.org>; Tue, 15 Dec 2026 22:11:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chromium.org; s=google; t=1797401497; x=1798006297; darn=kvack.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=nORAx3ppkszsEQVwrW4lb68A8N7O5rD8XX3cKZca+tI=;
+        b=avywCuTF7URrjd8ZFqLq8Zkw1BKM/Bx+8nskE2yuJQS9dLNwhxq75O6CCX0fwnh61O
+         7s/lY6OwvXRkwfZvtq8edIqOdHTPZ0ikEcqKpcTNDDB7FRDNQtS8kycte4Ij+3Dca0gs
+         CIeZhIo37BlfcG+IX62iJwjJ4x/kxiiME+rTY=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797401497; x=1798006297;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=nORAx3ppkszsEQVwrW4lb68A8N7O5rD8XX3cKZca+tI=;
+        b=WIDMbi9bNoI2L0bmlSX7BMn4dOUR5qaOQDuLC8ZQymx58wS6hrtCswe41r1bgZJ7OG
+         Y4fOaBEHEp2+xGt7ols9dNum8A7+/T03Xcf1GWGpHUVPS06SY6lcauCOvupumJPbAZ7w
+         KwOijE4lrpu8TqlHPyjr5SGY7XIQEUIzpCIboGrAInAAeg/Wva/+b8iptdDVWw9M6o+v
+         QU9qOVLgZh4G1D4tr7bLM1c1VmQQEJNKlgltmHSmO9PS7BPsBW6acwOTH7wQvCryn5dQ
+         z+yIkrciSr0H5kWATHANlzdzDpHkQ50m9dfb04OHJhu82NdazKoPdEvkWkdz62Gkhstm
+         x64A==
+X-Forwarded-Encrypted: i=1; AL+hErEp2vbhksYKOF8oRJtNi4m/OZLJYzD8NPX854nIbggkKNg3mMZMizTsxKrTB5nwgF8GEXrvn6rauA==@kvack.org
+X-Gm-Message-State: AB4q+uGV7XrnmI1v5QoSJtXQ6j13kSr9dIGVZAmSIqqlLGersUXv8otU
+	0LeUuLOmLaFW6FTpI+7gGxDjxTSp6rL/zW84V4hXmG12Sb5Ill2q1comWLw/zhjMLw==
+X-Gm-Gg: AZFdTZdlcD5o42C5jKmXxuQ4qFfA5M7c7AYP6THSGT0qu+YLrjx83NeEDqeukXd/p3w
+	nzGnOUZiXm5efIA9ZxJ3lPIQZThafh2qkRQluo53/eAhsb0t/Q3bJ1KRWJBxZ81pTn8RPwQ/OiX
+	SPxRzOX6rk32ZvyBGvX6mLIO+Jm+GqoJlYvAkPcNZXhS5PTiOhafZOqNRNVL6ojYC3QQiri+P3r
+	2Zt1vzs2hJCUq2dd+zZ+dsNN3YlkI94zPxm0ZdeJWWLbeeTkOrKRrpkj2MTkgpAYyEjrfVQzFlC
+	LbFmgrw94V/uYgap8TKNi3Vcv6vN5J1b6fIFc8Be+RVUGtEzvIY/huyhKbU/Z4PKR2PNsIomgnL
+	4MROHgxt8DfR2/yXQIH3rCNoH1b8NZd9ej7/gNAPcArMtytjlYwOTSwmgJ7/cdV+49esfm3VyVN
+	eGIKqrHQRb/qqtSf5RQYG9agbD0ZTL28VhxvTgORuqG5JrV70FO5iwcfGS7MXz6i0Z0PFFZqBCi
+	Wr19NvGmhIzZCfhiwoxmTzwhHq9kDRSX4/MENNjthdQoj8f3GiBqddVpN+BYBD9wyBir/YDwNbG
+	TI2ywwL4t/Lz2X/qHwQvINbN0Vskoy8LOm4urNCZ6D2YdNU/1uirh5e1WE2Cd1clTvRlFxbwI6H
+	1IeEOR3o/dvA7SA==
+X-Received: by 2002:a05:693c:2205:10b0:38a:5954:46c0 with SMTP id 5a478bee46e88-38a59544e81mr742683eec.8.1797401497039;
+        Tue, 15 Dec 2026 22:11:37 -0800 (PST)
+Received: from google.com ([2a00:79e0:2031:6:ae99:68d9:847:1034])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a58a6dfcesm2188748eec.18.2026.12.15.22.11.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 22:11:36 -0800 (PST)
+Date: Wed, 16 Dec 2026 15:11:29 +0900
+From: Sergey Senozhatsky <senozhatsky@chromium.org>
+To: Nanzhe Zhao <nzzhao.sigma@gmail.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+	Nanzhe Zhao <zhaonanzhe@xiaomi.com>, linux-mm@kvack.org, linux-block@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Jens Axboe <axboe@kernel.dk>, 
+	Sergey Senozhatsky <senozhatsky@chromium.org>, Minchan Kim <minchan@kernel.org>, 
+	Kairui Song <kasong@tencent.com>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Nhat Pham <nphamcs@gmail.com>, Usama Arif <usama.arif@linux.dev>, 
+	Yosry Ahmed <yosry@kernel.org>, Chengming Zhou <chengming.zhou@linux.dev>, 
+	Chris Li <chrisl@kernel.org>, David Hildenbrand <david@kernel.org>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Suren Baghdasaryan <surenb@google.com>, 
+	Ryan Roberts <ryan.roberts@arm.com>, Kanchana P Sridhar <kanchana.p.sridhar@intel.com>, 
+	Wajdi K Feghali <wajdi.k.feghali@intel.com>, Bala Seshasayee <bala.seshasayee@linux.intel.com>, 
+	Nick Terrell <terrelln@fb.com>, Barry Song <baohua@kernel.org>, 
+	Tangquan Zheng <zhengtangquan@oppo.com>, Bo Zhang <zhangbo56@xiaomi.com>
+Subject: Re: [RFC PATCH v6 0/4] zram/zsmalloc: multi-page compression for
+ large folios
+Message-ID: <ayIrAX0SYhv0Uz0A@google.com>
+References: <20261212110548.2540976-1-nzzhao.sigma@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain;
-	charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
-X-Stat-Signature: pxh3a1g7eocjn9xi7iw7feuztstsbdm4
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261212110548.2540976-1-nzzhao.sigma@gmail.com>
 X-Rspam-User:
-X-Rspamd-Queue-Id: 0232BA000E
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-0.8 required=3.0 tests=BAYES_20,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1797401201-841781
-X-HE-Meta: U2FsdGVkX18UTXmSonebtMtcL87m6UHINvI6FvfJggEXfm9Xj79FXg2i8Ii2qhfS9c/veLXMZLTABDdoS7jrg1gUkov0j/UQeue4iD+hMIx8m949aKo9rwXGu6qnHwtP4Q+u00a393KUs83cX4xLut/Df5WgifWLCy45/bzQWx5u18U9Ec42Bx1t9BukquiOjeQlXMM6+OtEOO8FhvvSWokUArOzSMkUdH+bWR41iH85ldR6v5rIwWUPWwC9acWN4eylTrDZCuT4JnYHb9isue4HDedTPzaQwdLvdW3gZIqjx2mXWkU3g2jz3QJW+3x/b5jZo2r4YXPw0xMX6pFCYWJy7pd8Ef7MfdzbNNhCZvErsamAJlGoxOCVVXM5DhBR1CC7Qz4wGCN4/QBj6BpYRRYNr3uKxhtiCkWETiT87gkwa3hh9bjxPNjo9ZzgUQI8rw0pEHrLtT7cSG9WW/HhMhXEqBmUhu+X56ejrWE0o9od28B83yFznA2s5agG9v8obWvpSkO3MivGaZcoDoOj3gvE09sZhoMQBoCqm9DvJtJisvkLutNZE5Mqbgb0WpPtVBZiI2xIz0kFVVUVGNJBZq7iVtf2D3KP0OpzKq6Hw2zxnjezsGwzCBorSbASKlNeYg0Vlh+Lm9pXGY3wdB+rjukdznYjRpcCtJVFbgBOHaBsWQVna8otcezjj0p3e+9kf8AnWSHFXMPTmEbtStSMB68XWwBTRbkM+wnumPLaJSxAJTfJGze2rDQxlVgLtdtJkB4pmQwBE7REDc+nELX5YiyOb0mdM/XjYFNwa1fo86TRHdjF4zJC2fhn1w3F/z3KbtHNyrZg5Vk+cGFTcbbLFxSMZMln9hnM58hIRMF6+cRr9LVU/wnQLPisIqpj/YgDf/dMQYN1I5HDjtheaynnDYPc9aJB8Fu0oJjUaoHKODKeRFHngXdDDx4xLVqRRLVPxyZLfyavs7pWDv7/QYD
- NKoAMtaj
- m4QP+liHpChcN44TZzXsNsipGAw9Stah/uAJVI+dsvtbnUiizo3pmcTXZkfk/Zm23nEpppfiWAmJ+fxOmKJUr819hEJY3Ve7ujNlWFkPG9ijyS9vIUaJMrJ1HPCAPLBnGvlDzIaBO5exv0H7Ek5OKzoy4AhlictbaxIyUqdO1SBMgA81sK+qYd802FgiCjAv1EaMRTwFbCR7r3JhsYcGATJrfZlsdAIt1atY5UkGdDs0F1dHPy3ECIJp+1p0HPf5ZemK5TzgSW31GMl20KptNQgWSNSsuvnTeZq6rONACJh5rxL9VBwtgV3jPbmKMSephYpCFGQ89kNAt+Uny9edsiCpNe7WzdwocpxIxOAO9K9VibPlQsDfDUtKgUECObixXMlPyUSEPwWj8tqJnvbgfZRMrH/HiBKSE7cGXFEBeM8EOAWrKKJf+Hdu5DRL3IBp7fcmQKjWxJoaYqXaK2cvF6nMOuwO805GdtiNlZ8i1RHjLj0U8rysiKKK4oBKQ1wAVCLhA2/ztZoFvf2M0gquQbxkKKKl/YXhb9Blpc6Fcn25KWlDwnX0MgrknoI2YB5KMpcqPycbuuS96oCKBs+s6LtIGIXTU9x4PLo3d9vAkxWx7QGgNty1khmWzwcF/6T+A3HeW
+X-Rspamd-Queue-Id: 4809B20009
+X-Rspamd-Server: rspam03
+X-Stat-Signature: 8u9uetathdz1c9h5rhsocfp9tw4gnowi
+X-Spam-Status: No, score=-4.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,FSL_HELO_FAKE,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-HE-Tag: 1797401498-868992
+X-HE-Meta: U2FsdGVkX18v3nY2Lf2USvVzx5f4yFw2ZleOdIkJx/EkVqM4sOiIeXcpHe5P0bz677TLF/3mgwvJNRJLVIb1Kf98LOq3kXo1Z22QDfxFiz0Ehkiu/TfCaVktCbqpBo4nw9LVyv2VWyHtqkVSwlIBZYRHJrRIean18nS95CUyiTZ5T3ACqZk9hAd6GKPfYIrBOR/sbz6G+4ovu7jicqEuBBQvK2DcFp/mAInGMxIRqitAtilmFiyI7BRmRJy4rjxdCGpv3pk9l6pjOWVlozSmkOJGSTejkKdt3aAQOPPi5oHmn0HZyvsdMPCHiTrxQRQpFqr0Tes39px2YedB7SZxoO4WO0BuUUl8yDjMccN7GLnXG3/fz18j8GbLf22/IpupOiwS+Rpk1vgKCtjkKjljyrUXY879tLP5ra/AMNVh9U1EpFG+AmVusG8zjuM0KPiQxHncexU0oZWqPrHnBiIbwm7D66ImU1vz0JGD6XoEbzV4ZMjj/BtGZogfgP4oPGqQxT0AH+N3mjlo64mvOQrKevgYCJQFIQ6Ix4vUvcHjbXrwPUBpxRDFmXVGdB8hFREROR+mcyg5eh10TaM1y8+IzLiBgTnWXNQC5gj8vcNH0DI4wccVotwKyI602Jpm3ZA9T8cdkDP2PS/yJ8Ryn++ecvGZEDpL2EQbvCXsQYfscIWOiq6uWmec+WVi+InJncEgZtl4oJCdhtN4aDcx7YCa9IokiOLInmJI2Z5KvyDsPZhHbWemxYaiOHmuE8AZCUM17Kff8wstikTTZ6ErZylLE4Y30q/5UTdARYyfqYbBnbTBqLEA3zhQUQNriV5NSFsQvMlDd88xoj5W4Mvgc9x8HMLHxtnycIszSyK4sT85n7cGqQbSUCGf8AfpxN5aSR58KXLfh32fti60xcWS7RdHzCoM2Awq8H5u6bCqfqYija7E+zxQxKX3HtJaeDPs3XmUkwW168v0cwRTHlmMV79
+ w43+kKmG
+ Pzlf3zhibkEDrbhZG+At/F8bKHp41oZqtoanWlySNudrBGB8JvCjA5h47Ymkw73TP5//v7RB2vUZs+q6v6v60BnPdblvjTdW1wsMquU9z5f/DNKs6+sCohHrmO/8BAhN55NU8yLCSbQNKPsa8KtdrqLQ/QrvEQNcLwp8F5G4wMT7bHNC5cEqQfI1DikTb8zCBuRwygxBuVfTgNYsR09E/DFqY4fh3Y3ZQ/yuSnpjXaR3VhCUW7jN6nVpC2TFQFB6wlquw4mbz7c2/2KdTk1J5jNUzI6DvNLfKSKasoUznNqWUXyt4hS1ReVR6hU0EkDv5/fGfg1KsEGTzwhN5+Bdn4SSSO3rUo5RmmAr8OEOYuNKrIOhaWaShnXkDFTwS++pFwYw1/LKW7ZOCfKQ12bKaJZkS/Gz7F4bI86qRxNpyO7HCTFOJbeuVn6ZDvAUkL6sbXVsHYUz1zA+vV6nY8munFxQVicYuyMOVUjDh0JoO+bUXCOIKNnJwd9E7bHBmXY3ffCvGopE1/bwDpUPkWdyaVI+veIMbHjie4fJ2LfdCUJpRQyWeNJkH7UR9tuHchInO47GS/PTllxAmB0cVgZWUu7BcOE2hQTezCuMYmQD8vBedJzX9yIp1Mo9zQL0OTmvGJ7hVAJ9juRVfQm0zrdZXhFzgkg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -88,24 +133,16 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello,
+On (26/12/12 19:05), Nanzhe Zhao wrote:
+> The first issue is internal fragmentation in zsmalloc. Multi-page
+> compression increases the class gap between adjacent size classes,
+> and unused memory in partially filled zspages grows by ~1.8 to 2.4 MiB
+> across our tested apps. However, because the object count drops by
+> ~74%, combined with better compression ratios, total memory
+> consumption actually decreases. For a synthetic extreme case
+> constructed to maximize class padding, memory overhead can increase
+> by up to 5.0% under the default chain size.
 
-We are interested in establishing direct communication with your=20
-manufacturing facility to explore potential sourcing=20
-opportunities. 
-
-Kindly provide your company profile, product range, manufacturing=20
-capabilities, production capacity, and commercial terms. 
-
-We would appreciate the opportunity to evaluate your suitability=20
-as a potential manufacturing partner.
-
-Best regards,
-
-Sharon Olivia
-(Purchase and Sales Manager)
-NIC GLOBAL ENTERPRISES
-OPP. AL MEERA, SANA SIGNAL, AL HITMI, DOHA, QATAR.
-P.O.BOX: 11697, Doha , Qatar.
-Email: sharon.olivia@nicglobenterprises.com
+Yeah, I honestly don't know.  Maybe zsmalloc is not the right allocator
+for this.
 
