@@ -1,101 +1,158 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9E2D9606A332
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 15:45:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7676D606A31D
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 15:47:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=seZQoS6D
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Qml7cexD
 Received: by kanga.kvack.org (Postfix)
-	id 316926B00EF; Wed, 16 Dec 2026 10:45:23 -0500 (EST)
+	id 786C66B05B6; Wed, 16 Dec 2026 10:47:04 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 2A62E6B05B1; Wed, 16 Dec 2026 10:45:23 -0500 (EST)
+	id 7373C6B05B7; Wed, 16 Dec 2026 10:47:04 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 140AF6B05B6; Wed, 16 Dec 2026 10:45:23 -0500 (EST)
+	id 5FF566B05B8; Wed, 16 Dec 2026 10:47:04 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id C1CAA6B00EF
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 10:45:22 -0500 (EST)
-Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 25D821C44A1
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 15:45:22 +0000 (UTC)
-X-FDA: 85550270484.28.22401D6
-Received: from mta0.migadu.com (out-168.mta0.migadu.com [91.218.175.168])
-	by imf06.hostedemail.com (Postfix) with ESMTP id EE023180009
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 15:45:19 +0000 (UTC)
-Authentication-Results: imf06.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=seZQoS6D;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf06.hostedemail.com: domain of shakeel.butt@linux.dev designates 91.218.175.168 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id B80816B05B6
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 10:47:03 -0500 (EST)
+Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id AAB7BA0ACA
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 15:47:02 +0000 (UTC)
+X-FDA: 85550274684.13.999B0EE
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	by imf04.hostedemail.com (Postfix) with ESMTP id 5219A40010
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 15:47:00 +0000 (UTC)
+Authentication-Results: imf04.hostedemail.com;
+	dkim=pass header.d=ibm.com header.s=pp1 header.b=Qml7cexD;
+	dmarc=pass (policy=none) header.from=ibm.com;
+	spf=pass (imf04.hostedemail.com: domain of nysal@linux.ibm.com designates 148.163.156.1 as permitted sender) smtp.mailfrom=nysal@linux.ibm.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797435920;
-	b=w73Pzga4b+idT1HTkCCZH4GxUwerTb1l0qBMinzLeFg/jubw0QGv8KLVG/jhQRpiMYFdUU
-	jaa0muz9uC785t+8HOs0RxaXcxsRMo2Xw9E1q9C8o1LzrVA2TbLwhBbUiLCw8CZoAyQpn/
-	wFNHAv+N2Uprrn1IQ36nLi5GiAHO30E=
+	t=1797436020;
+	b=XzoqW595dXgjbzRSzERYn6jGCRchDRJwC3wVk82ron5N4oOg7IF/JFBvniT/2847DH/ZZQ
+	7Pg/23HNc+clGtDpqMwX0CdPjNpL0hpJrfehOjP8C9U1wBfZkmr2SIdCsreIjdnvOnY1iJ
+	Id7KOz/T8c07hxK132lUEnRHLli/yvQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797435920;
+	s=arc-20220608; t=1797436020;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=SItCmK1Upn2ycupb4Er50oay68ZOdZgcOZgqM3M002w=;
-	b=OcYG8WkE/9+3NriVIL97T41hBFwrsXovg9PUBI8rDJZtQnkayJ1kmVTK0ZCdztllqk7qPe
-	8LKKR36OQmLlfFDF+tF0EuJo6MB/8c+FF4fFaIWkGZ/iocqxNHQ/ZHwRCPP+M5fb3tBEeN
-	3kVdM46lFlK8eQwSHsNqE26qbmic85c=
+	 content-type:content-type:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=tZw7ARyP+llD61HF+H4cgNBu8oNHHgKFyyKmTIIxLyE=;
+	b=pCPxDUDd23cw2PKktGTxGCpCdZNydUAo5MTQ0xg+0rzk0Ix/lvVOHuAKjCVROX/XjDI5m0
+	gUP9eJMVtea+wj2NxNgJr1u1ZxMeatNMyB6Dh6Xcf19PzErCeW/EfjguwS08MwPmvhjxoy
+	0nBq4uUqdQpcaFoyeynS8XHiNXA+zic=
 ARC-Authentication-Results: i=1;
-	imf06.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=seZQoS6D;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf06.hostedemail.com: domain of shakeel.butt@linux.dev designates 91.218.175.168 as permitted sender) smtp.mailfrom=shakeel.butt@linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=o9PDmhYXyIG369wbWVFAcBfWFCkv98TXLGcWXOWE19k=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797435918; v=1; x=1798040718;
- b=seZQoS6DN7/EryyVg926AVwSsNKxN/Nxsu/98whABkqpOIwtfx+lmPveybxzvx3W1PXLyEUK
- dSR0gf/yJpE3eRDjjIqt1OPM7JDDSJaGxoGlJ5AHXHPsW3EG46NO2qJz6X0/3YcTHicaBDfNOk+
- 41M9Ri4iJrOftI1D0XUcnZWk=
-X-Envelope-To: linux-mm@kvack.org
-Received: by smtp.migadu.com with ESMTPS id 89de66201e1d6301;
-	Wed, 16 Dec 2026 15:45:16 +0000
-X-Mizu-Trace-ID: 89de66201e1d6301
-X-Migadu-Flow: FLOW_OUT
-From: Shakeel Butt <shakeel.butt@linux.dev>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	David Hildenbrand <david@kernel.org>
-Cc: Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Hocko <mhocko@kernel.org>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Muchun Song <muchun.song@linux.dev>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Kairui Song <kasong@tencent.com>,
-	Nhat Pham <nphamcs@gmail.com>,
-	cgroups@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-rt-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Meta kernel team <kernel-team@meta.com>,
-	syzbot+8c0d16449ca24f4c9d82@syzkaller.appspotmail.com,
-	Yosry Ahmed <yosry@kernel.org>,
-	Masaharu Noguchi <nogunix@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] mm: don't disable IRQs for swap cache removal in __remove_mapping()
-Date: Wed, 16 Dec 2026 07:44:55 -0800
-Message-ID: <20261216154455.2928575-1-shakeel.butt@linux.dev>
-X-Mailer: git-send-email 2.53.1
+	imf04.hostedemail.com;
+	dkim=pass header.d=ibm.com header.s=pp1 header.b=Qml7cexD;
+	dmarc=pass (policy=none) header.from=ibm.com;
+	spf=pass (imf04.hostedemail.com: domain of nysal@linux.ibm.com designates 148.163.156.1 as permitted sender) smtp.mailfrom=nysal@linux.ibm.com
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGC0R8r1949968;
+	Wed, 16 Dec 2026 15:46:40 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pp1; bh=tZw7ARyP+llD61HF+H4cgNBu8oNHHg
+	KFyyKmTIIxLyE=; b=Qml7cexDLVACvhaTTzjsUMIMg8x24FjKd0HvTitpTfUHxl
+	ndEqeV/DrvDrVBqjjd9QyQY6ThcqNIa3v7TW9LvYxDhS7HZf4UzI9kpbudAXttD7
+	UxgGq8vUjZwPVo2QNzcF7kZO0ee1LxRQCG32/iTVOiYH9PqbUwWgj8a3oG5GOtsq
+	+N+9Mu8xDEclcPnANtnNJ+h6ECDeaeiR69L9QI3nE8u/gUXGwTbPBK2kPIiWsKaO
+	d3XBpx/cOxDCWGtJTMDkW4fJDccV5B8Pp16sCHUZQVa1Oty2lgO7lYqMHoSUqEXX
+	PAGzyhloKEXUzq/UYfNeMaxho0H2x072V7p1xkdg==
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyempjfd-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 16 Dec 2026 15:46:39 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGBo10s4033247;
+	Wed, 16 Dec 2026 15:46:38 GMT
+Received: from smtprelay02.wdc07v.mail.ibm.com ([172.16.1.69])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jk725wa1p-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 16 Dec 2026 15:46:38 +0000 (GMT)
+Received: from smtpav02.wdc07v.mail.ibm.com (smtpav02.wdc07v.mail.ibm.com [10.39.53.229])
+	by smtprelay02.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BGFkaIJ28115648
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 16 Dec 2026 15:46:36 GMT
+Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id C119F5805B;
+	Wed, 16 Dec 2026 15:46:36 +0000 (GMT)
+Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 191EF5805C;
+	Wed, 16 Dec 2026 15:46:36 +0000 (GMT)
+Received: from localhost (unknown [9.43.44.66])
+	by smtpav02.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Wed, 16 Dec 2026 15:46:35 +0000 (GMT)
+Date: Wed, 16 Dec 2026 21:16:34 +0530
+From: "Nysal Jan K.A." <nysal@linux.ibm.com>
+To: David Laight <david.laight.linux@gmail.com>
+Cc: linuxppc-dev@lists.ozlabs.org,
+        Jeevitha Palanisamy <jeevitha@linux.ibm.com>,
+        Samir Mulani <samir@linux.ibm.com>, linux-mm@kvack.org,
+        Madhavan Srinivasan <maddy@linux.ibm.com>,
+        Michael Ellerman <mpe@ellerman.id.au>,
+        Nicholas Piggin <npiggin@gmail.com>,
+        "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+        "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+        Shrikanth Hegde <sshegde@linux.ibm.com>,
+        Nathan Chancellor <nathan@kernel.org>,
+        Nick Desaulniers <ndesaulniers@google.com>,
+        Bill Wendling <morbo@google.com>,
+        Justin Stitt <justinstitt@google.com>,
+        Andrew Morton <akpm@linux-foundation.org>,
+        "David Hildenbrand (Arm)" <david@kernel.org>, Zi Yan <ziy@nvidia.com>,
+        "Kiryl Shutsemau (Meta)" <kas@kernel.org>,
+        Kevin Brodsky <kevin.brodsky@arm.com>,
+        Usama Arif <usama.arif@linux.dev>, linux-kernel@vger.kernel.org,
+        llvm@lists.linux.dev
+Subject: Re: [PATCH v2 1/3] powerpc: Add support for 128-bit cmpxchg
+Message-ID: <ayKmgwz0PDn4Bebs@li-398ad3cc-28e7-11b2-a85c-e030a5b10d54.ibm.com>
+References: <20261210134202.1595683-1-nysal@linux.ibm.com>
+ <20261210134202.1595683-2-nysal@linux.ibm.com>
+ <20261210160557.3ffb5001@pumpkin>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam04
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210160557.3ffb5001@pumpkin>
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA2MSBTYWx0ZWRfX/DYxoeS5tXbn
+ v/CCtgAexsNY6HtU8oeGVgSO1KzGOd8IHBcDDTL/Yk5ktQ6+xfGQWHhTp1Gjhplk8r1T0gJ4Cgt
+ NJnlSlAp2JAk1T+O4KcZrII0UZp8cb4=
+X-Proofpoint-GUID: R6-pQ7abBNLlbPRHuntiMsc68JreoI-M
+X-Authority-Analysis: v=2.4 cv=Z4N5j3RA c=1 sm=1 tr=0 ts=6b22b25f cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VnNF1IyMAAAA:8
+ a=l4t0AKNf7Uc3A7qyqhYA:9 a=CjuIK1q_8ugA:10
+X-Proofpoint-ORIG-GUID: NNjYaTsqHSMMPhFgkFa6OG1em0PBzGuP
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA2MSBTYWx0ZWRfX/HOK/StcMhhZ
+ iliQlOw15B1UgC3EyM+f/lpNxGDe+aeLZYVIuyKSiYkQKh4k/AVIDJGBSDmQb1NCVr40Dy50w5/
+ vPdubATrpJZ5oanEM/d3TftBWcrrBVO1YjORwjd4OOX/FHwrGQhyDrGM0//uZ48V0CjXlT4Kj5a
+ rUAjUqBS3LM64s3CO6C3yyKfgd/AZI8sSL4fnBj108mdQFSW1E0FxQ+fKBl7ff/K3mOWg36TwQO
+ Fnuj0xGVM9cB12DOuXHw89iZtb5t64zjJGfNOOP1JCU9HjEjn2eLkz2o4gepUoh/c3ZiMLmq9aA
+ frSkw/0q+MimlBxIrl7V582bGRg78wXqoXwVCa8mzvMBYzQ2p6mayVZC5GiK2pNo8pkv1nKJVAT
+ 3hfVHd3qpQgLyassuMo7nJs8xy5oVUnUaup7SgGJ8P85iC7wbAhx663htV3Gn1XdwlAwFEvYeQy
+ M/Ad+Ytxd6Z8IzZ2PMA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_03,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 clxscore=1015 malwarescore=0 phishscore=0 adultscore=0
+ suspectscore=0 impostorscore=0 priorityscore=1501 spamscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160061
+X-Rspamd-Queue-Id: 5219A40010
+X-Stat-Signature: szwp4cg3fjktbjey54acejkos4hfn8ey
 X-Rspam-User:
-X-Rspamd-Queue-Id: EE023180009
-X-Stat-Signature: fxobzwnu7c78xz1jfrwceuawtahgcw3d
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797435919-552133
-X-HE-Meta: U2FsdGVkX18Qy1wKB7U3cRAJUXkf+pM7MAUWIESrE6Ifsq+s2C1p2lnLgp35N2bq/aLC6dsgYGaXLIcqCjLhrgzlk9d9Z6vYiNeKqVJXE7BQXSRJqFml/OUlpeuXBXfT/ia4htyxuyRABAC3xnQji6mNWo/wmJk8M2Mmeim0Fk2iSScFHRiLjhlsxYEyo1A+E/gzuEH0giV1h5NToUEWyaTcI2PSXEDlhStgVbfHO/TMZkcxIyCnPjdW3r/Ax1p/hHAMMKetv2XAw3wvn6QnN7RFS3rVFWxmL2fLvDW5rPwdcTCFlLRwYQMWLLEKbOs0QE0OnFTExxyIzGEQkSILWS12JaiPSTkfyStvLaoXN2OlNkD9W442H1hkS6uSZM+wxmdjey3S7F0KNGaw2HXFwRtP1IzT6LLNIyGjRV3XIiVjXfiX0JNbBxdmACAqtNx2S14bqFip0ky41Mb0DrXGZktkFYzZIq4lox3XL75zMKjX8ddkAyZHrBgak7OPvinbxecCa+NpDTqe4V1ECaME4/VAyMP9bfMugtVHOmMSuessvVPOnBIIqb+0E66S1KFENVbgXeXYktKCwBFZVDMMEK+TuAnQnLLHV6cBsrT0m/oj9fqgzI5vaG/4NO5CplCppGu2jHcJRtqwtIwRzCeZFG7wTY9ksfVNKl5zcqSr1YZSzF3EHDg3XYnlLVpMSZd8I9SGIIc5pECI8zI7/jPqomV2o2K+YgKYQehF2g1PnHOCpndCyOgsUsSTPkAVVjQzwTNTqTC+aKHy/+2LfKu7EkjwV1LqCvkmXDRlOyU5hnCd9LWYB+F1CFf39G+GJ4kNwcHjUwtDGCzSi2fzStM/51kv2TEddBOtjgt0YoDu+3tMOcH5uThhZnjESasKKvxOIuCNavO1LHqIPqRjNMxpw9eCp+RZEWvhgLij2c5h+O338wq51wZ+IQyklZRaJ8+HXjbWRPQzYklQcNcZgE8
- g+D7F5xD
- snla2Ukxy4gPPpgm1mY32Pz9rHWdDVRhpwC41RY7u5Sfup8bEAeVyYAQXJSBcmOkyRzotwtgC1veerl9bEYkEULJGl7luShHeUI+twvaTT3Ul6AAetMOx5RtchkhYjlMBgDfeRJY86qXQvnJu2vKGHrVoSoarHbNfr6fO6qV/Jp9wJfwJV3Ib/Xo0zQTLniySLa/aJxt0jq1MpoYYxpl/nJ3hDdcicfI5lPfxoulox81ifWHilbmgFzFC+U+3oJtjzjmtc+4bzR8RG5+Ib5QWXf84ydqEbGQCshAMsPnHsipVh+V7qlCPk36wPzLteufatQqlSaLoM9aY/zM7S5bnLc9HLJQBT3TwYKnK3u14AfxdVMssBZ+zybXKnQnftpLZTrOY9ocmdGM2xz0gDqrBz9s8Ka0Ovtd4g4GOhE8o7kadFdR0zmiMJkg9n0HIniVkjFlU0m+5qtRO0a2wj7FSEVYGpgn3eSc91CwCIXtyoqS6p/cTnQW9L8eKiClfO9xzI51gy1DxFnsobqLfQ6/DWfnkjj2TEe0vrLAIYz6EeaaNpEBQXuH0WXVqK4c/71cRMA2xA49LQGWahVzDoPTma+8yHtp1RChTdek1+sLuv7/fRH9PQyMy99IncIMuZ3R6bCzkaz1q39tIvMSON2o21subM4jQ7+ARqJWamiL3cacqX9/QzvdEX9b565yG9f/+fN4Zj71RRKu7H+E9tbdOuUSIrI7AVoM80+twSmSkjDgklQ6H2ugiU3Z7kl7eEm3RksWEsJ85+KFBxS8TFRXBMcWRFg==
+X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1797436020-283884
+X-HE-Meta: U2FsdGVkX1/CN+KiGXbA3rgbUhijER38ALmTBSaHWCOB3OFuHh0UbRYKS32kPFUuLPWukGtxHUMpo/ONzvrf4u/lRSSnItqT/zxLItucHMohvQCwk476z/1IVE/DT85AOJRizxc+vH1vTUWqBpijlQXHW5aB4Ovs+BdTVwA4n6Hsr8AfQzB/W32f3SiXm/AREeGBlOz4infu2Z/Mwtg9uzGUVtjja6C8O7OftiXYR1c68ZGmP90onyuQX4zV8SwuoZaIiwqmfWAyppJYaE6n+tO2amufkkygbXWQglQ0SlbOnlLezqy7B/INAZ2QWrHAs3hV3wVI67b29KK9dnPSc1OPflKVlpMPNbTbQTAck959hgLFEC4K3ztx1YZRYmVrU4nRf/7wRn4w+b7TmiUee8jjU/oD+9LtoOzg0ta4yqNV5sLMNwl/UcIUYEuw4nwgB5HlKQgL8IRPEx6UbeE4FK/aeyPdy0mkM8iLXjrTVoNFc9B817CFWqxs8i6w1pYal4fuIeeprJHqq07wolOmhrKU/zl8gr2S/QAaGZiQRf4Ntm/gytxa1KxUq7Vn15/ym5i08lww9XM6ttYKVIgz6t0MfzC/MvcAj8TbpeKDEN2TJi3MQmkF+bhzw8L1fvgHYFKki2DbzXwdwTgsX9vu5rDKoGucouw3o6q3Fj5lLz6AgokgOn0WRLb4SMfYCD+l22XzYCG+oe4IxHAEOO0E+Xky6Hk9dPKX8pUX0M2pd4uCMGVzVPYEh16w1Z13I3eDl1eM6GyGmL+CdDJcM8ulSepzCOrGI+QC+thV1ejaYmKfk5xbEETr6YYFkiS0gNwll9ndqk5GWkTHu5isMi0Z8wR9BePgLQ1IuglPVdY67fcYtf7jL7nCuvBooaoAc04UgX5htTdSMwtEaHbW91sDX6a9VVmwpwRbiLm7d3i/cheG130vlDB6twtWCWGb4o3MsIv8Iopwv24v84wHP5t
+ /OuaB7Bt
+ cblX/mq+fpewyycZBfrMYc/sbnk+hgrcbhiyRfnimdeufI1XxAy6F7f3pVaT3+M53zSXCXR4OPEdSAC/hCHEs61fXzrG0AtGmXo8EbsUaiAmYFU+qOFscB5mj6NxOv7btDs1ZqlT1OH+F3hd5n76OTpC1jctpJp7k72QeUmTPFrb1EkcDqjqRJHl0n1rBYeysOUbmiEbr9TXxRYbeOu24xWP9LmC2/18LyVQ7t0sqWc9d06BKxAqWyYj/G2y5doT1CcAItU6FZud6Cn9Eu0LseJK6yxa/tJ9pmAbIjaKmX5q6X3DwDQ30ZbtBJCyccMZCf9s55uVAFr6pZSoQ8FFAcJslM+oRJsupJEEhDRzXn7WTNU8Ph4ONfIDMLSWu8V9FK/z9APAcD77wb6HgNMGL8wX+dKPNswG5SCtxeXSeOibyqGf/xTNZ7882JqoUCtM4lwfB4Dg2TQgJBhY9ijlrMzkXXpCTesVpxXvk4JLhn8a8FMMqFaDNaU9vwqMrQFjczqsqT8fF5VrXUbpXnZFeEqAjZy++33UZe8noApocN2Wc34SEVCnIwDCzYp7FD1UkspJJPwk62Ane9XQhXm5txz1XaSuI263kM4doCzshGsVCtxDYCfvmtPd42ejVrATDKAcBz5uoZr5A7wBxvAxybJZa9EEq4aR+2f2YJBr/FBKoTiktUZxkb902mw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -104,175 +161,166 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-syzbot reported a lockdep warning in __zswap_pool_empty(). With IRQs
-disabled, __remove_mapping() can free swap entries through
-__swap_cache_do_del_folio() -> __swap_cluster_free_entries() ->
-zswap_invalidate(). When that drops the last reference to an old zswap
-pool, __zswap_pool_empty() calls xa_erase_bh(), and spin_unlock_bh()
-warns because IRQs are disabled.
+On Thu, Dec 10, 2026 at 04:05:57PM +0000, David Laight wrote:
+> On Thu, 10 Dec 2026 19:11:47 +0530
+> "Nysal Jan K.A." <nysal@linux.ibm.com> wrote:
+> 
+> > +	/*							\
+> > +	 * lqarx/stqcx. require a consecutive even/odd register \
+> > +	 * pair for the operand, where the most and least	\
+> > +	 * significant 64-bits are in the even and odd		\
+> > +	 * registers respectively (Big-endian register layout). \
+> > +	 * PTI mode attribute gets us a register pair that	\
+> > +	 * meets these conditions.
+> 
+> That isn't really right. Maybe:
+> 	 * lqarx/stqcx require an even/odd register pair with
+> 	 * the least significant 64 bits in the odd register
+> 	 * (on both BE and LE).
+> 	 * So the hardware does the swap for you.
+> 	 * Gcc's PTI mode allocates an even/odd pair but, on LE,
+> 	 * with the low 64bits in the odd register.
+> 	 * This is backwards (from the hardware point of view).
+> 	 * Resolve by defining a union (that only ever exists
+> 	 * as a pair of registers) that has the u64 fields swapped.
+> 
 
-__remove_mapping() takes the swap cluster lock with IRQs disabled when
-it removes a swap cache folio. The lock itself doesn't need this, as it
-is never taken from IRQ context. The only reason is __memcg1_swapout(),
-which requires its caller to disable IRQs.
+Will add this description with some minor changes.
 
-Only one part of __memcg1_swapout() needs IRQs disabled: the update of
-the cgroup v1 per-CPU event counters in memcg1_charge_statistics() and
-memcg1_check_events(). They use non-atomic __this_cpu_*() operations,
-and the uncharge path can update the same counters from IRQ context.
-The rest of the function is safe with IRQs enabled.
+> >    The field names in the below	\
+> > +	 * union refer to the register pair view, not memory	\
+> > +	 * order.						\
+> > +	 */							\
+> > +	union {							\
+> > +		u128 full __mode(PTI);				\
+> > +		struct {					\
+> > +			u64 high, low;				\
+> > +		};						\
+> > +	} tmp, ret;						\
+> > +								\
+> > +	__asm__ __volatile__ (					\
+> > +	entry_mb						\
+> > +"1:     lqarx   %[ret],0,%[ptr]\n"				\
+> > +"       xor     %L[tmp],%L[ret],%[old]\n"			\
+> > +"       xor     %[tmp],%[ret],%L[old]\n"			\
+> > +"       or.     %[tmp],%[tmp],%L[tmp]\n"			\
+> > +"       bne-    2f\n"						\
+> > +"       mr      %L[tmp],%[new]\n"				\
+> > +"       mr      %[tmp],%L[new]\n"				\
+> 
+> I think you'll get better code if the above are done in C.
+> (The compiler should be able to pick the correct registers earlier.)
+> So in the 'PTI' union definition add (say):
+> 	new_pti = {.high = new >> 64, .low = new }
+> 
 
-So disable IRQs around these updates inside __memcg1_swapout(), as
-memcg1_commit_charge() and memcg1_uncharge_batch() already do. This
-replaces preempt_disable_nested(), which was needed only on PREEMPT_RT
-where spin_lock_irq() does not disable IRQs, and
-VM_WARN_ON_IRQS_ENABLED(), which checked the caller.
+Wouldn't that perhaps result in the register swap for new_pti happening
+always? It might be better like you say if the compiler allocates the
+appropriate register pair earlier, thus making the swap unnecessary.
+I'll run a quick test to see if it works in practice.
 
-Then take the swap cluster lock in __remove_mapping() without disabling
-IRQs, and drop the IRQ requirement from the comments of
-__memcg1_swapout() and __swap_cache_del_folio(). Nothing else under the
-lock needs IRQs disabled. workingset_eviction() only does atomic
-updates, the swap cache stats use the IRQ-safe helpers, and
-swap_cache_del_folio() already calls __swap_cache_del_folio() with IRQs
-enabled. Reclaim now removes a swap cache folio with IRQs enabled,
-apart from the cgroup v1 event counter update.
+> Then 'tmp' doesn't need to be 'pti', not even adjacent registers.
+> Indeed reducing register pressure by using two cmp and two bne
+> instead of tmp may be overall faster.
+> I'm pretty sure you want the bne to be predicted not-taken.
+> 
 
-VM_WARN_ON_IRQS_ENABLED() has no users left. Remove it, together with
-CONFIG_DEBUG_VM_IRQSOFF, which only existed to enable it.
+Not sure which might be a better choice. As a test I tried using
+C11 atomic_compare_exchange_weak/strong() in a test program, both
+GCC and Clang seem to prefer the xor, xor, or. sequence.
 
-Fixes: 2732acda82c9 ("mm, swap: use swap cache as the swap in synchronize layer")
-Reported-by: syzbot+8c0d16449ca24f4c9d82@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=8c0d16449ca24f4c9d82
-Suggested-by: Yosry Ahmed <yosry@kernel.org>
-Tested-by: Masaharu Noguchi <nogunix@gmail.com>
-Cc: stable@vger.kernel.org
-Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
----
- include/linux/mmdebug.h |  6 ------
- lib/Kconfig.debug       |  3 ---
- mm/memcontrol-v1.c      | 13 ++++++-------
- mm/swap_state.c         |  3 +--
- mm/vmscan.c             |  6 +++---
- 5 files changed, 10 insertions(+), 21 deletions(-)
+> > +"       stqcx.  %[tmp],0,%[ptr]\n"				\
+> > +"       bne-    1b\n"						\
+> > +	exit_mb							\
+> > +"2:\n"								\
+> > +	: [ret] "=&r" (ret.full),                               \
+> > +	  [tmp] "=&r" (tmp.full), "+m" (*p)                     \
+> > +	: [ptr] "r" (p),					\
+> > +	  [old] "r" (old),					\
+> > +	  [new] "r" (new)					\
+> > +	: "cc", "memory");					\
+> > +								\
+> > +	union __u128_halves retval = {				\
+> > +		.low  = ret.low,				\
+> > +		.high = ret.high				\
+> > +	};							\
+> > +	return retval.full;					\
+> 
+> Just:
+> 	return (u128)ret.high << 64 | ret.low;
+> should work and may well generate better code.
+> (It is certainly smaller in the source file.)
+> I've had a feeling that 'hi << 64 | lo' can stay as two registers
+> rather than being converted to a 'register pair'.
+> In this case that might completely remove the register swap.
+> 
+> David
+>
 
-diff --git a/include/linux/mmdebug.h b/include/linux/mmdebug.h
-index ab60ffba08f5..dcfb20564bce 100644
---- a/include/linux/mmdebug.h
-+++ b/include/linux/mmdebug.h
-@@ -142,12 +142,6 @@ void vma_iter_dump_tree(const struct vma_iterator *vmi);
- #define VM_WARN(cond, format...) BUILD_BUG_ON_INVALID(cond)
- #endif /* CONFIG_DEBUG_VM */
- 
--#ifdef CONFIG_DEBUG_VM_IRQSOFF
--#define VM_WARN_ON_IRQS_ENABLED() WARN_ON_ONCE(!irqs_disabled())
--#else
--#define VM_WARN_ON_IRQS_ENABLED() do { } while (0)
--#endif
--
- #ifdef CONFIG_DEBUG_VIRTUAL
- #define VIRTUAL_BUG_ON(cond) BUG_ON(cond)
- #else
-diff --git a/lib/Kconfig.debug b/lib/Kconfig.debug
-index 2d22638ec13a..f63c89ee7d95 100644
---- a/lib/Kconfig.debug
-+++ b/lib/Kconfig.debug
-@@ -871,9 +871,6 @@ config DEBUG_VFS
- 
- 	  If unsure, say N.
- 
--config DEBUG_VM_IRQSOFF
--	def_bool DEBUG_VM && !PREEMPT_RT
--
- config DEBUG_VM
- 	bool "Debug VM"
- 	depends on DEBUG_KERNEL
-diff --git a/mm/memcontrol-v1.c b/mm/memcontrol-v1.c
-index b7f286888507..70d54c712a47 100644
---- a/mm/memcontrol-v1.c
-+++ b/mm/memcontrol-v1.c
-@@ -264,7 +264,7 @@ void memcg1_commit_charge(struct folio *folio, struct mem_cgroup *memcg)
-  * folio->swap.
-  *
-  * Context: folio must be isolated, unmapped, locked and is just about to
-- * be freed, and caller must disable IRQs and hold the swap cluster lock.
-+ * be freed, and caller must hold the swap cluster lock.
-  */
- void __memcg1_swapout(struct folio *folio, struct swap_cluster_info *ci)
- {
-@@ -272,6 +272,7 @@ void __memcg1_swapout(struct folio *folio, struct swap_cluster_info *ci)
- 	struct obj_cgroup *objcg;
- 	unsigned int nr_entries;
- 	unsigned short private_id;
-+	unsigned long flags;
- 
- 	VM_WARN_ON_ONCE_FOLIO(!folio_test_swapcache(folio), folio);
- 	VM_WARN_ON_ONCE_FOLIO(!folio_test_locked(folio), folio);
-@@ -314,15 +315,13 @@ void __memcg1_swapout(struct folio *folio, struct swap_cluster_info *ci)
- 	}
- 
- 	/*
--	 * The caller must hold the swap cluster lock with IRQ off. It is
--	 * important here to have the interrupts disabled because it is the
--	 * only synchronisation we have for updating the per-CPU variables.
-+	 * The uncharge path can update the per-CPU event counters from IRQ
-+	 * context, so disable IRQs while updating them here.
- 	 */
--	preempt_disable_nested();
--	VM_WARN_ON_IRQS_ENABLED();
-+	local_irq_save(flags);
- 	memcg1_charge_statistics(memcg, -folio_nr_pages(folio));
--	preempt_enable_nested();
- 	memcg1_check_events(memcg);
-+	local_irq_restore(flags);
- 
- 	rcu_read_unlock();
- 	obj_cgroup_put(objcg);
-diff --git a/mm/swap_state.c b/mm/swap_state.c
-index 886b58bea86b..3ab1a2e5d8b5 100644
---- a/mm/swap_state.c
-+++ b/mm/swap_state.c
-@@ -328,8 +328,7 @@ static void __swap_cache_do_del_folio(struct swap_cluster_info *ci,
-  *
-  * Context: Caller must ensure the folio is locked and in the swap cache
-  * using the index of @entry, and lock the cluster that holds the entries.
-- * If @swapout is set, the folio should be in reclaim path and IRQs
-- * should be disabled.
-+ * If @swapout is set, the folio should be in reclaim path.
-  */
- void __swap_cache_del_folio(struct swap_cluster_info *ci, struct folio *folio,
- 			    swp_entry_t entry, void *shadow, bool swapout)
-diff --git a/mm/vmscan.c b/mm/vmscan.c
-index ca2b39ccb1f3..a395d4c4f061 100644
---- a/mm/vmscan.c
-+++ b/mm/vmscan.c
-@@ -649,7 +649,7 @@ static int __remove_mapping(struct address_space *mapping, struct folio *folio,
- 	BUG_ON(mapping != folio_mapping(folio));
- 
- 	if (folio_test_swapcache(folio)) {
--		ci = swap_cluster_get_and_lock_irq(folio);
-+		ci = swap_cluster_get_and_lock(folio);
- 	} else {
- 		spin_lock(&mapping->host->i_lock);
- 		xa_lock_irq(&mapping->i_pages);
-@@ -695,7 +695,7 @@ static int __remove_mapping(struct address_space *mapping, struct folio *folio,
- 		if (reclaimed && !mapping_exiting(mapping))
- 			shadow = workingset_eviction(folio, target_memcg);
- 		__swap_cache_del_folio(ci, folio, swap, shadow, true);
--		swap_cluster_unlock_irq(ci);
-+		swap_cluster_unlock(ci);
- 	} else {
- 		void (*free_folio)(struct folio *);
- 
-@@ -733,7 +733,7 @@ static int __remove_mapping(struct address_space *mapping, struct folio *folio,
- 
- cannot_free:
- 	if (folio_test_swapcache(folio)) {
--		swap_cluster_unlock_irq(ci);
-+		swap_cluster_unlock(ci);
- 	} else {
- 		xa_unlock_irq(&mapping->i_pages);
- 		spin_unlock(&mapping->host->i_lock);
--- 
-2.53.1-Meta
+That does generate the same code. Thanks for the review.
 
+--Nysal
+
+
+> > +}
+> > +
+> > +__CMPXCHG128(, PPC_ATOMIC_ENTRY_BARRIER, PPC_ATOMIC_EXIT_BARRIER)
+> > +__CMPXCHG128(_local, ,)
+> > +
+> > +#undef __CMPXCHG128
+> > +
+> > +#define system_has_cmpxchg128() 1
+> > +
+> > +#define arch_cmpxchg128(ptr, o, n)				\
+> > +({								\
+> > +	BUILD_BUG_ON(sizeof(*(ptr)) != 16);			\
+> > +	__cmpxchg_u128((ptr), (o), (n));			\
+> > +})
+> > +
+> > +#define arch_cmpxchg128_local(ptr, o, n)			\
+> > +({								\
+> > +	BUILD_BUG_ON(sizeof(*(ptr)) != 16);			\
+> > +	__cmpxchg_u128_local((ptr), (o), (n));			\
+> > +})
+> > +#endif
+> > +
+> >  static __always_inline unsigned long
+> >  __cmpxchg(volatile void *ptr, unsigned long old, unsigned long new,
+> >  	  unsigned int size)
+> > diff --git a/arch/powerpc/platforms/Kconfig.cputype b/arch/powerpc/platforms/Kconfig.cputype
+> > index f0adbf7ecb7f..f9b5e22dba36 100644
+> > --- a/arch/powerpc/platforms/Kconfig.cputype
+> > +++ b/arch/powerpc/platforms/Kconfig.cputype
+> > @@ -129,6 +129,7 @@ config POWERPC64_CPU
+> >  	select ARCH_HAS_FAST_MULTIPLIER if CPU_LITTLE_ENDIAN
+> >  	select PPC_64S_HASH_MMU
+> >  	select PPC_HAS_LBARX_LHARX if CPU_LITTLE_ENDIAN
+> > +	select PPC_HAS_LQARX if CPU_LITTLE_ENDIAN
+> >  
+> >  config POWERPC_CPU
+> >  	bool "Generic 32 bits powerpc"
+> > @@ -163,12 +164,14 @@ config POWER8_CPU
+> >  	select ARCH_HAS_FAST_MULTIPLIER
+> >  	select PPC_64S_HASH_MMU
+> >  	select PPC_HAS_LBARX_LHARX
+> > +	select PPC_HAS_LQARX
+> >  
+> >  config POWER9_CPU
+> >  	bool "POWER9"
+> >  	depends on PPC_BOOK3S_64
+> >  	select ARCH_HAS_FAST_MULTIPLIER
+> >  	select PPC_HAS_LBARX_LHARX
+> > +	select PPC_HAS_LQARX
+> >  
+> >  config POWER10_CPU
+> >  	bool "POWER10"
+> > @@ -176,6 +179,7 @@ config POWER10_CPU
+> >  	select ARCH_HAS_FAST_MULTIPLIER
+> >  	select PPC_HAVE_PREFIXED_SUPPORT
+> >  	select PPC_HAVE_PCREL_SUPPORT
+> > +	select PPC_HAS_LQARX
+> >  
+> >  config E5500_CPU
+> >  	bool "Freescale e5500"
+> 
 
