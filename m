@@ -1,111 +1,106 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9171F606A324
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 21:13:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 41D74606A326
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 21:21:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=UbLCJctC
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=C2ugGc1O
 Received: by kanga.kvack.org (Postfix)
-	id AE3356B05B5; Wed, 16 Dec 2026 16:13:40 -0500 (EST)
+	id 63A826B05B3; Wed, 16 Dec 2026 16:21:28 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id ABB976B05B6; Wed, 16 Dec 2026 16:13:40 -0500 (EST)
+	id 6126B6B05B4; Wed, 16 Dec 2026 16:21:28 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 9D1A86B05B7; Wed, 16 Dec 2026 16:13:40 -0500 (EST)
+	id 54EAA6B05B7; Wed, 16 Dec 2026 16:21:28 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 6B8B56B05B5
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 16:13:40 -0500 (EST)
-Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 66C9D140972
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 21:13:38 +0000 (UTC)
-X-FDA: 85551097716.29.DF14B16
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id E34D16B05B3
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 16:21:27 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id CB692120A28
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 21:21:26 +0000 (UTC)
+X-FDA: 85551117372.12.4ED3914
 Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
-	by imf17.hostedemail.com (Postfix) with ESMTP id 85E6F40013
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 21:13:36 +0000 (UTC)
-Authentication-Results: imf17.hostedemail.com;
-	dkim=pass header.d=igalia.com header.s=20170329 header.b=UbLCJctC;
-	dmarc=pass (policy=none) header.from=igalia.com;
-	spf=pass (imf17.hostedemail.com: domain of cascardo@igalia.com designates 213.97.179.56 as permitted sender) smtp.mailfrom=cascardo@igalia.com
+	by imf01.hostedemail.com (Postfix) with ESMTP id AE15140008
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 21:21:24 +0000 (UTC)
+Authentication-Results: imf01.hostedemail.com;
+	dkim=pass header.d=igalia.com header.s=20170329 header.b=C2ugGc1O;
+	spf=pass (imf01.hostedemail.com: domain of andrealmeid@igalia.com designates 213.97.179.56 as permitted sender) smtp.mailfrom=andrealmeid@igalia.com;
+	dmarc=pass (policy=none) header.from=igalia.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797455617;
-	b=DjKh47HxVbcbgQqsR/2vod1AvWDK2tI7BJFlRsfNRExAjbbUua1nsMstLg/XaG7v3wUROU
-	qrorekDmu5CMg8VnzbcgLySTtLx6hYI8zWbI6AkSHCnwBkh+PDmHVwGKYO+ERgJBk/ta5b
-	BQ0skYRbmDWvbQd+WEuFRUo7KHAGt1Q=
+	t=1797456085;
+	b=Ti4I/qDvehpyO09fgjENvCvsjPp3R+D/ZRdqGHP0frqiOisGo8TViKYuSnHlsoUwfaS8Mz
+	OaPrb2UL5rbPVK9uKgUZFSvxAwYOGzupnqEo7Ids3OAqFmnWdHafgMKeHFVKKh+UBr0qx5
+	4rCc2iqMPXEEWFOOnOCMPSk+AZ7Ekds=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797455617;
+	s=arc-20220608; t=1797456085;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=7dXueeds0U4sy5ulhi5PZsotHBGQR0bu6GcuFv1MPlA=;
-	b=V0P1XADqAX9zJGmtSYNIi4IwV3YLswurY0h7Qlpxad1ffToLh9+AUp/rXhkSt8DAY1jFax
-	upKlc/wsb5PluH+9Ph3uaew7IbMWh4ur/j9YgA2+15YtdA+S5Ju7Ncje1QwSFOAynjN1nn
-	q6ey+LLknf6nLRYHstk5qosNjsMf5OQ=
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=YaEkosIQasFhCG2MAOSL7JU1KprAf0RBO7B7IPi9/b8=;
+	b=W5GFSusnJB4CQHOOIsxd27O19wf6tW6Wi+4AIAgQ6Nd70OXU0sdXnqK2TSP1SpKY46rSzT
+	YS3Bhgm68TQeZI0uMymfbQbrrcqmSuDnqMoL/fYkXW1HAAHcoqAqhZxluR2fHS0+6OkrRn
+	mz+xeMOh8iHHhgNM7gyvRdq4TRZl3Y4=
 ARC-Authentication-Results: i=1;
-	imf17.hostedemail.com;
-	dkim=pass header.d=igalia.com header.s=20170329 header.b=UbLCJctC;
-	dmarc=pass (policy=none) header.from=igalia.com;
-	spf=pass (imf17.hostedemail.com: domain of cascardo@igalia.com designates 213.97.179.56 as permitted sender) smtp.mailfrom=cascardo@igalia.com
+	imf01.hostedemail.com;
+	dkim=pass header.d=igalia.com header.s=20170329 header.b=C2ugGc1O;
+	spf=pass (imf01.hostedemail.com: domain of andrealmeid@igalia.com designates 213.97.179.56 as permitted sender) smtp.mailfrom=andrealmeid@igalia.com;
+	dmarc=pass (policy=none) header.from=igalia.com
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
-	s=20170329; h=Content-Type:MIME-Version:Message-ID:Subject:Cc:To:From:Date:
-	From:Reply-To; bh=7dXueeds0U4sy5ulhi5PZsotHBGQR0bu6GcuFv1MPlA=; t=1797455616;
-	x=2112815616; b=UbLCJctCQ9nHZUezZdFOvkxBgd3w/bygiiEKX09HO7zTEHRO4bPHJrFYl99m2
-	IFyIH0vLPHJAgWfV3LD05e8ELWGgRgrsY2dOtc0ZILOPmE5Vva5+O3MJv8Z+Zsex9U66UAKJiYoeh
-	Xey/9Y8GF+MWi3Bp9mmGguAYu8k4z0sh4P/nLByim9De+9qUYfCv1NOw0OwA22Xm8CWCt6JYBic7n
-	lgFdlpJkax5bVzwpna14UE2afEd1pjga8gJljxccWMnG54i7Giqv5zStE0mi/hpYjfWdWjjukYVv+
-	oDe3LBaJ5yLsOFhVAmayGh0eCVOM3Dc7DI8OKWlsE5DETJaX/w==;
-Received: from 179-125-72-1-dinamico.pombonet.net.br ([179.125.72.1] helo=quatroqueijos.cascardo.eti.br)
+	s=20170329; h=Cc:To:Content-Transfer-Encoding:Content-Type:MIME-Version:
+	Message-Id:Date:Subject:From:From:Reply-To;
+	bh=YaEkosIQasFhCG2MAOSL7JU1KprAf0RBO7B7IPi9/b8=; t=1797456084; x=2112816084; 
+	b=C2ugGc1OYz/RXQ9GmO1ShVy89XWIJNIl+MS7nUo3WynD9EGXunOpXbEfEIu1rQ9Yf/4DLX/pb/x
+	RTDV3oDUOEiKsfwgL2dMCW0WbsI0q9CWSnO79QFZj9FKfShNH8k9TgEzpBX9aLDOia0q5ZegrfurW
+	KKyFTzVItxlrlRfM4oKKMrJkij+grkTidi44Iji0qcJz8WzWlLN3QT8ZI4m5g4w+I6dsupUvxKITd
+	qVNZ4isFAAuGYPTWZn0+ww//KPvVJuZ/zeWRQYrKGwhc9oA9lod1asFTUQjF9HH2wcZuRauEiaJkn
+	1JVRWnjqpQibE5mhqFBEzDr5mlVEqh3E5sJw==;
+Received: from [191.19.134.178] (helo=[192.168.15.100])
 	by fanzine2.igalia.com with esmtpsa 
-	(Cipher TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
-	(envelope-from <cascardo@igalia.com>)
-	id 1xdwJY-000000071Kb-0fhW;
-	Wed, 16 Dec 2026 22:13:32 +0100
-Date: Wed, 16 Dec 2026 18:13:22 -0300
-From: Thadeu Lima de Souza Cascardo <cascardo@igalia.com>
-To: kasong@tencent.com
-Cc: linux-mm@kvack.org, David Hildenbrand <david@kernel.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>,
-	Matthew Wilcox <willy@infradead.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Hocko <mhocko@kernel.org>, Qi Zheng <qi.zheng@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Barry Song <baohua@kernel.org>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
-	Baoquan He <baoquan.he@linux.dev>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Zi Yan <ziy@nvidia.com>, Nico Pache <nico.pache@linux.dev>,
-	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
-	Lance Yang <lance.yang@linux.dev>,
-	Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org
-Subject: Re: [PATCH RFC 7/8] mm/huge_memory: walk the after-split anon folios
- in reverse order
-Message-ID: <ayL-8uYp7GEgUpL_@quatroqueijos.cascardo.eti.br>
-References: <20261114-swap-thp-split-v1-0-dfa8d4fa448d@tencent.com>
- <20261114-swap-thp-split-v1-7-dfa8d4fa448d@tencent.com>
+	(Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
+	(envelope-from <andrealmeid@igalia.com>)
+	id 1xdwR5-000000071VG-0lvh;
+	Wed, 16 Dec 2026 22:21:19 +0100
+From: =?utf-8?q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>
+Subject: [PATCH v10 0/9] sched: Add support for long task name
+Date: Wed, 16 Dec 2026 18:21:09 -0300
+Message-Id: <20261216-tonyk-long_name-v10-0-84c6c6e7172c@igalia.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261114-swap-thp-split-v1-7-dfa8d4fa448d@tencent.com>
-X-Stat-Signature: 3abyygwz69pc3ucrt3uyibag6soznpha
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/23RzU7DMAwA4FeZcqYodv534j0QQknqbIGtRW2pm
+ Ka9O+kQdCg7OnY+O/GZjTRkGtl2c2YDzXnMfVcC4A8bFve+21GT23LAkKPmCnQz9d3pvTn03e6
+ 180dqgktCKk+BS2Dl1sdAKX9dyeeXn3j8DG8Up4VZKvZ5nPrhdO05w1L3q5tKn6HhjYhokbx3Q
+ PiUd/6Q/WPsj2zhZ7wBUNYALoDApENbJoyyAsQKaMAaEAUwzrqgNVnvXAXIFTD3niALAInaFK3
+ hLUIFqBWweAdQBVDJWymMRc95BegVcMBrQBegNdynkMDJqCrA3AJQA2b5RElABEpLTxVg/wDg4
+ s4EtgDRhZIru0BVb8GtAHJVA64AzqKUzorWBvEPuFwu309tZFvKAgAA
+X-Change-ID: 20260516-tonyk-long_name-b9f345aeb041
+To: Peter Zijlstra <peterz@infradead.org>, 
+ Juri Lelli <juri.lelli@redhat.com>, 
+ Vincent Guittot <vincent.guittot@linaro.org>, 
+ Steven Rostedt <rostedt@goodmis.org>, 
+ Christian Brauner <brauner@kernel.org>, Kees Cook <kees@kernel.org>, 
+ Shuah Khan <shuah@kernel.org>, willy@infradead.org, 
+ mathieu.desnoyers@efficios.com, David Laight <david.laight.linux@gmail.com>, 
+ Linus Torvalds <torvalds@linux-foundation.org>, akpm@linux-foundation.org, 
+ Yafang Shao <laoar.shao@gmail.com>, andrii.nakryiko@gmail.com, 
+ arnaldo.melo@gmail.com, Petr Mladek <pmladek@suse.com>
+Cc: linux-kernel@vger.kernel.org, kernel-dev@igalia.com, linux-mm@kvack.org, 
+ linux-api@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+ =?utf-8?q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>
+X-Mailer: b4 0.15.2
+X-Stat-Signature: feob3s5as4ypob8odcp9gqwbo6s73t6d
 X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 85E6F40013
-X-HE-Tag: 1797455616-253949
-X-HE-Meta: U2FsdGVkX1++wOMGO7Q8JDIKPaBiBqeCUWxz7b57KDzv4KxjtkbLP0gcOE4kGQaYWkxbWPBnvqroCPZmS4Vh3asUs00Tjo3Md0c7xlTjoKLiHXnOL5dH5ipn2xqeD19YT/7A73tWD44mz7gYtXWCWkmk7M8BLhFAUNMH3YypGGQRJd+UCwrFjI4yKFXLWor/yrdGobGmCOh+l0fa++cdsqP98l3HEcKmOzJbu3SG5qQc/r0nu56ZvYOnLR072Zrj2AwYtvi+o4yNxiFgugWZUg8DMvF6vcmFYljTiae5q9HGD8Hp+sE+aZkhwSW8Db5N6tcDbp65UrMAWpUPhDpHX9Z9ksWE0a6Ftkw1KIrinl88cz7cqFIAz+9hHX9nyLEi1RPmRThUUc2sLAjMNzCLdPArcPyWcw9NpvXA7i24zj18x8XZGertGnzYu4wOkYeYHMG3Q36+CLRtX2gvGdJUOczvus68Pl+ltjYsFdTEHTMkYRw00dBOJ4OnMT2/5z444JqPrEg+RgGsv1xONJSK246FKBrmuvfzDGUX3NRLsLpSTz1khZMsRJIdQgkP29qOnrSx0ZSZ6sycHCCRFglIhnKj5YwChEXEzoIe/R9CWxsEp/wfFX2IfwFWvRcqnegkoyfZXRX11qzjy9aULq9bYejGPst6R+LFct4zwAnPSh7Xw6Cn/rC49v8k2uPBZb4J1rQyIQliyq8HaZzO7cNaotiqIdYkCm7yNzxvV3vmRgC7v9VAiKBQmD4U+VM1pCWQMbUI5ea1TRnRG8rGLOTS1EGVJhappT5RHyAE1Zq9SeVQ2YqScZhyswOpDSJ7voKuK/o8EXgnVM1/1HeIKkb1wnlld7ZEYH7q8QbLw96YcKMynVFPJnFEK/4aYvt+1YZMO65hEhXvuQD/OVVkDFKfPcdIoE1zUh6R2630JdfPW5EL7o/eMqWqwnaCG7owYkcILyz83fUinsq1O0HtOJg
- xPJ24cxS
- EkvRiaVhgJFORoCiTgaqOuDtvvJRwQOwYS36RBnYMe1flUbxu4aSsN5c/WW2/uvol9PBlFcEcCodWSWoephd21LwnU7EyJdGuonxips4IZuXGHYROIuo/HJjyd33BGDtdGpDdjt9gcFt4b7+vPTGww8o08dhsXwL4upmoH6/QkHRTuAEyCnCOAkmUEjZAluEIwFwSk3lyMbmcgMxFi2OgPGNQ+UbhTcBYyT0tWzB+0LbZkLg2e7+wIcJGi3QefIiAT/j4iFuFixJB1XHE0Ergpz0t6WUyJwkfqd+goS9hS+htWDQCKTE++7FDceC1d4upjDzYaWaM2TokAsR0JH9cedts46u9DGQ5L27DBu3QyaTzt7s0h3P+Hs41/lzrtMk+DQnTvnSXLNvDuVHOhQwCcc9BqGxOSGrYecwk25jboVFir6MLdgRbvEB9nBp4ahG5zHm6C915ofjoHKZqnBZsQ6tVvBxlJPIit2aNlTIN/3m7jvdaz47SOt78AD74gJdNNkZQz7g5tbA0pE4=
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: AE15140008
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1797456084-199494
+X-HE-Meta: U2FsdGVkX1/tzod+3jNQHNaokx1XMYcGL9gIiqVPlawtiXc30NIArE3wxGYkjnAfjwzXbekZIIH8c0OzZ2OTNgyR9jOvli41JNbU22RY0w6h5fYkaHdCyUOAcn84iCdvHz4XLM32rkcm3yPgeyQNX266DzEYb1Q6ucyR/qgFKrjaM5x10QoCJJ+eLNJO36jP1SV3gmN353UTN74fsQNlvnPofOW/e//dKJU/MJsrfb3rFXa/6Wux0S1gfYH0k/k066qXoE8yaNJG9ybFD2CtQ/hzqrPd0W8U2HGJUE2cRzen88cnfwM0jG0W0VmQFq6ed5Zl1bN4AG8rvCNIoYthKESp6l3OTXLxtsVJIxogOz3W5u/w/8oxPSOQ2N0PFPyMzEmNbtL04UZCQOFBxB6S6dUZbn9UfTUB86xILB4OP+B6znj7jnrTduxaQhAn+vrpX9uO4FZ/ru3v6UQ/K/m5lOcFpbQR58yiWVfW6aetB980sedH4OBsHZWuUGpkFQ8LwKAnHME0tqzhv8+eIgNyYgg9leO3gj25HQtKARkbVnHEhXohvDgRXe9w1NbdjbMusutUtFmrJKgeeoPoThwrUkfYnhajZ1rurpIF4H3x3FNb3YXYApgZGAjFfCSRozoc4wEtGUT/ddorV21NuhxNyWxHUYAtvN7MyTgBkONzC5BL9cH/X2bIQ7er3pp5KLA9akfOE0oac1fQyQj8YXUv225H80ozTBCSYtxhN9Ni1AsfCKsH/Lu1t4/ou2sER/N+ez7o5cd1sm6rSCXSoOwaxrRpA1Adj3Mc+D0OpstC1Fevn7hU/jCK2kCvenSVNzjRpgITZLwmnkqS27Na7FIl3GZ1aU3CmpnJ1lFil2qowi9Ztt/HdRbDBSx6hYZENTC8ZLoV0ks/m8kC9pgKGIXpvDLarg6FIqu5cwQ+bSzNjwD3ZNtHMl3QSQ2T6WBDU6tT6og3AgPlnOVKFlduiGo
+ y3dq+5j/
+ tecRkvqDIxzfpnla7CA+S4d+3nKTpvceNgTLpg/9OMekBABUuk33IvDhaQYM+UV8Oit131njs1xkGJKmz4xCuu/n6hRZkkmim3AforzxZf76kDXcezYZfEgImiHSopydpIxGX1RmOf/uF6YkW5ZN8r7j3iPSeTGBQ1kBMMQy+DMx/ZXlaUlKWVBkLR9KGs1IhiJ/JJAwrKpdRQcfrjGPbDXgZd1vgNLUg1FpDPgtiS/rfF+3ek5aT7IbbOXS5HrPwKEavdsDYKeWOlHXVo2IOmE6B+1p9nNSAhODiUImY6iZ7ektf3KpuXxPmAX4VcRT3Eqqf0Yn+3Lknmzs+XJMPvmYqYfpRdVYFLcUmsB4ZVbRFjEUqHbin5bPa/uusU6yJDIl6HR4ZvfSOzBkueEpksExsshK3c5tZGGS4OAl1H/FUBn4svKjMFvZx/a8X62wdvfkqmlPPS0H1NDHXU1KTtpGDOHbvRmD1xAv4vfQ08E1uOZA5DqHTuY5fuXLCFbUHArLcYbBw/RQ/BQ8ofvBZJB1NlJ6up1Fp34Y/oAhXgv0p0f2cVg/647HpIHUAuAidTxDi3AuHG1+WaQdkUUyajf8Os6c6A5QARL+5v+Cl78NRaYnvL0NxAc1h+fY2ZiayA16trIiXdEqQ4x9Xd9Oe0r34sU9es6QBBgRB
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -114,100 +109,184 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, Nov 14, 2026 at 05:26:23AM +0800, Kairui Song via B4 Relay wrote:
-> From: Kairui Song <kasong@tencent.com>
-> 
-> Just like the file folio, walk the after-split range with folio_prev()
-> so the pieces are queued in ascending reclaim order where the forward
-> walk left them descending, and the cached "next" goes away. All of its
-> users either expects an ascending or do not care.
-> 
-> Signed-off-by: Kairui Song <kasong@tencent.com>
+* Use case
 
-As I was working on reproducers for [1], I noticed split folios being
-swapped out-of-order.
+When debugging and tracing complex programs with hundreds of threads, 16 bytes
+long thread names are not enough anymore. cmd_line can show a lot of
+characters, but it's not affected by pthread_setname_np() or
+prctl(PR_SET_NAME), so let's give the same love kthreads got with commit
+6b59808bfe48 ("workqueue: Show the latest workqueue name in
+/proc/PID/{comm,stat,status}"). This patchset creates a new
+PR_{SET,GET}_EXT_NAME that supports 64 bytes long names.
 
-            swap-43      [000] .....    18.058584: mm_vmscan_write_folio: page=(ptrval) pfn=0x3000 flags=RECLAIM_WB_ANON|RECLAIM_WB_ASYNC
-            swap-43      [000] .....    18.058587: mm_vmscan_write_folio: page=(ptrval) pfn=0x31ff flags=RECLAIM_WB_ANON|RECLAIM_WB_ASYNC
-            swap-43      [000] .....    18.058589: mm_vmscan_write_folio: page=(ptrval) pfn=0x31fe flags=RECLAIM_WB_ANON|RECLAIM_WB_ASYNC
-            swap-43      [000] .....    18.058591: mm_vmscan_write_folio: page=(ptrval) pfn=0x31fd flags=RECLAIM_WB_ANON|RECLAIM_WB_ASYNC
-            [...]
-            swap-43      [000] .....    18.059590: mm_vmscan_write_folio: page=(ptrval) pfn=0x3003 flags=RECLAIM_WB_ANON|RECLAIM_WB_ASYNC
-            swap-43      [000] .....    18.059592: mm_vmscan_write_folio: page=(ptrval) pfn=0x3002 flags=RECLAIM_WB_ANON|RECLAIM_WB_ASYNC
-            swap-43      [000] .....    18.059593: mm_vmscan_write_folio: page=(ptrval) pfn=0x3001 flags=RECLAIM_WB_ANON|RECLAIM_WB_ASYNC
+It also introduces a new function copy_task_comm() that ensures that the string
+is always NUL-terminated despite of mismatching sizes of buffers. We can't just
+use strscpy() because it proved to give some overhead [0] in tracing.
 
-I was working on a fix for that, and was pointed out at this work. So I tested
-patches 1 and 7 (this one), and got a similar result as the fix I was working on:
+* Patchset
 
-            swap-42      [000] .....    15.066417: mm_vmscan_write_folio: page=(ptrval) pfn=0x3000 flags=RECLAIM_WB_ANON|RECLAIM_WB_ASYNC
-            swap-42      [000] .....    15.066420: mm_vmscan_write_folio: page=(ptrval) pfn=0x3001 flags=RECLAIM_WB_ANON|RECLAIM_WB_ASYNC
-            swap-42      [000] .....    15.066421: mm_vmscan_write_folio: page=(ptrval) pfn=0x3002 flags=RECLAIM_WB_ANON|RECLAIM_WB_ASYNC
-            swap-42      [000] .....    15.066423: mm_vmscan_write_folio: page=(ptrval) pfn=0x3003 flags=RECLAIM_WB_ANON|RECLAIM_WB_ASYNC
-            [...]
-            swap-42      [000] .....    15.067372: mm_vmscan_write_folio: page=(ptrval) pfn=0x31fd flags=RECLAIM_WB_ANON|RECLAIM_WB_ASYNC                                                                                       swap-42      [000] .....    15.067374: mm_vmscan_write_folio: page=(ptrval) pfn=0x31fe flags=RECLAIM_WB_ANON|RECLAIM_WB_ASYNC
-            swap-42      [000] .....    15.067375: mm_vmscan_write_folio: page=(ptrval) pfn=0x31ff flags=RECLAIM_WB_ANON|RECLAIM_WB_ASYNC
+Patch 1, 2 and 3 do some prep work in order to avoid buffer overflows around
+the kernel, now that current->comm is bigger. It also make sure that if
+the destination buffer is smaller than TASK_COMM_EXT_LEN, it will
+be NUL-terminated. I took a conservative approach: initially few places in
+the kernel benefits from the extended length, most of the places are caped with
+TASK_COMM_LEN. Subsystems should be converted slowly while checking for any
+regressions.
 
-With that, you can add:
+Patch 4 adds a KUnit for the new function copy_task_comm()
 
-Tested-by: Thadeu Lima de Souza Cascardo <cascardo@igalia.com>
+Patch 5 sets current->comm length to TASK_COMM_EXT_LEN and take care of
+making sure that current userspace APIs gets only TASK_COMM_LEN.
 
-Feel free to use these results in the commit message, if you find them
-appropriate.
+Patch 6 creates new prctl() to set and get all the TASK_COMM_EXT_LEN bytes.
 
-By the way, this happens on 32-bit x86 as that has no THP_SWAP support, but
-I suspect it would happen whenever swap is fragmented enough to not be able
-to allocate room for the full large folio.
+Patch 7-8 adapt the existing selftest for this new interface.
 
-Regards.
-Cascardo.
+Patch 9 adapts BPF selftests for the new length.
 
-[1] https://lore.kernel.org/linux-mm/20261209-mthp_orders_below_swapfile_cluster-v1-0-09af9127b2fd@igalia.com/
+* Testing
 
-> ---
->  mm/huge_memory.c | 18 +++++++++---------
->  1 file changed, 9 insertions(+), 9 deletions(-)
-> 
-> diff --git a/mm/huge_memory.c b/mm/huge_memory.c
-> index e16b93318613..2ff201a5e5f3 100644
-> --- a/mm/huge_memory.c
-> +++ b/mm/huge_memory.c
-> @@ -4076,7 +4076,7 @@ static int __folio_freeze_split_anon(struct folio *folio,
->  	struct folio *end_folio = folio_next(folio);
->  	struct swap_cluster_info *ci = NULL;
->  	const int old_order = folio_order(folio);
-> -	struct folio *new_folio, *next;
-> +	struct folio *new_folio;
->  	struct anon_vma *anon_vma = NULL;
->  	enum ttu_flags ttu_flags = 0;
->  	struct lruvec *lruvec;
-> @@ -4137,15 +4137,15 @@ static int __folio_freeze_split_anon(struct folio *folio,
->  	ret = __split_frozen_folio(folio, new_order, split_at, NULL, split_type);
->  
->  	/*
-> -	 * Unfreeze the after-split folios and put them back to the right
-> -	 * place. Keep the head @folio frozen until the end: sub entries
-> -	 * in swap cache must be updated first, so a concurrent
-> -	 * swap_cache_get_folio() cannot return the head folio for a sub
-> -	 * entry (folio_try_get() will fail on the head @folio until unfreeze).
-> +	 * Unfreeze the after-split folios and put them back, keeping @folio
-> +	 * frozen until every sub entry in the swap cache is repointed, so
-> +	 * that a racing swap_cache_get_folio() cannot folio_try_get() the
-> +	 * head.  Backward is also the reclaim order: the pieces queue just
-> +	 * before @folio on the LRU, or at the tail of @list, both drained
-> +	 * from the tail.
->  	 */
-> -	for (new_folio = folio_next(folio); new_folio != end_folio;
-> -	     new_folio = next) {
-> -		next = folio_next(new_folio);
-> +	for (new_folio = folio_prev(end_folio); new_folio != folio;
-> +	     new_folio = folio_prev(new_folio)) {
->  		zone_device_private_split_cb(folio, new_folio);
->  		folio_ref_unfreeze(new_folio,
->  				   folio_swapcache_ref_count(new_folio) + 1);
-> 
-> -- 
-> 2.56.1
-> 
-> 
-> 
+selftests/prctl/set-process-name.c survives this patchset, and it was extended
+to the new interface. KUnit test was modified to support copy_task_comm().
+
+I ran the same benchmark as at [0], and no significant change was found.
+
+* Changes
+
+Changes in v10:
+- Adapted bpf selftests to the extended length
+- Various fixes for "treewide: Prepare for expanding comm length"
+- Poison-fill buffer at tests to remove false positives
+- prctl: extend selftests and rename TASK_COMM_EXT_LEN to PR_TASK_COMM_EXT_LEN
+- Cap more interfaces to TASK_COMM_LEN (on audit, LSM, coredump, BPF, sound)
+- Link to v9: https://patch.msgid.link/20261205-tonyk-long_name-v9-0-98244983d8b3@igalia.com
+
+Changes in v9:
+- Added preparatory commit to deal with parts with the code that depends on the
+assumption that comm is sized as TASK_COMM_LEN.
+- One corner case of this are strncmp() can could fail if one side of the
+compare was copy[TASK_COMM_LEN] while current->comm[TASK_COMM_EXT_LEN]. To help
+with that, I capped strncmp() to TASK_COMM_LEN - 1
+- Fixed prctl() check for unused arg3, arg4 and arg5.
+- Link to v8: https://patch.msgid.link/20261030-tonyk-long_name-v8-0-c9b030332254@igalia.com
+
+Changes in v8:
+- Rebased on top of 7.4 and collected tags
+- Added a explanation about out of bounds read at patch 4/6.
+- Link to v7: https://patch.msgid.link/20260911-tonyk-long_name-v7-0-34e1ee1564ae@igalia.com
+
+Changes in v7:
+- Fixed build errors (for good): bpf test and security/smack
+- Link to v6: https://patch.msgid.link/20260910-tonyk-long_name-v6-0-d70afbf194c5@igalia.com
+
+Since v6:
+- Fix build error in security/
+- Fix size of comm buffer for i915 and blktrace
+- Fix KUnit test logic
+- Link to v5: https://patch.msgid.link/20260827-tonyk-long_name-v5-0-5fa843782a00@igalia.com
+
+Since v4:
+- Remove copy_task_comm() calls for structs other than struct task_struct
+- copy_task_comm(): Add checks for len > TASK_COMM_LEN and len < 0
+- Link to v4: https://patch.msgid.link/20260717-tonyk-long_name-v4-0-1fedfc870d21@igalia.com
+
+Since v3:
+ - Simplify Get rid of get_task_comm() commit
+ - Simplify copy_task_comm(): just do a memcpy + NUL char at the end
+ - Link to v3: https://patch.msgid.link/20260612-tonyk-long_name-v3-0-7989b66e8a99@igalia.com
+
+Since v2:
+ - Add a custom function copy_task_comm() that uses memcpy when possible and
+ fallback to strscpy(). It always ensures that the string in NUL-terminated
+ - Add KUnit test for the new function
+ - Link to v2: https://patch.msgid.link/20260524-tonyk-long_name-v2-0-332f6bd041c4@igalia.com
+
+Since v1:
+ - Replace new strtostr() with strscpy()
+ - Don't replace memcpy in tools/
+ - Link to v1: https://patch.msgid.link/20260517-tonyk-long_name-v1-0-3c282eaa91e2@igalia.com
+
+[0] https://lore.kernel.org/lkml/20260526190625.3f4aca0a@gandalf.local.home/
+
+---
+André Almeida (9):
+      treewide: Get rid of get_task_comm()
+      treewide: Replace memcpy(..., current->comm) with copy_task_comm()
+      treewide: Prepare for expanding comm length
+      lib/string_kunit: Add test for copy_task_comm()
+      sched: Extend task command name with TASK_COMM_EXT_LEN
+      prctl: Add support for long user thread names
+      selftests: prctl: Fix check_is_name_correct() logic
+      selftests: prctl: Add test for long thread names
+      selftests: bpf: Adapt test for new command name length
+
+ drivers/connector/cn_proc.c                        |   2 +-
+ drivers/dma-buf/sw_sync.c                          |   2 +-
+ drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_fence.c   |   2 +-
+ drivers/gpu/drm/amd/amdgpu/amdgpu_eviction_fence.c |   2 +-
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ras.c            |   6 +-
+ drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.c    |   2 +-
+ drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c             |   4 +-
+ drivers/gpu/drm/amd/amdgpu/amdgpu_vram_mgr.c       |   2 +-
+ .../gpu/drm/i915/display/intel_display_driver.c    |   8 +-
+ drivers/gpu/drm/i915/gem/i915_gem_context.c        |   4 +-
+ drivers/gpu/drm/lima/lima_ctx.c                    |   2 +-
+ drivers/gpu/drm/nouveau/nouveau_chan.c             |   2 +-
+ drivers/gpu/drm/nouveau/nouveau_drm.c              |   2 +-
+ drivers/gpu/drm/panfrost/panfrost_gem.c            |   2 +-
+ drivers/gpu/drm/panthor/panthor_gem.c              |   2 +-
+ drivers/gpu/drm/panthor/panthor_sched.c            |   2 +-
+ drivers/gpu/drm/tests/drm_framebuffer_test.c       |   2 +-
+ drivers/gpu/drm/virtio/virtgpu_ioctl.c             |   2 +-
+ drivers/hwtracing/stm/core.c                       |   4 +-
+ drivers/tty/tty_audit.c                            |   2 +-
+ fs/binfmt_elf.c                                    |   2 +-
+ fs/binfmt_elf_fdpic.c                              |   2 +-
+ fs/coredump.c                                      |   3 +-
+ fs/proc/array.c                                    |   2 +-
+ include/linux/coredump.h                           |   2 +-
+ include/linux/sched.h                              |  33 +++----
+ include/linux/tracepoint.h                         |   4 +-
+ include/trace/events/block.h                       |  10 +-
+ include/trace/events/coredump.h                    |   2 +-
+ include/trace/events/f2fs.h                        |   4 +-
+ include/trace/events/oom.h                         |   2 +-
+ include/trace/events/osnoise.h                     |   2 +-
+ include/trace/events/sched.h                       |  10 +-
+ include/trace/events/signal.h                      |   2 +-
+ include/trace/events/task.h                        |   4 +-
+ include/uapi/linux/prctl.h                         |   4 +
+ kernel/acct.c                                      |   2 +-
+ kernel/audit.c                                     |  10 +-
+ kernel/auditsc.c                                   |  10 +-
+ kernel/bpf/helpers.c                               |   3 +-
+ kernel/printk/printk.c                             |   2 +-
+ kernel/sys.c                                       |  27 +++++-
+ kernel/trace/blktrace.c                            |   6 +-
+ kernel/trace/trace_events_filter.c                 |   2 +-
+ kernel/tsacct.c                                    |   3 +-
+ lib/tests/string_kunit.c                           |  46 ++++++++++
+ net/bluetooth/hci_sock.c                           |   2 +-
+ net/ipv6/ndisc.c                                   |   2 +-
+ net/netfilter/nf_tables_api.c                      |   4 +-
+ security/integrity/integrity_audit.c               |   3 +-
+ security/ipe/audit.c                               |   5 +-
+ security/landlock/domain.c                         |   2 +-
+ security/lsm_audit.c                               |  11 ++-
+ security/smack/smack_access.c                      |   4 +-
+ security/smack/smack_lsm.c                         |   3 +-
+ sound/core/oss/pcm_oss.c                           |   2 +-
+ .../selftests/bpf/progs/task_kfunc_failure.c       |   4 +-
+ .../bpf/progs/verifier_btf_array_access.c          |   5 +-
+ .../selftests/bpf/test_kmods/bpf_testmod-events.h  |   2 +-
+ tools/testing/selftests/prctl/set-process-name.c   | 102 +++++++++++++++++++--
+ 60 files changed, 287 insertions(+), 119 deletions(-)
+---
+base-commit: 1f9c740f15dae336d5dea23faf51e451e7e9f55b
+change-id: 20260516-tonyk-long_name-b9f345aeb041
+
+Best regards,
+--  
+André Almeida <andrealmeid@igalia.com>
+
 
