@@ -1,81 +1,82 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8265D606A695
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 20:30:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 28297606A696
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 20:31:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VwHDXNUc
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XyX6+Peg
 Received: by kanga.kvack.org (Postfix)
-	id 94C506B0661; Wed, 16 Dec 2026 15:30:06 -0500 (EST)
+	id 1D4F16B05B7; Wed, 16 Dec 2026 15:31:13 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 9228C6B0663; Wed, 16 Dec 2026 15:30:06 -0500 (EST)
+	id 1ABAF6B05B8; Wed, 16 Dec 2026 15:31:13 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 8390D6B0664; Wed, 16 Dec 2026 15:30:06 -0500 (EST)
+	id 0C1576B05B9; Wed, 16 Dec 2026 15:31:13 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 5026B6B0661
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 15:30:06 -0500 (EST)
-Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id CEA60140B1B
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 20:30:05 +0000 (UTC)
-X-FDA: 85550987970.11.8742E8B
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf02.hostedemail.com (Postfix) with ESMTP id 087BC80012
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 20:30:03 +0000 (UTC)
-Authentication-Results: imf02.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=VwHDXNUc;
-	spf=pass (imf02.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id CDB286B05B7
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 15:31:12 -0500 (EST)
+Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 4FC71A0BB0
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 20:31:12 +0000 (UTC)
+X-FDA: 85550990784.20.D1CB9B7
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf05.hostedemail.com (Postfix) with ESMTP id 64D6F100014
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 20:31:10 +0000 (UTC)
+Authentication-Results: imf05.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=XyX6+Peg;
+	spf=pass (imf05.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797453004;
-	b=RX9HKXmo+TdD/JL8yAEv2fB8Cq8W+w/FN/JXr2QelhtCIf6F+tir2/Xi9qiLHvAfHGqEMf
-	sw53t5TVp/DtphmYKefgcmiRG53JKAaF3MzAITPbqMDqXn19aaNYiohY5doIQns+gkOTvZ
-	KYXtYTZFGnl1U10tCYLRDRcdfY/qUzw=
+	t=1797453070;
+	b=nBsFFimmaE8ATPUiSsgZLuZkN7IkMOwerpm/nnrQpP+vtIOMezRhqE7qZgINdTNbAw9ZA5
+	zWkP9NHZO7zrGTDHcdKlcWZEThA9wO4NLX0M2QauDNAVlRbReKa706xCXsFO2wKiw/OUxe
+	fKSP3KMe+wepb6YNYGhh50O2cZsledA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797453004;
+	s=arc-20220608; t=1797453070;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=zCMMlN1PeZOMb9CE/XYGZPN0rAX5e4Vh+L49/fJO/To=;
-	b=lf8JPNJm93W4bgC82rkMS2Wp2Gn6rcOBti6Laq34qjeL4IRMeAPpSEpkOT3O1ZfcEErlnq
-	JmADSsXCztLqpLxeDWti4ZUOc1fQlkTIDZ42NDZJRop2qDTSjU34GLxEQYA7Ezea1l8u00
-	VK9hOjeMUNyEIEJSuwMIs/Gh9Fz/F9c=
+	bh=DQJmQAVtu23WCwopBu6ZbR4JXZluJ1FMK4yYAyMBEMQ=;
+	b=n0733rnAxvlOInUyX4lHCaV+3k5m5GU5V6s4M9r4qeM7pbk6CsFBCmehX2TvQdM3cg2QAS
+	3TmcwMehdoBvGZ5yYRtv3dlVuKqmB9+oSHNdpnWsQoBeM8uM5Ei6t1kXwMPzFt5LmubGLo
+	6UHpPnJocv2iukcpfZA9EY1FmO4Qbhc=
 ARC-Authentication-Results: i=1;
-	imf02.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=VwHDXNUc;
-	spf=pass (imf02.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
+	imf05.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=XyX6+Peg;
+	spf=pass (imf05.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 6D4F460EE7;
-	Wed, 16 Dec 2026 20:30:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C44AB1F00936;
-	Wed, 16 Dec 2026 20:29:59 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id B034143A12;
+	Wed, 16 Dec 2026 20:31:09 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A13681F00936;
+	Wed, 16 Dec 2026 20:31:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797453003;
-	bh=zCMMlN1PeZOMb9CE/XYGZPN0rAX5e4Vh+L49/fJO/To=;
+	s=k20260515; t=1797453069;
+	bh=DQJmQAVtu23WCwopBu6ZbR4JXZluJ1FMK4yYAyMBEMQ=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=VwHDXNUcV6T/D5HtYGed2RTsjj/7lPoBg7qi0ewYJWRYzFxJdBujn2aoGf5ATWVgX
-	 YBttuSzSbFK9vWvVxPPvXgMLptTQwrCBgaPXggwwKcXxojZoMW+AzvsMU0oItUrh1a
-	 v/yV3BrqPe5r7IVNplIwyzjvut3aG1P3AXXNErj/WuVdzxHaNOOggzy3q/xyMC3NQW
-	 UhqHFqYkGIaosB/H1TswiH/2/XsH2FQ8iUGE1uqSsa9r8eN8J5ZsI/YEqCtxmLARso
-	 OY0FjZKn71WMIjnFxMSzpzGFZBiUoJkizwoUhC20eVnoOtlrIHkX635jnmQtyQTQrU
-	 DYULfz+wHUgrw==
-Message-ID: <bdf95ae7-a433-4e7e-8cdc-b8a5ad3304f5@kernel.org>
-Date: Wed, 16 Dec 2026 21:29:56 +0100
+	b=XyX6+PegTuwQg3bPJ9l4ZLXM1Lq3GIH25+jqScYcMhNPbO+rzpY6sCUaEtPXOq15R
+	 8xgpuHuqgeBmBd+CFgi94Mc5vtv74ToMeMNTqtA2kLKgXYKa6rGToZOXzZ4F8cspeJ
+	 R10OTApyaGBlTqvaYoe6V1+C3rieKYUT32MqouQYu5zqke8YMj4+syBB+0uXsZuEnf
+	 5w1MOX0qM9nfvaeEuYTqUEOwc1p6wSsoZPqGtd03YSAFi/7NJeg4UPnLfDZI6xJIoj
+	 rK6o7QD+Dp9x8P6lAPdGcVc9aYaqLikq81lKs+yGZwklfq2RrO8jwsVzIsB73h8bCm
+	 Pt+6A97ZSWO7A==
+Message-ID: <1e82acdf-63fc-43ce-b57e-ba9022a0b9a3@kernel.org>
+Date: Wed, 16 Dec 2026 21:31:02 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm/mmap: reset page offsets of MADV_WIPEONFORK VMAs on
- fork
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+Subject: Re: [PATCH v2] mm/mincore: use correct swap entry for large swapped
+ out shmem folios
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, Hugh Dickins
+ <hughd@google.com>, Baolin Wang <baolin.wang@linux.alibaba.com>,
  "Liam R. Howlett" <liam@infradead.org>,
  Suren Baghdasaryan <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>,
  Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
- Jann Horn <jannh@google.com>, Andrew Morton <akpm@linux-foundation.org>,
- Gregory Price <gourry@gourry.net>
-Cc: linux-mm@kvack.org, Manas <manas@hacktron.ai>, stable@vger.kernel.org
-References: <20261216-fix-dup-mmap-pgoff-v1-1-3d7c14aa1340@kernel.org>
+ Jann Horn <jannh@google.com>, Andrew Morton <akpm@linux-foundation.org>
+Cc: linux-mm@kvack.org, Hang Zhengyang <hang.zhengyang1010@gmail.com>,
+ stable@vger.kernel.org, Rik van Riel <riel@surriel.com>
+References: <20261215-fix-mincore-large-shmem-swap-v2-1-c962f32550d3@kernel.org>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -122,22 +123,22 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261216-fix-dup-mmap-pgoff-v1-1-3d7c14aa1340@kernel.org>
+In-Reply-To: <20261215-fix-mincore-large-shmem-swap-v2-1-c962f32550d3@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 087BC80012
+X-Rspamd-Queue-Id: 64D6F100014
 X-Rspam-User:
-X-Stat-Signature: z5nrhdoj1kw1m6i8ws1uhuaopqp8upum
+X-Stat-Signature: t4rfqa43ik68bs7hfm53pde8r7pzm8dz
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
 	version=4.0.1
-X-HE-Tag: 1797453003-927076
-X-HE-Meta: U2FsdGVkX1+N8OcsA+EsMPpmR5EUCPp52E4TdLOr3ex9gYV6eMzP5kinYMWyugJeTBAxheKy3qgKousFQVcYIWbDdlDFe5bk689JweA/KO+81ORD4Rh8pQlOTf8anDelTJO3rLLmTC2sxcOMulexE0easrOTDoJeu1I/gU2/U/Sha1if7Ce6QQISVTWyoc7RbuNwCCM3tWxOROb8tICXuICFLRCB9zCQ3rz4t0uc0v3GJPkNyXQ6tPGmPfpsq1IWHL56sM0DnTmxZG/lLEK5MBREChURNoH0LpCvsc0aJ1x/TlOyPquLQvm6AG6fG6aFgeI69JMvjV5oA/9e/vTy+lIvBpnvDlkYYATXWiS/ogoxbdLMo5fU5cEVO9SWkIyDYwIQDa5AFY2F4/BkNThgUWJWjBcqilgcxGcCThLS7ggVqZY7eVrnNYBOFKCGcRhBLfEcIGAspMESq64Pags0pM5zgMg1ve5cj48PMGmYXjCoiFZ+EXOFnybnZ2ArMdk9SygWkS7F6P37gTgUvU6RiuW3m0750IWuMEZpUY+mKaoa3/cwvSqgFR245HhjKx1rUniFsrwem0jmyjMQR9rIqtuWFxZLeO5rjVj5RgXm62teFwnF/D6j5Px9Bqx2LHIArBFmVKX92cQvty4fR0/iAStv6fkyoGqbvjXCvklX0ebbJDUsiOPdan/cT+RypMMnAJq6MXNcUixO378TZTu5y24+hwVwbrdKJopzDXVHLmUEFlJBGHU5rOZqN65OQZ/6nTYPrNQ8qnTBnLHBXZYoPdDanZ9MzjYoMMYkr2CWmDwI5Kr8cDaQIIgzkjzOVbRPVJZIu7DYHbEXa4s3OTB65Gkccdzv/nD8YBZd+ZfsxjdHP9NJT7qjrpmilnbN9jRIoUAHhMO5B9ydc77/iYh6PUFFXAuTZZEL+HNrSE6mmRGkPNE9yGhmG42aW/AQKqXXgmy/JYTjtGUdT1YUjgq
- rUSISDlP
- UPNxeGaELhQHTA2Dqu4LsqDcIy1Q+jbWezOOjpdsOYFQw1plHdBPaUCGVsJuwdNNCAnQbHtY01lLKjThe2SabFeeaIoRMsnsWMld5AQlGCxG3xQ+5/V4EC0ap5EhjJFuGUJT/TBmp1OzWAF6x9h1CwWr88AVEwXfTSUzBt/2wRPI8v5MrYvN34oX4DpL1mnhIuI3A4hBENR9svUiSaSq3swK89AczENjNfJ18uOR7U5sJ5CK0zkQFWWH6ID6d9+0nEKPZXMvhlul5EmiN6G4VG3rRIIIXAoZYWi5rREGOxwrE8sK9lWO/RidodllZwcPlXwU9zRtO7JiLjPX1D0ELjskB+6rAYcKOvGafnKoDrLx2qxb87Ky9VZdkEEFFSZz4XgYWJa9enV8WIcCv6InkYdPU3nqitzIxJzbOu8P/U1fXqaEviEzYdNRnae13IGi8DvRvFIGrq9vDjCu39WiLIi5dO/xa9F74xPYxhB7QaffPrC+kzYkgngOVt+wAoS/RHGWZqho8+rBH+QnQNrHrt0EEFW1DY+GrCfYS2JXiG5mdZkU=
+X-HE-Tag: 1797453070-962525
+X-HE-Meta: U2FsdGVkX199jNwCkFd8ScNNsSkyNrMJW19jQOU8FFCH4YT+3vXmsTWml2Z99Syd4bQqu+PqyNaB6E8MftemUqr8zYQKYyW+Hmts22RvW2LZqGn6W2L3kkECcLn+eV2J7+29O/2yHnPIwaguko/tKAAB3MmNXLiiGsIO763eiGGvyUmdo5kJlQs/aDoqJWbTdoKF0l0gfUe59/gUNQIPO2gjdN7UXpYawNwfV8S3T/RbUByfJH96Zm7iA4Xo7ZnMUFsNVdFgwrb8/MWo5EWnYWwXbtiSLbp5Gg7Tq5dHRmgZMql7DSoK1XU7vZfVcdQFBA/18YzxcfeWnn5zMSDNRRsQUhvttqIkHDmVd26imDsDNxqz9ERIUYbn3q1Xaaff6hDt5HT4xdUUVQ165JgyI1XJzNd/3Q3LjLZ2CRHoXUT2hICfo3sKzS+27168/H05wyKUWwRkJx4Dvs8/q/YlEwc1kxU7nbMFRJHqzQDWWo4jehwWlvbvoVpIheNYXDYF/RuycVL299mjeHuRrorNR7v+2N3sEBpFupPEOUIH01Xn8DZ295goLPkNGPqNJnHIJ2ENpripWXFDrzQka8KUNQORcBjtFJfX+X8u+5N5aFZmeEYYkpGCCsh5lnS+JOLN3MEgV4w31nSs6EqOuNVK683tUStCziEK/edKxu6WeRSrcwP96+vcGlzpLx+ZZ4uZpotYerJvElXbGHit3Pxd3Cko7u1mP3GsCdMDFYpJyXDpMg7X6jrS2H7pWzCqbADQlZF3DThLw6pcZ5bxQJPyRRNck0MFRCA11MMuub5GP9ZHC6rGnJdDUoz4/sQUlafYffG8PJe0ysNLxC0+a/W3RujoVRvoSElbl1g7mq94/FDruJxCCSSqnctC0JQfxSb7SKiEJ/CABsv2U4+pWIsTj2o6rqh7BO/fb3WEGSAJxiedz8NiqwlYBxO2kPBWCAzw1t5GZLTNScS2uuynaEG
+ ACrJ8pqp
+ sTCbkNuMKrHYvLQKjtWj4r+GAQU1ejvOVZjc+ibV80r9QbqTCOYAnXVr1uSEaWb5m1Y1A0RUEN7z98tkEa1KiSN6RjDqEyBqk0U3yUA09H1G2gk1f+FmMbb5/ioJY2DFitEcWnk5oEbHusGDWK9L9sUCzRekvfDbnPkS7DMZ3LvtalCE/NALHxKrMzOlHSagQ1BXuLEO/8IbPKkdUPsHqiHHf2lnWG/NOkILJIS68FotU8C7hBH+3Xerusn1YUo3oMfgD216v1XkDy72A5GeyHsOK2CYgCbNFJgy/FDzm6axsKaGFtdItGgh+oDDsCAI4kJAi0HTZ5fRFSpBujeI+DIXXAf5Vp7RycbLUfmkV6XdFvlJATGoG7hvOhrUENJna+ur4prKBRHp2f6rd1C8DVUb1M56WXEuziUdPC1HTfNjtQxmmCH1THTjMGcNskWq94vcEin8odZm0dl2AQSGccQPG+z2yt77XRSYzuztIgK8SxIA9cReSB/2cTbhgD72npBJ7QlyHWvry7ewfoy5HMuUpohFpm3nPfHDOg0oJt3vePcQP22VVmm9XqM7ATSrczds7l7RVk8Cd0VhIHAFz58cVGvzPazn82bqjFASz1AUoa7gYTmW1Tjaw4ERWpf52rKnfCq2BwnFUaIyqvTknPhPZ+IrBzBbkn0NN
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -146,40 +147,51 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/16/26 17:26, Lorenzo Stoakes (ARM) wrote:
-> On fork, dup_mmap() clears the anon rmap of a MADV_WIPEONFORK VMA in the
-> child, leaving it unfaulted, but retains the parent's page offsets.
+On 12/15/26 17:46, Lorenzo Stoakes (ARM) wrote:
+> A swapped out large shmem folio is stored in the page cache as a single
+> multi-index entry, which however contains the swap entry of its first page
+> only.
 > 
-> If the parent VMA was faulted in and then mremap()'d, this violates the
-> invariant that an unfaulted anonymous VMA has page offset equal to
-> vma->vm_start >> PAGE_SHIFT, triggering the assert in assert_sane_pgoff()
-> should the child VMA subsequently be split.
+> mincore_page() as a result incorrectly looks up this entry for every page
+> in the folio's range and checks the swap cache for the first entry only,
+> thus misreporting residency.
 > 
-> Reset the page offsets when clearing the anon rmap.
+> This is an issue as the swap cache may contain only some of the folio's
+> pages if it is partially swapped in.
 > 
-> Fixes: 613562c29fa6 ("mm/vma: introduce and use vma_set_pgoff()")
-> Reported-by: Manas <manas@hacktron.ai>
+> For instance, madvise(..., MADV_WILLNEED) could read in only the first page
+> of a folio, after which mincore() reports the entire range as resident.
+> 
+> Fix this by introducing shmem_swap_entry() and using it in mincore_page().
+> 
+> This function looks up the entry and its order under the i_pages lock and
+> offsets the swap entry to that of the page at the specified index.
+> 
+> While here, de-duplicate shmem swap sub-entry lookup with
+> shmem_swapin_folio() in shmem_swap_sub_entry().
+> 
+> Fixes: 809bc86517cc ("mm: shmem: support large folio swap out")
+> Reported-by: Hang Zhengyang <hang.zhengyang1010@gmail.com>
+> Closes: https://lore.kernel.org/all/20261206042154.2023282-1-hang.zhengyang1010@gmail.com/
 > Cc: stable@vger.kernel.org
+> Reviewed-by: Rik van Riel <riel@surriel.com>
 > Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 > ---
->  mm/mmap.c | 2 ++
->  1 file changed, 2 insertions(+)
+> v2:
+> * Factored out a helper for offsetting into a large swap entry and used it in
+>   shmem_swapin_folio(), as per Baolin.
+> * Collected Rik's Reviewed-by, thanks.
 > 
-> diff --git a/mm/mmap.c b/mm/mmap.c
-> index 7618e72766a5..0471c8d41b71 100644
-> --- a/mm/mmap.c
-> +++ b/mm/mmap.c
-> @@ -1772,6 +1772,8 @@ __latent_entropy int dup_mmap(struct mm_struct *mm, struct mm_struct *oldmm)
->  			 * don't copy pages for the current vma.
->  			 */
->  			tmp->anon_vma = NULL;
-> +			vma_set_pgoff(tmp, tmp->vm_start >> PAGE_SHIFT);
-> +			vma_set_anon_pgoff(tmp, tmp->vm_start >> PAGE_SHIFT);
+> v1:
+> https://lore.kernel.org/r/20261207-fix-mincore-large-shmem-swap-v1-1-a6b7a0e56ad4@kernel.org
+> ---
+>  include/linux/shmem_fs.h |  1 +
+>  mm/mincore.c             |  5 +++-
+>  mm/shmem.c               | 66 ++++++++++++++++++++++++++++++++++++++++++++----
 
-I was briefly wondering whether there should be some anon-vma reset helper for a
-VMA.
+This is ... mostly shmem.
 
-Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
+So I will take this through core.git ... once we approach the new year :)
 
 -- 
 Cheers,
