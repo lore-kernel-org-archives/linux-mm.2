@@ -1,94 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 173E0606A690
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 02:30:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9E5E3606A685
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 02:35:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=vlazJyfR
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=NcJAf5YT
 Received: by kanga.kvack.org (Postfix)
-	id 304D96B00EF; Tue, 15 Dec 2026 21:30:49 -0500 (EST)
+	id AA8086B05B1; Tue, 15 Dec 2026 21:34:59 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 287DE6B05B1; Tue, 15 Dec 2026 21:30:49 -0500 (EST)
+	id A58CA6B05B2; Tue, 15 Dec 2026 21:34:59 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 176A56B05B2; Tue, 15 Dec 2026 21:30:49 -0500 (EST)
+	id 96E4B6B05B3; Tue, 15 Dec 2026 21:34:59 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id E5D4E6B00EF
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 21:30:48 -0500 (EST)
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 6D7A56B05B1
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 21:34:59 -0500 (EST)
 Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 580CA8063C
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 02:30:48 +0000 (UTC)
-X-FDA: 85548268176.02.54CC612
-Received: from out30-112.freemail.mail.aliyun.com (out30-112.freemail.mail.aliyun.com [115.124.30.112])
-	by imf10.hostedemail.com (Postfix) with ESMTP id DDFAEC0002
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 02:30:43 +0000 (UTC)
-Authentication-Results: imf10.hostedemail.com;
-	dkim=pass header.d=linux.alibaba.com header.s=default header.b=vlazJyfR;
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id D0C93C05E5
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 02:34:58 +0000 (UTC)
+X-FDA: 85548278676.02.9D356D5
+Received: from out30-124.freemail.mail.aliyun.com (out30-124.freemail.mail.aliyun.com [115.124.30.124])
+	by imf17.hostedemail.com (Postfix) with ESMTP id F12854000E
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 02:34:55 +0000 (UTC)
+Authentication-Results: imf17.hostedemail.com;
+	dkim=pass header.d=linux.alibaba.com header.s=default header.b=NcJAf5YT;
 	dmarc=pass (policy=none) header.from=linux.alibaba.com;
-	spf=pass (imf10.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.112 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com
+	spf=pass (imf17.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.124 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797388246;
-	b=BSA/9n9n14pKM2RH7sP6YIhq3xK53R9ZN2OwRB/u4xLovv1PhQJn1HQPEIs8y4h2oEkuzg
-	UhQtO+bQW0Z8zryuq3xKHxfMf4LRQyIa4GF72/GTamY65gqQ3fFPiISK+Kcp3+9C5LiidB
-	w4d4EFjBt+VlkhYefeMM6HUIxcfh9aM=
+	t=1797388497;
+	b=CgxAwYbxKcaaPrS1FCnn7IX+3rKVVRCxUWPWfYg2evDKUs3b3rYzGG7lJAK3Jz41GGrpJE
+	oMGQdOd22FsoXm8uxmf21dKO03CFinydRe4MhH7e8ECyFRwAgWPTi2myyMqxc1WvMgnpS2
+	gWt7j6foBDvL5KI+Q4MWEBjuSXkaYFs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797388246;
+	s=arc-20220608; t=1797388497;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=oxUT6G7F/TSvwkcn7J7FtXGawYx6cb5WT8LLOJAHTZs=;
-	b=oeDnRTMK4RyuRHCSvSlhznp73EEmojRc5Hio+crEQsgXRCoIv9ioUQRVbGhHojMPq84F0S
-	uC8OdYOB5VXcf0szhPRsaUWZYuxgAr5XjccUbUGBXBq8OkUA0VnON9oYmj2Q7z0LkQBgca
-	EjwrH50Q7Hs1UZmO9s5Kfnnp/9kF2Jc=
+	bh=F8TnhvByE56brWPcRvpW2Pdx1kfwUqf7ZR66Ao7pa8E=;
+	b=149jUykCkGbiIFIuzn5u9C4DoHkjKRAbgcJ3X7nAaOLDB9m5xvRtW56+932UqxEGaEHk0N
+	TvOwcuP/7GUQyTDrlnuLdJVcllryrm26LOQg/FrDDREWoq4S2SrKGsxmFfiqqLiUs8jE7f
+	az7XwCwn00I6F/C75kU/fpr+jI2Xi7M=
 ARC-Authentication-Results: i=1;
-	imf10.hostedemail.com;
-	dkim=pass header.d=linux.alibaba.com header.s=default header.b=vlazJyfR;
+	imf17.hostedemail.com;
+	dkim=pass header.d=linux.alibaba.com header.s=default header.b=NcJAf5YT;
 	dmarc=pass (policy=none) header.from=linux.alibaba.com;
-	spf=pass (imf10.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.112 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com
+	spf=pass (imf17.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.124 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1797388239; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=oxUT6G7F/TSvwkcn7J7FtXGawYx6cb5WT8LLOJAHTZs=;
-	b=vlazJyfR4wO2vfT0HwipRACrywfOv9DE6nwCw4lk4ZwzwR8gZdp6VKTX6DgVRSzZV7kpcNt4nNRuyfSQke30iWrWtv3jxxljaIbkPdOPhah0l+nKvWkkuAZM6/hYVvG7YCgl6Dr6KiHfKO5NU2mjhHMKV6ss+8nEshe035qCGBo=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R351e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033045144198;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=16;SR=0;TI=SMTPD_---0XHVr5cu_1797388236;
-Received: from 30.74.144.139(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XHVr5cu_1797388236 cluster:ay36)
+	t=1797388492; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=F8TnhvByE56brWPcRvpW2Pdx1kfwUqf7ZR66Ao7pa8E=;
+	b=NcJAf5YTtS1Y1OBREJj/sKtc4reslJR2kJO/0guZUqhLi03dsEPnKjisX0BvVaUUptRVUM4DyM/oHk57sJ+rrCEB6NcNOIw8L5lO8BTAETyYIuZzSJGMlP76AVzHR85lP6JBozMAviislvhblLDsEq58PT16AM4LF8JZQ8+H16Q=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R201e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=14;SR=0;TI=SMTPD_---0XHW16le_1797388486;
+Received: from 30.74.144.139(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XHW16le_1797388486 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Wed, 16 Dec 2026 10:30:37 +0800
-Message-ID: <4f99c6d8-ace9-4bcf-92cd-429c63710634@linux.alibaba.com>
-Date: Wed, 16 Dec 2026 10:30:35 +0800
+          Wed, 16 Dec 2026 10:34:47 +0800
+Message-ID: <32098079-8c15-4a07-973a-f5fc52d50409@linux.alibaba.com>
+Date: Wed, 16 Dec 2026 10:34:46 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm/huge_memory: fix oops when splitting folio while
- migration frees it
-To: "David Hildenbrand (Arm)" <david@kernel.org>, Zi Yan <ziy@nvidia.com>,
- "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>,
- Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
- Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
- Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>, Kairui Song <kasong@tencent.com>,
- Yeoreum Yun <yeoreum.yun@arm.com>
-Cc: linux-mm@kvack.org, Linus Torvalds <torvalds@linux-foundation.org>,
- Chris Mason <mason@kernel.org>
-References: <20261215-thp-split-unused-v1-1-f5e33a802162@kernel.org>
+Subject: Re: [PATCH v2] mm/mincore: use correct swap entry for large swapped
+ out shmem folios
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, Hugh Dickins
+ <hughd@google.com>, David Hildenbrand <david@kernel.org>,
+ "Liam R. Howlett" <liam@infradead.org>,
+ Suren Baghdasaryan <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
+ Jann Horn <jannh@google.com>, Andrew Morton <akpm@linux-foundation.org>
+Cc: linux-mm@kvack.org, Hang Zhengyang <hang.zhengyang1010@gmail.com>,
+ stable@vger.kernel.org, Rik van Riel <riel@surriel.com>
+References: <20261215-fix-mincore-large-shmem-swap-v2-1-c962f32550d3@kernel.org>
 From: Baolin Wang <baolin.wang@linux.alibaba.com>
-In-Reply-To: <20261215-thp-split-unused-v1-1-f5e33a802162@kernel.org>
+In-Reply-To: <20261215-fix-mincore-large-shmem-swap-v2-1-c962f32550d3@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspam11
-X-Rspam-User:
-X-Stat-Signature: s7z99huxsinetians1bdroiod3rmupog
-X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Stat-Signature: ixo6x88do6ietfjh9xfo8o54afeanzcr
+X-Spam-Status: No, score=-25.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	UNPARSEABLE_RELAY,USER_AGENT_SANE_1,USER_IN_DEF_DKIM_WL autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: DDFAEC0002
-X-HE-Tag: 1797388243-82961
-X-HE-Meta: U2FsdGVkX1+NZKY7caWKNWmKlU22AqQ/Z4FAUZxEn5UH277ivxR4Vgx8kGfMBchy30P2Sb2lQULuxMWx7dJEbLsNiaMf7ADm2ntZBP9pJP1VWVVcg+1BI4Ic7NW+0NHBUSEfYNBqBch4u5/SNoOq6HKb8/l2MTw88iZd9YpEHW5sR2kiV0YTW46Ja0+s0dt3p9N5X4z4OXGC74DR29z9tpIvV4o3HPzwewFEuSzj1zIM1DKpzxcYLiHlVKxROlFAiwLpRHrQRYCY6fYE5APZUzXjQ2tE9SlwUxLnUJHoDsb0XZ5mUlrqaYt6VfZWitDLwCKWzPJBS+tspIhx2paKk5NXUnJpalNoqtrBDwjLhLeeg6ctZVNP4w+7cd6FC05lMQ90s06RtuUNPyRyJ38doKjoGDJo5cwWbymgYQQPBgqqagIWeoh464Uao+FcZJ5JXoZ2p09IDD6CPwtGhDxJz+g74+ApYek7L/maGhRC0cMdfJ35Qdg/ZPP102H+OXC34QuNX9vdK+P7Z7ovPIcZY4BCKwplYGqU+HXO57+uiU68YTOC2hr+ekFIG0J9SVuws4QTL2A4qsEHN0AHQtpzO8Kkgv5cy9/YjwfnfXCsWf14KPOnWE/K6jYP/yO44seamt9Jb2PSKwVCRxoUc59mPVU3PdTkJr75yf7bzq/26O0Q8KN9SHEEnkLSbBMlvcxfarjRNMtQj0kFFMJZZG9buJbXBs59C5SSpf5JHpgqNJRV1Gc5kkKtsx+Cew7XDf1DrpiCbT3i3xXs8F+u8ZFsfMn74zyUejCAq0jnRbZ3ZIWrtlTT8uSTRVA+z4Ir4izeybmcseguJjZ+kSHOBEVxUCboRYNNH8r3MnzzdB6ifntkKVMNntwdX71jVmZ9fTtONNO7ccrW7R8AY3/Zz//08cwCMV8uXxNPkKc5xpMdeUviS8i8XwDw9wzXD6sUX9jDNyfKEbQQpt3+9E0LgGG
- TdSzeEG/
- GOpSBXIWvOav/oaaS3Ruvbwdq3w6XQ0Zzp7IZRwuKGdUR0ZrP18NVfXARWH3YgmfWy9M74FaiRdcKgml8oI94FrJxHvu2m6LD3k7BgfKcsciKjv43pYkuO6lvMgW4HVPzt42HAMgCinaLPKakqYia4uEsOt9k6/7CVNdDTqnfi1rpNogOefCF62QJnaiUYRGON/wIvdLQjG8Yakx1bF6KMNRIFqYyYNVxhe0YF0yNNqfXAtKYEjLyjIk+t+ovm74uRkNEHfaxmlbKH7IZvbM7i9meiZSU0/xdqJ/wq4AEZjzj11xIXLpYnlXGRYoLWOAGTWoB9YE2AeJswBP2OSzhj6jjY9SrtwCRO4LoqZOdlPSaUBi/PPtBXE31x0jli6hqoClFn7HE0Wrmkvdtg0m8Fbg+paeDCMnQZ34ARxsBWR7iaAbzJ4EOL7vNJDImhY+RE0xwUu4YKTZL2K1ER/f0lBcRvVTjaffwHZeln/1HuUuJJuFv+mBZBrLX98uwPhpHRPiTEYq+js4Wqqg=
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_1,USER_IN_DEF_DKIM_WL
+	autolearn=ham autolearn_force=no version=4.0.1
+X-Rspam-User:
+X-Rspamd-Queue-Id: F12854000E
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1797388495-384250
+X-HE-Meta: U2FsdGVkX19JVaESXbieqt4KPyXO9La5sfg8qvBLx8s3Jau9pIVV8cENA6sN4UOeAToH13Ju8tEzURH0sobNSYHjdybLFqxNr2NrhTQ2iHTIVnVnf7fd8w60LSSspMuNaoBhW4YiicoznfsWr0bYNTWkiy+gk//6dwS7R09sDjd3sTnez80wPHGy5BTpU42V5mhHRbZu0+dGyaiuQ51A/lvIBmckGoR7XqicP52Y2mktTqjKxsfYMynmx6VNSjIMH5Zv64eHdOvwOsCEGU0tXBeD8Hjm7hJY/9Na+GidTYMog/JFoW2ea/L01oyUmOU67xoBRcQ+J7v8rw0FYWgWL4b8+Pk932gTkIt/yOaxSye4OpP4fR8DaEbPC93qqEHr+K3JOgLFYPpY0LnyarSs1IewfuAL6pAdVAnLkM4nQPwhPvk5uBlBtRmemHX7ycPKAjdrkUfgmpSKj++qzdm+GGYJkGzf9n03j5B3aZIyKlmYwcXBPY4KnRuFYR+2VxXG7WjZH1bxWcTpriu1qJrCUeJUU4PagMSb/DRzJx1F8rOiAb7LHXALqW3fkVBd6e2hzA+nPv2zlsfuVn4BSn+SQRFlxpA70FaJR+GyUjdSeEHqkVzUo36QfUJJYyt40lwnpCfk/O7miG0XzelnEZZFL2VnX0rSqQY36sYeWXItKnsrFGk2OGo/OUGGLSMupag+sSPyocvO+ht+5UQudmBzsLkKFRgloUCAaNsBcb9NjVUZ4L9NQKGxTUIcxsr7L0dJjK8Og/dbFEd4421yPhkRB3ftpmTpHBBB2h4/GhV2G+2qfJsPVPKBC8JLkfgiAHP+AwF3JGcIY1RYu1vEom0O8rM8nWxTDJQzykdtSzGXX5y1n8jQZbxEtv2xOjhnbs4xOl05bnlU/dvAgvgVzjsoZLYyscxSf7Ck+ACB9Vlkw3Kb36p7r/1eJEWfICBU6fhB/aMNUNzkLkmHsVI/zX9
+ xVxCN2Ox
+ v5RXRgAFxDE/BJdEbJ4D7R6503Sd1LD2HPBQY5ZYt/tzmyT6vf7HPfJawcpdHYO4tc6LTid+vI5EUgWwqrFgo5cqqcZCQlWTM4SefD3IAXSFn+1JccE+2xT3PfqbKrNOP0G3F1aG5Wl+l8OY25GGknhRCzrORrmlXxL3CXJkJoNqkUfuFW41DM+kvesz1524ch5XYXkJlhpVqB/z1mAQa8Kh7I8S+5HHWObXtCEGzNButxdYGmsOBTa/ePZ8CFpbZ/LwGRpbDDX74vVna1Q2mOPiWB/OTdlB2qaFahE48iAsqAnVMa8zd0pDzS1aJs+YzVxZeAZSBS1FbdAYLnjFin+6O4Gi5auIr1CZyT2u5/A8L87HXhDZ0zY0B61mddE0gGw64JQd4pzv3BFkx6SezqgfMhqZFR3CL6tfx5HCIkcmU1en4tn2nNKYgcwpq31wSz38Dii/pKwNpGF9iQxqa4CCtOnUNaFW4cDywmwVUaXwwpUL23Q4++C3Ur38SNYUoMwQj05f/WSsz+RT4rpjVA1FtJpjlkpM/P0gEmhzgQMMCZkWHtC88/DNNpqI/vDTpSRSi1gOz++kFsjR2CdNI4ak8QrrxfuqnIvtiKMZUcSIY9bVUn3BxEaCaodQBHm8SrSMuq6TWUtC7Z9D2K3D2hmnWOS4oCRMRHRTPBUc+7s404rCRVfKU1zmKexq2PGB9L4FM
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -99,45 +98,106 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 
 
-On 12/16/26 6:04 AM, David Hildenbrand (Arm) wrote:
-> The deferred split shrinker can race with migration of an unmapped
-> anonymous THP that is about to be freed and trigger an oops.
+On 12/16/26 12:46 AM, Lorenzo Stoakes (ARM) wrote:
+> A swapped out large shmem folio is stored in the page cache as a single
+> multi-index entry, which however contains the swap entry of its first page
+> only.
 > 
-> Migration will skip anon folios with a refcount of 1: when they just
-> got unmapped by their user and are about to get freed.
+> mincore_page() as a result incorrectly looks up this entry for every page
+> in the folio's range and checks the swap cache for the first entry only,
+> thus misreporting residency.
 > 
-> However, a THP stays on the deferred split queue when it's isolated for
-> migration, unless migration manages to split it. If migration races with
-> concurrent unmap (e.g., MADV_DONTNEED) that would free the folio, migration
-> sees a refcount of 1, and drops the THP without putting it back on the LRU.
+> This is an issue as the swap cache may contain only some of the folio's
+> pages if it is partially swapped in.
 > 
-> If the shrinker grabs the THP at the wrong time, it can end up splitting
-> the THP that is no longer on the LRU:
+> For instance, madvise(..., MADV_WILLNEED) could read in only the first page
+> of a folio, after which mincore() reports the entire range as resident.
 > 
->    migrate_pages_batch()         deferred_split_scan()
->      folio_ref_count() == 1
->                                    folio_try_get()
->      list_del(&folio->lru)
->      migrate_folio_done()
->        folio_put() // 2 -> 1
->                                    split_folio()
->                                      folio_ref_freeze() // succeeds
->                                      lru_add_split_folio()
->                                        // oops on poisoned folio->lru
+> Fix this by introducing shmem_swap_entry() and using it in mincore_page().
 > 
-> This race was possible before commit fea0f0ed65e8 ("mm/huge_memory: move
-> anon_vma handling into the anon split helper"), but harmless, as we didn't
-> allow splitting unmapped anonymous THPs before that.
+> This function looks up the entry and its order under the i_pages lock and
+> offsets the swap entry to that of the page at the specified index.
 > 
-> Let's fix it by refusing to split folios that are about to get freed,
-> which doesn't make sense in any case.
+> While here, de-duplicate shmem swap sub-entry lookup with
+> shmem_swapin_folio() in shmem_swap_sub_entry().
 > 
-> Fixes: fea0f0ed65e8 ("mm/huge_memory: move anon_vma handling into the anon split helper")
-> Reported-by: Chris Mason <mason@kernel.org>
-> Closes: https://lore.kernel.org/r/20261215141331.35341-1-mason@kernel.org
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> Fixes: 809bc86517cc ("mm: shmem: support large folio swap out")
+> Reported-by: Hang Zhengyang <hang.zhengyang1010@gmail.com>
+> Closes: https://lore.kernel.org/all/20261206042154.2023282-1-hang.zhengyang1010@gmail.com/
+> Cc: stable@vger.kernel.org
+> Reviewed-by: Rik van Riel <riel@surriel.com>
+> Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 > ---
 
 LGTM.
 Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+
+> v2:
+> * Factored out a helper for offsetting into a large swap entry and used it in
+>    shmem_swapin_folio(), as per Baolin.
+> * Collected Rik's Reviewed-by, thanks.
+> 
+> v1:
+> https://lore.kernel.org/r/20261207-fix-mincore-large-shmem-swap-v1-1-a6b7a0e56ad4@kernel.org
+> ---
+>   include/linux/shmem_fs.h |  1 +
+>   mm/mincore.c             |  5 +++-
+>   mm/shmem.c               | 66 ++++++++++++++++++++++++++++++++++++++++++++----
+>   3 files changed, 66 insertions(+), 6 deletions(-)
+> 
+> diff --git a/include/linux/shmem_fs.h b/include/linux/shmem_fs.h
+> index f89b4b151133..fecdc466a614 100644
+> --- a/include/linux/shmem_fs.h
+> +++ b/include/linux/shmem_fs.h
+> @@ -171,6 +171,7 @@ static inline void shmem_uncharge(struct inode *inode, long pages)
+>   #endif
+>   extern unsigned long shmem_partial_swap_usage(struct address_space *mapping,
+>   						pgoff_t start, pgoff_t end);
+> +softleaf_t shmem_swap_entry(struct address_space *mapping, pgoff_t index);
+>   
+>   /* Flag allocation requirements to shmem_get_folio */
+>   enum sgp_type {
+> diff --git a/mm/mincore.c b/mm/mincore.c
+> index 0fe50f8a7e62..1e4e8ab3bc57 100644
+> --- a/mm/mincore.c
+> +++ b/mm/mincore.c
+> @@ -107,9 +107,12 @@ static unsigned char mincore_page(struct address_space *mapping, pgoff_t index)
+>   		return 0;
+>   
+>   	if (xa_is_value(folio)) {
+> +		softleaf_t entry;
+> +
+>   		if (!shmem_mapping(mapping))
+>   			return 0;
+> -		return mincore_swap(radix_to_swp_entry(folio), true);
+> +		entry = shmem_swap_entry(mapping, index);
+> +		return mincore_swap(entry, true);
+>   	}
+>   	present = folio_test_uptodate(folio);
+>   	folio_put(folio);
+> diff --git a/mm/shmem.c b/mm/shmem.c
+> index a5713109c843..783e4ac07471 100644
+> --- a/mm/shmem.c
+> +++ b/mm/shmem.c
+> @@ -1238,6 +1238,66 @@ static bool shmem_free_swap(struct address_space *mapping,
+>   	return nr_pages;
+>   }
+>   
+> +/*
+> + * A large swap entry is that of the first page in its range, so if index points
+> + * to the middle of it, offset it to get the sub entry.
+> + */
+> +static softleaf_t shmem_swap_sub_entry(softleaf_t swap, pgoff_t index,
+> +		int order)
+> +{
+> +	pgoff_t offset;
+> +
+> +	if (!order)
+> +		return swap;
+> +
+> +	offset = index - round_down(index, 1 << order);
+> +	return swp_entry(swp_type(swap), swp_offset(swap) + offset);
+> +}
+
+Thanks. I like this. :)
 
