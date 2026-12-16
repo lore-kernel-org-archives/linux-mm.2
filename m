@@ -1,147 +1,124 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6C943606A68C
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 20:18:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6D5F760739EE
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 20:21:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=AtfPzVTo;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=AKPXwg/8
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OBIzrrkK
 Received: by kanga.kvack.org (Postfix)
-	id 909116B0657; Wed, 16 Dec 2026 15:18:18 -0500 (EST)
+	id 89BE46B065A; Wed, 16 Dec 2026 15:21:22 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 8B9A86B0659; Wed, 16 Dec 2026 15:18:18 -0500 (EST)
+	id 874C06B065B; Wed, 16 Dec 2026 15:21:22 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 7D2486B065A; Wed, 16 Dec 2026 15:18:18 -0500 (EST)
+	id 7891F6B065C; Wed, 16 Dec 2026 15:21:22 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 539FB6B0657
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 15:18:18 -0500 (EST)
-Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id E1B0B80B3B
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 20:18:17 +0000 (UTC)
-X-FDA: 85550958234.19.E0388E1
-Received: from flow-b8-smtp.messagingengine.com (flow-b8-smtp.messagingengine.com [202.12.124.143])
-	by imf10.hostedemail.com (Postfix) with ESMTP id AAE39C0010
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 20:18:15 +0000 (UTC)
-Authentication-Results: imf10.hostedemail.com;
-	dkim=pass header.d=bacik.io header.s=fm1 header.b=AtfPzVTo;
-	dkim=pass header.d=messagingengine.com header.s=fm1 header.b="AKPXwg/8";
-	dmarc=pass (policy=none) header.from=bacik.io;
-	spf=pass (imf10.hostedemail.com: domain of josef@bacik.io designates 202.12.124.143 as permitted sender) smtp.mailfrom=josef@bacik.io
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 07ED86B065A
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 15:21:21 -0500 (EST)
+Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 893BA1C44F0
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 20:21:21 +0000 (UTC)
+X-FDA: 85550965962.18.7F4796C
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	by imf31.hostedemail.com (Postfix) with ESMTP id AF6CD20013
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 20:21:18 +0000 (UTC)
+Authentication-Results: imf31.hostedemail.com;
+	dkim=pass header.d=intel.com header.s=Intel header.b=OBIzrrkK;
+	spf=pass (imf31.hostedemail.com: domain of lkp@intel.com designates 192.198.163.12 as permitted sender) smtp.mailfrom=lkp@intel.com;
+	dmarc=pass (policy=none) header.from=intel.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797452295;
-	b=3+m3bVuS3nWFQ0JXPKziZW01n3wkVFxfMNcDG2MvoI48IjzDXRTF1spPGv0Do/VkRtFNw/
-	s2CfSosrBnfFCOD67pPcf575WvtJG6I5hlj2HWt+K+q9R3Iol4P0BGMRnMKgMzpGBJY6bw
-	fBfYEMBOSFqMEQI6Unqfxw79SHzsGmU=
+	t=1797452479;
+	b=FuhYWZ4lSNUkJbZFTXVF8EbKxdUIMO9+bLjXebrbkwnwrw60q7PUubWgfS2OrttVW/h2WF
+	WFQ3aXqBIvbWED1DBNhnrAeMiFVlRR6Yht6Zb24Xb92JCWiUacJV8FTDcVMGmfBueNysyf
+	L5/kNmKTTemmS6db04UGEHDfQQ/Phok=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797452295;
+	s=arc-20220608; t=1797452479;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=PsCHNl6p1iFPgJujP4FAS5+UL4BRGDQyC/5C9FRM9UE=;
-	b=rJeIDA7YZQ835oZVBpGFOL6oUI6aFXvo6F2N4AzbldfGFBVdTzaCu38Ts7j8y+IvS8R7hu
-	VjjK9LGusblGLVaH39BIQudDdGYlEJQ8M4BX/12K61VYUZK4si1ZmNP7lle1b/vZCtH3tt
-	FiY2ass+4vz9RLGdy1MbAnfyDQOKwPM=
+	 content-type:content-type:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=K8eZ+jtfRKbUa8drLFxdWxPKmOCHObcDgjxYCoyedbs=;
+	b=FAy8+xkHUjhasDpi2Wn3Vh0Z2msHHWhhwfeDSgPFDWprL4D37YEHeFd9E4MU+0irdcLKyL
+	WiSKMUkSVzX8hXE138ld5TBf/t/0arZHnP7eWcrtJuNyZkwx2wJgHm6pFADrXO7BdM7be0
+	MQyX4ESSgOLI/jkDrZR6Zf35Ehh7KO8=
 ARC-Authentication-Results: i=1;
-	imf10.hostedemail.com;
-	dkim=pass header.d=bacik.io header.s=fm1 header.b=AtfPzVTo;
-	dkim=pass header.d=messagingengine.com header.s=fm1 header.b="AKPXwg/8";
-	dmarc=pass (policy=none) header.from=bacik.io;
-	spf=pass (imf10.hostedemail.com: domain of josef@bacik.io designates 202.12.124.143 as permitted sender) smtp.mailfrom=josef@bacik.io
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailflow.stl.internal (Postfix) with ESMTP id 088671300187
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 15:18:15 -0500 (EST)
-Received: from phl-imap-04 ([10.202.2.82])
-  by phl-compute-02.internal (MEProxy); Wed, 16 Dec 2026 15:18:15 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:message-id:mime-version:reply-to
-	:subject:subject:to:to; s=fm1; t=1797452294; x=1797455894; bh=Ps
-	CHNl6p1iFPgJujP4FAS5+UL4BRGDQyC/5C9FRM9UE=; b=AtfPzVTo5311U26MBw
-	GgkaFNlneirtsLd3iWlRO2ZJSd9h1bj/0GyMvjf7MGaPvpknHK0zeFVeU/KRUK2j
-	6nGGCiNcvkINhUjc91GxCv//ZszWDMNPsZ/9W4fbinekgR3vChL1UGYxtTRK8XQU
-	M8j2PjIB5ouzNcISxq47CDA+u6D+4EZVuIZ8vM/+OnlnR4lAzM3KzL0VYOyq3u9O
-	Zh6eL08zprLNLWO1I6Dxc3nt58RtEiP0kYO9edB2iu7zj+xOF1tsmN/WEyBjffzB
-	T9xLimbuvVoCX/49mrmC7U3+EEr0knb8JVVx4gmjAoAyMU8fxv7cJeZSX3rVGXkf
-	AAUw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
-	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
-	fm1; t=1797452294; x=1797455894; bh=PsCHNl6p1iFPgJujP4FAS5+UL4BR
-	GDQyC/5C9FRM9UE=; b=AKPXwg/8CbzBKKSLVe4yQsf+W3zpBEhuRBOwdLhUOHAu
-	0CQxRLWLFI4mL6CA7NqlclUX3SwiMU7oCMkzKuBvXLQJmVBfAeBG6bAj9pox4sjr
-	cV1Sa+QX2YFNdI+SqoQFtOGXnCOC2VP5LATO40v0aiKpcxZLCocZFZgirBMM34/Z
-	ZZmTgqGnJe6dhKvUekz/xW2d8NXOxwdLcnXmktMlqDlVARJGDpPT6RtDJwLezzFh
-	lwyeVLNMw5Y5765kJRo7kLR7APfWQozmZWcGtuRU5yWFr3jtarllhM5BJADulgH1
-	pdZZ245d+osRDdvh+4napAB9sYg5QaN3Fe5jYSEyuA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=bacik.io a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797452294; d=bacik.io;
-	mf=PGpvc2VmQGJhY2lrLmlvPg==; rt=PGxpbnV4LW1tQGt2YWNrLm9yZz4=;
-	s=fm1:rsa-sha256:U17gNXrFi1NtUqYIdNnZIRzkS8ToAy8IOXNLgKS/quBlCwq
-	wS+TOrGd/pqSHGPDRu/TaA+BirahF2M9flUiHITrgU6aDv5VUcj2wCp0FnuVytj+
-	XTqe5DFMxQILgkZKxRb2aK4r/8e7k4iBb8LgaRyBKzDslSZtTwd1inLh4F06Wun1
-	SrAJjC5BE05PLYDaakj6t675bl+/lCl92Dt0p8doqswqNSKw4+J9DQzTR6JkE++8
-	F22/8l+xgACz1pWpk3ECeDjNTyVPQiW+93EHLzYy0zlYGTE0GauTtMFK2TJO36Ev
-	reJJCwFO3yDB+YUV1ptPoqyRDjuapfpuFIi1pdg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=10;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:651QeRkyJHQaLdE//8eWHXiWRuw1kCnHO+oN9HTL6mM=:rMK7lntAU4pgmU7NivkRl+TzHurXRfD3j3KF8fivq5A=;
-X-ME-Sender: <xms:BvIia_2hVS6Af4tO2HXhbdgTap-L2SjV8jm2ICuVjo0E4P046Eugmw>
-    <xme:BvIia44aykDJAxp9R5gk8wvUID376e886LlBuXZrgpBWtDJoJEwH-lZzBMUl0oLS_
-    wY4XCd_VtTYCB_sSyQtol0qBUqHYmfaCWFVqOFDRBfo1TRZGla6Aq8>
-X-ME-Proxy-Cause: dmFkZTExQOI8v/oa1Y+pRlz/xhpMPgx5h5v8Yk6Ca6QwJLCHcAcBsyDFTR/9xtc6h1r++i
-    aGAnOy2dSa4KbRUHSZ13G3qLs2dvfd0Q4m5iOdVf+mLFgU75TMrn4QuR2nKIv2Cxs5zunj
-    6NlRm5YctzutBOPyALwx4wjDb9MxEOgazv4OHrK//ogzY+C9j76fjnlqGlBhSQOJ3h4g7X
-    2kcNXeOB6knltgkPR6N+gIt9Z7BfKdtBUgCreMNTtOnmu8xe/BU7MJyN10VQCCEfZTs9Oz
-    e4bHaUwMoMxvOk7uq+qFoAfUeyMTR3x+he1fRXd9mlXfFVw6EpTsnJAARfITgC/vpQz8nf
-    4sM1Z6RZ0ldd/IzqSs6hEaQk5HljC87yozRbA3KC1Pc/5liFxnXXB8FIYDOlTlU64b2GzD
-    X2wtcEii1nvdI+q2UFfUDQC1OntBMfDCJPPfUhvTNL8RnBEvW3e8Sd9ex7V2OBLcyk45cQ
-    ztMhItAEHQh+2oU83CGe1r4NTFJP9GBZNGPviAGfZ3wwP4i+iuQDPiTPm+sq7W69EWIuQm
-    5OuVPrmHJOsaA3KnvivnsAzRNT147odW++WgjT/6DRSy0kjNYhp2F+6rmzBLR5aUNmZnoN
-    3+1DMjhfstNueGHgF4Kzg03+qQAThcicnit3wEAXgtGl+EW4JFF+RxMePLRQ
-X-ME-Proxy: <xmx:BvIia8PAPvnubPlggoFUkM7AMSSWSr38BTCb3ksQn0xFPdZveA9_FA>
-    <xmx:BvIiazqzWt0JBsKOIksEq2Qk0msUIUg1Nq8h_Hzq3iP5JRjZNZjJvg>
-    <xmx:BvIiaxdA0YnaMAc1KuzVdtsyqVm8A5CgRr8lhVVzCAmSSHRT01cJrQ>
-    <xmx:BvIia5RTLge1VOPFQqD4tODfvrL-L0W6FywFCa7Vdbtn4dyjo8_NqA>
-    <xmx:BvIia4S86fki9Vjr7kceKHV47F9liEzOo5xRHJr_LZvVLKCfcHmhpjQw>
-Feedback-ID: i236e4a9b:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 381B1B6006F; Wed, 16 Dec 2026 15:18:14 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	imf31.hostedemail.com;
+	dkim=pass header.d=intel.com header.s=Intel header.b=OBIzrrkK;
+	spf=pass (imf31.hostedemail.com: domain of lkp@intel.com designates 192.198.163.12 as permitted sender) smtp.mailfrom=lkp@intel.com;
+	dmarc=pass (policy=none) header.from=intel.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797452479; x=1828988479;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=K8eZ+jtfRKbUa8drLFxdWxPKmOCHObcDgjxYCoyedbs=;
+  b=OBIzrrkKaMOhyfYzjbsEGJXYt8dxzm5xkZZqo2PX8X/TJMv2TI113nj3
+   HYxb4V8NTVYfEu3aI5loIwduCEhDr+OX5652rheEPGeOSP+7PeGUfvlJM
+   uVPGw3Jxu+W76aDcwYKFSuoe7BwXJFe2J61fjRY3XfYjIJ3X1NvKm72Qe
+   bm3oNOicLptGSDEyfPSCd6MLBzFa+QozCyOONvvwwVWIEt+Ho4Y2sfnhT
+   u8PxPysvhiD9S4uALTaa+ze+8xCdBMTbK2DGoVhk12dwo7U4ybm3r8oku
+   HYP92lvG+/WjHI/eLu+PN9s853lMwuevF3gfs0a9hmODEjr8+zt9qoLh+
+   g==;
+X-CSE-ConnectionGUID: FyoUScICT9y+2jaRe34SYQ==
+X-CSE-MsgGUID: xr4ygfWjSl6jz/ua9hs63Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6464439"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6464439"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 12:21:17 -0800
+X-CSE-ConnectionGUID: CTvy6T20RkuY2luKxXAGtw==
+X-CSE-MsgGUID: STxtqlmLTC+0MenSMka6Zg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="17407042"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by fmviesa004.fm.intel.com with ESMTP; 16 Dec 2026 12:21:10 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xdvUo-00000000Lop-3bdS;
+	Wed, 16 Dec 2026 20:21:06 +0000
+Date: Thu, 17 Dec 2026 04:21:02 +0800
+From: kernel test robot <lkp@intel.com>
+To: "Michael S. Tsirkin" <mst@redhat.com>, linux-kernel@vger.kernel.org
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	Andrea Arcangeli <aarcange@redhat.com>,
+	Dave Hansen <dave.hansen@intel.com>,
+	David Hildenbrand <david@redhat.com>,
+	Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>,
+	Luiz Capitulino <lcapitulino@redhat.com>,
+	Matthew Wilcox <willy@infradead.org>,
+	Michal Hocko <mhocko@kernel.org>,
+	Nitesh Narayan Lal <nitesh@redhat.com>,
+	Oscar Salvador <osalvador@suse.de>,
+	Pankaj Gupta <pagupta@redhat.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@suse.cz>,
+	Yang Zhang <yang.zhang.wz@gmail.com>, wei qi <weiqi4@huawei.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Pavel Machek <pavel@kernel.org>, Len Brown <lenb@kernel.org>,
+	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Linux Memory Management List <linux-mm@kvack.org>,
+	Mel Gorman <mgorman@suse.de>, linux-pm@vger.kernel.org
+Subject: Re: [PATCH v2] hibernation: clear PG_reported before saving image
+Message-ID: <20261217040829.uiu4UWBL-lkp@intel.com>
+References: <e3cf069554b2e274599c8f89016e81ad4228b7af.1797253228.git.mst@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-ThreadId: AJST1b0Z9ldR
-Date: Wed, 16 Dec 2026 15:17:53 -0500
-From: "Josef Bacik" <josef@bacik.io>
-To: "Andrew Morton" <akpm@linux-foundation.org>,
- "Michal Hocko" <mhocko@suse.com>
-Cc: "David Rientjes" <rientjes@google.com>,
- "Shakeel Butt" <shakeel.butt@linux.dev>,
- "Alexander Mikhalitsyn" <alex@amutable.com>, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org
-Message-Id: <20261215-b4-oom-trace-uid-v1-1-848fe92db73e@bacik.io>
-Subject: [PATCH] mm/oom_kill: don't trace the raw value of a kuid_t
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Queue-Id: AAE39C0010
-X-Stat-Signature: 5gy86y9rqiw9deryx1m5ujpsrhrdrtt6
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <e3cf069554b2e274599c8f89016e81ad4228b7af.1797253228.git.mst@redhat.com>
 X-Rspam-User:
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1797452295-374825
-X-HE-Meta: U2FsdGVkX1+ZrdLTZKwbu815YNBtEn1WEZFib+3VgmYtakHQ7aO05qHJojsyOngB5XCxWQGzQ0BuwATprquCi/5nBI9eJHLCzFkZey0wLTg3E9eWQZyrtrGe2BOAjI0+DoUGZ3UK0A/d7zKw+C38ynnChA0p0tGeYGXNrExAeF/jYg2fGFHDeiBcxT/nZffk7Pb/Pxv63+0DtwUIzQSMChGRD3VZDYFGtqu6ixYAzBN51msBzhOlxhpZI+uFeTh11hSyAJhGyy1Gnq7fj3poptx5LFKvxUBA00VyzuvKNFZaZZrWnfVTCalzealLOgg8nk15VhCj238J7saThSw1k0eTHmQPlPejdoDY3IFt47kA6dPEy5xddAYTpGTS7vJcjpXh8MQf+KPTwlRtc8qvNBYJ7sbaJ6ypWHW0kCq28/YbH4lHVPzRPWNq8vnpPrm/0Ua9Nyi8gIpjV9qA4ag8z7yRJiz+hRnjWc9OQdmGpl+R5aFXMiuNF1RaQcjUNrW/CNC5KbLzwlcJpMNFRCduwiT6S87D9G+DwiKEp3GgrQObHndrKAtjJFGIOwOuHUu+vHbQ6CzR/lqqcw7DjF3rRFgpgDZgAx1JzTr8DomERaXdV7Ih8tzpe8vZw9dSwRRVYHzFBCAvZHEedHaiRgDTgKnZz3EhIJdwlCdToGiCCQAJ/G3H6fQkR5ksg0Har2f8HxRe0gPt7af5Fv5JN7Eho211iW2yMfAImDB0lkrt+OJi+ZYzMRyQrSE+A9/8fBi5BRbSVn9igcizgieIIc9RNMI+FJBoS+1tzSIu8CFHAXM44kkmULsEgt/tuQ7wUpAlg3w92HjzSV3ZMONBJn6WM7NsDCX8U7OftPJAYDu6XY8YrrvY0D5rX3VUhw2ecP+yKbyAeCovZ1GjcdKuH6rq8Fs8Hts+HPy+njrjRBs9v/FzvnNntFrm70oYfcfkexuo8chCnPf4onQsSjXIZ5L
- ymGqe7EC
- KKtVdu2skygwsJUPaA8DNBrPCisbvrtCeR/co+w2bcbNlPyB8pJRlVA3ahGF6f+/cl60FvPnSiW1dUH0WGrjpxlJYSQlHfGt5WWmTtZlp0R7u09iPCLL+3JTSMaH7pMWLTdGDQvRVBg+BZAS6Z7YjE+BQ+nV1N0COn+yMWrYyIJp/Whb17aBenaDhlu/S9UChq4259jydW7SPV8xon+7Vz+u6rbvVdYG2qkL/I8GG4Ja5cQ1YUBynznBTqriYMsyPoRny1zADrWv6i6l0bFPywgg2BRQ33Oj074WWoALsGPk50/vsOzjzwjTshn6JBAXA2jL7JAwtAXZRQRwDpBSHGxwegYRE58NLQ61Q33i51Pd4wxGydwiClkQ3TJiMCKDyPB0lFvm6WRq4hpD0UjLmHjbOVijDxGnUaR+ymj89tuICHPxsqFdS3vouC/bJGedPkD3yoKBQ5fBlg8o/pCgrZP6NU6GiQITskyjcAXMo1bI9CvNScPtlTniGDGEo65aH+81cjfImFTEIjZ/7yRO0NIoYmG/V6aCS2eeooqtUqvC7XHB4lcHNC3ry72hHThBPp+QfjxMrkBDjZx2etUL5naf/EpcsWgC4nFub
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: AF6CD20013
+X-Stat-Signature: mrqcxnxxy4c6qyubafre9phjup67h6yt
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1797452478-662900
+X-HE-Meta: U2FsdGVkX1+HrlSTtkJfj7N/zjPc67AcLKjSfZvlrM3XirnTYOGZ6nj06PlEtCyUVjhiP36zsbLUkrlRelqaRXjvcpIUVBOxeDX2TBWBELNgJXmic6SvWb4E9EyhZLxNSj6gfdFLh3KKcHB4dmV9IWlEezbF1JkIF7rD4QyweFQzzO2WY9m5ozfyTCKGxVjxQGEJD36dizUQpw68FQcf4J1y1NYSM4ncuXQcJA4EWytWpa24pRGiW9N3ZQ4+kHP9uIMTbZnjJgdDMLrtwPbC+AiBSgtjgg/N/lI7nI2srYRxcYDyC0DnLIke0t9CAsSvU3+XKTmnEjtx2/uPFANd8AJ6RHXyZBt/5Wi5kurmMsvgFKMk0or9zXqHD0oEW9Tc/Ay2VXu4PxLwWZasV16nAU2ZdKbvve/+mcCP+rNLnHylrLas6tsnSjgnxHTD2RHANx4LDMHv/qDeu1PYXZ8AzUAhXVi4AHVk6ifCssyMMjiOBHOTAqfdoAc7E1m7h16ekEGxcHjM3GKoXATxSrVNWYkLuoA0GOE7ldP8R+PSY/CXg7akR/GLLG9bSzuJZSwjq9e31ryIBpYNQ+RYeGyrlOKkigL1uyQM9nvCQa4GiEbmgQNsk8eFcYoYM2zrrMQ0VvfC8ELe8e1MZYUZJBgguSA2UBw0wVSFfsqgQnvjSbk+/ylTjUNCnqo9aCqWs2RRUSEW+D3vTCL1or877A+yCM6/PWCTPgx/CeN3xSLxjn2CKivUQPLOLH9V3KRWLnwpkh8F7xG8pdarSe/eul8he8c0xOf8FF3Y3XxW62z/0isVuQykQdbfyVMXArEIfaa1OK+BqTkfEpifU/tHOdkxTyruPyFuSxRzRzU0/vnQgFMOWzCLrg8MMFKGt9jvQNj0jUn+cUCXOdKgJohVyAzp7k1+koKD+705YjbIglskXfy5PoE/cugk0G+P1AnOQ+z70KjvNBF/Z/0nM6xJIFq
+ vezfwq8G
+ FYIKN3BAYMu7EGVQ1YjOroRsABsOF2l01j4uKyvbxAWNas0B+iB6FpdXZFMeraDafkSiC6HV/ZuU84kJFuq6qYhNGWJ2mmt5cVOE/crxzX1aS1qrCKoK3UgfYjIzR/jbbSBMtdgagV1p9/m2KemFN5SwdELwPBSd8it/AZya7C/+ohOee4IS+O1UGwKhztb/M9ftTvHOI9W0S7l+FRW6wuUHFa0Hf7O0rvJxskYNFZxE8IevRqBDkVWDENwbv1cpOqmHewT0cW/SIrPkK8yKfBG27e22ekLyol2qP/bGmbNsXJvnraPO77NyXYSIEYpeXRk+t7emwPPwGqfmslityyn9tQy24ElUrNr7EiZdmSDt6jZpnC9m2vCoezHPoR2skHQRiCg78YGbPPM+Pwxe9zu4BsCzgw+3VhUWk89CKjIzsBlMXbqGTcv4qtVwBCbOxb56hOiZ4HginFSaBsamqEhpwwCeBhMABVa516Sdcb69SaSnrpRolOrBngx0WY5yuFz+hf4eUew5R37mcmD3dlgRcNn5E6snu5z6jbEF2Gd8p6LRXhLEs5DZbcKxpx9lNxX0NjiuNw6j2KauryBpM/rRGWYTihiZ8MKIoiR8nY0mS4y92lKhZWffFaVC/BiffskpRdqWnniHtNHm0shZdD6Nn7BQ2Oz1C5nTJtt5iLt0uzH0BLdE6Y4gz8yxVFu3QJylWNrJvq97cHkDVPIcncMfitah1xNIqt5VH7PiKLLq1ffVd9IWAv2rYFA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -150,30 +127,106 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The mark_victim tracepoint has the raw value of a kuid_t, which only
-happens to be the uid in the initial user namespace.
+Hi Michael,
 
-Use from_kuid() instead, like the rest of the file.  No functional change.
+kernel test robot noticed the following build errors:
 
-Signed-off-by: Josef Bacik <josef@bacik.io>
----
- mm/oom_kill.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+[auto build test ERROR on linus/master]
+[also build test ERROR on v7.4-rc7 next-20261215]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-diff --git a/mm/oom_kill.c b/mm/oom_kill.c
-index 5d48bd862c27b..55804b3aa2d2e 100644
---- a/mm/oom_kill.c
-+++ b/mm/oom_kill.c
-@@ -764,7 +764,7 @@ static void mark_oom_victim(struct task_struct *tsk)
- 	thaw_process(tsk);
- 	atomic_inc(&oom_victims);
- 	cred = get_task_cred(tsk);
--	trace_mark_victim(tsk, cred->uid.val);
-+	trace_mark_victim(tsk, from_kuid(&init_user_ns, cred->uid));
- 	put_cred(cred);
- }
- 
----
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-change-id: 20261215-b4-oom-trace-uid-f7d694a2038e
+url:    https://github.com/intel-lab-lkp/linux/commits/Michael-S-Tsirkin/hibernation-clear-PG_reported-before-saving-image/20261214-080404
+base:   linus/master
+patch link:    https://lore.kernel.org/r/e3cf069554b2e274599c8f89016e81ad4228b7af.1797253228.git.mst%40redhat.com
+patch subject: [PATCH v2] hibernation: clear PG_reported before saving image
+config: x86_64-kexec (https://download.01.org/0day-ci/archive/20261217/20261217040829.uiu4UWBL-lkp@intel.com/config)
+compiler: clang version 23.1.7 (https://github.com/llvm/llvm-project 6532c21545b74e8dbc62183785d397da73e2442e)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261217/20261217040829.uiu4UWBL-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261217040829.uiu4UWBL-lkp@intel.com/
+
+All errors (new ones prefixed by >>):
+
+>> kernel/power/snapshot.c:1280:4: error: call to undeclared function 'ClearPageReported'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+    1280 |                         ClearPageReported(page);
+         |                         ^
+   kernel/power/snapshot.c:1280:4: note: did you mean '__ClearPageReported'?
+   include/linux/page-flags.h:687:1: note: '__ClearPageReported' declared here
+     687 | __PAGEFLAG(Reported, reported, PF_NO_COMPOUND)
+         | ^
+   include/linux/page-flags.h:481:2: note: expanded from macro '__PAGEFLAG'
+     481 |         __CLEARPAGEFLAG(uname, lname, policy)
+         |         ^
+   include/linux/page-flags.h:460:29: note: expanded from macro '__CLEARPAGEFLAG'
+     460 | static __always_inline void __ClearPage##uname(struct page *page)       \
+         |                             ^
+   <scratch space>:105:1: note: expanded from here
+     105 | __ClearPageReported
+         | ^
+   1 error generated.
+
+
+vim +/ClearPageReported +1280 kernel/power/snapshot.c
+
+  1243	
+  1244	static void mark_free_pages(struct zone *zone)
+  1245	{
+  1246		unsigned long pfn, max_zone_pfn, page_count = WD_PAGE_COUNT;
+  1247		struct list_head *free_list;
+  1248		unsigned long flags;
+  1249		unsigned int order;
+  1250		struct page *page;
+  1251	
+  1252		if (zone_is_empty(zone))
+  1253			return;
+  1254	
+  1255		spin_lock_irqsave(&zone->lock, flags);
+  1256	
+  1257		max_zone_pfn = zone_end_pfn(zone);
+  1258		for_each_valid_pfn(pfn, zone->zone_start_pfn, max_zone_pfn) {
+  1259			page = pfn_to_page(pfn);
+  1260	
+  1261			if (!--page_count) {
+  1262				touch_nmi_watchdog();
+  1263				page_count = WD_PAGE_COUNT;
+  1264			}
+  1265	
+  1266			if (page_zone(page) != zone)
+  1267				continue;
+  1268	
+  1269			if (!swsusp_page_is_forbidden(page))
+  1270				swsusp_unset_page_free(page);
+  1271		}
+  1272	
+  1273		for_each_free_list(free_list, zone, order) {
+  1274			list_for_each_entry(page, free_list, buddy_list) {
+  1275				unsigned long i;
+  1276	
+  1277				/*
+  1278				 * Free page contents are not preserved across hibernation.
+  1279				 */
+> 1280				ClearPageReported(page);
+  1281	
+  1282				pfn = page_to_pfn(page);
+  1283				for (i = 0; i < (1UL << order); i++) {
+  1284					if (!--page_count) {
+  1285						touch_nmi_watchdog();
+  1286						page_count = WD_PAGE_COUNT;
+  1287					}
+  1288					swsusp_set_page_free(pfn_to_page(pfn + i));
+  1289				}
+  1290			}
+  1291		}
+  1292		spin_unlock_irqrestore(&zone->lock, flags);
+  1293	}
+  1294	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
 
