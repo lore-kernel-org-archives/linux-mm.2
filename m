@@ -1,128 +1,80 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 096E6606A331
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 06:15:08 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c9bKXhpL
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 418EC606A31D
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 06:17:09 +0000 (UTC)
 Received: by kanga.kvack.org (Postfix)
-	id 0A86B6B05B2; Wed, 16 Dec 2026 01:15:07 -0500 (EST)
+	id 4A4B76B05B1; Wed, 16 Dec 2026 01:17:08 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 080406B05B5; Wed, 16 Dec 2026 01:15:07 -0500 (EST)
+	id 455666B05B6; Wed, 16 Dec 2026 01:17:08 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id ED7E06B05B6; Wed, 16 Dec 2026 01:15:06 -0500 (EST)
+	id 36AFF6B05BA; Wed, 16 Dec 2026 01:17:08 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id B87FA6B05B2
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 01:15:06 -0500 (EST)
-Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 028881602B6
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 06:15:05 +0000 (UTC)
-X-FDA: 85548833412.09.926C9CD
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf07.hostedemail.com (Postfix) with ESMTP id 57A5F4000E
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 06:15:04 +0000 (UTC)
-Authentication-Results: imf07.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=c9bKXhpL;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf07.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 11E9E6B05B1
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 01:17:08 -0500 (EST)
+Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 853C080932
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 06:17:07 +0000 (UTC)
+X-FDA: 85548838494.23.3B7DDD9
+Received: from verein.lst.de (verein.lst.de [213.95.11.211])
+	by imf27.hostedemail.com (Postfix) with ESMTP id 909FA40005
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 06:17:05 +0000 (UTC)
+Authentication-Results: imf27.hostedemail.com;
+	dkim=none;
+	spf=pass (imf27.hostedemail.com: domain of hch@lst.de designates 213.95.11.211 as permitted sender) smtp.mailfrom=hch@lst.de;
+	dmarc=pass (policy=none) header.from=lst.de
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797401704;
-	b=3nZz3HC9GPdzhQYEJJjn7C0ixeBHQ8zhzmArPn84c/piaUbJWp9AzSz4C9dBVXB502msEg
-	S32r0uiHJgjaeDa5YIwUdsgo/36D3g9NHnCKpWyF42OVmuKn+ckhME00CfcMBOsc764icd
-	6dNzRMBdpJnBwCPEPg+1AzdC1JtYsV0=
+	t=1797401826;
+	b=wgCFdbeykWYsn7mewCk3vnHgEOhBS98YX8Bmr6pTrJIEofB6BuS2UueIJKHGx3fXYbBhfo
+	CgYuljjSWxugbuyW+O5xH1QPhDvrzfSzBzMywTyF+CwmAxqyVx3AwR+u3088/JSIbjehja
+	pppUxG3eZLC0ZVso/syMfa84FPfKv9s=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797401704;
+	s=arc-20220608; t=1797401826;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=QHvNclXhRrAxe1cBF+mKtjSax583M9K+w6VlJDK7DAU=;
-	b=GLAfT0TrKjlQ0zCycEvE+ct/KbkUusYVurQ2cjXX526+HdDahSDcXSX4FrfJ1KuMHNelps
-	YT50XONSUmxJhdBv/0E5WiDaccDd84L2g7jStW8YSfZC1hRJaHFzIL1TU/ASmepO4FOVK8
-	HJMrE07wsoEZcW2hYoO1lJi+KAe3Yng=
+	 in-reply-to:in-reply-to:references:references;
+	bh=JSXZ4YgndEdFXkqMh5k1+IpGB38qfu6p7QSDNcddsow=;
+	b=wQH3WOOhDJdZvfakdH4K/AfSJgfzD4SrfrTzFnfrlLTYFlxIAMF9KRb8aWWDgIB2nGskhp
+	rc8whyvkMxYgqbQfOygBNpM45D0vDKF02HB/8NQ0W53sU97gRe59HcwJpr8yVvU1MEsga7
+	UfaGgs/2g2yMrVqK4aYKmUk1Lmi8bPM=
 ARC-Authentication-Results: i=1;
-	imf07.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=c9bKXhpL;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf07.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 87BEA44F5B;
-	Wed, 16 Dec 2026 06:15:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1EB81F00936;
-	Wed, 16 Dec 2026 06:14:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797401703;
-	bh=QHvNclXhRrAxe1cBF+mKtjSax583M9K+w6VlJDK7DAU=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=c9bKXhpLSBdI8DFRqvWOjdyBCpyPj9nCbzgzFuIlelncgFAWrbfuZPKruPFUSN1Jr
-	 ro9lEBPOBdKev3+R9SQCu4+6j7mejp6DWDfUjYaKMB5cpEgXaF9wSYu1IMuiFUbCbc
-	 WqRo0hU3BzPoZUjbSYhJPjLdvPCutgom9lli7AJmUEaeMSQjeowiCRTL/DpTcMeJR3
-	 TNV1zZbausKogpRCG3wmAB1VblYWKojWGmrgaUBUv3zL81lossNr6f28xN3hkxPNkX
-	 Z6ZplhIVRW0WeHZhdkr/gbo0AByqmx4kauAXuDR+wxPdQEc7QD7wD9Y1uI0U5fK1Vq
-	 In5afHjeN1l6A==
-X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
-From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-To: Alexey Kardashevskiy <aik@amd.com>, linux-coco@lists.linux.dev
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Joerg Roedel <joro@8bytes.org>,
-	Marc Zyngier <maz@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Steven Price <steven.price@arm.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Will Deacon <will@kernel.org>,
-	"T.J. Mercier" <tjmercier@google.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
-	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
-	linaro-mm-sig@lists.linaro.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-media@vger.kernel.org, linux-mm@kvack.org,
-	kvmarm@lists.linux.dev, patches@lists.linux.dev
-Subject: Re: [PATCH v11 16/23] dma-pool: Align shared atomic pools to the
- CoCo sharing granule
-In-Reply-To: <244c7754-f82a-4e9e-97b2-b00bfac28afe@amd.com>
-References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
- <20261202095446.2029567-17-aneesh.kumar@kernel.org>
- <244c7754-f82a-4e9e-97b2-b00bfac28afe@amd.com>
-Date: Wed, 16 Dec 2026 11:44:44 +0530
-Message-ID: <yq5ao6alkazv.fsf@kernel.org>
+	imf27.hostedemail.com;
+	dkim=none;
+	spf=pass (imf27.hostedemail.com: domain of hch@lst.de designates 213.95.11.211 as permitted sender) smtp.mailfrom=hch@lst.de;
+	dmarc=pass (policy=none) header.from=lst.de
+Received: by verein.lst.de (Postfix, from userid 2407)
+	id 05F3568D1C; Wed, 16 Dec 2026 07:16:59 +0100 (CET)
+Date: Wed, 16 Dec 2026 07:16:58 +0100
+From: Christoph Hellwig <hch@lst.de>
+To: Christian Brauner <brauner@kernel.org>
+Cc: Christoph Hellwig <hch@lst.de>, linux-fsdevel@vger.kernel.org,
+	Jan Kara <jack@suse.cz>, Alexander Viro <viro@zeniv.linux.org.uk>,
+	Amir Goldstein <amir73il@gmail.com>,
+	Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>,
+	linux-nfs@vger.kernel.org, linux-block@vger.kernel.org,
+	linux-mm@kvack.org, Linus Torvalds <torvalds@linux-foundation.org>
+Subject: Re: [PATCH 0/6] fs: free up FMODE_* bits
+Message-ID: <20261216061657.GD19999@lst.de>
+References: <20261214-work-fmode-cleanups-v1-0-5ca8e0129dc6@kernel.org> <20261215080803.GA27604@lst.de> <20261215-unqualifiziert-willen-aufprallen-73eabe8318d4@brauner>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain
-X-Rspamd-Server: rspam02
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261215-unqualifiziert-willen-aufprallen-73eabe8318d4@brauner>
+User-Agent: Mutt/1.5.17 (2007-11-01)
+X-Rspamd-Queue-Id: 909FA40005
+X-Stat-Signature: fkb9h7fqq7pn1szsj87pjkm8pr31zdm7
 X-Rspam-User:
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Stat-Signature: t1csis9pc1s8ctmzi7qcdn4eie1ojgn6
-X-Rspamd-Queue-Id: 57A5F4000E
-X-HE-Tag: 1797401704-884081
-X-HE-Meta: U2FsdGVkX18qVS1b1MZKBcfpwMwUfKxDJt2QODNDhVBKbfqiRKIu0xuCnktoo2Zzq1/7YDCqBe0ABed/Kr/AjT0sYOiRnFVakbm3HPue9Ez/K9qkgz27lDOyQMPb4Fc0c1DqNVRcUJuYLjxcUMCCOVdiOpVu2KJLbATxSFcQVjgUSlkvtRBhd8jAT56/l4rPpf3sWVBrgMvECGoubecld6tzbsfj7aTi/2G/6v+G5JxKLUemZWPJgsMr67d6xMXn/yS3rIz5jUn+BUDlA9N1A2uQCnZVg0qXaEKRjykjlyDUi8rMHWMxgDqqvqrt+f6cn705eOoiaE8xaJDpj37e+JFlZXZzWXl6Mvko6/4oHWD0zyvFjNAFOeHSEdRsvBt3ORdgzMytrdJQBwsYo2uYuspxmRGBFbNo15iU5VUhSARg8lWjWmiUQP+QFcGZgzOOqKGW0K616qMr2h3K1w07nBrme40Ip61R7JhrsTkUbVcQW8iMRgJ8Gdaj1LgEl6bedMlJaBsh8f54Z6s408ucoEGElScByexwUq6gqxOTMTr4Jznzt/7B9FOZFZaEtUHTh34sO7AErjeX6Bt+SJ74cUc/cng+iSp4bpzu+A4zO7JbGKWlu/gRUdJmUqtop0PtVH2Rl7472YoHxn3901NcFy9Bs3wWE9tjc5DICWFKdDZgyZpx3YEBCg0ynvPolIQb0rFda4ocKXh6BZB3RJhoyNhVP11MuZyUAiDaM+JzQUHwOzHStpHc8D2akALuSqu+TdhleCDkcf/zvGXS9lTBcm1Fn2sTZXqhv8u0ABL7vczvSXKmHIwToBUtHJ3XKfthC683HN7LYBhdUbAnat+ws7eNrItWGpt9icGHLh+3HXGFckmwX+RkxyYTFNwu5PzNJ303UcRIizw3FyN274Hja1IGLIPyOHVnkCcpFPAjZOAZcduMh9726Mk+3hKw7pGitZ3RV+edDEAbDS2MrlI
- lygRDzDn
- C9uG79M5Q+N3pszyasN2KxWYzkxD0ME5VlEFyXhEI8dsWIeg+QIoCdrmtUR30ZkJQMNb4DKzndkQST8q+J9tipAvAzQk1QF3DRt+EkekYX59fI5m7semIlLPCyRVA6m5lZzxegWLLtPNdcQPILsyYx/6wgciv6LOR6naYidP8wZR31Yrc209xlBaFwmsqbiJyBBbxCfVD69gCNRtyJQcbWRtdS2rgZ1mUS5qiBVmX6t5cAyTZslPcwWr5W9tAEe9Ds4DCz5h5+bBlAZ9RxbWkOJmI4ya0cN+DHFjJ6syKhk9m7Rcueerb65nPNoaldl4PZhW3SNoX7gWdyo2LiA9oQa0tsINz8zi1J/zyoKi4XkedAQtjSmOrGLgn9jCccIqlq3NRjsHTARxMXdI3UlaipgGyA0KentChXMrci4pqxNSaGtJPON55ZqURXY/5q0DI79a/cXAmX8yeTq8DZLl9LTMcO998rgMwUOtPIO3diuVBm4s=
+X-Spam-Status: No, score=-5.5 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
+	version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1797401825-401010
+X-HE-Meta: U2FsdGVkX1/h0ujaepYLr3utHa+UF6DgfgNk+Blxp18i1z3tfgdYj+sfZarp8fDPJRKOaz9rLraXjxdZ8XStPKnTA/gwOlWEIx21d6HtRcJLt2hFg9/N2Y49Q3065jfSxc4C2yxUKtaInBogA6xdDUxj2cx9COgAO0k+DP/a3YHSS0jtQVepJU0f3QdfFxoVNi6RE7T9NZvSSy0LJiWKipM9PYjm1hdZzD051iz3Aadgo8QzBQdtTrWDiqdEiJPYlNmA5zGkBsu01Uw8Wu9KMfaNGsbWqQUwXZAXIPdL+56k8ztKTdkwM4LwXAxX6nR/QeAm07b3lHNDN42MwK5V4AKLHG2nP9msStNQDPxYae1R8JUloB2e3V/dKB8DCzOyuXOUBtnO+mlWKMJQAML0TqUoAWfsheWD7PrvRHVrQXlPVxtTzv/1MW20yNrN1LoZAEm1fOhrMdrkynaLtf6H8G0mPTcE0SqVYwOCE5BbDH1fUCBj5MG7SHPdtCLv/2rKqHa/Nts/wb7KQa9PVNjF1+zfgBKe9icDWz+7CaIpCY8ShqhUF4/BlS6nXbiHWj1aqmTSwD3RKj/mdgD1sTwUZrM33ZKIkTthUtR+7cu6fqiaXx3Wl4t78gAerpEmdT39IObMCNr4IW6HOwLtd7CMP4roM4EYKGL1dCsZqyE7sOdfUn+kWjoDWcKPxXSQgL6jhPqi1ufphNQeJPLiijuUNJDD95VBScMZ/pTEKSLgmQABshMJ2nbwfZ6gNgYg4HVzg51eOf5cA2aKXEOBsaaV/Xc234rTMHby2iqFPiTQ1C8zQN18f6uC19FHQk8rMkIRgkTyzLlrsZU/Mkyi/1H7VnDiouK+sCWur5qHl2XObsNieUpuYj6KuRAyCAiLdt/gyNbFNUmJp5OcjCav/Us7ATZ1InZk7Zn0cN8g46LeslkcZ/uV+IQJloqv61UqrZt5qOdbS8FVu48o7OSN853
+ zO1D9dEM
+ qk1IGF93EGRMgTRFURaD4G0ZHOJfVckwJ/zQGWUDsitFHlEj1EkQ16xT4Ti7K1VH+CKzZKkla9b9pQ5r0TNb70w8LiCDKFxS8CQakFeaMtBVh1+aRXUFtplkBCIAHCj6REwE+uFKXWUKIKkHOgLhp/O5dWCCqgP8LSCaKb4y+o0EwyZk=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -131,85 +83,47 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Alexey Kardashevskiy <aik@amd.com> writes:
+On Tue, Dec 15, 2026 at 11:45:08AM +0100, Christian Brauner wrote:
+> On Tue, Dec 15, 2026 at 09:08:03AM +0100, Christoph Hellwig wrote:
+> > Theres some other relatively low hanging fruit.
+> >
+> >  - FMODE_LSEEK should be able to go away now that the no_llseek
+> >    madness is gone
+> 
+> You suggested that already in 2022 and we pointed out in [1] that ->open() can
+> clear FMODE_LSEEK even though ->llseek is set. That hasn't changed:
+> 
+> * nonseekable_open() and stream_open() users that still have ->llseek:
+>   - 19 file_operations, mostly noop_llseek or generic_file_llseek
+>   - DEFINE_SIMPLE_ATTRIBUTE() with 72 users and the spufs variant
+> * fuse and xillybus call nonseekable_open() only for some opens
+> * proc_reg_open() clears FMODE_LSEEK for entries without ->proc_lseek
+>   and proc_reg_llseek() relies on that
 
-> On 2/12/26 20:54, Aneesh Kumar K.V (Arm) wrote:
+Ah, right we haven't kill noop_llseek yet, I grepped for no_lseek,
+which wen't away.
 
- [ ... 59 lines skipped ... ] 
+> >  - FMODE_32BITHASH / FMODE_64BITHASH are a weird side-band to
+> >    pretend nfsd is a compat process for ext4 and now the nfs
+> >    client.  If nfs is switched to only look at them in readdir
+> >    and store the plain offset in seek only like ext4 it could
+> >    simply be passed in the readdir context.  If not we could
+> >    either shoehorn this into task_struct similar to the actual
+> >    compat tasks, or look into also passing flags into lseek,
+> >    which would be a bit ugly.
+> 
+> ext4 doesn't just store the offset in ->llseek() though.
+> ext4_dir_llseek() validates the offset against the width and nfsd
+> seeks before it calls iterate_dir().
+> 
+> So for the readdir context to work ext4_dir_llseek() would have to
+> accept offsets up to the 64 bit EOF unconditionally and
+> nfs_llseek_dir() would have to leave the cookie vs index decision to
+> nfs_readdir().
+> 
+> IOW, not cheap wins.
 
->> @@ -92,6 +95,21 @@ static int atomic_pool_expand(struct dma_gen_pool *dma_pool, size_t pool_size,
->>   	int ret = -ENOMEM;
->>   	pgprot_t prot __maybe_unused;
->>   
->> +	if (dma_pool->cc_shared) {
->> +		int err;
->> +
->> +		err = cc_shared_round_size(pool_size, &shared_size);
->> +		if (err)
->> +			return err;
->> +
->> +		pool_size = shared_size;
->> +		min_order = get_order(cc_shared_granule_size());
->> +		if (min_order > MAX_PAGE_ORDER)
->> +			return -E2BIG;
->> +
->> +		attrs = __DMA_ATTR_ALLOC_CC_SHARED;
->
->
-> am I correct to assume I can ditch https://lore.kernel.org/r/20260916115159.1938195-10-aik@amd.com now?
->
-
-
-It is not clear to me why that change was needed before. We should
-already be marking things correctly. This patch passes attrs to
-dma_alloc_from_contiguous().
-
->
->> +	}
->> +
->>   	/* Cannot allocate larger than MAX_PAGE_ORDER */
->>   	order = min(get_order(pool_size), MAX_PAGE_ORDER);
->>   
->> @@ -99,10 +117,10 @@ static int atomic_pool_expand(struct dma_gen_pool *dma_pool, size_t pool_size,
->>   		pool_size = 1 << (PAGE_SHIFT + order);
->>   		if (cma_in_zone(gfp))
->>   			page = dma_alloc_from_contiguous(NULL, 1 << order,
->> -							 order, 0, false);
->> +							 order, attrs, false);
->>   		if (!page)
->>   			page = alloc_pages(gfp | __GFP_NOWARN, order);
->> -	} while (!page && order-- > 0);
->> +	} while (!page && order-- > min_order);
->>   	if (!page)
->>   		goto out;
->>   
->> @@ -111,8 +129,7 @@ static int atomic_pool_expand(struct dma_gen_pool *dma_pool, size_t pool_size,
->>   	 * shrink so no re-encryption occurs in dma_direct_free().
->>   	 */
->>   	if (dma_pool->cc_shared) {
->> -		ret = set_memory_decrypted((unsigned long)page_to_virt(page),
->> -					   1 << order);
->> +		ret = cc_make_shared(page_to_virt(page), pool_size);
->
->
-> cc_make_shared() is "if (!cc_validate_transition()
-> set_memory_decrypted()" and all the checks in cc_validate_transition()
-> seem useless as just above cc_shared_round_size/cc_shared_granule_size
-> were called, and then memory allocated (so page is valid) and so on...
->
-
-The sequence here is
-__dma_alloc_shared_contiguous()
-	cc_shared_round_size(size, &size)
-	page = __dma_alloc_contiguous(dev, size, gfp, attrs);
-	cc_make_shared(addr, size)
-
-
-I wanted to avoid using set_memory_decrypted() directly here and keep
-the calls within the cc_shared namespace. If the additional validation
-is a concern, I can add __cc_make_shared() that skips it. I guess the
-overhead is small enough to continue using cc_make_shared() for consistency
-and simplicity?
-
--aneesh
+The slightly more ugly suggestion about to just use the task_struct
+would still be pretty easy and fit how this is done for the compat
+ABIs.
 
