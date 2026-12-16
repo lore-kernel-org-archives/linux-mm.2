@@ -1,102 +1,140 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5814E606A31D
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 15:14:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 83FA3606A31D
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 15:15:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aJ5wTr/4
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=NcdIl9x4;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=FpqplyWc;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=2szUzmy4;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=WVaiGnQH
 Received: by kanga.kvack.org (Postfix)
-	id 7DCD96B00EF; Wed, 16 Dec 2026 10:14:36 -0500 (EST)
+	id 9B37D6B05BA; Wed, 16 Dec 2026 10:15:53 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 78CE26B05B4; Wed, 16 Dec 2026 10:14:36 -0500 (EST)
+	id 963EE6B05BB; Wed, 16 Dec 2026 10:15:53 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 6CA066B05BA; Wed, 16 Dec 2026 10:14:36 -0500 (EST)
+	id 852A36B05BC; Wed, 16 Dec 2026 10:15:53 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 4DA356B00EF
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 10:14:36 -0500 (EST)
-Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id DCA261209F7
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 15:14:35 +0000 (UTC)
-X-FDA: 85550192910.29.8BFEFC4
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf19.hostedemail.com (Postfix) with ESMTP id 42B8A1A0014
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 15:14:34 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="aJ5wTr/4";
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf19.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 25FE06B05BA
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 10:15:53 -0500 (EST)
+Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id A11311C4430
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 15:15:52 +0000 (UTC)
+X-FDA: 85550196144.28.F3001A9
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	by imf16.hostedemail.com (Postfix) with ESMTP id 4D4EC180003
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 15:15:50 +0000 (UTC)
+Authentication-Results: imf16.hostedemail.com;
+	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=NcdIl9x4;
+	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=FpqplyWc;
+	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=2szUzmy4;
+	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=WVaiGnQH;
+	dmarc=none;
+	spf=pass (imf16.hostedemail.com: domain of jack@suse.cz designates 195.135.223.130 as permitted sender) smtp.mailfrom=jack@suse.cz
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797434074;
-	b=ETuxcSFg5CPLWoUL6XwctpLSE8KtqWBmkPdm7WKhDJDt66jEKHjaMLHVJQaufItjv76XZA
-	m5AJtOoFRjBnzXbYdIdDIJKDCsWlmrckkO0NbK1nThBqnrkANGwihuOm4iN+THTY2Y/PKQ
-	OOoTuIVMxVHaVJJaOM8x3EiSZVkYjHc=
+	t=1797434150;
+	b=5K6YZ0Dt5G4zPiz/RoJuQydRyhKpr63og+ek9nJ88H8GJuZVqgiHBK5XxDi4LDi9xstiAq
+	aZXzlw5mOLcNhloX3ECS6gA1iB/wF1q+I4TFTb6kIwemBzCA7USKgAr2oWBm3qiZXkGsqU
+	3IOFa3RCkaWXBB59TGR+5Tag3DZ5ikI=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797434074;
+	s=arc-20220608; t=1797434150;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=I9sbn8OHTjzft4xqgg4gS2/YudGoAj5rBra0Nnpcyoo=;
-	b=gRcla5L4dD1cbt1xC2UHO29Ck3koqEGsqvH6Pb0S8NTbsst8IwJrpBcI9GLeVXoWi9KvuP
-	Jkiu5ruoxnHGjYsaRtWPMYZNkTlGP+MTJSS+IMI6qv0GVVFE/xvor6xLMlnn72I8SmZgWu
-	kr+V+kNLbaAYG3P8juC/PzY2JF701kU=
+	bh=vjrFfFbkoZfFVaMB/YUrtPCfU9ksXKynX9imxOLOdlw=;
+	b=IgYSL1Pa70vXdVO3qGC9e2CJ8JjUa4UKi/YRI4IcXAaawRizXI3F7m4EvVI/1r9dy1oB9u
+	aBP3t7hiGo0QOpdNTkBNMv/5zADYA2Rt5/1GY//ECawiBn8pc+0PH1wkqlHxUIc1N+RxVc
+	RFXWVF+vBOHEJbV2ebZeSaqF3qoC9UU=
 ARC-Authentication-Results: i=1;
-	imf19.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="aJ5wTr/4";
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf19.hostedemail.com: domain of ljs@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=ljs@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 2A41043B38;
-	Wed, 16 Dec 2026 15:14:33 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19EC41F01565;
-	Wed, 16 Dec 2026 15:14:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797434073;
-	bh=I9sbn8OHTjzft4xqgg4gS2/YudGoAj5rBra0Nnpcyoo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=aJ5wTr/46j15kKJnUI4gGIgNuAtNxRaj/jj5Cq5vVPryT81E18DdYClBeYocuoiPR
-	 12a8tFdp7nDBwsGvEXCe74iWJlzUAlnU60uW+lQSuUMM59I6KvxAs7YJ6Ef+KYXRnO
-	 ZbTc8iAH9vb78THBGN56FejV2ak6IhJ6g8aWwdVgFz0sKunFcIaVD09zNY5LgSqLQa
-	 EF0s1QHH39rExw7r1K5I7zYhkHOT0CK4sqayonS7iMgdHNf5zk2vfaWa2QQMyNK9LD
-	 xC45+zBt0eSrZpnHOnFVUTruslZr17eSMwWh0Om4qx3Z+vDO86n3NxvZoli+m72xbD
-	 Ar8cS8WhWYSRQ==
-Date: Wed, 16 Dec 2026 15:14:26 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
-	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Shakeel Butt <shakeel.butt@linux.dev>, 
-	Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>, Hugh Dickins <hughd@google.com>, 
-	=?utf-8?B?SsOpcsO0bWU=?= Glisse <jglisse@redhat.com>, Felix Kuehling <Felix.Kuehling@amd.com>, 
-	Alex Sierra <alex.sierra@amd.com>, Alistair Popple <apopple@nvidia.com>, SJ Park <sj@kernel.org>, 
-	Chris Mason <mason@kernel.org>, Josef Bacik <josef@toxicpanda.com>, linux-mm@kvack.org, 
-	linux-doc@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 0/4] mm: yet further AI fixes
-Message-ID: <ayKqwb6grRyYb9O2@gremlin>
-References: <20261215-some-more-ai-fixes-v1-0-e6449ef993cc@kernel.org>
- <20261215114020.d1859b9c19f54898e40f0e14@linux-foundation.org>
- <ayJwZ_lXFziZ-a6L@gremlin>
- <91598e01-5d09-4a5b-b279-2146d49c4a50@kernel.org>
+	imf16.hostedemail.com;
+	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=NcdIl9x4;
+	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=FpqplyWc;
+	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=2szUzmy4;
+	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=WVaiGnQH;
+	dmarc=none;
+	spf=pass (imf16.hostedemail.com: domain of jack@suse.cz designates 195.135.223.130 as permitted sender) smtp.mailfrom=jack@suse.cz
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 2B05C220E1;
+	Wed, 16 Dec 2026 15:15:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797434148; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=vjrFfFbkoZfFVaMB/YUrtPCfU9ksXKynX9imxOLOdlw=;
+	b=NcdIl9x4MXdoIheT1p9KdIoeSWQjnSzOnWgvH2iZoJ4nYuwYt3cpvQkrZ3mz1kuBL1RBhX
+	TrcdhtRFdBUtAeHDN5FzQ3kxKfgqDLFPHUqlgZAdPtK2UxaGVbk0Je/Kea5+y5GLhBhq6i
+	ZE+XEwj1UPUgnR7Rq2yy8iwE+pwr+8c=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797434148;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=vjrFfFbkoZfFVaMB/YUrtPCfU9ksXKynX9imxOLOdlw=;
+	b=FpqplyWcOqkwY9diIRmY9lqiQVqLDn3bS13v7I5H4/OJ1FuDnv54144EjfpmrPvJEr3hsn
+	NYi7OzLsz+Y+24Cg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797434147; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=vjrFfFbkoZfFVaMB/YUrtPCfU9ksXKynX9imxOLOdlw=;
+	b=2szUzmy42yuROKgUhblvFm+J9XEOVVsK+YMD4XT2RhgH0xSLGCNWAjESYLalvV5J0NNMUG
+	/KmdOpLHv0tJFmTHzOZRllhaD1mUgQ1zG7gxtjv1YDC6z7Zbt5JLII/eA0tOSX+C7ZxHPt
+	Xvl73tZAFvFeHBSjGQ1aAOCb1BKMbeU=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797434147;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=vjrFfFbkoZfFVaMB/YUrtPCfU9ksXKynX9imxOLOdlw=;
+	b=WVaiGnQH6aNfZz2Wb/ZKL7Spb+bVSdGmOD4U2CclPmgh1hidFQu2I4VG9wRa0TWp4ujPKO
+	sNeMT0pkZCiPmICw==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id CB80513408;
+	Wed, 16 Dec 2026 15:15:46 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id plkyLyKrIms7VQAAD6G6ig
+	(envelope-from <jack@suse.cz>); Wed, 16 Dec 2026 15:15:46 +0000
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id 7491F13D9C8; Wed, 16 Dec 2026 16:15:46 +0100 (CET)
+Date: Wed, 16 Dec 2026 16:15:46 +0100
+From: Jan Kara <jack@suse.cz>
+To: Christian Brauner <brauner@kernel.org>
+Cc: linux-fsdevel@vger.kernel.org, Christoph Hellwig <hch@lst.de>, 
+	Jan Kara <jack@suse.cz>, Alexander Viro <viro@zeniv.linux.org.uk>, 
+	Amir Goldstein <amir73il@gmail.com>, Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>, 
+	linux-nfs@vger.kernel.org, linux-block@vger.kernel.org, linux-mm@kvack.org, 
+	Linus Torvalds <torvalds@linux-foundation.org>
+Subject: Re: [PATCH 3/6] fs: free up FMODE_EXEC
+Message-ID: <5gjoischotxgtyngl52l7cgpdxhhbsgghhizobd4bs2hwegazm@p6ndk4fkibbg>
+References: <20261214-work-fmode-cleanups-v1-0-5ca8e0129dc6@kernel.org>
+ <20261214-work-fmode-cleanups-v1-3-5ca8e0129dc6@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <91598e01-5d09-4a5b-b279-2146d49c4a50@kernel.org>
-X-Rspamd-Server: rspam04
+In-Reply-To: <20261214-work-fmode-cleanups-v1-3-5ca8e0129dc6@kernel.org>
+X-Spam-Score: -12.80
+X-Spam-Level: 
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Rspamd-Queue-Id: 42B8A1A0014
-X-Stat-Signature: ndspun9y764opx3w5ek54ak35d4ykywy
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797434074-632824
-X-HE-Meta: U2FsdGVkX1/i+/uwx1EEP9tsJgNVdlNAPmn7ag2AYw83OUuHzKilwTugzDrBLlGAtVZjo6lIrT5TQdRZGOhuBt0ywkTKyJY11t5SbmJTsev6+gXO+QdqXYI+/SpNcQsFZ1oQYNwoddrt0c02euzb7FMQCw6PztYj2XdPrtpioYMYMas6bPgwrVyaN6jwdLANHDyLnX3BCkFk7wLZhizEfelzfnl3WRdLTgjwynekiS9inGiKINvxrVSpTIVxta2c9Ix/Q/1wBdpWemVVKUnjviiC+FSPkwGBaCcHxLRt98O2Z31+k2ffM/oU2UxbC8tlteGNdyUTsO7K16alGkHNi6QYQh6BRYSwUUot2k4P5dxtTZYvB+0G2N14aHv2Sd0bYi4cW6aEXfdeDNFKWbKkmSEn7rEB7ibZ6wIxREa14OJIRXu8KsVuWWuzjKujNwUIJNqnzp34kqUpzwplOmT5ZENf+qCq5KtGUUggFwQIGW8mtxhsTZdPpit2N5QzQzP/WXsUmPEoBZRuxR8hCo9Y1bDSNs+dMhcUYQHZW090s3pGvd9Lhbby6ca2B4L5tGtfzQPKSWBtalbqyzurpohprNVipJVQXIjNpAzVYlUxw4YLmk5VZr0a11JiPgCDw/QOcFR+80YhTro0XQQ9FFiKurcrveTWOvhAxye4/dgsRS/oxX1O/6jMrCPpTweKguP097OsN6FVg1fwUVhn4GFPKky0ua/1TlQXOimv8RsLh3fhU6gk5CQBTSS1RJt3Go5dykJ2KnqVYwLyeIjf+igBTsLsmOPndxRX2E0SMtgEkOjyk4NEWz/Wy1dvM3cdyKCzAvIRpwRz97/RhS9hTZXLJdJYW+0yn3WxXZUdgGGDGl3Bwev1tNYHiyGK9R9ssOmDqALTzEetJoSJfCLetrJt5NUfk7RgYKKoIEi4j7kVIn4hXi42KxMC8v73ueEgD0iMgs6vl9cLNX1j0e2DsNh
- 4d+ApIkZ
- okWCb/GBPgZHZLJAaFQW+LvTy1VYrC7QBhJZgi1HdbOkou8wz0oOeU/DdFMA2DY7O/UjEm2d8JTMrcLyQMGCrsgQB2l+Bw9Oz9KEqz0U27DhnzauNJoqM7udEkF10IA8pSsA27iPohZYl7bI5yvKBNX9eNpDjE/SUZDD+tK9MMPcukh4byZbSu7dKL8+TohrCrQEqTAs5REDQaCHRaPJ/0dEmqjFMqmVmH5heI+IclZy2WT9A0WO+UELiK9eVt44SX3e9EWBXSMgksTgdT5OEHjKYH1cCJ/ZLkgnfRMyflVJYHpGGcAyJ8IBE8FIYKlf/N294IXArhOqChN+GvcycNzsGcMAmgOP6r00bXF+g6IPWo+nalYV8l/1qOuwUxihqtJ9t/ENMxFRy1m0osiHrp9axHLCxSUC1my+UUK9MPXhw4qYZoB7YvE0qE5LLjrN3LprCPVdDHc8rHNOgDcW/XvYvpLAA5XSxoufw
+X-Stat-Signature: tdn5gh9hck7upfjewpkf79hfs1ydsapw
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 4D4EC180003
+X-HE-Tag: 1797434150-883308
+X-HE-Meta: U2FsdGVkX1/rnZtN+fXYUFB4lOrHf0ZpjZBNUWqrhHKNsYxzKYNkPZCgIzXsZv2l9gMTGz40rw6VR+AgkQT3IGxeL1iI4ax363fwlqXq2Wm5gIFWQF80UhLOT81fm+GQT/It7XoaU59IH4+PA4zex/AaelllUM3o7g6h4sahGs8omyxU3r88aElOOsB9VfBFsp0wLUkyX/p/Zs1sphOz4Ta+EZ1242Nqxq8iTjo0YOFOssXnJT4KrXtPvOHJwePOHhbveHhs0P1iL0IAS1pRTbwKnPb9G0GJP8ZWGIJUMv6gIE3jqYP/vqfC9QCgbQBhZ9XQdwl+pTYrz4lgYfAw8pmROR3OPfSB/lDN4593+Jf2OKnArF+ymZyxUFeJoIrTM0qbTX4Xc22Q+3q47hOp5gnih/9Wmp8pC/v/G24k2nBZaegpg363/5nRHrFoYsABsz0fFMyaLQ/6a1qjTV2/5tSufX+hkkjQZHTijz/N+Cc6ZAQba/8bzPxwp29wCgY1b/yG/1TEMZ4XFqxcsyk/Sov56jfpPILRg4ZCuMl+j9dPVQeUXl0dx/DP3tcSD1NN50JyrsOJRJEOrRxmYt44tyzBmaknHzpxznQg4YtctJJCW4yvh+S6OrC1MoBcrjgMxtUSeND2lsUrNi6eQXn7lIw2GZDSCiWoZGGxRUOmgFaYdIpc9ivBUuCwrCF1e1ZhDXhEKO2slsN7fVh9/0nmbmL/v2PQAB/++tvPzm7vezokUgpNc6AehTodJMYGEyMStNrXhK4YTXFhHbuaOjcsHzM9D+x2Ond/zdPsrO1e0l40fNwAGT6dHL01pR+rb7Va11v/tGYOrjnTIXpDPoH5fif5uFWcg5BTzs53hFmQoyhTmFQ2wjQKAdyAR6To2QMm0tDkLKCwAAuKQbXMWbA+I8JnEm4qkEBwg9cR+HdGN5BvlmIOmn3aFw9XdUBjcjPeAnSub0KehrbQZApXjDf
+ WF1s/FxD
+ sf16ensItcSkhsf6GSTN8huQ7TkBMK4XP3Rkoh5ZC6BYWKdKbhDN9F48dzHQzOo1aHfX1jzrr0fBEocv00RTf2kp2an8vckoiRNwF5vhAXUQ3JKAUkaF08CR5Eqs0fKIO4W3d2S9JipXeQZmeCOta577+CFumXEsl5F3uhnXkwiE3pMIHzlCOQF1tpUwjB7ZeFjfTCNk1fu48vcNzp6tmMNlShDfp5FtbHVzJv4YEw+YFrKNtFUStgiu8buEmsgCjfXfYFHMiLAQ3yO0hpeF0/7zRbnAx5roxuihTwWZutsOQ5f//qKGnLua/pxnvoLaDSujTbqjHKEmURIONnM1e06T3X8zkVTZr6lAc8tn2jPm1RC9HslfSNG1V21v3D5CPaGIFJeSGGjZS8Pj9ADcSVA60O9IE0T9tOiBp0HcEWYC3yzK+d4Cf9P47puz5knxI+nJdPU+1A7rKMgiRf/e/9EnpD86R4FLXvsTwHEXWCbDz+DqeDObUufMk+IG+nnfOZ08XT5AYmgpCdrKKlXi3Rptjw0I5WtvvrmOcVwLeMzi7BIQ=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -105,15 +143,150 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 16, 2026 at 12:53:39PM +0100, David Hildenbrand (Arm) wrote:
-> On 12/16/26 12:22, Lorenzo Stoakes (ARM) wrote:
-> > Ack, though fixes sent this week would ideally go in the PR for 7.5, OTOH if we
-> > want some more time in -next, can send as hotfixes in 7.5-rc1!
->
-> No need to rush, this all has time for 7.5-rc1.
+On Mon 14-12-26 23:56:07, Christian Brauner wrote:
+> FMODE_EXEC is never set in file->f_mode. OPEN_FMODE() only keeps the
+> access mode of the open flags so the bit never makes it from the open
+> flags into f_mode. execve() passes it as __FMODE_EXEC in the open flags
+> and that's where the LSMs, fsnotify and NFS test for it, in
+> file->f_flags.
+> 
+> Now that NFS doesn't use FMODE_EXEC anymore define __FMODE_EXEC as a
+> kernel internal open flag next to __O_REGULAR and free up FMODE_* bit 5.
+> __FMODE_EXEC keeps its value so nothing changes for the open flags and
+> fcntl_init() still makes sure that it doesn't alias an open flag.
+> 
+> No functional changes.
+> 
+> Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 
-Ack, no problem!
+Looks good. Feel free to add:
 
---
-Cheers, Lorenzo
+Reviewed-by: Jan Kara <jack@suse.cz>
+
+								Honza
+
+> ---
+>  fs/notify/fanotify/fanotify_user.c |  2 +-
+>  include/linux/fcntl.h              | 11 +++++++++++
+>  include/linux/fs.h                 |  7 +++----
+>  include/uapi/asm-generic/fcntl.h   |  4 ++--
+>  security/apparmor/lsm.c            |  2 +-
+>  security/tomoyo/tomoyo.c           |  2 +-
+>  6 files changed, 19 insertions(+), 9 deletions(-)
+> 
+> diff --git a/fs/notify/fanotify/fanotify_user.c b/fs/notify/fanotify/fanotify_user.c
+> index 63c9759fc3b0..29be75b8660b 100644
+> --- a/fs/notify/fanotify/fanotify_user.c
+> +++ b/fs/notify/fanotify/fanotify_user.c
+> @@ -200,7 +200,7 @@ static void fanotify_perm_watchdog_group_add(struct fsnotify_group *group)
+>   *
+>   * Internal and external open flags are stored together in field f_flags of
+>   * struct file. Only external open flags shall be allowed in event_f_flags.
+> - * Internal flags like FMODE_EXEC shall be excluded.
+> + * Internal flags like __FMODE_EXEC shall be excluded.
+>   */
+>  #define	FANOTIFY_INIT_ALL_EVENT_F_BITS				( \
+>  		O_ACCMODE	| O_APPEND	| O_NONBLOCK	| \
+> diff --git a/include/linux/fcntl.h b/include/linux/fcntl.h
+> index 204e16bbe263..ff0c3e04e1b3 100644
+> --- a/include/linux/fcntl.h
+> +++ b/include/linux/fcntl.h
+> @@ -16,6 +16,17 @@
+>  /* List of all valid flags for openat2(2)'s how->flags argument. */
+>  #define VALID_OPENAT2_FLAGS	(VALID_OPEN_FLAGS | OPENAT2_REGULAR)
+>  
+> +/*
+> + * Kernel-internal open flag for files opened for execution by execve() and
+> + * execveat(), including interpreters and AT_EXECVE_CHECK. It propagates
+> + * through op->open_flag into f->f_flags where LSMs and fsnotify test it. It
+> + * is never set in f->f_mode.
+> + *
+> + * Bit 5 is not claimed by any O_* flag on any architecture. fcntl_init()
+> + * enforces that it never aliases an open-flag bit.
+> + */
+> +#define __FMODE_EXEC		(1 << 5)
+> +
+>  /*
+>   * Kernel-internal carrier for OPENAT2_REGULAR. The UAPI bit lives in the
+>   * upper 32 bits of open_how::flags so open()/openat() cannot encode it.
+> diff --git a/include/linux/fs.h b/include/linux/fs.h
+> index 352fb2c31471..687c609b0086 100644
+> --- a/include/linux/fs.h
+> +++ b/include/linux/fs.h
+> @@ -115,8 +115,9 @@ typedef int (dio_iodone_t)(struct kiocb *iocb, loff_t offset,
+>  #define FMODE_PREAD		((__force fmode_t)(1 << 3))
+>  /* file can be accessed using pwrite */
+>  #define FMODE_PWRITE		((__force fmode_t)(1 << 4))
+> -/* File is opened for execution with sys_execve / sys_uselib */
+> -#define FMODE_EXEC		((__force fmode_t)(1 << 5))
+> +
+> +/* FMODE_* bit 5 */
+> +
+>  /* File writes are restricted (block device specific) */
+>  #define FMODE_WRITE_RESTRICTED	((__force fmode_t)(1 << 6))
+>  /* File supports atomic writes */
+> @@ -3689,8 +3690,6 @@ ssize_t simple_attr_write_signed(struct file *file, const char __user *buf,
+>  
+>  int __init list_bdev_fs_names(char *buf, size_t size);
+>  
+> -#define __FMODE_EXEC		((__force int) FMODE_EXEC)
+> -
+>  #define ACC_MODE(x) ("\004\002\006\006"[(x)&O_ACCMODE])
+>  #define OPEN_FMODE(flag) ((__force fmode_t)((flag + 1) & O_ACCMODE))
+>  
+> diff --git a/include/uapi/asm-generic/fcntl.h b/include/uapi/asm-generic/fcntl.h
+> index 883cfd7de2ef..b716764b2914 100644
+> --- a/include/uapi/asm-generic/fcntl.h
+> +++ b/include/uapi/asm-generic/fcntl.h
+> @@ -5,7 +5,7 @@
+>  #include <linux/types.h>
+>  
+>  /*
+> - * FMODE_EXEC is 0x20
+> + * __FMODE_EXEC is 0x20
+>   * These cannot be used by userspace O_* until internal and external open
+>   * flags are split.
+>   * -Eric Paris
+> @@ -22,7 +22,7 @@
+>  /* (1 << 2) must not be used -- it collides with flags on alpha, sparc */
+>  /* (1 << 3) must not be used -- it collides with flags on alpha, mips, parisc, sparc */
+>  /* (1 << 4) must not be used -- it collides with flags on mips */
+> -/* (1 << 5) is free */
+> +/* (1 << 5) must not be used -- it is the kernel-internal __FMODE_EXEC */
+>  #ifndef O_CREAT
+>  #define O_CREAT		(1 << 6)	/* not fcntl */
+>  #endif
+> diff --git a/security/apparmor/lsm.c b/security/apparmor/lsm.c
+> index c5f4abc4eab8..b9c526dcd9af 100644
+> --- a/security/apparmor/lsm.c
+> +++ b/security/apparmor/lsm.c
+> @@ -477,7 +477,7 @@ static int apparmor_file_open(struct file *file)
+>  	 * implicit read and executable mmap which are required to
+>  	 * actually execute the image.
+>  	 *
+> -	 * Illogically, FMODE_EXEC is in f_flags, not f_mode.
+> +	 * Illogically, __FMODE_EXEC is in f_flags, not f_mode.
+>  	 */
+>  	if (file->f_flags & __FMODE_EXEC) {
+>  		fctx->allow = MAY_EXEC | MAY_READ | AA_EXEC_MMAP;
+> diff --git a/security/tomoyo/tomoyo.c b/security/tomoyo/tomoyo.c
+> index c66e02ed8ee3..6453669bdd7e 100644
+> --- a/security/tomoyo/tomoyo.c
+> +++ b/security/tomoyo/tomoyo.c
+> @@ -328,7 +328,7 @@ static int tomoyo_file_fcntl(struct file *file, unsigned int cmd,
+>  static int tomoyo_file_open(struct file *f)
+>  {
+>  	/* Don't check read permission here if called from execve(). */
+> -	/* Illogically, FMODE_EXEC is in f_flags, not f_mode. */
+> +	/* Illogically, __FMODE_EXEC is in f_flags, not f_mode. */
+>  	if (f->f_flags & __FMODE_EXEC)
+>  		return 0;
+>  	return tomoyo_check_open_permission(tomoyo_domain(), &f->f_path,
+> 
+> -- 
+> 2.53.0
+> 
+-- 
+Jan Kara <jack@suse.com>
+SUSE Labs, CR
 
