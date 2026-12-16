@@ -1,95 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B5ED0606A320
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 11:21:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 94889606A31D
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 11:21:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D2daEpFN
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=InpDfB+L
 Received: by kanga.kvack.org (Postfix)
-	id 1D60E6B05B1; Wed, 16 Dec 2026 06:21:35 -0500 (EST)
+	id EA73D6B05B2; Wed, 16 Dec 2026 06:21:35 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 160AC6B05B2; Wed, 16 Dec 2026 06:21:35 -0500 (EST)
+	id DE2836B05B4; Wed, 16 Dec 2026 06:21:35 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 050006B05B4; Wed, 16 Dec 2026 06:21:34 -0500 (EST)
+	id CAA1F6B05B5; Wed, 16 Dec 2026 06:21:35 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 944866B05B1
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 06:21:34 -0500 (EST)
-Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 2C76080F7D
+	by kanga.kvack.org (Postfix) with ESMTP id 9A1EC6B05B2
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 06:21:35 -0500 (EST)
+Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 021721409B1
 	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 11:21:34 +0000 (UTC)
-X-FDA: 85549605708.07.D09135F
+X-FDA: 85549605750.04.9850836
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf21.hostedemail.com (Postfix) with ESMTP id 759241C0013
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 11:21:32 +0000 (UTC)
-Authentication-Results: imf21.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=D2daEpFN;
-	spf=pass (imf21.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	by imf16.hostedemail.com (Postfix) with ESMTP id 44B12180003
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 11:21:33 +0000 (UTC)
+Authentication-Results: imf16.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=InpDfB+L;
+	spf=pass (imf16.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797420092;
-	b=LYrlpODsO2OJkHfJY4vIFJ4YefaAli4KOkGVQvlNTjpCgNw0h1SOAvt51oNkBB0I873uB3
-	tvwibMouULykXlJe0fjWgCn9vQGTiO19M+yguI35ckNMzAhJw+JrQ6CsBc0vhY8V/iVSbL
-	1zqeebpabIKxEOaIznOAro0dtAiI9Ek=
+	t=1797420093;
+	b=p7E5BaAIMvMSgZFIO6HSDicqidXEilqMJ6VS/S39Pjh6G4yuh+XkcTKKQP1UerNiFi2BhK
+	E7FMqGuOyd98hsqRwDujK4Q5Kr9EJj2GFQB48F8VmAkNWCoed5MLalkm2BnhnntA1lTub6
+	GD9Dl01cX6XteVik1DNqTD25+WZanYE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797420092;
+	s=arc-20220608; t=1797420093;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=T9jNF8kOMEoH6Hs56pCaMGNLW4b70TcTYXK+dQK2m+A=;
-	b=x6zZz/mgjBop+rugzIdWwSXrtjT+eIGR09593KUkxxwzZHu2MnNGrnQS5EH5/aOs/ZX8LQ
-	jcZxe/4F0+BUpqlnUN/Cwr9o4+7p5+PNdXFLrdyU9bCvXeOA/eQcbaV8GxPYxp4c7MvqQY
-	IXo1dsmNN+Xe0Si5jnFul4jpTusqxlo=
+	bh=tNAv9gP3ZIfv3BpcdYHpav0j7AGcL98ab5M6WDaI1zo=;
+	b=K3c9yGeXUyAGmAhgLEhTWb19Viw3ukpF0oQ5EPB6bXJB55Xu16wnCZnToZQ5lhnYKfBx60
+	bfeyiOcRlDlGKjhMGyAMHPcs9WqEDEivKk19IirxUJqADWKfXos+E1mEzNfaQNpEywqsZI
+	9bMDDVj+5RfV/2WwJy24S+9E388ROBY=
 ARC-Authentication-Results: i=1;
-	imf21.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=D2daEpFN;
-	spf=pass (imf21.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	imf16.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=InpDfB+L;
+	spf=pass (imf16.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
 	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id ECCA161273;
-	Wed, 16 Dec 2026 11:21:31 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 464CB1F00936;
-	Wed, 16 Dec 2026 11:21:31 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id CCEF761284;
+	Wed, 16 Dec 2026 11:21:32 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 285F71F00936;
+	Wed, 16 Dec 2026 11:21:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797420091;
-	bh=T9jNF8kOMEoH6Hs56pCaMGNLW4b70TcTYXK+dQK2m+A=;
+	s=k20260515; t=1797420092;
+	bh=tNAv9gP3ZIfv3BpcdYHpav0j7AGcL98ab5M6WDaI1zo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=D2daEpFN45b9pPyRWMBD6tY6UJhEeJQv9CfSyl7JSYzhoXhIB9tX6NncacdTw6oe+
-	 aV4DQne/6Mn5/M+gczDFDr9SwummzsWm3g4anqDrCvDds1MefORUIVVFMGU2jNL7WJ
-	 vWtUykYv+i+Z9MdxQ0YbjDoiJKgOU/Un9xyBgptnZfSQZUsLIvC6dQyhmOua5pF94P
-	 /ioCcztPoEpeGP3UogJxdBp2IEWZ8kgcU09mHwEClmbAeSp3K4IkprOyByTzKS35Kj
-	 hDrPVnAiKRpNQ9o/2HG5b0/NxL4AHCYepcqgyMObbs1DCFudUDJ5CC0YnWm1o+FBv2
-	 HSfSJiJNIsepw==
-Message-ID: <sashiko-outbox-272880@kernel.org>
+	b=InpDfB+LomIloLwn766HLzGHUAQk5BPhPFbBDgs4BsQDvuhaonE3l/WrrrvVo9fsp
+	 w7/ETRAhjHWTfDlH/o7tQYct91PNjdp2getqIiHAsZAx1U6QtsvkfV+flDPjMtr1wx
+	 +opiCLf0cfuVvL/5bGJTtvnl1Y+WLCowXsrF6dW0HODI6XShUMD87g7Xk4rTWnDqyN
+	 uGsmy14x6D9QXQ3OQjcZHyt1CqQml7W5WjZNn1iKWGeXvJoC1e3i0u1fb7mlNPbL1u
+	 01Z/ZcghNsd3u79M7jF/qV1REC0nFkChb8PcrNhXCeihqBsPoli4cdjewGw51VxsIc
+	 GDr4Z63VXwNOg==
+Message-ID: <sashiko-outbox-272881@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v2 2/3] taskstats: fill missing fields in TGID
- accounting
+Subject: Re: [RFC PATCH v2 3/3] selftests/acct: cover TGID v18 fields in the
+ retention test
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Bradley Morgan" <bradley.morgan@linux.dev>, "Andrew Morton" <akpm@linux-foundation.org>
 Cc: linux-mm@kvack.org, "Balbir Singh" <balbirs@nvidia.com>, "Balbir Singh" <bsingharora@gmail.com>, "Oleg
  Nesterov" <oleg@redhat.com>, "Yiyang Chen" <cyyzero16@gmail.com>, "Dr .
  Thomas Orgis" <thomas.orgis@uni-hamburg.de>, "Shuah Khan" <shuah@kernel.org>
-In-Reply-To: <20261215112109.2101048-3-bradley.morgan@linux.dev>
+In-Reply-To: <20261215112109.2101048-4-bradley.morgan@linux.dev>
 References: <20261215112109.2101048-1-bradley.morgan@linux.dev>
- <20261215112109.2101048-3-bradley.morgan@linux.dev>
+ <20261215112109.2101048-4-bradley.morgan@linux.dev>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 11:21:30 +0000
+Date: Wed, 16 Dec 2026 11:21:31 +0000
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 44B12180003
 X-Rspam-User:
-X-Rspamd-Queue-Id: 759241C0013
-X-Rspamd-Server: rspam03
-X-Stat-Signature: rbgqrbukfa5qp9ptm15xk586pbauit47
+X-Stat-Signature: uogyomadtm873nz351w6ox3szczg4jan
 X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797420092-889346
-X-HE-Meta: U2FsdGVkX1/b0rn2D9C2M0LS/Ih5lzz5Qpysh+5xz5oYiAcGz2mykJrKop/8WDTSdIOOMPLvgk5fhwAPATODNu/Dk0/J47eS7HOih83mcwvYWOid0JeETr28Bl9SkBOyTQirUeX0i6kgs+v6DnokBGAHGOx7C11ZEkld9kQoZaaEyXoDx+F/XQV/6PAD9z7kTVPPA0Eal3gzjrVEbwWjbRkfhymnPIO5g0clawR0KReMGPRoG+L+RLPQgzwqdQAqd7ejyKF2GMEGQA1KKp0CQz35Dy3Rrp69hjjaqr9hFlGIu1DEsD0Dc+vmXCb/aVQicF/mtjyXfTIPpWM83gWMIeOBV9TYOsMqyTLZw1c7tEPAd+yVDMI1URS9B8kgPoOdi5dXaXOSYVcwCRYnieCsygXpU1hXSl0fZJTkAfi6n7oUvzV6FFCCm4vUs8wH5eIXQXKFAogW02W5aUv6JdmM0By9KPq2HyJBzVR/E41hhQN9HDQ8nxjycMXk1dZjfpDuMaP/M8fubud5MsglcoDHe67xj/bUSSSnxU5EjgsGRwQfXkMPlY613TCNIzVeuKdaxRmtvrAfQ/zt0NcSjRyw79DCkTosfKmOyyJuLCkRdXlJ+qWT2XdXCG95saRsy3kMNB8HFQZZl67imdkC9MA2msC1VYQZ8hM5ailq2+nEYYo3R7Osid+BOXHaWknzS6/Lfy+hq9gfJNBEZ6jlihJXVgehwjpue2THKiDQ+TA3CloGtrZp/YQR0Mu/TIgAFqN6jOgKYzf4mX+VWyPXit5jJ5F7c+ZKQ+A7AGSVoHQ5GIXa0dc/KcCkVgaUJz0I+AkZQr4Yco+z37SXYljumWxAHJV2zS8S3T1RphipgtCuhkyeDcsq+t51NAJNtAED7TIzfkyf0NP4keFoQte/NViGMWRbiXlcdofDQzedpL5hKp6FyiUbJZx52+JztuJgp+uV/0EpCzctnnONx58dIEY
- s8j5VN9d
- DA80dTDDPwRBwKzFNGHpyHgSzsxv6IZiuLKQeidmlr4R2LkZHn8W8yjzuf1MIW5U26olI5unm0PAW4H9vmetXXOdGDrNYD+6KIhoaupPxohqSyvajWlRXCZNurDofbAjB047mTHBCDf3azhyCKzZ3079umAbPEPfAqPZa+F8k+XR6fBB7dakdHVnnqb9Mib63ZBWjry/crl2lIJbszlImNl4MGdgLSv3tBrUM8Cu902SF1iGbi3POukBLvHuhoQY7z/3axh8oM02ecq9q40N7wxuJAeU6oL93+puWGGncXqJtNhDieCkQ6ufZeg7waPCnoRJwZtNsY9l2ReEsY652ObeZ9zdTWeKLpWIM0oaVB1vXRuFHIlMC9iYX6Vsr+b8kRp+bMHr/9m/CWb68LhI4YuFTw40+16O/BgoHhcbMN3LED4zXhrrQnbkl9jZXAEOae0sAH4AfGz9YTLBMaKi7+gWzrSogBw48hSHpJRuGEDX98FSQ2LhMiTibQmPR3NMPtUDqWlybQsAMrBFLyPbECbKJ95Ip5mKZ0PcU4wot0tr/x5BpP/jDw1yD/AWUYFvYAYx9yHqRH3hliGycHkhthHCliZpao285F4h5vpFnVhHNQBJ/9nYUraxaKZOnmLe/VoGpUaB8S/NNgClp5HJX2gysbPzmdUZFriQVQ0QJexE4Y3auH4hgdHnvHgrdb2Rz0HnUuz8Hpq3QjM7OowTIG9rwVzpvMLcO7OnX5WYTnBL24VChx1bb6aVBjkX2MC9vUuaB+9SeFeh/+g81J7WwL0yEaxJ1eRRow+EZMPG6Op0qQKTWLSzs4q+gmH7pMr+M1SZW
+X-HE-Tag: 1797420093-645907
+X-HE-Meta: U2FsdGVkX19Qq1BUvfPA2homgSyBeShUHZuHRX5UHNr/ExB+AQfUjfNzRJ65ycVmx58+gXfMoknXqhreCMLoNLlfPBV+DwEXv8xarRFzCbU1qIqxpSHMueyR0mlmK8hE1o6KH7AdFOXPK3aBcMIV7XHJ2sh7aQM7jf6WSrku2qNKom/OBJe/xfO4b/2f7h1ZVy9KQnLOUXZH3OpC51+yRyQGFsfwx0/VL1QS2F8ErB5gXsX/Yukw3Gn+6pvvIk08rA1EhbyPvvgFxWKcXOty4ea4pplW20N44PHdGd8Tl7znbTVqVupeFFiuCt73MHsK7axY6h1ScAw1xOQzD4n3ZPBHFCsZZW8ZkfZJQLI2d/44bX3z47u2RZHvW6xx6WDaA/QMfOXck6SA0X6XnFPJW+Z39JEpyVK+bTbcb1vDkiRe9lxhu6bYSmgI5MWbmUTyJgnO6DVzsdYJVzCkNWRhemNSnzzBVY4yh+s9oYJ35maTD2zJ8JkesQ0AI/qZr9kAfD0+wRywsr7/vhPGO081JTCe9yqHx8DkL0RwpSiPyKgDfsT0kKHpE5e4Upu3RjzS5ltimgJAU7yyWMhsagCvOzGToiT+oJUeadj5eAZCM+cQCn+1J39TGj2UQ1Bcyy/y9PxLl8gtubHhq4Nh3UtfwVGriWZ3iaL3MwcCwFN939hdoBM/vYSb00vyDvuE70BFOybyZgkKvL41WIqLqBO05XQj6gkyqeN9sQ1zHRxsthVCwixwpH9B80Lu2TBMmlLANJa7rTJkFFJHK98PlCveG0oMVf8vs5JDyxVmaNsJRdKzKY1zAXwJ2gyeatwwTQitZlS5M+/HgTwDn9plaKReHSjjorcEfOpTOz0E2rEzVIirzLrcYsCYP1EWqGQOgPtC16+Oyq9on1lO1PSUyCd3YUa9YxfSDo81Ul30QeoxJBL2/LVbzH+1r/tTPThAON4K2UUaBsf+chnmW/OlbKm
+ faecWjzs
+ 9Q5VSSMEUu/CItzEKNrxhBSXzNEne+yFHvFyGTunXAqCVLGcrQGlkWwdxG1vdlYXHhwx1xUNMBdkEbUvcbLfwErHy6nKhnoi/UbbS4ZfODa037FmUjj8z7F1vMMrXObZyTY8WP8FoP4JYl1VPK/HIgDTKDlojQxbsWhBHb3VkrOIdEJ738u1nT2kp5L/fZWyEApMvMRo/3uKSXcClb3CxqwYi4uNC1xmD9jrcahnQVsJN6vQu1gG9XStMYujN6c7IaR3uiavU2TGGRIVjg71Nc4hzyVNrJd/nUS4hiWKa1K1npkWkRw1/NpWKBAjEFHqJjNbDasuKHwB33K7xRAe2bmEgxp48zq6wNOEgxcNV1eBqWJGNe2mtadO9JjZjcNrDdSvgPMcSEO9LjGwzef6T1V5Gb5NRShOC5zMzpgDHqgwIhNKkTYADklW8Il0jNpH/z2xlxkmhzXUpHHiwxQ7gUYLu2go22efWNFdxW+jIPn/XV/YtrGSzRranw3TRA5DX79m1s9MGKbkBznpWmmKRFP3nBU6XMGo86//O6EOZCaTEQBMKaIYL61A7wHkLCwDj3OjtXMuNlrGMBA/C07Eagf9q6ImJkVhMKFcycvNh4IncZBrk5EVbw6YpKj9/ZdWMU1M3/aA6tGp7dO0tdwNhUnq9deH3F2dJX3HUVkVGSzpDHaY4v6CruoPkHX+gQM85rvM/4WEhHJv6duDIhT3c62ijoBaPXk+Ro+e70QpG80SY8xlcsBxaGwoZ5Q==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -98,222 +98,150 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [High] taskstats: sleeping mmput() inside rcu_read_lock() in
-  fill_stats_for_tgid()
-- [Medium] taskstats: fill_stats_for_tgid() can pick exiting mm-less
-  thread for sample_tgid_mm()
-- [Medium] taskstats: sample_tgid_mm() ignores CONFIG_TASK_XACCT for
-  hiwater fields
-- [Medium] tsacct: per-thread KB_MASK in xacct_add_tgid_tsk() drops I/O
-  counts
-- [Medium] taskstats: per-exit sample_tgid_mm() bounces mm_users and
-  exe_file refcounts
-- [Medium] taskstats: redundant per-thread work under siglock in
-  tgid_stats_add_task()
+- [High] taskstats: fill_stats_for_tgid() calls sleeping mmput() inside
+  rcu_read_lock()
+- [Medium] selftests/acct: TOOLS_INCLUDES breaks standalone build
+  without make headers
+- [Medium] selftests/acct: circular post-join poll in main() masks race
+  and false-passes
 --
 
-commit bedafb13c4604ac34e894c1f184f1b4c9157da7a
+commit 442f4abea187514aa2c5a22fb20cc106204b685e
 Author: Bradley Morgan <bradley.morgan@linux.dev>
 
-taskstats: fill missing fields in TGID accounting
+selftests/acct: cover TGID v18 fields in the retention test
 
-This patch populates additional basic, extended, and memory/executable
-fields in TGID taskstats records by accumulating per-thread stats in
-tgid_stats_add_task() and xacct_add_tgid_tsk(), and sampling shared mm
-hiwater and exe information outside sighand->siglock.
+This commit extends taskstats_fill_stats_tgid to check the v18 TGID fields
+(version, ac_tgid_tasks, and ac_tgetime), adds a post-join polling loop,
+clamps the taskstats memcpy length, moves ksft_set_plan() after the skip
+checks, and adds KHDR_INCLUDES and TOOLS_INCLUDES to the acct selftest
+Makefile.
 
-Link: https://lkml.indiana.edu/2603.3/10973.html
-Link: https://lkml.indiana.edu/2603.3/13249.html
-
-> diff --git a/kernel/taskstats.c b/kernel/taskstats.c
-> index bf517788b8409..a5d5e88b83454 100644
-> --- a/kernel/taskstats.c
-> +++ b/kernel/taskstats.c
-
-[ ... ]
-
-> @@ -228,17 +230,88 @@ static void tgid_stats_add_task(struct taskstats *s=
-tats,
->  	do_div(delta, NSEC_PER_USEC);
->  	stats->ac_etime +=3D delta;
-> =20
-> +	/* group walltime, same for every thread, set not summed */
-> +	delta =3D now_ns - tsk->group_leader->start_time;
-> +	do_div(delta, NSEC_PER_USEC);
-> +	stats->ac_tgetime =3D delta;
+> diff --git a/tools/testing/selftests/acct/Makefile b/tools/testing/selfte=
+sts/acct/Makefile
+> index 93a11a28a6361..edb04bc5035ab 100644
+> --- a/tools/testing/selftests/acct/Makefile
+> +++ b/tools/testing/selftests/acct/Makefile
+> @@ -17,3 +17,5 @@ $(NETLINK_HELPER_PROGS): %: %.c netlink_helper.c netlin=
+k_helper.h
+>  $(addprefix $(OUTPUT)/,$(NETLINK_HELPER_PROGS)): $(OUTPUT)/%: %.c netlin=
+k_helper.c netlink_helper.h
+>  	$(call msg,CC,,$@)
+>  	$(Q)$(LINK.c) $< netlink_helper.c $(LDLIBS) -o $@
 > +
->  	task_cputime(tsk, &utime, &stime);
->  	stats->ac_utime +=3D div_u64(utime, NSEC_PER_USEC);
->  	stats->ac_stime +=3D div_u64(stime, NSEC_PER_USEC);
-> =20
-> +	task_cputime_scaled(tsk, &utimescaled, &stimescaled);
-> +	stats->ac_utimescaled +=3D div_u64(utimescaled, NSEC_PER_USEC);
-> +	stats->ac_stimescaled +=3D div_u64(stimescaled, NSEC_PER_USEC);
+> +CFLAGS +=3D $(KHDR_INCLUDES) $(TOOLS_INCLUDES)
 
 [Severity: Medium]
-Does calling this per thread under sighand->siglock with IRQs disabled do
-redundant work on large thread groups?
+Does adding $(TOOLS_INCLUDES) break standalone builds of selftests/acct when
+make headers has not been run?
 
-On architectures without CONFIG_ARCH_HAS_SCALED_CPUTIME (including x86_64
-and arm64), task_cputime_scaled() just calls task_cputime() a second time,
-repeating the vtime->seqcount retry loop and sched_clock() read under
-CONFIG_VIRT_CPU_ACCOUNTING_GEN plus two 64-bit divisions for every thread.
-Computing ac_tgetime once per group and avoiding the duplicate cputime read
-and divisions when !CONFIG_ARCH_HAS_SCALED_CPUTIME would keep IRQ-disabled
-siglock hold time down.
+When $(top_srcdir)/usr/include does not exist, GCC searches
+tools/include/uapi before /usr/include.  tools/include/uapi/linux/types.h
+then shadows /usr/include/linux/types.h without including
+<linux/posix_types.h>, leaving __kernel_long_t, __kernel_ulong_t,
+__kernel_time64_t, and __kernel_old_time_t undefined.
+
+When tools/include/uapi/linux/netlink.h includes system <linux/kernel.h>
+(and taskstats.h includes system <linux/time_types.h>), compilation fails
+for taskstats_fill_stats_tgid.c, netlink_helper.c, and cgroupstats.c,
+regressing cgroupstats which previously built standalone.
+
+> diff --git a/tools/testing/selftests/acct/taskstats_fill_stats_tgid.c b/t=
+ools/testing/selftests/acct/taskstats_fill_stats_tgid.c
+> index 9a4c1554dee36..e12a04950f17e 100644
+> --- a/tools/testing/selftests/acct/taskstats_fill_stats_tgid.c
+> +++ b/tools/testing/selftests/acct/taskstats_fill_stats_tgid.c
 
 [ ... ]
 
-> +/* Every thread shares one mm, sample it once, no siglock held. */
-> +static void sample_tgid_mm(struct task_struct *tsk,
-> +			   struct tgid_mm_sample *sample)
-> +{
-> +	struct file *exe_file;
-> +	struct mm_struct *mm;
-> +
-> +	memset(sample, 0, sizeof(*sample));
-> +	mm =3D get_task_mm(tsk);
-> +	if (mm) {
-> +		sample->hiwater_rss =3D
-> +			get_mm_hiwater_rss(mm) * PAGE_SIZE / 1024;
-> +		sample->hiwater_vm =3D
-> +			get_mm_hiwater_vm(mm) * PAGE_SIZE / 1024;
-> +		sample->have_mm =3D true;
-> +		mmput(mm);
-> +	}
-
-[Severity: Medium]
-Should sampling hiwater_rss and hiwater_vm be gated on CONFIG_TASK_XACCT?
-
-hiwater_rss and hiwater_vm are documented extended accounting fields that
-xacct_add_tsk() only populates when CONFIG_TASK_XACCT is enabled.  Sampling
-and applying them unconditionally here makes TGID records diverge from
-per-PID records and adds unnecessary get_task_mm()/mmput() work when
-CONFIG_TASK_XACCT is disabled.
-
-[ ... ]
-
-> @@ -263,10 +336,19 @@ static int fill_stats_for_tgid(pid_t tgid, struct t=
-askstats *stats)
->  		if (tsk->exit_state)
->  			continue;
-> =20
-> +		if (!live) {
-> +			get_task_struct(tsk);
-> +			live =3D tsk;
-> +		}
->  		tgid_stats_add_task(stats, tsk, now_ns);
->  	}
-
-[Severity: Medium]
-Can this pick an exiting thread whose mm has already been cleared while
-other threads in the group are still live?
-
-In do_exit(), exit_mm() clears tsk->mm well before exit_notify() sets
-tsk->exit_state.  If the group leader is in that window, it gets latched
-into live and sample_tgid_mm() gets NULL from both get_task_mm() and
-get_task_exe_file(), missing hiwater and exe updates from surviving
-siblings.  Checking !(tsk->flags & PF_EXITING) or tsk->mm before latching
-live would avoid this.
-
-> =20
->  	unlock_task_sighand(first, &flags);
-> +	if (live) {
-> +		sample_tgid_mm(live, &sample);
-> +		apply_tgid_mm_sample(stats, &sample);
-> +		put_task_struct(live);
-> +	}
->  	rc =3D 0;
->  out:
->  	rcu_read_unlock();
+> @@ -234,10 +241,17 @@ int main(void)
+>  	 *   memcpy(signal->stats)   <- includes fill_tgid_exit accumulation
+>  	 *   + scan live threads      <- only main thread now
+>  	 */
+> -	ret =3D get_taskstats(fd, family_id, TASKSTATS_CMD_ATTR_TGID, tgid, &af=
+ter);
+> -	if (ret)
+> -		ksft_exit_fail_msg("TGID query after exit failed: %s\n",
+> -				   strerror(-ret));
+> +	/* Join can win the race with exit accounting, poll a bit. */
+> +	for (int i =3D 0; i < 100; i++) {
+> +		ret =3D get_taskstats(fd, family_id, TASKSTATS_CMD_ATTR_TGID,
+> +				    tgid, &after);
 
 [Severity: High]
-Can sample_tgid_mm() sleep inside the RCU read-side critical section here?
+Does this TASKSTATS_CMD_ATTR_TGID query hit a sleeping-in-RCU bug in
+fill_stats_for_tgid() introduced by commit "taskstats: fill missing fields
+in TGID accounting"?
 
-sample_tgid_mm() calls mmput(), which unconditionally calls might_sleep()
-and synchronously tears down the mm in __mmput() if the target thread group
-finishes exit_mm() concurrently.  That triggers a sleeping-in-atomic bug on
-every live TGID query with CONFIG_DEBUG_ATOMIC_SLEEP and can schedule in an
-RCU read-side section or stall RCU on production kernels.  Since live is
-already pinned by get_task_struct(), rcu_read_unlock() can move before the
-if (live) block.
+kernel/taskstats.c:fill_stats_for_tgid() {
+    ...
+	unlock_task_sighand(first, &flags);
+	if (live) {
+		sample_tgid_mm(live, &sample);
+		apply_tgid_mm_sample(stats, &sample);
+		put_task_struct(live);
+	}
+	rc =3D 0;
+out:
+	rcu_read_unlock();
 
-[ ... ]
+sample_tgid_mm() calls mmput(mm) while rcu_read_lock() is still held.
+mmput() unconditionally calls might_sleep() and synchronously executes
+__mmput() if it drops the last mm_users reference, triggering
+DEBUG_ATOMIC_SLEEP / PROVE_RCU warnings on every TGID query and risking
+scheduling-while-atomic crashes or RCU corruption if exit_mm() drops the
+last reference concurrently.
 
-> @@ -281,15 +363,21 @@ static int fill_stats_for_tgid(pid_t tgid, struct t=
-askstats *stats)
-> =20
->  static void fill_tgid_exit(struct task_struct *tsk)
->  {
-> +	struct tgid_mm_sample sample;
->  	unsigned long flags;
->  	u64 now_ns;
-> =20
-> +	if (!READ_ONCE(tsk->signal->stats))
-> +		return;
-> +
-> +	sample_tgid_mm(tsk, &sample);
+Since live is already pinned by get_task_struct() and first is not used
+after unlock_task_sighand(), calling rcu_read_unlock() before the if (live)
+block fixes this.
 
-[Severity: Medium]
-Does calling sample_tgid_mm() here run on every exiting thread of a
-multi-threaded process, even when !group_dead and no taskstats listeners
-are registered?
-
-taskstats_exit() calls fill_tgid_exit() before checking whether
-listener_array is empty.  Each call acquires task_lock() twice (calling
-get_task_exe_file() instead of get_mm_exe_file(mm) while already holding
-mm) and bounces shared mm->mm_users and exe_file->f_ref across CPUs on
-every thread exit.
-
-> diff --git a/kernel/tsacct.c b/kernel/tsacct.c
-> index 48320684c7c01..8b8c4fac18f82 100644
-> --- a/kernel/tsacct.c
-> +++ b/kernel/tsacct.c
-> @@ -119,6 +119,29 @@ void xacct_add_tsk(struct taskstats *stats, struct t=
-ask_struct *p)
->  	stats->cancelled_write_bytes =3D 0;
->  #endif
->  }
-> +
-> +/* Same math as xacct_add_tsk(), summed. Hiwater is sampled once. */
-> +void xacct_add_tgid_tsk(struct taskstats *stats, struct task_struct *p)
-> +{
-> +	u64 coremem, virtmem;
-> +
-> +	/* convert pages-nsec/1024 to Mbyte-usec, see __acct_update_integrals */
-> +	coremem =3D p->acct_rss_mem1 * PAGE_SIZE;
-> +	do_div(coremem, 1000 * KB);
-> +	stats->coremem +=3D coremem;
-> +	virtmem =3D p->acct_vm_mem1 * PAGE_SIZE;
-> +	do_div(virtmem, 1000 * KB);
-> +	stats->virtmem +=3D virtmem;
-> +	stats->read_char +=3D p->ioac.rchar & KB_MASK;
-> +	stats->write_char +=3D p->ioac.wchar & KB_MASK;
-> +	stats->read_syscalls +=3D p->ioac.syscr & KB_MASK;
-> +	stats->write_syscalls +=3D p->ioac.syscw & KB_MASK;
-> +#ifdef CONFIG_TASK_IO_ACCOUNTING
-> +	stats->read_bytes +=3D p->ioac.read_bytes & KB_MASK;
-> +	stats->write_bytes +=3D p->ioac.write_bytes & KB_MASK;
-> +	stats->cancelled_write_bytes +=3D p->ioac.cancelled_write_bytes & KB_MA=
-SK;
-> +#endif
-> +}
+> +		if (ret)
+> +			ksft_exit_fail_msg("TGID query after exit failed: %s\n",
+> +					   strerror(-ret));
+> +		if (after.ac_tgid_tasks =3D=3D 2)
+> +			break;
+> +		usleep(10000);
+> +	}
 
 [Severity: Medium]
-Does applying KB_MASK per thread before summing drop I/O and syscall counts?
+Can polling on after.ac_tgid_tasks =3D=3D 2 cause a false pass on a broken
+kernel and silently mask transient double-counting?
 
-Masking each thread's ioac counters with KB_MASK discards up to 1023 bytes
-or 1023 syscalls per thread (and do_div() similarly truncates coremem and
-virtmem remainders per thread).  If a thread pool has many workers that
-each issue fewer than 1024 syscalls or non-KiB-aligned I/O, every thread
-contributes zero and the TGID record reports zero, unlike
-do_io_accounting() in fs/proc/base.c which sums raw per-thread counters.
-Accumulating unmasked totals and applying KB_MASK once when building the
-reply would preserve the group totals.
+The new comment and commit message say pthread_join() can beat exit
+accounting, contradicting the comment just above in main() and do_exit():
+
+worker (do_exit)                  main
+taskstats_exit()
+  fill_tgid_exit()
+exit_mm()
+  mm_release()
+    do_futex(FUTEX_WAKE)
+                                  pthread_join() returns
+                                  get_taskstats(TGID)  <-- exit_state =3D=
+=3D 0
+exit_notify()
+  tsk->exit_state =3D EXIT_DEAD
+
+Exit accounting has already finished before pthread_join() wakes; the window
+is before exit_notify() sets tsk->exit_state, while fill_stats_for_tgid()
+still scans the exiting worker in for_each_thread().  If fill_tgid_exit()
+fails to accumulate dead threads into signal->stats, a query in that window
+sees both threads as live, returns ac_tgid_tasks =3D=3D 2 with non-regressi=
+ng
+CPU time, and exits the loop with a false pass.
+
+On a working kernel, a query in that same window counts the worker twice
+(ac_tgid_tasks =3D=3D 3), and polling until ac_tgid_tasks =3D=3D 2 discards=
+ that
+sample despite the commit message claiming to verify neither thread is
+counted twice.  Waiting for the worker thread to disappear (for example via
+tgkill() returning ESRCH or /proc/self/task) before querying avoids polling
+on the asserted counter value.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215112109.2101=
-048-1-bradley.morgan@linux.dev?part=3D2
+048-1-bradley.morgan@linux.dev?part=3D3
 
