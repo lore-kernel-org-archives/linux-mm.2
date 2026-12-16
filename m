@@ -1,125 +1,94 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C986B606A31D
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 02:09:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 173E0606A690
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 02:30:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rVLiwZpW
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=vlazJyfR
 Received: by kanga.kvack.org (Postfix)
-	id 7AD316B00EF; Tue, 15 Dec 2026 21:09:08 -0500 (EST)
+	id 304D96B00EF; Tue, 15 Dec 2026 21:30:49 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 750366B05B1; Tue, 15 Dec 2026 21:09:08 -0500 (EST)
+	id 287DE6B05B1; Tue, 15 Dec 2026 21:30:49 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 625316B05B2; Tue, 15 Dec 2026 21:09:08 -0500 (EST)
+	id 176A56B05B2; Tue, 15 Dec 2026 21:30:49 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 395266B00EF
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 21:09:08 -0500 (EST)
-Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id BCB61140870
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 02:09:07 +0000 (UTC)
-X-FDA: 85548213534.19.954DF13
-Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
-	by imf19.hostedemail.com (Postfix) with ESMTP id BE6D21A0007
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 02:09:05 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=rVLiwZpW;
-	spf=pass (imf19.hostedemail.com: domain of nogunix@gmail.com designates 209.85.216.53 as permitted sender) smtp.mailfrom=nogunix@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
+	by kanga.kvack.org (Postfix) with ESMTP id E5D4E6B00EF
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 21:30:48 -0500 (EST)
+Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 580CA8063C
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 02:30:48 +0000 (UTC)
+X-FDA: 85548268176.02.54CC612
+Received: from out30-112.freemail.mail.aliyun.com (out30-112.freemail.mail.aliyun.com [115.124.30.112])
+	by imf10.hostedemail.com (Postfix) with ESMTP id DDFAEC0002
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 02:30:43 +0000 (UTC)
+Authentication-Results: imf10.hostedemail.com;
+	dkim=pass header.d=linux.alibaba.com header.s=default header.b=vlazJyfR;
+	dmarc=pass (policy=none) header.from=linux.alibaba.com;
+	spf=pass (imf10.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.112 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797386945;
-	b=gkCJMaesAXfFG2MTjoE43J3wWK/Hi1Q1oe0IIFkjtkC7F4KjUqJE9AJqLJLKYjZOWC60U3
-	jNTdg81UM3ksbu2pZJBPG4+EvggaS8Kk3dD6d1xODVhBfRCQDb70LmioHDMVb9iuYnHggH
-	5UP+OsiFLXc42StuoybtWB7JSdZzhXQ=
+	t=1797388246;
+	b=BSA/9n9n14pKM2RH7sP6YIhq3xK53R9ZN2OwRB/u4xLovv1PhQJn1HQPEIs8y4h2oEkuzg
+	UhQtO+bQW0Z8zryuq3xKHxfMf4LRQyIa4GF72/GTamY65gqQ3fFPiISK+Kcp3+9C5LiidB
+	w4d4EFjBt+VlkhYefeMM6HUIxcfh9aM=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797386945;
+	s=arc-20220608; t=1797388246;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=HKb7aW5/33gXogEdUbXurMck+y9OP1mdVGe/LESh6t8=;
-	b=5/qQppQsPJ79YGWwKg22FV0F6uxsMAhU1A1x+MbGjDtCH1tVkPS5/aiiQCFVd/hoA2SofB
-	yp55k2NLqXKFOYFKTVDMMhpsCuN+boFnBluItN+8NClSJr6ETz8Lu6yemrpXUf1jUJhHJh
-	fQfNo7x7mWDcJoDKtWmOuV6x/0XpnHY=
+	bh=oxUT6G7F/TSvwkcn7J7FtXGawYx6cb5WT8LLOJAHTZs=;
+	b=oeDnRTMK4RyuRHCSvSlhznp73EEmojRc5Hio+crEQsgXRCoIv9ioUQRVbGhHojMPq84F0S
+	uC8OdYOB5VXcf0szhPRsaUWZYuxgAr5XjccUbUGBXBq8OkUA0VnON9oYmj2Q7z0LkQBgca
+	EjwrH50Q7Hs1UZmO9s5Kfnnp/9kF2Jc=
 ARC-Authentication-Results: i=1;
-	imf19.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=rVLiwZpW;
-	spf=pass (imf19.hostedemail.com: domain of nogunix@gmail.com designates 209.85.216.53 as permitted sender) smtp.mailfrom=nogunix@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
-Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3b8f071259fso202946a91.0
-        for <linux-mm@kvack.org>; Tue, 15 Dec 2026 18:09:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797386944; x=1797991744; darn=kvack.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=HKb7aW5/33gXogEdUbXurMck+y9OP1mdVGe/LESh6t8=;
-        b=rVLiwZpW5877U9G0vIq+WFg1GDsT+jBNQ65Ih2gLGjM6iT7DVFBkxYj+Dw1T49UfOQ
-         VyjAuSCLvfG/16zUXZEinptxl6rce43bew6G5pzbp/h9XFrMNAIFBRYyyZZblGhf0x/G
-         o0FGVCYj35MPbWDThHFJ4BfktmY5C2wprCua9MAcnlcUzBDtdR24TNqj3MvZLf1jDIu1
-         ByMYav3ZFaDAtzNWo1KE0Bs8GkgzqoZFlWICo0waROwoA27btwraI2zdlGZ/b8NFLjf+
-         O/WmDaXRiehXYvnjTtOJYI1FUIWPq1JCgISn0bydyhk3paCdS1XVm1hrzFvXIhVBt5kW
-         d9yg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797386944; x=1797991744;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=HKb7aW5/33gXogEdUbXurMck+y9OP1mdVGe/LESh6t8=;
-        b=EcQkJaLsV0Cs1U2VGpeAKyWRj9EY1g8PtXu7QQg/czHH955zzreac9EmHDoadGHKD4
-         q3rPK3CVWWtbXlUpAjZuc8O2N54WxNpNLmkNQ8RjkcV5fK+jF6Bc7bLAcOG4k5W/MRya
-         YKinEHEThA8eqlksy/5eF+DmAhCdx+AT9+tMNZRYSKV2NYLw0x6ZFTPW4SGW11/wABuv
-         LzNaF/9ck6OWWxNEDp/+i/yQoByKvv2fTjEfk5JPDyvzbcKyfmRA7r+SmX3InH/knMlI
-         j8qRjETIDC29iotsknA90JTjMm9Sp+UYp+EjyVtwczDPbn3damDQTpHbuHm0M6MnssTC
-         C7xw==
-X-Forwarded-Encrypted: i=1; AL+hErHfGzDWT5FAUoOeqjG6BNUzS4S1Xk8nBsiyoWBfdAnE4AvNQG8vRCetZMHCQRmvVDai5sVTZ3xefg==@kvack.org
-X-Gm-Message-State: AB4q+uFb9G1xNhoqwwBD3DE6GnSOftbBrMpRaSNxePEIhNvcdaMg86MF
-	amrV4J8nBFK5c8yJ769M7wxwJNQIwS6RfR32EO1byLMndnkbO/ZuYXe+
-X-Gm-Gg: AZFdTZeHcs62yy1usUXG2FdBE7tdDv/g8/V92OuSkzgObJUQqLL1hKrqlzB6lmIppBq
-	tyD2VePMTtwsplJhsn13eX+8vEVRRsstWlrJj9PUsVJ3UT6ejOzPctLSXhONZ3B8oO90MjDqhos
-	q8xL1/nn21AF4nkE5g0CFtQ3ZBHwB2MSbdF5d+QjDDOscKw0x8dxCAbL7YEkNUAennc8U5AEWyQ
-	ySbfAssJCBzI5Wcu2zSi1xd0HZpsuaiv/jCVKF6RAWQYtJNmxM40SD52hrdE7kaGd4ALTKw0UeM
-	IOEXXkSm9E0yQYz/eMhfcpEx7paikBDQ6tuKmtzLuJaKrKCY1OGK347scJNHbwF5Rw7VKjDyz8V
-	hBBCA3+OZCA58TdB2tR60CUlzZTJGq3M80CrlGkLuOzKViMqL1obTNnjMd6MF0z3MRI7QU68ZEc
-	EFr8VoAuFAdxyLhZF+/SQdlLULMAbw8ab23SeuT2wkRSSMyHX/rJxgZkfeQ6rxQXqpRnzDo1iy/
-	RCozF+/lO8nvHBrxv99VSMr/K2RjHNklCH0ZQWbubhX3XTbFXlKb7x3llvTSprhZXBcS2uPW7yd
-	GBhHWSr/suMWyTeYVx4cvz40yh+sz3QqxN/S4RjmDGYcoFba
-X-Received: by 2002:a17:90b:2e46:b0:3b0:9a3e:bf8b with SMTP id 98e67ed59e1d1-3b9462e903dmr1812604a91.6.1797386944578;
-        Tue, 15 Dec 2026 18:09:04 -0800 (PST)
-Received: from elitemini ([2400:4050:d860:9700:75bf:9e2e:8ac9:3001])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3daf8c3e9sm726347a12.24.2026.12.15.18.09.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 18:09:04 -0800 (PST)
-Date: Wed, 16 Dec 2026 11:08:58 +0900
-From: Masaharu Noguchi <nogunix@gmail.com>
-To: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Yosry Ahmed <yosry@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Nhat Pham <nphamcs@gmail.com>, Chengming Zhou <chengming.zhou@linux.dev>, 
-	Andrew Morton <akpm@linux-foundation.org>, Jianyue Wu <wujianyue000@gmail.com>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org, syzbot+8c0d16449ca24f4c9d82@syzkaller.appspotmail.com, 
-	Kairui Song <ryncsn@gmail.com>
-Subject: Re: [PATCH v3] mm/zswap: make zswap_pools xarray lock IRQ-safe
-Message-ID: <ayHx5u4qhw0LuxxQ@elitemini>
-References: <20261213-zswap-pools-xa-irq-v3-1-ae34b0074e4f@gmail.com>
- <CAO9r8zPop5S72P5oz1dtBB91bHadxcnY8Un2Dfq02pqkEg1GHQ@mail.gmail.com>
- <ayHUhENJadzUReA3@linux.dev>
+	imf10.hostedemail.com;
+	dkim=pass header.d=linux.alibaba.com header.s=default header.b=vlazJyfR;
+	dmarc=pass (policy=none) header.from=linux.alibaba.com;
+	spf=pass (imf10.hostedemail.com: domain of baolin.wang@linux.alibaba.com designates 115.124.30.112 as permitted sender) smtp.mailfrom=baolin.wang@linux.alibaba.com
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1797388239; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=oxUT6G7F/TSvwkcn7J7FtXGawYx6cb5WT8LLOJAHTZs=;
+	b=vlazJyfR4wO2vfT0HwipRACrywfOv9DE6nwCw4lk4ZwzwR8gZdp6VKTX6DgVRSzZV7kpcNt4nNRuyfSQke30iWrWtv3jxxljaIbkPdOPhah0l+nKvWkkuAZM6/hYVvG7YCgl6Dr6KiHfKO5NU2mjhHMKV6ss+8nEshe035qCGBo=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R351e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033045144198;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=16;SR=0;TI=SMTPD_---0XHVr5cu_1797388236;
+Received: from 30.74.144.139(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XHVr5cu_1797388236 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Wed, 16 Dec 2026 10:30:37 +0800
+Message-ID: <4f99c6d8-ace9-4bcf-92cd-429c63710634@linux.alibaba.com>
+Date: Wed, 16 Dec 2026 10:30:35 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayHUhENJadzUReA3@linux.dev>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] mm/huge_memory: fix oops when splitting folio while
+ migration frees it
+To: "David Hildenbrand (Arm)" <david@kernel.org>, Zi Yan <ziy@nvidia.com>,
+ "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>,
+ Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
+ Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
+ Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>, Kairui Song <kasong@tencent.com>,
+ Yeoreum Yun <yeoreum.yun@arm.com>
+Cc: linux-mm@kvack.org, Linus Torvalds <torvalds@linux-foundation.org>,
+ Chris Mason <mason@kernel.org>
+References: <20261215-thp-split-unused-v1-1-f5e33a802162@kernel.org>
+From: Baolin Wang <baolin.wang@linux.alibaba.com>
+In-Reply-To: <20261215-thp-split-unused-v1-1-f5e33a802162@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: BE6D21A0007
-X-Stat-Signature: 59wuguhwe188yxwajy8ukke9s9qqi8pn
-X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1797386945-227540
-X-HE-Meta: U2FsdGVkX1+UbF1WDKwvH+nbJmy/zSnVJpHzxYna+t0EmhRMAfSKlaHbOlQicwpGfV2A4x9eQCWGDHv99ZzR2rQQR2n57xd5s91hrluprbZnsnT44TlvHi/3Vz3iuJpcX1YSH0qp+LNu15OA3TJIOjB3vOv8vz5uobgO253/M0nJzcaqgeHKtW0ffROH0VpopjSlwcGVwJdTmtS0ZIsLBXxl5s0+BLfhTZWSqapfFtBsZOJ4gDq3mFoCY//Ps81LU2En5liXIXSlTLCxIlvPkZQsHOmO7q/zVdRqXhel8EabuFMWUq8n9Xb+q8P7gtxYYy+VSoh/y9xffsGjQgyEY+v/hZC0DdcNyFKv1bZZPgnQbR26mQvEHaC99inZUq1UR5mXiEH9ScQolZopbJ/MdekMQ+nQwBm6JgMsQOt+p/0M8Z13Tsi0LsoMUHb19sOnG+LnZXuuWekftFepfrpuHeiRjcRqFF+0ZLbXWpe5XOpvOZ67M/W0sQ3NNE9/mT25IE9Sjwz9pX5/mWpBxFEICJ02H8E08gU8cjMPqiTkljNLVtbybjPAjEJYHJdlpaORDlMDAUh4vnTqE4WFbEFZwOTdAqFho3xoOdNS08BaiAkP7OivJfpxeZIy7t6T/ZNlT7ox6P/ez8qoSGGsag9kfakbA/h9JK7UDds9heUdPCGFxu/nUBC9l8Niro08ksMJWW2GkYbwrJlGg/CuPKV0T3t3dDzEYuwNZDLAthGOc8dkYLeiKyi4SznjOm+OpxSZut3FDPqJtqPYvrsTZXL9aDQejdi4yync2NQ3mEdt8ZsdfEXU7xSRxCLmGHNp6EKxOXFv5QQ/aO2GuBzGL16rDVQwsQR9dAOFI5jAP3l7bhBpvcS7XsetG+mP7+bSVNVdBsM+3HFv68IFZWzV8Ux/pa30OtfcsjQ0CpEKoZ+0IrB5rT87jBr8bLTea/7gW5BEbj7ZRhNG8Rj+md6rz9Q
- Vu9A+rkb
- 5OqF6wVjkqCCQt0Cbb5MC+gik/7Q8KaeD7vAfq6QjeJJGzndwx9U4W4UMAKZdqR+wu6ReOYpOWFUNh1NzTz/oymYDzvvaj4r/COEAKjXXq9M5eoc9jvHcnCXGx5nt2WQHXL2SXLtQR2yPzhzHeLU+HtDYDXdCmfLS8crbaXEsX5XGbXmnIaA6i5H0PISf1Q6csXKzwSNm+fb5dFVSdp+gzOycqbDEgAgsxtLqlcLeNUrpKi1L0s0z4LmaejVxyYDjd6l+xG0vTSWiBHEFECXNCOHXtXZrn3Eg694hVu5zEcwQmPY3UbftT7w1hKpjH4D6QT/4f86ggSePg9Vm1E03Nw6wxD467CiuaRbAEkVskSKQigfE2Q+I/P49weYozXE/wPWjHbfDyEhuxMiKRGUbGLVXhI58StnOP4R/17xo37stLdqiBaqWvdvWjs1HNIYyyqcF/YVGttqvvMZdLxHz0CMfZmV62mubVFyoQKeWk/NMc4n4D6Rcz9SMs8S1tkd57UQ4c81GMlM6QiU5+i2/kU34JDzz227qDfP5shF9fODSF57D1KHK1PQXdoqZsyegoC9dQNBdDZPjfFGgmH4u+qi6klLfaqUFbsxOHEZc/9wjLTk8imPFrRUvhgwukuQlgsT7j+4tMSKPYYye9nKcYGi6DIJx7fXzh2vJSyYGhQhZaNHBNTRuT3LrYzsQrFPnfD2OeGjpIerVPfSXziTI73Z7w14xWwRp1BcstfSqqK/6qE9P1arOYEXSiic9yDFIvU/ewA2hWFYlCXZaf5pXv+q6GGa+vrrblpNnfcb2JB92VzuAAWz+dtEbxbNy8AJWxzy1VDvHYcrviSb0AuQhZYHu+WVWGjAXGZISCwwRrYhyRxqO7Xc1qStJKw==
+X-Stat-Signature: s7z99huxsinetians1bdroiod3rmupog
+X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	UNPARSEABLE_RELAY,USER_AGENT_SANE_1,USER_IN_DEF_DKIM_WL autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: DDFAEC0002
+X-HE-Tag: 1797388243-82961
+X-HE-Meta: U2FsdGVkX1+NZKY7caWKNWmKlU22AqQ/Z4FAUZxEn5UH277ivxR4Vgx8kGfMBchy30P2Sb2lQULuxMWx7dJEbLsNiaMf7ADm2ntZBP9pJP1VWVVcg+1BI4Ic7NW+0NHBUSEfYNBqBch4u5/SNoOq6HKb8/l2MTw88iZd9YpEHW5sR2kiV0YTW46Ja0+s0dt3p9N5X4z4OXGC74DR29z9tpIvV4o3HPzwewFEuSzj1zIM1DKpzxcYLiHlVKxROlFAiwLpRHrQRYCY6fYE5APZUzXjQ2tE9SlwUxLnUJHoDsb0XZ5mUlrqaYt6VfZWitDLwCKWzPJBS+tspIhx2paKk5NXUnJpalNoqtrBDwjLhLeeg6ctZVNP4w+7cd6FC05lMQ90s06RtuUNPyRyJ38doKjoGDJo5cwWbymgYQQPBgqqagIWeoh464Uao+FcZJ5JXoZ2p09IDD6CPwtGhDxJz+g74+ApYek7L/maGhRC0cMdfJ35Qdg/ZPP102H+OXC34QuNX9vdK+P7Z7ovPIcZY4BCKwplYGqU+HXO57+uiU68YTOC2hr+ekFIG0J9SVuws4QTL2A4qsEHN0AHQtpzO8Kkgv5cy9/YjwfnfXCsWf14KPOnWE/K6jYP/yO44seamt9Jb2PSKwVCRxoUc59mPVU3PdTkJr75yf7bzq/26O0Q8KN9SHEEnkLSbBMlvcxfarjRNMtQj0kFFMJZZG9buJbXBs59C5SSpf5JHpgqNJRV1Gc5kkKtsx+Cew7XDf1DrpiCbT3i3xXs8F+u8ZFsfMn74zyUejCAq0jnRbZ3ZIWrtlTT8uSTRVA+z4Ir4izeybmcseguJjZ+kSHOBEVxUCboRYNNH8r3MnzzdB6ifntkKVMNntwdX71jVmZ9fTtONNO7ccrW7R8AY3/Zz//08cwCMV8uXxNPkKc5xpMdeUviS8i8XwDw9wzXD6sUX9jDNyfKEbQQpt3+9E0LgGG
+ TdSzeEG/
+ GOpSBXIWvOav/oaaS3Ruvbwdq3w6XQ0Zzp7IZRwuKGdUR0ZrP18NVfXARWH3YgmfWy9M74FaiRdcKgml8oI94FrJxHvu2m6LD3k7BgfKcsciKjv43pYkuO6lvMgW4HVPzt42HAMgCinaLPKakqYia4uEsOt9k6/7CVNdDTqnfi1rpNogOefCF62QJnaiUYRGON/wIvdLQjG8Yakx1bF6KMNRIFqYyYNVxhe0YF0yNNqfXAtKYEjLyjIk+t+ovm74uRkNEHfaxmlbKH7IZvbM7i9meiZSU0/xdqJ/wq4AEZjzj11xIXLpYnlXGRYoLWOAGTWoB9YE2AeJswBP2OSzhj6jjY9SrtwCRO4LoqZOdlPSaUBi/PPtBXE31x0jli6hqoClFn7HE0Wrmkvdtg0m8Fbg+paeDCMnQZ34ARxsBWR7iaAbzJ4EOL7vNJDImhY+RE0xwUu4YKTZL2K1ER/f0lBcRvVTjaffwHZeln/1HuUuJJuFv+mBZBrLX98uwPhpHRPiTEYq+js4Wqqg=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -128,14 +97,47 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 15, 2026 at 04:44:52PM -0800, Shakeel Butt wrote:
-> I think you are asking if __memcg1_swapout() is the reason we have to disable
-> IRQs and yes that is the reason. However we can fix it with the following:
 
-I tested this in QEMU+KVM with lockdep (racing memory.reclaim vs
-MADV_DONTNEED with a temporary udelay(500) in __remove_mapping() to
-widen the window): baseline hits the exact syzbot WARNING via
-__zswap_pool_empty(), and with this patch it passes cleanly.
-Also checked the other swap_cluster_get_and_lock_irq() callers
-(mm/migrate.c and mm/shmem.c) and neither reaches zswap_invalidate().
+
+On 12/16/26 6:04 AM, David Hildenbrand (Arm) wrote:
+> The deferred split shrinker can race with migration of an unmapped
+> anonymous THP that is about to be freed and trigger an oops.
+> 
+> Migration will skip anon folios with a refcount of 1: when they just
+> got unmapped by their user and are about to get freed.
+> 
+> However, a THP stays on the deferred split queue when it's isolated for
+> migration, unless migration manages to split it. If migration races with
+> concurrent unmap (e.g., MADV_DONTNEED) that would free the folio, migration
+> sees a refcount of 1, and drops the THP without putting it back on the LRU.
+> 
+> If the shrinker grabs the THP at the wrong time, it can end up splitting
+> the THP that is no longer on the LRU:
+> 
+>    migrate_pages_batch()         deferred_split_scan()
+>      folio_ref_count() == 1
+>                                    folio_try_get()
+>      list_del(&folio->lru)
+>      migrate_folio_done()
+>        folio_put() // 2 -> 1
+>                                    split_folio()
+>                                      folio_ref_freeze() // succeeds
+>                                      lru_add_split_folio()
+>                                        // oops on poisoned folio->lru
+> 
+> This race was possible before commit fea0f0ed65e8 ("mm/huge_memory: move
+> anon_vma handling into the anon split helper"), but harmless, as we didn't
+> allow splitting unmapped anonymous THPs before that.
+> 
+> Let's fix it by refusing to split folios that are about to get freed,
+> which doesn't make sense in any case.
+> 
+> Fixes: fea0f0ed65e8 ("mm/huge_memory: move anon_vma handling into the anon split helper")
+> Reported-by: Chris Mason <mason@kernel.org>
+> Closes: https://lore.kernel.org/r/20261215141331.35341-1-mason@kernel.org
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> ---
+
+LGTM.
+Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
 
