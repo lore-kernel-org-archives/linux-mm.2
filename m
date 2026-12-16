@@ -1,199 +1,131 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 231A3606A31F
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 05:37:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 581DD606A324
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 05:38:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=ap3/hfBg
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oabG10uE
 Received: by kanga.kvack.org (Postfix)
-	id E1CFE6B00EF; Wed, 16 Dec 2026 00:37:04 -0500 (EST)
+	id 562FD6B05B2; Wed, 16 Dec 2026 00:38:34 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D9B016B05B1; Wed, 16 Dec 2026 00:37:04 -0500 (EST)
+	id 513696B05B3; Wed, 16 Dec 2026 00:38:34 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C14416B05B2; Wed, 16 Dec 2026 00:37:04 -0500 (EST)
+	id 3DA826B05B4; Wed, 16 Dec 2026 00:38:34 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 864666B00EF
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 00:37:04 -0500 (EST)
-Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 08BBAA806A
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 05:37:04 +0000 (UTC)
-X-FDA: 85548737568.15.29268AD
-Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11012056.outbound.protection.outlook.com [52.101.48.56])
-	by imf12.hostedemail.com (Postfix) with ESMTP id E202D4000E
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 05:37:00 +0000 (UTC)
-Authentication-Results: imf12.hostedemail.com;
-	dkim=pass header.d=amd.com header.s=selector1 header.b="ap3/hfBg";
-	dmarc=pass (policy=quarantine) header.from=amd.com;
-	spf=pass (imf12.hostedemail.com: domain of Alexey.Kardashevskiy@amd.com designates 52.101.48.56 as permitted sender) smtp.mailfrom=Alexey.Kardashevskiy@amd.com;
-	arc=pass ("microsoft.com:s=arcselector10001:i=1")
-ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1797399421;
-	b=yaJa5dFz1Tbjoz+MI2ClBnwYaeVbtdYpzaJa+KDFJOD3ttuaEtGxTzDKl2uYYbSsyttzA4
-	Z5CHkBca8gNIVzsw239+XDka/LeGAPdRpMeQEgl+52l+L4t690/dZYX71X4jfb63VQi9kX
-	+o8sWIF6O08veKOzESfxbeAc8otu728=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797399421;
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 104DD6B05B2
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 00:38:34 -0500 (EST)
+Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 8FB3D4091F
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 05:38:33 +0000 (UTC)
+X-FDA: 85548741306.28.DB13E51
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf26.hostedemail.com (Postfix) with ESMTP id CF63614000C
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 05:38:31 +0000 (UTC)
+Authentication-Results: imf26.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=oabG10uE;
+	spf=pass (imf26.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
+	t=1797399512;
+	b=NeyIe139iV8CTfVVaV8HOhejNaDgxjMdY039u4p5fBYKdEk1O7Ekq2oQXJ58SztK3IILW4
+	6C0bSKGRxEmPVRtQaT8YJUrhAXY265ylhswOOgwB644+MgVlvnQ3XeplZBFBMXPZ2uIrNA
+	Gi7aSSiWXcGUacW4NX/XxqgO9OrQ8T4=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1797399512;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=4wWqeX1EIz0c92gFxgG9/0lEIvt7wZf/wNIxSIBZ5yw=;
-	b=As6vGLohEWpNyxbgm/4oD0cZAmAx+fDVXz1o5upj+Oewd5lWJNfaryfoXdCjZnxh5qZT/c
-	15+WE1ahSYtxlwYwx5FFQne21ODZGGGEPCTSKJtl8xughLND7GoN3qVTr/mO+t4eW8zQw6
-	MNpDPF4jjgDe5PR0VeLDOiJPrBAKhtw=
-ARC-Authentication-Results: i=2;
-	imf12.hostedemail.com;
-	dkim=pass header.d=amd.com header.s=selector1 header.b="ap3/hfBg";
-	dmarc=pass (policy=quarantine) header.from=amd.com;
-	spf=pass (imf12.hostedemail.com: domain of Alexey.Kardashevskiy@amd.com designates 52.101.48.56 as permitted sender) smtp.mailfrom=Alexey.Kardashevskiy@amd.com;
-	arc=pass ("microsoft.com:s=arcselector10001:i=1")
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=KUvo/AaKTqYzLzcaSHJsgMyoOsR77LRh1Uv/dCwH2NfxT1k0jN+vIzoWFvWUQzQrfSaylch/IVN4hipKMHATE5HbWXFZxTqePtaiE+dNKzIRQvO2B6rrgmBmikqKkb50yukAdwotcmLJOPsaZADfpv1WH61kJifo7NXY80MHw35l4QGJuGSAKfr0NUijDbPNSk+3Ft9C4iurCdA3npeF6Sy5pUswSDhjOKW7r8k0ST1zkOvQn3k28+RdY8OobQ5L1OM1R+2YQYQd0mf9B9crP8c/XM7IbXPiIIVMc4rA/U4VmSOdmtdAeX0P8ZJxXzCns2ANllt/O164rAHS+pED1w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=4wWqeX1EIz0c92gFxgG9/0lEIvt7wZf/wNIxSIBZ5yw=;
- b=ROTy0T6OwozrLFu0vFy/jczxlyHp2CGaoHFC0Qe8e/8wfuoDBvsa9jJcbjjR9AuvfEwY1CrH13tjzUTshZ9vxLFDdtFws2bvw+25jexkL8SBkF6i/tvIUpoNZID3nux7fhwNgR84gBdFrZ61Aa9vQWOmmWAdcXsfkBXpzBlvS9jdI4pPYkJ/+c4/AStXh/rPZH75J2kOzs5XOy9urFzODkqbn6WZVdriAnFOmi7+GA85MJPx8TLmiTJ30cLMo0pC5cU4OcjPeEKJIvH96k1NiQtDnVfWTgvC2CNcRJ9Lb6shpDuPZgSnO+PBoAUiEgl8ob0SALpDuyx1CDWNV+gNRg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=4wWqeX1EIz0c92gFxgG9/0lEIvt7wZf/wNIxSIBZ5yw=;
- b=ap3/hfBgcbXgBeMEmYcCVsPYq7tjc0WerbaQBNVEhPx7ucNjO9C6mLg6SKHHRCVy0It+JHxX8uRmE7Ib3NaueQMzk8zbuzS+0iqAL0c+84VCaV1vQJXOYHBzJgOQVo1f+S2IMicMzqyJjWovUH37dG27sCXRVUGFpcV1h5RPdeU=
-Received: from SA1PR12MB999228.namprd12.prod.outlook.com
- (2603:10b6:806:4db::10) by DS7PR12MB5839.namprd12.prod.outlook.com
- (2603:10b6:8:7a::21) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Wed, 16 Dec
- 2026 05:36:54 +0000
-Received: from SA1PR12MB999228.namprd12.prod.outlook.com
- ([fe80::4dba:119e:8e7c:37b3]) by SA1PR12MB999228.namprd12.prod.outlook.com
- ([fe80::4dba:119e:8e7c:37b3%4]) with mapi id 15.21.0709.014; Wed, 16 Dec 2026
- 05:36:54 +0000
-Message-ID: <244c7754-f82a-4e9e-97b2-b00bfac28afe@amd.com>
-Date: Wed, 16 Dec 2026 16:36:42 +1100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v11 16/23] dma-pool: Align shared atomic pools to the CoCo
- sharing granule
-To: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
- linux-coco@lists.linux.dev
-Cc: Andrew Morton <akpm@linux-foundation.org>,
- Catalin Marinas <catalin.marinas@arm.com>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
- Marc Zyngier <maz@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>,
- Robin Murphy <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>,
- Sumit Semwal <sumit.semwal@linaro.org>,
- Suzuki K Poulose <suzuki.poulose@arm.com>, Will Deacon <will@kernel.org>,
- "T.J. Mercier" <tjmercier@google.com>,
- Madhavan Srinivasan <maddy@linux.ibm.com>, Heiko Carstens
- <hca@linux.ibm.com>, Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>,
- Dave Hansen <dave.hansen@linux.intel.com>, Kiryl Shutsemau <kas@kernel.org>,
- Rick Edgecombe <rick.p.edgecombe@intel.com>,
- Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
- Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
- Dexuan Cui <decui@microsoft.com>, Andy Lutomirski <luto@kernel.org>,
- Peter Zijlstra <peterz@infradead.org>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
- Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
- dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
- linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
- linux-media@vger.kernel.org, linux-mm@kvack.org, kvmarm@lists.linux.dev,
- patches@lists.linux.dev
-References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
- <20261202095446.2029567-17-aneesh.kumar@kernel.org>
-From: Alexey Kardashevskiy <aik@amd.com>
-Content-Language: en-US
-In-Reply-To: <20261202095446.2029567-17-aneesh.kumar@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: SY6PR01CA0042.ausprd01.prod.outlook.com
- (2603:10c6:10:e9::11) To SA1PR12MB999228.namprd12.prod.outlook.com
- (2603:10b6:806:4db::10)
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=099UKYVoem+pDPxB9IsZDoTyrC4bPDO28yiC5xdcb+0=;
+	b=uhpbzG7HDoYa7ShFPp2mv1kLoFDiSdDJRWL54ZAkQPDeuhLunpK+A1jnUaw0miaj9uU3IZ
+	5z+/UBIZ0TnYeTEFs78f6LASP7bkKPlf+cX2fiZEc3pE8iANuMXQr88Vt+px4n8Ys4yoph
+	YLXwfVf0ASi9xeHPYOkRhoBiR6p0hiU=
+ARC-Authentication-Results: i=1;
+	imf26.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=oabG10uE;
+	spf=pass (imf26.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id E938844797;
+	Wed, 16 Dec 2026 05:38:30 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4FAB1F00936;
+	Wed, 16 Dec 2026 05:38:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797399510;
+	bh=099UKYVoem+pDPxB9IsZDoTyrC4bPDO28yiC5xdcb+0=;
+	h=From:To:Cc:Subject:Date;
+	b=oabG10uEM+5mRLIINQlP4lPerQxNfucId2t7ghZm6KnRWzGzM1Ky1OefjdP3I1Hnk
+	 OXt7gvN2yHpz+A+8vQc9aJglt1DCpyG9nmJSLSjt6H56a4B/DDFjNuMHMLD94uPzb/
+	 AZJztapqq/cAOtO/albBX6++drGO0wrDIJPrJ0ObyL7cxRLx0y2d0SxkkcgEJZiQLt
+	 njOHqLArxouT3gzG6RINnYR/sxQC0OCnnDin7HW5weiUHXPMfRTXB228coFMTwq/QB
+	 mkz71RTYnLcu14iNdp1GqG+9CCrCnflbiRBtiCYPWO7Pqrhga+mK1Ap/qkbntJQw5R
+	 wYgtVASuMTmRA==
+From: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
+To: linux-coco@lists.linux.dev
+Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Joerg Roedel <joro@8bytes.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Will Deacon <will@kernel.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	x86@kernel.org,
+	dri-devel@lists.freedesktop.org,
+	iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-media@vger.kernel.org,
+	linux-mm@kvack.org,
+	kvmarm@lists.linux.dev,
+	patches@lists.linux.dev
+Subject: [PATCH v12 00/37] coco: guest: Add a shared-granule allocator for host-shared memory
+Date: Wed, 16 Dec 2026 11:07:30 +0530
+Message-ID: <20261216053807.127524-1-aneesh.kumar@kernel.org>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA1PR12MB999228:EE_|DS7PR12MB5839:EE_
-X-MS-Office365-Filtering-Correlation-Id: 5a877d7e-410d-47b3-b433-08df5b36978e
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|7416014|18002099003|22082099003|10067099003|261102123227099003|261009223027099003|261022105027099003|261028144727099003|261021121427099003|261021123027099003|261022075727099003|261026140227099003|4143699003|56012099006|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	aa5Vppa4r9ZIyo1VvydGrpduY52K3SSM+zjnU2tp8iw9HeRoAtgvIXJ4R5O9lD8QXhQ6ufvNUC8p1RDYZ4UQHbHEIDZdbQT7eo5riBY/F8Ompw1soJsQ7VqvqmmEjbyaIwRnzNinuqVzExM5Q6A3s1rHDw5UP+CWeJoSgvjDMn9hm9omqRWXcvRqz6whcq0giW1rvzmMlD89tivZJjrTrEa+bxp1ET2usFQKhb9zxMMwM2QYOlSzoJh4Bgd7fjf8V3Rze37CLg6UXzMYYicNZ/OTE5x0oF+7DG/t71OwzHbmuRjQyKx27CRE/qS7LRi3MGkaXf8+3L7n/iJ4oyy4XHRbyvNOShz0Xb1Y82ctMiuCmgPBSQ97griunBa4h7b/HsEtk199KVyb0SBYUgh8kd25vNkTvXUJMZxv4F8hB9ktLlMlUvaawsfEepkis+vBYqJQ2+PCnHaL4OLLWPz5DivFSS8NBBcE/UEq/DBV5IHiVHhFuO51U51a2AWI7yfGb6aSb5ATUzohxrJDoUej3V9nnpgWFNAWti9+nqGHsw9hLu2bBCtmhYb2NcDAdMXPeOKRSmXM0t4HBc2MeCCaA0y9tXwQf8TyEzb/lc9N4ibIvjZmG9g4xEyJcRGkwBza
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR12MB999228.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(18002099003)(22082099003)(10067099003)(261102123227099003)(261009223027099003)(261022105027099003)(261028144727099003)(261021121427099003)(261021123027099003)(261022075727099003)(261026140227099003)(4143699003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?TTRJV0pZTyswSEZmc1htWk5rRVR6UzZCUTNvUGk3NjlkbW1CaGN3YnRDSjBN?=
- =?utf-8?B?MG1OQXpXakVCaXh1ZnNSSWRsQ0dNRStabm5XNmpsYzV5TTlscnZXMFFmZkxn?=
- =?utf-8?B?d2RmeVkxSUEzUkl1bzZuOVFQN2NKNm1PeUpneFVQaTBOa2M0Z1ZoWURlNEhh?=
- =?utf-8?B?d0VMUTQxdGNZY2ZjaVp6NG5ubXNXRjlKaGhFMGhpYlpCaGErUE9qUFNUa1ZB?=
- =?utf-8?B?NmF2QmR1M3NuY3Vuc05zOUFWcHkwdCtRU25MWTcwQnR1ZndMUjNEbi9TOHR3?=
- =?utf-8?B?MkdxLzhtdWFiWEdFMk04cWpQSzVhb3dpRUxuanV2d1VSYzB3M3dJbzhQTStn?=
- =?utf-8?B?SmdSeHpkREtxd3pCZjgzR2JXK0hLaWY5d1NkaVZPRW9QdStCU0FLZ0o1dGVy?=
- =?utf-8?B?OUhMbGRHK1g5OHhLcFdmZk9hT0JWdVpuOExoVmhpUXRYRmw5UEx2SlhSZXNl?=
- =?utf-8?B?Z2ZkU21ia28zTE85dnRVaGhSZnhoTVhrMzZwcEdobmxFb3FkSXZlSFBMN1ly?=
- =?utf-8?B?VmJvRCt4MDIybldrRjBMeHc3V0RBMEo4bjQrVHZmemI4YU9yMllwR0JCdndW?=
- =?utf-8?B?d1BMV0VlUXNKU1dqYlFVR096VzlCSlY5anZQNWJ5TnluREVMTlZKeEhzaStt?=
- =?utf-8?B?dDNWVVcvOTdrZ0NVTWxFcXkvNExIRHo5RHRtamxjUnVtZVJVbW9SQ1N6STd5?=
- =?utf-8?B?aGp4YzAxZVFScG1LZkdZT1h0RU5hS0dkTGR5bUIvZ2NNYWxqdDBTRnVRWW8w?=
- =?utf-8?B?K0wxOHk1RmQ4OUtxaEhvTUkvc0N2LzNTaWkwMEEyK3l0OG9KS1VMN3JpMFpN?=
- =?utf-8?B?WHNNUXlsT2RYSmFxd1M3UGFLdkdBUFdrUEFkZWptdG9UWmM0QWgrdW1tZ0Nh?=
- =?utf-8?B?RTVJUGcvMVA1cGRiYU1YbStXN2tUdDhCaFl5RTI0QlRUcEMwZ1pPemw5a0x4?=
- =?utf-8?B?K2E1U3lnNS9lTjRIem1KdDRROE85WWhhci9tTFlXT1BrSUVvR1BmVHAzTTNM?=
- =?utf-8?B?eXczQXQ2eDhYZXQ3YmRVeUdmTlFTNXB4ZWJIVVJlTlJPSW5vd0pab1dRVjRu?=
- =?utf-8?B?b0xmNUJVM1FObnZyTWJWMXVQL24vU3BoYXZZR1MwM0dIV0wzNU9USWZyTHFm?=
- =?utf-8?B?UnhWMG1zZ0dXdWNWZkhPZ2N0ODg1TjNycjNaS0NHRUUxdlZRRmlVdTNKczBL?=
- =?utf-8?B?MERGSGwyN2UxOXltdml1b2h5WmcyZTJQRW5LZTV2RU95YjVXaXBWMC9mOSsy?=
- =?utf-8?B?Mm5qanNuUG8ya2xvSXBpWnlXZkZ4OGF1SkRDQ0pTZDV2UDF2NzBta0JiRmxl?=
- =?utf-8?B?eFg4V0lVWnVURTZVVU16SXhDUG1RZjUvNjVpYVc0VnNJb2FzejBxdTY1WjVy?=
- =?utf-8?B?bEVGc0Q4MkFNdkpQekxYaXBBd2Q0OG8wdUMwcEJIbUlqcUxlYm1oTzhMelFv?=
- =?utf-8?B?RzM1cVBXOWlYeXJwa1U5NHN6NTAwdE9GQVJtVm85YUNmaXo5SHNDdWJheVF5?=
- =?utf-8?B?d1A5N1h5aCtwMG1HNldIZUg0NFNnYUJxNmJ0Nk9DTU9uY3hiMlA5VVVYcnFj?=
- =?utf-8?B?NWFlREJrYjAxNTNaOFNyU3lEQkVDZ3l0MWh6cG0xSXdYRVFvZEJFQkw1MlE0?=
- =?utf-8?B?cXJwMUFLSlFlMENiQktVUTJXTXBPQWh6VnB6eDR0NWk2bE1QeGtNT09pRytC?=
- =?utf-8?B?aVdBWndHL0pWZ0k0NFdKQUY1Y2NidS9KK3c5S3kyN0NzRXMwL096dWpILzVw?=
- =?utf-8?B?NVJQVlhWbk1UTm9uaThFNUF2TklPMVVTS3A5MnZEY3VwYkNEbVZmRGwrY2di?=
- =?utf-8?B?cGFSdTJvZ2xWcXlHSzZwWmdFWFhNVng2aWFIaE9Wd3pGSDJSUWFDNFJKemRI?=
- =?utf-8?B?clRsaERYbm5jeTNwa0VMYnEwalc2RzhzZGpMVjA0d2RFSEx4bzZuM2tMVGpU?=
- =?utf-8?B?SzA4TFBBejBrb0pvSVA5WXUyNGtUY243bXpLK1UwY2FnSmQxZi9MQlRFUGFH?=
- =?utf-8?B?WE9wT05KMm1jdGtkaFBvbjFIZHBIT25CY3pXTThyTEV2WWZHWmFiUkdrQkdR?=
- =?utf-8?B?RWYwcXF3RllvNHRwWG8xRndkZDBFR1c5T0lkNEg1d01uSXFQRWFYMDRPTEE2?=
- =?utf-8?B?N1BLWDFtU2RVbHJtRXNUTnIrTDRKelIyWFBERW5qdzVDbWdTTlJYUWY2R0Fa?=
- =?utf-8?B?MDZnNkJOU3BKQkx1VmV4cE9XT0x6SkM5cWNpQTRKMzNVRCtFT3lEQWY2Mys0?=
- =?utf-8?B?eFQzdStpUDBOUldXalZ1TjU5OTNNVUxsL0VkRUdYNjdZMzBwUEtFVVU1VmhO?=
- =?utf-8?B?WXZzb3hHd3paUzJPRVR5cTBrRTRMbUgrZnYyS04zakx0cG1vUmlPZz09?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5a877d7e-410d-47b3-b433-08df5b36978e
-X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB999228.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 05:36:54.0228
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: YLRZqEZrsP7Ed6NpyLMJADFbAzbqOjtge0T204z7V7a2l3mQ4pdgYqwjsiWstYEvto90hrg65947vYPepWMogw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR12MB5839
-X-Stat-Signature: g6h3pc3j5nhwn783q847arteps77utaf
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Stat-Signature: tje3nukjhdg3eeym8fmitqhi1kwyathm
 X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: E202D4000E
-X-HE-Tag: 1797399420-337377
-X-HE-Meta: U2FsdGVkX19uBLnLplvMvTjs1r3p0uH9NqY8gNK3D3oOlhH/nA0q34F/mpmiveCuw86FoSA1e/0FAOSK3dJiH5edAwZ4k5Bfb2sd7ZNpmDtfM8iJx/oMGJqKDG4XWzr3qnCjc5X8JguUQJBG5UUSzMNd2/Z51ZVNfngXO6pHXwheD1mrSqvUtXkJgcJZQf9HOpMl6vyYR01BWI72n5DRgSjCOvbyTkz5Eg6zxm5QauzJA38VGuCWzLgkkH6j/C8GQG+eabAkzgI0z2022GeVlqw1y+1U9uT2AyZe5/vxVQnlzYMu1Ml7h/YWZcM7qM6bqzmHqaZOLtEvtZnDzDe6J2pBTw0YfsO5xu3zC2mQf7gBn4HITzcmU+hFeQeZMQgtWzUmBKFAFLifN2z9jLfV00EMkz+eAd2wbm9uKNJ2viLpFnZgKUKWA5PsdyEYMdc82XpZvZUPTjukbp5AlopiQYEGPgcnfLMAbnWBvdE+cf7P7jD0RGUSyVLDlnyuRHMOare2By6wIu+GC7rf2FmesVM5nKSrMLmDkqyFYMghnDNH6zN+SwYxJES4esDLSaltnmbT1iHwKNSYQ08vxIm9DI3H6mpngmKN6I/ZCpAKRzmekQODCBbFmjLKuOSqnLwxXVOFTZ7urseQEKlSxxDWj5nRTqWMybmbhelxT8gmh4wZuiLYo69NBRh8Vqk3JkqWOiw1gzwn7N5t1JLfjABJ722sqqv4tXNeL5IcxUqsjBV60XmCFNT/pg3W92cBfUQzGBBGXplTSqVPYjfqldRxh+DRX0DqIMbQNu9FMT8K110Jr9l2Kd60cUt7psfHc90l85VVt6C7tEVXVUfr1OprQE+LyUn1RLXutXdPqiyPjyyhDSxhfOEZNcFWry7ZqmDcjfG3jfMHIw1ZFlwy6yCOC38LeR+RAAE8avBJ24vmKVMjAuOIFXcrmyY36byfO5loYlfPkXF5je1BVhTIYbz
- x9Oudjvj
- w88odgM+yAARuBGletcxDWY7/I5U9Ou3x7XHwzSi/mqdzXUBgU2yKtPG6hI4UDbGzB/bsbXFeqDZHoDlWY5xmB5aoxStJjmgKphzzrY+6mNbzO3Sx6HQgezOzobbSkJujfS0pw/D7ehPMRHiqHbv5fFHVloYrj8BpCOFQnAI8TfokYd8ni1gZgjFeUCqNylOlrwYmpDLnQJ8lHvLxlUf4E4gWo4tU8n/uY32DfY4E2aT86iYTPrQ4pLhJLHYyAGgLWSu05aV2AiGHUSyy7iut4KmIn8gnteFDPGgsm0BDhunH1s934FkNqCzUwDDgUqsHl0wnYMb6pcHni3jKP3o3ukAcDyMlL8ghwOhZLPj3g/XSsiSZMUiTnvxm1zi+JzpSR0kE1Fr5Ey2zXrNyzPGm269vssWqElFd+mj71ouqBDQ6S3BIJz6+mlN1Wel5bfrumTR3tr116SwOuZzbV09fnyS+H0NIAyF8yd6N+BAMO8+lOmXM2zKidEP2A+1nqaopChNay3uirchz2AeTlFGUa+iPhMyM3dpveLfPtO8HmZ0F1OC2c4nxDSiL4aapPaBjZBtb/x7tdTDh2N46DTMQSfPXTPUkJ4rooc4925Uq+iU1nHaM6/THSmedMKVCrWGdjyOnRmB05iTX0XdU//qEeQOfCKrnfaSSnzuZvzUqAWv4t4tX2NRQdhTUBM/0F1oj9p/rVuMM37hMt94lbAz6B83ZXN1x/kzE3MCukl8l/WIdk43K/urhFQ/7hFvVET5wjfn1VC9KKlQWuPpDCURJr6dtD7M4OkG4G0AOIQNEFJXBojjmsRMq8qu7UI+dII7mNhTQlAi2uLrBVjg7C/EN14En4UOUMsufn6SI4qG+LenC2pf9bl3ZxuUbvrqs1l1vnBWEJRJZSgdlk1AMinSfSznmi1mZMSxJkbm0lwQxkJjDv8a2Od7whcp0cu9a8/sj7kdxcyanaOsyLu4oe6ML8mBoPYmu
- zXpNw9kj
- fP2zxKwJbwzTVai4stzhDQ==
+X-Spam-Status: No, score=-15.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: CF63614000C
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1797399511-332378
+X-HE-Meta: U2FsdGVkX1+at7k4JeF80wws5Ekh5IZCNpIld/wfa+Hd4LHtw+FAybKp/9BQxjfO22r/uoaNQq178+A+9LsHx0zX3Zl6EadO+gq4fYvGRBdyzI5gBU+HHTcadG1I6fEGag25/Zsk3/j3M1Hf16Igq8CSqJjpD3ETkeiw2VKNlbbdpu252nVdZM2aNH7BeEsaMUxjLZKexaPo+uzz48yQvcSdxd0uTVxPDLHzUiXKvfavwHMNq/74yvQ1sBuaOzun2X8gYj89O11VwiG7+u3Nb9vP6pWK3DwzqEZNwPj3gBNJsg6v3Dw0iZidvOkIBtQ1xXC3ayaLzbsNOx0BPgnIsCmyW8vJf01VqyzEBXtD9BlCtxzDqPU0Ze7q/7eS2IzpG9Ud19bHpSO5nFQu8a8lldMnfE2WQmhnxV3uWP8eUpdnm6IM3x9+LjiNTz14UTfLWIHt5QLYQfdDOTBFIaDd2ETXTtmzwuzsXu8UYNVKLmZNWZZ022oRBiG1lx3fykPRD5ZAxKXiJMoFFkJgEAtgqKvi+QIFMU0sFvrvfidgXzdqYh1xet98t1tC3ITDfshPFK5dwDgTmdBR2JXCkX+COAAhwKJNx7ogDl4b8chyBl8g+b63wJzvfPoWQNqOSDihqAdXxX0yUWrltultQJMzEzOHCEFE0aZ+zXPW64Pv5dLl2yNVGua87PwPMeyqxWbzsJE5V8/DDjWuy9BCIj9oel/0kxqAC5rTA9/kqc/qvaAnvuj0BvlIxN/qkX+eVEV5Yn46WMTe53NOy26rGswniHWM+865uFhx75PcAUHVX26HBfi39cVk8BSjMv1VwrvkiZnotOvTxDPo0tqcYx6b4c/fBRJHPGKHIqC6azDPpVJZ4xsQ/ZtOGOCx4zW/I/bFWype986AsqX5qejn5jlwuMMZqykaF2TPIuUSd9Z2S7GeXuzrGtul9Grec3IyVvJT0TqF6+yaTIqyc/XMgqF
+ oCtDGmzA
+ gWMvVQqPLO2yp+vMxeGA4O2OL9aNytTFz9PkR1i6o68VnGgDUxN7HaxR8g7ue3NF114wP7s7LZ3ZmVuf0+LcVo0kJwgCz2s0u0a2ewjZeJAdG0yke8P3esk8G9wlrb7J8/KgK/HtwbsKMwDE6A/A/aPkqMKyet2YQLZJZrjYumuX4lASvAvzG+Vz3MfiiL9zNVhEW1EIHeRWebTxbMLm/rDrx4W1PepU0XdAVIbDVJ6pCno/b+IQdHNZFZwijqX/mgQupN8CT2ymNqTX2TiIlZEJgJAGPDrt/Ws3Pot2UkE2fmWhCmHw2iS0UaxjDsWhmckPInLvmmVjPxt5bi5bgMhZfK1ZguZDlt3DM3TMp00SIQK96Yy4l1h+eBiHS9S56wPaVwWQj8UFszq+arXD+uOZIHxCL/kRIb1kqGc6epnDaRWPylGTr3FChHmmCUZxHGihXgOe3sUrNxrxH9HucGnM0iVCSPymglYlAJq9lY0v0ALB6BvU7uxvMlV3t3k1mTxid4WX+4w0TN8JB50nLqSf6pTCf0/v8NZx94R7tMHTgCdR2OsXKHAj4ytZ/A944rVydGGHIUzsYvBl7paPW7B+1syFubUU9+tVNZ/lez7/nkEfN5VV4e/lYl9MiP5Pjb7mTcCZbdAdPyU4rHU8Q8cDq+YttZweZdkonPffNmrx7BXKy7C+5ZbWnSrAA5IpBagJb5hmc9h322ScPilX8Cb8KOQHvr6j/qpEI2eTD3hEA2evRKe7Fw/R/FUQHHuil9qZw5GagvU3M3BiZNcDg7c3tDb/57JL1nMY8Y7OB1WGbXn7zPkc3u7CJAfhKSgYI1PxUpsGb1r6QtQUHnamOM6SOnqzkui0qx+vulaYd2WaW/qOcEw3Bb+BLCQS2RS6qb5t3PpJ4fIi+fYZ6Lwl5la+4fbQ9xHYun1DyTJf52wu1YGDopJhnBySOvKTlzOTtX2Ro4CBV45jhxo5RCdUoQaEkh5Wy
+ 8FVgQ3ym
+ eSl2tmpxql/r6IU++2hKt3gq+I908BIkaoC3ZnM9ms3fAPMGZI+8rPyu9cfbZGrHVNrqUREMz+3ctg2lyawSrlDkZ+lBstkUWVzGajvPK5lQb7Rm8Prrz4ovNc8jWzY4tEdBXoQqY/2mhNHbMM6HgRAu6D/R3zl/NHs/IPaWA8aBBHk0gw5T7o8t8kb5kyxmTRy/ngc8wV/sXowCcLw02k7g2SuAxCK1ahyPlimyGy35BQcB+otvmxDfTpt1VbjQStOwhOY1lU2YpyYIOl2m+yeqXHVmR1iqDmW3rK9k3eQ=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -202,133 +134,317 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2/12/26 20:54, Aneesh Kumar K.V (Arm) wrote:
-> Atomic DMA allocations cannot perform a potentially sleeping
-> private/shared state transition at allocation time. The atomic DMA pools
-> avoid this by transitioning their backing allocations in a sleepable
-> context and suballocating memory that is already shared.
-> 
-> Architectures may require these transitions to use a shared granule size
-> larger than PAGE_SIZE. The existing fallback loop can reduce the backing
-> allocation below the order required by that size, producing a range that
-> cannot be safely transitioned.
-> 
-> For pools marked cc_shared, round the requested pool size up to a multiple
-> of the shared granule size and prevent allocation fallback below the order
-> required by that size. Pass __DMA_ATTR_ALLOC_CC_SHARED to
-> dma_alloc_from_contiguous() so it enforces the mandatory alignment. If CMA
-> cannot satisfy it, fall back to the buddy allocator. Non-shared pools pass
-> zero attributes and retain the existing CMA alignment policy.
-> 
-> Use the cc_make_shared() and cc_make_private() helpers to transition the
-> backing allocation and validate its address and size.
-> 
-> Individual atomic allocations may remain smaller than the shared granule
-> size because the backing allocation remains owned by the pool and in the
-> shared state.
-> 
-> Cc: Marek Szyprowski <m.szyprowski@samsung.com>
-> Cc: Robin Murphy <robin.murphy@arm.com>
-> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
-> ---
->   kernel/dma/pool.c | 29 +++++++++++++++++++++++------
->   1 file changed, 23 insertions(+), 6 deletions(-)
-> 
-> diff --git a/kernel/dma/pool.c b/kernel/dma/pool.c
-> index 088149b99103..cd467ee64823 100644
-> --- a/kernel/dma/pool.c
-> +++ b/kernel/dma/pool.c
-> @@ -4,12 +4,12 @@
->    * Copyright (C) 2020 Google LLC
->    */
->   #include <linux/cma.h>
-> +#include <linux/cc_shared.h>
->   #include <linux/debugfs.h>
->   #include <linux/dma-map-ops.h>
->   #include <linux/dma-direct.h>
->   #include <linux/init.h>
->   #include <linux/genalloc.h>
-> -#include <linux/set_memory.h>
->   #include <linux/slab.h>
->   #include <linux/workqueue.h>
->   #include <linux/cc_platform.h>
-> @@ -85,6 +85,9 @@ static bool cma_in_zone(gfp_t gfp)
->   static int atomic_pool_expand(struct dma_gen_pool *dma_pool, size_t pool_size,
->   			      gfp_t gfp)
->   {
-> +	size_t shared_size;
-> +	unsigned long attrs = 0;
-> +	unsigned int min_order = 0;
->   	unsigned int order;
->   	struct page *page = NULL;
->   	bool leak_pages = false;
-> @@ -92,6 +95,21 @@ static int atomic_pool_expand(struct dma_gen_pool *dma_pool, size_t pool_size,
->   	int ret = -ENOMEM;
->   	pgprot_t prot __maybe_unused;
->   
-> +	if (dma_pool->cc_shared) {
-> +		int err;
-> +
-> +		err = cc_shared_round_size(pool_size, &shared_size);
-> +		if (err)
-> +			return err;
-> +
-> +		pool_size = shared_size;
-> +		min_order = get_order(cc_shared_granule_size());
-> +		if (min_order > MAX_PAGE_ORDER)
-> +			return -E2BIG;
-> +
-> +		attrs = __DMA_ATTR_ALLOC_CC_SHARED;
+
+Confidential-computing guests need shared-memory allocations that respect
+the host's sharing granule because the host also maps and accesses these
+buffers. When the host uses larger pages than the guest, sharing a guest
+page can leave private memory within the same host page. For example,
+only 4K of a 64K host page may have been made shared.
+
+If that buffer is exposed through guest_memfd or dma-buf and mmapped into
+host userspace, the mapping covers the whole host page. The kernel cannot
+guarantee that applications will restrict their accesses to the shared 4K
+region; they can also access the parts that remain private.
+
+On Arm, Granule Protection Checks (GPC) reject such accesses to PFNs in
+Realm physical address space. Relying on that protection alone is unsafe:
+userspace can pass an address from the private part of the mapping back
+to the kernel. If the kernel accesses it through the linear map, the
+resulting GPC fault can crash the kernel.
+
+A shared range must therefore start at a sharing-granule boundary and
+cover whole granules. The sharing granule defaults to the guest's
+PAGE_SIZE and can be overridden by the architecture to satisfy the host's
+alignment requirements. The arm64 CCA changes to discover the host's IPA
+state change alignment are not included in this series.
+
+This series provides common allocation helpers that handle sharing,
+zeroing and release, so callers do not duplicate that handling.
+The aim is to keep set_memory_encrypted() and set_memory_decrypted() within
+these helpers wherever possible. Callers that manage preallocated or
+reserved memory use checked byte-oriented transition helpers instead.
+
+alloc_cc_shared() and alloc_cc_shared_node() accept a byte count and
+return a zeroed linear-map address. They round the request to the
+sharing granule and a power-of-two number of pages, and share the entire
+allocation. Its physical base is aligned to its full size, which
+cc_shared_alloc_size() reports from compound-page metadata. Callers must
+use sleepable context; the allocator excludes high memory and movable
+pages. Allocations must remain whole and be released with
+free_cc_shared(), which restores private state before freeing them.
+Memory whose shared/private state is uncertain after a failed transition
+is deliberately leaked rather than returned to the allocator.
+
+Callers that need zeroed shared memory can end up clearing it twice:
+first through __GFP_ZERO, and again after set_memory_decrypted(), because
+the transition can change its contents. The series makes zeroing part of
+set_memory_decrypted() so callers can rely on it returning zeroed memory.
+When memory encryption is active, alloc_cc_shared() drops __GFP_ZERO
+and relies on that guarantee. This avoids clearing during allocation
+and again after sharing, and lets callers drop their extra memset().
+Without memory encryption, the allocator still requests zeroed pages.
+
+The architecture determines when that clear belongs. Some must clear
+private contents before sharing to prevent disclosure to the host. Where
+conversion can change the contents, clearing must follow a successful
+transition so the final shared mapping contains zeros.
+
+CMA allocations keep their existing allocator because pages must be
+allocated from and returned to the appropriate CMA area. The DMA
+contiguous interfaces apply the sharing-granule alignment and transition
+requirements. Their page-count interface requires whole-granule counts
+and the same count when freeing.
+
+Early SWIOTLB pools are created before the buddy allocator is available,
+so they continue to use memblock. Restricted DMA pools use existing
+reserved memory. These paths enforce sharing-granule alignment and use
+explicit transition helpers.
+
+Hyper-V callers still use set_memory_encrypted() and set_memory_decrypted()
+directly. I have deferred their conversion because they are not on the
+arm64 CCA paths I am testing.
+
+Notes:
+* Codex assisted with implementation, review and series organization.
+
+Changes from v11:
+https://patch.msgid.link/20261202095446.2029567-1-aneesh.kumar@kernel.org
+* Use the common allocator for shared buddy allocations in DMA-direct,
+  atomic DMA pools, and late and dynamic SWIOTLB pools.
+* Use DMA attributes for shared CMA allocation and matching release helpers.
+* Convert Hyper-V VMBus chunks, TDX quote buffers, KVM clock and PTP
+  buffers, and SEV certificate buffers to the common shared allocator.
+* Preserve nonzeroing behavior for SEV guest request buffers, SME kexec
+  pages, the real-mode trampoline and KVM PAE roots by using
+  set_memory_decrypted_nozero().
+* Remove redundant clearing of SWIOTLB pools whose shared-memory
+  transitions already supply zeroed memory.
+
+Changes from v10:
+https://patch.msgid.link/20261116091137.94252-1-aneesh.kumar@kernel.org
+* Replace page/size descriptors with byte-based alloc_cc_shared_node() and
+  alloc_cc_shared(), returning a linear-map address. Recover the full size
+  from compound metadata in cc_shared_alloc_size() and free_cc_shared().
+* Share and zero the entire allocation. Document physical alignment and
+  low-memory/nonmovable requirements, including without memory encryption.
+* Replace layout structures with cc_shared_round_size() for callers that
+  manage their own memory.
+* Require a sleepable allocation context regardless of memory encryption.
+* Split architecture zeroing changes and caller cleanups into separate
+  patches. Separate SWIOTLB alignment from transition-helper conversion.
+* Add a dedicated MAINTAINERS entry for CoCo memory sharing and
+  encryption, including the common interfaces and allocator.
+
+Changes from v9:
+https://lore.kernel.org/all/20261104164555.3555725-1-aneesh.kumar@kernel.org
+* Leak allocations after failed sharing in the common allocator and SWIOTLB.
+* Move x86 zeroing from the AMD, TDX and Hyper-V vTOM callbacks to
+  set_memory_decrypted(), after a successful transition
+* Add set_memory_decrypted_nozero() for VGA mappings, which must change
+  memory attributes without clearing device memory.
+* Zero memory even when encryption is inactive in the generic, arm64 and
+  pSeries implementations of set_memory_decrypted().
+* Move pSeries zeroing after sharing. Document why pKVM and s390 must clear
+  private contents before sharing
+* Drop the GIC ITS VPE L1 preallocation patch from this series.
+  This issue predates the series and will be addressed separately.
+* Add mm/cc_shared.c and include/linux/cc_shared.h to the TSM MAINTAINERS
+  entry.
+
+Changes from v8:
+https://lore.kernel.org/all/20260924100529.1398790-1-aneesh.kumar@kernel.org
+* Rebase onto the 7.4-rc1
+* Move TDX and AMD (including SEV-SNP) zeroing to their finish callbacks
+  so private-to-shared transitions clear the final shared mapping.
+* Clear __GFP_MOVABLE for shared allocations, which cannot be migrated.
+* Resolve NUMA_NO_NODE in the common ITS allocation helper to preserve
+  placement for all ITS callers.
+* Stop SWIOTLB allocation retries when the reduced pool would fall below
+  the shared granule size, avoiding an allocation retry loop.
+
+Changes from v7:
+https://lore.kernel.org/all/20260921144847.501151-1-aneesh.kumar@kernel.org
+* Add the following new patches:
+  * "irqchip/gic-v3-its: Preallocate VPE L1 tables"
+  * "mm: Assert CoCo shared allocations may sleep"
+  * "mm: Zero memory during shared memory transitions"
+* Drop the arm64 RHI and shared granule size patches so that the series can
+  be rebased on top of upstream to enable Shashiko review.
+
+Changes from v6:
+https://lore.kernel.org/all/20260904103452.1197239-1-aneesh.kumar@kernel.org
+* Add a common allocator and geometry/transition helpers for CoCo host-shared
+  memory.
+* Convert GIC ITS, dma-direct, atomic DMA pools, and the dma-buf
+  system_cc_shared heap to the common allocator.
+* Limit dma-buf scatterlist entries to the requested buffer size so allocation
+  padding is not exposed to importers.
+
+Changes from v5:
+https://lore.kernel.org/all/20260706060432.1375570-1-aneesh.kumar@kernel.org
+* Rebased to latest kernel
+* Drop patch arm64: realm: Move Realm memory encryption ops to RSI code
+
+Changes from v4:
+https://lore.kernel.org/all/20260427063108.909019-1-aneesh.kumar@kernel.org
+* Rename the helpers to use CoCo terminology
+  (mem_cc_shared_granule_size() / mem_cc_align_to_shared_granule() instead of
+  mem_decrypt_granule_size() / mem_decrypt_align()).
+* Use __DMA_ATTR_ALLOC_CC_SHARED to pass CoCo shared allocation requirements
+  down to CMA-based allocation helpers.
+* Add validation for restricted DMA pools to reject pools that are not aligned
+  to the shared granule size.
+* Add dma-buf system heap handling for cc-shared buffers.
+* Split the previous combined DMA/SWIOTLB/ITS change into smaller subsystem
+  patches covering ITS, DMA direct, SWIOTLB, restricted DMA pools, dma-buf
+  system heap, and arm64 Realm support.
+* Rework arm64 Realm support by moving Realm memory encryption ops into RSI
+  code and exposing the CCA shared granule size through arm64_mem_crypt_ops.
+
+Changes from v3:
+https://lore.kernel.org/all/20260309102625.2315725-1-aneesh.kumar@kernel.org
+* Fix build error reported by kernel test robot <lkp@intel.com>
+
+Changes from v2:
+https://lore.kernel.org/all/20251221160920.297689-1-aneesh.kumar@kernel.org
+* Rebase to latest kernel
+* Consider swiotlb always decrypted and don't align when allocating from swiotlb.
+
+Changes from v1:
+* Rename the helper to mem_encrypt_align
+* Improve the commit message
+* Handle DMA allocations from contiguous memory
+* Handle DMA allocations from the pool
+* swiotlb is still considered unencrypted. Support for an encrypted swiotlb pool
+  is left as TODO and is independent of this series.
+
+Cc: Andrew Morton <akpm@linux-foundation.org>
+Cc: Catalin Marinas <catalin.marinas@arm.com>
+Cc: "Christian König" <christian.koenig@amd.com>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: Joerg Roedel (AMD) <joro@8bytes.org>
+Cc: Marc Zyngier <maz@kernel.org>
+Cc: Marek Szyprowski <m.szyprowski@samsung.com>
+Cc: Robin Murphy <robin.murphy@arm.com>
+Cc: Steven Price <steven.price@arm.com>
+Cc: Sumit Semwal <sumit.semwal@linaro.org>
+Cc: Suzuki K Poulose <suzuki.poulose@arm.com>
+Cc: Will Deacon <will@kernel.org>
+Cc: "T.J. Mercier" <tjmercier@google.com>
+Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
+Cc: Heiko Carstens <hca@linux.ibm.com>
+Cc: Christian Borntraeger <borntraeger@linux.ibm.com>
+Cc: Sven Schnelle <svens@linux.ibm.com>
+Cc: Dave Hansen <dave.hansen@linux.intel.com>
+Cc: Kiryl Shutsemau <kas@kernel.org>
+Cc: Rick Edgecombe <rick.p.edgecombe@intel.com>
+Cc: Paolo Bonzini <pbonzini@redhat.com>
+Cc: Thomas Gleixner <tglx@kernel.org>
+Cc: Ingo Molnar <mingo@redhat.com>
+Cc: Borislav Petkov <bp@alien8.de>
+Cc: Haiyang Zhang <haiyangz@microsoft.com>
+Cc: Wei Liu <wei.liu@kernel.org>
+Cc: Dexuan Cui <decui@microsoft.com>
+Cc: Andy Lutomirski <luto@kernel.org>
+Cc: Peter Zijlstra <peterz@infradead.org>
+Cc: Alexander Gordeev <agordeev@linux.ibm.com>
+Cc: Gerald Schaefer <gerald.schaefer@linux.ibm.com>
+Cc: Vasily Gorbik <gor@linux.ibm.com>
+Cc: x86@kernel.org
+Cc: dri-devel@lists.freedesktop.org
+Cc: iommu@lists.linux.dev
+Cc: linaro-mm-sig@lists.linaro.org
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-media@vger.kernel.org
+Cc: linux-mm@kvack.org
+Cc: kvmarm@lists.linux.dev
+Cc: patches@lists.linux.dev
+
+Aneesh Kumar K.V (Arm) (37):
+  MAINTAINERS: Add CoCo memory sharing and encryption entry
+  mm: Add an allocator for CoCo shared memory
+  x86/mm: Use the non-zeroing decryption helper for VGA mappings
+  s390/mm: Clear memory before making it shared
+  powerpc/pseries: Clear memory after making it shared
+  arm64: Zero memory during private-to-shared transitions
+  x86: Preserve nonzeroing behavior for SME mappings
+  x86/sev: Preserve nonzeroing behavior for guest request buffers
+  x86/mm: Clear memory after successful decryption transitions
+  mm: Document zeroing by set_memory_decrypted() and update the fallback
+  drivers: hv: Remove redundant clearing after decryption
+  dma-direct: Avoid redundant clearing of shared allocations
+  mm: Avoid zeroing CoCo shared allocations twice
+  drivers: hv: Allocate shared VMBus chunks with alloc_cc_shared_node
+  virt: tdx-guest: Allocate quote buffer with alloc_cc_shared
+  x86/kvmclock: Allocate clock memory with alloc_cc_shared
+  ptp: kvm: Allocate clock pairing buffer with alloc_cc_shared
+  virt: sev-guest: Allocate certificate buffer with alloc_cc_shared
+  irqchip/gic-v3-its: Resolve the default NUMA node explicitly
+  irqchip/gic-v3-its: Allocate shared tables using CoCo shared memory allocator
+  dma-contiguous: Prepare allocation and free interfaces for shared memory
+  dma-contiguous: Enforce shared-granule alignment and page counts
+  dma-contiguous: Support allocations without a device
+  dma-contiguous: Allocate shared CMA memory based on DMA attributes
+  dma-pool: Use CoCo shared allocation helpers for atomic pools
+  dma-direct: Add __dma_direct_free_pages()
+  dma-contiguous: Identify shared CMA allocations before release
+  dma-direct: Use CoCo shared allocation and release
+  swiotlb: Use the shared allocator for dynamic pools
+  swiotlb: Use the shared allocator for the late default pool
+  swiotlb: Align early pools to the CoCo sharing granule
+  swiotlb: Use CoCo transition helpers for early pools
+  swiotlb: Avoid redundant clearing of shared pools
+  swiotlb: Reject misaligned restricted DMA pools for CoCo guests
+  dma-buf: system_heap: Limit scatterlist entries to the buffer size
+  dma-buf: system_heap: Allocate shared buffers using CoCo shared memory allocator
+  swiotlb: Make rounded early pool capacity allocatable
+
+ MAINTAINERS                                   |  13 +
+ arch/arm/mm/dma-mapping.c                     |   5 +-
+ arch/arm64/mm/mem_encrypt.c                   |   8 +-
+ arch/powerpc/platforms/pseries/svm.c          |  13 +-
+ arch/s390/mm/init.c                           |   7 +
+ arch/x86/coco/sev/core.c                      |   3 +-
+ arch/x86/hyperv/hv_init.c                     |   1 -
+ arch/x86/include/asm/set_memory.h             |   1 +
+ arch/x86/include/asm/vga.h                    |   4 +-
+ arch/x86/kernel/kvmclock.c                    |  32 +--
+ arch/x86/kernel/machine_kexec_64.c            |   2 +-
+ arch/x86/kvm/mmu/mmu.c                        |   2 +-
+ arch/x86/mm/pat/set_memory.c                  |  19 +-
+ arch/x86/realmode/init.c                      |   3 +-
+ drivers/dma-buf/heaps/system_heap.c           | 117 ++++-----
+ drivers/firmware/arm_rmm/rsi.c                |   9 +
+ drivers/hv/channel.c                          |  44 +---
+ drivers/hv/connection.c                       |   7 -
+ drivers/hv/hv.c                               |  10 +-
+ drivers/hv/hv_common.c                        |   2 -
+ drivers/iommu/dma-iommu.c                     |   6 +-
+ drivers/irqchip/irq-gic-v3-its.c              | 144 +++++-----
+ drivers/ptp/ptp_kvm_x86.c                     |  23 +-
+ drivers/virt/coco/pkvm-guest/arm-pkvm-guest.c |  11 +
+ drivers/virt/coco/sev-guest/sev-guest.c       |  25 +-
+ drivers/virt/coco/tdx-guest/tdx-guest.c       |  29 +--
+ include/linux/cc_shared.h                     |  25 ++
+ include/linux/cma.h                           |   2 +
+ include/linux/dma-map-ops.h                   |  21 +-
+ include/linux/set_memory.h                    |   8 +-
+ kernel/dma/contiguous.c                       | 243 ++++++++++++++---
+ kernel/dma/direct.c                           | 149 +++++------
+ kernel/dma/ops_helpers.c                      |   6 +-
+ kernel/dma/pool.c                             |  85 +++---
+ kernel/dma/swiotlb.c                          | 232 +++++++++++------
+ kernel/kexec_file.c                           |   3 +-
+ mm/Makefile                                   |   1 +
+ mm/cc_shared.c                                | 245 ++++++++++++++++++
+ mm/cma.c                                      |  17 ++
+ 39 files changed, 1020 insertions(+), 557 deletions(-)
+ create mode 100644 include/linux/cc_shared.h
+ create mode 100644 mm/cc_shared.c
 
 
-am I correct to assume I can ditch https://lore.kernel.org/r/20260916115159.1938195-10-aik@amd.com now?
-
-> +	}
-> +
->   	/* Cannot allocate larger than MAX_PAGE_ORDER */
->   	order = min(get_order(pool_size), MAX_PAGE_ORDER);
->   
-> @@ -99,10 +117,10 @@ static int atomic_pool_expand(struct dma_gen_pool *dma_pool, size_t pool_size,
->   		pool_size = 1 << (PAGE_SHIFT + order);
->   		if (cma_in_zone(gfp))
->   			page = dma_alloc_from_contiguous(NULL, 1 << order,
-> -							 order, 0, false);
-> +							 order, attrs, false);
->   		if (!page)
->   			page = alloc_pages(gfp | __GFP_NOWARN, order);
-> -	} while (!page && order-- > 0);
-> +	} while (!page && order-- > min_order);
->   	if (!page)
->   		goto out;
->   
-> @@ -111,8 +129,7 @@ static int atomic_pool_expand(struct dma_gen_pool *dma_pool, size_t pool_size,
->   	 * shrink so no re-encryption occurs in dma_direct_free().
->   	 */
->   	if (dma_pool->cc_shared) {
-> -		ret = set_memory_decrypted((unsigned long)page_to_virt(page),
-> -					   1 << order);
-> +		ret = cc_make_shared(page_to_virt(page), pool_size);
-
-
-cc_make_shared() is "if (!cc_validate_transition() set_memory_decrypted()" and all the checks in cc_validate_transition() seem useless as just above cc_shared_round_size/cc_shared_granule_size were called, and then memory allocated (so page is valid) and so on...
-
-thanks,
-
-
->   		/*
->   		 * On failure the encryption state of the pages is unknown,
->   		 * so they must not be returned to the page allocator or CMA.
-> @@ -153,7 +170,7 @@ static int atomic_pool_expand(struct dma_gen_pool *dma_pool, size_t pool_size,
->   encrypt_pages:
->   #endif
->   	if (dma_pool->cc_shared &&
-> -	    set_memory_encrypted((unsigned long)page_to_virt(page), 1 << order))
-> +	    cc_make_private(page_to_virt(page), pool_size))
->   		leak_pages = true;
->   
->   	if (!leak_pages &&
-
+base-commit: 007722b8211f7b34fdf21b1e6a9c32497633ea29
 -- 
-Alexey
+2.43.0
 
 
