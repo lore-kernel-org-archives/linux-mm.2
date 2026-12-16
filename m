@@ -1,65 +1,65 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 75FB4606A31D
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 05:42:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 81C3F606A321
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 05:42:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mc9UmcON
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NfSZaCoL
 Received: by kanga.kvack.org (Postfix)
-	id 746E66B05D0; Wed, 16 Dec 2026 00:42:40 -0500 (EST)
+	id 62ED26B05D2; Wed, 16 Dec 2026 00:42:55 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7181F6B05D1; Wed, 16 Dec 2026 00:42:40 -0500 (EST)
+	id 606FD6B05D3; Wed, 16 Dec 2026 00:42:55 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 606456B05D2; Wed, 16 Dec 2026 00:42:40 -0500 (EST)
+	id 4CF446B05D4; Wed, 16 Dec 2026 00:42:55 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 38A2C6B05D0
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 00:42:40 -0500 (EST)
-Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 96EDE408D3
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 05:42:39 +0000 (UTC)
-X-FDA: 85548751638.07.746207B
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 20F1B6B05D2
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 00:42:55 -0500 (EST)
+Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id AB628160EE9
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 05:42:54 +0000 (UTC)
+X-FDA: 85548752268.30.EB1B7F1
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf17.hostedemail.com (Postfix) with ESMTP id 068D84000A
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 05:42:37 +0000 (UTC)
-Authentication-Results: imf17.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Mc9UmcON;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf17.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org
+	by imf15.hostedemail.com (Postfix) with ESMTP id 190B8A0017
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 05:42:52 +0000 (UTC)
+Authentication-Results: imf15.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=NfSZaCoL;
+	spf=pass (imf15.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797399758;
-	b=5c/LDd7+2ZKhEgSq7V5j6k5wys9zhjozsLPcd5JuqAwc4TgM4O6lw/G+e5+K03fv+O47Gt
-	szpy1DffXmySlBdtFrLTCmLheqhbaJaLGkiibJmmm9xA/GIMxH01HLrA4xkL1vs4aj+z2/
-	nyUiui884QZP1vqY+T5hCBeNuLcbJlw=
+	t=1797399773;
+	b=6k5vxUnMuPNBk68tAp8Kb2nJnD4fEgjWY7DCOZEzJNyyEld+r2vPa87+cacZCJQ1RY6qPA
+	QQvgLuX0AP1RAZ2h2LLDd7DSUnFqtA8LUtd1otQLeti7HkBZwWcice/Z43sODHa0Ujn2hi
+	VF4tchoOmhToAkzjwVFM33JmdkKwSsg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797399758;
+	s=arc-20220608; t=1797399773;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=+ydKeO5dix/NkvbeZhzTxlFyVk1+fcLs6+s7LyVWrv8=;
-	b=reSjGleLDQEu1oE7JKFWdfi1H4aNhlQq/ouo0Q2Y5G6K9S5qMlzKpUbZhOxcoCja9I7IyL
-	57sJ8F6nwgfjrnd+NK91UD1a/D1eYf71dFckL0JFjHT87mIxeYgU8mCmticnLigT1BrJmI
-	fyP6b2RzOGlzN+isInC1vmegm9Pg4WQ=
+	bh=npQ5X00AIEWmZM8nWMFQpa2q39fnUNdAHxQD48jgONU=;
+	b=Wirna1QWFFXS7XPyrwq+CS/JiVthHbiR51IaoWrG0kAfRAs3nBwFslIRUToLGde6juK4Q3
+	PwXKZbjGH98uRrYnhgst2roidlbycP5OSFQ41Fzm+G0RJhmD7572zSs0IGDyyOuqd/Im2l
+	mdtW9ILdVWElw2v3NpWdKhOLDV939xA=
 ARC-Authentication-Results: i=1;
-	imf17.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Mc9UmcON;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf17.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org
+	imf15.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=NfSZaCoL;
+	spf=pass (imf15.hostedemail.com: domain of aneesh.kumar@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=aneesh.kumar@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 965A761EB4;
+	by tor.source.kernel.org (Postfix) with ESMTP id A0A0560D16;
+	Wed, 16 Dec 2026 05:42:52 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 126D01F0156C;
 	Wed, 16 Dec 2026 05:42:37 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9ADB31F01565;
-	Wed, 16 Dec 2026 05:42:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797399757;
-	bh=+ydKeO5dix/NkvbeZhzTxlFyVk1+fcLs6+s7LyVWrv8=;
+	s=k20260515; t=1797399772;
+	bh=npQ5X00AIEWmZM8nWMFQpa2q39fnUNdAHxQD48jgONU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Mc9UmcON/dd7jsfrdS6tWS4LP5UivYlxQBuXUxmcByX/FwaDOpXq2MmZO77tBLA6L
-	 Bfkhx6eh/OSwWthxjOBPh8nE8DJKMFiP3VvCWZpWt4nAyhvGGwif/1+hJhHoa2sp3B
-	 png24Bb1cR4qehpvt+IsaQRAnjCdQKgJsodG8EJjZI1oNyQC+MQxFRVVhYYPnfSj61
-	 AdWhBbZELZjgea9MkQcDWFp7nAqJUxt8Mym1IAJ2kchwYYU/UmUdkhJ/IRyvU8KPw+
-	 EN8QQAG4nL6a8WuiXW/+nJpcdjVuE2iKSYf75Bx5eAQDK75SYdE2eA0eTu1EiERlIB
-	 n5r83cxKXkOXw==
+	b=NfSZaCoLLzGuMMLlbHH83Gecl+HAGy6P1vTuYrBCxMDv96joakX7n5AIRjZaD7uHC
+	 /4DFBVSdLKHCpMuT1++4E/NTTZxzOljs7PNxh1xnYN6U/cDTIKiVX11ufM7QNnNJeA
+	 +EaClfFj7kXyV2yKc/DRzQoaK8egw7nGGVyAMXLUzvzUk0FckWce5o3J8/CWL4aejj
+	 kQAT5vukGxb8IJ0rnBEPPXAD2cRM2/pfMsoMIrP4p3jJbsyAxQLYomWsEA24tGnQ/s
+	 AxSgzCcv59OuBl19czf4BI7q9SOssYcdtIXDGx3VKsT5n9hte2Fc3gINafFdbcdnwD
+	 kY218ar6M5gpg==
 From: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
 To: linux-coco@lists.linux.dev
 Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
@@ -104,27 +104,27 @@ Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
 	linux-mm@kvack.org,
 	kvmarm@lists.linux.dev,
 	patches@lists.linux.dev
-Subject: [PATCH v12 17/37] ptp: kvm: Allocate clock pairing buffer with alloc_cc_shared
-Date: Wed, 16 Dec 2026 11:07:47 +0530
-Message-ID: <20261216053807.127524-18-aneesh.kumar@kernel.org>
+Subject: [PATCH v12 18/37] virt: sev-guest: Allocate certificate buffer with alloc_cc_shared
+Date: Wed, 16 Dec 2026 11:07:48 +0530
+Message-ID: <20261216053807.127524-19-aneesh.kumar@kernel.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261216053807.127524-1-aneesh.kumar@kernel.org>
 References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Stat-Signature: abausrm4391ekaja7xmbefcm9b1xyhtq
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 190B8A0017
+X-Rspam-User:
+X-Stat-Signature: g9cmcqhjnr4fn6hceydyg3tj3zcz4wit
 X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 068D84000A
-X-HE-Tag: 1797399757-647763
-X-HE-Meta: U2FsdGVkX1/VNGTma++vA99XZ3DV6RWtq2bX3bBqDI5TZM8fjkrgjR0E3oCzwrfXVwQ32zx9oLVBvZe1B36nW7ycRaHmI65EYDmSNypfr1ZM0lwFwegdCMJx86xxqHdL7NFodS1afoHOVAhtm/6lNjaWgJ7nNi7nBifq/Qaz20hc6GNMzdR/00b83QsYYDjdeFDhZKGyVh+XaEWCAXeabZ63R3V3S5MXufpZ+uNdeisHJh0iTE5LycYkrjHMjFNOEM4182IlcjFTdRBXBC9Ygg+uYb0pMKCNiqzH0jrW/8Z8tP5+ynrzwyidzpC6dNDqdB4zoHV+gMI8kOxIH3RJ1fYz/W/jf65OMZ0hT/A5EkLQ6p7QgaFWikXpksmJDa1fpJIgjEn2bLJqhFT6TEsmHF75406yrqFp/13vQs5ynJije8e5TUzhBWqzH6tqhCaxIQmznDzUGuj0S7OCsa5mMoG2/PklCmUHwPKIYmFf8cfNcsjLakLWGUK/P2YQYQFwsUDZscUNXhA8Fp+ZZEb4YEGDtYbdJQCk/bZU7+Ko3B9+FIJiCe10qVkfaaQ5+qNN+ugcr3tB3CutNy0vjG1JSNRu80x2pQ//IoNlds2XjgkeJPb6/hc4Q6dqEFnBkb5vqBAgW0aIczD081DK5GrrVDo/0V0kteG3PjaHMZolQ8wrz2oA0PcWbcfOAV4A/yEdBR/mB6zH/3XSNzgPvXFyUzuqp+gjcVqHmRWtjqKPSv4+MiZhByVgoKw7N8vJbM14OY4PoQyEQPDYqhFyV66lk3+pKWTgEU00Gvb/s9cjXSvYrhaopAdm0hjC5+np8qrKRFB4NUSAN+jurnp3As9B8nNxX+vv3w9XCVoJXFPJYFfnXe9gsRXLza55BnCQKlTVSXHcE8C+3qT/mEfs5J+D73WssCTeGuJAB7ic5ECTLUbNy80rqaVqsag8BuoZxaZojiQekbB7NpvPBxsJkAd
- /Ak7TDv7
- sle3YOKl7MYWAMLXfBIkaztKi2145s+ImlyvMrwbRODBzbu4QnFMWKaQNeDyL7wkS1Oc3pXC80nCZR9nKlgZMoIBx4nP4eNmr0ojMLmqML0unn3Z4/fdPE9PqQuztXz3mEZLa4yScu8tbAVCR0gQ2CWU0Gsssegjjukx6TgQBKWdXs9v/D3cUkmcxGrtOB0GWHTW135Dt1WCpx5+1PhW46WY9m/Q38oLrsBMjerPwTzN+r+tPUeXcDud0wuXv4/rDJyT242OeAQT1OqF9rM2FR3/TnreK1Jc36MZmoLHE7xG6rRxMnRLFTEJiNh4unjGFM5icj/oxRVs4jRjLVE9l6KFTkX23gInOOJ0dUbAPsnqPwp2ojGm1NQTfqUWDT/chTCAMB2QDa90HJuDLniP/8DRQuS3ir4EN4LzdHcDZ9jvxPB+RnXPYmr4Z0NfjnwMaJNfCmHVawzIgWs+uVXuZ3UnTmsuO4D2OfQghyq78OYMJGioJ7ugqhJ6C1DlwabVhG0tx
+X-HE-Tag: 1797399772-334299
+X-HE-Meta: U2FsdGVkX1+6AHjVpwQX0FuN+c9jVVD+S4caM1qzHcm6v93vs/nrt/DW87w0aDqEcypaAzpA+2ZtcYUxDZUGCw7uM1wGIQaJKWY/IMLf8f2indnoQMyhLbPvvDo4dhZGRNyztcUFlXotH+Wclm7GyZX9YVYlP0Ahs19xb2sC45p1mSl5CCp/Fp2/CaiPbJSyHDMeIuzw/glm3rKez1bXlfmK+OAyUaUmKJk71nn1XewzFW3Jzy3k6P6VnTYfq2NUYuIor/MOpAtJ3wtNSldD5LAhVptEEqy/duacROIOgyqzos9L2pld3EuMnReuHMAcPD04H3a9RIBqNnonxVeQ/n0/MIiEUf1qHVkRehMJRtibjOdLDQCBK7oDpARvoI5oMNFYBn8XGDeEhWKmQYncTB6zv5h/RO+HXnP4ZrqRuOrzIyoM8WAggPNQ47+vXCiuXfWfAtIdq2R7tpIY8XpbeQ/8Ja2+L8ycF/Yt3CKTnKs2w/GQMBFhVI+zSptP5iWdLUWyqSLY4x2/F5g0S0S0RZgNLJpzd8utOM42oBS2titnddt4wwb4bqsNv3zy/CafRbFQmRtj1nkZkBbir8i/dLvwaOaSvnOds2fBLfhwbDxxJPn6VHuvTr+tp1Guzo23nnn015Tz0Q4DBsT2Nlllras+//+vsFIlIFDM2g8LbcDF+LfP7M7iKMtV6+ZzM5x04e1Fp9zTKXnZrCRY0P2zm8xQPd7uxFG/xFVJ0HjWAgnfzRnKrdX1H9Tku1qiL05Prkz+SOgBngrPaH958cjxZL02KncAq7LachS2hQ0oMvsPu5QZDeJvws/5mld70oz0ZD74CScdRUd1a1DPtx2BpXzwedmm6RRSJISTvhZFji75r3EDoccjveKz0ddQr7O3zt1TeSrM/rx8pBso2lMrYNDPru7TL66J1/26igbTR3DgYPZ3HO8h8UR9g+2xjtBIjiZRg6A5TTa5KK4w4kc
+ 4JIC2VXu
+ 6l1MmogwDheCo0qMk8HsixZbCL8OUMQpNRT23YZw6AoWCuYge/p1yB8iJwkav51Vm7gjEQsPgc2Yz5zgYCdpuZogXG4VL/h7YH4GkI5XO9Mn2YhgyoB1XlJienUBmjL55aMthJ8b9gHHUnp2/LtXySpMNVxZ/+bkEm4loVHTPe5hTEtYfgpw+TxMKKffh/4H0WvRLj6I3E3dGQnvv2d244E6h6T+wee7HyoddA6vtAGmKKrR5TagxZGsxjBTF9udJzM2mjwioH8qTyuY/nOg83LdZOrJs+1cfT6FmY2s3w+x8hm6JrRyzxiHvJY2gfy/Oz3uXnTshiTYQBs4VI2AQSKbPXrea+E4O51WyE0yexwgBMFlyYiuIZyRhWIUWQl0SYfqZZwMSlT98mQ2oh2MsSXaXqkqRsGg2kD/2GH/Y7hGPjz0kwSAlh0W4kWQH7ZpCbQjjnYSBAjapj+RJUPKW2Yp7nWaV2uzYrI/0GfxqkCrk6YOatIDXanQ99ArBepaBZPz0ISRk8k83sVvXC62Q3YhEow==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -133,89 +133,87 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Use alloc_cc_shared() and free_cc_shared() to handle allocation, zeroing
-and the shared/private transitions.
+Use alloc_cc_shared() and free_cc_shared() for the cert data buffer,
+retaining GFP_KERNEL_ACCOUNT.
 
-Keep the CC_ATTR_GUEST_MEM_ENCRYPT checks, so ordinary KVM guests
-continue to use the static clock pairing buffer. A sharing failure now
-returns -ENOMEM through the allocator rather than propagating the
-transition error.
+The allocator rounds the request up to a power-of-two page count and
+retains the entire compound allocation until it is freed. Transition
+failures now use the generic shared-allocation diagnostics instead of
+snp_leak_pages() tracking. Allocation and sharing failures both return
+-ENOMEM.
 
 Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
 ---
- drivers/ptp/ptp_kvm_x86.c | 23 +++++++----------------
- 1 file changed, 7 insertions(+), 16 deletions(-)
+ drivers/virt/coco/sev-guest/sev-guest.c | 25 +++++--------------------
+ 1 file changed, 5 insertions(+), 20 deletions(-)
 
-diff --git a/drivers/ptp/ptp_kvm_x86.c b/drivers/ptp/ptp_kvm_x86.c
-index 811758bd8b0d..27ac0617b55b 100644
---- a/drivers/ptp/ptp_kvm_x86.c
-+++ b/drivers/ptp/ptp_kvm_x86.c
-@@ -5,8 +5,11 @@
-  * Copyright (C) 2017 Red Hat Inc.
+diff --git a/drivers/virt/coco/sev-guest/sev-guest.c b/drivers/virt/coco/sev-guest/sev-guest.c
+index 5fade6cc1357..269e9a45c072 100644
+--- a/drivers/virt/coco/sev-guest/sev-guest.c
++++ b/drivers/virt/coco/sev-guest/sev-guest.c
+@@ -7,6 +7,7 @@
+  * Author: Brijesh Singh <brijesh.singh@amd.com>
   */
  
-+#include <linux/cc_platform.h>
 +#include <linux/cc_shared.h>
- #include <linux/device.h>
- #include <linux/kernel.h>
-+#include <linux/pgtable.h>
- #include <asm/pvclock.h>
- #include <asm/kvmclock.h>
  #include <linux/module.h>
-@@ -14,7 +17,6 @@
- #include <uapi/linux/kvm_para.h>
- #include <linux/ptp_clock_kernel.h>
- #include <linux/ptp_kvm.h>
+ #include <linux/kernel.h>
+ #include <linux/types.h>
+@@ -14,7 +15,6 @@
+ #include <linux/io.h>
+ #include <linux/platform_device.h>
+ #include <linux/miscdevice.h>
 -#include <linux/set_memory.h>
+ #include <linux/fs.h>
+ #include <linux/tsm.h>
+ #include <linux/psp-sev.h>
+@@ -175,7 +175,6 @@ static int get_ext_report(struct snp_guest_dev *snp_dev, struct snp_guest_reques
+ 	struct snp_guest_req req = {};
+ 	int ret, npages = 0, resp_len;
+ 	sockptr_t certs_address;
+-	u64 pfn;
  
- static phys_addr_t clock_pair_gpa;
- static struct kvm_clock_pairing clock_pair_glbl;
-@@ -22,24 +24,15 @@ static struct kvm_clock_pairing *clock_pair;
+ 	if (sockptr_is_null(io->req_data) || sockptr_is_null(io->resp_data))
+ 		return -EINVAL;
+@@ -210,19 +209,11 @@ static int get_ext_report(struct snp_guest_dev *snp_dev, struct snp_guest_reques
+ 	 * zeros to indicate that certificate data was not provided.
+ 	 */
+ 	npages = report_req->certs_len >> PAGE_SHIFT;
+-	req.certs_data = alloc_pages_exact(npages << PAGE_SHIFT,
+-					   GFP_KERNEL_ACCOUNT | __GFP_ZERO);
++	req.certs_data = alloc_cc_shared(GFP_KERNEL_ACCOUNT,
++					 report_req->certs_len);
+ 	if (!req.certs_data)
+ 		return -ENOMEM;
  
- int kvm_arch_ptp_init(void)
- {
--	struct page *p;
- 	long ret;
- 
- 	if (!kvm_para_available())
- 		return -EOPNOTSUPP;
- 
- 	if (cc_platform_has(CC_ATTR_GUEST_MEM_ENCRYPT)) {
--		p = alloc_page(GFP_KERNEL | __GFP_ZERO);
--		if (!p)
-+		clock_pair = alloc_cc_shared(GFP_KERNEL, sizeof(*clock_pair));
-+		if (!clock_pair)
- 			return -ENOMEM;
+-	pfn = PHYS_PFN(virt_to_phys(req.certs_data));
+-	ret = set_memory_decrypted((unsigned long)req.certs_data, npages);
+-	if (ret) {
+-		pr_err("failed to mark page shared, ret=%d\n", ret);
+-		snp_leak_pages(pfn, npages);
+-		return -EFAULT;
+-	}
 -
--		clock_pair = page_address(p);
--		ret = set_memory_decrypted((unsigned long)clock_pair, 1);
--		if (ret) {
--			/* The page may be left shared, so leak it. */
--			clock_pair = NULL;
--			goto nofree;
+ cmd:
+ 	/*
+ 	 * The intermediate response buffer is used while decrypting the
+@@ -272,14 +263,8 @@ static int get_ext_report(struct snp_guest_dev *snp_dev, struct snp_guest_reques
+ e_free:
+ 	kfree(report_resp);
+ e_free_data:
+-	if (npages) {
+-		if (set_memory_encrypted((unsigned long)req.certs_data, npages)) {
+-			WARN_ONCE(ret, "failed to restore encryption mask (leak it)\n");
+-			snp_leak_pages(pfn, npages);
+-		} else {
+-			free_pages_exact(req.certs_data, npages << PAGE_SHIFT);
 -		}
- 	} else {
- 		clock_pair = &clock_pair_glbl;
- 	}
-@@ -61,16 +54,14 @@ int kvm_arch_ptp_init(void)
- 
- err:
- 	kvm_arch_ptp_exit();
--nofree:
+-	}
++	free_cc_shared(req.certs_data);
++
  	return ret;
  }
  
- void kvm_arch_ptp_exit(void)
- {
- 	if (cc_platform_has(CC_ATTR_GUEST_MEM_ENCRYPT)) {
--		/* Leak the page if it cannot be made private again. */
--		if (!WARN_ON(set_memory_encrypted((unsigned long)clock_pair, 1)))
--			free_page((unsigned long)clock_pair);
-+		free_cc_shared(clock_pair);
-+
- 		clock_pair = NULL;
- 	}
- }
 -- 
 2.43.0
 
