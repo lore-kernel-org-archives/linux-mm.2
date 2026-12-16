@@ -1,154 +1,147 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 721A860A262D
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 20:17:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6C943606A68C
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 20:18:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=LGzFIAwM;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=P2mB+ov/
+	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=AtfPzVTo;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=AKPXwg/8
 Received: by kanga.kvack.org (Postfix)
-	id 9300A6B0656; Wed, 16 Dec 2026 15:17:50 -0500 (EST)
+	id 909116B0657; Wed, 16 Dec 2026 15:18:18 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 8E1A06B0657; Wed, 16 Dec 2026 15:17:50 -0500 (EST)
+	id 8B9A86B0659; Wed, 16 Dec 2026 15:18:18 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 7D0706B0658; Wed, 16 Dec 2026 15:17:50 -0500 (EST)
+	id 7D2486B065A; Wed, 16 Dec 2026 15:18:18 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 530E06B0656
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 15:17:50 -0500 (EST)
-Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id D506DC0B22
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 20:17:49 +0000 (UTC)
-X-FDA: 85550957058.15.D532939
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 539FB6B0657
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 15:18:18 -0500 (EST)
+Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id E1B0B80B3B
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 20:18:17 +0000 (UTC)
+X-FDA: 85550958234.19.E0388E1
 Received: from flow-b8-smtp.messagingengine.com (flow-b8-smtp.messagingengine.com [202.12.124.143])
-	by imf21.hostedemail.com (Postfix) with ESMTP id 91EAC1C0010
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 20:17:47 +0000 (UTC)
-Authentication-Results: imf21.hostedemail.com;
-	dkim=pass header.d=bacik.io header.s=fm1 header.b=LGzFIAwM;
-	dkim=pass header.d=messagingengine.com header.s=fm1 header.b="P 2mB+ov";
-	spf=pass (imf21.hostedemail.com: domain of josef@bacik.io designates 202.12.124.143 as permitted sender) smtp.mailfrom=josef@bacik.io;
-	dmarc=pass (policy=none) header.from=bacik.io
+	by imf10.hostedemail.com (Postfix) with ESMTP id AAE39C0010
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 20:18:15 +0000 (UTC)
+Authentication-Results: imf10.hostedemail.com;
+	dkim=pass header.d=bacik.io header.s=fm1 header.b=AtfPzVTo;
+	dkim=pass header.d=messagingengine.com header.s=fm1 header.b="AKPXwg/8";
+	dmarc=pass (policy=none) header.from=bacik.io;
+	spf=pass (imf10.hostedemail.com: domain of josef@bacik.io designates 202.12.124.143 as permitted sender) smtp.mailfrom=josef@bacik.io
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797452267;
-	b=b12GkW6kiMVCoDdEJ2T4MjWRJq8kDXgTqotHrFsniEClzzC277lDWZLG5NbOAVt22lDwXE
-	c/P/tOjOh1/hfNJu/e5oiRiYtEmd0F4keMEj3AKFzR6APlmDYWVk4gdHhyKSoV5GgBX5i9
-	hQby61gQS/ORmuvXKhRjSQ0/acwqmgQ=
+	t=1797452295;
+	b=3+m3bVuS3nWFQ0JXPKziZW01n3wkVFxfMNcDG2MvoI48IjzDXRTF1spPGv0Do/VkRtFNw/
+	s2CfSosrBnfFCOD67pPcf575WvtJG6I5hlj2HWt+K+q9R3Iol4P0BGMRnMKgMzpGBJY6bw
+	fBfYEMBOSFqMEQI6Unqfxw79SHzsGmU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797452267;
+	s=arc-20220608; t=1797452295;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=lQ406t84cmA1X4WmfJoDeO20jVkud1NmvA5nYA8yMHc=;
-	b=RNS2wL7sGduCp8rX+on9LOePXwkBunZrCKtHk4o8bv1sZ0D/iyfpA4j0JBqx0VWhsDn6ro
-	1pEavYJ/l330+787tDHk8+SkJeYT/tC5UI18JrTWLIxEe3CI/iBE0ZCeZkdIlicyQbj2rH
-	FyKE3JjbFhC7Bcxbaqxg/4tZOPSd7j0=
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=PsCHNl6p1iFPgJujP4FAS5+UL4BRGDQyC/5C9FRM9UE=;
+	b=rJeIDA7YZQ835oZVBpGFOL6oUI6aFXvo6F2N4AzbldfGFBVdTzaCu38Ts7j8y+IvS8R7hu
+	VjjK9LGusblGLVaH39BIQudDdGYlEJQ8M4BX/12K61VYUZK4si1ZmNP7lle1b/vZCtH3tt
+	FiY2ass+4vz9RLGdy1MbAnfyDQOKwPM=
 ARC-Authentication-Results: i=1;
-	imf21.hostedemail.com;
-	dkim=pass header.d=bacik.io header.s=fm1 header.b=LGzFIAwM;
-	dkim=pass header.d=messagingengine.com header.s=fm1 header.b="P 2mB+ov";
-	spf=pass (imf21.hostedemail.com: domain of josef@bacik.io designates 202.12.124.143 as permitted sender) smtp.mailfrom=josef@bacik.io;
-	dmarc=pass (policy=none) header.from=bacik.io
+	imf10.hostedemail.com;
+	dkim=pass header.d=bacik.io header.s=fm1 header.b=AtfPzVTo;
+	dkim=pass header.d=messagingengine.com header.s=fm1 header.b="AKPXwg/8";
+	dmarc=pass (policy=none) header.from=bacik.io;
+	spf=pass (imf10.hostedemail.com: domain of josef@bacik.io designates 202.12.124.143 as permitted sender) smtp.mailfrom=josef@bacik.io
 Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailflow.stl.internal (Postfix) with ESMTP id B4A8C130018A
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 15:17:46 -0500 (EST)
+	by mailflow.stl.internal (Postfix) with ESMTP id 088671300187
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 15:18:15 -0500 (EST)
 Received: from phl-imap-04 ([10.202.2.82])
-  by phl-compute-02.internal (MEProxy); Wed, 16 Dec 2026 15:17:46 -0500
+  by phl-compute-02.internal (MEProxy); Wed, 16 Dec 2026 15:18:15 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
 	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797452265;
-	 x=1797455865; bh=lQ406t84cmA1X4WmfJoDeO20jVkud1NmvA5nYA8yMHc=; b=
-	LGzFIAwM6K/jAbiixotxXykUzSitNhfgLhS+0w7Y16WEg+OGW6YTl8FbJNunlIv2
-	sV+qDJPo04XN+CzZkfF2feL+qpYv00zrq81zFhrRjP2MXHe+ZqROt1rKIrdtLLoO
-	SJuliLXu20tFEOg6b7s8PnzmU8UTU/w0Fq6pp4uy/K4YxAkPaLk/iduO19e32n/V
-	NjNtKoyX4c7W9ct6+wVl8Q+iqa4yiRDusV9b58X6dmGPTF1GourjLVogBtBuaz2b
-	elvGmDQtlTd2qbCNeusPjCQ8FUr5LBMiVJMXlXKkiD8/Z9JEeVnurcTwngkrRPXx
-	SEs6q4Y+HZ17eQ9q69oZqw==
+	:date:from:from:in-reply-to:message-id:mime-version:reply-to
+	:subject:subject:to:to; s=fm1; t=1797452294; x=1797455894; bh=Ps
+	CHNl6p1iFPgJujP4FAS5+UL4BRGDQyC/5C9FRM9UE=; b=AtfPzVTo5311U26MBw
+	GgkaFNlneirtsLd3iWlRO2ZJSd9h1bj/0GyMvjf7MGaPvpknHK0zeFVeU/KRUK2j
+	6nGGCiNcvkINhUjc91GxCv//ZszWDMNPsZ/9W4fbinekgR3vChL1UGYxtTRK8XQU
+	M8j2PjIB5ouzNcISxq47CDA+u6D+4EZVuIZ8vM/+OnlnR4lAzM3KzL0VYOyq3u9O
+	Zh6eL08zprLNLWO1I6Dxc3nt58RtEiP0kYO9edB2iu7zj+xOF1tsmN/WEyBjffzB
+	T9xLimbuvVoCX/49mrmC7U3+EEr0knb8JVVx4gmjAoAyMU8fxv7cJeZSX3rVGXkf
+	AAUw==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797452265; x=
-	1797455865; bh=lQ406t84cmA1X4WmfJoDeO20jVkud1NmvA5nYA8yMHc=; b=P
-	2mB+ov/LXFYC0sXZqjG9eBQ0sszTG3QnFoBeGXedWYtFQDvl0iMoJAvvPblgLmJD
-	XjHym8j62doQa7VbMXxO1ECsLQY9KDUt8rByC+sGR+fQMhCOP179VzYHkv+VxtXI
-	48PZ8nJRm10XI6f0rx6/no774pqspIOzmmKyHExfg5tWyJBK2n3Md+5ReWRIT9r8
-	RD0dgpxerZ0VARWxwcSYzYCPSy2JzAaLyPkjIOcuE3bXQ6cDVVk3p3e0KSB826ua
-	SZI4MsLPhmwlI6YrDwzTjFkQYg8LGN0YsNnCHE9imyAdtU0nQC2VHudGw9mJj2Lz
-	x5Zkz10qnqtpnAT76bxmg==
+	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+	fm1; t=1797452294; x=1797455894; bh=PsCHNl6p1iFPgJujP4FAS5+UL4BR
+	GDQyC/5C9FRM9UE=; b=AKPXwg/8CbzBKKSLVe4yQsf+W3zpBEhuRBOwdLhUOHAu
+	0CQxRLWLFI4mL6CA7NqlclUX3SwiMU7oCMkzKuBvXLQJmVBfAeBG6bAj9pox4sjr
+	cV1Sa+QX2YFNdI+SqoQFtOGXnCOC2VP5LATO40v0aiKpcxZLCocZFZgirBMM34/Z
+	ZZmTgqGnJe6dhKvUekz/xW2d8NXOxwdLcnXmktMlqDlVARJGDpPT6RtDJwLezzFh
+	lwyeVLNMw5Y5765kJRo7kLR7APfWQozmZWcGtuRU5yWFr3jtarllhM5BJADulgH1
+	pdZZ245d+osRDdvh+4napAB9sYg5QaN3Fe5jYSEyuA==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=bacik.io a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797452265; d=bacik.io;
+DKIM2-Signature: i=1; m=1; t=1797452294; d=bacik.io;
 	mf=PGpvc2VmQGJhY2lrLmlvPg==; rt=PGxpbnV4LW1tQGt2YWNrLm9yZz4=;
-	s=fm1:rsa-sha256:N0t9ui9ZS3MT4lS59aU0LNyAcnOAitFKz2yidbCSXeszn+/
-	Klxn2QQwtcS25fFEzdhbgVTLJEjK6aQK2FmQOTbpaocXLyEXhpoLazTfT0D/YvvI
-	uQ5tIAMvr/dfLc9AZk+t8nwY2ON5OqPDsVJZfkZb5oXK5UpG42O5sWnt5SpJCJUT
-	fBmuxKwfMXOQ2m2CW146kpuRw9XIETq/ZfwebXkvT5MbgfZ9iLeQzYJYSTzFyGJG
-	Wb6LG2yeR9408EEQurSEhwHWo77xQMIX+MEbhUnTUho0EcQ2Rf7gHwY4r4GaKxce
-	cSQiShFaBIvaSd6CfnQDGxRy2DGn2wHBdlVEw5g==;
+	s=fm1:rsa-sha256:U17gNXrFi1NtUqYIdNnZIRzkS8ToAy8IOXNLgKS/quBlCwq
+	wS+TOrGd/pqSHGPDRu/TaA+BirahF2M9flUiHITrgU6aDv5VUcj2wCp0FnuVytj+
+	XTqe5DFMxQILgkZKxRb2aK4r/8e7k4iBb8LgaRyBKzDslSZtTwd1inLh4F06Wun1
+	SrAJjC5BE05PLYDaakj6t675bl+/lCl92Dt0p8doqswqNSKw4+J9DQzTR6JkE++8
+	F22/8l+xgACz1pWpk3ECeDjNTyVPQiW+93EHLzYy0zlYGTE0GauTtMFK2TJO36Ev
+	reJJCwFO3yDB+YUV1ptPoqyRDjuapfpuFIi1pdg==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
+	action=mi-m=1; hc=10;
 	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:+B1n6py57AT/D2r4FFarrUztI2Oojkq/S+yT++l6elM=:ZWZIAH01DOVqdPbkl9IvSXwktwPuRGYnck1HjPC7E7g=;
-X-ME-Sender: <xms:6PEia-juEJxiajRGEEEvyztpR8fHrPGijPOT_9O2cv17Szi0udADCA>
-    <xme:6PEia538SPPJHlVyuc3fpeObYUP0Tx920XbpWkuWHzU_gfFMt9t6vlPbEBVX98Nnh
-    HahBjDqZX8QvV-8lRJg5ffZPcmy59Wvin2ToyPnPzc990zL8c1XvW9P>
-X-ME-Proxy-Cause: dmFkZTGLeD7rwT4ulgbDRsDFwPLcL8AzIhWBxLyZDbyXmrOBwOgtz3fl3lyHxo026o4eZR
-    TInj4CviyNQjn7tiJ5zDOFgCOkgtietjwjCm44IU7+GAsn2l59VuKn5jCScb0KYrA/6hcN
-    SZpg+Dz45AdVSzEI1PZHFdKFVElNG3gNZ5w3jo8IYrM3UqIttEz/MqTUtc4q0RyPZcGSIW
-    aJd3X0fsEI6HySH/p8noBqth5a6/9SYFTVZAD00eQ+AjJyqUknAxqeuzNowciFuPIy6bef
-    zX/4ZFs8UMlR83JKUoXw4Lw87+2zi482yGN/f9ktuxQU3YIGME2mznnxLfefGPi8vHopBp
-    BTVNBIzdnOm8+cJe2LVzvbnw7yGN02uSUiLOaQn8JwOWKIc4LYCCkAMbQuh+Z94YXgM6qn
-    yu0UHv9BSlqTebkho1L2Ea5mvhW1UWmtllc0juimZEtUd9SRHNFTmyy8JOQPDU69Iliek6
-    ZpQHbPRI1q3l0pPP6UMBpnlmdcakMPWX3HOTnkJng+cnCxeXvOyeFB0mF+2E+5uOeNhpdF
-    SDmugyqseEfYoQIuFdKCcMKaVvBYLnHWF/MX8VJQ2KWb3SB4vVpXL4RWww3KMpEmqNS+Tf
-    cASpkubvTY8vaUq0ME2ttXP/7I6XTt4Ccg7ci4BAdBXl5bkqTdhP4bDMBQQQ
-X-ME-Proxy: <xmx:6PEia-S5n2opbvxvrxr5BKh5Tb1QypEXwMQvOyPJlxQKpV89OkTu4w>
-    <xmx:6PEia47ykxdaMx7SRu-NBDHb0O1LeMh5-GJEeDLWUrtrKE9puPyPyQ>
-    <xmx:6PEia-yxozEkjch0b-0EJ_AfOY8j3i5j7_vknKZEIiMv2P4uWUWwAw>
-    <xmx:6PEiawASaRV-R5vxIFhA4WwU4B0VigwAYXHGtDPGyLD_qf7Rz9P0Yw>
-    <xmx:6PEia4o-RnDQ6JAtHqg20NJ-he0cRsF1EeS8CCcz1nV5LJdDf6RE8y_2>
+	from,message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:651QeRkyJHQaLdE//8eWHXiWRuw1kCnHO+oN9HTL6mM=:rMK7lntAU4pgmU7NivkRl+TzHurXRfD3j3KF8fivq5A=;
+X-ME-Sender: <xms:BvIia_2hVS6Af4tO2HXhbdgTap-L2SjV8jm2ICuVjo0E4P046Eugmw>
+    <xme:BvIia44aykDJAxp9R5gk8wvUID376e886LlBuXZrgpBWtDJoJEwH-lZzBMUl0oLS_
+    wY4XCd_VtTYCB_sSyQtol0qBUqHYmfaCWFVqOFDRBfo1TRZGla6Aq8>
+X-ME-Proxy-Cause: dmFkZTExQOI8v/oa1Y+pRlz/xhpMPgx5h5v8Yk6Ca6QwJLCHcAcBsyDFTR/9xtc6h1r++i
+    aGAnOy2dSa4KbRUHSZ13G3qLs2dvfd0Q4m5iOdVf+mLFgU75TMrn4QuR2nKIv2Cxs5zunj
+    6NlRm5YctzutBOPyALwx4wjDb9MxEOgazv4OHrK//ogzY+C9j76fjnlqGlBhSQOJ3h4g7X
+    2kcNXeOB6knltgkPR6N+gIt9Z7BfKdtBUgCreMNTtOnmu8xe/BU7MJyN10VQCCEfZTs9Oz
+    e4bHaUwMoMxvOk7uq+qFoAfUeyMTR3x+he1fRXd9mlXfFVw6EpTsnJAARfITgC/vpQz8nf
+    4sM1Z6RZ0ldd/IzqSs6hEaQk5HljC87yozRbA3KC1Pc/5liFxnXXB8FIYDOlTlU64b2GzD
+    X2wtcEii1nvdI+q2UFfUDQC1OntBMfDCJPPfUhvTNL8RnBEvW3e8Sd9ex7V2OBLcyk45cQ
+    ztMhItAEHQh+2oU83CGe1r4NTFJP9GBZNGPviAGfZ3wwP4i+iuQDPiTPm+sq7W69EWIuQm
+    5OuVPrmHJOsaA3KnvivnsAzRNT147odW++WgjT/6DRSy0kjNYhp2F+6rmzBLR5aUNmZnoN
+    3+1DMjhfstNueGHgF4Kzg03+qQAThcicnit3wEAXgtGl+EW4JFF+RxMePLRQ
+X-ME-Proxy: <xmx:BvIia8PAPvnubPlggoFUkM7AMSSWSr38BTCb3ksQn0xFPdZveA9_FA>
+    <xmx:BvIiazqzWt0JBsKOIksEq2Qk0msUIUg1Nq8h_Hzq3iP5JRjZNZjJvg>
+    <xmx:BvIiaxdA0YnaMAc1KuzVdtsyqVm8A5CgRr8lhVVzCAmSSHRT01cJrQ>
+    <xmx:BvIia5RTLge1VOPFQqD4tODfvrL-L0W6FywFCa7Vdbtn4dyjo8_NqA>
+    <xmx:BvIia4S86fki9Vjr7kceKHV47F9liEzOo5xRHJr_LZvVLKCfcHmhpjQw>
 Feedback-ID: i236e4a9b:Fastmail
 Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 788E1B6006E; Wed, 16 Dec 2026 15:17:44 -0500 (EST)
+	id 381B1B6006F; Wed, 16 Dec 2026 15:18:14 -0500 (EST)
 X-Mailer: MessagingEngine.com Webmail Interface
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-ThreadId: AQXcXJPpgadc
-Date: Wed, 16 Dec 2026 15:17:24 -0500
+X-ThreadId: AJST1b0Z9ldR
+Date: Wed, 16 Dec 2026 15:17:53 -0500
 From: "Josef Bacik" <josef@bacik.io>
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: syzbot+31ecad7f62245b251cc1@syzkaller.appspotmail.com,
- "Brahmajit Das" <bdas@suse.de>, "Jens Axboe" <axboe@kernel.dk>,
- akpm@linux-foundation.org, david@kernel.org, edumazet@google.com,
- jannh@google.com, kartikey406@gmail.com, liam@infradead.org,
- pfalcato@suse.de, shakeel.butt@linux.dev, surenb@google.com,
- vbabka@kernel.org, linux-block@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-mm@kvack.org, nbd@other.debian.org, syzkaller-bugs@googlegroups.com
-Message-Id: <1797350932.b611530326074063@bacik.io>
-In-Reply-To: <ayFielH3MWeSmOK1@gremlin>
-References: <6b2160e3.7c4039fe.7e963.0177.GAE@google.com>
- <ayFielH3MWeSmOK1@gremlin>
-Subject: Re: [syzbot] [nbd?] possible deadlock in hugetlb_vma_lock_read (3)
+To: "Andrew Morton" <akpm@linux-foundation.org>,
+ "Michal Hocko" <mhocko@suse.com>
+Cc: "David Rientjes" <rientjes@google.com>,
+ "Shakeel Butt" <shakeel.butt@linux.dev>,
+ "Alexander Mikhalitsyn" <alex@amutable.com>, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org
+Message-Id: <20261215-b4-oom-trace-uid-v1-1-848fe92db73e@bacik.io>
+Subject: [PATCH] mm/oom_kill: don't trace the raw value of a kuid_t
 Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
+X-Rspamd-Queue-Id: AAE39C0010
+X-Stat-Signature: 5gy86y9rqiw9deryx1m5ujpsrhrdrtt6
 X-Rspam-User:
-X-Rspamd-Queue-Id: 91EAC1C0010
-X-Rspamd-Server: rspam03
-X-Stat-Signature: qfgjjx44axhroj7opkxkissybnamxzuq
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797452267-721966
-X-HE-Meta: U2FsdGVkX1/xhJ33NcT3iS1+n2s5+cjqcYZ2NYUkZETKpd5K9DiW6Z2xwZvKjVEr0D71T0A8JanBeLFrstkNdc5ZStnI4erKFcl4ZsuuohshO4YHOVdftx+Y/7GgxzvrMdk3Ytixk3iEu1ILAoBPjLBWqS1/bIn1OBU1f08CQrcI32D8CaiKn9Fq6+gyYXfJzVHm+mQpHHXvBX+YrAHNyxK5ztPonOxMBeXckGhihHZ6Dg9MWoUjEJ//keacVXdFLiAQQcRe0HWQP90WI9rVByURxNlhowu0GIt1lDz7cUkzy8brAwyW8WLZNW7Z/r0Nw6Z1yfgb7Piuvce1fXQa2GGu8ouh60pZB8ojw4+xYaD6KUgbmCC0DWGU+wDwj4WQHnTw07atdMt4d4un2UHUO9Eri/1ArZx2xZqo+ZjM2P42Xm4Zvx8nOVR/hooY/FMa0yEnVId/I/B4JVGW50lJ/GIKlLG6Nv82I2HHJrxtbyTfphwEathsneImKmqxnPdQ054M+dXsRQAm/u2gZqZsUHRCMIIg9FjRQL7OcSXxdkRKL67lqwchtM/u/i9zGtK19Vc5RQVG3KVtEgg8H4JfHxQcDwjFcrEITipojbpj4XX9IzNALaCEKuk5qe5Xa1jw5j0NynDOnydwbpEQQXbiUjdgFeM4Z2rjxpoB2Pkt3LibZ54cwigvhE4h91eT+dR4Uio9roXBDCeAcdK+YHkNHxHK7jgXWdurrjpoG9bU2fhiLxXPY74Dudmvp0tISgGHd3xOkm6N0r9/Zg10npa0YO1Hs8sPiPaHjAeT0zG04cGw85brIeCJRnZNvKVwyGyBIRgwTAlqHLQwAnqWb92f3tDtDiG1JGrgmFcdiSxTree3Fro0YKaN/7UjQB6crfDeVSKsJFA+Vvbz6S/HMz1YigW8C0vEf3zuBm4G+hxEBoqH769KS7AqXWDimm/rWK1pWXGxCKw25ZY+uRn8DWA
- NZ8yZC94
- TcItXi+4+pQcuL9loI6FTC1wtoIWhRnZRKO8lYZ9IDDp5c37uWvapHGQ5VIU8WeabueG3hNp4OeU5PlPg5RUTMUMdsM65lfwIFU1pj/kMwKnON24T1E6giYD3hrgtzMQZ5v2ScUaY2YYdGfZ8f3Jq3qGvCB6Bncc9G08VR3ir3okgolXFwpsSxgmKTLAvKKbvfpsPILXtc83tyDjJn1ZQAEBl7ei34tTYT+1T3A71/soEwF/SilNZyiIJqDgW1kDiMUQV99r+KoNKRIzqSH6d5K1FansYNkn7/4HZMmZqsvdy6LIilDTA1jkIhIW4yNL2IpXbzJDPXBZdO4qgyTHGfEuEDSpdZe6d9F0UQdv7gxXxRWyRGrGn8mcppH2D9gLae2O27WX/MZFzI+9qy9ZGaXsPMERNl0oASy3Cknz5zrA0Xu8C7ZP5U7onx8m+hsgcA2Zw3iRl7LCfki+AhTk3uP3Xu5X2uVnTXg5/8Q4wUXB/3gjiuIRB212rQQ7VgkTbCU9TAFTC4FMxeEYVWO+Qlp9g7DuAcjyoXTeXsEr/UcmUAwI0eDYHX9pqGle60kbKFMcoLDG56AHV9Z0Zwmw1Rw7zc5fXNLJig5/49bFeXfQfY37mXaePkuCPik4KQgeRt1yHUL8frlxasaZuRR1VgraYnktclHPrW6adrAC+0O2gIzLsivTH77rjotQgSK2hu2wvKvGrL4pnv20vHaKyy1jCQbzPDPmbPrZCP30xataFVkD5fdRdy9VVKEKEk6OKqXG23ahxWhXw4VJ6HugA+OXy3xCbGvCdks31EQrtZxjeV23WSTxNKu0jjpEZF5ci9Bh7JfYE/nUeYtO5zSQbUV7IXfH2VvlHyCFYxch8h11RkHUCk4gpXb+Ig17KrePFEakpO2uyr42Vcv4=
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1797452295-374825
+X-HE-Meta: U2FsdGVkX1+ZrdLTZKwbu815YNBtEn1WEZFib+3VgmYtakHQ7aO05qHJojsyOngB5XCxWQGzQ0BuwATprquCi/5nBI9eJHLCzFkZey0wLTg3E9eWQZyrtrGe2BOAjI0+DoUGZ3UK0A/d7zKw+C38ynnChA0p0tGeYGXNrExAeF/jYg2fGFHDeiBcxT/nZffk7Pb/Pxv63+0DtwUIzQSMChGRD3VZDYFGtqu6ixYAzBN51msBzhOlxhpZI+uFeTh11hSyAJhGyy1Gnq7fj3poptx5LFKvxUBA00VyzuvKNFZaZZrWnfVTCalzealLOgg8nk15VhCj238J7saThSw1k0eTHmQPlPejdoDY3IFt47kA6dPEy5xddAYTpGTS7vJcjpXh8MQf+KPTwlRtc8qvNBYJ7sbaJ6ypWHW0kCq28/YbH4lHVPzRPWNq8vnpPrm/0Ua9Nyi8gIpjV9qA4ag8z7yRJiz+hRnjWc9OQdmGpl+R5aFXMiuNF1RaQcjUNrW/CNC5KbLzwlcJpMNFRCduwiT6S87D9G+DwiKEp3GgrQObHndrKAtjJFGIOwOuHUu+vHbQ6CzR/lqqcw7DjF3rRFgpgDZgAx1JzTr8DomERaXdV7Ih8tzpe8vZw9dSwRRVYHzFBCAvZHEedHaiRgDTgKnZz3EhIJdwlCdToGiCCQAJ/G3H6fQkR5ksg0Har2f8HxRe0gPt7af5Fv5JN7Eho211iW2yMfAImDB0lkrt+OJi+ZYzMRyQrSE+A9/8fBi5BRbSVn9igcizgieIIc9RNMI+FJBoS+1tzSIu8CFHAXM44kkmULsEgt/tuQ7wUpAlg3w92HjzSV3ZMONBJn6WM7NsDCX8U7OftPJAYDu6XY8YrrvY0D5rX3VUhw2ecP+yKbyAeCovZ1GjcdKuH6rq8Fs8Hts+HPy+njrjRBs9v/FzvnNntFrm70oYfcfkexuo8chCnPf4onQsSjXIZ5L
+ ymGqe7EC
+ KKtVdu2skygwsJUPaA8DNBrPCisbvrtCeR/co+w2bcbNlPyB8pJRlVA3ahGF6f+/cl60FvPnSiW1dUH0WGrjpxlJYSQlHfGt5WWmTtZlp0R7u09iPCLL+3JTSMaH7pMWLTdGDQvRVBg+BZAS6Z7YjE+BQ+nV1N0COn+yMWrYyIJp/Whb17aBenaDhlu/S9UChq4259jydW7SPV8xon+7Vz+u6rbvVdYG2qkL/I8GG4Ja5cQ1YUBynznBTqriYMsyPoRny1zADrWv6i6l0bFPywgg2BRQ33Oj074WWoALsGPk50/vsOzjzwjTshn6JBAXA2jL7JAwtAXZRQRwDpBSHGxwegYRE58NLQ61Q33i51Pd4wxGydwiClkQ3TJiMCKDyPB0lFvm6WRq4hpD0UjLmHjbOVijDxGnUaR+ymj89tuICHPxsqFdS3vouC/bJGedPkD3yoKBQ5fBlg8o/pCgrZP6NU6GiQITskyjcAXMo1bI9CvNScPtlTniGDGEo65aH+81cjfImFTEIjZ/7yRO0NIoYmG/V6aCS2eeooqtUqvC7XHB4lcHNC3ry72hHThBPp+QfjxMrkBDjZx2etUL5naf/EpcsWgC4nFub
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -157,20 +150,30 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 15, 2026 at 03:55:30PM +0000, Lorenzo Stoakes (ARM) wrote:
-> But it says spurious - 'they share a class because reclassification was
-> skipped. The class name has no -NBD suffix, so nbd_reclassify_socket() bailed
-> out on !sock_allow_reclassification(), i.e. the user-supplied fd was busy at
-> that instant.'
+The mark_victim tracepoint has the raw value of a kuid_t, which only
+happens to be the uid in the initial user namespace.
 
-Yup, that's NBD, sorry about that.  It's the same thing as syzbot's other
-report, and Brahmajit is already fixing it
+Use from_kuid() instead, like the rest of the file.  No functional change.
 
-https://lore.kernel.org/all/20261214084930.204893-1-listout@listout.xyz/
+Signed-off-by: Josef Bacik <josef@bacik.io>
+---
+ mm/oom_kill.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-#syz dup: possible deadlock in btrfs_search_slot (4)
-
-Thanks,
-
-Josef
+diff --git a/mm/oom_kill.c b/mm/oom_kill.c
+index 5d48bd862c27b..55804b3aa2d2e 100644
+--- a/mm/oom_kill.c
++++ b/mm/oom_kill.c
+@@ -764,7 +764,7 @@ static void mark_oom_victim(struct task_struct *tsk)
+ 	thaw_process(tsk);
+ 	atomic_inc(&oom_victims);
+ 	cred = get_task_cred(tsk);
+-	trace_mark_victim(tsk, cred->uid.val);
++	trace_mark_victim(tsk, from_kuid(&init_user_ns, cred->uid));
+ 	put_cred(cred);
+ }
+ 
+---
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+change-id: 20261215-b4-oom-trace-uid-f7d694a2038e
 
