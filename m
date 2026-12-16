@@ -1,97 +1,198 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BC3DA606A31D
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 16:17:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8EF25606A6AB
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 16:19:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ep0UX0LL
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=UYRGzm4W;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ejZplY0N
 Received: by kanga.kvack.org (Postfix)
-	id C0ED66B00EF; Wed, 16 Dec 2026 11:17:35 -0500 (EST)
+	id B4DAF6B05B1; Wed, 16 Dec 2026 11:19:00 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id BE6036B05B1; Wed, 16 Dec 2026 11:17:35 -0500 (EST)
+	id AFE046B05B4; Wed, 16 Dec 2026 11:19:00 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id AFC1F6B05B4; Wed, 16 Dec 2026 11:17:35 -0500 (EST)
+	id 9C5F46B05B5; Wed, 16 Dec 2026 11:19:00 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 885636B00EF
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 11:17:35 -0500 (EST)
-Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 0092080A8E
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 16:17:34 +0000 (UTC)
-X-FDA: 85550351670.08.4D4206A
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf22.hostedemail.com (Postfix) with ESMTP id 2F90EC000B
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 16:17:33 +0000 (UTC)
-Authentication-Results: imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Ep0UX0LL;
-	spf=pass (imf22.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 330796B05B1
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 11:19:00 -0500 (EST)
+Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id C13211C3C6F
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 16:18:59 +0000 (UTC)
+X-FDA: 85550355198.06.F5EF876
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	by imf29.hostedemail.com (Postfix) with ESMTP id E98CD120006
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 16:18:56 +0000 (UTC)
+Authentication-Results: imf29.hostedemail.com;
+	dkim=pass header.d=qualcomm.com header.s=qcppdkim1 header.b=UYRGzm4W;
+	dkim=pass header.d=oss.qualcomm.com header.s=google header.b=ejZplY0N;
+	dmarc=pass (policy=none) header.from=oss.qualcomm.com;
+	spf=pass (imf29.hostedemail.com: domain of bartosz.golaszewski@oss.qualcomm.com designates 205.220.180.131 as permitted sender) smtp.mailfrom=bartosz.golaszewski@oss.qualcomm.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797437853;
-	b=vwuFIlhL5YKloMhqUAPFXiuHBHNBGBU9oY5mL6DnBnfv8unpdNfrBPtvbfUDQDckjJreMG
-	0OlrT6lXFGtjaKSx2CLHYSr8foKvEb7kbTS2rt1ona11EciyZcQrWYZO13dBw3Yf5n5pmP
-	aYfoASkVxF7dSr1aEEOyigM7BoWlZA4=
+	t=1797437937;
+	b=L9SkS77xjBAf7dsZxt4jnj/5d9F9UMSW9ikOh8nhYm85Qrm8e4CLacz8yFMIjdC8Aq7RJo
+	tTXoXelJLEm10F3po1ssvMmXmmczYZqyr5Cu+8lExoR2NdjU7rB5UCcTF16Rp00UtmI7VI
+	XUjJ7FqGRMkcHU6cJ4BFfiB9XXsA0jc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797437853;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797437937;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=oEpxDRiId5dy2FGgZIy+X4bfWBPgDW9AG3GF2eBNLLw=;
-	b=GwZFFqRSCbuGi0ua3pNEpvVwvi8yHqN1X4n6QDV5gzDYr2LAgVvRl6N8iwhYO/jt2nPsZ+
-	PcGSswmdWY6WklciYjQxQJfius2BRWC8eL4K3oTGKErHHPjw4jRtw2J/iKnsRaGOLx1DGh
-	HaHgK+0eSf5VOk8GqyluNttzx4nCANU=
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=kyw5IBwVpU2ZtFyGzJEcAGiBBzcqZBzERuU3qzfJ+qc=;
+	b=g7AGrjnIN7PnmlgcUW4fHSCGRWFuYAL3NwXwZvczswQqR1S1E1quSyrhNNlo5uP4inNmpr
+	sMKI61fFAtdm3Y0/l+GINtLlaxudNKKCQM14MIs4Bu9dKnA6xKgZfZLNphlv8mnpFKVTj9
+	NcAEfpv9xZhEfB4AwrHpdEZWCYboEZU=
 ARC-Authentication-Results: i=1;
-	imf22.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Ep0UX0LL;
-	spf=pass (imf22.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 61CF1434F4;
-	Wed, 16 Dec 2026 16:17:32 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0D9B1F00936;
-	Wed, 16 Dec 2026 16:17:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797437852;
-	bh=oEpxDRiId5dy2FGgZIy+X4bfWBPgDW9AG3GF2eBNLLw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Ep0UX0LL9VnLXrp8LtExR/pNP5o+Wj/+JHzK7AK8uZQq9CUJrnaZ+uHr+buIHWyT/
-	 ACWQA7Ez4ehNC4APnM6uKh1pOqPAy2y0j+ZyCp/VgQgSOaAFmgaV3/1nmkY43J0i9V
-	 gZDYJNb9w7jB4QLosw0Lo2ea6TNgiWJkE6WS/B2GkqZln09ZZ+VqL5FHd3+sN7OdMV
-	 8ZsWVfIOv3oGCaVRs414ABdbnvIOk1TGTD5NrH0XN24ugatxP1NV2n/L9UJD8L8ttl
-	 su33S/WTPPM9d0Now/hipbGch2fX8JsDnLLXd1EpfQlVjZzfeeJndGW4QlHe4wso5R
-	 6na5dOR7lFylA==
-Message-ID: <sashiko-outbox-273445@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] mm/mincore: use correct swap entry for large swapped
- out shmem folios
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?TG9yZW56byBTdG9ha2VzIChBUk0p?= <ljs@kernel.org>, "Hugh Dickins" <hughd@google.com>, "David
- Hildenbrand" <david@kernel.org>, "Baolin Wang" <baolin.wang@linux.alibaba.com>, "Liam
- R. Howlett" <liam@infradead.org>, "Suren Baghdasaryan" <surenb@google.com>, "Vlastimil
- Babka" <vbabka@kernel.org>, "Shakeel Butt" <shakeel.butt@linux.dev>, "Pedro
- Falcato" <pfalcato@suse.de>, "Jann Horn" <jannh@google.com>, "Andrew Morton" <akpm@linux-foundation.org>
-Cc: linux-mm@kvack.org, "Hang Zhengyang" <hang.zhengyang1010@gmail.com>, "Rik
- van Riel" <riel@surriel.com>
-In-Reply-To: <20261215-fix-mincore-large-shmem-swap-v2-1-c962f32550d3@kernel.org>
-References: <20261215-fix-mincore-large-shmem-swap-v2-1-c962f32550d3@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	imf29.hostedemail.com;
+	dkim=pass header.d=qualcomm.com header.s=qcppdkim1 header.b=UYRGzm4W;
+	dkim=pass header.d=oss.qualcomm.com header.s=google header.b=ejZplY0N;
+	dmarc=pass (policy=none) header.from=oss.qualcomm.com;
+	spf=pass (imf29.hostedemail.com: domain of bartosz.golaszewski@oss.qualcomm.com designates 205.220.180.131 as permitted sender) smtp.mailfrom=bartosz.golaszewski@oss.qualcomm.com
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGFpMZ4831887
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 16:18:56 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=kyw5IBwVpU2ZtFyGzJEcAG
+	iBBzcqZBzERuU3qzfJ+qc=; b=UYRGzm4W1ro+P/JqsLrx+iaN4d5JgdOrN2XyQ3
+	vIRGaPN7VFn48nMr+xN4CxccSoCEu59atjSl8nm61XwS1qM4kHQ7NjSCBWvQqqgx
+	glev9M6wE26usCTV8zooV0BL/xZFZ/aujRhj92z24kzU6TzipxFUbPA7gFyck0l6
+	RRWVML58LWgCTQ3HTUug7+f6UoUZZK2Zv0A56zKk9/meZ3Bbvdir3U47ILz3clEx
+	cHTF058T8XKxV4DmTvBDqKgJpAi+HWSsXRhsIU3jDxfn93iRRE6nSw9kwm1RRaTU
+	IlGFfcaMTkMKa4T4/dNedhVRm8nXxkGcokx5zyK2kA/8n0UQ==
+Received: from mail-vk1-f198.google.com (mail-vk1-f198.google.com [209.85.221.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkrd0hns6-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 16:18:55 +0000 (GMT)
+Received: by mail-vk1-f198.google.com with SMTP id 71dfb90a1353d-5f02370d352so813069e0c.2
+        for <linux-mm@kvack.org>; Wed, 16 Dec 2026 08:18:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797437935; x=1798042735; darn=kvack.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=kyw5IBwVpU2ZtFyGzJEcAGiBBzcqZBzERuU3qzfJ+qc=;
+        b=ejZplY0N9ftATnRdJqmx1uczrkvWD7Jnm7K9+s00XYR+dM6yO7t0zD+AGrJ8mfrVfQ
+         XOLKtvysFgso0owPHcsKnHZUPHi/0uHz3cflSwU+nDfX3vW9q/UwQ9Yiw0WtPSskp0Kh
+         YywvarPafswwPhT78/C8N2wNq+Gcgs7Nf7M5u65vDf0f8EH8TzuIyX/l/9utobb7Zno3
+         7U6DR9s8dj/gdreb2kmdKcKZH3VcWbd1BRN84IXg0oHwUsOYDsZCplIMKPGH60hQLEWw
+         hEuZ5QvfvjG0jJsX0AqnwGR7/p1FSrHicbD/516+WKRIVPCIzWbLINMVDXEj82cEp0a7
+         nKzQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797437935; x=1798042735;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=kyw5IBwVpU2ZtFyGzJEcAGiBBzcqZBzERuU3qzfJ+qc=;
+        b=FWddMfKi7HPDB307E7WDVb9Ra0xkmO5iYmI9ML9tH4UBfpMQvc8Ymslbl6sODs8Lor
+         EuSgwseBV2cY4/LZFK5gp36pVMtwcPNaWiIJbg1e9Ihg63E50K7OY/Lr40ydTt2eQA2Z
+         mHokQQkFFQioAEdhmMDOvju8pClPuAkmWz4jki3lrlxYY01G9QWykNsofezY+eYAXvhz
+         LDdpl4tH1zUzBgVi0bxRyPTqa7sJSdd/31zEm7YxAiQ6BEmmpHR8nLXw7ZjHezPqdsPi
+         B23OZFqskZ655iHDDtgY9oxcOYJquJeZZDH6LaynWQ1cuklSsCYGBWuzH/lhGaVuqk8M
+         udAA==
+X-Forwarded-Encrypted: i=1; AL+hErGTj9cuC0/76w9wxr34kHtg8WZJJ6LTjXRiDku66aDuSv71T7g+VLb45MQEwOpEzkoSOiUV5ECnyA==@kvack.org
+X-Gm-Message-State: AB4q+uGGPQsukFZEHuXHN1Gspadd1Y7iHG+ABXN9gqjri5qla2bUXtgY
+	FPjVzoYHRZ1Hu4hjp4KwQJsKBBtC8P8aVmfXXbm03Mu22sna61fDwMb5kSFsNyp04zZvuZFIjDd
+	rHPD/25Yg7r4bRnO12VsCcqmMFC7ey3oVS1+NM7+jQZd4LgCtYSUT0Q==
+X-Gm-Gg: AZFdTZcdtSm+X+447cNuQPJ0NkBYyhvqTxYTUgj7vaKiwgeZefYy7XGusoB0RlpZtFO
+	qg5nZnoN8xtH841Juvnu7jncKcflje6JRZsVlqH7sQ57W0hXZwe+wpIo79qwNhGGnRyAHz+dtLw
+	h0fdeMuC4Cge5q3OtVa50OqV1aT06MYEquDk4/8PWYOtaK8AEPB9oyNG+1MEpS4DXPAp9uujRi0
+	MXIa0OztOszwD4wwM1aecR+3cYew4tEXuwdYbtofhX+fBWXqVh21IZGiqCqzWvTx3H9SUadw2gB
+	sjdn+AWmJXh0IIEHbxLpDaOZjVZWF16oKJ0G98wsUhQuZxeUThCWcYdgQJ6SFFJNchRltUpw3H7
+	GbSLRngICTrssIGz90JQc39dTJtSEzFLajLArWZtjBieayqg4oZPSKrtDwNZtBgroA+h5fZR9Ud
+	MTf7utL/5JgxRvcXFdH7JcuP0b0h3xbfpkLqLMs39hp7RCWmFKRtMTHVDn4D4yZzw05jk7bTcvm
+	w==
+X-Received: by 2002:a05:6122:d27:b0:5f0:2081:696a with SMTP id 71dfb90a1353d-5f1ab6c01d5mr1909914e0c.17.1797437934817;
+        Wed, 16 Dec 2026 08:18:54 -0800 (PST)
+X-Received: by 2002:a05:6122:d27:b0:5f0:2081:696a with SMTP id 71dfb90a1353d-5f1ab6c01d5mr1909890e0c.17.1797437934262;
+        Wed, 16 Dec 2026 08:18:54 -0800 (PST)
+Received: from brgl-qcom.local (2a01cb1d00dc7e0089167b9b97a26c96.ipv6.abo.wanadoo.fr. [2a01:cb1d:dc:7e00:8916:7b9b:97a2:6c96])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5848ad47sm7521542f8f.4.2026.12.16.08.18.52
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 08:18:53 -0800 (PST)
+From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Subject: [PATCH RFC v2 0/4] devres: fix devm_krealloc() by reusing the slab
+ krealloc() logic
+Date: Wed, 16 Dec 2026 17:18:45 +0100
+Message-Id: <20261216-devm-krealloc-gfp-zero-v2-0-a0d88554d3ef@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 16:17:31 +0000
-X-Stat-Signature: k456urekx7bk5gpjkfnezfu81dtfe4rc
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAOW5ImsC/4WNQQqDMBREryJ/3S8mJRK7Kgg9QLfFRYg/GqrGJ
+ m1oK7l7gxfoZuDNMDMbBPKWApyKDTxFG6xbMvBDAXpUy0Bo+8zAK14zXjXYU5zx7klNk9M4mBW
+ /5B2SllIZwYU0HHJ59WTsex++wfXSQpfN0Yan85/9LLI9+rcbGTI0QhtRS6WbY392IZSPl5q0m
+ +cyC3QppR+EbIZoyAAAAA==
+X-Change-ID: 20261209-devm-krealloc-gfp-zero-ec88af5258f2
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        "Rafael J. Wysocki" <rafael@kernel.org>,
+        Danilo Krummrich <dakr@kernel.org>,
+        Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
+        Andrew Morton <akpm@linux-foundation.org>,
+        Johan Hovold <johan@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>,
+        Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>,
+        David Rientjes <rientjes@google.com>,
+        Roman Gushchin <roman.gushchin@linux.dev>, driver-core@lists.linux.dev,
+        linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+        Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2255;
+ i=bartosz.golaszewski@oss.qualcomm.com; h=from:subject:message-id;
+ bh=qMeZE2Jd/PGxQbnIIxaTDxjjdaIlxObUCgg168FdVf4=;
+ b=owEBbQKS/ZANAwAKAQWdLsv/NoTDAcsmYgBrIrnrcqkC3rKKyDtrxV8jJOh1S8bTT8mD3qZEG
+ XlVC66CViyJAjMEAAEKAB0WIQSR5RMt5bVGHXuiZfwFnS7L/zaEwwUCayK56wAKCRAFnS7L/zaE
+ w/2/D/41KY8fSpTpB4vN7NFIg8lN7560Lj4XYxBfsvshikfAs/KI6Wsgg2v2t3PKtA3Q81z9t/x
+ Am2WH/HV1oF41YA8KIhD8XgzQReqm07EzpL+PjV5ebmQLorp9MNHWQA31ezvlNBFT2HQDx72rpm
+ tfcx2pWbgoeaoeGD4SlKZnEYSx40Q4yTKz/xt5Ky3ww+vsK5HMrVx1idNeFRw6Nx7kmmLZeMRrg
+ 6dqRWd9o7bx82wHSdDWJ/1CZKa+zGeRvFIqut4W5MUGLYecJ2pfNYsfO59cQJPULCCVLfh3rOY4
+ eV6X++eGIVbH3icro7WDAAPBiUHHIcnQH9e63q/WpTjfEvKMr+MPreqT3LEMleLH1s8JsttIUUW
+ trFapdeAfCu1zw/GUESKxFJB+iwD3aSAoJ8TQpycSlgZHrGv2S3EJsSJuZDkIU5rxkXnL75Hcol
+ FYWm/MNqosaNl9IX4fA3HvDG0SJsvMXBs286D9+EulkANyQVt4u/gPHe1afoGkDggZ2UosSSyyi
+ LYH7cWIw7JecU+lr7TRhwyL2GE/vNn50ttR2N6IpjNGeb6j/u3bJAoYX/J900ijr20Xh9StQOZn
+ HCAkiLLZnUZ4A67MLRdy4qOMAKMvRzH57KaPQxMm1go9fskVLYbApe9ZGOg6Gdl/2n9aAaorbj3
+ h8ftCuYj1cP/J/Q==
+X-Developer-Key: i=bartosz.golaszewski@oss.qualcomm.com; a=openpgp;
+ fpr=169DEB6C0BC3C46013D2C79F11A72EA01471D772
+X-Proofpoint-ORIG-GUID: czhBcKLb77_17jF6H-WKO86bFAkN1rVq
+X-Proofpoint-GUID: czhBcKLb77_17jF6H-WKO86bFAkN1rVq
+X-Authority-Analysis: v=2.4 cv=DaWCOftW c=1 sm=1 tr=0 ts=6b22b9ef cx=c_pps
+ a=1Os3MKEOqt8YzSjcPV0cFA==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22 a=bC-a23v3AAAA:8
+ a=EUspDBNiAAAA:8 a=i3UO7hq-JeCp77CczxwA:9 a=QEXdDO2ut3YA:10
+ a=hhpmQAJR8DioWGSBphRh:22 a=FO4_E8m0qiDe52t0p3_H:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA2NCBTYWx0ZWRfX1pVs8L8BECX9
+ oGCMFVRPq9x0e3HXJTMp4fomPbLtOKthe46Z2jQdv2KuWAVjO9IlqX93SdG1wArMpXAkirEb66N
+ ArKgI7k9B/vMq8T3doM6zOYm3ABQt6c=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA2NCBTYWx0ZWRfX3XbyiNm1I1lt
+ 6ZE8mE2yLZTtwkWCsBurh9YSpjW8AmbFIGcovHygoPOmivuxBYbdLGxJJX1ctqbYI491aV4OWAF
+ onQ8Q0mfZm+ts9t3Da1eOvnJt1xUGjBgDaQ+IFnppZHDPtxPoxa2f/C0ddATtZeEV42eaw+XX0j
+ lWD1EgnTbITQ2vJJlJZC2DwJPrSWMnVOxXIHxcKDmWkReobuPmbaJawW6LclRx3JEfBpcufpwE8
+ glKlYU8TOWiJXuK09+Kf7JbUa5Sng0pWlhjwJS9qsZcKMlyKmP4NjPkEsdaPO+qDGxtWPRyZP82
+ OgeGQvrnOX954yO3Id067AAzXYduW6dUPsdpYDL0fZyqd96czueaOkMJB6jJlaRTxqNfcRxn1qq
+ glikUptFd1s+hO9+/ajgteHr29RDyKdf924Ke/UlbQyUSDbKUt00taYTQlAGV+95k7Vv99UyRVi
+ ZSmzDPDMEG4xnsIg/Kw==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_04,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1011 suspectscore=0 spamscore=0 impostorscore=0 adultscore=0
+ malwarescore=0 phishscore=0 priorityscore=1501 bulkscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160064
+X-Rspamd-Queue-Id: E98CD120006
+X-Stat-Signature: m6feiccq4pekaibwaqayhmz91tc674qy
 X-Rspam-User:
-X-Rspamd-Queue-Id: 2F90EC000B
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797437853-813441
-X-HE-Meta: U2FsdGVkX1+v3ukn9vp78gMiHte29140J2vXyfxGkZrY/41m0hqzc7mScj526YR79X9tUBSwMQuQMPfemhf+c3e9aSwgnkOmEfRVhOWfAxlK4G2QKA0fOS8Jt8iD5TEDh8GthiYTGeQQknKyAf3mvHMBSTIgzhbC5WPH0wkDOEU8F5KRxC7aDBENU7/Oj9mqSZz33jly7IZM3tyl2PsS/u5iUkpt85USdmkbttCVkFQ2BmNQ8lPWsx/wiCCE3LZoTJpcaf+mJvZfXnUu/yUtbIBZ3TzIS1dCaTuyiBgAbr0sCEWuSN1GGrpCUNROCLzK9y4mxTkw86fvrcg7O6vdR0cD7ICxhE+bxCOWfDHfYiAccPoQtlD/awgbEtSaJ8zDNPgZ7/KBFbTHlQqxzy9ol6LPo+glU/ttbkG+nNT6wGwU3sX+0U8FDgMKoMkELNxACzV2/X/mUr6WOvxYeOK615ijizWQxV6rJwLB3XQc5F46NGVgvneVrijfgRRhO1FS1ZgFh6wpmUU9cFeKOcAH0AGq9Qa+35dhb9XT24TD4FewHHrpMZ904rIftLtzWUAKSWE/dFsMDJXY0K1Em4A0sc/uE+c4mDRBs/4OTCD/UMvwC9zWEnfugFaBP9R7CqRYP6cEsIPySGP0JybqN+J/fUlKSDKpL4WnylgVdnrQ51Cri18v+sm069GYcAq+a8EtnPNHuJ7bZ+PCv0YxqmrzJbieS6+/0/vWjyOB8gOJaD9Ce4EfNJOONCx3tkFVrkJ8ndkFm6NqUa8Ah6ICUgmmGP0qAlonEGHDzjjxFMI1xLirrPUwy/2+oXHyQORmTqDT9fBVVYPYgFrQDoctSGdKK0tHVJAwIhv+kH5a+iU4qD+SJNeBOnFrdZoApoMa4ytcIBxiWAMQE81LXUmmFpk4byJ4EViMON+Sah5u7K94zLlHflfTE+kZhPiFmQbrNujdx1M+4ytMBidsYYFZYpk
- IHjb9pGL
- BPQKkwGJAToKd3+JD3H+XGxKRTiRuqHlFdDAoyqV6rkwQpgc1bLpFgKU/qRgV3HyBqzivglNa8yxDHSqhzziZzqLPlzr3KC9EUC7Fd/ls6XtLfKpUsaa8Q9TxqLTOauaMKAiIGCPKzzA5qxPYHdfavSWvKI/a9ZjxmA4QhyNMga8Eoe3O+fGFHwVQ+nNKUm/TIPOpQJN5hdb1IyQBHmXqsilTh1RV0NYqyvuJ4QJ5JZpSQY/zkxlBZEN0M5a2kzgXg0usplWlZsAYu40AqvrorcBjoPXo7teF1h4Mmmh/E2lo7tHDLyiqa5gHIGLmPI7oc4fRauPhVn4hibcKoS7kLPyln9kP5YuNTPyk0anc9RHwnlA603tLlYbCzxi6Dwq3i2TrKXyB5Nz4yfahwZf1x/Dhgtn1wxt6Eq4I56OFvl2peKloxRPvxUKh5yeoHH82ej6KymKQGmpSodtptQcsrwmiQeSDrSQP0YsMVzAtysScM4YAjPGVhOCiqb2CTNz6Su6veuCTeBEsvXODrfCiQnA0AKRaHMfokSMGNXD8xVy1cJEFJc8yLsV637Y8KjMavD88/6BHa0laEnK3dPx8LcYtQcy6JwN1nIFBwGxq4uIVd2hTbnu2AYhSXQd5E9lg6Urw3FsAXzwvzkf46g1nZ2mj7DrM3VnWz7nm+g3NKSxsPwV5AbLYakUQtHQTmOEy8uk6fatTyL+BY1rQQ6aLhSBBF8MEiHCYqe5O2KT3CKwUeMriyD/pRg5+fX/AdAtWGJA4dvjXJxZMxJpBvJA4KemF0InPsjPG/X7Ov/rpCfrygUQXkqdPhcUMszAWWssc7evQODJV5dhjnQ2EHpLXkZ0coSO0z4mNxKx1YNFHjnOmrZWphwA18w7n7P4azcif4UcX
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1797437936-248202
+X-HE-Meta: U2FsdGVkX19kb4/Kjz+4WSGvaLnvWt59XlE3lDeZqyhR2WtENP+LVyWyQK4WKcxNfehOOaZEUJOoJMEQMQmLiJmhNF8lkwaamQg4ssMPy9MQ0Nh0KRhjx7fSuxmoxi8TI6nfptpILiThy96NKeN4ym/kWD5nKn5gCFfcd+J7ugrQfy+r3rqjmod3NWtf6FMtyxcpX5iWCKWKktSE817WTeTMeKCsv4KjP2gAAfiKFduL4PrTdvSnuH4yOno3VkZmbz15jv7R7bRCwJEk8Z2fzIADljb8nGzI2T2N1kYuvaKQLZoUDaEQbvwcSlYP4wHwqRGkWyGDg+nZ34FdvC0+Uz7QsWU7LMCd+kyoTDvb5mla5qG0BPS7WaCozKnvUJs4z1EtMaMzogCCjVY8OfWrlHGr7kNMPDP0lpALBR+crzE/G9aEiIGhaeG8Cr8twP6MeLOKEC2nMKGD9YZISJW1wpKwSXAyNv23q88cTh7UD6WiwtqPvBOi5MVJkrjSiBxpvmfpbtHCUiSX70ma4HCRkeLCURS2rJUPgDCZzNMF+HzCU4SlDYBOyQNbZbhoF7nEAx5ptNBZqxKM1XX8FlQ35z69SN1dk8t6AXfh+DGMC+5o95uQj3xe0Ej9xtnjDNInSJtcqMRU0934TZqYxYy3wsKqo+lIb/6/+ItpkzUtzHWG/0BIV7lyrUeH5W9Bw/3RTJ9zbGx8pKebiUenUYK/bBgJLaQQRWcamqzpoUUTYF/2+as2xulpATvGthip5p7UQ1yy02kEjoO3Y91bN9vxh5KpsnPwqlLvGyUMer1k89t41oHsljuGEDY8dUIt7Pw3RwEBwiOaT92k/srBEmlljhP9URCDDqgs6Ph6+OVvIuvQZ5l5XeAeqdmGueUFRDgxFW8Hzm0yTjD64mgOdpaj7LZnfUrJDLD4qjtNPTvrVV1rbWEp6uqBBkCT2iHsLSYpqt/WtU+7Q65qHO7q625
+ HgB6LFOe
+ 1ruCNbjwJjvjuiTCn0FomnyQI16NfWS/85oOOlITvFLAeMr3bPNxPuNNDSrvIpuJOCOvbTF5mVaYQ2K0pUtDzZrNbsy0pgVO1mVaxeQgE2vOAGs/3jz+CIfwtdHF+Gr+oCICj4lG9SSEpG/Yh+LZRh4yxH366fXZbcMojsAYm5/mYBjkEjqDIyOyfWmQUKo8fjNatvNFzxY/4QrNQdZWkV+oNQAgi2dj+iKgPyI3kj2zMha1kqa1wqLTctUbjWZUfbZDeOkw+DWJoQsrZnyh3UV6WXxTxlqXsgefN3oEmD4ozijkcbeci6Ycot6F1Z1GW55hycICCsbzT1xi0XOZrP37e+EEnrPFAXiqv+OmOgnljxYn+GzCpBSiqCm696dMxRZB/tO3NWkfpY3JDd5AnV9XJgz6Nt1XAfWOD5zfLfSbudLS9XE8U9UrYoQy6C4YyI1Ls1uH0poAP1C7vBlbSkaWbr5ZxPrqThpjbvg3MmB+ptX06yvpHEzFW+3/EeWWsQHLS1ytTbT4B5638w9aluracrRDVkEdlovABwKxWltRqkNpd3ObIIqYQIie+isQR304+qFQ1d9Ek2zt/oHzDBKHYlVQzOLT2fxRIM3DSu9rEvDiX4x4jd2opJjBTFniMdBfZH+I07aVX4zkAlPDt858LMGp3dh92+/26qCzpawapNuBiXKaze4j3U1tB0A7aeqhOdMEAaCAhNTw8NOIjT47Kgm7w56Gg0msboCRrf5oQNuPBHkIwvu3zNsSVuPKm4TONTBZ5106RG1HlmEYiGzmZZM1BdSZvVgGUPbAazfmFTFhGs9ABjkX/O8SBRr6TKhlnbOszSwCUcdIAu2e9D6enwQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -100,109 +201,54 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] mm: mincore_page() locks i_pages and re-walks xarray per
-  swapped shmem page
-- [Low] mm: shmem_swap_entry() omits locking and IRQ-enabled context
-  docs
---
+When shrinking, or growing within the same kmalloc bucket, devm_krealloc()
+returns the old pointer untouched. It doesn't honor __GFP_ZERO and doesn't
+update the KASAN and slub_debug bookkeeping. It also calls ksize(), which
+unpoisons the whole bucket.
 
-commit 66f76e25ff3879d9b7b3039ea03d22fc483318c2
-Author: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+krealloc() got all of this right after several fixes, but devres can't
+call it: the devres list node lives in the same allocation as the payload,
+and krealloc() frees the old object while it's still on the device's list.
 
-mm/mincore: use correct swap entry for large swapped out shmem folios
+Patch 1 exposes __do_krealloc() as __krealloc_node_track_caller() that
+never frees the old object. Patch 2 rebuilds devm_krealloc() using it: if
+the chunk moved, swap the devres node and only then free the old chunk.
 
-This patch adds shmem_swap_entry() to look up and offset multi-index swap
-entries for large swapped-out shmem folios, uses it in mincore_page(), and
-shares the sub-entry offset helper with shmem_swapin_folio().
+Remaining two patches add kunit test cases for the above.
 
-> diff --git a/mm/mincore.c b/mm/mincore.c
-> index 0fe50f8a7e629..1e4e8ab3bc573 100644
-> --- a/mm/mincore.c
-> +++ b/mm/mincore.c
-> @@ -107,9 +107,12 @@ static unsigned char mincore_page(struct address_spa=
-ce *mapping, pgoff_t index)
->  		return 0;
-> =20
->  	if (xa_is_value(folio)) {
-> +		softleaf_t entry;
-> +
->  		if (!shmem_mapping(mapping))
->  			return 0;
-> -		return mincore_swap(radix_to_swp_entry(folio), true);
-> +		entry =3D shmem_swap_entry(mapping, index);
-> +		return mincore_swap(entry, true);
->  	}
+I'm sending v2 as RFC as I'm not sure if this is the right approach.
 
-[Severity: Medium]
-Can mincore_page() avoid taking mapping->i_pages.xa_lock and re-walking
-the XArray on every swapped-out shmem page?
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+---
+Changes in v2:
+- Implement devm_krealloc() on top of the new krealloc() variant that
+  doesn't free the old object, so that __GFP_ZERO, KASAN and slub_debug
+  are handled the same as in krealloc()
+- Stop using ksize() and pass the exact size to the slab allocator
+- Verify that the chunk is managed by the device before it's resized in
+  place
+- Link to v1: https://patch.msgid.link/20261209-devm-krealloc-gfp-zero-v1-1-f5cf568ac93d@oss.qualcomm.com
 
-filemap_get_entry() already does a lockless RCU lookup, which is then
-discarded so shmem_swap_entry() can walk i_pages again under
-xas_lock_irq().  This runs per 4 KiB page in __mincore_unmapped_range(),
-including from mincore_pte_range() while holding ptl.
+---
+Bartosz Golaszewski (4):
+      mm/slab: provide a krealloc() variant that doesn't free the old object
+      devres: use __krealloc_node_track_caller() in devm_krealloc()
+      mm/slab: add a kunit test for __krealloc_node_track_caller()
+      devres: add kunit tests for devm_krealloc()
 
-That turns mincore() on swapped-out shmem into a per-page IRQ-disabling
-contender on i_pages.xa_lock, even for order-0 entries or when
-CONFIG_THP_SWAP is disabled.  On large mappings, this doubles XArray
-walks, contends with faults and reclaim, and extends ptl hold times.
+ drivers/base/devres.c           |  73 +++++++--------
+ drivers/base/test/Makefile      |   1 +
+ drivers/base/test/devres-test.c | 199 ++++++++++++++++++++++++++++++++++++++++
+ include/linux/slab.h            |   8 ++
+ lib/tests/slub_kunit.c          |  75 +++++++++++++++
+ mm/slub.c                       |  22 ++++-
+ 6 files changed, 335 insertions(+), 43 deletions(-)
+---
+base-commit: 25e3826fd0e2526f64bf8b664a2da5ea970c2ef0
+change-id: 20261209-devm-krealloc-gfp-zero-ec88af5258f2
 
-> diff --git a/mm/shmem.c b/mm/shmem.c
-> index a5713109c843c..783e4ac074718 100644
-> --- a/mm/shmem.c
-> +++ b/mm/shmem.c
-[ ... ]
-> +/* Get raw softleaf entry at specified index, and the order of the entry=
-. */
-> +static softleaf_t __shmem_softleaf_entry(struct address_space *mapping,
-> +		pgoff_t index, int *order)
-> +{
-> +	softleaf_t softleaf =3D softleaf_mk_none();
-> +	XA_STATE(xas, &mapping->i_pages, index);
-> +	void *entry;
-> +
-> +	*order =3D 0;
-> +
-> +	xas_lock_irq(&xas);
-> +	entry =3D xas_load(&xas);
-> +	if (xa_is_value(entry)) {
-> +		softleaf =3D radix_to_swp_entry(entry);
-> +		*order =3D xas_get_order(&xas);
-> +	}
-> +	xas_unlock_irq(&xas);
-> +
-> +	return softleaf;
-> +}
-> +
-> +/**
-> + * shmem_swap_entry() - Look up the softleaf entry backing a page of a
-> + * swapped out shmem mapping.
-> + * @mapping: The shmem mapping.
-> + * @index: The page offset within @mapping.
-> + *
-> + * Large swapped-out folios comprise single entries in the mapping spann=
-ing the
-> + * folio's range, so account for this by offsetting into the entry as ne=
-cessary.
-> + *
-> + * Return: The swap entry of the page at @index, a swapin-error marker i=
-f one is
-> + * present there, or an empty entry if it is not swapped out.
-> + */
-> +softleaf_t shmem_swap_entry(struct address_space *mapping, pgoff_t index)
+Best regards,
+-- 
+Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 
-[Severity: Low]
-Should the kernel-doc for shmem_swap_entry() document its locking and
-IRQ-enabled context requirements?
-
-Unlike shmem_partial_swap_usage() declared next to it, shmem_swap_entry()
-takes mapping->i_pages.xa_lock with xas_lock_irq() and unconditionally
-re-enables interrupts on unlock.  Calling it with IRQs disabled corrupts
-IRQ state, and calling it under i_pages.xa_lock self-deadlocks.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-fix-mincor=
-e-large-shmem-swap-v2-1-c962f32550d3@kernel.org?part=3D1
 
