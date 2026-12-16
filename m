@@ -1,177 +1,113 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 49005606A321
-	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 03:10:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id F3A2D606A337
+	for <linux-mm@archiver.kernel.org>; Wed, 16 Dec 2026 03:37:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=hIbS7TjK
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=Snfrmas+
 Received: by kanga.kvack.org (Postfix)
-	id 222076B00EF; Tue, 15 Dec 2026 22:10:04 -0500 (EST)
+	id D557E6B05B2; Tue, 15 Dec 2026 22:37:54 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 1CC306B05B1; Tue, 15 Dec 2026 22:10:04 -0500 (EST)
+	id D06DE6B05B3; Tue, 15 Dec 2026 22:37:54 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 094836B05B2; Tue, 15 Dec 2026 22:10:04 -0500 (EST)
+	id BCE256B05B4; Tue, 15 Dec 2026 22:37:54 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 76ECE6B00EF
-	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 22:10:03 -0500 (EST)
-Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id E3EED40851
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 03:10:02 +0000 (UTC)
-X-FDA: 85548367044.09.14CC680
-Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010021.outbound.protection.outlook.com [52.101.201.21])
-	by imf28.hostedemail.com (Postfix) with ESMTP id E8639C000B
-	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 03:09:59 +0000 (UTC)
-Authentication-Results: imf28.hostedemail.com;
-	dkim=pass header.d=nvidia.com header.s=selector2 header.b=hIbS7TjK;
-	arc=pass ("microsoft.com:s=arcselector10001:i=1");
-	dmarc=pass (policy=reject) header.from=nvidia.com;
-	spf=pass (imf28.hostedemail.com: domain of balbirs@nvidia.com designates 52.101.201.21 as permitted sender) smtp.mailfrom=balbirs@nvidia.com
-ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1797390600;
-	b=yAAC8LveTrkIda3A4438e7Ib0IzCp03l7fxV6RFO81vwqZk7Hqqp5RdxZF5mM5WNIDzI8q
-	2siI6WDTHb4bL1zmQtkGKXNGECrz8FVyXCG7BgzqQTfnOZe/lwsh5rC9HTxSKQzAQnOt7V
-	qnndxyHBQX/Njr1EnunitZ3VoH1N3po=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797390600;
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id 8A6546B05B2
+	for <linux-mm@kvack.org>; Tue, 15 Dec 2026 22:37:54 -0500 (EST)
+Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 5FC7612089E
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 03:37:53 +0000 (UTC)
+X-FDA: 85548437226.25.34B4C50
+Received: from canpmsgout01.his.huawei.com (canpmsgout01.his.huawei.com [113.46.200.216])
+	by imf13.hostedemail.com (Postfix) with ESMTP id 25C9F20004
+	for <linux-mm@kvack.org>; Wed, 16 Dec 2026 03:37:50 +0000 (UTC)
+Authentication-Results: imf13.hostedemail.com;
+	dkim=pass header.d=huawei.com header.s=dkim header.b=Snfrmas+;
+	spf=pass (imf13.hostedemail.com: domain of linmiaohe@huawei.com designates 113.46.200.216 as permitted sender) smtp.mailfrom=linmiaohe@huawei.com;
+	dmarc=pass (policy=quarantine) header.from=huawei.com
+ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
+	t=1797392271;
+	b=YOIuGoUvLwo8JYee3YLKvS8/jSCBTfbZgoQbuUNIM7lx9/oGMWtBkZb/T7oJUgGiEhktLv
+	4PUHCaIZ5V/aD/ntPploLyTtCCEVl5TyQaOJ83WD7mwlvX63kkKc5WObaACVGHh7uuiUPE
+	B7vmTQrSZOUu9ZM9ds1Zxo2FWs6ovC4=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1797392271;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=aW6l9xmTRS8gUpSjMEhTMmb7aycAWlogQOQIXy9XBAg=;
-	b=LE3f84lJj45fblBiIUzFTpWxoZk14iowu3ifvTyE+PxJV2xuWIRHjz+OpXUzGhMeFkmeOE
-	/u/4DLQh5Wx9vPx1LKXqo1rjbRS7s/JLl1i0ZTBFjqRCuFbHMyaI78Kver7uDiUsPNehSe
-	5ZqQ7iF1564kO17CDy+32klXy/roDKc=
-ARC-Authentication-Results: i=2;
-	imf28.hostedemail.com;
-	dkim=pass header.d=nvidia.com header.s=selector2 header.b=hIbS7TjK;
-	arc=pass ("microsoft.com:s=arcselector10001:i=1");
-	dmarc=pass (policy=reject) header.from=nvidia.com;
-	spf=pass (imf28.hostedemail.com: domain of balbirs@nvidia.com designates 52.101.201.21 as permitted sender) smtp.mailfrom=balbirs@nvidia.com
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=axJ4u2LqosAJiL3p41HKckEYi06JbWr9SyCepW28cnsimMHOF3CqJ0uCGXEtN5rTpa4mtUsbvD5UnudC/Unr+OlfrmHOFt++jsqgdFxd5jDsp7z+Z9z5KLGnV3du3YU8/ZEg9fU1HgXw9se6qcNW4incLRchBzK2rxR2EPFkpo6kH5PvF6T7+40Q3p5ABmoj94voA8BizSy2Ph44lSNBIcg4zmmXNyadMTNW55x4/okKRugN4S09Z6hGcDuRd4GgSPQrfupFG3X/lBE9TG5N1etiszAiS002XC1yY2kNTFqcRRtxTrbTlVJahasXQwK7j699UKdOga60gw9awInqMw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=aW6l9xmTRS8gUpSjMEhTMmb7aycAWlogQOQIXy9XBAg=;
- b=qm6B0LjAN3XGmqmuHyykNUNQmjCHFycU/wAt0UE0WEkkvAWTmHlAkFou0HFtrepNweYNFIVza4O4ETg0zs9iPBmaRTEl3iFKkx4HJ5hYoKwjS856IPI1EQUF3raIIh9pyotFQa4lmYhasiLv/WQgnLRcskWQx3htGUtBoS03yL2TeaYb0tnMX9MmeFshjvU5cOKJ9sZx2xfrri1yTgD9OzqeMQ3+EHnvgc3ASuDvb64rseEvIlZPRtso52N3tBXAeG24sogmLvSJ50emcWF++P15ltRXuCrpCKhstB6vgyYyFKInorisHonJY1nkF6HsEQHJlsAzE40L8GdrDaF7gw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=aW6l9xmTRS8gUpSjMEhTMmb7aycAWlogQOQIXy9XBAg=;
- b=hIbS7TjKxZV/CariozwfDbr7zgCoWCMgvmkBVTsww55f5CaV7dzDoJmqLihH8R3RJrAv1FHdD99YQDSuRp1WvM4bMKbZ8fIqrdd2H5JkdfxjcvxywvJUFT8C5IbvZ55qB257+9QHJ57EuzRUZ4DXvBDQvHqqttSq3jh02Ydzo2pmhCBfMWygstTDrTIbIGA0S3ORkFeMZUT5UP+l5OYPuc37WPzhSgNlN0f4oXyZFFaMvopgUz3TFQwi6HVqDR9V9qgCUiTjgtxnOFU4BGfvph1Z2xh4LmQ+mb43dotccGRUiys9KOqIfZTCjUyI1TpbLT10adUxBzYSEtHtSAvEOA==
-Received: from CH3PR12MB9730.namprd12.prod.outlook.com (2603:10b6:610:253::9)
- by MN0PR12MB5860.namprd12.prod.outlook.com (2603:10b6:208:37b::6) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Wed, 16 Dec
- 2026 03:09:53 +0000
-Received: from CH3PR12MB9730.namprd12.prod.outlook.com
- ([fe80::843d:c1f0:b2ed:4128]) by CH3PR12MB9730.namprd12.prod.outlook.com
- ([fe80::843d:c1f0:b2ed:4128%3]) with mapi id 15.21.0688.015; Wed, 16 Dec 2026
- 03:09:53 +0000
-Message-ID: <d23840ab-2eae-44fa-bcad-d4a27032c719@nvidia.com>
-Date: Wed, 16 Dec 2026 14:09:41 +1100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH v2 1/3] taskstats: add TGID lifetime task counter,
- version 18
-To: Bradley Morgan <bradley.morgan@linux.dev>,
- Andrew Morton <akpm@linux-foundation.org>
-Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org,
- linux-kselftest@vger.kernel.org, Balbir Singh <bsingharora@gmail.com>,
- Oleg Nesterov <oleg@redhat.com>, Yiyang Chen <cyyzero16@gmail.com>,
- "Dr . Thomas Orgis" <thomas.orgis@uni-hamburg.de>,
- Shuah Khan <shuah@kernel.org>
-References: <20261215112109.2101048-1-bradley.morgan@linux.dev>
- <20261215112109.2101048-2-bradley.morgan@linux.dev>
-Content-Language: en-US
-From: Balbir Singh <balbirs@nvidia.com>
-In-Reply-To: <20261215112109.2101048-2-bradley.morgan@linux.dev>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: MEVP282CA0043.AUSP282.PROD.OUTLOOK.COM
- (2603:10c6:220:206::7) To CH3PR12MB9730.namprd12.prod.outlook.com
- (2603:10b6:610:253::9)
+	bh=egE6NG/zUeyUTofkoPAgMGLn8KjcE+AZ2ZTiY3urXDk=;
+	b=vnd9JtZ/2MYsBTo8DorP0OVQHMQ0ZwC4n+OY4hDOkoOJucyHRuDyOO8MKZx8aSnT/KnwOY
+	YqoKmkb4EioIUxzJXuBA9M67amoYKYGSU56ADOAiOL50KayLLywymi9ZUy2HQaJUCKgrnz
+	CC2Q5FecaKFhI7SjcIyslu1nsPbWLg4=
+ARC-Authentication-Results: i=1;
+	imf13.hostedemail.com;
+	dkim=pass header.d=huawei.com header.s=dkim header.b=Snfrmas+;
+	spf=pass (imf13.hostedemail.com: domain of linmiaohe@huawei.com designates 113.46.200.216 as permitted sender) smtp.mailfrom=linmiaohe@huawei.com;
+	dmarc=pass (policy=quarantine) header.from=huawei.com
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=egE6NG/zUeyUTofkoPAgMGLn8KjcE+AZ2ZTiY3urXDk=;
+	b=Snfrmas+72DI4LIgG39lssWVDxbNtgeZXcUkuqwf0f1NIEU6myU0BA6MqYjZWYyN3OIV2z4Ww
+	c1HXrQOzkeyqv3HsrC43Tnd1lXrAKxuEXF+pmHW20Dq+5rNF3lcVqmvcqoAFBGrZLi4Rzrzc5FR
+	PCcaJQCRHxotNRYkc+6ME4I=
+Received: from mail.maildlp.com (unknown [172.19.162.223])
+	by canpmsgout01.his.huawei.com (SkyGuard) with ESMTPS id 4jq02C6Zgnz1T4Fr;
+	Wed, 16 Dec 2026 11:36:19 +0800 (CST)
+Received: from whupemk100004.china.huawei.com (unknown [7.152.185.74])
+	by mail.maildlp.com (Postfix) with ESMTPS id 654634057D;
+	Wed, 16 Dec 2026 11:37:39 +0800 (CST)
+Received: from [10.173.98.82] (10.173.98.82) by whupemk100004.china.huawei.com
+ (7.152.185.74) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 16 Dec
+ 2026 11:37:36 +0800
+Message-ID: <6d27c7b7-b9b9-4785-88c0-dcc947ef1c94@huawei.com>
+Date: Wed, 16 Dec 2026 11:37:35 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH3PR12MB9730:EE_|MN0PR12MB5860:EE_
-X-MS-Office365-Filtering-Correlation-Id: 987a04c9-e1be-4eef-8312-08df5b220e39
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|7416014|56012099006|11063799006|5023799004|4143699003|6133799003|22082099003|18002099003|261028144727099003|261026140227099003|261022075727099003|261026121527099003|261021121427099003|261021123027099003|261102123227099003|261009223027099003|261022105027099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	7NYWwNxmc1V7/M1V9dnLY+6Zm+cVUSU6Uat59zV0Ewuiq7PeMZSWhKvGMWuEx76rH3kwxkQqjMmCZXHPuD9ENVLWSdReq4FiiXePpBqDqOnlofZVjlcSgJp3tuZ/rp3Mb8JvBLkg9B/mobRzaVKGgApEzJLMhPs6R6YIRFSOO3ot8O418fq+LiDA7v+VQd4H4onlIVzjRG0M92q4OvOQuvojQ7mSyOV2nTm674hatLxbWaXVhjHBp9PAVq7IESwMXD2QeC54r3s3azOVhhTsudXXe368r83ktDNIwObdCzlCFQ6w5ZMYFfbIusSxTlRvVtZwetmISbvwt27w9c5XxJWqkzXeadfhQgBPbhI7P3d+alGVLmjNMy8Jc6/Lv1EO6cdsHByrE32b0qma0I7XwPP2oPK5tUDGwWRIOfJnNMl1pOUohWtz+nMq1PICmq4rB3pjALq1sdjp2aVR6OScSHPynVN9MhC2jREl9SvATYheqTW3Fja677pANdtZtoOpvpdCTwYdU7Ulp0LeDHJ18vpyolF5E0lpkdFRc0lRea2+qOmm3aLiSbE82mej9t1xWABNDQQdJHa4UlPKK+DoAHwygVENMBrTHu86wRiYZMTcBPKunBrmPY0BXpsOgL/Lm1m/lf9Pgvsqq+mhEqk9L9OjIkvxkStIFnVCjwqTcEI=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH3PR12MB9730.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(7416014)(56012099006)(11063799006)(5023799004)(4143699003)(6133799003)(22082099003)(18002099003)(261028144727099003)(261026140227099003)(261022075727099003)(261026121527099003)(261021121427099003)(261021123027099003)(261102123227099003)(261009223027099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?QUxhOXBEL3dXNStTYVAvYWkvVEJPTElNY1RDUXpIQXBQSWg3bkdCSURLSDA2?=
- =?utf-8?B?ZERDeXJ6T1NiS0xMYnlWd3JQak5UaVFtbjFydHgxc1BnUlhEdTA4SzJxQmps?=
- =?utf-8?B?ZTVCOXNQWXcvTno0N0xvTVpuZGhaT1FaNjg5RDZxbUNVOXh6QjFDcHFlTHZC?=
- =?utf-8?B?YjIzSlJiczU5bE81c09QaWpzdUxkK045YmlRTFF3dUYzcVJsQUkraTQxNzBQ?=
- =?utf-8?B?SDRwVzhBb2pILzdENE9jcE53RzhNYkgwK2RGekRJTHRTaEY2aU5XYnVlZDAy?=
- =?utf-8?B?NlpPN2lycDlGTytVZ2kzZGswNWNFSFk2UHdvY0MwYVgxNzN4bkpuOVhCUThY?=
- =?utf-8?B?Q3RUSnpMNWRkenFpY2xDZEdOemd2bW96K203RkxlcEk0bUlYQVdYb3lRZDFv?=
- =?utf-8?B?UEdGMk0zUzkyRHU3YlkxKzVpQ1VsdG9HYmw1TWx3RXpjTlI2SkJUemJOZ0FE?=
- =?utf-8?B?dGo5eS9lQ04rdUswMVYvTHl2M3M4OEFFTytqMEFIdHEzWWtKclVydGUxamYz?=
- =?utf-8?B?SVV2dUJlR3pkemk4R0xSK3UwY3Z4a0FrdXdNZHluZi9jWkwwTndWVCtGRXZZ?=
- =?utf-8?B?TXozOC9DWnZTVEtKY1NtTUlkVG5BS1M2RkxFb3FXRVU0SjFKVFoxRVV2bVJh?=
- =?utf-8?B?Z0Y4M3Jpd2xIOWRkc0JQRmk1YmMvMGZGck1yeGVLWkhBMWZLOWlYdzg1RUgr?=
- =?utf-8?B?emVjejRWVmIyY1ZIZ3NUeG5ya1BZcHM0ejhKZDVHaVJWaEZlYlZ6QVVaUzVK?=
- =?utf-8?B?ZFlmalNndCsranExTEdJbG1JUUJSVHRNZlg4UzVqU0VaWnZIUXhoUjBodk5s?=
- =?utf-8?B?WkNOcEhWaUoyY3dPS0Q1RjNLZ3FydlRCb0ZvK1BXUXRHazY0QUlUaXBGdlRw?=
- =?utf-8?B?MXhma2IvTDI4NkswSXgrQ1JkN0U3OW4zSFhCUStncEdWemZtRVU4WlZpM0ky?=
- =?utf-8?B?bTBZTnl3QVZFQ1RyTGJ5UExRZlhSVUt2S2ZaVW0wTTZWR09JcVkwNnJnVXBa?=
- =?utf-8?B?bjhIZkttSlExTWdpOTNZZ2x6K0xwNytpL3k0U3hXdHU0cjVmR0hCcTRKWnJm?=
- =?utf-8?B?Nk9LY2MxTU1Hc0E0Z2VkV2FEQUtzSTBBQzZldFZMelAwL0dBenQxUDY1ZFYv?=
- =?utf-8?B?ZlBaVWtrUFQ5Y09SWHQ2Z01GRnkrTktBalBrRjF3RmZYRVBHV0RQZ2RjN21V?=
- =?utf-8?B?Rko1aXRkRUFJbWd5WS8vMGpJSWQwMkcyWDFKYTlyWUZsS2ZrNjM2UlNkbWR5?=
- =?utf-8?B?M20vN1ZLVHhjQ05zNWN0dXp0MzR4NDQxTnVvOUtmWTQ4SWpiUU9tWDd5ZzNx?=
- =?utf-8?B?Qy9EMGlSZk8wb0dKOU9iZU1PVXdIdm91R25uRUNkdlZnUk1nbHBMME9CWEUx?=
- =?utf-8?B?WlVseVF1OEt0NGl2UzQzNDVlWnR6WVIvZ0VtU0JERkprR3dVeHdFVmZHWTc1?=
- =?utf-8?B?U3NFOGhJZVlwSzRIVkdFMEJxMzNPQy9HR3RleWluVTNNTkl2VE96L3FIZ2d1?=
- =?utf-8?B?VG44anROQW1xTldJRkRwa0lhTTg4RDBTQjBIbC9UaHUwUXBmbzBoRitNR2tS?=
- =?utf-8?B?SzRJb2Z1Y29KZVRJL3NhV3dNMEpBMEpmdGJnZDJWQklESkNmSmU4SlZXdGVH?=
- =?utf-8?B?OERZVmp4T0xaTlR4UVZabUlTV2l0OW00dzQ5MEtJV2Z3bDZZR2MxbGY5cWpv?=
- =?utf-8?B?U001ajJJckI0MXpxM2t0SC9kM3JOMzR1MkpqanJqREFnWUhPNW5rTUlhVjF5?=
- =?utf-8?B?NzZCL25STjI1RjFqeXJlYll6ejBSaGZNUmxwMWFoR2FJU2plcGtEK2JHNDV3?=
- =?utf-8?B?cE1JVjZrQUpBNzA4RjZjSXJ4eVRUMyt5L2tZKy8xV25qWXdKS1ExQ1JYVDVi?=
- =?utf-8?B?cHRkMHlJb1R4U1BPQ3pLZUVQOVQ5ME9rSjlReGxHaG01TWJ0dFlpSktPWnFO?=
- =?utf-8?B?eU5kcG1keWR3N2txNi8wdmtQdmxpTjdJaEV6bi9KUUtXR28vNzg5bm0rZllS?=
- =?utf-8?B?VGtBSC96M2pYZEhpTXNUMC9ycEw0V3FLa0plOE8zT0xGL2JTOENJSmxQb284?=
- =?utf-8?B?Z0hnaHhmUlkvMVhEeC9mQlR4ZXNhK01RUWV6emV4ZUNDeE9nQ0ZSSUEwcGl4?=
- =?utf-8?B?bmV5VWlWREN1c3VsN2tuV2w5bVhEWHNNNEFjTFQ2YWZNdDR1UEhJOTB2R0RS?=
- =?utf-8?B?NnNYTXB2dDRRclFFMjhjNmYrR3BIQ2NIUG1sS2xCc2o1VktFK0c5c2oza0lV?=
- =?utf-8?B?TDNFQ0U1ZDI2SE5Sb3dVcDc0Z0p3YlBGcmV4V0dyQVVDSUhubGlGeGx6QVJl?=
- =?utf-8?B?dHA1ZGhabzFQY2RFRGd3Vmw5eHhvalF0d0w1eCtrTHg5cVJHZlF5QT09?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 987a04c9-e1be-4eef-8312-08df5b220e39
-X-MS-Exchange-CrossTenant-AuthSource: CH3PR12MB9730.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 03:09:53.6712
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 1YL38MpYKAil4yL40PPxSHKuaxnNSLJxBe6phcCCA9gYcDtcQ+XaKBjKto25EQSiAUtSECmWBQhOKB4ciKuCUg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN0PR12MB5860
-X-Stat-Signature: o5jh8kgqyzb75f7jq7aam3jf4zmae7n7
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v1 1/2] mm/page_alloc: reject whole folio if it contains
+ HWPoison page
+To: Jiaqi Yan <jiaqiyan@google.com>
+CC: Andrew Morton <akpm@linux-foundation.org>, Naoya Horiguchi
+	<nao.horiguchi@gmail.com>, Muchun Song <muchun.song@linux.dev>, Oscar
+ Salvador <osalvador@suse.de>, Vlastimil Babka <vbabka@kernel.org>, Johannes
+ Weiner <hannes@cmpxchg.org>, Suren Baghdasaryan <surenb@google.com>, Michal
+ Hocko <mhocko@suse.com>, Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan
+	<ziy@nvidia.com>, Matthew Wilcox <willy@infradead.org>, Lorenzo Stoakes
+	<ljs@kernel.org>, "Liam R . Howlett" <liam@infradead.org>, Mike Rapoport
+	<rppt@kernel.org>, Shuah Khan <shuah@kernel.org>, Harry Yoo
+	<harry@kernel.org>, Tony Luck <tony.luck@intel.com>, David Rientjes
+	<rientjes@google.com>, Jane Chu <jane.chu@oracle.com>, William Roche
+	<william.roche@oracle.com>, Kefeng Wang <wangkefeng.wang@huawei.com>, James
+ Houghton <jthoughton@google.com>, <duenwen@google.com>,
+	<boudewijn@delta-utec.com>, <linux-mm@kvack.org>,
+	<linux-kernel@vger.kernel.org>, <linux-kselftest@vger.kernel.org>, David
+ Hildenbrand <david@kernel.org>
+References: <20261212000759.1879770-1-jiaqiyan@google.com>
+ <20261212000759.1879770-2-jiaqiyan@google.com>
+Content-Language: en-US
+From: Miaohe Lin <linmiaohe@huawei.com>
+In-Reply-To: <20261212000759.1879770-2-jiaqiyan@google.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
+ whupemk100004.china.huawei.com (7.152.185.74)
+X-Stat-Signature: i1afs91y38wqnubnmhb99bkode8f578o
+X-Rspam-User:
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
 	version=4.0.1
-X-Rspam-User:
-X-Rspamd-Queue-Id: E8639C000B
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1797390599-676523
-X-HE-Meta: U2FsdGVkX1/sikJT4X3eysyvGGMCzBNhArxa5tSOVvK8ky4FA2cXi3VdPSA/KbJMW6i7JQsQ1qlRwpT9fdNrwQzb0l5IQ7LOy0WBPrI1ohBoeBux0sF7rnS7TrU0jztE3zxZYurjCjTlixV6n5hiGlgXeUbVlwa3vrCOxxslUhvqFsZhxOeoePxJq595Fuq2R4wzXPQI+QkkyxEupqqtHYYtHNNJDwn8rl8OmviOKzdsVT+ZUncFfBquYv1+BaLJfnFN0CpatjWemvZB5r2rpRLm1we0cQ/6Hs+urdIpxJSuCCORcCXaN81ad8BxQtjFs1sEwPuTT8KPA+F7bafgwrgTUO38aHCt9a2cS5V8nKEX8A4KD2E+mvvlY9r9H24VG9oLm7pMwmz2+6ecp/bg8+P7yeC8Gn3V4nnS3gEkQVSR6xTxoLdJc2wziWm8UymGlVVY1+qPfiQzzU0m/3DLeNpocc6m7t9fNQZInNc3+ZrhUxOTHYl4kX5snVi0uxCiKbOoaqrCn2D+QLElg6T1YCW3aEOXkffbQdc7Pr09aTsS1uIRiBe9T6YIvIQVKYsI+WfpG+Pn/mQacXtL9tMvV18S1zn+XQM2rJFg48bLoqlenIDFZwRKgygeKiOojrmXITYypJS+ILMt9V8Q8JThZxL6wjj7eE0CcUlxODbonpjX+xCG2gqEqQWZC04E0p5VAldhKtWK+jIAE69fPYQSAZTKoiSAl9Bl/WoRYJkM1bxuosOyT61mHSJ7cQjPy0q51AT83nn2ofT7TZGzn78KX3SchCGjhKopH5b93SFDdy9b9ffz6OI/I2SMKWrft2HQ7oUT5SrC49kkJdcoDbyIaa/OjSlQ2r0usJtrKAJ7lsdhFXWtdn8tcSWtTwksvg9vs1aWMF5nyIGc1L5Lbh/2ZIvllUklp02ajotDvHoBCVg0BD/VJGMbenYtYvej5dr6pv2G8z48gAKEUB599a/
- bjQSJYn0
- I7en3nbAeR3rM7EMUzaCEJO+fLmQtaDfofEgc2zcv8S1KcwT7dVDcQfREnkPksLwt3RC9nWwbcoV23rW+N0Kt90r8K5xjAXnnGSWh2qfT7M/J4+gHhXjXIPm9fHrFYZDfSRYo1okM2DadfGcR/p6hmd4PiCqJ2Ql/rB3M6ltfyf1itXaLlEd61+dxBuUuJTpfrhY2v61E1LHfIOJ+m4QDODfowKxd3HEBAGRJCcxLhYjmjnLWmOp07UclmqJWRofkDa+WRdEmQG0GqcJwM7mqgEGrHnyAjCGBQX3lR/Wt8Yddu8a5fzYbSTGuJncFp9MDQ/UH7luEzVt9MG/R5CgouyjqJLF/Cz2Ss89NWE9X6mO6YxsHl9wBU9JZD2Q9dTrPGM8BxzM/MY1FtOyu1V9Maj9IrLAmGWl1h7K5P0Z54xx9qauze9oitqLCDaqXDcsLS9w6meZCNeOppINPXuoPFH20HK4z5xOHZo3TnTfqfQ2Oh6pqBpKtQt3i/0T4V3UvDwCx7/lVVhIRIr8Xs1W3/0GPJKuaazhf4NTGhm97Z7ZVu7/XU7Dm/tbhpbKDJ41Rdfa300SEYjdi5xGCa6OBHuGTiDgvgxL0GcGOMkWc9b2XPls7I32q8QDXNcq74yYV7Tb+itljBW0O9plXzgRnklIcMiydM0v9JBBqNxkhhQ41MDbOZhJDBaqviVDnaNU32vmkeNVYGDOWuc9QtQSWIZd6TD6dKKTKjpED
+X-Rspamd-Queue-Id: 25C9F20004
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1797392270-983475
+X-HE-Meta: U2FsdGVkX184czG87Tr4wulxOIkvYzzS5JllIaTXJtug0z3Swo8a2cni6BRtIz/NlPQNLJGrlMZ1Dh22GkpCGXDUQyGhsCCn8N8v6yk4pux2Pj81qbsDfQf3D9xD8mNwfCmwchbQuBAUOSHx7TnhihypcTw9OuepNEWOCtz1rhEoEw7uHDJcS/bu747i1Yv7mx/xqDYDXYnEGuGfSJlOVBQjPVRJwfYV2yDF22baJGV6nNfD6m05bhsvmiPPJ7ysAzzBPK6injr5Ylya8G8KgnLBSAw+hUS3JYjjXrbP697JZEU6+BYA3fGMK+/UMaXuQL4/s5/WfdQhsc7CLEnz60AWOeTArUYOouw2hZhhnBLIGW3WuhCHcr7nGLv3AGpnG7IftF83rSHTW2f1GAu7M0Ml+fR7aVzhA23uFqsQmR0UvcssNlBZj3+P/oPWOTXrCHn1IO9RYR9lGGYsxTDTD+gQvO9kXOO6+FQmHdPS3Vyq+XJtcAw5lhBtj4GnY5cA+vD65MNHqC0Or5w0IsYiUk1UbYmWMH6AgdMBoKHK6AXMRSqTKjPKk7i3cvdqqznUkglpN+2y6NfE3KhHbZgBn4Slhjm3fRaG32kaZpAy4aShe0OEN49VFkpneCg+GbDRJ44YQLqyK1Lt66K2T3hBj1NXKB8/HfeyJAjNekn4jynPdQAemNWeV0M9XxlIWxqABqu8t4eX01DaQ7VKkG1BslQRijNHAuSFQOlXCRbkD7JoV4kRfoRUW2iOfPfAtsfUXGaZ5PK0FGV6NDuoS7ai26jPM0fsa3S4DUin/iRG5BIbXWo42wbAws2AhvPizaQwesWmqDIoZVPwk0r3U5iUlVJVdIzYrrMmlfIceG7qy0BUnu1hTT2fY5M6fLl+p4mAqorh/FmBNHGWLLjW34V3XAiupHJ5gx5Gk/R3l9kIGpHrjrJ2If4xuaVhPpoR04NxpbABFvQQAR79vVePcvB
+ 9LKXU2Kk
+ Wm2izORQJ+OXMhNAgOmH6bkSV6N6/ScLuSndCXugcia5wB5VYr8IpCXh75r7FzvgIE8cccv+RMSVx3ui90arru9n+cIUUhE2h/5SZx9FgMEe8QLgfsiQNCh2EpCltXS3WbbDjJ3vFO7p3GhtEJsSgbkB+uocsXqmytF58sDp57X3/Za5A7FfemtqBIwrKjMNGPRqLSTr5++GwHLgxp/F2cRJVkae6hD1V+MVNDtA1TPqmA3LPjMGdHwxUluf2A+VEgruL3Gu012Rqe3KkTY3m4+i2wTHiQ5+lFyXAZ32k/K0Ds3gnNAOATNI38/DXQitDm6okva/IH4Jn+F3GdMUdNY9btHHtuO2HwCsmsd3qxl3TbfDmHaQ/jBW0+kmXnYYuRiHs9iuVecSSAnUu1sBUusYhR3SwEWz1aen3M8qU3yMlZqNEwVxOhpDW3xVrj+3r1yq6YRndArkIK5Bn6SolayNjcq1BBUrDiZLOOs3bclVj1PkRENelsmvccL1N/IEXwwkI5sP85pc62GAhupYW6y43f80nkm/EnWHKQsNPhfIVSnHcnmgvixlwErUBgrSxLPdgtSmG7YVm5XlIbexBi+dFo9x/sLHlvm9W4roGXskvgYPz0j7EDvD5c850uf24AQxrRZ7gFL6iSO3tV8iLkGvxDescwigkNT6L1S2YuFle52DE/n54haA0bsrej3Y29LF0
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -180,90 +116,172 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/15/26 10:21 PM, Bradley Morgan wrote:
-> Thomas asked for a counter for total tasks over the group
-> lifetime, so he can get tasks per process from a TGID exit dataset
-> alone instead of counting every thread himself. There is no such
-> field right now. TASKSTATS_VERSION is 17 and the TGID record has
-> nothing that says how many threads a group ever had, e.g, some
-> counter you could read on exit and be done with it.
+On 12/12/2026 8:07 AM, Jiaqi Yan wrote:
+> At the end of dissolve_free_hugetlb_folio(), a free HugeTLB folio
+> becomes non-HugeTLB, and it is released to buddy allocator as a
+> high-order folio, e.g. a folio that contains 262144 pages if the
+> folio was a 1G HugeTLB hugepage.
 > 
-> Add __u64 ac_tgid_tasks at the end of struct taskstats and bump
-> TASKSTATS_VERSION to 18. It goes at the end, per the rules in the
-> header comment, so old user space keeps working. The tools copy
-> of the header is identical to the kernel one, so it gets the same
-> change.
+> This is problematic if the HugeTLB hugepage contained HWPoison
+> pages. __free_pages_prepare() only keeps an order-0 HWPoison page
+> out of buddy allocator; for a high-order folio, the raw HWPoison
+> page can be given out with its buddy pages and be reused by either
+> kernel or userspace.
 > 
-> This patch adds the field only. Nothing fills it in yet, that is
-> the next patch.
+> Memory failure recovery (MFR) in kernel does attempt to take raw
+> HWPoison page off buddy allocator after dissolve_free_hugetlb_folio().
+> However, there is always a time window between
+> dissolve_free_hugetlb_folio() freeing a HWPoison high-order folio to
+> buddy allocator and MFR taking the raw HWPoison page off buddy
+> allocator. Worse, a free HWPoison HugeTLB folio can also be dissolved
+> outside of MFR, e.g. when shrinking the HugeTLB pool, and then nobody
+> takes its HWPoison pages off buddy allocator.
 > 
-> Link: https://lkml.indiana.edu/2603.3/10973.html
-> Signed-off-by: Bradley Morgan <bradley.morgan@linux.dev>
+> Another similar situation is when a transparent huge page (THP) runs
+> into memory failure but splitting it failed. Such THP is eventually
+> released to buddy allocator when its owning userspace processes are
+> gone, with some of its pages being HWPoison.
+> 
+> One obvious way to avoid these problems is to always check
+> PageHWPoison() when allocating pages, which check_new_pages() only
+> does if page sanity checks are enabled. However, it is against the
+> past efforts to reduce sanity check overhead [1,2,3].
+> 
+> Instead, keep HWPoison pages out of buddy allocator when freeing a
+> high-order folio. __free_pages_prepare() already walks through all
+> tail pages of a high-order folio to check and clear their flags, so
+> checking PageHWPoison() pages in that loop is cheap, as pointed out
+> by David Hildenbrand [4]. Unlike PG_has_hwpoisoned, which is only
+> maintained for THP, this catches HWPoison pages in any high-order
+> folio, including dissolved HugeTLB folios.
+> 
+> If any page is HWPoison, then after all checks pass and the folio's
+> metadata (page owner, page table check, alloc tag) is reset,
+> __free_pages_prepare() returns false, so the whole folio is kept out
+> of buddy allocator, like what it does to an order-0 HWPoison page.
+> Sanitizing (e.g. page poisoning and init_on_free) is skipped too, so
+> nothing writes to the HWPoison pages.
+> 
+> Leaking the whole folio is intended. For a 1G HugeTLB hugepage, one
+> memory error now costs 1G of memory instead of a 4K page. HugeTLB
+> already leaks a hugepage on purpose when its raw error pages are not
+> known reliably (raw_hwp_unreliable). Handing out a page with an
+> uncorrectable memory error may crash the kernel or corrupt user data,
+> so reliability is preferred over memory efficiency here. To reduce
+> the cost of leaking the whole folio, future work can free its healthy
+> pages to buddy allocator and isolate only the HWPoison pages, like
+> what [5] proposed.
+> 
+> As a result, memory_failure() can no longer take the raw HWPoison
+> page off buddy allocator after dissolving a HugeTLB folio, as it is
+> not in buddy allocator. For a free HugeTLB folio, or an anonymous one
+> that becomes free after being unmapped, try_memory_failure_hugetlb()
+> and me_huge_page() call __page_handle_poison(), which dissolves the
+> folio and then calls take_page_off_buddy(). take_page_off_buddy()
+> would always fail, and memory_failure() would report MF_FAILED. So
+> these two callers now only call dissolve_free_hugetlb_folio(): once
+> the folio is dissolved, its HWPoison page can't be reused, and
+> MF_RECOVERED is reported. The raw HWPoison page no longer holds a
+> refcount, and unpoison_memory() only clears its PG_hwpoison, while
+> the folio stays leaked. Soft offline keeps using
+> __page_handle_poison(), because it marks a page HWPoison only after
+> dissolving the folio and taking the page off buddy allocator.
+> 
+> This commit message text was reworded with an AI assistant, then
+> reviewed and edited by me. The code changes are my own, but they
+> are reviewed by the AI assistant.
+> 
+> [1] https://lore.kernel.org/linux-mm/1460711275-1130-15-git-send-email-mgorman@techsingularity.net
+> [2] https://lore.kernel.org/linux-mm/1460711275-1130-16-git-send-email-mgorman@techsingularity.net
+> [3] https://lore.kernel.org/all/20230216095131.17336-1-vbabka@suse.cz
+> [4] https://lore.kernel.org/linux-mm/8e48c288-2183-4d58-b69d-5f78344b5da5@kernel.org
+> [5] https://lore.kernel.org/linux-mm/20261110053331.2708996-3-jiaqiyan@google.com
+> 
+> Suggested-by: David Hildenbrand <david@kernel.org>
+> Assisted-by: Antigravity:claude-opus-5-5
+> Signed-off-by: Jiaqi Yan <jiaqiyan@google.com>
+
+Thanks for your patch. Two questions below.
+
 > ---
->  include/uapi/linux/taskstats.h       | 5 ++++-
->  tools/include/uapi/linux/taskstats.h | 5 ++++-
->  2 files changed, 8 insertions(+), 2 deletions(-)
+>  mm/memory-failure.c | 20 ++++++--------------
+>  mm/page_alloc.c     | 10 ++++++++++
+>  2 files changed, 16 insertions(+), 14 deletions(-)
 > 
-> diff --git a/include/uapi/linux/taskstats.h b/include/uapi/linux/taskstats.h
-> index 3ae25f3ce..97c343598 100644
-> --- a/include/uapi/linux/taskstats.h
-> +++ b/include/uapi/linux/taskstats.h
-> @@ -35,7 +35,7 @@
->   */
->  
->  
-> -#define TASKSTATS_VERSION	17
-> +#define TASKSTATS_VERSION	18
->  #define TS_COMM_LEN		32	/* should be >= TASK_COMM_LEN
->  					 * in linux/sched.h */
->  
-> @@ -241,6 +241,9 @@ struct taskstats {
->  	struct __kernel_timespec compact_delay_max_ts;
->  	struct __kernel_timespec wpcopy_delay_max_ts;
->  	struct __kernel_timespec irq_delay_max_ts;
-> +
-> +	/* v18: total tasks over the group lifetime */
-> +	__u64	ac_tgid_tasks;	/* total tasks ever in the thread group */
->  };
->  
->  
-> diff --git a/tools/include/uapi/linux/taskstats.h b/tools/include/uapi/linux/taskstats.h
-> index 3ae25f3ce..97c343598 100644
-> --- a/tools/include/uapi/linux/taskstats.h
-> +++ b/tools/include/uapi/linux/taskstats.h
-> @@ -35,7 +35,7 @@
->   */
->  
->  
-> -#define TASKSTATS_VERSION	17
-> +#define TASKSTATS_VERSION	18
->  #define TS_COMM_LEN		32	/* should be >= TASK_COMM_LEN
->  					 * in linux/sched.h */
->  
-> @@ -241,6 +241,9 @@ struct taskstats {
->  	struct __kernel_timespec compact_delay_max_ts;
->  	struct __kernel_timespec wpcopy_delay_max_ts;
->  	struct __kernel_timespec irq_delay_max_ts;
-> +
-> +	/* v18: total tasks over the group lifetime */
-> +	__u64	ac_tgid_tasks;	/* total tasks ever in the thread group */
->  };
->  
->  
-One note on "old user space keeps working": the struct does grow by 8
-bytes, so an exit notification carrying both the PID and TGID records
-grows by 16. Please mention the size change in the changelog so that anyone with
-a fixed-size receive buffer knows to check. Also, have we tested that old user
-space, I assume it's with the sample with MAX_MSG_SIZE set to 2048?
+> diff --git a/mm/memory-failure.c b/mm/memory-failure.c
+> index b215312f261b..8ab5204a7c4b 100644
+> --- a/mm/memory-failure.c
+> +++ b/mm/memory-failure.c
+> @@ -1200,16 +1200,12 @@ static int me_huge_page(struct page_state *ps, struct page *p)
+>  		folio_unlock(folio);
+>  		/*
+>  		 * migration entry prevents later access on error hugepage,
+> -		 * so we can free and dissolve it into buddy to save healthy
+> -		 * subpages.
+> +		 * so we can free and dissolve it. The free path keeps the
+> +		 * whole folio out of the buddy allocator.
+>  		 */
+>  		folio_put(folio);
+> -		if (__page_handle_poison(p) > 0) {
+> -			page_ref_inc(p);
+> -			res = MF_RECOVERED;
+> -		} else {
+> -			res = MF_FAILED;
+> -		}
+> +		res = dissolve_free_hugetlb_folio(page_folio(p)) == 0 ?
+> +			MF_RECOVERED : MF_FAILED;
 
-> +
-> +    /* v18: total tasks over the group lifetime */
-> +    __u64    ac_tgid_tasks;    /* total tasks ever in the thread group */
+Can we increase folio refcnt here so unpoison_memory can return back the leaked folio?
+But this may not be necessary, subsequent work will change this state.
 
-Nit: the two comments say the same thing, one of them is enough.
+>  	}
+>  
+>  	if (has_extra_refcount(ps, p, extra_pins))
+> @@ -2150,12 +2146,8 @@ static int try_memory_failure_hugetlb(unsigned long pfn, int flags)
+>  	 */
+>  	if (res == MF_HUGETLB_FREED) {
+>  		folio_unlock(folio);
+> -		if (__page_handle_poison(p) > 0) {
+> -			page_ref_inc(p);
+> -			res = MF_RECOVERED;
+> -		} else {
+> -			res = MF_FAILED;
+> -		}
+> +		res = dissolve_free_hugetlb_folio(page_folio(p)) == 0 ?
+> +			MF_RECOVERED : MF_FAILED;
+>  		return action_result(pfn, MF_MSG_FREE_HUGE, res);
+>  	}
+>  
+> diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+> index 15ff5c1feef4..031163c1da41 100644
+> --- a/mm/page_alloc.c
+> +++ b/mm/page_alloc.c
+> @@ -1320,6 +1320,7 @@ static __always_inline bool __free_pages_prepare(struct page *page,
+>  	bool init = want_init_on_free();
+>  	bool compound = PageCompound(page);
+>  	struct folio *folio = page_folio(page);
+> +	bool has_hwpoisoned = false;
+>  
+>  	if (fpi_flags & FPI_PREPARED)
+>  		return true;
+> @@ -1376,6 +1377,7 @@ static __always_inline bool __free_pages_prepare(struct page *page,
+>  			folio->_nr_pages = 0;
+>  #endif
+>  		}
+> +		has_hwpoisoned |= PageHWPoison(page);
+>  		for (i = 1; i < (1 << order); i++) {
+>  			struct page *tail_page = page + i;
+>  
+> @@ -1394,6 +1396,7 @@ static __always_inline bool __free_pages_prepare(struct page *page,
+>  				}
+>  			}
+>  			tail_page->flags.f &= ~PAGE_FLAGS_CHECK_AT_PREP;
+> +			has_hwpoisoned |= PageHWPoison(tail_page);
 
-Also, what is the use case for total tasks ever?
+HWPoison flag can still be set after the PageHWPoison check here. It is a pity that this could
+still happen, although the probability is extremely low.
 
-Acked-by: Balbir Singh <balbirs@nvidia.com>
+Thanks.
+.
 
 
