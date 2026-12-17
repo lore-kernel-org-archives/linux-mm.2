@@ -1,70 +1,70 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7CF29606A31D
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 20:07:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B977C606A323
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 20:07:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lxNyY1n+
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JietXSmN
 Received: by kanga.kvack.org (Postfix)
-	id A99416B05CF; Thu, 17 Dec 2026 15:07:42 -0500 (EST)
+	id 801F76B05D1; Thu, 17 Dec 2026 15:07:46 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id A70DE6B05D0; Thu, 17 Dec 2026 15:07:42 -0500 (EST)
+	id 7D8A16B05D2; Thu, 17 Dec 2026 15:07:46 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 8EB326B05D1; Thu, 17 Dec 2026 15:07:42 -0500 (EST)
+	id 6C88F6B05D3; Thu, 17 Dec 2026 15:07:46 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id ECCC66B05CF
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 15:07:41 -0500 (EST)
-Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 65B608048E
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 20:07:41 +0000 (UTC)
-X-FDA: 85554560322.14.9170F8F
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 409996B05D1
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 15:07:46 -0500 (EST)
+Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id B71541A0462
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 20:07:45 +0000 (UTC)
+X-FDA: 85554560490.16.CFFFDAB
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf28.hostedemail.com (Postfix) with ESMTP id 95025C001A
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 20:07:39 +0000 (UTC)
-Authentication-Results: imf28.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lxNyY1n+;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf28.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	by imf27.hostedemail.com (Postfix) with ESMTP id 1974B40007
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 20:07:43 +0000 (UTC)
+Authentication-Results: imf27.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=JietXSmN;
+	spf=pass (imf27.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797538059;
-	b=y+b01Zkmwgz/1MrBnABjwqJitl2W7OkzL4IQn1kmJy2zMbeyFWBwROIklsPObunoJ3x09Z
-	ZJH5D4HoDju4x64kOQwqexMZ4ewII0K/zFYCYnyVFOIYNzV96axUAbYu9oFDgOhfFCr7fm
-	N/lmhdsWrhsj/I9J7z4wtkADq/4sTr8=
+	t=1797538064;
+	b=nmTZGtYnCx8V4E3fLvZzTRoaSExV4ywAhWbf0O8VhykHhS5kSzz8SBAz0hqVMpFh+8no20
+	ycU1kpsk6BqVB3pqGy5bwAeUhqhNxkgS8WwH3FuiXeqva6JHRBF9AoMiqH4WyrsLv0SbGS
+	aVUC3dCoHX061GAWTfZCuS6ueiLp8hs=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797538059;
+	s=arc-20220608; t=1797538064;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Y4TxnBFLY3Xz2ZM5sg4VNsQyYa8aowJ1Cunx65hEhTA=;
-	b=JOqf7NPO7wqhsJbSC+zXO28SIoG1p+eSoMwkBiyqu45ik86Fu9uIYgoEvHSNP4brnPbHYc
-	/GBCxIFa19gzoCon2Drn8B526Vksj7DN3NH9qbcuCPCd1sWQYLjMC6CDQ4/k3UP6ROmP69
-	1AurcppNas4J3zQvUpQJmfAXdQ+Zdjg=
+	bh=x5L9da9SIMI/6/8iEnBX0nKy8hnHMvoZnHr6etu7zsY=;
+	b=vOE5gxu8Um42dpjfRbyWLAFQ1bZYV+A6FxWlkSdDWxFXHCzyF0mssslNCgYFjSBo+UKYmZ
+	81CTOr14xNd7MIBMWfapq+Q0kzAKlDDwG3uB1I6nkwAJPMdlNUDeZBys0Y4q6FcAclvEJ+
+	ok7Wn9mmb1CxglSReikUqVH0KJZQsKA=
 ARC-Authentication-Results: i=1;
-	imf28.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=lxNyY1n+;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf28.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	imf27.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=JietXSmN;
+	spf=pass (imf27.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 2B5846247D;
-	Thu, 17 Dec 2026 20:07:39 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6083B1F000D9;
-	Thu, 17 Dec 2026 20:07:35 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id AC3F761CD4;
+	Thu, 17 Dec 2026 20:07:43 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0C631F000E7;
+	Thu, 17 Dec 2026 20:07:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797538058;
-	bh=Y4TxnBFLY3Xz2ZM5sg4VNsQyYa8aowJ1Cunx65hEhTA=;
+	s=k20260515; t=1797538063;
+	bh=x5L9da9SIMI/6/8iEnBX0nKy8hnHMvoZnHr6etu7zsY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=lxNyY1n+TY86aFp+88yQg85ik9leu+mK7gzdmEqXisR9xrvVppO/76fbpTnOPblyn
-	 4QdLGo9nnMQ/6+bRMsLgU0oknJgDy20HKvBWXd8B/gBa/eHERjonLx1QvtiqLP0JSy
-	 D8XV6pQQdLY5U6A+niyFJJTL8IuU0LEoOW3I/GVBwWO+mFuXjgafxiUdAtSfybamj/
-	 gCNgb92vwMn0kOnsZ8Nbt7xHNkQkJbHiako1cx/RLge7dURZnYmauQV3Ofj8hMjoks
-	 t0cJyyydFpzGEeV9PdZJ7LE+bL4FnaQnyUm5Ily2PwohyLhqimLL54gJTZFBiChLJS
-	 7A9EgDMxHHRvw==
-Message-ID: <sashiko-outbox-276125@kernel.org>
+	b=JietXSmNKiHyygr9AJUdU5pX8Q0ollrf0B6XVP8+xVwhMKwesQtnoV8CzcEHo1oiC
+	 BMbQPVnPSfx2nniN7xDdHW06A6Lz0FQxUfCT82bJW7FETQkE4ZZkwBmXRqB8AQt5PO
+	 nooMAKXFxbvTiIaHeRezsRRKmZ6K7hVgLtdhXaXUyCXJ1x+qcq6HZDMoAYSBIaMbTe
+	 rWX8FWCqyugl7RQ4EMJKkueyLdzRo/1cm9J5ldOcX95AgvG2vuSc8SZVPym+Qt4rGm
+	 zEDjHbcuscK6x2tu7P59phOwwM+sd0xI2V1oYVq5jB7igX8X6UvWohYP3IjfLu+FvA
+	 4kY8t+gNpANNg==
+Message-ID: <sashiko-outbox-276132@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH for 7.6 13/26] mm: add PG_folio for rmappable folios
- except hugetlb
+Subject: Re: [PATCH for 7.6 20/26] mips/mm: use folio_maybe_mapped() in
+ aliasing D-cache helpers
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Zi Yan" <ziy@nvidia.com>, "Andrew Morton" <akpm@linux-foundation.org>
 Cc: "David Hildenbrand" <david@kernel.org>, "Lorenzo Stoakes" <ljs@kernel.org>, "Liam
@@ -82,27 +82,28 @@ Cc: "David Hildenbrand" <david@kernel.org>, "Lorenzo Stoakes" <ljs@kernel.org>, 
  Brost" <matthew.brost@intel.com>, "Nico Pache" <nico.pache@linux.dev>, "Pedro
  Falcato" <pfalcato@suse.de>, "Rakie Kim" <rakie.kim@sk.com>, "Rik van Riel" <riel@surriel.com>, "Ryan
  Roberts" <ryan.roberts@arm.com>, "Usama Arif" <usama.arif@linux.dev>, "Ying
- Huang" <ying.huang@linux.alibaba.com>, linux-mm@kvack.org, kexec@lists.infradead.org, dri-devel@lists.freedesktop.org, kvm@vger.kernel.org, amd-gfx@lists.freedesktop.org, linux-cxl@vger.kernel.org, nvdimm@lists.linux.dev, dsterba@suse.cz
-In-Reply-To: <20261216-add_pg_folio-v1-13-ee31b3b253a3@nvidia.com>
+ Huang" <ying.huang@linux.alibaba.com>, linux-mm@kvack.org, kexec@lists.infradead.org, dri-devel@lists.freedesktop.org, kvm@vger.kernel.org, amd-gfx@lists.freedesktop.org, linux-cxl@vger.kernel.org, nvdimm@lists.linux.dev, "Thomas
+ Bogendoerfer" <tsbogend@alpha.franken.de>, dsterba@suse.cz
+In-Reply-To: <20261216-add_pg_folio-v1-20-ee31b3b253a3@nvidia.com>
 References: <20261216-add_pg_folio-v1-0-ee31b3b253a3@nvidia.com>
- <20261216-add_pg_folio-v1-13-ee31b3b253a3@nvidia.com>
+ <20261216-add_pg_folio-v1-20-ee31b3b253a3@nvidia.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 20:07:35 +0000
-X-Rspamd-Server: rspam02
+Date: Thu, 17 Dec 2026 20:07:41 +0000
+X-Stat-Signature: hna6xqkrtmxdtx7crge3iuui4tb3byb6
 X-Rspam-User:
+X-Rspamd-Queue-Id: 1974B40007
+X-Rspamd-Server: rspam09
 X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
 	autolearn=unavailable autolearn_force=no version=4.0.1
-X-Stat-Signature: chkn76kgebe7s3kppmgfngoe731jcxjg
-X-Rspamd-Queue-Id: 95025C001A
-X-HE-Tag: 1797538059-187188
-X-HE-Meta: U2FsdGVkX1960fYW5XUVof1F/T622y52/JltVMEWrN2gZPUGvRMaBwX6AkaD175dJPrAyKil3LGaLI/frAuWdP7uiRjFnjPqJCHkXYx6KwTkJY2sA2nR0kmof3IwFZOVymTwd03ASWAX00xLJaJAFNMHZlz+Uky7XkciZS7gXKw43bpFPUx3thWzLYSDvys4eZEzXtvpjizQEcSvMj8oFWhFSkt79gYg+9M71qKeBrpqd/cEfNvfeLeTc5CrSGSzJ9osuudccQGDiKfcoZHDTdB1VD5c8S44rcsa9BKPT8mwQ2qsoG1alFE9pqXYTxaH2XS2HCvIG3Gj9/bEgQksmQCyGFnnfGqQtnLJ9B7Uy3yq6qN7o/58RcwlmFvhN85fUscoK4am6OYV/g5pKA0tjF5vSPD8gaLi7jUInCrZ7Wyhr2NpZOWLec6vTu3qfwZMoMADCep7oby1pafa0C99cGWPYaR9COgUJVM1P75QrkbxVhsaFen2wGaCMTpsDjyZA0tTHxAt5PmHKvcsIBKYkmcWeDeRRBof3ZBQ5xZb9q0YLVU4ucqjJdWguux8Ctw/5jBNKeRqv7p62LNLLdFgzfXmStLpYzBy0PIGmFSJKTZr/LlZ0YKKibfifa3oFzNaqgMexfgq3i4J+KB3wPtnTBDlICtrl22llXvrlJOf7QgsS/eXK1mnW5ouQ4zG5q0gVWnmV0X9x9PYIRvXOJRIJxSmw5DGmI/yvPr34jxGlLBYgvj5ooaeBwFxPnv+NXmo/lsGP75inQGaFQ8l0qJbqNmF4ewwR6PbTn+cU1mIxOypCQy5bJ5n4giAvO2k15bRZiz7vgBghtZ/vACaxCD/7At5GPAGX5f4WEXdJHkq7bxGANTqIAvj9xglrwGUBR1Ws7/aw7Yv+UGzj6LUQPudnkqyb+N9vCFRtg/oJy++U6/ZNCk9WKU8uC01oAWEUauF+ZScQbwm2uxC0PbTRNq
- FgnjCcGd
- FpsAvIE8UQ+5kcFs7VMVGavd6b348Y7VqOMfRJi0RlF8JJcQMxwUu0uMZQThFCdFBZjw+SWiIzW3nPhUKn7SclgwYtHhbf4V4EGi+r7vbyg0WubkVTzV/uTrBZXvXIvEpqd/T9mor9zE92c07kpY+9loHlmLgEMbpuZY8wnkWKrLnbmivZNiELvhSFCR63gAYG3zJIsfQ8hXUaQCG/lDq1K7fKL4IjTXtNXdv7CmxVOEJy9je9yifBluIv1+feYo51KTc/IdOmz6NqmOKOkPrFV2n/Y3YmuhpaOrvitmts4BeDmlv0t8X4kuFU4pfofaO8s5SA1tQyyrNVQBNbr9dxX/YjsAOtyEp1iJYdAxo+WLaEp5PrtVcAZnwA8W+ZkpMcSlGCvHrkeDJBjhW2l2A75562hEeuGds1lcUZyJJdnoF37uIWGn0ZW1aZapnTXvg3XNRA1G9J5+RJfMVH3dQ/TqhAIieDmW2DP4AFkbHzdTYYH765hQ6D0f97hHB/CTSWE1oqPdQknoOMRcmW96Cj6JoAghcqp9FChfMJDlW58P4AmffXNU11qNBRATYTIQmzuuSqws0IWuIXqPgqJpRlbcr8sjM9aIGh4qk9z5M0Q0KHAnts8p5ziHJKCk28sUZ0n8BChRJUM/6UYxQX+nPwu5UR5DzyvZDbs6VtbTLbz0O/Xv7ax851vDgbE3tw5ylSbAnFRRrzhYUbBg86tt/VFlxXoLRd3aRWg5gpCZfW4WcYxIt6jeOUl39iWZqINMuRn6V3Mj9Z7Ur1IYdyWtLZil5OsSqB7f9N9NTsCG0wlH0WIj6PMYg0WisnGK9DRNmhXGoVZ1lssLSEalhEYffZsNOHdUVgrw/0OFfwHsAJ5E0qBI1nUuTYcyLBuBOSW2DUuEp3DTgpoHoVDexpFazrT5LIZL9IrGtl9VSnucV/jsirjJ5BO8cquaAVA==
+X-HE-Tag: 1797538063-979025
+X-HE-Meta: U2FsdGVkX1/ZdjLUTebRTOPFJl3mUrLtwX5mh0HNxAFmOfZYq+JXgoxYQHBMPq9I1Bf9pYeQeTkpIIejAWrpJGil7Xklm46nIXnHETbXIL38ZSLTxCF2towQ2HC6134rp3WzP3L8pI0B7zJnUsN5jKLkU38z5pIsPs5Td6ktvLpsjWuMSETsSHXEV/f8wD6ZHHWqLWHjABHTYX5AXTeArXFcgreS+LvyZu7pMShv20JsBXj9HYS06lgyecmoMKORudZsxjrYixogTvCVzakSaEk9piR/UC2fMBV+3OMx5DdTCelHdxBbSKNW5WjLmeCLRGXdjjp8wTyMSF358ZaEMDfgoOwgy4m1FOt/uIzFcxjVua2RCKmmAme+eRHtoy9ggrY/vdS4MUxEe9acds5BwetYry0l1FseFLhzDyPVg4dUFl/XHz3S+tktwjLZfASkZwpg0PhbmRBs7GRPRxyEnYBF/IyYlnZOE4cxOIVaIbe8YTZufH7w+g2hrLta9QVVXcILs08zEWuFb9UlWVqPYulbS5PRmb7fIMPS2QnMX5V8etuA+WMZlXsmRfl+GUQNlNTiKShElPSyh0AZZoSWWFFykMY4O7rsY6T/BMVFvEZzAnrXl0WbpuOQ2+jQDOBxclVGA65NBnPFuYFe0Jy+yzuVEfrsveCPAsMCyq+db25eSAhrO4tig+GEeeHSjHXzoUz5XDoaw1oTEcQyZthabfp23Iwyb5IE86VPIKXjv+36CIexGcvIiws6xSLd4ajR60sh/77N1Akl5ZcbCBQS6EmpFvVI/IILKBgiTo9WpPopFa+aEPjAQvWXGdriJvRMsvmmaaTTBpVDDJ5YYta8QAzuPF65rkR9l53c4rckJTH7y2PlWn+DE3V2Xp92RbmW1zV3mkpRIsHe3MQqnMofJlX3mtBqjIxmqJaX/1NDX36Var/GP+ZXl62FvGkahFOsiFNMjgiCUPeRhWQiUIw
+ 73gkSXRd
+ faHOH+eUQynGk3pvninLPMzNJBptHUM1twgoJfmZtaqiiWudpLfhGvAgQVGWfGAOx8pjRLFRUTqmqTSsx4jrjXoK1j1kMLkVjdfjNOpC/LspAiHS68q4tzB27QCy8+JW+0dAHojsSEcnsyoRuPCu2Qd1v/v5cVHwn+9dvH8RhzsQ0TsmOXG8UumdIS7rC8rwST+xUCluP5T4kDUYNdwu3ne57yXuQye9gX2MgKhfvlVEbiqW9qdIHwW7zO88NY9nB+P63BVk+t4OQIo2mV4YzhsIcYL23kM6Om2OqtJdAZ/vU5E+NjdlURCSC0UMUheaLIg34eg7v8pfFaiSdpf5tbpodP0AmvEKw0Vsowry1Q9YA+mqlX5MDiEHtqqhCGOEG4yO4iGJQ1tKWV8xRT9d414rF2iB3elK3Th/0/2DrIceutix/3Tc97J+exV65sl4a+DEWQ3FcrSNMugW9ZzzNa0lBkcAm+w9kWDbaRTfeA+k9PnkXkDXVcTWgGe9pWZsl+6I6GISB3tsdsB1uh1mVP3F0HtDS5Gy076phe+H0U+b7d/rxeJYxg4IF04j2wgYWRT2wC/3G+ij5vbplPHk4HOnr+c1OHmgP04TeljRYWnUnA1Z86jKxXrA/iM0YNuNO4r6XSz+85pdMyMDRxd6NZydhUWsxlCmxS2PUl6+gqkHu7zodbHJSa/mplwradfxSQrYSsRcOWQ5Ynm6LloeZnuTquRpt2JKlrlWTyoeMWIQFzxWckxI5TCKlmn/mCzF/hFflypAVSc2sVYwH/7Tw0veBVkE3BPPbIeXewgyirbrMhjN2BbV/OxpD7Xs1ciRJzUkiqJp3Y0She3jZc31ALGKiCdl74QYj0G1Dr3u+uKgmjWNKIqrDeVpBW/Tu0Iabbsym0nPC5yyQE8XdtEO8/xN/KNKcOzPspIRpKls9IkV+T0josgcki7tQYw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -113,96 +114,104 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] mm: non-atomic __SetPageFolio() race in
-  memfd_luo_retrieve_folios()
-- [Medium] mm: duplicate tail-page pass and un-hoistable loop in
-  page_rmappable_folio()
+- [Medium] mips/mm: unconditional flush_dcache_page() in
+  copy_user_highpage()
+- [Medium] mips/mm: folio_maybe_mapped() demotes zero pages to wired-TLB
+  kmap_coherent()
 --
 
-commit 67f268e3c05aa827b62f509390a5bc69ca92d30c
+commit c2973139b4fb6b6a9db3bfb7356b91e582286b3b
 Author: Zi Yan <ziy@nvidia.com>
 
-mm: add PG_folio for rmappable folios except hugetlb
+mips/mm: use folio_maybe_mapped() in aliasing D-cache helpers
 
-This commit defines PG_folio along with PageFolio(), __SetPageFolio(), and
-folio_test_rmappable(), sets PG_folio on every page of a folio in
-page_rmappable_folio(), and propagates PG_folio when splitting large folios.
+This commit switches the MIPS aliasing D-cache helpers from
+folio_mapped() to folio_maybe_mapped() to handle user-mapped pages
+without PG_folio, and adds a flush_dcache_page() call in
+copy_user_highpage() for untracked non-zero source pages.
+
+> diff --git a/arch/mips/mm/c-r4k.c b/arch/mips/mm/c-r4k.c
+> index d8aadd3dc057e..6eca9260bf4b8 100644
+> --- a/arch/mips/mm/c-r4k.c
+> +++ b/arch/mips/mm/c-r4k.c
+> @@ -574,7 +574,7 @@ static inline void local_r4k_flush_cache_page(void *a=
+rgs)
+>  		 * another ASID than the current one.
+>  		 */
+>  		map_coherent =3D (cpu_has_dc_aliases &&
+> -				folio_mapped(folio) &&
+> +				folio_maybe_mapped(folio) &&
+>  				!folio_test_dcache_dirty(folio));
+>  		if (map_coherent)
+>  			vaddr =3D kmap_coherent(page, addr);
+
+[Severity: Medium]
+Does switching to folio_maybe_mapped() force zero pages onto the slow
+kmap_coherent() path?
+
+empty_zero_page and huge_zero_folio have neither PG_folio nor PG_hugetlb
+and keep PG_dcache_dirty clear, so folio_maybe_mapped() returns true for
+them even though they are read-only and never dirtied via a user alias.
+
+On a first write fault to a read-faulted zero page, wp_page_copy() calls
+flush_cache_page(), which now runs kmap_coherent() and kunmap_coherent()
+on remote CPUs (two IRQ-disable sections and two wired TLB writes)
+instead of kmap_atomic().
+
+The same regression affects copy_user_highpage() (which checks
+is_zero_pfn() before flush_dcache_page() but not before kmap_coherent())
+and copy_from_user_page().  Excluding zero pages before choosing
+kmap_coherent() would keep them on the fast path.
 
 [ ... ]
 
-> diff --git a/mm/internal.h b/mm/internal.h
-> index 23c6b6d19b6af..eba5cff203763 100644
-> --- a/mm/internal.h
-> +++ b/mm/internal.h
-> @@ -822,8 +822,15 @@ static inline struct folio *page_rmappable_folio(str=
-uct page *page)
->  {
->  	struct folio *folio =3D (struct folio *)page;
+> diff --git a/arch/mips/mm/init.c b/arch/mips/mm/init.c
+> index 352718e43f697..6fe5f893cd96c 100644
+> --- a/arch/mips/mm/init.c
+> +++ b/arch/mips/mm/init.c
+> @@ -163,9 +163,19 @@ void copy_user_highpage(struct page *to, struct page=
+ *from,
+>  	struct folio *src =3D page_folio(from);
+>  	void *vfrom, *vto;
 > =20
-> -	if (folio && folio_test_large(folio))
-> -		folio_set_large_rmappable(folio);
-> +	if (folio) {
-> +		int i;
+> +	/*
+> +	 * Untracked pages may have been written via their kernel alias and
+> +	 * never mapped into userspace; flush the kernel alias before reading
+> +	 * through kmap_coherent().
+> +	 */
+> +	if (cpu_has_dc_aliases && !folio_test_rmappable(src) &&
+> +	    !folio_test_hugetlb(src) && !folio_test_dcache_dirty(src) &&
+> +	    !is_zero_pfn(page_to_pfn(from)))
+> +		flush_dcache_page(from);
 > +
-> +		for (i =3D 0; i < folio_nr_pages(folio); i++)
-> +			__SetPageFolio(folio_page(folio, i));
-> +
-> +		if (folio_test_large(folio))
-> +			folio_set_large_rmappable(folio);
-> +	}
->  	return folio;
->  }
+>  	vto =3D kmap_atomic(to);
+>  	if (cpu_has_dc_aliases &&
+> -	    folio_mapped(src) && !folio_test_dcache_dirty(src)) {
+> +	    folio_maybe_mapped(src) && !folio_test_dcache_dirty(src)) {
+>  		vfrom =3D kmap_coherent(from, vaddr);
+>  		copy_page(vto, vfrom);
+>  		kunmap_coherent();
 
 [Severity: Medium]
-Can __SetPageFolio() race on page->flags.f when page_rmappable_folio() is
-called from memfd_luo_retrieve_folios()?
+Can this unconditional flush_dcache_page() trigger unnecessary full-page
+flushes and broadcast SMP IPIs on CoW faults?
 
-Unlike callers using page_rmappable_folio_unfreeze(),
-memfd_luo_retrieve_folios() calls page_rmappable_folio() directly on a
-folio from kho_restore_folio().  kho_init_folio() already runs
-set_page_count(page, 1) without PG_reserved, so the folio is live:
+Because highmem_init() disables highmem whenever cpu_has_dc_aliases is
+true, page_address(from) is always valid here, yet neither
+flush_dcache_page(from) nor kmap_coherent(from, vaddr) checks
+pages_do_alias((unsigned long)page_address(from), vaddr).
 
-CPU0                                CPU1
-memfd_luo_retrieve_folios()
-  kho_restore_folio()
-    kho_init_folio()
-      set_page_count(page, 1)
-  page_rmappable_folio()
-    __SetPageFolio(p)               memory_failure()
-      __set_bit(PG_folio, ...)        TestSetPageHWPoison(p)
-                                        <-- PG_hwpoison update lost
+During a preemptible do_cow_fault() on an untracked page,
+flush_dcache_page() reaches r4k_flush_data_cache_page() with
+!in_atomic().  On non-CM SMP R4K systems this broadcasts synchronous IPIs
+via r4k_on_each_cpu() and evicts the page right before copy_page().
 
-Because __SetPageFolio() uses non-atomic __set_bit(), it can clobber a
-concurrent atomic flag update on any head or tail page.
-
-A concurrent PFN walker such as do_migrate_range() can also succeed on
-folio_try_get() before the loop finishes and see PG_folio missing or only
-partially set, with no release barrier ordering the stores before
-_refcount becomes non-zero.
-
-Restoring KHO folios frozen and unfreezing them via
-page_rmappable_folio_unfreeze() would close both races.
-
-[Severity: Medium]
-Does this loop add avoidable hot-path overhead to every rmappable folio
-allocation by reloading folio_nr_pages(folio) on each iteration and
-making a second pass over tail pages?
-
-folio_nr_pages() checks PG_head via a volatile test_bit(), while
-__SetPageFolio() runs __set_bit() (asm volatile with a memory clobber on
-x86).  The compiler cannot hoist the loop bound, so even order-0
-allocations reload folio->flags.f and branch repeatedly.
-
-For large folios, hot allocators such as __folio_alloc_noprof() already
-sweep all tail pages in __prep_compound_page() right before
-page_rmappable_folio_unfreeze().  A second loop re-dirties every struct
-page cacheline (32 KiB for an order-9 THP).
-
-Setting PG_folio on page 0 first and branching once on folio_test_large()
-with a cached count avoids the repeated loads on order-0, and folding
-PG_folio into compound tail preparation would avoid the duplicate pass.
+Because __flush_dcache_folio_pages() leaves PG_dcache_dirty clear when
+folio_flush_mapping() is NULL or mapped, every subsequent CoW fault on
+the same shared page repeats the flush and broadcast IPI.  Guarding both
+paths with pages_do_alias() would avoid this when the colours match.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-add_pg_fol=
-io-v1-0-ee31b3b253a3@nvidia.com?part=3D13
+io-v1-0-ee31b3b253a3@nvidia.com?part=3D20
 
