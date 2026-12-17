@@ -1,70 +1,70 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 48369606A683
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 23:51:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2BE9A606A336
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 23:52:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oRPd9tnL
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bNyO/fst
 Received: by kanga.kvack.org (Postfix)
-	id 0D5A66B070D; Thu, 17 Dec 2026 18:51:18 -0500 (EST)
+	id 061776B070F; Thu, 17 Dec 2026 18:52:05 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 0A54D6B070F; Thu, 17 Dec 2026 18:51:18 -0500 (EST)
+	id 031226B0711; Thu, 17 Dec 2026 18:52:04 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id EFDFC6B0710; Thu, 17 Dec 2026 18:51:17 -0500 (EST)
+	id EB1306B0712; Thu, 17 Dec 2026 18:52:04 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id C06BA6B070D
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 18:51:17 -0500 (EST)
-Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 6558BA7AF8
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 23:51:17 +0000 (UTC)
-X-FDA: 85555123794.22.5413BE0
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf20.hostedemail.com (Postfix) with ESMTP id A2B091C0015
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 23:51:15 +0000 (UTC)
-Authentication-Results: imf20.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=oRPd9tnL;
-	spf=pass (imf20.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id C8F4D6B070F
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 18:52:04 -0500 (EST)
+Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 5122C160486
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 23:52:04 +0000 (UTC)
+X-FDA: 85555125768.09.F888D3D
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf15.hostedemail.com (Postfix) with ESMTP id B053EA0019
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 23:52:02 +0000 (UTC)
+Authentication-Results: imf15.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="bNyO/fst";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf15.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797551475;
-	b=OG2Q3XyF9aLilUDlNY3Bv9M8s6Q+rRQxeOzvKpq9TEijGmIsFsuKaEV2IMQ/JqTGbf9a5Z
-	tkAAHOkW0u8CIznVp5c7z3nx67855VwcZ6lgxjKGu0wWnXpJgbxnUdUeiGjCnfRmFeOkml
-	xME+mzjmvtzTl49qKBBEmEEFUJuvEU0=
+	t=1797551522;
+	b=y16XFik8uOrOR2G+MqkEo++/TlopTOLy5Rxf00NfZXAQqzzzdreQX4LGw1Aydj9siOI4uP
+	+Uan6XDznpJFat7nnlgeqsSyv8x93Qqz9L7dj9ZlX5lkWgAWk+giE7JCpB1h96hILhFyvm
+	xG2c1rufxQ1rJYW1MnbcGKxnqWzqcAU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797551475;
+	s=arc-20220608; t=1797551522;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=UqZeuQvZiJP+/Zutlqu4651Q5W9oRTKgqETPgb7KCLY=;
-	b=jCmw4gfSIoc4KYmvBB+GlD1hQ0dgoeaZjwJlk2mXbVLQoZoBg7+qLKxPvwcEbyaV0dTwRq
-	uIEq6t4gBB9O2tV5I123vqcv/sX7xq4oDXSex39XiTaIc9C0gioe/1zV/JiIFOWg9RwrW0
-	sC9Ma7rG92KwlnD7SF8mkNcSnP/ljH0=
+	bh=g62uRgcih6C9IkbKzKwjfZ3PGWfCh8Vksb5s+YXuC14=;
+	b=gOAGHf4Iz2DKIVIl6v3YTAE47YSok+zLaIk6G18Q5JLpsVmdqI9nzxglwyUcp5WBx2YG/x
+	2Y8DEVWTXxmMP6z5J9hawr/lT02mcWbQu1YQ+/GYVzqtLqf/Ch4MWKvZTjyUjJkKI+Xt6t
+	ursptSvcs9KKH0zGLTpvmaX3hbodDw4=
 ARC-Authentication-Results: i=1;
-	imf20.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=oRPd9tnL;
-	spf=pass (imf20.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf15.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="bNyO/fst";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf15.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 06DCD40453;
-	Thu, 17 Dec 2026 23:51:15 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF7F31F00AE7;
-	Thu, 17 Dec 2026 23:51:12 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 34E1A618B2;
+	Thu, 17 Dec 2026 23:52:02 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 686AC1F000D9;
+	Thu, 17 Dec 2026 23:52:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797551474;
-	bh=UqZeuQvZiJP+/Zutlqu4651Q5W9oRTKgqETPgb7KCLY=;
+	s=k20260515; t=1797551521;
+	bh=g62uRgcih6C9IkbKzKwjfZ3PGWfCh8Vksb5s+YXuC14=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=oRPd9tnLySRFLcpI5kwGaui55OnsAZYpx0cBup1Oz35mpxDG5ePmv0chU5I4wT6hF
-	 d+x74PgBVItu3bBAZbtwVL/4VeyJbVvLhesNrfNLyq/sU0NDYFIJ7Hr35qjEMmRv+2
-	 bx9OYh5xy2okHttSyrbGHDc+UF4SEnkhWDxEYPHFb//Q64E9n9iDh7nbpyBJiPC5ss
-	 VkIjylfqLQbkpUbVJQtWn3gKLFFncK1mFHqQBI0t+AjLWFF//LKW+SngPr9X728smE
-	 CcHXt2rGA/qzqX01mNRfmUlphD4tfh/GLfdjR5vX/OZxf15ibFuJsnXCym/B7eZKWM
-	 eZQo0XGpN4Tnw==
-Message-ID: <sashiko-outbox-276421@kernel.org>
+	b=bNyO/fstyAI2e2DCUv61QUn+hnsnh2JkLDhXmflQsoMtp+y/QbpDjy4P7i8FhYrrl
+	 huVUOFa2k2ux907hBbxK4frO3wrZLScAnJl4dxBUCL2o4R9kunP2wJ4DXEFI87riGk
+	 MrXCWrWNlZEpFf6XomC62Ijt37M9ix/3rua02fOEYYC5WyDLwxnC897okbzJ5xZyKG
+	 WSplwQgvoVwzW/A4aobEwbxuwqPR/oHliEXxKBY+03a1uDgfzRYJ+VSaLP5ugOog+c
+	 DfDqz+wZTBqQTgUzptTp5dHbUrza2bHlbRQ/02Hfl5Mz3+7UFfCefN0INMp7CY3W4g
+	 UrwOHlmAvJ1sg==
+Message-ID: <sashiko-outbox-276422@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next v6 12/36] bpf, preload, oomd: add pgscan delta
- ranking to reactive policy
+Subject: Re: [PATCH bpf-next v6 25/36] sched/psi: add a tracepoint to
+ psi_avgs_work()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ben Gardon" <bgardon@google.com>, "Alexei Starovoitov" <ast@kernel.org>, "Daniel
  Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>, "Andrew
@@ -83,26 +83,26 @@ Cc: "JP Kobryn" <jp.kobryn@linux.dev>, "Eduard Zingerman" <eddyz87@gmail.com>, "
  Down" <chris@chrisdown.name>, "Peter Zijlstra" <peterz@infradead.org>, "Steven
  Rostedt" <rostedt@goodmis.org>, "Masami Hiramatsu" <mhiramat@kernel.org>, "Mathieu
  Desnoyers" <mathieu.desnoyers@efficios.com>, "Ingo Molnar" <mingo@redhat.com>, benbwgardon@gmail.com, bpf@vger.kernel.org, linux-mm@kvack.org, mkoutny@suse.com
-In-Reply-To: <0bc69f7dd2af29fdb04ad980506362449b2f5f25.1797549893.git.bgardon@google.com>
+In-Reply-To: <cecd2073ae585566bf9aca3f1fabc2ab3dbbdcbf.1797549893.git.bgardon@google.com>
 References: <cover.1797549893.git.bgardon@google.com>
- <0bc69f7dd2af29fdb04ad980506362449b2f5f25.1797549893.git.bgardon@google.com>
+ <cecd2073ae585566bf9aca3f1fabc2ab3dbbdcbf.1797549893.git.bgardon@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 23:51:12 +0000
+Date: Thu, 17 Dec 2026 23:52:00 +0000
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: A2B091C0015
-X-Stat-Signature: qnkps47w543kj988f3u6rcczas8zo3wh
 X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1797551475-521744
-X-HE-Meta: U2FsdGVkX19UgHngGOdSE6Xk0sqXLAExI3dcvmtGDqyF0vB5bVHuyppmQacCc5d/C+poK6/e0sT2cBKZJ72zf9nop7meDDcGxGDwlK7WaePuusiQe2BdMyTJ6Y9XuYb8Csv6zqzLKoHeSYJTtXS3DsQzYECdn0+AlCZDcyRB6Jxcq+R97gZOSpR83RpTvXZ0208kqi1ysjQ+5dadEhB1VCBwQqoFVpNWn6tHY2M0zWyva/8kl7yTS/ZdvCCDC0LecIcUoO1ZJk+Avg2GXrLdix7wanmQTqOBfLZQ5aXcoOAONe2hJeVDXUx0v1v3W+WHadxt0kb4beRT7YoRgHjoDmbXc9upDcmoaVPtqF2F43mWA3WNRT6XfNtjQU00ZDF7HuJLi5QWGotccDpadPGcQ9Gtvp+Fr5bUCzMD5Dcqr4evVMZq2V3LDlNDsmkJmNDtn4aZVCikz7uxLMl2koFm35fTSSNRero/OGYJC2nifJBadCqfvJeNjWOIulP6lOHwQHSM4/uM07MrF+wMcm1KntFjsXXZim4vBkat+A7CMYlKDlAg5AqzDEBm+Kc9Vp7Cc+bqP9TJb+axAxhQgV1Z5ru62Jy4TMeinAPwQrR/DjYEXM4TsJp98r5qHgqM2zN3GPb4G95AHFY9WhMC96fkkbtQcB/QhDJfpx7HWEpEvLwtUV0eu2EDq0U0zwhbPR82hvrkVv00bi7JE6g7QnJyf6RfKDF2O2QLNYNmAdH9MU1/kOz+cbCxkDwrmerznQ7zvIieRLXVjFbwrEzBnBZB3/o3p1dwMi1ll/M/WuY0OVB6d4vhFcQQfY6606BnoSD7O8VmBAvU26Kj5U3/26RR419y1SPt/zEdIgKTFizvh5Hd+33E7OPzgoiU3IoJV7Of+xgV1A1dqzedOAyjG/aaRyx3LJ1MpGT00Y3+Ulac4lCZYOAldyrPHM3NVhcM9Dopn3aAnXtv75+Z4FnnhjU
- TxHByIwp
- Gd+exagh7qLd1eYPa9GtQ3HtHnjKwdQMdVs9rt8tjKxuBU6AUHalu/6bdPiua7PT365FhF961mvMdHZxS6+7gFCO1b+jJErgUHnmFelhNgJ9Q04TOihCEFPJKzLpr5VgY57GSl10W7RUq3O5HXvA0ek7BuAHoPNWbq55f39Uj7UQ9OCsBYrHf5fNAi7msPR2IsW5rXgTFcgrB+PHAWfj8b6qJ8moQzTXx+QX6AML4YKLZltjk0y6K7RJggWeVCUaSMGh1N5Ki8oi3neylS2V1/xMKvO+C9WtXUfZe9r4qqJMKvqK5QqRFE4+VuyZYNYDZiFO7tOonQNfZesWBnoNTf5RDaXK0+aKMDcyUH2FzPDXpFmvHC30XIt6+5WSs2MDuKvgP68/ttaJzHWt22eus4Y2hDV3S/9jsCaUvUAZy900nK2XYgugFeqCRzHbsSsiuZvugHjG2apBfnHfAUQDmyAMhXdF926IKkJJt+kSYnDmmH6PBV+UD6ydHQWpoJp+nt4sSOO/LJaHOMMpzfaxR853Y4GOZPMyKuB8jHkvD5yqKv/SrZJSQ9ssp2Ma9hmE7RI8oZvZ1+n5z3aibepctma/bmEeg6sC43Wlrx2KCbXMwVXkc3aZkkTeWuNAkQx4sVE2WBfblq47VVx+oFwB+u7lnR9d4Vnijmom5ewJ1XP67U8b5f+DleFX7SpGelFLD+Vy/vm752pPhj7IPEC5+UrLbof27Mw954a7Tq6VsaLFOnyN+j7aNkqt+gYUyF3oAdpgMBK7UN2ijwOly6czAbKPkEVYKqQmYRrCT5hZIl8GT/5Cl1TMDEVD/Tq6nv0D3EJ1sC/h7Ursidd8CrdzwBaZhzIP+eyJXsGlO
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-Stat-Signature: qbakofm941g4xtdru1yteo6sio8a363t
+X-Rspamd-Queue-Id: B053EA0019
+X-HE-Tag: 1797551522-73236
+X-HE-Meta: U2FsdGVkX1+PGFgIMGYmpsYH33AcbDATxdvQSb0pvtz5h9nKhjFmR0D+B/PU68GTRX/lgxQPQlr7WQkcXKoMS6uVtAxHC2trI8+ysPLw7PlltuPChwnWlsjAux1YQNtKN1vZMT13kK5Nh602AxVaw+W80IrfxLbB8neNRCH5wH2PLXCNJJw1Xj1LtDNlPjbtF5u7TsyHqxRP8s4DfepPmbPPUQA0nlNzwEa6cabvKrLOKg3TCR0btDuYE0FDJ+h1ezj37+DfdvCUOqqQ0j/JvchtA5ylKkCVeRkoGEEafVnIUbHKITlGli8WJaL8WHd4NZSPajBlgJRIeRzvSrUgv4bNkzxUFpB6tQsrTrTZGcLVcUP9o6sx+kITcmzOfqoOfNEt8dbkrJP2l/Xdq1H/ugkgkGNnE3PCOm1VplJXFHvsPUlu6ysb0IVVZyQ6x9nh5LEj32RUF5yrwgxQFlXjiUUsVCQkZTgSkygxXcOUQc0/N7rxHb4g2edvWXeIr68bRmfB6Nq8TDKIOfNlb1DM8fqEBnk+GfaAVOOcI0zbmE2gksJSud2saFuv7HB/WtMO+QaKMyT//kGg6VW0D8000yzbKRLkHG4xX3sGXRTsrSonlBiuBIdL7AZWrcBuPdfqMS18FqmGLlZAzcWZLxyWWx8GNUry0g5T1PG63vZKT6SYDjBcmbAtyZIq1EQkT91ySiAGEzw7ILDz9Th0y+1RbutAcEpq4nb5We6FOcMws182NgmKsv2pyvyeVbCoR0p65Q2NUf7ThZezgLccgtKn6uQY2JQbH41mzY87kNQMkXbR0/FZupTxq3NmAq07t/ZG4BjNIfx3gYNYPzYWMzOP7Br36UCFQLbUCmgppYYjDCyuUt0ugtIPXJwei2RY0FRw6CDrqltQ2Lz84nmBOjf7zs0xxcI3QOyGt+o82utM345l1AH/8Nfm5uuYNiGezonPL2ZaFd9/XqIMWED5KDa
+ fx7cZSpQ
+ R5rL/XyDk1+vIwp1tzkZY2qWkhDlRAoUDIQZU989RXkP8bezUGk/U2YzgTZOGTB17uMwTODrMZgsh5J2nj3yTvKXEq4YXDo0KpTjN5lWhdIqDstviXhzQhh8yGwvPCgUHP1bHXpv35xwqNnl3Gj6OdAIFBQpvDJXjrabqECgyGPKJycMrJBTkCCEf/uJQiRlQhosSlNHkfqZEu0VwG2A99ccjMY9M1OykEykx8Fiik18UT8xQpTEAhT7ZzCBPegIFaJiIyqjdae4v7R4cZtGEp7XzkTtnwOd2QDkijpVyv8N1ama08Seej6eDy+EshfqoHPOFLMoVF9fbQ2dsjx1ymbe/IKsLAKntaDfdo9QXaMakChmIIkHzeuh6L4h+2PcafQB7D7uit7ATEKJrMCEnW4A2lm8az1dNHkBhEDdwi9/5v+A1+beVy8FX4L2eDJXjypmsNqFZ9eoKKPzTR8XJxJ80+Ki/e0/32vW6Qn3LjsunA1VbzRN5Ssu0Ky2Xb/NVPoKr0Z5YZ8fpNvvOlc4gSHovXDihIn/npuM1QyPyd6L7VUbI1vfmesF1K6j7jpceg/KARuBdS4Fis4sATBuMj9M+97pjfn+W2rVyHOJ3QNUSObdyLB/BpYcUmU6OX2wQ3Pnrr1+pr6H4Pzyf8Yu5pn9MAlprfQZMUB6n++V7f/wH8Xpe+qod8tGHh5k9o/AWXPE69oC9OB7aba1TQGScSHdrr08ds/SXWi+q48gq8lsEXVOCKEpEyLj6RQRMV3mGEMNvkFGVywXbaTT4E/LO0InZ1LCKwfT6r6hh/BxorUFXE1SP+2c1Z4il8lWkzpbWIG+/a96rFWjSroq0AQQKSCv/oZSnDn7wnElHwbzh8YeFeNpgq6GISvK51Yp5dh5nM/O5+VHUBetRJcA=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -111,253 +111,39 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] bpf: race between stop(), start(), and in-flight
-  pgscan_wq_cb()
-- [Medium] bpf: unbounded 1Hz RCU CSS walk and storage alloc in
-  oomd_pgscan_sample_tree()
-- [Medium] bpf: non-deferrable 1Hz timer and root rstat flush in
-  pgscan_wq_cb()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] sched/psi: commit message omits psi_cgroup_free() reordering in
+  cgroup.c
 --
 
-commit 0cb11ac8c0d48019345bb47fb39029b21fbe0939
-Author: Ben Gardon <bgardon@google.com>
+commit 9869c791c0e7e618161b35de37265825a4fc2f5d
+Author: Roman Gushchin <roman.gushchin@linux.dev>
 
-bpf, preload, oomd: add pgscan delta ranking to reactive policy
+> sched/psi: add a tracepoint to psi_avgs_work()
+>
+> Add a bare tracepoint to psi_avgs_work() to allow BPF programs to
+> monitor memory pressure.
+>
+> Add include/trace/events/psi.h to the PSI entry in MAINTAINERS.
+>
+> Signed-off-by: Roman Gushchin <roman.gushchin@linux.dev>
+> Co-developed-by: Ben Gardon <bgardon@google.com>
+> Signed-off-by: Ben Gardon <bgardon@google.com>
 
-This patch adds periodic 1-second pgscan delta tracking via a bpf_timer and
-sleepable bpf_wq in oomd_pgscan.bpf.h and oomd_reactive.bpf.c, and ranks
-cgroup candidates by recent pgscan delta ahead of memory.current.
+[Severity: Low]
+Should the commit message mention the teardown reordering in
+kernel/cgroup/cgroup.c?
 
-> diff --git a/kernel/bpf/preload/oomd/oomd_pgscan.bpf.h b/kernel/bpf/prelo=
-ad/oomd/oomd_pgscan.bpf.h
-> new file mode 100644
-> index 0000000000000..172c7f5cbf9be
-> --- /dev/null
-> +++ b/kernel/bpf/preload/oomd/oomd_pgscan.bpf.h
+css_free_rwork_fn() moves psi_cgroup_free(cgrp) before
+cgroup_put(cgroup_parent(cgrp)) so psi_avgs_work() probes cannot see a
+freed parent->psi via group->parent while the parent is freed on another
+CPU.
 
-[ ... ]
-
-> +static __always_inline void oomd_pgscan_sample(void *state_map,
-> +					       struct cgroup *cgrp,
-> +					       __u64 pgscan, __u64 now_ns,
-> +					       __u64 max_age_ns)
-> +{
-> +	struct oomd_pgscan_entry *cur;
-> +
-> +	if (!cgrp)
-> +		return;
-> +	cur =3D bpf_cgrp_storage_get(state_map, cgrp, NULL,
-> +				   BPF_LOCAL_STORAGE_GET_F_CREATE);
-> +	if (!cur)
-> +		return;
-> +
-> +	bpf_spin_lock(&cur->lock);
-
-[ ... ]
-
-> +static __always_inline void
-> +oomd_pgscan_sample_tree(void *state_map, struct mem_cgroup *base_memcg,
-> +			__u64 max_age_ns)
-> +{
-> +	struct cgroup_subsys_state *pos;
-> +	__u64 now_ns;
-> +
-> +	bpf_mem_cgroup_flush_stats(base_memcg);
-> +	now_ns =3D bpf_ktime_get_ns();
-> +
-> +	bpf_rcu_read_lock();
-> +	bpf_for_each(css, pos, &base_memcg->css, BPF_CGROUP_ITER_DESCENDANTS_PR=
-E) {
-> +		struct mem_cgroup *memcg;
-> +		struct cgroup *cgrp;
-> +
-> +		if (!(BPF_CORE_READ(pos, flags) & CSS_ONLINE))
-> +			continue;
-> +		if (!(BPF_CORE_READ(pos, nr_populated_csets) +
-> +		      BPF_CORE_READ(pos, nr_populated_children)))
-> +			continue;
-> +		cgrp =3D pos->cgroup;
-> +		if (!cgrp)
-> +			continue;
-> +		memcg =3D bpf_get_mem_cgroup(pos);
-> +		if (!memcg)
-> +			continue;
-> +		oomd_pgscan_sample(state_map, cgrp, oomd_memcg_pgscan(memcg),
-> +				   now_ns, max_age_ns);
-> +		bpf_put_mem_cgroup(memcg);
-> +	}
-> +	bpf_rcu_read_unlock();
-> +}
-
-[Severity: Medium]
-Can oomd_pgscan_sample_tree() cause scheduling latency spikes and unnecessa=
-ry
-slab growth on hosts with large cgroup hierarchies?
-
-bpf_wq_work() runs pgscan_wq_cb() under migrate_disable() and
-rcu_read_lock_trace(), and oomd_pgscan_sample_tree() holds bpf_rcu_read_loc=
-k()
-across an unbroken BPF_CGROUP_ITER_DESCENDANTS_PRE walk of the entire root
-memcg tree every second.  Offline dying memcgs stay linked on parent->child=
-ren
-until css_release_work_fn() drops their last reference, so the loop travers=
-es
-every online and dying memcg without yielding, disabling preemption on
-!CONFIG_PREEMPT_RCU kernels and delaying RCU grace periods.
-
-For every online populated cgroup=E2=80=94even idle ones with pgscan =3D=3D=
- 0 or when root
-pgscan has not changed=E2=80=94oomd_pgscan_sample() permanently allocates
-BPF_MAP_TYPE_CGRP_STORAGE via BPF_LOCAL_STORAGE_GET_F_CREATE and acquires t=
-he
-IRQ-disabling bpf_spin_lock().  Skipping the walk when root pgscan is uncha=
-nged
-and avoiding storage allocation for zero-pgscan cgroups would prevent both =
-the
-extra walks and the slab bloat.
-
-> diff --git a/kernel/bpf/preload/oomd/oomd_reactive.bpf.c b/kernel/bpf/pre=
-load/oomd/oomd_reactive.bpf.c
-> index 80f14f0d41ce5..1e218eb2b339d 100644
-> --- a/kernel/bpf/preload/oomd/oomd_reactive.bpf.c
-> +++ b/kernel/bpf/preload/oomd/oomd_reactive.bpf.c
-
-[ ... ]
-
-> +static int pgscan_wq_cb(void *map, int *key, void *value)
-> +{
-> +	struct pgscan_timer_elem *elem =3D value;
-> +	struct mem_cgroup *root_memcg;
-> +
-> +	if (!sampler_running)
-> +		return 0;
-> +
-> +	root_memcg =3D bpf_get_root_mem_cgroup();
-> +	if (root_memcg) {
-> +		oomd_pgscan_sample_tree(&oomd_pgscan_state, root_memcg,
-> +					OOMD_PGSCAN_MAX_AGE_NS);
-> +		bpf_put_mem_cgroup(root_memcg);
-> +		__sync_fetch_and_add(&pgscan_samples, 1);
-> +	}
-> +
-> +	if (sampler_running)
-> +		bpf_timer_start(&elem->timer, OOMD_PGSCAN_INTERVAL_NS, 0);
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Does re-arming elem->timer every second prevent idle CPUs from staying in d=
-eep
-C-states and increase contention on memory_cgrp_subsys.rstat_ss_lock?
-
-bpf_timer_start() arms a non-deferrable HRTIMER_MODE_REL_SOFT timer, so
-pgscan_timer_cb() and pgscan_wq_cb() wake a CPU every second indefinitely e=
-ven
-on completely idle or NO_HZ systems.
-
-Each tick also calls bpf_mem_cgroup_flush_stats(root_memcg), which runs
-css_rstat_flush() across for_each_possible_cpu() under spin_lock_irq() on t=
-he
-global memory_cgrp_subsys.rstat_ss_lock whenever pending updates exceed the
-batch threshold.  Because the kernel's flush_memcg_stats_dwork() intentiona=
-lly
-uses a 2-second deferrable timer and still flushes unconditionally with
-force =3D true, this doubles periodic full-tree rstat flushing against recl=
-aim,
-kswapd, and memory.stat readers on large systems.
-
-[ ... ]
-
-> +/* Start asynchronous 1-second pgscan sampling with an immediate baselin=
-e. */
-> +SEC("syscall")
-> +int start(void *ctx)
-> +{
-> +	struct pgscan_timer_elem *elem;
-> +	__u32 key =3D 0;
-> +	int err;
-> +
-> +	elem =3D bpf_map_lookup_elem(&pgscan_timer, &key);
-> +	if (!elem)
-> +		return -EINVAL;
-> +
-> +	err =3D bpf_timer_init(&elem->timer, &pgscan_timer, CLOCK_MONOTONIC);
-> +	if (err && err !=3D -EBUSY)
-> +		return err;
-> +	err =3D bpf_timer_set_callback(&elem->timer, pgscan_timer_cb);
-> +	if (err)
-> +		return err;
-> +
-> +	err =3D bpf_wq_init(&elem->wq, &pgscan_timer, 0);
-> +	if (err && err !=3D -EBUSY)
-> +		return err;
-> +	err =3D bpf_wq_set_callback(&elem->wq, pgscan_wq_cb, 0);
-> +	if (err)
-> +		return err;
-> +
-> +	sampler_running =3D 1;
-> +	return bpf_timer_start(&elem->timer, 0, 0);
-> +}
-> +
-> +/* Stop asynchronous pgscan sampling. */
-> +SEC("syscall")
-> +int stop(void *ctx)
-> +{
-> +	struct pgscan_timer_elem *elem;
-> +	__u32 key =3D 0;
-> +
-> +	sampler_running =3D 0;
-> +	elem =3D bpf_map_lookup_elem(&pgscan_timer, &key);
-> +	if (!elem)
-> +		return 0;
-> +	bpf_timer_cancel(&elem->timer);
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Can an in-flight pgscan_wq_cb() race with stop() and start() to clobber the
-timer or keep sampling after stop() returns?
-
-stop() clears sampler_running and cancels elem->timer, but does not quiesce=
- or
-fence an already-queued or running pgscan_wq_cb().  In addition,
-pgscan_wq_cb() increments pgscan_samples before checking sampler_running to
-re-arm elem->timer, which test_oomd_reactive.c hits directly when pausing a=
-nd
-resuming around memory_holder_trigger_pgscan():
-
-kworker (pgscan_wq_cb)            syscall (test_oomd_reactive)
-----------------------            ----------------------------
-__sync_fetch_and_add(
-    &pgscan_samples, 1)
-                                  wait_pgscan_samples() sees >=3D 1
-                                  stop()
-                                    sampler_running =3D 0
-                                    bpf_timer_cancel(&elem->timer)
-                                  memory_holder_trigger_pgscan()
-                                  start()
-                                    sampler_running =3D 1
-                                    bpf_timer_start(..., 0, 0)
-if (sampler_running)
-  bpf_timer_start(..., 1s, 0)     <-- overwrites 0-ns immediate timer
-
-If stop() runs after pgscan_wq_cb() passes its initial sampler_running chec=
-k,
-the callback continues updating oomd_pgscan_state and incrementing
-pgscan_samples after stop() returns.  Because bpf_timer_start() and
-bpf_timer_cancel() are not mutually serialized, pgscan_wq_cb() can also pass
-the callback check in bpf_timer_start() before stop() cancels the timer and
-leave elem->timer armed past stop().  Finally, start() leaves sampler_runni=
-ng
-set to 1 if bpf_timer_start() fails (for example, with -EINVAL after a
-concurrent stop() cleared the timer callback).
-
-Tracking an atomic generation counter across start()/stop() and checking it
-before sampling and re-arming would fence stale pgscan_wq_cb() runs.
+Documenting this cgroup lifetime change in the commit message would help
+reviewers and anyone bisecting or backporting the patch.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797549893.gi=
-t.bgardon@google.com?part=3D12
+t.bgardon@google.com?part=3D25
 
