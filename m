@@ -1,69 +1,70 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 083E6606A32C
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 23:53:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2159E606A31D
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 23:54:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mPvUzg6L
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GqsHDdb3
 Received: by kanga.kvack.org (Postfix)
-	id E19166B0644; Thu, 17 Dec 2026 18:53:32 -0500 (EST)
+	id 0D2CB6B0709; Thu, 17 Dec 2026 18:54:01 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id DF0596B0645; Thu, 17 Dec 2026 18:53:32 -0500 (EST)
+	id 084096B070A; Thu, 17 Dec 2026 18:54:01 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D2E746B0647; Thu, 17 Dec 2026 18:53:32 -0500 (EST)
+	id EDBF26B070B; Thu, 17 Dec 2026 18:54:00 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id AC50E6B0644
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 18:53:32 -0500 (EST)
-Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 3C2C71204A7
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 23:53:32 +0000 (UTC)
-X-FDA: 85555129464.29.0B9CC1D
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf24.hostedemail.com (Postfix) with ESMTP id 8598B180002
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 23:53:30 +0000 (UTC)
-Authentication-Results: imf24.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=mPvUzg6L;
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id CADCF6B0709
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 18:54:00 -0500 (EST)
+Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 69EBE1C3CC3
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 23:54:00 +0000 (UTC)
+X-FDA: 85555130640.02.72C0DCC
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf09.hostedemail.com (Postfix) with ESMTP id B663E140013
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 23:53:58 +0000 (UTC)
+Authentication-Results: imf09.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=GqsHDdb3;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf24.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf09.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797551610;
-	b=dPusySTlYZspkawbHiqTqKugnvor0yCMxQVoWPcBZVg+ff1YAnJ/ClMZc9qNt46bejvhi3
-	PXK0RzdpfDkBNrJPIqFIg8RbjuqzAJX60St70WZSiZKvTieu0xqtKBYrDa6xQ66MJ6D/yA
-	RuK69wev3rhsaRt4dUBCaOccBGY7xAU=
+	t=1797551638;
+	b=08p4YWDmtWwqpI+HDFamm/RLJCbV9WUdh+ReJXRtTdgg/ZIDhZdUitatsWLSktlE1g8JnB
+	hQFX3mKVLXhW3i9SbxkdQ8SCYGGU13LaLD7Y8a6TDrukJCoxIlSDYQ2wkMYS2Fpqx/uuwi
+	3uf66+L+gDxjwj9837nS9VDD6d3zy/A=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797551610;
+	s=arc-20220608; t=1797551638;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=M1CLUJCsGq7r57JRwobyRhLhX5dIC311nK5qB0PtvzE=;
-	b=rEiAzwP53aRyqyBZWPLLlmk9ZblQ0VC/txaR9EwT1+Lwq0tBLehTI6GIujbK2X+umrgzIK
-	gbQvlcn1V7tCl4pme5b39yuDchmCicDjmMCWFWYWf3TnshX+QeTvk2oQDQ8tWvkPgWer+2
-	1dxhwnlEdSBiwgR9q5FvElnN7MnkFIY=
+	bh=L6CpCzVIUp096BnyFxCXOba0lz8I8Px6dOB4tat+U1c=;
+	b=7LWkUmNGOvjyOr6TFAu+x2wsyOXdVJHwWbGWFziJjqpcx28xF05Gx+AjWVTjdP2urKW4/O
+	EnvAkx1Kl3ylmqJnutweRst+8H2jBENXqlVWO9j9xoNLWwFAWc1o7T65kEApRFEJr9nWTt
+	/unZueYuF1mlN6UVOCKuUI21nJUnx5k=
 ARC-Authentication-Results: i=1;
-	imf24.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=mPvUzg6L;
+	imf09.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=GqsHDdb3;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf24.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	spf=pass (imf09.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 11FF94321C;
-	Thu, 17 Dec 2026 23:53:29 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D5851F000DC;
-	Thu, 17 Dec 2026 23:53:27 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 799FD6141E;
+	Thu, 17 Dec 2026 23:53:57 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7EB7F1F000D9;
+	Thu, 17 Dec 2026 23:53:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797551609;
-	bh=M1CLUJCsGq7r57JRwobyRhLhX5dIC311nK5qB0PtvzE=;
+	s=k20260515; t=1797551637;
+	bh=L6CpCzVIUp096BnyFxCXOba0lz8I8Px6dOB4tat+U1c=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=mPvUzg6LxQSHRUL728TzpTiwP8p1zO5tYt6lClD4Spt/GHjJi+wTLQyCiOfQAAZDM
-	 OdWj++P2Py8U5LRWZqRugxtz00RTfm2NUierfdIlapd0582ZSQtQ7JdUrUfJcSyULJ
-	 K98kmlzzPcraGXyfzjHlwJZGbQyXTpmmUPfRkzkM/jXpH2ecF+eZYICRAc7XGidGLl
-	 YJZLx+AXDWEuQqCw7ydkax+FFuhSyEPANxWVNIa3+R6f6aixUH5h+WSjOr/7fTa+Uy
-	 LiufeUP7HN+Ls0fWAa4WpQKEqgLpNrxSG0ZF9uopvgBQ2oy5Y4MjELHPn37CFg1lln
-	 KbEd0aYgYZ8IA==
-Message-ID: <sashiko-outbox-276426@kernel.org>
+	b=GqsHDdb3gTsAu1tKFZaaglSO6xdCTw3yentw989S4wChWaMYQIpg2wWzFps0AC/JU
+	 pfUMCZpolCISgU33Yi0nZLQJrcSZYzsnF7ax4uPzY3w2PqC56No0Sw/CbCow7R6frf
+	 DhSlnfwFmvSi8VizO8ICNSYspoKZBiA9JncmJz9Zvl23HDocEmV3PIOUyRp0h3NuLU
+	 aEKzWC1jJ0fCrgtdHKvHgg84SFkl1KY8SvfTNB40fuuxGhJnWjUuBZ3VHE5JYdgqNi
+	 2jbESCC3kqSKueOTwsG7dJu0C04L8DMNKIo9uGbUf006I6u0DS+6t4VbFAPNszxqJk
+	 fMbDcOREZwyCw==
+Message-ID: <sashiko-outbox-276427@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf-next v6 05/36] mm, bpf: introduce BPF OOM struct ops
+Subject: Re: [PATCH bpf-next v6 23/36] bpf, preload, oomd: add generated
+ lskel headers for threshold policy
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ben Gardon" <bgardon@google.com>, "Alexei Starovoitov" <ast@kernel.org>, "Daniel
  Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>, "Andrew
@@ -82,26 +83,26 @@ Cc: "JP Kobryn" <jp.kobryn@linux.dev>, "Eduard Zingerman" <eddyz87@gmail.com>, "
  Down" <chris@chrisdown.name>, "Peter Zijlstra" <peterz@infradead.org>, "Steven
  Rostedt" <rostedt@goodmis.org>, "Masami Hiramatsu" <mhiramat@kernel.org>, "Mathieu
  Desnoyers" <mathieu.desnoyers@efficios.com>, "Ingo Molnar" <mingo@redhat.com>, benbwgardon@gmail.com, bpf@vger.kernel.org, linux-mm@kvack.org, mkoutny@suse.com
-In-Reply-To: <e3b366771e24d944a0945bdbe59d0a5059bed895.1797549893.git.bgardon@google.com>
+In-Reply-To: <53726c8d67d68f49e0ce213a6dd90062da3f6039.1797549893.git.bgardon@google.com>
 References: <cover.1797549893.git.bgardon@google.com>
- <e3b366771e24d944a0945bdbe59d0a5059bed895.1797549893.git.bgardon@google.com>
+ <53726c8d67d68f49e0ce213a6dd90062da3f6039.1797549893.git.bgardon@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 23:53:26 +0000
-X-Stat-Signature: i4k1ywftgoxdtiqns64ciqxruw4ik4zc
+Date: Thu, 17 Dec 2026 23:53:55 +0000
+X-Stat-Signature: 3axt4mxmaxa746bz4hjshhnaat5mgfm1
 X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Rspam-User:
 X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 8598B180002
-X-HE-Tag: 1797551610-241757
-X-HE-Meta: U2FsdGVkX1/mzKtcztDAjjLzSOybvQbKim7eBk6DeTDzniIvSjpZtJ1nDGl8KQVxMnMTezxBJdqpKOhc7CjhKOpw9aOlt6QEMjr+hXqfEKa1YvVOLyU5y9sxBXC+rwanYWWCcJqfw/HhXyVkTsZLVFNGceRbhs/2oVeQUp2+nVVdyUEVv4dwfVAx3ybt/IniSCDRBt8vIMkAFjckJ7i2HgDwsO7bN+xh5z6kTHZ9BUMHCwofKeFhweV47XJBacNrEr2veAKEqBFGZ/4B2jTf2L+rmjNY5E2SOXIZ7lh9JHdxzq1d3gQHqpS/bjBbsmkmBLa7LMgYBnruEE2gnNPqQJ530u7+K8dU8C+Huo97ja2kpdmvzLXJSqqUyfHli6JdCrelP7t+yojnaU4ofvZ40SCHcrC/KPdx9YBc75NjttD7/yGnXvazrk2xgSj0eO9w+K4WShGAxhLGeFSd4vHcHPt2db6JojCpH1bca+OzLSFwknd7k14iESwoGrDgPqPYKQdRZq/Y55VITHYxjOjYpZYE7R6aJp5Du1KVdFGvS9lpkBEOH9oa9vCNUQMPP1EZigAqzhJ9QV3WvwCvhuKc0IZ4KNoj9Zr4TS4brEfal8BejWdbl+GOKnHjWxqd1Vbi5JzHVx+SRW3osMjmI494cbO4t3BxasohHLb0pYqUuIcShe7SGmkDQkpAN8ewWFl8c0njhyn6QuAdVXLBeysVyINIAmnMvRgQsUd8vD5enNKZBhmShREppp0CCfS8vX6q34DJSdAt11D4aJCXhCKu0RlER63JMGIxZ1N+qsZNHZwoEnVnRvMU498GUGGUDJXJSFUPHzWwwdLEE2RexpCNo3RH18Ycdnmq2tOqQJ779Mj8KhoVbj28pVRZDtdqaJnKwki9beZzY8ReZTHrYI9LqJwH8oGetw+oVJbhIlSO7lHNfyguNeBNBtijNFVkGcHCYDA97C9BJqAUShqYfFf
- rFDK1tm2
- 2x6tdNRAFOu5gR48QjBM3p96/70QvILLXqc6uh17i0IB7rsB84H7841mEdoXxktwBaBSrOPjZCHUCRt1xvkv3i+jAqvizzBlbQIyfIWhSFk9nrLnc1FHji+c7mbXTZH047iA2jRvKDifX8L9b25sM7u+3o8bwVNJ7JWi4onIzWwaUrFZdgx0dlCwPjMtIfkQaFHToyRy90139SikZe6seqVSfaLc5q0MWDU+MsUQBmL52kw+a8N8ObepfWJgRUR5UfZmj6yPOB9el+uQvwXSTBviIPjR51Lt02erd3rrkqp7HIbpzJdiwdtay4sWTWLrwiyLVyvZKx3/D84NbTJphDrJAp1ruBr2i1idnRX1j2u2vF8SBtHJgWMYm4V6iNQiWienxyC3Yd95ZOOSrQ9rMgepLvLOQr6ODjO16TV+iZ8bICgQtt6lDuoQiIKG9D5WY6bz4fDIccXCjLyguF1tbikmlPFcRUq9VGg2gw9Z6ymwi/imjLEr3CyPCceFZbb/FfbI9ESjz/mSc5Fr0Wneccu2kjgAEawMQKBYwXzco+vGr2le8Va16pyBfYxjJVd42jJ0hyrASCzU8lX5+UmqFivQ4j42poptIwTAYVUnFP2p86vFHYBuK1SD31xsj3b7RlHjQ58Uj1oTWya+353d3OeebHBKN3wprpTXAwG+GEKrD+gEIIJ9ADQhSM7J0r7bZNRMr0nFYeGLQDi0RTDqn4dGEp/EZhl2w4Drtfs4CwO+8WDjm6umLgOBKB9xMt7KNQkCofknfsFW0tX/tb7+rRZ47MoMXkzX/hK2pfuCdQVsRMIR+DXR1FbGMQDazLSFwIAdBCpk2NYEosRRuhsGurn75tiU3DMhA3EB/VGo+PrVVT0z0nkPUPdzKhA==
+X-Rspamd-Queue-Id: B663E140013
+X-HE-Tag: 1797551638-343803
+X-HE-Meta: U2FsdGVkX1973kIf97bnT+16x6ekQuBcnf8Pyu08cgVCf/P/aznNAgerP6yqPVyNcLrK3w0wY3fAqEtcRrZYQgyrNFqXCTwFFXMSz9R1cknqzD+46GoeXYeh8cP1THCiCvhvY2+O5eqx3Jq83Oc5j7Tnq17k4nPH0UUlbtSlBZlMDnck3a7oLYTvba9MOULw9nx2KN6X8tcM/hEIRoKHovU7hsRI0EoA05ylm9ia/ZG8yvRmuZzlCU6EvSY7xVAFeftjQKcZXMN3IP/L8u7sj6xEsEleBIdwg2paY8eciRR1uiEQS+6MzL24QkSAw0Hqv0WUtxhAKObGs8dzTEMqMKs6/L6bvLbTjYbgoLz7o/MTM4VIHCbRZQWjsYRe/uHmTskqjg+mKnDS61sxT8H+TXNCzsTVg2rLsFRrIj1Y0C5pNcGxeJi1MqnzQ6tNk6kWDPCCejpR5vHJQ3MuXqlYYzWv49YZVyaoP0i1ffPYGMspkWmPzX2yVHbuLdM7/+IIQtsMbRzIQ1phu/CSZp2kimNjPv03gCBXGVbbnWQj5+i8LihJC3zftK8Lbz7Zp7EJx2hDzgO1PbZoEf11FT5JV0BbaIWY7W5n5jLmhGdrf2Luh7d/0gszKvA8E7Hu8ml/jC9Gapjtx/+hzV89J+++CEcf/bD9A9Cearhox2u97UzvbqBvNJlwWmA+KstHKEmu8mvqKXp4i6ePrYHbB0zCSTrFiFizCDLBxbFTmbiCmqPFJCVX2BFhz5dyJ6q3PvjoTOOTlxFymwb3YPKxXxQVZ0AjQap7+6DXB7HnnsG0bfACZJhpK9WU7FG2YicTWOv5jJHqlG3j3psSepRxz97x1oiFIZX5ZKSIz7Sh12g9qge+4apcm7hlw82aa86Omnn5FTlHVXBRqN//RHRdRJxmYic5KjcVQkY3ypw94Hf3MTrWv87G0UvoF6KRUuRj1sUQxa0wHPmjoj0M+PCQ6DV
+ A15MgW/X
+ JR6nuttvEHVVCLwYfkittth37VnpUD6o/Mc7Zq1XeCOfBwXo6TwISze6jhlqHOHmmBMI/5tO/O4BUKrZLirxr2K2LvNfwBKLSFtOJO6xRQG1bPeQkx1C01lUOQEnvNkdr3dincsKAkY4tfmZb7R7TXhoDw3w7UI55n0swqOJ8FgCJJOESfkqvZQs4mf/tEZCGKwkeH7UHywUQGfopL/gdTPntvq8ZDXubMfTFbTQnKDPSVzs1M8Zu0s/Ca2vM9e23QVvhhMcFNxU62AjWmaJo0hXTEDIy5ee71kyIlxx5ss9xUDIQuqZS75nqMl8lgPXdYiEu4diOLskohbyYTopVUBArkqe8id7Kpw5E2v0GkjaFtUv+I8lg+UPpMYg4bxfG0f2NnKeuV6LhaYpeOuX2O3CVLHuJxkSJhcpo6VKtG9RfT64N6PWrxpbwoZcUdBsOZ4OXB3rRuV0c1qnPx3H0BE5V4n3sRjPNz9RUu+/O4WJ8vsk8vMEk8uBOIt8b67faOrai+rv0lchUK3Ix+TlHuCWWeNSsomXIabopCFS5vMBMicLZZeOjNQ+zAoaX9Wk/DPNtih/HiJlsi/HYZT7dsQonkChY9Yt1RzE5JZNUulNexOa+KlWkTwJFuY27MgHZypdxKFeuFWvDBeQq8wBMhpifKQyVHbDiXUPhPpYsRe3CxFmY4Ga9SK+s4RfqM10OlfrvduBis8b1YGSQMiCuBmq/BzGpmwg67ZXNQIHHMb+3qB/RFnBtl8ws1x5XG+z58ftMw6e8sJ9oqUNxftPwlJf5PEe5//hrV+4myVgoW2npjZ1z6leWxhNpPcH2+U9D9bh4HpIdl2dLPNzUSvnUTCq5hhd8AMMzltUm
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -110,79 +111,126 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] mm, bpf: bpf_handle_oom() runs under oom_lock in allocating
-  task context
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] bpf: oomd_threshold lskel resolves vmstat globals via BTF
+  instead of kallsyms
+- [Medium] bpf: reclaim_wq_cb() non-atomic queued_gen load allows
+  duplicate work runs
+- [Low] bpf: commit message misdescribes oomd_reactive lskel header diff
 --
 
-commit f8c1a037459cd6fb9929bece34691d37f0ca3618
-Author: Roman Gushchin <roman.gushchin@linux.dev>
+commit ffe91a028757012f937cfb2b07b5037cd7e59309
+Author: Ben Gardon <bgardon@google.com>
 
-mm, bpf: introduce BPF OOM struct ops
+bpf, preload, oomd: add generated lskel headers for threshold policy
 
-This commit introduces the bpf_oom_ops cgroup struct_ops (CGROUP_OOM_OPS)
-and invokes attached BPF OOM policies from out_of_memory() before falling
-back to the in-kernel OOM selector.
+This commit adds the precompiled big-endian and little-endian light
+skeleton headers for oomd_threshold.bpf.c and refreshes the reactive
+policy light skeleton headers.
 
-> diff --git a/mm/bpf_oom.c b/mm/bpf_oom.c
+> Add precompiled little-endian and big-endian light skeleton headers
+> generated from kernel/bpf/preload/oomd/oomd_threshold.bpf.c via
+> `bpftool gen skeleton -L`, and refresh the reactive light skeleton
+> headers to include proactive_min_priority and skipped_min_priority.
+
+[Severity: Low]
+Does this commit actually add proactive_min_priority and
+skipped_min_priority to the reactive light skeleton headers?
+
+Both were already added to oomd_reactive.lskel-{big,little}-endian.h in
+commit "bpf, preload, oomd: add proactive_min_priority to reactive
+policy".  Here the diff to the reactive headers only shifts BTF
+line_info line numbers for oomd_common.bpf.h after commit "bpf, preload,
+oomd: add free memory threshold policy" added lines to it.
+
+> diff --git a/kernel/bpf/preload/oomd/oomd_threshold.lskel-big-endian.h b/=
+kernel/bpf/preload/oomd/oomd_threshold.lskel-big-endian.h
 > new file mode 100644
-> index 0000000000000..947fa39aa4ef2
+> index 0000000000000..970d943e69054
 > --- /dev/null
-> +++ b/mm/bpf_oom.c
-> @@ -0,0 +1,214 @@
+> +++ b/kernel/bpf/preload/oomd/oomd_threshold.lskel-big-endian.h
+> @@ -0,0 +1,1577 @@
 
 [ ... ]
 
-> +bool bpf_handle_oom(struct oom_control *oc)
-> +{
-> +	const struct bpf_prog_array_item *item;
-> +	struct bpf_oom_ops *bpf_oom_ops;
-> +	struct cgroup *cgrp;
-> +	int ret =3D 0;
-> +
-> +	lockdep_assert_held(&oom_lock);
-> +
-> +	if (!cgroup_bpf_enabled(CGROUP_OOM_OPS))
-> +		return false;
-> +
-> +	cgrp =3D bpf_oom_cgroup(oc->memcg);
-> +
-> +	bpf_cgroup_struct_ops_lock_sleepable();
-> +	while (cgrp && !(READ_ONCE(cgrp->self.flags) & CSS_ONLINE))
-> +		cgrp =3D cgroup_parent(cgrp);
-> +	if (!cgrp)
-> +		goto out_unlock;
-> +
-> +	bpf_cgroup_struct_ops_foreach(bpf_oom_ops, item, cgrp, CGROUP_OOM_OPS) {
-> +		ret =3D bpf_ops_handle_oom(bpf_oom_ops, item->cgroup, oc);
-> +		if (ret > 0)
-> +			break;
-> +	}
-> +
-> +out_unlock:
-> +	bpf_cgroup_struct_ops_unlock_sleepable();
-> +
-> +	return ret > 0;
-> +}
+> +\x79\x63\0\x20\0\0\0\0\x15\x60\x02\x01\0\0\0\0\x18\x16\0\0\0\0\0\x03\0\0=
+\0\0\0\0\
+> +\0\0\x08\x79\x11\0\0\0\0\0\0\x5d\x16\x01\xfd\0\0\0\0\x7b\xa3\xff\xd8\0\0=
+\0\0\
 
 [Severity: Medium]
-As reported by Shakeel Butt on v4 [1], should BPF OOM handlers still run
-synchronously under oom_lock in the allocating task's context?
+Can the plain load of elem->queued_gen in reclaim_wq_cb() (embedded in
+both oomd_threshold.lskel-{big,little}-endian.h) allow two back-to-back
+executions of reclaim_wq_cb() for the same generation?
 
-out_of_memory() invokes bpf_handle_oom() directly in whichever task hit
-the OOM while holding the global sleeping mutex oom_lock and allowing
-sleepable callbacks.  Under heavy memory pressure and CPU contention, a
-low-priority or CPU-throttled allocating task can delay OOM handling and
-contend on oom_lock.
+bpf_wq_work() runs in preemptible kworker context after the workqueue
+core has cleared WORK_STRUCT_PENDING, and reclaim_wq_cb() reads
+elem->queued_gen with a volatile load without clearing it:
 
-Running BPF OOM handling from a dedicated high-priority non-blocking
-context with memory reserves, while keeping the synchronous OOM killer as
-a last resort, would avoid these scheduling and lock delays.
+kworker (gen 1)                   CPU1
+bpf_wq_work()
+  /* WORK_STRUCT_PENDING clear */
+  /* preempted before reading */
+                                  stop() -> start() /* active_gen =3D 2 */
+                                  timer_cb()
+                                    elem->queued_gen =3D 2
+                                    bpf_wq_start(&elem->wq, 0)
+  reclaim_wq_cb()
+    gen =3D elem->queued_gen /* 2 */
+    bpf_out_of_memory(...)
+    bpf_timer_start(...)
+                                  bpf_wq_work() /* 2nd queued run */
+                                    reclaim_wq_cb()
+                                      gen =3D elem->queued_gen /* 2 */
+                                      bpf_out_of_memory(...) <-- duplicate
 
-[1] https://lore.kernel.org/r/axXpDb8UmPWEXZAm@linux.dev
+Because the first worker leaves elem->queued_gen set to 2, the second
+queued work item also matches current_gen() and runs bpf_out_of_memory()
+again concurrently with the newly armed polling timer.
+
+Atomically consuming elem->queued_gen via
+__sync_lock_test_and_set(&elem->queued_gen, 0) in oomd_threshold.bpf.c
+and regenerating both lskel headers would ensure a redundant work
+invocation exits immediately.
+
+[ ... ]
+
+> +\0\0\0\0\0\0\0\x29\xc0\x18\x16\0\0\0\0\0\0\0\0\0\0\0\0\x61\xb0\xb7\x20\0=
+\0\0\0\
+> +\0\x0d\xb7\x30\0\0\0\0\0\x0e\xb7\x40\0\0\0\0\0\0\x85\0\0\0\0\0\0\xa7\xbf=
+\x70\0\
+
+[Severity: High]
+Does the generated loader bytecode in both
+oomd_threshold.lskel-{big,little}-endian.h resolve vm_zone_stat and
+vm_node_stat via BPF_FUNC_btf_find_by_name_kind (0xa7) with
+BTF_KIND_VAR (0x0e) instead of BPF_FUNC_kallsyms_lookup_name?
+
+In oomd_threshold.bpf.c, both symbols are declared as extern const char
+rather than extern const void:
+
+kernel/bpf/preload/oomd/oomd_threshold.bpf.c:
+  extern const char vm_zone_stat __ksym __weak;
+  extern const char vm_node_stat __ksym __weak;
+
+Because const char has a non-zero BTF type_id, bpftool emits typed BTF
+variable lookups.  However, vm_zone_stat and vm_node_stat in mm/vmstat.c
+are non-percpu global arrays, which pahole omits from vmlinux BTF on
+standard kernel builds (scripts/Makefile.btf does not enable
+global_var).
+
+Since both externs are __weak, the loader silently zeroes them on
+-ENOENT, so bpf_ksym_exists() always returns false.  As a result,
+base_free_bytes() always returns -ENOENT in host-wide mode
+(base_cgid =3D=3D 0) and on uncapped memcgs, preventing oomd_threshold from
+ever triggering proactive OOM.
+
+Declaring both symbols as extern const void __ksym __weak in
+oomd_threshold.bpf.c and regenerating both lskel headers would switch
+the loader to kallsyms lookups.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797549893.gi=
-t.bgardon@google.com?part=3D5
+t.bgardon@google.com?part=3D23
 
