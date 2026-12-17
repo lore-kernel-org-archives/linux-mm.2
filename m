@@ -1,95 +1,119 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 19000606A323
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 14:10:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D16B7606A32E
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 14:13:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=P1PmCi1z
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AAaQvN0f
 Received: by kanga.kvack.org (Postfix)
-	id 09D4A6B05B8; Thu, 17 Dec 2026 09:10:58 -0500 (EST)
+	id A30866B05B6; Thu, 17 Dec 2026 09:12:59 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 075576B05B9; Thu, 17 Dec 2026 09:10:58 -0500 (EST)
+	id 9C9E46B05BA; Thu, 17 Dec 2026 09:12:59 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id ECD976B05BA; Thu, 17 Dec 2026 09:10:57 -0500 (EST)
+	id 8DD836B05BB; Thu, 17 Dec 2026 09:12:59 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id C6FA26B05B8
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 09:10:57 -0500 (EST)
-Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 46726A02EE
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 14:10:57 +0000 (UTC)
-X-FDA: 85553661354.19.7EEB2F6
-Received: from mta1.migadu.com (out-252.mta1.migadu.com [95.215.58.252])
-	by imf24.hostedemail.com (Postfix) with ESMTP id E2CA1180011
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 14:10:52 +0000 (UTC)
-Authentication-Results: imf24.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=P1PmCi1z;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf24.hostedemail.com: domain of usama.arif@linux.dev designates 95.215.58.252 as permitted sender) smtp.mailfrom=usama.arif@linux.dev
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 6D9526B05B6
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 09:12:59 -0500 (EST)
+Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id ADA8F1C34B5
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 14:12:57 +0000 (UTC)
+X-FDA: 85553666394.08.245BBC9
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf25.hostedemail.com (Postfix) with ESMTP id 1EAD7A0010
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 14:12:55 +0000 (UTC)
+Authentication-Results: imf25.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=AAaQvN0f;
+	spf=pass (imf25.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797516653;
-	b=wZW6Rf6txLaNxX7LU+2rk3iE4OpEyZT6T4Y8GWdcc7w6udqYsTVWJ50mRInksIqwYoJkMJ
-	aL7uEFk/Pn3ml+8lN06unBcWOrRZIzA32tsel90QrVXXNG6sm5qFt4qpO9mJd5YWlVWyk2
-	0Yb3MVfasTLRFAB1E/N9hlsat0Scc9s=
+	t=1797516776;
+	b=vc9czOKzskENv7skp3nwejPljVeJqEDqmE8zvmF6bF9LhSelP0IsJ+rV6kD67xn+KNkVSA
+	6Jr8eHaR27ywHxqkoBpgGuBd4ehXRKpfrBF3y5TC0gfU07mh+smAC4liY82fZ4Pr9zY6Vj
+	OEOv5iNTlb8YSuHB6ICuhcg8sOGGehw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797516653;
+	s=arc-20220608; t=1797516776;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=UenvK6BOQ0bNAv2BHbtBtDsZg6tp7B1f0EKBk5muBa4=;
-	b=64ckqqc0QxE54L+3LwX/Kiwt0hZ3xwocs1Iuq05VkbxVEDQ0rPw0zzsd2c4zdIKm7/dRTI
-	o1o7loORtR/ywAX7lg602oCMxsTQjkbdbsumugmxoTrP98xMjCPbd/6WaD9ehXc4K6eIL0
-	eWYO6s3SuxMI7668UXXWH/PegG8n9Ys=
+	 content-type:content-type:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=4Lm7juT0z6ocDJzdcikOQe00X9lXnusaUcYvdC7HtoI=;
+	b=V4HXl95LOSUAjk3kXmaf/Z6XbcOuiMNpKtV6q4TTZd69mSB2sTlFZ7qLCgM6zYE6zm6dSB
+	DWzFKMMlU/8LWTvQ3V+3TNcPi9wu2GbTi0OfMEtrocbVsD26H7k+R0+e/VSvvdG1b4ujmn
+	eb1Sjb93sVTyM2+l+hp2k06Rq4VF/4A=
 ARC-Authentication-Results: i=1;
-	imf24.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=P1PmCi1z;
-	dmarc=pass (policy=none) header.from=linux.dev;
-	spf=pass (imf24.hostedemail.com: domain of usama.arif@linux.dev designates 95.215.58.252 as permitted sender) smtp.mailfrom=usama.arif@linux.dev
-X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=xqABpg4C2BcZABxz7KWCOu9YXFJOwoR1ZJJ6dVOKpO0=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797516650; v=1; x=1798121450;
- b=P1PmCi1zbo9ioUoIKEUzjqHqbfANs/PmO3wpTVHp5388PPm5ys911X+2WN39Um0K5U5ugJpl
- /adXtqX9YA98I8HaZY4/QPIPRgNphspqSBma94hj2wyyVImk9LO3/CkNWfeAL0xCBTM0CCK1jqX
- cilW+R3S14Xs/pmw1HUHRU8A=
-X-Envelope-To: linux-mm@kvack.org
-Received: by mta12.migadu.com with ESMTPS id 2163cee4e1bdcc2d;
-	Thu, 17 Dec 2026 14:10:50 +0000
-X-Mizu-Trace-ID: 2163cee4e1bdcc2d
-X-Migadu-Flow: FLOW_OUT
-From: Usama Arif <usama.arif@linux.dev>
-To: Herbert Xu <herbert@gondor.apana.org.au>,
-	linux-crypto@vger.kernel.org
-Cc: davem@davemloft.net,
-	terrelln@fb.com,
-	dsterba@suse.com,
-	hannes@cmpxchg.org,
-	yosry@kernel.org,
-	nphamcs@gmail.com,
-	chengming.zhou@linux.dev,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	Usama Arif <usama.arif@linux.dev>
-Subject: [PATCH] crypto: zstd - Reuse the compression context for one-shot requests
-Date: Thu, 17 Dec 2026 06:10:46 -0800
-Message-ID: <20261217141046.3875611-1-usama.arif@linux.dev>
-X-Mailer: git-send-email 2.53.1
+	imf25.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=AAaQvN0f;
+	spf=pass (imf25.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 7875D618A6;
+	Thu, 17 Dec 2026 14:12:55 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BCDF61F00936;
+	Thu, 17 Dec 2026 14:12:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797516775;
+	bh=4Lm7juT0z6ocDJzdcikOQe00X9lXnusaUcYvdC7HtoI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=AAaQvN0fQ0nub3Lz7+EhLZNYzQc8wwkfUQGbsFDRFxsf3UTegI6ZSwfkFCp8G2DcF
+	 eBPNK5EO8jFk6SqDCk0cbUcZiWw45JmmAXC2tvN/OWe5ZTg0KHmSCtQ1bR2RXtdoZo
+	 /t5vhvZK49KIMLAuQp6c5K2lrmY/B0oLHnoL57MUMQVXe0ZgP07t/BCngSMiReA0f3
+	 ujdQNIfHgu3MZbNtKppDCFqi7AZ3RIiZ2hMVvs/7+Q9en2YmWRXpv0uwmcqYqSar3o
+	 4Je1mb9Z7DbI0DPto5IBhQ/OQ3sJkX/fO/DJpFXeWY2bLKrwGwFxlBADJtPbKusM0N
+	 /QDlEnRZ5d36Q==
+Date: Thu, 17 Dec 2026 14:12:43 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
+	Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
+	Gregory Price <gourry@gourry.net>, Ying Huang <ying.huang@linux.alibaba.com>, 
+	Alistair Popple <apopple@nvidia.com>, Andrew Morton <akpm@linux-foundation.org>, 
+	Balbir Singh <balbirs@nvidia.com>, Yang Yang <yang.yang29@zte.com.cn>, Xu Xin <xu.xin@linux.dev>, 
+	Xiaokai Ran <ran.xiaokai@zte.com.cn>, Oscar Salvador <osalvador@suse.de>, 
+	Dan Williams <djbw@kernel.org>, Andrey Ryabinin <ryabinin.a.a@gmail.com>, 
+	Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, 
+	Suren Baghdasaryan <surenb@google.com>, Chengming Zhou <chengming.zhou@linux.dev>, 
+	Hugh Dickins <hughd@google.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
+	John Hubbard <jhubbard@nvidia.com>, Saurabh Sengar <ssengar@linux.microsoft.com>, 
+	Wei Liu <wei.liu@kernel.org>, Naman Jain <namjain@linux.microsoft.com>, 
+	Michael Kelley <mhklinux@outlook.com>, Roman Kisel <romank@linux.microsoft.com>, 
+	Dave Airlie <airlied@redhat.com>, Gerd Hoffmann <kraxel@redhat.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, "Liam R. Howlett" <liam@infradead.org>, 
+	Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
+	Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
+	Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
+	Anshuman Khandual <anshuman.khandual@arm.com>, Vlastimil Babka <vbabka@kernel.org>, 
+	Michal Hocko <mhocko@suse.com>, Jens Axboe <axboe@kernel.dk>, 
+	David Howells <dhowells@redhat.com>, "Matthew Wilcox (Oracle)" <willy@infradead.org>, 
+	Jan Kara <jack@suse.cz>, Muchun Song <muchun.song@linux.dev>, 
+	Dave Jiang <dave.jiang@intel.com>, Steven Price <steven.price@arm.com>, 
+	Rakie Kim <rakie.kim@sk.com>, Mel Gorman <mgorman@suse.de>, 
+	David Rientjes <rientjes@google.com>, "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, 
+	Kemeng Shi <shikemeng@huaweicloud.com>, linux-mm@kvack.org, linux-cxl@vger.kernel.org, 
+	Vivek Kasireddy <vivek.kasireddy@intel.com>, Wei Yang <richard.weiyang@gmail.com>, 
+	linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, Sashiko <sashiko-bot@kernel.org>, 
+	stable@vger.kernel.org
+Subject: Re: [PATCH 01/28] mm/migrate_device: don't block on folio locks when
+ splitting
+Message-ID: <ayPt1KCwifBKhFBC@gremlin>
+References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
+ <20261216-fixes_core_4-v1-1-294d43c772ab@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: E2CA1180011
-X-Stat-Signature: 3ejxpbi4pydmsr9gym8tfy9fxgg9zji4
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261216-fixes_core_4-v1-1-294d43c772ab@kernel.org>
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 1EAD7A0010
 X-Rspam-User:
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Stat-Signature: a3cybr6zg831pa8jdntut1f9hrdda8t8
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1797516652-719718
-X-HE-Meta: U2FsdGVkX1//bkFkiESM06VXnj26WHShEmvhABqw0tssnAiEw+TcqEq9KMaofcKBV/QbNzGumzEqMQ0Ipxy//6zR8NlgtmLzVE5qPPds7FYpDHWF0c/abUAHoQ5H+1a8j4X026EFUFjPJ5VoIwrlMFDSxnAvEFnbPpyuNuvHcr+g5K5Dv79bG2mJ2rs2mLE5Y+Bj707dZ+vXcogUCp+3XMhL9Rd/4QB+c34ZnfnMo6AJqJGk67uygNJ9erusM/AX4V+NFXkWrvUfexGSi/moVWxcBUokqK/ZVg8rIQne5ogHiobOk/OJb3jaMOTTMxehkOmawUZ8R9ZcDcjwdxoeUBQ6+YuCLKz2bDrP0dEuQoS/c83U5Pmt/WPfzvKbbCQg+2DEsCEAvpbM1Ti8u+eiORBla4UaYMyF6jTODs3yc9ZENA1P4vi4bH0Zx+cLXG1LWHTmdjfHoWlbt6ZNVPMCWTr+hGKX3dVOi0n2BwYEyzZbeUk0u9ljMfZh29t61cfi/ywQwhY8CxkA98FEc8ClDRv7Q5VYCsJd6xVdblC/vI3Cg4weAM3LS+ltmYsz1JDVqWSx3Pf75N1h2aUJAs2nf9pYbVoO7aD93ienz/Px+pcdnF6PBWUqSZuMRR0RbH61Ps/pNPsDk5NZGnOcgB3Ua4dW+gahrvd/e1/Mf6vday26Brb/im0wOew7r/e3sF/BUZy20o7zwYYdwR4qmgfVxUz1A067iAXEaRYLSxBR3+bfon0Lmshlg0+l0U+rMqgCUb8vpYmWdtYTvUJKxZdv3RPxV7YjoX/0Y1Z8/9wpk30cXBEZiGS3J9GcVmZQK57tMrhVLvFVEJG3hyq/EB8l3FFS3W144SRqb2Sxe/lfocd1ll2MzFxDV39i0rq4pIhAo8xcA7YF+8cRD9VVOrfWl6HP5Dc5NbTkz3xqN9V4nMn50T1lNH42H8BEo1F7pIUfaA7upNjqxqqZkmBj6sO
- fi5vyBGi
- qflFysbCq+nwQm+tm46vqGZHYM/hsHAFE/uXtzfX+MH2hMgtm3GKDR8udfpcg3tI4uWqUrgyluoTYiFtXrVO3R02XyYARaYhNDPLma6l/Komyu0/P/md+x3hP+PUkCV5evh1Ix2t7+l3QI3mVS6vLcbZtFZFS/wZ2FjjZE9ju4xfGTPZuPnEB/V2SKnTPP7LKtXJs7f3C5XvwTm1kOFYzrCmagBuHNCJhlRMvt4dw2vOGfDsfu3n76K88N1CidfHBM1+dX6FAvSY3wpXYCEVLOWgSc2IahHLkKHwQqxG+YpjASMimi7slR04Qg3lHb25rDaN9grxNvLanjL8IGf0COkVzxEhsPzbTNDYwkD8GuUWFI8k2NdRY5mFH9NjafYSPDrUQDozxCcr+d7CTD2bkO1NqSMj3rxW8HpNk/5CCTQsJ+zw8cz8IMIKK20XqMDy9jb84
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-HE-Tag: 1797516775-778509
+X-HE-Meta: U2FsdGVkX1+rygrQQrokNllXlvIf/xUrKOUjwDwlrBjwcqUmPusiQtlAGW+6NGB0X6S6YJTat2z6wq9twgunkwBwKwC2vx0dpkEfzIKaZu7ig1udcJwU9z1UadDkx84QPVIZ8S5aZ2RNBzHnxczZCaMqL3uS4OzwxwkpagqjnoreJwD4jSGatf6MGEElwB712ylJlKPzPyEcHYW/znGjEEPTOKSKJFZoQS/v8u0ljuLVYUaXy5NYfedxupnNty+2FfuLoAdU430BUj5G9cpMVaCfjQFbvkhfilXnQGA+hUSGI7vclVADAPxgE0s/NhVyxpqYvoewqr3yChYsZkPROM/BOGGRc3b0nGKZoBCdauL/AO1YbcC1cEh7BASqR12HMUu2fkM66HpeLTKquUifmYnUtE8PA+VplUr7hVeBrnFP0xOlIcL6PMYYYzUAlkE3bzqts1cBcg9kr5EX2L2JGOBDqY59yJdgtzGQkL5wWbC97GOxC5JdiJjKM8YAFASWCPJhO+KGwcLdgxs9tF1tHtdvsj7C8zxT2TsqDxCJNrDRbd83HzP8DxBoWBwb1hb3EZZwWqL6HEISVcpg5aDiY6a+U3RHGMnruqbKFzfANgRH9LVkMC3y+Br5dFgDG4F58t41/7ZZZt5Rknm9Wpf7cFbANEfZo8iYYiAuuujwHYDQywhRZT4jDPR2srFzTZhw2cRmEZVKIJOLNjgjgBrlKvDTeFCD9xCYNEMdM7ktLzhL0+q/U5vCJbCgP86Fo8QlyqcrZPxaLiJck6VtCEouQ06xfb31mAsYPWrHLRBDWhi+vxkxEbTp1cUvzMen/JStawAnGOOuxNQ1pmNo9GbYWn7LKaGBFn2WxPc7IEhDnGj+T6RnYDkkKg9Ms4jYTA7Fe9IoSNtDilAc/CJTr1gQfthgPFPafpZIf88+2hI7FAEShq5c2PvmeJ7pO9IP+u/1gwvnVQZlXmgdEVUFE01
+ gRVIO0/F
+ XEfDtS5tLyhk5lmzmS3NxbUu6I1c86H0O478TvzNhQjyv0FTZAZcbfb60yL6kj4bNobL4KPkp+eIlLlTv9XLm974yDLKYfrr2Cy8/iKUSVVvFsE2NFS3r+ht7CpgiqYMqlFDuQIw3q47wFVco1uw5kV1SUoXztjff7wv/IZKs6WJp5VanGGl2pE1ynmo1r+7lqGDf3rs6zOUDjgD5GKvO10ufY5MBz88g9+4qzMsFXgusngOFAFCJRVwUbus0DX5+Pbx+TFCJW8DeriY+YbY+ZF1Q+AqbdD/+flGjtDViTLLjREKJkiNGnm0/JIUuc7Yqv5gE+o46AzlUxT6heQmggDYbG9aMlqg5WIq+kgU8J+rNi3b0ytk2HP8zivxWkLqx0mZZAZvYcDQxODIo/+qWYxnLcW18JwOg5lKwlCTX96lU9duZD67Swa8Qsr0fH+gv7znmw8vtsg9cGcpwPPwnd9qCPQnzkQew8TQmlBhZIx68Yzpa+9YPgz6piyZLWlVlHpAqqtHfwocJoHXzmwjmwsvmenM4T/kJb/FUxvf024mr9Wf2Y9sn3W6/DNPpcPaLDUGcX911wWYRJ2BN+SORN9aD1UUngGTy3SBYI8bpWq7QFxMoXGmwJsUiBw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -98,87 +122,80 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-zswap compresses one page per request, and every one-shot request sets
-up a new static CCtx in the per-CPU workspace. That is not free: a new
-context has no valid match finder tables, so the first compression has
-to zero them, 48 KiB for a 4 KiB page at the default level.
+On Wed, Dec 16, 2026 at 09:03:01PM +0100, David Hildenbrand (Arm) wrote:
+> In migrate_vma_collect_pmd(), the fault handler still has the fault folio
+> locked, while the function collects and locks more folios.
+>
+> To avoid deadlocks, it only trylocks folios it collects, similar to
+> other migration code that works in batches.
+>
+> However, migrate_vma_split_folio() uses folio_lock() on any large
+> folio other than the fault folio. Therefore, a device-private page-fault
+> can deadlock with a migration that already collected a THP as a whole and
+> now wants to split the fault folio:
+>
+>   CPU0                              CPU1
+>   do_swap_page()
+>     folio_trylock(folio_B)
+>                                     migrate_vma_collect_huge_pmd()
+>                                       folio_trylock(folio_A)
+>                                     migrate_vma_split_folio()
+>                                       folio_lock(folio_B)
+>     migrate_vma_split_folio()
+>       folio_lock(folio_A)
+>
+> No in-tree driver can trigger this as is. But two page faults can deadlock
+> the same way if a third thread zaps folio_A using MADV_DONTNEED at the
+> right time.
+>
+> Consequently, both tasks hang while holding the mmap lock in read mode.
+>
+> Reproduced with a modified test_hmm that migrates larger ranges at once
+> and sleeps in the fault handler: after fork(), the child faults on a THP
+> while the parent migrates that THP and the one before it back to system
+> memory.
+>
+> Let's fix it by only trylocking the folio, and failing the split if
+> trylocking fails. The callers then skip the remaining range, which is
+> fine as migration is only best effort.
+>
+> This has low-medium urgency as we can trigger a deadlock, but the race is
+> hard to trigger.
+>
+> Fixes: 022a12deda53 ("mm/migrate_device: handle partially mapped folios during collection")
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Cc: stable@vger.kernel.org
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-The next request does not need that. zstd_compress_cctx() resets the
-session and the parameters, and every new frame invalidates the
-previous frame's table entries and entropy state, so a reused context
-produces the same output as a fresh one. zram reuses its CCtx the same
-way, and this driver did too before
-commit f5ad93ffb541 ("crypto: zstd - convert to acomp").
+Seems reasonable:
 
-So let's keep the CCtx after a successful one-shot request.
-Decompression builds its DCtx in the same workspace and drops it;
-streaming compression and failed requests drop it as well, to keep
-things simple. The cached pointer is only accessed under the per-CPU
-stream lock.
+Acked-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 
-On a Xeon Platinum 8321HC, which lacks fast short REP STOSB and
-therefore zeroes with a store loop, paging out a 128 MiB memfd of text
-that compresses about 2.5:1 to zswap with MADV_PAGEOUT took 7% less
-CPU time: 2571 ms vs 2763 ms.
+> ---
+>  mm/migrate_device.c | 5 ++++-
+>  1 file changed, 4 insertions(+), 1 deletion(-)
+>
+> diff --git a/mm/migrate_device.c b/mm/migrate_device.c
+> index 3e5bd8a2ee136..d59413d92b089 100644
+> --- a/mm/migrate_device.c
+> +++ b/mm/migrate_device.c
+> @@ -96,7 +96,10 @@ static int migrate_vma_split_folio(struct folio *folio,
+>  	if (folio == fault_folio)
+>  		return split_huge_page(fault_page);
+>
+> -	folio_lock(folio);
+> +	if (!folio_trylock(folio)) {
+> +		folio_put(folio);
+> +		return -EAGAIN;
+> +	}
+>  	ret = split_folio(folio);
+>  	folio_unlock(folio);
+>  	folio_put(folio);
+>
+> --
+> 2.56.1
+>
 
-Where REP STOSB is fast, the tables are cheap to zero. In a KVM guest
-on an EPYC 9D85, compression gets only about 1.5% faster.
-
-Signed-off-by: Usama Arif <usama.arif@linux.dev>
----
- crypto/zstd.c | 17 ++++++++++++++---
- 1 file changed, 14 insertions(+), 3 deletions(-)
-
-diff --git a/crypto/zstd.c b/crypto/zstd.c
-index 76bdaca3273305..58d208208761b4 100644
---- a/crypto/zstd.c
-+++ b/crypto/zstd.c
-@@ -48,6 +48,7 @@ static void *zstd_alloc_stream(void)
- 	if (!ctx)
- 		return ERR_PTR(-ENOMEM);
- 
-+	ctx->cctx = NULL;
- 	ctx->params = params;
- 	ctx->wksp_size = wksp_size;
- 
-@@ -80,9 +81,12 @@ static int zstd_compress_one(struct acomp_req *req, struct zstd_ctx *ctx,
- {
- 	size_t out_len;
- 
--	ctx->cctx = zstd_init_cctx(ctx->wksp, ctx->wksp_size);
--	if (!ctx->cctx)
--		return -EINVAL;
-+	/* zstd_compress_cctx() resets the session and parameters per frame. */
-+	if (!ctx->cctx) {
-+		ctx->cctx = zstd_init_cctx(ctx->wksp, ctx->wksp_size);
-+		if (!ctx->cctx)
-+			return -EINVAL;
-+	}
- 
- 	out_len = zstd_compress_cctx(ctx->cctx, dst, req->dlen, src, req->slen,
- 				     &ctx->params);
-@@ -185,6 +189,10 @@ static int zstd_compress(struct acomp_req *req)
- 		total_out += (outbuf.pos - pos);
- 
- out:
-+	/* Reuse only a successful one-shot context under the stream lock. */
-+	if (ret || stream_initialized)
-+		ctx->cctx = NULL;
-+
- 	if (ret)
- 		req->dlen = 0;
- 	else
-@@ -229,6 +237,9 @@ static int zstd_decompress(struct acomp_req *req)
- 	s = crypto_acomp_lock_stream_bh(&zstd_streams);
- 	ctx = s->ctx;
- 
-+	/* Both decompression paths overwrite the compression workspace. */
-+	ctx->cctx = NULL;
-+
- 	ret = acomp_walk_virt(&walk, req, true);
- 	if (ret)
- 		goto out;
--- 
-2.53.1-Meta
-
+--
+Cheers, Lorenzo
 
