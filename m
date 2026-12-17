@@ -1,159 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7C393606A31D
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 08:30:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D29AD606A32C
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 08:31:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=fpAB/jse
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=IbAI0Tf4
 Received: by kanga.kvack.org (Postfix)
-	id 517356B00EF; Thu, 17 Dec 2026 03:30:25 -0500 (EST)
+	id CBA946B05B4; Thu, 17 Dec 2026 03:31:43 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 4C73E6B05B1; Thu, 17 Dec 2026 03:30:25 -0500 (EST)
+	id C6BD66B05B9; Thu, 17 Dec 2026 03:31:43 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 390296B05B4; Thu, 17 Dec 2026 03:30:25 -0500 (EST)
+	id B5A936B05BA; Thu, 17 Dec 2026 03:31:43 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id 0A92B6B00EF
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 03:30:25 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 8B3C61A0234
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 08:30:24 +0000 (UTC)
-X-FDA: 85552803168.12.112AEC8
-Received: from mail-qt1-f174.google.com (mail-qt1-f174.google.com [209.85.160.174])
-	by imf16.hostedemail.com (Postfix) with ESMTP id 9E366180006
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 08:30:22 +0000 (UTC)
-Authentication-Results: imf16.hostedemail.com;
-	dkim=pass header.d=gourry.net header.s=google header.b="fpAB/jse";
-	spf=pass (imf16.hostedemail.com: domain of gourry@gourry.net designates 209.85.160.174 as permitted sender) smtp.mailfrom=gourry@gourry.net;
-	dmarc=none
+	by kanga.kvack.org (Postfix) with ESMTP id 4963B6B05B4
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 03:31:43 -0500 (EST)
+Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id C761C1A0254
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 08:31:42 +0000 (UTC)
+X-FDA: 85552806444.18.8D7FEC5
+Received: from va-2-113.ptr.blmpb.com (va-2-113.ptr.blmpb.com [209.127.231.113])
+	by imf28.hostedemail.com (Postfix) with ESMTP id B7442C000B
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 08:31:38 +0000 (UTC)
+Authentication-Results: imf28.hostedemail.com;
+	dkim=pass header.d=bytedance.com header.s=2212171451 header.b=IbAI0Tf4;
+	dmarc=pass (policy=quarantine) header.from=bytedance.com;
+	spf=pass (imf28.hostedemail.com: domain of lizhe.67@bytedance.com designates 209.127.231.113 as permitted sender) smtp.mailfrom=lizhe.67@bytedance.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797496222;
-	b=6JjeZbZKX44TGnRe6nQhpgu725Dt+4F+iSUwI+hJBXtct/6xQ0TxYDOP/wtPLDMmHnfrX8
-	llS5W1QLHqV2SM0q7TORSl09gcMstJuwLKsZ6f9uLUAyetjZ3YpSlkSH8lt9EkA8Dbh4KM
-	WtlMSFQMV/DkTW8DHSBVIqMHrgTn1zU=
+	t=1797496301;
+	b=6xzypHg7Ig2GQPKmDhYQfmZ/nyJJK+3akEL8kGWR3ua6+nM4ISAN57r/yu+xLwVKAT5p8L
+	5uBahYQj1P04CI+ULVm/hYbDKvfwDKdmb07MfehVZX6UVTuEvU3lCepErOFhwhd4+zHAQf
+	tbhfIzPjZnLv8vz/WEzAjxVJ299Clrg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797496222;
+	s=arc-20220608; t=1797496301;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=KbVyjZVb/cXTRtpl9sVPJ+N2aPhXnO/w0+hDzZ0C4s8=;
-	b=Z8WIqEpHtT9R3xPu+1eW16USu8WQVExH/dtzRzJrRYOlkv29QJiwduc2KgS3+iuCPyreWj
-	5NWjqPVHUC5687eYM+gUiyLy/7h9v3hmwI1BtZOyxQU/hOZchK3DVVWR0vXV9+zR8aWvcy
-	4ShpiZZIUdbjMCydQLcj8WyiOhwC8tg=
+	bh=tpUURhlGaDUe9tQvl43mWjZEZMO3B1bI3SYGW2lJyp0=;
+	b=n53VzGg1mdLkUDWAzP+WrBK4/lTCYgpnlIfiZYU9PAQ+OMof0GPBrNXyaFYSjSLJquEg9O
+	zf2GAETGYXDAlJXqyfbfQg8I4ts6wF5JNSns3hBFZGLtNd9c4bZNdiMl3G3L59Nz3XuOHF
+	2w4nh40iZ/2k1ne4JtngzuTiviDuo7Q=
 ARC-Authentication-Results: i=1;
-	imf16.hostedemail.com;
-	dkim=pass header.d=gourry.net header.s=google header.b="fpAB/jse";
-	spf=pass (imf16.hostedemail.com: domain of gourry@gourry.net designates 209.85.160.174 as permitted sender) smtp.mailfrom=gourry@gourry.net;
-	dmarc=none
-Received: by mail-qt1-f174.google.com with SMTP id d75a77b69052e-53644ab1f7bso4961211cf.3
-        for <linux-mm@kvack.org>; Thu, 17 Dec 2026 00:30:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1797496222; x=1798101022; darn=kvack.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=KbVyjZVb/cXTRtpl9sVPJ+N2aPhXnO/w0+hDzZ0C4s8=;
-        b=fpAB/jsezF3JtiftRwBw5VDCn+/3pgsbcJTmD46BaL4Md6KKZpW3MVnOCs5BDEqH1C
-         +gFGDjUXmuiZs/CSziwMw8YBaJ24WiE7LozSH6vkmE4Pl7R8cTRkerupeHyCKe3tQyn3
-         wmGv0u7QjUWwXbHoJFXLKcx9X6INFg99C5Vd4DFk+8l8Urxy9QdjjiMTLUF/p/8k1pGO
-         F7N0R8u1lP4OYXYEzeRE7YrDdLYouB6EUR9gm717xy/bsAaY1lNXkMGReWBmtXe9it1O
-         tK60xddUavw43AQZmJ9pa5GEZhRiZ66CicUyC+YZmtKAxcR8UssnDz9IusFxFZ0IF2QZ
-         Pz3g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797496222; x=1798101022;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KbVyjZVb/cXTRtpl9sVPJ+N2aPhXnO/w0+hDzZ0C4s8=;
-        b=pw27WssChdvCb2yJh3NczuQy3DIyHwgt7JgrTKmDDk7dnh0uWGqVxkfH15WrFmy4Ye
-         LUwkywTnIfJr+d4KQNqHgEPLdlHJHVgZ1cfb616V/QHijREbaNkgnc/Bw+E1fZd+42Na
-         uN+elbq7EMzK7ROqq3aXVfpqKB+l/0xfgwbdbhORJ45bBaP88JJlpJgYenKSgUBBRIjO
-         m2kHejrCYBJ3iMp1xUC7RKqXLiraBCB7U1jSZAy5zkyuQZr4ZyWWNEq+tWA6QdLFJ6G2
-         2jjZo8ZGXfr5BJj9vEt7k10Te3BxzYq6KUwpRbFu8B1cM7z2SSMlVclDHCa8aMvSxIi6
-         H8tg==
-X-Forwarded-Encrypted: i=1; AL+hErEYCBEb/mCYyvq16mOPJr+lId5Bxp/agc9ONzcTnT54PVgb5qCHltPGZI6icqcBVxItSQQU2MOnNA==@kvack.org
-X-Gm-Message-State: AB4q+uGQu8afIl/NW6s+EKzZy7kbA89pjd0aSBew8U+3SpN2UsYF6Uis
-	q/QhM9bFLxSyhEYXz6fP03Vm6Z9FVPQv9rEVwf3xjsBn8Frco+JI+1ZgtJ+emnAzwYw=
-X-Gm-Gg: AZFdTZcG+tA0RYQq74RHcp2rwrO3W+9leml+Guil+Ebkh9yaAFaC3FMuaZyi+led3fh
-	TietmhFKWk+JPZ+YsEUNQKOFhkXlGosoLU7W1kKOvL/MpqIvEiLv/FrRko0hHsuIywlZe3BqwAL
-	4uA93m8TVnU+Z5JCY2xBBy35ekYdwx0Guwy7ltnO4eLgHOs663vCnQoeJDztnlv6GF4PmTYZSKo
-	UQNvbq00y/tpaROsE3kHJTGrLpVgzdFdEGQRTAsZY2eKkEP6vdKjRjbKnXVyLrX1LF7E7Vb31C9
-	OhHW6VL29vxhnTGn+8KCH1X+moMEUIZFgoYRQV5Z2hXLa4pimCq8HvfbgL1VzEIeb3xseM4Rgb3
-	Yx4IeEkh+eBpgyrKM6v9WkbLZuoKqPPd/Zi25qTxSaWDGUY/JXaYbgbfsr9B2gXaedFyPPPFYVE
-	svZ39O/avpH8Z/ac9FFUMZAmYXmtlw92HMK6yUezlsJQthtBbWGbg5VcgupFmr+l4GeUZRlWI2e
-	+391Qbet0fVHReVFxhEv3R8WYNxL11CVyZy9rfkyF3y4S/FQXmoHfybFFIieHBrV++ZggTWuIdv
-	rk26Tpmns+f4Et9vGwlSCHOVzv0BlEQkJTXvji5WrAGtIg7vqWbW5Zp/1BNRjiz7o0SUVIZVsdk
-	rFc/RIn3X/iTYg1tdZcpbURFZvC4=
-X-Received: by 2002:a05:622a:313:b0:560:3e17:2d50 with SMTP id d75a77b69052e-560508e93edmr13182151cf.2.1797496221608;
-        Thu, 17 Dec 2026 00:30:21 -0800 (PST)
-Received: from [192.168.50.27] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9243584536esm38513086d6.38.2026.12.17.00.30.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 00:30:21 -0800 (PST)
+	imf28.hostedemail.com;
+	dkim=pass header.d=bytedance.com header.s=2212171451 header.b=IbAI0Tf4;
+	dmarc=pass (policy=quarantine) header.from=bytedance.com;
+	spf=pass (imf28.hostedemail.com: domain of lizhe.67@bytedance.com designates 209.127.231.113 as permitted sender) smtp.mailfrom=lizhe.67@bytedance.com
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1797496292; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=tpUURhlGaDUe9tQvl43mWjZEZMO3B1bI3SYGW2lJyp0=;
+ b=IbAI0Tf4w/IoV8nq8uA3ztCj5CDA6TTnQ+LmUKPEhWhOXqQ6SGDz9UIzEK2wWQIIkGKZvK
+ KetQxNrvKA8t6GNp0077JCQny3PgETbTN73+2ed4g5id7vjGj/aZRkI8WApS2YIY/qV5VI
+ t+QNt3gI8ATHBIRSylMAzmms1Pt9nCOylSn2rR44Ip5+3cqkJ7KmmOxmpX+G+xB+XuvbIb
+ cjXUovQ4Zox20Gdekh17IxL/maxP65g3CyMaeb6KBIlCs5QmvL5EXJ2V/epLBmbMfofnts
+ EWe8+OE3x7lGYHOg5Lc7wcwO6Chs+dNRYZ0NXBE0G7ZKIQo4zYOXhyE9lYK9/g==
+Subject: Re: [RFC PATCH v0 0/4] pghot: Async batched hot page promotion
+User-Agent: Mozilla Thunderbird
+X-Lms-Return-Path: <lba+26b239de2+f8210d+kvack.org+lizhe.67@bytedance.com>
+X-Original-From: Li Zhe <lizhe.67@bytedance.com>
+To: "Bharata B Rao" <bharata@amd.com>
+Date: Thu, 17 Dec 2026 16:31:11 +0800
+In-Reply-To: <0c3a2f27-c4de-4771-83cb-42b89cc0ddfe@amd.com>
+From: "Li Zhe" <lizhe.67@bytedance.com>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 12/28] mm/gup: fail memfd_pin_folios() if folios
- overlap
-From: "Gregory Price (Meta)" <gourry@gourry.net>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
- Gregory Price <gourry@gourry.net>, 
- Ying Huang <ying.huang@linux.alibaba.com>, 
- Alistair Popple <apopple@nvidia.com>, 
- Andrew Morton <akpm@linux-foundation.org>, 
- Balbir Singh <balbirs@nvidia.com>, Yang Yang <yang.yang29@zte.com.cn>, 
- Xu Xin <xu.xin@linux.dev>, Xiaokai Ran <ran.xiaokai@zte.com.cn>, 
- Oscar Salvador <osalvador@suse.de>, Dan Williams <djbw@kernel.org>, 
- Andrey Ryabinin <ryabinin.a.a@gmail.com>, Mike Rapoport <rppt@kernel.org>, 
- Peter Xu <peterx@redhat.com>, Suren Baghdasaryan <surenb@google.com>, 
- Chengming Zhou <chengming.zhou@linux.dev>, Hugh Dickins <hughd@google.com>, 
- Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
- Saurabh Sengar <ssengar@linux.microsoft.com>, Wei Liu <wei.liu@kernel.org>, 
- Naman Jain <namjain@linux.microsoft.com>, 
- Michael Kelley <mhklinux@outlook.com>, 
- Roman Kisel <romank@linux.microsoft.com>, Dave Airlie <airlied@redhat.com>, 
- Gerd Hoffmann <kraxel@redhat.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, 
- Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
- Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
- Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
- Anshuman Khandual <anshuman.khandual@arm.com>, 
- Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- Jens Axboe <axboe@kernel.dk>, David Howells <dhowells@redhat.com>, 
- "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>, 
- Muchun Song <muchun.song@linux.dev>, Dave Jiang <dave.jiang@intel.com>, 
- Steven Price <steven.price@arm.com>, Rakie Kim <rakie.kim@sk.com>, 
- Mel Gorman <mgorman@suse.de>, David Rientjes <rientjes@google.com>, 
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, 
- Kemeng Shi <shikemeng@huaweicloud.com>, linux-mm@kvack.org, 
- linux-cxl@vger.kernel.org, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
- Lorenzo Stoakes <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>, 
- linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
- Chris Mason <mason@kernel.org>, stable@vger.kernel.org
-In-Reply-To: <20261216-fixes_core_4-v1-12-294d43c772ab@kernel.org>
-References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
- <20261216-fixes_core_4-v1-12-294d43c772ab@kernel.org>
-Date: Thu, 17 Dec 2026 03:30:20 -0500
-Message-Id: <179749622008.2329398.9076644073235406422.b4-reply@b4>
-X-Mailer: b4 0.17-dev
-X-Stat-Signature: n3fskrppax3rmeh595pobdjqm1emzwpc
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Cc: <dave@stgolabs.net>, <gourry@gourry.net>, <jic23@kernel.org>, 
+	<joshua.hahnjy@gmail.com>, <kinseyho@google.com>, 
+	<linux-kernel@vger.kernel.org>, <linux-mm@kvack.org>, 
+	<linyongting@bytedance.com>, <rientjes@google.com>, <weixugc@google.com>, 
+	<yiannis@zptcorp.com>, <ying.huang@linux.alibaba.com>, 
+	<yuanchu@google.com>
+Message-Id: <1dddfbc0-fce3-4e24-a57d-892a8b028579@bytedance.com>
+References: <c288f28c-bc54-47d7-8e60-5bcccf331b15@amd.com> <20261216093729.36087-1-lizhe.67@bytedance.com> <0c3a2f27-c4de-4771-83cb-42b89cc0ddfe@amd.com>
+X-Rspamd-Queue-Id: B7442C000B
+X-Stat-Signature: 3abnoso75ckr8cy5oiyf9hcbe7e41omo
 X-Rspam-User:
-X-Rspamd-Queue-Id: 9E366180006
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797496222-98660
-X-HE-Meta: U2FsdGVkX1+conepr5mT8sDnALbswr/UXPao+n5HTeta+Z3Q8OxtfK9hx1RXIrtmzmloDy6vWOJq0b+Ib/VS5UE8ngEWzo/4Kjt2o/0KVoeSVqL8T7BC5qwP6fD0WhTblVgZxJayAVMlPaBzth1skMrsVPo5+8e4Bb4RuEadHPfheTIqnkoRVCwZ6O9ZTl09uDUpYyZZ6GWA9ZjgUDl5HanlPBv79/VPWO4ABfwZAZNGe+OcwADj4/rec+G8FKEa28bS9t5MPq69emkzFtZEoNZ/4T6oz9hlfQAibG9P0iKmDyReEdW4zNm3GG6/veSSJPMrZPxumVoXfON8L7q8eY6hh3MCleIpJhN1d08rNzQgo/w/JVM6u2Rr54GO0ZxCnqV1RxYNOXngjvz+W/D5MAGc7zPoICYpaqA3Y3IuWACpddqhr+V27+nXPn1d4hSLoVm90O2giFPLzDdQbpVmqoucNzyTlM4RMSbW9T8fU8f6HTeN1G4g82SYOv9BNvmiX2XUN/9vjxU2JQaJyn89fTyXqPQgfSGdD1ZDjSwcQQGNAff8ogvCOHm1HufArw0s9ge5QSlUjwKlD86Uv7+dlmp6nqffUIspmYdSRNJ6EoCnY97FXOQX8K6zAgephq9Irqq5bVMQGU818d6F1Rsoz+YI0uP8ztV2WoSu94M9dYYo5N5ZrnvdQxRsdrWi1gxDSJzQRUadG3RZjO4rk8QSDLjK/0wiEeB5CL8+9eZ3UIRWdfGHMaFatmiR2elOdQayMoxdY6DR35sd6xb856WD/qJVbeOdhrjz0GGs+U17v3dckJgjwR2BBL5FxIDdxN71SJQ4vgvnT1+wrTo3zoQNxewVy9ICOtnQCmzE2J6WLTBT4DYAe8jyinjFhLJyhdngeURyLspZ79w5HH5I6maHzE4TfJ6eKaCXvd6baACgGAZBq+QRbq0tMDWlsfsCeCy84vEiBGuzscIyqC4SfEZ
- mrdZh7BM
- Scu0LF7Ap3a5rrqx+B7lTsy4+9ayEY/qZ+0kYZkYNoesx30RGmmRR4C3Y67B0sLVsFtXg9pxAKV3edofFwtuebQt3pbVWjkKnJjGpUrG4+TU5SrvybEaUxeMNKXcquhZdIjPMBvE5vunioTW0DLc05Or6pJjlsgYvoFFOaYGemBcKuM1ciI76m2VgeVJucmObgRAW5b684RUBROvYXeRQyd3Ic+7nFBqHL2ruvFiHX0/OJ4jopkrX5do4xYu9x3gRUQXuAoYtkl86Pd2bhLQHiGMFUd4kXPuSP+6Jrs9x//792LsGTINfxKfpxqkA/MNfkBwiARWYShPXS93RGlyqMBeMEGHZITfKGL3KJnGkMSxtl6wvTmEMzUncSHO59UnsG+HeTeVBdLvsG77lLrKNgGgHYBkGvQrcgbzlX3JmqTYsjvQ0GtvsJsU+0/iNMrZiT6bjg5wzw1pW8Ckazfh2HuhGZ/ihtFGuE5j9G2NOIy8/RT2b/pZTuve+ifjYr9yRj2oyV5wSE0tSO4WM3IyM6dVg4gt7XUKfd9ms0VsE4gR1L5bxvq0HgMWZIuflOS2SUypFsri+7n4gf7zufDj/MmdkgYOlbJ/zvMRwsL5gtl0YWqbeNuINlK211jMHpziCr9QHw8qRTN4UrA0=
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1797496298-227137
+X-HE-Meta: U2FsdGVkX19NutmKUPjeDLbZvraJ8AgZQZg80xQpKwOBPOic35JNZ62MV8N1PQrwcwF7PHlj0g5VmccOj8ruqyDUDzY3hgoBy1ZGuoW950drOflmFdNp227P4OTW9eHFhverq/l7e8rr7W+QbYtH1v/bn79emuGzRc8vixp97KqSvvt/LEnn/O2aR8x8aPq8x5IpEOwbLjI2r4wQL64I0n/PbxJWTsoptGSm12Mv55LPGfrxIKcEPDKqDINxFPmIg9WH7L7+4FHhDhjzebICcrTSYFzuFxIuwO63E1l4bq2H5jJvUs9rp+Vjsc191bamGH8q/vt4G/6c2SyA1mZwELyZcTYUwfWFF3SMIzEUBqlTkIyHgg9IPxmbzmjQmFMJRIJ6TBHHu7KE0NDh+ApTI8jmVr9bYzzdBPo5C5/qJy0qcU/wW7rm/w9DxAWZNKbdBMJsOIxbvOR11Q/2rQjJt69xCX/vlxYtvmoYiKQohrmlqP+Rb7ql1WINv6q87TQa2GfVeV+OtsJpuOEsfrDm93xK+vlZkx2hEE2BTgPgeLFSfZ0OEzPCqIbo+G3zJ4vwCNQx1kMH506hMzkkjweGz+77TvRCQEBbF2ZvyI7a5zvNEVl6Gn8TEIReILROhwZBMNE05f/SMUkBDliiSQnx50skJ3PI9PSCgeFY89+JPNAUPKj3K2M2cMaJ8oY3+Qqsyjkh31ztMjia8Z/t5wn/JCW9LXNHAtNahDuwvMF8JV6e85FM2hQArUhFs9FMxS2zWKXQYyNuy4nFWTqvJ5x2I78a+koCdWdSO2RJKr/tYHG8X9RMvKVt12bfbassYVsLbzBtAo4dMSof50v+P/foM4x2tPGPZLk8HFGFnZ/zdrSKx1TrCglpLs1AWpc7+kpH86ba3QgA1na9IycUb+yjxAE5alOWEYjc5vMbpC8TuiC/kk38DSpEKigQmXl5b1CPXIEhu8V6yOb4/jXm3uf
+ Yyghluwi
+ oFib1lwiycnQPHSqARqFXW8MUZdf5LY4aZgvzZuPzxOuRT8KSAeQQnHkSA7Q1hq4aXwYuvHsbhr7E3aiPdMaeUnXO4O/OhO6sG3pT+cmX8Lhx8mwDYi59p+/ATkdENRM0bT64NV88MsGUjyY09EEe04gduqG/9YQtPhmiApW3o29JSvcwSBeAyhULvmDtZaDjABNJbcGCCjGvrNdCHis6gc10ivv7rw5qqNzObq3lV8SHr2Gnp1Yl0+3NhTT8Hsr8lM3ys9SqVTXakalEaBTqycddEJZpn2BKrznyOL9sjStqB8rVl5oEJCY5ifWVZ+MZTKHXDlK8Bvwg2AWV28RfLqKmYjeIWHjFn2mdX1trxyrlKpHF90+KnmEjT49BfQ439GOoqQ4c8krLcFNskTmMhL/hhJoQk/mCwWkvxLQMapmESBwM1hyy9vSTsuCjPUwtkvxc8mJlpOlnehmGd4vr4iClkWdyOuUgr6CAOJ6yLfydnqUhyDpC2/KRmU9AgqZ3SpepeFi1oV0JByAaHA4cavL0UaQqa3x31hnrE0lSOTDLhUYcd2Bv+KTgPQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -162,30 +96,187 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-12-16 21:03 +0100, David Hildenbrand (Arm) wrote:
-> memfd_pin_folios() returns contiguous folios: each folio starts where
-> the previous one ended. Existing callers (udmabuf and iommufd) require
-> that we neither return holes nor overlaps.
-> 
-> However, a racing truncation (e.g., hole punching) can remove folios we
-> already pinned from the page cache, and a large folio can fill these
-> holes. If we then also pin that large folio, we return overlapping
-> folios.
-> 
+On 12/16/26 11:36 PM, Bharata B Rao wrote:
+> On 16-Dec-26 3:07 PM, Li Zhe wrote:
+>> On Mon, 7 Dec 2026 11:18:21 +0530, bharata@amd.com wrote:
+>>> Load: memtier_benchmark 2.5.1 on node 1, GET only, uniform random keys
+>>> over the whole dataset, 8 connections x 12,500 req/s =3D 100K GET/s
+>>> fixed, pipeline 1, 900 s. Redis is ~35% busy at this rate, so the
+>>> server is not saturated.
+>> With the client rate limit removed, do you have any data comparing
+>> Redis GET throughput with and without this patchset before the
+>> workload reaches its post-promotion steady state?
+>>
+>> I'd be interested to see whether the patchset improves throughput as
+>> well as tail latency.
+> With the client rate limit removed, the patchset raises the saturated Red=
+is GET
+> throughput by 22=E2=80=9326% over no tiering once promotion finishes, mat=
+ching the
+> synchronous path at steady state. During the first two minutes for 4K it
+> delivers about 14% more GETs than sync. The full results are below; they =
+are for
+> the currently unposted v1 series rather than the RFC v0 kernel, and the b=
+ase
+> kernel sync runs are included as the direct comparison.
+>
+> Redis GET throughput at saturation: NUMAB0 vs NUMAB2 (sync) vs async-mig
+> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+>
+> Machine:  AMD EPYC 9756, nodes 0/1 DRAM (with CPUs), node 2 CXL
+>            (memory only, lower tier).
+> Kernels:  7.4.0-rc3-base+         hint fault migrates the folio itself
+>            7.4.0-rc3-asyn-mig-v1+  hint fault records the PFN, kmigrated2
+>                                    promotes; kmigrated_batch_nr 64,
+>                                    kmigrated_sleep_ms 100 (defaults)
+>            All NUMA balancing tunables at defaults (scan_size_mb 256).
+>
+> Workload
+> --------
+> redis-server 8.8 (jemalloc, io-threads 1) on CPU 64 (node 1), memory
+> policy MPOL_BIND nodes 1,2 with MPOL_F_NUMA_BALANCING. 62.2M keys with
+> 1 KiB values are loaded with numa_balancing=3D0 (77 GB used_memory,
+> 81 GB RSS), then the whole process is moved to the CXL node with
+> migratepages. numa_balancing is set to 0 or 2 when the measurement
+> starts. Node 1 has ~256 GB free, so every lower-tier hint fault is a
+> promotion candidate (no hot threshold, no demotion).
+>
+> Load: memtier_benchmark 2.5.1 on node 1, GET only, uniform random keys
+> over the whole dataset, 8 connections, pipeline 1, no rate limit,
+> 900 s. memtier is closed loop, so the delivered rate is whatever the
+> server sustains. Redis' main thread is at 100% of one CPU in every
+> run, so throughput here is the saturated capacity of one Redis
+> thread.
+>
+> Two pageable-memory variants:
+>    4K   redis default (disable-thp yes): 20.3M base pages
+>    THP  THP=3Dalways, disable-thp no: 39.7K 2 MiB folios (100% of anon)
+>
+> Results, 4K pages
+> -----------------
+> Whole 900 s run:
+>
+>                           base     base     async
+>                           NUMAB0   NUMAB2   NUMAB2
+>                                    (sync)   b=3D64
+>    delivered GET/s        272.2K   315.0K   323.0K
+>    pages promoted         0        20.15M   20.15M
+>    GiB in DRAM at 60 s    -        32.4     32.9
+>    GiB in DRAM at 120 s   -        59.6     61.9
+>    GET/s, first 120 s     272.2K   229.6K   262.0K
+>    GET/s, first 300 s     272.2K   278.1K   299.8K
+>    GET/s, last 300 s      272.2K   333.4K   334.9K
+>    client p50 (us)        31       23       23
+>    client p99 (us)        47       47       47
+>    client p99.9 (us)      55       63       55
+>    client p99.99 (us)     71       543      63
+>    client max (us)        239      23,423   22,271
+>    server GET mean (us)   1.54     1.02     0.94
+>    server p99.9, worst
+>      10 s window (us)     4        9        6
+>    server p99.99, worst
+>      10 s window (us)     12       528      13
+>
+> Throughput in the promotion phase. Hint faults peak at 181K/s (sync)
+> and 190K/s (async) in the second 30 s window. NUMAB0 is flat at
+> 271-273K for the whole run:
+>
+>                             NUMAB0    sync     async
+>    GET/s     0-30 s         271.4K    227.5K   251.3K
+>              30-60 s        272.2K    205.5K   243.7K
+>              60-90 s        272.7K    229.6K   263.4K
+>              90-120 s       272.4K    255.8K   289.6K
+>              120-150 s      272.1K    280.2K   307.3K
+>              150-180 s      272.2K    298.8K   319.3K
+>              180-210 s      272.1K    312.4K   327.6K
+>    client p99.9 (us)
+>              0-120 s        55        320-510  48-61
+>    server GET mean (us)
+>              0-120 s        1.54      1.86-2.64  1.40-1.92
+>
+> Results, THP
+> ------------
+> Whole 900 s run:
+>
+>                           base     base     async
+>                           NUMAB0   NUMAB2   NUMAB2
+>                                    (sync)   b=3D64
+>    delivered GET/s        289.0K   360.6K   362.0K
+>    THP migrated           0        39,365   39,366
+>    GiB in DRAM at 60 s    -        76.9     76.9
+>    GET/s, first 60 s      289.0K   314.3K   341.9K
+>    GET/s, first 300 s     289.0K   354.6K   359.3K
+>    GET/s, last 300 s      289.1K   363.5K   363.4K
+>    client p50 (us)        31       23       23
+>    client p99 (us)        47       31       31
+>    client p99.9 (us)      47       55       39
+>    client p99.99 (us)     63       271      55
+>    client max (us)        287      1,135    423
+>    server GET mean (us)   1.34     0.67     0.65
+>    server p99.9, worst
+>      10 s window (us)     4        134      4
+>    server p99.99, worst
+>      10 s window (us)     12       258      12
+>
+> Promotion phase (~620K pages/s in the first 30 s, ~1.2K PMD hint
+> faults/s). NUMAB0 is flat at ~289K for the whole run:
+>
+>                             NUMAB0    sync     async
+>    GET/s     0-30 s         ~289K     269.5K   320.2K
+>              30-60 s        ~289K     359.0K   363.6K
+>              60-90 s        ~289K     365.5K   363.9K
+>    client p99 (us)
+>              0-30 s         47        163      40
+>              30-60 s        47        42       31
+>    client p99.9 (us)
+>              0-30 s         47        292      48
+>              30-60 s        47        60       39
+>    server GET mean (us)
+>              0-30 s         1.34      1.71     1.13
+>              30-60 s        1.34      0.88     0.69
+>
+> Observations
+> ------------
+> 1. Once promotion is done, sync and async reach the same throughput,
+>     and both beat NUMAB0. In the last 300 s the two tiering configs are
+>     within 0.5% of each other: +22-23% over NUMAB0 at 4K and +26% with
+>     THP. Server GET time falls from 1.54 to ~0.84 us (4K) and from
+>     1.34 to ~0.65 us (THP).
+>
+> 2. While promotion runs, async-mig delivers more than sync and keeps
+>     the tail latency down.
+>     - At 4K, over the first 120 s, sync is 16% below NUMAB0 and async
+>       4% below, so async delivers 14% more GETs than sync in that
+>       window. Throughput passes NUMAB0 at ~80-90 s for async and
+>       ~120-130 s for sync. Client p99.9 in this window is 320-510 us
+>       for sync and 48-61 us for async.
+>     - With THP, promotion finishes by ~40 s. In the first 30 s sync is
+>       7% below NUMAB0 and async 11% above, and sync client p99.9 is
+>       292 us against 48 us for async.
+>     Over the full run the gap shrinks to 2.5% at 4K and 0.4% with THP,
+>     since it only exists while promotion runs.
+>
+> 3. The two kernels promote at the same pace, so the throughput
+>     difference is not from one of them moving pages sooner. Both
+>     promote all 20.15M pages at 4K and all 76.9 GiB within 60 s with
+>     THP, and DRAM occupancy tracks within a couple of GiB throughout.
+>
+> Caveats
+> -------
+> - One run per config. p99.99 and max are single-run values.
+> - The async kernel is the current v1 series, not the RFC v0 kernel
+>    used for the fixed-rate results.
+> - kmigrated2 runs on another CPU, so its time is not part of the
+>    Redis thread's 100%. It was not measured in this set. Fixed-rate
+>    runs showed 25.9 s (4K) and 5.6 s (THP) over 900 s.
+> - No memory pressure: node 1 never fills, so demotion, the hot
+>    threshold and the promotion rate limit are not exercised.
 
-this hurt to read
+Thanks for sharing the results. The gains during promotion look promising.
 
-> Fixes: 89c1905d9c14 ("mm/gup: introduce memfd_pin_folios() for pinning memfd folios")
-> Reported-by: Chris Mason <mason@kernel.org>
-> Cc: stable@vger.kernel.org
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Thanks,
 
-Otherwise, i was able to reproduce this with some targeted kprobe
-nonsense that shows it's possible - though not easy.
-
-Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
-
--- 
-Gregory Price (Meta) <gourry@gourry.net>
+Zhe
 
