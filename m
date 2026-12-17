@@ -1,73 +1,73 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2B41C606A31D
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 07:49:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3BACF606A329
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 07:51:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S3IICI/C
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qrv7prsW
 Received: by kanga.kvack.org (Postfix)
-	id 4BB676B05B3; Thu, 17 Dec 2026 02:49:17 -0500 (EST)
+	id 5F9156B05B1; Thu, 17 Dec 2026 02:51:47 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 492E16B05B9; Thu, 17 Dec 2026 02:49:17 -0500 (EST)
+	id 5AA3F6B05D1; Thu, 17 Dec 2026 02:51:47 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 3824A6B05D1; Thu, 17 Dec 2026 02:49:17 -0500 (EST)
+	id 472F66B05D2; Thu, 17 Dec 2026 02:51:47 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 072AD6B05B3
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 02:49:16 -0500 (EST)
-Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 48955A78D4
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 07:49:16 +0000 (UTC)
-X-FDA: 85552699512.20.45ABB33
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 209706B05B1
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 02:51:47 -0500 (EST)
+Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 1C4A84020F
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 07:51:46 +0000 (UTC)
+X-FDA: 85552705812.09.39F8826
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf27.hostedemail.com (Postfix) with ESMTP id 7CDA540006
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 07:49:14 +0000 (UTC)
-Authentication-Results: imf27.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="S3IICI/C";
+	by imf03.hostedemail.com (Postfix) with ESMTP id 4DA5C2000E
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 07:51:44 +0000 (UTC)
+Authentication-Results: imf03.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Qrv7prsW;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf27.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf03.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797493754;
-	b=FoeDZI3E+BzAClLGAp5fawXoh+pp9Na3d15f75L/yyECfGnkF7VBi926xJZ3sxc5v3TAuh
-	vxhMvBFMHJqX3Y8pujSymIwP9xCk8fAy1yF+DgbEEPO3PujRyfvJUzNMWPwpOPMMZSCdD/
-	OHFC8qrNlersgXGGlGqHaSZTL8qi8zw=
+	t=1797493904;
+	b=vLSvRDRN8InU10nhEXuXIZJnarHvdn+dluFKpUzaZ2VVUp+T5AyK8StfMwxsgUZDcaXUcU
+	RN/lqSejmZ7leQEf4PHQ+psuW5HmKl0Fs4fpvQb6wIBTCOM+NdCtMpH4dwy2VRUauHYwR9
+	4umogwThHIVGazcPnJ5tDTwbUe/mW0s=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797493754;
+	s=arc-20220608; t=1797493904;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Ydo+CqO9eaA+i7qFdl9b9Vxh2wlEll5BfweIFZ6ECvI=;
-	b=NVJ3gfcXR/bOOqkCEcsn6GjeD0PCCSvdselhMFXKcg8sncPkBxmGsIX94syL+vZ1Q24Sw9
-	wfGhBTDQZHRlx0CPL03G+soGcldC9fswhBn5UVyP5Vkejwrtmc7T9OqksU3kCzHjvFCldX
-	acAfOo4HRvXqVnmmKh7uSuLnhaHM3s4=
+	bh=wb3+GiF2+1qMcgdAqve6BUpdPuSuOKQoi8+FnukREQQ=;
+	b=1n805d2uTUcLrRJThE76lEg1qWIKxx4mJq+BwIo+oL707wHL7GPBYJNzQc6nHLa83a7wrU
+	ZFhwAec67aGxUJvDoCbWsvAu9x8egGG2d0EKGFJQtKpNonHiXNySZ7hLaKGplTjlhWwMXm
+	m0nSV5o8GEH0smcHIjPyWYcBxFn6bMs=
 ARC-Authentication-Results: i=1;
-	imf27.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="S3IICI/C";
+	imf03.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Qrv7prsW;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf27.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+	spf=pass (imf03.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 999AA43645;
-	Thu, 17 Dec 2026 07:49:13 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CC0C1F01566;
-	Thu, 17 Dec 2026 07:48:55 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 6D86240F0E;
+	Thu, 17 Dec 2026 07:51:43 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B65161F00936;
+	Thu, 17 Dec 2026 07:51:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797493753;
-	bh=Ydo+CqO9eaA+i7qFdl9b9Vxh2wlEll5BfweIFZ6ECvI=;
+	s=k20260515; t=1797493903;
+	bh=wb3+GiF2+1qMcgdAqve6BUpdPuSuOKQoi8+FnukREQQ=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=S3IICI/Cl/Ykk8ifwfQliqj7fAvsheDa8Mdnm6xjh6EBaepPtvB2rkDApgZEvbpc4
-	 y1a8Hj1HSavtVS2BxAH2zfacyyuDLJLtRCg5QmeTqdg6s7iomRkSMXOk//vRqEPG2Q
-	 t0fwDYQ/P+NPRu3UIIUH13apxtVyV3GtI39VQYNr7rZvTv3/RKvjXZk2gOyM4Aitq5
-	 CUcP9S8eSeh5gMjzzkJxyDqn4ehBHnSXkDO2pEOXPcI9BTqS5aIBkBTVMa0zsPYfdf
-	 ddB4+0nFVN95hKMjy1N6P8i0ACob6RDLWmhirP6jstHpIqWMhXjDKcN4kyRznOg4N9
-	 r4JQ5giJxMBnw==
-Message-ID: <7d68ef44-9c1b-4ad9-96e3-1e6a8381a356@kernel.org>
-Date: Thu, 17 Dec 2026 08:48:52 +0100
+	b=Qrv7prsWJPvTJA9RAX6qhTFGhZFKwJP4PNxKYfNiDN4o3Ikk6se0IIsFpAcawTcYH
+	 YWLHSmkPPsKwu4Cqb6q1sv1LjhPCBe2gUTOxIfSteEXB2UAo6vQGosZzL3mUUm+0lk
+	 Hs6OIssPoRBtoLiNvohjji9YJSYPWyKVUmG2XvbPC/85LQbYIOb1+NeNYfm+7ueSKy
+	 Tj+16vN6KGTUMMOQdunYWgWd+3QJBc2aarYn1/k6UrwpyXKiqZ2ux0vi6gIk9EKc5C
+	 0vOA1WrebNfgB2ichOGV+QSREABqLDZDhHPPKN3e11HehGTmkyJnhhqx+iOydTD6V4
+	 q8ApA5YFFFvSA==
+Message-ID: <887ede06-ae72-48aa-9928-7e9b0287093c@kernel.org>
+Date: Thu, 17 Dec 2026 08:51:16 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 23/28] mm/memory_hotplug: abort offlining when the system
- goes down
+Subject: Re: [PATCH 16/28] mm/huge_memory: read i_size after unmap in file
+ splits
 To: sashiko-reviews@lists.linux.dev, Zi Yan <ziy@nvidia.com>,
  Matthew Brost <matthew.brost@intel.com>,
  Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
@@ -105,8 +105,8 @@ Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org,
  <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>,
  Chris Mason <mason@kernel.org>
 References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
- <20261216-fixes_core_4-v1-23-294d43c772ab@kernel.org>
- <sashiko-outbox-274715@kernel.org>
+ <20261216-fixes_core_4-v1-16-294d43c772ab@kernel.org>
+ <sashiko-outbox-274708@kernel.org>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -153,21 +153,21 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <sashiko-outbox-274715@kernel.org>
+In-Reply-To: <sashiko-outbox-274708@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Stat-Signature: 6rq1cytopm5aia1rpwaseoyu6adq5qw9
+X-Rspamd-Server: rspam02
+X-Rspam-User:
 X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
 	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 7CDA540006
-X-HE-Tag: 1797493754-20950
-X-HE-Meta: U2FsdGVkX19tVE0stfUh0a7XA8c6RAwegbDx4l9HvNuE66qlWDMvOToXCjSzZK+S1KtNPjVcEe91g7k7vwNLJgfobkXxR7egeuob9Z/lgDC7oCdRQmW6p37mtYVN7mdDPngxFMjiYQDWo84W2fd35YHEqOEnw2ZdLWuFKoOATEK05vTYk/3rMEceHJeHXY5u7TPSokrPhbvTsSXM7OP3lc7hGjEjkDfzF59LH/h3yrWG6zPSzkpca9nBZx79nrkWJm5qg85RS/y5K8709VBiMspBhXwEnYHxrfL25ZpAFw+BUJ58MiTVPuWynknZjaNsv+eu51pyWn4gqKjfLFD0OC929IOv5NqUTdlJpK/uAew9TL+JherLFUOK6PhG7+Ru3/F7ZkakoLLtHmCSh5MnAogOC1wEUVPdHhC0NxUb6h69dTlJpUlcGqpynYol59nS06zdw1QKsxN0UgeLsJv36oJ4lZtZhUDeoehvCHMc9uAk8MbqhjuLwawZq5fHXPsV1tJqHytE1b34zPUCwiM0Z6677rpXq98ziv9lP16Q0c69KyXhJL5a/7i3OqthRW8acMaxXqEIvv7SIXEml31fHOWC31SjXmlzH0LN5iocyEw418FkqlCcTAC6D0s3lgC1aoydMD9HjvTXxFJNUn5sXtRpTK5BBWrZmxmruf5eNQj1DDgo4b9HFrNYgdpGVViWVL/Eqny4ip7lQIUaq24mGOUlg/l1JdwjXEOgu7dOEfwt5jx1EcRI+VlCOg6f14wgKhOqZAVX5FjsHBnP/B+xFf3w4q8MxJMoU9Tgg9nuIHuHVFGh+r9qy9WB0wV3dxRqIHsE+nHJyHAtNO8AYGzYApWm/mEESjkJECEIethG14IBQjReOYgeb2sICpEV7YyNM7drbkrBifYT7E9KZ5o+fTZPkPtRm8kthnuS0aigWl6csUALxasCT52x8UWQ5ZU8P6YHlOK+fvk4MAmkXZJ
- UdGwda51
- gHMNzQ5FsbFIjLGw8zoO65Gdkh0EqJ7PpjzUwd1ukY1kSX7Nmu6TuP0f858dPhQiXW650bjjRhODpBgTuoksytuLQ7q+VdFEUtMlfJQgW939CsLyEcyIXVBi9SEcrEUu52k9bQIHFixbN/LUirw9/YLski0EyFX+emqntrrPE115KPVlcrm6XRaDFiHp4rBUdOn5Oz4WLW3JT2TZ8rHvIOOw5+Ql+7qjYhv7GLkJYcZMzWDOhxJopSiJmDdz1Nfop0BNJsIzexkDK5OgAyN4yKHuu77//XG1TGCXishmKZ7fbWGn0BKL1cTmDbiz9EvQCxF94fZU8JMvisOIkT6w2KH6dFSEp/TenrFSHDdOBtZm72MdYi1YxOqx1bSEP6GicN6MTKM9wVhgIXf90q9XQfmmC+C12s3MidlV173il5tizvqRd/59RNWShVp6pj/UgkfjnNitTHyhbFI26y+NdCdiNeFFSUfTyAuyCz1Cy+9hAtjMSxVrwczRZ3s6h7RJZ6ZVw/uAGgTRDT6SJmBCTaHEdHOJmT5dtLs3Ovqc9LOwoidSff4GRyCnZHGi25t8m96VsUFL2ihuu92YE8ESM4wDyrXy87UpEMhHOblIq1XeUdrapcLaTTFQmlJ6ffT8GaHyo
+X-Stat-Signature: qadx3mgyf79frgqzujqz4a6nf9jby6hr
+X-Rspamd-Queue-Id: 4DA5C2000E
+X-HE-Tag: 1797493904-975243
+X-HE-Meta: U2FsdGVkX1/0tEmVoUjMAN87apVQnpI9DehW4A+47baM6YgokEkFzjShb/3w/XvjOqTtHIaMpHNoifkojmY/w4aHxWjLqqCObpkanssU+RgDaWFjd7Axaj1YVudixfR7pqacYxx8oC8Nw0Mvddqq/vQ9ABG3bTt7OsNkHBjX9/YLwLq0cR0FK7/mY+XqsxnjUOc4GbKmA2Y9emCw/ftUEqgqLitJzPc5+YKShRCQX60gAWPKSq/7kFgNH7HuhL7F0VN4nsJ7QsT9+AgpJRMOAJe8iGVoVIgPAbHbIaOsGtoiWRaDwF0Ebdr98INLJNGIa/FgyC4+VN3/LI995KJgl6/OsCabHuZTyTXuLrmeomGH/BKzUb9rqXKLyIAnt9ZvfRE3vZgapxqJolnq1EFUCRN74Z2W78MeOMd/nhp3ORA8FaFf5TZrD2RzTYVGFCf8+xaTQR6//L/HVyGRPnZT7aXUrH1u6hAoCK3OcHH/4UgMlJeK7B21VTuu/FE/JSlY/Baom25+jV6aPw3Jaoxm3XK+b/0Adf0UyOnReqVE9seWOy809sIsdpmyFG03Z7MTFP/ypwXUAgkht+cjl7aWf+UP2m2JZ9qxp7LcnyFkl1Gv90yqt8bAvFhOcswjtwk9FTgMkze+pN0ddfFToRjWkdQcSMpTyLPfZEw2Fb1Bg2GZ8rMRTeiiLrfA0HBKUDO6X/YSsZn/RBpjGuKP3VHMeRYkbRMcNAahQRfczos9Pui0vi8rPsRHpOtHfAjbIBnLRdaZdICE6odMQpqanIKrOQIp2oRztycKsE6c9Spl25X1dsrKhGQRJqfkjrCmdHvkP2XTNlI0n1iSt9FRT8VBBUP/w4WqDCdDa5qmGyjPr7iYSTZ/LIbzorDevrThWFhLYwSxMtUsqRf9VPL15YH0IcFETnCGpiUBElQ4rvFsOsHf4TkhL4C9/rr2ZCYpadIDjz8CrB2kFm/pPDeW409
+ ayYI6nGQ
+ PV10brSdoxD/nIv5sd8WNobo/au885bPSiKPuIx4bFd47ILxcNgxwXuR71lL3X0V2hwTdILddsILR+dgfQXpTASzgQ1sDQBxe7mSx13m+N6dxRsB77YJkUEi0y2vBs/9rT5xQfjm40c+Dk9ItKUy+SDeT497D9Wn2RGawyGY32aL5z5ktwBJRWLH6mQn5Xf772Qgltun9pwKuBRc9aH72iYky9/bTSn3QPGuQM/XNqb817PrinXkld6stluIh6q8NaQ6UquvJk9+iG9C+/L7YPbqOcNDih882PPFiVpXA1f71SpP2ngS6Tb6eewWzL7IrO3CVKPDIMltPG+rdxcUtcRAxBBv4oo28UGSBvf8hXBrs3d9ks0iNbp+bpxVUtcrDLxhEFlTcIxZPLqMwOy+FQCfZ0rTqcUmRiI7ywtn2oU/B/3Ni5s8FlAsyMfjiI0jw5w/pahfkHV1xiSM95QfJnTHTjVPlAoQ+DAwSAncaiFDDHmmSCjqP1UWl/tI+XcgtV18tsqvZjW9+jJJMpK5qb6GfxLRRJoaWwOYZFGCapi0n1/71RkLiZY5PLhDawp9sm68woIIsgH5iPdHNhblQYjGlteKKIBo0XjToJLfcjMQBq9OjUmgnnHG1hN0IEAIMEUOI
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -179,43 +179,73 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 On 12/17/26 08:39, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
-> - [Medium] mm: late shutdown check in offline_pages() repeats per-block
->   global drains
+> - [Medium] mm: __folio_freeze_split_file() freezes folio before
+>   acquiring xa_lock
 > --
 > 
-> commit 9a91a0919512e278a0c798429b823ab906caaf66
+> commit 87742be97cdec0982a7a293620d842cb7d93906f
 > Author: Chris Mason <mason@kernel.org>
 > 
-> mm/memory_hotplug: abort offlining when the system goes down
+> mm/huge_memory: read i_size after unmap in file splits
 > 
-> This commit adds a system_state > SYSTEM_RUNNING check inside the
-> migration retry loop of offline_pages() so memory offlining aborts with
-> -EBUSY when the system is shutting down.
+> This commit moves i_size_read() after unmap_folio() and folio_ref_freeze()
+> in __folio_freeze_split_file() so that EOF trimming cannot drop pages
+> written after an ftruncate() growth.
 > 
->> diff --git a/mm/memory_hotplug.c b/mm/memory_hotplug.c
->> index 2db2df0e70fe0..a1c4cc48e2176 100644
->> --- a/mm/memory_hotplug.c
->> +++ b/mm/memory_hotplug.c
->> @@ -2079,6 +2079,13 @@ int offline_pages(unsigned long start_pfn, unsigned long nr_pages,
->>  				goto failed_removal_isolated;
->>  			}
+>> diff --git a/mm/huge_memory.c b/mm/huge_memory.c
+>> index 49660d86b7df2..cd79003e8e7b8 100644
+>> --- a/mm/huge_memory.c
+>> +++ b/mm/huge_memory.c
+>> @@ -4340,33 +4340,41 @@ static int __folio_freeze_split_file(struct folio *folio,
+>>  	/* Currently device private folios can only back anonymous memory. */
+>>  	VM_WARN_ON_ONCE_FOLIO(folio_is_device_private(folio), folio);
 >>  
->> +			/* shutdown may be waiting for device locks. */
->> +			if (system_state > SYSTEM_RUNNING) {
->> +				ret = -EBUSY;
->> +				reason = "system shutdown";
->> +				goto failed_removal_isolated;
->> +			}
+>> +	ret = unmap_folio(folio);
+>> +	if (ret)
+>> +		goto fail_mmap_unlock;
 >> +
->>  			cond_resched();
+>> +	/*
+>> +	 * Page cache lookups spin on a frozen folio, so we must not get
+>> +	 * preempted while the folio is frozen. Disable IRQs, which the
+>> +	 * i_pages lock below keeps disabled until we unfreeze the folio.
+>> +	 */
+>> +	local_irq_disable();
+>> +
+>> +	if (!folio_ref_freeze(folio, old_nr_pages + 1)) {
+>> +		local_irq_enable();
+>> +		ret = -EAGAIN;
+>> +		goto fail_mmap_unlock;
+>> +	}
+>> +
+>>  	/*
+>> -	 * The loop below may need to trim off pages beyond
+>> -	 * EOF: but on 32-bit, i_size_read() takes an irq-unsafe
+>> -	 * seqlock, which cannot be nested inside the page tree lock.
+>> -	 * So note end now: i_size itself may be changed at any moment,
+>> -	 * but folio lock is good enough to serialize the trimming.
+>> +	 * Read i_size only once nobody can write to the folio anymore, as
+>> +	 * i_size can grow without the folio lock (e.g., shmem). On 32-bit,
+>> +	 * i_size_read() cannot nest inside the i_pages lock, so read it
+>> +	 * before taking the i_pages lock.
+>>  	 */
+>>  	end = DIV_ROUND_UP(i_size_read(mapping->host), PAGE_SIZE);
+>>  	if (shmem_mapping(mapping))
+>>  		end = shmem_fallocend(mapping->host, end);
 >>  
->>  			ret = scan_movable_pages(pfn, end_pfn, &pfn);
+>> -	ret = unmap_folio(folio);
+>> -	if (ret)
+>> -		goto fail_mmap_unlock;
+>> -
+>> -	xas_lock_irq(&xas);
+>> +	xas_lock(&xas);
 > 
 > [Severity: Medium]
-> Should offline_pages() also check system_state > SYSTEM_RUNNING before
-> zone_pcp_disable() and lru_cache_disable()?
+> Can freezing the folio before taking xas_lock(&xas) cause lockless
+> page-cache lookups to spin while splitters queue on
+> mapping->i_pages.xa_lock?
 
-Lol no
+We indeed want to minimze the time we freeze folios. Let me see if we can
+improve that without making the code a mess.
 
 -- 
 Cheers,
