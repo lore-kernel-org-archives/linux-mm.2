@@ -1,112 +1,92 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1F5DA606A339
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 12:47:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 43D1E606A32D
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 12:48:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gniadek.dev header.i=@gniadek.dev header.a=rsa-sha256 header.s=ovhmo4746718-selector1 header.b=XNwQ4GWy
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Po/YqAld
 Received: by kanga.kvack.org (Postfix)
-	id 168DF6B05B4; Thu, 17 Dec 2026 07:47:24 -0500 (EST)
+	id 2A2DC6B05B5; Thu, 17 Dec 2026 07:48:15 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 140E86B05B5; Thu, 17 Dec 2026 07:47:24 -0500 (EST)
+	id 2535A6B05B6; Thu, 17 Dec 2026 07:48:15 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 056ED6B05B6; Thu, 17 Dec 2026 07:47:24 -0500 (EST)
+	id 1905B6B05B7; Thu, 17 Dec 2026 07:48:15 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id D943E6B05B4
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 07:47:23 -0500 (EST)
-Received: from smtpin16.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id E6FBAC0278
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 12:47:22 +0000 (UTC)
-X-FDA: 85553450724.16.760DD3B
-Received: from 7.mo561.mail-out.ovh.net (7.mo561.mail-out.ovh.net [46.105.57.200])
-	by imf21.hostedemail.com (Postfix) with ESMTP id 25A481C0004
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 12:47:19 +0000 (UTC)
-Authentication-Results: imf21.hostedemail.com;
-	dkim=pass header.d=gniadek.dev header.s=ovhmo4746718-selector1 header.b=XNwQ4GWy;
-	spf=pass (imf21.hostedemail.com: domain of michal@gniadek.dev designates 46.105.57.200 as permitted sender) smtp.mailfrom=michal@gniadek.dev;
-	dmarc=none
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id F098E6B05B5
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 07:48:14 -0500 (EST)
+Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 83F3BA01C5
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 12:48:14 +0000 (UTC)
+X-FDA: 85553452908.18.0F154F5
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf13.hostedemail.com (Postfix) with ESMTP id D6D1720011
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 12:48:12 +0000 (UTC)
+Authentication-Results: imf13.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="Po/YqAld";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf13.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797511641;
-	b=dC6fFCSQw52H8M4CfGKyRKLof6VluarSJnDdH3kNF7kOZROJMW4L5ClL+An5ngSEraeGmd
-	atnaIDw3n1DbwZ64YHn4T4Mx5R4+pdLTTyV5GxUmz853BFwvSMaozLrlw3rkC73JLhntGl
-	Wlygb2+QHtmxYd+SACKXPeVtgOwwzzk=
+	t=1797511693;
+	b=jrsMy8oCBtCOR9cQJ74Qv6/gaPjsKvD5Cihtj1FcRC3MIqtpOSqbp4P3ZV1TOPphLfrtPm
+	YIhVXEUx0N7tSiWkZb1CDhs8sI7h/4lHQ1K8OXSrlRS1OHJ032XxCgvspSqAxVb5v0ZP4C
+	VeaKYmZNFu4n3PNFVi/eVqAcBBRL1kU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797511641;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797511693;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=c7gtCrm/Ooo5rq0MueXgrGoF+IkcJQFZ1h9NGk6+lNg=;
-	b=zyxbmX7iyylilLuhlgxvWGoarPPsNd8fLMad8dUMi+kxn93aAuCv4mxQuqzPoISImU9S38
-	KRvUBtT4JsOtE4rUgOMaK5Z+McpR3kR4l+A0KaQhHMQTy+5Y5MbgqPQHuFUaYBobYWmYQt
-	zz7bPwvcNfF3zsvRMnrXuqr3x2T+Nho=
+	bh=TsMVFT7uFxkHWg93wN70TgeVINTiu3Ad1gQ04b/s5Mw=;
+	b=sLRAXwrkoPUMHKfsAc14IAZSToMez2koNK/gq9WlgnEMscxf8EyiGnTOhvlByMH/VZSAWE
+	CzNLy3wFdVyb3RTYdZRtWMnyJqTlybe4mEn6viT5ZedU5F085DUztYhRblnsI/J+yPQSCP
+	8yBxlYsoLjGgrYMOKWELw66HH9lzAEo=
 ARC-Authentication-Results: i=1;
-	imf21.hostedemail.com;
-	dkim=pass header.d=gniadek.dev header.s=ovhmo4746718-selector1 header.b=XNwQ4GWy;
-	spf=pass (imf21.hostedemail.com: domain of michal@gniadek.dev designates 46.105.57.200 as permitted sender) smtp.mailfrom=michal@gniadek.dev;
-	dmarc=none
-Received: from director3.ghost.mail-out.ovh.net (unknown [10.110.37.31])
-	by mo561.mail-out.ovh.net (Postfix) with ESMTP id 4jqrCV34h9z5xxx
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 12:47:18 +0000 (UTC)
-Received: from ghost-submission-7d56dd4568-nx759 (unknown [10.110.37.128])
-	by director3.ghost.mail-out.ovh.net (Postfix) with ESMTPS id E6A49C0339;
-	Thu, 17 Dec 2026 12:47:15 +0000 (UTC)
-Received: from gniadek.dev ([37.59.142.114])
-	by ghost-submission-7d56dd4568-nx759 with ESMTPSA
-	id wrpQM9PZI2s+uAQAD5RMMg
-	(envelope-from <michal@gniadek.dev>); Thu, 17 Dec 2026 12:47:15 +0000
-X-OVh-ClientIp:51.77.4.25
+	imf13.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="Po/YqAld";
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf13.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id A239A452C2;
+	Thu, 17 Dec 2026 12:48:11 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E3AC1F00936;
+	Thu, 17 Dec 2026 12:48:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797511691;
+	bh=TsMVFT7uFxkHWg93wN70TgeVINTiu3Ad1gQ04b/s5Mw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Po/YqAldmLtqGjw3leHa0sZ6gTa1AhEriPvrZTRMsTATirKIy0gB7Oh/g0RNI897V
+	 QkrQjF9aHw0Yo+unmFrgyG7QxgfPADwZAFREpaF5yuUni0MRK3/5nzh3JdU0O/ay9r
+	 OESKXHwp10mrqfSycMZ3LH2Da9YzATxzm5bvp3fJuF59pimS88DddWpYp4OyjobT2A
+	 GrGR2iM79t4ayl8Dlcr4wo4ShYl0t8mhAjcR0+vhgcNIRQT7qhzoaoVppjJ2d6QQDt
+	 2cicE46O80tHwPnO1bTn2FWG+F8ZnxZFePivZWfUxVPPjiikYHzHO0dVS9Qg4L+hLW
+	 ZNWIoBtanyrew==
+Message-ID: <sashiko-outbox-275252@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 1/2] mm: kmemleak: pluralize messages in
+ dedup_flush() and kmemleak_scan()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Dmitry Antipov" <dmantipov@yandex.ru>, "Catalin Marinas" <catalin.marinas@arm.com>
+Cc: "Breno Leitao" <leitao@debian.org>, linux-mm@kvack.org
+In-Reply-To: <20261216124702.213160-1-dmantipov@yandex.ru>
+References: <20261216124702.213160-1-dmantipov@yandex.ru>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 13:47:15 +0100
-From: =?UTF-8?Q?Micha=C5=82_Gniadek?= <michal@gniadek.dev>
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: David Hildenbrand <david@kernel.org>, "Liam R. Howlett"
- <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport
- <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, Suren Baghdasaryan
- <surenb@google.com>, Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato
- <pfalcato@suse.de>, Jann Horn <jannh@google.com>, Paul Walmsley
- <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou
- <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, Nathan Chancellor
- <nathan@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>, Bill
- Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, Andrew
- Morton <akpm@linux-foundation.org>, Peter Xu <peterx@redhat.com>,
- linux-mm@kvack.org, linux-riscv@lists.infradead.org, llvm@lists.linux.dev,
- Andrii Nakryiko <andrii.nakryiko@gmail.com>
-Subject: Re: [PATCH 0/2] mm/vma: ensure VMA flag operations are
- constant-folded
-In-Reply-To: <20261207-fix-gcc-vma-flags-folding-v1-0-fe21254695c2@kernel.org>
-References: <20261207-fix-gcc-vma-flags-folding-v1-0-fe21254695c2@kernel.org>
-Message-ID: <4d2d0859f3a9305f7548c945d21fbb68@gniadek.dev>
-X-Sender: michal@gniadek.dev
-X-Webmail-UserID: michal@gniadek.dev
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-x-ovh-tracer-id: 15696733552780610576
-X-VR-SPAMSTATE: OK
-X-VR-SPAMSCORE: -100
-X-VR-SPAMCAUSE: dmFkZTGFHFKfaJ31RD91UOHCSGXvzk5jRBAh1XyW4Gzj2mD5avd24Dj/KYsPkY/lIVndxCr9RT9NJ4LNDbRCyKPnzU1tAvf621N4kElSbHwFoOAegGt237sgKr0eGgeofPvjithVmJFDiDsSE5QbQ0V5FynX+aHuf62RMY5y34rf27ZC184lii1RQ8+HyHzzvxpKJOnl8+AWEiiSCFU7NsTY8T5dQ2HcLpafRyBQWElWBqLcapUuSbrANTqVC5QD5NTt57RjvSVpz9b4jymmXL6yd4lssaLGEUeDfna7YYe+qJTi3Q4xCax9n9b4iBTENMSmBXJRz2dWGPV9aVY2eNwtQMH1jyULlsiKJ2nUJ9SGFqpY3/k7GL2jlcPT0+jPl4RAfZBiRlfNpfK8fmEu8FeESLTGtFPujb7iInp4DLF3HATPt0mHvD+/OT/kFs2LcYoGsz2LTI1/ZrhbSdMuT7aLJg9+8uKoTqS7wxhecUfEk01fUQ7aTwofPSY0v5Wc0QF/za3a0qwQArlZxE66nckzB9J7rqQDJJd587+CilG0rDhwqteqfYhKWstWM6gfH0002mIEcllXexnK73bTlC/vbHVccLEI8vTowzep0EBt505vciv/XRsYYcOdrVAjJ5nxZdGDl4vbyr6DUPFqGHagfQBs1J0KFSRFvEOsPberGsY8Yg
-DKIM-Signature: a=rsa-sha256; bh=c7gtCrm/Ooo5rq0MueXgrGoF+IkcJQFZ1h9NGk6+lNg=;
- c=relaxed/relaxed; d=gniadek.dev; h=From; s=ovhmo4746718-selector1;
- t=1797511638; v=1;
- b=XNwQ4GWyJSBFRtBNTdiOdvHMOIbog/1/gPMfHyEoku0u9jpkXMO0Ob2BOsVXhGKpJ+tnAFZS
- X5j1MnwGbOZqca5QgSC9tUsXIrySu5zvGETFe69YGEKwHBCIzYUmt8mqT6pptF+tHo04gyWnEmW
- I+O5AmKoToTN14CESdJLQW19NPq+1ODe6mdv+iwh00gB8MlqC4OvMoTs4AIq2/nVG7OS/O1tdyP
- R9W5uPB5TucmOdRsB8XeRtzfo6OMnEc/PY+QOdbHtyYgcJX+bsJzrrXyq+Iu1H4SvKA/gtjeWvR
- bEVDTfLWdKBOTpPo5GECzRLFNp63QncuxxodfgZCjSQ7Q==
-X-Stat-Signature: 6ig5anbri5o4491ren5eg3qmuo19rmrn
+Date: Thu, 17 Dec 2026 12:48:11 +0000
+X-Stat-Signature: m97pqe4hkbnnboewbnsug9hnxmdce8rz
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Rspamd-Queue-Id: 25A481C0004
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797511639-872332
-X-HE-Meta: U2FsdGVkX18pefNU/MIsEf3fa+OdUVeDrna5Man2cCc+nxVHLXb007SSXnXHYy1Fdi2GVQ9bp/l8cgQc3k7MeWniLDiycEGMn3Ofbn8BPt0uD0tmfhXYZo5aYfZwCgU1IxJPvy3SEbl9Cwswh/28XzR4w6zyHwzmyLL+2xZ6YlYlCHiR2Lyg5+XP1DAD/sTcOXMxsmfuei+0fZuinztoXNC8K5HTiF8Ki3xsy3BMaEJYZLlhcqMCbjbTsH5icQPEqzutf1iFZV0UypxS9FEB+gI16OzyT6ouEhEMgIOtLvCs/Zsf8/rMQCypbTsXy7lTn8CG14Xco2RQQ/a3qOtNXJUAPNMnXiN5ddzt+v5Cl16DN1XOd0n/QtQ3zCMFR3lqMYODQo7mg2qwUUQwCFJkRcayrVmEaRsjzWb0bGj9UGIVSoPKC9nJsaFuTgomCIEygCdi8/KtZNii/7FNOpCI3kSyzsBKztT9DA2e1vUkgzLue9Fqa1kRzbGL6pCbRjvXO1r4zGoHfU8xegKXmwCdDp2qlcwAR4fqOvmYIMbuw/LpszJyzJ1/cVehVcLN9Zt344wKgf6QG9qxPyiWXmYFkv+4uMdzxCfFcn50mOy0ZpeTqMk5T1chMdwFYK8LixtLlBhO+LBB08dC5iUJeAGMJ2uBKrgvat9X/q2sf56wMWwATTIn1BA0c00ysi7heCrEoZ3Lgi+G+ta9/Q5mcuwgihV2Ml9kcHrYpzC90NcRtZ8dbDA91og9GKj9Ylde8OpFVVEC7H007W0tgA4MUI80DEbkY7ecjWIfyyKltoyQ0LUR6YLkTLAPT55P93xKArSG7/yTwftOGkgPlorPgJvU7+Dgfv3LJlLajHQpxkjwnmIioyuPP4CcLY2P4/kBHlT3ebuhMFdXT8WZSqVMQA6YynNAAQlWn5LDfGB6vE2pWOXL6QqVaJLMQ9J/41jOCFbDKq9hlsQ8Bjmvv0qi6sJ
- TFk1pla/
- IkTefqMY1A9SlzQIXVgCKNnaQO3W7k7wBiy2gZK9dJwjMLHR2SfCpC8MhvCR/LOVrY/q+t4GhjyKho7ZnlfQEAl+qCq6JqejeBWjTcWzqBV0P/ThHeMlaju2W5WXFG64h5UevbEthsAJ5PqhOaZfrsD+VqyZbWpSO/H9nhc4FiOkzHke4BCuEZSUcB2TnGIh6M9XgwsJ5vbwets499/mP3MEEDFvv2V+fNFTyHIp9exfsjpoLAiIer++IlPsy2sv4pIkQiem+0ax39bfQ/FZ4jd2VmM9WR1HmHHApGmeLX2M+NWvctJE7htqpv4UcbkQZi2VDmEvOKW+MS4KB8TrSmvi0dHcPAoHwTt/RkckqaSa3ejfnnjfDEF4sa3Lz1AmJF8IJ7d5GL7EpSuIaevCogXITkY6z+obOoAmNP2MayPZ+kVsjhKxOASQPns4gpoS5ra4V3U5G2hSbGQdBmMX4aKM+k8K/NEhH+rUs3ko4gqDwEd1+vPw/ZEThTpdBSwJ5xU+9gz0CHbuF7LY=
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: D6D1720011
+X-HE-Tag: 1797511692-259803
+X-HE-Meta: U2FsdGVkX18w6Q6fAYaSA9Zc3rpI3KO+nsavYxFDq8TiT+ps2frFgAkku8iVkVb9m2hEy4i7vhkghqwnWoweYDzY+dxngXEFjDMSECk0MNRxSIHB5aAWeHhtpRJ4I8Wiw8nMAy0YB96s/YS14AzF5XmofnidofjGFQ7EvDue78SkWi0dS2bQnA2NOmKG3epy4QXnd6VK8daaQakCEkMKGG1ATIOh0JbUvIM/PrGbiXaMYNbaz6Ww227vz3ygOOa/msRvAlmzMMPOT9Fkwf626Lao/eYxkPZ4qCB3RxjfzYS0DoicXjKjbcaTGZArqSggYNkMoZ3GpIOVA/zoRQ4V16vXmwH01DLypJk453skrbkoxigK214awE9sUwHg56DhjS2wZQgwdwo4rFazQqnF6PUa4/YrXPRG6ABZDTSB3e4rcbQVUhH/bBynxrXDPQ/yg6HqgfcI+YmeWrm2JNh8PhNASHPveOAy9M9oGHMyVVwM9Cwkqz9/Q8gL5wjx2ORHmPPQ0zDfxnDknJSGeVLwLUbmwE+sAZfht1GkXK8jXVv6k9qPu0VOgTjgyvNK+02qgqN+rzXe7moDGl5hNs3HauJ0G1CFjyHVUShwdhQnX3CIPbhNMs5GAYtNoD5KyVaTsOrYHRsvb66+sPv5w/EK5b7zAqooNTGoN21nllm2UoPauuOP1R4nuU8Du+SpDVUKhS7SnjbsRTyD9Hw8Z2J3cLi22VX5vLPev+qUAxwCzN9bg+AJSvC46e2CgpYQBUZsby6oGDg0WgcprexiKUiHDN/fyNy6NwocS+TASfKBj+QjYkwdeZ1Per1JwS7xPJ0g1eUIdSDnWkH0/E8pYJr9nspj5ABdyIxLTfvEn4dh+7F4r5irmJICELzTYgy/1nIvNPCgsHHCLK9k9suj33v9YYMuqCY7vk7toEicNMnDq5kwVopErwBxUiQ+vVug2KhURk65HbTIWlr0NEmRFat
+ M0hggwo+
+ kkBUe1awU7i5zenW42g1Jk5cBzsOuG5zJbihAIvNEucmLpNSysuvu+quX9tHXCaoDz6pjfU0x3lpaiqCdnxhJfe17I0cXqNN3O+BEsOQ8uSY1+n/3bcg0kTsQiLAmLm7yZsQdV/N8DMDofT11hosCvM7qdwFwUnXqy/x0h01KnE9gjapBZPtsfwHjXu3P5TIwMYtmSNuAS+CT33yO8pQ7AtaaxOjlGSL2iUADJKFeW+4Dqd6KmZsg/MvKaYqXgR/vRH89nND+ougrBp/O66RQT+DAjaPCQEynVu0ImKb9ZD6TTUeVspGCXBzOOAhZhSbkKbCBS00xYg7k1ZVauRRCnZDzpH8UlPihXpakH0ycd6hTY1hhDzWRKxHb/zlYVktZo/YD4/7xNGab7cL+B0LCtIEuDhQua5Fqi3VHCIr/oWiwGgSGok77XGCIupMIpfoJqNOjro/LpRT2AnWl8TDuXdH3gLY9fHNHz4sj5/PRzb/lL6zSEP7vRbRzOJqk78NtsnHcw6gqAlQPzKiA0wjpwQku+sCCGj2RZMI4z6osFbHaFCa3qoLJNcHh17dVadJf5+eUImn2nHlW9LZoMYTDAfsUDXoLP6oxA810h21XWE9tR4CpdDSQrSwBv0bjONj8C/MxE4L829WiMz6lBZYL5LN7msWT2BgSALA6y0ngEkzx/uuusmMq76iLMVECZA3Aqsp2btdYFYL4BbfHd1sZTRq69EMF2uYtsdczlK2RXI0HaKrmTPtC7hf/52/qxldo7ELo+oCR84ucwl+QZRecryhOt9GpNoPyjo+fWLCm4JWxLA3ySG36EERr5InKvxtCxo3o
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -115,39 +95,55 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Lorenzo,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] mm: kmemleak_scan() pluralization breaks
+  ksft_kmemleak_dedup.sh boundary
+--
 
-> Patch 1 has a Fixes tag but intentionally no Cc: stable - the generated
-> code is larger and slower than intended but is correct, and there is no
-> measured user-visible impact, so this does not meet the bar for stable.
+commit d30b21b40f9f2e7d5636be003e885904baa18ac0
+Author: Dmitry Antipov <dmantipov@yandex.ru>
 
-There is a measurable impact on fork() of large processes: it is about 45%
-slower on 7.3 and 7.4-rc7 than on 7.2, and this series fixes it. Would you
-be OK with it going to 7.4.y once it is in mainline, and to 7.3.y if that
-is still supported by then? I have backports tested on 7.4-rc7 and 7.3.9.
+mm: kmemleak: pluralize messages in dedup_flush() and kmemleak_scan()
 
-I noticed it with Redis, which forks to write its snapshots and is blocked
-while the page tables are copied.
+This commit uses str_plural() to pluralize the duplicate-object warning in
+dedup_flush() and the per-scan leak summary message in kmemleak_scan().
 
-Median fork() time for 1 GiB of anonymous memory in 4K folios, using
-David's benchmark [1]:
+> diff --git a/mm/kmemleak.c b/mm/kmemleak.c
+> index 0da7e64e217b4..4d83238e8eec2 100644
+> --- a/mm/kmemleak.c
+> +++ b/mm/kmemleak.c
 
-                          time      vs 7.2.12
-  7.2.12                  14.2 ms
-  7.3.9                   20.9 ms     +47%
-  7.3.9 + patch 1         17.7 ms     +25%
-  7.3.9 + both patches    14.4 ms      +2%
-  7.4-rc7                 20.7 ms     +46%
-  7.4-rc7 + both patches  13.0 ms      -8%
+[ ... ]
 
-Built with GCC 14.2, timed in a KVM guest on a Ryzen laptop.
+> @@ -2237,8 +2238,8 @@ static void kmemleak_scan(void)
+>  	if (new_leaks) {
+>  		kmemleak_found_leaks =3D true;
+> =20
+> -		pr_info("%d new suspected memory leaks (see /sys/kernel/debug/kmemleak=
+)\n",
+> -			new_leaks);
+> +		pr_info("%d new suspected memory leak%s (see /sys/kernel/debug/kmemlea=
+k)\n",
+> +			new_leaks, str_plural(new_leaks));
 
-AI (Claude) was used to find the cause, prepare the backports and run
-these tests.
+[Severity: Medium]
+Does emitting the singular "1 new suspected memory leak" break the scan
+boundary match in tools/testing/selftests/mm/ksft_kmemleak_dedup.sh?
 
-[1] https://gitlab.com/davidhildenbrand/scratchspace/-/blob/main/pte-mapped-folio-benchmarks.c
-    (pte-mapped-folio-benchmarks 0 fork 20)
+When new_leaks is 1, str_plural() returns an empty string, so the summary
+line no longer matches /kmemleak: [0-9]+ new suspected memory leaks/ in the
+awk parser.  Commit "selftests/mm: adjust kmemleak verbose dedup test to
+match expected output" leaves this pattern unchanged.
 
-Thanks,
-Michał
+Without a boundary match, flush_block() and check_and_reset() do not run and
+seen[] carries over into the next scan, causing a false test failure when a
+subsequent scan reports another leak with the same backtrace.
+
+Matching /kmemleak: [0-9]+ new suspected memory leaks?/ would handle both
+singular and plural forms.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216124702.2131=
+60-1-dmantipov@yandex.ru?part=3D1
 
