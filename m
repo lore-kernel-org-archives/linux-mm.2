@@ -1,134 +1,121 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id AEAF0606A31D
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 13:20:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7B474606A32C
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 13:23:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pxe2AGJh
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wiIlYMa3
 Received: by kanga.kvack.org (Postfix)
-	id 647016B05B1; Thu, 17 Dec 2026 08:20:22 -0500 (EST)
+	id 7AC896B05B6; Thu, 17 Dec 2026 08:23:33 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 60FF46B05B4; Thu, 17 Dec 2026 08:20:22 -0500 (EST)
+	id 736736B05B7; Thu, 17 Dec 2026 08:23:33 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 4E6D46B05B6; Thu, 17 Dec 2026 08:20:22 -0500 (EST)
+	id 625046B05B8; Thu, 17 Dec 2026 08:23:33 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id E0A286B05B1
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 08:20:21 -0500 (EST)
-Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 051D4C0237
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 13:20:20 +0000 (UTC)
-X-FDA: 85553533842.02.FF93F5E
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf01.hostedemail.com (Postfix) with ESMTP id 5C9DD4000D
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 13:20:19 +0000 (UTC)
-Authentication-Results: imf01.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Pxe2AGJh;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf01.hostedemail.com: domain of osalvador@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=osalvador@kernel.org
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 277286B05B6
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 08:23:33 -0500 (EST)
+Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 6C2771A02EC
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 13:23:32 +0000 (UTC)
+X-FDA: 85553541864.11.760090D
+Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
+	by imf18.hostedemail.com (Postfix) with ESMTP id AF5781C0009
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 13:23:30 +0000 (UTC)
+Authentication-Results: imf18.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=wiIlYMa3;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf18.hostedemail.com: domain of dragonliu2018@gmail.com designates 209.85.214.179 as permitted sender) smtp.mailfrom=dragonliu2018@gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797513619;
-	b=mbDr7J8N7KLrGxkGS/HlGgW9VsMVxe63Rs3Q++tC/LILCerHERHTeTi7D//SwMm2kEIkMJ
-	yPjrjAL+oPd9aDx+y5XJoscGR9E2kZVvlapNeq7AZasyzh2QR7/LgwZjK0Pr1TcxVPax9k
-	o8+hgzniHCeVX2wEHLruTg1C4gxxm6I=
+	t=1797513810;
+	b=2UP42Avf1/HD2ye7hnI2y8+yFcjKxjOeHds7aMKAm0KQVNBeUeIumTaKnnoymt5HrpGsp9
+	kXhELDfK6FEbKpxVGw8limyXHP/lgY0oJsZHrGdu3pdcCN/j6lkwEf/TE559YneIq6XlU2
+	azKnzKNHtcuMtQR7E+9DVIqgeiKRrZY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797513619;
+	s=arc-20220608; t=1797513810;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=tqhZvrvtUKv14olFtynrlktrSNRoKmHGTnQSYBvwV2c=;
-	b=0nen4XJLDU+utMlC3MB1R/yfONXKUhRiQ86/zixpDSkgDuJi+v+P3J7r8IKgsQe44MYuFO
-	ciByXwYKO3WavBcGTaP0229qY3k/bYACuYpBLo+Eu1DkatxCEpbM6/FcwDb+LE5YZ47WLk
-	AfZbsM4yvMTckHGL79H+pV5b2w4CIs8=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=Drfl9ZONSrNTY26DspSFd7+V8Na+F4x/8ysItHDfNik=;
+	b=vopU2CWJAQuIUw0Xw62qn3ivubBADUiDLLZmIM7wfs27KppfYSyRqjrm+MRfZ9NhUvXF6S
+	wEZXzbI2VUcDA/yI5SwLk9u5KCDvRXEbS9eeSfQxzA3TLDZwSk7dWqCVLXe9N4iL0mEeFJ
+	AyFMG/N+VoY4bvGzU3gcNDCqZshno8s=
 ARC-Authentication-Results: i=1;
-	imf01.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Pxe2AGJh;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf01.hostedemail.com: domain of osalvador@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=osalvador@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 3579545017;
-	Thu, 17 Dec 2026 13:20:18 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2377B1F00936;
-	Thu, 17 Dec 2026 13:20:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797513618;
-	bh=tqhZvrvtUKv14olFtynrlktrSNRoKmHGTnQSYBvwV2c=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Pxe2AGJhgNxBB6TyEUlgx2J/HVUTnBZHJ3TzVrOgwDLVcWp47zNkEsQQd+HbJVv6Y
-	 vA2+fExjXYaZi1FLAPPxpR6NnfQPYYboLisX4ShRqAOVJQkZqDM1l11xH22xdGshRU
-	 axCZC2Pq2G72WgH1s0J9Nb74PRhrsqVui01m24s46adwTBtoHAz5MofY8WEQXAqn3/
-	 4HVpGFV6WPbFHp0uzbM0JLCn988KxHgmP5WwYa9v2honlCCYuSfZEcpAdT2OKuuJTB
-	 dUlmB9HhG0R/WFBpnmI+NhS6UcqAzSxgXw7cicFrF2THR6O9Er4vTgmkOmLC3iNut6
-	 1/ZpeQiefFpHg==
-Date: Thu, 17 Dec 2026 14:20:01 +0100
-From: "Oscar Salvador (SUSE)" <osalvador@kernel.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>,
-	Joshua Hahn <joshua.hahnjy@gmail.com>,
-	Byungchul Park <byungchul@sk.com>,
-	Gregory Price <gourry@gourry.net>,
-	Ying Huang <ying.huang@linux.alibaba.com>,
-	Alistair Popple <apopple@nvidia.com>,
+	imf18.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=wiIlYMa3;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf18.hostedemail.com: domain of dragonliu2018@gmail.com designates 209.85.214.179 as permitted sender) smtp.mailfrom=dragonliu2018@gmail.com
+Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f04e3bf46dso5169765ad.2
+        for <linux-mm@kvack.org>; Thu, 17 Dec 2026 05:23:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797513809; x=1798118609; darn=kvack.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Drfl9ZONSrNTY26DspSFd7+V8Na+F4x/8ysItHDfNik=;
+        b=wiIlYMa3qK+iJFajHJwcbg8FAT5uG9VURQZ0clwhy9ioArWdMDn2CQmjJctrDpGUsB
+         IQalKg2bj3BW5jFPPEBNJzwsH2H9wI83b8eXseEq4f+bV3PQ+5JY/1oeKHNhEylPF7LN
+         2pj5usjlXn3lb8r0/U+sfTQZNQgTfLCOwRvYdZH0nyFzTYoxcrZpxEALhFdRt5PHLzXM
+         eD6zbTJBgJqXlB8vWZEemN50EE9+s9Rv/CFkg2qaZoFkgbb7Dz1VHPNvUA6qgA7w1Ds0
+         u10NyXOllbxeOSJjHX+ilnZ3J42YTsQXtvkpu1S2cuPztsLtO58J7avXFAxGr1JqsWwM
+         6bwg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797513809; x=1798118609;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Drfl9ZONSrNTY26DspSFd7+V8Na+F4x/8ysItHDfNik=;
+        b=PJNLruL3vJgaNDGwGNe0cYGF4mbdVxuSWJSlARD1zEU3o7RF5D3utuY7YOUplJ0HiJ
+         NqBshkO7+OXrToq0saYsTiEJmoTHFpiCjHurYszJmV3RQ68xyFd7wkTvwYh5Hy5f8Io1
+         W0Id6zqCfn5h4wuwJ5+xqvrHinZDltgFUtwPo2hyJYtBcNec8C3opX0jCDzCRoYY24CG
+         YUcz03wFScJfzrJJeLEmK48cdPW7Ppy3j6DGwu24LpLRGCqQJaJXyYvLdH3eV/LT76Wr
+         AzJgpfVW8mJh3jblkJTDSE4wqlyw1wz6k0ZjbUWiWSQkSoOe/V4yRa+vNuZHDiA7km1Z
+         KBaQ==
+X-Forwarded-Encrypted: i=1; AL+hErEkUvAAWx3vCNMV9xn0D7SqbThF8srQnMs1sqlpd6085lqXfFG/pZLpAvZ+t0Y6KYigdNG239+0fg==@kvack.org
+X-Gm-Message-State: AB4q+uEyN/7wXrG2YhIYVv+l0mZ44ppZTZb/VPMDEcuuDeoriLBzwE3F
+	ds2x6hUuOFpJvSE9DBGCKLiRzZl+XfxHc8gjTyygxMI/sYwJ0aqePjIU
+X-Gm-Gg: AZFdTZcI3esPvFDqCad6uCG2OOM01uVDXv4DrapmE98f7DnhqAKqozNGymUapZPAqln
+	7rn64SkuZzIyY9hD3usWiZv07D9DLE6UeMUwVA8oaY+yKImvlgp8RVoIAy6q0zJMk0SBorIcAFT
+	5uOTLqif7T5uUtOhg/uGYKwwT5v6GBq3i7d8O0GyPE/Bg998CJoqPwrf9VOiNWYBwNzitAxEyjn
+	jVr08LLe2DIhrMCc7fEDZNxRyhjvVj3v0dW8fi5/P3fosITb+GCn2phBFxL5Hox5vciIONKtWWv
+	y/8GNZCkUxKgyfhw5aOx9oa44/5cLbFIsoSaIkVUvn+0HsrjbFqe2dXnsW+z4JA1yxiwtHj+NSW
+	1EMlhpCvPx2vnL1OQ5BNTkYajqPq3HsOaozK9hfQZ35aepfNX9k2SO11kHq5mGKFm4R8Z88SuxY
+	SsAJeSAqDp8pMZF/sYUqVMMk8/N8OE5revdSb2QU2pPcw2CmupP4Pifr0mfRCTQ0H04Wd4CO+ex
+	ZC5kQ0jtyuszm6LpJ6lhG8cPmABz1NDj3QFNyLKbE/llRWlInpLeU7u4xO6fMoRQopuca6407wl
+	m1TuouRQ7O667kPSjepp6WePs3dmQ1UckHSTKCn9KQbNNym2P8jzdjW+IsVVdUAekV7ac46ze4/
+	tarw=
+X-Received: by 2002:a17:902:cf05:b0:2e5:98d7:8202 with SMTP id d9443c01a7336-2f548b6eacemr17534745ad.13.1797513809342;
+        Thu, 17 Dec 2026 05:23:29 -0800 (PST)
+Received: from localhost.localdomain ([103.150.184.35])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5095e389csm77834065ad.6.2026.12.17.05.23.26
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 17 Dec 2026 05:23:28 -0800 (PST)
+From: Liu Zhenlong <dragonliu2018@gmail.com>
+To: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: Leon Romanovsky <leon@kernel.org>,
 	Andrew Morton <akpm@linux-foundation.org>,
-	Balbir Singh <balbirs@nvidia.com>,
-	Yang Yang <yang.yang29@zte.com.cn>, Xu Xin <xu.xin@linux.dev>,
-	Xiaokai Ran <ran.xiaokai@zte.com.cn>,
-	Oscar Salvador <osalvador@suse.de>, Dan Williams <djbw@kernel.org>,
-	Andrey Ryabinin <ryabinin.a.a@gmail.com>,
-	Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Chengming Zhou <chengming.zhou@linux.dev>,
-	Hugh Dickins <hughd@google.com>, Jason Gunthorpe <jgg@ziepe.ca>,
-	John Hubbard <jhubbard@nvidia.com>,
-	Saurabh Sengar <ssengar@linux.microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Naman Jain <namjain@linux.microsoft.com>,
-	Michael Kelley <mhklinux@outlook.com>,
-	Roman Kisel <romank@linux.microsoft.com>,
-	Dave Airlie <airlied@redhat.com>, Gerd Hoffmann <kraxel@redhat.com>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Nico Pache <nico.pache@linux.dev>,
-	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
-	Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
-	Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
-	Anshuman Khandual <anshuman.khandual@arm.com>,
-	Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>,
-	Jens Axboe <axboe@kernel.dk>, David Howells <dhowells@redhat.com>,
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
-	Jan Kara <jack@suse.cz>, Muchun Song <muchun.song@linux.dev>,
-	Dave Jiang <dave.jiang@intel.com>,
-	Steven Price <steven.price@arm.com>, Rakie Kim <rakie.kim@sk.com>,
-	Mel Gorman <mgorman@suse.de>, David Rientjes <rientjes@google.com>,
-	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
-	Kemeng Shi <shikemeng@huaweicloud.com>, linux-mm@kvack.org,
-	linux-cxl@vger.kernel.org,
-	Vivek Kasireddy <vivek.kasireddy@intel.com>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Wei Yang <richard.weiyang@gmail.com>, linux-fsdevel@vger.kernel.org,
-	linuxppc-dev@lists.ozlabs.org, Chris Mason <mason@kernel.org>
-Subject: Re: [PATCH 23/28] mm/memory_hotplug: abort offlining when the system
- goes down
-Message-ID: <ayPhgfA-L8239Hwr@localhost.localdomain>
-References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
- <20261216-fixes_core_4-v1-23-294d43c772ab@kernel.org>
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	Liu Zhenlong <dragonliu2018@gmail.com>
+Subject: [PATCH] mm/hmm: avoid per-PFN fault checks for uniform requests
+Date: Thu, 17 Dec 2026 21:23:14 +0800
+Message-ID: <20261217132314.76063-1-dragonliu2018@gmail.com>
+X-Mailer: git-send-email 2.55.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216-fixes_core_4-v1-23-294d43c772ab@kernel.org>
-X-Rspamd-Server: rspam04
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Rspamd-Queue-Id: 5C9DD4000D
-X-Stat-Signature: cwbb7qm1xdn41jojjgf4zsx4foscr9ij
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
-X-HE-Tag: 1797513619-521308
-X-HE-Meta: U2FsdGVkX18fjaMeNhIJQSmx+zrvs9GiV2omDDfU/SE0aeIHnzubMEdYWxBc4d7oZb6FUKv7Np8QT2YAHNL3IVQtWK7AC52ZTYY8rVgNZXWKBxEqq6ajA6U8sjp7Au2Pc4RChWfEtjLj2jBb80n/MQ53rZT9JOyKgsgGDljzQ6YMeUshfZbyXRVEDUSoYKvgElSCEUkBIEMn4T+C3eRaLohlTWUin3P2xeFideP3aVfW5aUnvCNUboJpaAubwSEZO3DnXwCJNLo57yY1pBQ+DrP462VqPBTo1/o5zWPpI9OnH87GFgdU9h5Qp9e896ONZOHS7DqjqP5rStrLOYLWeeJe9BzvwCSO9LGBe366Eax1UlT/CIzpQwntyhSJa8yyH/ruIvlerkg/3kzgisD3xwyOsPd7X83kwxG3QfiQjI9TTGR2vm0yUoqr6ZcQJxKYk8vvZvVZz2XqAZa9y/kIKGR4ihkLzVG4oRTzasD9yTs+Z+pIv8SX5NrBZHiWqIVsVXpH7koWkfbNSl4eczr+DQFw9PpEPKcNW1MX2N9cqP9YFR7maz1lwHghj7mkaVzkQ3TdXx30fcRF2VNn8+n3JSXdjpVKzVxasscVDEkiK6ePNosxGq4MmB46iDkhZFvQ9uZNhPiukc4gfwPs0ZodYWUOFJ7hBQ1VTedhxPiZ7Ec2od8+JkK9GgoSGuBXDGXRAixlNICjtMB5eMv83/mVIrKxCrpxY7mXkQJq0DvYkpIWIZKuM65pxB3tqwJF1FI3U9UY0ly/TwAdSh1CHO+eSGlhcATpD2qfLjTTq9A+cehmNL6s6sGhv4OMeZFgXhf+fTAOIvn+cX+Mtq+a9eYRpPPXbePDlGHBSQM3CxZdE7HWOwiXhbJOKDkuopf1c+V+J1DZ2HqF2W33G0DZn/Aw8fGojzntE8TKIZ5N5Sf+wyGo6zUu3NxEXkOw37GRDpO4qJXJ5NocUV9clB3yVaw
- ullra6cD
- ROtv7tQxliDy6IOakAbF/7AuVNhKcaj4zeHN4Cmp6mah1YPtPYHVwffYHadArzUEaWjomKAq8nzw6wVUta0xdPrHmW5EIhY68o/9Y4/AEjb/2WQljuh2RMGVl9zanc8VIF1O6h53uYPhUlPtp8oW7Y3WHohnH4TiNOKOp4UhX8g3kgkeuO71psnHL3Z+ItrON+T/mZGBkSIc9ACh5YBBPyKAhgSdULY1+aCphZ2KaOTF9iQWmpnkOSw5jC/WvNVnC4HihylDu5Xvy0Kegi5P57QlWOyyTOIcK2mQCRrVdsmmz0JKuMX4XKlhmaNzxVUtApX8DTcNaP3rlaOHm/B5j9ZTMQealMhWycTunWFhM/hRReHIwnh7BOKrRNnlzibuaKXWMOaWDU+k1sITjxi1UImJVnCDfAbD5VRbZDAS4ZLyUsV3nMkHSlQo5S5B/tQKXzBSzDtU6ZaJasNedo5Ei8O6sb1ToSOS6T3hu3YrXmCgWrmHvulFrJU0ipRxneOjfSW60FLunVhcTYinEP6GEDMx6Drn/0XfIeAn3tM4x/hic/77Z/q+C9NFzTOWrlcTwp8X7MUgc9J8/iPohYEhfcHxfLvMpABUacILNQGbDxGiu/Bk1z2j4DJ1PsA==
+X-Stat-Signature: za631cbixz57iknq3ktjjh1fde5eeh18
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: AF5781C0009
+X-HE-Tag: 1797513810-884243
+X-HE-Meta: U2FsdGVkX1/xc8nziyfVskYSMCC1YbJnAPImbV9jVZzNLru4dp9S3K+VnS1aVjrdHH66aba1CWl5Zs41NPctSZkxlz8vKJ9zv2EjDXQvHDWweP0TMOixi8P1KWYk46K8pzlhgkgG467tk4WrwRNGJ/0SsS7cUFY8wkSOBK/LcFwitvSBEtVyXkbUXcm0uZ/NFDl8a9xS9++Yuol6v11A13aQW0YzWtODfXEYx9SPpDGAThXWVaXCt9GbJL9mLJ/TnwkAJX7plTmFzzvIiBjwH8xemm3Zn6ph7RAXV8hXmES/9RFjTzWMqA9vGtBwDTQHeRDyTAfUyWlUy5PBPRfcDZSRKCQQvUbN+ATa1tmRQZ86qIYurA4YLGHgJX2R9WUzda5m91LUJBi+jr4cCdXqyAooWAHxMqlm10NAc7fm8DBf1KEdxdXc6tk+agRMurOsuVQ7q8sSg4ncTzkKED1pzclBuvhM4aNw8fuB9U7eopjwdJ9P1mYAbSYR8fnwDetJs4T4qPmAoWS+JsjXmpfszN/kcKUg4hxdyQGNO2BvcUppCym8I0yVIR7OL5LwdemGqqfF6wKDnvhj+7XXt47mFCzrycniu19oUU/1rmwApuqCnVCSAxOs98dpIAm0IiNGlS5O4pjqI/PqvCiT8mdi1RZhGNxpzjmcZ8fXIjVOfJB7VGVeS+1ivIzVFXytfUnEsCalMCFIJqHJc0B0Fy9MTU2Yd3G5WGGI2mALxo3HmbrJtqubG9QkYuhmqnq0U1hLFRvPFzo692vYujsdi3MwgPOmc41xKzcOw/K6ITiSWkaa7V+0rIS/aA1RMJWk3s3EncNzyMdGFdktyBQCo5lV8OV5gKjJ3ErRZJ3dRzqb1dx64U/A8wZopjmiF8zF1KOahsU4I9ckf4mzKXzI2RHYDeI0KePxY7NCxZvGPF6miQG7zOSen0sHwKBxCYNcuWsOTHfwX84oxJ34IUnYLWE
+ fdpnq/sv
+ avaaJpAEH66kZSfH6RRWThyfElxoJ3CEWzmfO7f0UPV2yL0vylc27u5ZSJ1yIg3DSh2ruOnrQ+9LB57qkfjjsnuXv5CZBYeTr+b7CKc1bE7kfcDwZtE8ywg6W3t1l72iQyC1NrhVREUX06NRATdD4DY1980SXaPVuNa5ccgw2MfwzmJVDigpFulTFjJqkFgVQ7p5mHzZum8LPP625rvFrAwOQgxKMixH6/iNf23OjktV8EWvOxAyNdzwCXgCWMO1zWsZSXjez7pN7nQcirnu++RBbtVQMMpInllOz5wFJX10fpiqop0soxCCnqTLXoEx1GXyG4wTbbHXzBx4rwAfTkDFJUT6RHww55jYAf/ibDSYC3yMCUEFZC8D9eMAIxHB/mQl+iGyHnEjwWgLDCsZ3gmGVJW3lm/Zs29JF9GYOKPhfyO+r6FRkw7iE5wD6NayPR3FFV04a43RQPe5FFnS587uPe/h4rIQkYW2PVUmBdJZOnL16Ifk1HukLhewbwxtRKHAiEGuNqFWPgJ2tAG+ZQ/SPXR2460ijZ8flqaWLEzOfif9asERLhkJugDbIAp1Atq4azovb2BvwbNjtWwt034cJOsBfN5abWPkEMdCQTicXNnCS9CzqigqQxRSHBZey+s7n87L0Hkv6fARhYA5G355PlAeVKjUzCslsN6KZ8byPKFWBGDRMmyy/UC2Q9HLOPda8aFhTJKwUS9/D6sRUh8E5+7dbfHDShYyrU4BlvWsev34=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -137,36 +124,61 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 16, 2026 at 09:03:23PM +0100, David Hildenbrand (Arm) wrote:
-> From: Chris Mason <mason@kernel.org>
-> 
-> offline_pages() runs under the device lock of the memory block, and can
-> take an unbounded time trying to migrate pages, until a signal arrives.
-> A concurrent reboot, power-off, halt or kexec can therefore hang waiting
-> for that device lock in device_shutdown().
-> 
-> Offlining triggered by user space is usually not affected, as user space
-> gets killed first, and virtio-mem is not affected either, as it
-> fake-offlines all memory before offlining it. However, ACPI eject and
-> pseries DLPAR hotplug events offline memory from kernel workers, which
-> are not killed.
-> 
-> Let's fix it by just aborting offline_pages() when we detect a system
-> shutdown.
-> 
-> This has low urgency, as we haven't hit it in practice yet. No need to
-> CC stable.
-> 
-> Fixes: ecde0f3e7f9e ("mm, memory_hotplug: remove timeout from __offline_memory")
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> [ david: simplify comment and description ]
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Most HMM users request the same fault permissions for an entire range
+by leaving pfn_flags_mask clear and setting default_flags.  The huge
+mapping and hole paths nevertheless call hmm_pte_need_fault() for
+every base page in the range.
 
-Acked-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
+The existing early exit on HMM_NEED_ALL_BITS does not bound that scan:
+it only fires when a write request finds a read-only mapping.  A
+read-only request over a hole or an unsupported VMA gets
+HMM_NEED_FAULT for every page, and a huge mapping that already
+satisfies the request gets 0 for every page, so both read the entire
+input array before the caller records the fault or fills in the output
+pfns.  The PUD path does so while holding pud_trans_huge_lock().
 
+When pfn_flags_mask enables neither request bit, the per-PFN input
+values cannot influence the result: every page resolves to
+default_flags, and cpu_flags is shared by the whole callback range.
+Evaluate the fault requirement once and leave the pfns array unread.
+
+Uniform requests then avoid the array entirely: drivers do not
+pre-fill it (the reason default_flags and pfn_flags_mask exist), and
+HMM does not read it back.  Mixed requests keep the per-PFN loop.
+
+Link: https://lore.kernel.org/all/20190403193318.16478-8-jglisse@redhat.com/
+Assisted-by: Claude:Opus 5.5 <noreply@anthropic.com>
+Signed-off-by: Liu Zhenlong <dragonliu2018@gmail.com>
+---
+ mm/hmm.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/mm/hmm.c b/mm/hmm.c
+index 2b307992f86c..5c989710269a 100644
+--- a/mm/hmm.c
++++ b/mm/hmm.c
+@@ -152,6 +152,20 @@ hmm_range_need_fault(const struct hmm_vma_walk *hmm_vma_walk,
+ 	      HMM_PFN_REQ_FAULT))
+ 		return 0;
  
-
++	/*
++	 * Unless the mask enables per-page requests, the pfns input values
++	 * cannot influence the result: hmm_pte_need_fault() only tests
++	 * HMM_PFN_REQ_FAULT and HMM_PFN_REQ_WRITE, so every page resolves
++	 * to default_flags and the shared cpu_flags.  Evaluate the request
++	 * once instead of scanning the array, which spans 512 entries for
++	 * a PMD-sized mapping and 262144 for a PUD-sized one, and is read
++	 * even for holes and unsupported VMAs where the caller faults or
++	 * errors out without writing the pfns at all.
++	 */
++	if (!(range->pfn_flags_mask &
++	      (HMM_PFN_REQ_FAULT | HMM_PFN_REQ_WRITE)))
++		return hmm_pte_need_fault(hmm_vma_walk, 0, cpu_flags);
++
+ 	for (i = 0; i < npages; ++i) {
+ 		required_fault |= hmm_pte_need_fault(hmm_vma_walk, hmm_pfns[i],
+ 						     cpu_flags);
 -- 
-Oscar Salvador
-SUSE Labs
+2.55.0
+
 
