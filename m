@@ -1,159 +1,148 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2126D606A31D
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 06:15:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D6C4B606A32A
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 06:19:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=guTNvYBr
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Yi1tRjIp
 Received: by kanga.kvack.org (Postfix)
-	id C25766B05B3; Thu, 17 Dec 2026 01:15:56 -0500 (EST)
+	id D65036B05B4; Thu, 17 Dec 2026 01:19:15 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id BFCE66B05B4; Thu, 17 Dec 2026 01:15:56 -0500 (EST)
+	id CEE986B05B5; Thu, 17 Dec 2026 01:19:15 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id AECF46B05B5; Thu, 17 Dec 2026 01:15:56 -0500 (EST)
+	id B8F5F6B05B6; Thu, 17 Dec 2026 01:19:15 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 8B5866B05B3
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 01:15:56 -0500 (EST)
-Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 226C2C0208
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 06:15:56 +0000 (UTC)
-X-FDA: 85552464312.20.2B61126
-Received: from mail-qv1-f46.google.com (mail-qv1-f46.google.com [209.85.219.46])
-	by imf30.hostedemail.com (Postfix) with ESMTP id 431938000D
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 06:15:54 +0000 (UTC)
-Authentication-Results: imf30.hostedemail.com;
-	dkim=pass header.d=gourry.net header.s=google header.b=guTNvYBr;
-	spf=pass (imf30.hostedemail.com: domain of gourry@gourry.net designates 209.85.219.46 as permitted sender) smtp.mailfrom=gourry@gourry.net;
-	dmarc=none
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797488154;
-	b=ggblpjv4nm5Z1uUv+AjYvHcfBpthhi1gpGkbCknrMEzkhAabOVCmoiT0ujzFjh0IAHD3jA
-	3/enuPglLt+ajFv1prqNAd6FAkRSas/2KKjsZ22chfeCwa+QxFx4CX50ELU2Ek6b26iX2e
-	fTF+n4R3dCyr9YSY6F1P9u7BROGhA64=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797488154;
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 8B55D6B05B4
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 01:19:15 -0500 (EST)
+Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id 6001340203
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 06:19:14 +0000 (UTC)
+X-FDA: 85552472628.28.D766CF9
+Received: from mail-qt1-f182.google.com (mail-qt1-f182.google.com [209.85.160.182])
+	by imf25.hostedemail.com (Postfix) with ESMTP id 5B738A000E
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 06:19:12 +0000 (UTC)
+Authentication-Results: imf25.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=Yi1tRjIp;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	dmarc=pass (policy=reject) header.from=google.com;
+	spf=pass (imf25.hostedemail.com: domain of souravpanda@google.com designates 209.85.160.182 as permitted sender) smtp.mailfrom=souravpanda@google.com
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1797488352;
+	b=LbZ5gsF2JCTg70BCmGNlbvwPJ9Z7eTctY4Oy+kh7QYhJC6oCVjaRuTVrW4zJ/S9nQesenT
+	PodRaUf8j4vHqsTpFi4iRU0FwGz9kojIwJySNPSQoVldYy34HRNLBXyMfoYnc3XI1rBNz8
+	WQI3JcKXFZUEowu8vLTWvw0Bv1QGJmM=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1797488352;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=aSsf/TJgnVhF7JWcZUTbT/InUKaNiTQ5Lj2h2NZr0KM=;
-	b=PeO7jciOZXXlO/GBdj+r9RoL2yHldpCwKaasRzhEDzg4Glr83ofpaTlF2Q5i+3RQq9lRkB
-	cecfg7Ktvn2iCH2NrINnMD/RtPG9B5TA1kZTkWi2UDKfOR/BE8dxRR2L0fWPKT3OQb8GAj
-	DmTTKxeTB3FJkzzg2UcmJWHbQ5w0OEc=
-ARC-Authentication-Results: i=1;
-	imf30.hostedemail.com;
-	dkim=pass header.d=gourry.net header.s=google header.b=guTNvYBr;
-	spf=pass (imf30.hostedemail.com: domain of gourry@gourry.net designates 209.85.219.46 as permitted sender) smtp.mailfrom=gourry@gourry.net;
-	dmarc=none
-Received: by mail-qv1-f46.google.com with SMTP id 6a1803df08f44-9215934a14cso3723866d6.0
-        for <linux-mm@kvack.org>; Wed, 16 Dec 2026 22:15:54 -0800 (PST)
+	bh=d1OMuCdbrHwpi2L7pl+xpY+3ccG1ftxhTbKqoA43/ds=;
+	b=zdkLFFEXuQ6fpOs0kyZChzudbiGR0qchjcdkNVnV3n8TGoE8vblRcdNDTmkMh70Wol+N9O
+	7bIbSd2msTcDacZ4G+1J7BpX8hMx5+LNt3Q5KitbDMDWVC4XSPTb+8cobSWz5Svfvkc4P8
+	t963CkuWr6YCYIaJQRmZnQgWk2q02hE=
+ARC-Authentication-Results: i=2;
+	imf25.hostedemail.com;
+	dkim=pass header.d=google.com header.s=20260707 header.b=Yi1tRjIp;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	dmarc=pass (policy=reject) header.from=google.com;
+	spf=pass (imf25.hostedemail.com: domain of souravpanda@google.com designates 209.85.160.182 as permitted sender) smtp.mailfrom=souravpanda@google.com
+Received: by mail-qt1-f182.google.com with SMTP id d75a77b69052e-56020306a65so167481cf.1
+        for <linux-mm@kvack.org>; Wed, 16 Dec 2026 22:19:12 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797488351; cv=none;
+        d=google.com; s=arc-20260327;
+        b=HnoZ7RJC6PivH+T3gQeLsrEFZVz92jBH6JII7T03ip+Z9C+BZ+5Qo5P2uK+sZIOcW6
+         EMzI0Iv/RDuC+WvivDruyaPRWrRzZIZfAAClTf+l+pKMSHfV253vIedHQBq3OW2wqvnr
+         Cvd1cUsLAh1xEidv483IOGtsUvt8srEOOFWddgLQJmpQVQ7mQTRZSU/3Mi0l1yve5e7O
+         qILRN1fNDSmAkrhbuLTmL+Tb8KPktBes84ZMhG798/pkjbHyDY7ZygyvFk9GktZX/ISG
+         p8ua5FlJAAC4vSTMi9hFMZ3mJkraMGSAdUMpmckzSi+jGzaEThydMu5Ryw6JRSVGoLhq
+         JQIA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=d1OMuCdbrHwpi2L7pl+xpY+3ccG1ftxhTbKqoA43/ds=;
+        fh=4LfYSqpixkJ17TnTK4LCZxTnsUTfguj++YQgTbpI6CI=;
+        b=s/v85pSvoYPzm65JcZuu2VbrTLZ/K64lm4c7Eysm5Mmw185giKC4bAu4Z416GU8p25
+         qHERiW9p+CogT3TtF/j5HmT5F6kTlcCreODZOAzlVmzJTk8q1KvtBv9fBDoo9BrcoFDa
+         wecLoYHNLBkfwP9CINsuBb3gkKybEIxYk0M4nnYq9sulHWmIGroFMeGE0DTdSynWW4rP
+         hlUEuRPA0xjP9ArCERZJvWvBXJUjSTRKgDk4iKEAdyp7St/Gr8cJE/9Ug/M+rxpwvdpG
+         r3NTFj05llv7KGc5/3ZbeiNoQhNtOetcRqeoZ3CKvyyDcJu3sSL3Ehc9ZMAiCMZXE+Gr
+         vXww==;
+        darn=kvack.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1797488153; x=1798092953; darn=kvack.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=aSsf/TJgnVhF7JWcZUTbT/InUKaNiTQ5Lj2h2NZr0KM=;
-        b=guTNvYBrtWhl78/Vh0PxJplybKj5DtIByPfh8MukvPsNGx/TR4t3NA0G711UFDQ+bK
-         xJKU6iELM16RKWfsBKeL8buSilA3LQdFimu4h8ZoUhiNpgv3WlbBJUxxkIch62yANT1n
-         Rg1ZaEd+eOtvb7U+gUNWN4o+xQSoFtAYIp845L4mSeV4ivIHMHOlwJRQb33J2K/Qd0jL
-         nKquMvZaVc0qqYmZHv4w2QvUUvSXD583agNcDJzLYwsQkCmTjAr/G4cJ9PTOgBqn8sC7
-         CwNZZ9G9L1P375WVt06YdzPY0/KjjnYv2VBTCs5vm0CCHYdBUANH0h2V+8clg7YFO1tT
-         eNmg==
+        d=google.com; s=20260707; t=1797488351; x=1798093151; darn=kvack.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=d1OMuCdbrHwpi2L7pl+xpY+3ccG1ftxhTbKqoA43/ds=;
+        b=Yi1tRjIpesn4YFQL71nt2wCSV8R7f16XgkH4K91AtWKwVB1mll0Es8eB7djGcqH4I4
+         35XJaZZzCMFiMbxD3+uF1Ep3kVs4Lkz0wa4ECERnhH7mE5Gq4U/Aylae5Juy5iOtxeIh
+         k2vvEdCfRovVpEAIFpc/MwDWsiIagdbhvh/WvCJQ1xiB2nfund8M1V3cfBXKUlzoEsAi
+         uTnJRLq9sgxj6Rrn+qR/UbaNb52GhX831ohr46sXsIylWzbWuVeDG0l4TLC8wZcBMuDk
+         qPAog8iiTJskcWi9sMuw+DysudNzgp93XaGf2zIQcZai04/rXxipJwIApV8ui3beP3Hj
+         1mXw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797488153; x=1798092953;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1797488351; x=1798093151;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=aSsf/TJgnVhF7JWcZUTbT/InUKaNiTQ5Lj2h2NZr0KM=;
-        b=fyv5YysKUFEv+4D4qLY5hHrBkRkY2PKogjrq8Ya0wbMt0C98qrKIAK5/vzD2LI9EMt
-         2I4Yj5Plq/w+cXpxhccPUn55adM1DMfPEMgEOFa5k1McZGb3iGc3QZoobrNO2wwIRtGe
-         iQyLIeOSsXo1yJVfqeYDQ4IpVfX3iPbEz6DQW+QTGYWNuM0DFWpOuZSfCjpIJANq66e8
-         P/Y9OXPutM/8EdlJyx/dZulbwC+HSdIE6OV+8lxTRrBDWc1su+eVIe26XuhV/L4v0k6s
-         MkSXM8gUlyt2MRb7ievkD1EFU6lqchVVP/emx4N2npnNPpNjAq0m3sucm1rHP81hRKYx
-         IAyQ==
-X-Forwarded-Encrypted: i=1; AL+hErGO/8PUfWC9xJCv7btiJz38MEBG9dsop/t6xaQ6MV0k4UskCY2dfMg4F4wyocyHLREO/yFKo219fw==@kvack.org
-X-Gm-Message-State: AB4q+uFA7/HF/hVeXjeTZNYpEu+2+ItT3eNsWJY872zoZFes9eDVht9B
-	YmdnvdZTpvFNmAYFMLdeTKxjn6OHDyMNzn/FCD+teiYaCT6RDXxhyJZWu82V1Xbnv4g=
-X-Gm-Gg: AZFdTZdN4Yn9JZfpU8evy3mHaWOrvtP3u5j2ZN1ckqim53Wyi7L72ofKD4uNWQNZ8nu
-	ofEyQfdg+JzUUY2F7Y+jGtUM190yOCoWszkQXzJn0X8j1AYpkqW0D1gWWmlphbcihtHzC4rkXkp
-	ITHATXAC9vTWFctm1cAf/15vswiOIjxnUBeGlKbrLxoaZK9ScbSL6U+qTP2BE8eOkBalFTbezi+
-	xMVRxMOWxJi+XxepNrHmGkiGYkfPi0S4G+q1nezi8KlfqCLL0y5r3zrJaqGCNRGsdJorv0uObbq
-	s6atTh1R4kEjOj103Ic7tBuWqSqqQafRmNhORvROVeqPV8xZkslEmTuha7/JGbUNUqt92YHptlK
-	wVwJx3kvua16TcdOp/3u0mB8CtZkinjHYmGPG76Pz30gttfIOkwaps5JR2Lpxt9gis7d+R9YIkK
-	jYQVi/R/hwhcwtDhM/3d34FWyoXGKoJEB7pDXf5L70D2LCBqwf3abGVQS55/cOmWE5U8m6sfMHv
-	FgcKd8/B85EH6EBxAVW+HRnjwqd2eTv9/DVNyem1eAKotiAq664CGXfMnPAYrXe5VMUi74lGO9Q
-	PXGHcrEXujp5rVEG7/dM4yJ2dVGOfPScw6k1vQuzXJ5+NH8PZ74gzczWJpI/1TPQ2qNr3WNx8JC
-	OBKnStJdWc+mPxwsNPP/W2MdL1Og=
-X-Received: by 2002:ad4:576c:0:b0:921:7815:2632 with SMTP id 6a1803df08f44-924533bbf82mr15180136d6.57.1797488153333;
-        Wed, 16 Dec 2026 22:15:53 -0800 (PST)
-Received: from [192.168.50.27] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92455fd410csm1810426d6.24.2026.12.16.22.15.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 22:15:52 -0800 (PST)
+        bh=d1OMuCdbrHwpi2L7pl+xpY+3ccG1ftxhTbKqoA43/ds=;
+        b=zaARsF0P+fZ5K5/hzJF1eESCm6xhdnPwQHBxkEkW2J60HyLeRrt5QOOCwj/1r6nowl
+         ll4XhoMh3BSDhbib4RpFaaHmZmYpbF4wwUQa4b0EAEpPNT6/n7JS3Td+xZBbcZezmPgW
+         W56jJqr6lKQmv92LIS5HtqNSoksrNpA4ChpjNrfvf+PuZRHFyf3hg36BipbIBt84lV54
+         lSickKnTtXBv6P/PPNaNH37F5EI0DMipfxU8nVRjWEP/VZv5F4GG2l1+5zdwDTODTpDD
+         mRfhgY60wZ6x6zjGY5RZFkg6EJKS82ToaKWUgAsFWzJmjm/BYiIFmF9Ji13a1lwwnW2m
+         GMQA==
+X-Forwarded-Encrypted: i=1; AL+hErHra2lCpkVxKXWopqlYqFllNpkSyZVq7BQSXSVLD/NZyOUA+4U2/AxkzirHOsWDfEyCW2sBLDVkEg==@kvack.org
+X-Gm-Message-State: AB4q+uEkZe5mv7BRegP/fYsaclwBG+LLyFfT7F5pOnvJJciBPqA05wq7
+	7RuY1JdByej342ks4ku9yooT3xMjDkJ80KB+w+L5sOHlzj3j0qB7oPkeWGzuZ7rgn/UCiuknrF+
+	JunXNgmFzOlem29OU+a4bd27EfLlkqjMyLbVn2rH1
+X-Gm-Gg: AZFdTZeLg/zDuIGeQNgvvS3Op8f/cN4zmCFBqJEAgtoXUMVhISzFVGxNaRPJ1HYwReA
+	1VmzLt363vSNusbg4ZUXmgpAyCLNATQVQ5oZNF4Z3etey3tVaCfIGHYIpOt/g301aKqtqbsMrY/
+	S13Dgl9iJoyXk0HUJcm8+wDT+OUQseqpVwWrOlDTEsMt4A9jG6/9gryi73GdyoKVfmZG0oM2qwO
+	h9mLERtp6j+FJPiC1mSQb/4MjWQXPveM7nZNKCpaKOmen9Xr+7PQKnwaHSD4CB+dpvcYAMw1n5l
+	RgG8GjLjWmeN+DRx2MENmDnUS1LF3LmAa8cOcfpENN+U+ul3R7iSfC2j1tiKJtr5YyrotJ6CQ+n
+	z+0/zJSXPsa6A4i4urrS68Iad87ZolCRF+EqchtFD/BFpIa9Yfwg6bQ6ziam66Fb2JEILE92UPU
+	/FLMyUeBcGdfohx8PK2kBFhk/Fznn2R3hoQAvuNjgRdnqtCyY=
+X-Received: by 2002:a05:622a:408e:b0:55e:3713:54d6 with SMTP id
+ d75a77b69052e-5604aef3253mr6924801cf.28.1797488350769; Wed, 16 Dec 2026
+ 22:19:10 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 25/28] mm/pagewalk: only walk PTE tables we observed
- without a VMA
-From: "Gregory Price (Meta)" <gourry@gourry.net>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
- Gregory Price <gourry@gourry.net>, 
- Ying Huang <ying.huang@linux.alibaba.com>, 
- Alistair Popple <apopple@nvidia.com>, 
- Andrew Morton <akpm@linux-foundation.org>, 
- Balbir Singh <balbirs@nvidia.com>, Yang Yang <yang.yang29@zte.com.cn>, 
- Xu Xin <xu.xin@linux.dev>, Xiaokai Ran <ran.xiaokai@zte.com.cn>, 
- Oscar Salvador <osalvador@suse.de>, Dan Williams <djbw@kernel.org>, 
- Andrey Ryabinin <ryabinin.a.a@gmail.com>, Mike Rapoport <rppt@kernel.org>, 
- Peter Xu <peterx@redhat.com>, Suren Baghdasaryan <surenb@google.com>, 
- Chengming Zhou <chengming.zhou@linux.dev>, Hugh Dickins <hughd@google.com>, 
- Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
- Saurabh Sengar <ssengar@linux.microsoft.com>, Wei Liu <wei.liu@kernel.org>, 
- Naman Jain <namjain@linux.microsoft.com>, 
- Michael Kelley <mhklinux@outlook.com>, 
- Roman Kisel <romank@linux.microsoft.com>, Dave Airlie <airlied@redhat.com>, 
- Gerd Hoffmann <kraxel@redhat.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, 
- Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
- Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
- Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
- Anshuman Khandual <anshuman.khandual@arm.com>, 
- Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- Jens Axboe <axboe@kernel.dk>, David Howells <dhowells@redhat.com>, 
- "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>, 
- Muchun Song <muchun.song@linux.dev>, Dave Jiang <dave.jiang@intel.com>, 
- Steven Price <steven.price@arm.com>, Rakie Kim <rakie.kim@sk.com>, 
- Mel Gorman <mgorman@suse.de>, David Rientjes <rientjes@google.com>, 
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, 
- Kemeng Shi <shikemeng@huaweicloud.com>, linux-mm@kvack.org, 
- linux-cxl@vger.kernel.org, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
- Lorenzo Stoakes <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>, 
- linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
- Sashiko <sashiko-bot@kernel.org>
-In-Reply-To: <20261216-fixes_core_4-v1-25-294d43c772ab@kernel.org>
-References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
- <20261216-fixes_core_4-v1-25-294d43c772ab@kernel.org>
-Date: Thu, 17 Dec 2026 01:15:51 -0500
-Message-Id: <179748815160.2329398.14679420506482638529.b4-reply@b4>
-X-Mailer: b4 0.17-dev
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 431938000D
+References: <20261214030448.2826328-1-souravpanda@google.com> <CAM9Jb+hB97Z6Rr2seusZKAw1it-MnqW0Jg_8VaHX7oOonaYWHg@mail.gmail.com>
+In-Reply-To: <CAM9Jb+hB97Z6Rr2seusZKAw1it-MnqW0Jg_8VaHX7oOonaYWHg@mail.gmail.com>
+From: Sourav Panda <souravpanda@google.com>
+Date: Wed, 16 Dec 2026 22:18:59 -0800
+X-Gm-Features: Aa3M54qFqSjVAO2twF4q2IOeoN1dC94a0cH6xdqMxgNTVCPePf8D-h4nEaaOjNU
+Message-ID: <CANruzcSRf7KGq7fJEJs70EOL3mSwztW4oj6TfDEdZE0K+wVCEw@mail.gmail.com>
+Subject: Re: [PATCH 0/7] virtio-pmem & device-dax: host-backed range discard
+ via fallocate() / MADV_REMOVE
+To: Pankaj Gupta <pankaj.gupta.linux@gmail.com>
+Cc: djbw@kernel.org, vishal.l.verma@intel.com, dave.jiang@intel.com, 
+	alison.schofield@intel.com, mst@redhat.com, jasowangio@gmail.com, 
+	eperezma@redhat.com, viro@zeniv.linux.org.uk, brauner@kernel.org, 
+	iweiny@kernel.org, jack@suse.cz, xuanzhuo@linux.alibaba.com, shuah@kernel.org, 
+	david@kernel.org, nvdimm@lists.linux.dev, linux-cxl@vger.kernel.org, 
+	virtualization@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
+	linux-api@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Stat-Signature: 66qhrhfaoycxmnztxnhiw39k7uzsmas4
+X-Spam-Status: No, score=-18.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
 X-Rspam-User:
-X-Stat-Signature: bdx4kypqdbapiozdzsghk5sc6zxjo8z9
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797488154-647535
-X-HE-Meta: U2FsdGVkX192ocyAmkHv+VCOXT8VBakGbf40zfSgaBy3+XIyM8gvhAybEPDQ6yUXnMnm2eYXPvZU8B4z2Pskpk13qMEL2blqjHel/NCbvnE1LJz9ufhTb4T3ulcemPmd6sIKwU/lRp+iqI4dYt94gP3PL19MAaIPZAkRCXybWGJBcQPrSmvFubqLRd9Qu6e4R1e3iz4ZNWUybkOllpNv2ahwOopQY07xbglUkB/elHIeub7CaT6HJSZgvGsRhm5sInZ4P8T8/0o59SgAg10BRf1jwKzey5E4KCvNBI0aXt4K5b+AMMPZa/gOEgjyVrpeWasdGAksC0wsvsJnPrJCUb6buoddsAvH0UYtYpvh5dMNA75vFofK/TKROgHirijAZRBbYkaiPRdwaORJqp27tla6hzrSDECIfLw/6EfS1NsTevG51oHxH4uQI29pAYTDfvbyPZCM8ZuQvSAy20ZnXD9k0LjUlP1ZEb55Qiy8bwqlQMXJkUDZ7zkWUflrHeNeAKc7ARMybaP6dGUnqVNlKpT4GMm3RBXmklICESXUICywTOzVqdMc2AL+NqE3mTb5lQI9G3X4WsZWcoQWmr//IFZ8Yo0Y7ccWkcUR5+9D7Q95cOO1sctlPGHxJQfJobOji2CAe5x3LO8smGz9got16bgtllPQpw7KU3lZTF0SlCz+R3f1JUk0ofFHecTy0FuHfLoGdgBuaNSo81ZWL5LQFU3yVJ+9oKCo5UrATDuYeniSJDwrFlLjl8F5LkFwaQfkZdQTGL921yQ3R6wc2qU1/OvEYYwR4IUEpq8so0zj34vqd5u/AcHDL3XHwIvaY3My797LCw0snX9/oewCcx2ISJF00fQWtyXaVUIW9W8+UmpcAm60bvnbxzNzzNVMmL28VFptz2HcgHwSuj2sQs8XgKFIQmylrXA80U5rwzPAdUWwk8pCI20EruENThGiC7SjJJx88y+Sg/hyo+kHUHU
- LwCH20e8
- oEL28V2JuxPdWLZ8ysQmjK/ryB6W7rXeRQAM7YoQmSwrm+J3xnYM4NZNcfEFo0hgXFD1mab2B8rXvfOX8+Mvafs36HW9RuGSHWRf+MJs2L2WR7agziAJwlTfPq0rV0sZe9RDH/duSwJrg2ZFjJMR8haBemhYUpBPdqZhTD5OUMIP8IjwKVl+RXPc8E/lOffdaggZI4fsNJ6gUBQdadtritZ4u1xGOQVZ6YASkJbe1btc7YHY3Oq1QXEcYKqYa6OppYtDize507BEb9ho2KyNo1s8oEFbCIROHUFzuZOpu5yIYkCZNfGZpuC6vMLkVXhC3QPnwlhT0eXTGbOnFxGV6avDp89H39JDJRPEdltvnVdTiQbVyE7TXp8TeQFj63O5L4/L0A8WFaXWLDh909iXlYt4bTqkrase75DNtVvg3g93olf0OycypGF5+EHff7/wjdP0YsbXeGzZoENSid4L8k4bKkzAf5ilWfbfxhiTps8lwTulMJ1fe3rQLpjQoA57FWA2rzopCWXpV2SRKYVGKdL5S0zpgHRqPNmCWnG/kQLPmi1f6pv7HCK0p9dYuLh7GISG4rw4yqdFN55m+l6rvqCJcbg==
+X-Rspamd-Queue-Id: 5B738A000E
+X-Rspamd-Server: rspam07
+X-HE-Tag: 1797488352-591120
+X-HE-Meta: U2FsdGVkX1/qxHHGpdB1VXDCkbh2KE4D1L8nam71jJEYTPmP0P5gQFA+GOCQmlpnn4tni7Yj0hfPQ4NsqyBboP6WWnCVOi2RzCU7x9O2JVgqeZLqJOZiQFW78/Z1l1z2ehBL3pA2NDrcD2Rj1MYLfGexVuS9yg8frYG8FD6AlgIMDdMeEq8NI9gVGXmtTSZZQtCPAogsjkDJxd0xmbsg9W81taipmNzqMFAX3XdSWnMf2Lo1Q2ikSenPE7vkZ7cw/Z9831oTqFxZBy/D9dz0xzG92rzq06M/ZwoYnM4YjRduXx0Zu3+/VKYnCaiIPA/dOtqA3Ir1E49bn5bLdS+KxsUKmVSCBRQzHaSAQDkBXLhrijozXakVe36mKQcvtOa+8BmU36sciMMeU1IlHSBhgROqlzE/Lc+0x5/itOe3JI7Y1joJAHqo2g77xEq+56Dk6uCQbgDVN5lkn7OACQFiIaPIcVegxIA2oiIb2Bb9LVOnFNNkLrslZ/9tdQ4BJ9V9LUWE1aHM6a4IicvqaR/od8M782Scz3Q0saRBUo55X24ShGWxlltp6aobsQib/N0yxxWTIOtNKB8IDTXSNQjuVbeHBJDpbG89ELFYahYQlnb8f8PKo+BDcjE6UuuVW0AUMTW9RonFUVjJJCPVxKV++eVz2W1jQspzWI8Tkd/YLnRQEcQcAjbLC4Uyy4FLeDUjKUskVtkpuRgYCFQ0douzx7lNF88anco5Qd0RlzxEGmjGB4iWUtJmFwEmw0S6isKT+YoXfPdPjJPBChyYWGaXcy3p36CQ/2if3AwEwKAW4o+rSzihmm/bHk18XDbPnjjuYO+MWiKRrV/zVoIRUkmUvCEgwPNX2UXW/LlOnBP+3wsyMxmIeCexnebvrNnSXCZctUAtrcjOFBBpUk2ZM+BiIS130vWd7Mmr7VJKIradGW1pY0EC/2ptmB5sI6wHAnFc8xmzeE63f49JN6K1v+a
+ gUHOvO+b
+ kB6WbmkBBg9qjpS5eNJTy2Wk98hKYUJ23RXt0WisAOE5U+4WZkrBy7NQmb1KnMXOXPTzv+iWMEFgmIAGfNY3m3/czHZ0+5Tg8oMg6NEJfwdYZvaclcdbfraJFK9WHO/eqTN0qD1UV3497pibyzDjlsT2Pmu7il9rpOsvpD+rBbVkV5oUBX9dQmlTzGnZf3FgZO2NUFLG0fmvTLqB3mHBtgBGb7Nyp3WpB4AAZdaaJ0I7UaRrbB/RxCrinAVTkg0YbdbChvd3rnVe/o0EfHC34BvtdSbD8oOzp/yTd0Ea8d5+UEySPUecJtTajl36IjDJJvMW5wypVmid4v9UrDH7T1Xv6H/0nKpAQ3l8+Xx3R3El4YRgQV0dPgqhOZR3jH7KkkIxJDEWFO9JcS/kdY0xnSLJDjaZG/WEd54XSQUhvEBqfXvGF2r4cOHcXyJ6xOtF2u410L1rLiHOj6+C5oJPhnbn8ET9dIUmTxjvv0N+U7/wgvKQdofMQ1ipXjfnfa0ktSmC1wjfZO99o0plDeIH21r7h2rWQrTfhCIg0TAK8yX8GMCsmet+LyjuU1uimcaF6s/1qvh40jMGo0PnaUcRZKdULHfcbEPGWW2xcqE/PGOEAqfbglQzKKrGNc53AlcA2d/v6BbyVfKUThr/7QGF9iM/wgQ==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -162,41 +151,155 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-12-16 21:03 +0100, David Hildenbrand (Arm) wrote:
-> Without a VMA, walk_pmd_range() reads the PMD multiple times to check
-> whether it points to a page table, and walk_pte_range() then reads it
-> again to walk that page table.
-> 
-> However, ptdump only excludes page table freeing, not vmalloc clearing a
-> huge PMD and installing a new one. So the PMD can turn from none into a
-> huge mapping in between, and we walk the huge mapping, such as an
-> ioremap'ed PCI BAR, as a PTE table.
-> 
-> Let's fix it by reading the PMD only once when walking kernel page
-> tables, and retrying if it does not point to a page table, like
-> pte_offset_map() does.
-> 
-> This has low urgency, as it requires ptdump racing with vunmap and vmap
-> of huge mappings. No need to CC stable.
-> 
-> Fixes: 488ae6a2b933 ("mm: pagewalk: allow walking without vma")
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+On Mon, Dec 14, 2026 at 11:54=E2=80=AFAM Pankaj Gupta
+<pankaj.gupta.linux@gmail.com> wrote:
+>
+> > Device-dax on top of virtio-pmem is a cheap way to give an application
+> > in a guest a large heap.  With 1G alignment the guest spends about 4K
+> > of struct page per GiB instead of 16M, the mappings are PUD entries, an=
+d
+>
+> This is interesting use case.
 
-one question below, though i don't think it makes a difference
+Thanks for reviewing Pankaj.
 
-Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
+>
+> Is there host side code (QEMU or another VMM) to try this with?
+>
 
-> +		if (walk->mm == &init_mm || addr >= TASK_SIZE) {
-> +			/* The PMD might change concurrently: read it once. */
-> +			pmd_t pmdval = pmdp_get(pmd);
-> +
+Yep I had it locally, now posted it as a QEMU RFC:
 
-I think there's a preference for pmdp_get_lockless() here isn't there?
+https://lore.kernel.org/qemu-devel/20261217042552.1929711-1-souravpanda@goo=
+gle.com/
 
-silly things like x86 PAE will tear the read, but also I'd like to
-forget about x86 PAE some day bleugh... some day.
+Other than that, I have been testing with CHV.
 
--- 
-Gregory Price (Meta) <gourry@gourry.net>
+> The RFC said the virtio side needs a spec change that would be sent
+> separately. Has that been posted somewhere?
+>
+> Thanks,
+> Pankaj
+>
+
+Here you go:
+https://lore.kernel.org/all/20261215034222.3075178-1-souravpanda@google.com=
+/
+
+Thanks a lot for your review.
+
+> > the guest physical layout never changes.  What it cannot do is give
+> > memory back: fallocate() on /dev/daxX.Y fails with -ENODEV, so once the
+> > application has touched a page the host backs it until the device goes
+> > away.
+> >
+> > This series lets userspace punch holes in a device-dax instance, with
+> > fallocate(FALLOC_FL_PUNCH_HOLE | FALLOC_FL_KEEP_SIZE) or
+> > madvise(MADV_REMOVE), and passes them to the host through a new
+> > virtio-pmem discard request.  The host frees the backing, for example b=
+y
+> > punching a hole in the backing file, and the range reads back as zeroes=
+.
+> >
+> >   Guest
+> >   userspace     fallocate(PUNCH_HOLE) / madvise(MADV_REMOVE)
+> >        |
+> >        v
+> >   vfs           vfs_fallocate()                              [patch 5]
+> >        |
+> >        v
+> >   device-dax    dax_fallocate()                              [patch 6]
+> >        |          1. block page faults on the device
+> >        |          2. zap the align-sized mappings covering the range
+> >        |          3. -EBUSY if any page is still referenced
+> >        v
+> >   libnvdimm     nvdimm_discard() -> nd_region->discard()     [patch 2]
+> >        |
+> >        v
+> >   virtio-pmem   VIRTIO_PMEM_REQ_TYPE_DISCARD {offset, len}   [patch 4]
+> >   =3D=3D=3D=3D=3D|=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> >        v
+> >   Host VMM      punch a hole in the backing file
+> >
+> > The granularity of a discard is whatever the host can free, 2M for a
+> > hugetlbfs-backed region say, and has nothing to do with the size of the
+> > guest mappings.  Device-dax only has mappings of dev_dax->align, so a
+> > discard zaps the entries that cover it and lets them fault back in at
+> > full size.  Guest mappings are never split:
+> >
+> >   guest mapping   |<------------------ 1 GiB ----------------->|
+> >   host backing    | 2M | 2M | 2M | .. | 2M | 2M | .. | 2M | 2M |
+> >                                         ^^
+> >                     released to the host; zero-filled on next touch
+> >
+> > Patch 1 fixes an existing bug in the mmap() offset check.  Patches 2
+> > to 4 add a ->discard() hook to the nd_region and the virtio-pmem reques=
+t
+> > behind it, patch 5 lets a character device implement ->fallocate(),
+> > patch 6 is the device-dax side and patch 7 a selftest.
+> >
+> > Changes since the RFC:
+> >
+> >  - Patch 5: let every character device through instead of only those
+> >    that implement ->fallocate().  One without it now gets -EOPNOTSUPP
+> >    instead of -ENODEV.  (Jan Kara)
+> >
+> >  - Patch 7: the selftest no longer defaults to /dev/dax0.0.  It
+> >    overwrites device data, so it now skips unless DAXDEV names the
+> >    device.  (Sashiko)
+> >
+> >  - Patches 2 to 4 were one patch.  It is now split into the nd_region
+> >    hook, a refactor of the request path and the new feature.  The
+> >    ranges are checked in one place, nvdimm_discard(), which also
+> >    refuses a read-only region.
+> >
+> >  - Patch 6: reject misaligned requests before taking the per-device
+> >    lock for write, clear the device_dax binding flag before waiting
+> >    for readers on unbind, and fail a request that the ranges of the
+> >    device do not cover contiguously.
+> >
+> >  - Patch 7: use 64-bit file offsets on 32-bit builds, and skip on a
+> >    device that is too small.
+> >
+> >  - Rebased on current mainline.
+> >
+> > RFC: https://lore.kernel.org/linux-mm/20261130012354.1894611-1-souravpa=
+nda@google.com/
+> >
+> > Sourav Panda (7):
+> >   dax/device: validate mmap offset alignment against dev_dax->align
+> >   libnvdimm: add a discard operation to nd_region
+> >   virtio_pmem: factor request submission out of virtio_pmem_flush()
+> >   virtio_pmem: add VIRTIO_PMEM_F_DISCARD
+> >   vfs: allow fallocate() on character devices
+> >   dax/device: add fallocate() discard support
+> >   selftests/dax: add devdax_discard tests
+> >
+> >  Documentation/ABI/testing/sysfs-bus-dax      |  10 +
+> >  drivers/dax/bus.c                            |  42 +++
+> >  drivers/dax/bus.h                            |   5 +
+> >  drivers/dax/dax-private.h                    |  17 ++
+> >  drivers/dax/device.c                         | 195 +++++++++++++-
+> >  drivers/dax/pmem.c                           |  15 ++
+> >  drivers/nvdimm/nd.h                          |   3 +
+> >  drivers/nvdimm/nd_virtio.c                   | 153 +++++++++--
+> >  drivers/nvdimm/region_devs.c                 |  45 ++++
+> >  drivers/nvdimm/virtio_pmem.c                 |  31 +++
+> >  drivers/nvdimm/virtio_pmem.h                 |   7 +-
+> >  fs/open.c                                    |   3 +-
+> >  include/linux/libnvdimm.h                    |  19 ++
+> >  include/uapi/linux/virtio_pmem.h             |  49 +++-
+> >  tools/testing/selftests/dax/.gitignore       |   2 +
+> >  tools/testing/selftests/dax/Makefile         |   3 +-
+> >  tools/testing/selftests/dax/devdax_discard.c | 259 +++++++++++++++++++
+> >  17 files changed, 818 insertions(+), 40 deletions(-)
+> >  create mode 100644 tools/testing/selftests/dax/.gitignore
+> >  create mode 100644 tools/testing/selftests/dax/devdax_discard.c
+> >
+> >
+> > base-commit: 368c8aaaef5e76664339c54d364cd65e0a1970b0
+> > --
+> > 2.98.0.rc1.278.g4ba0cf19fe-goog
+> >
 
