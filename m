@@ -1,78 +1,76 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 340B4606A33A
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 18:14:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B4354606A323
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 18:14:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BttLR3//
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mv/rJajL
 Received: by kanga.kvack.org (Postfix)
-	id 46A8F6B05B8; Thu, 17 Dec 2026 13:14:30 -0500 (EST)
+	id 814126B05C0; Thu, 17 Dec 2026 13:14:33 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 41A966B05BF; Thu, 17 Dec 2026 13:14:30 -0500 (EST)
+	id 7C4756B05C2; Thu, 17 Dec 2026 13:14:33 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 30A416B05C0; Thu, 17 Dec 2026 13:14:30 -0500 (EST)
+	id 68C226B05C1; Thu, 17 Dec 2026 13:14:33 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id C518C6B05B8
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 13:14:29 -0500 (EST)
-Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 50A2C1A03E1
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 18:14:29 +0000 (UTC)
-X-FDA: 85554275058.20.B08A9DD
+	by kanga.kvack.org (Postfix) with ESMTP id 3F33C6B05BF
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 13:14:33 -0500 (EST)
+Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id C6D874037B
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 18:14:32 +0000 (UTC)
+X-FDA: 85554275184.06.B886A05
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf20.hostedemail.com (Postfix) with ESMTP id 8E09A1C0016
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 18:14:26 +0000 (UTC)
-Authentication-Results: imf20.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="BttLR3//";
+	by imf15.hostedemail.com (Postfix) with ESMTP id 135C2A0019
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 18:14:30 +0000 (UTC)
+Authentication-Results: imf15.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="mv/rJajL";
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf20.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org
+	spf=pass (imf15.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797531266;
-	b=JvWOMwlZPOKV8aNQbaTrrJY4hAPNVNdVUlKvobWs4TCcccSn+Ky+Y4IpkSdTbo8VXgDfeU
-	jN5UK0kc89LNzKzoPXf3fGYYy4V8OSObY+bxSnw+e89L7eayxXURocOKofE6LCxSUS0QqQ
-	GnxKrBHkvCmI1YvDyypDfacFNoE68vs=
+	t=1797531271;
+	b=vbQXyyPWKpelgKvhLf25oviv/eKNzK6gWsDxJQekzSUcp9bZw6bh5lvYQEttaCcmiCKvTz
+	HQpgfL0kIzMv7Ev7G/pO1lhQanGLrAZ0O1IgGd6jEmZkUhzt5b2wIqdEqSygyG4U+v+si5
+	fat+kul7HxeKvSsSu39BajYCOvcwBrQ=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797531266;
+	s=arc-20220608; t=1797531271;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=XT7M2sYIvxw981yUy+ZHlC1s87bSHPyhp/r3a2JfZLA=;
-	b=eEJMKO6knlj6jqGMu0pkA4TOcC3lgyo9R7gS6od4D/gUC/t7hwaBH+AbKXgBy9kjPtPwXE
-	ciZdMh9EEWS97McuQ1kdoOhHfjYO2FQZKokgQIu2ZkIw0UpamQ7Byo8f7+x0ZgpDmXS3lu
-	/Ti2ddMkOyT4iU+Tf1dE04e5QeZyoFA=
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=xWJXf+Vn0hU972w4hVZVHHeGvrYciz6bdHVeEMMINYg=;
+	b=Pb2xvb7ma77vLpTraETUiIEPTjHd+DvM/acZkyvgK4oSn32r3c5LBexSI0hmUwS23TLDV8
+	YXdwgpdvPf7En5k4XAASVj+NyBWtY5d42KuhcK6S4ff0scw97yjjZgKsM2DWpROHbAHpSW
+	msdn+O9Q9m00ddSm/qFKGEFWjBdR0gU=
 ARC-Authentication-Results: i=1;
-	imf20.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b="BttLR3//";
+	imf15.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b="mv/rJajL";
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf20.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org
+	spf=pass (imf15.hostedemail.com: domain of ljs@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=ljs@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 00D6561352;
-	Thu, 17 Dec 2026 18:14:26 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6EF1B1F000DB;
-	Thu, 17 Dec 2026 18:14:21 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 9DEE460DFD;
+	Thu, 17 Dec 2026 18:14:30 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17FC21F000DA;
+	Thu, 17 Dec 2026 18:14:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797531265;
-	bh=XT7M2sYIvxw981yUy+ZHlC1s87bSHPyhp/r3a2JfZLA=;
-	h=From:Subject:Date:To:Cc;
-	b=BttLR3//rNeE6gSjqWotdbsPptGVNKjMSh1lo2UybX6oZUs601Gtv5x06E/012wlW
-	 /Utk3PqAtyxv78i/ejRoEDvxiGuIirWalbuKLlqIvq7DjfB0u0qjmAbBxPHoVJ0ItH
-	 ggs0xBE3UTKbOA+ichsqz32qF1GMI5piCLghLFufSHyPWwoZn0N0ZggpboJHi+uDLK
-	 E5m/Xda5L1OhFA3G0Wp24Aq9TM6X80OkVGaXGO82HQ+yitXpFB1yfYqva69opaXSZA
-	 19A873isCZBFRfPBmx38wwlNZBOFvvYfyCNkJpWjF0HOpq3twkqyY8x/bCx3E/5nvJ
-	 o680B2eBv8AYQ==
+	s=k20260515; t=1797531270;
+	bh=xWJXf+Vn0hU972w4hVZVHHeGvrYciz6bdHVeEMMINYg=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=mv/rJajLdPQ9q/g274B7/Ia/bx9z3/9fLhEvIO6xokuD3EqYmVpNGAF2/7xenSHt2
+	 dWD9qQMsjgRXmNifEJWVCedGfCeYyJPMoCefnvMXU+32bHRtv5hzG4T2FlgLc97xSp
+	 uJW/w/xFM66QzPxgstY0OO0bYXoOJm/hg82BqD8XP0UJ6trpVx+Nuc07wAB1+5vew2
+	 TqEWej9rITAW73hbZupCXHpPdbT5w3iuyLjE8jEdziCrecMq3gK+rhJyYci7hiIarP
+	 FC3GxkKPxH4IhaZEB7AvHtxZd7n5rmrxmBDfx6JOFtP19KMbeOuK0P1HJTAqTN9Plm
+	 eGDk0H71phPpw==
 From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Subject: [PATCH v2 0/4] mm: various sashiko bug report fixes
-Date: Thu, 17 Dec 2026 18:14:13 +0000
-Message-Id: <20261217-sashiko-bug-fixups-v2-0-87011d1a841f@kernel.org>
+Date: Thu, 17 Dec 2026 18:14:14 +0000
+Subject: [PATCH v2 1/4] mm: support PFN remap mmap actions on nommu
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/33NPQ6DMAxA4atEnnFFQvlJJu5RMVBwwKIiKC6IC
- nH3qhyg6xu+d4BQZBJw6oBIGwuHGZwyiYJubOeBkHtwCkxqCm10jtLKyFPA5zqg531dBDNfFpZ
- snlf3DhIFSyTP+4U+mkTByPIO8XM9Nv2rf7lNY4qVLTNPlbFZX9QTxZletxAHaM7z/ALWKD4Xt
- QAAAA==
-X-Change-ID: 20261215-sashiko-bug-fixups-3f769e95584c
+Message-Id: <20261217-sashiko-bug-fixups-v2-1-87011d1a841f@kernel.org>
+References: <20261217-sashiko-bug-fixups-v2-0-87011d1a841f@kernel.org>
+In-Reply-To: <20261217-sashiko-bug-fixups-v2-0-87011d1a841f@kernel.org>
 To: David Hildenbrand <david@kernel.org>, 
  "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
  Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
@@ -91,26 +89,26 @@ Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
  Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org, 
  "Gregory Price (Meta)" <gourry@gourry.net>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1487; i=ljs@kernel.org;
- h=from:subject:message-id; bh=KroGmKr0B8K+SwAU3w2N5/HTJqMIAKSkczKizZOBhbE=;
- b=owGbwMvMwCV2fu7ZrsZH9SKMp9WSGLJV1Covlnx4ZLK6LsJ0td6CnUsSvmj8alfOuZaumbvcL
- 49jdbdjRykLgxgXg6yYIsvzL+L7g0TC5nVe8HeDmcPKBDKEgYtTACbyWprhryDf6o2KnSYmc76u
- nXlGzjmSdZ5H+NS2pNVP95+R64tSymX4X96WqtORX3prwvNSVafFn1qCd/5dIj9v/orGNLEs8b8
- HOAE=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2334; i=ljs@kernel.org;
+ h=from:subject:message-id; bh=3aAe/wb5eaD56gHyf7dhWu6ZpggI9s2uYi2IL6PP9L0=;
+ b=kA0DAAoWz53NioHifxQByyZiAGskJnzI6dGjeNh/s8jPAoKxqRh55luzDUxhYHUdrbOk+AUG0
+ Yh1BAAWCgAdFiEE5/QXv1IUVp6J0E9Gz53NioHifxQFAmskJnwACgkQz53NioHifxSNxwD9GIy/
+ kU2V4dKvPCMomlHayYCQIIhhOskfhtsu0hxzqNMBAJluF486bXGdvzKw58HbzUHlug7tb1XGvW1
+ CWzxoEzoP
 X-Developer-Key: i=ljs@kernel.org; a=openpgp;
  fpr=E7F417BF5214569E89D04F46CF9DCD8A81E27F14
-X-Rspamd-Server: rspam04
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Rspamd-Queue-Id: 8E09A1C0016
-X-Stat-Signature: itdmnzc5enojrjqpp96mwp4dfxk35qcw
 X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797531266-769140
-X-HE-Meta: U2FsdGVkX18ydxNMUauNEf41gM56O/xmQDqCTy4r5ato7prWvTcUPG4VIJl6GaTxvWYAwqMZH5D4blZ87cj6pq8xHD/8LdTU+S6XTfuLurmBjzsAsYgPnW/vxN5GtQ8s/oG3ooLJMOcGeLKNEmBgmiVUb3z08KMinVdFUaaM5IXaDhvDfNv0t1d3m4PVUOoO7CbrqMMZdkJBTdSvHTiGYdwzRtbbft5w4VHOatKIUmdGOEJCg6x4QXEtq0P2x3IydebLh627rN/f0HRy7Jv2yYvQgcwb5IZ8oetf/W1wp4m0KPlzEEJyBIkL57plqXwlWET7CwEdFFscTrB82zngFRsmP/wjxAjZ5cwHoRjf4zkBnlPLS2aeMHgPxz8uZ295sQOge7pi0pNDNFNN3XhClmlZCAfFq25Z4v7mnsYDqMYbTWbvMlu6zwzHGjS//OhsHTNQ4izgFJhXUulvVIih9EF5bZec/iJ7tzmiVgzasMv1JHhnmjPfet7aBrOHEVxK3ewB6Wcmdk5IcJdsg4ylrOk0BqCUcIqql7rtesoIlZc9WmLRCeTcdeP8LgSycIa/barJijWdNqDsV/ZpH7zKUP2nW3Z0AlbsHBDJn8He2is7BtGk1stAUdIzBD6dklQAmj3ETVdZFfY5uzJCmnuKgWnEnXW8WHww1AIokTHPQDFJFz/XZ5O+gz/T20T3ikijQf8fLeYG7xmKMouxPrdnmpzkMjNrAwGKCDdWS+RWQ5ZAaOKn8v4BYo/mv1pLYqYINrkf6jisRjB9ApaXGwc/p9VyHPVnJqitiQ5q62gAPf/0GArHTyobZ5G+MTYvx+CakiWNGyQHpOSqj5Gj9N4XbGOEqLEXxxB+SIip4uBG5bbuNdE8c2ll9O/nYWI8TT0/JvlRetGxeDSvDsD2eWp5jKUwjUflRVqLymJJ5TPYOENtCs8jTXz0NBN4sMGrkhWtI6Izm1IqXitsOsT4yTx
- DD+OROpn
- k0Xl7Fe7qRyaNfacrNNb6qzlCsyjsbT5cbgGqg7D43Hj+Zf9meM8YbhLSbID6BA/TJ5jqvWjcx4RFGV2HsU1IqS+x691TJGaPdl4RNpJvTgXlIR8cVwTDlRv3W4o2BegiMz6DWEzHBD36AEVUgRJrg+bpwn5oIDJUeBRy9zqwCXPb+fGCZdzWaGyjyat9lQS99kOhWLuNFJn5ll2WRqs/uO/yHk7JakTCcPQJEa+u9Bq63owV7vOb5r2IuNxhCRzGqZJzIbdwoY6FdK+2R8U6coeXuK/zpI4rH2hpVZqNYVcB1qe/V4M94/fHj+ro4+ggJcXIRRcmijPv7Jxd8ql9MV+e46dRdY8Eg/T+42q7xmw8AnwQ1RRmq/11Vq31sx+n3dV88bBRRMkBGemO30dw3vZQI3teDlAXtG57MtnOXPXEvT2eTBfwo1c2FeKZnQpm4ulcrccY9eEI+845QYxBDsobhDiIXt/A0WFypY+kdCgrZAHjQ5qdyqomkafnjw0OKJ40ZBlghp6QrlHajZWFFDJW78j1eY2jqTrGEhHbQEtBnPc=
+X-Stat-Signature: guoyhpqh1ewenfogzw1znp3xbkx34ybz
+X-Rspamd-Queue-Id: 135C2A0019
+X-HE-Tag: 1797531270-791427
+X-HE-Meta: U2FsdGVkX1+neePRQ+Kc4CBEgGC8Qhz2/9FShVR1Fp2pjHNlyWQr61IXQTYwFy4AumLubGEmzYCT+DGhHao2TwAo3qoVcN0G+QI6BnXsBTolkCCEf91g7BHHvaSn4JaWqDAjlN76TySjznItYyahLQyLyvtji8FfUarEBA3rNDx6I0Krzr3273ArDMYthjt+k45emJDGDVXnKVaNQkzKJJPcVs6fpF2XBxaqH4+4AWkYbdKf7FIaYnj3LQgEaEBb6xCbjsJ06lwAUVkvnQ7NyK2LstOtIpube/um+unLXOPbWpNnneFvxm3AvYXOmgG7ZOfFn6Wxp5Mx/Ny9pf/X7B/mBxyUH8yOGegrNNRzBbajePEa8wuHeuNGKkJhgQKm3Tv1nLTcJO1GcrzoAcmROTByIQ+MkfKzUvUqgHx/8X8CgNxJB2VeX2pqHofxDp6oXzjhs176m6GVR0WgDUrv9LxWBNHLg8Ytz/3ztmij0Ba0kOv3BG1hRT8/fVPjXKa/tcAKm8RHh993o/6VfmNfMl2DFSeQ7vPUwR01ou2rub3nu0mY6xChYYMv1esA8Pzhy5V3YhtDffrBuhkF0aEjKY8uXBdwsqPOvNUpaT+7aIMI8xtsf79fRjDhVagzbf4nliRDf6nnR5nTQCY5UbXdKbs6Z4Y5n3q5DS+xj3+Y+WGVYSF48hsV6E93ESojMdkHjZts94qXULYqta157QETf+8KxGD458wO1jJRWD9GQUk/SvblPjUCh343to8UqYdgkScJ1Y3qKoYhSAdHwpBMtHOoZ0cszVTY2Qyk4qX8YRMI6Ok3P3qmkbuLlbqBaCtVuabX/GXcBu0noUEFFY4TM/9vaAbgEy2eQGn1ZOu7h1S2IclFqdSWiP2HhQXeEflp7iD9XffFlTrtN2CdLJJM3MH1xXFluEW1B8NSKO/F1WoJ8sXb28w3YnRnchZWmUNbBcYYvN41WDlVDotoVEM
+ d+kW8tvS
+ p866UgVwpRPpkuaOvJKpj1Jauw+SP8UDSyfxoGcpYx2bzoCXY1SJo8gxGEWCI7D5WaP2kdDKX7ztCdkMnXRwV7vy5EDZB+jhhUegqSIqmdzJTq2a7VIPKayT5g2UlZEg4ftq5mzfQ60GEzh8CTC69eCkOcII9U1Dd5PouDB2AWzCs+63K2jIz+nQln3VhSWkyCX3ZWzuCoLm3Rs+qlSaag00DW0Duk31/7EQrY7RqnKxNJC3yD9uc+VJcqDJzZZuF+YWW66QIAKpI+IpxKmwzDa7xSZ+mrduS/BqczJjCL985mc4kIw64SLgoRhINNE8e2CYhL8SVf5Mr/amXDezmJ1OBM3a35MJFzwWjf5T4tL+pPbZl6idZO7yaqFcMKQ8xf9KmhHVENkoby5SjyJ3fG8Io93zP5RlsoJlKLW4A/tZ8p5lUgY2v7WwAzagJkDZ/+j8lvOIMsfL1JPB2Coc+yYMz+koXyXLSivsQ0kYVwEtbEtJXjSdvyuc1VKxJuqeuhuC/CWadFe7Q4ahITQayKv4ex5UOoBiSefG5rgWjGk9RyVc/21WUHL4lqo5PBNlHnthu6x5q5SEJik8tmhlLjs627c3Gqll5KviU
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -119,47 +117,74 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A miscellaneous set of sashiko bug report fixes, various edge case stuff,
-probably the most interesting one is that I seem to have accidentally
-broken nommu with the mmap_prepare work and seemingly nobody noticed
-again :)
+Commit ab04945f91bc ("mm: update mem char driver to use mmap_prepare")
+converted /dev/mem to specify a PFN remap mmap action rather than invoking
+remap_pfn_range() directly.
 
-But that is fixed here.
+However, on nommu, mmap_action_prepare() and mmap_action_complete() treat
+PFN remap actions as unsupported, issuing a warning and failing the mapping
+with -EINVAL.
 
-That one is probably the only one worth sending out sooner rather than
-later.
+This is despite nommu providing remap_pfn_range(), which simply checks that
+the address matches the PFN and sets the appropriate VMA flags.
 
-But since the merge window is literally around the corner, maybe
-easier to just take all together then?
+As a result, mmap() of /dev/mem on nommu, which previously worked, now
+fails.
 
+Fix this by having the nommu mmap action handlers invoke remap_pfn_range()
+and io_remap_pfn_range() for these actions.
+
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Fixes: ab04945f91bc ("mm: update mem char driver to use mmap_prepare")
+Cc: stable@vger.kernel.org
+Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
 Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 ---
-v2:
-* Propagated tags, thanks Gregory!
-* Updated 3/4 to use a stop field in struct pagemap_scan_private rather
-  than checking for lack of walk progress, avoiding a redundant second
-  walk, as per Sashiko and Gregory.
+ mm/util.c | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
-v1:
-https://lore.kernel.org/r/20261215-sashiko-bug-fixups-v1-0-8973fe8293d6@kernel.org
+diff --git a/mm/util.c b/mm/util.c
+index 8073af6708fb..f918d4f47e2e 100644
+--- a/mm/util.c
++++ b/mm/util.c
+@@ -1600,14 +1600,14 @@ int mmap_action_complete(struct vm_area_struct *vma,
+ 	return mmap_action_finish(vma, action, err, is_compat);
+ }
+ EXPORT_SYMBOL(mmap_action_complete);
+-#else
++#else /* CONFIG_MMU */
+ int mmap_action_prepare(struct vm_area_desc *desc)
+ {
+ 	switch (desc->action.type) {
+ 	case MMAP_NOTHING:
+-		break;
+ 	case MMAP_REMAP_PFN:
+ 	case MMAP_IO_REMAP_PFN:
++		break;
+ 	case MMAP_SIMPLE_IO_REMAP:
+ 	case MMAP_KERNEL_PAGES:
+ 	case MMAP_DISCONTIG_KERNEL_PAGES:
+@@ -1628,8 +1628,17 @@ int mmap_action_complete(struct vm_area_struct *vma,
+ 	switch (action->type) {
+ 	case MMAP_NOTHING:
+ 		break;
++	/* Simply use nommu helpers in these cases. */
+ 	case MMAP_REMAP_PFN:
++		err = remap_pfn_range(vma, action->remap.start,
++				action->remap.start_pfn, action->remap.size,
++				action->remap.pgprot);
++		break;
+ 	case MMAP_IO_REMAP_PFN:
++		err = io_remap_pfn_range(vma, action->remap.start,
++				action->remap.start_pfn, action->remap.size,
++				action->remap.pgprot);
++		break;
+ 	case MMAP_SIMPLE_IO_REMAP:
+ 	case MMAP_KERNEL_PAGES:
+ 	case MMAP_DISCONTIG_KERNEL_PAGES:
 
----
-Lorenzo Stoakes (ARM) (4):
-      mm: support PFN remap mmap actions on nommu
-      mm/mprotect: do not add error to page count on page table alloc failure
-      fs/proc/task_mmu: stop PAGEMAP_SCAN walk on partial hugetlb page
-      fs/proc/task_mmu: do not read young/dirty bits of non-present PMDs
-
- fs/proc/task_mmu.c | 14 +++++++++-----
- mm/mprotect.c      | 25 +++++++++++++++++++------
- mm/util.c          | 13 +++++++++++--
- 3 files changed, 39 insertions(+), 13 deletions(-)
----
-base-commit: c5432ea017cfbbed6509b8a666d6c91c0edd0477
-change-id: 20261215-sashiko-bug-fixups-3f769e95584c
-
-Cheers,
 -- 
-Lorenzo Stoakes (ARM) <ljs@kernel.org>
+2.56.1
 
 
