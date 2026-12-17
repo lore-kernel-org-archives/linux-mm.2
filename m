@@ -1,93 +1,122 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E065E606A31D
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 21:59:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0DBDE606A31D
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 22:03:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SdLKfaen
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=zvVoqhMJ
 Received: by kanga.kvack.org (Postfix)
-	id 862C66B0676; Thu, 17 Dec 2026 16:59:00 -0500 (EST)
+	id 1DBCB6B0680; Thu, 17 Dec 2026 17:03:04 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 7ECC36B0679; Thu, 17 Dec 2026 16:59:00 -0500 (EST)
+	id 18C706B0681; Thu, 17 Dec 2026 17:03:04 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 702CE6B067A; Thu, 17 Dec 2026 16:59:00 -0500 (EST)
+	id 0AA126B0682; Thu, 17 Dec 2026 17:03:04 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 074C86B0676
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 16:58:59 -0500 (EST)
-Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id F069E1203BD
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 21:58:58 +0000 (UTC)
-X-FDA: 85554840756.29.471278E
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id E00046B0680
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 17:03:03 -0500 (EST)
+Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id E7EF11A044F
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 22:03:01 +0000 (UTC)
+X-FDA: 85554850962.12.0A1CF48
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf04.hostedemail.com (Postfix) with ESMTP id 596854000D
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 21:58:57 +0000 (UTC)
-Authentication-Results: imf04.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=SdLKfaen;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf04.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	by imf19.hostedemail.com (Postfix) with ESMTP id 1BDB41A001B
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 22:02:59 +0000 (UTC)
+Authentication-Results: imf19.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=korg header.b=zvVoqhMJ;
+	dmarc=none;
+	spf=pass (imf19.hostedemail.com: domain of akpm@linux-foundation.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797544737;
-	b=gRZnVnMaqCdaHrzC+F5Eb6t3Dw0+ib+qXYkzy49zGbKezei9B9kurd4W7oCcTS54q3a6Lo
-	J89GcXmvkwvM6LBpVmgqJq0CzcYkUoqjPuoiZj7KFtymtb1cA2VinEogYmcSKlEZ/FTtxB
-	Jw+oz7kUDGbz9U3vkP7fitOWHQSSsiQ=
+	t=1797544980;
+	b=G7kAFy9ELp5+ZZRqELcWHDFxGsOiG6vSSrE3y5dojO3X1WZVbJQFfT58vld/QSrq2TkYuq
+	ONQxoLErcof1Jx6Ecnx54nlnm2S3eGjCbxqDaYYJZ2o6VzSV3PekK6vOARVmW/a3A93JJK
+	HybTS27NteT96iJQCSzGBnKbeFyHCKU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797544737;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1797544980;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=HVrryV26H+uYBYs+KJ5BOWj/J84EZ1C1Gp8fsr8kyP0=;
-	b=o75q163Qzhwx9OgqswiuZP24m3RhCTUBm38MTBaubhjxC/vuEf9cKAiP4BljPBubJQuuyc
-	qwcDHxEbbbrFnjysqrSP9B+TdxrXfMkSq+aoE1sU+ktH3w03YhBf0Zlf1AR8W+bCTzhoqR
-	Asok7LzIBDsQYJd1qeQFuRnB6CsRpBY=
+	bh=aCv0WnnTPt7I89XHIX8JTOk3TgPJrAnOFPdIUvaxmGc=;
+	b=uU9tKmwYCHNbx/B34FDfTG1fG6ziRUl/pU1+Iy7FHTcNn/cmGVxmi/+rdMCQ/6gxrABNov
+	3dVuU2+7wBkyVKM1g0TABo/mOe0YS+qbJ75tLmlN8sRah8xAd7TB9yNmh0S4WmVPppAQjF
+	bDD/voAdWlTOr4NvBFI5e72xdtPVtbE=
 ARC-Authentication-Results: i=1;
-	imf04.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=SdLKfaen;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf04.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	imf19.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=korg header.b=zvVoqhMJ;
+	dmarc=none;
+	spf=pass (imf19.hostedemail.com: domain of akpm@linux-foundation.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id E81B261103;
-	Thu, 17 Dec 2026 21:58:56 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 30CBE1F000DA;
-	Thu, 17 Dec 2026 21:58:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797544736;
-	bh=HVrryV26H+uYBYs+KJ5BOWj/J84EZ1C1Gp8fsr8kyP0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=SdLKfaenC9DPtXWaeb/1UWo7Byh3F0NBB7nF+EtgC9gDeHWkPoNR0YEdC/nfFZOPL
-	 8UgmSGO38wf2nbXsg6TUDlFpGlUdirW6yYItotzHklERbufvevPyvFmT5Eplg4S92A
-	 OJEjsd7WkwxGjSiLAuE/gUR2wbO1rwEWhyXNkcU6ssRLFzrGc5pKgCjgDOEiTa3V8K
-	 zH2SHp6DpfwFEeryN8pMyYEHuFUP40/wosrU2mLbJrfi5NTc2a6ByxpTo3t1iin2AN
-	 UAb7Y49tgXvFZoNPLaLD/tOBPgZbgK4zzPC2QGFh/P3EAld+BDEWmQgsfT8ddNy1Ve
-	 2K6aUZbF0AV8A==
-Message-ID: <sashiko-outbox-276300@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/3] PCI/P2PDMA: Reject bus addresses beyond the client
- DMA mask
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Stuart Summers" <stuart.summers@intel.com>
-Cc: intel-xe@lists.freedesktop.org, linux-pci@vger.kernel.org, linux-mm@kvack.org, thomas.hellstrom@linux.intel.com, rodrigo.vivi@intel.com, alan.previn.teres.alexis@intel.com, fei.yang@intel.com, anoop.c.vijay@intel.com, riana.tauro@intel.com, matthew.d.roper@intel.com, matthew.brost@intel.com
-In-Reply-To: <20261216215837.89235-8-stuart.summers@intel.com>
-References: <20261216215837.89235-5-stuart.summers@intel.com>
- <20261216215837.89235-8-stuart.summers@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by tor.source.kernel.org (Postfix) with ESMTP id 7C9B260A60;
+	Thu, 17 Dec 2026 22:02:59 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5FC911F000DA;
+	Thu, 17 Dec 2026 22:02:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1797544979;
+	bh=aCv0WnnTPt7I89XHIX8JTOk3TgPJrAnOFPdIUvaxmGc=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=zvVoqhMJfSXlW287gg8yr/9DWGl1FLgsIYqL6g1zoK7DG4CVbQd3VEUA1/TTcp9d9
+	 TyxmQMmSTfuOqyJPZcU6yC+HbkdqsLT0vkx5YFvDreKBNhtpF0Xg9oHCPtIW9tHlDq
+	 deaMufFyTyHFjpxPteVcxR+aU1KONEs1VFHmAMGs=
+Date: Thu, 17 Dec 2026 14:02:56 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: Balbir Singh <balbirs@nvidia.com>
+Cc: "David Hildenbrand (Arm)" <david@kernel.org>, Zi Yan <ziy@nvidia.com>,
+ Matthew Brost <matthew.brost@intel.com>, Joshua Hahn
+ <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, Gregory Price
+ <gourry@gourry.net>, Ying Huang <ying.huang@linux.alibaba.com>, Alistair
+ Popple <apopple@nvidia.com>, Yang Yang <yang.yang29@zte.com.cn>, Xu Xin
+ <xu.xin@linux.dev>, Xiaokai Ran <ran.xiaokai@zte.com.cn>, Oscar Salvador
+ <osalvador@suse.de>, Dan Williams <djbw@kernel.org>, Andrey Ryabinin
+ <ryabinin.a.a@gmail.com>, Mike Rapoport <rppt@kernel.org>, Peter Xu
+ <peterx@redhat.com>, Suren Baghdasaryan <surenb@google.com>, Chengming Zhou
+ <chengming.zhou@linux.dev>, Hugh Dickins <hughd@google.com>, Jason
+ Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, Saurabh
+ Sengar <ssengar@linux.microsoft.com>, Wei Liu <wei.liu@kernel.org>, Naman
+ Jain <namjain@linux.microsoft.com>, Michael Kelley <mhklinux@outlook.com>,
+ Roman Kisel <romank@linux.microsoft.com>, Dave Airlie <airlied@redhat.com>,
+ Gerd Hoffmann <kraxel@redhat.com>, Baolin Wang
+ <baolin.wang@linux.alibaba.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev
+ Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, Lance Yang
+ <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau
+ <kas@kernel.org>, Anshuman Khandual <anshuman.khandual@arm.com>, Vlastimil
+ Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>, Jens Axboe
+ <axboe@kernel.dk>, David Howells <dhowells@redhat.com>,
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>,
+ Muchun Song <muchun.song@linux.dev>, Dave Jiang <dave.jiang@intel.com>,
+ Steven Price <steven.price@arm.com>, Rakie Kim <rakie.kim@sk.com>, Mel
+ Gorman <mgorman@suse.de>, David Rientjes <rientjes@google.com>,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, Kemeng Shi
+ <shikemeng@huaweicloud.com>, linux-mm@kvack.org, linux-cxl@vger.kernel.org,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Lorenzo Stoakes
+ <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>,
+ linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, Sashiko
+ <sashiko-bot@kernel.org>, stable@vger.kernel.org, Chris Mason
+ <mason@kernel.org>
+Subject: Re: [PATCH 00/28] mm: various (non-urgent) fixes, part 4
+Message-Id: <20261217140256.cb28653c1a4c99cea3d8c4d6@linux-foundation.org>
+In-Reply-To: <62134689-4849-4757-92cc-0aa7956988f5@nvidia.com>
+References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
+	<20261216230418.a0b8c6d572679fdecfea72ef@linux-foundation.org>
+	<62134689-4849-4757-92cc-0aa7956988f5@nvidia.com>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 21:58:55 +0000
-X-Stat-Signature: fbsy9qqtz85zae5xn45e6cad9eu9d9pi
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Queue-Id: 1BDB41A001B
+X-Stat-Signature: ck6p89d1zc1pr4du9gjx3ktk5pf7f8hg
 X-Rspam-User:
-X-Rspamd-Queue-Id: 596854000D
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1797544737-485993
-X-HE-Meta: U2FsdGVkX18f47jODas5B8s60f+gYIEEBgppKwNtbuo/tqElWD2V6/WRMbI8BRp0+E/mLusTn77i5g6wBQz4wTCiycGfyaxvX1lK8P0DYZYq5rwV1UhWMpLenuaSPW38UoRMFQZDdML94cqEmdmSk/ATv92GdhZYwLwAypCGhYZJrWEp14ToIjQylttXyZRkoQh1jtF0J6Hj2yPlQ4xUlrEFjuBi69BCfSaSWkTjkWLkSOr/AKdKeMKnMZ1FxvYa8AWyZ/aPoFQ/hNJN9abxYu/WKCNbjvB5VX57cyY0EKScUtwgcFmFpVSgKURhXjjInEgB0QprELbpGPxLAofh9+aboiLURk0rFP588Vs2w73G97Zb2vJ321UeZOjiZw242as/Zf3E4JasSiPGh62DVdqyUfLIUwpxvuhL14CJeOrFfulmqUexxqUIFj7rngplx1Gbc7nzSVNIWLRyYiejcvPXXf/utcRu++de8pEuJKbh3nTCpJZtJPdwcyNE5xDlyByODPRvhKt+Kefez8E246BPZ+eFLQDNgZOJl41CAueCEu5BDMqkMXWE/Zvb98w5phn0dHi6m2iSr8kBUCJHXXEAK6k8QcZV8cWSxa/DFxnA73PVXh3jIod4out4V8QxUTLHCp2ugzlXPb8Y/DQJGUiODgiqMro2JNUVwy42zhehNSCI9T/6c4rxLrmwdnnphRfXjpJSxwe1OaqBiAy65Xi91VKsFQneLil7jufWrWwmNop5+Bp3KNIPTo2pNIE52kVTrfBZLTMEkecRTy3gZP7PArKAoDPW4xFBTKFHVjd1MiLROHh6e2ADLEp+vI6Hb062UdrcouSNwf4Lh5LLR6uKhtPLsgQ1mWtQbxUH6JNmgAd3iTDFMeFv0M/XnMBDT2ihQHPIOlvgObhynSzNj10O8Q5PrYOPTbhXYOrkD1Nt7GCQ27NESJX5SZWfvE3nhKiTRzhXAJu3SQ9Jh8U
- aEEmVXeX
- GfS66BF1VHpNd07VJGJJp8LuZ0CH1/im+g89G4w95UUItnkrvtXoD/iVrVs1h8OQ5sDou4nim0mtzkHDjXIE8Qkb3ndZb8tJRzIi7HmGwLe186cunRPNyUs5SuEohw/APO5m9up41tbHyLxTZP4DU9hPdgQf4fuKnq0/dMfxtzM+DfWqixn+bEFgn0waNV7X0x5g/Egv9opFKZkycZICqc/NOC/Yuzyj3ArHTDjEYABcuuPbTpdsswlCWyuL1blIQFgm/2THEZhlRX6lzdHuwbZsjn5BXxMxEg/PdA70ULcaeu61DYO4hOGczgAyd99llUZSC/2CDVGI0mmI2xla3JHT0GvKPukZaKhlZX32exLSYspQ4gv2MuXYOHGQOAk341rfQBNq0xINCleSb3lp398CAIuIUmQUtEX6jzX1CpZycOmXAP/6k5g4BEhTS8NxZqB+sxwfamUIKjZl9usf4bOzXfLjPf3OcTgciO/6L+bamMhsGjzH3MmAecpOomFgrjmSOSTQyHJ4cc1zC4sYtlITdgjpW16p2d2Zwsjhwb+FLaP1eFdjnDOyuEnG1euDJrboWwUszsQiMwBy/7mrXoVupRbdxT+tHYvGFHx4DCO/3UFzmiRTHmp+SHyMI01PqXI1Ohp9/2vQtcgmMJzi4I1taB/lb3iZr6hoVfIC3pUihyqZaEOW4n2jLLvgRMFGzals+hDAnC3YSt1bwSaHgcgb/FTgGfBIlITWP6DtnaH4G3YnV5G7shwZLwaphfKkfbQwlDYPwmti4/Gg=
+X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,NICE_REPLY_A,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1797544979-997217
+X-HE-Meta: U2FsdGVkX1/Ce3nDySHKdhmltkJ52XFOs4FxxFwAfTpndYdTZAUf5ZB8uH7eiJTLSf0rHwRSj92WwAKJ3YgyFae3MODn076TMDs58p9jIlCcxUCg2CMU539fGLHHdMlE3mBiMuZq21lwg4MXtDkohV4u1MN4e1hM10Ma0AZVPjUdqR/By1k5Kv0GTaI7mLi17eSNQOn65YVkX0qdsaXHDk0BVjy+7HA7KXaxusvaNFKoHF29Z/zU1cPdm8rt1YaD8e5FzEmnbPa6gLWOtUgF6DIQs6z1Pb9mA5kFH/LioWLqEgOwrqVPhw2GlBRlgTWF3FixCA1i1ByJuh4zaLzb7m6MpH+/tItdv0DrHoRKRdb7qXZaPlGOkqM1tDKw5JSLkhYLMr5ZrOdwch7LlwEZBKuu9ISe99qzcCcfiroar2P62HjHkwk3wkhXjJRlCEprwE4+Viz3y+TIX4sjfse8MKUWInQ4lawb/26uYULYr2ESIvLaKoVV1mPavqMi6s/QAw8TJokN5vHSDKa1SDHbbhK2HxXU5vdC0UIITvXxw3xfBM6g9ZXPr+sWFcEVZUmn6eNmn61HRcygYD0FvpMb1U1GJVKF0pSZlYUaXblvwouO8QypjpQ7A7+w7wlEjpsZ86ydcoPMWf01Tp0vn+A8JDJ6F+7IFC6SveIH9wIIiqyaD1DJefncxgzHmdsNSZoNShVMV7QHOS9CFBT39XjqLbo1qMWlBhiu/56j7g1GgYt9T+56tkjaDPJ6xsxAIQkWTiHEM9RArEo+vdc2M5G4NY+NJsWsAbncIq8G+gV64ompbuWGt4n/O/UMkGJ5jyMqOFm5ZY8WEg7LYLAmaPNQSkP/EL7h128ClG7vJbtZTeCars21AmHRX6O8NNxzSXAG68QpllIQgmbt6JvNLcPhNssPW5eVVBWJ0u9y+q1hiSVwTBsWotXzhaCaP2QcRWvYjIWvlUg7Og8deA2q5CH
+ U0/BQ7Gd
+ 2DrzaOEAj3krq/xea0YVmGkNXZCu2XmiQbwc2gdbIAN1M/DR2BQOQYAMIKph90OB0vZ9CA9yAIsx8UO6RmNqpLv2CSITlL1VnVwM8Fkf3li+ODTPzBdEpnuJEeSy3umxbgG//rnWm1FYhxk9NX2c5ZyvduVHYAuYTtLqjlsME+/EObNFKx/2Fq4uE9V0KmbD3FdM2WT69wFY7F79+hAK4l3yJYipo/TElzBCwRe9k7HnrAzf5O+wkBrdY7/UEf5x9dxig2DuzEEbPEyD+5FVkTPVMrO0QmVi7NYNp1E77LmWUjEtbgbhRHkXsUzjaLBENQtK8mmYRWRaY4uzDIcjBCCRUVQRMp1EdX9CXmIzVo7NZR7T9WPn3dBA9RltoccTjqN1Cs1Y/g9JZaXo9BWfpe3zCQwiEr+NBbaHc+KPpAybvq78E+SNKfB8ZOsDVwIu8lxoVyhLzQCQbLEwnvhVuAeoxUMizaHNaVXP5zs2tDE6JvXc4v8MDltpKs5Ym2fMwYwyWFH7W5Ir5iG8hSLgv+VZXbxJVx063N+pHY1XkgWGCYsY=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,101 +125,22 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] PCI/P2PDMA: pci_p2pdma_bus_addr_map() falsely applies host
-  bus_dma_limit
-- [Medium] iommu/dma: mid-loop bus-addr failure corrupts unvisited sg
-  entries
---
+On Fri, 18 Dec 2026 08:54:29 +1100 Balbir Singh <balbirs@nvidia.com> wrote:
 
-commit a9e3703a1a795cf5a23a4dda05303c166cd8126e
-Author: Stuart Summers <stuart.summers@intel.com>
+> > Performance: no change beyond noise (within about 3%) in 24 of the 25
+> > measurements.  GUP-fast over a packet ring, whose folios have no
+> > mapping and so hit the check added by [11/28], took about 405 us per
+> > 512 pages with the series against 190 or 370 us without (bimodal
+> > without it, cause unknown).
 
-PCI/P2PDMA: Reject bus addresses beyond the client DMA mask
+This slowdown was bogus btw.  CPU frequency changes messed with the test.
 
-This commit updates pci_p2pdma_bus_addr_map() to check the resulting bus
-address against the client device's DMA mask and bus_dma_limit, returning
-DMA_MAPPING_ERROR when out of range, and updates all callers to handle the
-error.
+> 
+> Andrew,
+> 
+> Thanks! I am wondering if it is worth converting any of your lib/test_hmm
+> changes and other tests into a permanent fixture, do we need a new security test
+> suite for mm or should we get a new updated skill?
 
-> diff --git a/drivers/iommu/dma-iommu.c b/drivers/iommu/dma-iommu.c
-> index 78742aeba932d..aef0020173c5e 100644
-> --- a/drivers/iommu/dma-iommu.c
-> +++ b/drivers/iommu/dma-iommu.c
-> @@ -1458,17 +1458,27 @@ int iommu_dma_map_sg(struct device *dev, struct s=
-catterlist *sg, int nents,
->  			break;
->  		case PCI_P2PDMA_MAP_NONE:
->  			break;
-> -		case PCI_P2PDMA_MAP_BUS_ADDR:
-> +		case PCI_P2PDMA_MAP_BUS_ADDR: {
-> +			dma_addr_t bus_addr;
-> +
-> +			bus_addr =3D pci_p2pdma_bus_addr_map(p2pdma_state.mem,
-> +							   dev, sg_phys(s),
-> +							   s->length);
-> +			if (bus_addr =3D=3D DMA_MAPPING_ERROR) {
-> +				ret =3D -EREMOTEIO;
-> +				goto out_restore_sg;
-> +			}
-
-[Severity: Medium]
-Can jumping to out_restore_sg here corrupt unvisited scatterlist entries?
-
-out_restore_sg calls __invalidate_sg(sg, nents) over all nents entries
-rather than only the i entries already processed.  Because
-iommu_dma_unmap_sg() does not clear sg_dma_address() or sg_dma_len(), a
-reused sg_table can still hold stale values in entries i and above.
-
-__invalidate_sg() then adds the stale sg_dma_address(s) to s->offset and
-overwrites s->length with the stale sg_dma_len(s), corrupting those entries
-for subsequent use.  Restoring only the first i entries would avoid touching
-unvisited entries.
-
-[ ... ]
-
-> diff --git a/include/linux/pci-p2pdma.h b/include/linux/pci-p2pdma.h
-> index 873de20a22475..942674d9c0582 100644
-> --- a/include/linux/pci-p2pdma.h
-> +++ b/include/linux/pci-p2pdma.h
-> @@ -202,14 +202,29 @@ pci_p2pdma_state(struct pci_p2pdma_map_state *state=
-, struct device *dev,
-
-[ ... ]
-
->  static inline dma_addr_t
-> -pci_p2pdma_bus_addr_map(struct p2pdma_provider *provider, phys_addr_t pa=
-ddr)
-> +pci_p2pdma_bus_addr_map(struct p2pdma_provider *provider, struct device =
-*dev,
-> +			phys_addr_t paddr, size_t size)
->  {
-> -	return paddr + provider->bus_offset;
-> +	dma_addr_t addr =3D paddr + provider->bus_offset;
-> +
-> +	if (addr + size - 1 > min_not_zero(dma_get_mask(dev),
-> +					   dev->bus_dma_limit))
-> +		return DMA_MAPPING_ERROR;
-> +
-> +	return addr;
->  }
-
-[Severity: High]
-Should pci_p2pdma_bus_addr_map() check only dma_get_mask(dev) and not
-dev->bus_dma_limit?
-
-PCI_P2PDMA_MAP_BUS_ADDR is only selected when client and provider share an
-upstream PCIe switch without ACS redirection, so the transactions stay local
-to the switch and never cross the host bridge.  dev->bus_dma_limit reflects
-the upstream host-bridge inbound RAM window, not the endpoint's own mask.
-
-On 64-bit platforms where 64-bit PCIe BAR bus addresses lie above the
-host-bridge dma-ranges limit (for example, ARM Juno places 64-bit BARs at
-0x40_0000_0000 while dma-ranges caps bus_dma_limit at 0x9_ffff_ffff), this
-check falsely rejects valid switch-local P2PDMA with DMA_MAPPING_ERROR.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216215837.8923=
-5-5-stuart.summers@intel.com?part=3D3
+Sorry, I'm just not understanding what you're proposing here :(
 
