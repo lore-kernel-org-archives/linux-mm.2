@@ -1,106 +1,106 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E8144606A31D
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 12:18:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A6D17606A329
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 12:18:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OG+9re3p
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t7VR3MxG
 Received: by kanga.kvack.org (Postfix)
-	id B87466B05BC; Thu, 17 Dec 2026 07:18:19 -0500 (EST)
+	id A75BE6B05BE; Thu, 17 Dec 2026 07:18:31 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id B5F0D6B05BD; Thu, 17 Dec 2026 07:18:19 -0500 (EST)
+	id A4D9C6B05BF; Thu, 17 Dec 2026 07:18:31 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id A74DC6B05BE; Thu, 17 Dec 2026 07:18:19 -0500 (EST)
+	id 93C116B05C0; Thu, 17 Dec 2026 07:18:31 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 386046B05BC
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 07:18:19 -0500 (EST)
-Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id C01D31C2716
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 12:18:18 +0000 (UTC)
-X-FDA: 85553377476.29.EBD281E
-Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
-	by imf09.hostedemail.com (Postfix) with ESMTP id CE111140015
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 12:18:16 +0000 (UTC)
-Authentication-Results: imf09.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=OG+9re3p;
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 617A96B05BE
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 07:18:31 -0500 (EST)
+Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id BB8EA802A3
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 12:18:30 +0000 (UTC)
+X-FDA: 85553377980.22.167839A
+Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
+	by imf18.hostedemail.com (Postfix) with ESMTP id CAD261C0011
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 12:18:28 +0000 (UTC)
+Authentication-Results: imf18.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=t7VR3MxG;
 	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf09.hostedemail.com: domain of zoucaox@gmail.com designates 209.85.215.169 as permitted sender) smtp.mailfrom=zoucaox@gmail.com
+	spf=pass (imf18.hostedemail.com: domain of zoucaox@gmail.com designates 209.85.215.171 as permitted sender) smtp.mailfrom=zoucaox@gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797509896;
-	b=MOIGT7rvVbzctyEHjv3H6QCD1VZh5ND7PLFDcPXUmHp/g7ltZxHmbue17l4Z5LU3kqMzX3
-	W2ZX4e2o/g32thgHXqspFt8iEMeP5MvcISjXPHbAS//8f7iBoFv+q3BmX5gEm5A1DMWGuy
-	Q5z855JS2730SoA/c2hQOtLC0SxuY4k=
+	t=1797509908;
+	b=tUwTKMBDxjawcVddrPAuvaVRNuz+tegIvoIz50ICoy0WiGZWY8EYa9RrCTtU7bLA9qSzKA
+	BQqPN313pdtmHPuYchBde42oZcEhqG7mpnx128Hhh9hkENbfHcXWHlvRaycj26VFEN5JNj
+	yrvrr8EXl4/rVXP6b/v6EBqS+doYWXc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797509896;
+	s=arc-20220608; t=1797509908;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=0bhH0sx4q16fAC5oSIn1coOn1nFiMoNaPHU0/qrbNF8=;
-	b=tmGKZm4g/WQUGunpxpiyxDdeUfWWcCJ9qW2TqTCP00ImTajhAwKSFpRkWadkgrc2v6Jb4M
-	91ZcDE9eJKszb7NbfWVqhzjtE+pdZPN9kEuVk5op7Ja256epMKRYhQbCwin0ROHDLbsLgs
-	2jlZ7air33IeEFh5T9KJXLTkRGuvTdM=
+	bh=y9VAT5lJ2NBFMXCrliJk3IOj1Hb7FODqY8ftWe4f9bM=;
+	b=AueXwbVFy1mGWe4Ep1T8Bf1LT/GlYeZi+WkqXCEEOtof/qw5Q0dXXVN0OWQhhQ+3w9fQl+
+	jP3bVq2V7u4WaTOuVejppBkB0NFdX9eG+q89c7wrG/+j73pMwgv+7cgXkTkAqHLlYY22Ca
+	ib8AZpXHGoOBcKl8RCjcaX5MMoe0FFE=
 ARC-Authentication-Results: i=1;
-	imf09.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=OG+9re3p;
+	imf18.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=t7VR3MxG;
 	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf09.hostedemail.com: domain of zoucaox@gmail.com designates 209.85.215.169 as permitted sender) smtp.mailfrom=zoucaox@gmail.com
-Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-ce3ef8368d2so452042a12.0
-        for <linux-mm@kvack.org>; Thu, 17 Dec 2026 04:18:16 -0800 (PST)
+	spf=pass (imf18.hostedemail.com: domain of zoucaox@gmail.com designates 209.85.215.171 as permitted sender) smtp.mailfrom=zoucaox@gmail.com
+Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-ce1a8387e58so651889a12.0
+        for <linux-mm@kvack.org>; Thu, 17 Dec 2026 04:18:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797509896; x=1798114696; darn=kvack.org;
+        d=gmail.com; s=20260707; t=1797509908; x=1798114708; darn=kvack.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=0bhH0sx4q16fAC5oSIn1coOn1nFiMoNaPHU0/qrbNF8=;
-        b=OG+9re3p15LizYtJmU+ZA/rDhrIcJsZxXm65+0b3XU2L/+TJtTs6mS5uMx1HWOzoNO
-         4eerxvXGGyG7ET7/taICkgul9G2duATT4IRAnbX7BoLM80pQbTvy7A6FN6lvXTLY559s
-         KcTuJjocq/Qoz00nVjz8eeYwX3DVHg5eCZPBqNqdlZnjyMeDZrfumjTRrrPt6lZOAS6g
-         usMykhG16TFUDyS4hcpms0ONHIKY2tU9IAT2Q/llPxh6knTENzEXFMptkpN3huapVPbF
-         BtU5xbYhVF76my4k3H92Rc6kYTYEnljef+MCt1DFRBGhMO2ANR5zwqe0YbeM4dA55N5o
-         q2Yw==
+        bh=y9VAT5lJ2NBFMXCrliJk3IOj1Hb7FODqY8ftWe4f9bM=;
+        b=t7VR3MxGS2Xx8dowwAGDu+yDN6Z3VMMkboWshHiRdYyC54/Mz+vcgNVTZ0BDGPu5BO
+         H9Xk240M9gsk69MtlqO1KpQPLzKRvx8zxsLfxS0fApocb794BImINEip+vJed5wlFBAc
+         SisZTlIeA/J4svNEyFCgghZEdlH2rU+yx1YHai+FzIac4Pnm7y/L3ndgmu5d6vtYVUdW
+         63DLLTnQzaRVJFZgg9KQuhTni5Nl8jnKn9DygtXCVZYmxzoiqbWgYDumSfb8EVy0KJa+
+         8ueiGgjYiFXA9Vv2NknU71qrlgQkE10p9MgsCiDdnOVJt0JivR1nREHDvK/9T0nDbTYV
+         9a0w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797509896; x=1798114696;
+        d=1e100.net; s=20260707; t=1797509908; x=1798114708;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=0bhH0sx4q16fAC5oSIn1coOn1nFiMoNaPHU0/qrbNF8=;
-        b=DYaw5PipNOAAOFL6E9XSB+1jc4OfIy5sodnoS8PY+fcN9O4XifuHrtziD5YC1trfYV
-         Jfticqx5DrbJRjQ0iIDHZPCDQUY7VjRS47fcL4oReKjw+c9MJIAeDqAVxE2oIzdla0ev
-         MAjz9YH5XkxjSNqCEPkr/8LFgwFCy1aM2zEX9UL6i0bKEdasCSNzysxu5l1h22yx0XOR
-         aaD1Wz9LmxDmAYe7C0yUC3CeGVb3Z4AquAuI9T4ojvN0iI+HrNP6WXM1MpR9pZvHRR9R
-         /7S2h8FtYXODDRBfCkQNmVpXKVGCq5S6zBF3PiOC2c5PYfgsjqTOJwLMT++nqluGD4qB
-         mpKw==
-X-Forwarded-Encrypted: i=1; AL+hErHy0EYyUKpIGDQKe9IDNb7MoSbz6g4g9AUNIo2wgw5EdJZX8VIIH4ElKApF5gxKBfLVkVV92zebTw==@kvack.org
-X-Gm-Message-State: AB4q+uFOv6tYn5Jl9VZSfxVlgYxdYTuTFJzmazsxhUfSUHu29+b5KSRL
-	kKMaVwymtWqVo46wKv2+vtTPAuK/SwfsnS37CMKklf5YlxtSFThNx+wg
-X-Gm-Gg: AZFdTZfLmcmWZ7Dqh1QPPkH7jm6lAq8efHKBMqntXKRgbNnoKLkyVaHY4GK6jSP15g+
-	l13XJSDQ9Q4OIWCrXRE7CtyqOR65eb1yMEKJsz2y8g0TmBtciSCqBWmOTnX688XnXpo39rhBsB9
-	+WBIhN+i8YDB5xsd17wUALRLnHk3NNznw1mUAshIJkzWM/BoIKf3dEXZzQooj8rN8uaQOWBRZZW
-	+2gxeGj4MjnqmsYgu4b++GR3TLwzZqPTSLdutKn3HzsalVWJSPMFNC3M+Mwg4GOSTW8jtmKqzJB
-	BONBsxm7+2i39UHscqlcxLv+a/eih/KsfygJiAytrV3m42OZQ012v4CnEk1z7+g163Cx9y9xtoj
-	TorAKF0KmT/xx3rtzB6o/23i56ugG2CMuK3PklxR+SRubrPozIEs56Bx80/o2t53exuG2fECPTl
-	nrUU65Yntfop2LV6MruLtlD7qJZuXqYweoVZYvEeKoHtbxHp5VPOcj49JQRP/6SP4da3AuE+7hm
-	vee9gP0QwiCNYXQnYGCnCEsjms7kSKI48lQviKeo4BLeI1X45Di8BqHJ3N0BxgM0IwqihQR667d
-	9UThQXi02Y3P1dbTvqfMDaKgn9y7ajU0L7wRjOoF6Q==
-X-Received: by 2002:a05:6300:2795:10b0:42a:1a3e:6467 with SMTP id adf61e73a8af0-42a1a3e6636mr734667637.27.1797509895629;
-        Thu, 17 Dec 2026 04:18:15 -0800 (PST)
+        bh=y9VAT5lJ2NBFMXCrliJk3IOj1Hb7FODqY8ftWe4f9bM=;
+        b=Vje/hiDxDF/+oKI2FR+xdzTnrMJGJwJZCK4KSF1VMurXIVg9GvaUovjd8CmqrA7p0S
+         b2BVExGQaYVopTsfd7maZpS2euEKQfdLmSiT2LakiwbChmFAsp3v+ATtJj56I3jFF/xB
+         xAmTuR5FpoHXH42nmCBT6V0ATR2BDyd2ylnwi2vgQM2hlSQJpfj5JHSi9kxxkf6acE9u
+         J0PP9EbaGkfk8kDqv2xtvImexWxruk5eu/hiLsyPws1I2AyuKj+SiHuk2c1gbw8nIzuM
+         Rve1Sc/u2NXDwJbKbv2mO+vfzbylFVZnL7y22wb1MlOsd6rMAB5zdRR8uDWr0xeXKzxw
+         p6PQ==
+X-Forwarded-Encrypted: i=1; AL+hErHtP6qUh7s484RJPTvC8wrxpm9XKmDLQopMDKXDNTDi9/Ng3QOCVdIsAtlslHZAUkW+S6lqEnu3Fw==@kvack.org
+X-Gm-Message-State: AB4q+uEIltwAudVMptnkOkHo9yrptOuaLQPHxkkm8s78nYCqvaID+5t3
+	q92iRvOQAoy96yjXh2lAYJd89myutIXwk36qPBSlsJuZvwmBviCZzJsi
+X-Gm-Gg: AZFdTZfBZU6zNA+M8zvpOLbddoE6LtGYPm08lELoOVw2T4B1nrvj26Znss5yrtvbGkp
+	vfDeEr+189Io24HDx1zCXYSOG9U/cC/GyZsCv2lYGtkeo1pRIB1VEMHUp65wUtk5nebRplcgi5N
+	k6244mp+NUbwzXB/T52Nh0nTvd2uMD16qw8f2HDEbWR4/Vo62kM0XWrtcmpNgdFlPyLcCMnmQ9i
+	fW5Ji7TNjpEHfTZMYvVxM2hA1fAeaB5C7kPXfqPopupeX4sDerDfI9wtx5eIaOGwieMFIhEv5VU
+	j6Pq3IbHV8tRZAT1UofG5zYh/hIbpsjm5im66JsrKNKj6ehkDhfPaMxKuipgpjTFysSH8E/YmtE
+	vgDZE8DQ0uhGX3QWPaqLw14lS4Yvr49yZgm0+Pb9PQflaTuK6eBnXQdS+tDmmuTcxm3/DQAodlX
+	eF05Qjm5kdps8i70t/8gdQOnYoniOwnaJPVDNiuG1FUK8fz7OzWy7m9B6pieayQMn1V7bWFKvOS
+	ono/I6PB5dvsDD94fI08WY5tdim6/Yxkpwy4n0mRAiWJbElsMIdLeRWqIJWUSgYvJAbEtFK+tra
+	jaE+CUU7OzVH0kz2vRkLWh3JIX060bqgW9HnLHzHOCk=
+X-Received: by 2002:a05:6a21:e08a:b0:424:f464:c4c3 with SMTP id adf61e73a8af0-429e89a6c18mr1813988637.30.1797509907606;
+        Thu, 17 Dec 2026 04:18:27 -0800 (PST)
 Received: from [30.26.58.38] ([119.147.10.200])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3da80d88esm6111913a12.1.2026.12.17.04.18.04
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3da80d88esm6111913a12.1.2026.12.17.04.18.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 04:18:15 -0800 (PST)
+        Thu, 17 Dec 2026 04:18:27 -0800 (PST)
 From: Olice Zou <zoucaox@gmail.com>
 X-Google-Original-From: Olice Zou <olicezou@tencent.com>
-Date: Thu, 17 Dec 2026 20:17:05 +0800
-Subject: [PATCH RFC 4/5] mm: thp: partial: support deferred split of
- partial huge
+Date: Thu, 17 Dec 2026 20:17:06 +0800
+Subject: [PATCH RFC 5/5] mm: thp: partial: fix some pte leaks of partial
+ folio
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-partial-huge-v1-4-9a3fbb223444@tencent.com>
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261217-partial-huge-v1-5-9a3fbb223444@tencent.com>
 References: <20261217-partial-huge-v1-0-9a3fbb223444@tencent.com>
 In-Reply-To: <20261217-partial-huge-v1-0-9a3fbb223444@tencent.com>
 To: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
@@ -127,19 +127,19 @@ To: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
 Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
  linux-trace-kernel@vger.kernel.org, Olice Zou <olicezou@tencent.com>
 X-Mailer: b4 0.15.2
-X-Stat-Signature: fmqautc636uxbsb8uzoiqa48p6tr9jfc
+X-Rspamd-Queue-Id: CAD261C0011
+X-Stat-Signature: wbhe3oiwqj5go8g9cx3m56aeukdozmm6
+X-Rspam-User:
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: CE111140015
-X-HE-Tag: 1797509896-586806
-X-HE-Meta: U2FsdGVkX1/wti98uso/23h+5a4JmKBWhGnmm8Os2dvjpXvJ5KJoI+6chYl9hZ6jwJoJO+ZFQmZQP6P9Bx1ttkfUqw/RtTroLeVVKfTg4Tc70g4B1K8MynRhjSnsGvn0fjqrBtKBcrsi89tucSJCRxd5iEdB8Xg94ahRKuiQMbFQA4jzmKRJIssbR2VaJpyjOe3fOdHLRILn2r2sA4sGPAynjierrWTCXdn3Q6RexwzjNulUKr84ZmdQB5M3o9dCxSCo7jTR9sYFD9+zVO716Xb+QeGtidI14pb8jURQzPxuIBuOxEbx/feiuVp73Dc8Eijjkole9lj6AXNdWCaB+pIoonz4oFDICTwuXDMWBrGrwC37+jMHnMGXU1H4dD/B0SBncSqHxs4NYNjeBrpZYV1GidAwCcHhBZ+gLfVMHCynT7jTkp/fbpN7wbJ7bAiQaRhjPrncPreIt8XINdAbYagIr4lhamAfujzcHgfCSip0TlPbvHR50Zp1VQxupxCamDR5brLTe+NiJ7Bzt0vIHFr7Uk5tvUJJT3F04o0HSJqE8hkQ+lFDyyezGLAWzdAqu7EDiUYkiIP3mVAq39hUz3xrVriURCQXG9YORNXwATOH1y0bFTq1FTcX/obNGJHI7YFgAJr/yuUaO8G/u5sZeLB16BypqeyFp/9ezHuWirlL7hlC4jC/dDe0F7Un3ZWkOMl8u+Zcj/6aRcu2KdQ5yzNUW6YHTHy+dYyHnqtsQEJc28mqlwSSCykWGGp/w5e05vsxfV7LtRBjapHQG0pl8AEEctYZOWuLPxrcHEEum9ClPq8O13KQJDnL1/RzkBowRvbsfU8Nj0GlAcYMqYd9XZlxRPEEwPd8MNfqX8haT4jtqStsf6+f3emE0KF7JHoz+j8lC85Mj02uHx6CizgaEjw0l1Z2TOPzWZm6+fyBHuKoHeLTDral3LjuLIVB4CovEy/OeskT7dKIbQ1/Pav
- 7/rSvfAI
- X+czuwj9DYh/rIkXa5Xx9Fq+iX2+9NBpEZbcCVr6tUtx1v5PDYAaP+ItfWXlP9dMs3+7a7T0PxJmspxnFxVPvfyYBr2pOXwZx5qUm2vONwO+EpzcCl/2e3qp++yP1GNYNN6KXidHqt4RRqqgrSOF0Wrper1jdSK8RbF8oyyU940o3AL9eVANuLSEBUOvJ/+Y6TfTUI4Bx34pxfNrvdutG4rTsFqTVhoJIAkTTy8XXHerI8Hc+iqf/Jpyr85RRSFz+VW0wU4IMlW2Sv/3tXQTgomGwI6+PGPzrm9vApidgy4qtpzdzf7hjjYCTLGkXT+SvC+f3YhRl6ozoyfyyF+tpjOndlXFHopfmmsHWmVKETGLCrzYA82fGa4RnwI9TjF2WBRK8hvvedTUkg7tKo5UHVa/+O8gJZlrGw6VzLNyHJ/0+lrrI+M0rr2DJQldO6CDYK6fsfWFskgf3wEnMKa4+mNpEkuNVeOhnM/A3NJ3fVhkjIaZqrcfUQ03mLQ5OLBJscecReXhjNSh53PJiFoWuM+JihiJ9UbKT6+GPJdX0BfSh25wfOkx+p0kPdS1DxjsNyd7U0d/z20BFiQC+aSyb7xJ1rW3lrKemtf0cbKKxP35+g/c=
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1797509908-607692
+X-HE-Meta: U2FsdGVkX1/3zMBDcN9aG3K8pm/8lNxOTIGooPa0PdtKar03tQrGD1X8niocznfAtIN7Gbcv9lwxbM67GdB/WtRpClh33laymBjAxfh2YQBNXI/FpcOnps2s4AZ4+le6IMqf4uqkMz1Xkc+p+6QJnrYI4AXFV0euWIFB8vBGZs2nyZxVERu7HgEDqwSdybCOxBGBnksrxlDaMTSlcTylNYGZUYAP1gXM2dak4vHNFv0NA0PEMM5YvySd1h/hwz4i1RijfWZv4ayDyJjwTiXwoI8dKLZaaW6HFTeEyzZvTFZFgaLWd7A1RQShem48ogBjPOIZuNTlwwiZnPjkhH1pcVI2fP0xfVfdhvqnkvnBPm0KX2hZvPEcnqU1L+yv/LOFYqRhFj7nb6gUNFFpWQlZihpa6hqnIedb1ByDqtnCWTIu1RuB9IbV7+sDEcnvPuk3IVVxeztgk8H4bzL+rAW6goJUqSbadnuzIlE/H3Ic29LAvS9B8hvZ1PUvpBHV7oEz7EgJ7wXkzkAfBdpPMhUCDYn5NNZaLLIkxy7VOw4ji3Qoo6WlaPeBT9v1YVmakP/CZWRF/H+ga4LE6StCaufuMlAhCZA4Unm8FMCcIi1cgnrYliAuh9B7CROO89CbV+m8JIV7jEkqKp4oDnoGj2/HDTfhfxjvEW5bJ5mNRpy590W53AOt8AuW9XnpySi7Z4NAGn65MmuDQyMgEv9kfGCE0+scpPnP7oqfDNdpWhLQT69ilRO0TCmjYXfwl/RJPxE7bckxBQSMbf/fbaPs4Ot46OCxOPgIyAQoAqSmOf8xYMycyxcVNOD9d2+VWbVmkzy1Z9WpxbA7m3TPctOoG2zw3j21W5bZplTjVKZg0abjlIJgzPOSR/lRbh7jZXEM2C7ePz7oD/7zSy6ncvc/d2hIiynguolPUbikauGwjXUJXRSCtDnrdaiZpUOw3onv11PeNyr2+1CCSDy2boaBaSt
+ AJfUuBMU
+ rhj4twTUy/7gbvnv+fQE2JHvee8m9HhjdrnibjgzzJxtLCfw+N8C7VmZiUekWfIJxnAM1/GHMHku6ODpgZTJEqPMjFKA6AUHC+K9E/lYEwkT85jcn6IJI4F38CnWi+LetH1qqSNqxHnCAcAPtjjlK7QyEqLTlRjjtmm/sJ55+kaH1YlXjfwCoHfHD/+i4ilgQCP+6kC2ULE+f8oPT64r4lAs/gWYoMbaGjq18MiZcmqVpwjYcDxwYMnvZTKe02uqgmOwjQ/uNJgm7tF6/UMLg5D3jtHE7wh8oICraHmZq9re+sL0OULVrDrjQxvxo/B6NBJMLYjt8lupd3fSVvTVdYsubHnf3NJpPaVFB97w/f8QALE84gpkwSp2G/BVaZk2eNTsWQgWxQlSBLT7fy7HJvx1ykKUxUavrGgNZ5FZoSnmTOTxBUghVCtFUGuQEmOLm0nSv3lLiIoWC5hecIcrlWmoEmUNnT/NFDIdWmHuBsSXN2VWqzD8rno7D8C3jXacc8Vuyvq/gx9S9ReXLaDGi3oB+/RUHIcPUuKRCZYFmKvuxxe+N1a8ZGB2ZF7l0HZ2Q+lrSdw+0P6x1wqehBEsrPXqECICg2w2PUyLZ4T0NjYpJtKhfu5s3cYgADbonEjgC38WV
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -148,157 +148,142 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add TTU_SPLIT_PARTIAL_PMD in the anon walk. It splits the partial huge
-page and clears the anon map in rmap_walk_anon().
+Fix pte leaks as follows:
+  1. zero page leak in a racing read fault
+  2. dead loop in the non-index0 pte swap fault
+  3. support remap for partial pte moves
+
+These partial pte leaks could cause a CPU dead loop in the partial page
+fault.
 
 Signed-off-by: Olice Zou <olicezou@tencent.com>
 ---
- include/linux/huge_mm.h |  1 +
- include/linux/rmap.h    |  3 +++
- mm/huge_memory.c        | 52 +++++++++++++++++++++++++++++++++++++++++++++++--
- mm/rmap.c               |  9 +++++++++
- 4 files changed, 63 insertions(+), 2 deletions(-)
+ mm/huge_memory.c | 25 ++++++++++++++++++++++---
+ mm/memory.c      | 28 +++++++++++++++++++++++-----
+ mm/mremap.c      | 11 +++++++++++
+ 3 files changed, 56 insertions(+), 8 deletions(-)
 
-diff --git a/include/linux/huge_mm.h b/include/linux/huge_mm.h
-index 917d4a2279e1..9d17dcbf8a93 100644
---- a/include/linux/huge_mm.h
-+++ b/include/linux/huge_mm.h
-@@ -349,6 +349,7 @@ unsigned long thp_vma_allowable_orders(struct vm_area_struct *vma,
- }
- 
- #ifdef CONFIG_PARTIAL_THP
-+extern void partial_thp_remap_clear(struct folio *folio, struct vm_area_struct *vma, unsigned long address);
- extern int zap_partial_thp_pmd(struct mm_struct *mm, struct vm_area_struct *vma,
- 			pmd_t *pmd, unsigned long addr);
- extern vm_fault_t create_partial_huge_pmd(struct vm_fault *vmf);
-diff --git a/include/linux/rmap.h b/include/linux/rmap.h
-index c4a307ee0b9d..1c9b0f0994a7 100644
---- a/include/linux/rmap.h
-+++ b/include/linux/rmap.h
-@@ -102,6 +102,9 @@ enum ttu_flags {
- 					 * do a final flush if necessary */
- 	TTU_RMAP_LOCKED		= 0x80,	/* do not grab rmap lock:
- 					 * caller holds it */
-+#ifdef CONFIG_PARTIAL_THP
-+	TTU_SPLIT_PARTIAL_PMD	= 0x100,	/* split partial PMD if any */
-+#endif
- };
- 
- #ifdef CONFIG_MMU
 diff --git a/mm/huge_memory.c b/mm/huge_memory.c
-index cd8faf9dd5ee..2fffa1b471bb 100644
+index 2fffa1b471bb..fb3ebeceb877 100644
 --- a/mm/huge_memory.c
 +++ b/mm/huge_memory.c
-@@ -3680,6 +3680,11 @@ static int unmap_folio(struct folio *folio)
- 	if (folio_test_pmd_mappable(folio))
- 		ttu_flags |= TTU_SPLIT_HUGE_PMD;
+@@ -5800,6 +5800,7 @@ vm_fault_t partial_meta_transfer_huge(struct vm_fault *vmf, struct folio *folio,
+ 		ClearPageAnonExclusive(folio_page(folio, j));
  
-+#ifdef CONFIG_PARTIAL_THP
-+	if (folio_test_partial_thp(folio))
-+		ttu_flags |= TTU_SPLIT_PARTIAL_PMD;
-+#endif
-+
- 	/*
- 	 * Anon pages need migration entries to preserve them, but file
- 	 * pages can simply be left unmapped, then faulted back on demand.
-@@ -5449,6 +5454,46 @@ void partial_thp_faulted_sub(long val, struct folio *folio)
- 	return atomic_long_sub(val, partial_thp_faulted_ptr(folio));
- }
+ 	folio_clear_partial_thp(folio);
++	WARN_ON_ONCE(folio_ref_count(folio) != HPAGE_PMD_NR);
+ 	/* Adjust refcount: 512 PTE refs → 1 PMD ref */
+ 	folio_ref_sub(folio, HPAGE_PMD_NR - 1);
  
-+/**
-+ * partial_thp_remap_clear
-+ *
-+ * need pte_lock to clear pte0.
-+ */
-+void partial_thp_remap_clear(struct folio *folio, struct vm_area_struct *vma, unsigned long address)
-+{
-+	struct mm_struct *mm = vma->vm_mm;
-+	pte_t *pte0;
-+	unsigned long pmd_start = address & HPAGE_PMD_MASK;
-+	spinlock_t *pte0_ptl;
-+
-+	pmd_t *pmd = mm_find_pmd(vma->vm_mm, address);
-+
-+	if (!pmd)
-+		return;
-+
-+	clear_partial_huge_pmd_lock(mm, vma, pmd, address, false);
-+
-+	pte0 = pte_offset_map_lock(mm, pmd, pmd_start, &pte0_ptl);
-+	if (pte0) {
-+		pte_t pte0_val = ptep_get(pte0);
-+
-+		if (!pte_none(pte0_val) && !pte_present(pte0_val)) {
-+			//swp_entry_t entry = pte_to_swp_entry(pte0_val);
-+			softleaf_t entry = softleaf_from_pte(pte0_val);
-+
-+			if (softleaf_is_thp_partial(entry)) {
-+				struct page *page0 =
-+					pfn_to_page(swp_offset(entry));
-+				folio_remove_rmap_pte(folio, page0, vma);
-+				pte_clear(mm, pmd_start, pte0);
-+				folio_put(folio);
-+			}
+@@ -5843,7 +5844,7 @@ vm_fault_t partial_meta_fault(struct vm_fault *vmf, bool is_swap)
+ 	struct page *page;
+ 	pte_t entry;
+ 	pte_t *pte_base, *index_pte;
+-	pte_t pte0;
++	pte_t pte0, cur_pte;
+ 	spinlock_t *ptl;
+ 	swp_entry_t swp_entry;
+ 	int index, faulted;
+@@ -5890,8 +5891,26 @@ vm_fault_t partial_meta_fault(struct vm_fault *vmf, bool is_swap)
+ 		return is_swap ? 0 : VM_FAULT_FALLBACK;
+ 	}
+ 
+-	/* Target PTE already present — nothing to do */
+-	if (pte_present(ptep_get(pte_base + index))) {
++	cur_pte = ptep_get(pte_base + index);
++	if (pte_present(cur_pte)) {
++		/*
++		 * PTE present but not writable — need to fall back to
++		 * normal fault path for COW (do_wp_page) handling.
++		 * Clear partial PMD so subsequent faults go through
++		 * the normal PTE path directly.
++		 */
++		if (!pte_write(cur_pte) || (vmf->flags & FAULT_FLAG_UNSHARE)) {
++			WARN_ONCE(1, "partial_meta_fault: read-only PTE, "
++				  "flags=0x%x pte=0x%lx addr=0x%lx\n",
++				  vmf->flags,
++				  (unsigned long)pte_val(cur_pte),
++				  vmf->address);
++			pte_unmap_unlock(pte_base, ptl);
++			clear_partial_huge_pmd_lock(mm, vma, vmf->pmd,
++						    pmd_start, false);
++			return VM_FAULT_FALLBACK;
 +		}
-+		pte_unmap_unlock(pte0, pte0_ptl);
-+	}
++		/* PTE already present and writable — spurious fault */
+ 		pte_unmap_unlock(pte_base, ptl);
+ 		return 0;
+ 	}
+diff --git a/mm/memory.c b/mm/memory.c
+index 094dd709bc0f..1031ba50ddcb 100644
+--- a/mm/memory.c
++++ b/mm/memory.c
+@@ -5640,6 +5640,23 @@ static vm_fault_t do_anonymous_page(struct vm_fault *vmf)
+ 				vmf->address, &vmf->ptl);
+ 		if (!vmf->pte)
+ 			goto unlock;
 +
-+}
-+
- /**
-  * split_partial_thp_pmd - Split a partial THP folio in-place into order-0 pages.
-  *
-@@ -6013,10 +6058,9 @@ vm_fault_t create_partial_huge_pmd(struct vm_fault *vmf)
- 	page = folio_page(folio, 0);
- 
- 	folio_add_new_anon_rmap_pte_partial(folio, page, vma,
--						pmd_start, pmd_start);
-+					pmd_start, pmd_start);
- 	folio_add_lru_vma(folio, vma);
- 
--
- 	swp_entry = make_thp_partial_private_entry(page_to_pfn(page));
- 	entry0 = swp_entry_to_pte(swp_entry);
- 
-@@ -6038,6 +6082,10 @@ vm_fault_t create_partial_huge_pmd(struct vm_fault *vmf)
- 
- 	spin_unlock(vmf->ptl);
- 
-+	/* Enqueue for deferred_split_shrinker so memory pressure can split
-+	 * the partial THP back to order-0 pages for individual reclaim */
-+	deferred_split_folio(folio, true);
-+
- 	return 0;
- 
- out_free1:
-diff --git a/mm/rmap.c b/mm/rmap.c
-index bd449404a56a..a61720a7ace6 100644
---- a/mm/rmap.c
-+++ b/mm/rmap.c
-@@ -2485,6 +2485,11 @@ static bool try_to_migrate_one(struct folio *folio, struct vm_area_struct *vma,
- 	if (flags & TTU_SYNC)
- 		pvmw.flags = PVMW_SYNC;
- 
 +#ifdef CONFIG_PARTIAL_THP
-+	if (flags & TTU_SPLIT_PARTIAL_PMD)
-+		partial_thp_remap_clear(folio, vma, address);
++		/*
++		 * Re-check PMD partial flag under pte_lock, same as the private
++		 * page path below. create_partial_huge_pmd sets pmd_partial_thp
++		 * atomically (under pmd_lock) together with pte0, but only fills
++		 * pte0 — the other sub-page PTEs stay none. Without this check a
++		 * concurrent read fault that entered while the pmd was still
++		 * none could install a read-only zero page into a partial-THP
++		 * PTE table, which later forces a spurious partial teardown on
++		 * the first write. Bail out and let the fault be re-routed to
++		 * partial_meta_fault.
++		 */
++		if (pmd_partial_thp(*vmf->pmd))
++			goto unlock;
 +#endif
 +
- 	/*
- 	 * For THP, we have to assume the worse case ie pmd for invalidation.
- 	 * For hugetlb, it could be much worse if we need to do pud
-@@ -2809,7 +2814,11 @@ void try_to_migrate(struct folio *folio, enum ttu_flags flags)
- 	 * TTU_SPLIT_HUGE_PMD, TTU_SYNC, and TTU_BATCH_FLUSH flags.
- 	 */
- 	if (WARN_ON_ONCE(flags & ~(TTU_RMAP_LOCKED | TTU_SPLIT_HUGE_PMD |
-+#ifdef CONFIG_PARTIAL_THP
-+					TTU_SYNC | TTU_BATCH_FLUSH | TTU_SPLIT_PARTIAL_PMD)))
-+#else
- 					TTU_SYNC | TTU_BATCH_FLUSH)))
-+#endif
- 		return;
+ 		if (vmf_pte_changed(vmf)) {
+ 			update_mmu_tlb(vma, vmf->address, vmf->pte);
+ 			goto unlock;
+@@ -6737,14 +6754,15 @@ static vm_fault_t handle_pte_fault(struct vm_fault *vmf)
+ 		 */
+ 		vmf->pte = NULL;
+ 		vmf->flags &= ~FAULT_FLAG_ORIG_PTE_VALID;
+-#ifdef CONFIG_PARTIAL_THP
+-	} else if (pmd_partial_thp(*vmf->pmd)) {
+-		if (!partial_meta_fault(vmf, false))
+-			return 0;
+-#endif
+ 	} else {
+ 		pmd_t dummy_pmdval;
  
- 	if (folio_is_zone_device(folio) &&
++#ifdef CONFIG_PARTIAL_THP
++		if (pmd_partial_thp(*vmf->pmd))
++			if (!partial_meta_fault(vmf, false))
++				return 0;
++#endif
++
+ 		/*
+ 		 * A regular pmd is established and it can't morph into a huge
+ 		 * pmd by anon khugepaged, since that takes mmap_lock in write
+diff --git a/mm/mremap.c b/mm/mremap.c
+index 70b7264aa6bf..fc855a470e08 100644
+--- a/mm/mremap.c
++++ b/mm/mremap.c
+@@ -845,6 +845,17 @@ unsigned long move_page_tables(struct pagetable_move_control *pmc)
+ 		if (!new_pmd)
+ 			break;
+ again:
++#ifdef CONFIG_PARTIAL_THP
++		if (pmd_partial_thp(*old_pmd)) {
++			/*
++			 * the partial-THP huge page being demoted by an
++			 * mremap move, clear the partial pmd
++			 */
++			split_partial_thp_pmd(mm, pmc->old, old_pmd,
++					      pmc->old_addr);
++			/* Fall through: now a normal PMD of order-0 pages. */
++		} else
++#endif
+ 		if (pmd_is_huge(*old_pmd)) {
+ 			if (extent == HPAGE_PMD_SIZE &&
+ 			    move_pgt_entry(pmc, HPAGE_PMD, old_pmd, new_pmd))
 
 -- 
 2.34.1
