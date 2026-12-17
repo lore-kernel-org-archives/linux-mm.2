@@ -1,194 +1,97 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EF6D6606A323
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 20:23:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5FCF7606A32C
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 20:27:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=H2FdxS3q
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=gsNinZNA
 Received: by kanga.kvack.org (Postfix)
-	id E8E856B061C; Thu, 17 Dec 2026 15:23:55 -0500 (EST)
+	id 40EB06B061E; Thu, 17 Dec 2026 15:27:19 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E18A16B061D; Thu, 17 Dec 2026 15:23:55 -0500 (EST)
+	id 3BFFE6B061F; Thu, 17 Dec 2026 15:27:19 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C91AC6B061E; Thu, 17 Dec 2026 15:23:55 -0500 (EST)
+	id 2892D6B0620; Thu, 17 Dec 2026 15:27:19 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 40BF16B061C
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 15:23:55 -0500 (EST)
-Received: from smtpin14.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id B701C160269
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 20:23:54 +0000 (UTC)
-X-FDA: 85554601188.14.5252526
-Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011010.outbound.protection.outlook.com [40.93.194.10])
-	by imf18.hostedemail.com (Postfix) with ESMTP id A774D1C000F
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 20:23:51 +0000 (UTC)
-Authentication-Results: imf18.hostedemail.com;
-	dkim=pass header.d=nvidia.com header.s=selector2 header.b=H2FdxS3q;
-	dmarc=pass (policy=reject) header.from=nvidia.com;
-	spf=pass (imf18.hostedemail.com: domain of ziy@nvidia.com designates 40.93.194.10 as permitted sender) smtp.mailfrom=ziy@nvidia.com;
-	arc=pass ("microsoft.com:s=arcselector10001:i=1")
-ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1797539031;
-	b=nWeivREOfplC+BWZSvnQUfXCU4VMxR3isRcl61Y5QT2qINUlDp4eW8qxyEcUO6oO/x1dns
-	f7JpP2RvDz4CbXSLnvuDMEC/FdkifRFBUcshtlp+MPoR82PkWl1Z3Xt1dagCJRh2baeGP2
-	AHVIBI5JBXLEzznpFu0H1K/jSJCHB6c=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797539031;
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id A97766B061E
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 15:27:18 -0500 (EST)
+Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 2DA3B8036C
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 20:27:18 +0000 (UTC)
+X-FDA: 85554609756.11.1D53EB2
+Received: from mta0.migadu.com (out-130.mta0.migadu.com [91.218.175.130])
+	by imf10.hostedemail.com (Postfix) with ESMTP id B8A22C0015
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 20:27:15 +0000 (UTC)
+Authentication-Results: imf10.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=gsNinZNA;
+	spf=pass (imf10.hostedemail.com: domain of usama.arif@linux.dev designates 91.218.175.130 as permitted sender) smtp.mailfrom=usama.arif@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
+ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
+	t=1797539236;
+	b=LSwLT/V9tS0z3YyVXHUYJyn7dlAP+nYKilrjgIET7asyAPFz6mbm0BDM5uujQXFY0lUzoX
+	UoAwAurRmH51MOZtNSoBZE7FChdBWk+IL6KIrGgwWCV+ezHnGxcX4xk81HlYdqYbUtxgDJ
+	KfVI9BBVp1Wj+j5kz4yuxhLqrb7x5KA=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1797539236;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=JADsMMizAbuMjd92qDYWX16fZtSa1YKErwVEt/KR/7A=;
-	b=VvkZlcz8EFCaEHwL+YC6+XRPx5nB7ubD8VA7ANnh4uSfznuJU5BCnf0eHekpNnPAoBGFNH
-	PvtANuMvc7zm4n6Qs7cwGKmPiyOgOdzR9p4QU+M+lwMs7xq4XcVMwhlz81OSu7I2tYpZgK
-	fqZWvm0oX5F5pAd/aPjvGjoB7fg0ULw=
-ARC-Authentication-Results: i=2;
-	imf18.hostedemail.com;
-	dkim=pass header.d=nvidia.com header.s=selector2 header.b=H2FdxS3q;
-	dmarc=pass (policy=reject) header.from=nvidia.com;
-	spf=pass (imf18.hostedemail.com: domain of ziy@nvidia.com designates 40.93.194.10 as permitted sender) smtp.mailfrom=ziy@nvidia.com;
-	arc=pass ("microsoft.com:s=arcselector10001:i=1")
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=eand99WyG7JJtZDERISKmtNPM4SIanZBfCjXX4Kxvhqp8VXQlzCA+tM1cr0d6VYCpAr9wmTv0J21Lqp3wBO5VEiDIIVOGIEVzulXC/NWugdVfKde94IGM4U6auI6BGod+7TfTO4fkl5XgeFKRcvESmaTLgsV36SVBoURfJ7YHpaOlxZBcUihPU8JNxPXmf6Oop32yMVdLHfRBMSfUcuLRHcJ4XXPssYL3rnGqihwgYdpQULfS3XSjRzb1NplGDu5gZw4SGdQQhEgPYI8ik6spq93Mtc3/PJjnWa3Sxc5j1sDvuu/5P6lFjIcqy+4uT9iGetvaJMzwXKWKVEPWv5MLA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=JADsMMizAbuMjd92qDYWX16fZtSa1YKErwVEt/KR/7A=;
- b=fOryQxwB8uwumz8mr/b07axZVJD0XNKLuGDUWRq/p5Yi0rQ0dJaOSYrpJrB6A+beQlla/OknS8ZAtjCOtSeSwYE5yFWN6wHHf7qOGQdQep8kFFCwWsLLTRUPKjrCxSI4fW+kmjzC22McE3S1DbGqPJHV9bwXdWOK70xIHCpnDcNXuVzFev/bvIV4k2vOmur0gkA7ACY8QiEGXNNrSSaGJ1Od8wADWmNZm9cBA9B7/01ESKMQC6GPonVyMnKMNnks9Q+5k4a98emVLw297PxAG1cOOnuOyd2JxN99ftgRwkGkuPTabYEQIoEINICqmhtzEZzD8Dv1tjY9EX7k/4U+gQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=JADsMMizAbuMjd92qDYWX16fZtSa1YKErwVEt/KR/7A=;
- b=H2FdxS3qI/L1Q268Hnl0EoOW2z2AwM4IZxYQFK4oFWz2u+lBIVbPhKERH/xqoXteyRFE7dLfHeZ4x82RLBNCc4L8YmwbKm018g0MqAXFERLZ4XAK1cv60NUJKJQI1eP4UUXYibDw5FuyRSrnF6JSskgk5OV+YoP3Yc2gbvW5ZCd/wCPWCRMUsapXsKSMDp55DFQ+g6roh7cDWWer1Gc6BOxPrU+scmfEQs5VPZscHQ3Pux3UgHXFZQPGzH9P9YVvEvUaEPTbGJ7ywpCcjU+N3qIzHh5OH3rgSWQELRtXhmKnS1+M9LjaOztM/NyiSdtG0CL5hlQxU3xy0Fw63YELOg==
-Received: from IA0PR12MB8374.namprd12.prod.outlook.com (2603:10b6:208:40e::7)
- by IA4PR12MB721289.namprd12.prod.outlook.com (2603:10b6:207:10b::15) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Thu, 17 Dec
- 2026 20:23:46 +0000
-Received: from IA0PR12MB8374.namprd12.prod.outlook.com
- ([fe80::d85f:4c87:ae84:3f16]) by IA0PR12MB8374.namprd12.prod.outlook.com
- ([fe80::d85f:4c87:ae84:3f16%4]) with mapi id 15.21.0731.005; Thu, 17 Dec 2026
- 20:23:46 +0000
-From: Zi Yan <ziy@nvidia.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: Andrew Morton <akpm@linux-foundation.org>,
- David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>,
- Michal Hocko <mhocko@suse.com>, Johannes Weiner <hannes@cmpxchg.org>,
- Matthew Wilcox <willy@infradead.org>, Hugh Dickins <hughd@google.com>,
- Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- Alistair Popple <apopple@nvidia.com>, Balbir Singh <balbirs@nvidia.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>, Barry Song <baohua@kernel.org>,
- Brendan Jackman <brendan.jackman@linux.dev>,
- Byungchul Park <byungchul@sk.com>, Dev Jain <dev.jain@arm.com>,
- Gregory Price <gourry@gourry.net>, Harry Yoo <harry@kernel.org>,
- Jann Horn <jannh@google.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
- Kiryl Shutsemau <kas@kernel.org>, Lance Yang <lance.yang@linux.dev>,
- Matthew Brost <matthew.brost@intel.com>, Nico Pache <nico.pache@linux.dev>,
- Pedro Falcato <pfalcato@suse.de>, Rakie Kim <rakie.kim@sk.com>,
- Rik van Riel <riel@surriel.com>, Ryan Roberts <ryan.roberts@arm.com>,
- Usama Arif <usama.arif@linux.dev>, Ying Huang <ying.huang@linux.alibaba.com>,
- linux-mm@kvack.org, kexec@lists.infradead.org,
- dri-devel@lists.freedesktop.org, kvm@vger.kernel.org,
- amd-gfx@lists.freedesktop.org, linux-cxl@vger.kernel.org,
- nvdimm@lists.linux.dev, David Sterba <dsterba@suse.com>,
- Chris Mason <mason@kernel.org>, dsterba@suse.cz
-Subject: Re: [PATCH for 7.6 08/26] btrfs: use btrfs_alloc_folio_array() for
- folio allocation
-Date: Thu, 17 Dec 2026 15:23:44 -0500
-X-Mailer: MailMate (3.0r7038)
-Message-ID: <2CF1E8D3-4986-439C-9C63-BE69A5C61D5F@nvidia.com>
-In-Reply-To: <sashiko-outbox-276120@kernel.org>
-References: <20261216-add_pg_folio-v1-0-ee31b3b253a3@nvidia.com>
- <20261216-add_pg_folio-v1-8-ee31b3b253a3@nvidia.com>
- <sashiko-outbox-276120@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-MS-Reactions: disallow
-X-ClientProxiedBy: MN0PR03CA0009.namprd03.prod.outlook.com
- (2603:10b6:208:52f::14) To IA0PR12MB8374.namprd12.prod.outlook.com
- (2603:10b6:208:40e::7)
+	bh=Z2G920nmuBvb8R4i25ZF0FyqLhAAVq5vojYKQaoH2wg=;
+	b=jqF171zsz++5GvwilxmVWrm0L6Qo30BkB7TN7kNdpuyybZcf+SK5srcT+QsHH+j2jZ3nyA
+	Kf+Z+uwpiWn49E+WhaQqONp3lhy7oxw7TruidRFN8YPmhrfM4kefpGPFx8vqw57+n48bWh
+	ed+ORPn49gnjBn8brvO+RjM6fWll8EA=
+ARC-Authentication-Results: i=1;
+	imf10.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=gsNinZNA;
+	spf=pass (imf10.hostedemail.com: domain of usama.arif@linux.dev designates 91.218.175.130 as permitted sender) smtp.mailfrom=usama.arif@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=H1RFVmsMbz0oR1Zv0LC2VNnb7u5LLoaK408iKrl0DQM=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797539234; v=1; x=1798144034;
+ b=gsNinZNADhuj290LvuKM4o8K+UVrMpH8TbhWASc6U20wNayW4/TrgwHBFPaCCP6SZi7piieA
+ MMvS5KDBRwhKbOjPPnUH4m0DaSR/nXJyd6ofFamYFlzO2XnyDN4c3sl+xUQPbkUSAbOJCrecS3K
+ Vd6Spnr0xE6JV2XPsg/gvZRM=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id 52b5d3eacf65a38d;
+	Thu, 17 Dec 2026 20:27:13 +0000
+X-Mizu-Trace-ID: 52b5d3eacf65a38d
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <e897bb93-3cdd-44a3-b4b5-a9be122b47e0@linux.dev>
+Date: Thu, 17 Dec 2026 20:27:13 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA0PR12MB8374:EE_|IA4PR12MB721289:EE_
-X-MS-Office365-Filtering-Correlation-Id: 9d7bec3b-97f3-4f84-f531-08df5c7ba6eb
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|376014|7416014|366016|23010399003|22082099003|18002099003|261009223027099003|10067099003|56012099006|261028144727099003|261102123227099003|261022105027099003|261026140227099003|261022075727099003|261026121527099003|11063799006|261021121427099003|4143699003;
-X-Microsoft-Antispam-Message-Info:
-	reAX58MzFcBWnDamK3C6QhVdh5RSKvlQYZawyQG+xZFVNx4KKHN1WraBugGO1NcvtsNS9X1Us1cTbwGRqvJ+MWZDN5UPa6nUFqDB7IpONZ+iDFtFD3l5bZWNEM4pxg09ZK7Mjq/NjWhosbYHDeedJKudaT5QbDOOw9/pHx3HAFq5u2F+vP3fKNvbqWkW+Y13AUKeSdQhTQrIls2wtRcIj41uWjCMa+V0srpgwyOX+fPMBQzLs9OkLFHW9ETOOgX9P/kIJP++GOH+l0J0ZWzGsFFhQh4d+UyhfDMZtHcPHZdQIMVdiVcvQU9IxtWpqLg98GlUkxzyNt0XH+SPwWlOQhUpfk/LSqhWUW4vIyMFGuLTlCRLkCl3WNduAgBIEXk0hAjnxxpejUgAyH3SrEX0GlRe7/Uze0FuvF7qcC5jgYcMXxiPVW4XZs4J1f25XOjxZqlPe/B6cTWdIzkQKMFntpD3e3ahbZdnHZY4x4ffIYW9aVk/vmpN903njKXQPSa08p1bgC9dTZKrH3HSmtpmZXBvxfdzigD1e5np27DgXZ37g/4RxfXuim7MmpascdRq/qXlilLs/v6t3LYJ9Gu+npdIpoI34aWSMSNtXvxNOEoWEknRLUikNVKE3gzmIaRMrpOKKvHJdCZW8Xso18qDFsS+Ni3q7sMnRqkwFgTlROo=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA0PR12MB8374.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(7416014)(366016)(23010399003)(22082099003)(18002099003)(261009223027099003)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261022105027099003)(261026140227099003)(261022075727099003)(261026121527099003)(11063799006)(261021121427099003)(4143699003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?d21sU1ltb3JpWEY5RkNSeVFmNDAxWG1VR3RLb1ppWWFGS1ZSKzNPVGVsM2RE?=
- =?utf-8?B?NDF1SCsvd3R5Q00zTm4wVTBTSDk0eHBrUy9ub0FWWUs4RTlVUmFaUFBJTVBw?=
- =?utf-8?B?ZDJZY1dtOHJ0SldtNTJtSzUzNHZwZnV4VWNLK2NETmFtUjNxSVM5cXZwSzMw?=
- =?utf-8?B?Q213RTJkYVlteEN3YTJ1SStJV0VYblNyZUhiRVdXN3ZORVJPSnR3eXluMzJX?=
- =?utf-8?B?MXZPN1pTaUVZdk9HL05hN254OXBDZ0phMGV3TnhONDNnWHlwMHUxZjlxSFpB?=
- =?utf-8?B?WG94Y2ZWMVlSa0hrZXV1eVJGZzBiWm82encyTDQrc2hVaE8wanpYWmZQTDNO?=
- =?utf-8?B?enpIakhobGlZcDM5QVZhOWJRTXhMekNzci9xdEE3TSs4M2ZYQVlOYnByRGl6?=
- =?utf-8?B?OWJYREVlUGVZaGtrclBieEdKU3plSnJXNTB6UExJUy9PbEFrV29Ic0tPWHBS?=
- =?utf-8?B?d2orUzRqaDZtWWZadjZmRnBEU015ODNjaVI0OFlJN1ZrWGxGZWZsZU1sNWRB?=
- =?utf-8?B?bFZhSTRIdXR6ekY2ZU1IR21BZnovT2IvN0RNWWVmR0pFL2ErVWllSmdpUU1Z?=
- =?utf-8?B?KzZQVkNqTDJPSTdsZVVXV0RzNDRTTG9TWUR0eVNocUt0dFR1bGxjRXoyRTdm?=
- =?utf-8?B?R2ZzbEpoWmhremVqcHJuOHRYSGVSZk0wMXlHT0ZOZ2ZtSUlZWWI0K3BwNnFl?=
- =?utf-8?B?VmVranpwQnA1TnFxSGlaaUR0d2NWMUVnWUtkOVhxY28rQmlIOE1Wd2Qwcjc5?=
- =?utf-8?B?K2R3ckpPcTZYem10TFdUZnpqQmRxTFBqM2dwWTBxeXZ3QmRtcFFydmhIRkM0?=
- =?utf-8?B?aWN2b1FVYm9HN0w1bCtNOUh0NFFtSk1ySVlvR0l5Z1RjazdPSlFlMjJ3czEy?=
- =?utf-8?B?RmM3VzAyRGR6T3pzWWFONmhZeW9QcFRwTnI3RURPT2FneU1UZUQzZnBWa0x2?=
- =?utf-8?B?dzVyV25GMUduZDZqT2FGQ3F6SFpaQSs3SS9NRzRXYUtQK3hQTFU4dEMyWk02?=
- =?utf-8?B?NFhhRXo4MzRVQ0Z4VFhZL3Bxdll2NEUxM0h6REtLK0lVVVRhZ3I4U2FZYmdq?=
- =?utf-8?B?dmo4MFRtQnpna2RXYmJPZzk3T004aUVGdW1TM3ljK2NqSUhQOEtNSnh4akl4?=
- =?utf-8?B?cFNkdk9oaVBSMEN6OTRjaGhUOHZpU0crQWs4aE8rcEUwcm5aTldNZVlRQytv?=
- =?utf-8?B?cnF1dkFUOWNxV2RXY0ZJM2xOaUUzekp0WGIxWHo4djhGVDRHWmRUc0xzTDNv?=
- =?utf-8?B?N3Iwdk5LWWIvRVZObUtNUnJCWG1JOEM2TTUybGJIVytsNEtJWHpCOWUxeFdZ?=
- =?utf-8?B?eFVRanc4S3U4UFRtR2o0WGVhYzIvbzd5QVV1VS9TSVorVU9zL1J0T2FpWnho?=
- =?utf-8?B?SGNFOUlZQjd1WThoc0plZ1VoTVhWUkZDczg5UmFaZWMyOElVbkU0SlV1Z29N?=
- =?utf-8?B?UndzNVdzNEdnS0tubUpGNlJ3S1Jwc0VVZmg1UUpUeUNSa2hGSW4vREMzbWFm?=
- =?utf-8?B?bXZWTTh2YU5oQnpXM25EaDJ1TXZPdWhBM0IyZktTL1o4QnJ2VTY0cW5yRG1U?=
- =?utf-8?B?dW5BWUt4ODZXbWtDczRmdDVNYU9ZeWhVUUgvYW1obkwyb2FZU01OMHBscmVO?=
- =?utf-8?B?QWR4SXkwQURHVE9ZOFlDcFQ4VWFnVWpTaXRwQ0NMNmF4aHZ5ckxybTR6VG9G?=
- =?utf-8?B?VFFGd1VXWjBwL3lxR09zZjB6bDl3dENDRGxRdm1lUTFCWjVub05Pb1VOSW03?=
- =?utf-8?B?emI5T0locFNkWHBpTFAxQ3cwWTE3bXVaWVJCRmx3OStvNTU1Wm12aDlFYk1x?=
- =?utf-8?B?WUozRGdXa1owNFdOdlkyUlM3ZVlZZWM1TnZhbXBXbGZtNUZnQy9rQkNnVEEv?=
- =?utf-8?B?U2M5bmtFb1RxVU1ydGhVYnI4amNIRVhkRW9TYXhlY0dMR3FXTVh2M0p2WTZk?=
- =?utf-8?B?dUhyYmtScDF0V3N4WnZ6dEx4bGZpcldVci94MVhhYmJ3bVFmNkVKSkZRMURp?=
- =?utf-8?B?aDdjbWMzeDZ5Uk5Da3lZSW5MMUwzcUE3Y2huZ2I0SzRQOXlrcmorUGFBNU4x?=
- =?utf-8?B?TXdPdFBWdFI4eGwyelZBU1pNTkNmWWdGRFRnR0N1MjFQV2lPU2tNeFZ2cjBh?=
- =?utf-8?B?b1ZkMnlFVHM3WENtNUM0cGFlVEVrMVZWenFBQ2luMEkvWmJMY3FrSlpTWEpR?=
- =?utf-8?B?QlRJaG42UFFpZGdkUFV6S1pvd0VPQTJ0c1dRRmJMNTlmc014eG55ZlRNVVcr?=
- =?utf-8?B?cHU0WGF6NEtreWFNR095QWN6elFkV053bmRFZlV6U2xrQVFWOGk1b21XZnBi?=
- =?utf-8?Q?VIS0BM3m0Ny07WU4qO?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 9d7bec3b-97f3-4f84-f531-08df5c7ba6eb
-X-MS-Exchange-CrossTenant-AuthSource: IA0PR12MB8374.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 20:23:46.3019
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: yGz/sPrG7docD7Y+5GkQ7RMx1iuP4EaE2vdc+1KfrP8sB0XByuJ4HBLDGJhDn4Kc
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA4PR12MB721289
-X-Rspamd-Server: rspam11
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3] mm, swap: prefer nonfull clusters when zswap is
+ enabled
+To: Yosry Ahmed <yosry@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, chrisl@kernel.org,
+ kasong@tencent.com, shikemeng@huaweicloud.com, nphamcs@gmail.com,
+ baoquan.he@linux.dev, baohua@kernel.org, youngjun.park@lge.com,
+ alex@ghiti.fr, hannes@cmpxchg.org, chengming.zhou@linux.dev,
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org
+References: <20261217141511.3973653-1-usama.arif@linux.dev>
+ <CAO9r8zOE0BgzA049Rq+QQibvxmyrhaRPqbd6U+1Ae4W2hH-uHw@mail.gmail.com>
+Content-Language: en-US
+From: Usama Arif <usama.arif@linux.dev>
+In-Reply-To: <CAO9r8zOE0BgzA049Rq+QQibvxmyrhaRPqbd6U+1Ae4W2hH-uHw@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Stat-Signature: knhhorfo3axuar5piim88zj79gprkks4
 X-Rspam-User:
-X-Stat-Signature: i5nawaud1nb6mpbtwikz91149msx7qyf
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: A774D1C000F
-X-HE-Tag: 1797539031-988429
-X-HE-Meta: U2FsdGVkX1+Afmcn5KTHKumWxceLt2EbVzsXE8v7pXbhH1/MXLfHNP33rQpe6yn8Vu3KuCN7wyaSJpA8BqZlGJPGwwJyejvMbTp0gQM88OSwIKi9U110lCKzpXrYdoVtR2RCyRFHCvcXDCdps885AhYMxMSYC+vFBrQHvywNx/ZAVagoVEbmArU//qt3Bzmsf9Ej5U/nrACEKNoRCTMcJHCxGnA+wjuVrTqx3Eh44Ir01ivpHC/8PRVYPpzLoXBHjY97mKK/4HiZ1ADlfPh8EhHjBSVCYWKmY/ZYPg+2H8/FckQDMt7RtDEbRqQDDg+8wKoDqXiA7ZPNUGXjCrEHz3Yv8oTg0tB6+hGPebcrQN5fpfsZhnS4BeOISPJIyJYrW8dn4IVWCj/RfEI0EsJip/c99Or1slz9ah8xf66i1twOncNygmLz+9N6ZJvf401lDVZZRI9DOe0zML/0S9yiDiVurjOr4dh1E5MOF/fDN+DLKo8/b9d1P9rExP5g3dolcnnYW+SL924+roDgW5jEb3trIuilk4rGUIGzGkWhF0ZZeYviUWOBSd4ytmrd12mag+vesfd7yC5cLkD4jBiuQFmcupa6Zdv2CIjKG51X+TtsPtcjzHRDrX6/ThfLsSADONLwk8J0tnyPB/1uUxD58a7tbXhIKWbQUGl5V6k1FTPF+Bacu/jh4VMfH/z4yaQqOKVlUBg5xws8umiUSDXqdebOJZVxYBfbcW1ISjSdL5wzoEFGsQ+ed5bX82vhiSmN2LTJVfKmiG9X4KqA0tvoik3/y2ojjB6YOgUCgdhfUkw6J0ro9CIgoKj+KBGtPmXjf2lI2NX3rUGBPOLs7TMqRGujWuXLJ9VO9L6lL/ZGTV5PRdV27o8umrURwCCuNVUJTp7oxcfAephBs2nvzixagYpv4Dq8P+vAkKAzsl5JOcTs4ujGpdWN6eo7VGZh6EbnKpkkue7RYo2b+BS6+Ru
- +SPGyQzv
- APGZsYXJZusTOXS0cavU4YlqtLbfALkd1n02LgRWvx7X/oZEaZvo3FIA7MLgLHY2TYCygNiEoUEEMCIQm67gQSQ4BIeV/hmr+1s5+BhO04vNP3abyNBbiM5EkgczOeqdJf9PI+J7UMzV2lrDSLomswHuDvdTwaS/hSg+2IkL3oylwoOEmsKN3JAUOfDbE6RhIIyyMUekXpZxmrn+Tzs/w8Pcg2NTvMbzKrmJB3/9P4Kzc+cdlEgw+QylPgyzyZsqkZaXhyQNtTRzFo+LLG+NjOWgGZQk6oNIFuPWGnlt/i0UUJVtLfoYEpfPFvNoOMbxCLzn/CHqfv9oJBGjp6EKurEZbFBSgiAh/4QKpz3qXDFpPX0jsEiU+SkIazrOi5ywJK8aNvLP85ba7rlje5F4KwpI2CT6V9XKQPRCpjQ8DiJwricvw9aHLb4Gm4rvwG19qJWV7nXvFyP8VPlcirDSnp8U4S1vx4c9BiWGSAVIPzhRO9aFJ6S/gsf1ESiVsD+jODZdoOFaME02WhmHC3AO+DrCFfBRxTxOUZDXCHQmsNx5ajZrGEZQTDy+bysx8aQ/BVA7NbxmCAr0C/rhaXelNWP48Z8AL6OakFfll+vZFO1IWrkoyYt2jGf0HTXlkuA6v3zI+0fpH5g4Cd9RUEza7x7lZX7+ZXtAY0uD8lSwC0n7QlYJvuu5olBLZp10bYeQc+4A/uXto2c0DPQzu7RHcx1zsdKvVYv7kp3xCVh3emB0XWq0taP4aMOhiunp2M31H/EXqFPy1bT12RsxQCM9MuSy6Yr5TT5+t16IqKF7050DEqcbOqSwEeCMpPBu/c+8KMkZrs0hFvjqjhGTNSN7FlRlRJsQpWDFU3Rr2yvMvtuKxbWT6lQ6dbE7ndTsFcAhcnWNI0J0Lwgk0K9ea5pLN106nDL6om3hVfWg7
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
+X-Rspamd-Queue-Id: B8A22C0015
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1797539235-351029
+X-HE-Meta: U2FsdGVkX1+QRGyarqx/ry8ZL6siyqsxRrfvs3Tvg+hgM/TWgSVdUrYSSlZA6x0SF5nwCO03nuBoImxRtqz+rIWrPFdXpG1mgFKC/fbRwJfkSaYrLIBQdra75CKOekE8ck7cJ0F95cORX0FIOhoKYRW3QnAGaTePtuwV7Zf7DoZhoHw1lZJsBTtgygAcQ41YqYkmmLLX4WoYgvrX4Nl+NOvLUDklVEyucXB5ayiOx434ozimlSrUuEjyP5x81fauSWzB+YGhHtrlj/5vXP02IM10WMeeHRHi6w+4LYxuTrdCVyAySzDNltecZ5i9zyUdzZYD3WDSblg5mm3xhPA0h1XcuZ+dp5rs+/Q1ogNyt6uQu/5Lpw+JEbumVEV9uFGrP9T6aL29rUx76qZnDUs0NDlB+PyPYdG/apiKiOKcDRk9mc7+Y9DnWNG0L83xj0RuwFGXvxEDvvZw65QSEAADFiWNpn7aGPrXETwT/8YGQq9XCyh2MQYrAPHyP4uPt1qz1ar5G6QdeHpfekEPrbF/hTOGnsOtMZGAn/f24WfCn04I0qUpMhfM6b9tFOW3Cpnd1X/Z+0Vh5DpquChrzB5uWfoAT5vremGWF/Tq+8S31POtm8LGFwdcadjP89KGz08INqD1BpjETVtCXTBMD/ocEe1kdNyNlb2y26OetZQXUTDCWTwsjcBNebPzDPWyFtABkwnPLEmslaOKAAgbo7MwSWUHSkaoarqEqGU4mYehaWBTCpLpkX73M8ULaAulqr/2hqSXVr1S7aYMlpdqs74bhEio5/tGwV9P14TNi/ipxq70Fh87LpQdMULvox4si8hJg1KFfCVmfFtKCdD0eM2y2dx0rDSpGo3AKImgO9Wz8HtUzjHm44am8Jtxv4eG+JsDkqZEhlAY9X6l0noDk/FLy6GgtrkO3MxbH4U4sYQsmDVasA613WMMD+Oom7x01eJmY0vZngdPOWZuUMCmF39
+ keY0Dzl1
+ tz6JNd4qQI7f/L0BB1t33y1KbJKdAvXIELiq49SCtoAuOYgR+Wk2Kw57OXS1wQHkDhSmBjdajrwL0vZhrofH+GsSas2odopTEhZr9bbf8SA/jQ4fhfVML37tyhZoSlVSiZxPccjgoMUQe2I5DiFsnySxTRHHaQMfxbdauhZ/BRjqihYg0RZt38nc2pF/7XxuuBe/PRecfGl6NgwV5rZ6+0VCAminDOv0lLidGVm/U9CP4uwXL4zW55jt8t9VSj52UP3/zqbGbixdue9iht+9oZIVg940OIAIg4tlZuOEJlz8izL9B6t0I5UJeOO0dzCjGeu210G5RhkPGG0LZRMt2qYWGTr/59OPfTlg1NmHhqkMDYgB1S7UoTeYxzaruUV0+i4gV1oBBhSRllX2J9Mx4eVfnbuf6/FeIG7P8jJOyqGyQwMrB2wQdLJrJpsx/hvMWlZKDsQJnP9xnJs4V2V+NaCm8sqMCSxcbBldsNy1aemAxpeUXkgVvQfKQYHea6vhnPf6HeD+4hF7OyAURTyUp1vXI5gzObjft58FoCE53rO7L/OcwilhbGq+FRg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -197,104 +100,329 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 17 Dec 2026, at 15:07, sashiko-bot@kernel.org wrote:
 
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] btrfs: alloc_eb_folio_array() drops bulk allocation and
->   changes NUMA policy
-> - [Low] btrfs: redundant stack folio_array and copy loop in
->   alloc_eb_folio_array()
-> --
->
-> commit 29c0f887eb8b0ebe6d5a3267496a845fe85746c5
-> Author: Zi Yan <ziy@nvidia.com>
->
-> btrfs: use btrfs_alloc_folio_array() for folio allocation
->
-> This commit changes alloc_eb_folio_array() to allocate order-0 folios
-> directly via btrfs_alloc_folio_array() instead of calling
-> btrfs_alloc_page_array() and converting pages with page_folio().
->
->> diff --git a/fs/btrfs/extent_io.c b/fs/btrfs/extent_io.c
->> index b2739838c6462..8b88164c6b48e 100644
->> --- a/fs/btrfs/extent_io.c
->> +++ b/fs/btrfs/extent_io.c
->> @@ -708,16 +708,16 @@ int btrfs_alloc_page_array(unsigned int nr_pages, =
-struct page **page_array, gfp_
->>   */
->>  static int alloc_eb_folio_array(struct extent_buffer *eb, gfp_t gfp)
+
+On 17/12/2026 07:50, Yosry Ahmed wrote:
+> On Thu, Dec 17, 2026 at 6:15 AM Usama Arif <usama.arif@linux.dev> wrote:
+>>
+>> Commit 2ec6ad932675 ("mm, swap: only prefer nonfull clusters on
+>> synchronous devices") made the allocator take free clusters before
+>> nonfull ones on non-synchronous devices, so that the slots of a reclaim
+>> batch are contiguous and their writes can be merged.
+>>
+>> With zswap, swapout normally doesn't write to the device, so there is
+>> nothing to merge. But slots still pin metadata: a cluster keeps its
+>> swap and memcg tables until all of its slots are free, and the zswap
+>> xarray needs a node for every 64-slot range with an entry. Preferring
+>> free clusters spreads long-lived entries across the device, so the
+>> metadata grows with the device size rather than with the amount of
+>> swapped memory.
+>>
+>> On a Meta production host with a 256G swapfile behind zswap, replaying
+>> two hours of swap slot allocations and frees with free-first populates
+>> more than twice as many clusters as nonfull-first, ~180M of extra
+>> metadata, and it is still taking fresh clusters at the end. Left
+>> running, it would populate the whole swapfile, for 640M of swap and
+>> memcg tables alone.
+>>
+>> Let's fill nonfull clusters first for folios that swapout is unlikely
+>> to write to the device: zswap is enabled and either writeback is
+>> disabled for the folio's cgroup, or the zswap pool isn't full, the zswap
+>> shrinker is off, and memory.zswap.max isn't 0 for the cgroup or an
+>> ancestor. Checking writeback alone would miss the host above, whose
+>> workload has writeback enabled but writes nothing to the device. With
+>> the shrinker on, most stored pages can end up written back to the slots
+>> allocated at swapout, so keep free-first there. Everything else keeps
+>> free-first too, including cgroups that swap to the device with
+>> memory.zswap.max=0, and hibernation, which has no folio. Discard
+>> devices keep spreading their writes. Pages that zswap rejects, or
+>> writes back when a cgroup hits its memory.zswap.max limit, may merge
+>> less well.
+>>
+>> This is best effort: the current cluster is shared by all folios
+>> swapped out on that CPU, or on the device for rotational disks, so the
+>> check only decides where the next cluster comes from.
+>>
+>> zswap's state and the cgroup settings can change at runtime, so
+>> evaluate the policy once per allocation attempt. Otherwise, a change
+>> between the two checks in cluster_alloc_swap_entry() could skip the
+>> free list entirely.
+>>
+>> Suggested-by: Nhat Pham <nphamcs@gmail.com>
+>> Signed-off-by: Usama Arif <usama.arif@linux.dev>
+>> ---
+>> v2 -> v3: https://lore.kernel.org/all/20261208214248.2212252-1-usama.arif@linux.dev/
+>> - Rename mem_cgroup_zswap_max_is_zero() to mem_cgroup_zswap_enabled()
+>>   and zswap_folio_skips_device() to folio_swap_to_device_likely(),
+>>   inverting both (Yosry)
+>> - Keep free-first while the zswap shrinker is enabled, since most stored
+>>   pages may then be written back to the device (Alexandre)
+>>
+>> v1 -> v2: https://lore.kernel.org/all/20261207210723.703678-1-usama.arif@linux.dev/
+>> - Keep free-first for folios that will likely be written to the device:
+>>   cgroups with memory.zswap.max=0 and swapout while the zswap pool is
+>>   full, unless the cgroup has writeback disabled (Nhat)
+>> - Restore free-first for hibernation, which has no folio
+>> - Drop Nhat's Reviewed-by, since the patch changed significantly
+>> ---
+>>  include/linux/memcontrol.h |  5 +++++
+>>  include/linux/zswap.h      |  6 ++++++
+>>  mm/memcontrol.c            | 21 +++++++++++++++++++++
+>>  mm/swapfile.c              | 20 ++++++++++++++------
+>>  mm/zswap.c                 | 30 ++++++++++++++++++++++++++++++
+>>  5 files changed, 76 insertions(+), 6 deletions(-)
+>>
+>> diff --git a/include/linux/memcontrol.h b/include/linux/memcontrol.h
+>> index c683b1a15ae5a2..72b049473e7d70 100644
+>> --- a/include/linux/memcontrol.h
+>> +++ b/include/linux/memcontrol.h
+>> @@ -1971,6 +1971,7 @@ bool obj_cgroup_may_zswap(struct obj_cgroup *objcg);
+>>  void obj_cgroup_charge_zswap(struct obj_cgroup *objcg, size_t size);
+>>  void obj_cgroup_uncharge_zswap(struct obj_cgroup *objcg, size_t size);
+>>  bool mem_cgroup_zswap_writeback_enabled(const struct mem_cgroup *memcg);
+>> +bool mem_cgroup_zswap_enabled(const struct mem_cgroup *memcg);
+>>  #else
+>>  static inline bool obj_cgroup_may_zswap(struct obj_cgroup *objcg)
 >>  {
->> -	struct page *page_array[INLINE_EXTENT_BUFFER_PAGES] =3D { 0 };
->> +	struct folio *folio_array[INLINE_EXTENT_BUFFER_PAGES] =3D { 0 };
->>  	int num_pages =3D num_extent_pages(eb);
->>  	int ret;
+>> @@ -1989,6 +1990,10 @@ static inline bool mem_cgroup_zswap_writeback_enabled(const struct mem_cgroup *m
+>>         /* if zswap is disabled, do not block pages going to the swapping device */
+>>         return true;
+>>  }
+>> +static inline bool mem_cgroup_zswap_enabled(const struct mem_cgroup *memcg)
+>> +{
+>> +       return true;
+>> +}
+>>  #endif
 >>
->> -	ret =3D btrfs_alloc_page_array(num_pages, page_array, gfp);
->> +	ret =3D btrfs_alloc_folio_array(num_pages, 0, folio_array, gfp);
->
-> [Severity: Medium]
-> Does switching to btrfs_alloc_folio_array() regress metadata allocation b=
-y
-> dropping bulk allocation?
-
-Yes. I discussed this with willy and willy suggested using the current form=
-.
-
-Alternatively, like Sashiko said below, a bulk order-0 folio allocator
-is needed for this specific use case. BTW, Vlastimil suggested it
-in the past[1] in a different context.
-
-
-[1] https://lore.kernel.org/all/df21e8b0-a67b-4b71-8178-91221b596949@kernel=
-.org/
-
->
-> btrfs_alloc_page_array() uses alloc_pages_bulk() to grab all order-0 page=
-s
-> under one PCP lock on numa_mem_id().  btrfs_alloc_folio_array() loops ove=
-r
-> folio_alloc() per page, repeating mempolicy lookup, watermark checks, and
-> PCP locking on every uncached multi-page extent buffer.
->
-> Because folio_alloc() also honors current->mempolicy per page,
-> MPOL_INTERLEAVE scatters an extent buffer's pages across NUMA nodes.  Tha=
-t
-> forces page_contig to false in alloc_extent_buffer(), leaving eb->addr
-> NULL and disabling the contiguous access fast paths.
->
-> Neither change is mentioned in the commit message; preserving bulk
-> allocation would require a bulk folio allocator.
-
-Will mention this change explicitly in the commit message.
-
->
->>  	if (ret < 0)
->>  		return ret;
 >>
->>  	for (int i =3D 0; i < num_pages; i++)
->> -		eb->folios[i] =3D page_folio(page_array[i]);
->> +		eb->folios[i] =3D folio_array[i];
->
-> [Severity: Low]
-> Can folio_array and this copy loop be dropped by passing eb->folios
-> directly to btrfs_alloc_folio_array()?
->
-> All callers allocate eb with kmem_cache_zalloc(), so eb->folios is alread=
-y
-> zeroed, and btrfs_alloc_folio_array() resets entries to NULL on failure.
-> Passing eb->folios directly avoids 128 bytes of stack usage on 64-bit
-> 4 KiB-page systems and the redundant copy loop.
+>> diff --git a/include/linux/zswap.h b/include/linux/zswap.h
+>> index 94746fb71bb65c..24a8c68946f64c 100644
+>> --- a/include/linux/zswap.h
+>> +++ b/include/linux/zswap.h
+>> @@ -34,6 +34,7 @@ void zswap_memcg_offline_cleanup(struct mem_cgroup *memcg);
+>>  void zswap_lruvec_state_init(struct lruvec *lruvec);
+>>  void zswap_folio_swapin(struct folio *folio);
+>>  bool zswap_is_enabled(void);
+>> +bool folio_swap_to_device_likely(const struct folio *folio);
+>>  bool zswap_never_enabled(void);
+>>  bool zswap_is_present(swp_entry_t entry, unsigned int nr);
+>>  #else
+>> @@ -69,6 +70,11 @@ static inline bool zswap_is_enabled(void)
+>>         return false;
+>>  }
+>>
+>> +static inline bool folio_swap_to_device_likely(const struct folio *folio)
+>> +{
+>> +       return true;
+>> +}
+>> +
+>>  static inline bool zswap_never_enabled(void)
+>>  {
+>>         return true;
+>> diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+>> index b75a61ddeded58..63ed5ea7eb4c03 100644
+>> --- a/mm/memcontrol.c
+>> +++ b/mm/memcontrol.c
+>> @@ -6462,6 +6462,27 @@ bool mem_cgroup_zswap_writeback_enabled(const struct mem_cgroup *memcg)
+>>         return true;
+>>  }
+>>
+>> +/**
+>> + * mem_cgroup_zswap_enabled - check whether memory.zswap.max allows zswap
+>> + * @memcg: memcg to check, or NULL
+>> + *
+>> + * Unlike obj_cgroup_may_zswap(), this ignores current usage. It also doesn't
+>> + * check whether zswap itself is enabled.
+>> + *
+>> + * Context: RCU or a reference must keep @memcg alive.
+>> + * Return: false if memory.zswap.max is 0 for @memcg or one of its ancestors,
+>> + * true otherwise.
+>> + */
+>> +bool mem_cgroup_zswap_enabled(const struct mem_cgroup *memcg)
+>> +{
+>> +       for (; memcg && !mem_cgroup_is_root(memcg);
+>> +            memcg = parent_mem_cgroup(memcg))
+>> +               if (!READ_ONCE(memcg->zswap_max))
+>> +                       return false;
+>> +
+>> +       return true;
+>> +}
+>> +
+>>  static u64 zswap_current_read(struct cgroup_subsys_state *css,
+>>                               struct cftype *cft)
+>>  {
+>> diff --git a/mm/swapfile.c b/mm/swapfile.c
+>> index d59fa82208620a..37a05fc58c7bfb 100644
+>> --- a/mm/swapfile.c
+>> +++ b/mm/swapfile.c
+>> @@ -1025,12 +1025,18 @@ static bool __swap_cluster_alloc_entries(struct swap_info_struct *si,
+>>  /*
+>>   * Prefer a new cluster over a nonfull one if the device needs discard, to
+>>   * spread out the writes, or if it is not synchronous, to keep the slots
+>> - * of a swapout batch contiguous so that its writes can be merged.
+>> + * of a swapout batch contiguous so that its writes can be merged. Folios
+>> + * that zswap keeps off the device don't need that, so fill nonfull
+>> + * clusters first for them to keep the swap metadata compact.
+>>   */
+>> -static bool swap_prefer_free_cluster(struct swap_info_struct *si)
+>> +static bool swap_prefer_free_cluster(struct swap_info_struct *si,
+>> +                                    struct folio *folio)
+>>  {
+>> -       return (si->flags & SWP_PAGE_DISCARD) ||
+>> -              !(si->flags & SWP_SYNCHRONOUS_IO);
+>> +       if (si->flags & SWP_PAGE_DISCARD)
+>> +               return true;
+>> +       if (si->flags & SWP_SYNCHRONOUS_IO)
+>> +               return false;
+>> +       return !folio || folio_swap_to_device_likely(folio);
+>>  }
+>>
+>>  /* Try use a new cluster for current CPU and allocate from it. */
+>> @@ -1174,6 +1180,7 @@ static unsigned long cluster_alloc_swap_entry(struct swap_info_struct *si,
+>>         struct swap_cluster_info *ci;
+>>         unsigned int order = likely(folio) ? folio_order(folio) : 0;
+>>         unsigned int offset = SWAP_ENTRY_INVALID, found = SWAP_ENTRY_INVALID;
+>> +       bool prefer_free;
+>>
+>>         /*
+>>          * Swapfile is not block device so unable
+>> @@ -1203,7 +1210,8 @@ static unsigned long cluster_alloc_swap_entry(struct swap_info_struct *si,
+>>         }
+>>
+>>  new_cluster:
+>> -       if (swap_prefer_free_cluster(si)) {
+>> +       prefer_free = swap_prefer_free_cluster(si, folio);
+>> +       if (prefer_free) {
+>>                 found = alloc_swap_scan_list(si, &si->free_clusters, folio, false);
+>>                 if (found)
+>>                         goto done;
+>> @@ -1215,7 +1223,7 @@ static unsigned long cluster_alloc_swap_entry(struct swap_info_struct *si,
+>>                         goto done;
+>>         }
+>>
+>> -       if (!swap_prefer_free_cluster(si)) {
+>> +       if (!prefer_free) {
+>>                 found = alloc_swap_scan_list(si, &si->free_clusters, folio, false);
+>>                 if (found)
+>>                         goto done;
+>> diff --git a/mm/zswap.c b/mm/zswap.c
+>> index 6a66b898ab4706..1159f364887506 100644
+>> --- a/mm/zswap.c
+>> +++ b/mm/zswap.c
+>> @@ -129,6 +129,36 @@ bool zswap_is_enabled(void)
+>>         return zswap_enabled;
+>>  }
+>>
+>> +/**
+>> + * folio_swap_to_device_likely - check if a folio likely goes to the swap device
+>> + * @folio: folio about to be swapped out
+>> + *
+>> + * This is a hint: zswap_store() can still store or reject the folio for
+>> + * other reasons.
+>> + *
+>> + * Context: @folio must be locked. Does not sleep.
+>> + * Return: true if zswap is disabled, or if writeback is enabled for the
+>> + * folio's cgroup and the zswap pool is full, the zswap shrinker is enabled,
+>> + * or memory.zswap.max is 0 for the cgroup or an ancestor.
+>> + */
+>> +bool folio_swap_to_device_likely(const struct folio *folio)
+>> +{
+>> +       struct mem_cgroup *memcg;
+>> +       bool ret;
+>> +
+>> +       if (!zswap_enabled)
+>> +               return true;
+>> +
+>> +       rcu_read_lock();
+>> +       memcg = folio_memcg(folio);
+>> +       ret = (READ_ONCE(zswap_pool_reached_full) ||
+>> +              READ_ONCE(zswap_shrinker_enabled) ||
+> 
+> Both of these can be checked before holding the RCU lock, and we can
+> use guard(rcu)() to avoid the temp variable.
 
-Good point. Will do this if we decide btrfs_alloc_folio_array() will be
-used here.
+Thanks! will do in next revision, the two flags will go in a local variable
+so they are read before the lock.
 
->
-> --=20
-> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-add_pg_f=
-olio-v1-0-ee31b3b253a3@nvidia.com?part=3D8
+> 
+> But why are we checking zswap_shrinker_enabled? The zswap shrinker
+> won't writeback folios in a memcg with writeback enabled, so why not
+> just mem_cgroup_zswap_writeback_enabled()?
+> 
+> If the idea is that writeback being enabled on its own is not enough
+> to make writeback likely, then we would want to check
+> zswap_shrinker_enabled && mem_cgroup_zswap_writeback_enabled(), but I
+> am not sure what's the intention here.
 
 
-Best Regards,
-Yan, Zi
+It's the second. memory.zswap.writeback defaults to 1, so checking it
+alone would keep free-first almost everywhere, including on the host
+in the commit message, whose workload has writeback enabled but runs
+with the zswap shrinker disabled, and writes nothing to the device.
+
+The expression already is mem_cgroup_zswap_writeback_enabled() && (a
+way for the folio to reach the device): the shrinker writes it back,
+or zswap_store() rejects it because the pool is full or
+memory.zswap.max is 0. The shrinker part comes from Alexandre's
+numbers [1]: with the shrinker writing back most stored pages,
+nonfull-first cost his mysql test 3% of throughput under iocost.
+
+The way I wrote it hides that, so I'll check writeback first:
+
+        shrinker_or_full = READ_ONCE(zswap_shrinker_enabled) ||
+                           READ_ONCE(zswap_pool_reached_full);
+
+        guard(rcu)();
+        memcg = folio_memcg(folio);
+        if (!mem_cgroup_zswap_writeback_enabled(memcg))
+                return false;
+
+        return shrinker_or_full || !mem_cgroup_zswap_enabled(memcg);
+
+> 
+> zswap_pool_reached_full is transient, unlike the rest of the items we
+> check here. It could be a sign that zswap is heavily used, and even if
+> it goes below the limit it may hit it again soon, but it's all very
+> hand wavy tbh.
+> 
+
+It's transient, but while it's set zswap_store() rejects every folio
+until usage drops to the accept threshold, so those folios go to the
+device at swapout, and shrink_worker writes back stored entries at the
+same time. The flag can stay set after usage drops, but only until the
+next store rechecks it. In a VM with the pool always full, a cgroup
+writing 192M to swap needed 244 write requests with free-first and
+19,623 without this check. With a small pool that fills and drains,
+the check removed a third to a half of the extra requests.
+
+> I am generally not a big fan of this heuristic, but IIUC this is just
+> temporary until vswap lands, so it's probably fine, as long as we come
+> up with something reasonable and not too tailed for a specific
+> situation.
+
+Yes, it's meant to hold until vswap. Once that lands, we won't need
+this. 
+
+Until then, hosts that only use zswap regress memory usage as soon as
+they pick up 2ec6ad932675, for e.g. upgrading to 7.4 will result in
+increased memory usage of ~180M without this patch within 2 hours
+of running one of Meta's big workloads.
+
+[1] https://lore.kernel.org/all/CAEmasaXtmnpxcP8aWRfrYQ-L1oX=ubD=AbVDtKYCWRXCek-Y6A@mail.gmail.com/
+
+
+> 
+>> +              !mem_cgroup_zswap_enabled(memcg)) &&
+>> +             mem_cgroup_zswap_writeback_enabled(memcg);
+>> +       rcu_read_unlock();
+>> +       return ret;
+>> +}
+>> +
+>>  bool zswap_never_enabled(void)
+>>  {
+>>         return !static_branch_maybe(CONFIG_ZSWAP_DEFAULT_ON, &zswap_ever_enabled);
+>> --
+>> 2.53.1-Meta
+>>
+
 
