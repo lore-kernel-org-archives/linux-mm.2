@@ -1,106 +1,105 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B841D606A32C
-	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 22:32:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5CB84606A31D
+	for <linux-mm@archiver.kernel.org>; Thu, 17 Dec 2026 22:32:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=TC3oN8D9
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=UipjQ09w
 Received: by kanga.kvack.org (Postfix)
-	id 5C5046B05F6; Thu, 17 Dec 2026 17:31:45 -0500 (EST)
+	id 54FBE6B05F7; Thu, 17 Dec 2026 17:31:46 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 59D306B05F7; Thu, 17 Dec 2026 17:31:45 -0500 (EST)
+	id 501716B05F9; Thu, 17 Dec 2026 17:31:46 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 48D036B05F9; Thu, 17 Dec 2026 17:31:45 -0500 (EST)
+	id 3F0886B05FA; Thu, 17 Dec 2026 17:31:46 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id D8A7B6B05F6
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 17:31:44 -0500 (EST)
-Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 5B80D80459
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 22:31:44 +0000 (UTC)
-X-FDA: 85554923328.29.D43EB31
-Received: from mail-qk1-f178.google.com (mail-qk1-f178.google.com [209.85.222.178])
-	by imf02.hostedemail.com (Postfix) with ESMTP id 71EDE8001B
-	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 22:31:42 +0000 (UTC)
+	by kanga.kvack.org (Postfix) with ESMTP id 1EB5A6B05F7
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 17:31:46 -0500 (EST)
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 9B8B58038E
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 22:31:45 +0000 (UTC)
+X-FDA: 85554923370.07.116AC16
+Received: from mail-qv1-f48.google.com (mail-qv1-f48.google.com [209.85.219.48])
+	by imf02.hostedemail.com (Postfix) with ESMTP id BE39080016
+	for <linux-mm@kvack.org>; Thu, 17 Dec 2026 22:31:43 +0000 (UTC)
 Authentication-Results: imf02.hostedemail.com;
-	dkim=pass header.d=gourry.net header.s=google header.b=TC3oN8D9;
-	spf=pass (imf02.hostedemail.com: domain of gourry@gourry.net designates 209.85.222.178 as permitted sender) smtp.mailfrom=gourry@gourry.net;
+	dkim=pass header.d=gourry.net header.s=google header.b=UipjQ09w;
+	spf=pass (imf02.hostedemail.com: domain of gourry@gourry.net designates 209.85.219.48 as permitted sender) smtp.mailfrom=gourry@gourry.net;
 	dmarc=none
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1797546702;
-	b=jwVyixoQ9LU/5jEXm9ZPhikfGMCI0icyJM3wgYcufg0oJv962/kjWHgx92LCXwlwXRsLfs
-	IdHnoqfnz17Pij+NJzlF9pGpFM9p04zvVd6+Hw8JaSfaefrmL/vDcvNxxlls4cnbKAY0ku
-	yxmPnVoHkQfskzzzIvlO+27SohvpUww=
+	t=1797546703;
+	b=d/QwMVP7F1V0TtPrFZcvxWB9nGDFVihUQXw5a8U2S8aSPsVAoeoCq71KrCLozhEMtoAG7u
+	NCjAsEXGRzUJYGu8hYdpzyyE0x/9UCROdxsMMIh+6VK7pBnr7Og6NsPaCYUEL94Qr70R/E
+	83iAcIL8t0teBRu+m1eMKVqOQ88mZX8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1797546702;
+	s=arc-20220608; t=1797546703;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=bGH6vgULTVPA8AhPSN70r7g9JDLYJN6kl/5ovcxW0Zw=;
-	b=YxyI16+Sc1Pfy0Y3B5BxtYkpvu25cbwljqkRqIbNADeGmnoWeCir6LGaxqhtwZMA9L5i0Z
-	spZdHdxc8ebvaxsWWWMief+uJE5DKaupSAeeeZA3SOorJqmsH5k1biB14BYiuRMe8wzDDb
-	t7FZjEZCRLhNZtZV9IXNntMfPjlknwo=
+	bh=8bQq1gDllglcL6WltGSQnma3RIyVsKzK9Cbyn7Nl2uM=;
+	b=iBXZhjKmoTW7cYhKBeOV9Rel8wRFhs+/l8wQ2JbeHf7LoqTm1bxxulehYxICzFnXnsLvzP
+	iPmDVUEKc8heiQbpCPdpc0pttFC6slblO2xuSgPMcWyJqjo7Q3E3yBudqMOMEWdE/xMy1F
+	/6WLwXDKqmI+b7s/q+IlpkyHttQCBIQ=
 ARC-Authentication-Results: i=1;
 	imf02.hostedemail.com;
-	dkim=pass header.d=gourry.net header.s=google header.b=TC3oN8D9;
-	spf=pass (imf02.hostedemail.com: domain of gourry@gourry.net designates 209.85.222.178 as permitted sender) smtp.mailfrom=gourry@gourry.net;
+	dkim=pass header.d=gourry.net header.s=google header.b=UipjQ09w;
+	spf=pass (imf02.hostedemail.com: domain of gourry@gourry.net designates 209.85.219.48 as permitted sender) smtp.mailfrom=gourry@gourry.net;
 	dmarc=none
-Received: by mail-qk1-f178.google.com with SMTP id af79cd13be357-94b0803169eso147857785a.3
-        for <linux-mm@kvack.org>; Thu, 17 Dec 2026 14:31:42 -0800 (PST)
+Received: by mail-qv1-f48.google.com with SMTP id 6a1803df08f44-91f0274f88cso12757326d6.0
+        for <linux-mm@kvack.org>; Thu, 17 Dec 2026 14:31:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1797546701; x=1798151501; darn=kvack.org;
+        d=gourry.net; s=google; t=1797546703; x=1798151503; darn=kvack.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=bGH6vgULTVPA8AhPSN70r7g9JDLYJN6kl/5ovcxW0Zw=;
-        b=TC3oN8D9TcEU+osh8HwOpdsXbfjGlFwLTEFdWmtobZKsq+ycvab0Z2NfYKT8u6GWYT
-         2Veb0xQLzGrvO86IKX+Zr54w+Xws/3fHr9SbtfKLcItHweLuhyPb+CTjSP+Jb18XUD5S
-         yZVQYxdsqTAipN6YOhLCP+7XZ5iyXqmmndGVKdtke+KZnhm9zStkQsmDGOhCPeMIbfqA
-         DmTmpCQLAyDRQRerRoNWyVXZMcSV/zyXJOHLn4ndeWmAHpgzwX/nwFjJTL1xVWE7nP+v
-         4vITIkR2hOQRu4qcqs6ShfLPh+O6bjhncnW6eoCdIXyVySCfGLpuR+vz27KnIgLLZfdV
-         SEPA==
+        bh=8bQq1gDllglcL6WltGSQnma3RIyVsKzK9Cbyn7Nl2uM=;
+        b=UipjQ09wO00jSyKOB8Y8mh9/VDx7ifC2XYVaQhTNSJuUerILmxmObKQGAawX4jqYCO
+         UwDgiW9GJRTG/Hv3E1fVAkbY5xyBld4yAr30F8dShpuwJotv8LPNmj2mfQkpDlWSVC7G
+         TgwC7OvbpMwjEJm08XLlZlOpOCOzzRtX3vwCpJ+PrAiLFL6JoeM8v9FqzrKiynfWyvJT
+         Emq/m8iT1mgFjDzMl8koJno2pjKy+k48oSPo6MmdlGC1P3vxA4wHd8fE/gTIxt5BeR4R
+         Nk9FxIUFVWidbxZpCe5C0guHOTyumvLgR6w2Wmp8VnmXIagJOao1FPxD/D+fMgjT4DPi
+         LIgA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797546701; x=1798151501;
+        d=1e100.net; s=20260707; t=1797546703; x=1798151503;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=bGH6vgULTVPA8AhPSN70r7g9JDLYJN6kl/5ovcxW0Zw=;
-        b=I5HFl6EEfFHRPRXrLmsjwNynViMC2Vs6ofkMZFT02uounh/55ao6blBll+lvuwFPuF
-         8Tc0WFC9Ofl1EiR5976WJicUdZdNuTpTA+KLEJva6z0Vh1AST4FNzifzCeRuFFlCOLTs
-         6J2lJgUavPblAvQhzv2cC0ppNa250O5nBjSFRyjetWj+VPF6gOEQ7oO+ysqs0UFJen1P
-         FqG89ZD6pIIoD+akJoYmXx76tlUDvJD7bbSWixfMi+oxPmqQkMKVs1/fYX91IITUVd4P
-         UYtXgIpCnHtxgXI0ajpDOnE/M/CfkxculyDdM7pb18ZN80j0/Z/MfITY5fMgnuEz8lKl
-         guKQ==
-X-Forwarded-Encrypted: i=1; AL+hErE3dWL/nAYkKqisnvl3CpEfTEPYej5KuDv0xIrqeHFQ4vkKPB0rM9PKxwqZtrmFa5rkSGViIrpwnQ==@kvack.org
-X-Gm-Message-State: AB4q+uFgjp2jY0hFPqpk12yJrWb87y4F+xJJ+maLS3+X0TZKURnkFlxg
-	/z9mUc5UYRAZ/LGzn8FDOrTnM5P4C5VJGIL14aP5lktcqjNITghu9vHR81wZinvsF+E=
-X-Gm-Gg: AZFdTZeA73LeFruypcQMm4s07PjtCkqiLAvoCWbiOVrwa6sKaV4odTwrAt/YBiRh/2s
-	uJbNBZXonwSqiIhnvkB0HcEFvu6uOeAfQSB+8z/LEFsy0VPq0CbhWTJyTseFvde36PH9Ml0MgSt
-	ima4Q4aAcXCFVxFXzbXHscv8jx8eL6gd/VBmzazBXKDls/8NQvCbhATyViEspoGp3qBKssKq+YU
-	nq5Ge6TBAtScHuDmn4ermu0QfgNh6/M1x94Np42Ru/cRJrv7cDF5lUIzVFRRqD1wPUwFOd4VBEw
-	mc4TUG1Ns+mZZ5Ha9Op2q4BtgW+uO2ykuiCWCMZPgapmpsxxUqnx+DM4YadfFf2kEWhQ7qbzW0C
-	nJ+P1ghfmDZlG5CGuIKYjwLtwbAZ0zPaaop+WKH6wKYbf6VHA4K7CU7vbFHbrpD3GUlcA7aueZk
-	jIM+NbciclrtKIftJ8O8Vh2vIWTO8l33wrGjLTR5gYi/kjPPG7gI88a8VS3HkO4gpD6uReJ5ARU
-	+SmFnHxugE0JB+vfZarRlphhZTpUZjfZ8nkeF8u991HYmkq0fFoImdxF3YVqYQsZTjbJPHiK5qA
-	T2fgL0YXNMkX7G44XV0tnbqD86yuMjQU0wqQKlj3qrY8NDXIb2XLEVMWmRhgOGDyrDx7giRsEsU
-	mkA14BndZmHWYWWa18Ycy4JtdXZA=
-X-Received: by 2002:a05:620a:400c:b0:949:615d:c79e with SMTP id af79cd13be357-94f120f32ddmr614423585a.53.1797546701386;
-        Thu, 17 Dec 2026 14:31:41 -0800 (PST)
+        bh=8bQq1gDllglcL6WltGSQnma3RIyVsKzK9Cbyn7Nl2uM=;
+        b=wpF39KO+JsqnoYDWamonVlB4LOBVVHvtrkjPQnGR7ullboZSZfKIP2i+ly2I0NcSmt
+         VBs80lzsx7PT5tBy4gIATkFF1IdwH0nD44dZ+BbvFMv6cin0YvqcZObq2PJpiIr7+KZQ
+         6a5mZftKb7Z+bRw+hCwC2gIIF6auHD9Px1KzjbDbsJPoLmefCYkhe5ozeLKaBNx08CLZ
+         SuPKMwMZ3CRB98uZwIPzZl7r9w7yN7jK3rxJHWZpKmPeQCxAEcbYJ3w213iAEeGYXMAP
+         VKTSIPTmrVcGfXI8Vd8IST8rv3QarF48jUmQmAMiQRAUxbx+XUTNHj6crTvMnmfXQuCB
+         BdIA==
+X-Forwarded-Encrypted: i=1; AL+hErGKZC3K6BQFby7NApXI0FNbt6RVBhsDLwSKlfHcQCaB5PJngr8fPggE+Kh0T3Z50dyy+FZAoQKbfg==@kvack.org
+X-Gm-Message-State: AB4q+uEOZ8rQbFSQQXgszfbE/GJWXYx6vi06YGggQsmWAGoS/H67etHv
+	fjufemem+rpr9gi62BdpGko+H9GHwzmVRSTbEc2BjhXxGA3q8xRWbBdFaGyfRRZALq8=
+X-Gm-Gg: AZFdTZdnnYTg2t4bQ37Ctdu+2N/Vef9YCKI3v1WoUrygAJEeVGwkvYMgcyGgZhPGYd9
+	d3VCFiM9CGcFtt9fPWy/NCrkv/+KY18IVBVNI/9Js8CzeNFIvKAGaBcFsq/80OElNcoKVxykuKj
+	N5he8951fa1eaPDOWNG8dADgJ9Q8SMDNNf3SHBAB4tDOLvr3PqwLlEh1MPGligpVXeHsFWTYULg
+	jTS/Fh9ZOym3RwEIemomdu9WC5ykaO6EBp+e6TyxxGrVPeZGLCAUFRz7jScgneSnAbHbGNoq7V7
+	YP94NUS65ox7INo4H2+62t4OgzTSU3y8wVNaPh9WunWQrI/Bc7R9e933NJN3bg973LeniSpGGuu
+	Hw7XlvwhVD2Nz5Xj0gUzvpuC/DP/+joOBZjrYjfS27okJNbtdL3aIQWLL/XNt2VWxHWlApbnhSV
+	93JxKUIyRQ1p+TQYaubuWxrRaHMQW3o6pn5cyfqHeOSQG+Zs0Y7W6Oq51krorhgGFNfGExM9mZY
+	VZ3stvr9UGvN1FAIO9NIJcoe8PlVFw9bD7J39UjawWjcobCpaDo2RlXHtcN+6E4VJR9EHKw8Xfo
+	zdYRKD2CbNlauuHMZljQPRIr0hYBFI6/P+DeBnV6e5M9l4gIO+B4Zvm/h5AIOJJ08aOgqRiiYAW
+	YMHpNOzeNeLsodB2rr/nZjEXwZSM=
+X-Received: by 2002:a05:6214:3286:b0:924:438d:8120 with SMTP id 6a1803df08f44-92453360a29mr70378596d6.17.1797546702677;
+        Thu, 17 Dec 2026 14:31:42 -0800 (PST)
 Received: from [192.168.50.27] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924357d38e0sm55189036d6.15.2026.12.17.14.31.40
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924357d38e0sm55189036d6.15.2026.12.17.14.31.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 14:31:41 -0800 (PST)
+        Thu, 17 Dec 2026 14:31:42 -0800 (PST)
 From: "Gregory Price (Meta)" <gourry@gourry.net>
-Date: Thu, 17 Dec 2026 17:31:22 -0500
-Subject: [PATCH v7 7/9] sched/numa: scan PID-inactive VMAs for promotion in
- combined mode
+Date: Thu, 17 Dec 2026 17:31:23 -0500
+Subject: [PATCH v7 8/9] mm: use BIT() for change_protection() flags
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-sched-numa-stop-vma-scan-filters-from-ga-v7-7-73f0f321026d@gourry.net>
+Message-Id: <20261217-sched-numa-stop-vma-scan-filters-from-ga-v7-8-73f0f321026d@gourry.net>
 References: <20261217-sched-numa-stop-vma-scan-filters-from-ga-v7-0-73f0f321026d@gourry.net>
 In-Reply-To: <20261217-sched-numa-stop-vma-scan-filters-from-ga-v7-0-73f0f321026d@gourry.net>
 To: David Hildenbrand <david@kernel.org>, 
@@ -128,20 +127,20 @@ To: David Hildenbrand <david@kernel.org>,
  Alistair Popple <apopple@nvidia.com>, Yujie Liu <yujie.liu@intel.com>, 
  Chen Yu <yu.c.chen@intel.com>, Raghavendra K T <raghavendra.kt@amd.com>
 Cc: Oscar Salvador <osalvador@suse.de>, linux-mm@kvack.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
+ linux-kernel@vger.kernel.org, Chris Down <chris@chrisdown.name>
 X-Mailer: b4 0.17-dev
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 71EDE8001B
 X-Rspam-User:
-X-Stat-Signature: 1rou81oojyeog8k56kcepo31wpu15a9i
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: BE39080016
+X-Stat-Signature: wx5d5u7mx4k8hyxh36376ippfaki5fiq
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1797546702-714117
-X-HE-Meta: U2FsdGVkX19aewp/3eq4XwBu1ZxQDOIlr1PyJWfUT/Jft21YEy9N6cT9iS/sjZGoV35oXDdryyWcNCaVUoa3MMgZWwwF0r/5YCt5rEeqzXVCt7iwOHM05qFhtcKnkWN1znuCp/OXqV5OjGgBqsphsbqvyjllWRYqdP+EUEa1kBs2/913jypA0yinwimyArpqWg5vhZVMWULVMgzzpbniC8JuyCPrh9BiqG6/tp9LQPWLHq3STAoBi2c+QyTQyuQImnB+wNXWOyYts9/M4TbkM6aKcm0PlAv+RXPjcJosDM8netLZano2mdyIgr+Z+xXj0ZScCn8pArG6S+oJBsbDubnXP58EYbyPjF9cDqUo6jLwKu2JZOVMaJC94k+2YSGWRITSrALmugvUTmPHryl7OB7btSC8vDWC2+Pd7Gg58y52v5hJviaQXAVM/rQUnRTQDAb7Bzfg+hjbAr9E+U7jKtod1QIdtU2kbJai+eomZokFYU8dCPSdO+U/6b/+QfZVGMi6C7qFtKMWMR5PRdpHpO/WIDmoRKzhKoJsyIETnuRzzHBoSd/9TDzs8NsFE2BmCze71mCdCvcjmKDyp8Z5wx6a0JJ4MRqsEAw4RKmUmEKApzZp6qQNzlqlYibQcxmZbQO9tffFUnTEQRQ+V9IDI1VHq42Qai69UIcoRpUm91V1FEfo7RUWAW7YAWA2UXGRXc1vnhHFojzGnA4+MdvtPcH2Vr1cmF6u8zM0L+sCh2nt/qCFjnElHlx8kMS5Y61pg2yJCMdrmjyJJbxBfF/AL3/jPnvzw48iHaNIwu/lev75nKHGN/LD6dsUd5e3M/YU+fGGSzHFp39RLCsywVleIo6yC9S68NBC9hyFVNO1Q75G7B+omkSv6NdQgNHHPSohglAJq/Y2mNBjAEU8PybZo0tW+HBf+McVsp/d8qJqf85gw3pKHta4QEo8aPBEjuTlumSw0tXKTtB2fU4lzpE
- T8tmN6LG
- 1QCVpLRMUgDHs+T7vpV03qW1Hv2P1LcvD1m4CwZUqgp6TxPQ1hUaKu1GnxwmY/rD+Pj8qwGr7pTvsw2j5GLw6S73rAS/Zc9P+Jlp9h2Z9g10pWWGvLFpkQaCf0jS3Atnokkj0YT9ayKqd8u4uH6hv74vwtVjA6bY0d1+s9BUMd/YHfjnvAnu/9FxHHQHkQ1xnxaI3Z5pUUq++GK7YpUgL7CcGNymYwgxqKh3YVPsI2drSiFQ7wOzLAyGXtnndD0KjPy0X9jjKMOi8o24b864YBN8+Tw6Dv3eSlQvU7airSwiO6MoTrKVVJDWJ56fx+RdppTVxEUekg/FSDnoUFQdYbuyzQicjmKdZLJRm0S8I3ddg8s9YUHyv6e7QksOLtdDRgE6o5cQdZLn+33e5bLOONtfCmc5kxuay54fGsv8glKSxDJXjdp8vBgdaL1O2/0Ltg7N7oMFSk2rhqk+wI9yjztWbvB+TC/hTNIfPQplpkLwcJ9tjE+t5ottRzm+aILHHhw3AtnBIbqjdfeuO0N3DeiOkB8m+A4Lj4vNwVXOzscUO1ezshU6occ74rv9KhaYWWES3rrMjYGhWNuAgLuNAU1c4lw==
+X-HE-Tag: 1797546703-826898
+X-HE-Meta: U2FsdGVkX19OnNxdFpLiODm+UQOwDdEOqPSh62Wpw1/yRRKhz1mLQjelX8QkWtW8ruYL9dbbs8FI/zjlWI7eC49fheJxXHXMLd4CKt57m7BuHE3OIKxSvHUdbM1NnRyRCsAG1o4a3u51RgLVqdqNbFDS/Ckw6R/z3Inmh7JL7PgaZOYOdZxm+Dylo5u4MlVQtNFMKcROVLsSlm9Who6Df2mNdMZYW3bddpATDBg04bGr7gSaQ9XYPZiXffw0KEDSCFaD9w+EGofJK/oU1RFby8tvHQBfLJDmTkG8e/DiUJoQTcu759wYUUFMlGa8IJvOusMdeDLH5n4z+2wyD9vSfWgGTWX0vGeHYcAc0ctKmhkKNyHeseuHAkdXBsaHKhhN45kafLA1QT5h287v8MMhiUOgM7XVbn26qffHocBSBHUFH4vvo7Iy4sAyeU8hD1B6NI9+e1f05pBVPzMZ9S20gLqJmPo+F/8LURkaeCh8WdE4QSh0e7jhCHCujCtByzj2msfrIl4LmiAil2vr6zAZiFTTaEkFNwh3aFShu1HKihg7VEQzkUarvGPQEgO4QVogUrkttKXi4r9aWS0jfu8saNP/Q6GkCMVT0M2AjmrsUrJAbQBz+zfQs5S3wM7IPhYNUJd5c2Z6WvXd/x09TRn9NrVL2UYjPjqOGbhIuLJlEX945s63xo8veyLS15CGJyaSCbLSBmoXf2OPS9YfOCRWev1Qwc2nZrbSxfHfxYzOIBdRmG2+Rayfd2q2E2ic/emdSqYbzuem3YWKRyVdCJ8HtLM1zmlcHE27e0/QcUrbKHjd+IH9HeT9cc9ywvf6BfzDJ3FVBnfmRFhvdwcg2d1W1i0FNSzwx6LBsrRV7pEhDKAhje9kf1DfhmbdxK/v5W4t8Q+gnN22SpzB17va28EDqLt3i+zC/ujkxD/G1j9lB1Y2JJWcyQ1PlekSML+C4jekCq0KWkYuc3mcJi+0xTB
+ GnyucsRc
+ wkXA9K8+zSEb7HCN+tjhKyE/byE4JYl+qBw9zfmCNDJYs+3dVFc4vKT5ux934Kt/XhVrF9GjMoAk9R881cdmnLLKpveTF4GzcWMm9cPJ0fa11kxUkk0CHg/91RgL5Gv8E2uX+gYYDoW2MXGBN8qifK3oGKZ52C/COjZkXjYKN3IF5rZ4QFQxmDqeGLLD0ZV+ez9k2qOvyb/IqAapPU/25SLYcR8XWraH3TLr1ep4RXeBl5SyB0+8uMD1heNtN+hT36wB9URFNBj/PT5oI9tnXw5ziDmsnMIGLu6UDKS/NqMZlgPJmrgiD7KOobrfz2hhMqHUFuHpkWszphoKKh3azS/GCZTwT1s7gnpXU+MHtGrN7vaNHOVPV1E7yi+mH8rODy4A9ClFdgUk1HWGNIz5A4UiyRQyPpr7DgXLZmePn8XYvrl6LdpJ0tIpu2Ocvf9FZ+R1mRb4OJ5F9QcP9veCFuDA3TJLgGIA1Xt5MdCb8PrSV2PULbul78FuPPNGlnHS87UvIfsWge0x7QPo5Zx5OGtvC+I2j22eOCfoVEJbcaL65/eQvxVr0ksh2JBftkFTHDlylK3zaWsgbMkdcvtWg267xg02ie1z3iILxOa5+5VzohwbIa2EZk4eVeIogAu67h8Ld3hagRwBvH6c=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -150,145 +149,54 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-In combined mode the PID filter of commit fc137c0ddab2 ("sched/numa:
-enhance vma scanning logic") still skips PID-inactive VMAs.
+The MM_CP_* flags are individual bits expressed as open-coded shifts.
+Use BIT() consistently for the complete block.
 
-Hot slow-tier memory in them waits for a forced pass to pick
-up every VMA that hasn't been scanned in a while.
+No functional change intended.
 
-In combined mode, we can't just bypass the filter - a top-tier VMA
-that takes no hint faults waits a long time for placement scans.
-
-Keep the filter and the forced pass, but give a skipped VMA one
-promotion-only scan per sequence. Record that in prev_promo_scan_seq,
-not prev_scan_seq, so the VMA still counts as skipped.
-
-Normal (placement only) mode is unchanged.
-
-A 64-thread process in a 4-CPU VM read 32 MB from node 0 after
-populating it on node 1 without hint faults. Seconds until 90% of it
-was on node 0 in combined mode, in 3-4 runs:
-
-  before this series        3.3-3.6
-  PID filter bypassed      24.3-28.9
-  this patch                0.2-5.1
-
-Slow-tier memory behind a ton of these VMAs also improved.
-With 40-such VMAs with a bunch of low-tier memory:
-
-  before series combined mode:  21-25 seconds
-  after series combined mode :  10-22 seconds
-  after series tiering mode  :  <0.7 seconds
-
-Basically this fixes both combined and tiering mode from causing
-starvation issues due to these PID-inactive filters.
-
-Fixes: fc137c0ddab2 ("sched/numa: enhance vma scanning logic")
-Cc: stable@vger.kernel.org
+Suggested-by: David Hildenbrand <david@kernel.org>
+Link: https://lore.kernel.org/r/9b5e1573-6fd8-48a5-a274-a6e7ff83d2fe@kernel.org
+Acked-by: David Hildenbrand (Arm) <david@kernel.org>
+Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Reviewed-by: Chris Down <chris@chrisdown.name>
 Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
 ---
- include/linux/mm_types.h |  6 ++++++
- kernel/sched/fair.c      | 34 ++++++++++++++++++++++++++--------
- 2 files changed, 32 insertions(+), 8 deletions(-)
+ include/linux/mm.h | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/include/linux/mm_types.h b/include/linux/mm_types.h
-index f57e3c383c09..8e5d001a0087 100644
---- a/include/linux/mm_types.h
-+++ b/include/linux/mm_types.h
-@@ -792,6 +792,12 @@ struct vma_numab_state {
- 	 */
- 	int prev_scan_seq;
+diff --git a/include/linux/mm.h b/include/linux/mm.h
+index f0e5c2260459..ffe183cf5c5e 100644
+--- a/include/linux/mm.h
++++ b/include/linux/mm.h
+@@ -3632,21 +3632,21 @@ int get_cmdline(struct task_struct *task, char *buffer, int buflen);
+  * because something (e.g., COW, uffd-wp) blocks that from happening for all
+  * PTEs automatically in a writable mapping.
+  */
+-#define  MM_CP_TRY_CHANGE_WRITABLE	   (1UL << 0)
++#define  MM_CP_TRY_CHANGE_WRITABLE	   BIT(0)
+ /* Whether this protection change is for NUMA hints */
+-#define  MM_CP_PROT_NUMA                   (1UL << 1)
++#define  MM_CP_PROT_NUMA                   BIT(1)
+ /* Whether this change is for write protecting */
+-#define  MM_CP_UFFD_WP                     (1UL << 2) /* do wp */
+-#define  MM_CP_UFFD_WP_RESOLVE             (1UL << 3) /* Resolve wp */
++#define  MM_CP_UFFD_WP                     BIT(2) /* do wp */
++#define  MM_CP_UFFD_WP_RESOLVE             BIT(3) /* Resolve wp */
+ #define  MM_CP_UFFD_WP_ALL                 (MM_CP_UFFD_WP | \
+ 					    MM_CP_UFFD_WP_RESOLVE)
+ /* Whether this change is for uffd RWP */
+-#define  MM_CP_UFFD_RWP                    (1UL << 4) /* do rwp */
+-#define  MM_CP_UFFD_RWP_RESOLVE            (1UL << 5) /* resolve rwp */
++#define  MM_CP_UFFD_RWP                    BIT(4) /* do rwp */
++#define  MM_CP_UFFD_RWP_RESOLVE            BIT(5) /* resolve rwp */
+ #define  MM_CP_UFFD_RWP_ALL                (MM_CP_UFFD_RWP | \
+ 					    MM_CP_UFFD_RWP_RESOLVE)
+ /* Whether a MM_CP_PROT_NUMA change is for promotion only */
+-#define  MM_CP_PROT_NUMA_PROMO_ONLY        (1UL << 6)
++#define  MM_CP_PROT_NUMA_PROMO_ONLY        BIT(6)
  
-+	/*
-+	 * MM scan sequence ID when the VMA was last scanned for promotion
-+	 * only, after the PID filter deferred its placement scan.
-+	 */
-+	int prev_promo_scan_seq;
-+
- 	/*
- 	 * The in-progress scan of this VMA is promotion-only.
- 	 * Resumed scans finish with the policy they started with.
-diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-index b097772ab679..de2de79003f0 100644
---- a/kernel/sched/fair.c
-+++ b/kernel/sched/fair.c
-@@ -4287,7 +4287,7 @@ static void task_numa_work(struct callback_head *work)
- 	struct vma_iterator vmi;
- 	bool vma_pids_skipped;
- 	bool vma_pids_forced = false;
--	bool placement_scan;
-+	bool placement_scan, deferred;
- 
- 	WARN_ON_ONCE(p != container_of(work, struct task_struct, numa_work));
- 
-@@ -4435,7 +4435,8 @@ static void task_numa_work(struct callback_head *work)
- 			 * to prevent VMAs being skipped prematurely on the
- 			 * first scan:
- 			 */
--			 vma->numab_state->prev_scan_seq = mm->numa_scan_seq - 1;
-+			vma->numab_state->prev_scan_seq = mm->numa_scan_seq - 1;
-+			vma->numab_state->prev_promo_scan_seq = mm->numa_scan_seq - 1;
- 		}
- 
- 		/*
-@@ -4484,25 +4485,35 @@ static void task_numa_work(struct callback_head *work)
- 		 * but track continuation separately from starting a new one.
- 		 *
- 		 * The PID filter must not gate promotion. Tiering-only scans are
--		 * promotion-only, so do not apply it to them.
-+		 * promotion-only, so do not apply it to them. In combined mode a
-+		 * skipped VMA still gets one promotion-only scan per sequence,
-+		 * and its placement scan is deferred to the forced pass.
- 		 */
- 		placement_due = vma_needs_placement_scan(vma);
- 		pid_scan_allowed = (tiering && !balancing) || vma_pids_forced ||
- 				   placement_due;
-+		deferred = false;
- 
- 		if (!pid_scan_allowed) {
- 			if (scan_started) {
- 				trace_sched_skip_vma_numa(mm, vma, NUMAB_SKIP_IGNORE_PID);
- 			} else {
- 				vma_pids_skipped = true;
--				trace_sched_skip_vma_numa(mm, vma, NUMAB_SKIP_PID_INACTIVE);
--				continue;
-+				if (!tiering || vma->numab_state->prev_promo_scan_seq ==
-+						mm->numa_scan_seq) {
-+					trace_sched_skip_vma_numa(mm, vma, NUMAB_SKIP_PID_INACTIVE);
-+					continue;
-+				}
-+				deferred = placement_scan;
-+				placement_scan = false;
- 			}
- 		}
- 
- 		/* Keep scan policy stable while processing a VMA in chunks. */
--		if (scan_started && READ_ONCE(vma->numab_state->promo_only))
-+		if (scan_started && READ_ONCE(vma->numab_state->promo_only)) {
-+			deferred = placement_scan;
- 			placement_scan = false;
-+		}
- 
- 		WRITE_ONCE(vma->numab_state->promo_only, !placement_scan);
- 		cp_flags = MM_CP_PROT_NUMA;
-@@ -4539,8 +4550,15 @@ static void task_numa_work(struct callback_head *work)
- 		if (end != vma->vm_end)
- 			goto out;
- 
--		/* VMA scan is complete, do not scan until next sequence. */
--		vma->numab_state->prev_scan_seq = mm->numa_scan_seq;
-+		/*
-+		 * VMA scan is complete, do not scan until next sequence. A
-+		 * deferred VMA has only been scanned for promotion and stays
-+		 * eligible for the forced pass.
-+		 */
-+		if (deferred)
-+			vma->numab_state->prev_promo_scan_seq = mm->numa_scan_seq;
-+		else
-+			vma->numab_state->prev_scan_seq = mm->numa_scan_seq;
- 		WRITE_ONCE(vma->numab_state->promo_only, false);
- 
- 		/*
+ bool can_change_pte_writable(struct vm_area_struct *vma, unsigned long addr,
+ 			     pte_t pte);
 
 -- 
 2.56.1
